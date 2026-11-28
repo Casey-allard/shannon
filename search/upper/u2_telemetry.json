@@ -1,0 +1,122 @@
+{
+  "workstream": "M2_U2 (BandChainQuad)",
+  "status": "complete",
+  "verified_bounds": {
+    "alpha_c7_pow4_le": 114,
+    "alpha_c7_pow5_le": 399
+  },
+  "phase1_lean_formalization": {
+    "lean_files": [
+      "ShannonC7/AlphaC7Quad.lean",
+      "ShannonC7/Tests/AlphaC7QuadTests.lean"
+    ],
+    "generator": "search/upper/u2_gen_alpha_quad_lean.py",
+    "generator_elapsed_s": 1.08,
+    "alpha_c7_quad_lines": 29209,
+    "alpha_c7_quad_size_mb": 21.10,
+    "elab_async": false,
+    "lean_num_threads": 1,
+    "check_complete1_chunk_size": 30,
+    "lake_build": {
+      "command": "lake build ShannonC7.AlphaC7Quad ShannonC7.Tests.AlphaC7QuadTests",
+      "exit_code": 0,
+      "jobs": "2745/2745",
+      "wall_s": 6193.07,
+      "peak_rss_kb": 15947768,
+      "peak_rss_gib": 15.21
+    },
+    "verify_axioms": {
+      "command": "./scripts/verify_axioms.sh --verbose ShannonC7.AlphaC7Quad ShannonC7.Tests.AlphaC7QuadTests",
+      "exit_code": 0,
+      "wall_s": 2126.70,
+      "peak_rss_kb": 13441284,
+      "peak_rss_gib": 12.82,
+      "total_declarations": 11245,
+      "public_theorems_audited": 7,
+      "replayed_local_modules": 12,
+      "constants": 13218,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "public_theorems": [
+        "ShannonC7.alpha_c7_pow4_le_114",
+        "ShannonC7.alpha_c7_pow5_le_399",
+        "ShannonC7.Tests.alpha_c7_pow5_via_pow4_lifting",
+        "ShannonC7.Tests.alpha_c7_pow4_le_114_contract",
+        "ShannonC7.Tests.alpha_c7_pow4_lt_115",
+        "ShannonC7.Tests.alpha_c7_pow5_le_399_contract",
+        "ShannonC7.Tests.alpha_c7_pow5_lt_401"
+      ]
+    }
+  },
+  "phase2_refutation_search": {
+    "n114": {
+      "source": "search/upper/u2_refute_n114.cpp",
+      "target_N": 114,
+      "D_max": 3,
+      "profiles_count": 8,
+      "needed_a": [15, 16, 17, 18],
+      "threads": 6,
+      "unbounded_run": {
+        "status": "stopped_time_budget",
+        "elapsed_observed": "51m56s",
+        "peak_rss_kb_observed": 2765612,
+        "peak_rss_gib_observed": 2.64,
+        "bottleneck": "Stage [2/4] emits tens of millions of splits for D_max=3; Stage [3/4] single-threaded 2x Aut3(16,464) canonicalization + 3x SplitCanon indexing grows RSS monotonically without completing within ~30-50m time bound."
+      },
+      "csp_probe_60s": {
+        "command": "diag_phase2_probe --target 114 --threads 6",
+        "wall_s": 60.61,
+        "csp_wall_s": 60.11,
+        "peak_rss_kb": 299264,
+        "orbits_completed": 232,
+        "total_orbits": 1016,
+        "timed_out": true,
+        "csp_nodes": 1000502910,
+        "nodes_per_s": 16645355.15,
+        "partial_orbits_touched": 237,
+        "partial_splits_total": 4178974,
+        "partial_splits_by_pair": {
+          "15_18": 836491,
+          "16_17": 1252996,
+          "17_16": 1252996,
+          "18_15": 836491
+        }
+      }
+    },
+    "n113": {
+      "source": "search/upper/u2_refute_n113.cpp",
+      "target_N": 113,
+      "D_max": 5,
+      "profiles_count": 38,
+      "needed_a": [14, 15, 16, 17, 18, 19],
+      "threads": 6,
+      "status": "combinatorial_wall_in_csp",
+      "csp_probe_60s": {
+        "command": "diag_phase2_probe --target 113 --threads 6",
+        "wall_s": 83.10,
+        "csp_wall_s": 63.37,
+        "peak_rss_kb": 8703752,
+        "peak_rss_gib": 8.30,
+        "orbits_completed": 0,
+        "total_orbits": 1016,
+        "timed_out": true,
+        "csp_nodes": 1199761538,
+        "nodes_per_s": 18932566.27,
+        "partial_orbits_touched": 6,
+        "partial_splits_total": 25126964,
+        "partial_splits_by_pair": {
+          "14_19": 2781467,
+          "15_18": 4351951,
+          "16_17": 5429313,
+          "17_16": 5429618,
+          "18_15": 4352571,
+          "19_14": 2782044
+        }
+      }
+    },
+    "conclusion": "Retained certified Phase 1 baseline bounds alpha(C_7^4) <= 114 and alpha(C_7^5) <= 399; N=114 and N=113 hit a genuine combinatorial explosion in raw 33-band splits under bad_cnt <= D_max window-CSP."
+  }
+}
