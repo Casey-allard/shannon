@@ -32,6 +32,7 @@ import ShannonC7.NonPerronBarrier
 import ShannonC7.ComplementDuality
 import ShannonC7.HigherOrderPartitionRank
 import ShannonC7.SheafAndSFTBarriers
+import ShannonC7.ConicSubmultCollapse
 
 /-!
 # Shannon Capacity of the 7-Cycle (`ShannonC7.Main`)
@@ -62,6 +63,9 @@ capacity of the 7-cycle `SimpleGraph.cycleGraph 7`:
   `SheafAndSFTBarriers` (`sheaf_block_psd_lovasz_collapse`, `octonion_nonassoc_witness`,
   `octonion_I3_in_O2_exact`, `sft_two_state_perron_le_indepWeight`,
   `sft_two_state_min_row_sum_le_indepWeight`, `sft_two_state_charpoly_abs_le_indepWeight`),
+  `ConicSubmultCollapse` (`tensor_closed_copositive_collapse`, `conic_family_collapse_c7_ge_lovasz`,
+  `tensor_power_copositive_iff`, `c7_fitting_all_tensor_powers_copositive_ge_lovasz`,
+  `a3_psd_plus_nn_copositive`, `a3_kronecker_not_copositive`),
   `SlicePotentialBarrier` (`slicePotential_barrier`, `c7_slicePotential_barrier`,
   `c7_slicePotential_barrier_pow1..3`), `AsymptoticSpectrumProbe` (`lovaszTheta_lexIndepBlowup`,
   `projRank_ge_lovaszTheta`, `projRank_c7_ge_seven_halves`, `c7_pow_schrijverTheta_eq`,

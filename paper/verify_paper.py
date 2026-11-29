@@ -21,6 +21,7 @@ PENDING_MODULES = [
     "ComplementDuality.lean",
     "HigherOrderPartitionRank.lean",
     "SheafAndSFTBarriers.lean",
+    "ConicSubmultCollapse.lean",
 ]
 
 
@@ -296,7 +297,7 @@ def main() -> int:
 
     print(f"[verify_paper] Lean cross-ref declarations verified: {n_decls}")
     print(f"[verify_paper] Exact numeric consistency checks:     {n_nums}")
-    print(f"[verify_paper] Concurrent Track A-1/A-2 modules present: {len(present_pending)}/7 ({present_pending})")
+    print(f"[verify_paper] Concurrent Track A-1/A-2 modules present: {len(present_pending)}/{len(PENDING_MODULES)} ({present_pending})")
     if missing_pending:
         print(f"[verify_paper] Pending modules not yet on disk:        {', '.join(missing_pending)}")
 

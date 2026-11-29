@@ -5,7 +5,7 @@ Pure-kernel Lean `v4.32.2` / Mathlib `v4.32.2` formalization and live research r
 ## Live Research Dashboard
 
 <!-- LIVE_STATS_START -->
-*Last synced: `2026-11-29T21:15:00Z` | Toolchain: `leanprover/lean4:v4.32.2` (`Mathlib v4.32.2`) | Kernel Axioms: `{propext, Classical.choice, Quot.sound}` (`0` sorry, `0` native_decide)*
+*Last synced: `2026-11-29T23:16:00Z` | Toolchain: `leanprover/lean4:v4.32.2` (`Mathlib v4.32.2`) | Kernel Axioms: `{propext, Classical.choice, Quot.sound}` (`0` sorry, `0` native_decide)*
 
 ### Quick Links
 - **Compiled Paper PDF:** [`paper/main.pdf`](paper/main.pdf) (`15` pages) · **LaTeX Source:** [`paper/main.tex`](paper/main.tex) · **arXiv Bundle:** [`paper/arxiv_source.tar.gz`](paper/arxiv_source.tar.gz)
@@ -42,6 +42,9 @@ Pure-kernel Lean `v4.32.2` / Mathlib `v4.32.2` formalization and live research r
 
 | ID | Tier | Summary | Reference |
 |---|---|---|---|
+| `M12-COP-CLASSIFY` | Tier I (Lean 4) | Universal all-power copositive dichotomy & Z_E2 collapse: M^(x)k in COP for all k>=1 iff M in PSD U NN, forcing F_K(C7) >= theta(C7) | `ShannonC7/ConicSubmultCollapse.lean` |
+| `S5-LAS2-CUBED` | Tier III (Audited SDP) | Restricted Las_2(C7^3) (m_orb=43) drops to 34.689655 (rate 3.261369), +0.002531 above W2-B; pure Lovasz-product Z_d lifts fail at k=2 | `BREAKTHROUGHS.md` |
+| `S5-G5-CIRCBOX` | Tier II/III (Audited) | Exact G5_367 circulant-box isomorphism W5 = circ([0,1,6,4,1]) mapping 367/367 in {1..6}^5 & 327/367 in {2..5}^5 | `BREAKTHROUGHS.md` |
 | `M9-W2B` | Tier I (Lean 4) | d=660 J10^W2B + J15^W2B asymptotic lower record: 3.258838151461088 <= Theta(C7) (+0.000972 over Polak-Schrijver) | `ShannonC7/W2BLower.lean` |
 | `M10-RECORDS` | Tier I (Lean 4) | Pure-kernel structural SepFamily records: alpha(C7^8)>=12,119, alpha(C7^9)>=39,652, alpha(C7^10)>=134,753, alpha(C7^20)>=18,184,254,657 | `ShannonC7/Pow8Lower.lean, Pow9Lower.lean, Pow20Lower.lean` |
 | `M10-BARRIERS` | Tier I (Lean 4) | Pure-kernel universal obstructions: NonPerronBarrier, ComplementDuality, HigherOrderPartitionRank (m>=2, all fields), SheafAndSFTBarriers | `ShannonC7/NonPerronBarrier.lean et al.` |
@@ -49,7 +52,7 @@ Pure-kernel Lean `v4.32.2` / Mathlib `v4.32.2` formalization and live research r
 | `S4-FINITE-RECORDS` | Tier II (Exact-Int) | Sprint 4 relaxed QH/QV split-port records verified zero-float: d=8 (12,127), d=9 (39,660), d=11 (407,155), d=12 (1,352,834), d=13 (4,450,641), d=14 (14,555,236) | `BREAKTHROUGHS.md` |
 | `S4-OBSTRUCTIONS` | Tier III (Analytic/Exact) | Closed 3 Sprint 4 cracks: Shor/Lasserre theta_+ collapse on Gamma19_P0, z000=0 domination on G10A.X (7^10 vertices), and Schatten/numerical-radius/Krein obstructions | `paper/main.pdf` |
 
-- **Active Research Tracks:** Sprint 4 Cracks 1–3 (`CLOSED (Cracks 1-3 obstructed in Waves 1-2; 6 Tier-II finite-d records certified)`); Sprint 5 (`ACTIVE (First-principles Socratic cross-disciplinary discovery launching across polarization, sphere-packing/1-RSB, new spectrum points, and flag/container/OT methods)`)
+- **Active Research Tracks:** Sprint 4 Cracks 1–3 (`CLOSED (Cracks 1-3 obstructed in Waves 1-2; 6 Tier-II finite-d records certified)`); Sprint 5 (`ACTIVE (Rounds 1-3 audited PASS; Round 4 in progress; ConicSubmultCollapse certified in Lean 4)`)
 <!-- LIVE_STATS_END -->
 
 ## Certified Frontier (`ShannonC7/Main.lean`)
