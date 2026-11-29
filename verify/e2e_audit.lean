@@ -22,6 +22,8 @@ import Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 namespace E2EAudit
 
+open scoped Kronecker
+
 /-! ## 1. Independent Textbook Definitions on `Fin 7` and `Fin d → Fin 7` -/
 
 /-- Independent textbook 7-cycle on `Fin 7`: adjacent iff cyclic distance is 1. -/
@@ -459,6 +461,102 @@ example :
     1109 ≤ (ShannonC7.strongPowPi (SimpleGraph.cycleGraph 7) 6).indepNum :=
   ShannonC7.alpha_c7_pow6_ge_1109
 
+theorem audit_textbook_pow8_lower :
+    12119 ≤ (strongPowC7Textbook 8).indepNum := by
+  rw [textbook_indepNum_eq_project]
+  exact ShannonC7.c7_pow8_lower
+
+theorem audit_textbook_pow9_lower :
+    39652 ≤ (strongPowC7Textbook 9).indepNum := by
+  rw [textbook_indepNum_eq_project]
+  exact ShannonC7.c7_pow9_lower
+
+theorem audit_textbook_pow10_lower :
+    134753 ≤ (strongPowC7Textbook 10).indepNum := by
+  rw [textbook_indepNum_eq_project]
+  exact ShannonC7.c7_pow10_lower
+
+theorem audit_textbook_pow20_lower :
+    18184254657 ≤ (strongPowC7Textbook 20).indepNum := by
+  rw [textbook_indepNum_eq_project]
+  exact ShannonC7.c7_pow20_lower
+
+-- 3.5b Universal Obstruction & Barrier Exports (NonPerron, ComplementDuality, HigherOrderPartitionRank, SheafAndSFTBarriers)
+example (d : ℕ) (hd : 0 < d) : ¬ ShannonC7.IsPerronNumber (ShannonC7.lovaszThetaC7 ^ d) :=
+  ShannonC7.lovaszThetaC7_pow_not_perron d hd
+
+example : ¬ ShannonC7.IsPerronNumber ShannonC7.lovaszThetaC7 :=
+  ShannonC7.lovaszThetaC7_not_perron
+
+example {n : ℕ} (M : Matrix (Fin n) (Fin n) ℤ) (d : ℕ) (hd : 0 < d)
+    (hroot : M.charpoly.eval₂ (Int.castRingHom ℝ) (ShannonC7.lovaszThetaC7 ^ d) = 0) :
+    ∃ μ : ℝ, μ ≠ ShannonC7.lovaszThetaC7 ^ d ∧ M.charpoly.eval₂ (Int.castRingHom ℝ) μ = 0 ∧
+      ShannonC7.lovaszThetaC7 ^ d < |μ| :=
+  ShannonC7.no_int_matrix_dominant_eigenvalue_lovaszThetaC7_pow M d hd hroot
+
+example (F : ShannonC7.SubmultGraphFunctional)
+    (hbeat : F.val (SimpleGraph.cycleGraph 7) < ShannonC7.lovaszThetaC7) :
+    ShannonC7.lovaszThetaC7Compl < F.val (SimpleGraph.cycleGraph 7)ᶜ :=
+  ShannonC7.complement_duality_bottleneck F hbeat
+
+example (F : ShannonC7.SubmultGraphFunctional)
+    (hle : ∀ {V : Type} [Fintype V] [Nonempty V] (G : SimpleGraph V),
+      F.val G ≤ ShannonC7.lovaszTheta G) :
+    ShannonC7.lovaszThetaC7 ≤ F.val (SimpleGraph.cycleGraph 7) :=
+  ShannonC7.no_functional_le_lovasz_beats_c7 F hle
+
+example {F : Type*} [Field F] {m : ℕ} (hm : 2 ≤ m)
+    {T : (Fin m → Fin 3 → Fin 7) → F}
+    (hT : ShannonC7.IsCliqueTensor (ShannonC7.strongPowPi (SimpleGraph.cycleGraph 7) 3) m T)
+    {k : ℕ} (hk : ShannonC7.HasPartitionRankLe m T k) :
+    35 ≤ k :=
+  ShannonC7.c7_pow3_cliqueTensor_partitionRank_ge_thirtyfive hm hT hk
+
+example {F : Type*} [Field F] {m : ℕ} (hm : 2 ≤ m)
+    {T : (Fin m → Fin 3 → Fin 7) → F}
+    (hT : ShannonC7.IsCliqueTensor (ShannonC7.strongPowPi (SimpleGraph.cycleGraph 7) 3) m T)
+    {k : ℕ} (hk : ShannonC7.HasSliceRankLe m T k) :
+    35 ≤ k :=
+  ShannonC7.c7_pow3_cliqueTensor_sliceRank_ge_thirtyfive hm hT hk
+
+example {V : Type*} [Fintype V] [Nonempty V]
+    (G : SimpleGraph V) {r : ℕ} (hr : 0 < r)
+    (M : Matrix (V × Fin r) (V × Fin r) ℝ) (t : ℝ)
+    (hM_psd : M.PosSemidef)
+    (hM_nonadj : ∀ u v : V, u ≠ v → ¬ G.Adj u v → ∀ a b : Fin r, M (u, a) (v, b) = 0)
+    (hM_diag : ∀ v : V, ∑ a : Fin r, M (v, a) (v, a) ≤ (r : ℝ))
+    (h_lmi : (t • M - (Matrix.of (fun _ _ : V => (1 : ℝ)) ⊗ₖ
+      (1 : Matrix (Fin r) (Fin r) ℝ))).PosSemidef) :
+    ShannonC7.lovaszTheta G ≤ t :=
+  ShannonC7.sheaf_block_psd_lovasz_collapse G hr M t hM_psd hM_nonadj hM_diag h_lmi
+
+example : ∃ x y z : ShannonC7.OctZ,
+    ShannonC7.octMul (ShannonC7.octMul x y) z ≠ ShannonC7.octMul x (ShannonC7.octMul y z) :=
+  ⟨ShannonC7.octBasis 1, ShannonC7.octBasis 2, ShannonC7.octBasis 3,
+    ShannonC7.octonion_nonassoc_witness⟩
+
+example : ∀ i j : Fin 3,
+    ShannonC7.octGram i j = (if i = j then ShannonC7.octBasis 0 2 else ShannonC7.octZero) :=
+  ShannonC7.octonion_I3_in_O2_exact
+
+example {α : Type*} [Fintype α]
+    {sep : α → α → Prop} (hsep_irrefl : ∀ a, ¬ sep a a) (hsep_symm : ∀ ⦃a b⦄, sep a b → sep b a)
+    (sft : ShannonC7.TwoStateDelayedSFT α sep) {w : α → ℝ} (hw : ∀ a : α, 0 ≤ w a)
+    {v : Fin 2 → ℝ} (hv_nonneg : ∀ i : Fin 2, 0 ≤ v i) (hv_pos : ∃ i : Fin 2, 0 < v i)
+    {lam : ℝ} (hsub : ∀ i : Fin 2, lam * v i ≤ (sft.weightMatrix w).mulVec v i) :
+    lam ≤ ShannonC7.indepWeight sep w :=
+  ShannonC7.sft_two_state_perron_le_indepWeight hsep_irrefl hsep_symm sft hw hv_nonneg hv_pos hsub
+
+example {α : Type*} [Fintype α]
+    {sep : α → α → Prop} (hsep_irrefl : ∀ a, ¬ sep a a) (hsep_symm : ∀ ⦃a b⦄, sep a b → sep b a)
+    (sft : ShannonC7.TwoStateDelayedSFT α sep) {w : α → ℝ} (hw : ∀ a : α, 0 ≤ w a)
+    {lam : ℝ}
+    (hchar : lam ^ 2 - (sft.weightMatrix w 0 0 + sft.weightMatrix w 1 1) * lam +
+      (sft.weightMatrix w 0 0 * sft.weightMatrix w 1 1 -
+        sft.weightMatrix w 0 1 * sft.weightMatrix w 1 0) = 0) :
+    |lam| ≤ ShannonC7.indepWeight sep w :=
+  ShannonC7.sft_two_state_charpoly_abs_le_indepWeight hsep_irrefl hsep_symm sft hw hchar
+
 example (k : ℕ) (hk : 1 ≤ k) :
     (ShannonC7.strongPowPi (SimpleGraph.cycleGraph (2 * k + 1)) 2).indepNum =
       k ^ 2 + k / 2 :=
@@ -621,3 +719,36 @@ end E2EAudit
 #print axioms ShannonC7.c7_lower_w2b_gt_parity_peak
 #print axioms ShannonC7.c7_lower_w2b_sharp
 #print axioms ShannonC7.c7_lower_hierarchy_w2b
+
+-- Milestone M10 Finite-Power Records & Universal Obstruction Modules
+#print axioms ShannonC7.alpha_c7_pow8_ge_12119
+#print axioms ShannonC7.alpha_c7_pow9_ge_39652
+#print axioms ShannonC7.alpha_c7_pow10_ge_134753
+#print axioms ShannonC7.alpha_c7_pow20_ge_18184254657
+#print axioms ShannonC7.c7_pow8_lower
+#print axioms ShannonC7.c7_pow9_lower
+#print axioms ShannonC7.c7_pow10_lower
+#print axioms ShannonC7.c7_pow20_lower
+#print axioms E2EAudit.audit_textbook_pow8_lower
+#print axioms E2EAudit.audit_textbook_pow9_lower
+#print axioms E2EAudit.audit_textbook_pow10_lower
+#print axioms E2EAudit.audit_textbook_pow20_lower
+#print axioms ShannonC7.lovaszThetaC7_pow_not_perron
+#print axioms ShannonC7.lovaszThetaC7_not_perron
+#print axioms ShannonC7.no_int_matrix_dominant_eigenvalue_lovaszThetaC7_pow
+#print axioms ShannonC7.complement_duality_bottleneck
+#print axioms ShannonC7.c7_compl_lovaszTheta_le
+#print axioms ShannonC7.no_functional_le_lovaszC7Compl_beats_c7
+#print axioms ShannonC7.no_functional_le_lovasz_beats_c7
+#print axioms ShannonC7.cliqueTensor_partitionRank_ge_minrank_algClosure
+#print axioms ShannonC7.cliqueTensor_sliceRank_ge_minrank_algClosure
+#print axioms ShannonC7.c7_cliqueTensor_partitionRank_ge_four
+#print axioms ShannonC7.c7_pow2_cliqueTensor_partitionRank_ge_twelve
+#print axioms ShannonC7.c7_pow3_cliqueTensor_partitionRank_ge_thirtyfive
+#print axioms ShannonC7.c7_pow3_cliqueTensor_sliceRank_ge_thirtyfive
+#print axioms ShannonC7.sheaf_block_psd_lovasz_collapse
+#print axioms ShannonC7.octonion_nonassoc_witness
+#print axioms ShannonC7.octonion_I3_in_O2_exact
+#print axioms ShannonC7.sft_two_state_perron_le_indepWeight
+#print axioms ShannonC7.sft_two_state_min_row_sum_le_indepWeight
+#print axioms ShannonC7.sft_two_state_charpoly_abs_le_indepWeight

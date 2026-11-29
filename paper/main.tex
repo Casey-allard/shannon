@@ -1,0 +1,458 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+% Standard operators
+\DeclareMathOperator{\indep}{\alpha}
+\DeclareMathOperator{\minrk}{minrk}
+\DeclareMathOperator{\sr}{sr}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\ar}{ar}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\pmrank}{pmrank}
+\DeclareMathOperator{\bmrk}{bmrk}
+\DeclareMathOperator{\sw}{sw}
+
+\newcommand{\sprod}{\boxtimes}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\leanid}[1]{\texttt{#1}}
+
+\title{Pure-Kernel Certified Lower Bounds, Finite-Power Records,\\ and Universal Obstructions for the Shannon Capacity of $C_7$}
+\author{Shannon Capacity Formalization \& Exact Attack Collaboration}
+\date{November 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+The Shannon capacity $\Theta(C_7)$ of the $7$-cycle has remained open since Shannon (1956), making $C_7$ the smallest cycle whose zero-error capacity is unresolved. We present a comprehensive, strictly stratified framework combining (i) a pure-kernel Lean~4 formalization (\texttt{leanprover/lean4:v4.32.2}, Mathlib \texttt{v4.32.2}, trusting only the standard kernel axioms \texttt{\{propext, Classical.choice, Quot.sound\}} with zero \texttt{sorry}, zero \texttt{native\_decide}, and zero \texttt{partial}), (ii) new pure-kernel certified finite-power independence records, and (iii) a cross-disciplinary suite of universal obstruction theorems explaining why standard algebraic, semidefinite, transfer-matrix, quantum, topological, and statistical-mechanical relaxations stall at or above Lov\'asz's $\vartheta(C_7)$.
+
+On the asymptotic lower-bound frontier, upgrading both the $d=10$ and $d=15$ quotient cores ($J_{10}^{\mathrm{W2B}}$ of size $134{,}753$ and $J_{15}^{\mathrm{W2B}}$ of size $49{,}496{,}279$) inside a $d=660$ heterogeneous multi-layer substitution constructs an explicit $339$-digit independent set in $C_7^{\sprod 660}$ and yields the pure-kernel certified sandwich
+\[
+  \frac{3258838151461088}{10^{15}} = 3.258838151461088 \;\le\; \Theta(C_7) \;\le\; \vartheta(C_7) = \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} < \frac{3317667207395}{10^{12}},
+\]
+strictly surpassing Polak--Schrijver ($367^{1/5}$), Buys--Polak--Zuiddam v2 ($3.258827985920007$), and Tandon ($3.258832620353266$). For the complement $\overline{C_7}$, a $d=140$ \leanid{PartGadget} construction certifies $2036581869953041/10^{15} \le \Theta(\overline{C_7}) \le 1+\sec(\pi/7)$, strictly beating Bohman--Holzman ($17^{1/4}$). For finite powers, we certify in the pure Lean~4 kernel $\alpha(C_7)=3$, $\alpha(C_7^{\sprod 2})=10$, $\alpha(C_7^{\sprod 3})=33$, $108 \le \alpha(C_7^{\sprod 4}) \le 114$, $367 \le \alpha(C_7^{\sprod 5}) \le 399$, $\alpha(C_7^{\sprod 6}) \ge 1{,}109$, $\alpha(C_7^{\sprod 8}) \ge 12{,}119$, $\alpha(C_7^{\sprod 9}) \ge 39{,}652$, $\alpha(C_7^{\sprod 10}) \ge 134{,}753$, and $\alpha(C_7^{\sprod 20}) \ge 18{,}184{,}254{,}657$. Finally, we formalize and prove universal obstruction theorems---including the non-Perron barrier for $\vartheta(C_7)^d$, the complement-duality bottleneck ($\vartheta(C_7)\vartheta(\overline{C_7})=7$), universal higher-order clique-tensor partition- and slice-rank collapse ($\pr,\sr \ge \minrk_{\overline{\FF}} \ge 3.5$ for all $m \ge 2$ and all fields $\FF$), quantum/sheaf/polymatroid collapses, slice-potential barriers, and finite-state delayed-separation SFT symmetry---isolating the narrow mathematical cracks where any resolution of $\Theta(C_7) < \vartheta(C_7)$ must live.
+\end{abstract}
+
+%======================================================================
+\section{Introduction and Certified State of \texorpdfstring{$\Theta(C_7)$}{Theta(C7)}}
+\label{sec:intro}
+%======================================================================
+
+In 1956, Shannon~\cite{shannon1956} introduced the zero-error capacity of a discrete memoryless channel as the asymptotic growth rate of the independence number under strong graph products:
+\begin{equation}
+  \Theta(G) \;:=\; \sup_{d \ge 1} \alpha(G^{\sprod d})^{1/d} \;=\; \lim_{d \to \infty} \alpha(G^{\sprod d})^{1/d},
+  \label{eq:shannon-def}
+\end{equation}
+where $G \sprod H$ has vertex set $V(G) \times V(H)$ and distinct vertices $(u_1, v_1), (u_2, v_2)$ are adjacent iff for each coordinate they are equal or adjacent. Shannon resolved every graph on at most five vertices except the $5$-cycle $C_5$, which Lov\'asz~\cite{lovasz1979} famously settled in 1979 by introducing the semidefinite theta function $\vartheta(G)$ and proving $\Theta(C_5) = \vartheta(C_5) = \sqrt{5}$. Every even cycle satisfies $\Theta(C_{2k}) = k$, leaving $C_7$ as the smallest cycle---and one of the simplest vertex-transitive graphs---whose Shannon capacity remains unknown seventy years after~\cite{shannon1956}.
+
+Over the past half-century, finite-power packings and recursive constructions have steadily raised the lower bound on $\Theta(C_7)$~\cite{baumert1971,vesel2002,polak2019,itty2026,gao2026,buys2026,tandon2026}, while Lov\'asz's upper bound $\vartheta(C_7) = \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394$ has withstood all algebraic and conic sharpenings~\cite{haemers1979,schrijver1979,bukh2019,zuiddam2019}. At the same time, modern computer-assisted proofs at high dimensions ($d \ge 200$) manipulate cardinalities exceeding $10^{300}$ and rely on subtle recursive invariants, making strict control of the trusted computing base (TCB) essential.
+
+\subsection{Three-Tier Epistemic Stratification}
+Throughout this paper, we maintain a strict separation between three verification tiers:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Tier I (Pure-Kernel Lean~4 Theorems):} Formally checked by the Lean~4.32.2 kernel against Mathlib~v4.32.2 (\leanid{autoImplicit = false}) on the canonical target \leanid{SimpleGraph.cycleGraph 7} and textbook strong powers \leanid{strongPowPi}. All Tier~I proofs depend solely on the three standard axioms \leanid{\{propext, Classical.choice, Quot.sound\}}, with zero \leanid{sorry}, zero \leanid{admit}, zero custom \leanid{axiom}, zero \leanid{partial}, and zero \leanid{native\_decide}/\leanid{Lean.ofReduceBool}.
+  \item \textbf{Tier II (Exact Zero-Float C++/Python/SAT Computations):} Results verified by deterministic standalone C++17, exact-integer Python, SAT/LRAT, or CP-SAT solvers outside the Lean~4 kernel (e.g., exhaustive $N=113$ refutation of $C_7^{\sprod 4}$ and $\FF_3$-minrank UNSAT checks), explicitly labeled as unformalized computational results.
+  \item \textbf{Tier III (Analytic Theorems and Structural Barriers):} Mathematical proofs and obstruction analyses explaining why entire families of lower- and upper-bound relaxations collapse.
+\end{itemize}
+
+\subsection{Main Certified Results}
+Our primary Lean-certified asymptotic sandwich (exported in \leanid{ShannonC7/Main.lean}) confines $\Theta(C_7)$ to an interval of width $\approx 0.05882906$:
+
+\begin{theorem}[Canonical Certified Sandwich for $\Theta(C_7)$ --- Tier I]
+\label{thm:main-sandwich}
+In the pure Lean~4 kernel (\leanid{c7\_shannonCapacity\_sandwich}, \leanid{c7\_upper\_rational}, \leanid{c7\_shannonCapacity\_tendsto}),
+\begin{equation}
+  \frac{3258838151461088}{1000000000000000} = 3.258838151461088 \;\le\; \Theta(C_7) \;\le\; \vartheta(C_7) = \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} < \frac{3317667207395}{1000000000000}.
+  \label{eq:main-sandwich}
+\end{equation}
+Moreover, $\lim_{d\to\infty} \alpha(C_7^{\sprod d})^{1/d} = \Theta(C_7)$ (matching~\eqref{eq:shannon-def}), and for every $d \ge 1$, $\alpha(C_7^{\sprod d})^{1/d} < \vartheta(C_7)$ strictly (\leanid{c7\_lovasz\_unattainable}).
+\end{theorem}
+
+Table~\ref{tab:lower-progression} compares our pure-kernel lower-bound progression against prior literature benchmarks. In addition to improving the asymptotic lower bound on $\Theta(C_7)$ by $+0.00097218$ over Polak--Schrijver~\cite{polak2019}, $+0.00001017$ over Buys--Polak--Zuiddam~v2~\cite{buys2026}, and $+0.00000553$ over Tandon~\cite{tandon2026}, our formalization and exact search campaign establish:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Core upper theory and Galois obstructions (Section~\ref{sec:core-upper}, Theorem~\ref{thm:cubic-galois}):} Kronecker-closed Lov\'asz certificates (\leanid{LovaszCert}), the cubic minimal polynomial $t^3 + 7t^2 - 49t + 49 = 0$, Galois unattainability, and the non-Perron barrier (\leanid{NonPerronBarrier.lean}).
+  \item \textbf{Asymptotic lower-bound hierarchy and complement $\overline{C_7}$ (Section~\ref{sec:lower-hierarchy}, Theorem~\ref{thm:w2b-hierarchy}, Theorem~\ref{thm:c7-compl-sandwich}):} Pure-kernel proof of Theorem~\ref{thm:main-sandwich} via \leanid{W2BLower}, plus $\alpha(\overline{C_7}^{\sprod 5}) \ge 35$ and $2036581869953041 / 10^{15} \le \Theta(\overline{C_7}) \le 1 + \sec(\pi/7)$ at $d=140$, strictly surpassing Bohman--Holzman~\cite{bohman2003} ($17^{1/4} \approx 2.030543185$).
+  \item \textbf{Finite-power sandwiches and pure-kernel records (Section~\ref{sec:finite-powers}):} Pure-kernel proofs of $\alpha(C_7) = 3$, $\alpha(C_7^{\sprod 2}) = 10$ (generalized to $\alpha(C_{2k+1}^{\sprod 2}) = k^2 + \lfloor k/2 \rfloor$ for all $k \ge 1$), $\alpha(C_7^{\sprod 3}) = 33$, $108 \le \alpha(C_7^{\sprod 4}) \le 114$, $367 \le \alpha(C_7^{\sprod 5}) \le 399$, $\alpha(C_7^{\sprod 6}) \ge 1{,}109$, $\alpha(C_7^{\sprod 8}) \ge 12{,}119$ (\leanid{Pow8Lower.lean}), $\alpha(C_7^{\sprod 9}) \ge 39{,}652$ (\leanid{Pow9Lower.lean}), $\alpha(C_7^{\sprod 10}) \ge 134{,}753$, and $\alpha(C_7^{\sprod 20}) \ge 18{,}184{,}254{,}657$ (\leanid{Pow20Lower.lean}).
+  \item \textbf{Universal obstruction taxonomy (Section~\ref{sec:barriers}):} Pure-kernel and analytic no-go theorems covering complement duality (\leanid{ComplementDuality.lean}), universal higher-order clique-tensor collapse (\leanid{HigherOrderPartitionRank.lean} for $\pr,\sr$ across all $m \ge 2$ and all fields $\FF$, plus analytic $\gr, F_\theta, \ar$), universal-field Haemers minrank lower bounds ($\minrk_{\FF}(C_7^{\sprod 2}) \ge 12$ and $\minrk_{\FF}(C_7^{\sprod 3}) \ge 35$ in Lean; $\ge 13$ and $\ge 43$ via Bukh--Cox), quantum/operator-system/sheaf/polymatroid collapses, slice-potential barriers, Lee--Yang/Fern\'andez--Procacci $3^{-d}$ scaling, and finite-state delayed-separation SFT collapses. Section~\ref{sec:crossref} provides the complete Theorem-to-Lean cross-reference table and reproducibility commands.
+\end{enumerate}
+
+\begin{table}[t]
+  \centering
+  \caption{Progression of asymptotic lower bounds on $\Theta(C_7)$ relative to prior literature and our pure-kernel Lean~4 hierarchy.}
+  \label{tab:lower-progression}
+  \small
+  \begin{tabular}{@{}l r l r p{4.8cm}@{}}
+    \toprule
+    Construction / Benchmark & Power $d$ & Code Size & Truncated Rate & Verification / Reference \\
+    \midrule
+    Single-letter code & $1$ & $3$ & $3.000000000000000$ & Lean~4 (\leanid{alpha\_c7\_pow1}) \\
+    Baumert et al.~\cite{baumert1971} & $2$ & $10$ & $3.162277660168379$ & Lean~4 (\leanid{alpha\_c7\_pow2}) \\
+    Baumert et al.~\cite{baumert1971} & $3$ & $33$ & $3.207534329995823$ & Lean~4 (\leanid{alpha\_c7\_pow3}) \\
+    Vesel--\v{Z}erovnik~\cite{vesel2002} & $4$ & $108$ & $3.223709795470525$ & Lean~4 (\leanid{alpha\_c7\_pow4\_ge}) \\
+    Polak--Schrijver~\cite{polak2019} & $5$ & $367$ & $3.257865966783660$ & Lean~4 (\leanid{c7\_lower\_polak\_schrijver}) \\
+    Itty et al.~\cite{itty2026} & $10$ & $134{,}753$ & $3.258020737293\phantom{000}$ & Lean~4 (\leanid{c7\_lower\_itty}) \\
+    Gao~\cite{gao2026} & $200$ & $103$ digits & $3.258789153908\phantom{000}$ & Lean~4 (\leanid{c7\_lower\_gao}) \\
+    Buys--Polak--Zuiddam v1~\cite{buys2026} & $200$ & $103$ digits & $3.258805369885465$ & Lean~4 (\leanid{c7\_lower\_bpz\_v1\_15}) \\
+    \leanid{FrontierLower} (\leanid{PartGadget}) & $220$ & $113$ digits & $3.258822357711717$ & Lean~4 (\leanid{c7\_lower\_frontier}) \\
+    \leanid{PortfolioLower} (\leanid{upg1FreeJ}) & $220$ & $113$ digits & $3.258827798879807$ & Lean~4 (\leanid{c7\_lower\_portfolio}) \\
+    Buys--Polak--Zuiddam v2~\cite{buys2026} & $500$ & $257$ digits & $3.258827985920007$ & External (\leanid{native\_decide}) \\
+    Tandon~\cite{tandon2026} & $500$ & explicit $d=500$ & $3.258832620353266$ & External preprint \\
+    \leanid{TandonLower} (M1 \leanid{HetGao}) & $620$ & $319$ digits & $3.258835618853760$ & Lean~4 (\leanid{c7\_lower\_m1}) \\
+    \leanid{ParityPeakLower} ($J_{10}^{++}$, unif.\ $T_5$) & $660$ & $339$ digits & $3.258838085571675$ & Lean~4 (\leanid{shannon\_capacity\_c7\_lower\_parity\_peak}) \\
+    \textbf{\leanid{W2BLower} ($J_{10}^{\mathrm{W2B}} + J_{15}^{\mathrm{W2B}}$)} & $\mathbf{660}$ & $\mathbf{339}$\textbf{ digits} & $\mathbf{3.258838151461088}$ & \textbf{Lean~4 (\leanid{shannon\_capacity\_c7\_lower\_w2b})} \\
+    \midrule
+    Lov\'asz upper bound $\vartheta(C_7)$~\cite{lovasz1979} & $\infty$ & spectral / SoS & $< 3.317667207395\phantom{000}$ & Lean~4 (\leanid{c7\_upper\_lovasz}, \leanid{c7\_upper\_rational}) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+As emphasized in \leanid{ShannonC7/Main.lean} (and summarized in Section~\ref{sec:intro}), the exact value of $\Theta(C_7)$ and the strict inequality $\Theta(C_7) < \vartheta(C_7)$ remain open, formalized respectively as \leanid{OpenQuestion\_ExactValue} and \leanid{OpenQuestion\_StrictGap}.
+
+%======================================================================
+\section{Core Formalization, Lov\'asz Upper Bound, and Galois Unattainability}
+\label{sec:core-upper}
+%======================================================================
+
+\subsection{Strong Powers, Canonical Isomorphisms, and Fekete Limit}
+In \leanid{ShannonC7/Defs.lean}, strong products $G \sprod H$ (\leanid{strongProd}), right-nested powers \leanid{strongPow G d} on \leanid{StrongPowV V d}, and textbook function-space powers \leanid{strongPowPi G d} on \leanid{Fin d -> V} are linked by the explicit graph isomorphism \leanid{strongPowEquivPi}. The Shannon capacity \leanid{shannonCapacity G} is defined as $\sup \{ \alpha(G^{\sprod d})^{1/d} : d \ge 1 \}$ (\leanid{sSup (shannonSet G)}). In \leanid{ShannonC7/CycleC7.lean}, the decidable cycle \leanid{C7} on \leanid{ZMod 7} is proven isomorphic to both Mathlib's \leanid{SimpleGraph.cycleGraph 7} (\leanid{c7IsoCycleGraph}) and \leanid{SimpleGraph.circulantGraph \{1\}} (\leanid{c7IsoCirculant}). Using Mathlib's submultiplicativity infrastructure, \leanid{ShannonC7/Fekete.lean} establishes Fekete's limit equivalence \leanid{shannonCapacity\_tendsto}, specialized to $C_7$ as \leanid{c7\_shannonCapacity\_tendsto}.
+
+\subsection{Kronecker-Closed Lov\'asz Certificates and Odd-Cycle Upper Bounds}
+In \leanid{ShannonC7/Lovasz.lean}, a certificate \leanid{LovaszCert G beta} packages a real symmetric matrix $W \succeq 0$ with $W_{vv} \le 1$ for all $v$ and $W_{uv} = 0$ on non-edges, together with a proof of $\alpha(G) \le \beta^{-1}$ (\leanid{LovaszCert.indepNum\_le}) closed under Kronecker products (\leanid{LovaszCert.prod}, \leanid{LovaszCert.pow}). This yields \leanid{shannonCapacity\_le\_of\_cert} without invoking external SDP solvers or unverified floating-point duality.
+
+In \leanid{ShannonC7/LovaszC7.lean}, an explicit rank-$4$ Fourier sum-of-squares certificate \leanid{c7LovaszCert} proves \leanid{c7\_upper\_lovasz}:
+\[
+  \Theta(C_7) \;\le\; \leanid{lovaszThetaC7} \;:=\; \frac{7\cos(\pi/7)}{1+\cos(\pi/7)}.
+\]
+The same module formalizes the exact capacity of the pentagon (\leanid{c5\_shannonCapacity\_eq\_sqrt\_five}: $\Theta(C_5) = \sqrt{5}$), general odd-cycle upper bounds (\leanid{oddCycle\_upper\_lovasz} for all $C_{2k+1}$, $k \ge 1$), and complement upper bounds (\leanid{c7\_compl\_upper\_lovasz}: $\Theta(\overline{C_7}) \le 1 + \sec(\pi/7)$).
+
+\subsection{Cubic Minimal Polynomial, Galois Unattainability, and Non-Perron Barrier}
+To obtain rational bounds without transcendental approximations of $\pi$ and to prove strict unattainability at every finite power, \leanid{ShannonC7/CubicBounds.lean} and \leanid{ShannonC7/NonPerronBarrier.lean} establish the algebraic arithmetic of $\vartheta(C_7)$:
+
+\begin{theorem}[Cubic Minimal Polynomial, Galois Unattainability, and Non-Perron Barrier --- Tier I]
+\label{thm:cubic-galois}
+Let $c = \cos(\pi/7)$ and $\vartheta = \leanid{lovaszThetaC7} = \frac{7c}{1+c}$.
+\begin{enumerate}[leftmargin=1.5em]
+  \item (\leanid{cos\_pi\_div\_seven\_cubic}, \leanid{lovaszThetaC7\_cubic}) $8c^3 - 4c^2 - 4c + 1 = 0$, and $\vartheta$ satisfies the irreducible rational cubic
+  \[
+    \vartheta^3 + 7\vartheta^2 - 49\vartheta + 49 = 0.
+  \]
+  \item (\leanid{c7\_upper\_rational}) For any rational $q \ge 3$ where $q^3 + 7q^2 - 49q + 49 > 0$, $\Theta(C_7) \le \vartheta < q$; in particular, $\Theta(C_7) < 3317667207395 / 1000000000000$.
+  \item (\leanid{lovaszThetaC7\_pow\_ne\_rat}, \leanid{c7\_lovasz\_unattainable}) For every $d \ge 1$ and $r \in \QQ$, $\vartheta^d \ne r$, because the Galois conjugate $\vartheta_{\mathrm{conj}} = \frac{7\cos(3\pi/7)}{1+\cos(3\pi/7)} \in (0, 3)$ shares the irreducible minimal polynomial $t^3 + 7t^2 - 49t + 49$ over $\QQ$ while $0 < \vartheta_{\mathrm{conj}} < \vartheta$. Consequently, for every finite power $d \ge 1$, $\alpha(C_7^{\sprod d})^{1/d} < \vartheta(C_7)$.
+  \item (\leanid{lovaszThetaC7\_pow\_not\_perron}, \leanid{no\_int\_matrix\_dominant\_eigenvalue\_lovaszThetaC7\_pow}) Because $t^3 + 7t^2 - 49t + 49$ also possesses a real root $\beta < -11$ (\leanid{exists\_lovaszCubic\_root\_lt\_neg\_eleven}), we have $\vartheta^d < |\beta^d|$ for every $d \ge 1$. Hence $\vartheta^d$ is never a Perron number, and \emph{no} integer matrix $M \in \ZZ^{n \times n}$ (such as the transfer matrix of any finite-state recursive or SFT construction) can have $\vartheta^d$ as its dominant real eigenvalue.
+\end{enumerate}
+\end{theorem}
+
+In addition, \leanid{ShannonC7/Haemers.lean} formalizes Haemers' matrix-rank upper bound~\cite{haemers1979} over an arbitrary field $\FF$ (\leanid{shannonCapacity\_le\_haemers\_rank}) via Kronecker powers of fitting matrices, and proves $\minrk_{\FF}(C_7) \ge 4$ (\leanid{haemers\_minrank\_c7\_ge\_four}).
+
+%======================================================================
+\section{Pure-Kernel Lower-Bound Hierarchy and Complement \texorpdfstring{$\overline{C_7}$}{C7-bar}}
+\label{sec:lower-hierarchy}
+%======================================================================
+
+\subsection{Pure-Kernel Radix-7 Trie Engine and Constructive Quotient Gadgets}
+Because independent sets in $C_7^{\sprod d}$ for $d \in \{5, 6, 10, 15\}$ must be checked inside the Lean~4 kernel without \leanid{native\_decide}, \leanid{ShannonC7/TrieVerifier.lean} implements an inductive $7$-ary trie \leanid{Trie7 d} with Boolean procedures \leanid{Trie7.isIndep}, \leanid{Trie7.disjoint}, and neighborhood-separation checks proved sound against \leanid{SimpleGraph.IsIndepSet}. Combined with \leanid{Decimal.le\_shannonCapacity\_of\_nat\_pow} ($num^d \le den^d \cdot N \implies num/den \le \Theta(G)$), large-dimension witnesses reduce to kernel \leanid{by rfl} / \leanid{decide} checks on compressed DAGs and substitution tables.
+
+Our lower-bound hierarchy progresses through three successive structural generalizations of recursive code composition:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{\leanid{ValidTuple} and \leanid{HeteroGadget} (\leanid{ValidTuple.lean}, \leanid{HeteroLayered.lean}):} Formalizes the constructive product $\tau_1 \star \tau_2$ (\leanid{ValidTuple.star}) and asymmetric terminal recursion, certifying Itty et al.~\cite{itty2026} ($d=10$, $134{,}753$), Gao~\cite{gao2026} ($d=200$, $3.258789153908$), and BPZ~v1~\cite{buys2026} ($d=200$, $3.258805369885465$).
+  \item \textbf{\leanid{AuxPartition} / \leanid{PartGadget} and Free-$J$ Portfolio Upgrading (\leanid{FrontierLower.lean}, \leanid{PortfolioLower.lean}):} Decouples the auxiliary set into $(O, H, V)$ satisfying only opposite-port avoidance, removing the $H \subseteq N[P_0], V \subseteq N[P_1]$ restriction that previously trapped auxiliary sizes at $367^k$. The upgrading operator \leanid{prodXupg1} maps an $11$-node shared DAG to a $113$-digit independent set in $C_7^{\sprod 220}$ (\leanid{c7\_lower\_frontier}: $3258822357711717 / 10^{15}$), while decoupled free-$J$ upgrading (\leanid{AuxPartition.upg1FreeJ}) with $\Gamma_6^{\sprod 3}$ and $\Gamma_6^{\sprod 4}$ pullbacks raises $d=220$ to $3258827798879807 / 10^{15}$ (\leanid{c7\_lower\_portfolio}).
+  \item \textbf{Multi-Layer Heterogeneous Substitution \leanid{HetGao} over $7$-Letter Codes (\leanid{LayeredSubstLower.lean}--\leanid{W2BLower.lean}):} Working over the $7$-letter port-state alphabet $\{B, N, A, D, O, H, V\}$ with multi-arity substitution tables (\leanid{S2a}, \leanid{S3b}, \leanid{K4a}, \leanid{T2a}, \leanid{T3b}, \leanid{C4a}), we verify intermediate cardinalities and recursively build $d=620$ and $d=660$ witnesses.
+\end{enumerate}
+
+\subsection{From \texorpdfstring{\leanid{TandonLower} ($d=620$) and \leanid{ParityPeakLower} ($d=660$) to \leanid{W2BLower} ($d=660$)}{TandonLower, ParityPeakLower, and W2BLower}}
+In \leanid{ShannonC7/TandonLower.lean} (building on \leanid{LayeredSubstLower.lean} and \leanid{TandonDataLower.lean}), certifying in-kernel base counts $C_1 = 27{,}488$, $C_2 = 12{,}839{,}823$, and $C_4 = 841{,}760{,}069{,}965{,}664$ and composing \leanid{K4a(S3b(R40\_s0, R65\_s1, R50\_s2)\^{}4)} constructs the $319$-digit independent set \leanid{m620Card} in $C_7^{\sprod 620}$, proving \leanid{c7\_lower\_m1} ($3258835618853760 / 10^{15}$), which strictly beats BPZ~v2 (\leanid{c7\_lower\_m1\_gt\_bpz\_v2}) and Tandon (\leanid{c7\_lower\_m1\_gt\_tandon}).
+
+In \leanid{ShannonC7/ParityPeakLower.lean} (with \leanid{J10ppDataLower.lean} and \leanid{ParityPeakDataLower.lean}), certifying the $134{,}753$-vertex parity-peak $J_{10}^{++}$ core via $90$ pairwise-separated rectangles ($C_1 = 27{,}488$, $|J_{10}^{++} \cap \mathrm{IN}| = 107{,}265$, $C_3 = 14{,}046{,}705$, $C_4 = 842{,}152{,}880{,}291{,}812$, $C_5 = 44{,}533{,}418{,}777{,}857{,}086{,}691{,}200$) under uniform $T_5$ inside \leanid{K4a(S3b(R35\_B, R70\_B, R60\_B)\^{}4)} constructs a $339$-digit witness \leanid{m660Card} in $C_7^{\sprod 660}$, proving \leanid{shannon\_capacity\_c7\_lower\_parity\_peak} ($3258838085571675 / 10^{15}$).
+
+Finally, \leanid{ShannonC7/W2BLower.lean} (with \leanid{W2BJ10Data.lean} and \leanid{W2BJ15Data.lean}) upgrades \emph{both} finite cores simultaneously:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{$d=10$ core $J_{10}^{\mathrm{W2B}}$ ($134{,}753$ vertices):} $86$ \leanid{st10}-split pairwise-separated $5\mathrm{D} \times 5\mathrm{D}$ rectangles over $152$ \leanid{Trie7 5} sets ($19$ OUT rectangles totaling $C_1 = 27{,}488$, $13$ IN-not-$X_1$ totaling $p_1 = 104{,}785$, and $54$ IN-in-$X_1$ totaling $p_3 = 2{,}480$, giving $|J_{10}^{\mathrm{W2B}} \cap \mathrm{IN}| = 107{,}265$).
+  \item \textbf{$d=15$ core $J_{15}^{\mathrm{W2B}}$ ($49{,}496{,}279$ vertices, $\Gamma_{15}^3$):} $339$ \leanid{blockPi15} triples over $15$ $G_{15}$ tries with clean count $12{,}843{,}088$ under $(T_0, T_4, T_4)$ and $36{,}653{,}191$ internal vertices.
+\end{itemize}
+Evaluating the kernel-checked histogram pipeline yields $C_2 = 12{,}839{,}823$, $C_3 = 14{,}046{,}885$, $C_4 = 842{,}153{,}256{,}554{,}016$, and $C_5 = 44{,}533{,}437{,}908{,}687{,}626{,}600{,}716$, constructing the $339$-digit witness \leanid{m660Card\_w2b} in $C_7^{\sprod 660}$.
+
+\begin{theorem}[W2-B Lower-Bound Record and Hierarchy --- Tier I]
+\label{thm:w2b-hierarchy}
+In \leanid{ShannonC7/W2BLower.lean} and \leanid{ShannonC7/Main.lean}, \leanid{shannon\_capacity\_c7\_lower\_w2b} proves
+\[
+  \frac{3258838151461088}{1000000000000000} \;\le\; \Theta(C_7),
+\]
+sharp at $15$ decimals (\leanid{c7\_lower\_w2b\_sharp}: $10^{15\cdot 660}\cdot \leanid{m660Card\_w2b} < (3258838151461089)^{660}$), and \leanid{c7\_lower\_hierarchy\_w2b} certifies the strict chain
+\[
+  \leanid{FrontierLower} < \leanid{PortfolioLower} < \leanid{TandonLower} < \leanid{ParityPeakLower} < \leanid{W2BLower}.
+\]
+\end{theorem}
+
+\subsection{Complement \texorpdfstring{$\overline{C_7}$}{C7-bar} Lower-Bound Breakthrough}
+\label{sec:complement}
+For the complement $7$-cycle $\overline{C_7}$, Bohman and Holzman~\cite{bohman2003} showed $\alpha(\overline{C_7}^{\sprod 4}) \ge 17$, giving $\Theta(\overline{C_7}) \ge 17^{1/4} \approx 2.030543185$. In \leanid{ShannonC7/ComplementLower.lean}, we certify a non-orbit $35$-word independent set in $\overline{C_7}^{\sprod 5}$ (\leanid{alpha\_c7\_compl\_pow5\_ge\_35}, giving $35^{1/5} \approx 2.036168005$ via \leanid{c7\_compl\_lower\_35}), extract a $5$-dimensional \leanid{PartGadget} with profile $(35, 1, 35, 23, 7, 5)$, and lift it via an $8$-node \leanid{prodStd} / \leanid{prodXupg1} DAG to $d = 140$ (\leanid{complFrontierCard}).
+
+\begin{theorem}[Certified Sandwich for $\Theta(\overline{C_7})$ --- Tier I]
+\label{thm:c7-compl-sandwich}
+In \leanid{ShannonC7/ComplementLower.lean} and \leanid{ShannonC7/Main.lean} (\leanid{c7\_compl\_sandwich}, \leanid{c7\_compl\_sandwich\_gt\_bh}),
+\[
+  17^{1/4} \;<\; \frac{2036581869953041}{1000000000000000} \;=\; 2.036581869953041 \;\le\; \Theta(\overline{C_7}) \;\le\; 1 + \sec(\pi/7) \;\approx\; 2.109916264175.
+\]
+\end{theorem}
+
+%======================================================================
+\section{Finite-Power Bounds and Pure-Kernel Records (\texorpdfstring{$d = 1 \dots 20$}{d = 1..20})}
+\label{sec:finite-powers}
+%======================================================================
+
+Table~\ref{tab:finite-powers} summarizes all finite-power bounds established across the repository and Sprint~4 exact-search campaign, clearly distinguishing our pure-kernel Lean~4 theorems (Tier~I) from unformalized C++/exact-integer refutations and witnesses (Tier~II).
+
+\begin{table}[t]
+  \centering
+  \caption{Finite-power independence numbers $\alpha(C_7^{\sprod d})$: Tier~I Lean~4 certified bounds and Tier~II exact-integer C++ refutations and witnesses.}
+  \label{tab:finite-powers}
+  \footnotesize
+  \begin{tabular}{@{}r p{5.8cm} l p{4.2cm}@{}}
+    \toprule
+    Power $d$ & Certified Range / Bound & Rate $\alpha^{1/d}$ & Tier / Source \\
+    \midrule
+    $1$ & $\alpha(C_7) = 3$ (exact) & $3.0000000000$ & Tier I (\leanid{alpha\_c7\_pow1}) \\
+    $2$ & $\alpha(C_7^{\sprod 2}) = 10$ (exact) & $3.1622776602$ & Tier I (\leanid{alpha\_c7\_pow2}) \\
+    $3$ & $\alpha(C_7^{\sprod 3}) = 33$ (exact) & $3.2075343300$ & Tier I (\leanid{alpha\_c7\_pow3}) \\
+    $4$ & $108 \le \alpha(C_7^{\sprod 4}) \le 114$ & $[3.223710,\, 3.267589]$ & Tier I (\leanid{c7\_pow4\_sandwich}) \\
+        & $\alpha(C_7^{\sprod 4}) \le 112$ (exhaustive $N=113$ refutation) & $\le 3.253166$ & Tier II (\texttt{n113\_solver.cpp}) \\
+    $5$ & $367 \le \alpha(C_7^{\sprod 5}) \le 399$ & $[3.257866,\, 3.312798]$ & Tier I (\leanid{c7\_pow5\_sandwich}) \\
+        & $\alpha(C_7^{\sprod 5}) \le 392$ (from $\alpha_4 \le 112$) & $\le 3.301081$ & Tier II + Tier I bridge \\
+    $6$ & $\alpha(C_7^{\sprod 6}) \ge 1{,}109$ & $\ge 3.2172780133$ & Tier I (\leanid{c7\_pow6\_lower}) \\
+    $8$ & $\alpha(C_7^{\sprod 8}) \ge 12{,}119$ ($+8$ over $33 \times 367$) & $\ge 3.2391670664$ & Tier I (\leanid{alpha\_c7\_pow8\_ge\_12119}) \\
+        & $\alpha(C_7^{\sprod 8}) \ge 12{,}127$ (relaxed $Q_H \not\perp Q_V$) & $\ge 3.2394342693$ & Tier II (Sprint~4 exact-verified) \\
+    $9$ & $\alpha(C_7^{\sprod 9}) \ge 39{,}652$ ($+16$ over $108 \times 367$) & $\ge 3.2427864091$ & Tier I (\leanid{alpha\_c7\_pow9\_ge\_39652}) \\
+        & $\alpha(C_7^{\sprod 9}) \ge 39{,}660$ ($|R|=4$, $107/108$ kept) & $\ge 3.2428590969$ & Tier II (Sprint~4 exact-verified) \\
+    $10$ & $\alpha(C_7^{\sprod 10}) \ge 134{,}753$ & $\ge 3.2580207373$ & Tier I (\leanid{alpha\_c7\_pow10\_ge\_134753}) \\
+    $11$ & $\alpha(C_7^{\sprod 11}) \ge 407{,}155$ ($+152$ over $1{,}109 \times 367$) & $\ge 3.2357738516$ & Tier II (Sprint~4 exact-verified) \\
+    $12$ & $\alpha(C_7^{\sprod 12}) \ge 1{,}352{,}834$ ($+72$ over $3{,}686 \times 367$) & $\ge 3.2429260284$ & Tier II (Sprint~4 exact-verified) \\
+    $13$ & $\alpha(C_7^{\sprod 13}) \ge 4{,}450{,}641$ ($+2{,}968$ over $12{,}111 \times 367$) & $\ge 3.2465128063$ & Tier II (Sprint~4 exact-verified) \\
+    $14$ & $\alpha(C_7^{\sprod 14}) \ge 14{,}555{,}236$ ($+2{,}952$ over $39{,}636 \times 367$) & $\ge 3.2482109963$ & Tier II (Sprint~4 exact-verified) \\
+    $20$ & $\alpha(C_7^{\sprod 20}) \ge 18{,}184{,}254{,}657$ ($+3{,}698{,}754$ over $\Gamma_{15}^4$) & $\ge 3.2582527857$ & Tier I (\leanid{alpha\_c7\_pow20\_ge\_18184254657}) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Exact Small Powers and Pure-Kernel Refutations ($d \le 5$)}
+In \leanid{ShannonC7/StructuralBounds.lean}, slice double-counting generalizes to all odd cycles (\leanid{oddCycle\_pow2\_indepNum}, \leanid{oddCycle\_pow2\_indepNum\_eq\_div}), proving $\alpha(C_{2k+1}^{\sprod 2}) = k^2 + \lfloor k/2 \rfloor = \lfloor k(2k+1)/2 \rfloor$ for every $k \ge 1$ (giving $1, 5, 10, 18, 27$ for $k=1,\dots,5$).
+
+For $d = 3$, \leanid{ShannonC7/AlphaC7Cube.lean} formalizes from scratch the exact equality $\alpha(C_7^{\sprod 3}) = 33$ (\leanid{alpha\_c7\_pow3}, first proved computationally in~\cite{vesel2002,polak2019}). Every subset of $C_7^{\sprod 2}$ is encoded as a $49$-bit \leanid{Nat} with SWAR popcount, all $980$ independent sets of size $10$ are classified into $3$ orbits under $\Aut(C_7^{\sprod 2})$ ($|\Aut|=392$), $2{,}016$ common-forbidden tables $C_1(X), C_2(X)$ are verified by \leanid{rfl}, and any hypothetical independent set of size $\ge 34$ is reduced to four centered $7$-slice profile families refuted via $3$-square clique covers and sparse integer \leanid{Grid49} Farkas duals.
+
+For $d = 4$ and $d = 5$, \leanid{ShannonC7/FinitePowerUpper.lean} proves the conditional slice double-counting bridge $\alpha(C_7^{\sprod 4}) \le k \implies \alpha(C_7^{\sprod 5}) \le \lfloor 7k/2 \rfloor$ (\leanid{alpha\_c7\_pow5\_le\_of\_pow4}) alongside baselines $\alpha(C_7^{\sprod 4}) \le 115$ and $\alpha(C_7^{\sprod 5}) \le 401$. \leanid{ShannonC7/AlphaC7Quad.lean} then refutes $N = 115$ in the pure Lean~4 kernel via the $33$-band reduction \leanid{c7QuadIsoPi}, $60$-bit SWAR CSP verification (\leanid{checkCspBS\_sound}), and Orbit~\#206 ($|\mathrm{Stab}| = 3$) dihedral symmetry (\leanid{QuadSlices.pop\_le\_114}), establishing
+\[
+  108 \;\le\; \alpha(C_7^{\sprod 4}) \;\le\; 114 \quad (\leanid{c7\_pow4\_sandwich}), \qquad 367 \;\le\; \alpha(C_7^{\sprod 5}) \;\le\; 399 \quad (\leanid{c7\_pow5\_sandwich}).
+\]
+Outside Lean~4 (Tier~II), an exhaustive $C_{7}^{\sprod 3}$-orbit-anchored C++17 solver (\texttt{n113\_solver.cpp}, covering all $38$ canonical $d=7$ profiles across $2{,}032/2{,}032$ checkpoints with $0$ unresolved) refutes $N=113$, giving the unformalized bounds $\alpha(C_7^{\sprod 4}) \le 112$ and $\alpha(C_7^{\sprod 5}) \le 392$.
+
+\subsection{Pure-Kernel Split-Port Records (\texorpdfstring{$d = 6, 8, 9, 10, 20$}{d = 6, 8, 9, 10, 20}) and Tier-II Frontier}
+For $d = 6$, \leanid{ShannonC7/Pow6Lower.lean} certifies a $1{,}109$-word independent set via \leanid{Trie7 6} (\leanid{alpha\_c7\_pow6\_ge\_1109}, \leanid{c7\_pow6\_lower}), strictly exceeding $3 \times 367 = 1{,}101$. For $d \in \{8, 9, 10, 20\}$, \leanid{Pow8Lower.lean}, \leanid{Pow9Lower.lean}, and \leanid{Pow20Lower.lean} develop a compositional pure-kernel \leanid{SepFamily} engine (\leanid{SepFamily.blockUnion}, \leanid{SepFamily.listUnion}, \leanid{SepFamily.compose}, and \leanid{sepFamilyOfTrie7}) avoiding flat tuple expansion:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{$d = 8$ ($\alpha \ge 12{,}119$, \leanid{Pow8Lower.lean}):} Combining the $5$-dimensional $7$-letter gadget \leanid{g5SepFamily} (cardinalities $[359, 322, 19, 26, 8, 8, 8]$) with the $3$-dimensional split-port gadget \leanid{g3SepFamily} ($[31, 29, 1, 2, 2, 2, 2]$, losing only $1$ vertex of $I_3(33)$ under $D_7 \wr S_3$) via \leanid{blockUnion} certifies \leanid{alpha\_c7\_pow8\_ge\_12119}, adding $+8$ over $33 \times 367 = 12{,}111$.
+  \item \textbf{$d = 9$ ($\alpha \ge 39{,}652$, \leanid{Pow9Lower.lean}):} Walking the $108$-word $(1,1)/(2,2)$-swap manifold of $C_7^{\sprod 4}$ raised the $1$-tight boundary count $|Q_{1\text{-tight}}|$ from $4$ to $11$, yielding \leanid{g4SepFamily} with profile $[106, 99, 7, 2, 2, 2, 2]$ (zero lost vertices). Packing against \leanid{g5SepFamily} certifies \leanid{alpha\_c7\_pow9\_ge\_39652}, adding $+16$ over $108 \times 367 = 39{,}636$.
+  \item \textbf{$d = 10$ and $d = 20$ ($\alpha \ge 134{,}753$ and $\alpha \ge 18{,}184{,}254{,}657$, \leanid{Pow20Lower.lean}):} Composing $5$-dimensional $19$-letter realizations under \leanid{sep19} via \leanid{SepFamily.compose} produces \leanid{g10aSepFamily}, whose \leanid{listUnion} over $[0, 16, 17, 18]$ re-certifies \leanid{alpha\_c7\_pow10\_ge\_134753} and whose $49$-block \leanid{blockUnion} certifies \leanid{alpha\_c7\_pow20\_ge\_18184254657} ($+3{,}698{,}754$ over $\Gamma_{15}^4 = 18{,}180{,}555{,}903$, rate $\ge 3.2582527857$).
+\end{itemize}
+
+%======================================================================
+\section{Universal Obstructions and Structural Barrier Theorems}
+\label{sec:barriers}
+%======================================================================
+
+A central outcome of our program is a ranked map of structural obstructions explaining why dozens of candidate upper- and lower-bound techniques fail to separate $\Theta(C_7)$ from $[3.2588381515,\, \vartheta(C_7)]$. All upper-bound candidates were audited against an $8$-graph and $10$-product-pair obstruction testbed (\texttt{K2}, \texttt{C5}, \texttt{Gilbert32}, \texttt{Haemers27}, \texttt{Schlafli27}, \texttt{C7}, \texttt{C7\_compl}, \texttt{C7\_sq}) enforcing four necessary gates: \textbf{G1} ($\alpha \le F \le \bar{\chi}$), \textbf{G2} ($\boxtimes$-submultiplicativity), \textbf{G3} (proper separation on Haemers--Schl\"afli pairs), and \textbf{G4} (strict improvement $F(C_7) < \vartheta(C_7)$). Key benchmark separations are certified in \leanid{ShannonC7/StructuralBounds.lean}:
+\begin{itemize}[leftmargin=1.5em]
+  \item \leanid{gilbert32\_schrijver\_fails\_submult}: Schrijver's $\vartheta'$~\cite{schrijver1979} satisfies $\vartheta'(G_{32}) = 4$ while $\alpha(G_{32}^{\sprod 2}) \ge 20 > 16 = \vartheta'(G_{32})^2$, proving $\vartheta'$ is not $\boxtimes$-submultiplicative.
+  \item \leanid{haemers27\_haemers\_beats\_lovasz}, \leanid{schlafli27\_exact}, \leanid{haemers27\_schlafli27\_gate\_g3}: For the strongly regular Haemers graph $H_{27}$ and Schl\"afli graph $S_{27}$, $\Theta(H_{27}) \le \minrk_{\FF}(H_{27}) \le 7 < 9 = \vartheta(H_{27})$ and $\alpha(S_{27}) = \Theta(S_{27}) = \vartheta(S_{27}) = 3$, while $\Theta(H_{27})\Theta(S_{27}) \le 21 < 27$.
+  \item \leanid{lexIndepBlowup\_indepNum}, \leanid{exists\_lexBlowup\_cliqueCover\_of\_fracCliqueCover}: Formalizes Rosenfeld's~\cite{rosenfeld1967} $k$-fold lexicographic-blowup equivalence for the fractional clique cover number ($\bar{\chi}_f(C_7) = 7/2$, $\bar{\chi}_f(\overline{C_7}) = 7/3$).
+\end{itemize}
+
+\subsection{Rank 1 (Universal Upper Wall): Complement-Duality Bottleneck}
+\begin{theorem}[Complement-Duality Bottleneck --- Tier I]
+\label{thm:complement-duality}
+In \leanid{ShannonC7/StructuralBounds.lean} and \leanid{ShannonC7/ComplementDuality.lean}, \leanid{indepNum\_c7\_prod\_compl\_ge\_seven} proves $\alpha(C_7 \sprod \overline{C_7}) \ge 7$ (via the diagonal independent set $\{(i,i) : i \in \ZZ_7\}$) and \leanid{lovaszThetaC7\_mul\_compl} proves $\vartheta(C_7)\vartheta(\overline{C_7}) = 7$ (complementing Theorem~\ref{thm:c7-compl-sandwich} in Section~\ref{sec:complement}). Consequently, for any \leanid{SubmultGraphFunctional} $F$ satisfying $F(G) \ge \alpha(G)$ and $F(G \sprod H) \le F(G)F(H)$, \leanid{complement\_duality\_bottleneck} proves that $F(C_7) < \vartheta(C_7)$ forces
+\[
+  F(\overline{C_7}) \;>\; \vartheta(\overline{C_7}) \;=\; 1 + \sec(\pi/7) \;\approx\; 2.109916264,
+\]
+and \leanid{no\_functional\_le\_lovasz\_beats\_c7} proves that no submultiplicative functional dominated by \leanid{lovaszTheta} on finite nonempty graphs can achieve $F(C_7) < \vartheta(C_7)$.
+\end{theorem}
+Thus \emph{any} relaxation globally bounded above by $\vartheta$---including all SDP tightenings, coherent/non-signaling quantum capacities, and cellular sheaf SDPs that do not exceed $\vartheta$ on $\overline{C_7}$---is algebraically barred from beating $\vartheta(C_7)$.
+
+\subsection{Rank 2 (Universal Tensor/Polynomial Wall): Higher-Order Clique-Tensor Collapse}
+By the Bukh--Cox fractional Haemers bound~\cite{bukh2019} formalized over every field $\FF$ in \leanid{ShannonC7/StructuralBounds.lean} (\leanid{fracHaemers\_oddCycle}, \leanid{fracHaemers\_c7}, \leanid{lovaszThetaC7\_lt\_fracHaemers\_c7}), $\mathcal{H}_f^{\FF}(C_7) = 7/2 > \vartheta(C_7)$, forcing $\minrk_{\FF}(C_7^{\sprod k}) \ge \lceil (7/2)^k \rceil$. In \leanid{ShannonC7/MinrankLower.lean}, pure-kernel SAC refutations (\leanid{sac\_refutation\_sound}) certify universal-field lower bounds
+\[
+  \minrk_{\FF}(C_7^{\sprod 2}) \;\ge\; 12 \;>\; \vartheta(C_7)^2 \quad (\leanid{haemers\_minrank\_c7\_pow2\_ge\_twelve}), \qquad
+  \minrk_{\FF}(C_7^{\sprod 3}) \;\ge\; 35 \quad (\leanid{haemers\_minrank\_c7\_pow3\_ge\_thirtyfive})
+\]
+over \emph{every} field $\FF$ (with Tier~II CaDiCaL SAT/LRAT tightening $\minrk_{\FF_3}(C_7^{\sprod 2}) \ge 13$ and $\minrk_{\FF_2}(C_7^{\sprod 3}) \ge 36$, and Bukh--Cox yielding $\ge 13$ and $\ge 43$ over all fields and division algebras).
+
+A natural escape attempt is to replace matrix rank ($m=2$) by higher-order ($m \ge 3$) tensor ranks---Tao's slice rank $\sr$~\cite{tao2016}, Naslund's partition rank $\pr$~\cite{naslund2020}, Kopparty--Moshkovitz--Zuiddam's geometric rank $\gr$~\cite{kopparty2023}, Christandl--Vrana--Zuiddam's quantum functionals $F_\theta$~\cite{christandl2023}, or finite-field analytic rank $\ar$~\cite{moshkovitz2024}---since on cap sets $m \ge 3$ tensor ranks succeed even when every $2$-flattening has maximal rank. The following universal collapse theorems completely close this $K = \exp(\Omega(d))$ loophole:
+
+\begin{theorem}[Universal Clique-Tensor Rank Collapse for All $m \ge 2$ and All Fields --- Tier I + III]
+\label{thm:higher-tensor-collapse}
+Let $G=(V,E)$ be a graph on $n$ vertices, $\FF$ any field with algebraic closure $\overline{\FF}$, and $T \in (\FF^n)^{\otimes m}$ ($m \ge 2$) \emph{any} clique tensor fitting $G$ (\leanid{IsCliqueTensor G m T}: $T(u,\dots,u) \ne 0$ for all $u \in V$, and $T(v) = 0$ whenever $\mathrm{range}(v)$ is not a clique of $G$).
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Slice and partition rank (Tier I, \leanid{HigherOrderPartitionRank.lean}):} By induction on $m \ge 2$ over infinite fields (\leanid{cliqueTensor\_partitionRank\_le\_minrank\_infinite}) and base-change to \leanid{AlgebraicClosure F} (\leanid{cliqueTensor\_partitionRank\_ge\_minrank\_algClosure}, \leanid{cliqueTensor\_sliceRank\_ge\_minrank\_algClosure}),
+  \[
+    \sr_{\FF}(T) \;\ge\; \pr_{\FF}(T) \;\ge\; \pr_{\overline{\FF}}(T) \;\ge\; \minrk_{\overline{\FF}}(G).
+  \]
+  In particular, for every $m \ge 2$ and every field $\FF$, \leanid{c7\_cliqueTensor\_partitionRank\_ge\_four} proves $\pr_{\FF}(T) \ge 4$ on $C_7$, \leanid{c7\_pow2\_cliqueTensor\_partitionRank\_ge\_twelve} proves $\pr_{\FF}(T) \ge 12$ on $C_7^{\sprod 2}$, and \leanid{c7\_pow3\_cliqueTensor\_partitionRank\_ge\_thirtyfive} proves $\pr_{\FF}(T) \ge 35$ on $C_7^{\sprod 3}$ (and asymptotically $\tilde{S}_{\FF}(T) \ge \tilde{\pr}_{\FF}(T) \ge \tilde{\minrk}_{\overline{\FF}}(G) \ge 3.5 > \vartheta(C_7)$ by Bukh--Cox, Tier~III).
+  \item \textbf{Geometric rank (Tier III):} $\gr_{\overline{\FF}}(T) \ge \minrk_{\overline{\FF}}(G)$ and $\tilde{\gr}_{\overline{\FF}}(T) \ge \tilde{\minrk}_{\overline{\FF}}(G)$.
+  \item \textbf{Quantum functionals and Strassen support (Tier III):} Over $\CC$, $F_\theta(T) \ge \min_{\theta'} F_{\theta'}(T) = \tilde{S}_{\CC}(T) \ge \tilde{\minrk}_{\CC}(G)$; over any field $\FF$, $\zeta^\theta(T) \ge \tilde{\minrk}_{\overline{\FF}}(G)$.
+  \item \textbf{Analytic rank (Tier III):} Over any finite field $\FF_q$, via Moshkovitz--Zhu~\cite{moshkovitz2024}, $\tilde{\ar}_{\FF_q}(T) = \tilde{\pr}_{\FF_q}(T) \ge \tilde{\minrk}_{\overline{\FF}_q}(G) \ge 3.5$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof idea]
+For partition rank (and analogously via the Fiber and Affine Dimension Theorems for geometric rank), separate the $s_0$ pure $0 \mid [m]\setminus\{0\}$ slice terms $\sum_{i=1}^{s_0} a_i(v_0) B_i(v_1,\dots,v_{m-1})$ over $\overline{\FF}$, set $V_0 = \bigcap_{i=1}^{s_0} \ker a_i$, and consider the diagonal-slice fitting matrix $D_{v,u} := T(u,v,\dots,v)$. Partitioning $V(G)$ into $U := \{v : d_v \in V_0^\perp\}$ and $U^c = V \setminus U$, we have $\minrk_{\overline{\FF}}(G[U]) \le \codim(V_0) \le s_0$. Since $|\overline{\FF}| = \infty$, hyperplane avoidance picks $x_0^* \in V_0$ with $(D x_0^*)_v \ne 0$ for all $v \in U^c$, killing all $s_0$ slices and leaving a rescaled $(m-1)$-tensor $T'$ fitting $G[U^c]$ with $\pr_{\overline{\FF}}(T') \le \pr_{\overline{\FF}}(T) - s_0$. Induction on $m$ and vertex-partition subadditivity $\minrk_{\overline{\FF}}(G[U]) + \minrk_{\overline{\FF}}(G[U^c]) \ge \minrk_{\overline{\FF}}(G)$ conclude the proof.
+\end{proof}
+
+Explicit SAT/CP-SAT checks confirm $\operatorname{UNSAT}$ at $K = \minrk - 1$ for $C_5, C_7, C_9, C_5 \sqcup C_5$, and $C_5^{\sprod 2}$, while an explicit degree-$4$ Croot--Lev--Pach polynomial over $\FF_7$ yields asymptotic rate $6.156206$, and Gowers $U^k$ norms on $\FF_7^d$ are saturated at density $(7/2)^d$ by subgroup replacement.
+
+\subsection{Rank 3: Asymptotic Spectrum, Quantum, Sheaf, and Polymatroid Collapses}
+In \leanid{ShannonC7/AsymptoticSpectrumProbe.lean}, we formalize four core asymptotic-spectrum~\cite{zuiddam2019} obstructions in the pure Lean~4 kernel:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Lexicographic blowup invariance (\leanid{lovaszTheta\_lexIndepBlowup}):} $\vartheta(G[\overline{K_s}]) = s\,\vartheta(G)$ via \leanid{LovaszCert.lexIndepBlowup}.
+  \item \textbf{Projective-rank obstruction (\leanid{projRank\_ge\_lovaszTheta}, \leanid{projRank\_ge\_fracHaemers}, \leanid{projRank\_c7\_ge\_seven\_halves}):} Every projective representation \leanid{ProjRep C7 d r} satisfies $7/2 \le d/r$ and $\vartheta(C_7) \le d/r$.
+  \item \textbf{Schrijver collapse on $C_7$ (\leanid{pow\_schrijverTheta\_eq\_of\_nonneg\_primal}, \leanid{c7\_pow\_schrijverTheta\_eq}):} Because $C_7$ admits an entrywise non-negative Lov\'asz primal optimum \leanid{c7NonnegPrimal}, $\vartheta'(C_7^{\sprod d}) = \vartheta(C_7)^d$ for all $d \ge 1$.
+  \item \textbf{Vertex-transitive simplex collapse (\leanid{vrana\_vt\_simplex\_collapse}):} Any $\Aut(G)$-invariant Jensen-concave simplex functional on a vertex-transitive graph attains its maximum at the uniform distribution.
+\end{itemize}
+Across the Sprint~3 cross-disciplinary audit (Tier~III), four broader collapses close remaining upper-bound avenues:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Quantum channels and PPT/separable no-signaling:} Every CQ channel $x \mapsto \rho_x$ realizing $G$ satisfies Duan--Winter $\Upsilon(\{\supp(\rho_x)\}) \ge \vartheta(G)$ (via Hilbert--Schmidt vectors $v_x = P_x \sigma^{1/2}/\|P_x \sigma^{1/2}\|_F$), every CPTP-monotone minimax channel divergence (Umegaki, Petz/sandwiched R\'enyi $\alpha \ge 1/2$, Holevo $\chi$, $C_{EA}$, amortized extensions) is $\ge \log_2 \vartheta(G)$, and restricting no-signaling superchannels to PPT, $k$-extendible, or separable Choi matrices leaves $\Upsilon_{\mathrm{PPT}} \ge \vartheta(G)$.
+  \item \textbf{Operator systems and cellular sheaves (Tier I + III):} Levene--Paulsen--Todorov complexity satisfies $\kappa(\mathcal{S}_G) \ge \xi(\overline{G}) \ge \minrk_{\CC}(G)$, Paulsen's quantum clique cover satisfies $\bar{\chi}_q(G) \ge \vartheta(G)$, and block-minrank $\bmrk_r(C_7) = 3.5$. Moreover, \leanid{ShannonC7/SheafAndSFTBarriers.lean} (\leanid{sheaf\_block\_psd\_lovasz\_collapse}, Tier~I) proves in the pure Lean~4 kernel that every rank-$r$ ($r \ge 1$) block-PSD cellular sheaf certificate $M$ with $M_{\overline{E}} = 0$, $\sum_a M_{(v,a),(v,a)} \le r$, and $t M - J_V \otimes I_r \succeq 0$ satisfies $\vartheta(G) \le t$ (via pairing with $X^* \otimes \frac{1}{r} I_r$). The same module also formalizes integer Fano-plane octonions \leanid{OctZ} (\leanid{octonion\_nonassoc\_witness}, \leanid{octonion\_I3\_in\_O2\_exact}), exhibiting a $3 \times 2$ octonion factorization of $2 I_3$ impossible over any associative field.
+  \item \textbf{Polymatroid non-neighbor rank ($\pmrank$) and holographic LPs:} Abstracting matrix-column separation to arbitrary submodular polymatroids collapses $\pmrank(C_7)$ identically to $\bar{\chi}_f(C_7) = 3.5$ (even with Ingleton inequalities), and holographic submodular LPs on $C_7^{\sprod d}$ yield $\ge (7 \alpha(C_7^{\sprod (d-1)}))^{1/d} \ge 3.7645$ ($d \le 5$).
+  \item \textbf{Hom-complex equivariant cohomology and $\mathrm{Ind}(C_7^{\sprod d})$ homology:} Since $(3.258838, 3.317667) \cap \ZZ = \emptyset$, no $k=1$ integer topological index can separate $\Theta(C_7)$; exact $\FF_2$-Borel cohomology gives $\sw(\mathrm{Hom}(K_2, \overline{C_7})) + 2 = 3 < 3.258838$ (while $\ge 10 > 3^2$ on $C_7^{\sprod 2}$, violating~G2), and $H_2(\mathrm{Ind}(C_7);\ZZ) = 0$ shows top independent sets form no non-trivial homology cycles.
+\end{enumerate}
+
+\subsection{Rank 4 \& 5: Slice-Potential, StatMech, and Lower-Bound Quotient Ceilings}
+On the lower-bound and thermodynamic side:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Two-cycle slice-potential barrier (\leanid{ShannonC7/SlicePotentialBarrier.lean}, Tier~I):} \leanid{slicePotential\_barrier} and \leanid{c7\_slicePotential\_barrier\_pow1..3} prove that any $1$D unanchored cyclic slice-potential bound on $C_p \sprod G$ satisfies $(p/2)\,\alpha(G) \le p\,\mu$, attained tightly by \leanid{halfCardPotential} and specializing on $C_7, C_7^{\sprod 2}, C_7^{\sprod 3}$ to $21/2, 35, 231/2$.
+  \item \textbf{Asymptotic Fern\'andez--Procacci scaling and transfer cancellation (Tier~III):} In $N(0) = \{-1,0,1\}^d \setminus \{0\}$, a $1 - (7/9)^d \to 1$ fraction of pairs are independent, forcing $I(N(0), u) \sim e^{(3^d - 1)u}$ and cluster-expansion radius~\cite{fernandez2007} $R_{\mathrm{FP}}(C_7^{\sprod d}) = (1+o(1))\frac{1}{e\cdot 3^d}$, yielding only $\alpha \ge \Omega((7/3)^d)$. Likewise, the slice transfer matrix $T_{C_7}(\lambda)$ exhibits near-exact $\mu_{\max} = -\mu_{\min}$ cancellation ($\Tr(T^7)/\|T\|_{S_7}^7 = 3.1416\times 10^{-4}$ at $\lambda=10^6$), and infinite-volume corner transfer converges to $\ZZ^{\sprod d}$ ($3.5^d$ per $7^d$), losing odd-cycle frustration.
+  \item \textbf{Quotient rigidity, $S=2$ SFT collapse, and $O>0$ Method-of-Types (Tier~I + III):} Extending the $O=0$ collapse to $O>0$ quotients ($H_7$ and $\Gamma_{19}$ up to $d=165$) via Sinkhorn scaling confirms $\sup_P e^{\Phi(P)/d} \le \alpha_w^{1/d}$ (Tier~III). For delayed-separation $S=2$ zero-error SFTs (\leanid{TwoStateDelayedSFT} in \leanid{ShannonC7/SheafAndSFTBarriers.lean}, Tier~I), walk-swapping symmetry $(0,1)\leftrightarrow(1,0)$ forces all four two-entry sums $M_{00}+M_{11}, M_{01}+M_{10}, M_{00}+M_{10}, M_{01}+M_{11} \le \leanid{indepWeight sep w}$, proving \leanid{sft\_two\_state\_perron\_le\_indepWeight}, \leanid{sft\_two\_state\_min\_row\_sum\_le\_indepWeight}, and \leanid{sft\_two\_state\_charpoly\_abs\_le\_indepWeight} (collapsing $\rho(M) \le \alpha_w(\Gamma) = 367$). Finally, restoring asymmetric $\Gamma_{19,\text{asym}}$ edges (\texttt{SEP\_P0}/\texttt{SEP\_P1}, boosting $\vartheta^{1/60}$ to $3.2591643504$) remains capped at \texttt{W2-B} under joint $S_3 \leftrightarrow K_4$ optimization due to monotonic $p_3$ overlap accumulation ($4.31\% \to 38.09\%$ across $d=15..105$, Tier~III).
+\end{itemize}
+
+\subsection{Remaining Open Cracks and Sprint~4 Closure Summary}
+Our exhaustive obstruction map and Sprint~4 campaign isolate the mathematical boundaries separating $\Theta(C_7)$ from $[3.2588381515,\, \vartheta(C_7)]$:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Non-positive upper bounds exceeding $\vartheta$ on $\overline{C_7}$:} By Theorem~\ref{thm:complement-duality} and Theorem~\ref{thm:higher-tensor-collapse}, any breakthrough $F(C_7) < \vartheta(C_7)$ must allow $F(\overline{C_7}) > 2.109916$ and cannot arise from field-fitting clique tensors. In Sprint~4, continuous Schatten-$p$ and general singular-value sum gauges, numerical-radius and Holbrook bounds, non-symmetric spectral radii, Krein $\pi$-index functionals, direct $\ZZ_7^k$ ($k \le 3$) DFT linear programs, copositive Motzkin--Straus forms, and product-sandwich quotients all collapsed to $\ge \vartheta(C_7)$ or failed Gates~G1/G2.
+  \item \textbf{Multi-axis aperiodic local rules:} Escaping $H_7$ and $S \le 4$ 1D DAG-pair SFTs requires multi-dimensional ($d \ge 2$ geometric axes) aperiodic substitution rules or breaking full domination in $(\ZZ/7\ZZ)^d$. Sprint~4 proved full domination ($z_{000} = 0$) across $d \in \{5,6,8,10\}$ full-size witnesses (\texttt{G10A.X} dominates all $282{,}475{,}249$ vertices of $C_7^{\sprod 10}$), showed vertex trimming loses port mass faster than \texttt{TRANS8} $(0,0,0)$ recovery, and collapsed $m=2,3$ 2D Wang-tile cylinders to single-block~$367$.
+  \item \textbf{Higher-arity asymmetric quotients:} While asymmetric $\Gamma_{19,\text{asym}}$ edges raised rank-$1$ $\vartheta^{1/60}$ to $3.2591643504$ on $v_3$, Sprint~4 showed Shor/Lasserre Level-$1$ triangle-inequality cutting planes ($\vartheta_+$) collapse $v_3$ back to $3.258649$ and $nt_{P0}$ to $3.258829 < \texttt{W2-B}$, explaining why $K_4/K_5$ and $P \le 4$ periodic schedules remain capped at \texttt{W2-B}. Relaxing $Q_H \perp Q_V$ (since \texttt{SEP7['H','V']=0}) concurrently yielded Tier~II exact-integer finite-$d$ records $d=8: 12{,}127$, $d=9: 39{,}660$, $d=11: 407{,}155$, $d=12: 1{,}352{,}834$, $d=13: 4{,}450{,}641$, and $d=14: 14{,}555{,}236$.
+\end{enumerate}
+
+%======================================================================
+\section{Theorem-to-Lean Cross-Reference and Reproducibility}
+\label{sec:crossref}
+%======================================================================
+
+Table~\ref{tab:lean-xref} maps the primary mathematical results of this paper to their exact pure-kernel Lean~4 declarations in \texttt{ShannonC7/}. Every listed declaration verifies in the pure Lean~4.32.2 kernel with axioms strictly within \texttt{\{propext, Classical.choice, Quot.sound\}} under \texttt{LEAN\_NUM\_THREADS=1 lake build} and \texttt{./scripts/verify\_axioms.sh}.
+
+{\footnotesize
+\begin{longtable}{@{}p{4.3cm} p{3.1cm} >{\raggedright\arraybackslash}p{7.6cm}@{}}
+  \caption{Theorem-to-Lean cross-reference table (all declarations verified in the pure Lean~4.32.2 kernel).}
+  \label{tab:lean-xref} \\
+  \toprule
+  Mathematical Result & Lean Module & Exact Lean Declaration(s) \\
+  \midrule
+  \endfirsthead
+  \toprule
+  Mathematical Result & Lean Module & Exact Lean Declaration(s) \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  Fekete limit $\lim_{d} \alpha(C_7^{\sprod d})^{1/d} = \Theta(C_7)$ & \texttt{Main.lean} & \leanid{c7\_shannonCapacity\_tendsto} \\
+  Canonical $\Theta(C_7)$ sandwich (Eq.~\eqref{eq:main-sandwich}) & \texttt{Main.lean} & \leanid{c7\_shannonCapacity\_sandwich} \\
+  Strict lower-bound hierarchy & \texttt{Main.lean} & \leanid{c7\_lower\_hierarchy\_w2b} \\
+  Open-problem formulations & \texttt{Main.lean} & \leanid{OpenQuestion\_StrictGap}, \leanid{OpenQuestion\_ExactValue} \\
+  $\Theta(C_5) = \sqrt{5}$ & \texttt{Lovasz.lean} & \leanid{c5\_shannonCapacity\_eq\_sqrt\_five} \\
+  $\Theta(C_7) \le \vartheta(C_7)$ and odd cycles & \texttt{LovaszC7.lean} & \leanid{c7\_upper\_lovasz}, \leanid{oddCycle\_upper\_lovasz} \\
+  Cubic $t^3 + 7t^2 - 49t + 49 = 0$ & \texttt{CubicBounds.lean} & \leanid{lovaszThetaC7\_cubic} \\
+  Zero-$\pi$ rational upper bound & \texttt{CubicBounds.lean} & \leanid{c7\_upper\_rational} \\
+  Galois unattainability ($\forall d \ge 1$) & \texttt{CubicBounds.lean} & \leanid{c7\_lovasz\_unattainable} \\
+  Non-Perron barrier for $\vartheta(C_7)^d$ & \texttt{NonPerronBarrier.lean} & \leanid{lovaszThetaC7\_pow\_not\_perron}, \leanid{no\_int\_matrix\_dominant\_eigenvalue\_lovaszThetaC7\_pow} \\
+  Haemers rank bound and $\minrk_{\FF}(C_7) \ge 4$ & \texttt{Haemers.lean} & \leanid{shannonCapacity\_le\_haemers\_rank}, \leanid{haemers\_minrank\_c7\_ge\_four} \\
+  \leanid{W2BLower} ($d=660$, $3258838151461088/10^{15}$) & \texttt{W2BLower.lean} & \leanid{shannon\_capacity\_c7\_lower\_w2b}, \leanid{c7\_lower\_w2b\_sharp} \\
+  \leanid{ParityPeakLower} ($d=660$) & \texttt{ParityPeakLower.lean} & \leanid{shannon\_capacity\_c7\_lower\_parity\_peak} \\
+  \leanid{TandonLower} ($d=620$) & \texttt{TandonLower.lean} & \leanid{c7\_lower\_m1}, \leanid{c7\_lower\_m1\_gt\_tandon} \\
+  \leanid{PortfolioLower} ($d=220$) & \texttt{PortfolioLower.lean} & \leanid{c7\_lower\_portfolio} \\
+  \leanid{FrontierLower} ($d=220$) & \texttt{FrontierLower.lean} & \leanid{c7\_lower\_frontier} \\
+  Complement $\Theta(\overline{C_7})$ sandwich & \texttt{ComplementLower.lean} & \leanid{c7\_compl\_lower\_frontier}, \leanid{c7\_compl\_lower\_gt\_bh} \\
+  Complement $\overline{C_7}$ $d=5$ code ($35$) & \texttt{ComplementLower.lean} & \leanid{alpha\_c7\_compl\_pow5\_ge\_35}, \leanid{c7\_compl\_lower\_35} \\
+  Exact $\alpha(C_7)=3$, $\alpha(C_7^{\sprod 2})=10$ & \texttt{SmallPowers.lean} & \leanid{alpha\_c7\_pow1}, \leanid{alpha\_c7\_pow2} \\
+  Polak--Schrijver $d=5$ ($367$) & \texttt{SmallPowers.lean} & \leanid{alpha\_c7\_pow5\_ge\_367}, \leanid{c7\_lower\_polak\_schrijver} \\
+  Exact $\alpha(C_7^{\sprod 3}) = 33$ & \texttt{AlphaC7Cube.lean} & \leanid{alpha\_c7\_pow3}, \leanid{alpha\_c7\_pow3\_le} \\
+  $4$th and $5$th power sandwiches & \texttt{AlphaC7Quad.lean} & \leanid{alpha\_c7\_pow4\_le\_114}, \leanid{alpha\_c7\_pow5\_le\_399} \\
+  $4 \to 5$ slice bridge & \texttt{FinitePowerUpper.lean} & \leanid{alpha\_c7\_pow5\_le\_of\_pow4} \\
+  $\alpha(C_7^{\sprod 6}) \ge 1{,}109$ & \texttt{Pow6Lower.lean} & \leanid{alpha\_c7\_pow6\_ge\_1109} \\
+  $\alpha(C_7^{\sprod 8}) \ge 12{,}119$ & \texttt{Pow8Lower.lean} & \leanid{alpha\_c7\_pow8\_ge\_12119} \\
+  $\alpha(C_7^{\sprod 9}) \ge 39{,}652$ & \texttt{Pow9Lower.lean} & \leanid{alpha\_c7\_pow9\_ge\_39652} \\
+  $\alpha(C_7^{\sprod 10}) \ge 134{,}753$ & \texttt{ValidTuple.lean} & \leanid{alpha\_c7\_pow10\_ge\_134753}, \leanid{c7\_lower\_itty}, \leanid{c7\_lower\_bpz\_v1\_15} \\
+  $\alpha(C_7^{\sprod 10}) \ge 134{,}753$ and $\alpha(C_7^{\sprod 20}) \ge 18{,}184{,}254{,}657$ & \texttt{Pow20Lower.lean} & \leanid{alpha\_c7\_pow10\_ge\_134753}, \leanid{alpha\_c7\_pow20\_ge\_18184254657} \\
+  Odd-cycle squares $\alpha(C_{2k+1}^{\sprod 2})$ & \texttt{StructuralBounds.lean} & \leanid{oddCycle\_pow2\_indepNum}, \leanid{oddCycle\_pow2\_indepNum\_eq\_div} \\
+  Rosenfeld blowup \& fractional clique covers & \texttt{StructuralBounds.lean} & \leanid{lexIndepBlowup\_indepNum}, \leanid{exists\_lexBlowup\_cliqueCover\_of\_fracCliqueCover} \\
+  Complement duality ($\vartheta \cdot \vartheta^c = 7$) & \texttt{StructuralBounds.lean} & \leanid{lovaszThetaC7\_mul\_compl}, \leanid{c7\_prod\_compl\_shannonCapacity\_ge\_seven} \\
+  Complement-duality bottleneck & \texttt{ComplementDuality.lean} & \leanid{complement\_duality\_bottleneck}, \leanid{no\_functional\_le\_lovasz\_beats\_c7} \\
+  Gilbert-32, Haemers-27, Schl\"afli-27 & \texttt{StructuralBounds.lean} & \leanid{gilbert32\_schrijver\_fails\_submult}, \leanid{haemers27\_haemers\_beats\_lovasz}, \leanid{haemers27\_schlafli27\_gate\_g3} \\
+  Bukh--Cox fractional Haemers & \texttt{StructuralBounds.lean} & \leanid{fracHaemers\_c7}, \leanid{lovaszThetaC7\_lt\_fracHaemers\_c7} \\
+  Universal-field minrank $d=2,3$ & \texttt{MinrankLower.lean} & \leanid{haemers\_minrank\_c7\_pow2\_ge\_twelve}, \leanid{haemers\_minrank\_c7\_pow3\_ge\_thirtyfive} \\
+  Universal higher-order partition/slice collapse & \texttt{HigherOrderPartitionRank.lean} & \leanid{cliqueTensor\_partitionRank\_ge\_minrank\_algClosure}, \leanid{cliqueTensor\_sliceRank\_ge\_minrank\_algClosure}, \leanid{c7\_pow3\_cliqueTensor\_partitionRank\_ge\_thirtyfive} \\
+  $2$-cycle slice-potential barrier & \texttt{SlicePotentialBarrier.lean} & \leanid{slicePotential\_barrier}, \leanid{c7\_slicePotential\_barrier\_pow3} \\
+  Asymptotic spectrum barriers & \texttt{AsymptoticSpectrumProbe.lean} & \leanid{lovaszTheta\_lexIndepBlowup}, \leanid{projRank\_c7\_ge\_seven\_halves}, \leanid{c7\_pow\_schrijverTheta\_eq}, \leanid{vrana\_vt\_simplex\_collapse} \\
+  Cellular sheaf block-PSD collapse & \texttt{SheafAndSFTBarriers.lean} & \leanid{sheaf\_block\_psd\_lovasz\_collapse} \\
+  Octonion non-associativity ($2I_3$ in $O_2$) & \texttt{SheafAndSFTBarriers.lean} & \leanid{octonion\_nonassoc\_witness}, \leanid{octonion\_I3\_in\_O2\_exact} \\
+  $S=2$ delayed-separation SFT collapse & \texttt{SheafAndSFTBarriers.lean} & \leanid{sft\_two\_state\_perron\_le\_indepWeight}, \leanid{sft\_two\_state\_charpoly\_abs\_le\_indepWeight} \\
+\end{longtable}
+}
+
+\paragraph{Reproducibility.}
+From the repository root, the full formalization and opaque-box test suite are reproduced via:
+\begin{verbatim}
+flock -w 7200 /tmp/shannon_lake.lock env PATH="$HOME/.elan/bin:$PATH" \
+  LEAN_NUM_THREADS=1 lake build
+flock -w 7200 /tmp/shannon_lake.lock env PATH="$HOME/.elan/bin:$PATH" \
+  LEAN_NUM_THREADS=1 ./scripts/verify_axioms.sh --verbose
+PYTHONDONTWRITEBYTECODE=1 bash verify/run_e2e.sh --self-test
+flock -w 7200 /tmp/shannon_lake.lock env PATH="$HOME/.elan/bin:$PATH" \
+  PYTHONDONTWRITEBYTECODE=1 LEAN_NUM_THREADS=1 \
+  bash verify/run_e2e.sh --all --no-build
+PYTHONDONTWRITEBYTECODE=1 python3 -B paper/verify_paper.py
+\end{verbatim}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

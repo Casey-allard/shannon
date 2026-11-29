@@ -48,6 +48,14 @@ The remaining strict gap between our certified `d = 660` lower bound `3.25883815
   - *(Scope note: `search/upper/verify_lrat.py` + `external/c7_proof_bundle/certificates/cnf_k3_f2_r35.cnf` also computationally verify via CaDiCaL LRAT that $\operatorname{minrank}_{\mathbb{F}_2}(C_7^{\boxtimes 3}) \ge 36$; this `>= 36` bound is `𝔽₂`-only, outside the Lean 4 kernel, and does NOT claim `>= 37`.)*
 - **Strassen Asymptotic Spectrum & Non-Rank Barriers (`ShannonC7/AsymptoticSpectrumProbe.lean`):**
   - Formalizes Barrier B3 (`LovaszCert.lexIndepBlowup`, `lovaszTheta_lexIndepBlowup`: $\vartheta(G[\overline{K_s}]) = s\,\vartheta(G)$), Projective-Rank Bessel & Haemers obstruction (`ProjRep`, `projRank_ge_lovaszTheta`, `projRank_ge_fracHaemers`, `projRank_c7_ge_seven_halves`: $7/2 \le d/r$ on $C_7$), Barrier B5 (`pow_schrijverTheta_eq_of_nonneg_primal`, `c7_pow_schrijverTheta_eq`: $\vartheta'(C_7^{\boxtimes d}) = \vartheta(C_7)^d$), and Barrier B2 (`vrana_vt_simplex_collapse`: any $\operatorname{Aut}(G)$-invariant concave simplex functional on a vertex-transitive graph peaks at $P_{\text{unif}}$).
+- **Non-Perron Barrier (`ShannonC7/NonPerronBarrier.lean`):**
+  - `lovaszCubicPoly_irreducible`, `exists_lovaszCubic_root_lt_neg_eleven`, `lovaszThetaC7_pow_not_perron`, `lovaszThetaC7_not_perron`, and `no_int_matrix_dominant_eigenvalue_lovaszThetaC7_pow` prove that for every $d > 0$, $\vartheta(C_7)^d$ is not a Perron number and no integer matrix can have $\vartheta(C_7)^d$ as its dominant real eigenvalue.
+- **Complement-Duality Bottleneck (`ShannonC7/ComplementDuality.lean`):**
+  - `SubmultGraphFunctional`, `indepNum_c7_prod_compl_ge_seven`, `complement_duality_bottleneck`, `c7_compl_lovaszTheta_le`, `no_functional_le_lovaszC7Compl_beats_c7`, and `no_functional_le_lovasz_beats_c7` prove that any submultiplicative graph functional achieving $F(C_7) < \vartheta(C_7)$ is forced to satisfy $F(\overline{C_7}) > \vartheta(\overline{C_7})$; hence no submultiplicative functional dominated by `lovaszTheta` improves on $\vartheta(C_7)$.
+- **Universal Higher-Order Partition-Rank & Slice-Rank Collapse (`ShannonC7/HigherOrderPartitionRank.lean`):**
+  - `IsCliqueTensor`, `HasPartitionRankLe`, `HasSliceRankLe`, `cliqueTensor_partitionRank_le_minrank_infinite`, `cliqueTensor_partitionRank_ge_minrank_algClosure`, and `cliqueTensor_sliceRank_ge_minrank_algClosure` prove over every base field $\mathbb{F}$ and every tensor order $m \ge 2$ that partition rank and slice rank of any clique tensor collapse to at least $\operatorname{minrank}_{\overline{\mathbb{F}}}(G)$, specializing to `≥ 4` on $C_7$, `≥ 12` on $C_7^{\boxtimes 2}$, and `≥ 35` on $C_7^{\boxtimes 3}$ (`c7_cliqueTensor_partitionRank_ge_four`, `c7_pow2_cliqueTensor_partitionRank_ge_twelve`, `c7_pow3_cliqueTensor_partitionRank_ge_thirtyfive`).
+- **Cellular Sheaf Block-PSD, Octonion, and $S=2$ SFT Barriers (`ShannonC7/SheafAndSFTBarriers.lean`):**
+  - `sheaf_block_psd_lovasz_collapse` collapses any rank-$r$ block-PSD cellular sheaf certificate to $\vartheta(G) \le t$; `octonion_nonassoc_witness` and `octonion_I3_in_O2_exact` exhibit a rank-2 integer octonion factorization of $2 I_3$ impossible over any associative field; and `sft_two_state_perron_le_indepWeight`, `sft_two_state_min_row_sum_le_indepWeight`, and `sft_two_state_charpoly_abs_le_indepWeight` collapse every 2-state delayed-separation SFT spectral radius to $\le \alpha_w(\Gamma)$.
 
 ### 2.3 Exact Finite Powers & Finite-Power Upper Bounds
 | Power $d$ | Lean 4 Certified Result | Primary Declaration(s) |
@@ -58,6 +66,10 @@ The remaining strict gap between our certified `d = 660` lower bound `3.25883815
 | 4 | $108 \le \alpha(C_7^{\boxtimes 4}) \le 114$ | `c7_pow4_sandwich`, `alpha_c7_pow4_ge`, `alpha_c7_pow4_le_114` (`AlphaC7Quad.lean`; baseline `≤ 115` in `FinitePowerUpper.lean`) |
 | 5 | $367 \le \alpha(C_7^{\boxtimes 5}) \le 399$ | `c7_pow5_sandwich`, `alpha_c7_pow5_ge_367`, `alpha_c7_pow5_le_399` (`AlphaC7Quad.lean`; baseline `≤ 401` in `FinitePowerUpper.lean`) |
 | 6 | $\alpha(C_7^{\boxtimes 6}) \ge 1{,}109$ | `alpha_c7_pow6_ge_1109`, `c7_pow6_lower` (`Pow6Lower.lean`) |
+| 8 | $\alpha(C_7^{\boxtimes 8}) \ge 12{,}119$ | `alpha_c7_pow8_ge_12119`, `c7_pow8_lower` (`Pow8Lower.lean`) |
+| 9 | $\alpha(C_7^{\boxtimes 9}) \ge 39{,}652$ | `alpha_c7_pow9_ge_39652`, `c7_pow9_lower` (`Pow9Lower.lean`) |
+| 10 | $\alpha(C_7^{\boxtimes 10}) \ge 134{,}753$ | `alpha_c7_pow10_ge_134753`, `c7_pow10_lower` (`Pow20Lower.lean`) |
+| 20 | $\alpha(C_7^{\boxtimes 20}) \ge 18{,}184{,}254{,}657$ | `alpha_c7_pow20_ge_18184254657`, `c7_pow20_lower` (`Pow20Lower.lean`) |
 | $4 \to 5$ | $\alpha(C_7^{\boxtimes 4}) \le k \implies \alpha(C_7^{\boxtimes 5}) \le \lfloor 7k/2 \rfloor$ | `alpha_c7_pow5_le_of_pow4`, `alpha_c7_pow5_le_392_of_pow4_le_112`, `alpha_c7_pow5_le_388_of_pow4_le_111` |
 
 `AlphaC7Quad.lean` certifies `alpha_c7_pow4_le_114` and `alpha_c7_pow5_le_399` in the pure Lean 4 kernel via the 33-band `c7QuadIsoPi` reduction, `BitStream60` SWAR CSP (`checkCspBS_sound`), and Orbit `#206` (`|Stab|=3`) dihedral symmetry (`QuadSlices.pop_le_114`).
@@ -116,4 +128,12 @@ python3 -B search/lower/verify_parity_peak.py --self-test \
 # 4. Run full opaque-box 4-tier E2E suite (164 tests) & isolated self-tests (18 suites)
 PYTHONDONTWRITEBYTECODE=1 bash verify/run_e2e.sh --self-test
 flock -w 7200 /tmp/shannon_lake.lock env PATH="$HOME/.elan/bin:$PATH" PYTHONDONTWRITEBYTECODE=1 LEAN_NUM_THREADS=1 bash verify/run_e2e.sh --all --no-build
+
+# 5. Verify paper/main.tex & arxiv_source.tar.gz cross-references and exact numbers
+PYTHONDONTWRITEBYTECODE=1 python3 -B paper/verify_paper.py
 ```
+
+## 5. Manuscript & Cross-Reference Artifact (`paper/`)
+- **`paper/main.tex` & `paper/refs.bib`**: Full LaTeX manuscript documenting the certified $\Theta(C_7)$ bounds, finite-power records (`d = 1..6, 8, 9, 10, 20`), universal obstruction taxonomy, and Theorem-to-Lean cross-reference table.
+- **`paper/verify_paper.py`**: Automated audit verifying LaTeX syntax, `\ref`/`\cite` integrity, Lean declaration existence in `ShannonC7/`, and exact numeric consistency.
+- **`paper/arxiv_source.tar.gz`**: Self-contained arXiv source bundle (`paper/ARXIV_README.md`, `paper/Makefile`).

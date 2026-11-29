@@ -25,6 +25,13 @@ import ShannonC7.StructuralBounds
 import ShannonC7.SlicePotentialBarrier
 import ShannonC7.MinrankLower
 import ShannonC7.AsymptoticSpectrumProbe
+import ShannonC7.Pow8Lower
+import ShannonC7.Pow9Lower
+import ShannonC7.Pow20Lower
+import ShannonC7.NonPerronBarrier
+import ShannonC7.ComplementDuality
+import ShannonC7.HigherOrderPartitionRank
+import ShannonC7.SheafAndSFTBarriers
 
 /-!
 # Shannon Capacity of the 7-Cycle (`ShannonC7.Main`)
@@ -33,21 +40,33 @@ Canonical public entry point unifying the pure-kernel Lean 4 formalization of th
 capacity of the 7-cycle `SimpleGraph.cycleGraph 7`:
 
 - **Core & Fekete limit:** `shannonCapacity`, `strongPowPi`, `c7_shannonCapacity_tendsto`.
-- **Exact small powers & finite-power sandwiches:** `alpha_c7_pow1` (`= 3`),
+- **Exact small powers & finite-power records:** `alpha_c7_pow1` (`= 3`),
   `alpha_c7_pow2` (`= 10`), `alpha_c7_pow3` (`= 33`), `c7_pow4_sandwich`
-  (`108 ≤ α(C₇^⊠4) ≤ 114` via `alpha_c7_pow4_ge` and `alpha_c7_pow4_le_114`), and
+  (`108 ≤ α(C₇^⊠4) ≤ 114` via `alpha_c7_pow4_ge` and `alpha_c7_pow4_le_114`),
   `c7_pow5_sandwich` (`367 ≤ α(C₇^⊠5) ≤ 399` via `alpha_c7_pow5_ge_367` and
-  `alpha_c7_pow5_le_399`), alongside baseline `alpha_c7_pow4_le_115` / `alpha_c7_pow5_le_401`.
+  `alpha_c7_pow5_le_399`), baseline `alpha_c7_pow4_le_115` / `alpha_c7_pow5_le_401`,
+  `c7_pow6_lower` (`≥ 1,109` via `Pow6Lower`), `c7_pow8_lower` (`≥ 12,119` via `Pow8Lower`),
+  `c7_pow9_lower` (`≥ 39,652` via `Pow9Lower`), `c7_pow10_lower` (`≥ 134,753` via `Pow20Lower`),
+  and `c7_pow20_lower` (`≥ 18,184,254,657` via `Pow20Lower`).
 - **Upper bounds, obstructions & structural theorems:** `lovaszThetaC7`, `c7_upper_lovasz`,
   `c7_upper_rational` (`< 3317667207395 / 10^12`), `c7_lovasz_unattainable` (Galois cubic
   unattainability), `shannonCapacity_le_haemers_rank`, `haemers_minrank_c7_ge_four`,
-  `MinrankLower` (`haemers_minrank_c7_pow2_ge_twelve`, `haemers_c7_pow2_exceeds_lovasz`,
-  `haemers_minrank_c7_pow3_ge_thirtyfive` over every field `F`), `SlicePotentialBarrier`
-  (`slicePotential_barrier`, `c7_slicePotential_barrier`, `c7_slicePotential_barrier_pow1..3`),
-  `AsymptoticSpectrumProbe` (`lovaszTheta_lexIndepBlowup`, `projRank_ge_lovaszTheta`,
-  `projRank_c7_ge_seven_halves`, `c7_pow_schrijverTheta_eq`, `vrana_vt_simplex_collapse`), and
-  `StructuralBounds` (`oddCycle_pow2_indepNum`, `c7_upper_fracCliqueCover`,
-  `c7_compl_upper_fracCliqueCover`, `lovaszThetaC7_mul_compl`,
+  `NonPerronBarrier` (`lovaszThetaC7_pow_not_perron`, `lovaszThetaC7_not_perron`,
+  `no_int_matrix_dominant_eigenvalue_lovaszThetaC7_pow`), `ComplementDuality`
+  (`complement_duality_bottleneck`, `no_functional_le_lovaszC7Compl_beats_c7`,
+  `no_functional_le_lovasz_beats_c7`), `MinrankLower` (`haemers_minrank_c7_pow2_ge_twelve`,
+  `haemers_c7_pow2_exceeds_lovasz`, `haemers_minrank_c7_pow3_ge_thirtyfive` over every field `F`),
+  `HigherOrderPartitionRank` (`cliqueTensor_partitionRank_ge_minrank_algClosure`,
+  `cliqueTensor_sliceRank_ge_minrank_algClosure`, `c7_cliqueTensor_partitionRank_ge_four`,
+  `c7_pow2_cliqueTensor_partitionRank_ge_twelve`, `c7_pow3_cliqueTensor_partitionRank_ge_thirtyfive`),
+  `SheafAndSFTBarriers` (`sheaf_block_psd_lovasz_collapse`, `octonion_nonassoc_witness`,
+  `octonion_I3_in_O2_exact`, `sft_two_state_perron_le_indepWeight`,
+  `sft_two_state_min_row_sum_le_indepWeight`, `sft_two_state_charpoly_abs_le_indepWeight`),
+  `SlicePotentialBarrier` (`slicePotential_barrier`, `c7_slicePotential_barrier`,
+  `c7_slicePotential_barrier_pow1..3`), `AsymptoticSpectrumProbe` (`lovaszTheta_lexIndepBlowup`,
+  `projRank_ge_lovaszTheta`, `projRank_c7_ge_seven_halves`, `c7_pow_schrijverTheta_eq`,
+  `vrana_vt_simplex_collapse`), and `StructuralBounds` (`oddCycle_pow2_indepNum`,
+  `c7_upper_fracCliqueCover`, `c7_compl_upper_fracCliqueCover`, `lovaszThetaC7_mul_compl`,
   `c7_shannonCapacity_mul_compl_le`, `c7_prod_compl_shannonCapacity_ge_seven`,
   `gilbert32_schrijver_fails_submult`, `haemers27_haemers_beats_lovasz`, `schlafli27_exact`,
   `haemers27_schlafli27_gate_g3`, `fracHaemers_c7`, `lovaszThetaC7_lt_fracHaemers_c7`).
@@ -159,6 +178,26 @@ theorem c7_pow5_sandwich :
 theorem c7_pow6_lower :
     1109 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 6).indepNum :=
   alpha_c7_pow6_ge_1109
+
+/-- Pure-kernel 8th-power lower bound: `12,119 ≤ α(C₇^⊠8)`. -/
+theorem c7_pow8_lower :
+    12119 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 8).indepNum :=
+  alpha_c7_pow8_ge_12119
+
+/-- Pure-kernel 9th-power lower bound: `39,652 ≤ α(C₇^⊠9)`. -/
+theorem c7_pow9_lower :
+    39652 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 9).indepNum :=
+  alpha_c7_pow9_ge_39652
+
+/-- Pure-kernel 10th-power lower bound: `134,753 ≤ α(C₇^⊠10)`. -/
+theorem c7_pow10_lower :
+    134753 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 10).indepNum :=
+  alpha_c7_pow10_ge_134753
+
+/-- Pure-kernel 20th-power lower bound: `18,184,254,657 ≤ α(C₇^⊠20)`. -/
+theorem c7_pow20_lower :
+    18184254657 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 20).indepNum :=
+  alpha_c7_pow20_ge_18184254657
 
 /-! ## 3. Formal Open-Problem Statements -/
 
