@@ -12,7 +12,7 @@ namespace ShannonC7.Tests
 
 -- 1. Main.lean upgraded sandwiches & hierarchy contracts
 example :
-    (ShannonC7.c7_lower_num_parity_peak : ℝ) / (ShannonC7.c7_lower_den_parity_peak : ℝ) ≤
+    (ShannonC7.c7_lower_num_w2b : ℝ) / (ShannonC7.c7_lower_den_w2b : ℝ) ≤
       ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7) ∧
     ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7) ≤ ShannonC7.lovaszThetaC7 :=
   ShannonC7.c7_shannonCapacity_sandwich
@@ -32,6 +32,17 @@ example :
     (ShannonC7.c7_lower_num_m1 : ℝ) / (ShannonC7.c7_lower_den_m1 : ℝ) <
       (ShannonC7.c7_lower_num_parity_peak : ℝ) / (ShannonC7.c7_lower_den_parity_peak : ℝ) :=
   ShannonC7.c7_lower_hierarchy_extended
+
+example :
+    (ShannonC7.c7_lower_num : ℝ) / (ShannonC7.c7_lower_den : ℝ) <
+      (ShannonC7.c7_portfolio_num : ℝ) / (ShannonC7.c7_portfolio_den : ℝ) ∧
+    (ShannonC7.c7_portfolio_num : ℝ) / (ShannonC7.c7_portfolio_den : ℝ) <
+      (ShannonC7.c7_lower_num_m1 : ℝ) / (ShannonC7.c7_lower_den_m1 : ℝ) ∧
+    (ShannonC7.c7_lower_num_m1 : ℝ) / (ShannonC7.c7_lower_den_m1 : ℝ) <
+      (ShannonC7.c7_lower_num_parity_peak : ℝ) / (ShannonC7.c7_lower_den_parity_peak : ℝ) ∧
+    (ShannonC7.c7_lower_num_parity_peak : ℝ) / (ShannonC7.c7_lower_den_parity_peak : ℝ) <
+      (ShannonC7.c7_lower_num_w2b : ℝ) / (ShannonC7.c7_lower_den_w2b : ℝ) :=
+  ShannonC7.c7_lower_hierarchy_w2b
 
 example :
     (ShannonC7.c7_compl_lower_num : ℝ) / (ShannonC7.c7_compl_lower_den : ℝ) ≤
@@ -151,7 +162,22 @@ example : ShannonC7.fracHaemers ℚ (SimpleGraph.cycleGraph 7) = 7 / 2 :=
 example : ShannonC7.lovaszThetaC7 < ShannonC7.fracHaemers ℚ (SimpleGraph.cycleGraph 7) :=
   ShannonC7.lovaszThetaC7_lt_fracHaemers_c7 ℚ
 
--- 4. ParityPeakLower, SlicePotentialBarrier, MinrankLower & AsymptoticSpectrumProbe exports via Main
+-- 4. ParityPeakLower, W2BLower, SlicePotentialBarrier, MinrankLower & AsymptoticSpectrumProbe exports via Main
+example :
+    (ShannonC7.c7_lower_num_w2b : ℝ) / (ShannonC7.c7_lower_den_w2b : ℝ) ≤
+      ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7) :=
+  ShannonC7.shannon_capacity_c7_lower_w2b
+
+example :
+    (ShannonC7.c7_lower_num_parity_peak : ℝ) / (ShannonC7.c7_lower_den_parity_peak : ℝ) <
+      (ShannonC7.c7_lower_num_w2b : ℝ) / (ShannonC7.c7_lower_den_w2b : ℝ) :=
+  ShannonC7.c7_lower_w2b_gt_parity_peak
+
+example :
+    ShannonC7.c7_lower_den_w2b ^ 660 * ShannonC7.m660Card_w2b <
+      (ShannonC7.c7_lower_num_w2b + 1) ^ 660 :=
+  ShannonC7.c7_lower_w2b_sharp
+
 example :
     (ShannonC7.c7_lower_num_parity_peak : ℝ) / (ShannonC7.c7_lower_den_parity_peak : ℝ) ≤
       ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7) :=
@@ -199,6 +225,12 @@ example (d : ℕ) :
 #print axioms ShannonC7.c7_lower_parity_peak_gt_m1
 #print axioms ShannonC7.c7_lower_parity_peak_gt_bundle_m660
 #print axioms ShannonC7.c7_lower_parity_peak_sharp
+#print axioms ShannonC7.c7_lower_num_w2b
+#print axioms ShannonC7.c7_lower_den_w2b
+#print axioms ShannonC7.shannon_capacity_c7_lower_w2b
+#print axioms ShannonC7.c7_lower_w2b_gt_parity_peak
+#print axioms ShannonC7.c7_lower_w2b_sharp
+#print axioms ShannonC7.c7_lower_hierarchy_w2b
 #print axioms ShannonC7.c7_compl_sandwich
 #print axioms ShannonC7.c7_compl_sandwich_gt_bh
 #print axioms ShannonC7.c7_pow4_sandwich

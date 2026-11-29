@@ -335,6 +335,8 @@ example : ℕ := ShannonC7.c7_lower_num_m1
 example : ℕ := ShannonC7.c7_lower_den_m1
 example : ℕ := ShannonC7.c7_lower_num_parity_peak
 example : ℕ := ShannonC7.c7_lower_den_parity_peak
+example : ℕ := ShannonC7.c7_lower_num_w2b
+example : ℕ := ShannonC7.c7_lower_den_w2b
 
 example :
     (ShannonC7.c7_lower_num : ℝ) / (ShannonC7.c7_lower_den : ℝ) ≤
@@ -357,6 +359,11 @@ example :
   ShannonC7.shannon_capacity_c7_lower_parity_peak
 
 example :
+    (ShannonC7.c7_lower_num_w2b : ℝ) / (ShannonC7.c7_lower_den_w2b : ℝ) ≤
+      ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7) :=
+  ShannonC7.shannon_capacity_c7_lower_w2b
+
+example :
     (ShannonC7.c7_lower_num : ℝ) / (ShannonC7.c7_lower_den : ℝ) <
       (ShannonC7.c7_portfolio_num : ℝ) / (ShannonC7.c7_portfolio_den : ℝ) ∧
     (ShannonC7.c7_portfolio_num : ℝ) / (ShannonC7.c7_portfolio_den : ℝ) <
@@ -369,23 +376,28 @@ example :
   ShannonC7.c7_lower_parity_peak_gt_m1
 
 example :
-    (ShannonC7.c7_lower_num_parity_peak : ℝ) / (ShannonC7.c7_lower_den_parity_peak : ℝ) ≤
+    (ShannonC7.c7_lower_num_parity_peak : ℝ) / (ShannonC7.c7_lower_den_parity_peak : ℝ) <
+      (ShannonC7.c7_lower_num_w2b : ℝ) / (ShannonC7.c7_lower_den_w2b : ℝ) :=
+  ShannonC7.c7_lower_w2b_gt_parity_peak
+
+example :
+    (ShannonC7.c7_lower_num_w2b : ℝ) / (ShannonC7.c7_lower_den_w2b : ℝ) ≤
       ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7) ∧
     ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7) ≤ ShannonC7.lovaszThetaC7 :=
   ShannonC7.c7_shannonCapacity_sandwich
 
-/-- Pure-kernel GMP arithmetic sanity checks on `c7_lower_num_parity_peak / c7_lower_den_parity_peak`. -/
-theorem audit_c7_lower_den_pos : 0 < ShannonC7.c7_lower_den_parity_peak := by
+/-- Pure-kernel GMP arithmetic sanity checks on `c7_lower_num_w2b / c7_lower_den_w2b`. -/
+theorem audit_c7_lower_den_pos : 0 < ShannonC7.c7_lower_den_w2b := by
   decide
 
 theorem audit_c7_lower_floor :
-    3258805369885 * ShannonC7.c7_lower_den_parity_peak ≤
-      ShannonC7.c7_lower_num_parity_peak * 1000000000000 := by
+    3258805369885 * ShannonC7.c7_lower_den_w2b ≤
+      ShannonC7.c7_lower_num_w2b * 1000000000000 := by
   decide
 
 theorem audit_c7_lower_lt_upper :
-    ShannonC7.c7_lower_num_parity_peak * 1000000000000 <
-      3317667207395 * ShannonC7.c7_lower_den_parity_peak := by
+    ShannonC7.c7_lower_num_w2b * 1000000000000 <
+      3317667207395 * ShannonC7.c7_lower_den_w2b := by
   decide
 
 /-- End-to-end textbook sandwich theorem mentioning ZERO `ShannonC7` symbols. -/
@@ -394,18 +406,18 @@ theorem audit_textbook_sandwich :
     shannonCapacityTextbook ≤ (7 * Real.cos (Real.pi / 7)) / (1 + Real.cos (Real.pi / 7)) := by
   rw [textbook_eq_project]
   refine ⟨?_, ShannonC7.c7_upper_lovasz⟩
-  have hden_pos : (0 : ℝ) < (ShannonC7.c7_lower_den_parity_peak : ℝ) :=
+  have hden_pos : (0 : ℝ) < (ShannonC7.c7_lower_den_w2b : ℝ) :=
     Nat.cast_pos.mpr audit_c7_lower_den_pos
   have h10_pos : (0 : ℝ) < (1000000000000 : ℝ) :=
     Nat.cast_pos.mpr (by decide : 0 < 1000000000000)
   have hfloor_real :
       (3258805369885 : ℝ) / 1000000000000 ≤
-        (ShannonC7.c7_lower_num_parity_peak : ℝ) / (ShannonC7.c7_lower_den_parity_peak : ℝ) := by
+        (ShannonC7.c7_lower_num_w2b : ℝ) / (ShannonC7.c7_lower_den_w2b : ℝ) := by
     rw [div_le_iff₀ h10_pos, div_mul_eq_mul_div, le_div_iff₀ hden_pos]
-    have hnat : 3258805369885 * ShannonC7.c7_lower_den_parity_peak ≤
-        ShannonC7.c7_lower_num_parity_peak * 1000000000000 := audit_c7_lower_floor
+    have hnat : 3258805369885 * ShannonC7.c7_lower_den_w2b ≤
+        ShannonC7.c7_lower_num_w2b * 1000000000000 := audit_c7_lower_floor
     simpa only [Nat.cast_mul, Nat.cast_ofNat] using (Nat.cast_le (α := ℝ)).mpr hnat
-  exact le_trans hfloor_real ShannonC7.shannon_capacity_c7_lower_parity_peak
+  exact le_trans hfloor_real ShannonC7.shannon_capacity_c7_lower_w2b
 
 -- 3.5 Generalizations (`C₇ᶜ`, `C₅`, general odd cycles `C_{2k+1}`, finite-power sandwiches & StructuralBounds)
 example :
@@ -522,10 +534,10 @@ end E2EAudit
 
 /-! ## 4. Kernel-Evaluated Constant Export (Parsed by `verify/cross_check.py`) -/
 
-#eval IO.println s!"E2E_CONST c7_lower_num={ShannonC7.c7_lower_num_parity_peak}"
-#eval IO.println s!"E2E_CONST c7_lower_den={ShannonC7.c7_lower_den_parity_peak}"
+#eval IO.println s!"E2E_CONST c7_lower_num={ShannonC7.c7_lower_num_w2b}"
+#eval IO.println s!"E2E_CONST c7_lower_den={ShannonC7.c7_lower_den_w2b}"
 
-/-! ## 5. Exhaustive `#print axioms` Audit — 52 Declarations (Parsed by `verify/cross_check.py`) -/
+/-! ## 5. Exhaustive `#print axioms` Audit — 68+ Declarations (Parsed by `verify/cross_check.py`) -/
 
 -- 12 Core Exported ShannonC7 theorems
 #print axioms ShannonC7.c7_shannonCapacity_tendsto
@@ -603,3 +615,9 @@ end E2EAudit
 #print axioms ShannonC7.projRank_c7_ge_seven_halves
 #print axioms ShannonC7.c7_pow_schrijverTheta_eq
 #print axioms ShannonC7.vrana_vt_simplex_collapse
+#print axioms ShannonC7.c7_lower_num_w2b
+#print axioms ShannonC7.c7_lower_den_w2b
+#print axioms ShannonC7.shannon_capacity_c7_lower_w2b
+#print axioms ShannonC7.c7_lower_w2b_gt_parity_peak
+#print axioms ShannonC7.c7_lower_w2b_sharp
+#print axioms ShannonC7.c7_lower_hierarchy_w2b

@@ -627,6 +627,8 @@ def _t1_f10_01(ctx: SuiteContext):
             "ShannonC7.c7_lower_den_m1",
             "ShannonC7.c7_lower_num_parity_peak",
             "ShannonC7.c7_lower_den_parity_peak",
+            "ShannonC7.c7_lower_num_w2b",
+            "ShannonC7.c7_lower_den_w2b",
         ),
     )
 
@@ -641,6 +643,9 @@ def _t1_f10_02(ctx: SuiteContext):
             "ShannonC7.shannon_capacity_c7_lower_parity_peak",
             "ShannonC7.c7_lower_parity_peak_gt_m1",
             "ShannonC7.c7_lower_parity_peak_gt_bundle_m660",
+            "ShannonC7.shannon_capacity_c7_lower_w2b",
+            "ShannonC7.c7_lower_w2b_gt_parity_peak",
+            "ShannonC7.c7_lower_w2b_sharp",
         ),
     )
 

@@ -6,7 +6,7 @@ Determine $\Theta(C_7)$, or tighten its lower and upper bounds, in Lean `v4.32.2
 ## Proven (`ShannonC7/Main.lean`)
 - **Core:** Fekete limit (`c7_shannonCapacity_tendsto`), and $\Theta(C_7)$ on `ZMod 7` equals $\Theta$ on `SimpleGraph.cycleGraph 7`.
 - **Certified `C7` sandwich (`c7_shannonCapacity_sandwich`):**
-  - Lower (`ParityPeakLower.lean`, `J10ppDataLower.lean`, `shannon_capacity_c7_lower_parity_peak`, `d = 660`, `J₁₀^{++}`): `3258838085571675 / 10^15 = 3.258838085571675 ≤ Θ(C₇)` (339-digit witness `m660Card`), strictly surpassing `TandonLower` (`3.258835618853760`, `d=620`), `PortfolioLower` (`3.258827798879807`, `d=220`), `FrontierLower` (`3.258822357711717`, `d=220`), BPZ v2 (`3.258827985920007`), Tandon (`3.258832620353266`), and external bundle `M_660` (`3.258838060196527`).
+  - Lower (`W2BLower.lean`, `W2BJ10Data.lean`, `W2BJ15Data.lean`, `shannon_capacity_c7_lower_w2b`, `d = 660`, `J₁₀^{W2B} + J₁₅^{W2B}`): `3258838151461088 / 10^15 = 3.258838151461088 ≤ Θ(C₇)` (339-digit witness `m660Card_w2b`), strictly surpassing `ParityPeakLower` (`3.258838085571675`, `d=660`), `TandonLower` (`3.258835618853760`, `d=620`), `PortfolioLower` (`3.258827798879807`, `d=220`), `FrontierLower` (`3.258822357711717`, `d=220`), BPZ v2 (`3.258827985920007`), Tandon (`3.258832620353266`), and external bundle `M_660` (`3.258838060196527`).
   - Upper (`LovaszC7.lean`, `CubicBounds.lean`): `Θ(C₇) ≤ ϑ(C₇) < 3317667207395 / 10^12`; `t³+7t²−49t+49=0`; Galois unattainability (`c7_lovasz_unattainable`).
 - **Exact & finite-power bounds:**
   - $\alpha(C_7)=3$, $\alpha(C_7^2)=10$, $\alpha(C_7^3)=33$ (`alpha_c7_pow3`, `AlphaC7Cube.lean`).
@@ -22,7 +22,7 @@ Determine $\Theta(C_7)$, or tighten its lower and upper bounds, in Lean `v4.32.2
 ## Open / honest barriers
 - $\Theta(C_7)$ itself and $\Theta(C_7) < \vartheta(C_7)$ remain open (`OpenQuestion_StrictGap`, `OpenQuestion_ExactValue`).
 - In the pure Lean 4 kernel, $\alpha(C_7^4) \le 113$ and $\le 112$ remain open (`AlphaC7Quad.lean` certifies $\le 114$ and $\alpha(C_7^5) \le 399$). Unformalized C++17 `n113_solver.cpp` (`2,032/2,032` checkpoints, `total_unresolved = 0`) computationally refutes $N=113$ (`α(C₇^⊠4) ≤ 112`, `α(C₇^⊠5) ≤ 392`), outside Lean 4.
-- Across `35` Track B obstruction-gated evaluations (`B2`, `B3`, `B4`), `0` breakthroughs `< \vartheta(C_7)` occurred; analytic Barriers B1–B10 and Track A/B/C dead ends are documented in `notes/RESEARCH_BREAKTHROUGHS.md`.
+- Across `49` Track B / Wave 2 `W2-D` obstruction-gated evaluations (`35` M6/M7 + `14` Wave 2 `W2-D`; Barriers `B1–B15`), `0` breakthroughs `< \vartheta(C_7)` occurred; `consult_geodesic` closed Ihara-zeta / `SPD(n)` geodesic shortcuts; all Wave 2 (`W2-A..D`) unformalized explorations (`Γ_fine` `3.2604062`, `W2-D` `3.266129`) and dead ends are documented in `notes/RESEARCH_BREAKTHROUGHS.md`.
 - M1 5D/10D dead ends (`M1_SEARCH_NOTES.md`) and complement $d=4..7$ open leads ($\alpha(\overline{C_7}^4) \in \{17,18\}$, $\alpha(\overline{C_7}^5) \ge 35$, `36..41` open; $d=6 \ge 70$, $d=7 \ge 140$).
 
 ## Verification commands

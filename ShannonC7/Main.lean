@@ -15,6 +15,7 @@ import ShannonC7.PortfolioLower
 import ShannonC7.TandonLower
 import ShannonC7.ParityPeakDataLower
 import ShannonC7.ParityPeakLower
+import ShannonC7.W2BLower
 import ShannonC7.AlphaC7Cube
 import ShannonC7.FinitePowerUpper
 import ShannonC7.AlphaC7Quad
@@ -51,14 +52,17 @@ capacity of the 7-cycle `SimpleGraph.cycleGraph 7`:
   `gilbert32_schrijver_fails_submult`, `haemers27_haemers_beats_lovasz`, `schlafli27_exact`,
   `haemers27_schlafli27_gate_g3`, `fracHaemers_c7`, `lovaszThetaC7_lt_fracHaemers_c7`).
 - **Frontier lower-bound hierarchy (pure kernel):**
+  - `shannon_capacity_c7_lower_w2b` (`W2BLower`, `d = 660`, `J₁₀^{W2B}` + `J₁₅^{W2B}` `Γ₁₅³`):
+    `c7_lower_num_w2b = 3258838151461088`,
+    `c7_lower_den_w2b = 1000000000000000`, `c7_shannonCapacity_sandwich`
   - `shannon_capacity_c7_lower_parity_peak` (`ParityPeakLower`, `d = 660`, `J₁₀^{++}`, uniform `T₅`):
     `c7_lower_num_parity_peak = 3258838085571675`,
-    `c7_lower_den_parity_peak = 1000000000000000`, `c7_shannonCapacity_sandwich`
+    `c7_lower_den_parity_peak = 1000000000000000`
   - `c7_lower_m1` (`TandonLower`, `d = 620`): `c7_lower_num_m1 = 3258835618853760`,
     `c7_lower_den_m1 = 1000000000000000`
   - `c7_lower_portfolio` (`PortfolioLower`, `d = 220`): `c7_portfolio_num = 3258827798879807`
   - `c7_lower_frontier` (`FrontierLower`, `d = 220`): `c7_lower_num = 3258822357711717`
-  - Strict hierarchy theorems `c7_lower_hierarchy` and `c7_lower_hierarchy_extended`.
+  - Strict hierarchy theorems `c7_lower_hierarchy`, `c7_lower_hierarchy_extended`, and `c7_lower_hierarchy_w2b`.
 - **Complement & odd-cycle generalizations:** `c7_compl_lower_frontier` (`d = 140`,
   `c7_compl_lower_num = 2036581869953041 / 10^15`), `c7_compl_lower_gt_bh`,
   `alpha_c7_compl_pow5_ge_35`, `c7_compl_lower_35`, `c7_compl_sandwich`,
@@ -82,13 +86,13 @@ theorem c7_shannonCapacity_tendsto :
 
 /-! ## 2. Canonical Sandwiches & Hierarchies for `C₇` and `C₇ᶜ` -/
 
-/-- Canonical pure-kernel sandwich for `Θ(C₇)` (`d = 660` `J₁₀^{++}` parity-peak `C₅` record):
-`3258838085571675 / 10^15 ≤ shannonCapacity (SimpleGraph.cycleGraph 7) ≤ lovaszThetaC7`. -/
+/-- Canonical pure-kernel sandwich for `Θ(C₇)` (`d = 660` `J₁₀^{W2B} + J₁₅^{W2B}` `Γ₁₅³` record):
+`3258838151461088 / 10^15 ≤ shannonCapacity (SimpleGraph.cycleGraph 7) ≤ lovaszThetaC7`. -/
 theorem c7_shannonCapacity_sandwich :
-    (c7_lower_num_parity_peak : ℝ) / (c7_lower_den_parity_peak : ℝ) ≤
+    (c7_lower_num_w2b : ℝ) / (c7_lower_den_w2b : ℝ) ≤
       shannonCapacity (SimpleGraph.cycleGraph 7) ∧
     shannonCapacity (SimpleGraph.cycleGraph 7) ≤ lovaszThetaC7 :=
-  ⟨shannon_capacity_c7_lower_parity_peak, c7_upper_lovasz⟩
+  ⟨shannon_capacity_c7_lower_w2b, c7_upper_lovasz⟩
 
 /-- Strict lower-bound progression across our pure-kernel modules:
 `FrontierLower (d=220) < PortfolioLower (d=220) < TandonLower (d=620)`. -/
@@ -109,6 +113,20 @@ theorem c7_lower_hierarchy_extended :
     (c7_lower_num_m1 : ℝ) / (c7_lower_den_m1 : ℝ) <
       (c7_lower_num_parity_peak : ℝ) / (c7_lower_den_parity_peak : ℝ) :=
   ⟨c7_lower_portfolio_gt_frontier, c7_lower_m1_gt_portfolio, c7_lower_parity_peak_gt_m1⟩
+
+/-- Full W2-B strict lower-bound progression across our pure-kernel modules:
+`FrontierLower (d=220) < PortfolioLower (d=220) < TandonLower (d=620) < ParityPeakLower (d=660) < W2BLower (d=660)`. -/
+theorem c7_lower_hierarchy_w2b :
+    (c7_lower_num : ℝ) / (c7_lower_den : ℝ) <
+      (c7_portfolio_num : ℝ) / (c7_portfolio_den : ℝ) ∧
+    (c7_portfolio_num : ℝ) / (c7_portfolio_den : ℝ) <
+      (c7_lower_num_m1 : ℝ) / (c7_lower_den_m1 : ℝ) ∧
+    (c7_lower_num_m1 : ℝ) / (c7_lower_den_m1 : ℝ) <
+      (c7_lower_num_parity_peak : ℝ) / (c7_lower_den_parity_peak : ℝ) ∧
+    (c7_lower_num_parity_peak : ℝ) / (c7_lower_den_parity_peak : ℝ) <
+      (c7_lower_num_w2b : ℝ) / (c7_lower_den_w2b : ℝ) :=
+  ⟨c7_lower_portfolio_gt_frontier, c7_lower_m1_gt_portfolio,
+    c7_lower_parity_peak_gt_m1, c7_lower_w2b_gt_parity_peak⟩
 
 /-- Canonical pure-kernel sandwich for the complement `C₇ᶜ` (`d = 140` `PartGadget` record):
 `2036581869953041 / 10^15 ≤ shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ ≤ 1 + (cos (π / 7))⁻¹`. -/

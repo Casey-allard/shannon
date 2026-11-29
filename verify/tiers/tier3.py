@@ -222,6 +222,8 @@ def _t3_p10(ctx: SuiteContext):
             "ShannonC7.c7_lower_m1",
             "ShannonC7.shannon_capacity_c7_lower_parity_peak",
             "ShannonC7.c7_lower_hierarchy_extended",
+            "ShannonC7.shannon_capacity_c7_lower_w2b",
+            "ShannonC7.c7_lower_hierarchy_w2b",
             "ShannonC7.alpha_c7_pow4_le_114",
             "ShannonC7.alpha_c7_pow5_le_399",
         ),

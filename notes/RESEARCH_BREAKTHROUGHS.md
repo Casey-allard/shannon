@@ -1,6 +1,6 @@
 # Research Breakthroughs, Dead Ends, and Structural Obstructions ($C_7$ Zero-Error Capacity)
 
-This document provides an exhaustive, strictly stratified record of the results established across the $C_7$ Shannon capacity program (Tracks A, B, and C). Every claim below is explicitly classified into one of three verification tiers:
+This document provides an exhaustive, strictly stratified record of the results established across the $C_7$ Shannon capacity program (Wave 1 Tracks A, B, C and Wave 2 `W2-A..D` + `consult_geodesic`). Every claim below is explicitly classified into one of three verification tiers:
 
 - **Tier I — Pure-Kernel Lean 4 Theorems:** Formally checked in Lean 4 (`v4.32.2`) with zero `sorry`, zero `native_decide`, zero `partial`, and axioms $\subseteq \{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$.
 - **Tier II — Unformalized Computational Results (C++ / Python / SAT):** Verified by standalone C++, Python, LP, CP-SAT, or SAT solvers; **not** replayed inside the Lean 4 kernel.
@@ -10,14 +10,15 @@ This document provides an exhaustive, strictly stratified record of the results 
 
 ## 1. Frontier Scorecard
 
-| Quantity | Previous Milestone (M6) | Current Tier I (Lean 4 Kernel) | Current Tier II (Unformalized Computational) | Analytic / Notes |
+| Quantity | Previous Milestone (M7) | Current Tier I (Lean 4 Kernel) | Current Tier II (Unformalized Computational) | Analytic / Notes |
 |---|---|---|---|---|
-| $\Theta(C_7)$ lower bound | $3258838060196637 / 10^{15}$ ($d=660$, $J_{10}$) | **$3258838085571675 / 10^{15}$** ($d=660$, $J_{10}^{++}$) | Same ($3.258838085571675\dots$) | `+25,375,038 × 10⁻¹⁵` (`+2.5375038 × 10⁻⁸`) over M6 non-uniform `C₅` |
-| $\Theta(C_7)$ upper bound | $\vartheta(C_7) \approx 3.3176672074$ | $\vartheta(C_7)$ (`LovaszC7.lean`) | $0$ breakthroughs `< 3.3176672` (`35` gate evals) | Barriers B1–B10 |
+| $\Theta(C_7)$ lower bound | $3258838085571675 / 10^{15}$ ($d=660$, $J_{10}^{++}$) | **$3258838151461088 / 10^{15}$** ($d=660$, `W2BLower.lean`, $J_{10}^{W2B} + J_{15}^{W2B}$) | Same ($3.258838151461088433\dots$); $\Gamma_{\text{fine}}$ SDP ceiling `3.2604062` (unformalized) | `+65,889,413 × 10⁻¹⁵` (`+6.5889413 × 10⁻⁸`) over M7 |
+| $\Theta(C_7)$ upper bound | $\vartheta(C_7) \approx 3.3176672074$ | $\vartheta(C_7)$ (`LovaszC7.lean`) | $0$ breakthroughs `< 3.3176672` (`49` gate evals: `35` Wave 1 + `14` Wave 2) | Barriers B1–B15 + `consult_geodesic` |
 | $\alpha(C_7^{\boxtimes 4})$ | `[108, 114]` | `[108, 114]` (`AlphaC7Quad.lean`) | **`[108, 112]`** (`n113_solver.cpp` + M5 refutation) | Exact `N=113` refutation (`0` unresolved) |
 | $\alpha(C_7^{\boxtimes 5})$ | `[367, 399]` | `[367, 399]` (`AlphaC7Quad.lean`) | **`[367, 392]`** (via `α(C₇^⊠4) ≤ 112`) | `PS367` locally rigid; `N=392` `D_max=7` barrier |
-| $\alpha(C_7^{\boxtimes 6})$ | `≥ 1,101` (product `3×367`) | **`≥ 1,109`** (`Pow6Lower.lean`) | `≥ 1,109` (`best_d6_1109.json`); `≤ 1,333` (`ϑ⁶`) | Also non-product quasi-uniform `1,101`-set |
-| $\operatorname{minrk}_{\mathbb{F}}(C_7^{\boxtimes 2})$ | `≥ 12` (∀ field), `≥ 12` (`F₂`) | `≥ 12` ∀ field (`MinrankLower.lean`) | **`≥ 13`** over $\mathbb{F}_3$ (`CaDiCaL` `11.00s` UNSAT) | **Bukh–Cox corollary**: `≥ 13` ∀ field & div. alg. |
+| $\alpha(C_7^{\boxtimes 6})$ | `≥ 1,109` (`Pow6Lower.lean`) | **`≥ 1,109`** (`Pow6Lower.lean`) | `≥ 1,109` (`best_d6_1109.json`); `≤ 1,333` (`ϑ⁶`) | Also non-product quasi-uniform `1,101`-set |
+| $\alpha(C_7^{\boxtimes 8}), \alpha(C_7^{\boxtimes 9})$ | `—` | `≥ 12,111` (`33×367`), `≥ 39,636` (`108×367`) | **`≥ 12,111`** (`I₅⊠I₃` `100%` rigid); `Deep_CD_Octonion = 10,981` (`10,762`); `SelfDual [8,4] = 9,604`; **`≥ 39,636`** (`I₅⊠I₄`) | `W2-A`: `≥ 12,723` needed to beat `d=8` compounding |
+| $\operatorname{minrk}_{\mathbb{F}}(C_7^{\boxtimes 2})$ | `≥ 12` ∀ field (`MinrankLower.lean`) | `≥ 12` ∀ field (`MinrankLower.lean`) | **`≥ 13`** over $\mathbb{F}_3$ (`CaDiCaL` `11.00s` UNSAT) | **Bukh–Cox corollary**: `≥ 13` ∀ field & div. alg. |
 | $\operatorname{minrk}_{\mathbb{F}}(C_7^{\boxtimes 3})$ | `≥ 35` ∀ field (`MinrankLower.lean`); `≥ 36` $\mathbb{F}_2$ (Tier II LRAT) | `≥ 35` ∀ field (`MinrankLower.lean`) | **`≥ 36`** over $\mathbb{F}_2$ (`verify_lrat.py` on `cnf_k3_f2_r35.cnf`); `B_3` real ALS stalled at `r ≤ 52` (`56` exact) | **Bukh–Cox corollary**: **`≥ 43`** ∀ field & div. alg. |
 
 ---
@@ -26,17 +27,15 @@ This document provides an exhaustive, strictly stratified record of the results 
 
 All theorems below compile under Lean `4.32.2` with axioms strictly $\subseteq \{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$:
 
-1. **`J₁₀^{++}` Capacity Record (`ShannonC7/ParityPeakLower.lean`, `ShannonC7/J10ppDataLower.lean`, `ShannonC7/ParityPeakDataLower.lean`):**
-   - Upgrades the `d = 10` core from `J₁₀` (`134,745`) to **`J₁₀^{++}` (`134,753` vertices)** via a `90`-rectangle decomposition (`19` OUT totaling `27,488`; `15` IN-not-X₁ totaling `104,781`; `56` IN-in-X₁ totaling `2,484`, so `|J₁₀^{++} ∩ IN| = 107,265`), certified using `MTrie7 5` closed-neighborhood bitmasks (`ppMTrie_testBit`), memoized `T5_keyTrie` lookup, and structurally recursive sorted-key `mergeSortedHist` equivalence.
-   - Kernel-checked exact counts across uniform `T₅` (`R₃₀^{++}`, `R₄₅^{++}`, `R₁₆₅`, `m660Card`):
-     - `C₁ = 27,488` (`J10pp_out_card`), `J10pp_in_notX1 = 104,781`, `J10pp_in = 107,265`
-     - `C₂ = 12,839,823`, `C₃ = 14,046,705`
-     - `C₄ = 842,152,880,291,812` (`J30pp_out_card`)
-     - `C₅ = 44,533,418,777,857,086,691,200` (`J45pp_out_card`)
-     - `shannon_capacity_c7_lower_parity_peak`: **`3258838085571675 / 10^15 ≤ shannonCapacity (SimpleGraph.cycleGraph 7)`** (at `d = 660`).
-     - Proves `c7_lower_parity_peak_gt_m1` (`> 367^(1/5)`), `c7_lower_parity_peak_gt_bundle_m660` (`> 3258838060196527 / 10^15`), and `c7_lower_parity_peak_sharp`.
-2. **Sixth-Power Constructive Lower Bound (`ShannonC7/Pow6Lower.lean`):**
-   - **`alpha_c7_pow6_ge_1109`**: `1109 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 6).indepNum`, certified via 7 `Trie7 5` slices (`Trie7 6` node + `Trie7.isIndep_node` + `rfl` card `1109` + `Trie7.card_le_cycleGraph7_indepNum`), re-exported in `ShannonC7/Main.lean`. Strictly beats `3 × 367 = 1,101` and M1's `1,102`.
+1. **`W2-B` Capacity Record (`ShannonC7/W2BLower.lean`, `ShannonC7/W2BJ10Data.lean`, `ShannonC7/W2BJ15Data.lean`):**
+   - Upgrades the `d = 10` core to **`J₁₀^{W2B}` (`134,753` vertices)** (`86` `st10`-split rectangles over `152` `Trie7 5` sets / `710` 5D vertices: `19` OUT totaling `C₁ = 27,488`, `13` IN-not-X₁ totaling `p₁ = 104,785`, `54` IN-in-X₁ totaling `p₃ = 2,480`, so `|J₁₀^{W2B} ∩ IN| = 107,265`) and couples it with the `49,496,279`-vertex **`J₁₅^{W2B}` (`Γ₁₅³`)** core (`339` `blockPi15` triples over `15` `g15` tries [`742` multiset vertex sum / `710` distinct 5D vertices], `12,843,088` clean under `(T₀, T₄, T₄)` — i.e., `(T₀, T₁, T₂)` with `T₁ = T₂ = T₄` from `TandonDataLower`/`ParityPeakLower` — and `36,653,191` internal).
+   - Kernel-checked exact counts across `R₃₀`, `R₄₅`, `R₁₆₅`, and `m660Card_w2b`:
+     - `C₁ = 27,488`, `C₂ = 12,839,823`, `C₃ = 14,046,885`
+     - `C₄ = 842,153,256,554,016`, `C₅ = 44,533,437,908,687,626,600,716`
+     - `shannon_capacity_c7_lower_w2b`: **`3258838151461088 / 10^15 ≤ shannonCapacity (SimpleGraph.cycleGraph 7)`** (at `d = 660`, `339`-digit `m660Card_w2b`).
+     - Proves `c7_lower_w2b_gt_parity_peak` (`+6.5889413 × 10⁻⁸` over M7 `ParityPeakLower`) and `c7_lower_w2b_sharp`, re-exported via `Main.c7_shannonCapacity_sandwich` and `Main.c7_lower_hierarchy_w2b`.
+2. **Superseded & Preserved Tier I Lower-Bound Foundations:**
+   - `ParityPeakLower.lean` (`d = 660`, `J₁₀^{++}`, `3258838085571675 / 10^15`, `C₁ = 27,488`, `C₄ = 842,152,880,291,812`, `C₅ = 44,533,418,777,857,086,691,200`), `TandonLower.lean` (`d = 620`, `3258835618853760 / 10^15`), `PortfolioLower.lean` (`d = 220`, `3258827798879807 / 10^15`), `FrontierLower.lean` (`d = 220`, `3258822357711717 / 10^15`), and `Pow6Lower.lean` (`alpha_c7_pow6_ge_1109`).
 3. **Preserved Kernel-Checked Theorems (Immutable M5/M6 Foundations):**
    - `AlphaC7Quad.lean`: `108 ≤ α(C₇^⊠4) ≤ 114`, `367 ≤ α(C₇^⊠5) ≤ 399` (`AlphaC7Quad.olean` SHA-256 unchanged).
    - `FrontierLower.lean`: `3258511819 / 10^9 ≤ Θ(C₇)` (`d = 120` uniform).
@@ -76,11 +75,22 @@ All theorems below compile under Lean `4.32.2` with axioms strictly $\subseteq \
 - **CaDiCaL SAT (`fp_cadical_solver.cpp`):** On the exact `I₁₀`-reduced `F₃` encoding of `C₇^⊠2` (`14,949` vars, `63,225` clauses), CaDiCaL proved **UNSAT in `11.00s`**, establishing **`minrk_{F₃}(C₇^⊠2) ≥ 13`** computationally (strictly sharpening `≥ 12` from `MinrankLower.lean`).
 - **CaDiCaL LRAT (`search/upper/verify_lrat.py`):** On `external/c7_proof_bundle/certificates/cnf_k3_f2_r35.cnf` (`11,019` vars, `387,535` clauses), external LRAT UNSAT verification establishes **`minrk_{F₂}(C₇^⊠3) ≥ 36`** over $\mathbb{F}_2$ only (verified strictly outside the Lean 4 kernel, matching `RESULTS.md` and `notes/progress.md`).
 
+### 3.5 Wave 2 (`W2-A`, `W2-B`, `W2-C`): `d = 8, 9` Hierarchy, `Γ_fine` Collapses, and Lovász-Umbrella `3^d`/`5^d` + `M_mixed`
+- **`W2-A` (`d = 8, 9` UOR / Algebraic / Geometric / Flow / CA Hierarchy):**
+  - Complete empirical `d = 8` benchmark hierarchy (`5,764,801` vertices): `I₅⊠I₃` = **`12,111`** (`3.2388997092`) `>` `I₄⊠I₄` = `11,664` `>` `Deep_CD_Octonion_AutI4` = `10,981` (exported witness `d8_cd_octonion_10762.json`: `10,762`, `3.1914395553`) `>` `SelfDual [8,4]_{F_7}` = `9,604` (`3.1463462836`, `0` valid `≥5`-coset codes in `25,000` trials) `>` `2I` 600-cell Hopf = `7,649` `>` Fourier neg-eig = `7,516` `>` Multi-rule CA (`184/110/30`) = `7,424` (`+1.25%` vs `Random50k = 7,332`) `>` pinned Kuramoto = `7,204` `>` Hamming Const-A = `7,180` `>` `S^7 → S^4` Hopf = `7,112` `>` Keller = `7,099` `>` `H₄ ⊕ φH₄` / `E₈` = `7,074 / 7,069`.
+  - Both `I₅⊠I₃ = 12,111` (`d=8`) and `I₅⊠I₄ = 39,636` (`d=9`, `3.2426409943`) showed `100%` local rigidity under `G₅` `(5+3)`/`(5+4)` simulated annealing (`≥ 12,723` at `d=8` needed to beat compounding).
+- **`W2-B` (`Γ_fine` Ceilings & Closed Branch Collapses):**
+  - Unformalized quotient ceilings: `Γ_fine` (`41`-class `B₅` split into 27 `X`-profiles) reaches `ϑ^{1/5} = 3.2604062`; `Γ₁₅` reaches `3.2604014`.
+  - Four explored extensions closed negative: `S3b₁₅` collapsed `3.260401 -> 3.258723`; `Γ₁₅²`/`Γ₁₁²` collapsed `3.25848`/`3.25802 -> 2.906`; `Γ₁₅³ -> Γ₁₅` collapsed `3.25976 -> 3.25782`; `best_d6_1109` showed deficit at `d = 286/1024`; Track A3 sensitivity (`dC4/dC5 = 0.774`) corrected M6 parity bias and produced the certified `W2-B` winner (`3.258838151461088`), while `d = 1080` stayed at `3.25883022`.
+- **`W2-C` (Lovász-Umbrella `3^d`/`5^d` Resolution & `M_mixed` SDP Collapse):**
+  - Resolved the `3^d` vs `5^d` umbrella dichotomy: $3^d$ is the 3D Lovász umbrella of $\overline{C_7}$, whereas $5^d$ is the true rank-$5^d$ 5D Lovász umbrella of $C_7^{\boxtimes d}$ with unique dual $Z^*_d = \vartheta^d W_5^{\otimes d} - J$ ($\operatorname{rank} = 5^d - 1$).
+  - The mixed cross-band orthogonal complement $M_{\text{mixed}}$ ($\dim = 7^d - 5^d - 3^d + 1 \in \{0, 16, 192, 1696, 13440\}$ for $d = 1..5$) absorbs `63.5%–90.9%` of Parseval energy, and `D₇ ≀ S_d` Bose–Mesner SDP + `2^d`-clique RLT + shifted `k`-fiber + cone-packing cuts collapse identically back to $\vartheta(C_7)^d$ (`121.1522` at `d=4`, `401.9427` at `d=5`).
+
 ---
 
-## 4. Tier III — Analytic Theorems & Obstruction Barriers (B6–B10)
+## 4. Tier III — Analytic Theorems & Obstruction Barriers (B6–B15) & Geodesic Closure
 
-Across Track B (`B2`, `B3`, `B4`), **`0` breakthroughs** below `ϑ(C₇) ≈ 3.3176672074` occurred across **`35` 8-graph obstruction-gated candidate evaluations** (`7` in B2 + `17` in B3 + `11` in B4). Instead, Track B proved one sharp positive lower-bound corollary for Haemers minrank and five comprehensive impossibility barriers (**B6–B10**):
+Across Track B (`B2`, `B3`, `B4`: `35` evals) and Wave 2 (`W2-D`: `14` evals), **`0` breakthroughs** below $\vartheta(C_7) \approx 3.3176672074$ occurred across **`49` 8-graph obstruction-gated evaluations**. Instead, the program proved one sharp positive lower-bound corollary for Haemers minrank, ten formal/analytic barriers (**B6–B15**), and three `consult_geodesic` geometric closures:
 
 ### 4.1 Positive Analytic Theorem: Bukh–Cox Minrank Corollary
 - **Result:** By the Bukh–Cox fractional Haemers bound ($\mathcal{H}_f^{\mathbb{F}}(C_{2m+1}) = (2m+1)/2$ for $m \ge 2$, giving $\mathcal{H}_f^{\mathbb{F}}(C_7) = 7/2$ and $\operatorname{minrk}_{\mathbb{F}}(C_7^{\boxtimes k}) \ge \lceil (7/2)^k \rceil$) over **every field $\mathbb{F}$ and every division algebra $D/\mathbb{F}$**:
@@ -96,12 +106,44 @@ Across Track B (`B2`, `B3`, `B4`), **`0` breakthroughs** below `ϑ(C₇) ≈ 3.3
 | **B8 — Slice Rank / CLP / Polynomial Method & Nilpotent `F₇[Z₇ᵈ]` Barrier** | $\mathbb{F}_7[\mathbb{Z}_7^d]$, $\mathbb{F}_p^m$ embeddings, Sawin–Tao $\mathrm{ST}_{\exp}$, multilinear CLP, and $\mathrm{GL}_n(\mathbb{F}_p)^3$ basis changes | Because $\operatorname{char}(\mathbb{F}_7) = 7$, DFT fails to split $\mathbb{Z}_7^d$; characters collapse into $\mathfrak{m} = (t_1,\dots,t_d)$, giving min circulant rank $5^d$ and $\mathrm{ST}_{\exp} \ge 4.0$ on $C_7$. |
 | **B9 — Diagonal-Slice Minrank, CPSD `CS_+`, and 2-Copy Optimal-Face Degeneracy** | Coupled-core $m$-tensors $F_\theta(T_k)^{1/k}$, CPSD Lovász $\vartheta_{\mathcal{CS}_+}$, Horn $H_5$, Motzkin–Straus $H_{\mathrm{MS}}$, partial non-negativity, and `PPT` cuts on $C_7^{\boxtimes 2}$ | Every $m$-tensor fitting $G$ has $n \times n$ diagonal slice $M_{u,v} := T_{u,v,\dots,v}$ satisfying $\operatorname{rank}(T_{(j)}) \ge \operatorname{minrk}_{\mathbb{F}}(G)$, forcing $F_{\mathrm{sym}} \ge 12$ on $C_7^{\boxtimes 2}$ (actual minimum `14`). Meanwhile $\vartheta_{\mathcal{CS}_+}(\mathrm{Gil32}) \le \vartheta'(\mathrm{Gil32}) = 4.0 < \sqrt{20}$ fails Gate G1 (and $\vartheta'(\mathrm{Gil32}^{\boxtimes 2}) = 20.0$ breaks submultiplicativity). On $C_7^{\boxtimes 2}$, the Lovász primal optimal face has $\dim > 0$ (`‖X - X*⊗X*‖_∞ = 0.01146`), admitting non-product optima that satisfy all row/column Horn, $H_{\mathrm{MS}}$, block-nonnegativity, and `PPT` cuts at value $\vartheta(C_7)^2$. |
 | **B10 — Partition Functions, Tropical Orbit Transfer, and Fraction Limits** | Independence polynomial $I(G,\lambda)$ (all roots real negative on $C_7^{\boxtimes 2}$), zero-free radius $1/R_{\min}$, Bethe free energy, $\operatorname{Dih}(7)$ / $\operatorname{Aut}$-twisted tropical transfer ($d=2,3$: `4,821` orbits), and $E_{p/q} \to E_{7/2}$ | $I(G,\lambda)$ is $\sqcup$-multiplicative, not $\boxtimes$-submultiplicative ($10 > 3^2$ fails G2 at large $\lambda$); $1/R_{\min}(C_7) = 3.8019 > \vartheta(C_7)$ and scales as $2^d$ on $K_{2^d}$; Bethe converges to $\alpha_{\mathrm{LP}} = n/2$; twisted tropical orbit 7-step trace saturates at $7 \cdot \alpha(C_7^{\boxtimes 2})/2 = 35$ ($d=3$, vs exact $\alpha = 33$); $\vartheta(E_{p/q})$ converges continuously to $\vartheta(C_7)$ with zero spectral gap. |
+| **B11 — Körner Graph Entropy & Typicality** | Körner graph entropy $H_\kappa(G,P)$ (maximization over $P$), complementary-entropy sum $H_\kappa(G)+H_\kappa(\overline{G})$, conditional typings | Always satisfies $\exp(H_\kappa) \le \alpha_{\mathrm{LP}}$ and $\alpha(G^{\boxtimes d})^{1/d}$ is bounded below (not above) by Körner capacity on non-Ramsey graphs; `C₅` fails Gate G1 (`2.236` upper collapse on complement dual). |
+| **B12 — Marton / Classical Channel Zero-Error Bounds** | Marton's conditional entropy bound, broadcast/MAC inner & outer auxiliary bounds | Classical channel auxiliary maximization reduces by Carathéodory + concavity on vertex-transitive $C_7$ to symmetric $\alpha_{\mathrm{LP}} = 7/2 > \vartheta(C_7)$ (`3.500`), failing Gate G4. |
+| **B13 — Torus Hypercontractivity & Cohn–Elkies Linear Programming** | $L^p \to L^q$ hypercontractive norms, torus Cohn–Elkies radial Fourier LP (`C₇` embedded on $\mathbb{T}^1$ / $\mathbb{T}^d$) | Non-negative Fourier test functions on discrete $\mathbb{Z}_7$ dualize back to the Schrijver/Lovász primal-dual cone ($\vartheta'(C_7) = \vartheta(C_7)$); smooth torus bumps suffer continuous rounding loss, yielding `> 3.50`. |
+| **B14 — Degree-$r$ Hilbert Functions & `TH_r` Polynomial Bounds** | Algebraic degree-$r$ Hilbert-function upper bounds `TH_r` ($r = 1, 2, 3$) on $C_7$ and `Schläfli27` | Degree-$r$ polynomial interpolation bounds collapse onto the Hoffman / fractional-clique / Lovász-Schrijver hierarchy on $C_7$ (`TH_2 ≥ 3.3177` at best; fails Gate G1/G4 on `C₇` / `H27`). |
+| **B15 — Free Probability, NPA Hierarchy, Schur-cb & Fuglede–Kadison** | Non-commutative NPA levels $1..2$, completely bounded Schur norms $\vartheta_{\mathrm{cb}}$, free-entropy / Fuglede–Kadison determinants | Commutative-product NPA (`level 2`) equals $\vartheta(C_7)$ on $C_7$, Schur-cb collapses to `ϑ(G)` via Haagerup's characterization, and free-prob / determinant relaxations plateau at `3.266129 < 3.317667` (unformalized `W2-D` gate failure on `C₅`/`Gil32`). |
+
+### 4.3 Geodesic & Spectral Closure (`consult_geodesic`)
+- **Zero-locus normalization of $I(G, z)$:** All complex roots of $I(G, z)$ are verified real negative across all `8/8` obstruction-testbed graphs (`0` complex-root leverage).
+- **Ihara zeta & Ramanujan spectrum:** All `6` non-product benchmark graphs (`C₅`, `C₇`, `C₇ᶜ`, `Gil32`, `H27`, `S27`) are Ramanujan, and Hoffman's spectral bound equals $\vartheta(C_7)$ on $C_7$.
+- **`SPD(n)` Lovász-face geodesics:** $\dim(\text{optimal\_face}(C_7)) = 0$ (unique SDP optimum at $d = 1$), and at $d = 2$ the `132`-dimensional optimal face remains flat at value $\vartheta(C_7)^2$, ruling out affine-invariant `SPD(n)` geodesic curvature tricks; only coupled multi-copy Kempf–Ness $F_\theta(T_k)^{1/k}$ and product-compatible non-DNN cuts remain genuinely open.
 
 ---
 
 ## 5. External Artifact Index & SHA-256 Checksums
 
-All bulk computational artifacts remain outside git under `/mnt/nvme2tb/shannon_research/`. Verified SHA-256 digests:
+All bulk computational artifacts remain outside git under `/mnt/nvme2tb/shannon_research/` (Wave 1) and `/mnt/nvme2tb/shannon_wave2/` (Wave 2). Verified SHA-256 digests:
+
+### 5.1 Wave 2 Artifacts (`/mnt/nvme2tb/shannon_wave2/`)
+
+| Artifact Path (`/mnt/nvme2tb/shannon_wave2/...`) | Role | SHA-256 |
+|---|---|---|
+| `w2_a_geom/witnesses/d8_baseline_I5xI3_12111.json` | Verified `d=8` `I₅⊠I₃` witness (`12,111`, rate `3.2388997092`) | `9f251b6c1f4bfb0b6831148ec9aab0aa03e40a6315631461467d85f255e16aa6` |
+| `w2_a_geom/witnesses/d8_cd_octonion_10762.json` | Verified `d=8` Cayley–Dickson octonionic witness (`10,762`) | `8e0a0bb6fd57359d350f86ac721b1a204454c2f9a68f5ad0091893138fa79afb` |
+| `w2_a_geom/witnesses/d8_mech1_selfdual_9604.json` | Verified `d=8` Self-Dual `[8,4]_{F_7}` witness (`9,604`) | `20022237ecdc6bd079518154d60062eadea6d9a3eab91511bb548cd4262923c4` |
+| `w2_a_geom/witnesses/d9_baseline_I5xI4_39636.json` | Verified `d=9` `I₅⊠I₄` witness (`39,636`, rate `3.2426409943`) | `5a55258fb1729b93d0824223824e639dfaeb3ac63922c203b19e90b3bc906373` |
+| `w2_b_gamma15/certs/w2b_winner_d660_cert.json` | Self-contained `d=660` W2-B certificate (`3258838151461088 / 10^15`) | `b04800db6cc477ede3e959ee2481e73478ffd560d2f0e99e78c8067efc08637d` |
+| `w2_b_gamma15/certs/j10_w2b_winner.txt` | `134,753`-vertex `J₁₀^{W2B}` witness (`p₃ = 2,480`, `C₃ = 14,046,885`) | `0f61d25e926f795258db70474694e8d81d3e6775891c3518154f2900c4f7e2c0` |
+| `w2_b_gamma15/certs/j15_cpsat_pure_v2.json` | `49,496,279`-vertex `Γ₁₅³` CP-SAT warm-start witness (`335` blocks; `12,843,043` clean under `(T₀, T₄, T₄)`, refined by `joint_opt_and_certify.py` to the `339`-block / `12,843,088`-clean `J₁₅^{W2B}` in `w2b_winner_d660_cert.json`) | `b43815781ab92e5af50dd44d96709e441b3f79fc68c18670af82c22d3ea636a5` |
+| `w2_b_gamma15/src/verify_w2b_standalone.py` | Standalone zero-float pure-`int` W2-B verifier | `6ed7a0af4459d8967b2b87da81ee94b2de8e60a33dfba5880827a381585e4585` |
+| `w2_c_umbrella/logs/algebraic_and_las.json` | `cos(π/7)` / `ϑ(C₇)` cubic, Galois conjugates, 3D Gram rank | `c83939b31ae96fd4978a437ac825ddc1a700b51b5ed01b96dc42b021997da066` |
+| `w2_c_umbrella/logs/bose_mesner_rlt.json` | `D₇ ≀ S_d` Bose–Mesner SDP + `2^d`-clique RLT + `k`-fiber cuts (`d=1..5`) | `9fbc820c91e27d7747c0c8b9fa61d98a328d0af7c28e38d9718a19689cc65f36` |
+| `w2_c_umbrella/logs/cone_packing_and_fibers.json` | 5D/3D cone packing, spherical-cap bounds, shifted fiber cuts | `66ed515369f4cc222c728590f0196a22477fa03070110d165e26ebaa0a84df0b` |
+| `w2_c_umbrella/logs/fourier_and_sdp_d12.json` | Full Clarabel SDP (`d=1,2`), strict complementarity, `M_mixed` Parseval energy | `fd7ac62f85f908cae52d480fb9bfa6c0cfb78f32a8b8c02396731f081b8b3f1c` |
+| `w2_c_umbrella/logs/umbrella_baseline.json` | Exact 1D DFT eigenvalues of `W₅(C₇)` vs `G₃D`, 3D zero-pair & min-angle audit | `aa7834c8a6307e8fbb4f987597428e84927939ecf2c32153c2456cbb56af6173` |
+| `w2_d_upper/logs/consolidated_w2d_gates.json` | Consolidated 8-graph obstruction gate table (`0/14`, Barriers B11–B15) | `d74ff3a2484d63eb02fb9e4438c8c01a7ef0c9c0a6292657178cf3e7c79e96e2` |
+| `consult_geodesic/spot_checks.py` | Ihara zeta Ramanujan checks, `dim(optimal_face)`, tight-tensor `F_sym` checks | `af0072b8bfec9a780fb6f23324480cc8831206ffffed17281213dd84b43347d0` |
+
+### 5.2 Wave 1 Artifacts (`/mnt/nvme2tb/shannon_research/`)
 
 | Artifact Path (`/mnt/nvme2tb/shannon_research/...`) | Role | SHA-256 |
 |---|---|---|

@@ -157,6 +157,12 @@ REQUIRED_AUDIT_AXIOM_DECLS = REQUIRED_MAIN_AXIOM_DECLS + (
     "ShannonC7.projRank_c7_ge_seven_halves",
     "ShannonC7.c7_pow_schrijverTheta_eq",
     "ShannonC7.vrana_vt_simplex_collapse",
+    "ShannonC7.c7_lower_num_w2b",
+    "ShannonC7.c7_lower_den_w2b",
+    "ShannonC7.shannon_capacity_c7_lower_w2b",
+    "ShannonC7.c7_lower_w2b_gt_parity_peak",
+    "ShannonC7.c7_lower_w2b_sharp",
+    "ShannonC7.c7_lower_hierarchy_w2b",
 )
 
 # ---------------------------------------------------------------------------
@@ -3241,6 +3247,19 @@ def extract_main_bounds(
 
     if "c7_lower_num" not in found or "c7_lower_den" not in found:
         main_src, _ = read_lean_source_strict(main_lean_path)
+        w2b_path = main_lean_path.parent / "W2BLower.lean"
+        if w2b_path.is_file() and main_src is not None and "W2BLower" in main_src:
+            w2b_found = _extract_static_bounds_from_file(
+                w2b_path, keys=("c7_lower_num_w2b", "c7_lower_den_w2b")
+            )
+            if "c7_lower_num_w2b" in w2b_found and "c7_lower_den_w2b" in w2b_found:
+                found.setdefault("c7_lower_num", w2b_found["c7_lower_num_w2b"])
+                found.setdefault("c7_lower_den", w2b_found["c7_lower_den_w2b"])
+                source_tag = "static_w2b_lower_lean"
+
+    if "c7_lower_num" not in found or "c7_lower_den" not in found:
+        if "main_src" not in locals():
+            main_src, _ = read_lean_source_strict(main_lean_path)
         parity_path = main_lean_path.parent / "ParityPeakLower.lean"
         if parity_path.is_file() and main_src is not None and "ParityPeakLower" in main_src:
             pp_found = _extract_static_bounds_from_file(
