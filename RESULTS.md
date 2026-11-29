@@ -12,9 +12,9 @@ The exact Shannon capacity $\Theta(C_7)$ remains an open problem. No proof in th
 
 Our pure-kernel Lean 4 formalization proves the certified sandwich (`c7_shannonCapacity_sandwich` via `shannon_capacity_c7_lower_parity_peak` and `c7_upper_lovasz`, plus `c7_upper_rational`):
 
-$$\frac{3258838060196637}{1000000000000000} = 3.258838060196637 \;\le\; \Theta(C_7) \;\le\; \vartheta(C_7) = \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} < \frac{3317667207395}{1000000000000}.$$
+$$\frac{3258838085571675}{1000000000000000} = 3.258838085571675 \;\le\; \Theta(C_7) \;\le\; \vartheta(C_7) = \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} < \frac{3317667207395}{1000000000000}.$$
 
-The remaining strict gap between our certified `d = 660` lower bound `3.258838060196637` and Lovász's upper bound $\vartheta(C_7) \approx 3.317667207394$ has width approximately `0.05882915`.
+The remaining strict gap between our certified `d = 660` lower bound `3.258838085571675` and Lovász's upper bound $\vartheta(C_7) \approx 3.317667207394$ has width approximately `0.05882912`.
 
 ---
 
@@ -57,6 +57,7 @@ The remaining strict gap between our certified `d = 660` lower bound `3.25883806
 | 3 | $\alpha(C_7^{\boxtimes 3}) = 33$ (exact) | `alpha_c7_pow3`, `alpha_c7_pow3_le` (`AlphaC7Cube.lean`) |
 | 4 | $108 \le \alpha(C_7^{\boxtimes 4}) \le 114$ | `c7_pow4_sandwich`, `alpha_c7_pow4_ge`, `alpha_c7_pow4_le_114` (`AlphaC7Quad.lean`; baseline `≤ 115` in `FinitePowerUpper.lean`) |
 | 5 | $367 \le \alpha(C_7^{\boxtimes 5}) \le 399$ | `c7_pow5_sandwich`, `alpha_c7_pow5_ge_367`, `alpha_c7_pow5_le_399` (`AlphaC7Quad.lean`; baseline `≤ 401` in `FinitePowerUpper.lean`) |
+| 6 | $\alpha(C_7^{\boxtimes 6}) \ge 1{,}109$ | `alpha_c7_pow6_ge_1109`, `c7_pow6_lower` (`Pow6Lower.lean`) |
 | $4 \to 5$ | $\alpha(C_7^{\boxtimes 4}) \le k \implies \alpha(C_7^{\boxtimes 5}) \le \lfloor 7k/2 \rfloor$ | `alpha_c7_pow5_le_of_pow4`, `alpha_c7_pow5_le_392_of_pow4_le_112`, `alpha_c7_pow5_le_388_of_pow4_le_111` |
 
 `AlphaC7Quad.lean` certifies `alpha_c7_pow4_le_114` and `alpha_c7_pow5_le_399` in the pure Lean 4 kernel via the 33-band `c7QuadIsoPi` reduction, `BitStream60` SWAR CSP (`checkCspBS_sound`), and Orbit `#206` (`|Stab|=3`) dihedral symmetry (`QuadSlices.pop_le_114`).
@@ -65,10 +66,10 @@ The remaining strict gap between our certified `d = 660` lower bound `3.25883806
 - **`FrontierLower.lean` (`d = 220`):** `c7_lower_num = 3258822357711717`, `c7_lower_den = 1000000000000000`, `c7_lower_frontier` (`3.258822357711717`, 113-digit `frontierCard` via 11-node `PartGadget` `prodXupg1` DAG).
 - **`PortfolioLower.lean` (`d = 220`):** `c7_portfolio_num = 3258827798879807`, `c7_portfolio_den = 1000000000000000`, `c7_lower_portfolio` (`3.258827798879807`, 113-digit `portfolioCard` via `upg1FreeJ` + `Γ₆^⊠3`/`Γ₆^⊠4`), strictly beating `c7_lower_frontier` (`c7_lower_portfolio_gt_frontier`).
 - **`TandonLower.lean` (`d = 620`, M1 Record):** Combining `LayeredSubstLower.lean`, `TandonDataLower.lean`, `HetLeftInput` / `Realisation.hetGao`, in-kernel certificates `C₁ = 27,488`, `C₂ = 12,839,823`, `C₄ = 841,760,069,965,664`, and `K4a(S3b(R40_s0, R65_s1, R50_s2)^4)` constructs a 319-digit independent set `m620Card` in $C_7^{\boxtimes 620}$, proving `c7_lower_m1` (`3258835618853760 / 1000000000000000 ≤ shannonCapacity (SimpleGraph.cycleGraph 7)`), `c7_lower_m1_gt_portfolio`, `c7_lower_m1_gt_bpz_v2`, `c7_lower_m1_gt_tandon`, and `c7_lower_m1_sharp`.
-- **`ParityPeakLower.lean` (`d = 660`, M6.1 World Record):** Building on `TandonLower.lean` and `ParityPeakDataLower.lean`, applies the non-uniform 5D automorphism block `T₄ × T₄ × T₅` on the first 15D factor of the parity-peak `C₅` (`d = 45`, `J45pp_out_card = 44503522727863088449703`, plus `X15_out_sub_card = 14045805`) and `K4a(S3b(R35_B, R70_B, R60_B)^4)` to construct a 339-digit independent set `m660Card` in $C_7^{\boxtimes 660}$, proving:
-  - `c7_lower_num_parity_peak = 3258838060196637`, `c7_lower_den_parity_peak = 1000000000000000`
-  - `shannon_capacity_c7_lower_parity_peak`: `3258838060196637 / 1000000000000000 ≤ shannonCapacity (SimpleGraph.cycleGraph 7)` (`3.258838060196637`)
-  - `c7_lower_parity_peak_gt_m1`, `c7_lower_parity_peak_gt_bundle_m660` (strictly beating the external bundle's uniform `3.258838060196527` `M_660`), and `c7_lower_parity_peak_sharp`, unified in `Main.c7_lower_hierarchy_extended`.
+- **`ParityPeakLower.lean` (`d = 660`, M7 `J₁₀^{++}` World Record):** Building on `TandonLower.lean`, `ParityPeakDataLower.lean`, and `J10ppDataLower.lean`, certifies the `134,753`-vertex `J₁₀^{++}` parity-peak core via `90` pairwise-separated rectangles (`C₁ = 27,488`, `J10pp_in = 107,265`, `C₂ = 12,839,823`, `C₃ = 14,046,705`, `C₄ = 842,152,880,291,812`, `C₅ = 44,533,418,777,857,086,691,200`) under uniform `T₅` inside `K4a(S3b(R35_B, R70_B, R60_B)^4)` to construct a 339-digit independent set `m660Card` in $C_7^{\boxtimes 660}$, proving:
+  - `c7_lower_num_parity_peak = 3258838085571675`, `c7_lower_den_parity_peak = 1000000000000000`
+  - `shannon_capacity_c7_lower_parity_peak`: `3258838085571675 / 1000000000000000 ≤ shannonCapacity (SimpleGraph.cycleGraph 7)` (`3.258838085571675`)
+  - `c7_lower_parity_peak_gt_m1`, `c7_lower_parity_peak_gt_bundle_m660` (strictly beating the external bundle's uniform `3.258838060196527` `M_660` and M6's `3.258838060196637`), and `c7_lower_parity_peak_sharp`, unified in `Main.c7_lower_hierarchy_extended`.
 
 ---
 
@@ -82,12 +83,9 @@ For historical and literature context, external benchmarks stood at:
 | Ravi Tandon preprint (Aug 31, 2026) | 500 | `3.258832620353266` | External literature benchmark (strictly surpassed by `c7_lower_m1_gt_tandon` and `shannon_capacity_c7_lower_parity_peak`) |
 | External `c7_proof_bundle` (`M_660`, uniform `C_5`) | 660 | `3.258838060196527` | Landed in `external/c7_proof_bundle/`; strictly surpassed by `c7_lower_parity_peak_gt_bundle_m660` |
 
-Detailed computational findings and honest negative/barrier results are documented in:
-- **`search/lower/LOWER_RESEARCH_REPORT.md` & `search/lower/M1_SEARCH_NOTES.md`:** Document `d=660` `ParityPeakLower` (`verify_parity_peak.py`, `winner_c5_nonunif.json`), `d=620` `c7_lower_m1` (`verify_m1_tandon.py`), `PartGadget`/`PortfolioLower`, and explored dead ends (64.5M `Aut(C_7^5)` 10D `T'` scan max `27,480`; 282.5M-vertex 10D `0`/`1`-tight swap scan with `0` improvements beyond `C₁=27,488`; Track S1 5D probes capped at `314`/`322`/`367`; `Γ_Q^⊠2` exact CP-SAT `= 134,689 < 134,753`; asymmetric `K4a` polish). Complement search (`search/lower/compl_*`) records exact $\alpha(\overline{C_7}^{\boxtimes 3}) = 8$, $\alpha(\overline{C_7}^{\boxtimes 4}) \in \{17, 18\}$ open, $\alpha(\overline{C_7}^{\boxtimes 5}) \ge 35$ (`36..41` open), and $d=6,7$ lower leads (`70`, `140`).
-- **`search/upper/UPPER_RESEARCH_REPORT.md` & `search/upper/M6_3_UPPER_REPORT.md`:** Document `AlphaC7Cube` (`= 33`), `AlphaC7Quad` (`≤ 114`, `≤ 399`), plus honest barriers:
-  - **M2_U1 Symmetrized SDPs:** `(ℤ/7ℤ)^d ⋊ B_d` Bose–Mesner, `Las_1 + N_+ + RLT` (`115.50000001` at $d=4$, `401.94266451` at $d=5$), `S_3`-invariant `Las_{1.5}` (`115.50000158` at $d=4$, `401.94277612` at $d=5$), and `R_o`-anchored `Las_1` (`14/14` runs pinned at `115.000000`, dual UB `≥ 115.00002422`; `86,696`-cut stress test `115.00003087`).
-  - **M2_U2 Window-CSP & M5.1 Status:** Raw 33-band window-CSP hit a combinatorial wall on $N=114$ (`4,178,974` partial splits in 60s) and $N=113$ (`25,126,964` splits in 60s). In M5.1, augmenting with a 3-slice transverse trace filter `T_3` + 4D `Grid2401` Farkas discharging computationally refuted $N=114$ (`4.41s` in scratch C++), while 15-shard Lean certificate generation was paused in favor of Track C (`N=113 → 112`) research; thus $\alpha(C_7^{\boxtimes 4}) \le 114$ remains the Lean-certified upper bound (and $\alpha(C_7^{\boxtimes 4}) \le 113, 112$ remain unformalized / open in Lean).
-  - **M2_U3 & M6.3 Asymptotic Probes (`m6_3_consolidated_results.json`):** `23/23` candidates in `obstruction_testbed.py` and `9/9` Strassen-spectrum / CQ Rényi / Wang–Duan / NPA / blowup / matrix-dual probes in M6.3 (`7 FULL_PASS`, `2 FAIL`, `0` breakthroughs `< \vartheta(C_7)`).
+Detailed computational findings, unformalized C++/SAT results, and honest negative/barrier results are consolidated in **`notes/RESEARCH_BREAKTHROUGHS.md`**, as well as:
+- **`search/lower/LOWER_RESEARCH_REPORT.md` & `search/lower/M1_SEARCH_NOTES.md`:** Document `d=660` `ParityPeakLower` (`J₁₀^{++}` & `M6.1`), `Pow6Lower` (`1,109`), `d=620` `c7_lower_m1` (`verify_m1_tandon.py`), `PartGadget`/`PortfolioLower`, and explored dead ends (64.5M `Aut(C_7^5)` 10D `T'` scan max `27,480`; 282.5M-vertex 10D `0`/`1`-tight swap scan with `0` `(1,2)`-swaps beyond `C₁=27,488`; Track S1 5D probes capped at `314`/`322`/`367`; `Γ_Q^⊠2` exact CP-SAT `= 134,689 < 134,753`; `S3b` `O=0` collapse; `7^k` BMRRST wall). Complement search (`search/lower/compl_*`) records exact $\alpha(\overline{C_7}^{\boxtimes 3}) = 8$, $\alpha(\overline{C_7}^{\boxtimes 4}) \in \{17, 18\}$ open, $\alpha(\overline{C_7}^{\boxtimes 5}) \ge 35$ (`36..41` open), and $d=6,7$ lower leads (`70`, `140`).
+- **`search/upper/UPPER_RESEARCH_REPORT.md`, `search/upper/M6_3_UPPER_REPORT.md` & `notes/RESEARCH_BREAKTHROUGHS.md`:** Document `AlphaC7Cube` (`= 33`), `AlphaC7Quad` (`≤ 114`, `≤ 399` in Lean kernel), unformalized C++/SAT computational results (outside Lean 4 kernel: `n113_solver.cpp` exhaustive refutation of $N=113$ with `0` unresolved across `2,032` checkpoints giving unformalized $\alpha(C_7^{\boxtimes 4}) \le 112$ and $\alpha(C_7^{\boxtimes 5}) \le 392$; CaDiCaL UNSAT $\operatorname{minrk}_{\mathbb{F}_3}(C_7^{\boxtimes 2}) \ge 13$; $\alpha(C_5 \boxtimes C_7^{\boxtimes 4}) \le 269$), plus honest analytic barriers (Bukh–Cox $\operatorname{minrk}_{\mathbb{F}}(C_7^{\boxtimes k}) \ge \lceil (7/2)^k \rceil$, Barriers B1–B10 across `35` Track B obstruction-gated evaluations with `0` breakthroughs `< \vartheta(C_7)`).
 
 ---
 

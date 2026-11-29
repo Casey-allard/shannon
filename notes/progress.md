@@ -169,3 +169,11 @@ Current iteration: 1 / 32 (QUOTA ALERT on `M1_gen6` escalated to Sentinel at 06:
   - Formalized three Strassen / Vrana / Schrijver asymptotic-spectrum barrier theorems: Barrier B3 (`lovaszTheta_lexIndepBlowup`: $\vartheta(G[\overline{K_s}]) = s\,\vartheta(G)$), projective-rank obstruction (`projRank_c7_ge_seven_halves`), Barrier B5 (`c7_pow_schrijverTheta_eq`: $\vartheta'(C_7^{\boxtimes d}) = \vartheta(C_7)^d$ via `c7NonnegPrimal`), and Barrier B2 (`vrana_vt_simplex_collapse`: Jensen-concave $\operatorname{Aut}(G)$-invariant functionals collapse at the uniform distribution).
   - Evaluated `9/9` asymptotic spectrum / Lovász-type probes (`search/upper/m6_3_consolidated_results.json`, `search/upper/M6_3_UPPER_REPORT.md`); `0` breakthroughs beat $\vartheta(C_7)$ (`vrana_max_P_min_TH_Hf = 26.842031 < 27.0` on `disjoint_union_2H27_U_3S27`).
 - **External Bundle:** Landed verified non-oversized artifacts (`<= 50 MB`) from `c7_proof_bundle` under `external/c7_proof_bundle/`.
+
+---
+
+## Milestone M7 (`M7_FinalPush`: `Pow6Lower`, `J₁₀^{++}` & `RESEARCH_BREAKTHROUGHS.md`)
+
+- **`ShannonC7/Pow6Lower.lean` (`α(C₇^⊠6) ≥ 1,109`):** Pure-kernel `Trie7 6` certification (`alpha_c7_pow6_ge_1109`) of `best_d6_1109.json`, re-exported via `ShannonC7/Main.lean` (`c7_pow6_lower`) and audited in `MainTests.lean` and `verify/e2e_audit.lean`.
+- **`ShannonC7/J10ppDataLower.lean` + `ParityPeakDataLower.lean` + `ParityPeakLower.lean` (`d = 660`, `3258838085571675 / 10^15`):** Pure-kernel certification of the `134,753`-vertex `J₁₀^{++}` parity-peak core (`90` pairwise-separated rectangles, `C₁ = 27,488`, `J10pp_in = 107,265`, `C₂ = 12,839,823`, `C₃ = 14,046,705`, `C₄ = 842,152,880,291,812`, `C₅ = 44,533,418,777,857,086,691,200`, `339`-digit `m660Card`) under uniform `T₅`, establishing `3258838085571675 / 10^15 ≤ Θ(C₇)`.
+- **`notes/RESEARCH_BREAKTHROUGHS.md`:** Consolidated Track A/B/C discoveries, unformalized C++/SAT results (`n113_solver.cpp` exhaustive `N = 113` refutation giving unformalized `α(C₇^⊠4) ≤ 112` / `α(C₇^⊠5) ≤ 392`; `CaDiCaL` `minrk_{F₃}(C₇^⊠2) ≥ 13`), Bukh–Cox analytic minrank corollary (`≥ 13` at `k=2`, `≥ 43` at `k=3`), `35` Track B gate evals (`0` breakthroughs), and Barriers B6–B10 with SHA-256 artifact inventory.

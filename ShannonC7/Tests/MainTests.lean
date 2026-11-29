@@ -56,6 +56,10 @@ example :
     (ShannonC7.strongPowPi (SimpleGraph.cycleGraph 7) 5).indepNum ≤ 399 :=
   ShannonC7.c7_pow5_sandwich
 
+example :
+    1109 ≤ (ShannonC7.strongPowPi (SimpleGraph.cycleGraph 7) 6).indepNum :=
+  ShannonC7.alpha_c7_pow6_ge_1109
+
 -- 2. Re-exported M1, M2, M3 & PortfolioLower contracts via Main
 example :
     (ShannonC7.c7_lower_num_m1 : ℝ) / (ShannonC7.c7_lower_den_m1 : ℝ) ≤
@@ -199,6 +203,8 @@ example (d : ℕ) :
 #print axioms ShannonC7.c7_compl_sandwich_gt_bh
 #print axioms ShannonC7.c7_pow4_sandwich
 #print axioms ShannonC7.c7_pow5_sandwich
+#print axioms ShannonC7.c7_pow6_lower
+#print axioms ShannonC7.alpha_c7_pow6_ge_1109
 #print axioms ShannonC7.alpha_c7_compl_pow5_ge_35
 #print axioms ShannonC7.c7_compl_lower_35
 #print axioms ShannonC7.c7_compl_lower_frontier

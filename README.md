@@ -5,9 +5,9 @@ Pure-kernel Lean `v4.32.2` / Mathlib `v4.32.2` formalization of the Shannon capa
 ## Certified Frontier (`ShannonC7/Main.lean`)
 
 - **Main sandwich (`c7_shannonCapacity_sandwich`):**
-  $$\frac{3258838060196637}{10^{15}} = 3.258838060196637 \;\le\; \Theta(C_7) \;\le\; \vartheta(C_7) = \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} < \frac{3317667207395}{10^{12}}.$$
+  $$\frac{3258838085571675}{10^{15}} = 3.258838085571675 \;\le\; \Theta(C_7) \;\le\; \vartheta(C_7) = \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} < \frac{3317667207395}{10^{12}}.$$
 - **Lower-bound hierarchy (`c7_lower_hierarchy` & `c7_lower_hierarchy_extended`):**
-  - `ParityPeakLower.lean` (`d = 660`, `shannon_capacity_c7_lower_parity_peak`): `3258838060196637 / 10^15` (strictly surpasses `TandonLower` `c7_lower_m1` and external bundle `m = 660` `3.258837898617843`).
+  - `ParityPeakLower.lean` (`d = 660`, `J₁₀^{++}`, `shannon_capacity_c7_lower_parity_peak`): `3258838085571675 / 10^15` (strictly surpasses `TandonLower` `c7_lower_m1`, external bundle `M_660` `3.258838060196527`, and M6's `3.258838060196637`).
   - `TandonLower.lean` (`d = 620`, `c7_lower_m1`): `3258835618853760 / 10^15` (strictly surpasses `PortfolioLower`, BPZ v2 `3.258827985920007`, and Tandon `3.258832620353266`).
   - `PortfolioLower.lean` (`d = 220`, `c7_lower_portfolio`): `3258827798879807 / 10^15`.
   - `FrontierLower.lean` (`d = 220`, `c7_lower_frontier`): `3258822357711717 / 10^15`.
@@ -15,6 +15,7 @@ Pure-kernel Lean `v4.32.2` / Mathlib `v4.32.2` formalization of the Shannon capa
   - $\alpha(C_7) = 3$ (`alpha_c7_pow1`), $\alpha(C_7^{\boxtimes 2}) = 10$ (`alpha_c7_pow2`), $\alpha(C_7^{\boxtimes 3}) = 33$ (`alpha_c7_pow3`, `AlphaC7Cube.lean`).
   - $108 \le \alpha(C_7^{\boxtimes 4}) \le 114$ (`c7_pow4_sandwich`, `AlphaC7Quad.lean`).
   - $367 \le \alpha(C_7^{\boxtimes 5}) \le 399$ (`c7_pow5_sandwich`, `AlphaC7Quad.lean`).
+  - $\alpha(C_7^{\boxtimes 6}) \ge 1{,}109$ (`alpha_c7_pow6_ge_1109`, `c7_pow6_lower`, `Pow6Lower.lean`).
 - **Complement $\overline{C_7}$ (`ComplementLower.lean`, `c7_compl_sandwich`, `c7_compl_sandwich_gt_bh`):**
   - $\alpha(\overline{C_7}^{\boxtimes 5}) \ge 35$ (`alpha_c7_compl_pow5_ge_35`), and at `d = 140`:
     $$\frac{2036581869953041}{10^{15}} = 2.036581869953041 \;\le\; \Theta(\overline{C_7}) \;\le\; 1 + \sec(\pi/7)$$
@@ -30,7 +31,7 @@ Pure-kernel Lean `v4.32.2` / Mathlib `v4.32.2` formalization of the Shannon capa
 
 - Core & upper theory: `Defs.lean`, `Fekete.lean`, `CycleC7.lean`, `Lovasz.lean`, `LovaszC7.lean`, `CubicBounds.lean`, `Haemers.lean`
 - Finite-power upper bounds: `AlphaC7Cube.lean`, `FinitePowerUpper.lean`, `AlphaC7Quad.lean`
-- Lower-bound engine & certificates: `TrieVerifier.lean`, `Decimal.lean`, `SmallPowers.lean`, `ValidTuple.lean`, `HeteroLayered.lean`, `FrontierLower.lean`, `PortfolioLower.lean`, `LayeredSubstLower.lean`, `TandonDataLower.lean`, `TandonLower.lean`, `ParityPeakDataLower.lean`, `ParityPeakLower.lean`, `ComplementLower.lean`
+- Lower-bound engine & certificates: `TrieVerifier.lean`, `Decimal.lean`, `SmallPowers.lean`, `ValidTuple.lean`, `HeteroLayered.lean`, `FrontierLower.lean`, `PortfolioLower.lean`, `LayeredSubstLower.lean`, `TandonDataLower.lean`, `TandonLower.lean`, `J10ppDataLower.lean`, `ParityPeakDataLower.lean`, `ParityPeakLower.lean`, `Pow6Lower.lean`, `ComplementLower.lean`
 - Structural & barrier library: `StructuralBounds.lean`, `SlicePotentialBarrier.lean`, `MinrankLower.lean`, `AsymptoticSpectrumProbe.lean`
 - Public entrypoint & tests: `Main.lean`, `Tests/*.lean`
 

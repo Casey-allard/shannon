@@ -1,22 +1,22 @@
 # Project: Shannon Capacity of the 7-Cycle ($\Theta(C_7)$) in Lean 4
 
-**Status:** M1–M4 Complete (`FinalIntegrationAndPush`)  
+**Status:** M1–M7 Complete (`M7_FinalPush`)  
 **Project Root:** `/home/callard/shannon`  
 **Original Request:** `/home/callard/.gemini/antigravity-cli/brain/e307472d-2908-4ce4-b76f-45881ddb1b31/scratch/.agents/teamwork/ORIGINAL_REQUEST.md`  
-**Last Updated:** 2026-11-28T22:00:00Z
+**Last Updated:** 2026-11-29T07:35:00Z
 
 ---
 
 ## 0. Verified Mathematical Frontier (November 2026)
 
 The exact Shannon capacity of the 7-cycle $\Theta(C_7)$ remains an open problem (70 years since Shannon 1956):
-$$\frac{3258835618853760}{10^{15}} = 3.258835618853760 \text{ (M1 `TandonLower.lean`, pure kernel, } d=620\text{)} \;\le\; \Theta(C_7) \;\le\; \vartheta(C_7) = \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} = 3.317667207394095\ldots$$
+$$\frac{3258838085571675}{10^{15}} = 3.258838085571675 \text{ (`ParityPeakLower.lean`, pure kernel, } d=660\text{, } J_{10}^{++}\text{)} \;\le\; \Theta(C_7) \;\le\; \vartheta(C_7) = \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} = 3.317667207394095\ldots$$
 
-- **Lower-bound hierarchy (`c7_lower_hierarchy`):** `FrontierLower` (`3.258822357711717`, $d=220$) $<$ `PortfolioLower` (`3.258827798879807`, $d=220$) $<$ `TandonLower` (`3.258835618853760`, $d=620$), strictly surpassing BPZ v2 (`3.258827985920007`) and Tandon (`3.258832620353266`).
-- **Exact & finite-power bounds (`AlphaC7Cube`, `AlphaC7Quad`, `SmallPowers`):** $\alpha(C_7) = 3$, $\alpha(C_7^{\boxtimes 2}) = 10$, $\alpha(C_7^{\boxtimes 3}) = 33$, $108 \le \alpha(C_7^{\boxtimes 4}) \le 114$ (`alpha_c7_pow4_le_114`), $367 \le \alpha(C_7^{\boxtimes 5}) \le 399$ (`alpha_c7_pow5_le_399`; conditional $112 \implies 392$ and $111 \implies 388$ in `FinitePowerUpper.lean`).
+- **Lower-bound hierarchy (`c7_lower_hierarchy_extended`):** `FrontierLower` (`3.258822357711717`, $d=220$) $<$ `PortfolioLower` (`3.258827798879807`, $d=220$) $<$ `TandonLower` (`3.258835618853760`, $d=620$) $<$ `ParityPeakLower` (`3.258838085571675`, $d=660$, `J₁₀^{++}`), strictly surpassing BPZ v2 (`3.258827985920007`), Tandon (`3.258832620353266`), and external `M_660` (`3.258838060196527`).
+- **Exact & finite-power bounds (`AlphaC7Cube`, `AlphaC7Quad`, `Pow6Lower`, `SmallPowers`):** $\alpha(C_7) = 3$, $\alpha(C_7^{\boxtimes 2}) = 10$, $\alpha(C_7^{\boxtimes 3}) = 33$, $108 \le \alpha(C_7^{\boxtimes 4}) \le 114$ (`alpha_c7_pow4_le_114`), $367 \le \alpha(C_7^{\boxtimes 5}) \le 399$ (`alpha_c7_pow5_le_399`; conditional $112 \implies 392$ and $111 \implies 388$ in `FinitePowerUpper.lean`), and $\alpha(C_7^{\boxtimes 6}) \ge 1{,}109$ (`alpha_c7_pow6_ge_1109` in `Pow6Lower.lean`).
 - **Complement $\overline{C_7}$ (`ComplementLower.lean`):** $\alpha(\overline{C_7}^{\boxtimes 5}) \ge 35$ (`c7_compl_lower_35`), and $2036581869953041 / 10^{15} \le \Theta(\overline{C_7}) \le 1 + \sec(\pi/7)$ at $d = 140$ (`c7_compl_lower_frontier`, strictly beating Bohman–Holzman $17^{1/4}$ via `c7_compl_lower_gt_bh`).
-- **Structural & barrier theorems (`StructuralBounds.lean`, 107 decls):** Exact odd-cycle squares $\alpha(C_{2k+1}^{\boxtimes 2}) = k^2 + \lfloor k/2 \rfloor = \lfloor k(2k+1)/2 \rfloor$ (`oddCycle_pow2_indepNum`), fractional clique covers ($7/2$, $7/3$), $\vartheta(C_7)\vartheta(\overline{C_7}) = 7$ and $\mathbb{Q}(\cos(\pi/7))$ identities, $2^d$-torus box packing & Rosenfeld blowups, `Gilbert32` Schrijver failure ($\vartheta' = 4 < \sqrt{20}$), `Haemers27`/`Schlafli27` Gate G3 ($7 \cdot 3 = 21 < 27$), and Bukh–Cox fractional Haemers ($\mathcal{H}_f^{\mathbb{F}}(C_7) = 7/2 > \vartheta(C_7)$).
-- **Honest computational barriers:** `M2_U1` symmetrized SDPs pinned at $\ge 115.00002422$ ($d=4$) and $\ge 401.94266451$ ($d=5$); `M2_U2` window-CSP wall at $N=114$ / $113$; `M2_U3` 23-probe asymptotic audit (`0` breakthroughs); `M1_SEARCH_NOTES.md` dead ends; complement $d=4..7$ open leads.
+- **Structural & barrier theorems (`StructuralBounds.lean`, `SlicePotentialBarrier.lean`, `MinrankLower.lean`, `AsymptoticSpectrumProbe.lean`):** Exact odd-cycle squares (`oddCycle_pow2_indepNum`), fractional clique covers ($7/2$, $7/3$), $\vartheta(C_7)\vartheta(\overline{C_7}) = 7$, `Gilbert32` Schrijver failure, `Haemers27`/`Schlafli27` Gate G3, Bukh–Cox fractional Haemers, universal-field minrank (`≥ 12` on $C_7^2$, `≥ 35` on $C_7^3$), slice-potential `1/2` barrier, and asymptotic spectrum collapse (`vrana_vt_simplex_collapse`, `c7_pow_schrijverTheta_eq`).
+- **Computational results & Barriers B1–B10 (`notes/RESEARCH_BREAKTHROUGHS.md`):** Unformalized C++/SAT results (`n113_solver.cpp` exhaustive $N=113$ refutation giving unformalized $\alpha(C_7^{\boxtimes 4}) \le 112$, $\alpha(C_7^{\boxtimes 5}) \le 392$; CaDiCaL $\operatorname{minrk}_{\mathbb{F}_3}(C_7^{\boxtimes 2}) \ge 13$), Bukh–Cox analytic minrank corollary (`≥ 13` for $k=2$, `≥ 43` for $k=3$), `35` Track B obstruction-gated evaluations (`0` breakthroughs), and Barriers B6–B10.
 - **Storage layout:** Active Lean repository in `/home/callard/shannon`; bulk external refs & active scratch in `/mnt/nvme2tb/shannon_*` (`/mnt/plexpool` is root-owned `drwxr-xr-x root:root`, keeping `/` clean).
 
 ---

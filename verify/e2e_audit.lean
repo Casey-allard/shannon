@@ -443,6 +443,10 @@ example :
     (ShannonC7.strongPowPi (SimpleGraph.cycleGraph 7) 5).indepNum ≤ 399 :=
   ShannonC7.c7_pow5_sandwich
 
+example :
+    1109 ≤ (ShannonC7.strongPowPi (SimpleGraph.cycleGraph 7) 6).indepNum :=
+  ShannonC7.alpha_c7_pow6_ge_1109
+
 example (k : ℕ) (hk : 1 ≤ k) :
     (ShannonC7.strongPowPi (SimpleGraph.cycleGraph (2 * k + 1)) 2).indepNum =
       k ^ 2 + k / 2 :=
@@ -570,6 +574,7 @@ end E2EAudit
 #print axioms ShannonC7.alpha_c7_pow5_le_399
 #print axioms ShannonC7.c7_pow4_sandwich
 #print axioms ShannonC7.c7_pow5_sandwich
+#print axioms ShannonC7.alpha_c7_pow6_ge_1109
 #print axioms ShannonC7.oddCycle_pow2_indepNum
 #print axioms ShannonC7.c7_upper_fracCliqueCover
 #print axioms ShannonC7.c7_compl_upper_fracCliqueCover

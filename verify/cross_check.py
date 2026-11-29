@@ -128,6 +128,7 @@ REQUIRED_AUDIT_AXIOM_DECLS = REQUIRED_MAIN_AXIOM_DECLS + (
     "ShannonC7.alpha_c7_pow5_le_399",
     "ShannonC7.c7_pow4_sandwich",
     "ShannonC7.c7_pow5_sandwich",
+    "ShannonC7.alpha_c7_pow6_ge_1109",
     "ShannonC7.oddCycle_pow2_indepNum",
     "ShannonC7.c7_upper_fracCliqueCover",
     "ShannonC7.c7_compl_upper_fracCliqueCover",

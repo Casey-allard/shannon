@@ -18,6 +18,7 @@ import ShannonC7.ParityPeakLower
 import ShannonC7.AlphaC7Cube
 import ShannonC7.FinitePowerUpper
 import ShannonC7.AlphaC7Quad
+import ShannonC7.Pow6Lower
 import ShannonC7.ComplementLower
 import ShannonC7.StructuralBounds
 import ShannonC7.SlicePotentialBarrier
@@ -50,8 +51,8 @@ capacity of the 7-cycle `SimpleGraph.cycleGraph 7`:
   `gilbert32_schrijver_fails_submult`, `haemers27_haemers_beats_lovasz`, `schlafli27_exact`,
   `haemers27_schlafli27_gate_g3`, `fracHaemers_c7`, `lovaszThetaC7_lt_fracHaemers_c7`).
 - **Frontier lower-bound hierarchy (pure kernel):**
-  - `shannon_capacity_c7_lower_parity_peak` (`ParityPeakLower`, `d = 660`, non-uniform `C₅`):
-    `c7_lower_num_parity_peak = 3258838060196637`,
+  - `shannon_capacity_c7_lower_parity_peak` (`ParityPeakLower`, `d = 660`, `J₁₀^{++}`, uniform `T₅`):
+    `c7_lower_num_parity_peak = 3258838085571675`,
     `c7_lower_den_parity_peak = 1000000000000000`, `c7_shannonCapacity_sandwich`
   - `c7_lower_m1` (`TandonLower`, `d = 620`): `c7_lower_num_m1 = 3258835618853760`,
     `c7_lower_den_m1 = 1000000000000000`
@@ -81,8 +82,8 @@ theorem c7_shannonCapacity_tendsto :
 
 /-! ## 2. Canonical Sandwiches & Hierarchies for `C₇` and `C₇ᶜ` -/
 
-/-- Canonical pure-kernel sandwich for `Θ(C₇)` (`d = 660` non-uniform parity-peak `C₅` record):
-`3258838060196637 / 10^15 ≤ shannonCapacity (SimpleGraph.cycleGraph 7) ≤ lovaszThetaC7`. -/
+/-- Canonical pure-kernel sandwich for `Θ(C₇)` (`d = 660` `J₁₀^{++}` parity-peak `C₅` record):
+`3258838085571675 / 10^15 ≤ shannonCapacity (SimpleGraph.cycleGraph 7) ≤ lovaszThetaC7`. -/
 theorem c7_shannonCapacity_sandwich :
     (c7_lower_num_parity_peak : ℝ) / (c7_lower_den_parity_peak : ℝ) ≤
       shannonCapacity (SimpleGraph.cycleGraph 7) ∧
@@ -135,6 +136,11 @@ theorem c7_pow5_sandwich :
     367 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 5).indepNum ∧
     (strongPowPi (SimpleGraph.cycleGraph 7) 5).indepNum ≤ 399 :=
   ⟨alpha_c7_pow5_ge_367, alpha_c7_pow5_le_399⟩
+
+/-- Pure-kernel 6th-power lower bound: `1109 ≤ α(C₇^⊠6)`. -/
+theorem c7_pow6_lower :
+    1109 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 6).indepNum :=
+  alpha_c7_pow6_ge_1109
 
 /-! ## 3. Formal Open-Problem Statements -/
 

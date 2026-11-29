@@ -6,12 +6,13 @@ Determine $\Theta(C_7)$, or tighten its lower and upper bounds, in Lean `v4.32.2
 ## Proven (`ShannonC7/Main.lean`)
 - **Core:** Fekete limit (`c7_shannonCapacity_tendsto`), and $\Theta(C_7)$ on `ZMod 7` equals $\Theta$ on `SimpleGraph.cycleGraph 7`.
 - **Certified `C7` sandwich (`c7_shannonCapacity_sandwich`):**
-  - Lower (`TandonLower.lean`, `c7_lower_m1`, `d = 620`): `3258835618853760 / 10^15 = 3.258835618853760 ≤ Θ(C₇)` (319-digit witness `m620Card`), strictly surpassing `PortfolioLower` (`3.258827798879807`, `d=220`), `FrontierLower` (`3.258822357711717`, `d=220`), BPZ v2 (`3.258827985920007`), and Tandon (`3.258832620353266`) via `c7_lower_hierarchy`, `c7_lower_m1_gt_portfolio`, `c7_lower_m1_gt_bpz_v2`, and `c7_lower_m1_gt_tandon`.
+  - Lower (`ParityPeakLower.lean`, `J10ppDataLower.lean`, `shannon_capacity_c7_lower_parity_peak`, `d = 660`, `J₁₀^{++}`): `3258838085571675 / 10^15 = 3.258838085571675 ≤ Θ(C₇)` (339-digit witness `m660Card`), strictly surpassing `TandonLower` (`3.258835618853760`, `d=620`), `PortfolioLower` (`3.258827798879807`, `d=220`), `FrontierLower` (`3.258822357711717`, `d=220`), BPZ v2 (`3.258827985920007`), Tandon (`3.258832620353266`), and external bundle `M_660` (`3.258838060196527`).
   - Upper (`LovaszC7.lean`, `CubicBounds.lean`): `Θ(C₇) ≤ ϑ(C₇) < 3317667207395 / 10^12`; `t³+7t²−49t+49=0`; Galois unattainability (`c7_lovasz_unattainable`).
 - **Exact & finite-power bounds:**
   - $\alpha(C_7)=3$, $\alpha(C_7^2)=10$, $\alpha(C_7^3)=33$ (`alpha_c7_pow3`, `AlphaC7Cube.lean`).
   - $108 \le \alpha(C_7^4) \le 114$ (`c7_pow4_sandwich`, `alpha_c7_pow4_le_114` in `AlphaC7Quad.lean`).
   - $367 \le \alpha(C_7^5) \le 399$ (`c7_pow5_sandwich`, `alpha_c7_pow5_le_399` in `AlphaC7Quad.lean`).
+  - $\alpha(C_7^6) \ge 1{,}109$ (`alpha_c7_pow6_ge_1109`, `c7_pow6_lower` in `Pow6Lower.lean`).
 - **Complement $\overline{C_7}$ (`ComplementLower.lean`):**
   - $\alpha(\overline{C_7}^5) \ge 35$ (`alpha_c7_compl_pow5_ge_35`, `c7_compl_lower_35`).
   - At `d=140`, `c7_compl_lower_frontier` proves `2036581869953041 / 10^15 ≤ Θ(C₇ᶜ)`, strictly beating Bohman–Holzman $17^{1/4}$ (`c7_compl_lower_gt_bh`, `c7_compl_sandwich`, `c7_compl_sandwich_gt_bh`).
@@ -20,8 +21,8 @@ Determine $\Theta(C_7)$, or tighten its lower and upper bounds, in Lean `v4.32.2
 
 ## Open / honest barriers
 - $\Theta(C_7)$ itself and $\Theta(C_7) < \vartheta(C_7)$ remain open (`OpenQuestion_StrictGap`, `OpenQuestion_ExactValue`).
-- $\alpha(C_7^4) \le 113$ and $\le 112$ remain open (`M2_U2` window-CSP combinatorial wall at $N=114, 113$; `M2_U1` symmetrized SDPs pinned at $\ge 115.00002422$ on $d=4$ and $\ge 401.94266451$ on $d=5$).
-- `M2_U3` evaluated 23 asymptotic functionals across 8 benchmarks (`15 FULL_PASS` all $\ge \vartheta(C_7)$, `8 FAIL`, `0` breakthroughs).
+- In the pure Lean 4 kernel, $\alpha(C_7^4) \le 113$ and $\le 112$ remain open (`AlphaC7Quad.lean` certifies $\le 114$ and $\alpha(C_7^5) \le 399$). Unformalized C++17 `n113_solver.cpp` (`2,032/2,032` checkpoints, `total_unresolved = 0`) computationally refutes $N=113$ (`α(C₇^⊠4) ≤ 112`, `α(C₇^⊠5) ≤ 392`), outside Lean 4.
+- Across `35` Track B obstruction-gated evaluations (`B2`, `B3`, `B4`), `0` breakthroughs `< \vartheta(C_7)` occurred; analytic Barriers B1–B10 and Track A/B/C dead ends are documented in `notes/RESEARCH_BREAKTHROUGHS.md`.
 - M1 5D/10D dead ends (`M1_SEARCH_NOTES.md`) and complement $d=4..7$ open leads ($\alpha(\overline{C_7}^4) \in \{17,18\}$, $\alpha(\overline{C_7}^5) \ge 35$, `36..41` open; $d=6 \ge 70$, $d=7 \ge 140$).
 
 ## Verification commands

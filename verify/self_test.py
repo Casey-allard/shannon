@@ -2488,7 +2488,7 @@ def _st_15(ctx: SuiteContext):
         # 11e. Live Research Reports Zero-FP Lock (LOWER_RESEARCH_REPORT.md & UPPER_RESEARCH_REPORT.md)
         live_low_rep = ctx.project_dir / "search" / "lower" / "LOWER_RESEARCH_REPORT.md"
         if live_low_rep.is_file():
-            ok_ll_act, c_ll_act, i_ll_act = verify_research_report(live_low_rep, "lower", 3258838060196637, 10**15)
+            ok_ll_act, c_ll_act, i_ll_act = verify_research_report(live_low_rep, "lower", 3258838085571675, 10**15)
             if not ok_ll_act:
                 return False, c_ll_act, f"Live LOWER_RESEARCH_REPORT.md false-positived against actual bound: {i_ll_act}", {}
             ok_ll_bpz, c_ll_bpz, _ = verify_research_report(live_low_rep, "lower", 3258805369885, 10**12)
