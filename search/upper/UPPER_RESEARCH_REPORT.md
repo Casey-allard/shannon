@@ -3,11 +3,27 @@
 > **Status & Scope Integrity Statement.**
 > Every mathematical claim in this report is partitioned strictly into three tiers:
 > 1. **Formally proved in the pure Lean 4 kernel** (zero `sorry`, zero `native_decide`, zero custom axioms; standard axioms `{propext, Classical.choice, Quot.sound}` only):
->    $\alpha(C_7^{\boxtimes 3}) = 33$, $\alpha(C_7^{\boxtimes 4}) \le 115$, $\alpha(C_7^{\boxtimes 5}) \le 401$, and the general conditional slice double-counting bridge $\alpha(C_7^{\boxtimes 4}) \le k \implies \alpha(C_7^{\boxtimes 5}) \le \lfloor 7k/2 \rfloor$ (including $112 \implies 392$ and $111 \implies 388$).
+>    $\alpha(C_7^{\boxtimes 3}) = 33$, $\alpha(C_7^{\boxtimes 4}) \le 114$ (`ShannonC7.alpha_c7_pow4_le_114` in `ShannonC7/AlphaC7Quad.lean`, tightening baseline $\le 115$), $\alpha(C_7^{\boxtimes 5}) \le 399$ (`ShannonC7.alpha_c7_pow5_le_399`, tightening baseline $\le 401$), and the general conditional slice double-counting bridge $\alpha(C_7^{\boxtimes 4}) \le k \implies \alpha(C_7^{\boxtimes 5}) \le \lfloor 7k/2 \rfloor$ (including $112 \implies 392$ and $111 \implies 388$).
 > 2. **Independently verified computationally** (C++17 / Python / HiGHS / CVXPY; reproducible scripts under `search/upper/`):
->    the exhaustive $\mathrm{Aut}(C_7^{\boxtimes 3})$-orbit census of all $33$-word independent sets of $C_7^{\boxtimes 3}$ ($K_{33} = 1{,}016$ orbits, $16{,}672{,}544$ distinct $33$-sets, $0$ $34$-sets), exact $1$-swap closure ($4{,}689/4{,}689$ moves), exact $D_7$-canonical slice-profile classification for $C_7^{\boxtimes 4}$ at $N \in \{115, 114, 113, 112\}$, the 4,095-cut LP relaxation obstruction at $115.0$, and all six theoretical obstruction probes on asymptotic upper-bound functionals.
+>    the exhaustive $\mathrm{Aut}(C_7^{\boxtimes 3})$-orbit census of all $33$-word independent sets of $C_7^{\boxtimes 3}$ ($K_{33} = 1{,}016$ orbits, $16{,}672{,}544$ distinct $33$-sets, $0$ $34$-sets), exact $1$-swap closure ($4{,}689/4{,}689$ moves), exact $D_7$-canonical slice-profile classification for $C_7^{\boxtimes 4}$ at $N \in \{115, 114, 113, 112\}$, the 4,095-cut LP and `(ℤ/7ℤ)^d ⋊ B_d`-symmetrized SDP barriers (`M2_U1`, pinned at $\ge 115.00002422$ for $d=4$ and $\ge 401.94266451$ for $d=5$), $N=114/113$ window-CSP explosion telemetry (`M2_U2`), and all 23 multi-copy/tensor-spectral asymptotic probes across 8 benchmarks (`M2_U3`: `15 FULL_PASS` all $\ge \vartheta(C_7)$, `8 FAIL`, `0` breakthroughs).
 > 3. **Open / Unproved:**
->    **We do NOT claim $\Theta(C_7) < \vartheta(C_7) \approx 3.317667207394$.** Likewise, $\alpha(C_7^{\boxtimes 4}) \le 114$, $\alpha(C_7^{\boxtimes 4}) \le 113$, and the October 2026 Evidence Press candidate $\alpha(C_7^{\boxtimes 4}) \le 112$ remain **open** and are NOT claimed as proved here.
+>    **We do NOT claim $\Theta(C_7) < \vartheta(C_7) \approx 3.317667207394$.** Likewise, $\alpha(C_7^{\boxtimes 4}) \le 113$ and the October 2026 Evidence Press candidate $\alpha(C_7^{\boxtimes 4}) \le 112$ remain **open** and are NOT claimed as proved here.
+
+---
+
+## M2 (`UpperFrontier`) Addendum — Certified $\alpha(C_7^{\boxtimes 4}) \le 114$, $\alpha(C_7^{\boxtimes 5}) \le 399$, and Honest Barriers
+
+1. **`M2_U2` (`ShannonC7/AlphaC7Quad.lean` & `ShannonC7/Tests/AlphaC7QuadTests.lean`):**
+   - Generated deterministically by `search/upper/u2_gen_alpha_quad_lean.py` using the 33-band `c7QuadIsoPi` reduction, `BitStream60` SWAR CSP (`checkCspBS_sound`), and Orbit `#206` (`0xe4ccd6ac`, `|Stab|=3`) dihedral symmetry (`QuadSlices.pop_le_114`), certifying in the pure Lean 4 kernel:
+     - `ShannonC7.alpha_c7_pow4_le_114 : (strongPowPi (SimpleGraph.cycleGraph 7) 4).indepNum ≤ 114`
+     - `ShannonC7.alpha_c7_pow5_le_399 : (strongPowPi (SimpleGraph.cycleGraph 7) 5).indepNum ≤ 399` (via `alpha_c7_pow5_le_of_pow4`).
+   - **Window-CSP barrier on $N=114$ and $N=113$ (`u2_refute_n114.cpp`, `u2_refute_n113.cpp`, `u2_telemetry.json`):** Whereas $N=115$ refuted cleanly (`1,016` orbits, `364` `Aut2`-canonical `U`s / `3,170` splits, `101,324` CSP nodes), $N=114$ ($D_{\max}=3$, `8` profiles) exploded to `4,178,974` partial splits across `237` orbits in `60s` (`~18M+` extrapolated; unbounded 6-thread run stopped at `51m56s` / `2.64 GiB` RSS) and $N=113$ ($D_{\max}=5$, `38` profiles) hit `25,126,964` partial splits across `6` partial orbits in `60s` (`8.30 GiB` RSS). Both remain open.
+2. **`M2_U1` Symmetrized SDP Barrier (`u1_{scheme_sdp,terwilliger_las15,anchored_sdp,verify_sdp}.py`):**
+   - Single-step Bose–Mesner: $\vartheta = \vartheta' = \vartheta^+ = N_+ = \vartheta(C_7)^d$ (`121.15219320` on $d=4$, `401.94265851` on $d=5$); unanchored `Las_1 + N_+ + RLT` = `115.50000001` ($d=4$) and `401.94266451` ($d=5$).
+   - `G_d` `S_3`-invariant `Las_{1.5}`: `10.01049793` ($d=2$), `34.63807519` ($d=3$), `119.93944398` (pure $d=4$), `115.50000158` ($d=4$ + `N_+` + RLT), `401.94277612` ($d=5$ restricted dual UB).
+   - `R_o`-anchored `Las_1`: `14/14` runs (`#467, #206, #542, #577, #781, #0, #17`) pinned at `115.000000` (rigorous dual UBs `115.00002422`–`115.05869666`; `#467` `86,696`-cut stress test `115.00003087`). `SdpUpper.lean` properly NOT created.
+3. **`M2_U3` Asymptotic Frontier Probe (`u3_asymptotic_probe.py`, `u3_asymptotic_probe_results.json`):**
+   - Evaluated `23/23` multi-copy / tensor-spectral candidates across all `8/8` benchmarks in `obstruction_testbed.py`: `15 FULL_PASS` (all $\ge \vartheta(C_7) = 3.317667$), `8 FAIL`, `0` breakthroughs.
 
 ---
 
@@ -15,13 +31,13 @@
 
 | Result / Investigation | Domain | Outcome | Proof / Verification Tier | Primary Artifact |
 | :--- | :--- | :--- | :--- | :--- |
-| $\alpha(C_7^{\boxtimes 3}) = 33$ | Finite power ($d=3$) | **Proved** (exact; closes Polak–Schrijver 2019 in pure Lean 4 kernel) | Lean 4 pure kernel | [`ShannonC7/AlphaC7Cube.lean`](file:///home/antigravity/shannon-c7/ShannonC7/AlphaC7Cube.lean) |
-| $\alpha(C_7^{\boxtimes 4}) \le 115$ | Finite power ($d=4$) | **Proved** ($\lfloor 7 \cdot 33 / 2 \rfloor = 115 < \lfloor \vartheta(C_7)^4 \rfloor = 121$) | Lean 4 pure kernel | [`ShannonC7/FinitePowerUpper.lean`](file:///home/antigravity/shannon-c7/ShannonC7/FinitePowerUpper.lean) |
-| $\alpha(C_7^{\boxtimes 5}) \le 401$ | Finite power ($d=5$) | **Proved** (from `c7LovaszCert.pow 5` + $q = 33177/10000$; beats $\lfloor 7 \cdot 115/2 \rfloor = 402$) | Lean 4 pure kernel | [`ShannonC7/FinitePowerUpper.lean`](file:///home/antigravity/shannon-c7/ShannonC7/FinitePowerUpper.lean) |
-| $\alpha(C_7^{\boxtimes 4}) \le k \implies \alpha(C_7^{\boxtimes 5}) \le \lfloor 7k/2 \rfloor$ | Conditional bridge | **Proved** (incl. $112 \implies 392$, $111 \implies 388$) | Lean 4 pure kernel | [`ShannonC7/FinitePowerUpper.lean`](file:///home/antigravity/shannon-c7/ShannonC7/FinitePowerUpper.lean) |
-| Census of $\mathcal{I}_{33}(C_7^{\boxtimes 3})$ | Exhaustive enumeration | **$K_{33} = 1{,}016$ orbits, $16{,}672{,}544$ sets**, $0$ $34$-sets (`198.16s`) | C++17 exhaustive + 100% 1-swap & local-search cross-check | [`search/upper/census_c7_cube.cpp`](file:///home/antigravity/shannon-c7/search/upper/census_c7_cube.cpp) |
-| $C_7^{\boxtimes 4}$ Audit ($N=115..112$) | LP / MIP / structural audit | Full 4,095-cut LP stuck at $115.5$ (unanchored, exact uniform $33/686$) and $115.0$ (anchored across 15/15 orbits; exact dual bound $\le 115$); phase transition at $N=112$ | C++17 + HiGHS LP/MIP + exact analysis | [`search/upper/audit_c7_quad.cpp`](file:///home/antigravity/shannon-c7/search/upper/audit_c7_quad.cpp), [`audit_c7_quad_mip.py`](file:///home/antigravity/shannon-c7/search/upper/audit_c7_quad_mip.py) |
-| Asymptotic functional probes (Track U2) | Spectral / tensor / info-theoretic bounds | **0/13** tested candidates pass all 4 gates (8/8 graphs) and beat $\vartheta(C_7)$ (`1/13 FULL_PASS = lovasz_theta`, `6/13 PARTIAL_CHECKED_PASS` with `all_pass: false`, `6/13 FAIL`); concrete analytical or numerical barrier isolated for every family | Reproducible Python/CVXPY testbed (`20.17 s`, exit 0) | [`search/upper/obstruction_testbed.py`](file:///home/antigravity/shannon-c7/search/upper/obstruction_testbed.py) |
+| $\alpha(C_7^{\boxtimes 3}) = 33$ | Finite power ($d=3$) | **Proved** (exact; closes Polak–Schrijver 2019 in pure Lean 4 kernel) | Lean 4 pure kernel | [`ShannonC7/AlphaC7Cube.lean`](../../ShannonC7/AlphaC7Cube.lean) |
+| $\alpha(C_7^{\boxtimes 4}) \le 115$ | Finite power ($d=4$) | **Proved** baseline ($\lfloor 7 \cdot 33 / 2 \rfloor = 115 < \lfloor \vartheta(C_7)^4 \rfloor = 121$; tightened to $\le 114$ in [`ShannonC7/AlphaC7Quad.lean`](../../ShannonC7/AlphaC7Quad.lean)) | Lean 4 pure kernel | [`ShannonC7/FinitePowerUpper.lean`](../../ShannonC7/FinitePowerUpper.lean) |
+| $\alpha(C_7^{\boxtimes 5}) \le 401$ | Finite power ($d=5$) | **Proved** baseline (from `c7LovaszCert.pow 5` + $q = 33177/10000$; beats $\lfloor 7 \cdot 115/2 \rfloor = 402$; tightened to $\le 399$ in [`ShannonC7/AlphaC7Quad.lean`](../../ShannonC7/AlphaC7Quad.lean)) | Lean 4 pure kernel | [`ShannonC7/FinitePowerUpper.lean`](../../ShannonC7/FinitePowerUpper.lean) |
+| $\alpha(C_7^{\boxtimes 4}) \le k \implies \alpha(C_7^{\boxtimes 5}) \le \lfloor 7k/2 \rfloor$ | Conditional bridge | **Proved** (incl. $112 \implies 392$, $111 \implies 388$) | Lean 4 pure kernel | [`ShannonC7/FinitePowerUpper.lean`](../../ShannonC7/FinitePowerUpper.lean) |
+| Census of $\mathcal{I}_{33}(C_7^{\boxtimes 3})$ | Exhaustive enumeration | **$K_{33} = 1{,}016$ orbits, $16{,}672{,}544$ sets**, $0$ $34$-sets (`198.16s`) | C++17 exhaustive + 100% 1-swap & local-search cross-check | [`search/upper/census_c7_cube.cpp`](census_c7_cube.cpp) |
+| $C_7^{\boxtimes 4}$ Audit ($N=115..112$) | LP / MIP / structural audit | Full 4,095-cut LP stuck at $115.5$ (unanchored, exact uniform $33/686$) and $115.0$ (anchored across 15/15 orbits; exact dual bound $\le 115$); phase transition at $N=112$ | C++17 + HiGHS LP/MIP + exact analysis | [`search/upper/audit_c7_quad.cpp`](audit_c7_quad.cpp), [`audit_c7_quad_mip.py`](audit_c7_quad_mip.py) |
+| Asymptotic functional probes (Track U2) | Spectral / tensor / info-theoretic bounds | **0/13** tested candidates pass all 4 gates (8/8 graphs) and beat $\vartheta(C_7)$ (`1/13 FULL_PASS = lovasz_theta`, `6/13 PARTIAL_CHECKED_PASS` with `all_pass: false`, `6/13 FAIL`); concrete analytical or numerical barrier isolated for every family | Reproducible Python/CVXPY testbed (`20.17 s`, exit 0) | [`search/upper/obstruction_testbed.py`](obstruction_testbed.py) |
 
 ---
 
@@ -231,7 +247,7 @@ We built a self-contained, reproducible diagnostic suite (`search/upper/obstruct
 
 ## 5. Reproducibility & Verification Commands
 
-All computational artifacts are deterministic and independently reproducible from the repository root `/home/antigravity/shannon-c7`:
+All computational artifacts are deterministic and independently reproducible from the repository root `/home/callard/shannon`:
 
 ```bash
 # 1. C++17 alpha(C_7^3) <= 33 certificate verification (1.952 s logged; ~1–2 s)
@@ -247,19 +263,19 @@ g++ -O3 -march=native -std=c++17 -Wall -Wextra search/upper/audit_c7_quad.cpp -o
 ./search/upper/audit_c7_quad search/upper/c7_cube_33_orbits.txt
 
 # 4. Python/HiGHS strengthened 4,095-cut LP/MIP & local-search audit (76.19 s logged)
-/home/antigravity/shannon-c7/.venv/bin/python -u search/upper/audit_c7_quad_mip.py \
+/home/callard/shannon/.venv/bin/python -u search/upper/audit_c7_quad_mip.py \
     --orbits search/upper/c7_cube_33_orbits.txt --sample-orbits 15 \
     --json-out search/upper/c7_quad_audit_results.json
 
 # 5. Track U2 theoretical obstruction testbed (20.17 s logged, 0 warnings)
-/home/antigravity/shannon-c7/.venv/bin/python -u search/upper/obstruction_testbed.py \
+/home/callard/shannon/.venv/bin/python -u search/upper/obstruction_testbed.py \
     --full --json-out search/upper/obstruction_testbed_results.json
 
 # 6. Pure-kernel Lean 4 generator, build & 3-stage axiom audit
-/home/antigravity/shannon-c7/.venv/bin/python -u search/upper/gen_alpha_cube_lean.py --out ShannonC7/AlphaC7Cube.lean
-flock /tmp/shannon_c7_lake.lock env LEAN_NUM_THREADS=2 lake build \
+/home/callard/shannon/.venv/bin/python -u search/upper/gen_alpha_cube_lean.py --out ShannonC7/AlphaC7Cube.lean
+flock -w 7200 /tmp/shannon_lake.lock env PATH="$HOME/.elan/bin:$PATH" LEAN_NUM_THREADS=1 lake build \
     ShannonC7.AlphaC7Cube ShannonC7.FinitePowerUpper ShannonC7.Tests.UpperFrontierTests
-flock /tmp/shannon_c7_lake.lock env LEAN_NUM_THREADS=1 ./scripts/verify_axioms.sh --verbose \
+flock -w 7200 /tmp/shannon_lake.lock env PATH="$HOME/.elan/bin:$PATH" LEAN_NUM_THREADS=1 ./scripts/verify_axioms.sh --verbose \
     ShannonC7.AlphaC7Cube ShannonC7.FinitePowerUpper ShannonC7.Tests.UpperFrontierTests
 ```
 

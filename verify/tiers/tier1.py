@@ -453,7 +453,9 @@ def _t1_f07_03(ctx: SuiteContext):
 
 
 def _t1_f07_04(ctx: SuiteContext):
-    ok, code, msg, info = check_decl_axioms(ctx, ("ShannonC7.c7_compl_sandwich",))
+    ok, code, msg, info = check_decl_axioms(
+        ctx, ("ShannonC7.c7_compl_sandwich", "ShannonC7.c7_compl_sandwich_gt_bh")
+    )
     if not ok:
         return False, code, msg, info
     ok_w, code_w, info_w = verify_strong_power_independent_set(
@@ -461,7 +463,12 @@ def _t1_f07_04(ctx: SuiteContext):
     )
     if not ok_w or info_w["card"] != 17:
         return False, code_w, "Independent 17-word C_7^c^4 witness check failed", info_w
-    return True, "OK", "c7_compl_sandwich lower half 17^(1/4) <= Theta(C_7^c) & 17-word witness verified", info_w
+    return (
+        True,
+        "OK",
+        "c7_compl_sandwich (2036581869953041/10^15 > 17^(1/4)) & 17-word witness verified",
+        info_w,
+    )
 
 
 def _t1_f07_05(ctx: SuiteContext):
@@ -610,11 +617,22 @@ def _t1_f09_05(ctx: SuiteContext):
 
 
 def _t1_f10_01(ctx: SuiteContext):
-    return check_decl_axioms(ctx, ("E2EAudit.audit_c7_lower_den_pos", "ShannonC7.c7_lower_num", "ShannonC7.c7_lower_den"))
+    return check_decl_axioms(
+        ctx,
+        (
+            "E2EAudit.audit_c7_lower_den_pos",
+            "ShannonC7.c7_lower_num",
+            "ShannonC7.c7_lower_den",
+            "ShannonC7.c7_lower_num_m1",
+            "ShannonC7.c7_lower_den_m1",
+        ),
+    )
 
 
 def _t1_f10_02(ctx: SuiteContext):
-    return check_decl_axioms(ctx, ("ShannonC7.c7_lower_frontier",))
+    return check_decl_axioms(
+        ctx, ("ShannonC7.c7_lower_frontier", "ShannonC7.c7_lower_portfolio", "ShannonC7.c7_lower_m1")
+    )
 
 
 def _t1_f10_03(ctx: SuiteContext):
@@ -681,7 +699,8 @@ def _t1_f11_02(ctx: SuiteContext):
 
 def _t1_f11_03(ctx: SuiteContext):
     return _check_lean_files_present_and_clean(
-        ctx, ("ShannonC7/AlphaC7Cube.lean", "ShannonC7/FinitePowerUpper.lean")
+        ctx,
+        ("ShannonC7/AlphaC7Cube.lean", "ShannonC7/FinitePowerUpper.lean", "ShannonC7/AlphaC7Quad.lean"),
     )
 
 
@@ -778,7 +797,7 @@ def _t1_f13_01(ctx: SuiteContext):
     audit = ctx.run_lean_audit()
     if not audit.ok:
         return False, audit.code, audit.message, {"returncode": audit.returncode}
-    return True, "OK", "ShannonC7/Main.lean hygiene-clean and all 16 PROJECT.md § 4.4 exports verified", info_h
+    return True, "OK", "ShannonC7/Main.lean hygiene-clean and all PROJECT.md § 4.4 & M1-M3 exports verified", info_h
 
 
 def _t1_f13_02(ctx: SuiteContext):
@@ -910,7 +929,7 @@ def get_tier1_tests() -> list[TestCase]:
         TestCase("T1-F07-01", "T1", "F07", "ShannonC7.alpha_c7_pow1 (= 3) exact signature & axioms", _t1_f07_01),
         TestCase("T1-F07-02", "T1", "F07", "ShannonC7.alpha_c7_pow2 (= 10) exact signature & axioms", _t1_f07_02),
         TestCase("T1-F07-03", "T1", "F07", "ShannonC7.alpha_c7_pow3 (= 33) exact signature & axioms", _t1_f07_03),
-        TestCase("T1-F07-04", "T1", "F07", "ShannonC7.c7_compl_sandwich lower bound 17^(1/4) & 17-word witness", _t1_f07_04),
+        TestCase("T1-F07-04", "T1", "F07", "ShannonC7.c7_compl_sandwich (> 17^(1/4)) & 17-word witness", _t1_f07_04),
         TestCase("T1-F07-05", "T1", "F07", "Independent witnesses (C_7^1..3, C_7^5 343/327, C_7^c^4 17) & SmallPowers.lean hygiene", _t1_f07_05),
         # F08
         TestCase("T1-F08-01", "T1", "F08", "ValidTuple.lean and HeteroLayered.lean present & hygiene-clean", _t1_f08_01),
@@ -933,7 +952,7 @@ def get_tier1_tests() -> list[TestCase]:
         # F11
         TestCase("T1-F11-01", "T1", "F11", "ShannonC7.alpha_c7_pow3 proves exact = 33 (and rules out 34)", _t1_f11_01),
         TestCase("T1-F11-02", "T1", "F11", "ShannonC7.alpha_c7_pow3 pure-kernel axioms (zero native_decide)", _t1_f11_02),
-        TestCase("T1-F11-03", "T1", "F11", "AlphaC7Cube.lean and FinitePowerUpper.lean present & hygiene-clean", _t1_f11_03),
+        TestCase("T1-F11-03", "T1", "F11", "AlphaC7Cube, FinitePowerUpper & AlphaC7Quad present & hygiene-clean", _t1_f11_03),
         TestCase("T1-F11-04", "T1", "F11", "Exact slice double-counting (115, 392 < 401) & theta^10 ceiling (161557)", _t1_f11_04),
         TestCase("T1-F11-05", "T1", "F11", "search/upper/UPPER_RESEARCH_REPORT.md documents cube proof & quad audit", _t1_f11_05),
         # F12
@@ -943,14 +962,14 @@ def get_tier1_tests() -> list[TestCase]:
         TestCase("T1-F12-04", "T1", "F12", "Independent srg(27,10,1,5) parameters & exact rank-7 fitting matrix verified", _t1_f12_04),
         TestCase("T1-F12-05", "T1", "F12", "UPPER_RESEARCH_REPORT.md honestly reports all upper-bound obstructions", _t1_f12_05),
         # F13
-        TestCase("T1-F13-01", "T1", "F13", "ShannonC7/Main.lean hygiene-clean & exports all 16 PROJECT.md § 4.4 symbols", _t1_f13_01),
+        TestCase("T1-F13-01", "T1", "F13", "ShannonC7/Main.lean hygiene-clean & exports all § 4.4 & M1-M3 symbols", _t1_f13_01),
         TestCase("T1-F13-02", "T1", "F13", "c7_shannonCapacity_sandwich & audit_textbook_sandwich verified with clean axioms", _t1_f13_02),
         TestCase("T1-F13-03", "T1", "F13", "OpenQuestion_StrictGap exact Prop definition & clean axioms", _t1_f13_03),
         TestCase("T1-F13-04", "T1", "F13", "OpenQuestion_ExactValue exact Prop definition & clean axioms", _t1_f13_04),
         TestCase("T1-F13-05", "T1", "F13", "RESULTS.md present, substantive, honest & consistent with Main.lean", _t1_f13_05),
         # F14
         TestCase("T1-F14-01", "T1", "F14", "Global static hygiene scan across ShannonC7/**/*.lean & verify/e2e_audit.lean", _t1_f14_01),
-        TestCase("T1-F14-02", "T1", "F14", "Exhaustive #print axioms whitelist across all 24 audited declarations", _t1_f14_02),
+        TestCase("T1-F14-02", "T1", "F14", "Exhaustive #print axioms whitelist across all audited declarations", _t1_f14_02),
         TestCase("T1-F14-03", "T1", "F14", "scripts/verify_axioms.sh executes and exits 0", _t1_f14_03),
         TestCase("T1-F14-04", "T1", "F14", "LEAN_NUM_THREADS=2 lake build ShannonC7.Main exits 0 within 7.8 GiB RAM guardrail", _t1_f14_04),
         TestCase("T1-F14-05", "T1", "F14", "Cross-report numeric consistency across RESULTS.md & lower/upper reports", _t1_f14_05),

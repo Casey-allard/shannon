@@ -328,9 +328,11 @@ example : ((strongPowC7Textbook 3).indepNum : ℝ) ^ (1 / (3 : ℝ)) <
   rw [textbook_indepNum_eq_project, ← audit_lovaszThetaC7_formula]
   simpa only [Nat.cast_ofNat] using ShannonC7.c7_lovasz_unattainable 3 (by decide)
 
--- 3.4 Frontier lower bound, sandwich, and pure-kernel GMP numerical sanity checks
+-- 3.4 Frontier lower bound, hierarchy, sandwich, and pure-kernel GMP numerical sanity checks
 example : ℕ := ShannonC7.c7_lower_num
 example : ℕ := ShannonC7.c7_lower_den
+example : ℕ := ShannonC7.c7_lower_num_m1
+example : ℕ := ShannonC7.c7_lower_den_m1
 
 example :
     (ShannonC7.c7_lower_num : ℝ) / (ShannonC7.c7_lower_den : ℝ) ≤
@@ -338,21 +340,38 @@ example :
   ShannonC7.c7_lower_frontier
 
 example :
-    (ShannonC7.c7_lower_num : ℝ) / (ShannonC7.c7_lower_den : ℝ) ≤
+    (ShannonC7.c7_portfolio_num : ℝ) / (ShannonC7.c7_portfolio_den : ℝ) ≤
+      ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7) :=
+  ShannonC7.c7_lower_portfolio
+
+example :
+    (ShannonC7.c7_lower_num_m1 : ℝ) / (ShannonC7.c7_lower_den_m1 : ℝ) ≤
+      ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7) :=
+  ShannonC7.c7_lower_m1
+
+example :
+    (ShannonC7.c7_lower_num : ℝ) / (ShannonC7.c7_lower_den : ℝ) <
+      (ShannonC7.c7_portfolio_num : ℝ) / (ShannonC7.c7_portfolio_den : ℝ) ∧
+    (ShannonC7.c7_portfolio_num : ℝ) / (ShannonC7.c7_portfolio_den : ℝ) <
+      (ShannonC7.c7_lower_num_m1 : ℝ) / (ShannonC7.c7_lower_den_m1 : ℝ) :=
+  ShannonC7.c7_lower_hierarchy
+
+example :
+    (ShannonC7.c7_lower_num_m1 : ℝ) / (ShannonC7.c7_lower_den_m1 : ℝ) ≤
       ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7) ∧
     ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7) ≤ ShannonC7.lovaszThetaC7 :=
   ShannonC7.c7_shannonCapacity_sandwich
 
-/-- Pure-kernel GMP arithmetic sanity checks on `c7_lower_num / c7_lower_den`. -/
-theorem audit_c7_lower_den_pos : 0 < ShannonC7.c7_lower_den := by
+/-- Pure-kernel GMP arithmetic sanity checks on `c7_lower_num_m1 / c7_lower_den_m1`. -/
+theorem audit_c7_lower_den_pos : 0 < ShannonC7.c7_lower_den_m1 := by
   decide
 
 theorem audit_c7_lower_floor :
-    3258805369885 * ShannonC7.c7_lower_den ≤ ShannonC7.c7_lower_num * 1000000000000 := by
+    3258805369885 * ShannonC7.c7_lower_den_m1 ≤ ShannonC7.c7_lower_num_m1 * 1000000000000 := by
   decide
 
 theorem audit_c7_lower_lt_upper :
-    ShannonC7.c7_lower_num * 1000000000000 < 3317667207395 * ShannonC7.c7_lower_den := by
+    ShannonC7.c7_lower_num_m1 * 1000000000000 < 3317667207395 * ShannonC7.c7_lower_den_m1 := by
   decide
 
 /-- End-to-end textbook sandwich theorem mentioning ZERO `ShannonC7` symbols. -/
@@ -361,25 +380,83 @@ theorem audit_textbook_sandwich :
     shannonCapacityTextbook ≤ (7 * Real.cos (Real.pi / 7)) / (1 + Real.cos (Real.pi / 7)) := by
   rw [textbook_eq_project]
   refine ⟨?_, ShannonC7.c7_upper_lovasz⟩
-  have hden_pos : (0 : ℝ) < (ShannonC7.c7_lower_den : ℝ) :=
+  have hden_pos : (0 : ℝ) < (ShannonC7.c7_lower_den_m1 : ℝ) :=
     Nat.cast_pos.mpr audit_c7_lower_den_pos
   have h10_pos : (0 : ℝ) < (1000000000000 : ℝ) :=
     Nat.cast_pos.mpr (by decide : 0 < 1000000000000)
   have hfloor_real :
       (3258805369885 : ℝ) / 1000000000000 ≤
-        (ShannonC7.c7_lower_num : ℝ) / (ShannonC7.c7_lower_den : ℝ) := by
+        (ShannonC7.c7_lower_num_m1 : ℝ) / (ShannonC7.c7_lower_den_m1 : ℝ) := by
     rw [div_le_iff₀ h10_pos, div_mul_eq_mul_div, le_div_iff₀ hden_pos]
-    have hnat : 3258805369885 * ShannonC7.c7_lower_den ≤
-        ShannonC7.c7_lower_num * 1000000000000 := audit_c7_lower_floor
+    have hnat : 3258805369885 * ShannonC7.c7_lower_den_m1 ≤
+        ShannonC7.c7_lower_num_m1 * 1000000000000 := audit_c7_lower_floor
     simpa only [Nat.cast_mul, Nat.cast_ofNat] using (Nat.cast_le (α := ℝ)).mpr hnat
-  exact le_trans hfloor_real ShannonC7.c7_lower_frontier
+  exact le_trans hfloor_real ShannonC7.c7_lower_m1
 
--- 3.5 Generalizations (`C₇ᶜ`, `C₅`, general odd cycles `C_{2k+1}`)
+-- 3.5 Generalizations (`C₇ᶜ`, `C₅`, general odd cycles `C_{2k+1}`, finite-power sandwiches & StructuralBounds)
 example :
-    (17 : ℝ) ^ (1 / 4 : ℝ) ≤ ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ ∧
+    (ShannonC7.c7_compl_lower_num : ℝ) / (ShannonC7.c7_compl_lower_den : ℝ) ≤
+      ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ ∧
     ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ ≤
-      1 + (Real.cos (Real.pi / 7))⁻¹ := by
-  simpa only [one_div] using ShannonC7.c7_compl_sandwich
+      1 + (Real.cos (Real.pi / 7))⁻¹ :=
+  ShannonC7.c7_compl_sandwich
+
+example :
+    (17 : ℝ) ^ (1 / 4 : ℝ) < ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ ∧
+    ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ ≤
+      1 + (Real.cos (Real.pi / 7))⁻¹ :=
+  ShannonC7.c7_compl_sandwich_gt_bh
+
+example : 35 ≤ (ShannonC7.strongPowPi (SimpleGraph.cycleGraph 7)ᶜ 5).indepNum :=
+  ShannonC7.alpha_c7_compl_pow5_ge_35
+
+example : (35 : ℝ) ^ (1 / 5 : ℝ) ≤ ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ :=
+  ShannonC7.c7_compl_lower_35
+
+example : (ShannonC7.strongPowPi (SimpleGraph.cycleGraph 7) 4).indepNum ≤ 114 :=
+  ShannonC7.alpha_c7_pow4_le_114
+
+example : (ShannonC7.strongPowPi (SimpleGraph.cycleGraph 7) 5).indepNum ≤ 399 :=
+  ShannonC7.alpha_c7_pow5_le_399
+
+example :
+    108 ≤ (ShannonC7.strongPowPi (SimpleGraph.cycleGraph 7) 4).indepNum ∧
+    (ShannonC7.strongPowPi (SimpleGraph.cycleGraph 7) 4).indepNum ≤ 114 :=
+  ShannonC7.c7_pow4_sandwich
+
+example :
+    367 ≤ (ShannonC7.strongPowPi (SimpleGraph.cycleGraph 7) 5).indepNum ∧
+    (ShannonC7.strongPowPi (SimpleGraph.cycleGraph 7) 5).indepNum ≤ 399 :=
+  ShannonC7.c7_pow5_sandwich
+
+example (k : ℕ) (hk : 1 ≤ k) :
+    (ShannonC7.strongPowPi (SimpleGraph.cycleGraph (2 * k + 1)) 2).indepNum =
+      k ^ 2 + k / 2 :=
+  ShannonC7.oddCycle_pow2_indepNum k hk
+
+example : ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7) ≤ 7 / 2 :=
+  ShannonC7.c7_upper_fracCliqueCover
+
+example : ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ ≤ 7 / 3 :=
+  ShannonC7.c7_compl_upper_fracCliqueCover
+
+example : ShannonC7.lovaszThetaC7 * ShannonC7.lovaszThetaC7Compl = 7 :=
+  ShannonC7.lovaszThetaC7_mul_compl
+
+example :
+    ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7) *
+      ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ ≤ 7 :=
+  ShannonC7.c7_shannonCapacity_mul_compl_le
+
+example :
+    (7 : ℝ) ≤ ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7 ⊠ (SimpleGraph.cycleGraph 7)ᶜ) :=
+  ShannonC7.c7_prod_compl_shannonCapacity_ge_seven
+
+example : ShannonC7.fracHaemers ℚ (SimpleGraph.cycleGraph 7) = 7 / 2 :=
+  ShannonC7.fracHaemers_c7 ℚ
+
+example : ShannonC7.lovaszThetaC7 < ShannonC7.fracHaemers ℚ (SimpleGraph.cycleGraph 7) :=
+  ShannonC7.lovaszThetaC7_lt_fracHaemers_c7 ℚ
 
 example : ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 5) = Real.sqrt 5 :=
   ShannonC7.c5_shannonCapacity_eq_sqrt_five
@@ -427,12 +504,12 @@ end E2EAudit
 
 /-! ## 4. Kernel-Evaluated Constant Export (Parsed by `verify/cross_check.py`) -/
 
-#eval IO.println s!"E2E_CONST c7_lower_num={ShannonC7.c7_lower_num}"
-#eval IO.println s!"E2E_CONST c7_lower_den={ShannonC7.c7_lower_den}"
+#eval IO.println s!"E2E_CONST c7_lower_num={ShannonC7.c7_lower_num_m1}"
+#eval IO.println s!"E2E_CONST c7_lower_den={ShannonC7.c7_lower_den_m1}"
 
-/-! ## 5. Exhaustive `#print axioms` Audit — Exact 24 Declarations (Parsed by `verify/cross_check.py`) -/
+/-! ## 5. Exhaustive `#print axioms` Audit — 52 Declarations (Parsed by `verify/cross_check.py`) -/
 
--- 12 Exported ShannonC7 theorems (PROJECT.md § 4.4)
+-- 12 Core Exported ShannonC7 theorems
 #print axioms ShannonC7.c7_shannonCapacity_tendsto
 #print axioms ShannonC7.alpha_c7_pow1
 #print axioms ShannonC7.alpha_c7_pow2
@@ -446,7 +523,7 @@ end E2EAudit
 #print axioms ShannonC7.c5_shannonCapacity_eq_sqrt_five
 #print axioms ShannonC7.oddCycle_upper_lovasz
 
--- 7 Exported ShannonC7 definitions / constants (guards against axiomatic defs)
+-- 7 Core Exported ShannonC7 definitions / constants (guards against axiomatic defs)
 #print axioms ShannonC7.c7_lower_num
 #print axioms ShannonC7.c7_lower_den
 #print axioms ShannonC7.lovaszThetaC7
@@ -461,3 +538,33 @@ end E2EAudit
 #print axioms E2EAudit.audit_c7_lower_den_pos
 #print axioms E2EAudit.audit_c7_lower_floor
 #print axioms E2EAudit.audit_c7_lower_lt_upper
+
+-- 28 M1 / M2 / M3 / PortfolioLower Exported Theorems & Constants
+#print axioms ShannonC7.c7_lower_num_m1
+#print axioms ShannonC7.c7_lower_den_m1
+#print axioms ShannonC7.c7_lower_m1
+#print axioms ShannonC7.c7_lower_portfolio
+#print axioms ShannonC7.c7_lower_hierarchy
+#print axioms ShannonC7.c7_compl_lower_num
+#print axioms ShannonC7.c7_compl_lower_den
+#print axioms ShannonC7.c7_compl_lower_frontier
+#print axioms ShannonC7.c7_compl_lower_gt_bh
+#print axioms ShannonC7.c7_compl_sandwich_gt_bh
+#print axioms ShannonC7.alpha_c7_compl_pow5_ge_35
+#print axioms ShannonC7.c7_compl_lower_35
+#print axioms ShannonC7.alpha_c7_pow4_le_114
+#print axioms ShannonC7.alpha_c7_pow5_le_399
+#print axioms ShannonC7.c7_pow4_sandwich
+#print axioms ShannonC7.c7_pow5_sandwich
+#print axioms ShannonC7.oddCycle_pow2_indepNum
+#print axioms ShannonC7.c7_upper_fracCliqueCover
+#print axioms ShannonC7.c7_compl_upper_fracCliqueCover
+#print axioms ShannonC7.lovaszThetaC7_mul_compl
+#print axioms ShannonC7.c7_shannonCapacity_mul_compl_le
+#print axioms ShannonC7.c7_prod_compl_shannonCapacity_ge_seven
+#print axioms ShannonC7.gilbert32_schrijver_fails_submult
+#print axioms ShannonC7.haemers27_haemers_beats_lovasz
+#print axioms ShannonC7.schlafli27_exact
+#print axioms ShannonC7.haemers27_schlafli27_gate_g3
+#print axioms ShannonC7.fracHaemers_c7
+#print axioms ShannonC7.lovaszThetaC7_lt_fracHaemers_c7

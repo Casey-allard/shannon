@@ -36,7 +36,7 @@ Current iteration: 1 / 32 (QUOTA ALERT on `M1_gen6` escalated to Sentinel at 06:
 
 ### Track L2 — Complement $\overline{C_7}$ Lower-Bound Breakthrough (`ShannonC7/ComplementLower.lean`)
 - **Finite-power & asymptotic `PartGadget` records (beating Bohman–Holzman $17^{1/4} \approx 2.030543185$):**
-  - Direct $d=5$ code (`C35`, `4orb+ext` in $\overline{C_7}^{\boxtimes 5}$): `alpha_c7_compl_pow5_ge_35` ($\alpha(\overline{C_7}^{\boxtimes 5}) \ge 35$) and `c7_compl_lower_35` ($35^{1/5} \le \Theta(\overline{C_7})$, $\approx 2.036168077$).
+  - Direct $d=5$ code (`C35`, `4orb+ext` in $\overline{C_7}^{\boxtimes 5}$): `alpha_c7_compl_pow5_ge_35` ($\alpha(\overline{C_7}^{\boxtimes 5}) \ge 35$) and `c7_compl_lower_35` ($35^{1/5} \le \Theta(\overline{C_7})$, $\approx 2.036168005$).
   - Pure-kernel `PartGadget` `(35, 1, 35, 23, 7, 5)` (`search/lower/compl_witnesses/compl_c7_d5_partgadget.json`) lifted via an 8-node `prodStd` + `prodXupg1` DAG to $d=140$ (`complFrontierCard = 17630403766597908028404660108047961464583300`):
     - `c7_compl_lower_frontier`: `2036581869953041 / 10^15 ≤ shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ` ($\approx 2.036581869953041$).
     - `c7_compl_lower_gt_bh`: `(17 : ℝ) ^ (1 / 4 : ℝ) < shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ`.
@@ -132,3 +132,20 @@ Current iteration: 1 / 32 (QUOTA ALERT on `M1_gen6` escalated to Sentinel at 06:
   - Clean up non-fatal warnings in `ShannonC7/AlphaC7Quad.lean` (exponent-threshold `256 < 343` and minor tactic linter warnings).
   - Fix `verify/common.py:761` (`run_verify_axioms_script`) default `--lean-timeout 180s` vs `~38 min` full 31-module `./scripts/verify_axioms.sh` replay in `verify/run_e2e.sh` (which caused `161/164 PASS` + `3` `[TIMEOUT]`s on `T1-F14-03`, `T3-P15`, `T4-W07` under default 180s).
   - Sync `ShannonC7/FinitePowerUpper.lean` / `ShannonC7/Main.lean` / `RESULTS.md` / `verify/tiers/tier4.py` / `README.md` / `CONTRIBUTING.md` with `alpha_c7_pow4_le_114` and `alpha_c7_pow5_le_399` (alongside M1/M3 exports).
+
+## Milestone M4 (FinalIntegrationAndPush)
+
+- **Zero-Warning Lean Build (32/32 modules, 0 warnings, 0 errors)**:
+  - Fixed all 115 compiler/linter warnings in `ShannonC7/AlphaC7Quad.lean` cleanly at generator sources (`/mnt/nvme2tb/shannon_upper_scratch/u2_build/sec4_base_flat.lean`, `gen_sec4_v3.py`, `gen_sec5_v2.py`) and added sanity assertions (`set_option exponentiation.threshold 2048` present, `push_neg` absent) in `search/upper/u2_gen_alpha_quad_lean.py` (`29,208` lines). Verified byte-for-byte deterministic regeneration (`SHA256`: `3d9c9bbd9ed73160f0a10cada7c68707ac299233f9e3b11240c4a44789168b87` for `AlphaC7Quad.lean`, `21a728b1e3a55a311fdefba3248b52a29c4f35521223f3eea4d5d5f98f025ccd` for `Tests/AlphaC7QuadTests.lean`).
+  - Fixed docstring inaccuracy in `ShannonC7/StructuralBounds.lean:46` (`Hamming distance ∈ {1, 2}`, matching `def gilbert32`).
+  - Full `lake build` (`LEAN_NUM_THREADS=1`) completed cleanly (`2768` jobs, `32/32` `.trace` files with `0` warnings and `0` errors).
+- **`ShannonC7/Main.lean` & `ShannonC7/Tests/MainTests.lean`**:
+  - Integrated `TandonLower`, `AlphaC7Quad`, `ComplementLower`, `StructuralBounds` alongside `Core`, `FrontierLower`, `PortfolioLower`, `FinitePowerUpper`.
+  - Upgraded `c7_shannonCapacity_sandwich` (`ShannonC7/Main.lean:73–76`) via `c7_lower_m1` and `c7_upper_lovasz` to `3258835618853760 / 10^15 ≤ Θ(C_7) ≤ lovaszThetaC7` (`ϑ(C_7) = 7 cos(π/7) / (1 + cos(π/7)) < 3317667207395 / 10^12 ≈ 3.317667207394`, via `c7_upper_rational`).
+  - Upgraded `c7_compl_sandwich` (`ShannonC7/Main.lean:89–93`) via `c7_compl_lower_frontier` and `c7_compl_upper_lovasz` to `2036581869953041 / 10^15 ≤ Θ(\overline{C_7}) ≤ 1 + (Real.cos (Real.pi / 7))⁻¹` (`1 + sec(π/7) ≈ 2.109916264175`, alongside trig-free `c7_compl_upper_fracCliqueCover : Θ(\overline{C_7}) ≤ 7 / 3`).
+  - Added `c7_lower_hierarchy`, `c7_compl_sandwich_gt_bh`, `c7_pow4_sandwich` (`108 ≤ α(C_7^4) ≤ 114`), and `c7_pow5_sandwich` (`367 ≤ α(C_7^5) ≤ 399`).
+  - Added `ShannonC7/Tests/MainTests.lean` checking main theorem signatures and `#print axioms`.
+- **Verification Harness, Documentation & Gate Results**:
+  - Added `axioms_timeout: int = 3600` (`--axioms-timeout`) in `verify/common.py` and `verify/runner.py`, keeping `scripts/verify_axioms.sh` Stage 1/2/3 trust-level-0 replay and `lean_timeout = 180` (`verify/e2e_audit.lean`) intact while fixing the `180s` `verify_axioms.sh` timeout.
+  - Synchronized `verify/e2e_audit.lean` (`52` `#print axioms` declarations), `verify/cross_check.py`, `verify/self_test.py`, `verify/tiers/tier{1,3,4}.py` (`37` deliverables in `T4-W08`), `RESULTS.md`, `search/lower/LOWER_RESEARCH_REPORT.md`, `search/upper/UPPER_RESEARCH_REPORT.md`, `PROJECT.md`, `HANDOFF.md`, `README.md`, `TEST_INFRA.md`, `TEST_READY.md`, and `notes/progress.md`.
+  - **Verified clean:** `lake build` (`2768` jobs, `0` errors, `0` warnings; `32/32` `.trace` clean), `verify/run_e2e.sh --self-test` (`18/18 PASS`), `verify/run_e2e.sh --all --no-build` (`164/164 PASS`, incl. `T1-F14-03` full `./scripts/verify_axioms.sh` Trust-Level-0 replay), `verify_witness.py` (`--self-test` `75/75` + `frontier_c7_d220_partgadget.json` PASS), `verify_m1_tandon.py` (PASS), and `verify/` free of `__pycache__` / `.pyc`.

@@ -43,7 +43,7 @@ Formalizes three structural pillars for Shannon capacity and `C_7`:
 3. **Part 3 — Barrier & Obstruction Theorems**:
    - Unified primal/dual SDP (`lovaszTheta`, `schrijverTheta`, `SchrijverCert`), Hadamard dual
      upper bound, and `α(G) ≤ ϑ'(G) ≤ ϑ(G)`.
-   - `gilbert32` (32-vertex Hamming-distance-`≤ 3` graph on `(Fin 2)^5`):
+   - `gilbert32` (32-vertex Hamming distance `∈ {1, 2}` graph on `(Fin 2)^5`):
      `α(G_{32}) = 4`, `α(G_{32}^{⊠2}) ≥ 20`, `ϑ'(G_{32}) = 4` (failing submultiplicativity:
      `ϑ'(G_{32})^2 = 16 < 20`), and `ϑ(G_{32}) = 16 / 3`.
    - `haemers27` (`srg(27, 10, 1, 5)`) and `schlafli27` (`haemers27ᶜ`, `srg(27, 16, 10, 8)`):

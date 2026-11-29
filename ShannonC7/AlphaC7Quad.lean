@@ -9,6 +9,7 @@ import Mathlib.Tactic.Ring
 namespace ShannonC7.QuadCoreTest
 
 set_option Elab.async false
+set_option exponentiation.threshold 2048
 noncomputable section
 
 /-! ## Section 1: 49-Bit & 343-Bit (`7 × 49`) Pure-Kernel Bitset Primitives -/
@@ -4326,7 +4327,7 @@ private lemma flipZ343_testBit (p : Nat) (z r c : Fin 7) :
       flipZ_shr 4 49 (by omega) (by omega) rfl 56539106072908198113037753836881171133848713377357149022204287016811626496 rfl m.2.2.2.2.1,
       flipZ_shr 5 147 (by omega) (by omega) rfl 31828687130226288558838390973097987100909169877637747436704994501355547917403694670282752 rfl m.2.2.2.2.2.1,
       flipZ_shr 6 245 (by omega) (by omega) rfl 17917957937422401855772408018202456280509282581343429850006261777456418779746766400839211144036822810624 rfl m.2.2.2.2.2.2.1]
-  cases h0 : p.testBit ((neg7 z).val * 49 + r.val * 7 + c.val) <;> simp <;> omega
+  cases h0 : p.testBit ((neg7 z).val * 49 + r.val * 7 + c.val) <;> (simp; try omega)
 
 private lemma flipR_term0 (p : Nat) (z r c : Fin 7) :
     (Nat.land p 4042243265538753007905418172304030285583856370871362016065759444567413195554351702157033599).testBit (z.val * 49 + r.val * 7 + c.val) =
@@ -4376,7 +4377,7 @@ private lemma flipR343_testBit (p : Nat) (z r c : Fin 7) :
       flipR_shr 4 7 (by omega) (by omega) rfl 1085081414247824249348462531953118940348512711153359180123691462488760283889049571952899497754886144 rfl m.2.2.2.2.2.2.2.2.2.2.2.1,
       flipR_shr 5 21 (by omega) (by omega) rfl 138890421023721503916603204089999224364609627027629975055832507198561316337798345209971135712625426432 rfl m.2.2.2.2.2.2.2.2.2.2.2.2.1,
       flipR_shr 6 35 (by omega) (by omega) rfl 17777973891036352501325210123519900718670032259536636807146560921415848491238188186876305371216054583296 rfl m.2.2.2.2.2.2.2.2.2.2.2.2.2.1]
-  cases h0 : p.testBit (z.val * 49 + (neg7 r).val * 7 + c.val) <;> simp <;> omega
+  cases h0 : p.testBit (z.val * 49 + (neg7 r).val * 7 + c.val) <;> (simp; try omega)
 
 private lemma flipC_term0 (p : Nat) (z r c : Fin 7) :
     (Nat.land p 141086282971830186491807387752342946653331999825804695111810337068585314720010138291708818473802023041).testBit (z.val * 49 + r.val * 7 + c.val) =
@@ -4426,7 +4427,7 @@ private lemma flipC343_testBit (p : Nat) (z r c : Fin 7) :
       flipC_shr 4 1 (by omega) (by omega) rfl 2257380527549282983868918204037487146453311997212875121788965393097365035520162212667341095580832368656 rfl m.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
       flipC_shr 5 3 (by omega) (by omega) rfl 4514761055098565967737836408074974292906623994425750243577930786194730071040324425334682191161664737312 rfl m.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
       flipC_shr 6 5 (by omega) (by omega) rfl 9029522110197131935475672816149948585813247988851500487155861572389460142080648850669364382323329474624 rfl m.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1]
-  cases h0 : p.testBit (z.val * 49 + r.val * 7 + (neg7 c).val) <;> simp <;> omega
+  cases h0 : p.testBit (z.val * 49 + r.val * 7 + (neg7 c).val) <;> (simp; try omega)
 
 private lemma swapRC_term0 (p : Nat) (z r c : Fin 7) :
     (Nat.land p 8994112219568923740604260525706254298881322718425751794486116512740937026854625001894957284164030759169).testBit (z.val * 49 + r.val * 7 + c.val) =
@@ -4523,7 +4524,7 @@ private lemma swapRC343_testBit (p : Nat) (z r c : Fin 7) :
       swapRC_shr 4 24 (by omega) (by omega) rfl 562131980217378746751050357203083105845273203188291027857307341665535475259151484153520603588875780096 rfl d.2.2.2.2.2.2.2.2.2.2.1,
       swapRC_shr 5 30 (by omega) (by omega) rfl 281061718134617531547771838197872446155154914536227587317708301968742191329245470228051825812163264512 rfl d.2.2.2.2.2.2.2.2.2.2.2.1,
       swapRC_shr 6 36 (by omega) (by omega) rfl 139984046386113011821458347429290556839921513854619187457846936389101169222347938479340987174929563648 rfl d.2.2.2.2.2.2.2.2.2.2.2.2.1]
-  cases h0 : p.testBit (z.val * 49 + c.val * 7 + r.val) <;> simp <;> omega
+  cases h0 : p.testBit (z.val * 49 + c.val * 7 + r.val) <;> (simp; try omega)
 
 private lemma swapZR_term0 (p : Nat) (z r c : Fin 7) :
     (Nat.land p 17777973891036321168018647414679621888275450029018233265906481002331248788292360398365774165218827436159).testBit (z.val * 49 + r.val * 7 + c.val) =
@@ -4602,7 +4603,7 @@ private lemma swapZR343_testBit (p : Nat) (z r c : Fin 7) :
       swapZR_shr 4 168 (by omega) (by omega) rfl 66228113662586812555859414542763016701770760227062500080336809530909779401086439205163212210176 rfl d.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
       swapZR_shr 5 210 (by omega) (by omega) rfl 517407137988959473092651676115335968333594015010368655984474231038528295946095125423789703168 rfl d.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1,
       swapZR_shr 6 252 (by omega) (by omega) rfl 4042243265538745827438946912937359788336507593680842247356091204187600391717871276332679168 rfl d.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2]
-  cases h0 : p.testBit (r.val * 49 + z.val * 7 + c.val) <;> simp <;> omega
+  cases h0 : p.testBit (r.val * 49 + z.val * 7 + c.val) <;> (simp; try omega)
 
 private lemma rPref_tb_all {k : Nat} (hk : k < 7) (hklt : rPrefTree.get k < 2 ^ 343) (i : Nat) :
     (rPrefTree.get k).testBit i = decide (i < 343 ∧ (i % 49) / 7 + k < 7) := by
@@ -4656,7 +4657,7 @@ private lemma shiftR_step (k : Nat) (hk1 : 1 ≤ k) (hk6 : k ≤ 6) (Mp Ms : Nat
       rw [heq_idx, fdm0.2.1]; exact ⟨fdm0.2.2.2, by omega⟩
   rw [decide_and_p _ _ _ (p.testBit (z.val * 49 + r.val * 7 + c.val)) h1 (fun hh => by congr 1; omega),
       decide_and_p _ _ _ (p.testBit (z.val * 49 + r.val * 7 + c.val)) h2 (fun hh => by congr 1; omega)]
-  cases p.testBit (z.val * 49 + r.val * 7 + c.val) <;> simp <;> omega
+  cases p.testBit (z.val * 49 + r.val * 7 + c.val) <;> (simp; try omega)
 
 private lemma shiftR343_testBit (t : Fin 7) (p : Nat) (z r c : Fin 7) :
     (shiftR343 t.val p).testBit (z.val * 49 + (add7 r t).val * 7 + c.val) =
@@ -4705,7 +4706,7 @@ private lemma shiftC_step (k : Nat) (hk1 : 1 ≤ k) (hk6 : k ≤ 6) (Mp Ms : Nat
       rw [heq_idx, fdm0.2.2.1]; exact ⟨fdm0.2.2.2, by omega⟩
   rw [decide_and_p _ _ _ (p.testBit (z.val * 49 + r.val * 7 + c.val)) h1 (fun hh => by congr 1; omega),
       decide_and_p _ _ _ (p.testBit (z.val * 49 + r.val * 7 + c.val)) h2 (fun hh => by congr 1; omega)]
-  cases p.testBit (z.val * 49 + r.val * 7 + c.val) <;> simp <;> omega
+  cases p.testBit (z.val * 49 + r.val * 7 + c.val) <;> (simp; try omega)
 
 private lemma shiftC343_testBit (t : Fin 7) (p : Nat) (z r c : Fin 7) :
     (shiftC343 t.val p).testBit (z.val * 49 + r.val * 7 + (add7 c t).val) =
@@ -5781,7 +5782,7 @@ private lemma expandRwRow_lt (rwb i : Nat) (hi : i < 7) :
     · rw [hri, Nat.mul_div_cancel _ (Nat.pow_pos (by decide))]
       have hdiv := hblk_slot c
       rw [slot11_eq_div_mod] at hdiv
-      rw [hdiv]; simp [hri]
+      rw [hdiv]; simp
     · by_cases hlt : r.val < i
       · have hp : 2048 ^ (7 * i) = 2048 ^ (7 * r.val) * 2048 ^ (7 * (i - r.val)) := by
           rw [← Nat.pow_add]; congr 1; omega
@@ -6369,7 +6370,7 @@ private lemma nbr49Tree_lt {v : Nat} (hv : v < 49) : nbr49Tree.get v < 2 ^ 49 :=
   rw [shl_eq, Nat.shiftLeft_eq, Nat.one_mul]
   exact Nat.pow_lt_pow_right (by decide) hv
 
-private lemma testBit_closedNbr49_iff {m : Nat} (hm : m < 2 ^ 49) (u : Fin 49) :
+private lemma testBit_closedNbr49_iff {m : Nat} (_hm : m < 2 ^ 49) (u : Fin 49) :
     (closedNbr49 m).testBit u.val = true ↔
       ∃ v : Fin 49, m.testBit v.val = true ∧ (closedNbr49 (Nat.shiftLeft 1 v.val)).testBit u.val = true := by
   let ur : Fin 7 := ⟨u.val / 7, Nat.div_lt_of_lt_mul (by omega)⟩
@@ -6512,8 +6513,8 @@ private lemma isIndep49Fast_sound {m : Nat} (hm : m < 2 ^ 49) (hi : isIndep49Fas
     unfold get49; exact hf
   rw [hnb] at hfalse; contradiction
 
-private lemma allSplits49Loop_mod (m : Nat) :
-    ∀ k acc : Nat → Nat, True := fun _ _ => trivial
+private lemma allSplits49Loop_mod (_m : Nat) :
+    ∀ (_k _acc : Nat → Nat), True := fun _ _ => trivial
 
 private lemma allSplits49Loop_congr :
     ∀ k m1 m2 : Nat, (∀ i, i < k → m1.testBit i = m2.testBit i) →
@@ -6674,7 +6675,7 @@ private lemma forcedSplits49_mem {a b cnA cnB : Nat}
   rw [hlorF] at hmemF
   have hsh := allSplits49Loop_shift f1 f2 free 49 [(0, 0)] aF bF hmemF
   have hmap : ([(0, 0)] : List (Nat × Nat)).map (fun x => (Nat.lor f1 x.1, Nat.lor f2 x.2)) = [(f1, f2)] := by
-    simp [lor_eq]
+    simp
   rw [hmap] at hsh
   have ha_eq : Nat.lor f1 aF = a := by
     apply Nat.eq_of_testBit_eq; intro u
@@ -6689,7 +6690,7 @@ private lemma forcedSplits49_mem {a b cnA cnB : Nat}
       have ha49 : ALL49.testBit u = true := by rw [all49_eq, Nat.testBit_two_pow_sub_one]; exact decide_eq_true hu49
       have h0a := congrArg (fun n => n.testBit u) ha_cnA
       rw [land_eq, Nat.testBit_and, hau, Bool.true_and, Nat.zero_testBit] at h0a
-      cases hb_c : cnB.testBit u <;> simp [hau, ha49, h0a, hb_c]
+      cases hb_c : cnB.testBit u <;> simp [hau, ha49, h0a]
     · have hauf : a.testBit u = false := Bool.eq_false_iff.mpr hau
       have h0b := congrArg (fun n => n.testBit u) hb_cnB
       rw [land_eq, Nat.testBit_and, Nat.zero_testBit, Bool.and_eq_false_iff] at h0b
@@ -6707,7 +6708,7 @@ private lemma forcedSplits49_mem {a b cnA cnB : Nat}
       have ha49 : ALL49.testBit u = true := by rw [all49_eq, Nat.testBit_two_pow_sub_one]; exact decide_eq_true hu49
       have h0b := congrArg (fun n => n.testBit u) hb_cnB
       rw [land_eq, Nat.testBit_and, hbu, Bool.true_and, Nat.zero_testBit] at h0b
-      cases ha_c : cnA.testBit u <;> simp [hbu, ha49, h0b, ha_c]
+      cases ha_c : cnA.testBit u <;> simp [hbu, ha49, h0b]
     · have hbuf : b.testBit u = false := Bool.eq_false_iff.mpr hbu
       have h0a := congrArg (fun n => n.testBit u) ha_cnA
       rw [land_eq, Nat.testBit_and, Nat.zero_testBit, Bool.and_eq_false_iff] at h0a
@@ -7294,7 +7295,7 @@ private def termDot (K : Nat) (x : Nat → Nat) (sq0 sq1 sq2 sq3 rws cws scalars
     else 0) +
   ∑ j ∈ Finset.range K, slot11 scalars (4 + j) * pop49 (x j)
 
-private def ReadInv (K : Nat) (x : Nat → Nat) (rhsPack prev1 tot sq0 sq1 sq2 sq3 rws cws scalars : Nat) : Prop :=
+private def ReadInv (K : Nat) (x : Nat → Nat) (_rhsPack prev1 tot sq0 sq1 sq2 sq3 rws cws scalars : Nat) : Prop :=
   sq0 < 2048 ^ 49 ∧ sq1 < 2048 ^ 49 ∧ sq2 < 2048 ^ 49 ∧ sq3 < 2048 ^ 49 ∧
   rws < 2048 ^ 28 ∧ cws < 2048 ^ 28 ∧ scalars < 2048 ^ 9 ∧
   (∀ z < K - 1, ∀ sub < 49, slot11 (sqAt sq0 sq1 sq2 sq3 z) sub ≤ 511 ∧ (prev1 ≤ 64 * z + sub → slot11 (sqAt sq0 sq1 sq2 sq3 z) sub = 0)) ∧
@@ -7772,7 +7773,7 @@ private lemma stepTermCPS_rw {K rhsPack prev1 tot sq0 sq1 sq2 sq3 rws cws scalar
   have hzero_rw : slot11 (rwAt rws z) (sub - 49) = 0 := (hrw_inv z hzK (sub - 49) (by omega)).2 (by omega)
   have hzero : slot11 rws idx = 0 := by rw [hidx_eq, ← rwAt_slot11 rws z (sub - 49) (by omega)]; exact hzero_rw
   have hadd := slot11_add_single hrws_lt hidx28 hw_le hzero
-  simp only [add_eq, mul_eq, sub_eq]
+  simp only [add_eq, mul_eq]
   change ReadInv K x rhsPack (r + 1) tot' sq0 sq1 sq2 sq3 (rws + Nat.shiftLeft w (Nat.mul 11 idx)) cws scalars
   refine ⟨hsq0_lt, hsq1_lt, hsq2_lt, hsq3_lt, hadd.1, hcws_lt, hsc_lt,
     fun z' hz' s hs => ⟨(hsq_inv z' hz' s hs).1, fun hle => (hsq_inv z' hz' s hs).2 (by omega)⟩,
@@ -7886,7 +7887,7 @@ private lemma stepTermCPS_cw {K rhsPack prev1 tot sq0 sq1 sq2 sq3 rws cws scalar
   have hzero_cw : slot11 (rwAt cws z) (sub - 56) = 0 := (hcw_inv z hzK (sub - 56) (by omega)).2 (by omega)
   have hzero : slot11 cws idx = 0 := by rw [hidx_eq, ← rwAt_slot11 cws z (sub - 56) (by omega)]; exact hzero_cw
   have hadd := slot11_add_single hcws_lt hidx28 hw_le hzero
-  simp only [add_eq, mul_eq, sub_eq]
+  simp only [add_eq, mul_eq]
   change ReadInv K x rhsPack (r + 1) tot' sq0 sq1 sq2 sq3 rws (cws + Nat.shiftLeft w (Nat.mul 11 idx)) scalars
   refine ⟨hsq0_lt, hsq1_lt, hsq2_lt, hsq3_lt, hrws_lt, hadd.1, hsc_lt,
     fun z' hz' s hs => ⟨(hsq_inv z' hz' s hs).1, fun hle => (hsq_inv z' hz' s hs).2 (by omega)⟩,
@@ -8204,7 +8205,7 @@ private lemma sub49_testBit {a b : Nat} (hsub : Nat.land a b = a) (i : Nat)
   rw [land_eq, Nat.testBit_and, ha, Bool.true_and] at h
   exact h
 
-private lemma pop49_le_of_subset {a b : Nat} (ha : a < 2 ^ 49) (hb : b < 2 ^ 49)
+private lemma pop49_le_of_subset {a b : Nat} (_ha : a < 2 ^ 49) (_hb : b < 2 ^ 49)
     (hsub : Nat.land a b = a) : pop49 a ≤ pop49 b := by
   rw [pop49_eq_sum_fin49 a, pop49_eq_sum_fin49 b]
   refine Finset.sum_le_sum fun v _ => ?_
@@ -8366,7 +8367,7 @@ private lemma disjoint49_closedNbr49_symm {a b : Nat} (ha : a < 2 ^ 49) (hb : b 
   · exact Or.inl (Bool.eq_false_iff.mpr hbu)
 
 private lemma land_closedNbr49_of_subset {f g x y : Nat} (hf : f < 2 ^ 49) (hg : g < 2 ^ 49)
-    (hx : x < 2 ^ 49) (hy : y < 2 ^ 49)
+    (_hx : x < 2 ^ 49) (hy : y < 2 ^ 49)
     (hfsub : Nat.land f x = f) (hgsub : Nat.land g y = g)
     (hd : Nat.land x (closedNbr49 y) = 0) : Nat.land f (closedNbr49 g) = 0 := by
   apply Nat.eq_of_testBit_eq; intro u
@@ -8447,7 +8448,7 @@ private lemma lpRow_band_full {K z : Nat} {x : Nat → Nat} (hzK : z + 1 < K)
   rw [hland]
   exact pop49_or_of_disjoint hx0 hx1 (disjoint49_of_land_zero hdisj)
 
-private lemma lpRow_base_single {K j : Nat} {x : Nat → Nat} (hj : j < K) :
+private lemma lpRow_base_single {K j : Nat} {x : Nat → Nat} (_hj : j < K) :
     lpRow K x (64 * (K - 1) + j) = pop49 (x j) := by
   unfold lpRow
   have hbase : Nat.mul 64 (Nat.sub K 1) = 64 * (K - 1) := rfl
@@ -8459,7 +8460,7 @@ private lemma getRhs_ge_lpRow {K rhsPack r : Nat} {x : Nat → Nat}
   have hg : getRhs rhsPack r = slot5 rhsPack r - 16 := rfl
   omega
 
-private def RhsLoInv (K mode : Nat) (x : Nat → Nat) (rhsPack : Nat) : Prop :=
+private def RhsLoInv (_K mode : Nat) (x : Nat → Nat) (rhsPack : Nat) : Prop :=
   match mode with
   | 2 | 3 => getRhs rhsPack 63 ≤ pop49 (x 0) + pop49 (x 1) ∧
       getRhs rhsPack 191 ≤ pop49 (x 2) + pop49 (x 3)
@@ -8622,8 +8623,8 @@ private lemma sum_lor_band {x0 x1 : Nat} (hdisj : Nat.land x0 x1 = 0) (f : Fin 4
   have h0 := congrArg (fun n => n.testBit v.val) hdisj
   rw [land_eq, Nat.testBit_and, Nat.zero_testBit, Bool.and_eq_false_iff] at h0
   rcases h0 with h0f | h1f
-  · cases h1v : x1.testBit v.val <;> simp [h0f, h1v]
-  · cases h0v : x0.testBit v.val <;> simp [h1f, h0v]
+  · cases h1v : x1.testBit v.val <;> simp [h0f]
+  · cases h0v : x0.testBit v.val <;> simp [h1f]
 
 private lemma sum_const_mask {x : Nat} (_hx : x < 2 ^ 49) (k : Nat) :
     (∑ v : Fin 49, if x.testBit v.val then k else 0) = k * pop49 x := by
@@ -9075,8 +9076,8 @@ private lemma checkSwarLeaf_sound {K mode rv a0 a1 a2 a3 a4 rhsPack u cap0 cap1 
       change u < 1024 at hr3'' hr4''
       change swarCheckSlice11 _ u a0 = true at hsw0
       change swarCheckSlice11 _ u a1 = true at hsw1
-      have hsw2'' := hsw2; simp only [hK3f, ↓reduceIte] at hsw2''
-      have hsw3'' := hsw3; simp only [hble4, hK4f, ↓reduceIte] at hsw3''
+      have hsw2'' := hsw2
+      have hsw3'' := hsw3; simp only [hble4, ↓reduceIte] at hsw3''
       have hsw4'' := hsw4; simp only [hble5, ↓reduceIte] at hsw4''
       change swarCheckSlice11 _ u a2 = true at hsw2''
       change swarCheckSlice11 _ u a3 = true at hsw3''
@@ -9100,8 +9101,8 @@ private lemma checkSwarLeaf_sound {K mode rv a0 a1 a2 a3 a4 rhsPack u cap0 cap1 
       change u < 1024 at hr4''
       change swarCheckSlice11 _ (Nat.add u cap0) a0 = true at hsw0
       change swarCheckSlice11 _ (Nat.add u cap0) a1 = true at hsw1
-      have hsw2'' := hsw2; simp only [hK3f, ↓reduceIte] at hsw2''
-      have hsw3'' := hsw3; simp only [hble4, hK4f, ↓reduceIte] at hsw3''
+      have hsw2'' := hsw2
+      have hsw3'' := hsw3; simp only [hble4, ↓reduceIte] at hsw3''
       have hsw4'' := hsw4; simp only [hble5, ↓reduceIte] at hsw4''
       change swarCheckSlice11 _ (Nat.add u cap1) a2 = true at hsw2''
       change swarCheckSlice11 _ (Nat.add u cap1) a3 = true at hsw3''
@@ -9255,7 +9256,7 @@ private lemma collectSup_mem_pair {a b c : Nat} (ha : a < 2 ^ 49) (hb : b < 2 ^ 
     have h0 := congrArg (fun n => n.testBit u) hdisj_ab
     rw [land_eq, Nat.testBit_and, Nat.zero_testBit, Bool.and_eq_false_iff] at h0
     rcases h0 with h | h <;> cases ha : a.testBit u <;> cases hb : b.testBit u
-    all_goals simp_all <;> decide
+    all_goals simp_all
   dsimp only
   rw [hxor_eq, closedNbr49Fast_eq hc, hdbc]
   rfl
@@ -9535,7 +9536,7 @@ private def NodeInv (K mode : Nat) (rhsOk : Bool) (rv f0 f1 f2 f3 f4 a0 a1 a2 a3
   RhsInv K rem rhsPack ∧
   RhsLoInv K mode rem rhsPack
 
-private lemma land_sub_orig_of_node {f r o : Nat} (ho : o < 2 ^ 49)
+private lemma land_sub_orig_of_node {f r o : Nat} (_ho : o < 2 ^ 49)
     (hor : Nat.lor f r = o) : Nat.land f o = f ∧ Nat.land r o = r := by
   rw [← hor]
   constructor
@@ -9919,8 +9920,6 @@ private lemma node_step_one_sound {K mode rv f0 f1 f2 f3 f4 a0 a1 a2 a3 a4 rhsPa
         dsimp [rem']; split_ifs with hjz
         · subst hjz
           apply Nat.eq_of_testBit_eq; intro u
-          change ((rem j &&& (ALL49 ^^^ bitMask)) &&& get5 a0 a1 a2 a3 a4 j).testBit u =
-            (rem j &&& (ALL49 ^^^ bitMask)).testBit u
           rw [Nat.testBit_and]
           by_cases hu : (rem j &&& (ALL49 ^^^ bitMask)).testBit u = true
           · have hru : (rem j).testBit u = true := by
@@ -10247,7 +10246,7 @@ private def checkSubPackedF (K mode rk0 rk1 rk2 rv f0 f1 f2 f3 f4 a0 a1 a2 a3 a4
   let tw := unpackWords 54 18014398509481983 nt tNat
   (checkNode K mode rk0 rk1 rk2 45 true rv f0 f1 f2 f3 f4 a0 a1 a2 a3 a4 rp (BitStream60.ofList bw) tw).1
 
-private def SubtreeOk (K mode rk0 rk1 rk2 rv f0 f1 f2 f3 f4 a0 a1 a2 a3 a4 rp : Nat)
+private def SubtreeOk (K mode _rk0 _rk1 _rk2 rv f0 f1 f2 f3 f4 a0 a1 a2 a3 a4 rp : Nat)
     (y : Set343) (orig : Nat → Nat) : Prop :=
   ∀ rem : Nat → Nat,
     NodeInv K mode true rv f0 f1 f2 f3 f4 a0 a1 a2 a3 a4 rp orig rem →
@@ -10683,7 +10682,7 @@ private lemma land_xor_ALL49_eq_of_disj {r b : Nat} (hr : r < 2 ^ 49) (hb : Nat.
   · have hrf : r.testBit u = false := Bool.eq_false_iff.mpr hru
     rw [hrf, Bool.false_and]
 
-private lemma lpRow_lt_base_le {K : Nat} (hK : K = 3 ∨ K = 4 ∨ K = 5)
+private lemma lpRow_lt_base_le {K : Nat} (_hK : K = 3 ∨ K = 4 ∨ K = 5)
     {x : Nat → Nat} (hx_lt : ∀ j < K, x j < 2 ^ 49) (hx_ind : ∀ j < K, isIndep49 (x j) = true)
     (hx_disj : ∀ j, j + 1 < K → Nat.land (x j) (closedNbr49 (x (j + 1))) = 0)
     {row : Nat} (hrow : row < 64 * (K - 1)) :
@@ -11477,7 +11476,7 @@ private lemma chunk_to_table {P : Nat → Prop} (tbl : BucketFlat)
   intro b hb
   unfold BucketFlat.get
   have hc : Nat.shiftRight b 8 < 16 := by change b >>> 8 < 16; rw [Nat.shiftRight_eq_div_pow]; omega
-  have hj : Nat.land b 255 < 256 := by change Nat.land b 255 < 256; rw [land_eq]; exact Nat.lt_of_le_of_lt Nat.and_le_right (by decide)
+  have hj : Nat.land b 255 < 256 := by rw [land_eq]; exact Nat.lt_of_le_of_lt Nat.and_le_right (by decide)
   rcases (show Nat.shiftRight b 8 = 0 ∨ Nat.shiftRight b 8 = 1 ∨ Nat.shiftRight b 8 = 2 ∨ Nat.shiftRight b 8 = 3 ∨
                Nat.shiftRight b 8 = 4 ∨ Nat.shiftRight b 8 = 5 ∨ Nat.shiftRight b 8 = 6 ∨ Nat.shiftRight b 8 = 7 ∨
                Nat.shiftRight b 8 = 8 ∨ Nat.shiftRight b 8 = 9 ∨ Nat.shiftRight b 8 = 10 ∨ Nat.shiftRight b 8 = 11 ∨
@@ -25414,10 +25413,10 @@ private lemma pop33_eq_sum (x : Nat) :
   have hhi : (∑ j : Fin 16, if (if (Fin.natAdd 33 j).val < 33 then x.testBit (Fin.natAdd 33 j).val else false) = true then 1 else 0) = 0 := by
     refine Finset.sum_eq_zero fun j _ => ?_
     have hj : ¬ ((Fin.natAdd 33 j).val < 33) := by simp [Fin.natAdd]
-    simp [hj]
+    simp
   rw [hlo, hhi, Nat.add_zero]
 
-private lemma pop33_le_17_add_16 {m one z0 : Nat} (hm : m < 2 ^ 33)
+private lemma pop33_le_17_add_16 {m one z0 : Nat} (_hm : m < 2 ^ 33)
     (h1 : Nat.land m one = one) (h0 : Nat.land m z0 = 0) (hp : pop33 m = 17) :
     Nat.land one z0 = 0 ∧ pop33 one ≤ 17 ∧ pop33 z0 ≤ 16 := by
   have hdisj : Nat.land one z0 = 0 := by
@@ -25452,7 +25451,7 @@ private lemma pop33_le_17_add_16 {m one z0 : Nat} (hm : m < 2 ^ 33)
       intro i
       by_cases hi : z0.testBit i.val = true
       · simp [hi, hz0_disj i hi]
-      · simp [hi]; cases hb : m.testBit i.val <;> simp [hb]
+      · simp [hi]; cases hb : m.testBit i.val <;> simp
     calc ∑ i : Fin 33, ((if m.testBit i.val then 1 else 0) + (if z0.testBit i.val then 1 else 0))
         ≤ ∑ _ : Fin 33, (1 : Nat) := Finset.sum_le_sum fun i _ => hle i
       _ = 33 := by simp
@@ -25814,7 +25813,7 @@ private lemma lane11_rep5 {x l : Nat} (hx : x < 1024) (hl : l < 5) : lane11 (rep
             show ¬(44 ≤ 22 + i) by omega, show 22 + i - 22 = i by omega]
     · simp only [Nat.reduceMul]
       have hb0 := hxb (33 + i) (by omega); have hb1 := hxb (33 + i - 11) (by omega); have hb2 := hxb (33 + i - 22) (by omega)
-      simp [hb0, hb1, hb2, show ¬(11 ≤ i) by omega, show 11 ≤ 33 + i by omega, show 22 ≤ 33 + i by omega,
+      simp [hb0, hb1, hb2, show 11 ≤ 33 + i by omega, show 22 ≤ 33 + i by omega,
             show 11 ≤ 33 + i - 22 by omega, show ¬(44 ≤ 33 + i) by omega, show 33 + i - 22 - 11 = i by omega]
     · simp only [Nat.reduceMul]
       have hb0 := hxb (44 + i) (by omega); have hb1 := hxb (44 + i - 11) (by omega)
@@ -25840,7 +25839,7 @@ private lemma lane11_xor (a b l : Nat) : lane11 (Nat.xor a b) l = Nat.xor (lane1
   simp only [land_eq, xor_eq, shr_eq, Nat.testBit_and, Nat.testBit_xor, Nat.testBit_shiftRight]
   by_cases h : ((2047 : Nat).testBit i) <;> simp [h]
 
-private lemma lane11_lt1024_of_land_top {a : Nat} (hlt : a < 2 ^ 55) (htop : Nat.land a TOP5 = 0)
+private lemma lane11_lt1024_of_land_top {a : Nat} (_hlt : a < 2 ^ 55) (htop : Nat.land a TOP5 = 0)
     {l : Nat} (hl : l < 5) : lane11 a l < 1024 := by
   have h11 : lane11 a l < 2048 := by
     rw [lane11_eq_mod]; exact Nat.mod_lt _ (by decide)
@@ -25904,7 +25903,7 @@ private lemma lane11_add_low5_bit {a : Nat} (ha : a < 2 ^ 55)
   · exact hcl.2.2.2.2
 
 private lemma swar_expr_lanes {w oLoc zLoc wm : Nat}
-    (hw55 : w < 2 ^ 55) (hwtop : Nat.land w TOP5 = 0)
+    (hw55 : w < 2 ^ 55) (_hwtop : Nat.land w TOP5 = 0)
     (ho : oLoc < 1024) (hz : zLoc < 1024) (hwm : wm < 1024) :
     let e := Nat.lor (Nat.land w (rep5 zLoc)) (Nat.land (Nat.xor (rep5 wm) w) (rep5 oLoc))
     e < 2 ^ 55 ∧ ∀ l < 5, lane11 e l = Nat.lor (Nat.land (lane11 w l) zLoc) (Nat.land (Nat.xor wm (lane11 w l)) oLoc) := by
@@ -25917,7 +25916,7 @@ private lemma swar_expr_lanes {w oLoc zLoc wm : Nat}
       lane11_rep5 hz hl, lane11_rep5 hwm hl, lane11_rep5 ho hl]
 
 private lemma lane11_expr_lt1024 {wl x y wm : Nat}
-    (hwl : wl < 1024) (hx : x < 1024) (hy : y < 1024) (hwm : wm < 1024) :
+    (_hwl : wl < 1024) (hx : x < 1024) (hy : y < 1024) (_hwm : wm < 1024) :
     Nat.lor (Nat.land wl x) (Nat.land (Nat.xor wm wl) y) < 1024 := by
   rw [show (1024 : Nat) = 2 ^ 10 by rfl, lor_eq]
   apply Nat.or_lt_two_pow
@@ -25931,7 +25930,7 @@ private lemma swar_clash_zero_iff {wl k oLoc zLoc : Nat}
       (Nat.land wl oLoc = oLoc ∧ Nat.land wl zLoc = 0) := by
   intro wm
   have hwm_tb : ∀ i, i < k → wm.testBit i = true := fun i hi => by
-    have : wm = 2 ^ k - 1 := by simp [wm, shl_eq, Nat.shiftLeft_eq]
+    have : wm = 2 ^ k - 1 := by simp [wm, Nat.shiftLeft_eq]
     rw [this, Nat.testBit_two_pow_sub_one]; simp [hi]
   have ho_sub : ∀ i, oLoc.testBit i = true → wm.testBit i = true := fun i hi => by
     by_contra hf
@@ -26047,7 +26046,7 @@ private lemma swarForceList_sound {k oLoc zLoc b1Loc b0Loc : Nat}
       have hfail0 := congrArg (fun t => t.testBit (11 * l + 10)) hres.1
       rw [land_eq, xor_eq, land_eq, land_eq, Nat.testBit_and, Nat.testBit_xor,
           Nat.testBit_and, Nat.testBit_and, Nat.zero_testBit, htop1, hbad0] at hfail0
-      simp only [Bool.and_true, Bool.and_false, Bool.xor_false, Bool.true_and] at hfail0
+      simp only [Bool.and_true, Bool.xor_false, Bool.true_and] at hfail0
       rw [lane11_add_low5_bit he_ok.1 hbl_ok hl, decide_eq_false_iff_not, not_not, he_ok.2 l hl] at hfail0
       exact (swar_clash_zero_iff hb1).mp hfail0
     · exact ih (fun x hx => hwords x (List.mem_cons_of_mem _ hx)) hres.2 w' hmem l hl hsat
@@ -26105,7 +26104,7 @@ private lemma scatterK_testBit (loc pmap k : Nat) :
             · have := hl 0; simp only [Nat.add_zero] at this
               rw [show Nat.land l 1 = Nat.land (Nat.shiftRight l 0) 1 by rfl, beq_land_shr_one] at hb
               rw [← this]; exact hb
-            · have := hpm 0; simp only [Nat.mul_zero, Nat.shiftRight_zero, Nat.add_zero] at this
+            · have := hpm 0; simp only [Nat.mul_zero, Nat.add_zero] at this
               exact this.symm
         · obtain ⟨i, hi1, hi2⟩ := hout j' hj'; exact ⟨i, by omega, hi2⟩
       have hl' : ∀ i, (Nat.shiftRight l 1).testBit i = loc.testBit (base + 1 + i) := by
@@ -26141,7 +26140,7 @@ private lemma extractK_testBit (mask33 pmap k : Nat) {i : Nat} (hi : i < k) :
         intro j' hj'
         dsimp only [out']
         rcases Nat.eq_or_lt_of_le (Nat.lt_succ_iff.mp hj') with rfl | hjold
-        · have hp := hpm 0; simp only [Nat.mul_zero, Nat.shiftRight_zero, Nat.add_zero] at hp
+        · have hp := hpm 0; simp only [Nat.mul_zero, Nat.add_zero] at hp
           rw [← hp, beq_land_shr_one]
           by_cases hb : mask33.testBit (Nat.land pm 63) = true
           · rw [if_pos hb, lor_eq, shl_eq, Nat.shiftLeft_eq, Nat.one_mul, Nat.testBit_or, Nat.testBit_two_pow]
@@ -27450,7 +27449,7 @@ private lemma mask33OfPts_testBit (pts : List (Fin 7 × Fin 7 × Fin 7)) (w : Se
         simpa [Nat.add_assoc, show 1 + k' = k' + 1 by omega, List.getD_cons_succ] using this
   intro i hi; simpa using go pts 0 0 (fun _ _ => by simp) i hi
 
-private lemma mask33OfPts_pop {x w : Set343} (hx : x.allLt49) (hw : w.allLt49)
+private lemma mask33OfPts_pop {x w : Set343} (hx : x.allLt49) (_hw : w.allLt49)
     (hsub : ∀ z r c : Fin 7, w.get z r c = true → x.get z r c = true)
     (hlen : (set343PtsList x.pack343).length = 33) :
     pop33 (mask33OfPts (set343PtsList x.pack343) w) = w.pop := by
@@ -27701,7 +27700,7 @@ private lemma extractBits49_spec (m u : Nat) :
         exact ih (j + 1) idx out hout hge
   simpa [extractBits49, List.range_eq_range'] using go_spec 49 0 0 0 (by decide) (fun _ _ => by simp)
 
-private lemma setBits49List_length_eq_pop49 {u : Nat} (hu : u < 2 ^ 49) :
+private lemma setBits49List_length_eq_pop49 {u : Nat} (_hu : u < 2 ^ 49) :
     (setBits49List u).length = pop49 u := by
   have h1 : (setBits49List u).length = ((List.range 49).filter fun k => u.testBit k).length := by
     have := congrArg List.length (setBits49List_spec u)
@@ -27729,7 +27728,7 @@ private lemma winSlice49_lt {w : Set343} (hw : w.allLt49) (ax t : Nat) : winSlic
   have hs := (axAut3 ax).applyMask_lt hw
   exact or_lt49 (Set343.slice_lt hs _) (Set343.slice_lt hs _)
 
-private lemma extractK_eq_extractBits49 {x w : Set343} (hx : x.allLt49) (hw : w.allLt49)
+private lemma extractK_eq_extractBits49 {x w : Set343} (hx : x.allLt49) (_hw : w.allLt49)
     (hsub : ∀ z r c : Fin 7, w.get z r c = true → x.get z r c = true)
     (hlen : (set343PtsList x.pack343).length = 33)
     {ax t : Nat} (hax : ax < 3) (ht : t < 7)
@@ -27885,10 +27884,10 @@ private lemma Aut3.exists_win_of_inv (g : Aut3) :
     intro s t0'; cases s
     · refine ⟨t0', false, fun z01 => by
         cases z01 <;> apply toZ7_injective <;>
-          simp [toZ7_add7, toZ7_next7, show toZ7 0 = 0 by decide, show toZ7 1 = 1 by decide] <;> try ring⟩
+          (simp [toZ7_add7, toZ7_next7, show toZ7 0 = 0 by decide, show toZ7 1 = 1 by decide]; try ring)⟩
     · refine ⟨prev7 t0', true, fun z01 => by
         cases z01 <;> apply toZ7_injective <;>
-          simp [toZ7_add7, toZ7_neg7, toZ7_next7, toZ7_prev7, show toZ7 0 = 0 by decide, show toZ7 1 = 1 by decide] <;> try ring⟩
+          (simp [toZ7_add7, toZ7_neg7, toZ7_next7, toZ7_prev7, show toZ7 0 = 0 by decide, show toZ7 1 = 1 by decide]; try ring)⟩
   revert pm; refine fin6_cases ?_ ?_ ?_ ?_ ?_ ?_
   · obtain ⟨t', rev, hz⟩ := hz_step s0 t0
     refine ⟨0, t', rev, ⟨false, s1, t1, s2, t2⟩, fun z01 r c => ?_⟩
@@ -28070,7 +28069,7 @@ private lemma QuadSlices.win_bad_unique {q : QuadSlices} (hq : q.allLt49) (hi : 
 private lemma win_good_mem_acSwar {oid : Nat} (hoid : oid < 1016) {q2 : QuadSlices}
     (hq2_lt : q2.allLt49) (hq2_ind : q2.isIndep = true)
     (hor : q2.w0.or q2.w1 = orbitReps.get oid)
-    (hdisj : q2.w0.disjoint q2.w1 = true)
+    (_hdisj : q2.w0.disjoint q2.w1 = true)
     {ax t : Nat} (hax : ax < 3) (ht : t < 7) (hpop33 : (q2.winSet343 ax t).pop = 33) :
     let pts := set343PtsList (orbitReps343.get oid)
     let m0 := mask33OfPts pts q2.w0
@@ -28364,7 +28363,7 @@ private lemma runSwarForce_sound {oid ax t m0 one z0 b1Loc b0Loc : Nat}
   have hsw := acSwarMatch_sound huid
   have hex := extractK_preserves_ext (pmap := pmap) (k := ucKOf uid) h1 h0
   have hlt_land : ∀ a b, Nat.land a (Nat.shiftLeft 1 b - 1) < 2 ^ b := fun a b => by
-    have : Nat.shiftLeft 1 b - 1 = 2 ^ b - 1 := by simp [shl_eq, Nat.shiftLeft_eq]
+    have : Nat.shiftLeft 1 b - 1 = 2 ^ b - 1 := by simp [Nat.shiftLeft_eq]
     rw [land_eq, this, Nat.and_two_pow_sub_one_eq_mod]; exact Nat.mod_lt _ (Nat.pow_pos (by decide))
   unfold runSwarForce at hf ⊢
   dsimp only at hf ⊢
@@ -28384,7 +28383,7 @@ private lemma runSwarForce_sound {oid ax t m0 one z0 b1Loc b0Loc : Nat}
         have := congrArg (fun v => v.testBit i) hsf1
         rw [land_eq, Nat.testBit_and, htb_b1] at this; simpa using this
       rw [extractK_testBit m0 pmap (ucKOf uid) hik, hpm_i] at hm_i
-      simp [hj, hm_i]
+      simp [hm_i]
     · rw [Bool.eq_false_iff.mpr hj, Bool.and_false]
   · apply Nat.eq_of_testBit_eq; intro j
     rw [land_eq, Nat.testBit_and, Nat.zero_testBit]
@@ -28394,7 +28393,7 @@ private lemma runSwarForce_sound {oid ax t m0 one z0 b1Loc b0Loc : Nat}
         have := congrArg (fun v => v.testBit i) hsf0
         rw [land_eq, Nat.testBit_and, htb_b0, Bool.and_true, Nat.zero_testBit] at this; exact this
       rw [extractK_testBit m0 pmap (ucKOf uid) hik, hpm_i] at hm_i
-      simp [hj, hm_i]
+      simp [hm_i]
     · rw [Bool.eq_false_iff.mpr hj, Bool.and_false]
 
 private lemma checkCspSteps_sound {oid m0 : Nat} (hoid : oid < 1016)
@@ -28502,15 +28501,15 @@ private lemma checkCspSteps_sound {oid m0 : Nat} (hoid : oid < 1016)
                 rw [land_eq, Nat.testBit_and, Nat.zero_testBit] at h0k
                 by_cases hk : k = j
                 · subst hk; simp [hb']
-                · simp [shl_eq, Nat.shiftLeft_eq, Nat.testBit_two_pow, Ne.symm hk, h0k]
+                · simp [Nat.shiftLeft_eq, Ne.symm hk, h0k]
               · simp only [↓reduceIte, Bool.not_true, Bool.false_eq_true]
                 refine ⟨Nat.eq_of_testBit_eq fun k => ?_, h0⟩
                 rw [land_eq, lor_eq, Nat.testBit_and, Nat.testBit_or]
                 have h1k := congrArg (fun t => t.testBit k) h1
                 rw [land_eq, Nat.testBit_and] at h1k
                 by_cases hk : k = j
-                · subst hk; simp [hb', h1k]
-                · simp [shl_eq, Nat.shiftLeft_eq, Nat.testBit_two_pow, Ne.symm hk, h1k]
+                · subst hk; simp [hb']
+                · simp [Nat.shiftLeft_eq, Ne.symm hk, h1k]
             rcases (show val = 0 ∨ val = 1 by omega) with hv | hv
             · have hm_t : m0.testBit j = false := by
                 by_contra hf; have hf' : m0.testBit j = true := by cases h : m0.testBit j <;> simp_all
@@ -28564,15 +28563,15 @@ private lemma checkCspSteps_sound {oid m0 : Nat} (hoid : oid < 1016)
                       rw [land_eq, Nat.testBit_and, Nat.zero_testBit] at h0k
                       by_cases hk : k = bit
                       · subst hk; simp [hb']
-                      · simp [m, shl_eq, Nat.shiftLeft_eq, Nat.testBit_two_pow, Ne.symm hk, h0k]
+                      · simp [m, Nat.shiftLeft_eq, Ne.symm hk, h0k]
                     · simp only [↓reduceIte, Bool.not_true, Bool.false_eq_true]
                       refine ⟨Nat.eq_of_testBit_eq fun k => ?_, h0⟩
                       rw [land_eq, lor_eq, Nat.testBit_and, Nat.testBit_or]
                       have h1k := congrArg (fun t => t.testBit k) h1
                       rw [land_eq, Nat.testBit_and] at h1k
                       by_cases hk : k = bit
-                      · subst hk; simp [hb', h1k]
-                      · simp [m, shl_eq, Nat.shiftLeft_eq, Nat.testBit_two_pow, Ne.symm hk, h1k]
+                      · subst hk; simp [hb']
+                      · simp [m, Nat.shiftLeft_eq, Ne.symm hk, h1k]
                   rcases (show dir1 = 0 ∨ dir1 = 1 by omega) with hd | hd <;> cases htb : m0.testBit bit
                   · have hx2 := hext_bit false htb
                     exact runSwarBad_sound hoid hax3 ht2 (by simpa [one2, hd] using hx2.1) (by simpa [z02, hd] using hx2.2) hbad2 ht2_good
@@ -28699,7 +28698,7 @@ private lemma checkCspBS_sound {oid m0 : Nat} (hoid : oid < 1016) (hm0 : m0 < 2 
                     rw [land_eq, Nat.testBit_and, Nat.zero_testBit] at h0k
                     by_cases hk : k = bit
                     · subst hk; simp [hm_b]
-                    · simp [m, shl_eq, Nat.shiftLeft_eq, Nat.testBit_two_pow, Ne.symm hk, h0k]
+                    · simp [m, Nat.shiftLeft_eq, Ne.symm hk, h0k]
                   cases hL : checkCspBS (winTreeOfOid oid) oid (oid % 64) f s2 (Nat.lor one' m) z0' b0' b1' b2' with
                   | none => rw [hL] at hres; contradiction
                   | some sL => rw [hL] at hres; exact ih h1' hz_ext hb' hres
@@ -28710,7 +28709,7 @@ private lemma checkCspBS_sound {oid m0 : Nat} (hoid : oid < 1016) (hm0 : m0 < 2 
                     rw [land_eq, Nat.testBit_and] at h1k
                     by_cases hk : k = bit
                     · subst hk; simp [hm_b]
-                    · simp [m, shl_eq, Nat.shiftLeft_eq, Nat.testBit_two_pow, Ne.symm hk, h1k]
+                    · simp [m, Nat.shiftLeft_eq, Ne.symm hk, h1k]
                   cases hL : checkCspBS (winTreeOfOid oid) oid (oid % 64) f s2 (Nat.lor one' m) z0' b0' b1' b2' with
                   | none => rw [hL] at hres; contradiction
                   | some sL => exact ih ho_ext h0' hb' hL
@@ -28834,9 +28833,9 @@ private lemma candAut3Of_applyFin_eq (g : Aut3) (p0 : Fin 7 × Fin 7 × Fin 7) :
   have hbool : ∀ b : Bool, decide ((if b then 1 else 0) = 1) = b := by intro b; cases b <;> rfl
   simp only [hbool]
   congr 1
-  · apply toZ7_injective; cases s0 <;> simp [toZ7_add7, toZ7_neg7] <;> ring
-  · apply toZ7_injective; cases s1 <;> simp [toZ7_add7, toZ7_neg7] <;> ring
-  · apply toZ7_injective; cases s2 <;> simp [toZ7_add7, toZ7_neg7] <;> ring
+  · apply toZ7_injective; cases s0 <;> simp [toZ7_add7, toZ7_neg7]
+  · apply toZ7_injective; cases s1 <;> simp [toZ7_add7, toZ7_neg7]
+  · apply toZ7_injective; cases s2 <;> simp [toZ7_add7, toZ7_neg7]
 
 private lemma fix_S1_206_sound (g : Aut3) (hg : g.applyMask S1_206 = S1_206) :
     g.applyMask S2_206 = S2_206 := by
@@ -29059,7 +29058,7 @@ private lemma QuadSlices.pop_le_114 (q : QuadSlices) (hq : q.allLt49) (hi : q.is
   have hpop : q.pop = 115 := by omega
   have hex_k : ∃ k : Fin 7, (q.slice k).pop + (q.slice (add7 k 1)).pop ≤ 32 := by
     by_contra hall
-    push_neg at hall
+    push Not at hall
     have ha0 : 33 ≤ q.w0.pop + q.w1.pop := hall 0
     have ha1 : 33 ≤ q.w1.pop + q.w2.pop := hall 1
     have ha2 : 33 ≤ q.w2.pop + q.w3.pop := hall 2

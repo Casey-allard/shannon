@@ -80,6 +80,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("-v", "--verbose", action="store_true", help="Show detailed diagnostics for PASS as well as FAIL")
     p.add_argument("--filter", type=str, default=None, help="Case-insensitive substring filter on test ID / feature / title")
     p.add_argument("--lean-timeout", type=int, default=180, help="Timeout in seconds for `lake env lean` (default: 180)")
+    p.add_argument("--axioms-timeout", type=int, default=3600, help="Timeout in seconds for `scripts/verify_axioms.sh` (default: 3600)")
     p.add_argument("--no-build", action="store_true", help="Never invoke `lake build`; audit pre-built .oleans only")
     # Internal plumbing flags passed by run_e2e.sh
     p.add_argument("--default-project-dir", type=Path, default=_VERIFY_DIR.parent, help=argparse.SUPPRESS)
@@ -137,6 +138,9 @@ def _run_main(argv: Sequence[str] | None = None) -> int:
     if args.lean_timeout <= 0:
         sys.stderr.write("error: --lean-timeout must be a positive integer\n")
         return 2
+    if args.axioms_timeout <= 0:
+        sys.stderr.write("error: --axioms-timeout must be a positive integer\n")
+        return 2
 
     if args.list:
         all_e2e = tier_map[1] + tier_map[2] + tier_map[3] + tier_map[4]
@@ -158,6 +162,7 @@ def _run_main(argv: Sequence[str] | None = None) -> int:
         verify_dir=verify_dir,
         lean_timeout=args.lean_timeout,
         build_timeout=max(300, args.lean_timeout),
+        axioms_timeout=args.axioms_timeout,
         no_build=args.no_build,
         verbose=args.verbose,
     )

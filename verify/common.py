@@ -248,6 +248,7 @@ class SuiteContext:
         verify_dir: Path,
         lean_timeout: int = 180,
         build_timeout: int = 300,
+        axioms_timeout: int = 3600,
         no_build: bool = False,
         verbose: bool = False,
     ) -> None:
@@ -255,6 +256,7 @@ class SuiteContext:
         self.verify_dir = verify_dir.resolve()
         self.lean_timeout = lean_timeout
         self.build_timeout = build_timeout
+        self.axioms_timeout = axioms_timeout
         self.no_build = no_build
         self.verbose = verbose
 
@@ -758,7 +760,12 @@ class SuiteContext:
             res = (False, code_m, msg_m, info_m)
             self._verify_axioms_result = res
             return res
-        out = run_subprocess_safe(["bash", str(script)], cwd=self.project_dir, timeout=self.lean_timeout)
+        out = run_subprocess_safe(
+            ["bash", str(script)],
+            cwd=self.project_dir,
+            timeout=self.axioms_timeout,
+            extra_env={"LEAN_NUM_THREADS": "1"},
+        )
         if not out.ok:
             tail = (out.stderr or out.stdout).strip().splitlines()[-3:]
             res = (

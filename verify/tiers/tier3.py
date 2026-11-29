@@ -120,16 +120,16 @@ def _t3_p05(ctx: SuiteContext):
 
 
 def _t3_p06(ctx: SuiteContext):
-    # F05 x F07: Complement sandwich unifies 17-word witness lower bound & 1+sec(pi/7) upper bound with strict gap
+    # F05 x F07: Complement sandwich unifies M3 d=140 frontier (> 17^(1/4)) & 1+sec(pi/7) upper bound
     ok_w, code_w, info_w = verify_strong_power_independent_set(WITNESS_C7_COMPL_POW4, c7_compl_adj, 4, domain_size=7)
     if not ok_w or info_w["card"] != 17:
         return False, code_w, "17-word C_7^c^4 witness failed", info_w
     ok_p, code_p, info_p = verify_c7_compl_psd()
     if not ok_p:
         return False, code_p, "Complement PSD / cubic failed", info_p
-    if not (Fraction(2030543184868, 10**12) < COMPL_LOWER_RAT < COMPL_UPPER_RAT):
+    if not (Fraction(2030543184868, 10**12) < Fraction(2036581869953041, 10**15) < COMPL_UPPER_RAT):
         return False, "MATH_MISMATCH", "Complement gap ordering failed", {}
-    return check_decl_axioms(ctx, ("ShannonC7.c7_compl_sandwich",))
+    return check_decl_axioms(ctx, ("ShannonC7.c7_compl_sandwich", "ShannonC7.c7_compl_sandwich_gt_bh"))
 
 
 def _t3_p07(ctx: SuiteContext):
@@ -214,7 +214,15 @@ def _t3_p10(ctx: SuiteContext):
         return False, "MATH_MISMATCH", "Monotonicity chain from d=1..10 to frontier failed", info_r
     return check_decl_axioms(
         ctx,
-        ("ShannonC7.alpha_c7_pow1", "ShannonC7.alpha_c7_pow2", "ShannonC7.alpha_c7_pow3", "ShannonC7.c7_lower_frontier"),
+        (
+            "ShannonC7.alpha_c7_pow1",
+            "ShannonC7.alpha_c7_pow2",
+            "ShannonC7.alpha_c7_pow3",
+            "ShannonC7.c7_lower_frontier",
+            "ShannonC7.c7_lower_m1",
+            "ShannonC7.alpha_c7_pow4_le_114",
+            "ShannonC7.alpha_c7_pow5_le_399",
+        ),
     )
 
 
@@ -302,7 +310,7 @@ def _t3_p15(ctx: SuiteContext):
 
 
 def _t3_p16(ctx: SuiteContext):
-    # F13 x F14: Every PROJECT.md § 4.4 export audited via opaque-box e2e_audit.lean + all 24 axioms + RESULTS.md
+    # F13 x F14: Every PROJECT.md § 4.4 & M1-M3 export audited via opaque-box e2e_audit.lean + axioms + RESULTS.md
     ok_a, code_a, msg_a, info_a = ctx.scan_audit_file()
     if not ok_a:
         return False, code_a, msg_a, info_a
@@ -317,7 +325,7 @@ def _t3_p16(ctx: SuiteContext):
     )
     if not ok_r:
         return False, code_r, info_r.get("reason", f"RESULTS.md failed ({code_r})"), info_r
-    return True, "OK", "All 16 § 4.4 exports, 24 #print axioms checks, opaque-box audit & RESULTS.md unified", info_ax
+    return True, "OK", f"All § 4.4 & M1-M3 exports, {len(REQUIRED_AUDIT_AXIOM_DECLS)} #print axioms checks, opaque-box audit & RESULTS.md unified", info_ax
 
 
 def get_tier3_tests() -> list[TestCase]:
@@ -327,15 +335,15 @@ def get_tier3_tests() -> list[TestCase]:
         TestCase("T3-P03", "T3", "F03xF04", "Lovasz closed form + irreducible cubic + 12-digit bracket + Galois unattainability", _t3_p03),
         TestCase("T3-P04", "T3", "F03xF05", "oddCycle_upper_lovasz matches C_5/C_7 & complement product theta(C_7)*theta(C_7^c)=7", _t3_p04),
         TestCase("T3-P05", "T3", "F02xF06", "strongPowPi + pure-kernel Trie7/Decimal bridge zero Lean.ofReduceBool", _t3_p05),
-        TestCase("T3-P06", "T3", "F05xF07", "Complement sandwich unifies 17-word witness & 1+sec(pi/7) with strict gap", _t3_p06),
+        TestCase("T3-P06", "T3", "F05xF07", "Complement sandwich (> 17^(1/4), d=140 frontier) & 1+sec(pi/7) with strict gap", _t3_p06),
         TestCase("T3-P07", "T3", "F06xF07", "Pure-kernel alpha_c7_pow1..3 match Python witnesses & exact decimal floors", _t3_p07),
         TestCase("T3-P08", "T3", "F08xF09", "Profile.star DP aligns with search/lower/ tooling & Main.lean frontier bound", _t3_p08),
         TestCase("T3-P09", "T3", "F06xF08xF09", "Pure-kernel Trie7/Decimal + ValidTuple + FrontierLower zero native_decide", _t3_p09),
-        TestCase("T3-P10", "T3", "F07xF10xF11", "Finite-to-asymptotic monotonicity chain (d=1..10 -> frontier) & cube->115", _t3_p10),
+        TestCase("T3-P10", "T3", "F07xF10xF11", "Finite-to-asymptotic monotonicity chain (d=1..10 -> frontier) & cube->115, quad<=114, pow5<=399", _t3_p10),
         TestCase("T3-P11", "T3", "F03xF10xF13", "Main.lean sandwich + exact cubic brackets + OpenQuestion_StrictGap (< 0.0589 gap)", _t3_p11),
         TestCase("T3-P12", "T3", "F04xF11xF12", "Upper-bound barriers align: cube=33, Haemers, Galois & all 5 obstruction graphs", _t3_p12),
         TestCase("T3-P13", "T3", "F09xF10xF13", "Main.lean, RESULTS.md & LOWER_RESEARCH_REPORT.md agree on certified bound", _t3_p13),
         TestCase("T3-P14", "T3", "F11xF12xF13", "Main.lean, RESULTS.md, UPPER_RESEARCH_REPORT.md & obstruction_testbed.py aligned", _t3_p14),
         TestCase("T3-P15", "T3", "F01xF14", "Clean LEAN_NUM_THREADS=2 lake build + scripts/verify_axioms.sh + repo-wide hygiene pass", _t3_p15),
-        TestCase("T3-P16", "T3", "F13xF14", "All 16 § 4.4 exports, 24 #print axioms, opaque-box audit & RESULTS.md unified", _t3_p16),
+        TestCase("T3-P16", "T3", "F13xF14", "All § 4.4 & M1-M3 exports, #print axioms, opaque-box audit & RESULTS.md unified", _t3_p16),
     ]

@@ -2488,7 +2488,7 @@ def _st_15(ctx: SuiteContext):
         # 11e. Live Research Reports Zero-FP Lock (LOWER_RESEARCH_REPORT.md & UPPER_RESEARCH_REPORT.md)
         live_low_rep = ctx.project_dir / "search" / "lower" / "LOWER_RESEARCH_REPORT.md"
         if live_low_rep.is_file():
-            ok_ll_act, c_ll_act, i_ll_act = verify_research_report(live_low_rep, "lower", 3258822357711717, 10**15)
+            ok_ll_act, c_ll_act, i_ll_act = verify_research_report(live_low_rep, "lower", 3258835618853760, 10**15)
             if not ok_ll_act:
                 return False, c_ll_act, f"Live LOWER_RESEARCH_REPORT.md false-positived against actual bound: {i_ll_act}", {}
             ok_ll_bpz, c_ll_bpz, _ = verify_research_report(live_low_rep, "lower", 3258805369885, 10**12)
@@ -4362,7 +4362,7 @@ def _st_18(ctx: SuiteContext):
     ]
     if pycache_hits:
         return False, "HYGIENE_VIOLATION", f"Bytecode pollution inside verify/: {pycache_hits[:3]}", {}
-    return True, "OK", "Real verify/e2e_audit.lean passed opaque-box hygiene, all 24 #print axioms present, zero verify/ pollution", {}
+    return True, "OK", f"Real verify/e2e_audit.lean passed opaque-box hygiene, all {len(REQUIRED_AUDIT_AXIOM_DECLS)} #print axioms present, zero verify/ pollution", {}
 
 
 def get_self_tests() -> list[TestCase]:
@@ -4384,5 +4384,5 @@ def get_self_tests() -> list[TestCase]:
         TestCase("ST-15", "SELF_TEST", "MUTATION", "Mutation: Main.lean vs RESULTS.md inflation & false exact-solution caught", _st_15),
         TestCase("ST-16", "SELF_TEST", "CLI_CTRL", "Subprocess CLI: exit 2 on invalid flags & exact --list counts (164 + 18)", _st_16),
         TestCase("ST-17", "SELF_TEST", "MUTATION", "Adversarial Lean 4 lexer edge cases (unclosed /- & /-/, s!\"{sorry}\", primes, char escapes)", _st_17),
-        TestCase("ST-18", "SELF_TEST", "SELF_AUD", "Self-audit of real verify/e2e_audit.lean (0 violations, 24 #print axioms, 0 pollution)", _st_18),
+        TestCase("ST-18", "SELF_TEST", "SELF_AUD", "Self-audit of real verify/e2e_audit.lean (0 violations, all #print axioms, 0 pollution)", _st_18),
     ]

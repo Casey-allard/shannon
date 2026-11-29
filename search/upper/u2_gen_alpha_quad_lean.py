@@ -141,6 +141,10 @@ def main():
     full_lean = sec4_head + "\n" + sec5_code
     assert "sorry" not in full_lean, "Unexpected sorry found in generated AlphaC7Quad.lean"
     assert "private axiom" not in full_lean, "Unexpected private axiom found in generated AlphaC7Quad.lean"
+    assert "set_option exponentiation.threshold 2048" in full_lean, (
+        "Missing set_option exponentiation.threshold 2048 in generated AlphaC7Quad.lean"
+    )
+    assert "push_neg" not in full_lean, "Unexpected deprecated push_neg in generated AlphaC7Quad.lean"
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w") as f:

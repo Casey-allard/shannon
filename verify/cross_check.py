@@ -98,7 +98,7 @@ REQUIRED_MAIN_AXIOM_DECLS = (
     "ShannonC7.oddCycle_upper_lovasz",
 )
 
-# Exact 24 declarations audited by #print axioms in verify/e2e_audit.lean
+# Audited declarations verified via `#print axioms` in verify/e2e_audit.lean
 REQUIRED_AUDIT_AXIOM_DECLS = REQUIRED_MAIN_AXIOM_DECLS + (
     "ShannonC7.c7_lower_num",
     "ShannonC7.c7_lower_den",
@@ -112,6 +112,34 @@ REQUIRED_AUDIT_AXIOM_DECLS = REQUIRED_MAIN_AXIOM_DECLS + (
     "E2EAudit.audit_c7_lower_den_pos",
     "E2EAudit.audit_c7_lower_floor",
     "E2EAudit.audit_c7_lower_lt_upper",
+    "ShannonC7.c7_lower_num_m1",
+    "ShannonC7.c7_lower_den_m1",
+    "ShannonC7.c7_lower_m1",
+    "ShannonC7.c7_lower_portfolio",
+    "ShannonC7.c7_lower_hierarchy",
+    "ShannonC7.c7_compl_lower_num",
+    "ShannonC7.c7_compl_lower_den",
+    "ShannonC7.c7_compl_lower_frontier",
+    "ShannonC7.c7_compl_lower_gt_bh",
+    "ShannonC7.c7_compl_sandwich_gt_bh",
+    "ShannonC7.alpha_c7_compl_pow5_ge_35",
+    "ShannonC7.c7_compl_lower_35",
+    "ShannonC7.alpha_c7_pow4_le_114",
+    "ShannonC7.alpha_c7_pow5_le_399",
+    "ShannonC7.c7_pow4_sandwich",
+    "ShannonC7.c7_pow5_sandwich",
+    "ShannonC7.oddCycle_pow2_indepNum",
+    "ShannonC7.c7_upper_fracCliqueCover",
+    "ShannonC7.c7_compl_upper_fracCliqueCover",
+    "ShannonC7.lovaszThetaC7_mul_compl",
+    "ShannonC7.c7_shannonCapacity_mul_compl_le",
+    "ShannonC7.c7_prod_compl_shannonCapacity_ge_seven",
+    "ShannonC7.gilbert32_schrijver_fails_submult",
+    "ShannonC7.haemers27_haemers_beats_lovasz",
+    "ShannonC7.schlafli27_exact",
+    "ShannonC7.haemers27_schlafli27_gate_g3",
+    "ShannonC7.fracHaemers_c7",
+    "ShannonC7.lovaszThetaC7_lt_fracHaemers_c7",
 )
 
 # ---------------------------------------------------------------------------
@@ -3103,8 +3131,10 @@ def _eval_nat_tokens(toks: Sequence[LeanToken]) -> int | None:
     return result
 
 
-def _extract_static_bounds_from_file(path: Path) -> dict[str, int]:
-    """Extract `c7_lower_num` / `c7_lower_den` from a Lean file using `tokenize_lean4`."""
+def _extract_static_bounds_from_file(
+    path: Path, keys: tuple[str, ...] = ("c7_lower_num", "c7_lower_den")
+) -> dict[str, int]:
+    """Extract numeric `def`/`abbrev` constants from a Lean file using `tokenize_lean4`."""
     src, enc_viols = read_lean_source_strict(path)
     if src is None or enc_viols:
         return {}
@@ -3119,7 +3149,7 @@ def _extract_static_bounds_from_file(path: Path) -> dict[str, int]:
             if j < nt and tokens[j].kind == "IDENT":
                 dotted, name_end = _extract_dotted_name(tokens, j)
                 leaf = dotted.split(".")[-1].strip("«»")
-                if leaf in ("c7_lower_num", "c7_lower_den"):
+                if leaf in keys:
                     # Advance until contiguous `:=` (may span multiple lines for type annotations)
                     k = name_end + 1
                     assign_end: int | None = None
@@ -3191,6 +3221,18 @@ def extract_main_bounds(
 
     found = _extract_static_bounds_from_file(main_lean_path)
     source_tag = "static_main_lean"
+
+    if "c7_lower_num" not in found or "c7_lower_den" not in found:
+        tandon_path = main_lean_path.parent / "TandonLower.lean"
+        main_src, _ = read_lean_source_strict(main_lean_path)
+        if tandon_path.is_file() and main_src is not None and "TandonLower" in main_src:
+            tl_found = _extract_static_bounds_from_file(
+                tandon_path, keys=("c7_lower_num_m1", "c7_lower_den_m1")
+            )
+            if "c7_lower_num_m1" in tl_found and "c7_lower_den_m1" in tl_found:
+                found.setdefault("c7_lower_num", tl_found["c7_lower_num_m1"])
+                found.setdefault("c7_lower_den", tl_found["c7_lower_den_m1"])
+                source_tag = "static_tandon_lower_lean"
 
     if "c7_lower_num" not in found or "c7_lower_den" not in found:
         frontier_path = main_lean_path.parent / "FrontierLower.lean"

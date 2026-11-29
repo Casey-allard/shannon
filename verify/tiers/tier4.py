@@ -57,12 +57,25 @@ EXPECTED_PROJECT_DELIVERABLES = (
     "ShannonC7/ValidTuple.lean",
     "ShannonC7/HeteroLayered.lean",
     "ShannonC7/FrontierLower.lean",
+    "ShannonC7/PortfolioLower.lean",
+    "ShannonC7/LayeredSubstLower.lean",
+    "ShannonC7/TandonDataLower.lean",
+    "ShannonC7/TandonLower.lean",
     "ShannonC7/AlphaC7Cube.lean",
     "ShannonC7/FinitePowerUpper.lean",
+    "ShannonC7/AlphaC7Quad.lean",
+    "ShannonC7/ComplementLower.lean",
+    "ShannonC7/StructuralBounds.lean",
     "ShannonC7/Main.lean",
+    "ShannonC7/Tests/MainTests.lean",
     "search/lower/LOWER_RESEARCH_REPORT.md",
+    "search/lower/verify_m1_tandon.py",
+    "search/lower/witnesses/frontier_c7_d220_partgadget.json",
+    "search/lower/witnesses/m1_tandon_d620.json",
+    "search/lower/compl_witnesses/compl_c7_d5_partgadget.json",
     "search/upper/UPPER_RESEARCH_REPORT.md",
     "search/upper/obstruction_testbed.py",
+    "search/upper/u2_gen_alpha_quad_lean.py",
 )
 
 
@@ -107,7 +120,7 @@ def _t4_w02(ctx: SuiteContext):
 
 
 def _t4_w03(ctx: SuiteContext):
-    """Workload 3: Exhaustive `#print axioms` TCB Whitelist Audit across all 24 declarations."""
+    """Workload 3: Exhaustive `#print axioms` TCB Whitelist Audit across all audited declarations."""
     return check_decl_axioms(ctx, REQUIRED_AUDIT_AXIOM_DECLS)
 
 
@@ -305,7 +318,7 @@ def get_tier4_tests() -> list[TestCase]:
     return [
         TestCase("T4-W01", "T4", "WORKLOAD", "Clean Lean 4 project build (LEAN_NUM_THREADS=2) & RAM resource audit", _t4_w01),
         TestCase("T4-W02", "T4", "WORKLOAD", "Opaque-box verify/e2e_audit.lean compilation & textbook-equivalence audit", _t4_w02),
-        TestCase("T4-W03", "T4", "WORKLOAD", "Exhaustive #print axioms TCB whitelist audit (all 24 declarations)", _t4_w03),
+        TestCase("T4-W03", "T4", "WORKLOAD", "Exhaustive #print axioms TCB whitelist audit (all audited declarations)", _t4_w03),
         TestCase("T4-W04", "T4", "WORKLOAD", "Repository-wide comment/string-aware static hygiene audit", _t4_w04),
         TestCase("T4-W05", "T4", "WORKLOAD", "Independent Python exact-math, witness, Trie7/ValidTuple & 5-obstruction cross-check", _t4_w05),
         TestCase("T4-W06", "T4", "WORKLOAD", "Research reports & cross-artifact scientific honesty audit", _t4_w06),
