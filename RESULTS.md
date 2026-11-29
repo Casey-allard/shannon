@@ -10,11 +10,11 @@
 
 The exact Shannon capacity $\Theta(C_7)$ remains an open problem. No proof in this repository determines an exact value for $\Theta(C_7)$ or proves $\Theta(C_7) < \vartheta(C_7)$; both questions are stated formally as `OpenQuestion_StrictGap` and `OpenQuestion_ExactValue` in `ShannonC7/Main.lean`.
 
-Our pure-kernel Lean 4 formalization proves the certified sandwich (`c7_shannonCapacity_sandwich` via `c7_lower_m1` and `c7_upper_lovasz`, plus `c7_upper_rational`):
+Our pure-kernel Lean 4 formalization proves the certified sandwich (`c7_shannonCapacity_sandwich` via `shannon_capacity_c7_lower_parity_peak` and `c7_upper_lovasz`, plus `c7_upper_rational`):
 
-$$\frac{3258835618853760}{1000000000000000} = 3.258835618853760 \;\le\; \Theta(C_7) \;\le\; \vartheta(C_7) = \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} < \frac{3317667207395}{1000000000000}.$$
+$$\frac{3258838060196637}{1000000000000000} = 3.258838060196637 \;\le\; \Theta(C_7) \;\le\; \vartheta(C_7) = \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} < \frac{3317667207395}{1000000000000}.$$
 
-The remaining strict gap between our certified `d = 620` lower bound `3.258835618853760` and Lovász's upper bound $\vartheta(C_7) \approx 3.317667207394$ has width approximately `0.05883159`.
+The remaining strict gap between our certified `d = 660` lower bound `3.258838060196637` and Lovász's upper bound $\vartheta(C_7) \approx 3.317667207394$ has width approximately `0.05882915`.
 
 ---
 
@@ -41,6 +41,13 @@ The remaining strict gap between our certified `d = 620` lower bound `3.25883561
   - **Fractional clique cover, complement Lovász & $\mathbb{Q}(\cos(\pi/7))$:** `shannonCapacity_le_fracCliqueCoverNum`, `c7_fracCliqueCoverNum` ($7/2$), `c7_compl_fracCliqueCoverNum` ($7/3$), trig-free `c7_upper_fracCliqueCover` ($\Theta(C_7) \le 7/2$) & `c7_compl_upper_fracCliqueCover` ($\Theta(\overline{C_7}) \le 7/3$), `lovaszThetaC7_mul_compl` ($\vartheta(C_7)\vartheta(\overline{C_7}) = 7$), `c7_shannonCapacity_mul_compl_le` ($\Theta(C_7)\Theta(\overline{C_7}) \le 7$), and `lovaszThetaC7Compl_cubic`.
   - **Torus packing & blowups:** `c7Pow_volume_bound`, `c7Pow_isIndepSet_iff_linf_ge_two`, `c7_prod_compl_shannonCapacity_ge_seven` ($\Theta(C_7 \boxtimes \overline{C_7}) \ge 7$), `shannonCapacity_cliqueBlowup`, `shannonCapacity_disjointBlowup`, and Rosenfeld `k`-fold equivalence (`lexIndepBlowup_indepNum`).
   - **Asymptotic upper-bound barriers:** `gilbert32_schrijver_fails_submult` ($\vartheta'(G_{32})^2 = 16 < 20 \le \alpha(G_{32}^{\boxtimes 2})$ and $\vartheta'(G_{32}) = 4 < \sqrt{20} \le \Theta(G_{32})$), `haemers27_haemers_beats_lovasz` ($\Theta(H_{27}) \le 7 < 9 = \vartheta(H_{27})$), `schlafli27_exact` ($\alpha = \Theta = \vartheta = 3$), `haemers27_schlafli27_gate_g3` ($\Theta(H_{27})\Theta(S_{27}) \le 21 < 27$), and Bukh–Cox fractional Haemers `fracHaemers_c7` ($\mathcal{H}_f^{\mathbb{F}}(C_7) = 7/2$) + `lovaszThetaC7_lt_fracHaemers_c7` ($\vartheta(C_7) < \mathcal{H}_f^{\mathbb{F}}(C_7)$ over every field $\mathbb{F}$).
+- **2-Cycle Slice-Potential Barrier (`ShannonC7/SlicePotentialBarrier.lean`):**
+  - `slicePotential_barrier`, `slicePotential_barrier_two_mul`, `c7_slicePotential_barrier`, and exact tightness `halfCardPotential_le` prove that any 1D unanchored slice-potential bound on $C_p \boxtimes G$ satisfies $(p/2)\,\alpha(G) \le p\,\mu$, specializing via `c7_slicePotential_barrier_pow1..3` to the exact `21/2` ($10.5$), `35`, and `231/2` ($115.5$) barriers on $C_7, C_7^{\boxtimes 2}, C_7^{\boxtimes 3}$.
+- **Universal Haemers Minrank Lower Bounds (`ShannonC7/MinrankLower.lean`):**
+  - Over every field $\mathbb{F}$ (`[Field F]`), pure-kernel SAC refutations certify `haemers_minrank_c7_pow2_ge_twelve` ($\operatorname{minrank}_{\mathbb{F}}(C_7^{\boxtimes 2}) \ge 12$, with `haemers_c7_pow2_exceeds_lovasz` proving $\vartheta(C_7)^2 < \operatorname{minrank}_{\mathbb{F}}(C_7^{\boxtimes 2})$) and `haemers_minrank_c7_pow3_ge_thirtyfive` ($\operatorname{minrank}_{\mathbb{F}}(C_7^{\boxtimes 3}) \ge 35$).
+  - *(Scope note: `search/upper/verify_lrat.py` + `external/c7_proof_bundle/certificates/cnf_k3_f2_r35.cnf` also computationally verify via CaDiCaL LRAT that $\operatorname{minrank}_{\mathbb{F}_2}(C_7^{\boxtimes 3}) \ge 36$; this `>= 36` bound is `𝔽₂`-only, outside the Lean 4 kernel, and does NOT claim `>= 37`.)*
+- **Strassen Asymptotic Spectrum & Non-Rank Barriers (`ShannonC7/AsymptoticSpectrumProbe.lean`):**
+  - Formalizes Barrier B3 (`LovaszCert.lexIndepBlowup`, `lovaszTheta_lexIndepBlowup`: $\vartheta(G[\overline{K_s}]) = s\,\vartheta(G)$), Projective-Rank Bessel & Haemers obstruction (`ProjRep`, `projRank_ge_lovaszTheta`, `projRank_ge_fracHaemers`, `projRank_c7_ge_seven_halves`: $7/2 \le d/r$ on $C_7$), Barrier B5 (`pow_schrijverTheta_eq_of_nonneg_primal`, `c7_pow_schrijverTheta_eq`: $\vartheta'(C_7^{\boxtimes d}) = \vartheta(C_7)^d$), and Barrier B2 (`vrana_vt_simplex_collapse`: any $\operatorname{Aut}(G)$-invariant concave simplex functional on a vertex-transitive graph peaks at $P_{\text{unif}}$).
 
 ### 2.3 Exact Finite Powers & Finite-Power Upper Bounds
 | Power $d$ | Lean 4 Certified Result | Primary Declaration(s) |
@@ -54,31 +61,33 @@ The remaining strict gap between our certified `d = 620` lower bound `3.25883561
 
 `AlphaC7Quad.lean` certifies `alpha_c7_pow4_le_114` and `alpha_c7_pow5_le_399` in the pure Lean 4 kernel via the 33-band `c7QuadIsoPi` reduction, `BitStream60` SWAR CSP (`checkCspBS_sound`), and Orbit `#206` (`|Stab|=3`) dihedral symmetry (`QuadSlices.pop_le_114`).
 
-### 2.4 Pure-Kernel Lower-Bound Hierarchy (`d = 220` to `d = 620`)
+### 2.4 Pure-Kernel Lower-Bound Hierarchy (`d = 220` to `d = 660`)
 - **`FrontierLower.lean` (`d = 220`):** `c7_lower_num = 3258822357711717`, `c7_lower_den = 1000000000000000`, `c7_lower_frontier` (`3.258822357711717`, 113-digit `frontierCard` via 11-node `PartGadget` `prodXupg1` DAG).
 - **`PortfolioLower.lean` (`d = 220`):** `c7_portfolio_num = 3258827798879807`, `c7_portfolio_den = 1000000000000000`, `c7_lower_portfolio` (`3.258827798879807`, 113-digit `portfolioCard` via `upg1FreeJ` + `Γ₆^⊠3`/`Γ₆^⊠4`), strictly beating `c7_lower_frontier` (`c7_lower_portfolio_gt_frontier`).
-- **`TandonLower.lean` (`d = 620`, M1 Record):** Combining `LayeredSubstLower.lean`, `TandonDataLower.lean`, `HetLeftInput` / `Realisation.hetGao`, in-kernel certificates `C₁ = 27,488`, `C₂ = 12,839,823`, `C₄ = 841,760,069,965,664`, and `K4a(S3b(R40_s0, R65_s1, R50_s2)^4)` constructs a 319-digit independent set `m620Card` in $C_7^{\boxtimes 620}$, proving:
-  - `c7_lower_num_m1 = 3258835618853760`, `c7_lower_den_m1 = 1000000000000000`
-  - `c7_lower_m1`: `3258835618853760 / 1000000000000000 ≤ shannonCapacity (SimpleGraph.cycleGraph 7)` (`3.258835618853760`)
-  - `c7_lower_m1_gt_portfolio`, `c7_lower_m1_gt_bpz_v2`, `c7_lower_m1_gt_tandon`, and `c7_lower_m1_sharp`, unified with `FrontierLower` and `PortfolioLower` in `Main.c7_lower_hierarchy`.
+- **`TandonLower.lean` (`d = 620`, M1 Record):** Combining `LayeredSubstLower.lean`, `TandonDataLower.lean`, `HetLeftInput` / `Realisation.hetGao`, in-kernel certificates `C₁ = 27,488`, `C₂ = 12,839,823`, `C₄ = 841,760,069,965,664`, and `K4a(S3b(R40_s0, R65_s1, R50_s2)^4)` constructs a 319-digit independent set `m620Card` in $C_7^{\boxtimes 620}$, proving `c7_lower_m1` (`3258835618853760 / 1000000000000000 ≤ shannonCapacity (SimpleGraph.cycleGraph 7)`), `c7_lower_m1_gt_portfolio`, `c7_lower_m1_gt_bpz_v2`, `c7_lower_m1_gt_tandon`, and `c7_lower_m1_sharp`.
+- **`ParityPeakLower.lean` (`d = 660`, M6.1 World Record):** Building on `TandonLower.lean` and `ParityPeakDataLower.lean`, applies the non-uniform 5D automorphism block `T₄ × T₄ × T₅` on the first 15D factor of the parity-peak `C₅` (`d = 45`, `J45pp_out_card = 44503522727863088449703`, plus `X15_out_sub_card = 14045805`) and `K4a(S3b(R35_B, R70_B, R60_B)^4)` to construct a 339-digit independent set `m660Card` in $C_7^{\boxtimes 660}$, proving:
+  - `c7_lower_num_parity_peak = 3258838060196637`, `c7_lower_den_parity_peak = 1000000000000000`
+  - `shannon_capacity_c7_lower_parity_peak`: `3258838060196637 / 1000000000000000 ≤ shannonCapacity (SimpleGraph.cycleGraph 7)` (`3.258838060196637`)
+  - `c7_lower_parity_peak_gt_m1`, `c7_lower_parity_peak_gt_bundle_m660` (strictly beating the external bundle's uniform `3.258838060196527` `M_660`), and `c7_lower_parity_peak_sharp`, unified in `Main.c7_lower_hierarchy_extended`.
 
 ---
 
 ## 3. External Literature Benchmarks, Computational Context & Honest Barriers
 
-For historical and literature context, external benchmarks previously stood at:
+For historical and literature context, external benchmarks stood at:
 
 | Benchmark | Power $d$ | Reported Bound | Status vs. `ShannonC7/Main.lean` |
 |---|---:|---:|---|
-| Buys, Polak & Zuiddam v2 (Aug 10, 2026) | 500 | `3.258827985920007` | External literature benchmark (strictly surpassed by `c7_lower_m1_gt_bpz_v2`) |
-| Ravi Tandon preprint (Aug 31, 2026) | 500 | `3.258832620353266` | External literature benchmark (strictly surpassed by `c7_lower_m1_gt_tandon`) |
+| Buys, Polak & Zuiddam v2 (Aug 10, 2026) | 500 | `3.258827985920007` | External literature benchmark (strictly surpassed by `c7_lower_m1_gt_bpz_v2` and `shannon_capacity_c7_lower_parity_peak`) |
+| Ravi Tandon preprint (Aug 31, 2026) | 500 | `3.258832620353266` | External literature benchmark (strictly surpassed by `c7_lower_m1_gt_tandon` and `shannon_capacity_c7_lower_parity_peak`) |
+| External `c7_proof_bundle` (`M_660`, uniform `C_5`) | 660 | `3.258838060196527` | Landed in `external/c7_proof_bundle/`; strictly surpassed by `c7_lower_parity_peak_gt_bundle_m660` |
 
 Detailed computational findings and honest negative/barrier results are documented in:
-- **`search/lower/LOWER_RESEARCH_REPORT.md` & `search/lower/M1_SEARCH_NOTES.md`:** Document `d=620` `c7_lower_m1` (`verify_m1_tandon.py`), `PartGadget`/`PortfolioLower`, and explored dead ends (64.5M `Aut(C_7^5)` 10D `T'` scan max `27,480`; 282.5M-vertex 10D `0`/`1`-tight swap scan with `0` improvements beyond `C₁=27,488`; Track S1 5D probes capped at `314`/`322`/`367`; `Γ_Q^⊠2` exact CP-SAT `= 134,689 < 134,753`; asymmetric `K4a` polish). Complement search (`search/lower/compl_*`) records exact $\alpha(\overline{C_7}^{\boxtimes 3}) = 8$, $\alpha(\overline{C_7}^{\boxtimes 4}) \in \{17, 18\}$ open, $\alpha(\overline{C_7}^{\boxtimes 5}) \ge 35$ (`36..41` open), and $d=6,7$ lower leads (`70`, `140`).
-- **`search/upper/UPPER_RESEARCH_REPORT.md`:** Documents `AlphaC7Cube` (`= 33`), `AlphaC7Quad` (`≤ 114`, `≤ 399`), plus honest barriers:
+- **`search/lower/LOWER_RESEARCH_REPORT.md` & `search/lower/M1_SEARCH_NOTES.md`:** Document `d=660` `ParityPeakLower` (`verify_parity_peak.py`, `winner_c5_nonunif.json`), `d=620` `c7_lower_m1` (`verify_m1_tandon.py`), `PartGadget`/`PortfolioLower`, and explored dead ends (64.5M `Aut(C_7^5)` 10D `T'` scan max `27,480`; 282.5M-vertex 10D `0`/`1`-tight swap scan with `0` improvements beyond `C₁=27,488`; Track S1 5D probes capped at `314`/`322`/`367`; `Γ_Q^⊠2` exact CP-SAT `= 134,689 < 134,753`; asymmetric `K4a` polish). Complement search (`search/lower/compl_*`) records exact $\alpha(\overline{C_7}^{\boxtimes 3}) = 8$, $\alpha(\overline{C_7}^{\boxtimes 4}) \in \{17, 18\}$ open, $\alpha(\overline{C_7}^{\boxtimes 5}) \ge 35$ (`36..41` open), and $d=6,7$ lower leads (`70`, `140`).
+- **`search/upper/UPPER_RESEARCH_REPORT.md` & `search/upper/M6_3_UPPER_REPORT.md`:** Document `AlphaC7Cube` (`= 33`), `AlphaC7Quad` (`≤ 114`, `≤ 399`), plus honest barriers:
   - **M2_U1 Symmetrized SDPs:** `(ℤ/7ℤ)^d ⋊ B_d` Bose–Mesner, `Las_1 + N_+ + RLT` (`115.50000001` at $d=4$, `401.94266451` at $d=5$), `S_3`-invariant `Las_{1.5}` (`115.50000158` at $d=4$, `401.94277612` at $d=5$), and `R_o`-anchored `Las_1` (`14/14` runs pinned at `115.000000`, dual UB `≥ 115.00002422`; `86,696`-cut stress test `115.00003087`).
-  - **M2_U2 Window-CSP Wall:** $N=114$ (`4,178,974` partial splits in 60s, `~18M+` extrapolated) and $N=113$ (`25,126,964` splits in 6 partial orbits in 60s, `8.30 GiB` RSS) remain open (`α(C_7^4) ≤ 113` and `≤ 112` unproved).
-  - **M2_U3 Asymptotic Probes:** `23/23` multi-copy/tensor-spectral functionals tested across 8 benchmarks in `obstruction_testbed.py` (`15 FULL_PASS` all $\ge \vartheta(C_7)$, `8 FAIL`, `0` breakthroughs).
+  - **M2_U2 Window-CSP & M5.1 Status:** Raw 33-band window-CSP hit a combinatorial wall on $N=114$ (`4,178,974` partial splits in 60s) and $N=113$ (`25,126,964` splits in 60s). In M5.1, augmenting with a 3-slice transverse trace filter `T_3` + 4D `Grid2401` Farkas discharging computationally refuted $N=114$ (`4.41s` in scratch C++), while 15-shard Lean certificate generation was paused in favor of Track C (`N=113 → 112`) research; thus $\alpha(C_7^{\boxtimes 4}) \le 114$ remains the Lean-certified upper bound (and $\alpha(C_7^{\boxtimes 4}) \le 113, 112$ remain unformalized / open in Lean).
+  - **M2_U3 & M6.3 Asymptotic Probes (`m6_3_consolidated_results.json`):** `23/23` candidates in `obstruction_testbed.py` and `9/9` Strassen-spectrum / CQ Rényi / Wang–Duan / NPA / blowup / matrix-dual probes in M6.3 (`7 FULL_PASS`, `2 FAIL`, `0` breakthroughs `< \vartheta(C_7)`).
 
 ---
 
@@ -91,12 +100,15 @@ flock -w 7200 /tmp/shannon_lake.lock env PATH="$HOME/.elan/bin:$PATH" LEAN_NUM_T
 # 2. Run 3-stage static hygiene + .olean freshness + trustLevel=0 C++ kernel replay & axiom audit
 flock -w 7200 /tmp/shannon_lake.lock env PATH="$HOME/.elan/bin:$PATH" LEAN_NUM_THREADS=1 ./scripts/verify_axioms.sh --verbose
 
-# 3. Verify lower-bound witnesses (d=220 FrontierLower and d=620 TandonLower)
+# 3. Verify lower-bound witnesses (d=220 FrontierLower, d=620 TandonLower, d=660 ParityPeakLower)
 python3 -B search/lower/verify_witness.py --self-test
 python3 -B search/lower/verify_witness.py \
   --witness search/lower/witnesses/frontier_c7_d220_partgadget.json \
   --verify-lean ShannonC7/FrontierLower.lean
 python3 -B search/lower/verify_m1_tandon.py
+python3 -B search/lower/verify_parity_peak.py --self-test \
+  --bundle-cert external/c7_proof_bundle/certificates/frontier_theorems_A_B_cert.json \
+  --witness search/lower/witnesses/winner_c5_nonunif.json
 
 # 4. Run full opaque-box 4-tier E2E suite (164 tests) & isolated self-tests (18 suites)
 PYTHONDONTWRITEBYTECODE=1 bash verify/run_e2e.sh --self-test

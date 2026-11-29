@@ -1,16 +1,16 @@
-# Lower-Bound Frontier Research Report — Shannon Capacity of the 7-Cycle (`Tracks L1–L4` & M1 `TandonLower`)
+# Lower-Bound Frontier Research Report — Shannon Capacity of the 7-Cycle (`Tracks L1–L4`, M1 `TandonLower` & M6.1 `ParityPeakLower`)
 
-**Milestones:** `M4_LowerFrontier` (`FrontierLower.lean`), Stretch `PortfolioLower.lean`, Milestone `M1 LowerFrontier` (`TandonLower.lean`)  
+**Milestones:** `M4_LowerFrontier` (`FrontierLower.lean`), Stretch `PortfolioLower.lean`, Milestone `M1 LowerFrontier` (`TandonLower.lean`), Milestone `M6.1 ParityPeak` (`ParityPeakLower.lean`)  
 **Target Graph:** 7-Cycle `SimpleGraph.cycleGraph 7` ($C_7$)  
-**Lean 4 Certified Lower Bound (Pure Kernel):** `3258835618853760 / 1000000000000000` (`3.258835618853760`, exact downward truncation at $d = 620$ in `ShannonC7/TandonLower.lean`, exported via `ShannonC7/Main.lean`)  
+**Lean 4 Certified Lower Bound (Pure Kernel):** `3258838060196637 / 1000000000000000` (`3.258838060196637`, exact downward truncation at $d = 660$ in `ShannonC7/ParityPeakLower.lean`, exported via `ShannonC7/Main.lean`)  
 **Trusted Computing Base:** Pure Lean 4.32.2 kernel (`{propext, Classical.choice, Quot.sound}` only — zero `sorry`, zero `admit`, zero `native_decide`, zero `Lean.ofReduceBool`)  
-**Open-Problem Status:** The exact value of $\Theta(C_7)$ remains open; a strict interval of width `0.058831...` remains between our certified lower bound `3.258835618853760` and Lovász's upper bound $\vartheta(C_7) \approx 3.317667207394$.
+**Open-Problem Status:** The exact value of $\Theta(C_7)$ remains open; a strict interval of width `0.058829...` remains between our certified lower bound `3.258838060196637` and Lovász's upper bound $\vartheta(C_7) \approx 3.317667207394$.
 
 ---
 
-## 0. M1 (`TandonLower`, $d = 620$) & `PortfolioLower` ($d = 220$) Upgrades
+## 0. M6.1 (`ParityPeakLower`, $d = 660$), M1 (`TandonLower`, $d = 620$) & `PortfolioLower` ($d = 220$) Upgrades
 
-Building on `FrontierLower.lean` (`3258822357711717 / 10^15` at $d = 220$) below, two strictly stronger pure-kernel lower bounds are verified and promoted into `ShannonC7/Main.lean` (`c7_lower_hierarchy` and `c7_shannonCapacity_sandwich`):
+Building on `FrontierLower.lean` (`3258822357711717 / 10^15` at $d = 220$) below, three strictly stronger pure-kernel lower bounds are verified and promoted into `ShannonC7/Main.lean` (`c7_lower_hierarchy`, `c7_lower_hierarchy_extended`, and `c7_shannonCapacity_sandwich`):
 
 1. **`ShannonC7/PortfolioLower.lean` (`d = 220`, `3258827798879807 / 10^15`):**
    Using Decoupled Portfolio Free-J Auxiliary Upgrading (`AuxPartition.upg1FreeJ`) with 3-fold (`Γ₆^⊠3`) and 4-fold (`Γ₆^⊠4`) pullbacks, `c7_lower_portfolio` certifies `3258827798879807 / 1000000000000000 ≤ Θ(C_7)` (`3.258827798879807`), strictly beating `c7_lower_frontier` (`c7_lower_portfolio_gt_frontier`).
@@ -20,6 +20,12 @@ Building on `FrontierLower.lean` (`3258822357711717 / 10^15` at $d = 220$) below
    - `c7_lower_m1`: `3258835618853760 / 1000000000000000 ≤ shannonCapacity (SimpleGraph.cycleGraph 7)` (`3.258835618853760`), sharp (`c7_lower_m1_sharp`)
    - Strictly surpasses `PortfolioLower` (`c7_lower_m1_gt_portfolio`), BPZ v2 `3.258827985920007` at $d=500$ (`c7_lower_m1_gt_bpz_v2`), and Tandon `3.258832620353266` at $d=500$ (`c7_lower_m1_gt_tandon`).
    - Independently verified by `python3 -B search/lower/verify_m1_tandon.py` against `search/lower/witnesses/m1_tandon_d620.json`.
+3. **`ShannonC7/ParityPeakLower.lean` & `ShannonC7/ParityPeakDataLower.lean` (`d = 660`, `3258838060196637 / 10^15`):**
+   Applying the involution `T4_iso` (`2,4 -> 7 - c` reflection on `C_7^5`) to form `T4`-twisted `C_1' = 27,488` (`HetGao` matching on `T5`), `C_2' = 12,839,823`, and exact parity-weighted 4D substitution (`C_4' = 841,760,071,521,787`, exceeding Tandon's `C_4` by `+1,556,123` words) inside a non-uniform `C_5`-level product over `(114, 154, 114, 154, 124)` (`d = 660`, 339-digit cardinality `m660ParityCard`), `ParityPeakLower.lean` certifies in-kernel:
+   - `c7_lower_num_parity_peak = 3258838060196637`, `c7_lower_den_parity_peak = 1000000000000000`
+   - `shannon_capacity_c7_lower_parity_peak`: `3258838060196637 / 1000000000000000 ≤ shannonCapacity (SimpleGraph.cycleGraph 7)` (`3.258838060196637`), sharp (`c7_lower_parity_peak_sharp`)
+   - Strictly surpasses M1 `TandonLower` (`c7_lower_parity_peak_gt_m1`) AND the external bundle $d = 660$ Theorem B bound `3.258837898617843` (`c7_lower_parity_peak_gt_bundle_m660`).
+   - Independently verified by `python3 -B search/lower/verify_parity_peak.py --self-test --bundle-cert external/c7_proof_bundle/certificates/frontier_theorems_A_B_cert.json --witness search/lower/witnesses/winner_c5_nonunif.json`.
 
 ### Honest M1 Dead Ends (`search/lower/M1_SEARCH_NOTES.md`)
 - Exhaustive `64,538,880`-automorphism `Aut(C_7^5)` 10D `T'` scan peaked at `27,480` (none `> 27,480`).
@@ -49,7 +55,7 @@ certifying in `ShannonC7/FrontierLower.lean`:
 
 $$\frac{3258822357711717}{1000000000000000} \le \Theta(C_7), \qquad (3258822357711717)^{220} \le 10^{15 \cdot 220} N_{220} < (3258822357711718)^{220}.$$
 
-This `d = 220` `FrontierLower.lean` milestone strictly improved upon the homogeneous `ValidTuple.star` baseline of `3.258805369885465` at $d = 200$ (`c7_lower_gt_bpz_v1`) by **`+0.0000169878`** and our earlier `Γ₆^⊠4` pullback (`3.258821451811711`, $d = 225$) by **`+0.0000009059`**, before being surpassed in turn by `PortfolioLower.lean` (`3.258827798879807`, $d=220$) and M1 `TandonLower.lean` (`3.258835618853760`, $d=620$), which strictly exceeds both BPZ v2 (`3.258827985920007`) and Tandon (`3.258832620353266`).
+This `d = 220` `FrontierLower.lean` milestone strictly improved upon the homogeneous `ValidTuple.star` baseline of `3.258805369885465` at $d = 200$ (`c7_lower_gt_bpz_v1`) by **`+0.0000169878`** and our earlier `Γ₆^⊠4` pullback (`3.258821451811711`, $d = 225$) by **`+0.0000009059`**, before being surpassed in turn by `PortfolioLower.lean` (`3.258827798879807`, $d=220$), M1 `TandonLower.lean` (`3.258835618853760`, $d=620$), and M6.1 `ParityPeakLower.lean` (`3.258838060196637`, $d=660$), which strictly exceeds BPZ v2 (`3.258827985920007`), Tandon (`3.258832620353266`), and the external bundle (`3.258837898617843`).
 
 ### Unified Lower-Bound Progression Table
 
@@ -68,7 +74,9 @@ This `d = 220` `FrontierLower.lean` milestone strictly improved upon the homogen
 | Stretch `PortfolioLower` `upg1FreeJ` (`c7_lower_portfolio`) | 220 | 113 digits | `3.258827798879807` | Lean 4 certified (pure kernel, `PortfolioLower.lean`) |
 | Buys, Polak & Zuiddam v2 (Aug 10, 2026) | 500 | 257 digits | `3.258827985920007` | External literature benchmark |
 | Ravi Tandon preprint (Aug 31, 2026) | 500 | explicit $d=500$ | `3.258832620353266` | External literature benchmark |
-| **M1 `TandonLower` `HetGao`+`S3b`+`K4a` (`c7_lower_m1`)** | **620** | **319 digits** | **`3.258835618853760`** | **Lean 4 certified (pure kernel, `TandonLower.lean`)** |
+| M1 `TandonLower` `HetGao`+`S3b`+`K4a` (`c7_lower_m1`) | 620 | 319 digits | `3.258835618853760` | Lean 4 certified (pure kernel, `TandonLower.lean`) |
+| External `c7_proof_bundle` Theorem B ($m=660$) | 660 | explicit $d=660$ | `3.258837898617843` | External bundle reference (`external/c7_proof_bundle/`) |
+| **M6.1 `ParityPeakLower` `T4`-twist + non-unif $C_5$ (`shannon_capacity_c7_lower_parity_peak`)** | **660** | **339 digits** | **`3.258838060196637`** | **Lean 4 certified (pure kernel, `ParityPeakLower.lean`)** |
 
 *(Note: our earlier `Γ₆^⊠4` pullback theorem `gamma6Pow4_card_le_cycleGraph7_indepNum` remains formally proved and generalized to `PartGadget` inside `ShannonC7/FrontierLower.lean`, while the concrete `d = 225` instance was superseded by our strictly higher `d = 220` `PartGadget` certificate.)*
 
@@ -183,4 +191,9 @@ flock -w 7200 /tmp/shannon_lake.lock env PATH="$HOME/.elan/bin:$PATH" LEAN_NUM_T
 
 # 6. Verify d=620 M1 TandonLower witness
 python3 -B search/lower/verify_m1_tandon.py
+
+# 7. Verify d=660 M6.1 ParityPeakLower witness & external bundle Theorem A/B certificates
+python3 -B search/lower/verify_parity_peak.py --self-test \
+  --bundle-cert external/c7_proof_bundle/certificates/frontier_theorems_A_B_cert.json \
+  --witness search/lower/witnesses/winner_c5_nonunif.json
 ```

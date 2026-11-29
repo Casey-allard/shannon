@@ -625,13 +625,23 @@ def _t1_f10_01(ctx: SuiteContext):
             "ShannonC7.c7_lower_den",
             "ShannonC7.c7_lower_num_m1",
             "ShannonC7.c7_lower_den_m1",
+            "ShannonC7.c7_lower_num_parity_peak",
+            "ShannonC7.c7_lower_den_parity_peak",
         ),
     )
 
 
 def _t1_f10_02(ctx: SuiteContext):
     return check_decl_axioms(
-        ctx, ("ShannonC7.c7_lower_frontier", "ShannonC7.c7_lower_portfolio", "ShannonC7.c7_lower_m1")
+        ctx,
+        (
+            "ShannonC7.c7_lower_frontier",
+            "ShannonC7.c7_lower_portfolio",
+            "ShannonC7.c7_lower_m1",
+            "ShannonC7.shannon_capacity_c7_lower_parity_peak",
+            "ShannonC7.c7_lower_parity_peak_gt_m1",
+            "ShannonC7.c7_lower_parity_peak_gt_bundle_m660",
+        ),
     )
 
 

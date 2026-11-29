@@ -12,7 +12,7 @@ namespace ShannonC7.Tests
 
 -- 1. Main.lean upgraded sandwiches & hierarchy contracts
 example :
-    (ShannonC7.c7_lower_num_m1 : ℝ) / (ShannonC7.c7_lower_den_m1 : ℝ) ≤
+    (ShannonC7.c7_lower_num_parity_peak : ℝ) / (ShannonC7.c7_lower_den_parity_peak : ℝ) ≤
       ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7) ∧
     ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7) ≤ ShannonC7.lovaszThetaC7 :=
   ShannonC7.c7_shannonCapacity_sandwich
@@ -23,6 +23,15 @@ example :
     (ShannonC7.c7_portfolio_num : ℝ) / (ShannonC7.c7_portfolio_den : ℝ) <
       (ShannonC7.c7_lower_num_m1 : ℝ) / (ShannonC7.c7_lower_den_m1 : ℝ) :=
   ShannonC7.c7_lower_hierarchy
+
+example :
+    (ShannonC7.c7_lower_num : ℝ) / (ShannonC7.c7_lower_den : ℝ) <
+      (ShannonC7.c7_portfolio_num : ℝ) / (ShannonC7.c7_portfolio_den : ℝ) ∧
+    (ShannonC7.c7_portfolio_num : ℝ) / (ShannonC7.c7_portfolio_den : ℝ) <
+      (ShannonC7.c7_lower_num_m1 : ℝ) / (ShannonC7.c7_lower_den_m1 : ℝ) ∧
+    (ShannonC7.c7_lower_num_m1 : ℝ) / (ShannonC7.c7_lower_den_m1 : ℝ) <
+      (ShannonC7.c7_lower_num_parity_peak : ℝ) / (ShannonC7.c7_lower_den_parity_peak : ℝ) :=
+  ShannonC7.c7_lower_hierarchy_extended
 
 example :
     (ShannonC7.c7_compl_lower_num : ℝ) / (ShannonC7.c7_compl_lower_den : ℝ) ≤
@@ -138,9 +147,54 @@ example : ShannonC7.fracHaemers ℚ (SimpleGraph.cycleGraph 7) = 7 / 2 :=
 example : ShannonC7.lovaszThetaC7 < ShannonC7.fracHaemers ℚ (SimpleGraph.cycleGraph 7) :=
   ShannonC7.lovaszThetaC7_lt_fracHaemers_c7 ℚ
 
--- 4. Axiom audits for Main.lean and ComplementLower exports
+-- 4. ParityPeakLower, SlicePotentialBarrier, MinrankLower & AsymptoticSpectrumProbe exports via Main
+example :
+    (ShannonC7.c7_lower_num_parity_peak : ℝ) / (ShannonC7.c7_lower_den_parity_peak : ℝ) ≤
+      ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7) :=
+  ShannonC7.shannon_capacity_c7_lower_parity_peak
+
+example :
+    ShannonC7.ParityPeakData.t4B5.card = 359 :=
+  ShannonC7.ParityPeakData.t4B5_card_eq
+
+example {α : Type*} [Fintype α] (G : SimpleGraph α)
+    {p : ℕ} [NeZero p] (V : Fin p → Finset α → ℝ) (μ : ℝ)
+    (hV : ∀ (t : Fin p) (S S' : Finset α), ShannonC7.SliceCompat G S S' →
+      (S.card : ℝ) + V (t + 1) S' - V t S ≤ μ) :
+    ((p : ℝ) / 2) * (G.indepNum : ℝ) ≤ (p : ℝ) * μ :=
+  ShannonC7.slicePotential_barrier G V μ hV
+
+example {F : Type*} [Field F]
+    (M : Matrix (Fin 2 → Fin 7) (Fin 2 → Fin 7) F)
+    (hM : ShannonC7.IsFittingMatrix (ShannonC7.strongPowPi (SimpleGraph.cycleGraph 7) 2) M) :
+    ShannonC7.lovaszThetaC7 ^ 2 < (M.rank : ℝ) :=
+  ShannonC7.haemers_c7_pow2_exceeds_lovasz M hM
+
+example {F : Type*} [Field F]
+    (M : Matrix (Fin 3 → Fin 7) (Fin 3 → Fin 7) F)
+    (hM : ShannonC7.IsFittingMatrix (ShannonC7.strongPowPi (SimpleGraph.cycleGraph 7) 3) M) :
+    35 ≤ M.rank :=
+  ShannonC7.haemers_minrank_c7_pow3_ge_thirtyfive M hM
+
+example {V : Type*} [Fintype V] [Nonempty V] (G : SimpleGraph V) {s : ℕ} (hs : 0 < s) :
+    ShannonC7.lovaszTheta (ShannonC7.lexIndepBlowup G s) = (s : ℝ) * ShannonC7.lovaszTheta G :=
+  ShannonC7.lovaszTheta_lexIndepBlowup G hs
+
+example (d : ℕ) :
+    ShannonC7.schrijverTheta (ShannonC7.strongPow (SimpleGraph.cycleGraph 7) d) =
+      ShannonC7.lovaszThetaC7 ^ d :=
+  ShannonC7.c7_pow_schrijverTheta_eq d
+
+-- 5. Axiom audits for Main.lean, ComplementLower, and M5.2/M6.1-M6.3 exports
 #print axioms ShannonC7.c7_shannonCapacity_sandwich
 #print axioms ShannonC7.c7_lower_hierarchy
+#print axioms ShannonC7.c7_lower_hierarchy_extended
+#print axioms ShannonC7.c7_lower_num_parity_peak
+#print axioms ShannonC7.c7_lower_den_parity_peak
+#print axioms ShannonC7.shannon_capacity_c7_lower_parity_peak
+#print axioms ShannonC7.c7_lower_parity_peak_gt_m1
+#print axioms ShannonC7.c7_lower_parity_peak_gt_bundle_m660
+#print axioms ShannonC7.c7_lower_parity_peak_sharp
 #print axioms ShannonC7.c7_compl_sandwich
 #print axioms ShannonC7.c7_compl_sandwich_gt_bh
 #print axioms ShannonC7.c7_pow4_sandwich
@@ -150,5 +204,15 @@ example : ShannonC7.lovaszThetaC7 < ShannonC7.fracHaemers ℚ (SimpleGraph.cycle
 #print axioms ShannonC7.c7_compl_lower_frontier
 #print axioms ShannonC7.c7_compl_lower_gt_bh
 #print axioms ShannonC7.c7_compl_lower_gt_35
+#print axioms ShannonC7.slicePotential_barrier
+#print axioms ShannonC7.c7_slicePotential_barrier
+#print axioms ShannonC7.c7_slicePotential_barrier_pow3
+#print axioms ShannonC7.haemers_minrank_c7_pow2_ge_twelve
+#print axioms ShannonC7.haemers_c7_pow2_exceeds_lovasz
+#print axioms ShannonC7.haemers_minrank_c7_pow3_ge_thirtyfive
+#print axioms ShannonC7.lovaszTheta_lexIndepBlowup
+#print axioms ShannonC7.projRank_c7_ge_seven_halves
+#print axioms ShannonC7.c7_pow_schrijverTheta_eq
+#print axioms ShannonC7.vrana_vt_simplex_collapse
 
 end ShannonC7.Tests

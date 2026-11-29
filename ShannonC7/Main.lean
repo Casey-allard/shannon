@@ -13,11 +13,16 @@ import ShannonC7.HeteroLayered
 import ShannonC7.FrontierLower
 import ShannonC7.PortfolioLower
 import ShannonC7.TandonLower
+import ShannonC7.ParityPeakDataLower
+import ShannonC7.ParityPeakLower
 import ShannonC7.AlphaC7Cube
 import ShannonC7.FinitePowerUpper
 import ShannonC7.AlphaC7Quad
 import ShannonC7.ComplementLower
 import ShannonC7.StructuralBounds
+import ShannonC7.SlicePotentialBarrier
+import ShannonC7.MinrankLower
+import ShannonC7.AsymptoticSpectrumProbe
 
 /-!
 # Shannon Capacity of the 7-Cycle (`ShannonC7.Main`)
@@ -33,18 +38,26 @@ capacity of the 7-cycle `SimpleGraph.cycleGraph 7`:
   `alpha_c7_pow5_le_399`), alongside baseline `alpha_c7_pow4_le_115` / `alpha_c7_pow5_le_401`.
 - **Upper bounds, obstructions & structural theorems:** `lovaszThetaC7`, `c7_upper_lovasz`,
   `c7_upper_rational` (`< 3317667207395 / 10^12`), `c7_lovasz_unattainable` (Galois cubic
-  unattainability), `shannonCapacity_le_haemers_rank`, `haemers_minrank_c7_ge_four`, and
+  unattainability), `shannonCapacity_le_haemers_rank`, `haemers_minrank_c7_ge_four`,
+  `MinrankLower` (`haemers_minrank_c7_pow2_ge_twelve`, `haemers_c7_pow2_exceeds_lovasz`,
+  `haemers_minrank_c7_pow3_ge_thirtyfive` over every field `F`), `SlicePotentialBarrier`
+  (`slicePotential_barrier`, `c7_slicePotential_barrier`, `c7_slicePotential_barrier_pow1..3`),
+  `AsymptoticSpectrumProbe` (`lovaszTheta_lexIndepBlowup`, `projRank_ge_lovaszTheta`,
+  `projRank_c7_ge_seven_halves`, `c7_pow_schrijverTheta_eq`, `vrana_vt_simplex_collapse`), and
   `StructuralBounds` (`oddCycle_pow2_indepNum`, `c7_upper_fracCliqueCover`,
   `c7_compl_upper_fracCliqueCover`, `lovaszThetaC7_mul_compl`,
   `c7_shannonCapacity_mul_compl_le`, `c7_prod_compl_shannonCapacity_ge_seven`,
   `gilbert32_schrijver_fails_submult`, `haemers27_haemers_beats_lovasz`, `schlafli27_exact`,
   `haemers27_schlafli27_gate_g3`, `fracHaemers_c7`, `lovaszThetaC7_lt_fracHaemers_c7`).
 - **Frontier lower-bound hierarchy (pure kernel):**
+  - `shannon_capacity_c7_lower_parity_peak` (`ParityPeakLower`, `d = 660`, non-uniform `C₅`):
+    `c7_lower_num_parity_peak = 3258838060196637`,
+    `c7_lower_den_parity_peak = 1000000000000000`, `c7_shannonCapacity_sandwich`
   - `c7_lower_m1` (`TandonLower`, `d = 620`): `c7_lower_num_m1 = 3258835618853760`,
-    `c7_lower_den_m1 = 1000000000000000`, `c7_shannonCapacity_sandwich`
+    `c7_lower_den_m1 = 1000000000000000`
   - `c7_lower_portfolio` (`PortfolioLower`, `d = 220`): `c7_portfolio_num = 3258827798879807`
   - `c7_lower_frontier` (`FrontierLower`, `d = 220`): `c7_lower_num = 3258822357711717`
-  - Strict hierarchy theorem `c7_lower_hierarchy`.
+  - Strict hierarchy theorems `c7_lower_hierarchy` and `c7_lower_hierarchy_extended`.
 - **Complement & odd-cycle generalizations:** `c7_compl_lower_frontier` (`d = 140`,
   `c7_compl_lower_num = 2036581869953041 / 10^15`), `c7_compl_lower_gt_bh`,
   `alpha_c7_compl_pow5_ge_35`, `c7_compl_lower_35`, `c7_compl_sandwich`,
@@ -68,12 +81,13 @@ theorem c7_shannonCapacity_tendsto :
 
 /-! ## 2. Canonical Sandwiches & Hierarchies for `C₇` and `C₇ᶜ` -/
 
-/-- Canonical pure-kernel sandwich for `Θ(C₇)` (`d = 620` heterogeneous substitution record):
-`3258835618853760 / 10^15 ≤ shannonCapacity (SimpleGraph.cycleGraph 7) ≤ lovaszThetaC7`. -/
+/-- Canonical pure-kernel sandwich for `Θ(C₇)` (`d = 660` non-uniform parity-peak `C₅` record):
+`3258838060196637 / 10^15 ≤ shannonCapacity (SimpleGraph.cycleGraph 7) ≤ lovaszThetaC7`. -/
 theorem c7_shannonCapacity_sandwich :
-    (c7_lower_num_m1 : ℝ) / (c7_lower_den_m1 : ℝ) ≤ shannonCapacity (SimpleGraph.cycleGraph 7) ∧
+    (c7_lower_num_parity_peak : ℝ) / (c7_lower_den_parity_peak : ℝ) ≤
+      shannonCapacity (SimpleGraph.cycleGraph 7) ∧
     shannonCapacity (SimpleGraph.cycleGraph 7) ≤ lovaszThetaC7 :=
-  ⟨c7_lower_m1, c7_upper_lovasz⟩
+  ⟨shannon_capacity_c7_lower_parity_peak, c7_upper_lovasz⟩
 
 /-- Strict lower-bound progression across our pure-kernel modules:
 `FrontierLower (d=220) < PortfolioLower (d=220) < TandonLower (d=620)`. -/
@@ -83,6 +97,17 @@ theorem c7_lower_hierarchy :
     (c7_portfolio_num : ℝ) / (c7_portfolio_den : ℝ) <
       (c7_lower_num_m1 : ℝ) / (c7_lower_den_m1 : ℝ) :=
   ⟨c7_lower_portfolio_gt_frontier, c7_lower_m1_gt_portfolio⟩
+
+/-- Extended strict lower-bound progression across our pure-kernel modules:
+`FrontierLower (d=220) < PortfolioLower (d=220) < TandonLower (d=620) < ParityPeakLower (d=660)`. -/
+theorem c7_lower_hierarchy_extended :
+    (c7_lower_num : ℝ) / (c7_lower_den : ℝ) <
+      (c7_portfolio_num : ℝ) / (c7_portfolio_den : ℝ) ∧
+    (c7_portfolio_num : ℝ) / (c7_portfolio_den : ℝ) <
+      (c7_lower_num_m1 : ℝ) / (c7_lower_den_m1 : ℝ) ∧
+    (c7_lower_num_m1 : ℝ) / (c7_lower_den_m1 : ℝ) <
+      (c7_lower_num_parity_peak : ℝ) / (c7_lower_den_parity_peak : ℝ) :=
+  ⟨c7_lower_portfolio_gt_frontier, c7_lower_m1_gt_portfolio, c7_lower_parity_peak_gt_m1⟩
 
 /-- Canonical pure-kernel sandwich for the complement `C₇ᶜ` (`d = 140` `PartGadget` record):
 `2036581869953041 / 10^15 ≤ shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ ≤ 1 + (cos (π / 7))⁻¹`. -/

@@ -140,6 +140,22 @@ REQUIRED_AUDIT_AXIOM_DECLS = REQUIRED_MAIN_AXIOM_DECLS + (
     "ShannonC7.haemers27_schlafli27_gate_g3",
     "ShannonC7.fracHaemers_c7",
     "ShannonC7.lovaszThetaC7_lt_fracHaemers_c7",
+    "ShannonC7.c7_lower_num_parity_peak",
+    "ShannonC7.c7_lower_den_parity_peak",
+    "ShannonC7.shannon_capacity_c7_lower_parity_peak",
+    "ShannonC7.c7_lower_parity_peak_gt_m1",
+    "ShannonC7.c7_lower_parity_peak_gt_bundle_m660",
+    "ShannonC7.c7_lower_hierarchy_extended",
+    "ShannonC7.slicePotential_barrier",
+    "ShannonC7.c7_slicePotential_barrier",
+    "ShannonC7.c7_slicePotential_barrier_pow3",
+    "ShannonC7.haemers_minrank_c7_pow2_ge_twelve",
+    "ShannonC7.haemers_c7_pow2_exceeds_lovasz",
+    "ShannonC7.haemers_minrank_c7_pow3_ge_thirtyfive",
+    "ShannonC7.lovaszTheta_lexIndepBlowup",
+    "ShannonC7.projRank_c7_ge_seven_halves",
+    "ShannonC7.c7_pow_schrijverTheta_eq",
+    "ShannonC7.vrana_vt_simplex_collapse",
 )
 
 # ---------------------------------------------------------------------------
@@ -3223,8 +3239,21 @@ def extract_main_bounds(
     source_tag = "static_main_lean"
 
     if "c7_lower_num" not in found or "c7_lower_den" not in found:
-        tandon_path = main_lean_path.parent / "TandonLower.lean"
         main_src, _ = read_lean_source_strict(main_lean_path)
+        parity_path = main_lean_path.parent / "ParityPeakLower.lean"
+        if parity_path.is_file() and main_src is not None and "ParityPeakLower" in main_src:
+            pp_found = _extract_static_bounds_from_file(
+                parity_path, keys=("c7_lower_num_parity_peak", "c7_lower_den_parity_peak")
+            )
+            if "c7_lower_num_parity_peak" in pp_found and "c7_lower_den_parity_peak" in pp_found:
+                found.setdefault("c7_lower_num", pp_found["c7_lower_num_parity_peak"])
+                found.setdefault("c7_lower_den", pp_found["c7_lower_den_parity_peak"])
+                source_tag = "static_parity_peak_lower_lean"
+
+    if "c7_lower_num" not in found or "c7_lower_den" not in found:
+        tandon_path = main_lean_path.parent / "TandonLower.lean"
+        if "main_src" not in locals():
+            main_src, _ = read_lean_source_strict(main_lean_path)
         if tandon_path.is_file() and main_src is not None and "TandonLower" in main_src:
             tl_found = _extract_static_bounds_from_file(
                 tandon_path, keys=("c7_lower_num_m1", "c7_lower_den_m1")
