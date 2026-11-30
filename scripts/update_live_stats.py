@@ -45,6 +45,11 @@ def validate_stats_against_lean(stats: dict) -> list[str]:
         ("Pow8Lower.lean", "12119", 8, "lean_lower"),
         ("Pow9Lower.lean", "39652", 9, "lean_lower"),
         ("Pow20Lower.lean", "134753", 10, "lean_lower"),
+        ("Pow15to19Lower.lean", "49496279", 15, "lean_lower"),
+        ("Pow15to19Lower.lean", "150928469", 16, "lean_lower"),
+        ("Pow15to19Lower.lean", "499837158", 17, "lean_lower"),
+        ("Pow15to19Lower.lean", "1638223423", 18, "lean_lower"),
+        ("Pow15to19Lower.lean", "5352795852", 19, "lean_lower"),
         ("Pow20Lower.lean", "18184254657", 20, "lean_lower"),
     ]
     by_d = {row["d"]: row for row in stats["finite_powers"]}

@@ -73,7 +73,13 @@ The remaining strict gap between our certified `d = 660` lower bound `3.25883815
 | 8 | $\alpha(C_7^{\boxtimes 8}) \ge 12{,}119$ | `alpha_c7_pow8_ge_12119`, `c7_pow8_lower` (`Pow8Lower.lean`) |
 | 9 | $\alpha(C_7^{\boxtimes 9}) \ge 39{,}652$ | `alpha_c7_pow9_ge_39652`, `c7_pow9_lower` (`Pow9Lower.lean`) |
 | 10 | $\alpha(C_7^{\boxtimes 10}) \ge 134{,}753$ | `alpha_c7_pow10_ge_134753`, `c7_pow10_lower` (`Pow20Lower.lean`) |
+| 15 | $\alpha(C_7^{\boxtimes 15}) \ge 49{,}496{,}279$ | `alpha_c7_pow15_ge_49496279`, `c7_pow15_lower` (`Pow15to19Lower.lean`) |
+| 16 | $\alpha(C_7^{\boxtimes 16}) \ge 150{,}928{,}469$ | `alpha_c7_pow16_ge_150928469`, `c7_pow16_lower` (`Pow15to19Lower.lean`) |
+| 17 | $\alpha(C_7^{\boxtimes 17}) \ge 499{,}837{,}158$ | `alpha_c7_pow17_ge_499837158`, `c7_pow17_lower` (`Pow15to19Lower.lean`) |
+| 18 | $\alpha(C_7^{\boxtimes 18}) \ge 1{,}638{,}223{,}423$ | `alpha_c7_pow18_ge_1638223423`, `c7_pow18_lower` (`Pow15to19Lower.lean`) |
+| 19 | $\alpha(C_7^{\boxtimes 19}) \ge 5{,}352{,}795{,}852$ | `alpha_c7_pow19_ge_5352795852`, `c7_pow19_lower` (`Pow15to19Lower.lean`) |
 | 20 | $\alpha(C_7^{\boxtimes 20}) \ge 18{,}184{,}254{,}657$ | `alpha_c7_pow20_ge_18184254657`, `c7_pow20_lower` (`Pow20Lower.lean`) |
+| $C_7^{\boxtimes 2} \boxtimes C_5$ | $\alpha(C_7^{\boxtimes 2} \boxtimes C_5) \ge 23 > 10\sqrt{5}$ | `alpha_c7_pow2_prod_c5_ge_23`, `c7_pow2_prod_c5_lower` (`Pow15to19Lower.lean`) |
 | $4 \to 5$ | $\alpha(C_7^{\boxtimes 4}) \le k \implies \alpha(C_7^{\boxtimes 5}) \le \lfloor 7k/2 \rfloor$ | `alpha_c7_pow5_le_of_pow4`, `alpha_c7_pow5_le_392_of_pow4_le_112`, `alpha_c7_pow5_le_388_of_pow4_le_111` |
 
 `AlphaC7Quad.lean` certifies `alpha_c7_pow4_le_114` and `alpha_c7_pow5_le_399` in the pure Lean 4 kernel via the 33-band `c7QuadIsoPi` reduction, `BitStream60` SWAR CSP (`checkCspBS_sound`), and Orbit `#206` (`|Stab|=3`) dihedral symmetry (`QuadSlices.pop_le_114`).

@@ -33,6 +33,7 @@ import ShannonC7.ComplementDuality
 import ShannonC7.HigherOrderPartitionRank
 import ShannonC7.SheafAndSFTBarriers
 import ShannonC7.ConicSubmultCollapse
+import ShannonC7.Pow15to19Lower
 
 /-!
 # Shannon Capacity of the 7-Cycle (`ShannonC7.Main`)
@@ -200,10 +201,40 @@ theorem c7_pow10_lower :
     134753 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 10).indepNum :=
   alpha_c7_pow10_ge_134753
 
+/-- Pure-kernel 15th-power lower bound: `49,496,279 ≤ α(C₇^⊠15)`. -/
+theorem c7_pow15_lower :
+    49496279 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 15).indepNum :=
+  alpha_c7_pow15_ge_49496279
+
+/-- Pure-kernel 16th-power lower bound: `150,928,469 ≤ α(C₇^⊠16)`. -/
+theorem c7_pow16_lower :
+    150928469 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 16).indepNum :=
+  alpha_c7_pow16_ge_150928469
+
+/-- Pure-kernel 17th-power lower bound: `499,837,158 ≤ α(C₇^⊠17)`. -/
+theorem c7_pow17_lower :
+    499837158 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 17).indepNum :=
+  alpha_c7_pow17_ge_499837158
+
+/-- Pure-kernel 18th-power lower bound: `1,638,223,423 ≤ α(C₇^⊠18)`. -/
+theorem c7_pow18_lower :
+    1638223423 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 18).indepNum :=
+  alpha_c7_pow18_ge_1638223423
+
+/-- Pure-kernel 19th-power lower bound: `5,352,795,852 ≤ α(C₇^⊠19)`. -/
+theorem c7_pow19_lower :
+    5352795852 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 19).indepNum :=
+  alpha_c7_pow19_ge_5352795852
+
 /-- Pure-kernel 20th-power lower bound: `18,184,254,657 ≤ α(C₇^⊠20)`. -/
 theorem c7_pow20_lower :
     18184254657 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 20).indepNum :=
   alpha_c7_pow20_ge_18184254657
+
+/-- Pure-kernel catalytic strong-product separation: `23 ≤ α(C₇^⊠2 ⊠ C₅)`. -/
+theorem c7_pow2_prod_c5_lower :
+    23 ≤ ((strongPowPi (SimpleGraph.cycleGraph 7) 2) ⊠ SimpleGraph.cycleGraph 5).indepNum :=
+  alpha_c7_pow2_prod_c5_ge_23
 
 /-! ## 3. Formal Open-Problem Statements -/
 

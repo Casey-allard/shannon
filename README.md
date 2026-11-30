@@ -36,12 +36,18 @@ Pure-kernel Lean `v4.32.2` / Mathlib `v4.32.2` formalization and live research r
 | 12 | — | `>= 1,352,834` | `3.2429260284` | Tier II (Sprint 4 exact >=1,352,834) |
 | 13 | — | `>= 4,450,641` | `3.2465128063` | Tier II (Sprint 4 exact >=4,450,641) |
 | 14 | — | `>= 14,555,236` | `3.2482109963` | Tier II (Sprint 4 exact >=14,555,236) |
+| 15 | `>= 49,496,279` | `>= 49,496,279` | `3.2581532165` | `c7_pow15_lower` |
+| 16 | `>= 150,928,469` | `>= 150,928,469` | `3.2446899074` | `c7_pow16_lower` |
+| 17 | `>= 499,837,158` | `>= 499,837,158` | `3.2485966819` | `c7_pow17_lower` |
+| 18 | `>= 1,638,223,423` | `>= 1,638,223,423` | `3.2501965007` | `c7_pow18_lower` |
+| 19 | `>= 5,352,795,852` | `>= 5,352,795,852` | `3.2511017520` | `c7_pow19_lower` |
 | 20 | `>= 18,184,254,657` | `>= 18,184,254,657` | `3.2582527857` | `c7_pow20_lower` |
 
 ### Recent Verified Milestones
 
 | ID | Tier | Summary | Reference |
 |---|---|---|---|
+| `M14-POW15TO19-CAT` | Tier I (Lean 4) | Pure-kernel certification of d=15..19 records (49,496,279 .. 5,352,795,852) plus catalytic separation alpha(C7^2 x C5) >= 23 > 10*sqrt(5) | `ShannonC7/Pow15to19Lower.lean` |
 | `M13-ASYM-COP` | Tier I (Lean 4) | Asymmetric all-power copositive collapse (zero symmetry/cone/E2 assumptions): all k>=1 copositive forces Sym(M) in PSD or M in NN, whence F(C7)>=theta(C7) | `ShannonC7/ConicSubmultCollapse.lean` |
 | `S5-LAS2-C7POW3-4` | Tier III (Audited SDP) | Restricted Las_2(C7^3) (m_orb=55) drops to ~34.4552 (rate 3.2540 < W2-B); B4 YJM proves 1+theta(C7^4[N_bar(0)])=121.152196 > theta(C7)^4 | `BREAKTHROUGHS.md` |
 | `S5-BRAGG-ALNS-PT` | Tier II/III (Audited) | Z_7^d Bragg spectra (<1.9% in {0,3,4}^d), 30/30 ALNS slabs diff=+0, Keller(0,1,0)=6221, empty PT 902/2616, N+(C7^3)=theta^3 & non-conic closures | `BREAKTHROUGHS.md` |

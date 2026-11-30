@@ -476,10 +476,39 @@ theorem audit_textbook_pow10_lower :
   rw [textbook_indepNum_eq_project]
   exact ShannonC7.c7_pow10_lower
 
+theorem audit_textbook_pow15_lower :
+    49496279 ≤ (strongPowC7Textbook 15).indepNum := by
+  rw [textbook_indepNum_eq_project]
+  exact ShannonC7.c7_pow15_lower
+
+theorem audit_textbook_pow16_lower :
+    150928469 ≤ (strongPowC7Textbook 16).indepNum := by
+  rw [textbook_indepNum_eq_project]
+  exact ShannonC7.c7_pow16_lower
+
+theorem audit_textbook_pow17_lower :
+    499837158 ≤ (strongPowC7Textbook 17).indepNum := by
+  rw [textbook_indepNum_eq_project]
+  exact ShannonC7.c7_pow17_lower
+
+theorem audit_textbook_pow18_lower :
+    1638223423 ≤ (strongPowC7Textbook 18).indepNum := by
+  rw [textbook_indepNum_eq_project]
+  exact ShannonC7.c7_pow18_lower
+
+theorem audit_textbook_pow19_lower :
+    5352795852 ≤ (strongPowC7Textbook 19).indepNum := by
+  rw [textbook_indepNum_eq_project]
+  exact ShannonC7.c7_pow19_lower
+
 theorem audit_textbook_pow20_lower :
     18184254657 ≤ (strongPowC7Textbook 20).indepNum := by
   rw [textbook_indepNum_eq_project]
   exact ShannonC7.c7_pow20_lower
+
+example :
+    23 ≤ ((ShannonC7.strongPowPi (SimpleGraph.cycleGraph 7) 2) ⊠ SimpleGraph.cycleGraph 5).indepNum :=
+  ShannonC7.c7_pow2_prod_c5_lower
 
 -- 3.5b Universal Obstruction & Barrier Exports (NonPerron, ComplementDuality, HigherOrderPartitionRank, SheafAndSFTBarriers)
 example (d : ℕ) (hd : 0 < d) : ¬ ShannonC7.IsPerronNumber (ShannonC7.lovaszThetaC7 ^ d) :=
@@ -807,3 +836,20 @@ end E2EAudit
 #print axioms ShannonC7.c7_asymmetric_fitting_all_tensor_powers_copositive_ge_lovasz
 #print axioms ShannonC7.a3_psd_plus_nn_copositive
 #print axioms ShannonC7.a3_kronecker_not_copositive
+#print axioms ShannonC7.alpha_c7_pow15_ge_49496279
+#print axioms ShannonC7.alpha_c7_pow16_ge_150928469
+#print axioms ShannonC7.alpha_c7_pow17_ge_499837158
+#print axioms ShannonC7.alpha_c7_pow18_ge_1638223423
+#print axioms ShannonC7.alpha_c7_pow19_ge_5352795852
+#print axioms ShannonC7.alpha_c7_pow2_prod_c5_ge_23
+#print axioms ShannonC7.c7_pow15_lower
+#print axioms ShannonC7.c7_pow16_lower
+#print axioms ShannonC7.c7_pow17_lower
+#print axioms ShannonC7.c7_pow18_lower
+#print axioms ShannonC7.c7_pow19_lower
+#print axioms ShannonC7.c7_pow2_prod_c5_lower
+#print axioms E2EAudit.audit_textbook_pow15_lower
+#print axioms E2EAudit.audit_textbook_pow16_lower
+#print axioms E2EAudit.audit_textbook_pow17_lower
+#print axioms E2EAudit.audit_textbook_pow18_lower
+#print axioms E2EAudit.audit_textbook_pow19_lower

@@ -22,6 +22,7 @@ PENDING_MODULES = [
     "HigherOrderPartitionRank.lean",
     "SheafAndSFTBarriers.lean",
     "ConicSubmultCollapse.lean",
+    "Pow15to19Lower.lean",
 ]
 
 
@@ -255,6 +256,12 @@ def check_numeric_consistency(clean_tex: str) -> tuple[list[str], int]:
         ("Pow9Lower.lean", r"39652\s*≤", "39652"),
         ("ValidTuple.lean", r"134753\s*≤", "134753"),
         ("Pow20Lower.lean", r"134753\s*≤", "134753"),
+        ("Pow15to19Lower.lean", r"49496279\s*≤", "49496279"),
+        ("Pow15to19Lower.lean", r"150928469\s*≤", "150928469"),
+        ("Pow15to19Lower.lean", r"499837158\s*≤", "499837158"),
+        ("Pow15to19Lower.lean", r"1638223423\s*≤", "1638223423"),
+        ("Pow15to19Lower.lean", r"5352795852\s*≤", "5352795852"),
+        ("Pow15to19Lower.lean", r"23\s*≤", "23"),
         ("Pow20Lower.lean", r"18184254657\s*≤", "18184254657"),
         ("ComplementLower.lean", r"35\s*≤", "35"),
     ]
