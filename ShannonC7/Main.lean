@@ -35,6 +35,8 @@ import ShannonC7.SheafAndSFTBarriers
 import ShannonC7.ConicSubmultCollapse
 import ShannonC7.Pow15to19Lower
 import ShannonC7.ContinuousTorusAndCatalytic
+import ShannonC7.UniversalSOSAndTensorBarriers
+import ShannonC7.ConvexCornerAndQuad113Reduction
 
 /-!
 # Shannon Capacity of the 7-Cycle (`ShannonC7.Main`)
@@ -78,6 +80,15 @@ capacity of the 7-cycle `SimpleGraph.cycleGraph 7`:
   `c7_shannonCapacity_mul_compl_le`, `c7_prod_compl_shannonCapacity_ge_seven`,
   `gilbert32_schrijver_fails_submult`, `haemers27_haemers_beats_lovasz`, `schlafli27_exact`,
   `haemers27_schlafli27_gate_g3`, `fracHaemers_c7`, `lovaszThetaC7_lt_fracHaemers_c7`).
+- **SOS & tensor barriers:** `UniversalSOSAndTensorBarriers`
+  (`submult_bound_c7_pow2_gt_tier1`, `submult_bound_c7_pow_ge_shannonCapacity_pow`,
+  `tier1a_c7_pow4_exact_collapse`, `tier1a_c7_pow_4q_exact_collapse`,
+  `no_low_degree_clique_tensor`, `cwTensor_hasSliceRankLe_three`,
+  `c7_no_cwTensor_restriction`, `c7_pow2_no_cwTensor_restriction`,
+  `c7_pow3_no_cwTensor_restriction`), and `ConvexCornerAndQuad113Reduction`
+  (`shiftAvg_mem`, `polarCorner_uniform_mul_le`, `vrana_convex_interp_uniform_ge`,
+  `vrana_log_interp_uniform_ge`, `below_lovasz_forces_complement_gt`,
+  `deficit3_two_consecutive_33`, `alpha_c7_pow5_le_395_of_pow4_le_113`).
 - **Frontier lower-bound hierarchy (pure kernel):**
   - `shannon_capacity_c7_lower_w2b` (`W2BLower`, `d = 660`, `J₁₀^{W2B}` + `J₁₅^{W2B}` `Γ₁₅³`):
     `c7_lower_num_w2b = 3258838151461088`,
