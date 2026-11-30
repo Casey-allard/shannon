@@ -21,6 +21,7 @@ import ShannonC7.Wave18Lower
 import ShannonC7.Wave20Lower
 import ShannonC7.Wave21Lower
 import ShannonC7.Wave22Lower
+import ShannonC7.Wave23Lower
 import ShannonC7.AlphaC7Cube
 import ShannonC7.FinitePowerUpper
 import ShannonC7.AlphaC7Quad
