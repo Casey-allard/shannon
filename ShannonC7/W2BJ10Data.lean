@@ -5953,4 +5953,104 @@ theorem c5_w2b_5_val_eq : countAvoid45 d30_w2b_TXH_val d15_w2b_TPV_val = c5_w2b_
 theorem c5_w2b_6_val_eq : countAvoid45 d30_w2b_TXV_val d15_w2b_TPH_val = c5_w2b_6_val := by decide
 theorem c5_w2b_exact_val_eq : c5_w2b_0_val + c5_w2b_1_val + c5_w2b_2_val + c5_w2b_3_val + c5_w2b_4_val + c5_w2b_5_val + c5_w2b_6_val = 44533437908687626600716 := rfl
 
+/-! ### `R10A`, `R15_JJ_w2b`, and `C21_CODE` (`d = 45`) Exact `Vec16` & `countAvoid45` Data -/
+
+private def dist_s3b_leaf_VH_c0 : Vec16 := ⟨0, 0, 0, 0, 0, 0, 0, 12, 0, 2, 0, 2, 0, 151, 0, 25⟩
+private theorem dist_s3b_leaf_VH_c0_eq : dist10_16_hist_pre_w2b pre_h_tTPV5_w2b h_tTXH5_w2b_c0 = dist_s3b_leaf_VH_c0 := by decide
+private def dist_s3b_leaf_VH_c1 : Vec16 := ⟨0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 0, 4⟩
+private theorem dist_s3b_leaf_VH_c1_eq : dist10_16_hist_pre_w2b pre_h_tTPV5_w2b h_tTXH5_w2b_c1 = dist_s3b_leaf_VH_c1 := by decide
+private def dist_s3b_node_VH : Vec16 := ⟨0, 0, 0, 0, 0, 0, 0, 12, 0, 2, 0, 2, 0, 163, 0, 29⟩
+private theorem dist_s3b_full_VH : dist10_16_hist_w2b h_tTPV5_w2b h_tTXH5_w2b = dist_s3b_node_VH := by
+  rw [dist10_16_hist_w2b_eq_pre, pre_h_tTPV5_w2b_eq]
+  change dist10_16_hist_pre_w2b pre_h_tTPV5_w2b (h_tTXH5_w2b_c0 ++ h_tTXH5_w2b_c1) = dist_s3b_node_VH
+  rw [dist10_16_hist_pre_w2b_append_right, dist_s3b_leaf_VH_c0_eq, dist_s3b_leaf_VH_c1_eq]; decide
+private def dist_s3b_leaf_HA : Vec16 := ⟨0, 0, 0, 0, 0, 0, 0, 12, 0, 2, 0, 2, 0, 122, 0, 14⟩
+private theorem dist_s3b_full_HA : dist10_16_hist_w2b h_tTPH5_w2b h_tTXV5_w2b = dist_s3b_leaf_HA := by
+  rw [dist10_16_hist_w2b_eq_pre, pre_h_tTPH5_w2b_eq]; decide
+private def dist_s3b_leaf_AV : Vec16 := ⟨0, 0, 0, 0, 0, 0, 0, 12, 0, 2, 0, 2, 0, 114, 0, 22⟩
+private theorem dist_s3b_full_AV : dist10_16_hist_w2b h_tTXV5_w2b h_tTPV5_w2b = dist_s3b_leaf_AV := by
+  rw [dist10_16_hist_w2b_eq_pre, pre_h_tTXV5_w2b_eq]; decide
+private def dist_s3b_leaf_DH_c0 : Vec16 := ⟨0, 0, 0, 0, 0, 0, 0, 12, 0, 2, 0, 2, 0, 157, 0, 19⟩
+private theorem dist_s3b_leaf_DH_c0_eq : dist10_16_hist_pre_w2b pre_h_tTXH5_w2b_c0 h_tTPH5_w2b = dist_s3b_leaf_DH_c0 := by decide
+private def dist_s3b_leaf_DH_c1 : Vec16 := ⟨0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 2⟩
+private theorem dist_s3b_leaf_DH_c1_eq : dist10_16_hist_pre_w2b pre_h_tTXH5_w2b_c1 h_tTPH5_w2b = dist_s3b_leaf_DH_c1 := by decide
+private def dist_s3b_node_DH : Vec16 := ⟨0, 0, 0, 0, 0, 0, 0, 12, 0, 2, 0, 2, 0, 171, 0, 21⟩
+private theorem dist_s3b_full_DH : dist10_16_hist_w2b h_tTXH5_w2b h_tTPH5_w2b = dist_s3b_node_DH := by
+  rw [dist10_16_hist_w2b_eq_pre, pre_node_eq_47, dist10_16_hist_pre_w2b_append_left, dist_s3b_leaf_DH_c0_eq, dist_s3b_leaf_DH_c1_eq]; decide
+
+def d16_w2b_R10A_B_val : Vec16 := ⟨0, 0, 0, 0, 0, 0, 24960, 48, 0, 103929, 0, 8, 0, 570, 0, 86⟩
+theorem d16_w2b_R10A_B_val_eq : ((dist10_16_hist_w2b h_tTB5_w2b h_tTB5_w2b).add ((dist10_16_hist_w2b h_tTPV5_w2b h_tTXH5_w2b).add ((dist10_16_hist_w2b h_tTPH5_w2b h_tTXV5_w2b).add ((dist10_16_hist_w2b h_tTXV5_w2b h_tTPV5_w2b).add (dist10_16_hist_w2b h_tTXH5_w2b h_tTPH5_w2b))))) = d16_w2b_R10A_B_val := by
+  rw [dist_w2b_full_1312, dist_s3b_full_VH, dist_s3b_full_HA, dist_s3b_full_AV, dist_s3b_full_DH]; decide
+def d16_w2b_R10A_H_val : Vec16 := ⟨0, 0, 0, 0, 0, 0, 2472, 0, 0, 783, 0, 41, 0, 1846, 8, 2⟩
+theorem d16_w2b_R10A_H_val_eq : ((dist10_16_hist_w2b h_tTPV5_w2b h_tTX05_w2b).add (dist10_16_hist_w2b h_tTX05_w2b h_tTPV5_w2b)) = d16_w2b_R10A_H_val := by
+  rw [dist_w2b_full_1384, dist_w2b_full_1372]; decide
+def d16_w2b_R10A_V_val : Vec16 := ⟨0, 0, 0, 0, 0, 0, 2472, 0, 0, 412, 0, 412, 0, 1848, 6, 2⟩
+theorem d16_w2b_R10A_V_val_eq : ((dist10_16_hist_w2b h_tTPH5_w2b h_tTX05_w2b).add (dist10_16_hist_w2b h_tTX05_w2b h_tTPH5_w2b)) = d16_w2b_R10A_V_val := by
+  rw [dist_w2b_full_1360, dist_w2b_full_1396]; decide
+def d16_w2b_R10A_A_val : Vec16 := ⟨0, 0, 0, 0, 0, 0, 0, 0, 0, 824, 0, 0, 0, 3265, 0, 12655⟩
+theorem d16_w2b_R10A_A_val_eq : ((dist10_16_hist_w2b h_tTXH5_w2b h_tTX05_w2b).add (dist10_16_hist_w2b h_tTX05_w2b h_tTXH5_w2b)) = d16_w2b_R10A_A_val := by
+  rw [dist_w2b_full_1500, dist_w2b_full_1548]; decide
+def d16_w2b_R10A_D_val : Vec16 := ⟨0, 0, 0, 0, 0, 0, 0, 0, 0, 824, 0, 0, 0, 1308, 0, 10104⟩
+theorem d16_w2b_R10A_D_val_eq : ((dist10_16_hist_w2b h_tTXV5_w2b h_tTX05_w2b).add (dist10_16_hist_w2b h_tTX05_w2b h_tTXV5_w2b)) = d16_w2b_R10A_D_val := by
+  rw [dist_w2b_full_1524, dist_w2b_full_1512]; decide
+
+def d15_JJ_w2b_B_val : Vec16 := ⟨0, 0, 0, 0, 0, 12075695, 0, 184, 0, 0, 34240640, 1104, 0, 26829, 0, 645987⟩
+def d15_JJ_w2b_O_val : Vec16 := ⟨0, 0, 0, 0, 0, 763944, 0, 0, 0, 0, 254648, 0, 0, 1329, 0, 1484695⟩
+def d15_JJ_w2b_H_val : Vec16 := ⟨0, 0, 0, 0, 0, 763944, 0, 0, 0, 0, 254648, 0, 0, 1329, 0, 1484695⟩
+def d15_JJ_w2b_V_val : Vec16 := ⟨0, 0, 0, 0, 0, 763944, 0, 0, 0, 0, 254648, 0, 0, 1329, 0, 1484695⟩
+def d15_JJ_w2b_N_val : Vec16 := ⟨0, 0, 0, 0, 0, 3680, 0, 0, 0, 0, 8753040, 0, 0, 0, 0, 26518538⟩
+def d15_JJ_w2b_A_val : Vec16 := ⟨0, 0, 0, 0, 0, 1644, 0, 0, 0, 0, 254928, 0, 0, 32, 0, 7923854⟩
+def d15_JJ_w2b_D_val : Vec16 := ⟨0, 0, 0, 0, 0, 1644, 0, 0, 0, 0, 254928, 0, 0, 20, 0, 5721435⟩
+theorem d15_JJ_w2b_B_val_eq : (lift15 d16_w2b_R10A_B_val d5_TB5_val).add ((lift15 d16_w2b_R10A_H_val d5_TXH5_val).add ((lift15 d16_w2b_R10A_V_val d5_TXV5_val).add ((lift15 d16_w2b_R10A_D_val d5_TPV5_val).add (lift15 d16_w2b_R10A_A_val d5_TPH5_val)))) = d15_JJ_w2b_B_val := by decide
+theorem d15_JJ_w2b_O_val_eq : (lift15 d16_w2b_TS_val d5_TX05_val).add (lift15 d16_w2b_TX0_val d5_TS5_val) = d15_JJ_w2b_O_val := by decide
+theorem d15_JJ_w2b_H_val_eq : (lift15 d16_w2b_R10A_H_val d5_TX05_val).add (lift15 d16_w2b_TX0_val d5_TPV5_val) = d15_JJ_w2b_H_val := by decide
+theorem d15_JJ_w2b_V_val_eq : (lift15 d16_w2b_R10A_V_val d5_TX05_val).add (lift15 d16_w2b_TX0_val d5_TPH5_val) = d15_JJ_w2b_V_val := by decide
+theorem d15_JJ_w2b_N_val_eq : (lift15 d16_w2b_TX0_val d5_TX05_val).add (lift15 d16_w2b_TJout_val d5_TX15_val) = d15_JJ_w2b_N_val := by decide
+theorem d15_JJ_w2b_A_val_eq : (lift15 d16_w2b_R10A_A_val d5_TX05_val).add (lift15 d16_w2b_TJin_val d5_TXH5_val) = d15_JJ_w2b_A_val := by decide
+theorem d15_JJ_w2b_D_val_eq : (lift15 d16_w2b_R10A_D_val d5_TX05_val).add (lift15 d16_w2b_TJin_val d5_TXV5_val) = d15_JJ_w2b_D_val := by decide
+
+def c21_w2b_0_val : Nat := 44309983174002714288120
+def c21_w2b_1_val : Nat := 7494020932613312768
+def c21_w2b_2_val : Nat := 7494236463842625716
+def c21_w2b_3_val : Nat := 58648349050876243200
+def c21_w2b_4_val : Nat := 58648349050876243200
+def c21_w2b_5_val : Nat := 1711578874795019520
+def c21_w2b_6_val : Nat := 1711605655919034240
+def c21_w2b_7_val : Nat := 1711534239588328320
+def c21_w2b_8_val : Nat := 49950618583556352
+def c21_w2b_9_val : Nat := 1711534239588328320
+def c21_w2b_10_val : Nat := 49951412683726224
+def c21_w2b_11_val : Nat := 1711534239588328320
+def c21_w2b_12_val : Nat := 7495209106145029584
+def c21_w2b_13_val : Nat := 7484299828861127936
+def c21_w2b_14_val : Nat := 1708613342726952960
+def c21_w2b_15_val : Nat := 49866363536374272
+def c21_w2b_16_val : Nat := 596185865807031336
+def c21_w2b_17_val : Nat := 58546526755296307200
+def c21_w2b_18_val : Nat := 1708640123792279040
+def c21_w2b_19_val : Nat := 1708640123792279040
+def c21_w2b_20_val : Nat := 49867157903680128
+theorem c21_w2b_0_val_eq : countAvoid45 (conv4 d15_JJ_w2b_B_val d15_w2b_TB_val) d15_JJ_w2b_B_val = c21_w2b_0_val := by decide
+theorem c21_w2b_1_val_eq : countAvoid45 (conv4 d15_JJ_w2b_B_val d15_w2b_TXH_val) d15_JJ_w2b_H_val = c21_w2b_1_val := by decide
+theorem c21_w2b_2_val_eq : countAvoid45 (conv4 d15_JJ_w2b_B_val d15_w2b_TXV_val) d15_JJ_w2b_V_val = c21_w2b_2_val := by decide
+theorem c21_w2b_3_val_eq : countAvoid45 (conv4 d15_JJ_w2b_N_val d15_w2b_TX0_val) d15_JJ_w2b_V_val = c21_w2b_3_val := by decide
+theorem c21_w2b_4_val_eq : countAvoid45 (conv4 d15_JJ_w2b_N_val d15_w2b_TPV_val) d15_JJ_w2b_N_val = c21_w2b_4_val := by decide
+theorem c21_w2b_5_val_eq : countAvoid45 (conv4 d15_JJ_w2b_N_val d15_w2b_TPV_val) d15_JJ_w2b_D_val = c21_w2b_5_val := by decide
+theorem c21_w2b_6_val_eq : countAvoid45 (conv4 d15_JJ_w2b_N_val d15_w2b_TPH_val) d15_JJ_w2b_A_val = c21_w2b_6_val := by decide
+theorem c21_w2b_7_val_eq : countAvoid45 (conv4 d15_JJ_w2b_A_val d15_w2b_TX0_val) d15_JJ_w2b_H_val = c21_w2b_7_val := by decide
+theorem c21_w2b_8_val_eq : countAvoid45 (conv4 d15_JJ_w2b_A_val d15_w2b_TPV_val) d15_JJ_w2b_D_val = c21_w2b_8_val := by decide
+theorem c21_w2b_9_val_eq : countAvoid45 (conv4 d15_JJ_w2b_A_val d15_w2b_TPH_val) d15_JJ_w2b_N_val = c21_w2b_9_val := by decide
+theorem c21_w2b_10_val_eq : countAvoid45 (conv4 d15_JJ_w2b_A_val d15_w2b_TPH_val) d15_JJ_w2b_A_val = c21_w2b_10_val := by decide
+theorem c21_w2b_11_val_eq : countAvoid45 (conv4 d15_JJ_w2b_D_val d15_w2b_TX0_val) d15_JJ_w2b_V_val = c21_w2b_11_val := by decide
+theorem c21_w2b_12_val_eq : countAvoid45 (conv4 d15_JJ_w2b_D_val d15_w2b_TPV_val) d15_JJ_w2b_B_val = c21_w2b_12_val := by decide
+theorem c21_w2b_13_val_eq : countAvoid45 (conv4 d15_JJ_w2b_H_val d15_w2b_TB_val) d15_JJ_w2b_D_val = c21_w2b_13_val := by decide
+theorem c21_w2b_14_val_eq : countAvoid45 (conv4 d15_JJ_w2b_H_val d15_w2b_TXH_val) d15_JJ_w2b_N_val = c21_w2b_14_val := by decide
+theorem c21_w2b_15_val_eq : countAvoid45 (conv4 d15_JJ_w2b_H_val d15_w2b_TXH_val) d15_JJ_w2b_A_val = c21_w2b_15_val := by decide
+theorem c21_w2b_16_val_eq : countAvoid45 (conv4 d15_JJ_w2b_H_val d15_w2b_TPV_val) d15_JJ_w2b_H_val = c21_w2b_16_val := by decide
+theorem c21_w2b_17_val_eq : countAvoid45 (conv4 d15_JJ_w2b_V_val d15_w2b_TX0_val) d15_JJ_w2b_N_val = c21_w2b_17_val := by decide
+theorem c21_w2b_18_val_eq : countAvoid45 (conv4 d15_JJ_w2b_V_val d15_w2b_TX0_val) d15_JJ_w2b_A_val = c21_w2b_18_val := by decide
+theorem c21_w2b_19_val_eq : countAvoid45 (conv4 d15_JJ_w2b_V_val d15_w2b_TXV_val) d15_JJ_w2b_N_val = c21_w2b_19_val := by decide
+theorem c21_w2b_20_val_eq : countAvoid45 (conv4 d15_JJ_w2b_V_val d15_w2b_TXV_val) d15_JJ_w2b_A_val = c21_w2b_20_val := by decide
+theorem c21_w2b_exact_val_eq : c21_w2b_0_val + c21_w2b_1_val + c21_w2b_2_val + c21_w2b_3_val + c21_w2b_4_val + c21_w2b_5_val + c21_w2b_6_val + c21_w2b_7_val + c21_w2b_8_val + c21_w2b_9_val + c21_w2b_10_val + c21_w2b_11_val + c21_w2b_12_val + c21_w2b_13_val + c21_w2b_14_val + c21_w2b_15_val + c21_w2b_16_val + c21_w2b_17_val + c21_w2b_18_val + c21_w2b_19_val + c21_w2b_20_val = 44530273667449530095796 := rfl
+
 end ShannonC7.W2BJ10Data
