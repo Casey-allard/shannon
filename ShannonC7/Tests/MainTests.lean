@@ -12,7 +12,7 @@ namespace ShannonC7.Tests
 
 -- 1. Main.lean upgraded sandwiches & hierarchy contracts
 example :
-    (ShannonC7.c7_lower_num_w20 : ℝ) / (ShannonC7.c7_lower_den_w20 : ℝ) ≤
+    (ShannonC7.c7_lower_num_w21 : ℝ) / (ShannonC7.c7_lower_den_w21 : ℝ) ≤
       ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7) ∧
     ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7) ≤ ShannonC7.lovaszThetaC7 :=
   ShannonC7.c7_shannonCapacity_sandwich
@@ -88,6 +88,25 @@ example :
     (ShannonC7.c7_lower_num_w18 : ℝ) / (ShannonC7.c7_lower_den_w18 : ℝ) <
       (ShannonC7.c7_lower_num_w20 : ℝ) / (ShannonC7.c7_lower_den_w20 : ℝ) :=
   ShannonC7.c7_lower_hierarchy_w20
+
+example :
+    (ShannonC7.c7_lower_num : ℝ) / (ShannonC7.c7_lower_den : ℝ) <
+      (ShannonC7.c7_portfolio_num : ℝ) / (ShannonC7.c7_portfolio_den : ℝ) ∧
+    (ShannonC7.c7_portfolio_num : ℝ) / (ShannonC7.c7_portfolio_den : ℝ) <
+      (ShannonC7.c7_lower_num_m1 : ℝ) / (ShannonC7.c7_lower_den_m1 : ℝ) ∧
+    (ShannonC7.c7_lower_num_m1 : ℝ) / (ShannonC7.c7_lower_den_m1 : ℝ) <
+      (ShannonC7.c7_lower_num_parity_peak : ℝ) / (ShannonC7.c7_lower_den_parity_peak : ℝ) ∧
+    (ShannonC7.c7_lower_num_parity_peak : ℝ) / (ShannonC7.c7_lower_den_parity_peak : ℝ) <
+      (ShannonC7.c7_lower_num_w2b : ℝ) / (ShannonC7.c7_lower_den_w2b : ℝ) ∧
+    (ShannonC7.c7_lower_num_w2b : ℝ) / (ShannonC7.c7_lower_den_w2b : ℝ) <
+      (ShannonC7.c7_lower_num_s3b : ℝ) / (ShannonC7.c7_lower_den_s3b : ℝ) ∧
+    (ShannonC7.c7_lower_num_s3b : ℝ) / (ShannonC7.c7_lower_den_s3b : ℝ) <
+      (ShannonC7.c7_lower_num_w18 : ℝ) / (ShannonC7.c7_lower_den_w18 : ℝ) ∧
+    (ShannonC7.c7_lower_num_w18 : ℝ) / (ShannonC7.c7_lower_den_w18 : ℝ) <
+      (ShannonC7.c7_lower_num_w20 : ℝ) / (ShannonC7.c7_lower_den_w20 : ℝ) ∧
+    (ShannonC7.c7_lower_num_w20 : ℝ) / (ShannonC7.c7_lower_den_w20 : ℝ) <
+      (ShannonC7.c7_lower_num_w21 : ℝ) / (ShannonC7.c7_lower_den_w21 : ℝ) :=
+  ShannonC7.c7_lower_hierarchy_w21
 
 example :
     (ShannonC7.c7_compl_lower_num : ℝ) / (ShannonC7.c7_compl_lower_den : ℝ) ≤
@@ -294,6 +313,12 @@ example (d : ℕ) :
 #print axioms ShannonC7.c7_lower_w20_gt_w18
 #print axioms ShannonC7.c7_lower_w20_sharp
 #print axioms ShannonC7.c7_lower_hierarchy_w20
+#print axioms ShannonC7.c7_lower_num_w21
+#print axioms ShannonC7.c7_lower_den_w21
+#print axioms ShannonC7.shannon_capacity_c7_lower_w21
+#print axioms ShannonC7.c7_lower_w21_gt_w20
+#print axioms ShannonC7.c7_lower_w21_sharp
+#print axioms ShannonC7.c7_lower_hierarchy_w21
 #print axioms ShannonC7.c7_compl_sandwich
 #print axioms ShannonC7.c7_compl_sandwich_gt_bh
 #print axioms ShannonC7.c7_pow4_sandwich
