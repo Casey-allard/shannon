@@ -23,6 +23,7 @@ PENDING_MODULES = [
     "SheafAndSFTBarriers.lean",
     "ConicSubmultCollapse.lean",
     "Pow15to19Lower.lean",
+    "ContinuousTorusAndCatalytic.lean",
 ]
 
 
@@ -233,7 +234,7 @@ def check_numeric_consistency(clean_tex: str) -> tuple[list[str], int]:
     assert_lean_const("TandonLower.lean", "c7_lower_num_m1", "3258835618853760")
     assert_lean_const("PortfolioLower.lean", "c7_portfolio_num", "3258827798879807")
     assert_lean_const("FrontierLower.lean", "c7_lower_num", "3258822357711717")
-    assert_lean_const("ComplementLower.lean", "c7_compl_lower_num", "2036581869953041")
+    assert_lean_const("ComplementLower.lean", "c7_compl_lower_num", "2036699207167477")
 
     # Check rational upper bound in CubicBounds.lean and main.tex
     checks += 1
@@ -262,6 +263,9 @@ def check_numeric_consistency(clean_tex: str) -> tuple[list[str], int]:
         ("Pow15to19Lower.lean", r"1638223423\s*≤", "1638223423"),
         ("Pow15to19Lower.lean", r"5352795852\s*≤", "5352795852"),
         ("Pow15to19Lower.lean", r"23\s*≤", "23"),
+        ("ContinuousTorusAndCatalytic.lean", r"indepNum\s*=\s*14\b", "14"),
+        ("ContinuousTorusAndCatalytic.lean", r"13\s*≤", "13"),
+        ("ContinuousTorusAndCatalytic.lean", r"73\s*≤", "73"),
         ("Pow20Lower.lean", r"18184254657\s*≤", "18184254657"),
         ("ComplementLower.lean", r"35\s*≤", "35"),
     ]

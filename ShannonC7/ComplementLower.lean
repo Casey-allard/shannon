@@ -7,9 +7,9 @@ import ShannonC7.PortfolioLower
 Certifies:
 1. Direct `d = 5` witness (`35` words in `(C₇ᶜ)^⊠5`):
    `alpha_c7_compl_pow5_ge_35` and `c7_compl_lower_35 : (35 : ℝ) ^ (1 / 5 : ℝ) ≤ Θ(C₇ᶜ)`.
-2. Pure-kernel `PartGadget` construction on `(C₇ᶜ)^⊠5` with profile `(35, 1, 35, 23, 7, 5)`
+2. Pure-kernel `PartGadget` construction on `(C₇ᶜ)^⊠5` with profile `(35, 1, 35, 26, 5, 4)`
    extended to `d = 140`, certifying:
-   `c7_compl_lower_frontier : (2036581869953041 : ℝ) / (1000000000000000 : ℝ) ≤ shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ`,
+   `c7_compl_lower_frontier : (2036699207167477 : ℝ) / (1000000000000000 : ℝ) ≤ shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ`,
    strictly beating Bohman–Holzman (`17^(1/4) ≈ 2.030543`) and `35^(1/5) ≈ 2.036168`.
 
 Zero `sorry`, zero `native_decide`, zero `partial`; axioms strictly `{propext, Classical.choice, Quot.sound}`.
@@ -258,54 +258,54 @@ private def complBaseI : List (StrongPowV (ZMod 7) 5) :=
     (6, 3, 3, 4, 0, PUnit.unit)
   ]
 
-private def complBaseS0 : StrongPowV (ZMod 7) 5 := (1, 2, 3, 2, 4, PUnit.unit)
-private def complBaseQ0 : StrongPowV (ZMod 7) 5 := (3, 4, 1, 0, 6, PUnit.unit)
+private def complBaseS0 : StrongPowV (ZMod 7) 5 := (2, 4, 6, 3, 6, PUnit.unit)
+private def complBaseQ0 : StrongPowV (ZMod 7) 5 := (4, 6, 4, 1, 1, PUnit.unit)
 
 private def complBaseO : List (StrongPowV (ZMod 7) 5) :=
 [
-    (3, 5, 6, 1, 1, PUnit.unit),
-    (2, 3, 2, 2, 3, PUnit.unit),
-    (1, 1, 5, 3, 5, PUnit.unit),
-    (0, 6, 1, 4, 0, PUnit.unit),
-    (4, 0, 3, 1, 1, PUnit.unit),
-    (3, 5, 6, 2, 3, PUnit.unit),
-    (2, 3, 2, 3, 5, PUnit.unit),
-    (1, 1, 5, 4, 0, PUnit.unit),
-    (6, 4, 4, 6, 4, PUnit.unit),
-    (5, 1, 0, 3, 6, PUnit.unit),
-    (2, 2, 2, 6, 5, PUnit.unit),
-    (0, 5, 1, 1, 2, PUnit.unit),
-    (6, 3, 4, 2, 4, PUnit.unit),
-    (4, 3, 2, 3, 6, PUnit.unit),
-    (2, 6, 1, 5, 3, PUnit.unit),
-    (1, 4, 4, 6, 5, PUnit.unit),
-    (0, 2, 0, 0, 0, PUnit.unit),
-    (6, 0, 3, 1, 2, PUnit.unit),
-    (4, 2, 2, 0, 1, PUnit.unit),
-    (3, 0, 5, 6, 3, PUnit.unit),
-    (2, 5, 1, 0, 5, PUnit.unit),
-    (1, 3, 4, 1, 0, PUnit.unit),
-    (0, 1, 0, 2, 2, PUnit.unit)
+    (2, 3, 3, 6, 2, PUnit.unit),
+    (5, 5, 5, 2, 3, PUnit.unit),
+    (3, 6, 6, 0, 0, PUnit.unit),
+    (1, 0, 0, 5, 4, PUnit.unit),
+    (2, 3, 4, 4, 2, PUnit.unit),
+    (0, 4, 5, 2, 6, PUnit.unit),
+    (5, 5, 6, 0, 3, PUnit.unit),
+    (3, 6, 0, 5, 0, PUnit.unit),
+    (1, 0, 1, 3, 4, PUnit.unit),
+    (4, 2, 3, 6, 5, PUnit.unit),
+    (1, 3, 0, 4, 2, PUnit.unit),
+    (6, 4, 1, 2, 6, PUnit.unit),
+    (4, 5, 2, 0, 3, PUnit.unit),
+    (2, 6, 3, 5, 0, PUnit.unit),
+    (5, 1, 5, 1, 1, PUnit.unit),
+    (3, 2, 6, 6, 5, PUnit.unit),
+    (5, 3, 6, 6, 3, PUnit.unit),
+    (3, 4, 0, 4, 0, PUnit.unit),
+    (1, 5, 1, 2, 4, PUnit.unit),
+    (4, 0, 3, 5, 5, PUnit.unit),
+    (0, 2, 5, 1, 6, PUnit.unit),
+    (4, 3, 3, 4, 3, PUnit.unit),
+    (2, 4, 4, 2, 0, PUnit.unit),
+    (0, 5, 3, 0, 4, PUnit.unit),
+    (3, 0, 5, 3, 5, PUnit.unit),
+    (1, 1, 6, 1, 2, PUnit.unit)
   ]
 
 private def complBaseH : List (StrongPowV (ZMod 7) 5) :=
 [
-    (5, 2, 0, 6, 4, PUnit.unit),
-    (4, 0, 3, 0, 6, PUnit.unit),
-    (5, 2, 0, 0, 6, PUnit.unit),
-    (4, 6, 3, 4, 1, PUnit.unit),
-    (1, 0, 5, 0, 0, PUnit.unit),
-    (5, 5, 6, 2, 4, PUnit.unit),
-    (5, 4, 6, 6, 6, PUnit.unit)
+    (0, 0, 4, 3, 4, PUnit.unit),
+    (6, 6, 2, 0, 1, PUnit.unit),
+    (2, 1, 4, 3, 2, PUnit.unit),
+    (5, 6, 4, 5, 1, PUnit.unit),
+    (6, 1, 3, 3, 1, PUnit.unit)
   ]
 
 private def complBaseV : List (StrongPowV (ZMod 7) 5) :=
 [
-    (6, 4, 4, 5, 2, PUnit.unit),
-    (0, 6, 1, 5, 2, PUnit.unit),
-    (3, 4, 6, 5, 3, PUnit.unit),
-    (3, 1, 5, 4, 1, PUnit.unit),
-    (6, 6, 3, 3, 4, PUnit.unit)
+    (0, 4, 4, 4, 6, PUnit.unit),
+    (4, 2, 2, 1, 5, PUnit.unit),
+    (6, 2, 0, 6, 6, PUnit.unit),
+    (4, 3, 2, 1, 3, PUnit.unit)
   ]
 
 private theorem complBaseI_nodup : complBaseI.Nodup := nodup_of_pairwiseBool rfl
@@ -343,9 +343,9 @@ private def complProf0 : AsymProfile where
   a := 35
   b := 1
   c := 35
-  d := 23
-  h := 7
-  v := 5
+  d := 26
+  h := 5
+  v := 4
   hba := by decide
   hdhv := by decide
 
@@ -360,11 +360,11 @@ private theorem complNode0_profile : complNode0.asymProfile = complProf0 := by
         List.toFinset_card_of_nodup complBaseH_nodup,
         List.toFinset_card_of_nodup complBaseV_nodup]
     rfl
-  · change complBaseO.toFinset.card = 23
+  · change complBaseO.toFinset.card = 26
     rw [List.toFinset_card_of_nodup complBaseO_nodup]; rfl
-  · change complBaseH.toFinset.card = 7
+  · change complBaseH.toFinset.card = 5
     rw [List.toFinset_card_of_nodup complBaseH_nodup]; rfl
-  · change complBaseV.toFinset.card = 5
+  · change complBaseV.toFinset.card = 4
     rw [List.toFinset_card_of_nodup complBaseV_nodup]; rfl
 
 /-! ## 3. Shared `PartGadget` DAG Construction -/
@@ -408,7 +408,7 @@ private theorem complNode7_profile : complNode7.asymProfile = complProf7 := by
 
 /-! ## 4. Certified Pure-Kernel Complement Frontier Bound (`d = 140`) -/
 
-def complFrontierCard : ℕ := 17630403766597908028404660108047961464583300
+def complFrontierCard : ℕ := 17773182766527676262000236813691736098131128
 
 theorem complFrontierCard_eq : complProf7.a = complFrontierCard := rfl
 
@@ -422,7 +422,7 @@ theorem complFrontierCard_le_indepNum :
     rw [iso_indepNum_eq (strongPowCongr (isoCompl c7IsoCycleGraph) 140), strongPow_indepNum_eq_pi]
   omega
 
-def c7_compl_lower_num : ℕ := 2036581869953041
+def c7_compl_lower_num : ℕ := 2036699207167477
 def c7_compl_lower_den : ℕ := 1000000000000000
 
 theorem c7_compl_lower_den_pos : 0 < c7_compl_lower_den := by decide
@@ -432,7 +432,7 @@ theorem compl_frontier_pow_le :
   nat_pow_le_of_ble rfl
 
 /-- Certified pure-kernel complement frontier lower bound on `Θ(C₇ᶜ)`:
-`2036581869953041 / 1000000000000000 ≤ shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ`. -/
+`2036699207167477 / 1000000000000000 ≤ shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ`. -/
 theorem c7_compl_lower_frontier :
     (c7_compl_lower_num : ℝ) / (c7_compl_lower_den : ℝ) ≤
       shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ :=

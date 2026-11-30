@@ -510,6 +510,43 @@ example :
     23 ≤ ((ShannonC7.strongPowPi (SimpleGraph.cycleGraph 7) 2) ⊠ SimpleGraph.cycleGraph 5).indepNum :=
   ShannonC7.c7_pow2_prod_c5_lower
 
+-- 3.5d Continuous 7-Torus Equivalence & Exact Catalytic Capacities (ContinuousTorusAndCatalytic)
+example (m d : ℕ) (hm : 0 < m) :
+    (ShannonC7.strongPowPi (ShannonC7.circ7m m) d).indepNum =
+      (ShannonC7.strongPowPi (SimpleGraph.cycleGraph 7) d).indepNum :=
+  ShannonC7.circ7m_pow_indepNum_eq m d hm
+
+example (m : ℕ) (hm : 0 < m) :
+    ShannonC7.shannonCapacity (ShannonC7.circ7m m) =
+      ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7) :=
+  ShannonC7.circ7m_shannonCapacity_eq m hm
+
+example (d : ℕ) :
+    (∃ S : Finset (Fin d → ℝ),
+        ShannonC7.Torus7Packing S ∧
+          S.card = (ShannonC7.strongPowPi (SimpleGraph.cycleGraph 7) d).indepNum) ∧
+      (∀ S : Finset (Fin d → ℝ),
+        ShannonC7.Torus7Packing S →
+          S.card ≤ (ShannonC7.strongPowPi (SimpleGraph.cycleGraph 7) d).indepNum) :=
+  ShannonC7.continuous_torus7_exact_equivalence d
+
+example :
+    ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7 ⊠ (SimpleGraph.cycleGraph 7)ᶜ) = 7 :=
+  ShannonC7.c7_prod_compl_shannonCapacity_eq_seven
+
+example :
+    (SimpleGraph.cycleGraph 7 ⊠
+      ((SimpleGraph.cycleGraph 7)ᶜ ⊠ (SimpleGraph.cycleGraph 7)ᶜ)).indepNum = 14 :=
+  ShannonC7.alpha_c7_prod_compl_sq_eq_fourteen
+
+example :
+    13 ≤ (SimpleGraph.cycleGraph 7 ⊠ SimpleGraph.cycleGraph 9).indepNum :=
+  ShannonC7.alpha_c7_prod_c9_ge_thirteen
+
+example :
+    73 ≤ ((ShannonC7.strongPowPi (SimpleGraph.cycleGraph 7) 3) ⊠ SimpleGraph.cycleGraph 5).indepNum :=
+  ShannonC7.alpha_c7_pow3_prod_c5_ge_seventythree
+
 -- 3.5b Universal Obstruction & Barrier Exports (NonPerron, ComplementDuality, HigherOrderPartitionRank, SheafAndSFTBarriers)
 example (d : ℕ) (hd : 0 < d) : ¬ ShannonC7.IsPerronNumber (ShannonC7.lovaszThetaC7 ^ d) :=
   ShannonC7.lovaszThetaC7_pow_not_perron d hd
@@ -853,3 +890,12 @@ end E2EAudit
 #print axioms E2EAudit.audit_textbook_pow17_lower
 #print axioms E2EAudit.audit_textbook_pow18_lower
 #print axioms E2EAudit.audit_textbook_pow19_lower
+#print axioms ShannonC7.circ7m_pow_indepNum_eq
+#print axioms ShannonC7.circ7m_shannonCapacity_eq
+#print axioms ShannonC7.circ7m_lovasz_upper
+#print axioms ShannonC7.continuous_torus7_packing_le_indepNum
+#print axioms ShannonC7.continuous_torus7_exact_equivalence
+#print axioms ShannonC7.c7_prod_compl_shannonCapacity_eq_seven
+#print axioms ShannonC7.alpha_c7_prod_compl_sq_eq_fourteen
+#print axioms ShannonC7.alpha_c7_prod_c9_ge_thirteen
+#print axioms ShannonC7.alpha_c7_pow3_prod_c5_ge_seventythree

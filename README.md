@@ -16,7 +16,7 @@ Pure-kernel Lean `v4.32.2` / Mathlib `v4.32.2` formalization and live research r
 | Problem | Certified Lower Bound (Tier I Lean 4) | Certified Upper Bound (Tier I Lean 4) | Width | Status vs. Prior Literature |
 |---|---|---|---|---|
 | **$\Theta(C_7)$** | **`3258838151461088 / 10^15`** (`3.258838151461088`, `d=660`) | **`7*cos(pi/7)/(1+cos(pi/7))`** (`< 3317667207395 / 10^12`, `≈ 3.3176672073940958`) | `0.0588290559330078` | `+0.000972184677428` vs. Polak–Schrijver; beats BPZ v2 & Tandon |
-| **$\Theta(\overline{C_7})$** | **`2036581869953041 / 10^15`** (`2.036581869953041`, `d=140`) | **`1 + sec(pi/7)`** (`≈ 2.109916264175`) | `~0.073334` | Strictly beats Bohman–Holzman (`17^(1/4) ≈ 2.030543185`) |
+| **$\Theta(\overline{C_7})$** | **`2036699207167477 / 10^15`** (`2.036699207167477`, `d=140`) | **`1 + sec(pi/7)`** (`≈ 2.109916264175`) | `~0.073334` | Strictly beats Bohman–Holzman (`17^(1/4) ≈ 2.030543185`) |
 
 ### Finite-Power Frontier (`α(C_7^⊠d)`) — Tier I (Lean 4) vs. Tier II (Exact-Integer)
 
@@ -47,6 +47,7 @@ Pure-kernel Lean `v4.32.2` / Mathlib `v4.32.2` formalization and live research r
 
 | ID | Tier | Summary | Reference |
 |---|---|---|---|
+| `M15-TORUS-COMPL` | Tier I (Lean 4) | Continuous 7-torus open-cube equivalence (= alpha(C7^d) for all d>=1), Theta(C7 x C7^c)=7, alpha(C7^3 x C5)>=73, and upgraded d=140 C7^c lower record 2.036699207167477 | `ShannonC7/ContinuousTorusAndCatalytic.lean, ComplementLower.lean` |
 | `M14-POW15TO19-CAT` | Tier I (Lean 4) | Pure-kernel certification of d=15..19 records (49,496,279 .. 5,352,795,852) plus catalytic separation alpha(C7^2 x C5) >= 23 > 10*sqrt(5) | `ShannonC7/Pow15to19Lower.lean` |
 | `M13-ASYM-COP` | Tier I (Lean 4) | Asymmetric all-power copositive collapse (zero symmetry/cone/E2 assumptions): all k>=1 copositive forces Sym(M) in PSD or M in NN, whence F(C7)>=theta(C7) | `ShannonC7/ConicSubmultCollapse.lean` |
 | `S5-LAS2-C7POW3-4` | Tier III (Audited SDP) | Restricted Las_2(C7^3) (m_orb=55) drops to ~34.4552 (rate 3.2540 < W2-B); B4 YJM proves 1+theta(C7^4[N_bar(0)])=121.152196 > theta(C7)^4 | `BREAKTHROUGHS.md` |
@@ -58,7 +59,7 @@ Pure-kernel Lean `v4.32.2` / Mathlib `v4.32.2` formalization and live research r
 | `S4-FINITE-RECORDS` | Tier II (Exact-Int) | Sprint 4 relaxed QH/QV split-port records verified zero-float: d=8 (12,127), d=9 (39,660), d=11 (407,155), d=12 (1,352,834), d=13 (4,450,641), d=14 (14,555,236) | `BREAKTHROUGHS.md` |
 | `S4-OBSTRUCTIONS` | Tier III (Analytic/Exact) | Closed 3 Sprint 4 cracks: Shor/Lasserre theta_+ collapse on Gamma19_P0, z000=0 domination on G10A.X (7^10 vertices), and Schatten/numerical-radius/Krein obstructions | `paper/main.pdf` |
 
-- **Active Research Tracks:** Sprint 4 Cracks 1–3 (`CLOSED (Cracks 1-3 obstructed in Waves 1-2; 6 Tier-II finite-d records certified)`); Sprint 5 (`ACTIVE (Rounds 1-7 audited PASS across all 4 specialists; Asymmetric ConicSubmultCollapse certified in Lean 4; Rounds 4/7/8 underway)`)
+- **Active Research Tracks:** Sprint 4 Cracks 1–3 (`CLOSED (Cracks 1-3 obstructed in Waves 1-2; 6 Tier-II finite-d records certified)`); Sprint 5 (`MILESTONE M15 CERTIFIED (Continuous 7-torus equivalence, Theta(C7 x C7^c)=7, catalytic C7^3 x C5 >= 73, and C7^c >= 2.036699207167477)`)
 <!-- LIVE_STATS_END -->
 
 ## Certified Frontier (`ShannonC7/Main.lean`)

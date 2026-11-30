@@ -14,7 +14,7 @@ All entries strictly preserve **three-tier epistemic stratification**:
 | Target | Lower Bound (Tier I Lean 4) | Upper Bound (Tier I Lean 4) | Corridor Width | Prior Literature Comparison |
 |---|---|---|---|---|
 | **$\Theta(C_7)$** | **`3258838151461088 / 10^15`** (`3.258838151461088`, `d = 660`, `W2BLower.lean`) | **$\vartheta(C_7) = \frac{7\cos(\pi/7)}{1+\cos(\pi/7)}$** (`< 3317667207395 / 10^12`, `LovaszC7.lean` / `CubicBounds.lean`) | `~0.05882906` | `+0.00097218` over Polak–Schrijver (`367^(1/5)`); beats BPZ v2 (`3.258828`) & Tandon (`3.258833`) |
-| **$\Theta(\overline{C_7})$** | **`2036581869953041 / 10^15`** (`2.036581869953041`, `d = 140`, `ComplementLower.lean`) | **$1 + \sec(\pi/7)$** (`~2.109916264175`, `LovaszC7.lean`) | `~0.07333439` | Strictly beats Bohman–Holzman (`17^(1/4) ≈ 2.030543`) |
+| **$\Theta(\overline{C_7})$** | **`2036699207167477 / 10^15`** (`2.036699207167477`, `d = 140`, `ComplementLower.lean`) | **$1 + \sec(\pi/7)$** (`~2.109916264175`, `LovaszC7.lean`) | `~0.07321706` | Strictly beats Bohman–Holzman (`17^(1/4) ≈ 2.030543`) |
 
 ---
 
@@ -30,7 +30,7 @@ All entries strictly preserve **three-tier epistemic stratification**:
 | **M1 (`TandonLower`)** | Repo M1/M4 | `3258835618853760 / 10^15` | `620` | `+7.8200e-6` | Tier I (`c7_lower_m1`, beats BPZ v2 `3.258828` & Tandon `3.258833`) |
 | **M7 (`ParityPeakLower`)** | Repo M7 (`J10^{++}`) | `3258838085571675 / 10^15` | `660` | `+2.4667e-6` | Tier I (`shannon_capacity_c7_lower_parity_peak`, beats bundle `M_660`) |
 | **M9 (`W2BLower`)** | Repo M9 (`J10^W2B + J15^W2B`) | **`3258838151461088 / 10^15`** | **`660`** | **`+6.5889e-8`** | **Tier I (`shannon_capacity_c7_lower_w2b`, current certified frontier)** |
-| **Complement `C_7^c`** | Repo (`ComplementLower.lean`) | **`2036581869953041 / 10^15`** | **`140`** | **`+0.00603868` vs BH** | **Tier I (`c7_compl_lower_frontier`, beats $17^{1/4}$)** |
+| **Complement `C_7^c`** | Repo (`ComplementLower.lean`, M15) | **`2036699207167477 / 10^15`** | **`140`** | **`+0.00615602` vs BH** | **Tier I (`c7_compl_lower_frontier`, `(35,1,35,26,5,4)` beats $17^{1/4}$)** |
 
 ---
 
@@ -59,6 +59,10 @@ All entries strictly preserve **three-tier epistemic stratification**:
 | `19` | **`≥ 5,352,795,852`** (`Pow15to19Lower`) | `≥ 5,352,795,852` | `3.2511017520` | `s15SepP0` × `G4_exh` 41-bucket asymmetric `SepFamily` (`CP-SAT OPTIMAL`) | `c7_pow19_lower` (`Pow15to19Lower.lean`) |
 | `20` | **`≥ 18,184,254,657`** | `≥ 18,184,254,657` | `3.2582527857` | `+3,698,754` over $\Gamma_{15}^4$ (`49`-block `Gamma_19`) | `c7_pow20_lower` (`Pow20Lower.lean`) |
 | `C_7^2 ⊠ C_5` | **`≥ 23`** (`= 23` exact) | `= 23` (`> 10√5`) | `3.207119` ($/5^{1/4}$) | Exact catalytic strong-product separation verified in-kernel | `c7_pow2_prod_c5_lower` (`Pow15to19Lower.lean`) |
+| `C_7 ⊠ C_7^c` | **`Θ = 7`** (exact) | `Θ = 7` | `7` | Diagonal `7` matching Lovász product `ϑ(C₇)ϑ(C₇ᶜ) = 7` | `c7_prod_compl_shannonCapacity_eq_seven` (`ContinuousTorusAndCatalytic.lean`) |
+| `C_7 ⊠ (C_7^c)^2` | **`= 14`** (exact) | `= 14` | — | Catalytic `7 × 2` vs `ϑ < 15` | `alpha_c7_prod_compl_sq_eq_fourteen` (`ContinuousTorusAndCatalytic.lean`) |
+| `C_7 ⊠ C_9` | **`≥ 13`** | `13` | — | Exact catalytic jump over `3 × 4 = 12` | `alpha_c7_prod_c9_ge_thirteen` (`ContinuousTorusAndCatalytic.lean`) |
+| `C_7^3 ⊠ C_5` | **`≥ 73`** | `≥ 73` | — | Exceeds `33×2=66`, `23×3=69`, `10×7=70` | `alpha_c7_pow3_prod_c5_ge_seventythree` (`ContinuousTorusAndCatalytic.lean`) |
 
 ---
 
@@ -77,7 +81,10 @@ All entries strictly preserve **three-tier epistemic stratification**:
    - `tensor_closed_copositive_collapse` & `conic_family_collapse_c7_ge_lovasz`: any copositive cone family $\{\mathcal{K}_n \subseteq \mathcal{COP}_n\}$ containing $Z_{E_2}$ and closed under $Z_{E_2} \otimes \cdot$ collapses to $\mathcal{K}_n \subseteq \mathcal{PSD}_n$, forcing $F_{\mathcal{K}}(C_7) \ge \vartheta(C_7)$.
    - `tensor_power_copositive_iff`, `asymmetric_tensor_power_copositive_collapse`, & `c7_asymmetric_fitting_all_tensor_powers_copositive_ge_lovasz`: dropping all cone axioms, $Z_{E_2}$, **and matrix symmetry**, proves $(\forall k \ge 1, M^{\otimes k} \in \mathcal{COP}) \implies \operatorname{Sym}(M) \in \mathcal{PSD} \lor M \in \mathcal{NN}$ for any matrix $M \in \mathbb{R}^{n\times n}$ (equivalence with $\mathcal{PSD} \cup \mathcal{NN}$ when $M$ is symmetric), forcing $\vartheta(C_7) \le t$ for arbitrary asymmetric fitting matrices.
    - `a3_psd_plus_nn_copositive` & `a3_kronecker_not_copositive`: explicit $A_3 \in \mathcal{PSD}_3 + \mathcal{NN}_3$ failing copositivity at $A_3 \otimes A_3$ ($-1/3 < 0$ on the simplex).
-7. **Prior Core Obstructions (`StructuralBounds.lean`, `MinrankLower.lean`, `SlicePotentialBarrier.lean`, `AsymptoticSpectrumProbe.lean`):**
+7. **Continuous Real $7$-Torus Equivalence & Catalytic Capacities (`ContinuousTorusAndCatalytic.lean`, Milestone M15):**
+   - `circ7m_pow_indepNum_eq`, `circ7m_shannonCapacity_eq`, `continuous_torus7_exact_equivalence`: $\alpha_{\mathrm{cont}}(T_7^d; <2) = \alpha(C_7^{\boxtimes d})$ and $\Theta(G(7m, 2m-1)) = \Theta(C_7)$ for all $m, d \ge 1$.
+   - `c7_prod_compl_shannonCapacity_eq_seven` ($\Theta(C_7 \boxtimes \overline{C_7}) = 7$), `alpha_c7_prod_compl_sq_eq_fourteen` ($\alpha = 14$), `alpha_c7_prod_c9_ge_thirteen` ($\ge 13$), `alpha_c7_pow3_prod_c5_ge_seventythree` ($\ge 73$).
+8. **Prior Core Obstructions (`StructuralBounds.lean`, `MinrankLower.lean`, `SlicePotentialBarrier.lean`, `AsymptoticSpectrumProbe.lean`):**
    - Gilbert-32 $\vartheta'$ submultiplicativity failure, Haemers-27/Schläfli-27 Gate G3, Bukh–Cox $\mathcal{H}_f^{\mathbb{F}}(C_7) = 7/2$, universal-field $\operatorname{minrk}_{\mathbb{F}}(C_7^{\boxtimes 2}) \ge 12$ and $(C_7^{\boxtimes 3}) \ge 35$, `1/2` cyclic slice-potential barrier, projective-rank obstruction ($\ge 7/2$), and Schrijver collapse on $C_7^{\boxtimes d}$.
 
 ### 4.2 Cross-Disciplinary Analytic & Computational Closures (Sprints 1–4, Tier III)

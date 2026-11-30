@@ -34,6 +34,7 @@ import ShannonC7.HigherOrderPartitionRank
 import ShannonC7.SheafAndSFTBarriers
 import ShannonC7.ConicSubmultCollapse
 import ShannonC7.Pow15to19Lower
+import ShannonC7.ContinuousTorusAndCatalytic
 
 /-!
 # Shannon Capacity of the 7-Cycle (`ShannonC7.Main`)
@@ -90,7 +91,7 @@ capacity of the 7-cycle `SimpleGraph.cycleGraph 7`:
   - `c7_lower_frontier` (`FrontierLower`, `d = 220`): `c7_lower_num = 3258822357711717`
   - Strict hierarchy theorems `c7_lower_hierarchy`, `c7_lower_hierarchy_extended`, and `c7_lower_hierarchy_w2b`.
 - **Complement & odd-cycle generalizations:** `c7_compl_lower_frontier` (`d = 140`,
-  `c7_compl_lower_num = 2036581869953041 / 10^15`), `c7_compl_lower_gt_bh`,
+  `c7_compl_lower_num = 2036699207167477 / 10^15`), `c7_compl_lower_gt_bh`,
   `alpha_c7_compl_pow5_ge_35`, `c7_compl_lower_35`, `c7_compl_sandwich`,
   `c7_compl_sandwich_gt_bh`, `c5_shannonCapacity_eq_sqrt_five`, `oddCycle_upper_lovasz`.
 - **Open-problem propositions:** `OpenQuestion_StrictGap`, `OpenQuestion_ExactValue`.
@@ -155,7 +156,7 @@ theorem c7_lower_hierarchy_w2b :
     c7_lower_parity_peak_gt_m1, c7_lower_w2b_gt_parity_peak⟩
 
 /-- Canonical pure-kernel sandwich for the complement `C₇ᶜ` (`d = 140` `PartGadget` record):
-`2036581869953041 / 10^15 ≤ shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ ≤ 1 + (cos (π / 7))⁻¹`. -/
+`2036699207167477 / 10^15 ≤ shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ ≤ 1 + (cos (π / 7))⁻¹`. -/
 theorem c7_compl_sandwich :
     (c7_compl_lower_num : ℝ) / (c7_compl_lower_den : ℝ) ≤
       shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ ∧

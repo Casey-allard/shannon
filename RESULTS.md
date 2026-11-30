@@ -33,8 +33,8 @@ The remaining strict gap between our certified `d = 660` lower bound `3.25883815
   - `c5_shannonCapacity_eq_sqrt_five`: $\Theta(C_5) = \sqrt{5}$.
   - `oddCycle_upper_lovasz`: $\Theta(C_{2k+1}) \le \vartheta(C_{2k+1})$ for all $k \ge 1$.
   - `alpha_c7_compl_pow5_ge_35` & `c7_compl_lower_35`: $\alpha(\overline{C_7}^{\boxtimes 5}) \ge 35$ and $35^{1/5} \le \Theta(\overline{C_7})$ ($\approx 2.036168005$).
-  - `c7_compl_lower_frontier` & `c7_compl_sandwich` ($d = 140$ `PartGadget` witness `complFrontierCard`):
-    $$\frac{2036581869953041}{1000000000000000} = 2.036581869953041 \;\le\; \Theta(\overline{C_7}) \;\le\; 1 + \sec(\pi/7),$$
+  - `c7_compl_lower_frontier` & `c7_compl_sandwich` ($d = 140$ `PartGadget` witness `complFrontierCard`, profile `(35, 1, 35, 26, 5, 4)`):
+    $$\frac{2036699207167477}{1000000000000000} = 2.036699207167477 \;\le\; \Theta(\overline{C_7}) \;\le\; 1 + \sec(\pi/7),$$
     with `c7_compl_lower_gt_bh` / `c7_compl_sandwich_gt_bh` proving strict improvement over Bohman–Holzman (`17^(1/4) ≈ 2.030543185`) and `c7_compl_lower_gt_35` proving strict improvement over $35^{1/5}$.
 - **Structural, Exact & Barrier Theorems** (`ShannonC7/StructuralBounds.lean` — 107 public declarations):
   - **General odd-cycle squares:** `oddCycle_pow2_indepNum` and `oddCycle_pow2_indepNum_eq_div` prove $\alpha(C_{2k+1}^{\boxtimes 2}) = k^2 + \lfloor k/2 \rfloor = \lfloor k(2k+1)/2 \rfloor$ for all $k \ge 1$ (`1, 5, 10, 18, 27` for $k=1..5$).
@@ -60,6 +60,9 @@ The remaining strict gap between our certified `d = 660` lower bound `3.25883815
   - `tensor_closed_copositive_collapse`, `conic_family_collapse_ge_lovasz`, and `conic_family_collapse_c7_ge_lovasz` prove that any conic family $\mathcal{K}_n \subseteq \mathcal{COP}_n$ containing $Z_{E_2} = 2I_2 - J_2$ and closed under $Z_{E_2} \otimes \cdot$ forces $\mathcal{K}_n \subseteq \mathcal{PSD}_n$, collapsing $F_{\mathcal{K}}(C_7) \ge \vartheta(C_7)$.
   - `tensor_power_copositive_iff` and `c7_fitting_all_tensor_powers_copositive_ge_lovasz` remove all cone axioms and $Z_{E_2}$ assumptions, proving for any real symmetric matrix $M$: $(\forall k \ge 1, M^{\otimes k} \in \mathcal{COP}) \iff M \in \mathcal{PSD} \cup \mathcal{NN}$, whence any fitting slack $Z = M - J$ of $C_7$ with all tensor powers copositive satisfies $\vartheta(C_7) \le t$.
   - `asymmetric_tensor_power_copositive_collapse` and `c7_asymmetric_fitting_all_tensor_powers_copositive_ge_lovasz` drop even matrix symmetry (`M.IsSymm`), proving for **every** square matrix $M \in \mathbb{R}^{n\times n}$ that all-power copositivity of $M^{\otimes k}$ ($k \ge 1$) forces $\operatorname{Sym}(M) \in \mathcal{PSD}_n \lor M \in \mathcal{NN}_n$, collapsing arbitrary asymmetric fitting slacks on $C_7$ to $\vartheta(C_7) \le t$; `a3_psd_plus_nn_copositive` and `a3_kronecker_not_copositive` exhibit $A_3 \in \mathcal{PSD}_3 + \mathcal{NN}_3$ failing copositivity at $A_3 \otimes A_3$ ($-1/3 < 0$ on the simplex).
+- **Continuous Real $7$-Torus Equivalence & Exact Catalytic Capacities (`ShannonC7/ContinuousTorusAndCatalytic.lean`):**
+  - `circ7m_pow_indepNum_eq`, `circ7m_shannonCapacity_eq`, `circ7m_lovasz_upper`, and `continuous_torus7_exact_equivalence` prove that for every rational subgrid $G(7m, 2m-1)$ ($m \ge 1$) and for continuous open-`2` cube packings on $[0, 7)^d$, $\alpha_{\mathrm{cont}}(T_7^d; <2) = \alpha(C_7^{\boxtimes d})$ and $\Theta(G(7m, 2m-1)) = \Theta(C_7)$ for all $m, d \ge 1$.
+  - `c7_prod_compl_shannonCapacity_eq_seven` proves exact $\Theta(C_7 \boxtimes \overline{C_7}) = 7$; `alpha_c7_prod_compl_sq_eq_fourteen` proves exact $\alpha(C_7 \boxtimes \overline{C_7}^{\boxtimes 2}) = 14$; `alpha_c7_prod_c9_ge_thirteen` proves $\alpha(C_7 \boxtimes C_9) \ge 13$; and `alpha_c7_pow3_prod_c5_ge_seventythree` proves $\alpha(C_7^{\boxtimes 3} \boxtimes C_5) \ge 73$.
 
 ### 2.3 Exact Finite Powers & Finite-Power Upper Bounds
 | Power $d$ | Lean 4 Certified Result | Primary Declaration(s) |
@@ -80,6 +83,10 @@ The remaining strict gap between our certified `d = 660` lower bound `3.25883815
 | 19 | $\alpha(C_7^{\boxtimes 19}) \ge 5{,}352{,}795{,}852$ | `alpha_c7_pow19_ge_5352795852`, `c7_pow19_lower` (`Pow15to19Lower.lean`) |
 | 20 | $\alpha(C_7^{\boxtimes 20}) \ge 18{,}184{,}254{,}657$ | `alpha_c7_pow20_ge_18184254657`, `c7_pow20_lower` (`Pow20Lower.lean`) |
 | $C_7^{\boxtimes 2} \boxtimes C_5$ | $\alpha(C_7^{\boxtimes 2} \boxtimes C_5) \ge 23 > 10\sqrt{5}$ | `alpha_c7_pow2_prod_c5_ge_23`, `c7_pow2_prod_c5_lower` (`Pow15to19Lower.lean`) |
+| $C_7 \boxtimes \overline{C_7}$ | $\Theta(C_7 \boxtimes \overline{C_7}) = 7$ (exact) | `c7_prod_compl_shannonCapacity_eq_seven` (`ContinuousTorusAndCatalytic.lean`) |
+| $C_7 \boxtimes \overline{C_7}^{\boxtimes 2}$ | $\alpha(C_7 \boxtimes \overline{C_7}^{\boxtimes 2}) = 14$ (exact) | `alpha_c7_prod_compl_sq_eq_fourteen` (`ContinuousTorusAndCatalytic.lean`) |
+| $C_7 \boxtimes C_9$ | $\alpha(C_7 \boxtimes C_9) \ge 13$ | `alpha_c7_prod_c9_ge_thirteen` (`ContinuousTorusAndCatalytic.lean`) |
+| $C_7^{\boxtimes 3} \boxtimes C_5$ | $\alpha(C_7^{\boxtimes 3} \boxtimes C_5) \ge 73$ | `alpha_c7_pow3_prod_c5_ge_seventythree` (`ContinuousTorusAndCatalytic.lean`) |
 | $4 \to 5$ | $\alpha(C_7^{\boxtimes 4}) \le k \implies \alpha(C_7^{\boxtimes 5}) \le \lfloor 7k/2 \rfloor$ | `alpha_c7_pow5_le_of_pow4`, `alpha_c7_pow5_le_392_of_pow4_le_112`, `alpha_c7_pow5_le_388_of_pow4_le_111` |
 
 `AlphaC7Quad.lean` certifies `alpha_c7_pow4_le_114` and `alpha_c7_pow5_le_399` in the pure Lean 4 kernel via the 33-band `c7QuadIsoPi` reduction, `BitStream60` SWAR CSP (`checkCspBS_sound`), and Orbit `#206` (`|Stab|=3`) dihedral symmetry (`QuadSlices.pop_le_114`).
