@@ -12,7 +12,7 @@ namespace ShannonC7.Tests
 
 -- 1. Main.lean upgraded sandwiches & hierarchy contracts
 example :
-    (ShannonC7.c7_lower_num_s3b : ℝ) / (ShannonC7.c7_lower_den_s3b : ℝ) ≤
+    (ShannonC7.c7_lower_num_w18 : ℝ) / (ShannonC7.c7_lower_den_w18 : ℝ) ≤
       ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7) ∧
     ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7) ≤ ShannonC7.lovaszThetaC7 :=
   ShannonC7.c7_shannonCapacity_sandwich
@@ -56,6 +56,21 @@ example :
     (ShannonC7.c7_lower_num_w2b : ℝ) / (ShannonC7.c7_lower_den_w2b : ℝ) <
       (ShannonC7.c7_lower_num_s3b : ℝ) / (ShannonC7.c7_lower_den_s3b : ℝ) :=
   ShannonC7.c7_lower_hierarchy_s3b
+
+example :
+    (ShannonC7.c7_lower_num : ℝ) / (ShannonC7.c7_lower_den : ℝ) <
+      (ShannonC7.c7_portfolio_num : ℝ) / (ShannonC7.c7_portfolio_den : ℝ) ∧
+    (ShannonC7.c7_portfolio_num : ℝ) / (ShannonC7.c7_portfolio_den : ℝ) <
+      (ShannonC7.c7_lower_num_m1 : ℝ) / (ShannonC7.c7_lower_den_m1 : ℝ) ∧
+    (ShannonC7.c7_lower_num_m1 : ℝ) / (ShannonC7.c7_lower_den_m1 : ℝ) <
+      (ShannonC7.c7_lower_num_parity_peak : ℝ) / (ShannonC7.c7_lower_den_parity_peak : ℝ) ∧
+    (ShannonC7.c7_lower_num_parity_peak : ℝ) / (ShannonC7.c7_lower_den_parity_peak : ℝ) <
+      (ShannonC7.c7_lower_num_w2b : ℝ) / (ShannonC7.c7_lower_den_w2b : ℝ) ∧
+    (ShannonC7.c7_lower_num_w2b : ℝ) / (ShannonC7.c7_lower_den_w2b : ℝ) <
+      (ShannonC7.c7_lower_num_s3b : ℝ) / (ShannonC7.c7_lower_den_s3b : ℝ) ∧
+    (ShannonC7.c7_lower_num_s3b : ℝ) / (ShannonC7.c7_lower_den_s3b : ℝ) <
+      (ShannonC7.c7_lower_num_w18 : ℝ) / (ShannonC7.c7_lower_den_w18 : ℝ) :=
+  ShannonC7.c7_lower_hierarchy_w18
 
 example :
     (ShannonC7.c7_compl_lower_num : ℝ) / (ShannonC7.c7_compl_lower_den : ℝ) ≤
@@ -250,6 +265,12 @@ example (d : ℕ) :
 #print axioms ShannonC7.c7_lower_s3b_gt_w2b
 #print axioms ShannonC7.c7_lower_s3b_sharp
 #print axioms ShannonC7.c7_lower_hierarchy_s3b
+#print axioms ShannonC7.c7_lower_num_w18
+#print axioms ShannonC7.c7_lower_den_w18
+#print axioms ShannonC7.shannon_capacity_c7_lower_w18
+#print axioms ShannonC7.c7_lower_w18_gt_s3b
+#print axioms ShannonC7.c7_lower_w18_sharp
+#print axioms ShannonC7.c7_lower_hierarchy_w18
 #print axioms ShannonC7.c7_compl_sandwich
 #print axioms ShannonC7.c7_compl_sandwich_gt_bh
 #print axioms ShannonC7.c7_pow4_sandwich
