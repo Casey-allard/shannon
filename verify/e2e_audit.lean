@@ -591,6 +591,19 @@ example : ¬ ShannonC7.IsCopositiveMatrix
     (Matrix.kroneckerMap (· * ·) (Matrix.of ShannonC7.A3) (Matrix.of ShannonC7.A3)) :=
   ShannonC7.a3_kronecker_not_copositive
 
+example {V : Type*} [Fintype V] (M : Matrix V V ℝ)
+    (hpow : ∀ k : ℕ, 1 ≤ k → ShannonC7.IsCopositivePower M k) :
+    (ShannonC7.symmPartMatrix M).PosSemidef ∨ ∀ i j : V, 0 ≤ M i j :=
+  ShannonC7.asymmetric_tensor_power_copositive_collapse M hpow
+
+example (M : Matrix (Fin 7) (Fin 7) ℝ) (t : ℝ)
+    (hM_diag : ∀ i : Fin 7, M i i ≤ t)
+    (hM_nonadj : ∀ i j : Fin 7, i ≠ j → ¬ (SimpleGraph.cycleGraph 7).Adj i j → M i j = 0)
+    (hpow : ∀ k : ℕ, 1 ≤ k →
+      ShannonC7.IsCopositivePower (M - Matrix.of (fun _ _ : Fin 7 => (1 : ℝ))) k) :
+    ShannonC7.lovaszThetaC7 ≤ t :=
+  ShannonC7.c7_asymmetric_fitting_all_tensor_powers_copositive_ge_lovasz M t hM_diag hM_nonadj hpow
+
 example (k : ℕ) (hk : 1 ≤ k) :
     (ShannonC7.strongPowPi (SimpleGraph.cycleGraph (2 * k + 1)) 2).indepNum =
       k ^ 2 + k / 2 :=
@@ -790,5 +803,7 @@ end E2EAudit
 #print axioms ShannonC7.conic_family_collapse_c7_ge_lovasz
 #print axioms ShannonC7.tensor_power_copositive_iff
 #print axioms ShannonC7.c7_fitting_all_tensor_powers_copositive_ge_lovasz
+#print axioms ShannonC7.asymmetric_tensor_power_copositive_collapse
+#print axioms ShannonC7.c7_asymmetric_fitting_all_tensor_powers_copositive_ge_lovasz
 #print axioms ShannonC7.a3_psd_plus_nn_copositive
 #print axioms ShannonC7.a3_kronecker_not_copositive

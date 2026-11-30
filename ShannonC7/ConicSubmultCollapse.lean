@@ -34,6 +34,12 @@ Consequently, no `⊗`-closed copositive conic relaxation containing `Z_E2` can 
    axioms and `Z_{E_2} ∈ K_2`, every symmetric fitting slack `Z = M - J` on a non-complete
    graph whose tensor powers are all copositive satisfies `Z.PosSemidef`, hence
    `lovaszTheta G ≤ t` (and `lovaszThetaC7 ≤ t` on `C₇`).
+5. `symmPartMatrix`, `asymmetric_tensor_power_copositive_collapse`,
+   `asymmetric_fitting_all_tensor_powers_copositive_ge_lovasz`, &
+   `c7_asymmetric_fitting_all_tensor_powers_copositive_ge_lovasz` (Round 5 asymmetric
+   extension): removes the symmetry assumption `M.IsSymm` completely, proving that for any
+   arbitrary real matrix `M : Matrix V V ℝ`, all-power copositivity implies
+   `(symmPartMatrix M).PosSemidef ∨ (∀ i j, 0 ≤ M i j)`.
 -/
 
 namespace ShannonC7
@@ -870,6 +876,649 @@ theorem c7_fitting_all_tensor_powers_copositive_ge_lovasz
   have hnadj : ¬ (SimpleGraph.cycleGraph 7).Adj 0 2 := by decide
   have h := (fitting_all_tensor_powers_copositive_ge_lovasz (SimpleGraph.cycleGraph 7)
     hne hnadj M t hM_symm hM_diag hM_nonadj hpow).2
+  rwa [lovaszTheta_c7_eq] at h
+
+/-! ## 5. Asymmetric Tensor-Power Copositive Collapse (Removing `M.IsSymm`) -/
+
+/-- Symmetric part `(M + Mᵀ) / 2` of an arbitrary matrix `M : Matrix V V ℝ`. -/
+noncomputable def symmPartMatrix {V : Type*} (M : Matrix V V ℝ) : Matrix V V ℝ :=
+  Matrix.of fun i j => (M i j + M j i) / 2
+
+theorem symmPartMatrix_isSymm {V : Type*} (M : Matrix V V ℝ) :
+    (symmPartMatrix M).IsSymm :=
+  Matrix.IsSymm.ext fun i j => by simp [symmPartMatrix, add_comm]
+
+theorem symmPartMatrix_quadForm {V : Type*} [Fintype V] (M : Matrix V V ℝ) (x : V → ℝ) :
+    (∑ i : V, ∑ j : V, x i * (symmPartMatrix M) i j * x j) =
+      ∑ i : V, ∑ j : V, x i * M i j * x j := by
+  have hsplit :
+      (∑ i : V, ∑ j : V, x i * (symmPartMatrix M) i j * x j) =
+        ((∑ i : V, ∑ j : V, x i * M i j * x j) +
+          (∑ i : V, ∑ j : V, x i * M j i * x j)) / 2 := by
+    simp only [symmPartMatrix, Matrix.of_apply]
+    rw [← Finset.sum_add_distrib, Finset.sum_div]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [← Finset.sum_add_distrib, Finset.sum_div]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    ring
+  have hswap :
+      (∑ i : V, ∑ j : V, x i * M j i * x j) =
+        ∑ i : V, ∑ j : V, x i * M i j * x j := by
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+  rw [hsplit, hswap]
+  ring
+
+private lemma avg_pow_le_pow_avg {X Y : ℝ} (hX : 0 ≤ X) (hY : 0 ≤ Y) :
+    ∀ m : ℕ, ((X + Y) / 2) ^ m ≤ (X ^ m + Y ^ m) / 2
+  | 0 => by simp
+  | m + 1 => by
+      have ih := avg_pow_le_pow_avg hX hY m
+      have hmid : 0 ≤ (X + Y) / 2 := by linarith
+      have hmul : ((X + Y) / 2) ^ (m + 1) ≤ ((X ^ m + Y ^ m) / 2) * ((X + Y) / 2) := by
+        rw [pow_succ]
+        exact mul_le_mul_of_nonneg_right ih hmid
+      have hcheb : 0 ≤ (X ^ m - Y ^ m) * (X - Y) := by
+        rcases le_total X Y with hXY | hYX
+        · have hpow : X ^ m ≤ Y ^ m := pow_le_pow_left₀ hX hXY m
+          exact mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr hpow) (sub_nonpos.mpr hXY)
+        · have hpow : Y ^ m ≤ X ^ m := pow_le_pow_left₀ hY hYX m
+          exact mul_nonneg (sub_nonneg.mpr hpow) (sub_nonneg.mpr hYX)
+      have halg : ((X ^ m + Y ^ m) / 2) * ((X + Y) / 2) ≤ (X ^ (m + 1) + Y ^ (m + 1)) / 2 := by
+        have hid :
+            (X ^ (m + 1) + Y ^ (m + 1)) / 2 - ((X ^ m + Y ^ m) / 2) * ((X + Y) / 2) =
+              ((X ^ m - Y ^ m) * (X - Y)) / 4 := by
+          rw [pow_succ, pow_succ]
+          ring
+        linarith
+      exact hmul.trans halg
+
+private lemma two_pow_sum_ge_two_avg_pow (c₁ c₂ : ℝ) (m : ℕ) :
+    2 * ((c₁ + c₂) / 2) ^ (2 * m) ≤ c₁ ^ (2 * m) + c₂ ^ (2 * m) := by
+  have hsq : ((c₁ + c₂) / 2) ^ 2 ≤ (c₁ ^ 2 + c₂ ^ 2) / 2 := by
+    nlinarith [sq_nonneg (c₁ - c₂)]
+  have hpow1 : (((c₁ + c₂) / 2) ^ 2) ^ m ≤ ((c₁ ^ 2 + c₂ ^ 2) / 2) ^ m :=
+    pow_le_pow_left₀ (sq_nonneg _) hsq m
+  have hpow2 : ((c₁ ^ 2 + c₂ ^ 2) / 2) ^ m ≤ ((c₁ ^ 2) ^ m + (c₂ ^ 2) ^ m) / 2 :=
+    avg_pow_le_pow_avg (sq_nonneg c₁) (sq_nonneg c₂) m
+  have h_le : ((c₁ + c₂) / 2) ^ (2 * m) ≤ (c₁ ^ (2 * m) + c₂ ^ (2 * m)) / 2 := by
+    rw [pow_mul, pow_mul, pow_mul]
+    exact hpow1.trans hpow2
+  linarith
+
+private lemma tensor_split_bilinear {V : Type*} [Fintype V] (M : Matrix V V ℝ)
+    {d m2 : ℕ}
+    (P Q : (Fin d → V) → ℝ) (X Y : (Fin m2 → V) → ℝ) :
+    (∑ s : Fin (d + m2) → V, ∑ t : Fin (d + m2) → V,
+        (P (fun i => s (Fin.castAdd m2 i)) * X (fun j => s (Fin.natAdd d j))) *
+        (∏ p : Fin (d + m2), M (s p) (t p)) *
+        (Q (fun i => t (Fin.castAdd m2 i)) * Y (fun j => t (Fin.natAdd d j)))) =
+      (∑ s₁ : Fin d → V, ∑ t₁ : Fin d → V,
+          P s₁ * (∏ p : Fin d, M (s₁ p) (t₁ p)) * Q t₁) *
+        (∑ s₂ : Fin m2 → V, ∑ t₂ : Fin m2 → V,
+          X s₂ * (∏ q : Fin m2, M (s₂ q) (t₂ q)) * Y t₂) := by
+  let e : (Fin d → V) × (Fin m2 → V) ≃ (Fin (d + m2) → V) :=
+    { toFun := fun p => Fin.addCases p.1 p.2
+      invFun := fun s => (fun i => s (Fin.castAdd m2 i), fun j => s (Fin.natAdd d j))
+      left_inv := fun ⟨s₁, s₂⟩ => by
+        ext k
+        · simp
+        · simp
+      right_inv := fun s => by
+        ext k
+        refine Fin.addCases (fun i => by simp) (fun j => by simp) k }
+  have he_left : ∀ s₁ s₂ i, e (s₁, s₂) (Fin.castAdd m2 i) = s₁ i := fun s₁ s₂ i => by simp [e]
+  have he_right : ∀ s₁ s₂ j, e (s₁, s₂) (Fin.natAdd d j) = s₂ j := fun s₁ s₂ j => by simp [e]
+  have hprod : ∀ s₁ t₁ : Fin d → V, ∀ s₂ t₂ : Fin m2 → V,
+      (∏ p : Fin (d + m2), M (e (s₁, s₂) p) (e (t₁, t₂) p)) =
+        (∏ p : Fin d, M (s₁ p) (t₁ p)) * (∏ q : Fin m2, M (s₂ q) (t₂ q)) := by
+    intro s₁ t₁ s₂ t₂
+    rw [Fin.prod_univ_add]
+    congr 1
+    · refine Finset.prod_congr rfl fun i _ => ?_
+      rw [he_left, he_left]
+    · refine Finset.prod_congr rfl fun j _ => ?_
+      rw [he_right, he_right]
+  rw [← Equiv.sum_comp e]
+  simp_rw [← Equiv.sum_comp e]
+  rw [Fintype.sum_prod_type]
+  simp_rw [Fintype.sum_prod_type]
+  calc ∑ s₁ : Fin d → V, ∑ s₂ : Fin m2 → V, ∑ t₁ : Fin d → V, ∑ t₂ : Fin m2 → V,
+          (P (fun i => e (s₁, s₂) (Fin.castAdd m2 i)) *
+            X (fun j => e (s₁, s₂) (Fin.natAdd d j))) *
+          (∏ p : Fin (d + m2), M (e (s₁, s₂) p) (e (t₁, t₂) p)) *
+          (Q (fun i => e (t₁, t₂) (Fin.castAdd m2 i)) *
+            Y (fun j => e (t₁, t₂) (Fin.natAdd d j)))
+      = ∑ s₁ : Fin d → V, ∑ s₂ : Fin m2 → V, ∑ t₁ : Fin d → V, ∑ t₂ : Fin m2 → V,
+          (P s₁ * (∏ p : Fin d, M (s₁ p) (t₁ p)) * Q t₁) *
+            (X s₂ * (∏ q : Fin m2, M (s₂ q) (t₂ q)) * Y t₂) := by
+          refine Finset.sum_congr rfl fun s₁ _ => Finset.sum_congr rfl fun s₂ _ =>
+            Finset.sum_congr rfl fun t₁ _ => Finset.sum_congr rfl fun t₂ _ => ?_
+          simp_rw [he_left, he_right, hprod]
+          ring
+    _ = ∑ s₁ : Fin d → V, ∑ t₁ : Fin d → V, ∑ s₂ : Fin m2 → V, ∑ t₂ : Fin m2 → V,
+          (P s₁ * (∏ p : Fin d, M (s₁ p) (t₁ p)) * Q t₁) *
+            (X s₂ * (∏ q : Fin m2, M (s₂ q) (t₂ q)) * Y t₂) := by
+          refine Finset.sum_congr rfl fun s₁ _ => ?_
+          rw [Finset.sum_comm]
+    _ = (∑ s₁ : Fin d → V, ∑ t₁ : Fin d → V, P s₁ * (∏ p : Fin d, M (s₁ p) (t₁ p)) * Q t₁) *
+          (∑ s₂ : Fin m2 → V, ∑ t₂ : Fin m2 → V,
+            X s₂ * (∏ q : Fin m2, M (s₂ q) (t₂ q)) * Y t₂) := by
+          rw [Finset.sum_mul]
+          refine Finset.sum_congr rfl fun s₁ _ => ?_
+          rw [Finset.sum_mul]
+          refine Finset.sum_congr rfl fun t₁ _ => ?_
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl fun s₂ _ => ?_
+          rw [Finset.mul_sum]
+
+private lemma asymmetric_neg_witness_of_head {V : Type*} [Fintype V]
+    (M : Matrix V V ℝ)
+    (hpow : ∀ k : ℕ, 1 ≤ k → IsCopositivePower M k)
+    {d : ℕ} (hd : 1 ≤ d) (P Q : (Fin d → V) → ℝ)
+    (hP_nn : ∀ s, 0 ≤ P s) (hQ_nn : ∀ s, 0 ≤ Q s)
+    {d_pp d_qq d_pq d_qp : ℝ}
+    (h_pp : (∑ s : Fin d → V, ∑ t : Fin d → V, P s * (∏ p : Fin d, M (s p) (t p)) * P t) = d_pp)
+    (h_qq : (∑ s : Fin d → V, ∑ t : Fin d → V, Q s * (∏ p : Fin d, M (s p) (t p)) * Q t) = d_qq)
+    (h_pq : (∑ s : Fin d → V, ∑ t : Fin d → V, P s * (∏ p : Fin d, M (s p) (t p)) * Q t) = d_pq)
+    (h_qp : (∑ s : Fin d → V, ∑ t : Fin d → V, Q s * (∏ p : Fin d, M (s p) (t p)) * P t) = d_qp)
+    (h_neg_sum : d_pq + d_qp < 0)
+    (vp vm : V → ℝ) (hvp_nn : ∀ p, 0 ≤ vp p) (hvm_nn : ∀ p, 0 ≤ vm p)
+    {a b c₁ c₂ : ℝ}
+    (ha : (∑ p : V, ∑ q : V, vp p * M p q * vp q) = a)
+    (hb : (∑ p : V, ∑ q : V, vm p * M p q * vm q) = b)
+    (hc₁ : (∑ p : V, ∑ q : V, vp p * M p q * vm q) = c₁)
+    (hc₂ : (∑ p : V, ∑ q : V, vm p * M p q * vp q) = c₂)
+    (ha_nn : 0 ≤ a) (hb_nn : 0 ≤ b)
+    (hc_pos : 0 < (c₁ + c₂) / 2)
+    (hab_lt_c2 : a * b < ((c₁ + c₂) / 2) ^ 2) :
+    False := by
+  let δS : ℝ := -(d_pq + d_qp) / 2
+  have hδS_pos : 0 < δS := by dsimp only [δS]; linarith
+  have hd_pp_nn : 0 ≤ d_pp := h_pp ▸ hpow d hd P hP_nn
+  have hd_qq_nn : 0 ≤ d_qq := h_qq ▸ hpow d hd Q hQ_nn
+  let Ddiag : ℝ := d_pp + d_qq
+  have hDdiag_nn : 0 ≤ Ddiag := add_nonneg hd_pp_nn hd_qq_nn
+  let c : ℝ := (c₁ + c₂) / 2
+  have havg_ineq : ∀ m : ℕ, 2 * c ^ (2 * m) ≤ c₁ ^ (2 * m) + c₂ ^ (2 * m) :=
+    fun m => two_pow_sum_ge_two_avg_pow c₁ c₂ m
+  have hcontra : ∃ (m : ℕ) (lam mu : ℝ), 1 ≤ m ∧ 0 ≤ lam ∧ 0 ≤ mu ∧
+      Ddiag * (lam ^ 2 * a ^ (2 * m) + mu ^ 2 * b ^ (2 * m)) -
+        2 * δS * (lam * mu * (c₁ ^ (2 * m) + c₂ ^ (2 * m))) < 0 := by
+    by_cases hab0 : a * b = 0
+    · rcases mul_eq_zero.mp hab0 with ha0 | hb0
+      · have hc2 : 2 * c ^ 2 ≤ c₁ ^ 2 + c₂ ^ 2 := by simpa using havg_ineq 1
+        have hpos2 : 0 < c ^ 2 := sq_pos_of_pos hc_pos
+        have hcc_pos : 0 < c₁ ^ 2 + c₂ ^ 2 := by linarith
+        let eps : ℝ := if Ddiag * b ^ 2 = 0 then 1 else (δS * (c₁ ^ 2 + c₂ ^ 2)) / (Ddiag * b ^ 2)
+        have heps_pos : 0 < eps := by
+          dsimp only [eps]
+          split_ifs with h0
+          · exact zero_lt_one
+          · have hdb_pos : 0 < Ddiag * b ^ 2 :=
+              lt_of_le_of_ne (mul_nonneg hDdiag_nn (sq_nonneg b)) (Ne.symm h0)
+            exact div_pos (by positivity) hdb_pos
+        refine ⟨1, 1, eps, le_refl 1, zero_le_one, heps_pos.le, ?_⟩
+        rw [ha0]
+        by_cases h0 : Ddiag * b ^ 2 = 0
+        · have h1 : Ddiag * (1 ^ 2 * 0 ^ (2 * 1) + eps ^ 2 * b ^ (2 * 1)) = 0 := by
+            calc Ddiag * (1 ^ 2 * 0 ^ (2 * 1) + eps ^ 2 * b ^ (2 * 1))
+                = eps ^ 2 * (Ddiag * b ^ 2) := by ring
+              _ = 0 := by rw [h0, mul_zero]
+          rw [h1, zero_sub]
+          have h2 : 0 < 2 * δS * (1 * eps * (c₁ ^ (2 * 1) + c₂ ^ (2 * 1))) := by
+            simp only [mul_one, one_mul]
+            exact mul_pos (by positivity) (mul_pos heps_pos hcc_pos)
+          linarith
+        · have hdb_pos : 0 < Ddiag * b ^ 2 :=
+            lt_of_le_of_ne (mul_nonneg hDdiag_nn (sq_nonneg b)) (Ne.symm h0)
+          have heps_eq : eps = (δS * (c₁ ^ 2 + c₂ ^ 2)) / (Ddiag * b ^ 2) := by
+            simp [eps, h0]
+          have hterm1 : Ddiag * (1 ^ 2 * 0 ^ (2 * 1) + eps ^ 2 * b ^ (2 * 1)) =
+              eps * (δS * (c₁ ^ 2 + c₂ ^ 2)) := by
+            calc Ddiag * (1 ^ 2 * 0 ^ (2 * 1) + eps ^ 2 * b ^ (2 * 1))
+                = eps * (eps * (Ddiag * b ^ 2)) := by ring
+              _ = eps * (δS * (c₁ ^ 2 + c₂ ^ 2)) := by
+                  rw [heps_eq, div_mul_cancel₀ _ hdb_pos.ne']
+          rw [hterm1]
+          have h2 : 0 < eps * (δS * (c₁ ^ 2 + c₂ ^ 2)) := by positivity
+          have heq_sub :
+              eps * (δS * (c₁ ^ 2 + c₂ ^ 2)) -
+                2 * δS * (1 * eps * (c₁ ^ (2 * 1) + c₂ ^ (2 * 1))) =
+                -(eps * (δS * (c₁ ^ 2 + c₂ ^ 2))) := by ring
+          linarith
+      · let eps : ℝ := if Ddiag * a ^ 2 = 0 then 1 else (δS * (c₁ ^ 2 + c₂ ^ 2)) / (Ddiag * a ^ 2)
+        have hc2 : 2 * c ^ 2 ≤ c₁ ^ 2 + c₂ ^ 2 := by simpa using havg_ineq 1
+        have hpos2 : 0 < c ^ 2 := sq_pos_of_pos hc_pos
+        have hcc_pos : 0 < c₁ ^ 2 + c₂ ^ 2 := by linarith
+        have heps_pos : 0 < eps := by
+          dsimp only [eps]
+          split_ifs with h0
+          · exact zero_lt_one
+          · have hda_pos : 0 < Ddiag * a ^ 2 :=
+              lt_of_le_of_ne (mul_nonneg hDdiag_nn (sq_nonneg a)) (Ne.symm h0)
+            exact div_pos (by positivity) hda_pos
+        refine ⟨1, eps, 1, le_refl 1, heps_pos.le, zero_le_one, ?_⟩
+        rw [hb0]
+        by_cases h0 : Ddiag * a ^ 2 = 0
+        · have h1 : Ddiag * (eps ^ 2 * a ^ (2 * 1) + 1 ^ 2 * 0 ^ (2 * 1)) = 0 := by
+            calc Ddiag * (eps ^ 2 * a ^ (2 * 1) + 1 ^ 2 * 0 ^ (2 * 1))
+                = eps ^ 2 * (Ddiag * a ^ 2) := by ring
+              _ = 0 := by rw [h0, mul_zero]
+          rw [h1, zero_sub]
+          have h2 : 0 < 2 * δS * (eps * 1 * (c₁ ^ (2 * 1) + c₂ ^ (2 * 1))) := by
+            simp only [mul_one]
+            exact mul_pos (by positivity) (mul_pos heps_pos hcc_pos)
+          linarith
+        · have hda_pos : 0 < Ddiag * a ^ 2 :=
+            lt_of_le_of_ne (mul_nonneg hDdiag_nn (sq_nonneg a)) (Ne.symm h0)
+          have heps_eq : eps = (δS * (c₁ ^ 2 + c₂ ^ 2)) / (Ddiag * a ^ 2) := by
+            simp [eps, h0]
+          have hterm1 : Ddiag * (eps ^ 2 * a ^ (2 * 1) + 1 ^ 2 * 0 ^ (2 * 1)) =
+              eps * (δS * (c₁ ^ 2 + c₂ ^ 2)) := by
+            calc Ddiag * (eps ^ 2 * a ^ (2 * 1) + 1 ^ 2 * 0 ^ (2 * 1))
+                = eps * (eps * (Ddiag * a ^ 2)) := by ring
+              _ = eps * (δS * (c₁ ^ 2 + c₂ ^ 2)) := by
+                  rw [heps_eq, div_mul_cancel₀ _ hda_pos.ne']
+          rw [hterm1]
+          have h2 : 0 < eps * (δS * (c₁ ^ 2 + c₂ ^ 2)) := by positivity
+          have heq_sub :
+              eps * (δS * (c₁ ^ 2 + c₂ ^ 2)) -
+                2 * δS * (eps * 1 * (c₁ ^ (2 * 1) + c₂ ^ (2 * 1))) =
+                -(eps * (δS * (c₁ ^ 2 + c₂ ^ 2))) := by ring
+          linarith
+    · have hab_pos : 0 < a * b := lt_of_le_of_ne (mul_nonneg ha_nn hb_nn) (Ne.symm hab0)
+      have hm_choice : ∃ m : ℕ, 1 ≤ m ∧ Ddiag * (a * b) ^ m < 2 * δS * c ^ (2 * m) := by
+        by_cases hD0 : Ddiag = 0
+        · refine ⟨1, le_refl 1, ?_⟩
+          rw [hD0, zero_mul]
+          positivity
+        · have hD_pos : 0 < Ddiag := lt_of_le_of_ne hDdiag_nn (Ne.symm hD0)
+          have hc2_pos : 0 < c ^ 2 := sq_pos_of_pos hc_pos
+          let r : ℝ := (a * b) / c ^ 2
+          have hr_pos : 0 < r := div_pos hab_pos hc2_pos
+          have hr_lt : r < 1 := (div_lt_one hc2_pos).mpr hab_lt_c2
+          let ε : ℝ := (2 * δS) / Ddiag
+          have hε_pos : 0 < ε := div_pos (by positivity) hD_pos
+          obtain ⟨m₀, hm₀⟩ := exists_pow_lt_of_lt_one hε_pos hr_lt
+          refine ⟨m₀ + 1, by omega, ?_⟩
+          have hm1_lt : r ^ (m₀ + 1) < ε := by
+            have hle : r ^ (m₀ + 1) ≤ r ^ m₀ := by
+              rw [pow_succ]
+              exact mul_le_of_le_one_right (pow_nonneg hr_pos.le m₀) hr_lt.le
+            exact hle.trans_lt hm₀
+          have hrpow : r ^ (m₀ + 1) = (a * b) ^ (m₀ + 1) / c ^ (2 * (m₀ + 1)) := by
+            dsimp only [r]
+            rw [div_pow, ← pow_mul]
+          rw [hrpow] at hm1_lt
+          have hc2m_pos : 0 < c ^ (2 * (m₀ + 1)) := pow_pos hc_pos _
+          have hmul1 : (a * b) ^ (m₀ + 1) < ε * c ^ (2 * (m₀ + 1)) :=
+            (div_lt_iff₀ hc2m_pos).mp hm1_lt
+          have hmul2 : Ddiag * (a * b) ^ (m₀ + 1) < Ddiag * (ε * c ^ (2 * (m₀ + 1))) :=
+            mul_lt_mul_of_pos_left hmul1 hD_pos
+          have hε_eq : Ddiag * (ε * c ^ (2 * (m₀ + 1))) = 2 * δS * c ^ (2 * (m₀ + 1)) := by
+            dsimp only [ε]
+            field_simp [hD_pos.ne']
+          linarith
+      obtain ⟨m, hm_ge, hm_lt⟩ := hm_choice
+      refine ⟨m, b ^ m, a ^ m, hm_ge, pow_nonneg hb_nn m, pow_nonneg ha_nn m, ?_⟩
+      have hterm1 :
+          Ddiag * ((b ^ m) ^ 2 * a ^ (2 * m) + (a ^ m) ^ 2 * b ^ (2 * m)) =
+            2 * (a * b) ^ m * (Ddiag * (a * b) ^ m) := by
+        have h1 : (b ^ m) ^ 2 * a ^ (2 * m) = (a * b) ^ (2 * m) := by
+          rw [← pow_mul, mul_comm m 2, mul_pow, mul_comm (a ^ (2 * m))]
+        have h2 : (a ^ m) ^ 2 * b ^ (2 * m) = (a * b) ^ (2 * m) := by
+          rw [← pow_mul, mul_comm m 2, mul_pow]
+        rw [h1, h2, two_mul m, pow_add]
+        ring
+      have hterm2 :
+          2 * δS * (b ^ m * a ^ m * (c₁ ^ (2 * m) + c₂ ^ (2 * m))) =
+            2 * (a * b) ^ m * (δS * (c₁ ^ (2 * m) + c₂ ^ (2 * m))) := by
+        rw [mul_comm (b ^ m) (a ^ m), ← mul_pow]
+        ring
+      have hc2m : 2 * c ^ (2 * m) ≤ c₁ ^ (2 * m) + c₂ ^ (2 * m) := havg_ineq m
+      have hdelta : 2 * δS * c ^ (2 * m) ≤ δS * (c₁ ^ (2 * m) + c₂ ^ (2 * m)) := by nlinarith
+      have hlt' : Ddiag * (a * b) ^ m < δS * (c₁ ^ (2 * m) + c₂ ^ (2 * m)) :=
+        hm_lt.trans_le hdelta
+      have habm_pos : 0 < 2 * (a * b) ^ m := by positivity
+      rw [hterm1, hterm2]
+      nlinarith
+  obtain ⟨m, lam, mu, hm_ge, hlam_nn, hmu_nn, hineq⟩ := hcontra
+  let m2 : ℕ := 2 * m
+  let k : ℕ := d + m2
+  have hk_ge : 1 ≤ k := by omega
+  let X : (Fin m2 → V) → ℝ := fun r => lam * ∏ j : Fin m2, vp (r j)
+  let Y : (Fin m2 → V) → ℝ := fun r => mu * ∏ j : Fin m2, vm (r j)
+  let w₁ : (Fin k → V) → ℝ := fun s =>
+    P (fun i => s (Fin.castAdd m2 i)) * X (fun j => s (Fin.natAdd d j)) +
+    Q (fun i => s (Fin.castAdd m2 i)) * Y (fun j => s (Fin.natAdd d j))
+  let w₂ : (Fin k → V) → ℝ := fun s =>
+    Q (fun i => s (Fin.castAdd m2 i)) * X (fun j => s (Fin.natAdd d j)) +
+    P (fun i => s (Fin.castAdd m2 i)) * Y (fun j => s (Fin.natAdd d j))
+  have hX_nn : ∀ r, 0 ≤ X r := fun r =>
+    mul_nonneg hlam_nn (Finset.prod_nonneg fun j _ => hvp_nn (r j))
+  have hY_nn : ∀ r, 0 ≤ Y r := fun r =>
+    mul_nonneg hmu_nn (Finset.prod_nonneg fun j _ => hvm_nn (r j))
+  have hw₁_nn : ∀ s, 0 ≤ w₁ s := fun s =>
+    add_nonneg (mul_nonneg (hP_nn _) (hX_nn _)) (mul_nonneg (hQ_nn _) (hY_nn _))
+  have hw₂_nn : ∀ s, 0 ≤ w₂ s := fun s =>
+    add_nonneg (mul_nonneg (hQ_nn _) (hX_nn _)) (mul_nonneg (hP_nn _) (hY_nn _))
+  have hXX :
+      (∑ s₂ : Fin m2 → V, ∑ t₂ : Fin m2 → V,
+        X s₂ * (∏ q : Fin m2, M (s₂ q) (t₂ q)) * X t₂) = lam ^ 2 * a ^ m2 := by
+    have hsplit :
+        (∑ s₂ : Fin m2 → V, ∑ t₂ : Fin m2 → V,
+          X s₂ * (∏ q : Fin m2, M (s₂ q) (t₂ q)) * X t₂) =
+          lam ^ 2 * ∑ s₂ : Fin m2 → V, ∑ t₂ : Fin m2 → V,
+            (∏ q : Fin m2, vp (s₂ q)) * (∏ q : Fin m2, M (s₂ q) (t₂ q)) *
+              (∏ q : Fin m2, vp (t₂ q)) := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun s₂ _ => ?_
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun t₂ _ => ?_
+      dsimp only [X]
+      ring
+    rw [hsplit, sum_rank1_prod_quad M (fun _ => vp) (fun _ => vp)]
+    simp only [ha, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+  have hYY :
+      (∑ s₂ : Fin m2 → V, ∑ t₂ : Fin m2 → V,
+        Y s₂ * (∏ q : Fin m2, M (s₂ q) (t₂ q)) * Y t₂) = mu ^ 2 * b ^ m2 := by
+    have hsplit :
+        (∑ s₂ : Fin m2 → V, ∑ t₂ : Fin m2 → V,
+          Y s₂ * (∏ q : Fin m2, M (s₂ q) (t₂ q)) * Y t₂) =
+          mu ^ 2 * ∑ s₂ : Fin m2 → V, ∑ t₂ : Fin m2 → V,
+            (∏ q : Fin m2, vm (s₂ q)) * (∏ q : Fin m2, M (s₂ q) (t₂ q)) *
+              (∏ q : Fin m2, vm (t₂ q)) := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun s₂ _ => ?_
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun t₂ _ => ?_
+      dsimp only [Y]
+      ring
+    rw [hsplit, sum_rank1_prod_quad M (fun _ => vm) (fun _ => vm)]
+    simp only [hb, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+  have hXY :
+      (∑ s₂ : Fin m2 → V, ∑ t₂ : Fin m2 → V,
+        X s₂ * (∏ q : Fin m2, M (s₂ q) (t₂ q)) * Y t₂) = lam * mu * c₁ ^ m2 := by
+    have hsplit :
+        (∑ s₂ : Fin m2 → V, ∑ t₂ : Fin m2 → V,
+          X s₂ * (∏ q : Fin m2, M (s₂ q) (t₂ q)) * Y t₂) =
+          (lam * mu) * ∑ s₂ : Fin m2 → V, ∑ t₂ : Fin m2 → V,
+            (∏ q : Fin m2, vp (s₂ q)) * (∏ q : Fin m2, M (s₂ q) (t₂ q)) *
+              (∏ q : Fin m2, vm (t₂ q)) := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun s₂ _ => ?_
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun t₂ _ => ?_
+      dsimp only [X, Y]
+      ring
+    rw [hsplit, sum_rank1_prod_quad M (fun _ => vp) (fun _ => vm)]
+    simp only [hc₁, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+  have hYX :
+      (∑ s₂ : Fin m2 → V, ∑ t₂ : Fin m2 → V,
+        Y s₂ * (∏ q : Fin m2, M (s₂ q) (t₂ q)) * X t₂) = lam * mu * c₂ ^ m2 := by
+    have hsplit :
+        (∑ s₂ : Fin m2 → V, ∑ t₂ : Fin m2 → V,
+          Y s₂ * (∏ q : Fin m2, M (s₂ q) (t₂ q)) * X t₂) =
+          (lam * mu) * ∑ s₂ : Fin m2 → V, ∑ t₂ : Fin m2 → V,
+            (∏ q : Fin m2, vm (s₂ q)) * (∏ q : Fin m2, M (s₂ q) (t₂ q)) *
+              (∏ q : Fin m2, vp (t₂ q)) := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun s₂ _ => ?_
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun t₂ _ => ?_
+      dsimp only [X, Y]
+      ring
+    rw [hsplit, sum_rank1_prod_quad M (fun _ => vm) (fun _ => vp)]
+    simp only [hc₂, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+  have hquad_w₁ :
+      (∑ s : Fin k → V, ∑ t : Fin k → V, w₁ s * (∏ p : Fin k, M (s p) (t p)) * w₁ t) =
+        d_pp * (lam ^ 2 * a ^ m2) + d_qq * (mu ^ 2 * b ^ m2) +
+          d_pq * (lam * mu * c₁ ^ m2) + d_qp * (lam * mu * c₂ ^ m2) := by
+    let P_X : (Fin k → V) → ℝ := fun s =>
+      P (fun i => s (Fin.castAdd m2 i)) * X (fun j => s (Fin.natAdd d j))
+    let Q_Y : (Fin k → V) → ℝ := fun s =>
+      Q (fun i => s (Fin.castAdd m2 i)) * Y (fun j => s (Fin.natAdd d j))
+    have hsplit :
+        (∑ s : Fin k → V, ∑ t : Fin k → V, w₁ s * (∏ p : Fin k, M (s p) (t p)) * w₁ t) =
+          (∑ s : Fin k → V, ∑ t : Fin k → V, P_X s * (∏ p : Fin k, M (s p) (t p)) * P_X t) +
+          (∑ s : Fin k → V, ∑ t : Fin k → V, Q_Y s * (∏ p : Fin k, M (s p) (t p)) * Q_Y t) +
+          (∑ s : Fin k → V, ∑ t : Fin k → V, P_X s * (∏ p : Fin k, M (s p) (t p)) * Q_Y t) +
+          (∑ s : Fin k → V, ∑ t : Fin k → V, Q_Y s * (∏ p : Fin k, M (s p) (t p)) * P_X t) := by
+      simp_rw [← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun s _ => Finset.sum_congr rfl fun t _ => ?_
+      dsimp only [w₁, P_X, Q_Y]
+      ring
+    rw [hsplit, tensor_split_bilinear M P P X X, tensor_split_bilinear M Q Q Y Y,
+      tensor_split_bilinear M P Q X Y, tensor_split_bilinear M Q P Y X,
+      h_pp, h_qq, h_pq, h_qp, hXX, hYY, hXY, hYX]
+  have hquad_w₂ :
+      (∑ s : Fin k → V, ∑ t : Fin k → V, w₂ s * (∏ p : Fin k, M (s p) (t p)) * w₂ t) =
+        d_qq * (lam ^ 2 * a ^ m2) + d_pp * (mu ^ 2 * b ^ m2) +
+          d_qp * (lam * mu * c₁ ^ m2) + d_pq * (lam * mu * c₂ ^ m2) := by
+    let Q_X : (Fin k → V) → ℝ := fun s =>
+      Q (fun i => s (Fin.castAdd m2 i)) * X (fun j => s (Fin.natAdd d j))
+    let P_Y : (Fin k → V) → ℝ := fun s =>
+      P (fun i => s (Fin.castAdd m2 i)) * Y (fun j => s (Fin.natAdd d j))
+    have hsplit :
+        (∑ s : Fin k → V, ∑ t : Fin k → V, w₂ s * (∏ p : Fin k, M (s p) (t p)) * w₂ t) =
+          (∑ s : Fin k → V, ∑ t : Fin k → V, Q_X s * (∏ p : Fin k, M (s p) (t p)) * Q_X t) +
+          (∑ s : Fin k → V, ∑ t : Fin k → V, P_Y s * (∏ p : Fin k, M (s p) (t p)) * P_Y t) +
+          (∑ s : Fin k → V, ∑ t : Fin k → V, Q_X s * (∏ p : Fin k, M (s p) (t p)) * P_Y t) +
+          (∑ s : Fin k → V, ∑ t : Fin k → V, P_Y s * (∏ p : Fin k, M (s p) (t p)) * Q_X t) := by
+      simp_rw [← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun s _ => Finset.sum_congr rfl fun t _ => ?_
+      dsimp only [w₂, Q_X, P_Y]
+      ring
+    rw [hsplit, tensor_split_bilinear M Q Q X X, tensor_split_bilinear M P P Y Y,
+      tensor_split_bilinear M Q P X Y, tensor_split_bilinear M P Q Y X,
+      h_pp, h_qq, h_pq, h_qp, hXX, hYY, hXY, hYX]
+  have h1 := hpow k hk_ge w₁ hw₁_nn
+  have h2 := hpow k hk_ge w₂ hw₂_nn
+  have hsum_eq :
+      (d_pp * (lam ^ 2 * a ^ m2) + d_qq * (mu ^ 2 * b ^ m2) +
+          d_pq * (lam * mu * c₁ ^ m2) + d_qp * (lam * mu * c₂ ^ m2)) +
+        (d_qq * (lam ^ 2 * a ^ m2) + d_pp * (mu ^ 2 * b ^ m2) +
+          d_qp * (lam * mu * c₁ ^ m2) + d_pq * (lam * mu * c₂ ^ m2)) =
+        Ddiag * (lam ^ 2 * a ^ (2 * m) + mu ^ 2 * b ^ (2 * m)) -
+          2 * δS * (lam * mu * (c₁ ^ (2 * m) + c₂ ^ (2 * m))) := by
+    dsimp only [Ddiag, δS, m2]
+    ring
+  linarith
+
+/-- **Round 5 Theorem (`asymmetric_tensor_power_copositive_collapse`):**
+For ANY finite index type `V` and ANY real square matrix `M : Matrix V V ℝ` (with NO symmetry
+assumption), if all Kronecker tensor powers `M^{⊗ k}` (`k ≥ 1`) are copositive, then either
+its symmetric part `symmPartMatrix M` is positive semidefinite or `M` is entrywise nonnegative. -/
+theorem asymmetric_tensor_power_copositive_collapse {V : Type*} [Fintype V]
+    (M : Matrix V V ℝ)
+    (hpow : ∀ k : ℕ, 1 ≤ k → IsCopositivePower M k) :
+    (symmPartMatrix M).PosSemidef ∨ (∀ i j : V, 0 ≤ M i j) := by
+  classical
+  by_contra hneither
+  push Not at hneither
+  rcases hneither with ⟨hnot_psd, ⟨i₀, j₀, hMneg⟩⟩
+  let S : Matrix V V ℝ := symmPartMatrix M
+  have hnot_quad : ¬ (∀ v : V → ℝ, 0 ≤ star v ⬝ᵥ S.mulVec v) := by
+    intro hall
+    exact hnot_psd (Matrix.PosSemidef.of_dotProduct_mulVec_nonneg
+      (Matrix.isHermitian_iff_isSymm.mpr (symmPartMatrix_isSymm M)) hall)
+  push Not at hnot_quad
+  obtain ⟨v, hv_neg⟩ := hnot_quad
+  rw [quadForm_eq_dotProduct, symmPartMatrix_quadForm] at hv_neg
+  let vp : V → ℝ := fun p => max (v p) 0
+  let vm : V → ℝ := fun p => max (-v p) 0
+  have hvp_nn : ∀ p, 0 ≤ vp p := fun p => le_max_right (v p) 0
+  have hvm_nn : ∀ p, 0 ≤ vm p := fun p => le_max_right (-v p) 0
+  have hv_eq : ∀ p, vp p - vm p = v p := fun p => by
+    by_cases hp : 0 ≤ v p
+    · simp [vp, vm, max_eq_left hp, max_eq_right (by linarith : -v p ≤ 0)]
+    · simp [vp, vm, max_eq_right (le_of_not_ge hp), max_eq_left (by linarith : 0 ≤ -v p)]
+  let a : ℝ := ∑ p : V, ∑ q : V, vp p * M p q * vp q
+  let b : ℝ := ∑ p : V, ∑ q : V, vm p * M p q * vm q
+  let c₁ : ℝ := ∑ p : V, ∑ q : V, vp p * M p q * vm q
+  let c₂ : ℝ := ∑ p : V, ∑ q : V, vm p * M p q * vp q
+  have hquad1_nn : ∀ x : V → ℝ, (∀ p, 0 ≤ x p) → 0 ≤ ∑ p : V, ∑ q : V, x p * M p q * x q := by
+    intro x hx
+    have h1 := hpow 1 (le_refl 1) (fun s => x (s 0)) (fun s => hx (s 0))
+    let e1 : V ≃ (Fin 1 → V) :=
+      { toFun := fun p _ => p
+        invFun := fun s => s 0
+        left_inv := fun _ => rfl
+        right_inv := fun s => funext fun i => by rw [Subsingleton.elim i 0] }
+    have heq :
+        (∑ s : Fin 1 → V, ∑ t : Fin 1 → V,
+          x (s 0) * (∏ p : Fin 1, M (s p) (t p)) * x (t 0)) =
+          ∑ p : V, ∑ q : V, x p * M p q * x q := by
+      rw [← Equiv.sum_comp e1 (fun s => ∑ t : Fin 1 → V,
+        x (s 0) * (∏ p : Fin 1, M (s p) (t p)) * x (t 0))]
+      refine Finset.sum_congr rfl fun p _ => ?_
+      rw [← Equiv.sum_comp e1 (fun t =>
+        x (e1 p 0) * (∏ idx : Fin 1, M (e1 p idx) (t idx)) * x (t 0))]
+      simp [e1]
+    rwa [heq] at h1
+  have ha_nn : 0 ≤ a := hquad1_nn vp hvp_nn
+  have hb_nn : 0 ≤ b := hquad1_nn vm hvm_nn
+  have hv_expand : (∑ p : V, ∑ q : V, v p * M p q * v q) = a + b - (c₁ + c₂) := by
+    have hsub :
+        (∑ p : V, ∑ q : V, v p * M p q * v q) =
+          ∑ p : V, ∑ q : V, (vp p * M p q * vp q + vm p * M p q * vm q -
+            vp p * M p q * vm q - vm p * M p q * vp q) := by
+      refine Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => ?_
+      rw [← hv_eq p, ← hv_eq q]
+      ring
+    rw [hsub]
+    simp_rw [Finset.sum_sub_distrib, Finset.sum_add_distrib]
+    dsimp only [a, b, c₁, c₂]
+    ring
+  let c : ℝ := (c₁ + c₂) / 2
+  have hc_pos : 0 < c := by dsimp only [c]; linarith
+  have hab_lt_c2 : a * b < c ^ 2 := by
+    have hsq : 4 * a * b ≤ (a + b) ^ 2 := by nlinarith [sq_nonneg (a - b)]
+    have hsum_lt : a + b < 2 * c := by dsimp only [c]; linarith
+    have hsum_sq : (a + b) ^ 2 < (2 * c) ^ 2 := by nlinarith
+    nlinarith
+  by_cases hMji : M j₀ i₀ ≤ 0
+  · let P : (Fin 1 → V) → ℝ := fun s => if s 0 = i₀ then 1 else 0
+    let Q : (Fin 1 → V) → ℝ := fun s => if s 0 = j₀ then 1 else 0
+    have hP_nn : ∀ s, 0 ≤ P s := fun s => by dsimp only [P]; split_ifs <;> norm_num
+    have hQ_nn : ∀ s, 0 ≤ Q s := fun s => by dsimp only [Q]; split_ifs <;> norm_num
+    have h_pp : (∑ s : Fin 1 → V, ∑ t : Fin 1 → V, P s * (∏ p : Fin 1, M (s p) (t p)) * P t) =
+        M i₀ i₀ := by
+      let e1 : V ≃ (Fin 1 → V) :=
+        { toFun := fun p _ => p, invFun := fun s => s 0, left_inv := fun _ => rfl,
+          right_inv := fun s => funext fun i => by rw [Subsingleton.elim i 0] }
+      rw [← Equiv.sum_comp e1]; simp_rw [← Equiv.sum_comp e1]; simp [P, e1]
+    have h_qq : (∑ s : Fin 1 → V, ∑ t : Fin 1 → V, Q s * (∏ p : Fin 1, M (s p) (t p)) * Q t) =
+        M j₀ j₀ := by
+      let e1 : V ≃ (Fin 1 → V) :=
+        { toFun := fun p _ => p, invFun := fun s => s 0, left_inv := fun _ => rfl,
+          right_inv := fun s => funext fun i => by rw [Subsingleton.elim i 0] }
+      rw [← Equiv.sum_comp e1]; simp_rw [← Equiv.sum_comp e1]; simp [Q, e1]
+    have h_pq : (∑ s : Fin 1 → V, ∑ t : Fin 1 → V, P s * (∏ p : Fin 1, M (s p) (t p)) * Q t) =
+        M i₀ j₀ := by
+      let e1 : V ≃ (Fin 1 → V) :=
+        { toFun := fun p _ => p, invFun := fun s => s 0, left_inv := fun _ => rfl,
+          right_inv := fun s => funext fun i => by rw [Subsingleton.elim i 0] }
+      rw [← Equiv.sum_comp e1]; simp_rw [← Equiv.sum_comp e1]; simp [P, Q, e1]
+    have h_qp : (∑ s : Fin 1 → V, ∑ t : Fin 1 → V, Q s * (∏ p : Fin 1, M (s p) (t p)) * P t) =
+        M j₀ i₀ := by
+      let e1 : V ≃ (Fin 1 → V) :=
+        { toFun := fun p _ => p, invFun := fun s => s 0, left_inv := fun _ => rfl,
+          right_inv := fun s => funext fun i => by rw [Subsingleton.elim i 0] }
+      rw [← Equiv.sum_comp e1]; simp_rw [← Equiv.sum_comp e1]; simp [P, Q, e1]
+    exact asymmetric_neg_witness_of_head M hpow (le_refl 1) P Q hP_nn hQ_nn
+      h_pp h_qq h_pq h_qp (by linarith) vp vm hvp_nn hvm_nn rfl rfl rfl rfl
+      ha_nn hb_nn hc_pos hab_lt_c2
+  · push Not at hMji
+    let P : (Fin 2 → V) → ℝ := fun s =>
+      (if s 0 = i₀ then 1 else 0) * (if s 1 = j₀ then 1 else 0)
+    let Q : (Fin 2 → V) → ℝ := fun s =>
+      (if s 0 = j₀ then 1 else 0) * (if s 1 = i₀ then 1 else 0)
+    have hP_nn : ∀ s, 0 ≤ P s := fun s => by dsimp only [P]; split_ifs <;> norm_num
+    have hQ_nn : ∀ s, 0 ≤ Q s := fun s => by dsimp only [Q]; split_ifs <;> norm_num
+    let e2 : V × V ≃ (Fin 2 → V) :=
+      { toFun := fun p i => if i = 0 then p.1 else p.2
+        invFun := fun s => (s 0, s 1)
+        left_inv := fun _ => rfl
+        right_inv := fun s => funext fun i => by fin_cases i <;> rfl }
+    have h_pp : (∑ s : Fin 2 → V, ∑ t : Fin 2 → V, P s * (∏ p : Fin 2, M (s p) (t p)) * P t) =
+        M i₀ i₀ * M j₀ j₀ := by
+      rw [← Equiv.sum_comp e2]; simp_rw [← Equiv.sum_comp e2, Fintype.sum_prod_type]
+      simp [P, e2, Fin.prod_univ_two]
+    have h_qq : (∑ s : Fin 2 → V, ∑ t : Fin 2 → V, Q s * (∏ p : Fin 2, M (s p) (t p)) * Q t) =
+        M j₀ j₀ * M i₀ i₀ := by
+      rw [← Equiv.sum_comp e2]; simp_rw [← Equiv.sum_comp e2, Fintype.sum_prod_type]
+      simp [Q, e2, Fin.prod_univ_two]
+    have h_pq : (∑ s : Fin 2 → V, ∑ t : Fin 2 → V, P s * (∏ p : Fin 2, M (s p) (t p)) * Q t) =
+        M i₀ j₀ * M j₀ i₀ := by
+      rw [← Equiv.sum_comp e2]; simp_rw [← Equiv.sum_comp e2, Fintype.sum_prod_type]
+      simp [P, Q, e2, Fin.prod_univ_two]
+    have h_qp : (∑ s : Fin 2 → V, ∑ t : Fin 2 → V, Q s * (∏ p : Fin 2, M (s p) (t p)) * P t) =
+        M j₀ i₀ * M i₀ j₀ := by
+      rw [← Equiv.sum_comp e2]; simp_rw [← Equiv.sum_comp e2, Fintype.sum_prod_type]
+      simp [P, Q, e2, Fin.prod_univ_two]
+    have hneg_prod : M i₀ j₀ * M j₀ i₀ + M j₀ i₀ * M i₀ j₀ < 0 := by nlinarith
+    exact asymmetric_neg_witness_of_head M hpow (by decide) P Q hP_nn hQ_nn
+      h_pp h_qq h_pq h_qp hneg_prod vp vm hvp_nn hvm_nn rfl rfl rfl rfl
+      ha_nn hb_nn hc_pos hab_lt_c2
+
+/-- **Asymmetric Graph Collapse:** For any finite nonempty graph `G` with at least one
+non-edge `(u₀ ≠ v₀, ¬ G.Adj u₀ v₀)` and ANY (possibly asymmetric) fitting matrix `M`
+(`M i i ≤ t`, `M i j = 0` on non-edges) whose slack `Z = M - J` has all Kronecker tensor
+powers `Z^{⊗ k}` (`k ≥ 1`) copositive, `symmPartMatrix Z` is positive semidefinite and
+`lovaszTheta G ≤ t`. -/
+theorem asymmetric_fitting_all_tensor_powers_copositive_ge_lovasz
+    {V : Type*} [Fintype V] [Nonempty V]
+    (G : SimpleGraph V) {u₀ v₀ : V} (hne : u₀ ≠ v₀) (hnadj : ¬ G.Adj u₀ v₀)
+    (M : Matrix V V ℝ) (t : ℝ)
+    (hM_diag : ∀ i : V, M i i ≤ t)
+    (hM_nonadj : ∀ i j : V, i ≠ j → ¬ G.Adj i j → M i j = 0)
+    (hpow : ∀ k : ℕ, 1 ≤ k →
+      IsCopositivePower (M - Matrix.of (fun _ _ : V => (1 : ℝ))) k) :
+    (symmPartMatrix (M - Matrix.of (fun _ _ : V => (1 : ℝ)))).PosSemidef ∧
+      lovaszTheta G ≤ t := by
+  let Z : Matrix V V ℝ := M - Matrix.of (fun _ _ : V => (1 : ℝ))
+  have hnot_nn : ¬ (∀ i j : V, 0 ≤ Z i j) := by
+    intro hnn
+    have h0 := hnn u₀ v₀
+    simp only [Z, Matrix.sub_apply, Matrix.of_apply, hM_nonadj u₀ v₀ hne hnadj] at h0
+    linarith
+  have hSZ_psd : (symmPartMatrix Z).PosSemidef :=
+    (asymmetric_tensor_power_copositive_collapse Z hpow).resolve_right hnot_nn
+  let SM : Matrix V V ℝ := symmPartMatrix M
+  have hSM_symm : SM.IsSymm := symmPartMatrix_isSymm M
+  have hSM_diag : ∀ i : V, SM i i ≤ t := fun i => by
+    have hdiag : SM i i = M i i := by simp [SM, symmPartMatrix]
+    rw [hdiag]
+    exact hM_diag i
+  have hSM_nonadj : ∀ i j : V, i ≠ j → ¬ G.Adj i j → SM i j = 0 := fun i j hij hn => by
+    have hji : j ≠ i := hij.symm
+    have hnji : ¬ G.Adj j i := fun hadj => hn hadj.symm
+    simp [SM, symmPartMatrix, hM_nonadj i j hij hn, hM_nonadj j i hji hnji]
+  have hSM_slack : SM - Matrix.of (fun _ _ : V => (1 : ℝ)) = symmPartMatrix Z := by
+    ext i j
+    simp only [SM, Z, symmPartMatrix, Matrix.sub_apply, Matrix.of_apply]
+    ring
+  rw [← hSM_slack] at hSZ_psd
+  have hlov := lovaszTheta_le_of_psd_slack G SM t hSM_symm hSM_diag hSM_nonadj hSZ_psd
+  rw [hSM_slack] at hSZ_psd
+  exact ⟨hSZ_psd, hlov⟩
+
+/-- Specialization of `asymmetric_fitting_all_tensor_powers_copositive_ge_lovasz` to `C₇`:
+every (possibly asymmetric) fitting matrix `M` of `C₇` whose slack `M - J₇` has all
+tensor powers copositive satisfies `lovaszThetaC7 ≤ t`. -/
+theorem c7_asymmetric_fitting_all_tensor_powers_copositive_ge_lovasz
+    (M : Matrix (Fin 7) (Fin 7) ℝ) (t : ℝ)
+    (hM_diag : ∀ i : Fin 7, M i i ≤ t)
+    (hM_nonadj : ∀ i j : Fin 7, i ≠ j → ¬ (SimpleGraph.cycleGraph 7).Adj i j → M i j = 0)
+    (hpow : ∀ k : ℕ, 1 ≤ k →
+      IsCopositivePower (M - Matrix.of (fun _ _ : Fin 7 => (1 : ℝ))) k) :
+    lovaszThetaC7 ≤ t := by
+  have hne : (0 : Fin 7) ≠ 2 := by decide
+  have hnadj : ¬ (SimpleGraph.cycleGraph 7).Adj 0 2 := by decide
+  have h := (asymmetric_fitting_all_tensor_powers_copositive_ge_lovasz
+    (SimpleGraph.cycleGraph 7) hne hnadj M t hM_diag hM_nonadj hpow).2
   rwa [lovaszTheta_c7_eq] at h
 
 end ShannonC7
