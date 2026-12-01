@@ -45,6 +45,7 @@ import ShannonC7.Pow15to19Lower
 import ShannonC7.ContinuousTorusAndCatalytic
 import ShannonC7.UniversalSOSAndTensorBarriers
 import ShannonC7.ConvexCornerAndQuad113Reduction
+import ShannonC7.LinearPrimeCayley
 
 /-!
 # Shannon Capacity of the 7-Cycle (`ShannonC7.Main`)
@@ -140,6 +141,14 @@ capacity of the 7-cycle `SimpleGraph.cycleGraph 7`:
   `c7_compl_lower_num = 2036699207167477 / 10^15`), `c7_compl_lower_gt_bh`,
   `alpha_c7_compl_pow5_ge_35`, `c7_compl_lower_35`, `c7_compl_sandwich`,
   `c7_compl_sandwich_gt_bh`, `c5_shannonCapacity_eq_sqrt_five`, `oddCycle_upper_lovasz`.
+- **Linear prime-Cayley Shannon capacity (`LinearPrimeCayley`, Theorems G13, G15 & Cor G15b):**
+  `subspace_vanishing_degree_bound`, `primeCayley_linearIndepNum_le`,
+  `primeCayley_linearShannonCapacity_le`, `primeCayley_linearShannonCapacity_mul_compl_le`,
+  `primeCycleCompl_linearIndepNum_eq`, `primeCycleCompl_linearShannonCapacity_eq`,
+  `c7_compl_linearIndepNum_eq`, `c7_compl_linearShannonCapacity_eq`,
+  `c7_compl_linear_strict_gap`, `c5_linearShannonCapacity_eq_sqrt_five`,
+  `primeCayley_linear_lt_alpha`, `primeCycleCompl_linear_lt_alpha`,
+  `cor_g15b_c7_compl`, `cor_g15b_c11_compl`, `cor_g15b_G19_7`.
 - **Open-problem propositions:** `OpenQuestion_StrictGap`, `OpenQuestion_ExactValue`.
 
 All theorems verify in the pure Lean 4 kernel with axioms strictly within
@@ -476,6 +485,14 @@ theorem c7_pow20_lower :
 theorem c7_pow2_prod_c5_lower :
     23 ≤ ((strongPowPi (SimpleGraph.cycleGraph 7) 2) ⊠ SimpleGraph.cycleGraph 5).indepNum :=
   alpha_c7_pow2_prod_c5_ge_23
+
+/-- Pure-kernel linear-vs-nonlinear Shannon capacity separation on `C₇ᶜ` (Theorem G13 + `ComplementLower`):
+`Θ_lin(C₇ᶜ) = 7^(1/3) < Θ(C₇ᶜ) = Θ((SimpleGraph.cycleGraph 7)ᶜ)`. -/
+theorem c7_compl_linear_vs_nonlinear_gap :
+    linearShannonCapacity C7ᶜ = (7 : ℝ) ^ ((1 : ℝ) / 3) ∧
+    linearShannonCapacity C7ᶜ < shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ := by
+  rw [← shannonCapacity_congr (isoCompl c7IsoCycleGraph)]
+  exact c7_compl_linear_strict_gap
 
 /-! ## 3. Formal Open-Problem Statements -/
 
