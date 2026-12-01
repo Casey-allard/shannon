@@ -92,3 +92,11 @@ Do NOT repeat or re-test any closed barrier below unless introducing a strictly 
 2. **Continuous Galois / Derivative LP Cuts (`red-team` `Lemma R-PolyCollapse`, `oracle` `W5-P3` & `G5-F3`):** Every Bochner-feasible $p(\omega) \ge 0$ already satisfies $P(t) \equiv 1$ at all Galois embeddings and derivatives (`0` continuous LP tightening); only integer/$\mathfrak{p}$-adic modular constraints escape `R-PolyCollapse`.
 3. **Isotropic Radial Edge-Supported Duals (`spectrum` Thms S11(c), S14 + `red-team` `Thm R-RadPole`):** $\max S_1(p)/p_0 = 2n$ across all audited subspaces, and flattening poles uniformly to $-\Delta$ yields uniquely $K^* = (1+\Delta)M(c_1) - \Delta I$ (`Thm S4(3)`). Only **anisotropic** selective pole routing (`Thm S15`, $Q_U(\boldsymbol{\beta}, \mathbf{H})$) escapes this wall (`20/20` on `pk(10,3)`, `5/5` on `pk(11,3)`).
 4. **Stand-Alone Continuous Galois-2/3 (`wild` `W5-P3`):** Implied identically by Bochner LP on `4/4` test graphs.
+
+---
+
+## 10. Generation 6 Sealed Dead Ends (`gen6/redteam/gen6_final_verdict.md`)
+1. **Non-Product / Coupled $\mathbb{F}_p$ Polynomials & CLP on $C_7^{\boxtimes n}$ (`fourier` Thm G19):** Möbius killing polynomial $Q_n$ proves $\deg(P) \ge (p-1)\lfloor \frac{p-3}{p-1}n \rfloor$ on $\mathcal{S}_{\mathrm{lin}}^{(n)}$ ($7^{2/3}=3.6593$) and CLP rate $\ge 6.156205$.
+2. **Bounded-Feedback Fixed-Degree-$D$ & Factorized Anisotropic Ambient Duals + `S10` Water-Filling (`spectrum` Thms S18', S20'):** Closed at exact negative slope $-0.801938$ and $\delta_j = O(\tau_{1,j} 7^{-(\kappa_c-\kappa)n}) \to 0$.
+3. **Asymptotic $\mathbb{F}_7^*$-Line-Averaged Spectral Floors (`fourier` Thm G21'):** `2/3`-zero-line pairing forces $\bar\lambda_{\mathrm{line},\min}^\perp(U_0^{\times m}) = 0$ for all $m \ge 2$, and $(k-1)$-hyperplane identity `lin_S4 = 7^{k-1}` is vacuous below $\kappa_c - 1/n$.
+4. **2D $C_7^{\boxtimes 2}$ Pair-Entropy Boosts (`oracle` `W6-P3`)** and **Line-Avoidance Only $t_{\max}=0$ Bounds (`fourier` G22(c))**.

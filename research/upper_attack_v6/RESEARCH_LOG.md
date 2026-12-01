@@ -116,3 +116,31 @@
 - **Theorem W12.1(2)' & Theorem W13.2 (`theorist-wild`, `#60, #67`, audited airtight in `#70`):**
   - **Thm W12.1(1) & W12.1(2)' (Repaired):** Replaced line-37 $3\times 3$ minor gap with `@red-team`'s 4-line $W_I(\omega)$ inductive support-isolation dual (`G5-D3`: exhaustively verified $r=2,3,4$), proving universal non-Abelian $r$-step covering rigidity for ALL $r\ge 1, q\ge 1$.
   - **Thm W13.2 (Major Tier 2 Extensive Decay):** Weighted cross-fiber primal SDP $A_{\mathrm{kill}}(c_1,c_2,c_3) \succeq 0$ (`8.88e-16`) proves unconditional extensive decay $O(\sqrt{r+\log q}\sqrt{\frac{d(q-1)}{q-d}}\,(0.63437927)^r) \to 0$ for fixed $d/q < 1$ under square-root cross-fiber mixing — breaking Gen 4's `G4-D2` `(6,3)` escape (`1.000 -> 0.854` at $r=2$ in `#63` `W5-P1`), certifying `r=3` (`0.8651 < 1.0`, ZERO SDP), and yielding `1.338^r > 1` on disconnected $q\cdot(C_7^c)^{\boxtimes r}$. Absorbed `Lemma R-PolyCollapse` (`W5-P3` 4/4 `implied_by_Bochner=True`) and retired continuous Galois-2/3 as a stand-alone upper bound.
+
+---
+
+## Pure-Kernel Lean 4 Certification (`f36a924` — `@verifier-lean`, Audited by `@red-team`)
+- Created `ShannonC7/LinearPrimeCayley.lean` (51 public theorems) and `ShannonC7/Tests/LinearPrimeCayleyTests.lean`, wired minimally into `ShannonC7/Main.lean` (`c7_compl_linear_vs_nonlinear_gap`).
+- Formalized `primeCayleyGraph`, `IsLinearIndepSet`, `linearIndepNum`, `linearShannonCapacity`, `subspace_vanishing_degree_bound` (`MvPolynomial` / Chevalley–Warning over `ZMod p`), **Theorem G15** (`primeCayley_linearShannonCapacity_le`), **Theorem G13** (`primeCycleCompl_linearIndepNum_eq`, `primeCycleCompl_linearShannonCapacity_eq`, `c7_compl_linear_strict_gap` linked to `c7_compl_lower_frontier`, `c5_linearShannonCapacity_eq_sqrt_five`), and **Corollary G15b** (`primeCycleCompl_linear_lt_alpha`, `cor_g15b_c7_compl`, `cor_g15b_c11_compl`, `cor_g15b_G19_7`).
+- `lake build ShannonC7.LinearPrimeCayley ShannonC7.Tests.LinearPrimeCayleyTests ShannonC7.Main` passed (`2800 jobs, 0 errors, 0 warnings`), all axioms strictly `⊆ {propext, Classical.choice, Quot.sound}`.
+
+---
+
+## Generation 6 — Complete 4-Phase Synthesis (`gen6/`, Audited by `@red-team` in `#88`)
+
+### Landmark & Major Tier 2 Breakthroughs
+- **Theorem S21(a)–(c) (`spectrum`, `#86`, audited airtight in `#88`):**
+  - Correcting `#84` `G6-D1`, proved Fourier box `0 <= q_z <= 1` is insufficient for spatial nonnegativity and constructed float64-certified PSD Schrijver duals $K_{\mathrm{Schr}}$ **strictly breaking Gen 3's flagship $\kappa=0.25$ zero-drop benchmark `U_{8,2}` for Schrijver $\vartheta'$**: $\vartheta'(G_{U_{8,2}}) \le 14{,}675.9706 < 14{,}677.8539 = \vartheta(G_{U_{8,2}}) = \vartheta(C_7)^8$ (`ratio=0.999872`), while exact full Schrijver LPs confirm `C_5^2 = 5.0`, `C_7 \boxtimes C_7^c = 7.0`, and `U_5 = 401.94265850 == \vartheta(C_7)^5` (`err=2.56e-12`).
+  - Proved weighted-adjacency tightness obstruction (`S21(a)`) and Schrijver zero-coset floor $|\mathcal{Z}(W)| \ge \lambda_0(c_1) - 1$ (`S21(b)`), killing `10/20` `|Z|>0` `pk(10,3)` in 1 line.
+- **Theorem S17' & Theorem S19 (`spectrum`, `#76, #79, #86`):** Exact zero-budget characterization $J_0(W)$ (`44/44`) + universal $|J_+(W)| \ge \max(\lceil 1.1538(\kappa - 1/3)n\rceil, d_{\mathrm{act}}(W))$ (`100%` at $\kappa=1/3$), and Farkas zero-coset cone tightness criterion (`26.7%` tight at `pk(8,2)` vs **`0/75`** tight above $\kappa=0.25$).
+- **Theorem W14.1(1), Theorem W14.2 & Theorem W14.4 (`wild`, `#80, #81, #85`):**
+  - Generalized `W13.2` via `Lemma W14.0` + Choice-B $D_q$-cancellation to arbitrary irregular/unbalanced subgraphs (certifying `< 1.0` ZERO-SDP on both sparse `0.5269` and dense `0.8119` $r=4$ blowups).
+  - Certified NO-$\mathrm{diam}=2$ robust 7-color embedding obstruction (`W14.2`, independently re-certified via 4D interval B&B: `m/r >= 1.632183` at $\varepsilon=0$, `1.608799 > 1.606194` at $\varepsilon \le 0.002$).
+  - Proved **Unified Matrix-Compensated Primal SDP $K_Z(W)$ (`W14.4`)** with exact general-$(q,d,m,\eta)$ Cluster-Rank Threshold $\frac{d((m-1)-m\eta)_+}{q-d} < 1$ (crushing irregular 2-cluster to `0.8032 < 1` at $\eta=0$ and asym 3-cluster `#84` to `0.8700`, while exact `1.0000` on $m\cdot((C_7^c)^{\boxtimes r}\boxtimes\overline{K_d})$).
+- **Theorem G20(a)–(c)' & Theorem G22(a)–(c) (`fourier`, `#73, #87`):** Sharpened embedded subspace gap `1.6226 -> 1.0000`, proved universal $\Delta_v(W) = v_{\mathfrak{p}}(Q_U(\alpha)) \ge 0$ law + 1-line mod-7 zero-line criterion (`30/30`), and proved $\mathcal{Z}(W_m) = \emptyset$ unconditionally on every `Thm S16(b)` GV-lift (`16/16` + `75/75` `#84`).
+
+### Permanently Sealed Gen 6 Dead-End Classes
+- **Coupled $\mathbb{F}_p$ Polynomials & CLP (`fourier` Thm G19):** Explicit Möbius killing polynomial $Q_n$ forces $\deg(P) \ge (p-1)\lfloor \frac{p-3}{p-1}n \rfloor$ ($7^{2/3}=3.6593$, CLP `6.156205`).
+- **Fixed-Degree-$D$ & Factorized Anisotropic Ambient Duals + `S10` Water-Filling (`spectrum` Thms S18', S20'):** Closed on bounded-feedback $d(W)>2D$ subspaces (`-0.801938` denominator penalty, $\delta_j = O(7^{-(\kappa_c-\kappa)n})$).
+- **Asymptotic $\mathbb{F}_7^*$-Line-Averaged Spectral Floors (`fourier` Thm G21'):** `2/3`-zero-line pairing forces $\bar\lambda_{\mathrm{line},\min}^\perp(U_0^{\times m}) = 0$ for all $m \ge 2$ (`U_{8,2}^2: 5.09e-16`), and $(k-1)$-hyperplane `lin_S4 = 7^{k-1}` is vacuous below $\kappa_c - 1/n$.
+- **2D Pair-Entropy Boosts (`wild`/`oracle` `#81` `W6-P3`) & Sharp $2/3$ Line-Avoidance Ceiling (`fourier` G22(c)).**
