@@ -12,10 +12,18 @@ namespace ShannonC7.Tests
 
 -- 1. Main.lean upgraded sandwiches & hierarchy contracts
 example :
-    (ShannonC7.c7_lower_num_w22 : ℝ) / (ShannonC7.c7_lower_den_w22 : ℝ) ≤
+    (ShannonC7.c7_lower_num_w24 : ℝ) / (ShannonC7.c7_lower_den_w24 : ℝ) ≤
       ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7) ∧
     ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7) ≤ ShannonC7.lovaszThetaC7 :=
   ShannonC7.c7_shannonCapacity_sandwich
+
+example :
+    (3258839177505738 : ℝ) / (1000000000000000 : ℝ) ≤
+      ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7) ∧
+    (ShannonC7.c7_lower_num_w23 : ℝ) / (ShannonC7.c7_lower_den_w23 : ℝ) <
+      (ShannonC7.c7_lower_num_w24 : ℝ) / (ShannonC7.c7_lower_den_w24 : ℝ) ∧
+    ShannonC7.c7_lower_den_w24 ^ 330 * ShannonC7.m330Card_w24 < (ShannonC7.c7_lower_num_w24 + 1) ^ 330 :=
+  ShannonC7.c7_lower_w24_tight
 
 example :
     (ShannonC7.c7_lower_num : ℝ) / (ShannonC7.c7_lower_den : ℝ) <
@@ -346,6 +354,19 @@ example (d : ℕ) :
 #print axioms ShannonC7.c7_lower_w22_gt_w21
 #print axioms ShannonC7.c7_lower_w22_sharp
 #print axioms ShannonC7.c7_lower_hierarchy_w22
+#print axioms ShannonC7.c7_lower_num_w23
+#print axioms ShannonC7.c7_lower_den_w23
+#print axioms ShannonC7.shannon_capacity_c7_lower_w23
+#print axioms ShannonC7.c7_lower_w23_gt_w22
+#print axioms ShannonC7.c7_lower_w23_sharp
+#print axioms ShannonC7.c7_lower_hierarchy_w23
+#print axioms ShannonC7.c7_lower_num_w24
+#print axioms ShannonC7.c7_lower_den_w24
+#print axioms ShannonC7.shannon_capacity_c7_lower_w24
+#print axioms ShannonC7.c7_lower_w24_gt_w23
+#print axioms ShannonC7.c7_lower_w24_sharp
+#print axioms ShannonC7.c7_lower_w24_tight
+#print axioms ShannonC7.c7_lower_hierarchy_w24
 #print axioms ShannonC7.c7_shannonCapacity_sandwich
 #print axioms ShannonC7.c7_compl_sandwich
 #print axioms ShannonC7.c7_compl_sandwich_gt_bh
