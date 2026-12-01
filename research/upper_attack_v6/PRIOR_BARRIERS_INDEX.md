@@ -50,3 +50,13 @@ Do NOT repeat or re-test any closed barrier below unless introducing a strictly 
    - **$\mathrm{minrk}_{\mathbb{F}}(C_7^{\boxtimes 3}) \le 36$** over $\mathbb{F}_3, \mathbb{F}_5, \mathbb{F}_7, \mathbb{R}, \mathbb{C}$ ($36^{1/3} \approx 3.3019 < \vartheta(C_7)$; consistent with $36 \cdot 27 = 972 \ge 343$).
    - **Non-circulant / asymmetric tensors at $k \ge 2$** and **asymmetric quantum functionals / Sandwiched Rényi $\widetilde{\Theta}_\alpha$ at $\alpha \in (0, 1/2)$ or $k \ge 2$**.
    - **Non-multiplicative / catalytic / statistical-physics / topological / wrapping-torus mechanisms** that escape $\mathbb{Z}^d$ shift-averaging Blichfeldt and single-step hypercontractivity.
+
+---
+
+## 5. Newly Closed Dead Ends (Generation 1 Verified No-Go Theorems)
+1. **All 2-Tensor Minranks on $C_7^{\boxtimes k}$ (`spectrum` Thm 1):** $\mathrm{minrk}_{\mathbb{F}}(C_7^{\boxtimes k}) \ge \lceil (7/2)^k \rceil$ over EVERY field $\mathbb{F}$ (in particular $\mathrm{minrk}_{\mathbb{F}}(C_7^{\boxtimes 3}) \ge 49 > 36$).
+2. **All Catalytic 2-Tensor Minranks (`spectrum` Thm 1 + `wild` W0.3):** $(\mathrm{minrk}_{\mathbb{F}}(C_7^{\boxtimes k} \boxtimes H)/\Theta(H))^{1/k} \ge 3.5$ for EVERY catalyst $H$, $k \ge 1$, $\mathbb{F}$.
+3. **All CQ Rényi Graph Bounds (`spectrum` Thm 2):** $\Theta_\alpha^{\mathrm{Petz}}(G) \ge \vartheta(G)$ for ALL $\alpha > 0$, $\widetilde{\Theta}_\alpha(G) \ge \vartheta(G)$ for ALL $\alpha \ge 1/2$, and $\widetilde{\Theta}_\alpha(\overline{K_2}) < 2$ violates soundness for $\alpha \in (0, 1/2)$.
+4. **All Slice-Rank / CLP / Strassen $\rho^\theta$ / CVZ $F_\theta$ / `BCW` Cores on $\mathcal{T}$-Fitting $s$-Tensors (`spectrum` Thms 8, 9):** Universal Peeling–Haemers Collapse forces $\ge H_f(C_7) = 3.5$.
+5. **Family 379 Pure Wire-Network Euclidean Tensor Prices (`fourier` Thm D4, `spectrum` Thm 6, `wild` Thm W3.1):** Any connected $H_{\mathrm{fit}}$-fitting pure wire-network embedding of $G[\overline{K_b}]$ into Euclidean sites $S \subset \mathbb{R}^D$ (including arbitrary Steiner sites $Z$) is lower-bounded via Crofton cut-integrals by $H_f^{\mathbb{F}}(G) = 3.5$ on $C_7$.
+6. **Retired Direct $C_7^d$ Candidates:** Global $\kappa_{\mathrm{KL}}/\kappa_2$ (`S5^{wr k} -> O(1/k)`), pointwise Galois norm `|g_1-1|`, pointwise boundary-contact cap $\Delta_S$, Heavy–Light transfer involution (all-Light `LLLLLLL` extremal slices), bare Prop W2.2 4-point LP (principal Lasserre-2 submatrix, feasible at $d=2, N=10.5$), and raw Hirschman excess entropy $\Delta H/d$ (ghosts $p^*$ exceed $S_{10}$).
