@@ -1,0 +1,239 @@
+{
+  "theta_C5": 2.23606797749979,
+  "theta_C7": 3.317667207394096,
+  "theta_C7c": 2.1099162641747427,
+  "mechanisms": {
+    "M1_boolean_fourier_a1": {
+      "track": "A1",
+      "status": "KILLED",
+      "elapsed_sec": 0.0,
+      "litmus": {
+        "C5": {
+          "finite_d1_boolean_exact": 2.0,
+          "asymp_cs_growth_factor": 1.986019111186788,
+          "asymp_bound": 5.0
+        },
+        "C7": {
+          "finite_d1_boolean_exact": 3.0,
+          "asymp_cs_growth_factor": 1.8464923710168064,
+          "asymp_bound": 7.0
+        },
+        "C7c": {
+          "finite_d1_boolean_exact": 2.0,
+          "asymp_cs_growth_factor": 2.9034551238088735,
+          "asymp_bound": 7.0
+        },
+        "C7^2": {
+          "finite_d1_boolean_exact": 10.0,
+          "asymp_cs_growth_factor": 3.4095340762232675,
+          "asymp_bound": 49.0
+        },
+        "C7xC7c": {
+          "finite_d1_boolean_exact": 7.0,
+          "asymp_cs_growth_factor": 5.361207735702742,
+          "asymp_bound": 49.0
+        }
+      },
+      "anti_spin": {
+        "Hypothesis": "Couple 92-99.3% {+-3}-kernel Parseval mass of 1_S to active {0,+-1,+-2} Lovasz conservation via 1_S^2=1_S (either finite exact Boolean moments or asymptotic Cauchy-Schwarz on E[f_K^2 * Phi_A]).",
+        "Test": "Evaluated exact d=1 Boolean optimization and asymptotic CS growth factor n*sqrt(w0*sum w^2) across (C5, C7, C7c, C7^2, C7xC7c).",
+        "Exact Failure Reason": "Finite exact 1_S^2=1_S enforces integrality -> alpha(G), failing C5 >= sqrt(5) (2.0 < 2.2361) and C7c > 2.1099 (2.0 <= 2.1099); asymptotic CS moment relaxation yields growth factor n*sqrt(w0*sum w^2) in [1.846, 5.361] > 1 (slack, collapses to >= theta(G)).",
+        "Pivot": "Switch to Track A2 (hypercontractive Level-k + Hoffman negative-spectrum bound on (I + beta*A_G)^{otimes d})."
+      }
+    },
+    "M2_hypercontractive_hoffman_a2": {
+      "track": "A2",
+      "status": "KILLED",
+      "elapsed_sec": 1.8328,
+      "litmus": {
+        "C5": {
+          "bound": 4.960661176592112,
+          "best_beta": 1.8846954876941806,
+          "theta": 2.23606797749979
+        },
+        "C7": {
+          "bound": 6.972225725650788,
+          "best_beta": 3.3843750047292667,
+          "theta": 3.317667207394096
+        },
+        "C7c": {
+          "bound": 6.922247800976038,
+          "best_beta": 1.3264742322159484,
+          "theta": 2.1099162641747427
+        },
+        "C7^2": {
+          "bound": 48.838157296180725,
+          "best_beta": 50.0,
+          "theta": 11.006915699018139
+        },
+        "C7xC7c": {
+          "bound": 48.84700196981431,
+          "best_beta": 50.0,
+          "theta": 7.0
+        }
+      },
+      "anti_spin": {
+        "Hypothesis": "Combine Bonami-Beckner / Diaconis-Saloff-Coste Level-k hypercontractivity on Z_n^d with Hoffman negative-eigenvalue cancellation on (I + beta*A_G)^{otimes d} to force exponential decay below theta(C_7).",
+        "Test": "Optimized (beta, p, x=k/d) across the Day-1 Litmus Suite (C5, C7, C7c, C7^2, C7xC7c).",
+        "Exact Failure Reason": "Passes soundness (C5=4.9607 >= 2.2361, C7c=6.9222 > 2.1099, C7xC7c=48.847 >= 7) but fails to break theta(C_7) (C7=6.9722 >> 3.3177). Because x*log(1/x) >> x as x=k/d -> 0+, hypercontractive Level-k cannot prevent low-weight Fourier energy from cancelling alpha^2*mu_0^d for any r < 1.",
+        "Pivot": "Switch to Track B1 (Continuous-Torus (R/L*Z)^d Brunn-Minkowski / Blichfeldt / Fiber-Gap bounds)."
+      }
+    },
+    "M3_torus_halo_bm_b1": {
+      "track": "B1",
+      "status": "KILLED",
+      "elapsed_sec": 0.0107,
+      "litmus": {
+        "C5": {
+          "bound": 2.5,
+          "theta": 2.23606797749979
+        },
+        "C7": {
+          "bound": 3.5,
+          "theta": 3.317667207394096
+        },
+        "C7c": {
+          "bound": 2.333333333333333,
+          "theta": 2.1099162641747427
+        },
+        "C7^2": {
+          "bound": 12.25,
+          "theta": 11.006915699018139
+        },
+        "C7xC7c": {
+          "bound": 8.166666666666666,
+          "theta": 7.0
+        }
+      },
+      "anti_spin": {
+        "Hypothesis": "Continuous-torus (R/L*Z)^d unit-cube packing geometry (Blichfeldt body expansion, Brunn-Minkowski halo, and 1D fiber-gap differential entropy) yields an upper bound < theta(C_7).",
+        "Test": "Evaluated Box-Blichfeldt inf_{s} L*ceil(s)/s, R^d shift-averaging Z^d-count check on B_2(R=1.2) in R^4 (Vol=10.2328, mean Z^4 count=10.2095, max Z^4 count=16 >= Vol), and block-entropy / fiber-gap bounds across the litmus suite.",
+        "Exact Failure Reason": "By shift-averaging |(B - u) cap Z^d| over u in [0,1)^d, ANY measurable body B subset R^d satisfies M(B) >= Vol(B), locking non-wrapping Blichfeldt at >= L^d (3.5^d on T_3.5^d > theta(C_7)^d); fiber-gap leaves 0.5/3.5 only at 1D margin, collapsing to L = 3.500000 asymptotically.",
+        "Pivot": "Switch to Track B2 (Multi-scale continuous-torus circular discretization C_{7m}^{(2m-1)} and shifted-grid clique amortization)."
+      }
+    },
+    "M4_torus_grid_amortize_b2": {
+      "track": "B2",
+      "status": "KILLED",
+      "elapsed_sec": 0.009,
+      "litmus": {
+        "C5": {
+          "bound": 2.236067977499795,
+          "scales": {
+            "m=1": 2.23606797749979,
+            "m=2": 2.23606797749979,
+            "m=3": 2.23606797749979,
+            "m=5": 2.2360679774997925,
+            "m=10": 2.23606797749979,
+            "m=20": 2.236067977499795
+          }
+        },
+        "C7": {
+          "bound": 3.317667207394096,
+          "scales": {
+            "m=1": 3.317667207394096,
+            "m=2": 3.3176672073940954,
+            "m=3": 3.317667207394095,
+            "m=5": 3.317667207394097,
+            "m=10": 3.317667207394095,
+            "m=20": 3.317667207394096
+          }
+        },
+        "C7c": {
+          "bound": 2.1099162641747427,
+          "note": "dual circulant collapses identically to theta(C7c)"
+        },
+        "C7^2": {
+          "bound": 11.006915699018139
+        },
+        "C7xC7c": {
+          "bound": 7.000000000000002
+        }
+      },
+      "anti_spin": {
+        "Hypothesis": "Discretizing T_3.5^d onto finer circular tori C_{7m}^{(2m-1)} (m=1..20) and amortizing local k-clique/Lovasz bounds separates continuous unit-cube packings below theta(C_7).",
+        "Test": "Solved exact circulant Lovasz LP on C_{5m}^{(2m-1)} and C_{7m}^{(2m-1)} for m in {1, 2, 3, 5, 10, 20} and checked C7c / C7^2 / C7xC7c.",
+        "Exact Failure Reason": "Lovasz theta of C_{7m}^{(2m-1)} equals 3.3176672074 identically for ALL m=1..20 (since C_7 embeds as an induced subgraph and Lovasz's 5D rep extends to T_3.5), while C7c collapses to 2.1099162642 (<= 2.109916264 kill threshold) and fractional clique cover stays 3.5.",
+        "Pivot": "Switch to Track C1 (Hypergraph-Container / Shearer Clique-Entropy asymptotic capacity)."
+      }
+    },
+    "M5_container_supersat_c1": {
+      "track": "C1",
+      "status": "KILLED",
+      "elapsed_sec": 0.0033,
+      "litmus": {
+        "C5": {
+          "shearer_log2I_d1": 3.96240625180289,
+          "asymp_container_rate": 2.5,
+          "theta": 2.23606797749979
+        },
+        "C7": {
+          "shearer_log2I_d1": 5.547368752524046,
+          "asymp_container_rate": 3.5,
+          "theta": 3.317667207394096
+        },
+        "C7c": {
+          "shearer_log2I_d1": 4.666666666666666,
+          "asymp_container_rate": 2.333333333333333,
+          "theta": 2.1099162641747427
+        },
+        "C7^2": {
+          "shearer_log2I_d1": 28.443619162370222,
+          "asymp_container_rate": 12.25,
+          "theta": 11.006915699018139
+        },
+        "C7xC7c": {
+          "shearer_log2I_d1": 22.92673186347043,
+          "asymp_container_rate": 8.166666666666666,
+          "theta": 7.0
+        }
+      },
+      "anti_spin": {
+        "Hypothesis": "Non-PSD hypergraph-container / Shearer clique-cover entropy rate on I(G^{otimes d}) yields an asymptotic upper bound < theta(C_7) while passing C7c > 2.109916.",
+        "Test": "Computed exact maximal-clique LP and Shearer independent-set entropy bound across (C5, C7, C7c, C7^2, C7xC7c).",
+        "Exact Failure Reason": "Passes all soundness and C7c > 2.109916 gates (C5=2.5000, C7c=2.3333, C7^2=12.2500, C7xC7c=8.1667), but asymptotic Shearer/container rate converges to chi_f_bar(C_7) = 3.500000 > theta(C_7) = 3.317667 (since maximal cliques in C_7^d are K_2^d).",
+        "Pivot": "Switch to Track C2 (Non-PSD 3-Tensor Injective Spectral Norm min ||T||_sigma^{2/3} over independent triples)."
+      }
+    },
+    "M6_injective_3tensor_c2": {
+      "track": "C2",
+      "status": "KILLED",
+      "elapsed_sec": 1.9224,
+      "litmus": {
+        "C5": {
+          "bound": 2.0000001578577034,
+          "nonneg_T_bound": 2.200947375899811,
+          "theta": 2.23606797749979
+        },
+        "C7": {
+          "bound": 3.000000990437791,
+          "theta": 3.317667207394096
+        },
+        "C7c": {
+          "bound": 2.00000375403493,
+          "theta": 2.1099162641747427
+        },
+        "C7^2": {
+          "bound_if_product": 9.000005942627727,
+          "note": "invalid: triple-independence does not factor as T_G otimes T_H"
+        },
+        "C7xC7c": {
+          "bound_if_product": 6.00001324298409,
+          "note": "violates >= 7 (6.000 < 7)"
+        },
+        "levi_civita_submult_counterexample": {
+          "norm_eps": 1.0000000000000004,
+          "norm_eps_sq": 1.0000000000000009,
+          "norm_eps_otimes_eps": 1.154700538379252
+        }
+      },
+      "anti_spin": {
+        "Hypothesis": "Minimize the non-PSD 3-tensor injective spectral norm ||T||_sigma^{2/3} over symmetric circulant 3-tensors satisfying T_{ijk}=1 on independent triples {i,j,k}.",
+        "Test": "Ran cutting-plane ALS minimization on C5, C7, C7c plus non-negative T>=0 check on C5 and tensor-product entanglement test on Levi-Civita epsilon.",
+        "Exact Failure Reason": "IMMEDIATE LITMUS KILL: yields C5 = 2.000000 < sqrt(5) (and 2.200947 < sqrt(5) even for T>=0), C7c = 2.000004 <= 2.109916, and C7*C7c = 6.000 < 7. Fails submultiplicativity both structurally (triple independence in G x H is not AND of triple independence in G, H) and norm-wise (||eps otimes eps||_sigma = 1.1547 > ||eps||_sigma^2 = 1.0).",
+        "Pivot": "Cap of 6 mechanisms reached; synthesize structural obstruction findings and open Stage 2 upper-bound barriers."
+      }
+    }
+  },
+  "total_elapsed_sec": 3.7785
+}

@@ -1,0 +1,52 @@
+# Prior Barriers & Authoritative Frontier Index (`upper_attack_v6`)
+
+Do NOT repeat or re-test any closed barrier below unless introducing a strictly stronger, structurally distinct mechanism that explicitly evades the documented obstruction.
+
+---
+
+## 1. Authoritative Verified Frontier (`/home/callard/shannon/ShannonC7/`)
+- **$\Theta(C_7)$:** $3.258839180620259 \le \Theta(C_7) < 3.317667207395$ (`Wave25Lower.lean` $d=330$, `W2BLower.lean` $d=660$ at `3.258838151461088`; `LovaszC7.lean` $\vartheta(C_7) = \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394096$).
+- **$\Theta(C_7^c)$:** $2.036699207167477 \le \Theta(C_7^c) \le 1 + \sec(\pi/7) \approx 2.109916264175$ (`ComplementLower.lean` $d=140$).
+- **Complement Product:** $\Theta(C_7 \boxtimes C_7^c) = 7$, and $\alpha(C_7^{\boxtimes d})^{1/d} < \vartheta(C_7)$ strictly for every finite $d \ge 1$.
+- **Continuous Torus Equivalence:** $\Theta(C_7)$ equals the unit-cube ($L_\infty$) packing capacity on $(\mathbb{R}/3.5\mathbb{Z})^d$ (`ContinuousTorusAndCatalytic.lean`).
+- **Finite Powers:** $\alpha(C_7)=3$, $\alpha(C_7^2)=10$, $\alpha(C_7^3)=33$, $108 \le \alpha(C_7^4) \le 113$ (pure-kernel Lean $\le 114$), $367 \le \alpha(C_7^5) \le 395$ (Lean $\le 399$), $\alpha(C_7^{10}) \ge 134{,}753$, $\alpha(C_7^{20}) \ge 18{,}184{,}254{,}657$.
+
+---
+
+## 2. Hard-Closed Conic, Algebraic & Quantum Families (`search/upper/UPPER_RESEARCH_REPORT.md`, `M6_3_UPPER_REPORT.md`)
+1. **Conic / SDP Hierarchy:** Any $\otimes$-closed PSD / copositive / Schrijver $\vartheta'$ / Szegedy $\vartheta^+$ / Lasserre / SOS conic relaxation collapses to $\ge \vartheta(C_7) \approx 3.3176672$.
+2. **Associative Algebras & Standard Ranks:**
+   - Any associative algebra rank, Clifford / octonion rank, cellular sheaf PSD, $S=2$ SFT, CW slice- or partition-rank bound.
+   - $k=1,2$ universal Haemers minrank ($\ge 3.5$ or $\ge 11^{1/2}$? No, $H_f^\mathbb{R}(C_7) = 7/2$); $k=3$ $\mathbb{F}_2$ Haemers minrank; projective rank / fractional Haemers $H_f^\mathbb{R}(C_7) = 7/2 = 3.5$.
+3. **Vrana Probabilistic Simplex Collapse (Barrier B2):** Any $\mathrm{Aut}(G)$-invariant Jensen-concave functional on $\Delta(V)$ of a vertex-transitive graph is maximized at uniform $1/|V|$, collapsing $\exp(E_{\mathrm{TH}}) = \vartheta$, $\exp(E_{\mathrm{QSTAB}}) = \bar{\chi}_f = 3.5$, $\exp(E_{\mathrm{TH}_{0.5}}) = 3.407614$.
+4. **Lexicographic Blowup $\vartheta$ (Barrier B3):** $\vartheta(C_7[\bar{K}_s]) / s = \vartheta(C_7)$ identically for all $s \ge 1$ (same for $\vartheta'$).
+5. **Quantum / Spectral Barriers:**
+   - **Petz Rényi $\alpha \ge 1/2$ (Barrier B4):** $\Theta_\alpha^{\mathrm{Petz}}(G) \ge \vartheta(G)$ for all $\alpha \ge 1/2$.
+   - **Wang–Duan $\Upsilon(G)$:** Equals $\bar{\chi}_f(G) = 3.5$ on classical channels.
+   - **Multi-letter $\xi_{\mathrm{NPA}}^{(1+E)}$:** Evaluates to $3.5$ on $C_7$ and $(C_7^{\boxtimes 2})^{1/2}$.
+   - **$\mathbb{Z}_7$-circulant 3-tensor Sinkhorn / DFT (Barrier B1):** Min 3-mode Sinkhorn $F_{(1/3,1/3,1/3)} = 245^{1/3} \approx 6.257325$ (and $7.0$ generically); 4-mode quantum Sinkhorn on $T_{\mathrm{cl}}^{(4)} \to 7.0$, $T_{\mathrm{cc}}^{(4)} \to 4.0$.
+
+---
+
+## 3. Closed `discovery_v5` Stage 2 Mechanisms (M1–M6) (`research/discovery_v5_archive/stage2_upper_report.md`)
+- **M1 (Boolean $1_S^2=1_S$ single-step CS):** Finite $d=1$ gives $\alpha=2$ on $C_5, C_7^c$ (fails soundness); asymptotic CS moment factor $n\sqrt{w_0 \sum w^2} > 1$ is exponentially slack.
+- **M2 (Bonami–Beckner / Diaconis–Saloff-Coste Level-$k$ + Hoffman):** Yields $6.972226$ on $C_7$; $x\log(1/x) \gg x$ as $x = k/d \to 0^+$ defeats negative-eigenvalue cancellation.
+- **M3 (Continuous Torus Blichfeldt / Brunn–Minkowski Halo / 1D Fiber-Gap):** $\mathbb{Z}^d$ shift-averaging forces $M(B) \ge \mathrm{Vol}(B)$ for any non-wrapping $B \subset \mathbb{R}^d$, locking rate at $\ge L = 3.5$.
+- **M4 (Multi-scale Circulant Discretization $C_{7m}^{(2m-1)}$):** $\vartheta(C_{7m}^{(2m-1)}) = \vartheta(C_7)$ identically for all $m \ge 1$, and $C_7^c$ locks at $2.109916$.
+- **M5 (Hypergraph-Container / Shearer Clique-Cover Entropy):** Maximal cliques of $C_7^{\boxtimes d}$ are $K_2^{\boxtimes d}$, converging asymptotically to $\bar{\chi}_f(C_7) = 3.5$.
+- **M6 (3-Tensor Injective Spectral Norm $\|T\|_\sigma^{2/3}$):** Yields $C_5 = 2.0 < \sqrt{5}$, $C_7^c = 2.000004$, and fails $\otimes$-submultiplicativity ($\|\epsilon \otimes \epsilon\|_\sigma = 1.1547 > 1$).
+
+---
+
+## 4. Key Quantitative Tools & Structural Barriers from `discovery_v5`
+1. **Exact Active-Mode Conservation Law** (`stage1_spectral_report.md`):
+   For any independent set $S \subset C_7^d$ with $\rho_d = |S|/\vartheta(C_7)^d$ and $\mu = 1_S/|S|$:
+   $$\frac{1}{|S|} \sum_{\omega \in \{0,\pm 1,\pm 2\}^d \setminus \{0\}} (0.801938)^{n_1(\omega)} (0.356896)^{n_2(\omega)} |\hat{1}_S(\omega)|^2 = 1 - \rho_d, \qquad \sum_{\omega \in \mathcal{A}\setminus\{0\}} \left(\frac{\lambda_1}{2\lambda_0}\right)^{n_1}\left(\frac{\lambda_2}{2\lambda_0}\right)^{n_2} |\hat{\mu}(\omega)|^2 = \frac{1-\rho_d}{\rho_d}.$$
+   - **Extensive vs. Constant Slack:** Proving $\rho_d \le 1 - c_0$ is NOT enough to beat $\vartheta(C_7)$ asymptotically; one must force exponential growth $(1-\rho_d)/\rho_d = \Omega((1+\varepsilon)^d)$ (witnesses $S_1..S_{10}$ stay in $0.095..0.199$).
+   - **Kernel Dominance:** Optimal packings concentrate $92.0\%\,(d=5) \to 99.33\%\,(d=10)$ of total Parseval mass in $\{\pm 3\}$-kernel modes ($m_3 \ge 1$) and suppress $\{0,\pm 1\}^d \setminus \{0\}$ to $0.052\%\,(d=5)$ and $0.002\%\,(d=10)$.
+2. **Complement-Product Lock:** Any $\boxtimes$-submultiplicative graph functional $\varphi$ with $\varphi(C_7) < \vartheta(C_7)$ **must** satisfy $\varphi(C_7^c) > 7/\vartheta(C_7) \approx 2.109916264$ (intentionally giving up tightness on $C_7^c$).
+3. **Explicitly Open Corners Worth Attacking:**
+   - **Direct asymptotic $C_7^d$ non-multiplicative proofs** (exempt from the single-letter $\varphi(C_7^c)$ lock, provided they do NOT falsely refute $\Theta(C_5)=\sqrt{5}$ or $\Theta(C_7 \boxtimes C_7^c)=7$).
+   - **$\mathrm{minrk}_{\mathbb{F}}(C_7^{\boxtimes 3}) \le 36$** over $\mathbb{F}_3, \mathbb{F}_5, \mathbb{F}_7, \mathbb{R}, \mathbb{C}$ ($36^{1/3} \approx 3.3019 < \vartheta(C_7)$; consistent with $36 \cdot 27 = 972 \ge 343$).
+   - **Non-circulant / asymmetric tensors at $k \ge 2$** and **asymmetric quantum functionals / Sandwiched Rényi $\widetilde{\Theta}_\alpha$ at $\alpha \in (0, 1/2)$ or $k \ge 2$**.
+   - **Non-multiplicative / catalytic / statistical-physics / topological / wrapping-torus mechanisms** that escape $\mathbb{Z}^d$ shift-averaging Blichfeldt and single-step hypercontractivity.
