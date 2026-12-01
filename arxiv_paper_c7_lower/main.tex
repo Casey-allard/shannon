@@ -1,0 +1,635 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=green!45!black,urlcolor=blue!55!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+% Operators and macros
+\DeclareMathOperator{\indep}{\alpha}
+\DeclareMathOperator{\Aut}{Aut}
+\newcommand{\sprod}{\boxtimes}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\sep}{\perp}
+\newcommand{\leanid}[1]{\texttt{#1}}
+
+\title{Pure-Kernel Lean-Verified Lower Bounds on the Shannon Capacity\\ of $C_7$ and Its Complement}
+\author{L.~Charles Allard\\
+Independent Researcher\\
+\texttt{casey.allard@r4labs.org}}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+The Shannon capacity $\Theta(C_7)$ of the $7$-cycle has remained open since Shannon (1956), making $C_7$ the smallest graph whose zero-error capacity is unresolved. We construct an explicit independent set of cardinality $m_{330}$ ($170$ decimal digits) in $C_7^{\sprod 330}$ and formalize a complete proof of
+\begin{align*}
+  \frac{3258839180620259}{10^{15}} \;&=\; 3.258839180620259 \;\le\; \Theta(C_7) \\
+  &\le\; \vartheta(C_7) \;=\; \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \;<\; \frac{3317667207395}{10^{12}}.
+\end{align*}
+in the pure Lean~4.32.2 kernel against Mathlib~v4.32.2, using only the standard axioms \leanid{\{propext, Classical.choice, Quot.sound\}} with zero \leanid{sorry} and zero \leanid{native\_decide}. This bound strictly improves the previous records of Polak--Schrijver ($367^{1/5}$), Itty--Rosin--Carstensen--Reichman ($134753^{1/10}$), Gao ($3.258789\dots$), Buys--Polak--Zuiddam ($3.25882798\dots$), and Tandon ($3.25883262\dots$). The gain arises from three ingredients: an asymmetric three-layer product tower at dimensions $20$, $30$, and $45$; non-uniform $5$-dimensional coordinate automorphisms ($T_4$, $T_5$, $T_{32}$) combined with a $10$-dimensional half-swap; and a cross-slot permuted ternary outer code $C_{21}$ at dimension $45$, all verified via exact $16$-state signature convolution.
+
+For the complement $\overline{C_7}$, an explicit $44$-digit independent set in $\overline{C_7}^{\sprod 140}$ built from a $35$-vertex asymmetric gadget in $\overline{C_7}^{\sprod 5}$ certifies $\Theta(\overline{C_7}) \ge 2036699207167477/10^{15} \approx 2.036699$, strictly surpassing Bohman--Holzman ($17^{1/4}$). We also summarize pure-kernel finite-power bounds for $C_7^{\sprod d}$ ($d \le 20$), catalytic products ($\Theta(C_7 \sprod \overline{C_7}) = 7$), and an exact equivalence with open-$2$ periodic cube packings on $(\RR/7\ZZ)^d$. Whether $\Theta(C_7) < \vartheta(C_7)$ and the exact value of $\Theta(C_7)$ remain open.
+\end{abstract}
+
+%======================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+%======================================================================
+
+Let $G = (V, E)$ be a finite simple graph, and let $G \sprod H$ denote the strong graph product on $V(G) \times V(H)$, in which two distinct vertices $(u_1, v_1)$ and $(u_2, v_2)$ are adjacent if and only if for each coordinate the vertices are equal or adjacent. Writing $G^{\sprod d}$ for the $d$-fold strong power of $G$ and $\indep(\cdot)$ for the independence number, the \emph{Shannon capacity} of $G$, introduced by Shannon~\cite{shannon1956} as the zero-error capacity of a discrete memoryless channel, is
+\begin{equation}
+  \Theta(G) \;:=\; \sup_{d \ge 1} \indep(G^{\sprod d})^{1/d} \;=\; \lim_{d \to \infty} \indep(G^{\sprod d})^{1/d},
+  \label{eq:shannon-def}
+\end{equation}
+where the limit exists by Fekete's lemma applied to the supermultiplicative sequence $\indep(G^{\sprod d})$.
+
+All graphs on at most five vertices except the $5$-cycle $C_5$ have trivial capacities~\cite{shannon1956,rosenfeld1967}, and Lov\'asz~\cite{lovasz1979} famously proved $\Theta(C_5) = \vartheta(C_5) = \sqrt{5}$ by introducing the semidefinite theta function $\vartheta(G)$. Since $\Theta(C_{2k}) = k$ for every even cycle, the $7$-cycle $C_7$ is the smallest graph whose Shannon capacity remains open seventy years after Shannon's paper. For $C_7$, Lov\'asz~\cite{lovasz1979} established the upper bound $\vartheta(C_7) = \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394$, which has withstood algebraic and conic sharpenings such as those of Schrijver~\cite{schrijver1979} and Haemers~\cite{haemers1979}. Over subsequent decades, explicit constructions at powers $d = 2, 3, 4, 5$~\cite{baumert1971,vesel2002,polak2019} pushed the lower bound to Polak and Schrijver's long-standing benchmark $367^{1/5} \approx 3.257866$. Recently, a burst of progress introduced a $10$-dimensional base set of size $134{,}753$~\cite{itty2026}, recursive product frameworks extending into hundreds of dimensions~\cite{gao2026,buys2025group}, Lean formalizations~\cite{buys2026}, and heterogeneous refinements~\cite{tandon2026} reaching $3.25883262\dots$ at $d = 500$.
+
+\subsection{Main Results}
+
+Our principal contribution is a strictly sharper asymptotic lower bound on $\Theta(C_7)$ at dimension $d = 330$ together with a complete pure-kernel Lean~4 formalization of every theorem below.
+
+\begin{theorem}[Asymptotic Bounds for $\Theta(C_7)$]
+\label{thm:main-c7}
+There exists an explicit independent set in $C_7^{\sprod 330}$ of cardinality $m_{330} \approx 2.045345 \times 10^{169}$ (given in full in~\eqref{eq:m330-exact}). Consequently,
+\begin{equation}
+\begin{aligned}
+  \frac{3258839180620259}{1000000000000000} \;&=\; 3.258839180620259 \;\le\; \Theta(C_7) \\
+  &\le\; \vartheta(C_7) \;=\; \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \;<\; \frac{3317667207395}{1000000000000},
+\end{aligned}
+  \label{eq:c7-sandwich}
+\end{equation}
+and the $15$-digit truncation is sharp for this witness:
+\begin{equation}
+  3258839180620259^{330} \;\le\; 10^{15 \cdot 330} m_{330} \;<\; 3258839180620260^{330}.
+  \label{eq:c7-sharp}
+\end{equation}
+Moreover, $\indep(C_7^{\sprod d})^{1/d} < \vartheta(C_7)$ strictly for every finite $d \ge 1$.
+\end{theorem}
+
+\begin{theorem}[Asymptotic Bounds for $\Theta(\overline{C_7})$]
+\label{thm:main-c7c}
+There exists an explicit independent set of size $35$ in $\overline{C_7}^{\sprod 5}$ extending to an explicit independent set of cardinality
+\[
+  m_{140}(\overline{C_7}) \;=\; 17773182766527676262000236813691736098131128
+\]
+in $\overline{C_7}^{\sprod 140}$. Consequently,
+\begin{equation}
+  \left(17\right)^{1/4} \;<\; \left(35\right)^{1/5} \;<\; \frac{2036699207167477}{10^{15}} \;\le\; \Theta(\overline{C_7}) \;\le\; 1 + \sec(\pi/7) \;\approx\; 2.109916264,
+  \label{eq:c7c-sandwich}
+\end{equation}
+improving the Bohman--Holzman bound $17^{1/4} \approx 2.030543$~\cite{bohman2003} and the direct $5$-dimensional bound $35^{1/5} \approx 2.036168$.
+\end{theorem}
+
+\begin{theorem}[Finite-Power Bounds and Continuous Torus Equivalence]
+\label{thm:finite-torus}
+For the small strong powers and catalytic products of $C_7$, pure-kernel formal proofs establish the exact values $\indep(C_7) = 3$, $\indep(C_7^{\sprod 2}) = 10$ (alongside $\indep(C_{2k+1}^{\sprod 2}) = k^2 + \lfloor k/2 \rfloor$ for all $k \ge 1$), $\indep(C_7^{\sprod 3}) = 33$, $\Theta(C_7 \sprod \overline{C_7}) = 7$, and $\indep(C_7 \sprod \overline{C_7}^{\sprod 2}) = 14$, as well as the explicit bounds in Table~\ref{tab:finite-powers} (including $\indep(C_7^{\sprod 20}) \ge 18{,}184{,}254{,}657$ and $\indep(C_7^{\sprod 2} \sprod C_5) \ge 23 > 10\sqrt{5}$). Furthermore, for every $d \ge 1$, the maximum cardinality of a finite packing $S \subset [0, 7)^d$ satisfying $\max_{1 \le i \le d} d_{\RR/7\ZZ}(x_i, y_i) \ge 2$ for all distinct $x, y \in S$ equals $\indep(C_7^{\sprod d})$ exactly.
+\end{theorem}
+
+Table~\ref{tab:progression} places Theorem~\ref{thm:main-c7} in the context of the literature progression from Shannon (1956) through 2026.
+
+\begin{table}[t]
+  \centering
+  \caption{Progression of asymptotic lower bounds on $\Theta(C_7)$. All rows from the present repository are checked in the pure Lean~4.32.2 kernel without \leanid{native\_decide}.}
+  \label{tab:progression}
+  \scriptsize
+  \begin{tabular}{@{}l r l r l@{}}
+    \toprule
+    Construction / Reference & Dim.\ $d$ & Set Size & Lower Bound (trunc.) & Verification \\
+    \midrule
+    Cycle independent set & $1$ & $3$ & $3.000000000000000$ & Lean~4 \\
+    Baumert et al.~\cite{baumert1971} & $2$ & $10$ & $3.162277660168379$ & Lean~4 \\
+    Baumert et al.~\cite{baumert1971} & $3$ & $33$ & $3.207534329995823$ & Lean~4 \\
+    Vesel--\v{Z}erovnik~\cite{vesel2002} & $4$ & $108$ & $3.223709795470525$ & Lean~4 \\
+    Polak--Schrijver~\cite{polak2019} & $5$ & $367$ & $3.257865966783660$ & Lean~4 \\
+    Itty--Rosin--Carstensen--Reichman~\cite{itty2026} & $10$ & $134{,}753$ & $3.258020737293\phantom{000}$ & Lean~4 \\
+    Gao~\cite{gao2026} & $200$ & $103$ digits & $3.258789153908\phantom{000}$ & Lean~4 \\
+    Buys--Polak--Zuiddam v1~\cite{buys2026} & $200$ & $103$ digits & $3.258805369885465$ & Lean~4 \\
+    Buys--Polak--Zuiddam v2~\cite{buys2026} & $500$ & $257$ digits & $3.258827985920007$ & Lean~4 (\leanid{native\_decide}) \\
+    Tandon~\cite{tandon2026} & $500$ & $257$ digits & $3.258832620353266$ & External \\
+    \textbf{This work (Theorem~\ref{thm:main-c7})} & $\mathbf{330}$ & $\mathbf{170}$\textbf{ digits} & $\mathbf{3.258839180620259}$ & \textbf{Lean~4 pure kernel} \\
+    \midrule
+    Lov\'asz upper bound $\vartheta(C_7)$~\cite{lovasz1979} & $\infty$ & Spectral & $< 3.317667207395\phantom{000}$ & Lean~4 pure kernel \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Methodology and Epistemic Guarantee}
+
+In keeping with recent computer-assisted advances on $C_7$~\cite{itty2026,buys2026}, automated combinatorial search and LLM-assisted exploration were used heuristically to identify the asymmetric product tower, candidate $5$-dimensional coordinate automorphisms, and the cross-slot permutation described in Sections~\ref{sec:calculus}--\ref{sec:d330}. Crucially, none of the theorem proofs rely on heuristic search or floating-point arithmetic: every mathematical object is constructed explicitly, and every inequality in Theorems~\ref{thm:main-c7}--\ref{thm:finite-torus} is formally checked inside the pure Lean~4.32.2 kernel against Mathlib~v4.32.2~\cite{moura2021lean4,mathlib2020}, trusting only the three foundational axioms \leanid{\{propext, Classical.choice, Quot.sound\}}. We avoid \leanid{native\_decide} so that neither the Lean compiler nor any code-generation layer enters the trusted computing base.
+
+%======================================================================
+\section{Separation Realizations and Composition Calculus}
+\label{sec:calculus}
+%======================================================================
+
+We work throughout with finite graphs $G = (V, E)$ and denote the closed neighborhood of a vertex $u$ by $N[u] = \{u\} \cup \{v \in V : \{u, v\} \in E\}$, extending to subsets via $N[A] = \bigcup_{u \in A} N[u]$.
+
+\begin{definition}[Separation and Realizations]
+Two subsets $A, B \subseteq V(G)$ are \emph{separated}, written $A \sep_G B$ (or simply $A \sep B$), if $A \cap N[B] = \emptyset$, i.e., for all $a \in A$ and $b \in B$ we have $a \ne b$ and $\{a, b\} \notin E(G)$. Note that $A \sep B$ implies $A \cap B = \emptyset$, and if $I_1, I_2 \subseteq V(G)$ are independent sets with $I_1 \sep I_2$, then $I_1 \cup I_2$ is an independent set of cardinality $|I_1| + |I_2|$.
+
+Given a finite alphabet $\Sigma$ and a symmetric irreflexive binary relation $\sep \subseteq \Sigma \times \Sigma$, a \emph{$(\Sigma, \sep)$-realization in $G$} is a family $\cR = (P_a)_{a \in \Sigma}$ of subsets $P_a \subseteq V(G)$ such that:
+\begin{enumerate}[leftmargin=1.6em]
+  \item each $P_a$ is an independent set in $G$, and
+  \item whenever $a \sep b$ in $\Sigma$, we have $P_a \sep_G P_b$.
+\end{enumerate}
+The \emph{weight vector} of $\cR$ is $w(\cR) = (|P_a|)_{a \in \Sigma}$.
+\end{definition}
+
+For $C_7$, following the heterogeneous refinement framework of Gao~\cite{gao2026}, Buys--Polak--Zuiddam~\cite{buys2026}, and Tandon~\cite{tandon2026}, we fix the $7$-letter alphabet
+\[
+  \Sigma_7 \;=\; \{B, N, A, D, O, H, V\},
+\]
+equipped with the symmetric irreflexive separation relation generated by the $11$ unordered pairs
+\begin{equation}
+  \{B,O\},\; \{B,H\},\; \{B,V\},\; \{N,A\},\; \{N,D\},\; \{N,O\},\; \{N,H\},\; \{N,V\},\; \{A,D\},\; \{A,H\},\; \{D,V\}.
+  \label{eq:sep7}
+\end{equation}
+Note that $\{A, H\}$ and $\{D, V\}$ are separated whereas $\{A, V\}$ and $\{D, H\}$ are not. Consequently, the transposition involution
+\[
+  \sigma \colon \Sigma_7 \to \Sigma_7, \qquad B \mapsto B,\; N \mapsto N,\; O \mapsto O,\; A \leftrightarrow D,\; H \leftrightarrow V
+\]
+is an automorphism of $(\Sigma_7, \sep)$. If $\cR = (P_a)_{a \in \Sigma_7}$ is a $(\Sigma_7, \sep)$-realization in $G$, then $\cR^\sigma := (P_{\sigma(a)})_{a \in \Sigma_7}$ is also a $(\Sigma_7, \sep)$-realization in $G$, and for any graph isomorphism $\varphi \colon G \xrightarrow{\sim} H$, the image $\varphi(\cR) := (\varphi(P_a))_{a \in \Sigma_7}$ is a $(\Sigma_7, \sep)$-realization in $H$ with identical weights.
+
+\subsection{Symmetric and Heterogeneous Product Operations}
+
+Suppose $\cR_L = (L_a)_{a \in \Sigma_7}$ is a $(\Sigma_7, \sep)$-realization in $G_L$ and $\cR_R = (R_a)_{a \in \Sigma_7}$ is a $(\Sigma_7, \sep)$-realization in $G_R$.
+
+\begin{proposition}[Symmetric Product $\mathrm{s2a}$]
+\label{prop:s2a}
+Define the family $\cP = (P_a)_{a \in \Sigma_7}$ in $G_L \sprod G_R$ by
+\begin{align*}
+  P_B &= (L_B \times R_B) \cup (L_H \times R_D) \cup (L_V \times R_A) \cup (L_D \times R_V) \cup (L_A \times R_H), \\
+  P_N &= (L_N \times R_N) \cup (L_A \cup L_D) \times (R_A \cup R_D), \\
+  P_A &= (L_A \times R_N) \cup (L_N \times R_D), \qquad P_D = (L_D \times R_N) \cup (L_N \times R_A), \\
+  P_O &= (L_O \times R_N) \cup (L_N \times R_O), \\
+  P_H &= (L_H \times R_N) \cup (L_N \times R_V), \qquad P_V = (L_V \times R_N) \cup (L_N \times R_H).
+\end{align*}
+Then $\cP =: \mathrm{s2a}(\cR_L, \cR_R)$ is a $(\Sigma_7, \sep)$-realization in $G_L \sprod G_R$ whose component unions are pairwise separated (hence disjoint), so its weights are given by replacing each set by its cardinality and $\cup$ by $+$.
+\end{proposition}
+
+\begin{proof}
+In $G_L \sprod G_R$, two rectangles $X_1 \times Y_1$ and $X_2 \times Y_2$ are separated whenever $X_1 \sep_{G_L} X_2$ or $Y_1 \sep_{G_R} Y_2$. Each rectangle $L_x \times R_y$ is independent because $L_x$ and $R_y$ are independent. Within $P_B$, the five left factors $\{B, H, V, D, A\}$ do not form a clique in $\sep$, yet any two rectangles without left separation enjoy right separation: specifically, the only non-separated pairs among $\{B, H, V, D, A\}$ in~\eqref{eq:sep7} are $(B,A), (B,D), (H,D), (V,A), (H,V)$, and their corresponding right pairs $(B,H), (B,V), (D,V), (A,H), (D,A)$ are all separated in~\eqref{eq:sep7}. Within $P_N$, $(L_N \times R_N) \sep (L_A \cup L_D) \times (R_A \cup R_D)$ because $N \sep \{A, D\}$ in both factors, while the four sub-rectangles in $(L_A \cup L_D) \times (R_A \cup R_D)$ are pairwise separated because $A \sep D$ in both factors. For each $a \in \{A, D, O, H, V\}$, the two rectangles making up $P_a$ are separated on the left because $N \sep \{A, D, O, H, V\}$.
+
+Finally, for every pair $a \sep b$ in~\eqref{eq:sep7}, inspecting every pair of rectangles $L_{x_1} \times R_{y_1} \subseteq P_a$ and $L_{x_2} \times R_{y_2} \subseteq P_b$ shows that either $x_1 \sep x_2$ or $y_1 \sep y_2$. For example, between $P_B$ and $P_H$: $B \sep H$ separates $L_B \times R_B$ from $L_H \times R_N$, while $B \sep V$ separates $L_B \times R_B$ from $L_N \times R_V$; $(L_H \times R_D)$ separates from $P_H$ on the right ($D \sep N$ and $D \sep V$); $(L_V \times R_A)$ separates from $(L_H \times R_N)$ on the right ($A \sep H$) and from $(L_N \times R_V)$ on the left ($V \sep N$); $(L_D \times R_V)$ separates from $(L_H \times R_N)$ on the right ($V \sep N$) and from $(L_N \times R_V)$ on the left ($D \sep N$); and $(L_A \times R_H)$ separates from $(L_H \times R_N)$ and $(L_N \times R_V)$ on the left ($A \sep H$ and $A \sep N$). By $\sigma$-symmetry this also covers $P_B \sep P_V$. Likewise, between $P_A$ and $P_H$ (since $A \sep H$), $(L_A \times R_N)$ separates from $(L_H \times R_N)$ by $A \sep H$ and from $(L_N \times R_V)$ by $A \sep N$, while $(L_N \times R_D)$ separates from $(L_H \times R_N)$ by $N \sep H$ and from $(L_N \times R_V)$ by $D \sep V$. All remaining pairs in~\eqref{eq:sep7} follow identically.
+\end{proof}
+
+Notice that inside Proposition~\ref{prop:s2a}, the blocks $P_N, P_A, P_D$ satisfy
+\[
+  P_N \cup P_A \cup P_D \;\subseteq\; \bigl(L_N \times R_N\bigr) \;\cup\; \bigl((L_A \cup L_D) \times R_N\bigr) \;\cup\; \bigl(L_N \times (R_A \cup R_D)\bigr) \;\cup\; \bigl((L_A \cup L_D) \times (R_A \cup R_D)\bigr).
+\]
+As observed by Tandon~\cite{tandon2026}, we do not have to recycle $L_A \cup L_D$ symmetrically against $R_A$ and $R_D$: we may replace the left multipliers of $R_N, R_D, R_A$ by an arbitrary heterogeneous tuple of left independent sets whose separation invariants match those of $(L_N, L_A, L_D, L_A \cup L_D)$.
+
+\begin{definition}[Heterogeneous Left Input]
+\label{def:het-input}
+Given a $(\Sigma_7, \sep)$-realization $\cR_L = (L_a)_{a \in \Sigma_7}$ in $G_L$, a \emph{heterogeneous left input} $\mathcal{J}$ for $\cR_L$ consists of seven independent sets in $G_L$,
+\[
+  J_0^N,\; J_0^A,\; J_0^D,\; J_H^{\mathrm{out}},\; J_H^{\mathrm{in}},\; J_V^{\mathrm{out}},\; J_V^{\mathrm{in}} \;\subseteq\; V(G_L),
+\]
+such that:
+\begin{enumerate}[leftmargin=1.6em]
+  \item $J_0^N \subseteq L_N$, $J_0^A \subseteq L_A$, $J_0^D \subseteq L_D$;
+  \item $J_H^{\mathrm{out}} \sep J_H^{\mathrm{in}}$, $J_V^{\mathrm{out}} \sep J_V^{\mathrm{in}}$, $J_H^{\mathrm{out}} \sep L_N$, and $J_V^{\mathrm{out}} \sep L_N$; and
+  \item both $(J_H^{\mathrm{out}} \cup J_H^{\mathrm{in}})$ and $(J_V^{\mathrm{out}} \cup J_V^{\mathrm{in}})$ are separated from $L_B \cup L_O \cup L_H \cup L_V$.
+\end{enumerate}
+\end{definition}
+
+In practice, given any large auxiliary independent set $J \subseteq V(G_L)$ separated from $L_B \cup L_O \cup L_H \cup L_V$ (in particular, any independent set lying inside $V(G_L) \setminus N[L_B \cup L_O \cup L_H \cup L_V]$, or inside a product whose left components avoid those letters), we partition $J$ cleanly against $L_N$ via
+\begin{equation}
+  J^{\mathrm{out}} \;:=\; \{w \in J : w \notin N[L_N]\}, \qquad J^{\mathrm{in}} \;:=\; J \setminus J^{\mathrm{out}}.
+  \label{eq:j-split}
+\end{equation}
+Then $J^{\mathrm{out}}$ and $J^{\mathrm{in}}$ are independent subsets of $J$, automatically separated from each other (since $J$ is independent), and $J^{\mathrm{out}} \sep L_N$ by construction. Moreover, setting $(J_0^N, J_0^A, J_0^D) = (L_N, L_A, L_D)$ or taking $(J_0^N, J_0^A, J_0^D)$ from any sibling realization $\cR'_L$ satisfying $(R'_L)_O = L_O$, $(R'_L)_H = L_H$, $(R'_L)_V = L_V$ fulfills Definition~\ref{def:het-input}.
+
+\begin{proposition}[Heterogeneous Product $\mathrm{hetGao}$]
+\label{prop:hetgao}
+Let $\cR_L, \cR_R$ be $(\Sigma_7, \sep)$-realizations in $G_L, G_R$, and let $\mathcal{J}$ be a heterogeneous left input for $\cR_L$. Define $\mathcal{Q} = (Q_a)_{a \in \Sigma_7}$ in $G_L \sprod G_R$ by
+\begin{align*}
+  Q_B &= (L_B \times R_B) \cup (L_H \times R_D) \cup (L_V \times R_A) \cup (L_D \times R_V) \cup (L_A \times R_H), \\
+  Q_N &= (J_0^N \times R_N) \cup (J_H^{\mathrm{out}} \times R_D) \cup (J_V^{\mathrm{out}} \times R_A), \\
+  Q_A &= (J_0^A \times R_N) \cup (J_H^{\mathrm{in}} \times R_D), \qquad Q_D = (J_0^D \times R_N) \cup (J_V^{\mathrm{in}} \times R_A), \\
+  Q_O &= (L_O \times R_N) \cup (L_N \times R_O), \\
+  Q_H &= (L_H \times R_N) \cup (L_N \times R_V), \qquad Q_V = (L_V \times R_N) \cup (L_N \times R_H).
+\end{align*}
+Then $\mathcal{Q} =: \mathrm{hetGao}(\cR_L, \cR_R, \mathcal{J})$ is a $(\Sigma_7, \sep)$-realization in $G_L \sprod G_R$ whose component unions are pairwise separated, with exact weights
+\begin{align*}
+  |Q_B| &= |L_B||R_B| + |L_H||R_D| + |L_V||R_A| + |L_D||R_V| + |L_A||R_H|, \\
+  |Q_N| &= |J_0^N||R_N| + |J_H^{\mathrm{out}}||R_D| + |J_V^{\mathrm{out}}||R_A|, \\
+  |Q_A| &= |J_0^A||R_N| + |J_H^{\mathrm{in}}||R_D|, \qquad |Q_D| = |J_0^D||R_N| + |J_V^{\mathrm{in}}||R_A|, \\
+  |Q_O| &= |L_O||R_N| + |L_N||R_O|, \qquad |Q_H| = |L_H||R_N| + |L_N||R_V|, \qquad |Q_V| = |L_V||R_N| + |L_N||R_H|.
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+Each summand of $Q_a$ is a Cartesian product of two independent sets, hence independent. Inside $Q_N$, $J_0^N \sep J_H^{\mathrm{out}}$ and $J_0^N \sep J_V^{\mathrm{out}}$ because $J_0^N \subseteq L_N$ and $J_H^{\mathrm{out}}, J_V^{\mathrm{out}} \sep L_N$, while $(J_H^{\mathrm{out}} \times R_D) \sep (J_V^{\mathrm{out}} \times R_A)$ on the right because $D \sep A$. Inside $Q_A$, $(J_0^A \times R_N) \sep (J_H^{\mathrm{in}} \times R_D)$ on the right because $N \sep D$; similarly inside $Q_D$, $N \sep A$ separates the two summands.
+
+For cross-letter separation $a \sep b$ in~\eqref{eq:sep7}:
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Between $Q_N$ and $\{Q_O, Q_H, Q_V\}$:} $J_0^N \subseteq L_N$ is separated from $L_O, L_H, L_V$, while $J_H^{\mathrm{out}}, J_V^{\mathrm{out}}$ are separated from both $L_O \cup L_H \cup L_V$ and $L_N$ by Definition~\ref{def:het-input}(2)--(3). Notice $Q_N$ has no interaction with $Q_B$ because $N \not\sep B$ in~\eqref{eq:sep7}.
+  \item \emph{Between $Q_N$ and $Q_A$ (and symmetrically $Q_D$):} $J_0^N \subseteq L_N$ separates from $J_0^A \subseteq L_A$ ($N \sep A$), and from $J_H^{\mathrm{in}}$ on the right ($N \sep D$). The term $(J_H^{\mathrm{out}} \times R_D)$ is separated from $(J_0^A \times R_N)$ on the right ($D \sep N$) and from $(J_H^{\mathrm{in}} \times R_D)$ on the left ($J_H^{\mathrm{out}} \sep J_H^{\mathrm{in}}$). Finally $(J_V^{\mathrm{out}} \times R_A)$ is separated from $(J_0^A \times R_N)$ on the right ($A \sep N$) and from $(J_H^{\mathrm{in}} \times R_D)$ on the right ($A \sep D$). Note that we do \emph{not} require $J_H^{\mathrm{out}} \sep J_V^{\mathrm{in}}$ or $J_H^{\mathrm{in}} \sep J_V^{\mathrm{in}}$, which is why $J_H$ and $J_V$ can even coincide (as in $d = 20, 30, 45$ below) or be distinct.
+  \item \emph{Between $Q_A$ and $\{Q_D, Q_H\}$:} $(J_0^A \times R_N)$ separates from $(J_0^D \times R_N)$ via $A \sep D$ and from $(J_V^{\mathrm{in}} \times R_A)$ via $N \sep A$; $(J_H^{\mathrm{in}} \times R_D)$ separates from $(J_0^D \times R_N)$ via $D \sep N$ and from $(J_V^{\mathrm{in}} \times R_A)$ via $D \sep A$. Between $Q_A$ and $Q_H$, $J_0^A \subseteq L_A$ separates from $L_H$ ($A \sep H$) and from $L_N$ ($A \sep N$); $J_H^{\mathrm{in}}$ separates from $L_H$ by Definition~\ref{def:het-input}(3), and $R_D$ separates from $R_V$ ($D \sep V$) against $L_N \times R_V$.
+  \item \emph{Remaining pairs:} $Q_B, Q_O, Q_H, Q_V$ match Proposition~\ref{prop:s2a} identically, and $Q_D \sep Q_V$ follows by $\sigma$-symmetry. \qedhere
+\end{itemize}
+\end{proof}
+
+Note that in Proposition~\ref{prop:hetgao}, the sets $Q_O, Q_H, Q_V$ coincide identically with the $O, H, V$ components of $\mathrm{s2a}(\cR_L, \cR_R)$, so $\mathrm{hetGao}(\cR_L, \cR_R, \mathcal{J})$ automatically serves as a valid sibling realization $\cR'_L$ for feeding $\mathrm{s2a}(\cR_L, \cR_R)$ at subsequent layers!
+
+\subsection{Separated Codes and Substitutions}
+
+Given $(\Sigma_7, \sep)$, two words $u, v \in \Sigma_7^k$ are \emph{separated}, written $u \sep_k v$, if there exists $i \in \{1, \dots, k\}$ with $u_i \sep v_i$.
+
+\begin{proposition}[Code and Substitution Composition]
+\label{prop:code-subst}
+Let $\cR^{(1)}, \dots, \cR^{(k)}$ be $(\Sigma_7, \sep)$-realizations in graphs $G_1, \dots, G_k$.
+\begin{enumerate}[leftmargin=1.6em]
+  \item If $C \subseteq \Sigma_7^k$ is pairwise separated, then $\bigcup_{u \in C} \prod_{i=1}^k P^{(i)}_{u_i}$ is an independent set of size $\sum_{u \in C} \prod_{i=1}^k |P^{(i)}_{u_i}|$ in $G_1 \sprod \dots \sprod G_k$.
+  \item If $S \colon \Sigma_7 \to \mathcal{P}(\Sigma_7^k)$ is a substitution map such that every $S(a)$ is pairwise separated and $u \sep_k v$ whenever $a \sep b$, $u \in S(a)$, and $v \in S(b)$, then setting $\tilde{P}_a := \bigcup_{u \in S(a)} \prod_{i=1}^k P^{(i)}_{u_i}$ defines a $(\Sigma_7, \sep)$-realization in $G_1 \sprod \dots \sprod G_k$ of weights $|\tilde{P}_a| = \sum_{u \in S(a)} \prod_{i=1}^k |P^{(i)}_{u_i}|$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For any $u \ne v$ with $u \sep_k v$, picking $i$ with $u_i \sep v_i$ gives $P^{(i)}_{u_i} \sep_{G_i} P^{(i)}_{v_i}$, hence $\prod_{j=1}^k P^{(j)}_{u_j} \sep \prod_{j=1}^k P^{(j)}_{v_j}$ in $G_1 \sprod \dots \sprod G_k$ (and in particular disjointness). Since each block $\prod_{j=1}^k P^{(j)}_{u_j}$ is independent, pairwise-separated unions remain independent and their cardinalities add. The substitution check is immediate from $a \sep b \implies \forall u \in S(a),\, v \in S(b),\, u \sep_k v$.
+\end{proof}
+
+Our $d = 330$ construction uses three explicit combinatorial codes over $\Sigma_7$ (verified directly against~\eqref{eq:sep7}):
+\begin{itemize}[leftmargin=1.5em]
+  \item The $7$-word binary code:
+  \[
+    C_2 \;=\; \{ BB,\; NV,\; AH,\; DV,\; HD,\; VN,\; VA \}.
+  \]
+  \item The $21$-word ternary code:
+  \begin{align*}
+    C_{21} \;=\; \{ &BBB,\; BAV,\; BDH,\; NNH,\; NHN,\; NHA,\; NVD,\; ANV,\; AHA,\; AVN,\; AVD, \\
+                    &DNH,\; DHB,\; HBA,\; HAN,\; HAD,\; HHV,\; VNN,\; VND,\; VDN,\; VDD \}.
+  \end{align*}
+  \item The ternary substitution $S_{3b} \colon \Sigma_7 \to \mathcal{P}(\Sigma_7^3)$ with $S_{3b}(O) = \emptyset$ and:
+  \begin{align*}
+    S_{3b}(B) &= \{ BBB, BHA, NAV, NDH, NVD, ABH, AHN, AHD, DBV, \\
+              &\qquad DVN, DVD, HND, HDN, HDD, VNA, VAB, VDA \}, \\
+    S_{3b}(N) &= \{ BVD, NNN, NVA, ANH, ADH, AHN, DNV, DDH, DHN, HVD \}, \\
+    S_{3b}(A) &= \{ NBA, NAN, ABB, AAV, AHA \}, \qquad
+    S_{3b}(D) = \{ NBD, NDN, DBB, DAV, DHA \}, \\
+    S_{3b}(H) &= \{ NNH, NHN, HNN, HVV \}, \qquad
+    S_{3b}(V) = \{ NNV, NVN, VNN, VVV \}.
+  \end{align*}
+\end{itemize}
+
+%======================================================================
+\section{Coordinate Automorphisms and Exact 16-State Signature Convolution}
+\label{sec:automorphisms}
+%======================================================================
+
+Two base objects in dimensions $d = 5$ and $d = 10$ underpin the construction. First, let $\cR_5$ be the canonical $5$-dimensional $(\Sigma_7, \sep)$-realization in $C_7^{\sprod 5}$ derived from the $367$-vertex Polak--Schrijver packing~\cite{polak2019,tandon2026}, with weight vector
+\begin{equation}
+  w(\cR_5) \;=\; (359,\; 322,\; 19,\; 26,\; 8,\; 8,\; 8) \qquad \text{for } (B, N, A, D, O, H, V).
+  \label{eq:r5-weights}
+\end{equation}
+In $\cR_5$, the union $R_5(B) \cup R_5(O)$ attains size $359 + 8 = 367 \le \indep(C_7^{\sprod 5})$, while $R_5(B)$ is separated from $R_5(O), R_5(H), R_5(V)$ and $R_5(N)$ is separated from $R_5(A), R_5(D), R_5(O), R_5(H), R_5(V)$. Setting $\cR_{10}^A := \mathrm{s2a}(\cR_5^\sigma, \cR_5)$ in $C_7^{\sprod 10}$ gives
+\[
+  w(\cR_{10}^A) \;=\; (129{,}601,\; 105{,}709,\; 16{,}744,\; 12{,}236,\; 5{,}152,\; 5{,}152,\; 5{,}152).
+\]
+
+Second, let $J_{10} \subset V(C_7^{\sprod 10})$ be the $134{,}753$-vertex independent set constructed from $86$ pairwise-separated $5\text{D} \times 5\text{D}$ rectangles over $152$ five-dimensional factor sets~\cite{itty2026} (formalized in \leanid{W2BJ10Data.lean}). Splitting $J_{10}$ against $R_{10}^A(N)$ as in~\eqref{eq:j-split} yields
+\[
+  |J_{10}^{\mathrm{out}}| \;=\; 27{,}488, \qquad |J_{10}^{\mathrm{in}}| \;=\; 107{,}265, \qquad |J_{10}| \;=\; 134{,}753.
+\]
+Combining $\cR_{10}^A$ and $\cR_5$ gives two $15$-dimensional realizations used at higher layers:
+\begin{itemize}[leftmargin=1.5em]
+  \item $\cR_{15}^{\mathrm{Ahet}} := \mathrm{hetGao}(\cR_{10}^A, \cR_5, \mathcal{I}_{10}^{\mathrm{Ahet}})$ using $(J_H^{\mathrm{out}}, J_H^{\mathrm{in}}) = (J_{10}^{\mathrm{out}}, J_{10}^{\mathrm{in}})$ and $(J_V^{\mathrm{out}}, J_V^{\mathrm{in}}) = (R_{10}^A(A) \cup R_{10}^A(D),\, R_{10}^A(N))$, with weights
+  \[
+    w(\cR_{15}^{\mathrm{Ahet}}) \;=\; (46{,}990{,}439,\; 35{,}303{,}606,\; 8{,}180{,}458,\; 5{,}948{,}463,\; 2{,}504{,}616,\; 2{,}504{,}616,\; 2{,}504{,}616).
+  \]
+  \item $\cR_{15}^{\mathrm{JJ}} := \mathrm{hetGao}(\cR_{10}^A, \cR_5, \mathcal{I}_{10}^{\mathrm{JJ}})$ using $(J_H^{\mathrm{out}}, J_H^{\mathrm{in}}) = (J_V^{\mathrm{out}}, J_V^{\mathrm{in}}) = (J_{10}^{\mathrm{out}}, J_{10}^{\mathrm{in}})$, with weights
+  \[
+    w(\cR_{15}^{\mathrm{JJ}}) \;=\; (46{,}990{,}439,\; 35{,}275{,}258,\; 8{,}180{,}458,\; 5{,}978{,}027,\; 2{,}504{,}616,\; 2{,}504{,}616,\; 2{,}504{,}616).
+  \]
+\end{itemize}
+Both $\cR_{15}^{\mathrm{Ahet}}$ and $\cR_{15}^{\mathrm{JJ}}$ share the exact same $O, H, V$ components as $\cR_{15}^{\mathrm{AX}} := \mathrm{s2a}(\cR_{10}^A, \cR_5)$.
+
+\subsection{Automorphisms and Half-Swaps}
+
+Every element of the dihedral group $\Aut(C_7) \cong D_7$ preserves adjacency in $C_7$, and permuting coordinates preserves $C_7^{\sprod d}$. In particular, the three $5$-dimensional graph automorphisms $T_4, T_5, T_{32} \in \Aut(C_7^{\sprod 5})$ act on $w = (w_0, w_1, w_2, w_3, w_4) \in (\ZZ/7\ZZ)^5$ by
+\begin{align}
+  T_4(w)    &= (w_0,\; 2 - w_2,\; w_4,\; w_1,\; 2 - w_3), \label{eq:T4} \\
+  T_5(w)    &= (2 - w_1,\; w_3,\; w_0,\; 2 - w_2,\; w_4), \label{eq:T5} \\
+  T_{32}(w) &= (w_4,\; w_1,\; 2 - w_3,\; 2 - w_0,\; w_2). \label{eq:T32}
+\end{align}
+We extend these to $10$- and $15$-dimensional automorphisms (identifying $(\ZZ/7\ZZ)^{d_1 + d_2} \cong (\ZZ/7\ZZ)^{d_1} \times (\ZZ/7\ZZ)^{d_2}$):
+\begin{align*}
+  T_{10}^{(4)}(x, y) &:= (T_4(x), T_4(y)), \qquad
+  T_{10}^{\mathrm{swap}}(x, y) := (T_5(y), T_5(x)), \\
+  T_{15}^{(4,4,4)} &:= T_{10}^{(4)} \times T_4, \qquad
+  T_{15}^{(5,5,32)\,\mathrm{swap}} := T_{10}^{\mathrm{swap}} \times T_{32}.
+\end{align*}
+Applying a graph automorphism $\varphi \in \Aut(C_7^{\sprod d})$ to an auxiliary code $J \subseteq V(C_7^{\sprod d})$ preserves independence and cardinality, while shifting the overlap of $\varphi(J)$ with the closed neighborhood $N[\cR_d^L(N)]$, thereby enlarging $|J^{\mathrm{out}}| = |\varphi(J) \setminus N[\cR_d^L(N)]|$.
+
+\subsection{Exact 16-State Signature Convolution}
+
+At dimensions $d \in \{20, 30, 45\}$, evaluating $|\varphi(J_d) \setminus N[\cR_d^L(N)]|$ directly on vertex lists is impossible because $|J_{45}| > 10^{23}$. Instead, the left realization $\cR_d^L$ is built recursively by $\mathrm{s2a}$ from $10$- and $15$-dimensional blocks, so membership in $N[\cR_d^L(N)]$ reduces to a small Boolean formula over $4$-bit signatures.
+
+\begin{definition}[$4$-Bit Signatures and Transition Rules]
+On $(\ZZ/7\ZZ)^{10}$, define $\mathrm{sig}_{10}(z) \in \{0, \dots, 15\}$ by packing four indicator bits:
+\begin{equation}
+  \mathrm{sig}_{10}(z) := 8\,\mathbf{1}_{N[R_{10}^A(N)]}(z) + 4\,\mathbf{1}_{N[R_{10}^A(A) \cup R_{10}^A(D)]}(z) + 2\,\mathbf{1}_{N[J_{10}^{\mathrm{out}}]}(z) + \mathbf{1}_{N[J_{10}^{\mathrm{in}}]}(z).
+  \label{eq:sig10}
+\end{equation}
+On $(\ZZ/7\ZZ)^{15}$, define $\mathrm{sig}_{15}(w) \in \{0, \dots, 15\}$ by
+\begin{equation}
+\begin{aligned}
+  \mathrm{sig}_{15}(w) := 8\,\mathbf{1}_{N[R_{15}^{\mathrm{AX}}(N)]}(w) &+ 4\,\mathbf{1}_{N[R_{15}^{\mathrm{AX}}(A) \cup R_{15}^{\mathrm{AX}}(D)]}(w) \\
+  &+ 2\,\mathbf{1}_{N[(R_{15}^{\mathrm{Ahet}})^\sigma(N)]}(w) + \mathbf{1}_{N[(R_{15}^{\mathrm{Ahet}})^\sigma(A) \cup (R_{15}^{\mathrm{Ahet}})^\sigma(D)]}(w).
+\end{aligned}
+  \label{eq:sig15}
+\end{equation}
+For $d \in \{20, 30\}$, define the $2$-bit signature $\mathrm{sig}_d(w) := 2\,\mathbf{1}_{N[R_d^L(N)]}(w) + \mathbf{1}_{N[R_d^L(A) \cup R_d^L(D)]}(w) \in \{0,1,2,3\}$. Given two $2$-bit values $u = (u_1 u_0)_2$ and $v = (v_1 v_0)_2$, define the parity transition
+\[
+  \mathrm{idx}_2(u, v) := 2\bigl((u_1 \land v_1) \lor (u_0 \land v_0)\bigr) + \bigl((u_0 \land v_1) \lor (u_1 \land v_0)\bigr) \in \{0, 1, 2, 3\}.
+\]
+\end{definition}
+
+\begin{lemma}[Bilinear Signature Convolution]
+\label{lem:vec16-conv}
+Let $A \subseteq V(C_7^{\sprod d_1})$ and $B \subseteq V(C_7^{\sprod d_2})$ have $16$-entry signature histograms $h_A, h_B \in \NN^{16}$, i.e., $\sum_{x \in A} g(\mathrm{sig}(x)) = \sum_{s=0}^{15} h_A[s]\, g(s)$ for every $g \colon \NN \to \NN$.
+\begin{enumerate}[leftmargin=1.6em]
+  \item Under $\mathrm{s2a}(\cR_{d_1}, \cR_{d_2})$, a product vertex $(x, y)$ satisfies
+  \[
+    \mathrm{sig}_{d_1+d_2}(x, y) \;=\; \mathrm{idx}_2\bigl(\mathrm{sig}^{\mathrm{U}}(x),\, \mathrm{sig}^{\mathrm{U}}(y)\bigr),
+  \]
+  where $\mathrm{sig}^{\mathrm{U}}(x) = \lfloor \mathrm{sig}(x) / 4 \rfloor \in \{0,1,2,3\}$ extracts the upper two bits (when $d_i \in \{10, 15\}$) or equals $\mathrm{sig}_{d_i}(x)$ (when $d_i \in \{20, 30\}$).
+  \item If a realization $R_{45}^L = \mathrm{s2a}(\mathrm{s2a}(R_{15}^{\mathrm{AX}}, R_{15}^{\mathrm{AX}}),\, (R_{15}^{\mathrm{Ahet}})^\sigma)$ acts on $(x_1, x_2, x_3) \in (\ZZ/7\ZZ)^{15} \times (\ZZ/7\ZZ)^{15} \times (\ZZ/7\ZZ)^{15}$, then $(x_1, x_2, x_3) \notin N[R_{45}^L(N)]$ if and only if
+  \[
+    (u_1 \land v_1) \lor (u_0 \land v_0) \;=\; 0,
+  \]
+  where $u = \mathrm{idx}_2(\mathrm{sig}^{\mathrm{U}}_{15}(x_1), \mathrm{sig}^{\mathrm{U}}_{15}(x_2))$ and $v = \mathrm{sig}_{15}(x_3) \bmod 4$ extracts the \emph{lower} two bits of $\mathrm{sig}_{15}(x_3)$.
+\end{enumerate}
+Consequently, the exact count $|(\prod A_i) \setminus N[R_{45}^L(N)]|$ is an integer bilinear expression in the base $16$-entry tables $h(\cR_{15}^{\mathrm{JJ}}, T_{15}^{(4,4,4)})$ and $h(\cR_{15}^{\mathrm{JJ}}, T_{15}^{(5,5,32)\,\mathrm{swap}})$, verifiable without touching any $45$-dimensional vertices.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:s2a}, in any $\mathrm{s2a}(\cR_L, \cR_R)$, the neighborhood of $P_N$ is $(N[L_N] \times N[R_N]) \cup (N[L_A \cup L_D] \times N[R_A \cup R_D])$, while the neighborhood of $P_A \cup P_D$ is $(N[L_A \cup L_D] \times N[R_N]) \cup (N[L_N] \times N[R_A \cup R_D])$. These are precisely the two Boolean expressions in $\mathrm{idx}_2(u, v)$. For $R_{45}^L = \mathrm{s2a}(R_{30}^L, (R_{15}^{\mathrm{Ahet}})^\sigma)$ with $R_{30}^L = \mathrm{s2a}(R_{15}^{\mathrm{AX}}, R_{15}^{\mathrm{AX}})$, the $N$- and $(A \cup D)$-bits of $R_{30}^L$ depend on the upper two bits of $\mathrm{sig}_{15}$ on the first two blocks via $u = \mathrm{idx}_2(\mathrm{sig}^{\mathrm{U}}_{15}(x_1), \mathrm{sig}^{\mathrm{U}}_{15}(x_2))$, while the $N$- and $(A \cup D)$-bits of $(R_{15}^{\mathrm{Ahet}})^\sigma$ are stored directly in the lower two bits $v = \mathrm{sig}_{15}(x_3) \bmod 4$ by~\eqref{eq:sig15}. Thus $(x_1, x_2, x_3) \in N[R_{45}^L(N)]$ iff $(u_1 \land v_1) \lor (u_0 \land v_0)$ holds. Summing over $x_1 \in A_1$, $x_2 \in A_2$, $x_3 \in A_3$ factors directly through the three $16$-entry histogram vectors.
+\end{proof}
+
+Notice why Lemma~\ref{lem:vec16-conv}(2) creates an asymmetry at dimension $d = 45$: the first two $15$-dimensional slots only read the \emph{upper} two bits of $\mathrm{sig}_{15}$ (which govern $R_{15}^{\mathrm{AX}}$), whereas the third slot reads the \emph{lower} two bits of $\mathrm{sig}_{15}$ (which govern $(R_{15}^{\mathrm{Ahet}})^\sigma$). Exploiting this asymmetry yields our cross-slot permutation upgrade:
+
+\begin{proposition}[Cross-Slot $C_{21}$ Code at $d = 45$]
+\label{prop:j45-w25}
+Applying the code $C_{21}$ with $\sigma$-transposed and cross-permuted components
+\[
+  J_{45}^{\mathrm{raw}} \;:=\; \bigcup_{(w_1, w_2, w_3) \in C_{21}} R_{15}^{\mathrm{JJ}}(w_1) \times R_{15}^{\mathrm{JJ}}(\sigma(w_3)) \times R_{15}^{\mathrm{JJ}}(\sigma(w_2)) \;\subseteq\; V(C_7^{\sprod 45}),
+\]
+and mapping by $T_{45} := T_{15}^{(4,4,4)} \times T_{15}^{(4,4,4)} \times T_{15}^{(5,5,32)\,\mathrm{swap}} \in \Aut(C_7^{\sprod 45})$ produces an independent set $J_{45} := T_{45}(J_{45}^{\mathrm{raw}})$ of cardinality $|J_{45}| = 121{,}977{,}107{,}319{,}906{,}017{,}802{,}671$ whose subset avoiding $N[R_{45}^L(N)]$ has exact cardinality
+\[
+  |J_{45}^{\mathrm{out}}| \;=\; 44{,}507{,}301{,}201{,}847{,}525{,}884{,}338,
+  \qquad |J_{45}^{\mathrm{in}}| \;=\; 77{,}469{,}806{,}118{,}058{,}491{,}918{,}333.
+\]
+\end{proposition}
+
+\begin{proof}
+Since $\sigma$ is a separation automorphism and $(w_1, w_2, w_3) \mapsto (w_1, \sigma(w_3), \sigma(w_2))$ is injective on letters and preserves coordinate-wise separation, the permuted list remains pairwise separated in $\Sigma_7^3$. By Proposition~\ref{prop:code-subst}(1) and graph invariance under $T_{45}$, $J_{45}$ is an independent set of size $\sum_{w \in C_{21}} |R_{15}^{\mathrm{JJ}}(w_1)|\,|R_{15}^{\mathrm{JJ}}(\sigma(w_3))|\,|R_{15}^{\mathrm{JJ}}(\sigma(w_2))| = 121{,}977{,}107{,}319{,}906{,}017{,}802{,}671$. Each of the $21$ blocks is evaluated exactly via Lemma~\ref{lem:vec16-conv} from the kernel-certified $16$-entry histogram tables of $T_{15}^{(4,4,4)}$ and $T_{15}^{(5,5,32)\,\mathrm{swap}}$ on $\cR_{15}^{\mathrm{JJ}}$ (stored in \leanid{Wave18Data.lean} and \leanid{Wave22Lower.lean}, and assembled in \leanid{Wave25Lower.lean}). In particular, swapping slots $2$ and $3$ before applying $T_{45}$ raises $|J_{45}^{\mathrm{out}}|$ from $44{,}501{,}627{,}003{,}646{,}149{,}809{,}618$ to $44{,}507{,}301{,}201{,}847{,}525{,}884{,}338$ ($+5{,}674{,}198{,}201{,}376{,}074{,}720$ clean vertices) without adding any new $5\text{D}$ or $15\text{D}$ lookup tables.
+\end{proof}
+
+%======================================================================
+\section{The \texorpdfstring{$d = 330$}{d = 330} Construction and Proof of Theorem~\ref{thm:main-c7}}
+\label{sec:d330}
+%======================================================================
+
+Starting from $\cR_5$, $\cR_{10}^A$, $J_{10}$, $\cR_{15}^{\mathrm{Ahet}}$, and $\cR_{15}^{\mathrm{JJ}}$, we assemble a multi-stage realization tower up to $d = 165$ and take a $2$-fold outer product code $C_2$ to reach $d = 330$.
+
+\subsection{Dimensions \texorpdfstring{$d = 20, 25, 30, 35, 45$}{d = 20, 25, 30, 35, 45}}
+
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Dimension $20$:} Define the left backbone $\cR_{20}^L := \mathrm{s2a}(\cR_{10}^A, (\cR_{10}^A)^\sigma)$ and its sibling $\mathrm{sb}_{20} := \mathrm{hetGao}(\cR_{10}^A, (\cR_{10}^A)^\sigma, \mathcal{I}_{10}^{\mathrm{Ahet}})$. Set
+  \[
+    J_{20} \;:=\; \bigl(T_{10}^{(4)} \times T_{10}^{(4)}\bigr)\!\left(\bigcup_{(w_1, w_2) \in C_2} R_{10}^A(w_1) \times R_{10}^A(\sigma(w_2))\right),
+  \]
+  and split $J_{20}$ against $\cR_{20}^L(N)$ by~\eqref{eq:j-split}. By Proposition~\ref{prop:code-subst}(1) and Lemma~\ref{lem:vec16-conv}, $|J_{20}| = 18{,}184{,}254{,}657$, $|J_{20}^{\mathrm{out}}| = 5{,}416{,}543{,}392$, and $|J_{20}^{\mathrm{in}}| = 12{,}767{,}711{,}265$. These combine into a heterogeneous left input $\mathcal{I}_{20}$ for $\cR_{20}^L$ with $J_0^{(N,A,D)} = \mathrm{sb}_{20}^{(N,A,D)}$ and $J_H = J_V = (J_{20}^{\mathrm{out}}, J_{20}^{\mathrm{in}})$.
+  \item \textbf{Dimension $25$:} Define $G_{25} := \bigl(\mathrm{hetGao}(\cR_{20}^L, \cR_5, \mathcal{I}_{20})\bigr)^\sigma$.
+  \item \textbf{Dimension $30$:} Define $\cR_{30}^L := \mathrm{s2a}(\cR_{20}^L, (\cR_{10}^A)^\sigma)$ and $\mathrm{sb}_{30} := \mathrm{hetGao}(\cR_{20}^L, (\cR_{10}^A)^\sigma, \mathcal{I}_{20})$. Applying $T_{10}^{(4)} \times T_{10}^{(4)} \times T_{10}^{(4)}$ to $\bigcup_{w \in C_{21}} R_{10}^A(w_1) \times R_{10}^A(w_2) \times R_{10}^A(\sigma(w_3))$ yields $J_{30}$ with $|J_{30}| = 2{,}455{,}957{,}572{,}166{,}433$, $|J_{30}^{\mathrm{out}}| = 841{,}392{,}805{,}134{,}096$, and $|J_{30}^{\mathrm{in}}| = 1{,}614{,}564{,}767{,}032{,}337$, forming a heterogeneous input $\mathcal{I}_{30}$ for $\cR_{30}^L$ with $J_0 = \mathrm{sb}_{30}$ and $J_H = J_V = J_{30}$.
+  \item \textbf{Dimension $35$ and $45$:} Define $\cR_{35} := \mathrm{hetGao}(\cR_{30}^L, \cR_5, \mathcal{I}_{30})$, $\cR_{45}^L := \mathrm{s2a}(\cR_{30}^L, (\cR_{15}^{\mathrm{Ahet}})^\sigma)$, and $\mathrm{sb}_{45} := \mathrm{hetGao}(\cR_{30}^L, (\cR_{15}^{\mathrm{Ahet}})^\sigma, \mathcal{I}_{30})$. Note that $N[\cR_{30}^L(N)]$ and $N[\cR_{30}^L(A) \cup \cR_{30}^L(D)]$ coincide with those of $\mathrm{s2a}(\cR_{15}^{\mathrm{AX}}, \cR_{15}^{\mathrm{AX}})$ by associativity and commutativity of the Boolean parity signature $\mathrm{idx}_2$ (proven formally in \leanid{sig30Pi\_w24\_eq\_idx30Of4}). Hence Lemma~\ref{lem:vec16-conv}(2) applies to $J_{45}$ from Proposition~\ref{prop:j45-w25}, supplying a heterogeneous input $\mathcal{I}_{45}$ for $\cR_{45}^L$ with $J_0 = \mathrm{sb}_{45}$ and $J_H = J_V = J_{45}$.
+\end{enumerate}
+
+\subsection{Dimensions \texorpdfstring{$d = 60, 70, 165, 330$}{d = 60, 70, 165, 330}}
+
+From $\cR_{45}^L$ and $\mathcal{I}_{45}$, Proposition~\ref{prop:hetgao} constructs the $60$- and $70$-dimensional realizations
+\[
+  \cR_{60} \;:=\; \bigl(\mathrm{hetGao}(\cR_{45}^L,\, (\cR_{15}^{\mathrm{JJ}})^\sigma,\, \mathcal{I}_{45})\bigr)^\sigma, \qquad
+  \cR_{70} \;:=\; \bigl(\mathrm{hetGao}(\cR_{45}^L,\, G_{25},\, \mathcal{I}_{45})\bigr)^\sigma.
+\]
+Applying the ternary substitution $S_{3b}$ of Proposition~\ref{prop:code-subst}(2) to the triple $(\cR_{35}, \cR_{70}, \cR_{60})$ gives the $165$-dimensional realization $\cR_{165}$ in $C_7^{\sprod 165}$ ($35 + 70 + 60 = 165$), with $\cR_{165}(O) = \emptyset$ and weights listed in Table~\ref{tab:d330-weights}. Finally, applying Proposition~\ref{prop:code-subst}(1) with $C_2$ to $(\cR_{165}, \cR_{165})$ yields an independent set $M_{330} \subset V(C_7^{\sprod 330})$ of cardinality
+\begin{equation}
+\begin{aligned}
+  m_{330} \;&=\; |M_{330}| \;=\; \sum_{(x, y) \in C_2} |\cR_{165}(x)|\,|\cR_{165}(y)| \\
+  &=\; 204534519950315864077743764814923743298268040096249008648405 \\
+  &\phantom{=\;\; } 355482903681746017539356394885458234298161301772185330870417 \\
+  &\phantom{=\;\; } 38629897743344961680103068530042136047994106118177,
+\end{aligned}
+\label{eq:m330-exact}
+\end{equation}
+a $170$-digit integer satisfying $3258839180620259^{330} \le 10^{15\cdot 330} m_{330} < 3258839180620260^{330}$. Together with~\eqref{eq:shannon-def} and Lov\'asz's upper bound $\vartheta(C_7)$ (whose minimal polynomial over $\QQ$ is $t^3 + 7t^2 - 49t + 49$ with Galois conjugate $\vartheta_{\mathrm{conj}} \in (0, 3)$, yielding $\indep(C_7^{\sprod d})^{1/d} < \vartheta(C_7)$ for all $d \ge 1$), this proves Theorem~\ref{thm:main-c7}.
+
+\begin{table}[t]
+  \centering
+  \caption{Exact verified component weights across the $d = 5 \to \dots \to 330$ construction.}
+  \label{tab:d330-weights}
+  \scriptsize
+  \begin{tabular}{@{}l r >{\raggedright\arraybackslash}p{12.2cm}@{}}
+    \toprule
+    Object & Dim. & Exact Cardinalities $(B, N, A, D, O, H, V)$ or $(\mathrm{out}, \mathrm{in})$ \\
+    \midrule
+    $\cR_5$ & $5$ & $(359,\; 322,\; 19,\; 26,\; 8,\; 8,\; 8)$ \\
+    $J_{10}$ & $10$ & $\mathrm{out} = 27{,}488,\; \mathrm{in} = 107{,}265,\; \mathrm{total} = 134{,}753$ \\
+    $\cR_{15}^{\mathrm{JJ}}$ & $15$ & $(46{,}990{,}439,\; 35{,}275{,}258,\; 8{,}180{,}458,\; 5{,}978{,}027,\; 2{,}504{,}616,\; 2{,}504{,}616,\; 2{,}504{,}616)$ \\
+    $J_{20}$ & $20$ & $\mathrm{out} = 5{,}416{,}543{,}392,\; \mathrm{in} = 12{,}767{,}711{,}265$ \\
+    $G_{25}$ & $25$ & $(6235145752679,\; 4104283285266,\; 1075571742691,\; 1480224296122,\; 446844487240^{\times 3})$ \\
+    $J_{30}$ & $30$ & $\mathrm{out} = 841{,}392{,}805{,}134{,}096,\; \mathrm{in} = 1{,}614{,}564{,}767{,}032{,}337$ \\
+    $\cR_{35}$ & $35$ & $B=833973957234294119,\; N=496501175344147674,\; A=232198485808305770,$ $D=169035446352021387,\; O=H=V=68586882807477224$ \\
+    $\mathrm{sb}_{45}$ & $45$ & $B=112070996835280771006055,\; N=62172422377809599780958,$ $A=34063298328517139362330,\; D=24773624704835425115063,$ $O=H=V=9875696205923459059080$ \\
+    $J_{45}$ & $45$ & $\mathrm{out} = 44{,}507{,}301{,}201{,}847{,}525{,}884{,}338,\; \mathrm{in} = 77{,}469{,}806{,}118{,}058{,}491{,}918{,}333$ \\
+    $\cR_{60}$ & $60$ & $B = 5545370314951641176680654069729,$ \newline $N = 2823304196319047274670548245094,$ \newline $A = 1337012595716762320740603480245,$ \newline $D = 1835330132086331383109408767654,$ \newline $O = H = V = 511605046170089332407672864864$ \\
+    $\cR_{70}$ & $70$ & $B = 748867998454908743782209446347342145,$ \newline $N = 368924818079680740458418479425575622,$ \newline $A = 185002308163842943985181260164215861,$ \newline $D = 254478115202573111709251427157034406,$ \newline $O = H = V = 69655559988474222516516009863500640$ \\
+    $\cR_{165}$ & $165$ & {\tiny $B = 4255265560462820705086671369270019006148139138368531922293942365994332106951407644367,$ \newline $N = 885646908191062035599268056958891006735912014197289116700243338493432529594098383976,$ \newline $A = 1764315412505958341712837280873208541993296367062866910056687710863450660963443966296,$ \newline $D = 1772825144957185003566942290652281473892634174825836962797704912980505006424727720239,$ \newline $O = 0,$ \newline $H = V = 265236236557840661197046672703458482794628878492270427802225365581304321880844364704$} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{remark}[Exhaustive Local Optimality Within the Factor-Automorphism Architecture]
+\label{rem:fft-exhaustion}
+As an auxiliary computational sanity check outside the Lean kernel, an exact $5$-dimensional radix-$7$ FFT scan over all $|\Aut(C_7^{\sprod 5})| = 5! \cdot 14^5 = 64{,}538{,}880$ coordinate symmetries on $\cR_5$ and $J_{10}$, together with exhaustive checks over all $8$ variants of $J_{20}$, $48$ variants of $J_{30}$, $1{,}296$ variants of $J_{45}$ over $\{T_{15}^{(4,4,4)}, T_{15}^{(5,5,32)}, T_{15}^{(5,5,32)\,\mathrm{swap}}\}^3$, and $16{,}384$ valid $\sigma$-orientations of the DAG, found zero improvements above $m_{330}$: $T_4$ and $T_{32}$ already achieve the global maximum $c_1(B) = 39$ ($c_0(B) = 0$) over $\Aut(C_7^{\sprod 5})$, and $(J_{10}^{\mathrm{out}}, J_{20}^{\mathrm{out}}, J_{30}^{\mathrm{out}}, J_{45}^{\mathrm{out}})$ sit at an exact local optimum within this base-gadget family. Further improvements on $\Theta(C_7)$ will therefore require genuinely new $d \ge 5$ base realizations or new outer substitution codes.
+\end{remark}
+
+%======================================================================
+\section{Lower Bound on the Complement \texorpdfstring{$\Theta(\overline{C_7})$}{Theta(C7 complement)}}
+\label{sec:complement}
+%======================================================================
+
+For the complement $\overline{C_7}$, Bohman and Holzman~\cite{bohman2003} proved $\Theta(\overline{C_7}) \ge 17^{1/4} \approx 2.030543$. Using an asymmetric partitioned port-gadget construction (\leanid{PartGadget} in \leanid{ComplementLower.lean}), we push this bound above $2.036699$ at $d = 140$.
+
+\begin{definition}[Asymmetric Port-Gadgets]
+Let $G$ be a finite simple graph. A \emph{port core} in $G$ is a tuple $(I, S, f_0, f_1)$ where $I \subseteq V(G)$ is an independent set, $S \subseteq I$, and $f_0, f_1 \colon S \to V(G)$ assign two ports $P_0 = f_0(S)$ and $P_1 = f_1(S)$ such that $P_0 \cap P_1 = \emptyset$, $P_0$ and $P_1$ are independent sets, and every $u \in I \setminus \{s\}$ avoids $N[\{f_0(s), f_1(s)\}]$. An \emph{auxiliary partition} $(O, H, V)$ compatible with the core consists of three independent sets $O, H, V \subseteq V(G)$ satisfying pairwise separation among $O, H, V$, separation of $O$ from $P_0 \cup P_1$, separation of $H$ from $P_1$, and separation of $V$ from $P_0$. Setting $B := I \setminus S$ and $C := O \cup H \cup V$, the \emph{profile} of the gadget is the integer $6$-tuple $(a, b, c, d, h, v) := (|I|, |S|, |C|, |O|, |H|, |V|)$.
+\end{definition}
+
+Note that $|B| = a - b$ and $|C| = d + h + v$. In $\overline{C_7}^{\sprod 5}$, an explicit computer-discovered base gadget $\cG_0$ (verified directly in \leanid{ComplementLower.lean}) has an independent set $I_0$ of size $35$ (giving $\Theta(\overline{C_7}) \ge 35^{1/5} \approx 2.036168$), a single port vertex $s_0$ with $f_0(s_0) = s_0$ and $f_1(s_0) = q_0 \in N[s_0]$ ($b = 1$), and three pairwise separated auxiliary sets $O_0, H_0, V_0$ of sizes $26, 5, 4$, for the profile
+\[
+  p_0 \;=\; (35,\; 1,\; 35,\; 26,\; 5,\; 4).
+\]
+As shown in \leanid{FrontierLower.lean}, two port-gadgets $\cG_1, \cG_2$ with profiles $p, q$ compose in two ways preserving all port and auxiliary invariants:
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Standard aligned product} $\cG_1 \star_{\mathrm{std}} \cG_2$ (\leanid{prodAligned}): replaces $C$ by $(O_1 \times O_2) \cup ((H_1 \cup V_1) \times (H_2 \cup V_2))$ with $a' = (a_1 - b_1)(a_2 - b_2) + b_1 c_2 + c_1 b_2$, $b' = b_1 d_2 + d_1 b_2$, $c' = c_1 c_2$, $d' = d_1 d_2 + (h_1 + v_1)(h_2 + v_2)$, $h' = h_1 d_2 + d_1 h_2$, and $v' = v_1 d_2 + d_1 v_2$.
+  \item \emph{Core-upgraded auxiliary product} $\cG_1 \star_{\mathrm{upg}} \cG_2$ (\leanid{prodXupg1}): replaces $C$ using the ports and core $B_2, P_{0,2}, P_{1,2}$ of $\cG_2$, giving $c' = d_1 c_2 + (h_1 + v_1) a_2$, $d' = d_1 d_2 + (h_1 + v_1) b_2$, $h' = d_1 h_2 + h_1 (a_2 - b_2)$, and $v' = d_1 v_2 + v_1 (a_2 - b_2)$ with the same $a', b'$.
+\end{itemize}
+Evaluating the shared $7$-step product DAG starting from $\cG_0$ ($d = 5$),
+\begin{align*}
+  \cG_1 &= \cG_0 \star_{\mathrm{std}} \cG_0 \quad (d=10), &
+  \cG_2 &= \cG_0 \star_{\mathrm{std}} \cG_1 \quad (d=15), &
+  \cG_3 &= \cG_2 \star_{\mathrm{std}} \cG_2 \quad (d=30), \\
+  \cG_4 &= \cG_1 \star_{\mathrm{std}} \cG_1 \quad (d=20), &
+  \cG_5 &= \cG_4 \star_{\mathrm{std}} \cG_4 \quad (d=40), &
+  \cG_6 &= \cG_3 \star_{\mathrm{upg}} \cG_5 \quad (d=70),
+\end{align*}
+and $\cG_7 = \cG_6 \star_{\mathrm{upg}} \cG_6$ at $d = 140$ yields $a(\cG_7) = 17773182766527676262000236813691736098131128$, which satisfies $2036699207167477^{140} \le 10^{15\cdot 140} a(\cG_7)$. Together with $\vartheta(\overline{C_7}) = 7 / \vartheta(C_7) = 1 + \sec(\pi/7)$ and the elementary polynomial inequalities $17 \cdot 10^{60} < 2036699207167477^4$ and $35 \cdot 10^{75} < 2036699207167477^5$, this establishes Theorem~\ref{thm:main-c7c}.
+
+%======================================================================
+\section{Finite-Power Bounds and Continuous Torus Equivalence}
+\label{sec:finite-torus}
+%======================================================================
+
+\subsection{Finite Strong Powers and Catalytic Products}
+
+Table~\ref{tab:finite-powers} summarizes our pure-kernel Lean-certified bounds for finite strong powers $C_7^{\sprod d}$ ($1 \le d \le 20$) and catalytic products. For $d = 6, 8, 9, 15..19$, the witnesses are constructed by split-port decomposition from base gadgets in $d = 5$ and $d = 10$ via radix-7 trie arithmetic; for $d = 20$, we evaluate $J_{20}^{\mathrm{raw}}$ of size $18{,}184{,}254{,}657$. We also verify the exact odd-cycle $d = 2$ identity $\indep(C_{2k+1}^{\sprod 2}) = k^2 + \lfloor k/2 \rfloor$ for all $k \ge 1$ (\leanid{oddCycle\_pow2\_indepNum}), $\Theta(C_7 \sprod \overline{C_7}) = 7$ (via the diagonal independent set $\{(t,t) : t \in \ZZ/7\ZZ\}$ and submultiplicativity with $\vartheta(C_7)\vartheta(\overline{C_7}) = 7$), $\indep(C_7 \sprod \overline{C_7}^{\sprod 2}) = 14$, and the catalytic separation $\indep(C_7^{\sprod 2} \sprod C_5) \ge 23 > 10\sqrt{5} = \indep(C_7^{\sprod 2})\Theta(C_5)$.
+
+\begin{table}[t]
+  \centering
+  \caption{Pure-kernel Lean-verified independence numbers and lower bounds on finite powers and catalytic products of $C_7$ (\leanid{Main.lean}).}
+  \label{tab:finite-powers}
+  \scriptsize
+  \begin{tabular}{@{}l r l l@{}}
+    \toprule
+    Graph / Power & Verified Bound & Lean Declaration & Module \\
+    \midrule
+    $C_7$ & $\indep = 3$ & \leanid{alpha\_c7\_pow1} & \leanid{SmallPowers} \\
+    $C_7^{\sprod 2}$ & $\indep = 10$ & \leanid{alpha\_c7\_pow2} & \leanid{SmallPowers} \\
+    $C_7^{\sprod 3}$ & $\indep = 33$ & \leanid{alpha\_c7\_pow3} & \leanid{AlphaC7Cube} \\
+    $C_7^{\sprod 4}$ & $108 \le \indep \le 114$ & \leanid{c7\_pow4\_sandwich} & \leanid{AlphaC7Quad} \\
+    $C_7^{\sprod 5}$ & $367 \le \indep \le 399$ & \leanid{c7\_pow5\_sandwich} & \leanid{SmallPowers}/\leanid{FinitePowerUpper} \\
+    $C_7^{\sprod 6}$ & $\indep \ge 1{,}109$ & \leanid{c7\_pow6\_lower} & \leanid{Pow6Lower} \\
+    $C_7^{\sprod 8}$ & $\indep \ge 12{,}119$ & \leanid{c7\_pow8\_lower} & \leanid{Pow8Lower} \\
+    $C_7^{\sprod 9}$ & $\indep \ge 39{,}652$ & \leanid{c7\_pow9\_lower} & \leanid{Pow9Lower} \\
+    $C_7^{\sprod 10}$ & $\indep \ge 134{,}753$ & \leanid{c7\_pow10\_lower} & \leanid{Pow20Lower} \\
+    $C_7^{\sprod 15}$ & $\indep \ge 49{,}496{,}279$ & \leanid{c7\_pow15\_lower} & \leanid{Pow15to19Lower} \\
+    $C_7^{\sprod 16}$ & $\indep \ge 150{,}928{,}469$ & \leanid{c7\_pow16\_lower} & \leanid{Pow15to19Lower} \\
+    $C_7^{\sprod 17}$ & $\indep \ge 499{,}837{,}158$ & \leanid{c7\_pow17\_lower} & \leanid{Pow15to19Lower} \\
+    $C_7^{\sprod 18}$ & $\indep \ge 1{,}638{,}223{,}423$ & \leanid{c7\_pow18\_lower} & \leanid{Pow15to19Lower} \\
+    $C_7^{\sprod 19}$ & $\indep \ge 5{,}352{,}795{,}852$ & \leanid{c7\_pow19\_lower} & \leanid{Pow15to19Lower} \\
+    $C_7^{\sprod 20}$ & $\indep \ge 18{,}184{,}254{,}657$ & \leanid{c7\_pow20\_lower} & \leanid{Pow20Lower} \\
+    \midrule
+    $C_7^{\sprod 2} \sprod C_5$ & $\indep \ge 23$ & \leanid{c7\_pow2\_prod\_c5\_lower} & \leanid{Pow15to19Lower} \\
+    $C_7^{\sprod 3} \sprod C_5$ & $\indep \ge 73$ & \leanid{alpha\_c7\_pow3\_prod\_c5\_ge\_seventythree} & \leanid{ContinuousTorusAndCatalytic} \\
+    $C_7 \sprod \overline{C_7}$ & $\Theta = 7$ & \leanid{c7\_prod\_compl\_shannonCapacity\_eq\_seven} & \leanid{ContinuousTorusAndCatalytic} \\
+    $C_7 \sprod \overline{C_7}^{\sprod 2}$ & $\indep = 14$ & \leanid{alpha\_c7\_prod\_compl\_sq\_eq\_fourteen} & \leanid{ContinuousTorusAndCatalytic} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Continuous \texorpdfstring{$7$}{7}-Torus Packing Equivalence}
+
+On the continuous torus $(\RR / 7\ZZ)^d$ identified with $[0, 7)^d$, define the cyclic distance $d_7(a, b) := \min(|a - b|,\, 7 - |a - b|)$. A finite set $S \subset [0, 7)^d$ is an \emph{open-$2$ torus packing} if for every pair of distinct $x, y \in S$ there exists $i \in \{1, \dots, d\}$ with $d_7(x_i, y_i) \ge 2$ (equivalently, translates of the half-open unit cube $[0, 2)^d$---or $L_\infty$-balls of radius $1$ on $(\RR / 3.5\ZZ)^d$---placed at $S$ are pairwise disjoint).
+
+\begin{proof}[Proof of the continuous equivalence in Theorem~\ref{thm:finite-torus}]
+Given an open-$2$ torus packing $S \subset [0, 7)^d$, define the coordinatewise floor map $f \colon [0, 7)^d \to (\ZZ/7\ZZ)^d$ by $f(x)_i := \lfloor x_i \rfloor \bmod 7$. If $u, v \in [0, 7)$ satisfy either $\lfloor u \rfloor \equiv \lfloor v \rfloor \pmod 7$ or $\{\lfloor u \rfloor, \lfloor v \rfloor\}$ is an edge of $C_7$, then writing $u = \lfloor u \rfloor + \delta_u$ and $v = \lfloor v \rfloor + \delta_v$ with $\delta_u, \delta_v \in [0, 1)$ gives $d_7(u, v) < 2$: in the non-wrapping cases $|\lfloor u \rfloor - \lfloor v \rfloor| \le 1$ so $|u - v| < 2$, and if $\{\lfloor u \rfloor, \lfloor v \rfloor\} = \{0, 6\}$ then $7 - |u - v| < 2$. Taking the contrapositive, whenever $x \ne y$ in $S$ satisfy $d_7(x_i, y_i) \ge 2$, their floors $f(x)_i$ and $f(y)_i$ are distinct and non-adjacent in $C_7$. Hence $f$ is injective on $S$ and maps $S$ onto an independent set of $C_7^{\sprod d}$, proving $|S| \le \indep(C_7^{\sprod d})$. Conversely, embedding any maximum independent set $T \subseteq (\ZZ/7\ZZ)^d$ via $u \mapsto (u_i \bmod 7)_{i=1}^d \in [0, 7)^d$ places distinct non-adjacent coordinates at integer cyclic distance $\ge 2$, achieving $|T| = \indep(C_7^{\sprod d})$.
+\end{proof}
+
+Notice that the exact same discretization shows that for every integer grid $m \ge 1$, the rational-grid circulant $\mathrm{circ}_{7m}$ on $\ZZ/(7m)\ZZ$ (with edge condition $0 < d_{7m}(u,v) \le 2m - 1$) satisfies $\indep(\mathrm{circ}_{7m}^{\sprod d}) = \indep(C_7^{\sprod d})$ and $\Theta(\mathrm{circ}_{7m}) = \Theta(C_7)$ (\leanid{circ7m\_pow\_indepNum\_eq}, \leanid{circ7m\_shannonCapacity\_eq}), since $k \mapsto km$ embeds $C_7 \hookrightarrow \mathrm{circ}_{7m}$ while $C_7 \sprod K_m \to \mathrm{circ}_{7m}$ is a spanning-subgraph homomorphism.
+
+%======================================================================
+\section{Pure-Kernel Lean~4 Formalization and Reproducibility}
+\label{sec:lean}
+%======================================================================
+
+All theorems stated in Sections~\ref{sec:intro}--\ref{sec:finite-torus} (except Remark~\ref{rem:fft-exhaustion}, which is explicitly marked as an external FFT check) are formally proved in Lean~4.32.2 against Mathlib~v4.32.2 (\leanid{autoImplicit = false}). Two design choices keep the trusted computing base minimal:
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Zero \leanid{native\_decide}:} Rather than delegating large finite checks to unverified compiled native code, all combinatorial validations execute inside the Lean kernel via structural recursion over compact radix-$7$ tries (\leanid{Trie7 d}) and $16$-entry histogram vectors (\leanid{Vec16}). For example, the cardinality check \leanid{c7\_lower\_w25\_pow\_le} evaluates inside the kernel using balanced binary exponentiation.
+  \item \textbf{Canonical Mathlib graph definitions:} Every asymptotic and finite-power bound is transported via explicit graph isomorphisms onto Mathlib's textbook \leanid{SimpleGraph.cycleGraph 7} and \leanid{strongPowPi}.
+\end{enumerate}
+
+Table~\ref{tab:lean-xref} maps the main mathematical claims of this paper to their exact Lean~4 modules and theorem identifiers. All source files are publicly available at
+\begin{center}
+  \url{https://github.com/Casey-allard/shannon} \quad (commit \texttt{2f40a3b}).
+\end{center}
+To reproduce the complete formal verification and inspect the axiom footprint of the main theorems from a fresh clone:
+\begin{verbatim}
+  git clone https://github.com/Casey-allard/shannon.git
+  cd shannon && lake build ShannonC7.Main
+  lake env lean --stdin <<'EOF'
+    import ShannonC7.Main
+    #print axioms ShannonC7.c7_shannonCapacity_sandwich
+    #print axioms ShannonC7.c7_compl_sandwich
+  EOF
+\end{verbatim}
+Checking \leanid{\#print axioms} directly in the repository confirms the minimal axiom footprints of the exported results:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt,topsep=3pt]
+  \raggedright
+  \item \leanid{\{propext, Classical.choice, Quot.sound\}} only: \leanid{c7\_shannonCapacity\_sandwich}, \leanid{shannon\_capacity\_c7\_lower\_w25}, \leanid{c7\_compl\_sandwich}, \leanid{c7\_pow4\_sandwich}, \leanid{c7\_pow5\_sandwich}, \leanid{c7\_pow20\_lower}, \leanid{continuous\_torus7\_exact\_equivalence}, and \leanid{c7\_prod\_compl\_shannonCapacity\_eq\_seven};
+  \item \leanid{\{propext\}} only: the sharp integer inequality \leanid{c7\_lower\_w25\_sharp}.
+\end{itemize}
+
+\begin{table}[t]
+  \centering
+  \caption{Cross-reference between paper theorems and pure-kernel Lean~4 declarations in \texttt{ShannonC7/}.}
+  \label{tab:lean-xref}
+  \scriptsize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{4.5cm} >{\raggedright\arraybackslash}p{7.7cm}@{}}
+    \toprule
+    Paper Result & Lean Module(s) & Primary Declarations \\
+    \midrule
+    Fekete limit~\eqref{eq:shannon-def} & \leanid{Fekete.lean}, \leanid{Main.lean} & \leanid{shannonCapacity\_tendsto}, \leanid{c7\_shannonCapacity\_tendsto} \\
+    Lov\'asz $\vartheta(C_7)$ upper bound & \leanid{LovaszC7.lean}, \leanid{CubicBounds.lean} & \leanid{c7\_upper\_lovasz}, \leanid{c7\_upper\_rational}, \leanid{c7\_lovasz\_unattainable} \\
+    $\mathrm{s2a}$ / $\mathrm{hetGao}$ (Props.~\ref{prop:s2a}--\ref{prop:code-subst}) & \leanid{TandonLower.lean}, \leanid{LayeredSubstLower.lean} & \leanid{s2aProd}, \leanid{Realisation.hetGao}, \leanid{le\_indepNum\_multiCode\_ofList} \\
+    Base $5\text{D}$ \& $10\text{D}$ data & \leanid{TandonLower.lean}, \leanid{W2BLower.lean} & \leanid{baseR5}, \leanid{J10w2b\_out\_card}, \leanid{J10w2b\_in\_card} \\
+    $T_4, T_5, T_{32}, \tau_{5,5}$ auts. & \leanid{TandonDataLower.lean}, \leanid{ParityPeakDataLower.lean}, \leanid{Wave18Data.lean}, \leanid{Wave22Lower.lean} & \leanid{T4\_fn}, \leanid{T5\_fn}, \leanid{T32\_fn}, \leanid{T10\_swap\_T5\_pi\_iso} \\
+    $d = 20, 30, 45$ tower & \leanid{Wave24Lower.lean} & \leanid{R20L\_w24}, \leanid{G25\_w24}, \leanid{R30L\_w24}, \leanid{R35\_w24}, \leanid{R45L\_w24} \\
+    Cross-slot $J_{45}$ (Prop.~\ref{prop:j45-w25}) & \leanid{Wave25Lower.lean} & \leanid{J45\_w25\_card}, \leanid{J45\_w25\_out\_card}, \leanid{R165\_w25\_w} \\
+    Theorem~\ref{thm:main-c7} ($d = 330$) & \leanid{Wave25Lower.lean}, \leanid{Main.lean} & \leanid{shannon\_capacity\_c7\_lower\_w25}, \leanid{c7\_lower\_w25\_sharp}, \leanid{c7\_shannonCapacity\_sandwich} \\
+    Theorem~\ref{thm:main-c7c} ($\overline{C_7}$) & \leanid{ComplementLower.lean}, \leanid{Main.lean} & \leanid{c7\_compl\_lower\_frontier}, \leanid{c7\_compl\_lower\_gt\_bh}, \leanid{c7\_compl\_sandwich} \\
+    Finite powers \& catalytic & \leanid{Main.lean}, \leanid{ContinuousTorusAndCatalytic.lean} & \leanid{c7\_pow4\_sandwich}, \leanid{c7\_pow20\_lower}, \leanid{c7\_prod\_compl\_shannonCapacity\_eq\_seven} \\
+    Continuous torus equiv. & \leanid{ContinuousTorusAndCatalytic.lean} & \leanid{continuous\_torus7\_exact\_equivalence}, \leanid{circ7m\_shannonCapacity\_eq} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section*{Acknowledgments}
+Portions of the automated combinatorial search, signature-table generation, and Lean~4 formalization engineering were conducted with AI-system assistance under the author's direction; all mathematical claims are independently established and verified by the pure Lean~4 kernel.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}
