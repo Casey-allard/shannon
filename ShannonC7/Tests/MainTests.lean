@@ -12,10 +12,18 @@ namespace ShannonC7.Tests
 
 -- 1. Main.lean upgraded sandwiches & hierarchy contracts
 example :
-    (ShannonC7.c7_lower_num_w24 : ℝ) / (ShannonC7.c7_lower_den_w24 : ℝ) ≤
+    (ShannonC7.c7_lower_num_w25 : ℝ) / (ShannonC7.c7_lower_den_w25 : ℝ) ≤
       ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7) ∧
     ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7) ≤ ShannonC7.lovaszThetaC7 :=
   ShannonC7.c7_shannonCapacity_sandwich
+
+example :
+    (3258839180620259 : ℝ) / (1000000000000000 : ℝ) ≤
+      ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7) ∧
+    (ShannonC7.c7_lower_num_w24 : ℝ) / (ShannonC7.c7_lower_den_w24 : ℝ) <
+      (ShannonC7.c7_lower_num_w25 : ℝ) / (ShannonC7.c7_lower_den_w25 : ℝ) ∧
+    ShannonC7.c7_lower_den_w25 ^ 330 * ShannonC7.m330Card_w25 < (ShannonC7.c7_lower_num_w25 + 1) ^ 330 :=
+  ShannonC7.c7_lower_w25_tight
 
 example :
     (3258839177505738 : ℝ) / (1000000000000000 : ℝ) ≤
@@ -138,6 +146,33 @@ example :
   ShannonC7.c7_lower_hierarchy_w22
 
 example :
+    (ShannonC7.c7_lower_num : ℝ) / (ShannonC7.c7_lower_den : ℝ) <
+      (ShannonC7.c7_portfolio_num : ℝ) / (ShannonC7.c7_portfolio_den : ℝ) ∧
+    (ShannonC7.c7_portfolio_num : ℝ) / (ShannonC7.c7_portfolio_den : ℝ) <
+      (ShannonC7.c7_lower_num_m1 : ℝ) / (ShannonC7.c7_lower_den_m1 : ℝ) ∧
+    (ShannonC7.c7_lower_num_m1 : ℝ) / (ShannonC7.c7_lower_den_m1 : ℝ) <
+      (ShannonC7.c7_lower_num_parity_peak : ℝ) / (ShannonC7.c7_lower_den_parity_peak : ℝ) ∧
+    (ShannonC7.c7_lower_num_parity_peak : ℝ) / (ShannonC7.c7_lower_den_parity_peak : ℝ) <
+      (ShannonC7.c7_lower_num_w2b : ℝ) / (ShannonC7.c7_lower_den_w2b : ℝ) ∧
+    (ShannonC7.c7_lower_num_w2b : ℝ) / (ShannonC7.c7_lower_den_w2b : ℝ) <
+      (ShannonC7.c7_lower_num_s3b : ℝ) / (ShannonC7.c7_lower_den_s3b : ℝ) ∧
+    (ShannonC7.c7_lower_num_s3b : ℝ) / (ShannonC7.c7_lower_den_s3b : ℝ) <
+      (ShannonC7.c7_lower_num_w18 : ℝ) / (ShannonC7.c7_lower_den_w18 : ℝ) ∧
+    (ShannonC7.c7_lower_num_w18 : ℝ) / (ShannonC7.c7_lower_den_w18 : ℝ) <
+      (ShannonC7.c7_lower_num_w20 : ℝ) / (ShannonC7.c7_lower_den_w20 : ℝ) ∧
+    (ShannonC7.c7_lower_num_w20 : ℝ) / (ShannonC7.c7_lower_den_w20 : ℝ) <
+      (ShannonC7.c7_lower_num_w21 : ℝ) / (ShannonC7.c7_lower_den_w21 : ℝ) ∧
+    (ShannonC7.c7_lower_num_w21 : ℝ) / (ShannonC7.c7_lower_den_w21 : ℝ) <
+      (ShannonC7.c7_lower_num_w22 : ℝ) / (ShannonC7.c7_lower_den_w22 : ℝ) ∧
+    (ShannonC7.c7_lower_num_w22 : ℝ) / (ShannonC7.c7_lower_den_w22 : ℝ) <
+      (ShannonC7.c7_lower_num_w23 : ℝ) / (ShannonC7.c7_lower_den_w23 : ℝ) ∧
+    (ShannonC7.c7_lower_num_w23 : ℝ) / (ShannonC7.c7_lower_den_w23 : ℝ) <
+      (ShannonC7.c7_lower_num_w24 : ℝ) / (ShannonC7.c7_lower_den_w24 : ℝ) ∧
+    (ShannonC7.c7_lower_num_w24 : ℝ) / (ShannonC7.c7_lower_den_w24 : ℝ) <
+      (ShannonC7.c7_lower_num_w25 : ℝ) / (ShannonC7.c7_lower_den_w25 : ℝ) :=
+  ShannonC7.c7_lower_hierarchy_w25
+
+example :
     (ShannonC7.c7_compl_lower_num : ℝ) / (ShannonC7.c7_compl_lower_den : ℝ) ≤
       ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ ∧
     ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ ≤
@@ -186,6 +221,33 @@ example : 35 ≤ (ShannonC7.strongPowPi (SimpleGraph.cycleGraph 7)ᶜ 5).indepNu
 
 example : (35 : ℝ) ^ (1 / 5 : ℝ) ≤ ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ :=
   ShannonC7.c7_compl_lower_35
+
+example :
+    (ShannonC7.c7_lower_num : ℝ) / (ShannonC7.c7_lower_den : ℝ) <
+      (ShannonC7.c7_portfolio_num : ℝ) / (ShannonC7.c7_portfolio_den : ℝ) ∧
+    (ShannonC7.c7_portfolio_num : ℝ) / (ShannonC7.c7_portfolio_den : ℝ) <
+      (ShannonC7.c7_lower_num_m1 : ℝ) / (ShannonC7.c7_lower_den_m1 : ℝ) ∧
+    (ShannonC7.c7_lower_num_m1 : ℝ) / (ShannonC7.c7_lower_den_m1 : ℝ) <
+      (ShannonC7.c7_lower_num_parity_peak : ℝ) / (ShannonC7.c7_lower_den_parity_peak : ℝ) ∧
+    (ShannonC7.c7_lower_num_parity_peak : ℝ) / (ShannonC7.c7_lower_den_parity_peak : ℝ) <
+      (ShannonC7.c7_lower_num_w2b : ℝ) / (ShannonC7.c7_lower_den_w2b : ℝ) ∧
+    (ShannonC7.c7_lower_num_w2b : ℝ) / (ShannonC7.c7_lower_den_w2b : ℝ) <
+      (ShannonC7.c7_lower_num_s3b : ℝ) / (ShannonC7.c7_lower_den_s3b : ℝ) ∧
+    (ShannonC7.c7_lower_num_s3b : ℝ) / (ShannonC7.c7_lower_den_s3b : ℝ) <
+      (ShannonC7.c7_lower_num_w18 : ℝ) / (ShannonC7.c7_lower_den_w18 : ℝ) ∧
+    (ShannonC7.c7_lower_num_w18 : ℝ) / (ShannonC7.c7_lower_den_w18 : ℝ) <
+      (ShannonC7.c7_lower_num_w20 : ℝ) / (ShannonC7.c7_lower_den_w20 : ℝ) ∧
+    (ShannonC7.c7_lower_num_w20 : ℝ) / (ShannonC7.c7_lower_den_w20 : ℝ) <
+      (ShannonC7.c7_lower_num_w21 : ℝ) / (ShannonC7.c7_lower_den_w21 : ℝ) ∧
+    (ShannonC7.c7_lower_num_w21 : ℝ) / (ShannonC7.c7_lower_den_w21 : ℝ) <
+      (ShannonC7.c7_lower_num_w22 : ℝ) / (ShannonC7.c7_lower_den_w22 : ℝ) ∧
+    (ShannonC7.c7_lower_num_w22 : ℝ) / (ShannonC7.c7_lower_den_w22 : ℝ) <
+      (ShannonC7.c7_lower_num_w23 : ℝ) / (ShannonC7.c7_lower_den_w23 : ℝ) ∧
+    (ShannonC7.c7_lower_num_w23 : ℝ) / (ShannonC7.c7_lower_den_w23 : ℝ) <
+      (ShannonC7.c7_lower_num_w24 : ℝ) / (ShannonC7.c7_lower_den_w24 : ℝ) ∧
+    (ShannonC7.c7_lower_num_w24 : ℝ) / (ShannonC7.c7_lower_den_w24 : ℝ) <
+      (ShannonC7.c7_lower_num_w25 : ℝ) / (ShannonC7.c7_lower_den_w25 : ℝ) :=
+  ShannonC7.c7_lower_hierarchy_w25
 
 example :
     (ShannonC7.c7_compl_lower_num : ℝ) / (ShannonC7.c7_compl_lower_den : ℝ) ≤
@@ -367,6 +429,13 @@ example (d : ℕ) :
 #print axioms ShannonC7.c7_lower_w24_sharp
 #print axioms ShannonC7.c7_lower_w24_tight
 #print axioms ShannonC7.c7_lower_hierarchy_w24
+#print axioms ShannonC7.c7_lower_num_w25
+#print axioms ShannonC7.c7_lower_den_w25
+#print axioms ShannonC7.shannon_capacity_c7_lower_w25
+#print axioms ShannonC7.c7_lower_w25_gt_w24
+#print axioms ShannonC7.c7_lower_w25_sharp
+#print axioms ShannonC7.c7_lower_w25_tight
+#print axioms ShannonC7.c7_lower_hierarchy_w25
 #print axioms ShannonC7.c7_shannonCapacity_sandwich
 #print axioms ShannonC7.c7_compl_sandwich
 #print axioms ShannonC7.c7_compl_sandwich_gt_bh

@@ -1123,7 +1123,7 @@ private theorem sig30Pi_w24_eq_idx30Of4 (z1 z2 : Fin 15 → ZMod 7) :
       ite_congr (propext hAD30) (fun _ => rfl) (fun _ => rfl)]
   exact idx20Of4_bit_eq_w24 _ _ _ _ _ _ _ _
 
-private theorem eval_conv4_30_15x15_prod_w24 {A B : Finset (Fin 15 → ZMod 7)} {dA dB : Vec16}
+theorem eval_conv4_30_15x15_prod_w24 {A B : Finset (Fin 15 → ZMod 7)} {dA dB : Vec16}
     (hA : ∀ h : ℕ → ℕ, ∑ z ∈ A, h (sig15Pi_w2b z) = vec16Eval dA h)
     (hB : ∀ h : ℕ → ℕ, ∑ x ∈ B, h (sig15Pi_w2b x) = vec16Eval dB h)
     (g : ℕ → ℕ) :
@@ -1188,7 +1188,7 @@ open Classical in
 theorem J45_w24_out_sep_R45LN : Sep (strongPowPi C7 45) J45_w24_out (R45L_w24.P .N) := by
   rw [sep_iff_not_inNbr]; intro w hw; exact (Finset.mem_filter.mp hw).2
 
-private theorem avoid45_bit_eq_w24 (a1 a0 b3 b2 b1 b0 : Prop)
+theorem avoid45_bit_eq_w24 (a1 a0 b3 b2 b1 b0 : Prop)
     [Decidable a1] [Decidable a0] [Decidable b3] [Decidable b2] [Decidable b1] [Decidable b0] :
     (((((if a1 then 2 else 0) + (if a0 then 1 else 0)) >>> 1 &&& 1) &&&
       (((if b3 then 8 else 0) + (if b2 then 4 else 0) + (if b1 then 2 else 0) + (if b0 then 1 else 0)) >>> 1 &&& 1) |||
