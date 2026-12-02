@@ -1,0 +1,66 @@
+# Generation 21 Phase D — Track Wild: Audit Closure, Cross-Pollination (`G67(c)` $\times$ `W29.1`/`W29.3`), Strictly-Interior Schrijver Primal $P_n^*$, and $B_2$-Local Collapse
+
+**Status:** All Gen 21 Phase A audit findings (`#343`), Oracle Phase B probes (`W21-P1`, `W21-P2` `#346`), and Cross-Pollination Hook #1 (`#344` `@theorist-fourier` `Thm G67(c)` $\times$ `W29.1`/`W29.3`) resolved and verified by standalone [`verify_gen21_phase_d.py`](file:///home/callard/shannon/research/upper_attack_v6/gen21/wild/verify_gen21_phase_d.py) (**`0.48s`**, 1T, `2 GiB`, `-u -W error`, exit `0`, zero warnings, zero oracle/redteam/other-track imports).
+
+---
+
+## 1. Audit Closure (`#343`): `W21-1` Fix & Analytic All-$n$ Upgrade of `Thm W29.2(c)`
+
+1. **`W21-1` (`4 -> 3` mod 7):** Fixed in [`gen21_wild_report.md`](file:///home/callard/shannon/research/upper_attack_v6/gen21/wild/gen21_wild_report.md#L25): since $\beta^3 - 2\beta^2 - \beta + 1 \equiv (\beta - 3)^3 \pmod 7$, we have $\alpha_1 \equiv \alpha_2 \equiv \alpha_3 \equiv \mathbf{3} \pmod{\mathfrak{p}}$ and the exact vertex-wise congruence
+   $$G_I(x) \;\equiv\; \bigl(N_I^{(3)}(x) - 1\bigr)^3 \pmod 7.$$
+   Verified at **100.0%** match on `S_10` (`49/49`), `S_33` (`343/343`), and `EF(5,2)` (`49/49` cosets = `16,807` verts), whereas the typo `4` matches only `15/49`, `205/343`, and `23/49`.
+2. **Analytic All-$n$ Upgrade of `Thm W29.2(c)` (`#343`):** Completing the square in $m$ for $Q(m) := e_3 - (2m+1)e_2 + m(m+1)e_1 = e_1\bigl(m + \frac{1}{2} - \frac{e_2}{e_1}\bigr)^2 + e_1\bigl[\frac{e_3}{e_1} - (\frac{e_2}{e_1})^2 - \frac{1}{4}\bigr]$ with $e_k/e_1 = (c_k/c_1)^r$ ($c_3/c_1 = 2.603875$, $(c_2/c_1)^2 = 2.355074$):
+   - **$r = 1$:** Although $c_3/c_1 - (c_2/c_1)^2 = 0.248801 < 1/4$, for all **integers** $m \in \mathbb{Z}_{\ge 0}$ we have $Q(0) = 3.2078 > 0$, $Q(1) \equiv 0$ identically (since $\alpha(K_{n,1}) = 2$), and $Q(m) \ge Q(2) = 2.7922 > 0$ for $m \ge 2$.
+   - **All $r \ge 2$:** Since $c_3/c_1 > (c_2/c_1)^2 > 1$, $(c_3/c_1)^r - (c_2/c_1)^{2r} \ge (c_3/c_1)^2 - (c_2/c_1)^4 = \mathbf{1.233792 > \frac{1}{4}}$, proving $Q(m) > 0$ strictly for **every real $m \in \mathbb{R}$ and every $r \ge 2, n \ge 2$**! $\square$
+
+---
+
+## 2. `Thm W29.4(a)–(b)` — Cross-Pollination Resolution of `@theorist-fourier` Hook #1 (`#344`: `G67(c)` $\times$ `W29.1`/`W29.3`)
+
+For any edge-free linear code $U_n \subset C_7^{\boxtimes n}$ with dual $W_r = U_n^\perp$ ($|W_r| = 7^r$, $\rho_n := |U_n|/\vartheta(C_7)^n$) and any codimension-1 subcode $H \subsetneq W_r$, write $W_r = \bigsqcup_{t=0}^6 (t x_0 + H)$ and $H^\perp = \bigsqcup_{s=0}^6 (s y_0 + U_n)$ with $y_0 \cdot x_0 \equiv 1 \pmod 7$, and let $\Psi_H^{(\beta)}(t x_0 + H) := \sum_{w \in t x_0 + H} g_\beta(w)$ ($g_\beta(w) = \widehat{B_n^{(\beta)}}(w)/(1+2\beta)^n$) as in `Thm G67(c)`.
+
+> **Theorem W29.4(a)–(b) (Exact 7-Point Codim-1 DFT Duality, Active-Dual Spanning Law $\mathrm{span}_{\mathbb{F}_7}(\mathcal{A}_n(W_r)) = W_r$, & Honest Dual Diagnosis of `G67(c)`).**
+> For **every** edge-free linear code $U_n \subset C_7^{\boxtimes n}$, **every** codim-1 subcode $H \subsetneq W_r$, and **every** $\beta \in \mathbb{R}$, Poisson summation on the 7-element quotient $W_r / H \cong \mathbb{Z}_7$ yields the exact 1D DFT duality:
+> $$\Psi_H^{(\beta)}(t x_0 + H) \;=\; \frac{|W_r|}{7\,(1 + 2\beta)^n} \sum_{s=0}^6 N_{U_n}^{(\beta)}(s y_0)\,\omega_7^{+s t} \qquad (t = 0, \dots, 6).$$
+> Consequently:
+> 1. **(a) Sharp $C_7$ vs $C_5$ Non-Flatness, Active-Dual Spanning, & Positive Codim-1 Skewness ($\beta = \alpha_1$):**
+>    - On $C_5^{\boxtimes 2m}$ (`C_5^2` [1 subcode], `C_5^4` [6 subcodes]), $N_{U_{2m}}^{(\alpha_1)}(s y_0) \equiv 1$ identically, forcing $\Psi_H^{(\alpha_1)}(t x_0 + H) \equiv \delta_{t,0}$ (zero active mass outside **every** codim-1 subcode; $\mathcal{A}_{2m}(W_m) = \{0\}$).
+>    - On $C_7^{\boxtimes n}$, Parseval + `Thm W29.1(a)` ($N_{U_n}^{(\alpha_1)}(s y_0) \neq 1$ for $s = 1..6$) yields
+>      $$\sum_{t=0}^6 \Bigl(\Psi_H^{(\alpha_1)}(t x_0 + H) - \rho_n^{-1}\delta_{t,0}\Bigr)^2 \;=\; \frac{\rho_n^{-2}}{7}\sum_{s=1}^6 \Bigl(N_{U_n}^{(\alpha_1)}(s y_0) - 1\Bigr)^2 \;>\; \mathbf{0} \qquad (\forall H \subsetneq W_r).$$
+>      In particular, **$\mathrm{span}_{\mathbb{F}_7}(\mathcal{A}_n(W_r)) = W_r$ ALWAYS** (if $\mathcal{A}_n(W_r) \subseteq H$, then $\Psi_H^{(\alpha_1)}(t) \equiv 0$ for $t = 1..6 \implies N_{U_n}^{(\alpha_1)}(s y_0) \equiv 1$, contradicting `Thm W29.1(a)`!). Moreover, `Thm W29.3(a)` lifts to every codim-1 quotient $H^\perp / U_n$: $\mu_k(H) := \frac{1}{7}\sum_{s=0}^6 (N_{U_n}^{(\alpha_1)}(s y_0) - \bar{N}_H)^k \ge 0$ for all $k \ge 2$ (`min dev_sq = 0.012784` on `EF(5,2)`, `0.260295` on `EF(7,3)`; `min mu_3(H) = 0.000000` on `EF(5,2)`, `+0.001676` on `EF(7,3)`; `max DFT err <= 8.88e-16`).
+> 2. **(b) Honest Dual Diagnosis of `Thm G67(c)` at $\beta > \alpha_1$:** Summing the 7-point DFT over $t = 1..6$ gives the exact identity (`max err <= 4.44e-16` across all 65 subcodes of `EF(5,2)` & `EF(7,3)` at $\beta = 1.0$):
+>    $$\sum_{t=1}^6 \Psi_H^{(\beta)}(t x_0 + H) \;=\; \frac{|W_r|}{7\,(1 + 2\beta)^n}\Bigl(6 - \sum_{s=1}^6 N_{U_n}^{(\beta)}(s y_0)\Bigr).$$
+>    Thus `Thm G67(c)`'s macroscopic $-\frac{1}{7}$ negative-coset conspiracy ($\sum_{t=1}^6 \Psi_H^{(\beta)} \approx -\frac{6}{7}$) is **literally the exact 7-point DFT dual** of $H^\perp \setminus U_n$ carrying total $\beta$-edge weight $\sum_{s=1}^6 N_{U_n}^{(\beta)}(s y_0) = \sum_{e \in E(H^\perp)} \beta^{\mathrm{wt}(e)} \approx \frac{6(1+2\beta)^n}{|W_r|} + 6 \gg 1$. Hence `Thm W29.1(a)` ($G_{U_n}(s y_0) \in \mathbb{Z}\setminus\{0\}$) does **NOT** obstruct `Thm G67(c)`. $\square$
+
+---
+
+## 3. `Thm W29.5(a)–(c)` — Strictly-Interior Schrijver Primal $P_n^*$, Galois Zero-Variance Impossibility, $B_2$-Local Collapse, & `W21-P1`/`W21-P2` Synthesis
+
+> **Theorem W29.5(a) (Exact All-$n$ Inductive Strictly-Interior Schrijver Primal $P_n^*$ & 3-Line Galois Zero-Variance Impossibility for Rational Stencils).**
+> 1. **Inductive Strictly-Interior Schrijver-Optimal Primal ($n \ge 1$):** Set $P_1 := \ell$ (the unique Lovász primal on $C_7$) and define inductively for $n \ge 2$:
+>    $$P_n(x_1, x') \;:=\; \ell(x_1)\,P_{n-1}(x') \;+\; \varepsilon_n\Bigl[\bigl(\ell(x_1) - \tfrac{\vartheta}{7}\bigr)\bigl(\delta_0(x') - P_{n-1}(x')\bigr) \;+\; \bigl(\delta_0(x_1) - \ell(x_1)\bigr)\bigl(P_{n-1}(x') - \bigl(\tfrac{\vartheta}{7}\bigr)^{n-1}\bigr)\Bigr].$$
+>    Then for **every $n \ge 1$** and all sufficiently small $\varepsilon_n > 0$, $P_n$ is a **Schrijver-optimal primal** on $C_7^{\boxtimes n}$ satisfying: (i) $P_n(0) = 1$, $P_n \equiv 0$ on all edges $\{-1,0,1\}^n\setminus\{0\}$, and **$P_n(x) > 0$ strictly on EVERY non-edge**; (ii) $\widehat{P_n}(0) = \vartheta(C_7)^n$, $\widehat{P_n} \equiv 0$ on $\{0,\pm 1,\pm 2\}^n\setminus\{0\}$, and **$\widehat{P_n}(w) > 0$ strictly on EVERY frequency of the full Lovász kernel $\mathcal{Z}_n = \mathbb{Z}_7^n \setminus \{0,\pm 1,\pm 2\}^n$** (verified exact for $n = 1, 2, 3$: `max|edge| <= 1.27e-16`, `max|non-Z| <= 3.55e-15`, `min(non-edge) > 0`, `min(Z_n) > 0`).
+> 2. **3-Line Galois Zero-Variance Impossibility:** For **every $n \ge 1$** and **every** non-constant rational-valued stencil $f : \mathbb{Z}_7^n \to \mathbb{Q}$ (in particular $\mathbf{1}_K$ for every proper nonempty $K \subsetneq \mathbb{Z}_7^n$), $\hat{f}|_{\mathcal{Z}_n} \not\equiv 0$ — because for any $w \neq 0$ with $w_i \neq 0$, picking $a = 3 w_i^{-1} \in \mathbb{Z}_7^\times$ gives $a w \in \mathcal{Z}_n$ and $\sigma_a(\hat{f}(w)) = \hat{f}(a w)$ via $\sigma_a \in \mathrm{Gal}(\mathbb{Q}(\zeta_7)/\mathbb{Q})$! Consequently:
+>    $$\mathrm{Var}_{P_n^*}\!\bigl(N^{(f)}\bigr) \;=\; \frac{\vartheta(C_7)^n}{7^{2n}} \sum_{w \in \mathcal{Z}_n} |\hat{f}(w)|^2\,\widehat{P_n^*}(w) \;>\; \mathbf{0}.$$
+> 3. **Exact Mechanism Behind the Non-Box Quadratic Cut $n^* = 3$ Snap (`W21-P2` `#346`):**
+>    - Subgroup stencil $K_7 = \langle(1,5)\rangle$ has $\widehat{\mathbf{1}_{K_7}} = 0$ on $\{0,\pm 3\}^2\setminus\{0\}$, violating the *product* primal $\ell^{\otimes 2}$ (`Var == 0`, $\mathbb{E}[(N-1)(N-2)] = -0.244756$), yet is absorbed on $\mathcal{Z}_2$ (`+0.168827` on $P_2^*$, `+0.890786` on max-kernel-floor primal $p_2^*$ with $\min_{\mathcal{Z}_2}\hat{p} = 1.263786$, `0.000000` drop!).
+>    - On $p_2^*$, ALL `126` row-unions obey $\mathrm{Var}_{p_2^*} \ge 0.282904 > \frac{1}{4}$, while the asymmetric `2x3` block hits `-0.000777` (matching `W21-P2`'s `48`-cut drop `11.006916 -> 10.642460` at $n = 2$).
+>    - As $|\mathcal{Z}_n|/7^n = 1 - (5/7)^n \to 1$, the full Schrijver optimal face $\mathcal{F}_{\mathrm{opt}}(C_7^{\boxtimes n})$ absorbs **all** `25` non-box cuts violating $\ell^{\otimes 3}$ at $n = 3$ with **`0.000000` drop (`36.517283 == TH7^3`, `0` violations across 3 adversarial separation rounds in `W21-P2` `#346`)**, establishing an exact **$n^* = 3$ snap** for non-box quadratic cuts! $\square$
+
+*Proof of `Thm W29.5(a).1` (Induction step).* Let $A = (\ell - \frac{\vartheta}{7}) \otimes (\delta_0 - P_{n-1})$ and $B = (\delta_0 - \ell) \otimes (P_{n-1} - (\frac{\vartheta}{7})^{n-1})$. At $(0,0)$ and on every edge $(x_1, x') \in \{-1,0,1\}^n\setminus\{0\}$, both $\delta_0(x_1)-\ell(x_1) = 0$ and $\delta_0(x')-P_{n-1}(x') = 0$, so $A = B = 0$. On non-edges where $\ell(x_1)P_{n-1}(x') = 0$: if $x_1 = \pm 1$ and $x'$ is a non-edge, $B = 0$ and $A = +\frac{\vartheta}{7}P_{n-1}(x') > 0$; if $x_1 \in \{\pm 2,\pm 3\}$ and $x'$ is an edge, $A = 0$ and $B = +(\frac{\vartheta}{7})^{n-1}\ell(x_1) > 0$. In Fourier space, $\widehat{A}(w_1, w') = \hat{\ell}(\pm 3)\mathbf{1}_{w_1\in\{\pm 3\}}(1-\widehat{P_{n-1}}(w'))$ and $\widehat{B}(w_1, w') = (1-\hat{\ell}(w_1))\widehat{P_{n-1}}(w')\mathbf{1}_{w'\in\mathcal{Z}_{n-1}}$ both vanish identically outside $\mathcal{Z}_n$; on $\mathcal{Z}_n$ where $\hat{\ell}(w_1)\widehat{P_{n-1}}(w') = 0$, either $w_1 \in \{\pm 3\}, w' \notin \{0\}\cup\mathcal{Z}_{n-1}$ giving $\widehat{A} = +\hat{\ell}(\pm 3) > 0, \widehat{B} = 0$, or $w_1 \in \{\pm 1,\pm 2\}, w' \in \mathcal{Z}_{n-1}$ giving $\widehat{A} = 0, \widehat{B} = +\widehat{P_{n-1}}(w') > 0$. Choosing $\varepsilon_n > 0$ small preserves positivity everywhere else. $\square$
+
+> **Theorem W29.5(b)–(c) ($B_2$-Local Distribution Collapse of $G_I^2 \ge 1 - \mathbf{1}_I$ & High-Length `W21-P1`/`EF(8,4)` Synthesis).**
+> 1. **(b) Exact $B_2$-Local Distribution Collapse (`W21-P2` + Standalone Verification):** Enforcing the FULL exact $B_2$-local distribution $p_S \ge 0$ (`35` IS of $B_2$) coupled to Schrijver $\vartheta'(C_7^{\boxtimes 2})$ — which simultaneously enforces $G_I(x)^2 \ge 1 - \mathbf{1}_I(x)$ AND **every** localized weighting $F(N_1, N_2, N_3) \ge 0$ — yields **`10.724544`** on $C_7^{\boxtimes 2}$ (passing Gates `G1`: `C_5^2 = 5.000000`, `G2`: `C_7 x C_7^c = 7.000000`), and **`100.0000%` of this drop (`10.724545`, gap `<= 5.65e-7`) is ALREADY captured by pure 2-point quadratic cuts $(N^{(K)}-m)(N^{(K)}-m-1) \ge 0$ on $K \subset B_2$** (`0.000000` extra gain from higher-order $G_I^2 \ge 1 - \mathbf{1}_I$ on $B_2$!).
+> 2. **(c) High-Length Census (`W21-P1` `#346` + Standalone `EF(8,4)`):** Across all `10` Oracle witnesses (`n = 2..12`, up to $7^{12} = 13.84\text{B}$ verts) plus standalone `EF(8,4)` (`|U_8|=7^4=2401`, `|W_4|=2401`):
+>    - `min|G_out| == 1` (`100%`) and `G_I mod 7 subset {0,1,6}` (`100%`);
+>    - **`100%` sign separation of $\mu_3(N_1)$:** `4/4` optimal nonlinear packings strictly `< 0` (`S_10, S_33, S_108, S_367`) vs `6/6` linear EF codes `>= 0` (`EF(5,2)..EF(12,5)_nb` + `EF(8,4): +0.001757`);
+>    - Exact `Cov(N_1, N_2) == 0` (`-3.50e-15` on `EF(8,4)` with `0` single-magnitude dual words);
+>    - Exponential `q10(N_2)` lower-tail explosion (`4.04 -> 32.79` NL, `46.9 -> 22,711` LIN, `56.03` on `EF(8,4)`), definitively closing low-$N_2$ localized weighting asymptotically (`Thm W29.1(c)` sealed!). $\square$
+
+---
+
+## 4. Gen 22 Tier-1 Pivot (What Remains Genuinely Unsealed)
+
+With rational-stencil quadratic cuts sealed by `Thm W29.5(a)` ($P_n^*$ + `n^* = 3` snap) and localized $B_2$ $G_I^2 \ge 1-\mathbf{1}_I$ / low-$N_2$ weighting sealed by `Thm W29.5(b)–(c)`, **two genuinely unsealed Tier-1 avenues stand out for Gen 22:**
+1. **Irrational $\alpha_1$-Stencil Escape from `Thm W29.5(a)`:** The Galois zero-variance theorem applies **ONLY** to rational stencils $f : \mathbb{Z}_7^n \to \mathbb{Q}$ — **NOT** to the irrational Lovász stencil $B_n^{(\alpha_1)}$ itself, which satisfies $\mathrm{Var}_{P}(N^{(\alpha_1)}) \equiv 0$ on the **entire** Lovász optimal face $\mathcal{F}_{\mathrm{opt}}(C_7^{\boxtimes n})$ while obeying `Thm W29.1(a)`'s exact cubic exclusion $N_I^{(\alpha_1)}(x) \neq 1$! Exploiting this requires **global active-dual rigidity** (`Thm W29.3`'s all-order positive active-cycle moments $\mu_k \ge 0$ + `Thm W29.4(a)`'s exact spanning law $\mathrm{span}_{\mathbb{F}_7}(\mathcal{A}_n(W_r)) = W_r$!).
+2. **Cross-Track Synthesis:** Combine `Thm W29.4(a)` (every codim-1 subcode $H \subsetneq W_r$ leaks strictly positive active mass) and `Thm W29.3(a)` ($\mu_k \ge 0$ sum-free/active-cycle constraints) with `@theorist-fourier`'s Linear Dual-Distance Dichotomy (`Thm G67`) and incoming `@theorist-spectrum` / `@theorist-wild2` Phase A hooks.

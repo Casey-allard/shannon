@@ -1,0 +1,45 @@
+# Generation 21 Final Red-Team Verdict (`gen21/redteam/`)
+
+**Overall Status:** **4 / 4 TRACKS PASS** (`wild`, `fourier`, `spectrum`, `wild2`) — **8/8 standalone independent red-team audit scripts** (`1T`, `RAYON_NUM_THREADS=1`, `2 GiB`, `-u -W error`, zero warnings, zero cross-track/oracle imports) exited `0`, and **all 8 surgical catches / precision polishes** (`W21-1`, `F21-1`, `S21-1`, `W2-21-1..5`) were patched and independently re-verified.
+
+| Track | Phase A Audit | Phase D Audit | Surgical Catches & Closure | Final Status |
+|---|---|---|---|---|
+| **Wild** (`#341`, `#350`) | [`audit_gen21_wild_a.py`](file:///home/callard/shannon/research/upper_attack_v6/gen21/redteam/audit_gen21_wild_a.py) (`0.10s`, `0`) | [`audit_gen21_wild_d.py`](file:///home/callard/shannon/research/upper_attack_v6/gen21/redteam/audit_gen21_wild_d.py) (`0.47s`, `0`) | `W21-1` (`4 -> 3` mod 7 cubic root) patched in L25 & verified `100%`; `W29.2(c)` upgraded analytically to all $n \ge 2$ | **PASS (Tier 2/3)** |
+| **Fourier** (`#344`, `#355`) | [`audit_gen21_fourier_a.py`](file:///home/callard/shannon/research/upper_attack_v6/gen21/redteam/audit_gen21_fourier_a.py) (`0.81s`, `0`) | [`audit_gen21_fourier_d.py`](file:///home/callard/shannon/research/upper_attack_v6/gen21/redteam/audit_gen21_fourier_d.py) (`10.27s`, `0`) | `F21-1` (monotone $\kappa_q^{\le}(w_0)$) patched; zero-orbit-trust `343`-vert & primal-dual LP (`pd_gap <= 7.1e-9`) | **PASS (Tier 2/3)** |
+| **Spectrum** (`#349`, `#363`) | [`audit_gen21_spectrum_a.py`](file:///home/callard/shannon/research/upper_attack_v6/gen21/redteam/audit_gen21_spectrum_a.py) (`17.97s`, `0`) | [`audit_gen21_spectrum_d.py`](file:///home/callard/shannon/research/upper_attack_v6/gen21/redteam/audit_gen21_spectrum_d.py) (`2.27s`, `0`) | `S21-1` (`y_S^{\mathrm{prod}}` clarification) patched & resolved via exact full polytope $\Phi_{\mathrm{loc}}(C_7^{\boxtimes d})$ | **PASS (Tier 2/3)** |
+| **Wild2** (`#351`, `#362`, `#365`) | [`audit_gen21_wild2_a.py`](file:///home/callard/shannon/research/upper_attack_v6/gen21/redteam/audit_gen21_wild2_a.py) (`5.24s`, `0`) | [`audit_gen21_wild2_d.py`](file:///home/callard/shannon/research/upper_attack_v6/gen21/redteam/audit_gen21_wild2_d.py) (`3.88s`, `0`) | `W2-21-3` ($\sqrt{\vartheta(C_7)}^n = 1.821446^n$ strength upgrade!), `W2-21-2` quantifier, `W2-21-1/4`, `W2-21-5` exact quadratic root $a_n^*$ all patched & verified | **PASS (Tier 2/3)** |
+
+---
+
+## 1. Key Surgical Catches Caught & Closed in Generation 21
+
+1. **`W21-1` (`wild`, `#343`):** $\beta^3 - 2\beta^2 - \beta + 1 \equiv (\beta - \mathbf{3})^3 \pmod 7$ (not $(\beta - 4)^3$), giving exact vertex-wise congruence $G_I(x) \equiv (N_I^{(3)}(x) - 1)^3 \pmod 7$ (`100%` match vs `4` failing on `>40%` of vertices). Patched in `gen21_wild_report.md` L25 and reused directly in Wild2 `Thm W2-4(a)`.
+2. **`W2-21-3` (`wild2`, `#357`):** Algebra inversion $\sqrt{7^n/\widehat{K_L^{\otimes n}}(0)} = \sqrt{7/\vartheta(C_7^c)}^n = \mathbf{\sqrt{\vartheta(C_7)}^n \approx 1.821446^n}$ (not $\sqrt{\vartheta(C_7^c)}^n \approx 1.452555^n$), strictly strengthening `Thm W2-2(a).1` (verified on `S1..S4`).
+3. **`W2-21-5` (`wild2`, `#364`):** Fixed-cardinality bound $(1-\rho_n)(1-(1-\gamma_1)\rho_n) \ge C_n$ had an inverted denominator simplification $1 - (1-\gamma_1)\rho_n \ge \gamma_1$ (not $\le \gamma_1$). Patched cleanly via the exact positive quadratic root $a_n^* = \frac{2 C_n}{\gamma_1 + \sqrt{\gamma_1^2 + 4(1-\gamma_1)C_n}}$, preserving $M_4^* \le 121.149105 < \vartheta(C_7)^4$.
+4. **`S21-1` (`spectrum`, `#356`):** Clarified $p_{\mathrm{Lov}}^{\mathrm{prod}}$ as the pairwise-product extension (non-unique for $|S| \ge 3$), triggering the unified Cluster-1 resolution (`Thm S70(b)` $\times$ `Thm W2-4(b)–(c)`).
+5. **Other Polishes Closed:** `F21-1` ($\kappa_q^{\le}(w_0)$), `W2-21-2` ($|I|/|F| \ge |I|/\vartheta(C_7^c)^n$ quantifier; `S1` gave `1.50 < 1.5445`), `W2-21-1` (Bukh–Cox 2019 $H_f^{\mathbb{F}}(C_7^{\boxtimes n}) = 3.5^n$ + `W26.1`), `W2-21-4` (boundary-shell tie-breaking `60–64/343`).
+
+---
+
+## 2. Certified Permanent Seals (Add to `PRIOR_BARRIERS_INDEX.md` §26)
+
+1. **Universal Shift-Averaging / Container-Blowup Collapse (`wild2` `Thm W2-1(a)` + `W2-1(c)`):** For every vertex-transitive $G$, every nonempty $B \subseteq V(G)$, and every disjoint-union-subadditive, edge-deletion-monotone $\varphi$, $\frac{|V|}{|B|}\varphi(G[B]) \ge \varphi_f(G)$ — permanently sealing all 1st-moment Elias–Bassalygo, MRRW1, and single-container bounds via $\vartheta, \vartheta'$ ($\ge \vartheta(C_7)^n$) and $\bar{\chi}, \operatorname{minrk}_{\mathbb{F}}, \mathcal{M}_s^{\mathcal{T}}$-$\mathrm{sr}$ ($\ge 3.5^n$); Pair-Link pruning fails Gate `G1` (`C_5 = 2.0 < \sqrt{5}`, `C_5^2 = 4.0 < 5.0`).
+2. **All-Order Single-Party Quantum `NPA_k` & Mixed-State POVM Collapse (`spectrum` `Thm S67(a)–(c)`):** Mixed-state orthogonal POVMs and single-party `NPA_k(G)` ($k \ge 1$) collapse identically to $\vartheta(G)$; ordered-pair `aux2` fails Gate `G1` (`C_5 = 2.0`).
+3. **Full Maximal-Clique `KS_2` Asymptotic Collapse to $3.5$ (`wild2` `Thm W2-2(b)` + `oracle` `#354`):** Fails `G1`/`G3` (`C_5=2`, `C_7=3`, `C_7^2=10.5`, `C_7^3=36.75 > \vartheta(C_7)^3`) and collapses for all $n$ via $\rho = 1/2$ primal (`min_cc >= 1/16`) to $\lim_n \mathrm{KS}_2(C_7^{\boxtimes n})^{1/n} = 3.5$.
+4. **Rational-Stencil 2-Pt Quadratic Cuts & Local $P_3^d$ + 2-Pt Schrijver Ceiling (`wild` `Thm W29.2`, `W29.5(a)–(c)` + `spectrum` `Thm S68`, `S70(a)–(c)` + `wild2` `Thm W2-4(a)–(c)`):**
+   - Inductive strictly-interior Schrijver primal $P_n^*$ (verified through $n=4$) + 3-line Galois transitivity proves $\mathrm{Var}_{P_n^*}(N^{(f)}) > 0$ for EVERY non-constant rational stencil $f : \mathbb{Z}_7^n \to \mathbb{Q}$ (`W21-P2` non-box snap at $n^* = 3$).
+   - Conversely, irrational $P_3^n$-local + 2-pt Schrijver **never snaps at any finite $n$** ($\le \vartheta(C_7)^n(1 - a_n^*)$, exact values Schur `[3.184623, 10.724544, 36.334956]`, fixed-cardinality `[3.129965, 10.608794, 36.288011]`, $M_4^* \le 121.149105$), yet caps EVERY nonnegative $P_3^d$ filter (including $G_I^2 \ge 1-x_0$, band-pass, tri-root SOS) with exponential cyclotomic decay $m_n = O(\alpha_1^n) = O(0.554958^n)$ (and fails `G3` via supermultiplicativity).
+5. **1D Hyperplane Packing Sharp Cutoff $w_0 = 4$ & Cardinality Non-Obstruction of `G67(c)` (`fourier` `Thm G67(a)'`, `G68`, `G69(a)` + `wild` `Thm W29.4(b)` + `wild2` `Thm W2-5(a)–(b)` + `oracle` `#352`):** $\kappa_7(1..4) \le 0.876840 < 1$, whereas $\kappa_7(5) = \kappa_7(6) = 1.000000$ at `(1,1,2,2,3)` & `(1,1,1,2,3,3)`; $C_7^n[\mathbf{1}^\perp]$ Schrijver extinguishes for $n = 7..10$; bare $L_\infty$ / GV / Plotkin packing (`0.0378..0.1729 << R_W^*`) and 2nd/3rd single-root moments do not obstruct `G67(c)`'s $-\frac{1}{7}$ conspiracy.
+
+---
+
+## 3. Banked Positive Structural Machinery for Generation 22
+
+1. **First-Ever Zero-Solver-Trust `Las_3^+(C_7^{\boxtimes 2}) < Las_2^+(C_7^{\boxtimes 2})` & Parity `Las_2^+` Amplification (`spectrum` `Thm S69`, `S71(a)–(c)` + `oracle` `#361`):**
+   - `10.0000 <= Las_3^+(C_7^2) <= 10.005138 < 10.008590 = Las_2^+(C_7^2)` (closing `> 40%` of the ghost via mixed/kernel 3-set modes `(1,2)/(2,3)/(1,3)/(3,3)`).
+   - `Las_2^+(C_7^3[\mathbf{1}^\perp]) = 14.0000 = \alpha` (`-7.75%`) and `50.4002 <= Las_2^+(C_7^4[\mathbf{1}^\perp]) <= 51.9788 < \vartheta' = 55.1049 < \vartheta = 56.4285` (`-7.89%..-10.68%` below $\vartheta$, amplifying past Schrijver!).
+2. **Exact Cubic Galois-Norm Integrality, Active-Dual Spanning, & Rational Tri-Root Channel (`wild` `Thm W29.1`, `W29.3`, `W29.4(a)` + `fourier` `Thm G69(a)–(b)`):**
+   - $G_I(x) \in \mathbb{Z}\setminus\{0\}$ on $\mathbb{Z}_7^n \setminus I$, $G_I(x) \equiv (N_I^{(3)}(x)-1)^3 \pmod 7$, unconditional active-dual spanning $\mathrm{span}_{\mathbb{F}_7}(\mathcal{A}_n(W_r)) = W_r$, all-$\beta$ all-coset conservation $\sum_{x_0+W_r}\widehat{\psi}_\beta \equiv |W_r|$, and exact rational tri-root coupling $T_{123}(W_r) \in \mathbb{Z}[1/7]$ (`+2/7` on `EF(5,2)`, `+-2/49` on `EF(7,3)`).
+3. **Constant-Rate Parity Survival Past $n=7$ & First Certified Strict Supermultiplicativity of $\vartheta'$ (`fourier` `Thm G69(c)`):** Indecomposable `(8,4) 5par-ovlp` (`-0.422%`), plus exact primal-dual certified 2-copy products $C_7^4[\mathbf{1}^\perp]^{\boxtimes 2}$ (`-4.003%`, **`+0.6643%` supermult**) and $C_7^5[\mathbf{1}^\perp]^{\boxtimes 2}$ (`-3.438%`, **`+2.3459%` supermult**).
+4. **Mod-7 Wraparound Bispectrum Sign-Flip ($n^* = 13$), Exponential Wiener/Additive-Energy Deficit, & Linear-vs-Nonlinear Active-Ball Dichotomy (`wild2` `Thm W2-2(a)`, `W2-3(a)–(b)` + `oracle` `#354`):** Exact winding-number bispectrum law (`Tri = (1-p_n)(1-2p_n)`, flipping positive at $n^* = 13$), $W_1(S_n)^{1/n} \approx 1.606$ / $E(S_n) \approx |S_n|^3 7^{-0.21 n}$ vs $W_1 = 1, E = |I|^3$ on subgroups, and `0/28` nonlinear vs `18.7% -> 30.1%` linear active-ball rank deficiency.
+5. **No Tier-1 $\Theta(C_7) < \vartheta(C_7)$ Breakthrough Yet:** `@verifier-lean` properly remains parked.
