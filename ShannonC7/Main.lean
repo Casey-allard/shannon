@@ -24,6 +24,7 @@ import ShannonC7.Wave22Lower
 import ShannonC7.Wave23Lower
 import ShannonC7.Wave24Lower
 import ShannonC7.Wave25Lower
+import ShannonC7.Wave26Lower
 import ShannonC7.AlphaC7Cube
 import ShannonC7.FinitePowerUpper
 import ShannonC7.AlphaC7Quad
@@ -99,9 +100,12 @@ capacity of the 7-cycle `SimpleGraph.cycleGraph 7`:
   `vrana_log_interp_uniform_ge`, `below_lovasz_forces_complement_gt`,
   `deficit3_two_consecutive_33`, `alpha_c7_pow5_le_395_of_pow4_le_113`).
 - **Frontier lower-bound hierarchy (pure kernel):**
+  - `shannon_capacity_c7_lower_w26` (`Wave26Lower`, `d = 340`, `S₃b(R40_w26, R75_w26, R55_w26)` with `Vec4` `s2aProd` chains and asymmetric `inp20_s1_w26`, ZERO new trie/`Vec16` tables):
+    `c7_lower_num_w26 = 3258840066218353`,
+    `c7_lower_den_w26 = 1000000000000000`, `c7_shannonCapacity_sandwich`
   - `shannon_capacity_c7_lower_w25` (`Wave25Lower`, `d = 330`, `R45L_w24` + cross-slot swapped `J45_w25` `(w.1, w.2.2.σ, w.2.1.σ)` `(T₁₅_444, T₁₅_444, T₁₅_5532_swap)`):
     `c7_lower_num_w25 = 3258839180620259`,
-    `c7_lower_den_w25 = 1000000000000000`, `c7_shannonCapacity_sandwich`
+    `c7_lower_den_w25 = 1000000000000000`
   - `shannon_capacity_c7_lower_w24` (`Wave24Lower`, `d = 330`, `R20L_w24 -> R30L_w24 -> R45L_w24` tower with `J20_w24` `T₄⁴`, `J30_w24` `T₄⁶`, `J45_w24` `(T₁₅_444, T₁₅_444, T₁₅_5532_swap)`):
     `c7_lower_num_w24 = 3258839177505738`,
     `c7_lower_den_w24 = 1000000000000000`
@@ -168,13 +172,13 @@ theorem c7_shannonCapacity_tendsto :
 
 /-! ## 2. Canonical Sandwiches & Hierarchies for `C₇` and `C₇ᶜ` -/
 
-/-- Canonical pure-kernel sandwich for `Θ(C₇)` (`d = 330`, `R20L_w24 -> R30L_w24 -> R45L_w24` tower with cross-slot swapped `J45_w25` `(w.1, w.2.2.σ, w.2.1.σ)` record):
-`3258839180620259 / 10^15 ≤ shannonCapacity (SimpleGraph.cycleGraph 7) ≤ lovaszThetaC7`. -/
+/-- Canonical pure-kernel sandwich for `Θ(C₇)` (`d = 340`, `Wave26Lower` `S₃b(R40_w26, R75_w26, R55_w26)` with `Vec4` `s2aProd` chains and asymmetric `inp20_s1_w26`):
+`3258840066218353 / 10^15 ≤ shannonCapacity (SimpleGraph.cycleGraph 7) ≤ lovaszThetaC7`. -/
 theorem c7_shannonCapacity_sandwich :
-    (c7_lower_num_w25 : ℝ) / (c7_lower_den_w25 : ℝ) ≤
+    (c7_lower_num_w26 : ℝ) / (c7_lower_den_w26 : ℝ) ≤
       shannonCapacity (SimpleGraph.cycleGraph 7) ∧
     shannonCapacity (SimpleGraph.cycleGraph 7) ≤ lovaszThetaC7 :=
-  ⟨shannon_capacity_c7_lower_w25, c7_upper_lovasz⟩
+  ⟨shannon_capacity_c7_lower_w26, c7_upper_lovasz⟩
 
 /-- Strict lower-bound progression across our pure-kernel modules:
 `FrontierLower (d=220) < PortfolioLower (d=220) < TandonLower (d=620)`. -/
@@ -404,6 +408,40 @@ theorem c7_lower_hierarchy_w25 :
     c7_lower_w18_gt_s3b, c7_lower_w20_gt_w18, c7_lower_w21_gt_w20, c7_lower_w22_gt_w21,
     c7_lower_w23_gt_w22, c7_lower_w24_gt_w23, c7_lower_w25_gt_w24⟩
 
+/-- Full Wave 26 strict lower-bound progression across our pure-kernel modules:
+`FrontierLower < PortfolioLower < TandonLower < ParityPeakLower < W2BLower < S3bJ45Lower < Wave18Lower < Wave20Lower < Wave21Lower < Wave22Lower < Wave23Lower < Wave24Lower < Wave25Lower < Wave26Lower`. -/
+theorem c7_lower_hierarchy_w26 :
+    (c7_lower_num : ℝ) / (c7_lower_den : ℝ) <
+      (c7_portfolio_num : ℝ) / (c7_portfolio_den : ℝ) ∧
+    (c7_portfolio_num : ℝ) / (c7_portfolio_den : ℝ) <
+      (c7_lower_num_m1 : ℝ) / (c7_lower_den_m1 : ℝ) ∧
+    (c7_lower_num_m1 : ℝ) / (c7_lower_den_m1 : ℝ) <
+      (c7_lower_num_parity_peak : ℝ) / (c7_lower_den_parity_peak : ℝ) ∧
+    (c7_lower_num_parity_peak : ℝ) / (c7_lower_den_parity_peak : ℝ) <
+      (c7_lower_num_w2b : ℝ) / (c7_lower_den_w2b : ℝ) ∧
+    (c7_lower_num_w2b : ℝ) / (c7_lower_den_w2b : ℝ) <
+      (c7_lower_num_s3b : ℝ) / (c7_lower_den_s3b : ℝ) ∧
+    (c7_lower_num_s3b : ℝ) / (c7_lower_den_s3b : ℝ) <
+      (c7_lower_num_w18 : ℝ) / (c7_lower_den_w18 : ℝ) ∧
+    (c7_lower_num_w18 : ℝ) / (c7_lower_den_w18 : ℝ) <
+      (c7_lower_num_w20 : ℝ) / (c7_lower_den_w20 : ℝ) ∧
+    (c7_lower_num_w20 : ℝ) / (c7_lower_den_w20 : ℝ) <
+      (c7_lower_num_w21 : ℝ) / (c7_lower_den_w21 : ℝ) ∧
+    (c7_lower_num_w21 : ℝ) / (c7_lower_den_w21 : ℝ) <
+      (c7_lower_num_w22 : ℝ) / (c7_lower_den_w22 : ℝ) ∧
+    (c7_lower_num_w22 : ℝ) / (c7_lower_den_w22 : ℝ) <
+      (c7_lower_num_w23 : ℝ) / (c7_lower_den_w23 : ℝ) ∧
+    (c7_lower_num_w23 : ℝ) / (c7_lower_den_w23 : ℝ) <
+      (c7_lower_num_w24 : ℝ) / (c7_lower_den_w24 : ℝ) ∧
+    (c7_lower_num_w24 : ℝ) / (c7_lower_den_w24 : ℝ) <
+      (c7_lower_num_w25 : ℝ) / (c7_lower_den_w25 : ℝ) ∧
+    (c7_lower_num_w25 : ℝ) / (c7_lower_den_w25 : ℝ) <
+      (c7_lower_num_w26 : ℝ) / (c7_lower_den_w26 : ℝ) :=
+  ⟨c7_lower_portfolio_gt_frontier, c7_lower_m1_gt_portfolio,
+    c7_lower_parity_peak_gt_m1, c7_lower_w2b_gt_parity_peak, c7_lower_s3b_gt_w2b,
+    c7_lower_w18_gt_s3b, c7_lower_w20_gt_w18, c7_lower_w21_gt_w20, c7_lower_w22_gt_w21,
+    c7_lower_w23_gt_w22, c7_lower_w24_gt_w23, c7_lower_w25_gt_w24, c7_lower_w26_gt_w25⟩
+
 /-- Canonical pure-kernel sandwich for the complement `C₇ᶜ` (`d = 140` `PartGadget` record):
 `2036699207167477 / 10^15 ≤ shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ ≤ 1 + (cos (π / 7))⁻¹`. -/
 theorem c7_compl_sandwich :
@@ -480,6 +518,12 @@ theorem c7_pow19_lower :
 theorem c7_pow20_lower :
     18184254657 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 20).indepNum :=
   alpha_c7_pow20_ge_18184254657
+
+/-- Upgraded pure-kernel Wave 26 20th-power lower bound (`C21(R10A, baseR5, baseR5)`):
+`18,184,849,857 ≤ α(C₇^⊠20)`. -/
+theorem c7_pow20_lower_w26 :
+    18184849857 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 20).indepNum :=
+  alpha_c7_pow20_ge_18184849857
 
 /-- Pure-kernel catalytic strong-product separation: `23 ≤ α(C₇^⊠2 ⊠ C₅)`. -/
 theorem c7_pow2_prod_c5_lower :

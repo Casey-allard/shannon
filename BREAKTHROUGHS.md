@@ -13,7 +13,7 @@ All entries strictly preserve **three-tier epistemic stratification**:
 
 | Target | Lower Bound (Tier I Lean 4) | Upper Bound (Tier I Lean 4) | Corridor Width | Prior Literature Comparison |
 |---|---|---|---|---|
-| **$\Theta(C_7)$** | **`3258838151461088 / 10^15`** (`3.258838151461088`, `d = 660`, `W2BLower.lean`) | **$\vartheta(C_7) = \frac{7\cos(\pi/7)}{1+\cos(\pi/7)}$** (`< 3317667207395 / 10^12`, `LovaszC7.lean` / `CubicBounds.lean`) | `~0.05882906` | `+0.00097218` over Polak–Schrijver (`367^(1/5)`); beats BPZ v2 (`3.258828`) & Tandon (`3.258833`) |
+| **$\Theta(C_7)$** | **`3258840066218353 / 10^15`** (`3.258840066218353`, `d = 340`, `Wave26Lower.lean`) | **$\vartheta(C_7) = \frac{7\cos(\pi/7)}{1+\cos(\pi/7)}$** (`< 3317667207395 / 10^12`, `LovaszC7.lean` / `CubicBounds.lean`) | `~0.05882714` | `+0.00097410` over Polak–Schrijver (`367^(1/5)`); beats Wave 25 (`3.258839180620259`), BPZ v2 (`3.258828`) & Tandon (`3.258833`) |
 | **$\Theta(\overline{C_7})$** | **`2036699207167477 / 10^15`** (`2.036699207167477`, `d = 140`, `ComplementLower.lean`) | **$1 + \sec(\pi/7)$** (`~2.109916264175`, `LovaszC7.lean`) | `~0.07321706` | Strictly beats Bohman–Holzman (`17^(1/4) ≈ 2.030543`) |
 
 ---
@@ -29,7 +29,9 @@ All entries strictly preserve **three-tier epistemic stratification**:
 | **M4 (`PortfolioLower`)** | Repo M4 | `3258827798879807 / 10^15` | `220` | `+5.4412e-6` | Tier I (`c7_lower_portfolio`, beats BPZ v1) |
 | **M1 (`TandonLower`)** | Repo M1/M4 | `3258835618853760 / 10^15` | `620` | `+7.8200e-6` | Tier I (`c7_lower_m1`, beats BPZ v2 `3.258828` & Tandon `3.258833`) |
 | **M7 (`ParityPeakLower`)** | Repo M7 (`J10^{++}`) | `3258838085571675 / 10^15` | `660` | `+2.4667e-6` | Tier I (`shannon_capacity_c7_lower_parity_peak`, beats bundle `M_660`) |
-| **M9 (`W2BLower`)** | Repo M9 (`J10^W2B + J15^W2B`) | **`3258838151461088 / 10^15`** | **`660`** | **`+6.5889e-8`** | **Tier I (`shannon_capacity_c7_lower_w2b`, current certified frontier)** |
+| **M9 (`W2BLower`)** | Repo M9 (`J10^W2B + J15^W2B`) | `3258838151461088 / 10^15` | `660` | `+6.5889e-8` | Tier I (`shannon_capacity_c7_lower_w2b`) |
+| **Waves 18–25 (`Wave25Lower`)** | `S3bJ45`..`Wave25` (`J45_w25`) | `3258839180620259 / 10^15` | `330` | `+1.0292e-6` vs M9 | Tier I (`shannon_capacity_c7_lower_w25`) |
+| **Wave 26 (`Wave26Lower`)** | `Vec4` `s2aProd` + asym `inp20_s1_w26` | **`3258840066218353 / 10^15`** | **`340`** | **`+8.8560e-7` vs Wave 25** | **Tier I (`shannon_capacity_c7_lower_w26`, current certified frontier)** |
 | **Complement `C_7^c`** | Repo (`ComplementLower.lean`, M15) | **`2036699207167477 / 10^15`** | **`140`** | **`+0.00615602` vs BH** | **Tier I (`c7_compl_lower_frontier`, `(35,1,35,26,5,4)` beats $17^{1/4}$)** |
 
 ---
@@ -57,7 +59,7 @@ All entries strictly preserve **three-tier epistemic stratification**:
 | `17` | **`≥ 499,837,158`** (`Pow15to19Lower`) | `≥ 499,837,158` | `3.2485966819` | `s15SepP0` × `C7_2` 54-bucket asymmetric `SepFamily` | `c7_pow17_lower` (`Pow15to19Lower.lean`) |
 | `18` | **`≥ 1,638,223,423`** (`Pow15to19Lower`) | `≥ 1,638,223,423` | `3.2501965007` | `s15SepP0` × `G3_rich` 29-bucket asymmetric `SepFamily` (`CP-SAT OPTIMAL`) | `c7_pow18_lower` (`Pow15to19Lower.lean`) |
 | `19` | **`≥ 5,352,795,852`** (`Pow15to19Lower`) | `≥ 5,352,795,852` | `3.2511017520` | `s15SepP0` × `G4_exh` 41-bucket asymmetric `SepFamily` (`CP-SAT OPTIMAL`) | `c7_pow19_lower` (`Pow15to19Lower.lean`) |
-| `20` | **`≥ 18,184,254,657`** | `≥ 18,184,254,657` | `3.2582527857` | `+3,698,754` over $\Gamma_{15}^4$ (`49`-block `Gamma_19`) | `c7_pow20_lower` (`Pow20Lower.lean`) |
+| `20` | **`≥ 18,184,849,857`** (`Wave26Lower`) | `≥ 18,184,849,857` | `3.2582581180` | `+595,200` over `Pow20Lower`'s `18,184,254,657` (`C21(R10A, baseR5, baseR5)`) | `c7_pow20_lower_w26` (`Wave26Lower.lean`) |
 | `C_7^2 ⊠ C_5` | **`≥ 23`** (`= 23` exact) | `= 23` (`> 10√5`) | `3.207119` ($/5^{1/4}$) | Exact catalytic strong-product separation verified in-kernel | `c7_pow2_prod_c5_lower` (`Pow15to19Lower.lean`) |
 | `C_7 ⊠ C_7^c` | **`Θ = 7`** (exact) | `Θ = 7` | `7` | Diagonal `7` matching Lovász product `ϑ(C₇)ϑ(C₇ᶜ) = 7` | `c7_prod_compl_shannonCapacity_eq_seven` (`ContinuousTorusAndCatalytic.lean`) |
 | `C_7 ⊠ (C_7^c)^2` | **`= 14`** (exact) | `= 14` | — | Catalytic `7 × 2` vs `ϑ < 15` | `alpha_c7_prod_compl_sq_eq_fourteen` (`ContinuousTorusAndCatalytic.lean`) |
@@ -103,9 +105,10 @@ All entries strictly preserve **three-tier epistemic stratification**:
 
 ## 5. Subsequent Certified Milestones & Cross-Disciplinary Discoveries (2026-12-01 to 2026-12-05)
 
-### 5.1 Current Certified Lean 4 Frontier (`ShannonC7/Wave25Lower.lean` — Tier I)
-- **Wave 25 (`Wave25Lower.lean`, $d = 330$ / block-45 substitution `J45_w25`):** Strictly advanced the certified lower bound to **`3258839180620259 / 10^15 = 3.258839180620259 <= Theta(C_7)`** (`+1.029e-6` over `W2BLower.lean = 3.258838151461088`; zero `sorry`, standard axioms only).
-- **Exact Certified Finite Witnesses Used in `c7_frontier_v2` Verification:** `d = 5`: `367`; `d = 10`: `134,753` (`C2_S3B`, `0` edges doubly verified); `d = 15`: `49,496,279` (`c7_pow15_lower`); `d = 20`: `18,184,254,657` (`c7_pow20_lower`).
+### 5.1 Current Certified Lean 4 Frontier (`ShannonC7/Wave26Lower.lean` — Tier I)
+- **Wave 26 (`Wave26Lower.lean`, $d = 340$, `Vec4` `s2aProd` chains + asymmetric `inp20_s1_w26`, ZERO new tables):** Strictly advanced the certified lower bound to **`3258840066218353 / 10^15 = 3.258840066218353 <= Theta(C_7)`** (`+885598094 / 10^15` = `+8.856e-7` over Wave 25's `3258839180620259 / 10^15` at `d = 330`; zero `sorry`, standard axioms only, [REPORT.md](research/stage9/wave26_lower/REPORT.md)). Also upgraded `d = 20` via `C21(R10A, baseR5, baseR5)` to **`18,184,849,857 <= alpha(C_7^20)`** (`c7_pow20_lower_w26`, `+595,200` vertices over `c7_pow20_lower`).
+- **Wave 25 (`Wave25Lower.lean`, $d = 330$ / block-45 substitution `J45_w25`):** Certified **`3258839180620259 / 10^15 = 3.258839180620259 <= Theta(C_7)`** (`+1.029e-6` over `W2BLower.lean = 3.258838151461088`; zero `sorry`, standard axioms only).
+- **Exact Certified Finite Witnesses Used in `c7_frontier_v2` Verification:** `d = 5`: `367`; `d = 10`: `134,753` (`C2_S3B`, `0` edges doubly verified); `d = 15`: `49,496,279` (`c7_pow15_lower`); `d = 20`: `18,184,849,857` (`c7_pow20_lower_w26`, upgrading `18,184,254,657`).
 
 ### 5.2 Parallel Theory Tracks (`upper_attack_v6/gen24/` & `c7_new_math/cycle31..38/`, Tier II/III)
 - **`upper_attack_v6/gen24/` (`W32.3` & `(15,4)` Linear Contractions):** Established the circular spectrum triple-crossing necessity lock ($\Phi(C_7^c) \in (2.109916, \sqrt{5}]$ for any `G1`-preserving bound beating $\vartheta(C_7)$) and certified two exhaustive `(15,4)` contractions (`1,977,326,743` cosets) on `H_{15,4}^{hub_glue}` and cyclic `H_cyc` (`+3.355e-2` interior margin).

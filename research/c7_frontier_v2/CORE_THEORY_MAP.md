@@ -1,8 +1,8 @@
 # $\Theta(C_7)$ Core Theory Map (Compact Working Brain)
 
 ## 1. Exact Target & Ground Truth
-- **Certified Lean 4 Window:** `3.258839180620259 <= Theta(C_7) <= 3.317667207395` (`Wave25Lower.lean`, `LovaszC7.lean`); complement `2.036699207167477 <= Theta(C_7^c) <= 2.109916264`, with `Theta(C_7 ⊠ C_7^c) = 7`.
-- **Benchmarks:** `alpha(C_7^d) = 3, 10, 33, 108` (`108 <= alpha(C_7^4) <= 112` C++ / `<= 114` Lean); Lean `d=5..8`: `367, 1109, 3686, 12127`; exact `alpha_{open-2}(T_7^d) = alpha(C_7^{⊠ d})` (`∀ d>=1`).
+- **Certified Lean 4 Window:** `3.258840066218353 <= Theta(C_7) <= 3.317667207395` (`Wave26Lower.lean`, `LovaszC7.lean`); complement `2.036699207167477 <= Theta(C_7^c) <= 2.109916264`, with `Theta(C_7 ⊠ C_7^c) = 7`.
+- **Benchmarks:** `alpha(C_7^d) = 3, 10, 33, 108` (`108 <= alpha(C_7^4) <= 112` C++ / `<= 114` Lean); Lean `d=5..8,20`: `367, 1109, 3686, 12127, 18184849857`; exact `alpha_{open-2}(T_7^d) = alpha(C_7^{⊠ d})` (`∀ d>=1`).
 - **Necessity Lock (`W32.3`):** Sound multiplicative UB beating `3.3176672074` MUST preserve `Theta(C_5)=sqrt(5)` AND place `Phi(C_7^c) in (2.109916264, sqrt(5)]`.
 
 ## 2. The 18 Deep Structural Walls (Do Not Re-Test Twins)
