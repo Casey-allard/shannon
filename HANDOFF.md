@@ -1,38 +1,89 @@
-# HANDOFF — Shannon capacity of C7 in Lean 4
+# MASTER HANDOFF — $\Theta(C_7)$ Shannon Capacity Project (2026-12-05)
 
-## Goal and strategy
-Determine $\Theta(C_7)$, or tighten its lower and upper bounds, in Lean `v4.32.2` with Mathlib `v4.32.2`. $\Theta(C_7)$ remains an open problem. The repository uses pure-kernel proofs only: zero `sorry`, zero `native_decide`, zero `partial`, and axioms strictly within `{propext, Classical.choice, Quot.sound}`.
+> **New LLM / New Account Start Here (Read Order):**
+> 1. This root [HANDOFF.md](HANDOFF.md) (full cross-session map, compute tricks, OpenAI/SpiralCore resources, exact remaining frontiers)
+> 2. [research/c7_frontier_v2/CORE_THEORY_MAP.md](research/c7_frontier_v2/CORE_THEORY_MAP.md) (`35` lines, compact 16-wall brain — never re-test sealed twins)
+> 3. [research/c7_frontier_v2/stage6/STAGE6_SYNTHESIS.md](research/c7_frontier_v2/stage6/STAGE6_SYNTHESIS.md) (latest verified Stage 6 proofs, curves & GPU strikes)
+> 4. [research/c7_frontier_v2/LAB_CONSTITUTION.md](research/c7_frontier_v2/LAB_CONSTITUTION.md) (permanent methodology + **Rule #7 Matmul Replacement Compute Multiplier**)
+> 5. [BREAKTHROUGHS.md](BREAKTHROUGHS.md) (chronological Tier I / II / III log)
 
-## Proven (`ShannonC7/Main.lean`)
-- **Core:** Fekete limit (`c7_shannonCapacity_tendsto`), and $\Theta(C_7)$ on `ZMod 7` equals $\Theta$ on `SimpleGraph.cycleGraph 7`.
-- **Certified `C7` sandwich (`c7_shannonCapacity_sandwich`):**
-  - Lower (`W2BLower.lean`, `W2BJ10Data.lean`, `W2BJ15Data.lean`, `shannon_capacity_c7_lower_w2b`, `d = 660`, `J₁₀^{W2B} + J₁₅^{W2B}`): `3258838151461088 / 10^15 = 3.258838151461088 ≤ Θ(C₇)` (339-digit witness `m660Card_w2b`), strictly surpassing `ParityPeakLower` (`3.258838085571675`, `d=660`), `TandonLower` (`3.258835618853760`, `d=620`), `PortfolioLower` (`3.258827798879807`, `d=220`), `FrontierLower` (`3.258822357711717`, `d=220`), BPZ v2 (`3.258827985920007`), Tandon (`3.258832620353266`), and external bundle `M_660` (`3.258838060196527`).
-  - Upper (`LovaszC7.lean`, `CubicBounds.lean`): `Θ(C₇) ≤ ϑ(C₇) < 3317667207395 / 10^12`; `t³+7t²−49t+49=0`; Galois unattainability (`c7_lovasz_unattainable`).
-- **Exact & finite-power bounds:**
-  - $\alpha(C_7)=3$, $\alpha(C_7^2)=10$, $\alpha(C_7^3)=33$ (`alpha_c7_pow3`, `AlphaC7Cube.lean`).
-  - $108 \le \alpha(C_7^4) \le 114$ (`c7_pow4_sandwich`, `alpha_c7_pow4_le_114` in `AlphaC7Quad.lean`).
-  - $367 \le \alpha(C_7^5) \le 399$ (`c7_pow5_sandwich`, `alpha_c7_pow5_le_399` in `AlphaC7Quad.lean`).
-  - $\alpha(C_7^6) \ge 1{,}109$ (`alpha_c7_pow6_ge_1109`, `c7_pow6_lower` in `Pow6Lower.lean`).
-- **Complement $\overline{C_7}$ (`ComplementLower.lean`):**
-  - $\alpha(\overline{C_7}^5) \ge 35$ (`alpha_c7_compl_pow5_ge_35`, `c7_compl_lower_35`).
-  - At `d=140`, `c7_compl_lower_frontier` proves `2036581869953041 / 10^15 ≤ Θ(C₇ᶜ)`, strictly beating Bohman–Holzman $17^{1/4}$ (`c7_compl_lower_gt_bh`, `c7_compl_sandwich`, `c7_compl_sandwich_gt_bh`).
-- **Structural & obstruction theorems (`StructuralBounds.lean`, 107 declarations):**
-  - Exact odd-cycle squares $\alpha(C_{2k+1}^{\boxtimes 2}) = k^2 + \lfloor k/2 \rfloor = \lfloor k(2k+1)/2 \rfloor$ (`oddCycle_pow2_indepNum`), fractional clique covers ($7/2$, $7/3$), $\vartheta(C_7)\vartheta(\overline{C_7}) = 7$, $\mathbb{Q}(\cos(\pi/7))$ identities, $2^d$-torus box packing & Rosenfeld blowups, `Gilbert32` Schrijver failure ($\vartheta'=4 < \sqrt{20}$), `Haemers27`/`Schlafli27` Gate G3 ($7\cdot 3 = 21 < 27$), and Bukh–Cox fractional Haemers ($\mathcal{H}_f^{\mathbb{F}}(C_7) = 7/2 > \vartheta(C_7)$).
+---
 
-## Open / honest barriers
-- $\Theta(C_7)$ itself and $\Theta(C_7) < \vartheta(C_7)$ remain open (`OpenQuestion_StrictGap`, `OpenQuestion_ExactValue`).
-- In the pure Lean 4 kernel, $\alpha(C_7^4) \le 113$ and $\le 112$ remain open (`AlphaC7Quad.lean` certifies $\le 114$ and $\alpha(C_7^5) \le 399$). Unformalized C++17 `n113_solver.cpp` (`2,032/2,032` checkpoints, `total_unresolved = 0`) computationally refutes $N=113$ (`α(C₇^⊠4) ≤ 112`, `α(C₇^⊠5) ≤ 392`), outside Lean 4.
-- Across `49` Track B / Wave 2 `W2-D` obstruction-gated evaluations (`35` M6/M7 + `14` Wave 2 `W2-D`; Barriers `B1–B15`), `0` breakthroughs `< \vartheta(C_7)` occurred; `consult_geodesic` closed Ihara-zeta / `SPD(n)` geodesic shortcuts; all Wave 2 (`W2-A..D`) unformalized explorations (`Γ_fine` `3.2604062`, `W2-D` `3.266129`) and dead ends are documented in `notes/RESEARCH_BREAKTHROUGHS.md`.
-- M1 5D/10D dead ends (`M1_SEARCH_NOTES.md`) and complement $d=4..7$ open leads ($\alpha(\overline{C_7}^4) \in \{17,18\}$, $\alpha(\overline{C_7}^5) \ge 35$, `36..41` open; $d=6 \ge 70$, $d=7 \ge 140$).
+## 1. Exact Certified Ground Truth (`ShannonC7/`)
 
-## Verification commands
+Pure-kernel Lean `v4.32.2` / Mathlib `v4.32.2` (`propext`, `Classical.choice`, `Quot.sound` only; zero `sorry`, `native_decide`, or `partial`):
+
+- **Certified Asymptotic Corridor (`Theta(C_7)`):**
+  - **Lower Bound (Wave 25, `ShannonC7/Wave25Lower.lean`, $d = 330$, block-45 substitution `J45_w25`):** **`3258839180620259 / 10^15 = 3.258839180620259 <= Theta(C_7)`** (strictly beats `W2BLower.lean = 3.258838151461088`, `ParityPeakLower`, `TandonLower`, BPZ v2, and Polak–Schrijver `367^{1/5}`).
+  - **Upper Bound (`ShannonC7/LovaszC7.lean`, `CubicBounds.lean`):** **`Theta(C_7) <= vartheta(C_7) = 7*cos(pi/7)/(1+cos(pi/7)) < 3317667207395 / 10^12`** (`~3.317667207394`).
+  - **Complement (`ComplementLower.lean`, `LovaszC7.lean`):** **`2036699207167477 / 10^15 <= Theta(C_7^c) <= 1 + sec(pi/7) ~ 2.109916264`** (`Theta(C_7 ⊠ C_7^c) = 7`).
+- **Exact Finite-Power Data (`alpha(C_7^{\boxtimes d})`):**
+  - Exact: `d=1: 3`, `d=2: 10`, `d=3: 33`.
+  - Certified / Tier-II Windows: `d=4: 108..112` (C++ `n113_solver.cpp`; Lean `108..114`), `d=5: 367` (`<= 392` C++ / `<= 399` Lean), `d=6 >= 1,109`, `d=7 >= 3,686`, `d=8 >= 12,127`, `d=10 >= 134,753` (`C2_S3B`), `d=15 >= 49,496,279` (`Wave25` `J_{15}`), `d=20 >= 18,184,254,657`. *(Beating `Wave25`'s `3.258839180620259` at finite $d$ requires: `d=5: 368`, `d=6: 1,198`, `d=7: 3,904`, `d=8: 12,721`, `d=9: 41,454`, `d=10: 135,092`, `d=15: 49,652,823`.)*
+- **Continuous Torus Equivalence (`ContinuousTorusAndCatalytic.lean`):** Exact $\alpha_{\mathrm{cont}}(T_7^d; < 2) = \alpha(C_7^{\boxtimes d})$ and $\Theta(G(7m, 2m-1)) = \Theta(C_7)$ ($\forall m, d \ge 1$).
+- **`W32.3` Complement-Spectrum Necessity Lock:** Any $\boxtimes$-submultiplicative sound UB beating $\vartheta(C_7)$ while preserving $\Phi(C_5)=\sqrt{5}$ MUST place $\Phi(C_7^c) \in (2.109916264, \sqrt{5}]$.
+
+---
+
+## 2. Complete Map of All Work Sessions Completed (Local + GitHub)
+
+1. **`ShannonC7/` & Root Benchmarks (`main` Lean 4 Formalization):**
+   - Core sandwich (`Main.lean`, `Wave25Lower.lean`, `W2BLower.lean`, `LovaszC7.lean`, `CubicBounds.lean`, `ComplementLower.lean`, `Pow6Lower.lean`) + **Tier I obstruction proofs** (`StructuralBounds.lean`, `ConicSubmultCollapse.lean` M12–M13, `HigherOrderPartitionRank.lean`, `SheafAndSFTBarriers.lean`, `ContinuousTorusAndCatalytic.lean`, `NonPerronBarrier.lean`, `ComplementDuality.lean`).
+2. **`research/upper_attack_v6/` (Incl. Newly Committed `gen24/`):**
+   - Proved the `W32.3` circular-spectrum triple-crossing lock (`CROSS_POLLINATION.md`), tested `1,944` non-PSD $C_7^c$ copositive matrices, and exhaustively certified `(15,4)` linear double contractions (`1,977,326,743` cosets) on `H_{15,4}^{hub_glue}` and cyclic `H_cyc`.
+3. **`research/c7_new_math/` (`cycle1..38`, Incl. Newly Committed `cycle31..38/`):**
+   - `cycle31..38` ([cycle36_report.md](research/c7_new_math/cycle36/cycle36_report.md), [cycle37_report.md](research/c7_new_math/cycle37/cycle37_report.md)): Anisotropic Lovász closures (`0/14`), audited CVZ 3-tensor functional (`C_5=5, C_7=7, C_7^c=7`), exact `H_7` asymptotic sub-bounds, $N=11$ octonion parity obstruction ($3/11 < 2/7 < 4/11$), Clifford/Hopf $\mathbb{T}^4 \hookrightarrow S^7$ collapse, `65,536`-pair ternary mod-$\mathbb{Z}/256\mathbb{Z}$ quantizer verification, and discrete $\vartheta'(C_7^{\boxtimes 2}) = \vartheta^2$ vs 3-point SDP `10.2594`.
+4. **`research/c7_frontier_v2/` (`wave1..6`, `seminar1..4`, `stage3..6` — First-Principles Interdisciplinary Lab):**
+   - **Seminars 1–4** ([SEMINAR1](research/c7_frontier_v2/seminar1/SEMINAR1_SYNTHESIS.md), [SEMINAR2](research/c7_frontier_v2/seminar2/SEMINAR2_SYNTHESIS.md), [SEMINAR3](research/c7_frontier_v2/seminar3/SEMINAR3_SYNTHESIS.md), [SEMINAR4](research/c7_frontier_v2/seminar4/SEMINAR4_SYNTHESIS.md)) & **Stages 3–6** ([STAGE3](research/c7_frontier_v2/stage3/STAGE3_SYNTHESIS.md), [STAGE4](research/c7_frontier_v2/stage4/STAGE4_SYNTHESIS.md), [STAGE5](research/c7_frontier_v2/stage5/STAGE5_SYNTHESIS.md), [STAGE6](research/c7_frontier_v2/stage6/STAGE6_SYNTHESIS.md)):
+   - **Tier II Breakthroughs & Discoveries:**
+     - **RTX 4090 Bit-Sliced Ternary `XOR+POPCOUNT` mod-$\mathbb{Z}/256\mathbb{Z}$ + $E_8$/Icosian/`Cl(0,6)` Engine** ([c7_gpu_e8_master.cu](research/c7_frontier_v2/stage5/track1d_gpu_e8/c7_gpu_e8_master.cu), **`14.15 TOPS` / `33.99 Gverts/s`**): cold-start recovers `108` (`d=4, 0.93s`) and `367` (`d=5, 0.9s`), and melts 7-layer $C_7^{\boxtimes 6}$ to `1,102` (beating Wall 10's `1,091` single-lattice cap).
+     - **3 New Non-Isomorphic `367`-Crystals on the 5D $B_5(\phi)$ Bragg Torus:** `C367_B` (`|S1|=15`), `phiB_K3_maxH3` (`|S1|=15`), `WIT_CAL5` (`|S1|=7`), plus `shaped367_v2_2` (`multi=2`).
+     - **Lopsided BPZ Tower Breakthrough (`thresholds.log`):** Identified that `eval_bpz_tower_rate` beats `Wave25` even at `b=8, N>=323` (`+1` over `baseR5`'s `322`) if `A/D` is lopsided (`A=8, D=36`).
+   - **Tier III Sealed Structural Walls (`Walls 1–16`, summarized in `CORE_THEORY_MAP.md` & `HANDOFF_NEXT_ACCOUNT.md`):**
+     - **Option A Closures:** `Theorem 1` (NO $\otimes$-closed real matrix family inside `COP` beats $\vartheta$, even non-convex!); universal Bukh–Cox closure **`minrk_F(C_7^{\boxtimes d}) >= ceil(3.5^d)` for ALL $d \ge 1$ and ALL fields $\mathbb{F}$** (verified `102`-core `>= 12` all fields in [audit_6a1_6a2.py](research/c7_frontier_v2/stage6/audit/audit_6a1_6a2.py), `minrk_{F_2}(C_7^2)=14`, `minrk_{F_2}(C_7^3)>=37`) + `9·W^{⊗4}` catalyst kill (`rk_1=144<151`) + `0/8,141` `4×4×4` tight supports; retirement of pure-$D_2$ `WH-3` (`86.80%` `MeanDef`); RTX 4090 $\Theta_c^{(1..5)}$ (`c_crit=1.0`, `B_5` crystallization at `c=0.75`); Wedderburn 3-point SDP `B3(1..3) = 3, 10.2596, 35.126` collapsing `2.8x/dim` toward $\vartheta$ while failing $C_5$ multiplicativity.
+     - **Option B Closures:** $C_7^{\boxtimes 5}$ `baseR5` Shared-$S_1$ coherence (`|Stab|=40`), `>=106` v/port shadow quantum & $\mathbb{Z}_2$-gauge bulk conservation (`<=3.25861`); $d=6..8$ Korobov singularity; Wall 14 Fubini $\mathbb{E}_\delta[\sum p_1] = M(3/7)^d$ (`1.39665^d`) + `1.91x` $\operatorname{sinc}^2$ damping across `15,048` Mahler/LLL cyclotomics/9D Borsuk; Wall 16 `27.3M`-ep full-`282.5M` 10D ILS (`134,753`), exact hole-$\vartheta$ rigidity (`k<=107`: $\vartheta(H)=\alpha(H)$), `E0K3_744` ($\vartheta=366.996$), `|K|<=4` gadgets (`\bar\chi=|K|`), and `20.6B`-move lopsided BPZ strikes (`3.2588202`).
+
+---
+
+## 3. Exact Surviving Frontiers (What Remains Open After 16 Sealed Walls)
+
+Do **not** repeat any family inside Walls 1–16. Only **three genuinely non-incremental attacks** remain open:
+
+1. **`UB-1` — Root-Driven Galois Rate Inequality / Non-Conic `D_d ∩ CP_conv = ∅`:**
+   - $c_{\mathrm{Lov}}(C_7)$ satisfies $c^3 - 2c^2 - c + 1 = 0$, uniquely possessing a **second positive Pisot root $t_2 = 2.246980 > 1$** (`C_5` does not). This forces $v_I^{(0)}(y) \ne 1\ \forall y \notin I, \forall d \ge 1$ (`86.80%` `MeanDef`).
+   - Open target: prove a $d$-uniform upper bound combining **atomic scale** ($\eta \le \varepsilon$, $v_I^{(0)}=1$ on $I$, integer multiplicities of $\gamma^k$) + $t_2 = 2.247$ (e.g., proving $\inf_d \delta_d(C_7) > 0$ jointly with non-SOS tube stability via `n_3=1` Fourier-shell duality $\mathcal{D}_d(C_7) \cap \mathcal{CP}_{\mathrm{conv}} = \emptyset \iff \delta_d(C_7) > 0$).
+2. **`UB-2` — Nonlinear $\mathrm{PSD}$-Incomparable Spectral Point $\Phi \in \Delta(\mathcal{G})$ (`W32.3`):**
+   - Must satisfy $\Phi(C_5)=\sqrt{5}$, $\Phi(C_7^c)\in(2.109916,\sqrt{5}]$, and $\Phi(C_7) < \vartheta(C_7)$ outside ALL real matrix cones inside `COP` (`Theorem 1`) and outside linear/multilinear ranks (`minrk`, slice rank, Bukh–Cox Haemers $\mathcal{H}_f$).
+3. **`LB` — Jointly Constrained Multi-Phase 10D+ Constructions Beyond `baseR5`:**
+   - Exploit `stage6/opus_lb/cand_thresholds.log` (`N >= 323` with `A=8, D=36` at `b=8`, or `b >= 9` lopsided windows) via **jointly constrained 3-phase `(I_0, I_1, X)` `B_5(\phi,\phi',\psi)` search** (explicit feasibility constraints rather than linearized gradients, which score `A=459, D=460`), **refined BPZ alphabets** (`> 368` cap), or RTX 4090 bit-sliced `XOR+POPCOUNT` on `CORE_5D_HE0_2541` ($\vartheta = 378.16$, `cap = 143,003`) / `CORE_5D_MAX_THETA` (`alpha_5 >= 7,581`).
+
+---
+
+## 4. Compute Infrastructure, Matmul-Replacement Framework & Frontier References
+
+- **Local Machine Hardware & `.venv`:** AMD Ryzen 9 9950X (`32` threads, full AVX-512 incl. `avx512_vpopcntdq`); **NVIDIA RTX 4090 (`24,564 MiB` VRAM)** with CUDA 13.1 (`/usr/local/cuda/bin/nvcc -O3 -arch=sm_89`); Python `/home/callard/shannon/.venv/bin/python` (`numpy`, `scipy`, `sympy`, `cvxpy`, `pysat`/`Cadical195`, `ortools 9.15`, `CLARABEL`, `SCS`, `HIGHS`; PyTorch/CuPy/JAX are *not* installed — compile CUDA `.cu` directly with `nvcc`).
+- **Bit-Sliced Balanced-Ternary `XOR + POPCOUNT` mod-$\mathbb{Z}/256\mathbb{Z}$ + Cayley–Dickson $E_8$/Icosian/`Cl(0,6)` Compute Multiplier ([LAB_CONSTITUTION.md](research/c7_frontier_v2/LAB_CONSTITUTION.md) Rule #7):**
+  - Replace dense matrix multiplications over large discrete search spaces with two 64-bit bit-planes `(pos_bits, neg_bits)` evaluated via single-instruction `__popcll` (CUDA) / `avx512_vpopcntdq` (CPU) mod $\mathbb{Z}/256\mathbb{Z}$, paired with 64-way `Cl(0,6)`/$E_8$/Icosian basin moves:
+  - CUDA reference: [c7_gpu_e8_master.cu](research/c7_frontier_v2/stage5/track1d_gpu_e8/c7_gpu_e8_master.cu) (`14.15 TOPS`, `33.99 Gverts/s`); full `282.5M`-vertex 10D ILS & bit-sliced `AND+POPCOUNT`: [ils10d.cu](research/c7_frontier_v2/stage6/exp6b1_d9_d10/gpu_hole_strike/ils10d.cu) and [prod_sa.cu](research/c7_frontier_v2/stage6/exp6b1_d9_d10/gpu_hole_strike/prod_sa.cu); standalone witness checkers: [verify_stage5_witness.py](research/c7_frontier_v2/stage5/audit/verify_stage5_witness.py) & [audit_6a1_6a2.py](research/c7_frontier_v2/stage6/audit/audit_6a1_6a2.py).
+- **SpiralCore References (Read-Only Local Disk):**
+  - Octonion / Fano-plane / `Cl(0,6)` signed transport & ternary FBS tree: `/home/callard/uor-codex/d32-role-src.dO1nHH/docs/geometry/spiralcore.md`
+  - Kuramoto phase field, Bell tones, CA Rule 184, 3-adic carry & hidden-DOF Maxwell-demon PDFs: `/home/callard/.cargo/git/checkouts/spiralcore-210f6dd6d9e582b4/4ea98b9/references/` (`Spiralcore_Runtime.py`, `Field-based Correction To The Kuramoto Model At N 2.pdf`, `The extraction of work from hidden degrees of freedom.pdf`, `index.html`).
+- **OpenAI Frontier Math Proofs Archive (Read-Only `/mnt/nvme2tb/shannon_exact_attack/refs/openai-math/`):**
+  - Index & catalogue: `CONTENTS.md` (`730` manuscripts, `375` families), `overview.tex`, `lean/`, `reasoning_traces/`.
+  - Directly relevant `preprints/`: `Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026`, `A-nine-dimensional-counterexample-to-Borsuks-covering-assertion-September-23-2026`, `A-sharp-Fourier-certificate-for-planar-circle-packing-September-23-2026`, `Exponential-PSD-rank-of-positively-shifted-matching-matrices-October-5-2026`, `The-entropy-photon-number-inequality-September-24-2026`, `Signed-tensor-densities-and-diagram-budgets-for-coordinate-sweeps-September-26-2026`, `VP-and-VNP-are-different-November-23-2026`, `Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026`, plus `087` (Mahler & Gromov symplectic width 4) and `351` (Ricci flow).
+- **Operational & Safety Guardrails:** Keep `ShannonC7/`, `paper/`, `arxiv_paper_c7_lower/`, `/mnt/nvme2tb/`, and `THEORY_LEDGER.md` read-only unless formalizing a verified breakthrough; zero `/tmp`; write unbuffered `.log` files; **never detach `PPID=1` GPU runs behind `swarm_wait` without a wakeup timer**.
+
+---
+
+## 5. Verification Commands (Lean 4 Kernel & Witnesses)
+
 ```bash
 flock -w 7200 /tmp/shannon_lake.lock env PATH="$HOME/.elan/bin:$PATH" LEAN_NUM_THREADS=1 lake build
 flock -w 7200 /tmp/shannon_lake.lock env PATH="$HOME/.elan/bin:$PATH" LEAN_NUM_THREADS=1 ./scripts/verify_axioms.sh --verbose
 PYTHONDONTWRITEBYTECODE=1 bash verify/run_e2e.sh --self-test
 flock -w 7200 /tmp/shannon_lake.lock env PATH="$HOME/.elan/bin:$PATH" PYTHONDONTWRITEBYTECODE=1 LEAN_NUM_THREADS=1 bash verify/run_e2e.sh --all --no-build
-python3 -B search/lower/verify_witness.py --witness search/lower/witnesses/frontier_c7_d220_partgadget.json --verify-lean ShannonC7/FrontierLower.lean
-python3 -B search/lower/verify_m1_tandon.py
+python3 -B research/c7_frontier_v2/stage5/audit/verify_stage5_witness.py --self-test
+python3 -B research/c7_frontier_v2/stage6/audit/audit_6a1_6a2.py
 ```
 
-See `RESULTS.md`, `PROJECT.md`, and `notes/progress.md` for full details.
+See `RESULTS.md`, `PROJECT.md`, `BREAKTHROUGHS.md`, and `research/c7_frontier_v2/CORE_THEORY_MAP.md` for full details.

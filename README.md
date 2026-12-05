@@ -2,6 +2,10 @@
 
 Pure-kernel Lean `v4.32.2` / Mathlib `v4.32.2` formalization and live research repository for the Shannon capacity of `SimpleGraph.cycleGraph 7` (`propext`, `Classical.choice`, `Quot.sound` only; zero `sorry`, zero `native_decide`, zero `partial`).
 
+> **2026-12-05 Update — Current Certified Frontier & New-LLM Onboarding:**  
+> - **Current Lean 4 Lower Bound (`ShannonC7/Wave25Lower.lean`, `d = 330`):** `3.258839180620259 <= Theta(C_7) <= 3.317667207395`  
+> - **Read First:** [`HANDOFF.md`](HANDOFF.md) (complete map of all sessions, compute framework & external archives) · [`BREAKTHROUGHS.md`](BREAKTHROUGHS.md) · [`research/c7_frontier_v2/CORE_THEORY_MAP.md`](research/c7_frontier_v2/CORE_THEORY_MAP.md) (`Walls 1–16`) · [`research/c7_frontier_v2/stage6/STAGE6_SYNTHESIS.md`](research/c7_frontier_v2/stage6/STAGE6_SYNTHESIS.md) · [`research/c7_frontier_v2/LAB_CONSTITUTION.md`](research/c7_frontier_v2/LAB_CONSTITUTION.md) (incl. RTX 4090 bit-sliced ternary `XOR + POPCOUNT` mod `Z/256Z` compute multiplier).
+
 ## Live Research Dashboard
 
 <!-- LIVE_STATS_START -->
