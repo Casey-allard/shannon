@@ -1,0 +1,349 @@
+{
+  "audit_metadata": {
+    "auditor": "@adversarial-referee",
+    "wave": "wave2",
+    "certified_baseline": {
+      "theta_c7_lower": 3.258839180620259,
+      "theta_c7_lower_source": "Wave25Lower.lean (3258839180620259 / 10^15)",
+      "theta_c7_upper": 3.317667207395,
+      "theta_c7_upper_source": "LovaszC7.lean (7 * cos(pi/7) / (1 + cos(pi/7)))",
+      "theta_c7_complement_lower": 2.036699207167477,
+      "theta_c7_complement_lower_source": "ComplementLower.lean (2036699207167477 / 10^15)",
+      "theta_c7_complement_upper": 2.109916264,
+      "h7_ceiling": 3.258842722868,
+      "w2_headroom_target": 3.258844
+    },
+    "compute_hygiene_command": "PYTHONUNBUFFERED=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 prlimit --as=2147483648 /home/callard/shannon/.venv/bin/python -B -u -W error <script.py>",
+    "scripts_audited": 10,
+    "scripts_passed": 10,
+    "warnings_observed": 0,
+    "pycache_artifacts_found": 0,
+    "json_outputs_checked": 11,
+    "json_bitwise_math_reproducible_count": 9,
+    "json_wallclock_admm_tolerance_count": 2,
+    "wallclock_admm_note": "p2_phaseA_dual_and_s3.py used wall-clock time_cap_s (1238 vs 1474 ADMM iters on re-run, certifying tighter [33.960005, 34.155650] vs [33.954245, 34.201568]); downstream Plane 1 p1_h2_v2_results.json ingested that updated handoff (~1e-4..1e-2 shift on Plane-2-ingested fields only). All 9 other JSONs (including Plane 2 Phase B fixed-iter p2_phaseB_results.json and all self-contained computations) matched 0.000e+00 bitwise.",
+    "master_seal_violations": 0,
+    "rule1_violations": 0,
+    "s19_3_violations": 0,
+    "lazy_lp_violations": 0,
+    "hard_vetoes": 0,
+    "breakthrough_escalations": 0,
+    "lean_verifier_escalation_triggered": false
+  },
+  "verdict_summary": {
+    "APPROVED": [
+      "P1-H1.v2",
+      "P1-H2.v2",
+      "P2-H2.v2",
+      "P3-H2.v2",
+      "P3-H3.v2",
+      "P4-H3.v2"
+    ],
+    "APPROVED_PARTIAL_RETIRE": [
+      "P4-H4.v1"
+    ],
+    "VETOED": [],
+    "BREAKTHROUGH_ESCALATION": []
+  },
+  "hypotheses": {
+    "P1-H1.v2": {
+      "plane": "plane1",
+      "owner": "@theorist-linear-hom",
+      "verdict": "APPROVED",
+      "tier": "Tier II Major Partial Breakthrough (5/5 Cycle 36 Open Codes Closed < TH7 via Lovasz + G66(b) Schrijver)",
+      "breakthrough_escalation": false,
+      "scripts": [
+        "/home/callard/shannon/research/c7_frontier_v2/wave2/plane1/p1_phaseA_primitives.py",
+        "/home/callard/shannon/research/c7_frontier_v2/wave2/plane1/p1_h1_v2_schrijver_and_asymptotic.py"
+      ],
+      "json_outputs": [
+        "/home/callard/shannon/research/c7_frontier_v2/wave2/plane1/p1_phaseA_slack_and_l3.json",
+        "/home/callard/shannon/research/c7_frontier_v2/wave2/plane1/p1_h1_v2_results.json"
+      ],
+      "audit_record": "/home/callard/shannon/research/c7_frontier_v2/wave2/referee/audit_w2_plane1.json",
+      "standalone_audit": {
+        "exit_codes": [0, 0],
+        "elapsed_s": [224.6461, 225.8527],
+        "warnings": 0,
+        "pycache": false,
+        "math_max_abs_diff": 0.0,
+        "n_mismatches": 0
+      },
+      "key_verified_results": {
+        "cycle36_all5_closed_below_TH7": {
+          "RandAF_dense_n12_m3_1": {"mode": "Lovasz", "cert_rate": 3.3173884984432465, "gap": 0.0002787089508493601, "min_snd": 1.0e-10, "imag": 2.19e-15},
+          "RandAF_dense_n12_m3_3": {"mode": "Lovasz", "cert_rate": 3.3176666678513564, "gap": 5.395427393750651e-07, "min_snd": 1.0e-10, "imag": 2.34e-15},
+          "RandAF_sparse_n14_m4_1": {"mode": "Lovasz (282.5M verts)", "cert_rate": 3.3169377864718657, "gap": 0.0007294209222301618, "min_snd": 1.0e-10, "imag": 1.59e-15},
+          "RandAF_dense_n12_m3_2": {"mode": "G66(b) Schrijver M=440", "cert_rate": 3.3176629556784016, "gap": 4.251715694181257e-06, "active_neg_NE": 378, "min_snd": 1.0e-10, "imag": 2.21e-15},
+          "RandAF_dense_n12_m3_4": {"mode": "G66(b) Schrijver M=440", "cert_rate": 3.3176667880421804, "gap": 4.193519154149783e-07, "active_neg_NE": 366, "min_snd": 1.0e-10, "imag": 2.02e-15}
+        },
+        "g66b_calibrations": {"C7_4_1111perp": "56.428497 -> 55.104943 (8 neg NE)", "C5_4_1112perp": "25.000000 -> 25.000000 (G1 exact 0)"},
+        "asymptotic_three_pillar": {"W2_19_kappa_Hoff": 0.202828, "G26_2q12_kappa_crit": 0.316709, "G26_2q12_rate_at_third": 3.255649, "G26_2q12_n0_at_kc": 11},
+        "terminology_guard_verified": "Strictly states alpha(G_U)^{1/12} <= theta'(G_U)^{1/12} < TH7 (never Theta(G_U) <= theta'(G_U))."
+      },
+      "surgical_notes": [
+        "All 5/5 Cycle 36 open codes now strictly closed < TH7 zero-solver-trust across ALL 7^9 / 7^10 characters with >= 4e-7 margins (100% bitwise reproducible)."
+      ],
+      "master_seal_compliance": true,
+      "rule1_compliance": true,
+      "wave3_action": "MUTATE_TO_P1_H1_V3 (low-wt G66(b) bulk-coset damping + subcode-quotiented 2q=12 G26)"
+    },
+    "P1-H2.v2": {
+      "plane": "plane1",
+      "owner": "@theorist-linear-hom",
+      "verdict": "APPROVED",
+      "tier": "Tier II-III Structural Separation & Floor-Breaking Hierarchy (Thm P1-H2.1 & P1-H2.2)",
+      "breakthrough_escalation": false,
+      "scripts": [
+        "/home/callard/shannon/research/c7_frontier_v2/wave2/plane1/p1_phaseA_primitives.py",
+        "/home/callard/shannon/research/c7_frontier_v2/wave2/plane1/p1_h2_v2_las2_coupled_zgal_l3.py"
+      ],
+      "json_outputs": [
+        "/home/callard/shannon/research/c7_frontier_v2/wave2/plane1/p1_h2_v2_results.json"
+      ],
+      "audit_record": "/home/callard/shannon/research/c7_frontier_v2/wave2/referee/audit_w2_plane1.json",
+      "standalone_audit": {
+        "exit_code": 0,
+        "elapsed_s": 37.6485,
+        "warnings": 0,
+        "pycache": false,
+        "self_contained_math_repro": "0.000e+00",
+        "cross_plane_ingested_diff_note": "79 minor diffs (~1e-4..1e-2) exclusively from ingesting Plane 2's re-run p2_phaseA_dual_decomp.json (1238 vs 1474 wall-clock ADMM iters); all self-contained SDPs, G1 checks, EA_b1/floor, D3_L1, B3_b1 reproduced identically."
+      },
+      "key_verified_results": {
+        "thm_p1_h2_1_floor_collapse": "Explicit 1D Schrijver f_1(a,b)^{otimes k} collapses L1^(beta) & EA^(beta=1) to 1.000x floor 0.5*(TH7^k - s); 1D lines / 2x2x7 tubes / 2D slabs leave root LP at 1.000x.",
+        "thm_p1_h2_2_floor_staircase": {
+          "C5_2_G1_Full_Las2": {"EA_b1": -2.60e-13, "min_1_minus_I_ZZZ": 8.01e-10, "min_B3_b1": 4.38e-10},
+          "C7_2_s10": {"Las1": "1.000x", "3pt_PSD": "1.338x", "Full_Las2+": "2.787x (1.40297 vs 0.50346)"},
+          "C7_3_s33": {"Las1": "1.000x", "3pt_PSD": "1.000x (min B3_b1 = -0.00595 < 0)", "P2_Full_Las2_primal_at_33p98": "5.638x (7.15878 vs 1.26981)"}
+        },
+        "rule1_and_g1_verified": "G1 < 1e-11 on all 5 C5^{2,4,6} lin/nonlin codes; EA_b1/floor (3.97x->4.54x->5.23x; 7.05x on C7^4_shift105) & D3_cub_L1 (0.448->0.822->1.065) grow on I_2^k while raw B3_b1 & Phi_zb0 decay."
+      },
+      "surgical_notes": [
+        "Strict W30.1 compliance (finite-k Las_2^+ never claimed as G3 upper bound) and exact #21 Rule #1 distinction maintained.",
+        "Wave 3 hygiene: couple with fixed-iteration Plane 2 handoff JSONs for 100% bitwise cross-plane reproducibility."
+      ],
+      "master_seal_compliance": true,
+      "rule1_compliance": true,
+      "wave3_action": "ADD_SEALS_MS_W2_4_5_AND_MUTATE_TO_JOINT_P1_P2_C7_4_SHIFT_QUOTIENT"
+    },
+    "P2-H2.v2": {
+      "plane": "plane2",
+      "owner": "@theorist-multicopy-sdp",
+      "verdict": "APPROVED",
+      "tier": "Tier III Barriers (Thm P2-H2.3 & P2-H2.4) + 4.87x Tightened Las_2^+(C_7^3) Sandwich",
+      "breakthrough_escalation": false,
+      "scripts": [
+        "/home/callard/shannon/research/c7_frontier_v2/wave2/plane2/p2_phaseA_dual_and_s3.py",
+        "/home/callard/shannon/research/c7_frontier_v2/wave2/plane2/p2_phaseB_coupled_las2_gap.py"
+      ],
+      "json_outputs": [
+        "/home/callard/shannon/research/c7_frontier_v2/wave2/plane2/p2_phaseA_dual_decomp.json",
+        "/home/callard/shannon/research/c7_frontier_v2/wave2/plane2/p2_phaseB_results.json"
+      ],
+      "audit_record": "/home/callard/shannon/research/c7_frontier_v2/wave2/referee/audit_w2_plane2.json",
+      "standalone_audit": {
+        "exit_codes": [0, 0],
+        "elapsed_s": [91.8358, 256.6259],
+        "warnings": 0,
+        "pycache": false,
+        "phaseB_math_repro": "0.000e+00 (all 17 flagged items were VmHWM/VmPeak/solve_s telemetry and -inf == -inf)",
+        "phaseA_wallclock_note": "time_cap_s stopped at 1238 vs 1474 iters on re-run, certifying tighter [33.960005, 34.155650] vs [33.954245, 34.201568]; Phase B already fixed to 100% deterministic fixed-iter loops."
+      },
+      "key_verified_results": {
+        "thm_p2_h2_3_wt_ladder": {
+          "C7_3_wt_le_1_primal_lb": 59.776061,
+          "C7_3_wt_le_2_dual_ub": 35.764715,
+          "C7_3_full_sandwich": [33.976195, 34.198212],
+          "C7_3_root_bracket": [3.238856, 3.245895],
+          "tightening_vs_Cor_S66": "4.87x",
+          "C5_3_wt_le_1_primal_lb": 28.735231,
+          "C5_3_wt_le_2_dual_ub": 10.521375
+        },
+        "thm_p2_h2_4_c7_6_pa_wall": {
+          "block_product_cs_d1_d2_d3_d4": [1.088875, 1.026654, 0.944803, 0.876837],
+          "bruteforce_b0_err_C7_3": {"Lovasz": 2.13e-14, "g_CS_3": 2.84e-14},
+          "c7_6_untouched_schur_demand_pct": "97.57% to 100.39% across wt=1,2,3",
+          "pg22_steiner_7line_amplification": "unmasked [33.997, 22.082], E_both [43.329, 29.426]"
+        },
+        "cross_plane_plane1_406_orthogonality": "|cos(wt=2+3)| <= 0.066 (B3_ZZA_beta0 wt=0 cos=+0.469)",
+        "c7_4_1161x1161_audit": "exact_Las2_C7_2^2 (100.011) 13/13 PSD (S19-3 max_im <= 5.7e-15); blends break wt=2 FIRST (wt2_cross_1x1 = -7090.2); dual tensor flips sign (-1.4653)^2 = +2.1472"
+      },
+      "surgical_notes": [
+        "PRECISION NOTE 1 (Thm P2-H2.3 wt<=2 UB scope): wt<=1 dual impossibility (>=59.7761 on C_7^3, >=28.7352 on C_5^3) holds unconditionally for ANY standard Las_2^+ dual Z>=0 supported on wt<=1 with A*Z <= -c. Meanwhile eval_dual_wt_k's sum(max(0, AZ[1:])) penalty uses principal-minor box inequalities 0 <= y_o <= y_1 (automatic on full Las_2^+), so 35.764715 / 10.521375 rigorously certify upper bounds on FULL Las_2^+(C_p^3) via a wt<=2 PSD dual + box bounds y_o <= y_1.",
+        "PRECISION NOTE 2: report.md line 115 prints c7_6 tensor baseline 1,154.381138 (root 3.238855) vs exact JSON value 1,154.381841 (root 3.238856 = 33.976195^2). Also eliminate wall-clock time_cap_s in all Wave 3 scripts (as already done in Phase B)."
+      ],
+      "master_seal_compliance": true,
+      "rule1_compliance": true,
+      "s19_3_compliance": true,
+      "wave3_action": "ADD_SEALS_MS_W2_2_3_AND_PIVOT_BLAS_SDP_TO_C7_4_SHIFT_QUOTIENT_OR_CIRC7M_THETA_PLUS"
+    },
+    "P3-H2.v2": {
+      "plane": "plane3",
+      "owner": "@geometer-e8-torus",
+      "verdict": "APPROVED",
+      "tier": "Tier II/III Zero-Loss circ7m(2^k) Constructions + Thm P3-W2.1/W2.2 + 32/32 CP-SAT Cavity Optimality",
+      "breakthrough_escalation": false,
+      "scripts": [
+        "/home/callard/shannon/research/c7_frontier_v2/wave2/plane3/p3_phaseA_crt_and_bottlenecks.py",
+        "/home/callard/shannon/research/c7_frontier_v2/wave2/plane3/p3_h2_v2_crt_e8_spinor.py"
+      ],
+      "json_outputs": [
+        "/home/callard/shannon/research/c7_frontier_v2/wave2/plane3/p3_phaseA_bottlenecks.json",
+        "/home/callard/shannon/research/c7_frontier_v2/wave2/plane3/p3_h2_v2_results.json"
+      ],
+      "audit_record": "/home/callard/shannon/research/c7_frontier_v2/wave2/referee/audit_w2_plane3.json",
+      "standalone_audit": {
+        "exit_codes": [0, 0],
+        "elapsed_s": [39.5539, 105.1223],
+        "warnings": 0,
+        "pycache": false,
+        "math_max_abs_diff": 0.0,
+        "n_mismatches": 0
+      },
+      "key_verified_results": {
+        "zero_loss_crt_witnesses": {
+          "alg_4d_z14": "98 (7x14, rate=3.146346) -> 9,604 at d=8 (+2,379 over W1)",
+          "irred_8d_H16_Z7_2": "3,136 (784x4, rate=2.73556, 7D slice=896, 4.56x PhA)",
+          "triality_spinor_5x3_12111_Z14": "12,111 (rate=3.238900, 6,270 odd spinor pts, lossless 7D slice=3,531 [+1,406 over W1])",
+          "triality_4x4_11664_k123": "11,664 verified across Z/14Z, Z/28Z, Z/56Z (min_q=4,8,16; Lean u//2^k mod 7 0-edge)"
+        },
+        "thm_p3_w2_1_volume_penalty": "Exact algebraic (4/3)^4=3.160x and (4/3)^8=9.989x conflict-ball expansion on opposite-parity CRT coords, collapsing H[8,4,4]-invariant safe cosets 10,045 -> 596 -> 3 -> 0.",
+        "thm_p3_w2_2_fiber_maximality_lock": "Verified airtight via Lean c7ProdTop_adj_imp_circ7m spanning-subgraph inclusion: Q_0 = 0 on all fiber-twisted maximal products & circ7m(2^k) lifts.",
+        "hotspot_cpsat_cavities": "32/32 cavities proven optimal (delta=0) across d=6,7,8 (K=14..16); revealed 5.5x Spinor-128 mobility surge on esc_d8_12127 (2/14 -> 11/14)."
+      },
+      "surgical_notes": [
+        "100% bitwise reproducible (0.000e+00), zero-float verified via referee_audit_kit_w2.verify_circ7m_witness_zero_float + Lean u // 2^k mod 7 quotient."
+      ],
+      "master_seal_compliance": true,
+      "rule1_compliance": true,
+      "wave3_action": "ADD_SEALS_MS_W2_6_7_AND_MUTATE_TO_K32_64_SPINOR128_LNS"
+    },
+    "P3-H3.v2": {
+      "plane": "plane3",
+      "owner": "@geometer-e8-torus",
+      "verdict": "APPROVED",
+      "tier": "Tier III Conserved 7/8 Disclination & Lazy Avalanche Law (d=6,7,8 up to N=12,128)",
+      "breakthrough_escalation": false,
+      "scripts": [
+        "/home/callard/shannon/research/c7_frontier_v2/wave2/plane3/p3_phaseA_crt_and_bottlenecks.py",
+        "/home/callard/shannon/research/c7_frontier_v2/wave2/plane3/p3_h3_v2_benders_wallcrossing.py"
+      ],
+      "json_outputs": [
+        "/home/callard/shannon/research/c7_frontier_v2/wave2/plane3/p3_h3_v2_results.json"
+      ],
+      "audit_record": "/home/callard/shannon/research/c7_frontier_v2/wave2/referee/audit_w2_plane3.json",
+      "standalone_audit": {
+        "exit_code": 0,
+        "elapsed_s": 440.7521,
+        "warnings": 0,
+        "pycache": false,
+        "math_max_abs_diff": 0.0,
+        "n_mismatches": 0
+      },
+      "key_verified_results": {
+        "referee_17_winding_fix_applied": true,
+        "full_d8_12128_scale": "5,262,364 & 5,223,575 initial <1.45 pairs solved in 17.4s/18.4s (< 2 GiB, lazy_viol=0)",
+        "rational_winding_spectrum": "L=4,W=1 (7/8), L=19,W=5 (35/38), L=15,W=4 (14/15), L=11,W=3 (21/22), L=18,W=5 (35/36 on d7_core ax 6); sum_rhs_err = 0.0",
+        "conserved_7_8_floor": "r*_GLOBAL = 7/8 conserved across 7/7 cases (d6_escaped 48 flips -> +530 lazy pairs; d8 hub stars 11189/12054), all 7/7 passed zero-cutoff rak2.audit_torus_chamber_move"
+      },
+      "surgical_notes": [
+        "100% bitwise reproducible (0.000e+00), strict LAZY-LP compliance on all 7/7 instances."
+      ],
+      "master_seal_compliance": true,
+      "rule1_compliance": true,
+      "lazy_lp_compliance": true,
+      "wave3_action": "ADD_SEAL_MS_W2_8_AND_MUTATE_TO_JOINT_HUB_STAR_CPSAT_MILP"
+    },
+    "P4-H3.v2": {
+      "plane": "plane4",
+      "owner": "@theorist-spectrum-dual",
+      "verdict": "APPROVED",
+      "tier": "Tier II/III Transverse Foliation + 7/8 Disclination Law + <250 MiB N=12,128 Chamber LP",
+      "breakthrough_escalation": false,
+      "scripts": [
+        "/home/callard/shannon/research/c7_frontier_v2/wave2/plane4/p4_phaseA_fano_cd8_and_unjam.py",
+        "/home/callard/shannon/research/c7_frontier_v2/wave2/plane4/p4_phaseB_cyclebreak_and_spinor.py"
+      ],
+      "json_outputs": [
+        "/home/callard/shannon/research/c7_frontier_v2/wave2/plane4/p4_phaseA_handoff.json",
+        "/home/callard/shannon/research/c7_frontier_v2/wave2/plane4/p4_phaseB_results.json",
+        "/home/callard/shannon/research/c7_frontier_v2/wave2/plane4/p4_phaseB_handoff_for_plane3.json"
+      ],
+      "audit_record": "/home/callard/shannon/research/c7_frontier_v2/wave2/referee/audit_w2_plane4.json",
+      "standalone_audit": {
+        "exit_codes": [0, 0],
+        "elapsed_s": [135.3952, 552.0249],
+        "warnings": 0,
+        "pycache": false,
+        "math_max_abs_diff": 0.0,
+        "n_mismatches": 0
+      },
+      "key_verified_results": {
+        "phaseA_lp_cone_audit": "0 violations across 85,386 / 615,869 / 5,026,149 kissing pairs; core_d6_1109 breaks t_max=0 to +0.2500 (21 moved, 0-edge)",
+        "d7_transverse_foliation": "Exact 32-vertex intersection between 367-slice core ZM and 32x10 slice fibers (simultaneous shift collides at L_inf=0.75)",
+        "branch_free_winding_verified": "m = floor(raw_unw / 3.5), c = (X_v - X_u) - 3.5*m verified bit-for-bit equivalent to Referee #17 branch_sign fix",
+        "exhaustive_40_lookahead_disclination": "d6_core_1110_pk0 Rd 1: flipping (877,1109) ax 5->0 unjams ax 5 (0.875->1.000), yet 0/40 targets preserve r_to=1.0; lazy avalanches 345/603/9 pairs",
+        "valid_N_rerouted_seeds": "4/4 (core_d6, esc_d6, core_d7, core_d8) passed zero-cutoff + floor(2x) mod 7 audit (r*=1.0000, lazy_clean=True)"
+      },
+      "surgical_notes": [
+        "100% bitwise reproducible (0.000e+00) across all 3 JSONs; strictly framed as Option 2 generator/obstruction analyzer (never upper bound)."
+      ],
+      "master_seal_compliance": true,
+      "rule1_compliance": true,
+      "lazy_lp_compliance": true,
+      "wave3_action": "ADD_SEAL_MS_W2_8_AND_MUTATE_TO_JOINT_HUB_STAR_CPSAT_MILP"
+    },
+    "P4-H4.v1": {
+      "plane": "plane4",
+      "owner": "@theorist-spectrum-dual",
+      "verdict": "APPROVED_PARTIAL_RETIRE",
+      "tier": "Part A: PERMANENTLY RETIRED (0/10 H_Fano/H_CD8 -> MS-W2-1); Part B: Tier II Spinor-128 circ7m(2) Escalation",
+      "breakthrough_escalation": false,
+      "scripts": [
+        "/home/callard/shannon/research/c7_frontier_v2/wave2/plane4/p4_phaseA_fano_cd8_and_unjam.py",
+        "/home/callard/shannon/research/c7_frontier_v2/wave2/plane4/p4_phaseB_cyclebreak_and_spinor.py"
+      ],
+      "json_outputs": [
+        "/home/callard/shannon/research/c7_frontier_v2/wave2/plane4/p4_phaseA_handoff.json",
+        "/home/callard/shannon/research/c7_frontier_v2/wave2/plane4/p4_phaseB_results.json",
+        "/home/callard/shannon/research/c7_frontier_v2/wave2/plane4/p4_phaseB_handoff_for_plane3.json"
+      ],
+      "audit_record": "/home/callard/shannon/research/c7_frontier_v2/wave2/referee/audit_w2_plane4.json",
+      "standalone_audit": {
+        "exit_codes": [0, 0],
+        "elapsed_s": [135.3952, 552.0249],
+        "warnings": 0,
+        "pycache": false,
+        "math_max_abs_diff": 0.0,
+        "n_mismatches": 0
+      },
+      "key_verified_results": {
+        "part_a_fano_cd8_retire_gate": "0/10 algebras cleared theta_+^{1/d0} > 3.258844 via rak2.pregate_separation_algebra (max_tri_viol <= 1.7e-11, best 367^{1/5} = 3.257866); formally retired.",
+        "part_b_spinor128_surge": "Escaping R15-2 surges E_8 spinor-128 dominance 8.4%->14.4% (d=7) and 9.5%->21.4% (d=8, 22,988->62,355, 2.71x raw, 64/64 antipodal roots, 100.0% cross-4D-half).",
+        "part_b_circ7m2_prototypes": {
+          "spinor_twisted_108x108_z14": {"n_words": 11664, "rate": 3.223710, "min_14": 4, "valid": true, "lean_C7_quot": true},
+          "esc_d8_spinor_odd_z14_12127": {"n_words": 12127, "rate": 3.239434, "min_14": 4, "valid": true, "lean_C7_quot": true}
+        },
+        "plane2_s3_fano_synergy": "Exported (2,2,3) 7-triangle weights (1.828073 corroborated by Plane 2) + PG(2,2) PSL(2,7) 7-line Steiner coupling."
+      },
+      "surgical_notes": [
+        "Exemplary MS-W1-1 discipline: honestly retired single-copy H_Fano/H_CD8 quotient lifts after 0/10 passed Level-1 theta_+ > 3.258844.",
+        "100% bitwise reproducible (0.000e+00)."
+      ],
+      "master_seal_compliance": true,
+      "rule1_compliance": true,
+      "wave3_action": "RETIRE_PART_A_AS_MS_W2_1_ESCALATE_PART_B_AS_P4_H4_V2"
+    }
+  },
+  "recommended_master_seal_additions_wave2": [
+    "MS-W2-1 (P4-H4.v1 Part A): Single-copy / 2-copy realized-block H_Fano & H_CD8 separation-graph SDP lifts collapse under Level-1 theta_+ to MWIS <= 367^{1/5} = 3.257866 (0/10 cleared 3.258844, max_tri_viol <= 1.7e-11). Permanently retire.",
+    "MS-W2-2 (P2-H2.v2, Thm P2-H2.3): Constant-weight wt <= 1-only Las_2^+ duals at d >= 3 cannot beat theta^d (C_7^3 wt<=1 >= 59.776 >> 36.517; C_5^3 wt<=1 >= 28.735 >> 11.180). Permanently retire wt <= 1-only dual attempts.",
+    "MS-W2-3 (P2-H2.v2, Thm P2-H2.4): Decoupled cumulant-only g_3 swaps over fixed Lovasz P_A (97.6%-100.4% Schur demand trapped across wt=1,2,3), chiral 1D / 7-line Steiner PG(2,2) W_3 lifts (22-43x amplification), and 2D convex-blend y_Lov lifts on C_7^4 (wt=2 first-break). Permanently retire.",
+    "MS-W2-4 (P1-H2.v2, Thm P1-H2.1): 1-point valid binary-cut LPs (1D lines, 2x2x7 tubes, 2D slabs) and 2-point Schrijver/Bochner (Las_1) collapse L1^(beta) & EA^(beta=1) identically to 1.000x floor 0.5*(TH7^k - |I|) via explicit f_1(a,b)^{otimes k}. Permanently retire.",
+    "MS-W2-5 (P1-H2.v2, Thm P1-H2.2): 3-point PSD floor breaking on Z_Gal collapses back to 1.000x floor at k >= 3 (C_7^3, s=33, min B3_b1 = -0.00595 < 0), corroborating MS-W1-3. Permanently retire.",
+    "MS-W2-6 (P3-H2.v2, Thm P3-W2.1): Large [8,4,4]-invariant linear CRT subgroups in (Z/14Z)^8 (|L_0| >= 1,372) suffer exact (4/3)^4 = 3.16x to (4/3)^8 = 9.99x Complement-Inversion Volume Penalty (multi-coset packings plateau at 3,136). Retire blind H[8,4,4]-invariant CRT lattice searches.",
+    "MS-W2-7 (P3-H2.v2, Thm P3-W2.2 + H2.4): 1-point augmentation on fiber-twisted maximal products (Q_0 = 0 provably) and small-pocket (K <= 16) circ7m(2) CP-SAT hotspot cavity re-packing (32/32 proven optimal delta=0). Permanently retire.",
+    "MS-W2-8 (P3-H3.v2 + P4-H3.v2): Single-edge greedy Benders wall-crossing around (N+1) over-packed torus chambers (Conserved 7/8 Topological Disclination & Lazy Avalanche Law: 40/40 lookahead teleports 7/8 intact; hub-star peeling triggers 9-603-pair lazy avalanches across d=6,7,8). Retire 1-edge greedy Benders."
+  ]
+}

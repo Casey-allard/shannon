@@ -1,0 +1,483 @@
+{
+  "audit_metadata": {
+    "auditor": "@adversarial-referee",
+    "wave": "wave1",
+    "certified_baseline": {
+      "theta_c7_lower": 3.258839180620259,
+      "theta_c7_lower_source": "Wave25Lower.lean (3258839180620259 / 10^15)",
+      "theta_c7_upper": 3.317667207395,
+      "theta_c7_upper_source": "LovaszC7.lean (7 * cos(pi/7) / (1 + cos(pi/7)))",
+      "theta_c7_complement_lower": 2.036699207167477,
+      "theta_c7_complement_lower_source": "ComplementLower.lean (2036699207167477 / 10^15)",
+      "theta_c7_complement_upper": 2.109916264,
+      "h7_ceiling": 3.258842722868
+    },
+    "compute_hygiene_command": "PYTHONUNBUFFERED=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 prlimit --as=2147483648 /home/callard/shannon/.venv/bin/python -B -u -W error <script.py>",
+    "scripts_audited": 10,
+    "scripts_passed": 10,
+    "warnings_observed": 0,
+    "pycache_artifacts_found": 0,
+    "json_outputs_checked": 11,
+    "json_math_reproducible_count": 11,
+    "master_seal_violations": 0,
+    "rule1_violations": 0,
+    "hard_vetoes": 0,
+    "breakthrough_escalations": 0,
+    "lean_verifier_escalation_triggered": false
+  },
+  "verdict_summary": {
+    "APPROVED": [
+      "P1-H1.v1",
+      "P1-H2.v1",
+      "P2-H2.v1",
+      "P3-H2.v1",
+      "P3-H3.v1",
+      "P4-H1.v1",
+      "P4-H3.v1"
+    ],
+    "APPROVED_WITH_LEDGER_CORRECTION": [
+      "P2-H1.v1",
+      "P4-H2.v1"
+    ],
+    "APPROVED_AND_RETIRED": [
+      "P3-H1.v1"
+    ],
+    "VETOED": [],
+    "BREAKTHROUGH_ESCALATION": []
+  },
+  "hypotheses": {
+    "P1-H1.v1": {
+      "plane": "plane1",
+      "owner": "@theorist-linear-hom",
+      "verdict": "APPROVED",
+      "tier": "Tier II/III Major Structural Progress",
+      "breakthrough_escalation": false,
+      "script": "/home/callard/shannon/research/c7_frontier_v2/wave1/plane1/p1_h1_streaming_fft_linear_closure.py",
+      "json_output": "/home/callard/shannon/research/c7_frontier_v2/wave1/plane1/p1_h1_results.json",
+      "audit_record": "/home/callard/shannon/research/c7_frontier_v2/wave1/referee/audit_plane1.json",
+      "standalone_audit": {
+        "exit_code": 0,
+        "elapsed_s": 173.3316,
+        "warnings": 0,
+        "pycache": false,
+        "vm_hwm_mib": 197.0,
+        "vm_peak_mib": 1562.1,
+        "math_max_abs_diff": 0.0,
+        "non_math_telemetry_diffs": 34,
+        "telemetry_diff_note": "All 34 JSON diffs are OS memory telemetry (vm_hwm_mib, vm_peak_mib across 17 codes); 100% of mathematical values matched 0.000e+00."
+      },
+      "key_verified_results": {
+        "cycle36_open_5_resolved": {
+          "RandAF_dense_n12_m3_1": {
+            "status": "STRICT_CONTRACTION",
+            "certified_rate_ub": 3.3176646615319756,
+            "gap_below_th7": 2.5458621202290033e-06,
+            "min_sound_char": 0.00012180617251611459,
+            "max_imag_err": 2.0518835307862717e-15,
+            "closed_below_th7_1e7_flag": true
+          },
+          "RandAF_dense_n12_m3_2": {
+            "status": "EXACT_LOVASZ_SATURATED",
+            "certified_primal_lb_rate": 3.317662429121018,
+            "refutes_cycle36_lp_mirage": 3.2796
+          },
+          "RandAF_dense_n12_m3_3": {
+            "status": "STRICT_CONTRACTION",
+            "certified_rate_ub": 3.3176672039917103,
+            "gap_below_th7": 3.402385484463366e-09,
+            "min_sound_char": 3.094231471045816e-08,
+            "max_imag_err": 2.3559418159871764e-15,
+            "closed_below_th7_1e7_flag": false
+          },
+          "RandAF_dense_n12_m3_4": {
+            "status": "EXACT_LOVASZ_SATURATED",
+            "certified_primal_lb_rate": 3.3176647022471766,
+            "refutes_cycle36_lp_mirage": 3.2789
+          },
+          "RandAF_sparse_n14_m4_1": {
+            "status": "STRICT_CONTRACTION",
+            "certified_rate_ub": 3.3176661163165995,
+            "gap_below_th7": 1.0910774963512893e-06,
+            "min_sound_char": 0.00024616366522400845,
+            "max_imag_err": 1.437912651979409e-15,
+            "closed_below_th7_1e7_flag": true
+          }
+        },
+        "new_kappa_suite_closed": "11/11",
+        "new_kappa_suite_ub_range": [3.018283756876175, 3.302014181005845],
+        "proof_audit": "Zero-solver-trust KKT weak-duality saturation proof (|d_r| <= d(0) = 1 via Bochner positivity) verified airtight."
+      },
+      "surgical_notes": [
+        "On RandAF_dense_n12_m3_3, gap_below_th7 = +3.402e-9 and min_sound_char = +3.094e-8 >> max_imag_err = 2.36e-15 confirm genuine strict contraction, though below the script's own 1e-7 closed_below_th7 threshold (causing stdout summary to print '2/5 contracted' while status == 'STRICT_CONTRACTION'). Record as 3/5 strictly contracted (2/5 > 1e-7, 1/5 at 3.40e-9) + 2/5 exact Lovasz-saturated.",
+        "Wave 2 priority: widen RandAF_dense_n12_m3_3 margin via mirror-prox / cutting-plane refinement and test G66(b) Schrijver multipliers on the 2 saturated codes (n12_m3_2, n12_m3_4)."
+      ],
+      "master_seal_compliance": true,
+      "rule1_compliance": true,
+      "wave2_action": "MUTATE_AND_CONTINUE"
+    },
+    "P1-H2.v1": {
+      "plane": "plane1",
+      "owner": "@theorist-linear-hom",
+      "verdict": "APPROVED",
+      "tier": "Part A: Tier III Obstruction; Part B: Tier II-III Structural Separation",
+      "breakthrough_escalation": false,
+      "script": "/home/callard/shannon/research/c7_frontier_v2/wave1/plane1/p1_h2_supercritical_hom_and_zgal.py",
+      "json_output": "/home/callard/shannon/research/c7_frontier_v2/wave1/plane1/p1_h2_results.json",
+      "audit_record": "/home/callard/shannon/research/c7_frontier_v2/wave1/referee/audit_plane1.json",
+      "standalone_audit": {
+        "exit_code": 0,
+        "elapsed_s": 126.3752,
+        "warnings": 0,
+        "pycache": false,
+        "peak_rss_mib": 335.5,
+        "peak_vm_mib": 1648.8,
+        "math_max_abs_diff": 0.0,
+        "non_math_telemetry_diffs": 2,
+        "telemetry_diff_note": "Only 2 JSON diffs (peak_rss_mib, peak_vm_mib); 100% of mathematical values matched 0.000e+00."
+      },
+      "key_verified_results": {
+        "part_a_spectral_ceiling_U": 14677,
+        "part_a_spectral_ceiling_frac": 0.8732670910929969,
+        "part_a_single_box_aliasing_classes_obstructed": "5/5",
+        "part_b_galois_minimal_poly": "x^3 + 7x^2 - 49x + 49 = 0",
+        "part_b_max_IS_in_Z_Gal_C7_k": 0,
+        "part_b_c5_g1_calibration_exact_zero": "5/5 (C5^2, C5^4 lin/nonlin, C5^6 lin/nonlin)",
+        "part_b_root_lp_floor_formula": "0.5 * (TH7^k - |I|)"
+      },
+      "surgical_notes": [
+        "Minor docstring typo at line 4 of p1_h2_supercritical_hom_and_zgal.py ('14,678' vs exact floor(TH7^8) = 14,677 computed and reported in code, JSON, and report.md). Does not affect any theorem or numerical output."
+      ],
+      "master_seal_compliance": true,
+      "rule1_compliance": true,
+      "wave2_action": "MUTATE_AND_CONTINUE (retire single-box (5,3) aliasing; pursue Z_Gal root-LP tightening or spectral cutting planes)"
+    },
+    "P2-H1.v1": {
+      "plane": "plane2",
+      "owner": "@theorist-multicopy-sdp",
+      "verdict": "APPROVED_WITH_LEDGER_CORRECTION",
+      "tier": "Tier III Obstruction + Complete Retirement of NPA-(1+AB)",
+      "breakthrough_escalation": false,
+      "script": "/home/callard/shannon/research/c7_frontier_v2/wave1/plane2/p2_h1_npa1ab_c7_3.py",
+      "json_output": "/home/callard/shannon/research/c7_frontier_v2/wave1/plane2/p2_h1_npa1ab_c7_3_results.json",
+      "audit_record": "/home/callard/shannon/research/c7_frontier_v2/wave1/referee/audit_plane2.json",
+      "standalone_audit": {
+        "exit_code": 0,
+        "elapsed_s": 221.1798,
+        "warnings": 0,
+        "pycache": false,
+        "math_max_abs_diff": 0.0,
+        "n_mismatches": 0
+      },
+      "key_verified_results": {
+        "peter_weyl_b3_err": 2.220446049250313e-16,
+        "c7_3_finite_npa1ab": {"r1": 35, "r2": 70, "r4": 140, "r10": 352},
+        "c7_3_r_inf_dc_interval": [35.243079, 35.245592],
+        "c7_3_r_inf_root": 3.278699,
+        "c7_3_r_inf_pct_theta": 98.8254,
+        "c7_3_thm_3pt_collapse_interval": [35.242969, 35.243188],
+        "c5_3_r1_npa1ab": 11,
+        "c5_3_r_inf_dc_interval": [11.0081, 11.0084],
+        "noncomm_irrep_dual_trace_22_211": "<= 2e-6",
+        "g3_soundness_claim": "Explicitly disclaimed (fixed-m NPA-(1+AB) is NOT G3-sound per B26.2/B28.2)."
+      },
+      "mandatory_ledger_corrections": [
+        "CRITICAL TERMINOLOGY CORRECTION: plane2/report.md (lines 15, 55, 56) states 'alpha_q(C_7^3) = 35 > 33 = alpha' and 'alpha_q(C_5^3) = 11 > 10 = alpha'. Because NPA-(1+AB) is an OUTER SDP relaxation (upper bound), feasibility at k=35 and infeasibility at k=36 certifies alpha_{NPA,1+AB}(C_7^3) = 35 and the bracket 33 <= alpha_q(C_7^3) <= 35 (likewise 10 <= alpha_q(C_5^3) <= 11), NOT a true quantum advantage alpha_q > alpha (no explicit quantum strategy is constructed). THEORY_LEDGER.md MUST record alpha_{NPA,1+AB}(C_7^3) = 35 and 33 <= alpha_q(C_7^3) <= 35 (and alpha^*_{NPA,1+AB}(C_7^3) in [35.2431, 35.2456])."
+      ],
+      "master_seal_compliance": true,
+      "rule1_compliance": true,
+      "wave2_action": "RETIRE_NPA_1_PLUS_AB_ADD_TO_MASTER_SEAL"
+    },
+    "P2-H2.v1": {
+      "plane": "plane2",
+      "owner": "@theorist-multicopy-sdp",
+      "verdict": "APPROVED",
+      "tier": "Tier III Barriers (2 New Airtight Theorems: Thm P2-H2.1 & Thm P2-H2.2)",
+      "breakthrough_escalation": false,
+      "script": "/home/callard/shannon/research/c7_frontier_v2/wave1/plane2/p2_h2_las2_kne2_codesign.py",
+      "json_output": "/home/callard/shannon/research/c7_frontier_v2/wave1/plane2/p2_h2_las2_kne2_codesign_results.json",
+      "audit_record": "/home/callard/shannon/research/c7_frontier_v2/wave1/referee/audit_plane2.json",
+      "standalone_audit": {
+        "exit_code": 0,
+        "elapsed_s": 94.2763,
+        "warnings": 0,
+        "pycache": false,
+        "math_max_abs_diff": 0.0,
+        "n_mismatches": 0
+      },
+      "key_verified_results": {
+        "thm_p2_h2_1_codim2_identity": "Exact H_12 trace-sum identity on hard k_ne >= 2 G_{d,2}; Las_2^+(G_{3,2}(C_7)) in [9.0, 9.1052] << 11.0069 = theta^+(G_{3,2}); d=4 phase transition unlocks 36 wt=2 blocks.",
+        "thm_p2_h2_2_cs_1d_y3_barrier": {
+          "c7_cs_min_base": 1.088875,
+          "c5_cs_min_base": 0.969194,
+          "proof_audit": "Exact 3-line Cauchy-Schwarz inequality verified airtight."
+        },
+        "s19_3_complex_lmi_verified": {
+          "max_proj_imag": 1.171231293440682e-15,
+          "bruteforce_kronecker_err": 7.17e-15,
+          "regime_c_wt1_lmi_margin_d2_d3_d4": [0.1660, -1.163609, -3.524774]
+        }
+      },
+      "surgical_notes": [
+        "Strictly S19-3 compliant (real 2p x 2p Hermitian lifting cmat_to_real_2p, true complex SVD, zero premature .real projection).",
+        "Eliminates both bare 1D product-y_3 edge-masking and single-block wt=1 Kronecker Las_2 co-design on C_7^d."
+      ],
+      "master_seal_compliance": true,
+      "rule1_compliance": true,
+      "wave2_action": "ADD_BARRIERS_TO_MASTER_SEAL_PIVOT_TO_NONPRODUCT_OR_SCHRIJVER_LAS2"
+    },
+    "P3-H1.v1": {
+      "plane": "plane3",
+      "owner": "@geometer-e8-torus",
+      "verdict": "APPROVED_AND_RETIRED",
+      "tier": "Tier III Anti-Mirage Kill (Permanent Retirement)",
+      "breakthrough_escalation": false,
+      "script": "/home/callard/shannon/research/c7_frontier_v2/wave1/plane3/p3_h1_theta_plus_pregate.py",
+      "json_output": "/home/callard/shannon/research/c7_frontier_v2/wave1/plane3/p3_h1_theta_plus_pregate_results.json",
+      "audit_record": "/home/callard/shannon/research/c7_frontier_v2/wave1/referee/audit_plane3.json",
+      "standalone_audit": {
+        "exit_code": 0,
+        "elapsed_s": 14.6505,
+        "warnings": 0,
+        "pycache": false,
+        "math_max_abs_diff": 0.0,
+        "n_mismatches": 0
+      },
+      "independent_referee_clarabel_crosscheck": {
+        "solver": "CLARABEL (independent of Plane 3 SCS)",
+        "Gamma_15": {
+          "theta_val": 368.43032030640103,
+          "theta_rate": 3.26040141337143,
+          "theta_prime_val": 368.240611008374,
+          "theta_prime_rate": 3.260065580046183,
+          "theta_plus_val": 366.99995227632434,
+          "theta_plus_rate": 3.2578658820547166,
+          "exact_mwis": 367.0,
+          "exact_mwis_rate": 3.257865966783516,
+          "max_tri_viol": 0.0,
+          "survives_anti_mirage_gate": false
+        },
+        "Gamma_fine_41": {
+          "theta_val": 368.43301669198087,
+          "theta_rate": 3.2604061856570614,
+          "theta_prime_val": 368.27453857302555,
+          "theta_prime_rate": 3.2601256505579146,
+          "theta_plus_val": 366.9999368042597,
+          "theta_plus_rate": 3.257865854585551,
+          "exact_mwis": 367.0,
+          "exact_mwis_rate": 3.257865966783516,
+          "max_tri_viol": 8.219354930005807e-08,
+          "rounds": 6,
+          "cuts_added": 5947,
+          "survives_anti_mirage_gate": false
+        }
+      },
+      "surgical_notes": [
+        "100% of bare-theta (3.260406) and theta' (3.260126) headroom above Wave 25 (3.258839) is a Level-0 mirage eliminated by Level-1 triangle inequalities (theta_+ collapses identically to exact single-copy MWIS = 367 -> 3.25786597).",
+        "Independently confirmed by CLARABEL via referee_audit_kit.py. Recommend permanent addition to Master Seal List."
+      ],
+      "master_seal_compliance": true,
+      "rule1_compliance": true,
+      "wave2_action": "RETIRE_PERMANENTLY_ADD_TO_MASTER_SEAL"
+    },
+    "P3-H2.v1": {
+      "plane": "plane3",
+      "owner": "@geometer-e8-torus",
+      "verdict": "APPROVED",
+      "tier": "Tier II/III Partial Construction + Dyadic 4-Torsion Ceiling Obstruction",
+      "breakthrough_escalation": false,
+      "script": "/home/callard/shannon/research/c7_frontier_v2/wave1/plane3/p3_h2_multicoset_e8_mod256.py",
+      "json_output": "/home/callard/shannon/research/c7_frontier_v2/wave1/plane3/p3_h2_multicoset_e8_mod256_results.json",
+      "audit_record": "/home/callard/shannon/research/c7_frontier_v2/wave1/referee/audit_plane3.json",
+      "standalone_audit": {
+        "exit_code": 0,
+        "elapsed_s": 30.8069,
+        "warnings": 0,
+        "pycache": false,
+        "math_max_abs_diff": 0.0,
+        "n_mismatches": 0
+      },
+      "key_verified_results": {
+        "mod256_quantizer_lemma_sharp_threshold": 74,
+        "exhaustive_256x256_violations_ge_74": 0,
+        "exhaustive_256x256_violations_eq_73": 2,
+        "dyadic_4_torsion_ceiling_max_L0": 256,
+        "best_d8_witness": {
+          "source": "Track2C_Spin8Tri (A_4 x_tri A_4)",
+          "size": 7225,
+          "rate": 3.036370276710811,
+          "pairwise_bad_edges": 0,
+          "non_lattice": true,
+          "vs_frontier_12127": false
+        },
+        "best_d7_witness": {
+          "source": "Slice7D_Track2C_Spin8Tri",
+          "size": 2125,
+          "rate": 2.987700024325662,
+          "pairwise_bad_edges": 0,
+          "free_slots": 33614,
+          "vs_frontier_3686": false
+        }
+      },
+      "surgical_notes": [
+        "All witnesses are zero-float 0-edge verified via both exact mod-256 Quantizer Lemma (>=74) and direct pairwise Lean floor(2x) mod 7 checks.",
+        "Note that Track2C_Spin8Tri achieves |A_4|^2 = 85^2 = 7,225 (identical per-dimension rate 3.036370 to the 4D Cayley-quotient code A_4, honestly documented in plane3/report.md). Wave 2 pivot from lossy mod-256 quantization to exact zero-loss circ7m tori (Z/14Z)^d, (Z/21Z)^d is mathematically well-motivated."
+      ],
+      "master_seal_compliance": true,
+      "rule1_compliance": true,
+      "wave2_action": "MUTATE_TO_ZERO_LOSS_CIRC7M_TORI"
+    },
+    "P3-H3.v1": {
+      "plane": "plane3",
+      "owner": "@geometer-e8-torus",
+      "verdict": "APPROVED",
+      "tier": "Tier II/III Partial Breakthrough on R15-2 Escape; N+1 Wall-Crossing Obstructed",
+      "breakthrough_escalation": false,
+      "script": "/home/callard/shannon/research/c7_frontier_v2/wave1/plane3/p3_h3_torus_wallcrossing.py",
+      "json_output": "/home/callard/shannon/research/c7_frontier_v2/wave1/plane3/p3_h3_torus_wallcrossing_results.json",
+      "audit_record": "/home/callard/shannon/research/c7_frontier_v2/wave1/referee/audit_plane3.json",
+      "standalone_audit": {
+        "exit_code": 0,
+        "elapsed_s": 131.5745,
+        "warnings": 0,
+        "pycache": false,
+        "math_max_abs_diff": 0.0,
+        "n_mismatches": 0
+      },
+      "key_verified_results": {
+        "plane4_handoff_ingested": "/home/callard/shannon/research/c7_frontier_v2/wave1/plane4/p4_h3_escape_vectors_for_plane3.json",
+        "thm_p3_3a_full_torus_moduli": "crit_pairs=0 => exact [-1.75, +1.75] continuous fiber translation moduli on all 32 (d=6), 69 (d=7), 96 (d=8) zero-mode clusters",
+        "r15_2_slice_annihilation_zero_edge_verified": {
+          "d6_1109": {"max_5d_slice": "359 -> 340", "slices_ge_359": "1 -> 0", "moved": 90, "zero_edge": true, "Q0": 0},
+          "d7_3686": {"max_5d_slice": "367 -> 339", "slices_ge_359": "8 -> 0", "moved": 320, "zero_edge": true, "Q0": 0},
+          "d8_12127": {"max_5d_slice": "359 -> 332", "slices_ge_359": "31 -> 0", "moved": 1056, "zero_edge": true, "Q0": 0}
+        },
+        "n_plus_1_obstruction": {
+          "d6_r_star_pinned": 0.75,
+          "d6_r_star_global_unconstrained_1110_lp": 0.875,
+          "d7_r_star_pinned": 0.666667,
+          "d8_r_star_pinned": 0.75,
+          "n_plus_1_achieved": false
+        }
+      },
+      "surgical_notes": [
+        "Every escaped packing is independently verified 0-edge via exact Lean-compatible floor(2x) mod 7 integer arithmetic; Q_0=0 invariance under fiber translations is exact (Thm S30.1).",
+        "Wave 2 hygiene note: chamber_max_radius_lp uses pair cutoff = 1.45 while allowing max_disp = 0.60. In Wave 1, r*_GLOBAL = 7/8 < 1.0 makes this a rigorous upper bound on that chamber's radius, and any candidate with r* >= 1.0 triggers full zero-float verify_c7_unitcell_and_blockers with zero cutoff. For Wave 2 Benders dual-cycle wall-crossing, add lazy pair-violation separation (dist >= 1.45) inside the LP loop."
+      ],
+      "master_seal_compliance": true,
+      "rule1_compliance": true,
+      "wave2_action": "MUTATE_TO_MULTI_CHAMBER_DUAL_CYCLE_BENDERS"
+    },
+    "P4-H1.v1": {
+      "plane": "plane4",
+      "owner": "@theorist-spectrum-dual",
+      "verdict": "APPROVED",
+      "tier": "Tier III Obstruction (Thm P4-1a Exact 3-pt PSD Supermultiplicativity)",
+      "breakthrough_escalation": false,
+      "script": "/home/callard/shannon/research/c7_frontier_v2/wave1/plane4/p4_h1_psd_g78c.py",
+      "json_output": "/home/callard/shannon/research/c7_frontier_v2/wave1/plane4/p4_h1_results.json",
+      "audit_record": "/home/callard/shannon/research/c7_frontier_v2/wave1/referee/audit_plane4.json",
+      "standalone_audit": {
+        "exit_code": 0,
+        "elapsed_s": 23.4331,
+        "warnings": 0,
+        "pycache": false,
+        "math_max_abs_diff": 0.0,
+        "n_mismatches": 0
+      },
+      "key_verified_results": {
+        "thm_p4_1a_identity": "M_comp^(G boxtimes H) = M_comp^(G) otimes Y_2^(H) + M_3^(G) otimes M_comp^(H) >= 0 (id_err <= 1.1e-16)",
+        "psd_3pt_trajectory_c7": {
+          "C7_1": {"B_3pt": 3.0, "rate": 3.0, "unreduced_err": 1.1296812374439469e-09},
+          "C7_2": {"B_3pt": 10.26045305, "rate": 3.203194, "unreduced_err": 1.4441361440020728e-06},
+          "C7_3": {"B_3pt": 35.12750775, "rate": 3.275034}
+        },
+        "psd_3pt_c5_sq": {"B_3pt": 4.99999999, "rate": 2.236068, "unreduced_err": 1.205018307359751e-10},
+        "g78c_taming_explosion_c7_123": [2.08147, 14.42764, 95.85730]
+      },
+      "surgical_notes": [
+        "Thm P4-1a is algebraically airtight and independently corroborates Plane 2 P2-H1.v1's ~2.7-2.85x/copy contraction of 3-pt cones toward theta(C_7).",
+        "Numerical dual-scaling note: M_comp[0, :] == 0 structurally violates Slater's strict interior on C_7^2 and C_7^3, causing Clarabel optimal_inaccurate and inflated Q1_total_fourier_L2 = 7.65e13 on C_7^2. Primal optimal values are verified accurate (unreduced_crosscheck_err = 1.44e-6 on C_7^2), whereas Q1_g78c_s3_channel_frac = 35.16% on C_7^2 is sensitive to the row-0 nullspace and should be treated as qualitative only."
+      ],
+      "master_seal_compliance": true,
+      "rule1_compliance": true,
+      "wave2_action": "ADD_THM_P4_1A_TO_MASTER_SEAL_RETIRE_3PT_PSD_G78C"
+    },
+    "P4-H2.v1": {
+      "plane": "plane4",
+      "owner": "@theorist-spectrum-dual",
+      "verdict": "APPROVED_WITH_LEDGER_CORRECTION",
+      "tier": "Tier III Barriers (4 New Obstruction Theorems on Non-Fitting Non-O(N) Families)",
+      "breakthrough_escalation": false,
+      "script": "/home/callard/shannon/research/c7_frontier_v2/wave1/plane4/p4_h2_asymptotic_spectrum_prescreen.py",
+      "json_output": "/home/callard/shannon/research/c7_frontier_v2/wave1/plane4/p4_h2_results.json",
+      "audit_record": "/home/callard/shannon/research/c7_frontier_v2/wave1/referee/audit_plane4.json",
+      "standalone_audit": {
+        "exit_code": 0,
+        "elapsed_s": 17.1206,
+        "warnings": 0,
+        "pycache": false,
+        "math_max_abs_diff": 0.0,
+        "n_mismatches": 0
+      },
+      "key_verified_results": {
+        "lovasz_baseline_24g_28p_w32": "FULL_PASS",
+        "frac_cohom_K_C5_cover": {"verdict": "FAIL", "W32_ok": true, "C7_compl": 2.236068, "C7": 3.5, "fails": "G2 multiplicative violation on C5*C5 (6.25 > 5.0)"},
+        "hashimoto_nonbacktracking": {"verdict": "FAIL", "W32_ok": false, "C7_compl": 1.907226, "fails": "W32.3 monotonicity + G1 + G2"},
+        "p15_motzkin_straus": {"verdict": "FAIL", "W32_ok": false, "C5": 2.0, "fails": "G1 on C_5 (2 < sqrt(5)) + W32 + G2"},
+        "indep_poly_roots_c5_sq_verified": "100% real negative (max_imag = 0.0, roots [-56.443, -0.5487, -0.2862, -0.1429, -0.0789])"
+      },
+      "mandatory_ledger_corrections": [
+        "PRECISION CORRECTION 1 (Thm P4-2b Haemers weight): Support-function subadditivity proof is airtight whenever w(T) >= theta(T) (resp. w(T) >= H_f^F(T)). For H_27, the Haemers-certified weight is w(H_27) = 7 = minrk_{F_2}(H_27) (NOT 6 = alpha(H_27), because Theta(H_27) = 6 is open and 6 < 7 = H_f^{F_2}(H_27)).",
+        "PRECISION CORRECTION 2 (Thm P4-2c analyticity & stale JSON string): Identity-theorem collapse via -1/n -> 0 holds for ANALYTIC h on an open neighborhood of (-infty, 0] (not arbitrary merely-continuous h on R_{<0}). Also, p4_h2_results.json contains a stale hardcoded string in family3_indep_roots.thm_p4_2c_summary ('whereas C5^2 has genuine complex roots') that contradicts both its own verified JSON data (C5_sq max_imag = 0.0) and the accurate plane4/report.md.",
+        "PRECISION CORRECTION 3 (Thm P4-2a scope): The ell_p umbrella evaluations use the fixed Euclidean Lovasz orthogonal representation U; thus p < 2 tensorization failure (1.13x) is an exact counterexample to universal submultiplicativity of Lambda_p(U), while the p > 2 handle blowup is established for fixed Lovasz U (not arbitrary ell_p representations)."
+      ],
+      "master_seal_compliance": true,
+      "rule1_compliance": true,
+      "wave2_action": "ADD_BARRIERS_P4_2A_2D_TO_MASTER_SEAL_EXPLORE_ASYMPTOTIC_TENSOR_SPECTRUM"
+    },
+    "P4-H3.v1": {
+      "plane": "plane4",
+      "owner": "@theorist-spectrum-dual",
+      "verdict": "APPROVED",
+      "tier": "Tier II Productive Option 2 Generator (Handoff Delivered & Consumed by Plane 3)",
+      "breakthrough_escalation": false,
+      "script": "/home/callard/shannon/research/c7_frontier_v2/wave1/plane4/p4_h3_kikuchi_softmodes.py",
+      "json_output": "/home/callard/shannon/research/c7_frontier_v2/wave1/plane4/p4_h3_results.json",
+      "handoff_json": "/home/callard/shannon/research/c7_frontier_v2/wave1/plane4/p4_h3_escape_vectors_for_plane3.json",
+      "audit_record": "/home/callard/shannon/research/c7_frontier_v2/wave1/referee/audit_plane4.json",
+      "standalone_audit": {
+        "exit_code": 0,
+        "elapsed_s": 55.7668,
+        "warnings": 0,
+        "pycache": false,
+        "math_max_abs_diff": 0.0,
+        "n_mismatches": 0
+      },
+      "key_verified_results": {
+        "option_2_discipline": "Strictly framed as Option 2 constructive generator; never claimed as upper bound (G3 compliant).",
+        "kikuchi_cvm_lift": "3x3 plaquette CVM lifts density to rate 3.50 vs F229 Bethe 1.75 (2x3 tube remains strictly below Bethe).",
+        "thm_p4_3a_zero_mode_law": {
+          "core_d6_1109": "32 clusters x size 3",
+          "core_d7_3686": "69 clusters (32x10 + 367 + ...)",
+          "core_d8_12127": "96 clusters x size 33"
+        },
+        "d6_kikuchi_pocket_repacks": "12/12 verified 0-edge (N=1109, 100% slice-breaking)",
+        "handoff_consumed_by": "@geometer-e8-torus (P3-H3.v1, board #7 -> #9)"
+      },
+      "surgical_notes": [
+        "Zero-mode cluster counts and escape vectors independently verified directly from p4_h3_escape_vectors_for_plane3.json and consumed cleanly by Plane 3 P3-H3.v1."
+      ],
+      "master_seal_compliance": true,
+      "rule1_compliance": true,
+      "wave2_action": "MUTATE_TO_MULTI_AXIS_KIKUCHI_HESSIAN_AND_CIRC7M_GENERATORS"
+    }
+  },
+  "recommended_master_seal_additions": [
+    "MS-W1-1 (P3-H1.v1): Gamma_15 and Gamma_fine_41 single-copy weighted separation graphs collapse 100% under Level-1 theta_+ (both SCS and independent CLARABEL give 367.0000 -> rate 3.25786597 < Wave25 3.25883918). Permanently retire bare-theta/theta' single-copy separation lifts on C_7^5 cores.",
+    "MS-W1-2 (P2-H1.v1): NPA-(1+AB) on C_7^m collapses identically in the r -> inf blow-up limit to the purely commutative 3-point DC cone (non-comm irreps (2,2)/(2,1,1) carry <= 2e-6 dual trace) and contracts toward theta(C_7) at ~2.85x/copy (35.2456^{1/3} = 3.2787 > Theta(C_7) baseline). Retire NPA-(1+AB).",
+    "MS-W1-3 (P4-H1.v1): Thm P4-1a exact supermultiplicativity of 3-point PSD cone (M_comp^(G ox H) >= 0) forces B_3pt(C_7^m)^{1/m} -> theta(C_7) while G78(c) & Psi_3^(n-1) explode inside 3-pt PSD (2.08 -> 14.43 -> 95.86). Retire 3-pt PSD G78(c) attacks.",
+    "MS-W1-4 (P2-H2.v1): Thm P2-H2.1 (codim-2 H_12 trace-sum identity on hard k_ne >= 2 G_{d,2}) & Thm P2-H2.2 (Cauchy-Schwarz 1D product-y_3 barrier r_7^3 g2(0)^2 >= 1.088875 > 1 on C_7). Retire 1D product-y_3 edge-masking and single-block wt=1 Kronecker Las_2 co-design.",
+    "MS-W1-5 (P1-H2.v1 Part A): Single-box supercritical (5,3) aliasing is obstructed across 5/5 classes by spectral ceiling |U| <= floor(theta_7^8) = 14,677/16,807.",
+    "MS-W1-6 (P4-H2.v1): Thm P4-2a..2d rule out fixed-Lovasz ell_p umbrellas, fractional basis covers (G2 failure), analytic independence-root potentials (collapse to alpha), Hashimoto non-backtracking & p-Motzkin-Straus (W32/G1/G2 failure), and signed finite Hom^circ polynomials."
+  ]
+}
