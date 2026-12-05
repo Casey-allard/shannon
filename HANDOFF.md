@@ -43,19 +43,21 @@ Pure-kernel Lean `v4.32.2` / Mathlib `v4.32.2` (`propext`, `Classical.choice`, `
      - **Option A Closures:** `Theorem 1` (NO $\otimes$-closed real matrix family inside `COP` beats $\vartheta$, even non-convex!); universal Bukh–Cox closure **`minrk_F(C_7^{\boxtimes d}) >= ceil(3.5^d)` for ALL $d \ge 1$ and ALL fields $\mathbb{F}$** (verified `102`-core `>= 12` all fields in [audit_6a1_6a2.py](research/c7_frontier_v2/stage6/audit/audit_6a1_6a2.py), `minrk_{F_2}(C_7^2)=14`, `minrk_{F_2}(C_7^3)>=37`) + `9·W^{⊗4}` catalyst kill (`rk_1=144<151`) + `0/8,141` `4×4×4` tight supports; retirement of pure-$D_2$ `WH-3` (`86.80%` `MeanDef`); RTX 4090 $\Theta_c^{(1..5)}$ (`c_crit=1.0`, `B_5` crystallization at `c=0.75`); Wedderburn 3-point SDP `B3(1..3) = 3, 10.2596, 35.126` collapsing `2.8x/dim` toward $\vartheta$ while failing $C_5$ multiplicativity.
      - **Option B Closures:** $C_7^{\boxtimes 5}$ `baseR5` Shared-$S_1$ coherence (`|Stab|=40`), `>=106` v/port shadow quantum & $\mathbb{Z}_2$-gauge bulk conservation (`<=3.25861`); $d=6..8$ Korobov singularity; Wall 14 Fubini $\mathbb{E}_\delta[\sum p_1] = M(3/7)^d$ (`1.39665^d`) + `1.91x` $\operatorname{sinc}^2$ damping across `15,048` Mahler/LLL cyclotomics/9D Borsuk; Wall 16 `27.3M`-ep full-`282.5M` 10D ILS (`134,753`), exact hole-$\vartheta$ rigidity (`k<=107`: $\vartheta(H)=\alpha(H)$), `E0K3_744` ($\vartheta=366.996$), `|K|<=4` gadgets (`\bar\chi=|K|`), and `20.6B`-move lopsided BPZ strikes (`3.2588202`).
 
+5. **`research/stage7/` (Complete Execution of All 4 Stage 7 Priorities — No Breakthrough, Wall 17 Sealed):**
+   - **Priority #1 ([lb_refined_bpz/REPORT.md](research/stage7/lb_refined_bpz/REPORT.md)):** Partitioning `baseR5`'s frontier into singletons (`m=63`, lossless `m=40`) lifts $\vartheta_w$ to `368.430322` (`\bar\chi_{fw}=371.0`), yet warm CP-SAT proves `q=2` `ub = 135,080 < 135,092`, `alpha(H_705) = 367` (`OPTIMAL`), and compact merges `m=14, 11` lock at `q2 = 134,721` (`OPTIMAL`) and `q3 <= 49,456,244 < 49,652,823`.
+   - **Priority #2 ([lb_asymmetric_bpz/REPORT.md](research/stage7/lb_asymmetric_bpz/REPORT.md)):** `1.28e+09` bit-sliced `XOR+POPCOUNT` + `c==0` refill + joint `(I_0+I_1)` moves across `74` basins (`baseR5` + `48` `ports_q2` triples) on RTX 4090 lock at `baseR5 = 3.2588201828` (`diff = 6.13e-14`, `0` violations).
+   - **Priority #3 ([lb_he0_e8/REPORT.md](research/stage7/lb_he0_e8/REPORT.md)):** `7.65e+09` RTX 4090 bit-sliced moves on `HE0_2541 x HE0_2541` across `16` seeds (incl. greedy-completed `C2_S3B` `129,419 -> 132,435` and coupled multi-translate splits) jam at `134,689` (`0` edges verified).
+   - **Priority #4 ([ub_pisot_meandef/REPORT.md](research/stage7/ub_pisot_meandef/REPORT.md)):** Proved the **Poisson-Integer Collapse Theorem** closing `stage6/opus_ub_report.md` §6.2: `n_k ~ Poisson((vartheta/7)^d C(d,k) 2^k)` satisfies `n_k in Z_>=0`, `Pr(sum n_k > 2^d) = 0`, `min|Nm| >= 1`, `Pr(P(beta)>=beta|nbr)=1`, while $\mathrm{Var}(P(r_1)) \le 0.76588682^d \to 0$ (`D_KL/d = 0.000123`, `D_2/d = 0.000246` at `d=20`); audited UB-2 `Euclidean geometry in the asymptotic spectrum of tensors` vs `Theorem R1` ($\ge 3.5$).
+
 ---
 
-## 3. Exact Surviving Frontiers (What Remains Open After 16 Sealed Walls)
+## 3. Exact Surviving Frontiers (What Remains Open After 17 Sealed Walls)
 
-Do **not** repeat any family inside Walls 1–16. Only **three genuinely non-incremental attacks** remain open:
+Do **not** repeat any family inside Walls 1–17 (check [DEAD_ENDS_REGISTRY.md](DEAD_ENDS_REGISTRY.md) first). Only **genuinely new non-incremental mechanisms** remain open:
 
-1. **`UB-1` — Root-Driven Galois Rate Inequality / Non-Conic `D_d ∩ CP_conv = ∅`:**
-   - $c_{\mathrm{Lov}}(C_7)$ satisfies $c^3 - 2c^2 - c + 1 = 0$, uniquely possessing a **second positive Pisot root $t_2 = 2.246980 > 1$** (`C_5` does not). This forces $v_I^{(0)}(y) \ne 1\ \forall y \notin I, \forall d \ge 1$ (`86.80%` `MeanDef`).
-   - Open target: prove a $d$-uniform upper bound combining **atomic scale** ($\eta \le \varepsilon$, $v_I^{(0)}=1$ on $I$, integer multiplicities of $\gamma^k$) + $t_2 = 2.247$ (e.g., proving $\inf_d \delta_d(C_7) > 0$ jointly with non-SOS tube stability via `n_3=1` Fourier-shell duality $\mathcal{D}_d(C_7) \cap \mathcal{CP}_{\mathrm{conv}} = \emptyset \iff \delta_d(C_7) > 0$).
-2. **`UB-2` — Nonlinear $\mathrm{PSD}$-Incomparable Spectral Point $\Phi \in \Delta(\mathcal{G})$ (`W32.3`):**
-   - Must satisfy $\Phi(C_5)=\sqrt{5}$, $\Phi(C_7^c)\in(2.109916,\sqrt{5}]$, and $\Phi(C_7) < \vartheta(C_7)$ outside ALL real matrix cones inside `COP` (`Theorem 1`) and outside linear/multilinear ranks (`minrk`, slice rank, Bukh–Cox Haemers $\mathcal{H}_f$).
-3. **`LB` — Jointly Constrained Multi-Phase 10D+ Constructions Beyond `baseR5`:**
-   - Exploit `stage6/opus_lb/cand_thresholds.log` (`N >= 323` with `A=8, D=36` at `b=8`, or `b >= 9` lopsided windows) via **jointly constrained 3-phase `(I_0, I_1, X)` `B_5(\phi,\phi',\psi)` search** (explicit feasibility constraints rather than linearized gradients, which score `A=459, D=460`), **refined BPZ alphabets** (`> 368` cap), or RTX 4090 bit-sliced `XOR+POPCOUNT` on `CORE_5D_HE0_2541` ($\vartheta = 378.16$, `cap = 143,003`) / `CORE_5D_MAX_THETA` (`alpha_5 >= 7,581`).
+1. **`UB-1` (Beyond Pointwise Multiplicity):** Must exploit **multi-vertex spatial correlation** across overlapping $\mathbb{Z}_7^d$ neighborhoods (pointwise multiplicity/Pisot polynomial inequalities collapse to $\eta=0, D_2 \to 0$).
+2. **`UB-2` (`W32.3`-Calibrated Non-Linear Spectral Point):** A genuinely non-linear, non-tensor-restriction invariant $\Phi \in \Delta(\mathcal{G})$ escaping both real matrix cones (`Theorem 1`) and Bukh–Cox linear tensor Haemers bounds (`Theorem R1 >= 3.5`), placing $\Phi(C_5)=\sqrt{5}$, $\Phi(C_7^c)\in(2.109916,\sqrt{5}]$, and $\Phi(C_7) < 3.317667$.
+3. **`LB` (Beyond `baseR5`/`HE0`/`B_5`):** Non-lattice algebraic constructions at $d \ge 6$ (`d=6 >= 1,198`, `d=7 >= 3,904`) or completely new $(B, N)$ cores outside `H_705` (`alpha(H_705) = 367`).
 
 ---
 
