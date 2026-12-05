@@ -1,0 +1,8 @@
+# Stage 7 Priority #2 Report: Joint Asymmetric 3-Phase $(I_0, I_1, X)$ GPU BPZ Strike (`lb_asymmetric_bpz`)
+
+**Verdict:** **Negative (`no breakthrough`).** Across `1.28e+09` bit-sliced `XOR+POPCOUNT` (`mod Z/256Z`) + greedy `c == 0` free-refill + joint `I_0+I_1` bulk swap moves on RTX 4090 (`512` replicas, `300.19s`, exact FP64 overflow-safe `eval_bpz_rate_dev`), no triple $(I_0, I_1, X)$ improved upon `baseR5`'s exact record **`3.2588201828`** (`B=359, N=322, A=19, D=26, H=8, V=8, F=0`), remaining below `Wave25Lower.lean = 3.258839180620259`.
+
+## Run & Verification Summary (`joint_asym_bpz.cu`, `run_asym_bpz.py`, `asym_bpz.log`)
+- **Pre-run calibration (`5s`, `R=64`):** Fixed two pre-launch bugs (`eval_c4a_dev` overflow at `d=660` via `sc`-scaling, and `baseR5.npz` reconstruction `(B|H, B|V, N|A|D)` + exact `LayeredSubstLower.lean` `Letter.sep` checks). Verified GPU vs Python `eval_bpz_tower_rate` difference **`6.13e-14`**, `0` edge/sep violations.
+- **Seed bank (`74` basins):** Exact `baseR5` (`3.2588201828`), `16` $C_7^5$ automorphisms of `baseR5`, `16 x 3 = 48` asymmetric $q=2$ port triples from `stage6/opus_lb/masks/ports_q2_b00..b15.json` with `(N, D, A)` greedy `X` initializations, `baseR5['I0','I1','X']` (`3.2581970671`), and `8` shifted 367-crystal triples (`CRYSTAL367_tid6`, `WIT_CAL5`).
+- **300s production run (`R=512`, `1,253` epochs, `1.28e+09` moves):** Three-mode unbiased/mildly-nudged multi-replica SA (`mode 0`: pure `rate_out - 0.002*F`; `mode 1`: `rate_out + 2e-6*|D-A| - 0.002*F`; `mode 2`: `rate_out + 2e-6*(N+D) - 1e-6*B - 0.002*F`) across temperatures `1e-6 .. 2e-4`. Best converged back to exact `baseR5` (`3.2588201828`, Python verified `diff = 6.13e-14`, `0` violations).
