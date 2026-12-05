@@ -13,13 +13,13 @@ Pure-kernel Lean `v4.32.2` / Mathlib `v4.32.2` formalization and live research r
 
 ### Quick Links
 - **Compiled Paper PDF:** [`paper/main.pdf`](paper/main.pdf) (`15` pages) · **LaTeX Source:** [`paper/main.tex`](paper/main.tex) · **arXiv Bundle:** [`paper/arxiv_source.tar.gz`](paper/arxiv_source.tar.gz)
-- **Canonical Breakthrough Log:** [`BREAKTHROUGHS.md`](BREAKTHROUGHS.md) · **Machine-Readable Stats:** [`stats.json`](stats.json) · **Full Theorem Summary:** [`RESULTS.md`](RESULTS.md)
+- **Canonical Breakthrough Log:** [`BREAKTHROUGHS.md`](BREAKTHROUGHS.md) · **Dead-Ends Registry (Anti-Duplication Gate):** [`DEAD_ENDS_REGISTRY.md`](DEAD_ENDS_REGISTRY.md) · **Machine-Readable Stats:** [`stats.json`](stats.json) · **Full Theorem Summary:** [`RESULTS.md`](RESULTS.md)
 
 ### Live Asymptotic Corridor
 
 | Problem | Certified Lower Bound (Tier I Lean 4) | Certified Upper Bound (Tier I Lean 4) | Width | Status vs. Prior Literature |
 |---|---|---|---|---|
-| **$\Theta(C_7)$** | **`3258838151461088 / 10^15`** (`3.258838151461088`, `d=660`) | **`7*cos(pi/7)/(1+cos(pi/7))`** (`< 3317667207395 / 10^12`, `≈ 3.3176672073940958`) | `0.0588290559330078` | `+0.000972184677428` vs. Polak–Schrijver; beats BPZ v2 & Tandon |
+| **$\Theta(C_7)$** | **`3258839180620259 / 10^15`** (`3.258839180620259`, `d=330`, [`Wave25Lower.lean`](ShannonC7/Wave25Lower.lean)) | **`7*cos(pi/7)/(1+cos(pi/7))`** (`< 3317667207395 / 10^12`, `≈ 3.3176672073940958`) | `0.058828026774` | Beats `W2BLower` (`3.258838151`), Polak–Schrijver, BPZ v2 & Tandon |
 | **$\Theta(\overline{C_7})$** | **`2036699207167477 / 10^15`** (`2.036699207167477`, `d=140`) | **`1 + sec(pi/7)`** (`≈ 2.109916264175`) | `~0.073334` | Strictly beats Bohman–Holzman (`17^(1/4) ≈ 2.030543185`) |
 
 ### Finite-Power Frontier (`α(C_7^⊠d)`) — Tier I (Lean 4) vs. Tier II (Exact-Integer)
