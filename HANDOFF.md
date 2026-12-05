@@ -2,7 +2,7 @@
 
 > **New LLM / New Account Start Here (Read Order):**
 > 1. This root [HANDOFF.md](HANDOFF.md) (full cross-session map, compute tricks, OpenAI/SpiralCore resources, exact remaining frontiers)
-> 2. [research/c7_frontier_v2/CORE_THEORY_MAP.md](research/c7_frontier_v2/CORE_THEORY_MAP.md) (`35` lines, compact 16-wall brain — never re-test sealed twins)
+> 2. [research/c7_frontier_v2/CORE_THEORY_MAP.md](research/c7_frontier_v2/CORE_THEORY_MAP.md) (compact 18-wall brain — never re-test sealed twins)
 > 3. [research/c7_frontier_v2/stage6/STAGE6_SYNTHESIS.md](research/c7_frontier_v2/stage6/STAGE6_SYNTHESIS.md) (latest verified Stage 6 proofs, curves & GPU strikes)
 > 4. [research/c7_frontier_v2/LAB_CONSTITUTION.md](research/c7_frontier_v2/LAB_CONSTITUTION.md) (permanent methodology + **Rule #7 Matmul Replacement Compute Multiplier**)
 > 5. [BREAKTHROUGHS.md](BREAKTHROUGHS.md) (chronological Tier I / II / III log)
@@ -48,16 +48,20 @@ Pure-kernel Lean `v4.32.2` / Mathlib `v4.32.2` (`propext`, `Classical.choice`, `
    - **Priority #2 ([lb_asymmetric_bpz/REPORT.md](research/stage7/lb_asymmetric_bpz/REPORT.md)):** `1.28e+09` bit-sliced `XOR+POPCOUNT` + `c==0` refill + joint `(I_0+I_1)` moves across `74` basins (`baseR5` + `48` `ports_q2` triples) on RTX 4090 lock at `baseR5 = 3.2588201828` (`diff = 6.13e-14`, `0` violations).
    - **Priority #3 ([lb_he0_e8/REPORT.md](research/stage7/lb_he0_e8/REPORT.md)):** `7.65e+09` RTX 4090 bit-sliced moves on `HE0_2541 x HE0_2541` across `16` seeds (incl. greedy-completed `C2_S3B` `129,419 -> 132,435` and coupled multi-translate splits) jam at `134,689` (`0` edges verified).
    - **Priority #4 ([ub_pisot_meandef/REPORT.md](research/stage7/ub_pisot_meandef/REPORT.md)):** Proved the **Poisson-Integer Collapse Theorem** closing `stage6/opus_ub_report.md` §6.2: `n_k ~ Poisson((vartheta/7)^d C(d,k) 2^k)` satisfies `n_k in Z_>=0`, `Pr(sum n_k > 2^d) = 0`, `min|Nm| >= 1`, `Pr(P(beta)>=beta|nbr)=1`, while $\mathrm{Var}(P(r_1)) \le 0.76588682^d \to 0$ (`D_KL/d = 0.000123`, `D_2/d = 0.000246` at `d=20`); audited UB-2 `Euclidean geometry in the asymptotic spectrum of tensors` vs `Theorem R1` ($\ge 3.5$).
+6. **`research/stage8/` (Post-Stage 7 Conceptual Door Probes — No Breakthrough, Wall 18 Sealed):**
+   - **Door 2 (`UB-2`, [ub2_degree3_tensor/REPORT.md](research/stage8/ub2_degree3_tensor/REPORT.md)):** Exact 14-mode Waring Kronecker analysis proves degree-3 clique tensors $T_c$ fail $d=1$ degree-6 SOS tensorization (`C_5` $c=0.70$ passes `d=1` SOS `2.1926` yet breaks at `d=2` via `I_5`), exhibit downward dimensional phase drift on $C_7$ (`d=1: ~0.615 -> d=2: 0.6015* -> d=3: 0.5950*`, `d=5: 0.6000*`) well below $c_{\mathrm{Hess}}=0.623490$ toward $c_\vartheta = 0.575291$ (`Q_1 = T_{c_theta}`), and violate `W32.3` on $C_7^c$ (`> sqrt(5)`).
+   - **Door 1 (`UB-1`, [ub1_spatial_fiber/REPORT.md](research/stage8/ub1_spatial_fiber/REPORT.md)):** Measured Dirichlet ratio $\mathcal{E}_{\mathrm{dir}}/(2\mathrm{Var}(P_1))$ on $C_7^{1..5}$ (`0.624->0.427`), proved shared-vertex overlapping-neighborhood `Bernoulli((vartheta/7)^d)` (`d=4..7`, exact ratio `0.313152`) still collapses via $\mathrm{Var}(P_1)\le 0.7659^d \to 0$ (`D_KL/d=0.0109, D_2/d=0.0205` at `d=7`), and showed `d=2` adjacent-slice `Sep(A_t,A_{t+1})` LP (`10.50`) collapses to bipartite-cylinder scaling $3.5^{1/d}\Theta(C_7)^{(d-1)/d} \to \Theta(C_7)$.
+   - **Door 3 (`LB`, [lb_d6_and_cold_cores/REPORT.md](research/stage8/lb_d6_and_cold_cores/REPORT.md)):** `2.13e+09` bit-sliced + `c==0` refill RTX 4090 moves across `Pow6Lower.lean` (`1,109`) and `20` non-slab/twisted seeds stay pinned at `1,109` (`0` edges); `6.84e+08` GPU moves across `64` cold non-`H_705` / crossed `(WIT_CAL5, C367_B)` triples stall at `367^{1/5} = 3.2578659668` (`A=D=0`).
 
 ---
 
-## 3. Exact Surviving Frontiers (What Remains Open After 17 Sealed Walls)
+## 3. Exact Surviving Frontiers (What Remains Open After 18 Sealed Walls)
 
-Do **not** repeat any family inside Walls 1–17 (check [DEAD_ENDS_REGISTRY.md](DEAD_ENDS_REGISTRY.md) first). Only **genuinely new non-incremental mechanisms** remain open:
+Do **not** repeat any family inside Walls 1–18 (check [DEAD_ENDS_REGISTRY.md](DEAD_ENDS_REGISTRY.md) first). Only **genuinely new non-incremental mechanisms** remain open:
 
-1. **`UB-1` (Beyond Pointwise Multiplicity):** Must exploit **multi-vertex spatial correlation** across overlapping $\mathbb{Z}_7^d$ neighborhoods (pointwise multiplicity/Pisot polynomial inequalities collapse to $\eta=0, D_2 \to 0$).
-2. **`UB-2` (`W32.3`-Calibrated Non-Linear Spectral Point):** A genuinely non-linear, non-tensor-restriction invariant $\Phi \in \Delta(\mathcal{G})$ escaping both real matrix cones (`Theorem 1`) and Bukh–Cox linear tensor Haemers bounds (`Theorem R1 >= 3.5`), placing $\Phi(C_5)=\sqrt{5}$, $\Phi(C_7^c)\in(2.109916,\sqrt{5}]$, and $\Phi(C_7) < 3.317667$.
-3. **`LB` (Beyond `baseR5`/`HE0`/`B_5`):** Non-lattice algebraic constructions at $d \ge 6$ (`d=6 >= 1,198`, `d=7 >= 3,904`) or completely new $(B, N)$ cores outside `H_705` (`alpha(H_705) = 367`).
+1. **`UB-1` (Beyond Shared-Vertex Bernoulli & Adjacent-Slice LPs):** Must combine **global hard-core non-adjacency across $\mathbb{Z}_7^d$** with non-bipartite odd 7-cycle spatial coupling across $d$ coordinates simultaneously.
+2. **`UB-2` (`W32.3`-Calibrated Non-Linear, Non-Clique-Polynomial Spectral Point):** A genuinely non-linear, non-tensor-restriction invariant $\Phi \in \Delta(\mathcal{G})$ escaping real matrix cones (`Theorem 1`), Bukh–Cox linear tensor rank (`Theorem R1 >= 3.5`), AND non-tensorizing clique polynomial bounds ($T_c, T_4$), placing $\Phi(C_5)=\sqrt{5}$, $\Phi(C_7^c)\in(2.109916,\sqrt{5}]$, and $\Phi(C_7) < 3.317667$.
+3. **`LB` (Beyond `baseR5`/`HE0`/`Pow6Lower`):** Explicit non-lattice algebraic constructions at $d \ge 6$ (`d=6 >= 1,198`, `d=7 >= 3,904`) OR algebraically co-designed $(B, N, A)$ cores outside `H_705` with large non-bipartite shared ports.
 
 ---
 
