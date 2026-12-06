@@ -2,7 +2,7 @@
 
 > **New LLM / New Account Start Here (Read Order):**
 > 1. This root [HANDOFF.md](HANDOFF.md) (full cross-session map, compute tricks, OpenAI/SpiralCore resources, exact remaining frontiers)
-> 2. [research/c7_frontier_v2/CORE_THEORY_MAP.md](research/c7_frontier_v2/CORE_THEORY_MAP.md) (compact 18-wall brain — never re-test sealed twins)
+> 2. [research/c7_frontier_v2/CORE_THEORY_MAP.md](research/c7_frontier_v2/CORE_THEORY_MAP.md) (compact 22-wall brain — never re-test sealed twins)
 > 3. [research/c7_frontier_v2/stage6/STAGE6_SYNTHESIS.md](research/c7_frontier_v2/stage6/STAGE6_SYNTHESIS.md) (latest verified Stage 6 proofs, curves & GPU strikes)
 > 4. [research/c7_frontier_v2/LAB_CONSTITUTION.md](research/c7_frontier_v2/LAB_CONSTITUTION.md) (permanent methodology + **Rule #7 Matmul Replacement Compute Multiplier**)
 > 5. [BREAKTHROUGHS.md](BREAKTHROUGHS.md) (chronological Tier I / II / III log)
@@ -55,16 +55,19 @@ Pure-kernel Lean `v4.32.2` / Mathlib `v4.32.2` (`propext`, `Classical.choice`, `
 7. **`research/stage9/wave26_lower/` & `ShannonC7/Wave26Lower.lean` (Tier I Wave 26 Breakthrough — Zero New Tables):**
    - **Theorem `shannon_capacity_c7_lower_w26` (`d = 340`):** Certified **`3258840066218353 / 10^15 <= Theta(C_7)`** (`+8.856e-7` over Wave 25, crossing `3.258840`), built via the associative-commutative 4-state `Vec4` signature monoid (`idx30Of4`) over `+baseR5` `s2aProd` chains (`R20_p..R45_p`), `C21List` independent sets (`J20_w26..J45_p_w26`), asymmetric `inp20_s1_w26`, upgraded right factor `G30_w26`, and `S3b` closure (`R170_w26 -> m340Card_w26`).
    - **Theorem `c7_pow20_lower_w26` (`d = 20`):** Certified **`18,184,849,857 <= alpha(C_7^20)`** (`+595,200` over `Pow20Lower.lean`). See [REPORT.md](research/stage9/wave26_lower/REPORT.md).
+8. **`research/stage10/` (`FINAL_REPORT.md` & `MECHANISM_BLUEPRINT_AUDIT.md` — 31-Agent `R1` + 3-Door Audit, Walls 19–22):**
+   - **Unified `R1` $C_5 \to C_7$ & $>6$ Shift Diagnosis:** Separated the **Four-Fold Structural Lock** breaking at $n=7$ (`(-1/7)=-1`, `r_2 \approx 2.247 > 1` & `\lambda_3 \approx -11.59`, 2-band opposite-sign cavity, Rauzy tile) from the **Dual-Axis $>6$ Transition** (exact trig/algebraic bifurcation at cycle order $n=6\to 7$; LB Korobov crash & UB Bernoulli $D_{\mathrm{KL}}/d = 0.01658 < \eta_{\max} = 0.017891$ crossing right at product dimension $d=6$).
+   - **Walls 19–22 Sealed Cleanly:** Closed 32 `UB-2` no-go classes + all clique $m$-tensor CVZ ($\forall m,r,\theta$) + `COP_0`; closed `UB-1` `H1–H4+marg` ($d=4$: `3.3020`), `HBCU` Eq. 4 (`99.95–99.98%` phase cancellation), `H(X|Y)/d`, 2D-rect MP match, and orbit-quotiented slice LPs; closed `LB` $\mathcal{W}_{7,1}$, `TCAP_6`, `KQC`, `Cl(0,6) 3+3`, `Vec16` `F`-loss (`3.25844`), `182B` FFT + `1.02e10`-move non-`H_705` 5D (`3.25791`), and `5.5B`-move `±3 Cl(0,6)` $d=6,7$ GPU strikes (`1,037/3,362`). See [FINAL_REPORT.md](research/stage10/FINAL_REPORT.md) and [MECHANISM_BLUEPRINT_AUDIT.md](research/stage10/MECHANISM_BLUEPRINT_AUDIT.md).
 
 ---
 
-## 3. Exact Surviving Frontiers (What Remains Open After 18 Sealed Walls)
+## 3. Exact Surviving Frontiers (What Remains Open After 22 Sealed Walls)
 
-Do **not** repeat any family inside Walls 1–18 (check [DEAD_ENDS_REGISTRY.md](DEAD_ENDS_REGISTRY.md) first). Only **genuinely new non-incremental mechanisms** remain open:
+Do **not** repeat any family inside Walls 1–22 (check [DEAD_ENDS_REGISTRY.md](DEAD_ENDS_REGISTRY.md) first). Only **genuinely new non-incremental mechanisms** remain open (see exact inverse blueprint & `M1–M4` metadata in [MECHANISM_BLUEPRINT_AUDIT.md](research/stage10/MECHANISM_BLUEPRINT_AUDIT.md)):
 
-1. **`UB-1` (Beyond Shared-Vertex Bernoulli & Adjacent-Slice LPs):** Must combine **global hard-core non-adjacency across $\mathbb{Z}_7^d$** with non-bipartite odd 7-cycle spatial coupling across $d$ coordinates simultaneously.
-2. **`UB-2` (`W32.3`-Calibrated Non-Linear, Non-Clique-Polynomial Spectral Point):** A genuinely non-linear, non-tensor-restriction invariant $\Phi \in \Delta(\mathcal{G})$ escaping real matrix cones (`Theorem 1`), Bukh–Cox linear tensor rank (`Theorem R1 >= 3.5`), AND non-tensorizing clique polynomial bounds ($T_c, T_4$), placing $\Phi(C_5)=\sqrt{5}$, $\Phi(C_7^c)\in(2.109916,\sqrt{5}]$, and $\Phi(C_7) < 3.317667$.
-3. **`LB` (Beyond `baseR5`/`HE0`/`Pow6Lower`):** Explicit non-lattice algebraic constructions at $d \ge 6$ (`d=6 >= 1,198`, `d=7 >= 3,904`) OR algebraically co-designed $(B, N, A)$ cores outside `H_705` with large non-bipartite shared ports.
+1. **`UB-1` (Non-Quotiented Odd-7-Cycle Holonomy + Exact `{0,1}` Idempotence):** Couple **non-quotiented group-element odd-7-cycle holonomy** (without $D_7^{d-1}\rtimes S_{d-1}$ slice collapse) directly to **exact binary $(\sigma, S=B_d\sigma)$ idempotence** (continuous $p^*$ defect grows `0.211 -> 0.462` at $d=4\to 5$).
+2. **`UB-2` (`[GAP-UB2]` Dual Convex Corner):** Construct a genuinely **non-conic, non-tensor-rank**, $\boxtimes$-submultiplicative graph functional $\Phi \in \Delta(\mathcal{G})$ escaping Schur–Weyl/CVZ and `COP_0`, placing $\Phi(C_5)=\sqrt{5}$, $\Phi(C_7^c)\in(2.109916,\sqrt{5}]$, and $\Phi(C_7) < 3.317667$.
+3. **`LB` (Constructive Prime-$d\ge 7$ Codes or Generalized `H_705`+ Catalysis):** Constructive algebraic/number-theoretic non-lattice codes at prime $d \ge 7$ (or ultra-high $d$), or >2-port multi-letter catalysis inside `H_705`.
 
 ---
 

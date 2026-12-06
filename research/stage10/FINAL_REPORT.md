@@ -1,0 +1,122 @@
+# Wave 4 Cross-Door Grand Synthesis & Final Integrity Audit (`FINAL_REPORT.md`)
+
+**Auditor & Synthesizer:** `wave4_grand_synthesizer`  
+**Date:** 2026-12-06  
+**Working Directory:** `/home/callard/shannon`  
+**State Folder:** `/home/callard/.gemini/antigravity-cli/brain/b8841709-4766-4bd3-9f5f-a0c2defc832f/scratch/.agents/teamwork/wave4_grand_synthesizer/`  
+**Scope Audited:** 4 Stage 2 Syntheses (`redteam_r1`, `redteam_ub1`, `redteam_ub2`, `redteam_lb`) and 6 Stage 3 Reports (`stage3_ub1_exp1`, `stage3_ub1_exp2`, `stage3_ub1_exp3`, `stage3_lb_cpu_gates`, `stage3_lb_rank1b_gpu`, `stage3_lb_rank2_gpu`) across the 31-agent campaign.
+
+---
+
+## 1. Executive Verdict
+
+**The certified Shannon capacity corridor for $C_7$ remains strictly unchanged:**
+$$3.258840066218353 \le \Theta(C_7) \le \vartheta(C_7) = \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} < 3.317667207395$$
+(`ShannonC7/Wave26Lower.lean`, `ShannonC7/LovaszC7.lean`, `ShannonC7/CubicBounds.lean`), with complement corridor $2.036699207167477 \le \Theta(C_7^c) \le 1+\sec(\pi/7) \approx 2.109916264$ (`ComplementLower.lean`), exact product $\Theta(C_7 \boxtimes C_7^c) = 7$ (`ContinuousTorusAndCatalytic.lean`), and finite benchmarks $\alpha(C_7^d) = 3, 10, 33, 108, 367, 1109, 3686, 12127$ ($d=1..8$) and $\alpha(C_7^{20}) \ge 18{,}184{,}849{,}857$.
+
+- **Zero False Breakthroughs:** Every single Stage 2 and Stage 3 candidate across Doors `UB-1`, `UB-2`, and `LB` was tested against pre-registered falsifiable kill-switches and independent exact checks. Every finite-power and asymptotic candidate triggered its kill-switch or closed via exact proof—**zero** breakthroughs were claimed, and **Lean 4 was properly NOT invoked** (`ShannonC7/` untouched).
+- **What the Campaign Achieved:**
+  1. **Unified the R1 Geometric Shift Diagnosis:** Precisely separated why $C_7$ is fundamentally harder than $C_5$ (the **Four-Fold Structural Lock**) and resolved the exact dual-axis nature of the $>6$ transition (provable trigonometric/algebraic bifurcation in cycle order $n=6\to 7$, paired with a two-sided operational crossover at product dimension $d=5\to 6 \to 7$).
+  2. **Exhaustively Closed Four New Obstruction Classes ("Walls 19–22" candidates):** Eliminated all 32 Stage 1 `UB-2` invariant families plus non-tight CVZ $\Phi_\theta^{(m)}$, bounded-$k$ copositive cones, `9/4` `thm:extension`; eliminated `UB-1` `H4 + marginal` ($d=4$), `HBCU` bispectral / $H(X\mid Y)$ rate bounds, 2D-rectangle $(\Sigma, \mathbf{S})$ Möbius encounters, 2-arc non-backtracking & Period-7 orbit-reduced LPs; and eliminated `LB` $\mathcal{W}_{7,1}$, `TCAP_6`, `KQC_{6,K}`, `Cl(0,6)` $(3+3)$ template banks, fixed-bracket `Vec16` `J_d -> J0` injection, non-`H_705` 5D $(B,H,V,X)$ port co-design, and balanced 7-slice $\pm 3\ \mathrm{Cl}(0,6)$ search at $d=6,7$.
+  3. **Identified the Exact Surviving Conceptual Territory:** Isolated the narrow, non-trivial mathematical structures that genuinely survive Walls 1–22.
+
+---
+
+## 2. System, Repo, GPU & Numeric Consistency Integrity Audit
+
+| Audit Dimension | Verification Method | Exact Observation | Status |
+|---|---|---|---|
+| **Git Repository Cleanliness** | `git status --short`, `git diff --stat` in `/home/callard/shannon` | Empty output (`HEAD` at `0e83896`); zero modified or untracked tracked-area files. | **PASS** |
+| **Read-Only Paths Untouched** | `git status -s -- paper/ arxiv_paper_c7_lower/ THEORY_LEDGER.md ShannonC7/` + `find ShannonC7 .lake -newermt 2026-12-06` | Zero modified files; zero `.lean`/`.olean` timestamps from 2026-12-06 (Lean 4 properly NOT invoked). | **PASS** |
+| **GPU Idle & No Orphan Daemons** | `nvidia-smi --query-gpu=index,name,utilization.gpu,memory.used --format=csv` & `--query-compute-apps` | `NVIDIA GeForce RTX 4090`, `0 %` utilization, `4 MiB` used, zero active compute processes. | **PASS** |
+| **`/tmp` Zero-Usage Audit** | `find /tmp -maxdepth 2 -newermt 2026-12-06` + pattern scan (`*shannon*`, `*c7*`, `*theta*`, `*ub1*`, `*ub2*`, `*lb*`) | Zero Shannon/C7/campaign files in `/tmp` (only pre-existing system/unrelated `/tmp/mudbench-deploy-vectors.log`). | **PASS** |
+| **Report Completeness** | Read all 4 Stage 2 syntheses + all 6 Stage 3 reports | All 10 documents present. Note path nuance: `stage3_ub1_exp3/report.md` resides in parent teamwork dir `.../5b8b85a4-.../stage3_ub1_exp3/report.md` rather than `b0c59ddc-...`; `stage3_lb_rank2_gpu/report.md` is identically present in both `5b8b85a4-...` and `dbfd5f74-...`. | **PASS** |
+| **Independent Numeric Spot-Check** | Standalone Python execution (`/home/callard/shannon/.venv/bin/python`) | Verified: $\vartheta(C_7)=3.317667207394$, $\vartheta(C_7^c)=2.109916264175$, $\vartheta^4=121.15219321$, $\vartheta^5=401.9426585$, $1109^{1/6}=3.21727801$, $3686^{1/7}=3.23227203$, $12127^{1/8}=3.23943427$, $134753^{1/10}=3.25802074$, `4+2` fibration $=1188.746895 < 1198$, `W26` $\eta_{\max}=0.01789056$, Rank 1B `358^2 + 2*9*363 = 134,698`, `357^2 + 2*9*364 = 134,001`, Rank 2 slice sums `1,037` ($d=6$) & `3,362` ($d=7$), `UB1-EXP1` $d=4$ gaps `0.15538955 -> 0.055115 (2.82x) -> 0.015596 (3.53x)`. Minor $3.9\times 10^{-7}$ discrepancy noted: $118.88^{1/4} = 3.30200099$ vs printed `3.30200138` (from unrounded feasible $M \approx 118.880056$; well above `3.295` kill-switch). | **PASS** |
+
+*Cross-Document Chronology Note:* `stage3_ub1_exp3/report.md` (written earlier) listed `UB1-EXP1/EXP2` as remaining live `UB-1` focus, and `stage3_lb_rank1b_gpu/report.md` listed `Rank #2` and `Vec16` (`Rank #1A`) as surviving `LB` leverage. In the completed campaign, `UB1-EXP1`, `UB1-EXP2`, `Rank #1A`, and `Rank #2` all subsequently executed and triggered their respective kill-switches.
+
+---
+
+## 3. R1 Unified Geometric Shift Diagnosis ($C_5$ vs. $C_7$ and the $>6$ Transition)
+
+### 3.1 Why $C_7$ Is Fundamentally Harder Than $C_5$ (The Four-Fold Structural Lock)
+Methods that solve $\Theta(C_5) = \sqrt{5}$ depend on the coincidence of **four independent structural degeneracies** at $n=5$ that **all break simultaneously at $n=7$**:
+
+1. **Quadratic Self-Complementarity vs. Cubic Chiral Asymmetry (`W32.3`):**  
+   Since $\left(\frac{-1}{5}\right) = +1$, $x \mapsto 2x$ gives $C_5 \cong C_5^c$, collapsing $\Theta(C_5)^2 = \Theta(C_5 \boxtimes C_5^c) = 5$ at $d=2$ via the linear subgroup $I_5 = \langle (1,2)\rangle$ (`0%` void frustration). Since $\left(\frac{-1}{7}\right) = -1$, $C_7 \not\cong C_7^c$ ($C_7^c \cong K_{7/2}$ has $7$ triangles and $\operatorname{diam}=2$, whereas $C_7$ is triangle-free with $\operatorname{diam}=3$), and $f=(0,1,2,3,4,3,4)$ embeds $C_7^c \le_{\mathrm{cohom}} C_5$. Because $\Theta(C_7 \boxtimes C_7^c) = 7$, any $\Phi \in \Delta(\mathcal{G})$ beating $\vartheta(C_7)$ with $\Phi(C_5)=\sqrt{5}$ is forced into the chiral corridor $\Phi(C_7^c) \in (2.109916264, \sqrt{5}]$, strictly overestimating $\Theta(C_7^c)$.
+2. **Degree-3 Galois Field, Second Positive Root $r_2 > 1$, & Anti-Perron Ghost:**  
+   $[\mathbb{Q}(\cos(\pi/n)):\mathbb{Q}] = \varphi(2n)/2$ jumps from $2$ ($n=5$) to $3$ ($n=7$). The Toeplitz kernel $r^3 - 2r^2 - r + 1 = 0$ on $C_7$ has **two positive roots** $r_1 \approx 0.554958$ and $r_2 \approx 2.246980 > 1$. Because $r_2 > 1$, every non-isolated vertex $y \notin I$ has $P_y(r_2) \ge r_2 > 1 \implies P_y(r_1) \neq 1$ (`86.80%` `MeanDef`). Under $\lambda_k = \frac{7}{1+2r_k}$, the third conjugate $\lambda_3 \approx -11.591794$ exceeds $\vartheta(C_7) \approx 3.317667$ in magnitude, proving $\vartheta(C_7)^d$ is never rational and never the Perron eigenvalue of any finite nonnegative integer transfer matrix.
+3. **Single-Tone vs. Two-Band Mixed-Sign Cavity & $L_2/L_\infty$ Torus Mismatch:**  
+   On $\mathbb{Z}_5$, extinguishing $\pm 2$ leaves **one** live Fourier shell $V_1$ ($\cos\frac{2\pi}{5} > 0$). On $\mathbb{Z}_7$, extinguishing $\pm 3$ leaves **two** live shells $V_1 \oplus V_2$ of **opposite** signs ($\cos\frac{2\pi}{7} > 0 > \cos\frac{4\pi}{7}$), sideband dominance ($q_1 + q_2 = 0.349292 > q_0 = 0.301417$), mixed-sign screening ($K_{B_7}(\pm 2) = -0.178140$, $K_{B_7}(\pm 3) = +0.063577$), rank-3 primal $X_{C_7}$ ($V_0 \oplus V_3$, ortho rep of $C_7^c$) vs. rank-5 dual $Z_{C_7}$ ($V_0 \oplus V_1 \oplus V_2$, ortho rep of $C_7$), and an exponentially growing $(1 - (2\Theta/7)^d)$ open-2 void network whose $L_\infty$ corners misalign with $L_2$ Lovász ellipsoids.
+4. **Topological & Dynamic Frustration (Rauzy Tile & Phason Glass):**  
+   Non-edges split into two scales $\{\pm 2, \pm 3\}$ (gap sequence $(2,2,3)$), creating a 2D cubic Pisot Rauzy tile $\mathcal{R}_7$ ($1 < \dim_H(\partial \mathcal{R}_7) < 2$), jumping $\mathcal{N}(C_7^c)$ to the $K_7$ 1-skeleton, and generating `32` polymorphs plus the 5D $B_5(\phi)$ phason torus.
+
+### 3.2 Exact Dual-Axis Resolution of the $>6$ Geometric Shift
+The campaign resolved a critical conceptual ambiguity by separating the two $>6$ axes:
+- **Axis A — Cycle Order ($n \le 6 \to n \ge 7$): YES, an Exact Provable Bifurcation.** Three independent inequalities flip simultaneously past $n=6$:
+  1. $r_2(C_n) = \frac{1}{2\cos(3\pi/n)} > 0 \iff \frac{3\pi}{n} < \frac{\pi}{2} \iff \mathbf{n > 6}$ ($r_2 < 0$ for $n=5$, pole at $n=6$, $r_2 > 1$ for $n=7$).
+  2. $|\lambda_{\lfloor n/2\rfloor}(C_n)| > n > \vartheta(C_n) \iff \cos(2\pi/n) > \frac{1}{2} \iff \lambda_1(L_{C_n}) = 4\sin^2(\pi/n) < 1 \iff \mathbf{n > 6}$.
+  3. $\operatorname{diam}(C_n) \ge 3$ and $K_3 \subset C_n^c$ both turn on at $n \ge 6$; since $n=6$ is bipartite ($\Theta(C_6)=3$), **$n=7$** is the first non-bipartite cycle crossing all barriers together.
+- **Axis B — Product Dimension ($d \le 5..6 \to d > 6$): A Two-Sided Operational Crossover (No Euclidean Discontinuity).** Euclidean $2\sqrt{d} < 7$ holds to $d=12$, yet both bounds shift sharply across $d=5 \to 6 \to 7$:
+  - **LB Resonance Crash ($d=5 \to 6$):** Prime $d=5$ hits the unique Korobov singularity $7^5+1 = 44 \times 382$ (`367`, `3.257866`), which vanishes at composite $d=6 = 2\cdot 3$ (`sum_p >= 1.014`, `1,109^{1/6}=3.217278`) while Fubini collisions $(3\Theta/7)^d \approx 1.4219^d$, `1.9072x` trapezoid $\operatorname{sinc}^2$ damping of $\widehat{p_1}(\pm 3)$, and dual-box overlap $(5/\vartheta)^d \approx 1.5071^d$ crush single-lattice packings.
+  - **UB Concentration Horizon ($d = 6$):** Under Bernoulli($(\vartheta/7)^d$), reveal-potential variance decays as $\mathrm{Var}(P_1) \le 0.765887^d$ and per-dimension KL divergence $D_{\mathrm{KL}}(P_Y\|U)/d$ drops from `0.02498` ($d=5$) to **`0.01658` at $d=6$ — crossing strictly below the open Wave26 corridor $\eta_{\max} = 0.017891$ right at $d=6$**, rendering all 1-point, 2-point, and fixed-width tube bounds blind past $d \approx 6$.
+
+*(Blackboard Discipline: Non-causal metaphors—Barker sequences `179`, 9D Borsuk `156`, 4D Ricci flow `351`, classical spin-glass $d_{\mathrm{uc}}=6$, Keller's conjecture $d\ge 8$, Fano lines $\{u+1,u+2,u+4\}$ which contain $C_7$-edges, and `Cl(0,6)/Cl(0,7)` Bott split as a UB mechanism—were explicitly decoupled and pruned.)*
+
+---
+
+## 4. New Structural Obstructions Discovered ("Walls 19–22" Candidates)
+
+Synthesizing all blackboard proofs and Stage 3 kill-switches produces four sharp obstruction classes extending Walls 1–18:
+
+### Wall 19 (`UB-2`): Single-Letter Bounded-$k$ COP, Clique-$m$-Tensor CVZ & Price-Extension Closure
+1. **32 Stage 1 No-Go Classes (`2.1–2.7`, `Traps 1–10`, `K1–K8`, `F1–F7`):** Sound blackboard counterexamples close non-clique symmetric $m$-forms ($D=m!$), RKHS/Clifford/poly lifts, associative zeroing ($\ge 3.5$), Krein super-inner products, $\ell_p$ ($p\ne 2$)/hypercontractivity/Beckner norms, permanent/determinant, single-copy cq-Rényi/Holevo/Sibson/entropy-penalized states ($S(X^*_{C_5})=1.070726 > 0$), Hadamard primal powers (`< sqrt(5)` on $C_5$), $\mathrm{CP}/\mathrm{COP}$ bilinear pairs, Gromov width ($c_{\mathrm{Gr}}\equiv 4$), complex/multi-channel PSD minimax, and graph-functor lifts.
+2. **Bounded-$k$ Copositive Dichotomy ($\Phi^{(k)}_{\mathrm{COP},\beta}$):** Pure $\Phi^{(k)}_{\mathrm{COP},0}(G) = \alpha(G^{\boxtimes k})^{1/k}$ identically (`3.162278` on $C_7$ at $k=2$; `2.154435 < sqrt(5)` on $C_5$ at $k=3$; `2.000000` on $C_7^c$ at $k=2,3$), failing $\Theta$-soundness, $\boxtimes$-submultiplicativity, and `W32.3`. Its inner cone $\mathrm{COP}_0 = \mathrm{PSD}+\mathrm{NN}$ collapses identically to $\ge \vartheta'(G^{\boxtimes k})^{1/k} = \vartheta(G)$ for **all** $k \ge 1$ (`c7_pow_schrijverTheta_eq`).
+3. **Unconditional Clique-$m$-Tensor CVZ Collapse ($\forall m \ge 2, \forall r \ge 1, \forall \theta \in \Delta_m$):** Schur–Weyl isotypic decomposition + Brion/Kempf–Ness (`\limsup_d sr(T^{\otimes d})^{1/d} \le F_\theta(T)`) combined with `HigherOrderPartitionRank.lean` + Bukh–Cox fractional Haemers multiplicativity proves $\Phi_\theta^{(m)}(C_5) \ge 2.5 > \sqrt{5}$ and $\Phi_\theta^{(m)}(C_7) \ge 3.5 > \vartheta(C_7)$ for **all** tight and non-tight, circulant and non-circulant tensors (verified down to $r=3$: $F_{(1/3)}(T_3)=3.000000$; $5\times 5\times 5$ $\min F_\theta = 4.994817$; $7\times 7\times 7$ $\min F_\theta = 6.994995$; $G_2$ Fano & $C_7^c$ associator $= 7.000000$).
+4. **`9/4` `thm:extension` & Uninstantiated Dual Corners:** `prices.tex` `thm:extension` on $(\mathcal{G},\sqcup,\boxtimes)$ is circular without an already-separating base price. Meanwhile $\Phi_{\mathrm{OL}}$ reduces to $\tilde{W}-J \in \mathrm{COP}$ (fails `Z_{E_2}` pullback: `-0.071604` at $t=3.28$), and $\Phi_{\mathcal{A}}$ fails $\otimes$-closure (`1.011888 > 1` on $C_7 \boxtimes C_7^c$).
+
+### Wall 20 (`UB-1`): Fixed-Arity Box/Clique Moments & Quotiented Slice/Orbit Collapse
+1. **Mixed-$\mathcal{Z}_d$ Collapse of `H1–H3`, `HBCU` Linear Thms 2–4, & `H4 + Marginal`:** Because $(2\vartheta/7)^d = 0.947905^d < 1$ (`0.8073` at $d=4$), `H1–H3` collapses identically to $\vartheta(C_7)^d$ at $d=4$ ($k=0..2$: `121.152193`) and $d=5$ ($k=3$: `401.942659`), simultaneously killing `HBCU` Linear Thms 2–4 (`Var(s_t) = 0.1109, 0.1023 <= 0.138363`). Adding full $2^d$-clique 3-point SDP `H4 + Marginal` ($0 \preceq T \preceq P$) achieves `10.000000` ($d=2$) and `[34.7268, 34.7280]` ($d=3$), but triggers its kill-switch at $d=4$:
+   $$118.880000 \le \Phi_{\mathrm{H4}+\mathrm{marg}}(C_7^4) \le 118.900156 \implies 3.302001 \le \Phi^{1/4} \le 3.302141 > 3.295,$$
+   with gap decay accelerating `2.82x` ($d=2\to 3$) $\to$ `3.53x` ($d=3\to 4$) as high-weight rows $(2,2,2,2), (3,3,3,3)$ become LP-feasible at $\vartheta^4$.
+2. **Even-Cycle Bounce & Orbit-Holonomy Destruction:** Both 2-slice Markov LPs and 2-arc non-backtracking walks `(A_{t-1}, A_t, A_{t+1})` collapse to `1.500000/step = 10.50` on $C_7^{\boxtimes 2}$ via $L=4,6$ alternating cycles `(A,\emptyset,A)\leftrightarrow(\emptyset,A,\emptyset)`. Worse, quotienting $(d-1)$-slices to $D_7^{d-1}\rtimes S_{d-1}$-orbits destroys relative holonomy: **Period-7 closed orbit LP** collapses to `35.000000` at $d=3$ (via `orbit 146` self-compatible rotated copy of size 5) and cannot scale to $d=4$ (`> 10^{18}` orbits), while scalable `H1 + B_s/B_m + Full 2D Plaquette STAB(C_7^2) + WH-2` collapses identically to $\vartheta(C_7)^4 = 121.15219321$ (`gap = 0.00000000`) at $d=4$. *(Also pruned on blackboard: `Psi_HC` second moment $\mathbb{E}[P_1^2] \le \mathbb{E}[P_1]$, independent $2^s$-row split bounds $\le 3.5^s\alpha(C_7^m)$, and `Tr(T_H^7)` $\pm$ eigenvalue cancellation.)*
+
+### Wall 21 (`UB-1`): Binary $(\sigma, S)$ Bispectral Cancellation, $H(X\mid Y)$ & 2D-Rectangle Encounter Equivalence
+1. **99.95%–99.98% Destructive Phase Cancellation & Eq. (4) Tautology (`UB1-EXP2`):** Exact witnesses (`367`, `1,109`, `3,686`) and high-fugacity hard-core Glauber/SA packings (`d=4..7`, $\mathcal{V}_{\mathrm{HC}}(\sigma)=0$) exhibit `R_constr ~ 0.35^d` down to `0.00055` (`3,686`), `0.00021` (`SA_melt40_d7`), `0.00023` (`Glauber_d7`) vs. `0.00037` (`Bernoulli`), zero phase-locking (`m1_phase, m7_phase < 0.001`), `act_E = 0.0982..0.2265 < 1.0`, and `L_bispec = 0.0147..0.0265 < Bernoulli` (`0.0733..0.0752`). Since `sum_rest -> 0` (`0.00071` at $d=7$), `HBCU` Eq. (4) collapses to `sum_ZZ = e^{d\eta_d} - 1 + o(1)`, and $\frac{1}{d}H(X\mid Y) = C_{\mathrm{ent}}(C_7) + \frac{1}{d}D_{\mathrm{KL}} - \eta_d$ (with `37%–48%` of $P_Y$ mass on fibers $H_y/d \ge C_{\mathrm{ent}}(C_7) = 0.309770$) reduces tautologically to $\eta_d$ itself.
+2. **2D-Rectangle $(\Sigma, \mathbf{S})$ Marchenko–Pastur Bulk Equivalence (`UB1-EXP3` Part 1):** Across balanced $s\times m$ splits of non-slab $d=5$ (`B_5` `367` & `C-MCMC` `323`) and non-crystallized $d=7$ (`MCMC` `2387.5`), $\widetilde{\Sigma}$ matches `Bernoulli`'s MP bulk (`m=[1.275, 1.844, 2.952]` vs `Bernoulli` `[1.249, 1.813, 2.921]`) and decays faster than $(2dk/7^{d/2})^{k/4}$ (`encR = [0.1610, 0.0274, 0.0049]` vs `0.1596, 0.0275, 0.0050`), $\widetilde{\mathbf{S}}$ has *smaller* moments than `Bernoulli`, and $\mathcal{Z}_s \otimes \mathcal{Z}_m$ quadrant concentration (`45.7%`/`53.2%`) matches $\mathcal{Z}_d$-projected `Bernoulli` (`46.7%`/`51.9%`) within `1.3%`.
+
+### Wall 22 (`LB`): Wreath/Fibration Collapses, `Vec16` `F`-Loss, Non-`H_705` 5D Port Limit & $d=6,7$ Balanced Glass
+1. **Blackboard & CPU Gate Eliminations:**
+   - $\mathcal{W}_{7,1}$ ($d=8$): $\lambda^7-1 \equiv (\lambda-1)^7 \pmod 7$ collapses all $49,152$ pairs $(t,\epsilon)$ to one Wall-5 fixed-point orbifold $P_\pi$ (`900 * 7 = 6,300 << 12,721`).
+   - `TCAP_6` (`|V|<=25k`): greedy MIS `664..720 << 1,109`.
+   - `KQC_{6,K}` & $\frac{7}{p}\mathcal{L}_p$ (`Track 3B`): `circ7m 2` increases cross-sheet conflicts from $3/7$ to $4/7$ (`(4/3)^w` blowup); all glide-shift/Weyl/rational gates fail with $\vartheta \le 686.000$ and greedy $\le 796 \ll 1,130$.
+   - `Cl(0,6)` $(3+3)$ Template Bank (`Track 3A`): sound global LP/CP-SAT column-generation bounds yield `1,089.00` ($M=64$), `1,104.36` ($M=128$), and `1,195.40` ($M=256$) — all `< 1,198`.
+   - Fixed-Bracket `Vec16` `J_d -> J0` (`Rank #1A`): `Vec16` is non-commutative (`88/256`) and non-associative (`1,108/4,096`); along exact `Wave26Lower` binary trees (`d=20..45`), `(b_H=1, b_V=1)` `F`-loss (`2.21%–7.37%`) drives `|J0_surv| < 367^k` at every $d$ and drops `S3b/C2` rate to `3.25843563 < 3.25884007`.
+2. **Non-`H_705` 5D $(B,H,V,X)$ Port Co-Design Ceiling (`Rank #1B`):** Across `166` high-overlap non-`H_705` crystal pairs, `182 billion` 5D GPU FFT placements, `1.02e10` hard-`F=0` RTX 4090 SA moves, `100` 16-thread CP-SAT solves on $U_X$, and `30/30` exact $k=60..90$ local-hole optimality proofs, every non-`H_705` pair loses `>= 6` crystal vertices to $N[H] \cap N[V]$ and caps at `|X| <= 364`, `B^2 + 2bc <= 134,698 < 134,753`, and `rate <= 3.2579107775` (`B=358, N=335, A=21, D=7, H=V=9, F=0`), confirming `baseR5`'s `|Stab|=40` `min_F_hits=0` lock.
+3. **Balanced 7-Slice $\pm 3\ \mathrm{Cl}(0,6)$ $d=6, 7$ Glass Plateau (`Rank #2`):** Even with 64 $(\pm 3)$-Hoffman-negative + symmetric `Cl(0,6)` bivector bitplanes (`10.74–11.13 TOPS`), balanced 7-slice dihedral/chirp nucleation, and `k <= 8` blocker ruin-and-refill + superfluid tabu, RTX 4090 searches plateau at **`1,037`** (`5.12e8` moves, $d=6 \ll 1,109$) and **`3,362`** (`5.017e9` moves, $d=7 \ll 3,686$).
+
+---
+
+## 5. Exact Open Conceptual Territory Surviving Campaign (Post-Wall 22)
+
+1. **Door `UB-1` (Group-Explicit Multi-Axis Odd-7-Cycle Holonomy & Exact Binary Idempotence):**  
+   `UB1-EXP2` Part 2 revealed that continuous spectral optimization from `p^*` *cannot* spoof exact $\{0,1\}$ $(\sigma, S=B_d\sigma)$ idempotence at density $\ge 3.29^d$ (normalized defect $\|\sigma^2-\sigma\|_2^2 + \|S^2-S\|_2^2)/M$ **grows** `0.211 -> 0.462` from $d=4 \to 5$), even though `HBCU` Eq. (4) and 1-point $H(X\mid Y)$ failed to capture it. Meanwhile `UB1-EXP3` showed quotienting slices to $D_7^{d-1}\rtimes S_{d-1}$ orbits destroyed period-7 holonomy. Thus the **sole surviving `UB-1` frontier** is a mechanism that directly couples **non-quotiented group-element odd-7-cycle holonomy** (e.g., $\Omega(d)$-block mod-2 Tseitin parity) with **exact $\{0,1\}$ $(\sigma, S)$ idempotence** without collapsing to fixed-$k$ box moments (`H1–H4`), orbit quotients, or 1-point/bispectral energy norms.
+2. **Door `UB-2` (`[GAP-UB2]` / `[GAP 2]` Abstract Dual Convex Corner):**  
+   By Strassen–Zuiddam Theorem A, a $\otimes$-closed convex corner $B(G) \subseteq \mathrm{STAB}(G)^\circ$ strictly containing $\mathrm{TH}(\overline{G})$ exists iff $\Theta(C_7) < \vartheta(C_7)$. While all 32 Stage 1 families + bounded-$k$ COP + non-tight CVZ + `9/4` extension are dead, the abstract existential gap `[GAP-UB2]` remains open. Any future `UB-2` attempt requires inventing a genuinely new **non-conic, non-tensor-rank, $\boxtimes$-submultiplicative graph functional** passing `W32.3` on paper before compute.
+3. **Door `LB` (Constructive Non-Lattice Prime-$d \ge 7$ Codes or Generalized `H_705`+ Multi-Letter Catalysis):**  
+   Stochastic search at $d=6,7$ and 2-port non-`H_705` 5D co-design are closed. Only two genuine `LB` doors remain:
+   - **Constructive algebraic/number-theoretic codes at prime $d \ge 7$ (or $d \ge 8..13$)** that avoid Wall 5 fixed-point orbifolds and Wall 14 Fubini collisions algebraically rather than via stochastic local search; OR
+   - **Higher-order catalytic letter alphabets inside `H_705`** (moving beyond `(B, N, A, D, H, V)` 2-port separation or native `d=6, 7` base cores rather than lifting 5D cores).
+
+---
+
+## 6. Acceptance Criteria Audit (`ORIGINAL_REQUEST.md` Items 1–6)
+
+| # | Acceptance Criterion (`ORIGINAL_REQUEST.md`) | Audit Evidence | Verdict |
+|---|---|---|---|
+| **1** | Every candidate across `UB-1`, `UB-2`, `LB` passes pre-flight check against `DEAD_ENDS_REGISTRY.md` & `CORE_THEORY_MAP.md` (Walls 1–18), stating a clear structural escape. | All 4 Stage 2 Red-Team Syntheses (`redteam_r1`, `redteam_ub1`, `redteam_ub2`, `redteam_lb`) executed explicit Wall 1–18 audits, immediately pruning disguised Wall 1/2/5/11/14/15/18 twins (`H1–H3`, `HBCU` Thms 2–4, 2-arc non-backtracking, all 32 `UB-2` classes + CVZ + COP, $\mathcal{W}_{7,1}$, `TCAP_6`) before Stage 3 compute. | **MET** |
+| **2** | First-principles geometric diagnosis explains why $C_7$ is harder than $C_5$ and whether a geometric shift occurs past 6, integrated across all three doors. | `redteam_r1/synthesis.md` delivers the unified Four-Fold Structural Lock ($C_5$ vs. $C_7$) + Dual-Axis $>6$ resolution (exact algebraic/trig bifurcation at $n=6\to 7$; LB Korobov crash & UB $D_{\mathrm{KL}}/d < \eta_{\max}$ concentration crossover at $d=5\to 6\to 7$), explicitly integrated into `UB-1`, `UB-2`, and `LB`. | **MET** |
+| **3** | `UB-1` and `UB-2` pass blackboard red-teaming & falsification before heavy proof work: `UB-2` checks $\boxtimes$-submultiplicativity & `W32.3`; `UB-1` avoids collapsing to Bernoulli / $\vartheta$. | `redteam_ub2` falsified all `UB-2` candidates via exact proofs & CPU scripts (`W32.3` + $\boxtimes$-submult), cleanly parking `UB-2` with zero wasted Stage 3 compute; `redteam_ub1` proved 3 Stage 3 falsification tests (`UB1-EXP1..3`) with hard kill-switches, all 3 executed and pruned cleanly. | **MET** |
+| **4** | `LB` searches run only on blackboard-survived algebraic ansatzes using bit-sliced `XOR+POPCOUNT mod Z/256Z` (`c7_gpu_e8_master.cu`), and any claimed witness is independently verified collision-free. | `stage3_lb_cpu_gates` first pruned `Rank #1A`, `Track 3A`, `Track 3B` on CPU; `stage3_lb_rank1b_gpu` (`1.02e10` moves, `XOR+POPCOUNT` + CP-SAT) and `stage3_lb_rank2_gpu` (`5.12e8` $d=6$ + `5.017e9` $d=7$ moves, `10.74–11.13 TOPS` `±3 Cl(0,6)` `XOR+POPCOUNT`) ran only on blackboard-survived ansatzes with exact host zero-edge verification (`valid: true`, `host_ok=1`). No record exceeded `1,109`, `3,686`, or `3.258840066218353`. | **MET** |
+| **5** | All 3 doors have rigorous proof/falsification & verified computation recorded cleanly; Lean 4 executed if and only if a genuine bound breakthrough is verified. | All 10 Stage 2/3 artifacts contain exact proofs, logs, and reproducible scripts; zero breakthroughs occurred and `ShannonC7/` + `.lake/` show zero 2026-12-06 Lean 4 invocations or edits. | **MET** |
+| **6** | Read-only paths (`paper/`, `arxiv_paper_c7_lower/`, `/mnt/nvme2tb/`, `THEORY_LEDGER.md`, `ShannonC7/`) untouched and zero `/tmp` files created. | Verified via `git status --short`, `git status -s -- ...`, `nvidia-smi`, and `/tmp` filesystem audit: zero repo modifications, GPU idle (`0%`, `4 MiB`), zero `/tmp` run files. | **MET** |
