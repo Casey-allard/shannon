@@ -32,10 +32,10 @@
 - **Wall 23 (S11 `UB/LB`):** `UB-1` `E1≡E2≡E3←E4` (`M1`, `Trap 1/2`, $\prod W\equiv+1$, $S_{\mathrm{Ts}}$, `|Nm|>=1`); `UB-2` $\mathrm{GR}_m\ge 3.5^d$, `AR`, EG, `Vrana–Sion`, `Loz`, Comp-Sac; `LB` `S3b->3.25882679`, `.O`/`C_5+1` cap `1.1265·367^{68}`, `GLC`/`MAQ`.
 - **Wall 24 (S11 S3 `LB`):** `S1-A1` (`q=3..6`, `449`w), `S1-A2` `Sep18` (`3.258946`, `Subst` `816`p), `S1-B*` (`J_{20..45}` `OPT`, `4k`+`13.8k`), `1.2e9` `k<=6`+`U_X`=`baseR5`; `d=6,7` `±3 Cl(0,6)`=`1,109/3,686`.
 - **Wall 25 (S12 Quad):** Copy-Lemma/$\overline{\Gamma^*}\to 3.5$, deg-$\ge 2$/Pfaffian/$\underline{R}\ge 3.5^d$, IS-3/$I_5$, SR; 4D washout `d>=7`, Galois `{1,2,3}`-hyp ($f_{012}=0$ at $7^{d-1}$); $\lambda_{\pm 3}=0$ Parseval `1D+2D` (`32.8%/45%`), $|L|\vartheta(Q_L)=\vartheta^d$; MD `det=10` ($2.10$) Moiré/`hw<=3` glass; A2 `1,092/3,479/11,319`; `d=4` `#206` Per-2 & `Case III` `F_1+s16` UNSAT.
-- **Wall 26 (S13 Blackboard):** `UB-2` strict-$P_e=0$ `Gamma_4^*`, `Cl(C_7^c)~=S^1`/2-simplices, $\ell_p$($p\neq 2$)/Orlicz/B_mu, Fine `E1-3A`, $\alpha^*(C_7^2)=10$, `Q3+K_{2^d}` breaks $C_5^3$/`W32.3`; `UB-1` $\Theta_{\mathbb{Z}}\ge 29^{1/4}+1=3.3206>\vartheta$, $L(d)$-Weil/theta lifts, unsigned $L_4$, $n_3\le 1$ waves (`122`), `n3<=2` `0.5447^d`; `LB` real $m$-OGP, $h=o(d/\ln d)$, `circ7m 2`/Behrend $R_2$/shifted `d=6,7` LNS (`0` chosen), `C_7` Clique-Port (`b>=2,787`).
+- **Wall 26 (S13 + Gates 1–2):** `UB-2` strict-$P_e=0$ `Gamma_4^*`, `Cl(C_7^c)~=S^1`/2-simplices, $\ell_p$($p\neq 2$)/Orlicz/B_mu, Fine `E1-3A`, $\alpha^*(C_7^2)=10$, `Q3+K_{2^d}` breaks $C_5^3$/`W32.3`; `UB-1` $\Theta_{\mathbb{Z}}\ge 3.3206$, $L(d)$-Weil, unsigned $L_4$, $n_3\le 1$ waves (`122`), `n3<=2` `0.5447^d`; `LB` $m$-OGP, $h=o(d/\ln d)$, `circ7m 2`/Behrend/`d=6..10` shifted & `G310`/`G28` `H-C1` (`103,586/9,702`).
 
-## 3. Post-Stage 13 Frontier (`Walls 1–26` Seal Else)
-- **`UB` (`Sub-Thm C` open) PARKED; `LB` Gate 1 pruned:** Rigid `d=10` `G310` hit `K=302` (`103,586`, `maxF/M=0.731`); only `Sub-Thm C` (`0.5447^d` + `0.9479^d`), `[GAP-UB2]`, OR Gate 2 `G310` `H-C1` (`K>=398`) remain.
+## 3. Post-Stage 13 Frontier (`Walls 1–26` Seal Else — ALL Compute PARKED)
+- **Hypoth $\Theta(C_7)=\vartheta(C_7)$ open:** Only `Sub-Thm C` (`0.5447^d`+`0.9479^d`), `[GAP-UB2]`, or non-periodic prime-$d\ge 7$ `LB` witness outside Walls 1–26.
 
 ## 4. Refs & Rules
 - **Refs (RO):** OpenAI (`/mnt/nvme2tb/shannon_exact_attack/refs/openai-math/`); SpiralCore (`uor-codex/.../spiralcore.md`, `spiralcore-.../references/`).
