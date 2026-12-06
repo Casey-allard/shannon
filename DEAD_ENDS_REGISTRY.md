@@ -40,9 +40,10 @@
 
 ---
 
-## 3. Exact Surviving Frontiers Post-Stage 11 (Walls 1–23)
-- **Stage 11 Closed `Wall 23` & Unified `E1 ≡ E2 ≡ E3 ← E4`** (`3.258840066218353 <= Theta(C_7) <= 3.317667207395` unchanged; see [STAGE11_CONVERGENCE_MEMO.md](research/stage11/STAGE11_CONVERGENCE_MEMO.md)).
-- **Remaining Genuine Conceptual Doors Only:**
-  1. **`UB-1` (Stage 3 Compute PARKED):** Any new proof attempt must produce an explicit non-quadratic $\eta_0 > 0$ blackboard inequality clearing all 5 adversaries (`p^*`, `Bernoulli`, `Trap 2` $7^{0.92d}$, Hoffman `0.2109·7^d`, $S_{\mathrm{Ts}}$) *before* compute.
-  2. **`UB-2` (`[GAP-UB2]` — Stage 3 Compute PARKED):** Construct an authentic **non-matrix, non-conic, non-rank** ($\notin \{\mathrm{GR}_m, \mathrm{AR}, \mathrm{EG}\}$) $\boxtimes$-submultiplicative functional passing `W32.3` and Complement-Sacrifice Necessity (`M4`).
-  3. **`LB` (Active Ranked Stage 3 Targets Pending User Greenlight):** `S1-A1` (asymmetric $q=4..6$ `{B,N,A,D,H,V}` CP-SAT), `S1-A2` (`Sep10+` `.O/.H/.V` pullback + `.N` 3-way split `(N_0,N_H,N_V)`), `S1-B*` (fixed-bracket `Vec16` + two-sided $N/B>1/2$ `hetGao`), plus GPU `Rank #1B` / uncropped prime-$d=7$ & $d=6$ `±3 Cl(0,6)` `Rank #2`.
+## 3. Exact Surviving Frontiers Post-Stage 11 (Walls 1–24)
+- **Stage 11 Seminar Closed `Wall 23` (`E1 ≡ E2 ≡ E3 ← E4`) & Stage 11 Stage 3 Closed `Wall 24`** (`3.258840066218353 <= Theta(C_7) <= 3.317667207395`, `d=6 >= 1,109`, `d=7 >= 3,686` unchanged; see [STAGE11_CONVERGENCE_MEMO.md](research/stage11/STAGE11_CONVERGENCE_MEMO.md) & [STAGE11_STAGE3_REPORT.md](research/stage11/STAGE11_STAGE3_REPORT.md)):
+  - **Wall 24 `LB` Stage 3 Closures:** `S1-A1` (`q=3..6` `{B,N,A,D,H,V}` CP-SAT, `449`w `D=340` exact match), `S1-A2` (`Sep18` $\vartheta=3.258946$, multi-label `Subst(18^3 -> 6)` `816` pairs, 3 FW iters = `W26`), `S1-B*` (`J_{20..45}` `C21=OPT` `ratio=1.0`, `4,096` `J_d` sweep, `13,824` `S3b->C2` two-sided `hetGao` chains = `W26`), GPU `Rank #1B` (`1.201e9` RTX 4090 `k<=6` moves across `56` `F=0` masks + `19` `U_X` CP-SAT solves = `baseR5` `3.25881979`), and GPU `Rank #2` (`6.002e8` `d=6` & `1.563e8` `d=7` `±3 Cl(0,6)` `k<=8` moves = `1,109` & `3,686`, zero edges).
+- **Remaining Genuine Conceptual Doors Only (All Stage 11 Compute PARKED):**
+  1. **`UB-1`:** Requires an explicit non-quadratic $\eta_0 > 0$ blackboard inequality clearing all 5 adversaries (`p^*`, `Bernoulli`, `Trap 2` $7^{0.92d}$, Hoffman `0.2109·7^d`, $S_{\mathrm{Ts}}$) *before* compute.
+  2. **`UB-2` (`[GAP-UB2]`):** Construct an authentic **non-matrix, non-conic, non-rank** ($\notin \{\mathrm{GR}_m, \mathrm{AR}, \mathrm{EG}\}$) $\boxtimes$-submultiplicative functional passing `W32.3` and Complement-Sacrifice Necessity (`M4`).
+  3. **`LB` (`[GAP-LB]`):** Only an explicit **algebraic / non-`baseR5` finite construction** for $d \ge 6$ (`>= 1,198` at $d=6$, `>= 3,904` at $d=7$) or non-local `Code` family escaping `{B,N,A,D,H,V}`/`Sep18`/`hetGao` degeneracy.

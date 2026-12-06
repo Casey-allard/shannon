@@ -30,10 +30,10 @@
 - **Wall 21 (Stage 10 Bispectral/MP):** `99.95–99.98%` phase cancellation; `H(X|Y)` tautological; 2D-rect matches MP bulk (`M1` `{0,1}` defect `0.156->0.189`).
 - **Wall 22 (Stage 10 `LB`):** $\mathcal{W}_{7,1}$ (`6,300`); `TCAP_6` (`664–720`); `KQC` ($\vartheta\le 686$); `Cl(0,6)` `1195.4`; `Vec16` `3.25844`; non-`H_705` `3.257911`; `±3 Cl(0,6)` `1,037/3,362`.
 - **Wall 23 (Stage 11 `UB-1/UB-2/LB`):** `UB-1` `E1≡E2≡E3←E4` closed by 5-way set (`M1` `(4/7)^d(ΔM)^2`, `Trap 1/2` $7^{0.92d}$, $\prod W\equiv+1$, $S_{\mathrm{Ts}}$ $\frac{6}{7}\cdot 3.5^d$, `|Nm|>=1` vacuous); `UB-2` $\mathrm{GR}_m\ge 3.5^d$, `AR`, EG slice, `Vrana–Sion`, `Lozanovskii`, Comp-Sacrifice (`M4`); `LB` `S3b` decays $\to 3.25882679$, `.O`-dom & `C_5+1` cap `1.1265·367^{68}`, Pincer kills `GLC_d`/`MAQ_d` ($A^7=-I$, `2,187`).
+- **Wall 24 (Stage 11 Stage 3 `LB`):** `S1-A1` (`q=3..6`, `449`w), `S1-A2` `Sep18` ($\vartheta=3.258946$, `Subst` `816`p), `S1-B*` (`J_{20..45}` `C21=OPT`, `4,096`+`13,824` chains), & `1.201e9` `k<=6`+`U_X` CP-SAT lock at `W26`/`baseR5`; `d=6,7` `±3 Cl(0,6)` `k<=8` (`6.002e8`/`1.563e8`m) lock at `1,109/3,686`.
 
-## 3. Post-Stage 11 Doors (`Walls 1–23` Seal Else)
-- **`UB-1` & `UB-2` Compute PARKED:** Need non-quadratic $\eta_0>0$ separator clearing the 5-way `UB-1` adversaries on paper first or existential `[GAP-UB2]`.
-- **`LB` Active Stage 3 (awaiting go-ahead):** `S1-A1` ($q=4..6$ `{B,N,A,D,H,V}` CP-SAT), `S1-A2` (`Sep10+` `.O/.H/.V`+`N` 3-split), `S1-B*` (fixed `Vec16`+$N/B>1/2$), GPU `Rank #1B`/`#2`.
+## 3. Post-Stage 11 Frontier (`Walls 1–24` Seal Else)
+- **All Stage 11 Compute PARKED:** Need non-quad $\eta_0>0$ separator (`5`-way safe), `[GAP-UB2]`, or non-`baseR5` algebraic $d\ge 6$ witness breaking `1,109/3,686`.
 
 ## 4. Refs & Rules
 - **Refs (RO):** OpenAI (`/mnt/nvme2tb/shannon_exact_attack/refs/openai-math/`); SpiralCore (`uor-codex/.../spiralcore.md`, `spiralcore-.../references/`).

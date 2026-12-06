@@ -60,17 +60,19 @@ Pure-kernel Lean `v4.32.2` / Mathlib `v4.32.2` (`propext`, `Classical.choice`, `
    - **Walls 19–22 & `M1–M5` Metadata:** Closed 32 `UB-2` no-go classes + all clique $m$-tensor CVZ ($\forall m,r,\theta$) + `COP_0`; closed `UB-1` `H1–H4+marg` ($d=4$: `3.3020`), `HBCU` Eq. 4 (`99.95–99.98%` phase cancellation), `H(X|Y)/d`, 2D-rect MP match, and orbit-quotiented slice LPs; closed `LB` $\mathcal{W}_{7,1}$, `TCAP_6`, `KQC`, `Cl(0,6) 3+3`, `Vec16` `F`-loss (`3.25844`), `182B` FFT + `1.02e10`-move non-`H_705` 5D (`3.25791`), and `5.5B`-move `±3 Cl(0,6)` $d=6,7$ GPU strikes (`1,037/3,362`); added `M1–M5` finite-to-`d=10,000` & `W(3,3)` audit (`e1d0e0d`). See [FINAL_REPORT.md](research/stage10/FINAL_REPORT.md) and [MECHANISM_BLUEPRINT_AUDIT.md](research/stage10/MECHANISM_BLUEPRINT_AUDIT.md).
 9. **`research/stage11/` (`STAGE11_CONVERGENCE_MEMO.md` & `seminar/pos1..2_e{1..5}.md`, `redteam_round1.md` — `E1–E5` Seminar & `Wall 23`):**
    - **Cross-Disciplinary Unification (`E1 ≡ E2 ≡ E3 ← E4`):** Unified `E1` contours, `E2` Wilson seam/$2^d\sigma=P_d*S$, `E3` $H_V(x)$, and `E4` $\mathbb{F}_2$ Tseitin parity into $(\sigma, S=B_d\sigma, V=1-S)\in\{0,1\}^3$; closed all `UB-1` proposals via the 5-way adversary set and closed `GR_m >= 3.5^d`, `AR`, EG slice, `Vrana–Sion`, `Lozanovskii`, and Complement-Sacrifice Necessity (`UB-2`).
-   - **Ranked `Door LB` Breakthrough Strategy:** Proved `S3b` cubic decay ($\to 3.25882679$), exact `.O`-dominance & $\vartheta(G_{\mathrm{conf}}\setminus\{O\}) = N+\vartheta(C_5,w_5)$ (`1.1265·367^{68}` = `3.258897`), Two-Pronged Pincer on `GLC_d`/`MAQ_d` ($A^7=-I$, `2,187` self-conflicts), and queued 5 kill-switched `LB` Stage 3 proposals (`S1-A1`, `S1-A2` `Sep10+`, `S1-B*`, `Rank #1B`, `Rank #2`) for user greenlight while parking heavy `UB-1/UB-2` compute. See [STAGE11_CONVERGENCE_MEMO.md](research/stage11/STAGE11_CONVERGENCE_MEMO.md).
+   - **Ranked `Door LB` Breakthrough Strategy:** Proved `S3b` cubic decay ($\to 3.25882679$), exact `.O`-dominance & $\vartheta(G_{\mathrm{conf}}\setminus\{O\}) = N+\vartheta(C_5,w_5)$ (`1.1265·367^{68}` = `3.258897`), Two-Pronged Pincer on `GLC_d`/`MAQ_d` ($A^7=-I$, `2,187` self-conflicts), and queued 5 kill-switched `LB` Stage 3 proposals. See [STAGE11_CONVERGENCE_MEMO.md](research/stage11/STAGE11_CONVERGENCE_MEMO.md).
+10. **`research/stage11/stage3/` ([STAGE11_STAGE3_REPORT.md](research/stage11/STAGE11_STAGE3_REPORT.md) — All 5 `LB` Stage 3 Doors Executed & Verified, Wall 24 Sealed):**
+   - Ran and verified all 5 Stage 3 `LB` doors sequentially: `S1-A1` (`q=3..6`, `449`w `W26` exact fixed point), `S1-A2` (`Sep18` $\vartheta=3.258946$, multi-label `Subst` `816`p = `W26`), `S1-B*` (`J_{20..45}` `C21=OPT` `ratio=1.0`, `4,096` + `13,824` chains = `W26`), RTX 4090 `Rank #1B` (`1.201e9` `k<=6` moves + `U_X` CP-SAT = `baseR5` `3.25881979`), and RTX 4090 `Rank #2` (`6.002e8` `d=6` & `1.563e8` `d=7` `±3 Cl(0,6)` `k<=8` moves = `1,109` & `3,686`, `0` edges). Zero Lean 4 Wave 27 PR triggered; all Stage 11 compute cleanly pruned.
 
 ---
 
-## 3. Exact Surviving Frontiers (What Remains Open After 23 Sealed Walls)
+## 3. Exact Surviving Frontiers (What Remains Open After 24 Sealed Walls)
 
-Do **not** repeat any family inside Walls 1–23 (check [DEAD_ENDS_REGISTRY.md](DEAD_ENDS_REGISTRY.md) first; see Stage 11 convergence in [STAGE11_CONVERGENCE_MEMO.md](research/stage11/STAGE11_CONVERGENCE_MEMO.md)):
+Do **not** repeat any family inside Walls 1–24 (check [DEAD_ENDS_REGISTRY.md](DEAD_ENDS_REGISTRY.md) first; see [STAGE11_STAGE3_REPORT.md](research/stage11/STAGE11_STAGE3_REPORT.md)):
 
 1. **`UB-1` (Stage 3 Compute PARKED):** Only an explicit non-quadratic $\eta_0 > 0$ blackboard proof simultaneously beating `p^*`, `Bernoulli`, `Trap 2` ($7^{0.92d}$), Hoffman `0.2109·7^d`, and $S_{\mathrm{Ts}}$ ($\frac{6}{7}\cdot 3.5^d$) reopens compute.
 2. **`UB-2` (`[GAP-UB2]` — Stage 3 Compute PARKED):** Only an explicit **non-conic, non-rank** ($\notin \{\mathrm{GR}_m, \mathrm{AR}, \mathrm{EG}\}$) $\boxtimes$-submultiplicative functional passing `W32.3` & Complement-Sacrifice Necessity (`M4`) reopens compute.
-3. **`LB` (Active Ranked Stage 3 Queue Awaiting Go-Ahead):** Tier-1 CPU `S1-A1` (asymmetric $q=4..6$ `Code`), `S1-A2` (`Sep10+` `.O/.H/.V` + `(N_0,N_H,N_V)`), `S1-B*` (fixed `Vec16` + two-sided $N/B>1/2$ `hetGao`), followed by Tier-2 GPU `Rank #1B` / `Rank #2` (`XOR+POPCOUNT mod Z/256Z`).
+3. **`LB` (`[GAP-LB]` — Stage 3 Compute PARKED):** Requires a genuinely new explicit **algebraic / non-`baseR5` finite witness** breaking `1,109` (`d=6`, need `>=1,198`) or `3,686` (`d=7`, need `>=3,904`), or a non-`{B,N,A,D,H,V}`/`Sep18`/`hetGao` family.
 
 ---
 
