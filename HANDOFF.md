@@ -1,8 +1,8 @@
-# MASTER HANDOFF — $\Theta(C_7)$ Shannon Capacity Project (2026-12-05)
+# MASTER HANDOFF — $\Theta(C_7)$ Shannon Capacity Project (2026-12-06)
 
 > **New LLM / New Account Start Here (Read Order):**
 > 1. This root [HANDOFF.md](HANDOFF.md) (full cross-session map, compute tricks, OpenAI/SpiralCore resources, exact remaining frontiers)
-> 2. [research/c7_frontier_v2/CORE_THEORY_MAP.md](research/c7_frontier_v2/CORE_THEORY_MAP.md) (compact 22-wall brain — never re-test sealed twins)
+> 2. [research/c7_frontier_v2/CORE_THEORY_MAP.md](research/c7_frontier_v2/CORE_THEORY_MAP.md) (compact 25-wall brain — never re-test sealed twins)
 > 3. [research/c7_frontier_v2/stage6/STAGE6_SYNTHESIS.md](research/c7_frontier_v2/stage6/STAGE6_SYNTHESIS.md) (latest verified Stage 6 proofs, curves & GPU strikes)
 > 4. [research/c7_frontier_v2/LAB_CONSTITUTION.md](research/c7_frontier_v2/LAB_CONSTITUTION.md) (permanent methodology + **Rule #7 Matmul Replacement Compute Multiplier**)
 > 5. [BREAKTHROUGHS.md](BREAKTHROUGHS.md) (chronological Tier I / II / III log)
@@ -63,16 +63,20 @@ Pure-kernel Lean `v4.32.2` / Mathlib `v4.32.2` (`propext`, `Classical.choice`, `
    - **Ranked `Door LB` Breakthrough Strategy:** Proved `S3b` cubic decay ($\to 3.25882679$), exact `.O`-dominance & $\vartheta(G_{\mathrm{conf}}\setminus\{O\}) = N+\vartheta(C_5,w_5)$ (`1.1265·367^{68}` = `3.258897`), Two-Pronged Pincer on `GLC_d`/`MAQ_d` ($A^7=-I$, `2,187` self-conflicts), and queued 5 kill-switched `LB` Stage 3 proposals. See [STAGE11_CONVERGENCE_MEMO.md](research/stage11/STAGE11_CONVERGENCE_MEMO.md).
 10. **`research/stage11/stage3/` ([STAGE11_STAGE3_REPORT.md](research/stage11/STAGE11_STAGE3_REPORT.md) — All 5 `LB` Stage 3 Doors Executed & Verified, Wall 24 Sealed):**
    - Ran and verified all 5 Stage 3 `LB` doors sequentially: `S1-A1` (`q=3..6`, `449`w `W26` exact fixed point), `S1-A2` (`Sep18` $\vartheta=3.258946$, multi-label `Subst` `816`p = `W26`), `S1-B*` (`J_{20..45}` `C21=OPT` `ratio=1.0`, `4,096` + `13,824` chains = `W26`), RTX 4090 `Rank #1B` (`1.201e9` `k<=6` moves + `U_X` CP-SAT = `baseR5` `3.25881979`), and RTX 4090 `Rank #2` (`6.002e8` `d=6` & `1.563e8` `d=7` `±3 Cl(0,6)` `k<=8` moves = `1,109` & `3,686`, `0` edges). Zero Lean 4 Wave 27 PR triggered; all Stage 11 compute cleanly pruned.
+11. **`research/stage12/` ([STAGE12_SYNTHESIS_REPORT.md](research/stage12/STAGE12_SYNTHESIS_REPORT.md) — Simultaneous Plans A1/A2/B/C With Live Cross-Pollination, Wall 25 Sealed):**
+   - **Plan B (`b_01.md`, `b_02.md`):** Proved Theorems `1A–1D` (closing non-Shannon / Zhang–Yeung / Copy-Lemma polymatroids across $\overline{\Gamma^*}\to \bar\chi_f=3.5$), `2A–2D` (closing deg-$\ge 2$/Pfaffian/Grassmannian evaluators, complex border rank $\underline{R}\ge 3.5^d$, IS-3-tensors/$I_5$, Stanley–Reisner), `3A` (`d=4` box washout `d_crit=6.15`), & `4` (Galois `{1,2,3}`-complete hyperplanes hitting $f_{012}=0\%$ at $7^{d-1}$); unified all 4 tracks via the exact $\lambda_{\pm 3}=0$ Parseval–Lovász deficit identity (`1D+2D` bleed `32.8%`/`45.0%` on `1,109`/`3,686`) & `|L|\vartheta(Q_L)=\vartheta^d$.
+   - **Plan A1 (`a1_01.md`, `a1_02.md`) & Plan A2 (`a2_01..03.md`):** Constructed zero-float verified non-`baseR5` discrete crystals (`d=6: 1,092` `k=1` breaking Wall 10's `1,091`, `1,078`, `1,032`; `d=7: 3,479`, `3,430`, `3,111`; `d=8: 11,319`, `8,849`), diagnosed the continuous torus $\det=10$ Moiré trap ($L_{10} = \frac{7}{10}\begin{pmatrix}3&1\\-1&3\end{pmatrix}\mathbb{Z}^2$, $d_{\min}=2.10>2.00$, $\gcd(10,7)=1$), and flattened `hw<=3` collapse (`0.7856->0.1707`) into disordered glass (`2,351`).
+   - **Plan C (`c_01..03.md`):** Built complete `26,908`-orbit `108`-Atlas (`6/6` `4`-slice `57%`-melted CP-SAT UNSAT), proved `N=115` `#206` Period-2 monodromy (`MUS=2,10`), `Grid2401` `k=3` tube cliff (`108.30–108.79`), `N=112 Case III ((16^7)^4)` `F_1+s16` CP-SAT UNSAT (`1.02–4.85s`), & the `5+(d-5)` axis law (`d=4->7`).
 
 ---
 
-## 3. Exact Surviving Frontiers (What Remains Open After 24 Sealed Walls)
+## 3. Exact Surviving Frontiers (What Remains Open After 25 Sealed Walls)
 
-Do **not** repeat any family inside Walls 1–24 (check [DEAD_ENDS_REGISTRY.md](DEAD_ENDS_REGISTRY.md) first; see [STAGE11_STAGE3_REPORT.md](research/stage11/STAGE11_STAGE3_REPORT.md)):
+Do **not** repeat any family inside Walls 1–25 (check [DEAD_ENDS_REGISTRY.md](DEAD_ENDS_REGISTRY.md) first; see [STAGE12_SYNTHESIS_REPORT.md](research/stage12/STAGE12_SYNTHESIS_REPORT.md) & [STAGE11_STAGE3_REPORT.md](research/stage11/STAGE11_STAGE3_REPORT.md)):
 
-1. **`UB-1` (Stage 3 Compute PARKED):** Only an explicit non-quadratic $\eta_0 > 0$ blackboard proof simultaneously beating `p^*`, `Bernoulli`, `Trap 2` ($7^{0.92d}$), Hoffman `0.2109·7^d`, and $S_{\mathrm{Ts}}$ ($\frac{6}{7}\cdot 3.5^d$) reopens compute.
-2. **`UB-2` (`[GAP-UB2]` — Stage 3 Compute PARKED):** Only an explicit **non-conic, non-rank** ($\notin \{\mathrm{GR}_m, \mathrm{AR}, \mathrm{EG}\}$) $\boxtimes$-submultiplicative functional passing `W32.3` & Complement-Sacrifice Necessity (`M4`) reopens compute.
-3. **`LB` (`[GAP-LB]` — Stage 3 Compute PARKED):** Requires a genuinely new explicit **algebraic / non-`baseR5` finite witness** breaking `1,109` (`d=6`, need `>=1,198`) or `3,686` (`d=7`, need `>=3,904`), or a non-`{B,N,A,D,H,V}`/`Sep18`/`hetGao` family.
+1. **`UB-1` (Stage 3 Compute PARKED):** Only an explicit non-quadratic $\eta_0 > 0$ `{0,1}` hard-core holonomy inequality simultaneously beating `p^*`, `Bernoulli`, `Trap 2` ($7^{0.92d}$), Hoffman `0.2109·7^d`, $S_{\mathrm{Ts}}$ ($\frac{6}{7}\cdot 3.5^d$), and Galois `{1,2,3}`-complete hyperplanes reopens compute.
+2. **`UB-2` (`[GAP-UB2]` — Stage 3 Compute PARKED):** Only an explicit **non-conic, non-rank, non-polymatroidal** ($\notin \{\mathrm{GR}_m, \mathrm{AR}, \mathrm{EG}, \overline{\Gamma^*}\}$) $\boxtimes$-submultiplicative functional passing `W32.3` & Complement-Sacrifice Necessity (`M4`) reopens compute.
+3. **`LB` (`[GAP-LB]` — Stage 3 Compute PARKED):** Requires a genuinely new explicit **non-periodic, non-`baseR5` prime-$d\ge 7$ algebraic witness** breaking both `1D+2D` `5+(d-5)` leakage (`effMult < 4.0`) and `maxF/M <= 0.72` simultaneously (`>= 1,198` at $d=6$, `>= 3,904` at $d=7$), or note $\Theta(C_7) = \vartheta(C_7)$ remains consistent with all known barriers.
 
 ---
 

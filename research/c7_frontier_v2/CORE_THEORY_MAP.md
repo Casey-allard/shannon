@@ -6,7 +6,7 @@
 - **Necessity Lock (`W32.3`):** Sound $\boxtimes$-submult UB `< 3.3176672074` with `Phi(C_5)=sqrt(5)` MUST place `Phi(C_7^c) in (2.109916264, sqrt(5)]`.
 - **`R1` $C_5\to C_7$ & $>6$ Shift:** 4-fold lock at $n=7$: `(-1/7)=-1` (`C_7^c<=C_5`), $r_2\approx 2.247>1$ & $\lambda_3\approx -11.59$, 2-band opposite cavity, Rauzy $\mathcal{R}_7$. Trig flip at $n>6$; $d=6$ triggers LB Korobov crash & UB $D_{\mathrm{KL}}/d=0.0152<\eta_{\max}=0.01789$.
 
-## 2. The 23 Deep Structural Walls (Do Not Re-Test Twins)
+## 2. The 25 Deep Structural Walls (Do Not Re-Test Twins)
 - **Wall 1 (Conic/Entanglement):** `⊠`-closed cones (`Las_r^+`, `SEP`/`DPS`/`PPT`/`CCNR`, `NPA`, `O(N)`, shifted PSD, Clifford) collapse to $\vartheta$.
 - **Wall 2 (Linear Rank/Wire):** `minrk_F`, `xi_C/H`, 3-tensor Haemers/partition rank, Crofton wire/tripod/leaf, sunflowers collapse to $\vartheta$ or `3.5`.
 - **Wall 3 (Zerosumfree):** Nonnegative/tropical/Boolean semirings without signed cancellation collapse to `chi_bar` or `chi_bar_f`.
@@ -29,11 +29,12 @@
 - **Wall 20 (Stage 10 Quotients):** `H1–H3`=`vartheta^d`; `H4+marg` `3.3020`; `Psi_HC`; 2-arc `10.50`; Period-7 `35.0`; 2D-plaquette+`WH-2` `=\vartheta^4`.
 - **Wall 21 (Stage 10 Bispectral/MP):** `99.95–99.98%` phase cancellation; `H(X|Y)` tautological; 2D-rect matches MP bulk (`M1` `{0,1}` defect `0.156->0.189`).
 - **Wall 22 (Stage 10 `LB`):** $\mathcal{W}_{7,1}$ (`6,300`); `TCAP_6` (`664–720`); `KQC` ($\vartheta\le 686$); `Cl(0,6)` `1195.4`; `Vec16` `3.25844`; non-`H_705` `3.257911`; `±3 Cl(0,6)` `1,037/3,362`.
-- **Wall 23 (Stage 11 `UB-1/UB-2/LB`):** `UB-1` `E1≡E2≡E3←E4` closed by 5-way set (`M1` `(4/7)^d(ΔM)^2`, `Trap 1/2` $7^{0.92d}$, $\prod W\equiv+1$, $S_{\mathrm{Ts}}$ $\frac{6}{7}\cdot 3.5^d$, `|Nm|>=1` vacuous); `UB-2` $\mathrm{GR}_m\ge 3.5^d$, `AR`, EG slice, `Vrana–Sion`, `Lozanovskii`, Comp-Sacrifice (`M4`); `LB` `S3b` decays $\to 3.25882679$, `.O`-dom & `C_5+1` cap `1.1265·367^{68}`, Pincer kills `GLC_d`/`MAQ_d` ($A^7=-I$, `2,187`).
-- **Wall 24 (Stage 11 Stage 3 `LB`):** `S1-A1` (`q=3..6`, `449`w), `S1-A2` `Sep18` ($\vartheta=3.258946$, `Subst` `816`p), `S1-B*` (`J_{20..45}` `C21=OPT`, `4,096`+`13,824` chains), & `1.201e9` `k<=6`+`U_X` CP-SAT lock at `W26`/`baseR5`; `d=6,7` `±3 Cl(0,6)` `k<=8` (`6.002e8`/`1.563e8`m) lock at `1,109/3,686`.
+- **Wall 23 (Stage 11 `UB-1/UB-2/LB`):** `UB-1` `E1≡E2≡E3←E4` closed (`M1`, `Trap 1/2`, $\prod W\equiv+1$, $S_{\mathrm{Ts}}$, `|Nm|>=1`); `UB-2` $\mathrm{GR}_m\ge 3.5^d$, `AR`, EG, `Vrana–Sion`, `Lozanovskii`, Comp-Sac; `LB` `S3b` $\to 3.25882679$, `.O`/`C_5+1` cap `1.1265·367^{68}`, `GLC`/`MAQ`.
+- **Wall 24 (Stage 11 Stage 3 `LB`):** `S1-A1` (`q=3..6`, `449`w), `S1-A2` `Sep18` ($\vartheta=3.258946$, `Subst` `816`p), `S1-B*` (`J_{20..45}` `C21=OPT`, `4,096`+`13,824`), `1.201e9` `k<=6`+`U_X`=`W26`/`baseR5`; `d=6,7` `±3 Cl(0,6)`=`1,109/3,686`.
+- **Wall 25 (Stage 12 Quad-Track):** `UB-2` Copy-Lemma/$\overline{\Gamma^*}\to\bar\chi_f=3.5$, deg-$\ge 2$/Pfaffian/$\underline{R}\ge 3.5^d$, IS-3-tensor/$I_5$, SR (`1A–2D`); `UB-1` 4D washout `d>=7` (`d_crit=6.15`, `Thm 3A`) & Galois `{1,2,3}`-hyperplane ($f_{012}=0\%$ at $7^{d-1}$, `Thm 4`); $\lambda_{\pm 3}=0$ Parseval `1D+2D` bleed (`32.8%/45.0%` on `5+(d-5)`), $|L|\vartheta(Q_L)=\vartheta^d$; MD `L_10` `det=10` ($d_{\min}=2.10$, $\gcd=1$) Moiré trap & `hw<=3` glass (`0.171`); A2 wreath/coset caps (`1,092>1,091`, `3,479`, `11,319`); `d=4` `N=115` `#206` Per-2 & `N=112 Case III` `F_1+s16` UNSAT.
 
-## 3. Post-Stage 11 Frontier (`Walls 1–24` Seal Else)
-- **All Stage 11 Compute PARKED:** Need non-quad $\eta_0>0$ separator (`5`-way safe), `[GAP-UB2]`, or non-`baseR5` algebraic $d\ge 6$ witness breaking `1,109/3,686`.
+## 3. Post-Stage 12 Frontier (`Walls 1–25` Seal Else)
+- **Hypoth $\Theta(C_7)=\vartheta(C_7)$ open:** Need `[GAP-UB2]` convex corner, non-quad `{0,1}` odd-cycle holonomy, or prime-$d\ge 7$ non-periodic non-`baseR5` code (`<= 1,109/3,686` parked).
 
 ## 4. Refs & Rules
 - **Refs (RO):** OpenAI (`/mnt/nvme2tb/shannon_exact_attack/refs/openai-math/`); SpiralCore (`uor-codex/.../spiralcore.md`, `spiralcore-.../references/`).
