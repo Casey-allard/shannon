@@ -70,16 +70,17 @@ Pure-kernel Lean `v4.32.2` / Mathlib `v4.32.2` (`propext`, `Classical.choice`, `
 12. **`research/stage13/` ([STAGE13_CONVERGENCE_MEMO.md](research/stage13/STAGE13_CONVERGENCE_MEMO.md) — Alpöge–Claude Toy-to-Target Blackboard Seminar, Wall 26 Sealed):**
    - Adopted the Alpöge–Claude Toy-to-Target & top-down skeleton discipline ([LAB_CONSTITUTION.md](research/c7_frontier_v2/LAB_CONSTITUTION.md) Rule #6) plus continuous GitHub checkpointing (Rule #9) across 6 specialists (`spectrum`, `additive`, `highd`, `keller`, `symplectic`, `alpoge`) + `synthesizer`.
    - **Verified Pre-Stage-3 Theorems:** Proved $\Theta_{\mathbb{Z}}(C_7) \ge 29^{1/4}+1 = 3.320596 > \vartheta(C_7)$ via `C_5^4 = 29` (`66`-orbit CP-SAT OPTIMAL) + 1D affine lift; certified POVM $\alpha^*(C_7^{\boxtimes 2}) = 10$ (`CLARABEL` Farkas dual) & $\alpha_q(C_7^{\boxtimes 3}) \le 35 < 36$ (`Q3+K8 = 35.055`), while proving finite quantum cones `Q3+K_{2^d}` break $C_5^3$ & `W32.3`; closed growing-$L(d)$ iterated finite-torus Weil/theta lifts (`A1-1..A1-4`), strict-$P_e=0$ `Gamma_4^*`, `Cl(C_7^c)\simeq S^1`, $\ell_p$/Orlicz ($p\neq 2$), real $m$-OGP, $h=o(d/\ln d)$ nibble boosts, `circ7m 2`/Behrend $R_2$/shifted `d=6,7` LNS (`0` chosen), and established the `C_7` Clique-Port Theorem (`b>=2,787`).
-   - **Top-Down Skeletons (`Target <- Main <- A, B [proved] + C [sorry]`):** `UB` parked pending `Sub-Theorem C` (closing `{0,+-1}`-sparse `n_3<=2` `0.5447^d` & `Bernoulli` `0.9479^d`); `LB` narrowed to **one** gated `5-min` Stage 3 candidate (`G310` $d=10, k=3$ `823,543`-coset quotient, `45/45` free pairs, `effMult = 3.8784 < 4.0`, `(0,5)+(1,8)` `pi_ortho` `H-C1` `K in [398, 473]` at `d_cos <= 0.55`), awaiting user go-ahead.
+   - **Top-Down Skeletons (`Target <- Main <- A, B [proved] + C [sorry]`):** `UB` parked pending `Sub-Theorem C` (closing `{0,+-1}`-sparse `n_3<=2` `0.5447^d` & `Bernoulli` `0.9479^d`).
+   - **Stage 3 Gate 1 Executed & Verified ([GATE1_REPORT.md](research/stage13/stage3_gate1_g310/GATE1_REPORT.md)):** `292.02s` RTX 4090 bit-parallel GPU (`110.7M` moves) + `1,169`-rd CP-SAT LNS on rigid `G310` ($d=10, k=3$) saturated at **`K = 302`** (**`M = 103,586`**, `rate = 3.173439`, `0` edges verified, `maxF/M = 0.7308` on `w_3` mode `[6,0,0,0,1,0,4,0,0,0]`, `effMult = 4.5294 > 4.0`) — cleanly triggering **Kill-Switch 1A (`PRUNE (M1)/(M3)`)**.
 
 ---
 
-## 3. Exact Surviving Frontiers (What Remains Open After 26 Sealed Walls)
+## 3. Exact Surviving Frontiers (What Remains Open After 26 Sealed Walls + Gate 1)
 
-Do **not** repeat any family inside Walls 1–26 (check [DEAD_ENDS_REGISTRY.md](DEAD_ENDS_REGISTRY.md) first; see [STAGE13_CONVERGENCE_MEMO.md](research/stage13/STAGE13_CONVERGENCE_MEMO.md) & [STAGE12_SYNTHESIS_REPORT.md](research/stage12/STAGE12_SYNTHESIS_REPORT.md)):
+Do **not** repeat any family inside Walls 1–26 (check [DEAD_ENDS_REGISTRY.md](DEAD_ENDS_REGISTRY.md) first; see [STAGE13_CONVERGENCE_MEMO.md](research/stage13/STAGE13_CONVERGENCE_MEMO.md) & [GATE1_REPORT.md](research/stage13/stage3_gate1_g310/GATE1_REPORT.md)):
 
 1. **`UB` (`Sub-Theorem C` — Compute PARKED):** Requires proving a tractable non-quadratic $\eta_0 > 0$ bound closing `{0,+-1}`-sparse `n_3<=2` (`0.5447^d`) AND `Bernoulli` (`0.9479^d`), OR constructing a classical non-quantum `[GAP-UB2]` convex corner.
-2. **`LB` (`G310` $d=10$ — User Approval Gate):** Only **Gate 1 (`<= 5 min` RTX 4090 `XOR+POPCOUNT` + CP-SAT LNS on rigid `G310`)** + **Gate 2 (`H-C1` `K in [398, 473]` with `(0,5)+(1,8)` $\pi$-ortho + `K_2` pruning at `d_cos <= 0.55`)** survive; prune `G310` completely if kill-switched (zero `Wall 24` fallback). Otherwise $\Theta(C_7) = \vartheta(C_7)$ remains consistent with all known barriers.
+2. **`LB` (`G310` Gate 2 — Awaiting User Decision):** Rigid `G310` Gate 1 (`K=302/103,586`) pruned `(M1)/(M3)`; only **Gate 2 (`H-C1` `K in [398, 473]` with `(0,5)+(1,8)` $\pi$-ortho + `K_2` pruning at `d_cos <= 0.55`)** or stopping Stage 3 `LB` compute remains (zero `Wall 24` fallback). Otherwise $\Theta(C_7) = \vartheta(C_7)$ remains consistent with all known barriers.
 
 ---
 

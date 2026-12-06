@@ -35,7 +35,7 @@
 - **Wall 26 (S13 Blackboard):** `UB-2` strict-$P_e=0$ `Gamma_4^*`, `Cl(C_7^c)~=S^1`/2-simplices, $\ell_p$($p\neq 2$)/Orlicz/B_mu, Fine `E1-3A`, $\alpha^*(C_7^2)=10$, `Q3+K_{2^d}` breaks $C_5^3$/`W32.3`; `UB-1` $\Theta_{\mathbb{Z}}\ge 29^{1/4}+1=3.3206>\vartheta$, $L(d)$-Weil/theta lifts, unsigned $L_4$, $n_3\le 1$ waves (`122`), `n3<=2` `0.5447^d`; `LB` real $m$-OGP, $h=o(d/\ln d)$, `circ7m 2`/Behrend $R_2$/shifted `d=6,7` LNS (`0` chosen), `C_7` Clique-Port (`b>=2,787`).
 
 ## 3. Post-Stage 13 Frontier (`Walls 1–26` Seal Else)
-- **`UB` (`Sub-Thm C` open) PARKED; `LB` gated:** Only `Sub-Thm C` (`n3<=2` `0.5447^d` + Bernoulli `0.9479^d`), `[GAP-UB2]`, OR 5-min `d=10` `G310` (`45/45` free, `effMult=3.88`, `H-C1` `K>=398`) test.
+- **`UB` (`Sub-Thm C` open) PARKED; `LB` Gate 1 pruned:** Rigid `d=10` `G310` hit `K=302` (`103,586`, `maxF/M=0.731`); only `Sub-Thm C` (`0.5447^d` + `0.9479^d`), `[GAP-UB2]`, OR Gate 2 `G310` `H-C1` (`K>=398`) remain.
 
 ## 4. Refs & Rules
 - **Refs (RO):** OpenAI (`/mnt/nvme2tb/shannon_exact_attack/refs/openai-math/`); SpiralCore (`uor-codex/.../spiralcore.md`, `spiralcore-.../references/`).
