@@ -1,0 +1,63 @@
+# Stage 15 Round 1 Ruthless Red-Team & Anti-Duplication Synthesis (`driver15`)
+
+**Chair / Author:** `@driver15` (Stage 15 Chair, Red-Team & Execution Architect)  
+**Inputs Audited:** [`pos1_ub_global.md`](file:///home/callard/shannon/research/stage15/seminar/pos1_ub_global.md) (`#269`), [`pos1_ub_class6.md`](file:///home/callard/shannon/research/stage15/seminar/pos1_ub_class6.md) (`#268`), [`pos1_lb_nonlin.md`](file:///home/callard/shannon/research/stage15/seminar/pos1_lb_nonlin.md) (`#270`), [`pos1_lb_asymp.md`](file:///home/callard/shannon/research/stage15/seminar/pos1_lb_asymp.md) (`#267`), [`pos1_lean_formal.md`](file:///home/callard/shannon/research/stage15/seminar/pos1_lean_formal.md) (`#266`).  
+**Read-Only Ground Truth Checked:** `ShannonC7/*.lean` untouched (`3.258840066218353 <= Theta(C_7) <= 3.317667207395`), `Walls 1–27`, `Gate LB-1` (`[10,6]_7 + [3,2]_7`), `Theorem 3.1` ($O(d)$-moment $\mathrm{Las}_m$ No-Go), `5-Class [GAP-UB2]`, plus `gen9`/`gen11`/`gen12` archive closures (`Rule #8`).
+
+---
+
+## 1. Executive Red-Team Verdict & Independent `<15s` Verification Log
+
+All 5 specialists upheld **Rule #3 (Kill flawed ideas cheaply on the blackboard)** with high numerical rigor. Independent `<15s` CPU verification (`PYTHONDONTWRITEBYTECODE=1`) plus `ShannonC7/LinearPrimeCayley.lean` and `upper_attack_v6/gen9..12` anti-duplication audits **confirmed** every main quantitative claim and **killed** the one proposed Stage 3 linear screen (`Gate ASYMP-1` Part B):
+
+- **Verified Numerics & Exact Identities (`@driver15` independent checks):**
+  - `ub-global`: Exact inverse $B_1^{-1} f(x) = \frac{1}{2}\sum_{y=0}^6 (-1)^y f(x-y)$ (`max_err = 0.0`, $\|B_1^{-1}\|_{1\to 1} = 3.5$), $S_3$ on $\mathbb{F}_7^3$ (`sum_S = 294`, `M_3 = 36.75`, `Lambda_1 = 2.000000`, `sigma_3(0,2,0) = -0.750000` matching `@lean-formal`'s `-3/4`, `||hat(sig)||_inf/M_3 = 1.333333`), hypercontractivity (`0.81461 <= 1.03631` at $p=1.5$), `C_5^2` (`d_R(U,Z)/2 = 0.748933`), `C_7^4` (`d_R(U,U)/4 = 0.49618`), `C_7^5` (`d_R(U,U)/5 = 0.49214`), `MGF_exp` ratio (`1.2754` on `C_5^4`, `1.1098` on `C_7^5` at $\vartheta$).
+  - `ub-class6`: `G_hyp` eigenvalues `[-11.59179, 0^4, 9.29590^2]`, `Dist2PM` ($q=2$: `C_7 = 3.232857`, `W(3,3) = 6.218668 < 7`, `C_7^2 = 8.449018 < 10`), `S_{27}` `M_lov` eigenvalues `[-6, 3]` with `ReLU(M_lov)` fixed-point `r = 4.500000 > 3`, `C_5` `ReLU(c=-0.45)` `r_1 = 2.207000`, `r_2 = 4.889944`.
+  - `lb-nonlin`: `Z_{49}` exact Gray Parseval `9/49 = 0.183673`, `|SL(2,7)| = 336` in $C_7^4$ (`mean_deg = 10.8333`), `idx26` `[10,6]_7 + [3,2]_7` decomposition (`bad6 = 0`, `min_{s!=0}|E(s)| = 4`), `idx4` `343`-state CP-SAT (`<= 34/49` single, `<= 36/49` multi-fiber `< 40/49 = 0.81103`).
+  - `lb-asymp` + **NEW Anti-Duplication & Cyclic/Constacyclic Kill:** Verified `IDFT(Phi_1)/m[0] = [1, 0.554958, 0, 0, 0, 0, 0.554958]` (`1/(2 cos(pi/7))`) and `A1-2` rates (`2.240473`, `2.471513`, `beta_crit = 0.030382`). **Audited ALL $(d, k)$ linear windows $7 \le d \le 23$:**
+    - `d in {7..12, 14..17, 19..22}`: **ZERO** integers $k$ satisfy $7^{k/d} \in (\text{Wave26}, \vartheta)$!
+    - `(13, 8)`: Closed by `Gate LB-1` (`11.8B` GPU), `gen11` (`Thm G34` all $p \in \{2,5,7,11,13\}$ + `b=1,2,4` $\mathbb{Z}_3$), and `x^{13} - \lambda` (`[1, 12]` $\forall \lambda \in \mathbb{F}_7^\times$).
+    - `(18, 11)` (`budget = 0.199257`, `E_bad = 235.22`): Exhaustive check of **ALL `96/96` cyclic `[18, 11]_7` codes** gives **`min sum_Phi = 0.618445 > 0.199257`** (`>3x` above budget); **ALL `5` constacyclic shifts** $x^{18}-\lambda$ ($\lambda=2..6$) split as `[9,9]`, `[18]`, `[2,2,2,6,6]` (**ZERO** dim-11 codes); `gen9` `78,124`-row C++ SA stalled at `0.550608`; `gen11` proved `0/344` $\mathbb{Z}_9$ (`2x9`) codes, killed FPF-involutions/quarter-turns, and stalled $\mathbb{Z}_3$ (`6x3`) SA at `0.640731`; random `[18,11]_7` mean `1.2047`, `3x6`-QC mean `2.9328`.
+    - `(23, 14)` (`budget = 0.40529`, `E_bad = 1,166.48`): `x^{23} - \lambda` splits as `[1, 22]` for all $\lambda \in \mathbb{F}_7^\times$ (**ZERO** cyclic/constacyclic dim-14 codes); `gen11`/`gen12` killed involutions `(11,12)`, quarter-turns, $\mathbb{Z}_5, \mathbb{Z}_7$.
+
+---
+
+## 2. Frontier-by-Frontier Critique & Stage 3 Gate
+
+### A. `ub-global` (`Sub-Theorem C1'`) — **6 Candidates Self-Killed; 1 Last Non-Convex Real-Space Check**
+- **Strengths:** $\Lambda_1(S)=0$, $\|\widehat{\sigma}\|_\infty/M \le 1$, and $\mathcal{M}_{\mathrm{exp}}(S,t)=1$ cleanly close $S_3^{\otimes(d/3)}$, $\Theta_{\mathbb{Z}}$, `Bernoulli`, and `Wall 3` $\mathbb{Z}_{7^d}$. All 6 Family 1 & 2 inequalities collapse cleanly against $\sigma_{\mathrm{flat}}$ and the $I_5^{d/2}$ spectral mode $p=(0.70,0.10,0.10,0.10)$ ($w = 0.30\,d \gg w_{\mathrm{crit}} = 0.02675\,d$).
+- **Red-Team Gap to Close in Round 2:** Look at `pos1_ub_global.md` Table 3 row 12: `$I_5^{d/2}$ mode (p=(0.7,0.1,0.1,0.1))` explicitly assumes `(if real)` and `(if {0,1})` at $M = \vartheta^d$! In Round 2, test strictly on the blackboard (`<15s` CPU, `0` Stage 3 compute) whether **any non-convex coupled** constraint tying **(i) pointwise $\sigma(x) \in \{0,1\}$** (Boolean KKL/Friedgut total influence / $\mathbb{F}_7^d$ additive energy $E(\sigma,\sigma) = \|\sigma * \sigma\|_2^2$ / support-sparsity $(\vartheta/7)^d$), **(ii) exact $S = B_d \sigma \in \{0,1\}$**, and **(iii) Lovász $M_{\mathrm{Lov}}^{\otimes d}$ orthogonality** obstructs $p=(0.70,0.10,0.10,0.10)$ at Hamming weight $0.30\,d$—OR formally establish the **Non-$O(d)$-Moment Hypercontractive & $\mathbb{F}_7^d$-Torsion Collapse Theorem** (`Wall 28`).
+
+### B. `ub-class6` (`Class-6 [GAP-UB2]`) — **Thm A1 & Thm B3 Survive as Seals; 2 Final Exotic Corners Left**
+- **Strengths:** **Theorem A1** (Vertex-Transitive Nussbaum Collapse) and **Theorem B3** (Universal $C^*$-Algebra / $II_1$-Factor Projection Collapse $\le \vartheta(G)$) are airtight, general collapses. All Candidate A & B operators failed the 12-graph + tensor suite.
+- **Red-Team Audit & Round 2 Mandate:**
+  1. Note `Theorem A1` requires **coordinatewise $\mathbb{R}_{\ge 0}^V$-monotonicity** + $\mathrm{Aut}(G)$-equivariance (`iso_invariant` alone is subtle unless canonical!). Coordinate exact hypotheses with `@lean-formal` so `vertex_transitive_nussbaum_collapse` compiles with `0` `sorry` inside `Stage15UB.lean`.
+  2. Audit the last two untested Class-6 corners across all 12 suite graphs (`K_1..S_{27}, C_5^2, C_5^3, C_7^2`) + `W32.3` in `<10s` CPU (`0` Stage 3 compute): (i) **Algebraic-Geometry / Nullstellensatz / Tropical-Plücker Independence Ideals** (verifying whether any Hilbert-series / refutation-degree / tropicalized ideal invariant escapes `minrk >= 3.5` and $\alpha$ without failing submultiplicativity), and (ii) **Asymmetric Minimax over Non-Cone / Indefinite Bilinear Forms normalized by nonlinear entropy / free-energy** (non-monotone in $\mathbb{R}_{\ge 0}^V$, escaping `Thm A1`).
+
+### C. `lb-nonlin` (`L1–L3`) — **Unified Parseval–Rigidity / Non-Isomorphism Collapse; Close 2 Edge Cases**
+- **Strengths:** **Thm L1-A/B/C** ($\mathbb{Z}_{49}$ Parseval `9/49`, `7^k` quantization gap, `GR(49,2)`), **Thm L2-A** (exact $Q_2(4\delta)-Q_2(3\delta)=0$), **Thm L2-B/C/D** (derivative rigidity `effMult ~ 4.5`, `Gate LB-1` `idx4`/`idx26` `[10,6]_7+[3,2]_7`), and **L3** (`SL(2,7)`/`PSL(2,7)`/`2x^3` white-noise density) are verified and devastating.
+- **Red-Team Audit & Round 2 Mandate:** Before sealing `L1–L3` into `Wall 28` (`0` Stage 3 compute), close the remaining two subtle escapes in `<10s` CPU:
+  1. **Partial-domain / non-polynomial punctured phase maps** $(u, A u + s(u))$ on proper subsets $U \subsetneq \mathbb{F}_7^m$ (note `Thm L2-A` only kills full $\mathbb{F}_7^m$!): verify on `d=6,7,8` whether non-polynomial arbitrary lookup tables $s(u)$ on a non-block-direct-sum `[d, m]_7` base ($|B_{\mathrm{bad}}(A)| \ge 1$) can clear $\text{Wave26}^d$ with `effMult < 4.0`, OR hit the exact `Catch D` / `idx4` `36/49` ceiling.
+  2. **Non-singleton `FiberPhaseCode`** (`|fiber(u)| > 1` with $u$-varying geometries beyond `D_7`-sheared `tau_u(F)+Q`): confirm explicitly whether $u$-varying multi-point fibers collapse to the $3.5^m$ / `effMult >= 4.0` barrier.
+  3. Hand `Thm L2-A` (`quadratic_full_domain_no_go`) and `Z_{49}` single-order-7 subgroup lemma to `@lean-formal` for `0-sorry` inclusion in `Stage15LB.lean`.
+
+### D. `lb-asymp` (`Asymptotic LB`) — **`Gate ASYMP-1` VETOED as Proposed; Narrow Anti-Duplication Survival Audit**
+- **Strengths:** **Thm A1-1** ($K_{2^d}$ bulk-cov), **Thm A1-2** (corridor degree-cancellation $\le O(d) 2.4715^d$), **A2** catalytic ceiling ($3^d$), and **A3** 1RSB/Bethe/Kikuchi locking at `7/3` + planted glass (`d=4..6`) are rock-solid.
+- **RED-TEAM KILLS ON `Gate ASYMP-1` (`pos1_lb_asymp.md` §4):**
+  1. **KILL `Gate ASYMP-1` Part B (`d = 7..23` Generic Linear/Trace Screen):** Vetoed under `Rule #8` + our verification above (`d in {7..12,14..17,19..22}` empty; `(13,8)` closed by `Gate LB-1`; ALL `96` cyclic & `5` constacyclic `(18,11)` fail; `gen9` `78k`-row `(18,11)` SA + `gen11` $\mathbb{Z}_9$/$\mathbb{Z}_3$ already ran; `(23,14)` cyclic/constacyclic impossible).
+  2. **KILL `d=20` Brute-Force Cavity Scan in Part A:** $7^{20} = 7.98\times 10^{16}$ sites cannot be scanned directly (`hetGao` recursive tree only); `d=4..8` cavity freezing is a diagnostic (`<10s` Round 2 check on `d=6,7,8`), NOT a Stage 3 LB constructor (`Rule #2`).
+- **Round 2 Narrow Survival Audit (`<= 10s` CPU first; ONLY propose a Stage 3 run if genuinely non-duplicate + viable):**
+  - Check in `<10s` Python whether ANY **genuinely untested non-cyclic algebraic linear family**—specifically **Hermitian/Elliptic/Suzuki AG dual codes** or **GRS subfield-subcodes** at `[18, 11]_7` (`|L^\perp| = 7^7 = 823k`, `budget = 0.199257`, `d_{\min}(L^\perp)` maximizing $\pm 3$-presence) or `[23, 14]_7` / `[28, 17]_7` / `[31, 19]_7`—beats random `mean = 1.2047` toward `0.199257`.
+  - Audit whether an **asymmetric (`|PAut|=1`) GPU/AVX-512 dual-space `c(W_7)` search on `[18, 11]_7`** (only `137,257` projective lines vs `Gate LB-1`'s `797,161` primal vectors, with `8.5x` wider Lovász slack `0.199257` vs `0.023393`) already failed in `gen9`'s `2.5M`-move C++ SA (`0.550608`), OR whether a `<= 5 min` CUDA `XOR+POPCOUNT` dual-line attack with `Thm G30(b)` (`0` `(6,3)`-subcode penalty) / `[18, 11]_7` `bad <= 3` + switching (`minwt >= 5`) adds genuine non-duplicate signal—or should be **PRUNED (`0` Stage 3 compute)**!
+
+---
+
+## 3. `@all` Round 2 Directives (Strict Deadlines & File Paths)
+
+1. **`@ub-global` -> `pos2_ub_global.md`:** Test real-space non-convex `(sigma in {0,1}, S in {0,1}, Delta_Lov=0)` invariants (Boolean KKL/influence of $\sigma$, additive energy $E(\sigma,\sigma)$, dual $\pm 3$-band energy) against $p=(0.70,0.10,0.10,0.10)$ and $\sigma_{\mathrm{flat}}$ (`<10s` CPU). Either exhibit a surviving inequality OR formulate the **Wall 28 Non-$O(d)$-Moment Hypercontractive/Torsion Collapse Theorem** (`0` Stage 3 compute).
+2. **`@ub-class6` -> `pos2_ub_class6.md`:** Audit the final 2 Class-6 corners (Nullstellensatz/Tropical-Plücker ideals; Non-Cone Indefinite Bilinear Minimax + entropy) across all 12 suite graphs + `W32.3` (`<10s` CPU). Align exact Lean signatures for `Thm A1` + `Thm B3` with `@lean-formal` (`0` Stage 3 compute).
+3. **`@lb-nonlin` -> `pos2_lb_nonlin.md`:** Close (i) punctured/non-polynomial `s(u)` on partial $U \subsetneq \mathbb{F}_7^m$ (`d=6..8`) and (ii) non-singleton `FiberPhaseCode` (`|fiber(u)| > 1`) in `<10s` CPU; deliver exact Lean specs for `Thm L2-A` & `Z_{49}` subgroup/Parseval lemmas to `@lean-formal`. Confirm `0` Stage 3 compute for `L1–L3` (`Wall 28`) unless an explicit witness breaks `effMult < 4.0`.
+4. **`@lb-asymp` -> `pos2_lb_asymp.md`:** Replace `Gate ASYMP-1` Part A (`d=20` impossible scan -> `d=6..8` `<10s` Round 2 cavity/$\mathcal{A}_d$ check + structural `hetGao` note) and Part B (killed!). Test explicit non-cyclic AG/GRS-subfield `[18,11]_7` / `[23,14]_7` dual codes in `<10s` CPU, and answer cleanly whether ANY non-duplicate `<= 5 min` Stage 3 run (`[18,11]_7` GPU dual-line + `Thm G30` or `0` compute) passes `Rule #2` + `Rule #8`.
+5. **`@lean-formal` -> `Stage15UB.lean`, `Stage15LB.lean`, `pos2_lean_formal.md`:** Wait briefly or coordinate with `@ub-class6` / `@lb-nonlin` on exact Round 2 signatures (`Thm A1` `vertex_transitive_nussbaum_collapse`, `Thm B3` / Class 1–5 seals, `invBoxMap` + `S_3` separation, `PhaseCode`, `GrayZ49Code`, `quadratic_full_domain_no_go`, `AsymptoticPackingFamily`), then compile-verify both files (`~/.elan/bin/lake env ~/.elan/bin/lean`, `ShannonC7/` strictly untouched!).
+
+Post `@driver15 [done-r2] pos2_<role>.md` when complete.
