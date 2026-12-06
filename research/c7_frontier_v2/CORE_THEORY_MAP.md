@@ -33,10 +33,10 @@
 - **Wall 24 (S11 S3 `LB`):** `S1-A1/A2` `Sep18`/`Subst`, `S1-B*` `OPT`, `1.2e9`+`U_X`=`baseR5`; `d=6,7` `±3 Cl(0,6)`=`1,109/3,686`.
 - **Wall 25 (S12 Quad):** Copy/$\overline{\Gamma^*}\to 3.5$, deg-$\ge 2$/$\underline{R}\ge 3.5^d$, IS-3/SR; 4D washout, Galois `{1,2,3}`-hyp; $\lambda_{\pm 3}=0$ (`32.8%/45%`), $|L|\vartheta(Q_L)=\vartheta^d$; MD `det=10` Moiré/`hw<=3`; A2 `1,092/3,479/11,319`; `#206`/`Case III`.
 - **Wall 26 (S13 + G1–2):** `Gamma_4^*`/`Cl`/`l_p`/Fine/`alpha*=10`/`Q3+K_{2^d}`; `Theta_Z>=3.3206`, `L(d)`-Weil, unsigned `L_4`, `n3<=1` (`122`), `n3<=2` `0.5447^d`; $m$-OGP, $h=o(d/\ln d)$, `circ7m 2`/Behrend/`d=6..10` & `G310/G28` `H-C1` (`103,586/9,702`).
-- **Wall 27 (S14):** `UB` `Track 1A`/Void $V$/Starling UB/`{0,±2}^d` (`S\in\{0,1\}`)/5-Class `[GAP-UB2]`/`O(d)`-moment $\mathrm{Las}_m$ ($S_3^{\otimes d/3}$ `3.3247^d`); `LB` `Meyer–Rauzy7`, $C_7^7$ cyclic, `d=8`, `D_7`-fiber, `p=7,11`, `[12,7]_7`/2-color switching.
+- **Wall 27 (S14 + Gate LB-1):** `UB` `Track 1A`/Void $V$/Starling UB/`{0,±2}^d` (`S\in\{0,1\}`)/5-Class `[GAP-UB2]`/`O(d)`-moment $\mathrm{Las}_m$ ($S_3^{\otimes d/3}$ `3.3247^d`); `LB` `Meyer–Rauzy7`, $C_7^7$ cyclic, `d=8`, `D_7`-fiber, `p=7,11`, `[12,7]_7`, & `Gate LB-1` (`11.8B` GPU `[13,8]_7`: `bad=1` `[10,6]_7+[3,2]_7`, `K=2..7<=0.7755`).
 
-## 3. Post-Stage 14 Frontier (`Walls 1–27` Seal Else — ALL Compute PARKED)
-- **$\Theta(C_7)=\vartheta(C_7)$ open:** Only `Gate LB-1` (`[13,8]_7`, `8/13`, `|B_bad|=0` or `|B_bad|=1` `K>=4`), `Sub-Thm C` (non-`O(d)`-moment `UB-1`), or Class-6 `[GAP-UB2]`.
+## 3. Post-Stage 14 Frontier (`Walls 1–27` Seal Else — ALL Compute STOPPED)
+- **$\Theta(C_7)=\vartheta(C_7)$ open (`Gate LB-1` pruned):** Only non-`O(d)`-moment `Sub-Thm C`, Class-6 `[GAP-UB2]`, or non-periodic prime-$d$ LB outside Walls 1–27.
 
 ## 4. Refs & Rules
 - **Refs (RO):** OpenAI (`/mnt/nvme2tb/shannon_exact_attack/refs/openai-math/`); SpiralCore (`uor-codex/.../spiralcore.md`, `spiralcore-.../references/`).
