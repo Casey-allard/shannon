@@ -47,6 +47,7 @@ import ShannonC7.ContinuousTorusAndCatalytic
 import ShannonC7.UniversalSOSAndTensorBarriers
 import ShannonC7.ConvexCornerAndQuad113Reduction
 import ShannonC7.LinearPrimeCayley
+import ShannonC7.Stage20Records
 
 /-!
 # Shannon Capacity of the 7-Cycle (`ShannonC7.Main`)
@@ -529,6 +530,31 @@ theorem c7_pow20_lower_w26 :
 theorem c7_pow2_prod_c5_lower :
     23 ≤ ((strongPowPi (SimpleGraph.cycleGraph 7) 2) ⊠ SimpleGraph.cycleGraph 5).indepNum :=
   alpha_c7_pow2_prod_c5_ge_23
+
+/-- Stage 20 upgraded complement sandwich:
+`2056599295491104 / 10^15 ≤ shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ ≤ 1 + (cos (π / 7))⁻¹`. -/
+theorem c7_compl_sandwich_s20 :
+    (c7_compl_lower_num_s20 : ℝ) / (c7_compl_lower_den_s20 : ℝ) ≤
+      shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ ∧
+    shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ ≤ 1 + (Real.cos (Real.pi / 7))⁻¹ :=
+  ⟨c7_compl_lower_s20, c7_compl_upper_lovasz⟩
+
+/-- Strict complement capacity improvement over `ComplementLower.lean`:
+`2036699207167477 / 10^15 < 2056599295491104 / 10^15`. -/
+theorem c7_compl_lower_s20_strict_improvement :
+    (c7_compl_lower_num : ℝ) / (c7_compl_lower_den : ℝ) <
+      (c7_compl_lower_num_s20 : ℝ) / (c7_compl_lower_den_s20 : ℝ) :=
+  c7_compl_lower_s20_gt_baseline
+
+/-- Pure-kernel 3rd-power catalytic strong-product record (`Stage20Records`): `74 ≤ α(C₇^⊠3 ⊠ C₅)`. -/
+theorem c7_pow3_prod_c5_lower :
+    74 ≤ ((strongPowPi (SimpleGraph.cycleGraph 7) 3) ⊠ SimpleGraph.cycleGraph 5).indepNum :=
+  alpha_c7_pow3_prod_c5_ge_74
+
+/-- Pure-kernel 4th-power catalytic strong-product record (`Stage20Records`): `236 ≤ α(C₅ ⊠ C₇^⊠4)`. -/
+theorem c5_prod_c7_pow4_lower :
+    236 ≤ (SimpleGraph.cycleGraph 5 ⊠ strongPowPi (SimpleGraph.cycleGraph 7) 4).indepNum :=
+  alpha_c5_prod_c7_pow4_ge_236
 
 /-- Pure-kernel linear-vs-nonlinear Shannon capacity separation on `C₇ᶜ` (Theorem G13 + `ComplementLower`):
 `Θ_lin(C₇ᶜ) = 7^(1/3) < Θ(C₇ᶜ) = Θ((SimpleGraph.cycleGraph 7)ᶜ)`. -/

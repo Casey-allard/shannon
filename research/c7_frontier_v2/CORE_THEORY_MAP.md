@@ -1,7 +1,7 @@
 # $\Theta(C_7)$ Core Theory Map (Compact Working Brain)
 
 ## 1. Exact Target & Ground Truth
-- **Lean 4 Window:** `3.258840066218353<=Theta(C_7)<=3.317667207395` (`Wave26Lower`, `LovaszC7`); comp `2.056599295491104` (`Stage20C2`, `ComplementLower=2.036699`) `<=Theta(C_7^c)<=2.109916264`; `Theta(C_7⊠C_7^c)=7`.
+- **Lean 4 Window:** `3.258840066218353<=Theta(C_7)<=3.317667207395` (`Wave26Lower`, `LovaszC7`); comp `2.056599295491104` (`Stage20Records`, `ComplementLower=2.036699`) `<=Theta(C_7^c)<=2.109916264`; `Theta(C_7⊠C_7^c)=7`.
 - **Benchmarks:** `alpha(C_7^d)=3,10,33,108(<=112/114),367,1109,3686,12127`; `d=20:18184849857`; `(C_7^c)^{4,6,7,8,10}:17,73,152,320,1280`; `C_5xC_7^{1..4}:7,23,74(<=80),236`; `C_5x(C_7^c)^{1..5}:4,9,19,40,80`.
 - **W32.3 Lock:** Sound `⊠`-submult UB `<3.3176672074` w/ `Phi(C_5)=sqrt(5)` -> `Phi(C_7^c) in (2.109916264,sqrt(5)]`.
 - **R1 (`n=7`, `>6` shift):** `(-1/7)=-1` (`C_7^c<=C_5`), `r_2~2.247>1`, `lam_3~-11.59`, 2-band opp cavity, `R_7`; trig flip `n>6`; `d=6` Korobov crash & `D_KL/d=0.0152<0.01789`.
