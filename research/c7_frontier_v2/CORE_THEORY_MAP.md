@@ -6,10 +6,10 @@
 - **Necessity Lock (`W32.3`):** Sound $\boxtimes$-submult UB `< 3.3176672074` with `Phi(C_5)=sqrt(5)` MUST place `Phi(C_7^c) in (2.109916264, sqrt(5)]`.
 - **`R1` $C_5\to C_7$ & $>6$ Shift:** 4-fold lock at $n=7$: `(-1/7)=-1` (`C_7^c<=C_5`), $r_2\approx 2.247>1$ & $\lambda_3\approx -11.59$, 2-band opposite cavity, Rauzy $\mathcal{R}_7$. Trig flip at $n>6$; $d=6$ triggers LB Korobov crash & UB $D_{\mathrm{KL}}/d=0.0152<\eta_{\max}=0.01789$.
 
-## 2. The 28 Deep Structural Walls (Do Not Re-Test Twins)
-- **Wall 1 (Conic/Entanglement):** `⊠`-closed cones (`Las_r^+`, `SEP`/`DPS`/`PPT`/`CCNR`, `NPA`, `O(N)`, shifted PSD, Clifford) collapse to $\vartheta$.
-- **Wall 2 (Linear Rank/Wire):** `minrk_F`, `xi_C/H`, 3-tensor Haemers/partition/Crofton/leaf/sunflower collapse to $\vartheta$ or `3.5`.
-- **Wall 3 (Zerosumfree):** Nonneg/tropical/Boolean semirings without signed cancellation collapse to `chi_bar` or `chi_bar_f`.
+## 2. The 29 Deep Structural Walls (Do Not Re-Test Twins)
+- **Wall 1 (Conic):** `⊠`-closed cones (`Las_r^+`, `SEP/DPS/PPT/CCNR`, `NPA`, `O(N)`, shifted PSD, Clifford) -> $\vartheta$.
+- **Wall 2 (Rank/Wire):** `minrk_F`, `xi_C/H`, 3-tensor Haemers/partition/Crofton/leaf/sunflower -> $\vartheta$ or `3.5`.
+- **Wall 3 (Zerosumfree):** Nonneg/tropical/Boolean semirings (no signed cancellation) -> `chi_bar`/`chi_bar_f`.
 - **Wall 4 (Local Jamming):** Local moves (`K<=64`) freeze at `delta=0`; dissipative `L_inf` jams at `0.8750`.
 - **Wall 5 (Quotient/1D):** Fixed orbifolds, translation quotients, linear CRT, `O+C_5`/1D gadgets stall `<3.258839`.
 - **Wall 6 (Gram Flatness):** Pruned Bernoulli + Gershgorin force `lim F^(inf)/d = ln vartheta`, `lim F^(2)/d = ln vartheta_2`.
@@ -33,12 +33,13 @@
 - **Wall 24 (S11 S3 `LB`):** `S1-A1/A2` `Sep18`/`Subst`, `S1-B*` `OPT`, `1.2e9`+`U_X`=`baseR5`; `d=6,7` `±3 Cl(0,6)`=`1,109/3,686`.
 - **Wall 25 (S12 Quad):** Copy/$\overline{\Gamma^*}\to 3.5$, deg-$\ge 2$/$\underline{R}\ge 3.5^d$, IS-3/SR; 4D washout, Galois `{1,2,3}`-hyp; $\lambda_{\pm 3}=0$ (`32.8%/45%`), $|L|\vartheta(Q_L)=\vartheta^d$; MD `det=10` Moiré/`hw<=3`; A2 `1,092/3,479/11,319`; `#206`/`Case III`.
 - **Wall 26 (S13 + G1–2):** `Gamma_4^*`/`Cl`/`l_p`/Fine/`alpha*=10`/`Q3+K_{2^d}`; `Theta_Z>=3.3206`, `L(d)`-Weil, unsigned `L_4`, `n3<=1` (`122`), `n3<=2` `0.5447^d`; $m$-OGP, $h=o(d/\ln d)$, `circ7m 2`/Behrend/`d=6..10` & `G310/G28` `H-C1` (`103,586/9,702`).
-- **Wall 27 (S14 + Gate LB-1):** `UB` `Track 1A`/Void $V$/Starling UB/`{0,±2}^d`/5-Class `[GAP-UB2]`/`O(d)`-moment $\mathrm{Las}_m$ ($S_3^{\otimes d/3}$ `3.3247^d`); `LB` `Rauzy7`/$C_7^7$/`d=8`/`D_7`/`p=7,11`/`[12,7]_7`/`Gate LB-1` `[13,8]_7` (`bad=1` `[10,6]_7+[3,2]_7`, `K<=7 <= 0.7755`).
-- **Wall 28 (S15):** `UB-1` $T_\rho$/`K_7`-LSI/KL/KKL/Ruzsa-PFR/$U^3$ fail `$p=(0.7,0.1^3)+\{\pm3\}^d$`; `UB-2` `Thm A1` Nussbaum/`Thm B3` $C^*$/$(p,q)$/$(2,3,7)$/SR/GM/Gibbs; `LB` `Thm L1-A` $\mathbb{Z}_{49}$/`Thm L2-A` $Q_2$/punctured/`Fiber`/`SL(2,7)`/Klartag/`Thm A1-1/2` nibble/catalytic/`[18,11]_7`+`[23,14]_7` AG/GRS.
+- **Wall 27 (S14+GLB1):** `UB` `1A`/Void/$V$/Starling/`{0,±2}^d`/5-Class `[GAP-UB2]`/`O(d)` $\mathrm{Las}_m$ ($S_3^{\otimes d/3}$ `3.3247^d`); `LB` `Rauzy7`/$C_7^7$/`d=8`/`D_7`/`p=7,11`/`[12,7]_7`/`[13,8]_7` (`bad=1` `[10,6]_7+[3,2]_7`, `K<=7<=0.7755`).
+- **Wall 28 (S15):** `UB-1` $T_\rho$/LSI/KL/KKL/PFR/$U^3$ fail `$p=(0.7,0.1^3)+\{\pm3\}^d$`; `UB-2` `Thm A1`/`Thm B3`/$(p,q)$/$(2,3,7)$/SR/GM/Gibbs; `LB` `Thm L1-A` $\mathbb{Z}_{49}$/`L2-A`/punctured/`Fiber`/`SL(2,7)`/Klartag/`A1-1/2`/catalytic/`[18,11]_7`+`[23,14]_7` AG/GRS.
+- **Wall 29 (S16):** `UB` Cubic-Skewness kills `Ghost`/`n3dm1` (`TTT=0`), `H_box_def`, $B_d f\le 1$, non-SAT $\alpha(C_7^3)=33$ (`min_odd=21`), $C_7^4$ `115.5`/`112` (`[16]*7`), single-orbit disproved; `LB` C1–C3 GPU+phase (`1109`/`3686`/`12111`+`iso`), `Sep18` `9`w=`3.2588401`.
 
-## 3. Post-Stage 15 Frontier (`Walls 1–28` Seal Else — ALL Compute STOPPED)
-- **$\Theta(C_7)=\vartheta(C_7)$ open:** Only `Stage15UB` (`C1'` $\sigma\ge0\land S\in\{0,1\}$ exp-order coupling; `C2'` non-monotone/$C^*$/matrix) or `Stage15LB` (`C_nonlin`/`C_asymp` outside Walls 1–28).
+## 3. Post-Stage 16 Frontier (`Walls 1–29`, `4` Isolated Doors)
+- **$\Theta(C_7)=\vartheta(C_7)$ open:** Only `Stage16UB` (`C1'`+`triad`+`H_box_def`+`B_d f<=1`; `C2'`) or `Stage16LB` (`C_nonlin`; `C_asymp` past `[16]*7`/`Sep18`).
 
 ## 4. Refs & Rules
-- **Refs (RO):** OpenAI (`/mnt/nvme2tb/shannon_exact_attack/refs/openai-math/`); SpiralCore (`uor-codex/.../spiralcore.md`, `spiralcore-.../references/`).
+- **Refs (RO):** OpenAI (`/mnt/nvme2tb/.../openai-math/`); SpiralCore (`uor-codex/.../spiralcore.md`).
 - **Rules:** RO: `ShannonC7/`, `paper/`, `arxiv_paper_c7_lower/`, `/mnt/nvme2tb/`, `THEORY_LEDGER.md`, `research/stage10/`. Zero `/tmp`. Check `DEAD_ENDS_REGISTRY.md`+`^theorem `. Bit-sliced `XOR+POPCOUNT` mod `Z/256Z`.
