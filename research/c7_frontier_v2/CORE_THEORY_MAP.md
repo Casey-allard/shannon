@@ -6,7 +6,7 @@
 - **Necessity Lock (`W32.3`):** Sound $\boxtimes$-submult UB `< 3.3176672074` with `Phi(C_5)=sqrt(5)` MUST place `Phi(C_7^c) in (2.109916264, sqrt(5)]`.
 - **`R1` $C_5\to C_7$ & $>6$ Shift:** 4-fold lock at $n=7$: `(-1/7)=-1` (`C_7^c<=C_5`), $r_2\approx 2.247>1$ & $\lambda_3\approx -11.59$, 2-band opposite cavity, Rauzy $\mathcal{R}_7$. Trig flip at $n>6$; $d=6$ triggers LB Korobov crash & UB $D_{\mathrm{KL}}/d=0.0152<\eta_{\max}=0.01789$.
 
-## 2. The 30 Deep Structural Walls (Do Not Re-Test Twins)
+## 2. The 31 Deep Structural Walls (Do Not Re-Test Twins)
 - **Wall 1 (Conic):** `⊠`-closed cones (`Las_r^+`, `SEP/DPS/PPT/CCNR`, `NPA`, `O(N)`, shifted PSD, Clifford) -> $\vartheta$.
 - **Wall 2 (Rank/Wire):** `minrk_F`, `xi_C/H`, 3-tensor Haemers/partition/Crofton/leaf/sunflower -> $\vartheta$ or `3.5`.
 - **Wall 3 (Zerosumfree):** Nonneg/tropical/Boolean semirings (no signed cancellation) -> `chi_bar`/`chi_bar_f`.
@@ -31,16 +31,17 @@
 - **Wall 22 (S10 `LB`):** $\mathcal{W}_{7,1}$ (`6,300`); `TCAP_6` (`664–720`); `KQC` ($\le 686$); `Cl(0,6)` `1195.4`; `Vec16`; non-`H_705`; `±3` `1,037/3,362`.
 - **Wall 23 (S11 `UB/LB`):** `UB-1` `E1≡E2≡E3←E4`; `UB-2` $\mathrm{GR}_m\ge 3.5^d$, `AR`, EG, `Vrana–Sion`, `Loz`; `LB` `S3b->3.2588268`, `.O`, `GLC/MAQ`.
 - **Wall 24 (S11 `LB`):** `S1-A1/A2` `Sep18`/`Subst`, `S1-B*` `OPT`, `1.2e9`+`U_X`=`baseR5`; `d=6,7` `±3 Cl(0,6)=1,109/3,686`.
-- **Wall 25 (S12 Quad):** Copy/$\overline{\Gamma^*}\to 3.5$, deg-$\ge 2$/$\underline{R}\ge 3.5^d$, IS-3/SR; 4D washout; $\lambda_{\pm 3}=0$, $|L|\vartheta(Q_L)=\vartheta^d$; MD `det=10`/`hw<=3`; `1092/3479/11319`; `#206`/`Case III`.
-- **Wall 26 (S13+G1–2):** `Gamma_4^*`/`l_p`/Fine/`alpha*=10`/`Q3+K8`; `Theta_Z>=3.3206`, `L(d)`-Weil, `L_4`, `n3<=2` `0.5447^d`; $m$-OGP, `d=6..10` & `H-C1`.
-- **Wall 27 (S14+GLB1):** `UB` `1A`/Void/Starling/`{0,±2}^d`/`O(d)` $\mathrm{Las}_m$ (`3.3247^d`); `LB` `Rauzy7`/`[12..13]` (`[10,6]+[3,2] <= 0.7755`).
+- **Wall 25 (S12):** Copy/$\overline{\Gamma^*}\to 3.5$, deg$\ge 2$/$\underline{R}\ge 3.5^d$, IS-3/SR; 4D washout; $\lambda_{\pm 3}=0$, $|L|\vartheta(Q_L)=\vartheta^d$; MD `det=10`/`hw<=3`; `1092/3479/11319`; `#206`/`CaseIII`.
+- **Wall 26 (S13):** `Gamma_4^*`/`l_p`/Fine/`alpha*=10`/`Q3+K8`; `Theta_Z>=3.3206`, `L(d)`-Weil, `L_4`, `n3<=2` `0.5447^d`; $m$-OGP, `d=6..10`, `H-C1`.
+- **Wall 27 (S14):** `UB` `1A`/Void/Starling/`{0,±2}^d`/`O(d)` $\mathrm{Las}_m$ (`3.3247^d`); `LB` `Rauzy7`/`[12..13]` (`[10,6]+[3,2]<=0.7755`).
 - **Wall 28 (S15):** `UB-1` $T_\rho$/LSI/PFR/$U^3$ fail `$p=(0.7,0.1^3)+\{\pm3\}^d$`; `UB-2` `Thm A1/B3`; `LB` $\mathbb{Z}_{49}$/Fiber/`SL(2,7)`/nibble/`[18,23]`.
 - **Wall 29 (S16):** `UB` Cubic-Skew (`TTT=0`), `H_box_def`, $B_d f\le 1$, $\alpha(C_7^3)=33$ (`min_odd=21`), $C_7^4$ `115.5`/`112`; `LB` `1109/3686/12111`+`Sep18`.
-- **Wall 30 (S17):** $2^d M$-norm ($\alpha<u_1$) Proj-Bern `d_peak=11` (`0.9717^d->0`), $\mathcal{D}_{\mathrm{opt}}$ unsigned `1.005`, Parry `GCLP`, $\Lambda_{\mathrm{brick}}$, flat $U(1)$, $S_m$/`C_5^2xC_{4,6}`, Bethe/Kikuchi `<0`, `d=6` cyclic `<=1,077`, 1-pair split.
+- **Wall 30 (S17):** $2^d M$-norm ($\alpha<u_1$) Proj-Bern `d_peak=11` (`0.9717^d->0`), $\mathcal{D}_{\mathrm{opt}}$ `1.005`, Parry `GCLP`, $\Lambda_{\mathrm{brick}}$, flat $U(1)$, $S_m$/`C_5^2xC_{4,6}`, Bethe/Kikuchi`<0`, `d=6` cyc`<=1077`, 1-pair.
+- **Wall 31 (S18):** `31A` `P6` kills `P_+/E_{u1}` (`0.9066`); `31B` `T_{beta7}===T_{cHess}`, `SA3=0.928`, `alpha_*` `3.3138`, int/frac/meas `C2'` (`C_5^2=7`, `S^2`-rib->`alpha`), `K_{1,8/9/17}` break `p1/P5/P4`; `31C` LogGauss `2.434`, BP `1.75`, `GL2`, `HNF31`, disloc/coset; `31D` `LB-1` (`308<333`), Cayley/perf/`k<=2 VT_C5` `3.2076<3.22`.
 
-## 3. Post-Stage 17 Frontier (`Walls 1–30`, `Stage17UB`/`Stage17LB`)
-- **3 Survivors:** `LB-1` Hole-punch (`3.21447` toy; `H_40 x C_7^3` `>=333 -> 3.25895`); `LB-2` Catalytic `I(Hbar x C_7 x H)` (`Paley(17)/Schlafli^c(27)`); `UB-1` Un-damped `E_{u1}/E_raw`, `P_+` (`rho_+=0.766->0.578`), axis suppression `19.54`. (`+C2'`.)
+## 3. Post-Stage 18 Frontier (`Walls 1–31`, `Stage18UB`/`Stage18LB`)
+- **3 Survivors ($\Theta=\vartheta$ open):** `C1''` non-conic `COP(alpha)` (`alpha in [0.65,0.85]`); `C2'` asymp `Phi_Box(C_7^2)<=11<vartheta^2` / reg-`P_4`; `LB` `k>=4` non-equiv cat / beyond-31C high-`d`.
 
 ## 4. Refs & Rules
 - **Refs (RO):** OpenAI (`/mnt/nvme2tb/.../openai-math/`); SpiralCore (`uor-codex/.../spiralcore.md`).
-- **Rules:** RO: `ShannonC7/`, `paper/`, `arxiv_paper_c7_lower/`, `/mnt/nvme2tb/`, `THEORY_LEDGER.md`, `research/stage10..16/`. Zero `/tmp`. Check `DEAD_ENDS_REGISTRY.md`+`^theorem `. Bit-sliced `XOR+POPCOUNT` mod `Z/256Z`.
+- **Rules:** RO: `ShannonC7/`, `paper/`, `arxiv_paper_c7_lower/`, `/mnt/nvme2tb/`, `THEORY_LEDGER.md`, `research/stage10..17/`. Zero `/tmp`. Check `DEAD_ENDS_REGISTRY.md`+`^theorem `. Bit-sliced `XOR+POPCOUNT` mod `Z/256Z`.
