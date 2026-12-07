@@ -1,8 +1,8 @@
 # $\Theta(C_7)$ Core Theory Map (Compact Working Brain)
 
 ## 1. Exact Target & Ground Truth
-- **Lean 4 Window:** `3.258840066218353<=Theta(C_7)<=3.317667207395` (`Wave26Lower`, `LovaszC7`); comp `2.056599295491104` (`Stage20Records`, `ComplementLower=2.036699`) `<=Theta(C_7^c)<=2.109916264`; `Theta(C_7⊠C_7^c)=7`.
-- **Benchmarks:** `alpha(C_7^d)=3,10,33,108(<=112/114),367,1109,3686,12127`; `d=20:18184849857`; `(C_7^c)^{4,6,7,8,10}:17,73,152,320,1280`; `C_5xC_7^{1..4}:7,23,74(<=80),236`; `C_5x(C_7^c)^{1..5}:4,9,19,40,80`.
+- **ONLY TARGET:** `3.258840066218353<=Theta(C_7)<=3.317667207395` (`Wave26Lower`, `LovaszC7`); primal `alpha(C_7^{1..8})=3,10,33,108(<=112/114),367,1109,3686,12127`; `d=10:134753`; `d=20:18184849857`.
+- **HARD BINARY GATE (ZERO EXCEPTIONS):** Every search/proof/Lean/promotion MUST move primal `Theta(C_7)` or primal `alpha(C_7^d)`. BANNED: zero cycles/records/Lean on `Theta(C_7^c)`, `(C_7^c)^d`, or sub-threshold helpers (`H⊠C_7^d` below primal lift). `C_7^c` ONLY as 1s W32.3 UB filter.
 - **W32.3 Lock:** Sound `⊠`-submult UB `<3.3176672074` w/ `Phi(C_5)=sqrt(5)` -> `Phi(C_7^c) in (2.109916264,sqrt(5)]`.
 - **R1 (`n=7`, `>6` shift):** `(-1/7)=-1` (`C_7^c<=C_5`), `r_2~2.247>1`, `lam_3~-11.59`, 2-band opp cavity, `R_7`; trig flip `n>6`; `d=6` Korobov crash & `D_KL/d=0.0152<0.01789`.
 
@@ -41,8 +41,8 @@
 - **W32 (S19):** `32 C2' svc<=chi-1`, flat `R((t))->theta`, `49x10` Schur (`1.25M/5.57M`), `d<=4` phase (`>=0.309`); `32B C1'' Thm B5 COP->Theta_cat<=theta`, Iso VII, `D10A` 100% dom (`97.96%` 0s); `32C vt_equiv`, `C7^cxC7^2=21(<=3865)`, `T_{5,2}=3.2141/H_8=3.2136`, `baseR5xH6=367.37`, `Z_4^d 74.57`.
 - **W33 (S20):** `33A` min-face `theta^d notin N`/TV-KL LB-inv, `B3.2+(16/343 in TH)`, UB scout `P1/P2(ring)/P4/P5` dead, `P3` demoted (`Theta*`), `A1–A5` barrier (`P7 svc<=2.11`); `33B x-stable 3-tensor SR>=minrk>=3.5^d`, `D>=max(4,2m-2)d`, `NCBC` fails, `B3 83%/115/R4`; `33C C_7^5` Port-Coh (`baseR5 b=8` OPT `k<=4`, `118/126 b>=9 minU>=10`); `33D` PDA/stack-top/Dyck-Motzkin CFGs `<=3.000` (0 unambig `d=6`), torus shears.
 
-## 3. Post-Stage 20 Frontier (`Walls 1–33`, `Stage20C1/C2` 47 `0-sorry` thms)
-- **Promotion & S21:** Promote `Stage20C1/C2` into `ShannonC7/` (`Theta(C_7^c)>=2.056599295491104`, `C_5xC_7^3>=74(<=80)`, `C_5xC_7^4>=236`). S21: coupled `|Stab|>=20 minU=0 b>=9` on `C_7^5` or native `d=10(>=134,754)`; `C_5x(C_7^c)^4>=41/42`; `P7 svc<=2.11` & `Conj B2.3`.
+## 3. Active Primal-Only Frontier (`Walls 1–33`)
+- **S21 Primal Targets ONLY:** `C_5⊠C_7^3>=75(1125>1109)/78(>W26)`, `Paley(13)⊠C_7^3>=121/125`, `C_5⊠C_7^5>=822(>W26)`, coupled `C_7^5 b>=9 minU=0`, native `d=10>=134754`; primal UB `<3.317667` (`P7`, `Conj B2.3`, `vartheta_p`).
 
 ## 4. Refs & Rules
 - **Refs (RO):** OpenAI (`/mnt/nvme2tb/.../openai-math/`); SpiralCore (`uor-codex/.../spiralcore.md`).
