@@ -106,19 +106,23 @@ Pure-kernel Lean `v4.32.2` / Mathlib `v4.32.2` (`propext`, `Classical.choice`, `
       - **Wall 32 (`Door C2'`):** Proved `svc(H) in [2^d-1, chi(H)-1]`, flat `R((t))` strict colorings force `k+1 >= vartheta`, `49x10` Schur breaks `1,254,768/5,570,320` pairs of `C_7^4`, and `Thm C2.4` kills ALL complex/compact-group phase schemes by `d <= 4` (`min_theta max_{d<=4} cos(d*theta) = 0.309017 > 0`).
       - **Wall 32B (`Door C1''`):** `Thm B5` zero-loss Jensen reduces `COP(alpha)` on `(u_1, 1)` to `Theta_cat <= vartheta`; `Bilinear Iso VII` locks `p'ᵀ W p = vartheta^-a` identically (`max_err <= 1.67e-16`), and `Thm D10A` proves `100%` closed-neighborhood domination at `97.96%` zeros (`kappa_2 = 3.1544`, `kappa_3 = kappa_4 = kappa_2`).
       - **Wall 32C (`LB`):** Exact raw-12-clique MILP proves `alpha(C_7^c x C_7^2) = 21` and `Thm 19A.7–19A.8` refutes `open_target_2A` (`<= 3,865 < 3,904`); sets all-time machine-checked `k=1` records `T_{5,2}` (`rho = 3.21407033`) and `H_8` (`rho = 3.21363561`) + `Thm D8` (`16/16` splits) + `Thm 19A.10` `k=5` `baseR5 x H_6` melt (`367.374190592 -> 3.258530035`) + `Z_4^d` Keller average-degree blowup (`E[deg](d=8) = 74.5749`). Unanimously triggered **`[paradigm-reset]` into Stage 20**.
+19. **`research/stage20/` ([`STAGE20_SUMMARY.md`](research/stage20/STAGE20_SUMMARY.md), [`audit_c1.md`](research/stage20/cycle1/audit_c1.md), [`audit_c2.md`](research/stage20/cycle2/audit_c2.md), & `lean_proto/{Stage20C1,Stage20C2}.lean` — Radical Paradigm Reset, Pure-Kernel World Records & `Walls 33A–33D`):**
+    - **Certified Pure-Kernel Breakthroughs (`45/45` audit PASS, `47` public `0 sorry` theorems in [`Stage20C1.lean`](research/stage20/lean_proto/Stage20C1.lean) & [`Stage20C2.lean`](research/stage20/lean_proto/Stage20C2.lean), ready for `ShannonC7/` promotion):**
+      - **Complement World Record (`27.18%` Gap Closed):** Compressed 40v `C_5 ⊠ (C_7^c)^4` + shift + 2 ports into `champR8` `H_6` (`w=[319,308,6,6,0,1,1]`) + `BPZTables` (`d=6,144`), proving **`2.056599295491104 <= Theta(C_7^c)`** (`+0.019900088` over `ComplementLower.lean`, up from C1's `2.044638199159922`), plus `alpha((C_7^c)^{4,6,7,8,10}) >= 17, 73, 152, 320, 1280` and `alpha(C_5 ⊠ (C_7^c)^{1..5}) = 4, 9, >=19 (<=20), >=40, >=80`.
+      - **`C_5`-Product World Records & Exact Numbers:** `alpha(C_5 ⊠ C_7) = 7`, `alpha(C_5 ⊠ C_7^2) = 23 ->` **`74 <= alpha(C_5 ⊠ C_7^3) <= 80 < 81`** (beating `ContinuousTorusAndCatalytic.lean` `73`), **`alpha(C_5 ⊠ C_7^4) >= 236`**, plus new $d=5$ $\vartheta$-records `orb0_b5` (`367.9145`) and 11-letter `G_11` (`368.6799`) & exact `S2a` quadratic port-gain law `(M-b)^2+2bM = M^2+b^2`.
+    - **New Structural Walls (`33A–33D`):** `33A` (`thmA1`/`thmA3` min-face inversion, `Lemma B3.2+`, UB scout `P1/P2(ring)/P4/P5` dead, `P3` demoted to `Theta*`, minimal `A1–A5` axiom barrier); `33B` (`thmB2_1` `⊗`-stable `indep_zero` 3-tensor `>= minrk >= 3.5^d`, char-7 QR polynomials `>= 4.801^d`, `NCBC` `697k–1.39M` violations, `B3` `83%` splits / `115` proj IP / `R4`); `33C` (`C_7^5` Port-Coherence Wall: `118/126` `b=9..16` RTX 4090 crystals fail `minU>=10` vs `baseR5` `|Stab|=40, minU=0, b=8`); `33D` (ALL height-blind/1-counter/`H_Gamma`/stack-top/`H_lex` PDAs & 1-NT Dyck CFGs `<= 3.000`, `0` unambig `d=6`, & `6` continuous torus shears).
 
 ---
 
-## 3. Exact Surviving Frontiers (`Walls 1–32` Complete — Stage 20 Paradigm Reset)
+## 3. Exact Surviving Frontiers (`Walls 1–33` Complete — Pending `ShannonC7/` Promotion & Stage 21)
 
-Do **not** repeat any family inside Walls 1–32 (check [DEAD_ENDS_REGISTRY.md](DEAD_ENDS_REGISTRY.md) and [`STAGE19_RESET_BRIEF.md`](research/stage19/STAGE19_RESET_BRIEF.md) first; see [`Stage19C2.lean`](research/stage19/lean_proto/Stage19C2.lean)):
+Do **not** repeat any family inside Walls 1–33 (check [DEAD_ENDS_REGISTRY.md](DEAD_ENDS_REGISTRY.md) and [`STAGE20_SUMMARY.md`](research/stage20/STAGE20_SUMMARY.md) first; see [`Stage20C1.lean`](research/stage20/lean_proto/Stage20C1.lean) & [`Stage20C2.lean`](research/stage20/lean_proto/Stage20C2.lean)):
 
-- **Five Radical Outside-Walls-1–32 Directions for Stage 20 (`\Theta(C_7) = \vartheta(C_7)` remains barrier-consistent):**
-  1. **`S20-UB1` (Transverse-Hessian / Discrete Distance-to-Min-Face):** Invariants directly breaking $G \leftrightarrow G^c$ min-face duality (`Theta_cat` flatness) via off-min-face transverse geometry (`d >= 2`).
-  2. **`S20-UB2` (Char-7 Combinatorial Nullstellensatz + `NCBC` Kill-Test):** Polynomial-method degree/coefficient barriers over $\mathbb{F}_7$ encoding `(x_i - y_i)^2 \in \{2, 4\} \pmod 7`, plus 1 quick kill-test of unbounded non-compact block schemes (`NCBC`) — last untested `Wall 32` corner.
-  3. **`S20-LB1` (Intrinsically Non-`baseR5` Multi-Letter `Realisation`):** Finite-state `Realisation` constructed directly at `d in {6, 7, 8, 10}` via `XOR+POPCOUNT` + `realisationCatLift` (completely outside 5D `baseR5` templates).
-  4. **`S20-LB2` (Infinite-State Pushdown Automata / Keevash Absorption):** Context-free / stack-counter automata or randomized template + iterative absorption escaping `NonPerronBarrier.lean`.
-  5. **`S20-DIAG` (Complement & 4D Diagnostic Blitz):** Fresh attack on `Theta(C_7^c)` (`2.036699..2.109916` via `W32.3`) or exact proof of `alpha(C_7^4) <= 111`.
+- **Four Clean Stage 21 Directions (Post-`ShannonC7/` Promotion of Stage 20 Records):**
+  1. **Symmetry-Coupled `C_7^5` or Native `d ∈ {6,7,8,10}` `Realisation` (`Wave 26` Attack):** Co-forge `(I, X)` with `|Stab| >= 20` and `minU = 0` at `b >= 9`, or target non-`baseR5` `d=10` cores (`>= 134,754`) directly.
+  2. **Complement Capacity Escalation (`2.0566 -> 2.070..2.082`):** `C_5 ⊠ (C_7^c)^4 >= 41` (`337 -> 2.0700`), `42` (`353 -> 2.0815`), and deciding `alpha(C_5 ⊠ (C_7^c)^3) in {19, 20}` (`20 -> 2.0758`).
+  3. **Minimal Post-Wall-33 UB Agenda (`A1–A5` Barrier):** Test the single remaining open sub-question **`P7` non-invariant `svc` rate (`<= 2.1099` kill-switch)** and prove **`Conj B2.3`** (`SR(indep_zero) >= minrk`).
+  4. **Finite `alpha(C_7^4) <= 111` (Deferred Engineering Track):** Only via full compiled C++ pair-anchored port of `n113_solver` + `R4` solver (`10–100x` `n113_solver` compute budget).
 
 ---
 

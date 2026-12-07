@@ -141,9 +141,37 @@ def run_case3(timeout, workers, target=112):
     return res
 
 
+def run_residue(timeout, workers, target=112):
+    """Residue of the pair-anchoring split: every axis profile lies in R4 (<= one 33-band)."""
+    R4 = [(16,) * 7, (15, 16, 16, 16, 17, 15, 17), (15, 16, 16, 16, 16, 16, 17), (15, 16, 17, 15, 17, 15, 17)]
+    allowed = set()
+    for p in R4:
+        for s in range(7):
+            for r in (1, -1):
+                allowed.add(tuple(p[(s + r * i) % 7] for i in range(7)))
+    allowed = sorted(allowed)
+    m, x, slices = base_model(target)
+    for ax in range(4):
+        sz = [m.NewIntVar(13, 20, f"s{ax}_{t}") for t in range(7)]
+        for t in range(7):
+            m.Add(sz[t] == sum(x[v] for v in slices[(ax, t)]))
+        m.AddAllowedAssignments(sz, allowed)
+    st, dt, s = solve(m, timeout, workers)
+    res = {"mode": "residue", "target": target, "n_allowed_profiles_per_axis": len(allowed), "status": st,
+           "secs": round(dt, 2)}
+    if st in ("FEASIBLE", "OPTIMAL"):
+        res["witness"] = [i for i in range(2401) if s.Value(x[i])]
+    print(json.dumps(res), flush=True)
+    return res
+
+
 if __name__ == "__main__":
     mode = sys.argv[1]
-    if mode == "anchor":
+    if mode == "residue":
+        timeout = float(sys.argv[2]) if len(sys.argv) > 2 else 600
+        workers = int(sys.argv[3]) if len(sys.argv) > 3 else 8
+        run_residue(timeout, workers)
+    elif mode == "anchor":
         oid = int(sys.argv[2])
         timeout = float(sys.argv[3]) if len(sys.argv) > 3 else 600
         workers = int(sys.argv[4]) if len(sys.argv) > 4 else 8

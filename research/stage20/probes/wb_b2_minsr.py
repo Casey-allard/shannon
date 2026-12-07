@@ -32,7 +32,51 @@ def strong(A, B):
     return C
 
 
+def disjoint(A, B):
+    n, m = len(A), len(B)
+    C = np.zeros((n + m, n + m), bool)
+    C[:n, :n] = A; C[n:, n:] = B
+    return C
+
+
+def join(A, B):
+    C = disjoint(A, B)
+    n = len(A)
+    C[:n, n:] = True; C[n:, :n] = True
+    return C
+
+
+def petersen():
+    from itertools import combinations
+    V = list(combinations(range(5), 2))
+    A = np.array([[len(set(a) & set(b)) == 0 for b in V] for a in V], bool)
+    return A
+
+
+def kneser(n, k):
+    from itertools import combinations
+    V = list(combinations(range(n), k))
+    return np.array([[len(set(a) & set(b)) == 0 for b in V] for a in V], bool)
+
+
 def graph(name):
+    if name == "K72":
+        return kneser(7, 2)
+    if name.startswith("Cyc"):
+        return cycle_adj(int(name[3:]))
+    if name == "C5uC5":
+        return disjoint(cycle_adj(5), cycle_adj(5))
+    if name == "C5jC5":
+        return join(cycle_adj(5), cycle_adj(5))
+    if name == "C5uC7":
+        return disjoint(cycle_adj(5), cycle_adj(7))
+    if name == "Pet":
+        return petersen()
+    if name.startswith("rand"):  # rand<n>_<p>_<seed>
+        n, p, sd = name[4:].split('_')
+        rng = np.random.default_rng(int(sd))
+        U = np.triu(rng.random((int(n), int(n))) < float(p), 1)
+        return U | U.T
     if name == "C5":
         return cycle_adj(5)
     if name == "C7":
