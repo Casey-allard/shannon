@@ -86,18 +86,25 @@ Pure-kernel Lean `v4.32.2` / Mathlib `v4.32.2` (`propext`, `Classical.choice`, `
    - **Wedge 2 (`d4-anatomist`, $d=3,4$ Obstruction):** Proved pure non-SAT $\alpha(C_7^3) \le 33$ (`P_6 \boxtimes G <= 3\alpha(G)`, `five_adj` `18` bipartite + `6` `min_odd_cycle = 21` comps, `0` valid `34`-cycles); proved `(B_d f)(z) \le 1` kills $f_{\mathrm{lov}}^{\otimes d}$ as $1.1588^d$, disproved single-orbit `max_f_non0 <= 0.0853`, and mapped `115.5` (`38,691`-row `SA_2+PSD+Bf<=1+slabs`) / `112` (`[16]*7`).
    - **Wedge 3 (`brick-forge`, RTX 4090 + `Sep18`):** GPU `XOR+POPCOUNT mod Z/256Z` + CP-SAT pocket surgery verified `0`-edge sets across Cycle 1–3 (`d=5` non-`baseR5` `forge5` `H,V>=4, A,D>0`; `d=6: 1,109`, `iso 998`; `d=7: 3,686`, `iso 3,677`; `d=8: 12,111`, flattened `12,083` `ac1d2d=0.0624`; `S_6` `A=251, D=236, H=V=67`), while formalized `Sep18` `MultiSubst`/`MultiCode` expanded `C2(18)` `7 -> 9` words (`3.258840066218353`, `R75xR75_warm` `3.2588354`).
    - **Kernel-Checked Lean 4 Skeletons (`ShannonC7/` untouched; `lake env lean` exit `0`):** [`Stage16UB.lean`](research/stage16/lean_proto/Stage16UB.lean) (`714` lines, `1.766 s`, `2` `sorry`s `L643, L704`) and [`Stage16LB.lean`](research/stage16/lean_proto/Stage16LB.lean) (`335` lines, `5.049 s`, `2` `sorry`s `L296, L313`).
+16. **`research/stage17/` ([STAGE17_INVENTION_DOSSIER.md](research/stage17/STAGE17_INVENTION_DOSSIER.md) & `lean_proto/{Stage17UB,Stage17LB}.lean` — 5-Mind Pure-Blackboard Theory Invention Seminar & `Wall 30`):**
+   - **Four Hidden Cross-Disciplinary Isomorphisms & `Wall 30`:** Unified chiral box-holonomy `H3 ≡ BNTA ≡ WC2` (`9.9e-16`), $K$-bin `Tr(T^7)` ↔ slack-1 `H1`, Automaton–Catalytic Bijection `WC3 ≡ M3`, and Chiral–Galois Factorization (`8.89e-16`) dual to Rank-3 Restoration (`3.17e-17`); **sealed Proposed Wall 30**: any $2^d M$-normalized ($\alpha < u_1 = 0.554958$) box-unimodularity coercivity falls to the **Projected-Bernoulli `d_peak = 11` turnover** (`0.6661 -> 0.971705^d -> 0` past `d_* = 12.956`), plus pruned `11` branches (`P1–P11`: pure integrated `BNTA`, Parry `GCLP`, flat $U(1)$, $\Lambda_{\mathrm{brick}}$, `C_5^2 x C_{4,6}` complex roots, `S_7`, negative Bethe/`3x3` Kikuchi, `d=6` cyclic `K(\theta)`, 1-pair split, unsigned `1.005` interior).
+   - **Three Surviving Mechanisms Advancing to Stage 18 (`audit_stage17.py` `33/33 PASS`):**
+     1. **LB-1 (Hole-Punching Trellises):** Explicit `34`-state primitive trellis hitting `rho = 3.214468 > 33^{1/3} > sqrt(10)` (`0` conflicts `d=2..6`); Stage 18 strike `H_40 ⊠ C_7^3` (`13,720`v) beats `Wave26` at `N >= 333` (`3.258953 > 3.258840`).
+     2. **LB-2 (Automaton–Catalytic Bijection $\mathcal{I}(\overline{H} \boxtimes C_7 \boxtimes H)$):** Verified zero-$K_1$ join $H = C_5 \vee C_7^c$ (`Perron rho = 3.1623`), exact `bar_chi_f(H_40) = 10.0` (`10/9 = 1.1111 > 1.0863`); Stage 18 targets `Paley(17)`, $\overline{\text{Schläfli}}(27)$, `H_40`.
+     3. **UB-1 (`Door C1''` Un-Damped Critical-Lovász + $\mathcal{P}_+(C_7^d)$ + Axis Law):** Turnover-immune deterministic rounding `E_raw` (`0` gap), quartic cancellation `E_{u_1}` (`1.14e-12`), dimension-free axis suppression (`19.54`), and `rho_+(C_7^{1..3}) = 0.7659 -> 0.6953 -> 0.5775` vs `1.0` on $C_5^{2k}$.
+   - **Kernel-Checked Lean 4 Skeletons (`ShannonC7/` untouched; `lake env lean` exit `0`):** [`Stage17UB.lean`](research/stage17/lean_proto/Stage17UB.lean) (`658` lines, `4.352 s`, `15` zero-`sorry` theorems, `2` `sorry`s `L627, L655`) and [`Stage17LB.lean`](research/stage17/lean_proto/Stage17LB.lean) (`425` lines, `4.267 s`, `8` zero-`sorry` theorems, `2` `sorry`s `L366, L391`).
 
 ---
 
-## 3. Exact Surviving Frontiers (`Walls 1–29` Complete)
+## 3. Exact Surviving Frontiers (`Walls 1–30` Complete)
 
-Do **not** repeat any family inside Walls 1–29 (check [DEAD_ENDS_REGISTRY.md](DEAD_ENDS_REGISTRY.md) first; see [STAGE16_CAMPAIGN_REPORT.md](research/stage16/STAGE16_CAMPAIGN_REPORT.md), [Stage16UB.lean](research/stage16/lean_proto/Stage16UB.lean), & [Stage16LB.lean](research/stage16/lean_proto/Stage16LB.lean)):
+Do **not** repeat any family inside Walls 1–30 (check [DEAD_ENDS_REGISTRY.md](DEAD_ENDS_REGISTRY.md) first; see [STAGE17_INVENTION_DOSSIER.md](research/stage17/STAGE17_INVENTION_DOSSIER.md), [Stage17UB.lean](research/stage17/lean_proto/Stage17UB.lean), & [Stage17LB.lean](research/stage17/lean_proto/Stage17LB.lean)):
 
-- **Four Isolated Lean 4 Doors (`\Theta(C_7) = \vartheta(C_7)` remains barrier-consistent):**
-  1. **`Sub-Theorem C1'` (`Stage16UB.lean:643`):** Inequality coupling $(\sigma\ge 0, S\in\{0,1\}, \Delta_{\mathrm{Lov}}\ge 0, \mathrm{triad\_UB}\ge 1, H_{\mathrm{box\_def}}=0, B_d f\le 1, B_d^T S\ge 1)$.
-  2. **`Sub-Theorem C2'` (`Stage16UB.lean:704`):** Non-monotone, non-$C^*$, non-matrix `ValidClass6Functional` calibrated to `C_5 = sqrt(5)` and `< vartheta(C_7)`.
-  3. **`Sub-Theorem C_nonlin` (`Stage16LB.lean:296`):** Non-`baseR5` catalytic/nonlinear packing breaking `maxF/M<=0.72` and `effMult<4.0` above $\text{Wave26}^d$ (and breaking `[16]*7` / `115.5`).
-  4. **`Sub-Theorem C_asymp` (`Stage16LB.lean:313`):** Growing-$d$ family with `limsup |I_n|^{1/d_n} > 3.258840066218353`.
+- **Three Surviving Candidate Mechanisms + Four Isolated Lean 4 Doors (`\Theta(C_7) = \vartheta(C_7)` remains barrier-consistent):**
+  1. **`LB-1` Hole-Punching Trellis (`Stage17LB.lean:366`):** `H_40 ⊠ C_7^3` (`13,720`v, `N >= 333 -> 3.258953 > Wave26`).
+  2. **`LB-2` Zero-$K_1$ Catalytic Bijection (`Stage17LB.lean:391`):** `Paley(17)` / $\overline{\text{Schläfli}}(27)$ / `H_40` beating `Wave26`.
+  3. **`UB-1` / `Door C1''` (`Stage17UB.lean:627`):** Un-damped `E_{u_1}`/`E_raw` + $\mathcal{P}_+(C_7^d)$ (`rho_+*(C_7) < 1` + $\mathcal{Q}_{\mathrm{Lov}}=0$ persistence past `d_* = 12.96`).
+  4. **`Door C2'` (`Stage17UB.lean:655`):** Non-monotone, non-$C^*$, non-matrix `ValidClass6Functional` calibrated to `C_5 = sqrt(5)` and `< vartheta(C_7)` (`W32.3`).
 
 ---
 
