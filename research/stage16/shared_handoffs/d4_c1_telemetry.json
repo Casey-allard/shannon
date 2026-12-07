@@ -1,0 +1,38 @@
+{
+  "source": "d4-anatomist Cycle 1 (c1_forensics.py, c1_cuts_and_duals.py, c1_anatomy_2.py, c1_void_and_sa2.json)",
+  "void_geometry": {
+    "C5^2": {"M": 5, "V": 5, "V_frac": 0.2, "surplus_above_nVprev": 0, "occ_nonI_max": 3, "min_void_box": 1},
+    "C5^3": {"M": 10, "V": 45, "V_frac": 0.36, "surplus_above_nVprev": 20, "occ_nonI_max": 8, "min_void_box": 0},
+    "C5^4": {"M": 25, "V": 225, "V_frac": 0.36, "surplus_above_nVprev": 0, "occ_nonI_max": 12, "min_void_box": 4},
+    "C7^2": {"M": 10, "V": 9, "V_frac": 0.18367, "surplus_above_nVprev": 2, "occ_nonI_max": 4, "min_void_box": 0},
+    "C7^3": {"M": 33, "V": 79, "V_frac": 0.23032, "surplus_above_nVprev": 16, "occ_nonI_max": 8, "min_void_box": 0},
+    "C7^4_seed108": {"M": 108, "V": 673, "V_frac": 0.2803, "surplus_above_nVprev": 120, "occ_nonI_range": [5, 16], "empty_2d_boxes": 0, "zero_1step_mobility": "102/108 (94.4%)"},
+    "C7^5_seed367": {"M": 367, "V": 5063, "V_frac": 0.30124, "surplus_above_nVprev": 352, "occ_nonI_range": [5, 32], "empty_2d_boxes": 0, "zero_1step_mobility": "364/367 (99.2%)"}
+  },
+  "delsarte_void_and_autocorrelation": {
+    "C5^4_base": 25.0,
+    "C5^4_void_bool3": 25.0,
+    "C5^4_sa2_slabs": 25.0,
+    "C7^3_base": 36.517283,
+    "C7^3_void_bool3_noslabs": 36.297981,
+    "C7^3_las15_schrijver_slabs": 35.0,
+    "C7^3_sa2_slabs": 34.99037,
+    "C7^4_base": 121.152193,
+    "C7^4_with_slabs": 115.5,
+    "C7^4_slabs_void_bool3_intvar": 115.494748,
+    "f_lov_prod_min_GV": -1.639,
+    "f_lov_LP_min_GV": -0.561,
+    "f_115_slabs": {"M": 115.5, "min_GV": 0.583, "max_f_non0": 0.2616, "top_K_mode": [1, 3, 3, 3]},
+    "f_seed_108": {"M": 108.0, "min_GV": 1.3, "max_f_non0": 0.0853, "top_K_mode": [0, 1, 1, 3]}
+  },
+  "handoff_for_phase_engine": [
+    "Enforce box-void autocorrelation nonnegativity G_V(z) = 7^d/M - 2^(d+1) + G_S(z) >= 0 (fails on f_lov_prod at -1.639 and cuts C_7^3 without slab bounds).",
+    "Enforce 2^d-box non-vacancy (B_d^T S >= 5 everywhere in seed_d4_108 and seed_d5_367; zero empty 2^d-boxes) and upper cap on orbit autocorrelation f(z) (max_f_non0 = 0.0853 in 108 vs 0.2616 in 115.5-slab and 0.8019 in f_lov_prod).",
+    "Realize why 115.5 survives in 35-orbit Delsarte: top mode (1,3,3,3) encodes Period-2 alternation, which is valid on any 3-slice window (SA_2/Las1.5) and only fails mod-7."
+  ],
+  "handoff_for_brick_forge": [
+    "102/108 (94.4%) vertices in seed_d4_108 and 364/367 (99.2%) in seed_d5_367 have ZERO 1-step L1-mobility; single-point moves freeze immediately without multi-point slice-rotation moves.",
+    "Across all 7 slices of d4_108 (ax 0,1,3) and d5_367, distance-2 exact slice overlap ov2_pts = |I_t cap I_{t+2}| is tiny (0-4 points out of 52-55 in d5_367; 0-2 on 3/4 axes in d4_108), proving Period-2 reuse kills packings.",
+    "Empty 2^d-boxes = 0 (min B_d^T S = 5 in both d=4 and d=5): every 2^d void neighborhood is partially covered (>=5/16 or >=5/32), so high-port d=6/7 bricks must break 2-slice Period-2 alignment via mod-7 drifting slices (like I_5's Period-5 shift in C_5^4) rather than static slice pairing."
+  ]
+}
