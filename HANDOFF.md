@@ -100,18 +100,25 @@ Pure-kernel Lean `v4.32.2` / Mathlib `v4.32.2` (`propext`, `Classical.choice`, `
      2. **Super-Lovász `COP(alpha)` Phase Diagram & Iso VI:** Proved `T_{beta_7} === T_{c_Hess}^{otimes d}`, `SA3=0.928 < 1`, KKT `Theta_{Q_*}===Theta_{COP}`, `f_2* = 3.313824` at `alpha_* = 0.5583` (`93.5%` gap gone -> retired `alpha_*`), sharpening `Door C1''` to `alpha in [0.65, 0.85]` (Log-Gauss `2.8316`, `3.2613` blurred crystal).
      3. **Viennot Boundaries & Wall 31C:** Proved universal `P_3` and claw-free/regular `P_4` submultiplicativity vs exact star refutations (`K_{1,8}` breaks `p_1`, `K_{1,9}` breaks `P_5`, `K_{1,17}` breaks `P_4`); sealed Log-Gaussian (`2.4339`), BP (`1.75`), `GL_2(F_7)` (`0/2016`), 3D HNF (`31`), `Thm 3C` dislocation, and coset-shift collapse (`1.8629^d/m`).
    - **Kernel-Checked Lean 4 Skeletons (`ShannonC7/` untouched; `lake env lean` exit `0`):** [`Stage18UB.lean`](research/stage18/lean_proto/Stage18UB.lean) (`700` lines, `9.864 s`, `22` zero-`sorry` theorems/lemmas, `2` `sorry`s `L666, L697`) and [`Stage18LB.lean`](research/stage18/lean_proto/Stage18LB.lean) (`1,194` lines, `5.545 s`, `28` zero-`sorry` theorems/lemmas incl. end-to-end `VT_C5`, `2` `sorry`s `L1126, L1163`).
+18. **`research/stage19/` ([`STAGE19_RESET_BRIEF.md`](research/stage19/STAGE19_RESET_BRIEF.md), [`audit_c1.md`](research/stage19/cycle1/audit_c1.md), [`audit_c2.md`](research/stage19/cycle2/audit_c2.md), & `lean_proto/{Stage19C1,Stage19C2}.lean` — 2-Cycle Breakthrough Engine & `Walls 32 / 32B / 32C`):**
+    - **Cycle 1 (`7d3a3a8`, `audit_stage19_c1.py` `42/42 PASS`, [`Stage19C1.lean`](research/stage19/lean_proto/Stage19C1.lean) `2,950` lines, `9.230 s`, `24` zero-`sorry` theorems + `2` open `sorry`s `L2930, L2942`):** Certified `vt_group_equivariant_collapse` (`0 sorry`), bilinear catalysis foundations, and non-conic `COP(0.75)`/`C2'` stress tests.
+    - **Cycle 2 (`audit_stage19_c2.py` `43/43 PASS`, [`Stage19C2.lean`](research/stage19/lean_proto/Stage19C2.lean) `2,260` lines, `13.790 s`, `0 sorry` across `18` theorems + `3` constructors) Closed ALL Three Stage 18 Survivors:**
+      - **Wall 32 (`Door C2'`):** Proved `svc(H) in [2^d-1, chi(H)-1]`, flat `R((t))` strict colorings force `k+1 >= vartheta`, `49x10` Schur breaks `1,254,768/5,570,320` pairs of `C_7^4`, and `Thm C2.4` kills ALL complex/compact-group phase schemes by `d <= 4` (`min_theta max_{d<=4} cos(d*theta) = 0.309017 > 0`).
+      - **Wall 32B (`Door C1''`):** `Thm B5` zero-loss Jensen reduces `COP(alpha)` on `(u_1, 1)` to `Theta_cat <= vartheta`; `Bilinear Iso VII` locks `p'ᵀ W p = vartheta^-a` identically (`max_err <= 1.67e-16`), and `Thm D10A` proves `100%` closed-neighborhood domination at `97.96%` zeros (`kappa_2 = 3.1544`, `kappa_3 = kappa_4 = kappa_2`).
+      - **Wall 32C (`LB`):** Exact raw-12-clique MILP proves `alpha(C_7^c x C_7^2) = 21` and `Thm 19A.7–19A.8` refutes `open_target_2A` (`<= 3,865 < 3,904`); sets all-time machine-checked `k=1` records `T_{5,2}` (`rho = 3.21407033`) and `H_8` (`rho = 3.21363561`) + `Thm D8` (`16/16` splits) + `Thm 19A.10` `k=5` `baseR5 x H_6` melt (`367.374190592 -> 3.258530035`) + `Z_4^d` Keller average-degree blowup (`E[deg](d=8) = 74.5749`). Unanimously triggered **`[paradigm-reset]` into Stage 20**.
 
 ---
 
-## 3. Exact Surviving Frontiers (`Walls 1–31` Complete)
+## 3. Exact Surviving Frontiers (`Walls 1–32` Complete — Stage 20 Paradigm Reset)
 
-Do **not** repeat any family inside Walls 1–31 (check [DEAD_ENDS_REGISTRY.md](DEAD_ENDS_REGISTRY.md) first; see [STAGE18_DOSSIER.md](research/stage18/STAGE18_DOSSIER.md), [Stage18UB.lean](research/stage18/lean_proto/Stage18UB.lean), & [Stage18LB.lean](research/stage18/lean_proto/Stage18LB.lean)):
+Do **not** repeat any family inside Walls 1–32 (check [DEAD_ENDS_REGISTRY.md](DEAD_ENDS_REGISTRY.md) and [`STAGE19_RESET_BRIEF.md`](research/stage19/STAGE19_RESET_BRIEF.md) first; see [`Stage19C2.lean`](research/stage19/lean_proto/Stage19C2.lean)):
 
-- **Three Surviving Stage 19 Mechanisms + Four Isolated Lean 4 Doors (`\Theta(C_7) = \vartheta(C_7)` remains barrier-consistent):**
-  1. **`Door C1''` at $\alpha \in [0.65, 0.85]$ (`Stage18UB.lean:666`):** Non-conic global LB on $\min_{p \in \Delta(\mathbb{Z}_7^d)} p^\top L_\alpha^{(d)} p$ (e.g. `alpha = 0.75`, LogGauss `2.8316`, empirical `3.2613`).
-  2. **`Door C2'` Beyond Walls 1–31 (`Stage18UB.lean:697`):** Asymptotic $\Phi_{\mathrm{Box}}(C_7^d)^{1/d}$ (`C_7^3 <= 36`?) or claw-free/regular Viennot `P_4`/multi-graph functional obeying `W32.3`.
-  3. **`LB` High-$k \ge 4$ Non-Equivariant Catalysis (`Stage18LB.lean:1126`):** `VT_C5`-style symmetry breaking on imperfect catalysts clearing fiber ceiling `> 3.2588401`.
-  4. **`LB` Beyond-Wall-31C High-$d$ Non-Brick Packing (`Stage18LB.lean:1163`):** Correlated high-$d$ non-brick construction escaping all 5 branches of Wall 31C.
+- **Five Radical Outside-Walls-1–32 Directions for Stage 20 (`\Theta(C_7) = \vartheta(C_7)` remains barrier-consistent):**
+  1. **`S20-UB1` (Transverse-Hessian / Discrete Distance-to-Min-Face):** Invariants directly breaking $G \leftrightarrow G^c$ min-face duality (`Theta_cat` flatness) via off-min-face transverse geometry (`d >= 2`).
+  2. **`S20-UB2` (Char-7 Combinatorial Nullstellensatz + `NCBC` Kill-Test):** Polynomial-method degree/coefficient barriers over $\mathbb{F}_7$ encoding `(x_i - y_i)^2 \in \{2, 4\} \pmod 7`, plus 1 quick kill-test of unbounded non-compact block schemes (`NCBC`) — last untested `Wall 32` corner.
+  3. **`S20-LB1` (Intrinsically Non-`baseR5` Multi-Letter `Realisation`):** Finite-state `Realisation` constructed directly at `d in {6, 7, 8, 10}` via `XOR+POPCOUNT` + `realisationCatLift` (completely outside 5D `baseR5` templates).
+  4. **`S20-LB2` (Infinite-State Pushdown Automata / Keevash Absorption):** Context-free / stack-counter automata or randomized template + iterative absorption escaping `NonPerronBarrier.lean`.
+  5. **`S20-DIAG` (Complement & 4D Diagnostic Blitz):** Fresh attack on `Theta(C_7^c)` (`2.036699..2.109916` via `W32.3`) or exact proof of `alpha(C_7^4) <= 111`.
 
 ---
 
