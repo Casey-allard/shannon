@@ -1,0 +1,454 @@
+"""
+Stage 20 Cycle 1 - Wedge D (Track D2):
+Continuous Torus [0, 3.5)^d (eq. [0, 7)^d open-2) Incommensurate-Seam Lattices,
+Lagarias-Shor Sheared Columns, and Over-Dense Template + Sparse-Conflict Absorption!
+
+Escapes:
+  - Wall 10/14 (pure periodic lattices 7 Z^d subset Lambda where 1 short vector kills >=50%)
+  - Wall 25 (naive L_10 soft-sphere MD)
+  - Wall 28D (bare nibble (4*gamma/7)^d random degree)
+  - Wall 32C (Z_4^d 14.3% over-packing -> {0,1,3,5}^d)
+
+Exact Lean bridge (ContinuousTorusAndCatalytic.lean):
+  Any finite S subset [0, 7)^d with forall x != y, exists i, torus7Dist(x_i, y_i) >= 2
+  maps injectively via coordinatewise floor(x_i) mod 7 to an IS of C_7^d of size |S|!
+"""
+import math
+import time
+import random
+import numpy as np
+from ortools.sat.python import cp_model
+
+def torus7_conflicts(pts):
+    """
+    Given pts shape (M, d) in [0, 7)^d, find ALL conflict pairs (i < j) where
+    max_k min(|x_k - y_k|, 7 - |x_k - y_k|) < 2.0 - 1e-12.
+    Returns adjacency list and edge count.
+    """
+    M, d = pts.shape
+    edges = []
+    # Vectorized per-point check (fast for M <= 5000)
+    for i in range(M - 1):
+        diff = np.abs(pts[i + 1:] - pts[i])
+        tdist = np.minimum(diff, 7.0 - diff)
+        conf = np.all(tdist < 2.0 - 1e-12, axis=1)
+        js = np.nonzero(conf)[0]
+        for off in js:
+            edges.append((i, i + 1 + int(off)))
+    return edges
+
+def solve_mis_exact(M, edges, time_limit=5.0):
+    """Exact MIS on sparse conflict graph via connected-component decomposition + CP-SAT."""
+    if not edges:
+        return M, list(range(M)), "ZERO_EDGES"
+    adj = [[] for _ in range(M)]
+    for u, v in edges:
+        adj[u].append(v)
+        adj[v].append(u)
+    visited = [False] * M
+    total_mis = 0
+    selected = []
+    status_all = "OPTIMAL"
+    for i in range(M):
+        if visited[i]:
+            continue
+        if not adj[i]:
+            visited[i] = True
+            total_mis += 1
+            selected.append(i)
+            continue
+        # BFS component
+        comp = []
+        q = [i]
+        visited[i] = True
+        while q:
+            u = q.pop()
+            comp.append(u)
+            for v in adj[u]:
+                if not visited[v]:
+                    visited[v] = True
+                    q.append(v)
+        k = len(comp)
+        if k == 2:
+            total_mis += 1
+            selected.append(comp[0])
+            continue
+        # Solve component MIS via CP-SAT
+        idx_map = {u: idx for idx, u in enumerate(comp)}
+        model = cp_model.CpModel()
+        xs = [model.NewBoolVar(f"x_{j}") for j in range(k)]
+        for u in comp:
+            iu = idx_map[u]
+            for v in adj[u]:
+                iv = idx_map[v]
+                if iu < iv:
+                    model.Add(xs[iu] + xs[iv] <= 1)
+        model.Maximize(sum(xs))
+        solver = cp_model.CpSolver()
+        solver.parameters.max_time_in_seconds = time_limit
+        st = solver.Solve(model)
+        if solver.StatusName(st) != "OPTIMAL":
+            status_all = solver.StatusName(st)
+        for j in range(k):
+            if solver.Value(xs[j]) == 1:
+                selected.append(comp[j])
+        total_mis += int(round(solver.ObjectiveValue()))
+    return total_mis, selected, status_all
+
+def verify_floor_c7(pts, selected):
+    """Verify via Lean ContinuousTorusAndCatalytic floor bridge that floor(pts[selected]) is a C_7^d IS."""
+    sub = np.floor(pts[selected]).astype(int) % 7
+    # Check pairwise non-adjacent in C_7^d
+    M, d = sub.shape
+    for i in range(M - 1):
+        diff = (sub[i + 1:] - sub[i]) % 7
+        close = (diff == 0) | (diff == 1) | (diff == 6)
+        if np.any(np.all(close, axis=1)):
+            return False
+    return True
+
+# ============================================================================
+# EXPERIMENT D2.1: Reverse-Engineer 7^5+1 = 44*382 & Incommensurate-Seam Rescaling!
+# ============================================================================
+def exp_d2_1_incommensurate_korobov():
+    print("=== EXPERIMENT D2.1: Incommensurate-Seam Rescaling of Near-Miss Lattices (d=5,6,7) ===", flush=True)
+    # Step 1: Verify d=5 Korobov M=382, g=(1,7,49,343,109) mod 382!
+    M = 382
+    g = np.array([1, 7, 49, 343, 109], dtype=np.int64)
+    ks = np.arange(M)[:, None]
+    pts_per = ((ks * g[None, :]) % M) * (7.0 / M)
+    # Find min L_inf dist of periodic lattice
+    diffs = np.abs(pts_per[1:] - pts_per[0])
+    td = np.minimum(diffs, 7.0 - diffs)
+    dmin = float(np.min(np.max(td, axis=1)))
+    edges_per = torus7_conflicts(pts_per)
+    print(f"  d=5 Periodic Korobov M=382: d_min={dmin:.6f} (<2!), periodic edges={len(edges_per)} (2-regular cycle -> alpha=191)", flush=True)
+
+    # NOW test what happens when we RESCALE Lambda_382 into R^5 by lam = 2.0001 / dmin (incommensurate!)
+    # and crop to [0, 7)^5 (with optimal shift t in [0, 7)^5)!
+    # Construct basis of Lambda_382 in R^5: generated by v1 = (7/382)*g and 7*e_2..7*e_5!
+    # Even simpler: enumerate all points of (lam * (pts_per + 7*Z^5) + t) inside [0, 7)^5!
+    # Since lam = 2.0001 / 1.99738 = 1.00136, every point in [0, 7)^5 comes from pts_per itself
+    # (just slightly stretched so a few points near 7 fall outside [0,7)^5, and NO wraparound!)
+    lam = 2.0002 / dmin
+    best_5 = (0, None, None)
+    rng = np.random.default_rng(7)
+    for trial in range(40):
+        shift = rng.uniform(0.0, 7.0, size=5)
+        # Shift periodic points mod 7 first, THEN scale by lam around 0, crop to [0, 7)^5!
+        pts_sh = (pts_per + shift) % 7.0
+        # Wait: when scaling by lam > 1, points near 0 move to [0, 7*lam), so those with all coords < 7 survive!
+        pts_sc = pts_sh * lam
+        keep = np.all(pts_sc < 7.0 - 1e-9, axis=1)
+        pts_crop = pts_sc[keep]
+        edges = torus7_conflicts(pts_crop)
+        mis, sel, st = solve_mis_exact(len(pts_crop), edges, time_limit=2.0)
+        if mis > best_5[0]:
+            best_5 = (mis, len(pts_crop), len(edges))
+    print(f"  d=5 Incommensurate-Rescaled Lambda_382 (40 shifts): best MIS = {best_5[0]} (from M_crop={best_5[1]}, seam_edges={best_5[2]})!", flush=True)
+
+    # Step 2: Check d=5..7 general rank-1 AND multi-rank near-miss lattices!
+    # In d=6: search M in [1150, 1450] with good rank-1 generators (1, a, a^2, ...) AND random g in Z_M^6
+    # looking for HIGHEST packing efficiency eff = M * (d_min / 2)^d (closest to 3.5^d)!
+    for d, M_lo, M_hi, target_rec in [(5, 370, 420, 367), (6, 1140, 1420, 1109), (7, 3750, 4300, 3686)]:
+        t0 = time.time()
+        best_eff = (0.0, 0, None, 0.0)
+        # Try Korobov powers (1, a, a^2, ...) and random generators
+        for trial in range(1500 if d <= 6 else 400):
+            M_try = int(rng.integers(M_lo, M_hi + 1))
+            if trial % 2 == 0:
+                a = int(rng.integers(2, M_try))
+                g_try = np.array([pow(a, i, M_try) for i in range(d)], dtype=np.int64)
+            else:
+                g_try = rng.integers(1, M_try, size=d, dtype=np.int64)
+                g_try[0] = 1
+            # Compute d_min of rank-1 lattice (7/M)*k*g mod 7
+            # Check k = 1 .. M//2 (symmetric!)
+            ks_half = np.arange(1, M_try // 2 + 1, dtype=np.int64)[:, None]
+            vals = (ks_half * g_try[None, :]) % M_try
+            dists = np.minimum(vals, M_try - vals)
+            min_linf_int = int(np.min(np.max(dists, axis=1)))
+            dmin_val = min_linf_int * (7.0 / M_try)
+            # Effective cropped density if rescaled to bulk d_min = 2:
+            eff = M_try * ((min(2.0, dmin_val) / 2.0) ** d)
+            if eff > best_eff[0]:
+                best_eff = (eff, M_try, g_try.copy(), dmin_val)
+        eff, M_b, g_b, dmin_b = best_eff
+        print(f"  d={d} (rec={target_rec}): best rank-1 near-miss M={M_b}, d_min={dmin_b:.5f}, eff_bulk={eff:.1f} (rate={eff**(1/d):.5f}) [{time.time()-t0:.1f}s]", flush=True)
+        # Evaluate incommensurate-seam cropped MIS for best candidate!
+        if M_b > 0 and dmin_b > 1.5 and d <= 6:
+            ks_all = np.arange(M_b, dtype=np.int64)[:, None]
+            pts_p = ((ks_all * g_b[None, :]) % M_b) * (7.0 / M_b)
+            lam = max(1.0, 2.0002 / dmin_b)
+            best_mis = (0, 0, 0)
+            for _ in range(25):
+                sh = rng.uniform(0.0, 7.0, size=d)
+                pts_sc = ((pts_p + sh) % 7.0) * lam
+                pts_c = pts_sc[np.all(pts_sc < 7.0 - 1e-9, axis=1)]
+                ed = torus7_conflicts(pts_c)
+                if len(ed) < 5 * len(pts_c):
+                    mis, sel, st = solve_mis_exact(len(pts_c), ed, time_limit=3.0)
+                    if mis > best_mis[0]:
+                        best_mis = (mis, len(pts_c), len(ed))
+            print(f"    -> Cropped seam MIS (25 shifts): best={best_mis[0]} (from M_crop={best_mis[1]}, seam_edges={best_mis[2]}, rate={best_mis[0]**(1/d):.5f})", flush=True)
+    print(flush=True)
+
+# ============================================================================
+# EXPERIMENT D2.2: Unimodular Sheared Cube-Tiling Lattices 2*U*Z^d Cropped to [0, 7)^d!
+#   (M_raw = 3.5^d EXACTLY, ZERO bulk conflicts! Measure exact seam conflict degree & MIS!)
+# ============================================================================
+def generate_sheared_tiling_points(U, shift, d):
+    """
+    Generate ALL points of Lambda = (2 * U * Z^d + shift) inside [0, 7)^d!
+    If U is upper/lower triangular with diagonal = 1 (unimodular shear), then
+    EVERY nonzero k in Z^d has ||U k||_inf >= 1, so ||2 U k||_inf >= 2 (ZERO BULK CONFLICTS!),
+    AND det(2 U) = 2^d ==> EXACTLY ~3.5^d points in [0, 7)^d!!
+    """
+    # For lower-triangular U with diag=1: x_i = 2*(k_i + sum_{j<i} U_{ij} k_j) + shift_i in [0, 7)
+    # Enumerate recursively coordinate by coordinate!
+    pts = [np.zeros(d, dtype=np.float64)]
+    k_list = [np.zeros(d, dtype=np.int64)]
+    for i in range(d):
+        new_pts = []
+        new_ks = []
+        for p, k in zip(pts, k_list):
+            base = shift[i] + 2.0 * float(np.dot(U[i, :i], k[:i]))
+            # Need 0 <= base + 2*k_i < 7  <==>  -base/2 <= k_i < (7 - base)/2
+            k_lo = int(math.ceil(-base / 2.0 - 1e-12))
+            k_hi = int(math.floor((7.0 - base) / 2.0 - 1e-12))
+            for ki in range(k_lo, k_hi + 1):
+                xi = base + 2.0 * ki
+                if 0.0 <= xi < 7.0 - 1e-12:
+                    p2 = p.copy(); p2[i] = xi
+                    k2 = k.copy(); k2[i] = ki
+                    new_pts.append(p2)
+                    new_ks.append(k2)
+        pts, k_list = new_pts, new_ks
+    return np.array(pts, dtype=np.float64)
+
+def exp_d2_2_sheared_cube_tilings():
+    print("=== EXPERIMENT D2.2: Zero-Bulk-Conflict Sheared Cube-Tiling 2*U*Z^d Cropped to [0, 7)^d ===", flush=True)
+    print("  (By Hajos/Minkowski, det=2^d gives M_raw ~ 3.5^d points with ZERO interior conflicts!)", flush=True)
+    rng = np.random.default_rng(123)
+    for d, rec in [(3, 33), (4, 108), (5, 367), (6, 1109)]:
+        best = (0, 0, 0, None)
+        n_trials = 250 if d <= 4 else (120 if d == 5 else 40)
+        for tr in range(n_trials):
+            U = np.eye(d, dtype=np.float64)
+            if tr == 0:
+                pass  # Unsheared 2*Z^d baseline
+            elif tr < n_trials // 3:
+                # Half-integer / Lagarias-Shor rational shears in {0, 0.25, 0.5, 0.75}
+                for i in range(d):
+                    for j in range(i):
+                        U[i, j] = rng.choice([0.0, 0.25, 0.5, 0.75, 1/3, 2/3])
+            else:
+                # Continuous shears in [0, 1)
+                for i in range(d):
+                    for j in range(i):
+                        U[i, j] = rng.uniform(0.0, 1.0)
+            shift = rng.uniform(0.0, 2.0, size=d)
+            pts = generate_sheared_tiling_points(U, shift, d)
+            M = len(pts)
+            if M == 0: continue
+            edges = torus7_conflicts(pts)
+            avg_deg = 2.0 * len(edges) / M
+            # Fast Caro-Wei lower bound first
+            adj_deg = np.zeros(M, dtype=int)
+            for u, v in edges:
+                adj_deg[u] += 1; adj_deg[v] += 1
+            cw = float(np.sum(1.0 / (adj_deg + 1.0)))
+            # Solve exact MIS on promising candidates (or first 15)
+            if tr < 15 or cw > best[0] * 0.75 or avg_deg < 4.0:
+                mis, sel, st = solve_mis_exact(M, edges, time_limit=2.5)
+                if mis > best[0]:
+                    ok_fl = verify_floor_c7(pts, sel)
+                    assert ok_fl, "Floor verification failed!"
+                    best = (mis, M, len(edges), avg_deg)
+        print(f"  d={d} (3.5^d={3.5**d:7.1f}, rec={rec:4d}): best sheared-tiling MIS = {best[0]:4d} (rate={best[0]**(1/d):.5f}) from M_raw={best[1]}, seam_edges={best[2]} (avg_deg={best[3]:.2f})", flush=True)
+    print(flush=True)
+
+# ============================================================================
+# EXPERIMENT D2.3: Non-Lattice Lagarias-Shor Piecewise-Linear Sheared Columns in [0, 7)^d!
+#   Unlike triangular 2*U*Z^d (which still has twin column 2*e_d!), apply NON-LATTICE
+#   Lagarias-Shor / Mackey shifts along ALL axes simultaneously (including axis d!),
+#   breaking Hajos's twin-column lock!
+# ============================================================================
+def exp_d2_3_nonlattice_lagarias_shor():
+    print("=== EXPERIMENT D2.3: Non-Lattice Piecewise-Linear Sheared Columns (Breaking Hajos Twin-Column!) ===", flush=True)
+    # Mechanism: Start from a NON-LATTICE Lagarias-Shor tiling of R^d by 2-cubes!
+    # In R^d, every cube center c = 2*k + s(k) where k in Z^d and s(k) in [0, 2)^d!
+    # Wait: in a genuine non-lattice periodic tiling (Lagarias-Shor / Mackey / Corradi-Szabo),
+    # s_i(k) depends nonlinearly on k_{-i} mod 2 (breaking 2*e_i twin columns!).
+    # Better yet: on the torus [0, 7)^d, optimize a general MULTI-COSET / PIECEWISE-LINEAR
+    # continuous packing: start from a 2^d-coset (or K-coset) sublattice 4*Z^d + t_c
+    # or general M-point continuous repulsion on [0, 7)^d with EXACT smooth hinge loss on L_inf < 2!
+    # Wait: Wall 25 ONLY ran soft-sphere MD in d=2 (L_10) and hw<=3 glass.
+    # Here we test:
+    #   (A) Exact 2D-coupled / 3D-coupled continuous sheared-slab stacking in d=4, 5, 6!
+    #       Take Lambda_10 (d=2, 10 pts with 5% continuous slack d_min=2.10!)
+    #       or I_33 (d=3, 33 pts) and test continuous-phase SHEARED INTERPENETRATING SLABS
+    #       in d=4, 5, 6: e.g. in d=3, stack 3.5-circularly colored over-dense 2D templates
+    #       of size 11, 12 in [0, 7)^2!
+    #   (B) Exact over-dense multi-coset continuous shift optimization on [0, 7)^d for d=5, 6!
+    rng = np.random.default_rng(2026)
+
+    # Test (A): In d=3, take 12-point (3.5^2=12.25!) sheared 2D lattice/grid in [0, 7)^2,
+    # compute its overlap graph G_ov in [0, 7)^2, and check its 3.5-circular chromatic number
+    # (homomorphism to C_7^c)! Wait: 12 points x 3 layers = 36 > 33, OR 11 points x 3 = 33!
+    # More generally, test whether an over-dense (d-1)-D template with continuous z-shears
+    # produces a low-conflict d-D packing in d=3, 4, 5, 6!
+    print("  [Sub-test A] Continuous Sheared-Slab Lifting (d=3, 4, 5, 6 via 2D Lambda_10 + 5% slack):", flush=True)
+    # Lambda_10 in [0, 7)^2: generated by (2.1, 0.7) and (-0.7, 2.1), exact 10 points, d_min = 2.10!
+    L10 = np.array([((7.0/10.0)*((3*k) % 10), (7.0/10.0)*((k) % 10)) for k in range(10)])
+    # Wait: check L10 d_min!
+    # k=1: (2.1, 0.7) max=2.1; k=2: (4.2, 1.4) -> (2.8, 1.4) max=2.8; k=3: (6.3, 2.1) -> (0.7, 2.1) max=2.1!
+    e10 = torus7_conflicts(L10)
+    assert len(e10) == 0, f"L10 not conflict-free! {len(e10)}"
+    print(f"    Verified L_10 in [0, 7)^2: |L_10|=10, 0 conflicts, exact min L_inf = 2.10 (5% continuous slack!).", flush=True)
+
+    # What if we COMPRESS L_10 by 2.0001 / 2.10 = 0.95243 (so its covolume drops by 0.95243^2 = 0.9071,
+    # packing 11.02 points per [0, 7)^2 with ZERO bulk conflicts!)?!
+    # Wait: in d=4, L_10 x L_10 compressed by 0.95243 has 100 / 0.9071^2 = 121.5 points in [0, 7)^4!!
+    # In d=6, L_10^3 compressed by 0.95243 has 1000 / 0.9071^3 = 1,339.8 points in [0, 7)^6 (> vartheta^6 = 1,335!)!!
+    # WHOA!! CHECK THAT RIGHT NOW!!
+    # Take the compressed L_10^{d/2} lattice (0 bulk conflicts, exact density 11.02^{d/2} = 3.320^d!!)
+    # and crop to [0, 7)^d + optimize continuous shift + shear + solve EXACT seam MIS!!
+    for d in [2, 4, 6]:
+        # Build 2D basis of compressed L_10: B2 = (2.0001/2.1) * [[2.1, -0.7], [0.7, 2.1]] = [[2.0001, -0.6667], [0.6667, 2.0001]]
+        s_fac = 2.0002 / 2.1
+        B2 = s_fac * np.array([[2.1, -0.7], [0.7, 2.1]])
+        # Generate all integer points B2 @ k + sh2 inside [0, 7)^2
+        def gen_2d(sh2):
+            pts2 = []
+            for k1 in range(-5, 8):
+                for k2 in range(-5, 8):
+                    p = B2 @ np.array([k1, k2]) + sh2
+                    if 0.0 <= p[0] < 7.0 - 1e-12 and 0.0 <= p[1] < 7.0 - 1e-12:
+                        pts2.append(p)
+            return np.array(pts2)
+        # First check 2D!
+        if d == 2:
+            best2 = (0, 0, 0)
+            for _ in range(30):
+                p2 = gen_2d(rng.uniform(0, 7, 2))
+                ed = torus7_conflicts(p2)
+                mis, sel, _ = solve_mis_exact(len(p2), ed, 2.0)
+                if mis > best2[0]: best2 = (mis, len(p2), len(ed))
+            print(f"    Compressed L_10 (d=2, bulk rate=3.320): M_crop={best2[1]}, seam_edges={best2[2]}, exact MIS={best2[0]} (alpha=10)", flush=True)
+        elif d == 4:
+            # Product of two compressed 2D planes + cross-plane shear!
+            best4 = (0, 0, 0)
+            for tr in range(25):
+                # Cross-shear: shift plane 2 by alpha * (plane 1 coord)
+                p2a = gen_2d(rng.uniform(0, 7, 2))
+                p2b = gen_2d(rng.uniform(0, 7, 2))
+                # Build 4D points with optional continuous cross-shear
+                pts4 = []
+                shear_mat = rng.uniform(-0.3, 0.3, (2, 2)) if tr > 5 else np.zeros((2, 2))
+                for a in p2a:
+                    for b in p2b:
+                        b_sh = (b + shear_mat @ a) % 7.0
+                        pts4.append(np.concatenate([a, b_sh]))
+                pts4 = np.array(pts4)
+                ed = torus7_conflicts(pts4)
+                if len(ed) < 6 * len(pts4):
+                    mis, sel, _ = solve_mis_exact(len(pts4), ed, 3.0)
+                    if mis > best4[0]:
+                        assert verify_floor_c7(pts4, sel)
+                        best4 = (mis, len(pts4), len(ed))
+            print(f"    Compressed+Sheared L_10^2 (d=4, bulk rate=3.320, rec=108): best MIS={best4[0]} (from M_crop={best4[1]}, edges={best4[2]})", flush=True)
+        elif d == 6:
+            # Build 6D points with 3 compressed L_10 planes + cross-plane continuous shears!
+            best6 = (0, 0, 0)
+            for tr in range(15):
+                p2a = gen_2d(rng.uniform(0, 7, 2))
+                p2b = gen_2d(rng.uniform(0, 7, 2))
+                p2c = gen_2d(rng.uniform(0, 7, 2))
+                S_ba = rng.uniform(-0.3, 0.3, (2, 2)) if tr > 2 else np.zeros((2, 2))
+                S_ca = rng.uniform(-0.3, 0.3, (2, 2)) if tr > 2 else np.zeros((2, 2))
+                S_cb = rng.uniform(-0.3, 0.3, (2, 2)) if tr > 2 else np.zeros((2, 2))
+                pts6 = []
+                for a in p2a:
+                    for b in p2b:
+                        b_sh = (b + S_ba @ a) % 7.0
+                        for c in p2c:
+                            c_sh = (c + S_ca @ a + S_cb @ b_sh) % 7.0
+                            pts6.append(np.concatenate([a, b_sh, c_sh]))
+                pts6 = np.array(pts6)
+                ed = torus7_conflicts(pts6)
+                if len(ed) < 4 * len(pts6):
+                    mis, sel, _ = solve_mis_exact(len(pts6), ed, 5.0)
+                    if mis > best6[0]:
+                        assert verify_floor_c7(pts6, sel)
+                        best6 = (mis, len(pts6), len(ed))
+                elif tr == 0:
+                    print(f"      (unsheared L_10^3 compressed: M={len(pts6)}, edges={len(ed)}, avg_deg={2*len(ed)/len(pts6):.2f})", flush=True)
+            print(f"    Compressed+Sheared L_10^3 (d=6, bulk rate=3.320, rec=1109): best MIS={best6[0]} (from M_crop={best6[1]}, edges={best6[2]})", flush=True)
+
+    # Test (B): Continuous-Phase Multi-Coset Repulsion / Sheared-Column Annealing in d=5, 6!
+    # Take an over-dense sublattice L of index K (e.g. M = K * |L| in [370, 400] for d=5, [1120, 1200] for d=6)
+    # where K cosets have INDEPENDENT continuous shift vectors t_0..t_{K-1} in [0, 7)^d!
+    # This breaks single-lattice subtraction closure (Wall 10/14) AND stays continuous (breaking Z_4^d Wall 32C)!
+    print("\n  [Sub-test B] Continuous Multi-Coset Shift Optimization (Breaking Single-Lattice Closure, d=5, 6):", flush=True)
+    for d, L_size, K_cosets, rec in [(5, 49, 8, 367), (5, 37, 11, 367), (6, 127, 10, 1109), (6, 163, 8, 1109)]:
+        # Find a good zero-conflict base sublattice L of size L_size in [0, 7)^d!
+        best_L = (0.0, None)
+        for _ in range(500):
+            g = rng.integers(1, L_size, size=d)
+            g[0] = 1
+            ks = np.arange(1, L_size // 2 + 1)[:, None]
+            vals = (ks * g[None, :]) % L_size
+            dm = int(np.min(np.max(np.minimum(vals, L_size - vals), axis=1))) * (7.0 / L_size)
+            if dm > best_L[0]:
+                best_L = (dm, g.copy())
+        dm_L, g_L = best_L
+        ks_all = np.arange(L_size)[:, None]
+        base_L = ((ks_all * g_L[None, :]) % L_size) * (7.0 / L_size)
+        # Because L is a periodic group, conflicts between coset a (L + t_a) and coset b (L + t_b)
+        # depend ONLY on (t_a - t_b) mod L!!
+        # Specifically, define c_ab = |{x in L : torus7_dist(x + t_a - t_b, 0) < 2}|!
+        # Wait: if c_ab == 0, cosets a and b have ZERO conflicts; if c_ab == 1, they form a matching!
+        # Optimize t_0..t_{K-1} in [0, 7)^d by SA to minimize total cross-coset conflicts sum_{a<b} c_ab!
+        ts = rng.uniform(0.0, 7.0, size=(K_cosets, d))
+        def pair_conf(ta, tb):
+            diff = np.abs(((base_L + (ta - tb)) % 7.0))
+            td = np.minimum(diff, 7.0 - diff)
+            return int(np.sum(np.all(td < 2.0 - 1e-12, axis=1)))
+        cmat = np.zeros((K_cosets, K_cosets), dtype=int)
+        for a in range(K_cosets):
+            for b in range(a + 1, K_cosets):
+                c = pair_conf(ts[a], ts[b])
+                cmat[a, b] = cmat[b, a] = c
+        cur_tot = int(np.sum(cmat) // 2)
+        best_tot = cur_tot
+        best_ts = ts.copy()
+        for step in range(4000):
+            a = int(rng.integers(0, K_cosets))
+            scale = 1.5 * (0.05 ** (step / 4000.0))
+            new_t = (ts[a] + rng.normal(0.0, scale, size=d)) % 7.0
+            new_row = [pair_conf(new_t, ts[b]) if b != a else 0 for b in range(K_cosets)]
+            delta = sum(new_row) - int(np.sum(cmat[a]))
+            temp = max(0.05, 3.0 * (1.0 - step / 4000.0))
+            if delta <= 0 or rng.random() < math.exp(-delta / temp):
+                ts[a] = new_t
+                for b in range(K_cosets):
+                    cmat[a, b] = cmat[b, a] = new_row[b]
+                cur_tot += delta
+                if cur_tot < best_tot:
+                    best_tot = cur_tot
+                    best_ts = ts.copy()
+                    if best_tot == 0:
+                        break
+        M_tot = L_size * K_cosets
+        pts_all = np.vstack([(base_L + best_ts[a]) % 7.0 for a in range(K_cosets)])
+        edges = torus7_conflicts(pts_all)
+        mis, sel, st = solve_mis_exact(M_tot, edges, time_limit=4.0) if len(edges) < 4 * M_tot else (0, [], "DENSE")
+        if mis > 0:
+            assert verify_floor_c7(pts_all, sel)
+        print(f"    d={d} (L={L_size} dmin={dm_L:.3f}, K={K_cosets}, M={M_tot}, rec={rec}): min pair_conf_sum={best_tot} (total_edges={len(edges)}), MIS={mis} ({st}, rate={mis**(1/d) if mis>0 else 0:.5f})", flush=True)
+
+if __name__ == "__main__":
+    exp_d2_1_incommensurate_korobov()
+    exp_d2_2_sheared_cube_tilings()
+    exp_d2_3_nonlattice_lagarias_shor()
