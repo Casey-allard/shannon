@@ -2,7 +2,7 @@
 
 ## 1. Exact Target & Ground Truth
 - **ONLY TARGET:** `3.258840066218353<=Theta(C_7)<=3.317667207395` (`Wave26Lower`, `LovaszC7`); primal `alpha(C_7^{1..8})=3,10,33,108(<=112/114),367,1109,3686,12127`; `d=10:134753`; `d=20:18184849857`.
-- **HARD BINARY GATE (ZERO EXCEPTIONS):** Every search/proof/Lean/promotion MUST move primal `Theta(C_7)` or primal `alpha(C_7^d)`. BANNED: zero cycles/records/Lean on `Theta(C_7^c)`, `(C_7^c)^d`, or sub-threshold helpers (`H⊠C_7^d` below primal lift). `C_7^c` ONLY as 1s W32.3 UB filter.
+- **TWO-TIER GATE:** (1) *Theory Sandbox* (unrestricted): any toy graph (`C_5, C_7^c, Petersen, C_9, Paley`) allowed for fast CPU invention/counterexamples aimed at `Theta(C_7)`. (2) *Scoreboard/GPU/Lean* (strict primal-only): ZERO GPU grinding, Lean records, or `[breakthrough]` on `Theta(C_7^c)` or sub-threshold helpers; only primal `Theta(C_7)`/`alpha(C_7^d)` moves or load-bearing reductions.
 - **W32.3 Lock:** Sound `⊠`-submult UB `<3.3176672074` w/ `Phi(C_5)=sqrt(5)` -> `Phi(C_7^c) in (2.109916264,sqrt(5)]`.
 - **R1 (`n=7`, `>6` shift):** `(-1/7)=-1` (`C_7^c<=C_5`), `r_2~2.247>1`, `lam_3~-11.59`, 2-band opp cavity, `R_7`; trig flip `n>6`; `d=6` Korobov crash & `D_KL/d=0.0152<0.01789`.
 
