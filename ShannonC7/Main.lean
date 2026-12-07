@@ -48,6 +48,7 @@ import ShannonC7.UniversalSOSAndTensorBarriers
 import ShannonC7.ConvexCornerAndQuad113Reduction
 import ShannonC7.LinearPrimeCayley
 import ShannonC7.Stage20Records
+import ShannonC7.Stage21Records
 
 /-!
 # Shannon Capacity of the 7-Cycle (`ShannonC7.Main`)
@@ -484,6 +485,18 @@ theorem c7_pow8_lower :
 theorem c7_pow9_lower :
     39652 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 9).indepNum :=
   alpha_c7_pow9_ge_39652
+
+/-- Stage 21 upgraded pure-kernel 8th-power lower bound (`+24` over `Pow8Lower`):
+`12,143 ≤ α(C₇^⊠8)`. -/
+theorem c7_pow8_lower_s21 :
+    12143 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 8).indepNum :=
+  Stage21Records.alpha_c7_pow8_ge_12143
+
+/-- Stage 21 upgraded pure-kernel 9th-power lower bound (`+24` over `Pow9Lower`):
+`39,676 ≤ α(C₇^⊠9)`. -/
+theorem c7_pow9_lower_s21 :
+    39676 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 9).indepNum :=
+  Stage21Records.alpha_c7_pow9_ge_39676
 
 /-- Pure-kernel 10th-power lower bound: `134,753 ≤ α(C₇^⊠10)`. -/
 theorem c7_pow10_lower :

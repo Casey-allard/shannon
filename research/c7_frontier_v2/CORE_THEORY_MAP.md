@@ -1,8 +1,8 @@
 # $\Theta(C_7)$ Core Theory Map (Compact Working Brain)
 
 ## 1. Exact Target & Ground Truth
-- **ONLY TARGET:** `3.258840066218353<=Theta(C_7)<=3.317667207395` (`Wave26Lower`, `LovaszC7`); primal `alpha(C_7^{1..8})=3,10,33,108(<=112/114),367,1109,3686,12127`; `d=10:134753`; `d=20:18184849857`.
-- **TWO-TIER GATE:** (1) *Theory Sandbox* (unrestricted): any toy graph (`C_5, C_7^c, Petersen, C_9, Paley`) allowed for fast CPU invention/counterexamples aimed at `Theta(C_7)`. (2) *Scoreboard/GPU/Lean* (strict primal-only): ZERO GPU grinding, Lean records, or `[breakthrough]` on `Theta(C_7^c)` or sub-threshold helpers; only primal `Theta(C_7)`/`alpha(C_7^d)` moves or load-bearing reductions.
+- **ONLY TARGET:** `3.258840066218353<=Theta(C_7)<=3.317667207395` (`Wave26Lower`, `LovaszC7`); primal `alpha(C_7^{1..9})=3,10,33,108(<=112/114),367,1109,3686,12143,39676` (`Stage21Records`); `d=10:134753`; `d=20:18184849857`.
+- **TWO-TIER GATE:** (1) *Theory Sandbox* (free): toy graphs (`C_5,C_7^c,Pet,C_9,Paley`) for fast CPU invention/counterex aimed at `Theta(C_7)`. (2) *Scoreboard/GPU/Lean* (primal-only): ZERO GPU/Lean/records/`[breakthrough]` on `C_7^c` or sub-threshold helpers; only primal `Theta(C_7)`/`alpha(C_7^d)`/reductions.
 - **W32.3 Lock:** Sound `⊠`-submult UB `<3.3176672074` w/ `Phi(C_5)=sqrt(5)` -> `Phi(C_7^c) in (2.109916264,sqrt(5)]`.
 - **R1 (`n=7`, `>6` shift):** `(-1/7)=-1` (`C_7^c<=C_5`), `r_2~2.247>1`, `lam_3~-11.59`, 2-band opp cavity, `R_7`; trig flip `n>6`; `d=6` Korobov crash & `D_KL/d=0.0152<0.01789`.
 
@@ -18,7 +18,7 @@
 - **W9 (Co-Graph):** `LB-T1` kills bal `AC-6/8/10`; `K2/K5/K6/G_v^(4)` `>91.8% theta` (`108/105/146`).
 - **W10 (Lattice):** Parseval (`||v_0||_2~2.11`) `d=6` Bragg `<1.85` (`B_6^*->1.39`), `K=2<=1,091`.
 - **W11 (Rate/Flavor):** Sub-exp Grassmann/DPP (`d*1.306^d`); super-PSD=`theta`; Kraft `0.3646`, mod-7, Galois.
-- **W12 (d=5 baseR5):** `S_1(I_W)=S_1(X)` (`|Stab|=40`); `cav2<=2`, 3-rep UNSAT, `Z_2<=3.25861`, `367`.
+- **W12 (d=5 baseR5):** `S_1(I_W)=S_1(X)` (`|Stab(X)|=5,|Stab(S_1)|=40`); `cav2<=2`, 3-rep UNSAT, `Z_2<=3.25861`, `367`.
 - **W13 (d=6..8 Korobov):** `7^5+1=44*382` lacks `d=6..8`; GPU `XOR+POPCOUNT`+$E_8$ `1102/3670/12111`.
 - **W14 (Fubini/Sinc):** `E[sum p_1]=M(3/7)^d`; sinc^2 `1.91x` damps `+-3`; `15k` Mahler/LLL/9D Borsuk.
 - **W15 (minrk>=3.5^d):** `⊠`-closed `K<=COP` -> `theta`; `minrk_F>=3.5^d`; `D2` vac; `B3` `2.8x/dim`.
@@ -38,12 +38,12 @@
 - **W29 (S16):** `UB` Cubic-Skew (`TTT=0`), `H_box_def`, `B_df<=1`, `alpha(C_7^3)=33(min_odd=21)`, `C_7^4 115.5/112`; `LB 1109/3686/12111+Sep18`.
 - **W30 (S17):** `2^dM(a<u_1)` Proj-Bern `d_peak=11` (`0.9717^d->0`), `D_opt 1.005`, Parry `GCLP`, `Lam_brick`, flat `U(1)`, `S_m/C_5^2xC_{4,6}`, Bethe/Kikuchi`<0`, `d=6` cyc`<=1077`.
 - **W31 (S18):** `31A P6` kills `P_+/E_{u1}(0.9066)`; `31B T_{b7}=T_{cHess}`, `SA3=0.928`, `a_* 3.3138`, 1-graph/frac/meas `C2'` (`C_5^2=7`, `S^2`-rib), `K_{1,8/9/17}` break `p1/P5/P4`; `31C` LogGauss `2.434`, BP `1.75`, `GL2`, `HNF31`, disloc/coset; `31D LB-1(308<333)`, Cayley/perf/`k<=2 VT_C5(3.2076)`.
-- **W32 (S19):** `32 C2' svc<=chi-1`, flat `R((t))->theta`, `49x10` Schur (`1.25M/5.57M`), `d<=4` phase (`>=0.309`); `32B C1'' Thm B5 COP->Theta_cat<=theta`, Iso VII, `D10A` 100% dom (`97.96%` 0s); `32C vt_equiv`, `C7^cxC7^2=21(<=3865)`, `T_{5,2}=3.2141/H_8=3.2136`, `baseR5xH6=367.37`, `Z_4^d 74.57`.
-- **W33 (S20):** `33A` min-face `theta^d notin N`/TV-KL LB-inv, `B3.2+(16/343 in TH)`, UB scout `P1/P2(ring)/P4/P5` dead, `P3` demoted (`Theta*`), `A1–A5` barrier (`P7 svc<=2.11`); `33B x-stable 3-tensor SR>=minrk>=3.5^d`, `D>=max(4,2m-2)d`, `NCBC` fails, `B3 83%/115/R4`; `33C C_7^5` Port-Coh (`baseR5 b=8` OPT `k<=4`, `118/126 b>=9 minU>=10`); `33D` PDA/stack-top/Dyck-Motzkin CFGs `<=3.000` (0 unambig `d=6`), torus shears.
+- **W32 (S19):** `32 C2' svc<=chi-1`, flat `R((t))->theta`, `49x10`, `d<=4` phase; `32B Thm B5 COP->theta`, Iso VII, `D10A` 100% dom; `32C vt_equiv`, `C7^cxC7^2=21`, `T_{5,2}/H_8<=3.214`, `baseR5xH6=367.37`, `Z_4^d 74.57`.
+- **W33 (S20):** `33A` min-face `theta^d notin N`, `B3.2+(16/343 in TH)`, `P1/P2(ring)/P4/P5` dead, `P3->Theta*`, `A1–A5`; `33B` `⊗`-stable 3-ten `SR>=minrk>=3.5^d`, `D>=max(4,2m-2)d`, `NCBC`, `B3 83%/115/R4`; `33C` `baseR5 b=8` OPT `k<=4`, `118/126 b>=9 minU>=10`; `33D` PDA/Dyck/Motzkin CFGs `<=3.0`, torus shears.
+- **W34 (S21C1):** `34A` Pincer closes `Paley(q^2,17..41)`/`C_7^3<=1036`, `C_5⊠C_7^3=1104`, `C_5⊠C_7^5=134753`; `34B` `B_5|K|>=20` (`399/399`), `Z_10` mod-10, 2s `k<=3 b=8`, `16,807 [10,5]_7<=100842`; `34C` `d=4` holon (`32`-IS), `B2.3` `0/3.4e9`, `P7(2.11,2.148]`; `34D` KCBS `*`, `l_p` dead, Delsarte `r_2<=1.604`.
 
-## 3. Active Primal-Only Frontier (`Walls 1–33`)
-- **S21 Primal Targets ONLY:** `C_5⊠C_7^3>=75(1125>1109)/78(>W26)`, `Paley(13)⊠C_7^3>=121/125`, `C_5⊠C_7^5>=822(>W26)`, coupled `C_7^5 b>=9 minU=0`, native `d=10>=134754`; primal UB `<3.317667` (`P7`, `Conj B2.3`, `vartheta_p`).
+## 3. Active Primal-Only Frontier (`Walls 1–34`)
+- **S21C2 Primal Strikes:** Coupled `C_5⊠C_7^5` & `C_5`-tower (`b-d_{23}>W26`); low-sym `|Stab|<=8` `C_7^5` (`>=368`/`b>=9,minU=0`); Fourier-pen `d=5..7`; `B(C_7^2)`/`P7` submult; `B2.3`; non-rep UB in `Delta(G)`.
 
 ## 4. Refs & Rules
-- **Refs (RO):** OpenAI (`/mnt/nvme2tb/.../openai-math/`); SpiralCore (`uor-codex/.../spiralcore.md`).
-- **Rules:** RO: `ShannonC7/`, `paper/`, `arxiv_paper_c7_lower/`, `/mnt/nvme2tb/`, `THEORY_LEDGER.md`, `research/stage10..20/`. Zero `/tmp`. Check `DEAD_ENDS_REGISTRY.md`+`^theorem `. Bit-sliced `XOR+POPCOUNT mod Z/256Z`.
+- **RO:** OpenAI/SpiralCore, `ShannonC7/,paper/,arxiv_paper_c7_lower/,THEORY_LEDGER.md,stage10..20/`. No `/tmp`. Pre-check `DEAD_ENDS_REGISTRY.md`+`^theorem `. Bit-sliced `XOR+POPCOUNT mod 256`.
