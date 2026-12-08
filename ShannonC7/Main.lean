@@ -49,6 +49,7 @@ import ShannonC7.ConvexCornerAndQuad113Reduction
 import ShannonC7.LinearPrimeCayley
 import ShannonC7.Stage20Records
 import ShannonC7.Stage21Records
+import ShannonC7.Stage21C2Records
 
 /-!
 # Shannon Capacity of the 7-Cycle (`ShannonC7.Main`)
@@ -62,8 +63,11 @@ capacity of the 7-cycle `SimpleGraph.cycleGraph 7`:
   (`108 ≤ α(C₇^⊠4) ≤ 114` via `alpha_c7_pow4_ge` and `alpha_c7_pow4_le_114`),
   `c7_pow5_sandwich` (`367 ≤ α(C₇^⊠5) ≤ 399` via `alpha_c7_pow5_ge_367` and
   `alpha_c7_pow5_le_399`), baseline `alpha_c7_pow4_le_115` / `alpha_c7_pow5_le_401`,
-  `c7_pow6_lower` (`≥ 1,109` via `Pow6Lower`), `c7_pow8_lower` (`≥ 12,119` via `Pow8Lower`),
-  `c7_pow9_lower` (`≥ 39,652` via `Pow9Lower`), `c7_pow10_lower` (`≥ 134,753` via `Pow20Lower`),
+  `c7_pow6_lower` (`≥ 1,109` via `Pow6Lower`), `c7_pow8_lower` (`≥ 12,119` via `Pow8Lower`;
+  `c7_pow8_lower_s21` `≥ 12,143`), `c7_pow9_lower` (`≥ 39,652` via `Pow9Lower`;
+  `c7_pow9_lower_s21` `≥ 39,676`; `c7_pow9_lower_s21c2` `≥ 39,684` via `Stage21C2Records`),
+  `c7_pow10_lower` (`≥ 134,753` via `Pow20Lower`),
+  `c7_pow18_lower_s21c2` (`≥ 1,643,048,719`), `c7_pow19_lower_s21c2` (`≥ 5,359,696,580`),
   and `c7_pow20_lower` (`≥ 18,184,254,657` via `Pow20Lower`).
 - **Upper bounds, obstructions & structural theorems:** `lovaszThetaC7`, `c7_upper_lovasz`,
   `c7_upper_rational` (`< 3317667207395 / 10^12`), `c7_lovasz_unattainable` (Galois cubic
@@ -498,6 +502,12 @@ theorem c7_pow9_lower_s21 :
     39676 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 9).indepNum :=
   Stage21Records.alpha_c7_pow9_ge_39676
 
+/-- Stage 21 Cycle 2 upgraded pure-kernel 9th-power lower bound (`+8` over `Stage21Records`, `+32` over `Pow9Lower`):
+`39,684 ≤ α(C₇^⊠9)`. -/
+theorem c7_pow9_lower_s21c2 :
+    39684 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 9).indepNum :=
+  Stage21C2Records.alpha_c7_pow9_ge_39684
+
 /-- Pure-kernel 10th-power lower bound: `134,753 ≤ α(C₇^⊠10)`. -/
 theorem c7_pow10_lower :
     134753 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 10).indepNum :=
@@ -523,10 +533,22 @@ theorem c7_pow18_lower :
     1638223423 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 18).indepNum :=
   alpha_c7_pow18_ge_1638223423
 
+/-- Stage 21 Cycle 2 upgraded pure-kernel 18th-power lower bound (`+4,825,296` over `Pow15to19Lower`):
+`1,643,048,719 ≤ α(C₇^⊠18)`. -/
+theorem c7_pow18_lower_s21c2 :
+    1643048719 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 18).indepNum :=
+  Stage21C2Records.alpha_c7_pow18_ge_1643048719
+
 /-- Pure-kernel 19th-power lower bound: `5,352,795,852 ≤ α(C₇^⊠19)`. -/
 theorem c7_pow19_lower :
     5352795852 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 19).indepNum :=
   alpha_c7_pow19_ge_5352795852
+
+/-- Stage 21 Cycle 2 upgraded pure-kernel 19th-power lower bound (`+6,900,728` over `Pow15to19Lower`):
+`5,359,696,580 ≤ α(C₇^⊠19)`. -/
+theorem c7_pow19_lower_s21c2 :
+    5359696580 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 19).indepNum :=
+  Stage21C2Records.alpha_c7_pow19_ge_5359696580
 
 /-- Pure-kernel 20th-power lower bound: `18,184,254,657 ≤ α(C₇^⊠20)`. -/
 theorem c7_pow20_lower :
