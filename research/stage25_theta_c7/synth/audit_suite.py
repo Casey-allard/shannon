@@ -2381,6 +2381,127 @@ def verify_continuous_torus_packing(
     }
 
 
+def verify_c5_x_c7_powd_quadratic_lift(
+    vertices_or_slices: Any,
+    d: int = 5,
+) -> Dict[str, Any]:
+    r"""
+    Zero-shared-code verifier for Mechanism L1: independent set S in C_5 ⊠ C_7^d
+    and exact c5_quadratic_lift to C_7^{2d} (Stage22C2.lean):
+      W(t) = Union_{u in Z_5} (S_u x S_{(2u + t) mod 5})
+    is an independent set of C_7^{2d} of EXACT cardinality
+      Q_t(S) = sum_u |S_u| |S_{2u+t}| = s_{u*}^2 + (s_{u*+1}+s_{u*+4})(s_{u*+2}+s_{u*+3})
+    where u* = (-t) mod 5.
+    At d=5, Q_max >= 134,922 IMMEDIATELY certifies Theta(C_7) > 3.258840066218353!
+    """
+    slices: List[List[Tuple[int, ...]]] = [[] for _ in range(5)]
+    if isinstance(vertices_or_slices, dict):
+        for k, pts in vertices_or_slices.items():
+            u = int(k)
+            assert 0 <= u < 5
+            for p in pts:
+                tup = tuple(int(c) for c in p)
+                assert len(tup) == d and all(0 <= c < 7 for c in tup)
+                slices[u].append(tup)
+    else:
+        for row in vertices_or_slices:
+            tup = tuple(int(c) for c in row)
+            assert len(tup) == d + 1
+            u = tup[0]
+            assert 0 <= u < 5 and all(0 <= c < 7 for c in tup[1:])
+            slices[u].append(tup[1:])
+
+    # Check uniqueness within each slice
+    dup_within = 0
+    slice_arrs: List[np.ndarray] = []
+    for u in range(5):
+        uniq = list(dict.fromkeys(slices[u]))
+        dup_within += len(slices[u]) - len(uniq)
+        if len(uniq) == 0:
+            slice_arrs.append(np.zeros((0, d), dtype=np.int8))
+        else:
+            slice_arrs.append(np.asarray(uniq, dtype=np.int8))
+
+    def _count_c7_conflicts_same(A: np.ndarray) -> int:
+        m = A.shape[0]
+        if m <= 1:
+            return 0
+        diff = np.abs(A[:, None, :] - A[None, :, :])
+        cyc = np.minimum(diff, 7 - diff)
+        adj = np.all(cyc <= 1, axis=2)
+        np.fill_diagonal(adj, False)
+        return int(np.sum(adj)) // 2
+
+    def _count_c7_conflicts_cross(A: np.ndarray, B: np.ndarray) -> int:
+        if A.shape[0] == 0 or B.shape[0] == 0:
+            return 0
+        diff = np.abs(A[:, None, :] - B[None, :, :])
+        cyc = np.minimum(diff, 7 - diff)
+        # In C_5 ⊠ C_7^d, adjacent C_5 slices conflict iff cyc <= 1 in ALL d coords (including equality!)
+        adj = np.all(cyc <= 1, axis=2)
+        return int(np.sum(adj))
+
+    same_conflicts = [ _count_c7_conflicts_same(slice_arrs[u]) for u in range(5) ]
+    adj_pairs = [(0, 1), (1, 2), (2, 3), (3, 4), (4, 0)]
+    cross_conflicts = {
+        f"{u}-{v}": _count_c7_conflicts_cross(slice_arrs[u], slice_arrs[v])
+        for u, v in adj_pairs
+    }
+    total_conflicts = int(dup_within + sum(same_conflicts) + sum(cross_conflicts.values()))
+    valid = (total_conflicts == 0)
+
+    sizes = [int(a.shape[0]) for a in slice_arrs]
+    total_S = int(sum(sizes))
+    Q_by_shift = {}
+    for t in range(5):
+        qt = sum(sizes[u] * sizes[(2 * u + t) % 5] for u in range(5))
+        u_star = (-t) % 5
+        qt_factored = sizes[u_star] ** 2 + (sizes[(u_star + 1) % 5] + sizes[(u_star + 4) % 5]) * (
+            sizes[(u_star + 2) % 5] + sizes[(u_star + 3) % 5]
+        )
+        assert qt == qt_factored
+        Q_by_shift[t] = int(qt)
+
+    best_t = max(Q_by_shift, key=lambda k: Q_by_shift[k])
+    Q_max = int(Q_by_shift[best_t])
+    ceil_lb = (total_S * total_S + 4) // 5
+    assert Q_max >= ceil_lb
+    rate_2d = float(Q_max ** (1.0 / (2 * d))) if Q_max > 0 else 0.0
+
+    # Extra sanity: explicit spot check on small lifts (d <= 2) of W(best_t) directly in C_7^{2d}
+    explicit_lift_checked = False
+    if valid and Q_max <= 1000:
+        W_pts = []
+        for u in range(5):
+            v = (2 * u + best_t) % 5
+            for x in slice_arrs[u].tolist():
+                for y in slice_arrs[v].tolist():
+                    W_pts.append(tuple(x + y))
+        assert len(W_pts) == Q_max and len(set(W_pts)) == Q_max
+        W_arr = np.asarray(W_pts, dtype=np.int8)
+        assert _count_c7_conflicts_same(W_arr) == 0
+        explicit_lift_checked = True
+
+    return {
+        "valid_c5_x_c7_powd": bool(valid),
+        "d": int(d),
+        "total_size_S": total_S,
+        "slice_sizes": sizes,
+        "dup_within_slices": int(dup_within),
+        "same_slice_conflicts": same_conflicts,
+        "cross_slice_conflicts": cross_conflicts,
+        "total_conflicts": total_conflicts,
+        "Q_by_shift": Q_by_shift,
+        "best_shift_t": int(best_t),
+        "exact_lift_alpha_C7_pow2d": Q_max,
+        "balanced_ceil_S2_div_5": int(ceil_lb),
+        "imbalance_bonus": int(Q_max - ceil_lb),
+        "explicit_lift_spot_checked": explicit_lift_checked,
+        "asymptotic_rate_Q_pow_inv_2d": rate_2d,
+        "STOP_COND_breaks_Theta_C7_record": bool(valid and rate_2d > CERT_LB_C7 + 1e-12),
+    }
+
+
 def audit_mixed_base_tower_soundness(
     bases: Sequence[Dict[str, Any]],
     tol: float = 1e-9,
@@ -2728,17 +2849,27 @@ def run_self_test() -> Dict[str, Any]:
         {"name": "C_5", "cost": SQRT5, "bounds": {"theta": SQRT5, "H_f": 2.4494897428, "chi_bar_f": 2.5}},
         {"name": "Haemers-27", "cost": 7.0, "bounds": {"theta": 9.0, "H_f": 7.0, "chi_bar_f": 9.0}},
     ])
+    # Exact C_5 ⊠ C_7^1 size-7 test -> c5_quadratic_lift gives alpha(C_7^2) >= 10!
+    # C_5 x C_7^1 optimal 7-set: 0:{0,2}, 1:{4}, 2:{6,1}, 3:{3}, 4:{5} -> Wait: 4:{5} vs 0:{0,2} ok (diff 2,3)!
+    # Check 0:{0,2} vs 1:{4} (diff 4,2 ok); 1:{4} vs 2:{6,1} (diff 2,4 ok); 2:{6,1} vs 3:{3} (diff 4,2 ok);
+    # 3:{3} vs 4:{5} (diff 2 ok); 4:{5} vs 0:{0,2} (diff 2,4 ok)! Sizes=(2,1,2,1,1), sum=7 -> Q_max = 2^2 + (1+1)*(2+1) = 10!
+    c5_c7_d1_opt7 = {0: [(0,), (2,)], 1: [(4,)], 2: [(6,), (1,)], 3: [(3,)], 4: [(5,)]}
+    res_c5lift = verify_c5_x_c7_powd_quadratic_lift(c5_c7_d1_opt7, d=1)
     ok_t10 = (
         res_cont_ok["valid_continuous_packing"]
         and res_cont_ok["discrete_floor_lift_valid"]
         and (not res_cont_bad["valid_continuous_packing"])
         and (not mixed_audit["sound_for_Theta_products_via_known_unified_bound"])
+        and res_c5lift["valid_c5_x_c7_powd"]
+        and res_c5lift["exact_lift_alpha_C7_pow2d"] == 10
+        and res_c5lift["explicit_lift_spot_checked"]
     )
-    record("10_Cycle3_ContinuousTorus_and_MixedBase_RedTeam", ok_t10, {
+    record("10_Cycle3_ContinuousTorus_C5Lift_and_MixedBase_RedTeam", ok_t10, {
         "cont_10_valid": res_cont_ok["valid_continuous_packing"],
         "cont_10_min_sep": res_cont_ok["exact_min_linf_sep"],
         "cont_bad_caught": not res_cont_bad["valid_continuous_packing"],
         "mixed_phiT_caught": not mixed_audit["sound_for_Theta_products_via_known_unified_bound"],
+        "c5_c7_d1_7_lifts_to_10": res_c5lift["exact_lift_alpha_C7_pow2d"],
     })
 
     report["elapsed_sec"] = round(time.perf_counter() - t_start, 3)
