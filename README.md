@@ -1,137 +1,131 @@
-# Shannon Capacity of the 7-Cycle ($\Theta(C_7)$) in Lean 4
+# Shannon Capacity of the 7-Cycle ($\Theta(C_7)$) — Pure-Kernel Lean 4 Formalization & Research Archive
 
-Pure-kernel Lean `v4.32.2` / Mathlib `v4.32.2` formalization and live research repository for the Shannon capacity of `SimpleGraph.cycleGraph 7` (`propext`, `Classical.choice`, `Quot.sound` only; zero `sorry`, zero `native_decide`, zero `partial`).
+This repository contains a **pure-kernel Lean 4 formalization** (`leanprover/lean4:v4.32.2` / Mathlib `v4.32.2`; **74 files, 20,010 proved theorems/lemmas, zero `sorry`, zero `native_decide`, zero `partial`**) and a **complete, independently audited mathematical research archive** attacking the Shannon capacity of the 7-cycle:
 
-> **2026-12-05 Update — Current Certified Frontier & New-LLM Onboarding:**  
-> - **Current Lean 4 Lower Bound (`ShannonC7/Wave25Lower.lean`, `d = 330`):** `3.258839180620259 <= Theta(C_7) <= 3.317667207395`  
-> - **Read First:** [`HANDOFF.md`](HANDOFF.md) (complete map of all sessions, compute framework & external archives) · [`BREAKTHROUGHS.md`](BREAKTHROUGHS.md) · [`research/c7_frontier_v2/CORE_THEORY_MAP.md`](research/c7_frontier_v2/CORE_THEORY_MAP.md) (`Walls 1–16`) · [`research/c7_frontier_v2/stage6/STAGE6_SYNTHESIS.md`](research/c7_frontier_v2/stage6/STAGE6_SYNTHESIS.md) · [`research/c7_frontier_v2/LAB_CONSTITUTION.md`](research/c7_frontier_v2/LAB_CONSTITUTION.md) (incl. RTX 4090 bit-sliced ternary `XOR + POPCOUNT` mod `Z/256Z` compute multiplier).
+$$\Theta(C_7) \;:=\; \sup_{d \ge 1} \alpha(C_7^{\boxtimes d})^{1/d} \;=\; \lim_{d \to \infty} \alpha(C_7^{\boxtimes d})^{1/d}.$$
 
-## Live Research Dashboard
+First posed by Claude Shannon in 1956, $C_7$ is the smallest graph whose Shannon capacity remains unresolved since László Lovász determined $\Theta(C_5) = \sqrt{5}$ in 1979. **The exact value of $\Theta(C_7)$ remains open**—both $\Theta(C_7) < \vartheta(C_7)$ and $\Theta(C_7) = \vartheta(C_7)$ remain consistent with all known theorems.
 
-<!-- LIVE_STATS_START -->
-*Last synced: `2026-11-30T00:31:00Z` | Toolchain: `leanprover/lean4:v4.32.2` (`Mathlib v4.32.2`) | Kernel Axioms: `{propext, Classical.choice, Quot.sound}` (`0` sorry, `0` native_decide)*
+---
 
-### Quick Links
-- **Compiled Paper PDF:** [`paper/main.pdf`](paper/main.pdf) (`15` pages) · **LaTeX Source:** [`paper/main.tex`](paper/main.tex) · **arXiv Bundle:** [`paper/arxiv_source.tar.gz`](paper/arxiv_source.tar.gz)
-- **Canonical Breakthrough Log:** [`BREAKTHROUGHS.md`](BREAKTHROUGHS.md) · **Dead-Ends Registry (Anti-Duplication Gate):** [`DEAD_ENDS_REGISTRY.md`](DEAD_ENDS_REGISTRY.md) · **Machine-Readable Stats:** [`stats.json`](stats.json) · **Full Theorem Summary:** [`RESULTS.md`](RESULTS.md)
+## Certified Results Dashboard (`ShannonC7/Main.lean`)
 
-### Live Asymptotic Corridor
+All Tier I results below are verified in Lean 4's pure C++ kernel using only the standard axioms `{propext, Classical.choice, Quot.sound}`.
 
-| Problem | Certified Lower Bound (Tier I Lean 4) | Certified Upper Bound (Tier I Lean 4) | Width | Status vs. Prior Literature |
-|---|---|---|---|---|
-| **$\Theta(C_7)$** | **`3258839180620259 / 10^15`** (`3.258839180620259`, `d=330`, [`Wave25Lower.lean`](ShannonC7/Wave25Lower.lean)) | **`7*cos(pi/7)/(1+cos(pi/7))`** (`< 3317667207395 / 10^12`, `≈ 3.3176672073940958`) | `0.058828026774` | Beats `W2BLower` (`3.258838151`), Polak–Schrijver, BPZ v2 & Tandon |
-| **$\Theta(\overline{C_7})$** | **`2036699207167477 / 10^15`** (`2.036699207167477`, `d=140`) | **`1 + sec(pi/7)`** (`≈ 2.109916264175`) | `~0.073334` | Strictly beats Bohman–Holzman (`17^(1/4) ≈ 2.030543185`) |
+### Asymptotic Capacity Corridors
 
-### Finite-Power Frontier (`α(C_7^⊠d)`) — Tier I (Lean 4) vs. Tier II (Exact-Integer)
+| Quantity | Certified Lower Bound (Tier I Lean 4) | Certified Upper Bound (Tier I Lean 4) | Gap Width | Notes |
+| :--- | :--- | :--- | :---: | :--- |
+| **$\Theta(C_7)$** | **`3.258840066218353`** (`3258840066218353 / 10^15`, $d = 340$, [`Wave26Lower.lean`](ShannonC7/Wave26Lower.lean)) | **$\vartheta(C_7) = \frac{7\cos(\pi/7)}{1+\cos(\pi/7)}$** (`< 3.317667207395`, [`LovaszC7.lean`](ShannonC7/LovaszC7.lean)) | `0.058827` | Strictly surpasses Gao (`3.258789`), Buys–Polak–Zuiddam (`3.25882798`), and Tandon (`3.25883262`). |
+| **$\Theta(\overline{C_7})$** | **`2.056599295491104`** (`2056599295491104 / 10^15`, $d = 6144$, [`Stage20Records.lean`](ShannonC7/Stage20Records.lean)) | **$1 + \sec(\pi/7)$** (`≈ 2.109916264`, [`LovaszC7.lean`](ShannonC7/LovaszC7.lean)) | `0.053317` | Closes `27.18%` of the pre-Stage-20 gap; far exceeds Bohman–Holzman ($17^{1/4} \approx 2.030543$). |
+| **$\Theta(C_7 \boxtimes \overline{C_7})$** | **`= 7`** (exact, [`ContinuousTorusAndCatalytic.lean`](ShannonC7/ContinuousTorusAndCatalytic.lean)) | **`= 7`** (exact) | `0` | Drives the Complement-Sacrifice Lock (`ComplementDuality.lean`). |
+| **$\Theta_{\mathrm{lin}}(\overline{C_7})$** | **`= 7^{1/3}`** (`≈ 1.912931`, exact, [`LinearPrimeCayley.lean`](ShannonC7/LinearPrimeCayley.lean)) | **`= 7^{1/3}`** (exact) | `0` | Pure-kernel proof of strict linear-vs-nonlinear gap: $\Theta_{\mathrm{lin}}(\overline{C_7}) < \Theta(\overline{C_7})$. |
 
-| $d$ | Lean 4 Certified (Tier I) | Exact-Integer Frontier (Tier II) | Frontier Rate | Lean Declaration / Reference |
+### Finite-Power Records $\alpha(C_7^{\boxtimes d})$ ($d = 1..20$) & Catalytic Separations
+
+| $d$ | Tier I — Pure-Kernel Lean 4 (`ShannonC7/`) | Tier II — Exact-Integer Frontier | Rate $\alpha^{1/d}$ | Lean Declaration / Module |
 |---:|---|---|---:|---|
-| 1 | `= 3` | `= 3` | `3.0000000000` | `alpha_c7_pow1` |
-| 2 | `= 10` | `= 10` | `3.1622776602` | `alpha_c7_pow2` |
-| 3 | `= 33` | `= 33` | `3.2075343300` | `alpha_c7_pow3` |
-| 4 | `108 .. 114` | `108 .. 112` | `3.2237097955..3.253166` | `c7_pow4_sandwich` |
-| 5 | `367 .. 399` | `367 .. 392` | `3.2578659668..3.301081` | `c7_pow5_sandwich` |
-| 6 | `>= 1,109` | `>= 1,109` | `3.2172780133` | `c7_pow6_lower` |
-| 7 | — | `>= 3,686` | `3.2286614602` | Tier II (exact witness 3,686) |
-| 8 | `>= 12,119` | `>= 12,127` | `3.2394342693` | `c7_pow8_lower` |
-| 9 | `>= 39,652` | `>= 39,660` | `3.2428590969` | `c7_pow9_lower` |
-| 10 | `>= 134,753` | `>= 134,753` | `3.2580207373` | `c7_pow10_lower` |
-| 11 | — | `>= 407,155` | `3.2357738516` | Tier II (Sprint 4 exact >=407,155) |
-| 12 | — | `>= 1,352,834` | `3.2429260284` | Tier II (Sprint 4 exact >=1,352,834) |
-| 13 | — | `>= 4,450,641` | `3.2465128063` | Tier II (Sprint 4 exact >=4,450,641) |
-| 14 | — | `>= 14,555,236` | `3.2482109963` | Tier II (Sprint 4 exact >=14,555,236) |
-| 15 | `>= 49,496,279` | `>= 49,496,279` | `3.2581532165` | `c7_pow15_lower` |
-| 16 | `>= 150,928,469` | `>= 150,928,469` | `3.2446899074` | `c7_pow16_lower` |
-| 17 | `>= 499,837,158` | `>= 499,837,158` | `3.2485966819` | `c7_pow17_lower` |
-| 18 | `>= 1,638,223,423` | `>= 1,638,223,423` | `3.2501965007` | `c7_pow18_lower` |
-| 19 | `>= 5,352,795,852` | `>= 5,352,795,852` | `3.2511017520` | `c7_pow19_lower` |
-| 20 | `>= 18,184,254,657` | `>= 18,184,254,657` | `3.2582527857` | `c7_pow20_lower` |
+| 1 | `= 3` | `= 3` | `3.000000000` | `alpha_c7_pow1` ([`SmallPowers.lean`](ShannonC7/SmallPowers.lean)) |
+| 2 | `= 10` | `= 10` | `3.162277660` | `alpha_c7_pow2` ([`SmallPowers.lean`](ShannonC7/SmallPowers.lean)) |
+| 3 | `= 33` | `= 33` | `3.207534330` | `alpha_c7_pow3` ([`AlphaC7Cube.lean`](ShannonC7/AlphaC7Cube.lean)) |
+| 4 | `108 .. 114` | `108 .. 112` | `3.223709796..3.253166` | `c7_pow4_sandwich` ([`AlphaC7Quad.lean`](ShannonC7/AlphaC7Quad.lean)) |
+| 5 | `367 .. 399` | `367 .. 392` | `3.257865967..3.301081` | `c7_pow5_sandwich` ([`AlphaC7Quad.lean`](ShannonC7/AlphaC7Quad.lean)) |
+| 6 | `>= 1,109` | `>= 1,109` | `3.217278013` | `c7_pow6_lower` ([`Pow6Lower.lean`](ShannonC7/Pow6Lower.lean)) |
+| 7 | — *(chiral `3,426` in `Stage23C2.lean`)* | `>= 3,686` | `3.228661460` | Tier II exact witness (`3,686`) |
+| 8 | `>= 12,143` | `>= 12,143` | `3.239968089` | `c7_pow8_lower_s21` ([`Stage21Records.lean`](ShannonC7/Stage21Records.lean)) |
+| 9 | `>= 39,684` | `>= 39,684` | `3.243077160` | `c7_pow9_lower_s21c2` ([`Stage21C2Records.lean`](ShannonC7/Stage21C2Records.lean)) |
+| 10 | `>= 134,753` | `>= 134,753` | `3.258020737` | `c7_pow10_lower` ([`Pow20Lower.lean`](ShannonC7/Pow20Lower.lean)) |
+| 11..14 | — | `>= 407,155` .. `14,555,236` | `3.23577..3.24821` | Tier II exact witnesses |
+| 15..17 | `>= 49,496,279` .. `499,837,158` | `>= 49,496,279` .. `499,837,158` | `3.25815..3.24860` | `c7_pow15..17_lower` ([`Pow15to19Lower.lean`](ShannonC7/Pow15to19Lower.lean)) |
+| 18 | `>= 1,643,048,719` | `>= 1,643,048,719` | `3.250727160` | `c7_pow18_lower_s21c2` ([`Stage21C2Records.lean`](ShannonC7/Stage21C2Records.lean)) |
+| 19 | `>= 5,359,696,580` | `>= 5,359,696,580` | `3.251322156` | `c7_pow19_lower_s21c2` ([`Stage21C2Records.lean`](ShannonC7/Stage21C2Records.lean)) |
+| 20 | `>= 18,184,849,857` | `>= 18,184,849,857` | `3.258258118` | `c7_pow20_lower_w26` ([`Wave26Lower.lean`](ShannonC7/Wave26Lower.lean)) |
 
-### Recent Verified Milestones
+**Certified Catalytic Separations (`ShannonC7/`):** $\alpha(C_7^{\boxtimes 2} \boxtimes C_5) \ge 23 > 10\sqrt{5}$, $\alpha(C_7^{\boxtimes 3} \boxtimes C_5) \ge 74$, and $\alpha(C_5 \boxtimes C_7^{\boxtimes 4}) \ge 236$.
 
-| ID | Tier | Summary | Reference |
-|---|---|---|---|
-| `M15-TORUS-COMPL` | Tier I (Lean 4) | Continuous 7-torus open-cube equivalence (= alpha(C7^d) for all d>=1), Theta(C7 x C7^c)=7, alpha(C7^3 x C5)>=73, and upgraded d=140 C7^c lower record 2.036699207167477 | `ShannonC7/ContinuousTorusAndCatalytic.lean, ComplementLower.lean` |
-| `M14-POW15TO19-CAT` | Tier I (Lean 4) | Pure-kernel certification of d=15..19 records (49,496,279 .. 5,352,795,852) plus catalytic separation alpha(C7^2 x C5) >= 23 > 10*sqrt(5) | `ShannonC7/Pow15to19Lower.lean` |
-| `M13-ASYM-COP` | Tier I (Lean 4) | Asymmetric all-power copositive collapse (zero symmetry/cone/E2 assumptions): all k>=1 copositive forces Sym(M) in PSD or M in NN, whence F(C7)>=theta(C7) | `ShannonC7/ConicSubmultCollapse.lean` |
-| `S5-LAS2-C7POW3-4` | Tier III (Audited SDP) | Restricted Las_2(C7^3) (m_orb=55) drops to ~34.4552 (rate 3.2540 < W2-B); B4 YJM proves 1+theta(C7^4[N_bar(0)])=121.152196 > theta(C7)^4 | `BREAKTHROUGHS.md` |
-| `S5-BRAGG-ALNS-PT` | Tier II/III (Audited) | Z_7^d Bragg spectra (<1.9% in {0,3,4}^d), 30/30 ALNS slabs diff=+0, Keller(0,1,0)=6221, empty PT 902/2616, N+(C7^3)=theta^3 & non-conic closures | `BREAKTHROUGHS.md` |
-| `M9-W2B` | Tier I (Lean 4) | d=660 J10^W2B + J15^W2B asymptotic lower record: 3.258838151461088 <= Theta(C7) (+0.000972 over Polak-Schrijver) | `ShannonC7/W2BLower.lean` |
-| `M10-RECORDS` | Tier I (Lean 4) | Pure-kernel structural SepFamily records: alpha(C7^8)>=12,119, alpha(C7^9)>=39,652, alpha(C7^10)>=134,753, alpha(C7^20)>=18,184,254,657 | `ShannonC7/Pow8Lower.lean, Pow9Lower.lean, Pow20Lower.lean` |
-| `M10-BARRIERS` | Tier I (Lean 4) | Pure-kernel universal obstructions: NonPerronBarrier, ComplementDuality, HigherOrderPartitionRank (m>=2, all fields), SheafAndSFTBarriers | `ShannonC7/NonPerronBarrier.lean et al.` |
-| `M10-COMPL` | Tier I (Lean 4) | d=140 complement C7^c asymptotic lower record: 2.036581869953041 <= Theta(C7^c) > 17^(1/4) (Bohman-Holzman) | `ShannonC7/ComplementLower.lean` |
-| `S4-FINITE-RECORDS` | Tier II (Exact-Int) | Sprint 4 relaxed QH/QV split-port records verified zero-float: d=8 (12,127), d=9 (39,660), d=11 (407,155), d=12 (1,352,834), d=13 (4,450,641), d=14 (14,555,236) | `BREAKTHROUGHS.md` |
-| `S4-OBSTRUCTIONS` | Tier III (Analytic/Exact) | Closed 3 Sprint 4 cracks: Shor/Lasserre theta_+ collapse on Gamma19_P0, z000=0 domination on G10A.X (7^10 vertices), and Schatten/numerical-radius/Krein obstructions | `paper/main.pdf` |
+---
 
-- **Active Research Tracks:** Sprint 4 Cracks 1–3 (`CLOSED (Cracks 1-3 obstructed in Waves 1-2; 6 Tier-II finite-d records certified)`); Sprint 5 (`MILESTONE M15 CERTIFIED (Continuous 7-torus equivalence, Theta(C7 x C7^c)=7, catalytic C7^3 x C5 >= 73, and C7^c >= 2.036699207167477)`)
-<!-- LIVE_STATS_END -->
+## Highlighted Mathematical Breakthroughs & Novelty
 
-## Certified Frontier (`ShannonC7/Main.lean`)
+For full details, theorem names, and verification tiers, see **[`docs/BREAKTHROUGHS.md`](docs/BREAKTHROUGHS.md)**:
 
-- **Main sandwich (`c7_shannonCapacity_sandwich`):**
-  $$\frac{3258838151461088}{10^{15}} = 3.258838151461088 \;\le\; \Theta(C_7) \;\le\; \vartheta(C_7) = \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} < \frac{3317667207395}{10^{12}}.$$
-- **Lower-bound hierarchy (`c7_lower_hierarchy`, `c7_lower_hierarchy_extended`, `c7_lower_hierarchy_w2b`):**
-  - `W2BLower.lean` (`d = 660`, `J₁₀^{W2B} + J₁₅^{W2B}`, `shannon_capacity_c7_lower_w2b`): `3258838151461088 / 10^15` (strictly surpasses `ParityPeakLower`, `TandonLower`, and external bundle `M_660`).
-  - `ParityPeakLower.lean` (`d = 660`, `J₁₀^{++}`, `shannon_capacity_c7_lower_parity_peak`): `3258838085571675 / 10^15` (strictly surpasses `TandonLower` `c7_lower_m1`, external bundle `M_660` `3.258838060196527`, and M6's `3.258838060196637`).
-  - `TandonLower.lean` (`d = 620`, `c7_lower_m1`): `3258835618853760 / 10^15` (strictly surpasses `PortfolioLower`, BPZ v2 `3.258827985920007`, and Tandon `3.258832620353266`).
-  - `PortfolioLower.lean` (`d = 220`, `c7_lower_portfolio`): `3258827798879807 / 10^15`.
-  - `FrontierLower.lean` (`d = 220`, `c7_lower_frontier`): `3258822357711717 / 10^15`.
-- **Exact small powers & finite-power sandwiches:**
-  - $\alpha(C_7) = 3$ (`alpha_c7_pow1`), $\alpha(C_7^{\boxtimes 2}) = 10$ (`alpha_c7_pow2`), $\alpha(C_7^{\boxtimes 3}) = 33$ (`alpha_c7_pow3`, `AlphaC7Cube.lean`).
-  - $108 \le \alpha(C_7^{\boxtimes 4}) \le 114$ (`c7_pow4_sandwich`, `AlphaC7Quad.lean`).
-  - $367 \le \alpha(C_7^{\boxtimes 5}) \le 399$ (`c7_pow5_sandwich`, `AlphaC7Quad.lean`).
-  - $\alpha(C_7^{\boxtimes 6}) \ge 1{,}109$ (`alpha_c7_pow6_ge_1109`, `c7_pow6_lower`, `Pow6Lower.lean`).
-  - $\alpha(C_7^{\boxtimes 8}) \ge 12{,}119$ (`alpha_c7_pow8_ge_12119`, `c7_pow8_lower`, `Pow8Lower.lean`).
-  - $\alpha(C_7^{\boxtimes 9}) \ge 39{,}652$ (`alpha_c7_pow9_ge_39652`, `c7_pow9_lower`, `Pow9Lower.lean`).
-  - $\alpha(C_7^{\boxtimes 10}) \ge 134{,}753$ (`alpha_c7_pow10_ge_134753`, `c7_pow10_lower`, `Pow20Lower.lean`).
-  - $\alpha(C_7^{\boxtimes 20}) \ge 18{,}184{,}254{,}657$ (`alpha_c7_pow20_ge_18184254657`, `c7_pow20_lower`, `Pow20Lower.lean`).
-- **Complement $\overline{C_7}$ (`ComplementLower.lean`, `c7_compl_sandwich`, `c7_compl_sandwich_gt_bh`):**
-  - $\alpha(\overline{C_7}^{\boxtimes 5}) \ge 35$ (`alpha_c7_compl_pow5_ge_35`), and at `d = 140`:
-    $$\frac{2036581869953041}{10^{15}} = 2.036581869953041 \;\le\; \Theta(\overline{C_7}) \;\le\; 1 + \sec(\pi/7)$$
-    strictly surpassing Bohman–Holzman $17^{1/4}$ (`c7_compl_lower_gt_bh`).
-- **Structural & barrier theorems (`StructuralBounds.lean`, `NonPerronBarrier.lean`, `ComplementDuality.lean`, `HigherOrderPartitionRank.lean`, `SheafAndSFTBarriers.lean`, `SlicePotentialBarrier.lean`, `MinrankLower.lean`, `AsymptoticSpectrumProbe.lean`):**
-  - Exact odd-cycle squares $\alpha(C_{2k+1}^{\boxtimes 2}) = k^2 + \lfloor k/2 \rfloor$ (`oddCycle_pow2_indepNum`), fractional clique covers ($7/2$, $7/3$), complement Lovász & $\mathbb{Q}(\cos(\pi/7))$, torus packing & Rosenfeld blowups, Gilbert-32 $\vartheta' = 4 < \sqrt{20}$ (`gilbert32_schrijver_fails_submult`), Haemers-27 / Schläfli-27 Gate G3 (`haemers27_haemers_beats_lovasz`, `schlafli27_exact`, `haemers27_schlafli27_gate_g3`), and Bukh–Cox fractional Haemers (`fracHaemers_c7`, `lovaszThetaC7_lt_fracHaemers_c7`).
-  - `NonPerronBarrier.lean`: `lovaszCubicPoly_irreducible`, `lovaszThetaC7_pow_not_perron`, `no_int_matrix_dominant_eigenvalue_lovaszThetaC7_pow` (proving $\vartheta(C_7)^d$ is never a Perron number for $d > 0$).
-  - `ComplementDuality.lean`: `complement_duality_bottleneck` and `no_functional_le_lovasz_beats_c7` (any submultiplicative functional beating $\vartheta(C_7)$ on $C_7$ must exceed $\vartheta(\overline{C_7})$ on $\overline{C_7}$).
-  - `HigherOrderPartitionRank.lean`: universal clique-tensor partition-rank and slice-rank collapse for every order $m \ge 2$ and every field $\mathbb{F}$ (`cliqueTensor_partitionRank_ge_minrank_algClosure`, `cliqueTensor_sliceRank_ge_minrank_algClosure`, `c7_pow2_cliqueTensor_partitionRank_ge_twelve`, `c7_pow3_cliqueTensor_partitionRank_ge_thirtyfive`).
-  - `SheafAndSFTBarriers.lean`: cellular sheaf block-PSD collapse (`sheaf_block_psd_lovasz_collapse`), octonion non-associativity & $2I_3$ rank-2 witness (`octonion_nonassoc_witness`, `octonion_I3_in_O2_exact`), and $S = 2$ delayed-separation SFT collapse (`sft_two_state_perron_le_indepWeight`, `sft_two_state_min_row_sum_le_indepWeight`, `sft_two_state_charpoly_abs_le_indepWeight`).
-  - `SlicePotentialBarrier.lean`: `1/2` cyclic slice-potential barrier (`slicePotential_barrier`, `c7_slicePotential_barrier`, `c7_slicePotential_barrier_pow3`).
-  - `MinrankLower.lean`: universal-field Haemers minrank `>= 12` on $C_7^{\boxtimes 2}$ (`haemers_minrank_c7_pow2_ge_twelve`) and `>= 35` on $C_7^{\boxtimes 3}$ (`haemers_minrank_c7_pow3_ge_thirtyfive`); external bundle `THM-C7-09` `>= 36` LRAT certificate is **$\mathbb{F}_2$-only** (`search/upper/verify_lrat.py`).
-  - `AsymptoticSpectrumProbe.lean`: `lovaszTheta_lexIndepBlowup` (Barrier B3), `projRank_c7_ge_seven_halves`, `c7_pow_schrijverTheta_eq` (Barrier B5), and `vrana_vt_simplex_collapse` (Barrier B2).
-- **Open questions:** `OpenQuestion_StrictGap` and `OpenQuestion_ExactValue` remain open.
+- **Pure-Kernel Lower-Bound World Records:** $\Theta(C_7) \ge 3.258840066218353$ via a novel `Vec4` signature monoid (`Wave26Lower.lean`), $\Theta(\overline{C_7}) \ge 2.056599295491104$ via 8D algebraic realization `champR8` (`Stage20Records.lean`), and certified finite-power records through $d = 20$.
+- **Continuous-Torus Equivalence & Primal Geometry:** Pure-kernel proof that $\Theta(C_7)$ equals unit-cube $L_\infty$ packing capacity on $(\mathbb{R}/3.5\mathbb{Z})^d$ (`ContinuousTorusAndCatalytic.lean`), zero-loss $K_{7/2}$ function-graph packings (`33..3,684`), spontaneous chiral symmetry breaking (`3,426` & `3,430` with $|S \cap (-S)| = 0$ in $d=7$), and 4D incompressible Euler shear / horseshoe packing (`105 -> 108`).
+- **Landmark Universal Upper-Bound Obstructions:**
+  - **Asymmetric All-Power Copositive Collapse** (`ConicSubmultCollapse.lean`): seals *every* $\otimes$-closed copositive cone with zero symmetry/convexity axioms.
+  - **Unconditional All-$d \ge 4$ `THETA + SA_3 + CLQ + MET` Collapse** (`Stage23C2.lean`, `242` public theorems, `0 sorry`): zero-float $\mathbb{Q}(\cos\pi/7)$ certificates for $d = 4, 5, 6, 7$ lifted via Frobenius tensor closure to every $d \ge 4$.
+  - **Complement-Sacrifice Lock (`ComplementDuality.lean` + `Thm W32.3`):** any $\boxtimes$-submultiplicative bound beating $\vartheta(C_7)$ with $\Phi(C_5)=\sqrt{5}$ must place $\Phi(\overline{C_7}) \in (2.109916264, \sqrt{5}]$.
+  - **Total Rank, Fractional Haemers & $s$-Tensor Collapse:** All-field Grassmann submodularity $\mathcal{H}_f^{\mathbb{F}}(C_{2m+1}) = (2m+1)/2$, all $\boxtimes$-closed $s$-tensor supports ($\forall s \ge 2$), all 9 3-tensor Haemers fitting functionals, and all-field refutation of Conjecture B2.3 (`Cay(41)^c`, `Stage21C2Records.lean`).
+  - **Zero-Trig Equivariant Topology Seal (`Stage21C2Records.lean`):** caps Box complexes, `Hom(T, C_n^d)`, and $\mathbb{Z}_7$ Fadell–Husseini cohomological bounds at rate $\le 2 < \vartheta(\overline{C_7})$.
+  - **Holevo–Restricted-Invertibility Collapse (`Thm W2-21`):** closes entangled-ONB stabilization, sealing the last non-1-marginal umbrella corner alongside sublinear $N_+^{o(n)}$ (`Thm S48'`) and 1-vertex Schrijver $(3/7)^d$ collapse (`Stage23C2.lean`).
+- **Exact Linear-Code Structure:** Pure-kernel $\Theta_{\mathrm{lin}}(\overline{C_7}) = 7^{1/3} < \Theta(\overline{C_7})$ (`LinearPrimeCayley.lean`), Genus-2 MacWilliams Block-Kronecker No-Go (`linear_code_gateway_v2/`), and zero-solver-trust primal saturation witnesses for `H_{15,4}^{priv_glue}(2,2), (3,3), (2,3)` refuting $R_{\mathrm{sat}}^* = 1/4$ (`gen25`–`gen26`).
 
-## Key Modules (`ShannonC7/`) & Paper (`paper/`)
+---
 
-- Core & upper theory: `Defs.lean`, `Fekete.lean`, `CycleC7.lean`, `Lovasz.lean`, `LovaszC7.lean`, `CubicBounds.lean`, `Haemers.lean`
-- Finite-power upper bounds: `AlphaC7Cube.lean`, `FinitePowerUpper.lean`, `AlphaC7Quad.lean`
-- Lower-bound engine & certificates: `TrieVerifier.lean`, `Decimal.lean`, `SmallPowers.lean`, `ValidTuple.lean`, `HeteroLayered.lean`, `FrontierLower.lean`, `PortfolioLower.lean`, `LayeredSubstLower.lean`, `TandonDataLower.lean`, `TandonLower.lean`, `J10ppDataLower.lean`, `ParityPeakDataLower.lean`, `ParityPeakLower.lean`, `W2BJ10Data.lean`, `W2BJ15Data.lean`, `W2BLower.lean`, `Pow6Lower.lean`, `Pow8Lower.lean`, `Pow9Lower.lean`, `Pow20Lower.lean`, `ComplementLower.lean`
-- Structural & barrier library: `StructuralBounds.lean`, `NonPerronBarrier.lean`, `ComplementDuality.lean`, `HigherOrderPartitionRank.lean`, `SheafAndSFTBarriers.lean`, `SlicePotentialBarrier.lean`, `MinrankLower.lean`, `AsymptoticSpectrumProbe.lean`
-- Public entrypoint & tests: `Main.lean`, `Tests/*.lean`
-- Paper & cross-reference audit: `paper/main.tex`, `paper/refs.bib`, `paper/verify_paper.py`, `paper/arxiv_source.tar.gz`
+## What Remains Open — Exploration vs. Lean 4 Standpoints
 
-## Verification Commands
+| Standpoint | What Is Still Open | Deep-Dive Guide |
+| :--- | :--- | :--- |
+| **Mathematical Exploration** | (1) **Exact $\Theta(C_7) \in [3.2588400662, 3.3176672074]$**; (2) Upper bound $< 3.317667$ requires a genuinely *non-conic, non-fitting, global multi-copy* invariant passing `W32.3` ($\Phi(\overline{C_7}) \in (2.109916, \sqrt{5}]$), or global non-factorized $\{0,1\}$-Fourier/additive obstructions; (3) Lower bound $> 3.258840$ requires escaping the 5D `baseR5` ceiling ($\vartheta_w(H_6)^{1/5} = 3.259317$) via new $d \ge 6$ algebraic/chiral/aperiodic constructions; (4) Finite powers $\alpha(C_7^4) \in [108, 112]$, `Z4_H150_152_4D` (`[26, 29]`), and linear-code `[13,8]_7` / $R_{\mathrm{sat}}^*$ beyond $4/15$. | **[`docs/OPEN_PROBLEMS.md`](docs/OPEN_PROBLEMS.md)** |
+| **Lean 4 Machine-Checked** | (1) Modular promotion of **9 already-proved zero-`sorry` prototype files** (`3,979` theorems/lemmas, led by [`Stage23C2.lean`](research/stage23/lean_proto/Stage23C2.lean)'s `242` public theorems) into `ShannonC7/`; (2) Promoting Tier-II finite-power witnesses ($\alpha(C_7^7) \ge 3{,}686$, $\alpha(C_7^4) \le 112$, $\alpha(C_7^5) \le 392$); (3) Formalizing verified zero-computer barriers (`Thm W2-21`, `Thm S48'`, `Thm W26.1`, `Thm W32.3`, `H_{15,4}^{priv_glue}` saturation, Block-Kronecker No-Go); (4) Resolving `OpenQuestion_StrictGap` & `OpenQuestion_ExactValue` in `Main.lean`. | **[`docs/LEAN_VERIFICATION.md`](docs/LEAN_VERIFICATION.md)** |
 
-```bash
-# Full zero-warning build (serialized, 1 thread)
-flock -w 7200 /tmp/shannon_lake.lock env PATH="$HOME/.elan/bin:$PATH" LEAN_NUM_THREADS=1 lake build
+---
 
-# 3-stage static hygiene + .olean freshness + trustLevel=0 C++ kernel replay
-flock -w 7200 /tmp/shannon_lake.lock env PATH="$HOME/.elan/bin:$PATH" LEAN_NUM_THREADS=1 ./scripts/verify_axioms.sh --verbose
+## Repository Architecture & Navigation
 
-# Opaque-box E2E suite (18 self-tests + 164 E2E checks)
-PYTHONDONTWRITEBYTECODE=1 bash verify/run_e2e.sh --self-test
-flock -w 7200 /tmp/shannon_lake.lock env PATH="$HOME/.elan/bin:$PATH" PYTHONDONTWRITEBYTECODE=1 LEAN_NUM_THREADS=1 bash verify/run_e2e.sh --all --no-build
-
-# Manuscript LaTeX, Lean cross-reference & exact numeric audit
-PYTHONDONTWRITEBYTECODE=1 python3 -B paper/verify_paper.py
-
-# Live research dashboard sync check
-PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/update_live_stats.py --check
-
-# Independent witness verifiers
-python3 -B search/lower/verify_witness.py --witness search/lower/witnesses/frontier_c7_d220_partgadget.json --verify-lean ShannonC7/FrontierLower.lean
-python3 -B search/lower/verify_m1_tandon.py
-python3 -B search/lower/verify_parity_peak.py --self-test --bundle-cert external/c7_proof_bundle/certificates/frontier_theorems_A_B_cert.json --witness search/lower/witnesses/winner_c5_nonunif.json
+```text
+shannon/
+├── README.md                    # Project overview, certified results dashboard & verification guide
+├── RESULTS.md                   # E2E-audited Lean 4 theorem summary (checked by verify/ suite)
+├── docs/                        # Structured plain-English mathematical documentation
+│   ├── BREAKTHROUGHS.md         # All mathematical breakthroughs & novel methods (tiered)
+│   ├── RESEARCH_CHRONICLE.md    # Complete taxonomy of everything tried & exact barrier laws
+│   ├── LEAN_VERIFICATION.md     # Full Lean 4 audit: ShannonC7/ vs prototypes vs formalization backlog
+│   ├── OPEN_PROBLEMS.md         # Open exploration & formalization roadmap for Theta(C_7)
+│   └── archive/                 # Preserved historical handoffs, charters & registries (10 files)
+├── ShannonC7/                   # Pure-kernel Lean 4 formalization (74 files, 20,010 theorems, 0 sorry)
+│   ├── Main.lean                # Canonical public API, sandwiches, hierarchies & open propositions
+│   └── Tests/                   # 15 Lean 4 regression & signature test modules
+├── paper/                       # Full arXiv manuscript (LaTeX, compiled PDF, BibTeX, verifier)
+├── arxiv_paper_c7_lower/        # Focused lower-bounds arXiv submission package (LaTeX, PDF, verifier)
+├── research/                    # 33 experimental & theoretical campaign archives + research/README.md
+├── search/                      # Core C++ & Python witness searchers and Lean code generators
+├── verify/                      # Opaque-box E2E verification suite (164 checks + e2e_audit.lean)
+├── scripts/                     # 3-stage positive-whitelist axiom/hygiene checker (verify_axioms.sh)
+├── external/                    # External benchmark certificates & verifier bundle
+└── notes/                       # Early project briefing & milestone notes (Nov 2026)
 ```
 
-See `RESULTS.md` and `notes/progress.md` for complete theorem tables, honest barriers, and dead ends.
+### Quick Reading Guide
+- **New to this repository?** Read [`docs/BREAKTHROUGHS.md`](docs/BREAKTHROUGHS.md) and [`docs/OPEN_PROBLEMS.md`](docs/OPEN_PROBLEMS.md).
+- **Checking whether an approach was already tried?** Read [`docs/RESEARCH_CHRONICLE.md`](docs/RESEARCH_CHRONICLE.md).
+- **Auditing Lean 4 machine-checked coverage?** Read [`docs/LEAN_VERIFICATION.md`](docs/LEAN_VERIFICATION.md).
+- **Exploring raw campaign reports, audits & code?** Browse [`research/README.md`](research/README.md).
+- **Reading the papers?** See [`paper/main.pdf`](paper/main.pdf) (full paper) and [`arxiv_paper_c7_lower/main.pdf`](arxiv_paper_c7_lower/main.pdf) (lower-bounds manuscript).
+
+---
+
+## Verification & Reproducibility Commands
+
+```bash
+# 1. Build the entire pure-kernel Lean 4 library (zero warnings, zero sorry)
+env PATH="$HOME/.elan/bin:$PATH" LEAN_NUM_THREADS=1 lake build
+
+# 2. Run 3-stage positive-whitelist static hygiene + .olean freshness + trustLevel=0 axiom audit
+env PATH="$HOME/.elan/bin:$PATH" LEAN_NUM_THREADS=1 ./scripts/verify_axioms.sh --verbose
+
+# 3. Run the opaque-box E2E verification suite (18 self-tests + 164 E2E checks)
+PYTHONDONTWRITEBYTECODE=1 bash verify/run_e2e.sh --self-test
+env PATH="$HOME/.elan/bin:$PATH" PYTHONDONTWRITEBYTECODE=1 LEAN_NUM_THREADS=1 bash verify/run_e2e.sh --all --no-build
+
+# 4. Verify LaTeX syntax, Lean declaration cross-references & exact arithmetic in both papers
+PYTHONDONTWRITEBYTECODE=1 python3 -B paper/verify_paper.py
+PYTHONDONTWRITEBYTECODE=1 python3 -B arxiv_paper_c7_lower/verify_paper.py
+```
+
+---
+
+## Manuscripts
+
+1. **Full Paper:** [`paper/main.pdf`](paper/main.pdf) · [`paper/main.tex`](paper/main.tex) · [`paper/arxiv_source.tar.gz`](paper/arxiv_source.tar.gz) — *Pure-Kernel Certified Lower Bounds, Finite-Power Records, and Universal Obstructions for the Shannon Capacity of $C_7$*.
+2. **Lower-Bounds Manuscript:** [`arxiv_paper_c7_lower/main.pdf`](arxiv_paper_c7_lower/main.pdf) · [`arxiv_paper_c7_lower/main.tex`](arxiv_paper_c7_lower/main.tex) · [`arxiv_paper_c7_lower/arxiv_source.tar.gz`](arxiv_paper_c7_lower/arxiv_source.tar.gz) — *Pure-Kernel Lean-Verified Lower Bounds on the Shannon Capacity of $C_7$ and Its Complement*.

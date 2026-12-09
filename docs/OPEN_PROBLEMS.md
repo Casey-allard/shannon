@@ -1,0 +1,78 @@
+# Open Problems: What Remains Left on $\Theta(C_7)$
+
+This document states clearly and honestly **what remains open** on the Shannon capacity of the 7-cycle from both the **mathematical exploration** standpoint and the **Lean 4 machine-checked** standpoint.
+
+---
+
+## 1. The Central Open Problem
+
+$$3.258840066218353 \;\le\; \Theta(C_7) \;\le\; \vartheta(C_7) = \frac{7\cos(\pi/7)}{1 + \cos(\pi/7)} \approx 3.317667207394096.$$
+
+- **Status:** **Completely open** (70 years since Shannon 1956, 47 years since Lovász 1979).
+- **Both outcomes remain barrier-consistent:** Neither $\Theta(C_7) < \vartheta(C_7)$ nor $\Theta(C_7) = \vartheta(C_7)$ has been ruled out by any theorem proved in this repository or in the literature.
+- **Corridor width:** `0.058827141176` (`1.77%` of $\vartheta(C_7)$).
+
+---
+
+## 2. Open Upper-Bound Exploration Frontier (Proving $\Theta(C_7) < 3.3176672074$)
+
+### Mandatory Pre-Flight Gate (Do Not Skip)
+Before testing any new upper-bound functional $\Phi$ on $C_7^{\boxtimes d}$, it MUST pass the **Complement-Sacrifice Gate (`ComplementDuality.lean` & `Thm W32.3`)**:
+1. **Soundness:** $\Phi(G) \ge \alpha(G)$ on all calibration graphs (including $C_5, C_6, C_7, \overline{C_7}, C_7 \boxtimes \overline{C_7}$, Haemers-27, Schläfli-27).
+2. **Submultiplicativity (or asymptotic regularization):** $\Phi(G \boxtimes H) \le \Phi(G)\Phi(H)$ (or provable asymptotic limit $\lim_{d\to\infty}\Phi(C_7^{\boxtimes d})^{1/d} < \vartheta(C_7)$).
+3. **The `W32.3` Window:** If $\Phi(C_5) = \sqrt{5}$ and $\Phi(C_7) < \vartheta(C_7)$, then $\Phi$ **MUST** satisfy
+   $$\Phi(\overline{C_7}) \in (2.109916264,\; \sqrt{5} \approx 2.236067977].$$
+   Any candidate that stays tight on $\overline{C_7}$ ($\Phi(\overline{C_7}) \le 2.109916$) is mathematically guaranteed to fail on $C_7$.
+
+### Four Genuinely Unclosed Upper-Bound Avenues
+Every standard conic/SDP/copositive/3-point/sublinear-$N_+$, matrix-rank, Haemers/fractional-Haemers, $s$-tensor fitting, 1-marginal operator-system, single-party `NPA_k`, Rényi/Holevo/polymatroid, equivariant-cohomology, and 2-point/3-body continuous-torus mechanism has been sealed (see [`docs/RESEARCH_CHRONICLE.md`](RESEARCH_CHRONICLE.md)). What genuinely remains open:
+
+1. **Non-Conic, Non-Fitting Points in Strassen's Asymptotic Spectrum $\Delta(\mathcal{G})$:**
+   - Constructing a genuinely new multiplicative graph functional $\Phi \in \Delta(\mathcal{G})$ that does **not** factor through positive semidefinite cones, copositive matrix cones, field-linear minrank, or $\boxtimes$-closed $s$-tensor fitting supports, while intentionally placing $\Phi(\overline{C_7}) \in (2.109916, \sqrt{5}]$.
+2. **Global Non-Factorized $\{0,1\}$-Integrality Fourier / Additive-Combinatorial Obstructions:**
+   - Lifting $C_7$-exclusive signed phenomena—such as the constant negative-edge 4-triple kernel `Thm G78(c)` ($\eta_{\mathrm{eq}} = -0.094413$ on $C_7$ vs $+0.309017$ on $C_5$) or the exact hard-core 3-wave annihilation identity $K_3 - 1$ coupled with binary $\{0,1\}$ idempotence—simultaneously across all $d$ coordinates without collapsing into 1D Poisson products or 2-/3-point LP/SDP relaxations.
+3. **Genuine Multi-Party / Non-1-Marginal Quantum-Information & Nonlinear Operator Invariants:**
+   - All single-party `NPA_k`, all 1-marginal cones $\mathcal{C}_m \supseteq \mathrm{SEP}_m$, all single-letter Rényi/Holevo bounds, and entangled-ONB stabilization (`Thm W2-21`) are closed. Only genuinely multi-party or non-1-marginal quantum/operator invariants bypassing both `G1` ($C_5 = \sqrt{5}$) and `G3` ($\boxtimes$-submultiplicativity) remain untested.
+4. **The Linear-Code Subproblem ($\Theta_{\mathrm{lin}}(C_7) \in [7^{3/5} \approx 3.2141, 3.3177]$) & Linear-to-Nonlinear Bridge:**
+   - Even proving $\Theta_{\mathrm{lin}}(C_7) < \vartheta(C_7)$ remains open! Specific open pieces from `gen25`/`gen26`:
+     - Pinning the true saturation rate $R_{\mathrm{sat}}^*$ beyond $4/15$ (e.g., `(22, 6)` private stars at $R = 3/11 \to 2/7$).
+     - Closing Tier-3 symmetric high-dual-distance non-expanders (such as cyclic `H_cyc`, where coordinate-only anisotropic duals give `LP_coord = 0` and $\ge 3$-body coupling is required).
+     - Bridging any linear-code upper bound to general nonlinear independent sets (e.g., via an $\mathbb{F}_7$-PFR / Marton-style additive-structure decomposition).
+
+---
+
+## 3. Open Lower-Bound Exploration Frontier (Proving $\Theta(C_7) > 3.2588400662$ or $\Theta(C_7) = \vartheta(C_7)$)
+
+### Why 5D `baseR5` Substitution Hit a Ceiling
+Every layered substitution, `HetGao`, `S3b`, `C21`, and $C_5$-catalytic construction built on the 5D core `baseR5` is capped above by `baseR5`'s weighted Lovász ceiling on $H_6$: $\vartheta_w(H_6)^{1/5} = 3.259317$, and `H_6` has **zero** free or 1-conflict additions on `B` or `N` ([`h6_capacity_out.json`](../research/charter_p3/h6_capacity_out.json)).
+
+### Three Genuinely Unclosed Primal Avenues
+1. **Genuinely New Non-`baseR5` Algebraic or High-Dimensional Cores ($d \ge 6$):**
+   - Finding a genuinely new independent set or port-rich realization outside `baseR5`'s 5D orbit that beats the current finite-power or asymptotic thresholds:
+     - Direct rate breaks: $\alpha(C_7^{\boxtimes 6}) \ge 1{,}198$, $\alpha(C_7^{\boxtimes 7}) \ge 3{,}896$, $\alpha(C_7^{\boxtimes 8}) > 12{,}143$, or $\alpha(C_7^{\boxtimes 10}) \ge 134{,}922$.
+     - Port-rich realization break: shifting weight away from `B` into higher `H, V` boundary ports so $\vartheta_w(H_6)^{1/d} > 3.260$.
+2. **Full-Torus Soft-Potential, Chiral, & Continuous-Torus $(\mathbb{R}/3.5\mathbb{Z})^d$ Packings:**
+   - Building directly on our strictly chiral $d = 7$ packings (`3,426` in $C_7^7/\mathbb{Z}_7$ and `3,430` multi-fiber chiral with $|S \cap (-S)| = 0$) and 4D incompressible Euler shear / 2-flank horseshoe packings (`108` at $d=4$), operating on the full torus without hard $5^d$ waveguide walls or $D_7$ reversal symmetry.
+3. **Infinite-State / Aperiodic Non-Perron Asymptotic Families:**
+   - Because `NonPerronBarrier.lean` rules out any finite nonnegative integer transfer matrix attaining $\vartheta(C_7)$, any construction approaching $\vartheta(C_7)$ (if $\Theta(C_7) = \vartheta(C_7)$) must be genuinely non-periodic / infinite-state (e.g., template+absorption or non-lattice quasicrystalline families avoiding both Fubini sinc-damping and 1D+2D Fourier bleed).
+
+---
+
+## 4. Open Finite-Power Exact Problems
+
+| Problem | Current Best Known | Exact Gap to Close | Ready-to-Run / Next Concrete Step |
+| :--- | :--- | :--- | :--- |
+| **$\alpha(C_7^{\boxtimes 4})$** | `108 .. 114` (Lean 4) / `108 .. 112` (Tier II) | Close `112 -> 108` (or find `109`) | Combine exact waveguide/slice closures (`Stage23C2.lean`) with `Las_2 + SA_3/SA_4` or orbit-broken MILP/CP-SAT. |
+| **$\alpha(C_7^{\boxtimes 3}) = 33$ SDP Certificate** | Exact `= 33` via B&B (`AlphaC7Cube.lean`); `Las_2 + CLQ_3 + CLQ_4` certified `34.3718` (`raw 34.0871`) | Drive SDP dual `< 34.0` | Add explicit `SA_3`/`SA_4` monotonicity cuts ($y(T_3) \le y(T_2)$) on top of `Stab_{B_3}` Midpoint-Fourier `Las_2`. |
+| **$\alpha(C_7^{\boxtimes 5})$ & `Z4_H150_152_4D`** | `367 .. 399` (Lean 4) / `367 .. 392` (Tier II); `Z4_H150_152_4D` in `[26, 29]` | Close `Z4 <= 26` (closes $B_5$ classes `150, 152` for `368`) | Run staged exact Bron–Kerbosch + `|G|=16` symbreak CP-SAT script [`research/charter_p4/probe_p4a_z4_cpsat.py`](../research/charter_p4/probe_p4a_z4_cpsat.py). |
+| **Linear Code $[13, 8]_7$ Existence** | `0 / 912,029+` `[12, 7]_7` codes extend; `d_max(5) \in \{12, 13\}` | Complete exhaustive decision | Finish the remaining arithmetic-diamond / 3-slab DFS search space (`gen26`). |
+
+---
+
+## 5. Open Lean 4 Machine-Checking Frontier
+
+From a formal-verification standpoint (detailed in [`docs/LEAN_VERIFICATION.md`](LEAN_VERIFICATION.md)), four concrete tiers of work remain:
+1. **Promote Already-Proved Zero-`sorry` Prototypes:** Split and promote [`Stage23C2.lean`](../research/stage23/lean_proto/Stage23C2.lean) (`242` public theorems, including unconditional all-$d \ge 4$ `THETA + SA_3 + CLQ + MET` collapse, 1-vertex Schrijver collapse, all-field fractional Haemers $= (2m+1)/2$, and $G_{35}$ waveguide bounds) plus [`Stage22C1.lean`](../research/stage22/lean_proto/Stage22C1.lean), [`Stage22C2.lean`](../research/stage22/lean_proto/Stage22C2.lean), and [`Stage23C1.lean`](../research/stage23/lean_proto/Stage23C1.lean) into `ShannonC7/`.
+2. **Promote Tier-II Exact Finite-Power Certificates:** Formalize $\alpha(C_7^{\boxtimes 7}) \ge 3{,}686$, $\alpha(C_7^{\boxtimes 4}) \le 112$, $\alpha(C_7^{\boxtimes 5}) \le 392$, and $d = 11..14$ exact-integer witnesses in `ShannonC7/`.
+3. **Formalize Major Zero-Computer Barrier & Linear-Code Theorems:** `Thm W32.3` upper window, `Thm S48'` ($N_+^{o(n)}$), `Thm W26.1` & `Thm W2-12/13/15` ($s$-tensor & 3-tensor Haemers collapse), `Thm W2-21` (Holevo–RI ONB collapse), `Thm S42` ($A_2$ unit lattice), `H_{15,4}^{priv_glue}` saturation witnesses, and Genus-2 Block-Kronecker No-Go.
+4. **Resolve the Open Theorems in [`ShannonC7/Main.lean`](../ShannonC7/Main.lean):** `OpenQuestion_StrictGap` and `OpenQuestion_ExactValue`.

@@ -1,0 +1,127 @@
+# Mathematical Breakthroughs & Novel Discoveries
+
+This document highlights the principal mathematical breakthroughs, world-record constructions, zero-computer obstruction theorems, and novel computational/formal methods produced across our research on the Shannon capacity of the 7-cycle:
+
+$$\Theta(C_7) := \sup_{d \ge 1} \alpha(C_7^{\boxtimes d})^{1/d}, \qquad 3.258840066218353 \le \Theta(C_7) \le 3.317667207395.$$
+
+Every result is tagged with its exact epistemic verification tier:
+- **`[Lean 4 Certified]`** — Machine-checked in [`ShannonC7/`](../ShannonC7/) (`leanprover/lean4:v4.32.2`, Mathlib `v4.32.2`, zero `sorry`, zero `native_decide`, zero `partial`, standard axioms `{propext, Classical.choice, Quot.sound}` only).
+- **`[Lean 4 Prototype — 0 sorry]`** — Standalone pure-kernel Lean 4 proof in [`research/stage*/lean_proto/`](../research/README.md) compiled with zero `sorry`, zero `native_decide`, and `#print axioms` checked, awaiting modular promotion into `ShannonC7/`.
+- **`[Zero-Solver-Trust Audited]`** — Exact integer, rational, or algebraic witness/proof independently verified from scratch with zero shared code (not yet formalized in Lean 4).
+- **`[Audited Analytic/Computational]`** — Independently audited numerical or theoretical result.
+
+---
+
+## 1. Asymptotic & Finite-Power Lower-Bound World Records
+
+### 1.1 Pure-Kernel Asymptotic Lower Bound for $\Theta(C_7)$ `[Lean 4 Certified]`
+- **Result:** $\displaystyle \Theta(C_7) \ge \frac{3258840066218353}{10^{15}} = 3.258840066218353$ (certified at dimension $d = 340$ in [`ShannonC7/Wave26Lower.lean`](../ShannonC7/Wave26Lower.lean), exported via [`c7_shannonCapacity_sandwich`](../ShannonC7/Main.lean)).
+- **Why It Matters:** Strictly surpasses the 2026 literature records—Gao (`3.258789`), Buys–Polak–Zuiddam (`3.25882798`), and Tandon (`3.25883262`)—and improves Polak–Schrijver ($367^{1/5} \approx 3.257866$) by $+0.0009741$.
+- **Novel Mechanism (`Vec4` Signature Monoid):** Instead of storing gigantic lookup tables for higher-dimensional blowups, `Wave26Lower.lean` introduces an associative-commutative 4-state signature monoid (`Vec4`) over iterated `s2aProd` chains of the 5D core `baseR5` paired with an asymmetric port coupling (`inp20_s1_w26`) inside a 3-slot $S_{3b}(R_{40}, R_{75}, R_{55})$ blowup. This achieves $+8.856 \times 10^{-7}$ over Wave 25 ($284\times$ Wave 25's gain) with **zero new trie or `Vec16` tables**.
+- **Strict Certified Progression (`c7_lower_hierarchy_w26`):** A 14-step machine-checked strict chain in [`ShannonC7/Main.lean`](../ShannonC7/Main.lean):
+  `FrontierLower (3.258822358)` $<$ `PortfolioLower (3.258827799)` $<$ `TandonLower (3.258835619)` $<$ `ParityPeakLower (3.258838086)` $<$ `W2BLower (3.258838151)` $<$ `S3bJ45Lower (3.258838602)` $<$ `Wave18..25Lower` $<$ **`Wave26Lower (3.258840066218353)`**.
+
+### 1.2 World-Record Lower Bound for the Complement $\Theta(\overline{C_7})$ `[Lean 4 Certified]`
+- **Result:** $\displaystyle \Theta(\overline{C_7}) \ge \frac{2056599295491104}{10^{15}} = 2.056599295491104$ vs. Lovász upper bound $1 + \sec(\pi/7) \approx 2.109916264$ ([`ShannonC7/Stage20Records.lean`](../ShannonC7/Stage20Records.lean), `c7_compl_sandwich_s20`).
+- **Why It Matters:** Closes **27.18%** of the entire pre-Stage-20 gap above our earlier $d=140$ record (`2.036699207167477` in [`ShannonC7/ComplementLower.lean`](../ShannonC7/ComplementLower.lean)) and dramatically exceeds Bohman–Holzman's benchmark $17^{1/4} \approx 2.030543$.
+- **Novel Mechanism:** An algebraic 8-dimensional `H₆` realization `champR8` in $(\overline{C_7})^{\boxtimes 8}$ with port weight profile `[319, 308, 6, 6, 0, 1, 1]` lifted via `BPZTables` (`K4a(S3b(S2a^6))`) to dimension $d = 6144$, accompanied by an exact finite-power ladder up to $\alpha((\overline{C_7})^{\boxtimes 10}) \ge 1{,}280$.
+
+### 1.3 Certified Finite-Power Ladder $\alpha(C_7^{\boxtimes d})$ & Catalytic Separations `[Lean 4 Certified]` / `[Zero-Solver-Trust Audited]`
+- **Certified $d = 1..20$ Records (`ShannonC7/`):**
+  - Exact small powers: $\alpha(C_7) = 3$, $\alpha(C_7^{\boxtimes 2}) = 10$, $\alpha(C_7^{\boxtimes 3}) = 33$ ([`AlphaC7Cube.lean`](../ShannonC7/AlphaC7Cube.lean)).
+  - Pure-kernel finite sandwiches: $108 \le \alpha(C_7^{\boxtimes 4}) \le 114$ and $367 \le \alpha(C_7^{\boxtimes 5}) \le 399$ ([`AlphaC7Quad.lean`](../ShannonC7/AlphaC7Quad.lean)), plus conditional reduction $\alpha(C_7^{\boxtimes 4}) \le 113 \implies \alpha(C_7^{\boxtimes 5}) \le 395$ ([`ConvexCornerAndQuad113Reduction.lean`](../ShannonC7/ConvexCornerAndQuad113Reduction.lean)).
+  - High-dimensional pure-kernel lower records: $\alpha(C_7^{\boxtimes 6}) \ge 1{,}109$ ([`Pow6Lower.lean`](../ShannonC7/Pow6Lower.lean)), $\alpha(C_7^{\boxtimes 8}) \ge 12{,}143$ ([`Stage21Records.lean`](../ShannonC7/Stage21Records.lean)), $\alpha(C_7^{\boxtimes 9}) \ge 39{,}684$ ([`Stage21C2Records.lean`](../ShannonC7/Stage21C2Records.lean)), $\alpha(C_7^{\boxtimes 10}) \ge 134{,}753$ ([`Pow20Lower.lean`](../ShannonC7/Pow20Lower.lean)), $\alpha(C_7^{\boxtimes 15..17}) \ge 49{,}496{,}279 / 150{,}928{,}469 / 499{,}837{,}158$ ([`Pow15to19Lower.lean`](../ShannonC7/Pow15to19Lower.lean)), $\alpha(C_7^{\boxtimes 18}) \ge 1{,}643{,}048{,}719$ and $\alpha(C_7^{\boxtimes 19}) \ge 5{,}359{,}696{,}580$ ([`Stage21C2Records.lean`](../ShannonC7/Stage21C2Records.lean)), and $\alpha(C_7^{\boxtimes 20}) \ge 18{,}184{,}849{,}857$ ([`Wave26Lower.lean`](../ShannonC7/Wave26Lower.lean)).
+  - Additional Tier II exact-integer records (not yet promoted to Lean 4): $\alpha(C_7^{\boxtimes 7}) \ge 3{,}686$, $\alpha(C_7^{\boxtimes 4}) \le 112$, $\alpha(C_7^{\boxtimes 5}) \le 392$, and $d = 11..14$ (`407,155`, `1,352,834`, `4,450,641`, `14,555,236`).
+- **Catalytic Strong-Product Separations `[Lean 4 Certified]`:**
+  - $\alpha(C_7^{\boxtimes 2} \boxtimes C_5) \ge 23 > 10\sqrt{5}$ ([`Pow15to19Lower.lean`](../ShannonC7/Pow15to19Lower.lean)), $\alpha(C_7^{\boxtimes 3} \boxtimes C_5) \ge 74$ and $\alpha(C_5 \boxtimes C_7^{\boxtimes 4}) \ge 236$ ([`Stage20Records.lean`](../ShannonC7/Stage20Records.lean)), plus general vertex-transitive and Paley quadratic-lift theorems for $p \in \{5, 13, 17, 29\}$ ([`Stage21Records.lean`](../ShannonC7/Stage21Records.lean)).
+
+---
+
+## 2. Novel Primal Structures & Packing Geometry
+
+### 2.1 Continuous 7-Torus Open-Cube Equivalence `[Lean 4 Certified]`
+- **Result:** For every $d \ge 1$, $\alpha(C_7^{\boxtimes d})$ equals the maximum number of disjoint open side-2 hypercubes that can be packed into the continuous torus $(\mathbb{R}/7\mathbb{Z})^d$ (equivalently, unit-cube $L_\infty$ packing on $(\mathbb{R}/3.5\mathbb{Z})^d$), and $\Theta(C_7 \boxtimes \overline{C_7}) = 7$ ([`ShannonC7/ContinuousTorusAndCatalytic.lean`](../ShannonC7/ContinuousTorusAndCatalytic.lean)).
+- **Significance:** Establishes a rigorous continuous-geometry bridge showing that discrete graph packings in $C_7^{\boxtimes d}$ and continuous $L_\infty$ torus tilings are identically equivalent.
+
+### 2.2 Zero-Loss $K_{7/2}$ Function-Graph Ladder `[Lean 4 Prototype — 0 sorry]`
+- **Result:** Pure $K_{7/2}$ function-graph (circular-homomorphism) packings match the global finite-power records through $d = 6$ and nearly match $d = 7$: $\alpha_{\mathrm{func}}(C_7^{\boxtimes 3..7}) \ge 33, 108, 367, 1109, 3684$, alongside a zero-triple sheared-square supermultiplicativity witness $\alpha(W_L^{\boxtimes 2}) \ge 1{,}108 > 33^2 = 1{,}089$ ([`research/stage22/lean_proto/Stage22C1.lean`](../research/stage22/lean_proto/Stage22C1.lean), [`Stage22C2.lean`](../research/stage22/lean_proto/Stage22C2.lean)).
+
+### 2.3 Spontaneous Chiral Symmetry Breaking & `(1,3,6)` Wave Condensation `[Lean 4 Prototype — 0 sorry]` / `[Zero-Solver-Trust Audited]`
+- **Discovery:** Dropping $-I$ / dihedral reversal symmetry ($D_7$) on $C_7^{\boxtimes 7}$ reveals a dramatic phase transition: optimal packings spontaneously break chirality ($|S \cap (-S)| = 0$) and condense onto the coherent `(1,3,6)` raised-cosine wave (`4.337×` contrast, `#1` of `77,659` hyperplanes in $\mathbb{F}_7^7/\mathbb{Z}_7$).
+- **Verified Witnesses:**
+  - `3,426` strictly chiral ($|S \cap (-S)| = 0$) independent set in $C_7^{\boxtimes 7}/\mathbb{Z}_7$ (`492` orbits, `+427` over $C_7^7/(D_7 \times \mathbb{Z}_2) = 2{,}999$), plus zero-triple `3,404` in $W_{6^7}(6,1,3,6,0,0,0)/\mathbb{Z}_7$ ([`research/stage23/lean_proto/Stage23C2.lean`](../research/stage23/lean_proto/Stage23C2.lean), [`audit_c2.md`](../research/stage23/cycle2/audit_c2.md)).
+  - `3,430` strictly chiral multi-fiber $d = 7$ packing (`0` edges, $|S \cap (-S)| = 0$, independently verified in [`research/asymptotic_dual_attack/audit/AUDIT_REPORT.md`](../research/asymptotic_dual_attack/audit/AUDIT_REPORT.md)).
+- **Integrality-Gap Inversion Law:** Across sheared $5^d$ and $6^d$ waveguides, higher LP/$\vartheta'$ ceilings or lower average degree systematically *fail* to pack densely unless coherent `(1,3,6)` alignment is present (e.g., `circ(1,4,6,2,3)` has $\vartheta' = 385.37$ yet stalls at `303`, whereas coherent $W_{55555}$ has $\vartheta' = 376.55$ and packs `367`).
+
+### 2.4 Divergence-Free 4D Euler Shear & 2-Flank Horseshoe Packing `[Zero-Solver-Trust Audited]`
+- **Discovery:** Modeling $L_\infty$ packing on $(\mathbb{R}/7\mathbb{Z})^4$ as a divergence-free incompressible Euler shear flow breaks the flat Korobov lattice ceiling (`105 -> 107`) continuously, and counter-propagating 2-flank horseshoe partitioning reaches the exact optimal `108` in $d = 4$ (`0` edges across all `5,778` pairs, audited in [`research/saturn_geometry_c7/audit/AUDIT_SATURN_REPORT.md`](../research/saturn_geometry_c7/audit/AUDIT_SATURN_REPORT.md)).
+
+### 2.5 Exact 5-Diagonal $C_7^2$ Theorem & Waveguide Closures `[Lean 4 Prototype — 0 sorry]`
+- **Result:** All three non-isomorphic 35-vertex 5-diagonal subgraphs $G_{35} \subset C_7^{\boxtimes 2}$ have exact independence number $\alpha(G_{35}) = 9$ (certified via 41-node pure-kernel clique-branching in [`Stage23C2.lean`](../research/stage23/lean_proto/Stage23C2.lean)). Consequently, every 10-vertex independent set of $C_7^{\boxtimes 2}$ must hit at least 6 of the 7 diagonals, collapsing exact waveguide upper bounds to `W_{(1,1,2,2)}({0,4}) <= 108`, `W_{(1,2,3,-1)}({0,2}) <= 108`, and `H_{(1,1,2,2,3)} <= 378 < 401.94`.
+
+---
+
+## 3. Landmark Universal Upper-Bound Barrier Theorems
+
+A major scientific outcome of this project is a near-complete structural map explaining **why** Lovász's 1979 bound $\vartheta(C_7) \approx 3.3176672$ has resisted 47 years of upper-bound attacks. Many of these proofs are **zero-computer** and/or **pure-kernel Lean 4 certified**.
+
+### 3.1 The Complement-Sacrifice Lock (`ComplementDuality` & `Thm W32.3`) `[Lean 4 Certified]` / `[Audited Analytic]`
+- **Theorem:** Because $\Theta(C_7 \boxtimes \overline{C_7}) = 7$ while $\vartheta(C_7)\vartheta(\overline{C_7}) = 7$, **any** $\boxtimes$-submultiplicative upper bound $\Phi$ with $\Phi(C_7) < \vartheta(C_7)$ MUST strictly sacrifice tightness on the complement: $\Phi(\overline{C_7}) > \vartheta(\overline{C_7}) \approx 2.109916264$ ([`ShannonC7/ComplementDuality.lean`](../ShannonC7/ComplementDuality.lean)).
+- **Sharpening (`Thm W32.3`):** If $\Phi$ is also tight on the pentagon ($\Phi(C_5) = \sqrt{5}$), circular graph embeddings pin it to the narrow window $\Phi(\overline{C_7}) \in (2.109916264, \sqrt{5}]$ ([`research/upper_attack_v6/gen24/CROSS_POLLINATION.md`](../research/upper_attack_v6/gen24/CROSS_POLLINATION.md)). This single criterion serves as a rapid litmus test eliminating dozens of candidate functionals before touching $C_7^{\boxtimes d}$.
+
+### 3.2 Complete Asymmetric All-Power Copositive Cone Collapse `[Lean 4 Certified]`
+- **Theorem:** For *any* real matrix $M$ (with **zero** symmetry, convexity, or cone-family assumptions), if every Kronecker power $M^{\otimes k}$ ($k \ge 1$) is copositive on the nonnegative orthant, then either $\frac{1}{2}(M + M^T) \succeq 0$ or $M \ge 0$ entrywise ([`ShannonC7/ConicSubmultCollapse.lean`](../ShannonC7/ConicSubmultCollapse.lean)).
+- **Consequence:** Permanently seals **every** $\otimes$-closed copositive conic relaxation—including PSD, copositive, Schrijver $\vartheta'$, and asymmetric variants—at $\ge \vartheta(C_7)$ (or $\ge 3.5$).
+
+### 3.3 Unconditional All-$d \ge 4$ Collapse of `THETA + SA_3 + CLQ + MET` `[Lean 4 Prototype — 0 sorry]`
+- **Theorem (`thm_THETA_SA3_CLQ_MET_collapse_all_d_ge_4`):** Combining Lovász's 2-point PSD constraint with the full 3-point Sherali–Adams hierarchy (`SA_3`), ALL 3-point $2^d$-box clique inequalities (`CLQ`), and ALL 3-point metric inequalities (`MET`) collapses identically to $\vartheta(C_7)^d$ for **every $d \ge 4$** ([`research/stage23/lean_proto/Stage23C2.lean`](../research/stage23/lean_proto/Stage23C2.lean), `242/242` public theorems compiled and `#print axioms`-verified in [`audit_c2.md`](../research/stage23/cycle2/audit_c2.md)).
+- **Novel Proof Architecture:** Zero-float $\mathbb{Q}(\cos\pi/7)$ Fourier Gram PSD certificates plus exact bit-packed branch-and-bound over `102,136,139` 3-point $2^d$-cliques for the Frobenius base dimensions $d \in \{4, 5, 6, 7\}$, lifted to every $d \ge 4$ via strong-product tensor closure ($\langle 4, 5, 6, 7 \rangle_{\mathbb{N}} = \{d \ge 4\}$).
+
+### 3.4 Sublinear Lovász–Schrijver $N_+^{o(n)}$ & 1-Vertex Schrijver $(3/7)^d$ Collapse `[Lean 4 Prototype — 0 sorry]` / `[Audited Analytic]`
+- **Sublinear $N_+$ (`Thm S48'`):** A 10-line zero-computer proof establishes $\lim_{n\to\infty} N_+^{k(n),\mathrm{sym}}(C_7^{\boxtimes n})^{1/n} = \vartheta(C_7)$ for **every** sublinear round schedule $k(n) = o(n)$ ([`research/upper_attack_v6/PRIOR_BARRIERS_INDEX.md`](../research/upper_attack_v6/PRIOR_BARRIERS_INDEX.md)).
+- **1-Vertex Schrijver (`thm_D23C2_one_vtx_schrijver_asymptotic_collapse`):** Proved unconditionally for all $d \ge 1$ in [`Stage23C2.lean`](../research/stage23/lean_proto/Stage23C2.lean) that $1 + \vartheta'(C_7^{\boxtimes d} \setminus N[0]) \ge (1 - O((3/7)^d))\vartheta(C_7)^d \to \vartheta(C_7)$; empirically, full untruncated `16,564`-dim `Las_{1.5}(C_7^{\boxtimes 5})` collapses to `401.928` vs $\vartheta^5 = 401.9427$ ($\le 0.004\%$ gap).
+
+### 3.5 Total Matrix-Rank, Fractional Haemers & $s$-Tensor Fitting Collapse `[Lean 4 Certified]` / `[Lean 4 Prototype — 0 sorry]` / `[Audited Analytic]`
+- **Universal-Field Fractional Haemers (`thm_C23C2_fractional_haemers_odd_cycle`):** A 3-line Grassmann submodularity proof establishes $\mathcal{H}_f^{\mathbb{F}}(C_{2m+1}) = (2m+1)/2$ and $\mathcal{H}_f^{\mathbb{F}}(C_{2m+1}^c) = (2m+1)/m$ over **every field $\mathbb{F}$** ([`Stage23C2.lean`](../research/stage23/lean_proto/Stage23C2.lean)), extending [`ShannonC7/MinrankLower.lean`](../ShannonC7/MinrankLower.lean) and [`ShannonC7/HigherOrderPartitionRank.lean`](../ShannonC7/HigherOrderPartitionRank.lean).
+- **All $\boxtimes$-Closed $s$-Tensor Supports (`Thm W26.1`) & All 9 3-Tensor Haemers Functionals (`Thm W2-12/13/15`):** Oblique telescoping-projection peeling collapses **every** sound $\boxtimes$-closed $s$-tensor support ($\forall s \ge 2$) and all 9 standard 3-tensor asymptotic-spectrum fitting functionals (Strassen $\zeta^\theta$, CVZ $F_\theta$, slice/geometric/$G$-stable rank, dual-`cb`, Haagerup, etc.) to $\ge \mathcal{H}_f(C_7) = 3.5$ ([`PRIOR_BARRIERS_INDEX.md`](../research/upper_attack_v6/PRIOR_BARRIERS_INDEX.md)).
+- **Complete All-Field Refutation of Conjecture B2.3:** Proved that slice rank *can* beat Haemers minrank without $\otimes$-stability ($\mathrm{SR}_{\mathbb{F}}(G) < \mathrm{minrk}_{\mathbb{F}}(G)$) via `Cay(Z_41, H_10)^c` ([`ShannonC7/Stage21C2Records.lean`](../ShannonC7/Stage21C2Records.lean), `conj_b23_refuted_cay41`) and `T_ori` across 100% of fields ([`Stage22C1.lean`](../research/stage22/lean_proto/Stage22C1.lean)).
+
+### 3.6 Zero-Trig Equivariant Topology & Cohomology Seal `[Lean 4 Certified]`
+- **Theorem (`p7_multilinear_biclique_separation`):** Using a zero-trigonometry rational-circle multilinear biclique separation in [`ShannonC7/Stage21C2Records.lean`](../ShannonC7/Stage21C2Records.lean), we proved that all equivariant topological chromatic bounds—including Box complexes, `Hom(T, C_n^d)`, and $\mathbb{Z}_7$ Fadell–Husseini cohomological index bounds—are permanently capped at asymptotic rate $\le 2 < \vartheta(\overline{C_7}) \approx 2.1099$.
+
+### 3.7 Holevo–Restricted-Invertibility Collapse of Entangled-ONB Stabilization (`Thm W2-21`) `[Audited Analytic]`
+- **Theorem:** Combining Spielman–Srivastava Restricted Invertibility with the von Neumann Asymptotic Equipartition Property, `Thm W2-21` proves $M_{\mathrm{ON}}^{\mathrm{stab}}(f_m) \ge \Phi_{\mathrm{Hol}}(G)/f_m^0 > \vartheta(G)$ ([`research/upper_attack_v6/gen24/wild2/gen24_wild2_phase_d.md`](../research/upper_attack_v6/gen24/wild2/gen24_wild2_phase_d.md)). Together with `Thm S80(a)` (sealing all 1-marginal cones $\mathcal{C}_m \supseteq \mathrm{SEP}_m$), this closes the last remaining Lovász-umbrella / orthogonal-representation corner.
+
+### 3.8 Non-Perron Algebraic Barrier `[Lean 4 Certified]`
+- **Theorem (`lovaszThetaC7_pow_not_perron`, `no_int_matrix_dominant_eigenvalue_lovaszThetaC7_pow`):** Because the minimal cubic of $\vartheta(C_7)$ has a Galois conjugate $\lambda_3 \approx -11.59$ of strictly larger modulus, $\vartheta(C_7)^d$ is **never** a Perron number for any $d \ge 1$, so no finite nonnegative integer transfer matrix (or 2-state SFT) can achieve $\vartheta(C_7)$ ([`ShannonC7/NonPerronBarrier.lean`](../ShannonC7/NonPerronBarrier.lean), [`SheafAndSFTBarriers.lean`](../ShannonC7/SheafAndSFTBarriers.lean)).
+
+---
+
+## 4. Exact Linear-Code Capacity & Fourier-Analytic Discoveries
+
+### 4.1 Exact Linear Shannon Capacity of Prime Cycle Complements `[Lean 4 Certified]`
+- **Theorem (`LinearPrimeCayley.lean`, Theorems G13, G15 & Cor G15b):** Pure-kernel Lean 4 proof that for every prime $p \ge 5$, $\alpha_{\mathrm{lin}}((\overline{C_p})^{\boxtimes d}) = p^{\lfloor d/3 \rfloor}$ for $p=7$, giving the exact linear Shannon capacity:
+  $$\Theta_{\mathrm{lin}}(\overline{C_7}) = 7^{1/3} \approx 1.912931 < 2.056599 \le \Theta(\overline{C_7}),$$
+  proving a strict linear-vs-nonlinear Shannon capacity separation (`c7_compl_linear_vs_nonlinear_gap` in [`ShannonC7/Main.lean`](../ShannonC7/Main.lean)), plus an infinite family of prime Cayley graphs with $\Theta_{\mathrm{lin}}(G) < 2 \le \alpha(G)$ ([`ShannonC7/LinearPrimeCayley.lean`](../ShannonC7/LinearPrimeCayley.lean)).
+
+### 4.2 Lovász Fourier-Idempotence Defect & Hard-Core 3-Wave Annihilation Identity `[Zero-Solver-Trust Audited]`
+- **Exact Conservation Law:** Every independent set $S \subseteq V(C_7^{\boxtimes d})$ obeys the exact Fourier defect identity $\Delta_\vartheta(S) = 1 - |S|/\vartheta(C_7)^d = \frac{1}{7^d |S|}\sum_{\xi \in U_d} \widehat{f_d}(\xi)|\widehat{\mathbf{1}_S}(\xi)|^2$, while optimal packings concentrate `92.0%` ($d=5$) to `99.33%` ($d=10$) of their Parseval energy inside the Lovász kernel modes ($\{\pm 3\}$) ([`research/discovery_v5_archive/stage1_spectral_report.md`](../research/discovery_v5_archive/stage1_spectral_report.md)).
+- **Hard-Core 3-Wave Identity ($K_3 - 1$):** Exact identity coupling the real-space $\{0,1\}$ idempotence of $S$ to stop-band triple-wave interference, verified to `< 1e-12` across witnesses up to $d=7$ (`3,430`) in [`research/boolean_3wave_attack/audit/AUDIT_REPORT.md`](../research/boolean_3wave_attack/audit/AUDIT_REPORT.md).
+
+### 4.3 $C_7$-Exclusive Constant Negative-Edge 4-Triple Kernel (`Thm G78(c)`) `[Audited Analytic]`
+- **Discovery:** An equalized 4-triple distribution yields an identically constant negative edge value $\eta_{\mathrm{eq}} = -0.094412713344$ across all 8 edge pairs of $C_7$, contrasting sharply with $+0.309017$ on $C_5$ ([`research/upper_attack_v6/gen24/CROSS_POLLINATION.md`](../research/upper_attack_v6/gen24/CROSS_POLLINATION.md)).
+
+### 4.4 Linear-Code Exact `R_sat^*` Refutation, Block-Kronecker No-Go & Matroid Structure `[Zero-Solver-Trust Audited]`
+- **Refutation of $R_{\mathrm{sat}}^* = 1/4$ and $w_0^{(4)} = 15$:** Constructed explicit, zero-solver-trust primal saturation witnesses proving that private-glued active-free codes `H_{15,4}^{priv_glue}(2,2)`, `(3,3)`, and `(2,3)` **exactly saturate** $\vartheta(C_7)^{15}$ at dual rate $R = 4/15 = 0.2667 > 1/4$ (`0` violations across `7.52M` coset-codeword pairs, `max|avg_cos + 1| < 5e-14`), whereas `0/61` multi-private gluings at $n \in \{12, 13, 14\}$ saturate ([`research/gen25_linear_exact_attack/audit/AUDIT_GEN25_REPORT.md`](../research/gen25_linear_exact_attack/audit/AUDIT_GEN25_REPORT.md), [`research/gen26_saturation_and_branch3/audit/AUDIT_GEN26_REPORT.md`](../research/gen26_saturation_and_branch3/audit/AUDIT_GEN26_REPORT.md)).
+- **Branch-3 Closure & Zero-FFT Poisson-Gradient Hierarchy:** Closed spectral expanders (`Thm W2-19`), reducible non-expanders via polynomial-time Edge-Span Factorization (`Thm G78(b)`), and connected-matroid `Thm W2-22` families via Disjoint Dual-Subcode Projection, coordinate-anisotropic duals, and a 3-tier `d_dual = 6` hierarchy ([`gen25`](../research/gen25_linear_exact_attack/audit/AUDIT_GEN25_REPORT.md), [`gen26`](../research/gen26_saturation_and_branch3/audit/AUDIT_GEN26_REPORT.md)).
+- **Genus-2 MacWilliams Block-Kronecker No-Go & Matroid Indecomposability:** Scaled exact $\mathrm{GL}_2(\mathbb{F}_7) \times B_d$ Genus-2 MacWilliams LPs to $d = 7$ (`G2_unc(7) = 3,291.72`, `G2_cpl(7) = 2,842.65`, zero solver failures) and proved an unconditional Block-Kronecker No-Go theorem showing why single-term Kronecker duals cannot beat $\vartheta(C_7)$ ([`research/linear_code_gateway_v2/audit/AUDIT_V2_REPORT.md`](../research/linear_code_gateway_v2/audit/AUDIT_V2_REPORT.md)); established that `70/70` cold-start `[10,6]_7`, `[12,7]_7`, `[15,9]_7` edge-free linear codes are genuinely matroid-indecomposable, while exhausting `912,029+` `[12,7]_7` codes toward `[13,8]_7` via 3-slab and arithmetic-diamond pruning.
+
+---
+
+## 5. Novel Engineering & Formal-Verification Instruments
+
+1. **Pure-Kernel Lean 4 `TrieVerifier` & `Vec4` Monoid ([`TrieVerifier.lean`](../ShannonC7/TrieVerifier.lean), [`Wave26Lower.lean`](../ShannonC7/Wave26Lower.lean)):** Certifies 340-dimensional strong-product independent sets directly inside Lean 4's C++ kernel in milliseconds with zero `native_decide` and zero trusted external code.
+2. **Bit-Sliced Balanced-Ternary `XOR + POPCOUNT` Engine (`stage5`, `c7_new_math/cycle16`):** Encodes ternary/mod-7 conflict checks into bit-sliced `(pos_bits, neg_bits)` operations (`__popcll` / `avx512_vpopcntdq` / `uint8` mod $\mathbb{Z}/256\mathbb{Z}$), reaching `14.15 TOPS` on GPU and zero-float exact screening on CPU.
+3. **32-Thread OpenMP Factorized Superfluid Tabu ([`factor_wmis.cpp`](../research/charter_p3/factor_wmis.cpp)) & 16-Thread AVX-512 SWAR Linear Forge ([`linear_code_gateway_v2/`](../research/linear_code_gateway_v2/)):** High-throughput CPU-only discrete search engines handling `390,625`-vertex strong products and `2.39M`-vector projective ternary checks.
+4. **Lossless `Stab_{B_d}(\pm k)` Midpoint-Fourier `Las_2` Reduction (`stage23/cycle2`):** Exploits signed-permutation stabilizers and midpoint symmetry for a `16.2×`–`29.6×` lossless block-diagonalization of 4-point Lasserre SDPs.
+5. **Zero-Shared-Code Independent Verification & 12-Graph `W32.3` Gate:** Every major research campaign includes an independent audit script with zero shared code from the exploratory scripts, testing all upper-bound candidates against `C_5`, `C_7`, `C_7^c`, and `C_7 ⊠ C_7^c` before accepting any claim.
