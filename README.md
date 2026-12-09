@@ -87,7 +87,8 @@ shannon/
 │   ├── Main.lean                # Canonical public API, sandwiches, hierarchies & open propositions
 │   └── Tests/                   # 15 Lean 4 regression & signature test modules
 ├── paper/                       # Full arXiv manuscript (LaTeX, compiled PDF, BibTeX, verifier)
-├── arxiv_paper_c7_lower/        # Focused lower-bounds arXiv submission package (LaTeX, PDF, verifier)
+├── arxiv_paper_c7_lower_v2/     # Version 2 lower-bounds arXiv submission package (d=340 C7 & d=6144 C7^c)
+├── arxiv_paper_c7_lower/        # Version 1 lower-bounds arXiv submission package (d=330 C7 & d=140 C7^c)
 ├── research/                    # 33 experimental & theoretical campaign archives + research/README.md
 ├── search/                      # Core C++ & Python witness searchers and Lean code generators
 ├── verify/                      # Opaque-box E2E verification suite (164 checks + e2e_audit.lean)
@@ -101,7 +102,7 @@ shannon/
 - **Checking whether an approach was already tried?** Read [`docs/RESEARCH_CHRONICLE.md`](docs/RESEARCH_CHRONICLE.md).
 - **Auditing Lean 4 machine-checked coverage?** Read [`docs/LEAN_VERIFICATION.md`](docs/LEAN_VERIFICATION.md).
 - **Exploring raw campaign reports, audits & code?** Browse [`research/README.md`](research/README.md).
-- **Reading the papers?** See [`paper/main.pdf`](paper/main.pdf) (full paper) and [`arxiv_paper_c7_lower/main.pdf`](arxiv_paper_c7_lower/main.pdf) (lower-bounds manuscript).
+- **Reading the papers?** See [`arxiv_paper_c7_lower_v2/main.pdf`](arxiv_paper_c7_lower_v2/main.pdf) (latest Version 2 lower-bounds manuscript: $d = 340$ $\Theta(C_7)$ & $d = 6144$ $\Theta(\overline{C_7})$), [`arxiv_paper_c7_lower/main.pdf`](arxiv_paper_c7_lower/main.pdf) (Version 1), and [`paper/main.pdf`](paper/main.pdf) (full paper).
 
 ---
 
@@ -118,14 +119,16 @@ env PATH="$HOME/.elan/bin:$PATH" LEAN_NUM_THREADS=1 ./scripts/verify_axioms.sh -
 PYTHONDONTWRITEBYTECODE=1 bash verify/run_e2e.sh --self-test
 env PATH="$HOME/.elan/bin:$PATH" PYTHONDONTWRITEBYTECODE=1 LEAN_NUM_THREADS=1 bash verify/run_e2e.sh --all --no-build
 
-# 4. Verify LaTeX syntax, Lean declaration cross-references & exact arithmetic in both papers
-PYTHONDONTWRITEBYTECODE=1 python3 -B paper/verify_paper.py
+# 4. Verify LaTeX syntax, Lean declaration cross-references & exact arithmetic in all papers
+PYTHONDONTWRITEBYTECODE=1 python3 -B arxiv_paper_c7_lower_v2/verify_paper.py
 PYTHONDONTWRITEBYTECODE=1 python3 -B arxiv_paper_c7_lower/verify_paper.py
+PYTHONDONTWRITEBYTECODE=1 python3 -B paper/verify_paper.py
 ```
 
 ---
 
 ## Manuscripts
 
-1. **Full Paper:** [`paper/main.pdf`](paper/main.pdf) · [`paper/main.tex`](paper/main.tex) · [`paper/arxiv_source.tar.gz`](paper/arxiv_source.tar.gz) — *Pure-Kernel Certified Lower Bounds, Finite-Power Records, and Universal Obstructions for the Shannon Capacity of $C_7$*.
-2. **Lower-Bounds Manuscript:** [`arxiv_paper_c7_lower/main.pdf`](arxiv_paper_c7_lower/main.pdf) · [`arxiv_paper_c7_lower/main.tex`](arxiv_paper_c7_lower/main.tex) · [`arxiv_paper_c7_lower/arxiv_source.tar.gz`](arxiv_paper_c7_lower/arxiv_source.tar.gz) — *Pure-Kernel Lean-Verified Lower Bounds on the Shannon Capacity of $C_7$ and Its Complement*.
+1. **Lower-Bounds Manuscript (Version 2 — Current World Records):** [`arxiv_paper_c7_lower_v2/main.pdf`](arxiv_paper_c7_lower_v2/main.pdf) · [`arxiv_paper_c7_lower_v2/main.tex`](arxiv_paper_c7_lower_v2/main.tex) · [`arxiv_paper_c7_lower_v2/arxiv_source.tar.gz`](arxiv_paper_c7_lower_v2/arxiv_source.tar.gz) — *Pure-Kernel Lean-Verified Lower Bounds on the Shannon Capacity of $C_7$ and Its Complement* (`3.258840066218353` at $d=340$, `2.056599295491104` at $d=6144$, $\Theta_{\mathrm{lin}}(\overline{C_7}) = 7^{1/3}$, and upgraded $d \le 20$ records).
+2. **Lower-Bounds Manuscript (Version 1 — Archived):** [`arxiv_paper_c7_lower/main.pdf`](arxiv_paper_c7_lower/main.pdf) · [`arxiv_paper_c7_lower/main.tex`](arxiv_paper_c7_lower/main.tex) · [`arxiv_paper_c7_lower/arxiv_source.tar.gz`](arxiv_paper_c7_lower/arxiv_source.tar.gz) — *Pure-Kernel Lean-Verified Lower Bounds on the Shannon Capacity of $C_7$ and Its Complement* (`3.258839180620259` at $d=330$, `2.036699207167477` at $d=140$).
+3. **Full Paper:** [`paper/main.pdf`](paper/main.pdf) · [`paper/main.tex`](paper/main.tex) · [`paper/arxiv_source.tar.gz`](paper/arxiv_source.tar.gz) — *Pure-Kernel Certified Lower Bounds, Finite-Power Records, and Universal Obstructions for the Shannon Capacity of $C_7$*.

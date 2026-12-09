@@ -1,0 +1,24 @@
+PYTHON := python3
+TECTONIC := /mnt/nvme2tb/tectonic_tools/tectonic
+PDFLATEX := pdflatex -interaction=nonstopmode -halt-on-error
+BIBTEX := bibtex
+
+.PHONY: all pdf verify tar clean
+
+all: verify pdf
+
+pdf: main.tex refs.bib
+	@if [ -x "$(TECTONIC)" ]; then \
+		"$(TECTONIC)" -X compile --keep-intermediates main.tex; \
+	else \
+		$(PDFLATEX) main.tex && $(BIBTEX) main && $(PDFLATEX) main.tex && $(PDFLATEX) main.tex; \
+	fi
+
+verify:
+	PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 $(PYTHON) -B verify_paper.py
+
+tar: verify pdf
+	tar --sort=name --mtime='UTC 2026-12-09' --owner=0 --group=0 --numeric-owner -czf arxiv_source.tar.gz main.tex main.bbl refs.bib
+
+clean:
+	rm -f main.aux main.bbl main.blg main.log main.out main.toc main.pdf arxiv_source.tar.gz
