@@ -12,9 +12,9 @@ First posed by Claude Shannon in 1956, $C_7$ is the smallest graph whose Shannon
 
 The December 10, 2026 research checkpoint proves
 
-$$3.258840750502206068598886398565 < \Theta(C_7) \le \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394095.$$
+$$3.258840750512030026069398059684 < \Theta(C_7) \le \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394095.$$
 
-The strict lower bound comes from a 700-coordinate code assembled from Mustafa Ahmed’s and Zach Sparks’s side codes on the LVfa layout, with a new 45-word five-coordinate factor. Two independently implemented geometry checkers agree on its exact 360-digit cardinality. Lean also verifies the strict root comparison and terminal encoder for this witness, conditional on the physical input sets. The independent geometry checks verify those sets and their separations. The strongest external witness located in the December 10 comparison was Ahmed’s. The upper bound is Lovász’s theorem. [Construction and attribution](research/stage26_theta_c7/primal/mixed700/README.md) · [Independent replay](research/stage26_theta_c7/synth/mixed700/README.md) · [Formal verification status](research/stage26_theta_c7/synth/kernel700/README.md) · [Successor lab decision](research/stage26_theta_c7/integration/RESEARCH_DECISION.md)
+The strict lower bound comes from a 700-coordinate code assembled from Mustafa Ahmed’s and Zach Sparks’s side codes on the LVfa layout, with a new 45-word five-coordinate factor and six additional product rows. Two independently implemented geometry checkers agree on its exact 360-digit cardinality. Lean independently checks the latest root comparison and terminal encoder conditional on the physical token sets. The two physical replays verify those sets and their separations. The strongest external witness located in the December 10 comparison was Ahmed’s. The upper bound is Lovász’s theorem. [Construction and attribution](research/stage26_theta_c7/primal/mixed700/README.md) · [Independent replay](research/stage26_theta_c7/synth/mixed700/README.md) · [Formal verification status](research/stage26_theta_c7/synth/kernel700/README.md) · [Successor lab decision](research/stage26_theta_c7/integration/RESEARCH_DECISION.md)
 
 ## Certified Results Dashboard (`ShannonC7/Main.lean`)
 
@@ -74,7 +74,7 @@ For full details, theorem names, and verification tiers, see **[`docs/BREAKTHROU
 
 | Standpoint | What Is Still Open | Deep-Dive Guide |
 | :--- | :--- | :--- |
-| **Mathematical Exploration** | Determine the exact unrestricted capacity. The upper desk studies nonlinear Fourier constraints on successive finite-power maximizers and a complementary high-energy branch. The lower desk tests new physical rows and operand-specific selections. The exact independence numbers of several small powers also remain open. | [Current research decision](research/stage26_theta_c7/integration/RESEARCH_DECISION.md) · [Earlier open problems](docs/OPEN_PROBLEMS.md) |
+| **Mathematical Exploration** | Determine the exact unrestricted capacity. The upper desks study cyclic gluing, the geometry of simultaneous matchings and nonlinear constraints on maximizing codes. The lower desk tests new physical rows and operand-specific selections. The exact independence numbers of several small powers also remain open. | [Current research decision](research/stage26_theta_c7/integration/RESEARCH_DECISION.md) · [Earlier open problems](docs/OPEN_PROBLEMS.md) |
 | **Lean 4 Machine-Checked** | (1) Modular promotion of **9 already-proved zero-`sorry` prototype files** (`3,979` theorems/lemmas, led by [`Stage23C2.lean`](research/stage23/lean_proto/Stage23C2.lean)'s `242` public theorems) into `ShannonC7/`; (2) Promoting Tier-II finite-power witnesses ($\alpha(C_7^7) \ge 3{,}686$, $\alpha(C_7^4) \le 112$, $\alpha(C_7^5) \le 392$); (3) Formalizing verified zero-computer barriers (`Thm W2-21`, `Thm S48'`, `Thm W26.1`, `Thm W32.3`, `H_{15,4}^{priv_glue}` saturation, Block-Kronecker No-Go); (4) Resolving `OpenQuestion_StrictGap` & `OpenQuestion_ExactValue` in `Main.lean`. | **[`docs/LEAN_VERIFICATION.md`](docs/LEAN_VERIFICATION.md)** |
 
 ---

@@ -56,6 +56,7 @@ def main():
     parser.add_argument('output', type=Path)
     parser.add_argument('--roles', type=Path, help='apply a context-specific override certificate to the default witness')
     parser.add_argument('--extension', type=Path, help='apply the audited replacement profiles before evaluating terminal tokens')
+    parser.add_argument('--append', type=Path, help='add physical row profiles to the selected books')
     args = parser.parse_args()
     sys.path.insert(0, str(args.ahmed / 'src'))
     import verify_final as api
@@ -113,6 +114,27 @@ def main():
                 raise ValueError('Extension input profile mismatch')
             dest[key] = tuple(map(int, book['afterSideCounts']))
         witness = {**witness, 'M': ext['M']}
+    if args.append:
+        extra = json.loads(args.append.read_text())
+        if not args.extension or extra['baselineM'] != witness['M']:
+            raise ValueError('Appended rows require their audited physical-factor base')
+        if extra['baselineSHA256'] != hashlib.sha256(args.extension.read_bytes()).hexdigest():
+            raise ValueError('Appended rows use a different base packet')
+        for target, book in extra['books'].items():
+            k = book['width']
+            if target == f'shared{k}':
+                dest, key = side, k
+            else:
+                key = tuple(json.loads(target[1:]))
+                if len(key) != 4 or key[0] != k or target[0] not in ('H', 'V') or key[3] != int(target[0] == 'V'):
+                    raise ValueError('Invalid role for appended row')
+                dest = overrides
+            size, outside = map(int, book['addProfile'])
+            if not 0 <= outside <= size:
+                raise ValueError('Invalid appended row profile')
+            old_size, old_outside = dest[key]
+            dest[key] = old_size + size, old_outside + outside
+        witness = {**witness, 'M': extra['M']}
     geometry = Geometry(seed, side, rule, rect['nodes'])
     assert seen == overrides.keys()
     weights, sep, triples, templates, parents = api.V.load_tables(rect, geometry)

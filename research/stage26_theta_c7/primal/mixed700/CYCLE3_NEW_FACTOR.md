@@ -27,3 +27,11 @@ From the repository root, pass the two clean pinned checkouts to each checker.
 env CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 python3 -B research/stage26_theta_c7/primal/mixed700/verify_physical_extension.py AHMED_CHECKOUT SPARKS_CHECKOUT
 env CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 python3 -B research/stage26_theta_c7/primal/mixed700/check_one_block_saturation.py AHMED_CHECKOUT SPARKS_CHECKOUT
 ```
+
+### Two-slot test on the enlarged code
+
+After inserting the 45-word factor, the search freed every pair of slots in each of the two cavity rows (8371 and 11667). For each row the seven remaining factors were fixed, all incumbent rows were retained, and all \(7^{10}=282,475,249\) pairs of five-coordinate words were eligible. The checker groups first-slot words by their exact closed-neighborhood memberships, unions the corresponding forbidden sets in the second slot, and counts the complement. All 36 slot pairs had zero feasible insertions in both rows of both width-nine books, for 144 exact zero counts. Any nonempty new rectangle with those seven fixed factors would contain a feasible singleton pair. Other choices of retained factors and proposals that modify incumbent rows remain open. [Two-slot checker](check_two_block_cavities.py)
+
+```sh
+env CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 python3 -B research/stage26_theta_c7/primal/mixed700/check_two_block_cavities.py AHMED_CHECKOUT SPARKS_CHECKOUT
+```

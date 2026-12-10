@@ -117,6 +117,13 @@ def main():
         text = path.read_text()
         for a, b in replacements.items():
             text = text.replace(a, b)
+        if path.name == 'generate_x002_histograms.py':
+            # New-mask checks use HistogramKernel directly. The pinned generator
+            # opens FactorMasks before importing it when a genuinely new point occurs.
+            old = '+opens+opt+body+'
+            if text.count(old) != 1:
+                raise ValueError('Unexpected histogram generator header')
+            text = text.replace(old, '+(opens[:-1] if name.startswith("NewMasks") else opens)+opt+body+')
         path.write_text(text)
     with (dest / 'generation.log').open('w') as log:
         for step in steps:

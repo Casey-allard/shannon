@@ -22,6 +22,18 @@ The separately replayed role witness has strict root endpoint **3.25884075049904
 
 The role-specific replay uses `mincut_result.json` for default side profiles and adds `--roles "$D/primal/mixed700/role_mincut_masks.json" --namespace Mixed700Role` to the compact replay invocation, with a separate build directory.
 
+## Cycle 3 three-role witness
+
+The three verified role overrides give the stronger strict root endpoint **3.258840750502150136322809799879**. The integer comparisons and conditional terminal encoder completed their separate four-module build and standalone replay in 32.05 seconds under `Mixed700Cycle3`. The arithmetic has no axioms. The terminal mass uses `propext` and the conditional encoder uses `propext` and `Quot.sound`. Reproduce it with `--roles "$D/primal/mixed700/cycle3_role_masks.json" --namespace Mixed700Cycle3` and a separate build directory. [Integer source](Cycle3Numbers.lean) · [Conditional encoder](Cycle3Terminal.lean) · [Kernel report](cycle3_kernel_report.json)
+
+## Enlarged five-letter factor
+
+The independently replayed physical extension enlarges a 26-point five-letter factor to 45 points. Its new strict root endpoint is **3.258840750502206068598886398565**. Lean verifies the three integer inequalities and the terminal encoder conditional on its updated token profiles. The four-module compile and separate kernel replay took 47.49 seconds. Add `--extension "$D/primal/mixed700/cycle3_physical_extension.json" --namespace Mixed700Extension` to the Cycle 3 replay, retaining its three-role selector. [Integer source](ExtensionNumbers.lean) · [Conditional encoder](ExtensionTerminal.lean) · [Axiom report](extension_kernel_report.json)
+
+## Six appended product rows
+
+The strongest physical replay has strict root endpoint **3.258840750512030026069398059684**. The three integer comparisons in namespace `Mixed700AppendedRows` compiled without axioms. The exact terminal mass uses `propext`, and the physical-token-conditional encoder uses `propext` and `Quot.sound`. All four modules passed standalone `leanchecker`. To reproduce it, keep the role selector and 45-word extension arguments above, add `--append "$D/primal/mixed700/cycle3_appended_rows.json" --namespace Mixed700AppendedRows`, and use a separate build directory. [Arithmetic](AppendedRowsNumbers.lean) · [Terminal encoder](AppendedRowsTerminal.lean) · [Kernel report](appended_rows_kernel_report.json) · [Independent physical replay](../mixed700/cycle3-appended-rows.json)
+
 ## Unconditional physical endpoint
 
 The isolated project contains source for `FalsifaiC7.Mixed700.GeneratedDAG.c7LowerBound` and `FalsifaiC7.Mixed700.certifiedLowerBound` at the frozen endpoint. Its generation took 38.79 seconds on this machine. The 88-label representation preserves all used physical point sets and the 21 legacy factor lists. Two unused nonlegacy slots accept the additional factors. The generated checks cover 843,381 intra-factor pairs, 1,419 positive undirected factor edges, 264 physical gadgets and 496 directed terminal separation witnesses. The data and source fingerprints are recorded in the [physical preparation record](physical_preparation.json). The adapter instantiates Zach Sparks’ X002 generator from pinned proof commit `f0fdcc5380c365a5a0fe04267d1c9cfbaa9cf380`. That proof uses the physical and capacity machinery of Buys, Polak and Zuiddam at ShannonBounds revision `aa21eeb12b75b0413d3fa9fb4208b5d0bf2c4d65`.
@@ -59,4 +71,4 @@ MATHLIB_CACHE_GET_URL=https://cache.mathlib.org/mathlib4-master LEAN_NUM_THREADS
   python3 "$D/synth/kernel700/full_build.py" "$OUT/formalization" "$BIN"
 ```
 
-The full build fetches the mathlib roots used by the physical project, applies the pinned scalar proof overlay in the isolated local ShannonBounds dependency, builds `FalsifaiC7.Mixed700.ReleaseGate` and audits both transitive axiom lists. A successful run writes `updates/stage26-mixed/kernel-release.json` in the isolated project. The `--source-only` option builds missing mathlib dependencies locally on machines without a cache. [Physical adapter](prepare_physical.py) · [Full build and audit driver](full_build.py)
+The full build fetches the mathlib roots used by the physical project, applies the pinned scalar proof overlay in the isolated local ShannonBounds dependency, builds `FalsifaiC7.Mixed700.ReleaseGate` and audits both transitive axiom lists. After an interrupted build, `--resume` keeps the initialized dependency checkout and cache, then reruns the scalar and final audits. A successful run writes `updates/stage26-mixed/kernel-release.json` in the isolated project. The `--source-only` option builds missing mathlib dependencies locally on machines without a cache. [Physical adapter](prepare_physical.py) · [Full build and audit driver](full_build.py)

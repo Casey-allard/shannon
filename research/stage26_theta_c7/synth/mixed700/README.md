@@ -2,9 +2,11 @@
 
 The strongest audited construction has
 
-$$3.258840750502206068598886398565 < M^{1/700} < 3.258840750502206068598886398566.$$
+$$3.258840750512030026069398059684 < M^{1/700} < 3.258840750512030026069398059685.$$
 
-The strongest construction expands one physical factor from 26 to 45 five-coordinate words in each of two width-nine books. Its verifier checks that all 19 additions preserve independence, verifies outside counts, and then replays every side row and terminal rectangle. Its edit packet has SHA-256 `0dd5628da1ec5f4ac89b56d097357b1f78fcaa98b9ab2393c4b024924e6f63c3`. [Physical edit](../../primal/mixed700/cycle3_physical_extension.json) · [Independent verifier](verify_cycle3_extension.py) · [Exact result](cycle3-physical-extension.json)
+Six new Cartesian product rows at widths seven, eight and nine give this endpoint. The verifier rebuilds 433 physical families, checks 204,579,724 side-row pairs and all 242,011,000 terminal pairs, and records the exact 360-digit cardinality. The row packet has SHA-256 `c1c8b8f9f3049302a426983987f51de9378aa8459fbf6a77b85dab414e5ffe1b`. [New physical rows](../../primal/mixed700/cycle3_appended_rows.json) · [Independent output](cycle3-appended-rows.json)
+
+The preceding construction expands one physical factor from 26 to 45 five-coordinate words in each of two width-nine books. Its verifier checks that all 19 additions preserve independence, verifies outside counts, and then replays every side row and terminal rectangle. Its edit packet has SHA-256 `0dd5628da1ec5f4ac89b56d097357b1f78fcaa98b9ab2393c4b024924e6f63c3`. [Physical edit](../../primal/mixed700/cycle3_physical_extension.json) · [Independent verifier](verify_cycle3_extension.py) · [Exact result](cycle3-physical-extension.json)
 
 The preceding construction uses three horizontal replacements for distinct operand classes at widths seven, seven and nine. Its physical replay verifies 204,543,578 side-row pairs, 433 family states and all 242,011,000 pairs of terminal rectangles. The combined role selector has SHA-256 `2c481c9800e5284f1a90f1fe5b70e986765ce497c6ffddaaeae6659a01a77941`. [Exact replay](cycle3-role-books.json) · [Selector](../../primal/mixed700/cycle3_role_masks.json)
 
@@ -56,7 +58,8 @@ Run the following from this directory, substituting your checkout paths.
 ```sh
 python -I verify_cycle3_extension.py replay.py /path/to/ahmed /path/to/sparks \
     ../../primal/mixed700/mincut_masks.json ../../primal/mixed700/cycle3_role_masks.json \
-    ../../primal/mixed700/cycle3_physical_extension.json
+    ../../primal/mixed700/cycle3_physical_extension.json \
+    --append ../../primal/mixed700/cycle3_appended_rows.json
 python -I replay.py /path/to/ahmed /path/to/sparks \
     --selection ../../primal/mixed700/mincut_masks.json \
     --roles ../../primal/mixed700/cycle3_role_masks.json \

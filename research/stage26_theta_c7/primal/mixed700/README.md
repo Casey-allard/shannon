@@ -1,6 +1,6 @@
 # Mixing side books in 700 coordinates
 
-The strongest selection on the common LVfa terminal layout gives **$\Theta(C_7)>3.258840750502206068598886398565$**. It uses individual compatible physical rows from Mustafa Ahmed’s December 4 construction and Zach Sparks’s December 7 X002 construction. The resulting code has length 700. [Independent physical replay](../../synth/mixed700/README.md)
+The strongest selection on the common LVfa terminal layout gives **$\Theta(C_7)>3.258840750512030026069398059684$**. It uses individual compatible physical rows from Mustafa Ahmed’s December 4 construction and Zach Sparks’s December 7 X002 construction. The latest construction adds six full Cartesian product rows to those books. The resulting code has length 700. [Independent physical replay](../../synth/mixed700/README.md)
 
 | Construction | Strict lower endpoint of the 700th root | Proof object |
 |---|---|---|
@@ -12,7 +12,8 @@ The strongest selection on the common LVfa terminal layout gives **$\Theta(C_7)>
 | Individual compatible rows selected by weighted bipartite minimum cut | 3.258840750499006377651695167198 | [Row masks](mincut_masks.json) and [exact integer](mincut_result.json) |
 | A width-seven horizontal replacement for one pair of operands | 3.258840750499041103495688991451 | [Replacement mask](role_mincut_masks.json) and [exact gain](role_mincut_result.json) |
 | Joint selection across 54 operand classes, with three horizontal replacements | 3.258840750502150136322809799879 | [Construction and tested search space](CYCLE3_ROLES.md) and [independent replay](../../synth/mixed700/cycle3-role-books.json) |
-| A new 45-word factor in two width-nine physical books | **3.258840750502206068598886398565** | [Construction and search limits](CYCLE3_NEW_FACTOR.md) and [independent replay](../../synth/mixed700/cycle3-physical-extension.json) |
+| A new 45-word factor in two width-nine physical books | 3.258840750502206068598886398565 | [Construction and search limits](CYCLE3_NEW_FACTOR.md) and [independent replay](../../synth/mixed700/cycle3-physical-extension.json) |
+| Six additional physical product rows at widths seven, eight and nine | **3.258840750512030026069398059684** | [How the rows were found](CYCLE3_APPENDED_ROWS.md), [physical packet](cycle3_appended_rows.json) and [independent replay](../../synth/mixed700/cycle3-appended-rows.json) |
 
 ## How to replay
 
@@ -32,6 +33,7 @@ python3 -IB verify_selection.py "$replay_dir/ahmed" "$replay_dir/sparks" compone
 diff component_result.json "$replay_dir/component.json"
 python3 -IB verify_selection.py "$replay_dir/ahmed" "$replay_dir/sparks" mincut_masks.json > "$replay_dir/mincut.json"
 diff mincut_result.json "$replay_dir/mincut.json"
+python3 -B verify_appended_rows.py "$replay_dir/ahmed" "$replay_dir/sparks"
 ```
 
 The two input file SHA-256 values are `e431c24180b686c67d6ef218597ed5525a0fe7e92059c49122d92f016f4ecb95` for Ahmed’s `data/improved-books.json` and `e50245bf8d594265c91cc90c134feca20cec0a47618e0d6f308c0d1d8c73fcf1` for the X002 certificate. The common outer layout digest is `3ce42a57757da666b9ed07b705b023d28907be6bf02f97636f247e7f3092055c`. The component mask digest is `55236084a3a5f08f418c0430ea471ed7369d6f39159b6278771e3adffdc86001`.

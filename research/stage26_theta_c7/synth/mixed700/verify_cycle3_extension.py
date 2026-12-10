@@ -26,7 +26,7 @@ def row_cardinalities(row, bank, point_parity):
     return size, outside
 
 
-def apply_packet(geometry, base, shared, roles, packet, ahmed, sparks):
+def apply_packet(geometry, base, shared, roles, packet, ahmed, sparks, appended=None):
     # Sparks' first eight labels are inherited from the BPZ seed. The geometry
     # replay checks Ahmed's first eight labels against that seed independently.
     catalogs = {
@@ -106,6 +106,13 @@ def apply_packet(geometry, base, shared, roles, packet, ahmed, sparks):
             new_factors.add(frozenset(augmented_points))
         book_checks[tag] = (book, size_change, outside_change)
 
+    additions = {}
+    final_packet = packet
+    if appended is not None:
+        geometry.check(appended['baselineM'] == packet['M'], 'previous independent count')
+        final_packet = appended
+        additions = append_rows(geometry, appended, catalogs, shared, role_selectors, point_parity)
+
     sparks['factors'] = catalogs['Sparks'][0][8:]
     overrides = {key: (tuple(map(int, counts)), masks) for key, (counts, masks) in role_selectors.items()}
     rules = geometry.load(base / 'rules.json')
@@ -115,23 +122,82 @@ def apply_packet(geometry, base, shared, roles, packet, ahmed, sparks):
         rules, shared, overrides)
     for tag, (book, size_change, outside_change) in book_checks.items():
         size, outside = sides[tag]
-        geometry.check([size, outside] == book['afterSideCounts'] and reports[tag]['rows'] == book['rowCount'],
+        old_row_count = reports[tag]['rows']
+        if tag in additions:
+            extra_size, extra_outside = additions[tag]
+            size -= extra_size
+            outside -= extra_outside
+            old_row_count -= 1
+        geometry.check([size, outside] == book['afterSideCounts'] and old_row_count == book['rowCount'],
                        'recomputed edited book counts')
         geometry.check([size - size_change, outside - outside_change] == book['beforeSideCounts'],
                        'recomputed original book counts')
-    lower = int(packet['root'].replace('.', ''))
+    lower = int(final_packet['root'].replace('.', ''))
     terminal = geometry.replay_grammar(geometry.load(base / 'rectangles.json.gz'), rules,
                                        geometry.PhysicalSets(seed, relation, sides, identities), lower, overrides)
-    geometry.check(terminal['cardinality'] == packet['M'], 'exact serialized cardinality')
-    geometry.check(int(terminal['cardinality']) - int(roles['M']) == int(packet['gainWords']), 'exact gain')
-    return {'root': packet['root'], 'unique_new_factors': len(new_factors), 'edits': edits,
-            'side_pairs': sum(book.get('pairs', 0) for book in reports.values()), 'terminal': terminal}
+    geometry.check(terminal['cardinality'] == final_packet['M'], 'exact serialized cardinality')
+    geometry.check(int(packet['M']) - int(roles['M']) == int(packet['gainWords']), 'first-stage gain')
+    result = {'root': final_packet['root'], 'unique_new_factors': len(new_factors), 'edits': edits,
+              'side_pairs': sum(book.get('pairs', 0) for book in reports.values()), 'terminal': terminal}
+    if appended is not None:
+        result['appended_rows'] = [{'book': tag, 'size': profile[0], 'outside': profile[1]}
+                                   for tag, profile in additions.items()]
+    return result
+
+
+def append_rows(geometry, packet, catalogs, shared, role_selectors, point_parity):
+    """Append each supplied physical product only to the specified book's mask."""
+    # A canonical tuple of physical factor sets distinguishes physical rectangles
+    # even when the two donor catalogs use unrelated integer labels.
+    by_width = {}
+    for bank, catalog in catalogs.values():
+        factors = [frozenset(points) for points in bank]
+        for width, rows in catalog.items():
+            original = by_width.setdefault(int(width), set())
+            original.update(tuple(factors[i] for i in row) for row in rows)
+
+    additions = {}
+    bank, catalog = catalogs['Ahmed']
+    for key, book in packet['books'].items():
+        width = book['width']
+        if key == 'shared' + str(width):
+            tag = (width,)
+            masks = shared['selection'][str(width)]
+        else:
+            geometry.check(key.startswith(('H[', 'V[')), 'role address for appended row')
+            tag = tuple(json.loads(key[1:]))
+            geometry.check(tag[0] == width and tag[3] == {'H': 0, 'V': 1}[key[0]], 'role width and axis')
+            counts, masks = role_selectors[tag]
+        geometry.check(tag not in additions, 'one appended row per book')
+        physical = book['row']
+        geometry.check(len(physical) == width and all(physical), 'nonempty physical product of the right width')
+        canonical = tuple(frozenset(points) for points in physical)
+        geometry.check(canonical not in by_width[width], 'new physical rectangle')
+        for points, distinct in zip(physical, canonical):
+            geometry.check(len(points) == len(distinct), 'no duplicate points in an appended factor')
+            geometry.check(all(geometry.ball(x) & distinct == {x} for x in distinct), 'appended factor independence')
+        labels = []
+        for points in physical:
+            labels.append(len(bank))
+            bank.append(sorted(points))
+        profile = row_cardinalities(labels, bank, point_parity)
+        geometry.check(list(profile) == book['addProfile'], 'complete appended product profile')
+        additions[tag] = profile
+        if len(tag) > 1:
+            counts[:] = [old + gain for old, gain in zip(counts, profile)]
+        # Assign a fresh source-row number, then append its bit only to this
+        # target. Identical rectangles are allowed to serve different books.
+        rows = catalog[str(width)]
+        masks[0] = format(int(masks[0], 16) | (1 << len(rows)), 'x')
+        rows.append(labels)
+    return additions
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ('verifier', 'ahmed', 'sparks', 'shared', 'roles', 'packet'):
         parser.add_argument(key, type=Path)
+    parser.add_argument('--append', type=Path, help='optional second packet with new physical rectangles')
     args = parser.parse_args()
     spec = importlib.util.spec_from_file_location('independent_geometry', args.verifier)
     geometry = importlib.util.module_from_spec(spec)
@@ -142,9 +208,13 @@ def main():
     geometry.check(hashlib.sha256(args.roles.read_bytes()).hexdigest() == packet['roleMasksSHA256'],
                    'role selector hash')
     geometry.check(roles['M'] == packet['baseM'], 'unedited mass')
+    appended = json.loads(args.append.read_bytes()) if args.append else None
+    if appended is not None:
+        geometry.check(hashlib.sha256(args.packet.read_bytes()).hexdigest() == appended['baselineSHA256'],
+                       'input hash of the insertion checkpoint')
     result = apply_packet(geometry, args.ahmed / 'third_party/lvfa/data', shared, roles, packet,
                           geometry.load(args.ahmed / 'data/improved-books.json'),
-                          geometry.load(args.sparks / 'updates/2026-12-07/certificate.json'))
+                          geometry.load(args.sparks / 'updates/2026-12-07/certificate.json'), appended)
     print(json.dumps(result, indent=2))
 
 

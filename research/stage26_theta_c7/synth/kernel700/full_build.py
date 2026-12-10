@@ -32,6 +32,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('project', type=Path, help='formalization directory emitted by prepare_physical.py')
     parser.add_argument('lean_bin', type=Path)
+    parser.add_argument('--resume', action='store_true', help='reuse the initialized dependency checkout and downloaded cache')
     parser.add_argument('--source-only', action='store_true', help='build missing dependencies from source without fetching mathlib cache')
     args = parser.parse_args()
     fml = args.project.resolve()
@@ -45,11 +46,12 @@ def main():
     version = run('lean', '--version', capture=True).strip()
     if 'version 4.32.2,' not in version:
         raise ValueError(f'Expected Lean 4.32.2, found {version}')
-    run('lake', 'update')
+    if not args.resume:
+        run('lake', 'update')
     pin = run('git', '-C', '.lake/packages/ShannonBounds', 'rev-parse', 'HEAD', capture=True).strip()
     if pin != 'aa21eeb12b75b0413d3fa9fb4208b5d0bf2c4d65':
         raise ValueError(f'Unexpected ShannonBounds revision {pin}')
-    if not args.source_only:
+    if not args.source_only and not args.resume:
         run('lake', 'exe', 'cache', 'get', *mathlib_roots(fml))
     run('node', 'test_focused_axioms.cjs')
     run('bash', 'evidence/scalar_overlay_gate.sh')
