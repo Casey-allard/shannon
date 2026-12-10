@@ -2502,6 +2502,250 @@ def verify_c5_x_c7_powd_quadratic_lift(
     }
 
 
+# Exact pure-kernel Wave26Lower / LayeredSubstLower / S3bJ45Lower tables (zero-shared-code big-int evaluator)
+_W26_LETTERS: Tuple[str, ...] = ("B", "N", "A", "D", "O", "H", "V")
+_W26_SIGMA: Dict[str, str] = {"B": "B", "N": "N", "A": "D", "D": "A", "O": "O", "H": "V", "V": "H"}
+_W26_T3B: Dict[str, List[Tuple[str, str, str]]] = {
+    "B": [
+        ("B", "B", "B"), ("B", "H", "A"), ("N", "A", "V"), ("N", "D", "H"), ("N", "V", "D"),
+        ("A", "B", "H"), ("A", "H", "N"), ("A", "H", "D"), ("D", "B", "V"), ("D", "V", "N"),
+        ("D", "V", "D"), ("H", "N", "D"), ("H", "D", "N"), ("H", "D", "D"), ("V", "N", "A"),
+        ("V", "A", "B"), ("V", "D", "A"),
+    ],
+    "N": [
+        ("B", "V", "D"), ("N", "N", "N"), ("N", "V", "A"), ("A", "N", "H"), ("A", "D", "H"),
+        ("A", "H", "N"), ("D", "N", "V"), ("D", "D", "H"), ("D", "H", "N"), ("H", "V", "D"),
+    ],
+    "A": [("N", "B", "A"), ("N", "A", "N"), ("A", "B", "B"), ("A", "A", "V"), ("A", "H", "A")],
+    "D": [("N", "B", "D"), ("N", "D", "N"), ("D", "B", "B"), ("D", "A", "V"), ("D", "H", "A")],
+    "O": [],
+    "H": [("N", "N", "H"), ("N", "H", "N"), ("H", "N", "N"), ("H", "V", "V")],
+    "V": [("N", "N", "V"), ("N", "V", "N"), ("V", "N", "N"), ("V", "V", "V")],
+}
+_W26_C2: List[Tuple[str, str]] = [
+    ("B", "B"), ("N", "V"), ("A", "H"), ("D", "V"), ("H", "D"), ("V", "N"), ("V", "A"),
+]
+_W26_C21: List[Tuple[str, str, str]] = [
+    ("B", "B", "B"), ("B", "A", "V"), ("B", "D", "H"), ("N", "N", "H"), ("N", "H", "N"),
+    ("N", "H", "A"), ("N", "V", "D"), ("A", "N", "V"), ("A", "H", "A"), ("A", "V", "N"),
+    ("A", "V", "D"), ("D", "N", "H"), ("D", "H", "B"), ("H", "B", "A"), ("H", "A", "N"),
+    ("H", "A", "D"), ("H", "H", "V"), ("V", "N", "N"), ("V", "N", "D"), ("V", "D", "N"),
+    ("V", "D", "D"),
+]
+
+
+def project_h6_wave26_vec4_lower_bound(
+    w_in: Dict[str, int],
+    v5_base: Optional[Dict[str, Tuple[int, int, int, int]]] = None,
+    d_base: int = 5,
+    max_chain_k: int = 12,
+) -> Dict[str, Any]:
+    r"""
+    Zero-shared-code exact big-integer evaluator of the pure-kernel Wave26Lower
+    (S2a + S3b + HetGao + Vec4 monoid + C21 + C2_s3b) concrete asymptotic lower bound
+    for ANY valid H_6 or H_7 realization at dimension d_base (default 5).
+    """
+    w5 = {l: int(w_in.get(l, 0)) for l in _W26_LETTERS}
+
+    def v_add(a, b):
+        return (a[0] + b[0], a[1] + b[1], a[2] + b[2], a[3] + b[3])
+
+    def v_sum(vs):
+        s0 = s1 = s2 = s3 = 0
+        for a in vs:
+            s0 += a[0]; s1 += a[1]; s2 += a[2]; s3 += a[3]
+        return (s0, s1, s2, s3)
+
+    def v_conv(a, b):
+        a0, a1, a2, a3 = a
+        b0, b1, b2, b3 = b
+        return (
+            a0 * (b0 + b1 + b2 + b3) + (a1 + a2 + a3) * b0,
+            a1 * b2 + a2 * b1,
+            a1 * b1 + a2 * b2,
+            (a1 + a2) * b3 + a3 * (b1 + b2 + b3),
+        )
+
+    def w_sig(w):
+        return {l: w[_W26_SIGMA[l]] for l in _W26_LETTERS}
+
+    def v_sig(v):
+        return {l: v[_W26_SIGMA[l]] for l in _W26_LETTERS}
+
+    def s2a_w(L, R):
+        return {
+            "B": L["B"] * R["B"] + L["H"] * R["D"] + L["V"] * R["A"] + L["D"] * R["V"] + L["A"] * R["H"],
+            "N": L["N"] * R["N"] + L["A"] * R["A"] + L["A"] * R["D"] + L["D"] * R["A"] + L["D"] * R["D"],
+            "A": L["A"] * R["N"] + L["N"] * R["D"],
+            "D": L["D"] * R["N"] + L["N"] * R["A"],
+            "O": L["O"] * R["N"] + L["N"] * R["O"],
+            "H": L["H"] * R["N"] + L["N"] * R["V"],
+            "V": L["V"] * R["N"] + L["N"] * R["H"],
+        }
+
+    def s2a_v(L, R):
+        return {
+            "B": v_sum([v_conv(L["B"], R["B"]), v_conv(L["H"], R["D"]), v_conv(L["V"], R["A"]),
+                        v_conv(L["D"], R["V"]), v_conv(L["A"], R["H"])]),
+            "N": v_sum([v_conv(L["N"], R["N"]), v_conv(L["A"], R["A"]), v_conv(L["A"], R["D"]),
+                        v_conv(L["D"], R["A"]), v_conv(L["D"], R["D"])]),
+            "A": v_add(v_conv(L["A"], R["N"]), v_conv(L["N"], R["D"])),
+            "D": v_add(v_conv(L["D"], R["N"]), v_conv(L["N"], R["A"])),
+            "O": v_add(v_conv(L["O"], R["N"]), v_conv(L["N"], R["O"])),
+            "H": v_add(v_conv(L["H"], R["N"]), v_conv(L["N"], R["V"])),
+            "V": v_add(v_conv(L["V"], R["N"]), v_conv(L["N"], R["H"])),
+        }
+
+    def hetgao_w(L, R, sib, jo, ji):
+        return {
+            "B": L["B"] * R["B"] + L["H"] * R["D"] + L["V"] * R["A"] + L["D"] * R["V"] + L["A"] * R["H"],
+            "N": sib["N"] * R["N"] + jo * (R["D"] + R["A"]),
+            "A": sib["A"] * R["N"] + ji * R["D"],
+            "D": sib["D"] * R["N"] + ji * R["A"],
+            "O": L["O"] * R["N"] + L["N"] * R["O"],
+            "H": L["H"] * R["N"] + L["N"] * R["V"],
+            "V": L["V"] * R["N"] + L["N"] * R["H"],
+        }
+
+    def s3b_w(R0, R1, R2):
+        return {l: sum(R0[a] * R1[b] * R2[c] for a, b, c in _W26_T3B[l]) for l in _W26_LETTERS}
+
+    def c2_w(Ra, Rb):
+        return sum(Ra[a] * Rb[b] for a, b in _W26_C2)
+
+    def alpha_of(w):
+        return max(w["B"] + w["O"], w["B"] + w["H"], w["B"] + w["V"], w["N"] + w["A"] + w["D"])
+
+    def rate(card, d):
+        return math.exp(math.log(max(1, card)) / d)
+
+    if v5_base is None:
+        v5 = {
+            "B": (0, 0, 0, w5["B"]), "N": (0, 0, w5["N"], 0),
+            "A": (0, w5["A"], 0, 0), "D": (0, w5["D"], 0, 0),
+            "O": (0, w5["O"], 0, 0), "H": (0, w5["H"], 0, 0), "V": (0, w5["V"], 0, 0),
+        }
+    else:
+        v5 = {l: tuple(int(x) for x in v5_base.get(l, (0, 0, 0, 0))) for l in _W26_LETTERS}
+        for l in _W26_LETTERS:
+            assert sum(v5[l]) == w5[l], f"Vec4 sum mismatch on {l}"
+
+    # Pure S2a DP up to k=34 + S3b/C2 abstract baseline
+    R_pure: Dict[int, Dict[str, int]] = {1: dict(w5)}
+    best_s2a = rate(alpha_of(w5), d_base)
+    for k in range(2, 35):
+        best_r, best_sc = None, -1
+        for a in range(1, k // 2 + 1):
+            b = k - a
+            for r1 in (R_pure[a], w_sig(R_pure[a])):
+                for r2 in (R_pure[b], w_sig(R_pure[b])):
+                    cand = s2a_w(r1, r2)
+                    sc = alpha_of(cand)
+                    if sc > best_sc:
+                        best_sc, best_r = sc, cand
+        R_pure[k] = best_r
+        best_s2a = max(best_s2a, rate(best_sc, k * d_base))
+
+    best_abs = best_s2a
+    for ka in (4, 6, 8, 10, 11, 12, 14, 16):
+        for kb in (4, 6, 8, 10, 11, 12, 14, 16):
+            if kb < ka:
+                continue
+            for kc in (4, 6, 8, 10, 11, 12, 14, 16):
+                if kc < kb:
+                    continue
+                R3 = s3b_w(R_pure[ka], R_pure[kb], R_pure[kc])
+                d3 = d_base * (ka + kb + kc)
+                best_abs = max(best_abs, rate(c2_w(R3, R3), 2 * d3), rate(c2_w(R3, w_sig(R3)), 2 * d3))
+
+    # Geometric Vec4 + HetGao + C21 + S3b + C2_s3b chain
+    R_s2a: Dict[int, Dict[str, int]] = {1: dict(w5)}
+    V_s2a: Dict[int, Dict[str, Tuple[int, int, int, int]]] = {1: dict(v5)}
+    for k in range(2, max_chain_k + 1):
+        R_s2a[k] = s2a_w(R_s2a[k - 1], w5)
+        V_s2a[k] = s2a_v(V_s2a[k - 1], v5)
+
+    best_J: Dict[int, Tuple[int, int, int, int]] = {}
+    for k in range(1, max_chain_k + 1):
+        cands = []
+        for V in (V_s2a[k], v_sig(V_s2a[k])):
+            cands.extend([v_add(V["B"], V["O"]), v_add(V["B"], V["H"]), v_add(V["B"], V["V"]),
+                          v_sum([V["N"], V["A"], V["D"]])])
+        for a in range(1, k):
+            b = k - a
+            for Va in (V_s2a[a], v_sig(V_s2a[a])):
+                for Vb in (V_s2a[b], v_sig(V_s2a[b])):
+                    cands.append(v_sum([v_conv(Va[x], Vb[y]) for x, y in _W26_C2]))
+        for a in range(1, k - 1):
+            for b in range(1, k - a):
+                c = k - a - b
+                if c >= 1 and (max(a, b, c) - min(a, b, c) <= 3 or (a <= 3 and b <= 3)):
+                    for Va in (V_s2a[a], v_sig(V_s2a[a])):
+                        for Vb in (V_s2a[b], v_sig(V_s2a[b])):
+                            for Vc in (V_s2a[c], v_sig(V_s2a[c])):
+                                cands.append(v_sum([v_conv(v_conv(Va[x], Vb[y]), Vc[z]) for x, y, z in _W26_C21]))
+        cands.sort(key=lambda v: (sum(v), v[0] + v[1]), reverse=True)
+        best_J[k] = max(cands[:20], key=lambda v: sum(v) + 0.08 * (v[0] + v[1]))
+
+    H_het: Dict[int, Dict[str, int]] = {1: dict(w5)}
+    for k in range(2, max_chain_k + 1):
+        vj = best_J[k - 1]
+        jo = vj[0] + vj[1]
+        H_het[k] = hetgao_w(R_s2a[k - 1], w5, H_het[k - 1], jo, sum(vj) - jo)
+
+    R_slot: Dict[int, Dict[str, int]] = {k: H_het[k] for k in range(1, max_chain_k + 1)}
+    for k in range(2, 2 * max_chain_k + 1):
+        best_s = R_slot.get(k)
+        best_sc = alpha_of(best_s) if best_s is not None else -1
+        for a in range(1, min(k, max_chain_k + 1)):
+            b = k - a
+            if 1 <= b <= max_chain_k:
+                vj = best_J[a]
+                jo = vj[0] + vj[1]
+                ji = sum(vj) - jo
+                for Rr in (H_het[b], w_sig(H_het[b]), R_s2a[b], w_sig(R_s2a[b])):
+                    cand = hetgao_w(R_s2a[a], Rr, H_het[a], jo, ji)
+                    sc = alpha_of(cand)
+                    if sc > best_sc:
+                        best_sc, best_s = sc, cand
+        if best_s is not None:
+            R_slot[k] = best_s
+
+    best_w26 = best_abs
+    best_d = 0
+    for k, Rk in R_slot.items():
+        for r1 in (Rk, w_sig(Rk)):
+            for r_val, dd in [(rate(alpha_of(r1), k * d_base), k * d_base),
+                              (rate(c2_w(r1, r1), 2 * k * d_base), 2 * k * d_base)]:
+                if r_val > best_w26:
+                    best_w26, best_d = r_val, dd
+
+    slot_ks = [k for k in (8, 10, 11, 12, 14, 15, 16) if k in R_slot]
+    for ka in slot_ks:
+        for kb in slot_ks:
+            for kc in slot_ks:
+                if not (ka <= kc <= kb or (ka == 8 and kb == 15 and kc == 11)):
+                    continue
+                for ra in (R_slot[ka], w_sig(R_slot[ka])):
+                    for rb in (R_slot[kb], w_sig(R_slot[kb])):
+                        for rc in (R_slot[kc], w_sig(R_slot[kc])):
+                            R3 = s3b_w(ra, rb, rc)
+                            d3 = d_base * (ka + kb + kc)
+                            for r3b in (R3, w_sig(R3)):
+                                r_val = rate(c2_w(R3, r3b), 2 * d3)
+                                if r_val > best_w26:
+                                    best_w26, best_d = r_val, 2 * d3
+
+    return {
+        "pure_s2a_rate": best_s2a,
+        "pure_abstract_S3b_C2_rate": best_abs,
+        "wave26_vec4_rate": best_w26,
+        "best_d": int(best_d),
+        "STOP_COND_breaks_Theta_C7_record": bool(best_w26 > CERT_LB_C7 + 1e-12),
+        "margin_vs_record": best_w26 - CERT_LB_C7,
+    }
+
+
 def audit_mixed_base_tower_soundness(
     bases: Sequence[Dict[str, Any]],
     tol: float = 1e-9,
@@ -2870,6 +3114,27 @@ def run_self_test() -> Dict[str, Any]:
         "cont_bad_caught": not res_cont_bad["valid_continuous_packing"],
         "mixed_phiT_caught": not mixed_audit["sound_for_Theta_products_via_known_unified_bound"],
         "c5_c7_d1_7_lifts_to_10": res_c5lift["exact_lift_alpha_C7_pow2d"],
+    })
+
+    # --- Test 11: Cycle-4 Pure-Kernel Wave26Lower (Vec4 + HetGao + S3b + C21 + C2) Evaluator ---
+    w5_base = {"B": 359, "N": 322, "A": 19, "D": 26, "O": 8, "H": 8, "V": 8}
+    v5_base = {
+        "B": (0, 39, 320, 0), "N": (0, 0, 206, 116), "A": (0, 0, 4, 15),
+        "D": (0, 0, 0, 26), "O": (0, 6, 2, 0), "H": (0, 6, 2, 0), "V": (0, 6, 2, 0),
+    }
+    w26_base = project_h6_wave26_vec4_lower_bound(w5_base, v5_base, d_base=5, max_chain_k=9)
+    w26_h5_353 = project_h6_wave26_vec4_lower_bound({"B": 362, "N": 353, "A": 7, "D": 7, "O": 0, "H": 5, "V": 5}, None, d_base=5, max_chain_k=8)
+    ok_t11 = (
+        w26_base["wave26_vec4_rate"] > 3.258825
+        and w26_base["pure_abstract_S3b_C2_rate"] > w26_base["pure_s2a_rate"]
+        and w26_h5_353["STOP_COND_breaks_Theta_C7_record"]
+    )
+    record("11_Cycle4_Wave26Lower_Vec4_S3b_Evaluator", ok_t11, {
+        "baseR5_s2a": round(w26_base["pure_s2a_rate"], 8),
+        "baseR5_abs_S3b": round(w26_base["pure_abstract_S3b_C2_rate"], 8),
+        "baseR5_wave26_vec4": round(w26_base["wave26_vec4_rate"], 8),
+        "h5_N353_rate": round(w26_h5_353["wave26_vec4_rate"], 8),
+        "h5_N353_breaks_record": w26_h5_353["STOP_COND_breaks_Theta_C7_record"],
     })
 
     report["elapsed_sec"] = round(time.perf_counter() - t_start, 3)
