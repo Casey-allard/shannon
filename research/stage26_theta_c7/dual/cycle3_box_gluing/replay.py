@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import random
 
+from check_slack_holonomy import PACK
+
 
 def close(left, right):
     return all((x-y) % 7 in (0, 1, 6) for x, y in zip(left, right, strict=True))
@@ -58,9 +60,14 @@ def replay(words, axes, seed):
 
     chosen = []
     holes = 0
+    row_defects = [0, 0]
     histogram = Counter()
     for x in suffixes:
         signature = sum(1 << s for s, bag in enumerate(occupied) if x in bag)
+        rows = [(signature >> (7*i)) & 127 for i in range(7)]
+        columns = [sum(((signature >> (7*i+j)) & 1) << i for i in range(7)) for j in range(7)]
+        for direction, lines in enumerate((rows, columns)):
+            row_defects[direction] += signature.bit_count() - 2*sum(PACK[line] for line in lines)
         available = sum(1 << r for r, sq in enumerate(squares) if sq & signature == sq)
         placement = packing(available)
         for r in indices(placement):
@@ -72,7 +79,11 @@ def replay(words, axes, seed):
     volume = sum(map(len, occupied))
     assert volume - holes == 4*len(chosen) and independent(chosen)
     assert len(chosen) >= len(words)
-    return dict(axes=axes, original=len(words), recovered=len(chosen),
+    maximum_suffix = {2: 10, 3: 33}[len(others)]
+    bag_deficit = 49*maximum_suffix-volume
+    row_only = [bag_deficit + d for d in row_defects]
+    assert max(row_only) <= bag_deficit + holes
+    return dict(axes=axes, bag_deficit=bag_deficit, row_only_loss=row_only, original=len(words), recovered=len(chosen),
                 suffix_volume=volume, uncovered=holes, histogram=dict(sorted(histogram.items())))
 
 
