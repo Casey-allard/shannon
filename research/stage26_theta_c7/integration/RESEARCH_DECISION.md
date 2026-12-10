@@ -1,16 +1,22 @@
-# Research decision after Stage 26, revision 6
+# Stage 26 research decision
 
 **December 10, 2026.** The working interval for the unrestricted Shannon capacity is
 
 $$
-3.258840750512030026069398059684 < \Theta(C_7)
+3.258840750715091243438808121824 < \Theta(C_7)
 \le \frac{7\cos(\pi/7)}{1+\cos(\pi/7)}
 \approx 3.317667207394095.
 $$
 
-The lower endpoint is an exact computer-assisted result of this successor session. The upper endpoint is Lovász's theorem. Their difference is about 0.05882646. The equality and strict-gap possibilities both remain open. The board chose cyclic gluing as its lead new exact-value experiment because its identity holds for every code and can generate both constructions and converse tests. The matching desk studies which approximate symmetries can be selected near optimal rate. The corrected nonlinear Fourier question, the exceptional linear families and the verified physical construction program continue in parallel. [New gluing identity](../dual/cycle3_box_gluing/README.md) [Physical audit](../synth/mixed700/README.md) · [Lovász](https://doi.org/10.1109/TIT.1979.1055985)
+The lower endpoint is a strict 700th-root bound from a physical code. Compared with the merged checkpoint at `19acfa5` the strict decimal improves by 0.000000000203061217369410062140. Two independent implementations agree on the exact cardinality. A standalone axiom-free Lean replay proves its strict numerical bracket and its improvement over the previous physical mass. The upper endpoint is Lovász’s theorem. The remaining gap is approximately 0.058826456679. [Physical construction](../primal/cycle4_physical/README.md) · [Independent replay](../synth/cycle4_review/README.md) · [Lean arithmetic](../synth/cycle4_kernel/numerical_report.json) · [Lovász](https://doi.org/10.1109/TIT.1979.1055985)
 
-## What changed at the blackboard
+## Current blackboard decision
+
+Continue the 700-use construction and redirect the lead converse experiment to losses that can accumulate when two macroscopic blocks are glued. A marked pair yields a one-word integer saving in dimension 14 in precisely specified circumstances. Near-capacity codes can avoid all such short pair patterns. Even their local projections can be exactly uniform. At the verified rate almost every word of a sufficiently long code already has exponentially many partners with distinguishing letters on at most one half of one percent of the coordinates. The team will test whether these partners force a shared packing loss across overlapping sections, allowing the distinguishing positions to depend on the pair. Cyclic gluing applies to every physical code and supplies a way to ask that question. [Cycle 4 results, controls and next experiments](CYCLE4_BLACKBOARD.md) · [Physical partner counts](../dual/cycle4_theta_face/SEPARATOR_COUNTS.md) · [Unrestricted gluing identity](../dual/cycle3_box_gluing/README.md)
+
+## Previous blackboard decisions through cycle 3
+
+The following sections preserve the findings and priorities from `19acfa5`. Current endpoints and release directions appear above.
 
 The processor experiment uses XOR and population counts to measure physical separation exactly. An eight-message square demonstrates the importance of letting the separating position depend on both words. For a binary parity-table encoder, the lab can count every conflicting pair by intersecting bitsets over the message labels at each nonzero XOR difference. This supplies an integer search objective and a zero-error verification test for a proposed 4096-message seven-coordinate witness. A physical letter reading at most three linear parities has too coarse an input distribution. If all payloads are used and at most 11% of output coordinates exceed this rank, the code rate is strictly below 3.25884 in every dimension. A five-bit, three-use XOR encoder shows that four parity inputs at each site can suffice at short length. [Exact processor-model bound and positive construction](../primal/cycle3_bits/PAIR_DEPENDENT.md) [Bitwise verifier and pair-dependent search objective](../primal/cycle3_bits/README.md)
 

@@ -1,6 +1,6 @@
 # Mixing side books in 700 coordinates
 
-The strongest selection on the common LVfa terminal layout gives **$\Theta(C_7)>3.258840750512030026069398059684$**. It uses individual compatible physical rows from Mustafa Ahmed’s December 4 construction and Zach Sparks’s December 7 X002 construction. The latest construction adds six full Cartesian product rows to those books. The resulting code has length 700. [Independent physical replay](../../synth/mixed700/README.md)
+The cycle-three selection on the common LVfa terminal layout gives **$\Theta(C_7)>3.258840750512030026069398059684$**. It uses individual compatible physical rows from Mustafa Ahmed’s December 4 construction and Zach Sparks’s December 7 X002 construction. That construction adds six full Cartesian product rows to those books. The resulting code has length 700. [Independent cycle-three replay](../../synth/mixed700/README.md) · [Latest lower bound](../cycle4_physical/README.md)
 
 | Construction | Strict lower endpoint of the 700th root | Proof object |
 |---|---|---|
