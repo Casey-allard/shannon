@@ -66,9 +66,12 @@ def main():
         if not matches or any({x.strip() for x in found.split(',')} != allowed for found in matches):
             raise ValueError(f'Unexpected or absent transitive axiom report for {claim}\n{reports}')
         axioms[claim] = sorted(allowed)
+    standalone = ['FalsifaiC7.Mixed700.GeneratedDAG.Final', target]
+    for module in standalone:
+        run('lake', 'env', 'leanchecker', '-v', module)
     cert = json.loads((fml.parent / 'updates/stage26-mixed/certificate.json').read_text())
     record = {'lean': version, 'dimension': cert['dimension'], 'M': cert['M'], 'root': cert['root'],
-              'seconds': round(time.monotonic()-started, 2), 'axioms': axioms, 'target': target}
+              'seconds': round(time.monotonic()-started, 2), 'axioms': axioms, 'target': target, 'standaloneKernelReplays': standalone}
     (fml.parent / 'updates/stage26-mixed/kernel-release.json').write_text(json.dumps(record, indent=2) + '\n')
     print(reports)
     print(json.dumps(record))
