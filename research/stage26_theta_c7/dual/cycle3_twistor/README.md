@@ -1,0 +1,63 @@
+# The exact packing geometry and a test of the twistor proposal
+
+The user suggested Penrose's twistor correspondence as a way to encode distinguishability by geometric incidence. In complexified conformal spacetime, a point corresponds to a projective line in twistor space. Null separation of two points is represented by intersection of their lines. Penrose tilings are a separate construction associated with fivefold symmetry and golden-ratio scaling. Here we test the incidence idea on the heptagon, independently of physical spacetime. [Atiyah, Dunajski and Mason, section 2.1](https://arxiv.org/abs/1704.07464) · [Fibonacci packing experiments](../../primal/cycle3_fibonacci/README.md)
+
+![One optimal heptagon-square packing and the seven-word incidence pattern](heptagon_geometry.png)
+
+The origin can also mark where a geometric computation is made. A signed count of four nearby positions at one root often determines the entire optimal square packing's handedness. The active yes/no observer model answers a different question about which signed axis word was sent. [Marked packing and heat flow](../cycle3_pointed_flow/README.md) · [Three-probe decoder](OBSERVERS.md) · [Continuous rearrangements and dimension](../cycle3_deformation/README.md)
+
+## What is being packed
+
+Use the flat torus $T_n=(\mathbb R/7\mathbb Z)^n$. A physical message $x\in\mathbb Z_7^n$ occupies the axis-aligned half-open cube $x+[0,2)^n$, with all coordinates taken modulo seven. The drawing uses the lower corner as the message label. Equivalently shift every cube by the same vector and use centered cubes. Two cubes intersect exactly when their coordinate differences all lie in $\{0,1,-1\}\pmod7$. Thus an independent code is precisely a disjoint cube packing. Touching faces are allowed.
+
+Allowing arbitrary real centers gives the same finite maximum. Any separated pair has a coordinate whose directed circular difference lies in $[2,5]$. Taking floors preserves membership in that interval for the integer difference modulo seven. Applying this to every center preserves separation and the number of cubes. Consequently $\Theta(C_7)$ is the limiting $n$th root of the optimal cube count over increasing dimension. The covered volume fraction of a size-$M$ packing in dimension $n$ is $M(2/7)^n$. The volume argument gives the simple all-power upper bound $7/2$ on capacity. [Formal continuous/discrete equivalence](../../../../ShannonC7/ContinuousTorusAndCatalytic.lean)
+
+In the square the ten words $((7k\mathbin{//}10)\bmod7,(21k\mathbin{//}10)\bmod7)$ for $k=0,\ldots,9$, with $//$ denoting integer division, pack forty of the forty-nine cells. Ten is the proved maximum. Capacity asks how much a genuinely joint packing across more coordinates can improve on repeating this square. [Square theorem](../../../../ShannonC7/SmallPowers.lean) · [Exact incidence checker](check_incidence.py)
+
+## A projective line for each letter
+
+Put $v_j=(1,j,j^2,j^3)$ for $j=0,\ldots,6$ and let $L_j$ be the projective line through $[v_j]$ and $[v_{j+1\bmod7}]$ in $\mathbb{CP}^3$. Neighboring edges share their endpoint. Nonneighboring edges use four different vertices. Their Vandermonde determinant is nonzero, so their two-dimensional vector spans meet only at zero and the projective lines are skew. This is an exact incidence representation of one heptagon.
+
+For a whole message, use the tuple $(L_{x_1},\ldots,L_{x_n})$. Two words are confusable exactly when **all** corresponding lines meet, and distinguishable as soon as one pair is skew. The model works in every dimension. One exact polynomial test uses the real scalar bracket $[i,j]=\det(v_i,v_{i+1},v_j,v_{j+1})$ with cyclic vertex subscripts. Then $\sum_k[x_k,y_k]^2=0$ exactly for confusable pairs. The squares prevent cancellation between coordinates.
+
+## Why a single twistor line cannot encode a general word
+
+Already in the square, fourteen words exclude a faithful assignment of **distinct** lines in projective space of any dimension over any field. Use the two rows $S=\mathbb Z_7\times\{0,1\}$, and let $Q_i=\{i,i+1\}\times\{0,1\}$. Each $Q_i$ is a clique. Its four pairwise intersecting lines are concurrent, coplanar, or both. To see this, take two lines with intersection $P$ spanning a plane $E$. If every line passes through $P$, the family is concurrent. Otherwise a third line meets the first two at distinct points and lies in $E$. Any remaining line outside $E$ would have just one point of intersection with $E$ and would have to meet all three lines there. The three have no common point.
+
+Two consecutive cliques share the two distinct lines in one column. If both cliques are concurrent, their centers equal the unique point of intersection of the shared lines. If both are coplanar, their planes equal the unique plane spanned by the shared lines. Either case makes all four pairs between the outer columns intersect, although their first coordinates differ by two. Thus the nonempty sets of possible types for neighboring cliques must be disjoint. A clique that is both concurrent and coplanar would have no possible neighbor. The seven cliques would therefore give a two-coloring of the odd cycle, a contradiction. This argument also shows that if distinct lines realize every required intersection, at least four of the 28 outer-column pairs in the strip must intersect spuriously.
+
+The two words in one column of $S$ have identical closed neighborhoods inside the strip. Assigning the symbol line $L_i$ to both words in column $i$ realizes all fourteen with repetitions. If repetitions are allowed, add $(0,2),(3,2),(5,2)$ to give a **seventeen-word** obstruction. Every column $i$ is within one horizontally of one of these added words. That witness is confusable with $(i,1)$ and distinguishable from $(i,0)$, forcing different lines in the column. Words in distinct columns already have different neighborhoods on $S$, since their three-column neighborhoods differ. The fourteen strip lines are now forced to be distinct. In the entire square, distinct words have distinct closed neighborhoods, which gives injectivity by the same reasoning. Fixing other coordinates embeds this obstruction in every higher power.
+
+### An independent dimension obstruction
+
+In three coordinates take the seven words $0,+e_1,-e_1,+e_2,-e_2,+e_3,-e_3$, where $e_j$ has a single one. The central word is confusable with every other word. Among the six noncentral words the only distinguishable pairs are the three antipodal pairs.
+
+A projective line in $\mathbb{CP}^3$ has a nonzero decomposable Plücker vector $p=u\wedge v$ in the six-dimensional space $\Lambda^2\mathbb C^4$. The symmetric bilinear form $B(p,p')=p\wedge p'$ takes scalar values after choosing a basis of $\Lambda^4\mathbb C^4$. It is nondegenerate, vanishes on each line paired with itself, and vanishes on two lines exactly when they meet.
+
+If there were one such line per word, the six noncentral vectors would have a Gram matrix with three $2\times2$ blocks $\left(\begin{smallmatrix}0&c_i\\c_i&0\end{smallmatrix}\right)$, all $c_i\ne0$. This matrix is nonsingular. The six vectors therefore span all of $\Lambda^2\mathbb C^4$. The central word would require a nonzero vector orthogonal to every one of them, contradicting nondegeneracy. Fixing the remaining coordinates embeds the same obstruction in every $n\ge3$.
+
+More generally, any faithful representation by nonzero isotropic vectors in a nondegenerate symmetric bilinear space, with confusability equivalent to vanishing pairings, needs dimension at least $2n+2$. The $2n$ vectors for $\pm e_i$ span a nondegenerate subspace by the same block-matrix argument. Its nondegenerate orthogonal complement contains the nonzero isotropic central vector and hence has dimension at least two. This dimension obstruction is specific to the proposed representation and proves no capacity upper bound.
+
+### A single higher-dimensional projective flat for each word
+
+Write $U_j\subset\mathbb C^4$ for the two-dimensional vector space of the symbol line $L_j$. The projectivization of $W_x=\bigotimes_i U_{x_i}$ is a projective flat of dimension $2^n-1$ in $\mathbb{CP}^{4^n-1}$. For each coordinate, choose a basis for $U_{x_i}\cap U_{y_i}$, extend it separately to bases of the two spaces, and complete their union to an ambient basis. In the resulting tensor basis the two word spaces are coordinate subspaces, so
+
+$$W_x\cap W_y=\bigotimes_i (U_{x_i}\cap U_{y_i}).$$
+
+The flats intersect exactly for confusable words. For a confusable pair the vector intersection has dimension $2^{|\{i:x_i=y_i\}|}$. An independent code gives pairwise trivial vector intersections. Three distinct vector lines through zero in a two-dimensional space illustrate why their total dimension need not be bounded by the ambient dimension. An additional inequality would be needed to turn this higher-dimensional representation into a capacity bound.
+
+## What a geometric solution still needs
+
+The best unrestricted upper bound already has a geometric proof. Put $c=\cos(\pi/7)$ and choose seven unit vectors with Gram matrix $G=I+(2c)^{-1}A(C_7)$. This matrix is positive semidefinite because the least eigenvalue of the cycle adjacency matrix is $-2c$. Vectors of distinguishable letters are orthogonal. If $h$ is the unit vector along their sum, every letter has $|\langle h,u_j\rangle|^2=(1+1/c)/7=1/\vartheta(C_7)$. Use tensor products for words. Any independent code gives mutually orthogonal word vectors, so the sum of their squared projections on $h^{\otimes n}$ is $M/\vartheta(C_7)^n\le1$. This yields Lovász's upper endpoint. [Lovász's paper](https://doi.org/10.1109/TIT.1979.1055985) · [Repository theorem](../../../../ShannonC7/LovaszC7.lean)
+
+A strict improvement would follow from a uniform exponential loss in that projection mass, or from a different geometric inequality governing every power. Exact line incidence by itself supplies neither. The current lab is testing how adjacent suffix packings can be matched around the seven-cycle. Odd cycles of the composed matching consume uncovered sites, and the mechanism accounts for the entire observed loss in one projection of the proved 33-word cube. The open step is a rate-scale estimate on optimizing packings in unbounded dimension. [Positive-slack geometric obstruction](../cycle3_box_gluing/SLACK_HOLONOMY.md) · [All-code gluing identity](../cycle3_box_gluing/README.md)
+
+The figure uses only verified integer coordinates. Run `python3 -B check_incidence.py` and `python3 -B plot_geometry.py` from this directory to reproduce it with Matplotlib.
+
+One can also use a smooth periodic Riemannian metric on the physical torus whose congruent radius-one geodesic balls reproduce all grid conflicts. The accompanying proof gives a volume obstruction for every such construction and identifies the unique Gram matrix attaining the optimal angular margin on a round sphere under exact nonedge orthogonality. [Geodesic balls and angular margin](RIEMANNIAN_GRID.md)
+
+## Relation to the archive
+
+The Stage 21 routing report used the word *twistor* for a broader synthesis. Its concrete objects included hyperplane slices of $\mathbb F_7^n$ and a projective-line two-coloring condition for a slice-rank problem. A separate formal result uses projective-plane incidence to exclude rank three for an auxiliary complement. Both concern particular algebraic encodings. The line-intersection model above instead represents the physical heptagon itself. The flat torus and its disjoint cubes represent whole physical words in every dimension. Buys, Polak and Zuiddam place subgroup packings within an explicit lattice formulation for fraction graphs. [Stage 21 routing report](../../../stage21/routing_twistor/ROUTING_TWISTOR_REPORT.md) · [Projective-plane obstruction](../../../../ShannonC7/Stage21C2Records.lean) · [Buys, Polak and Zuiddam](https://arxiv.org/abs/2506.14654)
+
+Some proposed scalar incidence bounds already have a known limitation. If evaluating incidence data gives a field matrix with nonzero diagonal and zeros on graph nonedges, the result is a Haemers fitting matrix and rank bounds its independent sets. Fractional Haemers on $C_7$ equals $7/2$ over every field. The same issue applies to proposed bounds that lift tropical Plücker coordinates to a field and then use fitting rank. This addresses those scalar rank methods. An inequality exploiting the arrangement of many incidences would require a separate proof on independent words in every power. [Stage 12 evaluation argument](../../../stage12/board/b_01.md) · [Stage 15 Plücker analysis](../../../stage15/seminar/pos2_ub_class6.md) · [Stage 23 fractional Haemers proof](../../../stage23/cycle2/wedge_c_c2.md)
