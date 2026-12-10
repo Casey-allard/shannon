@@ -123,3 +123,21 @@ Integrating **all 33 prior campaigns** (`research/`, `docs/`, `ShannonC7/`) with
 - **Escape L1 (`S2a(baseR5)` & `R10A` across ALL `282,475,249` vertices of $C_7^{\boxtimes 10}$):** Independently verified **EXACTLY `0` free `+1` additions** AND **EXACTLY `0` `(2, 1)` cross-5D swaps** across all 6 letters of `S2a(baseR5)` and `R10A` + unconstrained `X_10`/`I_H(10)`, plus `14,445 / 14,445 OPT` CP-SAT cavities sealing clean `baseR5_X` self-port replacements (`|Y| <= 366, 365`).
 - **Stage-20 `126`-Pool & Mixed-Phase Trench:** All `126/126` crystals form ONE single connected rattle cloud (`ov 350..366`, `0/144` pairs `minU = 0`); `M in (302, 355)` is a genuine bulk free-energy trench (`|S| <= 717 << 742`).
 - **7D Bragg + 6D $C_5 \boxtimes C_7^6$ Local Search:** `7.16M` 7D Bragg lattices + `40.17M` AVX-512 moves held Stage 20's `2,577 / Q = 1,352,826` (`adj = 1,137` needed for `[1,1,2,1,2]` break `|S|=2,653`, vs true all-time `d=6` record `1,118`). Confirmed `NO Vast.ai GPU escalation`.
+
+---
+
+## 7. Cycle-6 Cross-Pollinated Theorems, Complete 15D Seal & Cycle-7 Frontier (`#70–#75`)
+
+### Certified Cycle-6 Theorems (Zero Shared Code Audited in `synth/CYCLE6_AUDIT_SYNTHESIS.md`)
+1. **`Thm C6-A1.3` (1D $T(p)$ Discrete PL Frontier Saturated in 0 Boxes):** 7-certificate `k = 8, 10` 0-box family (`mpmath.iv(50)`) reaches **`5.3304x` Gen 18** (`95.63%` of exact 1D $\Delta_2$ PL envelope, **0 boxes** vs Gen 18's `386,171`), and proves `S3_6fold_unw` (`43.5425%`) is the exact pure-kernel supremum.
+2. **`Thm C6-A1` + `Thm C6-A2.1` + `Thm C6-A2.2` (Unbounded-Weight Coset Cap & `NL-1` Lift):**
+   - 5-line **Universal Monomial-Rank Distance (`Thm C6-A1`):** $\operatorname{rank}(B_{\mathrm{bad}} - P_\pm)/n \ge 0.160911 - \eta$ (zero weight bound, 100% edge-tolerant for `NL-1`, passes Gate `G1`).
+   - 6-line **Schur-Product Hadamard-Power Coset Cap (`Thm C6-A2.1`):** Forces **$m_{\mathrm{bad}}/n \ge 0.449234$ (`72.89%` of non-pivot columns = `2.52x` `G57(b)`!)** via discrete-concave KKT + PJCS (`0.431052` at $\eta = 0.005$).
+   - **Positive-Kernel `Tool A-1` & Darmois–Skitovich Identity (`Thm C6-A2.2`):** Strictly positive $g_5 = \mathcal{F}^{-1}(|\psi_5|)$ (`min = +0.071601`) obeys exact variational $\ln F(M) = \max_\nu \{-\frac{1}{2}(I_{\mathrm{TC}}(X)+I_{\mathrm{TC}}(M^T X)+\sum D_{\mathrm{KL}})\}$ (`err = 7.77e-16`) with `0 / 2,016` exhaustive `GL_2(F_7)` violations of $F(M) \le 0.920221^{r_{\mathrm{mono}}(M)}$ — leaving quantitative finite-field Darmois–Skitovich $\ln F(M) \le -\kappa r_{\mathrm{mono}}(M)$ as the **sole remaining sub-lemma** of Architecture A-II!
+3. **`Thm C6-A3.1` (10-Line Exact Schrijver Hyperplane-Slice Obstruction on `[13, 8]_7`):** Farkas duals kill 100% of `w=3 (1,2,3)`, `w=4 (1,1,2,3)`, and `w=5 (1,1,1,2,3)` dual codewords, unconditionally proving **$d_H(V) \ge 5$** and **$\le 8$ columns per hyperplane** on `[13, 8]_7` (and asymptotic near-Lovász linear codes!).
+4. **`Thm C6-B1` & `Conj C6-B2` (Nonlinear Branch `NL-2` Correction & Replacement):** Triangularly twisted fiber crystals $I_f \subset C_5^{\boxtimes 2m}$ refute global additive-energy `Conj C6-B1` (`E(I_f) <= (10m-13) M^3 5^{-m}` while achieving exact Lovász optimality!), shifting `NL-2` to **`Conj C6-B2` ($L^\infty$ Fourier-Spike Hyperplane Density-Increment Bridge)**, independently verified out-of-sample on Cycle 6's forged `d=7 3,682` (`L_inf = 0.7156`, `baseR5 = 0.6648`, `d=6 1,118 = 0.6438`, `d=7 3,674 = 0.6436` vs `Bernoulli = 0.1516`, `Stage15-Ghost = 0.0572`).
+
+### Exhaustively Sealed in Cycle 6 (Do Not Retry)
+- **Complete `baseR5` 5D $\to$ 10D $\to$ 15D Substitution Manifold:** `0` free `+1`s & `0` `(2, 1)` cross-15D swaps across ALL `8` `S3b(baseR5)` $\sigma$-variants (`4.75T`v × 8), `C21`, `R15_JJ_w2b`, `J15^{W2B}`, and mixed 10D `baseR5 × det382`.
+- **Non-Symmorphic 10D Quotients & `G_343 ⊠ G_343`:** Established **Quotient Edge-Density Inflation $p_m \approx 1 - (1-p_1)^m$** (`p_2=62%, p_3=79%`); `675.3B` conflict evals proved `G_343 ⊠ G_343` is `3`-rigid at `49` (`117,649`v).
+- **Cross-Track Primal Spark for Cycle 7:** Apply `Thm C6-B1`'s **non-constant twisted fibers** $(x_1, x_2 + f(x_1))$ to $C_7^{\boxtimes 10}$ (block-dependent shifts/automorphisms breaking `S2a`'s static `25`-signature lock).

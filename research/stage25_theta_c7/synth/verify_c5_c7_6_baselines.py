@@ -31,7 +31,7 @@ KNOWN_ALPHA_C7 = {
     3: 33,
     4: 108,
     5: 367,
-    6: 1158,  # Stage 20/25 certified >= 1158 (check exact archive!)
+    6: 1118,  # Certified all-time d=6 record is 1,118 (Stage 20/25)
 }
 
 
