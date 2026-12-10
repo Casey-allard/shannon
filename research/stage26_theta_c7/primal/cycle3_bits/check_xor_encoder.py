@@ -69,6 +69,8 @@ if __name__ == "__main__":
     parser.add_argument("spec", nargs="?", type=Path, help="JSON encoder description")
     args = parser.parse_args()
     if args.spec:
-        print(json.dumps(count_conflicts(json.loads(args.spec.read_text())), indent=2))
+        result = count_conflicts(json.loads(args.spec.read_text()))
+        print(json.dumps(result, indent=2))
+        raise SystemExit(int(result["confusable_unordered_pairs"] > 0))
     else:
         self_check()
