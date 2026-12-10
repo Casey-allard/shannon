@@ -2,38 +2,52 @@
 
 **North Star (ONLY Target That Counts):**
 $$3.258840066218353 \;\le\; \Theta(C_7) \;\le\; \vartheta(C_7) \approx 3.317667207394096 < 3.317667207395.$$
-- **Track 1 (Upper Bound — Pivot A):** Prove **$\Theta_{\mathrm{lin}}(C_7) < 3.3176672074$** via Gate-`G1`-passing $C_7$-exclusive mechanisms (**Architectures A-I, A-II, A-III** in [`integration/CYCLE4_BLACKBOARD.md`](integration/CYCLE4_BLACKBOARD.md), `#50`), exploiting `LinearPrimeCayley`'s forced active pool $|A(W^\perp)| \ge 7^{0.0504 n} - 1$.
-- **Track 2 (Lower Bound — Pivot B):** Strictly break **$\Theta(C_7) > 3.258840066218353$** via coupled 5-slice CP-SAT on `C_5 ⊠ C_7^5 <-> zero-hit H_6(5)` seeded from Cycle 3's `h=4` + on-disk goldmines (`witness_c2_baseR5X_self_b6.json` `h=6, N=339` — only **`+4..+6` on `N` or `+1` on `h`** from `#48`'s exact `Wave26Lower` break table! — + `126`-crystal `c2_highport_367_pool.json`), PLUS untried lanes **B2-i** (near-feasible non-circulant $5\times 5$ Bragg) and **B2-ii** (Order-8 $Q_8/\mathbb{Z}_8$ quotient strike for `368 = 46 × 8`).
-- **Status:** **Cycle 4B IN PROGRESS (Mid-Cycle Archive Guard & Blackboard Proof Architecture Complete — `#47–#50`).**
-- **Hard Discipline:** ZERO finite-power trophy chasing; ZERO Lean formalization until asymptotic $\Theta(C_7)$ or $\Theta_{\mathrm{lin}}(C_7)$ actually breaks; ZERO repeating prior campaigns (`theory-integrator` guards every angle); ZERO local GPU (`CUDA_VISIBLE_DEVICES=""`, `<= 24T` total CPU); continuous `git commit && git push origin main` at every milestone.
+- **Track 1 (Upper Bound — Pivot A):** Prove **$\Theta_{\mathrm{lin}}(C_7) < 3.3176672074$** via Gate-`G1`-passing $C_7$-exclusive Architecture A-II (`Gen 18 Thm G57(b)` + `Prop C4-3.1` + $\mathbb{F}_7$-PFR + analytic 1D Prékopa–Leindler on $S_5/S_4/S_3$) or genuinely non-Kronecker signed duals on `[13,8]_7`.
+- **Track 2 (Lower Bound — Pivot B):** Strictly break **$\Theta(C_7) > 3.258840066218353$** by escaping $d=5$'s newly diagnosed `|S| <= 742` first-order topological phase barrier (`M in (302, 355)`): either via full-$B_5$ + 2-for-2 cross-crystal harvest on Stage 20's `126` high-port crystals (`|S| >= 741..743`, `h = 7..8`), algebraic mixed-phase nucleation landing directly at `|S| >= 744, M in [364..367]`, or direct 6D zero-hit $C_5 \boxtimes C_7^6$ (`588,245`v) `H_6(6)` cores.
+- **Status:** **Cycle 4 COMPLETE & Independently Audited (`#54` — Paused for User Direction; All Findings Pushed to GitHub).**
+- **Hard Discipline:** ZERO finite-power trophy chasing; ZERO Lean formalization until asymptotic $\Theta(C_7)$ or $\Theta_{\mathrm{lin}}(C_7)$ actually breaks; ZERO repeating prior campaigns; ZERO local GPU (`CUDA_VISIBLE_DEVICES=""`); continuous `git commit && git push origin main` at every milestone.
 
 ---
 
-## 1. Live Execution Checklist
+## 1. Live Execution Checklist (Cycles 1–4 Complete)
 
-- [x] **Cycles 1–3 Completed & Independently Audited (`b446ee3`, `82742e3`, `14df197`):** Full 33-campaign deduplication & blackboard synthesis complete; killed `Phi_T`, `U3`, `U1`, `L1`-balanced, `L2a-1`, `L2a-2`, `L2b`; isolated Pivot A + Pivot B.
-- [x] **Cycle 4A — Blackboard Proof Architecture, `Vec4`/`S_{3b}` Evaluator & Archive Guard (`#47–#50`, Rev 8 — Pushing Now):**
-  - `dual-theorist` (`#47`) caught the $n^2$ bug in `#41` Case 2 and proved the 4-line exact probabilistic-subcode replacement (`min_ewt >= 0.24 n`, `Var <= 3 * 0.7795^n`).
-  - `cross-field-synth` (`#48`) implemented zero-shared-code `Wave26Lower` (`Vec4`/`S_{3b}`) evaluator (`11/11` PASS) and published the **exact `(h, N)` world-record breaking table** (`h=5, N>=350..353`; `h=6, N>=343..345`; `h=7, N>=334..335`; `h=8, N>=323..324`!).
-  - `cross-field-synth` (`#49`) & `theory-integrator` (`#50`) **caught the Pivot-A1 tautology trap BEFORE compute burned** (2nd-moment Chebyshev blindspot, exact $|W|$-floor tautology on $\mathrm{Hoff}(U; w) \ge |W|$, `Gen 8 Thm G28(a)` on $L_{10}$, and Gate `G1` $C_5^{\boxtimes 2m}$ litmus) — and invented **3 brand-new Gate-`G1`-passing Pivot-A proof architectures** (**A-I** Surplus Chevalley–Warning + active-mass truncation; **A-II** RREF $5^d$-cap + $\log_5 7$ doubling + $\mathbb{F}_7$-PFR on $A(W^\perp)$; **A-III** signed 2-word/non-Kronecker dual on `r=5, n=13`).
-  - `theory-integrator` (`#50`) blocked 4 prior-campaign repeats on Pivot B (uncoupled `V_r(5)`, `dh>=1`, circulant 5D Bragg, strict `r_inf >= 2/7`) and surfaced **on-disk goldmine seeds** (`witness_c2_baseR5X_self_b6.json` `h=6, N=339`; `Z5_NEW_#0/#1` `h=5`; `126`-crystal `c2_highport_367_pool.json`) + **untried Order-8 $Q_8/\mathbb{Z}_8$ `368 = 46×8` lane**!
-- [ ] **Cycle 4B — Pivot A (`dual-theorist`) & Pivot B (`primal-architect`) Execution (IN PROGRESS NOW):** Execute strictly on `#50`'s deduplicated, Gate-`G1`-passing Pivot A architectures (A-I, A-II, A-III) and Pivot B goldmine seeds + B2-i/B2-ii lanes (`#48` exact `Wave26Lower` scoring).
-- [ ] **Cycle 4C — Zero-Shared-Code Audit & GitHub Push (`cross-field-synth`, Coordinator):** Red-team & certify all Cycle-4 deliverables, update `PLAN.md` + `CORE_THEORY_MAP.md`, and push to `origin main`.
+- [x] **Cycles 1–3 Completed & Independently Audited (`b446ee3`, `82742e3`, `14df197`):** Full 33-campaign deduplication & blackboard synthesis complete; killed `Phi_T`, `U3`, `U1`, `L1`-balanced, `L2a-1`, `L2a-2`, `L2b`.
+- [x] **Cycle 4A — Archive Guard, Blackboard Proof Architectures & `Wave26Lower` Evaluator (`5c5f512`, `#47–#51`):** Caught Pivot-A1's `|W|`-floor tautology & Gate `G1` wall before compute burn; built zero-shared-code `Wave26Lower` (`Vec4`/`S3b`) evaluator (`11/11` PASS) + exact `(h, N)` break table; surfaced on-disk `h=6, N=339` goldmine (`Wave26_Vec4 = 3.25870585`).
+- [x] **Cycle 4B — Pivot A (`dual-theorist`, `#52`) & Pivot B (`primal-architect`, `#53`) Execution Complete:**
+  - **Pivot A:** Proved **Theorem C4-G2** (10-line zero-computer universal multi-term Block-Kronecker Genus-$g$ No-Go); verified **Theorem C4-1** (Surplus Chevalley–Warning), **Prop C4-3.1** (`4/5, 19/25`, `EF(5,2)` `12/25 = |V|^{0.6385}`), and **4 asymmetric 1D discrete Prékopa–Leindler inequalities** (`S_5: 1.2091, S_4: 1.4037, S_3` 2-fold `1.4650`, `S_3` 3-fold `log_3(7) = 1.771244` $\implies$ unconditionally kills **`43.5425%`** of pure-kernel line, beating Gen 18's `2,753`-box `40.9%` with ZERO boxes!).
+  - **Pivot B:** Discovered the exact 5D **`|S| = M_1 + I_3 + h` conservation law** and **first-order phase barrier** (`M in (302, 355)`) across `6,693` exact CP-SAT cavities (`orb0_b5` upgraded `739 -> 740`, `3.258519 -> 3.258589`; `baseR5X_b6` locked at `740`, `Wave26_Vec4 = 3.258706`; `baseR5` locked at `742`); discovered brand-new **3rd disjoint 5D crystal continent `det = 381`** (`|S| = 366`, verified over all `64.5M` automorphisms); closed Order-8 **`cls 147 (Q_8)` & `cls 151 (Z_8)`** (`<= 363 < 368`)!
+- [x] **Cycle 4C — Zero-Shared-Code Audit, Unconditional Proof Repair & GitHub Push (`#54`, Rev 9 — Pushing Now):** `cross-field-synth` independently audited ALL Track-1 and Track-2 results (`synth/CYCLE4_AUDIT_SYNTHESIS.md`), caught that `primal`'s `Q_8/Z_8` proof assumed unproved $\alpha(C_7^4) = 108$, and **unconditionally proved** `alpha(C_7^4/G) = 105 => alpha(C_7^5/G) <= 363 < 368` for BOTH `cls 147 (Q_8)` and `cls 151 (Z_8)` using only exact $2^4$-boxes + certified $\alpha(C_7^3) = 33$; confirmed `NO Vast.ai GPU escalation` needed (topological barrier, not CPU wall).
 
 ---
 
-## 2. Updated Cycle-4B Execution Matrix (Post-`#50` Archive Guard)
+## 2. Final Cycle-4 Verdict Matrix (100% Zero-Shared-Code Audited)
 
-| Track | Owner | Active Deduplicated Targets (Post-`#50`) | Killed / Blocked Before Compute | Direct Asymptotic Target |
-| :--- | :--- | :--- | :--- | :--- |
-| **Pivot A ($\Theta_{\mathrm{lin}} < \vartheta$)** | `dual-theorist` (`<= 8T`) | **A-I:** Surplus Chevalley–Warning (`Thm C4-1`: $\exists h \in A(W^\perp)$ with $h|_S \in \{0,\pm 1\}^S$ for $|S| < 0.1511 n$) + `#47` subcode active-mass truncation (`Thm C4-2` at $R = 1/3 + \delta$) + signed edge-free Poisson.<br>**A-II:** 1-line RREF $5^d$-cap (`Prop C4-3`) + $\log_5 7$ doubling ($|S+S| \ge |S|^{1.2091}$) + $\mathbb{F}_7$-PFR on $A(W^\perp)$ via $S+S \subseteq W^\perp$.<br>**A-III:** Signed 2-word / non-Kronecker edge-free dual on `[13,8]_7` (`r=5`), gated against $C_5^{2m}$ and `EF(5,2)`. | **KILLED:** Naive $|W|$-floor coset-balanced Hoffman (`>= |W|`), 2nd-moment Chebyshev, $L_{10}$ `G28(a)`, single-step Bonami–Beckner / nonnegative Riesz products (sealed at `2.606194`). | Prove **$\Theta_{\mathrm{lin}}(C_7) < 3.3176672074$** (must pass Gate `G1` $C_5^{\boxtimes 2m}$!). |
-| **Pivot B ($\Theta(C_7) > 3.258840$)** | `primal-architect` (`<= 12T`) | **B1:** Global 1-/2-slice coupled 5-slice CP-SAT on `C_5 ⊠ C_7^5 <-> zero-hit H_6(5)` seeded from **`witness_c2_baseR5X_self_b6.json` (`h=6, N=339`)**, `Z5_NEW_#0/#1` (`h=5`), Cycle 3 `h=4` (`N=348`), and `126`-crystal `c2_highport_367_pool.json` — scored on `#48`'s exact `abs_S3b` + `Wave26_Vec4` evaluator!<br>**B2-i:** Non-circulant $5\times 5$ integer Bragg matrices with near-feasible `r_inf in [1.90, 2.00)` + peeling + LNS.<br>**B2-ii:** Unexplored Order-8 $Q_8/\mathbb{Z}_8$ quotient strike (`cls 147, 150, 151, 152`, `~1,950` orbits) targeting **`368 = 46 × 8`**! | **KILLED:** Uncoupled `V_r(5)`, non-zero-hit `dh>=1`, circulant 5D Bragg `det in [368, 435]`, strict `r_inf >= 2/7` non-circulant lattices. | Break **`3.258840066218353`** (`h=6, N>=343..345`; `h=7, N>=334..335`; `h=5, N>=350..353`; `h=8, N>=323..324`; or **`368 -> 3.259638`**!). |
-| **Audit & Red-Team** | `cross-field-synth` (`<= 4T`) | Maintain `Wave26Lower` evaluator (`synth/wave26_vec4_eval.py`), hunt counterexamples to A-I/A-II/A-III, and independently verify all Cycle-4 outputs. | — | Immediate `@coordinator` escalation on any verified break! |
+| Line | Track | Outcome | Verified Mathematics / Exact Lesson |
+| :--- | :---: | :---: | :--- |
+| **Front A1 & A2** (Standalone `U ⊇ W` Hoffman / Chebyshev / $L_{2p}$ / Riesz) | Upper ($\Theta_{\mathrm{lin}}$) | **PERMANENTLY SEALED** | Joint `#49/#50/#52` `|W|`-floor tautology + Gate `G1` ($C_5^{\boxtimes 2m}$) wall + Riesz ceiling (`2.606194 = \vartheta(C_7)`). Do not retry standalone $U \supseteq W$ moment bounds. |
+| **Arch A-III (`Thm C4-G2`)** (Multi-Term Block-Kronecker Genus-$g$ Duals) | Upper ($\Theta_{\mathrm{lin}}$) | **PERMANENTLY SEALED (10-line proof)** | 100% airtight zero-computer proof sealing ALL multi-term group-orbit & top-rate-dominated Block-Kronecker Genus-$g$ duals (any $g, b \ge 1$). |
+| **Arch A-I & A-II** (`Thm C4-1`, `Prop C4-3.1`, 4 Asymmetric 1D Discrete PL) | Upper ($\Theta_{\mathrm{lin}}$) | **SURVIVED — #1 DUAL VECTOR (PASSES `G1`!)** | `S_3` 3-fold PL (`log_3 7 = 1.771244`) unconditionally kills **`43.5425%`** of pure-kernel line with ZERO boxes (`0` counterexamples across adversarial NM); `Prop C4-3.1` cuts cosets `4/5, 19/25` (`EF(5,2)`: `12/25 = |V|^{0.6385}`). Ready for Cycle-5 analytic Woodall/Bollobás–Leader proof + `Thm G57(b)` + $\mathbb{F}_7$-PFR fusion! |
+| **Strike B1 / B1-Gold / B3** ($C_5 \boxtimes C_7^5$ 5-Slice Conservation & Barrier) | Lower ($\Theta(C_7)$) | **DIAGNOSED TOPOLOGICAL BARRIER (`|S| <= 742`)** | Exact `Wave26_Vec4 = 3.25870585` (`-0.0001342` from record) on `baseR5X_b6` (`|S|=740`). `6,693` exact CP-SAT cavities + bidirectional `759` polarizer exposed a clean **first-order phase barrier** across `M in (302, 355)` (`baseR5 = 742`, `s20_b6 = 740`, `det=382 = 738`). Local 5D moves cannot cross it; requires global harvest / mixed-phase jump / `d=6`. |
+| **Strike B2-i** (Non-Circulant 5D Bragg `det = 381`) | Lower ($\Theta(C_7)$) | **NEW 3RD CONTINENT (`|S|=366`, LOCKED)** | Exhaustively certified over all `64,538,880` automorphisms (`max overlap = 276` vs `baseR5`, `264` vs `det=382`); locked at `366` across `5,812` cavities (`5,806 OPT`). |
+| **Strike B2-ii (`Thm C4-B2-Q8Z8`)** (Order-8 `cls 147, 151` for `368`) | Lower ($\Theta(C_7)$) | **UNCONDITIONALLY CLOSED (`<= 363 < 368`)** | Repaired & proved unconditionally by `cross-field-synth` (`9.45s / 25.57s` exact CP-SAT using only $2^4$-boxes + certified $\alpha(C_7^3)=33$): `alpha(C_7^4/G) = 105 => alpha(C_7^5/G) <= 363 < 368`. (`cls 150, 152` LNS capped at `321 / 315`.) |
 
 ---
 
-## 3. Plan Revision History (Tracked in GitHub `Casey-allard/shannon`)
+## 3. Recommended Cycle 5 Pivots (100% Asymptotic Focus — Ready for User Go-Ahead)
 
-- **Rev 1–6 (`b446ee3`, `82742e3`, `14df197`):** Completed Cycles 1–3 with full 33-campaign deduplication and zero-shared-code audits.
+1. **Cycle 5 Pivot A (Track 1 — Architecture A-II Fusion for $\Theta_{\mathrm{lin}}(C_7) < \vartheta(C_7)$):**
+   - (a) Write the 1-page analytic Woodall / Bollobás–Leader proof of all 4 discrete 1D Prékopa–Leindler inequalities ($S_5, S_4, S_3$ 2-fold & 3-fold);
+   - (b) Fuse `Gen 18 Thm G57(b)` ($m_{\mathrm{bad}} \ge 0.1780 n$) + `Prop C4-3.1` (`19/25, 4/5`) + $\mathbb{F}_7$-PFR + $S_5/S_4/S_3$ PL into a universal sub-$5^d$ coset cap across ALL $V \le W^\perp$;
+   - (c) Build a genuinely **non-Kronecker** signed dual (escaping `Thm C4-G2`) on the first open dissociated-set frontier `[13, 8]_7` (`r = 5`).
+2. **Cycle 5 Pivot B (Track 2 — Escape $d = 5$'s `|S| <= 742` First-Order Phase Barrier to Beat `3.2588400662`):**
+   - (a) Full-$B_5$-rotated + 2-for-2 cross-crystal harvest across Stage 20's `126` verified high-port `367` crystals (`c2_highport_367_pool.json`) targeting `|S| >= 741..743` (`h = 7..8`, `N >= 323..334` $\implies > 3.258840$ on `Wave26_Vec4`);
+   - (b) Direct 6D zero-hit $C_5 \boxtimes C_7^6$ (`588,245`v) `H_6(6)` core OR algebraic mixed-phase nucleation jumping directly across the `(302, 355)` barrier onto `|S| >= 744, M in [364..367]` (archive-checked by `theory-integrator` first!).
+
+---
+
+## 4. Plan Revision History (Tracked in GitHub `Casey-allard/shannon`)
+
+- **Rev 1–6 (`b446ee3`, `82742e3`, `14df197`):** Cycles 1–3 complete with full 33-campaign deduplication and zero-shared-code audits.
 - **Rev 7 (`190f452`):** Launched Cycle 4 on Pivot A + Pivot B in parallel.
-- **Rev 8 (19:28 EST — Pushing Now):** Integrated `#47–#50` (`CYCLE4_BLACKBOARD.md`, exact `Wave26Lower` `(h, N)` break table, Pivot-A1 tautology catch $\to$ Gate-`G1`-passing Architectures A-I/A-II/A-III, Pivot-B on-disk goldmine `h=6, N=339` seed + Order-8 `368` lane).
+- **Rev 8 (`5c5f512`):** Mid-Cycle-4 blackboard proof architectures (A-I/II/III), `Wave26Lower` `(h,N)` break table, and archive guard.
+- **Rev 9 (19:50 EST — Pushing Now):** Completed Cycle 4 + Zero-Shared-Code Audit (`#54`): `Thm C4-G2` universal multi-term Block-Kronecker No-Go, `43.54%` zero-box `S_3` 3-fold PL kill, `5D |S| <= 742` topological phase barrier diagnosis, `det=381` 3rd continent, and unconditional closure of `cls 147 (Q_8)` & `cls 151 (Z_8)` (`<= 363 < 368`).
