@@ -38,6 +38,36 @@ def motif_control():
     return possible
 
 
+def additive_tree(parents, increments):
+    allowed = (0, 1, 6)
+    children = [[] for _ in range(len(parents)+1)]
+    for child,parent in enumerate(parents,1):
+        children[parent].append(child)
+    def message(vertex):
+        values = {d:Fraction(1) for d in allowed}
+        for child in children[vertex]:
+            subset = increments[child-1]
+            subtree = message(child)
+            for d in allowed:
+                values[d] *= sum(
+                    subtree[q]*sum((x+q-d)%7 in subset for x in subset)
+                    for q in allowed)/len(subset)**2
+        return values
+    collision = sum(message(0).values())/7
+    words = []
+    for root in range(7):
+        for steps in product(*increments):
+            symbols=[root]
+            for v,step in enumerate(steps):
+                symbols.append((symbols[parents[v]]+step)%7)
+            words.append(symbols)
+    def near(a,b):
+        return all((i-j)%7 in allowed for i,j in zip(a,b))
+    direct = Fraction(sum(near(a,b) for a in words for b in words),len(words)**2)
+    assert collision == direct >= Fraction(3,7)**(len(parents)+1)
+    return collision
+
+
 def main():
     here = Path(__file__).resolve().parents[1]
     data = json.loads((here/'mixed700/role_mincut_result.json').read_bytes())
@@ -50,6 +80,10 @@ def main():
     assert joint == Fraction(2,7) > Fraction(3,7)**2
     result = {'fourierProjections':projection_examples(),'twoCoordinateMotifSurvivor':motif_control(),
               'uniformCodeInverseParticipationLowerCeilings':necessary,
+              'additiveTreePairProbabilities':{
+                'path':str(additive_tree([0,1,2],[(0,2,4),(2,3),(0,2,5)])),
+                'fork':str(additive_tree([0,1,1],[(0,2,4),(2,3),(0,2,5)])),
+                'uniform':str(additive_tree([0,1],[tuple(range(7))]*2))},
               'sourceMassSHA256':sha256((here/'mixed700/role_mincut_result.json').read_bytes()).hexdigest(),
               'translateMixtureJointInclusion':str(joint)}
     print(json.dumps(result,indent=2))
