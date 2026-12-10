@@ -2,29 +2,47 @@
 
 **North Star (ONLY Target That Counts — The Actual Answer for $\Theta(C_7)$):**
 $$3.258840066218353 \;\le\; \Theta(C_7) \;\le\; \vartheta(C_7) \approx 3.317667207394096 < 3.317667207395.$$
-- **Status:** **Cycle 7B IN PROGRESS (Historic Guard + `Thm C7-A1` Matroid Extraction + `Thm C7-A2` Typical-Shell Reduction Complete — `#80–#81`, Rev 17 Live).**
+- **Status:** **Cycle 7 COMPLETE & Independently Audited (`#86`, 100% Zero-Shared-Code `ALL_PASS` — Paused for User Direction; All 4 Workers Parked at Zero Token Cost; Pushed to GitHub).**
 
 ---
 
-## 1. Live Execution Checklist
+## 1. Live Execution Checklist (Cycles 1–7 Complete)
 
 - [x] **Cycles 1–6 Completed & Independently Audited (`b446ee3`..`45589a8`).**
-- [x] **Cycle 7A — Historic Guard & Blackboard Proof Architecture (`#80–#81`, Rev 17 — Pushing Now):**
-  - `theory-integrator` (`#80`, `#81`, [`integration/CYCLE7_BLACKBOARD.md`](integration/CYCLE7_BLACKBOARD.md)):
-    1. **PROVED `Thm C7-A1` (4-Line Edmonds Matroid Partitioning + Unit-Column Extension — ZERO weight bound, 100% edge-tolerant for `NL-1`):** Extracts full-column-rank $M$ with $\Delta_{\mathrm{mono}}(M) \ge r_0/(2k)$ and extends to **square invertible $\widetilde{M} \in \mathrm{GL}_d(\mathbb{F}_7)$** preserving $r_{\mathrm{mono}}(\widetilde{M}) \ge 0.010057 n$ AND **$F(M) \le F(\widetilde{M})$ identically**! Reduces ALL of $\Theta_{\mathrm{lin}}(C_7) < \vartheta(C_7)$ + Nonlinear `NL-1` to the single square-invertible bound $F(\widetilde{M}) \le e^{-\kappa\,r_{\mathrm{mono}}(\widetilde{M})}$.
-    2. **PROVED `Thm C7-A2(a)–(d)`:** Basis-swap symmetry + **3-line Typical-Shell Reduction** 100% eliminating the unknown Gibbs coupling $\nu$ in favor of pure i.i.d. $U \sim q_5^{\otimes d}$ + Rényi-2 DPI kill.
-    3. **Imported `gen22 Thm G70`** directly into Strike A2 ($d_2(V) \ge 7$ with `0` non-AF $w=7$ subcodes ALREADY proved!), avoiding redundant $w=6$ LPs and focusing strictly on `AF_w7` $\vartheta'$ (`1.5%` drop $\implies d_2 \ge 8$) + exact `d_1 >= 5, d_2 >= 7` `[13,8]_7` solver.
-    4. **Pivot B:** Formulated exact 3-second `625`-var CP-SAT decision test for `L_inf < 1` across all non-separable 25-IS's in $C_5^{\boxtimes 4}$ (`780` linear hyperplane-avoidance cuts).
-    5. **Pivot C:** Blocked repeating `stage16`'s bare single-IS fiber twists (`367×367`); formulated **Coherent Multi-Fiber Cavity Alignment** on boundary fibers $B_Y = N_{I_1}(Y)$ targeting Stage 20's `b = 14..16` orbits; flagged balanced `C_5 ⊠ C_7^7` `8,729` fits cleanly (`adj = 3,492 <= 3,686`, `+194` headroom).
-- [ ] **Cycle 7B — Execution of Pivots A, B & C (`dual-theorist`, `primal-architect`, `cross-field-synth` — IN PROGRESS NOW):**
-  - `dual-theorist`: Attack square-invertible $F(\widetilde{M}) \le e^{-\kappa\,r_{\mathrm{mono}}(\widetilde{M})}$ via `Thm C7-A2` Typical-Shell + DPI, run `AF_w7` $\vartheta'$ + exact `d_1 >= 5, d_2 >= 7` `[13,8]_7` solver, and execute the exact `625`-var `C_5^{\boxtimes 4}` `L_inf < 1` CP-SAT test!
-  - `primal-architect`: Execute Coherent Multi-Fiber Cavity Alignment in $C_7^{\boxtimes 10}$ + strictly gated `C_5 ⊠ C_7^7` pre-flight (using `cross-field-synth`'s exact pair table).
-- [ ] **Cycle 7C — Zero-Shared-Code Audit & GitHub Push (`cross-field-synth`, Coordinator):** Publish exact `C_5 ⊠ C_7^7` table + independent `C_5^{\boxtimes 4}` check, audit ALL Cycle-7 proofs & witnesses (`synth/CYCLE7_AUDIT_SYNTHESIS.md`), update `PLAN.md` + `CORE_THEORY_MAP.md`, and push to `origin main`.
+- [x] **Cycle 7A — Historic Guard & Proof Architecture (`5ab85da`, `#80–#81`):** Proved `Thm C7-A1` (4-line Edmonds matroid partitioning + unit-column extension, $F(M) \le F(\widetilde{M})$), `Thm C7-A2` (3-line Typical-Shell Reduction eliminating unknown Gibbs coupling $\nu$), imported `gen22 Thm G70`, and formulated exact `C_5^4` CP-SAT test.
+- [x] **Cycle 7B — Execution of Pivots A, B & C (`#82–#85`) Complete:**
+  - **Strike A2 BREAKTHROUGH (`Thm C7-A2.1` — UNCONDITIONAL $d_2(V) \ge 8$ & $d_3(V) \ge 9$ on `[13, 8]_7`!):** Combined `gen22 Thm G70` + `Thm C6-A3.1` (`70/83` `AF_w7` orbits killed) + `12` exact 5D-FFT Lovász $\vartheta$ duals (`min_BUDG >= 1.0987`) + **100% exhaustive C++ kill of sole surviving `Orbit 10`** across ALL `12,799,392` raw `EF(6,3)` codes (`724` orbits, `0` solutions even at **`1.50x` budget `0.035`**!). Unconditionally pins `[13, 8]_7` to **$d_1 \in \{5..8\}, d_2 \in \{8..10\}, d_3 \ge 9$** ($\le 5$ cols/3D-subspace, $\le 4$ cols/2D-plane)!
+  - **Strike A1 (`Thms C7-A1.2..A1.4` + `146.6k` `GL_4..GL_6` Stress Test):** Proved 4-line non-asymptotic arbitrary-density **Block-Triangular Rigidity (`Thm C7-A1.2`, $\kappa \ge 0.035121$)**, **Symplectic Phase-Space Bound $B_J(M)$ (`Thm C7-A1.3`)**, and exact $7\times 7$ transfer-matrix kill of `UpperTri1s_d` (`Thm C7-A1.4`, margin `+0.4846`); **`0 / 146,584`** `GL_4..GL_6` violations of $F(M) \le 0.920221^{r_{\mathrm{mono}}(M)}$; certified tilted $g_w > 0$ on `323/400` of `(0,1]^2` to bridge interior $\Delta_2$.
+  - **Strike B (`Thm C7-S1` — Decisive Gate-`G1` Kill of `Conj C6-B2`!):** `cross-field-synth` invented Universal Symmetric Fiber-Switch **`Thm C7-S1`**, constructing exact Lovász-optimal $C_5^{\boxtimes 2m}$ crystals `J_4` (`L_inf = 0.600`), `S_8` (`0.360`), and `S_16` (`390,625` pts, `152.59B` freqs, exact **`L_inf = 0.323136`**) $\implies$ **`Conj C6-B2` (`L_inf >= c_0`) decisively KILLED at Gate `G1`!**
+  - **Strike C (`primal-architect` — Fiber-Bundle Ceilings & `C_5 ⊠ C_7^7`):** Proved **Bipartite Base Ceiling** & **Exact `baseR5` `H_6` Odd-Cycle LP Ceiling (`134,825 < 135,093`)** closing ANY non-constant fiber assignment over `baseR5`'s `710`-v support $H$; scanned `400` `Thm C7-S1` 10D triples (`0` free `+1`s across `282.5M`v); proved **exact $\alpha(C_5 \boxtimes C_7^2) = 23$ & $\max Q = 106$ (`OPTIMAL`)**, yielding $C_5 \boxtimes C_7^7$ champion `8,441` / `Q = 14,277,034` (`93.70%` of `15,236,411`), which stayed `+0`-rigid across `730.1M` AVX-512 moves (`Vast.ai = NO-GO`).
+- [x] **Cycle 7C — Zero-Shared-Code Audit & GitHub Push (`#86`, Rev 18):** `cross-field-synth` independently re-proved `Thm C7-A2.1` (including its own 4T C++ exhaustive `Orbit 10` re-prover over `573.1M` triples!), audited `Thms C7-A1..A1.4`, `C7-S1`, `baseR5` odd-cycle LP, and `C_5 ⊠ C_7^2` optimality (`synth/CYCLE7_AUDIT_SYNTHESIS.md`, `ALL_PASS`, spotless hygiene).
 
 ---
 
-## 2. Plan Revision History (Tracked in GitHub `Casey-allard/shannon`)
+## 2. Final Cycle-7 Verdict Matrix (100% Zero-Shared-Code Audited)
+
+| Line | Track | Outcome | Verified Mathematics / Exact Impact |
+| :--- | :---: | :---: | :--- |
+| **`Thm C7-A2.1` (`[13, 8]_7` 2D-Subcode Kill)** | Upper ($\Theta_{\mathrm{lin}}$) | **MAJOR BREAKTHROUGH — IMMINENT DECISION** | Independently re-proved across all `98,280` $w_2=7$ subcodes + `12.8M` `EF(6,3)` codes (`0` hits even at `1.50x` budget): unconditionally proves **$d_1 \in \{5..8\}, d_2 \in \{8..10\}, d_3 \ge 9$**! |
+| **`Thms C7-A1` & `C7-A1.2..A1.4` (Arch A-II)** | Upper ($\Theta_{\mathrm{lin}}$ + NL-1) | **4 REGIMES CLOSED + `0/146k` VIOLS** | Edmonds matroid extraction (`Thm C7-A1`), Block-Triangular Rigidity ($\kappa \ge 0.0351$), Symplectic Bound $B_J(M)$, and `UpperTri1s_d` kill (`+0.4846` margin) all 100% certified; tilted $g_w > 0$ on `323/400` of `(0,1]^2`. |
+| **`Thm C7-S1` & `Conj C6-B2` (`NL-2` Gate `G1`)** | Upper ($\Theta(C_7)$) | **DECISIVELY KILLED AT GATE `G1`** | Explicit `C_5^{4,8,16}` crystals (`J_4, S_8, S_16`) drive exact `L_inf`: `1.000 -> 0.600 -> 0.360 -> 0.323136` (`152.59B` freqs). Single-constant `L_inf` Roth/Bogolyubov cleanly retired. |
+| **Strike C1 (Twisted Fibers `baseR5` 10D)** | Lower ($\Theta(C_7)$) | **EXACT ODD-CYCLE CEILING SEALED** | Bipartite Base Ceiling + Exact `baseR5` `H_6` Odd-Cycle LP Ceiling (**`134,825 < 135,093`**) seals ANY non-constant fiber assignment on `baseR5`'s `710`-v support; `0` free `+1`s on `400` `C7-S1` triples. |
+| **Strike C2 ($C_5 \boxtimes C_7^7$ `Q >= 15.24M`)** | Lower ($\Theta(C_7)$) | **EXACT BASELINE PROVED; FORGE KILLED** | Proved $\alpha(C_5 \boxtimes C_7^2) = 23$ & $\max Q = 106$ (`OPTIMAL`), yielding `8,441 / Q = 14,277,034` (`93.70%`), `+0`-rigid across `730.1M` AVX-512 moves (`Vast.ai = NO-GO`). |
+
+---
+
+## 3. Recommended Cycle 8 Breakthrough Pivots (Ready for User Direction)
+
+1. **Pivot A-1 (Highest Near-Term Landmark — Complete Exact Decision of `[13, 8]_7`!):** Apply `Orbit 10`'s exact coset-excess kill to the sole remaining $w = 5$ codeword `(1,1,2,2,3)` (its `EF(8,4)` quotient is NOW forced to $d_H \ge 3$ and $\le 5$ cols/3D-subspace by `Thm C7-A2.1`!) to push $d_1 \ge 6$, then fuse $d_1 \ge 6, d_2 \ge 8, d_3 \ge 9$ + `gen26` Cauchy–Davenport into an exact projective-point-set solver in $\mathrm{PG}(4, 7)$!
+2. **Pivot A-2 (Close `Conjecture C6-A2` + Tilted $\Delta_2$ Glue for $\Theta_{\mathrm{lin}}(C_7) < \vartheta(C_7)$ & `NL-1`):** Attack the sole remaining unbounded-degree non-block-triangular non-Rényi-2 regime via `Thm C7-A1.3` symplectic kernel + `Thm C7-A1.2` + inverse Littlewood–Offord dichotomy, AND compute tilted $F_w(M)$ on the certified `323/400` $g_w > 0$ region to bridge interior $\Delta_2$ (`R_need = 0.1870`).
+3. **Pivot B (`NL-2`) & Pivot C (Primal) — Fresh Archive-Checked Directions:**
+   - **Pivot B (`NL-2`):** Test **cyclotomic / Galois-norm quantization on $\mathcal{A}_n$** (cleanly passes Gate `G1` since $5 \mid 5^m$ on $C_5^{\boxtimes 2m}$ while $7^k \nmid \vartheta(C_7)^n$ — archive-guarded against `Thm S42` $A_2$ single-point Galois absorption first by `theory-integrator`!).
+   - **Pivot C (Primal):** Drop `baseR5`'s `H_6` support (`<= 134,825`) and static `I_23 × baseR5` (`8,441`); target **higher odd-cycle excess (`|V_excess| >= 12..16`) `H_6` / non-bipartite base graphs** directly in $d = 6, 7$ (archive-guarded first by `theory-integrator`).
+
+---
+
+## 4. Plan Revision History (Tracked in GitHub `Casey-allard/shannon`)
 
 - **Rev 1–15 (`b446ee3`..`45589a8`):** Cycles 1–6 complete & audited.
-- **Rev 16 (`489e4a5`):** Launched Cycle 7 on Pivots A + B + C.
-- **Rev 17 (00:37 EST — Pushing Now):** Integrated `#80–#81` (`CYCLE7_BLACKBOARD.md`: `Thm C7-A1` Edmonds matroid extraction + unit extension, `Thm C7-A2` Typical-Shell reduction, `gen22 Thm G70` import for `[13,8]_7`, exact `C_5^4` CP-SAT test, and Coherent Multi-Fiber Cavity Alignment in $C_7^{10}$).
+- **Rev 16–17 (`489e4a5`, `5ab85da`):** Cycle 7 launch + `CYCLE7_BLACKBOARD.md` (`Thm C7-A1`, `Thm C7-A2`).
+- **Rev 18 (01:29 EST):** Completed Cycle 7 + Zero-Shared-Code Audit (`#86`): unconditional `Thm C7-A2.1` ($d_2 \ge 8, d_3 \ge 9$ on `[13,8]_7`), `Thms C7-A1.2..A1.4`, `Thm C7-S1` Gate-`G1` kill of `Conj C6-B2`, exact `baseR5` odd-cycle LP ceiling (`134,825 < 135,093`), and exact `max Q(C_5 ⊠ C_7^2) = 106`.
