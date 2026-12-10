@@ -45,6 +45,8 @@ The archive already contains a 3684-word nonlinear six-plus-one encoder. A four-
 
 For a general physical payload set $D\subseteq\mathbb Z_7^6$, the wrap condition is exact. Join distinct $u,v\in D$ if every coordinate difference is $0,\pm1$. A working wrapper is precisely a graph homomorphism from this induced graph to $\overline{C_7}$. This formulation gives the lab a way to check nonlinear encoders outside the centered-trit family, including restricted payload sets drawn from archived seven-coordinate packings.
 
+The two-layer search produced a 3430-word code in which any one of the seven letters is determined by the other six. Exhaustive testing of 1600 possible subcodes proves that this is the largest code in the specified complete-coset family. [Physical construction and family proof](COSET_PACKING.md) · [Independent census](../../synth/cycle3_cosets/README.md)
+
 A wrapper aiming for the first rate improvement should use every heptagon letter. If it omits even one, the remaining six rim positions can be covered by three disjoint adjacent pairs. Within each pair, projection onto the first six coordinates is an independent code and is injective. A seven-letter book of 3904 words with such a missing check value would therefore already contain a six-letter book of at least 1302 words, with root rate at least $1302^{1/6}>3.3044$. This identifies a stronger embedded construction if a small check palette ever reaches the target.
 
 On the balanced seven-letter permutation shell, the heptagon admits 29 zero-winding rearrangements and two directed circuits. Its local rearrangement count has the exact Fibonacci transfer matrix. [Winding sectors and physical transport](WINDING.md)
@@ -52,3 +54,5 @@ On the balanced seven-letter permutation shell, the heptagon admits 29 zero-wind
 Run the finite checker to verify the cube projection, clique multiplicities and all pair separations for widths two through six. The upper proof applies to every width at least two. [Replay](check_centered.py)
 
 The archive already gives 3,684 legal six-letter inputs with a deterministic seventh check. A four-word rectangle rules out an additive formula for that table, and its complete component under changes of one check has size three. [Archived seven-letter witnesses and replay](ARCHIVE.md)
+
+A processor-level version uses XOR and population counts to verify physical pairs. A bitset intersection also computes the exact collision count of a proposed parity-table encoder while allowing its separating coordinate to depend on both payloads. [Bit operators and executable encoder checker](../cycle3_bits/README.md)

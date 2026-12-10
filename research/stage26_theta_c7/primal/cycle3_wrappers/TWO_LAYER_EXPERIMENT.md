@@ -1,6 +1,6 @@
 # Constructing and retiming codes on two checksum layers
 
-Let $G$ be the subgraph of $C_7^{\boxtimes7}$ induced by the words whose coordinate sum is 0 or 3 modulo 7. We constructed **3,024** independent words. Every other admissible word conflicts with the construction. In a separate experiment, even freely retiming one coordinate in three archived codes, with up to two messages per retained six-coordinate prefix, gives at most **3,840** words across 672 families. The project lower bound requires at least 3,904. The previously established upper bound for unrestricted $\alpha(G)$ is 4,327. [Two-layer kernel bound](SUM_LAYERS.md) · [Current lower witness](../mixed700/README.md)
+Let $G$ be the subgraph of $C_7^{\boxtimes7}$ induced by the words whose coordinate sum is 0 or 3 modulo 7. We constructed **3,024** independent words. Every other admissible word conflicts with the construction. In a separate experiment, even freely retiming one coordinate in three archived codes, with up to two messages per retained six-coordinate prefix, gives at most **3,840** words across 672 families. The project lower bound requires at least 3,904. A separate complete-coset experiment subsequently produced 3430 independent words, with every puncture injective. [Stronger two-layer construction](COSET_PACKING.md) The previously established upper bound for unrestricted $\alpha(G)$ is 4,327. [Two-layer kernel bound](SUM_LAYERS.md) · [Current lower witness](../mixed700/README.md)
 
 ## A 3,024-word construction
 
