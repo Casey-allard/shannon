@@ -1,6 +1,6 @@
 # Stage 26 Living Theory Map — Exact Asymptotic Shannon Capacity $\Theta(C_7)$
 
-**Status:** Rev 9 (Post-Fused-Cycle-6 Zero-Shared-Code Audited Synthesis — Dec 10, 2026)  
+**Status:** Rev 12 (Post-Cycle-7-Endgame Zero-Shared-Code Audited Synthesis — Dec 10, 2026)  
 **Policy:** Plain-English, human-readable conceptual synthesis with zero artificial size caps and zero cryptic shorthand. Every entry connects directly to the exact asymptotic value of $\Theta(C_7)$.
 
 ---
@@ -57,8 +57,12 @@ Across 34 campaigns, every sealed approach failed because of a concrete structur
    - *Newly Closed in Stage 26 Fused Cycle 6 (`52/52 ALL_PASS`):*
      6. **Astra6.2's `PAIR_LP` (`238/243`) 3-Word Quiet Extensions (All $n \ge 1$):** Refuted unconditionally in both ordered and symmetrized forms (`Thm S26-C6-4`) via exact $\pm 2$-twin quiet overload (`2a = 9/8 > 1` vs `PAIR_LP` mass `7/9 > 0`).
      7. **Finite-$n$ Free 3-Word Quiet LP & Naive `SEPARATOR_COUNTS` Pigeonhole:** Finite-$n=2$ free 3-word quiet LP fails Gate `G1` at `(C_5, a = 5/8)` (`<= 1.495 < 20/9`, where $Q_{C_5}(5/8) = 20/9$ IS attained by actual quiet $C_5$ codes!); naive `SEPARATOR_COUNTS` pigeonhole suffers a `76.82x` entropy deficit (`0.038411 n` vs `0.0005 n`).
-     8. **1-Word / 2-Term Radial `V - V = V` $\mathbb{F}_7^*$-Delsarte LP:** Sealed across `n = 4..14` (`Thm S26-C6-2`: `0.000000` change, boundary leak `(0.2, 0.8)` at `-0.0738 > -0.1279`).
-   - *How to break it (Surviving Cycle 7 Needle — Two-Kernel Exponential `0/19`-Parity Upper Bound):* `Thm S26-C6-4` extended `Thm S26-C2-3` verbatim to `Q(9/16)` (`pin = 0.386788^n`, `{L_a = 0} = {Y_2 = 0}`), discovered `EF [5,3]_7` is 100% pointwise $a_*$-quiet (`0/49` overloads!), and confirmed the genuine $C_7$-vs-$C_5$ `0/19`-parity sign flip even at matched $A_2 = 2.246980$ (`C5_d4_I5xI5: kap3 = -0.138`). Cycle 7 targets an exponentially tight tensorizing 3-/4-word inequality that passes Gate `G1` at `(C_5, 5/8)` and uses `0/19` positive-triple parity + `P_Y <= \alpha^{-1} U` to upper-bound $|T_{\mathcal{Z}}^{(3)}(C)| < 3/4$.
+     8. **1-Word / 2-Term Radial `V - V = V` $\mathbb{F}_7^*$-Delsarte LP & Single-Shell $\mathcal{M}_2(V)$ Bounds:** Sealed across `n = 4..14` (`Thm S26-C6-2`) and even at super-GV distances `(0.50, 0.30)` (`Thm S26-C7-5(B)`): closing `Barrier O1-2` requires attacking $\mathcal{M}_6(V)$ directly via 3-block tilted PL / Edmonds dense-swap.
+   - *Newly Closed in Stage 26 Cycle 7 Endgame (`48/48 ALL_PASS` — `Thm S26-C7-5(C)` & Forge 2):*
+     9. **Support-Only 4-Body Bipartite-PSD SDPs (`Star-27`, `Matching-59`):** Zero-warning Clarabel Dual PSD certificate on $\mathbf{1}^\perp$ proves $c_{\mathrm{opt}} = 0$ on both $C_5$ and $C_7$ (indefinite rank-2 $B_0$ for $K^{\otimes 3}$).
+     10. **Single-Observer Two-Kernel Ratios `R_q(a, b)` & `H(X|Y)` Pinch (`Blueprint 2-A`):** Visible-ball $P_3^{\boxtimes n}$ Kraft ceiling (`1.6188^n > 1.3631^n, 1.3428^n`) and Forge 2's closed-form `5/8`-quiet $C_5$ family `C_0(k)` up to `d = 206` (`rate = 2.218666 = 99.84%` of `20/9`, `R_2 = 98.02%` of ceiling, `kap3 = +2.96e15`, `cov/s2 = +0.2613`) seal all single-observer real-space ratio/sign bounds.
+     11. **Pure-Zero-Face `{0, +-3}^n` Checkerboard Parity (`Blueprint 2-B`):** Generalized sign lock `(-1)^{c_2+c_3}` holds on `13/13` Forge 2 $C_7$ quiet codes, YET vanishes identically (`0.000%`) on `EF[5,3]_7` and decays `81.3% -> 6.4%` (`d = 3..6`) on disordered $C_7$ (`99.93%` of `T3_Z` on `C7_ILS_d6_M675` lives on `mix1`!).
+   - *How to break it (Cycle 8 `NL-2` Pivot):* Exit single-observer balls, support-only cones, and pure `{0, +-3}^n` splits completely — attack either **global $\{0,1\}$-convolution phase rigidity across `mix1`** (for $T_{\mathcal{Z}}^{(3)}(C)$, stress-tested against `C0_I5k_d206`, `Lin_C5_58_[13,6]_5`, and `EF[5,3]_7`), or genuinely **non-conic asymptotic spectrum / Strassen–Zuiddam-style multiplicative functionals** $\Phi \in \Delta(\mathcal{G})$ in the `W32.3` window.
 
 ### 2.2 Lower-Bound Obstructions (Why Every Prior Construction Stalled at $\le 3.2588400662$)
 
@@ -86,22 +90,23 @@ Across 34 campaigns, every sealed approach failed because of a concrete structur
 
 ---
 
-## 3. Active Stage 26 Breakthrough Vectors (Updated Post-Fused-Cycle-6 Audit)
+## 3. Active Stage 26 Breakthrough Vectors (Updated Post-Cycle-7 Audit)
 
-### Frontier U-A — Non-Conic, Non-Fitting Functional $\Phi \in \Delta(\mathcal{G})$ (`Thm S26-A1` + `Thm S26-C2-O3`)
-- **Audited Seals (`Thm S26-A1` + `Thm S26-C2-O3`):** Sealed across 6 non-conic matrix/Choi/Vrana classes + 4 `k=2, r=11` co-normal target families. Deprioritized unless a genuinely new combinatorial construction outside all 10 sealed families emerges.
+### Frontier U-B1 — Closing Deterministic `Theta_lin(C_7) < vartheta(C_7)` & `100%` of Edge-Tolerant `NL-1` (WITHIN REACH — Cycle 8 Option 8-A!)
+- **PROVED IN CYCLE 7 (`Thm S26-C7-1..5(A)`, `48/48 ALL_PASS`):**
+  1. **`Thm S26-C7-1`:** Dual-Poisson `s_dual` + 3-factor Hierarchical Multinomial Krawtchouk-Square independently certified **all `8/8` continuous 3-simplex `iv(50)` regimes `< 1`**: **`below_GV_0.224 <= 0.999818`** (audit `0.999900`, `34,967` boxes — `0.01324` below GV!), `below_GV_0.235 <= 0.971772` (`4.94x` margin, `10.99x` col-peeling!), and **`primal_only_0.300 <= 0.991958`** (**ZERO dual-distance assumption**!).
+  2. **`Thm S26-C7-4` (Defect-Tolerant Krawtchouk-Square):** Elementary finite-$N$ proof (`lam(0.224) <= 0.366585`) **unconditionally closes `IntermedSparseRat`** ($M = S_2^{-1} S_1$, $K = \alpha d$) even when $\dim(U_{\mathrm{low}}) = d$ — squeezing `Conj C6-A2` down to ONLY dense matrices with **exponentially dense low-weight subcodes on BOTH primal AND dual sides** ($B_w \gtrsim 2.1^w$ for $w \le 0.45 d$).
+  3. **`Thm S26-C7-2` & `S26-C7-3`:** Certified weighted shortening `2.0263^s`, `2.2253x` col/row stability `2.3976^s`, RREF light-subspace kill `(5/7)^{d-s'}` / `0.5866^{d-s}`, block-triangular submultiplicativity, and `49^s`-sharper **Fourier-Bridge Shrinkage** flipping `7/7` dense bridges (`d = 12..20`) to `< 1`.
+  4. **`Thm S26-C7-5(A)`:** `d = 4` **Bipartite `(L, R)` 4-Class MacWilliams LP** shattered generic `1.2207 -> 1.0000` EXACT at `d_min = 2` (proving the generic $[2d, d]_7$ `0.0543` floor is purely an artifact of ignoring the graph-code bipartition $C_M = \{(z, Mz)\}$!).
+- **Cycle 8 Option 8-A Targets:**
+  - **Track 1a (Close the Final Corner of `Conj C6-A2`):** Lift `Thm S26-C7-5(A)`'s Bipartite `(L, R)` MacWilliams LP to a **continuous asymptotic Bipartite `(L, R)` Krawtchouk-Square / Bipartite Subcode Peeling theorem** killing exponentially dense low-weight subcodes ($B_w \gtrsim 2.1^w$) on both sides!
+  - **Track 1b (Close `Barrier O1-2`'s `11.76%` Interior Island):** Bypass 1-word $\mathcal{M}_2(V)$ completely (sealed by `Thm S26-C7-5(B)`) and close the remaining `11.76%` of $\Delta_2$ directly via **3-block tilted Prékopa–Leindler / Edmonds 2-column dense-swap on $\mathcal{M}_6(H)$**!
 
-### Frontier U-B — Complete Nonlinear `NL-1 + NL-2` Directly on $C_7^{\boxtimes n}$ (PRIMARY ENDGAME!)
-1. **Closing Deterministic `Theta_lin(C_7) < vartheta(C_7)` & `100%` of Edge-Tolerant `NL-1` (DOWN TO ONE NARROW BAND $0 < \delta < 0.235$!):**
-   - **PROVED IN FUSED CYCLE 6 (`Thm S26-C6-3`, `7/7` LANDMARK AIRTIGHT):** Continuous 3-simplex `mpmath.iv(50)` branch-and-bound + Krawtchouk-Square + Complete-Composition Plotkin–Johnson + 5-line Riccati certifies $F_{\mathrm{shift}}(M;b) \le F(M) \le \mathrm{poly}(d)\gamma(\delta)^d$ with **ZERO $\Delta$/$K$ caps**, piercing `Barrier O1-1` **strictly below 7-ary Gilbert–Varshamov $\delta_{\mathrm{GV}} = 0.23724016$** (`below_GV_0.235: <= 0.994220` [audit `0.997066`], `primal_only_0.350: <= 0.888278` with ZERO dual assumption!), sealing `1 - o(1)` of all dense $M \in \mathrm{GL}_d(\mathbb{F}_7)$!
-   - **PROVED IN FUSED CYCLE 6 (`Thm S26-C6-1`, `4/4` AIRTIGHT):** 1-line Poisson summation proves $\max_b F_{\mathrm{shift}}(M;b) = F(M) \implies F(M_0+E) \le 7^{\mathrm{rank}(E)} F(M_0)$ universally, AND certifies $\alpha=1/2, \lambda=1/(\Delta+1)$ optimal (`1.31x–2.14x` boost, `s < 0.019103 m/\Delta`).
-   - **Cycle 7 Option 1 (Close the Narrow Band $0 < \delta < 0.235$ in `Conj C6-A2`):** Combine iterative dual-code shortening / low-weight row peeling into `Thm S26-C6-1` + Rank-$s$ stability $F(M_0+E) \le 7^s F(M_0)$ until residual distance reaches $\ge 0.235$, AND higher-degree complete-composition / 2-subset Krawtchouk-Square to push $\delta_{\mathrm{crit}}$ even further below `0.235` toward `0.15`!
-2. **Cracking Disordered `NL-2` Directly ($\Theta(C_7) < 56/17 < \vartheta(C_7)$ — Cycle 7 Option 2):**
-   - **PROVED IN FUSED CYCLE 6 (`Thm S26-C6-4`, `10/10` AIRTIGHT):** Refuted BOTH ordered & symmetrized 3-word quiet extensions of Astra6.2's `PAIR_LP` (`238/243`) in all $n \ge 1$, extended `Thm S26-C2-3` verbatim to `Q(9/16)`, discovered **`EF [5,3]_7` is 100% pointwise $a_*$-quiet (`0/49` overloads!)**, and confirmed the matched-$A_2$ `C_5`-vs-`C_7` `0/19`-parity sign flip (`kap3 < -0.10` on $C_5$ vs $\ge 0$ on $C_7$).
-   - **Cycle 7 Option 2:** Build an exponentially tight tensorizing 3-/4-word inequality that passes Gate `G1` at `(C_5, a = 5/8)` (unlike finite-$n$ free 3-word LP!) and couples `0/19` positive-triple parity ($\hat{\psi}_2(\pm 2) = 0$) + pointwise quietness (`P_Y <= \alpha^{-1} U`) to upper-bound $|T_{\mathcal{Z}}^{(3)}(C)| < 3/4$.
+### Frontier U-B2 / U-A — True Nonlinear `NL-2` / Non-Conic Spectrum (Cycle 8 Option 8-B)
+- With single-observer ratios, support-only 4-body PSD cones, and pure `{0, +-3}^n` checkerboard splits all certified sealed (`Thm S26-C7-5(C)` & `C_0(k)` up to `d = 206`), Cycle 8 Option 8-B pivots cleanly to **global $\{0,1\}$-convolution phase rigidity across `mix1`** OR genuinely **non-conic asymptotic spectrum functionals** $\Phi \in \Delta(\mathcal{G})$ in the `W32.3` window, gated immediately against `C0_I5k_d206`, `Lin_C5_58_[13,6]_5`, and `EF[5,3]_7`.
 
 ### Frontier L-A & L-B — Defensive Standby (`<= 5%` Budget, `Vast.ai = NO-GO`)
-- Between Cycles 1–2, Astra6.2 Cycles 3–5, and Fused Cycle 6, every known finite/algebraic non-5D primal construction family is quantitatively sealed well below `3.258840750759`. Keep Primal on `<= 5%` defensive standby unless a genuinely new infinite-dimensional group/algebraic breakthrough bypasses all sealed walls.
+- Forge 2 added new `9/16`-quiet record `Lin_C7_916_[7,4]_7` (`3.040277`, `defensive_alert = FALSE`). Keep Primal on defensive standby / Adversarial Witness Forge unless a genuinely new infinite-dimensional group/algebraic construction breaks all sealed walls.
 
 ---
 
