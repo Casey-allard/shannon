@@ -26,6 +26,7 @@ def main():
     parser.add_argument('lean_bin', type=Path, help='directory containing Lean 4.32.2 and leanchecker')
     parser.add_argument('build', type=Path, help='isolated build directory')
     parser.add_argument('--roles', type=Path)
+    parser.add_argument('--namespace', default='Mixed700')
     args = parser.parse_args()
     t0 = time.monotonic()
     b = args.build.resolve()
@@ -46,6 +47,14 @@ def main():
     if args.roles:
         terminal += ['--roles', args.roles]
     subprocess.run(terminal, check=True)
+    if not re.fullmatch(r'[A-Z][A-Za-z0-9_]*', args.namespace):
+        raise ValueError('Expected one capitalized Lean namespace identifier')
+    if args.namespace != 'Mixed700':
+        for file in ['MixedNumbers.lean', 'MixedTerminal.lean']:
+            path = b / file
+            src = re.sub(r'^(namespace |end )Mixed700\b', lambda m: m[1]+args.namespace, path.read_text(), flags=re.M)
+            path.write_text(src)
+    expected = {name.replace('Mixed700.', args.namespace+'.', 1): axs for name, axs in EXPECTED.items()}
     result = {'lean': version, 'M': json.loads(arithmetic.read_text())['M'], 'modules': {}, 'axioms': {}}
     for name in ['MixedNumbers', 'Geometry', 'TerminalGrammar', 'MixedTerminal']:
         source = b / (name + '.lean')
@@ -60,7 +69,7 @@ def main():
             for claim, deps in re.findall(r"'([^']+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", p.stdout):
                 result['axioms'][claim] = deps.split(', ') if deps else []
         result['modules'][name] = {**stamps, 'sourceSHA256': hashlib.sha256(source.read_bytes()).hexdigest()}
-    if result['axioms'] != EXPECTED:
+    if result['axioms'] != expected:
         raise ValueError(f'Unexpected transitive axiom inventory: {result["axioms"]}')
     result['totalSeconds'] = round(time.monotonic()-t0, 2)
     (b / 'report.json').write_text(json.dumps(result, indent=2) + '\n')

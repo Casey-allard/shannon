@@ -115,6 +115,22 @@ $$|\widehat p(s)|\le (7/r_n-2)/|1+e^{2\pi i s/7}|\qquad(s\ne0).$$
 
 These bounds apply to maximizing codes in the selected dimensions. They exclude padding and constrain the Fourier coefficient of the *indicator* in the projected low modes. They neither control $W$ nor imply exponentially decaying $L(W)$ for maximizers. A revised test should bound the signed low-support pairing directly using these marginals, control the complementary frequencies uniformly, and account for record maximizers in both energy regimes.
 
+Averaging the marginal $p_B$ over translations of the binary clique $\{0,1\}^B$ gives the probability vector $q_B=p_B*\mathrm{Unif}(\{0,1\}^B)$ with maximum at most $\alpha_{n-b}/(2^b M)$, where $\alpha_j=\alpha(C_7^{\boxtimes j})$ and $\alpha_0=1$. Parseval and $\sum q_B^2\le \max q_B$ give
+
+$$\sum_{k\ne0}|\widehat p_B(k)|^2\prod_{j\in B}\cos^2(\pi k_j/7)
+\le 7^b\alpha_{n-b}/(2^b M)-1\le (7/(2r_n))^b-1.$$
+
+The first inequality applies to any independent code. The second uses the strict record. For $b=n$ the first bound is exact, since every translated binary cube contains zero or one word. In the bundled 33-word code, the left side for $b=1,2$ is at most $0.005969,0.040519$ across all choices of $B$, respectively. The sharper finite right sides are $70/66-1$ and $147/132-1$.
+
+There is a corresponding signed-pairing estimate independent of the global defect. For $j=|\operatorname{supp}\xi|\le b$, let $v_{n,b}(j)=\binom{n-j}{b-j}/\binom nb$, the probability that a uniform $b$-coordinate subset contains the support, and put $c(\xi)=\prod_i\cos^2(\pi\xi_i/7)$. Averaging the marginal inequality gives an upper bound $H_b=7^b\alpha_{n-b}/(2^bM)-1$ on $\sum_{1\le j\le b} v_{n,b}(j)c(\xi)|\widehat f(\xi)/M|^2$, where the sum runs over those frequencies. Hence
+
+$$\left|\sum_{\substack{\xi\in\mathcal A^*\\|\operatorname{supp}\xi|\le b}}
+\frac{\overline{\widehat f(\xi)}}M\frac{\widehat W(\xi)}N\right|^2
+\le H_b\sum_{\substack{\xi\in\mathcal A^*\\|\operatorname{supp}\xi|\le b}}
+\frac{|\widehat W(\xi)/N|^2}{v_{n,b}(|\operatorname{supp}\xi|)\,c(\xi)}.$$
+
+For fixed $b$, $H_b$ is bounded along the record subsequence. The reciprocal inclusion probabilities may grow with $n$. Controlling this dual sum, or obtaining a sharper estimate retaining signs, remains an open step.
+
 Rev 6 leaves open a uniform bound on $T_{\mathcal Z}^{(3)}$ in the low-additive-energy regime, together with control of $T_{\mathcal A^*}^{(3)}$. The exact fixed-energy pair above tests any proposed bound derived from the power spectrum. For a finite follow-up, construct globally consistent nonnegative symmetric three- and four-point counts extending the W21.3 interior pair and couple them to local cubic moments. Three points determine $\kappa_3$ and the sum $T$ through pinning. The split between $T_{\mathcal A^*}^{(3)}$ and $T_{\mathcal Z}^{(3)}$ generally requires four. Prior [Gen 10 rooted three-point blocks](../../upper_attack_v6/gen10/spectrum/gen10_proposal.md) allow zero distinct triples in certain PSD sectors. Impose the full marginal $\sum_v T_3(u,v)=M R(u)$ for $T_3(u,v)=\sum_x f(x)f(x+u)f(x+v)$ and the analogous marginal linking four-point counts to $T_3$. The homometric pair provides two exact unit tests with opposite orderings of the total coupling. A strict finite obstruction would still require a separate argument uniform in block length.
 
 Run the [checker](verify_cycle2_mixed_cubic.py) from the repository root with `python3 research/stage26_theta_c7/dual/verify_cycle2_mixed_cubic.py`. The homometric polynomial and independence checks use integer arithmetic. The calibration table uses floating point.

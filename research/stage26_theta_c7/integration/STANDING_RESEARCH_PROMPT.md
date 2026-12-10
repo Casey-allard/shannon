@@ -12,9 +12,9 @@
 >
 > Keep one live checkpoint containing the actual strongest interval, source hashes, failed implications, the best next test and a decision on resource use. Run affordable local discriminators immediately. Seek separate authorization for paid computation or public submission. Close a route only within the assumptions or search space the evidence covers.
 
-## Suggested Codex Goal
+## Active Codex Goal
 
-For a persistent exact-solution goal, use the first sentence below as the objective and the rest as the acceptance test.
+The user activated the persistent exact-solution goal on December 10, 2026. The first sentence gives the objective and the rest gives the acceptance test.
 
 > Determine the unrestricted Shannon capacity of the seven-cycle. Complete the goal when a specified value has a proof of achievability and a matching all-power or asymptotic converse, with independent review of both. Preserve certified improvements to either bound as intermediate checkpoints. Resume from the latest research decision and change methods when a discriminator fails.
 

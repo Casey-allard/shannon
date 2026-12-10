@@ -2,9 +2,11 @@
 
 The strongest audited construction has
 
-$$3.258840750499006377651695167198 < M^{1/700} < 3.258840750499006377651695167199.$$
+$$3.258840750499041103495688991451 < M^{1/700} < 3.258840750499041103495688991452.$$
 
-The row-level minimum-cut selection has 106,081,069 side-row pairs at widths 3 through 9. The replay derives its 425 physical family states and proves separation for every pair of the 22,001 terminal rectangles. The construction therefore gives **Θ(C₇) > 3.258840750499006377651695167198**. The mask file has SHA-256 `6749e9c7a5606ccc428c1fde0fece94218d2faecfd84c29b454dc4f20ff4e29e`. [Exact cardinality and side counts](mincut-books.json) · [Minimum-cut selections](../../primal/mixed700/mincut_masks.json)
+The strongest construction changes a single horizontal width-seven book in three instructions. Its replay derives 427 physical family states, checks 107,078,647 pairs of side rows and proves separation for every pair of the 22,001 terminal rectangles. It gives **Θ(C₇) > 3.258840750499041103495688991451**. The role mask has SHA-256 `e31743c630c108f7906f59c1bb2f9151ab919610a81a306705f9127550ce5abc`. [Exact cardinality and side counts](role-mincut-books.json) · [Role selection](../../primal/mixed700/role_mincut_masks.json)
+
+The shared-book minimum-cut selection has 106,081,069 side-row pairs at widths 3 through 9. The replay derives its 425 physical family states and proves separation for every pair of the 22,001 terminal rectangles. Its exact root lies strictly between `3.258840750499006377651695167198` and `3.258840750499006377651695167199`. The shared mask file has SHA-256 `6749e9c7a5606ccc428c1fde0fece94218d2faecfd84c29b454dc4f20ff4e29e`. [Exact cardinality and side counts](mincut-books.json) · [Minimum-cut selections](../../primal/mixed700/mincut_masks.json)
 
 ## Earlier constructions
 
@@ -48,6 +50,10 @@ Use Python 3.10 or later, the pinned Ahmed checkout at `312ee77f931dfef8236a60d6
 Run the following from this directory, substituting your checkout paths.
 
 ```sh
+python -I replay.py /path/to/ahmed /path/to/sparks \
+    --selection ../../primal/mixed700/mincut_masks.json \
+    --roles ../../primal/mixed700/role_mincut_masks.json \
+    --lower 3258840750499041103495688991451
 python -I replay.py /path/to/ahmed /path/to/sparks \
     --selection ../../primal/mixed700/mincut_masks.json \
     --lower 3258840750499006377651695167198

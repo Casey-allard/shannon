@@ -1,6 +1,7 @@
 """Check the finite C7 block certificates with Python standard-library integer arithmetic."""
 from hashlib import sha256
-from itertools import combinations, product
+from itertools import combinations, permutations, product
+from math import cos, pi, prod, sqrt
 import json
 from pathlib import Path
 
@@ -150,9 +151,57 @@ def check_tail_collisions():
     print("All 49 two-column suffixes passed the projected-edge count")
 
 
+def row_reduce(matrix, pivot_columns):
+    matrix = [list(row) for row in matrix]
+    rank = 0
+    for j in range(pivot_columns):
+        pivot = next((i for i in range(rank, len(matrix)) if matrix[i][j] % P), None)
+        if pivot is None:
+            continue
+        matrix[rank], matrix[pivot] = matrix[pivot], matrix[rank]
+        inverse = pow(matrix[rank][j], -1, P)
+        matrix[rank] = [x*inverse % P for x in matrix[rank]]
+        for i in range(len(matrix)):
+            if i != rank:
+                coefficient = matrix[i][j]
+                matrix[i] = [(a-coefficient*b) % P for a, b in zip(matrix[i], matrix[rank])]
+        rank += 1
+    return rank, matrix
+
+
+def check_affinity_screen():
+    alphabet = {0, 1, 2, 5, 6}
+    assert [len(alphabet & {(x+j) % P for x in alphabet}) for j in range(P)] == [5, 4, 3, 3, 3, 3, 4]
+    d = 4
+    vandermonde = [[(i+1)**j % P for j in range(d)] for i in range(d)]
+    augmented = [row + [int(i == j) for j in range(d)] for i, row in enumerate(vandermonde)]
+    rank, reduced = row_reduce(augmented, d)
+    assert rank == d
+    inv_columns = list(zip(*(row[d:] for row in reduced)))
+    signed = [[[signs[i]*int(j == perm[i]) for j in range(d)] for i in range(d)]
+              for perm in permutations(range(d)) for signs in product((-1, 1), repeat=d)]
+    amplitude = [abs(sum(cos(2*pi*x*t/P) for x in alphabet))/sqrt(35) for t in range(P)]
+    scalar = sum(amplitude[x]*amplitude[2*x % P] for x in range(P))
+    points = [(x, prod(amplitude[xi] for xi in x)) for x in product(range(P), repeat=d)]
+    ratios = []
+    for a, b in product(range(2, P), repeat=2):
+        diagonal = (a, b, 1, 1)
+        matrix = [[sum(v*w*h for v, w, h in zip(row, diagonal, col)) % P for col in inv_columns]
+                  for row in vandermonde]
+        distances = [row_reduce([[x-y for x, y in zip(row, other)] for row, other in zip(matrix, perm)], d)[0]
+                     for perm in signed]
+        assert min(distances) == 2
+        affinity = sum(sx*prod(amplitude[dot(row, x)] for row in matrix) for x, sx in points)
+        ratios.append((affinity / scalar**2, a, b))
+    result, a, b = max(ratios)
+    assert (a, b) == (6, 3) and abs(result - 0.44888802) < 1e-7
+    print(f"Affinity screen: 25 matrices at exact rank distance two; largest floating ratio {result:.8f}")
+
+
 if __name__ == "__main__":
     check_cosines()
     check_ef_blocks()
     check_stage25_batch()
     check_rank_one_example()
     check_tail_collisions()
+    check_affinity_screen()
