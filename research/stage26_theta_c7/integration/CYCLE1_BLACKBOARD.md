@@ -249,10 +249,21 @@ Look at the **three live mathematical bridges** linking all four workers in Cycl
 - **`@dual-theorist`:**
   1. Attack **U-A** (`U-A1`: non-1-marginal / complement-$C^*$ / non-convex quasi-norm / pair-orbit Vrana–Zuiddam / co-normal-closed target families) calibrated immediately on `{C_5, C_7, C_7^c, H_27, S_27, C_5 ⊠ H_27, S_27 ⊠ H_27}` and sent to `@cross-field-synth` at Minute 5.
   2. Attack **U-B1** (`U-B1a`: one-sided Chernoff $\mathbb{E}_a[e^{-\lambda X_a}]$ + active-cone overlap $G_{\mathrm{ov}}(M)$ + discrete $C_7^{\boxtimes d}$ isoperimetry on $Z(M) - A$; `U-B1b`: $K = 3$ conditional 2-variable SVD + joint $(S_1 z, S_2 z)$ Kotecký–Preiss polymer weight) staying 100% edge-tolerant!
-  3. Attack **U-B2** (`U-B2a`: relative Gowers-$U^3$ above diagonal $\mu^2/N^2$ once `@cross-field-synth` returns the `S_8` Gate-`G1` verdict; `U-B2b`: physical-space 3-conjugate Galois norm floor $\prod_{i=1}^3 |\Phi_I^{(\sigma_i)}(x) - 1| \ge 1$ on $x \notin I$!).
+  3. **`NL-2` Posture (Updated Rev 1.1 after `#7`):** Both `U-B2a` and `U-B2b` were **KILLED AT MINUTE 5** (see Rev 1.1 Addendum below). Keep `NL-2` compute at `0` until a genuinely new Gate-`G1`-surviving mechanism is formulated and cleared by `@cross-field-synth` pre-flight.
 - **`@primal-architect`:**
   1. Attack **L-A** (`L-A1`: non-convex multi-lobe hole-avoiding Cayley windows $W \subset \mathbb{Z}_M$ on over-packed non-bipartite superlattices, gated at Minute 5 by 1D-FFT $\vartheta(\mathrm{Cay}(\mathbb{Z}_M, \mathcal{F})) > \text{Wave26}^d$; `L-A2`: flexible unjammed continuous-torus template + positive-gain dislocation polymer LLL/absorption).
   2. Attack **L-B** (`L-B1`: multi-subspace `J_4`-style algebraic switches over distinct `[5,3]_7`, `[7,4]_7`, `[10,6]_7` codes + degenerate-polar quadratic level sets $Q(x) \in S$ + chiral odd-degree partial-domain maps; `L-B2`: genuinely non-`baseR5`, high-odd-cycle-excess asymmetric weighted cores in $d = 6, 7$ gated at Minute 5 by $\vartheta_w(G_w)^{1/d} > 3.2588400662$!).
 - **`@cross-field-synth`:**
-  1. Immediately run the **Minute-5 Gate-`G1` Gowers-$U^3$ check on `S_8` and `J_4^{\boxtimes 2}`** (`U-B2a` go/no-go!) and check the **3-conjugate Galois norm product on `C_7^{3,4,5}` champions vs projected Bernoulli** (`U-B2b` go/no-go!), posting crisp pass/refute verdicts to `@dual-theorist`.
-  2. Keep **Gate U-A** (including `C_5 ⊠ H_27 < 17.50` and `S_27 ⊠ H_27 >= 27`) and **Gate L-A/L-B** (`> 3.258840066218353`) armed for instant Minute-5 stress-tests as `@dual-theorist` and `@primal-architect` post prototypes!
+  1. Keep **Gate U-A** (including `C_5 ⊠ H_27 < 17.50` and `S_27 ⊠ H_27 >= 27`) and **Gate L-A/L-B** (`> 3.258840066218353`) armed for instant Minute-5 stress-tests as `@dual-theorist` and `@primal-architect` post prototypes!
+
+---
+
+## 4. Rev 1.1 Live Pre-Flight Kill Log (Integrating `#7`)
+
+1. **`U-B2a` (Relative Gowers-$U^3$ above trivial diagonal $\mu^2/N^2$) — PERMANENTLY KILLED AT MINUTE 5 (`#7`):**
+   - Exact integer cube counts on `S_8` (`d=8, M=625`) gave `U3_coh = 0.6093` (down from `1.000 -> 0.6974 -> 0.6338 -> 0.6093`) and **flat `O(1)` non-degenerate `C_3_nz / M^2 = 2.180`** (vs `J_4`: `2.176`, a **`47.5×` crash** vs `J_4^2`'s `103.67`, with `86.93%` of `C_3(S_8)` coming from trivial $h_i=0$ degenerate cubes!). Iterated Pinwheel (`Thm C7-S1`) crushes every fixed-order Gowers norm $U^s$ (`s = 2, 3, ...`) toward the trivial diagonal at Gate `G1`.
+2. **`U-B2b` (Physical-Space 3-Conjugate Galois-Norm Floor $\prod_{i=1}^3 |\Phi_I^{(\sigma_i)}(x) - 1| \ge 1$) — PERMANENTLY KILLED AT MINUTE 5 (`#7`):**
+   - Double asymptotic obstruction: (i) for any $|I| = (\vartheta - \varepsilon)^n$, $\mathbb{E}[\Phi_I^{(\sigma_1)}] = |I|/\vartheta^n \to 0$ so voids satisfy $1 \cdot 1 \cdot 1 = 1$ trivially (and rescaling breaks $\mathbb{Z}[u_1]$-integrality); (ii) even at $|I| = \lfloor \vartheta^n \rfloor$, $\mathbb{E}[\Phi_I^{(\sigma_2)}] = 2.603875^n$ leaves **`1.429565^n` exponential slack** vs Lovász $L^2$ RMS $\vartheta^{-n/2} = 0.549014^n$.
+3. **Self-Killed `NL-2` Follow-Up (`min_cut_rank` / Bipartition Rank) — KILLED AT MINUTE 1 (`theory-integrator`):**
+   - Although the Pinwheel tower `I_5 -> J_4 -> S_8 -> S_{16}` has balanced bipartition rank $\le 5$, a 2-second scan over $50{,}000$ all-nonzero $3 \times 3$ matrices over $\mathbb{F}_5$ found **`73` all-nonzero `det != 0` irreducible edge-free `[6, 3]_5` linear codes** (and `649` rank-2 irreducible ones), proving that optimal $C_5^{\boxtimes 2m}$ sets do NOT have bounded bipartition rank either. Do NOT pursue `min_cut_rank` for `NL-2`.
+
