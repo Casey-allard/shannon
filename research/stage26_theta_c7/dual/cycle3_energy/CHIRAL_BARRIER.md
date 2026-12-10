@@ -1,0 +1,23 @@
+# A quantitative energy barrier between the two optimal square phases
+
+For a probability vector $p$ on $\mathbb Z_7^2$, let $W_{uv}$ equal one when $u,v$ are confusable, including equality. Write $E(p)=p^\mathsf T Wp$. Its minimum is $1/10$. Let $D$ be the symmetric difference of the adjacency matrices for offsets $\pm(1,2)$ and $\pm(1,-2)$, and put $F(p)=p^\mathsf T Dp$. For the uniform measure $U$ on a ten-word independent set, the exhaustive integer square classification gives $F(U)\in\{.10,.12\}$ in one phase and $F(U)\in\{-.12,-.10\}$ in the other. Within each such set, the signed local count $10(DU)_v$ lies entirely in $\{0,1,2\}$ or entirely in $\{0,-1,-2\}$. Opposite-phase ten-sets have at least fourteen ordered cross-confusions. [Independent enumeration](../../synth/cycle3_deformation/result.json)
+
+**Theorem.** $F(p)=0$ implies $E(p)>1001/10000$. In particular the least possible peak energy along a continuous path between uniform opposite-phase maxima is greater than $1001/10000$ and at most $1/9$. Direct straight interpolation has best peak $3/25$. The subsequent negative-plane argument proves that the path minimax value is exactly $1/9$. The rounding estimate below concerns the full zero set of this specific statistic. [Exact nonlinear barrier](EXACT_BARRIER.md)
+
+**Unbiased rounding.** If distinct supported letters $u,v$ are confusable, transfer their combined mass to one of them, choosing each with probability proportional to its current mass. This preserves the vector in expectation. Along the transfer segment, $E$ is affine because $W_{uu}+W_{vv}-2W_{uv}=0$. The same holds for $F$ because the diagonal and the entry $D_{uv}$ vanish. Repeating at most 48 merges gives a random probability vector $Q$ with independent support, preserving $p$, $E(p)$ and $F(p)$ in expectation. In particular $E(Q)=\|Q\|_2^2$.
+
+Suppose $F(p)=0$ and $\delta=E(p)-1/10\le10^{-4}$. Write $b$ for the chance the rounded support has at most nine words, and $g=1-b$. Such a support costs at least $1/9$ by Cauchy–Schwarz, hence $b\le90\delta\le.009$. On the good ten-word outcomes, let $U$ be uniform on the support and $e=Q-U$. Then $\|e\|_2^2=E(Q)-1/10$, so $\mathbb E[1_{\rm good}\|e\|_2^2]\le\delta$.
+
+**Both phases occur with positive probability.** On good outcomes, the range of $DU$ on the support of $e$ has width at most $.2$. Since $\sum e_v=0$, this yields $2|e^\mathsf T DU|\le.2\|e\|_1\le.2\sqrt{10}\|e\|_2$. The symmetric $D$ has absolute row sum four. Thus the expected good-event error $|F(Q)-F(U)|$ is at most $.2\sqrt{10\delta}+4\delta$. On bad outcomes $|F(Q)|\le1$ because every entry of $D$ lies in $[-1,1]$. It follows that $|\mathbb E[1_{\rm good}F(U)]|\le.009+.0064+.0004=.0158$, using $\sqrt{10}<3.2$. If the two good phase probabilities are $g_+,g_-$, the magnitudes $.10$ to $.12$ now give
+
+$$\min(g_+,g_-)\ge(.10g-.0158)/.22>1/3.$$
+
+The greater probability is at least $g/2\ge.495$, so $g_+g_->.165$.
+
+**Cross-collision cost.** Take two independent rounded draws $Q,Q'$. Then $E(p)=\mathbb E[Q^\mathsf T WQ']$. A uniform ten-set $U'$ has every coordinate of $WU'$ in $[.1,.4]$. The lower endpoint follows from maximality. For the upper endpoint, a closed $3\times3$ neighborhood splits into four cliques. Therefore on good outcomes $|e^\mathsf T WU'|\le.15\sqrt{10}\|e\|_2$. The term with two errors satisfies $|e^\mathsf T We'|\le\tfrac12\|e\|_1\|e'\|_1\le5\|e\|_2\|e'\|_2$. Indeed the positive and negative parts of each error have equal mass, and $W$ takes values in $[0,1]$. Each of the positive and negative contributions is at most $\|e\|_1\|e'\|_1/2$.
+
+Every pair of uniform ten-sets has cross energy at least $.10$ by maximality, increasing to at least $.14$ for opposite phases. Keeping only good–good draws, the two linear errors and the quadratic error give
+
+$$E(p)\ \ge\ .10g^2+.08g_+g_--.3\sqrt{10\delta}-5\delta\ >\ .10(.99)^2+.08(.165)-.0096-.0005=.10111.$$
+
+This contradicts $E(p)\le.1001$. All decimal numbers in the inequalities are terminating rationals. Continuity of $F$ forces every path between opposite uniform phases to visit $F=0$. The same holds for a path between arbitrary ground distributions in the two phases: each product-of-simplices ground distribution is the expected uniform word measure obtained by independently sampling one letter per occupied clique, and the absence of within-clique stencil terms shows that its $F$ is the average of the appropriate uniform ten-set scores. The vacancy path of three unit moves attains peak at most $1/9$. The minimax lower endpoint is strict since the compact zero set of $F$ has an attained minimum. [Exact three-slide path and swap connectivity](../../synth/cycle3_deformation/result.json)

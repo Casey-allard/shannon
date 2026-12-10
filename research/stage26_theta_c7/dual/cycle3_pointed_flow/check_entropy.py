@@ -16,7 +16,36 @@ def occupied(code):
     return cells
 
 
+def private_load(code, q):
+    weights = Fraction(0)
+    for x,y in product(code,repeat=2):
+        delta = [(a-b)%q for a,b in zip(x,y,strict=True)]
+        separated = sum(d not in (0,1,q-1) for d in delta)
+        if x != y:
+            assert separated
+        if separated == 1:
+            h = sum(d in (1,q-1) for d in delta)
+            weights += Fraction(1,2**h)
+    return weights / len(code)
+
+
+def check_feedback():
+    # A random linear shear makes every difference of distinct prefixes uniform
+    # in the one-dimensional quotient by the graph of the slope-two map.
+    for q in (5,7):
+        base = [(i,2*i%q) for i in range(q)]
+        load = private_load(base,q)
+        feedback = []
+        for slope in range(q):
+            code = [(i,j,u,(v+slope*i)%q) for i,j in base for u,v in base]
+            feedback.append(private_load(code,q))
+        mean = sum(feedback) / q
+        assert mean == load * (1+Fraction(4,q))
+        print(f'C{q} two-block private load, exact mean across shears',mean)
+
+
 def main():
+    check_feedback()
     square = [(7*k//10%7,21*k//10%7) for k in range(10)]
     cells = occupied(square)
     counts = Counter(((x+i)%7,(y+j)%7) for x,y in cells

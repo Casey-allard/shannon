@@ -1,0 +1,24 @@
+# Seven positions, one of each symbol, and cyclic transport
+
+There is a geometric interpretation of a checksum in a balanced code. The zero-total words form the torus $A_{n-1}/7A_{n-1}$, where $A_{n-1}=\{u\in\mathbb Z^n:\sum u_i=0\}$. Reduction modulo seven gives this identification. Any zero-total residue vector can be lifted to an integer vector of sum zero by adjusting a single coordinate by a multiple of seven. Within the torus a confusable pair differs by a vector $\delta\in\{-1,0,1\}^n$ with integer sum a multiple of seven. At widths below seven only sum zero is possible. At width seven the first two winding steps appear, with every entry $+1$ or every entry $-1$. This gives the two degree-seven terms in the fixed-sum row count. [Layer calculation](SUM_LAYERS.md)
+
+When each word has the same symbol counts, winding also has an observable flow interpretation. For a confusable transition $x\to y$, let $f_j$ count changes $j\to j+1$ minus changes $j+1\to j$, with indices read cyclically. Conservation of the count of symbol $j$ says $f_{j-1}=f_j$. All seven signed flows thus have the same integer value $w$, and $\sum_i\delta_i=7w$. Opposite-direction changes on the same edge can be paired off. What remains is $|w|$ complete oriented circuits at the level of symbol counts. Their coordinate placements still matter. Near-capacity sequences can be chosen with exactly uniform composition by the lab's earlier selection theorem. [Uniform composition reduction](../../dual/CYCLE3_RATE_SELECTION.md)
+
+## A finite case where Fibonacci counts are exact
+
+Suppose a seven-position packet contains each of the seven letters exactly once. Its seventh letter is forced by the six preceding ones. Given one word, a confusable word defines a permutation of the letters. A permutation cycle of length two swaps adjacent heptagon letters. A longer permutation cycle must run all the way around the heptagon, since the underlying cycle graph has no shorter simple cycle of length at least three. There are consequently two types of allowable relabeling.
+
+- A matching of disjoint edges determines simultaneous adjacent swaps and fixes all other letters. Including the empty matching, the counts for zero, one, two and three swaps are $1,7,14,7$.
+- The two oriented full rotations give winding $+1$ and $-1$.
+
+This is exactly **31 confusable words including the original**, out of $7!=5040$ permutations. The 29 matchings obey the Fibonacci recurrence. For the path on $k$ vertices the count is $F_{k+1}$, by considering whether its last edge is used. Separating matchings that use a designated cycle edge gives $F_8+F_6=21+8=29$ on the heptagon. This supplies an explicit place where Fibonacci growth enters the seven-symbol information problem. It counts zero-winding local rearrangements in this permutation model.
+
+Fix three disjoint edges on the heptagon. Independently swapping their endpoints gives a subgroup of size eight. Each relabeling orbit of the subgroup is a clique of confusable packets, and these orbits partition all 5040 permutations. At most 630 can coexist in an independent packet code. This conclusion applies only to the seven-position packet with all letters distinct. The unrestricted capacity reduction uses globally uniform composition across growing lengths and allows repeated letters locally.
+
+The research question for the larger balanced shell is whether the obligatory circular flows constrain the joint placement of swaps in an arbitrary independent code. A proof would have to quantify the resulting loss exponentially in the block length. For a direct finite control at uniform multiplicity $m$, the closed confusable neighborhood size is the coefficient of $\prod_j z_j^m$ in $\prod_j(z_{j-1}+z_j+z_{j+1})^m$. Marking each clockwise choice by $u$ and each counterclockwise choice by $u^{-1}$ separates the counts by the exponent $7w$. This supplies a transfer calculation for testing any proposed winding obstruction.
+
+The counts also have a small exact transfer matrix. At a letter, let $a$ be the incoming edge's number of clockwise transitions and $b$ the outgoing edge's number of clockwise transitions. The number leaving this letter counterclockwise must be $a-w$. Among the $m$ positions carrying this letter, choose $b$ to move clockwise, $a-w$ to move counterclockwise, and leave the rest fixed. Thus for $0\le a,b\le m$ set
+
+$$T_w(a,b)=\binom{m}{b}\binom{m-b}{a-w},$$
+
+with out-of-range terms zero. Going around the heptagon imposes the cyclic endpoint condition, giving exactly $\operatorname{tr}(T_w^7)$ confusable words with winding $w$ from a fixed balanced word. At $m=1,w=0$ the transfer matrix has rows $(1,1)$ and $(1,0)$, so the golden ratio is its largest eigenvalue. The trace is 29. Each of the two nonzero winding sectors contributes one. [Exact transfer replay and independent permutation count](check_winding.py)

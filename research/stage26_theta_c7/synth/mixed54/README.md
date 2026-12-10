@@ -44,7 +44,7 @@ For every finite simple graph `H` with Lovász number `θ(H)≤5`,
 
 $$\alpha(H\boxtimes C_7\boxtimes C_7)\le54.$$
 
-In fact the same conclusion holds whenever `θ(H)<15312632046687/3062500000000≈5.000043117285551`. The proof uses the preceding heptagon profile minima without requiring any symmetry of the auxiliary graph.
+In fact the same conclusion holds whenever `θ(H)≤15312632046687/3062500000000≈5.000043117285551`. The proof uses the preceding heptagon profile minima without requiring any symmetry of the auxiliary graph.
 
 Assume `H` is nonempty, since the empty case is immediate. For any `s≥θ(H)` take a Lovász orthonormal representation of `H` by unit vectors `uₕ` and a unit handle `c`. Distinct nonadjacent vertices have orthogonal vectors, and the signs can be chosen so that every `⟨c,uₕ⟩≥1/√s`. Define
 
@@ -60,6 +60,6 @@ For a single heptagon the same argument applied to an independent set of size `t
 $$s_* = \frac{55^2v^2+2vA+2D}{49\cdot55}
        = \frac{15312632046687}{3062500000000}.$$
 
-The exact inequality `s*<17v/7` guarantees the slice restrictions for every `s≤s*`. The five Fourier contributions together give `55≥55s*/s`. This is impossible for `s<s*`; choose `s=θ(H)`. At `s=5` the four-line lower estimate exceeds 55 by `1452513557/3062500000000`. Both fractions are checked by the small certificate.
+The exact inequality `s*<17v/7` guarantees the slice restrictions for every `s≤s*`. The five retained Fourier contributions sum to at least `55s*/s`. There is also a positive contribution on the unused line of frequencies `(k,2k)`. Indeed, the integer profile that counts the residues of `x+2y` sums to 55. As seven does not divide 55, this profile is nonconstant and has some nonzero Fourier coefficient away from zero. The rational matrix `F₇` is positive definite, so that coefficient has positive weight. Thus `55>55s*/s`, which excludes every `s≤s*`. Choose `s=θ(H)`. At `s=5` the four-line lower estimate exceeds 55 by `1452513557/3062500000000`. Both fractions are checked by the small certificate.
 
 The pentagon-square four-marginal argument originated in the stage's state-dependent encoder investigation. The extension above replaces its pentagon-specific matrix with the standard Lovász handle representation. [Original encoder calculation](../../primal/cycle3_feedback/README.md) · [Independent exact certificate](short_certificate.py)
