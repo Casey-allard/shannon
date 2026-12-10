@@ -19,6 +19,8 @@ A separate blackboard moved from symmetry assumptions to exact cyclic gluing. Co
 
 The two invention desks then combined their mechanisms. Match equally many padded labels between neighboring suffix sets, fixing shared real words. Each odd cycle of the composition around seven layers requires one missing or uncovered site. This gives an exact lower certificate for the gluing loss even when the bags have unequal sizes. In a projection of the archived optimal 33-word cube the exhibited cycles have lengths $1,1,1,7$, accounting for the entire loss of four. The unresolved issue is to force enough such cycles, or an additional two-dimensional loss, on arbitrary large powers. [Proof, explicit bijections and higher-dimensional extension](../dual/cycle3_box_gluing/SLACK_HOLONOMY.md)
 
+The user proposed Fibonacci growth and golden-ratio packing. The board recovered the earlier $8/13$ dimension target, checked that the limiting golden proportion lies above the Lovász ceiling, and tested a concrete Fibonacci lattice on all rounding phases in the square. The order-13 lattice reaches nine physical words. An order-ten rounded cyclic packing attains ten. [Exact interpretations and finite tests](../primal/cycle3_fibonacci/README.md)
+
 ## How the desks exchange work
 
 - The unrestricted upper desks exchange an explicit proposed inequality, a family that challenges it, and its required rate-scale estimate. The archive desk supplies competing equality-side mechanisms and checks earlier barriers.
