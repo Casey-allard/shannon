@@ -7,8 +7,8 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-WITNESS = [7,23,39,60,107,111,120,123,132,135,140,144,198,
-           203,207,219,223,228,244,303,306,315,319,331,336]
+WITNESS = [7,23,39,60,83,107,111,120,123,135,140,144,203,
+           207,219,223,228,231,240,243,303,306,315,319,331,336]
 
 
 def kernel(x, y):
@@ -121,7 +121,7 @@ def main():
         return values
 
     values=loads(WITNESS)
-    assert len(set(WITNESS))==len(WITNESS)==25
+    assert len(set(WITNESS))==len(WITNESS)==26
     assert all(values[i]==4096 for i in WITNESS)
     assert max(v for i,v in enumerate(values) if i not in WITNESS)==4050
     counts=Counter()
@@ -133,7 +133,7 @@ def main():
         assert len(code)==33
         counts[sum(v>4096 for v in loads(code))]+=1
     assert (sum(counts.values()),min(counts),max(counts))==(1016,78,118)
-    print('25-word cube peak is 4096/4096, or 4050/4096 off the code.')
+    print('26-word cube peak is 4096/4096, or 4050/4096 off the code.')
     print('All 1,016 optimal physical cube classes overload, at 78 to 118 observers per representative.')
 
 

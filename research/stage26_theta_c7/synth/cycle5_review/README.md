@@ -46,3 +46,14 @@ python3 -IB synth/cycle5_review/check_repository_endpoint.py "$FORMAL" "$BIN" \
 ```
 
 The terminal checker records the axioms and standalone kernel replays in `$OUT/kernel-release.json`. The repository checker records the capacity-definition transport in `$OUT/repository/appended-repository-report.json`.
+
+## Independent three-use upper check
+
+At observer weight $9/16$, 26 words fit in three coordinates and 27 do not. The standalone checker chooses a largest slice, enumerates all its quiet subsets up to square symmetries, and enumerates every possible seven-slice size profile with total 27 up to rotations and reflections. Two adjacent slices project to an ordinary independent square set, of size at most ten by the Lovász bound. The checker allows every profile subject to that bound and its computed one-slice maximum. For each profile and first slice, it tries every extension while maintaining exact loads on all 343 observers. All 141,008 starts were exhausted. [Standalone C++17 source](check_quiet_cube.cpp) · [26-word witness and independent slice proof](../../dual/cycle5_observers/RATIONAL_TEST.md)
+
+From this directory run the following commands.
+
+~~~sh
+c++ -std=c++17 -O3 check_quiet_cube.cpp -o /tmp/check-quiet-cube
+/tmp/check-quiet-cube
+~~~
