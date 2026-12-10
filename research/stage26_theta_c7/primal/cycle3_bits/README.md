@@ -18,7 +18,7 @@ Letting the *location* of the separating coordinate depend on both messages exce
 
 $$ (0,0),\ (1,4),\ (2,6),\ (2,1),\ (3,3),\ (4,5),\ (5,2),\ (6,4). $$
 
-All 28 pairs are physically separated. Labels 0 and 2 have XOR 2 and separate only in the first coordinate. Labels 1 and 3 have the same XOR 2 and separate only in the second. Each coordinate is itself an eight-entry table using all seven physical symbols. This gives three payload bits in two uses. There is also a five-bit encoder in three uses. Its three four-bit addresses are $(t,b),(t,a),(t,a\oplus b)$, with $t$ the three high bits and $a,b$ the low bits. The executable specification passes the independent 496-pair collision count. [Five-bit table specification](rank4_32.json)
+All 28 pairs are physically separated. Labels 0 and 2 have XOR 2 and separate only in the first coordinate. Labels 1 and 3 have the same XOR 2 and separate only in the second. Each coordinate is itself an eight-entry table using all seven physical symbols. This gives three payload bits in two uses. There is also a five-bit encoder in three uses. Its three four-bit addresses are $(t,b),(t,a),(t,a\oplus b)$, with $t$ the three high bits and $a,b$ the low bits. The executable specification passes the independent 496-pair collision count. [Five-bit table specification](rank4_32.json) · [Optimal input rank, density bound and archive provenance](PAIR_DEPENDENT.md)
 
 A candidate twelve-bit, seven-use encoder must distinguish all 4096 messages. Its verification can use the exact bitwise operator without imposing the local universal-XOR rule. [Information target and wrapper thresholds](../cycle3_wrappers/README.md)
 
