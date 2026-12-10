@@ -10,7 +10,7 @@
 >
 > For the lower desk, preserve the physical words or a pinned generative recipe, separation proof, exact cardinality and strict root comparison. For the upper desk, state the quantifier in n, all normalization conventions and the treatment of exceptional families. Check product powers, small deletions and independently realized examples when they test the claimed implication. Require a fresh derivation or physical replay before declaring a bound. Describe separately the status of a computational proof, a conditional Lean theorem and a full kernel-checked theorem.
 >
-> Keep one live checkpoint containing the actual strongest interval, source hashes, failed implications, the best next test and a decision on resource use. Run affordable local discriminators immediately. Seek separate authorization for paid computation or public submission. Close a route only within the assumptions or search space the evidence covers.
+> Keep one live checkpoint containing the actual strongest interval, source hashes, failed implications, the best next test and a decision on resource use. Run affordable local discriminators immediately. Publish completed repository work through one ready pull request, merge it to origin/main, verify the merged revision and remove the temporary remote branch. Keep exploratory work local until the checkpoint is ready. Seek separate authorization for paid computation or external journal and catalogue submissions. Close a route only within the assumptions or search space the evidence covers.
 
 ## Active Codex Goal
 

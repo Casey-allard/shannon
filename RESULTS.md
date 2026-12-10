@@ -8,13 +8,11 @@
 
 ## 1. Open-Problem Status & Certified Sandwich
 
-The exact Shannon capacity $\Theta(C_7)$ remains an open problem. No proof in this repository determines an exact value for $\Theta(C_7)$ or proves $\Theta(C_7) < \vartheta(C_7)$; both questions are stated formally as `OpenQuestion_StrictGap` and `OpenQuestion_ExactValue` in `ShannonC7/Main.lean`.
+The unrestricted Shannon capacity and the question of equality with Lovász’s bound remain open. In the main Lean library, `c7_shannonCapacity_sandwich` combines the dimension-340 result `shannon_capacity_c7_lower_w26` and `c7_upper_lovasz`. [Core sandwich](ShannonC7/Main.lean)
 
-Our pure-kernel Lean 4 formalization proves the certified sandwich (`c7_shannonCapacity_sandwich` via `shannon_capacity_c7_lower_w2b` and `c7_upper_lovasz`, plus `c7_upper_rational`):
+$$\frac{3258840066218353}{10^{15}}=3.258840066218353 \le \Theta(C_7) \le \vartheta(C_7)=\frac{7\cos(\pi/7)}{1+\cos(\pi/7)}.$$
 
-$$\frac{3258838151461088}{1000000000000000} = 3.258838151461088 \;\le\; \Theta(C_7) \;\le\; \vartheta(C_7) = \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} < \frac{3317667207395}{1000000000000}.$$
-
-The remaining strict gap between our certified `d = 660` lower bound `3.258838151461088` and Lovász's upper bound $\vartheta(C_7) \approx 3.317667207394$ has width approximately `0.05882906`.
+The December 10, 2026 dimension-700 constructions strengthen this interval. The current endpoint, independent physical certificate checks, Lean replay status and comparison with the Ahmed and Sparks inputs appear in the Stage 26 checkpoint. A solution to the exact-value problem requires a value characterized independently of the capacity, together with matching achievability and converse proofs. [Current interval and research decision](research/stage26_theta_c7/integration/RESEARCH_DECISION.md) · [Exact cardinality and geometry](research/stage26_theta_c7/synth/mixed700/README.md) · [Kernel audit](research/stage26_theta_c7/synth/kernel700/README.md)
 
 ---
 

@@ -74,6 +74,16 @@ $$\kappa_3=\frac{2(7-2z_2)^3+4(7a_2-2z_2)^3-(2z_2)^3}{7(2z_2)^3},\qquad -0.111<\
 
 There is a short algebraic sign proof. Writing $a=a_2>2$, the identity $a^3-2a^2-a+1=0$ gives $\mathbb E U^3=49(1+2a^3)/(4z_2^3)=7/4$. Also $\mathbb E U^2=7(1+2a^2)/(2z_2^2)>5/4$ since $8a^2-20a+9=1+(a-2)(8a-4)>0$. Therefore $\kappa_3=\mathbb E U^3-3\mathbb E U^2+2<0$. The finer enclosure follows from exact root isolation. This code is nonlinear even up to translation because its cardinality is two. The Fourier-kernel triple products have the sign required by Rev 6. The indicator phases supply the negative centered moment. The counterexample tests a universal sign claim. A near-capacity claim restricted by explicit density and energy hypotheses requires its own test. Moreover, proving $\kappa_3\ge 0$ in such a regime would strengthen the *floor* for the magnitude of the negative total coupling. A capacity contradiction still needs control of both projected terms in the opposite direction.
 
+For a genuine strict-record maximizer the sign test gives a different outcome through dimension two. An exact dynamic program enumerates all 29 independent row masks of the labeled heptagon, imposes compatibility between consecutive rows including the last and first, and enumerates all 980 ten-word independent codes in the square. No compatible cycle of masks has greater weight. Independent dihedral symmetries in the two coordinates and coordinate interchange partition the codes into three orbits. Their centered moments have the following strict rational enclosures.
+
+| Orbit size | Lower endpoint | Upper endpoint |
+|---:|---:|---:|
+| 392 | 0.05752 | 0.05753 |
+| 196 | 0.07995 | 0.07996 |
+| 392 | 0.20464 | 0.20465 |
+
+The one-dimensional three-word maximizers form one orbit with $0.13270<\kappa_3<0.13271$, since their cyclic gaps must be $2,2,3$. The bundled 33-word three-dimensional certificate gives $0.11418<\kappa_3<0.11419$. Only this individual three-dimensional code was tested. The smaller negative example above is not maximal. Every maximal independent code dominates its graph and therefore has $U(x)>0$ at every vertex. Strict positivity of $U$ alone has no general implication for the sign of its centered skew. Run the [square enumeration and interval checker](verify_record_square_skew.py) with standard Python from the repository root.
+
 ## Calibrations
 
 The inputs are the dimension 2, 3, 4 and 5 word lists in the [external certificate bundle](../../../external/c7_proof_bundle/certificates/). The table divides $C$ and $D$ by $Np^3$. The quartic is $\sum_x X^2Y^2/(Np^4)$. The Bernoulli column is an expectation at density $p_*=(\vartheta/7)^n$, normalized by $Np_*^3$.
@@ -94,6 +104,8 @@ The code evaluates the three sums as powers of their one-coordinate values. For 
 ## Handoff
 
 ### A padding obstruction and a strict-record selection
+
+Finite initial independence numbers and supermultiplicativity alone cannot give bounded defect even along maximizing record dimensions. To see the logical limitation, fix any finite valid initial segment $a_k=\alpha(C_7^{\boxtimes k})$, $1\le k\le m$, and write $\theta=\vartheta(C_7)$. All these entries are strictly below $\theta^k$ by finite-power unattainability. For $k>m$ take generator weights $a_k=\lfloor\theta^k e^{-\sqrt k}\rfloor$. At length $n$, let $b_n$ be the maximum product of generator weights over the compositions of $n$. Supermultiplicativity of the original segment gives $b_n=a_n$ through $m$, and concatenation makes the entire sequence supermultiplicative. There is a constant $c>0$ with $a_k\le\theta^k e^{-c\sqrt k}$ for every $k$. Since the square roots of the parts sum to at least $\sqrt n$, we have $b_n\le\theta^n e^{-c\sqrt n}$. Yet $b_n\ge a_n$ yields $b_n^{1/n}\to\theta$. Even its record dimensions have diverging mass deficit. This abstract sequence locates the additional graph-specific input needed by a finite-to-asymptotic extraction argument.
 
 Set $W=(U-1)^3$, $\phi=\widehat\mu_1^{\otimes n}$ and $L(W)=\sum_{\xi\in\mathcal A^*}|\widehat W(\xi)/N|^2/\phi(\xi)$. Weighted Cauchy–Schwarz gives $|T_{\mathcal A^*}^{(3)}|^2\le D_{\rm act}L(W)$. The proposed exponential bound on $L(W)$ fails as a uniform test on all near-rate families if such a low-energy family exists.
 

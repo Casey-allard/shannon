@@ -32,24 +32,29 @@ The full local min-cut build is in progress. Its result record is written only a
 
 ## Reproduction
 
-From the Shannon workspace root, with the two pinned input checkouts used by the independent certificate replay, run the following to reproduce the compact proofs. Add `--roles path/to/role_masks.json` to specialize the terminal generator to a role-specific witness on top of the chosen shared-book default.
+From a checkout of this repository, use Lean 4.32.2, Python 3.10 or later, Git, Node.js and Bash. The commands below use fresh directories under the ignored scratch directory. Set `BIN` to the directory containing the pinned `lean`, `leanchecker` and `lake` binaries. With elan installed, the repository’s lean-toolchain file selects this version.
 
 ```sh
 D=research/stage26_theta_c7
-BIN="$PWD/.lake/onboarding/lean-4.32.2-linux/bin"
+SRC="$D/scratch/kernel/inputs"
+BIN="$(dirname "$(elan which lean)")"
+mkdir -p "$SRC"
+git clone https://github.com/mustafa-sec/shannon-capacity-c7.git "$SRC/ahmed"
+git -C "$SRC/ahmed" checkout --detach 312ee77f931dfef8236a60d63e6828c9f71e71d8
+git clone https://github.com/zpsparks2026/falsifai-c7-shannon-capacity.git "$SRC/sparks"
+git -C "$SRC/sparks" checkout --detach 708730d9ba17032513c8e515c315d2201c7fe967
+git -C "$SRC/sparks" worktree add --detach "$PWD/$SRC/sparks-proof" f0fdcc5380c365a5a0fe04267d1c9cfbaa9cf380
 python3 "$D/synth/kernel700/replay.py" "$D/primal/mixed700/mincut_result.json" \
-  /tmp/c7-literature-ahmed /tmp/c7-literature-sparks "$BIN" "$D/scratch/kernel/audit-mincut"
+  "$SRC/ahmed" "$SRC/sparks" "$BIN" "$D/scratch/kernel/audit-mincut"
 ```
 
-The physical adapter uses a fresh output checkout. Its source input is the separate Sparks proof checkout at `f0fdcc5380c365a5a0fe04267d1c9cfbaa9cf380`. The local generated project in `scratch/kernel/mincut-proof` already contains all inputs and outputs of source generation. For a new checkout and a full targeted build, run the following on a machine with cache/network access.
+For the stronger role-specific witness, add `--roles "$D/primal/mixed700/role_mincut_masks.json" --namespace Mixed700Role` and choose a separate audit directory. For the full shared-book release, keep the shell variables above and generate an isolated project.
 
 ```sh
-D=research/stage26_theta_c7
 OUT="$D/scratch/kernel/mincut-reproduction"
-BIN="$PWD/.lake/onboarding/lean-4.32.2-linux/bin"
 python3 "$D/synth/kernel700/prepare_physical.py" "$D/primal/mixed700/mincut_result.json" \
-  /tmp/c7-literature-ahmed /tmp/c7-literature-sparks "$D/scratch/kernel/sparks-proof" \
-  "$OUT" --masks "$D/primal/mixed700/mincut_masks.json"
+  "$SRC/ahmed" "$SRC/sparks" "$SRC/sparks-proof" "$OUT" \
+  --masks "$D/primal/mixed700/mincut_masks.json"
 MATHLIB_CACHE_GET_URL=https://cache.mathlib.org/mathlib4-master LEAN_NUM_THREADS=3 \
   python3 "$D/synth/kernel700/full_build.py" "$OUT/formalization" "$BIN"
 ```

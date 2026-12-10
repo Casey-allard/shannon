@@ -8,6 +8,14 @@ First posed by Claude Shannon in 1956, $C_7$ is the smallest graph whose Shannon
 
 ---
 
+## Current unrestricted bounds
+
+The December 10, 2026 research checkpoint proves
+
+$$3.258840750499041103495688991451 < \Theta(C_7) \le \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394095.$$
+
+The strict lower bound comes from a 700-coordinate code assembled from Mustafa Ahmed’s and Zach Sparks’s physical side codes on the LVfa layout. Two independently implemented geometry checkers agree on its exact 360-digit cardinality. Lean 4.32.2 also verifies its integer comparison and terminal encoder conditional on the physical input sets. The strongest external witness located in the December 10 comparison was Ahmed’s. The upper bound is Lovász’s theorem. [Construction and attribution](research/stage26_theta_c7/primal/mixed700/README.md) · [Independent replay](research/stage26_theta_c7/synth/mixed700/README.md) · [Formal verification status](research/stage26_theta_c7/synth/kernel700/README.md) · [Successor lab decision](research/stage26_theta_c7/integration/RESEARCH_DECISION.md)
+
 ## Certified Results Dashboard (`ShannonC7/Main.lean`)
 
 All Tier I results below are verified in Lean 4's pure C++ kernel using only the standard axioms `{propext, Classical.choice, Quot.sound}`.
@@ -49,7 +57,7 @@ All Tier I results below are verified in Lean 4's pure C++ kernel using only the
 
 For full details, theorem names, and verification tiers, see **[`docs/BREAKTHROUGHS.md`](docs/BREAKTHROUGHS.md)**:
 
-- **Pure-Kernel Lower-Bound World Records:** $\Theta(C_7) \ge 3.258840066218353$ via a novel `Vec4` signature monoid (`Wave26Lower.lean`), $\Theta(\overline{C_7}) \ge 2.056599295491104$ via 8D algebraic realization `champR8` (`Stage20Records.lean`), and certified finite-power records through $d = 20$.
+- **Earlier pure-kernel lower bounds:** $\Theta(C_7) \ge 3.258840066218353$ via a novel `Vec4` signature monoid (`Wave26Lower.lean`), $\Theta(\overline{C_7}) \ge 2.056599295491104$ via 8D algebraic realization `champR8` (`Stage20Records.lean`), and certified finite-power records through $d = 20$.
 - **Continuous-Torus Equivalence & Primal Geometry:** Pure-kernel proof that $\Theta(C_7)$ equals unit-cube $L_\infty$ packing capacity on $(\mathbb{R}/3.5\mathbb{Z})^d$ (`ContinuousTorusAndCatalytic.lean`), zero-loss $K_{7/2}$ function-graph packings (`33..3,684`), spontaneous chiral symmetry breaking (`3,426` & `3,430` with $|S \cap (-S)| = 0$ in $d=7$), and 4D incompressible Euler shear / horseshoe packing (`105 -> 108`).
 - **Landmark Universal Upper-Bound Obstructions:**
   - **Asymmetric All-Power Copositive Collapse** (`ConicSubmultCollapse.lean`): seals *every* $\otimes$-closed copositive cone with zero symmetry/convexity axioms.
@@ -66,7 +74,7 @@ For full details, theorem names, and verification tiers, see **[`docs/BREAKTHROU
 
 | Standpoint | What Is Still Open | Deep-Dive Guide |
 | :--- | :--- | :--- |
-| **Mathematical Exploration** | (1) **Exact $\Theta(C_7) \in [3.2588400662, 3.3176672074]$**; (2) Upper bound $< 3.317667$ requires a genuinely *non-conic, non-fitting, global multi-copy* invariant passing `W32.3` ($\Phi(\overline{C_7}) \in (2.109916, \sqrt{5}]$), or global non-factorized $\{0,1\}$-Fourier/additive obstructions; (3) Lower bound $> 3.258840$ requires escaping the 5D `baseR5` ceiling ($\vartheta_w(H_6)^{1/5} = 3.259317$) via new $d \ge 6$ algebraic/chiral/aperiodic constructions; (4) Finite powers $\alpha(C_7^4) \in [108, 112]$, `Z4_H150_152_4D` (`[26, 29]`), and linear-code `[13,8]_7` / $R_{\mathrm{sat}}^*$ beyond $4/15$. | **[`docs/OPEN_PROBLEMS.md`](docs/OPEN_PROBLEMS.md)** |
+| **Mathematical Exploration** | Determine the exact unrestricted capacity. The upper desk studies nonlinear Fourier constraints on successive finite-power maximizers and a complementary high-energy branch. The lower desk tests new physical rows and operand-specific selections. The exact independence numbers of several small powers also remain open. | [Current research decision](research/stage26_theta_c7/integration/RESEARCH_DECISION.md) · [Earlier open problems](docs/OPEN_PROBLEMS.md) |
 | **Lean 4 Machine-Checked** | (1) Modular promotion of **9 already-proved zero-`sorry` prototype files** (`3,979` theorems/lemmas, led by [`Stage23C2.lean`](research/stage23/lean_proto/Stage23C2.lean)'s `242` public theorems) into `ShannonC7/`; (2) Promoting Tier-II finite-power witnesses ($\alpha(C_7^7) \ge 3{,}686$, $\alpha(C_7^4) \le 112$, $\alpha(C_7^5) \le 392$); (3) Formalizing verified zero-computer barriers (`Thm W2-21`, `Thm S48'`, `Thm W26.1`, `Thm W32.3`, `H_{15,4}^{priv_glue}` saturation, Block-Kronecker No-Go); (4) Resolving `OpenQuestion_StrictGap` & `OpenQuestion_ExactValue` in `Main.lean`. | **[`docs/LEAN_VERIFICATION.md`](docs/LEAN_VERIFICATION.md)** |
 
 ---
