@@ -2,7 +2,7 @@
 
 ## Current research decision, December 10
 
-The successor lab reconciled the predecessor report at `09bb3ac`, replayed its 81 checks and continued from the merged checkpoint at `19acfa5`. Two independent programs now certify **$\Theta(C_7)>3.258840750715091243438808121824$**. Lean verifies the new 700th-root calculation. The strongest full physical Lean theorem connected to the repository’s own capacity definition is at 3.258840750499041103495688991451. The unrestricted upper bound is Lovász’s number. The board is testing collective gluing losses after ruling out several local mechanisms, and searching for codewords beyond fixed bit and coset layouts. The original Rev 6 report below records the predecessor lab. [Decision and experiments](integration/RESEARCH_DECISION.md) · [Exact physical audit](synth/cycle4_review/README.md) · [Standing prompt](integration/STANDING_RESEARCH_PROMPT.md)
+The current unrestricted interval is $3.258840750758974434095161047464<\Theta(C_7)\le\vartheta(C_7)$. Two independent implementations replay the physical 700-use construction and Lean verifies its exact root bracket. The earlier predecessor audit and resource decisions below are historical. The current board prioritizes an exact rational packing problem that can improve either unrestricted endpoint, with physical construction and formalization continuing in parallel. [Decision and experiments](integration/RESEARCH_DECISION.md) · [Physical certificate](primal/cycle5_physical/README.md) · [Standing prompt](integration/STANDING_RESEARCH_PROMPT.md)
 
 **Revision:** Rev 6 (Cycle 2 Complete — 100% Zero-Shared-Code Audited — Dec 10, 2026)  
 **Repository:** `/home/callard/shannon` (`Casey-allard/shannon`, branch `main`)  
