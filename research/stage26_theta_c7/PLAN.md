@@ -1,6 +1,6 @@
 # Stage 26 — Exact Asymptotic Shannon Capacity of $C_7$ (`PLAN.md`)
 
-**Revision:** Rev 3 (Cycle 1 Complete — 100% Zero-Shared-Code Audited — Dec 10, 2026)  
+**Revision:** Rev 4 (Cycle 2 Launch — Options 1 + 2 + 3 + 4 — Dec 10, 2026)  
 **Repository:** `/home/callard/shannon` (`Casey-allard/shannon`, branch `main`)  
 **Campaign Workspace:** `/home/callard/shannon/research/stage26_theta_c7/`  
 **Swarm Title:** `Theta(C7) Stage 26 Exact-Capacity Lab`  
@@ -70,8 +70,21 @@ Every worker must state in one plain-English sentence before writing any compute
 
 ---
 
+## 3.6 Cycle 2 Execution Roadmap (User-Approved Recommended Portfolio: Options 1 + 2 + 3 + 4)
+
+| Phase | Owner(s) | Objective & Gate | Status |
+| :--- | :--- | :--- | :---: |
+| **C2-Phase 0: Launch & Rev 4 Push** | `coordinator` | Update `PLAN.md` (Rev 4), push to `origin main`, brief and wake all 4 Gemini 4 Neon (XHigh) workers cleanly. | `in_progress` |
+| **C2-Phase 1: 5-Min Cycle 2 Archive Guard + Option 3 Scoping + Blackboard** | `theory-integrator` | Deduplicate Options 1–4 across Stages 1–25 + Stage 26 Cycle 1 (especially checking prior global Fourier/alternating-projection, ab-initio $\vartheta_w$-core, and $k=2$ co-normal target traps); scope **Option 3** ($k=2$ non-matrix combinatorial co-normal target `r = 11` on $C_7^{\boxtimes 2}$, $\sqrt{11} = 3.316625 < 3.317667$); publish `integration/CYCLE2_BLACKBOARD.md` (triggers Mid-Cycle Rev 5 GitHub checkpoint). | `pending` |
+| **C2-Phase 2: Minute-5 Killer Pre-Flight Gates** | `cross-field-synth` | Immediately stress-test Cycle 2 blueprints: (i) Option 2 `Thm S26-C1 + idempotence` and **min-cut balanced Schmidt entropy** across ALL bipartitions on Gate `G1` (`I_5^m, Twisted_C5, J_4, AsymS6, S_8, J_4^2` + 1-vertex deletions) & continuous `Thm W21.3` primals; (ii) Option 3 `r=11` on `{C_5, C_6, C_7, C_7^c, C_7^2, H_27, S_27, C_5 ⊠ H_27, S_27 ⊠ H_27}` + `W32.3`; (iii) Option 1 deterministic dichotomy adversarial dense $M$ stress-tests; (iv) Option 4 exact asymptotic `> 3.2588400662` break-gate. | `pending` |
+| **C2-Phase 3: Parallel Execution (Zero Drift, No Permission Locks)** | `dual-theorist` & `primal-architect` | **Track 1 (`dual/`, `<= 8T`):** (a) **Option 1** — close the sole deterministic gap between `Thm S26-B1` (generic $2k=14,18$ moments) and `Thm S26-B2` (unconditional ALL-$K$ sparse-rational contraction) to complete edge-tolerant $\Theta_{\mathrm{lin}}(C_7) < \vartheta(C_7)$ & 100% of `NL-1`; (b) **Option 2** — couple `Thm S26-C1`'s odd-$n_3$ $\hat{\psi}_2$-carrier directly to binary convolution $\widehat{\mathbf{1}_I} * \widehat{\mathbf{1}_I} = 7^n \widehat{\mathbf{1}_I}$ and test min-cut balanced Schmidt entropy; (c) prototype surviving **Option 3** `r = 11` co-normal target if it clears Minute-5 `W32.3`. **Track 2 (`primal/`, `<= 12T`):** **Option 4** — (a) global Fourier/phase-field alternating projection supported on $\mathcal{Z}_d$ in $d = 6, 7, 8$ (escaping local `>= 32%` nucleus walls); (b) *ab-initio* $\vartheta_w(G_w)^{1/d} > 3.260$ synthesis of small asymmetric weighted separation cores & co-designed non-dominating ($N_0 \gg 0$) multi-subspace switches. | `pending` |
+| **C2-Phase 4: Zero-Shared-Code Independent Audit & Checkpoint** | `cross-field-synth` & `coordinator` | Re-derive and independently verify 100% of surviving Cycle 2 claims with zero shared code (`synth/CYCLE2_AUDIT_SYNTHESIS.md`), update `PLAN.md` and `CORE_THEORY_MAP.md`, verify spotless hygiene, push Rev 6 to `origin main`, and report Cycle 2 verdict & next options to the user. | `pending` |
+
+---
+
 ## 4. Revision & GitHub Checkpoint Log
 
 - **Rev 1 (Launch, `67140a0`):** Initialized `research/stage26_theta_c7/`, created `PLAN.md` and `CORE_THEORY_MAP.md`, enforced Zero-Drift Policy and Asymptotic Litmus Test.
 - **Rev 2 (Mid-Cycle 1 Blackboard & Archive Guard, `a2334e4`):** Added `integration/CYCLE1_BLACKBOARD.md` (`#6`), incorporating the 34-campaign Deduplication Guard (catching `Stage15UB Thm A1/B3/E1-E2`, `Wall 28/30`, Hausdorff–Young & raw even moment traps on $Z(M)$, Brunn–Minkowski measurable-set correction, and $C_5^{\boxtimes 2m}$ unit-cube density correction) and concrete Cycle 1 blueprints across U-A1, U-B1a/b, U-B2a/b, L-A1/A2, and L-B1/B2.
-- **Rev 3 (Cycle 1 Complete — 100% Zero-Shared-Code Audited):** Audited all 4 tracks (`synth/CYCLE1_AUDIT_SYNTHESIS.md`, `100% ALL_PASS`); certified `Thm S26-B1` (unconditional Fujishige/Brascamp–Lieb $2k=14,18$ $Z(M)$ hole-packing beating both `0.2175^d` and `NL-1` `0.1481^d` + 3-line discrete isoperimetry), `Thm S26-B2` (unconditional ALL-$K$ bounded-degree sparse-rational contraction), `Thm S26-A1` (6 non-conic U-A seals), `Thm S26-C1` (Gate-`G1`-clean $\hat{\psi}_2$-carrier asymmetry law), Minute-5 kills of `U-B2a`/`U-B2b`, and 4 Primal rigidity walls (`L-A1, L-A2, L-B1, L-B2`). Paused cleanly for Cycle 2 routing.
+- **Rev 3 (Cycle 1 Complete — 100% Zero-Shared-Code Audited, `90606ec`):** Audited all 4 tracks (`synth/CYCLE1_AUDIT_SYNTHESIS.md`, `100% ALL_PASS`); certified `Thm S26-B1` (unconditional Fujishige/Brascamp–Lieb $2k=14,18$ $Z(M)$ hole-packing beating both `0.2175^d` and `NL-1` `0.1481^d` + 3-line discrete isoperimetry), `Thm S26-B2` (unconditional ALL-$K$ bounded-degree sparse-rational contraction), `Thm S26-A1` (6 non-conic U-A seals), `Thm S26-C1` (Gate-`G1`-clean $\hat{\psi}_2$-carrier asymmetry law), Minute-5 kills of `U-B2a`/`U-B2b`, and 4 Primal rigidity walls (`L-A1, L-A2, L-B1, L-B2`). Paused cleanly for Cycle 2 routing.
+- **Rev 4 (Cycle 2 Launch):** User approved recommended Cycle 2 portfolio: **Option 1** (deterministic closure of `Theta_lin(C_7) < vartheta(C_7)` + 100% `NL-1`), **Option 2** (true nonlinear `NL-2` via `Thm S26-C1` + binary idempotence + min-cut Schmidt entropy), **Option 3** (`k=2` `r=11` non-matrix co-normal target scoping), and **Option 4** (global Fourier phase-field alternating projection + ab-initio $\vartheta_w$-core synthesis & non-dominating multi-subspace switches).
