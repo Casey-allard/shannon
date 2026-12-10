@@ -31,3 +31,31 @@ env CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 python3 -B research/stage2
 ```
 
 The author replay checked 22,001 terminal rectangles and 242,011,000 rectangle pairs. It also checked the exact lower endpoint against the uniform-width component certificate. These results concern the stated row selections. Global optimality of role assignments and world-record priority require separate evidence.
+
+## Physical Lean adapter for the role-specific minimum-cut certificate
+
+The independently replayed endpoint from the later minimum-cut experiment is **3.258840750499041103495688991451**. The following source inspection concerns that certificate and the frozen shared-book physical project. The compact Lean calculation checks the conditional terminal bound. Discharging the physical realization premise for the role-specific selection is a separate build. [Role masks](role_mincut_masks.json) · [Exact comparison](role_mincut_result.json) · [Frozen shared project inputs](../../synth/kernel700/physical_preparation.json)
+
+**One additional side book suffices.** The alternate width-seven book has 1,413 rows. In physical coordinates it adds 31 rows and removes 26 from the shared 1,408-row book. All 40 physical factors it uses are already in the shared project's 88-label factor table. The factor realization, separation matrix, parity histograms and transports can therefore be imported at their existing labels. Generate a distinct width-seven code and its row-separation, cardinality and parity proofs against those imports. Its required exports are the analogues of `transformedPhysicalIndependence`, `transformedPhysicalSize` and `physicalQ`, with \((J,Q)=(902812002104868975,320094608439773407)\). Keep the ordinary width-seven code available simultaneously. [Side proof generator](https://github.com/zpsparks2026/falsifai-c7-shannon-capacity/blob/f0fdcc5380c365a5a0fe04267d1c9cfbaa9cf380/formalization/generate_x002_side_integration.py)
+
+**Three direct substitutions have nine DAG descendants including themselves.** Raw and canonical indices coincide for these instructions.
+
+| Node | Left, right, auxiliary source | Horizontal | Vertical |
+| ---: | --- | --- | --- |
+| 224 | 33, 15, 201 | alternate flat | own |
+| 227 | 33, 15, 206 | alternate flat | shared flat |
+| 233 | 33, 15, 216 | alternate flat | shared flat |
+
+The transitive closure consists of nodes 224–229 and 233–235. It reaches representations 37, 38 and 40, and token indices 53 (D), 56 (N) and 79 (N). The existing generator caches `side(i, mode)` and names the shared side `side33_flat`. Replacing that symbol globally changes other gadgets, including ones with right operand 0 and the vertical sides above. Cache by actual physical book and left node, then have the dispatcher choose the alternate book only for flat H at ordered operands (33,15). Emit a distinct `Side node33` term for that book with its own J and Q lemmas. Use the same alternate term in all three calls. The numerical reconstruction and fast-terminal input also require this dispatch. Both presently recover flat counts from width alone. [Physical DAG emitter](https://github.com/zpsparks2026/falsifai-c7-shannon-capacity/blob/f0fdcc5380c365a5a0fe04267d1c9cfbaa9cf380/formalization/generate_x002_physical_dag.py) · [Numerical reconstruction](https://github.com/zpsparks2026/falsifai-c7-shannon-capacity/blob/f0fdcc5380c365a5a0fe04267d1c9cfbaa9cf380/formalization/generate_recursive.py)
+
+**Cross-separation obligations.** At the changed operands, twelve emitted applications of `mixedPowerAuxSep` consist of the following six pairs and their reverses.
+
+| Pair of node families | Required side identity |
+| --- | --- |
+| 224A with 227N, 224A with 233N | Both horizontal terms are the same alternate physical side |
+| 221D with 227N, 230D with 233N | Both vertical terms are the same shared flat side |
+| 221D with 224A, 224A with 230D | The A–D comparison has no horizontal or vertical equality premise to discharge |
+
+The auxiliary-source comparisons recur at the original sources. Re-establish the frame and flip witnesses wherever their types mention a replaced gadget. The frozen terminal relation has 496 directed positive pairs, including 22 incident to at least one of tokens 53, 56 and 79. Those 22 must refer to the new physical token sets. Reuse old lemmas only when their typed terms agree definitionally, or supply an explicit equality transport. Equality of J/Q numbers alone cannot establish equality of physical sides. The abstract rectangle rows and relation masks can be shared once their literal identities and the membership of every physical edge witness are checked.
+
+**Next physical build.** In a fresh derivative project, import the frozen factor and seven default-side modules and generate the extra width-seven proof family with a fresh namespace. Emit the three substitutions, dependent gadget and token proofs, and updated terminal weights. Check the new mass and the same 496 directed physical witnesses through `actualRealisation` and `actualWeights`, then compile the distinct release theorem and audit its axioms. The current preparation command assumes one book per width and cannot perform this adaptation by exchanging a JSON input alone. No physical build for this adapter was run as part of this source inspection. [Current preparation implementation](../../synth/kernel700/prepare_physical.py)
