@@ -101,6 +101,43 @@ def orientation(parts):
             'one_vacancy_three_slides': vacancy_witness(sets[signs.index({-1})],sets[signs.index({1})])}
 
 
+def energy_components(parts):
+    def physical_mask(packing):
+        return sum(row << (7*x) for x, row in enumerate(packing))
+
+    bit_parts = [{physical_mask(p) for p in part} for part in parts]
+    origins = set.union(*bit_parts)
+    swaps = {p:set() for p in origins}
+    extensions = {}
+    for p in origins:
+        for j in range(49):
+            if p >> j & 1:
+                extensions.setdefault(p ^ (1 << j), []).append(p)
+    for bucket in extensions.values():
+        for p in bucket:
+            swaps[p].update(q for q in bucket if p != q)
+    edges = sum(map(len,swaps.values()))//2
+    assert edges == 2156
+    for part in bit_parts:
+        todo = [next(iter(part))]
+        found = set(todo)
+        while todo:
+            extra = swaps[todo.pop()] - found
+            todo.extend(extra)
+            found.update(extra)
+        assert found == part
+    neighborhoods = [sum(1 << (7*((i//7+dx)%7) + (i%7+dy)%7)
+                         for dx,dy in product(range(-1,2),repeat=2)) for i in range(49)]
+    collision_histogram = Counter()
+    for p in bit_parts[0]:
+        occupied_neighborhoods = [mask for j,mask in enumerate(neighborhoods) if p >> j & 1]
+        for q in bit_parts[1]:
+            collision_histogram[sum((mask&q).bit_count() for mask in occupied_neighborhoods)] += 1
+    assert min(collision_histogram) == 14
+    return {'single_word_swap_edges': edges, 'swap_components_agree_with_slide_components': True,
+            'cross_collision_histogram': dict(sorted(collision_histogram.items()))}
+
+
 def verify():
     rows, packings = square_maxima()
     options = {row: {(row ^ moved) | rotate(moved) for moved in range(128)
@@ -131,7 +168,7 @@ def verify():
     return {'maximum_packings': len(packings), 'degree_of_each_packing': 40,
             'undirected_edges': sum(map(len,neighbors.values()))//2,
             'component_sizes': sorted(map(len,components)), 'reflection_exchanges_components': True,
-            **orientation(components)}
+            **orientation(components), **energy_components(components)}
 
 
 if __name__ == '__main__':

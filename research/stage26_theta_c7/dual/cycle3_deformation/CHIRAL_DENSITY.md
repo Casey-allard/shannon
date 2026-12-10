@@ -1,0 +1,21 @@
+# A negligible-rate guard can erase local square phases
+
+The local orientation measurement applies to every ten-word square section. A capacity-approaching physical code need not display such sections at a positive density around its marked words. The following test also permits arbitrary correlations between data and the extra coordinates.
+
+Fix an independent $I\subseteq C_7^{\boxtimes n}$ and a pair $B$ of data coordinates. The sampling law first chooses a uniform word $w\in I$. In every coordinate outside $B$ it independently chooses one of the two adjacent-letter cliques containing the corresponding letter of $w$. All words of $I$ with suffix in this product clique form a section. Their distinct $B$-prefixes are independent in the heptagon square, so there are at most ten, including the root.
+
+Give every word an independent uniform label among $K$ colors. Encode the color in $g=\lceil\log_3K\rceil$ guard coordinates using the independent set $\{0,2,4\}^g$. The new physical code has the same cardinality in $n+g$ coordinates. In a suffix clique containing the marked word, only its own guard label can occur. Conditional on the root and its original suffix clique, each of its at most nine old partners shares this label with probability $1/K$. Consequently the expected marked fraction $p_B$ of sections with even one other word is at most $9/K$. A full ten-word section survives with probability at most $K^{-9}$. These statements hold for every choice of the guard part of the incident clique.
+
+Some deterministic coloring satisfies $\max_B p_B\le\sum_Bp_B\le9\binom{n}{2}/K$, by averaging over the coloring. With $K=n^4$ the loss in rate tends to zero and **every original coordinate pair** has vanishing marked density of nonsingleton sections. For a uniformly random pair of all $n+g$ coordinates the chance of touching a guard coordinate also tends to zero. This applies to input codes approaching any achievable rate, including sequences approaching the unrestricted capacity.
+
+The construction preserves the exponential rate and can sacrifice a polynomial factor relative to a maximizer in the enlarged dimension. It leaves open an orientation theorem for **exact finite maximizers**, or a tradeoff in which sparse sections incur a cost through their unused volume. A rate argument that requires positive marked density of opposite phases on every near-rate sequence would fail this test. The same issue applies to a conditional law that assumes the existence of many full sections before measuring their signs. [Exact local orientation and vacancy switch](README.md) · [Physical gluing identity](../cycle3_box_gluing/README.md) · [Complementary uniform-marginal guard](../../primal/cycle3_feedback/MARGINAL_DILUTION.md)
+
+## Exact erasure robustness via an ordinary outer code
+
+For a capacity-only statement, classical concatenated coding strengthens the probabilistic conclusion. Fix any function $b(N)=o(N)$. There exist physical codes whose rates approach $\Theta(C_7)$ such that deleting **any** $b(N)$ coordinates leaves all their words pairwise distinguishable. Consequently every suffix-clique section on at most $b(N)$ free coordinates contains at most one word, even on exceptional roots and cliques.
+
+Choose a physical inner code $I_m$ and regard its $q=|I_m|\ge2$ words as the letters of a new alphabet. Greedily select length-$t$ outer words with Hamming distance at least $b(mt)+1$. Deleting the Hamming ball of radius $b(mt)$ around each selected word gives at least
+
+$$\frac{q^t}{\sum_{i=0}^{b(mt)}\binom ti(q-1)^i}$$
+
+outer words. Every differing inner block contributes a distinct separating physical coordinate, proving the robustness claim in $N=mt$ coordinates. For fixed $m$, $b(mt)/t\to0$, so the logarithm of the denominator is $o(t)$. Now choose inner codes with $|I_m|^{1/m}\to\Theta(C_7)$ and take successively large $t$ for each $m$. The resulting sequence has the claimed rate. This argument uses only the defining physical separation property of an inner code, and therefore applies to any finite zero-error channel. The marked-word construction above instead preserves every original word. Neither construction asserts that the enlarged codes maximize cardinality at their new finite lengths.

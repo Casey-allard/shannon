@@ -32,7 +32,7 @@ z^T K z\;\ge\;
 \;>\;55.
 $$
 
-This proves the upper bound for the finite graph. The near-integral Lovász bound and four distinct character classes are both used.
+This proves the upper bound for the finite graph. The independent referee reduced the diagonal test to 483 vectors using a near-kernel tridiagonal integer transform. The referee also obtained $\alpha(J\boxtimes C_7^{\boxtimes2})\le54$ for **any finite graph $J$ with $\vartheta(J)\le5$**. A Lovász handle supplies a positive semidefinite nonedge-orthogonal matrix dominating the constant matrix $\mathbf 1\mathbf 1^T/5$ with diagonal at most one. Replacing the two pentagons by this factor increases the coefficient of each retained physical Fourier contribution from $m_5^2$ to $1/5$. [Independent short certificate and extension](../../synth/mixed54/README.md)
 
 ## The finite-state construction it excludes
 
@@ -40,7 +40,7 @@ A stationary encoder starts in one state, emits a physical letter $y\in C_7^{\bo
 
 The transition triples $(i,y,j)$ are an independent set in $T\boxtimes C_7^{\boxtimes2}\boxtimes\overline T$. If their sources are equal, take a common history; distinct transitions emit distinct letters by determinism. If their sources are adjacent, choose a witnessing pair of histories. Confusable next letters then force distinct adjacent target states, in both cases. This extracts an explicit catalyst from the reachable history pairs. Applied with catalyst $\overline T$, archival Theorem 4B.1 bounds the transition-matrix spectral radius by 10 whenever $T$ is perfect. In particular, any system with at most four states satisfies this perfect-graph barrier. [Stage 18 Theorem 4B.1](../../../stage18/round4/trellis_r4b.md)
 
-For $T=C_5$, its complement is isomorphic to $C_5$; the four-line theorem allows at most 54 physical transition triples. Regular outdegree eleven would require 55. An irregular matrix can have a Perron eigenvalue exceeding its mean row sum, so its rate requires a different argument.
+For $T=C_5$, its complement is isomorphic to $C_5$; the four-line theorem allows at most 54 physical transition triples. Regular outdegree eleven would require 55. An irregular matrix can have a Perron eigenvalue exceeding its mean row sum, so its rate requires a different argument. [Direct irregular-construction tests](IRREGULAR.md)
 
 For the special rule $j=f(y)$, independent of the previous state, there is a tighter bound. In each physical $2\times2$ square $Q$ the set $J$ of output targets has at most four members. The transitions on $Q$ project injectively onto an independent set in $T\boxtimes\overline T[J]$. The second graph has at most four vertices and is perfect, hence has a clique partition with $\alpha(\overline T[J])=\omega(T[J])$ parts. Each part carries at most $\alpha(T)$ source incidences. Summing over all 49 squares, and using that each physical letter belongs to four squares, gives
 $$4|E|\le49\alpha(T)\min\{4,\omega(T)\}.$$

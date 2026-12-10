@@ -31,6 +31,8 @@ Every continuous fixed-size rearrangement of side-two cubes on the physical toru
 
 The construction and referee desks also obtained a finite converse on a product of two pentagons and two heptagons. The prior 51-word witness and the new exact upper 54 rule out a five-state relation with eleven transitions from each state under the specified ambiguity rule. An independent check uses 483 short integer profiles for its diagonal minimum. A translated construction shows why charging the same marginal deficit in every block would fail. [Physical proof and scope](../primal/cycle3_feedback/README.md) · [Independent arithmetic](../synth/mixed54/README.md)
 
+The user's shared-film proposal led to two different variational tests. The Motzkin–Straus collision energy, including a positive self-hit, has exact minimum $1/\alpha(C_7^{\boxtimes n})$. The entire space of minimizing distributions in two coordinates has two handedness components. The best direct interpolation between them reaches $3/25$, while changing the route through a moving vacancy keeps energy at most $1/9$. Counting exposed or shared films instead favors a nine-square patch over every ten-square optimum, even per occupied cell. The board is testing whether a rate-scale lower estimate on the actual collision energy can incorporate losses of cyclic routing and multi-coordinate defects. [Exact energy, merging rule, route barrier and surface audit](../dual/cycle3_energy/README.md)
+
 ## How the desks exchange work
 
 - The unrestricted upper desks exchange an explicit proposed inequality, a family that challenges it, and its required rate-scale estimate. The archive desk supplies competing equality-side mechanisms and checks earlier barriers.

@@ -122,3 +122,12 @@ assert excess == Fraction(29453845169577534277, 78125000000000000000000) > 0
 print(f'Axis: {len(axes)} profiles, minimum {axis_minimum}')
 print(f'Diagonal: {candidate_count} bounded offsets, {len(possible_profiles)} profiles, minimum {diagonal_minimum}')
 print(f'Positive excess {excess}')
+
+# For an arbitrary auxiliary graph, the normalized handle coefficient is 1/s.
+theta_threshold = (total**2 * v*v + 2 * v * axis_minimum + 2 * diagonal_minimum) / (49 * total)
+assert theta_threshold == Fraction(15312632046687, 3062500000000)
+assert theta_threshold < 17 * v / 7
+assert 5 / (u*u) > 1
+general_excess = total * (theta_threshold / 5 - 1)
+assert general_excess == Fraction(1452513557, 3062500000000) > 0
+print(f'Auxiliary theta threshold {theta_threshold}, excess at five {general_excess}')

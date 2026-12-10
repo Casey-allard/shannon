@@ -37,3 +37,29 @@ Since each profile entry is between zero and sixteen, `|7tᵢ−110|≤114`. The
 $$\|7z-2\mathbf1\|_2\le9\sqrt{7D}+(5-9b)114\sqrt7<18.$$
 
 The final inequality follows by squaring the rational upper estimates `1814/1000` for `√(7·47/100)` and `265/100` for `√7`. Expanding the left square gives `49Σzᵢ²−28`, so `Σzᵢ²<8`. This integer has the parity of `Σzᵢ=2` and is therefore at most six. Exactly 483 vectors of integers satisfy these two restrictions. The cyclic convolution inverse of the coefficients `(9,5,0,0,0,0,5)` has numerator `(−559,505,−350,125,125,−350,505)` and denominator 19, as direct convolution verifies. Applying it to `z+149` leaves seven integral profiles with entries in the required range, precisely the rotations of the stated profile. Run `python3 short_certificate.py` from this directory to verify the counts, inverse, both minima and final rational excess. [Small certificate](short_certificate.py)
+
+## Every auxiliary graph of theta at most five
+
+For every finite simple graph `H` with Lovász number `θ(H)≤5`,
+
+$$\alpha(H\boxtimes C_7\boxtimes C_7)\le54.$$
+
+In fact the same conclusion holds whenever `θ(H)<15312632046687/3062500000000≈5.000043117285551`. The proof uses the preceding heptagon profile minima without requiring any symmetry of the auxiliary graph.
+
+Assume `H` is nonempty, since the empty case is immediate. For any `s≥θ(H)` take a Lovász orthonormal representation of `H` by unit vectors `uₕ` and a unit handle `c`. Distinct nonadjacent vertices have orthogonal vectors, and the signs can be chosen so that every `⟨c,uₕ⟩≥1/√s`. Define
+
+$$w_h=\frac{u_h}{\sqrt{s}\,\langle c,u_h\rangle},\qquad
+v_h=w_h+\sqrt{1-\|w_h\|^2}\,e_h,$$
+
+where the `eₕ` are mutually orthogonal unit vectors in a space perpendicular to the handle and all the original vectors. Every `vₕ` is a unit vector whose handle component is `c/√s`. The Gram matrix `K` has diagonal one and zero entries on distinct nonedges. Subtracting the common handle component gives the Gram matrix `K−J/s`, which is positive semidefinite. Here `J` is the all-ones matrix indexed by `V(H)`.
+
+Let `f` be the indicator of a 55-vertex independent subset of the product. Its quadratic form for `K⊗F₇⊗F₇` equals 55 because every distinct pair has a nonedge in at least one coordinate. Since `F₇` is positive semidefinite, dropping `(K−J/s)⊗F₇⊗F₇` gives a lower estimate for that same energy. The resulting expression is `1/s` times the quadratic form of `F₇⊗F₇` on the 7-by-7 array of fiber counts. The constant Fourier mode contributes `55²v²/(49s)`. The two axis and two diagonal contributions have coefficients `v/(49s)` and `1/(49s)` multiplying their respective brackets. At `s=5` the zero mode and each line carry `5/u²>1` times their coefficients in the pentagon-square calculation.
+
+For a single heptagon the same argument applied to an independent set of size `t>0` gives `t≥t²v/(7s)` from the constant mode alone. Consequently `α(H⊠C₇)≤7s/v`. A pair of adjacent coordinate slices projects injectively to this graph, and each diagonal slice is isomorphic to it. Whenever `7s/v<17`, exactly the same integer restrictions on all four marginal profiles follow. Write `A=453109/250000` and `D=29306447169/62500000000` for their minimum brackets. Define
+
+$$s_* = \frac{55^2v^2+2vA+2D}{49\cdot55}
+       = \frac{15312632046687}{3062500000000}.$$
+
+The exact inequality `s*<17v/7` guarantees the slice restrictions for every `s≤s*`. The five Fourier contributions together give `55≥55s*/s`. This is impossible for `s<s*`; choose `s=θ(H)`. At `s=5` the four-line lower estimate exceeds 55 by `1452513557/3062500000000`. Both fractions are checked by the small certificate.
+
+The pentagon-square four-marginal argument originated in the stage's state-dependent encoder investigation. The extension above replaces its pentagon-specific matrix with the standard Lovász handle representation. [Original encoder calculation](../../primal/cycle3_feedback/README.md) · [Independent exact certificate](short_certificate.py)
