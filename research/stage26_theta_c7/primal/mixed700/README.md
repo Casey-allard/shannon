@@ -1,6 +1,6 @@
 # Mixing side books in 700 coordinates
 
-The strongest selection on the common LVfa terminal layout gives **$\Theta(C_7)>3.258840750502150136322809799879$**. It uses individual compatible physical rows from Mustafa Ahmed’s December 4 construction and Zach Sparks’s December 7 X002 construction. The resulting code has length 700. [Independent physical replay](../../synth/mixed700/README.md)
+The strongest selection on the common LVfa terminal layout gives **$\Theta(C_7)>3.258840750502206068598886398565$**. It uses individual compatible physical rows from Mustafa Ahmed’s December 4 construction and Zach Sparks’s December 7 X002 construction. The resulting code has length 700. [Independent physical replay](../../synth/mixed700/README.md)
 
 | Construction | Strict lower endpoint of the 700th root | Proof object |
 |---|---|---|
@@ -11,7 +11,8 @@ The strongest selection on the common LVfa terminal layout gives **$\Theta(C_7)>
 | Direction-specific choices at two product nodes | 3.258840750457388115736651264134 | [Role-specific proof and masks](ROLE_BOOKS.md) |
 | Individual compatible rows selected by weighted bipartite minimum cut | 3.258840750499006377651695167198 | [Row masks](mincut_masks.json) and [exact integer](mincut_result.json) |
 | A width-seven horizontal replacement for one pair of operands | 3.258840750499041103495688991451 | [Replacement mask](role_mincut_masks.json) and [exact gain](role_mincut_result.json) |
-| Joint selection across 54 operand classes, with three horizontal replacements | **3.258840750502150136322809799879** | [Construction and tested search space](CYCLE3_ROLES.md) and [independent replay](../../synth/mixed700/cycle3-role-books.json) |
+| Joint selection across 54 operand classes, with three horizontal replacements | 3.258840750502150136322809799879 | [Construction and tested search space](CYCLE3_ROLES.md) and [independent replay](../../synth/mixed700/cycle3-role-books.json) |
+| A new 45-word factor in two width-nine physical books | **3.258840750502206068598886398565** | [Construction and search limits](CYCLE3_NEW_FACTOR.md) and [independent replay](../../synth/mixed700/cycle3-physical-extension.json) |
 
 ## How to replay
 

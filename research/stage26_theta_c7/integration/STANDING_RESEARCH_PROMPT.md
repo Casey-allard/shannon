@@ -22,4 +22,4 @@ The user activated the persistent exact-solution goal on December 10, 2026. The 
 
 For a shorter goal, choose a **full physical Lean certificate for the best new 700-coordinate packing**. Its completion test is a kernel replay connecting all physical leaves, their separations, the terminal encoder and the strict rational lower bound to the project's actual capacity definition.
 
-[Current blackboard decision](RESEARCH_DECISION.md) · [Campaign history and scope corrections](HISTORY_HANDOFF.md)
+[Current bounds and priorities](RESEARCH_DECISION.md) · [Live expert blackboard](CYCLE3_BLACKBOARD.md) · [Campaign history and scope corrections](HISTORY_HANDOFF.md)

@@ -2,9 +2,11 @@
 
 The strongest audited construction has
 
-$$3.258840750502150136322809799879 < M^{1/700} < 3.258840750502150136322809799880.$$
+$$3.258840750502206068598886398565 < M^{1/700} < 3.258840750502206068598886398566.$$
 
-The strongest construction uses three horizontal replacements for distinct operand classes at widths seven, seven and nine. Its physical replay verifies 204,543,578 side-row pairs, 433 family states and all 242,011,000 pairs of terminal rectangles. The combined role selector has SHA-256 `2c481c9800e5284f1a90f1fe5b70e986765ce497c6ffddaaeae6659a01a77941`. [Exact replay](cycle3-role-books.json) · [Selector](../../primal/mixed700/cycle3_role_masks.json)
+The strongest construction expands one physical factor from 26 to 45 five-coordinate words in each of two width-nine books. Its verifier checks that all 19 additions preserve independence, verifies outside counts, and then replays every side row and terminal rectangle. Its edit packet has SHA-256 `0dd5628da1ec5f4ac89b56d097357b1f78fcaa98b9ab2393c4b024924e6f63c3`. [Physical edit](../../primal/mixed700/cycle3_physical_extension.json) · [Independent verifier](verify_cycle3_extension.py) · [Exact result](cycle3-physical-extension.json)
+
+The preceding construction uses three horizontal replacements for distinct operand classes at widths seven, seven and nine. Its physical replay verifies 204,543,578 side-row pairs, 433 family states and all 242,011,000 pairs of terminal rectangles. The combined role selector has SHA-256 `2c481c9800e5284f1a90f1fe5b70e986765ce497c6ffddaaeae6659a01a77941`. [Exact replay](cycle3-role-books.json) · [Selector](../../primal/mixed700/cycle3_role_masks.json)
 
 The preceding construction changes a single horizontal width-seven book in three instructions. Its replay derives 427 physical family states, checks 107,078,647 pairs of side rows and proves separation for every pair of the 22,001 terminal rectangles. It gives **Θ(C₇) > 3.258840750499041103495688991451**. The role mask has SHA-256 `e31743c630c108f7906f59c1bb2f9151ab919610a81a306705f9127550ce5abc`. [Exact cardinality and side counts](role-mincut-books.json) · [Role selection](../../primal/mixed700/role_mincut_masks.json)
 
@@ -52,6 +54,9 @@ Use Python 3.10 or later, the pinned Ahmed checkout at `312ee77f931dfef8236a60d6
 Run the following from this directory, substituting your checkout paths.
 
 ```sh
+python -I verify_cycle3_extension.py replay.py /path/to/ahmed /path/to/sparks \
+    ../../primal/mixed700/mincut_masks.json ../../primal/mixed700/cycle3_role_masks.json \
+    ../../primal/mixed700/cycle3_physical_extension.json
 python -I replay.py /path/to/ahmed /path/to/sparks \
     --selection ../../primal/mixed700/mincut_masks.json \
     --roles ../../primal/mixed700/cycle3_role_masks.json \

@@ -12,9 +12,9 @@ First posed by Claude Shannon in 1956, $C_7$ is the smallest graph whose Shannon
 
 The December 10, 2026 research checkpoint proves
 
-$$3.258840750502150136322809799879 < \Theta(C_7) \le \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394095.$$
+$$3.258840750502206068598886398565 < \Theta(C_7) \le \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394095.$$
 
-The strict lower bound comes from a 700-coordinate code assembled from Mustafa Ahmed’s and Zach Sparks’s physical side codes on the LVfa layout. Two independently implemented geometry checkers agree on its exact 360-digit cardinality. Lean also checked its integer comparison and terminal encoder conditional on the physical token sets. The separate geometry replays verify those sets and their separations. The strongest external witness located in the December 10 comparison was Ahmed’s. The upper bound is Lovász’s theorem. [Construction and attribution](research/stage26_theta_c7/primal/mixed700/README.md) · [Independent replay](research/stage26_theta_c7/synth/mixed700/README.md) · [Formal verification status](research/stage26_theta_c7/synth/kernel700/README.md) · [Successor lab decision](research/stage26_theta_c7/integration/RESEARCH_DECISION.md)
+The strict lower bound comes from a 700-coordinate code assembled from Mustafa Ahmed’s and Zach Sparks’s side codes on the LVfa layout, with a new 45-word five-coordinate factor. Two independently implemented geometry checkers agree on its exact 360-digit cardinality. Lean also verifies the strict root comparison and terminal encoder for this witness, conditional on the physical input sets. The independent geometry checks verify those sets and their separations. The strongest external witness located in the December 10 comparison was Ahmed’s. The upper bound is Lovász’s theorem. [Construction and attribution](research/stage26_theta_c7/primal/mixed700/README.md) · [Independent replay](research/stage26_theta_c7/synth/mixed700/README.md) · [Formal verification status](research/stage26_theta_c7/synth/kernel700/README.md) · [Successor lab decision](research/stage26_theta_c7/integration/RESEARCH_DECISION.md)
 
 ## Certified Results Dashboard (`ShannonC7/Main.lean`)
 

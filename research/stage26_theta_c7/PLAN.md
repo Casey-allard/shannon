@@ -2,7 +2,7 @@
 
 ## Current research decision, December 10
 
-The successor lab reviewed the closing report at `09bb3ac`, reproduced its 81 reported checks and advanced the lower bound to **$\Theta(C_7)>3.258840750502150136322809799879$** by an independently replayed 700-coordinate construction. The unrestricted upper bound is Lovász's number. Cycle 3 retains the nonlinear Fourier question with a corrected rate hypothesis, narrows the linear route to a structural dichotomy, and gives the construction desk a separate physical-certificate target. The original Rev 6 report and resource decisions below document the predecessor lab. [Decision and experiments](integration/RESEARCH_DECISION.md) · [Exact physical audit](synth/mixed700/README.md) · [Standing prompt](integration/STANDING_RESEARCH_PROMPT.md)
+The successor lab reviewed the closing report at `09bb3ac`, reproduced its 81 reported checks and advanced the lower bound to **$\Theta(C_7)>3.258840750502206068598886398565$** by an independently replayed 700-coordinate construction. The unrestricted upper bound is Lovász's number. Cycle 3 retains the nonlinear Fourier question with a corrected rate hypothesis, narrows the linear route to a structural dichotomy, and gives the construction desk a separate physical-certificate target. The original Rev 6 report and resource decisions below document the predecessor lab. [Decision and experiments](integration/RESEARCH_DECISION.md) · [Exact physical audit](synth/mixed700/README.md) · [Standing prompt](integration/STANDING_RESEARCH_PROMPT.md)
 
 **Revision:** Rev 6 (Cycle 2 Complete — 100% Zero-Shared-Code Audited — Dec 10, 2026)  
 **Repository:** `/home/callard/shannon` (`Casey-allard/shannon`, branch `main`)  

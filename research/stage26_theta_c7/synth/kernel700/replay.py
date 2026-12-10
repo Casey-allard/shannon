@@ -26,6 +26,7 @@ def main():
     parser.add_argument('lean_bin', type=Path, help='directory containing Lean 4.32.2 and leanchecker')
     parser.add_argument('build', type=Path, help='isolated build directory')
     parser.add_argument('--roles', type=Path)
+    parser.add_argument('--extension', type=Path, help='audited physical-factor extension packet')
     parser.add_argument('--namespace', default='Mixed700')
     args = parser.parse_args()
     t0 = time.monotonic()
@@ -41,11 +42,13 @@ def main():
         raise ValueError('Physical geometry source does not match the pinned Ahmed module')
     shutil.copyfile(geometry, b / 'Geometry.lean')
     shutil.copyfile(HERE / 'TerminalGrammar.lean', b / 'TerminalGrammar.lean')
-    arithmetic = args.roles or args.witness
+    arithmetic = args.extension or args.roles or args.witness
     subprocess.run([sys.executable, HERE / 'generate_numbers.py', arithmetic, args.ahmed, args.sparks, b / 'MixedNumbers.lean'], check=True)
     terminal = [sys.executable, HERE / 'generate_terminal.py', args.witness, args.ahmed, b / 'MixedTerminal.lean']
     if args.roles:
         terminal += ['--roles', args.roles]
+    if args.extension:
+        terminal += ['--extension', args.extension]
     subprocess.run(terminal, check=True)
     if not re.fullmatch(r'[A-Z][A-Za-z0-9_]*', args.namespace):
         raise ValueError('Expected one capitalized Lean namespace identifier')

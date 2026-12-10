@@ -4,6 +4,7 @@ Leaves are the concrete side-dependent token sizes and separation bits. Every
 internal Cartesian-product union is kernel-checked for both size and separation.
 """
 import argparse
+import hashlib
 import json
 import sys
 from collections import defaultdict
@@ -54,6 +55,7 @@ def main():
     parser.add_argument('ahmed', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('--roles', type=Path, help='apply a context-specific override certificate to the default witness')
+    parser.add_argument('--extension', type=Path, help='apply the audited replacement profiles before evaluating terminal tokens')
     args = parser.parse_args()
     sys.path.insert(0, str(args.ahmed / 'src'))
     import verify_final as api
@@ -87,6 +89,30 @@ def main():
         overrides = {tuple(key): tuple(map(int, pair)) for key, pair, _ in roles['exceptions']}
         assert len(overrides) == len(roles['exceptions'])
         witness = {**witness, 'M': roles['M']}
+    if args.extension:
+        ext = json.loads(args.extension.read_text())
+        if not args.roles or ext['baseM'] != witness['M'] or ext['sharedMasksSHA256'] != witness['maskSHA256']:
+            raise ValueError('Extension disagrees with its base witness')
+        if hashlib.sha256(args.roles.read_bytes()).hexdigest() != ext['roleMasksSHA256']:
+            raise ValueError('Extension uses different role selectors')
+        edited = set()
+        for book in ext['books']:
+            k, target = book['width'], book['target']
+            address = target, k
+            if address in edited:
+                raise ValueError('Duplicate extension profile')
+            edited.add(address)
+            if target == 'shared':
+                dest, key = side, k
+            else:
+                role, width, left, right = target.split(':')
+                if int(width) != k or role not in ('H', 'V'):
+                    raise ValueError('Invalid exceptional profile address')
+                dest, key = overrides, (k, int(left), int(right), int(role == 'V'))
+            if dest[key] != tuple(map(int, book['beforeSideCounts'])):
+                raise ValueError('Extension input profile mismatch')
+            dest[key] = tuple(map(int, book['afterSideCounts']))
+        witness = {**witness, 'M': ext['M']}
     geometry = Geometry(seed, side, rule, rect['nodes'])
     assert seen == overrides.keys()
     weights, sep, triples, templates, parents = api.V.load_tables(rect, geometry)
