@@ -44,7 +44,7 @@ The physical release completed all 4,410 jobs. A direct post-build import report
 
 The repository-native endpoint `ShannonC7.mixed700_lower` then passed its direct axiom audit and the three-module standalone replay. Its bridge report binds the same physical release digest. [Repository bridge report](repository_bridge_report.json)
 
-The unconditional release applies to the frozen shared-book witness. The stronger role-specific and extra-factor results above have independently checked physical geometry outside Lean and locally compiled conditional Lean encoders.
+The first width-seven role replacement subsequently passed its complete physical compile, transitive axiom audit, standalone kernel replay, and repository endpoint check at 3.258840750499041103495688991451. The later three-role, 45-word factor and appended-row variants have independently checked physical geometry outside Lean and locally compiled conditional Lean encoders. [One-role full release](ROLE_EXTENSION.md) · [Role kernel record](role_physical_release_report.json)
 
 ## Reproduction
 

@@ -14,4 +14,4 @@ python3 "$STAGE/synth/kernel700/check_bridge.py" \
   "$OUT/formalization" "$BIN" "$STAGE/scratch/referee/bridge"
 ```
 
-The width-seven role extension has its own theorem `ShannonC7.mixed700_role_seven_lower`. Once `Stage26RoleSeven.ReleaseGate` has compiled, add `--role-seven-objects <extension>/objects` to the bridge command. This checks and replays the transport from the role-specific physical instance. [Role endpoint](RepositoryRoleSevenEndpoint.lean)
+The stronger width-seven role extension proves `3.258840750499041103495688991451 < ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7)` as `ShannonC7.mixed700_role_seven_lower`. It reports the same three standard axioms. Standalone `leanchecker` replayed `RepositoryRoleSevenEndpoint`, `CapacityBridge`, and `ShannonC7.Defs`. To reproduce this transport, add `--role-seven-objects <extension>/objects` to the bridge command after compiling the [physical role release](ROLE_EXTENSION.md). [Role endpoint](RepositoryRoleSevenEndpoint.lean) · [Completed role bridge report](repository_role_bridge_report.json)
