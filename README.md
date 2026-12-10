@@ -8,6 +8,18 @@ First posed by Claude Shannon in 1956, $C_7$ is the smallest graph whose Shannon
 
 ---
 
+## Current unrestricted bounds
+
+The December 10, 2026 research checkpoint proves
+
+$$3.258840750512030026069398059684 < \Theta(C_7) \le \frac{7\cos(\pi/7)}{1+\cos(\pi/7)} \approx 3.317667207394095.$$
+
+The strict lower bound comes from a 700-coordinate code assembled from Mustafa Ahmed’s and Zach Sparks’s side codes on the LVfa layout, with a new 45-word five-coordinate factor and six additional product rows. Two independently implemented geometry checkers agree on its exact 360-digit cardinality. Lean independently checks the latest root comparison and terminal encoder conditional on the physical token sets. The two physical replays verify those sets and their separations. Two complete physical Lean proofs passed standalone kernel replay and transport to this repository’s capacity definition. The stronger theorem, `ShannonC7.mixed700_role_seven_lower`, proves the strict lower endpoint 3.258840750499041103495688991451. The strongest external witness located in the December 10 comparison was Ahmed’s. The upper bound is Lovász’s theorem. [Construction and attribution](research/stage26_theta_c7/primal/mixed700/README.md) · [Independent replay](research/stage26_theta_c7/synth/mixed700/README.md) · [Formal verification status](research/stage26_theta_c7/synth/kernel700/README.md) · [Successor lab decision](research/stage26_theta_c7/integration/RESEARCH_DECISION.md)
+
+For $n$ channel uses the physical packing lives on a torus of dimension $n$. Two words are distinguishable if at least one coordinate is separated by two or more steps around the seven-cycle. Even in dimension two the optimal packings have two possible handednesses. A signed count at a single marked center detects the global handedness at seven or more centers in every ten-square optimum. A continuous path switching handedness must reach collision energy $1/9$, up from its minimum of $1/10$. An explicit path attains the threshold. The current geometric research tests how changes of handedness and cyclic matching defects constrain larger packings. [Animated packing, exact motion and basepoint test](research/stage26_theta_c7/dual/cycle3_deformation/README.md) · [Smooth geodesic-ball realization](research/stage26_theta_c7/dual/cycle3_twistor/RIEMANNIAN_GRID.md)
+
+A bit-packing reformulation asks how many extra heptagon symbols suffice to transmit every centered ternary payload. Six such digits require exactly four check symbols. For longer payloads, the optimal number of checks per digit tends to $\log 2/\log\Theta(C_7)$. One fixed ordinary checksum per seven uses has room for at most 3097 messages, while one checksum over an entire growing word preserves full capacity. [Wrapper theorem and finite thresholds](research/stage26_theta_c7/primal/cycle3_wrappers/README.md) · [Restricted capacity bounds](research/stage26_theta_c7/primal/cycle3_wrappers/SUM_LAYERS.md) · [Independent square energy-barrier proof](research/stage26_theta_c7/synth/cycle3_minimax/README.md)
+
 ## Certified Results Dashboard (`ShannonC7/Main.lean`)
 
 All Tier I results below are verified in Lean 4's pure C++ kernel using only the standard axioms `{propext, Classical.choice, Quot.sound}`.
@@ -49,7 +61,7 @@ All Tier I results below are verified in Lean 4's pure C++ kernel using only the
 
 For full details, theorem names, and verification tiers, see **[`docs/BREAKTHROUGHS.md`](docs/BREAKTHROUGHS.md)**:
 
-- **Pure-Kernel Lower-Bound World Records:** $\Theta(C_7) \ge 3.258840066218353$ via a novel `Vec4` signature monoid (`Wave26Lower.lean`), $\Theta(\overline{C_7}) \ge 2.056599295491104$ via 8D algebraic realization `champR8` (`Stage20Records.lean`), and certified finite-power records through $d = 20$.
+- **Earlier pure-kernel lower bounds:** $\Theta(C_7) \ge 3.258840066218353$ via a novel `Vec4` signature monoid (`Wave26Lower.lean`), $\Theta(\overline{C_7}) \ge 2.056599295491104$ via 8D algebraic realization `champR8` (`Stage20Records.lean`), and certified finite-power records through $d = 20$.
 - **Continuous-Torus Equivalence & Primal Geometry:** Pure-kernel proof that $\Theta(C_7)$ equals unit-cube $L_\infty$ packing capacity on $(\mathbb{R}/3.5\mathbb{Z})^d$ (`ContinuousTorusAndCatalytic.lean`), zero-loss $K_{7/2}$ function-graph packings (`33..3,684`), spontaneous chiral symmetry breaking (`3,426` & `3,430` with $|S \cap (-S)| = 0$ in $d=7$), and 4D incompressible Euler shear / horseshoe packing (`105 -> 108`).
 - **Landmark Universal Upper-Bound Obstructions:**
   - **Asymmetric All-Power Copositive Collapse** (`ConicSubmultCollapse.lean`): seals *every* $\otimes$-closed copositive cone with zero symmetry/convexity axioms.
@@ -66,7 +78,7 @@ For full details, theorem names, and verification tiers, see **[`docs/BREAKTHROU
 
 | Standpoint | What Is Still Open | Deep-Dive Guide |
 | :--- | :--- | :--- |
-| **Mathematical Exploration** | (1) **Exact $\Theta(C_7) \in [3.2588400662, 3.3176672074]$**; (2) Upper bound $< 3.317667$ requires a genuinely *non-conic, non-fitting, global multi-copy* invariant passing `W32.3` ($\Phi(\overline{C_7}) \in (2.109916, \sqrt{5}]$), or global non-factorized $\{0,1\}$-Fourier/additive obstructions; (3) Lower bound $> 3.258840$ requires escaping the 5D `baseR5` ceiling ($\vartheta_w(H_6)^{1/5} = 3.259317$) via new $d \ge 6$ algebraic/chiral/aperiodic constructions; (4) Finite powers $\alpha(C_7^4) \in [108, 112]$, `Z4_H150_152_4D` (`[26, 29]`), and linear-code `[13,8]_7` / $R_{\mathrm{sat}}^*$ beyond $4/15$. | **[`docs/OPEN_PROBLEMS.md`](docs/OPEN_PROBLEMS.md)** |
+| **Mathematical Exploration** | Determine the exact unrestricted capacity. The upper desks study cyclic gluing, the geometry of simultaneous matchings and nonlinear constraints on maximizing codes. The lower desk tests new physical rows and operand-specific selections. The exact independence numbers of several small powers also remain open. | [Current research decision](research/stage26_theta_c7/integration/RESEARCH_DECISION.md) · [Earlier open problems](docs/OPEN_PROBLEMS.md) |
 | **Lean 4 Machine-Checked** | (1) Modular promotion of **9 already-proved zero-`sorry` prototype files** (`3,979` theorems/lemmas, led by [`Stage23C2.lean`](research/stage23/lean_proto/Stage23C2.lean)'s `242` public theorems) into `ShannonC7/`; (2) Promoting Tier-II finite-power witnesses ($\alpha(C_7^7) \ge 3{,}686$, $\alpha(C_7^4) \le 112$, $\alpha(C_7^5) \le 392$); (3) Formalizing verified zero-computer barriers (`Thm W2-21`, `Thm S48'`, `Thm W26.1`, `Thm W32.3`, `H_{15,4}^{priv_glue}` saturation, Block-Kronecker No-Go); (4) Resolving `OpenQuestion_StrictGap` & `OpenQuestion_ExactValue` in `Main.lean`. | **[`docs/LEAN_VERIFICATION.md`](docs/LEAN_VERIFICATION.md)** |
 
 ---

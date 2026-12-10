@@ -1,5 +1,9 @@
 # Stage 26 — Exact Asymptotic Shannon Capacity of $C_7$ (`PLAN.md`)
 
+## Current research decision, December 10
+
+The successor lab reviewed the closing report at `09bb3ac`, reproduced its 81 reported checks and advanced the lower bound to **$\Theta(C_7)>3.258840750512030026069398059684$** by an independently replayed 700-coordinate construction. Two complete physical Lean proofs now apply to the repository’s own capacity definition, with the stronger one-role endpoint at 3.258840750499041103495688991451. The unrestricted upper bound is Lovász's number. Cycle 3 adds joint cyclic gluing and simultaneous matchings to the exact-value blackboard, tests nonlinear Fourier and linear structural hypotheses, and searches for new physical products. The original Rev 6 report and resource decisions below document the predecessor lab. [Decision and experiments](integration/RESEARCH_DECISION.md) · [Exact physical audit](synth/mixed700/README.md) · [Standing prompt](integration/STANDING_RESEARCH_PROMPT.md)
+
 **Revision:** Rev 6 (Cycle 2 Complete — 100% Zero-Shared-Code Audited — Dec 10, 2026)  
 **Repository:** `/home/callard/shannon` (`Casey-allard/shannon`, branch `main`)  
 **Campaign Workspace:** `/home/callard/shannon/research/stage26_theta_c7/`  
