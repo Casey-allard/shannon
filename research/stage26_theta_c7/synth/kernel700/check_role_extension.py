@@ -68,9 +68,15 @@ def release_audit(extension, metadata, binary, env, external_fingerprints, versi
             if label == 'axioms':
                 pattern = re.escape(f"'{claim}' depends on axioms: [") + r'([^\]]*)\]'
                 inventories = re.findall(pattern, result.stdout)
-                if not inventories or any(set(x.split(', ')) != approved for x in inventories):
+                if not inventories or any({a.strip() for a in x.split(',')} != approved for x in inventories):
                     raise ValueError(f'Unexpected transitive axioms for {claim}: {result.stdout}')
+    source_root = extension / 'lean'
+    source_hashes = {p.relative_to(source_root).as_posix(): file_digest(p)
+                     for p in source_root.rglob('*.lean')}
+    source_manifest = json.dumps(source_hashes, sort_keys=True, separators=(',', ':')).encode()
     release = {
+        'generated_source_files': len(source_hashes),
+        'source_manifest_sha256': hashlib.sha256(source_manifest).hexdigest(),
         'lean': version, 'root': metadata['root'], 'M': metadata['M'],
         'transitive_axioms': {claim: sorted(approved) for claim in claims.values()},
         'standalone_kernel_replays': list(claims),

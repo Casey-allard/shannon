@@ -4,9 +4,9 @@
 
 Lean 4.32.2 compiled the repository’s unmodified `ShannonC7/Defs.lean` against the physical project's imported libraries and then compiled the bridge. `leanchecker` replayed both modules. The bridge reports exactly `propext`, `Classical.choice`, and `Quot.sound` as transitive axioms.
 
-`RepositoryEndpoint.lean` transports `FalsifaiC7.Mixed700.certifiedLowerBound` to `ShannonC7.mixed700_lower`, which states `3.258840750499006377651695167198 < ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7)`. Checking this module requires the physical release gate. [Repository endpoint](RepositoryEndpoint.lean)
+`RepositoryEndpoint.lean` transports `FalsifaiC7.Mixed700.certifiedLowerBound` to `ShannonC7.mixed700_lower`, which states `3.258840750499006377651695167198 < ShannonC7.shannonCapacity (SimpleGraph.cycleGraph 7)`. Lean 4.32.2 checked this theorem against the completed physical release and reported exactly `propext`, `Classical.choice`, and `Quot.sound`. Standalone `leanchecker` replayed `ShannonC7.Defs`, `CapacityBridge`, and `RepositoryEndpoint`. The report includes source and physical-import digests. [Repository endpoint](RepositoryEndpoint.lean) · [Completed bridge report](repository_bridge_report.json)
 
-To reproduce the bridge check, use the pinned `OUT` and `BIN` variables from the [physical build recipe](README.md#reproduction) at the repository root. Add `--endpoint` to the command after compiling `FalsifaiC7.Mixed700.ReleaseGate`. The checker writes its own objects in the output directory and reads the physical project's compiled dependencies.
+To reproduce the bridge check, use the pinned `OUT` and `BIN` variables from the [physical build recipe](README.md#reproduction) at the repository root. Add `--endpoint` to the command after compiling `FalsifaiC7.Mixed700.ReleaseGate`. The checker writes the objects and `bridge-report.json` in the output directory and reads the physical project's compiled dependencies.
 
 ```sh
 STAGE=research/stage26_theta_c7
