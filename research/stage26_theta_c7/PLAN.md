@@ -1,6 +1,6 @@
 # Stage 26 — Exact Asymptotic Shannon Capacity of $C_7$ (`PLAN.md`)
 
-**Revision:** Rev 1 (Campaign Launch — Dec 10, 2026)  
+**Revision:** Rev 2 (Mid-Cycle 1 Archive Guard + Blackboard Checkpoint — Dec 10, 2026)  
 **Repository:** `/home/callard/shannon` (`Casey-allard/shannon`, branch `main`)  
 **Campaign Workspace:** `/home/callard/shannon/research/stage26_theta_c7/`  
 **Swarm Title:** `Theta(C7) Stage 26 Exact-Capacity Lab`  
@@ -47,14 +47,15 @@ Every worker must state in one plain-English sentence before writing any compute
 
 | Phase | Owner(s) | Objective & Gate | Status |
 | :--- | :--- | :--- | :---: |
-| **Phase 0: Launch & Rev 1 Push** | `coordinator` | Create directories, initialize `PLAN.md` & `CORE_THEORY_MAP.md`, push Rev 1 to `origin main`, launch 4-worker Gemini 4 Neon (XHigh) swarm. | `in_progress` |
-| **Phase 1: 5-Min Archive Guard & Blackboard** | `theory-integrator` | Deduplicate Cycle 1 candidate mechanisms across all 34 prior campaigns (`Stages 1–25`); publish falsifiable cross-disciplinary blueprints in `integration/CYCLE1_BLACKBOARD.md` covering **U-A**, **U-B (`NL-1` + `NL-2`)**, **L-A**, and **L-B**. | `pending` |
-| **Phase 2: Minute-5 Killer Pre-Flight Gates** | `cross-field-synth` | Immediately stress-test every Cycle 1 blueprint before heavy compute: (i) U-A soundness + $\boxtimes$-submultiplicativity on `{C_5, C_6, C_7, C_7^c, C_7 ⊠ C_7^c, Haemers-27, Schläfli-27}` + `W32.3`; (ii) U-B `NL-2` Gate `G1` against `I_5^m, Twisted_C5, J_4, S_8, S_16, J_4^{\boxtimes m}` and 1-vertex deletion `I \setminus \{x_0\}`; (iii) L-A/L-B exact asymptotic break-gate `> 3.258840066218353`. Kill dead ideas at Minute 5. | `pending` |
-| **Phase 3: Parallel Execution (No Permission Locks)** | `dual-theorist` & `primal-architect` | **Track 1 (`dual/`):** Execute surviving U-A non-conic $\Phi \in \Delta(\mathcal{G})$ prototype + U-B Chernoff/higher-moment $Z(M)$ hole-packing (`< 0.2175^d`) & $K \ge 3$ sparse-rational contraction + Gate-`G1`-passing `NL-2` phase-rigidity/dilute-void obstruction. **Track 2 (`primal/`):** Execute surviving L-A asymptotic $d \to \infty$ non-periodic/probabilistic-combinatorial or non-convex Bohr/renormalization construction + L-B degree-2+ $\mathbb{F}_7^d$ algebraic varieties & non-`baseR5` asymmetric weighted cores. | `pending` |
+| **Phase 0: Launch & Rev 1 Push** | `coordinator` | Create directories, initialize `PLAN.md` & `CORE_THEORY_MAP.md`, push Rev 1 to `origin main`, launch 4-worker Gemini 4 Neon (XHigh) swarm. | `done` (`67140a0`) |
+| **Phase 1: 5-Min Archive Guard & Blackboard** | `theory-integrator` | Deduplicate Cycle 1 candidate mechanisms across all 34 prior campaigns (`Stages 1–25`); publish falsifiable cross-disciplinary blueprints in `integration/CYCLE1_BLACKBOARD.md` covering **U-A**, **U-B (`NL-1` + `NL-2`)**, **L-A**, and **L-B**. | `done` (`#6`) |
+| **Phase 2: Minute-5 Killer Pre-Flight Gates** | `cross-field-synth` | Immediately stress-test every Cycle 1 blueprint before heavy compute: (i) U-A soundness + $\boxtimes$-submultiplicativity on `{C_5, C_6, C_7, C_7^c, C_7 ⊠ C_7^c, Haemers-27, Schläfli-27, C_5 ⊠ H_27, S_27 ⊠ H_27}` + `W32.3`; (ii) U-B `NL-2` Gate `G1` against `I_5^m, Twisted_C5, J_4, S_8, S_16, J_4^{\boxtimes m}` and 1-vertex deletion `I \setminus \{x_0\}` (including `S_8` Gowers-$U^3$ and 3-conjugate Galois norm floor); (iii) L-A/L-B exact asymptotic break-gate `> 3.258840066218353`. Kill dead ideas at Minute 5. | `in_progress` |
+| **Phase 3: Parallel Execution (No Permission Locks)** | `dual-theorist` & `primal-architect` | **Track 1 (`dual/`):** Execute surviving U-A1 non-conic $\Phi \in \Delta(\mathcal{G})$ (`C_5 ⊠ H_27 < 17.50` + `W32.3`) + U-B1a one-sided Chernoff/active-cone/isoperimetry $Z(M)$ hole-packing (`< 0.2175^d`) & U-B1b $K \ge 3$ conditional 2-var SVD + joint polymer weight + U-B2a/b Gate-`G1`-passing `NL-2`. **Track 2 (`primal/`):** Execute surviving L-A1 hole-avoiding Cayley windows on over-packed non-bipartite superlattices + L-A2 flexible continuous-torus positive-gain dislocation polymers + L-B1 `J_4`-style multi-subspace fiber switches & degenerate-polar quadratic varieties + L-B2 non-`baseR5` asymmetric weighted cores (`vartheta_w^{1/d} > 3.258840`). | `in_progress` |
 | **Phase 4: Zero-Shared-Code Independent Audit & Checkpoint** | `cross-field-synth` & `coordinator` | Re-derive and independently verify 100% of surviving Cycle 1 claims with zero shared code (`synth/CYCLE1_AUDIT_SYNTHESIS.md`), update `PLAN.md` and `CORE_THEORY_MAP.md`, clean binaries/scratch, push to `origin main`, and report Cycle 1 verdict & Cycle 2 options to the user. | `pending` |
 
 ---
 
 ## 4. Revision & GitHub Checkpoint Log
 
-- **Rev 1 (Launch):** Initialized `research/stage26_theta_c7/`, created `PLAN.md` and `CORE_THEORY_MAP.md`, enforced Zero-Drift Policy and Asymptotic Litmus Test.
+- **Rev 1 (Launch, `67140a0`):** Initialized `research/stage26_theta_c7/`, created `PLAN.md` and `CORE_THEORY_MAP.md`, enforced Zero-Drift Policy and Asymptotic Litmus Test.
+- **Rev 2 (Mid-Cycle 1 Blackboard & Archive Guard):** Added `integration/CYCLE1_BLACKBOARD.md` (`#6`), incorporating the 34-campaign Deduplication Guard (catching `Stage15UB Thm A1/B3/E1-E2`, `Wall 28/30`, Hausdorff–Young & raw even moment traps on $Z(M)$, Brunn–Minkowski measurable-set correction, and $C_5^{\boxtimes 2m}$ unit-cube density correction) and concrete Cycle 1 blueprints across U-A1, U-B1a/b, U-B2a/b, L-A1/A2, and L-B1/B2.
