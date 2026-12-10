@@ -32,6 +32,16 @@ For six centered trits without additional unrestricted payload, the exact optimu
 
 For four checks, the product of two ten-word square codes already supplies 100 distinguishable labels, of which 64 suffice. Three checks cannot distinguish the 64 words in a single sign clique, so four are necessary to retain every centered payload. The result concerns selected raw payloads and deterministic checks. [Exact multi-check constructions](check_fusion.py)
 
+More generally, the minimum number of check coordinates to transmit **all** $3^m$ raw centered payloads is exactly
+
+$$r(m)=\min\{r\ge0:\alpha(C_7^{\boxtimes r})\ge2^m\}.$$
+
+Every sign clique has $2^m$ words and forces that many pairwise distinguishable check values. Conversely, assign distinct independent check values to the $2^m$ possible sets of zero positions. Two different raw words with the same zero-set have opposite nonzero signs somewhere, which are already distinguishable. This proves necessity and sufficiency for every $m$. It also gives the limiting check fraction
+
+$$\lim_{m\to\infty}\frac{r(m)}m=\frac{\log 2}{\log\Theta(C_7)}.$$
+
+Indeed $\alpha_r^{1/r}\to\Theta$ by supermultiplicativity, and $\alpha_r\le\Theta^r$ supplies the lower bound on $r(m)$. For every $1<c<\Theta$, all sufficiently large $r$ have $\alpha_r\ge c^r$. Taking $r=\lceil m\log 2/\log c\rceil$ and then $c\uparrow\Theta$ gives the matching upper limit. Thus the exact asymptotic redundancy of repeated full-payload wrapping is equivalent to the unrestricted Shannon capacity.
+
 ## Free heptagon coordinates
 
 For a single heptagon check one has $\alpha(H)=3$, so two centered coordinates suffice regardless of the size of the extra payload. For $m\ge2$ the first three exact counts are
