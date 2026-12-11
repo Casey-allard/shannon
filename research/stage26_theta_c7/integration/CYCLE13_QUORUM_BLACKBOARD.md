@@ -110,4 +110,16 @@ Every blueprint below explicitly passes **Guard `G1-PT`** ($C_5$ prefix trees), 
 
 ---
 
-*End of Cycle 13 Deep Historical Audit & 5-Expert Quorum-Ratified Blackboard (Rev 1, synced through `#195`). Every historical kill (`K13-1` Guard `G1-PT`, `K13-2`, `K13-3`), 13 newly mined Astra6.2 treatises, `#188`+`#189` 20-line unconditional closure of `Conj C6-A2` (`8r`, `c_univ = 1.774507e-5` across 100% of $\mathrm{GL}_d(\mathbb{F}_7)$), and `#187` exact `0.18690550 n` (`5.806655^n`) Two-Temperature Gibbs Conservation Law verified on CPU (`CUDA_VISIBLE_DEVICES=""`).*
+## 5. Phase-3 Live Sync Addendum
+
+1. **Mid-Flight Primal Forge Handoff (`#197`, `primal-architect` — `forge13a/b/c`, `defensive_alert = FALSE`, `0` ELF Binaries Left):**
+   - **Hat 2 (`forge13b`, Strict `#104` 4-Pair Law + Permanent $M_3$ Regression):** ALL `16/16` hardest Option 13-B bosses (`SymInvZeroQuad_a42_d8..48` `M = M^T = M^{-1} = M^{-T}`, `DenseDisguisedCycle_d16..36`, `ScaledMonomialPert_t1_d8..t2_d36`, `AntiConc_PerturbedRank_d24/36`, `MultiScale_CutExpander_d24/36`) constructively killed by `#188`+`#189` Lemmas 1–3 (`r = d/2 -> 0.996612^d`, exact $7^8$ checks `0.73476` & `0.76541`), AND **`120/120` adversarial `d = 8..20` sweep passed with `0` violations (`max rk(M-PD)/r = 5.0000 <= 8.0`)**!
+   - **Hat 1 (`forge13a` — Brand-New Helly-2 vs Helly-3 $C_7$-vs-$C_5$ 3-Word Discovery!):**
+     - Verified `#187`'s `0.18690550 n` Two-Temperature Gibbs Conservation Law to `6e-17..5e-16` across `11/11` $C_7$ codes (`71.8%..76.4%` sits in $T_3 = \mathbb{E}_{\mathbb{P}_2}[D_{\mathrm{KL}}(\pi_Y^{(A_2)} \| \pi_Y^{(a_*)})]$).
+     - **Exact Helly-2 ($C_7$) vs Helly-3 ($C_5$) Theorem:** Across all `11/11` $C_7$ codes, `73.5%..82.0%` of pairs are `±3`-disjoint (vs `0.0%` on $C_5$) AND **`0 / 341,693` (`0.0%`) co-visible triangles have empty triple observer intersection** because radius-1 balls on $C_7$ have **Helly number 2** (vs `{0, 2, 4}` Helly number 3 on $C_5$!), forcing EVERY co-visible triple $(x, y, z) \subset C_7^{\boxtimes n}$ to share a Helly observer $u \in B_x \cap B_y \cap B_z$ obeying $a_*^{h_x} + a_*^{h_y} + a_*^{h_z} \le 1$!
+     - Hall private-$+2$ fractions `94.9%..100.0%` (`>> 85.2%..89.0%` floor); strictly positive Lovász heat-variance loss `0.00565..0.05014 > 0` vs exact `0.00e+00` (`4.54e-32`) on $C_5$ `I_5^2`.
+   - **Strictly Non-5D Primal Radar (`forge13c`):** `euler_d4_108` exact `1,372`-network integer min-cut yields `max_net_gain = 0.0000` (`108.0 < 112.785`, joint `(M_0, T)` caps at `92.518`); compiled C++ non-Cartesian `d=7` search across 4 families hits amorphous jamming at `M = 2045..2050` (`rate = 2.971..2.972 << 3.25884`).
+
+---
+
+*End of Cycle 13 Deep Historical Audit & 5-Expert Quorum-Ratified Blackboard (Rev 2, synced through `#197`). Every historical kill (`K13-1` Guard `G1-PT`, `K13-2`, `K13-3`), 13 newly mined Astra6.2 treatises, `#188`+`#189` 20-line unconditional closure of `Conj C6-A2` (`8r`, `c_univ = 1.774507e-5` across 100% of $\mathrm{GL}_d(\mathbb{F}_7)$), `#187` exact `0.18690550 n` (`5.806655^n`) Two-Temperature Gibbs Conservation Law, and `#197` Helly-2 vs Helly-3 + `120/120` `8r` sweep verified on CPU (`CUDA_VISIBLE_DEVICES=""`).*
