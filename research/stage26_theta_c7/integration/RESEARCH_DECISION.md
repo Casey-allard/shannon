@@ -1,14 +1,22 @@
 # Stage 26 research decision
 
-**December 10, 2026.** The working interval for the unrestricted Shannon capacity is
+**December 11, 2026 (Post-~150-Stage Forensic Recovery Audit & Cycle 19 `15/15 ALL_PASS` World Record).** The working interval for the unrestricted Shannon capacity is now
 
 $$
-3.258840750758974434095161047464 < \Theta(C_7)
+3.258840751649079136146013404706 < \Theta(C_7)
 \le \frac{7\cos(\pi/7)}{1+\cos(\pi/7)}
 \approx 3.317667207394095.
 $$
 
-The new 700-coordinate physical code improves the strict decimal endpoint from the merged checkpoint `1dc30e7` by 0.000000000043883190656352925640. Two independent physical programs agree on its exact cardinality. A standalone axiom-free Lean replay checks the strict root bracket and comparison with the previous mass. The earlier 3.258840750512030026069398059684 endpoint also passed a full physical Lean proof on the repository capacity definition. The upper endpoint is Lovász’s theorem. The interval has width approximately 0.058826456635. [Physical construction](../primal/cycle5_physical/README.md) · [Independent full replay](../synth/cycle5_review/README.md) · [Lean arithmetic](../synth/cycle5_kernel/numerical_report.json) · [Repository theorem](../synth/cycle5_review/repository_kernel_report.json) · [Lovász](https://doi.org/10.1109/TIT.1979.1055985)
+- **New Cycle 19 `d = 700` physical world record (`Thm P19-1`):** Strictly beats the December 10 endpoint (`3.258840750758974434095161047464`) by **`+8.90105e-10`** on the 700th root (`rel dM/M = +1.911948e-07`, breaking the 9th decimal digit across `9/10` 700D books via `620` generalized hard/soft-blocker eviction cascade moves, `82` bank factors, `8,856` points). Independently verified with zero shared code across **ALL `205,294,966` side pairs + ALL `242,011,000` terminal pairs (`0` conflicts)** against pinned `ahmed 312ee77f` and `sparks 708730d9` donors, with bit-exact 360-digit $M_{\mathrm{C19}}$ and exact integer bracket $p^{700} < 10^{21000} M_{\mathrm{C19}} < (p+1)^{700}$. [Cycle 19 Primal Construction](../primal/cycle19_recovery/CYCLE19_PRIMAL_REPORT.md) · [Cycle 19 Independent Audit (`15/15 ALL_PASS`)](../synth/cycle19_recovery/CYCLE19_AUDIT_SYNTHESIS.md)
+- **Full ~150-Stage Forensic Recovery Audit & Anti-Corruption Policy Restoration:** An end-to-end audit across all 53 historical campaign directories (`research/` + `/mnt/nvme2tb/`) separated every prior barrier into **Class A (True All-$n$ Theorem + Exact Hidden Assumption)** vs. **Class B (Premature Draft-1 Over-Kill)** and **Class C (Arbitrary Micro-Cap / Timeout / `PARKED` Cutoff)**, permanently abolishing Minute-1/5 kill-first guillotines and arbitrary search caps. [Forensic Recovery Audit](../recovery_audit/FORENSIC_RECOVERY_AUDIT.md) · [Decontaminated Core Theory Map (Rev 48)](../CORE_THEORY_MAP.md)
+- **Active Cycle 20 Quorum Decision (Option 20-C — Dual-Track Parallel, Zero Arbitrary Kill-Gates):** Run a full 5-expert historical cross-pollination blackboard quorum before executing in parallel: (a) **Primal (`20-A`):** simultaneous 2-slot coupled soft-blocker cascades + `H_19`/paired-catalyst/`MAX_THETA` seeds + native period-7 $\mathbb{Z}_{14}^8$ twin-free Keller search & nonlinear-phase compact-torus windows; (b) **Nonlinear Dual (`20-B`):** sharpening `Thm U19-2`'s continuous `COP(\alpha)` unmixed-face barrier from `0.9326` toward $\phi^{-1/2} = 0.7862$ + amortized stride-2 monodromy/box gluing, scaling zero-SDP Vector-Field `NONPSD-QV` (`delta: 0.243 -> 0.289`) to $C_7^4$, and 2D periodic $\mathbb{Z}_7^2 \times P_3^{n-2}$ coupling of `G78(c)` + deterministic Galois `1+2+4=0`.
+
+---
+
+## Previous December 10, 2026 checkpoint (`2a748f6`)
+
+The December 10, 2026 700-coordinate physical code (`3.258840750758974434095161047464`) improved the strict decimal endpoint from the merged checkpoint `1dc30e7` by 0.000000000043883190656352925640. Two independent physical programs agree on its exact cardinality. A standalone axiom-free Lean replay checks the strict root bracket and comparison with the previous mass. The earlier 3.258840750512030026069398059684 endpoint also passed a full physical Lean proof on the repository capacity definition. The upper endpoint is Lovász’s theorem. [Physical construction](../primal/cycle5_physical/README.md) · [Independent full replay](../synth/cycle5_review/README.md) · [Lean arithmetic](../synth/cycle5_kernel/numerical_report.json) · [Repository theorem](../synth/cycle5_review/repository_kernel_report.json) · [Lovász](https://doi.org/10.1109/TIT.1979.1055985)
 
 ## Current blackboard decision
 
