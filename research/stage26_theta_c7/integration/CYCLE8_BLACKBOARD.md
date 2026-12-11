@@ -149,4 +149,18 @@ These three structural bridges are the centerpiece of Cycle 8's live cross-polli
 
 ---
 
-*End of Cycle 8 Unified Blackboard (Rev 1). Ready for Rev 14 GitHub checkpoint and live Beat-1 / Beat-2 cross-pollination.*
+## 6. Live Beat-2 Cross-Pollination Log (`#65`–`#67` Verified Breakthroughs & Calibrations)
+
+1. **Option 8-A Thermonuclear Kill on `#63` `FinalBoss_LinearBridgeShear` (`#64` + `#65` + `#67`):**
+   - **Half-Split Fourier-Bridge Cauchy–Schwarz** ($7^{-s} \|\prod_{H_1} G_j\|_2 \|\prod_{H_2} G_j\|_2$) with exact Parseval $\mathbb{E}_{u,v}[|G_{S_2}(u,v)|^2] = 1/49$ (`30×` smaller than $\max |G_{S_2}|^2 = 0.607$) immediately crushed EVERY dense shear bridge up to **`s = 0.40 d`**: `Bridge_10xS2+rk1` (`d = 20`: `2.214 -> 0.045974`, tight to `0.015%`!), **`Bridge_5xS2_rk4_d10` (`s = 4 = 0.40 d`: `1,350.33 -> 0.238091`, PASS by `5,671×`!)**, and asymptotic `FinalBoss_LinearBridgeShear` (`s = 0.08 d`: `~0.8080^d << 1`, surviving all the way to **`s < 0.235 d`**!).
+2. **Option 8-B1 Spark F1 (`#65`) — Verified Exact & Gate-`G1` Calibrated (`#66` + `#67`):**
+   - **All-Subset `mix1` Parity Ward Identity (`M_{2,S} = L_{2,S}^+ - L_{2,S}^-`, $K_{\mathrm{abs}}^{(2)}(0..3) = [2.742238, 0.677277, 1.086268, -0.387685]$):** Certified `ward_m3_diff = (E[L_2^3] - E[M_2^3])/E[L_2]^3 == 0.000000` on `7/7` $C_7$ codes vs strictly negative (`-0.218..-12.393`) on `9/9` $C_5$ codes (`#67`), AND `Lp_Lm2_norm` does **NOT** vanish on `EF[5,3]_7` (`0.1677 = sigma^2`) or `C7_ILS_d6_M675` (`0.4437`), completely breaking Cycle 7's `pure03 = 0%` wall! On $x \in I$, $M_{2,S}(x) = 2 L_{2,S}^+(x) - 1$. *(Dead sub-ratios killed at Minute 5 `#67`: single-observer `R_2(M_2)`/`R_2(L_3)` stay `< R_ceil`, and 2-point $\pm 3$-disjoint `E[L_a(y) L_a(y+\delta_3)] / E[L_a]^2 \approx 1.000$ is flat!)*
+   - **Non-Perron 3rd Galois Kernel $K^{(3)}$ (`a_3 = -0.801938, Z_3 = -0.603875`):** `L_3|_I = 1` exact and $\widehat{K}^{(3)}(\pm 1) = 0$; use via exact `L_3|_I = 1` + orthogonality to `mix1` (NOT $|L_3| \le 1$, since $7/(1+2|a_3|) = 2.6883 \ll 3.2588$, `#66`).
+   - **Continuous-Torus Quietness `Q_cont(K_\beta) = \min(\Theta(C_7), \frac{7(1+\beta)}{4})`:** Exact (`\beta = 7/8 \implies 105/32 = 3.28125`); mandatory Gate-`G1` control is **$(C_5, \beta = 0.75) \implies 2.1875 < \sqrt{5}$** (attained on $C_5$, `#66`).
+3. **Option 8-B2 Spark F2 (`#65`) — Exact Sealed vs. Open `W32.3` Boundary (`#66` Archive Guard):**
+   - *Sealed (skip):* Vrana convex-corner $F_\alpha(G, P)$ (`AsymptoticSpectrumProbe.lean`), geometric rank on clique/cherry 3-tensors (`Stage 22 Thm C-GeoRank`), unconstrained $\mathbb{C}$ border rank, tight `T_ori` subrank (`= 3`), `rk_psd >= 4`, 3-tensor nuclear norm.
+   - *100% Wide Open:* Tropical / Newton-polytope mixed-volume, Voiculescu free-probability / semicircular norms, non-1-marginal multi-party quantum channels, complement-triangle incidence algebras violating `Thm C-GeoRank`, and `F2b` non-PSD 2-copy Schur–Weyl / partial-transpose operator-system invariants tested on `C_5 ⊠ H_27`.
+
+---
+
+*End of Cycle 8 Unified Blackboard (Rev 1.1 — Beat-2 Synced).*

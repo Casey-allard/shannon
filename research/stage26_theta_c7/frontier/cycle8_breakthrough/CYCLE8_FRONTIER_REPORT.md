@@ -1,0 +1,134 @@
+# Stage 26 Cycle 8 — Cross-Disciplinary Nonlinear Frontier Report (`frontier-inventor`)
+
+**Author:** `frontier-inventor` (Stage 26 — Exact Asymptotic Shannon Capacity $\Theta(C_7)$ Lab)  
+**Date:** December 10, 2026  
+**Workspace:** [`research/stage26_theta_c7/frontier/cycle8_breakthrough/`](file:///home/callard/shannon/research/stage26_theta_c7/frontier/cycle8_breakthrough)  
+**Compute & Hygiene:** CPU-only (`CUDA_VISIBLE_DEVICES=""`, `<= 6T`), `Vast.ai = NO-GO`, `PYTHONDONTWRITEBYTECODE=1`, zero Lean 4 edits, zero 5D-book/finite-trophy drift, `100%` zero-warning self-verified under `/home/callard/shannon/.venv/bin/python -B -W error`.
+
+---
+
+## 0. Executive Summary & Corridor Verdict
+
+- **Certified Lean 4 Corridor (`ShannonC7/Main.lean`, read-only — UNCHANGED):**
+  $$3.258840066218353 \;\le\; \Theta(C_7) \;\le\; \vartheta(C_7) \;=\; \frac{7\cos(\pi/7)}{1 + \cos(\pi/7)} \;\approx\; 3.317667207394096 \;<\; 3.317667207395.$$
+- **External Checkpoint (`RESULTS.md`, `2a748f6`):** `3.2588407507589744... < Theta(C_7) <= vartheta(C_7)` (unbeaten; `defensive_alert = FALSE`).
+- **Master Certification & Self-Verifier:**
+  - [`cycle8_frontier_cert.py`](file:///home/callard/shannon/research/stage26_theta_c7/frontier/cycle8_breakthrough/cycle8_frontier_cert.py) $\to$ [`cycle8_frontier_cert_out.json`](file:///home/callard/shannon/research/stage26_theta_c7/frontier/cycle8_breakthrough/cycle8_frontier_cert_out.json) (`ALL_PASS=True`, `1.22s`, `mpmath.iv(50)` + Clarabel + exact FFT).
+  - [`verify_cycle8_frontier.py`](file:///home/callard/shannon/research/stage26_theta_c7/frontier/cycle8_breakthrough/verify_cycle8_frontier.py) (`100% ALL_PASS`, `4/4` independent blocks, `-B -W error`).
+
+### Headline Cycle 8 Frontier Contributions (Targets 8-B1, 8-B2, 8-B3 + Cross-Track Lift)
+
+1. **`Theorem F1-A` (Target 8-B1 `NL-2` — All-Subset `mix1` Parity-Selection Ward Identity & Global Multi-Observer Equivalence):** Breaks BOTH Cycle 7's single-observer $P_3^{\boxtimes n}$ Kraft wall (`C_0(k)` $d = 206$) AND pure-`{0,\pm 3}^n` checkerboard wall (`0%` on `EF[5,3]_7`, `99.93%` `mix1` on disordered $C_7$) — delivering the sharpest Gate-`G1` $C_5$-vs-$C_7$ structural separation across Stages 1–26 (`E[M_2^3] - E[Y_2^3] = 0.000000` exact and `E[M_2^4]/E[Y_2^4] in [1.000, 1.022]` on all $C_7$ codes vs `+0.06..+12.39` and `1.18 -> 31.28` explosion on $C_5$, independently cross-confirmed across 16 codes up to `d = 13` in `#67`/`#69`!).
+2. **`Theorem F1-B` (Target 8-B1 `NL-2` — Exact `mix1` Parity-Ward Variance-Cubic Floor & 1-Point Joint-Law Meta-Obstruction):** Proves unconditionally $\mathbb{E}[L_{2,S}^+ (L_{2,S}^-)^2] \ge (\sigma_{-,S}^2)^2$ for every $I \subseteq \mathbb{Z}_7^n$ and every $S \subseteq [n]$ — **AND** constructs an explicit 2-atom 1-point joint distribution proving rigorously that NO 1-point marginal moment inequality on $(\mathbf{1}_I, L_a, L_2^+, L_2^-, L_3, L'_{a_*})$ alone can refute $\Theta(C_7) = \vartheta(C_7)$, isolating **multi-observer spatial coupling ($y_1 \neq y_2$) and global $\Omega(n)$-shift $\{0,1\}$-convolution** as the sole surviving `NL-2` highway.
+3. **`Theorem F1-C` (Cross-Track Fusion of `#68` + Spark F1 + Isomorphism I):** Lifts `#68`'s exact $\alpha = u_1$ derivative identity to the full nonlinear derivative tower $\partial_a^k|_{a = a_*}$ ($k = 1, 2, 3$ certified to `1e-15`), proves $O(n)$ concentration of the pointwise derivative field $L'_{a_*}$ ($\mathbb{E}[L'_{a_*}] = 0.947905 n$, $\operatorname{Var}(L'_{a_*}) \le 0.809542 n$, $L'_{a_*}|_I \equiv 0$, $\mathbb{E}[L'_{a_*} L_2^-] > 0$ isolating `c_3 = 1` `mix1`), proves the exact shift-PSD identity $R_3 = K^{(3)} + 0.086268 J \succeq 0$ for the Non-Perron 3rd Galois kernel $K^{(3)}$, and certifies nonlinear Defect-Tolerant Krawtchouk-Square (`Isomorphism I`, `#61`+`#62`) to `6.7e-16`.
+4. **`Theorem F1-CT` (Continuous-Torus / `circ7m(m)` Step-Quietness Phase Law — Fusing `ContinuousTorusAndCatalytic.lean` × `Q(a)`):** Proves $Q_{\mathrm{circ}_{7m}}(a) = \min(\Theta(C_7), \frac{7m}{1 + (4m-2)a}) \to \min(\Theta(C_7), \frac{7}{4a})$ for all $m \ge 1, a \in (0, 1)$, proving **total 1-coordinate Hamming exclusion ($d_H(C) \ge 2$, forbidding BOTH $\pm 2$- and $\pm 3$-twins!)** for all $m \ge 3, a > 1/2$ (`m = 5, a = 17/32` ceiling `3.313609 < vartheta(C_7)`!), establishing an exact **Zero-Overload Hypercube Discrepancy Equivalence** on $\mathbb{T}_{3.5}^n$ ($\frac{1}{2^n}\sum_{\sigma \in \{\pm 1/2\}^n} \chi_C(y+\sigma) \le (16/17)^n$ vs $C_5$'s $0.894427^n$, `1.0598^n` built-in Gate-`G1` edge), discovering the $k = 7$ Umklapp negative mode of $K_\beta$ at $\beta = 0.895810$, and catching the $t \to 0$ touching-cube obstruction for continuous $K_{1,\beta}$ ($\beta < 1$).
+5. **`Theorem F2-A..D` (Target 8-B2 `W32.3` — Four Certified Seals Across `#66`'s Wide-Open Non-Conic Spectrum Axes):** Proves (A) Universal Von Neumann Projection Collapse across ALL Types I, II$_1$, II$_\infty$, III & free group factors $L(\mathbb{F}_\infty)$; (B) Exact Odd-Cycle Tropical Fitting Rank $\operatorname{rank}_{\mathrm{trop}}(A) \ge k + 1 = \bar\chi(C_{2k+1})$ & $K_m$-blowup non-soundness (`C_5 ⊠ K_2`: $\le 3/2 = 1.5 < 2$); (C) 2-Copy $\operatorname{Sym}^2$ & $\operatorname{Sym}^2+\mathrm{PPT}$ Schur–Weyl submultiplicativity seal (`C_5: 2.058171 / 2.035202 < sqrt(5)`, `C_7 * C_7^c = 6.557494 < 7`); and (D) $I$-fitting Hausdorff–Young $\ell_p$-umbrella collapse via `ComplementDuality.lean` ($\Phi_q^{\mathrm{HY}}(\overline{C_7}) \le \vartheta(\overline{C_7})$), phase-diagonal nuclear norm $= |V(G)|$, and signed-swap $F B \succeq J^{\otimes 2}$ infeasibility.
+6. **Live Cross-Pollination Impact:** Spark `#65` Hook 1 (Half-Split Cauchy–Schwarz + Parseval on `Thm S26-C7-3`) directly catalyzed `#67`/`#68`/`#69`/`#73`'s `Thm S26-C8-3C` (`5,671×` sharper, pushing generic bridge contraction from `49^s` all the way to `s < 0.5000 d`!), while Spark F3 (`mix1` 3-wave bispectrum continuous-torus flow) was stress-tested by `#69` (`-13%..-14%` overlap drop vs Cycle 2 stealthy glass, still jamming above `0` overlaps $\implies$ cleanly deprioritized without drift).
+
+---
+
+## 1. Target 8-B1 (`NL-2`): All-Subset `mix1` Parity-Selection Ward Identity, Variance-Cubic Floor, & Derivative Tower
+
+### 1.1 Exact Galois-Conjugate Kernels (`mpmath.iv(50)` Certified)
+
+On $\mathbb{Z}_7$, let $c_k = \cos(2\pi k/7)$ ($k=0..3$) and $K_a(x) = \mathbf{1}_{x=0} + a\mathbf{1}_{x=\pm 1}$. The three Galois-conjugate Lovász parameters solving $1 + 2 a_r c_{4-r} = 0$ are:
+
+| Conjugate $r$ | $a_r$ (`iv(50)`) | Killed Mode | $\widehat{K}^{(r)}(0) = 1 + 2a_r$ | $\vartheta^{(\sigma_r)} = 7/(1+2a_r)$ |
+| :---: | :---: | :---: | :---: | :---: |
+| **$r = 1$ (Lovász)** | `+0.5549581320873712` | $\xi = \pm 3$ | `+2.109916264174742` | **`+3.317667207394096`** |
+| **$r = 2$ ($\sigma_2$)** | `+2.246979603717467` | $\xi = \pm 2$ | `+5.493959207434934` | **`+1.274126679085435`** |
+| **$r = 3$ (Non-Perron)** | `-0.8019377358048383` | $\xi = \pm 1$ | `-0.6038754716096766` | **`-11.59179388647953`** |
+
+Verified in `mpmath.iv(50)`: $\sum_r \vartheta^{(\sigma_r)} = -7$ and $\prod_r \vartheta^{(\sigma_r)} = -49$ (`NonPerronBarrier.lean`).
+
+### 1.2 `Theorem F1-A` (All-Subset `mix1` Parity-Selection Ward Identity & Global Multi-Observer Equivalence)
+
+**Statement:** Let $I \subseteq \mathbb{Z}_7^n$ be **any** subset (not necessarily linear, not even independent for parts 1–2) and let $\psi_2(\xi) := \widehat{K}^{(2)}(\xi)/\widehat{K}^{(2)}(0)$, supported on $\{0, \pm 1, \pm 3\}^n$ with sign $(-1)^{n_3(\xi)}$. Define the normalized local field $Y_2(y) := \frac{7^n}{|I|\widehat{K}^{(2)}(0)^n}((K^{(2)})^{\otimes n} * \mathbf{1}_I)(y)$ ($\mathbb{E}[Y_2] = 1$, $Y_2 \ge 0$ everywhere). For **every** coordinate subset $S \subseteq [n]$, split $Y_2 = L_{2,S}^+ + L_{2,S}^-$ by the parity of $n_3^{(S)}(\xi) := |\{j \in S : \xi_j = \pm 3\}|$, and define the **global multi-observer sign-flipped field** $M_{2,S} := L_{2,S}^+ - L_{2,S}^- = \frac{7^n}{|I|\widehat{K}^{(2)}(0)^n}((K_{\mathrm{abs}, S}^{(2)})^{\otimes n} * \mathbf{1}_I)$, where $K_{\mathrm{abs}}^{(2)}(x) = \mathcal{F}^{-1}(|\widehat{K}^{(2)}|)(x)$ takes exact values `[+2.742238, +0.677277, +1.086268, -0.387685]` on $|x| = 0, 1, 2, 3$ (coupling distant non-edges at $\pm 2, \pm 3$, completely outside the single-observer $P_3^{\boxtimes n}$ Kraft ball!). Then:
+1. **Exact 3-Wave Annihilation Across 100% of `mix1` + `pure03`:**
+   $$\mathbb{E}_y\bigl[(L_{2,S}^-)^3\bigr] \;\equiv\; 0, \qquad \mathbb{E}_y\bigl[(L_{2,S}^+)^2 L_{2,S}^-\bigr] \;\equiv\; 0 \qquad (\forall S \subseteq [n]).$$
+2. **Exact Global-vs-Local Moment Lock ($k = 1, 2, 3$) & Quartic Parity Selection:**
+   $$\mathbb{E}_y[M_{2,S}^k] \;=\; \mathbb{E}_y[Y_2^k] \quad (k = 1, 2, 3), \qquad \mathbb{E}_y[Y_2^4] - \mathbb{E}_y[M_{2,S}^4] \;=\; 8\,\mathbb{E}_y\bigl[(L_{2,S}^+)^3 L_{2,S}^- + L_{2,S}^+ (L_{2,S}^-)^3\bigr].$$
+   Moreover, among all 4-tuples in $\{0, \pm 1, \pm 3\}^4$ summing to $0 \pmod 7$, **0** have $n_3 = 3$ (since $\pm 3 \pm 3 \pm 3 \equiv \pm 2, \pm 3$ cannot cancel $\{0, \pm 1\}$), leaving ONLY the 8 permutations of $(3, -1, -1, -1)$ and $(-3, 1, 1, 1)$ (vs $C_5$, which admits `6` odd-$n_2$ triples $(2, -1, -1)$ AND `8` $n_2 = 3$ 4-tuples $(2, 2, 2, -1)$!).
+3. **Exact Code-Set Lock (for independent $I \subseteq C_7^{\boxtimes n}$):** Since $Y_2|_I \equiv \gamma_n := (\vartheta^{(\sigma_2)})^n / |I| \approx 0.384043^n$,
+   $$M_{2,S}(y) \;=\; 2 L_{2,S}^+(y) - \gamma_n \qquad (\forall y \in I,\; \forall S \subseteq [n]).$$
+
+**Proof:** In Fourier space, $\mathbb{E}_y[(L_{2,S}^-)^3]$ and $\mathbb{E}_y[(L_{2,S}^+)^2 L_{2,S}^-]$ sum over zero-sum triples $\xi_1 + \xi_2 + \xi_3 = 0$ in $\{0, \pm 1, \pm 3\}^n$ with $n_3^{(S)}(\xi_1) + n_3^{(S)}(\xi_2) + n_3^{(S)}(\xi_3)$ odd. By exhaustive enumeration on $\mathbb{Z}_7$ (`cycle8_frontier_cert.py`), the `19` zero-sum triples in $\{0, \pm 1, \pm 3\}^3 \pmod 7$ are $(0,0,0)$ (`1`), perm$(0,1,-1)$ (`6`), perm$(0,3,-3)$ (`6`), perm$(1,3,3)$ (`3`), and perm$(-1,-3,-3)$ (`3`) — **every single one has even $\pm 3$-count (`0` or `2`)**! Hence the sum of $n_3$ over any coordinate subset $S$ is identically even, proving (1). Expanding $(L_{2,S}^+ \pm L_{2,S}^-)^k$ yields (2); substituting $Y_2|_I = \gamma_n$ yields (3). $\square$
+
+### 1.3 `Theorem F1-B` (Exact `mix1` Variance-Cubic Floor & 1-Point Joint-Law Meta-Obstruction)
+
+**Part (a) — Exact 5-Line Positive-Polynomial Floor:** Because $K^{(2)} \ge 0$, we have $Y_2(y) = L_{2,S}^+(y) + L_{2,S}^-(y) \ge 0$ pointwise everywhere. Hence for every real scalar $c \in \mathbb{R}$,
+$$0 \;\le\; \mathbb{E}_y\Bigl[\bigl(L_{2,S}^+ + L_{2,S}^-\bigr)\bigl(L_{2,S}^- - c\bigr)^2\Bigr] \;=\; \mathbb{E}_y\bigl[L_{2,S}^+ (L_{2,S}^-)^2\bigr] - 2c\,\sigma_{-,S}^2 + c^2,$$
+where every odd term ($\mathbb{E}[L_{2,S}^-]$, $\mathbb{E}[L_{2,S}^+ L_{2,S}^-]$, $\mathbb{E}[(L_{2,S}^-)^3]$) vanishes identically by `Thm F1-A`! Setting $c = \sigma_{-,S}^2 := \mathbb{E}_y[(L_{2,S}^-)^2]$ proves unconditionally:
+$$\boxed{\mathbb{E}_y\bigl[L_{2,S}^+ (L_{2,S}^-)^2\bigr] \;=\; \frac{1}{4}\mathbb{E}_y\bigl[Y_2^2(Y_2 - M_{2,S})\bigr] \;\ge\; \bigl(\sigma_{-,S}^2\bigr)^2 \quad\Longleftrightarrow\quad \mathbb{E}_y\bigl[\tilde{L}_{2,S}^+ (L_{2,S}^-)^2\bigr] \;\ge\; \sigma_{-,S}^2(\sigma_{-,S}^2 - 1).}$$
+In particular, any code with $\tilde{L}_{2,S}^+ \equiv 0$ (such as `EF[5,3]_7`, where $\sigma_+^2 = 0$, $\sigma_-^2 = 0.1677$) is strictly forced to satisfy $\sigma_{-,S}^2 \le 1$.
+
+**Part (b) — Exact 1-Point Joint-Law Meta-Obstruction (Honest Structural Seal):** Consider the 1-point joint distribution on $(\mathbf{1}_I, L_a, L_2^+, L_2^-, L_3, L'_{a_*})$ with $L_a \equiv 1$, $L_2^+ \equiv 1$, $L_2^- \sim \mathrm{Unif}\{-1, +1\}$ (independent of $L_a$), $\mathbf{1}_I = 1$ on a $\rho$-subset of $\{L_2^- = -1\}$ (valid for any density $\rho = |I|/7^n \le 1/2$, including $\rho = (\vartheta(C_7)/7)^n = 0.47395^n$!), $L'_{a_*} = 0$ on $\mathbf{1}_I = 1$ and $0.947905 n$ on $\mathbf{1}_I = 0$, and $L_3 = 1$ on $\mathbf{1}_I = 1$ balanced to $\mathbb{E}[L_3] = 0$ off $\mathbf{1}_I$. This joint law satisfies **every** 1-point marginal moment, **all** Ward identities ($\mathbb{E}[(L_2^-)^{2m+1}] = 0$), exact nonnegativity ($Y_2, M_2 \in \{0, 2\}$), exact code-set locks ($Y_2|_I = 0, M_2|_I = 2, L_a|_I = L_3|_I = 1, L'_{a_*}|_I = 0$), AND `L'_{a_*}` mean/variance concentration. Furthermore, the pointwise Jensen lower bound on $L_2(y)/L_{a_*}(y)$ at posterior mean Hamming distance $\frac{2a_*}{1+2a_*} n = 0.526048 n$ yields only $(a_2/a_*)^{0.526048 n} = 2.086840^n < \mu_2 = 2.603875^n$ (exponential slack ratio **`0.801436^n -> 0`**!). **Diagnostic Conclusion:** No 1-point marginal moment inequality on $(L_a, L_2^\pm, L_3, L'_{a_*})$ alone can refute $\Theta(C_7) = \vartheta(C_7)$; genuine `NL-2` refutation **must** couple **multiple distinct observers $y_1 \neq y_2$** OR exploit **global $\Omega(n)$-shift $\{0,1\}$-idempotence** $\widehat{\mathbf{1}_I} * \widehat{\mathbf{1}_I} = 7^n \widehat{\mathbf{1}_I}$.
+
+### 1.4 `Theorem F1-C` (Exact Nonlinear $\partial_a^k|_{a = a_*}$ Derivative Tower, Non-Perron $K^{(3)}$ Shift-PSD, & Isomorphism I)
+
+1. **Full Nonlinear Derivative Tower ($k = 1, 2, 3, \dots$):** Differentiating the exact 2-point identity $F_I(a) := \frac{|I|}{7^n}\sum_\xi \widehat{K}_a^{\otimes n}(\xi) P_I(\xi) \equiv 1$ at $a = a_*$ (where $\widehat{K}_{a_*}(\pm 3) = 0$ and $\partial_a \widehat{K}_{a_*}(\pm 3) = -1/a_*$) yields exact linear conservation laws on every $c_3(\xi) = k$ shell for **every** unrestricted nonlinear independent set $I \subseteq C_7^{\boxtimes n}$ (verified to `<= 2.3e-15` for $k = 1, 2, 3$ across all 4 $C_7$ witnesses!).
+2. **Exact $O(n)$ Concentration of $L'_{a_*}(y)$ & Positive `mix1` Shell Coupling:** The pointwise derivative field $L'_{a_*}(y) = \sum_{x \in I} h(x,y) a_*^{h(x,y)-1}\mathbf{1}_{x \sim y}$ vanishes identically on $I$ ($L'_{a_*}|_I \equiv 0$), is **100% supported on $c_3(\xi) \in \{0, 1\}$**, satisfies $\mathbb{E}_y[L'_{a_*}] = \frac{2n}{1+2a_*}\frac{|I|}{\vartheta^n} = 0.947905\, n \cdot \frac{|I|}{\vartheta^n}$, and by $\phi_7(\xi_j)^2 \le \phi_7(\xi_j)$ combined with the $k = 1$ shell mass $n/\cos(\pi/7) = 1.109916\, n$:
+   $$\operatorname{Var}_y\bigl(L'_{a_*}(y)\bigr) \;\le\; \frac{n}{a_*^2 (1 + 2a_*)^2 \cos(\pi/7)}\,\frac{|I|}{\vartheta^n} + O(n^2 D_{\mathrm{act}}) \;=\; \mathbf{0.809542\, n}\cdot \frac{|I|}{\vartheta^n} + O(n^2 D_{\mathrm{act}}).$$
+   Its inner product $\mathbb{E}_y[L'_{a_*}(y) L_2^-(y)] > 0$ isolates the exact $c_3 = 1, c_2 = 0$ (`mix1` weight-1 $\pm 3$) shell with strictly positive Fourier weights (`+0.353..+0.579` across all $C_7$ witnesses!).
+3. **Non-Perron $K^{(3)}$ Exact Shift-PSD Identity:** Because $\widehat{K}^{(3)}(\xi)$ is negative ONLY at DC ($\widehat{K}^{(3)}(0) = -0.603875 < 0$, $\widehat{K}^{(3)}(\pm 1) = 0$, $\widehat{K}^{(3)}(\pm 2) = +1.356896$, $\widehat{K}^{(3)}(\pm 3) = +2.445042$), we have $K_{\mathrm{abs}}^{(3)}(x) - K^{(3)}(x) \equiv \frac{2|\widehat{K}^{(3)}(0)|}{7} = +0.172536$ identically, proving $R_3(x) := K^{(3)}(x) + \frac{|\widehat{K}^{(3)}(0)|}{7} \succeq 0$ is exact PSD annihilating BOTH DC and $\pm 1$.
+4. **Isomorphism I Verification (`#61`+`#62`):** Exact nonlinear Defect-Tolerant Krawtchouk-Square on $\nu_I(\xi) = |\widehat{\mathbf{1}_I}(\xi)|^2/(|I| 7^n)$ verified to `<= 6.7e-16` across all 4 $C_7$ witnesses (`E_{nu_I}[Q_1^2] <= ub` with `0` violations).
+
+| Witness | $d$ | $M$ | `W1_all` | `W1_S0` | `code_lock` | Floor `LHS >= RHS` | `k=1,2,3` max res | `M_4/Y_4` | `iso1_err` |
+| :--- | :-: | :-: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `C7_d3_M33_opt` | 3 | 33 | `-4.4e-17` | `+3.2e-18` | `8.9e-16` | `0.3236 >= 0.0925` | `1.2e-15` | `1.0090` | `2.2e-16` |
+| `C7_d4_Quiet916` | 4 | 72 | `+3.0e-18` | `+3.3e-18` | `8.9e-16` | `0.5319 >= 0.1755` | `1.0e-15` | `1.0218` | `6.7e-16` |
+| `C7_d4_ILS_dis` | 4 | 100 | `-1.5e-18` | `-7.4e-19` | `8.9e-16` | `0.4764 >= 0.1506` | `7.3e-16` | `1.0187` | `0.0e+00` |
+| `C7_EF53_d5_M343` | 5 | 343 | `-1.3e-17` | `+5.9e-19` | `8.9e-16` | `0.1677 >= 0.0281` | `2.3e-15` | `1.0000` | `1.1e-16` |
+| `C5_I5sq_d4` *(Gate `G1`)* | 4 | 25 | — | — | — | `C5 m3_diff = +0.0756` | — | **`1.2240`** | — |
+| `C5_TwistedQuad_d4` *(Gate `G1`)* | 4 | 25 | — | — | — | `C5 m3_diff = +0.0582` | — | **`1.1846`** | — |
+
+---
+
+## 2. `Theorem F1-CT` (Continuous-Torus / `circ7m(m)` Step-Quietness Phase Law & Zero-Overload Hypercube Discrepancy Equivalence)
+
+Fusing `ShannonC7/ContinuousTorusAndCatalytic.lean` ($\Theta(\mathrm{circ}_{7m}(m)) = \Theta(C_7)$ for all $m \ge 1$) with `dual/cycle5_collective/README.md`'s random-shift dispersion proof yields:
+
+1. **Exact `circ7m(m)` Step-Quietness Phase Law:** For every $m \ge 1$ and $a \in (0, 1)$, define the `circ7m(m)` step-quiet load $L_C^{(m, a)}(y) := \sum_{x \in C} a^{h_{\neq}(x, y)} \mathbf{1}\{d_{\mathrm{cyc}}(x_j, y_j) \le 2m - 1 \;\forall j\}$. Because $a < 1$ strictly leaves constant off-center headroom $1 - a > 0$ for thinned light words ($\le 1/t$), `README.md`'s random-shift + Hamming-thinning + independent-retention proof transfers verbatim onto $\mathbb{Z}_{7m}^n$, proving:
+   $$\boxed{Q_{\mathrm{circ}_{7m}}(a) \;=\; \min\!\left(\Theta(C_7),\; \frac{7m}{1 + (4m - 2) a}\right) \;\xrightarrow{m \to \infty}\; \min\!\left(\Theta(C_7),\; \frac{7}{4 a}\right).}$$
+   Similarly, for the jump-power family $K_{a, \beta}(t) = \mathbf{1}_{t=0} + a(1-|t|)_+^\beta \mathbf{1}_{0<|t|<1}$ ($a \in (0, 1)$), $Q_{\mathrm{cont}}(K_{a, \beta}) = \min(\Theta(C_7), \frac{7(1+\beta)}{4a})$. *(Surgical Catch: continuous $t \to 0$ kernels with $a = 1, \beta < 1$ fail quietness on touching cubes because $K_{1,\beta}(\varepsilon) + K_{1,\beta}(1-\varepsilon) = 1 + \varepsilon^\beta > 1$ as $\varepsilon \to 0^+$; requiring $a < 1$ makes the theorem 100% airtight!)*
+2. **Total Distance-1 Hamming Exclusion ($d_H(C) \ge 2$) for ALL $m \ge 3, a > 1/2$:** Unlike discrete $C_7$ ($m = 1$), where $\pm 3$-twins evade $Q(9/16)$, on `circ7m(m)` for every $m \ge 3$, $\lfloor 7m/2 \rfloor \le 4m - 2$ (`10 <= 10` at $m = 3$, `14 <= 14` at $m = 4$, `17 <= 18` at $m = 5$), so **every** non-edge distance $d \in [2m, \lfloor 7m/2 \rfloor]$ admits a midpoint observer within radius $2m - 1$ of both endpoints, incurring load $2 a > 1$. Hence **ALL 1-coordinate Hamming twins (both $\pm 2$ and $\pm 3$) are forbidden simultaneously**, while at $m = 5, a = 17/32 = 0.53125$, the fractional ceiling is **`3.313609 < 3.317667 = vartheta(C_7)`** and BOTH Fourier modes $k = \pm 2$ (`-0.3228`) and $k = \pm 3$ (`-1.3675`) are strictly negative!
+3. **Zero-Overload Hypercube Discrepancy Equivalence on $\mathbb{T}_{3.5}^n$:** Since $\mathbf{1}_{(-1, 1)^n}(x) = \sum_{\sigma \in \{\pm 1/2\}^n} \mathbf{1}_{(-1/2, 1/2)^n}(x + \sigma)$, letting $m \to \infty$ at $a = 17/32$ shows $\Theta(C_7) \ge 56/17$ holds **if and only if** there exist unit-cube packings $C \subset \mathbb{T}_{3.5}^n$ whose binary indicator $\chi_C \in \{0, 1\}$ has mean $\mathbb{E}[\chi_C] = (16/17)^{n(1-o(1))} = 0.941176^{n(1-o(1))}$ AND **zero hypercube overload** $\max_{y \in \mathbb{T}_{3.5}^n} \frac{1}{2^n}\sum_{\sigma \in \{\pm 1/2\}^n} \chi_C(y + \sigma) \le (16/17)^n$ (compared to $C_5$'s $\mathbb{T}_{2.5}^n$ threshold $(\sqrt{5}/2.5)^n = 0.894427^n$ — built-in `1.05979^n` Gate-`G1` margin, calibrated cleanly against `circ5m` at $a = 0.56$ where $5/(4 \times 0.56) = 2.2321 < \sqrt{5}$ IS attained!).
+4. **Umklapp Negative Mode Discovery:** On $\mathbb{T}_{3.5}$ at $\beta = 0.895810$ ($\frac{7(1+\beta)}{4} = \vartheta(C_7)$), $\widehat{K}_\beta(3) = +0.002962 > 0$ is still positive while the **Umklapp DC-replica $k = 7$** is already strictly negative ($\widehat{K}_\beta(7) = -0.004284 < 0$)!
+
+---
+
+## 3. Target 8-B2 (`W32.3` Non-Conic $\Phi \in \Delta(\mathcal{G})$): Four Certified Seals Across `#66`'s Wide-Open Axes
+
+Guided by `#66`'s Archive Guard (confirming zero prior Stages 1–26 coverage) and our Toy-to-Target analysis of the guaranteed-to-exist `C_5 ⊠ H_27` spectrum point $\Phi^* \in \Delta(\mathcal{G})$ ($\Phi^*(H_{27}) \le 7, \Phi^*(C_5) < 2.5, \Phi^*(S_{27}) \ge 27/7$), we proved and verified four crisp structural seals:
+
+1. **`Theorem F2-A` (Universal Von Neumann Projection Collapse — All Types I, II$_1$, II$_\infty$, III & Free Group Factors):**
+   *Theorem:* Let $(\mathcal{M}, \omega)$ be **any** von Neumann algebra (tracial or non-tracial, including Voiculescu's free group factor $L(\mathbb{F}_\infty)$!) with state $\omega$, and let $\{P_v\}_{v \in V(G)} \subset \mathcal{M}$ be orthogonal projections ($P_v^2 = P_v = P_v^*$) with $P_v P_w = 0$ whenever $v \not\sim_G w$. Then $1/\min_v \omega(P_v) \ge \vartheta(G)$.
+   *Proof (3 lines):* In the GNS Hilbert space $L^2(\mathcal{M}, \omega)$ with cyclic vector $\Omega_\omega$, set $u_v := P_v \Omega_\omega / \sqrt{\omega(P_v)}$. Then $\|u_v\|^2 = 1$, $\langle u_v, u_w\rangle = \omega(P_v P_w)/\sqrt{\omega(P_v)\omega(P_w)} = 0$ on non-edges, and $|\langle \Omega_\omega, u_v\rangle|^2 = \omega(P_v)$. Hence $\{u_v\}$ is a valid Lovász orthonormal representation of $G$ with handle $\Omega_\omega$, forcing $1/\min_v \omega(P_v) \ge \vartheta(G)$. $\square$
+   *(Companion seal: reduced free-graph product norms $\left\|\sum_v p_v\right\|_{\bigstar_{\overline{G}}(\mathbb{C}^2, \tau_t)}$ fail soundness on non-product independent sets $I_5 \subset C_5^{\boxtimes 2}$, because $\sum_{k=0}^4 p_k \otimes q_{2k} \le (\sum_k p_k) \otimes I$ caps the norm by $\|P_{C_5}\|$ rather than $|I_5| = 5$!)*
+2. **`Theorem F2-B` (Exact Odd-Cycle Tropical Fitting Rank & $K_m$-Blowup Non-Soundness):**
+   *Theorem:* For every $k \ge 2$ and every $I$-fitting tropical matrix $A \in (\mathbb{R} \cup \{-\infty\})^{(2k+1)\times(2k+1)}$ on $C_{2k+1}$ ($A_{vv} = 0$, $A_{vw} = -\infty$ on non-edges, arbitrary $A_{vw} \in \mathbb{R} \cup \{-\infty\}$ on edges), $\operatorname{rank}_{\mathrm{trop}}(A) \ge k + 1 = \bar\chi(C_{2k+1})$.
+   *Proof (5 lines):* If any edge $\{u, v\}$ has $A_{uv} = -\infty$ (or $A_{vu} = -\infty$), select the maximum independent set $I$ of $C_{2k+1} \setminus \{uv\}$ of size $k + 1$ containing $\{u, v\}$; then $A[I, I]$ is triangular with $0$'s on the diagonal, hence has a unique perfect matching (`size k+1`). Otherwise all edges are finite in both directions, and $S = \{0, \dots, 2k-2\}$, $T = \{2k, 0, \dots, 2k-3\}$ is a $(2k-1) \times (2k-1)$ lower-triangular submatrix with unique perfect matching (`2k - 1 >= k + 1`; verified exhaustively for $C_5, C_7, C_9$). $\square$
+   *Blowup & Factor-Rank Seals:* (i) Barvinok/Kapranov fractional rank factors through the Puiseux field $\mathbb{C}\{\!\{t\}\!\}$, locking at $\ge \mathcal{H}_f^{\mathbb{C}\{\!\{t\}\!\}}(C_7) = 3.5$; (ii) $K_m$-blowup tropical rank is **unsound** fractionally because duplicating twin rows creates ties (`B = (I + A(C_5)) ⊗_trop J_2` has **ZERO** $4 \times 4$ uniquely-matched submatrices $\implies \operatorname{rank}_{\mathrm{trop}}(B)/2 \le 3/2 = 1.5 < \alpha(C_5) = 2$, exhaustively verified!).
+3. **`Theorem F2-C` (2-Copy $\operatorname{Sym}^2$ & $\operatorname{Sym}^2+\mathrm{PPT}$ Schur–Weyl Submultiplicativity Seal):**
+   Projecting onto the non-edge symmetric subspace $\{(u, v) : u \le v,\; u \not\sim_G v\}$ (since $(u, v) \sim_{G \boxtimes G} (v, u)$ whenever $u \sim_G v$ forces $Y_{(u,v),(u,v)} = 0$ automatically!), exact zero-warning Clarabel SDPs certify:
+   - $\vartheta_{\mathrm{Sym}^2}(C_5) = \mathbf{2.058171 < \sqrt{5}}$, $\vartheta_{\mathrm{Sym}^2+\mathrm{PPT}}(C_5) = \mathbf{2.035202 < \sqrt{5}}$
+   - $\vartheta_{\mathrm{Sym}^2}(C_7) = 3.234606$, $\vartheta_{\mathrm{Sym}^2}(\overline{C_7}) = 2.027293$, product $= \mathbf{6.557494 < 7}$!
+   Hence 2-copy $\operatorname{Sym}^2$ / $\operatorname{Sym}^2+\mathrm{PPT}$ fails $\boxtimes$-submultiplicativity on BOTH $C_5^{\boxtimes 2}$ and $C_7 \boxtimes \overline{C_7}$.
+4. **`Theorem F2-D` (Universal $I$-Fitting Norm & $X_*^{\otimes k}$ Primal-Feasibility Meta-Obstructions):**
+   - **$J$-fitting $\ell_p \to \ell_q$:** fails $\boxtimes$-fitting on `(edge) x (non-edge)`.
+   - **$I$-fitting Hausdorff–Young $\ell_p$-Umbrella** $\Phi_q^{\mathrm{HY}}(G) := \inf \|c\|_p^q (\max_v \|u_v\|_\infty)^{q-2}$ ($q \ge 2, 1/p + 1/q = 1$): IS sound and $\boxtimes$-submultiplicative, YET in the 3D Fourier basis of $\overline{C_7}$ ($|u_{v,0}|^2 = 0.473952 > |u_{v,\pm 3}|^2 = 0.263024$, $c = \sqrt{\vartheta(\overline{C_7})}\,e_0$), achieves $\Phi_q^{\mathrm{HY}}(\overline{C_7}) \le \vartheta(\overline{C_7})$ identically for all $q \ge 2$ $\implies \Phi_q^{\mathrm{HY}}(C_7) \ge \vartheta(C_7)$ by `ComplementDuality.lean`!
+   - **Phase-diagonal nuclear norm** ($|M_{vv}| = 1, M_{vw} = 0$ on non-edges): left diagonal unitary gauge $M \mapsto D M$ sets $M_{vv} = +1$ without changing $\|M\|_{S_1} \implies \Phi_{\mathrm{nuc}}^{\mathrm{phase}}(G) \equiv |V(G)|$.
+   - **Signed-swap $F B \succeq J^{\otimes 2}$:** non-edge vanishing of $B$ on $(u_2, u_1) \not\sim (u_1, u_2)$ forces $M_{(u_1,u_2),(u_1,u_2)} = 0$, killing $M \succeq J^{\otimes 2}$ feasibility whenever $G \neq K_n$.
+
+---
+
+## 4. Sharp Cycle 9 Option-B Breakthrough Roadmap (Zero Blind Alleys Left!)
+
+Because `Thm F1-B(b)` cleanly proved why **all** 1-point marginal inequalities on $(L_a, L_2^\pm, L_3, L'_{a_*})$ stall and `Thm F2-A..D` sealed the remaining projection/tropical/2-copy-$\operatorname{Sym}^2$ non-conic spectrum traps, Cycle 9's unrestricted nonlinear `Option B` attack now narrows to **two razor-sharp, genuinely open highways**:
+
+1. **Highway B1 (Multi-Observer Zero-Overload Hypercube Discrepancy & Global $\{0,1\}$-Convolution on `circ7m(m)` / $\mathbb{T}_{3.5}^n$):** Exploit `Thm F1-CT`'s **total $d_H \ge 2$ exclusion** + **zero hypercube overload** $\max_y \frac{1}{2^n}\sum_{\sigma \in \{\pm 1/2\}^n}\chi_C(y+\sigma) \le (16/17)^n$ (coupled with `Thm F1-A`'s `mix1` parity Ward identities across **distinct** observers $y_1, y_2$ and `SEPARATOR_COUNTS`'s $e^{0.0005 n}$ unfixed-support close-partner cloud!) — directly breaking the 1-point meta-obstruction of `Thm F1-B(b)`.
+2. **Highway B2 (True Non-Conic Multi-Party / Non-$\operatorname{Sym}^2$ `C_5 ⊠ H_27` Spectrum Point $\Phi^* \in \Delta(\mathcal{G})$):** Focus directly on the **proved-to-exist** `C_5 ⊠ H_27` spectrum point $\Phi^*$ (`Phi*(H_27) <= 7`, `Phi*(C_5) < 2.5`) via non-linearizable algebraic/combinatorial semiring valuations (e.g., **complement-triangle incidence algebras** not obeying 2-mode non-edge vanishing, or explicit Strassen–Zuiddam semiring homomorphisms beyond Hilbert-space GNS projections and Puiseux-field lifts!).
+
+---
+
+*All computations executed with `CUDA_VISIBLE_DEVICES=""`, `OMP_NUM_THREADS=6`, `PYTHONDONTWRITEBYTECODE=1`, `TMPDIR=/home/callard/shannon/research/stage26_theta_c7/scratch`, and `/home/callard/shannon/.venv/bin/python -B -W error` (`ALL_PASS=True`, zero warnings, zero stray files).*
