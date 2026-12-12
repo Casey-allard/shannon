@@ -1,14 +1,15 @@
 # Stage 26 — Exact Asymptotic Shannon Capacity of $C_7$ (`PLAN.md`)
 
-## Current research decision, December 12 (Stage 28 Rev 68 — DIRECT ALL-$n$ $C_7^{\boxtimes n}$ CYCLE 1 COMPLETE & AUDITED `22/22 PASS` + `4` ADVERSARIAL COUNTEREXAMPLES CAUGHT & REPAIRED, `0` DETOURS — PAUSED CLEANLY FOR USER CYCLE 2 SELECTION!)
+## Current research decision, December 12 (Stage 28 Rev 69 — DIRECT ALL-$n$ $C_7^{\boxtimes n}$ CYCLE 2 COMPLETE & AUDITED `14/14` PHASE-2 + `3` REPAIR THEOREMS, `0 FATAL FAIL`, `7` ADVERSARIAL CATCHES REPAIRED, `0` DETOURS — PAUSED CLEANLY FOR USER CYCLE 3 SELECTION!)
 
-- **Complete Plain-English Report Synced to GitHub:** [`research/stage28_direct_c7_attack/CYCLE1_DIRECT_C7_REPORT.md`](../stage28_direct_c7_attack/CYCLE1_DIRECT_C7_REPORT.md) (`26` audited all-$n$ theorems across `7` clean files, `0` non-$C_7$ detours, `0` heavy compute, spotless hygiene).
-- **Audited Cycle 1 Outcome (`ADVERSARIAL_STRESS_AND_REPAIR.md` & `CYCLE1_INDEPENDENT_PROOF_AUDIT.md`):**
-  - **22/22 Phase-1 theorems verified `100% PASS`** (`0 FAIL`, `5` precision notes); **11 subtle gaps & 4 explicit all-$n$ counterexamples caught & constructively repaired** (`Thms R28-A1-1, R28-A1-2, R28-A2-1, R28-A3-1`, repaired `Thm 3A.3(b2)`).
-  - **Unified 3-Lens Physical Picture:** Real periodic packings like `(367)^m` stall at `3.258841` because `98.34%` of their contact defect sits in single-axis $n_3 = 1$ Bragg peaks (Attack 2), triggering the `d=6` mod-5 freeze crash (`m30 = 104, fib3 = 32`, Attack 1) — a crystalline kinetic trap whose next sharp continued-fraction resonance sits at **$d = 13$ (`8/13`, $7^{8/13} = 3.3118$)** (Attack 3).
-  - **Top 3 Sharpened All-$n$ Open Lemmas Ready for Cycle 2:** **`S28-1`** (Unthinned $\mathcal{T}_7$ $K_4$-plaquette elasticity / Half-Slide 7-Ring UB), **`S28-2`** ($L^2$-flat quiet 2-step Madiman–Tetali / Active-Toeplitz PSD UB), and **`S28-3`** (Growing-state aperiodic $\mathcal{T}_7$ gluing / $d=13$ resonance constructive test).
+- **Complete Plain-English Report Synced to GitHub:** [`research/stage28_direct_c7_attack/CYCLE2_DIRECT_C7_REPORT.md`](../stage28_direct_c7_attack/CYCLE2_DIRECT_C7_REPORT.md) (`17` newly audited/repaired Cycle 2 theorems across `7` clean files; `43` total Stage 28 all-$n$ theorems; `0` non-$C_7$ detours, `0` arbitrary kill-gates, spotless hygiene).
+- **Audited Cycle 2 Highlights (`CYCLE2_ADVERSARIAL_REPAIR.md` & `CYCLE2_INDEPENDENT_AUDIT.md`):**
+  - **Full-Menu $3^n$-Orientation Chiral $L^2$-Flatness (`Thm S3.5` + `Thm R28-C2-1`):** Zero union bound across all $3^n$ orientations; pure-independent-set chiral half-slices shrink support to **`3.722106^{n/2}`** (`Thm S28-2.3` repaired with $A_\eta^{m-|J|}$); `82.77x` ratchet drives 3-step bridge entropy to **`+0.203495`** with **`44.19%` $\pm 3$ wrap-around** (`5.62x` symmetric, `Thm S28-2.4` + `Thm R28-C2-3`).
+  - **Universal Homochirality & Continuous $(A,B)$-Bridge (`Thms S1.1–S1.4` + `Thm S3.6`):** `0/44` mixed size-10 pairs across `1,365` saturated boxes; `0/240,100` opposite-chirality pairs across all 3 orbits reach `33`; exact $(A,B)$-bridge connects unthinned slicing (`B=0`) to chiral quietness (`B=0.1099`); `383x` doubling-RG tail synergy wall from `367`.
+  - **Semi-Linear / Triangular / Geometric-Cyclic Ceilings (`Thms S3.1–S3.4`):** Exact 4D cyclic lattice `M = 105`; `43/43` block-triangular $d=13$ trials locked at `|W|=4` (`3.1722`); `Thm S3.2` reframed cleanly as upper bound; `Thm S3.3(3)` repaired (`1/\rho(T_4) = 1.6569` typical + periodic `M=93, 186, 326`).
+- **Top 3 Cycle 3 Targets Ready:** **`S28-2B'`** (3-step chiral ratchet inside `3.7221^{n/2}` pure-IS fibers), **`S28-2A'`** (full $7^n \times 7^n$ chiral Toeplitz PSD + real-space $p_C \ge 0$), and **Two-Sided Unthinned/Exact-Value Strike (`S28-1-II` + `S3-2` + `S3-1`)**.
 
-**Revision:** Rev 68 (Stage 28 Cycle 1 Complete, Independently Audited, & Synced to `origin/main` — Dec 12, 2026)  
+**Revision:** Rev 69 (Stage 28 Cycle 2 Complete, Independently Audited, & Synced to `origin/main` — Dec 12, 2026)  
 **Repository:** `/home/callard/shannon` (`Casey-allard/shannon`, branch `main`)  
 **Campaign Workspace:** `/home/callard/shannon/research/stage26_theta_c7/`  
 **Swarm Title:** `Theta(C7) Stage 26 Exact-Capacity Lab`  
