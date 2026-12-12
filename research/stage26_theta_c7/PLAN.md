@@ -1,15 +1,14 @@
 # Stage 26 — Exact Asymptotic Shannon Capacity of $C_7$ (`PLAN.md`)
 
-## Current research decision, December 12 (Stage 28 Rev 67 — RUTHLESS DIRECT ALL-$n$ $C_7^{\boxtimes n}$ REFOCUS LAUNCHED! ALL 4 NON-$C_7$ DETOURS PERMANENTLY PRUNED!)
+## Current research decision, December 12 (Stage 28 Rev 68 — DIRECT ALL-$n$ $C_7^{\boxtimes n}$ CYCLE 1 COMPLETE & AUDITED `22/22 PASS` + `4` ADVERSARIAL COUNTEREXAMPLES CAUGHT & REPAIRED, `0` DETOURS — PAUSED CLEANLY FOR USER CYCLE 2 SELECTION!)
 
-- **User-Approved Strategic Refocus (`research/stage28_direct_c7_attack/CHARTER.md`):** Permanently retires side graphs ($H_7$), quantum/tracial $II_1$ von Neumann algebras (`\Theta_{\mathrm{tr}}`), `Box_meas`, Lean barrier-polishing, `700D` lower-bound chasing, and decaying single-digit $d \le 7$ tricks. `spectrum-theorist` retired.
-- **Active 6-Chair Direct $C_7^{\boxtimes n}$ Swarm (`Theta(C7) Stage 28 Direct C7^n Exact-Solution Lab`, 100% Gemini models):**
-  - **Attack 1 (`infdim-geometer`, `gemini-4-neon-xhigh`):** Direct all-$n$ **7-Layer All-Axis Slicing & Distance-3 Shortcut Obstruction** on unthinned exact maximizers of $C_7^{\boxtimes(n+1)}$ (`attack1_slicing/`).
-  - **Attack 2 (`harmonic-physicist`, `gemini-4-neon-xhigh`):** Direct all-$n$ **Observer-Quiet 2-Step $\pm 3$ Wrap-Around & Exact $\{0,1\}$ 3-Word Fourier Lock** (`L1.1'(a)` & `L1.1'(b)` / `R2-A`) on $C_7^{\boxtimes n}$ (`attack2_observer_fourier/`).
-  - **Attack 3 (`exact-value-theorist`, `gemini-4-neon-xhigh`):** Direct **Exact-Value & Infinite-Dimensional Packing Mechanism** on $(\mathbb{R}/3.5\mathbb{Z})^n$ / $C_7^{\boxtimes n}$ — Gibbs hard-core gas, Bethe/cavity free energy, 1RSB clustering/freezing, Guerra–Toninelli / Franz–Leone rigorous interpolation, and non-periodic $n \to \infty$ packing mechanisms escaping `NonPerronBarrier` (`attack3_exact_mechanism/`).
-  - **Adversary & Repair (`adversarial-repair`, `gemini-4-neon-xhigh`)** + **~150-Stage History & Plain-English Integrator (`theory-integrator`, `gemini-4-neon-high`)** + **Independent Proof Auditor (`cross-field-synth`, `gemini-4-neon-high`)**.
+- **Complete Plain-English Report Synced to GitHub:** [`research/stage28_direct_c7_attack/CYCLE1_DIRECT_C7_REPORT.md`](../stage28_direct_c7_attack/CYCLE1_DIRECT_C7_REPORT.md) (`26` audited all-$n$ theorems across `7` clean files, `0` non-$C_7$ detours, `0` heavy compute, spotless hygiene).
+- **Audited Cycle 1 Outcome (`ADVERSARIAL_STRESS_AND_REPAIR.md` & `CYCLE1_INDEPENDENT_PROOF_AUDIT.md`):**
+  - **22/22 Phase-1 theorems verified `100% PASS`** (`0 FAIL`, `5` precision notes); **11 subtle gaps & 4 explicit all-$n$ counterexamples caught & constructively repaired** (`Thms R28-A1-1, R28-A1-2, R28-A2-1, R28-A3-1`, repaired `Thm 3A.3(b2)`).
+  - **Unified 3-Lens Physical Picture:** Real periodic packings like `(367)^m` stall at `3.258841` because `98.34%` of their contact defect sits in single-axis $n_3 = 1$ Bragg peaks (Attack 2), triggering the `d=6` mod-5 freeze crash (`m30 = 104, fib3 = 32`, Attack 1) — a crystalline kinetic trap whose next sharp continued-fraction resonance sits at **$d = 13$ (`8/13`, $7^{8/13} = 3.3118$)** (Attack 3).
+  - **Top 3 Sharpened All-$n$ Open Lemmas Ready for Cycle 2:** **`S28-1`** (Unthinned $\mathcal{T}_7$ $K_4$-plaquette elasticity / Half-Slide 7-Ring UB), **`S28-2`** ($L^2$-flat quiet 2-step Madiman–Tetali / Active-Toeplitz PSD UB), and **`S28-3`** (Growing-state aperiodic $\mathcal{T}_7$ gluing / $d=13$ resonance constructive test).
 
-**Revision:** Rev 67 (Stage 28 Direct All-$n$ $C_7^{\boxtimes n}$ Exact-Solution Lab Launch — Dec 12, 2026)  
+**Revision:** Rev 68 (Stage 28 Cycle 1 Complete, Independently Audited, & Synced to `origin/main` — Dec 12, 2026)  
 **Repository:** `/home/callard/shannon` (`Casey-allard/shannon`, branch `main`)  
 **Campaign Workspace:** `/home/callard/shannon/research/stage26_theta_c7/`  
 **Swarm Title:** `Theta(C7) Stage 26 Exact-Capacity Lab`  
