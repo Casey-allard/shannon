@@ -1,14 +1,15 @@
 # Stage 26 — Exact Asymptotic Shannon Capacity of $C_7$ (`PLAN.md`)
 
-## Current research decision, December 12 (Stage 27 Rev 66 — 6-CHAIR ALL-$n$ DISCOVERY INSTITUTE 3-ROUND PURE THEORETICAL SEMINAR COMPLETE & AUDITED `PASS` — PAUSED CLEANLY FOR USER REVIEW BEFORE ANY COMPUTE!)
+## Current research decision, December 12 (Stage 28 Rev 67 — RUTHLESS DIRECT ALL-$n$ $C_7^{\boxtimes n}$ REFOCUS LAUNCHED! ALL 4 NON-$C_7$ DETOURS PERMANENTLY PRUNED!)
 
-- **Strategic Pivot Delivered:** ZERO lower-bound record chasing, ZERO decaying single-digit $d \le 7$ tricks, ZERO heavy compute launched, **100% independent proof-gap audit `PASS`** ([`ROUND3_PROOF_GAP_AUDIT.md`](../stage27_exact_theta_c7_seminar/round3_blueprint/ROUND3_PROOF_GAP_AUDIT.md), `3/3` micro-fixes verified, `0` fatal gaps).
-- **Master Deliverable Synced to GitHub:** [`research/stage27_exact_theta_c7_seminar/GRAND_THEORY_BLUEPRINT.md`](../stage27_exact_theta_c7_seminar/GRAND_THEORY_BLUEPRINT.md) (`18` pure-theory documents, `~4,100` lines):
-  - **14 Unified Class-A Barriers (`B1–B14`):** Adds 5 permanent seals (`B10` degree-$d\ge 3$ copositive vacuousness, `B11` $C_6^{\boxtimes n}$ Radius-2 Immersion, `B12` Factorized-Bundle Haemers Wall, `B13` single-marginal $\mathcal{DNN}$ `3.6394^n` collapse, `B14` pair-configuration $\mathbb{Z}_2$-index $\le 2n$) + Minimal 5-Point All-$n$ Signature (`S1–S5`).
-  - **25+ Audited Zero-Computer All-$n$ Theorems** (incl. Connes-independent $Q_{\mathrm{tr}}(a)$, KL-to-product closure `Thm V1/R2-1`, deterministic all-axis domino alternation `Thms P2.1–P2.2`, $2^n$-gauge chiral triangle `Thm H1-R1`, Law-4 tent-kernel $T_A \circ T_B = I_{|C|}$, and $7^m - 1$ visibility collapse on $H_7^{\boxtimes m}$).
-  - **4 Ranked All-$n$ Candidate Programs + Exact 3-Universe Dichotomy + Unanimous Rosetta Stone $\Theta(H_7) < \vartheta_7^2$** — paused cleanly for user selection among **Option A** (`< 10 min` CPU Triage Trio `D2 + D6 + D7`), **Option B** (Stage 28 Breakthrough Proof Sprint on Flagships #1/#2 + $\Theta(H_7) < \vartheta_7^2$), or **Option C** (Isolated Pure-Kernel Lean 4 Formalization of Stage 27's Certified All-$n$ Theorems).
+- **User-Approved Strategic Refocus (`research/stage28_direct_c7_attack/CHARTER.md`):** Permanently retires side graphs ($H_7$), quantum/tracial $II_1$ von Neumann algebras (`\Theta_{\mathrm{tr}}`), `Box_meas`, Lean barrier-polishing, `700D` lower-bound chasing, and decaying single-digit $d \le 7$ tricks. `spectrum-theorist` retired.
+- **Active 6-Chair Direct $C_7^{\boxtimes n}$ Swarm (`Theta(C7) Stage 28 Direct C7^n Exact-Solution Lab`, 100% Gemini models):**
+  - **Attack 1 (`infdim-geometer`, `gemini-4-neon-xhigh`):** Direct all-$n$ **7-Layer All-Axis Slicing & Distance-3 Shortcut Obstruction** on unthinned exact maximizers of $C_7^{\boxtimes(n+1)}$ (`attack1_slicing/`).
+  - **Attack 2 (`harmonic-physicist`, `gemini-4-neon-xhigh`):** Direct all-$n$ **Observer-Quiet 2-Step $\pm 3$ Wrap-Around & Exact $\{0,1\}$ 3-Word Fourier Lock** (`L1.1'(a)` & `L1.1'(b)` / `R2-A`) on $C_7^{\boxtimes n}$ (`attack2_observer_fourier/`).
+  - **Attack 3 (`exact-value-theorist`, `gemini-4-neon-xhigh`):** Direct **Exact-Value & Infinite-Dimensional Packing Mechanism** on $(\mathbb{R}/3.5\mathbb{Z})^n$ / $C_7^{\boxtimes n}$ — Gibbs hard-core gas, Bethe/cavity free energy, 1RSB clustering/freezing, Guerra–Toninelli / Franz–Leone rigorous interpolation, and non-periodic $n \to \infty$ packing mechanisms escaping `NonPerronBarrier` (`attack3_exact_mechanism/`).
+  - **Adversary & Repair (`adversarial-repair`, `gemini-4-neon-xhigh`)** + **~150-Stage History & Plain-English Integrator (`theory-integrator`, `gemini-4-neon-high`)** + **Independent Proof Auditor (`cross-field-synth`, `gemini-4-neon-high`)**.
 
-**Revision:** Rev 66 (Stage 27 3-Round Pure Theoretical Seminar Complete — `GRAND_THEORY_BLUEPRINT.md` Audited & Synced to `origin/main`, Paused Cleanly for User Review — Dec 12, 2026)  
+**Revision:** Rev 67 (Stage 28 Direct All-$n$ $C_7^{\boxtimes n}$ Exact-Solution Lab Launch — Dec 12, 2026)  
 **Repository:** `/home/callard/shannon` (`Casey-allard/shannon`, branch `main`)  
 **Campaign Workspace:** `/home/callard/shannon/research/stage26_theta_c7/`  
 **Swarm Title:** `Theta(C7) Stage 26 Exact-Capacity Lab`  
