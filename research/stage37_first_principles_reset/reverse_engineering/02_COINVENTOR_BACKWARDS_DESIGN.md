@@ -174,7 +174,7 @@ The rank-1 / Prop-9 ansatz is therefore **uninformative on both branches**. This
 **Notes.**
 - **(i)** As p → 0⁺, ‖A‖_p^p → rank A, so limsup_{p→0} O_p ≤ H_f^ℂ (Li, Prop 8). The family therefore continuously joins the complex fractional Haemers bound (3.5 on C₇) to O = O₁.
 - **(ii)** Li's Lemma 17 (O_s ≤ O_p^{s/p} for p < s) extends to p < 1, because Hölder's inequality holds for Schatten quasi-norms. So p ↦ O_p^{1/p} is non-increasing on (0,∞).
-- **(iii)** ≤*-monotonicity for p < 1 is **open**: Li's interpolation proof needs p > 1. If it fails, the O_p (p < 1) are **classical-only** spectral points and are exempt from N4. This is the only known candidate family that is a hybrid (N6) *and* possibly free of the quantum tax.
+- **(iii) Update after Phase 2.** Thm CS37-3 (P2_1B) proves O_p is monotone under *projective* commuting-ρ quantum cohomomorphisms for **all** p > 0. So Θ_q ≤ O_p, and "classical-only" can hold at most relative to non-projective ≤*. In addition, Γ_p(C₇) ≤ 2 numerically (Conj 37-C1), so O_p(C₇) = 3.5 > ϑ. See Audit A §1.2 and §1.4. *Original note follows:* ≤*-monotonicity for p < 1 is **open**: Li's interpolation proof needs p > 1. If it fails, the O_p (p < 1) are **classical-only** spectral points and are exempt from N4. This is the only known candidate family that is a hybrid (N6) *and* possibly free of the quantum tax.
 - **(iv)** For the exact-value lane: compute the curve p ↦ O_p(C₇) on (0, 2]. Its endpoints are about 3.5 (p → 0) and ≥ ϑ for large p (Li, Prop 18). Watch for a dip below 3.3177 in between, and apply Fork F-O at each p.
 
 ---

@@ -24,20 +24,18 @@ Before testing any new upper-bound functional $\Phi$ on $C_7^{\boxtimes d}$, it 
    $$\Phi(\overline{C_7}) \in (2.109916264,\; \sqrt{5} \approx 2.236067977].$$
    Any candidate that stays tight on $\overline{C_7}$ ($\Phi(\overline{C_7}) \le 2.109916$) is mathematically guaranteed to fail on $C_7$.
 
-### Four Genuinely Unclosed Upper-Bound Avenues
-Every standard conic/SDP/copositive/3-point/sublinear-$N_+$, matrix-rank, Haemers/fractional-Haemers, $s$-tensor fitting, 1-marginal operator-system, single-party `NPA_k`, Rényi/Holevo/polymatroid, equivariant-cohomology, and 2-point/3-body continuous-torus mechanism has been sealed (see [`docs/RESEARCH_CHRONICLE.md`](RESEARCH_CHRONICLE.md)). What genuinely remains open:
+### Three Genuinely Unsealed Asymptotic Doors (Updated Post-Stage 37 Cross-Family Audit)
+Every standard conic/SDP/copositive/3-point/sublinear-$N_+$, matrix-rank, Haemers/fractional-Haemers, $s$-tensor fitting, 1-marginal operator-system, single-party `NPA_k`, Rényi/Holevo/polymatroid, equivariant-cohomology, 2-point/3-body continuous-torus Cohn–Elkies (`CE-TORUS`), arbitrary-rank PSD Whole-Cube (`WC-LP-Collapse`), PSD 3-body non-commuting Wilson-loop (`WC-3Body-PSD-Collapse`), Schatten-$p$ $O_p / \vartheta_2$ (`\Gamma_p \le 2` on $C_7$, $\vartheta_2(\overline{C_7}) = 7/3$), flattening $k$-tensor (`CS37-6`, `P2-1A.4..6`), and $\mathbb{F}_2$ Class #1 `Ref(Q)` (`Cert P2-1A.SAT`) mechanism has been sealed (see [`docs/RESEARCH_CHRONICLE.md`](RESEARCH_CHRONICLE.md) and [`research/stage37_first_principles_reset/STAGE37_REPORT.md`](../research/stage37_first_principles_reset/STAGE37_REPORT.md)). What genuinely remains open:
 
-1. **Non-Conic, Non-Fitting Points in Strassen's Asymptotic Spectrum $\Delta(\mathcal{G})$:**
-   - Constructing a genuinely new multiplicative graph functional $\Phi \in \Delta(\mathcal{G})$ that does **not** factor through positive semidefinite cones, copositive matrix cones, field-linear minrank, or $\boxtimes$-closed $s$-tensor fitting supports, while intentionally placing $\Phi(\overline{C_7}) \in (2.109916, \sqrt{5}]$.
-2. **Global Non-Factorized $\{0,1\}$-Integrality Fourier / Additive-Combinatorial Obstructions:**
-   - Lifting $C_7$-exclusive signed phenomena—such as the constant negative-edge 4-triple kernel `Thm G78(c)` ($\eta_{\mathrm{eq}} = -0.094413$ on $C_7$ vs $+0.309017$ on $C_5$) or the exact hard-core 3-wave annihilation identity $K_3 - 1$ coupled with binary $\{0,1\}$ idempotence—simultaneously across all $d$ coordinates without collapsing into 1D Poisson products or 2-/3-point LP/SDP relaxations.
-3. **Genuine Multi-Party / Non-1-Marginal Quantum-Information & Nonlinear Operator Invariants:**
-   - All single-party `NPA_k`, all 1-marginal cones $\mathcal{C}_m \supseteq \mathrm{SEP}_m$, all single-letter Rényi/Holevo bounds, and entangled-ONB stabilization (`Thm W2-21`) are closed. Only genuinely multi-party or non-1-marginal quantum/operator invariants bypassing both `G1` ($C_5 = \sqrt{5}$) and `G3` ($\boxtimes$-submultiplicativity) remain untested.
-4. **The Linear-Code Subproblem ($\Theta_{\mathrm{lin}}(C_7) \in [7^{3/5} \approx 3.2141, 3.3177]$) & Linear-to-Nonlinear Bridge:**
-   - Even proving $\Theta_{\mathrm{lin}}(C_7) < \vartheta(C_7)$ remains open! Specific open pieces from `gen25`/`gen26`:
-     - Pinning the true saturation rate $R_{\mathrm{sat}}^*$ beyond $4/15$ (e.g., `(22, 6)` private stars at $R = 3/11 \to 2/7$).
-     - Closing Tier-3 symmetric high-dual-distance non-expanders (such as cyclic `H_cyc`, where coordinate-only anisotropic duals give `LP_coord = 0` and $\ge 3$-body coupling is required).
-     - Bridging any linear-code upper bound to general nonlinear independent sets (e.g., via an $\mathbb{F}_7$-PFR / Marton-style additive-structure decomposition).
+1. **Asymptotic 4-Point / `Las_2` / Even-Power 4-Body Indefinite Positivity & Chiral `-I`-Breaking Obstructions on $C_7^{\boxtimes n}$:**
+   - The first level NOT sealed by Stage 35 `Thm 35-T1.1` or Stage 37 `Thm WC-3Body-PSD-Collapse`. Every surviving physical/chiral dual (even-power 4-body indefinite traces from `Prop WC-Indef-Parity`, $C_7^2$'s `784/980 = 80.0%` spontaneous `-I` breaking & chiral-flux Lee–Yang phase shattering, 4-point quadrispectrum) funnels into determining the asymptotic exponent of 4-point / `Las_2`-level positivity on $C_7^{\boxtimes n}$ under $S_n \ltimes D_7^n$.
+2. **Genuinely Non-Schatten, Non-Flattening Spectral Points Outside ALL Quantum Functionals in the 2D $\log\Delta(C_7, \overline{C_7})$ Target Wedge:**
+   - Constructing a genuinely new multiplicative graph functional $\Phi \in \Delta(\mathcal{G})$ strictly outside all Schatten/rank/PSD families placing $(\Phi(C_7), \Phi(\overline{C_7}))$ inside the north-west target wedge $x \in [3.258841, 3.317667)$, $y \in (2.109916, 7/3]$, $xy \ge 7$ — concretely testing $\widetilde{\mathrm{CR}}_{0,2} / F_{\mathrm{rect}(a,1-a)}$ over $\mathbb{C}$ on Stage 34 Class #1 4-tensors (sole survivor after `Cert P2-1A.SAT` closed $\mathbb{F}_2$) and resolving Audit A's denominator $\otimes$-supermultiplicativity hurdle for rank-$\ge 2$ entangled Krein nuclear norms (`Lemma P2-1A.W`).
+3. **Global Non-Factorized $\{0,1\}$-Integrality & Non-Lattice / Multi-Scale Primal Constructions:**
+   - On the dual side: lifting $C_7$-exclusive signed phenomena (such as `Thm G78(c)` or $K_3 - 1$ coupled with $\{0,1\}$ idempotence) globally across all $d$ without collapsing into 2-/3-point relaxations or universal inverse theorems (retired by Stage 36 `Lemma A36-1`).
+   - On the primal side: Stage 37's non-$P_0$ integer parallelotope search (`1,082` and `1,085` in $d=6$, `10,601` in $d=8$, none beating `B_343`'s `3.2141 < 3.258841`) sharpens the gap between single-lattice capacity and unrestricted $\Theta(C_7)$, focusing primal work on genuinely non-lattice, multi-scale, non-periodic, or catalytic constructions.
+4. **The Linear-Code Subproblem ($\Theta_{\mathrm{lin}}(C_7) \in [7^{3/5} \approx 3.2141, 3.3177]$) (Diagnostic Side-Problem):**
+   - Even proving $\Theta_{\mathrm{lin}}(C_7) < \vartheta(C_7)$ remains open (Tier-3 symmetric high-dual-distance non-expanders), though Stage 36 `Lemma A36-1` proved universal linear/Bohr inverse bridges have zero leverage for unrestricted $\Theta(C_7)$.
 
 ---
 
