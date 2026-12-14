@@ -1,6 +1,6 @@
 # Shannon $\Theta(C_7)$ — Living Working State
 
-*This is the single compact working-memory anchor for `/home/callard/shannon`. Full 50-campaign / 1,466-file history lives at zero context cost in `memory/ARCHIVE_INDEX.sqlite` and is queried on demand via `scripts/archive_search.py`.*
+*This is the single compact working-memory anchor for `/home/callard/shannon`. Full 50-campaign / 4,145-file history (`.md`, `.lean`, `.tex`, `.py`, `.cpp`, `.cu`) lives at zero context cost in `memory/ARCHIVE_INDEX.sqlite` and is queried on demand via `scripts/archive_search.py`.*
 
 ---
 
@@ -56,4 +56,4 @@ Only these structural mechanism shapes have NOT been sealed by any Stage 1–41 
 ## 4. Current Active Thread
 
 - **Status:** Stage 41 (`Rev 99`, commit `3fae8c6`) complete and reconciled. Self-healing zero-cap archive search + non-blocking continuity hooks now active.
-- **Active Focus:** Ready for direct, first-principles Socratic attack on $\Theta(C_7)$ — grounded automatically against all 1,466 archive files via `scripts/archive_search.py` before any new claim or experiment is proposed.
+- **Active Focus:** Ready for direct, first-principles Socratic attack on $\Theta(C_7)$ — grounded automatically against all 4,145+ archive files (`.md`, `.lean`, `.tex`, `.py`, `.cpp`, `.cu`) via `scripts/archive_search.py` and calibrated via `scripts/calibration_suite.py` before any new claim or experiment is proposed.
