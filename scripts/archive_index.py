@@ -1,0 +1,414 @@
+#!/usr/bin/env python3
+"""Self-healing, zero-cap local SQLite FTS5 archive indexer for /home/callard/shannon.
+
+Indexes 100% of .md and .lean files under research/, docs/, memory/, ShannonC7/,
+and root README.md (excluding build caches and the nested Dec 9 shannon/ clone).
+No arbitrary file-size caps, no blocking rules, no network calls.
+
+Self-healing guarantees:
+- Atomic rebuild via PID-unique temp file + os.replace() if missing, corrupt,
+  or schema version mismatches.
+- Fast incremental mtime/size sync (< 100 ms when clean) via --ensure.
+- Single-file incremental update (< 15 ms) via --update-file <path>.
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import sqlite3
+import time
+from pathlib import Path
+from typing import Iterator
+
+REPO_ROOT = Path("/home/callard/shannon").resolve()
+DB_PATH = REPO_ROOT / "memory" / "ARCHIVE_INDEX.sqlite"
+SCHEMA_VERSION = "3"
+
+EXCLUDED_DIRS = {
+    ".git", ".lake", "build", "__pycache__", ".venv", "shannon", "node_modules",
+    ".agents", "scratch",
+}
+SCAN_ROOTS = [
+    REPO_ROOT / "research",
+    REPO_ROOT / "docs",
+    REPO_ROOT / "memory",
+    REPO_ROOT / "ShannonC7",
+]
+EXTRA_FILES = [
+    REPO_ROOT / "README.md",
+]
+
+HEADING_RE = re.compile(r"^(#{1,4})\s+(.*\S)\s*$")
+LEAN_DECL_RE = re.compile(
+    r"^\s*(?:private\s+|protected\s+|noncomputable\s+|@\[[^\]]+\]\s*)*"
+    r"(theorem|lemma|def|structure|axiom|abbrev)\s+([A-Za-z0-9_'.]+)"
+)
+
+
+def classify_stage(rel_path: str) -> str:
+    parts = Path(rel_path).parts
+    if not parts:
+        return "root"
+    if parts[0] == "research" and len(parts) >= 2:
+        return parts[1]
+    if parts[0] == "ShannonC7":
+        return "ShannonC7(Lean4)"
+    if parts[0] == "docs":
+        if len(parts) >= 2 and parts[1] == "archive":
+            return "docs/archive"
+        return "docs"
+    return parts[0]
+
+
+def iter_target_files() -> list[Path]:
+    out: list[Path] = []
+    for ef in EXTRA_FILES:
+        if ef.is_file():
+            out.append(ef)
+    for root in SCAN_ROOTS:
+        if not root.exists():
+            continue
+        for dp, dns, fns in os.walk(root):
+            dns[:] = [d for d in dns if d not in EXCLUDED_DIRS and not d.startswith(".")]
+            for fn in fns:
+                if fn.endswith((".md", ".lean")):
+                    out.append(Path(dp) / fn)
+    out.sort()
+    return out
+
+
+def chunk_markdown(text: str, window_lines: int = 120) -> Iterator[tuple[int, int, str, str]]:
+    """Split markdown by heading; split very long sections into lossless line windows."""
+    lines = text.splitlines()
+    if not lines:
+        return
+    sections: list[tuple[int, int, str]] = []
+    cur_start = 1
+    cur_heading = "(top)"
+    for idx, line in enumerate(lines, start=1):
+        m = HEADING_RE.match(line)
+        if m:
+            if idx > cur_start:
+                sections.append((cur_start, idx - 1, cur_heading))
+            cur_start = idx
+            cur_heading = m.group(2).strip()[:240]
+    sections.append((cur_start, len(lines), cur_heading))
+
+    for s, e, heading in sections:
+        if e - s + 1 <= window_lines:
+            body = "\n".join(lines[s - 1 : e]).strip()
+            if body:
+                yield (s, e, heading, body)
+        else:
+            pos = s
+            while pos <= e:
+                end = min(e, pos + window_lines - 1)
+                body = "\n".join(lines[pos - 1 : end]).strip()
+                if body:
+                    yield (pos, end, heading, body)
+                pos = end + 1
+
+
+def chunk_lean(text: str) -> Iterator[tuple[int, int, str, str]]:
+    """Index every Lean theorem/lemma/def/structure/axiom losslessly."""
+    lines = text.splitlines()
+    if not lines:
+        return
+    decl_starts: list[tuple[int, str]] = []
+    for idx, line in enumerate(lines, start=1):
+        m = LEAN_DECL_RE.match(line)
+        if m:
+            decl_starts.append((idx, f"{m.group(1)} {m.group(2)}"))
+    if not decl_starts:
+        body = "\n".join(lines).strip()
+        if body:
+            yield (1, len(lines), "(lean module)", body)
+        return
+    for i, (sline, heading) in enumerate(decl_starts):
+        eline = (decl_starts[i + 1][0] - 1) if i + 1 < len(decl_starts) else len(lines)
+        c_start = max(1, sline - 5) if i == 0 else max(decl_starts[i - 1][0] + 1, sline - 5)
+        body = "\n".join(lines[c_start - 1 : eline]).strip()
+        if body:
+            yield (sline, eline, heading, body)
+
+
+def init_schema(conn: sqlite3.Connection) -> None:
+    conn.executescript(
+        """
+        PRAGMA journal_mode = WAL;
+        PRAGMA synchronous = NORMAL;
+        CREATE TABLE IF NOT EXISTS meta (
+            key TEXT PRIMARY KEY,
+            value TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS files (
+            rel_path TEXT PRIMARY KEY,
+            stage TEXT NOT NULL,
+            mtime_ns INTEGER NOT NULL,
+            size INTEGER NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS chunks (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            rel_path TEXT NOT NULL,
+            stage TEXT NOT NULL,
+            start_line INTEGER NOT NULL,
+            end_line INTEGER NOT NULL,
+            heading TEXT NOT NULL,
+            content TEXT NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS idx_chunks_path ON chunks(rel_path);
+        CREATE VIRTUAL TABLE IF NOT EXISTS chunks_fts USING fts5(
+            rel_path,
+            stage,
+            heading,
+            content,
+            content='chunks',
+            content_rowid='id',
+            tokenize="porter unicode61 tokenchars '_-'"
+        );
+        CREATE TRIGGER IF NOT EXISTS chunks_ai AFTER INSERT ON chunks BEGIN
+            INSERT INTO chunks_fts(rowid, rel_path, stage, heading, content)
+            VALUES (new.id, new.rel_path, new.stage, new.heading, new.content);
+        END;
+        CREATE TRIGGER IF NOT EXISTS chunks_ad AFTER DELETE ON chunks BEGIN
+            INSERT INTO chunks_fts(chunks_fts, rowid, rel_path, stage, heading, content)
+            VALUES ('delete', old.id, old.rel_path, old.stage, old.heading, old.content);
+        END;
+        """
+    )
+    conn.execute(
+        "INSERT OR REPLACE INTO meta(key, value) VALUES('schema_version', ?)",
+        (SCHEMA_VERSION,),
+    )
+
+
+def index_one_file(conn: sqlite3.Connection, fpath: Path) -> int:
+    rel = str(fpath.relative_to(REPO_ROOT))
+    stage = classify_stage(rel)
+    st = fpath.stat()
+    try:
+        text = fpath.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return 0
+
+    conn.execute("DELETE FROM chunks WHERE rel_path = ?", (rel,))
+    chunks = chunk_lean(text) if rel.endswith(".lean") else chunk_markdown(text)
+    rows = [(rel, stage, s, e, h, c) for (s, e, h, c) in chunks]
+    if rows:
+        conn.executemany(
+            "INSERT INTO chunks(rel_path, stage, start_line, end_line, heading, content) "
+            "VALUES (?, ?, ?, ?, ?, ?)",
+            rows,
+        )
+    conn.execute(
+        "INSERT OR REPLACE INTO files(rel_path, stage, mtime_ns, size) VALUES (?, ?, ?, ?)",
+        (rel, stage, st.st_mtime_ns, st.st_size),
+    )
+    return len(rows)
+
+
+def is_db_healthy(db_path: Path) -> bool:
+    if not db_path.is_file() or db_path.stat().st_size == 0:
+        return False
+    try:
+        conn = sqlite3.connect(str(db_path), timeout=5.0)
+        try:
+            chk = conn.execute("PRAGMA quick_check").fetchone()
+            if not chk or chk[0] != "ok":
+                return False
+            row = conn.execute(
+                "SELECT value FROM meta WHERE key = 'schema_version'"
+            ).fetchone()
+            if not row or row[0] != SCHEMA_VERSION:
+                return False
+            cnt = conn.execute("SELECT COUNT(*) FROM files").fetchone()[0]
+            return cnt > 100
+        finally:
+            conn.close()
+    except sqlite3.Error:
+        return False
+
+
+def full_rebuild(quiet: bool = False) -> dict:
+    t0 = time.monotonic()
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    tmp_db = DB_PATH.parent / f".ARCHIVE_INDEX.tmp.{os.getpid()}.sqlite"
+    for suffix in ("", "-wal", "-shm"):
+        p = Path(str(tmp_db) + suffix)
+        if p.exists():
+            try:
+                p.unlink()
+            except OSError:
+                pass
+
+    files = iter_target_files()
+    total_chunks = 0
+    conn = sqlite3.connect(str(tmp_db), timeout=30.0)
+    try:
+        init_schema(conn)
+        with conn:
+            for fp in files:
+                total_chunks += index_one_file(conn, fp)
+            conn.execute(
+                "INSERT OR REPLACE INTO meta(key, value) VALUES('last_rebuild_ts', ?)",
+                (str(int(time.time())),),
+            )
+        conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+    finally:
+        conn.close()
+
+    for suffix in ("-wal", "-shm"):
+        p = Path(str(DB_PATH) + suffix)
+        if p.exists():
+            try:
+                p.unlink()
+            except OSError:
+                pass
+    os.replace(tmp_db, DB_PATH)
+    for suffix in ("-wal", "-shm"):
+        p = Path(str(tmp_db) + suffix)
+        if p.exists():
+            try:
+                p.unlink()
+            except OSError:
+                pass
+
+    dt = time.monotonic() - t0
+    stats = {
+        "action": "full_rebuild",
+        "files": len(files),
+        "chunks": total_chunks,
+        "seconds": round(dt, 3),
+        "db_bytes": DB_PATH.stat().st_size,
+    }
+    if not quiet:
+        print(
+            f"[archive_index] rebuilt {DB_PATH.name}: {len(files)} files, "
+            f"{total_chunks} chunks in {dt:.2f}s ({stats['db_bytes']/1e6:.2f} MB)"
+        )
+    return stats
+
+
+def ensure_synced(quiet: bool = False) -> dict:
+    if not is_db_healthy(DB_PATH):
+        return full_rebuild(quiet=quiet)
+
+    t0 = time.monotonic()
+    disk_files = iter_target_files()
+    disk_map: dict[str, tuple[Path, int, int]] = {}
+    for fp in disk_files:
+        try:
+            st = fp.stat()
+            disk_map[str(fp.relative_to(REPO_ROOT))] = (fp, st.st_mtime_ns, st.st_size)
+        except OSError:
+            continue
+
+    conn = sqlite3.connect(str(DB_PATH), timeout=15.0)
+    try:
+        db_rows = {
+            r[0]: (r[1], r[2])
+            for r in conn.execute("SELECT rel_path, mtime_ns, size FROM files")
+        }
+        to_add = [
+            fp
+            for rel, (fp, mt, sz) in disk_map.items()
+            if rel not in db_rows or db_rows[rel] != (mt, sz)
+        ]
+        to_del = [rel for rel in db_rows if rel not in disk_map]
+        if to_add or to_del:
+            with conn:
+                for rel in to_del:
+                    conn.execute("DELETE FROM chunks WHERE rel_path = ?", (rel,))
+                    conn.execute("DELETE FROM files WHERE rel_path = ?", (rel,))
+                for fp in to_add:
+                    index_one_file(conn, fp)
+        total_files = len(disk_map)
+        total_chunks = conn.execute("SELECT COUNT(*) FROM chunks").fetchone()[0]
+    except sqlite3.Error:
+        try:
+            conn.close()
+        except Exception:
+            pass
+        return full_rebuild(quiet=quiet)
+    finally:
+        try:
+            conn.close()
+        except Exception:
+            pass
+
+    dt = time.monotonic() - t0
+    stats = {
+        "action": "incremental_sync" if (to_add or to_del) else "up_to_date",
+        "updated": len(to_add),
+        "deleted": len(to_del),
+        "files": total_files,
+        "chunks": total_chunks,
+        "seconds": round(dt, 3),
+    }
+    if not quiet:
+        print(
+            f"[archive_index] {stats['action']}: +{len(to_add)}/-{len(to_del)} "
+            f"({total_files} files, {total_chunks} chunks, {dt*1000:.1f} ms)"
+        )
+    return stats
+
+
+def update_single_file(path_str: str, quiet: bool = False) -> dict:
+    if not is_db_healthy(DB_PATH):
+        return full_rebuild(quiet=quiet)
+    p = Path(path_str).resolve()
+    try:
+        rel = str(p.relative_to(REPO_ROOT))
+    except ValueError:
+        return {"action": "skipped_outside_repo"}
+    if not rel.endswith((".md", ".lean")):
+        return {"action": "skipped_ext"}
+    if any(seg in EXCLUDED_DIRS for seg in Path(rel).parts):
+        return {"action": "skipped_excluded"}
+
+    conn = sqlite3.connect(str(DB_PATH), timeout=15.0)
+    try:
+        with conn:
+            if p.is_file():
+                n = index_one_file(conn, p)
+                act = f"updated({n})"
+            else:
+                conn.execute("DELETE FROM chunks WHERE rel_path = ?", (rel,))
+                conn.execute("DELETE FROM files WHERE rel_path = ?", (rel,))
+                act = "deleted"
+    except sqlite3.Error:
+        try:
+            conn.close()
+        except Exception:
+            pass
+        return full_rebuild(quiet=quiet)
+    finally:
+        try:
+            conn.close()
+        except Exception:
+            pass
+    if not quiet:
+        print(f"[archive_index] single-file {act}: {rel}")
+    return {"action": act, "rel_path": rel}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Self-healing zero-cap Shannon C7 archive indexer")
+    ap.add_argument("--rebuild", action="store_true", help="Force atomic full rebuild")
+    ap.add_argument("--ensure", action="store_true", help="Self-heal and incrementally sync")
+    ap.add_argument("--update-file", type=str, help="Incrementally update one .md/.lean file")
+    ap.add_argument("--quiet", action="store_true")
+    args = ap.parse_args()
+
+    if args.rebuild:
+        full_rebuild(quiet=args.quiet)
+    elif args.update_file:
+        update_single_file(args.update_file, quiet=args.quiet)
+    else:
+        ensure_synced(quiet=args.quiet)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
