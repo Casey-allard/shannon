@@ -1,6 +1,24 @@
 # Stage 26 — Exact Asymptotic Shannon Capacity of $C_7$ (`PLAN.md`)
 
-## Current research decision, December 13 (Stage 38 Rev 92 — EXPANDED 8-DOOR FULL-FRONTIER QUORUM ATTACK COMPLETE & CROSS-FAMILY ZERO-SHARED-CODE AUDITED!)
+## Current research decision, December 13 (Stage 39 Rev 94 — RESIDUAL-FRONTIER 4-TARGET ATTACK COMPLETE & CROSS-FAMILY ZERO-SHARED-CODE AUDITED; ENTERING STAGE 40!)
+
+- **Complete Plain-English Master Report Synced to GitHub:** [`research/stage39_residual_frontier/STAGE39_REPORT.md`](../stage39_residual_frontier/STAGE39_REPORT.md) (corridor unchanged at `3.258840066218353 [Lean 4] < 3.2588407547461085 [d=700 C23] <= Theta(C_7) <= 3.3176672073940954`; zero arbitrary limits/kill gates; `235/235` links verified `Bad: 0`; fully reconciled against Audit A [`AUDIT_A_PROOFS_OPUS55.md`](../stage39_residual_frontier/phase3_audit/AUDIT_A_PROOFS_OPUS55.md) [Claude Opus 5.5 High] & Audit B [`AUDIT_B_REPLAY_NEON.md`](../stage39_residual_frontier/phase3_audit/AUDIT_B_REPLAY_NEON.md) [Gemini 4 Neon XHigh]).
+- **Major Cross-Family Audited Stage 39 Milestones:**
+  - **Headline Paradigm Shift (`Consequence A39-1` from `Thm T1-6` `T1-OR-SEAL`):** EVERY signed `Las_2` point with Lovász-shaped (OR-supported) $y_2$ is capped at **$3^n$ on $C_7$** and **$7^n$ on $G_{27}$** — proving the entire `gen18–20` Lovász-prefix `Las_2` program was capped at rate `3` from Day 1 and any `Q1 = \vartheta` primal MUST put mass on **mixed edge/non-edge pairs**!
+  - **Target 2 + Newly Exposed $\pm 1$ $\ell_p$ Crack (`B39-2`):** Verified `T2-1, 3, 4, 5(b,c), 6, 7` (all-order clique subrank $\widetilde{Q} \ge \operatorname{minrk}$ + $C_5$ minimal-flattening rigidity), while joint Audit A+B refutation of `T2-5(a)` ($P_{1,2}=\frac{1}{2}\begin{pmatrix}1&\pm 1\\\pm 1&1\end{pmatrix}$) opened the **$\pm 1$ $\ell_p$-contractive orthogonal-rep sector** (and non-product `S29-Tracial-Mult` stays `[OPEN]`).
+  - **Target 3 + Sason $\vartheta'$ Catch:** Verified `T3-1, 3, 4, 7` (Audit B `B39-4` exact dense `eigvalsh` certifies $\vartheta(\text{CORE\_5D\_MAX\_THETA}) \le 388.105195$, refuting fake proxy `396.1786` by `-8.073`; `H_pan6` Perron rates `< C23`; Sason 2024–25 invalidates $\vartheta'_w$ submultiplicativity in `T3-5/6`, leaving $\vartheta_w^{1/d_0}$ valid).
+  - **Target 4 (`Thm T4-4` `Thm T4-BUT`):** Genuinely new 8-line Block-Upper-Triangular Lovász Convolution Theorem killing all column-clean perturbations across 100% of $\Delta_2$ via $F_0^r \cdot 0.853356^{t_0}$ (FFT-certified `<= 1.42e-14` on all 4 Opus `r=6` shears; `Cor T4-SparseCol` $\delta=1/2$ rate `3.266548`), `T4-2` (`448/448` `GL_2(F_7)` 1D projection), and `T4-7` (max cyclic 4D = `105`), isolating `Open Lemma T4-DenseV` (with Audit A's $M=[[0,2],[2,2]]$ correction $\ge 0.3837 r$ on `T4-1(2)`).
+- **Stage 40 Approved 4-Move Execution Plan (User Greenlighted!):**
+  1. **Move 1:** Mixed-pair-supported type-symmetric `Las_2` LMI on $G_{27}^{\boxtimes n}$ (2-class Bose–Mesner algebra) & $C_7^{\boxtimes n}$ (`Consequence A39-1` / `Conj L_\infty`);
+  2. **Move 2:** Target 2's three surviving cracks ($\pm 1$ $\ell_p$-contractive orthogonal reps `B39-2`, non-product `S29-Tracial-Mult`, and ordinary-sum crossing decompositions `R1`);
+  3. **Move 3:** User's dedicated **Diagonal-Cube `(1,1,1)` Stacked-$A_2$-Sheet Geometry** on $C_7^{\boxtimes 3m}$ & $(\mathbb{R}/3.5\mathbb{Z})^{3m}$ (multi-sheet helical interleaving of the 7 $A_2/7A_2$ hexagonal sheets + `000 <-> 111` body-diagonal spoke dual/primal analysis);
+  4. **Move 4:** `Open Lemma T4-DenseV` via flag-adapted `Thm T4-BUT` duals (+ `S26-C13-1` recheck under $0.3837 r$) toward unconditional $\Theta_{\mathrm{lin}}(C_7) < \vartheta(C_7)$.
+
+**Revision:** Rev 94 (Stage 39 Residual-Frontier 4-Target Attack Complete, Cross-Family Audited, & Synced to `origin/main` — Dec 13, 2026)
+
+---
+
+### Previous Milestone — Stage 38 Rev 92 (Expanded 8-Door Full-Frontier Quorum Attack Complete & Cross-Family Audited)
 
 - **Complete Plain-English Master Report Synced to GitHub:** [`research/stage38_full_frontier_attack/STAGE38_REPORT.md`](../stage38_full_frontier_attack/STAGE38_REPORT.md) (corridor unchanged at `3.258840066218353 [Lean 4] < 3.2588407547461085 [d=700 C23] <= Theta(C_7) <= 3.3176672073940954`; zero arbitrary research limits/kill gates; `350/350` links verified `Bad: 0`; fully reconciled against Audit A [`AUDIT_A_PROOFS_OPUS55.md`](../stage38_full_frontier_attack/phase3_audit/AUDIT_A_PROOFS_OPUS55.md) [Claude Opus 5.5 High] & Audit B [`AUDIT_B_REPLAY_NEON.md`](../stage38_full_frontier_attack/phase3_audit/AUDIT_B_REPLAY_NEON.md) [Gemini 4 Neon XHigh]).
 - **Major Cross-Family Audited Stage 38 Milestones (Beat 0B + All 8 Parallel Doors):**
