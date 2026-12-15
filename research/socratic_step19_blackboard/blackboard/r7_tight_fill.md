@@ -394,3 +394,70 @@ route around it.
   task.
 - This is the precise point where the two branches meet: the boundary case of Fritz's Vergleichsstellensatz
   at ϑ.
+
+## 10. Theorem R9 — Galois entropy, a monotone ϑ-derivation [PROVED, under admissibility]
+
+### Definitions
+
+- F_G = {x ∈ TH(G) : Σx = ϑ(G)}, the optimal ϑ-weighting face. Optimal weightings are x = ϑ·diag(B) for
+  optimal B of the max-form SDP.
+- A_G is the affine hull of F_G. It is semialgebraic over ℚ, hence defined over real algebraic numbers.
+- Fix a number field K over which every affine hull in play is defined, together with a real embedding
+  σ: K → ℝ such that σ(ϑ(C₇)) = r₂.
+- **Galois entropy:**
+  J(G) := inf { D(x‖z) : x ∈ F_G, z ∈ A_G^σ, z ≥ 0 },  D(x‖z) = Σ x_v ln(x_v/z_v).
+  - This is a convex program, because D is jointly convex.
+  - It matches the naive "x versus σ(x)": K is dense in K⊗ℝ, so pairs (x′, σx′) are dense among the pairs
+    (x, z) with z in the conjugate affine set.
+- **Admissible:** G is admissible if J(G) < ∞, i.e. some x ∈ F_G and z ∈ A_G^σ have z ≥ 0 and
+  supp x ⊆ supp z.
+
+### Properties [PROVED]
+
+**(1) Monotone under every ϑ-tight cohomomorphism f: a → b, for all graphs:** J(b) ≤ J(a).
+- f_*F_a ⊆ F_b, by the pairing and antiblocker argument of §9.
+- f_* is a rational linear map, so f_*A_a^σ ⊆ A_b^σ.
+- D does not increase under aggregation (log-sum, for unnormalised measures).
+
+**(2) Additive on ⊔:** faces and affine hulls are products.
+
+**(3) Galois on vertex-transitive graphs:** for vertex-transitive M with σ-positive ϑ, J(M) = ϑ(M)·ln(ϑ(M)/σϑ(M)).
+- Lower bound: log-sum with Σx = ϑ(M) and Σz = σϑ(M). The hyperplane Σx = ϑ(M) contains A_M and is
+  defined over K.
+- Attained: by uniform x and z = (σϑ/ϑ)x.
+- In particular J(C₇^{⊠k}) = kτ*ϑᵏ.
+
+**(4) Exact Leibniz rule for a gadget times a vertex-transitive graph:** J(G⊠M) = ϑ(M)J(G) + ϑ(G)J(M).
+- "≤": product points x⊗u, z⊗σ-u.
+- "≥" (pairing lemma): for x ∈ TH(G⊠M) and w = (1/ϑ(M))·1 ∈ TH(M̄),
+  - (Σ_m x_{gm}/ϑ(M))_g ∈ F_G. This holds because TH(Ḡ)⊗TH(M̄) ⊆ TH(complement of G⊠M), via tensoring
+    orthonormal representations, and then taking antiblockers.
+  - The z-marginal lies in σϑ(M)·A_G^σ, by the same rational linear map.
+  - Data processing on the G-coordinate then gives ϑ(M)[D(x̃‖z̃) + ϑ(G)ln(ϑ(M)/σϑ(M))].
+
+**Consequence.** Take the relations whose components each contain at most one gadget factor; this
+includes the catalytic case G⊠L ≤ G⊠R with L, R ∈ ℕ[𝒢₀]. If every gadget is admissible, then
+D := −J/τ* is a monotone ϑ-derivation with D(C₇) = −ϑ(C₇). Hence no such relation, and no finite set of
+them, cuts the Galois curve at first order. This closes the catalytic door for admissible catalysts.
+
+### The concrete core [NUMERICAL]
+
+For the 42-vertex ϑ-core of C₇⊠C₇:
+- **The optimal weighting face is (numerically) a single point x*.** Spans of random linear functionals
+  over the δ-optimal face scale like √δ: 0.034 at 10⁻⁵ and 0.015 at 10⁻⁶. The vertex-transitive control
+  C₇⊠C₇ has span 0.66 at 10⁻⁷.
+- **x* has 22 distinct values,** in 1 + 1 + 20×2 classes, from 0.0118 to 0.4469.
+- **The values are not small-height elements of ℚ(ϑ).** PSLQ at about 1e-6 precision returns only
+  noise-level relations, with coefficients around 100.
+- **So the core's canonical weighting lives in a larger number field.** Its admissibility asks whether some
+  real embedding extending ϑ₇ ↦ r₂ keeps all 42 coordinates positive. Deciding that needs an exact
+  algebraic solution of the core's ϑ-SDP. That is not a small computation.
+
+### The finite question, now
+
+A finite certificate of Θ(C₇) = ϑ(C₇) must use at least one of:
+- a **Galois-inadmissible** gadget, whose optimal-face conjugate has no nonnegative point;
+- a monomial with **two or more gadget factors**, where the Leibniz rule for gadget × gadget is unproved;
+- a gadget field with **no real embedding** extending ϑ₇ ↦ r₂.
+
+Everything else is closed at first order by R7–R9.

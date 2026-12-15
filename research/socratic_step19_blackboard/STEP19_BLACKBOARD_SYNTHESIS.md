@@ -415,3 +415,8 @@ Framing:
   - **Theorem E (reduction) [PROVED]:** the extension holds iff the catalytic (zero-derivative) cancellation lemma at ϑ holds. So the extension theorem *is* the catalytic case.
   - **Galois-entropy candidate J(G) = Σ x_v ln(x_v/σx_v):** exactly additive under tight splits; matches Galois on VT; needs a canonical σ-compatible optimal weighting.
   - **Unification:** a monotone ϑ-derivation with D(C₇) < 0 on all graphs is an infinitesimal Branch-B object. "No finite certificate" and "first-order Θ < ϑ" are the same question.
+- **Theorem R9 (Galois entropy) [PROVED, under admissibility]:** J(G) = inf{D(x‖z) : x ∈ optimal ϑ-face, z ∈ its Galois-conjugate affine hull, z ≥ 0}.
+  - **Properties:** monotone under all ϑ-tight maps; additive; equal to the Galois twist on VT graphs; exactly Leibniz for gadget × VT.
+  - **Consequence:** it closes the catalytic door for admissible catalysts.
+  - **The 42-core:** its optimal weighting is numerically unique, with 22 values not in ℚ(ϑ) at small height. Its admissibility needs exact algebra.
+  - **Remaining finite routes:** inadmissible gadgets, gadget × gadget products, or fields with no compatible real embedding.
