@@ -18,7 +18,7 @@
 1. **No code reached 367.549380.**
    - Best explicit short-cycle code (dyadic mutual-top family): 367.1500 at m = 4 [VERIFIED]. It decreases to 366.1636 as m → ∞ [PROVED, exact recursion].
    - For P*, new exact optima: α_w(P*⁴) = **18,172,133,441** (367.15672) and α_w(P_R⁴) = **12,620,017,857** (335.16989, i.e. 367.16989 with +32) [VERIFIED: CP-SAT OPTIMAL plus `v_c5.py`].
-   - The P*⁵ run is still in progress at the time of writing; see §7.
+   - New P* lower bound: α_w(P*⁵) ≥ **6,674,139,634,159** (367.18003, 44 words) [VERIFIED: CP-SAT FEASIBLE plus `v_c5.py`]. The CP-SAT bound is 7.035·10¹². This is above the products α₄·367 (367.1254) and α₃·α₂.
 2. **Short cycles cannot carry the excess, under any of the structures the lead proposed.** The theorems, each detailed in a later section:
    - **(A) Cyclic rigidity [PROVED].** If every pattern's top function is defined and injective, the preference system is a cyclic order. Then every top function is the single |S|-cycle. Short cycles therefore force "tree" elements.
    - **(B) Order-isomorphic ceiling.** Track P's whole marked-skeleton class equals the class of gap-closed core languages K ⊆ Q*, and its asymptotic rate is 322 + growth(K).
@@ -203,6 +203,7 @@ By Theorem A, trees vanish only for the cyclic order. Any non-cyclic system ther
 | 2 | 134,753 | 367.0872 | 112,289 | 367.0955 |
 | 3 | 49,475,407 | 367.1102 | 37,635,823 | 367.1201 |
 | 4 | **18,172,133,441** | **367.1567** | **12,620,017,857** | **367.1699** |
+| 5 | ≥ **6,674,139,634,159** (`codes/pstar_m5.txt`) | **367.1800** | — | — |
 
 - For comparison, α_w(H₆⁴) ≥ 18,185,404,993 (367.2237). P* lags H₆ already at m = 4.
 - To beat C23 from P* needs 99.98934% of ϑ.
@@ -235,5 +236,7 @@ By Theorem A, trees vanish only for the cyclic order. Any non-cyclic system ther
 
 - **Conjecture B** for rigid super-units. The missing step is a Kraft inequality when tails may contain VH, with r = 0 run alignments. A proof would close the order-isomorphic line rigorously.
 - **F_max** over all preference systems, not only hierarchies. Showing F_max < 0.77 would close the pair-based line at the idealised level.
-- **P*:** α_w(P*⁵). A CP-SAT run with the hint α₄ × {B,V} is still in progress at the time of writing (log `r3_construct/logs/c08_m5.txt`); its result is not part of this report. Next is P*⁶ (15,625 vertices).
+- **P*:**
+  - The P* rate trend is 367.000, 367.087, 367.110, 367.157 and ≥ 367.180 for m = 1..5. The increments shrink: +0.047, then +0.023.
+  - Next is P*⁶ (15,625 vertices), seeded with α₅ × {B,V} and α₃².
 - **The only constructive escape left by these results** is a non-order-isomorphic, non-hierarchical, context-dependent pairing. The partner of u would depend on which other pairs are lit; this is allowed because VH/B separations decouple contexts with different VH-sets. That is the next thing to try on P*, where the alphabet is smallest.

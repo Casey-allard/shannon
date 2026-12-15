@@ -187,9 +187,41 @@ All items below are as reported by the scout. Two citations are second-hand, bec
   - Both are below C23.
 - **Untested cheap gap:** the Hu–Tamo–Shayevitz LP bound (arXiv:1804.05529) on C₅ blow-ups. Passed to the CORNER track.
 
+### Constructor (`blackboard/r3_constructor.md`)
+
+**New P* and P_R codes** [VERIFIED by lead with `verify/v_c5codes.py`]:
+
+| code | words | rate | status |
+|---|---|---|---|
+| P*, m = 4 | 21 | 367.1567 | OPTIMAL (lead re-proved with an independent clique-constraint CP-SAT model) |
+| P*, m = 5 | 44 | 367.1800 | lower bound (≥ 6,674,139,634,159) |
+| P_R, m = 2 | 5 | 335.0955 | OPTIMAL |
+| P_R, m = 3 | 10 | 335.1201 | OPTIMAL |
+| P_R, m = 4 | 21 | 335.1699 | OPTIMAL |
+
+- The P* rate sequence for m = 1..5 is 367.000, 367.087, 367.110, 367.157, 367.180. Its increments are shrinking.
+- WPSS is false on both route pentagons.
+
+**Structural limits found:**
+- **Short-cycle lead closed** [PROVED]:
+  - Injective tops force a cyclic order.
+  - Pair-based / hierarchical families are bounded by ≤ 367.5164 even when unmatched elements are idealised (367.5172 on R). That is below C23.
+  - Dyadic short-cycle families decay to 366.16.
+  - α_w(Q³)^{1/3} = 45.5413 < 45.5494, so no 3-pattern can carry the excess.
+- **Track P's class:**
+  - Marked-skeleton families are exactly the gap-closed core languages, and their rate tends to 322 + growth(K) [PROVED].
+  - Segment Lemma and Theorem B′ [PROVED].
+  - **Conjecture B:** growth(K) ≤ 45. If true, the whole class tends to 367.
+- **Type-class view:**
+  - At P*'s ϑ-optimal type p* ≈ (.701, .013, .010, .0085, .267), beating C23 requires the fixed-type capacity to be within 1.1·10⁻⁴ nats of Marton's 0.14175.
+  - Expurgated random coding gives about 0.039 nats.
+  - Linear Z₅ codes cannot live in a skewed type class, so the code must be nonlinear and built on a B/D′ skeleton.
+
+**The one constructive route left open:** context-dependent pairings, where an element's partner depends on which other pairs are lit. These are neither order-isomorphic nor hierarchical.
+
 ## 7. Open in round 4
 - **CORNER track** (running): α_w(P_K^m) for K ∈ {2,3,6,10,20}, m up to about 2K; sparse families; a corner LP bound; transfer to P* and P_R.
-- **Constructor** (running): redirected to P* / P_R codes.
+- **Constructor** (done; see above).
 - **Literature scout** (running): whether Θ of a non-uniformly weighted C₅, or Marton's fixed-type capacity, is known.
 
 ## 8. Round 3 plan (as launched)
