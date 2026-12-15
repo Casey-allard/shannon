@@ -431,3 +431,6 @@ Framing:
 - **Theorem R12 (conditional multiplicativity) [PROVED]:** a minimax dual for Φ_s gives multiplicativity when the weighted-ϑ maxima stay on the optimal faces (★x) and the conjugate couplings do not beat products (★z). Both hold for VT and proportional factors.
   - **For genuine gadgets:** both are expected to fail (curvature of TH; correlated couplings), so the last finite door is probably real.
   - **Status:** this line has reached diminishing returns.
+- **Branch B revisited** (`r7_tight_fill.md` §15):
+  - **Theorem BD:** Θ < ϑ ⇒ a monotone ϑ-derivation with D(C₇) < 0 exists on all graphs (derivative of the Vrana path). Hence a *first-order* finite certificate built only from ϑ-tight relations would prove Θ = ϑ. R7–R12 show none exists in their classes; the gadget-pair door is where one could.
+  - **Candidate:** Galois-twisted Lovász F_c = ϑ^{1−c}(σϑ)^c. σ permutes C₇'s three distance classes, and σϑ is the Hoffman ratio at the second eigenvalue. F_c is consistent with all repo relations for c ≤ 0.0187 (C23-binding). It is spectral for some c > 0 iff α(C₇^k) ≤ ϑᵏ(r₂/ϑ)^{ck}.

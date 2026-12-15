@@ -710,3 +710,72 @@ arithmetic escapes (§13).
 
 Testing this needs a gadget with exactly computable ϑ-face data. The 42-core's field is beyond quick tools.
 This line has reached diminishing returns.
+
+## 15. Back to Branch B: derivations from spectral paths, and the Galois-twisted Lovász candidate
+
+### Theorem BD — Branch B ⇒ a monotone ϑ-derivation exists [PROVED, assuming the one-sided derivative is finite]
+
+Suppose Θ(C₇) < ϑ(C₇), and pick a spectral point F₁ with F₁(C₇) < ϑ.
+
+- Vrana's path F_t(G) = max_P ϑ(G,P)^{1−t}F₁(G,P)^t is a spectral point for every t ∈ [0,1] (Thm 34-T2.1).
+- ln F_t(G) is a maximum of log-linear functions of t, so it is convex, and the right derivative D(G) at
+  t = 0 exists in [−∞, ∞).
+- D inherits additivity from F_t and the Leibniz rule from multiplicativity.
+- If a ≤ b and ϑ(a) = ϑ(b), then F_t(a) ≤ F_t(b) with equality at t = 0, so D(a) ≤ D(b).
+- D(C₇) = ϑ·ln(F₁(C₇)/ϑ) < 0, since on vertex-transitive graphs P is uniform.
+
+**Corollary — first-order tight certificates prove Θ = ϑ.** Suppose a finite set of ϑ-tight relations has
+linearised constraints D(a) ≤ D(b) that force D(C₇) ≥ 0 for every monotone ϑ-derivation, by Farkas on the
+finitely many graphs involved. Then Θ(C₇) = ϑ(C₇).
+
+**What this means for R7–R12.**
+- Each of those theorems exhibits the Galois derivation (or affinity), consistent with *all* tight relations
+  in its class. So none of those classes contains a first-order certificate.
+- The remaining doors (§13–14) are therefore the only places a first-order *proof* of Θ(C₇) = ϑ(C₇) could
+  live:
+  - right-hand products of two or more non-proportional gadgets (theta-body curvature, correlated
+    couplings);
+  - inadmissible gadgets;
+  - incompatible fields.
+- That raises the stakes of the gadget-pair door. It could hold a proof of the answer, not just an exact
+  identity.
+
+**Prior art.** Stage 34 had "one-sided path with d log F(C₇) < 0 ⟺ Θ < ϑ". The derivation corollary is new
+here. Stage 36 Thm 36-T1.4 used *arithmetic* Galois norms and was correctly retired: norms only give a
+Liouville-type anti-approach bound, which is irrelevant at exponential scale. The use below is geometric.
+
+### The Galois-twisted Lovász candidate F_c [candidate, not proved]
+
+**Definition (VT graphs).** F_c(G) := ϑ(G)^{1−c}·σϑ(G)^c. This is the Galois curve of R8 and R10 at s = c,
+which is the direction of S6-3.
+
+**Meaning [VERIFIED numerically].**
+- The Galois group of ℚ(cos 2π/7) acts on ℤ₇ by x ↦ 2x. It cyclically permutes C₇'s distance classes
+  {±1} → {±2} → {±3}, mixing the edge class with the two non-edge classes. Those two non-edge classes are
+  exactly the obstruction found by Seat B (B1′).
+- The three conjugates of ϑ(C₇) are the Hoffman/Lovász ratio −nλ/(k − λ) at the three eigenvalues
+  λ = 2cos(2πj/7):
+  - j = 3 (λ_min) gives ϑ = 3.3177;
+  - j = 2 gives r₂ = 1.2741;
+  - j = 1 gives r₁ = −11.59.
+
+**Properties.**
+- F_c(C₇)·F_c(C̄₇) = 7, so it lies on the W32.3 boundary.
+- Complement-asymmetric in the Haemers direction: lower than ϑ on C₇, higher than ϑ̄ on C̄₇.
+- F_c(C₅) = √5 (passes G1); F_c(G₂₇) = 9.
+
+**Consistency with every relation recorded in the repo:**
+
+| Relation | Requires |
+|---|---|
+| C23 code | c ≤ 0.018693 (binding) |
+| C̄₇ ≤ C₅ | c ≤ 0.0607 |
+| χ̄_f(C̄₇) = 7/3 | c ≤ 0.105 |
+| S6-1 squeezes with a ≤ 8 | weaker than C23 |
+
+**If F_c extends to a spectral point for some c > 0, then Θ(C₇) ≤ ϑ^{1−c}r₂^c < ϑ.**
+
+**No shortcut.** By Fritz Part I Thm 7.17 (extension of monotone homomorphisms from subsemirings) and
+Strassen on ℕ[C₇], "F_c is spectral for some c > 0" is equivalent to a Galois-shaped exponential gap for
+codes: α(C₇^{⊠k}) ≤ ϑᵏ(r₂/ϑ)^{ck} for all k. So F_c is a precise target. Its proof would need geometric
+content, presumably from the distance-class mixing, because arithmetic alone is provably too weak.
