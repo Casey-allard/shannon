@@ -411,3 +411,7 @@ Framing:
   - **Cores are not ϑ-balanced** (ϑϑ̄ = 44.81 vs 42, 46.50 vs 45, 46.57 vs 44), so the balanced-catalyst extension of R8 does not apply.
   - **Reformulation:** all finite routes close at first order iff the Galois derivation extends to a monotone ϑ-derivation on all graphs, i.e. a monotone map into the lex dual numbers.
   - **Literature:** this is the boundary case of Fritz's Vergleichsstellensätze (arXiv:2112.05949, 2003.13835), equality at a non-degenerate point. Apparently open.
+- **Extension theorem** (`r7_tight_fill.md` §9):
+  - **Theorem E (reduction) [PROVED]:** the extension holds iff the catalytic (zero-derivative) cancellation lemma at ϑ holds. So the extension theorem *is* the catalytic case.
+  - **Galois-entropy candidate J(G) = Σ x_v ln(x_v/σx_v):** exactly additive under tight splits; matches Galois on VT; needs a canonical σ-compatible optimal weighting.
+  - **Unification:** a monotone ϑ-derivation with D(C₇) < 0 on all graphs is an infinitesimal Branch-B object. "No finite certificate" and "first-order Θ < ϑ" are the same question.

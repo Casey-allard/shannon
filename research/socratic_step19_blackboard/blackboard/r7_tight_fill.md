@@ -347,3 +347,50 @@ So the relation cuts the curve at first order iff ϑ-mass flows, on balance, fro
 - Part I (arXiv:2003.13835), Thm 7.17: monotone homomorphisms into ℝ₊ or the tropical reals extend from any subsemiring.
 - Neither covers our case: equality at the non-degenerate point ϑ, with a derivation at that point. That is the boundary case of Fritz's theory. As far as this search shows, an extension theorem for monotone derivations at a non-degenerate point (lex-dual-number codomain) is not in the literature.
 - **Next:** try to prove one by adapting Part I's proof of Thm 7.17 (compactness plus separation) to the lex-dual-number codomain, or find the obstruction.
+
+## 9. Proof attempt for the extension theorem: a reduction, and the Galois-entropy candidate
+
+**Theorem E — reduction [PROVED].** Setting: T is the vertex-transitive subsemiring (R8's hypotheses) and
+D₀ is the Galois derivation on T.
+
+*Statement:* D₀ extends to a monotone ϑ-derivation on all graphs iff the **catalytic cancellation lemma at
+ϑ** holds. That lemma says: for every ϑ-tight relation r in a one-graph extension T[G], if the
+G-derivative Δβ_r of r at ϑ vanishes, then Δα_r ≥ 0. Here Δα_r is r's D₀-part, which is independent of D(G).
+
+*Proof:*
+- **Zorn.** It suffices to extend one graph at a time: compatible extensions form a chain-complete poset.
+- **The constraints.** On T[G], D is fixed by c = D(G) through the Leibniz rule. Each tight relation
+  imposes Δα_r + c·Δβ_r ≥ 0.
+- **Rows with Δβ ≠ 0** are lower or upper bounds on c. Take a conflicting pair r₁ (Δβ₁ > 0) and r₂
+  (Δβ₂ < 0). Multiply r₁ by s and r₂ by s′, with s, s′ ∈ T chosen so that ϑ(s)Δβ₁ + ϑ(s′)Δβ₂ = 0.
+  - Exact cancellation needs the ratio of the two multipliers' ϑ-values to equal −Δβ₂/Δβ₁. That ratio is
+    available whenever the coefficients are realised as graphs, as in G4's cross-multiplication.
+  - The result is a tight relation with Δβ = 0 and Δα < 0, so it violates the lemma.
+  - Conversely, the lemma excludes all such conflicts. Rows with Δβ = 0 are exactly the lemma's
+    hypothesis. ∎
+- **Caveat:** the cross-multiplication step needs the coefficients to be graph-realisable. Where they come
+  only from real numbers, the reduction holds up to this realisability.
+
+So the extension theorem is *equivalent* to the catalytic and zero-derivative case. It is not a separate
+route around it.
+
+**Galois entropy — candidate invariant [PROVED properties; definition incomplete].**
+- *Definition:* for G with an algebraic optimal weighting x in F_G = {x ∈ TH(G) : Σx = ϑ(G)} and σ(x_v) > 0,
+  J(G) := Σ_v x_v ln(x_v/σ(x_v)).
+- *Exact additivity under tight splits.* Tightness forces ϑ(P) = x(P) for every optimal x. The restriction
+  x|_P lies in TH(P), so it is optimal for P, and J(G) = Σ_P J(P). The log-sum loss of G3 disappears.
+- *Matches Galois on VT:* J(C₇^{⊠k}) = kτ*ϑᵏ for uniform x.
+- *Push-forward:* a tight cohomomorphism f: a → b maps F_a into F_b. If y ∈ TH(b) is pulled back to a
+  representation of a, the pairing inequality gives f_*x ∈ TH(b), with equal total.
+- *Gap:* J needs a canonical optimal weighting. Faces are usually large (dim 132 for C₇⊠C₇), and σ is not
+  continuous, so J cannot simply be optimised over the face. A σ-compatible canonical point of the face is
+  the missing ingredient.
+
+**Unification [lead synthesis].**
+- A monotone ϑ-derivation D with D(C₇) < 0 on all graphs is a *first-order Branch-B object*. It is an
+  infinitesimal deformation of ϑ that respects every ϑ-tight relation but not necessarily non-tight ones
+  (codes).
+- So proving "no finite certificate of Θ = ϑ" and constructing an infinitesimal Θ < ϑ object are the same
+  task.
+- This is the precise point where the two branches meet: the boundary case of Fritz's Vergleichsstellensatz
+  at ϑ.
