@@ -1,4 +1,4 @@
-# Step 19 / Stage 42: Blackboard Synthesis (rounds 1–2 plus Tracks H, M and P)
+# Step 19 / Stage 42: Blackboard Synthesis (rounds 1–4 plus Tracks H, M and P)
 
 **Ground truth is unchanged:**
 - Lean-certified: 3.258840066 ≤ Θ(C₇) ≤ ϑ(C₇) = 3.3176672074.
@@ -219,10 +219,50 @@ All items below are as reported by the scout. Two citations are second-hand, bec
 
 **The one constructive route left open:** context-dependent pairings, where an element's partner depends on which other pairs are lit. These are neither order-isomorphic nor hierarchical.
 
-## 7. Open in round 4
-- **CORNER track** (running): α_w(P_K^m) for K ∈ {2,3,6,10,20}, m up to about 2K; sparse families; a corner LP bound; transfer to P* and P_R.
-- **Constructor** (done; see above).
-- **Literature scout** (running): whether Θ of a non-uniformly weighted C₅, or Marton's fixed-type capacity, is known.
+## 6b. Round 4: CORNER track (`blackboard/r4_corner.md`, `r4_corner/`)
+
+Write Θ_w(P_K) = K + c + o(1) for P_K = C₅[K,1,1,1,K]. The {B,V} baseline gives c = 1; ϑ gives c = 4 − 2√2 = 1.171573.
+
+**Constructions on P_K** (each strictly improves the last):
+
+| construction | c | share of 3 − 2√2 | status |
+|---|---|---|---|
+| Π₁: tournament + V-words, α_w(P_K^m) ≥ (K+1)^m − K^m + mK^{m−1} | 1.0715 | 42% | [PROVED] |
+| Π₅: best single block | 1.1034 | 60% | agent-verified; single-block cap ≈ 1.10 is exhaustive for levels ≤ 4, [CONJ] beyond |
+| best 2-zone code (`code_2zone_T064.txt`) | 1.112804 | 65.7% | [NUMERICAL] asymptotic formula; finite instances [VERIFIED] below |
+
+- **Strong form κ = 0 is refuted** [PROVED]: concatenated blocks carry exponentially many words per typical light support. Gains first appear at m ≈ 1.8K, as the theorist predicted.
+- **Multi-zone reduction** [PROVED]: k-zone codes are exactly the independent sets of the k-th strong power of a weighted "pattern graph". So the corner problem repeats itself one scale up (a renormalisation structure). The 2-zone runs ended FEASIBLE, not OPTIMAL.
+- Increments so far: +0.0715, +0.0319, +0.0094. That suggests saturation below ϑ but does not decide CORNER. c ∈ [1.1128, 1.1716].
+
+**Finite records** [VERIFIED, `verify/v_families.py`, zero-shared-code bitset check on explicit words, exact integer weights]:
+
+| graph | m (zones) | words | α_w ≥ | rate | previous best |
+|---|---|---|---|---|---|
+| P₃ | 4 (2+2) | 21 | 293 | 4.137299 | 4.1213 |
+| P₆ | 8 (4+4) | 372 | 6,630,577 | 7.123508 | 7.0807 |
+| P₁₀ | 14 (7+7) | 22,894 | 441,655,853,283,241 | 11.119299 | 11.0548 |
+| **P\*** | 16 (8+8) | 87,440 | 1.0984934·10⁴¹ | **367.324453** | 367.18003 |
+| P\* | 12 (6+6) | 5,532 | 6.0298445·10³⁰ | 367.303875 | |
+| P\* | 14 (7+7) | 16,433 | 8.1318107·10³⁵ | 367.293612 | |
+| P\* | 10 (5+5) | 1,049 | 4.4656613·10²⁵ | 367.272641 | |
+| **P_R** | 16 (8+8) | 65,600 | 2.5512084·10⁴⁰ | **335.290787** (+32 → 367.2908) | 335.16989 |
+
+- On P*, 367.3245 is 55.1% of the ϑ-excess; beating C23 needs 93.3%. It is also below Track P's H₆ record 367.4156.
+- 2-zone codes are a concrete instance of the "context-dependent pairing" route left open by the constructor: the zone-2 pattern depends on the zone-1 pattern. They stay below the constructor's 367.5164 cap, so they do not contradict it.
+
+**Upper side:**
+- **Proposition H** [PROVED, lead-checked]: for any f with f(H) ≥ ϑ(H) on every induced subgraph H, the Hu–Tamo–Shayevitz LP variation f* is ≥ ϑ(G). This is HTS Prop 6: restrict Lovász's optimal (d, u) to S. With Thm D1 (χ̄_f ≥ ϑ on every C₅[q′]), **ϑ\*, minrk_F\* over every field, and their geometric means are all ≥ ϑ_w on every weighted pentagon**. HTS cannot separate Θ from ϑ here. HiGHS and CLARABEL agree on 7 test weightings (`r4_corner/hts_check_out.txt`).
+- No corner bound below ϑ was found. ϑ of the pattern graph at Poisson scale 0.5 gives about 1.163 < 1.1716, but that bounds only zone-invariant codes, not Θ.
+- **No claim of Θ_w(P_K) < ϑ_w(P_K) or any new C₇ bound.**
+
+**Track M frames** (finished K = 5 jobs) [VERIFIED, `verify/v_theta_cert.py`]: ϑ(U_lowe_K5) ∈ [368.3745, 368.4179] and ϑ(U_rand_K5) ∈ [367.2894, 367.3366]. Both are below ϑ(G₇₁₀) = 368.511, so larger frame unions still add nothing. K = 6–8 are still running.
+
+## 7. Open after round 4
+- **CORNER track** (done; see §6b).
+- **Constructor** (done; see §6).
+- **Next constructive steps:** 3-zone codes built from the best 2-zone pairs; longer warm-started 2-zone runs with up to 3 labels per zone (every completed run raised the record); a ϑ-type bound on the k-zone pattern graph that holds uniformly in k (that would bound Θ).
+- **Next theory step:** prove the at-most-2-patterns-per-level lemma for all levels, which makes the single-block ceiling c ≤ 1.1034 rigorous. Then show whether the zone recursion has a fixed point strictly below 3 − 2√2.
 
 ## 8. Round 3 plan (as launched)
 

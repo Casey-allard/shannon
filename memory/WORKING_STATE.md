@@ -269,7 +269,13 @@ Only these structural mechanism shapes have NOT been sealed by any Stage 1–41 
        - **CORNER conjecture:** κ < κ_ϑ = ln(4−2√2).
        - Any separating functional must be weight-adaptive, since spectral points are convex in C_5 weights.
        - New primal design target: near-uniform pentagon cores (zero PP deficit, Θ = ϑ).
-    6. **Live:** CORNER track (α_w(P_K^m) for m up to ~2K, the Hu–Tamo–Shayevitz LP on C_5 blow-ups), and P*/P_R code construction.
+    6. **Round 3–4 constructions** [VERIFIED, `verify/v_c5codes.py`, `verify/v_families.py`]:
+       - α_w(P*^4) = 18,172,133,441 OPTIMAL (lead re-proved). P*^5 ≥ 6.674e12 (367.180).
+       - 2-zone pattern codes: **α_w(P*^16) ≥ 1.0984934e41, rate 367.324453** (87,440 words, 0 clashes). P_R^16 rate 335.290787 (+32 → 367.2908). Both below Track P's 367.4156 and C23's 367.5494.
+       - On P_K: the corner constant c ∈ [1.1128, 1.1716], where ϑ = 4 − 2√2. The strong form κ = 0 is refuted. k-zone codes = k-th strong power of a weighted pattern graph (self-similar recursion).
+       - Short-cycle / hierarchical families are capped at ≤ 367.5164 [PROVED].
+    7. **Upper side:** the Hu–Tamo–Shayevitz LP gives f* ≥ ϑ on every weighted pentagon for ϑ, minrk_F over every field, and their geometric means [PROVED]. No sub-ϑ bound is known on any weighted C_5.
+    8. **Open:** 3-zone codes; a ϑ-type bound on the k-zone pattern graph uniform in k; a rigorous single-block ceiling; Track M frame jobs K = 6–8 still running (K = 5 certified: ϑ ≤ 368.42 < ϑ(G_710)).
   - **Core Structural Signal Across All 41 Stages + Steps 1–18 (Honest Razor-Thin Unsealed Frontier):**
     - **Dual Front (`< \vartheta_7`):** Almost every fixed-degree, submodular, bilinear/Schatten, permanent/immanant, diagonal-sign-invariant norm, low-degree adaptive $\mathbb{F}_7$/trig polynomial, $< 5^n$-support restriction, 2-pt clique, CPTP-entropy, AND fixed-degree Void-$W$ `MacroSOS` route is now cleanly sealed. Only (i) **char-$\neq 2$ affine pole-excluding bounds on $\mathcal{H}_f^{\mathbb{C}}(\overline{C_7}^{*n})$ / $\xi_f(\overline{C_7}^{*n})$ exploiting $\det(B_7)=2$**, and (ii) **exponential-degree ($k \sim 1.055^n$) / multi-party non-commutative global void-exclusion** remain unsealed.
     - **Primal Front (`> 3.2588407548` / `= \vartheta_7`):** Pure continuous lattices jam near `~3.21`, single-frame `I_5` cavities are rigidly locked into near-perfection by 5/5-axis 7-wrap force chains (`Thm 1B-1`), and 2-frame unions (`G_710 / G_bridge900`) genuinely lift $\vartheta^{1/5}$ to `3.2606..3.2613` yet stall on finite $m=2$ squares due to scarce inter-frame bridges (`6 + 2`). Breaking `C23` primally hinges on **higher-power ($m \ge 3$) or $K$-frame ($K \ge 4$) globally rotated Dual-Bohr unions** (or direct $d = 6$ non-lattice discrete search seeded from `Y_6 = 1,092` targeting `>= 1,198`).
