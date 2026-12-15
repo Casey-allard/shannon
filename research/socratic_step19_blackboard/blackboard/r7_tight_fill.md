@@ -268,3 +268,42 @@ rewrites any relation using G as one using M, with the same polynomial. R8 then 
 Closing this door would need a new monotone quantity that controls twist dispersion of tight splits: a
 "Galois-weighted ϑ" for non-VT graphs. Exploiting it would need a tight split of a core into parts with
 dispersed twists. Both are open.
+
+## 7. Twist control: the no-arbitrage form, elimination of one-sided gadgets, and the cancellation door
+
+**N1 — first-order form [PROVED].**
+- Along a curve Φ_τ with Φ_τ(G) = ϑ(G)(1 − τ d_G + o(τ)), a ϑ-tight relation survives to first order iff, for
+  every target T, the ϑ-weighted average twist of its incoming parts is ≥ d_T. Each part is valued at its
+  source's twist; a non-VT source may use any twist on its parts that keeps their weighted average ≤ its own.
+- Vertex-transitive monomials have Galois-fixed twists (R8). Gadget twists are free.
+- So a finite certificate needs an *arbitrage*: a set of tight relations for which no choice of gadget
+  prices satisfies every target.
+
+**G4 — gadgets used linearly and one-sidedly are eliminable [PROVED].**
+- *Setting:* the vertex-transitive graphs satisfy R8's hypotheses. A gadget g appears in every monomial
+  with degree ≤ 1 and no other gadget, and in each relation on one side only.
+- *Statement:* along the Galois curve near θ, some value of F(g) satisfies every relation. Iterating this,
+  gadgets that can be eliminated one at a time without any of them ending up on both sides of a relation are
+  harmless.
+- *Proof:*
+  1. On the curve, each relation gives an upper bound on g (g on the left) or a lower bound (g on the right).
+     A relation with g on the left whose bound is negative reduces, by dropping its g-terms, to a VT relation
+     A ≤ C. R8 makes that ≥ 0, so every upper bound is ≥ 0.
+  2. One-dimensional infeasibility means some pair conflicts: s, A ≤ g⊠B ⊔ C, against r, g⊠B′ ⊔ A′ ≤ C′.
+  3. Then B⊠A ≤ g⊠B⊠B′ ⊔ B⊠C and B′⊠A′ ⊔ g⊠B′⊠B ≤ B′⊠C′. The g-terms coincide exactly, so the
+     cohomomorphisms compose: B⊠A ⊔ B′⊠A′ ≤ B⊠C ⊔ B′⊠C′, a true VT relation.
+  4. Its polynomial is negative exactly when the two bounds conflict. R8 gives a τ₀ for each of the finitely
+     many pairs, and below that the bounds are consistent. ∎
+- *Corollary:* every gadget used only on one side across the whole certificate can be removed or made slack.
+
+**The exact remaining door: non-cancellation.** Elimination breaks only when a gadget sits on *both sides
+of one relation*, catalytically (G⊠X ⊔ Y ≤ G⊠Z ⊔ W), or appears nonlinearly (G⊠G, G⊠H).
+- Every spectral point cancels G, but the exact cohomomorphism preorder does not: G ⊔ X ≤ G ⊔ Y does not
+  imply X ≤ Y.
+- So a finite certificate of Θ(C₇) = ϑ(C₇) must use a **non-VT gadget catalytically or nonlinearly** inside
+  a ϑ-tight relation.
+- The twist-controlling statement that would close every finite route: an *exact cancellation law at ϑ*.
+  If G⊠X ⊔ Y ≤ G⊠Z ⊔ W is ϑ-tight with X, Y, Z, W vertex-transitive, the corresponding VT polynomial
+  inequality should hold along the Galois curve.
+- **Simplest unresolved test case:** a pure catalytic certificate G⊠L ≤ G⊠R with L, R ∈ ℕ[C₇] and G a
+  ϑ-core of C₇⊠C₇. R8 does not apply because the components G⊠C₇^{⊠k} are not vertex-transitive.

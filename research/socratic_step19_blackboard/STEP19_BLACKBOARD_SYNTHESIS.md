@@ -402,3 +402,8 @@ Framing:
   - **They cannot be filled tightly from C₇-powers** (G2).
   - **χ̄_f cannot police non-integer twists** (G3).
   - **Open:** a twist-controlling invariant, or a twist-dispersed tight split of a core.
+- **Twist control** (`r7_tight_fill.md` §7):
+  - **No-arbitrage first-order form** (N1).
+  - **G4 [PROVED]:** gadgets used linearly and one-sidedly are eliminable by composing cohomomorphisms, and then R8 applies.
+  - **Last finite door:** catalytic or nonlinear use of a non-VT gadget, i.e. the preorder's lack of cancellation.
+  - **Simplest open test:** G⊠L ≤ G⊠R with G a ϑ-core of C₇⊠C₇.
