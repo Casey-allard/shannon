@@ -35,7 +35,9 @@ C₇ has none of these features (repo facts):
 - C₇ is not self-complementary. The complement pair gives only F(C₇)·F(C̄₇) ≥ 7, and ϑ meets that with
   equality (the W32.3 lock: `ShannonC7/ComplementDuality.lean`).
 
-**[lead synthesis]** The C₅ mechanism, finite certificate meeting finite code, is provably unavailable
+**[CORRECTED 2026-12-15, see `r7_tight_fill.md` §0]** The next bullet overstates: Seat S's Prop S6-4 shows a finite ⊔-relation could certify Θ = ϑ.
+
+**[lead synthesis, superseded]** The C₅ mechanism, finite certificate meeting finite code, is provably unavailable
 on the Θ = ϑ side for C₇. Whichever answer is true, the proof needs an ingredient of a different kind:
 - **Θ = ϑ** needs a *limit* object: codes, or a non-constructive existence argument, with rate → ϑ
   along an aperiodic family. No finite object can witness it.

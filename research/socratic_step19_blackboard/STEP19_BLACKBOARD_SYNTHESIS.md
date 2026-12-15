@@ -370,6 +370,7 @@ Framing:
   - The only known source of complement asymmetry is an eigenspace-sign duality (B1). It needs a single non-adjacency class, and C₇ provably has two (B1′).
   - No existence technique can separate C₇ from G₂₇ (A2.1 and the G₂₇ test).
   - Finite product-type relation sets are blind at the apex where the answer lives (S6-3).
+- **Correction (lead, later the same day; see `blackboard/r7_tight_fill.md`):** "rank-completeness" below is equivalent to Θ = ϑ given Thm 34-T2.2, so it restates the problem rather than reducing it. The productive successor is the tight-fill analysis of finite ⊔-certificates.
 - **The three seats converge on one question:**
   > Must every spectral point below ϑ(C₇) come from a sub-ϑ fitting system over some field ("rank-completeness at C₇")?
   - Yes: Thm 34-T2.2 gives Θ(C₇) = ϑ(C₇).
@@ -378,3 +379,15 @@ Framing:
   - minrk_ℂ(C̄₇^{*3}) ≤ 9 and minrk_ℂ(C̄₇^{*4}) ≤ 19 (B2.6);
   - ϑ-tight ⊔-relations built from ϑ-cores (S6-5 loophole; A's 42-vertex cores);
   - growth of the ϑ-optimal faces and cores of C₇^{⊠k} against G₂₇^{⊠k} (A).
+
+## 11. Lead reasoning after round 6 (`blackboard/r7_tight_fill.md`)
+
+- **Corrections:**
+  - "Rank-completeness" restates Θ = ϑ; it is not a reduction.
+  - Finite ⊔-certificates of Θ = ϑ are not excluded a priori (S6-4).
+- **Tight-fill structure** (T1–T6) [PROVED].
+- **Theorem R7** [PROVED; verified by 50-digit margins plus an independent LP; C₅ calibration feasible]:
+  - every ϑ-tight true relation A⊠L ≤ A⊠R with L, R ∈ ℕ[C₇] and A vertex-transitive is trivial;
+  - so no finite relation in ℕ[C₇] (with a vertex-transitive catalyst) certifies Θ(C₇) = ϑ(C₇).
+- **Mechanism:** ϑ(C₇)'s second positive Galois conjugate (1.274) forces higher-power material into any tight fill, and the fractional clique cover cannot afford it (λ = 3.5/ϑ = ϑ̄/2 per dimension). C₅, whose conjugate is −√5, has no such obstruction, which is why K̄₅ ≤ C₅² closes it.
+- **Next open case:** ℕ[C₇, C̄₇], where tight relations exist (the diagonal code of C₇⊠C̄₇).
