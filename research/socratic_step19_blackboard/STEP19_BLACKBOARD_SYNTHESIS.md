@@ -428,3 +428,6 @@ Framing:
   - The row-sum lemma holds for every graph, because (1/ϑ(H))·1 ∈ TH(H̄) always. So Φ_s(G⊠H) = Φ_s(G)Φ_s(H) whenever one factor is Galois-proportional (its face contains a point in ℚ·ϑ). All VT graphs are Galois-proportional.
   - R10 now allows any number of proportional factors per right-hand component, and arbitrary left-hand components.
   - **Remaining:** right-hand products of two or more non-proportional gadgets (for example two 42-cores), inadmissible gadgets, and incompatible fields.
+- **Theorem R12 (conditional multiplicativity) [PROVED]:** a minimax dual for Φ_s gives multiplicativity when the weighted-ϑ maxima stay on the optimal faces (★x) and the conjugate couplings do not beat products (★z). Both hold for VT and proportional factors.
+  - **For genuine gadgets:** both are expected to fail (curvature of TH; correlated couplings), so the last finite door is probably real.
+  - **Status:** this line has reached diminishing returns.

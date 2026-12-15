@@ -650,3 +650,63 @@ A finite certificate of Θ(C₇) = ϑ(C₇) must use at least one of:
 - a gadget with A_G^σ ∩ ℝ_{≥0}^V = ∅ for every compatible real σ;
 - a right-hand monomial with **two or more non-Galois-proportional gadget factors**;
 - a gadget field with no real embedding extending ϑ₇ ↦ r₂.
+
+
+## 14. Gadget × gadget: conditional multiplicativity, and why the last door is probably real
+
+### Dual formula [PROVED]
+
+Weighted AM–GM gives x^{1−s}z^s = inf_u [(1−s)e^{su}x + s e^{(s−1)u}z], with equality at e^u = z/x. The
+admissible (x, z) set is compact and convex, and the objective is convex in u, so Sion's minimax applies:
+
+  Φ_s(G) = inf_u [ (1−s)·h_{F_G}(e^{su}) + s·h_{Z_G}(e^{(s−1)u}) ],
+
+where h_S(a) = sup_{y∈S}⟨a, y⟩ and Z_G = A_G^σ ∩ ℝ_{≥0}^V. At a saddle, u* = ln(z*/x*) and both support
+functions equal Φ_s(G).
+
+### Theorem R12 — conditional multiplicativity [PROVED, modulo the cited standard fact]
+
+Write a* = e^{su*} and b* = e^{(s−1)u*}, and the same with primes for H.
+
+Suppose both conditions hold:
+- **(★x)** The weighted Lovász number ϑ(G, a*) = h_{TH(G)}(a*) is attained on F_G, and likewise for H.
+- **(★z)** h_{Z_{G⊠H}}(b*⊗b′*) ≤ h_{Z_G}(b*)·h_{Z_H}(b′*).
+
+Then Φ_s(G⊠H) = Φ_s(G)Φ_s(H).
+
+*Proof.*
+- Evaluate the dual at u*⊕u′*.
+- x-side: F_{G⊠H} ⊆ TH(G⊠H). Weighted ϑ is multiplicative for product weights (Lovász; Knuth 1994), so
+  h_{F_{G⊠H}}(a*⊗a′*) ≤ ϑ(G,a*)ϑ(H,a′*). By (★x) this equals Φ_s(G)Φ_s(H).
+- z-side: (★z).
+- Combined with (L) from §13. ∎
+
+**Cases where (★) holds:**
+- vertex-transitive and Galois-proportional factors: u* is constant;
+- disjoint unions of such factors: by additivity.
+
+This recovers R11.
+
+### Why (★) is expected to fail for connected non-proportional gadgets [lead analysis, not proved]
+
+- For such gadgets u* is non-constant.
+- **(★x):** TH(G) is a curved spectrahedral shadow. Tilting the weights from 1 to a* = 1 + O(s) generically
+  moves the weighted-ϑ maximiser off F_G, at order s².
+  - Witness that face-restricted support functions do not tensorise: max x₀₀ over F_{C₇⊠C₇} = 0.5928 (Seat A),
+    against (ϑ/7)² = 0.2246 for products of C₇'s single-point face.
+- **(★z):** Z_{G⊠H} is the nonnegative part of an affine hull containing aff(Z_G ⊗ Z_H). It can hold
+  correlated couplings, which beat product points on b*⊗b′* by the rearrangement inequality.
+- **Expectation:** Φ_s is *strictly* supermultiplicative on pairs of genuine gadgets, at order s², and
+  possibly J is strictly sub-Leibniz at first order. The door is then genuine.
+
+### Conclusion of the finite-certificate line
+
+If a finite certificate of Θ(C₇) = ϑ(C₇) exists at all, it must exploit one of:
+- curvature of the theta body off its optimal face;
+- correlated Galois-conjugate couplings,
+
+on a right-hand product of two or more connected, non-Galois-proportional gadgets. Or it uses one of the two
+arithmetic escapes (§13).
+
+Testing this needs a gadget with exactly computable ϑ-face data. The 42-core's field is beyond quick tools.
+This line has reached diminishing returns.
