@@ -151,3 +151,75 @@ Notation: ϑ̄ = 7/ϑ, r₂ = 1.27413 (the second positive root of m), λ = 3.5/
     involving other graphs.
   - The first open extension is ℕ[C₇, C̄₇]. There nontrivial ϑ-tight relations do exist, for example
     K̄₇ ≤ C₇⊠C̄₇. That is the W32.3 complement lock, and it needs a two-variable version of this argument.
+
+## 5. Theorem R8 — the Galois-curve theorem (two variables and beyond) [PROVED]
+
+### Statement
+
+Hypotheses:
+- 𝒢₀ is a finite family of vertex-transitive graphs containing C₇.
+- K is a number field containing every ϑ(G) for G ∈ 𝒢₀.
+- σ: K → ℝ is a field embedding with σ(ϑ(C₇)) = r₂ = 1.27413 and σ(ϑ(G)) > 0 for every G ∈ 𝒢₀.
+
+Definitions:
+- d_G := ln(ϑ(G)/σ(ϑ(G)))/τ*, where τ* = ln(ϑ/r₂) = 0.95703. This makes d_{C₇} = 1.
+- The **Galois curve** f(τ) assigns to each G the value ϑ(G)·e^{−τ·d_G}, for 0 ≤ τ ≤ τ*.
+
+**Theorem R8.** Every true relation L ≤ R in ℕ[𝒢₀] (disjoint unions of strong products of members of
+𝒢₀) satisfies:
+- Q(f(τ)) ≥ 0 for all τ ∈ [0, τ*], if it is ϑ-tight;
+- Q(f(τ)) > 0 for all τ ∈ [0, τ₀), for some τ₀ > 0, if it is not ϑ-tight.
+
+Here Q is the relation's polynomial in the values (F(G))_{G∈𝒢₀}.
+
+**Consequence.** No finite set of relations in ℕ[𝒢₀] certifies Θ(C₇) ≥ ϑ(C₇): every point f(τ) with
+0 < τ < min τ₀ satisfies all of them and has C₇-value ϑe^{−τ} < ϑ.
+
+### Proof
+
+1. **Parts.** As in T1, a ϑ-tight relation splits each left component M (a vertex-transitive monomial)
+   into parts S, each going to one target T. Each part has ϑ(S) = (|S|/|V(M)|)·ϑ(M) — vertex-transitivity
+   of M is all this uses — and Σ_{parts→T} ϑ(S) = ϑ(T).
+
+2. **Exact identity along the curve.** Write each part's share as w = ϑ(S)/ϑ(T) and its offset as
+   e = d_M − d_T. Since every monomial takes the value ϑ(M)e^{−τ d_M} on the curve,
+   Q(f(τ)) = Σ_T ϑ(T)·e^{−τ d_T}·(1 − Σ_{parts→T} w·e^{−τe})   for every τ.
+
+3. **The conjugate pins the far end.** Apply σ to the identity Σ (|S|/|V(M)|)ϑ(M) = ϑ(T), which has
+   rational coefficients. Positivity of σ makes σ(ϑ(M))/ϑ(M) = e^{−τ* d_M}, so Σ w·e^{−τ* e} = 1.
+
+4. **Convexity.** g_T(τ) = Σ w·e^{−τe} is convex in τ, with g_T(0) = 1 = g_T(τ*). Hence g_T ≤ 1 on
+   [0, τ*], and every bracket in step 2 is ≥ 0.
+
+5. **Non-tight relations.** If the relation is not ϑ-tight, then Q(θ) > 0, and continuity gives the
+   positive τ₀. ∎
+
+### Scope and calibration
+
+- **Covered (σ can be chosen positive):**
+  - C₇, C̄₇ and all products C₇^a ⊠ C̄₇^b; on these σ gives 7ᵇ·r₂^{a−b} > 0;
+  - C₅ (σ fixes √5, since ℚ(√5) and ℚ(ϑ₇) = ℚ(cos 2π/7) are linearly disjoint);
+  - G₂₇, S₂₇, perfect graphs and Kneser graphs (rational ϑ);
+  - Paley graphs (√q);
+  - any graph whose ϑ-field is linearly disjoint from ℚ(cos 2π/7);
+  - vertex-transitive catalysts with such ϑ.
+- **Not covered:**
+  - non-vertex-transitive graphs, for example the 42-vertex ϑ-cores of C₇⊠C₇ and other induced subgraphs (step 1 fails);
+  - vertex-transitive graphs whose ϑ lies in a field tied to ℚ(ϑ₇) so that every admissible σ makes some value negative.
+- **C₅ sanity check.** K̄₅ ≤ C₅² and K̄₇ ≤ C₇⊠C̄₇ are ϑ-tight. On the curve they have Q ≡ 0, as the
+  theorem predicts. The hypothetical R_q of S6-4 would have Q(f(τ)) = m(ϑe^{−τ}) < 0 for τ ∈ (0, τ*). R8
+  therefore re-proves that R_q is false.
+- **Relation to earlier results.** R8 contains S6-3 (product relations) and R7's corollary, and it closes
+  the S6-4/S6-5 ⊔-loophole for every family covered above. It does not use χ̄_f. R7's stronger
+  "tight ⇒ trivial" does.
+
+### What this means
+
+- **A finite proof of Θ(C₇) = ϑ(C₇)**, if one exists, must use a **non-vertex-transitive gadget**. An
+  induced subgraph such as a ϑ-core is the natural candidate. The alternative is a vertex-transitive graph
+  whose ϑ is Galois-entangled with cos(2π/7) in a sign-changing way. Otherwise the proof must be infinite.
+- **Why Θ(C₅) closed finitely.** ϑ(C₅) = √5 has no positive conjugate below it, so its Galois curve is
+  trivial (d_{C₅} = 0).
+- **Reformulation [lead synthesis].** For C₇ the curve is a one-parameter family of assignments that
+  survives every finite VT relation set. Θ(C₇) = ϑ(C₇) holds iff infinitely many non-tight relations (codes,
+  in the end) cut the curve arbitrarily close to θ.

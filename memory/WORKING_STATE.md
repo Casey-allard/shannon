@@ -62,6 +62,9 @@ Only these structural mechanism shapes have NOT been sealed by any Stage 1–41 
     - Branch B: find the source of complement-asymmetry on (C₇, C̄₇), with Haemers on G₂₇ as the worked example.
     - Branch A: why Θ = ϑ needs a limit object (non-constructive existence, or emptying the Stage 34 wedge with infinitely many relations).
     - The ρ(C̄₇/C₅) cohomomorphism squeeze proposed in Stage 34 Beat 1 was apparently never executed.
+- **2026-12-15 — Theorem R8 (Galois curve) [PROVED]** (`r7_tight_fill.md` §5).
+  - **Statement:** no finite ⊔-relation set over vertex-transitive graphs with a positive Galois embedding (ϑ₇ ↦ 1.274) certifies Θ(C₇) = ϑ(C₇). This covers C̄₇, C₅, G₂₇, Kneser, Paley and perfect graphs.
+  - **Remaining finite route:** non-vertex-transitive gadgets such as ϑ-cores.
 - **2026-12-15 — Theorem R7 [PROVED]** (`r7_tight_fill.md` §4; `verify/v_r7_no_certificate.py`).
   - **Statement:** every ϑ-tight true relation A⊠L ≤ A⊠R with L, R ∈ ℕ[C₇] and A vertex-transitive is trivial. So no finite ℕ[C₇] certificate of Θ(C₇) = ϑ(C₇) exists.
   - **Cause:** ϑ(C₇)'s second positive Galois conjugate 1.274 combined with the χ̄_f budget λ = 3.5/ϑ. C₅ (conjugate −√5) is unaffected.

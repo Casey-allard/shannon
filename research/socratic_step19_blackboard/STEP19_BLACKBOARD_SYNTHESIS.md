@@ -391,3 +391,8 @@ Framing:
   - so no finite relation in ℕ[C₇] (with a vertex-transitive catalyst) certifies Θ(C₇) = ϑ(C₇).
 - **Mechanism:** ϑ(C₇)'s second positive Galois conjugate (1.274) forces higher-power material into any tight fill, and the fractional clique cover cannot afford it (λ = 3.5/ϑ = ϑ̄/2 per dimension). C₅, whose conjugate is −√5, has no such obstruction, which is why K̄₅ ≤ C₅² closes it.
 - **Next open case:** ℕ[C₇, C̄₇], where tight relations exist (the diagonal code of C₇⊠C̄₇).
+- **Theorem R8 (Galois curve)** [PROVED]: for any finite family 𝒢₀ of vertex-transitive graphs with a positive field embedding σ sending ϑ(C₇) to r₂ = 1.274:
+  - every ϑ-tight relation in ℕ[𝒢₀] is ≥ 0 along the curve G ↦ ϑ(G)e^{−τ d_G}, for τ ∈ [0, 0.957];
+  - so no finite set of such relations certifies Θ(C₇) = ϑ(C₇).
+  - Covers ℕ[C₇, C̄₇], C₅, G₂₇, S₂₇, Kneser, Paley and perfect graphs.
+  - A finite proof of Θ = ϑ would need non-vertex-transitive gadgets (for example ϑ-cores), or a Galois-entangled vertex-transitive graph.
