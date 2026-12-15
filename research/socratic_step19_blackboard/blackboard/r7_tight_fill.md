@@ -252,6 +252,8 @@ rewrites any relation using G as one using M, with the same polynomial. R8 then 
 - Proof: R7's per-target Farkas argument with budget χ̄_f(G)/(c·3.5ʲ) < 1. The contradiction
   0 ≤ Σ w_e h(e) ≤ (budget − 1) < 0 holds even for the trivial share vector.
 - Application: the cores (c = 1, j = 2, budget 48/49) can only be filled tightly from *other gadgets*.
+  - This uses ϑ(core) = ϑ² *exactly*, which is numerical (agreement 2e-11). If it were only approximate,
+    the cores would not be ϑ-tight with C₇⊠C₇ at all.
 
 **G3 — χ̄_f cannot police fractional twists [PROVED, first order].**
 - R7's Farkas margin depended on integer offsets e. Fractional offsets do arise: for example
@@ -272,8 +274,11 @@ dispersed twists. Both are open.
 ## 7. Twist control: the no-arbitrage form, elimination of one-sided gadgets, and the cancellation door
 
 **N1 — first-order form [PROVED].**
-- Along a curve Φ_τ with Φ_τ(G) = ϑ(G)(1 − τ d_G + o(τ)), a ϑ-tight relation survives to first order iff, for
-  every target T, the ϑ-weighted average twist of its incoming parts is ≥ d_T. Each part is valued at its
+- Along a curve Φ_τ with Φ_τ(G) = ϑ(G)(1 − τ d_G + o(τ)), a ϑ-tight relation survives to first order *if*, for
+  every target T, the ϑ-weighted average twist of its incoming parts is ≥ d_T.
+  - [Corrected in review: "iff" was overstated.] The exact first-order condition is a transport
+    condition: part values may be redistributed freely within each source. So the relation survives iff, in
+    every connected component of the source–target graph, Σ D(sources) ≤ Σ D(targets). Each part is valued at its
   source's twist; a non-VT source may use any twist on its parts that keeps their weighted average ≤ its own.
 - Vertex-transitive monomials have Galois-fixed twists (R8). Gadget twists are free.
 - So a finite certificate needs an *arbitrage*: a set of tight relations for which no choice of gadget
@@ -290,8 +295,10 @@ dispersed twists. Both are open.
      A relation with g on the left whose bound is negative reduces, by dropping its g-terms, to a VT relation
      A ≤ C. R8 makes that ≥ 0, so every upper bound is ≥ 0.
   2. One-dimensional infeasibility means some pair conflicts: s, A ≤ g⊠B ⊔ C, against r, g⊠B′ ⊔ A′ ≤ C′.
-  3. Then B⊠A ≤ g⊠B⊠B′ ⊔ B⊠C and B′⊠A′ ⊔ g⊠B′⊠B ≤ B′⊠C′. The g-terms coincide exactly, so the
-     cohomomorphisms compose: B⊠A ⊔ B′⊠A′ ≤ B⊠C ⊔ B′⊠C′, a true VT relation.
+  3. Multiply s by B′ and r by B: B′⊠A ≤ g⊠B⊠B′ ⊔ B′⊠C and g⊠B′⊠B ⊔ B⊠A′ ≤ B⊠C′. The g-terms
+     coincide exactly, so the cohomomorphisms compose: B′⊠A ⊔ B⊠A′ ≤ B′⊠C ⊔ B⊠C′, a true VT relation.
+     Its polynomial is B(C′ − A′) + B′(C − A). [Corrected in review: the first version had the multipliers
+     swapped.]
   4. Its polynomial is negative exactly when the two bounds conflict. R8 gives a τ₀ for each of the finitely
      many pairs, and below that the bounds are consistent. ∎
 - *Corollary:* every gadget used only on one side across the whole certificate can be removed or made slack.
@@ -338,7 +345,9 @@ So the relation cuts the curve at first order iff ϑ-mass flows, on balance, fro
 - *What we have so far:*
   - On vertex-transitive graphs (with R8's positivity), the Galois twist D(G) = −ϑ(G)·ln(ϑ(G)/σϑ(G))/τ* is such a derivation, with D(C₇) = −ϑ(C₇).
   - The naive extension of that formula to non-VT graphs is *anti-monotone* under tight splits. By the log-sum inequality, Σϑ(P)d_P ≥ ϑ(G)d_G, which is G3 in general form.
-- **Conclusion:** every finite certificate route (exact or catalytic, any gadgets) is closed at first order iff the Galois derivation extends from vertex-transitive graphs to a monotone ϑ-derivation on all graphs. A finite obstruction to that extension is exactly a first-order finite certificate of Θ(C₇) = ϑ(C₇).
+- **Conclusion [corrected in review]:**
+  - *If* the Galois derivation extends from vertex-transitive graphs to a monotone ϑ-derivation on all graphs, then every finite certificate route (exact or catalytic, any gadgets) is closed at first order.
+  - The converse does not follow. A finite obstruction to the extension only rules out curves whose vertex-transitive derivative is the Galois one. A real certificate must rule out every direction into the wedge.
 
 **C4 — the literature, checked 2026-12-15.**
 - T. Fritz, *Abstract Vergleichsstellensätze for preordered semifields and semirings II*, arXiv:2112.05949 (v5, Feb 2026), Thm 7.1. Catalytic certificates exist under:
@@ -353,8 +362,9 @@ So the relation cuts the curve at first order iff ϑ-mass flows, on balance, fro
 **Theorem E — reduction [PROVED].** Setting: T is the vertex-transitive subsemiring (R8's hypotheses) and
 D₀ is the Galois derivation on T.
 
-*Statement:* D₀ extends to a monotone ϑ-derivation on all graphs iff the **catalytic cancellation lemma at
-ϑ** holds. That lemma says: for every ϑ-tight relation r in a one-graph extension T[G], if the
+*Statement [scope corrected in review]:* D₀ extends from T to a single one-graph extension T[G] iff the
+**catalytic cancellation lemma at ϑ** holds for T[G], up to the realisability caveat below. A global
+extension by Zorn needs the lemma relative to every intermediate extension T′[G], not only T[G]. That lemma says: for every ϑ-tight relation r in a one-graph extension T[G], if the
 G-derivative Δβ_r of r at ϑ vanishes, then Δα_r ≥ 0. Here Δα_r is r's D₀-part, which is independent of D(G).
 
 *Proof:*
@@ -380,8 +390,15 @@ route around it.
 - *Exact additivity under tight splits.* Tightness forces ϑ(P) = x(P) for every optimal x. The restriction
   x|_P lies in TH(P), so it is optimal for P, and J(G) = Σ_P J(P). The log-sum loss of G3 disappears.
 - *Matches Galois on VT:* J(C₇^{⊠k}) = kτ*ϑᵏ for uniform x.
-- *Push-forward:* a tight cohomomorphism f: a → b maps F_a into F_b. If y ∈ TH(b) is pulled back to a
-  representation of a, the pairing inequality gives f_*x ∈ TH(b), with equal total.
+- *Push-forward [proof clarified in review]:* a ϑ-tight cohomomorphism f: a → b maps F_a into F_b.
+  - Take w ∈ TH(b̄). It comes from an orthonormal representation u of b̄'s complement-type, with u_t ⊥ u_s
+    whenever t, s are distinct and non-adjacent in b.
+  - Its pull-back u_{f(v)} is orthogonal on pairs that are distinct and non-adjacent in a, because f is a
+    cohomomorphism. So f^*w ∈ TH(ā).
+  - Hence ⟨f_*x, w⟩ = ⟨x, f^*w⟩ ≤ 1 for all w, so f_*x ∈ TH(b) by the antiblocker, with total ϑ(a) = ϑ(b).
+- *Optimal weightings:* they are exactly x = ϑ·diag(B) over optimal B of the max-form SDP. The KKT
+  condition (tI − J − Z)B = 0, with Z supported on edges, gives (B1)_i = ϑB_ii. That makes
+  x_i = (B1)_i²/(ϑB_ii) = ϑB_ii. The converse construction is p_v = (d·b_v)b_v/√ϑ.
 - *Gap:* J needs a canonical optimal weighting. Faces are usually large (dim 132 for C₇⊠C₇), and σ is not
   continuous, so J cannot simply be optimised over the face. A σ-compatible canonical point of the face is
   the missing ingredient.
@@ -443,12 +460,13 @@ them, cuts the Galois curve at first order. This closes the catalytic door for a
 ### The concrete core [NUMERICAL]
 
 For the 42-vertex ϑ-core of C₇⊠C₇:
-- **The optimal weighting face is (numerically) a single point x*.** Spans of random linear functionals
+- **The optimal weighting face appears to be a single point x*** (numerical evidence, not proved). Spans of random linear functionals
   over the δ-optimal face scale like √δ: 0.034 at 10⁻⁵ and 0.015 at 10⁻⁶. The vertex-transitive control
   C₇⊠C₇ has span 0.66 at 10⁻⁷.
 - **x* has 22 distinct values,** in 1 + 1 + 20×2 classes, from 0.0118 to 0.4469.
-- **The values are not small-height elements of ℚ(ϑ).** PSLQ at about 1e-6 precision returns only
-  noise-level relations, with coefficients around 100.
+- **No small-height ℚ(ϑ) relation exists at this precision.** PSLQ at about 1e-6 returns only
+  noise-level relations, with coefficients around 100. A genuine relation with coefficients ≲ 10 would have
+  shown up first. This is evidence, not proof, that x* lies outside ℚ(ϑ).
 - **So the core's canonical weighting lives in a larger number field.** Its admissibility asks whether some
   real embedding extending ϑ₇ ↦ r₂ keeps all 42 coordinates positive. Deciding that needs an exact
   algebraic solution of the core's ϑ-SDP. That is not a small computation.
@@ -458,6 +476,41 @@ For the 42-vertex ϑ-core of C₇⊠C₇:
 A finite certificate of Θ(C₇) = ϑ(C₇) must use at least one of:
 - a **Galois-inadmissible** gadget, whose optimal-face conjugate has no nonnegative point;
 - a monomial with **two or more gadget factors**, where the Leibniz rule for gadget × gadget is unproved;
-- a gadget field with **no real embedding** extending ϑ₇ ↦ r₂.
+- a gadget field with **no real embedding** extending ϑ₇ ↦ r₂;
+- **[added in review]** a gadget relation that is *first-order neutral*, D(R) = D(L), and cuts at second
+  order. R9 is a first-order statement; only the vertex-transitive case, R7/R8, is exact to all orders.
 
-Everything else is closed at first order by R7–R9.
+Everything else is closed: R7/R8 exactly, and R9 at first order.
+
+
+## 11. End-to-end review (lead, 2026-12-15)
+
+Every proof was re-derived line by line. Verdicts:
+
+| Item | Verdict |
+|---|---|
+| §0 corrections | correct |
+| T1–T5 | correct |
+| T6 | numerical, as labelled |
+| **R7** | **correct**: parts, conjugate identity, χ̄_f budget, Farkas margins, counting, corollary logic |
+| **R8** | **correct**: exact identity along the curve, conjugate step, convexity, scope list |
+| G0, G1 | correct |
+| G2 | correct, given exact ϑ(core) = ϑ², which is numerical |
+| G3 | correct as a first-order observation |
+| N1 | **overstated "iff"**, corrected: the per-target condition is sufficient; the exact condition is a transport condition |
+| G4 | **typo in the composed relation** (multipliers swapped), corrected; the logic stands |
+| C1, C2 | correct |
+| C3 | **overstated "iff"**, corrected to one direction |
+| Theorem E | **scope overstated**, corrected: single-step reduction only; Zorn needs the lemma relative to intermediate extensions; realisability caveat stays |
+| **R9 (1)–(4)** | **correct**: push-forward via the antiblocker pull-back, conjugate affine hulls via rational maps, log-sum, Galois on VT, Leibniz for gadget × VT via the pairing lemma |
+| R9 consequence | correct at first order |
+| R9 remaining-door list | **was missing second-order cuts**, added |
+| Core numerics | **wording softened** to "appears unique" and "no small-height ℚ(ϑ) relation at 6-digit precision" |
+
+**Net standing.**
+- **Proved exactly:** no finite relation among vertex-transitive graphs with positive Galois conjugate
+  certifies Θ(C₇) = ϑ(C₇). That is R7 and R8.
+- **Proved at first order:** catalytic and one-gadget-per-monomial relations with Galois-admissible gadgets
+  cannot either (R9).
+- **Open:** inadmissible gadgets, gadget × gadget monomials, fields without a compatible real embedding, and
+  second-order cuts.
