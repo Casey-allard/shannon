@@ -439,3 +439,9 @@ Framing:
   - **Theorem R8′:** finite VT certificates of Θ(G) = ϑ(G) are impossible whenever ϑ(G) has a real conjugate in (0, ϑ(G)).
   - **Corollary:** among odd cycles, exactly C₃, C₅, C₉ are Galois-silent. C₉ is the only open odd cycle where a C₅-style finite certificate is not excluded.
   - **Speculative dichotomy conjecture:** Θ(C_n) = ϑ(C_n) iff n ∈ {3, 5, 9}.
+- **C₉ test, arithmetic layer** (`r7_tight_fill.md` §17):
+  - m₉ = y³ + 27y² − 81y − 243.
+  - The share LP for C₉ is feasible, even with the χ̄_f budget; C₇'s is infeasible.
+  - One-sided (C₅-style) fills are impossible because of the large negative conjugate. Any certificate needs 2-dimensional compressions.
+  - Minimal identity: ϑ² = ϑ⁴/810 + (12/5)ϑ + 81/10. Its naive relation is false by integrality.
+  - The smallest conceivable certificate compresses C₉^{⊠5} into C₉^{⊠3}. The combinatorial search was not run.

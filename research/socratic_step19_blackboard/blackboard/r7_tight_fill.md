@@ -836,3 +836,46 @@ family 𝒢₀ ∋ G is positive on all of them and satisfies 0 < σϑ(G) < ϑ(G
 Galois-silent, i.e. iff n ∈ {3, 5, 9}. This would make Θ(C₇) < ϑ(C₇), with the Galois-twisted family F_c as
 the natural witness direction. It is falsifiable either way through C₉ and C₇. It is recorded as a target,
 not a claim.
+
+## 17. Testing the dichotomy on C₉: the arithmetic layer [PROVED; LP-verified]
+
+- **Minimal polynomial.** m₉(y) = y³ + 27y² − 81y − 243.
+  - Roots: ϑ(C₉) = 4.3600896, −1.8912448 and −29.468845.
+  - The only positive root is ϑ, so C₉ is Galois-silent.
+- **Normalised constants.** ρ̂₁ = −29.4688/ϑ = −6.75877; ρ̂₂ = −1.8912/ϑ = −0.43376; clique-cover rate
+  λ₉ = χ̄_f(C₉)/ϑ = 4.5/ϑ = 1.032089.
+
+**(a) The R7-type obstruction disappears for C₉.** The per-target share system is feasible with and without
+the χ̄_f budget, for windows |e| ≤ 2, …, 10 (HiGHS):
+- Σw_e = 1;
+- Σw_e ρ̂ᵢ^e = 1 for i = 1, 2;
+- Σw_e λ₉^e ≤ 1.
+
+Calibration: C₅ is feasible, giving K̄₅ ≤ C₅². C₇ was infeasible (R7).
+
+**(b) C₉ cannot close one-sidedly, unlike C₅ [PROVED].** If every part comes from a lower power (e < 0), then
+|ρ̂₁^e| ≤ 1/6.759, so Σw_e ρ̂₁^e = 1 is impossible. The LP confirms it for e ∈ [−16, −1]. So every tight
+relation in ℕ[C₉] needs a *compression*: a part from C₉^{⊠(j+e)} with e ≥ 2 even, packed into a C₉^{⊠j}
+target.
+
+**(c) Minimal pattern.** The offsets {−2, −1, +2} have shares (0.4261, 0.5504, 0.0235). They come from the
+exact identity
+
+  m₉(y)(y − 27) = y⁴ − 810y² + 1944y + 6561, i.e. ϑ² = ϑ⁴/810 + (12/5)ϑ + 81/10.
+
+- The naive candidate C₉^{⊠4} ⊔ 1944·C₉ ⊔ K̄₆₅₆₁ ≤ 810·C₉^{⊠2} has polynomial m₉(x)(27 − x), which would
+  prove Θ(C₉) = ϑ(C₉). It is **false**: per target, the pattern forces |S_{j+2}| = 9ʲ/10, which is never an
+  integer.
+- So any real certificate mixes patterns, including same-power parts (e = 0), to restore integrality.
+- Part sizes must satisfy |S| ≥ ϑ̄₉^k with ϑ̄₉ = 9/ϑ = 2.0642. Together with the forced 9ʲ/10-type sizes, this
+  needs j ≥ 3.
+- So the smallest conceivable C₉ certificate compresses complement-core parts of C₉^{⊠5} (59,049 vertices)
+  into C₉^{⊠3}.
+
+**(d) Status of the dichotomy test.** At the arithmetic level the conjecture's prediction holds:
+- C₉ escapes both obstructions that kill C₇.
+- But C₉ is strictly harder than C₅, because it needs 2-dimensional compressions.
+
+The combinatorial layer has not been run: actual cohomomorphisms of that size, with exact ϑ preservation of
+the complement on each part. It is a search over 59,049-vertex objects with a non-convex ϑ constraint, and is
+not attempted without explicit sign-off.
