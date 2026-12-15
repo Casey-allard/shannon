@@ -244,6 +244,32 @@ Only these structural mechanism shapes have NOT been sealed by any Stage 1–41 
        - **`Thm 2A-1` & `Thm 2A-2`:** Sealed PSD principal-minor / Gurvits / Schatten-$\theta$ (`\lambda_{\max}(M) \le \vartheta(\overline{G}) \implies \operatorname{Tr}(M^\theta) \ge \vartheta(G)`, fails `G_27` at `>= 9`), all diagonal-sign-invariant seminorms ($f(M) \ge f(I) = |V|$), $X_{I,I}=J$ (OR-product trap failing `Gate G1` on $C_5^2$), and SymPy-certified complex permanent (`per(M_2)=0` vs `2`) & $S_3$-immanant (`imm_{(2,1)}(M_3)=0` vs `3.4641`) non-submultiplicativity.
        - **`Thms 2B-1 & 2B-2`:** First Alon–Tarsi / CLP / $\mathbb{F}_7$ Hilbert-function audit in 41+ stages. Monomial bound `< \vartheta_7^n` needs $D < 0.7584 n$, whereas CLP $\rho_7(1/3) = 6.1562 \gg 3.5$, Alon–Füredi forces $\deg_{\mathbb{F}_7}(P) \ge 2n$, certified $C_7^{1..4}$ codes have near-generic Hilbert functions (`min_deg(P|_B=0) = 4, 9, 14`), and trig separating LPs need `dim = 7, 37, 123 >> |I|`. Proved exact Lovász Isometry $U_I^* U_I = I_{|I|}$ (`err <= 1.3e-15`).
        - **`Thm 2C-1` (Closes 12-Stage Misconception on Stage 29 `Open Lemma S29-MacroSOS`):** SymPy-certified $\Sigma_q B_q = 2 I_q, \Sigma_q \mathbf{1} = \mathbf{1}, \det(B_q) = 2$ proves an **exact degree-preserving affine isomorphism** $\operatorname{Span}_{\le k}\{I, P_x\} \equiv \operatorname{Span}_{\le k}\{I, F_y\} \equiv \operatorname{Span}_{\le k}\{I, W_y\} \equiv \operatorname{Span}_{\le k}\{I, S_x\}$, so EVERY fixed-degree $k$ SOS / `Tracial-NPA_k` in Void $\{W_y\}$ is IDENTICAL to vertex `Las_k` / `Tracial-NPA_k` and stays $\boxtimes$-supermultiplicative! `Void-Schrijver(C_7^n)` (both `>=` and exact covariant `==`) snaps identically to $\vartheta_7^4 = 121.1522$ at $n = 4$ (`3.1846 -> 10.7245 -> 36.3449 -> 121.1522`).
+  - **Socratic Step 19 Findings (Blackboard team session; `research/socratic_step19_blackboard/STEP19_BLACKBOARD_SYNTHESIS.md`; zero-shared-code lead verifiers in `verify/`):**
+    1. **ϑ(G_710) ∈ [368.510472, 368.511006]** [VERIFIED, `verify/v_theta_cert.py`]. ϑ(G_712) ∈ [368.88994, 368.89043]. α = 367 OPT on all G_710 relatives.
+       - **Correction to Step 18:** its "primal" values 368.540 / 368.943 were SCS overshoots, above the certified upper bounds.
+       - The ϑ-excess comes entirely from 8–10 frame-flip ports. These close at G_712. Whole frames add ≤ 0.9; there is no frame map.
+       - Square 134,753 is OPT on the 27-atom quotient. Cube 49,496,015.
+    2. **Thm H1 + Thm D1:** minrk_F(G_678) = 339 exactly, over every field.
+       - Fractional Haemers equals χ̄_f on C_5[q] (it is max(α_w, |q|/2)), and on H_6 (371), R (339), G_678 (339) and G_710 (371).
+       - Haemers-type bounds are dead on this whole route.
+    3. **Letter route:** Θ(C_7)^5 ≥ Θ_w(H_6).
+       - The PP upper bound holds. Exact PP and OSL-B are REFUTED (counterexamples).
+       - Deficit-tolerant theorem: relative deficit ε < 0.3418% suffices to beat C23.
+       - Every m ≤ 15 code is ≤ Z_m^{1/m} < 367.5494, so Stage 36's B1 retirement was a fixed-m artifact.
+       - Best verified H_6 rate 367.4156, i.e. Θ(C_7) ≥ 3.2586036, below C23 (Track P marked skeletons). The top-relation obstruction makes core efficiency decay.
+    4. **Thm D2 (pentagon sandwich), the KEY reduction:**
+       - Θ_w(P*) ≤ Θ_w(H_6) ≤ 322 + Θ_w(Q), where P* = C_5[359,19,8,8,348].
+       - ϑ_w(P*) = 367.58856 [VERIFIED, two solvers + exact rational]. Its 5th root is 3.2589102, above C23.
+       - Exact α_w(P*^m) for m = 1, 2, 3: 367; 134,753; 49,475,407. That is 99.870% of ϑ at m = 3; C23 needs 99.9893%.
+       - So the letter route and G_710/G_712 (via P_R = C_5[327,316,8,8,19]) are exactly the open question "is Θ = ϑ for a non-uniformly weighted C_5?".
+       - Equivalently, by Vrana: is the fixed-type capacity C(C_5;p) equal to Marton's λ(C_5,p)?
+       - The literature says this is OPEN (Tuncel et al. 2009; Charpenay–Le Treust–Roumy 2023/25), and no sub-ϑ bound is known for any weighted odd cycle.
+    5. **Corner mechanism** (theorist): ϑ charges 3−2√2 per port at P_K = C_5[K,1,1,1,K] [VERIFIED limit]. The observed 0.1888/port on G_710 matches f_ϑ(45/16) = 0.18834.
+       - Gains can appear only at m ≳ K. That explains all m ≤ 4 null results.
+       - **CORNER conjecture:** κ < κ_ϑ = ln(4−2√2).
+       - Any separating functional must be weight-adaptive, since spectral points are convex in C_5 weights.
+       - New primal design target: near-uniform pentagon cores (zero PP deficit, Θ = ϑ).
+    6. **Live:** CORNER track (α_w(P_K^m) for m up to ~2K, the Hu–Tamo–Shayevitz LP on C_5 blow-ups), and P*/P_R code construction.
   - **Core Structural Signal Across All 41 Stages + Steps 1–18 (Honest Razor-Thin Unsealed Frontier):**
     - **Dual Front (`< \vartheta_7`):** Almost every fixed-degree, submodular, bilinear/Schatten, permanent/immanant, diagonal-sign-invariant norm, low-degree adaptive $\mathbb{F}_7$/trig polynomial, $< 5^n$-support restriction, 2-pt clique, CPTP-entropy, AND fixed-degree Void-$W$ `MacroSOS` route is now cleanly sealed. Only (i) **char-$\neq 2$ affine pole-excluding bounds on $\mathcal{H}_f^{\mathbb{C}}(\overline{C_7}^{*n})$ / $\xi_f(\overline{C_7}^{*n})$ exploiting $\det(B_7)=2$**, and (ii) **exponential-degree ($k \sim 1.055^n$) / multi-party non-commutative global void-exclusion** remain unsealed.
     - **Primal Front (`> 3.2588407548` / `= \vartheta_7`):** Pure continuous lattices jam near `~3.21`, single-frame `I_5` cavities are rigidly locked into near-perfection by 5/5-axis 7-wrap force chains (`Thm 1B-1`), and 2-frame unions (`G_710 / G_bridge900`) genuinely lift $\vartheta^{1/5}$ to `3.2606..3.2613` yet stall on finite $m=2$ squares due to scarce inter-frame bridges (`6 + 2`). Breaking `C23` primally hinges on **higher-power ($m \ge 3$) or $K$-frame ($K \ge 4$) globally rotated Dual-Bohr unions** (or direct $d = 6$ non-lattice discrete search seeded from `Y_6 = 1,092` targeting `>= 1,198`).

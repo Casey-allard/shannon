@@ -1,0 +1,51 @@
+r3 mechanism — raw outputs (copied from the runs on 2026-12-15; scripts in this directory)
+
+m1 (CP-SAT clique model, m<=3, all OPTIMAL; codes re-checked in-script) — confirmed by v_r3_verify.py (HiGHS edge-MILP, dual-SDP theta):
+w=(2,1,1,1,2)   theta_w=3.1965576  alpha_w m=1..3: 3, 10, 31
+w=(3,1,1,1,3)   theta_w=4.1871587  alpha_w m=1..3: 4, 17, 70
+w=(6,5,5,5,5)   theta_w=11.6942785 alpha_w m=1..3: 11, 136, 1506
+w=(4,4,4,4,3)   theta_w=8.5695037  alpha_w m=1..3: 8, 73, 592
+w=(37,19,8,8,26) theta_w=45.8177542 alpha_w m=1..3: 45, 2089, 94453
+w=(1,1,1,1,1)   theta_w=2.2360680  alpha_w m=1..3: 2, 5, 10
+
+m3 heavy pentagon f_theta(K)=theta_w(C5;[K,1,1,1,K])-(K+1)  (CLARABEL / SCS):
+K=1 0.236068 | 2 0.196558 | 3 0.187159 | 6 0.178908 | 10 0.175875 | 30 0.172976 | 100 0.171991 | 1000 0.171615 | 10000 0.171591 ; 3-2sqrt2=0.171573
+
+m4 C5-catalysis, alpha_w(C5[w] x C5^2) (CP-SAT OPTIMAL, codes re-checked):
+(60,50,50,50,50): 550 = 5*110 | Q=(37,19,8,8,26): 225 = 5*45 | (4,4,4,4,3): 40 = 5*8 | (20,10,10,10,20): 150 = 5*30
+
+m5: maximal independent sets of C5^2: {size 4: 525, size 5: 10}
+random w in [0.2,1]^5 (300): rel gap (theta-f)/theta min=-1.5e-8 median=-4.6e-10 max=1.71e-2; 228 with gap<1e-7
+near-uniform (theta-f)/eps^2: eps=0.3 [0.0000,0.4658]; 0.1 [0.0155,1.7096]; 0.03 [0.0127,2.3780]; 0.01 [0.0126,1.9215]
+convexity of f=sqrt(alpha_w(C5^2)): random midpoints 0/3000 violations; targeted search max midpoint excess 0.011846
+  witness w1=[1.3027 0.9151 1.1597 0.8687 1.2979] w2=[1.1437 1.219 0.9129 0.5971 0.7409]
+
+m6 (25-codes in C5^4 maximising sum_x C(z_x,2), z=#zeros; 300 s CP-SAT, FEASIBLE not proven):
+best sumC2=14 (=product), sumC3=4, sumC4=1; CP-SAT bound 2117 (i.e. sumC2<=21). Found code is nonlinear (e.g. (1,3,2,4),(2,3,4,4)).
+
+m7 weighted Schrijver theta' of P2^3 (symmetry reduced, group 48, 255 pair orbits): 32.662363 = theta_w^3 (no gain over theta).
+
+m9 pendant peeling, uniform core:
+ family B weight = k (pendant on light vertex): alpha_w(H^m) = (n+2k)^m for all k in{1,2,3}, n in{3,10,40}, m in{2,3}; Z_m - alpha = k^2 (m=2)
+   [and theta_w(C5+pendant)=3=alpha: the light-vertex pendant kills the pentagon for theta too; minrk_{F2,F3}(C5+pendant)=3]
+ family B weight = k+n (true PP family): alpha_w(H^m) = Z_m exactly (deficit 0) for all k in{1,2,3}, n in{3,10,40}, m in{2,3}
+
+m1 m=4 (CP-SAT 1800 s, 8 workers, machine load ~60 on 32 cores; NOT proven):
+w=(2,1,1,1,2): alpha_w(C5^4) in [100, 121]; best found = 100 = 10^2 (square saturation value); theta^4 = 104.41
+w=(6,5,5,5,5): alpha_w(C5^4) in [18360, 23538]; best found 18360 < 18496 = 136^2 (product not even reached); theta^4 = 18702.4
+
+v_r3_verify2.py (HiGHS edge-MILP, zero shared code): PP family deficits 0 (k=1..3, n=3,10,40, m=2,3);
+light-pendant alpha=(n+2k)^2; catalysis 550/225/40/150 = 5*alpha_w — all identical to m4/m9.
+
+Track M digest (lead-verified): theta(G710) - 367 = 1.5105 over 8 ports (0.1888/port); theta(G712) - 367 = 1.890 over 10 ports (0.1890/port).
+heavy-pentagon law f_theta(K): K=2 0.1966, K=3 0.1872 ; effective K = (a+d)/(2h) = 45/16 = 2.81 for core Q.
+
+WPSS REFUTATION (after lead's P* digest):
+w=(359,19,8,8,348) [P*]: theta_w=367.5885578; alpha_w m=1..3: 367, 134753, 49475407 (CP-SAT OPT, own m1 run)
+   49475407^(1/3)=367.110206 > 134753^(1/2)=367.087183  -> cube beats square: WPSS FALSE.
+w=(6,1,1,1,6): theta 7.1789084; alpha 7, 50, 355 -> 355^(1/3)=7.080699 > sqrt50=7.071068 (cube beats square)
+w=(10,1,1,1,10): theta 11.1758750; alpha 11, 122, 1351 -> 11.054823 > 11.045361
+heavy-pentagon fixed-m excess (rate-(K+1)) at m=3: K=2 0.1414, 3 0.1213, 6 0.0807, 10 0.0548 ; theta excess 0.1966,0.1872,0.1789,0.1759
+
+m8 hinted CP-SAT (900 s): P2 m=4 found 100 (bound 122); P2 m=5 found 315 (bound 525) < 316.23; (6,5,5,5,5) m=4 found 18496 (bound 23599). None beats the square value.
+m2 (single-port certified theta on G678 via SCS): did not finish (>45 min at load ~60); killed; no result claimed.
