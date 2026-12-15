@@ -223,3 +223,48 @@ Here Q is the relation's polynomial in the values (F(G))_{G∈𝒢₀}.
 - **Reformulation [lead synthesis].** For C₇ the curve is a one-parameter family of assignments that
   survives every finite VT relation set. Θ(C₇) = ϑ(C₇) holds iff infinitely many non-tight relations (codes,
   in the end) cut the curve arbitrarily close to θ.
+
+## 6. The gadget case (non-vertex-transitive graphs) — partial results
+
+**Where R8 can fail.** Vertex-transitivity enters R8 only through step 1. That step is used for *left-hand
+sources*: the parts of a vertex-transitive source carry the source's own Galois twist. A non-VT gadget G
+used as a source can split tightly into parts whose twists d_P differ. On the source side the convexity in
+step 4 then runs the wrong way:
+- Σ ϑ(P)e^{−τ d_P} ≤ ϑ(G)e^{−τ d_G} on [0, τ*].
+- A relation that uses such a split could cut the Galois curve.
+
+Gadgets used only as right-hand targets remain harmless: step 4 needs only the targets' twists. [PROVED]
+
+**G0 — equivalent gadgets are harmless [PROVED].** Suppose a gadget G satisfies both M ≤ G and G ≤ M for
+some vertex-transitive M. Then F(G) = F(M) for every spectral point F, and composing cohomomorphisms
+rewrites any relation using G as one using M, with the same polynomial. R8 then applies.
+
+**G1 — the ϑ-cores of C₇⊠C₇ are not equivalent to C₇⊠C₇ [VERIFIED].**
+- χ̄_f(core) = 12.000000 for the 45-, 42- and 44-vertex cores, with primal and dual LP agreeing.
+- χ̄_f(C₇⊠C₇) = 12.25.
+- χ̄_f is a spectral point, so C₇⊠C₇ ≤ core is impossible. (A direct 60-second CP-SAT fold search returned
+  UNKNOWN; the χ̄_f argument settles it.)
+- The cores sit strictly below C₇⊠C₇ in the preorder, while having the same ϑ.
+
+**G2 — cores cannot be tightly filled from powers of C₇ [PROVED].**
+- Statement: no ϑ-tight relation can fill a gadget target G from parts of C₇-powers alone when
+  ϑ(G) = c·ϑʲ with c rational and χ̄_f(G) < c·3.5ʲ.
+- Proof: R7's per-target Farkas argument with budget χ̄_f(G)/(c·3.5ʲ) < 1. The contradiction
+  0 ≤ Σ w_e h(e) ≤ (budget − 1) < 0 holds even for the trivial share vector.
+- Application: the cores (c = 1, j = 2, budget 48/49) can only be filled tightly from *other gadgets*.
+
+**G3 — χ̄_f cannot police fractional twists [PROVED, first order].**
+- R7's Farkas margin depended on integer offsets e. Fractional offsets do arise: for example
+  ϑ(part) = ϑ² − ϑ has twist ≈ 3.23.
+- For real e near 0, h(e) ≈ e(ln λ − α·τ*), so no single α gives h > 0 on both sides.
+- So the χ̄_f budget cannot rule out gadget parts with fractional twists.
+
+**The remaining finite door, stated exactly.** A finite certificate of Θ(C₇) = ϑ(C₇) must include:
+- a non-VT gadget used as a *source*, whose tight split has parts with *dispersed, non-integer Galois
+  twists*;
+- by G2, a chain of gadgets that feed each other, because gadgets with a χ̄_f deficit cannot be built
+  tightly from C₇-powers.
+
+Closing this door would need a new monotone quantity that controls twist dispersion of tight splits: a
+"Galois-weighted ϑ" for non-VT graphs. Exploiting it would need a tight split of a core into parts with
+dispersed twists. Both are open.

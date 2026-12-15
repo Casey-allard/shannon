@@ -396,3 +396,9 @@ Framing:
   - so no finite set of such relations certifies Θ(C₇) = ϑ(C₇).
   - Covers ℕ[C₇, C̄₇], C₅, G₂₇, S₂₇, Kneser, Paley and perfect graphs.
   - A finite proof of Θ = ϑ would need non-vertex-transitive gadgets (for example ϑ-cores), or a Galois-entangled vertex-transitive graph.
+- **Gadgets** (`r7_tight_fill.md` §6):
+  - **R8's single escape** is a non-VT gadget used as a left source whose tight split disperses Galois twists.
+  - **The ϑ-cores of C₇⊠C₇ are not preorder-equivalent to C₇⊠C₇:** χ̄_f = 12 < 12.25.
+  - **They cannot be filled tightly from C₇-powers** (G2).
+  - **χ̄_f cannot police non-integer twists** (G3).
+  - **Open:** a twist-controlling invariant, or a twist-dispersed tight split of a core.
