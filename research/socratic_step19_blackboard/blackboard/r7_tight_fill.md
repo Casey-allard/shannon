@@ -879,3 +879,45 @@ exact identity
 The combinatorial layer has not been run: actual cohomomorphisms of that size, with exact ϑ preservation of
 the complement on each part. It is a search over 59,049-vertex objects with a non-convex ϑ constraint, and is
 not attempted without explicit sign-off.
+
+## 18. Scoping a C₉ certificate search
+
+**Correction to §17(c).** The bound "j ≥ 3" applied only to the 3-offset minimal pattern. With 4-offset
+supports, a C₉^{⊠2} target already admits integral fills.
+
+**Smallest integral fill with a compression** (exact fraction arithmetic over supports of size ≤ 4, target
+powers j ≤ 6). For target C₉^{⊠2}, the incoming parts are:
+
+| Source power k | Vertices N_k |
+|---|---|
+| 0 (single vertices) | 6 |
+| 1 (one whole C₉) | 9 |
+| 3 | 63 |
+| 4 | 27 |
+
+- **Exact ϑ:** 6 + ϑ + 63ϑ³/9³ + 27ϑ⁴/9⁴ = 19.0104 = ϑ². Lead hand check.
+- **Piece-size floors:** ⌈ϑ̄₉^k⌉ = 1, 3, 9, 19. All pass, and the compression ceilings pass too.
+- **Clique-cover budget:** 6 + 9/2 + 63/8 + 27/16 = 20.06 ≤ 20.25. Very thin.
+
+The smallest fills for higher target powers:
+
+| Target | Support (power: vertices) |
+|---|---|
+| C₉^{⊠3} | 0: 13, 1: 108, 2: 67, 5: 69 |
+| C₉^{⊠4} | 0: 114, 1: 479, 3: 65, 6: 615 |
+
+**Stages of a real search:**
+- **A. Global skeleton.** An exact integer program for the leftovers (666 vertices of the C₉³ copy, 6534 of the
+  C₉⁴ copy) and the other targets' fills. Seconds to minutes.
+- **B. The pieces.** This is the bottleneck.
+  - The hard piece is a 27-vertex S ⊂ ℤ₉⁴ with ϑ(C̄₉^{*4}[S]) = ϑ̄₉⁴ = 18.15 *exactly*, equivalently
+    ϑ(C₉^{⊠4}[S]) = 27(ϑ/9)⁴ = 1.4872. The 63-vertex piece of C₉^{⊠3} is the other.
+  - The exact-ϑ condition is not CP-expressible, so it needs structured ansätze plus an SDP check per candidate.
+  - Products are excluded: the minimal ϑ-core of C̄₉ has ≥ 4 vertices, since 3-vertex subsets give ϑ ≤ 2 < 2.064.
+    So products have ≥ 256 vertices.
+  - Cost: hours of development, minutes to hours of CPU per candidate family.
+- **C. Packing.** CP-SAT on about 105 part-vertices into 81 target vertices, with cross-part non-confusability.
+  Seconds to minutes once the pieces are fixed.
+
+**Odds [lead judgement].** Unknown, and plausibly low. Nothing arithmetic rules it out, but the χ̄_f margin
+(20.06 vs 20.25) leaves almost no room, so the pieces must be extremely efficient.
