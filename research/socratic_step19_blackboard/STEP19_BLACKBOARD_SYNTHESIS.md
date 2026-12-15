@@ -424,3 +424,7 @@ Framing:
   - **Properties:** monotone under all tight maps at every s; additive; exactly Galois on VT; exactly multiplicative for gadget × VT; contains R9.
   - **Consequence:** an exact curve, so second-order cuts are closed.
   - **Remaining finite routes:** gadgets with no nonnegative conjugate point, gadget × gadget on a right-hand side, or no compatible real embedding.
+- **Theorem R11 [PROVED]:**
+  - The row-sum lemma holds for every graph, because (1/ϑ(H))·1 ∈ TH(H̄) always. So Φ_s(G⊠H) = Φ_s(G)Φ_s(H) whenever one factor is Galois-proportional (its face contains a point in ℚ·ϑ). All VT graphs are Galois-proportional.
+  - R10 now allows any number of proportional factors per right-hand component, and arbitrary left-hand components.
+  - **Remaining:** right-hand products of two or more non-proportional gadgets (for example two 42-cores), inadmissible gadgets, and incompatible fields.

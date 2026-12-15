@@ -587,3 +587,66 @@ A finite certificate of Θ(C₇) = ϑ(C₇) must use at least one of:
 - a gadget field with **no real embedding** extending ϑ₇ ↦ r₂.
 
 Second-order cuts are closed (R10 ⊇ R9).
+
+
+## 13. Theorem R11 — multiplicativity with a Galois-proportional factor [PROVED]
+
+### Key lemma: row sums work for every graph
+
+**Lemma.** For any graphs G and H, and any x ∈ F_{G⊠H},
+
+  (Σ_h x_{gh}/ϑ(H))_g ∈ F_G.
+
+*Proof.*
+- TH(H̄) is the antiblocker of TH(H).
+- ⟨y, (1/ϑ(H))·1⟩ = Σy/ϑ(H) ≤ 1 for every y ∈ TH(H), since ϑ(H) = max Σ over TH(H). So (1/ϑ(H))·1 ∈ TH(H̄)
+  for every H.
+- The pairing lemma (R9 (4)) then puts the weighted row sums in TH(G), and their total is
+  ϑ(G)ϑ(H)/ϑ(H) = ϑ(G). ∎
+
+**z-side.** The row-sum map is rational. It sends A_{G⊠H} into ϑ(H)·A_G, hence A_{G⊠H}^σ into σϑ(H)·A_G^σ
+(this needs σϑ(H) > 0).
+
+*Correction to R9 (4) and R10 (e):* vertex-transitivity of M was never needed for the row-sum step. It was
+used only to evaluate Φ_s(M), and J(M).
+
+### Two bounds, for any graphs
+
+- **(U)** Φ_s(G⊠H) ≤ Φ_s(G)·ϑ(H)^{1−s}σϑ(H)^s. Apply Hölder within each G-row, then the lemma.
+- **(L)** Φ_s(G⊠H) ≥ Φ_s(G)·Φ_s(H). Use product points; A_G^σ ⊗ A_H^σ ⊆ A_{G⊠H}^σ.
+
+### Galois-proportional graphs
+
+**Definition.** H is *Galois-proportional* if F_H contains a point x with x/ϑ(H) ∈ ℚ^V.
+
+For such H:
+- σ(x) = (σϑ(H)/ϑ(H))·x lies in A_H^σ and is nonnegative, so H is admissible.
+- Hölder is attained, so Φ_s(H) = ϑ(H)^{1−s}σϑ(H)^s and J(H) = ϑ(H)ln(ϑ(H)/σϑ(H)).
+- Every vertex-transitive graph is Galois-proportional: take the uniform point.
+
+### Theorem R11
+
+If H is Galois-proportional, then Φ_s(G⊠H) = Φ_s(G)·Φ_s(H) for every G. Take (U) and (L) together.
+
+### Upgrade of R10
+
+The exact-curve theorem now holds for finite certificates in which:
+- every **right-hand** component is a product of any number of Galois-proportional factors and at most one
+  non-proportional gadget;
+- **left-hand** components are unrestricted, because only supermultiplicativity (L) is needed there.
+
+### What remains of gadget × gadget
+
+Right-hand components with **two or more non-proportional gadgets**. There only (L) is available.
+- The obstruction is concrete: F_{G⊠H} can be strictly larger than conv(F_G ⊗ F_H). C₇⊠C₇'s large face over
+  C₇'s single point is an example.
+- Row sums retain only one factor's structure.
+- The 42-core is evidently *not* Galois-proportional: at 6-digit precision, no relation a·x_v = b·ϑ² with
+  small a, b. So right-hand products of two such cores are a concrete instance of this door.
+
+### The finite question after R11
+
+A finite certificate of Θ(C₇) = ϑ(C₇) must use at least one of:
+- a gadget with A_G^σ ∩ ℝ_{≥0}^V = ∅ for every compatible real σ;
+- a right-hand monomial with **two or more non-Galois-proportional gadget factors**;
+- a gadget field with no real embedding extending ϑ₇ ↦ r₂.
