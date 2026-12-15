@@ -420,3 +420,7 @@ Framing:
   - **Consequence:** it closes the catalytic door for admissible catalysts.
   - **The 42-core:** its optimal weighting is numerically unique, with 22 values not in ℚ(ϑ) at small height. Its admissibility needs exact algebra.
   - **Remaining finite routes:** inadmissible gadgets, gadget × gadget products, or fields with no compatible real embedding.
+- **Theorem R10 (Galois affinity) [PROVED, under admissibility]:** Φ_s(G) = sup Σ x^{1−s}z^s over optimal ϑ-weightings x and nonnegative Galois-conjugate z.
+  - **Properties:** monotone under all tight maps at every s; additive; exactly Galois on VT; exactly multiplicative for gadget × VT; contains R9.
+  - **Consequence:** an exact curve, so second-order cuts are closed.
+  - **Remaining finite routes:** gadgets with no nonnegative conjugate point, gadget × gadget on a right-hand side, or no compatible real embedding.

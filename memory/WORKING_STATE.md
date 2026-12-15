@@ -62,6 +62,9 @@ Only these structural mechanism shapes have NOT been sealed by any Stage 1–41 
     - Branch B: find the source of complement-asymmetry on (C₇, C̄₇), with Haemers on G₂₇ as the worked example.
     - Branch A: why Θ = ϑ needs a limit object (non-constructive existence, or emptying the Stage 34 wedge with infinitely many relations).
     - The ρ(C̄₇/C₅) cohomomorphism squeeze proposed in Stage 34 Beat 1 was apparently never executed.
+- **2026-12-15 — Theorems R9 (Galois entropy) and R10 (Galois affinity Φ_s) [PROVED]** (`r7_tight_fill.md` §10–12; reviewed end to end in §11).
+  - **What they close, at all orders:** every finite certificate whose components have at most one gadget factor, with admissible gadgets.
+  - **Remaining finite routes:** gadgets with no nonnegative Galois-conjugate point, gadget × gadget on a right-hand side, or no compatible real embedding.
 - **2026-12-15 — Gadget / catalytic / extension chain (`r7_tight_fill.md` §6–9).** Everything finite reduces to one lemma.
   - **The lemma:** catalytic (zero-derivative) cancellation at ϑ. Equivalently, the Galois derivation extends to a monotone ϑ-derivation on all graphs.
   - **This is the boundary case of Fritz's Vergleichsstellensatz** (arXiv:2112.05949). It is open.

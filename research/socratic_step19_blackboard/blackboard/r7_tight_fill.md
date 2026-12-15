@@ -514,3 +514,76 @@ Every proof was re-derived line by line. Verdicts:
   cannot either (R9).
 - **Open:** inadmissible gadgets, gadget × gadget monomials, fields without a compatible real embedding, and
   second-order cuts.
+
+## 12. Theorem R10 — the Galois affinity: an exact curve that closes the second-order door [PROVED, under admissibility]
+
+### Definition
+
+Setting as in R9: a field K and a real embedding σ with σ(ϑ₇) = r₂. For s ∈ [0,1]:
+
+Φ_s(G) := sup { Σ_v x_v^{1−s} z_v^{s} : x ∈ F_G, z ∈ A_G^σ, z ≥ 0 }.
+
+**Admissible (weakened):** A_G^σ ∩ ℝ_{≥0}^V ≠ ∅. The supremum is over a compact set, because Σz = σϑ(G) is
+fixed on A_G^σ and z ≥ 0.
+
+### Properties [PROVED]
+
+**(a) Endpoints and continuity.** Φ₀(G) = ϑ(G). For every graph, Φ_s(G) ≤ (Σx)^{1−s}(Σz)^s =
+ϑ(G)^{1−s}σϑ(G)^s, by Hölder. Together with the value ≥ the value at any fixed admissible pair, this gives
+Φ_s → ϑ(G) as s → 0.
+
+**(b) Galois on vertex-transitive graphs.** Φ_s(M) = ϑ(M)^{1−s}σϑ(M)^s.
+- The Hölder bound is attained by uniform x and z = (σϑ/ϑ)x.
+- This is R8's curve at s = τ/τ*.
+- Φ_s(C₇) = ϑ^{1−s}r₂^s, which is < ϑ for s > 0.
+
+**(c) Monotone under every ϑ-tight cohomomorphism f: a → b, at every s, for all graphs:** Φ_s(a) ≤ Φ_s(b).
+- (f_*x, f_*z) is admissible for b (R9 (1)).
+- (x, z) ↦ x^{1−s}z^s is jointly concave and positively 1-homogeneous, hence superadditive. That is
+  Hölder: (a+b)^{1−s}(c+d)^s ≥ a^{1−s}c^s + b^{1−s}d^s.
+- So merging fibres does not decrease the affinity.
+
+**(d) Additive on ⊔:** faces and hulls are products, so the supremum separates.
+
+**(e) Exactly multiplicative for gadget × vertex-transitive:** Φ_s(G⊠M) = Φ_s(G)Φ_s(M).
+- "≥": product points x⊗u, z⊗σu.
+- "≤": Hölder within each row gives Σ_m x_{gm}^{1−s}z_{gm}^s ≤ (Σ_m x_{gm})^{1−s}(Σ_m z_{gm})^s. The row sums
+  are ϑ(M)x̃_g and σϑ(M)z̃_g, with x̃ ∈ F_G and z̃ ∈ A_G^σ, by the pairing lemma of R9 (4). Hence
+  Σ ≤ ϑ(M)^{1−s}σϑ(M)^s·Σ_g x̃^{1−s}z̃^s ≤ Φ_s(M)Φ_s(G).
+- Gadget × gadget is only supermultiplicative, by product points. That is enough on the *left* side of a
+  relation, not on the right.
+
+**(f) Contains R9.** d/ds Φ_s(G)|₀ = −J(G), by Danskin over the compact admissible set: every admissible
+pair is optimal at s = 0.
+
+### Theorem R10
+
+Take a finite family of graphs consisting of:
+- vertex-transitive generators with σ-positive ϑ;
+- admissible gadgets.
+
+Consider any finite set of true relations whose components are monomials with at most one gadget factor.
+Gadget × gadget monomials are also allowed on left-hand sides.
+
+The point s ↦ (Φ_s(G))_G satisfies:
+- every ϑ-tight relation, for all s ∈ [0,1];
+- every non-tight relation, for all small s > 0.
+
+At this point the C₇-value is ϑ^{1−s}r₂^s < ϑ. Hence **no such finite set certifies Θ(C₇) ≥ ϑ(C₇), to all
+orders.**
+
+### Checks
+
+- K̄₇ ≤ C₇⊠C̄₇: Φ_s(C₇)Φ_s(C̄₇) = 7 for all s, so the relation stays tight along the curve.
+- K̄₅ ≤ C₅²: Φ_s(C₅) = √5 for all s.
+- Non-tight codes such as K̄₃₆₇ ≤ C₇^{⊠5} hold only for s ≲ 0.018. That is consistent: Φ_s is not a spectral
+  point, only a curve that survives every finite set.
+
+### The finite question after R10
+
+A finite certificate of Θ(C₇) = ϑ(C₇) must use at least one of:
+- a gadget with **A_G^σ ∩ ℝ_{≥0}^V = ∅**, for every compatible real σ;
+- a **gadget × gadget monomial on a right-hand side**;
+- a gadget field with **no real embedding** extending ϑ₇ ↦ r₂.
+
+Second-order cuts are closed (R10 ⊇ R9).
