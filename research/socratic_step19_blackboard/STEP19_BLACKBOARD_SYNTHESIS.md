@@ -407,3 +407,7 @@ Framing:
   - **G4 [PROVED]:** gadgets used linearly and one-sidedly are eliminable by composing cohomomorphisms, and then R8 applies.
   - **Last finite door:** catalytic or nonlinear use of a non-VT gadget, i.e. the preorder's lack of cancellation.
   - **Simplest open test:** G⊠L ≤ G⊠R with G a ϑ-core of C₇⊠C₇.
+- **Catalytic case** (`r7_tight_fill.md` §8):
+  - **Cores are not ϑ-balanced** (ϑϑ̄ = 44.81 vs 42, 46.50 vs 45, 46.57 vs 44), so the balanced-catalyst extension of R8 does not apply.
+  - **Reformulation:** all finite routes close at first order iff the Galois derivation extends to a monotone ϑ-derivation on all graphs, i.e. a monotone map into the lex dual numbers.
+  - **Literature:** this is the boundary case of Fritz's Vergleichsstellensätze (arXiv:2112.05949, 2003.13835), equality at a non-degenerate point. Apparently open.

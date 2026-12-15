@@ -307,3 +307,43 @@ of one relation*, catalytically (G⊠X ⊔ Y ≤ G⊠Z ⊔ W), or appears nonlin
   inequality should hold along the Galois curve.
 - **Simplest unresolved test case:** a pure catalytic certificate G⊠L ≤ G⊠R with L, R ∈ ℕ[C₇] and G a
   ϑ-core of C₇⊠C₇. R8 does not apply because the components G⊠C₇^{⊠k} are not vertex-transitive.
+
+## 8. The catalytic case: reduction to an extension problem for monotone derivations
+
+**C1 — the ϑ-cores are not ϑ-balanced [VERIFIED]** (CLARABEL, primal and dual agree to 1e-7).
+
+| core size | ϑ(G) | ϑ(Ḡ) | ϑ(G)·ϑ(Ḡ) | vertices |
+|---|---|---|---|---|
+| 42 | 11.0069160 | 4.0710129 | 44.809 | 42 |
+| 45 | 11.0069160 | 4.2246140 | 46.500 | 45 |
+| 44 | 11.0069158 | 4.2310894 | 46.571 | 44 |
+
+So the shortcut fails.
+- **The shortcut:** for ϑ-balanced graphs (ϑ(H)ϑ(H̄) = |V(H)|), R8's step 1 holds verbatim. Balance is preserved under ⊠, so R8 extends to catalytic relations with a *balanced* catalyst, with no positivity condition on the catalyst [PROVED].
+- **Why it fails here:** the cores are not balanced.
+
+**C2 — what a catalytic cut needs [PROVED].** Let G⊠L ≤ G⊠R be ϑ-tight, and let k_P, j_T be the C₇-exponents of a part's source and target. Then
+
+d/dτ Q(ϑe^{−τ})|₀ ∝ Σ_parts ϑ(P)(k_P − j_T).
+
+So the relation cuts the curve at first order iff ϑ-mass flows, on balance, from lower into higher powers: net *expansion*. For vertex-transitive sources, Galois and Jensen forbid net expansion (R8). For the cores, parts have ϑ(P) = W_G(P)(ϑ/7)ᵏ, where W_G is the mass that every optimal weighting in the face of TH(G) gives to the part. Those masses need not be rational multiples of ϑ(G), so the Galois step does not apply.
+
+**C3 — the right object: a monotone derivation at ϑ [PROVED reformulation].**
+- *Definition:* D: graphs → ℝ with
+  - D(a⊔b) = D(a) + D(b);
+  - D(a⊠b) = D(a)ϑ(b) + ϑ(a)D(b);
+  - D(a) ≤ D(b) whenever a ≤ b with ϑ(a) = ϑ(b).
+- *Equivalent form:* ϑ + εD is a monotone homomorphism into the lexicographically ordered dual numbers ℝ₊[ε]/(ε²).
+- *Catalysts cancel:* if G⊠a ≤ G⊠b is ϑ-tight, then ϑ(G)(D(b) − D(a)) ≥ 0.
+- *What we have so far:*
+  - On vertex-transitive graphs (with R8's positivity), the Galois twist D(G) = −ϑ(G)·ln(ϑ(G)/σϑ(G))/τ* is such a derivation, with D(C₇) = −ϑ(C₇).
+  - The naive extension of that formula to non-VT graphs is *anti-monotone* under tight splits. By the log-sum inequality, Σϑ(P)d_P ≥ ϑ(G)d_G, which is G3 in general form.
+- **Conclusion:** every finite certificate route (exact or catalytic, any gadgets) is closed at first order iff the Galois derivation extends from vertex-transitive graphs to a monotone ϑ-derivation on all graphs. A finite obstruction to that extension is exactly a first-order finite certificate of Θ(C₇) = ϑ(C₇).
+
+**C4 — the literature, checked 2026-12-15.**
+- T. Fritz, *Abstract Vergleichsstellensätze for preordered semifields and semirings II*, arXiv:2112.05949 (v5, Feb 2026), Thm 7.1. Catalytic certificates exist under:
+  - *strict* inequalities at every non-degenerate monotone homomorphism, and
+  - monotone derivations at *degenerate* homomorphisms.
+- Part I (arXiv:2003.13835), Thm 7.17: monotone homomorphisms into ℝ₊ or the tropical reals extend from any subsemiring.
+- Neither covers our case: equality at the non-degenerate point ϑ, with a derivation at that point. That is the boundary case of Fritz's theory. As far as this search shows, an extension theorem for monotone derivations at a non-degenerate point (lex-dual-number codomain) is not in the literature.
+- **Next:** try to prove one by adapting Part I's proof of Thm 7.17 (compactness plus separation) to the lex-dual-number codomain, or find the obstruction.
