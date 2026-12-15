@@ -434,3 +434,8 @@ Framing:
 - **Branch B revisited** (`r7_tight_fill.md` §15):
   - **Theorem BD:** Θ < ϑ ⇒ a monotone ϑ-derivation with D(C₇) < 0 exists on all graphs (derivative of the Vrana path). Hence a *first-order* finite certificate built only from ϑ-tight relations would prove Θ = ϑ. R7–R12 show none exists in their classes; the gadget-pair door is where one could.
   - **Candidate:** Galois-twisted Lovász F_c = ϑ^{1−c}(σϑ)^c. σ permutes C₇'s three distance classes, and σϑ is the Hoffman ratio at the second eigenvalue. F_c is consistent with all repo relations for c ≤ 0.0187 (C23-binding). It is spectral for some c > 0 iff α(C₇^k) ≤ ϑᵏ(r₂/ϑ)^{ck}.
+- **F_c attack + Galois silence** (`r7_tight_fill.md` §16):
+  - **F_c has no shortcut:** not PSD (B2.5 + seals), not Galois transfer (codes are rational, near-optimality is not algebraic), and not refutable by any known capacity.
+  - **Theorem R8′:** finite VT certificates of Θ(G) = ϑ(G) are impossible whenever ϑ(G) has a real conjugate in (0, ϑ(G)).
+  - **Corollary:** among odd cycles, exactly C₃, C₅, C₉ are Galois-silent. C₉ is the only open odd cycle where a C₅-style finite certificate is not excluded.
+  - **Speculative dichotomy conjecture:** Θ(C_n) = ϑ(C_n) iff n ∈ {3, 5, 9}.

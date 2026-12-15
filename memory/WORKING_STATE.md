@@ -62,6 +62,11 @@ Only these structural mechanism shapes have NOT been sealed by any Stage 1–41 
     - Branch B: find the source of complement-asymmetry on (C₇, C̄₇), with Haemers on G₂₇ as the worked example.
     - Branch A: why Θ = ϑ needs a limit object (non-constructive existence, or emptying the Stage 34 wedge with infinitely many relations).
     - The ρ(C̄₇/C₅) cohomomorphism squeeze proposed in Stage 34 Beat 1 was apparently never executed.
+- **2026-12-15 — Galois silence (`r7_tight_fill.md` §15–16).**
+  - **Theorem BD:** Θ < ϑ ⇒ a monotone ϑ-derivation with D(C₇) < 0 exists.
+  - **Galois-twisted Lovász F_c:** consistent with all repo relations for c ≤ 0.0187; no shortcut either way.
+  - **Theorem R8′ + corollary:** the only Galois-silent odd cycles are C₃, C₅, C₉. C₇ is obstructed; C₉ is the lone open cycle not excluded from C₅-style finite certificates.
+  - **Speculative dichotomy:** Θ(C_n) = ϑ(C_n) iff n ∈ {3, 5, 9}.
 - **2026-12-15 — Theorems R9 (Galois entropy) and R10 (Galois affinity Φ_s) [PROVED]** (`r7_tight_fill.md` §10–12; reviewed end to end in §11).
   - **What they close, at all orders:** every finite certificate whose components have at most one gadget factor, with admissible gadgets.
   - **Remaining finite routes:** gadgets with no nonnegative Galois-conjugate point, gadget × gadget on a right-hand side, or no compatible real embedding.

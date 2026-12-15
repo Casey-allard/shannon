@@ -779,3 +779,60 @@ which is the direction of S6-3.
 Strassen on ℕ[C₇], "F_c is spectral for some c > 0" is equivalent to a Galois-shaped exponential gap for
 codes: α(C₇^{⊠k}) ≤ ϑᵏ(r₂/ϑ)^{ck} for all k. So F_c is a precise target. Its proof would need geometric
 content, presumably from the distance-class mixing, because arithmetic alone is provably too weak.
+
+## 16. Attacking F_c: three blocked routes, and the Galois-silence classification of odd cycles
+
+### Why F_c's code bound has no shortcut [PROVED as stated]
+
+1. **Not a PSD bound.**
+   - Entrywise σ applied to the optimal Lovász certificate keeps its zero pattern and unit diagonal, but is
+     indefinite.
+   - B2.5 shows signed or indefinite certificates cost at least the real minrank, which is ≥ 3.5 on C₇.
+   - Every ⊗-closed PSD family is already sealed at ϑ (handoff §3A).
+   - So F_c cannot come from an SDP.
+2. **Not Galois transfer of identities.**
+   - A code's indicator is rational, so only *exact* K-linear identities it satisfies can be conjugated.
+   - Near-optimality (|S| ≥ ϑᵏe^{−o(k)}) is not an algebraic condition.
+   - Galois norms of ϑᵏ − |S| only give Liouville-type gaps; Stage 36's Thm 36-T1.4 reached the same
+     conclusion.
+3. **Not refutable by known capacities.** A spectral point must be ≥ Θ everywhere, so F_c would be refuted
+   by any graph with known Θ = ϑ whose ϑ has a smaller positive conjugate. But every exactly known capacity
+   is Galois-silent (next theorem). So nothing currently known refutes F_c.
+
+**Conclusion.** "F_c is spectral for some c > 0" is exactly the code-bound question, with no shortcut in
+either direction. A proof would need a mechanism that is neither PSD nor algebraic-identity based.
+
+### Theorem R8′ — the Galois obstruction, for any graph [PROVED]
+
+Let G be vertex-transitive. Suppose some real embedding σ of the field of ϑ-values of a vertex-transitive
+family 𝒢₀ ∋ G is positive on all of them and satisfies 0 < σϑ(G) < ϑ(G). Then no finite set of relations in
+ℕ[𝒢₀] certifies Θ(G) ≥ ϑ(G).
+
+*Proof:* R8 verbatim, with G in place of C₇. The curve moves G down at rate d_G > 0.
+
+**Definition.** G is *Galois-silent* if ϑ(G) has no real conjugate in (0, ϑ(G)). Examples:
+- rational ϑ: Kneser graphs, perfect graphs, G₂₇;
+- √q: C₅, Paley graphs. Every Shannon capacity currently determined exactly is of this kind, which is
+  consistent with R8′.
+
+### Corollary — Galois-silent odd cycles [PROVED; table verified for n ≤ 45]
+
+**C_n (n odd) is Galois-silent iff n ∈ {3, 5, 9}.**
+
+*Proof.*
+- ϑ(C_n) = f(cos π/n), with f(c) = nc/(1+c) a Möbius map over ℚ that is increasing on (−1, 1).
+- So the conjugates of ϑ(C_n) are f(cos kπ/n), for odd k coprime to n.
+- They are positive iff cos(kπ/n) > 0, i.e. k < n/2, and they are smaller than ϑ iff k > 1.
+- So C_n is obstructed iff some odd k with 1 < k < n/2 is coprime to n.
+  - n = 7: k = 3 works.
+  - n = 9: the only odd k below 4.5 is 3, and 3 | 9. Silent.
+  - n ≥ 11: the odd primes ≤ n/2 have product greater than n, so one of them does not divide n.
+  - n = 3, 5: no such k exists. ∎
+
+**Consequence.** C₉ is the *only* odd cycle beyond C₅ for which a finite vertex-transitive certificate of
+Θ = ϑ, of C₅'s kind, is not excluded by the Galois obstruction. C₇, C₁₁, C₁₃, C₁₅, … are all obstructed.
+
+**Speculative dichotomy [CONJECTURE, no evidence beyond C₃ and C₅].** Θ(C_n) = ϑ(C_n) iff C_n is
+Galois-silent, i.e. iff n ∈ {3, 5, 9}. This would make Θ(C₇) < ϑ(C₇), with the Galois-twisted family F_c as
+the natural witness direction. It is falsifiable either way through C₉ and C₇. It is recorded as a target,
+not a claim.
