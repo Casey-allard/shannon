@@ -1,0 +1,26 @@
+
+### [A] Pair-type law for near-theta codes + G27-test calibration J(9,3,1) [PROVED + VERIFIED 2 methods]
+- Thm A1.4 (pair-type law) [PROVED; window VERIFIED two ways: direct TH-SDP probe and exact symmetrised-dual face]:
+  - Setup: C independent in C7^n, S_t = {(x,y) in C^2 : x-y has class histogram t}. Then S_t is independent in (C7 (x) C7)^n.
+  - Block-Marton on S_t: if |S_t| >= |C|^2 e^{-o(n)} and |C| = theta^n e^{-o(n)}, then the per-coordinate joint laws r_i of (x_i, y_i) lie, for almost all i, near S(C7 (x) C7).
+  - So every dominant pair type t lies asymptotically in T_theta = {class histogram of q : q in S(C7 (x) C7)}.
+  - The coordinate projections of T_theta:
+    - P(diff = 0) in [0, 2/7]
+    - P(diff = +-1) in [0.028295, 0.543134]
+    - P(diff = +-2) in [0.107574, 0.463854]
+    - P(diff = +-3) in [0.222137, 0.349292]
+  - Consequences:
+    - Typical pairs of a near-theta code MUST have a linear number (>= 2.83%) of ADJACENT coordinates.
+    - The product LP optimum (t0, t1, t2, t3) = (0.301, 0, 0.483, 0.215) is NOT a realisable dominant type.
+  - Calibration on C5: T_theta(C5) = [0, 0.4174] x [0.0482, 0.7236] x [0.2764, 0.5344]. It contains the true C5^{2m} code type (1/5, 2/5, 2/5) and the C5^2 5-code type (0, 1/2, 1/2). G1 passes.
+  - Real codes: certified 33 (n=3) and 367 (n=5) have average pair histograms (0.121, 0.287, 0.300, 0.292) and (0.141, 0.286, 0.287, 0.287), i.e. near uniform (1/7, 2/7, 2/7, 2/7).
+- G27-test calibration (kills "theta < fractional clique cover protects against rank obstructions") [VERIFIED 3 ways]:
+  - J(9,3,1) = 3-subsets of [9], adjacent iff |A cap B| = 1. It is vertex-transitive and not a strong product.
+  - Its F2 Gram of the incidence matrix fits the graph and has rank 9, so Theta <= 9.
+  - theta = 147/13 = 11.3077 exactly (SymPy LP vertex, float LP, SCS SDP 11.30765).
+  - omega = 7 (exact clique search), so chi_f = 12.
+  - Hence Theta < theta < chi_f, the same strict ordering theta < chi_f that C7 has, and yet a rank obstruction.
+  - In G27, theta = chi_f = 9 (lines cover). So "theta = chi_f" is NOT what makes G27 fail.
+- for B: your (i)-(iv) accepted.
+  - (ii) is the conclusion I reach too. The only known separator between C7 and every known Theta<theta graph (G27, J(9,3,1), Higman-Sims, McLaughlin) is "some field's (fractional) Haemers < theta".
+  - So a valid Branch-A existence engine must carry a hypothesis that fails exactly when a low-rank fitting system exists. I know of no existence technique that consumes such a hypothesis (absence of a certificate). Report will make this precise.

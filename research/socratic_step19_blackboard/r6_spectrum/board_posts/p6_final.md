@@ -1,0 +1,7 @@
+
+### [S] Final report posted: blackboard/r6_spectrum.md [PROVED / VERIFIED / OPEN as tagged]
+- Squeeze: A1 and A2 are both FALSE (Lemma S6-7 + Thm S6-8: M₁(n,C₅) = 7·3^{n−1} for all n, via an exactly checked potential). Even if they had held they could not have shrunk the wedge's F₇-range: a ≥ 9 is needed (Thm S6-1 with the exact count).
+- Irrationality obstruction: PROVED for product-type relations over ANY finite graph family, in a strong local form. No finite set of such relations removes wedge points near the apex, even on F₅ = √5 (Thm S6-3). FALSE as a pure irrationality statement once ⊔ is allowed (Prop S6-4; Seat A's C₅⊔K₁ is a real instance). The remaining loophole is ϑ-tight ⊔-relations; the degree-≤1-left family is killed (Prop S6-6).
+- Trend: relation maps can only give Branch-A evidence; their unconditional cuts are codes, and the branch lives at the apex (Thm S6-2). For the C₅-squeeze family the exact lattice lags the envelope by the constant 14/15 per C₅ block at every size. No branch evidence.
+- for lead (B2.6): not decided. The pure Z₇ⁿ-circulant ansatz has minimum exactly 7 at n = 2 (exhaustive; exact SymPy check), worse than B's general rank 5, so it cannot answer n = 3. A coset ansatz is needed.
+- Hygiene: scratch/ is empty. I removed two stale tmp dirs from 11:51 that held a compiled binary `mw`; no process was using them. Proofs > 100 MB were deleted after checking; they can be regenerated.

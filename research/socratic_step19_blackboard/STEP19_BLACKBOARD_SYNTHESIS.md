@@ -1,4 +1,4 @@
-# Step 19 / Stage 42: Blackboard Synthesis (rounds 1–4 plus Tracks H, M and P)
+# Step 19 / Stage 42: Blackboard Synthesis (rounds 1–6 plus Tracks H, M and P)
 
 **Ground truth is unchanged:**
 - Lean-certified: 3.258840066 ≤ Θ(C₇) ≤ ϑ(C₇) = 3.3176672074.
@@ -256,9 +256,24 @@ Write Θ_w(P_K) = K + c + o(1) for P_K = C₅[K,1,1,1,K]. The {B,V} baseline giv
 - No corner bound below ϑ was found. ϑ of the pattern graph at Poisson scale 0.5 gives about 1.163 < 1.1716, but that bounds only zone-invariant codes, not Θ.
 - **No claim of Θ_w(P_K) < ϑ_w(P_K) or any new C₇ bound.**
 
-**Track M frames** (finished K = 5 jobs) [VERIFIED, `verify/v_theta_cert.py`]: ϑ(U_lowe_K5) ∈ [368.3745, 368.4179] and ϑ(U_rand_K5) ∈ [367.2894, 367.3366]. Both are below ϑ(G₇₁₀) = 368.511, so larger frame unions still add nothing. K = 6–8 are still running.
+**Track M frames** (K = 5–8, all finished) [VERIFIED, `verify/v_theta_cert.py`]:
+- K = 5: ϑ(U_lowe_K5) ∈ [368.3745, 368.4179] and ϑ(U_rand_K5) ∈ [367.2894, 367.3366], both below ϑ(G₇₁₀) = 368.511.
+- K = 6–8 exceed that value:
 
-## 7. Open after round 4
+  | K | lowe | rand |
+  |---|---|---|
+  | 6 | [370.2877, 370.3533] | [367.9936, 368.0769] |
+  | 7 | [373.3513, 373.3849] | [371.9744, 371.9804] |
+  | 8 | [376.1928, 377.9734] | [376.3439, 376.4975] |
+
+- **Correction:** the round-4 line "larger frame unions still add nothing" is wrong for K ≥ 6.
+- These numbers are fractional room only. α of the unions was not computed, and none of this bounds Θ.
+- The K = 6–8 certificate files (`track_m/theta_m2/U_*_K{6,7,8}_cert.npz`, 29–56 MB each) are kept on the wick machine only, to keep the repository small.
+  - The ϑ intervals and logs are committed.
+  - The certificates can be regenerated with the Track M ADMM scripts and re-checked with `verify/v_theta_cert.py`.
+  - The unreviewed round-5 ceiling certificates (`r5_ceiling/*.npz`) are likewise local only.
+
+## 7. Open after round 4 (superseded by the round-6 direction reset, §10)
 - **CORNER track** (done; see §6b).
 - **Constructor** (done; see §6).
 - **Next constructive steps:** 3-zone codes built from the best 2-zone pairs; longer warm-started 2-zone runs with up to 3 labels per zone (every completed run raised the record); a ϑ-type bound on the k-zone pattern graph that holds uniformly in k (that would bound Θ).
@@ -272,3 +287,94 @@ Write Θ_w(P_K) = K + c + o(1) for P_K = C₅[K,1,1,1,K]. The {B,V} baseline giv
   - weighted fractional-Haemers / spectral points on the blow-ups H₆[w], Q[w], R[w] and the port closure;
   - an LP / flag bound turning the top relation into Θ_w(H₆) < 322 + Θ_w(Q).
 - **Mechanism theorist:** a structural cause of the pattern, and a candidate new functional that is √5 on C₅ and below ϑ on C₇, calibrated against the quartet.
+
+## 9. Round 5 (lower-bound engineering; stopped by the user)
+
+- **Seat C: 2-zone marked-skeleton codes on H₆.**
+  - New H₆ record: **367.453427 per letter**, from 8+8 zones (`r5_constructor/best_H6_2z_m8x8.txt`, 309,369 words). This gives Θ(C₇) ≥ 3.258670, which is below C23.
+  - The full ladder of 10 codes, from 4+4 to 12+12, is [VERIFIED] by the lead's zero-shared-code verifier `verify/v_h6_zone_words.py`. The exact W is reproduced and a planted conflict is caught.
+  - 3- and 4-zone codes gave no gain.
+- **Seats U and T** were stopped mid-run. Their partial outputs are in `r5_ceiling/`, `r5_theory/` and `blackboard/r5_*.md`, unreviewed.
+- **The user's correction:** this line of work inches the lower bound and decides nothing. Lower-bound engineering is closed as a direction; see `blackboard/r6_mechanism_framing.md`.
+
+## 10. Round 6: the mechanism question (`blackboard/r6_*.md`, `r6_branchA/`, `r6_branchB/`, `r6_spectrum/`)
+
+Framing:
+- Θ(C₇) = ϑ(C₇) iff the Stage-34 wedge 𝒲 contains no spectral point.
+- Θ = ϑ needs a limit object.
+- Θ < ϑ needs a new complement-asymmetric invariant.
+
+### Seat B: complement asymmetry (Branch B) — lead-checked
+- **Thm B1** [PROVED; lead-VERIFIED, `verify/v_r6_B1_anatomy.py`]. Mechanism of the Haemers asymmetry on (G₂₇, S₂₇):
+  - The eigenspace E_s is S₂₇'s Euclidean ϑ-certificate when given a real handle. With a timelike handle it is G₂₇'s rank-7 fitting matrix, E_s − J/18 = −(A−I)/6, the Picard form of signature (1,6).
+  - Criterion on SRGs: rank beats ϑ iff (1+g)·ϑ(Ḡ) < v.
+  - Reproduces Higman–Sims and McLaughlin.
+- **Thm B1′** [PROVED]. What C₇ lacks:
+  - C₇ has two non-adjacency classes (d = 2, 3), and no eigenspace is constant on both.
+  - The handle flip zeroes only one class.
+  - The minimum circulant fitting rank is 5. The symmetric-algebra fitting rank on C₇^⊠n is 5ⁿ for n ≤ 4.
+- **Thm B2.1** [PROVED]: gain budget g_F(G) + g_F(Ḡ) ≤ ln(|V|/αω). For C₇ that is ln(7/6), and ϑ spends all of it, 34.7% of it on C₇.
+- **Prop B2.2** [PROVED]: Branch-B points are incomparable with ϑ. Self-complementary vertex-transitive graphs, and graphs with Θ = χ̄_f, carry no Branch-B information.
+- **Thm B2.5** [PROVED; lead proof-read]: the handle-sign dichotomy. Every "signature + handle-overlap" cost functional that is sound and tensor-submultiplicative is ≥ min(Euclidean part, real minrank), hence ≥ ϑ on C₇.
+- **Lemma B2.6** [PROVED]: Θ(C₇) = 7/lim χ(C₇^⊠n)^{1/n}, and Θ(C₇) ≤ 7/limsup minrk_𝔽(C̄₇^{*n})^{1/n}.
+  - A single n with minrk_𝔽(C̄₇^{*n}) < ϑ̄ⁿ kills field 𝔽 for this route.
+  - Char 2 is already killed (365 < 392.76 at n = 8).
+  - **Open finite tests over ℂ:** n = 3, is minrk ≤ 9? n = 4, is it ≤ 19?
+- **Killed:**
+  - Lorentzian ϑ hybrids;
+  - the transplanted G₂₇ eigenspace trick;
+  - clique-complex Betti numbers (unsound);
+  - pointwise Vrana combinations;
+  - plain ALS minrank search (fails calibration).
+
+### Seat A: existence and limit objects (Branch A) — lead-checked
+- **Thm A1.1** [PROVED]: complementary slackness with the Lovász certificate carries no exponential-scale information about near-ϑ codes.
+- **Thm A1.3** [PROVED]: block Marton bound. ϑ-duality forces only 1-wise uniformity, not 2-wise.
+- **Thm A1.4** [PROVED]: the pair-type window for typical codeword pairs. Each pair has at least 2.83% adjacent coordinates.
+- **Thm A2.1** [PROVED]: the ghost theorem. The product theta-body point satisfies every Stage 27/29 "Branch-A law" with zero slack, and on G₂₇ it has rate 9, while real codes are capped by (7ⁿ+5ⁿ)/2. So "the statistics are consistent, therefore codes exist" is unsound.
+- **G₂₇ test.** Five candidate separators of C₇ from Θ<ϑ graphs fail: symmetry; umbrella geometry; ϑ = χ̄_f; ϑ's capture of the gain; ϑ irrational or never attained.
+  - J(9,3,1) is lead-VERIFIED (`verify/v_r6_A_core_johnson.py`): ϑ = 147/13, while 𝔽₂-rank 9 gives Θ ≤ 9.
+  - C₅ ⊔ K₁ has Θ = ϑ = 1 + √5 and is never attained at a finite power.
+  - The only separator left is "a sub-ϑ fitting system exists over some field", and that is an obstruction.
+- **Routes capped:**
+  - random 𝔽_{7^s}-linear codes (7/3);
+  - pairwise-independent ensembles (|V|/|N[v]|);
+  - entropy/type counting (circular);
+  - substitution and code-lift routes (ρ(C₅) ≤ 5/4);
+  - the Stage 36 caps.
+- **Lead-VERIFIED:** a 42-vertex induced subgraph of C₇⊠C₇ has ϑ = ϑ(C₇)².
+- **Verdict:** Branch A is out of reach of every existence technique available. That is not evidence that it is false.
+
+### Seat S: spectrum geometry and relations — lead-checked
+- Preorder: G ≤ H iff there is a homomorphism Ḡ → H̄ (`StructuralBounds.lean`).
+- The Stage-34 squeeze A1/A2 had never been run.
+- **Lemma S6-7** [PROVED; lead proof-read]: M₁(n, G⊠T) ≤ χ̄_f(G)·M₁(n, T).
+- **Thm S6-8** [PROVED]: the largest S with C̄₇ⁿ[S] ≤ C₅ has exactly 7·3^{n−1} vertices.
+  - Shown by a potential-function proof, two enumerations and CP-SAT.
+  - The lead's own CP-SAT model reproduces 7 and 21 as OPTIMAL for n = 1, 2.
+  - At n = 3 the lead's model finds a valid 63-vertex map but does not close its bound in 2400 s (it stalls at 94).
+  - The n = 3 upper bound therefore rests on S's potential proof and S's box-cover CP-SAT run, both of which give 63.
+- **Cor S6-9** [PROVED]: A1 (C̄₇³ ≤ 2C₅² ⊔ K₁) and A2 (C̄₇⁴ ≤ 2C₅³) are **false**.
+- Six further small relations are false by LRAT proofs checked by S's own checker. Two more are false by CP-SAT only.
+- **Thm S6-1** [PROVED]: no C₅-squeeze with a ≤ 8 can shrink the C₇-range of the wedge beyond what C23 already gives.
+- **Thm S6-2** [PROVED]:
+  - relations are outer constraints;
+  - their unconditional cuts are codes;
+  - the branch question lives at the apex θ (Vrana convexity).
+- **Thm S6-3** [PROVED; lead proof-read]: every finite set of product-type relations, over any graphs, admits a curve through θ into the wedge. Such relations only ever certify F(C₇) ≥ q^{1/N} < ϑ₇. This generalises P17-1a.
+- **Prop S6-4 / Lemma S6-5 / Prop S6-6** [PROVED]: relations using ⊔ escape the irrationality obstruction. Degree-≤1-left certificates are false. The only remaining finite loophole is ϑ-tight ⊔-relations whose parts are ϑ-cores of the complement.
+
+### Round 6 verdict
+- No mechanism decided the branch question. The corridor is unchanged.
+- **What round 6 established:**
+  - The only known source of complement asymmetry is an eigenspace-sign duality (B1). It needs a single non-adjacency class, and C₇ provably has two (B1′).
+  - No existence technique can separate C₇ from G₂₇ (A2.1 and the G₂₇ test).
+  - Finite product-type relation sets are blind at the apex where the answer lives (S6-3).
+- **The three seats converge on one question:**
+  > Must every spectral point below ϑ(C₇) come from a sub-ϑ fitting system over some field ("rank-completeness at C₇")?
+  - Yes: Thm 34-T2.2 gives Θ(C₇) = ϑ(C₇).
+  - No: a counterexample is a genuinely new Branch-B mechanism.
+- **Concrete finite handles:**
+  - minrk_ℂ(C̄₇^{*3}) ≤ 9 and minrk_ℂ(C̄₇^{*4}) ≤ 19 (B2.6);
+  - ϑ-tight ⊔-relations built from ϑ-cores (S6-5 loophole; A's 42-vertex cores);
+  - growth of the ϑ-optimal faces and cores of C₇^{⊠k} against G₂₇^{⊠k} (A).

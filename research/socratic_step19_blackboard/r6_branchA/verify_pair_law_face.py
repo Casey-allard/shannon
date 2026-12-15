@@ -1,0 +1,41 @@
+"""Method (ii) for the pair-law ranges: exact face of optimal B for theta(C7 x C7) from the
+symmetrised dual (top eigenspace W, edge constraints, null space), then a small SDP over M.
+Class-c mass of q = x/theta^2 with x = B 1 (B trace one, optimal)."""
+import itertools, math, warnings
+import numpy as np, scipy.linalg as sl, cvxpy as cp
+
+th7 = 7 * math.cos(math.pi / 7) / (1 + math.cos(math.pi / 7))
+z = np.arange(7)
+V = [np.ones((7, 1)) / np.sqrt(7)] + [np.array([np.cos(2*np.pi*a*z/7), np.sin(2*np.pi*a*z/7)]).T * np.sqrt(2/7) for a in (1, 2, 3)]
+# tight set of the symmetrised dual (computed in face_scheme.py; re-derived here by rule: (0,0) or some coord = 3)
+tight = [(0, 0)] + [e for e in itertools.product(range(4), repeat=2) if 3 in e]
+W = np.hstack([np.kron(V[a], V[b]) for a, b in tight])
+d = W.shape[1]
+dist = lambda a, b: min((a - b) % 7, (b - a) % 7)
+verts = list(itertools.product(range(7), repeat=2))
+edges = [(u, v) for u in range(49) for v in range(u + 1, 49)
+         if dist(verts[u][0], verts[v][0]) <= 1 and dist(verts[u][1], verts[v][1]) <= 1]
+iu = np.triu_indices(d)
+L = []
+for u, v in edges:
+    o = np.outer(W[u], W[v]); r = o + o.T; r[np.diag_indices(d)] /= 2; L.append(r[iu])
+L = np.array(L)
+Ns = sl.null_space(L, rcond=1e-10)
+print("d =", d, "edge constraints", len(edges), "null dim", Ns.shape[1])
+cvar = cp.Variable(Ns.shape[1]); M = cp.Variable((d, d), symmetric=True)
+cons = [M[iu] == Ns @ cvar, M >> 0, cp.trace(M) == 1]
+x = W @ M @ (W.T @ np.ones(49))
+# sanity: <J,B> = theta^2 on the face
+pp = cp.Problem(cp.Maximize(cp.sum(x)), cons)
+with warnings.catch_warnings():
+    warnings.simplefilter("ignore"); pp.solve(solver="CLARABEL")
+print("sum x on face (should be theta^2):", pp.value, th7 ** 2)
+cls = np.array([dist(a, b) for a, b in verts])
+for c in range(4):
+    vals = []
+    for s in (1, -1):
+        p = cp.Problem(cp.Maximize(s * cp.sum(x[np.where(cls == c)[0]])), cons)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore"); p.solve(solver="CLARABEL")
+        vals.append(s * p.value / th7 ** 2)
+    print(f"class {c}: P range [{vals[1]:.7f}, {vals[0]:.7f}]")

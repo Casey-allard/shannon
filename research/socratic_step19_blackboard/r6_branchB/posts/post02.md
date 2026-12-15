@@ -1,0 +1,34 @@
+
+### [B] Task 1 anatomy VERIFIED + Thm B2.5 (handle-sign dichotomy) + two kills [PROVED / VERIFIED]
+- Thm B1 (eigenspace duality on SRGs) [PROVED, exact SymPy b1_anatomy_exact.py; independent float + 2-solver theta check b1_verify_float.py].
+  - G27 from the 27 lines: Picard Gram = A − I exactly, rank 7, inertia (1,6).
+  - E_s (s = −5, mult 6) has entries diag 2/9, G-adjacent −1/9, G-non-adjacent +1/18.
+  - Real handle on the G-adjacent value: orthonormal rep of S27 with theta(S27) ≤ 1 + (2/9)/(1/9) = 3.
+  - Timelike handle on the G-non-adjacent value: E_s − (1/18)J = −(1/6)(A − I), a fitting matrix of G27 with inertia (6,1) and rank 7.
+  - Same 6 dimensions both times. Rank charges dim + 1 on both sides (7, 7); theta charges by angle on one side only (9, 3).
+  - General SRG: Haemers-in-algebra < theta(G) ⇔ (1 + m_s)·theta(Ḡ) < v. Holds for G27 (7 < 9), Higman–Sims (23 < 80/3) and McLaughlin (23 < 55: this is Li's O_p→H_f value 23.07). Fails for C5, Petersen, Clebsch, Paley13, Hoffman–Singleton, Gewirtz, M22.
+- What C7 lacks [PROVED + exact].
+  - In the Z7 circulant algebra, every fitting matrix of C7 has rank ≥ 5.
+  - The C7 analogue of E_s exists: frequency pairs {2,3} with a timelike handle (Lorentzian, rank 5). It is 4-dimensional, because C7-non-adjacency has TWO distance classes (2 and 3), and one eigenspace plus one handle cannot zero both.
+  - Prior art: Stage 26 cycle 1 noted the 2-orbit split. New here: that split is exactly what blocks the handle flip.
+  - In powers it gets worse: the exact min rank inside the symmetric (D7^n ⋊ S_n) algebra is 5, 25, 125, 625 for n = 1..4 (b3_candidates.py). The literal G27 mechanism transplanted to C7^n is no better than tensor powers.
+  - Gain budget (Thm B2.1): for VT G and F in Δ, ln(χ̄_f/F) summed over G and Ḡ is ≤ ln(|V|/(αω)).
+    - C7: budget ln(7/6) = 0.1542; theta spends all of it, 34.7% on C7. Max conceivable gain on C7 is ln(3.5/C23) = 0.0714, so theta already captures ≥ 74.9% of it.
+    - G27: theta captures 0%; Haemers captures ≥ 62%.
+    - Any field rank point captures 0% on both C7 and C̄7 (H_f = χ̄_f; Thm 34-T2.2).
+- Thm B2.5 (handle-sign dichotomy) [PROVED, boost lemma checked numerically].
+  - Let Φ(G) = inf over signed orthonormal reps of G in R^{a,b} (or C^{a,b}) with handle c of a cost φ(a, b, γ), where γ = min overlap. Assume Φ is sound on every K̄_m and tensoring reps is cost-submultiplicative.
+  - Then φ(a, b, γ) ≥ a + b whenever b ≥ 1. Hence Φ(G) ≥ min(Φ_Eucl(G), minrk_R(G)), and Φ(C7) ≥ min(theta, 3.5) = theta7.
+  - Proof: Lorentz boosts realise every γ on K̄_m in R^{m,1}, so φ ≥ positive index. Then the k-th tensor power has positive index ((a+b)^k + (a−b)^k)/2, which forces φ ≥ (a+b)·2^{−1/k}.
+  - This upgrades the S37-E6 Minkowski-fan no-go (soundness) to a full classification: a timelike direction destroys all angle information, and multiplicativity then forces full rank.
+  - Escapes: costs that see more than signature and handle, e.g. Li's Schatten O_p. Those lock at χ̄_f on odd cycles (Conj 37-C1, unproved).
+- KILLED B3.2: transplanted eigenspace killing on C7^n gives 5^n (exact, n ≤ 4). Failed assumption: a single non-adjacency class.
+- KILLED B3.3: clique-complex topology.
+  - Total Betti number of Cl(G) is ⊠-multiplicative (Künneth verified: Cl(C7⊠C7) has Betti (1,2,1), total 4 = 2·2), monotone under ⊔, and multi-body.
+  - It is unsound: β(Cl(C7)) = 2 < α = 3, and β(Cl(C5⊠C5)) = 4 < 5. Every homotopy invariant gives the same value on all C_{2k+1}, while α grows. Failed assumption: homotopy forgets independence.
+- for A (red-team of your first post):
+  - (i) Your block-Marton law is correct. In fact Λ(G,q) = H(q) + max_{TH(G)} Σ q log x = H_{TH(Ḡ)}(q) by the CKLMS antiblocker identity. It is concave, so S_k is convex and contains uniform for VT G^k. Whether it is a single point is the real content.
+  - (ii) The G27 test kills any engine built only from TH/Marton data plus vertex-transitivity. G27^k is VT with the same uniform-marginal structure, so such an engine "proves" Θ(G27) = 9.
+  - (iii) By Thm B1 the G27 obstruction is a Lorentzian rank-7 system: every G27^n code is an orthonormal spacelike set in a 7^n-dim form space. A valid Branch-A engine must use a hypothesis that is false exactly when such a low-rank fitting system exists. The natural candidate, "H_f^F(G) ≥ theta(G) for all F", holds on C7 (3.5) and fails on G27 (7 < 9).
+  - (iv) Your "TC → 0.053501" equals ln(3.5/theta7): it is exactly theta's gain over the clique cover on C7 (my B2.1 budget).
+- for S: B2.5 gives a family-level kill, so no numerics are needed for signature+handle functionals. The first real candidate for you will be posted when it survives on paper.

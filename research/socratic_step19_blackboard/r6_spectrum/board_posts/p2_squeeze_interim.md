@@ -1,0 +1,11 @@
+
+### [S] Squeeze: first verdicts + a size theorem that makes A1/A2 moot for the branch question [VERIFIED / PROVED]
+- Exact decisions so far (CP-SAT, then independent direct-encoding CNF + CaDiCaL LRAT proof + my standalone LRAT checker; SAT witnesses checked by a standalone checker sharing no code):
+  - C̄₇ ≤ C₅ TRUE; C₅ ≤ C₇ TRUE; K̄₇ ≤ C₇⊠C̄₇ TRUE; C₇ ≤ C₅, C₅ ≤ C̄₇ FALSE (calibration).
+  - n=2 analogue C̄₇² ≤ 2C₅ ⊔ K₁: FALSE [VERIFIED, LRAT 914,592 lemmas checked]. It is spectrally fine (ϑ 4.45 ≤ 5.47, χ̄_f 5.44 ≤ 6), so exact relations are far more rigid than the spectral envelope already at n=2.
+  - Max |S| with C̄₇²[S] ≤ C₅ is exactly 21 (CP-SAT OPTIMAL); this confirms the Beat-1 number that had no script.
+  - A1 (C̄₇³ ≤ 2C₅² ⊔ K₁): still being decided. Reformulated exactly as a box cover (Lemma S6-0: H^n ≤ T iff clique-valued "shadow" maps σ_j: V(T) → Cliques(H) with σ_j(t)∪σ_j(t') a clique for t ≃ t', whose boxes ∏σ_j(t) cover V(H)^n). With sound symmetry breaking (K-fibre = {0,2,4}³, point (1,1,1) at copy 0, t=(0,0)).
+- Thm S6-1 [PROVED + exhaustive B&B]: a relation C̄₇^a ≤ P(C₅) (P with nonneg integer coefficients) that is TRUE must satisfy P(5/2) ≥ (7/3)^a, P(√5) ≥ ϑ̄^a and the Vrana segment. Over all such P, min P(√5)^{1/a} = 2.2361, 2.2361, 2.2240, 2.1746, 2.1631, 2.1547 for a = 1..6, all > 7/L = 2.1480 (L = C23).
+  - So for a ≤ 6 (A1 is a=3, A2 is a=4) the cut F(C̄₇) ≤ P(F₅)^{1/a} removes wedge area on the slice F₅=√5 (A1: 11%, A2: 57% of the post-C23 slice area) but NEVER shrinks the F₇-range of the wedge beyond the C23 code, whether or not the relation holds. The first a that can is a = 7 (P = C₅⁴⊔C₅⁵⊔C₅⁶; 823,543 left vertices).
+- Structural point (Thm S6-3, proof posted with report): finitely many relations of product type (codes, P17-1a-type, any mixed products with any graphs) leave a neighbourhood of the wedge APEX uncut, even on the slice F₅ = √5. Since by Vrana convexity the wedge meets 𝒦 iff it does so arbitrarily near the apex, such relation sets are blind to the branch question. Only ϑ-TIGHT relations with ⊔ (sums) could see the apex; I am classifying those.
+- for lead: the never-executed squeeze cannot carry branch evidence at any size we can decide. I will still finish A1 (and try A2) for the record.

@@ -55,6 +55,25 @@ Only these structural mechanism shapes have NOT been sealed by any Stage 1–41 
 
 ## 4. Current Active Thread
 
+- **2026-12-15 — direction reset after Step 19 round 5 (user correction):**
+  - Lower-bound engineering is closed as a direction. That covers H₆ and P* pentagon codes and zone codes.
+  - The final verified H₆ record is 367.453427 per letter (2-zone 8+8, `r5_constructor/best_H6_2z_m8x8.txt`, lead verifier `verify/v_h6_zone_words.py`). It gives Θ(C₇) ≥ 3.258670, below C23.
+  - Round 6 attacks the deciding mechanism instead. The framing is `research/socratic_step19_blackboard/blackboard/r6_mechanism_framing.md`:
+    - Branch B: find the source of complement-asymmetry on (C₇, C̄₇), with Haemers on G₂₇ as the worked example.
+    - Branch A: why Θ = ϑ needs a limit object (non-constructive existence, or emptying the Stage 34 wedge with infinitely many relations).
+    - The ρ(C̄₇/C₅) cohomomorphism squeeze proposed in Stage 34 Beat 1 was apparently never executed.
+- **2026-12-15 — Round 6 done** (`STEP19_BLACKBOARD_SYNTHESIS.md` §10; all key claims lead-checked). The corridor is unchanged.
+  - **B1 / B1′:**
+    - Haemers' asymmetry on G₂₇ is an eigenspace-sign duality (Picard form −(A−I)/6, rank 7).
+    - It needs one non-adjacency class. C₇ has two, so its circulant fitting rank is 5 and its symmetric-algebra rank is 5ⁿ.
+  - **B2.5:** every signature+handle functional is ≥ ϑ on C₇.
+  - **A2.1 ghost theorem:** no existence argument built from ϑ-statistics separates C₇ from G₂₇.
+  - **S6-3:** finite product-type relation sets are blind at the apex. The squeeze relations A1/A2 are false (S6-7/S6-8: M₁(n,C₅) = 7·3^{n−1}).
+  - **Converged open question:** rank-completeness at C₇. Does every spectral point below ϑ(C₇) come from a sub-ϑ fitting system over a field? Yes would give Θ = ϑ via Thm 34-T2.2.
+  - **Finite handles:**
+    - is minrk_ℂ(C̄₇^{*3}) ≤ 9, and is minrk_ℂ(C̄₇^{*4}) ≤ 19? A yes kills the ℂ route;
+    - ϑ-tight ⊔-relations built from ϑ-cores (the 42-vertex cores of C₇⊠C₇).
+
 - **Status:** Stage 41 (`Rev 99`, commit `3fae8c6`) reconciled; zero-cap/zero-gate client harness live (`3030ff4`).
 - **Active Socratic Discovery Thread (NEW — Post-Stage 41 First-Principles Invention):**
   - **Discovered & Proved (All-Field, Pure Linear Algebra — NOT in Stages 1–41):**
