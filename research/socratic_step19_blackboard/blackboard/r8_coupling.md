@@ -218,3 +218,29 @@ So ℓ_n/ϑⁿ = 0.904, 0.910, ≥ 0.934, ≥ 0.949 is **non-decreasing** on all
 - If the restricted optimum still reaches ϑ·ℓ_n, the lift has the shape a proof of M needs, and the solution shows what that lift is.
 - If it falls short, M cannot be proved by lifting, and the proof plan changes.
 - Size: 49 and 343 vertices; the n = 3 case used 22,671 variables and solved in well under a minute in Stage 41.
+
+### 7.5 Lift check on C₇² (lead, 2026-12-15) [NUMERICAL, SCS only; controls reproduce known values]
+
+**Scripts.** `verify/v_r8_lift_c7sq.py` and `verify/v_r8_lift_c7sq_diag.py`. Translation-Fourier block form (25 blocks, 1,531 orbit variables).
+
+**Solver caveat.** Clarabel could not be used (factorisation fill-in), so there is no second solver. SCS is accurate here to about 0.004: it returns 10.0128 for the unrestricted control, against Stage 38's 10.016679. The same script on C₅² returns 5, 4, 5 as expected.
+
+| Variant | C₇² value | Meaning |
+|---|---|---|
+| A — unrestricted | 10.0128 | control (true 10.0167) |
+| B — zero on adjacent-fibre pairs (lexicographic product) | 9.0000 | equals Las₂(C₇)² = 9; supports §7.2 as an equality |
+| C — lift of the C₇ optimum | 9.0198 | far below ϑ·3 = 9.953 |
+
+Variant C fixes y^H to the uniform mixture of the 7 maximum independent sets of C₇ and requires the fibre-count moments on independent fibre sets to be λ_{|T|}·y^H(T). It was not tested with other optimal y^H.
+
+**Diagnostic: what the unrestricted optimum does instead.** With z_h the number of chosen points in fibre h:
+- E[z] = 1.4304; within one fibre E[z(z−1)] = 0.8648.
+- E[z₀z_d]/E[z]² = 0.908, 1.052, 0.979 for fibre distance d = 1, 2, 3.
+
+So the fibres are **nearly uncorrelated**, and adjacent fibres are occupied together almost as often as independence would give. The optimum is nothing like "an independent set of fibres, each filled". In a lift from C₇ the distance-1 ratio would be 0.
+
+**Conclusions.**
+1. [KILLED] Proving Conjecture M by lifting the level-2 optimum of the smaller power in fibre form. Failed assumption: that the product optimum keeps the smaller optimum as its fibre marginal. It does not; its fibre marginal is close to flat.
+2. Conjecture M itself is untouched: it is a statement about values, and all known values satisfy it.
+3. The surplus over the product (9 → 10.01) is carried entirely by cross-adjacent non-edges (variant B), in agreement with §7.2 and Stage 26's excess face.
+4. **New lead.** The near-flat fibre statistics say the right ansatz is a *flat* one corrected only locally. Stage 38's Gibbs-flat family is flat but fails at level 2 through its V-diagram (Thm D1-1); its 4-star repair works on C₅ and stalls on C₇. The measured ratios 0.908 / 1.052 / 0.979 are the target numbers such a corrected flat ansatz has to reproduce at n = 2.
