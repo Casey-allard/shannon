@@ -445,3 +445,13 @@ Framing:
   - One-sided (C₅-style) fills are impossible because of the large negative conjugate. Any certificate needs 2-dimensional compressions.
   - Minimal identity: ϑ² = ϑ⁴/810 + (12/5)ϑ + 81/10. Its naive relation is false by integrality.
   - The smallest conceivable certificate compresses C₉^{⊠5} into C₉^{⊠3}. The combinatorial search was not run.
+
+## 19. Round 7 (in progress): Seat Γ result (lead-verified core)
+
+- **Γ-1:** Galois orbits of a code's Fourier data are lines, i.e. its 1-D shadows.
+- **Γ-2 (ghost):** an exact Delsarte-feasible point on ℤ₇² with value ϑ², which passes every per-line test.
+  - Lead-verified: f(0) = 1, f ≥ 0, f = 0 on all C₇⊠C₇ edges, P̂ ≥ 0, Σf = ϑ².
+  - So no mechanism that looks at one Galois orbit at a time can prove the Galois-twisted code bound.
+- **Γ-3:** for every code, |S| = F_cᵏ(1 + D_B(S)). The F_c bound is exactly a spectral parity-balance inequality.
+- **Γ-4:** any proof must couple at least two Galois orbits. The natural tool is the {0,1} idempotence Ŝ∗Ŝ = 7ᵏŜ, which is Galois-equivariant.
+- Report: `blackboard/round7_galois.md`.

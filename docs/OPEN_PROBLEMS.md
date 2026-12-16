@@ -129,3 +129,18 @@ Following an end-to-end forensic re-audit of **all 53 historical campaign direct
      2. **Fast Kill-or-Confirm Box Tests (`R_box <> C23` + $C_5$ `d <= 8` $\vartheta$-Box Climb):** Check `C23`/`H_6` letter-set box compatibility + whether $C_5$'s $\vartheta$-box floor climbs toward $\sqrt{5}$.
      3. **Non-Box Primal Constructions:** Face-coupled multi-box extensions of `Y_367` escaping single boxes and `baseR5`'s `3.2593` ceiling.
      4. **Optional Lean 4 Consolidation Milestone:** Archive permanent zero-computer Stage 33–36 theorems into `ShannonC7/` upon user approval.
+
+
+---
+
+## 7. Step 19 update (2026-12-15)
+
+Step 19 established the following. Full statements are in [`BREAKTHROUGHS.md`](BREAKTHROUGHS.md) §6 and [`research/socratic_step19_blackboard/blackboard/r7_tight_fill.md`](../research/socratic_step19_blackboard/blackboard/r7_tight_fill.md).
+
+- **The Galois obstruction (R7, R8, R8′).** No finite vertex-transitive certificate of Θ(C₇) = ϑ(C₇) exists. Among odd cycles, only C₃, C₅ and C₉ are Galois-silent.
+- **Theorem BD.** A first-order certificate made of ϑ-tight relations would prove Θ = ϑ. It can only live in products of two or more non-Galois-proportional gadgets (R9–R12).
+- **Branch B.** The Galois-twisted Lovász F_c = ϑ^{1−c}(σϑ)^c is spectral for some c > 0 iff a spectral parity-balance code bound holds. Any proof must couple at least two Galois orbits (round 7, Γ-4).
+- **Open targets:**
+  - the parity-balance inequality, via the idempotence of code indicators;
+  - first-order certificates in gadget pairs;
+  - C₉'s two-dimensional compressions.
