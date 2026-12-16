@@ -332,6 +332,39 @@ Only these structural mechanism shapes have NOT been sealed by any Stage 1–41 
     - **Dual Front (`< \vartheta_7`):** Almost every fixed-degree, submodular, bilinear/Schatten, permanent/immanant, diagonal-sign-invariant norm, low-degree adaptive $\mathbb{F}_7$/trig polynomial, $< 5^n$-support restriction, 2-pt clique, CPTP-entropy, AND fixed-degree Void-$W$ `MacroSOS` route is now cleanly sealed. Only (i) **char-$\neq 2$ affine pole-excluding bounds on $\mathcal{H}_f^{\mathbb{C}}(\overline{C_7}^{*n})$ / $\xi_f(\overline{C_7}^{*n})$ exploiting $\det(B_7)=2$**, and (ii) **exponential-degree ($k \sim 1.055^n$) / multi-party non-commutative global void-exclusion** remain unsealed.
     - **Primal Front (`> 3.2588407548` / `= \vartheta_7`):** Pure continuous lattices jam near `~3.21`, single-frame `I_5` cavities are rigidly locked into near-perfection by 5/5-axis 7-wrap force chains (`Thm 1B-1`), and 2-frame unions (`G_710 / G_bridge900`) genuinely lift $\vartheta^{1/5}$ to `3.2606..3.2613` yet stall on finite $m=2$ squares due to scarce inter-frame bridges (`6 + 2`). Breaking `C23` primally hinges on **higher-power ($m \ge 3$) or $K$-frame ($K \ge 4$) globally rotated Dual-Bohr unions** (or direct $d = 6$ non-lattice discrete search seeded from `Y_6 = 1,092` targeting `>= 1,198`).
 
+## 2026-12-16 (end of session) — WHERE WE LEFT OFF
+**Corridor unchanged:** 3.2588407547 ≤ Θ(C₇) ≤ ϑ = 3.3176672074. The session stopped by the user's decision: "not really getting anywhere".
+
+**Read first next time:** `research/socratic_step19_blackboard/review/LEAD_READ_NOTES.md`. It has the full-history duplication table: most Step 19 "findings" restate upper_attack_v6, frontier_v2 or Stages 26–30. Also read `research/socratic_step20_theorists/00_BRIEF.md`, a one-page ledger of every closed route.
+
+**Discoveries this session (with honest novelty status):**
+1. **Linear capacity = weighted Davenport constant.**
+   - Edge-free linear codes are exactly ±1-weighted zero-sum-free (equivalently dissociated, distinct-subset-sum) column sequences. So Θ_lin(C₇) = 7^{1−1/δ}, with δ = lim D_±(ℤ₇^r)/r.
+   - Lovász + [5,3]₇ give D_±(ℤ₇^r) = ⌊5r/2⌋+1 exactly for r = 1, 2, 3, 4, 6, 8. D_±(ℤ₅^r) = 2r+1 for all r. r = 5 is the [13,8]₇ question.
+   - The literature check (Marchan–Ordaz–Schmid, Adhikari–Grynkiewicz–Sun, dissociated sets, limited-magnitude codes) found no such link and no bound below r·log₂7. **These exact values look new to that field.** But gen25/26 already used the same computational form ("sidon_13_8").
+   - Files: `blackboard/L1_linear_state.md`, `verify/v_lin_davenport.py`.
+2. **Conjecture L:** α_lin(C₇ⁿ) = 7^{⌊3n/5⌋}, so Θ_lin = 7^{3/5} = 3.2141. Every Edmonds-minimised extremiser rounds to m₃ ≤ ⌊r/2⌋. Unproved.
+3. **The per-step sumset-growth / Kneser route is dead.** Slow growth is not periodic. What remains is exponential doubling of dissociated Hilbert cubes, which is Stage 29 S29-B2-Main.
+4. **The [13,8]₇ decision:**
+   - G34 is an automorphism result, not an existence reduction.
+   - gen26's exact DFS was audited as sound, but a random-branch timing puts the full run at ≥ 10 days on 30 threads. **Not run, by decision.**
+   - A calibrated dual Core-Sum SA finds [10,6] and [12,7] exactly but gets only 0.21 against τ = 0.023 for [13,8]. The objective itself is Gen 9 G29's.
+5. **Step 20 theorist sessions** (`research/socratic_step20_theorists/`, 4 seats, reasoning only, about 2.2M tokens):
+   - The char-≠2 algebraic door is D3 (tracial) plus exceptional primes.
+   - Void exclusion is Lasserre at the same degree.
+   - Composition dichotomy: any assembled certificate either restates AR / Θ < ϑ or is a spectral point.
+   - Every known spectral point has f(C₇) ≥ ϑ.
+   - **Net:** a proof of Θ < ϑ needs either a new asymptotic-spectrum point below ϑ on C₇, or an n-uniform level-≥2 SDP analysis that beats the LP rate. Both are recognised hard open problems.
+   - Branch A: Ψ-C's "Theorem A" is Step 19 R8, not new. The known necessary conditions for Θ = ϑ cannot conflict, because each lives inside a relaxation with limit ϑ. Only non-convex realizability conditions (Ψ-N's "marginal realizability") could separate.
+6. **Where a construction's gap is lost:** ≥ 96% of the record's gap to ϑ is lost inside the 5-D intermediate's own ϑ, not in gluing (Ψ-C, from r12's identity).
+
+**Left off at:** the open question Q-Ψ (`04_SYNTHESIS_BRANCH_A.md`). Does the symmetrised Delsarte LP with spectrum vanishing on types of weight ≤ τd keep value ϑ^d e^{−o(d)}? Not run. First check the Rao bound / Delsarte orthogonal-array duality and gen21 W2-1.
+
+**Process lessons:**
+- Repeated re-derivation of known results; check `LEAD_READ_NOTES.md` and `git log` before calling anything new.
+- No long runs.
+- Theorist sessions are reasoning only.
+
 ## 2026-12-16 (later) — lead's full read of the unread review slices
 Read `upper_attack_v6` (log for generations 1–24 and the barriers index), `c7_frontier_v2` (theory map, 45-seal ledger, seminars 1–4, stages 3–6), Stages 28–30, the external sprints, the dead-ends registry, the chronicle, the Stage 26 theory map and the c7_new_math reports. Notes and a duplication table are in `research/socratic_step19_blackboard/review/LEAD_READ_NOTES.md`.
 

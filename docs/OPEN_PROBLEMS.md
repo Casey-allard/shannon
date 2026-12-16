@@ -155,3 +155,10 @@ Closed routes and their reasons are in [`BREAKTHROUGHS.md`](BREAKTHROUGHS.md) §
 - **Regularity of α(C₇ⁿ)/Θⁿ.** Does it oscillate permanently, as C₅'s provably does (Lemma P)? Any per-step mechanism needs it not to.
 - **Entanglement-assisted capacity Θ*(C₇) against ϑ** (Stage 20, never pursued).
 - **The review itself:** on 2026-12-16 the lead read slices 01, 07, 11, 18 and the dead-ends registry, chronicle, Stage 26 theory map and c7_new_math reports (`review/LEAD_READ_NOTES.md`, with a duplication table). Still read only at the level of syntheses and verdicts: individual stage reports for Stages 7–27 and 31–38, the c7_new_math cycle plans 1–30, and the `refs/` preprints.
+- **Linear capacity (2026-12-16):**
+  - Θ_lin(C₇) = 7^{1−1/δ} with δ = lim D_±(ℤ₇^r)/r, the plus-minus weighted Davenport constant. It is exact for r = 1, 2, 3, 4, 6, 8.
+  - Conjecture L: δ = 5/2, so Θ_lin = 7^{3/5}.
+  - First open case: r = 5, the [13,8]₇ code.
+  - See `research/socratic_step19_blackboard/blackboard/L1_linear_state.md`.
+- **Step 20 reduction (2026-12-16):** a proof of Θ < ϑ requires either a new asymptotic-spectrum point below ϑ on C₇, or an n-uniform level-≥2 SDP analysis beating the LP rate. For Θ = ϑ, only non-convex realizability conditions can separate; see the open question Q-Ψ. Files: `research/socratic_step20_theorists/`.
+
