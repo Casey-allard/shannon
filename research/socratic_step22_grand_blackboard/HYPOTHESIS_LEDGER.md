@@ -64,3 +64,14 @@ States: raised → tested → survived/refuted → promoted. Round 1 seats: 8/8 
 - H22-026 char-7 7-integrality: UNRESOLVED; inverse-box identity and char-free floor 28/3 recovered; missing cut 147D→146.949944D.
 - H22-027 α(U_lowe_K6): still unresolved (367..377); all 304 single-removal LPs invisible; 13/23 pairs LP-pruned; 6-solver SAT 230s unknown; t=1 file junk (ignore).
 - H22-012 tracial n=4: solve running (PID 1034847, >30 min).
+
+- Round 4 status: n=4 CLARABEL alive (PID 1034847; ~41 min, 5h CPU, 15.8 GB); diagnostic shows it is in IPM iterations (KKT LDL bottleneck; not stuck; ETA guess 20-90 min). SCS fallback launched (eps 1e-4, 30k iters; PID 1169429); n=3 SCS validated 35.24327 at eps 1e-5 (3350 iters, 35s). See ROUND4_STATUS.md.
+
+
+## Round 5 state changes
+- H22-CH-2 θ-ceiling certified numerically at d=2 and d=3 (DNN certificate for d=3 with 2 LP-vertex support; P eigmin −2.2e−8, residual 3.5e−8). OA(1)-sharpened d=2: 13 vertices, min=θ², no DNN cert yet. d=4 breaks; exact rational P,N open.
+- H22-015 mixed LM: Ψ65=1217.583865; d=6 convex for k≤5; endpoint Ψ66=1109 only violation; gap (L_int)+(E′); falsifier Θ=3.278704 consistent.
+- H22-012 tracial n=4: SCS eps=1e-4 value 121.5245 INVALID (22/38 blocks negative; infeasible); tight SCS and CLARABEL still running; no valid value yet.
+- H22-026 char-7: new structural inference H_f^F(C_q²)≤(q/2)²(1−1/N_q); missing lemma M2 (C7² FracHaemersRep d/s≤35966/2937 or O_idem(C7²)≤10276/979); new char-free ΣrkP≤((7ⁿ−1)/2ⁿ)D.
+- H22-009 twisted C14 structural SDP CLOSED (negative).
+- H22-027 α(U_lowe_K6) unchanged.

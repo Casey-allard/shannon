@@ -40,3 +40,9 @@ Earlier entries: K22-01..K22-07 in the pre-Round-1 kill ledger (Q-ψ strength-bl
 - K22-37 (∗) for θ-ceiling is FALSE for signed q (QCQP min 1.41421): q≥0 is essential.
 - K22-38 t=1 CP-SAT solution file (sol_size=1905) is junk from an UNKNOWN solve — ignore; no t=1 set exists.
 - K22-39 char-7 Step-1 certificate not recoverable from surviving record; char-free floor 28/3 only.
+
+## Round 5 additions
+- K22-40 SCS eps=1e-4 n=4 value 121.5245 is invalid (infeasible, 22/38 blocks negative, min eig −3.28e−4). Do not quote.
+- K22-41 twisted C14 structural SDP: naive τ-invariant theta=7=θ(C14); quotient B=C gives 2θ; anti-periodic h sums 0.
+- K22-42 OA(1)-sharpened θ-ceiling: P1 13 vertices, min=θ²; P0 DNN certificate infeasible on P1 (numerical only).
+- K22-43 θ-ceiling has no shared LP-sharpening template with mixed LM (LM is quadratic in p and beats LP).
