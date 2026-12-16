@@ -80,3 +80,21 @@ attached. Of these, H1 can be checked exactly at n = 1, 2 in seconds.
 **Net for r11.** Requirements S1–S7 and the three kills in §3 stand. Of the hypotheses in §4.2, H1 and H2 are not new. **H3 is the only untested item**: the Galois constraint acting on the label *process* across scales rather than on a finite certificate.
 
 **Lesson recorded.** The prior-art check must cover the *sibling files* of a source, not just the file found. I read the box-gluing README but not `SLACK_HOLONOMY.md` before stating H2.
+
+## 7. H3 tested (lead, 2026-12-16) [KILLED by reasoning; prior results identified]
+
+H3 said the Galois constraint could act on the *label process* of a near-capacity code across scales.
+
+- **Finite-state version is already settled.**
+  - Stage 17 (automaton–catalytic bijection, quasicrystal R3.1; soundness Lean 0-sorry): Θ(G) = sup over strongly connected labelled automata of their Perron roots. So a finite-state label process across scales is exactly such an automaton, and its rate is a Perron number.
+  - `ShannonC7/NonPerronBarrier.lean` (Lean-certified: `exists_larger_abs_root_of_int_poly`, `lovaszCubicPoly_irreducible`): ϑ(C₇)'s minimal polynomial has a root of larger modulus, so no finite nonnegative integer transfer matrix has Perron root ϑ.
+  - So finite-state processes cannot attain ϑ exactly. But Perron numbers are dense in [1, ∞), so they can approach ϑ arbitrarily closely. **No gap below ϑ follows.**
+- **Exact-optimality version fails S1.** H3 needed the label frequencies to be *exactly* Lovász-optimal at every scale. At exponential scale only μ_n = e^{−o(n)} is needed. Approximate optimality is enough, and rational frequencies approximate the irrational optimum to any accuracy.
+- **Infinite-state processes** carry no constraint beyond the code itself.
+
+**Net for r11.** All three hypotheses of §4.2 are closed:
+- H1 false per step; amortised it is the box-gluing target;
+- H2 already in `SLACK_HOLONOMY.md`;
+- H3 = Stage 17 + NonPerronBarrier, and it fails S1.
+
+What stands from r11 is the requirements list S1–S7 and the plain target: **a lower bound on the amortised box-gluing loss above 4.9723, derived from the geometry of C₇ⁿ.** Every Galois-flavoured route tried so far fails S1 (exactness or size), S2 (orbit-separable) or S3 (fixed order). A deciding mechanism is more likely to be geometric-combinatorial, acting on the box-gluing loss, than arithmetic.
