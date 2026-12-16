@@ -135,3 +135,58 @@ On C₅ there is no question: Las₂(C₅²) = 5 = α, so L∞(C₅) = √5.
    - if it is proved, constant-degree relaxations are out for good, and Θ < ϑ must come from integrality (the Galois/gadget programme);
    - if it is refuted, Θ < ϑ follows at once.
 3. Next step, by reasoning: the two-vertex conditioning ghost.
+
+## 7. Building the Lasserre-2 ghost (lead, 2026-12-15)
+
+### 7.1 Two structural lemmas [PROVED; probably standard]
+
+- **Lemma G1 (cohomomorphism monotonicity).** If H ≤ G in the cohomomorphism preorder, then Las_k(H) ≤ Las_k(G).
+  - *Proof.* Push a degree-2k pseudo-expectation forward by x^G_t = Σ_{s∈f⁻¹(t)} x^H_s.
+    - Two distinct vertices in one fiber must be adjacent in H, so x^G_t² = x^G_t.
+    - If t ~ t′ in G, every preimage pair is adjacent in H, so x^G_t x^G_{t′} = 0.
+    - The substitution is linear, so degrees, squares and the value are preserved. ∎
+- **Lemma G2 (the exact class).** The class 𝒞 = {H : Las₂(H) = ϑ(H)} is closed under ⊠ and ⊔.
+  - *Proof.* Use supermultiplicativity (Step 8 / Stage 38, Thm D1-3), superadditivity, multiplicativity of ϑ, and Las₂ ≤ ϑ. ∎
+  - C₅² ∈ 𝒞. C₇ ∉ 𝒞.
+
+### 7.2 The substitution (blow-up) ghost collapses to the product [PROVED; kill with exact reason]
+
+**Attempt.** Build y on the lexicographic product H[K] by
+y(S) = y^H(fibres of S) · Π_fibres ψ(contents),
+with ψ "inflated" by 1/(1−κ) on nonempty contents. Here H[K] ⊇ K⊠H as graphs, so Las₂(K⊠H) ≥ Las₂(H[K]).
+
+**Analysis.**
+- After a Schur complement at ∅, the single-fibre rows give
+  Cov_y ⊗ bbᵀ + diag(y) ⊗ (Ψ − bbᵀ), where b is ψ's first-moment vector.
+- With ψ = ψ′/(1−κ), this is PSD iff the **inflated** H-solution ỹ = y/(1−κ) is itself level-1 feasible: an exact identity. The multi-fibre rows likewise need ỹ to be Las₂-feasible.
+
+**Conclusion.** Inflation buys nothing. The construction gives exactly Las₂(H)·Las₂(K).
+- **Failed assumption:** that a weak ∅-coupling in a large H could relax the per-fibre Lasserre condition. It cannot: the variance floor it needs costs exactly the inflation factor.
+- **Consequence:** any Lasserre-2 surplus over the product must use the strong product's **cross-adjacent non-edges** ((i,h),(j,h′) with h ~ h′ and i, j at distance ≥ 2). That is precisely Stage 26's excess optimal face.
+
+### 7.3 Base case and Conjecture M [VERIFIED data; CONJECTURE]
+
+**New check.** `verify/v_r8_las2_c7.py` gives **Las₂(C₇) = 3.000000**, signed and nonnegative, with both CLARABEL and SCS.
+
+**Conjecture M (ghost induction).** Las₂(C₇^{⊠(n+1)}) ≥ ϑ(C₇)·Las₂(C₇^{⊠n}) for all n ≥ 1.
+
+**Every available step satisfies it (signed Las₂).**
+
+| Step | Ratio | Source |
+|---|---|---|
+| 1 → 2 | 10.0167 / 3 = 3.339 ≥ ϑ = 3.3177 | this check; Stage 38 |
+| 2 → 3 | ≥ 34.10 / 10.0167 = 3.404 | Stage 23 |
+| 3 → 4 | ≥ 114.955 / 34.375 = 3.344 | Stage 41. The n = 4 lower bound is conditional on A41-1 (off-block leakage) |
+
+So ℓ_n/ϑⁿ = 0.904, 0.910, ≥ 0.934, ≥ 0.949 is **non-decreasing** on all data.
+
+**M ⇒ Las-ϑ.** M gives ℓ_n ≥ 3ϑ^{n−1}, so L∞ = ϑ.
+
+**What a proof of M must do (7.2).**
+- Build y on C₇⊠H from y^H, with H = C₇^{⊠n}, putting the C₇ coordinate's *Lovász* (level-1) structure on cross-adjacent non-edges.
+- The single-letter level-2 defect (Las₂(C₇) = 3 < ϑ) has to be absorbed by H.
+- Las₂ is Galois-blind (§6.2), so nothing in R7–R12 blocks this.
+
+**Plan consequence.**
+- If M is proved, constant-degree relaxations are out for good, and Θ < ϑ (if true) needs integrality: the Galois/gadget programme.
+- One cheap check would test M directly at the 4 → 5 step, but symmetry-reduced Las₂(C₇^{⊠5}) is a large computation. Per the compute rule, I will propose it only if the proof attempt stalls.
