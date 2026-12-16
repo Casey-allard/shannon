@@ -43,7 +43,8 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
    - **NEVER** impose arbitrary time/size/compute caps, premature kill gates, or suggest stopping/pausing/stepping back.
    - If the user catches an error, overclaim, or duplicate idea: acknowledge it in one plain sentence and fix it immediately.
 4. **Zero-Shared-Code Verification:** Never trust a single low-accuracy solver residual (`SCS` `1e-5` overshoot) or unverified script. Independently verify every theorem, certificate, and `0`-conflict code with a standalone script (`python -B -W error`) and dual solvers (`CLARABEL`/`HIGHS`/`SymPy`/CP-SAT) or strict primal/dual matrix projections.
-5. **Hardware & Read-Only Hygiene:**
+5. **Never Work in a Silo (user rule, 2026-12-15):** Before and during *every* step, search the repo for prior work that helps, or that could spark a new idea combined with the current path. Sources: `scripts/archive_search.py`, stage reports, Socratic steps, seals, blackboard files, and other seats' outputs. Always cross-pollinate: connect each new result to everything else in the project, and state those connections. Never restart a line of work already shown unable to decide $\Theta(C_7)$. Every agent brief must carry this rule.
+6. **Hardware & Read-Only Hygiene:**
    - Default `CUDA_VISIBLE_DEVICES=""` unless the user explicitly authorizes the local RTX 4090.
    - Run Python as: `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/home/callard/shannon/research/stage26_theta_c7/scratch /home/callard/shannon/.venv/bin/python -B -W error <script.py>`.
    - Delete compiled ELF binaries and leave `research/stage26_theta_c7/scratch/` completely empty before committing.
