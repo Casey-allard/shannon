@@ -406,3 +406,22 @@ Plan and recon (no new theorem): `research/socratic_step22_grand_blackboard/` �
 Step 21 follow-up snapshot: CP-SAT t=1 subproblem returned UNKNOWN after 900 s (sol_size 1905; `multiframe_alpha/results/cpsat_K6_t1.json`); main CP-SAT (7 workers, 7200 s from 15:11 ET) still running.
 
 Goal unchanged: Θ(C₇). The first wave (8 seats) is specified in `DISPATCH_PLAN.md` §7 and is ready to launch.
+
+
+---
+
+## 2026-12-16 (evening; Step 22) — Grand Blackboard Rounds 1–5 (closure & cross-pollination)
+
+Full record: `research/socratic_step22_grand_blackboard/` — `ROUND1_SYNTHESIS.md` … `ROUND5_SYNTHESIS.md`, `wave1/*/README.md` (+ ROUND2/3/4/5 notes), `HYPOTHESIS_LEDGER.md`, `KILL_LEDGER.md`, `ASSUMPTION_LEDGER.md`, `BLACKBOARD.md`. **Corridor unchanged. No new theorem decided Θ.**
+
+**Closed/killed in this campaign:**
+- H22-006 "pass-band leakage" is a Delsarte-LP consequence (P_pass(a*)=(θ/7)^d; six independent derivations) — withdrawn. OA strength does not raise the floor; BCK LP-tight gives θ^d exactly.
+- Scalar moving-subspace bound at C7² is 18.048229 (corrected from 21.9758); E=std frame-profile m=1 is 39.817; random m≥2 fails; θ-ceiling numerically certified d=2 (138 LP vertices + DNN) and d=3 (20 types, 2-vertex DNN) — scalar-profile family cannot beat θ numerically; d=4 open; OA(1)-sharpened d2 ceiling still θ².
+- 1RSB annealed–quenched gap exponential; real-space RG trivial; idempotence-CS and Tseng–Yu exact-size type-LP cuts valid but no drop; effective sum-product vacuous; Stepanov–Bombieri m=1 base 3.5; valuation-weighted Smith–Haemers non-multiplicative; adelic ledger per-matrix; additive-588 no lift; twisted C14 SDP closed; HA imports exhausted.
+- **Tracial n=4:** SCS eps=1e-4 value 121.5245 INVALID (22/38 blocks negative; min eig −3.28e−4); tight SCS (eps 1e-5, PID 1343045) + CLARABEL (PID 1034847) still running, no valid value yet. B4 isotypic-basis reduction validated: n2 10.30137002, n3 35.24365523 (full-matrix check passed); n4 reduced 3,192 vars / 38 blocks / svec 20,072.
+- **Mixed Lovász–Motzkin:** G27 control PASS; d6 convexity repaired (Ψ65=1217.583865); only endpoint Ψ66=1109 fails; sufficient gap (L_int)+(E′); falsifier affine ⇒ Θ=Θ_mix(1/2)²/θ ⇒ 3.278704 (any Θ_lo>3.2787 kills affineness).
+- **char-7:** 7-integrality unresolved (certificate missing); char-free floor 28/3 recovered; missing lemma M2 = C7² FracHaemersRep d/s≤35966/2937 or O_idem(C7²)≤10276/979.
+- **α(U_lowe_K6):** CP-SAT 7200 s FEASIBLE 367..377; all 304 single-removal LPs invisible; SAT portfolio unknown; unresolved.
+- One-shot Haemers H(C7)=4; Tracial_NC(C7²)=10.30136962 (corrected). See KILL_LEDGER/HYPOTHESIS_LEDGER.
+
+**Next:** read n4 result when it lands (verify feasibility first); then θ-ceiling d=4/exact; mixed-LM L_int; char-7 M2.

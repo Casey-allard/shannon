@@ -173,3 +173,16 @@ Full detail: [`research/socratic_step21_breakthrough/STEP21_SYNTHESIS.md`](../re
 - **α(U_lowe_K6) is unresolved** (no 368; CP-SAT still running); **Face II level-3** first values exist but the G₂₇ control is not brute-forceable at n≥2.
 - **New candidate leads:** S1 weighted-pentagon fixed-type gap C(C5,p*)<λ(C5,p*) (→ Θ(C7)<ϑ via Thm D2); S2 tracial n=4 (Aitken 3.3126); S3 mixed Lovász–Motzkin Θ_mix(θ). New negative: Petz–Rényi θ_α≥ϑ for all α.
 - **Literature:** no new sub-ϑ claim; several routes retired (9th private pair; coordinate-view; EA θ_α sub-ϑ; free higher-order Delsarte lifting).
+
+
+## 10. Step 22 update (2026-12-16 evening) — Grand Blackboard rounds 1–5
+
+Full record: [`research/socratic_step22_grand_blackboard/ROUND5_SYNTHESIS.md`](../research/socratic_step22_grand_blackboard/ROUND5_SYNTHESIS.md) + ROUND1–4 syntheses and `wave1/*/`.
+
+- Q-ψ strength-blind (Step 21) is settled at LP level; the Step-22 "pass-band" Fourier lead collapsed to the Delsarte LP and is withdrawn. OA strength does not raise the pass-band floor.
+- θ-ceiling for scalar moving-subspace/profile bounds: numerically certified at d=2 and d=3 (LP-vertex DNN certificates); d=4 open. Scalar-profile families cannot beat θ in the tested range.
+- Tracial n=4: B4 isotypic reduction validated (n2 10.30137002; n3 35.24365523); n4 reduced SDP (3,192 vars; svec 20,072) still solving — CLARABEL PID 1034847 + tight SCS PID 1343045. SCS eps=1e-4 value 121.5245 invalid (infeasible). No valid n=4 value yet.
+- Mixed Lovász–Motzkin: G27 control passes; d6 convexity repaired; (L_int)+(E′) gap; affineness falsifier Θ=Θ_mix(1/2)²/θ ⇒ 3.278704.
+- char-7: open; char-free floor 28/3; missing lemma M2 (n=2 FracHaemersRep / rank inequality).
+- α(U_lowe_K6): unresolved 367..377 (CP-SAT FEASIBLE, no proof).
+- See KILL_LEDGER for new closures (twisted C14, HA imports, etc.). Corridor unchanged.
