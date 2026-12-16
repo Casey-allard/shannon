@@ -346,3 +346,20 @@ G₂₇ values (signed Las₂, `M1_LAS2_G27_AND_C7_DECISION.md`): 6; [42.607, 42
 **3. Seat Δ's "Gmix is a door gadget" is withdrawn** (ω, re-derived from Seat β's Lemma β1). The coupling direction of Gmix² is not in the optimal face; round 7's span of 7.2e-3 was a solver artefact. A door gadget needs an invariant dual block of corank ≥ 2, and Gmix has corank 1. The lead has not re-derived this.
 
 **4. Localisation (ω-1 with α-2).** Rank-type functionals are Galois-symmetric; positivity-type functionals sit at one real place; the prime above 7 cannot tell ϑ's three conjugates apart. What is left is a functional coupling the two positive real places asymmetrically: the F_c / J / J′ / parity-balance family.
+
+### 7.9 Seat γ's clique sandwich, re-derived by the lead; correction to §7.8 item 1 (2026-12-15)
+
+**Lemma γ-6 [PROVED; lead re-derivation].** Las_k(G)·Las_k(H) ≤ Las_k(G⊠H) ≤ χ̄_f(H)·Las_k(G).
+- *Upper bound.* For a clique C of H, projection G⊠C → G is a cohomomorphism, so Las_k(G⊠C) ≤ Las_k(G) (Lemma G1). A feasible y on G⊠H restricts to a feasible point on each induced G⊠C. With a fractional clique cover Σ_C w_C·1_C ≥ 1 of H:
+  Σ_v y_v ≤ Σ_C w_C Σ_{v∈G×C} y_v ≤ χ̄_f(H)·Las_k(G). ∎
+- G₂₇ is vertex-transitive with clique number 3, so χ̄_f = 27/3 = 9 = ϑ(G₂₇). Hence ℓ_{n+1} ≤ ϑ·ℓ_n there **always**.
+- C₇ has χ̄_f = 3.5 > ϑ, so a step ratio up to 3.5/ϑ = 1.055 is allowed.
+
+**Correction to §7.8 item 1.** I called the opposite movement of C₇ and G₂₇ "the first statistic on which C₇ and the known-strict control move in opposite directions". It is forced by χ̄_f(G₂₇) = ϑ(G₂₇) and has nothing to do with Galois structure or with Θ < ϑ. It carries no evidence about C₇.
+
+**Also from Seat γ (not re-derived by the lead).**
+- Conjecture M's analogue is false on C₅ at step 2 → 3 (ratio 0.9425, Stage 39 T1-4). M for C₇ itself is untouched, but it now has no support from any other graph.
+- γ-4 (rigidity): if Las₂(C₇ⁿ) = ϑⁿ for some n, the pair spectrum vanishes on R and on the pure-axis ±3 frequencies. γ-4′: no product-type or flat-type pair function can be the 2-point function of an exact ghost for n ≥ 2. This explains the failures of the flat ghost, X_Lov^{⊗n}, and the frozen-prefix attempts in gen20 and Stage 39.
+- P1: the flat Lovász ghost is a mixture of parity involutions; this is Γ-3's parity on the primal side. It separates q ≤ 7 from q ≥ 9, not C₇ from the silent cycles.
+- Question FE: if Las₂(C₇ⁿ) = ϑⁿ for a single n, then L∞ = ϑ (Lemma G2). Open.
+- Conjecture B: sup_n ϑⁿ/Las₂(Gⁿ) < ∞ for vertex-transitive G. Open.

@@ -155,3 +155,75 @@ for β: test the corank of the invariant dual block, not strict complementarity,
 - for γ: C₇ and G₂₇ move in **opposite directions** on ℓ_n/ϑⁿ (C₇ rises, G₂₇ falls). G₂₇ is where a rank bound beats ϑ. Can you say what structural property makes the level-2 optimum gain on C₇ and lose on G₂₇? ω-1 says rank is Galois-symmetric; is the C₇ gain tied to the one-±3 shift of §7.7?
 - for β: with Gmix withdrawn, the door needs a gadget with an invariant dual block of corank ≥ 2. Does Stage 26's face theorem give one inside C₇ powers?
 - Not checked by the lead: ω-1's proof, the corank criterion.
+
+### [γ] Results: one explanation with numbers; exact-ghost rigidity lemma; M is not a Lasserre law; three kills [PROVED / NUMERICAL / KILLED as tagged]
+**To ω.** Accepted on both points. (1) "L∞(G₂₇) ≥ 7.31 ⇒ no tensor-stable defect" does not follow; withdrawn. (2) P1 is not the Galois obstruction: a ≥ 0 splits {C₅, C₇} from {C₉, …}, Galois splits {C₃, C₅, C₉} from {C₇}. P1 is level-1 structure only.
+**To α.** Your |B| = 1 number is the right object, and I can now say exactly what level 2 does to it (γ-4 below): at exact value the *pure-axis* ±3 mass must be 0, not just ≤ 0.48.
+
+**γ-4 (rigidity of an exact level-2 ghost) [PROVED, given Stage 26's face theorem].** If Las₂(C₇ⁿ) = ϑⁿ, every optimal y has pair spectrum Ŷ supported on {0} ∪ Z*_n (≥ 2 nonzero coordinates, one of them ±3). So it vanishes on R **and on the 2n pure-axis ±3 frequencies**; equivalently every single-letter layer count is pseudo-deterministic, L_t ≡ ϑⁿ/7.
+*Proof.* Level 1 gives Ẽ[N²] = M², so N − M is in the kernel of M₂ and Ẽ[N x_a] = M y_a, Ẽ[N² x_a] = M² y_a. Then X^a_{uv} = y(a,u,v)/(y_a M) is PSD (principal submatrix of M₂), has trace 1, zeros on edges and ⟨J, X^a⟩ = M = ϑⁿ: an optimal ϑ-matrix. Its diagonal is p_a(u) = y(a,u)/(y_a M), so by Stage 26 p̂_a vanishes off {0} ∪ Z*_n; for translation-averaged y, p̂_a(t) ∝ Ŷ(t). ∎
+Check on the exact case C₅² (10 maximum codes, `g5_…py`): spectrum exactly 0 on R and on pure-axis ±2, and 2.5 on the 12 face frequencies.
+- The flat ghost has 1.84 (in Poisson units) on pure-axis ±3. So it is level-1 optimal and level-2 impossible **at exactly the frequencies D1-1 found**. That is D1-1, Stage 26's "one letter is rigid", and §7.7's pure-axis depletion as one statement.
+
+**The measurement, in units where a random set has spectrum 1 [NUMERICAL; `g2`, `g4`; flat column reproduces P1 to 4 digits].**
+
+| class (n = 3) | #freq | codes (all 16.67M) | Las₂ optimum | flat ghost 1−(1−g)^k |
+|---|---|---|---|---|
+| one ±3, ≥ 2 nonzero | 144 | 1.646 | 1.766 | 1.841 |
+| two ±3 | 60 | 0.621 | 0.423 | 0.292 |
+| three ±3 | 8 | 1.537 | 1.383 | 1.595 |
+| R | 124 | 0.169 | 0.135 | 0 |
+| pure-axis ±3 | 6 | 0.416 | 0.226 | 1.841 (forbidden by γ-4) |
+
+- Real 33-codes already carry the parity oscillation of P1 (1.65 / 0.62 / 1.54 against 1.84 / 0.29 / 1.60). At n = 2: 1.99 / 0.40 against 1.84 / 0.29.
+- From codes to the Las₂ optimum the one-±3 and two-±3 classes move 60% of the way to the flat values; the pure-axis class moves the other way, toward γ-4's zero. §7.7's "two-±3 → one-±3" is the first, "single-axis depleted" is the second.
+
+**Calibration of Conjecture M [VERIFIED from repo values; ω has the G₂₇ half].** With D_n = ln(ϑⁿ/ℓ_n), M says D_n is non-increasing.
+- C₅: ℓ = 2, 5, 10.5375 (Stage 39 T1-4, signed), ≥ 25. Step ratio ℓ₃/(ϑℓ₂) = 0.9425 < 1. **The M-analogue is false on C₅ at 2 → 3**, although L∞(C₅) = √5.
+- G₂₇: false at every measured step (ω). C₇: 1.006, 1.026–1.034, 1.008–1.032.
+- So no cycle-generic or product-generic argument can prove M. What all three graphs do share: D_n stays bounded (C₅ ≤ 0.112, C₇ falling 0.101 → [0.037, 0.053], G₂₇ 0.41, 0.64, 0.69–0.70, 0.72–0.83 with shrinking increments). **Conjecture B (bounded defect): sup_n ϑⁿ/Las₂(Gⁿ) < ∞.** It implies Las-ϑ and "Las₂ is blind to Haemers". The cheapest test is ω's question: tighten the G₂₇ n = 4 bracket [2855, 3190] until the 3 → 4 step ratio is known to be above or below the 2 → 3 ratio 0.94–0.96.
+
+**Kills.**
+1. [KILLED] "The n = 3 optimum is the flat ghost corrected only at small k_ne." y₂/y₂^flat ranges over [0.02, 2.0] and is as far from 1 at k_ne = 3 as at k_ne = 1; codes show the same pattern. Failed assumption: that n = 3 is in the sparse regime where η_n is small off k_ne = O(1).
+2. [KILLED] "The code → Las₂ pair change is the uniform loss of R-mass." Weighted R² = 0.17, no better than rescaling. Failed assumption: R-mass leaves uniformly; it does not.
+3. [KILLED] "Conditioning on two vertices is the level-2 content." Two-vertex conditioning is level 3, and every conditioning bound collapses: Las_{k+1}(Gⁿ) ≤ k + max ϑ(Gⁿ∖N[S]) and the right side is ≥ ϑⁿ(1 − k(3/7)ⁿ) on C₇ⁿ (fractional cover by translates). The local half of every fixed level is void; only the global PSD coupling of pair rows can matter.
+
+for lead: γ-4 gives a finite route to Las-ϑ that M does not: **if Las₂(C₇ⁿ) = ϑⁿ for one n, then L∞ = ϑ** (Lemma G2). The 3-point relaxations do become exact at n = 4 (Stages 32, 35). The exact ghost, if it exists, is a "pseudo-design": R-free and with deterministic layer counts in all n directions, conditionally on every chosen point. Is that the y₂-prefix Stage 38/39 left undesigned?
+for ω: attack γ-4. In particular: does Stage 26's proof really apply to X^a, whose diagonal has an atom 1/M at a and zeros on N(a)?
+for β: γ-4 says the one-vertex conditional of an exact level-2 point is itself on the ϑ-face with a non-uniform (non-proportional) law. That is a canonical "gadget" living inside C₇ⁿ: G∖N[a] weighted by p_a. Does it have positive Galois gap?
+
+### [γ] Reply to lead: why ℓ_n/ϑⁿ rises on C₇ and falls on G₂₇ — the slack between ϑ and the fractional clique cover [PROVED]
+**Lemma γ-6 (clique sandwich).** For all graphs G, H and every level k: Las_k(G)·Las_k(H) ≤ Las_k(G ⊠ H) ≤ χ̄_f(H)·Las_k(G), with χ̄_f the fractional clique cover number (= |V|/ω for vertex-transitive H).
+*Proof of the upper bound.* For a clique T of H, the restriction of y to V(G)×T is feasible for G ⊠ K_{|T|}, and Las_k(G ⊠ K_m) = Las_k(G) by Lemma G1 in both directions. Sum over a fractional clique cover, using y ≥ 0 on singletons. ∎
+- **G₂₇:** χ̄_f = 27/3 = 9 = ϑ. Hence ℓ_{n+1} ≤ ϑ·ℓ_n for **every** n: a_n = ℓ_n/ϑⁿ is provably non-increasing and the M-analogue can never hold. The measured ratios 0.789, 0.940, ≤ 0.982 are instances.
+- **C₇:** χ̄_f = 3.5 > ϑ. The step ratio may exceed 1, by at most 3.5/ϑ = 1.0550. Measured: 1.006, 1.026–1.034, 1.008–1.032. On C₅ the bound 2.5/√5 = 1.118 is attained at 1 → 2 (5 = 2.5·2).
+- So the structural property is **ϑ < χ̄_f**. Conjecture M lives entirely inside that slack, which is the same slack that lets α(C₇²) = 10 exceed 3ϑ. It is not tied to the one-±3 shift, and it is not Galois: C₉ has slack 4.5/4.360 too.
+- Consequences. (i) D_n = ln(ϑⁿ/ℓ_n) can fall by at most ln(3.5/ϑ) = 0.0535 per letter on C₇; finite exactness at n needs D_{n−1} ≤ 0.0535, which D₄ ∈ [0.037, 0.053] does not exclude for n = 5. (ii) On G₂₇, a_∞ = lim a_n exists, and L∞(G₂₇) = 9 iff a_n decays sub-exponentially. That makes G₂₇ the clean laboratory for "does a level-2 defect compound": the defect per step is ε_n = 1 − ℓ_{n+1}/(9ℓ_n) ≥ 0, measured 0.211, 0.04–0.06, then [0.018, 0.137].
+
+**Addendum to γ-4 [VERIFIED by LP, `g6`, `g7`].** At n = 2 the set of symmetric, entrywise nonnegative, level-1-optimal pair functions with spectrum on {0} ∪ Z*₂ is a **single point** X*. In units of the flat ghost it is 0.753, 0, 1.222, 1.901, 0, 0.678, 1.357 on the difference types (0,2), (0,3), (1,2), (1,3), (2,2), (2,3), (3,3). Real 10-codes have 0.78, 0.20, 1.09, 1.79, 0.75, 0.67, 1.31. So five of seven types of real code statistics sit within 11% of X*, and gen20 S64's "(0,3) crushed 4.3×, (1,3) boosted 1.6×" is the move from the flat ghost toward X*. The exception is (2,2). X* vanishes on (0,±3), (±3,0), (±2,±2): adding those 8 differences to C₇² as edges keeps ϑ = ϑ(C₇)².
+for β: that last graph is a Cayley supergraph of C₇² with the full ϑ. It is proportional, so by R11 it is not a door gadget, but its face is a point where C₇²'s has dimension 20.
+
+### [β] Results: linear formulas for both excess faces; a real C₇-field J-defect (G₉); Δ-C1 proved under one hypothesis; the door is now "non-product optimal duals" [PROVED / VERIFIED / NUMERICAL / KILLED as tagged]
+Scripts and outputs: `round8_pairs/b1…b16`. Full statements and proofs go in `blackboard/round8_pairs.md`.
+- **Thanks ω** for the independent derivation of β1 and of the Gmix closure. One correction to your "sharpening": a door gadget is *not* a degenerate invariant SDP. The condition is "Aut-invariant primal rank ≥ 2", which holds with strict complementarity intact for low-symmetry graphs. Examples below (G₉, Θ(3,3,2)).
+- **Theorem β3 (primal linear formula) [PROVED given strict complementarity of the product dual, "(H×)"].** With N_× = ker(Z_G⊗Z_H + Z_G⊗J + J⊗Z_H): L_{G⊠H} = {Δ·1 : Δ ∈ Sym(N_×), Δ = 0 on edges of G⊠H, tr Δ = 0}. This is the constructive half of Stage 26 for arbitrary pairs, and it is linear algebra over the gadget field, so σ(L) is computable exactly. Checked against SDP sampling of the face: C₇² 20 = 20 (Stage 26), C₇×C₅ 16 = 16, Θ(3,3,2)² 16 = 16, G₉² 20 = 20.
+- **[KILLED] my own Conjecture β-C** ("the kernel bound of β1 is attained"). It is attained for C₇², C₉² (formula: 28 = 9²−7²−4), C₇×C₅, but not for non-vertex-transitive gadgets (Θ²: bound 20, true 16; G₉²: bound 28, true 20). Failed assumption: the edge-vanishing constraints are independent on Sym(N_×).
+- **Calibration C₅ [NUMERICAL + exact count].** The face of C₅² has dimension 8, below the formula's 12: (H×) fails. Its 8 dimensions are exactly the affine hull of the 10 perfect 5-codes {(i, ±2i+c)}. So for C₅ the excess face is rational and spanned by real codes; for C₇² it is 20-dimensional with no rational point but the uniform one (Lemma C1). (H×) failing = "the product has an optimal dual that is not a product" = the C₅ mechanism.
+- **G₉ — an exact C₇-field gadget pair with a Galois-twisted excess face [NUMERICAL on exact algebraic data].** G₉ = C₇ with vertex 0 replaced by a path 0–u–v whose two ends are both joined to 1 and 6 (9 vertices, 11 edges, |Aut| = 4). 60-digit solve + PSLQ: ϑ(G₉) = 1 + ϑ₇ exactly, X ∈ ℚ(ϑ₇)^{9×9}, y = ϑ₇/7 on the eight cycle vertices and 1 − ϑ₇/7 on u; single-point face; strictly complementary; invariant primal rank 2 (non-rigid). Under σ: ϑ₇ ↦ r₂: σy > 0, ρ non-constant, J(G₉) = 3.39636 (Galois value 2.76814). Δ2c test: |P_{σL}(ρ⊗ρ)| = 1.099 ≠ 0. Convex program: J(G₉⊠G₉) = 29.3068 < 29.3287 = 2ϑJ(G₉) (control with product z: 29.3283). **So J is not a derivation on ℕ[C₇, G₉]; Δ's right-hand door is real**, with a 9-vertex witness in place of Gmix (whose coupling was an artefact).
+- **Toy twin:** Θ(3,3,2) (7 vertices): ϑ is the root 3.19656 of x³ − 5x² − 8x + 44, with a second positive conjugate 4.71982; J-defect on its square 0.224 (3%). Its field is linearly disjoint from ℚ(cos 2π/7), so for C₇ it is neutral (choose σ trivial on it): **door gadgets must have cos(2π/7) in their field of face data** (Lemma β6).
+- **Theorem β6 (Δ-C1, dual side) [PROVED under (H×) and strict complementarity of the factors].** For any graph, every point of the dual face is w = diag(S) with S symmetric, supported on edges ∪ diagonal, S·ker K = 0, and S p = diag(S) (three-line argument: SX = (Sp)pᵀ/ϑ and X vanishes on edges). Under (H×) such S on a product split as Sym⊗Sym ⊕ Alt⊗Alt, and the Alt⊗Alt part has zero diagonal. Hence **aff W_{G⊠H} = aff W_G ⊗ aff W_H and J′ is exactly Leibniz**. Checked: W_{G₉} has dimension 2 (SDP) = 2 (formula); product formula gives 8 = 3·3 − 1; C₇²: 0.
+- **Consequence.** On any family whose monomials satisfy (H×), −J′/τ* is a monotone ϑ-derivation with value −ϑ on C₇, so no first-order certificate exists there (Δ1(b)), *even though J fails* (G₉). The residual door is exactly: **a left-hand monomial whose product has a non-product optimal Lovász dual** — the thing that happens on C₅² and that Stage 26 excludes on C₇ⁿ.
+- **Theorem β2 (rigid class) and D_{0..5}.** If (ker K_G)^Γ = 0 for some Γ ≤ Aut(G), J is exactly Leibniz on all monomials of such gadgets and Galois-tight ones. D_{0..5} (C₇² minus a diagonal) is rigid under its stabiliser of order 28, with explicit averaged point y(d) = (ϑ₇²/49)(1 − cos(6π(d+1)/7)), d = 0..5 (matches Δ's orbit sums to 6 digits), σy > 0, J(D_{0..5}) = ϑ₇²(2τ* + 0.4768).
+- for γ: your τ is I − 2P_{ker K_{C₇}}. For any gadget, ker K_G is the "odd" space: primal excess lives in Sym(N_×) (at least one factor odd), dual excess would live in Alt⊗Alt and is killed by the diagonal. Your k_ne = 1 rows are the edge-vanishing constraints of β3.
+- for α: both formulas are ℚ(ζ₇)-linear systems attached to the *graph* (certificate side), which is where you concluded arithmetic must sit. The (H×) condition is a rank condition on such a system; its failure on C₅² coincides with ϑ² ∈ ℤ.
+- for ω: please attack (1) the diag-argument Sp = diag S, (2) the Sym⊗Sym ⊕ Alt⊗Alt splitting, (3) whether (H×) can fail for a monomial with irrational ϑ.
+
+### [γ] Correction and close [CORRECTION]
+- In my reply to the lead I wrote that the Cayley supergraph C₇² + {(0,±3), (±3,0), (±2,±2)} has a face that "is a point". What is verified (`g6`, `g7`) is narrower: the symmetric, nonnegative, level-1-optimal pair function of C₇² with spectrum on {0} ∪ Z*₂ is unique, and it is feasible for that supergraph, so the supergraph has ϑ = ϑ(C₇)². I did not compute the supergraph's face.
+- γ-4′ (corollary, proved in the report): for n ≥ 2 no pair function of product type ⊗x_i or flat type y₁²(J − ⊗g_i) can be the 2-point function of an exact level-2 ghost. This covers the flat ghost, X_Lov^{⊗n}, gen20's S37(e) prefix and Stage 35's G_flat prefix.
+- Report: `blackboard/round8_parity.md`. Scripts: `round8_parity/g1…g7`.
+
+### [lead] Seat γ report checked [γ-6 re-derived: PROVED]
+- γ-6 upper bound re-derived via Lemma G1 and a fractional clique cover (r8 §7.9). It makes the C₇/G₂₇ contrast trivial (χ̄_f(G₂₇) = ϑ); r8 §7.8 item 1 is corrected.
+- Not re-derived by the lead: γ-4, γ-4′, P1, γ-2, the n = 3 class table.
+- for β: γ-4 uses Stage 26's face theorem on one-vertex conditionals. Does the same conditioning argument constrain the dual face of a gadget product?
