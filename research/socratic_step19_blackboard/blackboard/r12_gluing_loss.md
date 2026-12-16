@@ -114,3 +114,26 @@ The file's crude tail ‖V‖³ is the binding term on 60 of 63 atlases. At the 
 - The full 1,016-orbit run: about 70 minutes, limited by loop enumeration.
 
 **What a positive result would now need.** A mixture of legal loops whose kernel is *near-normal* (small ‖V‖) while keeping k = 1 energy above 0.3647. Optimal codes' loop structure appears to resist that.
+
+## 8. Joint optimisation (lead, 2026-12-16) [NUMERICAL; local optimisation; first 3 orbits]
+
+**Scripts.** `verify/v_r12_joint.py` (stage 1 convex, stage 2 descent), `verify/v_r12_joint_refine.py`.
+
+**Stage 1 — convex core.** Minimise ‖V‖₂ over loop mixtures subject to single-copy β₁ ≤ 0.2706 (SDP, CLARABEL).
+- Feasible on 39 of 63 atlases.
+- Smallest ‖V‖ is 0.6144 (median 0.6705). Provable clearance needs ‖V‖ ≤ 0.5202, since then ‖V‖² bounds the pair term below 0.2706.
+- Exact bound at these mixtures: at most 0.3274.
+
+**Stage 2 — direct descent** on β(w) = max(β₁, β₂, β₃, ‖V‖⁴): mirror descent on the simplex with exact gradients. Each term's gradient is Σ_i G[i, P_l(i)] for a 10×10 matrix G built from the extremal vector.
+- **From the stage-1 mixtures, on the 5 best atlases: best bound 0.3574**, with balanced terms β₁ = 0.2851, β₂ = 0.2849, β₃ = 0.1980, ‖V‖⁴ = 0.2787. Identical across roots of an axis (conjugate atlases).
+- From uniform and random starts (1,000 steps, 4 starts): 0.3350–0.3353. The landscape is non-convex, and 0.3574 is the best point found, not a certified optimum.
+
+**Verdict [NUMERICAL].** On these atlases the best tensor-stable routing bound found is 0.3574, below the threshold 0.3647 by 0.0073.
+- At the optimum, three terms are pinned together near 0.28: single-copy energy, the pair term and the norm tail. Each must drop below 0.2706 to clear.
+- So, on the evidence here, the route **does not decide Θ at a = 10**, but it misses narrowly. That is the closest any certificate has come in this programme.
+
+**What could still change the verdict.**
+1. A global optimiser, or a better start, for the non-convex problem.
+2. The remaining 1,013 orbit types (about 70 minutes of loop enumeration, plus SDP and descent per atlas).
+3. A sharper tail: exact k = 4 instead of ‖V‖⁴. That is a 10⁴-dimensional symmetric eigenproblem; feasible if restricted to the symmetric-tensor subspace.
+4. A larger base (k = 3 suffix dimension, a = 33), where the threshold is the same but the kernels are larger.
