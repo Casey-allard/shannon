@@ -27,6 +27,8 @@ The review was stopped by a usage limit. What this document rests on:
 | 17 Top-level docs, Lean, papers, searches | 17 | not yet read by the lead |
 | 18 Material outside the repo | — | **not read** |
 
+**Update 2026-12-16:** the lead has since read slices 01, 07, 11, 18 and slice 17's registry and chronicle directly; see `LEAD_READ_NOTES.md` (including the duplication table).
+
 So this is a partial master state. Anything not listed below may still be in the unread slices.
 
 ## 1. Certified state

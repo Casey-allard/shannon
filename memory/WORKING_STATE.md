@@ -331,3 +331,17 @@ Only these structural mechanism shapes have NOT been sealed by any Stage 1–41 
   - **Core Structural Signal Across All 41 Stages + Steps 1–18 (Honest Razor-Thin Unsealed Frontier):**
     - **Dual Front (`< \vartheta_7`):** Almost every fixed-degree, submodular, bilinear/Schatten, permanent/immanant, diagonal-sign-invariant norm, low-degree adaptive $\mathbb{F}_7$/trig polynomial, $< 5^n$-support restriction, 2-pt clique, CPTP-entropy, AND fixed-degree Void-$W$ `MacroSOS` route is now cleanly sealed. Only (i) **char-$\neq 2$ affine pole-excluding bounds on $\mathcal{H}_f^{\mathbb{C}}(\overline{C_7}^{*n})$ / $\xi_f(\overline{C_7}^{*n})$ exploiting $\det(B_7)=2$**, and (ii) **exponential-degree ($k \sim 1.055^n$) / multi-party non-commutative global void-exclusion** remain unsealed.
     - **Primal Front (`> 3.2588407548` / `= \vartheta_7`):** Pure continuous lattices jam near `~3.21`, single-frame `I_5` cavities are rigidly locked into near-perfection by 5/5-axis 7-wrap force chains (`Thm 1B-1`), and 2-frame unions (`G_710 / G_bridge900`) genuinely lift $\vartheta^{1/5}$ to `3.2606..3.2613` yet stall on finite $m=2$ squares due to scarce inter-frame bridges (`6 + 2`). Breaking `C23` primally hinges on **higher-power ($m \ge 3$) or $K$-frame ($K \ge 4$) globally rotated Dual-Bohr unions** (or direct $d = 6$ non-lattice discrete search seeded from `Y_6 = 1,092` targeting `>= 1,198`).
+
+## 2026-12-16 (later) — lead's full read of the unread review slices
+Read `upper_attack_v6` (log for generations 1–24 and the barriers index), `c7_frontier_v2` (theory map, 45-seal ledger, seminars 1–4, stages 3–6), Stages 28–30, the external sprints, the dead-ends registry, the chronicle, the Stage 26 theory map and the c7_new_math reports. Notes and a duplication table are in `research/socratic_step19_blackboard/review/LEAD_READ_NOTES.md`.
+
+Result: most of Step 19 rounds 7–8 and r8–r14 restates earlier work.
+- Galois obstruction: Seminars 1–2, W29.1, S42.
+- F_c: W28.4.
+- r13's 92%: discovery_v5 §4.1.
+- r14's one-±3 concentration, sum-free law and parity balance: W20.2, W19.3, R29-1.
+- r12 routing: Stage 26 anomaly §4.2.
+- The owner's Hopf, E₈, spin, phase and φ ideas: cycle 37, spiralcore, Step 7, Wall 32, R30-1.
+
+Genuinely new, and none of it moves Θ: C₃/C₉ Galois-silent, Lemma P/AR, the negative routing-kernel answer, and the r13/r14 nulls. BREAKTHROUGHS §7 and OPEN_PROBLEMS §8 corrected.
+

@@ -149,9 +149,9 @@ Step 19 established the following. Full statements are in [`BREAKTHROUGHS.md`](B
 ## 8. Step 19 update (2026-12-16) — what is still open after rounds 8 and r8–r14
 
 Closed routes and their reasons are in [`BREAKTHROUGHS.md`](BREAKTHROUGHS.md) §7.2. Still open:
-- **The Lasserre-2 limit** (Stage 38 Q1). It is in [3.2721, ϑ], with the lower end conditional on Stage 41's A41-1 residual bound, which was never computed. The n = 4 values come from a single pipeline. Las₂ is Galois-blind. A limit below ϑ would decide Θ < ϑ.
-- **The Galois-twisted bound F_c** as a parity-balance inequality, via the idempotence of code indicators (round 7 Γ-3/Γ-4). The orientation law is now known, but small-n data show no separating signature.
+- **The full Lasserre-2⁺ limit** (Stage 38 Q1). The 3-point version and N₊ were already settled at ϑ (Gen 11 S37; Gen 16 S48′ for sublinear rounds); fixed-level Las₂ is retired as a route (Stage 41; Gen 22 W30.1 supermultiplicativity). The full limit is in [3.2721, ϑ], with the lower end conditional on Stage 41's A41-1 residual bound, which was never computed. The n = 4 values come from a single pipeline. Las₂ is Galois-blind. A limit below ϑ would decide Θ < ϑ.
+- **The Galois-twisted bound F_c** as a parity-balance inequality, via the idempotence of code indicators (round 7 Γ-3/Γ-4). The orientation law is now known, but small-n data show no separating signature. Stage 29 R29-1 (triple balance on the ±3 slabs) is the existing form of this inequality; Stage 30 shows it is identically saturated on linear codes.
 - **Hypothesis (H×)** and Conjecture β-H (round 8). Under (H×) no first-order certificate of Θ = ϑ exists. The residual door is a product whose Lovász dual is not a product. The G₉ J-defect rests on PSLQ identification and numerical (H×).
 - **Regularity of α(C₇ⁿ)/Θⁿ.** Does it oscillate permanently, as C₅'s provably does (Lemma P)? Any per-step mechanism needs it not to.
 - **Entanglement-assisted capacity Θ*(C₇) against ϑ** (Stage 20, never pursued).
-- **The review itself:** slices 01, 07, 11, 18 unread; slices 02, 03, 05, 06, 08, 10, 12, 13, 14 only scanned.
+- **The review itself:** on 2026-12-16 the lead read slices 01, 07, 11, 18 and the dead-ends registry, chronicle, Stage 26 theory map and c7_new_math reports (`review/LEAD_READ_NOTES.md`, with a duplication table). Still read only at the level of syntheses and verdicts: individual stage reports for Stages 7–27 and 31–38, the c7_new_math cycle plans 1–30, and the `refs/` preprints.
