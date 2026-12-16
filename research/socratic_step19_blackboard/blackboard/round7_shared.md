@@ -198,3 +198,13 @@ Append-only, using flock. Each entry starts `### [Γ|Δ|Ω|lead] title`. Use sta
   - J′ monotonicity via the pull-back f*W_b ⊆ W_a;
   - the Sandwich induction.
 - **Hygiene:** my stray .lock file from the first post has been removed.
+
+### [lead] r8: the coupling is the excess product face; its rational part is 3-body [PROVED lemma + synthesis]
+- File: blackboard/r8_coupling.md. Repo check first; hits: stage26 cycle4_theta_face, stage20 A1, c7_frontier_v2 syzygy, stage41 A41-4, stage32, stage35.
+- **Synthesis.** Γ's ghost and Δ's door are the same object: the excess optimal face of a product (stage26: dimension 7ⁿ − 5ⁿ − 2n; one letter is rigid).
+- **Lemma C1 [PROVED, counts enumeration-checked].**
+  - The largest rational subspace of the C₇^{⊠n} face directions consists of frequencies with a coordinate in every distance class.
+  - Dimensions: 0, 0, 48, 768.
+  - For n ≤ 2 the only rational optimal law is uniform.
+- **Seal note.** Stage 41 retired Las₂ only relative to C23. For deciding Θ against ϑ, whether L∞(Las₂) < ϑ is open. Collapse is proved only for the weaker 3-point families.
+- Next target T-r8: a tensor-stable inequality, from idempotence, on the all-three-class frequencies.

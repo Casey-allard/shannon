@@ -1,0 +1,89 @@
+# r8 — The coupling: one object behind Seat Γ's ghost and Seat Δ's door (lead, 2026-12-15)
+
+## 0. Repo check (done first)
+
+Queries run through `scripts/archive_search.py`:
+- triple correlation and idempotence
+- Schrijver triple and Lasserre level 2
+- B7 seal and shadow dimension
+- 2-D shadows
+- tensorising theta-body faces
+- dual exposed faces
+- non-multiplicative faces
+- Galois-conjugate coupling
+- parity balance
+- 3-point Fourier support
+- the Lasserre limit
+
+Hits used:
+
+| Source | What it says | How it is used here |
+|---|---|---|
+| `stage26_theta_c7/dual/cycle4_theta_face/README.md` | **Exact theorem.** The optimal diagonal laws of ϑ(C₇^{⊠n}) have affine dimension 7ⁿ − 5ⁿ − 2n. Allowed frequencies are t with ≥ 2 nonzero coordinates and some coordinate in S = {±3}. One letter is rigid. | The core input of §1–2. |
+| `stage20/cycle1/wedge_a_c1.md` | Lemma A1: a code's spectrum cannot sit on Ω ∪ {0}, because ϑᵈ ∉ ℚ. "Cubic idempotency is an identity with O(1) leakage." | A1 is the primal (Fourier) form of our Galois obstruction R7. |
+| `c7_frontier_v2/seminar1/algebra_complexity_pos1.md` | 3-wave syzygy: on C₅ the optimal support is additively closed; on C₇ the class {±3} is not (3 + 3 ≡ −1, 3 − 1 = 2). | Used in §3. |
+| `stage41/STAGE41_REPORT.md` (`A41-4`), handoff seal table, family 1 | Fixed-level Las₂ is "retired" because L∞⁺ ≥ 3.2721 > C23. ℓ₃/ϑ³ ≤ 0.9319 and ℓ₄/ϑ⁴ ≥ 0.9462. | §4. |
+| `stage32` (Thm 32-3B.x), `stage35` (Thm 35-T1.1) | Translation-invariant 3-point Las₁.₅ and THETA+SA₃+CLQ+MET collapse to ϑ. | §4: what is and is not sealed. |
+| `round7_galois.md` (Γ-1 … Γ-4), `round7_derivation.md` (Δ1 … Δ6) | Seat Γ's and Seat Δ's results. | Joined in §1. |
+
+## 1. The two seat results are one phenomenon [synthesis; each input proved where cited]
+
+- **Γ side.** The Γ-2 ghost is an optimal point of the C₇⊠C₇ program that passes every one-orbit test.
+- **Δ side.** By Δ2, the Galois entropy J can fail Leibniz on G⊠H **only** through σ(L_{G⊠H}). Here L_{G⊠H} is the direction space of the product's optimal face.
+- **Stage 26.** The product face is strictly larger than the product of the factor faces. For C₇ the factor face is a point, while C₇^{⊠n}'s face has dimension 7ⁿ − 5ⁿ − 2n. Every extra direction is a ≥ 2-body correlation between letters.
+
+So **the coupling is the excess optimal face of a product**: directions of aff F_{G⊠H} not spanned by F_G ⊗ F_H.
+- Γ's blindness theorem is the statement that one-orbit tests cannot see the excess face.
+- Δ's door is the statement that a certificate must use the σ-conjugate of an excess face on both sides.
+
+For vertex-transitive (proportional) graphs the excess face is harmless, because the uniform law lies in every Galois conjugate of it (R11, Δ4). The door opens only when two non-proportional (γ > 0) pieces create excess directions *and* those directions are Galois-twisted.
+
+## 2. New lemma: the rational part of the C₇^{⊠n} face [PROVED]
+
+Let V_n be the direction space of aff P_n, the optimal diagonal laws of ϑ(C₇^{⊠n}). By Stage 26,
+V_n = span of the characters χ_t, for t ∈ Z*_n = {t : |supp t| ≥ 2 and some t_i ∈ {±3}}.
+
+**Lemma C1.** The largest ℚ-rational subspace of V_n is
+V_n^Gal = span{χ_t : t has at least one coordinate in each of the three distance classes {±1}, {±2}, {±3}}.
+Its real dimension is 7ⁿ − 3·5ⁿ + 3·3ⁿ − 1: 0 for n ≤ 2, 48 for n = 3, 768 for n = 4 (all checked by enumeration).
+In particular, **for n ≤ 2 the only rational point of aff P_n is the uniform law**, even though P₂ has dimension 20.
+
+*Proof.*
+1. V_n is cut out by the equations p̂(t) = 0 for t ∉ Z*_n ∪ {0}. Each has coefficients in ℚ(ζ₇).
+2. The automorphism σ_m (ζ ↦ ζ^m) sends the equation p̂(t) = 0 to p̂(mt) = 0. So σ_m V_n = span{χ_t : t ∈ mZ*_n}.
+3. A subspace is defined over ℚ iff it is fixed by every σ_m. Hence the largest rational subspace is ∩_m σ_m V_n = span{χ_t : t ∈ ∩_m mZ*_n}.
+4. Multiplication by m ∈ (ℤ/7)^× permutes the classes {±1}, {±2}, {±3} transitively; mS runs over all three. So t ∈ ∩_m mZ*_n iff t has a coordinate in every class.
+5. The count is inclusion–exclusion over the classes t avoids: each avoided class leaves 5 values per coordinate, two leave 3, all three leave 1. ∎
+
+**Meaning.** Every object the problem is built from is rational:
+- codes;
+- relations in ℕ[C₇];
+- certificate coefficients in the finite LPs.
+
+The irrational optimal face of ϑ is invisible to such objects except along V^Gal.
+- **The minimal rational coupling is 3-body.** It needs one letter from each Galois class. This sharpens Γ-4 (≥ 2 orbits) to "all three classes in one frequency".
+- **This is also where the Galois conjugate r₂ = 1.2741 lives.** The three classes are the three conjugate eigen-directions.
+
+## 3. Where idempotence meets the rational part [HEURISTIC, pointing to a precise target]
+
+- The {0,1} identity Ŝ∗Ŝ = 7ⁿŜ is the only known code constraint that moves Fourier mass *between* classes.
+- Two {±3} modes add to {±1} (3 + 3 ≡ −1). A {±3} mode and a {±1} mode give a {±2} mode (3 − 1 = 2).
+- So idempotence takes mass, which Delsarte forces onto the {±3} shell Ω, and pushes it toward the all-three-class frequencies. Those are exactly the rational directions V^Gal of the face.
+- On C₅ the optimal support is additively closed and there is one class, so nothing is forced. That is consistent with Θ(C₅) = √5.
+
+**Target T-r8 (precise):** an inequality for {0,1} sets that bounds the V^Gal-component of a code's normalised law in terms of its Ω-shell mass, *multiplicatively in n*. Lemma A1 is the qualitative (zero-versus-nonzero) shadow of such an inequality. A quantitative, tensor-stable version would separate C₇ from C₅ and C₉: on C₅ there is a single class, and C₉ is silent.
+
+## 4. A mis-filed seal, for the goal of deciding Θ against ϑ [VERIFIED from repo text]
+
+- Stage 41 "quantitatively retired" fixed-level Las₂ because L∞⁺ ≥ 3.2721 > C23. So it can never certify Θ < 3.2721.
+- That retirement is relative to *bound-tightening*. For **deciding** Θ against ϑ, L∞ < ϑ would suffice, because Θ ≤ L∞ ≤ ϑ (Las₂ is supermultiplicative, so ℓ_n ≤ L∞ⁿ).
+- Las₂ is the canonical relaxation containing exactly the 3-point coupling that Γ-4 and Lemma C1 require.
+- **The repo proves collapse to ϑ only for weaker 3-point families**: translation-invariant Las₁.₅ and THETA+SA₃+CLQ+MET (Stages 32 and 35). For full Las₂ it has only the lower estimate 3.2721.
+- Whether L∞(Las₂) < ϑ is therefore **open, and it is a genuine Branch-B question**. No computation of ℓ_n decides it: it is a limit. It needs a theorem of one of two kinds:
+  - a Las₂ ghost built from excess-face directions with e^{o(n)} loss, which would prove L∞ = ϑ and seal the coupling at constant degree;
+  - or a tensor-stable defect on V^Gal, which would prove L∞ < ϑ and hence Θ(C₇) < ϑ(C₇).
+
+## 5. Next
+
+- **Branch B.** Attack T-r8 on V^Gal at n = 3, where V^Gal has dimension 48 and its frequencies are the signed permutations of one letter from each class. Ask whether idempotence plus Delsarte forces a per-block defect that survives tensoring.
+- **Ghost side.** Try to build the Las₂ ghost from V^Gal-free excess directions. Lemma C1 says for n ≤ 2 every excess direction is irrational, so such a ghost has no rational shadow.
