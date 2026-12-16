@@ -37,3 +37,28 @@ Verified (`verify/v_lin_davenport.py`, `-W error`, exhaustive DFS plus 60-digit 
    - Prior work to build on: Cauchy–Davenport is already used in Stage 25 A1.0, Step 12 B3 and Step 15 15.3.
    - Test case: r = 5 (n = 13).
 3. **Decide r = 5 exactly** with an exhaustive search in this form: WLOG the first 5 terms are a basis; ±-sumsets as bitsets over 16,807; symmetry by signed permutations and ordering. It is a finite, decisive test of Conjecture L, not a lower-bound trophy. The project's earlier [13,8] searches were heuristic.
+
+## 5. Literature check (2026-12-16): negative
+Searched the following:
+- the plus-minus weighted Davenport constant: Marchan–Ordaz–Schmid 1308.3316; Marchan–Ordaz–Santos–Schmid 1407.1966 (coding links, but ±1 weights only for p = 3, where they equal full weights); Adhikari–Grynkiewicz–Sun 1003.2186; Balachandran–Mazumdar 1807.04112 / 1912.07509; recent Davenport papers through 2026-11;
+- dissociated sets and distinct subset sums: Lev–Yuster 1005.0155; Shkredov; Cambie–Gao–Kim–Liu 2308.03748;
+- limited-magnitude error codes: Ahlswede et al. cs/0607132; Kovačević 1706.04540; Deppe–Lebedev 2010.14257, which only notes that one case is Shannon's zero-error problem;
+- Hegedűs 1801.06384, whose bound gives only |H| ≤ 5ⁿ here.
+
+None gives D_±(ℤ_p^r) ≤ c·r with c < log₂p, and none links D_± to ϑ or Shannon capacity. So **for p = 7 the best known asymptotic bound is our Lovász one, 2.606r, and the exact values in §2 (r = 1, 2, 3, 4, 6, 8; and D_±(ℤ₅^r) = 2r+1) appear new to that literature.** This is not proof of novelty; a specialist (e.g. W. Schmid) would know.
+
+Two further equivalent names. "Edge-free" ⟺ "all 2ⁿ subset sums distinct" (dissociated), because differences of 0/1 vectors are exactly the −1/0/1 vectors. It is also ⟺ "the linear code detects every error of magnitude ≤ 1 in every position".
+
+## 6. Lovász in this language, and why Fourier certificates stop there
+- Let ν_g = δ₀ + t₁(δ_g + δ_{−g}), with t₁ = 1/(2cos π/7), and μ = ν_{g₁} ∗ … ∗ ν_{gₙ}.
+- Dissociated ⟹ μ(0) = 1. Moreover μ̂ = ∏(1 + 2t₁cos(2π⟨ξ, g_i⟩/7)) ≥ 0. Hence 1 = μ(0) ≥ μ̂(0)/7^r = ϑ̄ⁿ/7^r, which is Lovász. Writing out Σ_ξ μ̂(ξ) = 7^r is the Step 12 Core-Sum identity.
+- Block certificates: f on T₁^k with f(0) = 1 and f̂ ≥ 0, used tensorially. Their best value is ϑ(C̄₇^{⊠k}) = ϑ̄^k, so there is no gain. Signs of f off 0 are irrelevant, so Schrijver-type refinements also give nothing.
+- **Any improvement must use the fact that the frequencies ⟨ξ, g_i⟩ come from an r-dimensional subspace.** That is exactly the project's hole-graph / Edmonds-basis programme (Stage 31 onwards).
+
+## 7. Sumset-growth test (`verify/v_lin_sumset_growth.py`): the per-step Kneser route is dead
+- Random greedy maximal sequences reach the conjectured n = 5r/2 for r = 2, 3, 4 (5, 7 and 10 are attained).
+- Growth of Sₖ is about ×3 per step until Sₖ nears 7^r, then drops as low as ×1.001 during the final filling.
+- Slow steps are almost never periodic: 33 of 479 had a nonzero Kneser stabiliser.
+- So per-step growth bounds (Cauchy–Davenport per fibre, Kneser) cannot beat Lovász. The constraint lives in the end state.
+- With A the 2ⁿ subset sums, we need |A − A| ≤ 7^r. Lovász allows |A − A|/|A| down to (ϑ̄/2)ⁿ = 1.055ⁿ; Conjecture L says it is ≥ (7^{2/5}/2)ⁿ = 1.089ⁿ.
+- **This is a doubling problem for dissociated Hilbert cubes at exponential doubling.** It is the same object as Stage 29 Open Lemma S29-B2-Main (Branch-I PFR reduced to almost-injective mod-7 subset-sum maps). PFR-type theorems handle polynomial doubling, not exponential, which is why that lemma stayed open.
