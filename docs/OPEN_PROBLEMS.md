@@ -162,3 +162,14 @@ Closed routes and their reasons are in [`BREAKTHROUGHS.md`](BREAKTHROUGHS.md) §
   - See `research/socratic_step19_blackboard/blackboard/L1_linear_state.md`.
 - **Step 20 reduction (2026-12-16):** a proof of Θ < ϑ requires either a new asymptotic-spectrum point below ϑ on C₇, or an n-uniform level-≥2 SDP analysis beating the LP rate. For Θ = ϑ, only non-convex realizability conditions can separate; see the open question Q-Ψ. Files: `research/socratic_step20_theorists/`.
 
+
+
+## 9. Step 21 update (2026-12-16 evening) — closure & synthesis campaign
+
+Full detail: [`research/socratic_step21_breakthrough/STEP21_SYNTHESIS.md`](../research/socratic_step21_breakthrough/STEP21_SYNTHESIS.md).
+
+- **Q-Ψ is closed at the LP level: the D₇≀S_d-symmetrised Delsarte type-LP is strength-blind for d=1..12.** All 54 feasible cells have value ϑ^d; boundary T_max(d)=0,1,1,2,3,3,4,4,5,6,6,7, with exact rational Farkas infeasibility certificates for d=11 T=7 and d=12 T=8; C5 gate passes (d≤11). The literal "primal OA" strengthening was refuted; its correct projection form has the same row space. ⇒ no Delsarte-level marginal-realizability lever; growing-strength OA blueprint is LP-consistent.
+- **char-7 D1 at n=3: negative** (no char-7 rank rise at n=3; correct bracket [9.33651, 10.3939]); next test is the 7-integrality of Step 1's `O_idem(C7³) ≤ 35966/979` certificate.
+- **α(U_lowe_K6) is unresolved** (no 368; CP-SAT still running); **Face II level-3** first values exist but the G₂₇ control is not brute-forceable at n≥2.
+- **New candidate leads:** S1 weighted-pentagon fixed-type gap C(C5,p*)<λ(C5,p*) (→ Θ(C7)<ϑ via Thm D2); S2 tracial n=4 (Aitken 3.3126); S3 mixed Lovász–Motzkin Θ_mix(θ). New negative: Petz–Rényi θ_α≥ϑ for all α.
+- **Literature:** no new sub-ϑ claim; several routes retired (9th private pair; coordinate-view; EA θ_α sub-ϑ; free higher-order Delsarte lifting).

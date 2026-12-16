@@ -1,0 +1,1927 @@
+                                                                       The Lovász number is not alone:
+                                                  a continuum of Rényi points in the entanglement-assisted spectrum of graphs
+
+                                                                          Nidhal Mghirbi                Seth Douglas
+
+                                                                                         October 2026
+
+
+
+
+arXiv:2610.20775v1 [quant-ph] 14 Oct 2026
+                                                                                            Abstract
+                                                     Li and Zuiddam’s entanglement-assisted asymptotic spectrum of graphs consists of the
+                                                 normalized graph parameters that are additive under disjoint unions, multiplicative under strong
+                                                 products and monotone under entanglement-assisted cohomomorphisms; the entanglement-
+                                                 assisted Shannon capacity is their pointwise minimum. To our knowledge, the Lovász number
+                                                 ϑ was its only known element. We find a continuum of others.
+                                                     Three quantities of Duan and Winter, log2 ϑ, the minimal Holevo capacity Cmin and the
+                                                 logarithm of the no-signalling simulation cost Σ, are the smallest information radii of classical–
+                                                 quantum channels compatible with a graph, measured with Petz–Rényi divergences of orders 0,
+                                                 1 and 2. At order zero this is due to Schrijver (as credited by Dalai) and to Duan and Winter;
+                                                 at order one it is the min–max formula for the Holevo capacity. Interpolating in the order gives
+                                                 a family ϑα , 0 ≤ α ≤ 2, and we prove that every member lies in the spectrum. The main step,
+                                                 multiplicativity under strong products for channels that need not factor, follows from an exact
+                                                 nesting identity for compressions. Sandwiched Rényi radii of order β ∈ [1/2, ∞] give the same
+                                                 family, at α = 2 − 1/β.                                √
+                                                     On the five-cycle the family takes every value in [ 5, 5/2]. A Hilbert–Schmidt inequality for
+                                                 the pentagon gives Cmin (C5 ) = log2 (5/2), proving a conjecture of Duan and Winter. We also
+                                                 settle the two open links of their inequality chain: the graph-level no-signalling simulation rate
+                                                 always equals its single-letter value log2 Σ(G), and a 32-vertex graph from the Mermin–Peres
+                                                 magic square has Cmin < log2 Σ, certified in exact rational arithmetic. Finally, Σ never exceeds
+                                                 the projective rank of the complement; a rank inequality for the same square makes this strict
+                                                 on a 1440-vertex graph.
+
+
+                                            1    Introduction
+                                            Shannon’s zero-error capacity Θ(G) of a graph is notoriously hard to compute [Sha56]. Zuiddam
+                                            found a clean way to organize what we know about it [Zui19]. Consider every graph parameter
+                                            that adds under disjoint union, multiplies under the strong product, equals 1 on a single vertex
+                                            and respects the cohomomorphism preorder. These parameters form the asymptotic spectrum of
+                                            graphs, and Strassen’s duality theorem [Str88] says that Θ is their pointwise minimum. So every
+                                            spectral point is an upper bound on the Shannon capacity, and many of the classical upper bounds
+                                            turn out to be spectral points [Zui19]: the Lovász number [Lov79], the fractional Haemers bounds
+                                            [Hae79, Bla13, BC19], the complement of the projective rank [CMR+ 14, MR16], and the fractional
+                                            clique cover number. The ordinary spectrum is by now known to be uncountable [Vra21, Vra22].
+                                                Li and Zuiddam carried the theory over to quantum and entanglement-assisted communication
+                                            [LZ21]. With shared entanglement the preorder changes. Now G ≤∗ H means that, with the help
+                                            of an entangled state, one use of a channel with confusability graph H can do the job of one use of
+                                            a channel with confusability graph G. The duality survives: the entanglement-assisted Shannon
+
+                                                                                                 1
+capacity Θ∗ is the minimum over a new spectrum X(G, ≤∗ ), where G denotes the class of finite
+simple graphs. This spectrum has proved much harder to populate. Beigi and, independently,
+Duan, Severini and Winter had shown that Θ∗ ≤ ϑ [Bei10, DSW13], and Li and Zuiddam proved
+that ϑ itself lies in X(G, ≤∗ ), using the entanglement-assisted monotonicity of ϑ due to Cubitt et
+al. [CMR+ 14]. They found no other element. They also showed that the fractional clique cover
+number is not in the spectrum X(G, ≤q ) of the quantum preorder [LZ21, Theorem 22] (Theorem 21
+in arXiv:1810.00744v2). This point of the ordinary spectrum equals, by linear programming duality,
+the fractional packing number α∗ used below, and X(G, ≤q ) contains X(G, ≤∗ ), so it is not in
+X(G, ≤∗ ) either. And they suggested that the conjecture Θ∗ = ϑ might be proved by showing that
+ϑ is the least element of the spectrum, “or even the only point” [LZ21].
+     It is not the only point. This paper constructs a continuum of others.
+
+1.1    Three quantities, one family
+We start from a paper of Duan and Winter [DW16] on zero-error communication assisted by
+no-signalling correlations. For a confusability graph G they compare several numbers attached
+to the classical–quantum channels x 7→ ρx whose confusability graph is G. There is the Lovász
+number ϑ(G); Duan and Winter show that log2 ϑ(G) is the smallest no-signalling-assisted zero-error
+capacity of a channel compatible with G [DW16, Theorem 5]. There is Cmin (G), the infimum
+of the Holevo capacities of such channels, and Σ(G), the infimum over such channels of the
+semidefinite-programming value that governs their exact simulation with no-signalling assistance.
+They prove the chain
+                log2 ϑ(G) ≤ Cmin (G) ≤ S0,NS (G) ≤ log2 Σ(G) ≤ log2 α∗ (G),                      (1)
+where S0,NS is an asymptotic simulation cost and α∗ is Shannon’s fractional packing number [Sha56]
+(Section 2.2 has the definitions). By results of Cubitt, Leung, Matthews and Winter [CLMW11],
+among classical channels with confusability graph G the smallest asymptotic no-signalling-assisted
+zero-error capacity and the smallest asymptotic no-signalling-assisted simulation cost both equal
+log2 α∗ (G). This is how α∗ enters the chain [DW16, Section V].
+    Three of the quantities in (1), log2 ϑ, Cmin and log2 Σ, are really one quantity in disguise. Fix
+a channel compatible with G and a state σ. Measure the distance from each output ρx to σ with
+the Petz–Rényi divergence Dα and take the worst case. This worst case, maxx Dα (ρx ∥σ), is an
+order-α information radius. Minimizing it over channels and centers gives a graph parameter:
+                       log2 ϑα (G) = inf      max Dα (ρx ∥σ),     0 ≤ α ≤ 2.                     (2)
+                                     (ρx ), σ x∈V (G)
+
+Then
+                               ϑ0 = ϑ,       ϑ1 = 2Cmin ,    ϑ2 = Σ.                             (3)
+The first is a theorem of Dalai, who credits it to Schrijver [Dal13b, Theorem 8]. Duan and Winter
+prove it in the proof of their Theorem 5, by purifying the center [DW16, Section V], and the case of
+a pure center with general projections is due to Cabello, Severini and Winter [CSW10]; Dalai and
+Winter note the observations of Schrijver and of Duan and Winter [DW17]. The middle identity is
+the familiar min–max formula for the Holevo capacity [OPW97, SW01]; the third is elementary
+once the right formula is in place (Proposition 3.3). So the three Duan–Winter quantities are
+samples, at orders 0, 1 and 2, of one monotone family α 7→ ϑα (G), which is nondecreasing on [0, 2]
+and continuous on [0, 1) (Propositions 3.3 and 3.4). This also explains why they come in the order
+they do, since Dα is nondecreasing in α.
+   What happens in between?
+
+                                                    2
+1.2    Results
+Theorem A (every order up to two is a spectral point). For every α ∈ [0, 2], the graph parameter
+ϑα belongs to the entanglement-assisted asymptotic spectrum X(G, ≤∗ ).
+   For α = 0, where ϑ0 = ϑ, membership is due to Li and Zuiddam [LZ21]. The cases α > 0 are
+new.
+   Normalization and additivity are routine. Monotonicity under ≤∗ is a data-processing argument,
+and it is why our argument stops at order two: above order two, Petz divergences no longer satisfy
+data processing (Remark 4.8). The real work is multiplicativity, ϑα (G ⊠ H) = ϑα (G)ϑα (H). One
+inequality follows by tensoring witnesses. The other has to control representations of G ⊠ H
+that are not tensor products, and there is no reason to expect a near-optimal representation of a
+product to factor. Section 4 handles this with an exact nesting identity for the compressions that
+appear in the projection formula (11).
+   Are the new points actually new? The pentagon answers this.
+Theorem B (the pentagon). For 12 ≤ α ≤ 2 we have ϑα (C5 ) = 52 . For 0 ≤ α ≤ 12 , writing
+p = 1/(1 − α) ∈ [1, 2],
+                           √ !p−1
+                      √       5                               5 √
+                                                                               
+                        5            ≤ ϑα (C5 ) ≤ min           , 5 · 5(p−1)/2 .                      (4)
+                            2                                 2
+                                                               √
+The map α 7→ ϑα (C5 ) is continuous and carries [0, 12 ] onto [ 5, 52 ]. In particular X(G, ≤∗ ) contains
+continuum many distinct points of the form ϑα .
+    Figure 1 shows what we know about the pentagon curve. Since ϑ1 (C5 ) = ϑ2 (C5 ) = 5/2,
+Theorem B gives the values of Cmin and Σ on the pentagon. That is precisely what Duan and
+Winter conjectured after their Hadamard-graph example, two paragraphs after the chain (1),
+where they note that a rigorous proof “has so far eluded” them [DW16, Eq. (54), which is (53) in
+arXiv:1409.3426v3, and the discussion after it].
+                                                                    √
+Corollary (the Duan–Winter pentagon conjecture). log2 5 < Cmin (C5 ) = S0,NS (C5 ) =
+log2 Σ(C5 ) = log2 α∗ (C5 ) = log2 52 .
+                           √
+    The values ϑ(C5 ) = 5 [Lov79] and α∗ (C5 ) = 52 [Sha56] are classical, and the upper bounds
+on Cmin (C5 ), S0,NS (C5 ) and log2 Σ(C5 ) are Duan and Winter’s chain (1). What is new is the lower
+bound Cmin (C5 ) ≥ log2 52 .
+    The pentagon cannot tell order one from order two. A different graph can.
+Theorem C (order one is not order two). There is a graph G32 on 32 vertices, built from the
+Mermin–Peres magic square, such that
+
+                       2Cmin (G32 ) ≤ 6.186983 . . . < 6.194232 . . . ≤ Σ(G32 ).
+
+Both outer bounds are certified by exact rational data. In particular ϑ1 ̸= ϑ2 .
+    In exact form, the two certified bounds are
+                                 32329248967670751   93824992214030
+                2Cmin (G32 ) ≤                     <                ≤ Σ(G32 ),
+                                 5225365592240894    15147154828811
+the reciprocals of the rationals in (14). For this graph ϑ(G32 ) = 6 and α∗ (G32 ) = 32
+                                                                                     5 , so both
+bounds lie well inside the interval [ϑ, α ] of the Duan–Winter chain (Section 6).
+                                         ∗
+
+
+
+                                                   3
+                                                                                                    2Cmin           Σ
+                         5
+                         2
+                                    umbrella
+                                                          the curve lies
+                                                       in the shaded band
+                        2.4
+             ϑα (C5 )                                                                                 flat at 52
+                                                                                                    (Theorem 5.2)
+
+                        2.3                                         interpolation bound
+                        √
+                            5                  √
+                                    ϑ(C5 ) =       5 α ≈ 0.122
+                                0          0.1            0.2       0.3        0.4           1        1             2
+                                                                                             2
+                                                                                          order α
+
+Figure 1: Bounds on α 7→ ϑα (C5 ). The horizontal scale changes at α = 12 . On [ 12 , 2] the curve
+is exactly 52 , which gives Cmin (C5 ) = log2 52 and Σ(C5 ) = 52 . On [0, 12 ] it is continuous and
+nondecreasing and lies between the interpolation lower bound (blue) and the minimum of 52 and
+the Lovász-umbrella bound obtained from the limiting handle center (orange); where this minimum
+is 52 it is drawn dashed, since there it is only an upper bound. The umbrella bound is better than
+2 only for α < 1 − ln 5/(2 ln 2 ) ≈ 0.122; the crossing of these upper bounds does not by itself
+5                               5
+
+identify a transition in the exact graph value. Crosses: numerical upper bounds from explicit
+witnesses, the umbrella vectors of Fig. 4(b) with the faithful center (1 − x)|c⟩⟨c| + x2 (I − |c⟩⟨c|)
+and x optimized at each order (verification script pentagon_numerical_bounds.py; see Data
+and code availability). They improve on the limiting handle center only slightly, for example
+2.44084 < 2.44521 at α = 0.1, and they stay below 52 until α ≈ 0.128. Continuity and the endpoint
+         √
+values 5 and 52 force the curve through every value in between.
+
+
+    Order two also has a natural upper bound of its own. Every d/r-representation of the
+complementary graph G, in the sense of Mančinska and Roberson [MR16], is a flat witness for G,
+so Σ(G) ≤ ξf (G), where ξf is the projective rank (Section 7). The graph parameter G 7→ ξf (G)
+lies in Li and Zuiddam’s spectrum for the quantum preorder, and whether it lies in X(G, ≤∗ ) is
+open [LZ21]. The two sides agree on the pentagon and on Duan and Winter’s Hadamard example,
+and if they agreed on every graph, Theorem A would settle that question. They do not.
+
+Theorem D (order two is not the projective rank). There is a graph G1440 on 1440 vertices, built
+from the same magic square, such that
+                                       215940                                     14172
+          Σ(G1440 ) ≤                         = 240.2002 . . . < 240.2033 . . . =
+                                                                                                  
+                                                                                        ≤ ξf G1440 .
+                                         899                                        59
+   The upper bound is an explicit order-two witness: the magic-square representation with a
+center tilted slightly toward one of its vectors. The lower bound is a rank inequality for the magic
+square that holds in every dimension (Lemma 7.3); both bounds are proved by hand.
+
+1.3   A taste of the method: the pentagon
+Given the projection formula of Section 3, the pentagon conjecture has a short proof. Label C5 by
+Z5 with i ∼ i ± 1. In a representation of the pentagon, non-neighbours get orthogonal projections:
+
+
+                                                                       4
+Pi Pi+2 = 0 for all i. At order α = 12 , the formula of Section 3 for ϑα becomes
+                                    1
+                                         = sup min ∥Px σ 1/2 Px ∥22 ,
+                                 ϑ1/2 (G) (Px ), σ x
+
+the supremum running over representations (Px ) of G and faithful states σ. Now the one inequality
+we need: for every representation of C5 and every matrix X,
+
+                                             ∥Pi XPi ∥22 ≤ 2 ∥X∥22 .                                 (5)
+                                      X
+
+                                      i∈Z5
+
+The reason is local. The two neighbours i − 1 and i + 1 of a vertex are not adjacent to each
+other, so Pi−1 + Pi+1 is again a projection. Seen from inside Pi , the sum of all five projections
+is therefore at most twice the identity (Lemma 5.1). Put X = σ 1/2 . The right side of (5) is
+2 Tr σ = 2, so some vertex has ∥Pi σ 1/2 Pi ∥22 ≤ 2/5, and ϑ1/2 (C5 ) ≥ 5/2. Since ϑα is nondecreasing
+in α (Proposition 3.3(ii)), the same bound holds for ϑ1 = 2Cmin and for ϑ2 = Σ.
+    The matching upper bound is the obvious classical channel: input i produces a uniformly
+random element of {i, i + 1}. Its Holevo capacity is log2 5 − 1 = log2 52 , and T = 12 I dominates every
+output with Tr T = 52 . Duan and Winter’s chain (1) squeezes S0,NS in between, and α∗ (C5 ) = 52 is
+classical [Sha56]. Besides Lemma 5.1, the argument uses the projection formula, the identities
+ϑ1 = 2Cmin and ϑ2 = Σ of Proposition 3.3(i) (the first is the radius formula for the Holevo capacity)
+and monotonicity in α.
+
+1.4   What is new
+New points in the entanglement-assisted spectrum. To our knowledge, the parameters ϑα
+with α > 0 are the first elements of X(G, ≤∗ ) other than ϑ. Of the two routes to Θ∗ = ϑ that Li
+and Zuiddam suggested [LZ21], Theorems A and B rule out the stronger one, which was to show
+that ϑ is the only point. They say nothing about whether ϑ is the least point. Every ϑα dominates
+ϑ, so the bound Θ∗ ≤ ϑ is not improved and the conjecture Θ∗ = ϑ is untouched. A continuum
+with the same values on C5 was already available in the ordinary asymptotic spectrum. Vrana’s
+log-convex interpolation [Vra21] between ϑ and a fractional Haemers bound, whose value on C5 is
+2 [BC19, Proposition    4], evaluates the vertex-transitive graph C5 log-affinely [Vra22, Section 5], so
+5
+                       √
+its values on C5 fill [ 5, 52 ]. What is new here is that the points ϑα lie in the entanglement-assisted
+spectrum X(G, ≤∗ ).
+
+Multiplicativity for joint representations. Duan and Winter proved that Σ is multiplicative
+for two fixed cq-graphs [DW16, Proposition 18]. Applied to representations of G ⊠ H that are
+tensor products, their result gives the order-two identity of Theorem 4.1 for the infimum restricted
+to such representations. Theorem 4.1 proves the graph-level identity without that restriction, at
+every order in [0, 2]; it does not recover their statement for fixed cq-graphs. At the two lower
+endpoints the graph-level identity is known: order zero is Lovász’s multiplicativity of ϑ [Lov79], and
+order one is Duan and Winter’s additivity of Cmin under the strong product [DW16, Lemma 23].
+Every order in (0, 1) ∪ (1, 2] is new, and order two is the one with an operational consequence.
+There it gives a single-letter formula,
+
+                                        S0,NS (G) = log2 Σ(G),
+
+for graph-level asymptotic no-signalling simulation: at each block length n one may use any
+channel compatible with G⊠n , and such a channel may correlate the n uses. Duan and Winter
+
+                                                     5
+remarked that this identity “may be true”, and that proving it requires the additivity of log Σ
+under the strong product, which they describe as unknown [DW16, Section V]. In their concluding
+section they list this graph-level simulation cost as open [DW16, Section VII]. For a fixed cq-graph
+they had already shown that the asymptotic cost is single-letter [DW16, Proposition 18 and
+Theorem 19]. At the level of confusability graphs, Theorem 4.1 reduces asymptotic no-signalling
+simulation to a one-shot problem. Their general problem, for non-commutative bipartite graphs
+that are not cq-graphs, is not addressed here.
+
+The Duan–Winter chain, link by link. With (3) in hand, every link of (1) can now be
+decided (Fig. 2). Duan and Winter showed that the last link can be strict. They conjectured that
+the first is strict on the pentagon, which is the corollary above. They left open whether either of
+the two middle links can be strict, and remarked that the third might be an equality. It is always
+an equality, by multiplicativity at order two (Theorem 4.1 and Remark 4.2). The second can be
+strict (Theorem C). For a fixed cq-graph with two non-orthogonal pure outputs, Duan and Winter
+had already shown the corresponding fixed-channel inequalities to be strict [DW16, Section IV.D];
+what is new is a separation of the graph-level quantities. They also wrote that “it seems that Σ(G)
+and 2Cmin (G) are two new interesting, multiplicative graph parameters, different from both ϑ(G)
+and α∗ (G)” [DW16, Section VII]. For 2Cmin multiplicativity is their Lemma 23, and Theorem 4.1
+gives it for Σ. Their Hadamard-graph example already separates both parameters from α∗ , and
+the pentagon separates both from ϑ.
+
+One family instead of three numbers. Duan and Winter already wrote log2 Σ as a conditional
+min-entropy [DW16, Theorem 2], which is a max-relative-entropy radius. What seems to be new is
+that, once one minimizes over states supported in a fixed projection, this radius coincides with the
+Petz radius of order two. All three quantities then sit in a single monotone family. The sandwiched
+Rényi graph radii give this entire family as well: for 12 ≤ β ≤ ∞, ϑeβ = ϑ2−1/β (Proposition 3.5).
+Thus the sandwiched family runs from ϑ at β = 12 , through 2Cmin at β = 1, to Σ at β = ∞, and
+gives the same spectral points. The equality is between optimized graph radii, not divergences
+of fixed pairs of states. The picture has a useful by-product: every ϑα lies between ϑ and α∗
+(Proposition 3.3). At orders 0, 1 and 2 these bounds follow from Duan and Winter’s chain; at
+other orders they follow from the chain together with monotonicity in α, and flat witnesses give
+the upper bound directly. So the family collapses to a single value on graphs with ϑ = α∗ , perfect
+graphs among them, and it can only separate points on graphs with ϑ < α∗ .
+
+Order two is not the projective rank. Flat witnesses built from d/r-representations of
+the complement give Σ(G) ≤ ξf (G), with equality whenever ϑ = α∗ , on C5 and on Duan and
+Winter’s Hadamard example. To our knowledge, neither this inequality nor the question of equality
+appears in earlier work. Had equality held for every graph, Theorem A would have placed ξf (G)
+in X(G, ≤∗ ), which Li and Zuiddam leave open [LZ21, after Proposition 24]. Theorem D closes
+that route, and since ϑα ≤ Σ for α ≤ 2 it does so for every member of the family; it does not
+decide the question. The lower bound on ξf uses no certificate. It is one linear inequality between
+the normalized ranks of a representation of the 24-vertex graph built from the magic square, tight
+on the magic-square representation itself, and its proof is a robust form of the anticommutation
+relations that every operator solution of the magic square obeys [Ji13, Lemma 6]: up to errors
+controlled by the defects of the representation, cell observables in different rows and columns
+anticommute, which forces their traces to be small. Rank-counting lower bounds on the projective
+
+
+
+                                                 6
+         order α = 0          order α = 1           asymptotic           order α = 2            LP bound
+           log2 ϑ      ≤        Cmin         ≤          S0,NS      ≤       log2 Σ        ≤      log2 α∗
+
+                   strict on C5         can be strict        always equal           can be strict
+                conjectured by DW;       open in DW;          open in DW;           shown by DW
+                proved here, Thm B       G32 , Thm C        Thm 4.1 at α = 2
+
+
+       C5 : 1.161               1.322                   1.322              1.322                    1.322
+      G32 :   ·               ≤ 2.6293              ≥ 2.6309              ≥ 2.6309                    ·
+
+Figure 2: The Duan–Winter chain (1) after this paper. The three quantities in the first four
+columns that carry an order are the members α = 0, 1, 2 of one monotone family. The last column
+is Shannon’s fractional packing (LP) bound [Sha56]. Shaded boxes record the status of each link;
+teal marks what is new here. The bottom rows give values in bits (dots are values we do not need).
+
+
+rank have been used before, with spectral input [WE19]; we know of no lower bound of this
+contextual kind.
+
+1.5    Related work
+Dalai showed that the Lovász bound and the sphere-packing bound for classical–quantum channels
+are both information radii of Csiszár type [Csi95] built from Rényi divergences [Dal13a, Dal13b].
+At the level of graphs he considered the order-zero radius ϑsp , the minimum over projector
+representations (Ux ) of G and density operators F of maxx log(1/ Tr Ux F ), and proved that it
+equals log ϑ(G), a theorem he credits to Schrijver [Dal13b, Theorem 8]. This is our identity ϑ0 = ϑ.
+Duan and Winter prove it as well, by purifying the center in the proof of their Theorem 5 [DW16,
+Section V]; the case of a pure center with general projections is due to Cabello, Severini and Winter
+[CSW10], and Dalai and Winter note the observations of Schrijver and of Duan and Winter [DW17].
+The family ϑα continues this graph-level order-zero radius to all orders 0 ≤ α ≤ 2. For a fixed
+cq-channel, Duan and Winter already express their quantities as radii: the no-signalling-assisted
+zero-error capacity of their Theorem 4 is the order-zero radius (by the minimax formula in their
+proof of Theorem 5), the simulation cost of their Theorem 2 is given by a conditional min-entropy,
+that is, by a max-relative-entropy radius, and the Holevo capacity is the relative-entropy radius
+[DW16]. What is new here is the graph-level family at every order in [0, 2] and the identification
+of its order-two member with a Petz radius.
+    Recent work concerns related channel quantities. Non-signalling-assisted simulation cannot
+increase the Rényi capacity of a classical channel, at any order. This follows from the data-
+processing inequality for channel divergences under non-signalling maps of Oufkir, Yao and Berta
+[OYB26, Lemma 24] (Lemma 25 in arXiv:2509.15200v1), and Shariat, Hoogsteder-Riera and
+Tomamichel give an alternative variational proof that works directly with the information-radius
+form of the capacity [SHRT26]. This is a channel-level classical analogue of our monotonicity step
+(Theorem 4.7). Concurrently, Cheng and Berta show that the Petz–Rényi channel information of
+quantum-input channels can be strictly superadditive for every α ∈ [ 12 , 1) [CB26]. This does not
+conflict with Theorem 4.1, which concerns classical-input families and covers arbitrary, possibly
+entangled, joint representations of G ⊠ H. Petz radii of a fixed cq-channel also have an operational
+meaning: Petz–Rényi capacities of Csiszár type determine the error exponent of coding assisted
+by activated no-signalling correlations [OTB26].
+
+
+                                                        7
+    In the ordinary spectrum, continua arise in a different way. Vrana’s probabilistic refinement
+makes the ordinary spectrum log-convex in a suitable sense [Vra21], and so interpolating between
+two known points produces new ones. We do not know whether an analogue holds for ≤∗ . Section 8
+gives a heuristic reason why, even if it does, ϑ1 should not be an interpolation between ϑ and
+Σ. The quantum preorder ≤q relates fewer pairs of graphs than ≤∗ (G ≤q H implies G ≤∗ H),
+so monotonicity under ≤q is the weaker requirement and X(G, ≤q ) contains X(G, ≤∗ ). Li and
+Zuiddam place the fractional real and complex Haemers bounds and the complement of the
+projective rank in X(G, ≤q ) [LZ21, Theorem 22], and Gao, Gribling and Li place a tracial Haemers
+bound in the asymptotic spectrum for the commuting-operator version of the quantum preorder
+[GGL22]. To our knowledge none of these is known to be monotone under ≤∗ ; for the Haemers
+bounds and the projective rank, Li and Zuiddam state this explicitly [LZ21]. Finally, Vrana studied
+which points of the ordinary spectrum extend to non-commutative graphs [Vra22]. We stay with
+classical graphs throughout.
+
+Organization. Section 2 fixes conventions. Section 3 rewrites ϑα in terms of projections and
+proves the basic properties of the family. Section 4 proves Theorem A. Section 5 treats the
+pentagon and the Duan–Winter chain, Section 6 separates orders one and two, and Section 7
+separates order two from the projective rank. Open problems are collected in Section 8. The
+appendices contain the certificate format and a few routine proofs.
+
+
+2     Setup
+    Conventions
+ • Graphs are finite and simple, and they are read as confusability graphs: x ∼ y means that inputs x
+   and y may be confused. We write x ≃ y for “x = y or x ∼ y”.
+ • Distinct non-adjacent vertices must be told apart, so they are represented by orthogonal objects.
+   This is Lovász’s original orientation [Lov79]. Li and Zuiddam express the same relations through
+   graph complements.
+ • G ⊔ H is the disjoint union and G ⊠ H the strong product, where (x, y) ≃ (x′ , y ′ ) if and only if
+   x ≃ x′ and y ≃ y ′ . K0 is the null graph, with no vertices, K1 is a single vertex, Kn is the edgeless
+   graph on n vertices (a noiseless channel with n inputs), and C5 is the pentagon.
+ • Logarithms are to base two unless written ln. Hilbert spaces are finite-dimensional, of arbitrary
+   dimension. A state is faithful if it is invertible. Πρ is the support projection of ρ.
+
+
+2.1    Representations and Rényi radii
+Definition 2.1. A representation of G is a family (Px )x∈V (G) of nonzero orthogonal projections
+on a Hilbert space such that Px Py = 0 whenever x ̸= y are non-adjacent. A family of states (ρx )
+is compatible with G if its supports form a representation.
+
+    A compatible family is the same thing as a classical–quantum channel x 7→ ρx whose con-
+fusability graph is contained in G: two inputs can only be confused if they are adjacent. Extra
+orthogonality between adjacent vertices is allowed. Duan and Winter optimize over the same class
+of channels. Readers who prefer channels whose confusability graph is exactly G lose nothing,
+because each of the infima (6)–(8) below is the same for both classes (Lemma B.1).
+
+
+
+
+                                                    8
+   For a state ρ and a faithful state σ, the Petz–Rényi divergence of order α ∈ (0, 1) ∪ (1, 2] is
+                                                    1
+                                    Dα (ρ∥σ) =         log Tr ρα σ 1−α .
+                                                   α−1
+At α = 1 it is the relative entropy D(ρ∥σ), and at α = 0 it is D0 (ρ∥σ) = − log Tr Πρ σ. If σ is a
+state that is not faithful but supp ρ ⊆ supp σ, the same formulas are used with all powers and
+logarithms of σ taken on its support; Lemma 4.6 uses this convention. We use four standard facts
+[Pet86, Tom16]. The divergence is nonnegative and vanishes at ρ = σ. It is additive under tensor
+products. It is nondecreasing in α. And it satisfies data processing for every α ∈ [0, 2].
+
+Definition 2.2. For a graph G and α ∈ [0, 2], define ϑα (G) by
+                            n                                                       o
+            log ϑα (G) = inf max Dα (ρx ∥σ) : (ρx ) compatible with G, σ faithful ,              (6)
+                                x
+
+where the states live on a common Hilbert space of any finite dimension. For the null graph we set
+ϑα (K0 ) = 0.
+
+    Nothing changes if singular centers are allowed with the usual support conventions: mix a
+singular center with a little of the maximally mixed state and let the weight go to zero.
+
+2.2   The Duan–Winter quantities
+Duan and Winter attach the following quantities to a graph [DW16]. The minimal Holevo capacity
+is                                              h X          X            i
+                  Cmin (G) =       inf     max S        px ρx −    px S(ρx ) .             (7)
+                                (ρx ) compatible    p
+                                                            x              x
+
+The no-signalling simulation cost is
+
+                     Σ(G) = inf Tr T : T ≥ ρx for all x, (ρx ) compatible .                      (8)
+                                 
+
+
+Duan and Winter show that min{Tr T : T ≥ ρx ∀x} is the real SDP value governing exact
+simulation of the channel x 7→ ρx with no-signalling assistance. For a fixed channel, the literal
+one-shot noiseless message alphabet has size equal to the ceiling of this SDP value; the ceiling
+disappears after division by block length. At graph level, Σ(G) is an infimum over compatible
+channels and is not known to be attained. Thus log Σ(G) is the infimum of the corresponding
+single-letter SDP costs. Tensoring witnesses shows that Σ is submultiplicative under ⊠, so the
+regularization
+                                                  1
+                                 S0,NS (G) = lim log Σ(G⊠n )
+                                             n→∞ n
+
+exists. This is Duan and Winter’s graph-level asymptotic simulation cost. Finally, α∗ (G) is
+Shannon’s fractional packing number [Sha56]: the largest x vx over v ≥ 0 with x∈C vx ≤ 1 for
+                                                         P                      P
+
+every clique C. By LP duality it is also the smallest C wC over w ≥ 0 with C∋x wC ≥ 1 for
+                                                     P                         P
+
+every vertex x.
+
+2.3   The entanglement-assisted spectrum
+We use the entanglement-assisted cohomomorphism preorder of Li and Zuiddam [LZ21], which
+comes from the entanglement-assisted homomorphisms of Cubitt et al. [CMR+ 14]. In confusability
+
+
+                                                        9
+language, G ≤∗ H means that there are a state ω and positive semidefinite operators ωgh (g ∈ V (G),
+h ∈ V (H)) with
+
+                      ωgh = ω   for every g,                                                        (9)
+              X
+
+            h∈V (H)
+                       ′
+                ωgh ωgh′ = 0    whenever g ̸= g ′ are non-adjacent in G and h ≃ h′ in H.           (10)
+
+Lemma B.2 derives (9)–(10) from Li and Zuiddam’s definition, which is phrased with graph
+complements. Here is the operational picture. Alice and Bob share a pure entangled state, and ω is
+Bob’s half of it. To send g, Alice measures her half with a measurement that depends on g, obtains
+an outcome h, and sends h through a channel with confusability graph H. Her measurement
+steers Bob’s half to ωgh (unnormalized), and (9) says that Bob’s marginal does not depend on g.
+Suppose g and g ′ must be told apart but the channel might confuse h with h′ . Then (10) lets Bob
+tell them apart anyway, by measuring his own half. So G ≤∗ H says that, with entanglement, one
+use of an H-channel does everything one use of a G-channel does. For example, Kn ≤∗ G says
+that n messages can be sent without error over one use of G.
+
+Definition 2.3. The entanglement-assisted asymptotic spectrum X(G, ≤∗ ) is the set of maps ϕ
+from finite graphs to [0, ∞) such that
+
+ ϕ(G ⊔ H) = ϕ(G) + ϕ(H),            ϕ(G ⊠ H) = ϕ(G)ϕ(H),         ϕ(K1 ) = 1,     G ≤∗ H ⇒ ϕ(G) ≤ ϕ(H).
+
+    Li and Zuiddam show that Θ∗ (G) = minϕ∈X(G,≤∗ ) ϕ(G), and that ϑ ∈ X(G, ≤∗ ) [LZ21].
+
+
+3     Power compressions and the shape of the family
+The definition (6) optimizes over states. It is much easier to work with projections, and the tool
+for this is the following compression.
+
+3.1   From states to projections
+Let P ̸= 0 be a projection, let σ be positive definite (usually a faithful state, but Lemma 3.6 also
+compresses unnormalized operators), and let s ∈ [−1, 1]. On ran P define
+
+                                (P σ s P )1/s ,       s ̸= 0,
+                                (
+                Ks (σ, P ) =                                      Zs (σ, P ) = Tr Ks (σ, P ),
+                                exp P (ln σ)P ,       s = 0,
+                                                
+
+
+extended by zero off ran P . We call Ks the power compression of σ to P and Zs its weight. Four
+values of s recur. Z1 = Tr P σ is the plain weight. Z1/2 = ∥P σ 1/2 P ∥22 is a Hilbert–Schmidt weight.
+Z0 is a Gibbs weight. And Z−1 = Tr(P σ −1 P )−1 is the trace of the shorted operator σ/P , the
+largest positive operator below σ with range in ran P [AT75]. All the weights are homogeneous of
+degree one: Ks (cσ, P ) = c Ks (σ, P ) for c > 0.
+
+Proposition 3.1 (supported minimization). Let 0 ≤ α ≤ 2 and s = 1 − α. Then
+
+                                      min         Dα (ρ∥σ) = − log Zs (σ, P ),
+                                ρ: supp ρ⊆ran P
+
+and the minimum is attained at ρ = Ks (σ, P )/Zs (σ, P ).
+
+
+                                                       10
+Proof. For ρ supported in P we have Tr ρα σ s = Tr ρα A with A = P σ s P , and Zs = Tr A1/s when
+s ̸= 0.
+     Case 0 < α < 1. Here s ∈ (0, 1). Hölder’s inequality for Schatten norms gives Tr ρα A ≤
+∥ρ ∥1/α ∥A∥1/s = (Tr A1/s )s . Since α − 1 < 0, this becomes Dα (ρ∥σ) ≥ α−1
+   α                                                                             s
+                                                                                     log Zs = − log Zs ,
+with equality at ρ ∝ A . 1/s
+
+     Case 1 < α ≤ 2. Now s ∈ [−1, 0) and A is positive definite on ran P . Write A = k ak |ek ⟩⟨ek |
+                                                                                            P
+
+and qk = ⟨ek |ρ|ek ⟩, a probability vector. Convexity of t 7→ tα gives ⟨ek |ρα |ek ⟩ ≥ qkα , so Tr ρα A ≥
+   k ak qk . By Hölder,
+P        α
+
+                                                                   1/α X
+                                        −1/α                                 1/s (α−1)/α
+                                                    X                           
+                                 1/α
+                      1=
+                           X
+                                ak qk ak        ≤         ak qkα             ak             ,
+                            k                        k                  k
+
+                                                    1/s
+using −1/(α − 1) = 1/s. Hence Tr ρα A ≥ ( k ak )s = Zss , and dividing the logarithm by α − 1 > 0
+                                             P
+                                                                            1/s
+gives Dα ≥ − log Zs . Equality holds when ρ is diagonal in (ek ) with qk ∝ ak , that is, at ρ ∝ A1/s .
+    Case α = 1. On ran P we have ln K0 = P (ln σ)P , so Tr ρ ln σ = Tr ρ ln(K0 /Z0 ) + ln Z0 and
+D(ρ∥σ) = D(ρ∥K0 /Z0 ) − log Z0 ≥ − log Z0 .
+    Case α = 0. Tr Πρ σ ≤ Tr P σ = Z1 , with equality whenever ρ has full support in ran P .
+
+   The minimizers for different vertices have the supports we prescribe, so they form a compatible
+family whenever the projections form a representation. Conversely, the supports of any compatible
+family form a representation. This proves the projection formula:
+                                   1
+                                       = sup min Z1−α (σ, Px ),                                     (11)
+                                 ϑα (G) (Px ), σ x∈V (G)
+
+with the supremum over representations of G and faithful states σ on the same space.
+
+3.2    Endpoints, flat witnesses and a sandwich
+Some witnesses have the same radius at every order. Call a pair (ρ, σ) flat if σ commutes with a
+projection Π and ρ = Πσ/ Tr Πσ.
+
+Lemma 3.2 (flat witnesses). If (ρ, σ) is flat, then Dα (ρ∥σ) = − log Tr Πσ for every α ∈ [0, 2].
+
+Proof. With c = Tr Πσ we get Tr ρα σ 1−α = c−α Tr Πσ = c1−α , which gives the claim for α ̸= 0, 1.
+The two remaining orders are direct.
+
+Proposition 3.3. For every graph G:
+
+  (i) ϑ0 (G) = ϑ(G) [Dal13b, Theorem 8], [DW16, proof of Theorem 5], ϑ1 (G) = 2Cmin (G) [OPW97,
+      SW01] and ϑ2 (G) = Σ(G);
+ (ii) α 7→ ϑα (G) is nondecreasing on [0, 2] (immediate from the monotonicity of Dα in α [Tom16]);
+ (iii) ϑ(G) ≤ ϑα (G) ≤ α∗ (G) for every α ∈ [0, 2]; at α ∈ {0, 1, 2} these bounds follow from Duan
+       and Winter’s chain (1) [DW16].
+
+Proof. (i) Order zero. This is Dalai’s Theorem 8, which he credits to Schrijver [Dal13b]. Duan
+and Winter give the same purification argument in the proof of their Theorem 5 [DW16, Sec-
+tion V], and for a pure center the passage from projections to vectors is the argument of Cabello,
+Severini and Winter [CSW10, proof of Eq. (6)]. We include the short argument in our notation.
+
+
+                                                     11
+By (11), 1/ϑ0 (G) = sup minx Tr Px σ. Lovász’s definition of ϑ through the value of an orthonormal
+representation reads 1/ϑ(G) = sup minx |⟨c, ux ⟩|2 over orthonormal representations (ux ) of G and
+unit vectors c [Lov79, Section II]. Lovász uses real vectors, but complex ones give the same value:
+rephase each ux so that ⟨c, ux ⟩ ≥ 0, and then realify, v 7→ (Re v, Im v), which preserves unit length,
+orthogonality and the values ⟨c, ux ⟩. A vector representation is a projection representation with
+Px = |ux ⟩⟨ux |, and a faithful approximation of |c⟩⟨c| gives ϑ0 ≤ ϑ. Conversely, purify σ to a unit
+vector c ∈ H ⊗ H′ and put ux ∝ (Px ⊗ I)c. Non-adjacent vertices get orthogonal vectors, and
+|⟨c, ux ⟩|2 = Tr Px σ, so ϑ ≤ ϑ0 .
+     Order one. For each compatible family, the Holevo capacity equals the relative-entropy radius
+minσ maxx D(ρx ∥σ) [OPW97, SW01]. Taking the infimum over families gives ϑ1 = 2Cmin .
+     Order two. By (11), 1/ϑ2 = sup minx Tr σ/Px . Given a compatible family and T ≥ ρx with
+t = Tr T , put σ = T /t, regularized if needed. Each ρx /t lies below σ with range in ran Px , so
+Tr σ/Px ≥ 1/t. Hence ϑ2 ≤ Σ. Conversely, if Tr σ/Px ≥ c for all x, the states ρx = σ/Px / Tr σ/Px
+are compatible and all lie below T = σ/c, whose trace is 1/c. Hence Σ ≤ ϑ2 .
+    (ii) Dα is nondecreasing in α for each pair of states, and infima preserve this.
+    (iii) The lower bound follows from (i) and (ii). The upper bound also follows from (i), (ii)
+and (1), since ϑα ≤ ϑ2 = Σ ≤ α∗ ; flat witnesses give it directly. Take a fractional clique cover w
+with C wC = α∗ (G), and work on the space spanned by orthonormal vectors |C⟩, one for each
+       P
+
+clique with wC > 0. Put σ = C wC |C⟩⟨C|/α∗ (G) and let Πx project onto the cliques containing
+                                  P
+
+x. Non-adjacent vertices share no clique, so the flat states ρx = Πx σ/    Tr Πx σ are compatible. By
+Lemma 3.2 their radius at every order is maxx log α (G)/ C∋x wC ≤ log α∗ (G).
+                                                        ∗      P         
+
+
+    Two consequences are worth stating. First, if ϑ(G) = α∗ (G), the whole family collapses on
+G. This happens for every perfect graph. Second, if some flat witness is optimal for ϑ1 (G), then
+ϑ1 (G) = ϑ2 (G), because the flat radius does not depend on the order. On the pentagon, this is
+exactly what happens (Section 5).
+
+3.3   Continuity
+Proposition 3.4. For every graph G, the map α 7→ ϑα (G) is continuous on [0, 1).
+    Right continuity comes from fixing a near-optimal witness. Left continuity comes from a
+                    α(1−β)
+comparison Dα ≤ β(1−α)     Dβ for β < α < 1, whose constant does not depend on the states or the
+dimension. The details are in Appendix B.1. The right-continuity argument works at every order
+in [0, 2), so the map is right-continuous on [0, 2). Left continuity at orders in [1, 2] is not proved
+here, except on the pentagon, where the map is constant on [ 12 , 2] (Theorem 5.2).
+
+3.4   Sandwiched radii give the same family
+The Petz divergence is not the only quantum Rényi divergence. For β ∈ [ 12 , 1) ∪ (1, ∞) the
+sandwiched Rényi divergence [MLDS+ 13, WWY14] is
+                                             1         1−β    1−β β
+                              e β (ρ∥σ) =
+                              D                 log Tr σ 2β ρ σ 2β    ,
+                                            β−1
+with the relative entropy D
+                          e 1 = D at order one and the max-relative entropy D e ∞ (ρ∥σ) = log min{λ :
+ρ ≤ λσ} at order infinity. This family satisfies data processing throughout [ 12 , ∞] [FL13, Bei13].
+Define ϑeβ (G) by (6) with D  e β in place of Dα , using the same compatible families and faithful
+centers, and set ϑβ (K0 ) = 0. On this full range it gives exactly the Petz family, with a change of
+                  e
+order.
+
+                                                  12
+Proposition 3.5 (sandwiched radii). For every graph G and every β ∈ [ 21 , ∞],
+
+                                              ϑeβ (G) = ϑ2−1/β (G),
+with 2 − 1/∞ = 2. In particular,
+                     ϑe1/2 = ϑ,        ϑe2/3 = ϑ1/2 ,            ϑe1 = 2Cmin ,      ϑe∞ = Σ.
+Proof. Put s = (1 − β)/β ∈ [−1, 1], with s = −1 at β = ∞, so the corresponding Petz order is
+α = 1 − s = 2 − 1/β. As in the proof of (11), it suffices to show that for a projection P ̸= 0 and a
+faithful state σ,
+                                 min      e β (ρ∥σ) = − log Zs (σ, P ),
+                                          D                                                     (12)
+                              ρ: supp ρ⊆ran P
+with a minimizer faithful on ran P . All inverses and compressed powers below are taken on ran P .
+   Case 12 ≤ β < 1. Here s ∈ (0, 1]. Put A = P σ s P > 0 on ran P and X = A1/2 ρA1/2 . The
+constraint on ρ becomes X ≥ 0, Tr A−1 X = 1. The map V = σ s/2 P A−1/2 : ran P → H is an
+isometry, and
+                                        σ s/2 ρσ s/2 = V XV ∗ .
+Consequently the sandwiched moment is Tr X β . Pinch X in an orthonormal eigenbasis (ei ) of A,
+obtaining Y . Pinching preserves Tr A−1 X and cannot decrease Tr X β : it is an average of unitary
+conjugations, and X 7→ Tr X β is concave for 0 < β < 1. Writing Aei = ai ei and ⟨ei , Y ei ⟩ = ai qi ,
+we have qi ≥ 0 and i qi = 1. Scalar Hölder with conjugate exponents 1/β and 1/(1 − β) gives
+                    P
+
+                                                                  β/(1−β) 1−β
+                                       X β β                X           
+                  Tr X β ≤ Tr Y β =           ai qi ≤            ai              = Zs (σ, P )1−β .
+                                         i                   i
+                                                                      1/s
+Equality holds at ρ = A1/s /Zs = Ks /Zs : then qi = ai /Zs and X is already diagonal in (ei ).
+Since β − 1 < 0, maximizing the moment minimizes the divergence, giving (12). At β = 12 this
+directly reads − log Z1 (σ, P ) = − log Tr P σ; no limiting argument is needed.
+    Case β = 1. This is Proposition 3.1 at order one, with minimizer K0 /Z0 .
+    Case 1 < β < ∞. Put θ = (β − 1)/β ∈ (0, 1), so s = −θ, and let A = P σ −θ P , which is
+positive definite on ran P , and X = A1/2 ρA1/2 . The operator σ −θ/2 ρ σ −θ/2 has the same nonzero
+eigenvalues as ρ1/2 σ −θ ρ1/2 = ρ1/2 Aρ1/2 , and hence as X, so the sandwiched moment is Tr X β .
+Since Tr A−1 X = Tr ρ = 1, Hölder’s inequality with the conjugate exponents β and β/(β −1) = 1/θ
+gives
+                                                           1/β         θ
+                            1 ≤ ∥X∥β ∥A−1 ∥1/θ = Tr X β         Tr A−1/θ .
+Here A−1/θ = (P σ −θ P )1/(−θ) = K−θ (σ, P ), so Tr X β ≥ Z−θ (σ, P )−(β−1) , which is the lower bound
+in (12). At ρ = K−θ /Z−θ we get X ∝ A1−1/θ , so X β ∝ A−1/θ = (A−1 )1/θ , which is the equality
+case of Hölder’s inequality.
+    Case β = ∞. The condition ρ ≤ λσ for a state supported in ran P says that ρ/λ lies below σ
+with range in ran P , so 1/λ ≤ Tr σ/P = Z−1 (σ, P ), with equality at ρ = σ/P / Tr σ/P = K−1 /Z−1 .
+    In every case Ks /Zs is faithful on ran P . Thus the minimizing states retain the prescribed
+supports, and for a graph with at least one vertex the same argument as in (11) yields
+                                   1                                           1
+                                       = sup min Zs (σ, Px ) =                       .
+                             ϑe (G)
+                               β             (Px ), σ   x                   ϑ1−s (G)
+The null graph follows from the conventions. These identities hold in each fixed dimension before
+optimizing over representations and centers; no exchange of an order limit with an unbounded-
+dimension infimum is used.
+
+                                                            13
+    Thus the sandwiched radii on [ 12 , ∞] give exactly the Petz family on [0, 2], from the Lovász
+number to the no-signalling simulation cost. By Theorem A, every ϑeβ in this range is a point
+of X(G, ≤∗ ), and the two families give the same set of spectral points. This is an identity of
+optimized graph radii after reparameterization, not an identity between the two divergences for
+arbitrary fixed states. For a pure state ψ = |ϕ⟩⟨ϕ| and a faithful state σ the two divergences
+do agree: D  e β (ψ∥σ) = D
+                            2−1/β (ψ∥σ) for every β ∈ [ 2 , ∞]. Indeed, for β ̸= 1, ∞ the operator
+                                                        1
+                                                             β
+σ (1−β)/2β ψ σ (1−β)/2β has rank one, so both sides equal β−1  log⟨ϕ|σ (1−β)/β |ϕ⟩; at β = 1 both are
+the relative entropy, and at β = ∞ both equal log⟨ϕ|σ −1 |ϕ⟩. Proposition 3.5 is the corresponding
+statement for optimized radii, where the optimal states need not be pure. At β = ∞ the identity
+ϑe∞ = Σ is Duan and Winter’s conditional min-entropy formula [DW16, Theorem 2], written as a
+max-relative-entropy radius and optimized over compatible channels.
+
+3.5   The tower identity
+The key algebraic fact is that compressing in two steps is the same as compressing in one.
+
+Lemma 3.6 (tower identity). Let P ≤ Q be projections and s ∈ [−1, 1]. Compute the outer
+compression below inside ran Q, where Ks (σ, Q) is faithful. Then
+
+                                   Ks Ks (σ, Q), P = Ks (σ, P ).
+                                                   
+
+
+Consequently, if z = Zs (σ, Q), then Zs Ks (σ, Q)/z, P = Zs (σ, P )/z.
+                                                       
+
+
+Proof. For s ̸= 0, the s-th power of Ks (σ, Q) inside ran Q is Qσ s Q, and compressing further to
+P ≤ Q gives P σ s P . For s = 0 the same computation works with logarithms. The second statement
+follows from homogeneity.
+
+
+4     Every order up to two is a spectral point
+We need four properties: normalization, additivity under ⊔, multiplicativity under ⊠, and mono-
+tonicity under ≤∗ . Normalization is immediate. On K1 the divergence is nonnegative and vanishes
+at ρ = σ, so ϑα (K1 ) = 1. The product is the heart of the matter, so we start there.
+
+4.1   Products
+Here is the idea (Fig. 3). Take any representation (Pxy ) of G ⊠ H and group its projections by
+the first coordinate. The ranges in row x span a subspace, with projection Sx . If x and x′ are
+distinguishable in G, then every cell of row x is distinguishable from every cell of row x′ , so
+Sx ⊥ Sx′ and the rows represent G. Inside one row, the cells represent H. All that is missing is a
+way to split the weight of a cell into a row part and a within-row part. The tower identity does
+exactly this.
+
+Theorem 4.1 (products). For 0 ≤ α ≤ 2 and all graphs G, H,
+
+                                   ϑα (G ⊠ H) = ϑα (G) ϑα (H).
+
+Proof. If either graph is the null graph both sides vanish, so assume that both have vertices and
+put s = 1 − α.
+
+
+
+                                                 14
+                y1       y2        y3          y4                          compress to Sx
+                                                                      σ                        Ks (σ, Sx )
+        x1    Px1 y1    Px1 y2   P x1 y 3    P x1 y 4   Sx1
+                                                                                                       compress to
+        x2    Px2 y1    Px2 y2   P x2 y 3    P x2 y 4   Sx2        compress to Pxy                     Pxy ≤ Sx
+                                                                           directly
+
+        x3    Px3 y1    Px3 y2   P x3 y 3    P x3 y 4   Sx3                                   Ks (σ, Pxy )
+
+          Distinguishable rows are orthogonal: (Sx ) repre-           Both routes agree (Lemma 3.6).
+          sents G.                                                    With σx = Ks (σ, Sx )/zx this
+          Within one row, (Pxy )y represents H.                     reads Zs (σx , Pxy ) = Zs (σ, Pxy )/zx .
+
+
+Figure 3: The proof of Theorem 4.1. Left: a representation of G ⊠ H that need not be a tensor
+product, organized by rows. Right: the tower identity lets each row be analysed with its own
+reduced center, so the weight of a cell factors into a G-part zx and an H-part.
+
+
+    For “≤”, take witnesses (ρx ), σ for G and (τy ), ω for H. If (x, y) and (x′ , y ′ ) are distinct and
+non-adjacent in G ⊠ H, then x, x′ are distinct and non-adjacent in G or y, y ′ are in H. In either
+case (ρx ⊗ τy )(ρx′ ⊗ τy′ ) = 0. Since Dα is additive under tensor products, radii add.
+    For “≥”, let (Pxy ) represent G ⊠ H, let σ be faithful, and suppose Zs (σ, Pxy ) ≥ c > 0 for every
+pair (x, y). Let Sx be the projection onto y ran Pxy , and put zx = Zs (σ, Sx ).
+                                             P
+
+    The rows represent G. If x ̸= x′ are non-adjacent in G, every pair (x, y), (x′ , y ′ ) is distinct and
+non-adjacent in G ⊠ H, so Pxy Px′ y′ = 0 and hence Sx Sx′ = 0.
+    Each row represents H. Fix x. If y ̸= y ′ are non-adjacent in H, then (x, y) and (x, y ′ ) are
+non-adjacent, so (Pxy )y represents H on ran Sx . Use the faithful state σx = Ks (σ, Sx )/zx on
+ran Sx as center. By Lemma 3.6, Zs (σx , Pxy ) = Zs (σ, Pxy )/zx ≥ c/zx for every y. The projection
+formula (11) for H gives c/zx ≤ 1/ϑα (H), that is, zx ≥ c ϑα (H).
+    Combine. Apply (11) for G to (Sx ) and σ: c ϑα (H) ≤ minx zx ≤ 1/ϑα (G). So c ≤
+1/(ϑα (G)ϑα (H)) for every admissible c, and taking the supremum gives
+                                                 1             1
+                                                       ≤               .
+                                            ϑα (G ⊠ H)   ϑα (G) ϑα (H)
+
+Remark 4.2. At α = 0 and α = 1, Theorem 4.1 recovers the multiplicativity of ϑ [Lov79] and
+Duan and Winter’s additivity of Cmin [DW16, Lemma 23]. At α = 2 it says Σ(G⊠H) = Σ(G)Σ(H).
+Hence S0,NS (G) = log Σ(G): regularizing the graph-level value log Σ(G), an infimum of one-shot
+SDP costs, does not change it. Their fixed-cq-graph multiplicativity [DW16, Proposition 18]
+gives this identity only for the infimum restricted to product representations Pxy = Px ⊗ Qy .
+Theorem 4.1 removes that restriction, but it does not recover their statement for fixed cq-graphs.
+
+4.2    Disjoint unions
+Two small lemmas do the work. The first rewrites a divergence after compressing the center. The
+second says that the weights of orthogonal blocks never add up to more than one.
+
+Lemma 4.3 (compression identity). Let Q ̸= 0 be a projection, s = 1 − α ∈ [−1, 1], and
+σQ = Ks (σ, Q)/Zs (σ, Q). Every state ρ supported in ran Q satisfies
+
+                                    Dα (ρ∥σ) = Dα (ρ∥σQ ) − log Zs (σ, Q).
+
+
+                                                              15
+Proof. For α ∈/ {0, 1}, substitute Qσ s Q = Zss σQ
+                                                 s into the Petz moment. For α = 1 use Q(ln σ)Q =
+
+ln σQ + (ln Z0 )Q on ran Q, and for α = 0 use QσQ = Z1 σQ .
+
+Lemma 4.4 (orthogonal blocks). If Q1 , . . . , Qm are mutually orthogonal nonzero projections, σ
+is a faithful state and s ∈ [−1, 1], then j Zs (σ, Qj ) ≤ 1.
+                                         P
+
+
+   The proof is a one-line application of Jensen’s inequality (Appendix B.2).
+
+Theorem 4.5 (disjoint unions). For 0 ≤ α ≤ 2, ϑα (G ⊔ H) = ϑα (G) + ϑα (H).
+
+Proof. Assume that neither graph is the null graph. For “≤”, put witnesses for G and H with
+radii at most log a and log b on orthogonal summands, and use the center (aσG ⊕ bσH )/(a + b).
+Compressing this center to the first summand gives weight a/(a + b) and reduced center σG , so by
+Lemma 4.3 every G-state has radius at most log a + log a+b  a = log(a + b). The same holds for H.
+   For “≥”, take a compatible family of G ⊔ H with center σ and radius at most R. Let QG and
+QH project onto the spans of the supports of the two subfamilies. Cross pairs are non-adjacent,
+so QG QH = 0. By Lemma 4.3, the G-states have radius at most R + log Zs (σ, QG ) around
+σQG , so ϑα (G) ≤ 2R Zs (σ, QG ). Likewise ϑα (H) ≤ 2R Zs (σ, QH ). Add the two bounds and apply
+Lemma 4.4.
+
+   In particular ϑα (Kn ) = n.
+
+4.3   Entanglement-assisted monotonicity
+The proof follows the protocol described after (10). Bob ends up holding his share of the
+entanglement together with the channel output. If τh is the output for h, his joint state given g is
+  h ωg ⊗ τh . These joint states form a new channel for G, and the only question is whether its
+P h
+
+radius can be larger than the old one. It cannot. The joint state is a flagged mixture with the flag
+discarded, and discarding the flag is data processing.
+
+Lemma 4.6 (flagged mixtures). Let ωh ≥ 0 with h ωh = ω and Tr ω = 1, let τh be states and let
+                                                        P
+
+σ be faithful. If Dα (τh ∥σ) ≤ R whenever ωh ̸= 0, then for 0 ≤ α ≤ 2
+                                       X                     
+                                  Dα         ωh ⊗ τ h     ω ⊗ σ ≤ R.
+                                         h
+
+Proof. Add a classical flag and compare Ω = h |h⟩⟨h| ⊗ ωh ⊗ τh with Ω′ = h |h⟩⟨h| ⊗ ωh ⊗ σ; the
+                                                 P                             P
+
+support of Ω lies in that of Ω′ . The Petz moment splits over the flag, and the ωh factors cancel:
+
+                  Tr Ωα Ω′1−α =       wh Tr τhα σ 1−α ,     wh = Tr ωh ,   h wh = 1.
+                                  X                                        P
+
+                                  h
+
+For 0 < α < 1 each term satisfies Tr τhα σ 1−α ≥ 2(α−1)R , so the average does too and Dα (Ω∥Ω′ ) ≤ R.
+For 1 < α ≤ 2 all inequalities reverse and the conclusion is the same. At α = 1 the divergence is
+the w-average of the D(τh ∥σ), and at α = 0 we get Tr ΠΩ Ω′ = h wh Tr Πτh σ ≥ 2−R . Tracing out
+                                                                   P
+
+the flag maps Ω 7→ h ωh ⊗ τh and Ω′ 7→ ω ⊗ σ, and Petz divergences of order α ∈ [0, 2] do not
+                    P
+
+increase under partial traces [Pet86, Tom16].
+
+Theorem 4.7 (entanglement-assisted monotonicity). If G ≤∗ H, then ϑα (G) ≤ ϑα (H) for every
+α ∈ [0, 2].
+
+
+
+                                                     16
+Proof. If G is the null graph there is nothing to prove, and otherwise (9) forces H to have a vertex.
+Take ω, ωgh as in (9)–(10), restricted to supp ω, and a compatible family (τh ) for H with faithful
+center σ and radius at most R. Define
+
+                                          τg′ =                       σ ′ = ω ⊗ σ.
+                                                  X
+                                                       ωgh ⊗ τh ,
+                                                   h
+                                                                                                         ′
+Each τg′ has trace Tr ω = 1. If g ̸= g ′ are non-adjacent, every term of τg′ τg′ ′ = h,h′ ωgh ωgh′ ⊗ τh τh′
+                                                                                                     P
+
+vanishes. When h ≃ h′ this is (10). Otherwise h, h′ are distinct and non-adjacent in H, and then
+τh τh′ = 0. So (τg′ ) is compatible with G, and Lemma 4.6 bounds its radius around σ ′ by R.
+
+Proof of Theorem A. Normalization was noted at the start of the section. Additivity is Theo-
+rem 4.5, multiplicativity is Theorem 4.1, and monotonicity is Theorem 4.7. At α = 0 these are
+properties of ϑ, and membership of ϑ in X(G, ≤∗ ) is Li and Zuiddam’s theorem [LZ21], whose
+monotonicity step is due to Cubitt et al. [CMR+ 14].
+
+Remark 4.8 (orders above two). The only place the restriction α ≤ 2 enters is data processing in
+Lemma 4.6. Proposition 3.1, Lemma 3.6 and Lemmas 4.3 and 4.4 hold verbatim for s < −1, that
+is, for α > 2, so data processing is the only obstruction in this argument. Petz data processing fails
+above order two, and the inequality of Lemma 4.6 itself fails too: the accompanying verification
+scripts (see Data and code availability) exhibit an explicit finite-dimensional instance at order
+three in which it fails by more than half a bit. So this argument says nothing about α > 2.
+
+
+5     The pentagon
+Throughout this section C5 is labelled by Z5 with i ∼ i±1, and a representation satisfies Pi Pi+2 = 0
+for every i. We begin at order one half, where everything is exact, and then work down to order
+zero.
+
+5.1    Order one half and above
+Lemma 5.1 (Hilbert–Schmidt inequality). For every representation of C5 and every operator X,
+
+                                                       ∥Pi XPi ∥22 ≤ 2∥X∥22 .
+                                                  X
+
+                                                   i
+
+Proof. Put T =       i Pi .   The terms Pi Pi±2 Pi vanish, and Pi−1 and Pi+1 are orthogonal to each
+                  P
+
+other, so
+                                       Pi T Pi = Pi + Pi (Pi−1 + Pi+1 )Pi ≤ 2Pi .                            (13)
+Consider the map A : (Xi )i 7→ i Xi from i Pi B2 Pi to              the Hilbert–Schmidt class B2 . For
+                                              P               L
+
+Xi = Pi Xi Pi , cyclicity gives Tr Xi∗ Xj = Tr (Pj Xi )∗ (Xj Pi ) , so
+                                                                 
+
+
+                                        | Tr Xi∗ Xj | ≤ 12 ∥Pj Xi ∥22 + ∥Xj Pi ∥22 .
+                                                                                     
+
+
+Summing over i and j and using (13),
+                                   2
+                                                  Tr(Xi∗ T Xi ) + Tr(Xi T Xi∗ ) ≤ 2
+                      X                       X                                         X
+                                       ≤ 12                                                  ∥Xi ∥22 .
+                                                                                
+                              Xi
+                                   2
+                        i                     i                                          i
+
+So ∥A∥2 ≤ 2. The adjoint of A is X 7→ (Pi XPi )i , and it has the same norm.
+
+                                                               17
+                              {e0 , e1 }
+
+                                  0                                                         c
+                                                                                       u1            u0
+
+      {e4 , e0 }   4                             1     {e1 , e2 }
+                                                                              u2                     u4
+
+                                                                                       u3
+
+                          3                 2
+             {e3 , e4 }                         {e2 , e3 }
+
+
+              (a) flat witness, 12 ≤ α ≤ 2                                    (b) Lovász’s umbrella, α = 0
+
+Figure 4: Two pentagon representations attaining the known values in the indicated regimes. Solid
+lines are edges and dashed chords are the non-edges, which must be orthogonal. (a) Vertex i gets
+the uniform state on {ei , ei+1 } and the center is I/5. Non-adjacent supports are disjoint, and the
+radius is log 25 at every order; this witness is optimal for 12 ≤ α ≤ 2. (b) Unit vectors ui on a
+                                                √
+cone around the handle c with |⟨c, ui ⟩|2 = 1/ √5 and ui ⊥ ui+2 . With the singular center |c⟩⟨c|, a
+limit of faithful centers, this attains ϑ(C5 ) = 5 at order zero; for these vectors no faithful center
+attains it. For 0 ≤ α ≤ 21 , faithful centers tending to |c⟩⟨c| make the exponentiated radius tend
+to 51/(2−2α) , giving an upper bound on ϑα (C5 ). For 0 < α < 12 , the exact graph value remains
+undetermined.
+
+Theorem 5.2. ϑα (C5 ) = 52 for every α ∈ [ 12 , 2].
+Proof. At s = 12 the weight is Z1/2 (σ, P ) = ∥P σ 1/2 P ∥22 . Lemma 5.1 with X = σ 1/2 gives
+  i Z1/2 (σ, Pi ) ≤ 2 Tr σ = 2. So the minimum over i is at most 5 , and (11) gives ϑ1/2 (C5 ) ≥ 2 . By
+P                                                                 2                                  5
+
+monotonicity in α the same lower bound holds on [ 12 , 2]. For the upper bound, α∗ (C5 ) = 52 and
+Proposition 3.3(iii) applies. Explicitly, the flat witness is ρi = 12 (|i⟩⟨i| + |i + 1⟩⟨i + 1|) on C5 with
+σ = I/5, and it has radius log 52 at every order.
+
+
+5.2     Below order one half
+                                                                                                    √
+Order zero is governed by a trace-norm version of Lemma 5.1, with the constant                          5 in place of 2.
+Interpolating between the two gives a lower bound at every order in between.
+Lemma 5.3 (trace-norm
+                √           inequality). For every representation of C5 and every operator X,
+   ∥P      ∥  ≤   5 ∥X∥
+P
+ i   i XP i 1           1 .
+Proof. If (Pi ) represents G and v is a vector, pick unit vectors ui ∈ ran Pi parallel to Pi v (arbitrary if
+Pi v = 0). They form an orthonormal representation of G, and i ∥Pi v∥2 = i |⟨ui , v⟩|2 ≤ ϑ(G)∥v∥2
+                                                                  P             P
+
+by Lovász’s Theorem 5 applied to G [Lov79]. That theorem is stated for real vectors; to apply
+it, rephase each ui so that ⟨ui , v⟩ ≥ 0 and realify, w 7→ (Re w, Im w), which preserves unit length,   √
+orthogonality and the values ⟨ui , v⟩. The pentagon is self-complementary, so the constant is 5.
+For X = ab∗ we have ∥Pi ab∗ Pi ∥1 = ∥Pi a∥∥Pi b∥, and Cauchy–Schwarz proves the claim for rank
+one. A singular value decomposition and the triangle inequality do the rest.
+Lemma 5.4 (interpolation). For 1 ≤ p ≤ 2, every representation of C5 and every operator X,
+                                                                         B(p) = 5(2−p)/2 2p−1 .
+                                  X
+                                          ∥Pi XPi ∥pp ≤ B(p) ∥X∥pp ,
+                                      i
+
+
+                                                                    18
+Proof. Consider the map T : X 7→ i Pi XPi into block-diagonal operators on C5 ⊗ H. For
+                                        L
+
+block-diagonal operators ∥ i Yi ∥pp = i ∥Yi ∥pp , so the claim says that T has norm at most B(p)1/p
+                          L          P
+                                                                   √
+from Sp (H)√to Sp (C5 ⊗ H). By Lemma 5.3 the norm is at most 5 for p = 1, and by Lemma 5.1 it
+is at most 2 for p = 2. The Schatten classes form a complex interpolation scale with equal norms
+[PX03, Eq. (2.1)], and the complex method is exact of exponent θ [BL76], here θ = 2 − 2/p. So
+                                    √ 1−θ √ θ
+the norm from Sp to Sp is at most 5         2 = 5(2−p)/(2p) 2(p−1)/p . Raise this to the power p.
+
+Theorem 5.5. For 0 ≤ α ≤ 12 and p = 1/(1 − α), the bounds (4) hold.
+Proof. For the lower bound put s = 1/p and X = σ s in Lemma 5.4. Then ∥X∥pp = Tr σ = 1
+and ∥Pi σ s Pi ∥pp = Zs (σ, Pi ), so i Zs (σ, Pi ) ≤ B(p). The minimum is at most the average, so
+                                    P
+                       √ √
+ϑα (C5 ) ≥ 5/B(p) = 5( 5/2)p−1 .
+    The step from the minimum to the average loses nothing. Given a representation (Pi ) of C5
+with center σ, the projections Pi′ = k∈Z5 Pi+k on C5 ⊗ H again represent C5 , and with the center
+                                       L
+
+σ ′ = k σ/5 homogeneity and additivity over orthogonal blocks give Zs (σ ′ , Pi′ ) = 15 k Zs (σ, Pk )
+      L                                                                                     P
+
+for every i. So the minimum for (Pi′ ) and σ ′ is the average for (Pi ) and σ, and the supremum of
+the minimum equals the supremum of the average.
+    The bound 52 is Theorem 5.2 combined with monotonicity. For the other upper bound, take the
+                                                                                              √
+umbrella of Fig. 4(b): unit vectors ui = (cos γ, sin γ cos 2πi
+                                                            5 , sin γ sin 5 ) with cos γ = 1/ 5, which
+                                                                         2πi          2
+
+satisfy ui ⊥ ui+2 . For a pure state, Tr|u⟩⟨u|α σ 1−α = ⟨u|σ 1−α |u⟩. As faithful centers approach |c⟩⟨c|
+with c =√(1, 0, 0), this tends to |⟨c, ui ⟩|2 = 5−1/2 because 1 − α > 0. The radius therefore tends to
+1−α log 5 = log 5
+  1                  p/2 .
+
+
+
+5.3    A continuum of spectral points
+Proof of Theorem B. The values on [ 12 , 2] are Theorem 5.2, and the bounds on [0, 12 ] are Theo-
+rem 5.5. By Propositions 3.3 and 3.4, α 7→ ϑα (C5 ) is continuous and nondecreasing on [0, 21 ]. It runs
+               √                                                            √
+from ϑ(C5 ) = 5 to 52 , so by the intermediate value theorem its image is [ 5, 52 ]. Parameters with
+different values on C5 are different functions, and each of them lies in X(G, ≤∗ ) by Theorem A.
+                                       √
+    The lower bound in (4) exceeds 5 as soon as√α > 0. So no ϑα with α > 0 equals ϑ. Points
+of the ordinary spectrum whose values on C5 fill [ 5, 52 ] were already available through Vrana’s
+interpolation (Section 1.4); the new content of Theorem B is that the points ϑα lie in X(G, ≤∗ ).
+Remark 5.6 (an explicit ladder). Readers who want explicit separations without the intermediate
+value theorem√can use αk = 1/(8       √
+                                        k+1 + 1), k ≥ 0. Then p − 1 = 8−(k+1) , and the bounds (4) give
+                                           √                   k                                 √
+ϑαk+1 (C5 ) ≤ 5 · 5(pk −1)/16 < 5 ( 5/2)pk −1 ≤ ϑαk (C5 ). The strict inequality is 51/16 < 5/2,
+that is, 216 = 65536 < 78125 = 57 . Together with ϑα0 (C5 ) ≤ 59/16 < 52 , this shows that
+ϑ, ϑα0 , ϑα1 , . . . , ϑ1/2 are pairwise distinct.
+
+5.4    The Duan–Winter chain
+Duan and Winter prove the chain (1) [DW16, Eq. (54)]. They show that its last link can be strict,
+and they conjecture that on the pentagon every term except the first equals log 52 . They also ask
+whether the two middle links can ever be strict. We can now answer all of this.
+   Since the corollaries below answer their questions, we quote the relevant passages. The
+quotations, and the section, theorem, proposition and lemma numbers we cite from [DW16], are
+from arXiv:1409.3426v3, where the chain is numbered (53) rather than (54). There a graph G
+comes with SG = span{|i⟩⟨j| : i ∼ j}, where “i ∼ j means confusability: i = j or {i, j} ∈ E
+
+                                                   19
+is an edge of the graph”. For a cq-graph K the condition K † K < SG says that the channel is
+compatible with G in the sense of Definition 2.1, and G × H denotes their strong product, our
+G ⊠ H. Section V defines
+     Σ(G) := inf{Σ(K) : K cq-graph with K † K < SG }, and the asymptotic simulation cost
+     (regularization) S0,NS (G) := limn→∞ n1 log Σ(Gn ), where Gn = G × · · · × G denotes the n-
+     fold strong graph product. The latter limit exists and equals the infimum because evidently
+     log Σ(G × H) ≤ log Σ(G) + log Σ(H).
+
+Their Lemma 23 reads: “For any two graphs G and H, Cmin (G × H) = Cmin (G) + Cmin (H).” They
+derive the chain from it as a corollary and continue:
+      Note that it may be true that S0,NS (G) = log Σ(G), but to prove this we would need to show
+      the additivity relation log Σ(G × H) = log Σ(G) + log Σ(H), which remains unknown.
+
+After an example in which the last link is strict, they write:
+     We think that also the leftmost inequality in (53) can be strict. But although the pentagon
+     G = C5 seems to be a candidate, for which we conjecture (based on some ad hoc calculations)
+     that Cmin (G) = S0,NS (G) = log Σ(G) = log α∗ (G) = log 52 , whereas log ϑ(G) = 12 log 5, a
+     rigorous proof of this has so far eluded us. Whether the other two inequalities can be strict
+     remains an open question.
+
+    Their Proposition 18 does not settle the middle link. It states that Σ(K1 ⊗ K2 ) = Σ(K1 )Σ(K2 )
+for cq-graphs K1 , K2 , which concerns two fixed cq-graphs, that is, two fixed families of output
+supports. The graph quantity Σ(G ⊠ H) is an infimum over all channels compatible with G ⊠ H,
+and most of them are not of the form K ⊗ L. So Proposition 18 gives only Σ(G ⊠ H) ≤ Σ(G)Σ(H),
+the inequality quoted above. The reverse inequality needs a bound for non-product channels. That
+is the additivity they list as unknown, and Theorem 4.1 at order two supplies it (Remark 4.2).
+Operationally, S0,NS (G) is the cost rate of exact no-signalling-assisted simulation when, at each
+block length n, one may choose any channel compatible with G⊠n . Such a channel may correlate
+the n uses. Corollary 5.8 says that this freedom does not lower the rate below the single-letter
+value log Σ(G).
+                                                   √
+Corollary 5.7 (the pentagon conjecture). log 5 < Cmin (C5 ) = S0,NS (C5 ) = log Σ(C5 ) =
+log α∗ (C5 ) = log 52 .
+
+Proof. Theorem 5.2 and Proposition 3.3 give Cmin (C5 ) = log Σ(C5 ) = log 52 , and (1) squeezes
+                                                                                                √
+S0,NS (C5 ) between them. The fractional packing number of C5 is 52 [Sha56] and ϑ(C5 ) = 5
+[Lov79].
+                            √
+    The values ϑ(C5 ) = 5 and α∗ (C5 ) = 52 are classical, and the upper bounds on Cmin (C5 ),
+S0,NS (C5 ) and log Σ(C5 ) are Duan and Winter’s chain. The new ingredient is the lower bound
+Cmin (C5 ) ≥ log 52 . This proof uses only Lemma 5.1, the projection formula, the radius formula for
+the Holevo capacity and monotonicity in α. The product theorem is not needed for the pentagon,
+but it is needed for the general statement.
+
+Corollary 5.8 (the middle links). For every graph G, S0,NS (G) = log Σ(G). There is a graph
+with Cmin (G) < S0,NS (G).
+
+Proof. The first statement is Remark 4.2.         The second is Theorem C, since Cmin (G32 ) <
+log Σ(G32 ) = S0,NS (G32 ).
+
+
+                                                  20
+                                   Z ⊗I        I ⊗Z        Z ⊗Z       +I
+
+
+                                   I ⊗X        X ⊗I       X ⊗X        +I
+
+
+                                   Z ⊗X       X ⊗Z        Y ⊗Y        +I
+
+                                    +I          +I          −I
+
+Figure 5: The Mermin–Peres magic square. Each row and each column is a context: its three
+observables commute, and their product is the operator shown at its end. A vertex of the seed
+graph F is a context together with a joint eigenvalue pattern (three signs with the prescribed
+product). That gives four vertices per context and 24 in all.
+
+
+    For a fixed cq-graph, strict inequalities of this kind were known: for the cq-graph K of two
+non-orthogonal pure states, Duan and Winter show C0,NS (K) < Cmin E (K) < S0,NS (K) [DW16,
+Section IV.D and Fig. 4]. Corollary 5.8 separates the graph-level quantities, each of which is an
+infimum over all channels compatible with G.
+    For non-commutative bipartite graphs K, Duan and Winter also asked whether Σ(K) can
+be strictly submultiplicative [DW16, Section VII]. Wang and Duan answered this with explicit
+qubit–qutrit examples, for which Σ(K ⊗ K) < Σ(K)2 [WD16]. For the graph-level quantity Σ(G),
+with the optimization over compatible channels built in, Theorem 4.1 shows that no such gap
+occurs.
+
+
+6     Order one versus order two
+6.1    Where to look
+Lemma 3.2 tells us where not to look. If some flat witness is optimal at order one, then orders one
+and two agree. This is what happens on the pentagon, and on every graph whose best order-one
+channel is flat. To separate the endpoints we need a graph whose good channels are genuinely
+quantum. Contextuality scenarios are a natural source, since they come with rigid noncommutative
+representations. We take the most familiar one, the Mermin–Peres magic square [Mer90, Per90],
+and then add weights by cloning vertices. This section uses Section 3 but not Theorem 4.1.
+
+6.2    The graph
+Index the nine cells of a 3×3 array by (i, j) ∈ {0, 1, 2}2 , and fill them with the two-qubit observables
+of Fig. 5. The six contexts are the three rows and the three columns. A vertex of the seed graph F
+is a context together with signs for its three cells: signs with product +1 on rows and on the first
+two columns, and with product −1 on the last column. Two distinct vertices are non-adjacent if
+they belong to the same context, or if they give opposite signs to a shared cell. That makes 24
+vertices, each non-adjacent to exactly nine others (216 ordered non-adjacent pairs).
+    For a context whose first two observables are A and B, the vertex with first two signs (s, t) is
+represented by the joint eigenprojection
+
+                                    QA,B;s,t = 14 (I + sA)(I + tB),
+
+                                                   21
+a rank-one projection on C2 ⊗ C2 . These projections represent F . In fact Qv Qw = 0 holds exactly
+for the non-adjacent pairs, with no accidental orthogonality. The ranges of these 24 projections
+are the 24 vectors, in six bases of C4 , that Cubitt, Leung, Matthews and Winter took from
+Peres’s proof of the Kochen–Specker theorem to show that entanglement can increase the one-shot
+zero-error capacity of a classical channel [CLMW10, Fig. 2]. The six contexts give their six bases,
+and the confusability graph of their channel is the orthogonality graph of the 24 vectors, the
+complement of F . Let vertex 0 be the first-row vertex with signs (+, +, +), so Q0 = |00⟩⟨00|,
+and sort the vertices by overlap jv = 4 Tr Qv Q0 ∈ {0, 1, 2, 4}. The four classes have sizes 9, 8, 6, 1.
+Class 0 consists of the nine non-neighbours of vertex 0, and class 4 is vertex 0 itself.
+    Weights enter through cloning. For a profile k = (k0 , k1 , k2 , k4 ) of nonnegative integers, the
+clone graph F [k] replaces every class-j vertex by kj pairwise non-adjacent copies (deleting it if
+kj = 0). Each copy inherits its parent’s adjacencies to all other vertices. Our main example is
+
+                       G32 = F [(2, 1, 1, 0)],        |V (G32 )| = 2 · 9 + 8 + 6 = 32.
+
+6.3    Two weights and a bridge
+Two of the weights of Section 3 matter here. The Gibbs weight wσ (P ) = Z0 (σ, P ) belongs to order
+one, and the harmonic weight hσ (P ) = Z−1 (σ, P ) = Tr σ/P belongs to order two. For a profile k
+and a seed vertex v, write kv = kjv for the number of copies of v in F [k]. Let tW (F [k]) be the
+supremum of minv: kv >0 wσ (Pv )/kv over representations (Pv ) of the seed F and faithful states σ.
+Define tH (F [k]) in the same way with hσ . Deleted vertices, those with kv = 0, may be represented
+by Pv = 0.
+Proposition 6.1 (bridge). For every profile k,
+                                            1                                         1
+                      2Cmin (F [k]) ≤                  and       Σ(F [k]) ≥                  .
+                                        tW (F [k])                                tH (F [k])
+Proof. Upper bound on Cmin . Start from a representation (Pv ) of F and a state σ. Let A =
+ v:kv >0 {1, . . . , kv }, work on  f ∈A H, and put
+Q                                  L
+
+                                         1 M             ′
+                                σ′ =                         =
+                                                                     M
+                                                 σ,     Pv,a                     Pv
+                                        |A| f ∈A                 f ∈A: f (v)=a
+
+(zero in the other summands). Copies of one vertex live in disjoint sets of summands, so they are
+orthogonal, and non-adjacent seed vertices stay orthogonal. So (Pv,a  ′ ) represents F [k]. Functional
+
+calculus on the direct sum gives wσ′ (Pv,a ) = wσ (Pv )/kv . Now apply the projection formula (11) at
+                                        ′
+
+α = 1 together with ϑ1 = 2Cmin .
+    Lower bound on Σ. Take a compatible family (ρv,a ) for F [k] and T ≥ ρv,a , put t = Tr T and
+σ = T /t (regularized if needed), and let Pv,a be the supports. As in Proposition 3.3, hσ (Pv,a ) ≥ 1/t.
+Copies of one vertex are non-adjacent, so Pv = a Pv,a is a projection, and (Pv ) (with Pv = 0
+                                                    P
+
+for deleted v) represents F . The harmonic weight is superadditive over orthogonal blocks: for
+a positive definite block matrix M , each diagonal block of M −1 dominates the inverse of the
+corresponding block of M . Applied to M = Pv σ −1 Pv this gives hσ (Pv ) ≥ a hσ (Pv,a ) ≥ kv /t.
+                                                                                 P
+
+Hence tH (F [k]) ≥ 1/t.
+
+   The upper bound on Cmin needs one good witness. The lower bound on Σ needs an upper
+bound on tH valid for every representation, in every dimension. That is the job of the next
+subsection.
+
+                                                       22
+  graph    profile (k0 , k1 , k2 , k4 )   vertices     2Cmin ≤             Σ≥           certified gap ≥ (bits)
+  G32             (2, 1, 1, 0)                 32    6.186983 . . .    6.194232 . . .         0.001689
+  G44             (1, 2, 3, 1)                 44    8.949075 . . .    8.962394 . . .         0.002145
+  G72             (4, 3, 2, 0)                 72       105/8         13.191800 . . .         0.007324
+
+Table 1: Certified bounds for three clone graphs. Upper bounds on 2Cmin come from explicit
+rational Gibbs witnesses: a direct sum of the magic-square representation, with center propor-
+tional to diag(A4 , B 4 , B 4 , B 4 ) and (A, B) = (41, 56), (56, 51), (3, 4), and one-dimensional clique
+representations (see the text). Lower bounds on Σ come from rational dual certificates for the
+moment relaxation. The gap is log2 of the ratio of the two bounds, rounded down.
+
+6.4     Harmonic weights as moments
+Let (Pv ) represent F on H and let σ be faithful. Fix an orthonormal basis (ei ) of H, write
+                                                                                        √
+vec(M ) = i,j ⟨ei , M ej ⟩ ei ⊗ ej , and take all transposes in this basis. Put Ω = vec( σ) ∈ H ⊗ H,
+           P
+
+let Fv be the orthogonal projection onto σ −1/2 ran Pv , and let Ev = FvT .
+Lemma 6.2 (harmonic weight as a moment). For every v,
+                   (Pv ⊗ Ev )Ω = (I ⊗ Ev )Ω              ⟨Ω, (I ⊗ Ev )Ω⟩ = hσ (Pv ).
+                                                        and
+                                                                         √         √
+Proof. With (A ⊗ B) vec(M ) = vec(AM B T ), the first identity says Pv σFv = σFv . This holds
+         √                                         √      √
+because σFv has range ran Pv . For the second, σFv σ lies below σ and has range in ran Pv .
+If 0 ≤ A ≤ σ has range in ran Pv , then σ −1/2 Aσ −1/2 is a contraction supported in ran Fv , hence
+               √    √
+at most Fv . So σFv σ = σ/Pv , and its trace is the moment.
+
+    So harmonic weights are expectations in the vector Ω of two commuting families of projections,
+Pv ⊗ I and I ⊗ Ew . The first family obeys the orthogonality relations of F . The second obeys no
+relations of its own, but it is tied to the first by the identity of Lemma 6.2. This is exactly the
+setting of noncommutative moment relaxations [NPA08, Mgh26]. We form the Gram matrix of
+the 409 vectors
+                     Ω,    (Pa ⊗ I)Ω,       (I ⊗ Eb )Ω,    (Pa ⊗ Eb )Ω (a = b or a ∼ b).
+The pairs with a ̸≃ b are left out because those vectors vanish: (Pa ⊗ Eb )Ω = (Pa Pb ⊗ Eb )Ω = 0.
+The Gram matrix is positive semidefinite, its corner entry is Tr σ = 1, and the entry ⟨Ω, (I ⊗ Ev )Ω⟩
+is hσ (Pv ). Many entries coincide or vanish in every model. We record these coincidences in a
+table of 1009 moment keys, using four rewriting rules together with symmetry (Appendix A).
+Maximizing t subject to positivity, the corner normalization and hv ≥ tkv gives an upper bound
+on tH (F [k]) in every dimension. A rational dual solution then certifies a rational upper bound.
+
+6.5     Certified values
+Table 1 lists the certified bounds. For G32 the certified rational bounds, not the exact values of
+tW and tH , are
+                                  5225365592240894    15147154828811
+                tW (G32 ) ≥                         >                ≥ tH (G32 ).                           (14)
+                                  32329248967670751   93824992214030
+For G44 and G72 the certified harmonic bounds are tH ≤ 31406288103814/281475531618259 and
+tH ≤ 21337116511217/281474976708840.
+
+                                                          23
+Proof of Theorem C. Combine (14) with Proposition 6.1. The reciprocals of the two rationals,
+6.186983 . . . and 6.194232 . . ., are the bounds in Theorem C.
+
+The Gibbs witnesses. Each upper bound on 2Cmin comes from one representation of the seed
+on C4 ⊕ Cm . Vertex v gets Qv ⊕ C∋v |C⟩⟨C|, where C runs over m weighted cliques of F , each
+                                 L
+
+with its own basis vector |C⟩ (m = 18, 10 and 9 cliques, all of size five, for G32 , G44 and G72 ).
+Non-adjacent vertices share no clique, so this is a representation. The center is
+                              w
+                      σ= 4           diag(A                     )
+                                                                    M
+                                            4     4     4     4
+                                              , B   , B   , B     ⊕   wC |C⟩⟨C|
+                           A + 3B 4                                 C
+
+in the basis |00⟩, |01⟩, |10⟩, |11⟩ of C4 , with (A, B) = (41, 56), (56, 51) and (3, 4) and positive
+rational weights w and wC . If σ is diagonal in an orthonormal basis (|i⟩) with eigenvalues λi , the
+                                                            Q ⟨i|Q|i⟩
+Gibbs weight of a rank-one projection Q is Z0 (σ, Q) = i λi           . Since 4⟨00|Qv |00⟩ = jv , the
+magic-square block contributes the rational number wAjv B 4−jv /(A4 + 3B 4 ) to wσ (Pv ), each clique
+containing v contributes wC , and Gibbs weights add over orthogonal blocks. By homogeneity,
+tW (F [k]) ≥ minkv >0 wσ (Pv )/(kv Tr σ), and this minimum is the certified value, for G32 the left
+rational in (14). The stored weights have Tr σ = 999999999/109 for G32 and G44 and Tr σ = 1 for
+G72 ; for G32 the magic-square block has weight w = 345767129/109 .
+
+Where the separations sit. In all three graphs the Lovász number equals the independence
+number, and the fractional packing number is larger:
+          ϑ = 6, α∗ = 32
+                      5 (G32 );        ϑ = 8, α∗ = 37
+                                                   4 (G44 );       ϑ = 12, α∗ = 72
+                                                                                5 (G72 ).
+
+So the certified values of Table 1 lie strictly inside the interval [ϑ, α∗ ] that the Duan–Winter chain
+allows, and the gap between orders one and two is a small part of it. The exact positivity of each
+dual matrix Z is proved in integers (Appendix A); in floating point its smallest eigenvalue is about
+2.0×10−5 , 6.2×10−7 and 2.0×10−5 for G32 , G44 and G72 . These margins only guided the rounding.
+The values of ϑ and α∗ are checked exactly by the verification script theorem_c_context.py (see
+Data and code availability): an independent set and a rational dual matrix for ϑ, and a rational
+packing and clique cover of equal value for α∗ .
+
+
+7     Order two versus the projective rank
+7.1   The flat bound
+Let ξf be the projective rank of Mančinska and Roberson [MR16], the infimum of d/r over d/r-
+representations: rank-r projections on Cd , one for each vertex, with adjacent vertices orthogonal.
+A d/r-representation (Px ) of G is a representation of G in the sense of Definition 2.1, and the flat
+witness ρx = Px /r, σ = I/d has radius log(d/r) at every order (Lemma 3.2). Hence
+                                  ϑα (G) ≤ ξf (G)      (0 ≤ α ≤ 2),                               (15)
+and in particular Σ(G) ≤ ξf (G). This is at least as strong as the bound α∗ of Proposition 3.3(iii),
+since ξf (G) ≤ α∗ (G) [LZ21]. Equality Σ(G) = ξf (G) holds whenever ϑ(G) = α∗ (G). It holds on
+C5 , where both sides equal 52 (by Theorem 5.2, (15) and α∗ (C5 ) = 52 ), and on the complement of
+the Hadamard graph Hn in Duan and Winter’s example, where both equal n [DW16, Section V]:
+there Σ = n, and the vectors of Hn give an n/1-representation of Hn . Theorem D shows that it
+can fail.
+
+                                                  24
+7.2   The order-two bridge is exact
+For the clone graphs of Section 6, the lower bound on Σ in Proposition 6.1 is an equality.
+Proposition 7.1. Let k be a profile with at least one positive entry. If (Pv ) and σ are as in the
+definition of tH (F [k]), then
+                                                         kv
+                                  Σ(F [k]) ≤ max                .
+                                              v: kv >0 hσ (Pv )
+
+Consequently Σ(F [k]) = 1/tH (F [k]).
+Proof. Let L be a common multiple of the positive kv . On H ⊗ CL put σ ′ = σ ⊗ I/L. For each
+v with kv > 0, split the standard basis of CL into kv consecutive blocks of L/kv vectors, let
+Πv,a project onto the a-th block, and put Pv,a
+                                           ′ = P ⊗ Π . Copies of one vertex get orthogonal
+                                                 v     v,a
+blocks, and non-adjacent seed vertices have orthogonal Pv , so (Pv,a ′ ) represents F [k]. Since
+
+Pv,a σ Pv,a = Pv σ Pv ⊗ L Πv,a , the shorted operator factorizes, σ/P ′ = σ/Pv ⊗ Πv,a /L, and
+  ′   ′−1 ′        −1                                              ′
+                                                                                v,a
+
+
+                                      ′                  Tr Πv,a   hσ (Pv )
+                                hσ′ (Pv,a ) = hσ (Pv )           =          .
+                                                            L        kv
+The projection formula (11) at α = 2, with ϑ2 = Σ (Proposition 3.3), gives the displayed bound.
+Taking the supremum over (Pv ) and σ gives Σ(F [k]) ≤ 1/tH (F [k]), and Proposition 6.1 gives the
+reverse inequality.
+
+7.3   A rank inequality for the magic square
+In this subsection τ = Tr /d is the normalized trace on Cd . We use three facts about rank: it is
+subadditive, rank(XY ) ≤ min(rank X, rank Y ), and multiplying by an invertible operator does
+not change it. Number the six contexts of the seed F as c = 0, . . . , 5: the rows are 0, 1, 2 from the
+top and the columns are 3, 4, 5 from the left (Fig. 5). As before, vertex 0 is the row-0 vertex with
+signs (+, +, +).
+Lemma 7.2 (anticommutators bound traces). If X and Y are Hermitian unitaries on Cd , then
+|Tr X| ≤ rank(XY + Y X).
+Proof. The operator X + Y XY = (XY + Y X)Y has the rank of XY + Y X, norm at most 2 and
+trace 2 Tr X. The trace of an operator is at most its rank times its norm in absolute value.
+
+Lemma 7.3 (rank inequality). Let (Pv ) be projections on Cd , one for each vertex of F , with
+Pv Pw = 0 whenever v ̸= w are non-adjacent; zero projections are allowed. For each context c put
+Sc = v∈c Pv . Then
+     P
+
+            4τ (P0 ) + 7τ (S0 ) + 11τ (S1 ) + 9τ (S2 ) + 11τ (S3 ) + 11τ (S4 ) + 9τ (S5 ) ≤ 59,   (16)
+
+with equality for the magic-square representation (Qv ).
+    The four vertices of a context are pairwise non-adjacent, so each Sc is a projection, and
+δc = 1 − τ (Sc ) is the normalized rank of its defect I − Sc . The coefficients of the contexts sum to
+58, so (16) says
+                          4τ (P0 ) ≤ 1 + 7δ0 + 11δ1 + 9δ2 + 11δ3 + 11δ4 + 9δ5 .
+If every context is complete, this is τ (P0 ) ≤ 14 : the vertex-0 outcome takes at most a quarter of
+the space. The lemma makes this robust, with a penalty linear in the defects. For (Qv ) every
+context is complete and τ (Q0 ) = 41 , which gives equality.
+
+                                                    25
+Proof. Completion. In each context, add the defect I − Sc to one of its four projections; in row
+0, add it to P0 . Each context now carries four orthogonal projections summing to I, labelled by
+its sign patterns. For a cell (i, j), let Uij be the sum of the completed projections of row i, each
+weighted by the sign it gives to the cell, and define Vij in the same way from column j. These
+are Hermitian unitaries. The three Uij in a row commute and multiply to I. The three Vij in a
+column commute and multiply to I, except in the last column, where they multiply to −I.
+    Rows and columns agree off the defects. Fix a cell (i, j). Let U± be the sum of the original
+projections of row i that give the cell the sign ±, and V± the same for column j. Two vertices
+that give a shared cell opposite signs are non-adjacent, so U+ V− = U− V+ = 0. Let z lie in the
+kernels of both defects, I − Si and I − S3+j . Then U+ z + U− z = z = V+ z + V− z. Put x = U+ z
+and y = V+ z. Then ⟨x, z − y⟩ = ⟨z, U+ V− z⟩ = 0 and ⟨z − x, y⟩ = ⟨z, U− V+ z⟩ = 0, so
+                               ∥x∥2 = ⟨x, z⟩ = ⟨x, y⟩ = ⟨z, y⟩ = ∥y∥2 .
+Hence ∥x − y∥2 = 0 and Uij z = 2x − z = 2y − z = Vij z. The two kernels meet in a subspace of
+codimension at most d(δi + δ3+j ), so
+                                ηij := rank(Uij − Vij )/d ≤ δi + δ3+j .
+Put ej = i ηij and ε = e0 + e1 + e2 . Summing over the nine cells gives ε ≤ 3δ, where δ = c δc .
+          P                                                                                     P
+
+    Relations. Write A, B for U00 , U01 , write D, E for U10 , U11 , and write H, J for U20 , U21 . The
+U ’s in a row commute and multiply to I, so the last cells of the three rows carry AB, DE and HJ.
+In column 0, V20 = V00 V10 = V10 V00 . Replacing each Vi0 by Ui0 costs at most ηi0 in normalized
+rank, so
+                          rank(H − AD)/d, rank(H − DA)/d ≤ e0 ,
+and in the same way rank(J − BE)/d and rank(J − EB)/d are at most e1 . In the last column
+V22 = −V02 V12 = −V12 V02 , so
+                     rank(HJ + AB DE)/d, rank(HJ + DE AB)/d ≤ e2 .
+Since HJ −AD BE = (H −AD)J +AD(J −BE), comparing HJ with AD BE and with −AB DE
+gives rank(ADBE + ABDE) ≤ dε. Now ADBE + ABDE = A(DB + BD)E, and A and E
+are unitary, so rank(BD + DB) ≤ dε. In the same way, DAEB + DEAB = D(AE + EA)B
+gives rank(AE + EA) ≤ dε. Finally, A and D lie in column 0, where V00 and V10 commute, so
+rank(AD − DA) ≤ 2d(η00 + η10 ) ≤ du0 with u0 = 2(δ0 + δ1 + 2δ3 ). Likewise rank(BE − EB) ≤ du1
+with u1 = 2(δ0 + δ1 + 2δ4 ).
+    Traces. By Lemma 7.2, |τ (B)| ≤ ε and |τ (A)| ≤ ε. Since A and B commute, AB is a Hermitian
+unitary. The identities {AB, D} = A{B, D}+[D, A]B and {AB, E} = A[B, E]+{A, E}B, together
+with Lemma 7.2, give
+                       |τ (AB)| ≤ ε + min(u0 , u1 ) ≤ ε + 2(δ0 + δ1 + δ3 + δ4 ).
+The completed row-0 projection with signs (+, +, +) is 14 (I + A)(I + B), and it equals P0 + (I − S0 ).
+Taking normalized traces,
+            4τ (P0 ) + 4δ0 = 1 + τ (A) + τ (B) + τ (AB) ≤ 1 + 3ε + 2(δ0 + δ1 + δ3 + δ4 ).
+With ε ≤ 3δ this is 4τ (P0 ) ≤ 1 + 7δ0 + 11δ1 + 9δ2 + 11δ3 + 11δ4 + 9δ5 , which is (16).
+
+    The relations used in the proof are robust forms of the anticommutation relations of the magic
+square: in an exact operator solution, cell observables in different rows and columns anticommute
+[Ji13, Lemma 6].
+
+                                                  26
+7.4    Proof of Theorem D
+Let G1440 = F [(59, 60, 61, 63)], so k0 = 59, k1 = 60, k2 = 61 and k4 = 63; it has 9 · 59 + 8 · 60 + 6 ·
+61 + 63 = 1440 vertices. In the seed, row 0 consists of vertex 0 and three class-0 vertices, rows 1
+and 2 consist of class-1 vertices, and each column consists of two class-0 and two class-2 vertices.
+So every context of G1440 has 63 + 3 · 59 = 4 · 60 = 2 · 61 + 2 · 59 = 240 vertices.
+    Lower bound. Let (Rv,a ) be a d/r-representation of G1440 , where (v, a) is the a-th copy of
+the seed vertex v. Distinct copies of one vertex are non-adjacent in G1440 , so Pv = a Rv,a is
+                                                                                            P
+
+a projection of rank kv r. If v ̸= w are non-adjacent in F , all their copies are non-adjacent, so
+Pv Pw = 0. Lemma 7.3 applies with τ (P0 ) = 63r/d and τ (Sc ) = 240r/d for every context, and
+gives
+                                 r                      r
+                                   (4 · 63 + 58 · 240) = · 14172 ≤ 59.
+                                 d                      d
+So d/r ≥ 14172/59 for every d/r-representation, and ξf (G1440 ) ≥ 14172/59.
+    Upper bound. Take the magic-square representation (Qv ) and, in the basis |00⟩, |01⟩, |10⟩, |11⟩,
+the faithful state σ = diag(31, 29, 29, 29)/118. For a rank-one projection Q = |ψ⟩⟨ψ| we have
+hσ (Q) = 1/⟨ψ, σ −1 ψ⟩. Since |⟨00|ψv ⟩|2 = jv /4 for a unit vector ψv in ran Qv ,
+
+                                1          j
+                                              v     4 − jv  59 (62 − jv )
+                                     = 118        +         =              .
+                            hσ (Qv )       4 · 31   4 · 29       899
+
+Hence kv /hσ (Qv ) = 59 kv (62 − jv )/899, and kj (62 − j) equals 3658, 3660, 3660 and 3654 for
+j = 0, 1, 2, 4. By Proposition 7.1,
+                                                 59 · 3660   215940
+                                   Σ(G1440 ) ≤             =        .
+                                                    899        899
+Explicitly, with L = lcm(59, 60, 61, 63) and Πv,a as in the proof of Proposition 7.1, the states ρv,a =
+(kv /L) Qv ⊗ Πv,a are compatible with G1440 , and all of them lie below T = (215940/899) σ ⊗ I/L,
+whose trace is 215940/899.
+     Separation. Finally, 14172/59 − 215940/899 = 168/53041 > 0. This proves Theorem D.
+The script projective_rank_separation.py re-checks the class structure of the contexts, the
+harmonic weights and this arithmetic in exact rational arithmetic (see Data and code availability).
+
+Where the profile comes from. Both bounds are linear in the profile. For every profile k
+with positive entries, the same argument gives
+                              83k0 + 80k1 + 62k2 + 11k4                           kj
+                ξf F [k] ≥                                      Σ(F [k]) ≤ max
+                        
+                                                        ,                               ,
+                                          59                                 j   hj (a)
+
+where hj (a) is the harmonic weight of a class-j projection Qv at the center diag(a, b, b, b), a+3b = 1.
+At the central state every harmonic weight is 14 , and for profiles proportional to the weights the
+two bounds coincide. Tilting the center toward |00⟩, with a = 14 + 3ϵ and b = 14 − ϵ, changes the
+weights of the classes j = 0, 1, 2, 4 by −ϵ, 0, ϵ and 3ϵ to first order. For profiles proportional to the
+tilted weights, the lower bound then exceeds the upper bound by a relative 12ϵ/59 to first order.
+So the separation appears at first order in the tilt. The gain is small, and the clone counts must
+follow the weights closely. For G1440 the relative gap is 1.3 × 10−5 ; its profile is the smallest we
+found.
+
+
+
+
+                                                   27
+8    Open problems
+Is ϑ the least point? Every ϑα dominates ϑ, so this paper leaves the conjecture Θ∗ = ϑ where
+it was. A proof that ϑ is the minimum of X(G, ≤∗ ) would settle it. So would a single spectral
+point below ϑ on some graph, in the opposite direction.
+
+Above order two. Remark 4.8 shows that our monotonicity argument breaks down above order
+two. Is some suitably defined ϑα with α > 2 still in X(G, ≤∗ )? Flat witnesses show that any
+such extension is at most α∗ . A natural guess for the α → ∞ endpoint is the complement of the
+projective rank. Flat representations give the corresponding upper bound, but we are missing a
+dimension-free argument for the other direction. By Theorem D, such an extension would have to
+keep growing beyond order two on G1440 .
+
+The projective rank. Theorem D shows that Σ(G) and ξf (G) differ, so Theorem A does not
+place ξf (G) in X(G, ≤∗ ). Whether it lies in X(G, ≤∗ ) remains open [LZ21, after Proposition 24].
+For G1440 , each context is an independent set of 240 vertices, so 240 ≤ Σ(G1440 ) ≤ 215940 899 , while
+14172
+  59   ≤ ξf (G1440 ) ≤ α ∗ (G
+                              1440 ). What are the exact values? Is Lemma 7.3 the best linear inequality
+of its kind for the seed, and do other contextuality scenarios give larger gaps? How small can a
+graph with Σ(G) < ξf (G) be?
+
+Other divergences. The proof of Theorem A uses three features of the Petz family. These
+are a closed form for the supported minimum with the tower property, the block structure used
+for unions and flagged mixtures, and data processing. For sandwiched divergences the answer is
+complete on the full data-processing range [ 12 , ∞]: Proposition 3.5 gives the supported minimum
+− log Z(1−β)/β and identifies the graph radii with the Petz family on [0, 2]. In particular, the
+orders 12 ≤ β < 1 give precisely the Petz sub-one family, not additional spectral points. Do other
+quantum divergences with these three features yield spectral points outside this common family?
+
+Convexity. In the ordinary spectrum, Vrana’s probabilistic refinement makes the spectrum
+log-convex [Vra21]. If the same held for ≤∗ , interpolating between ϑ and Σ would produce another
+continuum. The following is a heuristic, conditional on such a theory for ≤∗ ; it suggests that at
+least part of the Rényi family is not of this form. In the ordinary spectrum, vertex-transitive
+graphs are evaluated log-affinely along such interpolations [Vra22, Section 5]. If the same were
+true for ≤∗ , an interpolant with value 52 on C5 would carry no weight on ϑ, so it would be Σ
+itself. Since ϑ1 (C5 ) = 52 and ϑ1 ̸= Σ by Theorem C, ϑ1 would then not be such an interpolant; we
+do not know whether the ϑα with α < 21 would be. Making any of this rigorous would need an
+entanglement-assisted theory of probabilistic refinements, which we do not have.
+
+The pentagon curve. What is ϑα (C5 ) for 0 < α < 12 ? The bounds in Fig. 1 do not meet. The
+flat witness in Fig. 4(a) is optimal on [ 12 , 2], and the umbrella in panel (b) attains the order-zero
+value. At intermediate orders, the gap between the displayed bounds does not by itself decide
+which representation or center is optimal; the exact graph value remains open.
+
+Small separations. How small can a graph with Cmin < log Σ be? Thirty-two vertices suffice,
+and we have no reason to think this is minimal. Can the rational certificate behind Theorem C be
+replaced by a short analytic inequality, in the spirit of Lemma 5.1? And is the first level of the
+moment relaxation already exact for the three graphs of Table 1?
+
+                                                  28
+Non-commutative graphs. Duan, Severini and Winter’s quantum Lovász number extends ϑ
+to non-commutative graphs [DSW13], and Li and Zuiddam place it in the entanglement-assisted
+spectrum of non-commutative graphs. There the analogue of Θ∗ = ϑ fails: Wang and Duan exhibit
+non-commutative graphs whose entanglement-assisted zero-error capacity is strictly below the
+quantum Lovász number [WD18], so that spectrum contains another point, although no explicit
+one is known [LZ21, Theorem 33 and the remark after it]. Does the whole family ϑα extend,
+and does the product theorem survive? A positive answer at order two would give a single-letter
+formula for graph-level no-signalling simulation over non-commutative graphs, in contrast with
+the fixed-K quantity Σ(K), which can be strictly submultiplicative [WD16].
+
+
+Data and code availability
+The certificate data behind Theorem C and Table 1, the exact data for the values of ϑ and α∗
+quoted in Section 6, and the verification scripts named in the text are archived on Zenodo under
+the all-versions DOI 10.5281/zenodo.22983498, and are also available at https://github.com/
+Apsiape/the-lovasz-number-is-not-alone. They include an exact check of the arithmetic
+behind Theorem D. The archive documents the data format and pins the expected output of every
+script.
+
+
+Reproducibility
+The certificate data and their verification scripts accompany this paper (see Data and code
+availability). They are needed only for the finite rational claims of Section 6. The proof of
+Theorem D is complete by hand; the script projective_rank_separation.py re-checks its
+arithmetic. An additional deterministic matrix regression checks instances of the supported
+sandwiched minimum in Proposition 3.5, including the sub-one orders and endpoints. These finite
+numerical checks are not used as proof; the dimension-independent statements are proved in the
+text.
+
+
+AI-assisted tools
+Generative AI tools were used throughout the research and preparation of this manuscript,
+including for mathematical exploration, proof development and critique, literature organization,
+computational assistance, and drafting. The authors determined which results and arguments
+to include and take responsibility for the final manuscript. Exact computer-assisted claims are
+supported, where indicated, by accompanying deterministic certificates and verification scripts.
+
+
+A    The certificate
+Words and moments. For words L = a1 · · · am and R = b1 · · · bn in seed vertices, write
+PL = Pa1 · · · Pam , ER = Eb1 · · · Ebn and
+
+                                 m(L, R) = ⟨Ω, (PL ⊗ ER )Ω⟩.
+
+Every entry of the Gram matrix of Section 6 is such a moment. The following rules hold in every
+model.
+
+
+                                              29
+(R1) Equal adjacent letters in L or in R merge, since Pa2 = Pa and Eb2 = Eb .
+(R2) If L contains two adjacent letters a ̸= b that are non-adjacent in F , then m(L, R) = 0, since
+     Pa Pb = 0.
+(R3) If R ends in y, then m(L, R) = m(Ly, R), since (I ⊗ Ey )Ω = (Py ⊗ Ey )Ω.
+(R4) If R begins with y, then m(L, R) = m(yL, R), by the adjoint of the same identity.
+Reversing both words conjugates the moment, since (PL ⊗ ER )∗ = PL̄ ⊗ ER̄ . Let A0 be the 48
+automorphisms of F that fix vertex 0 (equivalently, that preserve the overlap classes). A relabelled
+representation is again a representation, and the constraints hv ≥ tkv are invariant because k is
+constant on classes. So we may average the Gram matrix over A0 and then take real parts. Both
+operations preserve positivity, and together they identify symmetry-related moments and reversed
+pairs. The verifier builds the key table from these rules only. So every identification in the table
+holds for the Gram matrix of every representation, in every dimension. The result has 1009 keys.
+
+Deleted vertices. In G32 and G72 the class-4 vertex is deleted. It stays in the seed and is
+represented by P0 = 0, and hence E0 = 0. All four rules remain valid for zero projections, no
+radial constraint is imposed on deleted vertices, and the relaxation needs no change.
+
+The relaxation and its dual. Let Γ(y) be the real symmetric matrix with one variable yκ per
+key, write 1 for the key of m(∅, ∅) = Tr σ, and let κv be the key of m(∅, v) = hσ (Pv ). Entries of
+the Gram matrix whose moment vanishes identically by the rules (R1)–(R4) are 0 in Γ(y); they
+carry no key and no equation below, so the corresponding entries of Z are restricted only by Z ⪰ 0.
+The primal problem is to maximize t subject to
+                          Γ(y) ⪰ 0,         y1 = 1,           yκv ≥ tkv (kv > 0).
+A dual certificate consists of Z ⪰ 0, multipliers µv ≥ 0 and a number λ such that, for every key κ,
+                                                 Zij +              µv = λ [κ = 1].            (17)
+                                   X                       X
+
+                             (i,j): key(i,j)=κ           v: κv =κ
+
+Pairing with Γ(y) gives 0 ≤ ⟨Z, Γ(y)⟩ = λ −          v µv yκv , and therefore
+                                                   P
+
+                                                                 λ
+                                         tH (F [k]) ≤ P                .
+                                                               v µv kv
+
+Exact positivity. The certificate file (see Data and code availability) contains, for each graph,
+the rational Gibbs witness, the multipliers µ, the nonzero entries of Z, one for each orbit of A0
+together with transposition, and a shift γ. The verifier rebuilds the seed, its 216 ordered non-
+adjacent pairs, the two-qubit representation, the overlap classes, the 48 automorphisms, the 409
+monomials and the key table. It checks every equation (17) and µ ≥ 0 in rational arithmetic, and
+it recomputes the Gibbs witness exactly. To prove Z ⪰ 0, it clears denominators, DZ ∈ Z409×409 ,
+rounds a floating-point Cholesky factor of the shifted matrix Z − γI at scale 240 to an integer
+matrix L, and checks in exact integer arithmetic that
+                                          R = 280 DZ − DLLT
+is symmetric and diagonally dominant with nonnegative diagonal. Then R ⪰ 0 and Z =
+LLT /280 + R/(280 D) ⪰ 0. The shift, γ = 10−5 , 2 · 10−7 and 10−5 for G32 , G44 and G72 , leaves
+room on the diagonal of R for the rounding error. Only the integer check counts. Whether the
+floating-point factorization succeeded plays no role.
+
+                                                         30
+Negative controls. The verifier runs two tampered certificates, and both must be rejected.
+One breaks an affine equation. The other changes only entries attached to moments that vanish
+identically, so every affine equation still holds but exact positivity fails.
+
+How the certificate was found. We followed the recovery procedure of [Mgh26]. A numerical
+SDP solution is symmetrized, rounded to dyadic rationals, and projected exactly onto the affine
+constraints by a minimum-norm correction, and positivity is then certified as above. None of this
+matters for correctness, which rests only on the exact checks.
+
+
+B     Deferred proofs
+B.1    Continuity in the order
+Proof of Proposition 3.4. Write f (α) = log ϑα (G).
+    Right continuity at α0 ∈ [0, 2). Pick a compatible family and a faithful center whose order-α0
+radius is at most f (α0 ) + ε. For fixed states with a faithful center, α 7→ Dα is continuous on [0, 2],
+including from the right at 0, because ρα → Πρ , and at 1, where the limit is the relative entropy.
+So lim supα↓α0 f (α) ≤ f (α0 ) + ε, and monotonicity gives the reverse inequality.
+    Left continuity at α ∈ (0, 1). Let 0 < β < α and ψ(t) = ln Tr ρt σ 1−t . By Hölder’s inequality ψ
+is convex, and ψ(1) = 0 ≥ ψ(0). So ψ(β) ≤ (1 − αβ )ψ(0) + αβ ψ(α) ≤ αβ ψ(α). Since both orders lie
+below one, this rearranges to
+
+                                                    α(1 − β)
+                                   Dα (ρ∥σ) ≤                Dβ (ρ∥σ).
+                                                    β(1 − α)
+
+The constant does not depend on the states or the dimension. Applying it to near-optimal witnesses
+at order β gives f (β) ≤ f (α) ≤ α(1−β)
+                                 β(1−α) f (β), and the constant tends to 1 as β ↑ α.
+
+
+B.2    Orthogonal blocks
+Proof of Lemma 4.4. For s ̸= 0 let A = σ s and f (t) = t1/s . For s = 0 let A = ln σ and f = exp.
+In each case f is convex on an interval containing the spectrum of A and f (A) = σ. Diagonalize
+Qj AQj on ran Qj in an orthonormal basis (ejk )k . Its eigenvalues are ⟨ejk , Aejk ⟩, so Jensen’s
+inequality for the spectral measure of A gives
+
+                           Zs (σ, Qj ) =       f (⟨ejk , Aejk ⟩) ≤
+                                           X                         X
+                                                                         ⟨ejk , σejk ⟩.
+                                           k                         k
+
+The vectors (ejk )j,k are orthonormal, so the total is at most Tr σ = 1.
+
+B.3    Exact confusability graphs
+Lemma B.1. In (6), (7) and (8), restricting to channels whose confusability graph is exactly G
+does not change the infimum.
+
+Proof. Restricting can only increase an infimum, so we show the reverse. Take a compatible family
+(ρx ) on H with center σ (or dominator T ). If E(G) = ∅, every compatible family already has
+exact confusability graph G, so there is nothing to prove. Assume henceforth that |E(G)| > 0.
+
+
+
+                                                      31
+Add an orthonormal vector fe for each edge e of G. For a vertex x of degree dx > 0, let Πx project
+onto the fe with e ∋ x, and let ΠE project onto all of them. Put
+                                     ε                            ε
+                ρ′x = (1 − ε)ρx ⊕      Πx ,   σ ′ = (1 − ε)σ ⊕       ΠE ,   T ′ = T ⊕ ε ΠE ,
+                                    dx                           |E|
+
+and leave isolated vertices unchanged. Adjacent x, y now overlap on f{x,y} , while non-adjacent
+vertices share no new vector. So the confusability graph is exactly G. Every Petz moment, relative
+entropy and support weight splits over the two summands, and the new summand contributes
+O(ε). So radii converge to the original ones as ε → 0. Also T ′ ≥ ρ′x and Tr T ′ → Tr T . The
+statement for Cmin follows from the order-one radius identity.
+
+B.4       The entanglement-assisted preorder
+Li and Zuiddam state the preorder for graphs through complements. Their Definition 7 [LZ21]
+                                              ∗
+(Definition 6 in arXiv:1810.00744v2) writes G → H if there are d ∈ N and d×d positive semidefinite
+matrices ρ and ρhg (g ∈ V (G), h ∈ V (H)) such that
+ (i)      h∈V (H) ρg = ρ for every g ∈ V (G), and
+                   h
+       P
+
+            ′
+ (ii) ρhg ρhg′ = 0 whenever {g, g ′ } ∈ E(G) and {h, h′ } ∈
+                                                          / E(H).
+                                                                                               ∗
+The entanglement-assisted cohomomorphism preorder is then G ≤∗ H if and only if G → H. Their
+graphs are confusability graphs, as ours are.
+                                                                                               ∗
+Lemma B.2. For graphs G and H, the relation G ≤∗ H of Li and Zuiddam, that is G → H, holds
+if and only if there are a state ω and positive semidefinite operators ωgh satisfying (9) and (10).
+
+Proof. Apply the definition to G and H. A pair {g, g ′ } is an edge of G exactly when g ̸= g ′ and
+g, g ′ are non-adjacent in G. A pair {h, h′ } is a non-edge of H exactly when h = h′ or h ∼ h′ in H,
+that is, when h ≃ h′ . The case h = h′ is included because graphs have no loops. So condition (ii)
+for G and H is (10), and condition (i) is (9) with ω = ρ. Both conditions are homogeneous, so
+dividing ρ and every ρhg by Tr ρ makes ρ a state. (A nonzero ρ is implicit in the definition, since
+ρ = 0 would relate every pair of graphs; Li and Zuiddam note that ρ may even be taken positive
+definite. In Cubitt et al.’s Definition 1, from which the definition is taken, ρ is the reduced state of
+a bipartite pure state, so it is a nonzero state [CMR+ 14, Definition 1].) Conversely, a state ω and
+operators ωgh satisfying (9)–(10) satisfy (i) and (ii) with ρ = ω in dimension d = dim H.
+
+
+References
+[AT75]          W. N. Anderson and G. E. Trapp. Shorted operators. II. SIAM Journal on Applied
+                Mathematics, 28(1):60–71, 1975.
+
+[BC19]          Boris Bukh and Christopher Cox. On a fractional version of Haemers’ bound. IEEE
+                Transactions on Information Theory, 65(6):3340–3348, 2019.
+
+[Bei10]         Salman Beigi. Entanglement-assisted zero-error capacity is upper-bounded by the
+                Lovász theta function. Physical Review A, 82:010303, 2010.
+
+[Bei13]         Salman Beigi. Sandwiched Rényi divergence satisfies data processing inequality.
+                Journal of Mathematical Physics, 54(12):122202, 2013.
+
+
+                                                    32
+[BL76]      Jöran Bergh and Jörgen Löfström. Interpolation Spaces: An Introduction. Springer,
+            1976.
+[Bla13]     Anna Blasiak. A graph-theoretic approach to network coding. PhD thesis, Cornell
+            University, 2013.
+[CB26]      Hao-Chung Cheng and Mario Berta. Superadditivity for entanglement-assisted
+            communication. arXiv:2607.15151, 2026.
+[CLMW10] Toby S. Cubitt, Debbie Leung, William Matthews, and Andreas Winter. Improving
+         zero-error classical communication with entanglement. Physical Review Letters,
+         104(23):230503, 2010.
+[CLMW11] Toby S. Cubitt, Debbie Leung, William Matthews, and Andreas Winter. Zero-error
+         channel capacity and simulation assisted by non-local correlations. IEEE Transactions
+         on Information Theory, 57(8):5509–5523, 2011.
+[CMR+ 14] Toby Cubitt, Laura Mančinska, David E. Roberson, Simone Severini, Dan Stahlke,
+          and Andreas Winter. Bounds on entanglement-assisted source-channel coding via
+          the Lovász ϑ number and its variants. IEEE Transactions on Information Theory,
+          60(11):7330–7344, 2014.
+[Csi95]     Imre Csiszár. Generalized cutoff rates and Rényi’s information measures. IEEE
+            Transactions on Information Theory, 41(1):26–34, 1995.
+[CSW10]     Adán Cabello, Simone Severini, and Andreas Winter. (Non-)contextuality of physical
+            theories as an axiom. arXiv:1010.2163, 2010.
+[Dal13a]    Marco Dalai. Lovász’s theta function, Rényi’s divergence and the sphere-packing
+            bound. In 2013 IEEE International Symposium on Information Theory, pages 231–235,
+            2013.
+[Dal13b]    Marco Dalai. Lower bounds on the probability of error for classical and classical-
+            quantum channels. IEEE Transactions on Information Theory, 59(12):8027–8056,
+            2013.
+[DSW13]     Runyao Duan, Simone Severini, and Andreas Winter. Zero-error communication via
+            quantum channels, noncommutative graphs, and a quantum Lovász number. IEEE
+            Transactions on Information Theory, 59(2):1164–1174, 2013.
+[DW16]      Runyao Duan and Andreas Winter. No-signalling-assisted zero-error capacity of
+            quantum channels and an information theoretic interpretation of the Lovász number.
+            IEEE Transactions on Information Theory, 62(2):891–914, 2016.
+[DW17]      Marco Dalai and Andreas Winter. Constant compositions in the sphere packing
+            bound for classical-quantum channels. IEEE Transactions on Information Theory,
+            63(9):5603–5617, 2017.
+[FL13]      Rupert L. Frank and Elliott H. Lieb. Monotonicity of a relative Rényi entropy. Journal
+            of Mathematical Physics, 54(12):122201, 2013.
+[GGL22]     Li Gao, Sander Gribling, and Yinan Li. On a tracial version of Haemers bound. IEEE
+            Transactions on Information Theory, 68(10):6585–6604, 2022.
+
+                                               33
+[Hae79]     W. Haemers. On some problems of Lovász concerning the Shannon capacity of a
+            graph. IEEE Transactions on Information Theory, 25(2):231–232, 1979.
+
+[Ji13]      Zhengfeng Ji. Binary constraint system games and locally commutative reductions.
+            arXiv:1310.3794, 2013.
+
+[Lov79]    László Lovász. On the Shannon capacity of a graph. IEEE Transactions on Information
+           Theory, 25(1):1–7, 1979.
+
+[LZ21]     Yinan Li and Jeroen Zuiddam. Quantum asymptotic spectra of graphs and non-
+           commutative graphs, and quantum Shannon capacities. IEEE Transactions on
+           Information Theory, 67(1):416–432, 2021.
+
+[Mer90]    N. David Mermin. Simple unified form for the major no-hidden-variables theorems.
+           Physical Review Letters, 65(27):3373–3376, 1990.
+
+[Mgh26]     Nidhal Mghirbi. Identity fibers and certified moment completion in noncommutative
+            Gram spectrahedra. Manuscript under journal review, 2026.
+
+[MLDS+ 13] Martin Müller-Lennert, Frédéric Dupuis, Oleg Szehr, Serge Fehr, and Marco
+           Tomamichel. On quantum Rényi entropies: a new generalization and some properties.
+           Journal of Mathematical Physics, 54(12):122203, 2013.
+
+[MR16]     Laura Mančinska and David E. Roberson. Quantum homomorphisms. Journal of
+           Combinatorial Theory, Series B, 118:228–267, 2016.
+
+[NPA08]    Miguel Navascués, Stefano Pironio, and Antonio Acín. A convergent hierarchy of
+           semidefinite programs characterizing the set of quantum correlations. New Journal
+           of Physics, 10:073013, 2008.
+
+[OPW97]     Masanori Ohya, Dénes Petz, and Noboru Watanabe. On capacities of quantum
+            channels. Probability and Mathematical Statistics, 17(1):179–196, 1997.
+
+[OTB26]    Aadil Oufkir, Marco Tomamichel, and Mario Berta. Error exponent of activated
+           non-signaling-assisted classical-quantum channel coding. Letters in Mathematical
+           Physics, 116(2):33, 2026.
+
+[OYB26]     Aadil Oufkir, Yongsheng Yao, and Mario Berta. Strong converse exponent of channel
+            interconversion. Annales Henri Poincaré, 2026. Published online 17 September 2026;
+            arXiv:2509.15200.
+
+[Per90]    Asher Peres. Incompatible results of quantum measurements. Physics Letters A,
+           151(3–4):107–108, 1990.
+
+[Pet86]    Dénes Petz. Quasi-entropies for finite quantum systems. Reports on Mathematical
+           Physics, 23(1):57–65, 1986.
+
+[PX03]      Gilles Pisier and Quanhua Xu. Non-commutative Lp -spaces. In W. B. Johnson and
+            J. Lindenstrauss, editors, Handbook of the Geometry of Banach Spaces, volume 2,
+            pages 1459–1517. Elsevier, 2003.
+
+[Sha56]    Claude E. Shannon. The zero error capacity of a noisy channel. IRE Transactions on
+           Information Theory, 2(3):8–19, 1956.
+
+                                             34
+[SHRT26]   Tina Shariat, Matt Hoogsteder-Riera, and Marco Tomamichel. Monotonicity
+           of the Rényi channel capacity under non-signaling assisted channel simulation.
+           arXiv:2609.34213, 2026.
+
+[Str88]    Volker Strassen. The asymptotic spectrum of tensors. Journal für die reine und
+           angewandte Mathematik, 384:102–152, 1988.
+
+[SW01]     Benjamin Schumacher and Michael D. Westmoreland. Optimal signal ensembles.
+           Physical Review A, 63:022308, 2001.
+
+[Tom16]    Marco Tomamichel. Quantum Information Processing with Finite Resources. Springer,
+           2016.
+
+[Vra21]    Péter Vrana. Probabilistic refinement of the asymptotic spectrum of graphs. Combi-
+           natorica, 41:873–904, 2021.
+
+[Vra22]    Péter Vrana. Noncommutative extensions of parameters in the asymptotic spectrum
+           of graphs. arXiv:2207.10483, 2022.
+
+[WD16]     Xin Wang and Runyao Duan. On the quantum no-signalling assisted zero-error classical
+           simulation cost of non-commutative bipartite graphs. In 2016 IEEE International
+           Symposium on Information Theory (ISIT), pages 2244–2248, 2016.
+
+[WD18]     Xin Wang and Runyao Duan. Separation between quantum Lovász number and
+           entanglement-assisted zero-error classical capacity. IEEE Transactions on Information
+           Theory, 64(3):1454–1460, 2018.
+
+[WE19]     Pawel Wocjan and Clive Elphick. Spectral lower bounds for the orthogonal and
+           projective ranks of a graph. Electronic Journal of Combinatorics, 26(3):P3.45, 2019.
+
+[WWY14]    Mark M. Wilde, Andreas Winter, and Dong Yang. Strong converse for the classical
+           capacity of entanglement-breaking and Hadamard channels via a sandwiched Rényi
+           relative entropy. Communications in Mathematical Physics, 331(2):593–622, 2014.
+
+[Zui19]    Jeroen Zuiddam. The asymptotic spectrum of graphs and the Shannon capacity.
+           Combinatorica, 39:1173–1184, 2019.
+
+
+
+
+                                              35
+

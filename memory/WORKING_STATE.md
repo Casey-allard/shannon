@@ -378,3 +378,20 @@ Result: most of Step 19 rounds 7–8 and r8–r14 restates earlier work.
 
 Genuinely new, and none of it moves Θ: C₃/C₉ Galois-silent, Lemma P/AR, the negative routing-kernel answer, and the r13/r14 nulls. BREAKTHROUGHS §7 and OPEN_PROBLEMS §8 corrected.
 
+
+
+---
+
+## 2026-12-16 (Step 21, evening) — massive closure & synthesis campaign
+
+**Campaign:** `research/socratic_step21_breakthrough/` (7 seats + lead synthesis `STEP21_SYNTHESIS.md`; anchor `bb2c058`).
+
+- **Q-Ψ: strength-blind for d=1..12 (closed at the LP level).** All 54 feasible cells of the D₇≀S_d-symmetrised Delsarte type-LP with OA-strength vanish on frequency types of weight ≤ T equal ϑ^d (max relative deviation 3.0e-13; dual bounds θ^d+8.6e-9). T_max(d)=0,1,1,2,3,3,4,4,5,6,6,7 (LP-only wall, strictly below Rao); d=11 T=7 and d=12 T=8 are exactly infeasible by rational Farkas certificates. C5 gate passes (d≤11). The literal "primal OA" strengthening is refuted (OA strength does not force difference-type counts to be uniform; its correct projection form has the same row space as the spectral rows). ⇒ no Delsarte-level MR lever; the growing-strength OA blueprint is LP-consistent.
+- **char-7 D1 at n=3: negative.** Correct bracket is [9.33651, 10.3939]. The only char-7 effect is on non-optimal Z7^n circulants (their F7 rank *rises*). Next: test 7-integrality of Step 1's `O_idem(C7³) ≤ 35966/979` certificate.
+- **α(U_lowe_K6): unresolved; evidence says 367.** ILS 5.75e9 iters, clique LP 377.55 (odd-cycle tight; 11 valid α≤367 cuts do not move it), no 368. CP-SAT (7 workers, 7200 s from 15:11 ET) still running; will write `multiframe_alpha/results/alpha_K6_cut.json` (~17:11 ET). K7/K8 not attempted.
+- **Face II level-3 first data:** Las₃⁺(C7²)=10=α; sparse Las₃⁺(C7³)=34.194→34.118→34.110 (above full level-2 ≈34.0); C5² gate pass (5). G27 control impossible by brute force (G27² level-3 = 37,772,649 states); no n-uniform ansatz.
+- **Construction synthesis:** keyed-coset OA census negative (d4 best 105<108; d5 sampled 343<367); high-T Q-ψ optimum is indecomposable; exact optima' low-weight Fourier mass collapses with d (OA-like: wt1 4.9e-2→1.4e-4, wt2 0.747→2.2e-3 for d=2..5).
+- **Spectral synthesis:** admissibility filter; candidates S1 weighted-pentagon fixed-type gap (Θ_w(C5;p*)<ϑ_w), S2 tracial n=4 (Aitken 3.3126), S3 mixed Lovász–Motzkin Θ_mix(θ); new negative θ_α≥ϑ for all α.
+- **Literature:** no new sub-ϑ claim; public lower record still 6.99e-9 below C23; new imports: honeycomb representation hierarchy, higher-order Delsarte dual, exact-size integrality/capacity cuts.
+
+**Next:** S1 weighted-pentagon type-LP; nonlinear / exact-size strengthenings of Q-Ψ; S2 tracial n=4; Face-II G27 control; finish α(U_lowe_K6); char-7 7-integrality check. See `research/socratic_step21_breakthrough/STEP21_SYNTHESIS.md`.
