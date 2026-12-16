@@ -84,3 +84,30 @@ Two further equivalent names. "Edge-free" ⟺ "all 2ⁿ subset sums distinct" (d
   - Stage 25 C9-A1 (d₁ ≥ 6, d₂ ≥ 9, d₃ ≥ 10);
   - gen26 3-slab / arithmetic-diamond DFS (0 / 912,029+ [12,7] extensions);
   - OPEN_PROBLEMS: d_max(5) ∈ {12, 13}.
+
+## 9. The [13,8] reductions, read (2026-12-16), and the cost of finishing
+**Correction to §8:** G34 does not reduce existence to 432 cases. It is an **automorphism** result. A hypothetical [13,8] code has no automorphism of prime order 2, 5, 7, 11, 13, nor of order 3 with 1, 2 or 4 cycles. Only the 3×3+4 type, dimensions (4,2,2), 432 plane pairs in 9 orbits, is undecided. So symmetric constructions cannot work; the existence search is not made smaller.
+
+**What is proved about a hypothetical [13,8]₇** (V = the 5-dim dual):
+- d₁(V) ∈ {6,7,8}, d₂ ∈ {9,10}, d₃ ∈ {10,11}, d₄ = 12, d₅ = 13. Stage 25 C9-A1 proved d₁ ≥ 6 via a classification of (8,4) multisets in PG(3,7) plus 10.2 billion linker pairs.
+- Column form: at most 7 of the 13 parity columns lie in any hyperplane; at most 4 in any codim-2 subspace; at most 3 in any plane; no two columns parallel.
+- G29: MacWilliams range [24, 264]; G30: zero (6,3) subcodes; G31: d₁ ≥ 5, d₂ ≥ 8 (superseded).
+
+**gen25/26 exact search** (`gen26_.../track2_aniso_and_13_8/sidon_13_8_diamond_prune.cpp`). It is the dissociated-sequence formulation. **So the computational side of my §2 framing is also not new; only the link to the D_± literature is.**
+- Audited by the lead and judged sound:
+  - basis WLOG;
+  - signed-permutation symmetry breaking (c₁ is an orbit representative, c₂ is minimal under Stab(c₁), later columns have increasing index);
+  - pruning thresholds 20 and 6 are below the true needs of 26 and 8, so they are lossless;
+  - the depth-6 "diamond" test is exactly the extension condition.
+- **The earlier run was stopped by a 240 s cap**, with 463/27,943 branches done and 0 hits. Those were the high-orbit branches, which are cheap.
+- **Lead's timing of a random sample** (unmodified search, branches shuffled; 30 threads, 9 min):
+  - 9 of 39 started branches finished, taking 0.7 to 518 s;
+  - the other 30 were still running after 540 s.
+  - So the typical branch costs well over 500 thread-seconds, and the full run is **at least ~10 days on 30 threads, likely more** (heavy tail).
+  - **Not the ~4 h first guessed.**
+- **To make an exhaustive proof feasible, add lossless pruning first:**
+  - (a) the proved column-incidence bounds above (≤ 7 per hyperplane, ≤ 4 per codim-2, ≤ 3 per plane, none parallel), checked incrementally;
+  - (b) the exact need counts 26 / 80 / 242 at depths 5 / 4 / 3;
+  - (c) stronger canonicity (orderly generation under the full stabiliser, not only for c₂).
+  - Then re-time a random sample before committing days of CPU.
+  - Using (a) makes the result depend on Stage 25 C9-A1 and C8-A1, which would need independent re-verification.
