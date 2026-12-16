@@ -60,3 +60,24 @@ Idempotence convolves Ĉ with itself, combining frequency classes coordinatewise
 ## 6. Next concrete step
 
 For real codes (n = 2, 3), decompose the idempotence identity at odd-parity frequencies by orientation type, using the table in §4. Ask whether a co- versus counter-orientation imbalance gives an inequality that codes satisfy and the ghost cannot satisfy in any 0/1 realisation. It is exact and takes seconds. It is the first test that uses the constraint the ghost lacks.
+
+## 7. Orientation-resolved idempotence test — result (lead, 2026-12-16) [NUMERICAL, exact; identity checked on every set]
+
+**Script.** `verify/v_r14_orientation.py`. At each odd-±3-parity frequency ξ, idempotence gives 7ⁿ|ĝ(ξ)|² = Σ_η Re[ĝ(η)ĝ(ξ−η)·conj ĝ(ξ)]. Each ±3 coordinate of ξ is either **created** (both inputs non-±3, hence co-oriented by §4) or **carried** (one input ±3). Share of odd-parity mass from pairs with at least one created coordinate:
+
+| | Real codes | Random same-size sets (300) |
+|---|---|---|
+| n = 2, all 980 maximum codes | 0.2117 (0.2029–0.2253) | 0.2797 (sd 0.0897) |
+| n = 3, all 1,016 orbit reps | 0.3144 (0.2579–0.3878) | 0.3643 (sd 0.0328) |
+
+**Verdict.** No separation.
+- Codes lean slightly toward **carrying** ±3 components rather than creating them by co-oriented pairs: 0.75 sd at n = 2, 1.5 sd at n = 3.
+- The code range overlaps the null.
+- At n = 2–3, orientation-resolved parity transfer is a weak tendency, not a signature that a bound could rest on.
+- (The ghost has no phases, so it cannot be tested this way. The control is the random-set null, the repo's A38-3 practice.)
+
+**Where the parity route stands.**
+- Parity **amount** does not separate codes from the ghost (§3).
+- Parity **creation by orientation** does not separate codes from random sets (this section).
+- What remains untested is the exponential-scale version: whether the carried/created balance drifts with n. With complete code lists only up to n = 3, that cannot be measured. It would need a theoretical argument.
+- The route is not closed, but it has no empirical foothold at small n beyond the Delsarte-level concentration of §2.
