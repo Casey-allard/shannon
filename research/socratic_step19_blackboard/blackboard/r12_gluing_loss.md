@@ -178,3 +178,15 @@ What survives as genuine knowledge:
 - Lemma P: C₅'s α-ratios oscillate permanently above ϑ.
 
 **New question this raises (open).** Does α(C₇ⁿ)/Θ(C₇)ⁿ have a parity (or other periodic) oscillation like C₅'s? A permanent oscillation would make any per-step mechanism impossible for C₇ too. Its absence would be a structural fact about C₇ that no current method sees.
+
+## 11. The owner's "bubble" picture (2026-12-16): identification and cross-links
+
+- **Identification [standard fact].** Projecting the cube {0,1}ⁿ along its main diagonal gives the **permutohedron** (Voronoi cell of A*_{n−1}). The two diagonal ends 0…0 and 1…1 collapse to the centre.
+  - n = 3: the hexagon with a doubled centre, i.e. the owner's 6 + 1 picture.
+  - n = 4: the truncated octahedron, the Kelvin minimal-energy foam cell.
+  - Permutohedra tile space.
+- **Prior work.** Stage 40 Move 3 (`stage40_mixed_las2_and_diagonal_cube/phase1_moves/M3_DIAGONAL_CUBE_A2_SHEETS.md`) did n = 3: (1,1,1) A₂ sheets, and 𝕋_{3.5}³ as a helical mapping torus over the hexagonal base with an order-3 screw.
+  - Dual cut families gave zero gain (Thm M3-5; audit-corrected wording).
+  - No file uses the all-n permutohedral version: a grep for "permutohedr" finds nothing.
+- **Cross-link found today.** Stage 40's **Law M3-D1** [EMPIRICAL, null-controlled]: for d ≥ 4, champion codes suppress (3,3,3) by 4–9× and concentrate on (3,±1,±1) and (3,±2,±1). That is the same spectral shift measured in r8 §7.7 for the n = 3 Lasserre-2 optimum against real codes (two-±3 → one-±3 frequencies). Two independent observations of one phenomenon.
+- **Why the projection alone cannot beat the volume bound.** Fibre the 3.5-torus by diagonal circles (t-period 3.5). A unit cube meets the circle through offset y in a chord of length 1 − range(y). Summing chords per circle and integrating reproduces M ≤ 3.5ⁿ. At capacity the packing is exponentially sparse (r11 §1), so most circles are empty and per-circle parity (at most 3 full chords in 3.5) does not accumulate. Any gain must couple permutohedral shadows across circles: the same coupling requirement as S3/S4.
