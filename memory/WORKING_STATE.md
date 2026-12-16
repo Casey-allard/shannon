@@ -395,3 +395,14 @@ Genuinely new, and none of it moves Θ: C₃/C₉ Galois-silent, Lemma P/AR, the
 - **Literature:** no new sub-ϑ claim; public lower record still 6.99e-9 below C23; new imports: honeycomb representation hierarchy, higher-order Delsarte dual, exact-size integrality/capacity cuts.
 
 **Next:** S1 weighted-pentagon type-LP; nonlinear / exact-size strengthenings of Q-Ψ; S2 tracial n=4; Face-II G27 control; finish α(U_lowe_K6); char-7 7-integrality check. See `research/socratic_step21_breakthrough/STEP21_SYNTHESIS.md`.
+
+
+---
+
+## 2026-12-16 (late evening) — Step 22 planning: the Grand Blackboard dispatch
+
+Plan and recon (no new theorem): `research/socratic_step22_grand_blackboard/` — `DISPATCH_PLAN.md` (roster of ~30 seats across six schools + command, ledger protocol, hypothesis-card template, scoring, wave schedule, seeded attack board), `EXTERNAL_FRONTIER_AUDIT.md` (late-2026 OpenAI/Anthropic scan: no new Θ(C₇) claim; top imports I1–I8), `PROBLEM_ANATOMY_PHYSICS.md` (equivalent formulations, phase-transition/order-parameter reading, physics-native H1–H7).
+
+Step 21 follow-up snapshot: CP-SAT t=1 subproblem returned UNKNOWN after 900 s (sol_size 1905; `multiframe_alpha/results/cpsat_K6_t1.json`); main CP-SAT (7 workers, 7200 s from 15:11 ET) still running.
+
+Goal unchanged: Θ(C₇). The first wave (8 seats) is specified in `DISPATCH_PLAN.md` §7 and is ready to launch.
