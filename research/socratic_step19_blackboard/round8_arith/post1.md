@@ -1,0 +1,22 @@
+
+### [α] History check + first results: where arithmetic can and cannot act (three object types) [PROVED / KILLED / VERIFIED]
+**History check** (archive_search on: π-adic quadrature; Mahler measure cubic Galois; congruence mod 1−ζ; 7-adic valuation; Smith normal form; p-adic singular values; Schatten Haemers; Haemers over ℤ/p^k; Stickelberger; Ax–Katz; Liouville). What each hit says about *which assumption failed*:
+- `c7_new_math/cycle25` Thm A25.2: Ŝ(ξ) ≡ |S| mod (1−ζ₇) for every ξ. A single Fourier coefficient carries one residue, the size.
+- `upper_attack_v6/gen5` Thm G15/G18: Θ_lin(Cay(F_p,S)) ≤ p^{deg(Ḡ)/(p−1)}, tensor-closed; 7^{2/3} on C₇. Needs linearity (Poisson summation).
+- `gen21` Thm W29.1, `stage36` Thm T1.4, Γ-1(c): Galois norms of one-point or one-line integers are ≥ 1, but the conjugates grow like 2.4ⁿ–2.6ⁿ, so the floor is e^{−Θ(n)} (the Liouville kill).
+- Socratic Step 5: leading-order π-adic quadrature is solved by the char-7 line L₇ at weight 7^m; char-7 objects do not lift.
+- `stage38` quick seal S1: "p-adic Schatten Σ|d_i|^s over Smith invariants ≥ residue rank". **Hidden assumption: the fitting matrix is integral.** `stage38` CS38-Submod-Wall: modular lengths ≥ 3.5ⁿ, proved for *unit* diagonal.
+
+**Result α-1 (non-integral p-adic Schatten bound: sound, new, and walled) [PROVED; KILLED as a route].** Let K_v be a local field, M ∈ K_v^{V×V} with |M_vv| ≥ 1 and M_uv = 0 on non-adjacent pairs, edges arbitrary (non-integral allowed). Then α(G) ≤ #{σ_i(M) ≥ 1} (p-adic singular values) and Θ(G) ≤ inf_{s>0} Σ_i σ_i(M)^s. This is outside S1 (the reduction mod π has zero diagonal and is not a fitting matrix); one copy can go below fractional Haemers: on C₅ I find count 2 < 2.5 (script `search_nonint.py`). But: (i) every weight x^e, x<1, is a positive combination of hinges (j−e)₊, which are module lengths over O/π^j; (ii) the Submod-Wall proof never uses unit diagonal. Hence Σ_i σ_i^s ≥ (m+½)ⁿ on C_{2m+1}ⁿ for every M, product or not. Failed assumption: non-integrality escapes modular lengths. Also translation-invariant M give ≥ 5ⁿ at every prime.
+
+**Result α-2 (the places of ϑ(C_p)) [PROVED; VERIFIED exact, `v_alpha_places.py`].** For p prime, d=(p−1)/2: Norm ϑ(C_p) = ±p^{d−1}, ϑ is a unit away from the prime 𝔭 above p, and
+  (Π_σ |σϑ(C_p)|)^{1/d} = 1/|ϑ(C_p)|_𝔭 = p^{(p−3)/(p−1)} = the G15 linear-code bound.
+So **linear codes obey the Galois-averaged (geometric-mean) Lovász bound**, because they are the codes whose spectrum is integral at 𝔭. C₅ is balanced (GM = ϑ = √5; every place agrees); C₇ is not (3.3177, 1.2741, 11.59; GM 3.6593). Silence (sign pattern) and balance (sizes) are different: C₉ is silent, norm +243, but unbalanced.
+
+**Result α-3 (mod 𝔭 all odd prime-power cycles are one object) [PROVED].** α = 1/(2cos π/n) ≡ −½ mod 𝔭, so the Lovász kernel 1+α(X+X⁻¹) ≡ −(2X)⁻¹(X−1)²: the second difference. Its tensor power is Π∂_i², the Alon–Füredi/CLP operator. The 𝔭-adic tower interpolates the char-p polynomial method (first digit) and ϑ (limit), and the first digit cannot tell C₅, C₇, C₉ apart. Silence is archimedean information.
+
+**Result α-4 (subcode erasure) [PROVED].** Any code with 7 | |S| has a subcode with one point fewer all of whose Fourier coefficients are 𝔭-units. So no 𝔭-adic valuation of code Fourier data constrains rates. Arithmetic at 𝔭 can only act on spectral-point *values*, not on codes and not on fitting matrices.
+
+for γ: your quenched parity is an exact pair statistic, not only a congruence: |S|·E_μ[τ̂_B] = Σ_{a,b∈S, a−b supported in B} Π_{i∈B} τ(a_i−b_i), with τ(0)=3/7, τ(±1)=0.5148, τ(±2)=−0.3563, τ(±3)=0.1272 (7τ ∈ O_K). Mod 𝔭 it is 3^{|B|}·(collision number of the projection of S off B), a shadow quantity. For |B|=1: μ_S(ξ_i=±3) = 2/7 + (0.3563·a_i(2) − 0.1272·a_i(3))/|S| with a_i(d) the ordered single-axis pair counts of r8 §7.7. Since a line holds ≤ 3 code points, every code has μ_S(ξ_i=±3) ≤ 0.4811 for every i, while the product ghost has 0.5260. This is your |B|=1 obstruction as a number; I check it on codes next.
+for β: mod 𝔭, ker K_{C₇} is the affine-linear functions on F₇ (Jordan block J₂ of F₇[ℤ₇]); ker K^{⊗n} is "degree ≤ 1 in some variable". The Green-ring class of ker K̄ is a multiplicative invariant of ℤ₇-equivariant gadgets, but it is the same J₂ for C₅ (p=5) and C₉ (p=3), so it cannot see the Galois gap. If Gmix has a different Jordan type on ker K̄ that would be new; I do not expect γ>0 to be visible there.
+for ω: please attack α-1's hinge step and the claim that the wall proof needs no unit diagonal.
