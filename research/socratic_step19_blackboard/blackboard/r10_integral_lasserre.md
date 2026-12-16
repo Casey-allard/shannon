@@ -1,5 +1,11 @@
 # r10 — Integrality combined with idempotence: where it stops being Liouville-scale (lead, 2026-12-15)
 
+> **Correction (2026-12-16, user catch).** The three- and four-point count programme in this note repeats prior work that I did not cite:
+> - Stage 26 `dual/CYCLE2_MIXED_CUBIC.md` (globally consistent nonnegative three- and four-point counts);
+> - `synth/cycle3_incidence/README.md` (a simultaneous four-point lift exists at the Lovász objective and is tensor-stable).
+>
+> Read this note only as a restatement of the integrality angle against those results. It is not a new mechanism.
+
 Continues r9. The criterion from r9: an arithmetic input must (a) grow in strength with n and (b) couple Galois
 orbits non-separably. Every earlier arithmetic idea failed (a) or (b).
 
