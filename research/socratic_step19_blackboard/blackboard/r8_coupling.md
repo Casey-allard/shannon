@@ -276,3 +276,52 @@ So the fibres are **nearly uncorrelated**, and adjacent fibres are occupied toge
 - So the evidence for M that bears on the ghost is two steps (2 → 3, and 3 → 4 conditionally), not three.
 
 **Restated target.** The object to understand is the **n = 3 optimum minus its real-code part**: how much of the Las₂(C₇³) solution is a mixture of 33-point codes, and what the remaining ≥ 1.10 looks like. Stage 23 holds certified n = 3 solutions (`WD-2_3_Las2_C73_C74_npz_certs`).
+
+### 7.7 The n = 3 optimum against all 33-point codes (lead, 2026-12-15) [NUMERICAL; identity-checked]
+
+**Logic first.** An optimum with value above 33 cannot contain a 33-code component in the convex sense: removing it would leave a feasible point above the optimum. So "splitting" means comparing statistics.
+
+**Inputs (both from the repo).**
+- Codes: `search/upper/c7_cube_33_orbits.txt`, the complete classification. 1,016 orbits, 16,672,544 codes; every one re-checked independent by the script.
+- Las₂: Stage 41's engine at n = 3 (read-only import), 1,200 ADMM iterations, residuals about 1e-5. Values 34.0375 (nonnegative) and 34.1236 (signed).
+- Scripts: `verify/v_r8_n3_pair_stats.py`, `verify/v_r8_n3_spectrum.py`.
+- Sanity: the Delsarte identity Λ_R-energy/(343·N) = 1 − N/ϑ³ holds on both sides (0.09632 for codes; 0.06554 vs 0.06555 for Las₂).
+
+**Finding 1 — the optimum behaves like a set of fixed size 34.12.** E[N(N−1)] = 1130.31 and E[N]·(E[N]−1) = 1130.30, so the pseudo-variance of the size is zero to four digits.
+
+**Finding 2 — pair differences (a(D) = expected number of x with x and x+D both chosen; signed Las₂ ÷ codes).** A uniform rescaling would give 1.070 everywhere. Instead:
+
+| Depleted | Ratio | Enhanced | Ratio |
+|---|---|---|---|
+| (0,0,3) | 0.50 | (2,2,2) | 1.25 |
+| (0,2,2) | 0.74 | (0,1,2) | 1.17 |
+| (0,0,2) | 0.83 | (0,2,3) | 1.14 |
+| (1,2,2) | 0.86 | (1,1,2) | 1.13 |
+| (3,3,3) | 0.92 | (0,3,3) | 1.12 |
+| (1,3,3) | 0.96 | (2,3,3) | 1.12 |
+
+The single-axis differences (0,0,2) and (0,0,3) are both depleted.
+
+**Finding 3 — spectrum by frequency class (share of total Fourier mass).**
+
+| Class | Codes | Las₂ signed |
+|---|---|---|
+| zero frequency | 9.62% | 9.95% |
+| R: no ±3 coordinate (must vanish on the ϑ-face) | 6.12% | 4.88% |
+| a single ±3, other coordinates 0 (must vanish on the face) | 0.73% | 0.40% |
+| face, irrational directions | 70.43% | 69.50% |
+| V^Gal: one coordinate in each class (Lemma C1) | 13.11% | 15.28% |
+
+By frequency type, Las₂ ÷ codes:
+- exactly one ±3 with the other two nonzero: (1,1,3) 1.14, (1,2,3) 1.21, (2,2,3) 1.27;
+- two ±3: (0,3,3) 0.60, (1,3,3) 0.59, (2,3,3) 0.85;
+- three ±3: 0.93;
+- no ±3: all between 0.32 and 1.02.
+
+**Cross-links (suggestive, not proved).**
+- **Stage 38, Thm D1-1.** There the binding level-2 direction sits at frequency (0,…,0,3) on the weight-1 difference (0,…,0,2). Here the single-±3 frequency is cut to 0.56 and the weight-1 differences are the most depleted. Same place.
+- **Γ-3 (parity balance).** Γ-3's signed sum distinguishes frequencies by the parity of the number of ±3 coordinates. Mass here moves *from* two-±3 frequencies *to* one-±3 frequencies.
+- **Lemma C1.** V^Gal has the largest relative gain of any class (+16.5%). But the single biggest gainer, (2,2,3), is not in V^Gal, so C1 does not explain the shift on its own.
+- **Stage 26.** Mass leaves exactly the two classes that must vanish on the ϑ-face (R and single-±3). That is the Delsarte identity restated, so it is not independent evidence.
+
+**Status.** These are measurements of one optimum at n = 3. Nothing here proves or refutes Conjecture M or Las-ϑ.
