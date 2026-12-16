@@ -162,7 +162,7 @@ def h_irreps():
         if pi == 0:
             mats.append(np.diag([(-1.0) ** b1, (-1.0) ** b2]))
         else:
-            mats.append(np.array([[0.0, 1.0], [1.0, 0.0]]))
+            mats.append(np.array([[0.0, (-1.0) ** b1], [(-1.0) ** b2, 0.0]]))
     out["std"] = mats
     return out
 

@@ -17,3 +17,14 @@ Earlier entries: K22-01..K22-07 in the pre-Round-1 kill ledger (Q-ψ strength-bl
 - K22-21 H22-022 Hadamard→OA: orders ≢0 mod49; no q=7 OA. (extremal_additive)
 - K22-22 H22-025 Fisher–Rao wildcard: n=1 vacuous. (wildcard_translator)
 - K22-23 H22-001 weighted-pentagon n=2,3 type-refined Haemers seed: vacuous at p* (nearest rational types are clique-supported; p* needs n≥23). (spectral_architect)
+
+
+## Round 2 additions
+- K22-24 H22-006 pass-band: Delsarte-LP consequence (P_pass(a*)=(θ/7)^d; min P_pass over LP feasible set = threshold; OA strength no gap; BCK LP-tight gives θ^d exactly). Withdrawn — do not cite as a new inequality.
+- K22-25 scalar moving-subspace profile 21.975837 was not optimal: correct 18.048229 (still > LP 11.0069). Do not reuse the old number.
+- K22-26 H22-CH-2 E=std frame-profile m=1: optimum 39.817305 (λ=.631, Δ=.0317), > LP 11.0069; random m=2/3/4 frames λ≤.156. Only structured m≥2 or a θ-ceiling theorem remains.
+- K22-27 type-restricted mixed LM (H22-015×H22-001): fails θ=0 endpoint (max |θ0−λ(P)|=.3466); quadratic type-adaptive kernel ≠ Marton λ.
+- K22-28 additive-decomposable 588 → no lift to d=3,4,5 (exhaustive no S=A+B at 33/108/367).
+- K22-29 pass-band × exact-size BCK: collapses (.9927→.99988); pass-band × OA negative; pass-band × weighted pentagon no gap.
+- K22-30 one-shot per-class |S·S|/E× not Aut-class invariants (extremal_additive README §3; main claims stand).
+- K22-31 Aitken extrapolation from tracial n=1..3 is not a rigorous bound; n=3 not independently re-verified.

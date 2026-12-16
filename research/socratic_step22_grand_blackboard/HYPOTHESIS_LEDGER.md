@@ -34,3 +34,17 @@ States: raised → tested → survived/refuted → promoted. Round 1 seats: 8/8 
 | H22-028 | pass-band gap × type-LP/OA (Round-2 fusion candidate) | R2 | raised | from H22-006 × H22-002/003 |
 | H22-029 | frame-profile × Fourier/mixed-LM (Round-2 fusion candidate) | R2 | raised | from H22-005 × H22-006/H22-015 |
 | H22-030 | tracial n=4 × wreath-decomp (Round-2 fusion candidate) | R2 | raised | from H22-012 × H22-013 |
+
+
+---
+
+## Round 2 state changes (after cross-pollination court)
+
+- **H22-006 — WITHDRAWN** (pass-band inequality is Delsarte-LP-implied: any LP-feasible a has P_pass≥(θ/7)^d with equality at optimum; OA strength does not raise the floor; BCK at LP-tight P_null gives θ^d exactly). Only finite-d excess δ_d (integrality data) remains.
+- **H22-005 / H22-CH-2 — WEAKENED** (E=std frame-profile built: m=1 optimum 39.817305 > LP 11.0069; random m=2/3/4 never λ>s; scalar profile corrected 21.975837→18.048229; θ-ceiling conjecture open).
+- **H22-012 — PROMOTED (deep dive)**: B4 reduction improved to 3,192 vars / 38 blocks / svec 20,072; isotypic basis missing; extrapolated root_4 3.301–3.304.
+- **H22-015 — open** (anchor Ψ_{2,1}(C7;1)=7+θ confirmed; affineness undecided; minimisation nonconvex).
+- **H22-001 — parked** (p* needs n≥23; no full-support rational type n≤64).
+- **H22-011 — deprioritized**; **H22-023** only physics door left; **H22-024** no cheap test; **H22-026** unattempted.
+- **New H22-type_lp_beyond-4**: OA(T) ⇒ 7^T | |S| (boundary qualifier, no rate lever).
+- **H22-027** CP-SAT still running (~17:11 ET).
