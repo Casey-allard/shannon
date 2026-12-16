@@ -62,3 +62,25 @@ Two further equivalent names. "Edge-free" ⟺ "all 2ⁿ subset sums distinct" (d
 - So per-step growth bounds (Cauchy–Davenport per fibre, Kneser) cannot beat Lovász. The constraint lives in the end state.
 - With A the 2ⁿ subset sums, we need |A − A| ≤ 7^r. Lovász allows |A − A|/|A| down to (ϑ̄/2)ⁿ = 1.055ⁿ; Conjecture L says it is ≥ (7^{2/5}/2)ⁿ = 1.089ⁿ.
 - **This is a doubling problem for dissociated Hilbert cubes at exponential doubling.** It is the same object as Stage 29 Open Lemma S29-B2-Main (Branch-I PFR reduced to almost-injective mod-7 subset-sum maps). PFR-type theorems handle polynomial doubling, not exponential, which is why that lemma stayed open.
+
+## 8. Edmonds route: what it must prove, and the r = 5 test
+- **Theorem B1 (Step 12) on any coordinate set S:** |W| ≤ |W_S| · ϑ(C₇^S/W_S) · ϑ^{n−|S|}.
+  - With S an Edmonds 2-block (|S| = 2r, |W_S| = 7^r) this is ϑ̄^{m₃} ≤ ϑ(G_S).
+  - The Edmonds target "min over S of ϑ(G_S) < ϑ̄^{⌊r/2⌋+1}" is therefore exactly m₃ ≤ ⌊r/2⌋, i.e. **Conjecture L**.
+  - The published Edmonds minima all give m₃ ≤ ⌊r/2⌋ after integer rounding:
+    - S41-11: m₃ ≤ 2, exact;
+    - trkC2_187: 3, exact;
+    - th_219: 3.05 → 3;
+    - th219fam_r8: 4.39 and 4.65 → 4.
+- **First case Lovász does not settle: r = 5**, i.e. the [13,8]₇ question.
+- **Dual Core-Sum objective.** For a 5-dim V ≤ 𝔽₇^13, Σ_Core(V) ≥ τ = 7⁵/ϑ̄^13 − 1 = 0.023393, with equality iff V^⊥ is an edge-free [13,8]₇ code.
+  - **Not new:** this is Gen 9 G29(a)'s "c(W₅) = 0.0233927635" target, and their SA reached 0.1258.
+  - `verify/v_lin_coresum_search.py` (SA, 6 runs × 6,000 moves):
+    - **Calibration:** it finds [10,6]₇ (τ = 0.373219) and [12,7]₇ (τ = 1.159273) exactly in 5/6 runs each.
+    - **On [13,8]:** best 0.2116 (G29: 0.1258), never near τ.
+  - The calibration is the only new element. It shows the objective reliably finds codes that exist, which makes the [13,8] gap more credible. **It is evidence, not proof.**
+- **Prior reductions of [13,8] to read before any exhaustive attempt:**
+  - Gen 9–11: G29 (MacWilliams [24, 264] / Wei profile), G30 (exhaustive (6,3) orbits, zero (6,3) in (13,8)), G31 (d₁ ≥ 5, d₂ ≥ 8), G34 (3-group rigidity: only 432 "3×3+4 (4,2,2)" pairs remain);
+  - Stage 25 C9-A1 (d₁ ≥ 6, d₂ ≥ 9, d₃ ≥ 10);
+  - gen26 3-slab / arithmetic-diamond DFS (0 / 912,029+ [12,7] extensions);
+  - OPEN_PROBLEMS: d_max(5) ∈ {12, 13}.
