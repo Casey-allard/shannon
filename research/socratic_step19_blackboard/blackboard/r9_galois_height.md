@@ -43,3 +43,18 @@ Arithmetic with a number of independent conjugate constraints growing with n. Ca
 - the group-ring norm Π_ξ 1̂_C(ξ) over all 7ⁿ characters (fixed field ℚ(ζ₇), but 7ⁿ factors; vanishes when 1̂_C has zeros, which near-optimal codes do on the ±3 shell);
 - Mahler-measure versions (`c7_new_math` cycle 33 tried lattice symbols; the Step 18 "Laurent Mahler-measure wall");
 - Stage 17's three-channel identity at proportional order (Door C1'').
+
+## Addendum — the group-ring norm (lead, 2026-12-15) [KILLED by reasoning; prior kill identified]
+
+**Object.** det(convolution by 1_C) = Π_ξ 1̂_C(ξ) ∈ ℤ.
+- It is 0 for near-optimal codes, which have many Fourier zeros (every linear code, for one).
+- The usable form is Σ_{1̂(ξ)≠0} log|1̂_C(ξ)| ≥ 0.
+
+**Why it is dead.**
+1. Galois acts on frequencies by ξ ↦ mξ, and 1̂(mξ) = σ_m(1̂(ξ)). So the sum splits into Galois orbits, and each orbit's term is log|norm| ≥ 0 separately. The inequality is a sum of **orbit-separable** conditions.
+2. Round 7 already killed exactly the per-orbit form: K-Γ2 in `round7_galois.md` ("Galois-orbit integrality on Fourier data: zero-pattern invariance and norm ≥ 1"). The Γ-2 ghost with spectral floor ε = 2ϑ^{−2j} satisfies norm ≥ 1 on every orbit at additive cost 2. It therefore satisfies the summed version too. Γ-4 proves every orbit-separable condition is blind at exponential scale.
+3. Scale check: Parseval gives average |1̂|² = M ≫ 1, so a geometric-mean floor of 1 is far below the typical size.
+
+**Earlier Mahler-measure work is not the same object.** `c7_new_math` cycle 33 (1-D Laurent symbols, block-Toeplitz, cubic-norm lattices) and the Step 18 "Laurent Mahler-measure wall" are lattice *constructions* on the lower-bound side.
+
+**Consequence for the search.** "Arithmetic with a growing number of constraints" is not enough. The constraints must also **couple different Galois orbits non-separably**. On Fourier data, the only known non-separable code identity is idempotence, 1̂ ∗ 1̂ = 7ⁿ·1̂. Every arithmetic route tried so far (seven before Step 19, R7–R8′, α, ω, r9) is orbit-separable or of fixed degree. The next candidate must combine an integrality input with idempotence.
