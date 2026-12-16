@@ -125,3 +125,58 @@ A major scientific outcome of this project is a near-complete structural map exp
 3. **32-Thread OpenMP Factorized Superfluid Tabu ([`factor_wmis.cpp`](../research/charter_p3/factor_wmis.cpp)) & 16-Thread AVX-512 SWAR Linear Forge ([`linear_code_gateway_v2/`](../research/linear_code_gateway_v2/)):** High-throughput CPU-only discrete search engines handling `390,625`-vertex strong products and `2.39M`-vector projective ternary checks.
 4. **Lossless `Stab_{B_d}(\pm k)` Midpoint-Fourier `Las_2` Reduction (`stage23/cycle2`):** Exploits signed-permutation stabilizers and midpoint symmetry for a `16.2×`–`29.6×` lossless block-diagonalization of 4-point Lasserre SDPs.
 5. **Zero-Shared-Code Independent Verification & 12-Graph `W32.3` Gate:** Every major research campaign includes an independent audit script with zero shared code from the exploratory scripts, testing all upper-bound candidates against `C_5`, `C_7`, `C_7^c`, and `C_7 ⊠ C_7^c` before accepting any claim.
+
+---
+
+## 6. Socratic Step 19 Discoveries (2026-12-15): Why C₇ Cannot Close Like C₅
+
+The full proofs are in [`research/socratic_step19_blackboard/blackboard/r7_tight_fill.md`](../research/socratic_step19_blackboard/blackboard/r7_tight_fill.md) (§0–18, with an end-to-end review in §11). There is a plain-language summary in [`r7_SUMMARY.md`](../research/socratic_step19_blackboard/blackboard/r7_SUMMARY.md); round-6 seat reports are under [`blackboard/r6_*.md`](../research/socratic_step19_blackboard/blackboard/).
+
+**Tag used in this section:** `[Proved — lead-reviewed]` means the proof was written and re-derived line by line by the lead, with seconds-scale numerical checks under `research/socratic_step19_blackboard/verify/`. It has not yet had an independent zero-shared-code audit. The corridor is unchanged: 3.2588407547 ≤ Θ(C₇) ≤ ϑ(C₇).
+
+### 6.1 The Galois obstruction to finite certificates `[Proved — lead-reviewed]`
+- **Theorem R7.** Every ϑ-tight true relation A⊠L ≤ A⊠R, with L, R disjoint unions of strong powers of C₇ and A vertex-transitive, is trivial. So no finite relation in ℕ[C₇] certifies Θ(C₇) = ϑ(C₇).
+  - Mechanism: ϑ(C₇)'s minimal polynomial y³ + 7y² − 49y + 49 has a second positive root, 1.2741. Combined with the χ̄_f budget λ = 3.5/ϑ per dimension, this gives a Farkas contradiction.
+  - Checks: 50-digit margins plus an independent LP. The C₅ calibration is feasible, as it must be (K̄₅ ≤ C₅²).
+- **Theorem R8 (Galois curve).** For any finite family of vertex-transitive graphs with a positive real embedding σ sending ϑ(C₇) ↦ 1.2741, every ϑ-tight relation is ≥ 0 along the curve G ↦ ϑ(G)e^{−τd_G}. No finite set of such relations certifies Θ(C₇) = ϑ(C₇).
+  - Covers C̄₇, C₅, G₂₇, Kneser, Paley and perfect graphs.
+- **Theorem R8′ and the odd-cycle classification.** A finite vertex-transitive certificate of Θ(G) = ϑ(G) is impossible whenever ϑ(G) has a real conjugate in (0, ϑ(G)).
+  - **Among odd cycles, only C₃, C₅ and C₉ are "Galois-silent"** (verified for n ≤ 45, proved for all n). C₇, C₁₁, C₁₃, … are obstructed.
+  - Every Shannon capacity known exactly today is Galois-silent.
+
+### 6.2 Gadgets, catalysts and the Galois affinity `[Proved — lead-reviewed]`
+- **G0–G4.**
+  - The 42-, 44- and 45-vertex ϑ-cores of C₇⊠C₇ are not preorder-equivalent to C₇⊠C₇: their χ̄_f is 12, against 12.25.
+  - They cannot be filled tightly from powers of C₇.
+  - Gadgets used linearly and on one side of each relation are eliminable.
+- **R9 (Galois entropy).** J(G) = inf D(x‖z) over optimal ϑ-weightings x and nonnegative Galois-conjugate z. It is a monotone ϑ-derivation for one-gadget-per-component relations with admissible gadgets.
+- **R10 (Galois affinity).** Φ_s(G) = sup Σ x^{1−s}z^s gives an exact curve, closing second-order cuts.
+- **R11.** The row-sum lemma holds for every graph, because (1/ϑ(H))·1 ∈ TH(H̄). So Φ_s is multiplicative whenever one factor is Galois-proportional. All vertex-transitive graphs are Galois-proportional.
+- **R12.** Conditional multiplicativity, via a minimax dual. The remaining finite door is products of two non-proportional gadgets (theta-body curvature, correlated conjugate couplings).
+
+### 6.3 Bridges between the two branches `[Proved — lead-reviewed]`
+- **Theorem BD.** Θ(C₇) < ϑ(C₇) implies a monotone ϑ-derivation with D(C₇) < 0 on all graphs: the derivative of a Vrana path.
+  - Hence a *first-order* finite certificate made only of ϑ-tight relations would prove Θ(C₇) = ϑ(C₇).
+  - R7–R12 show none exists in their classes.
+- **The boundary case of Fritz's theory.** The monotone ϑ-derivation extension problem is the boundary case of Fritz's Vergleichsstellensätze (arXiv:2112.05949, 2003.13835): equality at a non-degenerate point. It appears open.
+- **Branch-B candidate: Galois-twisted Lovász F_c = ϑ^{1−c}(σϑ)^c.**
+  - σ permutes C₇'s three distance classes, and σϑ(C₇) is the Hoffman ratio at the second eigenvalue.
+  - Consistent with every recorded relation for c ≤ 0.018694 (the C23 code is binding).
+  - Spectral for some c > 0 iff α(C₇^{⊠k}) ≤ ϑᵏ(1.2741/ϑ)^{ck}.
+  - It has no shortcut via PSD certificates, Galois transfer, or known capacities.
+
+### 6.4 Round-6 structural results (lead-checked) `[Audited Analytic/Computational]`
+- **B1 — what makes Haemers win on G₂₇.** One eigenspace serves as both S₂₇'s ϑ-certificate and G₂₇'s rank-7 Picard form, −(A−I)/6.
+- **B1′ — why C₇ resists that.** C₇ has two non-adjacency classes, so its minimum circulant fitting rank is 5.
+- **B2.5.** Every signature-plus-handle functional is ≥ ϑ on C₇.
+- **A2.1 (ghost theorem).** ϑ-statistics cannot separate C₇ from G₂₇.
+- **S6-3 and S6-8.**
+  - Finite product-type relation sets are blind at the apex.
+  - M₁(n, C₅) = 7·3^{n−1}.
+  - The Stage-34 squeeze relations are false.
+
+### 6.5 C₉ versus C₇ `[Audited Analytic/Computational]`
+- **C₉ escapes both obstructions that kill C₇.** C₉'s minimal polynomial is y³ + 27y² − 81y − 243, and its tight-fill LP is feasible even with the χ̄_f budget.
+- **But C₉ needs two-dimensional compressions.** A one-sided, C₅-style certificate is provably impossible.
+- **Smallest integral certificate skeleton.** A C₉⊠C₉ target filled by 6 single vertices, one C₉, a 63-vertex piece of C₉^{⊠3} and a 27-vertex piece of C₉^{⊠4}. The χ̄_f margin is 20.06 against 20.25. Not yet realised combinatorially.
+- **Speculative dichotomy (conjecture, not a claim):** Θ(C_n) = ϑ(C_n) iff n ∈ {3, 5, 9}.
