@@ -244,3 +244,35 @@ So the fibres are **nearly uncorrelated**, and adjacent fibres are occupied toge
 2. Conjecture M itself is untouched: it is a statement about values, and all known values satisfy it.
 3. The surplus over the product (9 → 10.01) is carried entirely by cross-adjacent non-edges (variant B), in agreement with §7.2 and Stage 26's excess face.
 4. **New lead.** The near-flat fibre statistics say the right ansatz is a *flat* one corrected only locally. Stage 38's Gibbs-flat family is flat but fails at level 2 through its V-diagram (Thm D1-1); its 4-star repair works on C₅ and stalls on C₇. The measured ratios 0.908 / 1.052 / 0.979 are the target numbers such a corrected flat ansatz has to reproduce at n = 2.
+
+### 7.6 Correction to §7.5 item 4, and where the ghost really starts (lead, 2026-12-15) [VERIFIED by exact enumeration]
+
+**Check.** `verify/v_r8_c7sq_code_stats.py` enumerates all maximum independent sets of C₇⊠C₇: there are **980**, each of size 10. Their uniform mixture has
+
+| Statistic | 980 real codes (exact) | Las₂ optimum (§7.5, SCS) |
+|---|---|---|
+| E[z] | 1.428571 | 1.4304 |
+| E[z(z−1)] within a fibre | 0.857143 | 0.8648 |
+| ratio at fibre distance 1 | 0.910 | 0.908 |
+| ratio at fibre distance 2 | 1.050 | 1.052 |
+| ratio at fibre distance 3 | 0.980 | 0.979 |
+
+**Correction.** The n = 2 Las₂ optimum is, to within its 0.17% surplus, the uniform mixture of the real 10-point codes. The "near-flat fibre statistics" of §7.5 are just the statistics of real codes. §7.5 item 4 ("new lead: a corrected flat ansatz reproducing these ratios at n = 2") is **withdrawn**: there is essentially no ghost at n = 2 to model. §7.5 items 1–3 stand.
+
+**Repo cross-check.** `c7_new_math/cycle26` records Las₃(C₇²) = 10.0 exactly and Las₂⁺(C₇²) = 10.0086, consistent with this.
+
+**Where the pseudo part actually lives.**
+
+| n | α(C₇ⁿ) | Las₂ | Surplus Las₂ − α |
+|---|---|---|---|
+| 1 | 3 | 3.0000 | 0 |
+| 2 | 10 | 10.0167 | 0.017 |
+| 3 | 33 | [34.10, 34.375] | 1.10 – 1.375 |
+| 4 | [108, 112] | [114.63, 116.71] | ≥ 2.6 |
+
+**Consequences for Conjecture M.**
+- Step 1 → 2 holds because of *real codes alone*: α(C₇²) = 10 > 3ϑ = 9.953. It is no evidence about ghosts.
+- Step 2 → 3 is the first that needs a pseudo part: ϑ·10.0167 = 33.23 > 33 = α(C₇³), and Las₂(C₇³) ≥ 34.10 supplies it.
+- So the evidence for M that bears on the ghost is two steps (2 → 3, and 3 → 4 conditionally), not three.
+
+**Restated target.** The object to understand is the **n = 3 optimum minus its real-code part**: how much of the Las₂(C₇³) solution is a mixture of 33-point codes, and what the remaining ≥ 1.10 looks like. Stage 23 holds certified n = 3 solutions (`WD-2_3_Las2_C73_C74_npz_certs`).
