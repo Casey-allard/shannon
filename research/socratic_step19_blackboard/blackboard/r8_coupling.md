@@ -55,14 +55,9 @@ In particular, **for n ≤ 2 the only rational point of aff P_n is the uniform l
 4. Multiplication by m ∈ (ℤ/7)^× permutes the classes {±1}, {±2}, {±3} transitively; mS runs over all three. So t ∈ ∩_m mZ*_n iff t has a coordinate in every class.
 5. The count is inclusion–exclusion over the classes t avoids: each avoided class leaves 5 values per coordinate, two leave 3, all three leave 1. ∎
 
-**Meaning.** Every object the problem is built from is rational:
-- codes;
-- relations in ℕ[C₇];
-- certificate coefficients in the finite LPs.
-
-The irrational optimal face of ϑ is invisible to such objects except along V^Gal.
-- **The minimal rational coupling is 3-body.** It needs one letter from each Galois class. This sharpens Γ-4 (≥ 2 orbits) to "all three classes in one frequency".
-- **This is also where the Galois conjugate r₂ = 1.2741 lives.** The three classes are the three conjugate eigen-directions.
+**Meaning (corrected 2026-12-15, the same day).** Lemma C1 constrains only rational points *inside* aff P_n: such a point differs from uniform only along V^Gal. Codes are never inside aff P_n (Stage 20, Lemma A1), and their own Fourier data are unrestricted by C1. My first version said "the face is invisible to rational objects except along V^Gal". That overclaimed. What survives:
+- for n ≤ 2 every excess face direction is irrational;
+- the smallest rational excess direction is 3-body, with one letter from each distance class.
 
 ## 3. Where idempotence meets the rational part [HEURISTIC, pointing to a precise target]
 
@@ -87,3 +82,56 @@ The irrational optimal face of ϑ is invisible to such objects except along V^Ga
 
 - **Branch B.** Attack T-r8 on V^Gal at n = 3, where V^Gal has dimension 48 and its frequencies are the signed permutations of one letter from each class. Ask whether idempotence plus Delsarte forces a per-block defect that survives tensoring.
 - **Ghost side.** Try to build the Las₂ ghost from V^Gal-free excess directions. Lemma C1 says for n ≤ 2 every excess direction is irrational, so such a ghost has no rational shadow.
+
+## 6. Attack results (lead, 2026-12-15)
+
+### 6.1 T-r8, in its Fourier-shell form [KILLED; precise failed assumption]
+
+- **The exact Delsarte identity.** For a code I of C₇^{⊠n} with |I| = M,
+  Σ_{t∈R} Λ_t |ĝ(t)|² / (7ⁿM) = 1 − M/ϑⁿ.
+- **The consequence.** A code with M = ϑⁿe^{−o(n)} only needs the left side to be 1 − e^{−o(n)}. So at exponential scale, Delsarte saturation imposes **no** structure on how a code's Fourier mass splits between the shells (R, Ω, V^Gal).
+- **The data agree.** In Stage 20, the KL distance of codes to the face *grows* from 0.25 to 0.72 for d = 1..5, while M/ϑᵈ stays bounded. Stage 20's Face-Mass Lemma A3 shows that face proximity certifies only largeness.
+- **Failed assumption:** "a code's shell or face components scale multiplicatively with n". They do not. The relevant prior seals are Family 3 (dilution at brick volume) and Stage 20's retirement of S20-UB1.
+- **What could survive** is only a functional that is itself multiplicative: a spectral-point-type object, such as Δ's Galois entropies J and J′. Idempotence enters through gadgets, not through Fourier shells.
+
+### 6.2 The Lasserre-2 limit L∞ [OPEN; new structural observation; conjecture; concrete routes]
+
+**Repo status.** This is Stage 38 Door 1, question Q1, open in [3.2721, ϑ]. The lower end comes from Stage 41's A41-4.
+
+| n | Las₂(C₇^{⊠n}) | ℓ_n^{1/n}/ϑ |
+|---|---|---|
+| 2 | 10.0167 | 0.9539 |
+| 3 | ≤ 34.375 | ≤ 0.980 |
+| 4 | ∈ [114.63, 116.38] | ∈ [0.986, 0.990] |
+
+The per-letter ratio is rising toward 1. Every explicit ghost so far fails:
+- Gibbs-flat (Theorem D1-1): its V-diagram blows up at level 2 on every odd cycle;
+- the 4-star repair: its rate peaks at 2.978 on C₇ and then falls.
+
+On C₅ there is no question: Las₂(C₅²) = 5 = α, so L∞(C₅) = √5.
+
+**New observation O-Las (Galois-blindness) [PROVED as stated].**
+- Las₂ is a real SDP, and its optimal pseudo-moments may be irrational. For n ≤ 2 every excess face direction of C₇^{⊠n} is irrational (Lemma C1), and Las₂ is free to use them.
+- No step of the Galois obstruction (R7, R8, R8′, C1) applies to Las₂. Each of those steps uses rationality or integrality of the certificate or the code, and Las₂ imposes neither.
+- **So Las₂ cannot see the one mechanism this program has proved separates C₇ from the closable cases C₃, C₅ and C₉.**
+
+**Conjecture Las-ϑ.** L∞(Las₂)(C₇) = ϑ(C₇).
+- Evidence: Galois-blindness, the rising ratio in the table, and Stage 23's one-vertex collapse 1 + ϑ′(C₇ⁿ∖N[0]) ≥ (1 − O((3/7)ⁿ))ϑⁿ.
+- If true, constant-degree moment methods cannot decide Θ(C₇). Any proof of Θ < ϑ must then use **integrality or rationality**: exactly the Galois route of R7–R12, Δ's J and J′, and Γ's parity balance.
+
+**Route to prove Las-ϑ.** Build a level-2 pseudo-moment from **two-vertex conditioning**, extending Stage 23's one-vertex theorem.
+- Set y({u,v,w,z}) through Lovász-optimal solutions of the graphs conditioned on u and v.
+- The required estimate is that two-vertex conditioning loses only e^{−Ω(n)} relative mass, as one-vertex conditioning does (O((3/7)ⁿ)).
+- Gibbs-flat failed because it is a *product* ansatz. Conditioning ghosts are not products.
+
+**Route to refute Las-ϑ.** Use the symmetry-reduced Las₂.
+- Under translations, sign flips and coordinate permutations it has poly(n) blocks of poly(n) size, with entries that are exponential sums over column types.
+- L∞ is then a tropical PSD problem. This is the C₇ analogue of the asymptotics of Schrijver's SDP bound for binary codes, which to my knowledge is an open problem in coding theory.
+
+### 6.3 What changed in the plan
+
+1. T-r8 (Fourier shells) is dropped.
+2. Las-ϑ is the decisive question for the *method*:
+   - if it is proved, constant-degree relaxations are out for good, and Θ < ϑ must come from integrality (the Galois/gadget programme);
+   - if it is refuted, Θ < ϑ follows at once.
+3. Next step, by reasoning: the two-vertex conditioning ghost.
