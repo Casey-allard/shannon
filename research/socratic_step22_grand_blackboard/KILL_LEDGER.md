@@ -34,3 +34,9 @@ Earlier entries: K22-01..K22-07 in the pre-Round-1 kill ledger (Q-ψ strength-bl
 - K22-33 C7² scalar-profile θ-ceiling partial: LP-sharpened scalar family min over q = θ² numerically; kernel inequality LP-implied (adds no LP cut).
 - K22-34 holonomy finite-N Q_N>threshold is NOT a violation (P2.1 is limsup).
 - K22-35 α(U_lowe_K6) CP-SAT FEASIBLE after 7200 s: 367..377 (not a proof).
+
+## Round 4 additions
+- K22-36 q-independent single-LP-witness certificate for θ-ceiling is SDP-infeasible (max_a λmin=−3.283); the proof must use a q-dependent LP optimum (vertex route).
+- K22-37 (∗) for θ-ceiling is FALSE for signed q (QCQP min 1.41421): q≥0 is essential.
+- K22-38 t=1 CP-SAT solution file (sol_size=1905) is junk from an UNKNOWN solve — ignore; no t=1 set exists.
+- K22-39 char-7 Step-1 certificate not recoverable from surviving record; char-free floor 28/3 only.

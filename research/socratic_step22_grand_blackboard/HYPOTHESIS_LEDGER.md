@@ -56,3 +56,11 @@ States: raised → tested → survived/refuted → promoted. Round 1 seats: 8/8 
 - H22-023 holonomy: reconstructed; Γ1=1/3, Γ2=.4 exact, Γ3∈[.340,.365], Γ4∈[.141,.185]; no violation; park.
 - H22-CH-2: θ-ceiling partial (LP-sharpened scalar family min=θ² numerically); E=std m≥2 not tried.
 - H22-027 CP-SAT: FEASIBLE, alpha_lb=367, alpha_ub=377 (no proof). H22-011 not executed. H22-026 unattempted.
+
+
+## Round 4 state changes
+- H22-015 mixed LM: G27 control PASS (Ψ11=6, Ψ21=54→7.3485, Ψ22=36→6); affineness open; sufficient (L) convexity + (E) endpoint; d=4,5 convex, d=6 fails; new falsifier: affine ⇒ Θ=Θ_mix(1/2)^2/θ ⇒ implied Θ≈3.278704 from Aitken.
+- H22-CH-2 θ-ceiling: d=2 (∗) certified numerically via 138 LP vertices + DNN (P⪰0,N≥0); (∗) false for signed q; q-independent witness SDP infeasible; d≥3 & E=std m≥2 open.
+- H22-026 char-7 7-integrality: UNRESOLVED; inverse-box identity and char-free floor 28/3 recovered; missing cut 147D→146.949944D.
+- H22-027 α(U_lowe_K6): still unresolved (367..377); all 304 single-removal LPs invisible; 13/23 pairs LP-pruned; 6-solver SAT 230s unknown; t=1 file junk (ignore).
+- H22-012 tracial n=4: solve running (PID 1034847, >30 min).
