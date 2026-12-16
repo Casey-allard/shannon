@@ -48,3 +48,11 @@ States: raised → tested → survived/refuted → promoted. Round 1 seats: 8/8 
 - **H22-011 — deprioritized**; **H22-023** only physics door left; **H22-024** no cheap test; **H22-026** unattempted.
 - **New H22-type_lp_beyond-4**: OA(T) ⇒ 7^T | |S| (boundary qualifier, no rate lever).
 - **H22-027** CP-SAT still running (~17:11 ET).
+
+
+## Round 3 state changes
+- H22-012 tracial n=4: reduction validated at n=2 (10.30137002) and n=3 (35.24365523; full-matrix check passed); n=4 reduced SDP running (3,192 vars; 38 blocks; svec 20,072; PID 1034847); result pending.
+- H22-015 mixed LM: affineness open; d=4..6 local-KKT values reported; (6,3) 1227.873 (needs 1263.828); G27 control not run.
+- H22-023 holonomy: reconstructed; Γ1=1/3, Γ2=.4 exact, Γ3∈[.340,.365], Γ4∈[.141,.185]; no violation; park.
+- H22-CH-2: θ-ceiling partial (LP-sharpened scalar family min=θ² numerically); E=std m≥2 not tried.
+- H22-027 CP-SAT: FEASIBLE, alpha_lb=367, alpha_ub=377 (no proof). H22-011 not executed. H22-026 unattempted.

@@ -1,17 +1,19 @@
 # BLACKBOARD — Step 22 Grand Blackboard
 
-**Status:** ROUND 1 COMPLETE · **ROUND 2 COMPLETE** (8/8 ROUND2_CROSS.md); **ROUND 3 (deep-dive promotion) next**.
+**Status:** ROUND 1 COMPLETE · ROUND 2 COMPLETE · **ROUND 3 COMPLETE** (deep dives; n=4 tracial SDP still running in background).
 **Goal:** exact Θ(C₇). **Corridor:** 3.258840066218353 [Lean] ≤ 3.2588407547461085 [audited] < Θ(C₇) ≤ ϑ = 3.3176672073940954.
 
-## After Round 2
-- **H22-006 WITHDRAWN** (pass-band = Delsarte-LP consequence; only finite-d excess δ_d survives).
-- **H22-005/H22-CH-2 WEAKENED** (E=std frame m=1 39.817 > LP; m≥2 random fails; θ-ceiling conjecture).
-- **H22-012 tracial n=4 PROMOTED** — B4 reduction: 3,192 vars, 38 blocks, svec 20,072; isotypic basis pending; predicted root 3.301–3.304.
-- **H22-015 mixed LM** — open, affineness undecided.
-- **H22-001 weighted pentagon** — parked (n≥23 needed).
-- **H22-023 holonomy**, **H22-026 char-7 7-integrality** — cheap closures still open.
-- **H22-027 α(U_lowe_K6)** CP-SAT running (~17:11 ET).
-- All other Round-1 cards remain refuted/parked.
+## End of Round 3
+- **Tracial n=4: n=2 10.30137002, n=3 35.24365523 validated; n=4 SDP running** (PID 1034847; svec 20,072; result → r3_n4_result.json). Top live datum.
+- **Mixed LM**: affineness open; d=4..6 values; (6,3) 1227.873 vs 1263.828 needed; G27 control missing.
+- **θ-ceiling**: partial (LP-sharpened scalar family min=θ² numerically); proof via LP-vertex SDP open.
+- **Holonomy**: measured; Γ1=1/3, Γ2=.4, Γ3∈[.34,.365], Γ4∈[.141,.185]; no violation; parked.
+- **α(U_lowe_K6)**: CP-SAT FEASIBLE 367..377; no proof.
+- **H22-011** not executed; **H22-026** char-7 7-integrality unattempted; **H22-024** no cheap test.
+- H22-006 withdrawn; scalar moving-subspace etc closed (see KILL_LEDGER).
 
-## Round 2 files
-ROUND1_SYNTHESIS.md · ROUND2_SYNTHESIS.md · wave1/*/ROUND2_CROSS.md · HYPOTHESIS_LEDGER.md · KILL_LEDGER.md
+## Next
+1. Read r3_n4_result.json → root_4; if <3.3126/ϑ → follow up at n=5.
+2. G27 control for mixed LM; seek all-d affineness argument.
+3. θ-ceiling via LP-vertex quadratic inequality; or structured m≥2 E=std.
+4. Cheap closures: char-7 7-integrality; full α(U_lowe_K6) exact.

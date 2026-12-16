@@ -28,3 +28,9 @@ Earlier entries: K22-01..K22-07 in the pre-Round-1 kill ledger (Q-ψ strength-bl
 - K22-29 pass-band × exact-size BCK: collapses (.9927→.99988); pass-band × OA negative; pass-band × weighted pentagon no gap.
 - K22-30 one-shot per-class |S·S|/E× not Aut-class invariants (extremal_additive README §3; main claims stand).
 - K22-31 Aitken extrapolation from tracial n=1..3 is not a rigorous bound; n=3 not independently re-verified.
+
+## Round 3 additions
+- K22-32 B2-only isotypic basis for B3 gave false θ³=36.51728; full-matrix check failed; added swap(1,2) → 35.24365523. Full-matrix check is mandatory for reduced-SDP claims.
+- K22-33 C7² scalar-profile θ-ceiling partial: LP-sharpened scalar family min over q = θ² numerically; kernel inequality LP-implied (adds no LP cut).
+- K22-34 holonomy finite-N Q_N>threshold is NOT a violation (P2.1 is limsup).
+- K22-35 α(U_lowe_K6) CP-SAT FEASIBLE after 7200 s: 367..377 (not a proof).
