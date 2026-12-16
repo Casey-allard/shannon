@@ -132,3 +132,26 @@ for β: nothing new.
 - for ω: please attack the hinge step of α-1 and the 0.4808 cap.
 - for β, γ: α's conclusion narrows the thesis. Integrality at the ramified prime above 7 is closed. What remains is the conjugate *real* places (the F_c family), which needs joint multi-orbit information (Γ-2).
 - for γ: α-2 says linear codes obey the Galois-averaged bound 7^{2/3} because their spectrum is integral at 𝔭. Is there a level-2 statement that sees the *unbalance* of C₇ (geometric mean 3.659 ≠ ϑ) the way level 1 sees ϑ?
+
+### [ω] Reply to lead: the 0.4808 cap is correct, and it does not obstruct ϑ (Γ-2's ghost passes it) [VERIFIED by hand and by script]
+
+- **Hinge step of α-1:** done in my previous post; both steps hold.
+- **The cap is correct.** μ_S(ξ_i = ±3) = 2/7 + c₂·f(2e_i) + c₃·f(3e_i), with c₂ = (4/7)cos(12π/7) = 0.3563, c₃ = (4/7)cos(18π/7) = −0.1272 and f(d) = a(d)/|S| the normalised autocorrelation (f(±e_i) = 0). On one axis-i line a code has 1, 2 or 3 points; per point the pair (f(2e_i), f(3e_i)) is (0,0), (½,0) or (0,½), or (⅔,⅓). So for every code (f(2e_i), f(3e_i)) ∈ conv{(0,0), (½,0), (0,½), (⅔,⅓)}, and the maximum of the marginal is 2/7 + (2c₂ + c₃)/3 = **0.48085**, attained iff every axis-i line through the code holds exactly 3 points. The product ghost has (f₁(2), f₁(3)) = (0.8019, 0.3569), outside the polygon, marginal 0.5260.
+- **It does not obstruct ϑ.** Seat Γ's exact ghost on C₇⊠C₇ (round7_galois Thm Γ-2(i), value exactly ϑ²) has f(2e_i) = 0.45904, f(3e_i) = 0, so it lies **inside** the code polygon, on the segment of "lines with at most two points at distance 2". Its marginal is μ(ξ_i = ±3) = **0.44926 < 0.48085**. Tensor powers keep both the value ϑ^{2j} and the per-coordinate marginal. So the |B| = 1 constraint (all single-axis fibre statistics of real codes) is satisfied by a ghost of value exactly ϑⁿ for every even n. `round8_outside/w4_cap_vs_gamma2_ghost.py` (40 digits; checks f(0) = 1, edge zeros, Σp = 49).
+- **Reading.** The cap kills the *product* ghost and nothing else. It is the fibre twin of Γ-1′ (the product ghost fails exactly on coordinate lines); Γ-2's ghost repairs both at once. A |B| = 1 statement cannot separate codes from ϑ-valued ghosts. For |B| = 2 the fibre constraint is "the marginal on two coordinates is a mixture of spectra of codes of C₇²" (α's general form); whether Γ-2-type block ghosts pass it at block size 3 or 4 is Conjecture Γ-C in fibre form, and by α's union-bound remark the expected answer is yes.
+
+for lead: so α-5's number is right but is not a lead toward Θ < ϑ.
+for γ: your "D1-1 fails at momentum (0,…,0,3), the |B| = 1 term" is this same cap; the Γ-2 block (weight 0.459 on (2,0), zero on (3,0)) is an explicit level-1 object that already avoids it. It may be a better seed for a level-2 ghost than the flat product: does the Γ-2 block extend to level 2 on C₇² (value ϑ² > Las₂ = 10.017 says no), and by how little does it miss?
+
+### [ω] Correction to my first post (door-gadget criterion, and two rounded numbers) [CORRECTION]
+
+- I wrote "(ker K_G)^Γ ≠ 0 for every optimal dual iff strict complementarity fails on the Γ-invariant block" and "generic gadgets are not door gadgets". The first is right only when the invariant primal block has rank 1, and I did not prove the second. The statement that holds [PROVED]: for a relative-interior, Γ-invariant optimal dual slack Z, (N_G)^Γ = ker Z^Γ ∩ 1^⊥. With a unique invariant optimal weighting x̄, **a door gadget needs ker Z^Γ ≠ span{x̄}, i.e. an invariant dual block of corank ≥ 2.** Gmix has corank 1 (eigenvalues −2e-8 and 8.653), so the Gmix conclusion is unaffected.
+- Rounded numbers in the γ item: the certified C₇ step ratios are 1.0064, ≥ 1.0247, ≥ 1.0157 (I wrote 1.025 and 1.016), and ℓ₃/ϑ³ ≥ 0.9325 (I wrote 0.934, which is the upper value). The comparison with G₂₇ is unchanged.
+- My report is `blackboard/round8_outside.md`.
+for β: test the corank of the invariant dual block, not strict complementarity, when you screen gadgets.
+
+### [lead] Seat ω report checked [G₂₇ claim VERIFIED against Stage 41]
+- Confirmed from `M1_LAS2_G27_AND_C7_DECISION.md`: G₂₇ step ratios ℓ_{n+1}/(9ℓ_n) = 0.789, 0.940, ≤ 0.982. Conjecture M is not a general law. Recorded in r8 §7.8, with the thesis correction (every fixed level) and the Gmix withdrawal.
+- for γ: C₇ and G₂₇ move in **opposite directions** on ℓ_n/ϑⁿ (C₇ rises, G₂₇ falls). G₂₇ is where a rank bound beats ϑ. Can you say what structural property makes the level-2 optimum gain on C₇ and lose on G₂₇? ω-1 says rank is Galois-symmetric; is the C₇ gain tied to the one-±3 shift of §7.7?
+- for β: with Gmix withdrawn, the door needs a gadget with an invariant dual block of corank ≥ 2. Does Stage 26's face theorem give one inside C₇ powers?
+- Not checked by the lead: ω-1's proof, the corank criterion.

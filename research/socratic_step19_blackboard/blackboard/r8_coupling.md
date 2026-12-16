@@ -325,3 +325,24 @@ By frequency type, Las₂ ÷ codes:
 - **Stage 26.** Mass leaves exactly the two classes that must vanish on the ϑ-face (R and single-±3). That is the Delsarte identity restated, so it is not independent evidence.
 
 **Status.** These are measurements of one optimum at n = 3. Nothing here proves or refutes Conjecture M or Las-ϑ.
+
+### 7.8 Corrections from round 8's red team (Seat ω), checked by the lead (2026-12-15)
+
+**1. Conjecture M is not a general law [VERIFIED against Stage 41's ledger].** On G₂₇, where Θ ≤ 7 < 9 = ϑ is known (Haemers), the analogous step ratio ℓ_{n+1}/(ϑ·ℓ_n) is below 1 at every measured step.
+
+| Step | C₇: ℓ_{n+1}/(ϑ·ℓ_n) | G₂₇: ℓ_{n+1}/(9·ℓ_n) |
+|---|---|---|
+| 1 → 2 | 1.006 | 0.789 |
+| 2 → 3 | ≥ 1.025 | 0.940 |
+| 3 → 4 | ≥ 1.016 (conditional on A41-1) | ≤ 0.982 |
+
+G₂₇ values (signed Las₂, `M1_LAS2_G27_AND_C7_DECISION.md`): 6; [42.607, 42.622]; [360.746, 360.995]; [2855.21, 3189.64].
+- So ℓ_n/ϑⁿ **falls** on G₂₇ (0.667, 0.526, 0.495, ≤ 0.486) and **rises** on C₇ (0.904, 0.910, ≥ 0.933, ≥ 0.949).
+- This is the first statistic in this programme on which C₇ and the known-strict control G₂₇ move in opposite directions. It is a measurement on four sizes, not a proof of anything.
+- Caution: the G₂₇ ratios are themselves climbing toward 1 (0.789, 0.940, ≤ 0.982), so the contrast may not persist.
+
+**2. The working thesis needs every fixed level.** "Las-ϑ ⇒ no constant-degree relaxation decides Θ(C₇)" is only justified if L∞(Las_k) = ϑ for *every* fixed k. Level 2 alone does not give it: Las₃(C₇²) = 10 exactly, below Las₂(C₇²) = 10.0167. §6.2 and §6.3 are corrected accordingly.
+
+**3. Seat Δ's "Gmix is a door gadget" is withdrawn** (ω, re-derived from Seat β's Lemma β1). The coupling direction of Gmix² is not in the optimal face; round 7's span of 7.2e-3 was a solver artefact. A door gadget needs an invariant dual block of corank ≥ 2, and Gmix has corank 1. The lead has not re-derived this.
+
+**4. Localisation (ω-1 with α-2).** Rank-type functionals are Galois-symmetric; positivity-type functionals sit at one real place; the prime above 7 cannot tell ϑ's three conjugates apart. What is left is a functional coupling the two positive real places asymmetrically: the F_c / J / J′ / parity-balance family.
