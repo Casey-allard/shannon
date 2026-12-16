@@ -137,3 +137,10 @@ The file's crude tail ‖V‖³ is the binding term on 60 of 63 atlases. At the 
 2. The remaining 1,013 orbit types (about 70 minutes of loop enumeration, plus SDP and descent per atlas).
 3. A sharper tail: exact k = 4 instead of ‖V‖⁴. That is a 10⁴-dimensional symmetric eigenproblem; feasible if restricted to the symmetric-tensor subspace.
 4. A larger base (k = 3 suffix dimension, a = 33), where the threshold is the same but the kernels are larger.
+
+## 9. What §§6–8 do and do not mean for Θ(C₇) (lead, 2026-12-16; prompted by the owner)
+
+Clearing 0.3647 with a tensor-stable routing bound at a = 10 would **not** prove Θ(C₇) < ϑ by itself.
+- It bounds only codes whose atlases are synchronised products of base atlases. ROUTING_ENERGY.md says so: "These product controls do not bound unrestricted heptagon capacity."
+- A proof needs Hypothesis AR (§3), the transfer from optimal high-dimensional atlases to products. AR is unattacked, and it is exactly the kind of statement dilution has defeated before: near-optimal codes need not look like products of small pieces.
+- So §§6–8 measure a necessary ingredient (step 1) and leave the decisive one (step 2) untouched. Further optimisation of step 1 is not progress on Θ(C₇) unless step 2 is plausible.
