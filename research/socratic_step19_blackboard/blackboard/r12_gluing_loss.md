@@ -144,3 +144,37 @@ Clearing 0.3647 with a tensor-stable routing bound at a = 10 would **not** prove
 - It bounds only codes whose atlases are synchronised products of base atlases. ROUTING_ENERGY.md says so: "These product controls do not bound unrestricted heptagon capacity."
 - A proof needs Hypothesis AR (§3), the transfer from optimal high-dimensional atlases to products. AR is unattacked, and it is exactly the kind of statement dilution has defeated before: near-optimal codes need not look like products of small pieces.
 - So §§6–8 measure a necessary ingredient (step 1) and leave the decisive one (step 2) untouched. Further optimisation of step 1 is not progress on Θ(C₇) unless step 2 is plausible.
+
+## 10. Attacking Hypothesis AR directly (lead, 2026-12-16) [PROVED reductions; verdict]
+
+**AR is a uniform ratio bound.** For optimal codes, routing energy Γ ≤ D/a = 7 − 2A_{n+1}/A_n (§1).
+- A per-step AR with Γ > 0.3647 therefore asserts A_{n+1}/A_n ≤ (7 − Γ)/2 < ϑ at every (large) n.
+- A k-step fixed-base AR asserts A_{n+k}/A_n < ϑᵏ for all large n.
+- These are statements about the *regularity* of the sequence c_n = A_n/Θⁿ, not only about its exponential rate.
+
+**Small-n failures on C₇** (exact or certified):
+- A₂/A₁ = 10/3 = 3.3333 > ϑ;
+- A₅/A₃ ≥ 367/33 = 11.12 > ϑ² = 11.007 (the README's falsifier).
+
+So AR can only hold for sufficiently large n.
+
+**Lemma P (C₅ parity oscillation) [PROVED].** α(C₅^{2m}) = 5^m, and α(C₅^{2m−1}) < 5^{m−1/2} strictly (√5^{odd} ∉ ℚ). Hence A_{2m}/A_{2m−1} > √5 = ϑ(C₅) for **every** m. Every odd → even step on C₅ loses less than the Lovász threshold 5 − 2√5.
+
+**Consequences.**
+1. Per-step and fixed-block loss lower bounds are false on C₅ at infinitely many steps, although Θ(C₅) = ϑ(C₅).
+   - So a proof of AR for C₇ must show that C₇'s α-sequence has **no such permanent oscillation**: no infinite family of "cheap" steps.
+   - On C₅ the oscillation comes from Lovász-tight even dimensions. C₇ has no Lovász-tight dimension (the Galois fact). That is a genuine C₇/C₅ difference, but no known argument turns it into regularity of c_n.
+2. The amortised (averaged-over-steps) form of AR is **exactly** the README's mean-loss target, i.e. Θ < ϑ restated.
+3. So AR is not a lemma on the way to Θ < ϑ. Every form of it is either false (per-step and small-n), or as strong as Θ < ϑ and harder (uniform large-n regularity of α-ratios), or equal to Θ < ϑ (amortised).
+
+**Verdict.** The box-gluing / routing route reduces Θ(C₇) < ϑ(C₇) to a regularity statement about α(C₇ⁿ)
+that is not easier than the original problem. **The route is closed as a route.**
+
+What survives as genuine knowledge:
+- the exact loss identity (§1);
+- exchange rigidity (§2);
+- Γ* = D/a, i.e. single-copy routing certificates capture the whole loss (§7);
+- the narrow tensor-stability miss (§8);
+- Lemma P: C₅'s α-ratios oscillate permanently above ϑ.
+
+**New question this raises (open).** Does α(C₇ⁿ)/Θ(C₇)ⁿ have a parity (or other periodic) oscillation like C₅'s? A permanent oscillation would make any per-step mechanism impossible for C₇ too. Its absence would be a structural fact about C₇ that no current method sees.
