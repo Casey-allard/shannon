@@ -85,3 +85,32 @@ The true loss of every 33-code atlas is D/a = 0.4, so no bound can exceed 0.4.
 Item 1 is the only one that could rescue AR at k = 2. It needs an optimisation over loop mixtures per atlas, not a scan.
 
 **Consequence for the search.** The box-gluing route in its spectral-routing form joins the closed list. Loss on optimal codes is real (0.4 at n = 2), but the tensor-stable *certificates* of it lose about 25–50% on exactly the codes that matter.
+
+## 7. Optimised kernels (lead, 2026-12-16) [NUMERICAL, on the first 3 orbits = 63 atlases; validated]
+
+**Scripts.**
+- `verify/v_r12_gamma_star.py`: exact best mixed routing energy Γ* per atlas, by the finite minimax LP (512 sign cuts × all legal loops, HiGHS). The cost table uses the owner's suggestion: cuts as bitmasks, equal-sign count = a − popcount(σ ⊕ σ∘P). Loop enumeration, not arithmetic, dominates the run time.
+- `verify/v_r12_sdp_ceiling.py`: SDP over all loop mixtures (CLARABEL).
+- **Validation:** the file's toy gives Γ* = 0.555556 = (5/3)/3 exactly.
+
+**Results on 63 optimal atlases (orbits 0–2, all axes and roots):**
+
+| Quantity | Max | Median | > 0.3647 |
+|---|---|---|---|
+| Γ* (best loop mixture, not tensorised) | **0.4000** | 0.4000 | 63/63 |
+| best k = 1 spectral bound over all mixtures (SDP ceiling) | 0.4000 | 0.3734 | 39/63 |
+| full tensor-stable bound at that mixture (file's tail ‖V‖³) | 0.3137 | 0.2098 | 0 |
+| sharper tensor-stable bound (exact k = 1, 2, 3; tail ‖V‖⁴) | 0.3375 | 0.2579 | 0 |
+
+The file's crude tail ‖V‖³ is the binding term on 60 of 63 atlases. At the best atlas: β₁ = 0.25, β₂ (V⊗V) = 0.3725, ‖V‖ = 0.7192.
+
+**Reading.**
+1. **Γ* = D/a exactly on every atlas tested.** The routing certificate captures the entire loss of optimal codes. The certificate is not the weak point.
+2. Even its single-copy spectral form clears the threshold on most atlases.
+3. **What fails is stability under tensor products,** at the pair level (sym(V⊗V)) and in the tail. Loop kernels of optimal codes are strongly non-normal (‖V‖ ≈ 0.72 against an eigenvalue bound of ≈ 0.25).
+
+**Not done.**
+- The joint optimisation of the mixture for the *full* tensor-stable bound. It is non-convex (V⊗V is quadratic in the weights). The mixtures above optimise k = 1 only.
+- The full 1,016-orbit run: about 70 minutes, limited by loop enumeration.
+
+**What a positive result would now need.** A mixture of legal loops whose kernel is *near-normal* (small ‖V‖) while keeping k = 1 energy above 0.3647. Optimal codes' loop structure appears to resist that.
