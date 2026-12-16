@@ -1,0 +1,97 @@
+{
+ "seat": "stat_mech",
+ "date": "2026-12-16",
+ "anchor": "110162c",
+ "H3": {
+  "linear_decimations": {
+   "partial_trace": "sum_z (W⊗W)_{(x,z),(y,z)} = q * W (q=7), i.e. W_xy * sum_z W_zz = q W_xy",
+   "product_marginal": "sum_{z,z'} q(z)q(z') W⊗W_{(x,z),(y,z')} = (q^T W q) W_xy  (scalar * W)",
+   "fourier_diag": "Fourier-shell (diagonal k1=k2) decimation = W^2",
+   "conclusion": "all linear decimations stay in span(W) or give W^2; no ±2/±3 from linear maps",
+   "verified_numerically": true
+  },
+  "square_flow": {
+   "map": "W -> W^2 normalized so diag = 1 (class weights w0=1, w1, w2, w3)",
+   "example_s_u1": [
+    [
+     1,
+     0.55495813,
+     0,
+     0
+    ],
+    [
+     1,
+     0.68684762,
+     0.19058584,
+     0
+    ],
+    [
+     1,
+     0.81119448,
+     0.42304634,
+     0.14786974
+    ],
+    [
+     1,
+     0.90358583,
+     0.68775626,
+     0.51548546
+    ]
+   ],
+   "example_s_1": [
+    [
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     0.66666667,
+     0.33333333,
+     0
+    ],
+    [
+     1,
+     0.84210526,
+     0.52631579,
+     0.26315789
+    ],
+    [
+     1,
+     0.93766696,
+     0.79786287,
+     0.6856634
+    ]
+   ],
+   "fixed_point": "(1,1,1,1) for all s in {u1,0.6,0.7,0.8,0.9,1}; Newton from 20 random starts returns only [1,1,1,1]; no nontrivial fixed point",
+   "c5_flow": "C5 also -> [1,1,1]; step1 w2=1/3 at s=1; same qualitative behaviour"
+  },
+  "linearization_eigenvalues": {
+   "s_u1": [
+    2.390125,
+    1.066172,
+    0,
+    0
+   ],
+   "s_1": [
+    1.766704,
+    0.415099,
+    -0.404026,
+    0
+   ],
+   "note": "none equals exp(-delta)=0.98227 or any delta=0.01789 combination"
+  },
+  "conditional_mean_decimation": {
+   "map": "W_eff[x,x']=W[x,x'] * sum_{z,z'} r(z|x) r(z'|x') W[z,z'], r(z|x)=p*(x,z)/q(x), p* = exact n=2 optimizer",
+   "result": "W_eff is a Hadamard product W∘M so its support equals support(W): zero ±2/±3 weights at every s; at s=u1 W_eff = E_1(u1) W exactly (0.3014166 W); symmetrized class weights at s=1: (0.748,0.0103,0,0). Stays in the 2-param family.",
+   "example_s_u1_class_weights": [
+    0.301417,
+    0.167274,
+    0,
+    0
+   ]
+  },
+  "conclusion": "H3 refuted at first test: decimations are trivial/scalar, W->W^2 flows to uniform fixed point, conditional-mean map support-preserving; no RG eigenvalue."
+ }
+}

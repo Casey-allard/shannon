@@ -1,0 +1,932 @@
+arXiv:2612.18146v1 [math.CO] 11 Dec 2026
+
+Integer projections and capacity:
+new upper bounds for binary codes
+Pin-Chieh Tseng
+
+Wei-Hsuan Yu
+
+Institute of Communications Engineering
+& Department of Applied Mathematics
+National Yang Ming Chiao Tung University
+Hsinchu 30010, Taiwan
+pichtseng@gmail.com
+
+Department of Mathematics
+National Central University
+Taoyuan 32001, Taiwan
+u690604@gmail.com
+
+Abstract—Let A(n, d) be the largest size of a binary code
+of length n and minimum distance d. We strengthen Delsarte’s
+linear programming bound, for a fixed code size M , by two
+families of linear inequalities in the distance distribution x =
+(x0 , . . . , xn ) of the code. The first family expresses integrality:
+for every t-dimensional subspace W , the codewords fall into the
+cosets of W ⊥ in integer numbers, so the number of ordered
+2
+t
+−r)
+pairs of codewords in a common coset is at least M +r(2
+,
+2t
+t
+where r = M mod 2 . Averaged over coordinate permutations,
+∑︁
+M 2 +r(2t −r)
+this becomes
+, where κi (W ) is the
+i κi (W )xi ≥
+2t M
+proportion of weight-i vectors that lie in W ⊥ . The second
+family expresses capacity: the codewords that agree on s fixed
+coordinates form a code of length n − s. This bounds the
+same kind of pair count from above and, in the extreme case,
+forces the code to be an orthogonal array. With certificates,
+we obtain A(17, 4) ≤ 3272 and A(18, 4) ≤ 6543; the latter
+improves the semidefinite programming bound 6551. A columngeneration search with exact rational Farkas certificates gives in
+addition A(19, 4) ≤ 13081, A(20, 4) ≤ 26162, A(21, 4) ≤ 43681,
+A(25, 4) ≤ 599174, A(26, 4) ≤ 1198348, A(27, 4) ≤ 2396696,
+A(24, 6) ≤ 24105, A(26, 6) ≤ 84257 and A(28, 6) ≤ 291268.
+
+paper we turn two consequences of this simple fact into linear
+inequalities in x.
+Let W ⊂ Fn2 be a subspace of dimension t. The codewords
+fall into the 2t cosets of W ⊥ in integer numbers that sum to
+M , so the number of ordered pairs of codewords in a common
+coset is at least its smallest integer value,
+|{(u, v) ∈ C 2 : u + v ∈ W ⊥ }| ≥
+
+t
+where r = M mod
+7). In terms
+∑︁2 (Theorem
+∑︁of the Walsh
+coefficients Sa = u∈C (−1)a·u this reads 0̸=a∈W Sa2 ≥
+r(2t − r). The right-hand side does not depend on the
+2
+minimum distance, and the excess over the real value M
+2t
+t
+vanishes exactly when 2 divides M . Averaging over coordinate permutations turns it into a linear inequality in x
+(Corollary 10),
+n
+∑︂
+
+I. I NTRODUCTION
+A binary code of length n is a subset C ⊂ Fn2 ; its minimum
+distance is the smallest Hamming distance between two distinct codewords. Let A(n, d) denote the largest size of a code
+of length n and minimum distance at least d. Exact values
+are known only for small n, and most of what is known for
+moderate lengths (n ≤ 28, say) comes from Delsarte’s linear
+programming (LP) bound [1] and its strengthens: additional
+linear inequalities that hold for codes [2]–[5], and semidefinite
+programming (SDP) bounds based on triples and quadruples
+of codewords [6]–[8]. The current records are collected in
+Brouwer’s table [9]; see also [10].
+The variables of Delsarte’s LP are the numbers
+1
+|{(u, v) ∈ C 2 : d(u, v) = i}|,
+xi =
+M
+for 0 ≤ i ≤ n, the distance distribution of a code C of size
+M (the weight distribution when C is linear). The LP regards
+x as a vector of nonnegative real numbers. A code of size
+M , however, is a set of M points, and each of its projections
+distributes these M points among finitely many cells. In this
+WHY was supported by NSTC under Grant 109-2628-M-008-002-MY4.
+
+M 2 + r(2t − r)
+,
+2t
+
+κi (W )xi ≥
+
+i=0
+
+M 2 + r(2t − r)
+,
+2t M
+
+where
+κi (W ) =
+
+|{z ∈ W ⊥ : wt(z) = i}|
+(︁n)︁
+.
+i
+
+That is, a cutting plane for Delsarte’s LP at the fixed size M .
+If J is a set of s coordinates, the codewords with a
+prescribed restriction to J form, after deleting J, a code of
+length n − s and minimum distance at least d; hence there
+are at most A(n − s, d) of them. This bounds the number of
+pairs of codewords that agree on J from above (Theorem 12).
+When M = 2s A(n − s, d), the shortening bound is attained
+with equality and the code must be an orthogonal array of
+strength s (Corollary 13); for s = 1 this says that the average
+distance between codewords is exactly n2 . For codes with only
+even weights this can contradict parity (Corollary 15).
+Both families of inequalities hold for nonlinear codes. Our
+main result is the following.
+
+TABLE I
+P REVIOUS AND NEW UPPER BOUNDS . P REVIOUS BOUNDS ARE THOSE
+LISTED IN [9] ON 3 D ECEMBER 2026.
+
+A(17, 4)
+A(18, 4)
+A(19, 4)
+A(20, 4)
+A(21, 4)
+A(25, 4)
+A(26, 4)
+A(27, 4)
+A(24, 6)
+A(26, 6)
+A(28, 6)
+
+previous
+
+new
+
+difference
+
+3276
+6551 [8]
+13102
+26168 [11]
+43688 [4]
+599184 [4]
+1198368
+2396736
+24106
+84260 [4]
+291269
+
+3272
+6543
+13081
+26162
+43681
+599174
+1198348
+2396696
+24105
+84257
+291268
+
+−4
+−8
+−21
+−6
+−7
+−10
+−20
+−40
+−1
+−3
+−1
+
+proof
+certificate
+certificate
+certificate
+2 × 13081
+certificate
+certificate
+2 × 599174
+2 × 1198348
+certificate
+certificate
+certificate
+
+Theorem 1. The following upper bounds hold:
+A(17, 4) ≤ 3272,
+
+A(18, 4) ≤ 6543,
+
+A(19, 4) ≤ 13081,
+
+A(20, 4) ≤ 26162,
+
+A(21, 4) ≤ 43681,
+
+A(25, 4) ≤ 599174,
+
+A(26, 4) ≤ 1198348,
+
+A(27, 4) ≤ 2396696,
+
+A(24, 6) ≤ 24105,
+
+A(26, 6) ≤ 84257,
+
+A(28, 6) ≤ 291268.
+The bound A(18, 4) ≤ 6543 improves the SDP bound
+6551 of [8] by 8. Those bounds were found by a columngeneration search over subspaces W (Section V). Each of
+them is certified by an exact rational Farkas certificate. At
+every excluded size the LP without the integrality inequalities
+is feasible, so these inequalities are indispensable. The bounds
+for A(20, 4), A(26, 4) and A(27, 4) follow from the others by
+the shortening bound A(n, d) ≤ 2A(n − 1, d).
+This paper is organized as follows. We give a quick introduction for the classical coding theory and fix the notation
+in Section II. Sections III and IV provide the integrality and
+capacity inequalities. Section V assembles them into a linear
+program P (n, d, M ) and describes certificates, the search for
+subspaces and the checks we ran. Section V-D gives the
+computational results. In Section VI, we give some open
+directions and discussion.
+
+Lemma 2. [12] Let d be even.
+i A(n, d) = A(n − 1, d − 1).
+ii Every code of length n and minimum distance at least d
+can be transformed into an even code of the same length,
+size and minimum distance at least d.
+iii A(n, d) ≤ 2A(n − 1, d).
+Remark 3. If A(n, d) ≥ M , then there is an even code C ⊂
+En with exactly M words and minimum distance at least d
+(take M words of an even code of maximal size). Hence, to
+prove A(n, d) ≤ M − 1, it suffices to show that no even code
+of size exactly M exists. All bounds in this paper are proved
+this way.
+B. The distance distribution and its dual
+(︁ )︁(︁n−i)︁
+∑︁
+For 0 ≤ k, i ≤ n let Kk (i) = j (−1)j ji k−j
+be the
+k
+i
+Krawtchouk numbers, i.e. the coefficient of
+(1 +
+∑︁ z in (1 − z)a·z
+n−i
+z) . For every a of weight i one has wt(z)=k (−1) =
+Kk (i), and [12, Ch. 5]
+(︃ )︃
+(︃ )︃
+n
+n
+Kk (i) =
+Ki (k), Kk (n − i) = (−1)k Kk (i),
+i
+k
+(1)
+i
+Kn−k (i) = (−1) Kk (i),
+(︁
+)︁
+together with K0 (i) = 1, K2 (i) = 21 (n − 2i)2 − n and
+∑︁
+n
+k Ki (k)Kk (j) = 2 δi,j .
+Let C be a code of size M . Its distance distribution x =
+(x0 , . . . , xn ) is
+1
+|{(u, v) ∈ C 2 : d(u, v) = i}|,
+(2)
+xi =
+M
+∑︁
+so that x0 = 1, xi ≥ 0, i xi = M , xi = 0 for 1 ≤ i ≤ d−1,
+and M xi is an even integer for i ≥ 1. Its dual distribution
+y = (y0 , . . . , yn ) is
+n
+1 ∑︂
+Kk (i)xi ;
+(3)
+yk =
+M i=0
+∑︁
+n
+in particular y0∑︁
+= 1 and k yk = 2M . The Walsh coefficients
+of C are Sa = u∈C (−1)a·u (a ∈ Fn2 ), so S0 = M and Sa ≡
+M (mod 2); this is Fourier analysis on Fn2 (see, e.g., [13]).
+We call
+∑︂
+Yk =
+Sa2
+wt(a)=k
+
+II. P RELIMINARIES
+A. Codes
+We write [n] = {1, . . . , n}, wt(u) for ∑︁
+the Hamming weight
+of u ∈ Fn2 , d(u, v) = wt(u + v), a · u = i ai ui ∈ F2 , ej for
+the unit vectors, 1 for the all-ones vector, En = {u ∈ Fn2 :
+wt(u) is even}, and δi,j for the Kronecker delta, which is 1 if
+i = j and 0 otherwise (its indices may be integers or vectors).
+A code C ⊂ En is called even. Throughout, M = |C|, d ≥ 4
+is even,
+⌊︂ n ⌋︂
+d
+e = − 1, m =
+.
+2
+2
+A subspace W ⊂ Fn2 is regarded as a linear code with dual
+W ⊥ = {z : a · z = 0 for all a ∈ W }; we write ωk (W ) =
+|{a ∈ W : wt(a) = k}| for its weight distribution.
+
+the Walsh energy at weight k; it is a nonnegative integer.
+Lemma 4. Yk = M 2 yk for 0 ≤ k ≤ n. In particular yk ≥ 0.
+The inequalities yk ≥ 0 are Delsarte’s inequalities [1].
+C. Delsarte’s LP and the antipodal inequality
+If C is even, then xi = 0 for odd i, and (1) gives
+yn−k = yk .
+
+(4)
+
+Fix n, an even d ≥ 4, and M , and let D = {i even : d ≤
+i ≤ n} be the set of admissible distances. Every even code of
+size M and minimum distance at least d satisfies
+x0 = 1, xi ≥ 0 (i ∈ D), xi = 0 (i ∈
+/ D ∪ {0}),
+∑︂
+∑︂
+(5)
+x = M,
+K (i)x ≥ 0 (1 ≤ k ≤ m).
+i
+
+i
+
+k
+
+i
+
+i
+
+∑︁
+These constraints are linear in x and the size is i xi , so the
+feasible sizes form an interval [1, L∗ ], and L∗ is Delsarte’s
+bound for even codes. We add the following classical type of
+constraint (cf. [2], [3]).
+Lemma 5. [antipodal matching] Let C ⊂ En have minimum
+distance at least d, where d ≥ 4 is even. Every u ∈ C has at
+most one v ∈ C with d(u, v) ≥ n − e. Consequently
+∑︂
+
+xi ≤ 1 −
+
+i≥n−e
+
+M mod 2
+.
+M
+
+(6)
+
+Lemma 9. [averaging] For every code C of size M and every
+subspace W of dimension t,
+n
+n
+∑︂
+1 ∑︂
+M 2 ∑︂ ωk (W )
+(︁n)︁ yk .
+PσW (C) = M
+κi (W )xi = t
+n!
+2
+k
+i=0
+σ∈Sn
+
+k=0
+
+The equality of the two right-hand sides is the MacWilliams
+identity for W combined with (3).
+Corollary 10. [symmetrized integrality] For every code C of
+size M and every subspace W of dimension t,
+n
+∑︂
+
+III. I NTEGRALITY
+i=0
+n
+∑︂
+
+For M ≥ 0 and t ≥ 1 let
+ρt (M ) = r (2t − r),
+
+k=1
+
+where r = M mod 2t . Let W ⊂ Fn2 be a subspace of dimension t with basis a1 , . . . , at , and πW (u) = (a1 ·u, . . . , at ·u) ∈
+Ft2 . The fibers of πW , which we call cells, are the cosets of
+W ⊥ . For a code C write mc for the number of codewords in
+the cell c ∈ Ft2 and
+∑︂
+PW (C) = |{(u, v) ∈ C 2 : u + v ∈ W ⊥ }| =
+m2c ,
+c∈Ft2
+
+the number of ordered pairs of codewords in a common cell.
+∑︁
+t
+2
+Lemma 6.
+a∈W Sa = 2 PW (C).
+Theorem 7. [integer projection inequality] Let C ⊂ Fn2 with
+|C| = M , and let W ⊂ Fn2 be a subspace of dimension t.
+Then
+M 2 + ρt (M )
+,
+(7)
+PW (C) ≥
+2t
+with equality if and only if the numbers of codewords in any
+two cells differ by at most one.
+Remark 8.
+i For t = 1 the theorem says Sa2 ≥ 1 for a ̸= 0 when M
+is odd, which is also clear from Sa ≡ M (mod 2).
+ii ρt (M ) = 0 if and only if 2t | M ; only dimensions
+t > v2 (M ), where v2 is the 2-adic valuation, carry
+information.
+iii ρt (M ) depends only on M and t, not on d or on the code.
+If the mc were allowed to be real, the bound would be
+2
+PW (C) ≥ M
+2t . In this sense (7) is information that a real
+relaxation, such as Delsarte’s LP, does not see.
+Delsarte’s LP sees only the distance distribution, which is
+invariant under coordinate permutations, so we average (7)
+over them. For σ ∈ Sn acting on coordinates, (σW )⊥ =
+σ(W ⊥ ). Put
+ωi (W ⊥ )
+κi (W ) = (︁n)︁ ,
+i
+
+for 0 ≤ i ≤ n, the probability that a uniformly random vector
+of weight i lies in W ⊥ .
+
+κi (W )xi ≥
+
+M 2 + ρt (M )
+,
+2t M
+
+ωk (W )
+ρ (M )
+(︁n)︁ yk ≥ t 2 .
+M
+k
+
+(8)
+(9)
+
+If C is even and 1 ∈
+/ W , then (9) can be written as
+m
+∑︂
+ak (W )
+(︁n)︁ Yk ≥ ρt (M ),
+k=1
+
+(10)
+
+k
+
+where
+{︄
+ωk (W ) + ωn−k (W ), k < n2 ,
+ak (W ) =
+ωn/2 (W ),
+k = n2 .
+Remark 11.
+∑︁
+i With real cells, the same argument gives i κi (W )xi ≥
+M
+2t , which already follows from y ≥ 0. The cut (8) raises
+)
+the right-hand side by exactly ρ(2tt(M
+M) .
+ii Only the weight distribution of W (equivalently, of W ⊥ )
+(n−t)
+enters. For the unit subspace ⟨e1 , . . . , et ⟩, κi = ni and
+(i)
+(︁ )︁
+ωk = kt . In the search of Section V, subspaces whose
+weights avoid those k where an LP solution has large yk
+give violated inequalities.
+iii The forms (8) and (9) need no condition on W . The
+condition 1 ∈
+/ W in (10) loses nothing: if W = W0 ⊕⟨1⟩
+with dim W0 = t − 1, ∑︁
+then Sa+1 = Sa and S1 = M
+turn (7) for W into 2 0̸=a∈W0 Sa2 + M 2 ≥ ρt (M ),
+which follows from (7) for W0 because 2ρt−1 (M ) +
+M 2 ≥ ρt (M ). (If M ≥ 2t−1 , then M 2 ≥ 4t−1 ≥
+ρt (M ); if M < 2t−1 , both sides equal M (2t − M ).)
+IV. C APACITY, BALANCE AND PARITY
+For a set J of s coordinates let WJ = Span{ej : j ∈ J}.
+The cells of WJ are the patterns uJ ∈ FJ2 , and WJ⊥ consists
+of the vectors that vanish on J, so
+(︁n−s)︁
+(︃ )︃
+s
+i )︁
+(︁
+κi (WJ ) = n , ωk (WJ ) =
+.
+k
+i
+Theorem 12. [capacity inequality] Let C ⊂ Fn2 have minimum distance at least d and |C| = M . Let 1 ≤ s < n/2
+and let U ≥ A(n − s, d) be an integer with M ≤ 2s U . Put
+q = ⌊M/U ⌋ and Φs (M ) = qU 2 + (M − qU )2 . Then
+n (︁n−s)︁
+∑︂
+Φ (M )
+(︁ni )︁ xi ≤ s
+.
+(11)
+M
+i
+i=0
+
+Corollary 13. [balance] Let C ⊂ Fn2 have minimum distance
+at least d and |C| = 2s U with U ≥ A(n − s, d). Then for
+every set J of s coordinates each pattern c ∈ FJ2 occurs in
+exactly U codewords, i.e. C is an orthogonal array of strength
+s [14]. Equivalently, Sa = 0 whenever 1 ≤ wt(a) ≤ s,
+i.e. y1 =
+· = ys = 0, and (11) holds with equality:
+)︁(︁n·)︁·−1
+∑︁ (︁n−s
+xi = M
+i
+2s .
+i
+i
+(n−1)
+Remark 14. [Plotkin] For s = 1, ni = 1 − ni . The real
+(i)
+∑︁ 2
+∑︁
+M2
+nM
+lower bound
+m
+≥
+for
+W
+J gives
+c
+c
+i ixi ≤
+2
+2 ,
+the averaging argument behind the Plotkin bound; balance at
+s = 1 is the equality case, in which the average distance from
+a codeword is exactly n2 .
+Balance combines with the evenness of the codewords.
+Corollary 15. [parity obstructions] Let d ≥ 4 be even.
+i If U ≥ A(n−1, d) and nU is odd, then A(n, d) ≤ 2U −1.
+ii If U ≥ A(n − 2, d) and n(n + 1)U ̸≡ 0 (mod 4), then
+A(n, d) ≤ 4U − 1.
+Remark 16. [slicing] Suppose C is even, |C| = 2s m′ , and C
+is balanced on a set J of s coordinates as in Corollary 13. One
+may apply Theorem 7 to each of the 2s shortened codes Cc
+(each of size m′ ) with a t-dimensional subspace W supported
+outside J and add the results. Since u+v ∈ W ⊥ and uJ = vJ
+hold together exactly when u + v ∈ (W ⊕ WJ )⊥ , the sum
+of the left-hand sides is PW ⊕WJ (C), and the right-hand sides
+agree because
+ρt+s (2s m′ ) = 4s ρt (m′ )
+(indeed 2s m′ mod 2t+s = 2s (m′ mod 2t )). So slicing produces no new inequalities: it is (7) for W ⊕ WJ , in which the
+terms Sb2 , 0 ̸= b ∈ WJ , vanish by balance.
+V. T HE LINEAR PROGRAM P (n, d, M ) AND COMPUTATION
+RESULTS
+
+A. The linear program
+Let n, an even d ≥ 4 and a size M be given. Let W be a
+finite family of subspaces of Fn2 , and let S be a set of integers
+1 ≤ s < n/2 together with integers Us ≥ A(n − s, d) satisfying M ≤ 2s Us . The system P (n, d, M ) = P (n, d, M ; W, S)
+in the variables xi , i ∈ D, with x0 = 1 and xi = 0 for
+i∈
+/ D ∪ {0}, consists of
+∑︁
+i
+i xi = M ;
+ii ∑︁
+xi ≥ 0 for i ∈ D;
+iii ∑︁i Kk (i) xi ≥ 0 for 1 ≤ k ≤ m (i.e. yk ≥ 0);
+iv
+x ≤ 1 − (M mod
+(︁ 22)/M ;
+)︁ dim W
+∑︁i≥n−e i
+v
+M)
+i κi (W ) xi ≥ ℓW := M + ρdim W (M ) /(2
+for every
+W
+∈
+W;
+∑︁ (︁n−s)︁(︁n)︁−1
+vi
+xi ≤ ϕs := Φs (M )/M for every s ∈ S,
+i
+i
+i
+with Φs computed from Us .
+i–iii are Delsarte’s LP (5) for even codes, iv is Lemma 5, v
+is Corollary 10 and vi is Theorem 12.
+Proposition 17. If there is an even code of length n, minimum
+distance at least d and size M , then its distance distribution
+
+satisfies P (n, d, M ; W, S) for every admissible W and S.
+Consequently, if some P (n, d, M ; W, S) is infeasible, then
+A(n, d) ≤ M − 1.
+Note that a single infeasible size suffices: larger codes
+contain subcodes of size exactly M . Every coefficient of
+P (n, d, M ) is rational and is determined by n, d, M , the
+weight distributions of the subspaces in W and the numbers
+Us . By (3) and Lemma 4, P (n, d, M ) can equally be written
+in the dual variables y1 , . . . , ym (or the energies Yk ); By (3)
+and (4) these determine x and are determined by it, so the
+two formulations are equivalent.
+B. Certificates
+By Farkas’ lemma, P (n, d, M ) is infeasible if and only
+if some nonnegative combination of its inequalities, plus a
+multiple of i, yields a contradiction. In the variables x such a
+combination is a function g on distances.
+Proposition 18. Let ζ ∈ R, αk ≥ 0, γW ≥ 0, τ ≥ 0, ηs ≥ 0,
+and
+m
+n
+∑︂
+∑︂
+∑︂
+g(i) = ζ +
+αk Kk (i) +
+γW κi (W ) − τ
+δi,j
+k=1
+(︁n−s)︁
+−
+ηs (︁ni )︁ .
+i
+s∈S
+
+W ∈W
+
+j=n−e
+
+∑︂
+
+If g(i) ≤ 0 for all i ∈ D and
+(︂
+∑︂
+M mod 2 )︂ ∑︂
+−
+g(0) < ζM +
+γW ℓW − τ 1 −
+ηs ϕ s ,
+M
+s
+W
+(12)
+then P (n, d, M ) is infeasible.
+With γ = τ = η = 0∑︁and ζ > 0, this is Delsarte’s polynomial method: g = ζ + k αk Kk ≤ 0 on D gives M ≤ g(0)
+ζ .
+Conversely, by LP duality every infeasible P (n, d, M ) has a
+certificate of this form. A rational certificate, together with
+generator matrices of the subspaces W with γW > 0, proves
+A(n, d) ≤ M − 1 and can be checked in exact arithmetic.
+C. Finding certificates
+For given (n, d, M ) we proceed as follows.
+i Start with the unit subspaces ⟨e1 , . . . , et ⟩ for 1 ≤ t < n
+in W, and with the capacity rows for s ∈ {1, 2, 3}, using
+the best available bounds Us for A(n − s, d). Before
+solving, apply the shortening bound M ≤ 2s Us and
+Corollary 15.
+ii Solve the phase-one LP: minimize the largest violation
+σ ≥ 0 of the inequalities. If the solution σ ∗ > 0,
+the optimal dual solution is a candidate certificate. We
+convert it to rationals, set negative multipliers of inequalities to 0, and check it exactly. Small violations
+caused by rounding are ∑︁
+removed by adding a multiple
+n
+of the Parseval identity
+k Yk = 2 M (equivalent to
+x0 = 1), which in the variables of the linear programs is
+an equality with positive coefficients; its multiplier may
+have either sign. If the check succeeds, M is excluded.
+
+TABLE II
+T HEOREM 1, AND THE VALUE OF D ELSARTE ’ S LP FOR EVEN CODES
+WITHOUT AND WITH THE ANTIPODAL ROW IV.
+
+bound
+
+excluded M
+
+Delsarte
+
+with iv
+
+A(17, 4) ≤ 3272
+A(18, 4) ≤ 6543
+A(19, 4) ≤ 13081
+A(20, 4) ≤ 26162
+A(21, 4) ≤ 43681
+A(25, 4) ≤ 599174
+A(26, 4) ≤ 1198348
+A(27, 4) ≤ 2396696
+A(24, 6) ≤ 24105
+A(26, 6) ≤ 84257
+A(28, 6) ≤ 291268
+
+3273
+6544
+13082
+—
+43682
+599175
+—
+—
+24106
+84258
+291269
+
+3640.89
+6553.60
+13107.20
+26214.40
+47662.55
+645277.54
+1198372.57
+2396745.14
+24107.89
+93622.86
+291271.11
+
+3276.80
+6553.60
+13107.20
+26214.40
+43690.67
+599186.29
+1198372.57
+2396745.14
+24107.89
+84260.57
+291271.11
+
+iii If σ ∗ = 0, let y ∗ be the dual distribution of the optimal
+solution and search for subspaces W that violate (9) at
+y ∗ (pricing). We parametrize W by a generator matrix
+with columns b1 , . . . , bn ∈ Ft2 , so that the form indexed
+by z ∈ Ft2 has weight |{j : z · bj = 1}|, and minimize
+∗
+∑︁
+yk
+k ωk (W ) (n) by local search that changes one column
+k
+at a time, with an infinite penalty for the weights 0 and n
+(rank deficiency or 1 ∈ W ). We use 6, then 24, then 80
+random restarts, for v2 (M ) < t ≤ tmax with tmax = 9
+for n ≤ 20 and tmax = 8 otherwise. Every violated
+subspace is added to W, and we return to (ii).
+iv If no violated subspace is found, M is reported as not
+excluded.
+The linear programs were solved with HiGHS [15] through
+SciPy [16]. Floating-point arithmetic only affects the search;
+correctness rests on the exact check of the certificate.
+D. Computational results
+We applied the procedure of Section V-C to d ∈ {4, 6} with
+17 ≤ n ≤ 28 and to d = 8 with 25 ≤ n ≤ 28 (for d = 8
+and n ≤ 24 the values A(n, 8) are known). For each (n, d),
+in order of increasing n, we started from the upper bound
+listed in [9] on 3 December 2026, lowered it by the shortening
+bound 2s Us (s = 1, 2, 3) and by Corollary 15, where Us is
+the current upper bound for A(n − s, d), and then tested M ,
+M − 1, . . . until the linear program failed to exclude a size.
+Improved bounds were used as the capacities Us for larger n.
+No entry took more than about 20 seconds.
+We note the following.
+i Capacity rows were needed only for n = 18 and n =
+19 with d = 4. For M = 13082 and s = 2 we have
+2
+Φ2 (M ) = 42784708 = M4 +27, so the capacity row says
+that, averaged over the pairs J of coordinates, at most
+M2
+4 + 27 ordered pairs of codewords agree on J, while
+integrality (Theorem 7 for WJ ) forces at least M 2 /4 + 1.
+Y2
+In terms of energies, 4 ≤ 2 Y191 + 171
+≤ 108. A code of
+this size would have to be very close to an orthogonal
+array of strength 2.
+ii For odd n with d = 4, and for n = 26 with d = 6, the
+antipodal row is active. When M is odd, integrality rows
+
+(︁ )︁
+with t = 1 may appear; such a row says Yk ≥ nk for a
+single weight k (Remark 8(i)).
+iii The bounds for A(20, 4), A(26, 4) and A(27, 4) come
+from shortening; for these n the search did not exclude
+the shortening bound itself.
+iv No improvement was found for d = 4, n ∈
+{22, 23, 24, 28}; d = 6, n ∈ {17, . . . , 23, 25, 27}; and
+d = 8, 25 ≤ n ≤ 28. For all entries improved directly, the
+previous bound was within 6 of the value of Delsarte’s LP
+with iv (Table II). Among the scanned entries with this
+property, only A(22, 6) (previous bound 6941, LP value
+6943.70) was not improved. For all other unchanged
+entries the previous bound lies between 9.67 and 6555
+below that LP value; such bounds rely on information
+beyond i–iv, for instance semidefinite constraints, which
+P (n, d, M ) does not contain.
+VI. C ONCLUDING
+i The integrality and capacity inequalities are linear in the
+distance distribution x, and therefore also in the variables
+of the SDP relaxations of [6]–[8], which determine x.
+Adding them to these SDPs is a natural next step, in
+particular for entries such as A(22, 4), A(23, 4) and
+A(24, 4), where P (n, d, M ) does not reach the current
+bounds.
+ii The cuts of Section III use only that the numbers of
+codewords in the cells are integers. Other integrality
+properties are not used: M xi is an even integer for i ≥ 1,
+and if M
+Sa2 ≡ 1 (mod 8) and
+(︁n)︁is odd, every Sa is odd, so∑︁
+Yk ≡ k (mod 8). Since Yk = i Kk (i) M xi , these
+are linear congruences in the integers M xi /2 (i ≥ 1).
+Added to P (n, d, M ), they give an integer program
+whose infeasibility again proves A(n, d) ≤ M − 1; how
+much they add to the linear cuts is open.
+iii The proof of Theorem 7 works verbatim for codes
+C ⊂ Fnq where q is a prime and subspaces W ⊂ Fnq
+∑︁
+2πi
+of dimension
+ζ a·u and ζ = e q ,
+∑︁ t: with S2a = u∈C
+one gets 0̸=a∈W |Sa | ≥ r(q t − r), r = M mod q t .
+Averaging over the monomial group gives linear inequalities in the distance distribution of the q-ary code, the
+variables of the q-ary Delsarte LP, and averaging over
+Sn gives inequalities for constant-weight codes in the
+Johnson scheme.
+iv Capacity inequalities were used only for coordinate projections, whose fibers are codes of smaller length. For
+a general subspace W , the fibers are codes inside the
+cosets of W ⊥ ; upper bounds for such codes would give
+further rows.
+ACKNOWLEDGMENTS
+The authors used Claude code to assist in writing code
+for the numerical computations of the linear programming
+bounds. All code was checked by the author, and every
+reported numerical value was independently verified. The
+author takes full responsibility for the content of this paper.
+
+Z. Chen, L. Zhu, and F. Long [17] presents fifteen lowers
+upper bounds from [9] on October 2026. However, [9] does
+not contain their results before 3 December 2026. Thus, their
+results are not contained in our table.
+R EFERENCES
+[1] P. Delsarte, “An algebraic approach to the association schemes of coding
+theory,” Philips Res, vol. 10, pp. 880–886, 1973.
+[2] M. Best, A. Brouwer, F. MacWilliams, A. Odlyzko, and N. Sloane,
+“Bounds for binary codes of length less than 25,” IEEE Trans. Inf.
+Theory, vol. 24, no. 1, pp. 81–93, 1978.
+[3] M. Best, “Binary codes with a minimum distance of four,” IEEE Trans.
+Inf. Theory, vol. 26, no. 6, pp. 738–742, 1980.
+[4] B. Mounits, T. Etzion, and S. Litsyn, “Improved upper bounds on sizes
+of codes,” IEEE Trans. Inf. Theory, vol. 48, pp. 880–886, 2002.
+[5] ——, “New upper bounds on codes via association schemes and linear
+programming,” Adv. Math. Commun., vol. 1, pp. 173–195, 2007.
+[6] A. Schrijver, “New code upper bounds from the Terwilliger algebra
+and semidefinite programming,” IEEE Trans. Inf. Theory, vol. 51, pp.
+2859–2866, 2005.
+[7] D. C. Gijswijt, H. D. Mittelmann, and A. Schrijver, “Semidefinite code
+bounds based on quadruple distances,” IEEE Trans. Inf. Theory, vol. 58,
+no. 5, pp. 2697–2705, 2012.
+[8] P.-C. Tseng, C.-Y. Lai, and W.-H. Yu, “Semidefinite programming
+bounds for binary codes from a split Terwilliger algebra,” Des. Codes
+Cryptogr., vol. 91, pp. 3241–3262, 2023, arXiv:2203.06568.
+[9] A. E. Brouwer, “Bounds for binary codes,” Online table, https://aeb.
+win.tue.nl/codes/binary-1.html, 2026, accessed 3 December 2026.
+[10] E. Agrell, A. Vardy, and K. Zeger, “A table of upper bounds for binary
+codes,” IEEE Trans. Inf. Theory, vol. 47, no. 7, pp. 3004–3006, 2001.
+[11] W. Haas, “On the failing cases of the Johnson bound for error-correcting
+codes,” Electron. J. Comb., vol. 15, p. R55, 2008.
+[12] F. J. MacWilliams and N. J. A. Sloane, The Theory of Error-Correcting
+Codes. Amsterdam: North-Holland, 1977.
+[13] R. O’Donnell, Analysis of Boolean Functions. Cambridge: Cambridge
+University Press, 2014.
+[14] A. S. Hedayat, N. J. A. Sloane, and J. Stufken, Orthogonal Arrays:
+Theory and Applications, ser. Springer Series in Statistics. New York:
+Springer, 1999.
+[15] Q. Huangfu and J. A. J. Hall, “Parallelizing the dual revised simplex
+method,” Math. Program. Comput., vol. 10, pp. 119–142, 2018.
+[16] P. Virtanen, R. Gommers, T. E. Oliphant et al., “SciPy 1.0: fundamental
+algorithms for scientific computing in Python,” Nat. Methods, vol. 17,
+pp. 261–272, 2020.
+[17] Z. Chen, L. Zhu, and F. Long, “A cutting-plane method for exact-size
+code bounds, with fifteen new upper bounds for binary codes,” oct
+2026. [Online]. Available: https://doi.org/10.5281/zenodo.23599648
+
+

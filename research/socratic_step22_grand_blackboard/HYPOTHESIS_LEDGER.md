@@ -1,0 +1,36 @@
+# HYPOTHESIS LEDGER — Step 22 (after Round 1)
+
+States: raised → tested → survived/refuted → promoted. Round 1 seats: 8/8 complete, tasks 15–22.
+
+| ID | short name | owner | state | note |
+|---|---|---|---|---|
+| H22-001 | weighted-pentagon fixed-type gap | spectral_architect | tested (no drop; parked) | λ(C5,p*)=.141752247; n=2,3 type test vacuous at p* (needs n≥23); 50-type scan all Haemers-tight |
+| H22-002 | Q-ψ + idempotence Cauchy–Schwarz | type_lp_beyond | tested (valid, toothless) | min RHS/LHS 1.2553 at 25 cells d≤8; no drop |
+| H22-003 | exact-size integrality/capacity cuts | type_lp_beyond | tested (valid, no drop) | M0 feasible d≤8; exhaustive d≤4 + sampled d≤8 |
+| H22-004 | moving-subspace / representation graph (scalar) | coding_hierarchy | refuted for scalar instantiation | C7² bound 21.9758 > LP 11.0069; n=1 family 3.384 > θ |
+| H22-005 | E=std frame-profile (honeycomb Thm 6.4) n=2 | coding_hierarchy | **raised/live** | true pair H=C₂≀S₂ non-strong, mult 2; not computed |
+| H22-006 | pass-band leakage / signed BCK certificate | geometry_fourier | **survived first test (not promoted)** | P_pass≥(θ/7)^d proved; V ratios .947→.998; needs uniform δ_d |
+| H22-007 | quantised sign-uncertainty | geometry_fourier | refuted | radius pinned 1 |
+| H22-008 | two-replica 1RSB + annealed–quenched gap | stat_mech | refuted | gap=(α_n−(7/3)^n)/(2n): .333,1.139,3.383 |
+| H22-009 | C₁₄→C₇ twist thermodynamics | stat_mech (anatomy) | naive twist killed | R1=.9976, R2=2.68e−13; structural twisted-SDP only |
+| H22-010 | real-space RG / block decimation | stat_mech | refuted | trivial fixed point; no RG eigenvalue |
+| H22-011 | nonlinear entropy-power inequality (SDPI) | stat_mech | raised (not executed) | deferred to Round 2 |
+| H22-012 | tracial n=4: Tracial_NC(C7⁴) | rep_tracial_quantum | raised/partial | n=2 corrected 10.30136962; B4 reduction 103,297 svec → solve next |
+| H22-013 | wreath decomposition level-3 moment matrix | rep_tracial_quantum | raised (not reached) | |
+| H22-014 | quantum capacity point / Θ* / θ_α | rep_tracial_quantum | screened out (no candidate) | θ_α≥ϑ |
+| H22-015 | mixed Lovász–Motzkin Θ_mix(θ) | spectral_architect | raised/anchor | Psi_{2,1}(C7;1)=7+θ; C5=5; affineness undecided; G27/G0 not run |
+| H22-016 | effective sum–product test | extremal_additive | tested, no route | additively structured, multiplicatively random; ε>2/3 needed ⇒ vacuous |
+| H22-017 | sunflower / OA additive construction | extremal_additive | negative (partial) | OA profile; Hadamard no OA; no construction |
+| H22-018 | Stepanov–Bombieri multiplicity + rank increase | extremal_additive | refuted | m=1 ⇒ |S|≤7^d/2, base 3.5; Frobenius trivial on F7 |
+| H22-019 | valuation-weighted Smith–Haemers point | wildcard_translator | refuted | non-multiplicative (14<16, 8<9); G1 fails (C5=3); H(C7)=4 |
+| H22-020 | adelic product-formula ledger | wildcard_translator | refuted as admissibility source | per-matrix only |
+| H22-021 | two-error rank stability | geometry_fourier | not attempted (raised) | |
+| H22-022 | Hadamard → OA/keyed-coset | extremal_additive | negative | all orders ≢0 mod49 |
+| H22-023 | 7-loop holonomy profile | stat_mech | raised (not executed) | |
+| H22-024 | growing-degree Positivstellensatz | type_lp_beyond | raised (not attempted) | |
+| H22-025 | wildcard out-of-field mechanism | wildcard_translator | tested (Fisher–Rao n=1 negative) | blocked |
+| H22-026 | char-7 7-integrality of Step-1 certificate | rep_tracial_quantum | raised (not reached) | |
+| H22-027 | α(U_lowe_K6) exact | lead / compute | running (CP-SAT, ~17:11 ET) | t=1 subproblem UNKNOWN after 900s |
+| H22-028 | pass-band gap × type-LP/OA (Round-2 fusion candidate) | R2 | raised | from H22-006 × H22-002/003 |
+| H22-029 | frame-profile × Fourier/mixed-LM (Round-2 fusion candidate) | R2 | raised | from H22-005 × H22-006/H22-015 |
+| H22-030 | tracial n=4 × wreath-decomp (Round-2 fusion candidate) | R2 | raised | from H22-012 × H22-013 |

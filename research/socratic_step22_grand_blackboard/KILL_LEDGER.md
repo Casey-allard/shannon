@@ -1,0 +1,19 @@
+# KILL LEDGER — Step 22 (after Round 1; do not re-open as stated)
+
+Full sealed map: `../socratic_step21_breakthrough/STATE_SYNTHESIS.md` §3 and `STEP21_SYNTHESIS.md` §1.
+Earlier entries: K22-01..K22-07 in the pre-Round-1 kill ledger (Q-ψ strength-blind; char-7 n=3; naive C14 twist; keyed-coset OA census; cycle16 imports; cycle26–28; HTS/[13,8]/CE/etc.).
+
+## Round 1 additions
+- K22-08 H22-008 two-replica 1RSB / annealed–quenched bridge: gap=(α_n−(7/3)^n)/(2n) = .3333,1.1389,3.3827 n=1..3 (exponential, not o(n)); 980 optima liquid. (stat_mech)
+- K22-09 H22-010 real-space RG on W_s: linear decimations trivial; W→W²→uniform; no nontrivial fixed point. (stat_mech)
+- K22-10 H22-002 type-averaged idempotence Cauchy–Schwarz: valid but strict slack (min ratio 1.2553 at 25 Q-ψ cells d≤8); no drop. Also Σ|Ŝ|⁴=7^dΣ|Ŝ|² false. (type_lp_beyond)
+- K22-11 H22-003 Tseng–Yu exact-size cuts on type-LP: valid, exhaustive d≤4 + sampled d≤8; M0 feasible; no drop. (type_lp_beyond)
+- K22-12 H22-004 scalar moving-subspace/representation-graph bound at C7²: 21.9758 vs LP 11.0069; n=1 3.384>θ. Only E=std frame-profile (H22-005) remains. (coding_hierarchy)
+- K22-13 H22-007 quantised sign-uncertainty: radius pinned 1. (geometry_fourier)
+- K22-14 H22-016 effective sum–product black-box: vacuous at density 7^{0.60d} (needs ε>2/3); optima additively structured (NL-1), multiplicatively random. (extremal_additive)
+- K22-15 H22-018 Stepanov–Bombieri multiplicity import: m=1 pair ⇒ base 3.5; Frobenius trivial over F7. (extremal_additive)
+- K22-19 H22-019 valuation-weighted Smith–Haemers: non-multiplicative (14<16, 8<9), G1 fail (C5=3), F≥H_a≥3.5. (wildcard_translator)
+- K22-20 H22-020 adelic ledger: per-matrix, no (x,y,c) content. (wildcard_translator)
+- K22-21 H22-022 Hadamard→OA: orders ≢0 mod49; no q=7 OA. (extremal_additive)
+- K22-22 H22-025 Fisher–Rao wildcard: n=1 vacuous. (wildcard_translator)
+- K22-23 H22-001 weighted-pentagon n=2,3 type-refined Haemers seed: vacuous at p* (nearest rational types are clique-supported; p* needs n≥23). (spectral_architect)
