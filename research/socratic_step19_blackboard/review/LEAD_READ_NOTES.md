@@ -376,3 +376,38 @@ For each slice: what it established that bears on deciding Θ(C₇), and which o
 - (e) the specific numbers of Lemma C1.
 
 None of these moves Θ(C₇).
+
+# Linear thread (Θ_lin < ϑ), lead's read for the next step (2026-12-16)
+## Stage 39 T4 dossier (§1–2.7 read in full)
+- **Setup:**
+  - Edmonds normal form H = [I_r | M | B₃], with M ∈ GL_r(𝔽₇) edge-free (T₁^r ∩ M T₁^r = {0}, T₁ = {−1,0,1}).
+  - Covered set Σ(M) = T₁^r + M T₁^r; hole set Z(M) = complement of Σ(M); hole Cayley graph G(M) = Cay(𝔽₇^r, Σ(M)∖{0}).
+  - Bochner hole packing (S31-2C.1): ϑ̄^{m₃} ≤ ϑ′(G(M)), where ϑ̄ = 1 + sec(π/7) = 2.10992.
+  - **Goal: ϑ′(G(M)) ≤ (F₀ − ε)^r for every edge-free M, with F₀ = ϑ²/7 = 1.572417.**
+- **Already proved:**
+  - T4-1: rank-s stability 7^{−s} F_g(M₀) ≤ F_g(M₀+Δ) ≤ 7^s F_g(M₀); and F_{g⋆}(M) = 0.61883^r for every edge-free M.
+  - T4-2: GL₂ census — all holes lie on ⟨ξ*, z⟩ = ±3, so ϑ(G(M)) = ϑ̄ for hole-bearing 2×2 matrices.
+  - T4-3: LP_tile collapses to F₀^r, so Bochner positivity is essential.
+  - **T4-BUT:** M = [[M₁₁, Δ₁₂], [0, M₂₂]] ⇒ ϑ′(G(M)) ≤ ϑ′(G(M₁₁))·F₀^{r₂}, via the convolution dual W.
+  - Cor SparseCol: t₀ clean column blocks give F₀^r·0.85336^{t₀}.
+- **Open, T4-DenseV:** M = M_{H5}^{⊕t} + UVᵀ with dense V (t₀ = 0) and rank 0 < s < 0.0993 r, plus general non-block matrices with ℰ₂ ≥ 1. Empirically, dense shears crush the hole density 22× (0.414 → 0.019 at r = 6). The suggested route is a multi-coset Bochner dual over all 7^s shifts.
+## Stage 40 Move 4 (key results read)
+- The lifted-GPI relaxation Γ saturates F₀^r on dense shears (killer V = [1,2,1,3], [1,3,1,3,1,3]). This refutes Opus's "one block per unit of rank" (c* = 0.0815) as a proof route. **The true ϑ′(G(M)) on those shears is much smaller (2.35–3.77 at r = 4), so T4-DenseV itself is NOT refuted** (I checked; an apparent F₀⁴ saturation is the relaxation's value).
+- M4-4 U-Erasure Barrier: every symmetric GPI split erases U and saturates F₀^r. Asymmetric GPI with |B₂| = 1, keeping all a-coordinates, beats F₀⁴ by 9.9–16.8%.
+- Cor M4-AlignedDenseV: rank-1 shears with ≥ δt blocks aligned to (1,0) are killed (factor 0.95779^{k−1}).
+- M4-3: exhaustive 3-D/4-D quotient classification.
+## Stage 41 Move 4 (read)
+- **Single-basis extremisers approach F₀:** sup over M of ϑ′(G(M))^{1/r} is ≥ 0.97344 F₀ at r = 4 (M_Opus) and ≥ 0.978739 F₀ at r = 6 (th_219, dense rank-1 shear). For Lovász ϑ it is 0.99784 F₀. Supermultiplicativity makes these universal floors. **T4-DenseV over a single fixed basis may therefore be false asymptotically.**
+- **Edmonds re-pairing:** choosing another systematic basis [I | M′ | B₃′] of the SAME code sends M_Opus to ϑ̄² level (0.72823 F₀⁴) and th_219 to 0.72823 F₀⁶ (|Z| 12,950 → 5,350; Audit B found 4,494 holes, F₆ ≤ 0.6946). So the extremisers are bad-cut basis artefacts.
+- **The stated Stage 42 target:**
+  - (i) prove min over systematic bases M′ ~ H of ϑ′(G(M′)) ≤ c^r F₀^r with c < 1;
+  - (ii) close Stage 32 Open Lemma S32-1-Main (A2-Blade proportional peel + quotient Nullstellensatz / R32-6 hyperplanes).
+## Steps 12–13 (headline sections read)
+- **Step 12 Core-Sum identity (basis-free, exact):** for every edge-free linear H ≤ 𝔽₇^d with dual V = H^⊥,
+  |H| = ϑ^d / (1 + Σ_Core(V)), where Σ_Core(V) = Σ over nonzero ξ ∈ V ∩ {0,±1,±2}^d of u₁^{w₁(ξ)} u₂^{w₂(ξ)}, with u₁ = 0.80194 and u₂ = 0.35690.
+  Hence **Θ_lin < ϑ ⟺ Σ_Core(H^⊥) ≥ e^{cd} − 1 for every edge-free H.** (I re-derived this: it is Poisson summation of h₇^{⊗d} over H.)
+- Two-pole geometry (flat Dual-Bohr pole versus spiked coloop pole); Theorem B1 shortened-subcode factorisation; Theorem B3 Cauchy–Davenport rigidity.
+- Edmonds minimisation brings th_219 to 0.6466 F₀⁶ (2,806 holes).
+- MCMC minimax witnesses refute "pivot to a BUT subcode".
+- DenseV shears were certified up to r = 22.
+- **Step 13:** Core-only Schrijver duals (zero-±3 frequencies, cap K = 2) capture 87–100% of the gap through r = 8 at both poles. But the bare L² bound loses its exponential rate as r grows (0.982 → 0.993).
