@@ -62,6 +62,10 @@ Only these structural mechanism shapes have NOT been sealed by any Stage 1–41 
     - Branch B: find the source of complement-asymmetry on (C₇, C̄₇), with Haemers on G₂₇ as the worked example.
     - Branch A: why Θ = ϑ needs a limit object (non-constructive existence, or emptying the Stage 34 wedge with infinitely many relations).
     - The ρ(C̄₇/C₅) cohomomorphism squeeze proposed in Stage 34 Beat 1 was apparently never executed.
+- **2026-12-16 — r9–r14 and the partial review.** No mechanism found; the corridor is unchanged.
+  - Closed: fixed-field arithmetic (Stage 36 T1.4 barrier); orbit-separable arithmetic; face-annihilating forms; three-channel idempotence; box-gluing / routing (Hypothesis AR reduces to Θ < ϑ or is false); parity amount and orientation (no separation at n = 2, 3).
+  - New facts: Lemma P (C₅ α-ratios exceed √5 at every odd→even step); Γ* = D/a (single-copy routing captures the whole loss); unit-flat codes; orientation law; one-±3 convergence (Stage 40 M3-D1 = r8 §7.7 = Stage 38 D1-1).
+  - Records: `docs/BREAKTHROUGHS.md` §7 (and §6 corrections: C₉ skeleton refuted, F_c "iff" scope, R8/R10 repairs, Galois-obstruction precedents), `docs/OPEN_PROBLEMS.md` §8, `research/socratic_step19_blackboard/review/REVIEW_MASTER.md`.
 - **2026-12-15 — Round 8 (mechanism round) and r8.** No mechanism found.
   - Closed: arithmetic at the prime above 7; rank-type functionals (Galois-symmetric); eight outside mechanisms; conditioning and product/flat Lasserre-2 ghosts; Fourier-shell inequalities (dilution).
   - New object: gadget G₉ (ϑ = 1 + ϑ₇, lead-verified), on which J fails the product rule. Under hypothesis (H×), J′ is a monotone derivation and no first-order certificate of Θ = ϑ exists; the residual door is a product whose Lovász dual is not a product (Conjecture β-H).

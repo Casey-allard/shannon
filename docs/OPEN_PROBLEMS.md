@@ -144,3 +144,14 @@ Step 19 established the following. Full statements are in [`BREAKTHROUGHS.md`](B
   - the parity-balance inequality, via the idempotence of code indicators;
   - first-order certificates in gadget pairs;
   - C₉'s two-dimensional compressions.
+
+
+## 8. Step 19 update (2026-12-16) — what is still open after rounds 8 and r8–r14
+
+Closed routes and their reasons are in [`BREAKTHROUGHS.md`](BREAKTHROUGHS.md) §7.2. Still open:
+- **The Lasserre-2 limit** (Stage 38 Q1). It is in [3.2721, ϑ], with the lower end conditional on Stage 41's A41-1 residual bound, which was never computed. The n = 4 values come from a single pipeline. Las₂ is Galois-blind. A limit below ϑ would decide Θ < ϑ.
+- **The Galois-twisted bound F_c** as a parity-balance inequality, via the idempotence of code indicators (round 7 Γ-3/Γ-4). The orientation law is now known, but small-n data show no separating signature.
+- **Hypothesis (H×)** and Conjecture β-H (round 8). Under (H×) no first-order certificate of Θ = ϑ exists. The residual door is a product whose Lovász dual is not a product. The G₉ J-defect rests on PSLQ identification and numerical (H×).
+- **Regularity of α(C₇ⁿ)/Θⁿ.** Does it oscillate permanently, as C₅'s provably does (Lemma P)? Any per-step mechanism needs it not to.
+- **Entanglement-assisted capacity Θ*(C₇) against ϑ** (Stage 20, never pursued).
+- **The review itself:** slices 01, 07, 11, 18 unread; slices 02, 03, 05, 06, 08, 10, 12, 13, 14 only scanned.

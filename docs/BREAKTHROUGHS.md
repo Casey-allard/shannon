@@ -134,12 +134,21 @@ The full proofs are in [`research/socratic_step19_blackboard/blackboard/r7_tight
 
 **Tag used in this section:** `[Proved — lead-reviewed]` means the proof was written and re-derived line by line by the lead, with seconds-scale numerical checks under `research/socratic_step19_blackboard/verify/`. It has not yet had an independent zero-shared-code audit. The corridor is unchanged: 3.2588407547 ≤ Θ(C₇) ≤ ϑ(C₇).
 
-### 6.1 The Galois obstruction to finite certificates `[Proved — lead-reviewed]`
+### 6.1 The Galois obstruction to finite certificates `[Proved — lead-reviewed; R7, R8, R8′ independently audited by round-7 Seat Ω]`
+- **Not new as a phenomenon (corrected 2026-12-16).** The positive conjugate 1.2741 had been used locally at least seven times before Step 19:
+  - `ShannonC7/NonPerronBarrier.lean` (Lean-certified): no finite nonnegative integer transfer matrix attains ϑ.
+  - Stage 17 (three Galois channels, cyclotomic R3.2).
+  - Stage 20 Lemma A1.
+  - Stage 26 cycles 1, 8–16, 17 and 20 (Galois non-flatness; D20-2: breaks only at r ≥ n/2).
+  - Stage 36 T1.4.
+
+  See `research/socratic_step19_blackboard/review/REVIEW_MASTER.md` §2. R7–R8′ restate that phenomenon as a theorem about *finite certificate formats*.
 - **Theorem R7.** Every ϑ-tight true relation A⊠L ≤ A⊠R, with L, R disjoint unions of strong powers of C₇ and A vertex-transitive, is trivial. So no finite relation in ℕ[C₇] certifies Θ(C₇) = ϑ(C₇).
   - Mechanism: ϑ(C₇)'s minimal polynomial y³ + 7y² − 49y + 49 has a second positive root, 1.2741. Combined with the χ̄_f budget λ = 3.5/ϑ per dimension, this gives a Farkas contradiction.
   - Checks: 50-digit margins plus an independent LP. The C₅ calibration is feasible, as it must be (K̄₅ ≤ C₅²).
 - **Theorem R8 (Galois curve).** For any finite family of vertex-transitive graphs with a positive real embedding σ sending ϑ(C₇) ↦ 1.2741, every ϑ-tight relation is ≥ 0 along the curve G ↦ ϑ(G)e^{−τd_G}. No finite set of such relations certifies Θ(C₇) = ϑ(C₇).
   - Covers C̄₇, C₅, G₂₇, Kneser, Paley and perfect graphs.
+  - **Scope repaired by Seat Ω:** the field condition is *joint* linear disjointness of the compositum. Non-vertex-transitive perfect graphs are covered by G0, not by R8.
 - **Theorem R8′ and the odd-cycle classification.** A finite vertex-transitive certificate of Θ(G) = ϑ(G) is impossible whenever ϑ(G) has a real conjugate in (0, ϑ(G)).
   - **Among odd cycles, only C₃, C₅ and C₉ are "Galois-silent"** (verified for n ≤ 45, proved for all n). C₇, C₁₁, C₁₃, … are obstructed.
   - Every Shannon capacity known exactly today is Galois-silent.
@@ -150,7 +159,7 @@ The full proofs are in [`research/socratic_step19_blackboard/blackboard/r7_tight
   - They cannot be filled tightly from powers of C₇.
   - Gadgets used linearly and on one side of each relation are eliminable.
 - **R9 (Galois entropy).** J(G) = inf D(x‖z) over optimal ϑ-weightings x and nonnegative Galois-conjugate z. It is a monotone ϑ-derivation for one-gadget-per-component relations with admissible gadgets.
-- **R10 (Galois affinity).** Φ_s(G) = sup Σ x^{1−s}z^s gives an exact curve, closing second-order cuts.
+- **R10 (Galois affinity).** Φ_s(G) = sup Σ x^{1−s}z^s gives an exact curve, closing second-order cuts. *Repaired by Seat Ω:* it needs R9's support condition, not the weakened admissibility first stated (`round7_c9audit.md` §2).
 - **R11.** The row-sum lemma holds for every graph, because (1/ϑ(H))·1 ∈ TH(H̄). So Φ_s is multiplicative whenever one factor is Galois-proportional. All vertex-transitive graphs are Galois-proportional.
 - **R12.** Conditional multiplicativity, via a minimax dual. The remaining finite door is products of two non-proportional gadgets (theta-body curvature, correlated conjugate couplings).
 
@@ -162,7 +171,7 @@ The full proofs are in [`research/socratic_step19_blackboard/blackboard/r7_tight
 - **Branch-B candidate: Galois-twisted Lovász F_c = ϑ^{1−c}(σϑ)^c.**
   - σ permutes C₇'s three distance classes, and σϑ(C₇) is the Hoffman ratio at the second eigenvalue.
   - Consistent with every recorded relation for c ≤ 0.018694 (the C23 code is binding).
-  - Spectral for some c > 0 iff α(C₇^{⊠k}) ≤ ϑᵏ(1.2741/ϑ)^{ck}.
+  - Spectral for some c > 0 iff α(C₇^{⊠k}) ≤ ϑᵏ(1.2741/ϑ)^{ck}. *(Corrected 2026-12-16: this equivalence holds only for F_c's value on C₇, not for F_c as a function on all graphs. Review digest 16.)*
   - It has no shortcut via PSD certificates, Galois transfer, or known capacities.
 
 ### 6.4 Round-6 structural results (lead-checked) `[Audited Analytic/Computational]`
@@ -178,5 +187,36 @@ The full proofs are in [`research/socratic_step19_blackboard/blackboard/r7_tight
 ### 6.5 C₉ versus C₇ `[Audited Analytic/Computational]`
 - **C₉ escapes both obstructions that kill C₇.** C₉'s minimal polynomial is y³ + 27y² − 81y − 243, and its tight-fill LP is feasible even with the χ̄_f budget.
 - **But C₉ needs two-dimensional compressions.** A one-sided, C₅-style certificate is provably impossible.
-- **Smallest integral certificate skeleton.** A C₉⊠C₉ target filled by 6 single vertices, one C₉, a 63-vertex piece of C₉^{⊠3} and a 27-vertex piece of C₉^{⊠4}. The χ̄_f margin is 20.06 against 20.25. Not yet realised combinatorially.
+- ~~Smallest integral certificate skeleton … 27-vertex piece of C₉^{⊠4}~~ **REFUTED by round-7 Seat Ω.** The 27-vertex piece is impossible, and the minimum compression size is restored to j ≥ 3 (`round7_c9audit.md`). The r7 §18 text is wrong and still unmarked in that read-only file.
 - **Speculative dichotomy (conjecture, not a claim):** Θ(C_n) = ϑ(C_n) iff n ∈ {3, 5, 9}.
+
+
+---
+
+## 7. Socratic Step 19, rounds 8 onward and r8–r14 (2026-12-15/16): what was found, and what was closed
+
+Sources: `research/socratic_step19_blackboard/blackboard/r8_coupling.md`, `r9_galois_height.md`, `r10_integral_lasserre.md`, `r11_first_principles.md`, `r12_gluing_loss.md`, `r13_face_rotation.md`, `r14_parity_route.md`; round-8 seat reports `round8_*.md`; `review/REVIEW_MASTER.md` (partial-coverage review of the whole programme). Tags are as in §6. `[Numerical]` = exact or two-solver computation on small n, not a theorem. The corridor is unchanged.
+
+### 7.1 Structural facts (each checked against git history and PR #1–#3; prior work named where it exists)
+- **Lemma C1** `[Proved]`. The largest rational subspace of the optimal-face directions of ϑ(C₇ⁿ) is spanned by frequencies with a coordinate in each distance class. Dimensions 0, 0, 48, 768 for n = 1–4. Depends on Stage 26's face theorem.
+- **Las₂ is Galois-blind** `[Proved, observation]`, and **Las₂(C₇) = 3** `[Numerical, two solvers]`. The n = 2 Las₂ optimum equals the mixture of the 980 maximum 10-codes to within its 0.17% surplus `[Numerical]`.
+- **Clique sandwich γ-6** `[Proved; lead re-derived]`: Las_k(G)Las_k(H) ≤ Las_k(G⊠H) ≤ χ̄_f(H)Las_k(G). It explains why ℓ_n/ϑⁿ cannot rise on G₂₇.
+- **Places of ϑ** (round 8 α-2, ω-1) `[Proved; ω-1's lemma cited from memory]`: the linear-code bound equals the geometric mean of ϑ's conjugates. At the prime above 7 the conjugates are indistinguishable.
+- **Unit-flatness** `[Numerical, exact integer norms]`: in every maximum code of C₇², P_x(t₁)−1 is a unit of ℤ[t₁] at 38–39 of 39 off-code points (211–256 of 310 for C₇³).
+- **Box-gluing loss = α-ratio** `[Proved — NOT NEW]`: D_n = 7A_n − 2A_{n+1}. This is the m = 1 form of the identity already in Stage 26 `dual/cycle3_box_gluing/README.md` (PR #1, 10 Dec; m = 2: D_n = 49 − 4A_{n+2}/A_n). The odd-cycle loss certificates are in the same PR (`SLACK_HOLONOMY.md`). **Exchange rigidity** (slices rotate C₀→C₂→…→C₅→C₀) `[Proved]` restates the README's zero-loss closed-walk test.
+- **Γ* = D/a** `[Numerical, 63 atlases, toy-validated LP; new computation on the routing energy defined in Stage 26 `cycle3_gluing_census/ROUTING_ENERGY.md`]`: the best single-copy routing certificate captures the entire loss of optimal C₇³ codes. The best tensor-stable version found is 0.3574, against the 0.3647 needed (local optimisation).
+- **Lemma P** `[Proved, elementary; no earlier statement found]`: α(C₅^{2m})/α(C₅^{2m−1}) > √5 for every m. Per-step loss bounds are false on C₅ infinitely often.
+- **One-±3 convergence** `[Numerical]`: Stage 40 Law M3-D1, the r8 §7.7 Las₂-versus-codes measurement and Stage 38 D1-1 all single out frequencies with exactly one ±3 coordinate. A family of linear identities explains it, so it is Delsarte-level.
+- **Orientation law** `[Proved, mod-7 arithmetic; related prior work: Stage 26 `dual/cycle3_deformation` (10 Dec) proved a *rooted orientation* invariant separating the two continuous components of the 980 optimal C₇² packings, and studied continuous motion of packings along geodesics, i.e. the owner's "tangent movement" picture; Stage 41 chirality counts]`: inside idempotence, ±3 components are created only by co-oriented class pairs (1,2), (1,3), (2,2), and two ±3 components always leave the ±3 class.
+- **Permutohedron** (owner's picture): the cube seen down its diagonal is the permutohedron (the Kelvin cell at n = 4). Stage 40 Move 3 did the n = 3 case (A₂ sheets); Stage 26 `dual/cycle3_twistor` and Stage 21 `routing_twistor` did twistor geometry. No file uses the all-n permutohedral version.
+
+### 7.2 Routes closed, with the exact reason
+- **Fixed-field arithmetic** (averaged Galois height, norms, valuations at the prime above 7): only e^{−O(n)} deficits. This is the "fixed-field Liouville barrier", already Stage 36 T1.4.
+- **Orbit-separable arithmetic** (group-ring norm): covered by round-7 K-Γ2 / Γ-4.
+- **Fourier-shell inequalities and face-annihilating forms** (including Z_Bridge2): Delsarte-level after translation averaging; dilution.
+- **Three-channel idempotence** (Stage 17): 3 Galois equations against n distance classes; determined only for n ≤ 2.
+- **Label transport, odd-run parity, label process** (r11 H1–H3): H1 fails per step (10/3 > ϑ, exact); H2 was already in Stage 26 `SLACK_HOLONOMY.md`; H3 reduces to Stage 17 automata plus the Lean non-Perron barrier.
+- **Box-gluing / routing via Hypothesis AR:** every form is false (small n; Lemma P for C₅), harder than Θ < ϑ, or equal to it.
+- **Lift and blow-up ghosts for Las₂:** the blow-up gives exactly the product; lifting reaches 9.02 against the 9.953 needed. **Conjecture M** has no support outside C₇.
+- **Parity amount and parity creation:** neither separates codes from the Γ-2 ghost or from random sets at n = 2, 3.
+- **Gmix as a door gadget** (round 7 Δ): solver artefact, withdrawn.
