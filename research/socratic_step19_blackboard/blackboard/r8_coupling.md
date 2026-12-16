@@ -363,3 +363,44 @@ G₂₇ values (signed Las₂, `M1_LAS2_G27_AND_C7_DECISION.md`): 6; [42.607, 42
 - P1: the flat Lovász ghost is a mixture of parity involutions; this is Γ-3's parity on the primal side. It separates q ≤ 7 from q ≥ 9, not C₇ from the silent cycles.
 - Question FE: if Las₂(C₇ⁿ) = ϑⁿ for a single n, then L∞ = ϑ (Lemma G2). Open.
 - Conjecture B: sup_n ϑⁿ/Las₂(Gⁿ) < ∞ for vertex-transitive G. Open.
+
+## 8. Round 8 synthesis (lead, 2026-12-15)
+
+Reports: `round8_arith.md` (α), `round8_pairs.md` (β), `round8_parity.md` (γ), `round8_outside.md` (ω). Board: `round8_shared.md`.
+
+**No mechanism was found.** The corridor is unchanged. What the round did is close three families, open one exact object, and correct four earlier statements.
+
+### 8.1 Closed, each with its failed assumption
+- **Arithmetic at the prime above 7** (α; ω checked the wall step). Valuations of code data are not monotone under deleting a codeword. The first 𝔭-adic digit is the same for C₅, C₇ and C₉. Non-integral p-adic rank bounds hit Stage 38's submodular wall.
+- **Rank-type functionals** (ω-1). They are Galois-symmetric: at the prime above p every basic Lovász LP solution has the same size, so ϑ's conjugates cannot be told apart.
+- **Eight outside mechanisms** (ω): magic functions, Haemers, slice rank, support functionals, quantum capacities, rounding constants, restriction, fusion categories.
+- **Constant-order conditioning ghosts** (γ-2): all conditioning bounds collapse; two-vertex conditioning is level 3.
+- **Product-type and flat-type exact ghosts** (γ-4′).
+
+### 8.2 The one constructive result: the gadget G₉ (β)
+- G₉ = C₇ with vertex 0 replaced by a path 0–u–v, both ends joined to 1 and 6 (9 vertices, 11 edges).
+- **Lead check [VERIFIED, two solvers]:** ϑ(G₉) = 4.31766721 = 1 + ϑ(C₇), and α(G₉) = 4 (`verify/v_r8_g9_theta.py`).
+- β reports (not re-derived by the lead): optimal data in ℚ(ϑ₇); admissible under ϑ₇ ↦ 1.2741; Galois gap γ = 0.0751; **J fails the product rule on G₉⊠G₉** (29.3232 from an explicit solver-free feasible pair, against the Leibniz value 29.3287).
+- So Seat Δ's right-hand door is real: J is not a derivation on ℕ[C₇, G₉].
+- β also reports J′ is exactly Leibniz on G₉² (Theorem β6, under hypothesis (H×)).
+
+### 8.3 Where the Θ = ϑ side now stands
+- **(H×):** the product of the factors' optimal Lovász duals is strictly complementary for the product graph.
+- Under (H×), −J′/τ* is a monotone ϑ-derivation with value −ϑ on C₇, so **no first-order certificate of Θ = ϑ exists**, exact or as a limit (β6 with Δ1). Stage 26 proves (H×) on ℕ[C₇].
+- **The residual door, exactly:** a left-hand monomial whose product has an optimal Lovász dual that is *not* a product of the factors' duals.
+- **Conjecture β-H:** (H×) never fails when ϑ of the product is irrational. C₅² is the model failure: ϑ = 5 is rational, and its face is the affine hull of the 10 perfect codes.
+- If β-H holds, no limit of ϑ-tight relations proves Θ(C₇) = ϑ(C₇). That would not decide Θ(C₇); it would say a proof of equality cannot be first-order.
+
+### 8.4 Where the Θ < ϑ side now stands
+- What is left is a functional coupling ϑ's two positive real places asymmetrically (α, ω): the F_c / J / J′ / parity-balance family.
+- Parity is not the Galois obstruction: it separates cycle length ≤ 7 from ≥ 9 (γ, ω).
+- L∞(Las₂) stays open. Conjecture M has no support outside C₇ (false on C₅, impossible on G₂₇ by the clique sandwich).
+
+### 8.5 Corrections made this round
+1. §7.8 item 1: the C₇/G₂₇ contrast is forced by χ̄_f(G₂₇) = ϑ (§7.9).
+2. §6.2–6.3: "Las-ϑ ⇒ constant degree cannot decide" needs every fixed level.
+3. Round 7: Seat Δ's "Gmix is a door gadget" is withdrawn (solver artefact).
+4. Stage 38 D1 §2.1 erratum noted by γ: η₁(±3) = 0.24698, not 0.356896 (theorem unaffected). Stage 38 is read-only; the erratum is recorded here only.
+
+### 8.6 Sharpest next question
+(H×) is now the hinge of the Θ = ϑ side, and C₅² shows exactly how it fails: a rational ϑ and a face spanned by perfect codes. The question is whether (H×) can fail for a product of C₇-field gadgets, and whether the Galois obstruction R7–R8′ forbids it.

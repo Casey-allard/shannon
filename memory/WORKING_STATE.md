@@ -62,6 +62,11 @@ Only these structural mechanism shapes have NOT been sealed by any Stage 1–41 
     - Branch B: find the source of complement-asymmetry on (C₇, C̄₇), with Haemers on G₂₇ as the worked example.
     - Branch A: why Θ = ϑ needs a limit object (non-constructive existence, or emptying the Stage 34 wedge with infinitely many relations).
     - The ρ(C̄₇/C₅) cohomomorphism squeeze proposed in Stage 34 Beat 1 was apparently never executed.
+- **2026-12-15 — Round 8 (mechanism round) and r8.** No mechanism found.
+  - Closed: arithmetic at the prime above 7; rank-type functionals (Galois-symmetric); eight outside mechanisms; conditioning and product/flat Lasserre-2 ghosts; Fourier-shell inequalities (dilution).
+  - New object: gadget G₉ (ϑ = 1 + ϑ₇, lead-verified), on which J fails the product rule. Under hypothesis (H×), J′ is a monotone derivation and no first-order certificate of Θ = ϑ exists; the residual door is a product whose Lovász dual is not a product (Conjecture β-H).
+  - Lasserre-2 limit still open in [3.2721, ϑ]; Las₂(C₇) = 3; the n = 2 optimum is the mixture of the 980 real 10-codes.
+  - Full record: `research/socratic_step19_blackboard/blackboard/r8_coupling.md`.
 - **2026-12-15 — Round 7 Seat Γ.**
   - The Galois-twisted bound cannot come from one-orbit (1-D shadow) constraints: the Γ-2 ghost has value ϑ² and passes every line.
   - The F_c bound equals a spectral parity balance.
