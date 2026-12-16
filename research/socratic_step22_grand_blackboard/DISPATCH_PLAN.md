@@ -193,7 +193,7 @@ Cross-pollination pairings to force in Round 2 (examples):
 **Physics-native seed hypotheses (from `PROBLEM_ANATOMY_PHYSICS.md` §4; all [Idea]):**
 
 - **H1 — two-replica 1RSB with a type-overlap kernel + annealed–quenched bridge.** Break the one-body Guerra sign obstruction. First test: annealed–quenched gap at n=2 (49-dim Gaussian); type-overlap PSD from the 980 optimal C7² codes; C5 gate.
-- **H2 — twisted (orbifold) thermodynamics on the C₁₄→C₇ double cover.** First test: exact I(C₁₄^⊠2,1) and R₂(λ) (843-state transfer, minutes).
+- **H2 — twisted (orbifold) thermodynamics on the C₁₄→C₇ double cover.** First test computed: R₁=0.9976, R₂=2.68×10⁻¹³, I(C₁₄^⊠2,1)=1.2038×10²⁵ — the naive counting twist-ratio is **killed** (not a smooth exponential; limit +0.4176); only a structural twisted-SDP version survives.
 - **H3 — real-space RG / block decimation on the 7-state boundary (k=2: 49 states).** Does decimation generate ±2/±3 couplings? First test: one decimation step from W_s; does the RG eigenvalue predict the 0.01789 gap? C5 vs C7 must differ.
 - **H4 — nonlinear entropy-power (SDPI) inequality on the full-support W_{s₀} kernel.** First: evaluate on the exact d=2 optimiser; equality on C5; kill on conic walls.
 - **H5 — 6-body (level-3) pseudo-calibration / three-body effective interactions.** First: D₇≀S₃ level-3 at n=3 + symmetry-reduced G27 control.

@@ -114,7 +114,7 @@ Ranking = upside × gate-compatibility × cheapness of the first test. H1–H3 a
 
 **Nearest prior.** Barrier B11 (one-observer ball is C₆-like; local data cannot see the odd cycle); bipartite C₆/C₁₄ controls; Θ(C₇⊠C₇̄)=7. Archive search for “C₁₄ double cover”, “orbifold”, “Kramers–Wannier” gives no Θ-attempt (the orbifold hits are unrelated d=6 quotients).
 
-**First test.** n=1 exact: I(C₇,1)=29, I(C₁₄,1)=843 ⇒ twist ratio R₁=I₁(C₇)²/I(C₁₄)=0.9976. Compute R_n(λ)=I_n(C₇,λ)²/I(C₁₄^{⊠n},λ) exactly for n=2 (843-state row transfer) and λ∈{1,10,100}: is −(1/n)ln R_n an exponential law? Careful: I(C₇)²≤I(C₁₄) would force Θ≤√7, so any such inequality must fail at large n; the test is whether a twist-gap exponent exists and whether it can bound the invariant sector.
+**First test (partly done).** n=1: I(C₇,1)=29, I(C₁₄,1)=843 ⇒ R₁=29²/843=0.9976. **[Numerical, computed here]** I(C₁₄^{⊠2},1)=1.2038380931×10²⁵ (843-state eigentrace; method validated on the q=7 control: 1,796,859) ⇒ R₂=I₂(C₇)²/I(C₁₄^{⊠2})=2.68×10⁻¹³, i.e. (1/n)ln R_n=−14.47 at n=2, whereas its limit is 2lnΘ−ln7=+0.4176. So the naive “twist ratio” is not a smooth exponential (the cover’s entropy is enormous); a twist-gap inequality of the form I(C₇)²≤CⁿI(C₁₄) would force Θ≤√7 and must fail. What survives is structural: a twisted/anti-invariant SDP (spectral, not counting) on the cover — still untested.
 
 ### H3 — Real-space RG / block decimation on the 7-state boundary  [Idea]
 
@@ -162,10 +162,10 @@ Ranking = upside × gate-compatibility × cheapness of the first test. H1–H3 a
 
 **Cheap, concrete probes I would run first (in order).**
 1. **H1 gap probe:** annealed–quenched gap at n=2 (49-dim Gaussian); plus the type-overlap PSD test from the 980 optima. Kills/lives 1RSB in one sitting; no large compute.
-2. **H2 twist ratio:** exact I(C₁₄^{⊠2},1) and R₂(λ); 843-state transfer matrix, minutes.
+2. **H2 twist ratio — DONE, negative:** R₁=0.9976, R₂=2.68×10⁻¹³ (I(C₁₄^{⊠2},1)=1.2038×10²⁵); the naive counting ratio is not a smooth exponential (its limit is 2lnΘ−ln7=+0.4176), so only a structural twisted-SDP version remains.
 3. **H3 RG map:** implement one decimation step and check whether off-family couplings are generated; tiny SDP/LP.
 4. If a seat has budget: H7 holonomy profile on the d=4,5 champions; H4 one entropy-power evaluation on the certified d=2 optimiser; H6 degree-4/6 symmetric Positivstellensatz at n=2.
 
-**Reproducibility.** All [Numerical] statements in §2.2 were recomputed in-session on wick CPU (`CUDA_VISIBLE_DEVICES=""`, `python -B`): the C₇² polynomial via a 29-state row transfer (sum 1,796,859; matches Stage 38), the 980 optima by DP over the same transfer (count 980; intersection/chirality/orbit histograms), and thermodynamic sweeps from the exact I₁,I₂,I₃ (I₃ coefficients from `research/stage37_first_principles_reset/phase2_explorations/p2_2_c7_cubed_exact_poly.txt`). No files other than this deliverable were written; no commits.
+**Reproducibility.** All [Numerical] statements in §2.2 were recomputed in-session on wick CPU (`CUDA_VISIBLE_DEVICES=""`, `python -B`): the C₇² polynomial via a 29-state row transfer (sum 1,796,859; matches Stage 38), the 980 optima by DP over the same transfer (count 980; intersection/chirality/orbit histograms), I(C₁₄^{⊠2},1)=1.2038380931×10²⁵ by an 843-state eigentrace (validated on the q=7 control), and thermodynamic sweeps from the exact I₁,I₂,I₃ (I₃ coefficients from `research/stage37_first_principles_reset/phase2_explorations/p2_2_c7_cubed_exact_poly.txt`). No files other than this deliverable were written; no commits.
 
 *Prepared by `physics-anatomy` for the Step 22 grand blackboard. Companion record: `STEP21_SYNTHESIS.md`; anchor `3276242`.*
