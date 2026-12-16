@@ -190,3 +190,31 @@ So ℓ_n/ϑⁿ = 0.904, 0.910, ≥ 0.934, ≥ 0.949 is **non-decreasing** on all
 **Plan consequence.**
 - If M is proved, constant-degree relaxations are out for good, and Θ < ϑ (if true) needs integrality: the Galois/gadget programme.
 - One cheap check would test M directly at the 4 → 5 step, but symmetry-reduced Las₂(C₇^{⊠5}) is a large computation. Per the compute rule, I will propose it only if the proof attempt stalls.
+
+### 7.4 Scoping the 4 → 5 check of Conjecture M (lead, 2026-12-15) [SCOPED from Stage 41 records; NOT RUN]
+
+**Repo check.** Stage 41 Move 1 has the only full Las₂(C₇^{⊠n}) engine: `stage41_las2_decision_spectral_and_u_dual/phase1_moves/scripts/m1_c7_fft_wedderburn_engine.py` (midpoint-FFT, B_n-orbit compression, Stab(±k) Wedderburn blocks, ADMM, certified primal and dual).
+
+**How it grew (Stage 41 table, `M1_LAS2_G27_AND_C7_DECISION.md`):**
+
+| n | Vertices | Orbit variables | Blocks (max dim) |
+|---|---|---|---|
+| 2 | 49 | 237 | 19 (21) |
+| 3 | 343 | 22,671 | 60 (159) |
+| 4 | 2,401 | 1,278,732 | 183 (661) |
+
+- Variables grew ×96, then ×56. The n = 4 solve took **9,712 s (2.7 h)** (`m1_wp1_3_c7_pow4_results.json`, `elapsed_sec`).
+- The engine is hard-wired to n ≤ 4: its symmetric-group irreps stop at S₄ (`SK_IRREPS`, k = 1..4). n = 5 needs S₅ irreps and a 5-D FFT tensor.
+
+**Estimate for n = 5** (extrapolation, not measured): about 50–70 million orbit variables, about 500 blocks with max dimension about 2,500–3,000. Per-iteration cost is roughly 50–200× that of n = 4. That is **about 6–22 days** of ADMM, after the engine is extended.
+
+**What it could decide.** ϑ⁵ = 401.95. The n = 4 value is itself only known to an interval: signed [114.955, 116.706].
+- To *confirm* the step: a certified lower bound ℓ₅ ≥ ϑ·116.706 = 387.2 (ℓ₅/ϑ⁵ ≥ 0.963).
+- To *refute* the step: a certified upper bound ℓ₅ < ϑ·114.955 = 381.4 (ℓ₅/ϑ⁵ < 0.949).
+- Anything in between is **inconclusive**, unless the n = 4 interval is tightened first.
+- Either clean outcome leaves L∞ open: M is sufficient for L∞ = ϑ, not necessary, and one more step is one more data point.
+
+**Cheaper check that feeds the proof.** Solve Las₂(C₇²) and Las₂(C₇³) *restricted to lifts*: y built from the optimal y on the smaller power, with freedom only on the cross-adjacent non-edges (§7.2).
+- If the restricted optimum still reaches ϑ·ℓ_n, the lift has the shape a proof of M needs, and the solution shows what that lift is.
+- If it falls short, M cannot be proved by lifting, and the proof plan changes.
+- Size: 49 and 343 vertices; the n = 3 case used 22,671 variables and solved in well under a minute in Stage 41.
