@@ -56,3 +56,32 @@ Known (`ROUTING_ENERGY.md`), all at suffix dimension 2 (a = 10):
 No bound proved. The loss target is shown to be the α-ratio itself. Exchange rigidity is identified as the
 first-principles source of slack. The single missing ingredient is pinned down as Hypothesis AR, with a cheap
 decisive test.
+
+## 6. Test T-AR — result (lead, 2026-12-16) [NUMERICAL, validated]
+
+**Script.** `verify/v_r12_tar_scan.py` imports `check.py` and `check_routing.py` read-only. Kernel = product around the loop of the per-layer uniform averages over legal padded bijections, as in `check_full_atlas`. Bound = (1−β)/2 with β = max(−λ_min sym V, −λ_min sym(V⊗V), ‖V‖³), V = K − J/10.
+
+**Validation.** On ROUTING_ENERGY's hand-built full-bag atlas the scan gives ‖V‖ = 0.6187 (file: < 5/8), β = 0.2369 (file: ≤ 1/4) and bound 0.3816 (file: ≥ 3/8). Consistent.
+
+**All optimal atlases** (1,016 orbit reps of the 33-codes × 3 axes × 7 roots = 21,336):
+
+| Bags | Max bound | Where | Median | Atlases > 0.3647 | Atlases with ‖V‖ ≥ 1 |
+|---|---|---|---|---|---|
+| raw (as in ROUTING_ENERGY) | 0.3000 | orbit 494, axis 1, root 4 | 0.2055 | **0** | 3,563 |
+| greedily completed to maximal | 0.2949 | orbit 253, axis 2, root 0 | 0.1919 | **0** | 4,129 |
+
+The true loss of every 33-code atlas is D/a = 0.4, so no bound can exceed 0.4.
+
+**Verdict [NUMERICAL].** For this kernel, no optimal atlas at a = 10 clears the 0.3647 threshold.
+- Optimal codes route **well**: their tensor-stable routing energy stays ≥ 0.06 below the threshold.
+- Only a hand-built, non-optimal atlas exceeds it (0.38).
+- So Hypothesis AR with k = 2 and this kernel **cannot decide Θ**. Optimal codes are exactly the configurations that evade the routing mechanism.
+
+**What is not excluded.**
+1. Optimised kernels (best mixture over legal loops, a min–max problem) could sit higher than the product-of-averages kernel. They are still capped by 0.4.
+2. Other completions of the bags.
+3. k ≥ 3, where the loss window is different.
+
+Item 1 is the only one that could rescue AR at k = 2. It needs an optimisation over loop mixtures per atlas, not a scan.
+
+**Consequence for the search.** The box-gluing route in its spectral-routing form joins the closed list. Loss on optimal codes is real (0.4 at n = 2), but the tensor-stable *certificates* of it lose about 25–50% on exactly the codes that matter.
