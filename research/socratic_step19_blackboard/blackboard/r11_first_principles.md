@@ -63,3 +63,20 @@ Done by the lead alone, with no agents and no computation. It uses `review/REVIE
 No new mechanism is proved. The requirements S1–S7 are now explicit and sourced. Three review leads are closed by
 reasoning. The best-defined open first-principles target is the amortised gluing loss, with three hypotheses
 attached. Of these, H1 can be checked exactly at n = 1, 2 in seconds.
+
+## 6. H1 and H2 checked against exact values and prior files (lead, 2026-12-16)
+
+**H1 is killed in per-step form; amortised, it is the README's target.**
+- Any per-step form A_{n+1} ≤ c·A_n with c < ϑ is false at n = 1: α(C₇²)/α(C₇) = 10/3 = 3.3333 > ϑ = 3.3177. Both values are exact (Lean).
+- So label weight cannot be pushed inside Lovász step by step. Only an amortised statement can hold, and that is exactly `dual/cycle3_box_gluing/README.md`'s mean-loss target. H1 adds nothing.
+
+**H2 is already in the box-gluing files.**
+- The README states d₁(J) is exactly the number of odd components of J ⊂ ℤ₇.
+- `SLACK_HOLONOMY.md` already maximises the odd-cycle count over permitted matchings to certify loss for any seven-bag configuration. Its physical calibration uses the 33-code, with bag sizes (9,10,9,10,9,10,10).
+- H2 restates that programme.
+
+**The labelling form** is the classical description of α(G⊠H) by Ind(H)-valued maps, credited in the README to Hales and to Alipour–Gohari–Taziki. Not new.
+
+**Net for r11.** Requirements S1–S7 and the three kills in §3 stand. Of the hypotheses in §4.2, H1 and H2 are not new. **H3 is the only untested item**: the Galois constraint acting on the label *process* across scales rather than on a finite certificate.
+
+**Lesson recorded.** The prior-art check must cover the *sibling files* of a source, not just the file found. I read the box-gluing README but not `SLACK_HOLONOMY.md` before stating H2.
