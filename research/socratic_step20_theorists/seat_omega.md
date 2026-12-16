@@ -133,3 +133,94 @@ These are minimum ℤ₇ⁿ-circulant fitting ranks of C̄₇^{*n}.
 ## 3. For Seat Σ
 - D1 adds no independent constraint beyond D3, except at exceptional primes.
 - The only fully exact anchor available is C₇⊠C̄₇ (Θ = ϑ = 7). A global or multi-codeword argument could test itself on the mixed family of Idea B: does its bound stay on the ϑ-line at s = ½? It must.
+
+---
+
+## Round 2 (pure reasoning; reads: 01_SYNTHESIS_R1.md, seat_sigma.md)
+
+### R2.0 Correction to the lead's constraint list [Proved]
+- The window (2.1099, 2.1480] that the lead attaches to f(C̄₇) is **my Ω-1 window for the OR-power rate μ^F(C̄₇) = lim H_f^F(C̄₇^{*n})^{1/n}**. It is not a window for the single-graph value f(C̄₇) of a spectral point.
+- For a spectral point f with x = f(C₇) and y = f(C̄₇), the honest constraints are as follows.
+  - **Lower end.** y ≥ 7/x > ϑ̄. This comes from f(C₇⊠C̄₇) = xy ≥ α(C₇⊠C̄₇) = 7, using the diagonal code.
+  - **Upper end.** y ≤ min(f(C₅), 7/3). There are two reasons.
+    - The fractional clique-cover number χ̄_f is the maximum of the spectrum, and χ̄_f(C̄₇) = χ_f(C₇) = 7/3.
+    - The homomorphism φ: C₇ → C₅ (Step 3) is a cohomomorphism C̄₇ → C̄₅ ≅ C₅, so f(C̄₇) ≤ f(C₅).
+  - W32.3's √5 is the special case f(C₅) = √5.
+- So the allowed region is **3.2588 ≤ x < ϑ, 7/x < y ≤ min(f(C₅), 7/3)**.
+- The record Θ(C̄₇) ≥ 2.0566 plays no role, since y > ϑ̄ already.
+- What does hold for a window point: for every n, f(C̄₇^{*n}) ≥ (7/x)ⁿ. Upper bounds on f(C̄₇^{*n}) come only from codes, χ_f(C₇^{⊠n}) = 7ⁿ/α(C₇ⁿ). So the OR-power rate of f lies in [7/x, 7/Θ]. This is where the number 2.148 legitimately enters.
+
+### R2.1 Map of the known spectrum on C₇ [Proved for the values; the Vrana bracket is as stated in the literature, not re-derived]
+
+| point | x = f(C₇) | y = f(C̄₇) | xy |
+|---|---|---|---|
+| ϑ | 3.3177 | 2.1099 | 7 (tight) |
+| χ̄_f (maximum of the spectrum) | 3.5 | 2.3333 | 8.17 |
+| H_f^{(p)}, every characteristic | 3.5 (Lean `MinrankLower`, all fields) | in [2, 7/3] | ≥ 7 |
+| Vrana's family (between ϑ and χ̄_f) | in [ϑ, 3.5] | in [ϑ̄, 7/3] | ≥ 7 |
+
+- Projective rank ξ_f gives 3.5 on C₇. It is not listed as a spectral point.
+- **Occupied:** only the closed half-plane x ≥ ϑ.
+- **Allowed but empty:** the strip x ∈ [3.2588, ϑ), y ∈ (7/x, 7/3].
+
+### R2.2 Why interpolation cannot enter the strip [Proved]
+- Take spectral points f and g and θ ∈ (0,1). Then h = f^θ g^{1−θ} is ⊠-multiplicative, monotone, and normalised (n^θ n^{1−θ} = n).
+- By Hölder, h(G⊔H) ≥ h(G) + h(H). So h is superadditive, not additive, and is **not** a spectral point.
+- It is still a sound upper bound on Θ, because h ≥ α and h is multiplicative. But h(C₇) = f(C₇)^θ g(C₇)^{1−θ} ≥ min(f(C₇), g(C₇)) ≥ ϑ.
+- The same holds for every monotone mean of known points, and for every "convex hull" construction in log-coordinates. **No combination of known points can produce x < ϑ.**
+- A window point must be a genuinely new point of the spectrum. It cannot be a refinement or mixture of the ϑ / Haemers / χ̄_f / Vrana families.
+- The spectrum is compact, but it is not convex. So the empty strip cannot be ruled out by a convexity argument either. Both outcomes remain open.
+
+**Strongest structural statement [Proved].**
+- Every known spectral point, and every mean or interpolation of known points, has f(C₇) ≥ ϑ.
+- A window point must:
+  - be a new extreme point of the spectrum;
+  - satisfy f(C₇)·f(C̄₇) > 7·(f(C₇)/ϑ). Equivalently, it has a strict complement surplus y > 7/x > ϑ̄.
+- ϑ is the only known point with xy = 7. A window point need not be product-tight, and it cannot be the minimiser in the C₇⊠C̄₇ direction unless it is also product-tight.
+
+### R2.3 Attack on Σ
+**Σ-1, "void exclusion = Lasserre at every degree" (overstated).**
+- The proof is correct for inequalities that are *nonnegative combinations of products of F's and W's*. Those are idempotent mod the edge ideal, and Bonferroni telescopes into them.
+- The hidden assumption is that every void-exclusion argument has that form.
+- The decisive D2 statements do not. Consider "Σ_y W_y ≥ c·7ⁿ": a degree-1 lower bound on the void count, or "some box among k is void".
+  - These are valid inequalities whose *validity is the combinatorial content* (equivalent to an α bound).
+  - They are not positive combinations of idempotent products.
+  - Lasserre level k certifies them only if they are SOS mod the ideal at degree k, which is generally false. Exactness of Lasserre needs level ~α.
+- So Σ-1 shows that the positive-expansion fragment of D2 is Las_k. It does **not** show that D2 is Las_{k(n)}.
+- A counting or covering proof of a void inequality is a proof outside any fixed Lasserre level. That is the only form in which D2 was ever interesting.
+
+**Σ-2, "any growing-level family must be non-product" (non-sequitur).**
+- The counterexample shows that product certificates cannot be *exact* on C₇: Las₂(C₇) = 3, but α(C₇²) = 10.
+- Θ < ϑ does not need exactness. It needs a sound ⊠-submultiplicative Φ with Φ(C₇) ∈ [Θ, ϑ).
+- A product-structured family with per-copy value 3.30, for example, is not excluded by Σ-2. It is exactly a W32.3 / window point.
+- What Σ-2 really proves: *Lasserre-over-the-Boolean-edge-ideal* duals are not ⊠-compositional. The reason is that their identities use edges of G that are not edges of G⊠H.
+- Correct statement: "a product family must be a sound ⊠-compositional Φ, hence a strip point in R2.1". That is weaker than "must be non-product".
+- The lead's "both faces are one object" survives, but via Zuiddam duality, not via Σ-2.
+
+### R2.4 (c) What a characteristic-7 phenomenon must look like [Proved reduction + Idea]
+- H_f^{(7)} is a spectral point with x = 3.5. **It can never itself occupy the strip.**
+- The D1 object is a different one: the oblique-idempotent capacity Ψ^{(7)}(C₇) = 7/μ^{(7)}(C̄₇), the Haemers rank of the complement's OR-powers. It is not a spectral point; it is an upper bound on Θ.
+- If Ψ^{(7)}(C₇) < ϑ, then Zuiddam's theorem gives some strip point. That point is non-constructive and not H_f^{(7)}.
+- The two are linked through the **OR-defect** D_F(n) := H_f^F(C̄₇^{*n})·H_f^F(C₇^{⊠n})/7ⁿ ≥ 1. Since H_f^F(C₇^{⊠n}) = 3.5ⁿ, the Haemers point on strong powers says nothing about OR-powers of the complement. D1 lives entirely in the growth of D_F.
+- Window condition, all fields: μ^{(7)}(C̄₇) ∈ (ϑ̄, 7/Θ] ⊂ (2.1099, 2.148].
+  - 0/1 clique covers built from codes are 7-integral and already give 2.148.
+  - So the phenomenon is **char-7 rank rigidity**: in characteristic 7 no fitting of C̄₇^{*n} beats the code clique cover by more than 1.8% in rate.
+  - By Ω-3 this requires every char-0 fitting that beats ϑ̄ⁿ (if any exist) to need 1/7 or a non-unit at π = 1 − ζ₇. Fourier/circulant constructions over ℤ₇ⁿ do (ζ₇ ≡ 1 mod π, and the inverse DFT needs 1/7).
+- Evidence against: minrk(C̄₇^{*2}) = 5 in every characteristic (Step 16), so there is no rise at n = 2.
+- Status: [Idea].
+
+### R2.5 Best idea for a strip occupant [Idea]
+**The object.** A "complement-surplus" point, constructed on the OR side and transported by duality. Concretely:
+- define f_F(G) := lim_n O_idem^F(G^{⊠n})^{1/n} (oblique-idempotent capacity), for all graphs;
+- take the spectral point that Zuiddam's theorem places below it.
+
+**Why it is not in a sealed family.**
+- The sealed rank walls (Lean `MinrankLower`, Stage 38 CS38-Submod-Wall, Stage 41 slice/partition) all bound **ranks of fittings of C₇^{⊠n}**, i.e. Haemers on the strong side.
+- Thm A2 bounds **border** rank on the OR side.
+- Char 2 bounds **char-2** rank on the OR side.
+- Affine rank of C̄₇^{*n} fittings in odd characteristic is constrained by no seal. By Ω-4, char 0 reduces it to D3, which leaves char 7 as the unique unconstrained case.
+- Its value on Ḡ₂₇ exceeds ϑ (Ω-5), which is consistent with R2.2: it is not a ϑ-refinement, so it is not a mean of known points.
+
+**Weakest point.**
+- It needs a tensor-stable *lower* bound on minrank, and no such char-sensitive technique exists (Idea C of round 1).
+- The n = 2 data show no char-7 rise.
