@@ -514,3 +514,13 @@ Synthesis: research/operation_c7_crash/PHASE3_SYNTHESIS.md. Corridor unchanged.
 - **θ-rank**: AG-1 Fekete sandwich; τ(2)=3 restored (Las₃ C7²∈[10,10.000025]); τ=(2,3,≥3,≥3); A41-1 margin ~6× but not closed; L2 ladder→θ; O(C7bar)≤3, Las₂(C7bar)=2; 7-adic no.
 - **Red-team corrections**: conditional constants c=.14164→3.31011 (not 3.30981), etc.; DNN gap structural; u1 degeneracy; homology β6=125, β7=392.
 - Next: finish K2; prove Φ_n/Θ_n/P1; θ-rank fallback.
+
+
+## 2026-12-16 ~23:50 — OPERATION C₇ CRASH Phase 4 (K2 rescue, A41-1 closed, LC round 2)
+
+Synthesis: research/operation_c7_crash/PHASE4_SYNTHESIS.md. Corridor unchanged.
+- **K2 does NOT close n=2 gate.** After fixing swapped equality/inequality rows: K2 dual bound .093122280 at .60 vs candidate .093257070 (gap ≥1.35e−4); .58 1.07e−4; .56 3.61e−5. Chain DNN .09085 → K1 .09277 → K2 .093122 → cand .093257; K2 removes 73% K1 gap. Valid direction: K2*≤.0931223 (dual feasible); SCS primal infeasible. CLARABEL SolverError.
+- **A41-1 CLOSED:** direct Fourier Cholesky 35 1161² blocks; L2≥3.27208497 unconditional; τ(3) not computable (15,444² block); τ=(2,3,≥3,≥3).
+- LC round2: T-LC-5/7 positive; no counterexample; E[Var]≤E false (n5); CS target; P1 unproved.
+- Audit: orientation pre-fix numbers K2′ only; weak-duality direction corrected; conditional constants corrected.
+- Next: stop SOS ladder at K2; focus all-n LC/P1 proof + new mechanism/θ-rank.
