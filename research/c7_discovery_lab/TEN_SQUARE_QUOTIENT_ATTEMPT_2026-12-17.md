@@ -49,3 +49,13 @@ Files: `checks/ten_square_quotient_explore.py`, `checks/ten_square_quotient_spec
 - Tested the exact equitable-hole-completion CP-SAT on one representative of each orbit (`checks/ten_square_orbit_equitable_search.py`): **orbit0 INFEASIBLE, orbit1 INFEASIBLE, orbit2 INFEASIBLE** (all in <0.01 s presolve). Hence no maximum 10-code has a ten-block partition that can be made equitable by assigning the nine holes.
 - This closes the literal `maximum ten-code → equitable 10-class quotient` route for all 10-codes up to the full symmetry group used. The weighted/defect quotient remains, but it is not a pure equitable quotient.
 
+## Weighted / defect-tolerant quotient follow-up
+
+- The block weighted quotient W (4-cell blocks, holes excluded): row sums D = [23,29,25,28,28,24,25,25,26,25] (equitable would need 32), eigenvalues `1.298354, 5.655084, 7.0, 8.683628, 10.034549, 12.962048, 14.0, 16.587231, 17.779763, 25.999344`.
+- The natural coarse Markov chain P = D⁻¹W has eigenvalues `0.05007, 0.218317, 0.262908, 0.326285, 0.406178, 0.524741, 0.541845, 0.66482, 0.679049, 1.0`; several are not eigenvalues of the full C7² normalised adjacency `A/8`, so there is no exact lumping (as CP-SAT already proved).
+- Natural threshold graphs from W (threshold 1,2,3,4) are all irregular; none is L(K5), whose spectrum is 6,1⁴,−2⁴. Off-diagonal W has top 13.9993, not 6.
+- Defect-tolerant minimisation (`checks/ten_square_defect_opt.py`): after assigning the nine holes, minimise total over (block i, target class j) of max−min neighbour count across the class members. CP-SAT optimum is **99 (orbit0), 99 (orbit1), 93 (orbit2)**, all strictly >0. The minimiser can be unphysical in its class sizes (e.g. all holes into one class), so this is a diagnostic, not a bound.
+- No exact weighted-lumping or clean threshold quotient emerged. A true next step would be an SDP with a defect budget rather than a plain quotient graph: do not replace the block by its average; use W only as a measure of the lack of equitability.
+
+Files for this follow-up: `checks/ten_square_defect_opt.py` (also see `ten_square_quotient_spectrum.py` for W and eigenvalues).
+
