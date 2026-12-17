@@ -562,3 +562,7 @@ See docs/REASSESSMENT_2026-12-17.md (full review). Corridor unchanged; P1 false;
 - Commit to push follows.
 
 - **Independent verifier (2026-12-17):** `seats/c1-verifier.md` PASS; fixed c1_modular.solve_frac Fraction-int truncation (helper only; c1_frac now matches). G2/branch remain conditional. No corridor move.
+
+## 2026-12-17 — Ten-square → Bell-digit quotient probe (negative finite result)
+
+- Reconstructed the graphic: ten 2×2 K4 blocks, 40 cells, 9 holes; anchors in `research/c7_discovery_lab/TEN_SQUARE_QUOTIENT_ATTEMPT_2026-12-17.md`. CP-SAT: no assignment of the nine holes to classes makes the ten-block partition equitable (INFEASIBLE); WL from block+holes is discrete. Support quotient irregular (deg 4/5, top 4.447), weighted quotient top 25.999 (not 24=4Δ(LK5)). Literal ten-square→L(K5) quotient does not exist. Remaining doors: weighted/defect quotient, other max 10-code. No corridor movement. Checks in `research/c7_discovery_lab/checks/ten_square_{quotient_explore,quotient_spectrum,equitable_search}.py`.
