@@ -41,3 +41,11 @@ The literal 'ten squares → ten Bell digits as an equitable quotient' does **no
 The remaining door from this same picture is a *weighted or defect-tolerant* quotient: use W with its non-uniform row sums as an LP/SDP quotient with error terms, or search a different maximum 10-code (the displayed one is one orbit representative) whose 10 associated blocks do admit an equitable partition. Either would need a new bound/operator; no corridor movement here.
 
 Files: `checks/ten_square_quotient_explore.py`, `checks/ten_square_quotient_spectrum.py`, `checks/ten_square_equitable_search.py`.
+
+## Follow-up: exhaustive maximum-code orbit search
+
+- Enumerated all maximum independent sets of C7² (king graph on the 7×7 torus) by a cyclic row DP/backtrack: **980 sets** exactly (raw count 980).
+- Under translations, coordinate reflections (±) and coordinate swap, they split into **3 orbits**: sizes **392, 392, 196**. The displayed ten-square code is the canonical rep of orbit 0 (the orbit of size 392).
+- Tested the exact equitable-hole-completion CP-SAT on one representative of each orbit (`checks/ten_square_orbit_equitable_search.py`): **orbit0 INFEASIBLE, orbit1 INFEASIBLE, orbit2 INFEASIBLE** (all in <0.01 s presolve). Hence no maximum 10-code has a ten-block partition that can be made equitable by assigning the nine holes.
+- This closes the literal `maximum ten-code → equitable 10-class quotient` route for all 10-codes up to the full symmetry group used. The weighted/defect quotient remains, but it is not a pure equitable quotient.
+
