@@ -1,0 +1,28 @@
+# cross-theory Round-6 raw result lines (from ssh wick runs, 2026-12-16)
+
+## ct1_dnn_mixedlm.py
+n=2 k=1: Psi = 7+theta = 10.317667207394095 lam = 0.09692113342087211
+p: sum 1.0 energy 0.09692114283869377 1/E 10.317666204826988 nnz 15
+S = M - lam J: eigs min -1.692021471630099
+DNN mixed-LM (2,1) at lam=1/(7+theta): infeasible
+DNN mixed-LM (1,0) L at lam=1/theta: optimal, min eig P 8.34e-11, min N entry -1.88e-10
+DNN mixed-LM (1,1) I+A at lam=1/3: infeasible
+DNN mixed-LM (2,1) at lam*(1-1e-5), (1-1e-3), (1-1e-2): infeasible
+
+## ct2_dnn_relax_value.py (lambda_DNN)
+(1,0) L7: optimal 0.3014166061666917  (1/theta=0.3014166091678203)
+(1,1) Q7: optimal 0.3014166066829021  (1/3=0.3333333; DNN returns 1/theta)
+(2,1) kron(L,Q): optimal 0.0908519490337107  (1/(7+theta)=0.09692113342087211; ratio 0.937380)
+
+## ct3_dnn_ceiling_all_cells.py
+(2,0) LxL: optimal 0.09085195046491602   vs 1/theta^2 0.09085197228222654
+(2,2) QxQ: optimal 0.09085178128286284   vs 1/theta^2 0.09085197228222654
+
+## ct4_theta_witness_check.py
+theta SDP optimal 3.3176672073942584; X tr 1.0000 sum 3.3176672 mineig -4.76e-9; <L,X>=1.0000000000001092 <Q,X>=1.0000000000001146
+<M_{d,k}, Z=X^{otimes d}/theta^d> / theta^{-d} = 1 + 2.3e-13 for d=1,2 all k; Z PSD&nonneg True
+
+## CT-B numbers (from ROUND3/4/5 tables, no new run)
+tracial roots a1..a3 = 3.0, 3.2095747, 3.278639; a3 = 3.278639 (3.2786391)
+mixed-LM d=4 roots: (4,1) 3.282965, (4,2) 3.251034, (4,3) 3.234720
+affine prediction Theta = 3.278704; Theta_lo = 3.2588407547

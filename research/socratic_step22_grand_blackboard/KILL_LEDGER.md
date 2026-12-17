@@ -46,3 +46,11 @@ Earlier entries: K22-01..K22-07 in the pre-Round-1 kill ledger (Q-ψ strength-bl
 - K22-41 twisted C14 structural SDP: naive τ-invariant theta=7=θ(C14); quotient B=C gives 2θ; anti-periodic h sums 0.
 - K22-42 OA(1)-sharpened θ-ceiling: P1 13 vertices, min=θ²; P0 DNN certificate infeasible on P1 (numerical only).
 - K22-43 θ-ceiling has no shared LP-sharpening template with mixed LM (LM is quadratic in p and beats LP).
+
+## Round 6 additions
+- K22-44 DNN cone is exactly θ-tight for mixed-LM (λ_DNN≤θ^{-d} ∀d,k; equality d≤2). DNN cannot certify LM gain.
+- K22-45 Li O(C7) cheap Hermitian-fitting bounds fail (5.797/5.724/5.479 ≫ θ; C5 3.847>√5), rank 5; D7 rank-one ansatz fails C5; only full indefinite-S SDP remains.
+- K22-46 Meiburg reversible/unitary NPO route vacuous on arithmetic (needs Θ_REV≤2.1001<Θ_lo).
+- K22-47 θ_α continuum (Mghirbi–Douglas) all dominate θ; H2 dead.
+- K22-48 constant-composition transport/Schur concavity Hamming-specific; weighted C5 transfer fails.
+- K22-49 α(U_lowe_K6) 377.. bound corrected to ≤370 (floor of Track-M theta); old CP-SAT [367,377] stale.
