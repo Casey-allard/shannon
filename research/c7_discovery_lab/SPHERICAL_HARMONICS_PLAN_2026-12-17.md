@@ -23,3 +23,13 @@ User recommendation: spherical harmonics / spherical space / hyperspherical R8�
 ## Immediate next computation
 
 Direction 1: construct the C7-restriction decomposition of H2(S7) and H3(S7), then search for an equivariant orthonormal orbit. If all single-vector harmonic-representation bounds return θ, the working route is direction 2 (the 3-point spherical SDP).
+
+## Harmonic restriction computed (direction 1 start)
+
+For the natural order-7 subgroup of SO(8) given by a 7-cycle of coordinates plus one fixed point (d0=2, character multiplicities n1=n2=n3=1), character theory gives:
+
+- H2(S7) = 5 copies of the regular C7 representation (5 of every irreducible character; dim 5·7=35);
+- H3(S7) = 16 copies of the regular C7 representation (16 of every character; dim16·7=112).
+
+We also computed the H2 decomposition for all SO(8) conjugacy types of order-7 rotations (d0+2(n1+n2+n3)=8): in every type the decomposition is a sum of complex character pairs and every character appears, so the restriction supplies all needed irreps. Thus the natural cyclic action has no shortage of harmonic multiplicity and does not explain the missing 2 of 35 or the α4≤112 coincidence by itself. Next: direction-2 — SO(8) recoupling/tensorization of the 3-point Bachoc–Vallentin moment matrix.
+
