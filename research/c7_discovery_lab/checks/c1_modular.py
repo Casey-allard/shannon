@@ -71,7 +71,7 @@ def c1_mod(S,s,p):
     return (4*A2 - E*E + E - B2 - 2*Hxy)%p
 
 def solve_frac(A,b):
-    n=len(A); M=[[Fraction(int(A[i][j])) for j in range(n)]+[Fraction(int(b[i]))] for i in range(n)]
+    n=len(A); M=[[Fraction(A[i][j]) for j in range(n)]+[Fraction(b[i])] for i in range(n)]
     for c in range(n):
         piv=next(r for r in range(c,n) if M[r][c]!=0)
         M[c],M[piv]=M[piv],M[c]

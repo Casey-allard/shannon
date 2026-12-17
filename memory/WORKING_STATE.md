@@ -560,3 +560,5 @@ See docs/REASSESSMENT_2026-12-17.md (full review). Corridor unchanged; P1 false;
 - **T-09 [Proved, computer-assisted, conditional]** On the recorded n=2 rational two-phase candidate branch, `C1(s)=P(s)/Q(s)` exactly: S21 deg54/54 on [5549/10000,5636/10000], S20 deg38/38 on [5635/10000,3/5]. Exact Sturm: 0 roots for P,Q on both intervals and positive endpoints after sign normalization; so C1>0 over [u1,.60]. Reconstructed via modular interpolation (minimal T=54 for S21, 38 for S20), CRT over 60/20 primes; exact sympy values checked at .56/.60 and 1469 mod-p points. File: research/c7_discovery_lab/C1_N2_CERTIFICATE.md; checks/c1_n2_certificate.json; TEST_LOG T-09.
 - Caveats: conditional on G2 (n=2 branch global optimality still open) and not all-n; SP all-n remains open. No corridor movement. Next: close G2 and extend C1 all-n; SP; n=3 33-code C1 check exists numeric.
 - Commit to push follows.
+
+- **Independent verifier (2026-12-17):** `seats/c1-verifier.md` PASS; fixed c1_modular.solve_frac Fraction-int truncation (helper only; c1_frac now matches). G2/branch remain conditional. No corridor move.

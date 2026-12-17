@@ -27,10 +27,10 @@ Together the two rational intervals cover the recorded $s$-window $[u_1,.60]$. H
 
 ## How the rational function was obtained and verified
 
-1. `c1_modular.py`: exact $C_1(s)\bmod p$ by a 20- or 21-state linear solve over $\mathbb F_p$; validated against an independent SymPy exact matrix inverse at $s=56/100$ (S21: $C_1=0.287418078837\dots$) and at $s=3/5$ (S20: $C_1=0.260627141366\dots$). (The first exact-Cholesky attempt via `c1_exact_sturm_attempt.py` became extremely large and was superseded by this modular route; no result was claimed from it.)
+1. `c1_modular.py`: exact $C_1(s)\bmod p$ by a 20- or 21-state linear solve over $\mathbb F_p$; validated against an independent SymPy exact matrix inverse at $s=56/100$ (S21: $C_1=0.287418078837\dots$) and at $s=3/5$ (S20: $C_1=0.260627141366\dots$). (The first exact SymPy symbolic attempt via `c1_exact_sturm_attempt.py` became extremely large and was stopped; it was superseded by this modular route, and no result is claimed from it.)
 2. `c1_interpolate.py`: rational interpolation nullspace over $\mathbb F_p$; minimal $T$ (max numerator/denominator degree) found as 54 for S21 and 38 for S20, nullity 1; verified on 50 extra points. 199 sampling points.
 3. `c1_crt.py`, `c1_crt20_run.py`, `c1_crt60_run.py`: CRT over primes near $10^9$ plus rational reconstruction; 60 primes for S21, 20 for S20. (An early reconstruction after one prime was a spurious small-height representative, rejected by comparing independent evaluations; zero-coefficient handling was also fixed. Final reconstructed values match exact values at $s=56/100$ and $s=3/5$.)
-4. `c1_sturm.py`, `c1_sturm_verify2.py`, `c1_sturm_verify3.py`: exact SymPy root counts and Sturm sign variations; the reconstructed P/Q matches the modular evaluation at 1,469 additional points and its degree bound (≤206) exceeds their number minus degree, giving the finite-field identity check. The reconstructed rationals are fixed by CRT and match the exact endpoint values.
+4. `c1_sturm.py`, `c1_sturm_verify2.py`, `c1_sturm_verify3.py`: exact SymPy root counts and Sturm sign variations; the reconstructed P/Q matches the modular evaluation at 1,469 additional points and a degree bound (≤206 for the unsimplified formula) makes 1,469 points more than enough to force the finite-field identity (1,469>206+54). The reconstructed rationals are fixed by CRT and match the exact endpoint values.
 5. `c1_certificate_build.py` writes `c1_n2_certificate.json` with coefficients and verification data.
 
 ## Logical status / caveats
@@ -42,3 +42,8 @@ Together the two rational intervals cover the recorded $s$-window $[u_1,.60]$. H
 ## Files
 
 `checks/c1_modular.py`, `c1_mod_samples_*.npy`, `c1_interpolate.py`, `c1_interp_*.npy`, `c1_crt.py`, `c1_crt20_run.py`, `c1_crt60_run.py`, `c1_crt20_S20.pkl`, `c1_crt60_S21.pkl`, `c1_sturm.py`, `c1_sturm_verify2.py`, `c1_sturm_verify3.py`, `c1_certificate_build.py`, `c1_n2_certificate.json`.
+
+
+## Independent verification
+
+`seats/c1-verifier.md` independently PASSED the conditional claim: formula, coverage, exact C1=P/Q at 12 rational points, 1469-point mod-p identity, degree bound 260<1469, exact Sturm values, endpoint signs. It flagged one support-helper bug: `c1_modular.solve_frac` called `Fraction(int(Fraction))`, truncating rational inputs. That helper has now been fixed to `Fraction(A[i][j])` and `c1_frac(S21,56/100)=0.2874180788371936`, `c1_frac(S20,3/5)=0.26062714136628023`, matching exact SymPy; it is not part of the certificate (which used the exact modular evaluator, not c1_frac). Verifier caveats: lower bracket edge 0.5549 is slightly below u1 (harmless), and G2/branch validity were taken from the record with numeric spot checks only (conditional scope).
