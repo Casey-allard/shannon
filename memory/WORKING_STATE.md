@@ -445,3 +445,13 @@ Next: ILas₂(C7³)∈{33,34}; Li O(C7) SDP; θ-ceiling d4; tracial n4 when it l
 - **tight SCS** (3849.6 s, iter 9375): value **121.23492047**, but block min eig −7.188e−5 (block 19, L, λ=1, m=36), eqres 3.10e−8, min ρ₂ 5.86e−6, pobj −121.234920, dobj −121.234297, gap 6.23e−4, res_dual 0.0229 → **still slightly infeasible; NOT a valid bound**. Value is 0.068% **above** θ⁴=121.152193 (root 3.318233>θ).
 - Open: whether Tracial_NC≤θ^n was ever proven or only observed (n≤3). If not theorem, a n=4 value above θ⁴ is possible and the tracial sequence may cross θ. Next: feasibility repair/repeat with better conditioning; verify θ⁴ premise.
 - Files: `wave1/rep_tracial_quantum/r3_n4_result.json`, `r3_n4_fullcheck.json`, `r5_scs_tight_result.json` (commit 6ba99e9).
+
+
+## 2026-12-16 (Round 7, tracial adjudication) — θ⁴ ceiling retracted; valid feasible point 121.130202
+
+- **Both n=4 solver outputs are invalid**: CLARABEL NumericalError 124.286 (full check M eigmin −0.00643, L −0.00389); tight SCS 121.234920 (block mineig −7.188e−5, eqres 3.1e−8, min ρ₂ 5.86e−6, dual residual 0.043 un-certified). Neither is a bound.
+- **Tracial_NC(C7^n) ≤ θ^n is NOT a theorem.** It was only observed at n=1,2,3 and asserted in code; the Round-5 sentence claiming it recorded in Stage29 is retracted. So TN4 > θ⁴ is a priori possible.
+- **New valid feasible point:** L-BFGS penalty projection of the equality-projected SCS x → φ=5.2e−33, block mineig −7.05e−17, eq 0, min ρ₂ 5.55e−6, objective **121.130202** ⇒ **Tracial_NC(C7⁴) ≥ 121.130202**, a₄ ≥ 3.31751664 (θ=3.31766721; θ⁴−0.02199). The n≤3 extrapolation 118.8–119.1 is refuted: the sequence jumps to essentially θ.
+- **TN4 vs θ⁴ is OPEN:** 121.130202 ≤ TN4 ≤ ?; SCS heuristic 121.234920 (+0.0827 above θ⁴), dual heuristic 121.234297; θ⁴=121.152193 lies inside. If TN4>θ⁴ then a₄>θ ⇒ L_NC=sup aₙ≥θ ⇒ the tracial route cannot prove Θ<θ. Data point that way (a₄≈θ).
+- Repair attempts (convex combo with 108-code moment, cutting-plane LP, penalty continuation) failed; CLARABEL rescaling recommendations in ROUND7_TRAcial.md §5.
+- Files: wave1/rep_tracial_quantum/ROUND7_TRAcial.md + r7_*.py/.log/.npy (commit follows).

@@ -86,3 +86,10 @@ States: raised → tested → survived/refuted → promoted. Round 1 seats: 8/8 
 
 ## Round 7 (solver completion)
 - n=4 CLARABEL: NumericalError, 124.286 invalid. tight SCS: 121.23492047, block mineig −7.19e−5, dual gap 6.2e−4 → still infeasible; NOT a valid bound. Value is 0.068% above θ⁴ (root 3.318233>θ). Whether Tracial_NC≤θ^n proven is under check.
+
+
+## Round 7b — tracial n=4 adjudication (rep_tracial_quantum)
+- θ⁴ ceiling for Tracial_NC: NOT A THEOREM (retract ROUND5_TRAcial.md:41 + archive_synth L3 quote: no Stage29 record; only n≤3 observed + an assert in spectral_synth/screen_candidates.py). TN4>θ⁴ is a priori possible.
+- CLARABEL NumericalError 124.286 invalid (M −0.00643, L −0.00389); tight SCS 121.234920 invalid (block mineig −7.188e−5, eq 3.1e−8, minrho2 5.86e−6); its dual is only approximate (b^Ty=121.234297, block eigmin −1.5e−13, ||A^Ty+c||₂=0.0432) → not certified.
+- NEW valid feasible point 121.130202 (r7_penalty.py; φ=5e−33; block mineig −7e−17; eq 0; minrho2 5.55e−6) ⇒ Tracial_NC(C7⁴) ≥ 121.130202 (was 108), a4 ≥ 3.3175166. θ⁴=121.152193 lies between this and the SCS heuristic 121.2349 ⇒ TN4 vs θ⁴ OPEN.
+- H22-012: solvers ended without a valid SDP value; lower bound 121.1302; the 118.8–119.1 extrapolation is refuted. See wave1/rep_tracial_quantum/ROUND7_TRAcial.md.

@@ -38,7 +38,7 @@ infeasible point can give when it pushes rho1 up. It cannot and must not be quot
   eps_abs=eps_rel=1e-4, no larger -> SCS stopped as "solved" on its scaled residual criterion while
   slightly infeasible. No sign of a scaling or permutation bug.
 - SCS's "solved" status is not a feasibility certificate; our post-hoc check shows infeasibility.
-- (The theoretical ceiling Tracial_NC <= theta^n is recorded in Stage29; theta^4 = 121.1521932.)
+- (RETRACTED in ROUND7: no Tracial_NC<=theta^n theorem exists in the record; the ceiling was only observed for n<=3. My Round-5 sentence claiming it was recorded in Stage29 was wrong. theta^4 = 121.1521932.)
 
 ## 3. Rerun tighter (running) and CLARABEL status
 

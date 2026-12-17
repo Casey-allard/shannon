@@ -54,3 +54,5 @@ Earlier entries: K22-01..K22-07 in the pre-Round-1 kill ledger (Q-ψ strength-bl
 - K22-47 θ_α continuum (Mghirbi–Douglas) all dominate θ; H2 dead.
 - K22-48 constant-composition transport/Schur concavity Hamming-specific; weighted C5 transfer fails.
 - K22-49 α(U_lowe_K6) 377.. bound corrected to ≤370 (floor of Track-M theta); old CP-SAT [367,377] stale.
+
+- K22-50 Tracial_NC≤θ^n ceiling is NOT proved (retract ROUND5_TRAcial.md:41; only n≤3 observed): cannot be used as an n=4 gate. CLARABEL NumericalError + SCS infeasible; feasible point 121.130202 (root 3.31752) exists just below θ⁴; TN4 vs θ⁴ open.
