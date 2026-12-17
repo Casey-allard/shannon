@@ -503,3 +503,14 @@ Synthesis: research/operation_c7_crash/PHASE2_SYNTHESIS.md. Corridor unchanged.
 - **Closest to proof: IT-GAP/log-concavity.** n=2 exact rational KKT two-phase (support 21→20 at s*=.56354618; Sturm LC both), Δ₂ .224→.1815; new H₂ bound Δ≥η/n min .14164; conditional Θ≤3.30981. Missing: global n2 opt (DNN gap 2.4e−3), P1/LC all n, SP n≥5.
 - bias phase diagram Θ=supδ Θδ; support-cond θ d2 10.441; no engine. θ-rank; D_pc; rigidity weak; topology no bound; Branch A open.
 - One bet: IT-GAP via log-concavity (49-var n2 molecule + P1); then θ-rank/new spectral point.
+
+
+## 2026-12-16 ~23:00 — OPERATION C₇ CRASH Phase 3 (M1 grade)
+
+Synthesis: research/operation_c7_crash/PHASE3_SYNTHESIS.md. Corridor unchanged.
+- **M1 not certified, not killed.** n=2 global opt: proved only s=u1 (W≽0); s>u1 W indefinite; DNN frozen θ⁻² all s; K1 fails; KKT diagonal shift fails; KKT-MILP gap 17%; K2 SOS built but corrected SCS still running. Face-uniqueness proved. Global search candidate best.
+- **LC**: exact envelope-response identity (factor 2); sufficient Θ_n=2Var_p(h)−(Var−E)≥0; n=1 all graphs; n=2 conditional exact; no counterexamples; P1 n5 strict local min, n6 KKT; P1 second-order never refutable. Missing proof.
+- **T6 negative** (d3 BC_diag .54596 → θ³; 5 blind orbits); support-conditional θ d2 10.441, d3 36.0807; support-cond Las₂ n2=10 exact; bias-cond Las₂ unresolved; bias dead.
+- **θ-rank**: AG-1 Fekete sandwich; τ(2)=3 restored (Las₃ C7²∈[10,10.000025]); τ=(2,3,≥3,≥3); A41-1 margin ~6× but not closed; L2 ladder→θ; O(C7bar)≤3, Las₂(C7bar)=2; 7-adic no.
+- **Red-team corrections**: conditional constants c=.14164→3.31011 (not 3.30981), etc.; DNN gap structural; u1 degeneracy; homology β6=125, β7=392.
+- Next: finish K2; prove Φ_n/Θ_n/P1; θ-rank fallback.
