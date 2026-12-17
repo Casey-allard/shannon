@@ -43,4 +43,12 @@ We also computed the H2 decomposition for all SO(8) conjugacy types of order-7 r
 
 Next required computation: a symmetry-reduced orbit SDP (using B3 blocks) for n=3, or a direct SO8 moment representation. Until then Tensorization/G3 is still unresolved.
 
+## Symmetry audit and shift-only n=3 attempt
+
+- Verified the Cycle37 shift equality M[u,v]=M[-u,v-u] (for independent {0,u,v}) on a genuine translation-invariant distribution: conditional triple counts from a random translate of the displayed 10-code satisfy it for all 414 independent triples (0 violations). It is not an invalid symmetry.
+- Important audit test: dropping all symmetry constraints gave n=2 value 10.63327085. Dropping only the B2 signed-permutation equalities but **keeping the 594 shift equalities** reproduces exactly **10.25944758** (status optimal, 1.8s). So the shift symmetry is the load-bearing constraint; B2 equalities are redundant (as they must be by averaging).
+- n=3 shift-only has 40759 equalities. Launched in background; after 10.6 min it reached **55.8 GB RSS** (state D) before solving. Killed at the memory safety boundary; no value produced.
+- B3 symmetry reduction sizing for n=3: 316 nonneighbours; B3-invariant matrix space has only **16 vertex orbits and 1245 pair orbits (~1261 variables)** versus ~50k pair variables. Next: build the orbit quotient SDP with a PSD constraint (or block-diagonalize B3 irreps) so n=3 can run within memory.
+
+
 
