@@ -437,3 +437,11 @@ Full: `research/socratic_step22_grand_blackboard/ROUND6_SYNTHESIS.md`. Corridor 
 - **Ledger:** Tracial_NC supermultiplicative ⇒ L_NC≥3.278639; TN4 diagnostic only; A12 fails LM; A1 false in general after Li.
 
 Next: ILas₂(C7³)∈{33,34}; Li O(C7) SDP; θ-ceiling d4; tracial n4 when it lands; α(U_lowe_K6) 367..370.
+
+
+## 2026-12-16 (late night) — tracial n=4 solvers FINISHED (no valid value)
+
+- **CLARABEL** (11380.9 s): status **NumericalError**, value 124.28621 (invalid); full check M eigmin −0.00643, L −0.00389. Not a result.
+- **tight SCS** (3849.6 s, iter 9375): value **121.23492047**, but block min eig −7.188e−5 (block 19, L, λ=1, m=36), eqres 3.10e−8, min ρ₂ 5.86e−6, pobj −121.234920, dobj −121.234297, gap 6.23e−4, res_dual 0.0229 → **still slightly infeasible; NOT a valid bound**. Value is 0.068% **above** θ⁴=121.152193 (root 3.318233>θ).
+- Open: whether Tracial_NC≤θ^n was ever proven or only observed (n≤3). If not theorem, a n=4 value above θ⁴ is possible and the tracial sequence may cross θ. Next: feasibility repair/repeat with better conditioning; verify θ⁴ premise.
+- Files: `wave1/rep_tracial_quantum/r3_n4_result.json`, `r3_n4_fullcheck.json`, `r5_scs_tight_result.json` (commit 6ba99e9).

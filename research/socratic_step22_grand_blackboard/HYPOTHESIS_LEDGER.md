@@ -82,3 +82,7 @@ States: raised → tested → survived/refuted → promoted. Round 1 seats: 8/8 
 - **Archive:** α(U_lowe_K6)≤370 (was 367..377) via Track-M θ∈[370.2877,370.3533]; K7≤373,K8≤377. ILas₂ executed first time: C7³ Las₂⁺ near-optimum violates integrality proxy (371/406 in (0,1/343)); ILas₂(C7²)=10, ILas₂(C7³)≤34, C7⁴≤116. Tracial n4 gates: max(108,TN2²=106.118,3TN3=105.731) ≤ TN4 ≤ 121.152193. Mixed-LM old bound & concavity. Weighted-pentagon zone-uniform ceiling. θ-ceiling d4 via 35-type eigenmatrix. char7 n=2 bracket [89/8,12.2458]. SDPI 1D spectrum.
 - **W6-1 [Idea]:** Li 2612.15316 O(G), O_p(G) entanglement-assisted spectral point: Θ(C7)≤Θ*≤O(C7); O(C7)<θ open; cheap Prop-9 Hermitian fits fail (5.797/5.724/5.479, C5 3.847); live target full indefinite-S SDP (7×7). Meiburg route refuted.
 - **Ledger:** Tracial_NC supermultiplicative ⇒ L_NC≥a3=3.278639; TN4 diagnostic only; A12 fails mixed-LM; A1 false in general after Li.
+
+
+## Round 7 (solver completion)
+- n=4 CLARABEL: NumericalError, 124.286 invalid. tight SCS: 121.23492047, block mineig −7.19e−5, dual gap 6.2e−4 → still infeasible; NOT a valid bound. Value is 0.068% above θ⁴ (root 3.318233>θ). Whether Tracial_NC≤θ^n proven is under check.
