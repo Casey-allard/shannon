@@ -494,3 +494,12 @@ Synthesis: research/operation_c7_crash/PHASE1_SYNTHESIS.md. Corridor unchanged.
 
 
 **Live background (2026-12-16 22:00):** PID 2043980 topologist probe5_betti.py (Ind C7² β5 boundary, 34 min); PID 2174574 p2_lift36.py (D_int(7,3)=36 MILP lift, 9 min). Logs snapshotted; future writes uncommitted until next checkpoint.
+
+
+## 2026-12-16 ~22:28 — OPERATION C₇ CRASH Phase 2 (mechanism hunt)
+
+Synthesis: research/operation_c7_crash/PHASE2_SYNTHESIS.md. Corridor unchanged.
+- Corrections: bias M_all(C×D)=max(not product; M_prim multiplies); θ-face bias price smooth & d2-only (d3 θ-face .7435 > 33-code .7077; 33-code bias span [.546,.766]); D_pc supermult (L_pc∈[Θ,θ]); D_pc(7,3)∈{33..36}; θ cubic ⇒ α_n<θⁿ ∀n.
+- **Closest to proof: IT-GAP/log-concavity.** n=2 exact rational KKT two-phase (support 21→20 at s*=.56354618; Sturm LC both), Δ₂ .224→.1815; new H₂ bound Δ≥η/n min .14164; conditional Θ≤3.30981. Missing: global n2 opt (DNN gap 2.4e−3), P1/LC all n, SP n≥5.
+- bias phase diagram Θ=supδ Θδ; support-cond θ d2 10.441; no engine. θ-rank; D_pc; rigidity weak; topology no bound; Branch A open.
+- One bet: IT-GAP via log-concavity (49-var n2 molecule + P1); then θ-rank/new spectral point.
