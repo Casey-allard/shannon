@@ -104,3 +104,11 @@ Next required computation: a symmetry-reduced orbit SDP (using B3 blocks) for n=
 - Built B3's 10 isotypic projectors via its class algebra; 317-dim permutation rep splits into blocks of dims [1,66,36,4,51,36,16,81,9,17]. Replaced the 317×317 PSD constraint by these 10 blocks.
 - n=2 validation: 73 orbit variables, value **10.259447586** (status optimal) — exact match to Cycle37.
 - n=3: 563 orbit variables, **value 35.1275096197**, cube-root **3.2750338**, CLARABEL status `optimal_inaccurate` after 31 iterations (34s); no SCS cross-check yet. Compare α3=33, θ³=36.5173, Θ-lower cube≈34.61. So this is a first finite n=3 Bachoc–Vallentin value, above the known lower cube; not a corridor move.
+
+
+## SCS cross-check and multiplicativity test
+
+- SCS independently solves the n=3 B3-block SDP to **35.127520238979** (status optimal, 2800 iters, gap 8.5e−7), matching CLARABEL's 35.12750962 to ~1.1e−5. The finite value is real.
+- Naive multiplicativity test: if the 3-point relaxation were multiplicative, the n=3 value would equal v2^(3/2) = 32.86139272. Actual v3 = 35.12750962, ratio **1.06896**. So this 3-point SDP value is NOT multiplicative in the strong product.
+- Improvement over θ: n2 0.93209·θ²; n3 0.96194·θ³. The relative gain shrinks. No evidence that this hierarchy approaches the lower corridor.
+- Therefore the 3-point spherical route currently has no all-n bound mechanism; the finite values are new data but not a proof path. Recommendation: return main effort to C1/G2; do not chase n=4 unless a multiplicative construction emerges.
