@@ -33,3 +33,14 @@ For the natural order-7 subgroup of SO(8) given by a 7-cycle of coordinates plus
 
 We also computed the H2 decomposition for all SO(8) conjugacy types of order-7 rotations (d0+2(n1+n2+n3)=8): in every type the decomposition is a sum of complex character pairs and every character appears, so the restriction supplies all needed irreps. Thus the natural cyclic action has no shortage of harmonic multiplicity and does not explain the missing 2 of 35 or the α4≤112 coincidence by itself. Next: direction-2 — SO(8) recoupling/tensorization of the 3-point Bachoc–Vallentin moment matrix.
 
+## Direction 2: n=3 three-point SDP / tensorization attempt
+
+- The Cycle37 three_point_lasserre_sdp on C7² has m=40 non-neighbours and gives 10.259448.
+- Direct n=3 lift: m=316 → 317×317 PSD. Building its explicit B3 + shift symmetry equality list reached **26 GB RSS after 10 min before solving**; process killed at memory safety. Need a symmetry-reduced orbit representation.
+- To test the consequence of symmetry, I built a vectorized no-symmetry 3-point SDP. At n=2 it gives **10.63327085** (rate 3.26086965), versus 10.259448 with the Cycle37 B2+shift equalities. So the symmetry constraints are doing real work in the bound (they are not immediate consequences of mere graph automorphism invariance; the shift equalities need a separate audit).
+- The n=3 no-symmetry build (m=316) did not finish before the shell timeout and was lost; no value.
+- Important distinction: the Cycle37 3-point SDP is equivariant under hyperoctahedral B_k (signed coordinate permutations), not under a literal SO(8) action on the vertex set (SO8 does not act on Z7²). An 'SO8 recoupling' must therefore mean a representation-theoretic decomposition of the moment/harmonic degrees, not an automorphism ansatz.
+
+Next required computation: a symmetry-reduced orbit SDP (using B3 blocks) for n=3, or a direct SO8 moment representation. Until then Tensorization/G3 is still unresolved.
+
+
