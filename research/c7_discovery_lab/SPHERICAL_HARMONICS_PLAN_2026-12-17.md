@@ -57,6 +57,13 @@ Next required computation: a symmetry-reduced orbit SDP (using B3 blocks) for n=
 - For order-7 rotations using all four planes (e.g. angle multiplicities (1,1,2,0)) the two chiral spinor characters differ. So a chiral distinction is available for some Spin(8) embedding types, but not the naive coordinate-cycle one.
 - This is only a representation check; no spinorial moment SDP has been built yet. The next step is to choose an all-four-plane order-7 subgroup and build the n=2 spinor-valued moment matrix.
 
+## Abelian-character caveat after the spinor check
+
+- Since C7 is abelian, **every** complex 8-dimensional representation of C7 is a direct sum of 1D characters with multiplicities. For the natural 7-cycle subgroup, 8_v, 8_s, 8_c all have the same C7-character multiset (2 trivial characters + each nontrivial character once). Thus triality/spin chirality gives no new C7-only invariant in that embedding.
+- For all-four-plane order-7 rotation types, 8_s and 8_c have different C7-character multiplicities, so a chiral subtype exists. But a C7-equivariant moment hierarchy still decomposes into characters; the chirality labels only multiplicity spaces. A genuinely new spinor functional would need extra non-abelian Spin(8)-triality structure that does not descend to an automorphism of C7^n.
+- Consequence: do not expect a spinor block by itself to improve the 10.259 scalar 3-point SDP under C7 symmetry. The next real test is whether a **triality-based non-scalar invariant** exists that is compatible with the graph adjacency; so far no such map is constructed.
+
+
 
 
 
