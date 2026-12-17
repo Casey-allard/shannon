@@ -20,3 +20,5 @@ Together with the uniform entropy floor **SP**: ∃s₀∈(u₁,3/5), c>0, ∀n:
 — conjecturer
 
 **Tournament context after audit.** Proof-architect's raw score put FI-4 first (25→24 after Q correction) and NT-1 second (24→22 after the factor-M correction); red-team-2's qualitative order put corrected FP-2′ first and FI-4 fifth because FI-4 is θ-strength only and cannot prove strictness. The Director's bet follows the conjecturer and red-team-2: the response–Dirichlet LC budget is the one surviving mechanism coupled to an exact all-n implication with SP and (P3). FI-4, NT-1, FS-1 and AG-1 remain the runner-ups in TOURNAMENT.md.
+
+**Update 2026-12-17 (T-09):** the exact n=2 Sturm test for C1 is now CLOSED on the recorded branch: C1(s)>0 throughout [u1,.60], conditional on G2. Rational functions degree 54/54 (S21) and 38/38 (S20); exact root counts zero. See C1_N2_CERTIFICATE.md. The next unresolved tests are G2 and the all-n C1/SP proof.

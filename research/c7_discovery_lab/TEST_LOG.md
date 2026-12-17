@@ -86,3 +86,8 @@ FI-4 prover tested the natural sufficient lemma FSθ: $\log\theta_{C_7^n}(\prod_
 
 c1-certifier reduced the next best-bet test to one exact rational inequality. On the recorded S21/S20 branch ($s^*=.5635461759667169$), with $p_x=(W_S^{-1}1)_x/D_S$, $m=1/D_S$, $A_2=\sum p_xh_x^2$, $B_2=m^{-1}\sum p_xp_yW_{xy}a_{xy}^2$, $H_{xy}=m^{-1}\sum p_xp_yW_{xy}h_xh_y$, exactly $C_1(s)=4A_2-E^2+E-B_2-2H_{xy}\in Q(s)$. Missing: show numerator has no root and is positive on both phase intervals (Sturm/SOS). The SymPy exact solve was stopped before a sign result (null, not a refutation). Also conditional on n=2 global optimality (G2). File `seats/c1-certifier.md`, `checks/c1_exact_sturm_attempt.py`, status JSON. No corridor change.
 
+
+## T-09 — Exact n=2 C1 Sturm certificate CLOSED (conditional on G2)  [Proved, computer-assisted; conditional]
+
+Follow-up to T-08. On the recorded rational two-phase candidate branch, exact rational reconstruction gives $C_1(s)=P(s)/Q(s)$: S21 degrees 54/54 on $[5549/10000,5636/10000]$, S20 degrees 38/38 on $[5635/10000,3/5]$. Exact Sturm root counts are 0 for P and Q on both intervals; after sign normalisation the endpoint signs are positive; hence $C_1(2,s)>0$ throughout the branch window. Sturm variation counts: S21 P 26→26, Q 10→10; S20 P 18→18, Q 7→7. The rationals were reconstructed by CRT (60 primes S21, 20 S20) from exact modular evaluations and validated against exact Sympy values at s=56/100 (C1=.287418078837) and s=3/5 (C1=.260627141366); final P/Q matches c1_mod at 1469 additional points. This closes the pre-registered n=2 test for the best-bet $C_1$ but **is conditional on G2 and is not an all-n proof**. Detail and files: `C1_N2_CERTIFICATE.md`, `checks/c1_n2_certificate.json`.
+

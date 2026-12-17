@@ -38,3 +38,4 @@ See `../socratic_step21_breakthrough/STATE_SYNTHESIS.md` §3 and `../socratic_st
 - **DL-A44** symmetry-lossless is false for the mixed-LM QP (A31) and untested for LC minimisers / θ-ceiling.
 - **DL-A45** MH-1 vacuous: uniform^k∈P_k consistent, so block-local local-limit consistency has no content; a new condition must beat uniform^k.
 - **DL-A46** `uniform∈S(H) for every H` false; P3 counterexample; use vertex-transitivity.
+- **DL-A47 (2026-12-17)** C1≥0 is proved only at n=2 on the recorded branch subject to G2; condition remains. Global n=2 optimality (G2) still open; all-n C1 open; SP all-n open. Do not quote T-09 as unconditional or all-n.

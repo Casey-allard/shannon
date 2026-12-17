@@ -106,3 +106,4 @@ States: raised → tested → survived/refuted → promoted. Round 1 seats: 8/8 
 - **H-DL-05 (AG-1) [Idea]** level-3 type-limit SDP; n=3 pair-type calibration = θ³ closed; actual 15,444-state level-3 value open.
 - **H-DL-06 (next tier)** FC-1 K-flat design, AG-2 Box-θ, FTC-2 CG closure, AG-3 exchangeable θ-design, FTC-1 symmetric SOS, NT-3 L_pc, FHW-4 gap-graph cohomomorphism. See TOURNAMENT.md.
 - **Negatives recorded in lab KILL_LOG:** MH-1 vacuous (T-01), CSB false (T-02), FSθ false (T-07), CNA/conditional real-rooting false, height-gap exponent, annealed PL, Arikan, FC-2/FC-3, topology TC-1/TC-4, etc.
+- **H-DL-01 follow-up (2026-12-17)** [Proved conditional G2]: exact n=2 C1 Sturm certificate closed on the recorded branch (S21 54/54, S20 38/38; 0 roots P,Q; C1>0 on [u1,.60]). All-n C1 and SP remain open. See C1_N2_CERTIFICATE.md, T-09.

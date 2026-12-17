@@ -80,3 +80,7 @@ The loop **continues** on the best bet: (1) exact n=2 Sturm/SOS certificate for 
 State anchors/ledgers updated: `memory/WORKING_STATE.md`; `research/socratic_step22_grand_blackboard/{HYPOTHESIS,KILL,ASSUMPTION}_LEDGER.md`; lab ledger additions are in the appended Discovery Lab sections.
 
 **Honest status:** neither branch is proved; the corridor is unchanged. The lab's product is an adversarial map plus five precise surviving mechanism lines, two decisive no-gos, and a one-page next bet.
+
+## 8. Follow-up (2026-12-17) — exact n=2 C1 certificate CLOSED, conditional on G2
+
+The pre-registered next test from BEST_BET was completed. On the recorded rational two-phase candidate branch, exact rational interpolation gives C1(s)=P(s)/Q(s) with degrees 54/54 on S21 over [5549/10000,5636/10000] and 38/38 on S20 over [5635/10000,3/5]. Exact Sturm root counts are 0 for both P and Q on both intervals; after sign normalization both are positive. Thus C1(2,s)>0 on the recorded branch window, **conditional on G2** (the n=2 branch is not proved globally optimal). This is not an all-n proof and the corridor is unchanged. Full details, factorization, exact coefficients and scripts: C1_N2_CERTIFICATE.md, checks/c1_n2_certificate.json, TEST_LOG T-09. Next: (i) close G2 or (ii) extend C1 to all n / n=3; SP all-n remains the other open input to the P3 bound.
