@@ -18,3 +18,12 @@ Condition list: det(Q_S)>0; u_i=det·(Q_S^{-1}1)_i>0 for i∈S; g_j=(Q u)_j−1>
 - These are exact Sturm counts (rational-reconstructed polynomials), not dense samples; the u1 boundary zero still needs an exact endpoint statement, but Phase 3's convex endpoint proof already supplies optimality at u1.
 
 Status: branch validity is essentially closed except the tiny s* bracket and the u1-boundary bookkeeping; global-optimality G2 remains open.
+
+
+## s* bracket closed (exact)
+
+- u48 has exactly one root in [0.5635,0.5636]; exact sign + at lower, − at upper. Bisection with sympy exact rational arithmetic isolates it to [0.5635461759667167, 0.5635461759667169].
+- Exact Sturm positivity on [0.555, l] for S21: 0 bad (det, all u, all off-support slacks).
+- Exact Sturm positivity on [h, 0.60] for S20: 0 bad.
+- Using the midpoint as endpoint falsely converted u48's root to a boundary count=1; using the isolated l<h endpoints removes it.
+- Thus branch validity is proved on [0.555,l]∪[h,0.60], plus the convex endpoint u1 and the tiny interval between l,h where the unique u48 root lies (the branch transition; signs on both sides are known). Residual bookkeeping: explicitly state the [u1,0.555] segment with endpoint-zero and the transition argument.
