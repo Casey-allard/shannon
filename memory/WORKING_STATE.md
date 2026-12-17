@@ -470,3 +470,14 @@ Full: `research/socratic_step23_convocation/STEP23_SYNTHESIS.md` + seat READMEs.
 - **Combinatorics:** Bragg/hyperplane condensation; 980 d2 optima: #max lines 1 vs 2 splits sumset-29 vs -31.
 - **Conjecturer:** Branch B .65 vs A .35; θ .35, affine .05, unnamed alg .20, non-closed .40.
 - **Next:** IDel/ILas₂(C7³) ∈{33,34}; θ-rank programme; Li O(C7) SDP; mixed-LM (L_int) d7; coupling-constant P1; exact θ-ceiling rational; char7 M2.
+
+
+## 2026-12-16 late night — OPERATION C₇ CRASH Phase 0 (8 seats, new campaign)
+
+Charter: research/operation_c7_crash/CHARTER.md; synthesis: PHASE0_SYNTHESIS.md; 8 seat READMEs in phase0/. Corridor unchanged.
+
+- **ERRATA (red-team):** IDel→ILas₂ reduction invalid as stated (ΣN=M² not implied by level-2 PSD; correct ILas₂≤D_int^≥; D_int^≥(7,2)=10 still; n=3 undecided). τ(2)=3 unsupported (Las₃(C7²)∈[10,10.0051]; τ=(2,≥3,≥3,≥3)); L₂ claim conditional. O(C7)≤4 not new best: Stage37 F-O numeric O_p(C7)=3.50000 → no conflict, Li lead near-dead. (L_int) missing UB; P1 Q₂ only [.700521,.816417].
+- **R-column (3-seat convergence):** identity θⁿ−M=θⁿQ(C), Q=(1/(7ⁿM))Σ_{k∉Z_n}L(k)|Ŝ(k)|²; θ-tight ⇒ support⊆Z_n. Out-of-Z_n mass .067→.020 (d2→7). Bias M=max|Ŝ|/|S|: 980 d2 optima .7115/.7406/.7741; random .547; C5²=1. Bias-Dichotomy conjecture; symmetry-broken bias-conditioned θ SDP next. Delsarte LP blind (peak .308).
+- **Arithmetic:** D_pc phase-count Delsarte (n2 M11 trace-LP feasible; full count vector not; SAnn violation .002024); e2 integrality 624.30 noninteger; IDel₃ conjecture. LP-opt type point a2=x−1,a3=2x−x².
+- **IT-GAP:** Δ_n(s) no decay; Δ≥c>0 ⇒ Θ<θ via coupling-constant. Topology: Lefschetz/homology invariants; H₃(Ind C7²)=3·1+5good+6bad (dim 267), homology not in degree 3 (β1–3=0, odd≥5). History: Shannon Thm1 full min=7/2; n=1 LP opt; Gauss-period composition. Science: bubble no exact match; C7bar α=2,4,8; Bragg.
+- **Phase 1 candidates:** R-column tests (bias-conditioned SDP, n-uniform out-of-Z bound, flat-extension/3-point); IDel/D_pc n=3; IT-GAP proof; θ-rank; topology.
