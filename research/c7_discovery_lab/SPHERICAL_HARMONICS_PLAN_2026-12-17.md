@@ -97,3 +97,10 @@ Next required computation: a symmetry-reduced orbit SDP (using B3 blocks) for n=
 - Built the exact orbit quotient: B3 has 1278 pair orbits on the 317 non-neighbor+0 set; unioning with 46,013 generated shift equalities (duplicates from both orders) leaves **563 component variables**. n=2 after the same reduction has 73 variables and solves to **10.25944822** (reproduces 10.25944758 within optimal_inaccurate).
 - At n=3, the orbit quotient has only 563 variables and 3452 deduped constraints, but the 317×317 PSD cone in CVXPY still OOM-killed the process before status (no value). So orbit reduction alone does not make the 317-block SDP fit.
 - Next required: full block diagonalization by B3 irreps (and/or direct conic solver) to decompose the 317 block into smaller PSD blocks. Without that the n=3 evaluation remains uncomputed.
+
+
+## B3 isotypic block-diagonal n=3 3-point SDP — result
+
+- Built B3's 10 isotypic projectors via its class algebra; 317-dim permutation rep splits into blocks of dims [1,66,36,4,51,36,16,81,9,17]. Replaced the 317×317 PSD constraint by these 10 blocks.
+- n=2 validation: 73 orbit variables, value **10.259447586** (status optimal) — exact match to Cycle37.
+- n=3: 563 orbit variables, **value 35.1275096197**, cube-root **3.2750338**, CLARABEL status `optimal_inaccurate` after 31 iterations (34s); no SCS cross-check yet. Compare α3=33, θ³=36.5173, Θ-lower cube≈34.61. So this is a first finite n=3 Bachoc–Vallentin value, above the known lower cube; not a corridor move.
