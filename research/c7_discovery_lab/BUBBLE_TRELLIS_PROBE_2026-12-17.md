@@ -10,6 +10,6 @@ Recommendation from 2026-12-17: use the six relative offsets around x as six ton
 
 ## Reading
 
-The direct Beat-theta-free interpretation of Bell 2-of6 in a trellis is exactly the already-known J(6,2). That graph is theta-tight in both the graph and its complement. So the bubble-trellis proposal needs a *non-translation-invariant state* (a memory that tracks deferred chord conflicts). The one obvious memory (stay inside the chosen chord) gives <1.81. A new state-splitting design is therefore the next needed object.
+The direct Beat-theta-free interpretation of Bell 2-of6 in a trellis is exactly the already-known J(6,2). That graph is theta-tight in both the graph and its complement. So the bubble-trellis proposal needs a *non-translation-invariant state* (a memory that tracks deferred chord conflicts). The one obvious memory (stay inside the chosen chord) has rho 2. A new state-splitting design is therefore the next needed object.
 
 Checks: `checks/bubble_trellis_channel_check.py`.
