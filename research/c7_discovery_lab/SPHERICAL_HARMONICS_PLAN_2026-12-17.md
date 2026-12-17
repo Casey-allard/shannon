@@ -90,3 +90,10 @@ Next required computation: a symmetry-reduced orbit SDP (using B3 blocks) for n=
 - 4 views, degree2: global min/max overlap remains (adj 0.796–3.369; nonadj 1.362–3.993), but nearest-neighbour adjacency hit becomes 100% (3 views:98.8%).
 - Degree3 with 3 views: 98.5% NN adjacency, still overlap. 4 views degree3:99.7%.
 - So adding a view improves nearest-neighbour association but does not produce separability; no threshold certificate or spectral bound yet.
+
+
+## B3+shift orbit-reduced n=3 3-point SDP (attempt)
+
+- Built the exact orbit quotient: B3 has 1278 pair orbits on the 317 non-neighbor+0 set; unioning with 46,013 generated shift equalities (duplicates from both orders) leaves **563 component variables**. n=2 after the same reduction has 73 variables and solves to **10.25944822** (reproduces 10.25944758 within optimal_inaccurate).
+- At n=3, the orbit quotient has only 563 variables and 3452 deduped constraints, but the 317×317 PSD cone in CVXPY still OOM-killed the process before status (no value). So orbit reduction alone does not make the 317-block SDP fit.
+- Next required: full block diagonalization by B3 irreps (and/or direct conic solver) to decompose the 317 block into smaller PSD blocks. Without that the n=3 evaluation remains uncomputed.
