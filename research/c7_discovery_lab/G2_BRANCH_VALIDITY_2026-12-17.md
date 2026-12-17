@@ -27,3 +27,10 @@ Status: branch validity is essentially closed except the tiny s* bracket and the
 - Exact Sturm positivity on [h, 0.60] for S20: 0 bad.
 - Using the midpoint as endpoint falsely converted u48's root to a boundary count=1; using the isolated l<h endpoints removes it.
 - Thus branch validity is proved on [0.555,l]∪[h,0.60], plus the convex endpoint u1 and the tiny interval between l,h where the unique u48 root lies (the branch transition; signs on both sides are known). Residual bookkeeping: explicitly state the [u1,0.555] segment with endpoint-zero and the transition argument.
+
+
+## First global-optimality probes after branch validity (negative shortcuts)
+
+- Candidate p is not product: its 7×7 matrix has eigenvalues down to −0.140 and up to .171 at s=.60 (rank not1).
+- Support/outside Schur route: A_SS=Q_SS−mJ has eigmin≈0 (p direction), eigmax2.73; on tangent H=1−perp its eigmin≈4e−16. Q_SS Schur complement on outside has eigmin −2.116 → not PSD. No immediate small-copositive reduction from the natural block.
+- So G2 still needs the full copositive certificate; next = exploitable SPN/Γ3 or low-rank spectral copositive search.
