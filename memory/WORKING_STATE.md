@@ -534,3 +534,5 @@ Synthesis: research/operation_c7_crash/PHASE5_SYNTHESIS.md. Corridor unchanged.
 - **ANOVA was false**; corrected identity; δ≤2Var(h)⇒CS⇒LC survives. n=1 transition at φ^-1=.61803; P1-value holds .62; conditional bound 3.30570.
 - θ-rank: 65 isotypic blocks, max 15444²; τ3 still blocked. Mechanism MH-1 exchangeable local-limit consistency (needs E5 Λ def).
 - After P1 death: LC proof (non-product minimisers), G2 (K2 gap 1.35e−4), SP all-n (new Δ3), θ-rank, new mechanism.
+
+**Phase 5 erratum (red-team5 addendum, 00:20):** P1 is ALSO false at .62 via the n=3 33-code branch (.028978109 < block .029098808); the earlier "P1 value holds at .62 / LC may extend to 1/φ" was block-branch-only and is withdrawn. P1 fails on (.595688,1]. At .60 code-branch Φ₃=3.18, Θ₃=.097, CS=2.67; Δ₃(.60)=.132092 ⇒ P3 Θ≤3.31075 / interval 3.31040.
