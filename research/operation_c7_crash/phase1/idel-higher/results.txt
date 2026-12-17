@@ -1,0 +1,45 @@
+OPERATION C7 CRASH — phase1 / idel-higher — raw results log summary (wick, CPU, no commits)
+====================================================================================================
+
+A. D_pc(7,2) (count-profile Delsarte) — exact finite search
+  T_11: 12376 count compositions -> 854 distinct Galois triples (exact e-coord vectors).
+  T_10: 8008 -> 578.
+  CP-SAT (p1_cpsat_pc2.py): M=11 INFEASIBLE 354.2 s; M=10 FEASIBLE 3.7 s.
+  conv(T_11) LP (p1_convrelax.py): infeasible, min max-violation t*=0.324752; M=10 t*=-0.806704.
+  Sum rule a(0)=1: 2 sum_j a_j = M-1 (equiv sum_{xi != 0} Nhat = 49M - M^2 = 418 for M=11).
+  Without sum rule: M=11 zero-equation feasibility is FEASIBLE (1.2 s) -> sum rule is essential.
+  10-code for M=10 validates the CP-SAT equations exactly (p1_check_mulmat.py).
+  => D_pc(7,2)=10=alpha(C7^2).
+
+B. e-integrality at n=2, M=11
+  Trace MILP with sum rule (p1_trace_milp.py): feasible (no positivity); T=[34,13,6,13,20,48,48,27],
+  Q=[27,21,19,21,23,31,31,25]; zero conjugates; e2 nonint (368.79, 272.05, 0.52, ...).
+  + positivity Nhat >= 0.018786: INFEASIBLE (HiGHS)   [threshold scan p1_eps.py:
+     feasible eps<=0.005, infeasible eps>=0.01].
+  e1 restricted to the 30 realisable trace values: FEASIBLE (p1_e1set.py); e2 still nonint.
+  e1,e2,e3 integrality penalty search (p1_eint_opt.py): best sum sin^2 = 1.24 (not zero).
+  T-fixed face: e3 penalty -> 1e-23, e2 penalty -> 1.415 (p1_face_pen.py); targeted e2 search best resid 0.161.
+  => e1 quantisation does not kill; e2/e3 integrality unresolved (numerical hint against).
+
+C. D_int(7,3) and D_int^>=(7,3)
+  LP floor: theta^3=36.517283 -> D_int <= 36.
+  B3-symmetric integer solutions (p2_sym.py):
+    f34 (C=34, eq, sum=1156=C^2, min Nhat=0.029212): [34,0,12,1,0,4,3,6,2,5,0,3,3,4,4,2,4,2,5,2]
+    f35 (C=35, eq, sum=1225=C^2, min Nhat=0.064129): [35,0,11,6,0,6,1,6,3,2,0,2,3,4,5,4,6,1,4,4]
+    type order: (0,0,0),(0,0,1),(0,0,2),(0,0,3),(0,1,1),(0,1,2),(0,1,3),(0,2,2),(0,2,3),(0,3,3),
+                (1,1,1),(1,1,2),(1,1,3),(1,2,2),(1,2,3),(1,3,3),(2,2,2),(2,2,3),(2,3,3),(3,3,3)
+    C=36 B3-symmetric: INFEASIBLE (eq and ge).
+  Independent 343-point verification p2_verify.py.
+  => 35 <= D_int(7,3) <= 36 ; 35 <= D_int^>=(7,3) <= 36.  (Phase-0 {33,34} claim is wrong.)
+  subgroup C=36 tests (p2_sub.py, eq, time limit 120s each):
+    S3-all infeasible, S3-even infeasible, S3-id timeout; C3-all infeasible, C3-even timeout, C3-id timeout.
+    (further groups see p2_sub.log)
+  C=36 lift MILP from f35 (p2_lift36.py): see lift36.log.
+
+D. IDel3 pretest (p3_idel3_lp.py)
+  9976 pair orbits (2102 zero, 7874 nonzero); 976 equations; LP over real N,N3 with N sum rule.
+  M=34 FEASIBLE, 35 FEASIBLE, 36 FEASIBLE, 37 INFEASIBLE => LP value 36 = floor(theta^3).
+  (without N sum rule: 37 feasible).
+  Fixed symmetric f34/f35: real N3 completion LP feasible (p3_fixed.py).
+  H-symmetric (H=<B3,S3>, 564 pair orbits, 423 nonzero) integer N3 for f35: INFEASIBLE 0.0s
+  (real LP feasible) (p3_sym_n3.py).
