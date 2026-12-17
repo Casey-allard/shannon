@@ -425,3 +425,15 @@ Full record: `research/socratic_step22_grand_blackboard/` — `ROUND1_SYNTHESIS.
 - One-shot Haemers H(C7)=4; Tracial_NC(C7²)=10.30136962 (corrected). See KILL_LEDGER/HYPOTHESIS_LEDGER.
 
 **Next:** read n4 result when it lands (verify feasibility first); then θ-ceiling d=4/exact; mixed-LM L_int; char-7 M2.
+
+
+## 2026-12-16 (Round 6, while n=4 solvers run) — archive/external/cross-track synthesis
+
+Full: `research/socratic_step22_grand_blackboard/ROUND6_SYNTHESIS.md`. Corridor unchanged; CLARABEL n=4 (PID 1034847, 2.5h) + tight SCS (PID 1343045) still running (no valid value).
+
+- **CT-A [Proved+Num]:** DNN-θ ceiling for mixed-LM — Z=X^{⊗d}/θ^d dual-feasible, λ_DNN(M_{d,k})≤θ^{−d} ∀d,k; "one cone, three ceilings". DNN cannot certify LM gain.
+- **Archive:** α(U_lowe_K6)≤370 (was 377; Track-M θ∈[370.2877,370.3533]); K7≤373, K8≤377. **ILas₂ door** executed: C7³ Las₂⁺ near-optimum violates integrality (371/406 moments in (0,1/343)); ILas₂(C7²)=10, ILas₂(C7³)≤34, C7⁴≤116. Tracial n4 gates max(108,TN2²=106.118,3TN3=105.731)≤TN4≤121.152193. θ-ceiling d4 via 35-type eigenmatrix; char7 n2 bracket [89/8,12.2458]; old mixed-LM bound.
+- **W6-1 [Idea]:** Li 2612.15316 O(G), O_p(G) entanglement-assisted spectral point: Θ(C7)≤Θ*≤O(C7). O(C7)<θ open; cheap Hermitian fits fail (5.8/5.7/5.5); live target full indefinite-S SDP (7×7). Meiburg route refuted.
+- **Ledger:** Tracial_NC supermultiplicative ⇒ L_NC≥3.278639; TN4 diagnostic only; A12 fails LM; A1 false in general after Li.
+
+Next: ILas₂(C7³)∈{33,34}; Li O(C7) SDP; θ-ceiling d4; tracial n4 when it lands; α(U_lowe_K6) 367..370.
