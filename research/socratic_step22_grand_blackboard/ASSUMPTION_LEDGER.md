@@ -23,3 +23,18 @@ State: RAISED. Everyone: state which assumption you break; the lead updates this
 
 ## Already-sealed facts (do not re-attack)
 See `../socratic_step21_breakthrough/STATE_SYNTHESIS.md` §3 and `../socratic_step21_breakthrough/STEP21_SYNTHESIS.md` §1; KILL_LEDGER.md.
+
+---
+
+## 2026-12-17 — C7 DISCOVERY LAB assumption additions (lead)
+
+- **DL-A37** fixed-level Lasserre: `L_t=lim_n Las_t(C7^n)^{1/n}=θ` for every fixed t is Conj L∞, not a theorem (L₂≥3.27208497; τ(2)=3 numeric).
+- **DL-A38** θ-ceiling: d≥5 and all-d are untested; even all-d bounds only scalar-profile families.
+- **DL-A39** Q-ψ strength-blindness: only d≤12 numeric; d≥13 untested.
+- **DL-A40** SDPI/entropy-power not executed (H22-011).
+- **DL-A41** uniform ∈ S(G) holds for vertex-transitive only (not every H; P3 counterexample) — T-01 proof corrected.
+- **DL-A42** NonPerron excludes only a single finite automaton exactly attaining θ; Fekete sequences are not excluded. (H6)
+- **DL-A43** FI-4 weighted-theta form FSθ is numerically false (T-07); FI-4 requires code-aware realizability.
+- **DL-A44** symmetry-lossless is false for the mixed-LM QP (A31) and untested for LC minimisers / θ-ceiling.
+- **DL-A45** MH-1 vacuous: uniform^k∈P_k consistent, so block-local local-limit consistency has no content; a new condition must beat uniform^k.
+- **DL-A46** `uniform∈S(H) for every H` false; P3 counterexample; use vertex-transitivity.

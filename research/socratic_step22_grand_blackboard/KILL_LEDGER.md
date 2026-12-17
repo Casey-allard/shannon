@@ -56,3 +56,14 @@ Earlier entries: K22-01..K22-07 in the pre-Round-1 kill ledger (Q-ψ strength-bl
 - K22-49 α(U_lowe_K6) 377.. bound corrected to ≤370 (floor of Track-M theta); old CP-SAT [367,377] stale.
 
 - K22-50 Tracial_NC≤θ^n ceiling is NOT proved (retract ROUND5_TRAcial.md:41; only n≤3 observed): cannot be used as an n=4 gate. CLARABEL NumericalError + SCS infeasible; feasible point 121.130202 (root 3.31752) exists just below θ⁴; TN4 vs θ⁴ open.
+
+
+---
+
+## 2026-12-17 — C7 DISCOVERY LAB kills (details: research/c7_discovery_lab/KILL_LOG.md, TEST_LOG.md)
+
+- **K-DL-01 MH-1 EXCH-θ VACUOUS [Proved]** q_k=uniform^{⊗k}∈P_k is consistent all k (vertex-transitive); no finite-k infeasibility can prove Θ<θ. Evidence T-01; independent confirmations.
+- **K-DL-02 CSB (field-probability FP-1) [Num refuted]** pointwise conditional self-bounding fails at n=5 plateaus and n=3 33-code .60/.62 (T-02). Averaged LC identity survives.
+- **K-DL-03 FSθ weighted-theta Shearer [Num, SCS]** false at n=2 (5/12) and n=3 (2/2); natural FI-4 proof dead; code-aware Λ-Shearer defect remains (T-07).
+- **K-DL-04** CNA/conditional real-rooting false; height/norm gap exponent 3.65 vs 1.20; annealed PL; Arikan list bound; FC-2/FC-3; TC-1/TC-4; FTC-3; NT-2 etc. See lab KILL_LOG.
+- **Corrects earlier record:** 'uniform∈S(H) for every H' false (P3), vertex-transitive only; n=4 FI-4 pair cover alpha=1/3 not 1/2; NT-1 Fourier inversion factor M; AG-1 25/172 are B1 local alphabets, not level-3 vars; FP-2 threshold Φ≥E not E/n.

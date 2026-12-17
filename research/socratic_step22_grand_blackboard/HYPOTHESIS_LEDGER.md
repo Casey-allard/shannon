@@ -93,3 +93,16 @@ States: raised → tested → survived/refuted → promoted. Round 1 seats: 8/8 
 - CLARABEL NumericalError 124.286 invalid (M −0.00643, L −0.00389); tight SCS 121.234920 invalid (block mineig −7.188e−5, eq 3.1e−8, minrho2 5.86e−6); its dual is only approximate (b^Ty=121.234297, block eigmin −1.5e−13, ||A^Ty+c||₂=0.0432) → not certified.
 - NEW valid feasible point 121.130202 (r7_penalty.py; φ=5e−33; block mineig −7e−17; eq 0; minrho2 5.55e−6) ⇒ Tracial_NC(C7⁴) ≥ 121.130202 (was 108), a4 ≥ 3.3175166. θ⁴=121.152193 lies between this and the SCS heuristic 121.2349 ⇒ TN4 vs θ⁴ OPEN.
 - H22-012: solvers ended without a valid SDP value; lower bound 121.1302; the 118.8–119.1 extrapolation is refuted. See wave1/rep_tracial_quantum/ROUND7_TRAcial.md.
+
+
+---
+
+## 2026-12-17 — C7 DISCOVERY LAB (lead; see research/c7_discovery_lab/)
+
+- **H-DL-01 (CJ-1/FP-2′, best bet) [Conjecture]** all-n response–Dirichlet LC budget: for every KKT minimiser, C₁=2Var_p(h)+E−Var_q(r)≥0 (equiv. Φ_n≥E_q[a]); with SP ⇒ Θ<θ via (P3). T-04 passes at 10 Phase-5 rows and n=3 33-code .60/.62. n=2 exact Sturm/SOS certificate for C₁ still open (T-08 target fixed).
+- **H-DL-02 (FI-4) [Conjecture]** fractional-cover block-Marton log|C|≤Σ_j α_j Λ_{B_j}(q_j). T-03 corrected uniform-code passes (+.034898), 108-code n=4 α=1/3 passes (+.108763). Natural weighted-theta Shearer route FSθ numerically false (T-07); missing code-aware Λ-Shearer defect. θ-strength only.
+- **H-DL-03 (NT-1) [Idea]** Hasse-norm relaxation D_HN; first n=2 test partial (face dim 8, HN LP feasible at M=11, no admissible point, local test unvalidated).
+- **H-DL-04 (FS-1) [Idea]** polynomial cohomomorphism + connectedness; recovered degree-2 relations do not isolate θ; degree≤6 isolator must be divisible by mθ; degree-3 candidate = Θ=θ.
+- **H-DL-05 (AG-1) [Idea]** level-3 type-limit SDP; n=3 pair-type calibration = θ³ closed; actual 15,444-state level-3 value open.
+- **H-DL-06 (next tier)** FC-1 K-flat design, AG-2 Box-θ, FTC-2 CG closure, AG-3 exchangeable θ-design, FTC-1 symmetric SOS, NT-3 L_pc, FHW-4 gap-graph cohomomorphism. See TOURNAMENT.md.
+- **Negatives recorded in lab KILL_LOG:** MH-1 vacuous (T-01), CSB false (T-02), FSθ false (T-07), CNA/conditional real-rooting false, height-gap exponent, annealed PL, Arikan, FC-2/FC-3, topology TC-1/TC-4, etc.
