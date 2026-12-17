@@ -75,3 +75,11 @@ Next required computation: a symmetry-reduced orbit SDP (using B3 blocks) for n=
 - The natural anti-periodic/twisted C14 analogue was already closed in socratic_step22 geometry_fourier ROUND5: τ-invariant theta on C14=7; quotient-consistent SDP returns 2θ(C7); twisted Fourier modes are orthogonal to τ-invariant indicator vectors. No non-vacuous linear/SDP formulation remains.
 - Thus a 'triality-covariant coupling' would require a non-abelian structure not present as a graph automorphism of C7^n. I did not find a canonical such map; this line is on hold.
 - Next recommendation: direction 3 (degree-2 harmonic Gram test for the 33-code) and then return to C1 if it is only a dimension coincidence.
+
+
+## Three H4-projected views triangulation test
+
+- Used the Cycle37 E8→H4 Elser–Sloane 4×8 projection P (rows [1,φ]/sqrt(1+φ²) in coordinate pairs) and three coordinate-permuted views (identity, [0,2,4,6,1,3,5,7], [0,3,6,1,4,7,2,5]) as the three H4 projections. Embedding of Z7³: six Fourier (cos/sin) coords plus two constants → R8.
+- Degree-2 polynomial features per 4D view: 1+4+10=15 (rank14 after sphere relation); three views=45 columns, rank40. Every one of the 343 words has a unique feature row; even ONE view is injective (343/343). So three-view degree-2 spherical moments easily triangulate positions — the triangulation is not the bottleneck.
+- Adjacency is NOT separated by Euclidean feature distance: adjacent pair distances range 0.558–3.099, nonadjacent 0.784–3.496 (overlap). Medians differ (1.560 vs 2.816) but no threshold/certificate follows.
+- Thus the triangulation idea passes injectivity trivially but gives no immediate code bound. Need a non-Euclidean/phase/chiral step to make adjacency a low-degree harmonic condition.
