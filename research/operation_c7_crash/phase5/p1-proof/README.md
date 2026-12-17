@@ -15,12 +15,13 @@
 2. **[Numerical] The true P1 boundary is s_c ≈ .5956882059** (bisection bracket [.595688204765, .595688207150]).
    Below it the block branch is lower; above it the 33-code branch is lower. Since s_c < .60, the whole [u₁,.60]
    window recorded in Phases 1–4 **is not a P1 window**.
-3. **[Proved] The record's "P1 fails at s=.62" is an artefact of a stale n=1 minimiser.** n=1 has a first-order
-   transition at s=φ⁻¹=(√5−1)/2=.6180339887: for s∈[u₁,φ⁻¹] the optimal support is the 5-set {1,2,3,4,6} with
-   m₁=(1+s−s²)/(5−s−s²); for s∈[φ⁻¹,1] it is the 4-set {0,1,3,5} with m₁=(1+s)/(2(2+s)). At .62 the true
-   m₁=.3091603053, so m₁m₂=.029098808007 = the stored p3 value to 1e−15 (and Δ₃=(Δ₁+2Δ₂)/3 with the corrected
-   Δ₁=.184132). P1 value equality therefore HOLDS at .62; the grid's p1_0.620000 is the stale 5-set branch
-   (m₁=.309240164).
+3. **[Proved] The record's .62 argument used a stale n=1 minimiser (its conclusion is nevertheless true).**
+   n=1 has a first-order transition at s=φ⁻¹=(√5−1)/2=.6180339887: for s∈[u₁,φ⁻¹] the optimal support is the
+   5-set {1,2,3,4,6} with m₁=(1+s−s²)/(5−s−s²); for s∈[φ⁻¹,1] it is the 4-set {0,1,3,5} with
+   m₁=(1+s)/(2(2+s)). At .62 the true m₁=.3091603053, so m₁m₂=.029098808007 = the stored p3 value to 1e−15
+   (and Δ₃=(Δ₁+2Δ₂)/3 with the corrected Δ₁=.184132): that stored point is NOT a P1 counterexample. P1 still
+   fails at .62, because the 33-code branch gives .028978109 < .029098808 (row s=.62, §2). The grid's
+   p1_0.620000 is the stale 5-set branch (m₁=.309240164).
 4. **[Numerical] No LC counterexample is produced.** Slopes of log m₃ along the new branch stay decreasing
    (.60→.70). But Δ₃(.60) at the new point is **.13209** (H=3.95046), not the P1 value .23120, so the
    Phase-1–4 IT-GAP floor at .60 (c=.1815, Δ₃=.2312) does not survive: observed floor at .60 is .1321.
@@ -41,7 +42,7 @@ over supports), on a 100-pt grid over [u₁,1], gives exactly two phases plus a 
 The two m₁'s are equal iff s³−2s+1=0 ⇔ s=φ⁻¹ in [0,1] (exact algebra). At .62 exhaustive search gives
 m₁=.309160305 (support {0,1,3,5}, H₁=1.358027, Δ₁=.184132); the stored p1(.62) has m₁=.309240164.
 Check: m₂(.62)=.094122070344, m₁m₂=.029098808007 = stored p3(.62) value; the stored p3 is a KKT point of the
-same value but not a product (so 'P1' here is value equality, not product-minimiser equality).
+same value but not a product. (It is not optimal: the 33-code branch gives .028978109 at .62, §2.)
 
 ## 2. A 33-code branch beats the block at s=.60 [Numerical]
 
@@ -62,7 +63,9 @@ all rows converged (KKT as below):
 
 At .60: Σp=1, p≥0, nnz 66, all 33 code points still in the support; on-support max|W³p−v|=4.05e−11;
 min off-support (W³p−v)=5.71e−5; min eig of the 66×66 support Hessian W³_S is .046036 (>0). So it is a strict
-KKT local minimum. Independent dense check (343×343) reproduces v=.028604639494582744.
+KKT local minimum. Independent dense check (343×343) reproduces v=.028604639494582744; red-team5 independently
+reproduced KKT/eig/value and reported Φ₃=3.1798, Θ₃=.0972, CS=2.67, Δ₃=.132092 (also verified the .62 branch
+value .028978109 < .029098808, eigmin .03118, off-slack 8.29e−5).
 Boundary: bisection between .59 and .60 (FISTA continuation of both branches) gives
 s_c=.5956882059 (bracket .595688204765–.595688207150); at .595 code−block=+2.8e−6, at .5975 −7.66e−6.
 
@@ -77,10 +80,11 @@ Namely: m₃(.60) ≤ .02860463949 < m₁(.60)·m₂^cand(.60)=.02862345718.
 - If m₂*(.60) < .09319576 then this point is consistent with P1; the K2 lower bound .09312228 does not exclude
   that. So the unconditional statement is: there is an explicit strict KKT point strictly below the candidate
   block value, and the recorded 'P1 on [u₁,.60]' has no support.
-- [Proved] Record corrections: 'P1 fails at .62' is invalid (stale n=1); 'P1 n≤7, s≤.60 no counterexample' is
-  invalid (random starts miss the 33-code basin: 30 random Dirichlet FISTA starts at s=1 all returned 1/30,
-  not 1/33); 'Δ₃(.60)=.2312', 'min_{n≤4}Δ_n(.60)=.181535' are unsupported (new Δ₃=.13209); P1⇒LC cannot be
-  used on [u₁,.60].
+- [Proved] Record corrections: the .62 argument (stale n=1; blamed stored p3=.0290988, which equals the
+  corrected block m₁m₂) is invalid, but P1 does fail at .62 via the 33-code branch (.028978109 < .029098808);
+  'P1 n≤7, s≤.60 no counterexample' is invalid (random starts miss the 33-code basin: 30 random Dirichlet
+  FISTA starts at s=1 all returned 1/30, not 1/33); 'Δ₃(.60)=.2312', 'min_{n≤4}Δ_n(.60)=.181535' are
+  unsupported (new Δ₃=.13209); P1⇒LC cannot be used on [u₁,.60].
 - [Numerical] The P1 window shrinks to at most [u₁,.5956882] (assuming candidate m₂); the boundary is a
   first-order branch crossing (see §4).
 
