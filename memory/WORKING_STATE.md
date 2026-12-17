@@ -491,3 +491,6 @@ Synthesis: research/operation_c7_crash/PHASE1_SYNTHESIS.md. Corridor unchanged.
 - **Arithmetic:** D_pc(7,2)=10 proved (CP-SAT over 854 Galois triples; 11 infeasible 354 s). **D_int(7,3)∈{35,36} not {33,34}** (B3-sym f34,f35 exist; C=36 sym infeasible). e1 feasible at 11; binding = trace integrality + positivity N̂≥.018786. IDel3 real 3pt LP=36; integer N3 only. Tooth ≤1.
 - **IT-GAP repaired:** Phase-0 implication false; P1 interval / P2 integrated / P3 log-concavity; entropy-energy is tautology; n4=p2⊗p2; Δ4=Δ2; missing log-concavity (numerical n≤4).
 - Live: bias-conditioned stability; entropy-gap; D_pc(7,3)/θ-rank; topology; mixed-LM.
+
+
+**Live background (2026-12-16 22:00):** PID 2043980 topologist probe5_betti.py (Ind C7² β5 boundary, 34 min); PID 2174574 p2_lift36.py (D_int(7,3)=36 MILP lift, 9 min). Logs snapshotted; future writes uncommitted until next checkpoint.
