@@ -455,3 +455,18 @@ Next: ILas₂(C7³)∈{33,34}; Li O(C7) SDP; θ-ceiling d4; tracial n4 when it l
 - **TN4 vs θ⁴ is OPEN:** 121.130202 ≤ TN4 ≤ ?; SCS heuristic 121.234920 (+0.0827 above θ⁴), dual heuristic 121.234297; θ⁴=121.152193 lies inside. If TN4>θ⁴ then a₄>θ ⇒ L_NC=sup aₙ≥θ ⇒ the tracial route cannot prove Θ<θ. Data point that way (a₄≈θ).
 - Repair attempts (convex combo with 108-code moment, cutting-plane LP, penalty continuation) failed; CLARABEL rescaling recommendations in ROUND7_TRAcial.md §5.
 - Files: wave1/rep_tracial_quantum/ROUND7_TRAcial.md + r7_*.py/.log/.npy (commit follows).
+
+
+## 2026-12-16 (Step 23) — Grand Convocation (8 fields): synthesis
+
+Full: `research/socratic_step23_convocation/STEP23_SYNTHESIS.md` + seat READMEs. Corridor unchanged.
+
+- **θ-ceiling d=4 certified [Num]**: 35-type LP=θ⁴; 2-vertex DNN (λ .9246/.0754; P eigmin −2.8e−12, residual 2.7e−12); 1500 Dirichlet q min 141.23. d=4 wall refuted.
+- **Number theory: Integral Delsarte (IDel)** [Num]: integer autocorrelation N(d). D_int(7,2)=10=α (LP floor 11; |C|=11 integer-infeasible). ILas₂(C7ⁿ)≤D_int(7,n) [Proved]. D_int(7,3)∈{33,34} open. Only live arithmetic door = integrality gap; valuation/height spectral points refuted.
+- **Tracial n=4:** raise 121.130202 → **121.14885761** (a₄=3.317644371; 99.9972% θ⁴; deficit 3.34e−3) via x0-homotopy; valid. TN4 vs θ⁴ open.
+- **AG-1 θ-rank lemma [Proved]**: τ(C7ⁿ)≤T infinitely often ⇒ Θ=L_T; uniform θ-rank bound ⇒ Θ=θ; any Θ<θ proof forces τ(n)→∞. τ=(2,3,≥3,≥3). Flat extension n=1. **O(C7)≤4** valid witness (4-dim orth rep); conflict with Step-37 F-O (O_p locked 3.5) to resolve.
+- **Proof architect:** (E′) proved by tensor ⇒ mixed-LM needs (L_int) alone; but affineness is identity not bound (need all-d UB); Θ_lo>3.278704 falsifier FALSE as stated; (L_int) d=7 cliff Ψ76≥4026.3 vs 3786.6; Li block trace-norm ansatz=7; ILas₂ diagnostic only; char7 n3 no rise.
+- **Probabilist:** coupling-constant Λ_n=(ϑ/7)(2u₁−Q_n); Q₂=.70052055, Λ₂=.19403411; conjecture P1 block-product saturation; P2 s_c≥.60856.
+- **Combinatorics:** Bragg/hyperplane condensation; 980 d2 optima: #max lines 1 vs 2 splits sumset-29 vs -31.
+- **Conjecturer:** Branch B .65 vs A .35; θ .35, affine .05, unnamed alg .20, non-closed .40.
+- **Next:** IDel/ILas₂(C7³) ∈{33,34}; θ-rank programme; Li O(C7) SDP; mixed-LM (L_int) d7; coupling-constant P1; exact θ-ceiling rational; char7 M2.
