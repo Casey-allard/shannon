@@ -24,3 +24,10 @@ The Stage17 catalytic theorem permits (E\in\mathcal{I}(\bar H\boxtimes C_7\boxti
 ## Where this leaves the attempt
 
 Direct small chord-debt attachments to the 34-state trellis are exhausted. The only new viable target is the **J(6,2)-catalytic automaton**: the size-45 independent set exists but is spectrally weak. Next computation is a Perron-reweighted CP-SAT: maximise (u^T M_E v) to find a size-49 (or balanced) independent set; a 15-state set with 49 edges would have average row 3.267 and can reach the desired 3.25884+ if balanced.
+
+## Perron-reweighted CP-SAT follow-up (same day)
+
+- Built the linear objective (u^T M_E v) from the leading left/right Perron eigenvectors of the 45-edge set and solved the weighted independent-set CP-SAT in the 1575-vertex conflict graph. Status **OPTIMAL for the weighted objective** (objective 37626, 191 s), returned a 45-edge set with **rho = 3.0 exactly**, row sums `[0,0,6,0,3,0,6,0,3,6,0,3,6,9,3]`.
+- The reweighted LP did not move off the vertex-transitive baseline 3|V(H)|=45; the result is consistent with catalytic rigidity of this J(6,2) candidate. Files: `checks/bubble_catalytic_J62_perron.py`, `.log`, `bubble_catalytic_J62_perron_result.json`.
+- Next Bell-family catalyst: delete/flag one J(6,2) state or use a lift of J rather than the full vertex-transitive graph; the full J appears stuck at rho3.
+
