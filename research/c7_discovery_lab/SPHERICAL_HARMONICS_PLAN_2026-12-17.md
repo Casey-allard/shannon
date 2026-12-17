@@ -50,5 +50,13 @@ Next required computation: a symmetry-reduced orbit SDP (using B3 blocks) for n=
 - n=3 shift-only has 40759 equalities. Launched in background; after 10.6 min it reached **55.8 GB RSS** (state D) before solving. Killed at the memory safety boundary; no value produced.
 - B3 symmetry reduction sizing for n=3: 316 nonneighbours; B3-invariant matrix space has only **16 vertex orbits and 1245 pair orbits (~1261 variables)** versus ~50k pair variables. Next: build the orbit quotient SDP with a PSD constraint (or block-diagonalize B3 irreps) so n=3 can run within memory.
 
+## Spinor / chirality check (start)
+
+- Lifted order-7 SO(8) rotations to Spin(8) and computed the 8_s/8_c character decompositions under C7.
+- For the natural 7-cycle-coordinate subgroup (three rotation planes + one zero-angle plane), 8_s and 8_c have identical C7 character decompositions — chirality is invisible there.
+- For order-7 rotations using all four planes (e.g. angle multiplicities (1,1,2,0)) the two chiral spinor characters differ. So a chiral distinction is available for some Spin(8) embedding types, but not the naive coordinate-cycle one.
+- This is only a representation check; no spinorial moment SDP has been built yet. The next step is to choose an all-four-plane order-7 subgroup and build the n=2 spinor-valued moment matrix.
+
+
 
 
