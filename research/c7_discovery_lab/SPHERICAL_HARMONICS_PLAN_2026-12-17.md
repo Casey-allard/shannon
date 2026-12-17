@@ -67,3 +67,11 @@ Next required computation: a symmetry-reduced orbit SDP (using B3 blocks) for n=
 
 
 
+
+
+## Triality-covariant coupling: obstruction found
+
+- Any C7-equivariant spinor-valued moment construction is a direct sum of 1D C7-character blocks (C7 abelian); triality only permutes multiplicity spaces. No new C7-invariant contraction follows. For the natural 7-cycle action 8v,8s,8c have identical character multiset; all-four-plane types differ only in character multiplicities.
+- The natural anti-periodic/twisted C14 analogue was already closed in socratic_step22 geometry_fourier ROUND5: τ-invariant theta on C14=7; quotient-consistent SDP returns 2θ(C7); twisted Fourier modes are orthogonal to τ-invariant indicator vectors. No non-vacuous linear/SDP formulation remains.
+- Thus a 'triality-covariant coupling' would require a non-abelian structure not present as a graph automorphism of C7^n. I did not find a canonical such map; this line is on hold.
+- Next recommendation: direction 3 (degree-2 harmonic Gram test for the 33-code) and then return to C1 if it is only a dimension coincidence.
