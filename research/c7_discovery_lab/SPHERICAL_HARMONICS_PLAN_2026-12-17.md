@@ -83,3 +83,10 @@ Next required computation: a symmetry-reduced orbit SDP (using B3 blocks) for n=
 - Degree-2 polynomial features per 4D view: 1+4+10=15 (rank14 after sphere relation); three views=45 columns, rank40. Every one of the 343 words has a unique feature row; even ONE view is injective (343/343). So three-view degree-2 spherical moments easily triangulate positions — the triangulation is not the bottleneck.
 - Adjacency is NOT separated by Euclidean feature distance: adjacent pair distances range 0.558–3.099, nonadjacent 0.784–3.496 (overlap). Medians differ (1.560 vs 2.816) but no threshold/certificate follows.
 - Thus the triangulation idea passes injectivity trivially but gives no immediate code bound. Need a non-Euclidean/phase/chiral step to make adjacency a low-degree harmonic condition.
+
+
+## Add one: fourth H4 view
+
+- 4 views, degree2: global min/max overlap remains (adj 0.796–3.369; nonadj 1.362–3.993), but nearest-neighbour adjacency hit becomes 100% (3 views:98.8%).
+- Degree3 with 3 views: 98.5% NN adjacency, still overlap. 4 views degree3:99.7%.
+- So adding a view improves nearest-neighbour association but does not produce separability; no threshold certificate or spectral bound yet.
