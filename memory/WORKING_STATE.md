@@ -524,3 +524,13 @@ Synthesis: research/operation_c7_crash/PHASE4_SYNTHESIS.md. Corridor unchanged.
 - LC round2: T-LC-5/7 positive; no counterexample; E[Var]≤E false (n5); CS target; P1 unproved.
 - Audit: orientation pre-fix numbers K2′ only; weak-duality direction corrected; conditional constants corrected.
 - Next: stop SOS ladder at K2; focus all-n LC/P1 proof + new mechanism/θ-rank.
+
+
+## 2026-12-17 ~00:12 — OPERATION C₇ CRASH Phase 5: P1 FALSE; LC stands; finite reduction lost
+
+Synthesis: research/operation_c7_crash/PHASE5_SYNTHESIS.md. Corridor unchanged.
+- **P1 block saturation FALSE in [u1,.60]** (n=3 s=.60 strict KKT, support 66, value .02860464 < m1*m2=.02862346; boundary s_c=.5956882). Δ3(.60)=.13209 (old floor .1815 void). Caveat m2*≥.09319576 (K2 lb .09312228).
+- **LC survives**: spectral hierarchy C_m (C1=δ≤2Var(h)); no counterexample; Θ/CS forms; n=5 .62 search none; LC not C7-specific.
+- **ANOVA was false**; corrected identity; δ≤2Var(h)⇒CS⇒LC survives. n=1 transition at φ^-1=.61803; P1-value holds .62; conditional bound 3.30570.
+- θ-rank: 65 isotypic blocks, max 15444²; τ3 still blocked. Mechanism MH-1 exchangeable local-limit consistency (needs E5 Λ def).
+- After P1 death: LC proof (non-product minimisers), G2 (K2 gap 1.35e−4), SP all-n (new Δ3), θ-rank, new mechanism.
