@@ -1,3 +1,6 @@
-# Independent checks
+# Checks
 
-Standalone verifiers for this campaign's claims. A verifier shares no code with the scripts that produced the claim, runs with `python -B -W error`, and uses exact arithmetic or two solvers. Name each one after the claim it checks.
+This campaign is a session design; no agents have been launched and no claims exist to
+verify yet. When the invention-first blackboard runs, every exact or numerical claim it
+produces gets an independent check here before it is promoted. The previous campaign's
+checks are a worked example (`../2026-12-18_pan-math-synthesis/wave2/checks/`).
