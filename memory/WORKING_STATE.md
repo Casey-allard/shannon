@@ -148,3 +148,4 @@ See docs/REASSESSMENT_2026-12-17.md (full review). Corridor unchanged; P1 false;
 ## 2026-12-18 — s-profiles F_n(s) for n = 1, 2, 3 (`research/08_open_exploration/2026-12-18_s-profiles/`)
 
 - F_n(s) = m_n(s)^(−1/n) on [u₁, 1] (37 points). Every curve equals ϑ at u₁ and α(C₇ⁿ)^(1/n) at s = 1; the limit curve sup_n F_n starts at ϑ and ends at Θ (Fekete). n = 3 leads n = 2 from s ≈ 0.575; from s ≈ 0.81 the best n = 3 point found is a maximum 33-word code. Interactive page: https://claude.ai/artifact/B1WAMQwMqTWJT2FStrR5e4 (private). A map only; no corridor movement.
+- Follow-up at s = 0.615 (deepest C1<0 basin, free control C1 = −0.041): constrained below the line (T = 0.0289900), the search bottoms out at C1 = 0.117, so the conjecture holds there too. The below-line minimum falls from 0.180 (s=0.60) to 0.117 (s=0.615), so a crossing at larger s is possible; the F6 window is [u₁, 0.6].

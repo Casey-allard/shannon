@@ -123,12 +123,23 @@ The Wave 6 witness (support 62) and the support-65 point were followed as branch
 
 On [0.5575, 0.6575] the recorded branch is the best point found, to about 1e-17. That covers the G2 window [u₁, 3/5] on this grid, from 0.5575 up. Beyond about s = 0.665 a lower point exists, but that is outside the window. This is numerical support for G2 on a grid, not a proof.
 
+
+## Follow-up: the same test at s = 0.615, where the C1 < 0 basin is deepest (`checks/spc_test_s.py`)
+
+The test was rerun with the same machinery at s = 0.615:
+- **Setup:** m₁ = 0.3086709, m₂ = 0.0939187 (n = 2 branch, global on the grid), so the line is T = 0.0289899833. The pool has 3,228 strict local minimisers, 126 of them below T.
+- **Free control:** the support-62 point re-solved at s = 0.615 sits at C1 = −0.0415, with m above T by 9.8e-5. The support-65 start descends to C1 = −0.0381, also above T.
+- **Constrained below T:** 16 chains with 4 restarts each bottomed out at **C1 = 0.117**. The only negative values in the C1-by-m map are above T.
+
+So the conjecture holds at s = 0.615 too. One trend needs watching: the lowest C1 found below the line falls from 0.180 at s = 0.60 to 0.117 at s = 0.615, so at larger s a below-line point with C1 < 0 may appear. The F6 route needs only the window [u₁, 0.6].
+
 ## Claims
 
 | Claim | Status | Evidence | Independent check | Calibration quartet |
 | :--- | :--- | :--- | :--- | :--- |
 | No strict local minimiser with m ≤ m₁·m₂ and C1 ≤ 0.18 was found at n = 3, s = 3/5 | numerical (an adversarial search; not a proof) | `checks/spc_test2.py` | the same search reaches C1 < 0 above the line (control) | n/a |
 | Along the whole C1 < 0 basin (support-62 branch, s ∈ [0.590, 0.6175]) the branch stays 1.0–1.25e-4 above m₁(s)·m₂(s) | numerical (float64 branch tracking) | `checks/witness_track.py` | — | n/a |
+| At s = 0.615 the constrained search below m₁·m₂ bottoms out at C1 = 0.117, while the free control is at −0.041 | numerical (an adversarial search) | `checks/spc_test_s.py` | — | n/a |
 | On a grid over [0.5575, 0.6575] the recorded n = 2 branch is the best n = 2 point found | numerical (multistart) | same | — | n/a |
 | The conjecture fails with the weaker threshold m₁³ | exact (the Wave 6 witness has m = 0.0287362 < m₁³ = 0.0289149 and C1 < 0) | W6_C1; `../2026-12-18_founding_lab/checks/c1_exact_check_independent.py` | — | n/a |
 
