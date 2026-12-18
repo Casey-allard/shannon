@@ -225,3 +225,9 @@ See docs/REASSESSMENT_2026-12-17.md (full review). Corridor unchanged; P1 false;
 - **Trend:** relative gap theta^n−VSC(C7^n) falls 9.58% (n=1: VSC=3) → 0.6377% (n=2) → 0.01387% (n=3); factor 46 from n=2 to n=3. This warns that first-level split closure may be asymptotically theta-tight. No all-n bound; VSC is not submultiplicative (C5: 2 vs 5).
 - **Compute:** heavy SDP moved to wick after user correction. Direct orbit-reduced CLARABEL hit 52GB RSS on wick and did not finish; block-diagonal symmetry reduction (20 blocks, validated n=2=10.9367220733) also did not finish. n=3 is SCS-numerical only. Files: README updated, checks/vsc_orbital_sdp.py, checks/vsc_block_sdp.py, checks/vsc_n3_scs_stats.json.
 - **Next:** stop treating finite-level VSC drop as promising without a product theorem; return to below-line C1<=0 kill search or a structural/asymptotic argument. No corridor movement.
+
+## 2026-12-18 — M3 global-certificate campaign: target lock + symmetry scope (`research/08_open_exploration/2026-12-18_m3-global-certificate/`)
+
+- **Stage 1 exact:** `lock_target.py` rechecks p* support87, D=623985576, `W_SS p*=m*1` exactly, `m*=2218112/77998197=0.028437990688425785`, off-support min slack 1833619/1949954925=0.00094034; exact C1=+0.3959177 inherited. Current level-0 DNN lower bound .0273842934, gap 1.0543e-3.
+- **Stage 2 scope:** Burnside on Aut(C7³) (16464) gives degree 0..4 monomial orbits 1,1,20,564,38276 → 38,862 invariant moment variables at Lasserre order2. Degree≤2 moment basis 59,340. Under translations: characters have multiplicities 174 (trivial), 173 (other); 20 character orbits → 20 PSD blocks: one174 + nineteen173. 586 equality-constraint monomial orbits.
+- Next: explicit Fourier block basis, then build/solve first higher-level moment/SOS SDP. No lower bound yet; **no corridor movement**.
