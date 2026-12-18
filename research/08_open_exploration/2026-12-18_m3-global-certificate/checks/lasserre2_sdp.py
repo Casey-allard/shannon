@@ -121,13 +121,15 @@ def solve(n=1,s=0.6,solver='CLARABEL'):
     for a,b in B['eq_pairs']: cons.append(y[a]==y[b])
     for r,Bs,ids in B['blocks']:
         d=len(Bs); tri=np.triu_indices(d)
-        S=cp.Variable((d,d),symmetric=True)
-        cons.append(S>>0)
-        cons.append(S[tri]==y[ids])
+        full=np.empty((d,d),dtype=np.int32)
+        full[tri]=ids; full[(tri[1],tri[0])]=ids
+        Mexp=cp.reshape(y[full.reshape(-1)],(d,d),order='C')
+        cons.append(cp.psd_wrap(Mexp)>>0)
     dloc=N+1; ltri=B['ltri']
-    L=cp.Variable((dloc,dloc),symmetric=True)
-    cons.append(L>>0)
-    cons.append(L[ltri]==y[B['lids']]/N)
+    lfull=np.empty((dloc,dloc),dtype=np.int32)
+    lfull[ltri]=B['lids']; lfull[(ltri[1],ltri[0])]=B['lids']
+    Lexpr=cp.reshape(y[lfull.reshape(-1)]/N,(dloc,dloc),order='C')
+    cons.append(cp.psd_wrap(Lexpr)>>0)
     lam=np.empty(N)
     for k,f in enumerate(B['freq']):
         v=1.0
