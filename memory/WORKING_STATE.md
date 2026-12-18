@@ -65,7 +65,7 @@ Only these structural mechanism shapes have NOT been sealed by any Stage 1–41 
   - Wave 5: exact coverage 5.556%, k15 closed, b4 interval; verification passed.
   - Wave 6 (latest): the G2 .555 proof is INVALID after verification (Lemma 1 false); T20 all-s exact PASS; B3 support 87 exact; b4 interval tightened; C1 < 0 at a local KKT point; coverage 14634; γ3 unresolved.
 - **Line it inherits (C7 Discovery Lab, `research/07_mechanism_campaigns/c7_discovery_lab/`):** best bet CJ-1, the all-n inequality `C₁ = 2Var_p(h) + E − Var_q(r) ≥ 0`, which together with SP gives Θ < ϑ. The exact n=2 C1 certificate (T-09) holds on the recorded branch but is conditional on G2 (global optimality of that branch), which is still open. SP for all n is open. Check `WAVE6/` for what the local KKT point with C1 < 0 means for this route.
-- **Open exploration (2026-12-18):** `research/08_open_exploration/2026-12-18_founding_lab/` is the founding-laboratory whiteboard. No corridor movement; new operator-valued two-point Delsarte state-reduction no-go; one promoted conditional candidate, the theta split-closure hierarchy (first test `t_1(C_7^2)` vs `theta^2=11.0069156990`).
+- **Open exploration (2026-12-18):** `research/08_open_exploration/2026-12-18_founding_lab/` is the founding-laboratory whiteboard. No corridor movement; new operator-valued two-point Delsarte state-reduction no-go; one promoted conditional candidate, the theta split-closure hierarchy (first test `t_1(C_7^2)` vs `theta^2=11.0069156990`). Post-onboarding diagnostic: exact C1(p*)=0.3959177196>0 at W6_B3 p*; C1<0 local point is not in Argmin at n=3,s=.6.
 - **Raw detail:** §5 below (its last entry is one long line covering every probe from the Discovery Lab through Wave 6) and `docs/REASSESSMENT_2026-12-17.md`.
 - **Older state** (2026-12-15 to 2026-12-17 00:20: Step 19 findings, Steps 20–23, Operation C₇ Crash phases 0–5) is in `memory/WORKING_STATE_HISTORY.md`, moved verbatim. Search it with `scripts/archive_search.py` rather than reading it whole.
 
@@ -113,3 +113,9 @@ See docs/REASSESSMENT_2026-12-17.md (full review). Corridor unchanged; P1 false;
 - **Theta stability/arithmetic:** n=2 dual unique, primal face dim 132, numerical real rank-8 theta-optimal C_7^2 matrix; R0 identity exact (correct n=2 lower margin 0.04070634); Fekete does not give relative gap ->0; cubic norm is only ~127.59^{-n}; Boolean weighted-Fourier gap is equivalent to target.
 - **Only promoted all-n candidate:** theta split-closure hierarchy `t_k(C_7^n)`; if some fixed k has `lambda_k<theta` then Theta<theta. First test `t_1(C_7^2)`; single-vertex split at n=2 numerically blind. Next frontier option: decide whether Wave 6's local KKT point with C1<0 lies on the branch that matters for C1_alln>=0.
 - **Verdict:** audit plus one no-go theorem, not a discovery; no new nonstandard object survived. Migration/onboarding did not change mathematics.
+
+## 2026-12-18 — post-onboarding: C1 at the lowest-m p* point
+
+- Exact rational evaluation at W6_B3's p* (n=3,s=3/5, support 87, m*=2218112/77998197): `E=0.38886110693151615`, `Vh=0.16715342477206113`, `Var_q(a)=0.4467794713062849`, `Var_q(r)=0.32725023691107874`, `Theta=0.27638848516935355`, `C1=0.3959177195645597=898666619600243979412743700309941/2269831773603414973980768808730624>0`.
+- The W6 C1<0 local KKT point has m=0.02873621562958997 > m*=0.028437990688425785, so it is not in Argmin m_3(3/5); the current lowest-m point does not refute C1_alln. Whether p* is the actual global minimizer remains OPEN.
+- Files: `research/08_open_exploration/2026-12-18_founding_lab/checks/c1_at_pstar.py`, `ADDENDUM_C1_AT_PSTAR.md`; README log/claims updated. No corridor movement.

@@ -33,6 +33,12 @@
 - Restored the 2026-12-17 artifacts from the lead backup, translated restored path mentions through `research/MIGRATION_2026-12-17.json`, and wrote this schema-compliant README.
 - No mathematical result changed during migration.
 
+### 2026-12-18 — after onboarding: exact C1 at p*
+
+- Evaluated C1 at the exact W6_B3 lowest-m point p* (support 87): `C1(p*) = 0.3959177195645597 > 0` and `Theta(p*) = 0.27638848516935355`, using exact rational arithmetic (`checks/c1_at_pstar.py`, `ADDENDUM_C1_AT_PSTAR.md`).
+- The known C1<0 local KKT point has a higher objective (`m=0.02873621562958997`) than p* (`m=0.028437990688425785`), so it is not in `Argmin m_3(3/5)`. The current lowest-m point does not refute `C1_alln`.
+- Next unresolved question: certify whether p* is the actual global minimizer (or find a lower point). No global optimality claim is made.
+
 ## Claims
 
 | Claim | Status | Evidence | Independent check | Calibration quartet |
@@ -46,10 +52,11 @@
 | Theta stability: rank-8 optimal matrix for C7^2; R0 identity; correct n=2 bracket margin 0.04070634; Fekete does not give relative gap ->0; cubic norm has 127.59^(-n) rate | proved identities + numerical witness | `seats/theta-stability.md`; `checks/theta-stability/` | adversary rebuilt rank-8 and R0; rerun exit 0 | C5^2 exact 5-code is theta-tight, rank 1, delta=eps=0 |
 | Split-closure conditional theorem: if some fixed k has t_k(C7^n) <= (theta-eps)^n for all n>=n0, then Theta(C7) < theta | proved (written proof, independently reviewed); hypothesis OPEN | `WHITEBOARD.md` 4.1; `seats/wildcards.md` 1 | adversary accepted after tail-quantifier correction | n=1 single-vertex split reaches alpha on C5,C7; n=2 probe blind |
 | Existence of k or eps with lambda_k < theta | conjecture | no value of t_1(C7^2) or any general split direction has been computed | not applicable | unknown |
+| At the exact W6_B3 lowest-m point p* (n=3, s=3/5): C1(p*)=0.3959177195645597 > 0 and Theta(p*)=0.27638848516935355; the known C1<0 local KKT point has m=0.02873621562958997 > m(p*)=0.028437990688425785, so it is not in Argmin m_3(3/5) | computer-assisted (exact arithmetic) | `checks/c1_at_pstar.py`; `ADDENDUM_C1_AT_PSTAR.md` | not yet independently reviewed | n=3,s=3/5 only; no global optimality claim |
 | External Dec-16 2026 Zenodo certificate: 700-coordinate code with M^(1/700) >= 3.258840854198368... | external computer-assisted record replayed, not a lab result | `checks/external_record/README.md`; 3 upstream checkers exit 0 | lead reran verify.py/check.py/bounds.py | if admitted raises lower endpoint by 9.9452259761e-8; upper unchanged |
 
 Status vocabulary follows `CONTRIBUTING.md`. The 2026-12-17 campaign made no corridor movement; the external lower record is listed separately and is not claimed as a discovery of this lab.
 
 ## Closing summary
 
-The session is an audit plus one no-go theorem, not a discovery: no new nonstandard object survived, the corridor is unchanged, and the only promoted all-n direction is the theta split-closure hierarchy. The next campaign should either compute `t_1(C_7^2)` for general integer splits or take the cheaper frontier test: classify whether Wave 6's local KKT point with C1<0 lies on the branch that matters for the `C1_alln >= 0` route.
+The session is an audit plus one no-go theorem, not a discovery: no new nonstandard object survived, the corridor is unchanged, and the only promoted all-n direction is the theta split-closure hierarchy. The post-onboarding C1 diagnostic found that the exact lowest-m p* point has C1>0 and that the known C1<0 point is not in Argmin at (n=3,s=3/5). The immediate next step is therefore to determine whether p* is globally minimizing (certify a matching global lower bound or find a lower point), or to test our own W-1 candidate at t_1(C_7^2).
