@@ -1,5 +1,7 @@
 # Master Handoff Briefing: $\Theta(C_7)$ Past, Present, & Future (Step 19 / Stage 42)
 
+> **Historical background (2026-12-15).** This is no longer the current handoff. For the live state after the 2026-12-18 session see [`../HANDOFF.md`](../HANDOFF.md) and [`../PLAN.md`](../PLAN.md). This file remains the detailed briefing through Stage 41 / Socratic Step 18.
+
 **Repository:** `/home/callard/shannon` (GitHub `Casey-allard/shannon`, branch `main`)  
 **Prepared:** Dec 15, 2026 (immediately following Socratic Step 18, commit `a34f5e2`)  
 **Purpose:** Complete, brutally honest, self-contained Past / Present / Future briefing so Claude (or any fresh frontier session) can immediately pick up the attack on $\Theta(C_7)$ at **Step 19 / Stage 42** with zero lost context and zero rediscovery of sealed dead ends.
