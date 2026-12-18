@@ -71,15 +71,15 @@ plus the inertia bound.  Hence `10 <= nu_2 <= 12`.
 ## 3. Numerical search for 10 or 11
 
 `checks/inertia_search.py` minimizes the k-th largest eigenvalue of W(x) over the 196
-edge weights (L-BFGS-B, analytic eigenvector gradient, 12 random starts per k) for
-k=10,11,12.  A negative lambda_k would exhibit a matrix with at most k-1 nonnegative
-eigenvalues.  Results (`checks/results/inertia_search.json`):
+edge weights (L-BFGS-B, analytic eigenvector gradient, 150 random starts per k, run with
+single-threaded BLAS) for k=10,11,12.  A negative lambda_k would exhibit a matrix with at
+most k-1 nonnegative eigenvalues.  Results (`checks/results/inertia_search.json`):
 
 | k | best lambda_k | # nonnegative at best | negative found? |
 | ---: | ---: | ---: | :--- |
-| 10 | 0.00233135955 | 22 | no |
-| 11 | 0.00232926353 | 22 | no |
-| 12 | 0.00241009385 | 21 | no |
+| 10 | 0.00165073452 | 23 | no |
+| 11 | 0.00152636933 | 21 | no |
+| 12 | 0.00094197419 | 21 | no |
 
 This is **numerical evidence only** (not a certificate) that `nu_2=12` is the optimum
 and that neither 10 nor 11 is achievable.  We do not claim a proof of `nu_2=12`; the

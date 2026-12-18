@@ -12,8 +12,14 @@ Output: results/inertia_search.json
 """
 import itertools
 import json
+import os
 import time
 from pathlib import Path
+
+# single-threaded BLAS: on this host the 49x49 eigensolve is ~100x slower with threads
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
+           "VECLIB_MAXIMUM_THREADS"):
+    os.environ.setdefault(_v, "1")
 
 import numpy as np
 import scipy.optimize as opt
@@ -56,7 +62,7 @@ def fg_factory(k):
 
 def main():
     rng = np.random.default_rng(7)
-    out = {"N": N, "edges": E, "method": "L-BFGS-B on lambda_k, analytic grad, 12 starts each",
+    out = {"N": N, "edges": E, "method": "L-BFGS-B on lambda_k, analytic grad, 150 starts each",
            "results": {}}
     t0 = time.time()
     for k in (10, 11, 12):
@@ -64,10 +70,10 @@ def main():
         best = float("inf")
         best_count = None
         best_ev = None
-        for trial in range(12):
+        for trial in range(150):
             x0 = rng.normal(size=E) * 0.5
             r = opt.minimize(fg, x0=x0, jac=True, method="L-BFGS-B",
-                             options={"maxiter": 600, "maxls": 40})
+                             options={"maxiter": 500, "maxls": 30})
             ev = np.linalg.eigvalsh(Wof(r.x))
             count = int((ev >= 0).sum())
             if r.fun < best:
