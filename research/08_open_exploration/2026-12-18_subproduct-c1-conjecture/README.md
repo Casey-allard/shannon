@@ -62,11 +62,74 @@ The only negative value anywhere is the Wave 6 witness, above T. The deepest poi
 - **Numerical evidence only, at n = 3 and s = 3/5.** The C1 < 0 basin above T is rare: generic search never finds it, and it is reached only by descending from support 65. A similarly rare basin below T could exist and be missed.
 - **Generalising.** For general n and s the threshold would be the best product value over all splits, min_k m_k·m_(n−k) (taken recursively). The conjecture is stronger than C1 at global minimisers, but it may be easier to prove because it uses a checkable global inequality.
 
+
+## Follow-up: the C1 < 0 basin across s, against the product line (`checks/witness_track.py`)
+
+The Wave 6 witness (support 62) and the support-65 point were followed as branches in s, using an active-set KKT solve at each step of 0.0025, while they stayed strict local minimisers. Each was compared with the best-product line T(s) = m₁(s)·m₂(s). Here m₁(s) comes from enumerating all supports, and m₂(s) from n = 2 multistart, interpolated between grid points.
+
+**Support-62 branch.** It exists for s ∈ [0.590, 0.6175]. C1 falls from +0.060 to −0.048 along it, but the branch stays above the line throughout, by 1.0–1.25e-4 (about 0.4% relative):
+
+| s | support | m | T(s) | m − T | C1 | λ_min(K_T) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.5900 | 70 | 0.028487318 | 0.028363788 | +1.24e-04 | +0.05999 | 4.0e-04 |
+| 0.5925 | 66 | 0.028551134 | 0.028429787 | +1.21e-04 | +0.03135 | 1.3e-03 |
+| 0.5950 | 66 | 0.028613786 | 0.028495785 | +1.18e-04 | +0.01982 | 1.6e-04 |
+| 0.5975 | 64 | 0.028675425 | 0.028559621 | +1.16e-04 | +0.00810 | 5.0e-04 |
+| 0.6000 | 62 | 0.028736216 | 0.028623457 | +1.13e-04 | -0.00205 | 1.4e-03 |
+| 0.6025 | 61 | 0.028796279 | 0.028685618 | +1.11e-04 | -0.01208 | 3.8e-03 |
+| 0.6050 | 60 | 0.028855609 | 0.028747779 | +1.08e-04 | -0.02281 | 2.1e-03 |
+| 0.6075 | 59 | 0.028914270 | 0.028809940 | +1.04e-04 | -0.02910 | 1.8e-05 |
+| 0.6100 | 57 | 0.028972511 | 0.028867713 | +1.05e-04 | -0.03245 | 1.5e-02 |
+| 0.6125 | 57 | 0.029030356 | 0.028925487 | +1.05e-04 | -0.03635 | 1.3e-02 |
+| 0.6150 | 57 | 0.029087749 | 0.028983261 | +1.04e-04 | -0.04148 | 9.5e-03 |
+| 0.6175 | 57 | 0.029144622 | 0.029041034 | +1.04e-04 | -0.04817 | 6.1e-03 |
+
+**Support-65 branch.** It exists for s ∈ [0.600, 0.6175], with C1 from +0.020 to −0.020, and stays 1.4–1.5e-4 above the line:
+
+| s | support | m | T(s) | m − T | C1 | λ_min(K_T) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.6000 | 65 | 0.028765473 | 0.028623457 | +1.42e-04 | +0.01993 | 1.1e-03 |
+| 0.6025 | 63 | 0.028828061 | 0.028685618 | +1.42e-04 | +0.00832 | 3.3e-03 |
+| 0.6050 | 63 | 0.028890071 | 0.028747779 | +1.42e-04 | +0.00224 | 2.5e-04 |
+| 0.6075 | 62 | 0.028951622 | 0.028809940 | +1.42e-04 | -0.00167 | 3.9e-04 |
+| 0.6100 | 61 | 0.029012811 | 0.028867713 | +1.45e-04 | -0.00531 | 1.6e-03 |
+| 0.6125 | 60 | 0.029073669 | 0.028925487 | +1.48e-04 | -0.00929 | 1.0e-03 |
+| 0.6150 | 60 | 0.029134181 | 0.028983261 | +1.51e-04 | -0.01407 | 1.9e-04 |
+| 0.6175 | 59 | 0.029194284 | 0.029041034 | +1.53e-04 | -0.02040 | 3.2e-04 |
+
+**Result.** Neither branch has a below-line point with C1 < 0. The only known negative-C1 basin stays above the best-product line by a stable margin wherever it exists.
+
+**Side result for G2.** At each grid point, n = 2 multistart (768 starts plus KKT refinement) was compared with the recorded n = 2 branch (supports S20/S21):
+
+| s | global m₂ (multistart) | recorded branch | branch − global |
+| :--- | ---: | ---: | ---: |
+| 0.5575 | 0.0910111826 | 0.0910111826 | 2.8e-17 |
+| 0.57 | 0.0917285731 | 0.0917285731 | 2.8e-17 |
+| 0.5825 | 0.0923955447 | 0.0923955447 | 2.8e-17 |
+| 0.595 | 0.0930201758 | 0.0930201758 | 1.4e-17 |
+| 0.6 | 0.0932570702 | 0.0932570702 | 0.0e+00 |
+| 0.6075 | 0.0935974461 | 0.0935974461 | 1.4e-17 |
+| 0.62 | 0.0941220703 | 0.0941220703 | 2.8e-17 |
+| 0.6325 | 0.0946099619 | 0.0946099619 | 0.0e+00 |
+| 0.645 | 0.0950687719 | 0.0950687719 | 2.8e-17 |
+| 0.6575 | 0.0954933369 | 0.0954933369 | 1.4e-17 |
+| 0.67 | 0.0958258270 | 0.0958771578 | 5.1e-05 |
+| 0.6825 | 0.0960335733 | 0.0962119206 | 1.8e-04 |
+| 0.695 | 0.0962254530 | 0.0964867956 | 2.6e-04 |
+| 0.7075 | 0.0964138772 | 0.0966909925 | 2.8e-04 |
+| 0.72 | 0.0965989238 | 0.0969593546 | 3.6e-04 |
+| 0.7325 | 0.0967806683 | 0.0972173951 | 4.4e-04 |
+| 0.745 | 0.0969591843 | 0.0974649370 | 5.1e-04 |
+
+On [0.5575, 0.6575] the recorded branch is the best point found, to about 1e-17. That covers the G2 window [u₁, 3/5] on this grid, from 0.5575 up. Beyond about s = 0.665 a lower point exists, but that is outside the window. This is numerical support for G2 on a grid, not a proof.
+
 ## Claims
 
 | Claim | Status | Evidence | Independent check | Calibration quartet |
 | :--- | :--- | :--- | :--- | :--- |
 | No strict local minimiser with m ≤ m₁·m₂ and C1 ≤ 0.18 was found at n = 3, s = 3/5 | numerical (an adversarial search; not a proof) | `checks/spc_test2.py` | the same search reaches C1 < 0 above the line (control) | n/a |
+| Along the whole C1 < 0 basin (support-62 branch, s ∈ [0.590, 0.6175]) the branch stays 1.0–1.25e-4 above m₁(s)·m₂(s) | numerical (float64 branch tracking) | `checks/witness_track.py` | — | n/a |
+| On a grid over [0.5575, 0.6575] the recorded n = 2 branch is the best n = 2 point found | numerical (multistart) | same | — | n/a |
 | The conjecture fails with the weaker threshold m₁³ | exact (the Wave 6 witness has m = 0.0287362 < m₁³ = 0.0289149 and C1 < 0) | W6_C1; `../2026-12-18_founding_lab/checks/c1_exact_check_independent.py` | — | n/a |
 
 ## Closing summary
