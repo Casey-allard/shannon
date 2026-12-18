@@ -10,14 +10,16 @@ $$3.2588407547461085<\Theta(C_7)\le\vartheta(C_7)=3.3176672073940954,$$
 
 with the Lean-certified floor $3.258840066218353$. Both $\Theta(C_7)<\vartheta(C_7)$ and $\Theta(C_7)=\vartheta(C_7)$ remain open.
 
-**Start with [`HANDOFF.md`](HANDOFF.md).** It contains the current state, the lessons that matter, and the next research plan in [`PLAN.md`](PLAN.md). [`memory/WORKING_STATE.md`](memory/WORKING_STATE.md) is the short live state sheet. The generated campaign index is [`research/README.md`](research/README.md).
+**New agent: start with [`PICKUP.md`](PICKUP.md)** — premise check, read order, and the next task. For the full state and strategy see [`HANDOFF.md`](HANDOFF.md) and [`PLAN.md`](PLAN.md). [`memory/WORKING_STATE.md`](memory/WORKING_STATE.md) is the short live state sheet; the generated campaign index is [`research/README.md`](research/README.md).
 
 ## What is here
 
 | Path | Contents |
 | :--- | :--- |
+| [`PICKUP.md`](PICKUP.md) | Self-contained prompt for the next session: premise check, next task, manifest |
 | [`HANDOFF.md`](HANDOFF.md) | Session handoff: ground truth, corrections, live questions, traps |
 | [`PLAN.md`](PLAN.md) | Strategy and prioritized research plan for the next session |
+| [`DECISIONS.md`](DECISIONS.md) | Durable decisions from the 2026-12-18 cleanup/strategy reset |
 | [`memory/WORKING_STATE.md`](memory/WORKING_STATE.md) | Compact state: bounds, current frontier, pointers |
 | [`research/README.md`](research/README.md) | Index of all 78 campaigns, generated from `research/campaigns.json` |
 | [`research/08_open_exploration/`](research/08_open_exploration/) | Newest work, 2026-12-18 onward |

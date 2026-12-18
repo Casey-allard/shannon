@@ -8,7 +8,7 @@ Repository layout and rules for adding work: [`CONTRIBUTING.md`](CONTRIBUTING.md
 
 ## 1. Mandatory First Reads (Read ONLY These First — Do NOT Dump Giant Logs)
 
-1. **[`HANDOFF.md`](HANDOFF.md)** — current session handoff: ground truth, corrections, what changed, traps, and where to start. Then read **[`PLAN.md`](PLAN.md)** for the strategy and prioritized next session.
+1. **[`PICKUP.md`](PICKUP.md)** — self-contained session starter: premise check, next task (currently W-01), manifest. Then read **[`HANDOFF.md`](HANDOFF.md)** (ground truth, corrections, traps) and **[`PLAN.md`](PLAN.md)** (the new strategy and prioritized research portfolio).
 2. **[`memory/WORKING_STATE.md`](memory/WORKING_STATE.md)** — the short live state sheet (bounds, current frontier, pointers). The old append-only log is archived at `memory/archive/WORKING_STATE_2026-12-18.md`; find older material through `memory/WORKING_STATE_HISTORY.md` and `scripts/archive_search.py`.
 3. **[`research/README.md`](research/README.md)** — Index of every campaign, in phase folders `research/NN_<phase>/`. Generated from `research/campaigns.json` by `scripts/research_index.py`; start new campaigns with its `--new` option (see `CONTRIBUTING.md`).
 4. **[`docs/HANDOFF_CLAUDE_STEP19.md`](docs/HANDOFF_CLAUDE_STEP19.md)** — historical background briefing for Stages 1–41 + Socratic Steps 1–18; not the current state. Current state is HANDOFF.md.
