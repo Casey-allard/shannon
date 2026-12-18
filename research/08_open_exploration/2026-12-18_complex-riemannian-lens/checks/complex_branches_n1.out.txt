@@ -1,0 +1,37 @@
+supports: 127
+(e) every det W_SS and every N_S over all 127 supports has only real roots: True
+
+(a) lower envelope of m_1(s) on the grid s = k/400 (support class up to the dihedral group, first..last grid point):
+   support (0, 1, 2, 3, 4, 5, 6)  s in [0, 221/400]
+   support (0, 1, 2, 3, 5)        s in [111/200, 247/400]
+   support (0, 1, 3, 5)           s in [31/50, 399/400]
+   support (0, 2, 4)              s in [1, 1]
+   (at s = 1 exactly the 4-support is degenerate (P2 threshold) and ties with the independent 3-sets, value 1/3)
+   m7 = (2*s + 1)/7,  m5 = m_(0, 2, 4, 5, 6) = (s**2 - s - 1)/(s**2 + s - 5),  m4 = m_(0, 2, 4, 5) = (s + 1)/(2*(s + 2))
+
+(b) m7 - m5 = 2*(s**3 - 2*s**2 - s + 1)/(7*(s**2 + s - 5))
+    m5 - m4 = (s - 1)*(s**2 + s - 1)/(2*(s + 2)*(s**2 + s - 5))
+    zero set of m7 - m5: the whole u1-orbit {u1, 1/(2cos 3pi/7), -1/(2cos 2pi/7)}, each simple
+    zero set of m5 - m4: the 1/phi-orbit {1/phi, -phi} and s = 1 (the P2 threshold), each simple
+    slope of m7 at u1     = 0.285714285714
+    slope of m5 at u1     = 0.127154819404
+    slope of m5 at 1/phi  = 0.113728757031   (exact: 13/16 - 5*sqrt(5)/16)
+    slope of m4 at 1/phi  = 0.072949016875   (exact: 7/4 - 3*sqrt(5)/4)
+    -> m_1 has a kink at u1 (slope 2/7 -> 0.127155) and at 1/phi (slope 0.113729 -> 0.072949)
+    F_1 = 1/m_1: left slope at u1 = -14/(1+2u1)^2 = -3.144833, right slope = -1.399582
+    m7: zeros ['-0.500000'], poles []
+    m5: zeros ['-0.618034', '1.618034'], poles ['-2.791288', '1.791288']
+    m4: zeros ['-1.000000'], poles ['-2.000000']
+
+(c) det and N of the larger support at each kink:
+   u1, full support   det = (2*s + 1)*(s**3 - 2*s**2 - s + 1)**2;  N = 7*(s**3 - 2*s**2 - s + 1)**2;  gcd(det, N) = (s**3 - 2*s**2 - s + 1)**2
+   1/phi, 5-support   det = (s**2 - s - 1)*(s**2 + s - 1);  N = (s**2 + s - 5)*(s**2 + s - 1);  gcd(det, N) = s**2 + s - 1
+   the threshold factor divides both det and N: it cancels in m_S, so m_S is analytic and nonzero at the kink.
+   weights of the 5-support at 1/phi (all > 0): {0: 1/4, 2: -1/4 + sqrt(5)/4, 4: 1/4, 5: 3/8 - sqrt(5)/8, 6: 3/8 - sqrt(5)/8}
+   p5 + t v with v = (1, -phi, phi, -1) on the 4-path 4,5,6,0 (W_SS v = 0, sum v = 0): value -1/4 + sqrt(5)/4 for every t; at t = 1/2 - sqrt(5)/4 it is the 4-support optimum {0: -1/4 + sqrt(5)/4, 2: -1/4 + sqrt(5)/4, 4: 3/4 - sqrt(5)/4, 5: 3/4 - sqrt(5)/4}
+   -> at 1/phi the minimisers form a segment [p5, p4]: two phases coexist, as at a first-order transition.
+   outside slack numerators of the 4-support: {1: -(s - 1)*(s + 1)*(2*s - 1), 3: -(s - 1)*(s**2 + s - 1), 6: -(s - 1)*(s**2 + s - 1)} ; N = -2*(s - 1)*(s + 2)
+
+(d) det_S N_{S+x} - N_S det_{S+x} = sigt_x(S)^2 verified exactly for all 441 (S, x) pairs, i.e. 1/m_{S+x} - 1/m_S = sigt_x^2 / (det_S det_{S+x}).
+    so at a simple zero of the slack with det_S, det_{S+x} != 0 the branches touch to second order (C^1 junction, no kink); if det_{S+x} vanishes there too (loss of definiteness) the contact is first order: a transversal crossing = a kink.
+wrote complex_branches_n1.json

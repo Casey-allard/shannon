@@ -174,3 +174,30 @@ See docs/REASSESSMENT_2026-12-17.md (full review). Corridor unchanged; P1 false;
   - Correction notes were added to both campaign READMEs.
 - **Next:** certify Argmin m₃(3/5) (a lower bound reaching 0.0284380); test CSB1 at global minimisers; certify m₂ on the window. A cross-pollination round with the complex/Riemannian lens campaign is queued.
 
+## 2026-12-18 — Complex plane, time direction, and Euclidean versus Riemannian geometry (`research/08_open_exploration/2026-12-18_complex-riemannian-lens/`)
+
+- Four seats (temporal, geometry, complex, prior art), three verifiers sharing no code with the seats (72 claims: 53 confirmed, 10 partially confirmed, 2 speculations, 7 not sent), and an integrator. Prompted by Casey's questions about the complex plane, Riemannian geometry and a "temporal dimension". The headline identities and the 34/55 saddle were rechecked with separate code. No corridor movement and no bound.
+- **Time direction.** Along a run of k symbols, W restricts to T_k = I + sA(P_k). For s > 1/2 the transfer step is a rotation by θ (cos θ = 1/(2s)), equivalently an elliptic rotation of the hyperbolic upper half-plane about s·e^{iθ}. T_k ≻ 0 iff (k+1)θ < π, which gives the ladder σ_k = 1/(2cos(π/(k+1))) (in Hecke's language, the discrete Hecke groups). det T_k is the hard-core gas on a path at fugacity −s² (Lee–Yang zeros decreasing to Shearer's 1/4).
+- **The 1/φ pin needs time.** det(I + sA(C₇)) = (2s+1)(s³ − 2s² − s + 1)² vanishes in (0, 1] only at u₁, so W_s^{⊗n} is nonsingular at 1/φ for every n. 1/φ appears only in open windows, which every strict minimiser must use above u₁, since full fibres are excluded there. Only even windows can pin, because only their null vector has zero sum. So the axis pins are u₁, 1/φ and 1, the Lovász points of C₇, C₅ and C₃. The golden 4-window carries exactly ϑ(C₅) = √5 at 1/φ, hence F₁(1/φ) = 1 + √5. C₇ is the first odd cycle with an interior pin.
+- **2D windows add pins.** Mixed rook and diagonal chains, with couplings s and s², give α = 0.660992531890 (the root of s⁴ − s³ + s² + s − 1; the chain (s, s², s, s², s) has determinant g(s)g(−s)) and 1/√2 (the chain (s, s², s) has determinant 1 − 2s²). p*'s n = 3 branch restructures 87 → 57 → 51 → 45 at 1/φ, α and 1/√2, each a six-fold pin (exact). The F6 window (u₁, 0.6] is pin-free on the recorded branches.
+- **Geometry.**
+  - Euclidean for s ≤ u₁: an orthonormal representation; m is a squared distance to a convex hull; at u₁ the vectors live in ℝ⁵ with handle value ϑ.
+  - Pseudo-Euclidean, signature (5, 2), above u₁: the time-like plane is the Fourier mode χ₃, and minimiser supports stay Euclidean.
+  - Fisher–Rao: the Hessian is 2m·K_T ⊕ diag(slacks), and C1 is the first Neumann term of its inverse. No reparametrisation makes the problem convex.
+  - The {5,3}/{6,3}/{7,3} curvature trichotomy is a relabelling.
+- **Complex s-plane.**
+  - For n ≤ 3, the events of the branch functions are real-axis events: complex zeros and poles stay at least 0.7198 from [u₁, 1], with no Lee–Yang pinching.
+  - F_∞ has a proved corner at u₁: it is not real-analytic there.
+  - Galois orbits organise the singular points.
+  - The CRT idea was used as a tool: degree-186 branch polynomials were reconstructed modulo primes.
+- **Corrections.**
+  - golden-convergents' 63-state point at 34/55 is an index-6 saddle. The minimiser there is a 57-state point with C1 = 0.284, which is positive but with less margin. A note was added to that README.
+  - Stage 30's n = 2 phase boundary 0.677 is 0.6714615414.
+  - p*'s n = 3 branch is undercut above 0.738 by SPC's 34-state family, whose C1 is negative up to 0.8017.
+- **Next:**
+  - Does F_∞ keep a corner at 1/φ? Follow the n = 4, 5 candidates across 1/φ.
+  - Certify Argmin m₃ near 1/φ (W7-03/G3).
+  - Find a local formula for the drop of C1 at a pin.
+  - Build the window dictionary.
+  - Track zeros of det W_SS in the s-plane at larger n.
+

@@ -31,7 +31,9 @@ Prompted by Casey's observation that the deepest test point, s = 0.615, sits nex
 | 8/13 | below | 87 | yes | 0.354547 |
 | 21/34 | below | 87 | yes | 0.346413 |
 | 55/89 | below | 87 | yes | 0.345175 |
-| 34/55 | above | 63 | yes (local-minimum status not checked) | 0.345061 |
+| 34/55 | above | 63 | yes, but a saddle (see the correction below) | 0.345061 |
+
+**Correction (2026-12-18, `../2026-12-18_complex-riemannian-lens/`, confirmed by three independent verifiers and rechecked here):** the 63-state point at 34/55 is a KKT saddle, not a minimiser. W_SS has exact inertia (57, 6, 0): six negative directions, one for each golden 4-run by count. The point is the continuation of p*'s support past 1/φ. The strict minimiser there is a 57-state subset of S87 with longest run 2. It has m = 5507513210011/191586074692955, which is 1.93e-7 below the saddle, and C1 = 0.283968. So C1 at the true minimiser stays positive across 1/φ, but with less margin than the table suggests.
 
 - **Still below the product line.** The record stays below m₁(s)·m₂(s) throughout, with the gap growing from 1.9e-4 at 3/5 to 3.2e-4 at 1/φ.
 
@@ -50,13 +52,13 @@ Prompted by Casey's observation that the deepest test point, s = 0.615, sits nex
 | m₁ has the two closed forms above, meeting at 1/φ with different slopes; the convergent values are the stated Fibonacci expressions | computer-assisted (exact, symbolic) | `checks/golden_n1.py` | matches brute-force enumeration to 1e-12 | n/a |
 | At s = 1/φ, p*'s W_SS has rank 81; its null space is spanned by the golden vectors on six 4-path fibers | computer-assisted (exact, ℚ(√5)) | `checks/golden_pstar_degeneracy.py` | — | n/a |
 | λ_min(K_T) at p* = 0.0635·(1/φ − s) near 1/φ | numerical | same | — | n/a |
-| C1 at the record point is positive at 3/5, 8/13, 21/34, 55/89 (87 states) and at 34/55 (63 states) | computer-assisted (exact KKT and C1) | `checks/golden_n3.py` | C1(p*) at 3/5 matches the two independent implementations | n/a |
+| C1 at the record point is positive at 3/5, 8/13, 21/34, 55/89 (87 states) and at 34/55 (63 states) | computer-assisted (exact KKT and C1); **corrected**: the 63-state point is a saddle, and the minimiser at 34/55 (57 states) has C1 = 0.284 | `checks/golden_n3.py` | C1(p*) at 3/5 matches the two independent implementations; the saddle is confirmed in `../2026-12-18_complex-riemannian-lens/` (TMP-9, G-16, CX-10) | n/a |
 
 ## Closing summary
 
 The corridor is unchanged. 1/φ is a structural boundary of the s-interpolation. The record point at n = 3 is built partly from golden 4-path fibers, and C1 stays positive across the boundary.
 
 What the next campaign should try:
-- Check whether the 63-state point just above 1/φ is a strict local minimiser, and continue the record branch upward.
+- Check whether the 63-state point just above 1/φ is a strict local minimiser, and continue the record branch upward. (Done in `../2026-12-18_complex-riemannian-lens/`: it is a saddle; the branch restructures 87 → 57 → 51 → 45 at 1/φ, α and 1/√2.)
 - Look for the same mechanism at the other path thresholds: 1/√3 for 5-paths lies inside the F6 window [u₁, 0.6], though nothing transitions there at n = 1.
 - Test whether the limit curve has a kink at 1/φ, starting from F₂ and F₃.
