@@ -212,3 +212,9 @@ See docs/REASSESSMENT_2026-12-17.md (full review). Corridor unchanged; P1 false;
 - **Wedge lemma [PROVED, conditional on prior R>=0]:** if every nonreal root pair lies outside 45°<|arg(1−t)|<135°, then D_o<=0 and C1>=R>=0. Strictly extends the real-root criterion (0 pool points all-real); covers 346/6549 outside-wedge points, all C1>0, **no below-T point**.
 - **Separator test (numerical pools):** N=3301 (.600), 3248 (.615); C1<=0: 1 and 3; all 4 in wedge; wedge contains 94.46%/94.98% and all below-T points. No monotone φ threshold (S65 positive has φ 78.7068° > S62 78.7042°; at .615 a below-T positive has 81.369° > all negatives). Among φ,ρ,pair,q3,tmod none is disjoint in both pools; ρ/pair/q3 disjoint only at .615; D_o is disjoint (tautological). No corridor movement; root-angle route does not separate the below-line region.
 - **Verdict files:** `README.md` (proof, tables), `verify.md` (independent audit), `checks/root_identity_named.*`, `checks/pool_root_separator.py|json`; registry status closed; commit/push follows. Next: window-aware SPC hunt in (u1,.6] or certified Argmin m3(3/5); not more root-angle classification.
+
+## 2026-12-18 — Variable-split closure of TH(C7^2) (`research/08_open_exploration/2026-12-18_split-closure/`)
+
+- **First test of whiteboard candidate W-1 passes at level 2:** the variable-split closure `VSC(C7^2)=10.936722...` (CLARABEL; SCS 10.93647; tamely independent recomputation), with `alpha=10 ≤ t1(C7^2) ≤ VSC < theta^2=11.006915699`. Gap 0.07019. Single split alone does not drop the max; the intersection all 49 variable splits does.
+- **No all-n bound:** VSC is not submultiplicative; VSC(C5)=2<sqrt5 while VSC(C5^2)=5>4. Hence sqrt(10.936722)=3.30707 is NOT a Theta(C7) bound. The W-1 rate `lambda1<theta` remains open; next compute n=3 VSC or a structural/product theorem.
+- Files: README, verify.md, checks/split_closure_sdp.py, checks/split_closure_results.json; registry updated; no corridor movement.

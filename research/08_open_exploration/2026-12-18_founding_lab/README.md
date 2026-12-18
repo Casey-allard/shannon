@@ -61,3 +61,8 @@ Status vocabulary follows `CONTRIBUTING.md`. The 2026-12-17 campaign made no cor
 ## Closing summary
 
 The session is an audit plus one no-go theorem, not a discovery: no new nonstandard object survived, the corridor is unchanged, and the only promoted all-n direction is the theta split-closure hierarchy. The post-onboarding C1 diagnostic found that the exact lowest-m p* point has C1>0 and that the known C1<0 point is not in Argmin at (n=3,s=3/5). The immediate next step is therefore to determine whether p* is globally minimizing (certify a matching global lower bound or find a lower point), or to test our own W-1 candidate at t_1(C_7^2).
+
+
+## 2026-12-18 follow-up — W-1 first check
+
+`../2026-12-18_split-closure/` computes the variable-split closure of TH(C7^2): `VSC(C7^2)=10.936722 < theta^2=11.006916` and `> alpha=10`. So the first split level strictly reduces theta at n=2. It gives no all-n bound: VSC is not submultiplicative (VSC(C5)=2, VSC(C5^2)=5), and sqrt(10.936722) is not a capacity bound.
