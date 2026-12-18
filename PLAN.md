@@ -1,11 +1,15 @@
 # PLAN — research strategy after 2026-12-18
 
-> **Post-W-01 update (2026-12-18).** W-01 closed: the type-refined fractional-Haemers
-> relaxation fails the exact uniform-C5 calibration (`H_f(C5)=5/2`, `H_f(C5^2)>=21/4`);
-> the weighted-pentagon field remains open. The active strategy is now the
-> pan-mathematics synthesis swarm in
-> `research/08_open_exploration/2026-12-18_pan-math-synthesis/` (wave 1: 99 agents,
-> 24 fields, 30 KILLED / 37 WEAKENED / 1 SURVIVES; no new all-n mechanism). The track
+> **Post-wave-2 reset (2026-12-18).** W-01 closed the type-refined fractional-Haemers
+> relaxation (uniform-C5 calibration failure). The 24-field pan-mathematics synthesis
+> was an audit-first negative screen (99 agents, no all-n mechanism), and its F04-C1
+> "finite decider" was withdrawn in wave 2 (the inertia bound is only
+> supermultiplicative; bracket restored to `10<=nu_2(C7^2)<=12`). Both are archived as
+> negative results. The active next-session **design** is the invention-first
+> blackboard in
+> `research/08_open_exploration/2026-12-18_invention-first-blackboard/`: generate
+> without prior-art gates, develop a lead across multiple rounds, and only then run
+> adversarial and prior-art checks. Do not run another field-coverage swarm. The track
 > list below is retained as background; do not restart a closed family without a new
 > object.
 

@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| Status | **active** — first full wave launched 2026-12-18 |
+| Status | **closed** — audit-only negative screen; superseded by [invention-first blackboard](../2026-12-18_invention-first-blackboard/README.md) |
 | Started | 2026-12-18 |
 | Question | Can a field-gatherer → field-expert → cross-pollination → adversarial → integration network produce new mathematical objects or a new all-n inequality that reopens Θ(C₇)? |
 | Builds on | The whole repository: `REPO_ATLAS.md` (80 campaigns, 8 phases), `docs/REASSESSMENT_2026-12-17.md`, `docs/OPEN_PROBLEMS.md`, `memory/WORKING_STATE.md`, `PLAN.md`, and the campaign `2026-12-18_weighted-c5-type-adaptive` (W-01: one relaxation killed, weighted-pentagon field still open). |

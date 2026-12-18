@@ -1,10 +1,14 @@
 # HANDOFF — 2026-12-18 session close
 
-> **Post-W-01 update (2026-12-18).** W-01 is closed (type-refined fractional-Haemers
-> relaxation killed by the exact uniform-C5 calibration; the weighted-pentagon field
-> is still open). The active session is now the pan-mathematics synthesis swarm in
-> `research/08_open_exploration/2026-12-18_pan-math-synthesis/`; see its README and
-> `PLAN.md` for the current strategy. The Track W text below is historical context.
+> **Post-wave-2 reset (2026-12-18).** W-01 closed the type-refined fractional-Haemers
+> relaxation (uniform-C5 calibration failure). The 24-field pan-mathematics synthesis
+> was an audit-first negative screen (99 agents, no all-n mechanism), and its F04-C1
+> "finite decider" was withdrawn in wave 2 (inertia supermultiplicative; restored
+> bracket `10<=nu_2(C7^2)<=12`). Both are archived. The active next-session **design**
+> is the invention-first blackboard in
+> `research/08_open_exploration/2026-12-18_invention-first-blackboard/` (generate
+> without prior-art gates, develop leads across rounds, only then adversarial/prior-art
+> checks). The Track W text below is historical context.
 
 **This is the current handoff.** It supersedes the older `docs/HANDOFF_CLAUDE_STEP19.md` as a working brief (that file remains the historical technical briefing through Stage 41 / Socratic Step 18). The current strategy is [`PLAN.md`](PLAN.md); the one-page state is [`memory/WORKING_STATE.md`](memory/WORKING_STATE.md); the generated campaign index is [`research/README.md`](research/README.md).
 
