@@ -132,3 +132,9 @@ See docs/REASSESSMENT_2026-12-17.md (full review). Corridor unchanged; P1 false;
 - Exact m₁(3/5) = 31/101. Best products: n=3 p₁⊗p₂ 0.0286235 (p* beats it by 0.65%); n=4 p₂⊗p₂ 0.0086968811 (C1 0.5213), p*⊗p₁ 0.0087285 (C1 0.6067).
 - 1,280 n=4 runs (kicks of both products plus Dirichlet) found no point below p₂⊗p₂ (115 distinct KKT points). A cluster of non-product KKT points sits 1–2e-8 above it (supports 372–384, very flat: λ_min(K_T) = 6.2e-6 at p₂⊗p₂), all with C1 ≈ 0.520–0.522.
 - No C1<0 point at any global-minimum candidate for n ≤ 4. Numerical; no corridor movement.
+
+## 2026-12-18 — C1 at n = 5, s = 3/5 (`research/08_open_exploration/2026-12-18_c1-at-n5/`)
+
+- 256 runs at n=5 (16,807 states, W applied as a tensor power) found no point below the product p*⊗p₂ (m = 0.0026520437, C1 = 0.6565 = C1(p*) + C1(p₂)). A soft non-product cluster sits 1–6.5e-9 above it, with C1 ≈ 0.655–0.656.
+- Lowest points for n = 1..5 at s = 3/5: p₁, p₂, p*, p₂⊗p₂, p*⊗p₂, with C1 = 0.211, 0.261, 0.396, 0.521, 0.657. Above n = 3 they are products of the n = 2 and n = 3 records, so C1 > 0 there follows from additivity.
+- A plain KKT-MILP for the global m₂(3/5) (49 binaries, HiGHS) did not finish in 67 minutes and was stopped; a MILP route to W7-03 needs much stronger cuts. No corridor movement.
