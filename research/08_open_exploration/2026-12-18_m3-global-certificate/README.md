@@ -44,6 +44,16 @@ Thus the invariant moment vector at Lasserre order 2 (moments through degree 4) 
 
 These counts say the full direct 59,340 block is not necessary, but 38,862 moment variables and 20 representative complex Hermitian blocks (1×174, 19×173; realified they become 1×174, 19×346) still make the first higher-level SDP a substantial object. Next: implement the Fourier block basis explicitly (characters indexed by unordered pairs of frequencies) and solve the dual; do not treat the counts as a certificate.
 
+### 2026-12-18 — Stage 3: first level-2 moment bound computed
+
+We built the Fourier-adapted degree≤2 basis (constant; 343 linear modes; 58,996 unordered frequency pairs), imposed the 586 moment identities and the single representative localizing block, and solved the level-2 moment SDP.
+
+- **n=1 calibration:** exact m1(3/5)=0.3069306930693, but Lasserre order 2 returns 0.3026910546 (SCS and direct Clarabel agree after the triangle-order fix). So the first higher level is a valid lower bound but not exact already at n=1; do not expect it to equal m1.
+- **n=3 result (SCS, wick):** `0.027516860536` (primal; dual 0.027516785655), status solved, duality gap 7.49e−8, 400 iterations, 33.8 s after a 9.7 s build. The SDP has 38,862 variables and 361,121 cone rows (587 equalities + 20 moment blocks + one 344 localizer). Residuals res_pri=1.51e−5, res_dual=1.09e−5.
+- **Gap comparison:** the previous level-0 DNN bound is 0.02738429342; the exact target is m*=0.028437990688. Level 2 improves the lower bound by 0.0001325671, closing only **12.58%** of the DNN→m* gap. A gap of 0.00092113 remains. The numerical relaxation value is still far below the target.
+- **Extra valid cuts did not help:** adding `L(x_i^2)≤L(x_i)` and `L(x_i x_j)≥0` (all j, via the Fourier/cosine transform) gave 0.0275162337 vs 0.0275168605 — a change of −6.3e−7, within solver tolerance and no gain.
+- **Auxiliary methods:** CVXPY's symbolic block construction allocated ~55 GB before solve; the direct sparse SCS data path avoided that. A direct Clarabel n=3 cross-check (after fixing its triangle ordering) reached 54 GB RSS on wick and was killed after >3 min; no CLARABEL n=3 confirmation. The n=3 value is **SCS numerical only**.
+
 ## Claims
 
 | Claim | Status | Evidence | Independent check | Calibration quartet |
@@ -51,14 +61,17 @@ These counts say the full direct 59,340 block is not necessary, but 38,862 momen
 | p* exact: support 87, W_SS p*=m*1, m*=2218112/77998197, off-support slack ≥0.0009403 | computer-assisted exact (Q) | `checks/lock_target.py` | prior `c1_exact_check.py` rechecks p*; this script adds independent parser/recheck | n=3, s=3/5; strict KKT |
 | Aut(C7³) has 16464 elements; degree≤4 monomial orbits = 38,862 | exact Burnside | `checks/orbit_scope.py` | standalone; degree2=20 agrees with difference classes | — |
 | First higher moment SDP after translation/Fourier: 343 Hermitian blocks (one 174, 342×173); 20 character orbits under Aut, representative blocks 1×174 and 19×173 | exact representation count | `checks/block_scope.py` | direct character-orbit enumeration | C7³=343 vertices |
-| A level-2 SOS/moment lower bound reaches m* | open | not yet computed | to do | — |
+| Level-2 moment bound `0.0275168605` (SCS) vs target `0.0284379907`; improves DNN by 1.326e−4, closes 12.58% of gap | numerical | `checks/lasserre2_n3_scs_result.json`; `lasserre2_scs.py` | n=1 SCS/Clarabel agree; n=3 CLARABEL incomplete | target m*, DNN baseline |
+| n=1 Lasserre-2: 0.30269105 < exact m1=0.30693069 (SCS and Clarabel agree) | numerical | n=1 runs of `lasserre2_sdp.py`, `lasserre2_scs.py`, `lasserre2_clarabel.py` | two solver paths | shows hierarchy not exact at n=1 |
+| Extra x_i²≤x_i and x_i x_j≥0 cuts do not move level2 beyond tolerance | numerical | `checks/lasserre2_n3_scs_cuts_result.json` | not separately re-solved | — |
 | level-0 DNN only reaches u1-baseline 0.02738429 | numerical (prior report) | W6_B3, W5_C1 | not re-solved here | — |
 
 ## Next immediate work
 
-1. Build the Fourier-adapted degree≤2 monomial basis: constant, 343 linear Fourier modes, and the 58,996 unordered frequency pairs (their characters sum to the block label).
-2. Form the translation-invariant degree≤4 moments (orbit basis over full Aut) and map block entries to the 38,862 variables; impose the 586 equality orbits and one localizing matrix for x_i≥0 (the other 342 follow by symmetry).
-3. Solve the block SDP on wick with two solvers; a successful value must equal m*. If it falls short, inspect the dual and add cuts/next level per the plan.
+The first higher-level bound is now computed and is still far short. Next work is the `gap-close` task:
+1. Inspect the level-2 dual optimizer to identify which valid inequalities are violated, then add targeted cuts (simple degree-2 cuts did nothing).
+2. Estimate the order-3 moment SDP size; if feasible under symmetry, run it. Otherwise use the level-2 bound inside a support-face branch-and-bound.
+3. Do not report sqrt or any rate as a Theta(C7) bound: this is a finite n=3 relaxation.
 
 ## Reproduce
 
@@ -71,4 +84,4 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -W error block_scope.py
 
 ## Closing summary
 
-Target locked. The first higher-level moment matrix has 38,862 symmetry-reduced moment variables and, after translation Fourier block diagonalization and full Aut symmetry, only 20 PSD blocks of sizes 174/173. No lower bound has been computed yet; m3(3/5)=m* remains open.
+Target locked. The first higher-level moment SDP has 38,862 symmetry-reduced variables and 20 representative Hermitian blocks (174 + 19×173). Its level-2 lower bound is 0.0275168605, above the level-0 DNN 0.0273842934 by 1.326e−4 but still 9.21e−4 below m*=0.0284379907. The SCS bound closes only 12.58% of the gap; simple cuts do not help. m3(3/5)=m* remains open.
