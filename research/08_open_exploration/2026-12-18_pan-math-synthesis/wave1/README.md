@@ -1,5 +1,10 @@
 # Wave 1 — run record
 
+> **Correction (wave 2):** the wave-1 "finite decider" F04-C1 is withdrawn — the
+> inertia bound is only supermultiplicative, so finite `nu_2` is not an upper bound on
+> `kappa`.  See [`wave2/CORRECTION_F04.md`](../wave2/CORRECTION_F04.md).  The wave-1
+> messages below are frozen as produced.
+
 **Workflow:** `panmath-wave1` (99 agents) completed 2026-12-18.
 **Model:** default DeepSeek agent; no other provider available in this session.
 **Manifest:** `manifest.json` fixes 24 field ids and 12 pairings.

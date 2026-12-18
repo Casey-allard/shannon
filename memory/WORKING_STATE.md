@@ -21,7 +21,7 @@ Constant-degree positivity/quantum/SOS relaxations converge to $\vartheta$ (or s
 - Root-identity: $D_o=-\sum_j(1-t_j)^{-2}$; wedge lemma holds but has no below-line separator. Not a proof route.
 - Split closure: VSC(C7²)=10.936722<theta²=11.006916, VSC(C7³)=36.512219<theta³=36.517283 with shrinking relative gaps. No all-n result; do not quote the roots as Θ bounds.
 - **W-01 (2026-12-18, closed)**: type-refined fractional-Haemers n=2 test gives equality at the nearest 2-type and only finite-level deficits; exact uniform-C5 calibration fails (H_f(C5)=5/2, H_f(C5²)≥21/4) → logical kill of that relaxation. See `research/08_open_exploration/2026-12-18_weighted-c5-type-adaptive/`.
-- **Pan-math synthesis swarm (2026-12-18, active)**: wave 1 (99 agents, 24 fields, 12 fusions, 36 red-team, 3 integration) completed as a negative screen: 30 KILLED, 37 WEAKENED, 1 SURVIVES; no new all-n mechanism; strongest formal object X12 flag cone (n=2 numerical theta-tight), strongest finite decider F04-C1. See `research/08_open_exploration/2026-12-18_pan-math-synthesis/`.
+- **Pan-math synthesis swarm (2026-12-18, active)**: wave 1 (99 agents, 24 fields) negative screen: 30 KILLED, 37 WEAKENED, 1 SURVIVES; no new all-n mechanism. **Wave 2 correction**: the F04-C1 "finite decider" is withdrawn (inertia bound is only supermultiplicative; `10<=nu_2(C7^2)<=12`); only new formal object X12 flag cone (n=2 numerical theta-tight). See `research/08_open_exploration/2026-12-18_pan-math-synthesis/`.
 - **No all-n mechanism is currently proved. New strategy is in [`../PLAN.md`](../PLAN.md); immediate handoff is [`../HANDOFF.md`](../HANDOFF.md).**
 
 ## Pointers

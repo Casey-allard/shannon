@@ -86,10 +86,14 @@ is in `wave1/ledger.json` / `wave1/LEDGER.md`; the synthesis memo is
   **numerically theta-tight** (CLARABEL+SCS, float), so its first falsifier has fired
   numerically; the next step is exact re-certification, then n=3.  This is a test
   object, not a route.
-- **The strongest finite decider is F04-C1**: the asymptotic weighted-inertia capacity
-  kappa, known `Theta <= kappa <= H_f^R`, with `nu_1=3`, `11 <= nu_2(C7^2) <= 12`.
-  If `nu_2=11`, then `Theta<theta`; if `nu_2=12`, n>=3 and `kappa<theta` remain open.
-  No exact decision method for `nu_2` is established.
+- **Wave-2 correction (2026-12-18): the wave-1 "strongest finite decider" F04-C1 is
+  withdrawn.**  The inertia bound is only **supermultiplicative**; a finite `nu_2` is a
+  lower bound on the asymptotic rate `kappa`, not an upper bound.  The claimed
+  implication `nu_2=11 => Theta<theta` is invalid.  The restored bracket is
+  `10 <= nu_2(C7^2) <= 12` (exact witness 12; lower bound alpha=10), and no finite
+  decider remains.  See
+  [`wave2/CORRECTION_F04.md`](wave2/CORRECTION_F04.md) and
+  [`wave2/README.md`](wave2/README.md).
 - **Other portfolio entries are recorded theory or finite diagnostics, not routes:**
   F17-C1 (exact n=1 Fisher–Rao/Hellinger Hessian obstruction; only SURVIVES),
   F06-C2 (recorded FI-4 plus one untested n=4 cover probe), F03-C2/F05-C1 (recorded
@@ -155,12 +159,14 @@ From `wave1/integration/SYNTHESIS.md` §7 (adopted; ranking dissent above):
    to match their red-team `required_fix`; resolve the X05/X09 collisions.
 2. **X12/F02/F24 first:** fix cone containment, then exactly re-certify the existing
    n=2 point before any n=2 re-test; n=3 type-constant feasibility is the next test.
-3. **F04-C1:** verify whether exact `nu_2(C7^2)` has a certified decision method before
-   promising a decider.
+3. **F04-C1 is withdrawn after wave-2 correction** (supermultiplicativity direction;
+   no finite decider).  Do not spend a probe on `nu_2` as a Θ decider.
 4. **Finite diagnostics only:** F06-C2's n=4 cover probe, F03-C2's chi=0 423-block,
    F16-C1's cg profile.  Treat F17-C1 as a closed local obstruction.
 5. **No promotion:** no WEAKENED residue becomes a route; no corridor claim without a
-   proof.
+   proof.  After the correction the only new formal object is the X12 flag cone, with
+   n=2 numerically theta-tight; its next probe is exact re-certification, not a
+   promised route.
 
 ## 4. Ground rules for reading this session
 
