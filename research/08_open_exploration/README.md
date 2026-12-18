@@ -8,4 +8,6 @@ All phases: [`research/README.md`](../README.md).
 
 Start a campaign here with `python -B scripts/research_index.py --new 08_open_exploration <slug> "<question>"`. Read [`docs/DISCOVERY_GUIDE.md`](../../docs/DISCOVERY_GUIDE.md) and [`CONTRIBUTING.md`](../../CONTRIBUTING.md) first.
 
-_No campaigns yet._
+| Campaign | Dates | Status | Entry docs | Summary |
+| :--- | :--- | :--- | :--- | :--- |
+| [`2026-12-18_founding_lab/`](2026-12-18_founding_lab/) | 2026-12-18 | **active** | [`README.md`](2026-12-18_founding_lab/README.md), [`WHITEBOARD.md`](2026-12-18_founding_lab/WHITEBOARD.md) | Founding laboratory whiteboard: operator-Delsarte no-go, entropy/gadget/stability kills, and the theta split-closure candidate; no corridor movement. |
