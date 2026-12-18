@@ -67,7 +67,7 @@ The only negative value anywhere is the Wave 6 witness, above T. The deepest poi
 
 The Wave 6 witness (support 62) and the support-65 point were followed as branches in s, using an active-set KKT solve at each step of 0.0025, while they stayed strict local minimisers. Each was compared with the best-product line T(s) = m₁(s)·m₂(s). Here m₁(s) comes from enumerating all supports, and m₂(s) from n = 2 multistart, interpolated between grid points.
 
-**Support-62 branch.** It exists for s ∈ [0.590, 0.6175]. C1 falls from +0.060 to −0.048 along it, but the branch stays above the line throughout, by 1.0–1.25e-4 (about 0.4% relative):
+**Support-62 basin family.** Tracked in steps of 0.0025, the active set passes through supports 62 → 61 → 60 and then into a neighbouring 57-state basin. *Correction (2026-12-18):* this was first described as one branch. Finer tracking, in steps of 5e-5, shows that the original support-62 branch ends near s ≈ 0.6059, and the coarse steps then landed in the 57-state basin, which ends exactly at s = 1/φ (see the golden-ratio section below). Across all of these points C1 falls from +0.060 to −0.048, and every point stays above the line, by 1.0–1.25e-4 (about 0.4% relative):
 
 | s | support | m | T(s) | m − T | C1 | λ_min(K_T) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -97,7 +97,16 @@ The Wave 6 witness (support 62) and the support-65 point were followed as branch
 | 0.6150 | 60 | 0.029134181 | 0.028983261 | +1.51e-04 | -0.01407 | 1.9e-04 |
 | 0.6175 | 59 | 0.029194284 | 0.029041034 | +1.53e-04 | -0.02040 | 3.2e-04 |
 
-**Result.** Neither branch has a below-line point with C1 < 0. The only known negative-C1 basin stays above the best-product line by a stable margin wherever it exists.
+**Result.** None of these points lies below the line with C1 < 0. The known negative-C1 basins stay above the best-product line by a stable margin wherever they exist.
+
+## The golden-ratio endpoint (`checks/golden_check.py`, output in `checks/golden_check.out.txt`)
+
+Casey noticed that the deepest test point, s = 0.615, sits close to 1/φ = 0.6180340. It is not a coincidence. Two exact facts:
+
+1. **n = 1.** The 5-state supports of m₁(s), for example {0,2,4,5,6}, which contains the 4-vertex path 4–5–6–0, have det W_SS = (s² − s − 1)(s² + s − 1). This vanishes at s = 1/φ, and the n = 1 optimum switches from 5 states to 4 exactly there.
+2. **n = 3.** The 57-state C1 < 0 basin, at s = 1/φ computed exactly in ℚ(√5), has every weight positive and every outside slack positive except one: state (5,4,4) has slack exactly 0. The smallest other slack is 2.3e-4. So the basin stops being a KKT point exactly at s = 1/φ. Its matrix W_SS stays invertible there, so the mechanism differs from n = 1: here an outside state becomes tight.
+
+So s = 1/φ is a structural boundary of the s-interpolation, and C1 < 0 basins can end exactly on it. The F6 window [u₁, 0.6] lies below it.
 
 **Side result for G2.** At each grid point, n = 2 multistart (768 starts plus KKT refinement) was compared with the recorded n = 2 branch (supports S20/S21):
 
@@ -138,7 +147,8 @@ So the conjecture holds at s = 0.615 too. One trend needs watching: the lowest C
 | Claim | Status | Evidence | Independent check | Calibration quartet |
 | :--- | :--- | :--- | :--- | :--- |
 | No strict local minimiser with m ≤ m₁·m₂ and C1 ≤ 0.18 was found at n = 3, s = 3/5 | numerical (an adversarial search; not a proof) | `checks/spc_test2.py` | the same search reaches C1 < 0 above the line (control) | n/a |
-| Along the whole C1 < 0 basin (support-62 branch, s ∈ [0.590, 0.6175]) the branch stays 1.0–1.25e-4 above m₁(s)·m₂(s) | numerical (float64 branch tracking) | `checks/witness_track.py` | — | n/a |
+| Along the tracked C1 < 0 basins (supports 62 → 57, s ∈ [0.590, 1/φ)) every point stays 1.0–1.25e-4 above m₁(s)·m₂(s) | numerical (float64 branch tracking) | `checks/witness_track.py` | — | n/a |
+| The 57-state C1 < 0 basin ends exactly at s = 1/φ (outside state (5,4,4) has zero slack, everything else strict); the n = 1 optimum changes at 1/φ through det = (s² − s − 1)(s² + s − 1) | computer-assisted (exact, ℚ(√5)) | `checks/golden_check.py` | — | n/a |
 | At s = 0.615 the constrained search below m₁·m₂ bottoms out at C1 = 0.117, while the free control is at −0.041 | numerical (an adversarial search) | `checks/spc_test_s.py` | — | n/a |
 | On a grid over [0.5575, 0.6575] the recorded n = 2 branch is the best n = 2 point found | numerical (multistart) | same | — | n/a |
 | The conjecture fails with the weaker threshold m₁³ | exact (the Wave 6 witness has m = 0.0287362 < m₁³ = 0.0289149 and C1 < 0) | W6_C1; `../2026-12-18_founding_lab/checks/c1_exact_check_independent.py` | — | n/a |
