@@ -70,5 +70,5 @@ MANIFEST
 - old README archived: docs/archive/README_2026-12-18.md  check: test -f docs/archive/README_2026-12-18.md
 - old state archived: memory/archive/WORKING_STATE_2026-12-18.md  check: test -f memory/archive/WORKING_STATE_2026-12-18.md
 - next task: W-01 (weighted C5)                 check: grep -n '^## 4\. The next task' PICKUP.md
-- no jobs running: yes                           check: ssh -o BatchMode=yes wick 'pgrep -af "lasserre2|vsc_"' (no output)
+- no jobs running: yes                           check: ssh -o BatchMode=yes wick 'pgrep -af "[l]asserre2|[v]sc_"' (no output)
 ```
