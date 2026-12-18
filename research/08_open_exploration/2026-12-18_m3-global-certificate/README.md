@@ -40,9 +40,9 @@ All entries on support are positive, so p* is a strict exact KKT point. The prev
 
 Thus the invariant moment vector at Lasserre order 2 (moments through degree 4) has **38,862** variables. The degree≤2 monomial basis has dimension 59,340; the moment matrix is a 59,340×59,340 PSD block.
 
-`checks/block_scope.py` records the translation/Fourier block structure. `Z7³` has 343 characters; the degree≤2 monomial representation has dimension 174 for the trivial character and 173 for every other. Under the full Aut(C7³), these characters have 20 orbits (sizes 1,8,12,24,48). Therefore the symmetry-invariant moment PSD condition reduces to **20 blocks: one of size 174 and nineteen of size 173**. The moment-identity constraints for the equality sum p=1 live in degree≤3 and have 586 monomial orbits.
+`checks/block_scope.py` records the translation/Fourier block structure. `Z7³` has 343 characters; the degree≤2 monomial representation has dimension 174 for the trivial character and 173 for every other. Under the full Aut(C7³), these characters have 20 orbits (sizes 1,8,12,24,48). In a complex Fourier basis the Hermitian moment matrix commutes with translations and block-diagonalizes by character: 343 Hermitian blocks, 174 at the trivial character and 173 at each of the other 342. Under full Aut the characters fall into 20 orbits, so only **20 representative Hermitian blocks** need to be checked: one of size 174 and nineteen of size 173. The moment-identity constraints for the equality sum p=1 live in degree≤3 and have 586 monomial orbits.
 
-These counts say the full direct 59,340 block is not necessary, but 38,862 moment variables and 20 dense blocks of ~173 still make the first higher-level SDP a substantial object. Next: implement the Fourier block basis explicitly (characters indexed by unordered pairs of frequencies) and solve the dual; do not treat the counts as a certificate.
+These counts say the full direct 59,340 block is not necessary, but 38,862 moment variables and 20 representative complex Hermitian blocks (1×174, 19×173; realified they become 1×174, 19×346) still make the first higher-level SDP a substantial object. Next: implement the Fourier block basis explicitly (characters indexed by unordered pairs of frequencies) and solve the dual; do not treat the counts as a certificate.
 
 ## Claims
 
@@ -50,7 +50,7 @@ These counts say the full direct 59,340 block is not necessary, but 38,862 momen
 | :--- | :--- | :--- | :--- | :--- |
 | p* exact: support 87, W_SS p*=m*1, m*=2218112/77998197, off-support slack ≥0.0009403 | computer-assisted exact (Q) | `checks/lock_target.py` | prior `c1_exact_check.py` rechecks p*; this script adds independent parser/recheck | n=3, s=3/5; strict KKT |
 | Aut(C7³) has 16464 elements; degree≤4 monomial orbits = 38,862 | exact Burnside | `checks/orbit_scope.py` | standalone; degree2=20 agrees with difference classes | — |
-| First higher moment SDP after translation/Fourier: 20 blocks, sizes 174 and 19×173 | exact representation count | `checks/block_scope.py` | direct character-orbit enumeration | C7³=343 vertices |
+| First higher moment SDP after translation/Fourier: 343 Hermitian blocks (one 174, 342×173); 20 character orbits under Aut, representative blocks 1×174 and 19×173 | exact representation count | `checks/block_scope.py` | direct character-orbit enumeration | C7³=343 vertices |
 | A level-2 SOS/moment lower bound reaches m* | open | not yet computed | to do | — |
 | level-0 DNN only reaches u1-baseline 0.02738429 | numerical (prior report) | W6_B3, W5_C1 | not re-solved here | — |
 
