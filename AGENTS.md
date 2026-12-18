@@ -2,7 +2,7 @@
 
 1. **Preserve Context Window — Query the Full-Repo Index On Demand:**
    - Treat `memory/WORKING_STATE.md` as the primary live state anchor.
-   - Do **NOT** read giant chronological files (`README.md`, `docs/RESEARCH_CHRONICLE.md`, `docs/archive/*`, `research/stage26_theta_c7/PLAN.md`, or multi-hundred-line old stage reports) wholesale into context when a targeted search suffices.
+   - Do **NOT** read giant chronological files (`README.md`, `docs/RESEARCH_CHRONICLE.md`, `docs/archive/*`, `research/05_exact_theta_stages/stage26_theta_c7/PLAN.md`, or multi-hundred-line old stage reports) wholesale into context when a targeted search suffices.
    - Instead, query the full 50+ campaign, 4,145-file SQLite FTS5 index (`.md`, `.lean`, `.tex`, `.py`, `.cpp`, `.cu`) at zero context cost:
      `PYTHONDONTWRITEBYTECODE=1 /home/callard/shannon/.venv/bin/python -B /home/callard/shannon/scripts/archive_search.py "<concepts>"`
      (`--code` for scripts, `--lean` for Lean 4 theorems, `--all` for everything, `--raw` for exact FTS5 queries), then read only the exact matching line ranges (`StartLine`/`EndLine`).
@@ -24,5 +24,9 @@
 
 5. **Real Hardware & Read-Only Hygiene:**
    - Default `CUDA_VISIBLE_DEVICES=""` for local compute unless the user explicitly authorizes the RTX 4090.
-   - Point `TMPDIR=/home/callard/shannon/research/stage26_theta_c7/scratch` for large builds (avoid Linux's 30 GB `/tmp` tmpfs), run Python with `PYTHONDONTWRITEBYTECODE=1` and `-B`, leave `scratch/` clean and delete compiled ELF binaries before commits.
-   - Keep `ShannonC7/`, `paper/`, `arxiv_paper_*`, `RESULTS.md`, `/mnt/nvme2tb/`, `/shannon/` (gitignored nested Dec 9 clone), and closed `research/stage1..41/` untouched unless explicitly authorized.
+   - Point `TMPDIR=/home/callard/shannon/scratch` for large builds (avoid Linux's 30 GB `/tmp` tmpfs), run Python with `PYTHONDONTWRITEBYTECODE=1` and `-B`, leave `scratch/` clean and delete compiled ELF binaries before commits.
+   - Keep `ShannonC7/`, `papers/`, `RESULTS.md`, `/mnt/nvme2tb/`, `/shannon/` (gitignored nested Dec 9 clone), and every campaign marked `read-only` in `research/campaigns.json` untouched unless explicitly authorized.
+
+6. **Keep the Repository Structure Coherent:**
+   - Follow [`CONTRIBUTING.md`](CONTRIBUTING.md): campaigns live in `research/NN_<phase>/<campaign>/`, new ones start with `python -B scripts/research_index.py --new <phase> <slug> "<question>"`, and no campaign folder is ever renamed or moved.
+   - Run `python -B scripts/research_index.py --check` before committing. Advice for open-ended exploration: [`docs/DISCOVERY_GUIDE.md`](docs/DISCOVERY_GUIDE.md).

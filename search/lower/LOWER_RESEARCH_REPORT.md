@@ -34,7 +34,7 @@ Building on `FrontierLower.lean` (`3258822357711717 / 10^15` at $d = 220$) below
    - `shannon_capacity_c7_lower_w2b`: `3258838151461088 / 1000000000000000 ≤ shannonCapacity (SimpleGraph.cycleGraph 7)` (`3.258838151461088`), sharp (`c7_lower_w2b_sharp`)
    - Strictly surpasses M7 `ParityPeakLower` (`c7_lower_w2b_gt_parity_peak`), generated reproducibly by `search/lower/gen_w2b_lean.py`.
 
-### Honest M1 & Wave 2 Dead Ends (`search/lower/M1_SEARCH_NOTES.md`, `notes/RESEARCH_BREAKTHROUGHS.md`)
+### Honest M1 & Wave 2 Dead Ends (`search/lower/M1_SEARCH_NOTES.md`, `docs/notes/RESEARCH_BREAKTHROUGHS.md`)
 - Exhaustive `64,538,880`-automorphism `Aut(C_7^5)` 10D `T'` scan peaked at `27,480` (none `> 27,480`).
 - Exhaustive `282,475,249`-vertex 10D `0`/`1`-tight swap scan on `J^+` found `0` improvements beyond `C_1 = 27,488`.
 - Track S1 5D probes (`PortSystem.ofColoring` on `R_{5,7}`/`R_9` capped at `314`/`313`; `AuxPartition` ILS capped at `322`; `C_7^5` MIS probe peaked at `367`; non-367 `b >= 8 + 11*(367-a)` ILS peaked at `3625 < 4045`).

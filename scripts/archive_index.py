@@ -50,13 +50,10 @@ SCAN_ROOTS = [
     REPO_ROOT / "research",
     REPO_ROOT / "docs",
     REPO_ROOT / "memory",
-    REPO_ROOT / "notes",
     REPO_ROOT / "ShannonC7",
     REPO_ROOT / "verify",
     REPO_ROOT / "search",
-    REPO_ROOT / "paper",
-    REPO_ROOT / "arxiv_paper_c7_lower",
-    REPO_ROOT / "arxiv_paper_c7_lower_v2",
+    REPO_ROOT / "papers",
     REPO_ROOT / "scripts",
 ]
 
@@ -110,6 +107,9 @@ def classify_stage(rel_path: str) -> str:
     if not parts:
         return "root"
     if parts[0] == "research" and len(parts) >= 2:
+        # research/<NN_phase>/<campaign>/... -> the campaign name
+        if len(parts) >= 4 and parts[1][:2].isdigit() and parts[1][2:3] == "_":
+            return parts[2]
         return parts[1]
     if parts[0] == "ShannonC7":
         return "ShannonC7(Lean4)"

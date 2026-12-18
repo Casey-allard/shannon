@@ -19,7 +19,7 @@ description: >-
 Always point `TMPDIR` to NVMe scratch (avoiding Linux's 30 GB `/tmp` tmpfs):
 
 ```bash
-export TMPDIR=/home/callard/shannon/research/stage26_theta_c7/scratch
+export TMPDIR=/home/callard/shannon/scratch
 cd /home/callard/shannon
 lake build
 bash scripts/verify_axioms.sh
@@ -27,5 +27,5 @@ bash verify/run_e2e.sh
 ```
 
 ## 3. Post-Build Cleanup & Index Sync
-- Remove any temporary scratch files in `research/stage26_theta_c7/scratch/`.
+- Remove any temporary scratch files in `scratch/`.
 - Re-sync the archive index (`python -B scripts/archive_index.py --ensure`) so all newly proved Lean theorems are immediately searchable via `scripts/archive_search.py --lean "<theorem>"`.

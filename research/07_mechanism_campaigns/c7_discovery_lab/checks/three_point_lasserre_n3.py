@@ -1,0 +1,10 @@
+import numpy as np,itertools,importlib.util,json,time
+spec=importlib.util.spec_from_file_location('c37','/home/callard/shannon/research/01_spectral_and_upper_atlas/c7_new_math/cycle37/option1_s7_clifford_harmonic_dual.py')
+m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+coords=np.array(list(itertools.product(range(7),repeat=3)),dtype=np.int32)
+adj=m.c7_prod_adj(3)
+print('building n3 3point SDP: 343 verts, nonneighbors',343-27,flush=True)
+t=time.time()
+r=m.three_point_lasserre_sdp('C7^3',343,coords,adj,3,33)
+print('RESULT',r,'wall',time.time()-t)
+json.dump(r,open('/home/callard/shannon/research/07_mechanism_campaigns/c7_discovery_lab/checks/three_point_lasserre_n3_result.json','w'),indent=1)

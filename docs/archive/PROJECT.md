@@ -16,7 +16,7 @@ $$\frac{3258838151461088}{10^{15}} = 3.258838151461088 \text{ (`W2BLower.lean`, 
 - **Exact & finite-power bounds (`AlphaC7Cube`, `AlphaC7Quad`, `Pow6Lower`, `SmallPowers`):** $\alpha(C_7) = 3$, $\alpha(C_7^{\boxtimes 2}) = 10$, $\alpha(C_7^{\boxtimes 3}) = 33$, $108 \le \alpha(C_7^{\boxtimes 4}) \le 114$ (`alpha_c7_pow4_le_114`), $367 \le \alpha(C_7^{\boxtimes 5}) \le 399$ (`alpha_c7_pow5_le_399`; conditional $112 \implies 392$ and $111 \implies 388$ in `FinitePowerUpper.lean`), and $\alpha(C_7^{\boxtimes 6}) \ge 1{,}109$ (`alpha_c7_pow6_ge_1109` in `Pow6Lower.lean`).
 - **Complement $\overline{C_7}$ (`ComplementLower.lean`):** $\alpha(\overline{C_7}^{\boxtimes 5}) \ge 35$ (`c7_compl_lower_35`), and $2036581869953041 / 10^{15} \le \Theta(\overline{C_7}) \le 1 + \sec(\pi/7)$ at $d = 140$ (`c7_compl_lower_frontier`, strictly beating Bohman–Holzman $17^{1/4}$ via `c7_compl_lower_gt_bh`).
 - **Structural & barrier theorems (`StructuralBounds.lean`, `SlicePotentialBarrier.lean`, `MinrankLower.lean`, `AsymptoticSpectrumProbe.lean`):** Exact odd-cycle squares (`oddCycle_pow2_indepNum`), fractional clique covers ($7/2$, $7/3$), $\vartheta(C_7)\vartheta(\overline{C_7}) = 7$, `Gilbert32` Schrijver failure, `Haemers27`/`Schlafli27` Gate G3, Bukh–Cox fractional Haemers, universal-field minrank (`≥ 12` on $C_7^2$, `≥ 35` on $C_7^3$), slice-potential `1/2` barrier, and asymptotic spectrum collapse (`vrana_vt_simplex_collapse`, `c7_pow_schrijverTheta_eq`).
-- **Computational results & Barriers B1–B15 (`notes/RESEARCH_BREAKTHROUGHS.md`):** Unformalized C++/SAT results (`n113_solver.cpp` exhaustive $N=113$ refutation giving unformalized $\alpha(C_7^{\boxtimes 4}) \le 112$, $\alpha(C_7^{\boxtimes 5}) \le 392$; CaDiCaL $\operatorname{minrk}_{\mathbb{F}_3}(C_7^{\boxtimes 2}) \ge 13$), Bukh–Cox analytic minrank corollary (`≥ 13` for $k=2$, `≥ 43` for $k=3$), `49` obstruction-gated evaluations across Track B & Wave 2 `W2-D` (`0` breakthroughs), `W2-A` `d=8,9` (`12,111`, `39,636`), `W2-B` `Γ_fine`, `W2-C` `3^d`/`5^d` + `M_mixed` SDP collapse, `consult_geodesic` closures, and Barriers B1–B15.
+- **Computational results & Barriers B1–B15 (`docs/notes/RESEARCH_BREAKTHROUGHS.md`):** Unformalized C++/SAT results (`n113_solver.cpp` exhaustive $N=113$ refutation giving unformalized $\alpha(C_7^{\boxtimes 4}) \le 112$, $\alpha(C_7^{\boxtimes 5}) \le 392$; CaDiCaL $\operatorname{minrk}_{\mathbb{F}_3}(C_7^{\boxtimes 2}) \ge 13$), Bukh–Cox analytic minrank corollary (`≥ 13` for $k=2$, `≥ 43` for $k=3$), `49` obstruction-gated evaluations across Track B & Wave 2 `W2-D` (`0` breakthroughs), `W2-A` `d=8,9` (`12,111`, `39,636`), `W2-B` `Γ_fine`, `W2-C` `3^d`/`5^d` + `M_mixed` SDP collapse, `consult_geodesic` closures, and Barriers B1–B15.
 - **Storage layout:** Active Lean repository in `/home/callard/shannon`; bulk external refs & active scratch in `/mnt/nvme2tb/shannon_*` (`/mnt/plexpool` is root-owned `drwxr-xr-x root:root`, keeping `/` clean).
 
 ---
@@ -220,7 +220,7 @@ theorem ValidTuple.card_le_indepNum ...
 ├── HANDOFF.md                           -- Current repository handoff summary
 ├── TEST_INFRA.md                        -- Opaque-box E2E specification
 ├── TEST_READY.md                        -- E2E suite inventory & commands
-├── notes/progress.md                    -- Milestone log & dead ends
+├── docs/notes/progress.md                    -- Milestone log & dead ends
 ├── ShannonC7/
 │   ├── Defs.lean, Fekete.lean, CycleC7.lean
 │   ├── Lovasz.lean, LovaszC7.lean, CubicBounds.lean, Haemers.lean

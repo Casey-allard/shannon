@@ -9,19 +9,19 @@ Moved verbatim out of `memory/WORKING_STATE.md` on 2026-12-17 (its old lines 56�
 - **2026-12-15 — direction reset after Step 19 round 5 (user correction):**
   - Lower-bound engineering is closed as a direction. That covers H₆ and P* pentagon codes and zone codes.
   - The final verified H₆ record is 367.453427 per letter (2-zone 8+8, `r5_constructor/best_H6_2z_m8x8.txt`, lead verifier `verify/v_h6_zone_words.py`). It gives Θ(C₇) ≥ 3.258670, below C23.
-  - Round 6 attacks the deciding mechanism instead. The framing is `research/socratic_step19_blackboard/blackboard/r6_mechanism_framing.md`:
+  - Round 6 attacks the deciding mechanism instead. The framing is `research/06_socratic_steps/socratic_step19_blackboard/blackboard/r6_mechanism_framing.md`:
     - Branch B: find the source of complement-asymmetry on (C₇, C̄₇), with Haemers on G₂₇ as the worked example.
     - Branch A: why Θ = ϑ needs a limit object (non-constructive existence, or emptying the Stage 34 wedge with infinitely many relations).
     - The ρ(C̄₇/C₅) cohomomorphism squeeze proposed in Stage 34 Beat 1 was apparently never executed.
 - **2026-12-16 — r9–r14 and the partial review.** No mechanism found; the corridor is unchanged.
   - Closed: fixed-field arithmetic (Stage 36 T1.4 barrier); orbit-separable arithmetic; face-annihilating forms; three-channel idempotence; box-gluing / routing (Hypothesis AR reduces to Θ < ϑ or is false); parity amount and orientation (no separation at n = 2, 3).
   - New facts: Lemma P (C₅ α-ratios exceed √5 at every odd→even step); Γ* = D/a (single-copy routing captures the whole loss); unit-flat codes; orientation law; one-±3 convergence (Stage 40 M3-D1 = r8 §7.7 = Stage 38 D1-1).
-  - Records: `docs/BREAKTHROUGHS.md` §7 (and §6 corrections: C₉ skeleton refuted, F_c "iff" scope, R8/R10 repairs, Galois-obstruction precedents), `docs/OPEN_PROBLEMS.md` §8, `research/socratic_step19_blackboard/review/REVIEW_MASTER.md`.
+  - Records: `docs/BREAKTHROUGHS.md` §7 (and §6 corrections: C₉ skeleton refuted, F_c "iff" scope, R8/R10 repairs, Galois-obstruction precedents), `docs/OPEN_PROBLEMS.md` §8, `research/06_socratic_steps/socratic_step19_blackboard/review/REVIEW_MASTER.md`.
 - **2026-12-15 — Round 8 (mechanism round) and r8.** No mechanism found.
   - Closed: arithmetic at the prime above 7; rank-type functionals (Galois-symmetric); eight outside mechanisms; conditioning and product/flat Lasserre-2 ghosts; Fourier-shell inequalities (dilution).
   - New object: gadget G₉ (ϑ = 1 + ϑ₇, lead-verified), on which J fails the product rule. Under hypothesis (H×), J′ is a monotone derivation and no first-order certificate of Θ = ϑ exists; the residual door is a product whose Lovász dual is not a product (Conjecture β-H).
   - Lasserre-2 limit still open in [3.2721, ϑ]; Las₂(C₇) = 3; the n = 2 optimum is the mixture of the 980 real 10-codes.
-  - Full record: `research/socratic_step19_blackboard/blackboard/r8_coupling.md`.
+  - Full record: `research/06_socratic_steps/socratic_step19_blackboard/blackboard/r8_coupling.md`.
 - **2026-12-15 — Round 7 Seat Γ.**
   - The Galois-twisted bound cannot come from one-orbit (1-D shadow) constraints: the Γ-2 ghost has value ϑ² and passes every line.
   - The F_c bound equals a spectral parity balance.
@@ -166,7 +166,7 @@ Moved verbatim out of `memory/WORKING_STATE.md` on 2026-12-17 (its old lines 56�
     4. **$C_5^{*3}$ (`125`v) Rigidity & 1-Line OR-Product Non-Supermultiplicativity:**
        - Exact $B_3$-reduced `Tracial_NC(C_5^{\boxtimes 3}) = 11.00889354 < 11.180340 = \vartheta(C_5^{\boxtimes 3})` (`min_z = -9.54e-4`), proving $\xi_f(C_5^{*3}) \ge \mathbf{11.354456} > 5^{3/2}$. Compact unit-sphere Hermitian orthogonal reps of $C_5^{*3}$ hit `3.3e-14` (`max|dot| = 8.0e-8`) in $\mathbb{R}^{13}$ (`= \chi(C_5^{\boxtimes 3})`) and hit hard walls in BOTH $\mathbb{R}^{12}$ (`loss = 2.65, max|dot| = 0.41`) and $\mathbb{C}^{12}$ (`loss = 2.12, max|dot| = 0.30`); norm-regularized non-Hermitian real `M = UV^T` collapses completely at `r = 11` (`max_err = 1.000`).
        - Proved in 1 line that BOTH $\mathcal{H}_f^{\mathbb{C}}$ (`27 < 7 × 4.5 = 31.5`) and $\xi_f$ (`27 < 9 × 3.857 = 34.71`) fail OR-product supermultiplicativity on $G_{27} * \overline{G_{27}}$ (and $C_5 * C_5$: `5 < 6.25`), pinning down the exact structural missing link for Attack A: humanity currently has no general all-$n$ lower bound on unbounded non-circulant $\operatorname{minrk}_{\mathbb{C}}(G^{*n})$ (or $\xi_f(\overline{G}^{*n})$) strictly above $\max(\alpha(G^{*n}), \vartheta(G^{*n}))$.
-  - **Socratic Step 12 Triad Findings (NEW — Parallel 3-Track Cross-Pollinating Triad, Independently Verified `0` Errors, `research/socratic_step12_triad/STEP12_TRIAD_SYNTHESIS.md`):**
+  - **Socratic Step 12 Triad Findings (NEW — Parallel 3-Track Cross-Pollinating Triad, Independently Verified `0` Errors, `research/06_socratic_steps/socratic_step12_triad/STEP12_TRIAD_SYNTHESIS.md`):**
     1. **Unified Cross-Track Breakthrough — Exact Basis-Invariant Core-Sum & Two-Pole Edmonds Geometry (`Track A + B + C`):**
        - Proved exact Basis-Invariant Core-Sum Identity for EVERY edge-free linear code $H = \ker(P) \le \mathbb{F}_7^d$ ($V = H^\perp$): $|H| = \vartheta_7^d / (1 + \Sigma_{\mathrm{Core}}(V))$ (`u_1 = 0.801938, u_2 = 0.356896`; verified to `4.44e-15` on all 45 bases of `S41-11` and `1.95e-14` on 60 bases of `th_219`), giving the basis-free equivalence $\Theta_{\mathrm{lin}}(C_7) < \vartheta(C_7) \iff \Sigma_{\mathrm{Core}}(H^\perp) \ge e^{cd} - 1$.
        - Across all 2-block cuts $S$ ($|S|=2r$) of a 3-block code $W$, $\Sigma_{\mathrm{Core}}(V_S) = F_0^r - 1$ is **identically constant**, while Rényi-2 energy $R_2(V_S) = \sum_{\xi \neq 0} w(\xi)^2$ obeys exact Parseval + 1-line Cauchy–Schwarz (`Theorem B5`): $|Z(S)|/7^r \le R_2(V_S)/(1 + R_2(V_S))$ (`Spearman(R2 vs |Z|) = +0.9488`, $p = 1.02 \times 10^{-30}$). Exposes the **U-shaped Two-Pole Collapse**: low-$R_2$ flat Dual-Bohr pole (`Y6_neg`: `|Z|=612, w3={}, R2=0.2992, F_6=0.4573, root=0.878`, toward which Edmonds drives `th_219: |Z| 12,950 -> 2,806, [1,1,2] 3 -> 0, R2 0.8747 -> 0.6232, F_6 0.8835 -> 0.6466`) vs. high-$R_2$ coloop/`Thm B1` pole (`R2=2.96, F_6=0.7282..0.7689`). Also verified $\lambda_2(Z) \approx 0.45|Z|$ peaks strictly on $Z_0$, proving why flat-pole bounds require $Z_0$-modulated duals.
@@ -181,7 +181,7 @@ Moved verbatim out of `memory/WORKING_STATE.md` on 2026-12-17 (its old lines 56�
     4. **Track C — `alpha(Z4_H150_152_4D) <= 28` (3-Line Zero-SDP Proof), `42/52` Orbits Closed `< 27`, & 6D Primal Barriers:**
        - 3-line arithmetic proof (`-I = g^2`, $\alpha_{-I}(C_7^3\setminus\{0\}) = 32$ exact CP-SAT): $8|S| \le 6(33)+32 = 230 \implies \alpha(\mathrm{Z4\_H150\_152\_4D}) \le \mathbf{28}$ (beating Schrijver `<= 29`, tightening `cls 150, 152 <= 395`). Greedy LP-killing + exact CP-SAT closed **`42/52` (`80.8%`)** orbits `< 27` (`10` orbits `k9..k0` left, `k9/k8` at `26/29` leaves closed; tabu hits `26` `148×`, `27` `0×`).
        - `1.53M` 6D HNF evals yielded continuous lattice `Y_1050` (`0` conflicts) and 6T C++ forge hit **`1,099`** (`> 33^2`, `<< 1,198`), diagnosing the **5D Domain-Wall Penalty**; Hajós shears lock at `3^d` (`Thm C-QC1`) and cubic Meyer sets cap at `1.9938`. Also proved pairwise Fourier commutator energy fires on nonlinear `C_5^4_keyed_flat` (`G1` catch).
-  - **Socratic Step 13 Findings (NEW — Landmark $\Theta_{\mathrm{lin}}(C_7) < \vartheta(C_7)$ via Zero-`±3` Core-Only Duality & `K=2` Core-$L^1$ Theorem, Independently Verified `0` Errors, `research/socratic_step13_theta_lin/STEP13_REPORT.md`):**
+  - **Socratic Step 13 Findings (NEW — Landmark $\Theta_{\mathrm{lin}}(C_7) < \vartheta(C_7)$ via Zero-`±3` Core-Only Duality & `K=2` Core-$L^1$ Theorem, Independently Verified `0` Errors, `research/06_socratic_steps/socratic_step13_theta_lin/STEP13_REPORT.md`):**
     1. **Four New Unconditional All-$r$ Theorems (`Thms 13.1–13.4 [PROVED + VERIFIED TO < 1e-10]`):**
        - `Thm 13.1` (Core-Minimax & Positive-Part Duality): $\vartheta'_{\mathrm{Core}}(G_S) = 1 + 1/\min_{\mu \in \mathcal{P}(Z)} \max_{\mathrm{Core}}(-\widehat{\mu}) \le 1 + 1/(\min_\mu \mu^\top F_0 \mu)$, with 2-line bound $M^{-1} \ge ((F_0^r-1)^{-1} + \mathbb{E}_p[\widehat{\mu}_+])/\Pr_p(\widehat{\mu}<0)$ capturing `91.4%–98.4%` of true $M^{-1}$ (while diagnosing that bare $L^2$ `1 + 1/min_QP` loses exponential rate `rt: 0.982 -> 0.993`).
        - `Thm 13.2` (Exact $K=2$ Unconstrained Core-$L^1$ Duality & $K=1$ Positive-Part Duality): Capping Core duals at $0 \le y(\xi) \le 2w(\xi)$ (zero `±3` modes, zero blowup!) yields exact unconstrained primal $\vartheta'_{\mathrm{Core}, K=2}(G_S) = F_0^r - \min_{g \ge 0,\,g(0)=1,\,\mathrm{supp}(g)\subseteq\{0\}\cup Z(S)} \sum_{\mathrm{Core}} w(\xi)|\widehat{g}(\xi)|$ (and at $K=1$: $\sum_{\mathrm{Core}} w(\xi)\widehat{g}(\xi)_+$; passes `Gate G1` on $C_5$).
@@ -192,7 +192,7 @@ Moved verbatim out of `memory/WORKING_STATE.md` on 2026-12-17 (its old lines 56�
        - `r=8` (`5.76M`v, zero-trust unitary 8D-FFT ADMM): `M_{H_5}^{\oplus 4}` hits `K1=0.6473 (rt 0.9471)` & `K2=0.5306 (rt 0.9238, 5-dig exact)`; `DenseV_MH5_Bbad_r8 [13,14]` (`n_sub42=0, wt3={}`) hits `K1=0.8634 (K_eff=1.22)` & `K2=0.7481 (rt 0.9644, K_eff=2.60)`; `DenseV_th219fam_r8 [0,10]` (`|Z|=101,444`) hits **`K2=0.8585 (rt 0.9811, K_eff=2.23)`** (beating Track B's full 5.76M-freq `0.9312`!); and `Y8_neg` (`|Z|=6,512`, `0.11%` holes) hits **`K1=0.5849 (rt 0.9352)`** & **`K2=0.5055 (rt 0.9183, LB 0.4258 / rt 0.8988)`**!
     3. **Sharp Analytic Moment Capture & Subspace Anatomy:**
        - At the `K=2` minimizer $g^*$, pure $L^2/L^4$ Hölder $L_2^{3/2}/L_4^{1/2}$ captures **`71.3%–81.4%`** of the exact $L^1$ gap (`L_4/L_2 = 2.53 = O(1)` on `Y6_neg`), showing $|\widehat{g}^*|$ stays $O(1)$ on `Core` rather than blowing up to $M$. Active holes of `th_219 [0,3,10]` & `trkC2_187` collapse to 4D subspaces (`W_act^perp` supported on `8/12` & `9/12` coords); all `r=6` benchmarks contain `28–221` zero-hole codim-2 Core subspaces (`enrichment 1.24×–2.15×`).
-  - **Socratic Step 14 Triad Findings (NEW — Unparked All 3 Tracks in Parallel + Live Cross-Pollination, Independently Verified `0` Errors, `research/socratic_step14_triad/STEP14_TRIAD_SYNTHESIS.md`):**
+  - **Socratic Step 14 Triad Findings (NEW — Unparked All 3 Tracks in Parallel + Live Cross-Pollination, Independently Verified `0` Errors, `research/06_socratic_steps/socratic_step14_triad/STEP14_TRIAD_SYNTHESIS.md`):**
     1. **Track 1 — `Theorem 14.1` (One-Sided Huber-$L^2$ Duality `[PROVED + VERIFIED r=2..8]`) & Two Anti-Mirage Kills:**
        - Refuted unconstrained `Thm 13.4` tiling ($\Delta_\infty(M_{H_5}^{\oplus t}) \le 0.1167 = O(1)$), adversarial $L^2/L^4$ (single-mode $L_4$ spiking, `rt: 0.945 -> 0.981` even with Bochner $\widehat{g} \ge 0$), $T_\rho$ noise damping, and bare subset-averaging `R_2 <= 0.92235^r + Thm B5` (`|Z| <= 6.4565^r >> F_0^r`).
        - **`Theorem 14.1` (`[PROVED]`):** With $C^1$ convex one-sided Huber $\phi(u) = u^2$ ($u \le 1$), $2u - 1$ ($u > 1$), $V_{L^2}^+(S) = \min_{y \ge 0\text{ on Core},\; 1+\sum y\chi \le 0\text{ on }Z} \sum y^2/w = (F_0^r - 1) - \min_{g \ge 0,\,g(0)=1} \sum_{\mathrm{Core}} w(\xi)\phi(\widehat{g}(\xi))$, giving pure-$L^2$ Schrijver bound $\vartheta'(G_S) \le 1 + \sqrt{(F_0^r - 1)V_{L^2}^+(S)}$. Exact tensor-multiplicative on $M_{H_5}^{\oplus t}$ (`1 + V_L2+ = 2.131706^t`, `rt_CS = 0.96360^r`), **zero subexponential drift from `r=2..8`** (`M_{H_5}^t, Y6_neg, Y8_neg`: `rt_CS = 0.9626 -> 0.9603`, `Dir rt = 0.9424 -> 0.9326`), and beats Step 13's `K=2` on `DenseV_th219fam_r8 [0,10]` (`0.8572 < 0.8585`). Dissected `A41-22` `DenseV` `r=11,12` coloop cuts (`14/500, 4/500, 5/500` — 100% caused by weight-4 dual words with $c_k^\top u_k = 0$).
@@ -206,7 +206,7 @@ Moved verbatim out of `memory/WORKING_STATE.md` on 2026-12-17 (its old lines 56�
        - `Thm 14-3A.3` (`[PROVED — 2 LINES]`): Every symmetric fitting matrix of $C_7$ has $p \ge 4$ or $(p=3, q \ge 2)$, forcing $p_2 \ge 13 > \vartheta_7^2$ at $n=2$.
        - `Thm 14-3B.1/2` (`[PROVED + SYMPY]`): Scalar compactness + PSD + ALL 2-point clique inequalities fail Positive Control $G_{27}$ (`\vartheta_{clq}(G_{27}) = 9.000`). Any affine char-0 Nullstellensatz beating `365^{n/8} = 2.090675^n` (`11` on $C_5^{*3}$) strictly requires an even-integer certificate $2^m \in I_r(M(X))$ (SymPy-certified `$2 \in I_3$` Fano prototype; rank deficit `11 - 8 = 3` on $C_5^{*3}$).
        - **Live Cross-Pollination Lift (`Thm 14-3C.1/2`):** Proved BOTH `Thm 13.2` (`K=2`) and Track 1's `Thm 14.1` (Huber-$L^2$) lift unconditionally to ALL non-commuting tracial projections on linear quotients ($\alpha_{\mathrm{tr}}(G_S) \le 1 + \sqrt{(F_0^r-1)V_{L^2}^+(S)}$, verified `CLARABEL = SCS = 1.131706` on $M_{H_5}$), while proving `Gate G1` (`C_5^4_keyed_flat: CoreSum = 0`) refutes operator-norm capping $Q(\xi) \preceq 2w(\xi) I_b$ and full-graph unconstrained `Thm 13.2`/`14.1` collapses to $\vartheta_7^n$ via $M_{\mathrm{Lov}}^{\otimes n}$.
-  - **Socratic Step 15 Findings (NEW — Option 1 Deep Analytic Attack on `Theorem 14.1`, Options 2 & 3 Cleanly Shelved to Return, Independently Verified `0` Errors, `research/socratic_step15_thm14_1_proof/STEP15_REPORT.md`):**
+  - **Socratic Step 15 Findings (NEW — Option 1 Deep Analytic Attack on `Theorem 14.1`, Options 2 & 3 Cleanly Shelved to Return, Independently Verified `0` Errors, `research/06_socratic_steps/socratic_step15_thm14_1_proof/STEP15_REPORT.md`):**
     1. **Three New Exact All-$r$ Theorems (`Thms 15.1–15.3 [PROVED + VERIFIED]`):**
        - **`Thm 15.1` (Exact Scale-Free Huber-$L^2$ Identity & Implicit-$Z$ Equivalence):** Proved $V_{L^2}^+(S) = 1 / \min_{\mu \in \mathcal{P}(Z(S))} \sum_{\mathrm{Core}} w_S(\xi)(\widehat{\mu}(\xi)_-)^2$, $\alpha_{\mathrm{tr}}(G_S) \le \vartheta'(G_S) \le 1 + (L(S)-1)/\sqrt{E_{\mathrm{neg}}(S)}$, and $\operatorname{supp}(\mu) \subseteq Z(S) \iff (\mu \in \mathcal{P}(\mathbb{F}_7^r) \wedge \sum_{\mathrm{Core}} w_S \widehat{\mu} = -1)$ (independent `CLARABEL` gaps `1.7e-10..2.8e-9`; `Gate G1`: $E_{\mathrm{neg}}(C_5) = 1.000000000000$, single $C_7 = 1.0000000000$).
        - **`Thm 15.2` (Variable-$k$ Cut Duality & Near-Optimal $C_7^{\boxtimes k}$ Schrijver Primal Projection — `[Step 16 Precision Fix]`):** Generalized $2r$-column cuts to ANY cut size $m = n - k$: $\bar\vartheta^k \le \vartheta'(G_S) \le \bar\vartheta^k e^{\varepsilon n}$ and $\alpha_{\mathrm{tr}}(\overline{C_7^{\boxtimes k}}) \le \alpha_{\mathrm{tr}}(G_S)$ (Step 16 `Thm 16-B2` corrected the Step 15 lower-bound typo $\bar\vartheta^k \le \alpha_{\mathrm{tr}}(G_S)$, which fails at $k=1$ on both $C_5$ and $C_7$), proved $Z([n]) = \emptyset$ whenever $e^{\varepsilon n} < 2$, and proved $\nu_{I_k}(\eta) = \sum_{\xi_{I_k}=\eta} w_S(\xi)$ obeys $\sum_\eta \nu_{I_k}(\eta)\prod_{j=1}^k(1 + 2t_j\cos\frac{2\pi}{7}\eta_j) \equiv \bar\vartheta^k e^{\varepsilon n}$ (`err <= 1.1e-14`) with $\widehat{\nu_{I_k}}(a) = 7^r f_0^{(S)}(H_{I_k} a)$ an $e^{-\varepsilon n}$-near-optimal Schrijver primal of $C_7^{\boxtimes k}$ (shrinking $k=3 \to 2,1$ on `th_219` collapses holes `12,950 -> 68 -> 4`, activates `E_sgn = 2.72..4.24`, and drives `HubDir/L = 0.6335..0.6487` vs theoretical floor `0.6214`).
@@ -216,7 +216,7 @@ Moved verbatim out of `memory/WORKING_STATE.md` on 2026-12-17 (its old lines 56�
        - `Kill 15-2`: Low-degree Core dual ansatzes (`1p-wt/rho`, `2p-prod`, 57-param `RadLP = 0.994`, 25-param `LinLP = 0.958`, 91-param `PQLP = 0.885`) fail at $r = 6$.
        - `Kill 15-3`: Un-Edmondsed 2-block matrices approach `E_neg -> 1` (`M_adv_r4 = 1.0516 [rt 1.0127]`, `th_219_ORIG = 1.0591 [rt 1.0096]`); raw `r = 8` (`5.76M`v) `DenseV` shears hit `E_neg <= 1.346..1.494` (`Dir_F_ub = 0.9009`, `|Z| = 63k..83k`, `R_2 = 0.60..0.62`).
        - `Kill 15-4/5/6`: Unweighted Bochner Core-cliques $\Gamma_{\mathrm{Core}} \cong \overline{C_7^{\boxtimes m}}[V_S]$ cap at $L(S)$; Layer-0-only `DenseV` duals fail whenever $u \in Z(M)$ (`3/5` `r = 6` shears) and pure block-separable kernels erase $U$ (`M4-3`); 1-block Cauchy–Davenport + Hausdorff–Young Hölder on $g_3$ bottoms out at `3.3177..4.540 > 2.4725 = F_0^2`.
-  - **Socratic Step 16 Parallel Cross-Pollinating Triad Findings (NEW — All 3 Unparked Tracks Complete & Independently Verified `0` Errors, `research/socratic_step16_triad/STEP16_TRIAD_SYNTHESIS.md`):**
+  - **Socratic Step 16 Parallel Cross-Pollinating Triad Findings (NEW — All 3 Unparked Tracks Complete & Independently Verified `0` Errors, `research/06_socratic_steps/socratic_step16_triad/STEP16_TRIAD_SYNTHESIS.md`):**
     1. **Track 1 — Nonlinear/Tracial `Thm 15.2`, 5-Line $\alpha_{\mathrm{tr}}(\overline{C_7}) < \bar\vartheta_7$, 3D Core-Free Span Split, & `5.76M`v `DenseV` Dual (`Thms 16-B1/B2/B3, 16-A1`):**
        - **`Thm 16-B1` (`[PROVED + VERIFIED TO 1e-16]`):** Generalized `Thm 15.2` (Core-Sum identity, Gibbs law $\pi(\xi)$, $k$-variable polynomial identity, $C_q^{\boxtimes k}$ Schrijver primal projection $\nu_{I_k}$) to ALL arbitrary nonlinear independent sets AND ALL non-commuting tracial projection families $\{P_x\} \subset (\mathcal{M}, \tau)$ (verified on Gate `G1` keyed-flat $C_5^4$, $C_7^{1..5}$ `I_3..I_367`, and non-commuting $M_9(\mathbb{C})$ umbrellas).
        - **`Thm 16-B2` (`[PROVED + SYMPY]`):** 5-line proof of $\alpha_{\mathrm{tr}}(\overline{C_7}) < \bar\vartheta_7$ even in $\mathrm{II}_1$ factors ($Q(1) = (1 + 2\cos\tfrac{2\pi}{7})Q(2) \approx 2.2470\,Q(2)$, contradicting $\operatorname{spec}(Q) \subseteq \{0, 1\}$); corrected Step 15 `Thm 15.2` lower bound.
@@ -230,14 +230,14 @@ Moved verbatim out of `memory/WORKING_STATE.md` on 2026-12-17 (its old lines 56�
        - **`Thm 16-3A.1`:** Exact $\mathbb{Z}[\zeta_5]$ minor-norm GCD of Mergen `A11` is **`2^4 · 5^{18}`** ($p = 2$ unique unramified prime); $\operatorname{minrk}_{\mathbb{F}}(C_5^{*3}) \ge 10$ all fields; honest boundary: $\mathbb{F}_2$ `rk <= 10` (`d=2`) remains SAT on `44v, 52v, 68v` coupled subgraphs of $C_5^{*3}$, so `W10` parity NS requires Schur rank `d >= 3`.
        - **`Thm 16-3B.1` (`[DUAL-SOLVER + G1 KEYED-FLAT PASSED]`):** Full `DualNPA_2^{tr}` (length-4 dual words in $Q(\xi)^2=Q(\xi)$ with exact $\widehat{A}$-translation covariance) strictly beats `Anchored1.5` / Stage 29 `Primal Tracial_NC`: **`10.2106 < 10.3014`** on $C_7^2$ (`3.1954^2`) and **`4.1032 < 4.1280`** on $(\overline{C_7})^{\boxtimes 2}$ (`2.0256^2`); 10-irrep $B_3$-Wedderburn `Anchored1.5` hits `35.2437` on $C_7^3$ (`343`v) and `8.9815` (`2.07865^3`) on $(\overline{C_7})^{\boxtimes 3}$; passes Gate `G1` keyed-flat $C_5^4$ (`6.49e-14`).
        - **`Thm 16-3C.1` & Kills:** Verified $\alpha(C_5 \boxtimes G_{27}) \le 14$, $(C_5 \boxtimes G_{27})^{\boxtimes 2} \le 277.15 < 17.5^2$ (`q=12` channel dilution vs `245`/`215`); killed entrywise $G_W$ bounds (strictly inactive) and spin-2 complex Hermitian $C_7$ (`min sum(ev[3..7]^2) = 0.5057`).
-  - **Socratic Step 17 Findings (NEW — Direct All-$n$ Attack on $\Theta_{\mathrm{tr}}(C_7) \stackrel{?}{<} \vartheta(C_7)$ via Fourier Projections $\{Q(\xi)\}$, Zero Side-Quests, `research/socratic_step17_theta_tr_c7/STEP17_REPORT.md`):**
+  - **Socratic Step 17 Findings (NEW — Direct All-$n$ Attack on $\Theta_{\mathrm{tr}}(C_7) \stackrel{?}{<} \vartheta(C_7)$ via Fourier Projections $\{Q(\xi)\}$, Zero Side-Quests, `research/06_socratic_steps/socratic_step17_theta_tr_c7/STEP17_REPORT.md`):**
     1. **Four New All-$n$ Theorems Directly on $C_7^{\boxtimes n}$ (`Thms 17.1–17.4 [PROVED + VERIFIED]`):**
        - **`Thm 17.1` (Exact All-$n$ Operator Core-Sum, $\varepsilon = 0$ Duality, & Random-Background Dilution):** Proved $\sum_{\mathrm{Core}_7^n} w(\xi) Q(\eta+\xi) = e^{\varepsilon n} I$ (`SymPy`: `1+2u_1+2u_2 == \vartheta_7`; err `<= 4.4e-16`), exact $\varepsilon = 0$ duality $\alpha_{\mathrm{tr}}(C_7^{\boxtimes n}) = \vartheta_7^n \iff \alpha_{\mathrm{tr}}((\overline{C_7})^{\boxtimes n}) = \bar\vartheta_7^n$, canonical unital CPTP channel $\mathcal{E}_\eta(X) = e^{-\varepsilon n}\sum_{\mathrm{Core}} w(\xi) Q(\eta+\xi) X Q(\eta+\xi)$, AND proved the exact algebraic form of `p_F -> 0` dilution: subtracting uncorrelated random projections ($c_{\mathrm{rand}} \equiv \gamma_n$) from `(P5)` leaves literally `-1` out of `e^{\varepsilon n}` (`mean normalized covariance = -e^{-\varepsilon n} -> 0`).
        - **`Thm 17.2` (Exact Chebotarev Support Floor — Permanent Seal on Subspace-Restricted `DualNPA`):** Proved in 4 lines that every nonzero $h$ supported on $\{-1,0,1\}^n \subset \mathbb{Z}_7^n$ satisfies $|\operatorname{supp}(\widehat{h})| \ge 5^n$ (1D Chebotarev `min_sval = 0.296105`; tight on $\mathrm{Core}_7^n$), permanently sealing ALL low-dimensional subspace/small-subset restrictions of $\{Q(\xi)\}$ (including Step 16's 3D `span(\partial_1^+(j))` suggestion for $n \ge 4$).
        - **`Thm 17.3` (Universal Projection-Sum Trace Inequality):** 3-line Gram-matrix proof (`G = V^*V = I + A`, $\operatorname{Tr}(A)=0$) that $\tau((S-I)_+^2) \le \frac{M-1}{M}\tau(S^2-S)$ for every sum $S = \sum_{j=1}^M Q_j$ of orthogonal projections (matching BFGS adversarial max `0.900000` at $M=10$).
        - **`Thm 17.4` (Exponential Grassmannian Overdetermination & Primal Verdict):** Proved $\mathrm{DOF}/\mathrm{EQS} = 2(\bar\vartheta_7/3)^n e^{\varepsilon n} = 2 \cdot 0.703305^n e^{\varepsilon n} \to 0$ for all $b \ge 1$. Smooth complex Hermitian Grassmannian L-BFGS (`probe1b` + 1,500-iter `probe4` polish) hits every classical code (`1e-13..1e-22`) and hits hard stationary padded-classical walls on every test above $\alpha$ — including first unsealed `C_7^2 (b=161, r=16)` (`1.271e-3`, higher than proved-impossible `10.50` `1.064e-3`), `(C_7^c)^2 (b=81, r=20)` (`2.5/81` exact), `C_7^3 (34,1 / 67,2)` (`1/2244`, `4.5228e-4` exact), and `(C_7^c)^3 (9,1 / 17,2 / 25,3)`.
     2. **Decisive Diagnostic Kill (`Kill 17-1`):** Dual-solver LP (`HIGHS == CLARABEL`, diff `<= 2.2e-10`, `probe3`) proves that even at exact $\varepsilon = 0$, mixed non-Core distributions dodge ALL maximal cliques of $H_n = (\overline{C_7})^{\boxtimes n}$ for every $n \ge 2$ (`n=1..5`: `1.1099 -> 0.9936 -> 0.8858 -> 0.7907 -> 0.7051`, `root = 0.9325`), permanently killing 2-point clique-packing obstructions on $\{Q(\xi)\}$.
-  - **Socratic Step 18 Findings (NEW — Head-to-Head Dual-Front Attack Strictly on $C_7^{\boxtimes n}$, 100% Zero-Shared-Code Audited `8/8 PASS`, `research/socratic_step18_c7_head_to_head/STEP18_HEAD_TO_HEAD_SYNTHESIS.md`):**
+  - **Socratic Step 18 Findings (NEW — Head-to-Head Dual-Front Attack Strictly on $C_7^{\boxtimes n}$, 100% Zero-Shared-Code Audited `8/8 PASS`, `research/06_socratic_steps/socratic_step18_c7_head_to_head/STEP18_HEAD_TO_HEAD_SYNTHESIS.md`):**
     1. **Track 1 — Primal Asymptotic Front (`4/4 PASS` in `verify_step18_track1.py`):**
        - **Exact Continuous-Torus Lattice Theory (`Thms 1A-1, 1A-2, 1A-3 [PROVED — ALL-d]`):** Proved Exact $L_1$-Box Conflict Bijection (enabling exact Meet-in-the-Middle up to $d=13$), Universal 50% Cayley-Lattice Drop ($\deg(<2) > 0 \implies \alpha(G_{\mathrm{conf}}) \le M/2$), and Exact Shifted-Floor Deletion Bound ($\overline{d}_{\mathrm{floor}}(Y_d) = \sum_{x\in\Lambda\setminus\{0\},\|x\|_\infty<2}\prod_j \min(1, 2-|x_j|)$, certifying $\alpha(C_7^5) \ge 349.0600$ and verified `0`-conflict floored MIS `356` on $Y_5 = \mathrm{neg}(3,-1,-1,0,-1)$).
        - **Continuous-Torus Lattice Wall (`~3.21 << C23`) & Laurent Mahler-Measure Wall:** `0 / 2,744` two-sided Laurent polynomials with $M(P) \ge \mathrm{C23}$ survive wt $\le 3$ impulses (`max r_ub = 1.89979 < 2`, Jensen + Residue Theorem); cyclic/negacyclic zero-conflict lattices cap at $\sqrt{10} = 3.1623$ while over-dense lattices suffer `~1.80^d` conflict blowup (`d=6..13: 16 -> 1,534`); 12T SA discovered new verified `0`-conflict non-cyclic lattice records **`d=4: 105` (`3.201086`)**, **`d=6: 1,092` (`3.209005`, `> 33^2`, `+42` vs `Y_1050`)**, `d=7: 3,255`, `d=8: 11,025`, `d=9: 34,125` — saturating near `~3.21`.
@@ -247,7 +247,7 @@ Moved verbatim out of `memory/WORKING_STATE.md` on 2026-12-17 (its old lines 56�
        - **`Thm 2A-1` & `Thm 2A-2`:** Sealed PSD principal-minor / Gurvits / Schatten-$\theta$ (`\lambda_{\max}(M) \le \vartheta(\overline{G}) \implies \operatorname{Tr}(M^\theta) \ge \vartheta(G)`, fails `G_27` at `>= 9`), all diagonal-sign-invariant seminorms ($f(M) \ge f(I) = |V|$), $X_{I,I}=J$ (OR-product trap failing `Gate G1` on $C_5^2$), and SymPy-certified complex permanent (`per(M_2)=0` vs `2`) & $S_3$-immanant (`imm_{(2,1)}(M_3)=0` vs `3.4641`) non-submultiplicativity.
        - **`Thms 2B-1 & 2B-2`:** First Alon–Tarsi / CLP / $\mathbb{F}_7$ Hilbert-function audit in 41+ stages. Monomial bound `< \vartheta_7^n` needs $D < 0.7584 n$, whereas CLP $\rho_7(1/3) = 6.1562 \gg 3.5$, Alon–Füredi forces $\deg_{\mathbb{F}_7}(P) \ge 2n$, certified $C_7^{1..4}$ codes have near-generic Hilbert functions (`min_deg(P|_B=0) = 4, 9, 14`), and trig separating LPs need `dim = 7, 37, 123 >> |I|`. Proved exact Lovász Isometry $U_I^* U_I = I_{|I|}$ (`err <= 1.3e-15`).
        - **`Thm 2C-1` (Closes 12-Stage Misconception on Stage 29 `Open Lemma S29-MacroSOS`):** SymPy-certified $\Sigma_q B_q = 2 I_q, \Sigma_q \mathbf{1} = \mathbf{1}, \det(B_q) = 2$ proves an **exact degree-preserving affine isomorphism** $\operatorname{Span}_{\le k}\{I, P_x\} \equiv \operatorname{Span}_{\le k}\{I, F_y\} \equiv \operatorname{Span}_{\le k}\{I, W_y\} \equiv \operatorname{Span}_{\le k}\{I, S_x\}$, so EVERY fixed-degree $k$ SOS / `Tracial-NPA_k` in Void $\{W_y\}$ is IDENTICAL to vertex `Las_k` / `Tracial-NPA_k` and stays $\boxtimes$-supermultiplicative! `Void-Schrijver(C_7^n)` (both `>=` and exact covariant `==`) snaps identically to $\vartheta_7^4 = 121.1522$ at $n = 4$ (`3.1846 -> 10.7245 -> 36.3449 -> 121.1522`).
-  - **Socratic Step 19 Findings (Blackboard team session; `research/socratic_step19_blackboard/STEP19_BLACKBOARD_SYNTHESIS.md`; zero-shared-code lead verifiers in `verify/`):**
+  - **Socratic Step 19 Findings (Blackboard team session; `research/06_socratic_steps/socratic_step19_blackboard/STEP19_BLACKBOARD_SYNTHESIS.md`; zero-shared-code lead verifiers in `verify/`):**
     1. **ϑ(G_710) ∈ [368.510472, 368.511006]** [VERIFIED, `verify/v_theta_cert.py`]. ϑ(G_712) ∈ [368.88994, 368.89043]. α = 367 OPT on all G_710 relatives.
        - **Correction to Step 18:** its "primal" values 368.540 / 368.943 were SCS overshoots, above the certified upper bounds.
        - The ϑ-excess comes entirely from 8–10 frame-flip ports. These close at G_712. Whole frames add ≤ 0.9; there is no frame map.
@@ -286,7 +286,7 @@ Moved verbatim out of `memory/WORKING_STATE.md` on 2026-12-17 (its old lines 56�
 ## 2026-12-16 (end of session) — WHERE WE LEFT OFF
 **Corridor unchanged:** 3.2588407547 ≤ Θ(C₇) ≤ ϑ = 3.3176672074. The session stopped by the user's decision: "not really getting anywhere".
 
-**Read first next time:** `research/socratic_step19_blackboard/review/LEAD_READ_NOTES.md`. It has the full-history duplication table: most Step 19 "findings" restate upper_attack_v6, frontier_v2 or Stages 26–30. Also read `research/socratic_step20_theorists/00_BRIEF.md`, a one-page ledger of every closed route.
+**Read first next time:** `research/06_socratic_steps/socratic_step19_blackboard/review/LEAD_READ_NOTES.md`. It has the full-history duplication table: most Step 19 "findings" restate upper_attack_v6, frontier_v2 or Stages 26–30. Also read `research/06_socratic_steps/socratic_step20_theorists/00_BRIEF.md`, a one-page ledger of every closed route.
 
 **Discoveries this session (with honest novelty status):**
 1. **Linear capacity = weighted Davenport constant.**
@@ -300,7 +300,7 @@ Moved verbatim out of `memory/WORKING_STATE.md` on 2026-12-17 (its old lines 56�
    - G34 is an automorphism result, not an existence reduction.
    - gen26's exact DFS was audited as sound, but a random-branch timing puts the full run at ≥ 10 days on 30 threads. **Not run, by decision.**
    - A calibrated dual Core-Sum SA finds [10,6] and [12,7] exactly but gets only 0.21 against τ = 0.023 for [13,8]. The objective itself is Gen 9 G29's.
-5. **Step 20 theorist sessions** (`research/socratic_step20_theorists/`, 4 seats, reasoning only, about 2.2M tokens):
+5. **Step 20 theorist sessions** (`research/06_socratic_steps/socratic_step20_theorists/`, 4 seats, reasoning only, about 2.2M tokens):
    - The char-≠2 algebraic door is D3 (tracial) plus exceptional primes.
    - Void exclusion is Lasserre at the same degree.
    - Composition dichotomy: any assembled certificate either restates AR / Θ < ϑ or is a spectral point.
@@ -317,7 +317,7 @@ Moved verbatim out of `memory/WORKING_STATE.md` on 2026-12-17 (its old lines 56�
 - Theorist sessions are reasoning only.
 
 ## 2026-12-16 (later) — lead's full read of the unread review slices
-Read `upper_attack_v6` (log for generations 1–24 and the barriers index), `c7_frontier_v2` (theory map, 45-seal ledger, seminars 1–4, stages 3–6), Stages 28–30, the external sprints, the dead-ends registry, the chronicle, the Stage 26 theory map and the c7_new_math reports. Notes and a duplication table are in `research/socratic_step19_blackboard/review/LEAD_READ_NOTES.md`.
+Read `upper_attack_v6` (log for generations 1–24 and the barriers index), `c7_frontier_v2` (theory map, 45-seal ledger, seminars 1–4, stages 3–6), Stages 28–30, the external sprints, the dead-ends registry, the chronicle, the Stage 26 theory map and the c7_new_math reports. Notes and a duplication table are in `research/06_socratic_steps/socratic_step19_blackboard/review/LEAD_READ_NOTES.md`.
 
 Result: most of Step 19 rounds 7–8 and r8–r14 restates earlier work.
 - Galois obstruction: Seminars 1–2, W29.1, S42.
@@ -335,7 +335,7 @@ Genuinely new, and none of it moves Θ: C₃/C₉ Galois-silent, Lemma P/AR, the
 
 ## 2026-12-16 (Step 21, evening) — massive closure & synthesis campaign
 
-**Campaign:** `research/socratic_step21_breakthrough/` (7 seats + lead synthesis `STEP21_SYNTHESIS.md`; anchor `bb2c058`).
+**Campaign:** `research/06_socratic_steps/socratic_step21_breakthrough/` (7 seats + lead synthesis `STEP21_SYNTHESIS.md`; anchor `bb2c058`).
 
 - **Q-Ψ: strength-blind for d=1..12 (closed at the LP level).** All 54 feasible cells of the D₇≀S_d-symmetrised Delsarte type-LP with OA-strength vanish on frequency types of weight ≤ T equal ϑ^d (max relative deviation 3.0e-13; dual bounds θ^d+8.6e-9). T_max(d)=0,1,1,2,3,3,4,4,5,6,6,7 (LP-only wall, strictly below Rao); d=11 T=7 and d=12 T=8 are exactly infeasible by rational Farkas certificates. C5 gate passes (d≤11). The literal "primal OA" strengthening is refuted (OA strength does not force difference-type counts to be uniform; its correct projection form has the same row space as the spectral rows). ⇒ no Delsarte-level MR lever; the growing-strength OA blueprint is LP-consistent.
 - **char-7 D1 at n=3: negative.** Correct bracket is [9.33651, 10.3939]. The only char-7 effect is on non-optimal Z7^n circulants (their F7 rank *rises*). Next: test 7-integrality of Step 1's `O_idem(C7³) ≤ 35966/979` certificate.
@@ -345,14 +345,14 @@ Genuinely new, and none of it moves Θ: C₃/C₉ Galois-silent, Lemma P/AR, the
 - **Spectral synthesis:** admissibility filter; candidates S1 weighted-pentagon fixed-type gap (Θ_w(C5;p*)<ϑ_w), S2 tracial n=4 (Aitken 3.3126), S3 mixed Lovász–Motzkin Θ_mix(θ); new negative θ_α≥ϑ for all α.
 - **Literature:** no new sub-ϑ claim; public lower record still 6.99e-9 below C23; new imports: honeycomb representation hierarchy, higher-order Delsarte dual, exact-size integrality/capacity cuts.
 
-**Next:** S1 weighted-pentagon type-LP; nonlinear / exact-size strengthenings of Q-Ψ; S2 tracial n=4; Face-II G27 control; finish α(U_lowe_K6); char-7 7-integrality check. See `research/socratic_step21_breakthrough/STEP21_SYNTHESIS.md`.
+**Next:** S1 weighted-pentagon type-LP; nonlinear / exact-size strengthenings of Q-Ψ; S2 tracial n=4; Face-II G27 control; finish α(U_lowe_K6); char-7 7-integrality check. See `research/06_socratic_steps/socratic_step21_breakthrough/STEP21_SYNTHESIS.md`.
 
 
 ---
 
 ## 2026-12-16 (late evening) — Step 22 planning: the Grand Blackboard dispatch
 
-Plan and recon (no new theorem): `research/socratic_step22_grand_blackboard/` — `DISPATCH_PLAN.md` (roster of ~30 seats across six schools + command, ledger protocol, hypothesis-card template, scoring, wave schedule, seeded attack board), `EXTERNAL_FRONTIER_AUDIT.md` (late-2026 OpenAI/Anthropic scan: no new Θ(C₇) claim; top imports I1–I8), `PROBLEM_ANATOMY_PHYSICS.md` (equivalent formulations, phase-transition/order-parameter reading, physics-native H1–H7).
+Plan and recon (no new theorem): `research/06_socratic_steps/socratic_step22_grand_blackboard/` — `DISPATCH_PLAN.md` (roster of ~30 seats across six schools + command, ledger protocol, hypothesis-card template, scoring, wave schedule, seeded attack board), `EXTERNAL_FRONTIER_AUDIT.md` (late-2026 OpenAI/Anthropic scan: no new Θ(C₇) claim; top imports I1–I8), `PROBLEM_ANATOMY_PHYSICS.md` (equivalent formulations, phase-transition/order-parameter reading, physics-native H1–H7).
 
 Step 21 follow-up snapshot: CP-SAT t=1 subproblem returned UNKNOWN after 900 s (sol_size 1905; `multiframe_alpha/results/cpsat_K6_t1.json`); main CP-SAT (7 workers, 7200 s from 15:11 ET) still running.
 
@@ -363,7 +363,7 @@ Goal unchanged: Θ(C₇). The first wave (8 seats) is specified in `DISPATCH_PLA
 
 ## 2026-12-16 (evening; Step 22) — Grand Blackboard Rounds 1–5 (closure & cross-pollination)
 
-Full record: `research/socratic_step22_grand_blackboard/` — `ROUND1_SYNTHESIS.md` … `ROUND5_SYNTHESIS.md`, `wave1/*/README.md` (+ ROUND2/3/4/5 notes), `HYPOTHESIS_LEDGER.md`, `KILL_LEDGER.md`, `ASSUMPTION_LEDGER.md`, `BLACKBOARD.md`. **Corridor unchanged. No new theorem decided Θ.**
+Full record: `research/06_socratic_steps/socratic_step22_grand_blackboard/` — `ROUND1_SYNTHESIS.md` … `ROUND5_SYNTHESIS.md`, `wave1/*/README.md` (+ ROUND2/3/4/5 notes), `HYPOTHESIS_LEDGER.md`, `KILL_LEDGER.md`, `ASSUMPTION_LEDGER.md`, `BLACKBOARD.md`. **Corridor unchanged. No new theorem decided Θ.**
 
 **Closed/killed in this campaign:**
 - H22-006 "pass-band leakage" is a Delsarte-LP consequence (P_pass(a*)=(θ/7)^d; six independent derivations) — withdrawn. OA strength does not raise the floor; BCK LP-tight gives θ^d exactly.
@@ -380,7 +380,7 @@ Full record: `research/socratic_step22_grand_blackboard/` — `ROUND1_SYNTHESIS.
 
 ## 2026-12-16 (Round 6, while n=4 solvers run) — archive/external/cross-track synthesis
 
-Full: `research/socratic_step22_grand_blackboard/ROUND6_SYNTHESIS.md`. Corridor unchanged; CLARABEL n=4 (PID 1034847, 2.5h) + tight SCS (PID 1343045) still running (no valid value).
+Full: `research/06_socratic_steps/socratic_step22_grand_blackboard/ROUND6_SYNTHESIS.md`. Corridor unchanged; CLARABEL n=4 (PID 1034847, 2.5h) + tight SCS (PID 1343045) still running (no valid value).
 
 - **CT-A [Proved+Num]:** DNN-θ ceiling for mixed-LM — Z=X^{⊗d}/θ^d dual-feasible, λ_DNN(M_{d,k})≤θ^{−d} ∀d,k; "one cone, three ceilings". DNN cannot certify LM gain.
 - **Archive:** α(U_lowe_K6)≤370 (was 377; Track-M θ∈[370.2877,370.3533]); K7≤373, K8≤377. **ILas₂ door** executed: C7³ Las₂⁺ near-optimum violates integrality (371/406 moments in (0,1/343)); ILas₂(C7²)=10, ILas₂(C7³)≤34, C7⁴≤116. Tracial n4 gates max(108,TN2²=106.118,3TN3=105.731)≤TN4≤121.152193. θ-ceiling d4 via 35-type eigenmatrix; char7 n2 bracket [89/8,12.2458]; old mixed-LM bound.
@@ -410,7 +410,7 @@ Next: ILas₂(C7³)∈{33,34}; Li O(C7) SDP; θ-ceiling d4; tracial n4 when it l
 
 ## 2026-12-16 (Step 23) — Grand Convocation (8 fields): synthesis
 
-Full: `research/socratic_step23_convocation/STEP23_SYNTHESIS.md` + seat READMEs. Corridor unchanged.
+Full: `research/06_socratic_steps/socratic_step23_convocation/STEP23_SYNTHESIS.md` + seat READMEs. Corridor unchanged.
 
 - **θ-ceiling d=4 certified [Num]**: 35-type LP=θ⁴; 2-vertex DNN (λ .9246/.0754; P eigmin −2.8e−12, residual 2.7e−12); 1500 Dirichlet q min 141.23. d=4 wall refuted.
 - **Number theory: Integral Delsarte (IDel)** [Num]: integer autocorrelation N(d). D_int(7,2)=10=α (LP floor 11; |C|=11 integer-infeasible). ILas₂(C7ⁿ)≤D_int(7,n) [Proved]. D_int(7,3)∈{33,34} open. Only live arithmetic door = integrality gap; valuation/height spectral points refuted.
@@ -425,7 +425,7 @@ Full: `research/socratic_step23_convocation/STEP23_SYNTHESIS.md` + seat READMEs.
 
 ## 2026-12-16 late night — OPERATION C₇ CRASH Phase 0 (8 seats, new campaign)
 
-Charter: research/operation_c7_crash/CHARTER.md; synthesis: PHASE0_SYNTHESIS.md; 8 seat READMEs in phase0/. Corridor unchanged.
+Charter: research/07_mechanism_campaigns/operation_c7_crash/CHARTER.md; synthesis: PHASE0_SYNTHESIS.md; 8 seat READMEs in phase0/. Corridor unchanged.
 
 - **ERRATA (red-team):** IDel→ILas₂ reduction invalid as stated (ΣN=M² not implied by level-2 PSD; correct ILas₂≤D_int^≥; D_int^≥(7,2)=10 still; n=3 undecided). τ(2)=3 unsupported (Las₃(C7²)∈[10,10.0051]; τ=(2,≥3,≥3,≥3)); L₂ claim conditional. O(C7)≤4 not new best: Stage37 F-O numeric O_p(C7)=3.50000 → no conflict, Li lead near-dead. (L_int) missing UB; P1 Q₂ only [.700521,.816417].
 - **R-column (3-seat convergence):** identity θⁿ−M=θⁿQ(C), Q=(1/(7ⁿM))Σ_{k∉Z_n}L(k)|Ŝ(k)|²; θ-tight ⇒ support⊆Z_n. Out-of-Z_n mass .067→.020 (d2→7). Bias M=max|Ŝ|/|S|: 980 d2 optima .7115/.7406/.7741; random .547; C5²=1. Bias-Dichotomy conjecture; symmetry-broken bias-conditioned θ SDP next. Delsarte LP blind (peak .308).
@@ -436,7 +436,7 @@ Charter: research/operation_c7_crash/CHARTER.md; synthesis: PHASE0_SYNTHESIS.md;
 
 ## 2026-12-16 ~22:05 — OPERATION C₇ CRASH Phase 1 (4 tests + corrections)
 
-Synthesis: research/operation_c7_crash/PHASE1_SYNTHESIS.md. Corridor unchanged.
+Synthesis: research/07_mechanism_campaigns/operation_c7_crash/PHASE1_SYNTHESIS.md. Corridor unchanged.
 - **Bias separator:** θ-optimal face max diagonal bias 0.50054 vs 980 d2 optima .7115–.7741; bias-conditioned θ SDP at d2: BC_diag(1,3,.7115)=10.53544<θ² (max 10.68493), still >α₂=10; d3 bias-only no cut. Bias multiplicative ⇒ BDC only at rate→θ.
 - **R0 ε-column retired:** identity-only LP optimum ε_min=O((θ/7)^n)→0 (actual 2.6–18.2× floor); full Delsarte LP ε=0. Flat-extension defect threshold-dependent, no separator. 3-pt counts/diff support already in level-2 (corr .99915).
 - **Arithmetic:** D_pc(7,2)=10 proved (CP-SAT over 854 Galois triples; 11 infeasible 354 s). **D_int(7,3)∈{35,36} not {33,34}** (B3-sym f34,f35 exist; C=36 sym infeasible). e1 feasible at 11; binding = trace integrality + positivity N̂≥.018786. IDel3 real 3pt LP=36; integer N3 only. Tooth ≤1.
@@ -449,7 +449,7 @@ Synthesis: research/operation_c7_crash/PHASE1_SYNTHESIS.md. Corridor unchanged.
 
 ## 2026-12-16 ~22:28 — OPERATION C₇ CRASH Phase 2 (mechanism hunt)
 
-Synthesis: research/operation_c7_crash/PHASE2_SYNTHESIS.md. Corridor unchanged.
+Synthesis: research/07_mechanism_campaigns/operation_c7_crash/PHASE2_SYNTHESIS.md. Corridor unchanged.
 - Corrections: bias M_all(C×D)=max(not product; M_prim multiplies); θ-face bias price smooth & d2-only (d3 θ-face .7435 > 33-code .7077; 33-code bias span [.546,.766]); D_pc supermult (L_pc∈[Θ,θ]); D_pc(7,3)∈{33..36}; θ cubic ⇒ α_n<θⁿ ∀n.
 - **Closest to proof: IT-GAP/log-concavity.** n=2 exact rational KKT two-phase (support 21→20 at s*=.56354618; Sturm LC both), Δ₂ .224→.1815; new H₂ bound Δ≥η/n min .14164; conditional Θ≤3.30981. Missing: global n2 opt (DNN gap 2.4e−3), P1/LC all n, SP n≥5.
 - bias phase diagram Θ=supδ Θδ; support-cond θ d2 10.441; no engine. θ-rank; D_pc; rigidity weak; topology no bound; Branch A open.
@@ -458,7 +458,7 @@ Synthesis: research/operation_c7_crash/PHASE2_SYNTHESIS.md. Corridor unchanged.
 
 ## 2026-12-16 ~23:00 — OPERATION C₇ CRASH Phase 3 (M1 grade)
 
-Synthesis: research/operation_c7_crash/PHASE3_SYNTHESIS.md. Corridor unchanged.
+Synthesis: research/07_mechanism_campaigns/operation_c7_crash/PHASE3_SYNTHESIS.md. Corridor unchanged.
 - **M1 not certified, not killed.** n=2 global opt: proved only s=u1 (W≽0); s>u1 W indefinite; DNN frozen θ⁻² all s; K1 fails; KKT diagonal shift fails; KKT-MILP gap 17%; K2 SOS built but corrected SCS still running. Face-uniqueness proved. Global search candidate best.
 - **LC**: exact envelope-response identity (factor 2); sufficient Θ_n=2Var_p(h)−(Var−E)≥0; n=1 all graphs; n=2 conditional exact; no counterexamples; P1 n5 strict local min, n6 KKT; P1 second-order never refutable. Missing proof.
 - **T6 negative** (d3 BC_diag .54596 → θ³; 5 blind orbits); support-conditional θ d2 10.441, d3 36.0807; support-cond Las₂ n2=10 exact; bias-cond Las₂ unresolved; bias dead.
@@ -469,7 +469,7 @@ Synthesis: research/operation_c7_crash/PHASE3_SYNTHESIS.md. Corridor unchanged.
 
 ## 2026-12-16 ~23:50 — OPERATION C₇ CRASH Phase 4 (K2 rescue, A41-1 closed, LC round 2)
 
-Synthesis: research/operation_c7_crash/PHASE4_SYNTHESIS.md. Corridor unchanged.
+Synthesis: research/07_mechanism_campaigns/operation_c7_crash/PHASE4_SYNTHESIS.md. Corridor unchanged.
 - **K2 does NOT close n=2 gate.** After fixing swapped equality/inequality rows: K2 dual bound .093122280 at .60 vs candidate .093257070 (gap ≥1.35e−4); .58 1.07e−4; .56 3.61e−5. Chain DNN .09085 → K1 .09277 → K2 .093122 → cand .093257; K2 removes 73% K1 gap. Valid direction: K2*≤.0931223 (dual feasible); SCS primal infeasible. CLARABEL SolverError.
 - **A41-1 CLOSED:** direct Fourier Cholesky 35 1161² blocks; L2≥3.27208497 unconditional; τ(3) not computable (15,444² block); τ=(2,3,≥3,≥3).
 - LC round2: T-LC-5/7 positive; no counterexample; E[Var]≤E false (n5); CS target; P1 unproved.
@@ -479,7 +479,7 @@ Synthesis: research/operation_c7_crash/PHASE4_SYNTHESIS.md. Corridor unchanged.
 
 ## 2026-12-17 ~00:12 — OPERATION C₇ CRASH Phase 5: P1 FALSE; LC stands; finite reduction lost
 
-Synthesis: research/operation_c7_crash/PHASE5_SYNTHESIS.md. Corridor unchanged.
+Synthesis: research/07_mechanism_campaigns/operation_c7_crash/PHASE5_SYNTHESIS.md. Corridor unchanged.
 - **P1 block saturation FALSE in [u1,.60]** (n=3 s=.60 strict KKT, support 66, value .02860464 < m1*m2=.02862346; boundary s_c=.5956882). Δ3(.60)=.13209 (old floor .1815 void). Caveat m2*≥.09319576 (K2 lb .09312228).
 - **LC survives**: spectral hierarchy C_m (C1=δ≤2Var(h)); no counterexample; Θ/CS forms; n=5 .62 search none; LC not C7-specific.
 - **ANOVA was false**; corrected identity; δ≤2Var(h)⇒CS⇒LC survives. n=1 transition at φ^-1=.61803; P1-value holds .62; conditional bound 3.30570.

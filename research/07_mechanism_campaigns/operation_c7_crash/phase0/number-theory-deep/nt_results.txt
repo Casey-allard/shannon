@@ -1,0 +1,68 @@
+theta = 3.317667207394096  theta^2 = 11.006915699018139  theta^3 = 36.51728326918374
+n=1 LP optimal a = (1, 0, x-1, 2x-x^2): 0.8019377358048383 0.3568958678922094
+a2/a3 = 2.2469796037174676  u1 = 2.246979603717467  equal? True
+a2 minpoly y^3+2y^2-y-1 ; a3 minpoly y^3+3y^2-4y+1 ; theta minpoly y^3+7y^2-49y+49
+n=1 type-LP value 3.317667207394  theta^n 3.317667207394  diff 0.00e+00
+   n=1 a = [1.       0.       0.801938 0.356896]
+n=2 type-LP value 11.006915699018  theta^n 11.006915699018  diff 1.78e-15
+   n=2 optimal a is product? maxdiff 2.220446049250313e-16
+   n=2 active zero-frequency rows rank 40  with a(d)=0 rows rank 48  => optimal-face dim 0
+   => the n=2 LP optimum is a UNIQUE vertex a* (product); a2/a3=u1 irrational => no LP-perfect integer code ever
+n=3 type-LP value 36.517283269184  theta^n 36.517283269184  diff 7.11e-15
+
+n=1 code C={0,1,3} (difference set): M=3
+  xi=(1,) Q=3 T=6.000000 (7Q-M^2)/2=6.0 e2=12.000000 e3=8.000000
+  sum over projective classes of T = 6.0  = M(7^n-M)/2 = 6.0 ; all-characters sum = 3 M 7^n = 63
+
+n=2 max code from HiGHS MILP: M=10 C=[(0, 2), (1, 0), (1, 4), (2, 2), (3, 4), (3, 6), (4, 1), (5, 3), (5, 5), (6, 0)]
+T-profile (8 projective classes): [np.float64(6.0), np.float64(6.0), np.float64(6.0), np.float64(48.0), np.float64(69.0), np.float64(34.0), np.float64(20.0), np.float64(6.0)]
+sum T = 195.00000000000009  = M(49-M)/2 = 195.0
+all T == (7Q-M^2)/2 ; e2,e3 integers ; e3 = Norm_{Q(zeta)/Q}(z) >=0: [1, 1, 1, 127, 1849, 8, 29, 8]
+sum_xi Nhat = 490.0  expected 49*M = 490
+all 49 Fourier coefficients > 0 (7 not divide M=10)? True  min= 0.25474932103706555
+sum_xi T (all 49) = 1470  = 3 M 7^n
+E=sum_d N(d)^2 = 470  ; sum_xi Nhat^2 = 23030.0  = 49 E = 23030
+M=10: #compositions=8008  min|z|^2=0.002393  (this is the cheapest possible nonzero |z|^2)
+M=11: #compositions=12376  min|z|^2=0.018786  (this is the cheapest possible nonzero |z|^2)
+
+DONE nt_core
+
+### nt_trace_integral_milp.py
+M=11 status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+  T = [41, 55, 6, 6, 34, 6, 6, 55]
+  Q = [29, 33, 19, 19, 27, 19, 19, 33]
+  (0, 1) triple [ 0.  0. 41.] T=41.0 e2=0.0000 e3=0.0000
+  (1, 0) triple [ 0.  0. 55.] T=55.0 e2=0.0000 e3=0.0000
+  (1, 1) triple [0.    0.109 5.891] T=6.0 e2=0.6407 e3=0.0000
+  (1, 2) triple [0.056 0.068 5.876] T=6.0 e2=0.7338 e3=0.0224
+  (1, 3) triple [32.545  0.     1.455] T=34.0 e2=47.3481 e3=0.0000
+  (1, 4) triple [-0.  0.  6.] T=6.0 e2=0.0000 e3=-0.0000
+  (1, 5) triple [ 0.029 -0.     5.971] T=6.0 e2=0.1713 e3=-0.0000
+  (1, 6) triple [ 0.  0. 55.] T=55.0 e2=0.0000 e3=0.0000
+M=10 status=0 Optimization terminated successfully. (HiGHS Status 7: Optimal)
+  T = [13, 20, 6, 62, 34, 6, 34, 20]
+  Q = [18, 20, 16, 32, 24, 16, 24, 20]
+  (0, 1) triple [ 0.  0. 13.] T=13.0 e2=0.0000 e3=0.0000
+  (1, 0) triple [ 0. -0. 20.] T=20.0 e2=-0.0000 e3=-0.0000
+  (1, 1) triple [0. 6. 0.] T=6.0 e2=0.0000 e3=0.0000
+  (1, 2) triple [ 1.835 22.4   37.766] T=62.0 e2=956.3165 e3=1551.9322
+  (1, 3) triple [26.876  0.     7.124] T=34.0 e2=191.4553 e3=0.0000
+  (1, 4) triple [0. 6. 0.] T=6.0 e2=0.0000 e3=0.0000
+  (1, 5) triple [ 0. 34.  0.] T=34.0 e2=0.0000 e3=0.0000
+  (1, 6) triple [ 0.    15.922  4.078] T=20.0 e2=64.9343 e3=0.0000
+
+### nt_pc_delsarte.py
+/home/callard/shannon/research/07_mechanism_campaigns/operation_c7_crash/phase0/number-theory-deep/nt_pc_delsarte.py:8: SyntaxWarning: invalid escape sequence '\{'
+  Require a(0)=1, a(d)=0 for d in D={-1,0,1}^n\{0}, a(d)>=0.  Maximise M.
+n=1 exact enumeration:
+  q=7 M=3 -> FEASIBLE (0, 0, 1, 0, 1, 0, 1)
+  q=7 M=4 -> INFEASIBLE 
+  q=5 M=2 -> FEASIBLE (0, 0, 1, 0, 1)
+  q=5 M=3 -> INFEASIBLE 
+n=2 M=10 count-profile from the 10-code: cost = 3.4674344633485987e-28
+n=2 M=11 SA seed=0 best_cost=0.2699 (sum a_D^2=0.002699) time=6.7s
+n=2 M=11 SA seed=1 best_cost=0.3373 (sum a_D^2=0.003373) time=6.9s
+n=2 M=11 SA seed=2 best_cost=0.2361 (sum a_D^2=0.002361) time=6.7s
+n=2 M=11 SA seed=3 best_cost=0.2024 (sum a_D^2=0.002024) time=7.0s
+n=2 M=11 SA seed=4 best_cost=0.2024 (sum a_D^2=0.002024) time=6.7s
+n=2 M=11 SA seed=5 best_cost=0.2024 (sum a_D^2=0.002024) time=6.7s

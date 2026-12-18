@@ -72,7 +72,7 @@ def render_dashboard(stats: dict) -> str:
         f"*Last synced: `{stats['updated_utc']}` | Toolchain: `{stats['lean_toolchain']}` (`Mathlib {stats['mathlib_rev']}`) | Kernel Axioms: `{{propext, Classical.choice, Quot.sound}}` (`{lv['sorry_count']}` sorry, `{lv['native_decide_count']}` native_decide)*",
         "",
         "### Quick Links",
-        "- **Compiled Paper PDF:** [`paper/main.pdf`](paper/main.pdf) (`15` pages) · **LaTeX Source:** [`paper/main.tex`](paper/main.tex) · **arXiv Bundle:** [`paper/arxiv_source.tar.gz`](paper/arxiv_source.tar.gz)",
+        "- **Compiled Paper PDF:** [`papers/paper/main.pdf`](papers/paper/main.pdf) (`15` pages) · **LaTeX Source:** [`papers/paper/main.tex`](papers/paper/main.tex) · **arXiv Bundle:** [`papers/paper/arxiv_source.tar.gz`](papers/paper/arxiv_source.tar.gz)",
         "- **Canonical Breakthrough Log:** [`BREAKTHROUGHS.md`](BREAKTHROUGHS.md) · **Machine-Readable Stats:** [`stats.json`](stats.json) · **Full Theorem Summary:** [`RESULTS.md`](RESULTS.md)",
         "",
         "### Live Asymptotic Corridor",

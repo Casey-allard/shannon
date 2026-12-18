@@ -2,34 +2,35 @@
 
 Welcome to the Shannon Capacity of the 7-Cycle ($\Theta(C_7)$) research repository (`Casey-allard/shannon`, branch `main`).
 Read this file and follow **all rules in [`AGENTS.md`](AGENTS.md)** strictly.
+Repository layout and rules for adding work: [`CONTRIBUTING.md`](CONTRIBUTING.md). Advice for open-ended exploration: [`docs/DISCOVERY_GUIDE.md`](docs/DISCOVERY_GUIDE.md).
 
 ---
 
 ## 1. Mandatory First Reads (Read ONLY These First — Do NOT Dump Giant Logs)
 
 1. **[`memory/WORKING_STATE.md`](memory/WORKING_STATE.md)** — Live working-memory anchor. §1–§3: ground truth, diagnostic map, unsealed territory. §4: the current frontier. §5: recent log (append new entries there). Update it whenever a genuine mathematical finding, refutation, or step completes. Older entries are in [`memory/WORKING_STATE_HISTORY.md`](memory/WORKING_STATE_HISTORY.md) (search it; don't read it whole).
-2. **[`research/README.md`](research/README.md)** — Map of all 65 campaign folders, grouped by phase in date order, with entry docs and read-only status.
+2. **[`research/README.md`](research/README.md)** — Index of every campaign, in phase folders `research/NN_<phase>/`. Generated from `research/campaigns.json` by `scripts/research_index.py`; start new campaigns with its `--new` option (see `CONTRIBUTING.md`).
 3. **[`docs/HANDOFF_CLAUDE_STEP19.md`](docs/HANDOFF_CLAUDE_STEP19.md)** — Background briefing for Stages 1–41 + Socratic Steps 1–18 and all permanent seals. It was written before Step 19 and does not cover Steps 19–23 or the Dec 16–17 campaigns.
 
-**Current campaign:** `research/c7_grand_blackboard_2026_12_17/` (Grand Blackboard; Wave 6 is the latest).
+**Current campaign:** `research/07_mechanism_campaigns/c7_grand_blackboard_2026_12_17/` (Grand Blackboard; Wave 6 is the latest).
 
 **Where things live:**
 
 | Path | Contents |
 | :--- | :--- |
-| `memory/` | `WORKING_STATE.md` (live), `WORKING_STATE_HISTORY.md` (older log), `ARCHIVE_INDEX.sqlite` (search index, gitignored; rebuild with `scripts/archive_index.py`) |
-| `research/` | One folder per campaign. Never rename or move them: 3,822 tracked files hardcode these paths. Map: `research/README.md` |
-| `docs/` | Cross-campaign docs: `BREAKTHROUGHS.md`, `OPEN_PROBLEMS.md`, `LEAN_VERIFICATION.md`, `REASSESSMENT_2026-12-17.md`, `RESEARCH_CHRONICLE.md` (large), `HANDOFF_CLAUDE_STEP19.md`; `docs/archive/` holds superseded docs |
+| `memory/` | `WORKING_STATE.md` (live), `WORKING_STATE_HISTORY.md` (older log), `ARCHIVE_INDEX.sqlite` (search index, gitignored; rebuild with `scripts/archive_index.py --rebuild`) |
+| `research/NN_<phase>/<campaign>/` | One folder per campaign, in phases `01_spectral_and_upper_atlas` … `07_mechanism_campaigns`; new work goes in `08_open_exploration/`. Never rename or move a campaign folder. Registry: `research/campaigns.json`; old→new paths: `research/MIGRATION_2026-12-17.json` |
+| `docs/` | Cross-campaign docs: `BREAKTHROUGHS.md`, `OPEN_PROBLEMS.md`, `LEAN_VERIFICATION.md`, `REASSESSMENT_2026-12-17.md`, `DISCOVERY_GUIDE.md`, `RESEARCH_CHRONICLE.md` (large), `HANDOFF_CLAUDE_STEP19.md`; `docs/notes/` (early briefings, 2026-12-16 review pack); `docs/archive/` (superseded) |
 | `ShannonC7/` + `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | Lean 4 library (read-only) |
-| `scripts/` | `archive_search.py`, `archive_index.py`, `calibration_suite.py`, `repo_health.py`, `update_live_stats.py` (writes `stats.json`), `verify_axioms.sh`, `setup_env.sh` |
+| `scripts/` | `archive_search.py`, `archive_index.py`, `calibration_suite.py`, `repo_health.py`, `research_index.py`, `update_live_stats.py` (writes `stats.json`), `verify_axioms.sh`, `setup_env.sh` |
 | `verify/` | Tiered end-to-end audit harness (Nov 29) |
+| `search/` | Original lower/upper search code (Nov 29); `verify/` depends on this path |
 | `external/c7_proof_bundle/` | Certificates, `MANIFEST.sha256`, `THEOREM_LEDGER.md` (Nov 28) |
-| `search/lower/` | Original lower-bound search code (Nov 29) |
-| `notes/` | Early briefings and the 2026-12-16 review pack (`notes/review_2026-12-16/`) |
-| `paper/`, `arxiv_paper_c7_lower/`, `arxiv_paper_c7_lower_v2/`, `RESULTS.md` | Papers and results (read-only) |
+| `papers/` | `paper/`, `arxiv_paper_c7_lower/`, `arxiv_paper_c7_lower_v2/` (read-only) |
+| `scratch/` | `TMPDIR` for large jobs (gitignored; keep it empty) |
 | `.agents/` | Hooks and skills for agent runners |
 
-Do **NOT** read giant chronological archives (`README.md`, `docs/RESEARCH_CHRONICLE.md`, `docs/archive/*`, `research/stage26_theta_c7/PLAN.md`, or old multi-hundred-line stage reports) wholesale into context. Query the full 50+ campaign, 5,800+ file SQLite FTS5 index on demand at zero context cost:
+Do **NOT** read giant chronological archives (`README.md`, `docs/RESEARCH_CHRONICLE.md`, `docs/archive/*`, `research/05_exact_theta_stages/stage26_theta_c7/PLAN.md`, or old multi-hundred-line stage reports) wholesale into context. Query the full 50+ campaign, 5,800+ file SQLite FTS5 index on demand at zero context cost:
 ```bash
 PYTHONDONTWRITEBYTECODE=1 /home/callard/shannon/.venv/bin/python -B /home/callard/shannon/scripts/archive_search.py "<concepts>"
 # Flags: --code (scripts), --lean (Lean 4 theorems), --all (everything), --raw (exact FTS5)
@@ -65,9 +66,9 @@ $$\Theta(C_7) := \lim_{n \to \infty} \alpha(C_7^{\boxtimes n})^{1/n} = \lim_{n \
 5. **Never Work in a Silo (user rule, 2026-12-15):** Before and during *every* step, search the repo for prior work that helps, or that could spark a new idea combined with the current path. Sources: `scripts/archive_search.py`, stage reports, Socratic steps, seals, blackboard files, and other seats' outputs. Always cross-pollinate: connect each new result to everything else in the project, and state those connections. Never restart a line of work already shown unable to decide $\Theta(C_7)$. Every agent brief must carry this rule.
 6. **Hardware & Read-Only Hygiene:**
    - Default `CUDA_VISIBLE_DEVICES=""` unless the user explicitly authorizes the local RTX 4090.
-   - Run Python as: `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/home/callard/shannon/research/stage26_theta_c7/scratch /home/callard/shannon/.venv/bin/python -B -W error <script.py>`.
-   - Delete compiled ELF binaries and leave `research/stage26_theta_c7/scratch/` completely empty before committing.
-   - **STRICTLY READ-ONLY (never modify unless explicitly authorized):** `ShannonC7/`, `paper/`, `arxiv_paper_*`, `RESULTS.md`, `/mnt/nvme2tb/`, `shannon/` (gitignored nested Dec 9 clone), and closed `research/stage1..41/` and `research/socratic_step12..18/`.
+   - Run Python as: `PYTHONDONTWRITEBYTECODE=1 TMPDIR=/home/callard/shannon/scratch /home/callard/shannon/.venv/bin/python -B -W error <script.py>`.
+   - Delete compiled ELF binaries and leave `scratch/` completely empty before committing.
+   - **STRICTLY READ-ONLY (never modify unless explicitly authorized):** `ShannonC7/`, `papers/`, `RESULTS.md`, `/mnt/nvme2tb/`, `shannon/` (gitignored nested Dec 9 clone), and every campaign marked `read-only` in `research/campaigns.json` (stages 7–41 and Socratic steps 12–18).
    - Check repository health anytime via:
      `PYTHONDONTWRITEBYTECODE=1 /home/callard/shannon/.venv/bin/python -B /home/callard/shannon/scripts/repo_health.py`
    - Commit and `git push origin main` clean verified milestones.

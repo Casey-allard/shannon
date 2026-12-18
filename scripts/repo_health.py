@@ -22,8 +22,23 @@ import archive_index  # noqa: E402
 ERROR_LOG = REPO_ROOT / ".agents" / "state" / "hook_errors.log"
 HOOKS_JSON = REPO_ROOT / ".agents" / "hooks.json"
 HOOKS_DIR = REPO_ROOT / ".agents" / "hooks"
-SCRATCH_DIR = REPO_ROOT / "research" / "stage26_theta_c7" / "scratch"
-READONLY_PREFIXES = ("ShannonC7/", "paper/", "arxiv_paper_", "RESULTS.md")
+SCRATCH_DIR = REPO_ROOT / "scratch"
+READONLY_PREFIXES = (
+    "ShannonC7/",
+    "papers/",
+    "RESULTS.md",
+    "research/02_discovery_stages/stage",
+    "research/03_charter_probes/stage24_direct/",
+    "research/04_specialized_attacks/stage25_theta_c7/",
+    "research/05_exact_theta_stages/stage",
+    "research/06_socratic_steps/socratic_step12_triad/",
+    "research/06_socratic_steps/socratic_step13_theta_lin/",
+    "research/06_socratic_steps/socratic_step14_triad/",
+    "research/06_socratic_steps/socratic_step15_thm14_1_proof/",
+    "research/06_socratic_steps/socratic_step16_triad/",
+    "research/06_socratic_steps/socratic_step17_theta_tr_c7/",
+    "research/06_socratic_steps/socratic_step18_c7_head_to_head/",
+)
 
 
 def check_syntax() -> list[str]:

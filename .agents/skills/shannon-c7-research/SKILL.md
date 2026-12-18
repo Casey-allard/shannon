@@ -44,7 +44,7 @@ PYTHONDONTWRITEBYTECODE=1 /home/callard/shannon/.venv/bin/python -B /home/callar
 ## 4. Numerical & Compute Discipline (Zero Single-Solver Traps)
 - **Dual-Solver Verification:** Never rely on a single low-accuracy SDP/ADMM solve (`SCS` `1e-5` residual overshoots bit Stage 40). Cross-check with exact `CLARABEL` (`1e-9+`), exact rational/symbolic `sympy` receipts, or certified primal-dual brackets (exact matrix eigenvalue margin + affine residual margin).
 - **Zero Artificial Caps:** Never impose arbitrary wall-clock cutoffs, premature kill gates, or silent shortcuts. Emit unbuffered milestone output for long runs.
-- **Compute Hygiene:** Default `CUDA_VISIBLE_DEVICES=""` unless RTX 4090 is explicitly authorized; use `TMPDIR=/home/callard/shannon/research/stage26_theta_c7/scratch` for large builds; for discrete exponential searches on CPU, compile C++ (`g++ -O3 -march=native -fopenmp`) using bit-sliced balanced-ternary `(pos_bits, neg_bits)` `XOR + POPCOUNT` (`__builtin_popcountll` / AVX-512), and delete compiled binaries before commits.
+- **Compute Hygiene:** Default `CUDA_VISIBLE_DEVICES=""` unless RTX 4090 is explicitly authorized; use `TMPDIR=/home/callard/shannon/scratch` for large builds; for discrete exponential searches on CPU, compile C++ (`g++ -O3 -march=native -fopenmp`) using bit-sliced balanced-ternary `(pos_bits, neg_bits)` `XOR + POPCOUNT` (`__builtin_popcountll` / AVX-512), and delete compiled binaries before commits.
 
 ## 5. Living Continuity
 Whenever a real finding, refutation, or active Socratic step changes, update [memory/WORKING_STATE.md](../../../memory/WORKING_STATE.md) so fresh sessions and post-compaction turns resume seamlessly.

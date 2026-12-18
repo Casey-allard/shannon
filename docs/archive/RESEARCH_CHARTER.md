@@ -43,7 +43,7 @@ Every conjecture or computational proposal MUST survive these three established 
 
 ## 3. Phase 1 Objective (Measurement First, Theory Choice Second)
 
-Before choosing between **Case A** (constructing a new higher-$d$ non-lattice mechanism beating `3.25932` / breaking `d=4..8`) and **Case B** (proving a strictly positive Fourier-idempotence $U_d$-leakage floor beating $\vartheta(C_7)$), run one exact anatomy pass (`research/charter_p1/anatomy_c7_ladder.py`) over verified witnesses $d=1..7$:
+Before choosing between **Case A** (constructing a new higher-$d$ non-lattice mechanism beating `3.25932` / breaking `d=4..8`) and **Case B** (proving a strictly positive Fourier-idempotence $U_d$-leakage floor beating $\vartheta(C_7)$), run one exact anatomy pass (`research/03_charter_probes/charter_p1/anatomy_c7_ladder.py`) over verified witnesses $d=1..7$:
 - Verify $\Delta_\vartheta(S) = \frac{1}{7^d|S|}\sum_{\xi \in U_d} \widehat{f_d}(\xi)|\widehat{\mathbf{1}_S}(\xi)|^2$ to machine precision (`< 1e-11`).
 - Measure non-DC Parseval fractions by $c_3(\xi) \in \{0..d\}$, spectral concentration, and $(c_0, c_1, c_2)$ shell breakdown of $\Delta_\vartheta(S)$ inside $U_d$ — comparing especially `baseR5_367` vs `W55555_367` vs `lattice_315` at $d=5$, and `1108` vs `1109` at $d=6$.
 - Map `W55555_367` into its affine-sheared `{0..4}^5` box coordinates to inspect the exact combinatorial/Fourier mechanism that drops $\Delta_\vartheta$ from `21.6%` (`315` lattice) to `8.69%` (`367`).
@@ -56,20 +56,20 @@ To prevent circular rediscovery across context boundaries, the tracks below are 
 
 | Track / Mechanism | Closure Evidence | Do Not Repeat |
 |---|---|---|
-| Pure `baseR5` `Subst(k=2,3)` & subset alphabets $G_r \subset H_6^k$ | Phase 3A ([h6_capacity_out.json](file:///home/callard/shannon/research/charter_p3/h6_capacity_out.json)): `S2a` peaks at `3.258805`, custom `Subst(3)` on `(R40,R75,R55)` $\le 3.258832$, $\vartheta_w(H_6)^{1/5}=3.259317$ | Do NOT re-optimize `baseR5`/`H_6`/`H_7` pure substitution or scan `Wave26` tails |
+| Pure `baseR5` `Subst(k=2,3)` & subset alphabets $G_r \subset H_6^k$ | Phase 3A ([h6_capacity_out.json](file:///home/callard/shannon/research/03_charter_probes/charter_p3/h6_capacity_out.json)): `S2a` peaks at `3.258805`, custom `Subst(3)` on `(R40,R75,R55)` $\le 3.258832$, $\vartheta_w(H_6)^{1/5}=3.259317$ | Do NOT re-optimize `baseR5`/`H_6`/`H_7` pure substitution or scan `Wave26` tails |
 | `C_5 ⊠ C_7^{2..5}` catalyzed by `baseR5` | Stage 21 (`Q_0 = 134,753` lock across all high-port seeds, `12,143` OPT-locked at $d=8$) | Do NOT re-probe `C_5 ⊠ C_7^k` with `baseR5` weights |
 | Single full-rank sliver lattices + $L_1=1$ nudge | Phase 2 (`1074, 3580, 11036` at $d=6,7,8$), capped at $105^{1/4}=3.20109$ | Do NOT re-run full-rank single-lattice nudges |
-| Fixed-$M$ Fourier-$U_d$ annealing ($d=5,6$) | Phase 3B ([p3b_fourier_anneal_out.json](file:///home/callard/shannon/research/charter_p3/p3b_fourier_anneal_out.json)): locks at `367` / `1,109` even after 84% spike melt | Do NOT repeat fixed-$M$ Kawasaki annealing on $C_7^{5,6}$ |
-| Chiral permutation quotients `C_7^{6,7,8} / G` | Phase 3C ([strike4_out.json](file:///home/callard/shannon/research/stage24_direct/strike4_out.json)): all 13 groups verified far below records (`PGL2_5` LP `1082.82`, `AGL3_2` LP `10285.65`) | Do NOT re-run small-group chiral permutation quotients |
-| Quotiented-`B` products `A ⊠ (W_{66666}/Z_5)` & `A ⊠ (C_7^5/Z_5)` | Phase 3C ([p3c_factor_wmis_out.json](file:///home/callard/shannon/research/charter_p3/p3c_factor_wmis_out.json)): $Z_5$ weight-5 lock prevents $(A,B)$ diagonal shearing (`d=6: 1106, d=7: 3670, d=8: 12111`) | Do NOT re-run `A ⊠ (B/Z_5)` quotiented-factor searches |
+| Fixed-$M$ Fourier-$U_d$ annealing ($d=5,6$) | Phase 3B ([p3b_fourier_anneal_out.json](file:///home/callard/shannon/research/03_charter_probes/charter_p3/p3b_fourier_anneal_out.json)): locks at `367` / `1,109` even after 84% spike melt | Do NOT repeat fixed-$M$ Kawasaki annealing on $C_7^{5,6}$ |
+| Chiral permutation quotients `C_7^{6,7,8} / G` | Phase 3C ([strike4_out.json](file:///home/callard/shannon/research/03_charter_probes/stage24_direct/strike4_out.json)): all 13 groups verified far below records (`PGL2_5` LP `1082.82`, `AGL3_2` LP `10285.65`) | Do NOT re-run small-group chiral permutation quotients |
+| Quotiented-`B` products `A ⊠ (W_{66666}/Z_5)` & `A ⊠ (C_7^5/Z_5)` | Phase 3C ([p3c_factor_wmis_out.json](file:///home/callard/shannon/research/03_charter_probes/charter_p3/p3c_factor_wmis_out.json)): $Z_5$ weight-5 lock prevents $(A,B)$ diagonal shearing (`d=6: 1106, d=7: 3670, d=8: 12111`) | Do NOT re-run `A ⊠ (B/Z_5)` quotiented-factor searches |
 | `SA_3 + 3-pt 2^d-cliques + MET` (ALL $d \ge 4$) | Stage 23 C2 (`Stage23C2.lean: thm_THETA_SA3_CLQ_MET_collapse_all_d_ge_4`) | Closed unconditionally $\forall d \ge 4$ |
 | `FREE_q Las_{1.5}(C_7^5)`, pure `Las_2(C_7^3)`, 1-vtx Schrijver | Stage 23 C2 (`Las_{1.5}(C_7^5)=401.928` cliff collapse; `34.10 <= Las_2(C_7^3) <= 34.375` non-submultiplicative; `(3/7)^d` decay) | Do NOT expect asymptotic UB from `Las_{1.5}`, pure `Las_2`, or 1-vtx conditioning |
 | Fractional Haemers $\mathcal{H}_f^{\mathbb{F}}$, CVZ `F^\theta` 3-tensors, $\ell_p\to\ell_q$ | Stage 23 C2 (`H_f^F = 7/2, 7/3` over ALL fields; `edge12` locks at $\mathrm{minrk}_{\mathbb{C}}$; $I_5$ & $H_2\otimes H_2$ breaks) | Do NOT test field-linear / 3-tensor `F^\theta` / $\ell_p\to\ell_q$ UBs |
 
 ### Active Phase 4A Status (Paused for Clean Window Handoff)
-1. **Primal Hypothesis (`A ⊠ W_{55555}` Unquotiented, [run_p4a_unq_w55555.py](file:///home/callard/shannon/research/charter_p4/run_p4a_unq_w55555.py)):**
-   - `d6_C7xW55555` (`21,875`v, `w=[1,1]`, seed `1,101`, `60s`, `2.05B` superfluid steps): verified `W = 1,103` (`rate = 3.2143704 < 1,109`) saved in [p4a_unq_w55555_out.json](file:///home/callard/shannon/research/charter_p4/p4a_unq_w55555_out.json) (`warm_best = 1,101`, `cold_best = 1,103`).
+1. **Primal Hypothesis (`A ⊠ W_{55555}` Unquotiented, [run_p4a_unq_w55555.py](file:///home/callard/shannon/research/03_charter_probes/charter_p4/run_p4a_unq_w55555.py)):**
+   - `d6_C7xW55555` (`21,875`v, `w=[1,1]`, seed `1,101`, `60s`, `2.05B` superfluid steps): verified `W = 1,103` (`rate = 3.2143704 < 1,109`) saved in [p4a_unq_w55555_out.json](file:///home/callard/shannon/research/03_charter_probes/charter_p4/p4a_unq_w55555_out.json) (`warm_best = 1,101`, `cold_best = 1,103`).
    - `d7_C72xW55555` (`153,125`v, `150s` budget) paused cleanly mid-run (`~15s` elapsed, `warm_best = 3,670`, `cold_best = 3,660`); `d8_WLxW55555` (`390,625`v, `240s` budget) was not yet reached.
-2. **Dual Closure Probe (`Z4_H150_152_4D`, [probe_p4a_z4_cpsat.py](file:///home/callard/shannon/research/charter_p4/probe_p4a_z4_cpsat.py)):**
+2. **Dual Closure Probe (`Z4_H150_152_4D`, [probe_p4a_z4_cpsat.py](file:///home/callard/shannon/research/03_charter_probes/charter_p4/probe_p4a_z4_cpsat.py)):**
    - Staged and syntax-checked (Bron–Kerbosch all-maximal-cliques + exact `|G|=16` orbit-minimum symmetry breaking + worst-orbit `u=62` stabilizer reduction), not yet executed (`p4a_z4_cpsat_out.json` not generated yet).
 3. **Window Handoff Document:** Full consolidated prompt & state map saved to [HANDOFF_NEXT_WINDOW.md](file:///home/callard/shannon/HANDOFF_NEXT_WINDOW.md).

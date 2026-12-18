@@ -30,5 +30,5 @@ description: >-
    - Grade every claim honestly: `CERTIFIED`, `CERTIFIED WITH PRECISION FIX`, or `REFUTED / OVERREACH`.
 4. **Phase 4 (Reconciliation, Doc Sync, Health Check & Zero-Mention Closure):**
    - `theory-integrator` writes `STAGE<N>_REPORT.md` enforcing 100% of Audit A & B corrections.
-   - Sync `memory/WORKING_STATE.md`, `README.md`, `docs/OPEN_PROBLEMS.md`, `docs/RESEARCH_CHRONICLE.md`, `research/stage26_theta_c7/CORE_THEORY_MAP.md`, and `PLAN.md`.
+   - Sync `memory/WORKING_STATE.md`, `README.md`, `docs/OPEN_PROBLEMS.md`, `docs/RESEARCH_CHRONICLE.md`, `research/05_exact_theta_stages/stage26_theta_c7/CORE_THEORY_MAP.md`, and `PLAN.md`.
    - Run `PYTHONDONTWRITEBYTECODE=1 /home/callard/shannon/.venv/bin/python -B /home/callard/shannon/scripts/repo_health.py --fix`, verify zero stray ELF binaries or broken links, commit explicit paths, push to `origin/main`, and post a zero-`@mention` closure message on the board.
