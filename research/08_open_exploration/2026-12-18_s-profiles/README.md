@@ -38,6 +38,8 @@ The full grid has 37 points; see `checks/profiles.json`.
 
 1. **n = 3 overtakes n = 2 from about s = 0.575.** At s = 0.5625 the best n = 3 point found was only the product p₁⊗p₂, and F₂ is slightly higher there. From 0.575 on, F₃ > F₂ > F₁; at s = 3/5, F₃ = 3.27617 (p*) against F₂ = 3.27461.
 2. **The n = 3 curve meets its code plateau early.** From about s = 0.81 to 1, the best n = 3 point found is uniform weight on a maximum (33-word) code, so F₃ stays at 33^(1/3) = 3.20753. No distribution found beats a maximum code there.
+
+   **Correction (2026-12-18, verified in `../2026-12-18_spc-proof-blackboard/`, claim hunter-8):** this plateau is a search artifact, not the true F₃. No maximum 33-code is a KKT point for any s < 1: each has an outside state with exactly one code neighbour, whose slack is (s^d − 1)/33 < 0. Hence m₃(s) < 1/33 and F₃(s) > 33^(1/3) for every s < 1; only the endpoint s = 1 is the code value. At s = 3/4 an explicit family (a 33-code plus one outside state at distance 3) gives F₃ ≥ (3040/91)^(1/3) = 3.2207, above the value recorded here.
 3. **The recorded n = 2 branch (S20/S21) stops being globally best near s ≈ 0.665**, outside the G2 window [u₁, 3/5] (see `../2026-12-18_subproduct-c1-conjecture/`).
 4. **The drop is front-loaded.** Most of the descent from ϑ happens early: between u₁ and 0.6, F₃ falls by 0.0415, and over the much longer stretch from 0.6 to 1 it falls by 0.0686.
 
@@ -52,7 +54,7 @@ The full grid has 37 points; see `checks/profiles.json`.
 | :--- | :--- | :--- | :--- | :--- |
 | F_n(u₁) = ϑ and F_n(1) = α(C₇ⁿ)^(1/n) | exact (standard: convexity at u₁, Motzkin–Straus at 1) | text above | reproduced numerically at both ends | n/a |
 | The tabulated F₂, F₃ are attained by explicit distributions | numerical (each point is a feasible p) | `checks/profiles.py` | — | n/a |
-| From s ≈ 0.81 the best n = 3 point found is a maximum code | numerical (search) | same | — | n/a |
+| From s ≈ 0.81 the best n = 3 point found is a maximum code | numerical (search); **superseded**: for every s < 1 a better point exists (no 33-code is a KKT point below s = 1) | same | refuted by `../2026-12-18_spc-proof-blackboard/` hunter-8 (verified) | n/a |
 
 ## Closing summary
 

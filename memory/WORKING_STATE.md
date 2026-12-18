@@ -156,3 +156,21 @@ See docs/REASSESSMENT_2026-12-17.md (full review). Corridor unchanged; P1 false;
 - n=1 exact: m₁ = (s² − s − 1)/(s² + s − 5) on 5 states below 1/φ and (s + 1)/(2(s + 2)) on 4 states above, with a kink at 1/φ (slopes 0.1137 vs 0.0730). At the Fibonacci convergents of 1/φ, Cassini's identity gives m₁ = (1 + 2F_kF_(k+1))/(1 + 4F_(k+1)²) below and F_(k+2)/(2F_(k+3)) above, so 31/101 = (1 + 2·3·5)/(1 + 4·5²). The working point 3/5 is the convergent F₄/F₅.
 - n=3 exact: the record p* (87 states) degenerates at 1/φ. W_SS has rank 81 in ℚ(√5), and the null space is spanned by the golden path vector (1, −φ, φ, −1) on six 4-path fibers; λ_min(K_T) = 0.0635·(1/φ − s). It restructures past 1/φ (87 → 63 states). C1 is exact and positive at 3/5, 8/13, 21/34, 55/89 and 34/55, running to about 0.345.
 - So 1/φ (the 4-path convexity threshold) is a structural boundary of the s-interpolation, just above the F6 window. Prompted by Casey. No corridor movement.
+
+## 2026-12-18 — SPC proof blackboard (`research/08_open_exploration/2026-12-18_spc-proof-blackboard/`)
+
+- Five seats (marginals, spectral, basecases, hunter, theory), then one verifier sharing no code with them (54 claims: 43 confirmed, 7 refuted, 4 unverified), then an integrator memo. No corridor movement.
+- **SPC at s = 3/5 survives, but with a much smaller margin.** The new exact below-line record is S57: 57 states, m − T = −6.316e-5, C1 = +0.0696808, Θ < 0. It was also rechecked with the older exact checker in m3-low-branch-search. S57's branch stays below T on about [0.585, 0.625], and C1 falls to 0.0116 at s = 249/400. The earlier records (0.180 at 3/5, 0.117 at 0.615) were limits of the search: descents that cross the line from above find what a search confined below the line misses.
+- **SPC is not uniform in s.** On (1/√2, 0.8017), exact strict minimisers with C1 < 0 lie below the best-known product line: a 33-code plus one outside state at distance 3, with m = (1+w)/(34+32w), w = s³. Making this a counterexample against the true line needs a certified m₂ bound on [0.71, 0.80].
+- **F6 must exclude u₁.** The plane L = {z = 2x + 3y mod 7} (49 states, uniform weights) is a global minimiser at u₁ (m = ϑ⁻³) with C1 = −0.944. It stays a strict local minimiser on (u₁, u₁^{1/3}), with C1 < 0, just above T. State F6 on (u₁, 0.6].
+- **Proved:**
+  - K_T ≻ 0 ⟺ W_SS ≻ 0 at KKT points. So strict minimisers have no 6-runs above u₁, no 5-runs from 1/√3, no 4-runs from 1/φ and no 3-runs from 1/√2 (runs taken along one coordinate).
+  - If z ↦ pᵀ(I + zA)^{⊗n}p has only real zeros, then C1 > 0. p* has complex zeros, so this does not cover it.
+  - C1 < 0 comes from q-mass on pairs adjacent in all three coordinates (q(111)).
+- **Ruled out as SPC proof routes:** lines from p's own marginals, marginal statistics, X, the Θ-only route, the dispersion/response split, energy-only and Delsarte/DNN caps, CSB, real zeros, induction on n, and a uniform gap.
+- **Corrections to earlier entries:**
+  - The s-profiles "33-code plateau from s ≈ 0.81" is false for every s < 1: no 33-code is a KKT point below s = 1, and F₃(3/4) ≥ 3.2207.
+  - The subproduct-c1-conjecture records above were search limits.
+  - Correction notes were added to both campaign READMEs.
+- **Next:** certify Argmin m₃(3/5) (a lower bound reaching 0.0284380); test CSB1 at global minimisers; certify m₂ on the window. A cross-pollination round with the complex/Riemannian lens campaign is queued.
+

@@ -142,14 +142,21 @@ The test was rerun with the same machinery at s = 0.615:
 
 So the conjecture holds at s = 0.615 too. One trend needs watching: the lowest C1 found below the line falls from 0.180 at s = 0.60 to 0.117 at s = 0.615, so at larger s a below-line point with C1 < 0 may appear. The F6 route needs only the window [u₁, 0.6].
 
+**Correction (2026-12-18, verified in `../2026-12-18_spc-proof-blackboard/`):** the below-line figures in this campaign (0.196 and 0.180 at 3/5, 0.117 at 0.615) were limits of this search, not of the landscape. Descents that cross the line from above, and Lagrangian seeds, found exact strict minimisers below the line with much lower C1:
+- S57 at 3/5: C1 = +0.0696808, m − T = −6.316e-5. This was also rechecked with this repo's older exact checker (`../2026-12-18_m3-low-branch-search/checks/c1_exact_check.py`), which shares no code with the blackboard.
+- S59: C1 = +0.0774.
+- On S57's branch, C1 falls to 0.0116 at s = 249/400.
+
+The conjecture is still unrefuted at 3/5, but its margin is far smaller. It is also not uniform in s: above 1/√2 there are exact strict minimisers with C1 < 0 below the best-known product line (blackboard claim hunter-1). In addition, the window must exclude its left endpoint: at s = u₁ the plane {z = 2x + 3y} is a global minimiser with C1 = −0.944 (basecases-6). So F6 should be stated on (u₁, 0.6].
+
 ## Claims
 
 | Claim | Status | Evidence | Independent check | Calibration quartet |
 | :--- | :--- | :--- | :--- | :--- |
-| No strict local minimiser with m ≤ m₁·m₂ and C1 ≤ 0.18 was found at n = 3, s = 3/5 | numerical (an adversarial search; not a proof) | `checks/spc_test2.py` | the same search reaches C1 < 0 above the line (control) | n/a |
+| No strict local minimiser with m ≤ m₁·m₂ and C1 ≤ 0.18 was found at n = 3, s = 3/5 | numerical (an adversarial search; not a proof); **superseded**: S57 lies below the line with C1 = 0.0697 | `checks/spc_test2.py` | the same search reaches C1 < 0 above the line (control); S57 is exact in `../2026-12-18_spc-proof-blackboard/` theory-8 | n/a |
 | Along the tracked C1 < 0 basins (supports 62 → 57, s ∈ [0.590, 1/φ)) every point stays 1.0–1.25e-4 above m₁(s)·m₂(s) | numerical (float64 branch tracking) | `checks/witness_track.py` | — | n/a |
 | The 57-state C1 < 0 basin ends exactly at s = 1/φ (outside state (5,4,4) has zero slack, everything else strict); the n = 1 optimum changes at 1/φ through det = (s² − s − 1)(s² + s − 1) | computer-assisted (exact, ℚ(√5)) | `checks/golden_check.py` | — | n/a |
-| At s = 0.615 the constrained search below m₁·m₂ bottoms out at C1 = 0.117, while the free control is at −0.041 | numerical (an adversarial search) | `checks/spc_test_s.py` | — | n/a |
+| At s = 0.615 the constrained search below m₁·m₂ bottoms out at C1 = 0.117, while the free control is at −0.041 | numerical (an adversarial search); **superseded**: S57's branch is below the line at 123/200 = 0.615 with C1 = 0.0357 (exact) | `checks/spc_test_s.py` | `../2026-12-18_spc-proof-blackboard/` theory-9 | n/a |
 | On a grid over [0.5575, 0.6575] the recorded n = 2 branch is the best n = 2 point found | numerical (multistart) | same | — | n/a |
 | The conjecture fails with the weaker threshold m₁³ | exact (the Wave 6 witness has m = 0.0287362 < m₁³ = 0.0289149 and C1 < 0) | W6_C1; `../2026-12-18_founding_lab/checks/c1_exact_check_independent.py` | — | n/a |
 
