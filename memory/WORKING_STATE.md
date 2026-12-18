@@ -120,3 +120,9 @@ See docs/REASSESSMENT_2026-12-17.md (full review). Corridor unchanged; P1 false;
 - The W6 C1<0 local KKT point has m=0.02873621562958997 > m*=0.028437990688425785, so it is not in Argmin m_3(3/5); the current lowest-m point does not refute C1_alln. Whether p* is the actual global minimizer remains OPEN.
 - Files: `research/08_open_exploration/2026-12-18_founding_lab/checks/c1_at_pstar.py`, `ADDENDUM_C1_AT_PSTAR.md`; README log/claims updated. No corridor movement.
 - Independent confirmation (Claude, 2026-12-18): a separate exact implementation with no shared code, `research/08_open_exploration/2026-12-18_founding_lab/checks/c1_exact_check_independent.py`, reproduces both Wave 6 witnesses (support 62: C1 = −0.0020490398; support 65: C1 = +0.0199338770, Θ = −0.0768085151) to 1e-12 and gives the identical exact C1(p*) rational. It also finds p* to be a strict local minimiser (λ_min(K_T) = 0.00123), so there is no equal-value face around it.
+
+## 2026-12-18 — Is p* the global minimiser of m₃(3/5)? (`research/08_open_exploration/2026-12-18_m3-low-branch-search/`)
+
+- 16,384 runs found no KKT point below p*. Kicks of p* all refine to p* (2,369) or B (631). Bifurcation-seeded continuation from u₁ (12,288 runs along random negative-curvature mode mixtures) bottoms out near m ≈ 0.02860 and misses both B and p*, as generic multistart did. This is evidence, not a certificate (the DNN level-0 bound is 0.027384).
+- C1 along p*'s branch is positive, exactly so at s = 3/5, 29/50, 57/100, 14/25 (0.396, 0.428, 0.491, 0.545); the support grows from 87 to 109 as s falls to 0.56.
+- Next for W7-03: a certified lower bound that reaches 0.0284380. Random seeding from u₁ is not the way to find low basins. No corridor movement.
