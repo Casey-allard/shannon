@@ -21,12 +21,13 @@ Constant-degree positivity/quantum/SOS relaxations converge to $\vartheta$ (or s
 - Root-identity: $D_o=-\sum_j(1-t_j)^{-2}$; wedge lemma holds but has no below-line separator. Not a proof route.
 - Split closure: VSC(C7²)=10.936722<theta²=11.006916, VSC(C7³)=36.512219<theta³=36.517283 with shrinking relative gaps. No all-n result; do not quote the roots as Θ bounds.
 - **W-01 (2026-12-18, closed)**: type-refined fractional-Haemers n=2 test gives equality at the nearest 2-type and only finite-level deficits; exact uniform-C5 calibration fails (H_f(C5)=5/2, H_f(C5²)≥21/4) → logical kill of that relaxation. See `research/08_open_exploration/2026-12-18_weighted-c5-type-adaptive/`.
+- **Pan-math synthesis swarm (2026-12-18, active)**: wave 1 (99 agents, 24 fields, 12 fusions, 36 red-team, 3 integration) completed as a negative screen: 30 KILLED, 37 WEAKENED, 1 SURVIVES; no new all-n mechanism; strongest formal object X12 flag cone (n=2 numerical theta-tight), strongest finite decider F04-C1. See `research/08_open_exploration/2026-12-18_pan-math-synthesis/`.
 - **No all-n mechanism is currently proved. New strategy is in [`../PLAN.md`](../PLAN.md); immediate handoff is [`../HANDOFF.md`](../HANDOFF.md).**
 
 ## Pointers
 
 - `../HANDOFF.md` — full handoff, corrections, next steps
 - `../PLAN.md` — prioritized new attack portfolio
-- `../research/README.md` — 78-campaign index; newest in `08_open_exploration`
+- `../research/README.md` — 80-campaign index; newest in `08_open_exploration`
 - `archive/WORKING_STATE_2026-12-18.md` — full pre-cleanup chronological state
 - `../docs/HANDOFF_CLAUDE_STEP19.md` — historical briefing through Step 18

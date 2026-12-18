@@ -1,0 +1,36 @@
+{
+ "field_id": "F16",
+ "expert_summary": "Proof complexity supplies degree/rank proof systems, not new numeric bounds. Two stay unsealed: Chvátal–Gomory rank r (LP, non-conic) and Lasserre/SOS degree T with symmetric type-count pseudoexpectations. Sharpening: cg_1(C7)=3 but cg_1(C7²)≥α(C7²)=10>9=cg_1(C7)², so cg_1 is not ⊠-submultiplicative; the product-law route is dead and rank 1's odd-cycle rate is 7. Plain NS and fixed-degree IPS are vacuous.",
+ "cards": [
+  {
+   "id": "F16-C1",
+   "title": "Chvátal–Gomory rank profile; product law false, direct diagonal question",
+   "formal_object": "For finite G let F(G)={x≥0: x_u+x_v≤1 ∀uv∈E(G)}, CG^r its r-th Chvátal–Gomory closure, cg_r(G):=max{1ᵀx: x∈CG^r(F(G))}, γ_r:=limsup_n cg_r(C7^{⊠n})^{1/n}. Then α(G)≤cg_r(G); cg_0(C7)=7/2; cg_1(C7)=3; γ_r is nonincreasing in r and Θ(C7)≤γ_r≤γ_1. The odd-cycle relaxation O has O(C7^n)=7^n/3 for n≥2 (triangle double counting), rate 7; under the record's conditional Gerards–Schrijver identification CG^1=O, γ_1=7.",
+   "statement_schema": "Unconditional: cg_1(C7²)≥α(C7²)=10>9=cg_1(C7)², so cg_1 is not ⊠-submultiplicative and no law cg_r(G⊠H)≤cg_r(G)cg_r(H) exists at r=1. Open target: ∃r∀n cg_r(C7^n)≤(θ−ε)^n, equivalently ∃r γ_r<θ; then Θ(C7)≤γ_r<θ. Alternative to exclude: ∀r γ_r≥θ (θ-tight CG profile). Also open: does γ_r→θ, or stay >θ?",
+   "why_not_already": "Closest dead ancestors: FTC-2/CJ-5 (field-tcs-optimization.md#L41-L58: proposed the ⊠ law as open, cg_1(C7²) uncomputed), W1-TCS-03 (W1_TCS.md#L193-L260: odd-cycle closure 49/3 on C7², 25/3 on C5²), and the C2 odd-cycle spectral candidate (p4_w3_phaseA_handoff.json#L466-L498: FAIL, φ(C9)=4<√18). Hidden assumption broken: a fixed-rank LP closure is strong-product multiplicative. It is not: α(C7²)=10>9 refutes cg_1-submultiplicativity unconditionally.",
+   "breaks": "multiplicative/tensor composition of fixed-rank cutting-plane bounds; 'cg_1(C7)=α(C7) calibrates the rate'; conic/SDP completeness (CG is a non-conic LP hierarchy).",
+   "falsifier": "The open target is refuted by proving ∀r γ_r≥θ (θ-tight CG). A positive kill would be an all-n rank-r CG proof with γ_r<θ; first unknown datum: cg_2(C7²)<θ²=11.006916. The obstruction cg_1(C7²)≥10>9=cg_1(C7)² is unconditional (α(C7²)=10, cg_1(C7)=3). The decisive cheap test of the open target is the exact rank-2 closure value cg_2(C7²); if it stays ≥θ², no rank≤2 drop exists.",
+   "calibration": "C5: cg_1(C5)=2=α; O(C5²)=25/3>5=2², so the same supermultiplicativity; cg_r≥α never over-kills C5. G27: soundness gives cg_r(G27)≥α(G27); no spectral claim. W32.3 not applicable: γ_r is not multiplicative. No finite cg_r value is a Θ bound; only ∀n bounds are.",
+   "first_probe": "Exact integers: C7² has 196 triangles, 12 per vertex, so 12Σx≤196 gives O(C7²)≤49/3; x≡1/3 is feasible for O; since every odd-cycle inequality is a rank-1 CG cut, CG^1⊆O, so cg_1(C7²)≤49/3. With α(C7²)=10, 10≤cg_1(C7²)≤49/3. Next compute cg_2(C7²) by exact LP separation of rank-2 CG cuts and compare with θ²=11.006916; then check O(C7^3)=7³/3.",
+   "type": "obstruction"
+  },
+  {
+   "id": "F16-C2",
+   "title": "Symmetric SOS story: one rational type-count pseudoexpectation for all n",
+   "formal_object": "For T≥1 a D7≀S_n-invariant degree-T Lasserre pseudoexpectation E_n on Boolean x_v, v∈C7^n: E_n[1]=1, E_n[f²]≥0 for deg f≤T/2, and E_n[g(x_v²−x_v)]=0, E_n[g x_u x_v]=0 for deg g≤T−2 and edges uv. D7≀S_n averaging makes E_n(x_S) a function of the orbit of S (pair/triple type counts). A story is the explicit rational ansatz E_n(x_S)=μ_S(type counts,n). Let Las_T(C7^n) be the level-T Lasserre value and L_T:=lim_n Las_T(C7^n)^{1/n}.",
+   "statement_schema": "∀T≥1 ∀ε>0 ∃n_0 ∃ rational functions {μ_S} such that ∀n≥n_0 the averaged degree-T moment matrix is PSD, the Boolean/edge identities hold, and E_n(Σ_v x_v)≥(θ−ε)^n. Equivalently L_T(C7)=θ for every T (theta-ceiling). If some fixed T has L_T<θ then Θ(C7)≤L_T<θ. No finite-n value is a bound.",
+   "why_not_already": "Closest dead ancestors: FTC-1 (field-tcs-optimization.md#L21-L40: parked story programme, no pseudoexpectation/rational formula/degree proof); the numerical ladder L_2 (10.00102, 33.96868, 114.63044 at n=2,3,4; n²·gap .621,.711,.729, evidence only, theta-rank/README.md#L45-L65); W1-LOGIC-01 (W1_LOGIC.md#L66-L116: fixed-degree unconstrained Nullstellensatz is vacuous; moreover a total-degree-D IPS certificate substitutes to a degree-≤2D NS certificate, so extension variables do not escape either). Hidden assumption broken: an all-n SOS certificate needs n-dependent SDP numerics; here one rational type-count story serves all n.",
+   "breaks": "n-dependent numerical SDP extrapolation; a single fixed level T; unconstrained-multiplier Nullstellensatz/IPS (positivity/SOS retained).",
+   "falsifier": "An all-n SOS dual certificate giving Las_T(C7^n)≤(θ−ε)^n for some T refutes the ceiling at T and proves Θ<θ. Cheaper: at T=2 show no D7≀S_n-invariant degree-2 moment matrix can be PSD with the θ-marginal for large n, killing the story ansatz; or show the type reduction fails to reproduce the recorded n=2,3 Las_2 values.",
+   "calibration": "C5: Θ=θ=√5; α(C5²)=5=θ² so at n=2 a degree-2 symmetric θ-value pseudoexpectation exists — the story must stay feasible on C5 (no over-kill). G27: Θ(G27)≤7<9=θ(G27) is the positive control that θ-tightness is not automatic; no G27 story is claimed. W32.3 not applicable: no multiplicative spectral point.",
+   "first_probe": "T=2, exact/rational: build the pair-type degree-2 moment matrix at n=2,3 and check it reproduces Las_2^+(C7²)∈[10.00102,10.01098] and Las_2^+(C7³)∈[33.96868,34.02903]. Then test PSD feasibility of the θ-face marginal E[Σx]=θ^n at degree 2: the recorded numerical dual bound 10.01098<θ²=11.006916 makes it infeasible at n=2, so a story needs a non-uniform first moment; solve the n=2 type SDP exactly.",
+   "type": "conjecture"
+  }
+ ],
+ "inverse_question": "If Θ(C7)=θ then L_T=θ for every fixed T (Θ≤L_T≤θ) and γ_r≥θ for every fixed r: neither a fixed-degree SOS nor a fixed-rank CG certificate proves α(C7^n)≤(θ−ε)^n for all n. No classical theorem is refuted: Putinar/Curto–Fialkow, theta-body exactness and Chvátal finite convergence hold at each fixed n. What fails is any uniform constant-degree/constant-rank certificate of the strict gap; Θ<θ need not force one either (L_∞=θ>Θ is open), it would instead require a Face I spectral point or an n-dependent certificate.",
+ "interfaces": [
+  "F08 polynomial optimization: SOS/Lasserre duality, theta-rank and PSD/cone alternatives for F16-C2 and exact separation for F16-C1.",
+  "F05 representation theory: D7≀S_n isotypic/type decomposition and orbit counts of monomials, the type algebra of the F16-C2 story.",
+  "F20 matroids and submodular optimization: TDI, polymatroid and cutting-plane closure tools to compute or bound cg_r(C7^n) in F16-C1."
+ ]
+}

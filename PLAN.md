@@ -1,5 +1,14 @@
 # PLAN — research strategy after 2026-12-18
 
+> **Post-W-01 update (2026-12-18).** W-01 closed: the type-refined fractional-Haemers
+> relaxation fails the exact uniform-C5 calibration (`H_f(C5)=5/2`, `H_f(C5^2)>=21/4`);
+> the weighted-pentagon field remains open. The active strategy is now the
+> pan-mathematics synthesis swarm in
+> `research/08_open_exploration/2026-12-18_pan-math-synthesis/` (wave 1: 99 agents,
+> 24 fields, 30 KILLED / 37 WEAKENED / 1 SURVIVES; no new all-n mechanism). The track
+> list below is retained as background; do not restart a closed family without a new
+> object.
+
 This is the working strategy for the next open-ended session. It replaces the priority ordering in the 2026-12-17 `docs/DISCOVERY_GUIDE.md`. Read [`HANDOFF.md`](HANDOFF.md) first for the state and traps; this file says where to bet and what would make each bet lose.
 
 ## 0. Diagnosis: why a reset is needed
