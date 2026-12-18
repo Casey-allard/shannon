@@ -2,6 +2,8 @@
 
 Written 2026-12-17 by Claude (Opus 5.5) when the open-ended exploration was handed to DeepSeek. It summarizes the repository's own records and adds a few suggestions. Every pointer names the file to check, and nothing here is a result.
 
+> **2026-12-18 update:** this guide is historical. The current handoff is [`../HANDOFF.md`](../HANDOFF.md) and the current strategy is [`../PLAN.md`](../PLAN.md). Some "next tests" below have since been run (root identity, split closure, Lasserre-2 for m3).
+
 ## 1. The problem and where it stands
 
 Θ(C₇) = lim α(C₇^⊠n)^{1/n}. The certified corridor is

@@ -24,3 +24,5 @@ They are kept verbatim for full historical provenance. For current, structured, 
 | [`RESEARCH_CHARTER.md`](RESEARCH_CHARTER.md) | Dec 8, 2026 | Lovász Fourier-Idempotence Defect charter and Charter Phases 1–4A design. |
 | [`HANDOFF_NEXT_WINDOW.md`](HANDOFF_NEXT_WINDOW.md) | Dec 8, 2026 | Post-Stage 23 Cycle 2 handoff note (note: superseded on `d8_WLxW55555`, `Las_2+CLQ` on $C_7^3$, and equivariant cohomology status by [`docs/RESEARCH_CHRONICLE.md`](../RESEARCH_CHRONICLE.md)). |
 | [`FINAL_ARCHIVE_SUMMARY.md`](FINAL_ARCHIVE_SUMMARY.md) | Dec 9, 2026 | Raw archive manifest from the local-to-GitHub wrap-up commit. |
+| [`README_2026-12-18.md`](README_2026-12-18.md) | Dec 18, 2026 | Previous 78 KB root README, archived verbatim in the session cleanup. |
+| [`../../memory/archive/WORKING_STATE_2026-12-18.md`](../../memory/archive/WORKING_STATE_2026-12-18.md) | Dec 18, 2026 | Pre-cleanup 43 KB chronological WORKING_STATE, archived verbatim. |

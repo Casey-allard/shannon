@@ -8,11 +8,12 @@ Repository layout and rules for adding work: [`CONTRIBUTING.md`](CONTRIBUTING.md
 
 ## 1. Mandatory First Reads (Read ONLY These First — Do NOT Dump Giant Logs)
 
-1. **[`memory/WORKING_STATE.md`](memory/WORKING_STATE.md)** — Live working-memory anchor. §1–§3: ground truth, diagnostic map, unsealed territory. §4: the current frontier. §5: recent log (append new entries there). Update it whenever a genuine mathematical finding, refutation, or step completes. Older entries are in [`memory/WORKING_STATE_HISTORY.md`](memory/WORKING_STATE_HISTORY.md) (search it; don't read it whole).
-2. **[`research/README.md`](research/README.md)** — Index of every campaign, in phase folders `research/NN_<phase>/`. Generated from `research/campaigns.json` by `scripts/research_index.py`; start new campaigns with its `--new` option (see `CONTRIBUTING.md`).
-3. **[`docs/HANDOFF_CLAUDE_STEP19.md`](docs/HANDOFF_CLAUDE_STEP19.md)** — Background briefing for Stages 1–41 + Socratic Steps 1–18 and all permanent seals. It was written before Step 19 and does not cover Steps 19–23 or the Dec 16–17 campaigns.
+1. **[`HANDOFF.md`](HANDOFF.md)** — current session handoff: ground truth, corrections, what changed, traps, and where to start. Then read **[`PLAN.md`](PLAN.md)** for the strategy and prioritized next session.
+2. **[`memory/WORKING_STATE.md`](memory/WORKING_STATE.md)** — the short live state sheet (bounds, current frontier, pointers). The old append-only log is archived at `memory/archive/WORKING_STATE_2026-12-18.md`; find older material through `memory/WORKING_STATE_HISTORY.md` and `scripts/archive_search.py`.
+3. **[`research/README.md`](research/README.md)** — Index of every campaign, in phase folders `research/NN_<phase>/`. Generated from `research/campaigns.json` by `scripts/research_index.py`; start new campaigns with its `--new` option (see `CONTRIBUTING.md`).
+4. **[`docs/HANDOFF_CLAUDE_STEP19.md`](docs/HANDOFF_CLAUDE_STEP19.md)** — historical background briefing for Stages 1–41 + Socratic Steps 1–18; not the current state. Current state is HANDOFF.md.
 
-**Current campaign:** `research/07_mechanism_campaigns/c7_grand_blackboard_2026_12_17/` (Grand Blackboard; Wave 6 is the latest).
+**Current active campaign:** `research/08_open_exploration/2026-12-18_m3-global-certificate/` (level-2 lower bound for m3(3/5); gap-close). The prior Grand Blackboard through Wave 6 is closed; the main new plan is [`PLAN.md`](PLAN.md).
 
 **Where things live:**
 
