@@ -126,3 +126,9 @@ See docs/REASSESSMENT_2026-12-17.md (full review). Corridor unchanged; P1 false;
 - 16,384 runs found no KKT point below p*. Kicks of p* all refine to p* (2,369) or B (631). Bifurcation-seeded continuation from u₁ (12,288 runs along random negative-curvature mode mixtures) bottoms out near m ≈ 0.02860 and misses both B and p*, as generic multistart did. This is evidence, not a certificate (the DNN level-0 bound is 0.027384).
 - C1 along p*'s branch is positive, exactly so at s = 3/5, 29/50, 57/100, 14/25 (0.396, 0.428, 0.491, 0.545); the support grows from 87 to 109 as s falls to 0.56.
 - Next for W7-03: a certified lower bound that reaches 0.0284380. Random seeding from u₁ is not the way to find low basins. No corridor movement.
+
+## 2026-12-18 — C1 at n = 4, s = 3/5 (`research/08_open_exploration/2026-12-18_c1-at-n4/`)
+
+- Exact m₁(3/5) = 31/101. Best products: n=3 p₁⊗p₂ 0.0286235 (p* beats it by 0.65%); n=4 p₂⊗p₂ 0.0086968811 (C1 0.5213), p*⊗p₁ 0.0087285 (C1 0.6067).
+- 1,280 n=4 runs (kicks of both products plus Dirichlet) found no point below p₂⊗p₂ (115 distinct KKT points). A cluster of non-product KKT points sits 1–2e-8 above it (supports 372–384, very flat: λ_min(K_T) = 6.2e-6 at p₂⊗p₂), all with C1 ≈ 0.520–0.522.
+- No C1<0 point at any global-minimum candidate for n ≤ 4. Numerical; no corridor movement.
