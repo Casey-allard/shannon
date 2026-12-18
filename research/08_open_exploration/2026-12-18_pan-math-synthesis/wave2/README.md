@@ -86,6 +86,13 @@ and that neither 10 nor 11 is achievable.  We do not claim a proof of `nu_2=12`;
 exact bracket remains `[10,12]`.  The optimization stalls at positive values close to
 zero, consistent with a barrier but not proving one.
 
+**Consequence if `nu_2=12` is confirmed:** supermultiplicativity gives
+`kappa >= sqrt(12) = 3.4641 > theta = 3.3177`.  The asymptotic weighted-inertia bound
+would then be above theta and could not prove `Theta<theta` at all.  The inertia route is
+therefore only possibly relevant if `nu_2<=11`; the numerical evidence and the exact
+witness point the other way.  (This is conditional on the unproved lower bound
+`nu_2>=12`; it is not a theorem yet.)
+
 ## 4. Status table
 
 | Claim | Status | Evidence | Independent check |
