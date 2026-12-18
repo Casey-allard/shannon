@@ -201,3 +201,8 @@ See docs/REASSESSMENT_2026-12-17.md (full review). Corridor unchanged; P1 false;
   - Build the window dictionary.
   - Track zeros of det W_SS in the s-plane at larger n.
 
+## 2026-12-18 — Cross-pollination round, lens × SPC blackboard (stopped)
+
+- The round was launched and then stopped minutes later at the usage-quota limit. It left only partial files, and nothing in it is verified. `research/08_open_exploration/2026-12-18_lens-x-blackboard/README.md` lists the five open tests, and `checks/workflow_script.js` reruns the round.
+- **Top item:** an exact root identity for the conflict count's generating function G_p(t) = pᵀ(I + t·sA)^{⊗n}p/m, with roots t_j: D_o = −Σ_j (1 − t_j)^{−2}, so C1 = R + Σ_j (1 − t_j)^{−2}. It generalises the blackboard's theory-2. Only a complex root pair inside the wedge |arg(1 − t)| ∈ (π/4, 3π/4) can push C1 negative. Next: verify the identity at the named points and test it as a separator.
+
