@@ -138,3 +138,8 @@ See docs/REASSESSMENT_2026-12-17.md (full review). Corridor unchanged; P1 false;
 - 256 runs at n=5 (16,807 states, W applied as a tensor power) found no point below the product p*⊗p₂ (m = 0.0026520437, C1 = 0.6565 = C1(p*) + C1(p₂)). A soft non-product cluster sits 1–6.5e-9 above it, with C1 ≈ 0.655–0.656.
 - Lowest points for n = 1..5 at s = 3/5: p₁, p₂, p*, p₂⊗p₂, p*⊗p₂, with C1 = 0.211, 0.261, 0.396, 0.521, 0.657. Above n = 3 they are products of the n = 2 and n = 3 records, so C1 > 0 there follows from additivity.
 - A plain KKT-MILP for the global m₂(3/5) (49 binaries, HiGHS) did not finish in 67 minutes and was stopped; a MILP route to W7-03 needs much stronger cuts. No corridor movement.
+
+## 2026-12-18 — Below-product C1 conjecture (`research/08_open_exploration/2026-12-18_subproduct-c1-conjecture/`)
+
+- Conjecture (n=3, s=3/5): strict local KKT minimisers with m ≤ m₁·m₂ = 0.0286234572 (the best product) have C1 > 0. Global minimisers satisfy m ≤ every product, and the Wave 6 witness (m = 0.0287362) lies above the line, so this is a global condition of the kind W6 asked for. It fails with the weaker threshold m₁³.
+- Evidence: full-neighbourhood support-swap descent reproduces the W6 witness from S65 (control), but constrained to m ≤ T it bottoms out at C1 = 0.180 (16 chains with restarts, 123 below-line starts, 3,281-point pool). Numerical only; a rare basin below the line could still exist.

@@ -57,7 +57,8 @@ Three newer no-go results are worth knowing:
    - Write the known constraints on such a point as a feasibility problem in the log-values, over a small finite family: C₅, C₇, C̄₇, G₂₇, and their small products and disjoint unions. Use additivity, multiplicativity, monotonicity under cohomomorphisms, f(Kₙ) = n, and the exactly known α values.
    - If these constraints allow f(C₇) < ϑ, the extreme point shows what shape a new functional must have. If they forbid it, the family must be extended, and the obstruction says which graph to add.
    - Read Stage 33 Beat 1 (Zuiddam spectral points) first.
-4. **Fill in three fields for every idea before computing:**
+4. **Try the below-product C1 conjecture** (`research/08_open_exploration/2026-12-18_subproduct-c1-conjecture/`). Local minimisers that beat the best product value seem to have C1 well above 0: at n = 3 the adversarial search bottoms out at C1 = 0.180 below the line, yet reaches C1 < 0 above it. A proof that uses m ≤ m₁·m₂, or a counterexample below the line, would settle a sharper version of the route's main premise.
+5. **Fill in three fields for every idea before computing:**
    - which family of §3 the idea is not in;
    - the cheapest falsifier;
    - the exact n = 2 and n = 3 test.
