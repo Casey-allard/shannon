@@ -37,3 +37,7 @@ What the round was meant to test (all still open):
 5. **Does F_∞ keep a corner at 1/φ?** Check n = 4, 5 products and non-product searches. Also: n = 2 across the lens's exact events, and C₉ as a control.
 
 To resume, rerun `checks/workflow_script.js` with the Workflow tool in a fresh session. It writes only inside this folder.
+
+## Follow-up 2026-12-18
+
+Top item 1 was checked in `../2026-12-18_root-identity/`: the identity is true, the outside-wedge criterion is a valid sufficient condition but does not separate the pools, and all C1<=0 points lie inside the wedge. No corridor movement. Items 2-5 remain open.
