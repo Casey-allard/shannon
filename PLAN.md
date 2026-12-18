@@ -13,6 +13,16 @@
 > list below is retained as background; do not restart a closed family without a new
 > object.
 
+> **Session 1 update (2026-12-18).** The invention-first blackboard session 1 is
+> complete (Rounds 0–4; 3 persistent inventors + calculator + librarian + examiner).
+> It generated and checked new small statements: proximity–Fourier transform, A-I3
+> refuted, n=2 threshold theorem, `p_i<=2/3`, `q=(16,16)` all 980 max n=2 codes,
+> `q=(73,70,81)` and P/q variation over the 1,016 33-code orbits, nonuniform umbrella
+> `U(C10)=1`, `U({(0,2)})=1/4`. Prior-art and independent checks are recorded; no lead
+> was promoted and the corridor did not move. The session design below was executed;
+> see `research/08_open_exploration/2026-12-18_invention-first-blackboard/session1/round4/BOARD_DECISION.md`
+> for the outcome and the three best leaves for a next loop.
+
 This is the working strategy for the next open-ended session. It replaces the priority ordering in the 2026-12-17 `docs/DISCOVERY_GUIDE.md`. Read [`HANDOFF.md`](HANDOFF.md) first for the state and traps; this file says where to bet and what would make each bet lose.
 
 ## 0. Diagnosis: why a reset is needed

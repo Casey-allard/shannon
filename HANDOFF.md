@@ -10,6 +10,15 @@
 > without prior-art gates, develop leads across rounds, only then adversarial/prior-art
 > checks). The Track W text below is historical context.
 
+> **Session 1 update (2026-12-18).** The invention-first blackboard session 1 ran
+> Rounds 0–4 (3 persistent inventors + calculator + librarian + examiner). New small
+> results: proximity–Fourier transform, A-I3 refuted, n=2 threshold theorem,
+> `p_i<=2/3`, `q=(16,16)` for all 980 max n=2 10-codes, `q=(73,70,81)` and P/q
+> variation over 1,016 33-code orbits, nonuniform umbrella `U(C10)=1`, `U({(0,2)})=1/4`.
+> Prior-art check found the umbrella body, 980/33-code censuses and row profile are
+> prior; `W7=TH(C7^c)`. No lead promoted; no corridor movement. See
+> `research/08_open_exploration/2026-12-18_invention-first-blackboard/session1/round4/BOARD_DECISION.md`.
+
 **This is the current handoff.** It supersedes the older `docs/HANDOFF_CLAUDE_STEP19.md` as a working brief (that file remains the historical technical briefing through Stage 41 / Socratic Step 18). The current strategy is [`PLAN.md`](PLAN.md); the one-page state is [`memory/WORKING_STATE.md`](memory/WORKING_STATE.md); the generated campaign index is [`research/README.md`](research/README.md).
 
 ## 0. First action: verify, don't trust the summary

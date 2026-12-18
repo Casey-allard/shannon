@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| Status | **active — design only; no agents launched** |
+| Status | **active — Session 1 complete (Rounds 0–4); no agents currently running** |
 | Started | 2026-12-18 |
 | Question | How should a small persistent blackboard session generate and develop new mathematics for Θ(C₇), rather than audit fields and rule them out? |
 | Supersedes | the 24-field pan-math synthesis wave (`2026-12-18_pan-math-synthesis`, closed as an audit-only negative screen). |
@@ -147,10 +147,36 @@ Only these:
 Everything else — the no-go map, all 80 campaigns, all field verdicts — stays outside the
 inventors’ first-round context.  If a lead needs a specific fact, the librarian fetches it.
 
-## 8. What I am not doing yet
+## 8. Session 1 — completed 2026-12-18 (Rounds 0–4)
 
-No agents have been launched for this design.  The previous pan-math synthesis campaign is
-closed as an audit-only negative screen.  `memory/WORKING_STATE.md`, `PLAN.md`, and
-`HANDOFF.md` point to this plan.  To execute, start Round 0 with the chair + three
-inventors; the first output should be a board of definitions and questions, not a
-literature report.
+Session 1 ran with the chair + three persistent inventor seats, one calculator, one
+librarian and one independent examiner.  It followed the rounds above (clean-room
+generation → collisions → three-lead development → late adversarial/prior-art check →
+board decision).
+
+**What came out (details in `session1/round4/BOARD_DECISION.md`):**
+
+- Three leads were selected by fertility: umbrella/Bessel defect (U),
+  proximity–Fourier/separation density (P), critical-edge census/slicing (X).
+- New small results: the normalized proximity polynomial and its diagonal Fourier
+  transform; a sharp refutation of the literal real-rootedness proposal (A-I3) at n=2
+  and by a maximum 33-code at n=3; the separation-density bound `p_i<=2/3`; the sharp
+  n=2 threshold theorem; explicit `q=(16,16)` for all 980 maximum n=2 10-codes and
+  `q=(73,70,81)` for a 33-code; the U(C)=1 nonuniform-umbrella premium and the
+  localization obstruction (`U({(0,2)})=1/4`); 179 P-vectors / 420 q-vectors across
+  the 1,016 33-code orbits.
+- Prior-art check: the 5D umbrella, uniform maximality, the 980-code/33-code censuses,
+  the row profile and the slicing identity are prior work; the prior `q_i>=alpha_n`
+  is stronger than A-I1.  `W7=TH(C7^c)` convention clarified.
+- No lead was promoted; no corridor movement.  The three leads are retired as θ-routes
+  and kept as recorded small results / diagnostics.  Best remaining leaves: orbit
+  variability of the 1,016 33-code orbits, and localization-resistant umbrella
+  profiles.
+
+**Files:** `session1/README.md` (map), `session1/BLACKBOARD.md` (30 objects),
+`session1/round0/` (clean-room notes), `session1/round1/` (collisions, calculator),
+`session1/round2/` (lead reports, RESULTS.md), `session1/round3/` (examiner.md,
+librarian.md), `session1/round4/` (BOARD_DECISION.md, orbit_check.py/json).
+
+No agents are currently running.  The campaign remains active for a possible next loop;
+see `session1/round4/BOARD_DECISION.md` §4 for the three best leaves.
