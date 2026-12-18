@@ -5,12 +5,31 @@ Read this file and follow **all rules in [`AGENTS.md`](AGENTS.md)** strictly.
 
 ---
 
-## 1. Mandatory First Reads (Read ONLY These Two First — Do NOT Dump Giant Logs)
+## 1. Mandatory First Reads (Read ONLY These First — Do NOT Dump Giant Logs)
 
-1. **[`docs/HANDOFF_CLAUDE_STEP19.md`](docs/HANDOFF_CLAUDE_STEP19.md)** — Complete Past / Present / Future master briefing covering Stages 1–41 + Socratic Steps 1–18, all permanent seals, the exact unsealed frontier, and the Step 19+ battle plan.
-2. **[`memory/WORKING_STATE.md`](memory/WORKING_STATE.md)** — Compact live working-memory anchor (update whenever a genuine mathematical finding, refutation, or step completes).
+1. **[`memory/WORKING_STATE.md`](memory/WORKING_STATE.md)** — Live working-memory anchor. §1–§3: ground truth, diagnostic map, unsealed territory. §4: the current frontier. §5: recent log (append new entries there). Update it whenever a genuine mathematical finding, refutation, or step completes. Older entries are in [`memory/WORKING_STATE_HISTORY.md`](memory/WORKING_STATE_HISTORY.md) (search it; don't read it whole).
+2. **[`research/README.md`](research/README.md)** — Map of all 65 campaign folders, grouped by phase in date order, with entry docs and read-only status.
+3. **[`docs/HANDOFF_CLAUDE_STEP19.md`](docs/HANDOFF_CLAUDE_STEP19.md)** — Background briefing for Stages 1–41 + Socratic Steps 1–18 and all permanent seals. It was written before Step 19 and does not cover Steps 19–23 or the Dec 16–17 campaigns.
 
-Do **NOT** read giant chronological archives (`README.md`, `docs/RESEARCH_CHRONICLE.md`, `docs/archive/*`, `research/stage26_theta_c7/PLAN.md`, or old multi-hundred-line stage reports) wholesale into context. Query the full 50+ campaign, 4,300+ file SQLite FTS5 index on demand at zero context cost:
+**Current campaign:** `research/c7_grand_blackboard_2026_12_17/` (Grand Blackboard; Wave 6 is the latest).
+
+**Where things live:**
+
+| Path | Contents |
+| :--- | :--- |
+| `memory/` | `WORKING_STATE.md` (live), `WORKING_STATE_HISTORY.md` (older log), `ARCHIVE_INDEX.sqlite` (search index, gitignored; rebuild with `scripts/archive_index.py`) |
+| `research/` | One folder per campaign. Never rename or move them: 3,822 tracked files hardcode these paths. Map: `research/README.md` |
+| `docs/` | Cross-campaign docs: `BREAKTHROUGHS.md`, `OPEN_PROBLEMS.md`, `LEAN_VERIFICATION.md`, `REASSESSMENT_2026-12-17.md`, `RESEARCH_CHRONICLE.md` (large), `HANDOFF_CLAUDE_STEP19.md`; `docs/archive/` holds superseded docs |
+| `ShannonC7/` + `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | Lean 4 library (read-only) |
+| `scripts/` | `archive_search.py`, `archive_index.py`, `calibration_suite.py`, `repo_health.py`, `update_live_stats.py` (writes `stats.json`), `verify_axioms.sh`, `setup_env.sh` |
+| `verify/` | Tiered end-to-end audit harness (Nov 29) |
+| `external/c7_proof_bundle/` | Certificates, `MANIFEST.sha256`, `THEOREM_LEDGER.md` (Nov 28) |
+| `search/lower/` | Original lower-bound search code (Nov 29) |
+| `notes/` | Early briefings and the 2026-12-16 review pack (`notes/review_2026-12-16/`) |
+| `paper/`, `arxiv_paper_c7_lower/`, `arxiv_paper_c7_lower_v2/`, `RESULTS.md` | Papers and results (read-only) |
+| `.agents/` | Hooks and skills for agent runners |
+
+Do **NOT** read giant chronological archives (`README.md`, `docs/RESEARCH_CHRONICLE.md`, `docs/archive/*`, `research/stage26_theta_c7/PLAN.md`, or old multi-hundred-line stage reports) wholesale into context. Query the full 50+ campaign, 5,800+ file SQLite FTS5 index on demand at zero context cost:
 ```bash
 PYTHONDONTWRITEBYTECODE=1 /home/callard/shannon/.venv/bin/python -B /home/callard/shannon/scripts/archive_search.py "<concepts>"
 # Flags: --code (scripts), --lean (Lean 4 theorems), --all (everything), --raw (exact FTS5)
