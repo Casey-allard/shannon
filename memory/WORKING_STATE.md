@@ -218,3 +218,10 @@ See docs/REASSESSMENT_2026-12-17.md (full review). Corridor unchanged; P1 false;
 - **First test of whiteboard candidate W-1 passes at level 2:** the variable-split closure `VSC(C7^2)=10.936722...` (CLARABEL; SCS 10.93647; tamely independent recomputation), with `alpha=10 ≤ t1(C7^2) ≤ VSC < theta^2=11.006915699`. Gap 0.07019. Single split alone does not drop the max; the intersection all 49 variable splits does.
 - **No all-n bound:** VSC is not submultiplicative; VSC(C5)=2<sqrt5 while VSC(C5^2)=5>4. Hence sqrt(10.936722)=3.30707 is NOT a Theta(C7) bound. The W-1 rate `lambda1<theta` remains open; next compute n=3 VSC or a structural/product theorem.
 - Files: README, verify.md, checks/split_closure_sdp.py, checks/split_closure_results.json; registry updated; no corridor movement.
+
+## 2026-12-18 — Variable-split closure at n=3 (`research/08_open_exploration/2026-12-18_split-closure/`)
+
+- **Result (SCS numerical, wick 32c/59GB):** `VSC(C7^3)=36.5122192204 < theta^3=36.5172832692` (gap 0.00506405, 0.01387% relative; cube root 3.31751384 vs theta 3.31766721). SCS 3250 iters, 169.8s, duality gap 2.39e−6. Two SCS runs differ 1.9e−5; both below theta^3.
+- **Trend:** relative gap theta^n−VSC(C7^n) falls 9.58% (n=1: VSC=3) → 0.6377% (n=2) → 0.01387% (n=3); factor 46 from n=2 to n=3. This warns that first-level split closure may be asymptotically theta-tight. No all-n bound; VSC is not submultiplicative (C5: 2 vs 5).
+- **Compute:** heavy SDP moved to wick after user correction. Direct orbit-reduced CLARABEL hit 52GB RSS on wick and did not finish; block-diagonal symmetry reduction (20 blocks, validated n=2=10.9367220733) also did not finish. n=3 is SCS-numerical only. Files: README updated, checks/vsc_orbital_sdp.py, checks/vsc_block_sdp.py, checks/vsc_n3_scs_stats.json.
+- **Next:** stop treating finite-level VSC drop as promising without a product theorem; return to below-line C1<=0 kill search or a structural/asymptotic argument. No corridor movement.
