@@ -7,7 +7,7 @@ static int N,NW; static uint64_t ADJ[MAXN][MAXW];
 static unordered_map<State,int,Hash> memo; static long long calls=0;
 static inline bool has(const State&s,int u){ return (s.a[u>>6]>>(u&63))&1ULL; }
 static inline int popc(const State&s){ int z=0; for(int i=0;i<NW;i++) z+=__builtin_popcountll(s.a[i]); return z; }
-static inline bool any(const State&s){ for(int i=0;i<NW;i++) if(s.a[i]) return true; return false; }
+static inline bool nonzero(const State&s){ for(int i=0;i<NW;i++) if(s.a[i]) return true; return false; }
 static inline State bor(State x,const State&y){ for(int i=0;i<NW;i++) x.a[i]|=y.a[i]; return x; }
 static inline State band(State x,const State&y){ for(int i=0;i<NW;i++) x.a[i]&=y.a[i]; return x; }
 static inline State bnot(State x){ for(int i=0;i<NW;i++) x.a[i]=~x.a[i]; return x; }
@@ -18,11 +18,11 @@ static State neigh(int u,const State&alive){ State z{}; for(int w=0;w<NW;w++) z.
 static vector<int> bits(const State&s){ vector<int> v; for(int w=0;w<NW;w++){ uint64_t x=s.a[w]; while(x){ int b=__builtin_ctzll(x); v.push_back((w<<6)|b); x&=x-1; } } return v; }
 
 static int star(const State &alive){
-    if(!any(alive)) return 0;
+    if(!nonzero(alive)) return 0;
     auto it=memo.find(alive); if(it!=memo.end()) return it->second;
     calls++;
     // isolated vertex => infinity
-    for(int w=0;w<NW;w++){ uint64_t x=alive.a[w]; while(x){ int b=__builtin_ctzll(x); int u=(w<<6)|b; x&=x-1; State nu=neigh(u,alive); if(!any(nu)){ memo[alive]=INF; return INF; } } }
+    for(int w=0;w<NW;w++){ uint64_t x=alive.a[w]; while(x){ int b=__builtin_ctzll(x); int u=(w<<6)|b; x&=x-1; State nu=neigh(u,alive); if(!nonzero(nu)){ memo[alive]=INF; return INF; } } }
     // first-alive Algorithm centre policy
     int u=-1; for(int w=0;w<NW||u<0;w++){ if(alive.a[w]) u=(w<<6)+__builtin_ctzll(alive.a[w]); }
     State Nu=neigh(u,alive);
