@@ -25,6 +25,10 @@ def setup4():
     return A,b,xs,reps
 
 A=b=xs=None
+def _init_worker(A0,b0,xs0):
+    global A,b,xs
+    A=A0; b=b0; xs=xs0
+
 def _rand_vertex(seed):
     rng=np.random.default_rng(seed); c=rng.normal(size=len(xs))
     r=linprog(-c,A_eq=A,b_eq=b,bounds=(0,None),method='highs')
@@ -49,7 +53,8 @@ def main():
     bestH=ent(seeds['p2tensor2']); bestp=seeds['p2tensor2'].copy(); print('start bestH',bestH,flush=True)
     # parallel random LP vertices
     nrand=64; t0=time.time()
-    with Pool(32) as pool: res=pool.map(_rand_vertex, range(50000,50000+nrand))
+    with Pool(32, initializer=_init_worker, initargs=(A,b,xs)) as pool:
+        res=pool.map(_rand_vertex, range(50000,50000+nrand))
     rv=[]; print('rand time',time.time()-t0,flush=True)
     for p in res:
         if p is None: continue
