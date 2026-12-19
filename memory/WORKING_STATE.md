@@ -2,6 +2,8 @@
 
 _Last refreshed: 2026-12-18, after session close. This is a short state sheet, not a chronological log. The pre-cleanup log is [`memory/archive/WORKING_STATE_2026-12-18.md`](archive/WORKING_STATE_2026-12-18.md). Do not append session diaries here; write campaign READMEs and link them from the index._
 
+> **Standing workflow rule (user, 2026-12-18):** save all derivations, scripts and results in this repo; after each substantive step run `python3 -B scripts/research_index.py --check`, commit to `main`, and push; GitHub `main` is the shared source of truth; wick is strictly CPU-only (`CUDA_VISIBLE_DEVICES=""`). Full text: [`STANDING_RULES.md`](STANDING_RULES.md).
+
 ## Ground truth
 
 - Target: $\Theta(C_7)=\lim_n\alpha(C_7^{\boxtimes n})^{1/n}=\lim_n M_{\max}((\mathbb R/3.5\mathbb Z)^n)^{1/n}$.
@@ -16,6 +18,7 @@ Constant-degree positivity/quantum/SOS relaxations converge to $\vartheta$ (or s
 ## Current frontier (after 2026-12-18)
 
 - **Conditional F6/C1 architecture**: $C_1\ge0$ at all global minimizers for all $n$, plus entropy floor SP and global optimality G2, would imply $\Theta<\vartheta$. All three are open. $C_1=2\mathrm{Var}_p(h)+E_q[a]-\mathrm{Var}_q(r)$.
+- **C1/SP stress test (2026-12-18)**: an interval entropy floor ($\Delta_n(s)\ge c$ on some $[s_1,s_2]\subset(u_1,1)$) gives $\Theta<\vartheta$ directly, without C1/LC/G2. C1 is only an amplifier from a point floor. Correct C5 statement: $m_{2k}\equiv5^{-k}$, $\Delta_{2k}=0$ on $[u_1,1]$ (code minimizer exists already at $u_1$; no jump in Δ). C7 $u_1$ face: $\arg\min m_n(u_1)=\Delta\cap\ker(A_n)$, dim $7^n-5^n+1$; its entropy floor is numerical. Track M stress test: the 30-state transfer matrix is fixed $(2,1)$ with $\beta\to\infty$, not proportional rank; DNN is $\vartheta^d$-tight; no non-DNN all-d candidate found. See `research/08_open_exploration/2026-12-18_c1-sp-stress-test/`.
 - At $s=3/5$, n=3: p* support 87, exact $m(p^*)=2218112/77998197=0.028437990688425785$, exact C1(p*)=+0.3959177. Level-0 DNN lower bound $0.0273842934$; first symmetry-reduced Lasserre-2 bound $0.0275168605$ (SCS, closes only 12.58% of gap). G2 is open; no global certificate for p* or m₃(3/5).
 - SPC (below-product C1>0 at local KKT) survived at s=3/5 after deeper search; a below-product C1≤0 strict KKT point would kill only that proof route. 16,384-run m3 search found nothing below p*.
 - Root-identity: $D_o=-\sum_j(1-t_j)^{-2}$; wedge lemma holds but has no below-line separator. Not a proof route.
