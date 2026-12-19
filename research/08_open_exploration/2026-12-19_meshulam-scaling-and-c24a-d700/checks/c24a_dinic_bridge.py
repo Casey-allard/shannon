@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path("/home/callard/shannon/research/05_exact_theta_stages/stage26_theta_c7")
 C5_DIR = ROOT / "primal" / "cycle5_physical"
 C22_PKT = ROOT / "primal" / "cycle23_recovery" / "joint_physical_c23.json"
-C23_DIR = ROOT / "scratch" / "c24a_replay" / "bridge_out"
+C23_DIR = Path("/home/callard/shannon/scratch/c24a_replay/bridge_out")
 SCRATCH = ROOT / "scratch"
 AHMED = Path("/home/callard/shannon/scratch/c24a_replay/ahmed")
 SPARKS = Path("/home/callard/shannon/scratch/c24a_replay/sparks")
