@@ -18,7 +18,10 @@ def ap_tail(A,r,seed,iters=2000,complex_mode=False):
     best=1e9; bestit=0
     for it in range(iters):
         M[F]=0; M[np.diag_indices(N)]=1.0
-        u,s,vt=np.linalg.svd(M,full_matrices=False); tail=float(np.sqrt(np.sum(s[r:]**2)))
+        try:
+            u,s,vt=np.linalg.svd(M,full_matrices=False); tail=float(np.sqrt(np.sum(s[r:]**2)))
+        except np.linalg.LinAlgError:
+            break
         if tail<best: best,bestit=tail,it
         if tail<1e-11: break
         M=(u[:,:r]*s[:r])@vt[:r]
