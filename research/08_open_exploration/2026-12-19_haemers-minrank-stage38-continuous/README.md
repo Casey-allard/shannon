@@ -132,7 +132,7 @@ value **339**, bound **470** (CP-SAT did not retain the343 hint; it remains a
 valid independent set, verified separately: B343 has343 vertices and0 edges).
 No improvement over the known343 lower bound; no proof.  Current actual
 interval therefore remains `[343,378]` (our bound470 is weaker than prior378).
-The full graph remains OPEN.
+The full graph remains OPEN. The cold303 witness is recovered in `witness_h11223_2401_303.npy`; the deterministic B343 witness is in `witness_h11223_B343.npy` (both verified zero-edge).
 
 ## 3. Front 2 — Continuous non-lattice packing
 
