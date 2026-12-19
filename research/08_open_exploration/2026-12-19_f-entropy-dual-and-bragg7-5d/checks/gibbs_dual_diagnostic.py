@@ -51,7 +51,7 @@ def main():
   r=float(prior['results'][str(n)]['best_norm2'])
   dnnv=float(dnn['results'][str(n)]['DNN_lift_value']) if str(n) in dnn['results'] else None
   out['renyi2'][str(n)]={'sampled_R':r,'sampled_Renyi_delta':-math.log(r)/n-LOGTH,'DNN_value':dnnv,
-                          'DNN_delta_floor': (math.log(TH) if dnnv is None else -math.log(dnnv)/n-LOGTH)}
+                          'DNN_delta_floor': (None if dnnv is None else -math.log(dnnv)/n-LOGTH)}
  print(json.dumps(out['table'],indent=1)); print('affine',out['affine_dual']); print('renyi2',out['renyi2'])
  out['diagnosis']=('The affine/Fenchel lower-bound dual sup_lambda min_x (A_f^T lambda)_x is 0: every '
   'nonconstant Fourier constraint row has zero mean over x, hence min_x<=mean=0 and lambda=0 attains 0. '
