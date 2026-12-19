@@ -26,7 +26,7 @@ def flat(A):
 
 def main():
     B = bs.toeplitz_b6(); det, ptsi, pts = enumerate_lattice_points(B)
-    sc, verts = build_phason_candidates(pts, K=8, mode="closest_box", phi=PHI)
+    sc, verts = build_phason_candidates(pts, K=64, mode="closest_box", phi=PHI)
     U = np.array(verts, dtype=np.int16); print("U", len(U), flush=True)
     S0 = np.load(HERE / "witness_toeplitz_bestphase_K4.npy").astype(np.int16)
     inS = np.zeros(117649, dtype=bool); inS[flat(S0)] = True
@@ -42,12 +42,14 @@ def main():
         counts[i0:i0+len(u)] = block[i0:i0+len(u)].sum(1)
     print("scan", time.time() - t0, "count0", int((counts == 0).sum()), "count1", int((counts == 1).sum()),
           "min", int(counts.min()), flush=True)
-    rec = {"universe": len(U), "count0": int((counts == 0).sum()),
-           "count1": int((counts == 1).sum()), "min_blockers": int(counts.min()),
-           "addable0": [U[i].tolist() for i in np.where(counts == 0)[0][:20]]}
+    outside = ~inS[flat(U)]
+    rec = {"universe": len(U), "outside_S": int(outside.sum()),
+           "count0_outside": int((counts[outside] == 0).sum()),
+           "count1_outside": int((counts[outside] == 1).sum()),
+           "min_blockers_outside": int(counts[outside].min())}
     # count1 groups: unique blocker = the S vertex that is a neighbor of u
     groups = {}
-    for i in np.where(counts == 1)[0]:
+    for i in np.where(outside & (counts == 1))[0]:
         j = int(np.argmax(block[i]))
         vflat = int(((U[i] + offs[j]) % 7) @ W)
         groups.setdefault(vflat, []).append(i)
