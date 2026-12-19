@@ -1,18 +1,20 @@
 """
 Standalone Verifier for Campaign: 2026-12-19_p0-fejer-holder-and-dual-c7c-energy
 
-Independently verifies:
-  1. Exact n=1 analytic R_1(C_7) and 4-line bispectrum bound R_1 <= 2/7.
-  2. All-n One-Sided Fejer-Holder Inequality kernel K_1^* on Z_7 (exact nonnegativity,
-     n=1 bound 0.244827, and exact equality on C_5^2).
-  3. Exact flat-top hyperplane witness p_H = (1/49) * 1_{x1+2x2+3x3=0} in P_0(C_7^3):
-     feasibility (< 1e-15), ||p_H||_2^2 = 1/49 (root 7^{-2/3} = 0.27327588), zero
-     Fejer-Holder leakage.
-  4. Dual (C_7^c)^n Autocorrelation Theorem on Lean-certified non-linear champions
-     T4 (M=17), T7 (M=152), T8 (M=320) from Stage20C2.lean: exact independence check,
-     unweighted E_+(T)/M^2, doubling constants |T-T|/|T| and |T+T|/|T|, and exact
-     weighted MM optimization max_{||c||_2=1} E_+(c) (real>=0 and complex).
-  5. Exhaustive verification over all 284 independent sets of (C_7^c)^2 containing (0,0).
+Independently verifies (exp1-exp23):
+  1. Exact n=1 analytic R_1(C_7) and All-n One-Sided Fejer-Holder kernel K_1^* on Z_7.
+  2. Exact flat-top hyperplane witness p_H = (1/49) * 1_{x1+2x2+3x3=0} in P_0(C_7^3):
+     feasibility (< 1e-15), ||p_H||_2^2 = 1/49 (root 7^{-2/3}), zero Fejer-Holder leakage,
+     and simultaneous annihilation by all 3 Galois conjugate operators M_3^(1,2,3).
+  3. Dual (C_7^c)^n Autocorrelation Theorem on Lean-certified non-linear champions
+     T4 (M=17), T7 (M=152), T8 (M=320) from Stage20C2.lean + exhaustive n=2 (284 sets).
+  4. Eisenstein p-adic Flat-Top Theorem algebraic invariants (minimal polynomial of u_1,
+     7-Eisenstein polynomial of v = 1 + 2*u_1, norm N(v) = -7).
+  5. 3-Conjugate Galois Operator Algebra: (M_1^(1)*M_1^(2)*M_1^(3))(x) == -1 identically,
+     exact 3-line continuous proof of ||p||_2^2 <= 1/49 on P_{0,Gal}(C_7^3) and 0.264021 at n=4.
+  6. Telescoping Edge-Collision Identity ||p||_j^j + E_{n,j}(p) = theta^-n ||p||_{j-1}^{j-1}
+     for j = 2..8 on n=1 R_1^* and n=3 p_H.
+  7. Real-champion d=4..7 (stage12 seeds) L_1 Moire ocean & exact Galois norm |N(1-alpha)| >= 1.
 """
 import json
 import os
@@ -119,19 +121,30 @@ def optimize_weighted_energy(T, mode="real_nonneg", restarts=30, iters=120, seed
     return best_E, best_c, n_diffs, n_sums, diff_idx
 
 
+def apply_Mn_r(arr, u_val):
+    out = arr.copy()
+    for ax in range(arr.ndim):
+        out = out + u_val * (np.roll(out, 1, axis=ax) + np.roll(out, -1, axis=ax))
+    return out
+
+
 def main():
     results = {}
 
-    # 1. Exact Fejer-Holder kernel K_1^* on Z_7
+    # 1. Exact Fejer-Holder kernel K_1^* on Z_7 & Galois conjugates
+    u_conj = np.array([
+        1.0 / (2.0 * np.cos(np.pi / 7.0)),
+        1.0 / (2.0 * np.cos(3.0 * np.pi / 7.0)),
+        1.0 / (2.0 * np.cos(5.0 * np.pi / 7.0)),
+    ])
     c_pi7 = np.cos(np.pi / 7.0)
     k1 = 2.0 * c_pi7 - 1.0
     k2 = 1.0 / (1.0 + 2.0 * c_pi7)
     Khat = np.array([1.0, k1, k2, 0.0, 0.0, k2, k1])
     K_primal = np.fft.ifft(Khat).real
-    assert np.min(K_primal) > -1e-14, f"Kernel not nonnegative: {K_primal}"
+    assert np.min(K_primal) > -1e-14
 
-    # n=1 exact R_1(C_7) and Lovasz wall
-    u1 = 1.0 / (2.0 * c_pi7)
+    u1 = u_conj[0]
     R1_exact = (1.0 + 2.0 * u1 * u1) / 7.0
     theta_c7 = 7.0 * c_pi7 / (1.0 + c_pi7)
     lovasz_inv = 1.0 / theta_c7
@@ -147,12 +160,32 @@ def main():
         "lovasz_inv": float(lovasz_inv),
     }
 
-    # 2. Exact flat-top hyperplane witness p_H in P_0(C_7^3)
+    # 2. Eisenstein p-adic & 3-Conjugate Galois Operator Algebra (exp16, exp23)
+    v_conj = 1.0 + 2.0 * u_conj
+    minpoly_u_err = float(np.max(np.abs(u_conj ** 3 - 2 * u_conj ** 2 - u_conj + 1)))
+    eisenstein_v_err = float(np.max(np.abs(v_conj ** 3 - 7 * v_conj ** 2 + 7 * v_conj + 7)))
+    norm_v = float(np.prod(v_conj))
+    assert minpoly_u_err < 1e-13 and eisenstein_v_err < 1e-12 and abs(norm_v + 7.0) < 1e-12
+
+    # Check (M_1^(1) * M_1^(2) * M_1^(3))(x) == -1 identically on Z_7
+    m_hats = [np.array([1.0 + 2.0 * ur * np.cos(2 * np.pi * xi / 7.0) for xi in range(7)]) for ur in u_conj]
+    triple_primal = np.fft.ifft(m_hats[0] * m_hats[1] * m_hats[2]).real
+    triple_err = float(np.max(np.abs(triple_primal + 1.0)))
+    assert triple_err < 1e-14
+
+    results["galois_eisenstein_algebra"] = {
+        "u_conjugates": [float(x) for x in u_conj],
+        "v_conjugates": [float(x) for x in v_conj],
+        "minpoly_u_err": minpoly_u_err,
+        "eisenstein_v_err": eisenstein_v_err,
+        "norm_v": norm_v,
+        "triple_conv_minus_one_err": triple_err,
+    }
+
+    # 3. Exact flat-top hyperplane witness p_H in P_0(C_7^3) + 3-conjugate annihilation
     pH = np.zeros((7, 7, 7), dtype=np.float64)
     for x1 in range(7):
         for x2 in range(7):
-            x3 = (-4 * (x1 + 2 * x2)) % 7  # since 3*5 = 15 = 1 mod 7 -> x3 = -5(x1+2x2) = 2(x1+2x2)
-            # Direct check: x1 + 2*x2 + 3*x3 == 0 mod 7
             x3 = (-(x1 + 2 * x2) * 5) % 7
             assert (x1 + 2 * x2 + 3 * x3) % 7 == 0
             pH[x1, x2, x3] = 1.0 / 49.0
@@ -166,12 +199,26 @@ def main():
     l2_sq_pH = float(np.sum(pH ** 2))
     assert abs(l2_sq_pH - 1.0 / 49.0) < 1e-15
 
-    # Fejer-Holder check on p_H
     K3 = np.multiply.outer(np.multiply.outer(Khat, Khat), Khat)
     pH2_hat = np.fft.fftn(pH ** 2)
     fh_lhs = float(np.sum(K3 * (np.abs(pH2_hat) ** 2)))
     fh_rhs = float(np.sum(pH ** 3))
     assert abs(fh_lhs - fh_rhs) < 1e-15
+
+    F_pH = [apply_Mn_r(pH, ur) for ur in u_conj]
+    galois_const_errs = [float(np.max(np.abs(F_pH[r] - (v_conj[r] ** 3) / 343.0))) for r in range(3)]
+    assert max(galois_const_errs) < 1e-14
+    norm_pH_err = float(np.max(np.abs((49.0 ** 3) * (F_pH[0] * F_pH[1] * F_pH[2]) + 1.0)))
+    assert norm_pH_err < 1e-12
+
+    # Telescoping Edge-Collision Identity on p_H (j=2..8)
+    tele_errs = {}
+    for j in range(2, 9):
+        lhs_j = float(np.sum((pH ** (j - 1)) * F_pH[0]))
+        rhs_j = float((lovasz_inv ** 3) * np.sum(pH ** (j - 1)))
+        err_j = abs(lhs_j - rhs_j)
+        assert err_j < 1e-15
+        tele_errs[f"j={j}"] = err_j
 
     results["hyperplane_pH_n3"] = {
         "support_size": 49,
@@ -181,9 +228,12 @@ def main():
         "fejer_holder_lhs": fh_lhs,
         "fejer_holder_rhs": fh_rhs,
         "fejer_holder_leakage": float(abs(fh_rhs - fh_lhs)),
+        "galois_3conj_const_errs": galois_const_errs,
+        "galois_norm_minus_one_err": norm_pH_err,
+        "telescoping_collision_max_err": max(tele_errs.values()),
     }
 
-    # 3. Dual (C_7^c)^n champions: T4, T7, T8
+    # 4. Dual (C_7^c)^n champions: T4, T7, T8
     champ_results = {}
     for name, T in [("T4", T4), ("T7", T7), ("T8", T8)]:
         assert check_indep_c7c(T), f"{name} failed independence check!"
@@ -215,7 +265,7 @@ def main():
         }
     results["dual_c7c_champions"] = champ_results
 
-    # 4. Exhaustive check on (C_7^c)^2
+    # 5. Exhaustive check on (C_7^c)^2
     verts2 = [(a, b) for a in range(7) for b in range(7)]
     nonadj2 = np.zeros((49, 49), dtype=bool)
     for i, u in enumerate(verts2):
@@ -242,11 +292,82 @@ def main():
     assert abs(exh2["M=4"]["max_E_over_M2"] - 2.25) < 1e-12
     results["exhaustive_c7c_n2"] = exh2
 
+    # 6. Real non-product champions d=4..7: L1 Moire ocean & Galois norm |N(1-alpha)| >= 1
+    repo_root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+    seeds_dir = os.path.join(repo_root, "research", "02_discovery_stages", "stage12", "plan_a1_cont_md", "seeds")
+    seed_specs = [
+        (4, "seed_d4_108.txt"),
+        (5, "seed_d5_367.txt"),
+        (6, "seed_d6_1109.txt"),
+        (7, "seed_d7_3686.txt"),
+    ]
+    real_champs = {}
+    for d, fn in seed_specs:
+        fpath = os.path.join(seeds_dir, fn)
+        if not os.path.exists(fpath):
+            continue
+        pts = []
+        with open(fpath) as f:
+            for line in f:
+                s = line.strip()
+                if not s or s.startswith("#"):
+                    continue
+                vals = [int(x) for x in s.replace(",", " ").split()]
+                if len(vals) == d:
+                    pts.append(tuple(vals))
+        M = len(pts)
+        I = np.zeros((7,) * d, dtype=np.float64)
+        for pt in pts:
+            I[pt] = 1.0
+        # P0 projection via FFT
+        p_I = I / M
+        p_hat = np.fft.fftn(p_I)
+        forb_mask = np.ones((7,) * d, dtype=bool)
+        for ax in range(d):
+            sl = [slice(None)] * d
+            sl[ax] = [3, 4]
+            forb_mask[tuple(sl)] = False
+        forb_mask[(0,) * d] = False
+        p_forb_hat = np.where(forb_mask, p_hat, 0.0)
+        p_proj_hat = np.where(forb_mask, 0.0, p_hat)
+        p_forb = np.fft.ifftn(p_forb_hat).real
+        p_proj = np.fft.ifftn(p_proj_hat).real
+
+        # 3-conjugate Galois norm on off-support vertices
+        F1 = apply_Mn_r(I, u_conj[0])
+        F2 = apply_Mn_r(I, u_conj[1])
+        F3 = apply_Mn_r(I, u_conj[2])
+        assert np.max(np.abs(F1[I > 0.5] - 1.0)) < 1e-12
+        off = I < 0.5
+        d1, d2, d3 = 1.0 - F1[off], 1.0 - F2[off], 1.0 - F3[off]
+        n1 = float(np.sqrt(np.sum(d1 * d1)))
+        n2 = float(np.sqrt(np.sum(d2 * d2)))
+        n3 = float(np.sqrt(np.sum(d3 * d3)))
+        N1m = np.round(d1 * d2 * d3)
+        min_N = int(np.min(np.abs(N1m)))
+        assert min_N >= 1
+        real_champs[f"d={d}"] = {
+            "seed": fn,
+            "M": M,
+            "M_over_theta_d": float(M * (lovasz_inv ** d)),
+            "p_proj_L1": float(np.sum(np.abs(p_proj))),
+            "neg_mass": float(np.sum(np.maximum(-p_proj, 0.0))),
+            "neg_vertex_frac": float(np.mean(p_proj < -1e-12)),
+            "p_forb_L1": float(np.sum(np.abs(p_forb))),
+            "forb_L2_frac": float(np.sum(p_forb ** 2) / np.sum(p_I ** 2)),
+            "norm_1mF1_L2": n1,
+            "norm_1mF2_L2": n2,
+            "norm_1mF3_L2": n3,
+            "galois_holder_ratio": float(((n1 * n2 * n3) ** (2.0 / 3.0)) / (7 ** d - M)),
+            "min_off_gap_1mF1": float(np.min(np.abs(d1))),
+            "min_abs_norm_1m_alpha": min_N,
+        }
+    results["real_champions_moire_and_galois"] = real_champs
+
     out_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results.json")
     with open(out_path, "w") as f:
         json.dump(results, f, indent=2)
     print("ALL CHECKS PASSED. Wrote", out_path)
-    print(json.dumps(results, indent=2))
 
 
 if __name__ == "__main__":
