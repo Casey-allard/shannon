@@ -17,7 +17,7 @@ import bragg6_search as bs  # noqa
 
 PHI = np.array([0.6906357738886119, 0.5312917746372371, 0.14358339727614278,
                 0.8092107999015096, 0.5703667322401602, 0.16009387953885745])
-W = np.arange(7) ** np.arange(5, -1, -1)
+W = np.array([7**i for i in range(5, -1, -1)], dtype=np.int64)
 
 
 def flat(A):
@@ -49,7 +49,7 @@ def main():
     groups = {}
     for i in np.where(counts == 1)[0]:
         j = int(np.argmax(block[i]))
-        vflat = int(flat((U[i] + offs[j]) % 7)[()]) if False else int(flat(np.array([(U[i] + offs[j]) % 7]))[0])
+        vflat = int(((U[i] + offs[j]) % 7) @ W)
         groups.setdefault(vflat, []).append(i)
     print("count1 groups", len(groups), "max", max((len(v) for v in groups.values()), default=0), flush=True)
     pairs = []
