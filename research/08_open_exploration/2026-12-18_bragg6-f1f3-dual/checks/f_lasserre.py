@@ -83,7 +83,8 @@ def solve_lasserre(n, order=2, solver="SCS", eps=1e-5, maxit=20000):
                 S1 = np.empty_like(Smat)
                 for i in range(len(m1)):
                     for j in range(len(m1)):
-                        e = list(m1[i]); e[l] += m1[j][l] + 1
+                        e = [m1[i][k] + m1[j][k] for k in range(d)]
+                        e[l] += 1
                         S1[i, j] = idx[tuple(e)]
                 expr = expr + B[col, l] * cp.reshape(y[S1.ravel()], (len(m1), len(m1)), order='C')
         cons.append(expr >> 0)
