@@ -10,6 +10,8 @@ Core arithmetic is reimplemented here:
   * generalized Weyl margins and the apex border block via an orthonormalized U basis.
 """
 import gzip,json,math,pickle,time
+from decimal import Decimal,getcontext
+from fractions import Fraction
 from pathlib import Path
 import numpy as np
 from scipy.linalg import eigh,eigvalsh,cholesky,solve_triangular
@@ -64,14 +66,15 @@ def main():
     t0=time.time(); meta,tab=load_inputs()
     z=np.load(DATA/'a41_1_moment_vectors.npz',allow_pickle=False)
     print('loaded npz keys',list(z.files),flush=True)
-    # candidate vectors: y_*_strict is the vector used in certify_solution's strict-PD primal certificate
-    ys={'pos':z['y_pos_strict'],'sgn':z['y_sgn_strict']}
-    # also record LB certs if present
-    cert={}
+    # candidate vectors: y_* is the repaired = strict-PD-certified vector (theta_anchor_mix=0)
+    ys={'pos':z['y_pos'],'sgn':z['y_sgn']}
+    # also record LB certs if present (exact rational of the saved float64, plus high-precision root)
+    getcontext().prec=60; cert={}; delta_fft={'pos':7.89e-13,'sgn':9.79e-13}; delta_quant=3.48e-14
     for sg in ('pos','sgn'):
-        for key in (f'lb_{sg}_strict_pd_cert',):
-            if key in z.files: cert[key]=float(np.asarray(z[key]))
-    delta={'pos':7.89e-13+3.48e-14,'sgn':9.79e-13+3.48e-14}
+        key=f'lb_{sg}_strict_pd_cert'
+        if key in z.files:
+            f=float(np.asarray(z[key])); q=Fraction.from_float(f); cert[sg]={'lb_strict_pd_cert_float':f,'exact_rational':f'{q.numerator}/{q.denominator}','lb_root_decimal':str(Decimal.from_float(f).sqrt().sqrt())}
+    delta={sg:delta_fft[sg]+delta_quant for sg in ('pos','sgn')}
     blocks_by_k={}
     for b in tab: blocks_by_k.setdefault(tuple(b['k_tup']),[]).append(b)
     RES={}
@@ -86,11 +89,14 @@ def main():
             U,A,G=integer_proj(b,X)
             # generalized eigenvalues of (A/2^52, U^T U), scaled by sqrt(deg)
             As=A.astype(np.float64)/float(SCALE)
-            ev=eigvalsh(As,G.astype(np.float64),eigvals_only=True)
+            ev=eigvalsh(As,G.astype(np.float64))
             lam=float(ev[0])*math.sqrt(deg)
             is_apex=(kt==(0,0,0,0) and b['name'].startswith('B4[0]([4]|1)'))
             margin=lam-delta[sg]
-            r={'k_tup':list(kt),'name':b['name'],'deg':deg,'dim':dim,'lambda_min':lam,'delta':delta[sg],'weyl_margin':margin,'schur_or_apex':is_apex}
+            try:
+                Ls=np.linalg.cholesky(As-(delta[sg]/math.sqrt(deg))*G.astype(np.float64)); chol_ok=bool(np.all(np.diag(Ls)>0.0))
+            except np.linalg.LinAlgError: chol_ok=False
+            r={'k_tup':list(kt),'name':b['name'],'deg':deg,'dim':dim,'lambda_min':lam,'delta':delta[sg],'weyl_margin':margin,'cholesky_shifted_ok':chol_ok,'schur_or_apex':is_apex}
             if is_apex:
                 # extra border: H=[[1,b^T],[b,C]], C=sqrt(deg) W^T M W, W=U (U^T U)^-1/2
                 L=cholesky(G.astype(np.float64),lower=True)
@@ -101,15 +107,20 @@ def main():
                 w=rowsc*math.sqrt(N_GLOBAL)*ys[sg][meta['st_orb']]
                 bvec=Li@(U.astype(np.float64).T@w)
                 H=np.zeros((dim+1,dim+1)); H[0,0]=1.0; H[0,1:]=bvec; H[1:,0]=bvec; H[1:,1:]=C
-                lamH=float(eigvalsh(H,eigvals_only=True)[0]); marginH=lamH-delta[sg]
-                r.update({'is_apex':True,'lambda_min_apex_augmented':lamH,'weyl_margin_apex':marginH,'apex_schur_scalar':float(1.0-bvec@np.linalg.solve(C,bvec))})
-                apexrec=r.copy()
+                lamH=float(eigvalsh(H)[0]); marginH=lamH-delta[sg]
+                try:
+                    LH=np.linalg.cholesky(H-delta[sg]*np.eye(dim+1)); cholH_ok=bool(np.all(np.diag(LH)>0.0))
+                except np.linalg.LinAlgError: cholH_ok=False
+                try: sch=float(1.0-bvec@np.linalg.solve(C,bvec))
+                except np.linalg.LinAlgError: sch=None
+                r.update({'is_apex':True,'lambda_min_bottom':r['lambda_min'],'lambda_min_apex_augmented':lamH,'weyl_margin_apex':marginH,'apex_schur_scalar':sch,'dim_total':dim+1,'cholesky_shifted_ok':cholH_ok})
+                apexrec=r.copy(); r['lambda_min']=lamH; r['weyl_margin']=marginH
                 lam=lamH; margin=marginH
             recs.append(r)
             worst=min(worst,margin)
-        RES[sg]={'blocks':recs,'min_weyl_margin':worst,'apex':apexrec,'delta_total_used':delta[sg]}
+        RES[sg]={'blocks':recs,'n_blocks':len(recs),'n_pass':sum(1 for r in recs if r['weyl_margin']>0),'n_cholesky_pass':sum(1 for r in recs if r['cholesky_shifted_ok']),'min_weyl_margin':worst,'apex':apexrec,'delta_total_used':delta[sg]}
         print(sg,'min lambda',min(r['lambda_min'] for r in recs),'min weyl margin',worst,'apex',apexrec['lambda_min_apex_augmented'] if apexrec else None,flush=True)
-    out={'scale':SCALE,'delta_definition':'pos: 7.89e-13+3.48e-14; sgn: 9.79e-13+3.48e-14 (A41-1 audit)','results':RES,'all_positive':all(RES[s]['min_weyl_margin']>0 for s in ('pos','sgn')),'elapsed_sec':time.time()-t0,'lb_cert':cert}
+    out={'scale':SCALE,'delta_fft':delta_fft,'delta_quant':delta_quant,'delta_definition':'A41-1 audit: delta_fft + delta_quant, uniform per-subblock bound','results':RES,'all_positive':all(RES[s]['min_weyl_margin']>0 and RES[s]['n_cholesky_pass']==RES[s]['n_blocks'] for s in ('pos','sgn')),'elapsed_sec':time.time()-t0,'lb_cert':cert}
     (HERE/'a41_1_unconditional_verification.json').write_text(json.dumps(out,indent=1)+'\n')
     print('ALL_POSITIVE',out['all_positive'],'elapsed',out['elapsed_sec'],flush=True)
     return 0 if out['all_positive'] else 1
