@@ -61,3 +61,9 @@ Corrected full-edge model (all 728 offsets with i<j; 3,081,671 conflict edges,
 No improvement and no optimality proof. A preliminary run with a broken
 symmetry-halved offset filter wrongly reported OPTIMAL 10229; that invalid run
 was discarded and is not a result.
+
+## Remaining d6 band probes
+
+- Two-slice (4,5), 4124 candidates, 300 s: FEASIBLE band317 (original), bound321. No improvement.
+- Targeted three-slice (4,5,6) with constraint band>=472: UNKNOWN after300 s, bound706.
+Thus all three under-packed adjacent pairs were tested: (5,6)306,bound308; (6,0)319,bound322; (4,5)317,bound321. None proved tight or improved.

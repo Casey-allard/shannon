@@ -29,6 +29,7 @@ for o in heur:
  for i,j in zip(ok,jj):
   if i<j: model.AddBoolOr([xs[i].Not(),xs[j].Not()]); E+=1
 print('cand',N,'edges',E,flush=True)
+if len(sys.argv)>5: model.Add(sum(xs)>=int(sys.argv[5]))
 model.Maximize(sum(xs)); solver=cp_model.CpSolver(); solver.parameters.max_time_in_seconds=tlim; solver.parameters.num_search_workers=32
 t0=time.time(); st=solver.Solve(model); print('status',solver.StatusName(st),'obj',solver.ObjectiveValue() if st in (cp_model.OPTIMAL,cp_model.FEASIBLE) else None,'bound',solver.BestObjectiveBound(),'time',time.time()-t0,flush=True)
 if st in (cp_model.OPTIMAL,cp_model.FEASIBLE):
