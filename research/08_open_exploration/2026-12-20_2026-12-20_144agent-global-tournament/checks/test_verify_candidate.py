@@ -110,6 +110,23 @@ def main() -> int:
             "species2 rounding equality with vartheta is rejected (strict margin)",
         )
 
+        lower_bound_bait = dict(
+            good2,
+            C7=3.0,
+            C7_sq=9.0,
+            Cbar7=7.0 / 3.0,
+            C7_x_Cbar7=7.0,
+        )
+        m = _base_manifest("fail_species2_lower_bound", "species2")
+        res = evaluate(
+            _write_case(root, "fail_species2_lower_bound", m, _species2_script(lower_bound_bait)),
+            10,
+        )
+        expect(
+            not res["passed"] and "gate0.known_lower_bound.C7" in res["failed_checks"],
+            "species2 multiplicative candidate below certified Theta(C7) is rejected",
+        )
+
         good1 = {"d4": (3 / 7) ** 4 + 0.01, "d5": 0.1, "d6": 0.1, "d7": 0.1}
         m = _base_manifest("pass_species1", "species1")
         res = evaluate(_write_case(root, "pass_species1", m, _species1_script(good1)), 10)

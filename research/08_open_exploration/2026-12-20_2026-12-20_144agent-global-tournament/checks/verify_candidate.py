@@ -17,10 +17,14 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-GATE_VERSION = "2026-12-20-v2"
+GATE_VERSION = "2026-12-20-v3"
 SQRT5 = math.sqrt(5.0)
 VARTHETA_C7 = 7.0 * math.cos(math.pi / 7.0) / (1.0 + math.cos(math.pi / 7.0))
 VARTHETA_C7_COMP = 7.0 / VARTHETA_C7
+THETA_LOWER_LEAN = 3.258840066218353
+ALPHA_C5_SQ = 5.0
+ALPHA_C7_SQ = 10.0
+ALPHA_C7_X_CBAR7 = 7.0
 # A strict inequality must clear floating-point representation error. A rounded
 # value equal to vartheta to machine precision is not a separation.
 STRICT_MARGIN = 1e-9
@@ -221,6 +225,34 @@ def _checks_species2(manifest: dict, out: dict, checks: list[dict]) -> None:
     _check(checks, "output.values_finite", True, "all finite", "all required species2 values finite numbers")
     v = {k: float(values[k]) for k in SPECIES2_KEYS}
 
+    _check(
+        checks,
+        "gate0.known_lower_bound.C5_sq",
+        v["C5_sq"] >= ALPHA_C5_SQ - 1e-12,
+        v["C5_sq"],
+        f">= alpha(C5^2) = {ALPHA_C5_SQ:g}",
+    )
+    _check(
+        checks,
+        "gate0.known_lower_bound.C7",
+        v["C7"] >= THETA_LOWER_LEAN - 1e-12,
+        v["C7"],
+        f">= certified Theta(C7) lower = {THETA_LOWER_LEAN:.16f}",
+    )
+    _check(
+        checks,
+        "gate0.known_lower_bound.C7_sq",
+        v["C7_sq"] >= ALPHA_C7_SQ - 1e-12,
+        v["C7_sq"],
+        f">= alpha(C7^2) = {ALPHA_C7_SQ:g}",
+    )
+    _check(
+        checks,
+        "gate0.known_lower_bound.C7_x_Cbar7",
+        v["C7_x_Cbar7"] >= ALPHA_C7_X_CBAR7 - 1e-12,
+        v["C7_x_Cbar7"],
+        f">= alpha(C7 x Cbar7) lower = {ALPHA_C7_X_CBAR7:g}",
+    )
     for m in (2, 3, 4):
         key = f"Kbar_{m}"
         _check(

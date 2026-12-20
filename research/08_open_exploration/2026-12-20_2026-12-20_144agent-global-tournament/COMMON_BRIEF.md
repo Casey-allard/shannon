@@ -43,7 +43,14 @@ The gate must finish within 60 seconds, exit 0, and report `passed: true`. The c
 **Strict-margin rule (gate v2).** A candidate must clear a strict Gate-3 threshold
 by at least `1e-9`; a value that merely rounds to equality with vartheta is a
 gate failure. This closes the `p2_w12` floating-point false positive found in
-Round 1. Gate version is now `2026-12-20-v2`.
+Round 1. Gate version is now `2026-12-20-v3`.
+
+**Known-lower-bound validity rule (gate v3).** Gate 1 is not satisfied by an
+arbitrary multiplicative formula: every upper-bound functional must dominate
+certified independent-set witnesses. The verifier therefore also requires
+`φ(C5^2) >= 5`, `φ(C7) >= 3.258840066218353` (Lean-certified Θ(C7) floor),
+`φ(C7^2) >= 10`, and `φ(C7 ⊠ Cbar7) >= 7`. This closes the
+`POD1F-W3-SHIFTRADIUS` false positive (`φ(C7)=3`).
 
 The verifier also reports complement duality `φ(C7)φ(Cbar7) >= 7`; a failure there is a gate failure.
 
