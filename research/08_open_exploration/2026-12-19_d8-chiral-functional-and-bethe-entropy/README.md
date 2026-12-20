@@ -66,3 +66,21 @@ campaign beyond the prior linear p-LP result p=0.5.
 - `checks/d8_top5404_M9996.txt` — verified 204-coset d=8 witness
 - `checks/verify_packing.py`, `checks/chiral_metric.py` — independent checks
 - `checks/verification_and_chirality.json` — receipts
+
+## Follow-up round: Bethe entropy calibration attempt (Track B)
+
+I tested the natural nonlinear Bethe entropy functional on the existing exact
+35-state/93-pair d=2 Kraft graph:
+
+`h_naive = H(site state) - (D/2) H(edge state)`, D=3^2-1=8.
+
+On the true C5^2 optimum code `{(i,2i mod 5)}` (M=5, p=0.2) the calibration
+gives H1=He=log5=1.609438 and **h_naive=-4.828314 < 0**.  The uniform
+compatible-edge measure gives p=0.053763, H1=3.372092, He=4.532599,
+h_naive=-14.758306.  Thus enforcing h_naive>=0 would exclude the true C5^2
+optimum and collapse below 5, so this functional **fails the mandatory C5
+calibration** and cannot be used to claim a C7 bound.  The Markov conditional
+entropy He-H1 is 0 on the C5^2 optimum and 1.160508 for the uniform pair
+measure; it is nonnegative automatically and hence gives no bound by itself.
+7-ring cyclic marginal consistency and a revised entropy formulation remain
+open.  Receipt: `checks/bethe_entropy_calibration_attempt.json`.
