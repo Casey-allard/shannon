@@ -397,7 +397,3 @@ if __name__ == "__main__":
     D = build_kraft_d3_sym()
     solve_d3_fast(D, m=5, label="C5_d3_fast_sym")
     solve_d3_fast(D, m=7, label="C7_d3_fast_sym")
-
-if __name__ == '__main__':
-    D=build_kraft_d3_sym()
-    solve_d3_fast(D,m=7,label='C7_d3_seed33_export')

@@ -77,3 +77,14 @@ iteration20 p=33.0000, max_gain=2.33e2, runtime77.6s. Result file on wick:
 Target 3 (degree 3968) reached only 104 cosets = M=5096. The 2700 s three-target
 run then terminated: **global best remains 217 cosets = M=10633**. Final log:
 `results/d8_push_final.log`.
+
+## Dual certificate exported (unconverged)
+
+The export rerun completed its 200-iteration loop and wrote
+`checks/dual_d3_m7_200.pkl` with:
+- p_val=0.0988395470042914 (|S|<=33.9020)
+- y length2266, eo_w length2119, mu0=0.2880714655
+- n_sorb=205, sorb_size and site_to_sorb, 2481 active cycle signatures.
+The log is `results/seed33_export_firstrun.log`. This records the dual state at
+the 200-iteration stopping point; max_gain was still ~1.7e-2, so it is not the
+requested 1e-7 converged certificate.
