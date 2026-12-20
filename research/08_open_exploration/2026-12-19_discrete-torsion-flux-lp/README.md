@@ -111,3 +111,13 @@ Continuation update: iter145, cols3924, p=0.100137 -> |S|<=34.3470, max_gain=1.2
 Continuation update: iter230, cols4736, p=0.100209 -> |S|<=34.3716, max_gain=2.35e-2. Not converged; run continues.
 
 Continuation update: iter270, cols5110, p=0.100337 -> |S|<=34.4157, max_gain=1.95e-2. Still uncertified; run continues.
+
+## Second continuation completed (400-iteration cap)
+
+The warm continuation ended at p_max=0.100733 -> |S|<=34.5514 after 400
+iterations (2888 s), last logged max_gain=2.16e-2. Despite the script's
+history-based "CERTIFIED" print at loop end, this is **not** pricing-converged
+(max_gain is not <=1e-7) and is not a valid upper-bound certificate. Full log:
+`results/seed33_continue_final.log`. Further continuation would need a new
+checkpoint/column export, since this run did not append its newly priced
+columns to a saved dual file.
