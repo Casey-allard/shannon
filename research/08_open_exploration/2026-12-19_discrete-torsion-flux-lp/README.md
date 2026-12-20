@@ -109,3 +109,5 @@ Continuation update: iter65, cols3128, p=0.099328 -> |S|<=34.0694, max_gain=2.02
 Continuation update: iter145, cols3924, p=0.100137 -> |S|<=34.3470, max_gain=1.25e-2. Still uncertified and climbing; run continues.
 
 Continuation update: iter230, cols4736, p=0.100209 -> |S|<=34.3716, max_gain=2.35e-2. Not converged; run continues.
+
+Continuation update: iter270, cols5110, p=0.100337 -> |S|<=34.4157, max_gain=1.95e-2. Still uncertified; run continues.
