@@ -1,0 +1,13 @@
+# Tournament gate and independent checks
+
+- `verify_candidate.py` — frozen baseline Species 1/2 60-second gate.
+  Run a candidate with
+  `CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error checks/verify_candidate.py --manifest <manifest.json> --json-out <gate_result.json>`.
+  Exit 0 means the declared values passed the formal gate; it is not a proof.
+- `test_verify_candidate.py` — eight synthetic pass/fail tests for the gate.
+- `exclusion_buckets.json` — machine-readable names for Buckets 1–28; the
+  master obstruction map remains authoritative.
+
+Pod 6 owns independent adversarial verifiers under `runs/round1/pod6_redteam/`.
+Those scripts must not import candidate evaluators. Any additional claim verifier
+uses exact arithmetic or two solvers and records residuals.
