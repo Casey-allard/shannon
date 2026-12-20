@@ -80,3 +80,13 @@ No such local neighborhood release has alpha_base>r; the largest base code
 remains the original r occupied cells. This is a strong obstruction to
 improving M3670 via these local fiber-neighborhood releases, though not a full
 product-graph proof for every r-particle configuration.
+
+## Track B — rank-4 tensor track stopped by prior theorem (A29.1/F09)
+
+Prior repo result (Socratic Step19 review, Thm A29.1): complex-phase-weighted
+clique-support 3-tensors have CVZ F_{1/3}=N exactly after GL-scaling for C5,
+C7, C7bar regardless of phase; compressed d-dimensional tensors give d=xi(G)
+(3,4); unstable W-state tensor has F=1.8899 but subrank 1. The F09 ledger marks
+border-rank/Strassen/CVZ/non-polystable degeneration as killed or theta-tight.
+No new rank-4 boundary/degeneration tensor was constructed; no pre-gate numbers
+(F(C5),F(C7),F(C7bar)) are claimed. The track is stopped on prior-art saturation.
