@@ -132,6 +132,17 @@ def main() -> int:
             "species2 multiplicative candidate below certified Theta(C7) is rejected",
         )
 
+        bad_monotone = dict(good2, Cbar7=2.5, C7_x_Cbar7=8.0)
+        m = _base_manifest("fail_species2_monotonicity", "species2")
+        res = evaluate(
+            _write_case(root, "fail_species2_monotonicity", m, _species2_script(bad_monotone)),
+            10,
+        )
+        expect(
+            not res["passed"] and "gate0.monotonicity.Cbar7_le_C5" in res["failed_checks"],
+            "species2 co-homomorphism monotonicity violation Cbar7>C5 is rejected",
+        )
+
         for key, value in (("P3", 1.8), ("C4", 1.8), ("P6", 2.8), ("C9", 3.8), ("Pet", 3.8)):
             bad_lower = dict(good2)
             bad_lower[key] = value

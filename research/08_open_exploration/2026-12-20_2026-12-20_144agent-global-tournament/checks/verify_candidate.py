@@ -15,9 +15,10 @@ import subprocess
 import sys
 import time
 from datetime import datetime, timezone
+from fractions import Fraction
 from pathlib import Path
 
-GATE_VERSION = "2026-12-20-v5"
+GATE_VERSION = "2026-12-20-v6"
 SQRT5 = math.sqrt(5.0)
 VARTHETA_C7 = 7.0 * math.cos(math.pi / 7.0) / (1.0 + math.cos(math.pi / 7.0))
 VARTHETA_C7_COMP = 7.0 / VARTHETA_C7
@@ -33,6 +34,7 @@ ALPHA_PET = 4.0
 # A strict inequality must clear floating-point representation error. A rounded
 # value equal to vartheta to machine precision is not a separation.
 STRICT_MARGIN = 1e-9
+LOWER_BOUND_EPS = 1e-14
 SPECIES2_KEYS = (
     "Kbar_2",
     "Kbar_3",
@@ -238,28 +240,28 @@ def _checks_species2(manifest: dict, out: dict, checks: list[dict]) -> None:
     _check(
         checks,
         "gate0.known_lower_bound.C5_sq",
-        v["C5_sq"] >= ALPHA_C5_SQ - 1e-12,
+        v["C5_sq"] >= ALPHA_C5_SQ - LOWER_BOUND_EPS,
         v["C5_sq"],
         f">= alpha(C5^2) = {ALPHA_C5_SQ:g}",
     )
     _check(
         checks,
         "gate0.known_lower_bound.C7",
-        v["C7"] >= THETA_LOWER_LEAN - 1e-12,
+        v["C7"] >= THETA_LOWER_LEAN - LOWER_BOUND_EPS,
         v["C7"],
         f">= certified Theta(C7) lower = {THETA_LOWER_LEAN:.16f}",
     )
     _check(
         checks,
         "gate0.known_lower_bound.C7_sq",
-        v["C7_sq"] >= ALPHA_C7_SQ - 1e-12,
+        v["C7_sq"] >= ALPHA_C7_SQ - LOWER_BOUND_EPS,
         v["C7_sq"],
         f">= alpha(C7^2) = {ALPHA_C7_SQ:g}",
     )
     _check(
         checks,
         "gate0.known_lower_bound.C7_x_Cbar7",
-        v["C7_x_Cbar7"] >= ALPHA_C7_X_CBAR7 - 1e-12,
+        v["C7_x_Cbar7"] >= ALPHA_C7_X_CBAR7 - LOWER_BOUND_EPS,
         v["C7_x_Cbar7"],
         f">= alpha(C7 x Cbar7) lower = {ALPHA_C7_X_CBAR7:g}",
     )
@@ -273,10 +275,24 @@ def _checks_species2(manifest: dict, out: dict, checks: list[dict]) -> None:
         _check(
             checks,
             f"gate0.known_lower_bound.{key}",
-            v[key] >= alpha_lb - 1e-12,
+            v[key] >= alpha_lb - LOWER_BOUND_EPS,
             v[key],
             f">= alpha({key}) = {alpha_lb:g}",
         )
+    _check(
+        checks,
+        "gate0.monotonicity.Cbar7_le_C5",
+        v["Cbar7"] <= v["C5"] + 1e-12,
+        {"Cbar7": v["Cbar7"], "C5": v["C5"]},
+        "Cbar7 <= C5 for a co-homomorphism-monotone spectral point",
+    )
+    _check(
+        checks,
+        "gate0.monotonicity.C5_le_C7",
+        v["C5"] <= v["C7"] + 1e-12,
+        {"C5": v["C5"], "C7": v["C7"]},
+        "C5 <= C7 for a co-homomorphism-monotone spectral point",
+    )
     for m in (2, 3, 4):
         key = f"Kbar_{m}"
         _check(
@@ -310,21 +326,26 @@ def _checks_species2(manifest: dict, out: dict, checks: list[dict]) -> None:
     _check(
         checks,
         "gate3.C7_below_vartheta",
-        v["C7"] < VARTHETA_C7 - STRICT_MARGIN,
-        {"value": v["C7"], "vartheta": VARTHETA_C7, "margin": VARTHETA_C7 - v["C7"], "required_margin": STRICT_MARGIN},
-        f"< vartheta(C7) - {STRICT_MARGIN:g} = {VARTHETA_C7 - STRICT_MARGIN:.16f}",
+        v["C7"] < VARTHETA_C7 - STRICT_MARGIN * max(1.0, abs(VARTHETA_C7)),
+        {
+            "value": v["C7"],
+            "vartheta": VARTHETA_C7,
+            "margin": VARTHETA_C7 - v["C7"],
+            "required_margin": STRICT_MARGIN * max(1.0, abs(VARTHETA_C7)),
+        },
+        f"< vartheta(C7) minus relative margin {STRICT_MARGIN:g}",
     )
     _check(
         checks,
         "gate3.Cbar7_above_vartheta",
-        v["Cbar7"] > VARTHETA_C7_COMP + STRICT_MARGIN,
+        v["Cbar7"] > VARTHETA_C7_COMP + STRICT_MARGIN * max(1.0, abs(VARTHETA_C7_COMP)),
         {
             "value": v["Cbar7"],
             "threshold": VARTHETA_C7_COMP,
             "margin": v["Cbar7"] - VARTHETA_C7_COMP,
-            "required_margin": STRICT_MARGIN,
+            "required_margin": STRICT_MARGIN * max(1.0, abs(VARTHETA_C7_COMP)),
         },
-        f"> vartheta(Cbar7) + {STRICT_MARGIN:g} = {VARTHETA_C7_COMP + STRICT_MARGIN:.16f}",
+        f"> vartheta(Cbar7) plus relative margin {STRICT_MARGIN:g}",
     )
     prod = v["C7"] * v["Cbar7"]
     _check(
@@ -387,14 +408,21 @@ def _checks_species1(manifest: dict, out: dict, checks: list[dict]) -> None:
     if not all(finite.values()):
         return
     for d in (5, 6, 7):
-        baseline = (3.0 / 7.0) ** d
+        baseline_exact = Fraction(3, 7) ** d
         value = float(got[d])
+        value_fraction = Fraction(str(value))
         _check(
             checks,
             f"species1.beats_local_decay.d{d}",
-            value > baseline,
-            {"margin": value, "baseline_(3/7)^d": baseline, "excess": value - baseline},
-            f"> (3/7)^{d} = {baseline:.16g}",
+            value_fraction > baseline_exact * (1 + Fraction(STRICT_MARGIN)),
+            {
+                "margin": value,
+                "baseline_(3/7)^d": float(baseline_exact),
+                "baseline_exact": str(baseline_exact),
+                "excess": value - float(baseline_exact),
+                "required_relative_margin": STRICT_MARGIN,
+            },
+            f"> (3/7)^{d} * (1 + {STRICT_MARGIN:g}) exactly",
         )
     baseline4 = (3.0 / 7.0) ** 4
     if float(got[4]) <= baseline4:
@@ -440,7 +468,22 @@ def evaluate(manifest_path: Path, timeout: float) -> dict:
         _check(checks, "metadata.script", False, script_raw, "relative path to a runnable .py evaluator")
         result["failed_checks"] = _failed(checks)
         return result
-    script = (manifest_path.parent / script_raw).resolve()
+    relative_script = Path(script_raw)
+    script = (manifest_path.parent / relative_script).resolve()
+    contained = (
+        not relative_script.is_absolute()
+        and script.is_relative_to(manifest_path.parent.resolve())
+    )
+    _check(
+        checks,
+        "metadata.script_path_contained",
+        contained,
+        script_raw,
+        "relative evaluator path resolving inside the manifest directory",
+    )
+    if not contained:
+        result["failed_checks"] = _failed(checks)
+        return result
     _check(
         checks,
         "metadata.script",
