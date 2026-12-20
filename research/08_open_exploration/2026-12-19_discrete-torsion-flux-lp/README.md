@@ -95,3 +95,11 @@ requested 1e-7 converged certificate.
 rebuilds all 2481 columns, re-solves (p=33.9020, max_gain=2.12e-2 at iter1) and
 continues pricing from there with max_iters=400. This avoids repeating the
 first 200 iterations. Running on wick in background at time of writing.
+
+### Correction on certification status
+
+Until max_gain <= 0, the restricted-column LP value is not a certified
+upper bound. The warm continuation indeed raised p from 33.9020 to 34.0273 by
+iter20 (cols 2673, max_gain 2.44e-2), confirming the earlier 33.9020 value was
+only a non-converged restricted value, not a certified bound. The target
+max_gain<=1e-7 remains unmet.
