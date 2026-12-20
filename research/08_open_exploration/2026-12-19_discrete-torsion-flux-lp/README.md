@@ -103,3 +103,5 @@ upper bound. The warm continuation indeed raised p from 33.9020 to 34.0273 by
 iter20 (cols 2673, max_gain 2.44e-2), confirming the earlier 33.9020 value was
 only a non-converged restricted value, not a certified bound. The target
 max_gain<=1e-7 remains unmet.
+
+Continuation update: iter65, cols3128, p=0.099328 -> |S|<=34.0694, max_gain=2.02e-2. Still uncertified; run continues.
