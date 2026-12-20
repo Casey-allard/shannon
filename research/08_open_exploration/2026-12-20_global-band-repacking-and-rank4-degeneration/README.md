@@ -90,3 +90,8 @@ C7, C7bar regardless of phase; compressed d-dimensional tensors give d=xi(G)
 border-rank/Strassen/CVZ/non-polystable degeneration as killed or theta-tight.
 No new rank-4 boundary/degeneration tensor was constructed; no pre-gate numbers
 (F(C5),F(C7),F(C7bar)) are claimed. The track is stopped on prior-art saturation.
+
+r=4 radius-1 neighborhoods (210 clusters) gave max alpha_base=4 and no surviving
+base independent set of size 5 (max active cells13). So all r<=4 local
+fiber-neighborhood releases have alpha_base<=r; no such local release improves
+the base code. Commit with extended d7_cluster_screen.py.

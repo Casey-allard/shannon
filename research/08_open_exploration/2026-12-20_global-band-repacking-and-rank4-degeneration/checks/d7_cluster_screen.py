@@ -16,7 +16,7 @@ def alpha(ids):
   for comb in itertools.combinations(ids,k):
    if all(not adj(comb[i],comb[j]) for i in range(k) for j in range(i+1,k)): best=k
  return best
-for r in (1,2,3):
+for r in (1,2,3,4):
  best=0; arg=None
  for ss in itertools.combinations(support,r):
   cells=set()
