@@ -16,7 +16,7 @@ def run(d,m,tlimit=180):
   t=model.NewIntVar(0,(maxc+1-1)//m,f't{i}')
   model.Add(sum(terms)+g[i]==1+m*t)
  model.Minimize(sum(g))
- t0=time.time(); solver=cp_model.CpSolver(); solver.parameters.max_time_in_seconds=tlimit; solver.parameters.num_search_workers=10
+ t0=time.time(); solver=cp_model.CpSolver(); solver.parameters.max_time_in_seconds=tlimit; solver.parameters.num_search_workers=32
  st=solver.Solve(model); ok=st in (cp_model.OPTIMAL,cp_model.FEASIBLE)
  val=int(round(solver.ObjectiveValue())) if ok else None; bound=int(round(solver.BestObjectiveBound())) if ok else None
  res={'d':d,'m':m,'status':solver.StatusName(st),'minG':val,'bound':bound,'optimal':st==cp_model.OPTIMAL,'elapsed_s':time.time()-t0,'N':N,'S_size':(N-val)//m if val is not None else None,'alpha_upper_from_disjoint':(N-val)/(2**d) if val is not None else None}
