@@ -1,0 +1,68 @@
+# d=8 |H|=49 chiral quotients, functional coloring, 7D Möbius, Bethe/Shearer
+
+Status: closed (partial scope completed).  This campaign completed a sampled
+d=8 |H|=49 quotient attack and a verified M=9996 non-product d=8 witness.
+The GPU functional-coloring track was not run because wick is strictly
+CPU-only under `memory/STANDING_RULES.md` and no CPU adaptation was completed.
+The 7D Möbius-wave and Bethe/Shearer pair-entropy tracks were not executed.
+
+## Track A1. d=8 |H|=49 quotients (117,649 cosets)
+
+Random subspace sampling produced 973 distinct valid full-support
+2D subspaces after rejecting H∩B1!=0.  This is a sample, not an exhaustive
+classification of all 2D subspaces.  Quotient degree range: min 5404,
+median 6488, max 6560.
+
+Top sampled classes (RREF rows; exact quotient degree):
+
+| rank | degree | RREF basis |
+|---:|---:|---|
+| 1 | 5404 | [[1,2,0,0,0,5,6,6],[0,0,1,3,3,0,0,0]] |
+| 2 | 5468 | [[1,0,2,0,0,1,0,0],[0,1,1,6,3,0,4,3]] |
+| 3 | 5580 | [[1,0,2,0,0,0,0,1],[0,1,0,6,4,4,6,5]] |
+| 4 | 5588 | [[1,0,4,2,6,6,2,0],[0,1,0,0,0,0,6,5]] |
+| 5 | 5588 | [[1,1,0,3,1,4,5,2],[0,0,1,1,2,0,0,0]] |
+
+Built quotients:
+
+- degree 5404: edges 317,887,598; cold `coset_deep` 500 iterations, 10
+  threads: **best weight 9996 = 204 cosets = M=9996**.
+- degree 5580: edges 328,240,710; cold probe best **199 cosets = M=9751**
+  (not unwrapped).
+- Threshold notes: product benchmark 367×33=12111 =248 cosets would give
+  12152; theta^8=12720.53 =260 cosets gives12740.  No quotient result is near
+  these thresholds.
+
+**Verified d=8 witness:** `checks/d8_top5404_M9996.txt`, 9996 points in C7^8,
+independent pairwise check: 9996 unique, duplicates=0, conflicts=0.  Exact
+up/down chiral concentration: **59.885424×** (weighted full-support metric).
+An attempt to shift-lift the d7 M3325 witness into the degree-5580 quotient
+accepted only126 cosets, so it was not polished.
+
+The d=8 search was not run to the target and no new d=8 benchmark was reached.
+
+## Track A2. d=8 7×-compressed functional coloring — not run
+
+Wick is strictly CPU-only (standing rules).  The Stage-22 CUDA superfluid
+engine was inspected but no CUDA job was launched.  No CPU adaptation was
+completed.  Therefore no functional-coloring bound/witness is claimed.
+
+## Track A3. d=7 7D chiral Möbius wave seeds — not run
+
+The `v=[1,1,2,2,2,3,3]` d=7 quotient was not revisited with new 7D Möbius wave
+initializations in this campaign.  No new d=7 witness is claimed.
+
+## Track B. Bethe / Shearer pair-entropy — not run
+
+The prior exact 2-site Kraft graph (35 states/93 pairs d=2; 2089/15225 d=3)
+was not extended to a nonlinear Bethe/Shearer entropy or 7-ring consistency
+optimization here.  No C5 or C7 calibration numbers are claimed from this
+campaign beyond the prior linear p-LP result p=0.5.
+
+## Files
+
+- `search/sample_d8_h49.py` — random valid-subspace sampler and degree analysis
+- `results/d8_h49_random_sample.json` — all 973 sampled classes and top list
+- `checks/d8_top5404_M9996.txt` — verified 204-coset d=8 witness
+- `checks/verify_packing.py`, `checks/chiral_metric.py` — independent checks
+- `checks/verification_and_chirality.json` — receipts
