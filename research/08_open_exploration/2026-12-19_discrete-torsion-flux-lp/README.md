@@ -88,3 +88,10 @@ The export rerun completed its 200-iteration loop and wrote
 The log is `results/seed33_export_firstrun.log`. This records the dual state at
 the 200-iteration stopping point; max_gain was still ~1.7e-2, so it is not the
 requested 1e-7 converged certificate.
+
+## Warm continuation from exported 2481-column dual state
+
+`checks/trackb_d3_seed33_continue.py` loads dual_d3_m7_200.pkl's seen_sigs,
+rebuilds all 2481 columns, re-solves (p=33.9020, max_gain=2.12e-2 at iter1) and
+continues pricing from there with max_iters=400. This avoids repeating the
+first 200 iterations. Running on wick in background at time of writing.
