@@ -84,3 +84,19 @@ entropy He-H1 is 0 on the C5^2 optimum and 1.160508 for the uniform pair
 measure; it is nonnegative automatically and hence gives no bound by itself.
 7-ring cyclic marginal consistency and a revised entropy formulation remain
 open.  Receipt: `checks/bethe_entropy_calibration_attempt.json`.
+
+## Follow-up round: d=7 7D Möbius full-shell wave seeds
+
+Generated phase-locked full-shell wave orderings on
+\(\omega\in\{\pm1,\pm2,\pm3\}^7\) for the degree-2186
+v=[1,1,2,2,2,3,3] quotient.  The three deterministic wave orderings yielded
+greedy independent seeds of 284, 281 and 283 cosets; `coset_deep_warm`
+improved them to 450, 443 and 432 cosets respectively.  A deeper warm run from
+the best 450-coset state reached **452 cosets = M=3164**.  This is below the
+prior non-product M=3325 (475 cosets) and far below the target 527 cosets.
+
+The unwrapped witness passes: 3164 unique points, 0 duplicates, 0 conflicts.
+Its exact chiral concentration is **19.868277×** (weighted full-support metric),
+close to the 19.602670× signature of the prior M3325 d7 quotient witness.
+Receipts: `checks/d7_wave_M3164.txt`, `checks/d7_wave_verification.json`.
+This is a negative result for the Möbius-wave seed family, not a new record.
