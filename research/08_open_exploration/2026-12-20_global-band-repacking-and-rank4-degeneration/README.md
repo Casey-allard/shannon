@@ -33,3 +33,10 @@ global multi-fiber repacking was not run.
 ## Track B — rank-4 degeneration 3-tensors
 
 Not started in this round. No pre-gate numbers are claimed.
+
+## d6 three-slice band setup
+
+With slices 0-3 frozen, the (4,5,6) band has 20732 candidates after conflict
+filtering (per-slice 2061,16807,1864; original band471). The symmetric
+(5,6,0) band has 20773 candidates (1848,16807,2118). No CP-SAT solve was run on
+these 20k-candidate bands yet.
