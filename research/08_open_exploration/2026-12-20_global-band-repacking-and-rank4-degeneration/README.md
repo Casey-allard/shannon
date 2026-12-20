@@ -40,3 +40,15 @@ With slices 0-3 frozen, the (4,5,6) band has 20732 candidates after conflict
 filtering (per-slice 2061,16807,1864; original band471). The symmetric
 (5,6,0) band has 20773 candidates (1848,16807,2118). No CP-SAT solve was run on
 these 20k-candidate bands yet.
+
+## Track A d7 local fiber-neighborhood probe
+
+Fiber support of M3670: 10 base cells in C7^2, each with 367 points in C7^5.
+After freezing all other vertices and freeing a base cell plus neighboring empty
+fiber cells, the allowed base cells are pairwise adjacent in C7^2:
+single center -> 16807 candidates (one full C7^5 fiber); cross5 -> 50421 across
+3 allowed cells; 3x3 box -> 67228 across4 allowed cells. All allowed base cells
+form a C7^2 clique, so any independent set projects injectively to C7^5 and
+has size <=367; these neighbor-fiber freeings cannot beat M=3670.
+`checks/d7_fiber_candidates.py` is the reproducible check. A non-clique
+2-4 fiber global release was not completed.
