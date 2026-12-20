@@ -2,7 +2,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| Status | closed (bispectrum completed; d=5 SDP census completed, no d=5 dual value obtained) |
+| Status | closed (bispectrum completed; d=5 SDP dual value located and checked in Stage-23 receipt) |
 | Started | 2026-12-19 |
 | Question | Does the certified A41-1 C7^4 moment vector carry the champion 3-AP excess, and can its structure lift to a C7^5 3-point Terwilliger/Schrijver SDP bound? |
 | Builds on | `2026-12-19_a41-1-c7pow4-unconditional/` (`ff84da89`), Stage-41 Las2 moment machinery, Cycle-6/Cycle-23/Cycle-32 full S3-3-point SDP |
@@ -60,56 +60,62 @@ bispectrum.
 Receipt: `checks/3body_bispectra.json`; verifier:
 `checks/verify_3body_bispectra.py`.
 
-## 2. C7^5 3-point SDP: structural census, no dual value
+## 2. C7^5 three-point SDP: full prior dual value 401.9426585
 
-The prior symmetry-reduced 3-point SDP (Cycle 6 `solve_3pt_irrep`, same value as
-Cycle-23 Terwilliger theta3 on C7²) was reproduced from its stored results for
-C7² and C7³: **10.2592833673** and **35.1273084265**.  The d=5 target has:
+This SDP was already solved in **Stage 23 Cycle 2 Wedge D** for C7^5:
+`research/02_discovery_stages/stage23/cycle2/wedge_d/wd_c2_d1_c75_full_las15_f32_woodbury.py`.
+Its d=2 and d=3 values agree with the Cycle-6 `solve_3pt_irrep` values
+(10.2592833673, 35.1273084265), so this is the same symmetry-reduced
+3-point/Las1.5 object.  The stored full d=5 receipt (`d5_c3le5`, all 32 B5
+irreps, `tot_dim=16564`, `nx_z=57238`, max_c3=5) gives:
 
-- **56** B5 vertex orbits; **50** free non-neighbour vertex-orbit variables.
-- **18,972** independent-triple orbits (`n_porb`).  The same orbit enumeration
-  reproduces the stored Cycle-6 values exactly: 35 (d=2), 406 (d=3), 3130 (d=4).
-  The d=5 number 18,972 is new.
-- **19,023** primal variables (`n_z=1+50+18972`).
-- A full B5-isotypic block census of the S3-3-point representation:
-  - w=0: 56,336,300,216,100,16
-  - w=1: 105,405,120,135,3
-  - w=2: 120,60,240,120,24,12
-  - w=3: 100,160,10,60,96,6
-  - w=4: 60,180,48,36
-  - w=5: 21,96,75,36,15
-  giving **32 blocks**, sum of dimensions 3367, maximum block 405, sum of squared
-  block dimensions **666,303**.
+| quantity | value |
+|---|---:|
+| certified dual upper bound `certified_las15_ub_f64` | **401.9426585028135** |
+| \(\vartheta_7^5\) | 401.9426585010709 |
+| UB − θ⁵ | +1.74259e−9 |
+| `strictly_beats_theta_d` | false |
+| `max_viol_f64` | 6.04e−14 |
+| `min_eig_f64` | −3.55e−14 |
+| `d5_full_simplex` exact-f64 LBFGS UB | 401.94265850146627 |
 
-Consequently the direct dense coefficient tensor used by the Cycle-6 solver
-(`sum_block_dim² × n_z`) would have **12,675,081,969 entries** (~101 GB in float64)
-for each of the two moment-basis arrays.  Even the one-copy-per-irrep reduction
-would still be about 2.26 billion dense entries.  I implemented the orbit/block
-census and validated the orbit counts against Cycle 6, but I did **not** build
-those dense tensors, did not solve the full d=5 3-point SDP, and therefore have
-**no new C7^5 dual upper bound**.  No claim is made below 378 or below 401.9426585;
-those thresholds were not tested by a completed SDP.
+The Stage-23 verification summary `wd_c2_verify_all_out.json` has
+`check4_d1_las15_d5.pass = true`, `all_checks_passed = true` for this run.  I read
+and consistency-checked that stored receipt (plus its metadata) in
+`checks/check_stage23_d5_receipt.py`; I did **not** rerun the 16,564-dimensional
+SDP.  The receipt is not strictly below θ⁵ at the displayed precision: the full
+C7^5 3-point SDP has **collapsed to the Lovász wall**, 401.9426585.
 
-The only rigorous d=5 3-point numbers carried forward are the known
-supermultiplicative lower bound from Cycle 6,
-\[
-  3\text{-pt}(C_7^{\boxtimes5}) \ge 10.2592833673\cdot35.1273084265
-  = 360.3810110772
-\]
-and the general Lovász upper scale \(\vartheta_7^5=401.9426585011\), which is not
-a computed 3-point dual value.  A d=3 block-subset ablation (`checks/c7pow5_structure.json`) shows where the gain sits: w0-only gives 36.51514, w0+w1 36.12525, w0+w2 36.46643, w0+w1+w2 **35.16836**, while the full six-sector value is 35.12731. Even w0+w1+w2 would still need 561,348 squared block dimensions (~10.68B dense entries per matrix at d5), so no partial-block d5 solve was attempted.
+**Comparison with 378 and 401.94.** 378 is not this SDP's value: it is the
+separate Stage-23 *waveguide* upper bound \(\alpha(H_{(1,1,2,2,3)})\le378\)
+(3.2772^5) proved by clique branching.  The full 3-point SDP value is 23.94
+above 378. It is also not strictly below 401.94; it is essentially θ⁵ (and in
+this receipt slightly above θ⁵ by roundoff).  Hence the d=5 three-point SDP
+does **not** push below either benchmark — it is theta-tight at d=5.
 
-Likewise I did not obtain a valid d=5 lift of the A41-1 pos moment: the
-natural product/extension ansatz gives only the product floor \(114.63\cdot3\)
-and does not determine which 3-point block fails.  In particular, I cannot
-honestly state that the d=4 `k=(0,0,0,3)` eigenblock is the obstruction at d=5.
+### Structural census and scale
 
-Receipt: `checks/c7pow5_structure.json`.
+The independent census in `checks/c7pow5_structure.json` matches the Stage-23
+run: **56** B5 vertex orbits, **18,972** independent-triple orbits (our
+enumeration reproduces the stored Cycle-6 values 35/406/3130 at d=2/3/4),
+and **32** B5 isotypic blocks (dims sum 3367, max 405, \(\sum d_b^2=666{,}303\)).
+The scalar Cycle-6 variable count is 19,023.  The direct dense coefficient
+tensor for the Cycle-6-style assembly would have about 12.675B entries
+(~101 GB per matrix), which is why the existing Stage-23 solver uses
+mixed-precision Woodbury/ADMM rather than dense assembly.  A d=3 block-subset
+ablation shows where the gain sits: w0-only 36.51514, w0+w1 36.12525,
+w0+w2 36.46643, w0+w1+w2 35.16836, full 35.12731.
+
+I did **not** obtain a valid d=5 lift of the A41-1 pos moment, nor identify a
+failing d=5 block: the prior full d=5 SDP is already theta-tight, so there is
+no strict finite-d5 gap to localize.  No claim about the d=4
+`k=(0,0,0,3)` eigenblock being the obstruction at d=5 is made.
 
 ## Files
 
 - `checks/verify_3body_bispectra.py`, `checks/3body_bispectra.json` — triple counts and champion calibration
 - `checks/c7pow5_structure.json` — d=5 orbit and block dimensions, coefficient-size estimate
+- `checks/check_stage23_d5_receipt.py`, `checks/c7pow5_prior_las15_receipt.json` — provenance/consistency check of the existing full d=5 dual bound
 - `README.md`, `checks/README.md`
 
 ## Status of the two requested tests
@@ -117,6 +123,6 @@ Receipt: `checks/c7pow5_structure.json`.
 1. **3-body bispectrum on A41-1:** completed.  It carries a large positive 3-AP
    excess (1.40×), not a 1.00× cheat, but only about 95% of the d=4 real champion
    ratio; its Fano ratio is near 1.05 instead of the champion's 0.892.
-2. **C7^5 3-point SDP / lift:** structural census completed and validated; full
-   d=5 dual bound and lift not completed.  This is a concrete scale obstruction
-   for this solver architecture, not evidence that the SDP is above θ.
+2. **C7^5 3-point SDP / lift:** the full prior Stage-23 dual bound is
+   **401.9426585**, theta-tight and not below 378; the structural census and
+   stored receipt checker are in `checks/`.  No A41-1 lift was obtained.
