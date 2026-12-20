@@ -21,4 +21,4 @@ for d in range(1,6):
   rows.append({'k':k,'lhs':f'{lhs:.15g}','rhs':f'{rhs:.15g}','slack':f'{lhs-rhs:.15g}','trivial_threshold':f'{(2.0/7.0)**(d-k):.15g}'})
  out['gap_slack_at_uniform_diag'][str(d)]=rows
 print(json.dumps(out,indent=1))
-open(__file__.replace('.py','.json'),'w').write(json.dumps(out,indent=1)+'\n')
+with open(__file__.replace('.py','.json'),'w') as f: f.write(json.dumps(out,indent=1)+'\n')
