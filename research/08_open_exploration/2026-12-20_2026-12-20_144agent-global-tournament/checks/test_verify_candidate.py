@@ -7,7 +7,7 @@ import math
 import tempfile
 from pathlib import Path
 
-from verify_candidate import evaluate
+from verify_candidate import VARTHETA_C7, evaluate
 
 
 def _base_manifest(cid: str, species: str, script_name: str = "evaluate.py") -> dict:
@@ -94,6 +94,20 @@ def main() -> int:
         expect(
             not res["passed"] and "gate1.submultiplicative.C5_sq" in res["failed_checks"],
             "species2 C5^2 submultiplicativity failure is rejected",
+        )
+
+        rounded_equal = dict(
+            good2,
+            C7=VARTHETA_C7 - 4.0e-16,
+            Cbar7=7.0 / (VARTHETA_C7 - 4.0e-16),
+            C7_sq=(VARTHETA_C7 - 4.0e-16) ** 2,
+            C7_x_Cbar7=7.0,
+        )
+        m = _base_manifest("fail_species2_rounding", "species2")
+        res = evaluate(_write_case(root, "fail_species2_rounding", m, _species2_script(rounded_equal)), 10)
+        expect(
+            not res["passed"] and "gate3.C7_below_vartheta" in res["failed_checks"],
+            "species2 rounding equality with vartheta is rejected (strict margin)",
         )
 
         good1 = {"d4": (3 / 7) ** 4 + 0.01, "d5": 0.1, "d6": 0.1, "d7": 0.1}

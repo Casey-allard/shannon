@@ -17,10 +17,13 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-GATE_VERSION = "2026-12-20-v1"
+GATE_VERSION = "2026-12-20-v2"
 SQRT5 = math.sqrt(5.0)
 VARTHETA_C7 = 7.0 * math.cos(math.pi / 7.0) / (1.0 + math.cos(math.pi / 7.0))
 VARTHETA_C7_COMP = 7.0 / VARTHETA_C7
+# A strict inequality must clear floating-point representation error. A rounded
+# value equal to vartheta to machine precision is not a separation.
+STRICT_MARGIN = 1e-9
 SPECIES2_KEYS = (
     "Kbar_2",
     "Kbar_3",
@@ -251,16 +254,21 @@ def _checks_species2(manifest: dict, out: dict, checks: list[dict]) -> None:
     _check(
         checks,
         "gate3.C7_below_vartheta",
-        v["C7"] < VARTHETA_C7,
-        {"value": v["C7"], "vartheta": VARTHETA_C7, "margin": VARTHETA_C7 - v["C7"]},
-        f"< vartheta(C7) = {VARTHETA_C7:.16f}",
+        v["C7"] < VARTHETA_C7 - STRICT_MARGIN,
+        {"value": v["C7"], "vartheta": VARTHETA_C7, "margin": VARTHETA_C7 - v["C7"], "required_margin": STRICT_MARGIN},
+        f"< vartheta(C7) - {STRICT_MARGIN:g} = {VARTHETA_C7 - STRICT_MARGIN:.16f}",
     )
     _check(
         checks,
         "gate3.Cbar7_above_vartheta",
-        v["Cbar7"] > VARTHETA_C7_COMP,
-        {"value": v["Cbar7"], "threshold": VARTHETA_C7_COMP, "margin": v["Cbar7"] - VARTHETA_C7_COMP},
-        f"> vartheta(Cbar7) = {VARTHETA_C7_COMP:.16f}",
+        v["Cbar7"] > VARTHETA_C7_COMP + STRICT_MARGIN,
+        {
+            "value": v["Cbar7"],
+            "threshold": VARTHETA_C7_COMP,
+            "margin": v["Cbar7"] - VARTHETA_C7_COMP,
+            "required_margin": STRICT_MARGIN,
+        },
+        f"> vartheta(Cbar7) + {STRICT_MARGIN:g} = {VARTHETA_C7_COMP + STRICT_MARGIN:.16f}",
     )
     prod = v["C7"] * v["Cbar7"]
     _check(

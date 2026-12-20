@@ -40,6 +40,11 @@ The gate must finish within 60 seconds, exit 0, and report `passed: true`. The c
 - Gate 3: `φ(C7) < vartheta(C7) = 3.3176672073940954` and
   `φ(Cbar7) > 1 + sec(pi/7) = 2.109916264174742`.
 
+**Strict-margin rule (gate v2).** A candidate must clear a strict Gate-3 threshold
+by at least `1e-9`; a value that merely rounds to equality with vartheta is a
+gate failure. This closes the `p2_w12` floating-point false positive found in
+Round 1. Gate version is now `2026-12-20-v2`.
+
 The verifier also reports complement duality `φ(C7)φ(Cbar7) >= 7`; a failure there is a gate failure.
 
 **Species 1 — d → ∞ obstructions.** The evaluator must output a named, higher-is-better certified margin for every required dimension d = 4,5,6,7. It must pass:
