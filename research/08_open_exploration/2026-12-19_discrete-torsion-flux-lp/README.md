@@ -1,0 +1,40 @@
+# Discrete torsion-flux LP ascent + d=8 H49 quotient push
+
+Status: active, first round in progress.
+
+## Verified starting point copied from wick
+
+- `checks/trackb_d3_fast_sym_cg.py` (baseline coupled m-ring + 2x2 plaquette Kraft LP, D4xZ2/B3 symmetry).
+- `search/d8_h49_search.cpp` (d8 |H|=49 quotient classifier/ILS).
+- `results/best_d8_h49_cosets.txt`: 215 cosets, M=10535, deg=3320, v1=[0,6,0,6,0,2,0,6], v2=[0,6,0,5,0,1,0,1].
+- Exact C7^3 M=33 witness extracted from Stage36 receipts to `checks/seed_C7_d3_M33.txt`.
+
+## Baseline reproduction (wick, CPU-only)
+
+Copied baseline LP re-run reproduced:
+- C5^3 <=10.6372 (max_gain=1.25e-16)
+- (The copied script's built-in make_seed_packing(7) gave only 21 seed points, so its
+  C7^3 run was not the certified M=33 seed run; it was stopped and replaced.)
+
+## Exact-M33 seeded C7^3 LP (in progress)
+
+`checks/run_d3_seed33.py` monkeypatches the baseline so seed_pts are the exact
+Stage36 M=33 witness. Current captured log `results/seed33_lp_partial.log`:
+iteration 1 p=0.096210 (|S|<=33.0000), then LP optimum rises to
+**p=0.098652, |S|<=33.8377 at iter140**, max_gain still 4.73e-02. Not yet
+converged to max_gain<=1e-7; no certificate exported yet. The run continues on
+wick in background.
+
+## d=8 H49 push (in progress)
+
+`/tmp/shannon_dual_strike/d8_h49_search 900 32` running. Scan ranks unchanged:
+1 deg3320 (current best), 2 deg3806, 3-4 deg3968, 5-8 deg4184. Phase2 is
+running 900 s per top quotient; partial log `results/d8_push_partial.log`.
+No new witness beyond baseline M10535 yet.
+
+## Not yet completed
+
+- LP convergence to max_gain<=1e-7 and dual-certificate export.
+- 2x2x2 cube / 2xm strip closure tests; d=4 C5/C7 compressed LP.
+- Asymptotic tensor lift test 3A and plaquette-torsion Lasserre/SDP cut 3B.
+- d8 search past baseline; lower-degree structured search.
