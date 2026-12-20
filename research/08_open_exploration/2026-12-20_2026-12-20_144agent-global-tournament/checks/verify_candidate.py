@@ -17,7 +17,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-GATE_VERSION = "2026-12-20-v4"
+GATE_VERSION = "2026-12-20-v5"
 SQRT5 = math.sqrt(5.0)
 VARTHETA_C7 = 7.0 * math.cos(math.pi / 7.0) / (1.0 + math.cos(math.pi / 7.0))
 VARTHETA_C7_COMP = 7.0 / VARTHETA_C7
@@ -28,6 +28,8 @@ ALPHA_C7_X_CBAR7 = 7.0
 ALPHA_P3 = 2.0
 ALPHA_C4 = 2.0
 ALPHA_P6 = 3.0
+ALPHA_C9 = 4.0
+ALPHA_PET = 4.0
 # A strict inequality must clear floating-point representation error. A rounded
 # value equal to vartheta to machine precision is not a separation.
 STRICT_MARGIN = 1e-9
@@ -38,6 +40,8 @@ SPECIES2_KEYS = (
     "P3",
     "C4",
     "P6",
+    "C9",
+    "Pet",
     "C5",
     "C7",
     "Cbar7",
@@ -259,7 +263,13 @@ def _checks_species2(manifest: dict, out: dict, checks: list[dict]) -> None:
         v["C7_x_Cbar7"],
         f">= alpha(C7 x Cbar7) lower = {ALPHA_C7_X_CBAR7:g}",
     )
-    for key, alpha_lb in (("P3", ALPHA_P3), ("C4", ALPHA_C4), ("P6", ALPHA_P6)):
+    for key, alpha_lb in (
+        ("P3", ALPHA_P3),
+        ("C4", ALPHA_C4),
+        ("P6", ALPHA_P6),
+        ("C9", ALPHA_C9),
+        ("Pet", ALPHA_PET),
+    ):
         _check(
             checks,
             f"gate0.known_lower_bound.{key}",

@@ -6,7 +6,7 @@ import json
 
 
 def compute_values() -> dict[str, float]:
-    raise NotImplementedError("Implement the proposed multiplicative functional on all twelve gate graphs.")
+    raise NotImplementedError("Implement the proposed multiplicative functional on all fourteen gate graphs.")
 
 
 def main() -> int:

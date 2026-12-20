@@ -75,6 +75,8 @@ def main() -> int:
             "P3": 2.0,
             "C4": 2.0,
             "P6": 3.0,
+            "C9": 4.0,
+            "Pet": 4.0,
             "C5": math.sqrt(5.0),
             "C7": c7,
             "Cbar7": c7c,
@@ -130,7 +132,7 @@ def main() -> int:
             "species2 multiplicative candidate below certified Theta(C7) is rejected",
         )
 
-        for key, value in (("P3", 1.8), ("C4", 1.8), ("P6", 2.8)):
+        for key, value in (("P3", 1.8), ("C4", 1.8), ("P6", 2.8), ("C9", 3.8), ("Pet", 3.8)):
             bad_lower = dict(good2)
             bad_lower[key] = value
             m = _base_manifest(f"fail_species2_{key}", "species2")
