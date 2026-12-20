@@ -72,6 +72,9 @@ def main() -> int:
             "Kbar_2": 2.0,
             "Kbar_3": 3.0,
             "Kbar_4": 4.0,
+            "P3": 2.0,
+            "C4": 2.0,
+            "P6": 3.0,
             "C5": math.sqrt(5.0),
             "C7": c7,
             "Cbar7": c7c,
@@ -126,6 +129,19 @@ def main() -> int:
             not res["passed"] and "gate0.known_lower_bound.C7" in res["failed_checks"],
             "species2 multiplicative candidate below certified Theta(C7) is rejected",
         )
+
+        for key, value in (("P3", 1.8), ("C4", 1.8), ("P6", 2.8)):
+            bad_lower = dict(good2)
+            bad_lower[key] = value
+            m = _base_manifest(f"fail_species2_{key}", "species2")
+            res = evaluate(
+                _write_case(root, f"fail_species2_{key}", m, _species2_script(bad_lower)),
+                10,
+            )
+            expect(
+                not res["passed"] and f"gate0.known_lower_bound.{key}" in res["failed_checks"],
+                f"species2 candidate below alpha({key}) is rejected",
+            )
 
         good1 = {"d4": (3 / 7) ** 4 + 0.01, "d5": 0.1, "d6": 0.1, "d7": 0.1}
         m = _base_manifest("pass_species1", "species1")

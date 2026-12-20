@@ -31,7 +31,7 @@ No conjecture enters the shared candidate pool unless it passes the runnable ver
 
 The gate must finish within 60 seconds, exit 0, and report `passed: true`. The candidate evaluator runs with `CUDA_VISIBLE_DEVICES=""`, `PYTHONDONTWRITEBYTECODE=1`, and a 60-second timeout.
 
-**Species 2 — multiplicative functionals.** The evaluator must output finite values for `Kbar_2`, `Kbar_3`, `Kbar_4`, `C5`, `C7`, `Cbar7`, `C5_sq`, `C7_sq`, `C7_x_Cbar7` and pass all of:
+**Species 2 — multiplicative functionals.** The evaluator must output finite values for `Kbar_2`, `Kbar_3`, `Kbar_4`, `P3`, `C4`, `P6`, `C5`, `C7`, `Cbar7`, `C5_sq`, `C7_sq`, `C7_x_Cbar7` and pass all of:
 
 - Gate 1: `φ(Kbar_m) >= m` for m = 2,3,4, and strong-product submultiplicativity
   `φ(C5_sq) <= φ(C5)^2`, `φ(C7_sq) <= φ(C7)^2`,
@@ -43,14 +43,16 @@ The gate must finish within 60 seconds, exit 0, and report `passed: true`. The c
 **Strict-margin rule (gate v2).** A candidate must clear a strict Gate-3 threshold
 by at least `1e-9`; a value that merely rounds to equality with vartheta is a
 gate failure. This closes the `p2_w12` floating-point false positive found in
-Round 1. Gate version is now `2026-12-20-v3`.
+Round 1. Gate version is now `2026-12-20-v4`.
 
 **Known-lower-bound validity rule (gate v3).** Gate 1 is not satisfied by an
 arbitrary multiplicative formula: every upper-bound functional must dominate
 certified independent-set witnesses. The verifier therefore also requires
 `φ(C5^2) >= 5`, `φ(C7) >= 3.258840066218353` (Lean-certified Θ(C7) floor),
-`φ(C7^2) >= 10`, and `φ(C7 ⊠ Cbar7) >= 7`. This closes the
-`POD1F-W3-SHIFTRADIUS` false positive (`φ(C7)=3`).
+`φ(C7^2) >= 10`, and `φ(C7 ⊠ Cbar7) >= 7`. Gate v4 also checks tiny
+independent-set anchors `φ(P3) >= 2`, `φ(C4) >= 2`, and `φ(P6) >= 3`. This closes
+the `POD1F-W3-SHIFTRADIUS` false positive (`φ(C7)=3`) and two further invalid
+families found in Pod 2 that passed Gates 1–3 by failing on P3/C4.
 
 The verifier also reports complement duality `φ(C7)φ(Cbar7) >= 7`; a failure there is a gate failure.
 
