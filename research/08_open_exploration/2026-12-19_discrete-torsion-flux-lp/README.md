@@ -47,3 +47,13 @@ v2=[0,6,0,5,0,1,0,1] quotient improved from 215 to **217 cosets = M=10,633**
 unwrapped to `checks/d8_M10633.txt` and checked: **10633 unique, 0 conflicts,
 0 duplicates** (`checks/d8_M10633_verification.json`).  This is a new best for
 this campaign but still below 248 cosets=12152 and 260 cosets=12740.
+
+## Seeded M33 LP finished (200-iteration cap)
+
+The exact M33-seeded C7^3 LP completed its 200-iteration budget at
+**p=0.098840, |S|<=33.9020, theta^3=36.5173**, in 1432.1 s. The last logged
+iteration was iter195 with max_gain=1.711e-02; the loop stopped because 200
+iterations were exhausted, not because max_gain reached 1e-7. So this is a
+valid LP upper bound (provided pricing is exact) but **not** the requested
+converged 33.0 certificate and no dual certificate export has been produced.
+Full log: `results/seed33_lp_final.log`.
