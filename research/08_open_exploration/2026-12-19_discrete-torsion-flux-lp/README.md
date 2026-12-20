@@ -71,3 +71,9 @@ stopped for this round; log in `results/d8_push_after_target2.log`.
 cycle signatures) appended at the end. Running on wick in background; at
 iteration20 p=33.0000, max_gain=2.33e2, runtime77.6s. Result file on wick:
 `/tmp/shannon_dual_strike/dual_d3_m7_200.pkl` when finished.
+
+### d8 target 3 and final global best
+
+Target 3 (degree 3968) reached only 104 cosets = M=5096. The 2700 s three-target
+run then terminated: **global best remains 217 cosets = M=10633**. Final log:
+`results/d8_push_final.log`.
