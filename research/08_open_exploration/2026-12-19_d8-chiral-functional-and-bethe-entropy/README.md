@@ -100,3 +100,20 @@ Its exact chiral concentration is **19.868277×** (weighted full-support metric)
 close to the 19.602670× signature of the prior M3325 d7 quotient witness.
 Receipts: `checks/d7_wave_M3164.txt`, `checks/d7_wave_verification.json`.
 This is a negative result for the Möbius-wave seed family, not a new record.
+
+## Follow-up round: CPU 7×-compressed functional coloring
+
+Built a CPU alternative `search/functional_cpu_search.cpp`: state assigns at
+most one color c(u) in C7 to each base u in C7^7 (N_BASE=823543); selected d8
+points are (u,c), adjacency in C7^8 is enforced exactly by 6560-neighbor
+tightness arrays.  Starts from a d7 independent seed lifted as color 0 and runs
+remove-one/random-greedy-refill local search.
+
+From `seed_d7_3686.txt` (3686 base points): initial fill **8060**, then
+20k×32 ->8234, 30k×32 from8234 ->8539, 60k×32 ->8767, 80k×32 ->8911,
+100k×32 ->**9009**.  From the Stage22 d7 functional witness the corresponding
+run reached8356 (worse).  The final 9009 witness was independently verified:
+9009 unique points, 0 duplicates, 0 conflicts, and **9009 unique base fibers
+(one color per fiber)**.  Chiral concentration 6.316918×.  This is a valid CPU
+d=8 functional coloring, but below the 12111 product benchmark / 12740 theta
+threshold.  No GPU was used.  Receipt: `checks/d8_func_cpu_M9009.txt`.
