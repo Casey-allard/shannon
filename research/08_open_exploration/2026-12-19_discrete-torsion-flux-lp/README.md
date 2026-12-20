@@ -57,3 +57,9 @@ iterations were exhausted, not because max_gain reached 1e-7. So this is a
 valid LP upper bound (provided pricing is exact) but **not** the requested
 converged 33.0 certificate and no dual certificate export has been produced.
 Full log: `results/seed33_lp_final.log`.
+
+### d8 second target
+
+Target 2 (degree 3806) reached only 212 cosets = M=10388, below both baseline
+215 and the new best 217 (M10633). The remaining lower-ranked targets were
+stopped for this round; log in `results/d8_push_after_target2.log`.
