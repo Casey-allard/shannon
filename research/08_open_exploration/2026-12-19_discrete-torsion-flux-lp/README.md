@@ -38,3 +38,12 @@ No new witness beyond baseline M10535 yet.
 - 2x2x2 cube / 2xm strip closure tests; d=4 C5/C7 compressed LP.
 - Asymptotic tensor lift test 3A and plaquette-torsion Lasserre/SDP cut 3B.
 - d8 search past baseline; lower-degree structured search.
+
+### First d=8 push result (after baseline)
+
+The 900 s 32-thread run on the degree-3320 v1=[0,6,0,6,0,2,0,6],
+v2=[0,6,0,5,0,1,0,1] quotient improved from 215 to **217 cosets = M=10,633**
+(M^(1/8)=3.18663247), recorded by the search's exact verifier and independently
+unwrapped to `checks/d8_M10633.txt` and checked: **10633 unique, 0 conflicts,
+0 duplicates** (`checks/d8_M10633_verification.json`).  This is a new best for
+this campaign but still below 248 cosets=12152 and 260 cosets=12740.
