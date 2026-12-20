@@ -63,3 +63,11 @@ Full log: `results/seed33_lp_final.log`.
 Target 2 (degree 3806) reached only 212 cosets = M=10388, below both baseline
 215 and the new best 217 (M10633). The remaining lower-ranked targets were
 stopped for this round; log in `results/d8_push_after_target2.log`.
+
+## Dual-export rerun
+
+`checks/trackb_d3_seed33_export.py` is the exact-M33 harness with dual-state export
+(`p_val`, edge-orbit weights y_e, mu0, B3 site-orbit multipliers and active
+cycle signatures) appended at the end. Running on wick in background; at
+iteration20 p=33.0000, max_gain=2.33e2, runtime77.6s. Result file on wick:
+`/tmp/shannon_dual_strike/dual_d3_m7_200.pkl` when finished.
