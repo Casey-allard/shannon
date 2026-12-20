@@ -1,5 +1,18 @@
 # Discrete torsion-flux LP ascent + d=8 H49 quotient push
 
+**CLOSED 2026-12-20 — non-liftable / superseded.** The C7^3 torsion-flux
+column-generation LP is closed: its restricted value climbed past 34.5514 with
+max_gain ~2e-2 (never a dual certificate) on a power where AlphaC7Cube.lean
+already certifies exact alpha(C7^{boxtimes 3})=33, and no submultiplicative
+tensor lift was obtained. All dependent subtasks (cube/strip closure,
+C5^4/C7^4 torsion LP, asymptotic tensor-lift test, plaquette-torsion
+Lasserre/SDP cut) are dropped.
+
+**Final archived d=8 |H|=49 linear-quotient best:** M=10,633 (217 cosets,
+|H|=49, 0 conflicts, 0 duplicates, 10633^(1/8)=3.18663247). This is final for
+the |H|=49 linear-quotient family and remains below Pow8Lower.lean's pure-kernel
+record M=12,119 (3.2392). No further linear |H|=49 quotient searches.
+
 Status: active, first round in progress.
 
 ## Verified starting point copied from wick

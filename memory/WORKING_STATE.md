@@ -49,3 +49,4 @@ Constant-degree positivity/quantum/SOS relaxations converge to $\vartheta$ (or s
 - `../research/README.md` — 80-campaign index; newest in `08_open_exploration`
 - `archive/WORKING_STATE_2026-12-18.md` — full pre-cleanup chronological state
 - `../docs/HANDOFF_CLAUDE_STEP19.md` — historical briefing through Step 18
+- **Pivot 2026-12-20:** torsion-flux C7^3 LP closed non-liftable/superseded (34.5514 maxgain2e-2 unconverged; dependent subtasks dropped). d8 |H|=49 archived final M=10633 (217 cosets, verified, below Pow8Lower M12119). New campaign `research/08_open_exploration/2026-12-20_global-band-repacking-and-rank4-degeneration/`: d6 band (5,6) CP-SAT feasible306 bound308 (target307 UNKNOWN), band(6,0)319 bound322; d7 band and rank4 tensor not yet run.

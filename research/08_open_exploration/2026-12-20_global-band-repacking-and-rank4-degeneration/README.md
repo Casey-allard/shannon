@@ -1,0 +1,35 @@
+# Global band CP-SAT repacking + rank-4 degeneration tensors
+
+Status: active (first probe). Created 2026-12-20 after closing
+`2026-12-19_discrete-torsion-flux-lp` as non-liftable/superseded.
+
+## Archived closure
+
+The torsion-flux C7^3 LP was closed unconverged; all dependent subtests were
+dropped. Final d=8 |H|=49 linear-quotient best archived as M=10633 (217 cosets,
+|H|=49, 0 conflicts, 0 duplicates, 10633^(1/8)=3.18663247), below Pow8Lower.lean
+M=12119 (3.2392). No further linear |H|=49 searches.
+
+## Track A — d=6 global 2-slice band CP-SAT
+
+Seed: verified d6 M=1109, coordinate-0 slice counts
+[165,156,161,156,165,152,154].
+
+`checks/d6_band_repack.py` freezes the five slices outside an adjacent pair,
+removes all 2-slice vertices conflicting with the frozen set, and solves the
+exact maximum independent set on the remaining band with CP-SAT (32 workers).
+Within-slice and cross-slice conflict edges are included exactly.
+
+| band | candidates | CP-SAT 300 s | objective bound | outcome |
+|---|---:|---:|---:|---|
+| (5,6) | 3712 | FEASIBLE 306 | 308 | known band 306; not proven tight; target>=307 run UNKNOWN |
+| (6,0) | 4254 | FEASIBLE 319 | 322 | matches original band; no improvement |
+
+The (5,6) band has within-slice edges 43993 and 44027, cross edges 49054.
+The targeted constraint `band>=307` on (5,6) returned UNKNOWN after 300 s.
+No new M>=1110 witness was found. (4,5) and 3-slice band were not run; d7
+global multi-fiber repacking was not run.
+
+## Track B — rank-4 degeneration 3-tensors
+
+Not started in this round. No pre-gate numbers are claimed.
