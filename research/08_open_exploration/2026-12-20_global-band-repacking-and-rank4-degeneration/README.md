@@ -95,3 +95,12 @@ r=4 radius-1 neighborhoods (210 clusters) gave max alpha_base=4 and no surviving
 base independent set of size 5 (max active cells13). So all r<=4 local
 fiber-neighborhood releases have alpha_base<=r; no such local release improves
 the base code. Commit with extended d7_cluster_screen.py.
+
+## Exhaustive 4-cell base-quotient screen (d7)
+
+Over all C(49,4)=211876 4-cell free sets, 129625 contain at least one occupied
+fiber. Using the base-cell quotient (a base cell is active iff no frozen
+occupied fiber is adjacent to it), every such F has alpha(active_base) <=
+|F cap O|. No arbitrary 4-cell base release has a larger independent base
+code than the freed occupied fibers. This ignores possible partially allowed
+fibers adjacent to frozen support, so it is not a full CP-SAT refutation.
