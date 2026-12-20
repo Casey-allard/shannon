@@ -67,3 +67,16 @@ was discarded and is not a result.
 - Two-slice (4,5), 4124 candidates, 300 s: FEASIBLE band317 (original), bound321. No improvement.
 - Targeted three-slice (4,5,6) with constraint band>=472: UNKNOWN after300 s, bound706.
 Thus all three under-packed adjacent pairs were tested: (5,6)306,bound308; (6,0)319,bound322; (4,5)317,bound321. None proved tight or improved.
+
+## d7 neighborhood release screen (1-3 occupied fiber neighborhoods)
+
+For freeing the radius-1 base-cell neighborhood of r=1,2,3 occupied fibers,
+the surviving allowed base-cell graph was screened for its largest independent
+set:
+- r=1: max alpha_base=1
+- r=2: max alpha_base=2 (45 pairs)
+- r=3: max alpha_base=3 (120 triples)
+No such local neighborhood release has alpha_base>r; the largest base code
+remains the original r occupied cells. This is a strong obstruction to
+improving M3670 via these local fiber-neighborhood releases, though not a full
+product-graph proof for every r-particle configuration.
