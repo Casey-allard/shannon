@@ -97,9 +97,7 @@ supermultiplicative lower bound from Cycle 6,
   = 360.3810110772
 \]
 and the general Lovász upper scale \(\vartheta_7^5=401.9426585011\), which is not
-a computed 3-point dual value.  The trivial sign-weight truncation (only w=0)
-was tested on d=3 and gives 36.515 (essentially θ), so it is not a useful
-single-block replacement; the full irrep set is required.
+a computed 3-point dual value.  A d=3 block-subset ablation (`checks/c7pow5_structure.json`) shows where the gain sits: w0-only gives 36.51514, w0+w1 36.12525, w0+w2 36.46643, w0+w1+w2 **35.16836**, while the full six-sector value is 35.12731. Even w0+w1+w2 would still need 561,348 squared block dimensions (~10.68B dense entries per matrix at d5), so no partial-block d5 solve was attempted.
 
 Likewise I did not obtain a valid d=5 lift of the A41-1 pos moment: the
 natural product/extension ansatz gives only the product floor \(114.63\cdot3\)
