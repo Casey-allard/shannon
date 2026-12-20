@@ -52,3 +52,12 @@ form a C7^2 clique, so any independent set projects injectively to C7^5 and
 has size <=367; these neighbor-fiber freeings cannot beat M=3670.
 `checks/d7_fiber_candidates.py` is the reproducible check. A non-clique
 2-4 fiber global release was not completed.
+
+## d6 three-slice (4,5,6) CP-SAT result
+
+Corrected full-edge model (all 728 offsets with i<j; 3,081,671 conflict edges,
+20,732 candidate vertices, 32 workers, 240 s):
+**FEASIBLE band=471 = original band, full M=1109; objective bound=705.**
+No improvement and no optimality proof. A preliminary run with a broken
+symmetry-halved offset filter wrongly reported OPTIMAL 10229; that invalid run
+was discarded and is not a result.
