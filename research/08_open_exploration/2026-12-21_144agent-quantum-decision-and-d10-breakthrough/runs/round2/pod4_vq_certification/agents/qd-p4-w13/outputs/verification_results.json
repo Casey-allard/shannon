@@ -1,0 +1,63 @@
+{
+  "agent": "qd-p4-w13",
+  "round": 2,
+  "pod": "pod4_vq_certification",
+  "task": "task-44",
+  "model_interface": "runs/round2/pod1_quantum_upper_vq/VQ_MODEL_INTERFACE.md (read at 2026-12-21T~11:30-05:00, includes erratum)",
+  "operator_identities_exact": {
+    "Q0": [[0,0],[0,1],[1,0],[1,1]],
+    "Q0_is_4_clique_in_confusability_graph_C7_strong_C7": true,
+    "Q0_all_16_ordered_pairs_confusable": true,
+    "definition_used": "B_i(Q0)=sum_{u in Q0} A_i^u; V_Q=sum_i B_i(Q0); q=tau=Tr/d; tau(1)=1; Tr H=1; sum_u A_i^u=H; A_i^u A_j^v=0 for i!=j and u~v (equal or confusable)",
+    "B_i_ge_0_and_le_H": "sum of PSD A_i^u over Q0 subset of sum over all u = H",
+    "B_i_B_j_eq_0_for_i_ne_j": "every u,v in Q0 are confusable, so each A_i^u A_j^v=0",
+    "V_Q_squared_eq_sum_B_i_squared": "V_Q^2=sum_i B_i^2 because B_iB_j=0 for i!=j",
+    "K_V_PSD": "K_V=[[L_H2,L_HV_Q],[L_VQH,L_VQ2]] is the Gram matrix of {H w, V_Q w} in <U,V>=tau(U^dagger V): for any coefficient vectors c,d, [c;d]^* K_V [c;d] = tau((H u + V_Q v)^dagger(H u+V_Q v)) >= 0 with u=sum c_a w_a, v=sum d_a w_a",
+    "L_HminusVQ_squared_compression": "[I,-I] K_V [I;-I]^T = L_(H-V_Q)^2 elementwise since H,V_Q self-adjoint; a compression of K_V",
+    "L_VQ2_principal": "bottom-right principal block of K_V",
+    "sum_i_K_i_vs_K_V": "sum_i K_i = [[m L_H2, L_HV_Q],[L_V_QH, L_VQ2]]; K_V has L_H2 instead of m L_H2, so its Schur complement L_VQ2 >= L_HV_Q^* L_H2^{-1} L_HV_Q is m times stronger than from sum_i K_i (which gives 1/m factor)",
+    "invalid_sum_B_i_le_H": "FALSE for non-uniform H; exact rational m=2 protocol counterexample from prior DEFINITIONS.md: H=[[1,1/2],[1/2,1]], B1=diag(3/4,0), B2=diag(0,3/4), V_Q=diag(3/4,3/4); H-V_Q has eigenvalue -1/4. Scaled by 1/2 to make Tr H=1 the violation persists by homogeneity.",
+    "invalid_R_Q_psd_not_imposed": true,
+    "normalization": "tau(X)=Tr(X)/d, tau(1)=1, tau(H)=1/d<=1; no factor sign/normalization error found in K_V: all four blocks +; cross block positions (upper-right H V_Q, lower-left V_Q H=adjoint); compression signs [I,-I] correct"
+  },
+  "exported_model_checks": {
+    "current_export_utc": "2026-12-21T16:23:35Z",
+    "current_full_Apsd_rowmajor_sha256": "51caee1a030490871b4ec1fd892a2e4b1ca75a5da9f2a5da871bfb83b199b2ad",
+    "pre_fix_erratum": "first export ~11:11 ET stored VQ rows as +R instead of -R, enforcing K_V<=0 (invalid); detected by pod4/pod2/lead, fixed in 11:23 UTC re-export; Round-1 scs_vq_probe p~1.70e-4 WITHDRAWN; pre-fix hashes superseded (rowmajor d31132f7..., colmajor e856cdd3..., red4208_colmajor ff7e1246...)",
+    "own_sign_check_on_corrected_export": {"rows": "19496:33048 of VQ_full_Apsd_rowmajor", "max_abs_full_minus_Rstack": 1400.8226318359375, "max_abs_full_plus_Rstack": 0.0, "conclusion": "A_VQ = -Rstack exactly in float64 on disk; slack b-Ax equals +svec(K_V(x))"},
+    "b_psd_nonzero": [3444], "b_psd_values": [1.0], "b_psd_VQ_rows_zero": "VQ rows homogeneous (b=0)",
+    "q_nonzero": [0], "q_values": [-1.0], "b_ineq_nonzero": [1], "b_ineq_values": [1.0],
+    "psd_dims_32": [42,20,12,6,24,12,24,12,48,24,50,49,84,40,24,12,48,24,48,24,96,48,84,40,24,12,48,24,48,24,96,48],
+    "vq_block_dims_nreal": [84,40,24,12,48,24,48,24,96,48],
+    "vq_row_counts": [3570,820,300,78,1176,300,1176,300,4656,1176],
+    "vq_rows_total": 13552,
+    "svec_check": "row count dim*(dim+1)/2 matches each VQ block; rowmajor sqrt2 svec; colmajor is blockwise permutation with same sign; interface documented 1/sqrt2 vs sqrt2 convention matches rows"
+  },
+  "coefficient_checks": {
+    "old_part_formulas": {
+      "target": "tau(H V_Q A_{j,v}) with H=sum_p A_0^p and V_Q=sum_i sum_{u in Q0} A_i^u",
+      "interface_formula": "cHA1_rel[0,v]+(m-1)cHA1_rel[1,v] (independent of message j)",
+      "finding": "termwise NOT identical to naive tval expansion (has all-distinct and i=j contributions); difference lies exactly in the row span of the 793 augmented equality rows (sum rules/zero-variable rows)",
+      "recorded_residuals_real_imag": {
+        "v=0,j=0": {"max_abs_diff": 0.0, "proj_residual_793": 0.0},
+        "v=0,j=1": {"max_abs_diff": 12.0, "proj_residual_793": 1.5e-14},
+        "v=10,j=0": {"max_abs_diff": 40.0, "proj_residual_793": 0.0},
+        "v=10,j=1": {"max_abs_diff": 72.0, "proj_residual_793": 8.6e-14}
+      },
+      "conclusion": "formula is correct on the feasible moment subspace modulo the included equality rows; no coefficient error after imposing equalities. If the 749-row independent subset truly spans all 793 rows (Pod1 claim), same conclusion holds for the reduced model."
+    },
+    "message_counting_TE": {
+      "T_V_definition": "sum_i tau(A_s H B_i(Q0) A_t)",
+      "E_V_definition": "sum_i tau(A_s B_i(Q0)^2 A_t)",
+      "categories": {"0": "both center (message0)", "1": "(center,other)", "2": "(other,center)", "3": "(other,other same message)", "4": "(other,other different message)"},
+      "rederived_formula": "if msg(s)=msg(t): val0+(m-1)val3; else: val1+val2+(m-2)val4",
+      "check": "follows from relabeling center message and using H=sum_p A_k^p for arbitrary k; verified for equal-message=0 and equal-message=other cases; zero masks handled by E/T orbit zeros (if other-message site vertex in Q0); code weights Same=R0+R3, Diff=R1+R2+R4 with factors 1,(m-1),(m-2) match",
+      "T_param_E_param_coeffs": "exact Gaussian-integer coefficients: T re 1, im 1j; E re 1, im +/-1j; checked by inspection of w06 build_layout definition"
+    },
+    "X_T_E_coefficient_origin": "all old moment coefficient vectors are integer/Gaussian-integer (tval returns 0,+/-1,+/-i); new T/E coefficients are 1 or +/-i; algebraic non-rational factors in exported blocks come only from the symmetry-adapted basis Q (D4 eigenvectors, Helmert 1/sqrt(j(j+1)) for j=1..9, i.e. Q(sqrt(2),sqrt(3),sqrt(5),sqrt(7),i)) and the sqrt2 svec scaling",
+    "exact_field_note": "Helmert denominators sqrt(j(j+1)) for j=1..9 have squarefree parts {2,6,3,5,30,42,14,2,10}, all in Q(sqrt2,sqrt3,sqrt5,sqrt7); Q(zeta7) not involved in this V_Q block definition. D4 bases from numeric eigh within multiplicity spaces are not canonical exact algebraic numbers; hence exact-rational export in w03 integer/Gaussian-integer isotypic basis is the right exact artifact (not yet present at audit time)."
+  },
+  "naming_hazard": "w06 DEFINITIONS.md uses B_i(Q)=H-A_i(Q); VQ_MODEL_INTERFACE uses B_i(Q0)=sum_{u in Q0} A_i^u. This audit uses the interface definition. Mixing definitions would change V_Q and invalidate the formulas; flag for Pod1/Pod6.",
+  "status": "exact operator algebra and coefficient-equivalence verified; current corrected export sign verified -R; no coefficient error found beyond recorded pre-fix export sign erratum and B notation hazard; no new SDP certificate claimed",
+  "files_evidence": ["scripts/probe_old_identities.py","scripts/probe_old2.py","scripts/probe_old3.py","scripts/verify_vq_exact.py","outputs/verification_results.json"]
+}

@@ -1,0 +1,49 @@
+{
+  "agent": "qd-p1-w03",
+  "pod": "pod1_quantum_upper",
+  "tree": "tree-a7e8c2de89848c9d",
+  "task": "task-35",
+  "claim": "Independent exact-integer symmetry-reduced rebuild of the degree-4 clique-localizer SDP for alpha*(C7 box C7): Aut(C7^2)=D7 wr S2 order 392 verified (392 distinct adjacency-preserving affine maps, generated, vertex-transitive); full S_m message symmetry is a genuine symmetry of the moment constraints and is imposed WLOG (hypergraph invariance checked m=2,3,11); stabilizers S_{m-1}xD4_0 and S_{m-1}xD4(Q0) diagonalized with rational integer isotypic bases (multiplicities A1:10,A2:3,B1:6,B2:6,E:12); 552 exact zero columns (X 3, E 177, T 372) plus 3 closed-orbit b=0 removed, active variables 4402=389 old+17 X+1286 E+2710 T; old E_sum exact rank 24 on 389 active old cols, integer nullspace N_old (389x365), reconstruction map x_active=N z with 4378 free variables (matches lead's 4957-552-27=4378 count); 44 original inequalities reduced exactly to 19 nonnegative-redundant rows with 41 nnz in free coordinates; 22 realified PSD blocks exactly matching w06 dims [42,20,12,6,24,12,24,12,48,24,50,49,84,40,24,12,48,24,48,24,96,48], all block coefficients exact Gaussian integers, sparse active-coordinate nnz 74591; m=2 full-vs-reduced compression check verifies Q^T M_full Q equals every reduced block evaluation. No SDP solve, no bound claim.",
+  "status": "computer-assisted (exact integer/rational structural work); no conic solve and no alpha*<=10 claim",
+  "scripts": [
+    "scripts/reduced_core.py",
+    "scripts/build_reduced.py",
+    "scripts/small_m_check.py"
+  ],
+  "outputs": [
+    "outputs/reduced_model.json",
+    "outputs/reduced_model.npz",
+    "outputs/SHA256SUMS.json",
+    "outputs/small_m_check_m2.json",
+    "outputs/small_m_check_m2.log"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "scripts/reduced_core.py",
+    "scripts/build_reduced.py",
+    "scripts/small_m_check.py",
+    "outputs/reduced_model.json",
+    "outputs/reduced_model.npz",
+    "outputs/SHA256SUMS.json",
+    "outputs/small_m_check_m2.json",
+    "outputs/small_m_check_m2.log"
+  ],
+  "evidence": {
+    "aut_group": "392 distinct affine perms, 0 adjacency failures, generators generate order 392, vertex-transitive; D4_0 and D4(Q0) order 8 each",
+    "message_symmetry": "S_m valid: sum_u A_i^u=H each message, zero-product predicate invariant under any message relabeling; constrained convex averaging preserves feasibility/objective; no extra permutation imposed",
+    "zero_columns": "552 added zero columns match w01: X 3; E 177 real; T 186 complex orbits = 372 real cols; plus closed b_d=0 (3 variables) removed; active 4402",
+    "equalities_reconstruction": "E_sum 50 rows exact rank 24 on 389 active old cols; N_old integer 389x365; N block diagonal to 4378 free vars; matches lead reduction_summary n_red=4378",
+    "inequalities": "44 -> 19 clean rows (Np<=1, p-S>=0, 10 a_d>=0, 7 nonclosed b_d>=0); removed 25 by exact nonnegative weights ORBIT_COUNTS[d] and n_d-1; A_ineq_free 19x4378 nnz 41",
+    "blocks": "22 realified blocks match w06 dims; exact Gaussian-integer Hermitian coefficient matrices; sparse COO nnz 74591 in active coords; stored in reduced_model.npz",
+    "checks": "exact rational D4 intertwining; orbit-constant zero masks; cH2A representative difference lies in E_sum rowspace (real residual 1.42e-13, imag 0); small_m_check.py m=2 compares full M2,L_a0,K_0(Q0) compressions against all reduced blocks",
+    "small_m": "outputs/small_m_check_m2.json: pass=true, max_abs_error=0.0 across all 12 reduced blocks (7 old + 5 K; full M2, L_a0, K_0(Q0) compressions), elapsed 40.92 s"
+  },
+  "falsifier": "Rerun `CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/build_reduced.py --m 11 --outdir outputs` and `scripts/small_m_check.py --m 2`: any mismatch in active=4402/free=4378, block dims vs w06 list, exact rank 24, zero counts 3/177/372, non-Hermitian or non-integer coefficient, or any per-block full-vs-reduced max_abs_error >1e-7 would falsify the structural claim.",
+  "closed_bucket_check": "No classical Bucket 1-37 mechanism or Theta(C7) bound is claimed; this is exact structural symmetry reduction of the still-open quantum upper relaxation for alpha*(C7^2).",
+  "limitations": [
+    "No SDP solve/certificate and no alpha*<=10 claim",
+    "Extra X/E/T message-sum equalities are valid tightenings beyond the 4378 baseline and were not eliminated into N",
+    "m=2 has no distinct-nonzero-message category and no S_{m-1}-standard sector"
+  ]
+}

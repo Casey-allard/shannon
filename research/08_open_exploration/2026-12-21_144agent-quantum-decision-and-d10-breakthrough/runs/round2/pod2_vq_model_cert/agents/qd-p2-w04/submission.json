@@ -1,0 +1,115 @@
+{
+  "agent": "qd-p2-w04",
+  "pod": "pod2_vq_model_cert",
+  "assignment": "Independent svec/sign/scaling/hash audit of vq_blocks.npz and exported V_Q model",
+  "claim": "R0..R9 in vq_blocks.npz / VQ_blocks_rowmajor.npz are correct +R row-major upper-triangle sqrt2-realified svec rows (R_k x = svec(K_V block(x))), float32, shapes total 13,552 rows x 4957 cols, full complex dim 1080; Hermiticity/realification errors <=4.6e-13 random x and <=5.6e-17 SCS x; decoded reduced multiset matches independent full 1080x1080 K_V eigenvalues to 8.63e-9 (SCS x), reported union min eig -0.0426222975257396 matches exactly; alternative colmajor/no-sqrt2/lower-triangle conventions fail by 0.59-1.11. Initial published export had a critical sign bug: VQ tail rows 19496..33047 were +R with b=0 instead of declared A=-R, giving slack b-Ax=-svec(K_V(x)) and imposing K_V<=0. Pod1 corrected at 11:22/11:23; current corrected export has VQ tail=-R exactly (max abs diff to -R 0.0, to +R 1400.82; A[19496]==-R0[0] diff 0.0), old rows equal prior A[:19496] (0 diff), colmajor/reduced/qred/equalities all consistent. Corrected hashes: full rowmajor 51caee1a030490871b4ec1fd892a2e4b1ca75a5da9f2a5da871bfb83b199b2ad, full colmajor cd68fa434fcf1784c37851f1639b7669a2fb89169cc809c50c2ca7e490db8db9, reduced rowmajor 3d1a3a2d6ae8e74f4833c522ba806ba8022ca7a0e1ba8a404b7551225a9f8457, reduced colmajor 5fcc30dcbfdb02d1b7499eee189bfece436b55778ec14cfcc586ec786b7c1724.",
+  "status": "audit complete; corrected export verified; superseded buggy export recorded; no R-block transpose/conjugation/sqrt2/indexing error; no m=11 or certificate claim",
+  "best_residual": null,
+  "key_metrics": {
+    "round1_vq_blocks_sha256": "b05bd57f3080333dadd05a657e28b476041757a0de8b4e8df78b5343640dd315",
+    "round1_meta_sha256": "af48cbb871ece9285d9479137e18f72ad03088f8a422d86aa1bf360674d06fa1",
+    "round1_equals_round2_blocks": true,
+    "round1_equals_round2_meta": true,
+    "rows_total": 13552,
+    "cols": 4957,
+    "n_blocks": 10,
+    "full_complex_dim": 1080,
+    "all_dtype_float32": true,
+    "all_finite": true,
+    "max_abs_realification_error_random_x": 4.547473508864641e-13,
+    "max_rel_realification_error_random_x": 1.924299674353923e-16,
+    "max_abs_realification_error_scs_x": 5.551115123125783e-17,
+    "max_rel_realification_error_scs_x": 7.3874e-17,
+    "scs_x_reported_union_min_eig": -0.042622297525739636,
+    "scs_x_our_union_min_eig_nomult": -0.0426222975257396,
+    "scs_x_union_min_eig_abs_diff": 0.0,
+    "scs_x_first10_union_eigs_abs_diff": 0.0,
+    "direct_full_KV_min_eig_scs_x": -0.042622297477293514,
+    "reported_vq_block_probe_KV_min_eig_diff": 0.0,
+    "direct_full_KV_min_eig_scs_vq_x": -2.126492592242528e-06,
+    "full_vs_reduced_multiset_max_abs_scs_x": 8.634117421024712e-09,
+    "full_vs_reduced_multiset_rms_scs_x": 9.029371513267038e-10,
+    "full_vs_reduced_multiset_max_abs_random_x": 4.689774323196616e-05,
+    "full_vs_reduced_multiset_max_abs_scs_vq_x": 7.322719006549105e-14,
+    "alternative_convention_spectral_max_abs_scs_x": {
+      "rowmajor_sqrt2_correct": 8.634117421024712e-09,
+      "colmajor_sqrt2": 1.1148,
+      "rowmajor_no_sqrt2": 0.8496,
+      "rowmajor_two_sqrt2": 0.58612,
+      "rowmajor_lower_sqrt2": 1.1148
+    },
+    "corrected_sign_max_abs_A_minus_minusR": 0.0,
+    "corrected_sign_max_abs_A_minus_plusR": 1400.8226318359375,
+    "corrected_first_row_A19496_equals_minus_R0row0": true,
+    "corrected_first_row_A19496_minus_R0row0_maxabs": 0.0,
+    "old_rows_equal_prior_export": true,
+    "old_slack_psd_min_eig_scs_x": -5.305954199673002e-05,
+    "col_major_equals_rowmajor_perm_abs_diff": 0.0,
+    "reduced_rowmajor_equals_full_T_abs_diff": 0.0,
+    "reduced_colmajor_equals_full_T_abs_diff": 0.0,
+    "Aeq793_T_nnz": 0,
+    "current_manifest_sha256": "ab7f1a54f797dcd96af02f43ed2bf7fe09cd1e85b15e454edf5022014ebe7b8a"
+  },
+  "critical_erratum": {
+    "issue": "initial published export had VQ PSD tail rows 19496..33047 = +R_k with b=0 while declaring A=-R; slack b-Ax=-svec(K_V(x)) so PSD cone imposed K_V(x) <= 0 instead of >= 0",
+    "old_first_row_evidence": "A[19496] == +R0[0] (not -R0[0]); initial export script lacked negation in Apsd_vq",
+    "superseded_buggy_hashes": {
+      "VQ_full_Apsd_rowmajor.npz": {"sha256": "d31132f791d3101dbbfba4adc0bfdac9b7f3ad6aa9b9f8b46ff4b5f5680e3c91", "bytes": 11227318},
+      "VQ_full_Apsd_colmajor.npz": {"sha256": "e856cdd38446367310716cc958ee5c7b9d297ace04a592969829fb47770d9503", "bytes": 11058145},
+      "VQ_red4208_Apsd_rowmajor.npz": {"sha256": "df0cd59a371cf00860d817855390ecc156f3c7b82d463d0f2e11eb2d1a26dd02", "bytes": 17016014},
+      "VQ_red4208_Apsd_colmajor.npz": {"sha256": "ff7e1246e4cb156cfa6d16636a618556e021df5cb2d73b260756ea071cce69bb", "bytes": 16967246}
+    },
+    "fix": "negate VQ tail rows 19496:33048 in full rowmajor/colmajor and reduced rowmajor/colmajor; b_psd VQ rows remain zero; corrected export now verified at hashes above",
+    "corrected_export_hashes": {
+      "VQ_full_Apsd_rowmajor.npz": "51caee1a030490871b4ec1fd892a2e4b1ca75a5da9f2a5da871bfb83b199b2ad",
+      "VQ_full_Apsd_colmajor.npz": "cd68fa434fcf1784c37851f1639b7669a2fb89169cc809c50c2ca7e490db8db9",
+      "VQ_red4208_Apsd_rowmajor.npz": "3d1a3a2d6ae8e74f4833c522ba806ba8022ca7a0e1ba8a404b7551225a9f8457",
+      "VQ_red4208_Apsd_colmajor.npz": "5fcc30dcbfdb02d1b7499eee189bfece436b55778ec14cfcc586ec786b7c1724"
+    }
+  },
+  "scripts": [
+    "scripts/audit_vq.py",
+    "scripts/make_sign_receipt.py"
+  ],
+  "outputs": [
+    "outputs/vq_block_audit.json",
+    "outputs/corrected_sign_receipt.json",
+    "outputs/logs/audit_vq.stdout",
+    "outputs/logs/audit_vq.log"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "scripts/audit_vq.py",
+    "scripts/make_sign_receipt.py",
+    "outputs/vq_block_audit.json",
+    "outputs/corrected_sign_receipt.json",
+    "outputs/logs/audit_vq.stdout",
+    "outputs/logs/audit_vq.log"
+  ],
+  "acceptance_semantics": {
+    "accepted_structurally_not_certificate": [
+      "vq_blocks.npz and VQ_blocks_rowmajor.npz (sha256 b05bd57f3080333dadd05a657e28b476041757a0de8b4e8df78b5343640dd315) as +R blocks: R_k x = svec(K_V block(x)), row-major upper-triangle sqrt2-realified float32, 13552 rows x 4957 cols",
+      "corrected VQ_full_Apsd_rowmajor.npz sha256 51caee1a030490871b4ec1fd892a2e4b1ca75a5da9f2a5da871bfb83b199b2ad (VQ tail A=-R, b=0)",
+      "corrected VQ_full_Apsd_colmajor.npz sha256 cd68fa434fcf1784c37851f1639b7669a2fb89169cc809c50c2ca7e490db8db9",
+      "corrected VQ_red4208_Apsd_rowmajor.npz sha256 3d1a3a2d6ae8e74f4833c522ba806ba8022ca7a0e1ba8a404b7551225a9f8457",
+      "corrected VQ_red4208_Apsd_colmajor.npz sha256 5fcc30dcbfdb02d1b7499eee189bfece436b55778ec14cfcc586ec786b7c1724"
+    ],
+    "rejected_superseded": [
+      "old VQ_full_Apsd_rowmajor.npz d31132f791d3101dbbfba4adc0bfdac9b7f3ad6aa9b9f8b46ff4b5f5680e3c91 (+R VQ tail imposed K_V<=0)",
+      "old VQ_full_Apsd_colmajor.npz e856cdd38446367310716cc958ee5c7b9d297ace04a592969829fb47770d9503",
+      "old VQ_red4208_Apsd_rowmajor.npz df0cd59a371cf00860d817855390ecc156f3c7b82d463d0f2e11eb2d1a26dd02",
+      "old VQ_red4208_Apsd_colmajor.npz ff7e1246e4cb156cfa6d16636a618556e021df5cb2d73b260756ea071cce69bb"
+    ],
+    "not_accepted_as_proof": "no rational Farkas/PSD certificate, no m=11 feasibility/infeasibility proof, SCS diagnostics only; any solve using superseded hashes must be rerun on corrected hashes"
+  },
+  "notes": [
+    "R0..R9 blocks are correct +R rows (R x = svec(K_V block(x))); no transpose/sqrt2 error in blocks. Row-major upper-triangle sqrt2-realified decoding matches full direct K_V spectrum to 8.6e-9 at SCS x and 7.3e-14 at scs_vq_x; colmajor/no-sqrt2/2x-sqrt2/lower-triangle alternatives fail by 0.59-1.11.",
+    "Conjugation sign flip C->conj(C)=C^T is PSD-equivalent for Hermitian C and not a harmful error; stored convention matches prior w06 -Im upper-right realification.",
+    "Superseded buggy export files were overwritten by Pod1 at 11:22/11:23; old hashes/bytes recorded from initial published manifest snapshot and initial export logic/sign finding. Current corrected export fully audited on disk.",
+    "Corrected sign receipts: VQ tail A=-R exact (support and values), A[19496]==-R0[0] diff 0.0 (vs +R0[0] 784.0), max |A-(-R)|=0.0 over all VQ blocks vs |A-(+R)|=1400.82; old rows 0..19495 equal prior A[:19496] exactly; old slack b_psd-A_old x at SCS x min eig -5.306e-5 consistent with A_old=-R.",
+    "Colmajor perm blockwise verified; Acol=Arow[perm] diff 0; reduced row/col equal full@T diff 0; qred=T^T q diff 0; Aeq793@T nnz 0; Aeq749 subset 749 unique rows and nnz 12864; all hash/byte/nnz/dim declarations match current manifest.",
+    "Declared core model files (21 in VQ_MODEL_SHA256.json + manifest itself) all match sha256/bytes; 12 auxiliary VQ_exact_rational_* files were added concurrently at 11:51-11:55 after the 11:23 manifest snapshot and are recorded as advisory extras, not mismatch of the declared model (declared_mismatches=[]).",
+    "No m=11 feasibility, Farkas certificate, or alpha* claim is made; audit is independent numerical/structural only. Writes confined to agents/qd-p2-w04."
+  ]
+}

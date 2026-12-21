@@ -1,0 +1,51 @@
+{
+ "manifest_kind": "rational_farkas",
+ "claim_id": "<unique-id>",
+ "claim_type": "exclusion_certificate | feasibility_certificate | diagnostic",
+ "system": {
+  "path": "<optional-external-system.json>",
+  "sha256": "<RAW-FILE-sha256-hex64>"
+ },
+ "certificate": {
+  "kind": "infeasibility_farkas | feasibility_primal",
+  "y": [
+   "<optional full y, must equal map @ reduced_y>"
+  ],
+  "claimed_dual_objective": "<optional exact = y.rhs, must be < 0 for acceptance>",
+  "claimed_margin": "<optional exact = -y.rhs > 0>",
+  "psd_factors": {
+   "<block_name>": {
+    "weights": [
+     "<w_j>=0"
+    ],
+    "vectors": [
+     [
+      "<v_j,i>"
+     ]
+    ]
+   }
+  },
+  "blocks": {
+   "<block_name>": "<dense or {sparse:[[i,j,rat],...]}> (primal only)"
+  },
+  "free_values": [
+   "<optional, length = #free variables; default []>"
+  ]
+ },
+ "reconstruction": {
+  "map": [
+   [
+    "<L x R rational matrix; R>=1>"
+   ]
+  ],
+  "reduced_y": [
+   "<length R rational vector>"
+  ],
+  "system_sha256": "<canonical sha256 of system object>",
+  "blocks_sha256": "<canonical sha256 of system.psd_blocks>",
+  "equations_sha256": "<canonical sha256 of {rhs, free_variables}>",
+  "reduced_system_sha256": "<only if reduced_system present>"
+ },
+ "target": "<optional metadata object, not validated>",
+ "source": "<optional metadata object, not validated>"
+}

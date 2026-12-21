@@ -1,0 +1,72 @@
+{
+  "agent": "qd-p1-w07",
+  "pod": "pod1_quantum_upper",
+  "seat": "CLARABEL primary solver seat",
+  "tree": "tree-a7e8c2de89848c9d",
+  "shared_task": "task-35",
+  "campaign": "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough",
+  "role": "primary CLARABEL solver seat for the cleaned, symmetry-reduced, explicit-zero-free, feasibility/Farkas m=10/m=11 degree-4 clique-localizer SDP",
+  "claim": "No upper-bound certificate for alpha*(C7 box C7)<=10 was produced. Cleaned/reduced m=11 K-lift (lead Ared 19593x4378, nnz 276629; alternative tightened 746-equality augmented model) appears FEASIBLE near p=1/49 from SCS diagnostics only (p~0.020405-0.020408, primal~dual, min PSD eig -5e-5..-6e-5); therefore no Farkas infeasibility certificate exists for this relaxation. CLARABEL 0.11.1 did not complete one iteration on the cleaned reduced model within 75-90 s under host load (lead measurement: setup 15.5 s, chordal decomp 22->40 PSD cones, 7386 vars / 22221 constraints / 282645 nnz); no CLARABEL x/z/s arrays or receipts were obtained for the cleaned model. Exact identity counts: 552 valid zero rows (X 3, E 177, T 372) + degree-4 sum rules give augmented equality rank 746 (old 27 + X4 + E231 + T484) at both m=10 and m=11, free vars 4211; adding w04 cross_E/cross_T candidates adds 3 more independent rows (total 749, free 4208). alpha*(C7 box C7) remains in {10,11}.",
+  "status": "numerical-honest-negative",
+  "status_note": "NO certificate. SCS evidence is diagnostic only (inaccurate, time-limited); CLARABEL did not run to completion on the cleaned reduced model. No rational/interval dual or exact primal. The weak-model SCS point violates the valid degree-4 sum rules (max residual 0.148), but the augmented 746-eq model SCS point satisfies them to 1.24e-8 and still appears feasible at p~1/49.",
+  "scripts": [
+    "scripts/explore_identities.py",
+    "scripts/identities.py",
+    "scripts/build_clean_model.py",
+    "scripts/finalize_receipt.py"
+  ],
+  "outputs": [
+    "README.md",
+    "submission.json",
+    "outputs/identity_counts_m10.json",
+    "outputs/identity_counts_m11.json",
+    "outputs/identity_counts_summary.json",
+    "outputs/clean_model_receipt.json"
+  ],
+  "exact_counts": {
+    "original_variables": 4957,
+    "original_variable_split": {"old_degree3": 392, "X": 20, "E_real": 1463, "T_real": 3082},
+    "n_psd_blocks": 22,
+    "psd_realified_dims": [42, 20, 12, 6, 24, 12, 24, 12, 48, 24, 50, 49, 84, 40, 24, 12, 48, 24, 48, 24, 96, 48],
+    "psd_svec_rows": 19496,
+    "zero_equality_rows_original": 53,
+    "nonneg_rows_original": 44,
+    "A_shape_original": [19593, 4957],
+    "A_nnz_stored_with_explicit_zeros": 749500,
+    "A_nnz_true_after_dropping_explicit_zeros": 269877,
+    "lead_cleaned_Ared_shape": [19593, 4378],
+    "lead_cleaned_Ared_nnz": 276629,
+    "lead_cleaned_removed_zero_cols": 552,
+    "lead_cleaned_removed_pivot_cols": 27,
+    "w07_identity_ranks_m11": {"X": 4, "E": 231, "T": 484, "old": 27, "total": 746, "free_after": 4211},
+    "w07_identity_ranks_m10": {"X": 4, "E": 231, "T": 484, "old": 27, "total": 746, "free_after": 4211},
+    "union_with_w04_sumrule_candidates": {"w07_rank": 719, "w04_rank": 170, "union_rank": 722, "w04_extra_rows": ["cross_E(i=0,j=0) #173", "cross_T(i=0,j=0) #178", "cross_T(i=0,j=0) #179"], "total_with_old": 749, "free_vars": 4208},
+    "lead_augmented_basis_families": {"old": 27, "zero": 552, "SX": 1, "SE": 54, "ST": 60, "ST2": 52, "total": 746}
+  },
+  "clarabel_receipts": {
+    "status": "no CLARABEL run completed / no certificate",
+    "version": "clarabel 0.11.1",
+    "lead_measured_cleaned_4378_model": {"setup_s": 15.5, "iterations_completed_in_75_90s": 0, "chordal_cones": "22 -> 40 PSD cones", "solver_internal_vars": 7386, "solver_internal_constraints": 22221, "solver_internal_nnz": 282645},
+    "prior_unreduced_reference": {"m10_status": "MaxTime", "m10_wall_s": 577.15, "m10_iters": 1, "m11_status": "MaxTime", "m11_wall_s": 589.23, "m11_iters": 1, "m11_min_primal_psd_eig": -1.954159857746391, "m11_min_dual_psd_eig": -16.515589017933916},
+    "arrays_saved": false
+  },
+  "scs_diagnostic_evidence_not_certificate": {
+    "weak_4378_scs_probe": {"file": "pod1_quantum_upper/agents/qd-pod1/outputs/scs_probe.json", "p": 0.020405447160986193, "pobj": -0.020405447160986193, "dobj": -0.02040296410978997, "iters": 8828, "elapsed_s": 200.25, "min_psd_eig": -5.305954199673006e-05, "status": "solved (inaccurate - reached time_limit_secs)"},
+    "weak_4378_w17_scs_maxp180": {"file": "pod1_quantum_upper/agents/qd-p1-w17/outputs/scs17_maxp180.json", "p": 0.020405945778044325, "dobj": -0.020403919035546413, "iters": 6324, "elapsed_s": 180.51, "min_psd_eig": -5.260682868199238e-05},
+    "augmented_746eq_scs_probe": {"file": "pod1_quantum_upper/agents/qd-pod1/outputs/scs_aug_probe.json", "p": 0.020407797316860394, "pobj": -0.020407797316860394, "dobj": -0.020407201805509877, "iters": 2861, "elapsed_s": 181.63, "aug_eq_max": 1.2393485345624233e-08, "ineq_viol": 3.655045982950869e-09, "min_psd_eig": -6.0253954618970414e-05},
+    "weak_candidate_identity_violations": {"X_max_abs": 0.038080470736885384, "E_max_abs": 0.14839713917514424, "T_max_abs": 0.01537948680172263, "note": "weak (no sum-rule) SCS candidate is outside the tightened affine space; augmented SCS satisfies the 746 equalities to 1.24e-8"}
+  },
+  "falsifier": "No certificate claimed. Any claim alpha*<=10 requires a verified CLARABEL/rational Farkas object with D<=0 or exact infeasibility; none exists here. SCS points are inaccurate/time-limited and cannot be certificates; they suggest m=11 K-lift is feasible at p~1/49.",
+  "honest_caveats": [
+    "CLARABEL on the cleaned reduced model did not complete an iteration in the finalize window (host load 80-186 on 8 cores); no CLARABEL arrays or receipts for the cleaned model.",
+    "SCS is diagnostic only; no rational/interval dual or exact primal.",
+    "The weak 4378-var SCS candidate violates valid degree-4 sum-rule equalities; the augmented (746-eq) SCS diagnostic satisfies them and also appears feasible near p=1/49.",
+    "build_clean_model.py is an unexecuted prototype; exact modular rank counts are verified by finalize_receipt.py, and the lead's exported augmented/clean model data is the authoritative numerical input.",
+    "alpha*(C7 box C7) in {10,11} unchanged; no Theta(C7) corridor movement."
+  ],
+  "evidence_files": {
+    "receipt": "outputs/clean_model_receipt.json",
+    "identity_summary": "outputs/identity_counts_summary.json",
+    "readme": "README.md"
+  }
+}

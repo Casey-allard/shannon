@@ -1,0 +1,202 @@
+{
+  "schema": "pod6-worker-submission/1",
+  "agent": "qd-pod6/qd-p6-w16",
+  "parent": "qd-pod6",
+  "pod": "pod6_audit",
+  "round": 1,
+  "role": "independent adversarial auditor: fresh pinned Lean 4.32.2 kernel replay",
+  "status": "complete",
+  "ok": true,
+  "assignment_summary": "Study checks/verify_lower_and_quantum.py v1.1.0 --rerun-lean and Lean 4.32.2 kernel replay requirements; build a robust deterministic replay harness; validate on a tiny local Lean module with #print axioms; document assumptions/pitfalls; deliver scripts, fixture, captured outputs, README.md and submission.json.",
+  "isolation": {
+    "read_pods_1_to_5_round1_outputs": false,
+    "scanned_other_pod_dirs": false,
+    "writes_only_under": "runs/round1/pod6_audit/agents/qd-p6-w16/",
+    "read_sources": [
+      "COMMON_BRIEF.md",
+      "TARGETS.md",
+      "PRIOR_STATE.md",
+      "CERTIFICATE_FORMAT.md",
+      "README.md",
+      "checks/README.md",
+      "checks/test_verify_lower_and_quantum.py",
+      "checks/verify_lower_and_quantum.py"
+    ]
+  },
+  "key_findings": [
+    "Active --rerun-lean is verify_lean(); _verify_lean_legacy() is dead code (zero callers).",
+    "Active --rerun-lean ignores manifest lean.command despite CLI/schema wording; it synthesizes its own canonical replay [lean_bin, '--json', '--trust=0', basename] in a fresh temp dir with cwd=temp dir and sanitized env {HOME, PATH=/usr/bin:/bin, TMPDIR=tempdir, LANG=en_US.UTF-8, LC_ALL=en_US.UTF-8}.",
+    "For each files[] entry the verifier freshly reads the resolved source bytes, checks sha256, appends #print axioms <decl> for that file's declarations, copies only that one file (basename) into a fresh TemporaryDirectory, and replays. Sibling/local imports are impossible; static policy allows imports matching Init or Init.<ident> only.",
+    "Pinned binary: ~/.elan/toolchains/leanprover--lean4---v4.32.2/bin/lean is the direct binary, sha256 1b370cfcbf44e80d1b004ab1b1ab9a4c73951f9f7c242140bcff9bc577576554, githash f3b06c705e6c85f5314019d5d3baab0fec5b580c, --short-version 4.32.2. /opt/homebrew/bin/lean is an elan proxy (symlink to elan-init 4.2.4, sha256 110ee1796ee6343b363b04b87a08b91b736681df859e3161381c6a77e5bb9b5c); from /tmp it resolves 4.37.1 (githash 6be762c4573d467cf3159beda61a8e74cc269a36), from the repo/campaign root it resolves 4.32.2.",
+    "The verifier's _find_pinned_lean only checks --short-version == 4.32.2; it records sha256/githash but does not enforce LEAN_PINNED_SHA256 or LEAN_EXPECTED_COMMIT. Current runs resolve the direct binary and details.replay.identity.sha256 equals the pinned hash.",
+    "Capture is mandatory even with --rerun-lean: capture.print_axioms_parsed requires a non-empty parse, capture.axiom_diagnostics_clean requires no errors/sorry/malformed/conflict diagnostics, and capture.parsed_matches_replay requires captured results equal fresh replay. Stale capture can pass static-only verification but is rejected by --rerun-lean.",
+    "Baseline Init check runs import Init plus #print axioms <decl> for all declarations; unknown declarations produce error diagnostics and a nonzero process exit, which is expected and not checked; existing names in Init fail replay.<file>.not_predefined_in_Init.",
+    "Manifest declared names = union(files[].declarations, axioms keys), sorted unique. Replay covers files[].declarations; axioms-only extras are appended to the first file only if the first file's declaration list is empty, otherwise they are not replayed and fail replay.all_declarations_printed.",
+    "Path resolution: absolute paths verbatim; relative paths try manifest.parent/path first then up to 8 ancestor directories. The 9th ancestor is not searched. A same-named file in the manifest directory silently shadows an ancestor path.",
+    "Lean version must match 4.32.2 as a version token under lean.version (or top-level lean_version); lean.exit_code (or top-level exit_code) must be JSON int 0. Declared names must match ^[\\w][\\w'.]*$ and be introduced by the conservative static declaration regex.",
+    "The shared verifier has no timeout on Lean replay, baseline, or capture subprocesses. The harness defaults to no timeout and offers optional --timeout (operational failure marker replay_timeout, never certificate evidence)."
+  ],
+  "manifest_requirements": {
+    "required_canonical_fields": [
+      "manifest_kind='lean_module'",
+      "claim_id nonempty string",
+      "files nonempty list of {path nonempty string, sha256 actual resolved bytes, declarations list of names}",
+      "lean.version string containing 4.32.2",
+      "lean.exit_code int 0",
+      "axioms nonempty object declaration -> list of axiom names covering all declared names",
+      "at least one non-empty clean captured #print axioms source (inline or path)"
+    ],
+    "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "capture_inline_keys": ["print_axioms_output", "capture", "stdout", "output"],
+    "capture_path_keys": ["stdout_path", "stderr_path", "log_path", "capture_path", "print_axioms_path"],
+    "capture_list_keys": ["logs", "capture_files"],
+    "command_field": "optional and ignored by active --rerun-lean; not validated",
+    "pod5_legacy_layout": "schema pod5-lean-evidence/1 supported by verifier normalization and harness: modules[].source_path, sha256, declarations, axioms, stdout/stderr {path,sha256}, exit_status, top-level lean.version; top-level logs/command dropped by normalization"
+  },
+  "environment_and_pin": {
+    "lean_toolchain_direct": "~/.elan/toolchains/leanprover--lean4---v4.32.2/bin/lean",
+    "lean_sha256": "1b370cfcbf44e80d1b004ab1b1ab9a4c73951f9f7c242140bcff9bc577576554",
+    "lean_githash": "f3b06c705e6c85f5314019d5d3baab0fec5b580c",
+    "lean_short_version": "4.32.2",
+    "replay_env": {
+      "HOME": "current HOME",
+      "PATH": "/usr/bin:/bin",
+      "TMPDIR": "fresh TemporaryDirectory",
+      "LANG": "en_US.UTF-8",
+      "LC_ALL": "en_US.UTF-8"
+    },
+    "replay_cwd": "fresh TemporaryDirectory containing only basename source copy",
+    "replay_flags": ["--json", "--trust=0", "<basename>"],
+    "python": "/opt/homebrew/opt/python@3.15/bin/python3 -B -W error",
+    "outer_env": {"CUDA_VISIBLE_DEVICES": "", "PYTHONDONTWRITEBYTECODE": "1"}
+  },
+  "harness": {
+    "path": "runs/round1/pod6_audit/agents/qd-p6-w16/lean_replay_harness.py",
+    "version": "1.0.0",
+    "dependencies": "Python 3.15 stdlib only; standalone replay implementation plus optional/ default shared-verifier --rerun-lean cross-check",
+    "cli": [
+      "--manifest PATH (repeatable)",
+      "--scan-dir DIR (repeatable)",
+      "--json-out PATH",
+      "--log-dir DIR",
+      "--timeout SECONDS (default 0 = none)",
+      "--no-verifier",
+      "--verifier PATH",
+      "--lean-bin PATH (must still match pin sha256/githash/version)",
+      "--version"
+    ],
+    "strict_pinning": "requires exact short-version 4.32.2, githash f3b06c705e6c85f5314019d5d3baab0fec5b580c, sha256 1b370cfcbf44e80d1b004ab1b1ab9a4c73951f9f7c242140bcff9bc577576554; rejects /opt/homebrew/bin/lean proxy with reasons sha256_mismatch, short_version_mismatch, githash_mismatch",
+    "exit_codes": {"0": "all requested manifests/scan dirs pass", "1": "any failure", "2": "CLI/IO usage error"},
+    "deterministic_reporting": "sorted-key JSON, no timestamps/elapsed fields; per-manifest checks, per-file resolved_path/sha256/replay exit code/stdout+stderr sha256+bytes/parsed axioms/problems/baseline result, per-declaration {axioms,allowed,claimed,claimed_matches}, verifier cross-check summary; optional log dir subdirs {manifest_sha16}_{claim_slug}",
+    "write_behavior": "fresh replay only in TemporaryDirectory inheriting TMPDIR (auto-deleted); optional logs only under --log-dir; no writes near manifests or outside worker dir when used as documented"
+  },
+  "results": {
+    "verifier_selftest_baseline": {"passed": 64, "total": 64, "ok": true, "artifact": "outputs/verifier_selftest_baseline.json"},
+    "tiny_fixture": {
+      "manifest": "fixtures/tiny/manifest.json",
+      "source": "fixtures/tiny/TinyReplay.lean",
+      "verifier_static_exit": 0,
+      "verifier_rerun_exit": 0,
+      "verifier_status": "verified",
+      "verifier_checks_total": 40,
+      "verifier_failed_checks": [],
+      "verifier_capture_sources": ["captured_stdout.jsonl", "captured_stderr.txt"],
+      "verifier_replay_binary": "/Users/casey.allard/.elan/toolchains/leanprover--lean4---v4.32.2/bin/lean",
+      "verifier_replay_identity_sha256": "1b370cfcbf44e80d1b004ab1b1ab9a4c73951f9f7c242140bcff9bc577576554",
+      "harness_exit": 0,
+      "harness_ok": true,
+      "harness_pinned_lean_sha256": "1b370cfcbf44e80d1b004ab1b1ab9a4c73951f9f7c242140bcff9bc577576554",
+      "harness_baseline_unknown_in_init": 5,
+      "harness_baseline_existing_in_init": [],
+      "replay_exit_code": 0,
+      "baseline_exit_code": 1,
+      "declarations": {
+        "QdP6W16.decide_demo": [],
+        "QdP6W16.em_demo": ["Classical.choice", "Quot.sound", "propext"],
+        "QdP6W16.one_eq_one": [],
+        "QdP6W16.propext_demo": ["propext"],
+        "QdP6W16.true_intro": []
+      }
+    },
+    "harness_selftest": {
+      "passed": 12,
+      "total": 12,
+      "ok": true,
+      "artifact": "outputs/selftest_report.json",
+      "tests": [
+        "positive_canonical_manifest",
+        "stale_capture_detected_only_by_fresh_replay",
+        "missing_capture_rejected_even_with_fresh_replay",
+        "forbidden_sorry_rejected",
+        "manifest_command_is_ignored_by_active_rerun",
+        "ancestor_relative_path_resolution_within_8",
+        "path_resolution_exact_8_ancestor_bound",
+        "manifest_nonzero_exit_metadata_rejected",
+        "pod5_legacy_layout_supported",
+        "scan_dir_discovers_only_lean_manifests",
+        "scan_dir_without_lean_manifest_is_scan_error",
+        "timeout_is_operational_failure"
+      ]
+    },
+    "determinism": {
+      "selftest_report_sha256": "4d28f620c3537833ade2df4b0743f49ebf48a0b289a12e5bd1a832951bf92816",
+      "selftest_report_repeat_byte_identical": true,
+      "selftest_stdout_repeat_byte_identical": true,
+      "captured_raw_outputs_count": 24,
+      "captured_raw_outputs_repeat_byte_identical": true,
+      "harness_positive_stdout_sha256": "be257f4d12166f01b7c6b7459982e8e33127368e8f467c2a91cef8878fd3ad55",
+      "verifier_positive_rerun_stdout_sha256": "c656140eaed33875cab57ee5d59d3ac0131bf68ac500f45028c183024765693a"
+    },
+    "stale_capture_evidence": {
+      "verifier_static_only_exit": 0,
+      "verifier_rerun_exit": 1,
+      "verifier_rerun_failed_checks": ["capture.parsed_matches_replay", "axioms.claimed_matches.QdP6W16.em_demo"],
+      "harness_exit": 1,
+      "harness_failed_checks": ["axioms.claimed_matches.QdP6W16.em_demo", "verifier.ok"],
+      "harness_fresh_replay_true_em_demo_axioms": ["Classical.choice", "Quot.sound", "propext"]
+    }
+  },
+  "pitfalls_for_sync": [
+    "Always verify Lean manifests with --rerun-lean or the harness; static-only accepts stale capture (proved by selftest 2).",
+    "Missing capture is still rejected under --rerun-lean (selftest 3); fresh replay does not substitute for capture.",
+    "manifest lean.command ignored by active verifier (selftest 5); do not rely on it as evidence and note dead legacy code/schema mismatch.",
+    "Check details.replay.identity.sha256 equals 1b370cfc...6554; verifier only logs identity, does not enforce it. The elan proxy /opt/homebrew/bin/lean is cwd-dependent and resolves 4.37.1 from /tmp.",
+    "Relative path resolution checks manifest dir then up to 8 ancestors (selftests 6-7); first match wins; avoid same-named shadow files; absolute paths allowed but nonportable.",
+    "No timeout in verifier replay/baseline; heavy kernel reductions can hang the audit. Harness default none; optional timeout only operational failure marker.",
+    "Each file replayed alone in fresh temp dir; no sibling imports, Init only. Duplicate declaration names across files merge with later-file overwrite.",
+    "Axioms mapping keys not listed in files[].declarations may never be replayed (unless first file declarations empty) and cause replay.all_declarations_printed failure.",
+    "Capture paths listed anywhere in lean/manifest keys must exist; stderr content is parsed as capture too; keep capture limited to clean #print axioms output and stderr empty.",
+    "Baseline Init run exits nonzero for unknown names and that is expected; names already resolving in Init fail not_predefined_in_Init. Declared names are limited to ^[\\w][\\w'.]*$ and conservative regex-extracted declarations.",
+    "Extra capture-only declaration names outside declared set are not axiom-checked; keep capture exactly declared names.",
+    "Harness scan-dir has no --authorize-pod-scan gate (verifier does); use harness only on post-sync Pod-1..5 paths or own fixtures; a scan dir with zero lean manifests is an error.",
+    "Run from campaign root for stable display paths; outputs have no timestamps and replay stdout hashes are deterministic."
+  ],
+  "deliverables": [
+    {"path": "runs/round1/pod6_audit/agents/qd-p6-w16/README.md", "sha256": "d6606a1d53c82950596775df2692c81c6db1f8917cf4d1e184186885fb4cc47d", "role": "full requirements, harness usage, pitfall analysis"},
+    {"path": "runs/round1/pod6_audit/agents/qd-p6-w16/lean_replay_harness.py", "sha256": "fe8c900d37c497115856204222cdd965ec922cbad9240f0662eee712db8eaac7", "role": "deterministic fresh pinned Lean replay harness v1.0.0"},
+    {"path": "runs/round1/pod6_audit/agents/qd-p6-w16/selftest_harness.py", "sha256": "2b87591baf6848355fa280d170932027e7de5f77038b4a9ed0b350ed34759f2a", "role": "12-case deterministic self-test"},
+    {"path": "runs/round1/pod6_audit/agents/qd-p6-w16/submission.json", "sha256": null, "role": "this submission"},
+    {"path": "runs/round1/pod6_audit/agents/qd-p6-w16/fixtures/tiny/TinyReplay.lean", "sha256": "65d88e09131970e444787461e430e0fa6b956cae95d4f9e89c77685cd3672c7c", "role": "tiny Lean 4.32.2 module with #print axioms"},
+    {"path": "runs/round1/pod6_audit/agents/qd-p6-w16/fixtures/tiny/manifest.json", "sha256": "33a048538e2b86e23f6f55d5ae365e51498b914074c282bdff6152be8ae59871", "role": "canonical lean_module fixture manifest"},
+    {"path": "runs/round1/pod6_audit/agents/qd-p6-w16/fixtures/tiny/captured_stdout.jsonl", "sha256": "2c385a883a216e5fae8c05fa1ca85e389e8d3ea69b7f85d263f0b13e25cdca31", "role": "captured Lean --json #print axioms output"},
+    {"path": "runs/round1/pod6_audit/agents/qd-p6-w16/outputs/harness_tiny_report.json", "sha256": "3f213ec6fb06764b163bf11a68578ccc8572f1ab39738cbca68ed5c12dc0db28", "role": "harness fresh replay report on tiny fixture"},
+    {"path": "runs/round1/pod6_audit/agents/qd-p6-w16/outputs/verifier_tiny_rerun_report.json", "sha256": "32ecb055c29259d7a77597685cc1f1de83459c8f93fc40eda2c238af68ec5caa", "role": "shared verifier --rerun-lean report on tiny fixture"},
+    {"path": "runs/round1/pod6_audit/agents/qd-p6-w16/outputs/selftest_report.json", "sha256": "4d28f620c3537833ade2df4b0743f49ebf48a0b289a12e5bd1a832951bf92816", "role": "12/12 deterministic self-test summary"},
+    {"path": "runs/round1/pod6_audit/agents/qd-p6-w16/outputs/selftest/", "sha256": null, "role": "24 raw per-case harness/verifier outputs (hashes in outputs/selftest_captured_outputs.sha256)"},
+    {"path": "runs/round1/pod6_audit/agents/qd-p6-w16/outputs/verifier_selftest_baseline.json", "sha256": "cb8fc0e981df70cabf7cd4fb0730bea8ec18dc5e14cc71a75c565622e79f21f0", "role": "shared verifier selftest 64/64 baseline"},
+    {"path": "runs/round1/pod6_audit/agents/qd-p6-w16/outputs/lean_binary_probe.json", "sha256": "37b347a3eb09a0522d0e811c3f257ab6533743f9b9e44cfb19123789150215cf", "role": "direct pinned binary vs elan proxy cwd evidence"},
+    {"path": "runs/round1/pod6_audit/agents/qd-p6-w16/outputs/determinism.txt", "sha256": "ab8da8fb926f75a2b2e6c615aae6ba312ef0035ea8cab2dde8fcaeae2837ec36", "role": "repeat-run determinism hashes"},
+    {"path": "runs/round1/pod6_audit/agents/qd-p6-w16/outputs/replay_logs/", "sha256": null, "role": "fresh replay stdout/stderr, baseline logs, verifier report logs for tiny fixture"},
+    {"path": "runs/round1/pod6_audit/agents/qd-p6-w16/outputs/probe_stdout.jsonl", "sha256": null, "role": "initial raw pinned Lean --json --trust=0 probe stdout"},
+    {"path": "runs/round1/pod6_audit/agents/qd-p6-w16/outputs/probe_stderr.txt", "sha256": null, "role": "initial raw pinned Lean probe stderr (empty)"}
+  ],
+  "handoff": {
+    "sync_usage_example": "cd <campaign_root> && CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error runs/round1/pod6_audit/agents/qd-p6-w16/lean_replay_harness.py --scan-dir runs/round1/pod5_lean --log-dir runs/round1/pod6_audit/agents/qd-p6-w16/sync_logs --json-out runs/round1/pod6_audit/agents/qd-p6-w16/outputs/sync_replay_report.json",
+    "sync_notes": "Run only after root signals hard sync; per brief, Pod-1..5 Round-1 outputs must not be read before sync. Harness defaults to shared verifier cross-check and writes logs only under the specified Pod-6 dir. For verifier's own scan-dir on Pod-1..5 roots use --authorize-pod-scan (root only)."
+  },
+  "limitations": [
+    "Harness was validated only on local Own-dir fixtures during Round 1; not yet run on Pod-5 manifests (sync-gated).",
+    "Harness own-mode (--no-verifier) implements replay/baseline/axiom checks only; static forbidden-token/provenance/capture checks come from shared verifier cross-check (enabled by default).",
+    "Selftest fixture tree is ephemeral and deleted; raw captured reports remain under outputs/selftest/."
+  ]
+}

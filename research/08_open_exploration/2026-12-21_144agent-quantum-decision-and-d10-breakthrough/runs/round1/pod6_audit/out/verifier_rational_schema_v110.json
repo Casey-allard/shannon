@@ -1,0 +1,94 @@
+{
+  "arithmetic": {
+    "no_arbitrary_resource_limits": true,
+    "no_floats_in_certificate": true,
+    "psd_decision": "exact rational symmetric Gaussian elimination (Schur complement / LDL^T congruence); optional explicit rational factorization also checked exactly",
+    "rational_encoding": "JSON integer (not bool) or string matching ^[+-]?[0-9]+(/[0-9]+)?$ with positive denominator; floats/exponents/NaN/Inf rejected"
+  },
+  "cli": {
+    "--hash-system FILE": "print canonical system/blocks/equations SHA-256 hashes of a system JSON file",
+    "--json-out PATH": "also write the JSON report to PATH",
+    "--manifest PATH": "verify one rational_farkas manifest (repeatable)",
+    "--scan-dir DIR": "recursively discover rational_farkas manifests (repeatable)",
+    "--schema": "print this interface document and exit",
+    "--selftest": "run deterministic exact positive + intentional-failure fixtures"
+  },
+  "manifest_format": {
+    "certificate_feasibility_primal": {
+      "acceptance": "every block PSD exactly and every linear equation satisfied exactly",
+      "blocks": "{block_name: symmetric rational PSD matrix X_b matching system.block_sizes}",
+      "kind": "feasibility_primal",
+      "optional": [
+        "free_values (list of rationals, length = number of free variables; default [])"
+      ],
+      "required": [
+        "kind",
+        "blocks"
+      ]
+    },
+    "certificate_infeasibility_farkas": {
+      "acceptance": "S_b = sum_k y_k C_{b,k} PSD exactly for every block b; sum_k y_k F_{v,k} = 0 for every free variable; y.rhs < 0 strictly",
+      "kind": "infeasibility_farkas",
+      "optional": [
+        "y (must equal map @ reduced_y)",
+        "claimed_dual_objective (must equal y.rhs)",
+        "claimed_margin (must equal -y.rhs)",
+        "psd_factors"
+      ],
+      "psd_factors": "{block_name: {'weights': [w_j >= 0], 'vectors': [[...], ...]}} or {block_name: {'L': [[...]], 'D': [d_i >= 0]}} proving S_b = sum_j w_j v_j v_j^T or L diag(D) L^T; if present must cover all blocks and match S_b exactly",
+      "required": [
+        "kind"
+      ]
+    },
+    "claim_type": {
+      "diagnostic": "ok reflects algebra validity, accepted always false",
+      "exclusion_certificate": "accepted iff infeasibility_farkas certificate verifies",
+      "feasibility_certificate": "accepted iff feasibility_primal certificate verifies"
+    },
+    "manifest_kind": "rational_farkas",
+    "reconstruction": {
+      "blocks_sha256": "sha256(canonical_json(system.psd_blocks))",
+      "canonical_json": "json.dumps(obj, sort_keys=True, separators=(',', ':'), ensure_ascii=True, allow_nan=False).encode('utf-8')",
+      "equations_sha256": "sha256(canonical_json({'rhs': system.rhs, 'free_variables': system.free_variables}))",
+      "identity_case": "unreduced system: map = identity_L, reduced_y = y",
+      "map": "L_full x R rational matrix mapping reduced multipliers to full multipliers: y_full = map @ reduced_y",
+      "reduced_system_sha256": "optional, required if reduced_system is present",
+      "reduced_y": "length-R rational vector",
+      "required_fields": [
+        "map",
+        "reduced_y",
+        "system_sha256",
+        "blocks_sha256",
+        "equations_sha256"
+      ],
+      "system_sha256": "sha256(canonical_json(system object))"
+    },
+    "required_top_level": [
+      "manifest_kind",
+      "claim_id",
+      "claim_type",
+      "system",
+      "certificate",
+      "reconstruction"
+    ],
+    "system": {
+      "equations": "sum_b <C_{b,k}, X_b> + sum_v F_{v,k} z_v = rhs_k for k=0..L-1; <C,X> = sum_{i,j} C_ij X_ij",
+      "fields": {
+        "free_variables": "[{'name': str, 'coeffs': [F_0, ..., F_{L-1}]}] or [{'name': str, 'sparse': [[k, rational], ...]}] (may be [])",
+        "psd_blocks": "[{'name': str, 'size': n, 'constraint_coeffs': [C_0, ..., C_{L-1}]}] with symmetric n x n rational C_k; each C_k may be a dense n x n list OR (symmetric only) {'sparse': [[i, j, rational], ...]} with 0 <= i <= j < n, no duplicate (i,j), unspecified entries zero, entry sets M[i][j]=M[j][i]",
+        "rhs": "[b_0, ..., b_{L-1}] rationals, non-empty"
+      },
+      "inline_or_reference": "inline object, or {'path': 'system.json', 'sha256': '<raw file sha256 hex64>'}"
+    }
+  },
+  "result_fields": {
+    "accepted": "ok AND claim_type matches certificate kind (exclusion_certificate / feasibility_certificate)",
+    "checks": "list of {'name', 'ok', 'detail'}",
+    "manifest_sha256": "raw manifest bytes sha256 when read from file",
+    "ok": "all checks passed (algebra valid, hashes valid, certificate valid for its kind)",
+    "summary": "exact dual objective/margin strings and structural counts",
+    "system_hashes": "canonical hashes of the system object"
+  },
+  "tool": "verify_rational_farkas.py",
+  "version": "1.1.0"
+}

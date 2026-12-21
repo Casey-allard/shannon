@@ -1,0 +1,641 @@
+{
+  "agent": "qd-p2-w15",
+  "pod": "pod2_quantum_lower",
+  "assignment": "SDP/moment feasibility bounds for local-dimension m=11 ensembles",
+  "environment": {
+    "python": "/opt/homebrew/opt/python@3.15/bin/python3 -B -W error",
+    "CUDA_VISIBLE_DEVICES": "",
+    "solvers": [
+      "CLARABEL",
+      "SCS (backup)"
+    ],
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "cvxpy": "1.9.4"
+  },
+  "big_picture": {
+    "global_claim": "none: alpha*(C7 strong C7) remains in {10,11}; no m=11 witness, no global exclusion",
+    "no_residual_below_1e-12": true
+  },
+  "relaxations": {
+    "R1_general_HS_Gram_prior_R2": {
+      "description": "Aut x S_m invariant Hilbert-Schmidt Gram relaxation G_{(i,u),(j,v)}=Tr(beta_i^u beta_j^v), normalized S=1^T P 1=1, PSD blocks P-Q and P+(m-1)Q, Q=0 on confusable orbits, entrywise nonnegativity, P1=Q1.",
+      "m11": {
+        "status": "optimal",
+        "objective": 0.0,
+        "time_s": 7.57192587852478,
+        "S": 1.0000000000000107,
+        "Tr_P": 0.9996512015842919,
+        "P_00": 0.02040104493029167,
+        "min_eig_P_minus_Q": -8.369314837584139e-15,
+        "min_eig_P_plus_m1_Q": 1.8387417509940983e-06
+      },
+      "m12_control": {
+        "status": "infeasible",
+        "time_s": 15.784554958343506
+      },
+      "implication": "Feasible at m=11 (so this first-order Gram relaxation cannot exclude m=11); infeasible at m=12 reproduces the prior theta-floor 11.0069."
+    },
+    "R1b_scale_invariant_ratio_S_over_TrP": {
+      "status": "optimal",
+      "max_S_over_TrP": 1.001413790990341,
+      "time_s": 34.84691309928894,
+      "m": 11,
+      "note": "S=1^T P1=Tr(rho^2), TrP=sum_u Tr((beta_i^u)^2), ratio <=49."
+    },
+    "R2_valid_actual_scale_Gram_with_identity_row": {
+      "description": "Actual-scale Gram relaxation with identity-vector consequence S=Tr(rho^2) in [1/r,1], P_00=Tr((beta_i^u)^2) >= 1/(2401 r), beta_i^u <= rho (P,Q entries <= S/49), PSD blocks, Q=0 confusable, entrywise nonnegative, P1=Q1. All constraints are necessary for every exact r x r ensemble after Aut x S_m averaging.",
+      "scan_r_statuses": [
+        {
+          "r": 1,
+          "status": "optimal",
+          "S": 0.9999999999924426,
+          "P_00": 0.020402080056698715,
+          "min_eig_P_minus_Q": -3.110706163167732e-14,
+          "min_eig_P_plus_m1_Q": 4.684103893784796e-06
+        },
+        {
+          "r": 2,
+          "status": "optimal",
+          "S": 0.8505018308440175,
+          "P_00": 0.017351851351099977,
+          "min_eig_P_minus_Q": 4.899542699880122e-14,
+          "min_eig_P_plus_m1_Q": 3.931697610994119e-06
+        },
+        {
+          "r": 3,
+          "status": "optimal",
+          "S": 0.8414912445153089,
+          "P_00": 0.017167998788726022,
+          "min_eig_P_minus_Q": -5.182115396163736e-14,
+          "min_eig_P_plus_m1_Q": 3.870574895565487e-06
+        },
+        {
+          "r": 4,
+          "status": "optimal",
+          "S": 0.8385379520293281,
+          "P_00": 0.01710772889033745,
+          "min_eig_P_minus_Q": 1.5081311313267796e-14,
+          "min_eig_P_plus_m1_Q": 3.842371379938891e-06
+        },
+        {
+          "r": 5,
+          "status": "optimal",
+          "S": 0.8370262320468127,
+          "P_00": 0.01707687460638387,
+          "min_eig_P_minus_Q": -5.635460998187396e-11,
+          "min_eig_P_plus_m1_Q": 3.8249171233955356e-06
+        },
+        {
+          "r": 6,
+          "status": "optimal",
+          "S": 0.8360995058103872,
+          "P_00": 0.01705795862052539,
+          "min_eig_P_minus_Q": -7.532863281218977e-14,
+          "min_eig_P_plus_m1_Q": 3.8128720616636975e-06
+        },
+        {
+          "r": 7,
+          "status": "optimal_inaccurate",
+          "S": 0.8354698884979432,
+          "P_00": 0.017045106276280114,
+          "min_eig_P_minus_Q": -7.155584232777443e-10,
+          "min_eig_P_plus_m1_Q": 3.8025278440056783e-06
+        },
+        {
+          "r": 8,
+          "status": "optimal",
+          "S": 0.8350169424887675,
+          "P_00": 0.017035860161390193,
+          "min_eig_P_minus_Q": 3.4555691641457997e-15,
+          "min_eig_P_plus_m1_Q": 3.797407393034116e-06
+        },
+        {
+          "r": 10,
+          "status": "optimal_inaccurate",
+          "S": 0.834474580239255,
+          "P_00": 0.017024788497654358,
+          "min_eig_P_minus_Q": 1.0566251532722612e-09,
+          "min_eig_P_plus_m1_Q": 3.7955993415155726e-06
+        },
+        {
+          "r": 12,
+          "status": "optimal",
+          "S": 0.8340068922985201,
+          "P_00": 0.017015240207295685,
+          "min_eig_P_minus_Q": -3.070881570425259e-11,
+          "min_eig_P_plus_m1_Q": 3.781574084349921e-06
+        },
+        {
+          "r": 16,
+          "status": "optimal",
+          "S": 0.8335261677579098,
+          "P_00": 0.017005425685480947,
+          "min_eig_P_minus_Q": 1.1755873891925718e-13,
+          "min_eig_P_plus_m1_Q": 3.7732461619979647e-06
+        },
+        {
+          "r": 24,
+          "status": "optimal",
+          "S": 0.8330601388623402,
+          "P_00": 0.016995910772153625,
+          "min_eig_P_minus_Q": 1.0049998147705366e-17,
+          "min_eig_P_plus_m1_Q": 3.7649381073424186e-06
+        },
+        {
+          "r": 32,
+          "status": "optimal",
+          "S": 0.8328597034564225,
+          "P_00": 0.016991818480668903,
+          "min_eig_P_minus_Q": 1.1959763507627287e-14,
+          "min_eig_P_plus_m1_Q": 3.7614552418671746e-06
+        },
+        {
+          "r": 48,
+          "status": "optimal",
+          "S": 0.8326726862490728,
+          "P_00": 0.016988000119979373,
+          "min_eig_P_minus_Q": 1.6577830984503196e-13,
+          "min_eig_P_plus_m1_Q": 3.7582153717737517e-06
+        },
+        {
+          "r": 49,
+          "status": "optimal",
+          "S": 0.8326651560735124,
+          "P_00": 0.01698784637280948,
+          "min_eig_P_minus_Q": -1.8497717578405776e-13,
+          "min_eig_P_plus_m1_Q": 3.758082494049206e-06
+        },
+        {
+          "r": 64,
+          "status": "optimal",
+          "S": 0.832583057338227,
+          "P_00": 0.016986170139094797,
+          "min_eig_P_minus_Q": -5.609065536419154e-12,
+          "min_eig_P_plus_m1_Q": 3.756620951841943e-06
+        },
+        {
+          "r": 100,
+          "status": "optimal",
+          "S": 0.8324812064130067,
+          "P_00": 0.016984090556330145,
+          "min_eig_P_minus_Q": 1.7353255252713838e-11,
+          "min_eig_P_plus_m1_Q": 3.7548744641310533e-06
+        }
+      ],
+      "conclusion": "FEASIBLE (optimal; r=7,10 optimal_inaccurate with |negative eig| <=1.1e-9) for every tested r=1..100. No local-dimension exclusion follows from the valid first-order Gram+trace relaxation. Obstruction is nonconvex PSD-matrix/rank structure."
+    },
+    "R2b_restricted_uniform_trace_symmetric_Gram": {
+      "description": "The previous actual-scale relaxation plus the additional bound P_00 <= 1/2401. This bound holds for an ensemble with Tr(beta_i^u)=1/49 for every i,u (the uniform-trace symmetric ansatz / a relaxation of the S_m-symmetric exact problem), but is NOT a valid consequence for the symmetrized Gram matrix of an arbitrary exact ensemble. Therefore this is an explicitly restricted relaxation.",
+      "scan_r_statuses": [
+        {
+          "r": 1,
+          "status": "infeasible",
+          "S": null,
+          "P_00": null
+        },
+        {
+          "r": 2,
+          "status": "infeasible",
+          "S": null,
+          "P_00": null
+        },
+        {
+          "r": 3,
+          "status": "infeasible",
+          "S": null,
+          "P_00": null
+        },
+        {
+          "r": 4,
+          "status": "infeasible",
+          "S": null,
+          "P_00": null
+        },
+        {
+          "r": 5,
+          "status": "infeasible",
+          "S": null,
+          "P_00": null
+        },
+        {
+          "r": 6,
+          "status": "infeasible",
+          "S": null,
+          "P_00": null
+        },
+        {
+          "r": 7,
+          "status": "infeasible",
+          "S": null,
+          "P_00": null
+        },
+        {
+          "r": 8,
+          "status": "infeasible",
+          "S": null,
+          "P_00": null
+        },
+        {
+          "r": 10,
+          "status": "infeasible",
+          "S": null,
+          "P_00": null
+        },
+        {
+          "r": 12,
+          "status": "infeasible",
+          "S": null,
+          "P_00": null
+        },
+        {
+          "r": 16,
+          "status": "infeasible",
+          "S": null,
+          "P_00": null
+        },
+        {
+          "r": 20,
+          "status": "infeasible",
+          "S": null,
+          "P_00": null
+        },
+        {
+          "r": 24,
+          "status": "infeasible",
+          "S": null,
+          "P_00": null
+        },
+        {
+          "r": 28,
+          "status": "infeasible",
+          "S": null,
+          "P_00": null
+        },
+        {
+          "r": 32,
+          "status": "infeasible",
+          "S": null,
+          "P_00": null
+        },
+        {
+          "r": 40,
+          "status": "infeasible",
+          "S": null,
+          "P_00": null
+        },
+        {
+          "r": 48,
+          "status": "infeasible",
+          "S": null,
+          "P_00": null
+        },
+        {
+          "r": 49,
+          "status": "optimal",
+          "S": 0.02040846291164062,
+          "P_00": 0.000416313971477613
+        },
+        {
+          "r": 50,
+          "status": "optimal",
+          "S": 0.020149990506604272,
+          "P_00": 0.0004110975757309266
+        },
+        {
+          "r": 56,
+          "status": "optimal",
+          "S": 0.018398573847722345,
+          "P_00": 0.00037536668566141444
+        },
+        {
+          "r": 64,
+          "status": "optimal",
+          "S": 0.01845426311434279,
+          "P_00": 0.0003765266867309634
+        }
+      ],
+      "infeasible_below": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        40,
+        48
+      ],
+      "optimal_at_and_above": [
+        49,
+        50,
+        56,
+        64
+      ],
+      "threshold_ratio_max": {
+        "value": 1.001413790990341,
+        "time_s": 34.84691309928894
+      },
+      "integer_threshold_estimate": 49,
+      "maxS_checks": [
+        {
+          "r": 7,
+          "status": "infeasible",
+          "value": -Infinity
+        },
+        {
+          "r": 49,
+          "status": "optimal",
+          "value": 0.02043703160825586
+        }
+      ],
+      "implication": "Infeasible for r<=48 and feasible for r>=49 e.g. r=49,50,56,64. This is an infeasibility result ONLY for the restricted uniform-trace symmetric relaxation; it is NOT a valid lower bound on the local dimension of unrestricted exact ensembles (the valid R2 relaxation is feasible for all tested r)."
+    },
+    "R3_weyl_covariant_d7_level1_Shor_moment": {
+      "description": "r=d=7, Weyl-Heisenberg (Z7^2) covariant ansatz beta_i^g=U_g B_i U_g^*, 11 Hermitian seeds B_i, Tr B_i=1/49; gauge x S_m averaged level-1 Shor/Shor moment relaxation in the 49 real coordinates of Herm_7; reduced LP in 25 mu + 25 nu variables (50 vars, 257 constraints).",
+      "m11": {
+        "status": "infeasible",
+        "time_s": 7.88727593421936,
+        "n_vars": 50,
+        "n_constraints": 257,
+        "warnings": [],
+        "dual_nonzero_count": 257,
+        "dual_abs_max": 593504.1861583705,
+        "dual_abs_min": 37.55168829033891,
+        "dual_full_receipt": "outputs/weyl_shor_sdp.json:dual_nonzero"
+      },
+      "m_threshold_scan": [
+        {
+          "m": 2,
+          "solver": "CLARABEL",
+          "status": "optimal",
+          "time": 4.28932785987854,
+          "warnings": [],
+          "min_mu_minus_nu": 3.7848802353935907e-06,
+          "min_mu_plus_m1nu": 8.117101235156184e-07
+        },
+        {
+          "m": 3,
+          "solver": "CLARABEL",
+          "status": "optimal",
+          "time": 6.507127046585083,
+          "warnings": [],
+          "min_mu_minus_nu": 1.881548514729099e-06,
+          "min_mu_plus_m1nu": 2.6108507442058467e-07
+        },
+        {
+          "m": 4,
+          "solver": "CLARABEL",
+          "status": "optimal",
+          "time": 5.215725898742676,
+          "warnings": [],
+          "min_mu_minus_nu": 4.2546427112619783e-07,
+          "min_mu_plus_m1nu": 2.8337013469025465e-07
+        },
+        {
+          "m": 5,
+          "solver": "CLARABEL",
+          "status": "infeasible",
+          "time": 10.639952898025513,
+          "warnings": []
+        },
+        {
+          "m": 6,
+          "solver": "CLARABEL",
+          "status": "infeasible",
+          "time": 7.550981044769287,
+          "warnings": []
+        },
+        {
+          "m": 7,
+          "solver": "CLARABEL",
+          "status": "infeasible",
+          "time": 6.220362901687622,
+          "warnings": []
+        },
+        {
+          "m": 8,
+          "solver": "CLARABEL",
+          "status": "infeasible",
+          "time": 6.789687871932983,
+          "warnings": []
+        },
+        {
+          "m": 9,
+          "solver": "CLARABEL",
+          "status": "infeasible",
+          "time": 6.043844223022461,
+          "warnings": []
+        },
+        {
+          "m": 10,
+          "solver": "CLARABEL",
+          "status": "infeasible",
+          "time": 4.805573225021362,
+          "warnings": []
+        },
+        {
+          "m": 11,
+          "solver": "CLARABEL",
+          "status": "infeasible",
+          "time": 5.826584815979004,
+          "warnings": []
+        },
+        {
+          "m": 12,
+          "solver": "CLARABEL",
+          "status": "infeasible",
+          "time": 7.1199049949646,
+          "warnings": []
+        }
+      ],
+      "margin_at_m11": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "t_star": 8.72249373660214e-06,
+        "time": 6.287421941757202,
+        "warnings": []
+      },
+      "scs_backup_m11": {
+        "solver": "SCS",
+        "status": "infeasible",
+        "value": Infinity,
+        "time": 4.264358758926392,
+        "warnings": []
+      },
+      "duals_and_margins_note": "CLARABEL returned infeasible; all 257 constraint dual values are recorded in outputs/weyl_shor_sdp.json (compact stats here). Uniform-violation LP minimum is t*=8.72e-6 > 0; SCS independently returns infeasible. These are float solver receipts, not exact rational certificates.",
+      "implication": "No exact d=7 Weyl-Heisenberg-covariant m=11 ensemble exists (indeed the same relaxation is infeasible for every m>=5; m=2,3,4 optimal). Restricted ansatz only: does NOT exclude arbitrary ensembles or settle global alpha*."
+    },
+    "R4_direct_nonlinear_feasibility_check_d7": {
+      "description": "Projected gradient on the nonconvex Weyl-covariant d=7 seeds B_i >=0, Tr B_i=1/49, objective sum_{i!=j,Delta in {-1,0,1}^2} ||B_i U_Delta B_j U_Delta^*||_F^2; seeds: LP-moment covariance clipping + homogeneous Gaussian rounding (8 starts) and random PSD controls (4 starts).",
+      "best_residual_metric_overall": 6.493537922953697e-05,
+      "best_residual_by_tag": [
+        {
+          "tag": "lp_moment_seed_0",
+          "best_residual_metric": 8.682424025044335e-05,
+          "init_residual_metric": 8.682424025044335e-05
+        },
+        {
+          "tag": "lp_moment_seed_1",
+          "best_residual_metric": 0.00010276761369767925,
+          "init_residual_metric": 0.00010276761369767925
+        },
+        {
+          "tag": "lp_moment_seed_2",
+          "best_residual_metric": 9.348338364054713e-05,
+          "init_residual_metric": 9.348338364054713e-05
+        },
+        {
+          "tag": "lp_moment_seed_3",
+          "best_residual_metric": 8.766735862989233e-05,
+          "init_residual_metric": 8.996840927932127e-05
+        },
+        {
+          "tag": "lp_moment_seed_4",
+          "best_residual_metric": 0.0001116742346869302,
+          "init_residual_metric": 0.0001116742346869302
+        },
+        {
+          "tag": "lp_moment_seed_5",
+          "best_residual_metric": 0.00011827027060967062,
+          "init_residual_metric": 0.00011827027060967062
+        },
+        {
+          "tag": "lp_moment_seed_6",
+          "best_residual_metric": 0.00011034862580694959,
+          "init_residual_metric": 0.00011034862580694959
+        },
+        {
+          "tag": "lp_moment_seed_7",
+          "best_residual_metric": 8.687080372740273e-05,
+          "init_residual_metric": 8.687080372740273e-05
+        },
+        {
+          "tag": "random_seed_0",
+          "best_residual_metric": 7.214721832857546e-05,
+          "init_residual_metric": 7.3224131104258e-05
+        },
+        {
+          "tag": "random_seed_1",
+          "best_residual_metric": 6.797290181315144e-05,
+          "init_residual_metric": 6.797290181315144e-05
+        },
+        {
+          "tag": "random_seed_2",
+          "best_residual_metric": 6.767580875683864e-05,
+          "init_residual_metric": 6.767580875683864e-05
+        },
+        {
+          "tag": "random_seed_3",
+          "best_residual_metric": 6.493537922953697e-05,
+          "init_residual_metric": 6.493537922953697e-05
+        }
+      ],
+      "margin_lp": {
+        "t_star": 8.72249373660214e-06,
+        "status": "optimal"
+      },
+      "implication": "No survivor anywhere near 1e-12 (best 6.49e-5, random PSD control; LP-moment-seeded best 8.77e-5). Numerical local search only; no witness claim. Consistent with the d=7 Weyl-covariant LP no-go."
+    }
+  },
+  "gram_dual_receipts": [
+    {
+      "case": "prior_R2_m12",
+      "status": "infeasible",
+      "time_s": 24.47611904144287,
+      "n_duals": 9,
+      "psd_block_dual_min_eigs": [
+        {
+          "i": 0,
+          "min_eig": 3.534316978219198,
+          "max_eig": 1905.0716674238588
+        },
+        {
+          "i": 1,
+          "min_eig": 1.5558961998731504,
+          "max_eig": 345.14040202722197
+        }
+      ]
+    },
+    {
+      "case": "actual_scale_m11_r7_restricted_diag_upper",
+      "status": "infeasible",
+      "time_s": 38.68128776550293,
+      "n_duals": 32,
+      "psd_block_dual_min_eigs": [
+        {
+          "i": 0,
+          "min_eig": 68.02407363046632,
+          "max_eig": 1366.5383905086474
+        },
+        {
+          "i": 1,
+          "min_eig": 8.288055409566994,
+          "max_eig": 409.7233927156643
+        }
+      ]
+    },
+    {
+      "case": "actual_scale_m11_r7_valid_no_diag_upper",
+      "status": "optimal_inaccurate",
+      "time_s": 48.576950788497925,
+      "n_duals": 31,
+      "psd_block_dual_min_eigs": [
+        {
+          "i": 0,
+          "min_eig": 1.2516156122806981e-12,
+          "max_eig": 0.6569314651562346
+        },
+        {
+          "i": 1,
+          "min_eig": 1.249571594089982e-13,
+          "max_eig": 1.0642990508918655e-08
+        }
+      ]
+    }
+  ],
+  "files": {
+    "scripts": [
+      "lib_c7sq.py",
+      "make_summary.py",
+      "sdp_dual_receipts.py",
+      "sdp_gram_scan.py",
+      "sdp_valid_scan.py",
+      "weyl_nonlinear_check.py",
+      "weyl_shor_sdp.py",
+      "weyl_shor_threshold.py"
+    ],
+    "outputs": [
+      "sdp_dual_receipts.json",
+      "sdp_gram_scan.json",
+      "sdp_valid_scan.json",
+      "summary.json",
+      "weyl_nonlinear_check.json",
+      "weyl_shor_sdp.json",
+      "weyl_shor_threshold.json"
+    ]
+  },
+  "sha256": {
+    "scripts/lib_c7sq.py": "ffcb55745ec40248432ce982013bb9972c3b58179c203765a90bf4b75eda8288",
+    "scripts/sdp_gram_scan.py": "7933e73b6612864ddae367565ebd0af15d690a0e99729c4dd01d1641e46e09dd",
+    "scripts/sdp_valid_scan.py": "4cad0c36b433fb1b50756e53decf7f274b5d4ffae11ff810f55d01c036096102",
+    "scripts/weyl_shor_sdp.py": "fca1de4d14e210f05fe991fb45fc34efc6e41f7233e6f999177f9af55b5b51e2",
+    "scripts/weyl_shor_threshold.py": "d7f013d99cdafbaf4c8f147f48b093b4247f63d198e69eb84c844e94b2a05333",
+    "scripts/weyl_nonlinear_check.py": "258385d2ac8412cd0cb192adec86e522822b782f82ddfc3ec46fa47e16c63dad",
+    "scripts/sdp_dual_receipts.py": "0f38ae7191270d56cf42f1f0f4acf806410f365acde69700177cbe7a289c2922",
+    "outputs/sdp_gram_scan.json": "1e19a1dbf5b8e8b19dcb714454427323c71e658d83dc613ce43ab57fd46b9f76",
+    "outputs/sdp_valid_scan.json": "42c3f3c20d11caf3c97ede3f808f6f5a7bef373e36e232e395f80ffaf5da0264",
+    "outputs/weyl_shor_sdp.json": "0749065d6a236b640809d92fd30741fd3cd365e9fd0ef81b667f667b2c86d881",
+    "outputs/weyl_shor_threshold.json": "adc52d04c9751ba85ca1c82f2d2aaa3ef7d40c32687e9e0c84b94afd54a6b1c7",
+    "outputs/weyl_nonlinear_check.json": "ca9f270ce73e80abfc8eff4942d15782708f8c502158b9e376f7ed48d01cf001",
+    "outputs/sdp_dual_receipts.json": "f88229b2fdd7ad9f7cf33f7d0fa6c3d108ff8d330892214157ec1ba95dc78eae"
+  }
+}

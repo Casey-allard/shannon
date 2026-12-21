@@ -1,0 +1,87 @@
+{
+  "agent": "qd-p2-w02",
+  "pod": "pod2_vq_model_cert",
+  "assignment": "Independent FULL-SPACE rebuild of K_V (1080x1080) at round-1 SCS candidate and K_0 check",
+  "claim": "Independent full-space 1080x1080 rebuild at round-1 SCS candidate x_full=T@x_red (p=0.02040544716098619): K_V=[[L_H2,L_HVQ],[L_VQH,L_VQ2]] min eig -0.04262229747729354 (matches Pod1 full direct -0.042622297477293514 to ~3e-17; differs from Pod1 float32 reduced-block union -0.042622297525739636 by 4.84e-11); K_0=[[L_H2,L_HB0],[L_B0H,L_B0^2]] min eig -1.217865e-17 (PSD to roundoff; reported -1.6186e-17, diff 4.0e-18). At this diagnostic point valid K_V is violated (14 eigenvalues < -1e-6), K_0 is PSD to roundoff. Current Pod1 canonical model export hashes match VQ_MODEL_SHA256.json (18/18) and VQ tail rows equal -R_k (A=-R), b=0 (corrected sign). Diagnostic only: no certificate, no proof of infeasibility, no m=11 claim.",
+  "status": "diagnostic full-space rebuild complete; K_V min eig -0.04262229747729354 at SCS point; no certificate/CBD claim; alpha*(C7^2) remains {10,11}",
+  "best_residual": -0.04262229747729354,
+  "best_residual_semantics": "most negative full-space eigenvalue of K_V at round-1 SCS candidate; NOT a POVM/code residual and NOT a certificate",
+  "metrics": {
+    "full_K_V_shape": [
+      1080,
+      1080
+    ],
+    "full_K_V_min_eig": -0.04262229747729354,
+    "full_K_V_max_eig": 2.6737433987330452,
+    "full_K_V_n_eig_below_-1e-6": 14,
+    "full_K_V_min_eigvector_residual_fro": 1.9548694777371496e-15,
+    "full_K_V_min_eigvector_top540_fraction": 0.45352681847240023,
+    "full_K_V_trace": 76.57725479534317,
+    "full_K_V_matrix_sha256": "6f6fb3b439a409459de0614107e81f9f57657f4183d39f26c8825a480f938f06",
+    "full_K_0_shape": [
+      1080,
+      1080
+    ],
+    "full_K_0_min_eig": -1.217864620504799e-17,
+    "full_K_0_max_eig": 1.449895171987441,
+    "full_K_0_n_eig_below_-1e-6": 0,
+    "full_K_0_trace": 29.952871424290024,
+    "full_K_0_matrix_sha256": "2328283bf3676a8483d59e7b9dbf3030fe7fa4c2e8401601ea34aab17bf6925c",
+    "pod1_full_direct_KV_min_eig_vq_block_probe": -0.042622297477293514,
+    "pod1_reduced_union_min_eig_round1": -0.042622297525739636,
+    "pod1_reduced_union_min_eig_new_model": -0.042622297525739636,
+    "diff_full_KV_vs_round1_reduced_union": 4.844609435838976e-11,
+    "own_projection_union_min_eig": -0.04262229747729372,
+    "own_projection_vs_full_KV_spectrum_max_abs_err": 4.496403249731884e-15,
+    "full_KV_matches_own_projection_min_eig_abs_err": 1.8041124150158794e-16,
+    "pod1_reported_K0_min_eig": -1.6185921796222306e-17,
+    "diff_full_K0_vs_reported": 4.007275591174316e-18,
+    "x_full_shape": [
+      4957
+    ],
+    "x_full_p": 0.020405447160986193,
+    "model_manifest_files": 18,
+    "model_manifest_hash_mismatches": 0,
+    "model_tail_is_minus_R": true,
+    "model_tail_minus_minus_R_max_abs": 2.220446049250313e-16,
+    "model_manifest_VQ_full_Apsd_rowmajor_sha256": "51caee1a030490871b4ec1fd892a2e4b1ca75a5da9f2a5da871bfb83b199b2ad",
+    "full_KV_PSD_at_SCS": false,
+    "full_K0_PSD_at_SCS": true
+  },
+  "scripts": [
+    "scripts/finalize_submission.py",
+    "scripts/model_export_audit.py",
+    "scripts/rebuild_full_K.py"
+  ],
+  "outputs": [
+    "outputs/full_K_0.npz",
+    "outputs/full_K_V.npz",
+    "outputs/full_K_receipt.json",
+    "outputs/model_export_audit.json",
+    "outputs/model_export_audit.log",
+    "outputs/rebuild_full_K.log"
+  ],
+  "files": [
+    "README.md",
+    "outputs/full_K_0.npz",
+    "outputs/full_K_V.npz",
+    "outputs/full_K_receipt.json",
+    "outputs/model_export_audit.json",
+    "outputs/model_export_audit.log",
+    "outputs/rebuild_full_K.log",
+    "scripts/finalize_submission.py",
+    "scripts/model_export_audit.py",
+    "scripts/rebuild_full_K.py",
+    "submission.json"
+  ],
+  "notes": [
+    "x_full reconstructed as sparse T (reduction_map.npz, shape 4957x4378) @ scs_probe_x['x']; p=x[0]=0.02040544716098619.",
+    "K_V/K_0 assembled directly in full 1080x1080 word basis from x_full, without calling build_vq_blocks.py or its reduced R blocks as construction input. Prior w06 orbit/layout/old-moment functionals used only to decode parameter conventions.",
+    "T_V/E_V message counting derived by relabeling i->0: same msg: val0+(m-1)val3; diff msg: val1+val2+(m-2)val4; K=[[HH,HA],[HA^dag,AA]].",
+    "Full K_V min eig -0.04262229747729354 matches Pod1 vq_block_probe full direct -0.042622297477293514 to 3e-17 and our Q^T K_V Q projections union (-0.04262229747729372) to 2e-16.",
+    "Pod1 round1/current reduced blocks are stored float32; their evaluated union min eig -0.042622297525739636 differs from full double by 4.84e-11 (within the ~5e-11 tolerance; interface's 'exact match' mantissa claim is slightly overstated). No misindexing/validity mismatch.",
+    "K_0 min eig -1.217864620504799e-17 vs reported -1.6185921796222306e-17; both zero to machine precision.",
+    "Current canonical model manifest VQ_MODEL_SHA256.json: 18/18 exact hashes match, including corrected VQ_full_Apsd_rowmajor sha256 51caee1a030490871b4ec1fd892a2e4b1ca75a5da9f2a5da871bfb83b199b2ad; VQ tail rows = -R_k@x (max diff 2.22e-16), b_psd=0 on tail; corrected A=-R sign enforces valid K_V>=0. Old +R export/stale scs_vq_probe sign not used.",
+    "No certificate, no SDP solve, no primal code, no Farkas dual, no <1e-12 claim; SCS point is diagnostic and violates valid K_V."
+  ]
+}

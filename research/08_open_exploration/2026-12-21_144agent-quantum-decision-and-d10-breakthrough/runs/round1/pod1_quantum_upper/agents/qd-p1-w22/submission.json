@@ -1,0 +1,91 @@
+{
+  "agent": "qd-p1-w22",
+  "tree": "tree-a7e8c2de89848c9d",
+  "pod": "pod1_quantum_upper",
+  "task": "task-35 (Gap Lemma strip sub-track)",
+  "assignment": "Operator-algebraic proof attempt for the general Gap strip inequality Tr V_{P_a} <= 3 (general PSD effects in a C7 protocol): Naimark/uniform-H normal form, matrix-valued Fejer/Hales, SOS in effects, Clifford/Heisenberg-Weyl, dual SDP/rational PSD certificate.",
+  "status": "partial: rigorous reductions + new C7-covariant normal form + sharpness all d + exact obstructions; general strip inequality OPEN",
+  "status_scope": "No proof or counterexample of the general strip inequality Tr V_{P_a} <= 3; no rational/SOS/CLARABEL certificate; no alpha*(C7^2) <= 10 claim. Proved statements are the reductions and sharpness/obstruction lemmas in OPERATOR_PROOF.md. Numerical probe is inconclusive non-finding only.",
+  "proved": [
+    "Strip-local aggregation X_i^b=A_i^{(a,b)}+A_i^{(a+1,b)} with X_i^b X_j^{b'}=0 for i!=j, |b-b'|_cyc<=1 and Tr V_{P_a}=sum Tr X_i^b.",
+    "Range-projection trace reduction: X_i^b <= Q_i^b H Q_i^b and T <= Tr(H sum_{i,b} Q_i^b).",
+    "C7-covariant symmetrization: tilde X_i^b=(1/7) sum_t X_i^{b+t} tensor |t><t| on C^d tensor C^7, S tilde X_i^b S^-1=tilde X_i^{b+1}, orthogonality and T preserved, Tr H preserved; breaks simultaneous-diagonalizability assumption but leaves noncommutative seed operators.",
+    "Uniform H=I_d/d reduction T <= (1/d) sum_i dim V_i (same as prior R2-B), so SD: sum_i dim V_i <=3d is sufficient for local strip inequality under uniform H.",
+    "Sharpness: explicit 3-message construction for all d with C^d=U+Uperp, A at cols {0,3}, B at {1,2}, C at {4,6}, X sum per message = I_d, T=3d=3TrH; verified d=1..6."
+  ],
+  "obstructions": [
+    "Operator strengthening S=sum X_i^b <= 3H is FALSE: d=3 C7 orthogonal representation P_b=|u_b><u_b|, u_b=(a cos(6pi b/7),a sin(6pi b/7),c), a^2=1/(1+cos(pi/7)), c^2=cos(pi/7)/(1+cos(pi/7)); adjacent inner products zero; top eigenvalue of sum P_b is 7c^2=theta(C7)=3.317667207394095>3 while trace=7<=9.",
+    "Projection-sum operator bound sum_{i,b} Q_i^b <=3I is FALSE: explicit d=2, 4-message family with sum Q=diag(4,4)=4I_2; message spans dims [2,1,2,1], sum=6=3d (trace/dimension bound not violated).",
+    "Range-projection trace bound is too weak for general H: same family with H=I_2/2 gives T<=Tr(H sum Q)=4>3.",
+    "Individual Naimark dilations of message POVMs do not preserve cross-message orthogonality; no joint dilation/uniform-H normal form obtained."
+  ],
+  "open": [
+    "General strip inequality Tr V_{P_a}<=3 for noncommuting PSD effects (gap strip target).",
+    "Subspace dimension inequality SD: sum_i dim V_i<=3d for cyclic cross-orthogonal message range families (all m,d).",
+    "Weighted/trace dimension inequality for arbitrary non-uniform H without overcounting repeated same-message ranges.",
+    "Trace-valued matrix/SOS/Fejer certificate using per-message budgets; exact rational PSD dual certificate."
+  ],
+  "closed_assumption_breaks": {
+    "commuting_R2A": "C7-covariant symmetrization removes simultaneous diagonalizability but does not force commutativity; residual obstruction remains.",
+    "uniform_H_R2B": "Uniform H reduction (re-derived) still assumes H=I_d/d; no Naimark/joint dilation from arbitrary H established; uniform-H assumption remains unclosed.",
+    "one_projection_per_column_w10": "Does not lift naively to multi-message/multi-projection families; d=2 projection-sum counterexample and sharp all-d 3-message equality show the naive operator generalization fails.",
+    "closed_buckets": "Strictly quantum C7x2 Gap strip problem; no closed Bucket 1-37, POD1C, T4, circulant/Bragg, or unreduced degree-4 K-lift mechanism revived."
+  },
+  "scripts": [
+    "scripts/obstructions_check.py",
+    "scripts/probe_subspaces.py"
+  ],
+  "outputs": [
+    "outputs/obstructions_check.json",
+    "outputs/probe_subspaces.json",
+    "outputs/probe_followup.json"
+  ],
+  "files": [
+    "OPERATOR_PROOF.md",
+    "README.md",
+    "submission.json",
+    "scripts/obstructions_check.py",
+    "scripts/probe_subspaces.py",
+    "outputs/obstructions_check.json",
+    "outputs/probe_subspaces.json",
+    "outputs/probe_followup.json"
+  ],
+  "probe_summary": {
+    "script": "scripts/probe_subspaces.py",
+    "method": "Riemannian Stiefel-frame gradient descent minimizing sum ||F_a^dag F_b||_F^2 over forbidden pairs (i!=j, |b-b'|_cyc<=1); rank-1 active slots.",
+    "d3_m4": {
+      "trials": 12,
+      "feasible_loss_lt_1e-14": 0,
+      "min_loss": 4.64067229500693e-09,
+      "followup_trial5": {
+        "best_loss": 1.3932501901406147e-18,
+        "span_dims": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "sum_dim_V_i": 7,
+        "3d": 9,
+        "status": "feasible, not a violation of SD"
+      }
+    },
+    "d3_m5": {
+      "trials": 0,
+      "note": "light time budget exhausted before trials"
+    },
+    "d4_m4": {
+      "trials": 0,
+      "note": "light time budget exhausted before trials"
+    },
+    "status": "tiny numerical non-finding only; not a proof of SD or strip inequality."
+  },
+  "theta_context": "theta(strip)=theta(C7)=3.317667... >3 (prior w10); new exact realization: top eigenvalue of sum_b P_b for the d=3 C7 orthogonal representation equals theta(C7). Hence operator-norm/theta-level upper bounds cannot prove Tr V_P<=3; a proof must be a trace inequality exploiting the per-message budget.",
+  "falsifier": {
+    "strip_inequality": "Explicit strip-local PSD effect family with H, sum_b X_i^b<=H, X_i^b X_j^{b'}=0 on edges, and sum Tr X_i^b>3 Tr H; or explicit cyclic range family with sum_i dim V_i>3d (uniform H). None found.",
+    "proved_reductions": "A counterexample to the range-projection inequality X_i^b<=Q_i^b H Q_i^b or to the C7-covariant symmmetrization identity; both are proved algebraically.",
+    "single_message_saturated": "At most 3 messages can satisfy M_i=H if a sharp weighted projection/trace bound holds; no violation known."
+  },
+  "environment": "CUDA_VISIBLE_DEVICES='' ; /opt/homebrew/opt/python@3.15/bin/python3 -B -W error ; OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 ; no git/installs/GPU ; no __pycache__/.pyc/binaries left.",
+  "notes": "Written under runs/round1/pod1_quantum_upper/agents/qd-p1-w22/ only. Prior lower/quantum campaign and master obstruction map read-only. Deliverables finalized after harness restart; probe outputs from saved run; light checks rerun successfully."
+}

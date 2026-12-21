@@ -1,0 +1,56 @@
+{
+  "agent": "qd-p4-w20",
+  "parent_pod": "qd-pod4",
+  "assignment": "Tensor rank / partition rank / group-tensor approach on C7^3: construct group tensors f(x+y+z) on (Z/7)^d, compute exact F_p tensor/partition/slice ranks and derived bounds, compare to closed CLP single-copy results, theta(C7)^3=36.517666 and alpha(C7^3)=33.",
+  "mechanism": "Additive group tensors T_f(x,y,z)=f(x+y+z) over F_p on G=(Z/7)^d, d=1,2,3. Exact F_p rank of the circulant C_f[x,s]=f(x+s) equals the exact F_p rank of every mode flattening. In splitting characteristic p=1 mod 7 (F_29,F_43) Fourier diagonalisation makes tensor rank = slice rank = partition rank = Fourier support size, independently checked. In characteristic 7 (non-semisimple) only the exact flattening rank is recorded. A structural theorem plus exhaustive machine check for d=1,2,3 shows no nonzero group tensor is weakly fitting for C7^d.",
+  "closed_buckets_screened": [8, 11, 14, 16, 30],
+  "assumption_broken": "None. The screened new assumptions were (i) weak-fitting without tree-fitting in the sense of prior gen-2 wsr/wpr, and (ii) an asymmetric/multi-copy group-tensor rank lift. (i) is impossible for every nonzero group tensor f(x+y+z) on (Z/7)^d (independent triple u-a,u,u+a with a=2e_i has sum 3u, forcing a forbidden nonzero entry whenever the diagonal f(3u) is nonzero). (ii) does not materialise: in splitting characteristics all ranks equal the single-copy Fourier support (=rank(C_f)); in characteristic 7 the group tensor only reproduces the already-closed single-copy flattening/CLP data (Bucket 11: D<=9 infeasible, D=10 first feasible, rate 7.0).",
+  "verdict": "KILL (honest negative) for the direct group-tensor upper-bound route on C7^3. Exact rank computations and structural no-go are complete. No genuinely new multi-copy/asymmetric bound arises; no bound below theta^3=36.517666 or alpha=33; no corridor move.",
+  "key_numbers": {
+    "G_order_d1_d2_d3": [7, 49, 343],
+    "exact_Fp_flattening_rank_delta0": "7^d over every tested p in {2,3,5,7,11,29,43}: d=1 -> 7, d=2 -> 49, d=3 -> 343",
+    "exact_Fp_flattening_rank_box_indicator": {
+      "d1": {"2": 7, "3": 6, "5": 7, "7": 7, "11": 7, "29": 7, "43": 7},
+      "d2": {"2": 49, "3": 36, "5": 49, "7": 49, "11": 49, "29": 49, "43": 49},
+      "d3": {"2": 343, "3": 216, "5": 343, "7": 343, "11": 343, "29": 343, "43": 343}
+    },
+    "exact_Fp_flattening_rank_complement_box": {
+      "d1": {"2": 6, "3": 7, "5": 7, "7": 7, "11": 7, "29": 7, "43": 7},
+      "d2": {"2": 48, "3": 37, "5": 48, "7": 49, "11": 49, "29": 49, "43": 49},
+      "d3": {"2": 342, "3": 217, "5": 343, "7": 343, "11": 343, "29": 343, "43": 343}
+    },
+    "splitting_field_exact_rank_equals_fourier_support": "asserted equal for all 12 (d,f) cases at p=29 and p=43: tensor rank = slice rank = partition rank = rank(C_f)",
+    "char3_box_fourier_support": "6^d (6, 36, 216 for d=1,2,3)",
+    "weak_fitting_nogo_triples_checked": {"d1": 7, "d2": 98, "d3": 1029},
+    "weak_fitting_nogo_violations": {"d1": 0, "d2": 0, "d3": 0},
+    "theta_C7": 3.3176672073940954,
+    "theta_C7_cubed": 36.517661,
+    "alpha_C7_cubed": 33,
+    "fractional_Haemers_C7_cubed_floor": 42.875,
+    "derived_bound_on_alpha_from_group_tensors": "none (family is not weakly fitting; closed fitting class already gives pr >= 42.875 > theta^3 > 33)"
+  },
+  "calibration": {
+    "no_new_spectral_point_or_bound_claimed": "W32.3/C5/G27 calibration gates are not triggered because this seat proves a kill and asserts no upper bound on Theta(C7).",
+    "independent_checks_passed": [
+      "Fourier support count in F_29 and F_43 equals modular Gaussian rank for all 12 (d,f) cases (PASS assertion in script)",
+      "anchors delta0 ranks equal 7, 49, 343 over F_7 for d=1,2,3",
+      "weak-fitting no-go triple count zero violations for d=1,2,3",
+      "rank decisions use pure integer / modular arithmetic; no float tolerance"
+    ],
+    "caveat": "F_p tensor rank over non-splitting base fields p=2,3,5,11 is only bounded below exactly by the flattening/Fourier rank; exact three-rank equality is proved for splitting p=1 mod 7 (F_29,F_43) and over algebraic closures. Characteristic 7 is non-semisimple and only flattening ranks are reported."
+  },
+  "evidence_files": [
+    "group_tensor_ranks.py",
+    "group_tensor_ranks.out",
+    "group_tensor_ranks.json",
+    "group_tensor_ranks.err",
+    "README.md",
+    "submission.json"
+  ],
+  "limitations": [
+    "No inequality of the form alpha(C7^3) <= rank(T_f) can be invoked for these group tensors because they are not weakly fitting; the no-go is exact, not numerical.",
+    "Exact tensor/slice/partition rank equalities are certified in splitting characteristic (p=1 mod 7) and over algebraic closures; over non-splitting F_p only the exact flattening rank and the lower bound are certified.",
+    "Characteristic-7 computations record the exact modular flattening rank only; they are not claimed as exact tensor/slice/partition ranks.",
+    "No new corridor move or upper bound on Theta(C7) is claimed."
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "agent": "qd-p4-w08",
+  "task_id": "task-44",
+  "round": 2,
+  "assignment": "Independent high-precision / scaled conic solve attempt for the V_Q-strengthened SDP (CLARABEL settings, equilibration/scaling, alternative formulation if needed); report convergence/residuals/PSD eigs and whether a certified value or only a diagnostic is obtained.",
+  "status": "no_certified_value_solver_not_converged_plus_sign_audit_finding",
+  "mechanism": "Independent sign audit of the exported V_Q PSD rows at the Round-1 no-VQ SCS candidate; verified correction after Pod1 re-export; single corrected-sign Clarabel 0.11.1 direct conic solve probe on the reduced 4208-variable model with default equilibration and chordal decomposition.",
+  "assumption_broken": "None; no bound proved. Critical audit correction: the pre-fix exported V_Q rows had the reversed conic sign (effective constraint K_V(x) <= 0 instead of >= 0); Pod1 re-exported at 11:23 UTC and we verified VQ block0 == -R0 exactly.",
+  "honest_verdict": "No certified value and no converged diagnostic. The corrected-sign Clarabel attempt completed model setup and chordal decomposition (32 PSD cones -> 105 -> 88 after merge; 9381 variables, 34489 constraints, nnz(A)=6,821,868) but logged zero iterations before an external 150 s timeout killed it. No p value, residuals, or PSD eigenvalues of a solution were obtained. Separately we found and numerically verified a sign error in the pre-fix V_Q export: VQ rows were +R_k = +svec(K_V(x)) while old rows use A=-R, so b-Ax = -K_V(x); at the Round-1 old SCS x the exported VQ blocks gave min eig -2.67374339009893 instead of the intended R x min eig -0.042622297525739775. Pod1 re-export was verified (block0 vs -R0 maxdiff 0.0). The valid V_Q strengthened SDP therefore remains unassessed by this seat and m=11 remains open.",
+  "closed_buckets_screened": [],
+  "key_numbers": {
+    "clarabel_version": "0.11.1",
+    "reduced_variables_official_T": 4208,
+    "clarabel_reported_variables": 9381,
+    "clarabel_reported_constraints": 34489,
+    "nnz_A": 6821868,
+    "psd_cones_initial": 32,
+    "psd_cones_decomposable": 27,
+    "psd_cones_after_decomposition": 105,
+    "psd_cones_after_merge": 88,
+    "iterations_completed": 0,
+    "external_timeout_s": 150,
+    "clarabel_time_limit_setting_s": 30,
+    "max_iter_setting": 5,
+    "equilibrate_enable": true,
+    "equilibrate_min_scale": 0.0001,
+    "equilibrate_max_scale": 10000.0,
+    "chordal_decomposition_enable": true,
+    "tol_feas": 1e-08,
+    "p_value": null,
+    "objective": null,
+    "duality_gap": null,
+    "primal_residual": null,
+    "dual_residual": null,
+    "min_psd_eig_solution": null,
+    "pre_fix_vq_block0_vs_plus_R0_maxdiff": 0.0,
+    "pre_fix_vq_block0_vs_minus_R0_maxdiff": 1400.8226318359375,
+    "post_fix_vq_block0_vs_minus_R0_maxdiff": 0.0,
+    "vq_export_min_eig_at_old_SCS_x_reversed_cone": -2.67374339009893,
+    "intended_KV_min_eig_at_old_SCS_x": -0.042622297525739775,
+    "old_blocks_min_eig_at_old_SCS_x": -5.3e-05,
+    "post_fix_sha256_prefix_full_rowmajor": "51caee1a03049087",
+    "post_fix_sha256_prefix_full_colmajor": "cd68fa434fcf1784",
+    "post_fix_sha256_prefix_red_colmajor": "5fcc30dcbfdb02d1",
+    "independent_Aaug_rank": 746,
+    "independent_Aaug_nullspace_free_vars": 4211,
+    "independent_Aaug_nullspace_nnz": 16962
+  },
+  "calibration": {
+    "sign_check_at_old_SCS_x": {
+      "old_22_blocks_b_minus_Ax_min_eig_approx": -5.3e-05,
+      "vq_blocks_b_minus_Ax_min_eig_as_pre_fix_export": -2.67374339009893,
+      "vq_blocks_Rx_min_eig_intended": -0.042622297525739775,
+      "matches_round1_vq_build3_log": -0.042622297525739636,
+      "comment": "pre-fix export enforced -K_V(x)>=0; R x=svec(K_V(x)) positive sign per _svec_rows_complex_psd."
+    },
+    "post_fix_export_check": {
+      "block0_vs_minus_R0_maxdiff": 0.0,
+      "sha256_prefixes_match_lead_message": true
+    },
+    "solver_probe": {
+      "run": "solve_clarabel.py --sign correct --prescale none --equil 1 --time-limit 30 --max-iter 5 --tag probe_correct_30s",
+      "clarabel_setup_completed": true,
+      "chordal_decomposition_completed": true,
+      "iterations_logged": 0,
+      "exit_code_of_wrapped_process": 124,
+      "status": "killed by external timeout; no solver status returned"
+    },
+    "tests_not_run": ["prescaled/Ruiz variants", "equilibration variants", "chordal-off", "dual formulation", "SCS on corrected sign", "rational Farkas"],
+    "model_integrity": "official 4208-var T eliminates all 793 equalities exactly; reduced Apsd colmajor = full colmajor @ T (max diff 0); rowmajor permuted to colmajor equals colmajor (max diff 0)."
+  },
+  "evidence_files": [
+    "README.md",
+    "submission.json",
+    "scripts/build_vq_model.py",
+    "scripts/solve_clarabel.py",
+    "scripts/audit_sign.py",
+    "outputs/sign_audit.json",
+    "outputs/vq_model_meta.json",
+    "outputs/build_vq_model.log",
+    "outputs/audit_sign_after_refix.log",
+    "outputs/clarabel_probe_correct_30s.log",
+    "outputs/Aaug_nullspace_S.npz",
+    "outputs/vq_model.npz"
+  ],
+  "limitations": [
+    "No certified value and no converged diagnostic: the single corrected-sign Clarabel probe was killed at 150 s with zero iterations; p, residuals and solution PSD eigenvalues are null.",
+    "Only default-equilibration unscaled probe was executed; prescaled/Ruiz/alternative formulations and SCS corrected-sign reruns were not run before finalize.",
+    "The sign finding is verified at the block level and by SHA-256 prefix against Pod1 re-export; the corrected model was not solved by us.",
+    "Any conclusion about alpha*(C7^2) in {10,11} remains open; the valid V_Q strengthening is unassessed numerically in this seat."
+  ],
+  "timeline_refs": {
+    "tree": "tree-a7e8c2de89848c9d",
+    "parent": "qd-pod4",
+    "note": "task-44 assigned in Round-2 reallocation message"
+  }
+}

@@ -1,0 +1,107 @@
+==============================================================================
+qd-p4-w03 ROUND-2: V_Q GRAM LOCALIZER BLOCK VALIDATION (CORRECTED EXPORT)
+==============================================================================
+
+[1] Corrected model hash manifest verification
+    manifest exported_utc=2026-12-21T16:23:35Z; sign_convention=PSD rows A=-R with R x = svec(B(x)); slack b-Ax=+svec(B(x)). VQ rows corrected to -R (initial export had +R; erratum).
+    files verified: 18/18 exact sha256+bytes matches
+    Round1 vq_blocks.npz sha256 == Round2 VQ_blocks_rowmajor.npz: True (b05bd57f3080333d...)
+
+[2] Block dimensions, 13,552 rows, -R sign and row/column-major assembly
+    blocks=10; total rows=13552 (meta total_rows=13552); all row-count/dim checks=True
+    Apsd rowmajor shape=(33048, 4957) nnz=3463538; Apsd colmajor shape=(33048, 4957) nnz=3463538
+    VQ tail rows == -Rstack exactly: max|tail+R|=0; max|tail-R|=1.4e+03 (sign corrected to A=-R: True); b_psd VQ tail all zero: True
+    colmajor == rowmajor[perm]: True (maxdiff=0); perm is permutation: True
+    VQ tail perm is exactly per-block column-major ordering: True
+    reduced rowmajor VQ tail == full VQ tail @ T: maxdiff=0; red colmajor == red rowmajor[perm] (tail): maxdiff=0
+
+[3] Exact realified-Hermitian svec structure, duplicate/zero rows, row-rank ceiling
+    total structural rows checked: 13552
+    A1_triv: d=84, nc=42; A-dup rows 903/903 (maxdiff 0.00e+00); top-right diag zero rows 28/42 (maxabs 5.02e-15); B-neg pairs 687/861 (maxsum 5.02e-15); redundant=1806, effective nc^2=1764
+    A1_std: d=40, nc=20; A-dup rows 210/210 (maxdiff 0.00e+00); top-right diag zero rows 12/20 (maxabs 5.02e-15); B-neg pairs 148/190 (maxsum 6.28e-16); redundant=420, effective nc^2=400
+    A2_triv: d=24, nc=12; A-dup rows 78/78 (maxdiff 0.00e+00); top-right diag zero rows 8/12 (maxabs 1.67e-30); B-neg pairs 53/66 (maxsum 5.02e-15); redundant=156, effective nc^2=144
+    A2_std: d=12, nc=6; A-dup rows 21/21 (maxdiff 0.00e+00); top-right diag zero rows 4/6 (maxabs 1.39e-31); B-neg pairs 12/15 (maxsum 7.63e-32); redundant=42, effective nc^2=36
+    B1_triv: d=48, nc=24; A-dup rows 300/300 (maxdiff 0.00e+00); top-right diag zero rows 16/24 (maxabs 2.01e-14); B-neg pairs 217/276 (maxsum 5.02e-15); redundant=600, effective nc^2=576
+    B1_std: d=24, nc=12; A-dup rows 78/78 (maxdiff 0.00e+00); top-right diag zero rows 7/12 (maxabs 5.02e-15); B-neg pairs 52/66 (maxsum 2.45e-18); redundant=156, effective nc^2=144
+    B2_triv: d=48, nc=24; A-dup rows 300/300 (maxdiff 0.00e+00); top-right diag zero rows 14/24 (maxabs 2.01e-14); B-neg pairs 212/276 (maxsum 5.02e-15); redundant=600, effective nc^2=576
+    B2_std: d=24, nc=12; A-dup rows 78/78 (maxdiff 0.00e+00); top-right diag zero rows 7/12 (maxabs 2.51e-15); B-neg pairs 52/66 (maxsum 7.85e-17); redundant=156, effective nc^2=144
+    E_triv: d=96, nc=48; A-dup rows 1176/1176 (maxdiff 0.00e+00); top-right diag zero rows 29/48 (maxabs 1.00e-14); B-neg pairs 905/1128 (maxsum 5.02e-15); redundant=2352, effective nc^2=2304
+    E_std: d=48, nc=24; A-dup rows 300/300 (maxdiff 0.00e+00); top-right diag zero rows 16/24 (maxabs 2.51e-15); B-neg pairs 222/276 (maxsum 6.97e-31); redundant=600, effective nc^2=576
+    all 13,552 rows hashed: unique=8112, duplicate rows beyond first=5440, duplicate groups=3481, max group size=1752
+    whole-matrix exact-zero rows per block: [504, 102, 40, 10, 154, 37, 148, 37, 587, 148] (sum=1767)
+    whole-block coefficient arrays: distinct=True; all-zero blocks=[False, False, False, False, False, False, False, False, False, False]
+
+[4] Block evaluation at candidates (float64 eigenvalues of float32-exported R)
+  candidate zero_feasible: p=x[0]=np.float64(0.0)
+    A1_triv: min_eig=+0.000000000000000e+00 max_eig=+0.000000000000000e+00 nneg<-1e-6=0 nneg<-1e-10=0 numrank(|e|>1e-8)=0/42 herm_err=0.00e+00 realif_err=0.00e+00
+    A1_std: min_eig=+0.000000000000000e+00 max_eig=+0.000000000000000e+00 nneg<-1e-6=0 nneg<-1e-10=0 numrank(|e|>1e-8)=0/20 herm_err=0.00e+00 realif_err=0.00e+00
+    A2_triv: min_eig=+0.000000000000000e+00 max_eig=+0.000000000000000e+00 nneg<-1e-6=0 nneg<-1e-10=0 numrank(|e|>1e-8)=0/12 herm_err=0.00e+00 realif_err=0.00e+00
+    A2_std: min_eig=+0.000000000000000e+00 max_eig=+0.000000000000000e+00 nneg<-1e-6=0 nneg<-1e-10=0 numrank(|e|>1e-8)=0/6 herm_err=0.00e+00 realif_err=0.00e+00
+    B1_triv: min_eig=+0.000000000000000e+00 max_eig=+0.000000000000000e+00 nneg<-1e-6=0 nneg<-1e-10=0 numrank(|e|>1e-8)=0/24 herm_err=0.00e+00 realif_err=0.00e+00
+    B1_std: min_eig=+0.000000000000000e+00 max_eig=+0.000000000000000e+00 nneg<-1e-6=0 nneg<-1e-10=0 numrank(|e|>1e-8)=0/12 herm_err=0.00e+00 realif_err=0.00e+00
+    B2_triv: min_eig=+0.000000000000000e+00 max_eig=+0.000000000000000e+00 nneg<-1e-6=0 nneg<-1e-10=0 numrank(|e|>1e-8)=0/24 herm_err=0.00e+00 realif_err=0.00e+00
+    B2_std: min_eig=+0.000000000000000e+00 max_eig=+0.000000000000000e+00 nneg<-1e-6=0 nneg<-1e-10=0 numrank(|e|>1e-8)=0/12 herm_err=0.00e+00 realif_err=0.00e+00
+    E_triv: min_eig=+0.000000000000000e+00 max_eig=+0.000000000000000e+00 nneg<-1e-6=0 nneg<-1e-10=0 numrank(|e|>1e-8)=0/48 herm_err=0.00e+00 realif_err=0.00e+00
+    E_std: min_eig=+0.000000000000000e+00 max_eig=+0.000000000000000e+00 nneg<-1e-6=0 nneg<-1e-10=0 numrank(|e|>1e-8)=0/24 herm_err=0.00e+00 realif_err=0.00e+00
+    union min eig = 0.0; indefinite blocks (<-1e-8) = 0
+  candidate round1_scs_candidate: p=x[0]=np.float64(0.020405447160986193)
+    A1_triv: min_eig=-4.262229752573979e-02 max_eig=+2.673743390098930e+00 nneg<-1e-6=3 nneg<-1e-10=3 numrank(|e|>1e-8)=42/42 herm_err=0.00e+00 realif_err=5.55e-17
+    A1_std: min_eig=+7.414197250899231e-03 max_eig=+8.222073850205045e-01 nneg<-1e-6=0 nneg<-1e-10=0 numrank(|e|>1e-8)=20/20 herm_err=0.00e+00 realif_err=1.73e-18
+    A2_triv: min_eig=-9.240043531082019e-03 max_eig=+9.186861027238503e-02 nneg<-1e-6=2 nneg<-1e-10=2 numrank(|e|>1e-8)=12/12 herm_err=0.00e+00 realif_err=3.47e-18
+    A2_std: min_eig=+2.806984529018625e-03 max_eig=+9.186861085964791e-02 nneg<-1e-6=0 nneg<-1e-10=0 numrank(|e|>1e-8)=6/6 herm_err=0.00e+00 realif_err=8.67e-19
+    B1_triv: min_eig=-8.944199722809890e-04 max_eig=+1.563406932071016e-01 nneg<-1e-6=1 nneg<-1e-10=1 numrank(|e|>1e-8)=24/24 herm_err=0.00e+00 realif_err=5.20e-18
+    B1_std: min_eig=+6.530236992704836e-03 max_eig=+1.563406932659457e-01 nneg<-1e-6=0 nneg<-1e-10=0 numrank(|e|>1e-8)=12/12 herm_err=0.00e+00 realif_err=3.47e-18
+    B2_triv: min_eig=-9.780975114572772e-04 max_eig=+2.081187519350394e-01 nneg<-1e-6=2 nneg<-1e-10=2 numrank(|e|>1e-8)=24/24 herm_err=0.00e+00 realif_err=6.94e-18
+    B2_std: min_eig=+1.895366750040725e-03 max_eig=+2.081187521101890e-01 nneg<-1e-6=0 nneg<-1e-10=0 numrank(|e|>1e-8)=12/12 herm_err=0.00e+00 realif_err=6.94e-18
+    E_triv: min_eig=-1.195347286184523e-03 max_eig=+2.681313828752221e-01 nneg<-1e-6=3 nneg<-1e-10=3 numrank(|e|>1e-8)=48/48 herm_err=0.00e+00 realif_err=6.94e-18
+    E_std: min_eig=+4.163896282114124e-03 max_eig=+2.681313829665662e-01 nneg<-1e-6=0 nneg<-1e-10=0 numrank(|e|>1e-8)=24/24 herm_err=0.00e+00 realif_err=6.94e-18
+    union min eig = -0.04262229752573979; indefinite blocks (<-1e-8) = 5
+  candidate withdrawn_invalid_sign_scs_x: p=x[0]=np.float64(0.00016973879645575465)
+    A1_triv: min_eig=-2.126492519015342e-06 max_eig=+5.772807099094754e-06 nneg<-1e-6=1 nneg<-1e-10=1 numrank(|e|>1e-8)=2/42 herm_err=0.00e+00 realif_err=7.27e-26
+    A1_std: min_eig=-2.458071159337622e-14 max_eig=+2.115381756080587e-14 nneg<-1e-6=0 nneg<-1e-10=0 numrank(|e|>1e-8)=0/20 herm_err=0.00e+00 realif_err=2.10e-31
+    A2_triv: min_eig=-1.587424022549427e-14 max_eig=+2.599213410530021e-14 nneg<-1e-6=0 nneg<-1e-10=0 numrank(|e|>1e-8)=0/12 herm_err=0.00e+00 realif_err=5.92e-31
+    A2_std: min_eig=-1.587424014974245e-14 max_eig=+2.955758113848666e-16 nneg<-1e-6=0 nneg<-1e-10=0 numrank(|e|>1e-8)=0/6 herm_err=0.00e+00 realif_err=9.86e-32
+    B1_triv: min_eig=-3.686949718422678e-14 max_eig=+1.599146866306577e-13 nneg<-1e-6=0 nneg<-1e-10=0 numrank(|e|>1e-8)=0/24 herm_err=0.00e+00 realif_err=1.58e-30
+    B1_std: min_eig=-3.686949857600661e-14 max_eig=+6.260570657929766e-15 nneg<-1e-6=0 nneg<-1e-10=0 numrank(|e|>1e-8)=0/12 herm_err=0.00e+00 realif_err=1.48e-31
+    B2_triv: min_eig=-9.424136254057397e-14 max_eig=+5.559650725067761e-14 nneg<-1e-6=0 nneg<-1e-10=0 numrank(|e|>1e-8)=0/24 herm_err=0.00e+00 realif_err=7.89e-31
+    B2_std: min_eig=-1.591689800465363e-14 max_eig=+6.668746841100040e-15 nneg<-1e-6=0 nneg<-1e-10=0 numrank(|e|>1e-8)=0/12 herm_err=0.00e+00 realif_err=4.93e-31
+    E_triv: min_eig=-1.334943221061214e-13 max_eig=+7.336642850341398e-14 nneg<-1e-6=0 nneg<-1e-10=0 numrank(|e|>1e-8)=0/48 herm_err=0.00e+00 realif_err=3.16e-30
+    E_std: min_eig=-1.655719060534145e-14 max_eig=+3.437785430995534e-14 nneg<-1e-6=0 nneg<-1e-10=0 numrank(|e|>1e-8)=0/24 herm_err=0.00e+00 realif_err=6.41e-31
+    union min eig = -2.1264925190153423e-06; indefinite blocks (<-1e-8) = 1
+
+[5] Independent full-space 1080x1080 K_V(x) reconstruction at Round-1 SCS candidate
+  round1_scs_candidate: K_V shape (1080, 1080); herm_err(before sym)=0.000e+00; min_eig=-0.042622297477293514; max_eig=2.6737433987330474; nneg<-1e-6=14; numrank(|e|>1e-8)=1080/1080
+    compressions: L_H2 min=+6.249611e-03, L_VQ2 min=+2.589349e-03, L_RQ2 min=-7.508609e-02
+  withdrawn_invalid_sign_scs_x: K_V shape (1080, 1080); herm_err(before sym)=0.000e+00; min_eig=-2.126492592242528e-06; max_eig=5.772807172321944e-06; nneg<-1e-6=1; numrank(|e|>1e-8)=2/1080
+    compressions: L_H2 min=-9.154751e-14, L_VQ2 min=-1.584832e-07, L_RQ2 min=-3.186792e-06
+    ROUND-1 candidate comparison: union(reduced float32 R) min=-0.04262229752573979; direct(float64) min=-0.042622297477293514; diff union-direct=-4.844627e-11 (abs 4.844627e-11, rel 4.845e-11)
+    => agrees to ~1e-9 relative / 8-9 significant decimals; NOT an exact bitwise match in the last digits. The interface line quoting direct = -0.042622297525739636 is the float32-reduced value; independent float64 direct eval gives -0.042622297477293514. Both violate PSD by 4.26e-2.
+
+[6] Trace / scalar operator-inequality evaluation at candidates
+  zero_feasible: p=0; tauH=0, tauVQ=0, tauRQ=0
+    tauH2=0, tauHVQ=0, tauVQ2=0, tauRQ2=0
+    2x2 principal det=0, min_eig=0, Schur margin=None
+    inequalities (valid protocol expectations): tauH2>=0 True, tauH2<=tauH True, tauVQ2>=0 True, det>=0 True, tauRQ2>=0 True, tauVQ<=tauH True
+  round1_scs_candidate: p=0.020405447161; tauH=0.999867, tauVQ=0.89784, tauRQ=0.102027
+    tauH2=0.999743621, tauHVQ=0.897728966, tauVQ2=0.897161556, tauRQ2=0.101447246
+    2x2 principal det=0.0910142, min_eig=0.0492596, Schur margin=0.0910376
+    inequalities (valid protocol expectations): tauH2>=0 True, tauH2<=tauH True, tauVQ2>=0 True, det>=0 True, tauRQ2>=0 True, tauVQ<=tauH True
+  withdrawn_invalid_sign_scs_x: p=0.000169738796456; tauH=0.0083172, tauVQ=0.00746851, tauRQ=0.000848694
+    tauH2=3.80479776e-06, tauHVQ=3.41655309e-06, tauVQ2=-1.58483134e-07, tauRQ2=-3.18679156e-06
+    2x2 principal det=-1.22758e-11, min_eig=-2.12649e-06, Schur margin=-3.22641e-06
+    inequalities (valid protocol expectations): tauH2>=0 True, tauH2<=tauH True, tauVQ2>=0 False, det>=0 False, tauRQ2>=0 False, tauVQ<=tauH True
+
+[7] Corrected conic model at x=0 (PSD-by-construction / zero blocks)
+    x=0: max|Aeq x|=0.0; min b_psd=-0.0; min b_ineq=0.0; all 10 VQ matrices zero: True
+
+[8] VERDICT / critical-invalidity assessment
+    VALID_BLOCKS (no critical invalidity found)
+    Findings: (a) all 18 manifest hashes match corrected export; A=-R sign verified exactly on all 13,552 VQ rows;
+    (b) 10 blocks/13,552 svec rows have realified-Hermitian structure: A top-left/bottom-right duplicate rows bitwise exact; near-zero top-right diagonal and B-antisymmetry within <=2e-14 float32 roundoff (NOT bitwise exact zero); structural duplicate/zero rows quantified;
+    (c) at the Round-1 SCS candidate K_V is indefinite (min eig ~ -0.0426; 5 trivial-sector blocks indefinite, 5 standard-sector blocks positive), so that point violates the valid V_Q constraint;
+    (d) direct 1080x1080 float64 min eig -0.042622297477293514 vs reduced union -0.042622297525739636 (|diff| 4.845e-11; 1e-9 relative) -- agreement to ~9 digits, not last-digit exact; no index/scale error;
+    (e) at the withdrawn invalid-sign SCS point the VQ matrices are not PSD (scalar tauVQ2 and 2x2 determinant negative); it is NOT evidence for the corrected model;
+    (f) x=0 is exact feasible with all VQ blocks zero; no nontrivial feasible point was on disk to factor a nonzero PSD Gram matrix.
+
+WROTE /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod4_vq_certification/agents/qd-p4-w03/outputs/validate_vq_results.json
+WROTE /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod4_vq_certification/agents/qd-p4-w03/outputs/validate_vq_log.txt

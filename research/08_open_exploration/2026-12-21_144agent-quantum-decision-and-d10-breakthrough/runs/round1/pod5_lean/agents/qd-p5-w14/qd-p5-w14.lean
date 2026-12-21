@@ -1,0 +1,691 @@
+import Init
+import Init.Omega
+
+/-!
+# `qd-p5-w14` — exact rational PSD certificates via LDL^T factorization
+
+Standalone Lean 4.32.2 module (`Init` only, no Mathlib, no `Finset`).
+Pod 5, Round 1, of the 2026-12-21 quantum-decision / d10 campaign.
+
+For a rational symmetric matrix `A : Fin n → Fin n → Rat`, `PSD A` means
+`A` is symmetric and `x^T A x ≥ 0` for every rational vector `x`.
+`psd_of_ldl` proves that any rational LDL^T factorization
+`A i j = Σ_k L i k * D k * L j k` with lower-triangular `L` and
+nonnegative diagonal `D` makes `A` PSD, via the exact algebraic identity
+`x^T A x = Σ_k D k * (Σ_i L i k * x i)^2`.
+
+The module also proves the PSD closure basics: zero, nonnegative diagonal,
+sum, and congruence `B^T A B`, plus a concrete rational Cholesky example
+checked by the kernel (`decide` / `rfl`).
+-/
+
+namespace Pod5
+
+/-! ## List-based finite sums
+
+`Init` has no `Finset`; finite sums over `Fin n` are implemented as
+`List` sums over `List.finRange n`.  The generic `lsum` API below is
+proved by `List` induction.
+-/
+
+/-- Sum of `f` over a list `l`, with values in `Rat`. -/
+def lsum {α : Type} (l : List α) (f : α → Rat) : Rat :=
+  (l.map f).sum
+
+theorem lsum_nil {α : Type} (f : α → Rat) : lsum [] f = 0 := rfl
+
+theorem lsum_cons {α : Type} (a : α) (l : List α) (f : α → Rat) :
+    lsum (a :: l) f = f a + lsum l f := by
+  rw [lsum, List.map_cons, List.sum_cons]
+  rfl
+
+theorem lsum_congr {α : Type} (l : List α) {f g : α → Rat}
+    (h : ∀ a, f a = g a) : lsum l f = lsum l g := by
+  induction l with
+  | nil => rfl
+  | cons a t ih => rw [lsum_cons, lsum_cons, h a, ih]
+
+theorem lsum_zero {α : Type} (l : List α) :
+    lsum l (fun _ => (0 : Rat)) = 0 := by
+  induction l with
+  | nil => rfl
+  | cons a t ih => rw [lsum_cons, ih, Rat.add_zero]
+
+theorem lsum_add {α : Type} (l : List α) (f g : α → Rat) :
+    lsum l (fun a => f a + g a) = lsum l f + lsum l g := by
+  induction l with
+  | nil =>
+      rw [lsum_nil, lsum_nil, lsum_nil]
+      exact (Rat.zero_add 0).symm
+  | cons a t ih =>
+      rw [lsum_cons, lsum_cons, lsum_cons, ih]
+      grind [Rat.add_assoc, Rat.add_comm, Rat.add_left_comm]
+
+theorem lsum_neg {α : Type} (l : List α) (f : α → Rat) :
+    lsum l (fun a => - f a) = - lsum l f := by
+  induction l with
+  | nil => rw [lsum_nil, lsum_nil, Rat.neg_zero]
+  | cons a t ih =>
+      rw [lsum_cons, lsum_cons, ih, Rat.neg_add]
+
+theorem lsum_mul_left {α : Type} (l : List α) (c : Rat) (f : α → Rat) :
+    lsum l (fun a => c * f a) = c * lsum l f := by
+  induction l with
+  | nil => rw [lsum_nil, lsum_nil, Rat.mul_zero]
+  | cons a t ih =>
+      rw [lsum_cons, lsum_cons, ih, Rat.mul_add]
+
+theorem lsum_mul_right {α : Type} (l : List α) (f : α → Rat) (c : Rat) :
+    lsum l (fun a => f a * c) = lsum l f * c := by
+  induction l with
+  | nil => rw [lsum_nil, lsum_nil, Rat.zero_mul]
+  | cons a t ih =>
+      rw [lsum_cons, lsum_cons, ih, Rat.add_mul]
+
+theorem lsum_nonneg {α : Type} (l : List α) {f : α → Rat}
+    (h : ∀ a ∈ l, 0 ≤ f a) : 0 ≤ lsum l f := by
+  induction l with
+  | nil => rw [lsum_nil]; exact (Rat.le_refl (a := (0 : Rat)))
+  | cons a t ih =>
+      rw [lsum_cons]
+      exact Rat.add_nonneg (h a (by simp))
+        (ih (fun b hb => h b (by simp [hb])))
+
+theorem lsum_eq_zero_of_forall {α : Type} (l : List α) {f : α → Rat}
+    (h : ∀ a ∈ l, f a = 0) : lsum l f = 0 := by
+  induction l with
+  | nil => rfl
+  | cons a t ih =>
+      rw [lsum_cons, h a (by simp), ih (fun b hb => h b (by simp [hb]))]
+      exact Rat.zero_add 0
+
+theorem lsum_eq_single {α : Type} [DecidableEq α] (l : List α) (i : α)
+    (f : α → Rat) (v : Rat) (hmem : i ∈ l) (hnodup : l.Nodup)
+    (hzero : ∀ j ∈ l, j ≠ i → f j = 0) (hi : f i = v) :
+    lsum l f = v := by
+  induction l with
+  | nil => simp at hmem
+  | cons a t ih =>
+      rw [lsum_cons]
+      by_cases hai : a = i
+      · subst i
+        have hnot : a ∉ t := (List.nodup_cons.mp hnodup).1
+        have htail : lsum t f = 0 := by
+          apply lsum_eq_zero_of_forall
+          intro b hb
+          exact hzero b (by simp [hb]) (fun h => hnot (h ▸ hb))
+        rw [htail, hi, Rat.add_zero]
+      · have hfa : f a = 0 := hzero a (by simp) (fun h => hai h)
+        have hit : i ∈ t := by
+          have hmem' : i = a ∨ i ∈ t := by
+            simpa using (List.mem_cons.mp hmem : i = a ∨ i ∈ t)
+          exact hmem'.resolve_left (fun h => hai h.symm)
+        have htNodup : t.Nodup := (List.nodup_cons.mp hnodup).2
+        rw [hfa, ih hit htNodup (fun b hb hbi => hzero b (by simp [hb]) hbi)]
+        exact Rat.zero_add v
+
+theorem lsum_comm {α β : Type} (l : List α) (m : List β)
+    (f : α → β → Rat) :
+    lsum l (fun a => lsum m (fun b => f a b))
+      = lsum m (fun b => lsum l (fun a => f a b)) := by
+  induction l with
+  | nil =>
+      have hzero : lsum m (fun b => lsum [] (fun a => f a b))
+          = lsum m (fun _ => (0 : Rat)) := by
+        apply lsum_congr; intro b; rfl
+      rw [lsum_nil, hzero, lsum_zero]
+  | cons a t ih =>
+      rw [lsum_cons, ih]
+      have hstep : lsum m (fun b => lsum (a :: t) (fun a' => f a' b))
+          = lsum m (fun b => f a b + lsum t (fun a' => f a' b)) := by
+        apply lsum_congr; intro b
+        exact lsum_cons a t (fun a' => f a' b)
+      rw [hstep, lsum_add]
+
+/-- Finite sum of `f : Fin n → Rat`, via `List.finRange n`. -/
+def rsum (n : Nat) (f : Fin n → Rat) : Rat :=
+  lsum (List.finRange n) f
+
+theorem rsum_congr {n : Nat} {f g : Fin n → Rat} (h : ∀ i, f i = g i) :
+    rsum n f = rsum n g :=
+  lsum_congr (List.finRange n) h
+
+theorem rsum_zero (n : Nat) : rsum n (fun _ => (0 : Rat)) = 0 :=
+  lsum_zero (List.finRange n)
+
+theorem rsum_add {n : Nat} (f g : Fin n → Rat) :
+    rsum n (fun i => f i + g i) = rsum n f + rsum n g :=
+  lsum_add (List.finRange n) f g
+
+theorem rsum_neg {n : Nat} (f : Fin n → Rat) :
+    rsum n (fun i => - f i) = - rsum n f :=
+  lsum_neg (List.finRange n) f
+
+theorem rsum_mul_left {n : Nat} (c : Rat) (f : Fin n → Rat) :
+    rsum n (fun i => c * f i) = c * rsum n f :=
+  lsum_mul_left (List.finRange n) c f
+
+theorem rsum_mul_right {n : Nat} (f : Fin n → Rat) (c : Rat) :
+    rsum n (fun i => f i * c) = rsum n f * c :=
+  lsum_mul_right (List.finRange n) f c
+
+theorem rsum_nonneg {n : Nat} {f : Fin n → Rat} (h : ∀ i, 0 ≤ f i) :
+    0 ≤ rsum n f :=
+  lsum_nonneg (List.finRange n) (fun i _ => h i)
+
+theorem rsum_comm {n m : Nat} (f : Fin n → Fin m → Rat) :
+    rsum n (fun i => rsum m (fun j => f i j))
+      = rsum m (fun j => rsum n (fun i => f i j)) :=
+  lsum_comm (List.finRange n) (List.finRange m) f
+
+theorem nodup_finRange (n : Nat) : (List.finRange n).Nodup := by
+  induction n with
+  | zero => exact List.nodup_nil
+  | succ n ih =>
+      rw [List.finRange_succ, List.nodup_cons]
+      refine ⟨?_, ?_⟩
+      · intro hmem
+        rw [List.mem_map] at hmem
+        obtain ⟨i, _, hi⟩ := hmem
+        exact Fin.succ_ne_zero i hi
+      · rw [List.nodup_iff_pairwise_ne] at ih ⊢
+        exact ih.map Fin.succ (fun a b hab h => hab (Fin.succ_inj.mp h))
+
+theorem rsum_eq_single {n : Nat} (i : Fin n) (f : Fin n → Rat) (v : Rat)
+    (hzero : ∀ j, j ≠ i → f j = 0) (hi : f i = v) :
+    rsum n f = v :=
+  lsum_eq_single (List.finRange n) i f v (List.mem_finRange i)
+    (nodup_finRange n) (fun j _ hj => hzero j hj) hi
+
+/-- The square of a rational number is nonnegative. -/
+theorem rat_sq_nonneg (a : Rat) : 0 ≤ a * a := by
+  rcases Rat.nonneg_total a with h | h
+  · exact Rat.mul_nonneg h h
+  · have h2 : 0 ≤ (-a) * (-a) := Rat.mul_nonneg h h
+    have heq : (-a) * (-a) = a * a := by
+      grind [Rat.neg_mul, Rat.mul_neg, Rat.neg_neg]
+    rwa [heq] at h2
+
+/-! ## Rational matrices, quadratic forms and the exact PSD predicate -/
+
+/-- Rational column vector of length `n`. -/
+abbrev RVec (n : Nat) := Fin n → Rat
+
+/-- Rational square matrix of size `n`. -/
+abbrev RMat (n : Nat) := Fin n → Fin n → Rat
+
+/-- Symmetry of a rational matrix. -/
+def IsSymm {n : Nat} (A : RMat n) : Prop :=
+  ∀ i j, A i j = A j i
+
+/-- Quadratic form `x^T A x = Σ_i x i * (Σ_j A i j * x j)`. -/
+def qform {n : Nat} (A : RMat n) (x : RVec n) : Rat :=
+  rsum n (fun i => x i * rsum n (fun j => A i j * x j))
+
+/-- Exact PSD predicate over `Rat`: symmetric and nonnegative on all
+rational vectors. -/
+def PSD {n : Nat} (A : RMat n) : Prop :=
+  IsSymm A ∧ ∀ x : RVec n, 0 ≤ qform A x
+
+/-- Entrywise nonnegative diagonal vector. -/
+def DiagNonneg {n : Nat} (d : RVec n) : Prop :=
+  ∀ i, 0 ≤ d i
+
+/-- A general (not necessarily unit-diagonal) rational LDL^T
+factorization of `A`: `L` is lower triangular, `D` is nonnegative
+diagonal, and `A i j = Σ_k L i k * D k * L j k`. -/
+structure LDL {n : Nat} (A : RMat n) where
+  L : RMat n
+  D : RVec n
+  lower : ∀ i j, i < j → L i j = 0
+  dnonneg : DiagNonneg D
+  factor : ∀ i j, A i j = rsum n (fun k => L i k * D k * L j k)
+
+/-- A unit-diagonal rational LDL^T factorization. -/
+structure UnitLDL {n : Nat} (A : RMat n) extends LDL A where
+  unit : ∀ i, L i i = 1
+
+/-- The rank-one summation identity behind the LDL^T PSD proof:
+`Σ_i Σ_j a_i ((b_i c b_j) a_j) = c (Σ_i b_i a_i) (Σ_j b_j a_j)`. -/
+theorem rsum_rank1 {n : Nat} (c : Rat) (a b : Fin n → Rat) :
+    rsum n (fun i => rsum n (fun j => a i * ((b i * c * b j) * a j)))
+      = c * ((rsum n (fun i => b i * a i)) * (rsum n (fun j => b j * a j))) := by
+  have e1 : rsum n (fun i => rsum n (fun j => a i * ((b i * c * b j) * a j)))
+      = rsum n (fun i => rsum n (fun j => (c * (b i * a i)) * (b j * a j))) := by
+    apply rsum_congr; intro i
+    apply rsum_congr; intro j
+    grind [Rat.mul_comm, Rat.mul_assoc]
+  rw [e1]
+  have e2 : rsum n (fun i => rsum n (fun j => (c * (b i * a i)) * (b j * a j)))
+      = rsum n (fun i => (c * (b i * a i)) * rsum n (fun j => b j * a j)) := by
+    apply rsum_congr; intro i
+    exact rsum_mul_left (c * (b i * a i)) (fun j => b j * a j)
+  rw [e2]
+  rw [rsum_mul_right (fun i => c * (b i * a i)) (rsum n (fun j => b j * a j))]
+  rw [rsum_mul_left c (fun i => b i * a i)]
+  grind [Rat.mul_assoc]
+
+/-- The exact LDL^T quadratic-form identity: if `A i j = Σ_k L i k D k L j k`
+then `x^T A x = Σ_k D k * (Σ_i L i k x i) * (Σ_j L j k x j)`. -/
+theorem qform_ldl {n : Nat} {A : RMat n} (h : LDL A) (x : RVec n) :
+    qform A x
+      = rsum n (fun k => h.D k *
+          ((rsum n (fun i => h.L i k * x i)) * (rsum n (fun j => h.L j k * x j)))) := by
+  have hA : qform A x
+      = rsum n (fun i => x i * rsum n (fun j => (rsum n (fun k => h.L i k * h.D k * h.L j k)) * x j)) := by
+    unfold qform
+    apply rsum_congr; intro i
+    apply congrArg (fun z => x i * z)
+    apply rsum_congr; intro j
+    rw [h.factor i j]
+  have h1 : rsum n (fun i => x i * rsum n (fun j => (rsum n (fun k => h.L i k * h.D k * h.L j k)) * x j))
+      = rsum n (fun i => x i * rsum n (fun j => rsum n (fun k => (h.L i k * h.D k * h.L j k) * x j))) := by
+    apply rsum_congr; intro i
+    apply congrArg (fun z => x i * z)
+    apply rsum_congr; intro j
+    exact (rsum_mul_right (fun k => h.L i k * h.D k * h.L j k) (x j)).symm
+  have h2 : rsum n (fun i => x i * rsum n (fun j => rsum n (fun k => (h.L i k * h.D k * h.L j k) * x j)))
+      = rsum n (fun i => x i * rsum n (fun k => rsum n (fun j => (h.L i k * h.D k * h.L j k) * x j))) := by
+    apply rsum_congr; intro i
+    apply congrArg (fun z => x i * z)
+    exact rsum_comm (n := n) (m := n) (fun j k => (h.L i k * h.D k * h.L j k) * x j)
+  have h3 : rsum n (fun i => x i * rsum n (fun k => rsum n (fun j => (h.L i k * h.D k * h.L j k) * x j)))
+      = rsum n (fun i => rsum n (fun k => x i * rsum n (fun j => (h.L i k * h.D k * h.L j k) * x j))) := by
+    apply rsum_congr; intro i
+    exact (rsum_mul_left (x i) (fun k => rsum n (fun j => (h.L i k * h.D k * h.L j k) * x j))).symm
+  have h4 : rsum n (fun i => rsum n (fun k => x i * rsum n (fun j => (h.L i k * h.D k * h.L j k) * x j)))
+      = rsum n (fun i => rsum n (fun k => rsum n (fun j => x i * ((h.L i k * h.D k * h.L j k) * x j)))) := by
+    apply rsum_congr; intro i
+    apply rsum_congr; intro k
+    exact (rsum_mul_left (x i) (fun j => (h.L i k * h.D k * h.L j k) * x j)).symm
+  have h5 : rsum n (fun i => rsum n (fun k => rsum n (fun j => x i * ((h.L i k * h.D k * h.L j k) * x j))))
+      = rsum n (fun k => rsum n (fun i => rsum n (fun j => x i * ((h.L i k * h.D k * h.L j k) * x j)))) := by
+    exact rsum_comm (n := n) (m := n)
+      (fun i k => rsum n (fun j => x i * ((h.L i k * h.D k * h.L j k) * x j)))
+  have h6 : rsum n (fun k => rsum n (fun i => rsum n (fun j => x i * ((h.L i k * h.D k * h.L j k) * x j))))
+      = rsum n (fun k => h.D k *
+          ((rsum n (fun i => h.L i k * x i)) * (rsum n (fun j => h.L j k * x j)))) := by
+    apply rsum_congr; intro k
+    exact rsum_rank1 (h.D k) x (fun i => h.L i k)
+  rw [hA, h1, h2, h3, h4, h5, h6]
+
+/-- **Main theorem**: an exact rational LDL^T factorization with
+nonnegative diagonal makes `A` PSD over `Rat`. -/
+theorem psd_of_ldl {n : Nat} {A : RMat n} (h : LDL A) : PSD A := by
+  refine ⟨?_, ?_⟩
+  · intro i j
+    rw [h.factor i j, h.factor j i]
+    apply rsum_congr; intro k
+    grind [Rat.mul_comm, Rat.mul_assoc]
+  · intro x
+    rw [qform_ldl h x]
+    apply rsum_nonneg; intro k
+    exact Rat.mul_nonneg (h.dnonneg k)
+      (rat_sq_nonneg (rsum n (fun j => h.L j k * x j)))
+
+/-- Unit-diagonal variant of `psd_of_ldl`. -/
+theorem psd_of_unitLDL {n : Nat} {A : RMat n} (h : UnitLDL A) : PSD A :=
+  psd_of_ldl h.toLDL
+
+/-! ## PSD closure basics: zero, diagonal, sum, congruence -/
+
+/-- The zero matrix is PSD. -/
+theorem psd_zero (n : Nat) : PSD (fun _ _ : Fin n => (0 : Rat)) := by
+  refine ⟨?_, ?_⟩
+  · intro i j; rfl
+  · intro x
+    have hq : qform (fun _ _ : Fin n => (0 : Rat)) x = 0 := by
+      unfold qform
+      have h1 : rsum n (fun i => x i * rsum n (fun j => (0 : Rat) * x j))
+          = rsum n (fun _ => (0 : Rat)) := by
+        apply rsum_congr; intro i
+        have h2 : rsum n (fun j => (0 : Rat) * x j) = 0 := by
+          rw [show rsum n (fun j => (0 : Rat) * x j) = rsum n (fun _ => (0 : Rat)) from by
+            apply rsum_congr; intro j; exact Rat.zero_mul (x j)]
+          exact rsum_zero n
+        rw [h2, Rat.mul_zero]
+      rw [h1, rsum_zero]
+    rw [hq]
+    exact Rat.le_refl
+
+/-- Quadratic form of a diagonal matrix. -/
+theorem qform_diag {n : Nat} (d : RVec n) (x : RVec n) :
+    qform (fun i j => if i = j then d i else (0 : Rat)) x
+      = rsum n (fun i => d i * (x i * x i)) := by
+  unfold qform
+  apply rsum_congr; intro i
+  have hinner : rsum n (fun j => (if i = j then d i else (0 : Rat)) * x j)
+      = d i * x i := by
+    apply rsum_eq_single i (fun j => (if i = j then d i else (0 : Rat)) * x j) (d i * x i)
+    · intro j hj
+      have hne : i ≠ j := fun h => hj h.symm
+      rw [if_neg hne, Rat.zero_mul]
+    · rw [if_pos rfl]
+  rw [hinner]
+  grind [Rat.mul_comm, Rat.mul_assoc]
+
+/-- A diagonal matrix with nonnegative rational entries is PSD. -/
+theorem psd_diag {n : Nat} (d : RVec n) (hd : DiagNonneg d) :
+    PSD (fun i j => if i = j then d i else (0 : Rat)) := by
+  refine ⟨?_, ?_⟩
+  · intro i j
+    dsimp only
+    by_cases hij : i = j
+    · subst j; rfl
+    · have hji : j ≠ i := fun h => hij h.symm
+      rw [if_neg hij, if_neg hji]
+  · intro x
+    rw [qform_diag]
+    apply rsum_nonneg; intro i
+    exact Rat.mul_nonneg (hd i) (rat_sq_nonneg (x i))
+
+/-- The quadratic form is additive in the matrix. -/
+theorem qform_add {n : Nat} (A B : RMat n) (x : RVec n) :
+    qform (fun i j => A i j + B i j) x = qform A x + qform B x := by
+  unfold qform
+  rw [← rsum_add (f := fun i => x i * rsum n (fun j => A i j * x j))
+                  (g := fun i => x i * rsum n (fun j => B i j * x j))]
+  apply rsum_congr; intro i
+  have hinner : rsum n (fun j => (A i j + B i j) * x j)
+      = rsum n (fun j => A i j * x j) + rsum n (fun j => B i j * x j) := by
+    rw [← rsum_add (f := fun j => A i j * x j) (g := fun j => B i j * x j)]
+    apply rsum_congr; intro j
+    exact Rat.add_mul (A i j) (B i j) (x j)
+  rw [hinner, Rat.mul_add]
+
+/-- Sum of two PSD rational matrices is PSD. -/
+theorem psd_add {n : Nat} {A B : RMat n} (hA : PSD A) (hB : PSD B) :
+    PSD (fun i j => A i j + B i j) := by
+  refine ⟨?_, ?_⟩
+  · intro i j
+    dsimp only
+    rw [hA.1 i j, hB.1 i j]
+  · intro x
+    rw [qform_add]
+    exact Rat.add_nonneg (hA.2 x) (hB.2 x)
+
+/-- Matrix-vector product `(B x) k = Σ_i B k i * x i`. -/
+def matVec {n : Nat} (B : RMat n) (x : RVec n) : RVec n :=
+  fun k => rsum n (fun i => B k i * x i)
+
+/-- Congruence `B^T A B`, with entry
+`(B^T A B) i j = Σ_k Σ_l B k i * (A k l * B l j)`. -/
+def congrMat {n : Nat} (A B : RMat n) : RMat n :=
+  fun i j => rsum n (fun k => rsum n (fun l => B k i * (A k l * B l j)))
+
+/-- Product of two finite sums as a double sum. -/
+theorem rsum_mul_rsum {n : Nat} (f g : Fin n → Rat) :
+    rsum n f * rsum n g = rsum n (fun i => rsum n (fun j => f i * g j)) := by
+  rw [← rsum_mul_right f (rsum n g)]
+  apply rsum_congr; intro i
+  exact (rsum_mul_left (f i) g).symm
+
+/-- Quadratic form of the congruence `B^T A B`:
+`x^T (B^T A B) x = (B x)^T A (B x)`. -/
+theorem qform_congruence {n : Nat} (A B : RMat n) (x : RVec n) :
+    qform (congrMat A B) x = qform A (matVec B x) := by
+  -- Entry factor of `congrMat`: pull the vector inside the double sum.
+  have hC : ∀ i j, (congrMat A B i j) * x j
+      = rsum n (fun k => rsum n (fun l => (B k i * (A k l * B l j)) * x j)) := by
+    intro i j
+    unfold congrMat
+    rw [← rsum_mul_right (fun k => rsum n (fun l => B k i * (A k l * B l j))) (x j)]
+    apply rsum_congr; intro k
+    exact (rsum_mul_right (fun l => B k i * (A k l * B l j)) (x j)).symm
+  -- Left-hand side: expand `qform (congrMat A B) x`.
+  have hL0 : qform (congrMat A B) x
+      = rsum n (fun i => rsum n (fun j => x i * ((congrMat A B i j) * x j))) := by
+    unfold qform
+    apply rsum_congr; intro i
+    exact (rsum_mul_left (x i) (fun j => (congrMat A B i j) * x j)).symm
+  have hL : rsum n (fun i => rsum n (fun j => x i * ((congrMat A B i j) * x j)))
+      = rsum n (fun i => rsum n (fun j => x i *
+          rsum n (fun k => rsum n (fun l => (B k i * (A k l * B l j)) * x j)))) := by
+    apply rsum_congr; intro i
+    apply rsum_congr; intro j
+    rw [hC i j]
+  have hL2 : rsum n (fun i => rsum n (fun j => x i *
+        rsum n (fun k => rsum n (fun l => (B k i * (A k l * B l j)) * x j))))
+      = rsum n (fun i => rsum n (fun j => rsum n (fun k => rsum n (fun l =>
+          x i * ((B k i * (A k l * B l j)) * x j))))) := by
+    apply rsum_congr; intro i
+    apply rsum_congr; intro j
+    rw [← rsum_mul_left (x i)
+      (fun k => rsum n (fun l => (B k i * (A k l * B l j)) * x j))]
+    apply rsum_congr; intro k
+    rw [← rsum_mul_left (x i) (fun l => (B k i * (A k l * B l j)) * x j)]
+  -- Right-hand side: expand `qform A (matVec B x)`.
+  have hR : qform A (matVec B x)
+      = rsum n (fun k => rsum n (fun i => rsum n (fun l => rsum n (fun j =>
+          (B k i * x i) * (A k l * (B l j * x j)))))) := by
+    unfold qform matVec
+    apply rsum_congr; intro k
+    rw [rsum_mul_rsum (fun i => B k i * x i)
+      (fun l => A k l * rsum n (fun j => B l j * x j))]
+    apply rsum_congr; intro i
+    apply rsum_congr; intro l
+    rw [← rsum_mul_left (A k l) (fun j => B l j * x j)]
+    exact (rsum_mul_left (B k i * x i) (fun j => A k l * (B l j * x j))).symm
+  have hR1 : rsum n (fun k => rsum n (fun i => rsum n (fun l => rsum n (fun j =>
+        (B k i * x i) * (A k l * (B l j * x j))))))
+      = rsum n (fun i => rsum n (fun k => rsum n (fun l => rsum n (fun j =>
+          (B k i * x i) * (A k l * (B l j * x j)))))) := by
+    exact rsum_comm (n := n) (m := n) (fun k i => rsum n (fun l => rsum n (fun j =>
+      (B k i * x i) * (A k l * (B l j * x j)))))
+  have hR2 : rsum n (fun i => rsum n (fun k => rsum n (fun l => rsum n (fun j =>
+        (B k i * x i) * (A k l * (B l j * x j))))))
+      = rsum n (fun i => rsum n (fun k => rsum n (fun j => rsum n (fun l =>
+          (B k i * x i) * (A k l * (B l j * x j)))))) := by
+    apply rsum_congr; intro i
+    apply rsum_congr; intro k
+    exact rsum_comm (n := n) (m := n) (fun l j =>
+      (B k i * x i) * (A k l * (B l j * x j)))
+  have hR3 : rsum n (fun i => rsum n (fun k => rsum n (fun j => rsum n (fun l =>
+        (B k i * x i) * (A k l * (B l j * x j))))))
+      = rsum n (fun i => rsum n (fun j => rsum n (fun k => rsum n (fun l =>
+          (B k i * x i) * (A k l * (B l j * x j)))))) := by
+    apply rsum_congr; intro i
+    exact rsum_comm (n := n) (m := n) (fun k j => rsum n (fun l =>
+      (B k i * x i) * (A k l * (B l j * x j))))
+  have hR4 : rsum n (fun i => rsum n (fun j => rsum n (fun k => rsum n (fun l =>
+        (B k i * x i) * (A k l * (B l j * x j))))))
+      = rsum n (fun i => rsum n (fun j => rsum n (fun k => rsum n (fun l =>
+          x i * ((B k i * (A k l * B l j)) * x j))))) := by
+    apply rsum_congr; intro i
+    apply rsum_congr; intro j
+    apply rsum_congr; intro k
+    apply rsum_congr; intro l
+    grind [Rat.mul_comm, Rat.mul_assoc]
+  rw [hL0, hL, hL2, hR, hR1, hR2, hR3, hR4]
+
+/-- Congruence preserves symmetry. -/
+theorem isSymm_congrMat {n : Nat} {A B : RMat n} (hA : IsSymm A) :
+    IsSymm (congrMat A B) := by
+  intro i j
+  unfold congrMat
+  rw [rsum_comm (n := n) (m := n) (fun k l => B k j * (A k l * B l i))]
+  apply rsum_congr; intro k
+  apply rsum_congr; intro l
+  rw [hA l k]
+  grind [Rat.mul_comm, Rat.mul_assoc]
+
+/-- Congruence `B^T A B` of a PSD rational matrix is PSD. -/
+theorem psd_congruence {n : Nat} {A B : RMat n} (hA : PSD A) :
+    PSD (congrMat A B) := by
+  refine ⟨isSymm_congrMat hA.1, ?_⟩
+  intro x
+  rw [qform_congruence A B x]
+  exact hA.2 (matVec B x)
+
+/-! ## Concrete rational Cholesky examples (kernel-checked by `decide`) -/
+
+theorem rsum2 (f : Fin 2 → Rat) : rsum 2 f = f 0 + f 1 := by
+  unfold rsum lsum
+  rw [show List.finRange 2 = [0, 1] from by decide]
+  simp [List.map, List.sum, Rat.add_zero]
+
+theorem rsum3 (f : Fin 3 → Rat) : rsum 3 f = f 0 + (f 1 + f 2) := by
+  unfold rsum lsum
+  rw [show List.finRange 3 = [0, 1, 2] from by decide]
+  simp [List.map, List.sum, Rat.add_zero]
+
+theorem fin2_cases (i : Fin 2) : i = 0 ∨ i = 1 := by
+  revert i
+  decide
+
+theorem fin3_cases (i : Fin 3) : i = 0 ∨ i = 1 ∨ i = 2 := by
+  revert i
+  decide
+
+/-! ### Example 1: `A = [[4, 2], [2, 5]]`,
+`L = [[1, 0], [1/2, 1]]`, `D = diag(4, 4)`. -/
+
+def exA2Val (a b : Nat) : Rat :=
+  if a = 0 ∧ b = 0 then 4
+  else if a = 0 ∧ b = 1 then 2
+  else if a = 1 ∧ b = 0 then 2
+  else if a = 1 ∧ b = 1 then 5
+  else 0
+
+def exL2Val (a b : Nat) : Rat :=
+  if a = 0 ∧ b = 0 then 1
+  else if a = 1 ∧ b = 0 then mkRat 1 2
+  else if a = 1 ∧ b = 1 then 1
+  else 0
+
+def exD2Val (_a : Nat) : Rat := 4
+
+def exA2 : RMat 2 := fun i j => exA2Val i.val j.val
+def exL2 : RMat 2 := fun i j => exL2Val i.val j.val
+def exD2 : RVec 2 := fun i => exD2Val i.val
+
+/-- The 2×2 rational factorization is checked by kernel reduction (`decide`). -/
+theorem exA2_ldl_factor :
+    ∀ i j : Fin 2, exA2 i j = rsum 2 (fun k => exL2 i k * exD2 k * exL2 j k) := by
+  intro i j
+  rcases fin2_cases i with rfl | rfl <;> rcases fin2_cases j with rfl | rfl <;>
+    (rw [rsum2]
+     simp only [exA2, exL2, exD2, exA2Val, exL2Val, exD2Val]
+     simp only [Rat.mul_def', Rat.add_def']
+     decide)
+
+/-- The bundled `LDL` certificate for the 2×2 example. -/
+def exLDL2 : LDL exA2 where
+  L := exL2
+  D := exD2
+  lower := by decide
+  dnonneg := by unfold DiagNonneg; decide
+  factor := exA2_ldl_factor
+
+theorem exA2_psd : PSD exA2 := psd_of_ldl exLDL2
+
+/-! ### Example 2: the 3×3 rational matrix
+`A = [[4, 2, 1], [2, 5, 2], [1, 2, 6]]` with
+`L = [[1, 0, 0], [1/2, 1, 0], [1/4, 3/8, 1]]` and
+`D = diag(4, 4, 83/16)`. -/
+
+def exA3Val (a b : Nat) : Rat :=
+  if a = 0 ∧ b = 0 then 4
+  else if a = 0 ∧ b = 1 then 2
+  else if a = 0 ∧ b = 2 then 1
+  else if a = 1 ∧ b = 0 then 2
+  else if a = 1 ∧ b = 1 then 5
+  else if a = 1 ∧ b = 2 then 2
+  else if a = 2 ∧ b = 0 then 1
+  else if a = 2 ∧ b = 1 then 2
+  else if a = 2 ∧ b = 2 then 6
+  else 0
+
+def exL3Val (a b : Nat) : Rat :=
+  if a = b then 1
+  else if a = 1 ∧ b = 0 then mkRat 1 2
+  else if a = 2 ∧ b = 0 then mkRat 1 4
+  else if a = 2 ∧ b = 1 then mkRat 3 8
+  else 0
+
+def exD3Val (a : Nat) : Rat :=
+  if a = 0 then 4
+  else if a = 1 then 4
+  else mkRat 83 16
+
+def exA3 : RMat 3 := fun i j => exA3Val i.val j.val
+def exL3 : RMat 3 := fun i j => exL3Val i.val j.val
+def exD3 : RVec 3 := fun i => exD3Val i.val
+
+/-- The 3×3 rational Cholesky/LDL^T factorization is checked by `decide`. -/
+theorem exA3_ldl_factor :
+    ∀ i j : Fin 3, exA3 i j = rsum 3 (fun k => exL3 i k * exD3 k * exL3 j k) := by
+  intro i j
+  rcases fin3_cases i with rfl | rfl | rfl <;>
+    rcases fin3_cases j with rfl | rfl | rfl <;>
+    (rw [rsum3]
+     simp only [exA3, exL3, exD3, exA3Val, exL3Val, exD3Val]
+     simp only [Rat.mul_def', Rat.add_def']
+     decide)
+
+/-- The bundled `LDL` certificate for the 3×3 example. -/
+def exLDL3 : LDL exA3 where
+  L := exL3
+  D := exD3
+  lower := by decide
+  dnonneg := by unfold DiagNonneg; decide
+  factor := exA3_ldl_factor
+
+theorem exA3_psd : PSD exA3 := psd_of_ldl exLDL3
+
+/-- Unit-diagonal certificate for the 3×3 example (same factorization). -/
+def exUnitLDL3 : UnitLDL exA3 where
+  toLDL := exLDL3
+  unit := by decide
+
+theorem exA3_unit_psd : PSD exA3 := psd_of_unitLDL exUnitLDL3
+
+end Pod5
+
+/-! ## Kernel audit: `#print axioms` for every exported theorem -/
+
+#print axioms Pod5.lsum_nil
+#print axioms Pod5.lsum_cons
+#print axioms Pod5.lsum_congr
+#print axioms Pod5.lsum_zero
+#print axioms Pod5.lsum_add
+#print axioms Pod5.lsum_neg
+#print axioms Pod5.lsum_mul_left
+#print axioms Pod5.lsum_mul_right
+#print axioms Pod5.lsum_nonneg
+#print axioms Pod5.lsum_eq_zero_of_forall
+#print axioms Pod5.lsum_eq_single
+#print axioms Pod5.lsum_comm
+#print axioms Pod5.rsum_congr
+#print axioms Pod5.rsum_zero
+#print axioms Pod5.rsum_add
+#print axioms Pod5.rsum_neg
+#print axioms Pod5.rsum_mul_left
+#print axioms Pod5.rsum_mul_right
+#print axioms Pod5.rsum_nonneg
+#print axioms Pod5.rsum_comm
+#print axioms Pod5.nodup_finRange
+#print axioms Pod5.rsum_eq_single
+#print axioms Pod5.rat_sq_nonneg
+#print axioms Pod5.rsum_rank1
+#print axioms Pod5.qform_ldl
+#print axioms Pod5.psd_of_ldl
+#print axioms Pod5.psd_of_unitLDL
+#print axioms Pod5.psd_zero
+#print axioms Pod5.qform_diag
+#print axioms Pod5.psd_diag
+#print axioms Pod5.qform_add
+#print axioms Pod5.psd_add
+#print axioms Pod5.rsum_mul_rsum
+#print axioms Pod5.qform_congruence
+#print axioms Pod5.isSymm_congrMat
+#print axioms Pod5.psd_congruence
+#print axioms Pod5.rsum2
+#print axioms Pod5.rsum3
+#print axioms Pod5.fin2_cases
+#print axioms Pod5.fin3_cases
+#print axioms Pod5.exA2_ldl_factor
+#print axioms Pod5.exA2_psd
+#print axioms Pod5.exA3_ldl_factor
+#print axioms Pod5.exA3_psd
+#print axioms Pod5.exA3_unit_psd

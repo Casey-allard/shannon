@@ -1,0 +1,82 @@
+{
+  "agent": "qd-p1-w13",
+  "pod": "pod1_quantum_upper",
+  "tree": "tree-a7e8c2de89848c9d",
+  "task": "task-35",
+  "assignment": "Rigorous SEMANTICS proof note for alpha*(C7 strong-square)<=10 degree-4 clique-localizer/NPA m=11 Farkas certification",
+  "claim": "SEMANTICS_PROOF.md fixes the exact CLMW ensemble definition of alpha*(G) and its equivalence with the operational POVM protocol; the conic primal/dual pair in CLARABEL form (min q^Tx s.t. Ax+s=b, s in K) with explicit svec/sign conventions and the block identity D-p(x)=lambda^T(h-Gx)+sum_k Tr(Y_k M_k(x)) >= 0 for Y_k>=0, lambda>=0 and stationarity e_p=E^Ty+G^Tlambda-sum_k A_k^*(Y_k); the unconditional weak-duality exclusion theorem (dual feasible with A^Tz=e_p and D=b^Tz=0 implies p(x)<=0 on all feasible points, hence no protocol since every genuine protocol has p=1/(49d)>0); the equivalence of this t=1 dual bound with a normalized Farkas certificate for the homogeneous cone C (t=tau(1) variable) intersected with {p=1}; why max-p p is not alpha* and the 11-D margin is bookkeeping; and symmetry averaging/pullback conditions (R1-R4) plus a complete final certificate package checklist. KEY GAPS: the as-built inhomogeneous w06 m=11 K-lift has x=0 feasible with p=0 (verified from the stored export), so it is never infeasible and no Farkas certificate A^Tz=0, b^Tz<0 can exist for it; the only valid exclusion is D=0 exactly (D=1/49 is trivial and excludes nothing); SCS diagnostics p~0.020405~1/49, dual ~+0.020405, min eig -5.3e-5 after 8828 iters are numerical evidence only that C intersected with {p=1} appears feasible for this K-lift. No alpha*(C7^2)<=10 certificate is claimed; alpha*(C7^2) in {10,11} remains open.",
+  "status": "proved (written mathematical proof note + exact-rational toy/sign checks + exact read-only export semantics check); no solver certificate, no corridor movement",
+  "scripts": [
+    "scripts/farkas_conventions_check.py",
+    "scripts/check_exported_m11_semantics.py"
+  ],
+  "outputs": [
+    "outputs/farkas_conventions_check.json",
+    "outputs/exported_m11_semantics_check.json"
+  ],
+  "files": [
+    "SEMANTICS_PROOF.md",
+    "README.md",
+    "submission.json",
+    "scripts/farkas_conventions_check.py",
+    "scripts/check_exported_m11_semantics.py",
+    "outputs/farkas_conventions_check.json",
+    "outputs/exported_m11_semantics_check.json"
+  ],
+  "falsifier": [
+    "A feasible point x of the exact intended (full or reduced) m=11 degree-4 clique-localizer SDP with p(x)>0 would refute any claim that this relaxation excludes m=11 (it would NOT construct a protocol or prove alpha*>=11).",
+    "An exact Farkas/dual certificate for the homogeneous normalized system C intersected with {p=1} (equivalently dual A^Tz=e_p, z in K, D=b^Tz=0 in exact arithmetic over the exact model, with exact PSD proof of the dual blocks) would prove alpha*(C7^2)<=10 (given soundness of the relaxation) and would overturn the open status claimed here for a specific lift.",
+    "A genuine m=11 protocol (exact cyclotomic POVM/operator tuple satisfying (E)) would refute alpha*(C7^2)<=10.",
+    "Finding x=0 not feasible in the as-built export would falsify the key semantic finding; the stored data were checked: b_eq=0, b_ineq>=0 with only Np<=1 positive (value 1), only old:M2_triv constant PSD block diag(1,0,...,0), q=-e_p, hence A*0+s=b with s=b in K.",
+    "Any sign error in the claimed Farkas/weak-duality identity would be exposed by the exact-rational toy checks: negative off-diagonal/PSD signs and wrong stationarity sign make D-p(x) negative on feasible points; all four checks in outputs/farkas_conventions_check.json pass."
+  ],
+  "closed_bucket_check": "No closed classical upper-bound bucket (1-37) is revived or re-proposed. The note concerns only the open quantum alpha*(C7^2) NPA/clique-localizer SDP semantics and exact certificate logic already targeted by Pod 1; no classical spectral candidate, no Gap/strip claim, no SCS-only claim, no alpha*(C7^2)<=10 claim. Prior 2026-12-21 campaign and other pods' Round-1 outputs were not modified; only own agent dir written.",
+  "evidence": {
+    "deliverable": "SEMANTICS_PROOF.md (sections 1-8): (a) definition and protocol->SDP bridge; (b) conic primal/dual, signs, Farkas duality assumptions; (c) max-p vs alpha* and direct feasibility; (d) symmetry averaging/surjection/pullback; (e) full certificate checklist; literature cross-check from repo prior reports; proved vs assumed vs numerical ledger.",
+    "farkas_conventions_check": {
+      "arithmetic": "fractions.Fraction plus Q(sqrt2) only for svec identity",
+      "all_passed": true,
+      "checks": [
+        "nonneg-cone Farkas infeasibility: A=[[-1],[1]], b=[-1,0], z=[1,1], A^Tz=0, b^Tz=-1, identity z^T(b-Ax)=-1",
+        "PSD max-p duality sign: M(x)=diag(1+x,1-x)>=0, objective max x; Y=diag(0,1)>=0, svecY=[0,0,1], A_psd=[-1,0,1], b_psd=[1,0,1], A^Tz=1, D=b^Tz=1; D-p(x)=1-x=Tr(Y M(x)) checked exactly on rational feasible/infeasible samples",
+        "D=0 exclusion toy: x=0 feasible, max x s.t. diag(1+x,1-x)>=0 and x<=0; lambda=1, Y=0, A^Tz=1, D=0; D-p(x)=-x=lambda(h-Gx)>=0 on feasible set; D<0 impossible since p(0)=0<=D",
+        "svec scaling identity: svec(Z)^T svec(M) = Tr(ZM) exactly in Q(sqrt2); reconstruction Z_ij=z_ij/sqrt2"
+      ]
+    },
+    "exported_m11_semantics_check": {
+      "source": "prior campaign round2 pod4_upper_round2 lq-p4u-w06 sdp_export/m11 (read-only)",
+      "source_SHA256_json_sha256": "dcf9ced924480cce71926dd29a490bada7d257002c74e440d5f7c1a3e73afb0f",
+      "dimensions": {"A": [19593, 4957], "q": 4957, "psd_end": 19496, "neq": 53, "nineq": 44},
+      "q_nonzero": "single entry q[0]=-1 (max p)",
+      "b_eq_nonzero_count": 0,
+      "b_ineq_positive_count": 1,
+      "b_ineq_positive_labels": ["Np<=1"],
+      "b_ineq_min": 0.0,
+      "b_ineq_max": 1.0,
+      "constant_PSD_nonzero_blocks": "only old:M2_triv (50x50 realified), single nonzero svec coordinate 0 value 1, i.e. diag(1,0,...,0)>=0; all other 21 blocks zero",
+      "x_zero_feasible_on_as_built_t1_slice": true,
+      "homogenization_constants": "exactly two arithmetic 1s: old:M2_triv (0,0) entry and Np<=1 RHS; replace both by t=tau(1) to obtain homogeneous cone C",
+      "stored_nnz": 749500,
+      "true_nnz": 269877,
+      "explicit_zero_storage": 479623
+    },
+    "lead_scs_diagnostic_reference": {
+      "source": "agents/qd-pod1/outputs/scs_probe.json and scs_candidate_raw_check.json (read-only snapshot, SCS 3.4.0)",
+      "status": "solved (inaccurate - reached time_limit_secs), 8828 iterations",
+      "p": 0.020405447160986193,
+      "scs_qTx": -0.020405447160986193,
+      "scs_dual_obj": -0.02040296410978997,
+      "D_upper_bound_on_p": 0.020405447160986193,
+      "min_psd_eig": -5.305954199673006e-05,
+      "interpretation": "NUMERICAL ONLY: suggests the as-built K-lift admits positive-p pseudo-moments near p=1/49, so C intersected with {p=1} appears feasible and the direct Farkas test likely fails for this K-lift. Not a proof of feasibility (not exact PSD), not an m=11 protocol, not a proof about alpha*."
+    },
+    "key_logical_results": {
+      "CLAIM_A": "alpha*(G) = max m such that exists finite d, H>=0, Tr H=1, A_i^u>=0, sum_u A_i^u=H, A_i^u A_j^v=0 for i!=j and u~=v; equivalent to POVM operational form; genuine m=11 protocol gives averaged SDP-feasible point with p=1/(49d)>0.",
+      "CLAIM_B": "For Y_k>=0, lambda>=0, stationarity e_p=E^Ty+G^Tlambda-sum_k A_k^*(Y_k): D-p(x)=lambda^T(h-Gx)+sum_k Tr(Y_k M_k(x))>=0 for every feasible x; D=b^Tz. Hence D=0 proves p<=0 and excludes all protocols; D=1/49 only gives the already-imposed p<=1/49 (Np<=1) and excludes nothing. Weak Farkas (A^Tz=0, b^Tz<0 => infeasible) is assumption-free; converses need closedness/Slater regularity and are not used for the upper-bound implication.",
+      "CLAIM_C": "Homogeneous cone C={(t,x): B(t,x)=t*b-A*x in K}; its t=1 slice is the as-built feasible set P; P has x=0 feasible; P intersected with {p>0} nonempty iff C intersected with {p=1} nonempty (cone scaling); Farkas certificate z in K*, nu>0 with B^Tz+nu e_p=0 is equivalent to z'=z/nu in K with A^Tz'=e_p and b^Tz'=0 (i.e. Route A D=0).",
+      "CLAIM_D": "Finite-group averaging over Gamma=S_m x Aut(C7^2) (Aut order 392) preserves feasibility and p; exact reduction needs linear surjection pi with section iota, ran(iota)=Fix(Gamma), P intersect Fix=iota(P_red) (or at least pi(P) subset P_red), and explicit dual pullback with multiplicity/copy weights and equality multipliers; reduced certificate without full pullback proves only the reduced system.",
+      "CLAIM_E": "Final package checklist: exact CLMW definition/proof bridge; exact full SDP data in specified exact field with hashes; soundness of every constraint (no V_Q<=H, no L_{R_Q}, no tau(HX)=tau(X), no projective/H=I/d assumptions); explicit x=0 and normalization choice; group/orbit/equality maps and full-vs-reduced validation; exact rational Y>=0 proof (LDL^T/Cholesky/SOS); exact stationarity and D=0 or normalized Farkas with strict multiplier; svec/sign conventions; standalone exact verifier + negative/tamper tests + independent second verifier; provenance; explicit 'does not prove' list."
+    }
+  },
+  "verified_by": "Self: exact-rational convention checks (4/4 pass, outputs/farkas_conventions_check.json) and exact read-only check of the stored w06 m=11 export (outputs/exported_m11_semantics_check.json; SHA256.json hash recorded). Independent verification by another agent/pod not performed by this worker (Round-1 isolation; Pod 6 owns independent audit). No solver certificate exists to verify."
+}

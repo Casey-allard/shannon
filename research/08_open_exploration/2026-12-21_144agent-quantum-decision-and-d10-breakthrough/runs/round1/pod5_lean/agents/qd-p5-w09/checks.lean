@@ -1,0 +1,14 @@
+import Init
+#check @Nat.testBit_and
+#check @Nat.testBit_or
+#check @Nat.testBit_shiftLeft
+#check @Nat.testBit_shiftRight
+#check @Nat.testBit_two_pow
+#check @Nat.testBit_xor
+#check @Nat.testBit_zero
+#check @Nat.testBit_eq
+#check @Nat.testBit_eq_decide_div_mod_eq
+#check @Nat.testBit_lt_two_pow
+#check @List.foldl
+#check @List.range
+#check @List.testBit

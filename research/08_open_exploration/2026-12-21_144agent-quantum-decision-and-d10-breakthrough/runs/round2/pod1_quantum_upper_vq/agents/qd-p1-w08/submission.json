@@ -1,0 +1,45 @@
+{
+  "agent": "qd-p1-w08",
+  "name": "high-precision CLARABEL benchmark + conditioning diagnosis on VQ model",
+  "pod": "pod1_quantum_upper_vq",
+  "round": 2,
+  "task": "task-41",
+  "tree": "tree-a7e8c2de89848c9d",
+  "campaign": "2026-12-21_144agent-quantum-decision-and-d10-breakthrough",
+  "status": "diagnostics_only_no_certificate",
+  "claim_type": "diagnostic",
+  "alpha_star_c7_sq_status": "open in {10,11}; no exclusion claimed",
+  "model_used": {
+    "status": "CORRECTED export (VQ rows stored -R; slack b-Ax = +svec(K_V))",
+    "VQ_red4208_Apsd_colmajor.npz_sha256": "5fcc30dcbfdb02d1b7499eee189bfece436b55778ec14cfcc586ec786b7c1724",
+    "VQ_red4208_Aineq44.npz_sha256": "4d5a0032101245490be0539add1d8efaa90429e95f921cf456cca01383caef2c",
+    "VQ_red4208_q.npy_sha256": "7049a514fa578282ca2162ce2b8053ee001b8bdaa01b7960da34c78231482735",
+    "VQ_psd_dims.npy_sha256": "b316ca5abfa8e38b44a1f5f61528557389c300400f6f971220b7a8e5645a7909",
+    "VQ_MODEL_SHA256.json_sha256": "ab7f1a54f797dcd96af02f43ed2bf7fe09cd1e85b15e454edf5022014ebe7b8a"
+  },
+  "erratum_note": "First chordal-ON benchmark (started ~11:18 ET) ran on the pre-erratum export (+R, enforcing K_V<=0, invalid) and is DISCARDED; log kept as outputs/logs/bench_full_maxp_PRE_ERRATUM_obsolete.log. All results in this submission are from corrected-model runs (>=11:25 ET), with model sha256 recorded in receipts.",
+  "summary": "CLARABEL (0.11.1 direct API, correct column-major PSDTriangleConeT svec verified exact) does not converge on the corrected reduced VQ model under the loaded host. Full model (32 PSD blocks, 33,048 rows, 4,208 cols, 6.81M nnz, chordal off): setup 33.64 s, 1 iteration in 117.33 s solve wall (~58 s/iter), NumericalError at iter 1 with step 0 and x=0, dual obj -1.91035, r_prim 0.9426, r_dual 764.36, dual stationarity 7.48e5, dual PSD min eig 0.765 (cone-feasible z but NOT dual-feasible). Fixed p=1/49 feasibility: setup 32.75 s, killed by 190 s timeout after iter0. Smaller valid submodel vq_triv (27 blocks, 30,374 rows, 5.28M nnz): setup 16.69 s, 1 iter in 93.88 s, same NumericalError/step-0/x=0, dual stationarity 7.48e5 -> no dual candidate. Column-equilibrated vq_triv: setup 30.82 s, killed at 170 s after iter0 (dcost -50.18, pres 0.739, dres 2.25). Condition diagnosis: Apsd density 4.90%, 5,282 zero rows (16%), col norms 3.67..5633.7 (1533x), nonzero row norms 2.08e-32..3762, 36 unused indices (block shrink would give dim 1183 vs 1219 and 31,722 vs 33,048 svec rows); column equilibration brings col norms to [0.557,1], PSD diagonal congruence D S D (valid; generic row Ruiz not cone-valid) gives median row norm 0.83 but max 55 and min ~3e-34; tiny rows dominate. No CLARABEL solution, no feasible point, no dual bound, no Farkas certificate. Corrected-sign SCS (lead) p~0.0204 at iter250 suggests VQ constraint likely does not exclude m=11; w08 CLARABEL is inconclusive/no certificate.",
+  "timings": {
+    "full_maxp_chordal_off": {"setup_s": 33.64, "solve_wall_s": 117.33, "iterations": 1, "status": "NumericalError", "mem_peak_mb": 1821.5, "per_iter_s_approx": 58},
+    "full_fixedp_1_49_chordal_off": {"setup_s": 32.75, "status": "killed_by_external_timeout_190s", "iters_completed": 0},
+    "vq_triv_maxp_chordal_off": {"setup_s": 16.69, "solve_wall_s": 93.88, "iterations": 1, "status": "NumericalError", "mem_peak_mb": 2464.1},
+    "vq_triv_maxp_coleq_chordal_off": {"setup_s": 30.82, "status": "killed_by_external_timeout_170s", "iters_completed": 0},
+    "full_maxp_chordal_on_PRE_ERRATUM_obsolete": {"setup_s": 52.91, "mem_mb": 2285.5, "note": "invalid sign export; chordal on: 32->88 cones, vars 4208->9381, constraints 34489; timing only"}
+  },
+  "deliverables": {
+    "findings_json": "outputs/w08_vq_findings.json",
+    "conditioning_json": "outputs/vq_conditioning.json",
+    "readme": "README.md",
+    "scripts": ["scripts/run_clarabel_vq.py", "scripts/conditioning_vq.py", "scripts/compile_w08_vq.py"],
+    "receipts": ["outputs/bench_full_maxp_nochordal.json", "outputs/bench_vq_triv_maxp.json"],
+    "arrays": ["outputs/bench_full_maxp_nochordal_arrays.npz", "outputs/bench_vq_triv_maxp_arrays.npz"],
+    "logs_dir": "outputs/logs/",
+    "manifest": "outputs/MANIFEST_SHA256.json"
+  },
+  "honest_limitations": [
+    "No CLARABEL feasible point, dual bound, Farkas certificate, or accepted manifest produced.",
+    "CLARABEL aborts at iteration 1 with NumericalError and zero step even on the smaller vq_triv submodel; cause is model scaling/conditioning (~1e-32..5e3 dynamic range, 5282 structural zero rows) and host load 165-428.",
+    "Fixed p=1/49 run did not finish iteration 1 within 190 s; no conclusion about its feasibility status from CLARABEL.",
+    "Conditioning/equilibration diagnosis was computed but not solved under scaled variables (only one column-equilibrated vq_triv run, killed after iter0)."
+  ]
+}

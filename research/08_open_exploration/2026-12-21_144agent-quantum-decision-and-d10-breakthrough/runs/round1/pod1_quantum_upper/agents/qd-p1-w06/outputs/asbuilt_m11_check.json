@@ -1,0 +1,153 @@
+{
+  "agent": "qd-p1-w06",
+  "source_export": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round2/pod4_upper_round2/agents/lq-p4u-w06/outputs/sdp_export/m11",
+  "source_sha256": {
+    "A.npz": "1b78d5337aaf1aeb76bd2de7edf20e35ccedffc8ae0c357d4856ab1a3b929bde",
+    "b.npy": "61d1f075ee40fa11b41c8aeca4fdd37e064fc028b6a8254833c579d87260111c",
+    "block_metadata.json": "eeb30dea3729eec7a6ebd741a6cd28194bef0591d0d1d719e0bbe98157349a89",
+    "SHA256.json": "dcf9ced924480cce71926dd29a490bada7d257002c74e440d5f7c1a3e73afb0f"
+  },
+  "m": 11,
+  "n_variables_raw": 4957,
+  "raw_conic": {
+    "shape_A": [
+      19593,
+      4957
+    ],
+    "nnz_A_after_eliminate_zeros": 749500,
+    "zero_dim": 53,
+    "nonneg_dim": 44,
+    "n_psd_blocks": 22,
+    "psd_dims": [
+      42,
+      20,
+      12,
+      6,
+      24,
+      12,
+      24,
+      12,
+      48,
+      24,
+      50,
+      49,
+      84,
+      40,
+      24,
+      12,
+      48,
+      24,
+      48,
+      24,
+      96,
+      48
+    ],
+    "nrows_expected": 19593,
+    "b_nonzero_indices": [
+      3444,
+      19550
+    ],
+    "b_nonzero_values": [
+      1.0,
+      1.0
+    ]
+  },
+  "direct_homogenized_conic": {
+    "description": "variables z=(x,tau) in R^(n+1); b has a single 1 on the normalization row p=1",
+    "shape_A": [
+      19594,
+      4958
+    ],
+    "nnz_A": 749503,
+    "zero_dim": 54,
+    "nonneg_dim": 44,
+    "n_psd_blocks": 22,
+    "psd_dims": [
+      42,
+      20,
+      12,
+      6,
+      24,
+      12,
+      24,
+      12,
+      48,
+      24,
+      50,
+      49,
+      84,
+      40,
+      24,
+      12,
+      48,
+      24,
+      48,
+      24,
+      96,
+      48
+    ],
+    "nrows_expected": 19594,
+    "b_nonzero_indices": [
+      53
+    ],
+    "b_nonzero_values": [
+      1.0
+    ],
+    "normalization_vector_is_ep": true
+  },
+  "raw_trivial_point": {
+    "x_zero_feasible": true,
+    "raw_residuals_at_zero": {
+      "eq_max_abs": 0.0,
+      "ineq_min_slack": 0.0,
+      "ineq_max_violation": 0.0,
+      "psd_min_eig": 0.0
+    },
+    "psd_min_eig_at_zero": 0.0,
+    "argument": "x=0 satisfies E 0=f=0, G 0-h=-h>=0, and all B_k(0)=B_k0>=0; therefore the raw affine system is feasible and no Y in K* with A^T Y=0, b^T Y<0 can exist.  Raw Farkas is necessarily vacuous."
+  },
+  "raw_farkas_conclusion": "No Farkas certificate exists for the raw affine system: x=0 is feasible (checked above), so for every Y in K* with A^T Y=0 one has b^T Y = <Y,s(x=0)> >= 0. Therefore the raw 'direct feasibility' formulation without normalization is vacuous, and the earlier max-p SDP always satisfies p* >= 0 with x=0 optimal when p*=0.",
+  "naive_p1_in_raw_variables": {
+    "violation_record": {
+      "row": "Np<=1",
+      "G_p": -49.0,
+      "h": -1.0,
+      "slack_at_p1": -48.0
+    },
+    "conclusion": "Setting p=1 in the raw variables (tau(1)=1 fixed) is a false exclusion: Np<=1 forces p<=1/49, so p=1 contradicts an exported valid inequality by itself. Homogenization must keep tau as a free variable; then p=1 implies tau>=49 and recovers protocols after scaling."
+  },
+  "homogenization_math": {
+    "raw_to_homogeneous": [
+      "E x = f  ->  E x - f tau = 0",
+      "G x >= h ->  G x - h tau >= 0",
+      "B_k(x) >= 0 -> tau B_{k,0} + sum_i x_i B_{k,i} >= 0",
+      "normalization: c^T x = 1 (c=e_p here), tau free"
+    ],
+    "m2_const": [
+      {
+        "label": "old:M2_triv",
+        "row_start": 3444,
+        "row_count": 1275
+      },
+      {
+        "label": "old:M2_std",
+        "row_start": 4719,
+        "row_count": 1225
+      }
+    ],
+    "np_row": [
+      1
+    ],
+    "scaling_equivalence": "any raw feasible x with p>0 gives homogeneous point (x/p, 1/p) with c^T x=1; any homogeneous point with c^T x=1 has tau>=49>0 and yields raw feasible x/tau with p=1/tau>0."
+  },
+  "honest_context": {
+    "lead_provided_SCS_diagnostics": "Per lead message: SCS diagnostics on the full K-lift reach p~0.0204 and on the tightened 746-equality model p~0.020408 (comparable to degree-3 p=1/49=0.020408163...). Thus C \u2229 {p=1} appears FEASIBLE for this model; no Farkas exclusion certificate exists for it, and none is claimed here.",
+    "not_run_here": [
+      "no CLARABEL solve of the 4,957-variable SDP",
+      "no SCS solve",
+      "no certificate claimed",
+      "no alpha* bound claimed"
+    ]
+  },
+  "status": "formulation_checked_no_exclusion_claimed"
+}

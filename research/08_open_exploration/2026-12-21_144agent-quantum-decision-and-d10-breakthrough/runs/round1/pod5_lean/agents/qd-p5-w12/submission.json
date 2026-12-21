@@ -1,0 +1,588 @@
+{
+  "round": 1,
+  "agent": "qd-p5-w12",
+  "pod": "pod5_lean",
+  "task": "Cyclic-boundary and bucket-coverage library for Z7^d prefix-bucket checkers",
+  "claim": "Standalone Init/Init.Omega Lean 4.32.2 library proving Z/7 cyclic-distance adjacency and symmetry, coordinatewise closeness and distinct-pair conflict symmetry/irreflexivity, the prefix-key gap theorem, canonical one-coordinate unordered bucket-pair enumeration (14 pairs including wrap-around (0,6)) with exact coverage and uniqueness, and a structural canonical enumeration candidateBucketPairs of unordered cyclically-close prefix-bucket pairs over a duplicate-free key list with soundness, completeness, nodup and exactly-once coverage for every conflicting point pair.",
+  "status": "proved (Lean)",
+  "files": [
+    "qd-p5-w12.lean",
+    "compile.log",
+    "axioms.log",
+    "exit_code.txt",
+    "lean_manifest.json",
+    "verifier_result.json",
+    "verifier_stdout.txt",
+    "make_manifest.py",
+    "README.md",
+    "submission.json"
+  ],
+  "scripts": [
+    "make_manifest.py"
+  ],
+  "outputs": [
+    "compile.log",
+    "axioms.log",
+    "exit_code.txt",
+    "lean_manifest.json",
+    "verifier_result.json",
+    "verifier_stdout.txt"
+  ],
+  "declarations_count": 92,
+  "axioms_union": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axiom_free_declarations": 47,
+  "theorems": [
+    {
+      "name": "Pod5.cyc_eq_p5Cyc",
+      "statement": "forall a b : Fin 7, cyc a b = p5Cyc 7 a.val b.val",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.cyc_self",
+      "statement": "forall a : Fin 7, cyc a a = 0",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.cyc_symm",
+      "statement": "forall a b : Fin 7, cyc a b = cyc b a",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.cyc_lt_two_iff",
+      "statement": "forall a b : Fin 7, cyc a b < 2 <-> a = b \\/ b.val = (a.val + 1) % 7 \\/ a.val = (b.val + 1) % 7",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.cyc_lt_two_iff_eq_or_one",
+      "statement": "forall a b : Fin 7, cyc a b < 2 <-> a = b \\/ cyc a b = 1",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.cycCloseB_iff",
+      "statement": "forall a b : Fin 7, cycCloseB a b = true <-> cyc a b < 2",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.close_refl",
+      "statement": "forall {d : Nat} (p : Point d), Close p p",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.close_symm",
+      "statement": "forall {d : Nat} {p q : Point d}, Close p q <-> Close q p",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.conflict_symm",
+      "statement": "forall {d : Nat} {p q : Point d}, Conflict p q <-> Conflict q p",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.conflict_irrefl",
+      "statement": "forall {d : Nat} (p : Point d), Not (Conflict p p)",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.conflict_distinct",
+      "statement": "forall {d : Nat} {p q : Point d}, Conflict p q -> p <> q",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.conflict_close",
+      "statement": "forall {d : Nat} {p q : Point d}, Conflict p q -> Close p q",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.closeB_iff",
+      "statement": "forall {d : Nat} (p q : Point d), closeB p q = true <-> Close p q",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.keyCloseB_iff",
+      "statement": "forall {k : Nat} (u v : Key k), keyCloseB u v = true <-> keyClose u v",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.close_imp_prefix_keyClose",
+      "statement": "forall {d k : Nat} (hk : k <= d) {p q : Point d}, Close p q -> keyClose (prefKey hk p) (prefKey hk q)",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.not_keyClose_of_gap",
+      "statement": "forall {k : Nat} {u v : Key k} {i : Fin k}, 2 <= cyc (u i) (v i) -> Not (keyClose u v)",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.not_close_of_prefix_gap",
+      "statement": "forall {d k : Nat} (hk : k <= d) {p q : Point d} (i : Fin k), 2 <= cyc ((prefKey hk p) i) ((prefKey hk q) i) -> Not (Close p q)",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.conflict_imp_prefix_keyClose",
+      "statement": "forall {d k : Nat} (hk : k <= d) {p q : Point d}, Conflict p q -> keyClose (prefKey hk p) (prefKey hk q)",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.not_conflict_of_prefix_gap",
+      "statement": "forall {d k : Nat} (hk : k <= d) {p q : Point d} (i : Fin k), 2 <= cyc ((prefKey hk p) i) ((prefKey hk q) i) -> Not (Conflict p q)",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.cycBucketPairs_length",
+      "statement": "cycBucketPairs.length = 14",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.cycBucketPairs_nodup",
+      "statement": "cycBucketPairs.Nodup",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.mem_cycBucketPairs_iff",
+      "statement": "forall a b : Fin 7, (a, b) in cycBucketPairs <-> a.val <= b.val /\\ cyc a b < 2",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.mem_cycBucketPairs_wrap",
+      "statement": "((0 : Fin 7), 6) in cycBucketPairs /\\ ((6 : Fin 7), 0) notin cycBucketPairs",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.canonPair_mem_cycBucketPairs",
+      "statement": "forall {a b : Fin 7}, cyc a b < 2 -> canonPair a b in cycBucketPairs",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.cycBucketPairs_cover",
+      "statement": "forall {a b : Fin 7}, cyc a b < 2 -> (a, b) in cycBucketPairs \\/ (b, a) in cycBucketPairs",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.mem_cycBucketPairs_eq_canonPair",
+      "statement": "forall {a b x y : Fin 7}, (x, y) in cycBucketPairs -> ((x = a /\\ y = b) \\/ (x = b /\\ y = a)) -> (x, y) = canonPair a b",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.cycBucketPairs_covers_uniquely",
+      "statement": "forall {a b : Fin 7}, cyc a b < 2 -> canonPair a b in cycBucketPairs /\\ forall x y, (x, y) in cycBucketPairs -> ((x = a /\\ y = b) \\/ (x = b /\\ y = a)) -> (x, y) = canonPair a b",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.mem_candidateBucketPairs_keyClose",
+      "statement": "forall {k : Nat} {ks : List (Key k)} {u v : Key k}, (u, v) in candidateBucketPairs ks -> keyClose u v",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.mem_candidateBucketPairs_mem",
+      "statement": "forall {k : Nat} {ks : List (Key k)} {u v : Key k}, (u, v) in candidateBucketPairs ks -> u in ks /\\ v in ks",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.mem_candidateBucketPairs_of_mem_keyClose",
+      "statement": "forall {k : Nat} {ks : List (Key k)} {u v : Key k}, u in ks -> v in ks -> keyClose u v -> (u, v) in candidateBucketPairs ks \\/ (v, u) in candidateBucketPairs ks",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.mem_candidateBucketPairs_iff",
+      "statement": "forall {k : Nat} {ks : List (Key k)} (u v : Key k), (u, v) in candidateBucketPairs ks <-> keyClose u v /\\ ((u = v /\\ u in ks) \\/ Precedes u v ks)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.candidateBucketPairs_exactly_one",
+      "statement": "forall {k : Nat} {ks : List (Key k)}, ks.Nodup -> forall {u v : Key k}, u in ks -> v in ks -> keyClose u v -> (u = v /\\ (u, v) in candidateBucketPairs ks) \\/ (u <> v /\\ (((u, v) in candidateBucketPairs ks /\\ (v, u) notin candidateBucketPairs ks) \\/ ((v, u) in candidateBucketPairs ks /\\ (u, v) notin candidateBucketPairs ks)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.candidateBucketPairs_nodup",
+      "statement": "forall {k : Nat} {ks : List (Key k)}, ks.Nodup -> (candidateBucketPairs ks).Nodup",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.conflict_imp_candidateBucketPairs_mem",
+      "statement": "forall {d k : Nat} (hk : k <= d) {ks : List (Key k)} {p q : Point d}, prefKey hk p in ks -> prefKey hk q in ks -> Conflict p q -> (prefKey hk p, prefKey hk q) in candidateBucketPairs ks \\/ (prefKey hk q, prefKey hk p) in candidateBucketPairs ks",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.conflict_imp_candidateBucketPairs_exactly_one",
+      "statement": "forall {d k : Nat} (hk : k <= d) {ks : List (Key k)}, ks.Nodup -> forall {p q : Point d}, prefKey hk p in ks -> prefKey hk q in ks -> Conflict p q -> canonical exactly-once coverage statement for the two prefix keys",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "sanity_examples": [
+    {
+      "name": "Pod5.sanity_candidateBucketPairs_head",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.sanity_canonPair_wrap",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.sanity_closeB_gap",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.sanity_closeB_wrap",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.sanity_close_wrap",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.sanity_cycBucketPairs_edges",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.sanity_cyc_not_close_two",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.sanity_cyc_opposite",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.sanity_cyc_wrap",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.sanity_keyCloseB_gap",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.sanity_keyCloseB_wrap",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.sanity_mem_cycBucketPairs_wrap",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.sanity_mem_cycBucketPairs_wrap_orientation",
+      "axioms": [
+        "propext"
+      ]
+    }
+  ],
+  "all_declarations": {
+    "Pod5.Close": [],
+    "Pod5.Conflict": [],
+    "Pod5.Key": [],
+    "Pod5.Point": [],
+    "Pod5.Precedes": [],
+    "Pod5.absDiff": [],
+    "Pod5.candidateBucketPairs": [],
+    "Pod5.candidateBucketPairs_cons": [],
+    "Pod5.candidateBucketPairs_exactly_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Pod5.candidateBucketPairs_nil": [],
+    "Pod5.candidateBucketPairs_nodup": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Pod5.canonPair": [],
+    "Pod5.canonPair_mem_cycBucketPairs": [
+      "propext"
+    ],
+    "Pod5.closeB": [],
+    "Pod5.closeB_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Pod5.closeB_self": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Pod5.closeB_symm": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Pod5.close_imp_prefix_keyClose": [],
+    "Pod5.close_refl": [],
+    "Pod5.close_symm": [],
+    "Pod5.conflict_close": [],
+    "Pod5.conflict_distinct": [],
+    "Pod5.conflict_imp_candidateBucketPairs_exactly_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Pod5.conflict_imp_candidateBucketPairs_mem": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Pod5.conflict_imp_prefix_keyClose": [],
+    "Pod5.conflict_irrefl": [],
+    "Pod5.conflict_prefix_coord_lt_two": [],
+    "Pod5.conflict_symm": [],
+    "Pod5.cyc": [],
+    "Pod5.cycBucketPairs": [
+      "propext"
+    ],
+    "Pod5.cycBucketPairs_cover": [
+      "propext"
+    ],
+    "Pod5.cycBucketPairs_covers_uniquely": [
+      "propext"
+    ],
+    "Pod5.cycBucketPairs_length": [
+      "propext"
+    ],
+    "Pod5.cycBucketPairs_nodup": [
+      "propext"
+    ],
+    "Pod5.cycCloseB": [],
+    "Pod5.cycCloseB_iff": [],
+    "Pod5.cycCloseB_self": [],
+    "Pod5.cycCloseB_symm": [],
+    "Pod5.cyc_eq_one_iff_adj": [],
+    "Pod5.cyc_eq_p5Cyc": [],
+    "Pod5.cyc_eq_zero_iff": [],
+    "Pod5.cyc_le_three": [],
+    "Pod5.cyc_lt_two_iff": [],
+    "Pod5.cyc_lt_two_iff_eq_or_one": [],
+    "Pod5.cyc_self": [],
+    "Pod5.cyc_symm": [],
+    "Pod5.filter_mem_iff": [
+      "propext"
+    ],
+    "Pod5.key1": [],
+    "Pod5.key2": [],
+    "Pod5.keyClose": [],
+    "Pod5.keyCloseB": [],
+    "Pod5.keyCloseB_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Pod5.keyClose_refl": [],
+    "Pod5.keyClose_symm": [],
+    "Pod5.mem_append_of_mem_left": [
+      "propext"
+    ],
+    "Pod5.mem_append_of_mem_right": [
+      "propext"
+    ],
+    "Pod5.mem_candidateBucketPairs_head": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Pod5.mem_candidateBucketPairs_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Pod5.mem_candidateBucketPairs_keyClose": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Pod5.mem_candidateBucketPairs_mem": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Pod5.mem_candidateBucketPairs_of_mem_keyClose": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Pod5.mem_candidateBucketPairs_tail": [
+      "propext"
+    ],
+    "Pod5.mem_cycBucketPairs_eq_canonPair": [
+      "propext"
+    ],
+    "Pod5.mem_cycBucketPairs_iff": [
+      "propext"
+    ],
+    "Pod5.mem_cycBucketPairs_wrap": [
+      "propext"
+    ],
+    "Pod5.mem_of_mem_filter": [
+      "propext"
+    ],
+    "Pod5.mem_of_precedes_left": [
+      "propext"
+    ],
+    "Pod5.mem_of_precedes_right": [
+      "propext"
+    ],
+    "Pod5.nodup_filter": [
+      "propext"
+    ],
+    "Pod5.nodup_map_pair_left": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Pod5.not_close_of_prefix_gap": [],
+    "Pod5.not_conflict_of_eq": [],
+    "Pod5.not_conflict_of_not_close": [],
+    "Pod5.not_conflict_of_prefix_gap": [],
+    "Pod5.not_keyClose_of_gap": [],
+    "Pod5.not_precedes_both_of_nodup": [
+      "propext"
+    ],
+    "Pod5.p5Cyc": [],
+    "Pod5.prefKey": [],
+    "Pod5.pt2": [],
+    "Pod5.sanity_candidateBucketPairs_head": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Pod5.sanity_canonPair_wrap": [
+      "propext"
+    ],
+    "Pod5.sanity_closeB_gap": [
+      "propext"
+    ],
+    "Pod5.sanity_closeB_wrap": [
+      "propext"
+    ],
+    "Pod5.sanity_close_wrap": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Pod5.sanity_cycBucketPairs_edges": [
+      "propext"
+    ],
+    "Pod5.sanity_cyc_not_close_two": [
+      "propext"
+    ],
+    "Pod5.sanity_cyc_opposite": [
+      "propext"
+    ],
+    "Pod5.sanity_cyc_wrap": [
+      "propext"
+    ],
+    "Pod5.sanity_keyCloseB_gap": [
+      "propext"
+    ],
+    "Pod5.sanity_keyCloseB_wrap": [
+      "propext"
+    ],
+    "Pod5.sanity_mem_cycBucketPairs_wrap": [
+      "propext"
+    ],
+    "Pod5.sanity_mem_cycBucketPairs_wrap_orientation": [
+      "propext"
+    ]
+  },
+  "verifier": {
+    "tool": "checks/verify_lower_and_quantum.py",
+    "version": "1.1.0",
+    "manifest": "runs/round1/pod5_lean/agents/qd-p5-w12/lean_manifest.json",
+    "args": [
+      "--manifest",
+      "runs/round1/pod5_lean/agents/qd-p5-w12/lean_manifest.json",
+      "--rerun-lean",
+      "--json-out",
+      "runs/round1/pod5_lean/agents/qd-p5-w12/verifier_result.json"
+    ],
+    "ok": true,
+    "status": "verified",
+    "summary": {
+      "checked": 1,
+      "passed": 1,
+      "failed": 0,
+      "accepted_as_certificate": 1
+    },
+    "checks_total": 388,
+    "checks_failed": 0
+  },
+  "falsifier": "Every exported declaration is kernel-checked by Lean 4.32.2 and replayed with --trust=0 by the strict v1.1.0 verifier; no counterexample exists. Terminology note: Close (cyc<2 in every coordinate) is reflexive and symmetric; Conflict adds p != q, which is the irreflexive unordered-pair relation used in packing and bucket coverage. For k=1 the close bucket relation is the same/adjacent Z/7 bucket relation with wrap edge {0,6}.",
+  "blockers": [],
+  "strict_verifier": {
+    "tool": "verify_lower_and_quantum.py",
+    "version": "1.1.0",
+    "ok": true,
+    "status": "verified",
+    "claim_id": "pod5r1-qd-p5-w12",
+    "summary": {
+      "accepted_as_certificate": 1,
+      "checked": 1,
+      "failed": 0,
+      "passed": 1
+    },
+    "checks_total": 388,
+    "checks_failed": 0
+  }
+}

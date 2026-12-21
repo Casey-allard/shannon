@@ -1,0 +1,149 @@
+{
+  "agent": "qd-p6-w02",
+  "pod": "pod6_audit",
+  "round": 1,
+  "role": "independent adversarial auditor - deterministic discrete_z7 fixture suite",
+  "status": "complete",
+  "outcome": "PASS",
+  "timeline": {
+    "tree_id": "tree-a7e8c2de89848c9d",
+    "task_id": null,
+    "note": "No task id was included in the worker assignment message."
+  },
+  "summary": "Built and ran a deterministic 115-fixture adversarial suite plus 2 multi-witness invocation tests against the pinned checks/verify_lower_and_quantum.py discrete_z7 path. 16 positive witnesses accepted (exit 0) and 99 invalid/tampered witnesses rejected (exit 1) exactly as asserted; 0 assertion failures. Every fixture was executed twice with byte-identical exit code/stdout/stderr; two complete suite runs produced byte-identical SHA-256 snapshots of all 360 fixture/manifest/output files. Verifier sha256 matched the pinned da0a578... hash and its --selftest passed 64/64.",
+  "pinned_verifier": {
+    "path": "checks/verify_lower_and_quantum.py",
+    "tool": "verify_lower_and_quantum.py",
+    "version": "1.1.0",
+    "sha256": "da0a578ab9c4e7b9eba15d3b1648eb1ca47b11d320d665013e7b367023a2764d",
+    "sha256_matches_pinned": true,
+    "schema_sha256": "4dc675f8088545e0a496da1b88cc68eec8342f3e677c5feda8fdb1a94fdb99bb",
+    "selftest": {
+      "ok": true,
+      "exit_code": 0,
+      "stderr_empty": true,
+      "total": 64,
+      "passed": 64,
+      "failed": 0
+    }
+  },
+  "counts": {
+    "single_witness_fixtures": 115,
+    "positives_expected_accept": 16,
+    "negatives_expected_reject": 99,
+    "batch_witness_files": 4,
+    "multi_witness_invocation_tests": 2,
+    "fixture_categories": {
+      "positive": 16,
+      "duplicate_point": 3,
+      "claimed_M": 9,
+      "out_of_range": 4,
+      "non_integer_coord": 11,
+      "conflict": 7,
+      "missing_field": 15,
+      "malformed_json": 17,
+      "duplicate_key": 6,
+      "wrong_kind": 10,
+      "empty_or_degenerate": 17
+    },
+    "output_files": 242
+  },
+  "verification": {
+    "all_fixtures_matched": true,
+    "all_invocation_tests_matched": true,
+    "positives_accepted": "16/16 exit 0",
+    "negatives_rejected": "99/99 exit 1",
+    "assertions_failed": 0,
+    "fixtures_deterministic_across_two_runs": "115/115",
+    "invocation_tests_deterministic_across_two_runs": "2/2",
+    "whole_suite_byte_identical_two_complete_runs": true,
+    "files_compared_in_reproducibility_snapshot": 360,
+    "runner_stderr_bytes": 0,
+    "all_captured_stderr_bytes": 0,
+    "no_pycache_or_binaries": true,
+    "overall_ok": true
+  },
+  "coverage_highlights": [
+    "positive controls: d=1 M=1/2/3, exact-distance-2 and non-confusable (1,3) boundaries, wrapping coordinates, non-product M=6, products {0,2,4}^d for d=2,3,4,5 (M=9,27,81,243), d=11 and d=16 (upper d boundary), optional notes string, ignored unknown fields",
+    "duplicate coordinates: adjacent, non-adjacent/index (0,2), all-identical triples",
+    "claimed_M: too high, too low, 0, negative, null, float 1.0, bool true, string, huge 10^20",
+    "out-of-range coordinates: 7, -1, huge 10^20, late point index",
+    "non-integer coordinates: float 0.0/0.5/2e0, numeric strings, booleans, null, list, object",
+    "conflicting pairs: adjacent, cyclic wrap 0 vs 6, (1,1) diagonal, wrap (6,1) and (6,6), late pair (1,2), M=4 d=3 pair (2,3)",
+    "missing fields: witness_id, kind, d, claimed_M, points, source, each source subfield, empty/whitespace source fields, wrong source type, bad notes type, empty object",
+    "malformed/non-strict JSON: empty file, truncated, trailing commas, single quotes, trailing second object, comments, unquoted key, UTF-8 BOM, invalid UTF-8",
+    "non-finite/duplicate JSON: NaN/Infinity/-Infinity, 1e999/-1e999, duplicate top-level/nested/identical/unicode-escaped keys, duplicate key in unknown nested object",
+    "wrong kind: typo, case, trailing space, integer, null, non-object top-level JSON types, manifest_kind precedence",
+    "empty/degenerate: empty points with claimed_M 0/1/5, non-list points, non-list/short/long/empty points, d = 0, 17, -1, 2.0, true, \"2\", null"
+  ],
+  "key_findings": [
+    "No verifier defect found in the discrete_z7 path; both independent conflict methods agreed on all 115 fixtures and pair indices reported by the direct method matched expectations.",
+    "Duplicate points are rejected three ways: duplicates_unique plus conflict_bigint_bitmask and conflict_direct_cyclic; the bigint grid diagnostic pair is only populated for duplicate early-exit (non-duplicate conflict bigint detail is {\"pair\": null}).",
+    "Strict JSON parser rejects duplicate object keys even with identical values or unicode-escape-equivalent key spellings, rejects NaN/Infinity/-Infinity and float overflow 1e999 as non-finite, rejects BOM and invalid UTF-8, and rejects trailing data/comments/single quotes/trailing commas.",
+    "Valid JSON with non-object top-level type is rejected by the generic dispatcher as schema.kind 'unrecognized kind None', not by the parser.",
+    "schema.points_integer_range rejects bools, floats (including integral 0.0 and 2e0), numeric strings, null, lists and objects; d and claimed_M require exact JSON integers excluding bool; d in 1..16; claimed_M >= 1 and == len(points).",
+    "Empty points [] does not crash the verifier: conflict stage runs on zero pairs and finds no conflict, but the witness is rejected via schema.claimed_M (claimed_M=0) or schema.claimed_M_matches (claimed_M=1).",
+    "manifest_kind takes precedence over kind for dispatch; only exact kind string 'discrete_z7' reaches the discrete verifier.",
+    "Unknown extra top-level fields are ignored (accept control); optional notes must be a string if present.",
+    "During fixture authoring one tentative negative pair [[0,0],[1,3]] was found to be correctly accepted because a conflict requires cyclic distance <=1 in every coordinate; it was reclassified as positive boundary control pos_d2_M2_one_coord_near_other_far. This was an authoring error, not a verifier failure."
+  ],
+  "deliverables": {
+    "generator_script": {
+      "path": "generate_fixtures.py",
+      "sha256": "9119220abb081ccdf37d65c4be0e1d8e3a05bba9d2605d8a5f25eccaa203322c",
+      "bytes": 56082
+    },
+    "runner_script": {
+      "path": "run_fixtures.py",
+      "sha256": "079eff4ba078b64ed451658f433d5ab6ad88002059f6c4c7e46159f77972c54b",
+      "bytes": 28181
+    },
+    "fixture_manifest": {
+      "path": "fixtures_manifest.json",
+      "sha256": "89590213dd2c061708e879d62e578409a9c3bb910ec0ee046428869a77b28698",
+      "bytes": 121802
+    },
+    "fixtures_dir": "fixtures/",
+    "batch_fixtures_dir": "fixtures_batch/",
+    "outputs_dir": "outputs/",
+    "results_json": {
+      "path": "outputs/results.json",
+      "sha256": "bb7b1eae08b4570172ae18193c6a89f0bf38e24c4d468498356526685ddae782",
+      "bytes": 338421
+    },
+    "summary_table": {
+      "path": "outputs/SUMMARY.md",
+      "sha256": "a0c37be83139ef73b017c28f2df5a2db3d5fe9fe050e152e25cfaf9b60677079",
+      "bytes": 19011
+    },
+    "schema_capture": {
+      "path": "outputs/schema.json",
+      "sha256": "4dc675f8088545e0a496da1b88cc68eec8342f3e677c5feda8fdb1a94fdb99bb"
+    },
+    "selftest_capture": {
+      "path": "outputs/verifier_selftest.json",
+      "sha256": "cb8fc0e981df70cabf7cd4fb0730bea8ec18dc5e14cc71a75c565622e79f21f0"
+    },
+    "readme": "README.md",
+    "checksums": "SHA256SUMS.txt",
+    "exact_stdout_pattern": "outputs/<fixture-name>.stdout.json",
+    "exact_stderr_pattern": "outputs/<fixture-name>.stderr.txt",
+    "invocation_captures": [
+      "outputs/invocation_duplicate_witness_id_pair.stdout.json",
+      "outputs/invocation_mixed_positive_negative_pair.stdout.json"
+    ]
+  },
+  "reproduce": {
+    "cwd": "agent directory (scripts resolve campaign root from their own location)",
+    "generate_check": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error generate_fixtures.py --check",
+    "run_suite": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error run_fixtures.py",
+    "verifier_invocation": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error checks/verify_lower_and_quantum.py --witness runs/round1/pod6_audit/agents/qd-p6-w02/fixtures/<name>.json (cwd=campaign root)",
+    "expected_summary_line": "PASS: 115/115 fixtures matched (16 expected accept, 99 expected reject); 2/2 invocation tests; double-run identical 115/115; verifier sha256 da0a578ab9c4e7b9…; selftest 64/64"
+  },
+  "limitations": [
+    "Only the discrete_z7 witness path plus strict JSON parser/CLI behavior reaching it was exercised; continuous_torus, npa_degree4, povm_code and lean_module paths were not covered here.",
+    "Fixtures are small synthetic witnesses (M <= 243), not new lower-bound certificates; all accepted witnesses report beats_certified_baseline false.",
+    "Passing the suite is regression evidence on these 115 cases plus 2 batch cases, not a proof of correctness for arbitrary inputs.",
+    "No files outside runs/round1/pod6_audit/agents/qd-p6-w02/ were written or modified; no Pod 1-5 Round-1 outputs were read; checks/ was not edited."
+  ]
+}

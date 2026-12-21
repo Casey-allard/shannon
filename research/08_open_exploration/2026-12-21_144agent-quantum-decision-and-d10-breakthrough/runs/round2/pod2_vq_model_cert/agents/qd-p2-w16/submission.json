@@ -1,0 +1,52 @@
+{
+  "agent": "qd-p2-w16",
+  "pod": "pod2_vq_model_cert",
+  "assignment": "Residual audit of Pod1's round-1 SCS points (scs_probe_x, scs_vq_x, scs_aug_x, homog_feas_z) and any round-2 Pod1 exports; reconstruct full x_full via reduction_map; independently recompute tightened K-lift constraints, p/tau, original PSD block min eigenvalues, K0 min eig; compare to Pod1 reported numbers and identify violated constraints.",
+  "claim": "Independent numerical audit only; no certificate/feasibility claim. Corrected Round-2 model hashes all match (21/21), old PSD/ineq rows match raw w06, VQ tail A=-R verified exactly. Critical: Round-2 Pod1 scs_long1 and scs_longF1 were computed from the pre-erratum +R model (their reported VQ min eigenvalues equal exactly minus max eigenvalue of corrected K_V) and must be discarded as corrected-model evidence; Round-1 scs_vq_x also came from the withdrawn +R solve. Round-1 scs_aug_x satisfies old 746-row basis (1.24e-8) but violates Round-2 749-row cross_E row by 0.013559; scs_probe_x and normalized homog_feas_z violate A749 by 4.27184 and 1.26063. No audited point is feasible for the corrected model; best corrected-model point is w17 feas_p_1e-3 with eq~3.4e-20, ineq 3.108e-9, old22 min eig -2.64632e-7, cliqueK min -1.932e-10, VQ min -1.020e-14.",
+  "status": "complete_independent_numerical_residual_audit; no point fully feasible; no <1e-12/certificate overclaim; corrected VQ model remains open at m=11",
+  "best_residual": 2.6463230941620024e-07,
+  "best_residual_definition": "largest constraint violation magnitude (PSD min eig) among audited corrected-model Round-2 points: w17 scs_vq_feas_p_1e-3; eq max 3.44e-20, ineq viol 3.108e-9. This is NOT a code/certificate.",
+  "key_findings": [
+    "Corrected Round-2 model (11:22/11:23): 21/21 hashes match; Apsd[:19496] and Aineq identical to raw w06; VQ tail A=-R exactly; T4208 shape 4957x4208 with A793@T=0; A749 adds 3 independent cross rows (cross_E plus two cross_T) over Round-1 A746.",
+    "CRITICAL: qd-pod1/outputs/scs_long1_xy.npz+scs_long1.json and scs_longF1_xy.npz+scs_longF1.json are PRE-ERRATUM +R runs (started ~11:18-11:20 before replacement). Reported VQ:* block_min_eigs equal -(max eig of corrected K_V) to <=1.9e-26 for all 10 blocks. Discard as valid-model evidence.",
+    "Round-1 scs_vq_x.npz came from the withdrawn invalid +R round-1 model. Evaluated on corrected model: p=1.6973879646e-4, A749 eq 4.9648e-8, ineq 1.6244e-8, old22 min -1.27675e-5 (old:M2_triv), cliqueK min -3.950e-8, VQ min -2.12649e-6 (VQ:A1_triv).",
+    "Round-1 scs_aug_x violates Round-2 A749 by 0.013559 at cross_E(i=0,j=0) and 0.002948 cross_T though A746 residual is 1.2393e-8; reported aug_eq_max was basis-dependent.",
+    "Round-1 scs_probe_x: A746 max 0.148397, A749 max 4.27184 (cross_E), ineq 0, old22 min -5.30595e-5 (old:E_triv), cliqueK min -2.531e-18, VQ min -0.0426223 (VQ:A1_triv). homog_feas_z normalized x/tau (tau=505.941675116, p_norm=0.0019765124): A746 max 0.033359, A749 max 1.26063, ineq norm 9.4057e-7, old22 min -1.25375e-6, VQ min -0.00283684.",
+    "Round-2 corrected points: pod1 corrF1 (p=0.02040740, eq 1.54e-8, ineq 5.29e-9, old22 min -6.71888e-5, VQ min -2.778e-10); w17 feas_p_1e-3 best (eq 3.4e-20, ineq 3.108e-9, old22 min -2.64632e-7, VQ min -1.020e-14); w17 feas_p_cap (old22 min -4.05397e-4, VQ min -3.78068e-5); w17 maxp150, elastic_cap, elastic_1e-3 and w07 smoke all have large ineq/PSD violations (see tables).",
+    "Reported PSD block minima reproduce Pod1 numbers to roundoff for all points except the explained pre-erratum VQ sign runs: R1 scs_probe 22/22 <=1.2e-18; scs_aug 22/22 exact; scs_vq 32/32 <=1.3e-21; homog 22/22 unnormalized <=8.6e-16; R2 corrF1 32/32 exact; w17 <=4.9e-16; w07 smoke exact."
+  ],
+  "scripts": [
+    "scripts/audit_residuals.py",
+    "scripts/audit_round2_points.py"
+  ],
+  "outputs": [
+    "outputs/model_consistency_audit.json",
+    "outputs/residual_audit_table.json",
+    "outputs/residual_audit_table.csv",
+    "outputs/round2_points_audit.json",
+    "outputs/round2_points_audit.csv",
+    "outputs/residual_audit_full.csv",
+    "outputs/residual_audit_full.json"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "scripts/audit_residuals.py",
+    "scripts/audit_round2_points.py",
+    "outputs/model_consistency_audit.json",
+    "outputs/residual_audit_table.json",
+    "outputs/residual_audit_table.csv",
+    "outputs/round2_points_audit.json",
+    "outputs/round2_points_audit.csv",
+    "outputs/residual_audit_full.csv",
+    "outputs/residual_audit_full.json",
+    "logs/audit_residuals.log",
+    "logs/audit_round2_points.log"
+  ],
+  "notes": [
+    "No point audited satisfies all corrected-model constraints; no certificate; corrected VQ model remains open at m=11; alpha*(C7^2) in {10,11}.",
+    "All computations CPU-only with pinned Python; no subagents, no git, no installs; writes only in this agent directory.",
+    "K0_min_eig in our reduced 10-block union is -2.5312e-18 for scs_probe_x vs Pod1 full-space 1080x1080 probe -1.6186e-17; both 1e-17 roundoff zeros.",
+    "Round-2 Pod1 long1/longF1 discrepancy reported immediately to qd-pod2 and qd-pod1 via messages."
+  ]
+}

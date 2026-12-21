@@ -1,0 +1,131 @@
+{
+  "agent": "qd-p2-w19",
+  "pod": "pod2_vq_model_cert",
+  "assignment": "Bounded search for a genuine m=11 POVM code compatible with all strengthened constraints; evaluate K_V on pseudo-moment/candidates; GNS extraction or test whether K_V forces p/tau to 0.",
+  "claim": "CORRECTED after round-2 wrap-up: No genuine m=11 zero-error ensemble found; best polished Round-1 candidate w02 d7 r49 improved from 1.638784746466563e-06 to 1.2666899315303888e-06 (strictly PSD, sum_res 1.73e-17, far above 1e-12). Fixed-point evaluations of the 10 Pod-1 exported K_V blocks: scs_probe_x_full union min eig -0.042622297525739636 (15-digit reproduction of Pod-1 reference; p=0.020405447), scs_aug_x min eig -0.023989592, pre-fix scs_vq_x min eig -2.1265e-06. The pre-fix scs_vq_x SCS point came from the sign-inverted export (A_vq=+R enforcing K_V<=0): its p=1.697e-4 and the ~120x suppression claim are WITHDRAWN. Corrected export (A=-R, rowmajor sha 51caee1a...b199b2ad) independent SCS gives p~0.020408~1/49. GNS extraction from the pre-fix scs_vq_x at r=11,16,25,36 gave non-PSD rho/G and residuals 1.6e-4..8.5e-4 (not a code), a diagnostic for that pre-fix point only, not evidence about the corrected K_V>=0 model. K_V is NOT proved here to force p=0/tau=0. No certificate, no exact lift, alpha*(C7^2) still in {10,11}.",
+  "status": "numerical_diagnostic_only_corrected",
+  "best_residual": 1.2666899315303888e-06,
+  "best_candidate": {
+    "name": "w02_d7_r49",
+    "r": 49,
+    "source": "round1 pod2 qd-p2-w02 rlbfgs_d7_r49_best_arrays.npz",
+    "baseline_residual": 1.638784746466563e-06,
+    "residual_metric": 1.2666899315303888e-06,
+    "sum_residual": 1.734723475976807e-17,
+    "min_eig_rho": 0.016963492087191383,
+    "min_eig_beta": 0.0002791852586570208,
+    "feasible_numeric_1e-12": false,
+    "npz": "arrays/psdpolish_w02_d7_r49.npz"
+  },
+  "other_polished": {
+    "w02_d6_r36": {
+      "baseline": 2.277417942812983e-06,
+      "polished": 1.936731201924662e-06,
+      "npz": "arrays/psdpolish_w02_d6_r36.npz"
+    },
+    "w02_d5_r25": {
+      "baseline": 3.933557192828473e-06,
+      "polished": 3.3406738384414636e-06,
+      "npz": "arrays/psdpolish_w02_d5_r25.npz"
+    }
+  },
+  "k_v_evaluation": {
+    "vq_blocks_rowmajor_sha256": "b05bd57f3080333dadd05a657e28b476041757a0de8b4e8df78b5343640dd315",
+    "scs_probe_x_full": {
+      "p": 0.020405447160986193,
+      "union_min_eig": -0.042622297525739636,
+      "matches_pod1_reference": true
+    },
+    "scs_aug_x": {
+      "p": 0.020407797316860394,
+      "union_min_eig": -0.023989591884809966
+    },
+    "scs_vq_x": {
+      "p": 0.00016973879645575465,
+      "union_min_eig": -2.1264925190153423e-06,
+      "note": "pre-fix sign-inverted SCS point; min eig evaluation valid, its p value withdrawn"
+    },
+    "snapshot_note": "R0..R9 evaluated from snapshot available at run time (blocks sha b05bd57f...dd315); Pod-1 later re-exported corrected conic tail A=-R with rowmajor sha 51caee1a...b199b2ad"
+  },
+  "gns_extraction": {
+    "scs_vq_x": {
+      "r11": {
+        "G_min_eig": -4.11e-05,
+        "rho_min_eig": -0.253,
+        "residual_metric": 0.0005843
+      },
+      "r16": {
+        "G_min_eig": -4.34e-05,
+        "rho_min_eig": -0.2909,
+        "residual_metric": 0.0008521
+      },
+      "r25": {
+        "G_min_eig": -4.35e-05,
+        "rho_min_eig": -0.1862,
+        "residual_metric": 0.0003481
+      },
+      "r36": {
+        "G_min_eig": -4.36e-05,
+        "rho_min_eig": -0.1274,
+        "residual_metric": 0.0001618
+      }
+    },
+    "scs_aug_x": {
+      "r36": {
+        "G_min_eig": -0.000125,
+        "rho_min_eig": -0.000151,
+        "residual_metric": 1.916e-05
+      }
+    },
+    "verdict": "no GNS extraction is PSD/valid or a code; extraction is from the pre-fix sign-inverted scs_vq_x point only (diagnostic, not corrected-model evidence)"
+  },
+  "k_v_forces_p_tau_zero": "NOT proved; the earlier numerical SCS suppression evidence (p 0.0204->1.697e-4) is WITHDRAWN because it used the pre-fix sign-inverted export (K_V<=0). Corrected-model SCS gives p~0.020408~1/49; infeasibility at m=11 remains open, requires Pod-1 high-precision/Farkas proof.",
+  "n_npz_saved": 30,
+  "scripts": [
+    "scripts/vq_eval_gns.py",
+    "scripts/targeted_search.py"
+  ],
+  "outputs": [
+    "outputs/vq_eval_gns.json",
+    "outputs/targeted_search.json",
+    "outputs/CORRECTION_ADDENDUM.md"
+  ],
+  "files": [
+    "README.md",
+    "submission.json"
+  ],
+  "logs": [
+    "logs/vq_eval_gns.log",
+    "logs/targeted_search.log"
+  ],
+  "array_glob": "arrays/*.npz",
+  "targeted_seed_best": {
+    "weyl_r11_random": 0.00043226,
+    "projective_r9": 0.00056885,
+    "weyl_r7_random": 0.00044551,
+    "weyl_r7_basis": 0.00042324
+  },
+  "notes": "CORRECTED: The earlier note attributing a ~120x p suppression (0.0204->1.697e-4) to valid K_V>=0 is WITHDRAWN: scs_vq_x came from the pre-fix sign-inverted export A_vq=+R (enforcing K_V<=0). Corrected export A=-R (rowmajor sha 51caee1a...b199b2ad) independent SCS gives p~0.020408~1/49. Still valid: fixed-point R x min-eig evaluations of K_V blocks (scs_probe_x -0.0426222975 reproduces Pod-1 reference to 15 digits; scs_aug_x -0.02398959; pre-fix scs_vq_x -2.1265e-6), independent PSD polish 1.266689932e-6, and the non-PSD/non-code GNS diagnostic for the pre-fix scs_vq_x point only. K_V is NOT proved here to force p=0/tau=0. Bounded Round-2 work, no solver launched; no <1e-12 survivor, no povm_code manifest, no rational Farkas dual, no exact Q(zeta7) lift, no certificate overclaim. No subagents.",
+  "correction_2026_12_21": {
+    "withdrawn": [
+      "scs_vq_x p=1.6974e-4 as corrected-model diagnostic",
+      "~120x p suppression claim",
+      "inference that valid K_V>=0 numerically forces p->0/near-infeasibility"
+    ],
+    "reason": "pre-fix export A_vq=+R with b=0 enforced K_V<=0 (sign-inverted)",
+    "corrected_export": {
+      "A_tail": "-R",
+      "rowmajor_sha_lead": "51caee1a...b199b2ad",
+      "corrected_scs_p": "0.020408 ~ 1/49"
+    },
+    "still_valid": [
+      "fixed-point R x min eig evaluations at scs_probe_x (-0.042622), scs_aug_x (-0.023990), pre-fix scs_vq_x (-2.1265e-6)",
+      "PSD polish result 1.266689932e-6",
+      "GNS non-PSD/non-code diagnostic for the pre-fix scs_vq_x point only"
+    ],
+    "fixed": [
+      "README.md",
+      "submission.json"
+    ]
+  }
+}

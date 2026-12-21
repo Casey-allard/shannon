@@ -1,0 +1,9 @@
+import Init
+#check @Nat.strongRecOn
+#check @Nat.strongInductionOn
+#check @Nat.strong_induction_on
+#check @Nat.recAux
+#check @Nat.lt_wfRel
+#check @Nat.decreasingInduction
+#check @WellFounded.fix
+#check @WellFounded.induction

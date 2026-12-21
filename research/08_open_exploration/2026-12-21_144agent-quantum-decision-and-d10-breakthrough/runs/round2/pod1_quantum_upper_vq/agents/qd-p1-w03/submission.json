@@ -1,0 +1,39 @@
+{
+  "agent": "qd-p1-w03",
+  "pod": "pod1_quantum_upper_vq",
+  "round": 2,
+  "tree": "tree-a7e8c2de89848c9d",
+  "task": "task-41",
+  "status": "exact-rational 32-block VQ model export COMPLETE; no SDP solve and no certificate",
+  "claim": "Complete exact rational/integer VQ-strengthened 32-PSD-block model in the lead's full 4957 variable ordering and reduced 4208 free-variable ordering: 22 prior + 10 new V_Q Gram block coefficient tensors are Gaussian integers and Hermitian in the Round-1 rational isotypic basis; only old:M2_triv has constant S0[0,0]=1; exact E793 (793x4957 int64) and independent E749 (749 rows) equality matrices, exact T (T_int8/8, 4957x4208 with 749 pivot and 4208 free columns), exact Aineq44 (44x4957 int64) with conic sign row1=+49 at col0, b=[0,1,0..], objective normalization c_full=e0 / c_red_num=T_int8 row0; blockwise float64 congruence maps C_k to the w06 orthonormal-basis float export with R_rat=C_k^T R_float C_k; all hashes recorded and standalone verification PASS.",
+  "scripts": ["scripts/build_vq_exact.py", "scripts/finalize_exports.py", "scripts/verify_vq_exact.py"],
+  "outputs": ["outputs/VQ_exact_rational_meta.json", "outputs/VQ_exact_rational_SHA256.json", "outputs/verify_vq_exact.log"],
+  "shared_model_dir_copies": "runs/round2/pod1_quantum_upper_vq/model/VQ_exact_rational_* (13 files incl SHA256 and meta)",
+  "key_files_and_sha256": {
+    "VQ_exact_rational_blocks_full4957.npz": "5b6cbf804e8e2ecdab1f952fd3c84bc13ed99d9f758aa5d9f6f971587449b10a",
+    "VQ_exact_rational_blocks_reduced4208.npz": "087c25402a8a085c3a85d24a20c9c07145b87fb460cef39282dde0be3a329905",
+    "VQ_exact_rational_T.npz": "d0d43ea8b726dac80376c1e1def95721ba209493d14339f7c8a5bcd8fe9bd281",
+    "VQ_exact_rational_E749.npz": "c46eabc8cf242857417e2c1dfa5ffcae3e86d7c85e7f8712c968ee3c5c81f95e",
+    "VQ_exact_rational_E793.npz": "38f4c0afc4a87c81080e7996ac15e3071c8186aceb1698bdb32d61ff7aa10e2e",
+    "VQ_exact_rational_Aineq44.npz": "f17922ae0d2d849453bfeb3320fca79d4963319f65ae474e626d54f34c07333d",
+    "VQ_exact_rational_Aineq44_reduced4208_num.npz": "4e34c0f2b1ec266cfee87d478373786182f48b3705579fc9db1f349ae30151c0",
+    "VQ_exact_rational_constants.npz": "aee60a360168495c1cbb3da051edb387623b1c4a1f42e589fdf30680f8e047e4",
+    "VQ_exact_rational_congruence_maps.npz": "a831f48bbbec3c1fb8895e66166d7364f17e632c259333d0f0e1b2f44ae8962d",
+    "VQ_exact_rational_ineq_rhs_obj.npz": "58a07a56c922f325948cf2762c4918551ee90f409b1d96f955f9dd188a5eca8b",
+    "VQ_exact_rational_meta.json": "7e256541d1527bd91dd95b63535edebe65fc0799db6dd6bee6eab3a4e3aa4366",
+    "VQ_exact_rational_row_indices749.npy": "797dd668ceffd8eec7cf4f4e16ada71e0cb1a4a4d610cf70b032fb833efb0bad"
+  },
+  "evidence": {
+    "blocks": "32 blocks, complex dims [21,10,6,3,12,6,12,6,24,12,50,49,42,20,12,6,24,12,24,12,48,24,42,20,12,6,24,12,24,12,48,24], realified dims match lead 32-list, 33048 svec rows; full exact nnz 197027; reduced exact integer numerator nnz 913440; all Gaussian integer and Hermitian",
+    "constants": "only blk 10 old:M2_triv row=0 col=0 re=1 im=0",
+    "equalities": "E793 793x4957 int64 16548 nnz; E749 749 rows; independent modular rank 749 at p=1000003 and p=998244353 reproduces saved row indices; E793@Tint8=0 and E749@Tint8=0 exactly",
+    "T": "T_int8 int64 4957x4208 nnz 18745, common denom 8, T_float=T_int8/8 max diff 0.0; 749 pivot cols, 4208 free cols",
+    "inequalities_sign": "Aineq44 row1 has +49 at col0, bineq row1=1, other b=0; conic A x + s = b so 49p<=1; Aineq44_reduced_num=Aineq44@T_int8 (denom 8)",
+    "objective": "max p; full c_full=e0, q_full=-e0; reduced p=(c_red_num.z)/8 with c_red_num=T_int8 row0, q_red_num=-c_red_num",
+    "congruence": "C_0..C_31 float64: R_rat=C_k^T R_float C_k (complex Hermitian; realified blockdiag(C,C)); verified on random z with x=T_float z, max relative error 5.44e-8 (float32 VQ rows / float64 older rows); exact rational system uses blocks+S0 directly with no floats",
+    "exact_full_reduced_identity": "max |C_full(Tint8 z)-C_red_int z|=0 exactly on random integer z for all 32 blocks (constants separate)",
+    "standalone_verify": "scripts/verify_vq_exact.py PASS (hash manifest, E@T=0, full-reduced identity, constants)"
+  },
+  "falsifier": "Any mismatch of SHA-256 with VQ_exact_rational_SHA256.json; nonzero E793@T_int8 or E749@T_int8; nonzero difference C_full(Tint8 z)-C_red_int z; realified dim list mismatch with lead VQ_psd_labels; wrong Aineq44 row1; non-Hermitian or non-Gaussian-integer block coefficient; or inability to reproduce I=S0+sum x_p C_p under saved keys.",
+  "limitations": ["No SDP solve and no alpha*<=10 certificate", "Congruence map to w06 orthonormal basis is float64 (contains sqrt2/sqrt10/eigenbasis), used only for binding/validation; exact model uses rational blocks directly", "Direct full 1080x1080 K_V exact PSD-congruence run at m=11 not performed here; VQ blocks validated against corrected lead float export via congruence (rel<=5.5e-8) and by construction identical rational formulas", "elapsed_s null due to shadowed timer; see outputs/build_vq_exact.log"]
+}

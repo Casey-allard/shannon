@@ -1,0 +1,115 @@
+{
+  "agent": "qd-pod4/qd-p4-w09",
+  "round": 2,
+  "task": "task-44 (R2-4) independent primal/dual verification ledger for V_Q-strengthened m=11 SDP candidates",
+  "assignment": "Independent primal/dual verification of Pod1/own candidate solutions to the V_Q-strengthened model: equality residual, dual feasibility, block PSD min eigenvalues, objective sign, certificate semantics; CLARABEL/SCS cross-checks where possible; verification ledger; README + submission + scripts + captured outputs.",
+  "mechanism": "Independent recomputation from the exported arrays (hashes, structure, svec convention, svec sign orientation, per-block eigenvalue spectra, primal residuals, dual stationarity/cone feasibility/objective bound, certificate semantics), with dynamic detection of the VQ row sign. No solver run was launched under the finalize-now order ('stop new runs'); the optional SCS cross-check script is delivered unexecuted.",
+  "closed_buckets_screened": [
+    "No new upper-bound mechanism or spectral point is proposed; not applicable to Buckets 1-37.",
+    "Existing blocking facts respected: max-p objective is not alpha*; an m=11 exclusion requires a valid-model Farkas/dual certificate with b^T y <= 0 (or a rational exact certificate), not a small positive p or positive dual bound."
+  ],
+  "assumption_broken": "None of the closed upper-bound assumptions. The audited object is the Pod1 Round-2 V_Q-strengthened degree-4 clique-localizer model. Audit findings: (i) the 16:11Z export had VQ rows +R (enforced invalid K_V(x)<=0); (ii) Pod1 regenerated at 16:23Z with VQ rows -R (valid K_V(x)>=0), current hashes verified; (iii) no candidate is a certificate for either orientation.",
+  "honest_verdict": "NO certificate. Corrected-sign model passes structural/hash audit (all 21 manifest sha256 match; exported_utc 2026-12-21T16:23:35Z; A_vq = -R exactly, max|A_vq + R|=0; old rows A=-R; svec column/row-major permutation verified; reduced parameterization consistency exact). No dual candidate is dual feasible on the valid model with b^T y <= 0: legacy w07 dual y (sha f50af585...) is dual feasible (stationarity 9.79e-11) only in the superseded +R orientation, gives b^T y = +8.491003e-5 > 0 (not exclusion), and fails stationarity (8.77e+2) on the valid orientation; round-1 saved y is dual feasible only to 3.13e-5 on the superseded probe orientation (b^T y=+8.491e-5>0). No non-zero primal candidate is feasible on the valid model at 1e-5: round-1 VQ SCS iterate has p=1.697388e-4, eq max 4.965e-8, ineq viol 1.624e-8, old-block min eig -1.277e-5 (old:M2_triv), valid K_V min eig -2.126e-6 (VQ:A1_triv); w06 x vectors are all-zero trivial (solver NumericalError). 20 in-progress auto-discovered candidate files from pod1/pod2/pod4 were evaluated at snapshot (none feasible on the valid model at strict tolerance except zero vectors; one pod1 w17 near-feasible point p=1e-3 has old-block min eig -2.65e-7 and is not a certificate). The corrected-model max-p behaviour is not established by these candidates (most corrected-sign iterates still p~0.02).",
+  "key_numbers": {
+    "model_export_utc": "2026-12-21T16:23:35Z",
+    "model_sha_manifest": "VQ_MODEL_SHA256.json (21 files, all_match=true)",
+    "superseded_export": {
+      "utc": "2026-12-21T16:11:21Z",
+      "VQ_rows": "+R (invalid; enforced K_V(x)<=0)",
+      "VQ_full_Apsd_rowmajor_sha256": "d31132f791d3101dbbfba4adc0bfdac9b7f3ad6aa9b9f8b46ff4b5f5680e3c91"
+    },
+    "current_export_sign_check": {
+      "vq_rows_equal_minusR": true,
+      "maxabs_A_vq_plus_R": 0.0,
+      "maxabs_A_vq_minus_R": 1400.8226318359375,
+      "exported_orientation": "A_vq = -R (valid: slack = +R x = K_V(x) >= 0)",
+      "old_rows_A_minus_R_check_at_scs_aug_x_min_eig": -6.025395461897041e-05
+    },
+    "structure": {
+      "n_vars": 4957,
+      "psd_rows": 33048,
+      "psd_blocks": 32,
+      "old_k_blocks": 22,
+      "vq_blocks": 10,
+      "dims": [42,20,12,6,24,12,24,12,48,24,50,49,84,40,24,12,48,24,48,24,96,48,84,40,24,12,48,24,48,24,96,48],
+      "eq749_shape": [749,4957],
+      "eq793_shape": [793,4957],
+      "ineq44_shape": [44,4957],
+      "b_psd_nonzero": {"row": 3444, "value": 1.0},
+      "b_ineq_nonzero": {"row": 1, "value": 1.0},
+      "q_nonzero": {"row": 0, "value": -1.0},
+      "objective_sign": "q^T x = -p, p=x[0]; pobj = -p; weak duality p <= b^T y; exclusion requires b^T y <= 0 on the VALID model",
+      "svec_selftest_roundtrip_err": 0.0,
+      "svec_colmajor_perm_ok": true,
+      "Apsd_col_equals_rowmajor_perm_maxabs": 0.0,
+      "reduced_parameterization_consistency_maxabs": 0.0
+    },
+    "certificate_semantics": {
+      "conic_form": "min c^T x s.t. A x + s = b, s in K = {0}^749 x R_+^44 x PSD(32 blocks), c=q=-e_0, p=x[0]",
+      "dual": "max -b^T y s.t. A^T y + c = 0, y in K* (y_eq free, y_ineq>=0, dual PSD blocks>=0)",
+      "exclusion_condition_valid_model": "dual feasible y with b^T y <= 0 (strict <0 for margin) implies max p <=0 -> no p=1 feasible point -> m=11 excluded; equivalently Farkas ray y in K*, A^T y=0, b^T y<0",
+      "not_certificates": "positive p (e.g. 1.7e-4 or 1e-3) or positive dual bound b^T y>0; integer-inexact float residuals; results from invalid-sign model",
+      "primal_refutation_semantics": "a p=1 point with zero residuals on the VALID model would refute exclusion; none exists in the ledger"
+    },
+    "explicit_candidates": {
+      "r1_pod1_scs_vq_x": {
+        "sha256": "fd2f5cf54e14e626caedea684616c0528fbddfdb4c9440784a925f9fe91b26c0",
+        "p": 0.00016973879645575465,
+        "eq749_maxabs": 4.964807400579717e-08,
+        "eq793_maxabs": 4.964807400579717e-08,
+        "ineq_max_violation": 1.6244348823765635e-08,
+        "old_blocks_min_eig": -1.2767528853957488e-05,
+        "old_blocks_argmin": "old:M2_triv",
+        "valid_KV_min_eig": -2.126492519015341e-06,
+        "valid_KV_argmin": "VQ:A1_triv",
+        "feasible_valid_model_at_1e-9": false,
+        "feasible_valid_model_at_1e-5": false,
+        "saved_dual_probe746": {"len": 33838, "bTy": 8.491002575205157e-05, "stationarity_linf_superseded_probe_orientation": 3.134e-05, "stationarity_linf_valid_orientation": 877.3, "dual_psd_min_eig": -8.741e-16, "y_ineq_min": -7.11e-21, "exclusion": false}
+      },
+      "r1_pod1_scs_aug_x": {"sha256": "9f2f74ffb9f7cf24a7e7434719b9d31dc3f1a25bc4f02b2daf79e2642eff4551", "p": 0.020407797316860394, "eq749_maxabs": 0.013559133628786742, "ineq_max_violation": 3.655045982950869e-09, "old_blocks_min_eig": -6.025395461897041e-05, "valid_KV_min_eig": -0.02398959188481005, "feasible_valid_model_at_1e-5": false},
+      "r1_pod1_scs_probe_x": {"sha256": "aef2fbd50a3a76e050d884001427e40a0a35a7f79ecd167d7f79a7a26ca691a4", "note": "reduced 4378 mapped via old reduction_map T", "p": 0.020405447160986193, "eq749_maxabs": 4.27184371768709, "old_blocks_min_eig": -5.305954199673002e-05, "valid_KV_min_eig": -0.042622297525739775, "feasible_valid_model_at_1e-5": false},
+      "r2_pod4_w06_maxp_block22_x": {"sha256": "705de00359bc0677bf83ce7591039416e43f9c021b15c374bdc3a6488575aab5", "p": 0.0, "all_zero_vector": true, "note": "solver NumericalError; trivial zero vector, not a candidate"},
+      "r2_pod4_w06_maxp_block10_22_x": {"sha256": "7e6e2b4dfb03d725c715442306331e842bd4d9f633be1c85572075aee3dd385b", "p": 0.0, "all_zero_vector": true, "note": "solver NumericalError; trivial zero vector, not a candidate"},
+      "r2_pod4_w07_dual_y": {"status": "file withdrawn/renamed by w07 during audit", "legacy_sha256": "f50af585f6c84b2381701805f6d955ffc5bd0f967f965410b9697fe1dac3fbd5", "now_at": "runs/round2/pod4_vq_certification/agents/qd-p4-w07/outputs/dual_candidate_legacy_wrong_sign.npz", "bTy": 8.491002575269576e-05, "dual_feasible_superseded_plusR_orientation_stationarity_linf": 9.78612746393992e-11, "valid_orientation_stationarity_linf": 877.3, "dual_psd_min_eig": -2.587249953156297e-16, "y_ineq_min": 0.0, "exclusion_certificate_valid_model": false}
+    },
+    "auto_discovered_snapshot": {"n_files_found": 20, "all_nonzero_primals_feasible_valid_model_at_1e-5": false, "all_duals_with_bTy_le_0": false, "examples": {
+      "pod1_qd_pod1_scs_longF1_xy": {"p": 0.000184606585, "eq_max": 5.829741575702202e-08, "ineq_viol": 2.0004024651551427e-08, "old_min_eig": -1.503460231343662e-05, "valid_KV_min_eig": -3.192826974221922e-06},
+      "pod1_qd_pod1_scs_long1_xy": {"p": 0.000388800509, "eq_max": 1.5881867761018131e-22, "ineq_viol": 7.29881334622448e-08, "old_min_eig": -6.0039742436457127e-05, "valid_KV_min_eig": -5.4758214350497435e-05},
+      "pod1_w17_scs_vq_feas_p_1e-3_x": {"p": 0.001, "eq_max": 3.4e-20, "ineq_viol": 3.1084566105781184e-09, "old_min_eig": -2.6463230941610024e-07, "valid_KV_min_eig": -1.02e-14, "note": "near-feasible at 1e-5 but old-block violation -2.65e-7 and p=1e-3>0; not a certificate"},
+      "pod4_w07_scs_corrected_xy": {"p": 0.0204030169, "old_min_eig": -0.00021242002237554158, "valid_KV_min_eig": -2.6429947775621217e-09},
+      "pod4_w12_scs_corrected_sign_x": {"p": 0.0204101262, "ineq_viol": 9.618245083320431e-05, "old_min_eig": -9.671459238408883e-05, "valid_KV_min_eig": -2.6847705479425976e-10},
+      "pod4_w16_lp_highs_x": {"p": 0.0204081633, "eq_max": 0.0, "ineq_viol": 0.0, "old_min_eig": -0.18883219721378242, "valid_KV_min_eig": 0.0}
+    }}
+  },
+  "calibration": {
+    "independent_checks": [
+      "all 21 model file sha256 values independently recomputed and match VQ_MODEL_SHA256.json",
+      "VQ rows 19496:33048 compared against VQ_blocks_rowmajor R matrices: current export equals -R exactly (maxabs diff 0)",
+      "old PSD rows convention verified: slack b-Ax at Round-1 no-VQ candidate is PSD up to SCS tolerance (min eig -6.0e-5)",
+      "svec row/column-major permutation formula verified; Apsd_col == Apsd_rowmajor[perm] exactly; 3x3 PSD fixture roundtrip error 0.0",
+      "reduced parameterization consistency exact: Aeq793@T=0, Aeq749@T=0, Apsd_red=Apsd@T, qred=T^T q, b unchanged",
+      "primal residuals/eigenvalues independently recomputed for every candidate (no Pod1 residual numbers trusted)",
+      "dual candidates evaluated in BOTH sign orientations (decisive: legacy w07 y passes only the superseded +R orientation)"
+    ],
+    "solver_crosscheck": "scs_crosscheck.py delivered (bounded SCS on valid vs superseded orientation) but NOT executed: finalize-now order said stop new runs/computation before launch. No fresh CLARABEL solve attempted by this seat (other Pod4 seats own CLARABEL attempts).",
+    "not_applicable": "Not a new upper-bound functional; 3-gate spectral calibration does not apply."
+  },
+  "evidence_files": [
+    "README.md",
+    "submission.json",
+    "verify_vq_ledger.py",
+    "scs_crosscheck.py",
+    "outputs/verification_ledger.json",
+    "outputs/ledger_summary.txt",
+    "outputs/ledger_captured.txt",
+    "outputs/ledger_captured.err"
+  ],
+  "limitations": [
+    "Float64 numerical audit only; no exact rational/interval certificates and no accepted npa_degree4 manifest.",
+    "No fresh solver run was launched (finalize-now order: stop new runs); scs_crosscheck.py is unexecuted. CLARABEL was not attempted by this seat.",
+    "Auto-discovered candidate files include other agents' in-progress outputs at snapshot time 2026-12-21T16:41:01Z; they are reported for visibility, not endorsed, and their provenance is not audited here.",
+    "The corrected-sign model's optimisation behaviour is not established: most corrected-sign iterates found still have p ~ 0.02; the only lower-p corrected-sign iterate found was a pod1 w17 near-feasible point at p=1e-3 with old-block violation -2.65e-7 (float64, not exact).",
+    "w07 dual candidate file was renamed during the audit; the legacy wrong-sign y is evaluated from its renamed location.",
+    "No m=11 exclusion, no alpha*(C7^2)<=10 certificate, no corridor move claimed."
+  ]
+}

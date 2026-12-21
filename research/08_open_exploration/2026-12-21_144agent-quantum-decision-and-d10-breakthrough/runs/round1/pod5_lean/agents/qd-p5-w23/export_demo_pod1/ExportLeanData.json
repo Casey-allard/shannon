@@ -1,0 +1,122 @@
+{
+  "certificate_id": "pod1-style-alias-demo",
+  "lean_compile": {
+    "axioms": {
+      "Pod5ExportPod1.expFarkas_valid": [
+        "propext"
+      ],
+      "Pod5ExportPod1.expSdp_infeasible_valid": [
+        "propext"
+      ],
+      "Pod5ExportPod1.exp_Y_dual_block_ldl_valid": [
+        "propext"
+      ]
+    },
+    "exit_code": 0,
+    "log_path": "compile.log",
+    "missing_axiom_lines": [],
+    "theorems": 3
+  },
+  "lean_declarations": [
+    {
+      "name": "Pod5ExportPod1.exp_Y_dual_block_A"
+    },
+    {
+      "name": "Pod5ExportPod1.exp_Y_dual_block_L"
+    },
+    {
+      "name": "Pod5ExportPod1.exp_Y_dual_block_D"
+    },
+    {
+      "name": "Pod5ExportPod1.exp_Y_dual_block_ldl_valid"
+    },
+    {
+      "name": "Pod5ExportPod1.expFarkas_A"
+    },
+    {
+      "name": "Pod5ExportPod1.expFarkas_b"
+    },
+    {
+      "name": "Pod5ExportPod1.expFarkas_y"
+    },
+    {
+      "name": "Pod5ExportPod1.expFarkas_valid"
+    },
+    {
+      "name": "Pod5ExportPod1.expSdp_A0"
+    },
+    {
+      "name": "Pod5ExportPod1.expSdp_A1"
+    },
+    {
+      "name": "Pod5ExportPod1.expSdp_As"
+    },
+    {
+      "name": "Pod5ExportPod1.expSdp_b"
+    },
+    {
+      "name": "Pod5ExportPod1.expSdp_y"
+    },
+    {
+      "name": "Pod5ExportPod1.expSdp_S"
+    },
+    {
+      "name": "Pod5ExportPod1.expSdp_SL"
+    },
+    {
+      "name": "Pod5ExportPod1.expSdp_SD"
+    },
+    {
+      "name": "Pod5ExportPod1.expSdp_infeasible_valid"
+    }
+  ],
+  "lean_schema": "pod5-lean-rational-cert/1.0",
+  "namespace": "Pod5ExportPod1",
+  "obligations": [
+    {
+      "certificate_section": "psd_blocks[0](Y_dual_block)",
+      "dimension": 3,
+      "kind": "ldl_factorization",
+      "lean_declaration": "Pod5ExportPod1.exp_Y_dual_block_ldl_valid",
+      "lean_proof": "by decide",
+      "lean_proposition": "ldlValid 3 exp_Y_dual_block_A exp_Y_dual_block_L exp_Y_dual_block_D = true",
+      "obligation_id": "psd.Y_dual_block.ldl",
+      "source": "explicit ldl certificate",
+      "status": "emitted"
+    },
+    {
+      "certificate_section": "farkas",
+      "dimension": [
+        3,
+        3
+      ],
+      "kind": "linear_farkas",
+      "lean_declaration": "Pod5ExportPod1.expFarkas_valid",
+      "lean_proof": "by decide",
+      "lean_proposition": "farkasValid 3 3 expFarkas_A expFarkas_b expFarkas_y = true",
+      "obligation_id": "farkas.linear_infeasibility",
+      "source": "explicit rational A, b, y",
+      "status": "emitted"
+    },
+    {
+      "certificate_section": "sdp_infeasibility",
+      "dimension": 2,
+      "kind": "sdp_infeasibility",
+      "lean_declaration": "Pod5ExportPod1.expSdp_infeasible_valid",
+      "lean_proof": "by decide",
+      "lean_proposition": "sdpInfeasibleValid 2 expSdp_As expSdp_b expSdp_y expSdp_S expSdp_SL expSdp_SD = true",
+      "obligation_id": "sdp_infeasibility.farkas",
+      "source": "explicit equations, y, S, S_ldl",
+      "status": "emitted"
+    }
+  ],
+  "reference_verifier": {
+    "source_report_schema": "pod5-rational-cert/1.0",
+    "status": "PASS",
+    "tool": "rational_verifier_ref.py",
+    "version": "1.0.0"
+  },
+  "source_certificate": "pod1_style_example.json",
+  "tool": "export_lean_check.py",
+  "version": "1.0.0"
+}

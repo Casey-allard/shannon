@@ -1,0 +1,121 @@
+{
+  "agent": "qd-p1-w21",
+  "pod": "pod1_quantum_upper_vq",
+  "round": 2,
+  "task": "task-41 (Pod 1 Gap Lemma sub-track, Round 2)",
+  "tree": "tree-a7e8c2de89848c9d",
+  "claim": "No feasible strip-local general-PSD configuration with Tr V_{P_a} = T = (1/d) sum_{i,b} Tr X_i^b > 3 was found for d=4..8 (m=11, C7-cyclic constraints X_i^b>=0, sum_b X_i^b<=I_d, X_i^b X_j^{b'}=0 for i!=j and |b-b'|_cyc<=1). Improved multi-start ratio maximisation, projected-gradient feasibility search with the sum constraint exact, and seeds from the Round-1 w19 subspace-dimension counterexample and w20 operator-sum counterexample (sum P_b eigenvalue 22/7 > 3) all failed to exceed 3. Every T>3 point is infeasible (orthogonality penalty P>=0.078 at d=4, larger elsewhere). Exact rational T=3 witnesses for d=4..8 are verified. The Gap strip inequality remains open.",
+  "status": "negative numerical counterexample search + exact rational T=3 witnesses; no strip-local counterexample; open",
+  "scripts": [
+    "scripts/seed_analysis.py",
+    "scripts/build_seeds.py",
+    "scripts/r2_ratio.py",
+    "scripts/r2_pg.py",
+    "scripts/r2_pg_curve.py",
+    "scripts/r2_multistart.py",
+    "scripts/exact_T3_witnesses.py",
+    "scripts/psd_lib.py",
+    "scripts/tangent_check.py"
+  ],
+  "outputs": [
+    "outputs/seed_analysis.json",
+    "outputs/seeds_r2.npz",
+    "outputs/seeds_r2_meta.json",
+    "outputs/r2_ratio.json",
+    "outputs/r2_pg.json",
+    "outputs/r2_pg_test.json",
+    "outputs/r2_pg_curve.json",
+    "outputs/r2_multistart.json",
+    "outputs/exact_T3_witnesses.json"
+  ],
+  "files": [
+    "SEARCH_REPORT_R2.md",
+    "README.md",
+    "submission.json",
+    "scripts/seed_analysis.py",
+    "scripts/build_seeds.py",
+    "scripts/r2_ratio.py",
+    "scripts/r2_pg.py",
+    "scripts/r2_pg_curve.py",
+    "scripts/r2_multistart.py",
+    "scripts/exact_T3_witnesses.py",
+    "scripts/psd_lib.py",
+    "scripts/tangent_check.py",
+    "outputs/seed_analysis.json",
+    "outputs/seeds_r2.npz",
+    "outputs/seeds_r2_meta.json",
+    "outputs/r2_ratio.json",
+    "outputs/r2_pg.json",
+    "outputs/r2_pg_test.json",
+    "outputs/r2_pg_curve.json",
+    "outputs/r2_multistart.json",
+    "outputs/exact_T3_witnesses.json"
+  ],
+  "falsifier": "A strip-local counterexample would be PSD matrices X_i^b (i=0..10, b in Z7, d=4..8) with sum_b X_i^b <= I_d, X_i^b X_j^{b'}=0 for i!=j and |b-b'|_cyc<=1, and T=(1/d) sum Tr X_i^b > 3; none was found. All numerical points with T>3 have positive orthogonality penalty P=sum_conf Tr(X_p X_q)>=0.078 (best d=4 at target 3.02) or violate the sum constraint; no candidate reached exact/rational certification stage.",
+  "evidence": {
+    "seed_sdp_optima": {
+      "w19_d4_T": 2.329015,
+      "w19_d5_T": 2.463212,
+      "w19_d6_T": 2.219343,
+      "w19_d7_T": 1.902294,
+      "w19_d8_T": 1.664507,
+      "w20_base_d7_T": 1.0,
+      "w20_C024_d7_T": 2.714286,
+      "w20_C135_d7_T": 2.714286,
+      "note": "per-message SDP-optimal PSD effects on fixed range arrangements; w19/w20 extremal auxiliary structures do not give T>3"
+    },
+    "projected_search_target_3p02": {
+      "d4_eqproj_classical": {"T": 3.019338, "P": 0.077592, "best_high_T": 3.040402, "best_high_P": 0.163787},
+      "d5_eqproj_classical": {"T": 3.019536, "P": 0.098002, "best_high_T": 3.020691, "best_high_P": 0.108241},
+      "d6_eqproj_classical": {"T": 3.019612, "P": 0.11807, "best_high_T": 3.020137, "best_high_P": 0.124815},
+      "d7_eqproj_classical": {"T": 3.019613, "P": 0.13776, "best_high_T": 3.021270, "best_high_P": 0.156304},
+      "d8_eqproj_classical": {"T": 3.019710, "P": 0.15821, "best_high_T": 3.020098, "best_high_P": 0.170835},
+      "w19_d4": {"T": 3.019340, "P": 3.2224},
+      "w20_C024_d7": {"T": 3.019898, "P": 2.8662},
+      "random_penalty_range": [5.65, 11.82],
+      "feasible": false
+    },
+    "penalty_floor_curve": {
+      "d4_T_3p001_to_3p2_P": [0.002324, 0.006316, 0.01842, 0.03848, 0.07871, 0.21096, 0.88076, 1.81067],
+      "d5_T_3p001_to_3p2_P": [0.003193, 0.008235, 0.02323, 0.04829, 0.09878, 0.30660, 0.77430, 2.27281],
+      "finite_difference_slope": "P_min ~ 3.9*(T-3) at d=4 and ~4.9*(T-3) at d=5 for small excess; tends to 0 as T->3+",
+      "w20_C024_d7_P_at_T_3p001_to_3p2": [2.774, 2.781, 2.800, 2.835, 2.898, 3.110, 3.464, 4.185]
+    },
+    "ratio_search": {
+      "runs": 28,
+      "max_final_f_all_runs": 3.0,
+      "feasible_seeds_stay_at_seed_f": true,
+      "random_high_f_only_at_large_g": {"f_range": [3.82, 7.88], "g_range": [0.023, 0.05]},
+      "random_final_range": [1.587, 2.488],
+      "random_final_g_range": [3.3e-7, 1.5e-5],
+      "any_f_gt_3_with_small_g": false
+    },
+    "multistart": {
+      "runs": 29,
+      "best_P_d4_target_3p02": 0.09117,
+      "best_seed": "eqproj d4 noise 0.005",
+      "unperturbed_eqproj_P": 0.07759,
+      "random_P_range": [5.652, 10.19],
+      "improved": false
+    },
+    "exact_T3": {
+      "construction": "X_0^0 = X_1^2 = X_2^4 = I_d, all else 0, m=11",
+      "d_values": [4, 5, 6, 7, 8],
+      "exact_checks": "integer arithmetic: sum_b X_i^b is 0 or I_d; no confusable nonzero pair so products exactly 0; trace=3d; T=3; PSD trivial",
+      "all_feasible_exact": true
+    },
+    "w20_operator_sum_exact": {
+      "w": [4, 15, -5, 15, 0, 5, 10],
+      "norm2": 616,
+      "all_adjacent_inner_products_zero": true,
+      "exact_eigenvalue_on_all_ones": "22/7",
+      "eigen_equation_exact": true
+    },
+    "tangent_note": "Round-2 tangent_check.py is a copied helper only; no new Round-2 tangent SDP run completed before wrap-up. Round-1 tangent values <=1.4e-8 at T=3 boundary points remain read-only context."
+  },
+  "verified_by": "self-verified; scripts run CPU-only with python -B -W error; outputs captured in outputs/. No independent audit yet; no exact counterexample exists to audit.",
+  "closed_bucket_check": {
+    "closest_buckets": [27, 28, 37],
+    "why_not_closed": "Negative numerical counterexample search and exact rational T=3 witnesses on the open Pod-4 Gap Lemma strip-local relaxation; no closed Bucket 1-37 mechanism revived, no alpha*(C7^2)<=10 or SDP certificate claim."
+  }
+}

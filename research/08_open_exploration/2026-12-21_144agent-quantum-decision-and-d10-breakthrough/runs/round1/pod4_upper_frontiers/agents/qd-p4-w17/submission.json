@@ -1,0 +1,82 @@
+{
+  "agent": "qd-p4-w17",
+  "pod": "pod4_upper_frontiers",
+  "round": 1,
+  "assignment": "Polynomial method (Croot-Lev-Pach-Tao, Hasse derivatives/multiplicity, asymmetric degrees, multi-copy) on C7^{boxtimes 3} over F_7 and other F_p, beyond the closed single-copy CLP slice rank and beyond Bucket-30 Hasse-multiplicity bounds. Compute a new multi-copy/asymmetric bound or prove a no-go; exact Gaussian elimination over F_p for polynomial linear systems; compare to alpha=33, theta^3, certified baseline^3.",
+  "mechanism": "Exact-rank Croot-Lev-Pach-Tao translate-matrix bound: for any field F_p and any f:F_7^3->F_p supported in S^3={0,1,6}^3 with f(0)!=0, |A| <= rank_{F_p}(M_f), M_f[a,b]=f(a-b). Replaces monomial-downset/slice-rank counting by exact modular Gaussian elimination and replaces the reduced F_7 ring by arbitrary F_p / Fourier footprint. Also screens the k=2 fitting-matrix (Haemers) and k=3 tensor lifts and Hasse-jet lane.",
+  "closed_buckets_screened": [
+    "Bucket 11 (Croot-Lev-Pach / Tao F_7 slice rank, CLP degree 10)",
+    "Bucket 30 (Hasse-multiplicity CLP/CNS; reduced s>=2 zero, formal jets >=5^d)",
+    "Bucket 2/16 (fractional Haemers, k=2 matrix lift floor 3.5^d)",
+    "Bucket 27 (fixed-level Lasserre/Terwilliger; contextual only, not re-run)",
+    "Round-2 T-1 auxiliary-polynomial k-variable slice-rank/Hasse closures"
+  ],
+  "assumption_broken": "Dropped two closed assumptions: (i) the scalar certificate field is F_7 with reduced polynomials (now arbitrary F_p functions on F_7^3, p in {2,3,5,7,11,13}); (ii) the bound is counted by monomial downset/slice-rank support (now the exact rank of the full 343x343 translate matrix for arbitrary, non-factorized f). Result: the 5^3=125 scalar barrier survives; over p!=7 a Fourier + Alon-Furedi footprint proof forces rank>=125 for every valid f; over F_7 factorized f achieves 125 and no smaller rank was found in exhaustive d=1, exhaustive symmetric d=2, or structured/random d=3 scans. Multi-copy k=2 is locked at >=3.5^3=42.875 by Haemers multiplicativity; k=3 tensor and Hasse jets were already closed at >=5^d. No closed assumption yields a live improvement.",
+  "verdict": "KILLED / NO-GO",
+  "honest_verdict": "No new upper-bound improvement and no asymptotic certificate below theta(C7). The exact rank method gives only the valid but weak finite-d bound alpha(C7^{boxtimes 3}) <= 125 over F_7 (strictly weaker than the certified exact alpha=33, theta^3=36.517283, and baseline^3=34.609029). For every F_p with p!=7 a complete theorem forces rank>=125, so other characteristics cannot beat 125. No live candidate.",
+  "key_numbers": {
+    "alpha_C7_pow3_certified": 33,
+    "theta_C7": 3.317667207394096,
+    "theta_C7_pow3_computed": 36.51728326918374,
+    "theta_C7_pow3_brief_round_display": 36.517666,
+    "certified_baseline": 3.2588407547461085,
+    "certified_baseline_pow3": 34.60902915671006,
+    "d1_exhaustive_min_rank_F7": 5,
+    "d1_rank_histogram": {"5": 6, "6": 36, "7": 252},
+    "d2_symmetric_exhaustive_min_rank_F7": 25,
+    "d2_symmetric_rank_histogram": {"25": 6, "36": 36, "49": 252},
+    "d3_factorized_rank_F7": 125,
+    "d3_factorized_rank_by_prime": {"2": 295, "3": 295, "5": 295, "7": 125, "11": 295, "13": 282},
+    "d3_random_sample_n": 12,
+    "d3_random_sample_min_rank": 294,
+    "d3_random_sample_histogram": {"294": 2, "343": 10},
+    "d3_structured_symmetric_tests": 10,
+    "d3_structured_symmetric_nonfactorized_ranks": 343,
+    "scalar_polynomial_floor": 125,
+    "scalar_polynomial_rate": 5.0,
+    "k2_haemers_floor_pow3": 42.875,
+    "fourier_footprint_lower_bound_p_not_7": 125,
+    "lower_bound_forced_by_33_code": 33
+  },
+  "calibration": {
+    "known_benchmarks": {
+      "alpha_C7_pow3": 33,
+      "theta_pow3": 36.51728326918374,
+      "baseline_pow3": 34.60902915671006
+    },
+    "ordering_of_bounds": "33 < 34.609029 < 36.517283 < 42.875 (k=2 Haemers) < 125 (exact scalar CLP rank)",
+    "beats_theta_pow3": false,
+    "beats_certified_baseline_pow3": false,
+    "matches_or_beats_alpha_33": false,
+    "valid_upper_bound_on_alpha_C7_pow3": true,
+    "valid_bound_value": 125,
+    "is_new_record": false,
+    "asymptotic_certificate": false,
+    "asymptotic_rate_from_tensor_lift": 5.0,
+    "asymptotic_rate_note": "Tensor powers of the factorized rank bound give 5^d (rate 5), worse than theta=3.317667; the p!=7 Fourier theorem forces rate >=5 as well."
+  },
+  "evidence_files": [
+    "README.md",
+    "submission.json",
+    "scripts/final_poly_method.py",
+    "scripts/explore_char7_rank.py",
+    "outputs/final_exact_output.json",
+    "outputs/final_stdout.txt",
+    "outputs/final_stderr.txt",
+    "outputs/core_exact.json",
+    "notes/proof_and_scope.md"
+  ],
+  "limitations": [
+    "Char-7 minimality of 125 is computed exhaustively only for d=1 and the (C2)^2 rtimes S2-symmetric d=2 subspace; d=3 is supported by the factorized point (rank 125) plus 10 structured symmetric points and 12 random points, not an exhaustive proof over all 7^26 projective f.",
+    "The complete rank>=125 lower bound theorem is proved for F_p with p!=7 (Fourier + Alon-Furedi); in char 7 only rank>=33 is forced by the certified 33-code.",
+    "alpha(C7^3)=33 is cited from the certified repository record, not re-proved here.",
+    "Direct evaluation gives theta(C7)^3=36.51728326918374; the brief-round display 36.517666 differs in the 4th decimal, comparisons unaffected.",
+    "k=2/k=3 and Hasse-multiplicity closures are cited from prior campaigns (Bucket 2/16, Bucket 30, Round-2 T-1) and not recomputed here."
+  ],
+  "runtime_evidence": {
+    "final_script_runtime_s": 11.744,
+    "stderr_bytes": 0,
+    "python": "/opt/homebrew/opt/python@3.15/bin/python3 -B -W error",
+    "arithmetic": "int64 modular Gaussian elimination; float-free ranks"
+  }
+}

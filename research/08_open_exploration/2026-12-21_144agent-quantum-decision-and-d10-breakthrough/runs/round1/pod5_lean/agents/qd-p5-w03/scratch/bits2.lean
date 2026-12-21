@@ -1,0 +1,266 @@
+import Init
+import Init.Omega
+
+set_option maxHeartbeats 0
+
+namespace QdP5W03
+
+def p5Cyc (n a b : Nat) : Nat :=
+  let d := (a + n - b) % n
+  min d (n - d)
+
+def Z7Point (d : Nat) := Fin d → Fin 7
+
+def p5Z7Conflict (d : Nat) (x y : Z7Point d) : Prop :=
+  ∀ i : Fin d, p5Cyc 7 (x i).val (y i).val < 2
+
+def p5Enc (x : Z7Point 5) : Nat :=
+  (x 0).val + 7 * (x 1).val + 49 * (x 2).val + 343 * (x 3).val + 2401 * (x 4).val
+
+def p5AllowedLo (d : Nat) : Nat := if d = 0 then 6 else d - 1
+def p5AllowedHi (d : Nat) : Nat := if d = 6 then 0 else d + 1
+
+def p5Step (m d w : Nat) : Nat :=
+  (m <<< (p5AllowedLo d * w)) ||| (m <<< (d * w)) ||| (m <<< (p5AllowedHi d * w))
+
+def p5Mask1 (x : Z7Point 5) : Nat := p5Step 1 (x 0).val 1
+def p5Mask2 (x : Z7Point 5) : Nat := p5Step (p5Mask1 x) (x 1).val 7
+def p5Mask3 (x : Z7Point 5) : Nat := p5Step (p5Mask2 x) (x 2).val 49
+def p5Mask4 (x : Z7Point 5) : Nat := p5Step (p5Mask3 x) (x 3).val 343
+def p5Ball (x : Z7Point 5) : Nat := p5Step (p5Mask4 x) (x 4).val 2401
+
+def p5Enc1 (y : Z7Point 5) : Nat := (y 0).val
+def p5Enc2 (y : Z7Point 5) : Nat := (y 0).val + 7 * (y 1).val
+def p5Enc3 (y : Z7Point 5) : Nat := (y 0).val + 7 * (y 1).val + 49 * (y 2).val
+def p5Enc4 (y : Z7Point 5) : Nat :=
+  (y 0).val + 7 * (y 1).val + 49 * (y 2).val + 343 * (y 3).val
+
+theorem p5Allowed_iff (d e : Fin 7) :
+    (e.val = p5AllowedLo d.val ∨ e.val = d.val ∨ e.val = p5AllowedHi d.val)
+      ↔ p5Cyc 7 d.val e.val < 2 := by
+  revert d e
+  decide
+
+theorem p5AllowedLo_lt {d : Nat} (hd : d < 7) : p5AllowedLo d < 7 := by
+  unfold p5AllowedLo
+  split <;> omega
+
+theorem p5AllowedHi_lt {d : Nat} (hd : d < 7) : p5AllowedHi d < 7 := by
+  unfold p5AllowedHi
+  split <;> omega
+
+theorem shiftBit {m e q r w : Nat}
+    (hw : w = 1 ∨ w = 7 ∨ w = 49 ∨ w = 343 ∨ w = 2401)
+    (hr : r < w) (hm : ∀ t, m.testBit t = true → t < w) :
+    ((m <<< (e * w)).testBit (q * w + r) = true) ↔ (q = e ∧ m.testBit r = true) := by
+  rw [Nat.testBit_shiftLeft]
+  constructor
+  · intro h
+    rcases Bool.and_eq_true _ _ |>.mp h with ⟨h1, h2⟩
+    have hge : q * w + r ≥ e * w := of_decide_eq_true h1
+    have hlt : q * w + r - e * w < w := hm _ h2
+    have heq : q = e := by
+      rcases hw with hw | hw | hw | hw | hw
+      · rw [hw] at hr hge hlt; omega
+      · rw [hw] at hr hge hlt; omega
+      · rw [hw] at hr hge hlt; omega
+      · rw [hw] at hr hge hlt; omega
+      · rw [hw] at hr hge hlt; omega
+    have hsub : q * w + r - e * w = r := by rw [heq]; omega
+    rw [hsub] at h2
+    exact ⟨heq, h2⟩
+  · intro h
+    rcases h with ⟨hqe, h2⟩
+    rw [← hqe]
+    have hge : q * w + r ≥ q * w := by omega
+    have hsub : q * w + r - q * w = r := by omega
+    rw [hsub]
+    exact (Bool.and_eq_true _ _).mpr ⟨decide_eq_true hge, h2⟩
+
+theorem stepBit {m d w q r : Nat}
+    (hw : w = 1 ∨ w = 7 ∨ w = 49 ∨ w = 343 ∨ w = 2401)
+    (hr : r < w) (hm : ∀ t, m.testBit t = true → t < w) :
+    (p5Step m d w).testBit (q * w + r) = true ↔
+      (q = p5AllowedLo d ∨ q = d ∨ q = p5AllowedHi d) ∧ m.testBit r = true := by
+  unfold p5Step
+  rw [Nat.testBit_or, Nat.testBit_or]
+  simp only [Bool.or_eq_true]
+  rw [shiftBit (e := p5AllowedLo d) hw hr hm,
+      shiftBit (e := d) hw hr hm,
+      shiftBit (e := p5AllowedHi d) hw hr hm]
+  constructor
+  · intro h
+    rcases h with (⟨h1,h2⟩ | ⟨h1,h2⟩) | ⟨h1,h2⟩
+    · exact ⟨Or.inl h1, h2⟩
+    · exact ⟨Or.inr (Or.inl h1), h2⟩
+    · exact ⟨Or.inr (Or.inr h1), h2⟩
+  · intro h
+    rcases h with ⟨(h1|h1|h1), h2⟩
+    · exact Or.inl (Or.inl ⟨h1,h2⟩)
+    · exact Or.inl (Or.inr ⟨h1,h2⟩)
+    · exact Or.inr ⟨h1,h2⟩
+
+theorem shiftBound {m e w t : Nat} (he : e < 7)
+    (hm : ∀ t, m.testBit t = true → t < w)
+    (ht : (m <<< (e * w)).testBit t = true) : t < 7 * w := by
+  rw [Nat.testBit_shiftLeft] at ht
+  rcases Bool.and_eq_true _ _ |>.mp ht with ⟨h1, h2⟩
+  have hle : t ≥ e * w := of_decide_eq_true h1
+  have hlt : t - e * w < w := hm _ h2
+  have h1' : e * w + (t - e * w) < e * w + w := Nat.add_lt_add_left hlt (e * w)
+  have h2' : e * w + (t - e * w) = t := Nat.add_sub_cancel' hle
+  have h3' : e * w + w = (e + 1) * w := by rw [Nat.add_mul, Nat.one_mul]
+  have h4' : (e + 1) * w ≤ 7 * w := Nat.mul_le_mul_right w (by omega)
+  omega
+
+theorem stepBound {m d w : Nat} (hd : d < 7)
+    (hm : ∀ t, m.testBit t = true → t < w) :
+    ∀ t, (p5Step m d w).testBit t = true → t < 7 * w := by
+  intro t ht
+  unfold p5Step at ht
+  rw [Nat.testBit_or, Nat.testBit_or] at ht
+  simp only [Bool.or_eq_true] at ht
+  rcases ht with (ht | ht) | ht
+  · exact shiftBound (p5AllowedLo_lt hd) hm ht
+  · exact shiftBound hd hm ht
+  · exact shiftBound (p5AllowedHi_lt hd) hm ht
+
+
+theorem p5Cyc7_self (a : Fin 7) : p5Cyc 7 a.val a.val < 2 := by
+  revert a
+  decide
+
+theorem one_testBit {t : Nat} (h : (1 : Nat).testBit t = true) : t < 1 := by
+  have hh : (2 ^ 0 : Nat).testBit t = true := h
+  rw [Nat.testBit_two_pow] at hh
+  have : 0 = t := of_decide_eq_true hh
+  omega
+
+theorem p5Mask1_bound (x : Z7Point 5) :
+    ∀ t, (p5Mask1 x).testBit t = true → t < 7 := by
+  intro t ht
+  unfold p5Mask1 at ht
+  exact stepBound (x 0).isLt (fun t ht => one_testBit ht) t ht
+
+theorem p5Mask2_bound (x : Z7Point 5) :
+    ∀ t, (p5Mask2 x).testBit t = true → t < 49 := by
+  intro t ht
+  unfold p5Mask2 at ht
+  exact stepBound (x 1).isLt (p5Mask1_bound x) t ht
+
+theorem p5Mask3_bound (x : Z7Point 5) :
+    ∀ t, (p5Mask3 x).testBit t = true → t < 343 := by
+  intro t ht
+  unfold p5Mask3 at ht
+  exact stepBound (x 2).isLt (p5Mask2_bound x) t ht
+
+theorem p5Mask4_bound (x : Z7Point 5) :
+    ∀ t, (p5Mask4 x).testBit t = true → t < 2401 := by
+  intro t ht
+  unfold p5Mask4 at ht
+  exact stepBound (x 3).isLt (p5Mask3_bound x) t ht
+
+theorem p5Enc_split4 (y : Z7Point 5) : p5Enc y = (y 4).val * 2401 + p5Enc4 y := by
+  unfold p5Enc p5Enc4; omega
+
+theorem p5Enc_split3 (y : Z7Point 5) : p5Enc4 y = (y 3).val * 343 + p5Enc3 y := by
+  unfold p5Enc4 p5Enc3; omega
+
+theorem p5Enc_split2 (y : Z7Point 5) : p5Enc3 y = (y 2).val * 49 + p5Enc2 y := by
+  unfold p5Enc3 p5Enc2; omega
+
+theorem p5Enc_split1 (y : Z7Point 5) : p5Enc2 y = (y 1).val * 7 + p5Enc1 y := by
+  unfold p5Enc2 p5Enc1; omega
+
+theorem p5Enc4_lt (y : Z7Point 5) : p5Enc4 y < 2401 := by
+  have := (y 0).isLt; have := (y 1).isLt; have := (y 2).isLt; have := (y 3).isLt
+  unfold p5Enc4; omega
+
+theorem p5Enc3_lt (y : Z7Point 5) : p5Enc3 y < 343 := by
+  have := (y 0).isLt; have := (y 1).isLt; have := (y 2).isLt
+  unfold p5Enc3; omega
+
+theorem p5Enc2_lt (y : Z7Point 5) : p5Enc2 y < 49 := by
+  have := (y 0).isLt; have := (y 1).isLt
+  unfold p5Enc2; omega
+
+theorem p5Enc1_lt (y : Z7Point 5) : p5Enc1 y < 7 := by
+  have := (y 0).isLt
+  unfold p5Enc1; omega
+
+theorem p5Ball_testBit_five (x y : Z7Point 5) :
+    (p5Ball x).testBit (p5Enc y) = true ↔
+      (p5Cyc 7 (x 0).val (y 0).val < 2 ∧
+       p5Cyc 7 (x 1).val (y 1).val < 2 ∧
+       p5Cyc 7 (x 2).val (y 2).val < 2 ∧
+       p5Cyc 7 (x 3).val (y 3).val < 2 ∧
+       p5Cyc 7 (x 4).val (y 4).val < 2) := by
+  have hw1 : (1 : Nat) = 1 ∨ (1 : Nat) = 7 ∨ (1 : Nat) = 49 ∨ (1 : Nat) = 343 ∨ (1 : Nat) = 2401 := Or.inl rfl
+  have hw7 : (7 : Nat) = 1 ∨ (7 : Nat) = 7 ∨ (7 : Nat) = 49 ∨ (7 : Nat) = 343 ∨ (7 : Nat) = 2401 := Or.inr (Or.inl rfl)
+  have hw49 : (49 : Nat) = 1 ∨ (49 : Nat) = 7 ∨ (49 : Nat) = 49 ∨ (49 : Nat) = 343 ∨ (49 : Nat) = 2401 := Or.inr (Or.inr (Or.inl rfl))
+  have hw343 : (343 : Nat) = 1 ∨ (343 : Nat) = 7 ∨ (343 : Nat) = 49 ∨ (343 : Nat) = 343 ∨ (343 : Nat) = 2401 := Or.inr (Or.inr (Or.inr (Or.inl rfl)))
+  have hw2401 : (2401 : Nat) = 1 ∨ (2401 : Nat) = 7 ∨ (2401 : Nat) = 49 ∨ (2401 : Nat) = 343 ∨ (2401 : Nat) = 2401 := Or.inr (Or.inr (Or.inr (Or.inr rfl)))
+  unfold p5Ball
+  rw [p5Enc_split4]
+  rw [stepBit (m := p5Mask4 x) (d := (x 4).val) (w := 2401) (q := (y 4).val) (r := p5Enc4 y)
+      hw2401 (p5Enc4_lt y) (p5Mask4_bound x)]
+  unfold p5Mask4
+  rw [p5Enc_split3]
+  rw [stepBit (m := p5Mask3 x) (d := (x 3).val) (w := 343) (q := (y 3).val) (r := p5Enc3 y)
+      hw343 (p5Enc3_lt y) (p5Mask3_bound x)]
+  unfold p5Mask3
+  rw [p5Enc_split2]
+  rw [stepBit (m := p5Mask2 x) (d := (x 2).val) (w := 49) (q := (y 2).val) (r := p5Enc2 y)
+      hw49 (p5Enc2_lt y) (p5Mask2_bound x)]
+  unfold p5Mask2
+  rw [p5Enc_split1]
+  rw [stepBit (m := p5Mask1 x) (d := (x 1).val) (w := 7) (q := (y 1).val) (r := p5Enc1 y)
+      hw7 (p5Enc1_lt y) (p5Mask1_bound x)]
+  unfold p5Mask1
+  -- bit at (y 0).val * 1 + 0
+  have hone : p5Enc1 y = (y 0).val * 1 + 0 := by unfold p5Enc1; omega
+  rw [hone]
+  rw [stepBit (m := 1) (d := (x 0).val) (w := 1) (q := (y 0).val) (r := 0)
+      hw1 (by omega) (fun t ht => one_testBit ht)]
+  have h10 : (1 : Nat).testBit 0 = true := by decide
+  simp only [h10, and_true]
+  rw [p5Allowed_iff (x 0) (y 0), p5Allowed_iff (x 1) (y 1), p5Allowed_iff (x 2) (y 2),
+      p5Allowed_iff (x 3) (y 3), p5Allowed_iff (x 4) (y 4)]
+  constructor
+  · intro h
+    rcases h with ⟨h4, h3, h2, h1, h0⟩
+    exact ⟨h0, h1, h2, h3, h4⟩
+  · intro h
+    rcases h with ⟨h0, h1, h2, h3, h4⟩
+    exact ⟨h4, h3, h2, h1, h0⟩
+
+theorem p5Z7Conflict_five (x y : Z7Point 5) :
+    p5Z7Conflict 5 x y ↔
+      (p5Cyc 7 (x 0).val (y 0).val < 2 ∧
+       p5Cyc 7 (x 1).val (y 1).val < 2 ∧
+       p5Cyc 7 (x 2).val (y 2).val < 2 ∧
+       p5Cyc 7 (x 3).val (y 3).val < 2 ∧
+       p5Cyc 7 (x 4).val (y 4).val < 2) := by
+  constructor
+  · intro h
+    exact ⟨h 0, h 1, h 2, h 3, h 4⟩
+  · intro h i
+    have hi : i.val = 0 ∨ i.val = 1 ∨ i.val = 2 ∨ i.val = 3 ∨ i.val = 4 := by
+      have := i.isLt; omega
+    rcases hi with hi | hi | hi | hi | hi
+    · have hie : i = 0 := Fin.ext hi
+      rw [hie]; exact h.1
+    · have hie : i = 1 := Fin.ext hi
+      rw [hie]; exact h.2.1
+    · have hie : i = 2 := Fin.ext hi
+      rw [hie]; exact h.2.2.1
+    · have hie : i = 3 := Fin.ext hi
+      rw [hie]; exact h.2.2.2.1
+    · have hie : i = 4 := Fin.ext hi
+      rw [hie]; exact h.2.2.2.2
+
+theorem p5Ball_testBit (x y : Z7Point 5) :
+    (p5Ball x).testBit (p5Enc y) = true ↔ p5Z7Conflict 5 x y := by
+  rw [p5Ball_testBit_five, p5Z7Conflict_five]
+
+end QdP5W03

@@ -1,0 +1,841 @@
+{
+  "schema": "qd-p2-w22-prior-art-synthesis-v1",
+  "agent": "qd-p2-w22",
+  "pod": "pod2_quantum_lower",
+  "assignment": "Prior-art synthesis for quantum lower bound",
+  "generated_local": "2026-12-21T00:15:00-05:00 (finalized 2026-12-21T10:05:00-05:00)",
+  "status": "synthesis (read-only prior-art map; no new m=11 witness; no new upper certificate)",
+  "paths": {
+    "root": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon",
+    "campaign": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough",
+    "prior": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough",
+    "my_dir": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod2_quantum_lower/agents/qd-p2-w22"
+  },
+  "bottom_line": [
+    "Bracket remains 10 <= alpha*(C7 strong-square) <= 11; alpha*(C7)=3; alpha_q(C7 strong-square)=10 (projective/maximally entangled, literature); theta(C7)=3.3176672073940954, theta(C7)^2=11.006915699018139, floor=11.",
+    "Prior campaign (2026-12-21_144agent-lower-and-quantum-breakthrough) exhausted 24 quantum seats (12 upper + 12 lower each round). No m=11 POVM code, no m=11 povm_code manifest, no accepted degree-4 certificate. Best numerical zero-product residual was 2.5093447466420672e-06 at r=36 (W06 round-2 polish of the site-invariant Gu GNS artifact); best non-artifact general-PSD improvement was 1.0597e-05 at r=12 (W08 polished W07 s=2). All are 6-7 orders above the 1e-12 witness threshold.",
+    "The naive common-covariant Z7^2 / Weyl-Heisenberg ansatz is already excluded: L2 gives m<=r<=10 for a common unitary orbit of seeds; full site-transitive covariance gives d>=m=11, so Z7^2- or Aut(C7^2)-covariant POVMs at d=7,8,9,10 are impossible. 'Non-commuting projective' alone does not evade this; per-message reps/gauges or symmetry breaking are required.",
+    "alpha_q(C7^2)=10 (projective, H=I/d) also means an m=11 witness must be non-projective or have non-uniform H; a projective maximally-entangled ansatz cannot yield m=11.",
+    "Full general-PSD block-frame K=r (complete parametrisation) was run only up to r=8 in prior work (plus factor-rank s=2 at r=9..12 and GNS artifacts r=16,25,36). Full K=r at r=9,10,11 and correct-GNS extensions to original d=7..11 (r=49,64,81,100,121) are genuinely fresh.",
+    "Exact Q(zeta7) lift machinery exists and works (standalone exact verifier with exact LDL^T PSD certificates over Q, Q(i), Q(sqrt2), Q(rho), Q(zeta7)); it failed on prior float near-candidates only because entry errors (~0.04/0.008) are far above rational-uniqueness thresholds and because Q(zeta7) is dense over Q (spurious LLL fits). Fresh exact work must build algebraic structure in from the start or wait for a <1e-12 candidate.",
+    "HS-Gram first-order relaxation: m=10,11 optimal, m=12 infeasible (reproduced in this seat); its threshold equals floor(theta^2)=11, so it cannot exclude m=11. It is a calibration, not a route to an m=11 upper bound.",
+    "Theta and Schrijver theta' coincide at 11.006916 on C7^2; no published or repo spectral/commuting/rank relaxation below 11 survives. The open m=11 exclusion is exactly the Gap-Lemma defect D=5 case (D=49-4m=5 for m=11; theta gives only D>=5)."
+  ],
+  "terminology_warning": {
+    "issue": "Two different uses of the letter d/r in prior quantum work.",
+    "frame_and_block_rank": "In the rank-one-per-site frame W_i in C^{49 x r} and the general block frame W_i in C^{49K x r}, r = rank(rho) = effective local Hilbert dimension after compression to supp(rho). K=1 is one rank-one effect per site; K=r is complete for general PSD effects on C^r.",
+    "gns_original_d": "In the GNS multiplication-operator extraction (upper W08 / round-2 W06), d is the original local Hilbert dimension entering the moment space L^2(M_d) of dimension d^2; the truncated GNS operator space has rank r=d^2. Thus 'd=4,5,6' corresponds to r=16,25,36 (and 'd=7..11' would mean r=49,64,81,100,121).",
+    "consequence": "Claims that 'local d=7..11 is fresh' must say which d. Rank-one frame searches already covered r=7..16 (so C^7..C^16 rank-one frames were tried); general PSD K=r was only run to r=8; GNS extraction was only run at original d<=6 (r<=36)."
+  },
+  "chronology": [
+    {
+      "when": "2026-12-20 (early)",
+      "campaign": "research/08_open_exploration/2026-12-20_classical-spectral-point-vs-entanglement",
+      "what": "Beigi-theta diagnostics: alpha*(C7)<=floor(theta(C7))=3; alpha*(C7^2)<=floor(theta(C7)^2)=floor(11.006915699)=11. No dimension<=4 m=11 POVM found; m=11 left open. Fractional Haemers all-field 7/2 already closed.",
+      "exact_values": [
+        "theta(C7)=3.3176672073940954",
+        "theta(C7)^2=11.006915699018139",
+        "floor=11",
+        "alpha(C7^2)=10 classical"
+      ],
+      "citations": [
+        {
+          "path": "research/08_open_exploration/2026-12-20_classical-spectral-point-vs-entanglement/README.md",
+          "lines": "8-19"
+        }
+      ]
+    },
+    {
+      "when": "2026-12-20",
+      "campaign": "research/08_open_exploration/2026-12-20_alpha-star-c7-sq",
+      "what": "Independent audit of alpha*(C7^2) and the Mergen preprint. Exact Gap Lemma reformulation: d(Q)=Tr(H-sum_i A_i(Q))>=0, D=sum_Q d(Q)=n^2-4m, target D>=9. Degree-2 tracial NPA = theta(C7)^2 = 11.006916 (540x540 feasible at m=11). Earliest m=11 POVM search (d=3..6): no witness; best Fo=0.3125920609135062 (r=4). Mergen proof unverifiable (4/25-page preview, 404 review URL, no arXiv/Lean/code located); not refuted.",
+      "exact_values": [
+        "best Fo by r=3..6: 0.4448303639, 0.3125920609, 0.4833794084, 0.3957993944",
+        "alpha_q(C7^2)=10 known (projective only, not an alpha* upper bound)"
+      ],
+      "citations": [
+        {
+          "path": "research/08_open_exploration/2026-12-20_alpha-star-c7-sq/README.md",
+          "lines": "18-29,31-49,56,122-125"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-20_alpha-star-c7-sq/results/povm_search.json",
+          "lines": "m11_search[] and summary (JSON, no line numbers)"
+        }
+      ]
+    },
+    {
+      "when": "2026-12-20",
+      "campaign": "research/08_open_exploration/2026-12-20_alpha-star-c7-sq-close",
+      "what": "Degree-3 NPA-2 SDP and Gap-Lemma attack. Exact 392-slot/389-free SDP with ten localizing blocks [21,10,6,3,12,6,12,6,24,12] (sum 112) plus two degree-2 blocks (50,49). m=10 feasible p~1/49; m=11 not excluded: unscaled CLARABEL NumericalError; SCS fixed p=0.0005 gives pseudo-moment with min block eigenvalue -1.92e-9, equality residual 3.82e-13, full M2 min eig -1.66e-12. Clique localizers at degree 3 are structurally redundant. Gap Lemma local lemma psi(Q)=||H^{1/2}-V_Q^{1/2}||_2^2 <= d(Q); ||R_Q||_1<=2d(Q) refuted (ratio ~16.97); scalar relaxation admits m=12, D=1.",
+      "exact_values": [
+        "p=0.0005",
+        "min eig -1.9203529896e-9",
+        "D=49-4m",
+        "Hales D=9 at n=7",
+        "d=1/(49p)=40.816, purity d>=36, moment rank 530 -> d>=24 (later audit)"
+      ],
+      "citations": [
+        {
+          "path": "research/08_open_exploration/2026-12-20_alpha-star-c7-sq-close/README.md",
+          "lines": "14-19,36-43,56-65,76-79"
+        }
+      ]
+    },
+    {
+      "when": "2026-12-20 (adjacent)",
+      "campaign": "research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament / runs/round2/t2_quantum",
+      "what": "T-2 quantum/non-signaling *global functional* attempt for Theta(C7) (upper-bound side). All four routes collapsed or were killed (theta-capped functionals, tracial=chi_bar_f, K_0=alpha, Bell/NS homomorphism games pinned to integers; tensor/CVZ functionals >=3.78 > theta). Not an alpha*(C7^2) lower-bound search; no m=11 POVM work. Records the 'entanglement-sound dilemma': a valid sub-theta all-d functional would prove the strictly harder open Theta_*(C7)<theta(C7).",
+      "citations": [
+        {
+          "path": "research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round2/t2_quantum/ROUND2_REPORT.md",
+          "lines": "9-18,46-83,85-101"
+        }
+      ]
+    },
+    {
+      "when": "2026-12-21 (prior campaign, Round 1)",
+      "campaign": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough",
+      "what": "Pod 4 (quantum, 12 upper + 12 lower) Round 1. Upper: degree-4 reduction counts; 4,957-variable 2x2 clique-localizer K-lift built but not solved; no CLARABEL degree-4 certificate; degree-3 m=11 SCS pseudo-moment re-audited; Gap strip reduction and local lemmas; GNS multiplication-operator extraction (Gu formula) produced a near-feasible r=16 PSD tuple with raw pair residual 4.895e-6 (normalized 2.29078e-5); covariant no-go d>=11. Lower: rank-one frame sweep r=3..16 (K=1), general PSD block frame K=1..r at r=2..8, exact-sum general-POVM L-BFGS-B r=2..5, structured ansatze (Fourier, cyclic Z7-covariant, sparse), exact verifier/lift toolkit, structural no-gos, HS-Gram and theta diagnostics. Lead audit: 241 npz scanned, 135 rho+beta candidates checked, 0 feasible at 1e-12; best residual 4.86169659627599e-05 (W05 r=5 complex). SYNC_01: 0 official m=11 povm_code manifests; 5 m=10 controls; bracket {10,11}.",
+      "exact_values": [
+        "best general-POVM residual R1: 4.86169659627599e-05 (r=5 complex, W05)",
+        "W05 r=5 real 5.117574e-5; r=4 real 6.452116e-5; r=3 complex 9.618599e-5; r=2 complex 1.472526e-4",
+        "K=1 frame lead sweep best Fo r3..16: 0.444714, 0.312552, 0.240308, 0.194684, 0.163663, 0.1407, 0.126291, 0.114141, 0.196121, 0.208184, 0.200418, 0.178393, 0.160071, 0.148377",
+        "W07 K=1 r=9..16 best Fo: 0.123771, 0.110262, 0.106244, 0.101645, 0.097952, 0.092801, 0.084078, 0.085573",
+        "K=r block frame W11 r=3..8 best Fo: 0.44445, 0.31253, 0.24013, 0.19503, 0.16371, 0.14135 (approx; r=8 K=4 0.141352 exact)",
+        "GNS Gu raw pair residual 4.895e-6 at r=16 -> normalized 2.290778307956164e-5; r=25 1.6732e-5; r=36 8.6044e-6",
+        "HS-Gram: m=9,10,11 feasible; m=12 infeasible; m=11 boundary min eig P+(m-1)Q = 4.259e-6",
+        "theta' = theta = 11.006915699... (CLARABEL 11.006915701298640)"
+      ],
+      "citations": [
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/LOWER_REPORT.md",
+          "lines": "3-47,49-96"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-pod4-lower/README.md",
+          "lines": "5-13,31-38,40-60,89-118"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/upper/ROUPER_REPORT.md",
+          "lines": "16-24,28-49,54-79,152-168,170-218,224-271,293-309"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/upper/agents/lq-p4u-w08/README.md",
+          "lines": "31-94,138-167"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w06/README.md",
+          "lines": "8-40,86-110"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w08/README.md",
+          "lines": "7-18,84-92,121-140"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w09/README.md",
+          "lines": "9-38,54-109,128-137"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w10/README.md",
+          "lines": "8-60,79-91,93-128,130-180"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w03/README.md",
+          "lines": "11-23,50-82,137-172,215-240"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w05/README.md",
+          "lines": "8-35,111-140,142-233"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w07/README.md",
+          "lines": "23-59,125-137"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w11/README.md",
+          "lines": "6-15,37,64-76,97-123,248-256"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w01/README.md",
+          "lines": "1,16-33"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w02/README.md",
+          "lines": "9-24,55,94-108,137-192"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w04/README.md",
+          "lines": "8-78,137-200"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/SYNC_01.md",
+          "lines": "40-43,84-90"
+        }
+      ]
+    },
+    {
+      "when": "2026-12-21T03:29:48Z (prior campaign, SYNC_01)",
+      "campaign": "prior SYNC_01",
+      "what": "Independent audit: quantum bracket unchanged; 0 accepted m=11 codes, 0 degree-4 certificates, 0 official npa_degree4 manifests; 5 m=10 povm_code controls checked_noncertificate; best reported lower residual ~4.86e-5 >> 1e-12; Round-2 orders R2-5 (upper: clean 4,957-var K-lift with CLARABEL and exact/interval dual; Gap strip) and R2-6 (lower: continue general PSD m=11 POVM/frame targeted searches, polish GNS/low-rank near-candidates; only report if exact/verified Gram+orthogonality<1e-12).",
+      "citations": [
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/SYNC_01.md",
+          "lines": "7-12,40-43,84-90"
+        }
+      ]
+    },
+    {
+      "when": "2026-12-21 (prior campaign, Round 2)",
+      "campaign": "prior rounds round2/pod4_lower_round2 and pod4_upper_round2",
+      "what": "Lower: reconstructed GNS Gu (constant-block artifact) and corrected site-dependent Gc; W06 rho-free PGD polish of Gu-driven PSD beta ensembles: r=36 2.5093447466420672e-6 (d=6 original), r=25 4.0337e-6, r=16 7.1692e-6; W08 constraint-preserving PGD: W07 s=2 r=9..12 polished to 1.581e-5, 1.490e-5, 1.193e-5, 1.060e-5; GNS Gu r16 to 9.7551e-6; W05 r5 to 3.7258e-5; W02 r3 uniform to 8.0555e-5. W05 L-BFGS-B: r5 cplx 4.7421e-5 (observed 4.7060e-5), r5 real 4.7430e-5, r4 6.30e-5, r3/r7 8.0154e-5, r8 1.47e-4. W02 PGD r5 4.5023e-5, r3 uniform 7.14e-4->1.95445e-4. W04 independent audit of 38 unique arrays: 26 usable PSD ensembles, 0 ready, 0 <1e-12; exact rational/algebraic lift probe fails (entries errors 0.04/0.008 vs thresholds 3.47e-3/1.39e-4 at D=12/60; trace_rho_equals_one fails; Q(zeta7) LLL fits are spurious dense approximations). Lead audit 103 npz / 73 ensembles: 0 feasible at 1e-12, 67 PSD within 1e-9. Upper: exported 4,957-var K-lift (22 realified blocks, A 19593x4957, 53 eq rows rank 27, 44 ineq rank 21, nullspace 4930, stored nnz 749,500 vs 269,877 true; 552 missing exact zero rows, 23 redundant ineq). Full-K CLARABEL MaxTime after 1 iteration (577/589 s), non-PSD garbage; mode X/E NumericalError; no certificate; one test manifest rejected by shared verifier. Strip inequality open; commuting + uniform-H reductions proved; projection sum ranks<=3d proved d<=3 only. SYNC_02: bracket unchanged; no m=11 code; exact residuals listed; no inflated claims.",
+      "exact_values": [
+        "best overall R2: 2.5093447466420672e-06 at r=36 (W06 polished Gu, d=6 original)",
+        "W06: d4/r16 7.1692e-6, d5/r25 4.0337e-6, d6/r36 2.5093e-6",
+        "GNS Gu normalized 2.290778307956164e-5 at r=16 (min eig beta +3.530372e-6, min eig rho 1.729882e-4); Gc 3.263580081073688e-5 (min eig beta +2.580856e-6, min eig rho 0.0188078), unpolished, nonstationary",
+        "W08: W05 r5 3.72578e-5; W02 r3 uniform 8.05551e-5; W07 s=2 r9..12 1.58128e-5, 1.49031e-5, 1.19314e-5, 1.05970e-5; GNS r16 Gu 9.75506e-6",
+        "W04: 38 unique arrays audited; 26 usable PSD; 0 ready; 0 strict <1e-12; lift D=12 entry error 0.04 vs 3.47e-3; D=60 error 0.008 vs 1.39e-4",
+        "theta(G[U])=9.7476824644 < 10 for |U|=40, 144 edges (W09 exact rational dual y=39/4); full-rank-effect no-go m<=10"
+      ],
+      "citations": [
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round2/pod4_lower_round2/ROUND2_REPORT.md",
+          "lines": "3-32,34-49,51-81"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round2/pod4_lower_round2/agents/lq-pod4-lower/README.md",
+          "lines": "11-35,44-62,65-93"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round2/pod4_lower_round2/agents/lq-p4l-w06/README.md",
+          "lines": "10-41,43-60,62-86"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round2/pod4_lower_round2/agents/lq-p4l-w07/README.md",
+          "lines": "20-55,57-76"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round2/pod4_lower_round2/agents/lq-p4l-w08/README.md",
+          "lines": "8-24,59-64,85-95"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round2/pod4_lower_round2/agents/lq-p4l-w04/README.md",
+          "lines": "8-89,91-168"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round2/pod4_lower_round2/agents/lq-p4l-w05/README.md",
+          "lines": "29,59-91"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round2/pod4_upper_round2/ROUPER_REPORT_R2.md",
+          "lines": "14-46,47-75,80-125,126-194"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/SYNC_02.md",
+          "lines": "13-14,30-39,51-58"
+        }
+      ]
+    },
+    {
+      "when": "2026-12-21T04:31:29Z (prior campaign, SYNC_02)",
+      "campaign": "prior SYNC_02",
+      "what": "Final audit: corridor unchanged; quantum unchanged (10<=alpha*(C7^2)<=11); 0 accepted m=11 codes/manifests; only m=10 control manifest; best polished d6 residual 2.50934474664e-6; corrected GNS Gc residual 3.26358008107e-5 is a PSD near-ensemble not a code; no exact algebraic lift. Remaining blockers: degree-4 certificate, Gap strip, m=11 code.",
+      "citations": [
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/SYNC_02.md",
+          "lines": "7-14,30-39,51-58"
+        }
+      ]
+    },
+    {
+      "when": "2026-12-21 (current campaign, Round 1)",
+      "campaign": "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough",
+      "what": "New 144-agent campaign. Pod 1: degree-4 symmetry-reduced NPA direct m=11 feasibility/Farkas + Gap strip. Pod 2: m=11 lower construction: polish Gc (3.2636e-5) and d=6 (2.5093e-6) arrays; expand local Hilbert d=7..11, especially d=7 Z7^2/Weyl-Heisenberg covariant; non-commuting projective reps; any <1e-12 survivor must be lifted to exact Q(zeta7). Pod 3 classical lower bound d=10/high-d. Pod 4 upper frontiers. Pod 5 Lean bucket checkers + rational Farsas verifier. Pod 6 audit. Round-1 isolation: this seat read no pod1/3/4/5/6 outputs.",
+      "citations": [
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/COMMON_BRIEF.md",
+          "lines": "16-33,58-79,94-101"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/TARGETS.md",
+          "lines": "35-52,59-65"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/PRIOR_STATE.md",
+          "lines": "22-54"
+        }
+      ]
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "M1_higher_local_d",
+      "name": "Higher local Hilbert dimension d=7..11 (and full general PSD at rank r=9,10,11)",
+      "prior_work": [
+        "Rank-one-per-site frame (K=1) r=3..16 was already searched: R1 lead sweep r=7 0.163663, r=8 0.1407, r=9 0.126291, r=10 0.114141, r=11 0.196121; W07 r=9..16 best Fo 0.123771,0.110262,0.106244,0.101645,0.097952,0.092801,0.084078,0.085573; W01 r=3..12 148 runs (r=12 0.09768496).",
+        "General PSD K=r block frame (complete parametrisation) was run at r=3..8 only: lead r=3..5 K=r (Fo 0.785675,0.596932,0.498807); W11 66 runs r=3..8 K=1..r (best Fo r3..8 ~0.44445,0.31253,0.24013,0.19503,0.16371,0.14135); W05 block pilot r=2..5 K=1..r; R2 W05 exact-sum general POVM r=6..8 (residuals 9.0e-5, 8.0e-5, 1.47e-4). R2 W03 factor-rank-s engine + W11 r=9..16 continuation were planned but NOT completed (wrap-up).",
+        "Factor-rank s=2 general PSD at r=9..12 was run (W07 R1): residual metrics 4.948e-4, 3.492e-4, 4.051e-4, 2.862e-4; R2 W08 polished these to 1.581e-5, 1.490e-5, 1.193e-5, 1.060e-5.",
+        "GNS multiplication-operator extraction was run at original d=4,5,6 (r=16,25,36) only (Gu artifact) plus W10 reproduction r=4..36 (d=2..6). Correct Gc was reconstructed at r=16 (3.26358e-5) but never polished and not extended to d=7..11 (r=49,64,81,100,121)."
+      ],
+      "what_is_closed": "Nothing is proved closed for generic d=7..11. But rank-one K=1 d=7..16 is heavily searched (numerical local minima, not proofs); common-covariant/translation-covariant versions at d<=10 are excluded analytically (see M2).",
+      "what_is_genuinely_fresh": [
+        "Full general-PSD K=r block-frame at r=9,10,11 (complete parametrisation; r=9,10,11 had only K=1 frame or s=2 factor-rank runs, never full K=r). Also K=r at r=7,8 with modern rho-free PGD/L-BFGS and good seeds (only shallow Adam pilots so far).",
+        "Correct GNS Gc multiplication-operator extraction at original d=7..11 (r=49,64,81,100,121) from the old degree-3 SCS p=0.0005 pseudo-moment; PSD projection + rho-free PGD polish (W06 recipe) / L-BFGS-B; compare residuals with r=16/25/36. Fresh because prior GNS stopped at d=6.",
+        "Polish the unpolished correct Gc r=16 first (nonstationary; raw 3.26358e-5) to test whether Gc basin polishes below the Gu r=16 polished value 7.1692e-6."
+      ],
+      "recommended_next_steps": [
+        "Reconstruct Gc (site-dependent conjugation) at r=49,64,81,100,121 using the R1 upper W08/R2 W07 formula with top-r PSD truncation of M2; record min eig of G_a, H0, site variation, sum residual, normalized cross residual; PSD-project negatives and run rho-free PGD (alternating PSD/equal-sum projections, line search on quartic F) and L-BFGS-B.",
+        "Run full K=r general-PSD block-frame Adam/L-BFGS at r=9,10,11 with warm starts from GNS truncations, W07 s=2 arrays and Gc; monitor projected-gradient stationarity and report both Fo and authoritative common.verify_ensemble residual metric.",
+        "Use the exact general block-frame complete parametrisation W_i in C^{49K x r}, W_i=Q_i diag(lam), Q_i^*Q_i=I_r, MK=M kron ones(K,K), Fo=2 sum_{i<j}||MK o (W_i W_j^*)||_F^2 for K=r; do not claim K=1 negatives as general-PSD evidence."
+      ],
+      "citations": [
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-pod4-lower/README.md",
+          "lines": "5-13,40-60,115-118"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w07/README.md",
+          "lines": "23-59"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w11/README.md",
+          "lines": "6-15,37,64-76,97-123"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round2/pod4_lower_round2/agents/lq-p4l-w05/README.md",
+          "lines": "29,59-91"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round2/pod4_lower_round2/agents/lq-p4l-w06/README.md",
+          "lines": "10-41,62-86"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round2/pod4_lower_round2/agents/lq-p4l-w07/README.md",
+          "lines": "20-55,57-76"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w03/README.md",
+          "lines": "50-82"
+        }
+      ]
+    },
+    {
+      "id": "M2_Z7sq_Weyl_Heisenberg_covariance",
+      "name": "Z7^2 / Weyl-Heisenberg covariance",
+      "prior_work": [
+        "R1 lower W06 Lemma L2 (common covariance / Weyl-Heisenberg-Gabor cap): if all frames are generated from seeds g_i by the same unitary representation U_u of the translation group, w_i^u=U_u g_i (in particular a common WH displacement representation), the diagonal condition at a fixed vertex forces {g_i} pairwise orthogonal, hence m<=r<=10. Full-translation-covariant common-character family is a special case.",
+        "R1 lower W06 Family B: cyclic Z7-covariant frames (Weyl-Heisenberg/Gabor-adapted direction), K=1, r=6..10, frame-exact block Stiefel parametrisation; best Fo r=6 936.87, r=7 596.49, r=8 1639.81, r=9 2353.79, r=10 3143.15 (their unnormalized Fo conventions). No witness.",
+        "R1 lower W06 Family A: fully translation-covariant Fourier/character frames, r=6..10, best Fo 4809..2745, provably capped m<=r by L2.",
+        "R1 upper W08: vertex-transitive covariance P_i^{g u0}=U_g P_i^{u0} U_g^dag forces at u0 pairwise orthogonal ranges, sum_i rank<=d and all Tr B_i=d/49>0 -> d>=m=11. Consequence: translation-covariant Weyl POVMs on C^7 (d=7) are impossible; irreducible Aut(C7^2) reps have dimensions {1,2,4,8}, so no irreducible Aut-covariant solution for d=11..16 (reducible not exhaustively searched).",
+        "R1 lower W08: 7 Weyl-Heisenberg MUBs of C^7 have all cross-basis overlaps |<.|.>|=1/sqrt(7) != 0; a rank-one r=7 dictionary drawing from these bases must use one basis on any connected active region -> commuting -> m<=10. Single complex-Hadamard/Fourier basis commuting -> m<=10; explicit MUB-row / Fourier-character m=11 designs Fo=2.822/2.980."
+      ],
+      "what_is_closed": [
+        "Common-covariant seed orbits w_i^u=U_u g_i with the same U_u for all messages: m<=r; so r<=10 cannot host m=11 (L2). This includes common WH displacement reps on C^7.",
+        "Full site-transitive covariance of any PSD protocol (including projective/WH): d>=m=11. Therefore d=7,8,9,10 fully covariant under Z7^2 translations (or Aut(C7^2)) is impossible. Projective phases cancel in conjugation U_g A U_g^dag, so this also holds for WH projective reps.",
+        "Irreducible Aut(C7^2)-covariant protocols at d=11..16: irreps dims {1,2,4,8}; no irreducible solution. Reducible reps were not exhaustively searched."
+      ],
+      "what_is_genuinely_fresh": [
+        "Message-dependent representations/gauges: w_i^u = U^{(i)}_u g_i with different cocycles or U^{(i)}_u = D_i U_u D_i^dag (D_i per-message unitaries that do not commute with U_u). This breaks the common-U_u hypothesis of L2 and the site-covariance hypothesis (effects get conjugated differently per message).",
+        "Covariance under a proper subgroup H<Z7^2 only (e.g. cyclic order-7 translation) with defect/broken symmetry at some sites/messages; prior W06 Family B was K=1 rank-one only and only cyclic Z7-covariant, not full site-covariant, so a general-PSD K=r or broken-symmetry version is not covered.",
+        "Full site-covariant WH constructions at d=11..16 with reducible reps (prior only excluded irreps; d=11 needs e.g. 1+... reducible decomposition)."
+      ],
+      "recommended_next_steps": [
+        "Do NOT spend search budget on a common WH/Z7^2-covariant ansatz at d<=10: analytically excluded. If attempting it, explicitly break the common-U_u assumption or the vertex-transitive covariance.",
+        "Design per-message WH reps: w_i^u = D_i U_u g_i or U^{(i)}_u g_i with distinct phase/cocycle labels; test vanishing of confusable pair products and frame sums in a small structured parameterization.",
+        "Test broken covariance: covariant on 48 vertices or under an order-7 subgroup, with one fundamental domain defect; keep general PSD effects K=r, since prior cyclic Family B was only K=1."
+      ],
+      "citations": [
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w06/README.md",
+          "lines": "22-28,64-114"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/upper/agents/lq-p4u-w08/README.md",
+          "lines": "152-159"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w08/README.md",
+          "lines": "18,84-92"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/upper/ROUPER_REPORT.md",
+          "lines": "214-217"
+        }
+      ]
+    },
+    {
+      "id": "M3_noncommuting_projective_reps",
+      "name": "Non-commuting projective representations / projective POVM ansatze",
+      "prior_work": [
+        "Literature: alpha_q(C7^2)=10 (projective/maximally entangled; Man\u010dinska-Roberson + Roberson projective rank + Hales); alpha_q<=alpha*. Projective maximal entanglement cannot give m=11.",
+        "R1 lower W08: commuting m<=10; MUB/WH MUB dictionary forced commuting; explicit structured MUB-row/Fourier designs Fo=2.822/2.980; all-sites-active rigidity (m=r rank-one all-active -> rank(rho)=1 impossible); classical-support saturation.",
+        "R1 upper W08: Auto-covariant d>=11; direct uniform-H real d=2,3,4 gradient POVM searches short diagnostic only (residuals 0.056/0.108 etc.).",
+        "R1 lower W10: state-weighted single-POVM SWOP is trivially feasible at m=11 in D=11..49 and does not bound alpha*; single-index objects are not the two-index alpha* ensemble.",
+        "R2 lower W09: all near-candidates violate the per-vertex rank budget massively; general PSD beta cannot be compressed to low rank."
+      ],
+      "what_is_closed": "Projective maximally-entangled (H=I/d, projectors) m<=alpha_q=10. Commuting/diagonal any-rank m<=10. MUB/single-basis rank-one dictionaries m<=10. Common-covariant reps m<=r.",
+      "what_is_genuinely_fresh": [
+        "Non-projective/non-uniform protocols built from non-commuting projective representations, e.g. per-message Weyl-Heisenberg displacements with different gauges, or POVM elements that are sums of non-commuting rank-one projectors across inequivalent reps. Since alpha_q=10, any projective H=I/d ansatz is dead; projectivity/maximal entanglement must be broken.",
+        "Message-dependent projective reps/gauges (as in M2) combined with general PSD effects; no prior systematic search located.",
+        "Broken-symmetry designs mixing multiple WH/MUB bases only on non-confusable active sites (nonzero cross overlaps forbid mixing across confusable sites)."
+      ],
+      "recommended_next_steps": [
+        "State explicitly in any note which of (i) non-uniform rho, (ii) non-projective/higher-rank beta, (iii) noncommuting POVMs is being exercised; a purely projective H=I/d code is excluded by alpha_q=10.",
+        "Low-dimensional structured search: w_i^u = sum_k D_{i,k} U_u g_{i,k} with 1<=k<=K (K>1 per site = non-projective effects), different per-message cocycles; enforce frame sums exactly and optimize zero products.",
+        "Use the exact-sum general POVM parametrisation (W05 R1 Cholesky S^{-1/2} map) or block-frame K=r; check whether non-commuting effects are actually present (not simultaneously diagonalizable)."
+      ],
+      "citations": [
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w08/README.md",
+          "lines": "7-18,84-92,121-140"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/upper/agents/lq-p4u-w09/prior_art.md",
+          "lines": "9-26,60-73"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w10/README.md",
+          "lines": "50-60,130-147"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round2/pod4_lower_round2/agents/lq-p4l-w09/README.md",
+          "lines": "rank/KKT diagnostics (see ROUND2_REPORT member claim line 62)"
+        }
+      ]
+    },
+    {
+      "id": "M4_general_PSD_block_frames",
+      "name": "General PSD block frames / complete K=r parametrisation",
+      "prior_work": [
+        "R1 lead exact block-frame reformulation: beta_i^u=sum_{k=1}^r w_{i,u,k} w^*; W_i in C^{49r x r}, W_i^*W_i=rho, W_i=Q_i diag(lam), Q_i^*Q_i=I_r; MK=M kron ones(r,r), MK o (W_i W_j^*)=0 for i!=j. K=1 is rank-one-per-site (strict restriction); K=r is complete for general PSD beta at rank r. Exact P3 m=2 r=3 counterexample shows K=1 is not WLOG.",
+        "R1 W03 validated general block-frame engine 18/18 checks and general-K relaxation; R1 W11 66 block-frame runs r=3..8 K=1..r; R1 W02 PGD/AP/DR; R1 W05 direct exact-sum POVM; R2 W01 verified general-K block-frame library; R2 W03 factor-rank-s engine (beta factor rank s per site; s=2 runs); R2 W11 block-frame K=r continuation at r<=8 only.",
+        "Known numerical landscape: K>1 only marginally improves Fo at small r in shallow Adam pilots (0.1-1.3%); R2 W05 r=6..8 general-PSD warm starts improved O a lot but residual plateaued ~8e-5..1.5e-4 at iteration limit; all K=1/K=r samples remain far from zero.",
+        "R1 structure: rank-tight vertex theorem (any m>=2 ensemble has slack vertex sum_i rank beta_i^u <= r-1); full-rank-effect no-go (rank beta_i^u=r -> m<=10); r=1 no-go; r=2 two-vector subclass m<=10; leakage theorem (at least Tr rho weight outside every MIS); classical-support saturation."
+      ],
+      "what_is_closed": "No analytical exclusion of general PSD at r=2..16; K=r is the exact complete parametrisation. What is closed: r=1, r=2 two-vector subclass, full-rank effect, rank-tight everywhere, commuting, classical-support frames, covariant d<=10, common-covariant m<=r.",
+      "what_is_genuinely_fresh": [
+        "Complete K=r general-PSD searches at r=9,10,11 (never run; only K=1 or s=2 factor subfamilies were).",
+        "Better optimizers on the complete parametrisation: Riemannian trust-region / L-BFGS / alternating projections with rho-free projected gradient (W06 R2 was effective at r=16,25,36), warm starts from GNS and W07/W08 arrays.",
+        "Factor-rank-s sweeps s=3..r at r=9..12 (R2 W03 planned high1/high2/mid plans not executed); and full K=r at factor rank s=r.",
+        "Stationarity/KKT diagnostics: prior candidates were nonstationary (W08 R2); search should run to projected-gradient stationarity and record saddle curvature, not just fixed step counts."
+      ],
+      "recommended_next_steps": [
+        "Use the block-frame engine with K=r at r=7,8,9,10,11; standardize metrics: Fo (block frame) and common.verify_ensemble cross_product_fro_max (authoritative, over 441 ordered confusable pairs), sum residual, min eig beta/rho. Report both.",
+        "Warm-start r=9..11 full K=r from W07 s=2 arrays (best residuals 1.06e-5..1.58e-5 after W08 polish), Gc extensions, and randomized Haar starts; check whether K>1 lowers residual below 1e-6.",
+        "Projected-gradient until stationarity with curvature probes; if a candidate reaches <1e-12, immediately package .npz + manifest and run the shared verifier; then proceed to exact lift."
+      ],
+      "citations": [
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-pod4-lower/README.md",
+          "lines": "15-38,40-60,115-118"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w03/README.md",
+          "lines": "50-82,86-134,137-172"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w11/README.md",
+          "lines": "6-15,37,64-76,97-123"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w01/README.md",
+          "lines": "1-33"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w02/README.md",
+          "lines": "9-24,55,94-108,137-192"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w09/README.md",
+          "lines": "9-38,54-109,111-126"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round2/pod4_lower_round2/agents/lq-p4l-w05/README.md",
+          "lines": "29,59-91"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round2/pod4_lower_round2/agents/lq-p4l-w06/README.md",
+          "lines": "62-86"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round2/pod4_lower_round2/agents/lq-p4l-w03/README.md",
+          "lines": "factor-rank-s plan lines ~25,60,125-126 (wrap-up not run)"
+        }
+      ]
+    },
+    {
+      "id": "M5_exact_Qzeta7_lift",
+      "name": "Exact rational/algebraic/cyclotomic Q(zeta7) lift and exact verification",
+      "prior_work": [
+        "R1 lower W04: standalone exact verifier (no imports from common) supporting beta form, A form, rank-one frames; exact JSON with Fraction entries, Gaussian Q(i), Q(sqrt2), Q(rho=2cos(pi/7)), Q(zeta7) presets with exact sign determination in the conjugation-fixed real subfield; exact PSD by Hermitian LDL^T with symmetric positive pivoting (permutation, positive pivots, trailing zero block, exact factorization); exact Hermiticity, trace, completeness, zero products over all 441 ordered confusable pairs; SHA-256 receipts.",
+        "R1 W04 lift toolkit: rational reconstruction sweep Fraction.limit_denominator(D) with exact re-verification; algebraic detection/lifting via LLL integer-relation fits; value-cluster and symmetry-averaged ansatz (392 automorphisms x D_m message permutations); end-to-end tests: noisy m=10 baseline recovers exact witness, Q(sqrt2) frame lift, symmetry lift; fake m=11 (duplicated message) rejected.",
+        "R1 W04 exactness thresholds: rational uniqueness |x-p/q|<1/(2D^2): D=24->8.7e-4, D=120->3.5e-5, D=2000->1.25e-7, D=10^4->5e-9, D=10^6->5e-13; zero-product residual scales O(sigma). Float PASS_NUMERIC at 1e-12 is only a search signal; admission requires PASS_EXACT.",
+        "R2 W04: independent audit of 38 unique arrays, 26 usable PSD ensembles, 0 ready; lift probe on best candidates fails: rational D=12/60 entry errors 0.04/0.008 vs uniqueness thresholds 3.47e-3/1.39e-4; exact screen fails at trace_rho_equals_one; LLL field detection rejects non-negligible entries in Q,Q(i),Q(sqrt2),Q(rho); Q(zeta7) flags Q-dim 6 spurious dense approximations with large heights (e.g. 5495/18, -7301/9, 1160/9, 6928/9, -19817/18, 2798/9; residual 1.65e-11).",
+        "R2 W04 m=10 controls packaged in shared povm_code schema pass the shared verifier as povm_control checked_noncertificate."
+      ],
+      "what_is_closed": "Generic float near-candidates at residual ~1e-6..1e-5 cannot be rationally/algebraically lifted by rounding; Q(zeta7) membership from float64 is heuristic only (dense over Q). No exact lift of any m=11 candidate exists because no <1e-12 candidate exists.",
+      "what_is_genuinely_fresh": [
+        "Exact-structure-first constructions: parametrize candidate matrices directly in Q(zeta7) (low-height integer coefficients in 1,zeta,...,zeta^5) or Q(rho) (real subfield, degree 3) so Hermiticity/completeness/zero products hold exactly by construction; then exact PSD via LDL^T.",
+        "Use the exact verifier with low-height denominator gates inside a discrete algebraic optimization (e.g. cyclotomic integer projections) rather than as a post-hoc float rounding step.",
+        "Combine with Weyl-Heisenberg matrix units: entries in Z[zeta7] (e.g. omega^k) make some algebraic identities exact; check whether an exact m=11 POVM can be built from cyclotomic/Galois-invariant data.",
+        "Extend the exact verifier to accept the full POVM m=11 manifest with an exact cyclotomic coefficient representation and an exact PSD certificate; coordinate with Pod 6's rational Farkas/Lean verifier interface."
+      ],
+      "recommended_next_steps": [
+        "Do not attempt lift on residual >1e-12 candidates; only after a <1e-12 survivor exists. First run W04's exact-screen/lift pipeline; report exact failure point honestly.",
+        "For any structured algebraic construction, store entries as exact Q(zeta7) coefficient matrices (6 lanes: basis 1,zeta,...,zeta^5 or rational+sqrt discriminants), verify exact Hermiticity, trace 1, completeness, all zero products, and exact PSD (LDL^T with conjugation-fixed real pivots). Also emit a float64 .npz + povm_code manifest for the shared verifier as secondary check.",
+        "Coordinate with Pod 6/root on the exact cyclotomic certificate format: the shared verify_lower_and_quantum.py povm_code path checks float tolerances (Hermitian/PSD 1e-9, completeness 1e-9, orthogonality 1e-12), so an exact Q(zeta7) claim must include an additional exact verifier artifact.",
+        "Remember Q(rho) is the totally real subfield of Q(zeta7); real symmetric candidates naturally live in Q(rho), Hermitian non-real ones need Q(zeta7) (degree 6)."
+      ],
+      "citations": [
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w04/README.md",
+          "lines": "8-78,137-200"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round2/pod4_lower_round2/agents/lq-p4l-w04/README.md",
+          "lines": "8-89,91-168"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/CERTIFICATE_FORMAT.md",
+          "lines": "41-48"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/checks/README.md",
+          "lines": "5-18"
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "C1_theta",
+      "statement": "alpha*(G) <= theta(G) (Beigi 2010, arXiv:1002.2488v2). theta(C7)=7 cos(pi/7)/(1+cos(pi/7)) = 3.3176672073940954; theta(C7^2)=theta(C7)^2 = 11.006915699018139. Hence alpha*(C7)=3 (floor) and alpha*(C7^2) <= floor(11.0069)=11, so m>=12 is infeasible (globally).",
+      "status": "published + standard; independently recomputed in this seat (outputs/constraints_verification.json).",
+      "citations": [
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/upper/agents/lq-p4u-w09/prior_art.md",
+          "lines": "9-18,60-67,120-136"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w10/README.md",
+          "lines": "8-15,79-91"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-20_classical-spectral-point-vs-entanglement/README.md",
+          "lines": "8-19"
+        }
+      ]
+    },
+    {
+      "id": "C2_thetaprime",
+      "statement": "Schrijver theta'(C7^2)=theta(C7^2)=11.006915699... because the optimal theta primal matrix is entrywise nonnegative; CLARABEL theta'=11.006915701298640, reduced LP 11.006915699018123. Delsarte LP also 11.006915699. No spectral/SDP strengthening below 11.",
+      "status": "numerically verified in prior R1 lower W10; closed form confirmed; independent recomputation of closed form only here.",
+      "citations": [
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w10/README.md",
+          "lines": "8-21,79-91"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/upper/agents/lq-p4u-w09/prior_art.md",
+          "lines": "16-18"
+        }
+      ]
+    },
+    {
+      "id": "C3_alpha_q",
+      "statement": "alpha_q(C7^2)=10 for projective measurements with H=I/d (maximally entangled); alpha_q <= alpha*. Known classical alpha(C7^2)=10 (Hales), alpha(C7^3)=33. Therefore an m=11 alpha* witness must be non-projective or have non-uniform reduced state H (or noncommuting POVMs), and a projective/maximally-entangled ansatz cannot produce m=11.",
+      "status": "published/literature (Man\u010dinska-Roberson arXiv:1212.1724v2; Roberson projective rank; Hales 1973); repo-recorded and verified in prior audit.",
+      "citations": [
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/upper/agents/lq-p4u-w09/prior_art.md",
+          "lines": "19-26,64-73"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w08/README.md",
+          "lines": "121-123"
+        }
+      ]
+    },
+    {
+      "id": "C4_HSGram",
+      "statement": "Aut(C7^2)- and S_m-invariant noncommutative Hilbert-Schmidt Gram relaxation (G_{(i,u),(j,v)}=Tr(beta_i^u beta_j^v)>=0; 20 variables P,Q over 10 D4-difference orbits; P-Q>=0, P+(m-1)Q>=0, Q=0 on confusable orbits, P,Q>=0 entrywise, (P-Q)1=0, trace/sum normalization). Feasible at m=9,10,11; infeasible at m=12. At m=11 the solution lies on the boundary (min eig P+(m-1)Q ~4.26e-6 in prior sum-normalized run; 2.055e-6 in this seat's trace-normalized rerun; exact value is solution-dependent for a feasibility SDP). Threshold equals floor(theta^2)=11, so first-order Gram data cannot exclude m=11.",
+      "status": "prior R1 W03 CLARABEL run; independently reproduced in this seat for m=10,11,12 (CLARABEL: optimal / optimal / infeasible; theta(G[U]) also reproduced).",
+      "citations": [
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w03/README.md",
+          "lines": "137-172"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod2_quantum_lower/agents/qd-p2-w22/outputs/constraints_verification.json",
+          "lines": "hsgram[] and theta_GU"
+        }
+      ]
+    },
+    {
+      "id": "C5_NPA_degree2_3",
+      "statement": "Degree-2 (level-1) tracial NPA reduces to 21 scalar variables, PSD blocks 50 and 49; threshold theta(C7)^2=11.006915699; explicit 540x540 moment feasible at m=11. Degree-3 NPA-2: exact 392 slots (389 free after 3 closed b zeros), ten localizing blocks [21,10,6,3,12,6,12,6,24,12] (sum 112) plus two degree-2 blocks (50,49); m=10 feasible p~1/49; m=11 only SCS p=0.0005 pseudo-moment min eig -1.92e-9, equality residual 3.82e-13; no dual/certificate. Clique-sum localizers are structurally redundant at degree 3; genuinely new clique constraints need degree 4.",
+      "status": "prior 2026-12-20 campaigns; no exact exclusion.",
+      "citations": [
+        {
+          "path": "research/08_open_exploration/2026-12-20_alpha-star-c7-sq/README.md",
+          "lines": "25,56,122"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-20_alpha-star-c7-sq-close/README.md",
+          "lines": "14-19,36-43,76-79"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/upper/ROUPER_REPORT.md",
+          "lines": "170-203"
+        }
+      ]
+    },
+    {
+      "id": "C6_no_go_rank_tight",
+      "statement": "Rank-tight vertex theorem (general PSD beta, arbitrary r): if every vertex u has sum_i rank beta_i^u = r = rank rho, then the connected confusability graph forces ranges constant and m=1. Hence every m>=2 ensemble has a slack vertex with sum_i rank beta_i^u <= r-1. Corollaries: r=m=11 K=1 full support impossible (R2); r=10 exactly one missing message per vertex impossible (R3); r=2 general PSD effects all have rank<=1 if some full-rank effect (see C7).",
+      "status": "proved (written proof + exact checks) prior R1 lower W09.",
+      "citations": [
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w09/README.md",
+          "lines": "9-38,54-75"
+        }
+      ]
+    },
+    {
+      "id": "C7_no_go_full_rank_effect",
+      "statement": "Full-rank-effect no-go: if some beta_i^u has rank r=rank rho, then all other messages live on U=V\\N[u] (40 vertices, 144 induced edges) and m-1 <= floor(theta(G[U])) <= floor(39/4)=9, so m<=10. theta(G[U]) <= 39/4 has an exact rational PSD dual certificate (y=39/4, rational lambda); theta(G[U]) numerically 9.7476824644...<10. Reproduced in this seat: theta(G[U])=9.747682464431984 (CLARABEL, 40 vertices, 144 edges).",
+      "status": "proved/computer-assisted exact prior R1 lower W09; independently reproduced numerically here.",
+      "citations": [
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w09/README.md",
+          "lines": "15-18,77-87"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod2_quantum_lower/agents/qd-p2-w22/outputs/constraints_verification.json",
+          "lines": "theta_GU"
+        }
+      ]
+    },
+    {
+      "id": "C8_no_go_commuting_classical_support",
+      "statement": "Commuting/diagonal protocols: m<=alpha(C7^2)=10, any rank. Classical-support saturation: any 10-message frame supported on one of the 980 maximum independent sets (3 Aut-orbits sizes 392,392,196; all dominate all 49 vertices) is operator-saturated at every site and admits no 11th PSD message of any rank (verified all 3 orbits x r=2..10). Leakage: in any m=11 ensemble, for every MIS I, sum_{u in I} sum_i Tr beta_i^u <= 10 Tr rho, so at least Tr rho (>=1/11 of total trace) lies outside every classical 10-code. All-sites-active rigidity: m=r rank-one vectors all active at every site force rank(rho)=1, impossible.",
+      "status": "proved prior R1 lower W08 (Theorems A-D, exact MILP alpha=10, 980 MIS enumeration) + prior upper w08.",
+      "citations": [
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w08/README.md",
+          "lines": "9-18,47-90,121-140"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/upper/agents/lq-p4u-w08/README.md",
+          "lines": "140-147"
+        }
+      ]
+    },
+    {
+      "id": "C9_no_go_covariant_Weyl",
+      "statement": "Common-covariance cap L2: if w_i^u = U_u g_i for a fixed unitary representation U_u of the translation group (in particular common Weyl-Heisenberg displacement), diagonal condition at a vertex makes {g_i} pairwise orthogonal, so m<=r. Full site-transitive covariance: at base vertex u0 the m effects are nonzero (trace 1/49 by covariance in A-form, or Tr B_i=d/49 in the upper formulation) and pairwise orthogonal, so sum_i rank <= d and d>=m=11. Hence translation-covariant Weyl POVMs on C^7 impossible; Aut(C7^2) irreps have dims {1,2,4,8}; no irreducible Aut-covariant solution at d=11..16. MUB: WH MUBs of C^7 all cross-basis overlaps 1/sqrt7, forcing single-basis commuting on connected active regions -> m<=10.",
+      "status": "proved prior R1 lower W06 (L2), upper W08 (covariant ansatz), lower W08 (MUB).",
+      "citations": [
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w06/README.md",
+          "lines": "22-28,64-114"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/upper/agents/lq-p4u-w08/README.md",
+          "lines": "152-159"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w08/README.md",
+          "lines": "18,84-92"
+        }
+      ]
+    },
+    {
+      "id": "C10_defect_gap_strip",
+      "statement": "Defect arithmetic: for the 49 maximal 2x2 cliques Q, R_Q=rho - sum_i sum_{u in Q} beta_i^u >=0, d(Q)=Tr R_Q, D=sum_Q d(Q)=49-4m. m=10 -> D=9; m=11 -> D=5; m=12 -> D=1; D==1 mod 4. Theta gives only D>=5, so excluding m=11 is exactly excluding D=5. Strip: P_a = rows {a,a+1}, S_a=sum_b d(Q_{a,b})=7-2 Tr V_{P_a}, D=sum_a S_a. If S_a>=1 for every a (equiv Tr V_{P_a}<=3) then D>=7 -> D>=9 -> m<=10. Hales n=7 strip masses [3,3,3,3,3,2,3], S_a=[1,1,1,1,1,3,1], D=9 (verified in this seat). Local attainment Tr V_P=3 in d=3 (dims [2,1,2,1,1,1,1]); d=4 projection equality ranks [1,2,2,2,1,2,2]. Open: general noncommuting strip inequality; projection sum ranks<=3d proved only d<=3; theta(strip)=3.317667>3; pairwise-trace LP 3.5; scalar clique LP allows m=12,D=1. General strip inequality remains open after prior R2 (commuting/diagonal and uniform-H reductions only).",
+      "status": "defect identity/strip reduction exact; strip inequality open; I verified Hales strip arithmetic and D values in outputs/constraints_verification.json.",
+      "citations": [
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/upper/ROUPER_REPORT.md",
+          "lines": "69-79,224-271"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round2/pod4_upper_round2/ROUPER_REPORT_R2.md",
+          "lines": "137-159"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-20_alpha-star-c7-sq-close/README.md",
+          "lines": "18,56-65"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod2_quantum_lower/agents/qd-p2-w22/outputs/constraints_verification.json",
+          "lines": "hales_strip, defect_arithmetic"
+        }
+      ]
+    },
+    {
+      "id": "C11_degree4_Klift_status",
+      "statement": "Degree-4: 31,809 free moment parameters (or 31,444 convention), M4 20 blocks max 1592, full M2 80 blocks max 148; minimal 2x2 clique-localizer K-lift 4,957 real variables, 22 realified blocks, A 19593x4957, 53 eq rows rank 27, 44 ineq rank 21, nullspace 4930; stored nnz 749,500 vs 269,877 true; 552 missing zero rows, 23 redundant inequalities. CLARABEL full-K MaxTime after 1 iter (~577/589 s) with non-PSD points; mode X/E NumericalError/non-PSD. No accepted npa_degree4 manifest; one test manifest rejected. Semantics: natural NPA objective max p is not alpha*; need exact infeasibility/Farkas or D<=0 mapping. This is Pod 1's assignment, not Pod 2's, but bounds what a degree-4 upper proof would require.",
+      "status": "exact structure verified prior R1/R2 upper; no certificate.",
+      "citations": [
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round2/pod4_upper_round2/ROUPER_REPORT_R2.md",
+          "lines": "14-46,47-75,94-125,126-136,161-194"
+        },
+        {
+          "path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/upper/ROUPER_REPORT.md",
+          "lines": "28-49,118-168,170-203"
+        }
+      ]
+    }
+  ],
+  "residual_ledger": {
+    "note": "All residuals are numerical cross-message zero-product Frobenius maxima over all 441 ordered confusable pairs after trace normalization (common.verify_ensemble residual_metric), except Fo rows which are frame objective values (Fo=0 iff feasible in that ansatz). None is <1e-12. No m=11 povm_code manifest was ever created.",
+    "initial_2026_12_20": {
+      "best_Fo": 0.3125920609135062,
+      "rank": 4,
+      "by_r_Fo": {
+        "3": 0.4448303638676186,
+        "4": 0.3125920609135062,
+        "5": 0.48337940839098564,
+        "6": 0.39579939439090334
+      }
+    },
+    "R1_2026_12_21": {
+      "best_residual_metric": 4.86169659627599e-05,
+      "best_file": "prior/runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w05/outputs/candidates/povm_5_cplx_best.npz",
+      "by_r_residual": {
+        "2": 0.000147253,
+        "3": 9.6186e-05,
+        "4": 6.45212e-05,
+        "5": 4.8617e-05
+      },
+      "K1_frame_Fo_by_r": {
+        "3": 0.444714,
+        "4": 0.312552,
+        "5": 0.240308,
+        "6": 0.194684,
+        "7": 0.163663,
+        "8": 0.1407,
+        "9": 0.126291,
+        "10": 0.114141,
+        "11": 0.196121,
+        "12": 0.208184,
+        "13": 0.200418,
+        "14": 0.178393,
+        "15": 0.160071,
+        "16": 0.148377
+      },
+      "W07_K1_highrank_Fo": {
+        "9": 0.123771,
+        "10": 0.110262,
+        "11": 0.106244,
+        "12": 0.101645,
+        "13": 0.097952,
+        "14": 0.092801,
+        "15": 0.084078,
+        "16": 0.085573
+      },
+      "W07_s2_generalPSD_residual": {
+        "9": 0.0004948418967,
+        "10": 0.0003492440847,
+        "11": 0.0004051045967,
+        "12": 0.000286158804
+      },
+      "GNS_Gu_normalized": {
+        "16": 2.290778307956164e-05,
+        "25": 1.6732e-05,
+        "36": 8.6044e-06
+      }
+    },
+    "R2_2026_12_21": {
+      "best_residual_metric": 2.5093447466420672e-06,
+      "best_what": "W06 polished Gu r=36 (d=6 original), min eig beta -8.19e-19, rho +3.5e-17, sum residual 2.78e-17",
+      "W06_polished": {
+        "16": 7.1692e-06,
+        "25": 4.0337e-06,
+        "36": 2.5093447466420672e-06
+      },
+      "W08_polished": {
+        "W05_r5": 3.72578e-05,
+        "W02_r3_uniform": 8.05551e-05,
+        "W07_s2_r9": 1.58128e-05,
+        "W07_s2_r10": 1.49031e-05,
+        "W07_s2_r11": 1.19314e-05,
+        "W07_s2_r12": 1.0597e-05,
+        "GNS_r16_Gu": 9.75506e-06
+      },
+      "W05_LBFGSB": {
+        "r5_cplx": 4.7421e-05,
+        "r5_cplx_observed": 4.706e-05,
+        "r5_real": 4.743e-05,
+        "r4": 6.3e-05,
+        "r3": 8.0154e-05,
+        "r7": 8.0154e-05,
+        "r8": 0.000147
+      },
+      "W02_PGD": {
+        "r5": 4.5023e-05,
+        "r3_uniform": 0.000195445
+      },
+      "GNS_Gu_normalized_r16": 2.290778307956164e-05,
+      "GNS_Gc_normalized_r16": 3.263580081073688e-05,
+      "GNS_Gc_min_eig_beta": 2.580855819235434e-06,
+      "GNS_Gc_min_eig_rho": 0.018807804604573583,
+      "GNS_Gc_unpolished": true,
+      "GNS_Gc_nonstationary_ratio": 0.69,
+      "GNS_Gu_stationary_ratio": 5.6e-16
+    }
+  },
+  "next_steps_ranked": [
+    {
+      "rank": 1,
+      "action": "Polish correct GNS Gc r=16 (raw 3.26358e-5, nonstationary), then extend Gc extraction to original d=7..11 (r=49,64,81,100,121) and rho-free PGD/L-BFGS polish. Report min eig, sum residual, cross_product_fro_max; compare to Gu r=16 polished 7.1692e-6 and r=36 2.5093e-6.",
+      "why_fresh": "Prior GNS stopped at d=6 (r=36); Gc was never polished.",
+      "success_test": "residual <1e-12 at any r, else record honest plateau; if <1e-12 -> package povm_code manifest + shared verifier, then exact lift."
+    },
+    {
+      "rank": 2,
+      "action": "Run complete general-PSD block-frame K=r at r=9,10,11 (and r=7,8 with modern optimizers), warm-started from W07 s=2 polished arrays, GNS truncations and Gc. Use authoritative common.verify_ensemble metric and projected-gradient stationarity.",
+      "why_fresh": "No prior full K=r run above r=8; prior r=9..12 was only factor s=2 or K=1.",
+      "success_test": "residual <1e-12 at any r; otherwise report best residual and whether K=r improves over K=1/s=2."
+    },
+    {
+      "rank": 3,
+      "action": "Symmetry-broken / message-dependent Weyl-Heisenberg projective ansatze: w_i^u=D_i U_u g_i or U^{(i)}_u g_i with per-message cocycles/gauges and general PSD per-site rank K>1; avoid common-covariant ansatz at d<=10 (excluded). Check non-projectivity and non-uniform H (alpha_q=10 barrier).",
+      "why_fresh": "L2 cap and vertex-transitive d>=11 no-go only cover common-U and fully covariant protocols; per-message reps/gauges and broken covariance are untouched."
+    },
+    {
+      "rank": 4,
+      "action": "Exact structure-first Q(zeta7) constructions: Hermitian entries as low-height integer combinations of 1,zeta,...,zeta^5 (or real subfield Q(rho) for real symmetric), exact completeness/orthogonality/PSD (LDL^T), plus float .npz manifest for shared verifier. Coordinate with Pod 6 on exact cyclotomic certificate schema.",
+      "why_fresh": "Prior exact toolkit was applied only post hoc to float near-candidates at residual 1e-6..1e-5 (hopeless rounding); structure-first algebraic parametrization is new."
+    },
+    {
+      "rank": 5,
+      "action": "Targeted factor-rank-s sweeps s=3..r at r=9..12 (prior s=2 only), and homotopy/continuation from m=10 solutions; use stationarity and saddle diagnostics. Lower priority than full K=r.",
+      "why_fresh": "R2 W03 high1/high2/mid plans were never executed."
+    },
+    {
+      "rank": 6,
+      "action": "If any candidate reaches <1e-12: (a) run common.verify_ensemble independently; (b) build povm_code manifest (claim_type povm_m11_code, graph 'C7 strong C7', sites c7sq.VERT order, .npz arrays rho/effects beta, rank=dim rho=numeric rank, local_dimension>=rank); (c) run shared verify_lower_and_quantum.py; (d) exact lift via W04 verify_povm_witness.py / Q(zeta7) exact LDL^T; (e) report to lead and do not claim alpha*=11 without exact certificate.",
+      "why": "Required by TARGETS/CERTIFICATE_FORMAT and prior SYNC_02."
+    }
+  ],
+  "risks_and_anti_patterns": [
+    "Do not claim 'local d=7..11 is fresh' without distinguishing r=rank(rho) (rank-one K=1 frames already searched r=7..16) from GNS original d (d=4..6 only). Full K=r general PSD above r=8 and GNS original d=7..11 are the fresh parts.",
+    "Do not rerun common-covariant WH/Z7^2 seed ansatz at d<=10: L2 and vertex-transitive covariance exclude it. Non-commuting alone is insufficient if the same U_u is used for all messages.",
+    "Do not rely on projective H=I/d ansatz for m=11: alpha_q(C7^2)=10.",
+    "Do not use SCS-only or solver NumericalError as a certificate; do not claim float PASS_NUMERIC as exact; exactness requires exact arithmetic.",
+    "Do not try rational/algebraic rounding on candidates with residual ~1e-6..1e-5: entry errors far exceed uniqueness thresholds; Q(zeta7) float LLL fits are heuristic/spurious due to degree 6.",
+    "Do not treat m=12 HS-Gram infeasibility as new: global alpha*<=11 already from theta; HS-Gram threshold equals floor(theta^2)=11.",
+    "Do not confuse single-index state-weighted orthogonal packing (trivially feasible at m=11) with the two-index alpha* ensemble.",
+    "Do not compare Fo values across different normalizations (W06 Family B uses W_i^*W_i=7I_r; W05/L-BFGS uses exact-sum O; block-frame Fo=2 sum ||MK o W_iW_j^*||_F^2)."
+  ],
+  "own_artifacts": {
+    "script": "scripts/verify_constraints.py",
+    "output": "outputs/constraints_verification.json",
+    "log": "outputs/verify_constraints.log",
+    "readme": "README.md",
+    "submission": "submission.json"
+  }
+}

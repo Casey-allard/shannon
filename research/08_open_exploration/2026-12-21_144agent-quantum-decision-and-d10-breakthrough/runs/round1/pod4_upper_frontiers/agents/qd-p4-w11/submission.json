@@ -1,0 +1,62 @@
+{
+ "agent": "qd-p4-w11",
+ "assignment": "Higher-order Lasserre hierarchy (level 1/2, degree-4 moment matrix) for Lovasz theta on C7^⊠3 (343 vertices): symmetry-reduced SDP via Z7^3 translation Fourier blocks and D7 wr S3; compare to theta(C7)^3=36.517283, Bucket-27 theta_3=35.127881, alpha=33; determine if level-2 gives a new finite-d ceiling.",
+ "mechanism": "Exact G=D7 wr S_d symmetry-reduced Lasserre level-2 moment SDP for alpha(C7^d): orbit variables y_S for independent S (|S|<=4); moment matrix M2 indexed by subsets |S|<=2 with M2[S,T]=y_{S union T}; translation Fourier block diagonalization into B^(k); signed-permutation orbits reduce 7^d momenta to 20 (d=3), 10 (d=2), 4 (d=1) complex Hermitian blocks. Objective max N*y_single.",
+ "closed_buckets_screened": [
+  "Bucket 27 fixed-level Terwilliger/Lasserre-k (3-point theta_3(C7^3)=35.127881; asymptotic fixed-level kill)",
+  "Bucket 25 degree-2 RLT-2/Shor/PSD",
+  "Bucket 26 UOR degree-4 frame and 2-point/subcube cuts",
+  "Bucket 20 degree-2 optimal-face Booleanity",
+  "Bucket 3 Lovasz PSD theta",
+  "Bucket 21-22 3-point Fourier/Parseval"
+ ],
+ "assumption_broken": "That the fixed-level 3-point Terwilliger SDP (Bucket 27) or level-1 theta SDP captures all degree-4 moment information: level-2 keeps genuine 4-point moments y_S (|S|=4) coupled in one PSD moment matrix. This is a finite-d SDP relaxation check, not a submultiplicative spectral-point candidate.",
+ "honest_verdict": "PARTIAL/NEGATIVE ON THE d=3 TARGET. The exact symmetry-reduced Lasserre-2 model was built and validated at d=1: d=1 value = 3.000000016 (CLARABEL), 3.000001691 (SCS), matching independent brute-force dense Lasserre-2 = 3.000000002 and alpha(C7)=3. The d=3 full model is exactly constructed: 22,672 variables (1 empty + 1 singleton + 16 pair + 406 triple + 22,248 quadruple orbits), 20 momentum blocks (one 160x160 for k=0 plus nineteen 159x159), 1,406,280 stored upper-triangle nonzeros. It was NOT SOLVED: no certified Lasserre-2 value on C7^3 was obtained, so whether it gives a finite-d ceiling below theta(C7)^3=36.517283 or below Bucket-27 theta_3=35.127881, or coincides, is UNDECIDED here. d=2 model built (237 vars, 10 blocks 22/21x9, 30,923 nnz) but CLARABEL under load ~300 emitted an inaccurate-solution warning after ~7 min and no certified value was captured. Logical status unchanged: even a d=3 value below theta^3 would be only a finite-d ceiling; Bucket-27 says theta_k(C7^d)/theta^d -> 1 as d->inf for every fixed level, so this yields no asymptotic < theta(C7) claim.",
+ "key_numbers": {
+  "theta_C7": 3.317667207394096,
+  "theta_C7_cubed": 36.51728326918374,
+  "theta3_C7cubed_Bucket27": 35.127881,
+  "alpha_C7cubed": 33,
+  "d1_lasserre2_clarabel": 3.000000015636719,
+  "d1_lasserre2_scs": 3.0000016909087153,
+  "d1_lasserre2_direct_dense": 3.0000000019889717,
+  "d1_alpha_exact": 3,
+  "d2_symmetry_model": {"orbit_vars": 237, "columns": 238, "momentum_blocks": 10, "block_sizes": [22,21,21,21,21,21,21,21,21,21], "stored_nnz": 30923, "certified_value": null},
+  "d3_symmetry_model": {"orbit_vars": 22671, "columns": 22672, "orbit_counts_by_size": {"1": 1, "2": 16, "3": 406, "4": 22248}, "momentum_blocks": 20, "block_sizes": [160, 159, 159, 159, 159, 159, 159, 159, 159, 159, 159, 159, 159, 159, 159, 159, 159, 159, 159, 159], "stored_nnz": 1406280, "certified_value": null},
+  "d1_block_min_eig": -3.5599453689973894e-09,
+  "d1_direct_dense_min_eig": -2.234239262083385e-09
+ },
+ "calibration": {
+  "d1_exact": "alpha(C7)=3; symmetry-reduced Lasserre-2 gives 3.000000016 (CLARABEL) and 3.000001691 (SCS); independent brute-force direct dense Lasserre-2 gives 3.000000002; block-vs-direct Fourier matrix identity verified to 1.2e-16 on random symmetric moment vectors.",
+  "hierarchy_validity": "Values satisfy alpha(C7)=3 <= Lasserre2(C7)=3 <= theta(C7)=3.317667; d=3 model structurally interpolates 33 <= value <= 36.517283. No spectral-point/Gate-1 calibration applies (not a candidate spectral point).",
+  "caveat": "d=1 numerical tolerance ~1.6e-8 above alpha; no rational dual certificate."
+ },
+ "evidence_files": [
+  "lass2_core.py",
+  "solve_lass2.py",
+  "direct_dense.py",
+  "README.md",
+  "outputs/d1_clarabel.json",
+  "outputs/d1_scs.json",
+  "outputs/d1_direct_dense.json",
+  "outputs/d1_dual_check.json",
+  "outputs/d2_status.txt",
+  "outputs/d3_stats.json",
+  "outputs/key_numbers.json",
+  "outputs/erratum_d1.md",
+  "logs/d1_clarabel.log",
+  "logs/d1_scs.log",
+  "logs/d1_direct_dense.log",
+  "logs/d1_dual_check.log",
+  "logs/d2_clarabel.log",
+  "logs/d3_stats.log",
+  "logs/stats_d1_d2.log"
+ ],
+ "limitations": [
+  "No certified Lasserre-2 value on C7^3 was computed; full symmetry-reduced SDP is 22,672 variables with 20 complex Hermitian blocks of size 160/159 (~1.41M nonzero upper-triangle coefficients), too large for the loaded shared machine in the available session.",
+  "d=2 CLARABEL run emitted 'Solution may be inaccurate' under load ~300 and no JSON was written; no d=2 value is claimed.",
+  "d=1 evidence is numerical (CLARABEL + SCS + independent dense model, residuals ~1e-9); the cvxpy complex-dual contraction check had a nonzero stationarity residual (~9.45) and is not used as a rational/interval certificate.",
+  "No finite-d ceiling below theta(C7)^3 or Bucket-27 35.127881 was obtained; no asymptotic < theta(C7) claim is possible from finite-level bounds (Bucket-27 fixed-level kill).",
+  "Initial draft d=1 value 1.0 was a Hermitian double-count bug; withdrawn and documented in outputs/erratum_d1.md. Corrected d=1 value is 3.000000016."
+ ]
+}

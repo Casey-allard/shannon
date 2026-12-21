@@ -1,0 +1,75 @@
+{
+  "agent": "qd-p1-w12",
+  "pod": "pod1_quantum_upper_vq",
+  "round": 2,
+  "task": "task-41",
+  "tree": "tree-a7e8c2de89848c9d",
+  "lead": "qd-pod1",
+  "agent_dir": "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w12",
+  "claim": "Calibration of the CORRECTED-sign VQ-strengthened degree-4 clique-localizer NPA model. (1) K_V is PSD on explicit valid protocols: m=10 Hales classical d=1 protocol (full 982x982 K_V, min eig -5.6e-15) and 6 random valid noncommuting POVM tuples (m=2,3,4; d=2,3,4; protocol axioms verified; K_V min eig >= -6.1e-16). (2) m=10 remains feasible at p=1/49: classical alpha(C7 box C7)=10, K_V PSD on it, symmetrized moments feasible; independent m=10 32-block VQ model built and SCS gives max_p p=0.02040934 (inaccurate) and fixed p=1/49 p=0.0204081632734. (3) Corrected-sign m=11 reduced-4208 VQ model SCS: max_p p=0.02040712968 (dual bound on p 0.0204066003), within 1.03e-6 of 1/49, VQ blocks PSD to -4.67e-10, old22 min eig -9.08e-5 (time-limited/inaccurate); fixed p=1/49 reaches 0.0204081632286 with VQ min eig -9.32e-10. Therefore the valid K_V Gram localizer does NOT exclude m=11; p remains at the m=10 cap ~1/49. (4) Sanity: corrected hashes match manifest ab7f1a54..., VQ rows are -R (slack b-Ax=+svec(K_V)>=0 exactly); full 1080x1080 K_V(x) at random x matches weighted union of the 10 reduced VQ blocks (copies 1,9,1,9,1,9,1,9,2,18; dim 2160; min eig match exact, max sorted eig diff 1.7e-5/3.7e-5 from float32 coefficients); K_V is a Gram matrix valid without V_Q<=H and is not implied by the ten K_i blocks.",
+  "status": "numerical",
+  "status_note": "SCS diagnostics only, time-limited/inaccurate, no certificate, no exact/rational Farkas dual; honest negative on m=11 exclusion.",
+  "corrected_model_audit": {
+    "erratum": "Initial VQ export ~11:11 ET stacked VQ rows as +R under A=-R convention, enforcing K_V<=0 (invalid); Round-1 scs_vq_probe p~1.70e-4 WITHDRAWN. Lead fixed ~11:23 ET.",
+    "verified_hashes": {
+      "VQ_full_Apsd_rowmajor.npz": "51caee1a03049087... (manifest match true)",
+      "VQ_red4208_Apsd_rowmajor.npz": "3d1a3a2d6ae8e74f... (manifest match true)",
+      "VQ_MODEL_SHA256.json": "ab7f1a54f797dcd96af02f43ed2bf7fe09cd1e85b15e454edf5022014ebe7b8a",
+      "VQ_MODEL_INTERFACE.md": "6b2f83ff697a5f9ee0372bd6035da4db4939bec3808d5685687b9d1c917470ef"
+    },
+    "vq_rows_sign_check": "A_vq = -R_V exactly (relative error 0.0 on 3 random probes); slack b-Ax = +svec(K_V(x)) >= 0"
+  },
+  "evidence": {
+    "solver": "SCS 3.4.0 diagnostic only; HiGHS MILP (Round-1) for alpha(C7 box C7)=10",
+    "environment": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error",
+    "kv_explicit_protocols": {
+      "hales_classical_m10_d1": {"valid": true, "K_dim": 982, "min_eig": -5.555074485656219e-15, "max_eig": 21.999999999999993},
+      "random_m2_d2_K5": {"valid": true, "K_dim": 198, "min_eig": -1.4905897265498941e-16, "max_eig": 1.534026114317471, "max_commutator": 0.08970867170366524},
+      "random_m2_d3_K5": {"valid": true, "K_dim": 198, "min_eig": -3.918823081516034e-16, "max_eig": 1.463334772394047, "max_commutator": 0.05365760208194617},
+      "random_m2_d4_K5": {"valid": true, "K_dim": 198, "min_eig": -1.4141952840958978e-16, "max_eig": 1.4442675984466473, "max_commutator": 0.07958437985464921},
+      "random_m3_d2_K3": {"valid": true, "K_dim": 296, "min_eig": -4.089823694802431e-16, "max_eig": 3.048915739825621, "max_commutator": 0.13788421966521724},
+      "random_m3_d3_K3": {"valid": true, "K_dim": 296, "min_eig": -4.496567239617801e-16, "max_eig": 2.2882453786902723, "max_commutator": 0.21371088179032138},
+      "random_m4_d2_K2": {"valid": true, "K_dim": 394, "min_eig": -6.061108199187203e-16, "max_eig": 3.6417456134267923, "max_commutator": 0.3817856754531332}
+    },
+    "sanity_reduction": {
+      "weighted_dim_sum": 2160,
+      "copies_vq": [1, 9, 1, 9, 1, 9, 1, 9, 2, 18],
+      "trial0": {"full_min_eig": -2837.9675310337907, "red_min_eig": -2837.9675350861994, "spectrum_max_abs_err": 1.7360639503749553e-05},
+      "trial1": {"full_min_eig": -3616.9863501014975, "red_min_eig": -3616.9863133298913, "spectrum_max_abs_err": 3.677160930237733e-05},
+      "gram_proof": "K_V = Gram({H w} U {V_Q w}) under tau; valid for all self-adjoint H,V_Q without V_Q<=H; not implied by ten K_i (m-times sharper Schur complement)."
+    },
+    "m10": {
+      "alpha_C7boxC7_milp": 10,
+      "model_built": {"n_variables": 4957, "psd_blocks": 32, "psd_rows": 33048, "eq_rows": 53, "ineq_rows": 44, "vq_rows": 13552},
+      "scs_max_p": {"status": "solved (inaccurate - reached time_limit_secs)", "iters": 2626, "elapsed_s": 153.03, "p": 0.02040933556921755, "pobj": -0.020409335569217545, "dobj": -0.020410196026054366, "min_old22_eig": -3.536897198512657e-05, "min_vq_eig": -2.355719774405179e-05, "eq_max_abs": 1.4551541230659049e-09, "ineq_violation": 5.744289165998673e-05, "res_pri": 6.582699716628931e-05},
+      "scs_fixed_p_1over49": {"status": "solved (inaccurate - reached time_limit_secs)", "iters": 1632, "elapsed_s": 153.4, "p": 0.02040816327339153, "min_old22_eig": -9.361653734455552e-05, "min_vq_eig": -8.271655790864567e-06, "res_pri": 5.9278005566238494e-05},
+      "feasibility_argument": "classical Hales d=1 protocol valid; K_V PSD on it (-5.6e-15); symmetrization gives feasible reduced moment vector at p=1/49; max p capped at 1/49 by 49p<=1."
+    },
+    "m11_corrected": {
+      "model": "lead corrected reduced 4208-variable VQ model (749 exact equalities eliminated), 32 PSD blocks / 33048 svec rows",
+      "scs_max_p": {"status": "solved (inaccurate - reached time_limit_secs)", "iters": 501, "elapsed_s": 236.77, "p": 0.020407129681695665, "pobj": -0.020407129681695658, "dobj": -0.020406600299657178, "dual_bound_on_p": 0.020406600299657178, "res_pri": 0.0014443385402131239, "res_dual": 0.0008611329128423149, "gap": 5.293820384795191e-07, "ineq_violation": 0.0, "aug793_residual": 6.240667704826564e-16, "min_psd_eig": -9.080275914300311e-05, "old22_min_eig": -9.080275914300311e-05, "vq_min_eig": -4.672868804408846e-10, "vq_block_min_eigs": {"VQ:A1_triv": -1.647075222143605e-10, "VQ:A1_std": -4.672868804408846e-10, "VQ:A2_triv": 0.00012861715169284476, "VQ:A2_std": 0.00012861695132991867, "VQ:B1_triv": 1.9785918881543843e-06, "VQ:B1_std": 5.169429306724303e-05, "VQ:B2_triv": 2.4473353349542474e-05, "VQ:B2_std": 2.447335309751002e-05, "VQ:E_triv": 1.3682268555658021e-06, "VQ:E_std": 2.9088318458991826e-05}},
+      "scs_fixed_p_1over49": {"status": "solved (inaccurate - reached time_limit_secs)", "iters": 401, "elapsed_s": 276.3, "p": 0.020408163228577067, "dobj": 5.127034630105575e-07, "res_pri": 0.0011373276520548151, "min_psd_eig": -0.00018941608756006242, "vq_min_eig": -9.324833260255496e-10},
+      "conclusion": "p within 1.03e-6 of 1/49 (max_p) and 3.7e-11 of 1/49 (fixedp); VQ blocks PSD to ~1e-9; valid VQ strengthening does NOT exclude m=11 and yields no positive-margin dual/Farkas certificate."
+    }
+  },
+  "honest_verdict": "The corrected VQ-strengthened model is a valid relaxation (K_V PSD on all explicit valid protocols; reduction exact; signs/hashes audited). It does NOT exclude m=11: SCS on the corrected model still reaches p~1/49 with all VQ blocks essentially PSD, while m=10 remains feasible at p=1/49. The earlier apparent near-infeasibility (p~1.7e-4) was a sign-flip artifact (K_V<=0) and is withdrawn. No alpha*(C7 box C7)<=10 certificate follows from this model on this evidence; the Gap Lemma strip inequality (Tr V_P<=3 etc.) or a genuinely stronger constraint remains needed.",
+  "falsifier": "A certified exact/rational Farkas dual for the corrected-sign model proving the p=1/49 slice infeasible (or dual bound D<=0 / max-p optimum 0) would supersede this negative; conversely the time-limited SCS points with p~1/49 and VQ min eig ~1e-9 are numerical evidence that no such exclusion holds at this level. Any claim based on the initial +R export or the withdrawn Round-1 p~1.7e-4 probe is invalid.",
+  "closed_bucket_check": "Inside Pod 1 Round-2 VQ-strengthened degree-4 clique-localizer route; no git/installs/protected paths; wrote only in agent dir; SCS diagnostic only, no certificate claim.",
+  "limitations": [
+    "All SCS runs time-limited/inaccurate (old22 min eig -3.5e-5..-1.9e-4); not certificates; no exact/rational dual.",
+    "Float32 VQ block coefficients limit random-x spectrum check to ~1e-5 absolute on ~1e3 eigenvalues; min eigenvalues match exactly.",
+    "m=10/m=11 SCS max_p and fixedp all hit time limits (150-276 s) under high host load; values are approximate."
+  ],
+  "files": [
+    "README.md", "submission.json",
+    "scripts/kv_protocol_checks.py", "scripts/check_vq_reduction.py",
+    "scripts/scs_vq_m11.py", "scripts/build_and_scs_vq_m10.py",
+    "scripts/build_calibration_vq.py",
+    "outputs/calibration_vq.json",
+    "outputs/kv_protocol_checks.json", "outputs/kv_protocol_checks.log",
+    "outputs/check_vq_reduction.json", "outputs/check_vq_reduction.log",
+    "outputs/scs_vq_m11.json", "outputs/scs_vq_m11.log", "outputs/scs_vq_m11_max_p_x.npz", "outputs/scs_vq_m11_fixedp_x.npz",
+    "outputs/vq_blocks_m10.npz", "outputs/vq_blocks_m10_meta.json",
+    "outputs/scs_vq_m10.json", "outputs/scs_vq_m10.log"
+  ]
+}

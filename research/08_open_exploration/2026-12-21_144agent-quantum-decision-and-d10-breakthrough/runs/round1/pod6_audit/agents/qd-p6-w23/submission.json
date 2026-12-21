@@ -1,0 +1,209 @@
+{
+ "agent": "qd-p6-w23",
+ "artifacts": [
+  "README.md",
+  "FINDINGS.md",
+  "generate_fixtures.py",
+  "runner.py",
+  "expected.json",
+  "fixtures/",
+  "results/results.json",
+  "results/RESULTS.md",
+  "results/raw/",
+  "results/schema_verifier.json"
+ ],
+ "assignment": "Red-team tamper suite for new exact rational Farkas verifier checks/verify_rational_farkas.py",
+ "categories": {
+  "deep_oversized": 7,
+  "duplicate_json_keys": 8,
+  "external_reference": 17,
+  "factorization_mismatch": 16,
+  "farkas_identity_epsilon": 5,
+  "feasibility_tamper": 26,
+  "malformed_json": 17,
+  "margin_boundary": 5,
+  "non_finite_json": 8,
+  "oversized_input": 2,
+  "positive_control": 32,
+  "psd_indefinite": 9,
+  "rational_representation": 39,
+  "reconstruction_hash": 42,
+  "schema_violation": 90,
+  "sparse_encoding": 18,
+  "type_confusion": 14
+ },
+ "completed_at_utc": "2026-12-21T14:53:11.101941+00:00",
+ "counts": {
+  "cli_advisory": 2,
+  "cli_advisory_matched": 0,
+  "cli_cases_total": 41,
+  "cli_core": 39,
+  "cli_core_matched": 39,
+  "core_mismatch_ids": [],
+  "diagnostics_ok_not_accepted": 2,
+  "manifest_advisory": 3,
+  "manifest_advisory_matched": 0,
+  "manifest_cases_total": 355,
+  "manifest_core": 352,
+  "manifest_core_matched": 352,
+  "negative_manifest_cases": 314,
+  "negative_manifest_cases_advisory_mismatch": 3,
+  "negative_manifest_cases_rejected_as_expected": 311,
+  "positive_controls_matched": 39,
+  "positive_controls_total": 39,
+  "runner_exit_code": 0
+ },
+ "deliverables": {
+  "FINDINGS.md": {
+   "path": "FINDINGS.md",
+   "sha256": "bd49e7fa5400524e5aba81e1e459ac730bbc93394f87f12963c4dabf3d3c5386"
+  },
+  "README.md": {
+   "path": "README.md",
+   "sha256": "5529b7f9ca7b555fad17d3538eea39ec2b30ef558ae65eec30909a9016e7211d"
+  },
+  "expected.json": {
+   "cli_cases": 41,
+   "manifest_cases": 355,
+   "path": "expected.json",
+   "sha256": "c3ef073e5dad6dfe95381d27fc95f572f61d38dd7958bf7391bcfe8f88002288"
+  },
+  "fixtures_dir": {
+   "file_count": 378,
+   "path": "fixtures/"
+  },
+  "generate_fixtures.py": {
+   "path": "generate_fixtures.py",
+   "sha256": "e964ec6c219385d3227a62008ac6638165c7f3af163f6909a5623810cfa0a616"
+  },
+  "results/RESULTS.md": {
+   "path": "results/RESULTS.md",
+   "sha256": "1f8607898cc215fee5d89ca2a9d00952728507c95f5d4a8015d6abdc3d429d2b"
+  },
+  "results/results.json": {
+   "path": "results/results.json",
+   "sha256": "40a53789e00129c466d1a67ab53c620345fbdabf9cd87c4f978925234222a7ad"
+  },
+  "results_raw_dir": {
+   "file_count": 792,
+   "path": "results/raw/"
+  },
+  "runner.py": {
+   "path": "runner.py",
+   "sha256": "5e6969cb92ce930ae8fd46a0a35eee28c4a791bf159210e2d62badce0d59c3fc"
+  }
+ },
+ "isolation": {
+  "git_used": false,
+  "installations": false,
+  "notes": "Only shared verifier infrastructure, campaign brief/protocol and this agent's own files were used.",
+  "pod1_to_5_round1_outputs_read": false,
+  "pycache_or_pyc_left": false,
+  "wrote_only_under": "runs/round1/pod6_audit/agents/qd-p6-w23/"
+ },
+ "pod": "pod6_audit (independent adversarial auditor)",
+ "remaining_advisory_anomalies": [
+  {
+   "description": "ADVISORY: optional psd_factors present as null should be rejected, not treated as absent",
+   "expect_accepted": false,
+   "expect_ok": false,
+   "fixture": "fixtures/manifests/adv_factor_psd_factors_null.json",
+   "id": "adv_factor_psd_factors_null",
+   "kind": "manifest",
+   "observed_accepted": true,
+   "observed_exit": 0,
+   "observed_ok": true
+  },
+  {
+   "description": "ADVISORY: ../ path escapes manifest directory; containment should reject",
+   "expect_accepted": false,
+   "expect_ok": false,
+   "fixture": "fixtures/manifests/adv_external_ref_path_traversal.json",
+   "id": "adv_external_ref_path_traversal",
+   "kind": "manifest",
+   "observed_accepted": true,
+   "observed_exit": 0,
+   "observed_ok": true
+  },
+  {
+   "description": "ADVISORY: absolute system path outside manifest directory should be rejected",
+   "expect_accepted": false,
+   "expect_ok": false,
+   "fixture": "fixtures/manifests/adv_external_ref_absolute_path.json",
+   "id": "adv_external_ref_absolute_path",
+   "kind": "manifest",
+   "observed_accepted": true,
+   "observed_exit": 0,
+   "observed_ok": true
+  },
+  {
+   "argv": [
+    "--scan-dir",
+    "fixtures/scan_dirs/mixed_valid_malformed"
+   ],
+   "description": "ADVISORY: --scan-dir dir with one valid manifest and one malformed .json should not exit 0 silently",
+   "expect_exit": 1,
+   "id": "cli_scan_dir_mixed_valid_malformed",
+   "kind": "cli",
+   "observed_exit": 0
+  },
+  {
+   "argv": [
+    "--scan-dir",
+    "fixtures/scan_dirs/malformed_only"
+   ],
+   "description": "ADVISORY: --scan-dir dir containing only malformed .json must not silently pass",
+   "expect_exit": 1,
+   "id": "cli_scan_dir_malformed_only",
+   "kind": "cli",
+   "observed_exit": 0
+  }
+ ],
+ "reproduction": {
+  "commands": [
+   "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error generate_fixtures.py",
+   "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error runner.py",
+   "runner.py invokes: /opt/homebrew/opt/python@3.15/bin/python3 -B -W error <campaign_root>/checks/verify_rational_farkas.py --manifest <case>"
+  ],
+  "cwd": "runs/round1/pod6_audit/agents/qd-p6-w23",
+  "env": {
+   "CUDA_VISIBLE_DEVICES": "",
+   "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "python": "/opt/homebrew/opt/python@3.15/bin/python3"
+ },
+ "resolved_findings": [
+  {
+   "evidence": "neg_psd_3x3_indefinite_false_accept_probe, neg_feasible_3x3_indefinite_false_accept_probe, pos_psd3_coupled_rank2, pos_psd3_second_regression, pos_feasible_3x3_psd_rank2 all pass on v1.0.1",
+   "fixed_in": "1.0.1",
+   "found_in": "1.0.0",
+   "id": "F1",
+   "severity": "critical",
+   "title": "symmetric_psd_evidence stale pivot row: false accept of indefinite A_IND3 and false reject of PSD A_PSD3"
+  },
+  {
+   "evidence": "cli_hash_system_huge_digit_string exits 1 with clean JSON error",
+   "fixed_in": "1.0.1",
+   "found_in": "1.0.0",
+   "id": "F2",
+   "severity": "medium",
+   "title": "--hash-system uncaught ValueError on >4300-digit rational strings (traceback)"
+  },
+  {
+   "evidence": "cli_scan_dir_missing_dir / cli_scan_dir_not_dir exit 1 ok=false",
+   "fixed_in": "1.0.1",
+   "found_in": "1.0.0",
+   "id": "F3",
+   "severity": "medium",
+   "title": "--scan-dir nonexistent/non-directory exited 0 ok=true"
+  }
+ ],
+ "status": "complete",
+ "verdict": "All 352 core manifest cases and 39 core CLI cases matched documented expected verdicts against v1.0.1. 39/39 positive controls accepted (or ok=true/accepted=false for the 2 diagnostics). 314 negative manifest cases rejected fail-closed. Five advisory (non-soundness) hardening gaps remain; the critical v1.0.0 PSD elimination bug found by this audit was fixed by lead qd-pod6 in v1.0.1 and its regression fixtures now pass.",
+ "verifier_under_test": {
+  "bytes": 74265,
+  "path": "checks/verify_rational_farkas.py",
+  "sha256": "37bf62ac72620182d21b461e46c71d8061b3ae007230a9720698d8e554d72232",
+  "version": "1.0.1"
+ }
+}

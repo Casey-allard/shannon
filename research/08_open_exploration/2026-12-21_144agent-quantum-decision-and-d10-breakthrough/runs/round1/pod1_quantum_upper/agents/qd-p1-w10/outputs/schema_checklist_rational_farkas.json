@@ -1,0 +1,82 @@
+{
+  "schema": "pod1-schema-checklist/1",
+  "manifest_kind": "rational_farkas",
+  "source": {
+    "verifier": "checks/verify_rational_farkas.py",
+    "version_at_check": "1.0.1",
+    "owner": "Pod 6 (qd-pod6)",
+    "docs": ["checks/verify_rational_farkas.py --schema", "runs/round1/pod6_audit/RATIONAL_FARKAS_FORMAT.md"],
+    "selftest": "47 manifest cases + exact 3x3 PSD cross-check (729/729); passed in pinned env (outputs/pod6_selftest_tail.txt)",
+    "note": "Pod 6 is actively evolving the verifier; re-run --schema before final submission."
+  },
+  "strict_json_and_rationals": [
+    "duplicate keys rejected; NaN/Infinity rejected; floats/bools rejected wherever a rational is expected",
+    "rational = JSON int (type int, not bool) or string matching ^[+-]?[0-9]+(/[0-9]+)?$ with denominator > 0",
+    "no floats anywhere in system/certificate/reconstruction data"
+  ],
+  "required_top_level": ["manifest_kind", "claim_id", "claim_type", "system", "certificate", "reconstruction"],
+  "fields": {
+    "manifest_kind": "exactly 'rational_farkas'",
+    "claim_id": "non-empty string",
+    "claim_type": "'exclusion_certificate' (requires certificate.kind == infeasibility_farkas) | 'feasibility_certificate' (requires feasibility_primal) | 'diagnostic' (ok may be true, accepted always false)",
+    "system": "inline object OR {'path': 'system.json', 'sha256': raw-file-sha256-hex64}. Structure: {'psd_blocks': [{'name': str, 'size': int>=1, 'constraint_coeffs': [C_0..C_{L-1}]}], 'rhs': [b_0..b_{L-1}] non-empty, 'free_variables': [{'name': str, 'coeffs': [F_0..F_{L-1}]}]}. Each symmetric C_k is dense n x n list of rationals OR {'sparse': [[i,j,rational],...]} with 0 <= i <= j < n, no duplicates; sparse entry sets M[i][j]=M[j][i]; unspecified 0. Equations: sum_b <C_{b,k}, X_b> + sum_v F_{v,k} z_v = rhs_k with <C,X> = full Frobenius sum_{i,j} C_ij X_ij.",
+    "certificate": {
+      "infeasibility_farkas": {
+        "required": ["kind"],
+        "optional": ["y (full length-L vector; must equal reconstruction.map @ reduced_y)", "claimed_dual_objective (== sum y_k rhs_k)", "claimed_margin (== -sum y_k rhs_k > 0)", "psd_factors {block: {weights+vectors} or {L+D}}"],
+        "acceptance": "for every block S_b = sum_k y_k C_{b,k} must be exactly PSD (exact rational symmetric Gaussian elimination); for every free variable sum_k y_k F_{v,k} == 0; obj = sum_k y_k rhs_k < 0 strictly. Proof: 0 <= sum_b <S_b, X_b> = obj < 0."
+      },
+      "feasibility_primal": {
+        "required": ["kind", "blocks"],
+        "optional": ["free_values (list length = number of free variables, default [])"],
+        "acceptance": "certificate.blocks must map EVERY block name to a symmetric rational PSD matrix X_b; every equation must hold exactly; free_values are the free variables. certificates of feasibility, NOT exclusion."
+      }
+    },
+    "reconstruction": {
+      "required": ["map", "reduced_y", "system_sha256", "blocks_sha256", "equations_sha256"],
+      "map": "L_full x R rational matrix; y_full = map @ reduced_y; y_full is what the Farkas check uses",
+      "reduced_y": "length-R rational vector",
+      "hashes": {
+        "system_sha256": "sha256(canonical_json(system object))",
+        "blocks_sha256": "sha256(canonical_json(system.psd_blocks))",
+        "equations_sha256": "sha256(canonical_json({'rhs': system.rhs, 'free_variables': system.free_variables}))",
+        "canonical_json": "json.dumps(obj, sort_keys=True, separators=(',', ':'), ensure_ascii=True, allow_nan=False).encode('utf-8')"
+      },
+      "reduced_system": "optional; if present it must be a valid system and reconstruction.reduced_system_sha256 must equal its canonical system_sha256",
+      "unreduced_identity": "map = I_L (R = L), reduced_y = y"
+    }
+  },
+  "scope_of_accepted": [
+    "accepted proves infeasibility/feasibility of the manifest-supplied exact rational system ONLY",
+    "verifier does not know the system is the C7 degree-4 model; Pod-6 audit binds it via generating scripts/report and re-derives the symmetry reduction",
+    "Farkas check runs entirely on the full system object (sound)"
+  ],
+  "how_pod1_should_encode_the_K_lift_SDP": {
+    "model": "max c^T x s.t. A_eq x = b_eq, A_ineq x <= b_ineq, S_k(x) = S0_k + sum_i x_i S_ik >= 0 (plain symmetric rational matrices; S_ik symmetric, <.,.>_F full Frobenius)",
+    "dual_certificate_convention": "y free (r_eq), z >= 0 (r_ineq), Z_k >= 0 symmetric with A_eq^T y + A_ineq^T z - sum_k <Z_k, S_ik>_F = c and D = y^T b_eq + z^T b_ineq + sum_k <Z_k, S0_k>_F; then c^T x <= D for every feasible x. For c = 0: D < 0 iff the SDP is infeasible (Farkas).",
+    "encoding_A_native_infeasibility_farkas": {
+      "system": "PSD blocks X_k = S_k(x) (size d_k) plus 1x1 blocks s_j for inequalities; free variables x_i (n); equations: r_eq equality rows, r_ineq inequality rows, and every independent entry (a,b) a<=b of every block: X_k[a,b] - sum_i (S_ik)_ab x_i = (S0_k)_ab. L = r_eq + r_ineq + sum_k d_k(d_k+1)/2.",
+      "y_full": "y[eq r] = y_r; y[ineq j] = z_j; y[block k entry (a,b)] = Z_k[a,a] if a==b else 2*Z_k[a,b]",
+      "verdict": "certificate.kind = infeasibility_farkas, claim_type = exclusion_certificate; accepted=true iff exact checks pass",
+      "size_warning": "free_variables[*].coeffs are dense length-L arrays: for the m=11 K-lift (n ~ 4,957, L ~ 19,593) this is ~97M rationals in JSON. Compact only for small systems; ask Pod 6 for sparse free-variable coeffs or an affine-block schema before using at full scale."
+    },
+    "encoding_B_compact_dual_feasibility_primal": {
+      "system": "dual-feasibility system: PSD blocks Z_k (size d_k) + 1x1 blocks X_j = z_j; free variables y_r (r_eq). L = n + 1 equations: for i<n: -sum_k <S_ik, Z_k>_F + sum_j A_ineq[j,i] X_j + sum_r A_eq[r,i] y_r = c_i ; last: -sum_k <S0_k, Z_k> - sum_j b_ineq[j] X_j - sum_r b_eq[r] y_r = -D (= normalization_rhs > 0 for Farkas).",
+      "certificate": "kind feasibility_primal, blocks = {Z_k dense rational PSD, z_j 1x1}, free_values = y. A feasible point is EXACTLY a dual-feasible Farkas witness with c^T x <= D = -rhs[-1]; for c=0 and rhs[-1] > 0 this proves the SDP infeasible.",
+      "verdict": "Pod-6 verifier returns accepted=true with claim_type feasibility_certificate; semantics of exclusion must be stated in target/source/README and audited (it is a primal feasibility point of the DUAL system).",
+      "size": "system JSON is sparse: 22 PSD blocks + 44 1x1 blocks, each with L ~ n+1 sparse coefficient matrices; practical at n ~ 4,378 (11 MB at bits=24 in our diagnostic template; parsing by the current Pod-6 verifier materialises each sparse C_k as a dense matrix and is slow for 22x4379 matrices)"
+    }
+  },
+  "what_pod6_acceptance_still_needs": [
+    "a genuine exact rational dual certificate (y, z, Z_k) in PLAIN symmetric coordinates with rational entries (CLARABEL svec dual z gives Z_ij = z_ij/sqrt(2): irrational off-diagonals; a rational certificate needs rationalisation + exact stationarity correction/PSD repair, or a solver returning plain-matrix rational duals)",
+    "exact stationarity = 0 over Q (not a float residual), exact PSD of every Z_k by rational elimination, z >= 0, and D < 0 for c = 0 (or D <= 0 for a p = tau(A_a)-type objective with p > 0 on every protocol)",
+    "audited reconstruction: the system must be bound to the full degree-4 clique-localizer/NPA relaxation of C7 strong C7, and the symmetry reduction (D7 wr S2 x S11) must be re-derived; the rational_farkas verifier checks the supplied system only",
+    "claim_type/kind pair exactly matching the certificate (exclusion_certificate + infeasibility_farkas, or feasibility_certificate + feasibility_primal) and all canonical hashes matching",
+    "Pod-6 rerun of --selftest and fresh --manifest on the final files at SYNC; no float-only/SCS-only evidence may be promoted"
+  ],
+  "current_pod1_round1_status": {
+    "exclusion_certificate": "NONE. No exact rational Farkas witness for m=11 exists in Pod-1 Round-1 outputs.",
+    "evidence": "Lead SCS probe on the tightened K-lift (4,957 vars, augmented equalities, 22 PSD blocks): status 'solved (inaccurate)', p ~= 0.0204078 (near 1/49), primal residual ~3.5e-5, dual residual ~2.6e-5, min PSD eig ~ -6.0e-5. SCS is diagnostic only and not a certificate; CLARABEL did not produce a decisive optimum/certificate. This is consistent with the K-lift being FEASIBLE near p=1/49, i.e. it does NOT exclude m=11.",
+    "package": "outputs/pod1_diagnostic_package/ = honest diagnostic record: rationalised dual-feasibility system template of the lead Ared/bord/qred data (bits=24), zero-multiplier diagnostic rational_farkas manifest (deliberately not a certificate; fails farkas.dual_objective_negative), reconstruction map (T 4957x4378, 552 zero cols, 27 pivots), source hashes and SCS probe summary."
+  }
+}

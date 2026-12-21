@@ -1,0 +1,262 @@
+{
+  "agent": "qd-p5-w14",
+  "pod": "pod5_lean",
+  "round": 1,
+  "task": "rational_ldl_psd_verifier",
+  "claim": "In Init-only Lean 4.32.2, for every n : Nat, rational matrix A : Fin n \u2192 Fin n \u2192 Rat and rational LDL^T certificate (lower-triangular L, diagonal D with D_i \u2265 0, A = L D L^T), the exact quadratic form satisfies x^T A x = \u03a3_i D_i (L^T x)_i^2 \u2265 0 for every rational vector x; hence A is PSD over Rat under the exact predicate PSD A := IsSymm A \u2227 \u2200 x, 0 \u2264 qform A x. PSD is also closed under zero, nonnegative diagonal, addition and congruence B^T A B. Concrete 2\u00d72 and 3\u00d73 rational Cholesky factorizations are checked by the kernel (decide/rfl via Rat.mul_def'/Rat.add_def').",
+  "status": "proved (Lean)",
+  "theorems": [
+    {
+      "name": "Pod5.psd_of_ldl",
+      "statement": "\u2200 {n : Nat} {A : RMat n}, LDL A \u2192 PSD A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.qform_ldl",
+      "statement": "\u2200 {n : Nat} {A : RMat n} (h : LDL A) (x : RVec n), qform A x = rsum n (fun k => h.D k * ((rsum n (fun i => h.L i k * x i)) * (rsum n (fun j => h.L j k * x j))))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.psd_of_unitLDL",
+      "statement": "\u2200 {n : Nat} {A : RMat n}, UnitLDL A \u2192 PSD A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.psd_add",
+      "statement": "\u2200 {n : Nat} {A B : RMat n}, PSD A \u2192 PSD B \u2192 PSD (fun i j => A i j + B i j)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.psd_diag",
+      "statement": "\u2200 {n : Nat} (d : RVec n), DiagNonneg d \u2192 PSD (fun i j => if i = j then d i else 0)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.psd_zero",
+      "statement": "\u2200 (n : Nat), PSD (fun _ _ : Fin n => (0 : Rat))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.psd_congruence",
+      "statement": "\u2200 {n : Nat} {A B : RMat n}, PSD A \u2192 PSD (congrMat A B)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.qform_congruence",
+      "statement": "\u2200 {n : Nat} (A B : RMat n) (x : RVec n), qform (congrMat A B) x = qform A (matVec B x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.qform_add",
+      "statement": "\u2200 {n : Nat} (A B : RMat n) (x : RVec n), qform (fun i j => A i j + B i j) x = qform A x + qform B x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.qform_diag",
+      "statement": "\u2200 {n : Nat} (d : RVec n) (x : RVec n), qform (fun i j => if i = j then d i else 0) x = rsum n (fun i => d i * (x i * x i))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.rat_sq_nonneg",
+      "statement": "\u2200 a : Rat, 0 \u2264 a * a",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.rsum_rank1",
+      "statement": "\u2200 {n : Nat} (c : Rat) (a b : Fin n \u2192 Rat), rsum n (fun i => rsum n (fun j => a i * ((b i * c * b j) * a j))) = c * ((rsum n (fun i => b i * a i)) * (rsum n (fun j => b j * a j)))",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.exA2_ldl_factor",
+      "statement": "\u2200 i j : Fin 2, exA2 i j = rsum 2 (fun k => exL2 i k * exD2 k * exL2 j k)  (kernel decide)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.exA2_psd",
+      "statement": "PSD exA2, for A = [[4,2],[2,5]], L = [[1,0],[1/2,1]], D = diag(4,4)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.exA3_ldl_factor",
+      "statement": "\u2200 i j : Fin 3, exA3 i j = rsum 3 (fun k => exL3 i k * exD3 k * exL3 j k)  (kernel decide)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.exA3_psd",
+      "statement": "PSD exA3, for A = [[4,2,1],[2,5,2],[1,2,6]], L = [[1,0,0],[1/2,1,0],[1/4,3/8,1]], D = diag(4,4,83/16)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.exA3_unit_psd",
+      "statement": "PSD exA3 via the unit-diagonal certificate exUnitLDL3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "all_theorem_names": [
+    "Pod5.lsum_nil",
+    "Pod5.lsum_cons",
+    "Pod5.lsum_congr",
+    "Pod5.lsum_zero",
+    "Pod5.lsum_add",
+    "Pod5.lsum_neg",
+    "Pod5.lsum_mul_left",
+    "Pod5.lsum_mul_right",
+    "Pod5.lsum_nonneg",
+    "Pod5.lsum_eq_zero_of_forall",
+    "Pod5.lsum_eq_single",
+    "Pod5.lsum_comm",
+    "Pod5.rsum_congr",
+    "Pod5.rsum_zero",
+    "Pod5.rsum_add",
+    "Pod5.rsum_neg",
+    "Pod5.rsum_mul_left",
+    "Pod5.rsum_mul_right",
+    "Pod5.rsum_nonneg",
+    "Pod5.rsum_comm",
+    "Pod5.nodup_finRange",
+    "Pod5.rsum_eq_single",
+    "Pod5.rat_sq_nonneg",
+    "Pod5.rsum_rank1",
+    "Pod5.qform_ldl",
+    "Pod5.psd_of_ldl",
+    "Pod5.psd_of_unitLDL",
+    "Pod5.psd_zero",
+    "Pod5.qform_diag",
+    "Pod5.psd_diag",
+    "Pod5.qform_add",
+    "Pod5.psd_add",
+    "Pod5.rsum_mul_rsum",
+    "Pod5.qform_congruence",
+    "Pod5.isSymm_congrMat",
+    "Pod5.psd_congruence",
+    "Pod5.rsum2",
+    "Pod5.rsum3",
+    "Pod5.fin2_cases",
+    "Pod5.fin3_cases",
+    "Pod5.exA2_ldl_factor",
+    "Pod5.exA2_psd",
+    "Pod5.exA3_ldl_factor",
+    "Pod5.exA3_psd",
+    "Pod5.exA3_unit_psd"
+  ],
+  "files": [
+    "qd-p5-w14.lean",
+    "compile.log",
+    "axioms.log",
+    "exit_code.txt",
+    "lean_manifest.json",
+    "README.md",
+    "submission.json",
+    "verifier_result.json",
+    "verifier_stdout.txt"
+  ],
+  "scripts": [],
+  "outputs": [
+    "compile.log",
+    "axioms.log",
+    "exit_code.txt",
+    "lean_manifest.json",
+    "verifier_result.json"
+  ],
+  "compile": {
+    "lean": "/opt/homebrew/bin/lean",
+    "lean_version": "4.32.2",
+    "command": "/opt/homebrew/bin/lean qd-p5-w14.lean > compile.log 2>&1",
+    "exit_code": 0,
+    "source_sha256": "344c1ac1dcec8ded0cb5114ac8890fb4667dd5fb7317f37c9607869e0126776f",
+    "note": "Standalone Init-only module; compile.log contains exactly the 45 #print axioms lines; zero #eval, zero native_decide, zero sorry/admit/custom axioms."
+  },
+  "falsifier": "A rational A, lower-triangular rational L and rational D with D_i \u2265 0 for all i, satisfying A i j = \u03a3_k L i k D k L j k for all i,j, together with a rational vector x such that qform A x < 0, would refute psd_of_ldl; none exists in the kernel-checked logic. A failed entry equality for the 2\u00d72 or 3\u00d73 example would refute the corresponding exA2_ldl_factor/exA3_ldl_factor; both are closed by decide.",
+  "closed_buckets_avoided": "N/A \u2014 generic verifier infrastructure; no upper-bound mechanism claimed.",
+  "blockers": [],
+  "verification": {
+    "tool": "checks/verify_lower_and_quantum.py",
+    "version": "1.1.0",
+    "command": "CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error checks/verify_lower_and_quantum.py --manifest runs/round1/pod5_lean/agents/qd-p5-w14/lean_manifest.json --rerun-lean --json-out runs/round1/pod5_lean/agents/qd-p5-w14/verifier_result.json",
+    "ok": true,
+    "checks_total": 200,
+    "checks_failed": 0,
+    "summary": {
+      "checked": 1,
+      "passed": 1,
+      "failed": 0,
+      "accepted_as_certificate": 1
+    },
+    "static_scan_hits": 0,
+    "imports": [
+      "Init",
+      "Init.Omega"
+    ],
+    "lean_version": "4.32.2",
+    "declarations": 45
+  },
+  "scope_note": "Generic exact rational PSD verification layer only. It does not compute an LDL factorization and does not assert any specific Pod-1 dual certificate is PSD; the caller must supply the rational L,D factorization. Cyclotomic POVM Gram entries are non-rational and outside this module."
+}

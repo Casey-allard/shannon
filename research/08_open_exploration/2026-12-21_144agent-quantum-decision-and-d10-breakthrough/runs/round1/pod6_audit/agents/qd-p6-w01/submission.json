@@ -1,0 +1,269 @@
+{
+  "agent": "qd-p6-w01",
+  "pod": "pod6_audit",
+  "role": "independent adversarial auditor - copied verifier hardening",
+  "status": "complete",
+  "result": "audit_complete_with_findings",
+  "summary": "Copied verifier v1.1.0 hash matches, selftest 64/64, schema OK; 46 CLI fail-closed cases pass their recorded expectations; seeds verified read-only. Found 1 critical false-accept bypass (POVM accepted with missing data field), 2 high-impact process gaps (scan-dir ignores parse errors; pod-scan gate only checks root string), and 5 trust/robustness gaps (NPA float-only acceptance, residual token weakness, optimal_inaccurate status, Lean capture trust + unused pin hash constants, uncaught huge-int OverflowError).",
+  "verifier": {
+    "path": "checks/verify_lower_and_quantum.py",
+    "sha256_expected": "da0a578ab9c4e7b9eba15d3b1648eb1ca47b11d320d665013e7b367023a2764d",
+    "sha256_actual": "da0a578ab9c4e7b9eba15d3b1648eb1ca47b11d320d665013e7b367023a2764d",
+    "sha256_matches": true,
+    "sha256_unchanged_after_audit": true,
+    "tool": "verify_lower_and_quantum.py",
+    "version": "1.1.0",
+    "lines": 3265,
+    "bytes": 152308,
+    "schema": {
+      "exit_code": 0,
+      "stdout_file": "evidence/schema.json",
+      "stdout_bytes": 5912,
+      "stderr_file": "evidence/schema.stderr.txt",
+      "stderr_bytes": 0
+    },
+    "selftest": {
+      "exit_code": 0,
+      "stdout_file": "evidence/selftest.json",
+      "stderr_file": "evidence/selftest.stderr.txt",
+      "stderr_bytes": 0,
+      "passed": 64,
+      "total": 64,
+      "failed": 0,
+      "ok": true
+    },
+    "legacy_wrapper": {
+      "command": "checks/test_verify_lower_and_quantum.py",
+      "exit_code": 0,
+      "stdout": "PASS: verifier selftest 64/64 matched; schema OK; exit 0"
+    }
+  },
+  "environment": {
+    "python": "/opt/homebrew/opt/python@3.15/bin/python3",
+    "python_version": "3.15.0",
+    "numpy": "2.5.4",
+    "flags": "-B -W error",
+    "env": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1",
+    "lean_version": "4.32.2",
+    "lean_githash": "f3b06c705e6c85f5314019d5d3baab0fec5b580c",
+    "lean_selected_candidate": "~/.elan/toolchains/leanprover--lean4---v4.32.2/bin/lean",
+    "lean_selected_sha256": "1b370cfcbf44e80d1b004ab1b1ab9a4c73951f9f7c242140bcff9bc577576554",
+    "lean_selected_matches_source_pin_constants": true
+  },
+  "cli_audit": {
+    "harness": "scripts/run_cli_failclosed_tests.py",
+    "cases": 46,
+    "expectations_ok": true,
+    "json_out_consistent": true,
+    "log": "evidence/cli_tests.log",
+    "report": "evidence/cli_failclosed_report.json",
+    "per_case_outputs": "evidence/cli/",
+    "fail_closed_confirmed": [
+      "missing explicit witness/manifest file -> exit 1, io_error io.exists",
+      "malformed JSON / empty / non-UTF-8 -> exit 1, parse_error json.strict_parse",
+      "duplicate JSON key top-level and nested -> exit 1, parse_error json.strict_parse",
+      "NaN / Infinity / -Infinity / 1e400 float -> exit 1, parse_error json.strict_parse",
+      "wrong kind / top-level array / top-level null -> exit 1, schema.kind",
+      "duplicate witness_id across two files -> exit 1, global.unique_id",
+      "torus float coordinate -> exit 1, schema.coords_exact_rational_in_range",
+      "NPA negative or >1e-6 residual -> exit 1, residuals.bounded",
+      "POVM data dict with missing npz -> exit 1, data.exists",
+      "scan-dir missing dir -> exit 1, scan_error scan.dir_exists",
+      "scan-dir with no recognized candidates -> exit 1, scan_error scan.candidates_found",
+      "other-pod-like scan root without --authorize-pod-scan -> exit 1, sync_gate.pod_scan_authorized",
+      "no arguments -> exit 2 usage error"
+    ]
+  },
+  "findings": [
+    {
+      "id": "F4",
+      "severity": "critical",
+      "title": "POVM povm_m11_code accepted with no arrays when data is missing/null/list",
+      "location": "checks/verify_lower_and_quantum.py:1353,1521-1523 (verify_povm)",
+      "description": "All rho/effects/orthogonality/completeness checks are inside `if sites_ok and m_ok and is_int(rank) and rank >= 1 and isinstance(data, dict)`. If data is absent, null, or a list, no failure check is recorded and acceptance at line 1522 only depends on metadata checks. A metadata-only manifest is accepted as status verified_m11_code with exit 0.",
+      "evidence": [
+        "evidence/cli/40_povm_missing_data_BYPASS.stdout.json",
+        "evidence/cli/41_povm_data_null_BYPASS.stdout.json",
+        "evidence/cli/42_povm_data_empty_list_BYPASS.stdout.json",
+        "evidence/cli/43_povm_data_dict_missing_npz.stdout.json (control: dict data with missing npz fails)"
+      ],
+      "impact": "Any POVM claim manifest that omits data (or has non-dict data) is falsely accepted; cannot trust accepted=true/status=verified_m11_code alone.",
+      "recommendation": "Add an unconditional chk.add('data.dict_present', isinstance(data, dict), ...) before any gated checks and fail closed when false; audit reports for presence of data.sha256, data.rho_present, effects.*, completeness.*, orthogonality.* checks."
+    },
+    {
+      "id": "F1",
+      "severity": "high",
+      "title": "NPA upper exclusion accepted from self-declared floats with no matrices",
+      "location": "checks/verify_lower_and_quantum.py:1096-1111,1135-1187,1190-1275,1277 (verify_npa)",
+      "description": "dual_receipt eigenvalues list is accepted as PSD receipt without any matrix; matrices list is optional; objectives/residuals/PSD values are self-declared JSON floats; verifier checks only internal consistency. Accepted status is verified_upper_exclusion. Threshold defaults to 11.0 when omitted (line 1251).",
+      "evidence": [
+        "evidence/cli/30_npa_float_only_receipt.stdout.json",
+        "evidence/cli/31_npa_default_threshold_11.stdout.json"
+      ],
+      "impact": "accepted=true is paperwork consistency only; not a proof of the SDP bound. Could be misused as an exclusion certificate.",
+      "recommendation": "Require dual_receipt matrices with hashes plus an independent exact rational Farkas/PSD certificate for any closed upper claim; never report v1.1.0 accepted as mathematical proof by itself."
+    },
+    {
+      "id": "F6",
+      "severity": "high",
+      "title": "scan-dir silently skips malformed/duplicate-key JSON and still exits 0",
+      "location": "checks/verify_lower_and_quantum.py:2600-2611,3235-3246 (verify_paths/main)",
+      "description": "Parse/read failures in scan mode are appended to discovery.parse_errors and skipped; they never create failed results, and report.ok only aggregates results. One valid candidate plus one malformed JSON yields exit 0, ok=true, discovery.parse_errors length 1.",
+      "evidence": [
+        "evidence/cli/63_scan_mixed_valid_malformed.stdout.json",
+        "evidence/cli/64_scan_mixed_valid_dupkey.stdout.json"
+      ],
+      "impact": "Sync-time scan can report overall ok while silently ignoring corrupt or malicious candidate files.",
+      "recommendation": "Turn each scan parse/read error into a failed result, or include discovery.parse_errors in report.ok."
+    },
+    {
+      "id": "F7",
+      "severity": "high",
+      "title": "Pod-scan authorization gate only checks scan-dir root string; explicit paths, parent dirs and symlinked files bypass it",
+      "location": "checks/verify_lower_and_quantum.py:2523-2531,2568-2571,2583-2591,2592-2619 (_is_other_pod_path/verify_paths)",
+      "description": "Gate predicate matches only a root whose resolved path contains /runs/round[12]/pod(?!6)[0-9]. Explicit --manifest/--witness are never gated. --scan-dir on runs/round1 or campaign root does not match and os.walk descends into Pod-1..5 dirs. A symlinked .json file in a non-pod scan root is followed. --authorize-pod-scan is an unauthenticated boolean flag. _resolve_existing accepts absolute paths and walks up 8 ancestors.",
+      "evidence": [
+        "evidence/cli/65_scan_otherpod_gate_no_authorize.stdout.json",
+        "evidence/cli/66_scan_otherpod_gate_authorized.stdout.json",
+        "evidence/cli/67_explicit_manifest_otherpod_no_gate.stdout.json",
+        "evidence/cli/68_scan_symlink_crosses_gate.stdout.json",
+        "evidence/cli/69_scan_parent_dir_no_gate.stdout.json"
+      ],
+      "note": "All gate probes used synthetic fixtures inside this worker's directory named to match the regex; no real Pod-1..5 Round-1 output was read.",
+      "impact": "Round-1 isolation depends on caller discipline, not the flag; the gate should not be presented as a technical access control.",
+      "recommendation": "Use containment checks on all resolved read paths (including explicit paths and symlink targets), require a root-issued capability/token, and physically restrict Round-1 scans."
+    },
+    {
+      "id": "F5",
+      "severity": "medium-high",
+      "title": "Lean captures trusted without --rerun-lean; pinned hash/commit constants unused",
+      "location": "checks/verify_lower_and_quantum.py:101-102,1899-1919,2227-2233,2236-2268,2303-2463",
+      "description": "Without --rerun-lean, a fabricated captured #print axioms text plus matching axioms map is accepted (exit 0). With --rerun-lean, replay uses pinned Lean and catches the fabricated capture (exit 1). LEAN_EXPECTED_COMMIT and LEAN_PINNED_SHA256 occur only at their definitions and are never checked; _find_pinned_lean accepts any candidate reporting version 4.32.2. _verify_lean_legacy is dead code and would execute manifest lean.command with inherited env if ever wired in. Capture files not listed under logs with sha256 are read without hash binding.",
+      "evidence": [
+        "evidence/cli/50_lean_capture_only.stdout.json",
+        "evidence/cli/51_lean_rerun_lean_ok.stdout.json",
+        "evidence/cli/52_lean_fabricated_capture_no_rerun.stdout.json",
+        "evidence/cli/53_lean_fabricated_capture_rerun.stdout.json",
+        "evidence/source_audit.json"
+      ],
+      "impact": "Self-reported Lean logs can pass; binary pin is version-string only.",
+      "recommendation": "Always use --rerun-lean for sync audits; verify the pinned binary sha256/commit inside _find_pinned_lean; do not wire the legacy verifier."
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "title": "NPA residual primal/dual presence check passes with one combined key",
+      "location": "checks/verify_lower_and_quantum.py:1141-1149 (verify_npa)",
+      "description": "A single residuals key primal_dual_gap tokenizes into both primal and dual, satisfying has_primal_res and has_dual_res simultaneously; manifest accepted (exit 0).",
+      "evidence": [
+        "evidence/cli/32_npa_single_residual_key.stdout.json"
+      ],
+      "recommendation": "Require distinct explicit primal_residual and dual_residual fields or key-specific matching excluding combined gap names."
+    },
+    {
+      "id": "F8",
+      "severity": "low",
+      "title": "NPA treats solver.status optimal_inaccurate as decisive",
+      "location": "checks/verify_lower_and_quantum.py:1052-1054 (verify_npa)",
+      "description": "status_norm in ('optimal','optimal_inaccurate','solved') passes solver.status_decisive; a float-only manifest with CLARABEL status optimal_inaccurate is accepted.",
+      "evidence": [
+        "evidence/cli/36_npa_optimal_inaccurate_status.stdout.json"
+      ],
+      "recommendation": "Treat only optimal/solved as decisive for certificates or require tighter residual/gap evidence for optimal_inaccurate."
+    },
+    {
+      "id": "F3",
+      "severity": "low-medium",
+      "title": "Huge JSON integer causes uncaught OverflowError instead of structured rejection",
+      "location": "checks/verify_lower_and_quantum.py:1097 and 1237-1271 (float() conversions) with is_finite_number at 184-189",
+      "description": "is_finite_number accepts arbitrary Python ints; JSON integer 10**400 passes strict parse then float(primal) raises OverflowError: int too large to convert to float. Process exits 1 with traceback and empty stdout, no JSON report.",
+      "evidence": [
+        "evidence/cli/35_npa_huge_int_crash.stderr.txt",
+        "evidence/cli_failclosed_report.json"
+      ],
+      "recommendation": "Guard float conversions (catch OverflowError -> failed check / structured report)."
+    }
+  ],
+  "static_audit": {
+    "report": "evidence/source_audit.json",
+    "float_trust": "Discrete/torus conflict verdicts exact (ints/Fraction); NPA self-declared float64; POVM numeric float64 tolerances (PSD/hermitian/trace/complete 1e-9, gram/ortho 1e-12); Lean captures trusted unless --rerun-lean.",
+    "arbitrary_or_structural_limits": [
+      "d must be int in 1..16 for discrete/torus",
+      "NPA level exactly 4",
+      "NPA_GAP_TOL=NPA_RESIDUAL_TOL=1e-6, NPA_PSD_TOL=1e-7, NPA_EIG_MATCH_TOL=1e-6, NPA_MIN_MARGIN=1e-6",
+      "POVM_TRACE_TOL=POVM_HERM_TOL=POVM_PSD_TOL=POVM_COMPLETE_TOL=POVM_RANK_TOL=1e-9, POVM_GRAM_TOL=POVM_ORTHO_TOL=1e-12",
+      "torus integer-LCM path when pairs > 120000 (schema text says pairs*d <= 2e6; doc mismatch)",
+      "_resolve_existing walks at most 8 ancestors",
+      "scan-dir only collects lowercase .json",
+      "NPA default threshold 11.0",
+      "Lean version string pinned to 4.32.2"
+    ],
+    "path_assumptions": [
+      "manifest-relative paths resolved from manifest dir then up to 8 ancestors; absolute paths accepted without confinement",
+      "LEAN_PINNED_CANDIDATES = ~/.elan/toolchains/leanprover--lean4---v4.32.2/bin/lean then /opt/homebrew/bin/lean; version-only check",
+      "report paths are relpath to cwd; captures here run from campaign root"
+    ],
+    "flag_usability": {
+      "--scan-dir": "usable from new campaign root on seeds/ and synthetic dirs; fails on missing dir/no candidates; F6 fail-open parse errors and F7 gate scope caveats",
+      "--authorize-pod-scan": "bare unauthenticated boolean; only affects scan-dir root matching other-pod regex",
+      "--rerun-lean": "works on trivial Lean 4.32.2 source (exit 0 accepted); catches fabricated capture (exit 1); optional so must be passed explicitly"
+    },
+    "dead_or_unused": {
+      "_verify_lean_legacy": "defined once, zero call sites",
+      "LEAN_PINNED_SHA256": "defined once, never used",
+      "LEAN_EXPECTED_COMMIT": "defined once, never used"
+    }
+  },
+  "seeds_audit": {
+    "script": "scripts/run_seed_audit.py",
+    "scan_json_seeds": "evidence/seeds_scan.json",
+    "materialized_txt_seeds": "evidence/materialized_seeds/",
+    "materialized_scan": "evidence/seeds_materialized_scan.json",
+    "summary": "evidence/seeds_audit_summary.json",
+    "log": "evidence/seed_audit.log",
+    "results": [
+      {"seed": "seeds/d10_M134705.json", "d": 10, "M": 134705, "ok": true, "accepted": true, "beats_certified_baseline": false, "minimal_M_to_beat": 135093},
+      {"seed": "seeds/d6_M1120.json", "d": 6, "M": 1120, "ok": true, "accepted": true, "beats_certified_baseline": false, "minimal_M_to_beat": 1198},
+      {"seed": "seeds/d5_M367.txt", "d": 5, "M": 367, "ok": true, "accepted": true, "beats_certified_baseline": false, "minimal_M_to_beat": 368, "materialized": true},
+      {"seed": "seeds/d8_M12143.txt", "d": 8, "M": 12143, "ok": true, "accepted": true, "beats_certified_baseline": false, "minimal_M_to_beat": 12721, "materialized": true}
+    ],
+    "seed_sha256": {
+      "d10_M134705.json": "c44357cbb4a71cdf5e30f682dcff8019fe9c1ce9e474cad2d481fe3575c1027b",
+      "d5_M367.txt": "d10f43a2b03eb020099dce3502ce8f9b07d4d8d9adaf416816be1d311a1837d0",
+      "d6_M1120.json": "ed86c4fe3ea3b2ee437cb751a7b29ff1e4a81c7c68de8c4c1891deaff4ffa0d7",
+      "d8_M12143.txt": "79e5decb5fe82755544db83093f5d57a28025e575aaaf2beea0f4b660542aa59"
+    },
+    "note": "Read-only seed sanity checks only; not new claims. Materialized d5/d8 fixtures live only in this worker's evidence directory."
+  },
+  "deliverables": [
+    "README.md",
+    "submission.json",
+    "scripts/run_cli_failclosed_tests.py",
+    "scripts/run_seed_audit.py",
+    "scripts/materialize_seed_txt.py",
+    "scripts/source_audit_static.py",
+    "evidence/sha256.txt",
+    "evidence/schema.json",
+    "evidence/selftest.json",
+    "evidence/source_audit.json",
+    "evidence/cli_failclosed_report.json",
+    "evidence/cli_tests.log",
+    "evidence/cli/",
+    "evidence/fixtures/",
+    "evidence/seeds_scan.json",
+    "evidence/seeds_materialized_scan.json",
+    "evidence/seeds_audit_summary.json",
+    "evidence/seed_audit.log",
+    "evidence/materialized_seeds/",
+    "MANIFEST.sha256"
+  ],
+  "hygiene": {
+    "write_scope": "runs/round1/pod6_audit/agents/qd-p6-w01/ only",
+    "checks_modified": false,
+    "other_pods_round1_read": false,
+    "git_commands": false,
+    "installs": false,
+    "cuda_used": false,
+    "pycache_or_binaries_left": false
+  }
+}

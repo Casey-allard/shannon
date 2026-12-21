@@ -1,0 +1,111 @@
+{
+  "schema": "pod6-exact-povm-qzeta7-proposal/1",
+  "status": "proposal_only_not_yet_in_checks",
+  "manifest_kind": "povm_code_exact_qzeta7",
+  "rational_encoding": {
+    "type": "string",
+    "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+    "canonical_rule": "frac_to_str(Fraction(s)) == s; denominator 1 is written without '/'; no '-0', '0/1', '2/4', '2/1', decimals, exponents, whitespace, floats, or bools"
+  },
+  "element_encoding": {
+    "type": "array",
+    "items": "rational_encoding",
+    "minItems": 6,
+    "maxItems": 6,
+    "meaning": "c0 + c1*zeta + ... + c5*zeta^5 in Q(zeta_7), Phi_7(zeta)=0"
+  },
+  "field": {
+    "name": "Q(zeta_7)",
+    "minpoly": "x^6+x^5+x^4+x^3+x^2+x+1",
+    "degree": 6,
+    "embedding": "zeta -> exp(2*pi*i/7)",
+    "conjugation": "sigma_-1: zeta -> zeta^{-1}",
+    "real_subfield_generator": "alpha = zeta + zeta^{-1} = 2*cos(2*pi/7), minimal polynomial t^3+t^2-2t-1, root in (1,2)"
+  },
+  "required_manifest_fields": [
+    "manifest_kind",
+    "claim_id",
+    "claim_type",
+    "graph",
+    "m",
+    "rank",
+    "local_dimension",
+    "sites",
+    "normalization",
+    "data"
+  ],
+  "properties": {
+    "manifest_kind": {"const": "povm_code_exact_qzeta7"},
+    "claim_id": {"type": "nonempty_string"},
+    "claim_type": {"enum": ["povm_m11_code_exact", "povm_control_exact"]},
+    "graph": {"description": "one of the C7 strong-square spellings accepted by pinned _is_c7_square: C7⊠C7, C7⊠², C7⊠2, C7^2, C7×C7, C7xC7, C7 strong C7, C7 strong square"},
+    "m": {"type": "integer", "minimum": 1, "acceptance_requires": 11},
+    "rank": {"type": "integer", "minimum": 1, "semantics": "must equal rho dimension r and exact rank(rho); rho must be positive definite"},
+    "local_dimension": {"type": "integer", "minimum": 1, "constraint": ">= rank"},
+    "sites": {"type": "array", "length": 49, "items": "[x,y] integers 0..6", "constraint": "permutation of all 49 vertices of C7 strong C7, in effect-axis order"},
+    "normalization": {
+      "type": "object",
+      "required": ["convention"],
+      "properties": {
+        "convention": {"enum": ["per_message_rho", "sum_to_identity", "both"], "default": "per_message_rho", "note": "per_message_rho is the pinned v1.1.0 semantics: for every i, sum_{u=0}^{48} E_{i,u} = rho"},
+        "rho_trace_one": {"const": true},
+        "rho_positive_definite": {"const": true}
+      }
+    },
+    "data": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "note": "relative to manifest directory; .gz suffix means gzip-compressed JSON"},
+        "sha256": {"type": "hex string", "note": "SHA-256 of the exact file bytes"},
+        "rho_key": {"default": "rho"},
+        "effects_key": {"default": "effects"},
+        "vectors_key": {"default": "vectors"}
+      }
+    },
+    "certificate": {
+      "type": "object",
+      "properties": {
+        "mode": {"enum": ["rank_one_vectors", "explicit_effects", "both"]},
+        "require_effects_equal_vectors_outer": {"type": "boolean", "default": true},
+        "real_subfield_psd": {"description": "optional exact LDL witness; pivots in basis {1, alpha, alpha^2} with isolating box for alpha"}
+      }
+    },
+    "float_companion": {"description": "optional legacy povm_code .npz for back-compat/diagnostics only; never accepted as the exact proof"}
+  },
+  "data_payload": {
+    "format": "JSON object (optionally gzip-compressed)",
+    "must_contain": ["rho", "effects or vectors"],
+    "rho": "r x r nested lists of element_encoding",
+    "effects": "m x 49 x r x r nested lists of element_encoding",
+    "vectors": "m x 49 x r nested lists of element_encoding; E_{i,u} = w_{i,u} w_{i,u}^dagger",
+    "strict": "no floats or bools; all leaves must be canonical rational strings"
+  },
+  "exact_acceptance_checks": [
+    "schema.manifest_kind, claim_id, claim_type, graph_c7_square, m, rank, local_dimension, sites_all_49_vertices",
+    "data.exists, data.sha256, data.decode_qzeta7 (strict canonical strings only)",
+    "rho.hermitian, rho.trace_one, rho.psd (exact LDL^dagger at designated embedding), rho.positive_definite / exact rank == r == declared rank",
+    "effects.shape_m_49_r_r (or vectors.shape_m_49_r), effects.hermitian, effects.psd exact (automatic when effects == vectors outer products and rank-one vectors are used)",
+    "effects.equal_vectors_outer when both effects and vectors are supplied",
+    "completeness.per_message_sum_equals_rho: for every i, sum_u E_{i,u} == rho exactly (primary pinned convention)",
+    "completeness.total_sum_equals_identity: sum_{i,u} E_{i,u} == I exactly (informational unless normalization.convention includes sum_to_identity)",
+    "orthogonality.confusable_pairs_zero: for all i<j and all 441 ordered confusable (u,v), E_{i,u} E_{j,v} == 0 exactly; rank-one vector shortcut is w_{i,u}^dagger w_{j,v} == 0",
+    "gram.site_confusable_offdiagonal_zero: Tr(rho E_{i,u} E_{j,v}) == 0 exactly on those pairs",
+    "gram.aggregate_hermitian and gram.aggregate_psd_exact for G_ij = Tr(rho E_i E_j), E_i = sum_u E_{i,u}",
+    "gram.aggregate_constant_Tr_rho3: consistency assertion G_ij == Tr(rho^3) for all i,j under per-message completeness; aggregate off-diagonal zeros are NOT expected and NOT gated by default"
+  ],
+  "acceptance_statuses": {
+    "verified_exact_m11_code": "ok and claim_type == povm_m11_code_exact and m == 11 and graph is C7 strong-square",
+    "checked_exact_noncertificate": "ok but control, or m != 11",
+    "rejected": "any exact check fails"
+  },
+  "prototype_reference": {
+    "module": "cyclotomic_povm.py",
+    "verifier_function": "verify_exact_manifest",
+    "positive_examples": [
+      "examples/exact_povm_m2_rational_control.json",
+      "examples/exact_povm_m2_cyclotomic_control.json"
+    ],
+    "tests": "test_cyclotomic_povm.py"
+  }
+}

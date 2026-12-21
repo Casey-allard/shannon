@@ -1,0 +1,101 @@
+{
+  "agent": "qd-p1-w01",
+  "pod": "pod1_quantum_upper",
+  "task": "task-41",
+  "campaign": "2026-12-21_144agent-quantum-decision-and-d10-breakthrough",
+  "tree": "tree-a7e8c2de89848c9d",
+  "parent": "qd-pod1",
+  "round": 2,
+  "status": "complete",
+  "verdict": "PASS: K_V is a valid PSD Gram constraint for every protocol; exported V_Q model is internally consistent (21/21 hashes, 32 PSD blocks/33,048 rows = 19,496+13,552, A=-R sign, equality rank 749, exact T/reduced identities); 10-block reduction reproduces full 1080x1080 K_V spectrum (expanded multiset max diff 8.63e-9; direct min eig -0.04262229747729385, float32 reduced min eig -0.042622297525739636). Two VQ_MODEL_INTERFACE.md wording inaccuracies flagged and accepted by lead for patching; no model error and no re-export needed. No alpha*(C7^2) bound/certificate claimed.",
+  "claims": [
+    {
+      "id": "A1",
+      "claim": "K_V=[[L_H2,L_HVQ],[L_VQH,L_VQ2]]=Gram({Hw,VQ w}) is PSD for all protocols; equivalently L_(cH+dVQ)^2>=0. Random d=4 check Gram min eig +6.68.",
+      "status": "proved_algebraically_and_numerically_sanity_checked",
+      "evidence": [
+        "VQ_VALIDITY_REVIEW.md:2.1",
+        "outputs/mathematical_and_spectrum_audit.json:gram_psd_random_check"
+      ]
+    },
+    {
+      "id": "A2",
+      "claim": "K_V not implied by K_i: sum_i K_i=[[mL_H2,L_HVQ],[L_VQH,L_VQ2]], Schur complement factor m; scalar counterexample K_i,sum K_i PSD while K_V min eig -0.5530041794; at SCS K_0 min eig -1.15e-17 vs K_V min eig -0.04262229748.",
+      "status": "proved_algebraically_and_verified_numerically",
+      "evidence": [
+        "VQ_VALIDITY_REVIEW.md:2.2",
+        "outputs/mathematical_and_spectrum_audit.json:non_implication_scalar_counterexample",
+        "outputs/mathematical_and_spectrum_audit.json:full_space_scs"
+      ]
+    },
+    {
+      "id": "A3",
+      "claim": "L_VQ2=[0,I]K_V[0;I]^T and L_(H-VQ)^2=[I,-I]K_V[I;-I]^T are exact compressions (errors 0.0); at SCS min eigs +0.0025893491 and -0.0750860864 respectively.",
+      "status": "verified_exact_identity_numeric_values",
+      "evidence": [
+        "VQ_VALIDITY_REVIEW.md:2.3",
+        "outputs/mathematical_and_spectrum_audit.json:full_space_scs"
+      ]
+    },
+    {
+      "id": "A4",
+      "claim": "10-block reduction dimensions/svec rows: [84,40,24,12,48,24,48,24,96,48], 13,552 VQ rows, total 33,048; labels/dims/meta/manifest consistent.",
+      "status": "verified_exact",
+      "evidence": [
+        "outputs/hash_and_interface_audit.json:structure.checks.dims_labels",
+        "outputs/hash_and_interface_audit.json:structure.checks.manifest_counts_ok"
+      ]
+    },
+    {
+      "id": "A5",
+      "claim": "Full-space spectrum match: direct float64 1080x1080 K_V min eig -0.04262229747729385 (prior direct probe -0.042622297477293514, diff 3.4e-16); float32 reduced union -0.042622297525739636; expanded multiset max abs diff 8.63e-9; random equality-subspace point max diff 7.19e-7. K_0 min eig -1.145e-17.",
+      "status": "verified_numerically_within_float32_precision",
+      "evidence": [
+        "outputs/mathematical_and_spectrum_audit.json:full_space_scs",
+        "outputs/mathematical_and_spectrum_audit.json:reduced_blocks_at_scs",
+        "outputs/mathematical_and_spectrum_audit.json:random_equality_subspace_point"
+      ]
+    },
+    {
+      "id": "A6",
+      "claim": "Hashes/interface consistency: 21/21 SHA256+bytes match; col/row svec permutation blockwise exact; VQ model rows = -V_k = -svec(K_V) (A=-R convention correct); prior concat exact; E793 rank 749 mod p; Aeq749=E793[keep]; T*8 integer with E793@(8T)=0; T[free_cols]=I; reduced 4208 model identities exact.",
+      "status": "verified_exact_and_modular",
+      "evidence": [
+        "outputs/hash_and_interface_audit.json:hash",
+        "outputs/hash_and_interface_audit.json:structure.checks"
+      ]
+    },
+    {
+      "id": "A7",
+      "claim": "Two documentation inaccuracies found: (i) 'L_VQ2 is m x old block AA' false at H0-block coefficient level (max|AA_VQ-m AA_K0|=2.114, max|HA_VQ-m HA_K0|=0.230 at SCS x; only HH=L_H2 identical); (ii) line 52 confuses direct float64 min eig -0.04262229747729385 with float32 reduced value -0.042622297525739636. Both reported to lead; lead is patching VQ_MODEL_INTERFACE.md; no model re-export required.",
+      "status": "flagged_and_lead_acknowledged",
+      "evidence": [
+        "VQ_VALIDITY_REVIEW.md:5",
+        "outputs/mathematical_and_spectrum_audit.json:block_relation_vs_Ki"
+      ]
+    }
+  ],
+  "evidence_paths": [
+    "VQ_VALIDITY_REVIEW.md",
+    "README.md",
+    "submission.json",
+    "outputs/hash_and_interface_audit.json",
+    "outputs/mathematical_and_spectrum_audit.json",
+    "outputs/run_vq_audit.log",
+    "scripts/vq_audit_core.py",
+    "scripts/run_vq_audit.py"
+  ],
+  "repo_relative_dir": "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w01",
+  "reproduce": [
+    "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/run_vq_audit.py"
+  ],
+  "honest_gaps": [
+    "Audit certifies validity of the added K_V constraint and correctness of the exported VQ model; it does NOT prove infeasibility of the strengthened m=11 SDP and claims no alpha*(C7^2) bound. SCS remains diagnostic only; no CLARABEL/rational Farkas certificate was obtained by this seat.",
+    "The Round-1 SCS bridge point is not a feasible protocol point; spectra there are diagnostic (prior cleaned SCS min PSD eig ~-5.3e-5).",
+    "The VQ_exact_rational_* variant mentioned as future work in the interface does not exist yet in model/; audit covers float64/float32 exported model only.",
+    "Numerical spectrum comparisons are float64 direct vs float32 exported blocks; exact checks (hashes, integer T relations, ranks mod p, compression identities at float64) are separated in the reports."
+  ],
+  "files_written_only_under_this_agent_dir": true,
+  "no_binaries_or_pycache": true,
+  "git_used": false
+}

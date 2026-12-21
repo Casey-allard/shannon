@@ -1,0 +1,47 @@
+{
+ "agent": "qd-p3-w06",
+ "pod": "pod3_d10_push",
+ "seat": "d10",
+ "subtask": "Round 2: exact/tightened MIS on the open size-358 allowed mask (14566 vertices, 134705 support) and large allowed masks of the 134753 canonical-PS support; corrected-bitmask re-derivation; check 32 size-367 cosets allowed=16807; single-coset refill check.",
+ "status": "completed_with_important_solver_interpretation_correction",
+ "best": {
+   "d": 10,
+   "M": 134753,
+   "root": "3.25802073729324535...",
+   "beats_baseline": false,
+   "note": "Prior verified canonical-PS witness M=134753 (below target 135093 by 340). No new witness; no single-coset refill improvement found."
+ },
+ "witness_path": null,
+ "target": {"threshold_M": 135093, "baseline": "3.2588407547461085", "short": 340},
+ "verification_and_exact_results": {
+  "census_both_witnesses": "Exact Python-int bitmask census re-derived with corrected masks. 134705 first5: 738 occupied cosets, fibers 363x363/4x358/9x4/4x9/358x4, 1352 confusable pairs, 0 bad cross pairs, maximal (0 addable). 134753 PS first5: 710 occupied cosets, fiber histogram {8:335,19:3,26:5,341:5,348:3,359:327,367:32}, 9 distinct fiber classes, 2014 confusable pairs, own exact cross-independence check 0 bad pairs, maximal (0 addable). The 32 size-367 cosets have allowed(c)=16807 confirmed (corrected masks).",
+  "small_masks": "Exact branch-and-bound MIS equals current fiber size for every allowed mask with <=43 vertices on both witnesses (0 gain).",
+  "no_new_witness": true
+ },
+ "important_correction": "HiGHS 1.16.1 with a partial MIP start (--mode partial) first solves a feasibility-completion sub-MIP for the user-supplied variables (log: 'Attempting to find feasible solution by solving MIP for user-supplied values ...') and prints 'Presolve: Optimal, Primal=Dual=-|fiber|'. That first Optimal report is for the fixed-fiber completion sub-problem and only says the supplied fiber is maximal in allowed(c); it is NOT the optimum of the full MILP. The actual full MIP starts afterwards ('Presolving model <rows> <cols> ...') and did not finish within the 45-55 s timeouts. Calibration evidence: on C7^2 a maximal non-maximum 9-point warm start gave first report Optimal -9 and the actual MIP then reported Optimal -10 (=true alpha); on PS mask 14981 a maximal 235-point warm start gave first report Optimal -235 although the 359-point fiber is feasible. Therefore large-mask exact alphas are OPEN; and the round-1 claim 'mask 15867 exact alpha=363 via HiGHS Optimal' was the same artifact and is retracted (round-1 dir left untouched).",
+ "bounds_on_large_masks": {
+   "134705_mask_15867": {"fiber": 363, "upper": "<= alpha(C7^5)-4 <= 397", "exact": "OPEN"},
+   "134705_mask_15401": {"fiber": 363, "upper": "<= alpha(C7^5)-4 <= 397", "exact": "OPEN"},
+   "134705_mask_14566": {"fiber": 358, "upper": "<= alpha(C7^5)-9 <= 392", "exact": "OPEN"},
+   "PS_mask_14981": {"fiber": 359, "upper": "<= alpha(C7^5)-8 <= 393 (blocked=N[S], S independent 8-set)", "exact": "OPEN"},
+   "PS_mask_14636": {"fiber": 359, "upper": "<= alpha(C7^5)-8 <= 393", "exact": "OPEN"},
+   "PS_mask_14414": {"fiber": 359, "upper": "<= alpha(C7^5)-8 <= 393", "exact": "OPEN"},
+   "PS_mask_14123": {"fiber": 359, "upper": "<= alpha(C7^5)-8 <= 393", "exact": "OPEN"},
+   "PS_mask_12531": {"fiber": 348, "upper": "<= alpha(C7^5)-15 <= 386", "exact": "OPEN"},
+   "PS_mask_11619": {"fiber": 341, "upper": "<= alpha(C7^5)-26 <= 375", "exact": "OPEN"},
+   "PS_mask_16807": {"fiber": 367, "upper": "alpha(C7^5) <= theta(C7)^5 <= 401", "exact": "OPEN"}
+ },
+ "artifacts": {
+   "final_summary": "outputs/final_summary_r2.json",
+   "census_seed": "outputs/census_M134705_first5.json",
+   "census_PS": "outputs/census_M134753_first5.json",
+   "PS_crosscheck": "outputs/crosscheck_M134753_first5.json",
+   "PS_exact_small": "outputs/exact_small_M134753_first5.json",
+   "milp_log_summary": "outputs/milp_log_summary.json",
+   "soundness_calibration_logs": ["outputs/soundness_bits14981_warm235.log","outputs/soundness_bits14981_warm100.log","outputs/soundness_bits12531_nowarm.log"],
+   "milp_logs": ["outputs/milp_M134705_bits14566_partial.log","outputs/milp_M134753_bits11619_partial.log","outputs/milp_M134753_bits12531_partial.log","outputs/milp_M134753_bits14123_partial.log","outputs/milp_M134753_bits14414_partial.log","outputs/milp_M134753_bits14636_partial.log","outputs/milp_M134753_bits14981_partial.log","outputs/milp_M134753_bits16807_partial.log"],
+   "scripts": ["scripts/census_r2.py","scripts/r2_common.py","scripts/local_highs_r2.py","scripts/exact_small_r2.py","scripts/crosscheck_r2.py","scripts/parse_milp_logs.py","scripts/run_milps_ps.sh","scripts/run_milps_ps2.sh"],
+   "readme": "README.md"
+ },
+ "summary": "Exact corrected-mask census and small-mask MIS for both witnesses: no single-coset refill found (all small masks exact MIS=fiber; large masks open). 134705 four size-358 cosets remain open (358<=alpha<=392; round-1 exact 363 claim retracted). 134753 canonical-PS: 710 cosets, 2014 confusable pairs all cross-independent, maximal, 32 size-367 cosets allowed=16807 confirmed; large masks fibers 341/348/359/359/359/359/367 with accepted heuristic lower bounds and structural upper bounds; exact MILP optimality not proven (HiGHS partial-warm first report is the fixed-fiber completion subproblem, not the full MILP). Best witness remains M=134753, below 135093 by 340."
+}

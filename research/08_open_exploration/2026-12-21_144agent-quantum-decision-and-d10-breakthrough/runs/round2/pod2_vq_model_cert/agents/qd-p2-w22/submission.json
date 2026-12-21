@@ -1,0 +1,54 @@
+{
+  "agent": "qd-p2-w22",
+  "pod": "pod2_vq_model_cert",
+  "assignment": "Read-only prior-art/synthesis on the V_Q Gram localizer and degree-4 clique localizers",
+  "claim": "Read-only synthesis of the V_Q Gram localizer K_V=[[L_H2,L_HVQ],[L_VQH,L_VQ2]] and the degree-4 2x2-clique localizers for alpha*(C7 strong-square)<=10, plus read-only metadata/hash/structure validation of Pod 1's corrected Round-2 model. Established: K_V is the Gram matrix of {H w, V_Q w} in tau, hence valid for every protocol (equivalently L_{(cH+dV_Q)^2}>=0; V_Q=sum_i A_i(Q0), A_i(Q0)=sum_{u in Q0} A_i^u); it was already recognized as valid in prior w06 README lines 83-88 and DEFINITIONS lines 91-96 but was not assembled in the prior 22-block K-lift. Round 2 adds 10 VQ blocks/13,552 svec rows -> 32 blocks/33,048 rows; K_V is not implied by the ten K_i (sum_i K_i has m L_H2 top-left; Schur complement gives only 1/m coefficient). Valid evaluation at the Round-1 SCS candidate: K_0 min eig -1.6186e-17, K_V min eig -0.0426222975 (full 1080x1080 equals union of 10 reduced blocks). CRITICAL ERRATUM: initial ~11:11 ET export stacked VQ rows as +R (invalid: enforced K_V<=0); corrected 16:23:35Z export stores -R for the 13,552 VQ rows. Old->new hashes: VQ_full_Apsd_rowmajor d31132f7...->51caee1a... (11227318->11227253 B); VQ_full_Apsd_colmajor e856cdd3...->cd68fa43... (11058145->11058030 B); VQ_red4208_Apsd_rowmajor df0cd59a...->3d1a3a2d... (17016014->17016233 B); VQ_red4208_Apsd_colmajor ff7e1246...->5fcc30dc... (16967246->16967298 B). Round-1 scs_vq_probe.py also stacked +R, so its p=0.00016974/dual +8.49e-5/min eig -1.28e-5 result is WITHDRAWN and is NOT evidence for the valid strengthened model. Own validation of corrected export: 44/44 checks pass (21/21 manifest hashes match; updated interface table matches disk; VQ tail == -R blockwise maxdiff 0.0; column-major == row-major[perm] exactly full+reduced; Aeq749@T=Aeq793@T=0 exactly; Ared=Afull@T, Aineq_red=Aineq@T, qred=T^T q exactly; 32 blocks/33,048 rows; b_psd only row 3444, b_ineq only row 1, q=-e_0). No valid solve of the corrected strengthened model exists as of read; VQ_exact_rational_* pending; no certificate, no m=11 claim, alpha*(C7^2) in {10,11} unchanged. README/notes include exact path/line citations, 15 open validation questions and a 20-item pitfall checklist for Pod4/Pod5.",
+  "status": "synthesis + read-only metadata/hash/structure validation (44/44 checks); no new SDP solve, no witness, no certificate",
+  "best_residual": null,
+  "key_metrics": {
+    "validation_checks_passed": 44,
+    "validation_checks_failed": 0,
+    "manifest_files_hash_matched": 21,
+    "interface_stale_hash_rows": 0,
+    "vq_tail_sign_max_abs_A_minus_R": 0.0,
+    "valid_K_V_eval_at_scs_min_eig": -0.042622297477293514,
+    "valid_K_0_eval_at_scs_min_eig": -1.6185921796222306e-17,
+    "psd_blocks": 32,
+    "psd_svec_rows_total": 33048,
+    "vq_svec_rows": 13552,
+    "variables": 4957,
+    "reduced_variables": 4208,
+    "scs_withdrawn_p": 0.00016973879645575465
+  },
+  "scripts": [
+    "scripts/validate_vq_model.py"
+  ],
+  "outputs": [
+    "outputs/vq_model_validation.json",
+    "outputs/validate_vq_model.log",
+    "notes_vq_localizer.json"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "notes_vq_localizer.json",
+    "scripts/validate_vq_model.py",
+    "outputs/vq_model_validation.json",
+    "outputs/validate_vq_model.log"
+  ],
+  "notes": [
+    "K_V=[[L_H2,L_HVQ],[L_VQH,L_VQ2]] is valid for every protocol (Gram of {H w, V_Q w}; equivalently L_{(cH+dV_Q)^2}>=0); V_Q=sum_i A_i(Q0), A_i(Q0)=sum_{u in Q0}A_i^u, Q0={(0,0),(0,1),(1,0),(1,1)}.",
+    "K_V was recognized as valid in prior w06 README lines 83-88 and DEFINITIONS lines 91-96 (Gram block of {Hw,V_Qw}; not assembled before wrap-up); omitted from prior 22-block K-lift.",
+    "Round 2 adds 10 VQ blocks / 13,552 svec rows -> 32 blocks / 33,048 rows; variables 4,957 (4,208 reduced). VQ blocks b=[21,10,6,3,12,6,12,6,24,12], nreal=[84,40,24,12,48,24,48,24,96,48], full K dim 1080.",
+    "K_V not implied by the ten K_i: sum_i K_i=[[m L_H2,L_HVQ],[L_VQH,L_VQ2]]>=0; Schur complement gives 1/m coefficient vs K_V 1. L_{V_Q^2} and L_{(H-V_Q)^2} are compressions of K_V and add nothing once K_V imposed.",
+    "Valid evaluation at Round-1 SCS candidate: K_0 min eig -1.6185921796222306e-17, K_V min eig -0.042622297477293514 (test_vq_block) / -0.042622297525739636 (union 10 reduced blocks = full 1080x1080). Strongly violated by old K-lift pseudo-moment; not an infeasibility proof.",
+    "CRITICAL ERRATUM: initial ~11:11 ET export had VQ rows +R (invalid: enforced K_V<=0 under Ax+s=b); corrected 16:23:35Z export has VQ rows -R. Old->new hashes: VQ_full_Apsd_rowmajor d31132f791d3101dbbfba4adc0bfdac9b7f3ad6aa9b9f8b46ff4b5f5680e3c91 -> 51caee1a030490871b4ec1fd892a2e4b1ca75a5da9f2a5da871bfb83b199b2ad; VQ_full_Apsd_colmajor e856cdd38446367310716cc958ee5c7b9d297ace04a592969829fb47770d9503 -> cd68fa434fcf1784c37851f1639b7669a2fb89169cc809c50c2ca7e490db8db9; VQ_red4208_Apsd_rowmajor df0cd59a371cf00860d817855390ecc156f3c7b82d463d0f2e11eb2d1a26dd02 -> 3d1a3a2d6ae8e74f4833c522ba806ba8022ca7a0e1ba8a404b7551225a9f8457; VQ_red4208_Apsd_colmajor ff7e1246e4cb156cfa6d16636a618556e021df5cb2d73b260756ea071cce69bb -> 5fcc30dcbfdb02d1b7499eee189bfece436b55778ec14cfcc586ec786b7c1724.",
+    "Round-1 scs_vq_probe.py stacked +R and solved invalid K_V<=0; its p=0.00016973879645575465, dual bound +8.49e-5, min PSD eig -1.2767528853957488e-05 (3875 iters/158.23 s) is WITHDRAWN and NOT evidence for the valid strengthened model. Interface line 6 erratum; interface section 5 lines 96-98 still repeat the stale number.",
+    "Own validation 44/44 pass: 21/21 manifest file hashes match disk; updated interface table matches disk (0 stale); VQ tail == -R blockwise exactly (max|A-R|=0.0, max|A+R|=1400.8226); column-major == row-major[perm] exactly full+reduced; Aeq749@T=Aeq793@T=0 exactly; Ared=Afull@T, Aineq_red=Aineq@T, qred=T^T q exactly; b_psd only row 3444 (=1), b_ineq only row 1 (=1), q=-e_0; 32 blocks/33,048 rows.",
+    "Responses must not claim alpha*<=10 or cite the withdrawn SCS p as valid evidence; no valid solve on corrected hashes exists as of read; VQ_exact_rational_* marked PENDING; exact rational/integer isotypic export and exact Farkas dual remain open.",
+    "Canonical notation: A_i(Q)=sum_{u in Q}A_i^u; V_Q=sum_i A_i(Q); R_Q=H-V_Q. Prior DEFINITIONS uses B_i=H-A_i(Q); prior README/Round-2 interface use B_i=A_i(Q). V_Q<=H false; only Tr V_Q<=Tr H; L_{R_Q} invalid; R_Q^2>=0 valid.",
+    "tau(X)=Tr(X)/d, tau(1)=1, tau(H)=1/d, tau(HX)!=tau(X); p=1/(49d)=1/49 normalized slice; raw x=0 always feasible so raw Farkas impossible; exclusion iff homogeneous cone C cap {p=1}=empty; valid dual D=0 in raw max-p language, not D>0.",
+    "svec: row-major for SCS, column-major for CLARABEL (prior w06 row-major; FARKAS_SPEC row-major-for-CLARABEL sentence stale/wrong); sqrt2 off-diagonal; realified [[Re,-Im],[Im,Re]]; PSD rows A=-R in Ax+s=b; CLARABEL svec dual Z_kl=z_kl/sqrt2 (k!=l).",
+    "Pitfall checklist (20 items) and 15 open validation questions are in README and notes: first-principles VQ coefficient rebuild, random-point 1080-vs-10-block check, m=10 genuine-protocol calibration (not yet reported), exact separation K_V vs K_i, no hidden R_Q, small-m T_V/E_V checks, 749/793 equalities, exact rational export, dual mapping, valid solve, M4 strength, copy counts, candidate evaluation."
+  ]
+}

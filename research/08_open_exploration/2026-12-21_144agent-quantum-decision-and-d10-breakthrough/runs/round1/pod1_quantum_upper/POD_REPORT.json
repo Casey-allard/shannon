@@ -1,0 +1,427 @@
+{
+ "pod": "pod1_quantum_upper",
+ "title": "Pod 1 \u2014 quantum upper alpha*(C7\u22a02)<=10 via symmetry-reduced degree-4 Farkas certificate",
+ "tree": "tree-a7e8c2de89848c9d",
+ "shared_task": "task-35",
+ "campaign": "2026-12-21_144agent-quantum-decision-and-d10-breakthrough",
+ "round": 1,
+ "lead": "qd-pod1",
+ "roster_count": 24,
+ "generated_utc": "2026-12-21T15:43:45Z",
+ "bottom_line": "NO verified alpha*(C7\u22a02)<=10 certificate was obtained; alpha*(C7\u22a02) in {10,11} remains open. No exact/rational Farkas dual Y>=0, no accepted npa_degree4 manifest, no CLARABEL or exact primal/dual solution of the m=11 degree-4 clique-localizer K-lift. The cleaned reduced model and the tightened augmented model were constructed and independently verified; SCS diagnostics (not certificates) saturate at p~0.020405-0.020408 (p=1/(49d), d=1 cap p=1/49) at m=11, with matching duals, i.e. the degree-4 clique-localizer K-lift appears FEASIBLE at m=11 and does NOT exclude it. A valid optional V_Q Gram localizer omitted from the K-lift is strongly violated at the SCS candidate (full-space min eig -0.042622); it is the concrete Round-2 strengthening.",
+ "alpha_star_status": {
+  "value": "in {10,11} (unchanged)",
+  "upper_certificate": false,
+  "lower_certificate": false
+ },
+ "four_blockers": {
+  "1_explicit_zero_bloat": {
+   "status": "FIXED",
+   "detail": "prior A stored 749,500 nnz vs 269,877 true (479,623 explicit zeros; A_eq 262,721->955, A_ineq 218,108->251); cleaned Aord_clean 269,877 nnz and Ared 276,629 nnz have 0 explicit zeros",
+   "evidence": [
+    "agents/qd-p1-w04/outputs/cleanup_report.json",
+    "agents/qd-p1-w16/outputs/blocker_audit.json",
+    "agents/qd-pod1/outputs/Aord_clean.npz"
+   ]
+  },
+  "2_552_missing_zero_rows": {
+   "status": "FIXED (interpreted as 552 structural zero variables fixed by missing orbit-zero identities; eliminated)",
+   "detail": "552 = X 3 cols [392,393,396] + E 177 + T 372; independent regenerations agree (w01,w04,w07,w11,w14,w16); after elimination + 27 equality pivots: 4,957 -> 4,378 free vars; tightened 746 eq rows -> 4,211; with 3 cross rules 749 -> 4,208",
+   "evidence": [
+    "agents/qd-pod1/outputs/reduction_map.npz",
+    "agents/qd-pod1/outputs/reduction_summary.json",
+    "agents/qd-p1-w14/outputs/augmented_rows_basis.npz"
+   ]
+  },
+  "3_redundant_inequalities": {
+   "status": "CORRECTED (rank 21 does NOT justify removing 23 rows)",
+   "detail": "exact rank_Q(A_ineq)=21; only 12 rows implied by other inequalities (32 essential); modulo equalities 25 rows implied by 19 essential rows [1,2,6,10,14,15,18,19,22,26,27,30,31,34,35,38,39,42,43] with exact rational nonnegative-combination witnesses (denominators 1); model keeps all 44 rows; 19-row reduced variants sound",
+   "evidence": [
+    "agents/qd-p1-w05/outputs/redundancy_report.json",
+    "agents/qd-p1-w16/outputs/blocker_audit.json"
+   ]
+  },
+  "4_max_p_objective": {
+   "status": "REPLACED by direct homogeneous-cone m=11 feasibility/Farkas formulation; no certificate follows because the model is numerically feasible",
+   "detail": "tau=tau(1) free, replace constants by tau*const; C={homogeneous constraints}; m=11 exclusion iff C cap {p=1}=empty; Farkas z in K*, stationarity, strict b^T z<0; equivalent t=1 dual D<=0. max-p p=tau(A)=1/(49d) is not alpha*. SCS on C cap {p=1} found a near-feasible ray (p=1 fixed, t~505.94, min eig -6.3e-4, inaccurate) consistent with the p~1/49 feasible direction",
+   "evidence": [
+    "agents/qd-p1-w06/FARKAS_SPEC.md",
+    "agents/qd-p1-w13/SEMANTICS_PROOF.md",
+    "agents/qd-pod1/scripts/homog_feas_probe.py"
+   ]
+  }
+ },
+ "model": {
+  "as_built": {
+   "n_vars": 4957,
+   "old": 392,
+   "X": 20,
+   "E": 1463,
+   "T": 3082,
+   "n_psd_blocks": 22,
+   "psd_real_dims": [
+    42,
+    20,
+    12,
+    6,
+    24,
+    12,
+    24,
+    12,
+    48,
+    24,
+    50,
+    49,
+    84,
+    40,
+    24,
+    12,
+    48,
+    24,
+    48,
+    24,
+    96,
+    48
+   ],
+   "psd_svec_rows": 19496,
+   "A_shape": [
+    19593,
+    4957
+   ],
+   "A_stored_nnz": 749500,
+   "A_true_nnz": 269877,
+   "eq_rows": 53,
+   "eq_rank_Q": 27,
+   "ineq_rows": 44,
+   "ineq_rank_Q": 21,
+   "true_svec_nnz": 268671
+  },
+  "cleaned_reduced": {
+   "free_vars": 4378,
+   "eliminated_zero_cols": 552,
+   "eliminated_pivots": 27,
+   "A_shape": [
+    19593,
+    4378
+   ],
+   "A_nnz": 276629,
+   "explicit_zeros": 0,
+   "eq_rows_after_param": "53 identically zero",
+   "ineq_rows": 44,
+   "psd_rows": 19496
+  },
+  "tightened_augmented": {
+   "independent_eq_rows": 746,
+   "composition": {
+    "old": 53,
+    "zero_rows": 552,
+    "sum_rules_independent": 167,
+    "SX": 1,
+    "SE": 54,
+    "ST": 60,
+    "ST2": 52
+   },
+   "free_dim": 4211,
+   "with_3_cross_rules": {
+    "rank": 749,
+    "free_dim": 4208
+   },
+   "exact_T_aug": "4957x4211, denoms {1,2,4,8}, A_aug T_aug=0 exact"
+  },
+  "facial_reduction": {
+   "real_block_dims": "771 -> 718 (53 removed)",
+   "svec_rows": "19,496 -> 17,449 (2,047 removed)",
+   "status": "numerical common kernels (residual <=3.8e-11), modest"
+  },
+  "diagonal_dual": {
+   "optimum": "exactly 1/49 for both as-built and tightened models",
+   "optimal_dual": "all PSD dual blocks 0, all equality multipliers 0, only inequality Np<=1 active with lambda=1/49; exact rational verification A^T z + q = 0"
+  }
+ },
+ "solver_receipts": [
+  {
+   "solver": "SCS 3.4.0 (diagnostic only)",
+   "model": "cleaned reduced m=11 K-lift, max-p",
+   "settings": "eps 1e-5, max_iters 30000, time_limit 200s",
+   "result": "p=0.020405447, dual(min form)=-0.020402964 => dual bound on p=+0.020402964; min PSD eig=-5.306e-5; 8,828 iters; raw eq 7.4e-18, ineq viol 0",
+   "verdict": "not a certificate"
+  },
+  {
+   "solver": "SCS 3.4.0 (diagnostic only, independent w17)",
+   "model": "cleaned reduced m=11 K-lift, max-p",
+   "result": "p=0.020405946, dual bound +0.020403919; min PSD eig -5.261e-5; 6,324 iters/180.5s",
+   "verdict": "not a certificate"
+  },
+  {
+   "solver": "SCS 3.4.0 (diagnostic only, w17)",
+   "model": "cleaned reduced fixed cap p=1/49",
+   "result": "p=0.020408163261 (=1/49-4.0e-12), raw eq 8.2e-18, ineq 0, min PSD eig -5.016e-5",
+   "verdict": "not a certificate"
+  },
+  {
+   "solver": "SCS 3.4.0 (diagnostic only, lead)",
+   "model": "tightened 746-eq augmented m=11 K-lift, max-p",
+   "result": "p=0.020407797, dual(min form)=-0.020407202 => bound +0.020407202; aug eq max 1.24e-8, ineq 3.7e-9, min PSD eig -6.025e-5; 2,861 iters/181.8s",
+   "verdict": "not a certificate"
+  },
+  {
+   "solver": "SCS 3.4.0 (diagnostic only, lead)",
+   "model": "homogeneous cone C cap {p=1}, m=11",
+   "result": "p fixed 1, t~505.94, min PSD eig -6.34e-4, pres 5.2e-3 (inaccurate) \u2014 consistent with feasible ray p/t~0.00198",
+   "verdict": "not a certificate"
+  },
+  {
+   "solver": "SCS 3.4.0 (calibration, w12)",
+   "model": "old degree-3 NPA-2 reduced, max-p",
+   "result": "m=3,4,5,10: p=1/49 exact to 1e-11; m=11: p=0.0204027 inaccurate (time limit), fixed p=1/49 near-feasible min eig -5.7e-5; fixed p=0.0005 solved accurately",
+   "verdict": "diagnostic; relaxation already admits p~1/49 at m=11"
+  },
+  {
+   "solver": "CLARABEL 0.11.1 direct (lead)",
+   "model": "cleaned reduced m=11 K-lift (4,378 vars)",
+   "result": "setup 15.5s; NO iteration completed in 75-90s; internal 7,386 vars/22,221 constraints/282,645 nnz; chordal decomp 22->40 PSD cones; prior unreduced reference 577/589 s per iteration (1 iter MaxTime, garbage)",
+   "verdict": "not usable here"
+  },
+  {
+   "solver": "CLARABEL 0.11.1 elastic phase-I (w17)",
+   "model": "cleaned reduced, p=1/49 fixed, min t",
+   "result": "NumericalError iter 1, 83.1s, obj primal 0, dual -1.3436, r_prim 0.965, r_dual 363.7; x=0 p=0 eq residual 0.020408",
+   "verdict": "no certificate"
+  },
+  {
+   "solver": "SCS 3.4.0 (diagnostic only, lead/w15)",
+   "model": "tightened K-lift + valid optional V_Q Gram blocks (13,552 svec rows)",
+   "result": "solved (inaccurate - reached time_limit_secs)",
+   "p": 0.00016973879645575465,
+   "min_psd_eig": -1.2767528853957488e-05,
+   "verdict": "diagnostic only"
+  }
+ ],
+ "exact_certificate_status": {
+  "farkas_dual_Y_psd": "NONE. No valid numeric dual; SCS dual blocks min PSD eig ~ -1e-17 (machine precision) and stationarity 5-7.5e-5, dual bound +0.0204 (not <=0). No exact rational Y>=0.",
+  "rational_farkas_manifest": "NONE accepted. w09/w15 exact pipeline selftests (9/9, 47/47); w10 packaging helper + format tests 12/12 on synthetic toy only; Pod-6 verifier v1.0.1 ready.",
+  "npa_degree4_manifest": "NONE. No decisive CLARABEL primal/dual solution; prior w11 test manifest rejected by shared verifier (also self-declared-float caveat from Pod 6).",
+  "caveat": "alpha*(C7\u22a02)<=10 is NOT claimed; corridor unchanged."
+ },
+ "gap_subtrack": {
+  "identities": "S_a = 7 - 2 Tr V_{P_a}; D = sum_a S_a = 49 - 4m = 1 mod 4; S_a>=1 all a => D>=9 => m<=10; at m=11 average Tr V_{P_a}=22/7>3 (w23 exact 24/24)",
+  "w18": "Lemma A range reduction, Lemma B SDL equivalence + partial bound 7d/2, commuting/orthogonal-decomposition subcases, all-d projection rank via literature; general strip OPEN; search negative/partial",
+  "w19": "subspace-dimension lemma sum dim V_i <= 3d REFUTED for d>=4: explicit d=4 real 14-line 7-message configuration dims (1,2,2,2,2,2,2) sum=13>12; f(d)>=3d+1, f(d)<=7d; numerical vectors not exact rational; max forbidden inner product 1.05e-15",
+  "w20": "sum_b rank P_b <= 3d PROVED for all d>=1 via alpha_p(C7)=3 (adjacency inertia (3,0,4)); equality 3d attained; operator bound sum_b P_b <= 3I REFUTED by exact rational d=7 witness w=(4,15,-5,15,0,5,10), Rayleigh 22/7>3, rank-1 projections P_bP_{b+1}=0, sum rank 7<=21; uniform-H one-projection-per-column subfamily proved",
+  "w21": "no general-PSD strip-local T>3 for d=4..8 (numerical; ratio max 2.597; projected T=3.0195 infeasible orth penalty 0.41-6.13); tangent SDP numerical zeros; exact rational classical T=3 certificate d=4",
+  "w22": "aggregation, range-projection trace bound, C7-covariant normal form, sharp T=3TrH equality all d; refuted sum X_i <= 3H (d=3 theta=3.3177), sum Q_i <= 3I (d=2 4I), range-projection sharpness for general H; general strip OPEN",
+  "w23": "24/24 identity checks; per-worker ledger; no material overclaims; minor stale statements documented",
+  "status": "general Gap strip inequality Tr V_{P_a}<=3 for d>=4 OPEN (no proof, no counterexample); no alpha*<=10 claim"
+ },
+ "new_round2_leads": [
+  "Add valid optional localizers omitted from K-lift: V_Q Gram block K_V=[[L_H2,L_HVQ],[L_HVQ*,L_VQ2]], L_{(H-V_Q)^2}, L_{V_Q^2}. Lead full-space check: at SCS candidate K_0 PSD (~-1.6e-17) while K_V min eig -0.042622 (6 negative eigs in A1_triv; also A2_triv -0.00924, B1_triv -8.9e-4, B2_triv -9.8e-4, E_triv -1.2e-3). Symmetry-reduced V_Q blocks saved: outputs/vq_blocks.npz (10 blocks, 13,552 svec rows); SCS test with V_Q blocks added: see solver receipts.",
+  "Full degree-4 moment matrix M4 (31,809 free params; 20 blocks up to 1592) not solved; may be needed if K-lift+V_Q still feasible.",
+  "Any Round-2 CLARABEL run must use COLUMN-major upper-triangle svec for PSDTriangleConeT (prior w06 row-major bug); SCS uses ROW-major.",
+  "If numeric dual found: rationalize via w09/w15 exact pipeline into Pod-6 rational_farkas; no accepted npa_degree4 manifest without actual matrix files and exact certificate.",
+  "Gap: general strip inequality open after refuting subspace-dim lemma and operator bound; need trace-based certificate; projection rank bound is a real proved result."
+ ],
+ "retractions_and_caveats": [
+  "Prior claim '23 of 44 inequalities rank-redundant hence removable' RETRACTED: rank 21 does not imply semantic redundancy; 19 essential rows, 25 implied modulo equalities with exact rational witnesses; model keeps 44 rows.",
+  "Prior w04 exact_certificate shift-not-propagated bug + stationarity/pairing-sign gaps (w09 audit).",
+  "Prior w06 PSD svec rows are ROW-major while CLARABEL PSDTriangleConeT expects COLUMN-major; prior full-K direct CLARABEL runs passed a permuted cone for blocks >=3. SCS runs are row-major and unaffected. Our CLARABEL bench likewise used row-major and did not complete an iteration; timing only.",
+  "Correction: the '552 missing zero rows' are 552 zero parameter columns/variables fixed by missing orbit-zero identities (3 X + 177 E + 372 T), not zero rows of A; correct counts 4,405 active = 389 old +17 X +1286 E +2710 T, 4,378 free after 27 pivots.",
+  "w11 discrepancy D1: conic svec nnz 1,523,393 is NOT structural (includes float roundoff); exact exported PSD-svec nonzero support is 268,671. Do not cite 1,523,393 as exact nnz. D2: w03 E fixed/pair split superseded (105 fixed + 679 pairs).",
+  "SCS is a first-order diagnostic, never a certificate; its min PSD eig ~ -5e-5..-6e-5 means the K-lift is neither certified feasible nor certified infeasible. The conclusion 'appears feasible near p=1/49' is numerical only but robust (objective at the d=1 cap, dual matching).",
+  "p=tau(A_a) is not alpha*; fixing p=p0 for one d0 or Np=1 only excludes that d; raw x=0 (p=0) is always feasible. Homogeneous cone C cap {p=1} is the direct formulation.",
+  "alpha*(C7\u22a02) in {10,11} remains open; no corridor movement."
+ ],
+ "members": [
+  {
+   "name": "qd-pod1",
+   "seat": 0,
+   "assignment": "Lead: integration, cleaned reduced SDP + augmented equalities + SCS diagnostics + V_Q probe + reports",
+   "status": "complete_honest_negative",
+   "verdict": "No alpha*(C7\u22a02)<=10 certificate obtained; alpha*(C7\u22a02) in {10,11} remains open. Four blockers were addressed: explicit-zero bloat removed (749,500 stored -> 269,877 true nnz, 0 explicit zeros); 552 structural zero columns (X 3, E 177, T 372) identified, eliminated and independently verified; rank-21 inequality redundancy claim corrected to 19 essential rows / 25 implied modulo equalities with exac",
+   "dir": "agents/qd-pod1/"
+  },
+  {
+   "name": "qd-p1-w01",
+   "seat": 1,
+   "assignment": "Clean-room degree-4 clique-localizer/NPA reduced formulation spec; Aut(C7\u22a02)=D7 wr S2 order-392 orbit enumeration",
+   "status": "complete",
+   "verdict": "Clean-room degree-4 clique-localizer/NPA reduced formulation specification reconstructed from definitions and verified independently on all combinatorial/rank counts. Aut(C7 strong C7)=D7 wr S2 order 392; orbit/stabilizer counts, 392 old + 20 X + 1463 E + 3082 T = 4957 variables, 53 equalities rank 27, 44 inequalities rank 21, 552 missing zero columns (X 3 + E 177 + T 372), 22 realified PSD blocks",
+   "dir": "agents/qd-p1-w01/"
+  },
+  {
+   "name": "qd-p1-w02",
+   "seat": 2,
+   "assignment": "S11 measurement-permutation symmetry analysis; fixed-site vs message-label readings; isotypic dimensions",
+   "status": "proved (exact finite-group computation) + written verdict; no alpha* bound",
+   "verdict": "Message-permutation reading: S11 acting on the 11 message labels i of the m=11 NPA/clique-localizer model (sites (i,u), u in Z7^2) is an exact automorphism of the feasibility constraint set and degree-4 tracial moment/localizer cone; the true symmetry group is S11 x Aut(C7^2) (order 11!*392 = 15,647,385,600), with representative-localizer stabilizer H0 = S10 x D4(Q0) (order 10!*8 = 29,030,400). Ve",
+   "dir": "agents/qd-p1-w02/"
+  },
+  {
+   "name": "qd-p1-w03",
+   "seat": 3,
+   "assignment": "Symmetry-reduced SDP builder; D4/S_m-isotypic bases; m=2 full-vs-reduced exact check; 19 clean inequalities",
+   "status": "computer-assisted (exact integer/rational structural work); no conic solve and no alpha*<=10 claim",
+   "verdict": "Independent exact-integer symmetry-reduced rebuild of the degree-4 clique-localizer SDP for alpha*(C7 box C7): Aut(C7^2)=D7 wr S2 order 392 verified (392 distinct adjacency-preserving affine maps, generated, vertex-transitive); full S_m message symmetry is a genuine symmetry of the moment constraints and is imposed WLOG (hypergraph invariance checked m=2,3,11); stabilizers S_{m-1}xD4_0 and S_{m-1}",
+   "dir": "agents/qd-p1-w03/"
+  },
+  {
+   "name": "qd-p1-w04",
+   "seat": 4,
+   "assignment": "Blocker 1 cleanup: explicit-zero elimination (749,500->269,877), 552 structural zero columns, sum-rule rows, reduced systems",
+   "status": "computer-assisted (exact arithmetic)",
+   "verdict": "Exact structural cleanup of the prior w06 m=11 export. Source A stored 749,500 nnz vs 269,877 true (479,623 explicit zeros; A_eq 262,721->955; A_ineq 218,108->251). Cleaned matrices rebuilt with no explicit zeros. Verified the 552 missing exact zero rows: X 3 orbits/columns [392,393,396], E 177 extra orbits/177 real columns, T 186 extra orbits/372 real columns. Old 53 equality rows rank 27 over Q.",
+   "dir": "agents/qd-p1-w04/"
+  },
+  {
+   "name": "qd-p1-w05",
+   "seat": 5,
+   "assignment": "Blocker 3 exact rational analysis: inequality rank 21 vs semantics; 19 essential rows, 25 implied (mod eq) witnesses",
+   "status": "computer-assisted exact rational",
+   "verdict": "Exact rational analysis of the m=11 export: rank_Q(A_ineq)=21, rank_Q(A_eq)=27, rank_Q([A_eq;A_ineq])=44 (rowspace intersection dim 4). The prior '23 of 44 inequalities rank-redundant' is row-rank arithmetic only and does NOT justify removing 23 rows: no linearly independent inequality subset preserves the feasible set. Using the model's equalities, the exact irredundant feasible-set-preserving in",
+   "dir": "agents/qd-p1-w05/"
+  },
+  {
+   "name": "qd-p1-w06",
+   "seat": 6,
+   "assignment": "Blocker 4 direct m=11 feasibility / homogeneous-cone Farkas formulation + exact selftests",
+   "status": "formulation_harness_validated_no_certificate",
+   "verdict": "Formulated the direct m=11 exclusion as emptiness of C \u2229 {p=1}, where C is the closed convex cone of homogenized reduced constraints (tau=tau(1) free; constants replaced by tau*const). Derived the homogeneous Farkas alternative: Y=(y_E,y_N,lambda,Z_k) in K* with A^T Y=0 and strict margin b^T Y = y_N < 0 (normalized y_N=-1). Derived the exact mapping: a strict direct certificate divided by nu=-y_N>",
+   "dir": "agents/qd-p1-w06/"
+  },
+  {
+   "name": "qd-p1-w07",
+   "seat": 7,
+   "assignment": "CLARABEL cleaned reduced model builder + timing diagnosis; honest negative status",
+   "status": "numerical-honest-negative",
+   "verdict": "No upper-bound certificate for alpha*(C7 box C7)<=10 was produced. Cleaned/reduced m=11 K-lift (lead Ared 19593x4378, nnz 276629; alternative tightened 746-equality augmented model) appears FEASIBLE near p=1/49 from SCS diagnostics only (p~0.020405-0.020408, primal~dual, min PSD eig -5e-5..-6e-5); therefore no Farkas infeasibility certificate exists for this relaxation. CLARABEL 0.11.1 did not com",
+   "dir": "agents/qd-p1-w07/"
+  },
+  {
+   "name": "qd-p1-w08",
+   "seat": 8,
+   "assignment": "Export structure/scaling/conditioning diagnostics; independent sum-rule derivation validation",
+   "status": "diagnostics_only_no_certificate",
+   "verdict": "w08 independently analyzed the prior m=11 degree-4 clique-localizer K-lift export and the lead's cleaned reduced model. Structure: 19,593x4,957 A with 63.99% explicit zeros (749,500 stored vs 269,877 true nnz), 53 equality rows rank 27, 44 inequality rows (rank 17 in reduced coords; 21 implied by nonnegativity), 22 PSD blocks with 3,366 structurally zero rows; 552 zero-product parameters verified ",
+   "dir": "agents/qd-p1-w08/"
+  },
+  {
+   "name": "qd-p1-w09",
+   "seat": 9,
+   "assignment": "Rational/interval dual certification pipeline (exact Fraction LDL^T, selftests) + audit of prior w04",
+   "status": "pipeline_implemented_and_selftested_no_exact_m11_certificate",
+   "verdict": "",
+   "dir": "agents/qd-p1-w09/"
+  },
+  {
+   "name": "qd-p1-w10",
+   "seat": 10,
+   "assignment": "Pod-6 rational_farkas / npa_degree4 interface checklist + manifest packaging helper + format tests",
+   "status": "numerical",
+   "verdict": "Delivered the Pod-1 certificate packaging interface: (1) field-by-field schema checklists for npa_degree4 (shared verifier v1.1.0, sha256 da0a578a...a2764d) and rational_farkas (Pod-6 verifier v1.0.1, selftest ok, 47 cases); (2) scripts/build_pod1_manifest.py --packages an exact rational certificate bundle (reduced SDP data + dual Farkas certificate + reconstruction map) into npa_degree4 submissio",
+   "dir": "agents/qd-p1-w10/"
+  },
+  {
+   "name": "qd-p1-w11",
+   "seat": 11,
+   "assignment": "Independent K-block rebuild and export-structure verification (57/57 checks; discrepancies D1-D3)",
+   "status": "computer-assisted exact rebuild + tight-tolerance export audit (PASS 57/57 checks; 3 reporting/strength discrepancies)",
+   "verdict": "Independently rebuilt from first principles the degree-4 2x2-clique master-localizer K-block coefficient generation in exact integer rational symmetry-adapted bases, and verified the prior w06 m=11 export: 4,957 variables (old 392 + X 20 + E 1,463 + T 3,082; offsets 0/392/412/1875), 22 realified PSD blocks with dims [42,20,12,6,24,12,24,12,48,24,50,49,84,40,24,12,48,24,48,24,96,48], 19,496 PSD sve",
+   "dir": "agents/qd-p1-w11/"
+  },
+  {
+   "name": "qd-p1-w12",
+   "seat": 12,
+   "assignment": "Small-m / degree-3 max-p calibration; svec convention audit; classical alpha(C7^2)=10 MILP",
+   "status": "numerical",
+   "verdict": "Calibration of the degree-3/degree-4 clique-localizer NPA models on small m. Exact HiGHS MILP verifies alpha(C7 box C7)=10 (verified 10-vertex independent set; no 11-set). SCS diagnostics on the old degree-3 model (392 vars, 12 PSD blocks, 53 eq, 44 ineq) give max p = 1/49 = 0.0204081632653 accurately at m=3,4,5,10, and p=0.0204026650 (time-limited inaccurate) at m=11; fixed p=1/49 at m=11 reaches",
+   "dir": "agents/qd-p1-w12/"
+  },
+  {
+   "name": "qd-p1-w13",
+   "seat": 13,
+   "assignment": "Rigorous semantics proof note: homogeneous cone C, Farkas/weak-duality sign conventions, symmetry pullback",
+   "status": "proved (written mathematical proof note + exact-rational toy/sign checks + exact read-only export semantics check); no solver certificate, no corridor movement",
+   "verdict": "SEMANTICS_PROOF.md fixes the exact CLMW ensemble definition of alpha*(G) and its equivalence with the operational POVM protocol; the conic primal/dual pair in CLARABEL form (min q^Tx s.t. Ax+s=b, s in K) with explicit svec/sign conventions and the block identity D-p(x)=lambda^T(h-Gx)+sum_k Tr(Y_k M_k(x)) >= 0 for Y_k>=0, lambda>=0 and stationarity e_p=E^Ty+G^Tlambda-sum_k A_k^*(Y_k); the unconditi",
+   "dir": "agents/qd-p1-w13/"
+  },
+  {
+   "name": "qd-p1-w14",
+   "seat": 14,
+   "assignment": "Augmented equality rows (746 full rank, 4211 nullspace), exact T_aug, facial reduction, exact diagonal dual 1/49",
+   "status": "computer-assisted exact structural results + numerical facial reduction + exact rational diagonal dual; no upper certificate",
+   "verdict": "The as-built m=11 degree-4 K lift (4957 vars, 22 PSD blocks, 771 real block dims, 19496 svec rows) admits 552 valid zero rows (3 X + 177 E + 372 T) and 167 independent valid sum-rule rows (SX 1, SE 54, ST 60, ST2 52) beyond the 53 as-built equalities (rank 27). The augmented system has 778 rows, exact rank 746, nullspace dimension 4211, consistent (homogeneous). An exact rational sparse nullspace ",
+   "dir": "agents/qd-p1-w14/"
+  },
+  {
+   "name": "qd-p1-w15",
+   "seat": 15,
+   "assignment": "Exact rational PSD factorization/LDL^T tool with comprehensive selftests (no dual to certify)",
+   "status": "tooling_verified_no_dual_certificate",
+   "verdict": "Exact rational PSD toolkit implemented and self-tested: fraction-free Bareiss LDL^T with exact negative-pivot and zero-pivot-nonzero-row witnesses, singular-PSD zero-row boundary handling, exact sum-of-squares factorization, exact rational diagonal shift, independent Fraction LDL^T / Sturm charpoly / rational generalized Gershgorin cross-checks, and Pod-6 psd_factors encodings. Selftest 47/47 PASS",
+   "dir": "agents/qd-p1-w15/"
+  },
+  {
+   "name": "qd-p1-w16",
+   "seat": 16,
+   "assignment": "Independent blocker audit/red team: 4-blocker pass/fail, inequality correction, hygiene/kill-list scan",
+   "status": "complete_honest_negative",
+   "verdict": "Independent blocker audit complete. No alpha*(C7^2)<=10 certificate in Pod 1; alpha*(C7^2) in {10,11} remains open. (i) explicit zeros removed PASS; (ii) 552 zero variables eliminated/proved PASS (X3/E177/T372, free dim 4378); (iii) original 23-redundant-inequality claim UNSOUND as rank-only (greedy rank complement has 18 essential rows); exact sound reduction verified: 19 essential rows / 25 impl",
+   "dir": "agents/qd-p1-w16/"
+  },
+  {
+   "name": "qd-p1-w17",
+   "seat": 17,
+   "assignment": "Independent SCS cross-solver / dual-feasibility diagnostics (max-p, fixed-cap, phase-I, Farkas toy tests)",
+   "status": "numerical_diagnostic",
+   "verdict": "Independent SCS cross-check on the cleaned reduced m=11 degree-4 clique-localizer K-lift (lead qd-pod1 model: 4,378 free vars, 44 inequalities, 22 realified PSD blocks, rows 19,593x4,378; exact reduction verified against the raw w06 export) finds near-feasible primal points with p>0: p=0.0204059458 for max-p (6,324 iters, 180 s) and p=0.0204081632613 at the fixed cap p=1/49 (6,309 iters, 180 s), b",
+   "dir": "agents/qd-p1-w17/"
+  },
+  {
+   "name": "qd-p1-w18",
+   "seat": 18,
+   "assignment": "Gap sub-track: strip inequality reductions, Lemma A/B, negative search; general inequality open",
+   "status": "partial: general strip inequality remains OPEN (no proof, no counterexample); new rigorous reductions + literature-based all-d projection subcase proved; negative partial numerical search",
+   "verdict": "For a quantum protocol on C7^2, S_a = 7 - 2 Tr V_{P_a} and D=sum_a S_a=49-4m == 1 (mod 4). The strip-local problem is equivalent to PSD effects C_i^b with sum_b C_i^b <= H and C_i^b C_j^{b'}=0 for i!=j, |b-b'|<=1, maximizing sum Tr C_i^b. Lemma A (all d, all H): sum Tr C_i^b <= sum_i Tr(H P_{V_i}) with V_i=span_b ran C_i^b. Hence the strip inequality follows from WSSI or (uniform H) the subspace-d",
+   "dir": "agents/qd-p1-w18/"
+  },
+  {
+   "name": "qd-p1-w19",
+   "seat": 19,
+   "assignment": "Gap sub-track: subspace-dimension lemma REFUTED for d>=4 (d=4 sum dim 13>12; f(d)>=3d+1)",
+   "status": "complete_counterexample",
+   "verdict": "The C7-cyclic cross-orthogonal subspace-dimension lemma sum_i dim V_i <= 3d is FALSE for d=4 and all d>=4: explicit real 14-line, 7-message configuration in R^4 with dim V=(1,2,2,2,2,2,2), sum=13>12=3d, max forbidden inner product ~1e-15. Direct sums give f(d)>=3d+1 for all d>=4. Exact maximum f(d) and matching upper bound remain open; trivial f(d)<=7d. This refutes the prior sufficient lemma R2-B",
+   "dir": "agents/qd-p1-w19/"
+  },
+  {
+   "name": "qd-p1-w20",
+   "seat": 20,
+   "assignment": "Gap sub-track: rank bound sum rank P_b<=3d PROVED all d via alpha_p(C7)=3; sum P_b<=3I REFUTED (exact d=7)",
+   "status": "rank bound PROVED for all d>=1; operator bound sum_b P_b<=3I REFUTED by exact rational d=7 counterexample; uniform-H projection subfamily proved; general multi-message/non-uniform/PSD scope open",
+   "verdict": "",
+   "dir": "agents/qd-p1-w20/"
+  },
+  {
+   "name": "qd-p1-w21",
+   "seat": 21,
+   "assignment": "Gap sub-track: PSD-effect numerical counterexample search d=4..8; no T>3; exact rational T=3 certificate d=4",
+   "status": "negative numerical counterexample search + exact rational T=3 evidence; no strip-local counterexample; inequality open",
+   "verdict": "No feasible strip-local general-PSD configuration with Tr V_{P_a} = T = (1/d) sum_{i,b} Tr X_i^b > 3 was found for d=4..8 (m=11, C7-cyclic constraints X_i^b>=0, sum_b X_i^b<=I_d, X_i^b X_j^{b'}=0 for i!=j and |b-b'|_cyc<=1). T=3 is attained exactly by a rational classical configuration (three messages with I on columns 0,2,4) and numerically to residual <=6.5e-10 by cyclic equality projections for",
+   "dir": "agents/qd-p1-w21/"
+  },
+  {
+   "name": "qd-p1-w22",
+   "seat": 22,
+   "assignment": "Gap sub-track: operator-algebraic proof attempt; C7-covariant normal form; sharp T=3d equality all d; open",
+   "status": "partial: rigorous reductions + new C7-covariant normal form + sharpness all d + exact obstructions; general strip inequality OPEN",
+   "verdict": "",
+   "dir": "agents/qd-p1-w22/"
+  },
+  {
+   "name": "qd-p1-w23",
+   "seat": 23,
+   "assignment": "Gap sub-track auditor / evidence ledger; identity checks (24/24); per-worker claim ledger; overclaim audit",
+   "status": "complete_audit: identities re-derived 24/24; per-worker ledger delivered; no material overclaim; general strip inequality OPEN",
+   "verdict": "",
+   "dir": "agents/qd-p1-w23/"
+  }
+ ]
+}

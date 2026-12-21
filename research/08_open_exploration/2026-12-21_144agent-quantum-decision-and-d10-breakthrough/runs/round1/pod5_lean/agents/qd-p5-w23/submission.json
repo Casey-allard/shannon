@@ -1,0 +1,259 @@
+{
+  "agent": "qd-p5-w23",
+  "blockers": [],
+  "claim": "An exact rational certificate package: (1) rational_verifier_ref.py checks PSD by exact Fraction LDL^T/Cholesky (and rejects indefinite/tampered data) and checks linear Farkas and SDP infeasibility identities deterministically; (2) qd-p5-w23.lean exhibits a kernel-checked 3x3 rational LDL^T factorization A = L diag(4,4,2) L^T of A=[[4,2,2],[2,5,-1],[2,-1,4]], a rational Cholesky factorization, a rational linear Farkas contradiction y=(1,2,1), and a 2x2 rational SDP infeasibility certificate, plus semantic Rat theorems that the quadratic form is nonnegative and the Farkas system is infeasible; (3) export_lean_check.py exports validated Pod-1-style rational data into the same Lean decide-check schema; obligations and scope are mapped in INTEGRATION_GUIDE.md/json.",
+  "export_demos": {
+    "export_demo": {
+      "export_data": "export_demo/ExportLeanData.json",
+      "lean_exit_code": 0,
+      "manifest_declarations": [
+        "Pod5Export.exp_exA_ldl_ldl_valid",
+        "Pod5Export.exp_exA2_cholesky_cholesky_valid",
+        "Pod5Export.exp_exA_computed_ldl_valid",
+        "Pod5Export.expFarkas_valid",
+        "Pod5Export.expSdp_infeasible_valid"
+      ],
+      "strict_verifier_summary": {
+        "accepted_as_certificate": 1,
+        "checked": 1,
+        "failed": 0,
+        "passed": 1
+      }
+    },
+    "export_demo_pod1": {
+      "export_data": "export_demo_pod1/ExportLeanData.json",
+      "lean_exit_code": 0,
+      "manifest_declarations": [
+        "Pod5ExportPod1.exp_Y_dual_block_ldl_valid",
+        "Pod5ExportPod1.expFarkas_valid",
+        "Pod5ExportPod1.expSdp_infeasible_valid"
+      ],
+      "strict_verifier_summary": {
+        "accepted_as_certificate": 1,
+        "checked": 1,
+        "failed": 0,
+        "passed": 1
+      }
+    }
+  },
+  "files": [
+    "qd-p5-w23.lean",
+    "compile.log",
+    "axioms.log",
+    "exit_code.txt",
+    "lean_manifest.json",
+    "verifier_result.json",
+    "verifier_stdout.txt",
+    "rational_verifier_ref.py",
+    "selftest_output.txt",
+    "selftest_exit_code.txt",
+    "example_certificate.json",
+    "example_report.json",
+    "example_check_output.txt",
+    "example_check_exit_code.txt",
+    "pod1_style_example.json",
+    "export_lean_check.py",
+    "build_manifest.py",
+    "export_demo/",
+    "export_demo_pod1/",
+    "export_demo_output.txt",
+    "export_demo_pod1_output.txt",
+    "INTEGRATION_GUIDE.md",
+    "INTEGRATION_GUIDE.json",
+    "README.md",
+    "submission.json"
+  ],
+  "lean": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "axiom_union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "axioms_log": "axioms.log",
+    "command": [
+      "/opt/homebrew/bin/lean",
+      "qd-p5-w23.lean"
+    ],
+    "compile_log": "compile.log",
+    "declaration_count": 16,
+    "exit_code": 0,
+    "forbidden_tokens": "clean by strict v1.1.0 static scan",
+    "manifest": "lean_manifest.json",
+    "no_eval": true,
+    "no_native_decide": true,
+    "no_sorry_admit_axiom": true,
+    "version": "4.32.2"
+  },
+  "limitations": [
+    "Full Pod-1 degree-4 symmetry-reduced SDP dual data is not kernel-certified here; the Lean obligations are concrete by decide checks on small explicit rational matrices (tested 2x2 and 3x3) and the export path is demonstrated on canonical and Pod-1 alias payloads.",
+    "Direct kernel reduction of by decide does not scale to Pod-1's thousands of variables; a generic Lean checker with a once-proven soundness theorem is the documented next scale step.",
+    "Reconstruction maps and SHA-256 pins are metadata-only in schema pod5-rational-cert/1.0 and are not validated by the reference checker."
+  ],
+  "pod": "pod5_lean",
+  "reference_checker": {
+    "arithmetic": "fractions.Fraction + int only; no float",
+    "example_certificate_status": "PASS",
+    "example_check_output": "example_check_output.txt",
+    "example_report": "example_report.json",
+    "selftest_failed": 0,
+    "selftest_output": "selftest_output.txt",
+    "selftest_passed": 20,
+    "selftest_total": 20
+  },
+  "round": 1,
+  "source_files": {
+    "exporter": {
+      "path": "export_lean_check.py",
+      "sha256": "364b79b1422c86f1e5e13cbf1c2c0648902cba00f051d2492e0ddc9b7fc113b2"
+    },
+    "integration_guide": {
+      "path": "INTEGRATION_GUIDE.md",
+      "sha256": "5f7b149ac548639a6193c99aa48084c27da3c8ae7d7a11bd8c4a12317cf7f7ff"
+    },
+    "integration_guide_json": {
+      "path": "INTEGRATION_GUIDE.json",
+      "sha256": "9278b39126e1a34bc3dc09529611e22a21e76f638df857c48a6425f9085d9d7b"
+    },
+    "lean_primary": {
+      "path": "qd-p5-w23.lean",
+      "sha256": "038654ace8e6310aa2e80636ae047b7f64a25cde26b42018e3fdae7024ae1a75"
+    },
+    "reference_checker": {
+      "path": "rational_verifier_ref.py",
+      "sha256": "c236bf07e36ffe582edfd564bdbc9d565e35e192a58867171c794aed2a0dc416"
+    }
+  },
+  "status": "proved (Lean) + exact reference checker PASS + export demos verified",
+  "task": "End-to-end validation/demonstration package for the exact rational PSD/Cholesky Farkas verifier: Fraction-only reference checker + selftests, Lean 4.32.2 kernel-checked 3x3 rational LDL^T/Cholesky and linear Farkas + SDP infeasibility fixtures with semantic PSD/infeasibility theorems, Pod-1 rational dual export script, and machine-readable integration guide.",
+  "theorems": [
+    {
+      "axioms": [
+        "propext"
+      ],
+      "name": "Pod5R.exA_ldl_valid"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "name": "Pod5R.exA_ldl_positive_definite"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "name": "Pod5R.exA_ldl_tampered_rejected"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "name": "Pod5R.exA2_cholesky_valid"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "name": "Pod5R.exA2_cholesky_tampered_rejected"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "name": "Pod5R.exFarkas_valid"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "name": "Pod5R.exFarkas_tampered_rejected"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "name": "Pod5R.exSdp_infeasible_valid"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "name": "Pod5R.exA_psd_certificate"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "name": "Pod5R.ratSqNonneg"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "name": "Pod5R.ratMulSqNonneg"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "name": "Pod5R.exARat_sos"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "name": "Pod5R.exARat_psd"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "name": "Pod5R.exFarkas_combination_zero"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "name": "Pod5R.exFarkas_weighted_rhs"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "name": "Pod5R.exFarkas_infeasible"
+    }
+  ],
+  "verifier": {
+    "command": "CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error checks/verify_lower_and_quantum.py --manifest runs/round1/pod5_lean/agents/qd-p5-w23/lean_manifest.json --rerun-lean --json-out runs/round1/pod5_lean/agents/qd-p5-w23/verifier_result.json",
+    "ok": true,
+    "result": "verifier_result.json",
+    "stdout": "verifier_stdout.txt",
+    "summary": {
+      "accepted_as_certificate": 1,
+      "checked": 1,
+      "failed": 0,
+      "passed": 1
+    },
+    "tool": "checks/verify_lower_and_quantum.py",
+    "version": "1.1.0"
+  }
+}

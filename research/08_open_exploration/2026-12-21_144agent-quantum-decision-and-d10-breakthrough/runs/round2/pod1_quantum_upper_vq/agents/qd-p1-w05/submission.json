@@ -1,0 +1,56 @@
+{
+  "agent": "qd-p1-w05",
+  "pod": "pod1_quantum_upper_vq",
+  "round": "round2",
+  "tree": "tree-a7e8c2de89848c9d",
+  "shared_task": "task-41",
+  "status": "computer-assisted exact rational",
+  "claim": "On the current corrected VQ model (VQ Apsd sign erratum fixed, all file hashes verified against current VQ_MODEL_SHA256.json): rank_Q(A_ineq44)=21, rank_Q(E749)=749, rank_Q(E793)=749, rank_Q([E749;A_ineq])=766, rowspace intersection dim=4. The 19 essential rows S19=[1,2,6,10,14,15,18,19,22,26,27,30,31,34,35,38,39,42,43] are unchanged and every row has an exact rational separating point satisfying E749 and all other 43 reduced inequalities. The 25 rows D25=[0,3,4,5,7,8,9,11,12,13,16,17,20,21,23,24,25,28,29,32,33,36,37,40,41] are implied modulo E749 by exact nonnegative rational witnesses (integer coefficients, denominators 1, hence divide 8), using only E749 equality rows [0,1,2,20]. Inequality-only: 32 kept, 12 implied D12=[0,3,4,8,12,16,20,24,28,32,36,40] by exact nonnegative integer witnesses. Exact parameterization x=Tz (8T integer 4957x4208) satisfies E749@T=0 and A_ineq@T=(A_ineq@8T)/8; reduced Aineq has exact rank 17, zero rows [7,11,23], so same 19/25 structure holds in reduced 4208 variables. VQ PSD check via 1x1 diagonal principal-minor consequences: old 22 and all 32 diagonal cones both imply exactly row indices [0,5,6,7,9,11,21,23] (rows7,11,23 are equality-zero in reduced model); VQ adds no newly implied inequality row. VQ low-only diagonals are only duplicates/positive multiples of old K-block diagonals (VQ rows19496,22163 = old -49L; rows21050,22835 = 11x old -4(a0+2a1+a4)); no new low-only direction. Among S19 only row6 is additionally PSD-diagonal implied (old:M2), reported but NOT removed. No PSD-based removal; clean sound 19-row subset S19 delivered.",
+  "scripts": ["scripts/vq_redundancy.py"],
+  "outputs": [
+    "outputs/inequality_vq_check.json",
+    "outputs/minimal_inequalities_vq.npz",
+    "outputs/VQ_Aineq19_full.npz",
+    "outputs/VQ_bineq19_full.npy",
+    "outputs/VQ_keep_ineq19_row_indices.npy",
+    "outputs/VQ_Aineq19_red4208_scaled8.npz",
+    "outputs/VQ_bineq19_red4208_scaled8.npy",
+    "outputs/run_stdout.txt",
+    "README.md",
+    "submission.json"
+  ],
+  "exact_counts": {
+    "variables": 4957,
+    "n_inequalities": 44,
+    "rank_Q_A_ineq": 21,
+    "rank_Q_E749": 749,
+    "rank_Q_E793": 749,
+    "rank_Q_combined": 766,
+    "rowspace_intersection_dim": 4,
+    "reduced_variables": 4208,
+    "rank_Q_reduced_A_ineq": 17,
+    "reduced_zero_rows": [7, 11, 23],
+    "S19_essential": 19,
+    "D25_implied_mod_equalities": 25,
+    "D12_inequality_only_implied": 12,
+    "S32_inequality_only_kept": 32,
+    "witness_max_denominator": 1,
+    "E793_omitted_dependent_rows": 44,
+    "PSD_diag_rows_implied_old": [0, 5, 6, 7, 9, 11, 21, 23],
+    "PSD_diag_rows_implied_all32": [0, 5, 6, 7, 9, 11, 21, 23],
+    "PSD_diag_rows_newly_implied_by_VQ": []
+  },
+  "witness_format": "a_d = sum_j lambda_j a_j + sum_k mu_k e_k; lambda_j >=0 rational on kept S19 rows, mu_k free rational on E749 rows [0,1,2,20]; b_d >= sum lambda_j b_j. JSON rationals num/den; all witness coefficients integer (denom 1 divides 8). Reduced model uses same lambda with mu=0 and Aint=A_ineq@(8T): Aint_d = sum lambda_j Aint_j, Aint z <= 8*b_ineq.",
+  "key_paths": {
+    "report": "outputs/inequality_vq_check.json",
+    "bundle": "outputs/minimal_inequalities_vq.npz",
+    "clean19_full": "outputs/VQ_Aineq19_full.npz",
+    "clean19_reduced_scaled8": "outputs/VQ_Aineq19_red4208_scaled8.npz",
+    "readme": "README.md"
+  },
+  "all_checks_true": true,
+  "remaining_work": [
+    "Solver may use S19 (19 rows) with E749; or S32 (32 rows) if no equality rows are allowed in derivation. Do not use greedy rank-21 basis to drop 23 rows.",
+    "VQ PSD diagonal observation row6 is not removed; full off-diagonal PSD implications were not used and no SDP certificate is claimed."
+  ]
+}

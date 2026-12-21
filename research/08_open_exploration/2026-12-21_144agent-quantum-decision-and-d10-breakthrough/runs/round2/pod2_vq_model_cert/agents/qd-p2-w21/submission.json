@@ -1,0 +1,100 @@
+{
+  "agent": "qd-p2-w21",
+  "pod": "pod2_vq_model_cert",
+  "assignment": "Independent audit harness + final census for Pod-2 round 2",
+  "claim": "Independent Round-2 audit of the corrected V_Q Gram-localizer model and Pod-2 outputs. Corrected 11:22-11:23 ET export PASSES hash (21/21), block/svec/T/col-major/reduced structure, and sign/slack convention: all 10 VQ tail blocks are A=-R, slack b-Ax=+svec(K_V). Independent full 1080x1080 K_V at the Round-1 SCS point has min eig -0.042622297477293514 (K_0 -1.6185921796222306e-17); exported float32 block union gives -0.042622297525739844 (delta 4.84e-11). Historical first export (~11:11 ET) had VQ tail A=+R (invalid K_V<=0); found independently here and by qd-pod4, corrected by qd-pod1; Round-1 scs_vq_probe.py has the same +R bug and its p~1.70e-4 result is withdrawn. Lead corrected SCS receipt independently reproduced to <=1.1e-19: p=0.020408282198113803, min_psd_eig=-1.18394266022087e-04, VQ worst -1.05554756358693e-06, eq749 max 1.64754326647783e-07, ineq viol 5.82770757628914e-06 (diagnostic-only, inaccurate/time limit; p~1/49 near-feasible but PSD-negative, NOT a certificate). Final Pod-2 census: 268 files, 8 submissions, 30 m=11 candidate ensembles independently audited, 0 feasible at 1e-12; best residual 1.266689931530389e-06 at r=49 (qd-p2-w19/arrays/psdpolish_w02_d7_r49.npz, non-uniform); w07 12/12 residual claims and w19 5/5 reported GNS residuals match recomputation; 79 JSONs scanned with 0 loose accepted=true/certified claims and 0 povm_code manifests. No certificate, no exact lift, no m=11 code; alpha*(C7^2) in {10,11} unchanged.",
+  "status": "audit_complete_no_certificate",
+  "best_residual": 1.266689931530389e-06,
+  "best_residual_details": {
+    "path": "qd-p2-w19/arrays/psdpolish_w02_d7_r49.npz",
+    "r": 49,
+    "residual_metric": 1.266689931530389e-06,
+    "cross_product_fro_max": 1.266689931530389e-06,
+    "sum_residual": 1.734723475976807e-17,
+    "min_eig_rho": 0.016963492087191383,
+    "min_eig_beta": 0.0002791852586570208,
+    "uniform_class": "nonuniform",
+    "rho_eigen_spread": 0.003826646139070855,
+    "numeric_rank_rho": 49,
+    "feasible_numeric_1e-12": false,
+    "next": [
+      {"r": 36, "residual_metric": 1.936731201924662e-06, "path": "qd-p2-w19/arrays/psdpolish_w02_d6_r36.npz"},
+      {"r": 25, "residual_metric": 3.340673838441463e-06, "path": "qd-p2-w19/arrays/psdpolish_w02_d5_r25.npz"}
+    ]
+  },
+  "numeric_key_metrics": {
+    "KV_full_1080_min_eig_at_round1_scs": -0.042622297477293514,
+    "K0_full_1080_min_eig_at_round1_scs": -1.6185921796222306e-17,
+    "KV_exported_10_blocks_float32_union_min_eig": -0.042622297525739844,
+    "delta_full_vs_exported": 4.844633028078249e-11,
+    "lead_corrected_scs_p": 0.020408282198113803,
+    "lead_corrected_scs_min_psd_eig": -0.00011839426602208703,
+    "lead_corrected_scs_vq_min_eig": -1.0555475635869288e-06,
+    "lead_corrected_scs_eq749_max_abs": 1.6475432664778307e-07,
+    "lead_corrected_scs_ineq_viol_max": 5.827707576289143e-06
+  },
+  "counts": {
+    "pod2_files_scanned": 268,
+    "submissions_present_at_scan": 8,
+    "json_files_scanned": 79,
+    "m11_candidates_audited": 30,
+    "m11_feasible_numeric_1e-12": 0,
+    "m_other_controls_audited": 8,
+    "w07_claims_checked": 12,
+    "w07_claims_match": 12,
+    "w19_residual_claims_checked": 5,
+    "w19_residual_claims_match": 5,
+    "loose_accepted_true_json_hits": 0,
+    "suspicious_status_hits": 0,
+    "povm_code_manifests": 0,
+    "text_accepted_true_hits": 0,
+    "final_discrepancies": 0
+  },
+  "discrepancies_summary": {
+    "historical_model_sign_erratum": "First export ~11:11 ET had all 10 VQ tail blocks A=+R instead of declared A=-R (slack=-K_V, invalid K_V<=0). Independently detected by qd-p2-w21 kv_audit.py and qd-pod4; corrected by qd-pod1 11:22-11:23 ET. Corrected hashes: rowmajor 51caee1a030490871b4ec1fd892a2e4b1ca75a5da9f2a5da871bfb83b199b2ad; colmajor cd68fa434fcf1784c37851f1639b7669a2fb89169cc809c50c2ca7e490db8db9; red4208 rowmajor 3d1a3a2d6ae8e74f4833c522ba806ba8022ca7a0e1ba8a404b7551225a9f8457; red4208 colmajor 5fcc30dcbfdb02d1b7499eee189bfece436b55778ec14cfcc586ec786b7c1724. Corrected model sign audit PASSES.",
+    "round1_scs_vq_probe": "Round-1 scs_vq_probe.py vstacked +R blocks into SCS; its p~1.70e-4 diagnostic is invalid as evidence for the valid K_V-strengthened model and is withdrawn. K_V constraint itself remains valid.",
+    "transient_w11_validate_corrected_full": "At 16:46Z scan, w11/outputs/validate_corrected_full.json reported stale VQ_min_eig=-5.772807099e-06 for corrected model at round1 scs_vq_x while current model recomputation gives -2.126492519e-06 (min K_V; stale value is -max K_V from old sign-inverted slack). Reported to lead; by final 16:49Z scan the stale file was removed/fixed and final discrepancies.json is empty.",
+    "w11_clarabel": "Both Clarabel feasibility attempts status=NumericalError with all-zero solution arrays; no evidence/dual bound.",
+    "w02_note": "full_K_receipt.json numeric tail check and full K_V matrix are correct; earlier sign_note wording was stale and has been updated by worker.",
+    "final_scan": "discrepancies.json is empty (0 discrepancies) at 2026-12-21T16:49:06Z."
+  },
+  "scripts": [
+    "scripts/kv_audit.py",
+    "scripts/census_vq.py",
+    "scripts/independent_residual.py"
+  ],
+  "outputs": [
+    "outputs/kv_model_audit.json",
+    "outputs/census.json",
+    "outputs/leaderboard.json",
+    "outputs/discrepancies.json",
+    "outputs/kv_audit_console.txt",
+    "outputs/kv_audit_stderr.txt",
+    "outputs/census_console.txt",
+    "outputs/census_stderr.txt"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "scripts/kv_audit.py",
+    "scripts/census_vq.py",
+    "scripts/independent_residual.py",
+    "outputs/kv_model_audit.json",
+    "outputs/census.json",
+    "outputs/leaderboard.json",
+    "outputs/discrepancies.json",
+    "outputs/kv_audit_console.txt",
+    "outputs/kv_audit_stderr.txt",
+    "outputs/census_console.txt",
+    "outputs/census_stderr.txt"
+  ],
+  "notes": [
+    "kv_audit.py implements hash/size validation against VQ_MODEL_SHA256.json and VQ_MODEL_INTERFACE.md, full structure checks (dims, row counts, sparse nnz, colmajor permutation, reduced T identities, equality row subset), an independent full 1080x1080 K_V rebuild from prior w06 definitions, and explicit sign/slack/PSD checks per block. It does not import Pod-1 scripts.",
+    "census_vq.py independently recomputes m=11 residuals with standalone checker (own C7^2 confusability, does not import optimizer code), compares common c7sq, cross-checks w07 candidate JSONs and w19 GNS reported residuals, recomputes K_V/K_0 spectra and corrected-model eq/ineq/PSD slack on worker and lead SCS points, and scans all JSON/text for loose accepted=true/certified claims.",
+    "Corrected model audit: hashes_ok=true (21/21 files, 21/21 interface rows), structure_ok=true, sign_convention_ok=true; full K_V min eig -0.042622297477293514 vs exported float32 union -0.042622297525739844 (delta 4.84e-11); all 10 VQ blocks slack matches intended K_V; old 22 blocks A=-R correct.",
+    "Lead corrected SCS point verification: p, pobj/dobj not separately certified; recomputed p=0.020408282198113803, min_psd_eig=-0.00011839426602208703 (old:E_triv), clique_K worst -1.21201426252865e-06, VQ worst -1.05554756358693e-06, eq749/793 max 1.6475432664778307e-07, ineq_viol 5.827707576289143e-06; all match receipt within 1.1e-19, 32 block min-eig max diff 3.7e-17. SCS is diagnostic/inaccurate only; not a certificate.",
+    "Round-2 Pod-2 census: 30 m=11 arrays (all qd-p2-w19), 0 feasible <1e-12; best 1.266689931530389e-06 r=49 psdpolish_w02_d7_r49; next 1.936731e-06 r=36, 3.340674e-06 r=25. w08 m=2/3/10 controls all reproduce 0/~1e-17 residual. w07 12/12 and w19 5/5 reported numbers match. No accepted=true/certified hits, no povm_code manifests, no loose claims.",
+    "All runs used CUDA_VISIBLE_DEVICES='' pinned /opt/homebrew/opt/python@3.15/bin/python3 -B -W error; no installs, no git, no __pycache__/binaries; writes only under this agent directory; protected/other-pod outputs only read.",
+    "No overclaim: corrected K_V model is valid as a mathematical constraint but no rational/interval certificate or Farkas dual exists; alpha*(C7^2) in {10,11} unchanged; SCS/CLARABEL numbers diagnostic only."
+  ]
+}

@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Render AUDIT_REPORT.md from outputs/blocker_audit.json (qd-p1-w16)."""
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+AGENT = HERE.parent
+OUT = AGENT / "outputs"
+A = json.loads((OUT / "blocker_audit.json").read_text())
+B = A["blockers"]
+P = A["prior_export"]
+R = A["reduced_model"]
+I = A["inequality_redundancy"]
+S = A["scs_iterate"]
+Y = A["symmetry"]
+C = A["receipts_and_claims"]
+H = A["hygiene"]
+
+L = []
+ap = L.append
+ap("# Pod 1 independent blocker audit & red team (`qd-p1-w16`)")
+ap("")
+ap(f"- **Generated:** {A['generated_at']} by `qd-p1-w16` (agent dir `runs/round1/pod1_quantum_upper/agents/qd-p1-w16/`)")
+ap(f"- **Timeline:** tree `{A['tree']}`, shared task `{A['shared_task']}`, pod `{A['pod']}`")
+ap("- **Scope:** final/reduced model artifacts under `pod1_quantum_upper/agents/`, the read-only prior w06 m=11 export, solver receipts/manifests, symmetry data, hygiene/protected paths. No other new pod's Round-1 outputs were read.")
+ap("- **Verdict on the scientific question:** no `alpha*(C7⊠²) ≤ 10` certificate exists in this pod; the honest outcome is **open / no certificate** (K-lift m=11 not excluded).")
+ap("")
+ap("## 0. Pass/fail per assigned blocker")
+ap("")
+ap("| # | Blocker | Status | One-line evidence |")
+ap("|---|---|---|---|")
+ap(f"| (i) | No explicit zeros in sparse A | **PASS** | Ared stored nnz {R['sparse_stats']['Ared']['stored_nnz']:,} == true {R['sparse_stats']['Ared']['true_nnz']:,} (0 explicit zeros); Aord_clean {R['sparse_stats']['Aord_clean']['stored_nnz']:,} == true; prior export had {P['sparse_stats']['A']['explicit_zeros']:,} explicit zeros out of {P['sparse_stats']['A']['stored_nnz']:,} stored. |")
+ap(f"| (ii) | 552 missing zero rows restored or eliminated | **PASS** | Independently regenerated 552 = X {A['reference_zero_columns']['counts']['X']} / E {A['reference_zero_columns']['counts']['E']} / T {A['reference_zero_columns']['counts']['T']}; reduction_map zero_cols identical set; partition 4957=552+27+4378; exact RREF rank 27 pivots match T; pivot relation verified on all {R['pivot_relation_check']['n_checked']} entries (max err {R['pivot_relation_check']['max_abs_err']:.1e}). |")
+ap(f"| (iii) | 23 redundant inequalities removed with nonnegative-combination witnesses | **CORRECTED — ORIGINAL CLAIM UNSOUND; SOUND REDUCTION VERIFIED** | rank 21 only gives 23 linear dependencies; greedy rank-complement contains {I['greedy_dependent_rows_essential_count']} essential rows. Sound: {I['modulo_equalities']['implied_count']} implied mod equalities (leaving {I['modulo_equalities']['essential_count']} essential) and {I['inequality_only']['implied_count']} implied inequality-only (leaving {I['inequality_only']['essential_count']}); exact rational witnesses all verified. Delivered reduced model keeps all 44 rows (no invalid removal). |")
+ap(f"| (iv) | Objective truly direct m=11 feasibility/Farkas (no max-p) | **FAIL — NO CERTIFICATE, HONEST OPEN** | qred = -e_p (max-p) still; no zero-objective feasibility model and no Farkas dual delivered. SCS diagnostic p={S['p_value']:.8f} (~1/49), eq resid {S['raw_eq_max_abs_residual']:.1e}, ineq viol {S['raw_ineq_max_violation']}, but min PSD eig **{S['psd_min_eigenvalue_all_blocks']:.3e}** (not feasible at 1e-6/1e-7; 5 substantive negative blocks). Purification attempts did not reach feasibility. |")
+ap(f"| (v) | Symmetry reduction validity; reduced→full reconstruction | **PARTIAL PASS** | Aut(C7⊠C7)=D7 wr S2: 392 distinct adjacency-preserving affine maps, orbits vertices 1 / ordered pairs 10 / unordered pairs 10, Q0 stabilizer 8 — PASS. Reconstruction T: Ared=Aord@T exact, qred=T^T q exact — PASS. Full Aut×S_m quotient SDP with generator invariance NOT delivered (model is variable elimination, not a quotient); full S11 is not a symmetry of a fixed labelled 11-site configuration (w02 counterexample; alpha=10/omega=4) — NOT VALID as fixed-site claim. |")
+ap(f"| (vi) | Solver receipts decisive+valid if certificate; else honest negative | **PASS — HONEST NEGATIVE** | manifests {C['manifests_count']}; certificate-eligible receipts {C['certificate_candidates_count']} of {C['receipts_count']} (all {C['decisive_status_receipts_count']} decisive-status ones are SCS/cvxpy diagnostics); overclaim hits {C['overclaim_count']}. Every alpha*≤10 statement is absent or explicitly negated; w07 receipt says NO CERTIFICATE. |")
+ap("")
+ap("Mapping to the lead's 4-blocker framing (message of 2026-12-21): (i) explicit zeros + 552 zero vars → PASS/PASS; (ii) 23-redundancy claim unsound, 19 essential / 25 implied mod equalities / 12 inequality-only → CONFIRMED; (iii) direct homogeneous-cone Farkas `C∩{p=1}=∅` not obtained; SCS diagnostics near p≈1/49 but no verified feasible point and no Farkas certificate → FAIL/honest open; (iv) max-p semantics still present in qred (diagnostic scaffold) → recorded.")
+ap("")
+ap("## 1. Prior export (read-only baseline) audit")
+ap("")
+ap(f"- Directory: `{P['dir']}`; SHA-256 manifest check: **{'OK' if P.get('sha256_manifest_check',{}).get('ok') else 'FAIL/missing'}** (declared {P.get('sha256_manifest_check',{}).get('n_declared')}).")
+ap(f"- Dimensions: A {P['dimensions']['A']}; A_eq {P['dimensions']['A_eq']}; A_ineq {P['dimensions']['A_ineq']}; {P['dimensions']['n_psd_blocks']} PSD blocks / {P['dimensions']['psd_rows']} svec rows.")
+ap(f"- Stored vs true nnz: A {P['sparse_stats']['A']['stored_nnz']:,} / {P['sparse_stats']['A']['true_nnz']:,} (explicit zeros **{P['sparse_stats']['A']['explicit_zeros']:,}**); A_eq {P['sparse_stats']['A_eq']['stored_nnz']:,} / {P['sparse_stats']['A_eq']['true_nnz']:,}; A_ineq {P['sparse_stats']['A_ineq']['stored_nnz']:,} / {P['sparse_stats']['A_ineq']['true_nnz']:,}.")
+ap(f"- Exact structure: A_eq {P['exact_structure']['eq_nonzero_rows_of_53']} nonzero rows, {P['exact_structure']['eq_zero_rows_of_53']} identically-zero rows, {P['exact_structure']['distinct_nonzero_eq_rows']} distinct nonzero rows, rank over Q **{P['exact_structure']['rank_A_eq_Q']}**; A_ineq rank over Q **{P['exact_structure']['rank_A_ineq_Q']}**.")
+ap(f"- Objective q: support {P['objective']['q_support']} value {P['objective']['q_values']} → `{P['objective']['interpretation']}`.")
+ap(f"- A_eq zero rows are expressed only via explicit zeros: prior export stored zeros bloat masks the true 18-zero-row structure.")
+ap("")
+ap("## 2. Blockers (i)–(ii): explicit zeros and 552 structural zero variables")
+ap("")
+ap("- **Final reduced artifacts (qd-pod1):** `Aord_clean.npz` (19593×4957) and `Ared.npz` (19593×4378).")
+ap(f"  - `Aord_clean`: stored {R['sparse_stats']['Aord_clean']['stored_nnz']:,}, explicit zeros {R['sparse_stats']['Aord_clean']['explicit_zeros']}, true nnz {R['sparse_stats']['Aord_clean']['true_nnz']:,}.")
+ap(f"  - `Ared`: stored {R['sparse_stats']['Ared']['stored_nnz']:,}, explicit zeros {R['sparse_stats']['Ared']['explicit_zeros']}, true nnz {R['sparse_stats']['Ared']['true_nnz']:,}.")
+ap(f"- **552 zero columns** regenerated independently from the prior orbit definitions: X {A['reference_zero_columns']['counts']['X']}, E {A['reference_zero_columns']['counts']['E']}, T {A['reference_zero_columns']['counts']['T']} (total {A['reference_zero_columns']['total']}); exact same set as `reduction_map.zero_cols` = {R['zero_cols_vs_reference']['same_set']}.")
+ap(f"- **Reduction map T** (4957×4378): free block identity {R['T_structure']['free_block_identity']}; zero rows nnz {R['T_structure']['zero_rows_nnz']}; T nnz {R['T_structure']['T_nnz']}. Partition covers 4957 disjointly: {R['partition']['covers_4957_disjoint']}.")
+ap(f"- **Reconstruction:** max |Aord@T − Ared| = {R['reconstruction']['Aord_T_minus_Ared_maxabs']}; max |T^T q − qred| = {R['reconstruction']['qred_minus_TTq_maxabs']}; `ok={R['reconstruction']['ok']}`.")
+ap(f"- **Independent RREF** of prior A_eq: rank {R['rref']['rank']}, pivots match T's {R['rref']['pivots_match_T']}; pivot relation x_piv = −RREF_free x_free verified on {R['pivot_relation_check']['n_checked']} entries, bad {R['pivot_relation_check']['n_bad']}, max error {R['pivot_relation_check']['max_abs_err']:.1e}.")
+ap(f"- **Zero-variable identities are sound** (X: different-message confusable pairs; E/T: generic confusable pairs) and eliminating them is equivalent to adding 552 scalar zero rows. They are *eliminated as variables*, not restored as rows.")
+ap(f"- **Residual bloat (minor defect, not blocker failure):** `Ared` keeps all 53 original equality rows, which become identically zero after substitution, plus zero PSD rows: {R['zero_rows_Ared']['total']} zero rows among 19593 (eq rows zero: {R['zero_rows_Ared']['eq_rows_53_zero']}). Solver scripts drop the zero eq rows; recommend physically removing them in any exported final model.")
+ap(f"- Note: w14/w07 found 746 independent augmented equality rows when zero rows + sum-rule identities are added (nullspace 4957→4211); the delivered Ared uses only the 27 old equality pivots + 552 zero-variable eliminations (free 4378). Sum rules are a further tightening not included.")
+ap("")
+ap("## 3. Blocker (iii): the '23 redundant inequalities' claim is rank-only and UNSOUND")
+ap("")
+ap(f"- Exact rank of A_ineq over Q: **{I['rank_over_Q']}** of 44 rows; a greedy exact row basis keeps rows {I['greedy_basis_rows']} and leaves {I['greedy_dependent_rows_count']} linearly dependent rows {I['greedy_dependent_rows']}.")
+ap(f"- Of those 23 dependent rows, **{I['greedy_dependent_rows_essential_count']} are essential** (not implied by the other inequalities + model equalities): {I['greedy_dependent_rows_essential']}. Removing this rank-complement would delete `Np<=1` and 17 nonnegativity rows → unbounded/collapsed feasible set. **Any artifact claiming to remove these 23 rows without individual implication witnesses is wrong.**")
+ap(f"- **Inequality-only sound reduction:** {I['inequality_only']['implied_count']} rows implied by the other 43 using nonnegative inequality combinations only (rows {I['inequality_only']['implied_rows']}); {I['inequality_only']['essential_count']} essential; all rational witnesses exact: {I['inequality_only']['witnesses_exact_all_ok']}. Kept set (32): {I['inequality_only']['essential_rows']}.")
+ap(f"- **Modulo model equalities (standard Farkas with free equality multipliers):** {I['modulo_equalities']['implied_count']} rows implied; {I['modulo_equalities']['essential_count']} essential rows: {I['modulo_equalities']['essential_rows']} = {I['modulo_equalities']['essential_labels']}.")
+ap(f"- Every one of the 25 implied rows has an **exact rational nonnegative-combination witness** using only the 19 essential rows + equalities {list(range(53))[:0] or 'eq rows [0,1,2,27]'}: witnesses_exact_all_ok = {I['modulo_equalities']['witnesses_exact_all_ok']}; essential-only implication = {I['modulo_equalities']['essential_only_implies_all_implied']}. Full witness table with string Fractions is in `outputs/blocker_audit.json → inequality_redundancy.modulo_equalities.witnesses` and `inequality_only.witnesses`.")
+ap("- **Delivered model:** still has all 44 inequalities (true nnz 202 after pivot substitution); no invalid removal was performed. A sound cleanup would keep the 19 essential rows and drop 25 (or drop any 23 with witnesses).")
+ap(f"- **Cross-checks:** w01 inequality report matches counts ({I['cross_checks'].get('w01_inequality_redundancy')}); w05 exact-rational report matches the 19-row kept set and 32-row inequality-only kept set ({I['cross_checks'].get('w05_redundancy_report')}).")
+ap("")
+ap("## 4. Blocker (iv): direct m=11 feasibility/Farkas and the SCS iterate")
+ap("")
+ap("- **Objective status:** `qred` has a single nonzero −1 at variable 0 (p): still max-p. Prior `q` identical. No direct feasibility (zero objective) or Farkas-ray model exists in the pod. Correct exclusion semantics require the homogeneous cone slice `C ∩ {p=1}` to be infeasible (equivalently no feasible point with p>0 / normalized Np=1) with an exact Farkas dual, or a verified rational primal witness on the other side.")
+ap(f"- **SCS iterate independent audit (raw prior export, not reduced Ared):** p = **{S['p_value']:.12f}**, 1/49 = {S['one_over_49']:.12f} (diff {S['p_minus_1_over_49']:.3e}); raw eq max|res| = {S['raw_eq_max_abs_residual']:.3e}; raw ineq max violation = {S['raw_ineq_max_violation']}; all 22 PSD blocks reconstructed: min eig = **{S['psd_min_eigenvalue_all_blocks']:.6e}**, {S['psd_blocks_with_negative_eigenvalues']} blocks with negative eigenvalues, {S['psd_total_negative_eigenvalues']} negative eigenvalues total; substantive negative blocks:")
+for b in S["substantively_negative_blocks"]:
+    ap(f"  - `{b['label']}` (nreal {b['nreal']}): min eig {b['min_eig']:.6e}, max eig {b['max_eig']:.6e}, #neg {b['n_negative_eigs']}")
+ap(f"- My reconstruction matches the lead's `scs_candidate_raw_check.json` block eigenvalues to max diff {S['lead_block_eig_mapping_max_diff']:.2e}. **Verdict: NOT a verified feasible point at 1e-6 or the verifier PSD threshold 1e-7** (feasible only at loose 1e-4 tolerance).")
+ap(f"- Purification attempts from the SCS iterate: penalty L-BFGS (min eig {S['purification_attempts'].get('penalty_lbfgs_attempt',{}).get('psd_min_eigenvalue_all_blocks')}), log-det barrier homotopy (min eig {S['purification_attempts'].get('logdet_barrier_attempt',{}).get('psd_min_eigenvalue_all_blocks')}), semismooth Gauss-Newton (min eig {S['purification_attempts'].get('semismooth_gn_attempt',{}).get('psd_min_eigenvalue_all_blocks')}, ineq viol {S['purification_attempts'].get('semismooth_gn_attempt',{}).get('raw_ineq_max_violation')}). **None reached PSD feasibility.**")
+ap("- **Other diagnostics (quoted; all labelled diagnostic_only / not certificates):**")
+for k, v in S.get("other_diagnostics", {}).items():
+    ap(f"  - `{k}`: {json.dumps(v)[:600]}")
+ap("- **Conclusion:** neither a genuine feasible point at p=1/49 nor a Farkas infeasibility certificate is available. The SCS evidence (p≈1/49, dual ≈ −0.020407) suggests the K-lift is close to feasible at p≈1/49 and therefore unlikely to yield a Farkas certificate, but a near-feasible pseudo-point with min PSD eig −5.3e-5 is **not** proof of feasibility. Honest status: blocker (iv) unresolved / open.")
+ap("")
+ap("## 5. Blocker (v): symmetry reduction audit")
+ap("")
+AG = Y["aut_group"]
+ap(f"- **Aut(C7⊠C7) = D7 wr S2:** independently enumerated all affine maps `(sw,s1,s2,c1,c2)`: order {AG['order_enumerated']}, distinct {AG['distinct']}, all preserve adjacency {AG['all_preserve_adjacency']}; orbits vertices {AG['vertex_orbits']}, ordered pairs {AG['ordered_pair_orbits']}, unordered pairs {AG['unordered_pair_orbits']}; stabilizer of Q0 order {AG['stabilizer_Q0_order']} → expected {AG['expected']} → **PASS**.")
+ap("- **S11:** full S_11 is NOT a symmetry of a fixed labelled 11-site configuration. w02's explicit counterexample (confusability changes under a transposition) is present; independently, α=10 and ω=4 for C7⊠C7 imply every 11 distinct vertices contains both a confusable and a non-confusable pair, so the confusability relation is non-constant and no transposition of arbitrary sites preserves the zero-product/orthogonality constraints. S_m symmetry acts on message labels *before* choosing a vertex configuration (or over configuration orbits); it must not be claimed as site-permutation invariance of the labelled moment SDP.")
+ap("- **Reduced→full reconstruction:** PASS (see §2; T, Ared=Aord@T, qred=T^T q, RREF pivots).")
+ap("- **Generator invariance of delivered reduced SDP:** NOT DELIVERED / NOT AUDITABLE. The delivered reduced model is variable elimination (552 zero columns + 27 pivots), not a group quotient; no symmetry-adapted generator action on the 4378 variables/blocks was delivered. w01's `reduction_spec.json` documents the group + orbit counts (4957 as-built; 4405 after zero identities); w03's `reduced_core.py` is a builder script with no model output at snapshot.")
+ap("")
+ap("## 6. Blocker (vi): receipts, manifests, overclaim scan")
+ap("")
+ap(f"- Scanned {C['receipts_count']} solver-like JSON receipts: {C['decisive_status_receipts_count']} report decisive statuses, but all are SCS/cvxpy calibration or small numerical QP diagnostics (solver SCS or None; `diagnostic_only` flags where present; not CLARABEL npa_degree4/Farkas certificates). **certificate-eligible receipts: {C['certificate_candidates_count']}.**")
+ap(f"- `npa_degree4` / rational Farkas manifests: **{C['manifests_count']}**. No `alpha*<=10` certificate claim found (overclaim hits {C['overclaim_count']}; regex scans ignore negated 'no/not' statements).")
+ap("- w07 `clean_model_receipt.json` explicitly states NO CERTIFICATE — honest negative; no CLARABEL receipt on the cleaned reduced model (host load/time); SCS results are diagnostic only. Pod 6 verifier was not run on any manifest (none exists).")
+ap("")
+ap("## 7. Hygiene, protected paths, kill-list")
+ap("")
+ap(f"- Pod tree: {H['total_files']} files, {H['total_bytes']/1e6:.1f} MB; per-agent file counts in JSON.")
+ap(f"- `__pycache__` dirs: {len(H['pycache_dirs'])}; `.pyc` files: {len(H['pyc_files'])}; ELF/Mach-O/PE binaries: {len(H['binary_magic_files'])}; archives: {len(H['archives'])}. **Clean.**")
+ap(f"- Model-scale sparse npz artifacts under pod1: {len(H['model_scale_sparse_npz'])} (each with explicit-zero counts in JSON; the final Ared/Aord_clean are zero-free).")
+ap("- **Protected paths:** no new files above T0 in ShannonC7, papers, RESULTS.md, 02_discovery_stages, 05_exact_theta_stages, prior 2026-12-21 campaign. The read-only old 2026-12-20 tournament dir has 8 files newer than T0 (SYNC_02_AGY etc., max mtime 03:18) from concurrent activity of that campaign; no pod1 script writes or references those paths for writing. 02/05 README mtimes 23:45:18 predate T0.")
+ap(f"- **Kill-list scan:** {len(H['kill_list_hits'])} substantive keyword hits in pod1 scripts; no pip/git commands, no unreduced 4,957-var CLARABEL max-p run, no d5/d6 polishing, no circulant/Haemers/CLP work. SCS/CLARABEL runs target the cleaned reduced model or the old degree-3 diagnostic.")
+ap("")
+ap("## 8. Red-team findings and defects")
+for i, f in enumerate(A["red_team_findings"], 1):
+    ap(f"{i}. {f}")
+ap("")
+ap("## 9. Files and reproduction")
+ap("- Audit script: `scripts/audit_blockers.py` → writes `outputs/blocker_audit.json` (this report is rendered by `scripts/render_report.py`).")
+ap("- Supporting scripts: `scripts/verify_scs_iterate.py`, `scripts/purify_scs_point.py`, `scripts/purify_barrier.py`, `scripts/purify_gn.py`, `scripts/probe_ineq.py`, `scripts/probe_ineq_eq.py`, `scripts/probe_ineq_min.py`, `scripts/probe_recon.py`.")
+ap("- Outputs: `outputs/blocker_audit.json`, `outputs/scs_iterate_independent_check.json`, `outputs/purified_point_check.json`, `outputs/barrier_purified_check.json`, `outputs/purified_gn_check.json`, `outputs/audit_run.log`.")
+ap("- Reproduce:")
+ap("```bash")
+ap("cd runs/round1/pod1_quantum_upper/agents/qd-p1-w16")
+ap("CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \\")
+ap("  /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/audit_blockers.py")
+ap("CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/render_report.py")
+ap("```")
+ap("")
+ap(f"_Audit run elapsed {A['run_elapsed_s']:.1f}s. All numeric claims above are computed by the audit script from on-disk artifacts; solver diagnostic JSONs are quoted and labelled diagnostic_only._")
+
+(AGENT / "AUDIT_REPORT.md").write_text("\n".join(L) + "\n")
+print("wrote", AGENT / "AUDIT_REPORT.md", "lines", len(L))

@@ -1,0 +1,300 @@
+{
+ "agent": "qd-p6-w07",
+ "claim": "Delivered SPEC.md formally specifying the rational_farkas manifest format and exact mathematics aligned to checks/verify_rational_farkas.py v1.0.1 (sha256 37bf62ac72620182d21b461e46c71d8061b3ae007230a9720698d8e554d72232, selftest 47/47), with 3 positive reference fixtures (symmetry-reduced Farkas exclusion, primal feasible point incl. R=0 edge, objective-gap bound encoding), 4 adversarial fixtures, independent exact-PSD prototype and fuzz. Found and reported the v1.0.0 PSD-oracle soundness bug (counterexample [[2,1,2],[1,2,0],[2,0,2]], det=-2; bogus exclusion manifest accepted by v1.0.0 oracle and rejected by v1.0.1). Documented remaining non-soundness gaps: no semantic model binding (G1), reduced_system unused/unverified (G2), float tokens in unused metadata accepted (G3), plus minor items.",
+ "critical_finding_fixed": {
+  "counterexample_matrix": [
+   [
+    2,
+    1,
+    2
+   ],
+   [
+    1,
+    2,
+    0
+   ],
+   [
+    2,
+    0,
+    2
+   ]
+  ],
+  "determinant": "-2",
+  "fix": "snapshot pivot_row before trailing-row Schur updates; zero A[i][r] only after all rows updated",
+  "reported_to": "qd-pod6",
+  "status": "fixed in v1.0.1; regression matrices + exhaustive 3x3 selftest added by lead",
+  "title": "v1.0.0 symmetric_psd_evidence accepted non-PSD matrices (row mutation inside Schur update loop)",
+  "v1_0_0_result": "PSD (pivots 2, 3/2; zero pivot index 2)",
+  "v1_0_1_result": "non-PSD (negative diagonal -2/3 at index 2)"
+ },
+ "deliverables": {
+  "adversarial_fixtures": [
+   "reference/adversarial/psd_oracle_bug_bogus_exclusion.json",
+   "reference/adversarial/nonpsd_2x2_rejected.json",
+   "reference/adversarial/zero_objective_rejected.json",
+   "reference/adversarial/metadata_float_accepted_by_v1_0_0.json"
+  ],
+  "builders": [
+   "reference/build_reference_examples.py",
+   "reference/check_reference.py"
+  ],
+  "evidence": [
+   "evidence/schema_v1_0_1.json",
+   "evidence/selftest_v1_0_1.json",
+   "evidence/reference_checks.json",
+   "evidence/verifier_v1_0_1_examples.json",
+   "evidence/psd_fuzz_check_v1_0_1.json",
+   "evidence/psd_v1_0_0_oracle_repro.json",
+   "evidence/edge_probe.json",
+   "evidence/final_identity.json"
+  ],
+  "prototypes": [
+   "prototype/exact_psd_reference.py",
+   "prototype/psd_fuzz_check.py",
+   "prototype/edge_probe.py",
+   "prototype/psd_oracle_v1_0_0_repro.py"
+  ],
+  "readme": "README.md",
+  "reference_examples": [
+   "reference/exclusion_reference.json",
+   "reference/feasibility_primal_reference.json",
+   "reference/feasibility_primal_zero_map_edge.json",
+   "reference/objective_gap_reference.json"
+  ],
+  "spec": "SPEC.md"
+ },
+ "file_sha256": {
+  "README.md": "78d865754cbe78493b2f431b157a3f5e7e948e69a6e1c8ec879c9d7ae6321785",
+  "SPEC.md": "af9b6284a06321c421d2c424ad89c6d8156e94dfca3fd72ddab1bb5116381c46",
+  "evidence/edge_probe.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "evidence/edge_probe.json": "4d58750290942839436a4f242e08a7e621d41cd0fc55caed0a0a118e87dfa675",
+  "evidence/final_identity.json": "f4ab52d9255af2523b7d261215b547f225cc0b689918489ce59dd4476f9eef77",
+  "evidence/psd_fuzz_check_v1_0_1.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "evidence/psd_fuzz_check_v1_0_1.json": "fcdccfc9a810fe29589d6369cc028d2acf61db81e646d1e981ad8cf01ec113b1",
+  "evidence/psd_v1_0_0_oracle_repro.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "evidence/psd_v1_0_0_oracle_repro.json": "b1a81eda285b3e1d2a62c7c6c49f4124a84af453d3f27093a77c18f787279f56",
+  "evidence/reference_checks.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "evidence/reference_checks.json": "55cef3c09795429650c488528a21cb2a20e265eb5c6e7598769d84c7316bacdb",
+  "evidence/schema_v1_0_1.json": "eceefd8cfc20341e3b1f5dd7c983c7c878c8e5fd883b6e280c0295a92eace5d0",
+  "evidence/selftest_v1_0_1.json": "b3d41698d1c7734e790afbb5b7a35a853ba229a816afb61d9cdff8d39b5e0d43",
+  "evidence/verifier_v1_0_1_examples.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "evidence/verifier_v1_0_1_examples.json": "f2ad6ac31df5452969fbcf58ec0180c2d46be8873abdd7d51e0bff5cb4cf90d9",
+  "prototype/edge_probe.py": "e9164e653615e80f93e92254129c47294ca3ccac023681e9516aeb73f42a5186",
+  "prototype/exact_psd_reference.py": "55d31f772f563973bb455fb8e0444321ca82e5accd60f33523d078e24024d07a",
+  "prototype/psd_fuzz_check.py": "f61effc3980c410407a676f521d51dd2d861b9442b71985ceb4b17ad16749c23",
+  "prototype/psd_oracle_v1_0_0_repro.py": "cff704f5c9b5dbec48330070e02e82d1e58579d07a59525bf1817463824b0fd7",
+  "reference/INDEX.json": "4d1d21744648ec6f34c348340e554c16f131fab00e7104b63e656a25304f2d89",
+  "reference/adversarial/metadata_float_accepted_by_v1_0_0.json": "2bd0f655fb3f25647c39809ed36d4553ed5e0123f22588689fa501b0027044af",
+  "reference/adversarial/nonpsd_2x2_rejected.json": "8ee75682e886738818199893dd54969fdba993b6e98c4636bb29828a0aa7aefa",
+  "reference/adversarial/psd_oracle_bug_bogus_exclusion.json": "798e1d5276f439248af8f65a4573e0663da37a4859afe502d65a2ca3b0453dbf",
+  "reference/adversarial/zero_objective_rejected.json": "55c9aafe427d6e3cba5456339d7fe76184fe03a110445b89d89d963e1cd320ab",
+  "reference/build_reference_examples.py": "266897a1cf57dadb6ada17f9067bbf484b06605e27350cac6ce1c9d36876d771",
+  "reference/check_reference.py": "2ea8ef93cb17902d884018fe1348d839836b4ec6adbce2278f39ea7323f0633f",
+  "reference/exclusion_reference.json": "40999bf8644398996f8e08309603e0cc990298d3227caf8e7c55b85f15b32e25",
+  "reference/feasibility_primal_reference.json": "77cb2cfdefa48e23cce97089cecbeefc057791b2076f040d55ca8822db078f8d",
+  "reference/feasibility_primal_zero_map_edge.json": "3e14c4c447370769b79c398254917b0b8f9919825659d91e53463818574fcb7f",
+  "reference/objective_gap_reference.json": "5b16aabb8eeb8c58487a11c69009b160f2220d00761ae9ba30bd5f693b27d193",
+  "reference/systems/qd-p6-w07-ADVERSARIAL-nonpsd-2x2.system.json": "6ded04b613433cc3fa2d970813926b1458b69993b8a9cd813610c4a4802a1886",
+  "reference/systems/qd-p6-w07-ADVERSARIAL-psd-oracle-bug.system.json": "08b4aef602e5acaf7c411694dd492eef70aaea79b5d7bdf26432a31e8973877a",
+  "reference/systems/qd-p6-w07-ADVERSARIAL-zero-objective.system.json": "f4e683be8ec1626aa9ac4e152a4639c73ffe66bae3637cf13f0f8e5c87e26d37",
+  "reference/systems/qd-p6-w07-META-float-in-unused-metadata.system.json": "f5f441c1cd7a60f1db0907c2ed7b3e0e2c4d63c841fac32a219c2f012c268f0d",
+  "reference/systems/qd-p6-w07-reference-exclusion.system.json": "f5f441c1cd7a60f1db0907c2ed7b3e0e2c4d63c841fac32a219c2f012c268f0d",
+  "reference/systems/qd-p6-w07-reference-objective-gap.system.json": "f0e55f3e3b057b540fe33d006eafa47e47bf9b0a40d03230b9337e6671d776e7",
+  "reference/systems/qd-p6-w07-reference-primal-feasible-zero-map.system.json": "c9f41ae60a3d6e038286e897e8de38794c1317643555711fdfe15d02b4bfe268",
+  "reference/systems/qd-p6-w07-reference-primal-feasible.system.json": "c9f41ae60a3d6e038286e897e8de38794c1317643555711fdfe15d02b4bfe268"
+ },
+ "files": [
+  "README.md",
+  "SPEC.md",
+  "evidence/edge_probe.err",
+  "evidence/edge_probe.json",
+  "evidence/final_identity.json",
+  "evidence/psd_fuzz_check_v1_0_1.err",
+  "evidence/psd_fuzz_check_v1_0_1.json",
+  "evidence/psd_v1_0_0_oracle_repro.err",
+  "evidence/psd_v1_0_0_oracle_repro.json",
+  "evidence/reference_checks.err",
+  "evidence/reference_checks.json",
+  "evidence/schema_v1_0_1.json",
+  "evidence/selftest_v1_0_1.json",
+  "evidence/verifier_v1_0_1_examples.err",
+  "evidence/verifier_v1_0_1_examples.json",
+  "prototype/edge_probe.py",
+  "prototype/exact_psd_reference.py",
+  "prototype/psd_fuzz_check.py",
+  "prototype/psd_oracle_v1_0_0_repro.py",
+  "reference/INDEX.json",
+  "reference/adversarial/metadata_float_accepted_by_v1_0_0.json",
+  "reference/adversarial/nonpsd_2x2_rejected.json",
+  "reference/adversarial/psd_oracle_bug_bogus_exclusion.json",
+  "reference/adversarial/zero_objective_rejected.json",
+  "reference/build_reference_examples.py",
+  "reference/check_reference.py",
+  "reference/exclusion_reference.json",
+  "reference/feasibility_primal_reference.json",
+  "reference/feasibility_primal_zero_map_edge.json",
+  "reference/objective_gap_reference.json",
+  "reference/systems/qd-p6-w07-ADVERSARIAL-nonpsd-2x2.system.json",
+  "reference/systems/qd-p6-w07-ADVERSARIAL-psd-oracle-bug.system.json",
+  "reference/systems/qd-p6-w07-ADVERSARIAL-zero-objective.system.json",
+  "reference/systems/qd-p6-w07-META-float-in-unused-metadata.system.json",
+  "reference/systems/qd-p6-w07-reference-exclusion.system.json",
+  "reference/systems/qd-p6-w07-reference-objective-gap.system.json",
+  "reference/systems/qd-p6-w07-reference-primal-feasible-zero-map.system.json",
+  "reference/systems/qd-p6-w07-reference-primal-feasible.system.json"
+ ],
+ "hygiene": {
+  "git_used": false,
+  "installs": false,
+  "modified_checks": false,
+  "pycache_present": false,
+  "writes_only_in_agent_dir": true
+ },
+ "key_results": {
+  "exclusion_reference": {
+   "S_M": "[[1/4,-1/2],[-1/2,1]]",
+   "S_s": "5/4",
+   "dual_objective": "-1/4",
+   "margin": "1/4",
+   "reduced_y": [
+    "1/8",
+    "-1/2"
+   ],
+   "y_full": [
+    "5/8",
+    "-3/8",
+    "-1"
+   ]
+  },
+  "objective_gap_reference": {
+   "beta_dual": "2",
+   "dual_objective": "-1/2",
+   "exact_gap": "1/2",
+   "margin": "1/2",
+   "toy": "max x on [0,2], T=5/2"
+  },
+  "psd_fuzz": {
+   "exhaustive_3x3_mismatches": 0,
+   "exhaustive_3x3_total": 729,
+   "random_4x4_mismatches": 0,
+   "random_4x4_total": 600
+  },
+  "reference_fixtures": {
+   "adversarial/metadata_float_accepted_by_v1_0_0.json": {
+    "accepted": true,
+    "matches_expected": true,
+    "ok": true
+   },
+   "adversarial/nonpsd_2x2_rejected.json": {
+    "accepted": false,
+    "matches_expected": true,
+    "ok": false
+   },
+   "adversarial/psd_oracle_bug_bogus_exclusion.json": {
+    "accepted": false,
+    "matches_expected": true,
+    "ok": false
+   },
+   "adversarial/zero_objective_rejected.json": {
+    "accepted": false,
+    "matches_expected": true,
+    "ok": false
+   },
+   "exclusion_reference.json": {
+    "accepted": true,
+    "matches_expected": true,
+    "ok": true
+   },
+   "feasibility_primal_reference.json": {
+    "accepted": true,
+    "matches_expected": true,
+    "ok": true
+   },
+   "feasibility_primal_zero_map_edge.json": {
+    "accepted": true,
+    "matches_expected": true,
+    "ok": true
+   },
+   "objective_gap_reference.json": {
+    "accepted": true,
+    "matches_expected": true,
+    "ok": true
+   }
+  },
+  "reference_hashes_all_reproduced": true,
+  "selftest_evidence": {
+   "exhaustive_3x3_mismatches": 0,
+   "exhaustive_3x3_total": 729,
+   "ok": true,
+   "passed": 47,
+   "total": 47
+  },
+  "v1_0_0_oracle_repro": {
+   "accepted": true,
+   "bogus_manifest_accepted_with_v1_0_0_oracle": true,
+   "dual_objective": "-1",
+   "ok": true,
+   "v1_0_1_rejects": true
+  }
+ },
+ "pod": "pod6_audit",
+ "remaining_gaps": [
+  {
+   "id": "G1",
+   "recommendation": "Pod-6 SYNC audit must pin the builder script SHA-256, regenerate the C7xC7 degree-4 clique-localizer system, compare system_sha256/blocks_sha256/equations_sha256, and log model_binding_verified; consider mandatory model section + verifier gate in v1.1+.",
+   "severity": "semantic (not soundness of algebra)",
+   "summary": "No model binding: accepted=true proves infeasibility of the manifest-supplied system only; no graph/level/NPA/localizer checks; target/source optional/unvalidated; hashes are self-hashes."
+  },
+  {
+   "id": "G2",
+   "recommendation": "Sound as-is (proof is on full system); document scope or add reduced-level Farkas check + checked reduction identity.",
+   "severity": "provenance",
+   "summary": "reduced_system is parsed+hash-checked but never used; map/reduced_y enter only via y_full=map@reduced_y; symmetry reduction itself is not verified."
+  },
+  {
+   "id": "G3",
+   "recommendation": "Reject JSON floats globally or reword schema flag.",
+   "severity": "minor",
+   "summary": "Float tokens in unused metadata (target, extra keys) are accepted though parsed certificate data rejects floats; no_floats_in_certificate literally applies only to parsed data."
+  },
+  {
+   "id": "G4",
+   "recommendation": "Use sparse encoding for full system; psd_factors are additional evidence (elimination still runs).",
+   "severity": "performance",
+   "summary": "v1.0.1 added optional sparse symmetric coefficient encoding; PSD elimination remains dense O(n^3) Fractions."
+  },
+  {
+   "id": "G5",
+   "recommendation": "Fix docstring; consider optional reconstruction for primal-only manifests.",
+   "severity": "doc",
+   "summary": "Module docstring still says 1.0.0 while VERSION/--schema report 1.0.1; reconstruction mandatory even for feasibility_primal (workaround reduced_y=[], map=[[],...] verified accepted)."
+  },
+  {
+   "id": "G6",
+   "recommendation": "Emit normalized rationals + fixed encoding; document encoding pattern; consider first-class objective section.",
+   "severity": "doc",
+   "summary": "Canonical hashes sensitive to rational-string spelling ('1/2' vs '2/4') and dense-vs-sparse encoding; L,D factor requires full dense n x n L; objective-bound semantics not first-class (producer-side threshold-slack encoding)."
+  }
+ ],
+ "reproduce": {
+  "commands": [
+   "checks/verify_rational_farkas.py --selftest",
+   "reference/build_reference_examples.py",
+   "reference/check_reference.py",
+   "prototype/psd_fuzz_check.py",
+   "prototype/edge_probe.py",
+   "prototype/psd_oracle_v1_0_0_repro.py"
+  ],
+  "env": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error"
+ },
+ "seat": 7,
+ "status": "complete",
+ "task": "Rational Farkas manifest spec + mathematics + prototype + reference example + adversarial mathematical review of checks/verify_rational_farkas.py; align to implemented interface.",
+ "tree": "tree-a7e8c2de89848c9d",
+ "verifier_under_review": {
+  "path": "checks/verify_rational_farkas.py",
+  "selftest": "47/47 manifest/parser cases; exhaustive 3x3 PSD 729/729; rational parser + PSD unit tests ok",
+  "sha256": "37bf62ac72620182d21b461e46c71d8061b3ae007230a9720698d8e554d72232",
+  "version": "1.0.1"
+ }
+}

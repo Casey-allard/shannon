@@ -1,0 +1,80 @@
+{
+  "crosscheck_of_same_pod_outputs": "qd-p4-w14 independent verification seat",
+  "my_independent_values": {
+    "theta_C7": 3.317667207394094,
+    "theta_C7_exact_K": "-11 + 4 t + 6 t^2, t=2cos(2pi/7)",
+    "theta_C7_squared": 11.006915699018139,
+    "theta_C7_cubed": 36.51728326918351,
+    "theta_C7_cubed_exact_K": "-1519 + 392 t + 686 t^2",
+    "theta_prime_C7": 3.317667207394095,
+    "theta_prime_C7_squared": 11.006915699018135,
+    "theta_prime_C7_cubed": 36.517283269183764,
+    "theta_prime_C7_quartic": 121.15219320529174,
+    "theta_C7_quartic": 121.15219320529157,
+    "theta_C7_cubed_closed_form_float": 36.517283269183725,
+    "note": "theta'(C7^3)=theta(C7^3)=theta(C7)^3 exactly over K, proved by exact primal X_1^{tensor 3} and exact LP dual on 9 orbits."
+  },
+  "crosscheck_lead_qd_pod4": {
+    "source": "../qd-pod4/lead_theta_prime_output.json",
+    "lead_values": {
+      "C7_d1_theta": 3.3176672073940945,
+      "C7_d1_thetap": 3.3176672073940945,
+      "C7_d2_theta": 11.006915699018121,
+      "C7_d2_thetap": 11.006915699018133,
+      "C7_d3_theta": 36.51728326918404,
+      "C7_d3_thetap": 36.517283269184155
+    },
+    "agreement": "all |diff| <= 4.0e-13 vs my full-orbit HiGHS LP and exact value; lead used translation-only 158-variable reduction, I used 16-variable B_3-orbit reduction; max reduction disagreement 3.91e-13"
+  },
+  "crosscheck_w10": {
+    "source": "../qd-p4-w10/outputs/main_results.json",
+    "w10_key_values": {
+      "theta_C7_closed_form": 3.317667207394096,
+      "theta_C7_squared": 11.006915699018139,
+      "theta_C7_cubed": 36.51728326918374,
+      "brief_quoted_theta_cubed_36.517666": 36.517666
+    },
+    "agreement": "consistent with exact theta(C7)^3; w10 correctly flags the brief's 36.517666 as not equal to theta(C7)^3 (difference 3.827e-4); my exact value K(-1519,392,686) evaluates to 36.5172832691837"
+  },
+  "crosscheck_w12": {
+    "source": "../qd-p4-w12/out/level1_check.json",
+    "w12_level1_theta_prime_C7_pow3": 36.517283269183665,
+    "w12_diff_vs_theta_cubed": -7.815970093361102e-14,
+    "agreement": "consistent with my exact certificate",
+    "w12_own_lasserre2_C7_cubed_run": {
+      "source": "../qd-p4-w12/out/las2_run.log",
+      "last_iteration_logged": 100,
+      "primal_P": 34.235,
+      "dual_D": 33.85262,
+      "status": "UNCONVERGED / NOT CERTIFIED by finalize; gap 0.382; not used as a value"
+    },
+    "prior_stage41_lasserre2_quoted_by_w12": {
+      "source_in_w12": "../qd-p4-w12/out/comparison.json -> prior_stage41_C7_Las2_pos",
+      "C7_pow3": {"LB_strict": 33.96868130628979, "UB_trace": 34.02902673386468,
+                   "UB_l1": 34.029677281643636, "raw_P": 34.03765852305249,
+                   "raw_D": 34.02898261958382, "min_eig_lb": 5.104194119879406e-07},
+      "C7_pow2": {"LB_strict": 10.001019581725018, "UB_trace": 10.01097889751517,
+                   "raw_P": 10.013421829103505, "raw_D": 10.010978331053462,
+                   "min_eig_lb": 2.673864855821575e-07},
+      "status": "quoted prior-campaign numbers; NOT independently re-solved by qd-p4-w14; treated as cross-check only"
+    }
+  },
+  "crosscheck_w11": {
+    "source": "../qd-p4-w11/outputs/key_numbers.json, d1_clarabel.json, d1_scs.json, d1_dual_check.json, d2_clarabel.log, d3_stats.json",
+    "d1_lasserre2_CLARABEL": 3.000000015636719,
+    "d1_lasserre2_closed_form_reference": 3.0,
+    "d1_lasserre2_SCS": 3.0000016909087153,
+    "d2_clarabel": "failed with UserWarning 'Solution may be inaccurate' in log d2_clarabel.log; no certified value",
+    "d3_stats": {"nvars": 22671, "K": 20, "nd": 158, "sizes": {"1": 1, "2": 16, "3": 406, "4": 22248}},
+    "status": "d1 value ~3 consistent with alpha(C7)=3; no certified d2/d3 Lasserre-2 value delivered by finalize"
+  },
+  "crosscheck_w15_counts": {
+    "source": "../qd-p4-w15/outputs/counts.json",
+    "n_anchored_indep_4sets": 4060876,
+    "n3_anchored_triple_H0_orbits": 86342,
+    "n4_full_Gamma_orbits_indep_4sets": 21,
+    "n4_anchored_H0_orbits": 86342,
+    "discrepancy_note": "w11/w12 report k4=22248 'independent 4-subset orbit' variables while w15 reports 21 full-Gamma orbits of independent 4-subsets (and 86342 anchored H0-orbits). These are different quotient objects; the Lasserre variable/orbit model of w11/w12 was NOT independently reconciled by this seat. Do not cite w11/w12 k4 counts as certified."
+  },
+  "conclusion": "All available theta/theta' same-pod numerical values agree with my independent exact certificate. No certified (converged, dual-feasible, rational/interval-checked) Lasserre level-2 value for C7^3 existed at finalize time; the only C7^3 level-2 numbers available are unconverged in-pod trajectories and prior-stage41 quotations."
+}

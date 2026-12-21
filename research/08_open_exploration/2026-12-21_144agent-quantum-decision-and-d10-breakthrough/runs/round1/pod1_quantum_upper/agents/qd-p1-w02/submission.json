@@ -1,0 +1,49 @@
+{
+  "agent": "qd-p1-w02",
+  "pod": "pod1_quantum_upper",
+  "tree": "tree-a7e8c2de89848c9d",
+  "shared_task": "task-35",
+  "campaign": "2026-12-21_144agent-quantum-decision-and-d10-breakthrough",
+  "assignment": "Analyze the claimed S11 measurement-permutation symmetry in the m=11 degree-4 localizer/NPA model: (a) whether S11 is an automorphism of the feasibility constraint set for a fixed 11-site configuration; (b) true subgroup of S11 and whether full S11 applies only after averaging (weaken or preserve bound); (c) isotypic/orbit decomposition of the moment/localizer variable space; (d) exact invariant-subspace dimension and interaction with Aut(C7^2). Deliver s11_analysis.json, S11_REPORT.md, README.md, submission.json, scripts, captured outputs.",
+  "claim": "Message-permutation reading: S11 acting on the 11 message labels i of the m=11 NPA/clique-localizer model (sites (i,u), u in Z7^2) is an exact automorphism of the feasibility constraint set and degree-4 tracial moment/localizer cone; the true symmetry group is S11 x Aut(C7^2) (order 11!*392 = 15,647,385,600), with representative-localizer stabilizer H0 = S10 x D4(Q0) (order 10!*8 = 29,030,400). Verified bijections: 539 sites, 539 message-clique pairs, 48,510 ordered zero-product relations and all constraint families. Averaging over S11 is exact for feasibility/infeasibility and invariant objectives. Fixed-11-vertex-site reading: arbitrary S11 is NOT a symmetry; the true subgroup is the confusability-pattern automorphism group Aut_pattern <= S11. Explicit counterexample C1: CONF(v1,v10)=True, CONF(v0,v10)=False, so transposition (0 1) maps zero-product pair (1,10) to non-relation (0,10). Computed pattern stabilizer orders: C1 12, C2 4, C3 1 (trivial), C4/C5 degenerate 11! only when all pairs confusable (multisets supported in one 2x2 clique). For 11 distinct vertices full S11 is impossible because max clique=4 and alpha(C7^2)=10. Invariant dimensions: raw S11xAut tracial moment orbits 1,17,371,33784 (total 34,173); 31,809 free symmetric parameters after prior exact sum-rule ranks (0,1,23,2340); S11-invariant dims of unreduced V_k: 49,2205,138425,12914293 (total 13,054,972); localizer W=540 with S11 decomposition triv^50 + std^49; H0 plain blocks [21,10,6,3,12,6,12,6,24,12] and doubled K master blocks [42,20,12,6,24,12,24,12,48,24]; K-lift 4957 = 392 old + 20 X + 1463 E + 3082 T independently verified (E zero 162, T zero 84 complex orbits; 1625=5*325 H0 orbits on ordered site pairs at m=11 since D4(Q0) has 325 orbits on V^2). No SDP solve or alpha* bound claimed.",
+  "status": "proved (exact finite-group computation) + written verdict; no alpha* bound",
+  "scripts": [
+    "scripts/s11_group_analysis.py",
+    "scripts/s11_moment_decomposition.py",
+    "scripts/assemble_s11_analysis.py"
+  ],
+  "outputs": [
+    "outputs/s11_analysis.json",
+    "outputs/graph_group_analysis.json",
+    "outputs/s11_moment_decomposition.json"
+  ],
+  "logs": [
+    "logs/s11_group_analysis.log",
+    "logs/s11_moment_decomposition.log"
+  ],
+  "files": [
+    "README.md",
+    "S11_REPORT.md",
+    "submission.json",
+    "scripts/s11_group_analysis.py",
+    "scripts/s11_moment_decomposition.py",
+    "scripts/assemble_s11_analysis.py",
+    "outputs/s11_analysis.json",
+    "outputs/graph_group_analysis.json",
+    "outputs/s11_moment_decomposition.json",
+    "logs/s11_group_analysis.log",
+    "logs/s11_moment_decomposition.log"
+  ],
+  "falsifier": "Rerun both scripts. Message-S11 verdict fails if the transposition (0 1) or 11-cycle is not a bijection on any of the five constraint families (539 sites, 539 message-clique pairs, 48510 ordered zero-product relations, 11 normalization rows, k=2 zero-product ideal) or if the exact S11 character table fails Schur orthogonality/hook-length checks. Fixed-site verdict fails if an 11-distinct-vertex configuration has constant confusability pattern (impossible with max clique 4 and alpha=10) or if a transposition of equal-confusability sites in C1/C2/C3 is missing from the pattern stabilizer. Wrong orbit counts (expected 1,17,371,33784; shapes (2):10,(1,1):7; (3):109,(2,1):208,(1,1,1):54; (4):3850,(3,1):9856,(2,2):6858,(2,1,1):11485,(1,1,1,1):1735) or wrong K-lift accounting (4957, E zero 162, T zero 84, D4 Q0 325 ordered-pair orbits) falsify the exact computations.",
+  "closed_bucket_check": {
+    "closest_buckets": [20, 25, 26, 27],
+    "why_not_closed": "This is exact symmetry/group-representation analysis of the still-open quantum benchmark alpha*(C7 strong-square) in {10,11}, not a classical Theta(C7) upper-bound engine; no closed Bucket 1-37 mechanism is re-proposed and no corridor movement is claimed."
+  },
+  "evidence": "Independent exact computations: Aut(C7^2) exhaustively enumerated by backtracking = 392 (all are (D14xD14):S2 automorphisms); alpha(C7^2)=10 by bitmask branch-and-bound with verified 10-site witness; 49 maximal K4 cliques, no K5; ordered vertex-pair orbits 10 (3 confusable/7 non-confusable). S11 character table (12 irreps lambda_1>=7, 56 classes) via exact integer Frobenius formula, orthogonality and hook dimensions verified; V_k decompositions and S11xAut orbit counts via Burnside/transfer-matrix computations reproducing prior w03 counts and shapes; S11xAut localizer blocks and H0/D4 block orders; K-lift 4957 accounting; explicit 11-site configs with Aut orders 12,4,1 and failure witness. Captured logs and SHA-256 hashes in outputs/s11_analysis.json.",
+  "verified_by": [
+    "self: internal assertions in s11_group_analysis.py and s11_moment_decomposition.py (automorphism count 392, alpha 10, orthogonality, hook dims, orbit counts 1/17/371/33784 and shapes, block dimension checks, 4957 accounting)",
+    "pending independent lead/auditor review of S11_REPORT.md and outputs/s11_analysis.json"
+  ],
+  "bound_claim": null,
+  "no_overclaim": "No SDP solved, no npa_degree4 manifest, no alpha*(C7^2)<=10 or >=11 claim; status is structural exact computation only."
+}

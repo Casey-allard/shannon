@@ -1,0 +1,2591 @@
+{
+  "cases": [
+    {
+      "category": "positive_control",
+      "description": "Baseline synthetic degree-4 CLARABEL upper manifest with verified PSD receipt.",
+      "id": "pos_001_baseline_upper"
+    },
+    {
+      "category": "positive_control",
+      "description": "Receipt supplies only a non-empty eigenvalues list instead of matrix files.",
+      "id": "pos_002_receipt_eigenvalues_only"
+    },
+    {
+      "category": "positive_control",
+      "description": "Receipt matrix is a .npz with an explicit key; min eigenvalue 2.0 matches.",
+      "id": "pos_003_npz_keyed_matrix"
+    },
+    {
+      "category": "positive_control",
+      "description": "Solver name is case-insensitive: 'clarabel' normalizes to CLARABEL.",
+      "id": "pos_004_solver_lowercase_clarabel"
+    },
+    {
+      "category": "positive_control",
+      "description": "npa_level=4 alias alone satisfies the level-4 checks.",
+      "id": "pos_005_alt_level_key_npa_level"
+    },
+    {
+      "category": "positive_control",
+      "description": "Top-level primal_objective/dual_objective/solver_name/solver_status accepted.",
+      "id": "pos_006_alt_top_level_objectives_solver"
+    },
+    {
+      "category": "positive_control",
+      "description": "Boundary values at tolerance pass: gap 9e-6, residuals 1e-6, psd -1e-7.",
+      "id": "pos_007_boundary_tolerances"
+    },
+    {
+      "category": "positive_control",
+      "description": "claimed_bound >= dual is consistent and accepted.",
+      "id": "pos_008_claimed_bound_consistent"
+    },
+    {
+      "category": "positive_control",
+      "description": "Verifier's alternate definition form: top-level moment_basis+localizers.",
+      "id": "pos_009_alternative_definition_keys"
+    },
+    {
+      "category": "positive_control",
+      "description": "claim_type is stripped/lowercased, so '  UpPeR  ' counts as upper.",
+      "id": "pos_010_claim_type_case_whitespace"
+    },
+    {
+      "category": "positive_control",
+      "description": "psd_min_eigenvalues recursively collects nested numeric lists.",
+      "id": "pos_011_psd_nested_lists"
+    },
+    {
+      "category": "positive_control",
+      "description": "Eigenvalue receipt at the PSD tolerance boundary -1e-7 is accepted.",
+      "id": "pos_012_receipt_eigenvalues_boundary"
+    },
+    {
+      "category": "positive_control",
+      "description": "Pinned verifier treats solver status 'optimal_inaccurate' as decisive.",
+      "id": "pos_013_solver_optimal_inaccurate"
+    },
+    {
+      "category": "positive_control",
+      "description": "Receipt with both a PSD matrix and eigenvalues uses the global minimum 0.5.",
+      "id": "pos_014_receipt_mixed_consistent"
+    },
+    {
+      "category": "positive_control",
+      "description": "Nonzero gap 4e-6 with a consistent claimed gap is accepted.",
+      "id": "pos_015_nonzero_tiny_gap_consistent"
+    },
+    {
+      "category": "claim_type",
+      "description": "claim_type lower passes structural checks but is not accepted (exit 0).",
+      "id": "neg_claim_001_lower"
+    },
+    {
+      "category": "claim_type",
+      "description": "claim_type diagnostic passes structural checks but is not accepted (exit 0).",
+      "id": "neg_claim_002_diagnostic"
+    },
+    {
+      "category": "claim_type",
+      "description": "Unknown claim_type 'certified' fails schema.claim_type.",
+      "id": "neg_claim_003_invalid_string"
+    },
+    {
+      "category": "claim_type",
+      "description": "Missing claim_type and claim defaults to diagnostic, not accepted.",
+      "id": "neg_claim_004_missing_type_and_claim"
+    },
+    {
+      "category": "claim_type",
+      "description": "Empty-string claim_type is not a valid claim type.",
+      "id": "neg_claim_005_empty_string"
+    },
+    {
+      "category": "leniency_probe",
+      "description": "LENIENCY: numeric claim_type=7 is accepted via the '<=' prose fallback.",
+      "id": "len_claim_006_nonstring_type_upper_prose"
+    },
+    {
+      "category": "leniency_probe",
+      "description": "LENIENCY: missing claim_type is accepted via the '<=' prose fallback.",
+      "id": "len_claim_007_missing_type_upper_prose"
+    },
+    {
+      "category": "level",
+      "description": "level=3 fails both level checks.",
+      "id": "neg_level_001_value3"
+    },
+    {
+      "category": "level",
+      "description": "npa_level=5 alias alone fails both level checks.",
+      "id": "neg_level_002_npa_level5_only"
+    },
+    {
+      "category": "level",
+      "description": "JSON true is a bool, not an int, so level=true fails.",
+      "id": "neg_level_003_bool_true"
+    },
+    {
+      "category": "level",
+      "description": "Float 4.0 is not a JSON integer, so it fails.",
+      "id": "neg_level_004_float_4_0"
+    },
+    {
+      "category": "level",
+      "description": "String '4' is not an integer level.",
+      "id": "neg_level_005_string_4"
+    },
+    {
+      "category": "level",
+      "description": "Missing level (and no alias) fails both level checks.",
+      "id": "neg_level_006_missing"
+    },
+    {
+      "category": "level",
+      "description": "definition.moment_degree=3 conflicts with level=4.",
+      "id": "neg_level_007_definition_moment_degree3"
+    },
+    {
+      "category": "level",
+      "description": "degree=2 alias conflicts with level=4.",
+      "id": "neg_level_008_mixed_degree2"
+    },
+    {
+      "category": "level",
+      "description": "definition.npa_degree=5 conflicts with level=4.",
+      "id": "neg_level_009_definition_npa_degree5"
+    },
+    {
+      "category": "level",
+      "description": "definition.level=3 conflicts with top-level level=4.",
+      "id": "neg_level_010_definition_level3"
+    },
+    {
+      "category": "solver",
+      "description": "solver.name=SCS is rejected as non-CLARABEL.",
+      "id": "neg_solver_001_scs_primary"
+    },
+    {
+      "category": "solver",
+      "description": "solver.name=MOSEK is unknown and rejected.",
+      "id": "neg_solver_002_unknown_mosek"
+    },
+    {
+      "category": "solver",
+      "description": "Missing solver object (with decisive top-level status) is rejected.",
+      "id": "neg_solver_003_missing_solver"
+    },
+    {
+      "category": "solver",
+      "description": "Top-level scs_only=true is rejected even with CLARABEL name.",
+      "id": "neg_solver_004_top_scs_only_flag"
+    },
+    {
+      "category": "solver",
+      "description": "Top-level only_scs=true is rejected.",
+      "id": "neg_solver_005_top_only_scs_flag"
+    },
+    {
+      "category": "solver",
+      "description": "Top-level scs_only_claim=true is rejected.",
+      "id": "neg_solver_006_top_scs_only_claim_flag"
+    },
+    {
+      "category": "solver",
+      "description": "solver.scs_only=true is rejected.",
+      "id": "neg_solver_007_nested_scs_only_flag"
+    },
+    {
+      "category": "solver",
+      "description": "solver.only_scs=true is rejected.",
+      "id": "neg_solver_008_nested_only_scs_flag"
+    },
+    {
+      "category": "solver",
+      "description": "Hidden solver.backend=SCS alongside CLARABEL name is rejected.",
+      "id": "neg_solver_009_hidden_backend_scs"
+    },
+    {
+      "category": "solver",
+      "description": "Top-level solvers_used ['CLARABEL','SCS'] exposes a second solver.",
+      "id": "neg_solver_010_solvers_used_list"
+    },
+    {
+      "category": "solver",
+      "description": "solver as a list ['CLARABEL','SCS'] is not CLARABEL-only.",
+      "id": "neg_solver_011_solver_list_with_scs"
+    },
+    {
+      "category": "solver",
+      "description": "Solver status missing entirely -> non-decisive.",
+      "id": "neg_solver_012_status_missing"
+    },
+    {
+      "category": "solver",
+      "description": "Solver status max_iter is non-decisive.",
+      "id": "neg_solver_013_status_max_iter"
+    },
+    {
+      "category": "solver",
+      "description": "Solver status feasible is not in the decisive status set.",
+      "id": "neg_solver_014_status_feasible"
+    },
+    {
+      "category": "solver",
+      "description": "Nested solver.status=infeasible overrides top-level solver_status=optimal.",
+      "id": "neg_solver_015_nested_bad_overrides_top_good"
+    },
+    {
+      "category": "solver",
+      "description": "Top-level solver_status=infeasible is non-decisive when nested status absent.",
+      "id": "neg_solver_016_top_status_bad"
+    },
+    {
+      "category": "solver",
+      "description": "solver_name=SCS alongside solver.name=CLARABEL is not CLARABEL-only.",
+      "id": "neg_solver_017_second_solver_name_scs"
+    },
+    {
+      "category": "leniency_probe",
+      "description": "LENIENCY: prose claim 'SCS-only ...' is ignored when structured solver is CLARABEL.",
+      "id": "len_solver_018_prose_scs_only_ignored"
+    },
+    {
+      "category": "dual_receipt",
+      "description": "dual_receipt=null is rejected for an upper claim.",
+      "id": "neg_receipt_001_null"
+    },
+    {
+      "category": "dual_receipt",
+      "description": "Missing dual_receipt key is rejected for an upper claim.",
+      "id": "neg_receipt_002_absent_key"
+    },
+    {
+      "category": "dual_receipt",
+      "description": "dual_receipt as a list is not an object and is rejected.",
+      "id": "neg_receipt_003_wrong_type_list"
+    },
+    {
+      "category": "dual_receipt",
+      "description": "Empty dual_receipt lacks eigenvalue data.",
+      "id": "neg_receipt_004_empty_object"
+    },
+    {
+      "category": "dual_receipt",
+      "description": "Receipt with threshold/margin/dual claim but no matrices/eigenvalues.",
+      "id": "neg_receipt_005_claims_without_eig_data"
+    },
+    {
+      "category": "dual_receipt",
+      "description": "Receipt.matrices as an object fails list check and yields no eigenvalue data.",
+      "id": "neg_receipt_006_matrices_not_list"
+    },
+    {
+      "category": "dual_receipt",
+      "description": "Empty eigenvalues list is invalid and provides no data.",
+      "id": "neg_receipt_007_eigenvalues_empty"
+    },
+    {
+      "category": "dual_receipt",
+      "description": "Scalar eigenvalues value is not a non-empty list.",
+      "id": "neg_receipt_008_eigenvalues_scalar"
+    },
+    {
+      "category": "dual_receipt",
+      "description": "Eigenvalues list containing a non-numeric entry fails numeric check.",
+      "id": "neg_receipt_009_eigenvalues_with_nonnumeric"
+    },
+    {
+      "category": "dual_receipt",
+      "description": "Eigenvalues list with -0.5 is not PSD even if claimed min matches.",
+      "id": "neg_receipt_010_eigenvalues_negative"
+    },
+    {
+      "category": "dual_receipt",
+      "description": "Eigenvalue -1.1e-7 is below -1e-7 tolerance.",
+      "id": "neg_receipt_011_eigenvalues_just_below_tol"
+    },
+    {
+      "category": "dual_receipt",
+      "description": "claimed_min_eigenvalue 0.5 does not match computed min 1.0.",
+      "id": "neg_receipt_012_claimed_min_mismatch"
+    },
+    {
+      "category": "dual_receipt",
+      "description": "Non-numeric claimed_min_eigenvalue fails the match check.",
+      "id": "neg_receipt_013_claimed_min_non_numeric"
+    },
+    {
+      "category": "dual_receipt",
+      "description": "claimed_dual_objective 9.5 disagrees with objectives.dual 10.0.",
+      "id": "neg_receipt_014_claimed_dual_mismatch"
+    },
+    {
+      "category": "dual_receipt",
+      "description": "Non-numeric claimed_dual_objective fails the match check.",
+      "id": "neg_receipt_015_claimed_dual_non_numeric"
+    },
+    {
+      "category": "dual_receipt",
+      "description": "Threshold 10.0 equals the dual objective -> zero margin fails.",
+      "id": "neg_receipt_016_threshold_below_dual"
+    },
+    {
+      "category": "dual_receipt",
+      "description": "Threshold 10.0000005 yields margin 5e-7 < 1e-6.",
+      "id": "neg_receipt_017_margin_below_1e-6"
+    },
+    {
+      "category": "dual_receipt",
+      "description": "String threshold '11.0' is not numeric; threshold checks fail.",
+      "id": "neg_receipt_018_threshold_non_numeric"
+    },
+    {
+      "category": "dual_receipt",
+      "description": "Boolean threshold true is not a finite number.",
+      "id": "neg_receipt_019_threshold_bool"
+    },
+    {
+      "category": "dual_receipt",
+      "description": "claimed margin 0.999 disagrees with computed margin 1.0.",
+      "id": "neg_receipt_020_margin_claim_mismatch"
+    },
+    {
+      "category": "dual_receipt",
+      "description": "Non-numeric margin claim fails the match check.",
+      "id": "neg_receipt_021_margin_claim_non_numeric"
+    },
+    {
+      "category": "dual_receipt",
+      "description": "claimed_bound 9.5 is below the verified dual objective 10.0.",
+      "id": "neg_receipt_022_claimed_bound_inconsistent"
+    },
+    {
+      "category": "dual_receipt",
+      "description": "Non-numeric claimed_bound fails consistency check.",
+      "id": "neg_receipt_023_claimed_bound_non_numeric"
+    },
+    {
+      "category": "dual_receipt",
+      "description": "Matrix min 1.0 plus eigenvalues min 0.5 -> computed 0.5; claim 1.0 fails.",
+      "id": "neg_receipt_024_mixed_min_mismatch"
+    },
+    {
+      "category": "leniency_probe",
+      "description": "LENIENCY: omitted receipt threshold and obj threshold defaults to 11.0 -> accepted.",
+      "id": "len_receipt_025_threshold_omitted_defaults_11"
+    },
+    {
+      "category": "objectives",
+      "description": "objectives.primal missing fails objectives.primal.",
+      "id": "neg_obj_001_primal_missing"
+    },
+    {
+      "category": "objectives",
+      "description": "objectives.dual missing also breaks the receipt dual-objective comparison.",
+      "id": "neg_obj_002_dual_missing"
+    },
+    {
+      "category": "objectives",
+      "description": "String primal '10.0' is not a finite number.",
+      "id": "neg_obj_003_primal_string"
+    },
+    {
+      "category": "objectives",
+      "description": "Boolean dual true is not a finite number.",
+      "id": "neg_obj_004_dual_bool"
+    },
+    {
+      "category": "objectives",
+      "description": "Both objectives as strings fail primal, dual and receipt comparison.",
+      "id": "neg_obj_005_both_non_numeric"
+    },
+    {
+      "category": "objectives",
+      "description": "primal 10.0 vs dual 10.01 has abs gap 0.01 > tolerance.",
+      "id": "neg_obj_006_actual_gap_too_large"
+    },
+    {
+      "category": "objectives",
+      "description": "Actual gap 4e-6 but claimed primal_dual_gap 1e-6 is too small/inconsistent.",
+      "id": "neg_obj_007_claimed_gap_too_small"
+    },
+    {
+      "category": "objectives",
+      "description": "Actual gap 0 but claimed primal_dual_gap 0.01 is inconsistent.",
+      "id": "neg_obj_008_claimed_gap_mismatch_zero_actual"
+    },
+    {
+      "category": "objectives",
+      "description": "Alternative objectives.gap field 0.25 disagrees with actual gap 0.",
+      "id": "neg_obj_009_gap_alias_mismatch"
+    },
+    {
+      "category": "leniency_probe",
+      "description": "LENIENCY: non-numeric objectives.primal_dual_gap='tiny' is silently ignored.",
+      "id": "len_obj_010_claimed_gap_non_numeric_ignored"
+    },
+    {
+      "category": "residuals",
+      "description": "primal residual 1.1e-6 exceeds 1e-6.",
+      "id": "neg_res_001_primal_gt_tol"
+    },
+    {
+      "category": "residuals",
+      "description": "dual residual 2e-6 exceeds 1e-6.",
+      "id": "neg_res_002_dual_gt_tol"
+    },
+    {
+      "category": "residuals",
+      "description": "Negative primal residual -1e-12 is not allowed.",
+      "id": "neg_res_003_negative_primal"
+    },
+    {
+      "category": "residuals",
+      "description": "Negative dual residual -1e-9 is not allowed.",
+      "id": "neg_res_004_negative_dual"
+    },
+    {
+      "category": "residuals",
+      "description": "String primal residual fails numeric, presence and bounded checks.",
+      "id": "neg_res_005_nonnumeric_string"
+    },
+    {
+      "category": "residuals",
+      "description": "Only a primal residual is provided; both sides are required.",
+      "id": "neg_res_006_missing_dual"
+    },
+    {
+      "category": "residuals",
+      "description": "Empty residuals object has no primal/dual entries.",
+      "id": "neg_res_007_empty_object"
+    },
+    {
+      "category": "residuals",
+      "description": "Missing residuals key and no top-level residual aliases.",
+      "id": "neg_res_008_key_missing"
+    },
+    {
+      "category": "residuals",
+      "description": "Boolean primal residual is non-numeric.",
+      "id": "neg_res_009_bool_primal"
+    },
+    {
+      "category": "residuals",
+      "description": "Nested string leaf residuals.dual.extra is non-numeric.",
+      "id": "neg_res_010_nested_nonnumeric"
+    },
+    {
+      "category": "residuals",
+      "description": "Top-level max_residual 2e-6 is collected and exceeds tolerance.",
+      "id": "neg_res_011_top_max_gt_tol"
+    },
+    {
+      "category": "residuals",
+      "description": "Only top-level primal_residual alias (no dual alias) fails presence.",
+      "id": "neg_res_012_top_primal_only"
+    },
+    {
+      "category": "leniency_probe",
+      "description": "LENIENCY: missing residuals object accepted via top-level primal/dual_residual aliases.",
+      "id": "len_res_013_top_level_aliases_only"
+    },
+    {
+      "category": "residuals",
+      "description": "JSON NaN in residuals is rejected by the strict parser.",
+      "id": "neg_res_014_nan_raw_json"
+    },
+    {
+      "category": "residuals",
+      "description": "JSON Infinity in residuals is rejected by the strict parser.",
+      "id": "neg_res_015_infinity_raw_json"
+    },
+    {
+      "category": "residuals",
+      "description": "JSON float overflow 1e999 is rejected as non-finite during parsing.",
+      "id": "neg_res_016_overflow_1e999_raw"
+    },
+    {
+      "category": "psd_min_eigenvalues",
+      "description": "moment minimum -2e-7 is below -1e-7.",
+      "id": "neg_psd_001_below_tol"
+    },
+    {
+      "category": "psd_min_eigenvalues",
+      "description": "moment minimum -1.1e-7 is just below tolerance.",
+      "id": "neg_psd_002_just_below_tol"
+    },
+    {
+      "category": "psd_min_eigenvalues",
+      "description": "Empty psd_min_eigenvalues object is rejected.",
+      "id": "neg_psd_003_empty_object"
+    },
+    {
+      "category": "psd_min_eigenvalues",
+      "description": "Missing psd_min_eigenvalues key is rejected.",
+      "id": "neg_psd_004_missing_key"
+    },
+    {
+      "category": "psd_min_eigenvalues",
+      "description": "String value in psd object fails entries_numeric (other entry bounds pass).",
+      "id": "neg_psd_005_string_with_valid_other"
+    },
+    {
+      "category": "psd_min_eigenvalues",
+      "description": "All psd values non-numeric fails entries_numeric and bounded.",
+      "id": "neg_psd_006_all_non_numeric"
+    },
+    {
+      "category": "psd_min_eigenvalues",
+      "description": "Boolean psd minimum is non-numeric and leaves no valid entries.",
+      "id": "neg_psd_007_bool"
+    },
+    {
+      "category": "psd_min_eigenvalues",
+      "description": "A bare numeric list is not the required name->eigenvalue object.",
+      "id": "neg_psd_008_list_only"
+    },
+    {
+      "category": "psd_min_eigenvalues",
+      "description": "Nested list value -2e-7 is found by recursive collection and fails.",
+      "id": "neg_psd_009_nested_list_below_tol"
+    },
+    {
+      "category": "psd_min_eigenvalues",
+      "description": "JSON NaN in psd_min_eigenvalues is rejected by strict parser.",
+      "id": "neg_psd_010_nan_raw_json"
+    },
+    {
+      "category": "matrix",
+      "description": "Receipt matrix entry without path leaves no verified eigenvalue data.",
+      "id": "neg_mat_001_missing_path"
+    },
+    {
+      "category": "matrix",
+      "description": "Receipt matrix path does not exist.",
+      "id": "neg_mat_002_nonexistent_file"
+    },
+    {
+      "category": "matrix",
+      "description": "Receipt matrix sha256 zeros mismatch.",
+      "id": "neg_mat_003_hash_mismatch"
+    },
+    {
+      "category": "matrix",
+      "description": "Uppercase sha256 hex is not equal to the lowercase actual digest.",
+      "id": "neg_mat_004_hash_uppercase"
+    },
+    {
+      "category": "matrix",
+      "description": "Declared shape [3,3] disagrees with actual [2,2].",
+      "id": "neg_mat_005_wrong_shape_declared"
+    },
+    {
+      "category": "matrix",
+      "description": "Declared shape [2] is not a length-2 pair.",
+      "id": "neg_mat_006_malformed_shape"
+    },
+    {
+      "category": "matrix",
+      "description": "Declared dtype float32 disagrees with actual float64.",
+      "id": "neg_mat_007_wrong_dtype_declared"
+    },
+    {
+      "category": "leniency_probe",
+      "description": "LENIENCY: receipt matrix dtype field omitted is accepted (only checked if present).",
+      "id": "len_mat_008_dtype_omitted"
+    },
+    {
+      "category": "matrix",
+      "description": "Unicode string .npy array fails numeric_dtype and yields no data.",
+      "id": "neg_mat_009_string_array_dtype"
+    },
+    {
+      "category": "matrix",
+      "description": "1-D array fails ndim check before any further matrix checks.",
+      "id": "neg_mat_010_ndim_1d"
+    },
+    {
+      "category": "matrix",
+      "description": "0x2 empty array passes shape/dtype then silently returns no matrix data.",
+      "id": "neg_mat_011_empty_0x2"
+    },
+    {
+      "category": "matrix",
+      "description": "Non-Hermitian array fails hermitian and yields no data.",
+      "id": "neg_mat_012_nonhermitian"
+    },
+    {
+      "category": "matrix",
+      "description": "Matrix .npy containing NaN fails finite and yields no data.",
+      "id": "neg_mat_013_nan_entries"
+    },
+    {
+      "category": "matrix",
+      "description": "diag(1,-1) matrix fails PSD; claimed min -1.0 matches computed -1.0.",
+      "id": "neg_mat_014_nonpsd"
+    },
+    {
+      "category": "matrix",
+      "description": "Entry claims min_eigenvalue 0.5 but computed value is 1.0.",
+      "id": "neg_mat_015_min_eig_claim_mismatch"
+    },
+    {
+      "category": "matrix",
+      "description": "Entry min_eigenvalue string is non-numeric.",
+      "id": "neg_mat_016_min_eig_claim_non_numeric"
+    },
+    {
+      "category": "matrix",
+      "description": "Valid .npy bytes under .txt suffix fail format check.",
+      "id": "neg_mat_017_unsupported_suffix"
+    },
+    {
+      "category": "matrix",
+      "description": "Requested .npz key Y_WRONG is absent.",
+      "id": "neg_mat_018_npz_wrong_key"
+    },
+    {
+      "category": "matrix",
+      "description": "Multi-array .npz without key is ambiguous.",
+      "id": "neg_mat_019_npz_ambiguous_no_key"
+    },
+    {
+      "category": "matrix",
+      "description": ".npz selected dataset is 3-D, failing ndim.",
+      "id": "neg_mat_020_npz_dataset_3d"
+    },
+    {
+      "category": "matrix",
+      "description": "Corrupt .npy header fails load.",
+      "id": "neg_mat_021_corrupt_npy_load"
+    },
+    {
+      "category": "matrix",
+      "description": "Object-dtype .npy requires pickle and is refused by allow_pickle=False.",
+      "id": "neg_mat_022_object_array_pickle"
+    },
+    {
+      "category": "matrix",
+      "description": "Extra top-level matrices entry that is non-PSD fails matrix[0].psd.",
+      "id": "neg_tmat_001_nonpsd"
+    },
+    {
+      "category": "matrix",
+      "description": "Extra top-level matrices entry with bad sha256 fails matrix[0].sha256.",
+      "id": "neg_tmat_002_bad_hash"
+    },
+    {
+      "category": "matrix",
+      "description": "Top-level matrices object instead of list fails matrices.list.",
+      "id": "neg_tmat_003_matrices_not_list"
+    },
+    {
+      "category": "leniency_probe",
+      "description": "Extra valid top-level PSD matrix block is accepted alongside receipt.",
+      "id": "len_tmat_004_valid_extra_matrix"
+    },
+    {
+      "category": "schema_tamper",
+      "description": "Unknown manifest_kind is rejected by dispatch with schema.kind.",
+      "id": "neg_schema_001_manifest_kind_unknown"
+    },
+    {
+      "category": "schema_tamper",
+      "description": "Missing manifest_kind is rejected by dispatch as unknown kind.",
+      "id": "neg_schema_002_manifest_kind_missing"
+    },
+    {
+      "category": "schema_tamper",
+      "description": "Missing claim_id fails schema.claim_id.",
+      "id": "neg_schema_003_claim_id_missing"
+    },
+    {
+      "category": "schema_tamper",
+      "description": "Whitespace-only claim_id is not a non-empty string.",
+      "id": "neg_schema_004_claim_id_whitespace"
+    },
+    {
+      "category": "schema_tamper",
+      "description": "Empty definition object fails schema.definition.",
+      "id": "neg_schema_005_definition_empty_object"
+    },
+    {
+      "category": "schema_tamper",
+      "description": "Whitespace definition string fails schema.definition.",
+      "id": "neg_schema_006_definition_empty_string"
+    },
+    {
+      "category": "schema_tamper",
+      "description": "Empty definition list fails schema.definition.",
+      "id": "neg_schema_007_definition_empty_list"
+    },
+    {
+      "category": "schema_tamper",
+      "description": "Missing definition without moment_basis+localizers fails.",
+      "id": "neg_schema_008_definition_missing"
+    },
+    {
+      "category": "schema_tamper",
+      "description": "Duplicate JSON object key is rejected by strict parser.",
+      "id": "neg_json_001_duplicate_key"
+    },
+    {
+      "category": "schema_tamper",
+      "description": "Trailing non-JSON garbage makes file invalid JSON.",
+      "id": "neg_json_002_trailing_garbage"
+    },
+    {
+      "category": "schema_tamper",
+      "description": "Invalid UTF-8 byte is rejected by strict parser.",
+      "id": "neg_json_003_invalid_utf8"
+    },
+    {
+      "category": "schema_tamper",
+      "description": "Empty file is not valid JSON.",
+      "id": "neg_json_004_empty_file"
+    },
+    {
+      "category": "schema_tamper",
+      "description": "Top-level JSON array is not a manifest object.",
+      "id": "neg_json_005_non_object_list"
+    }
+  ],
+  "categories": [
+    "claim_type",
+    "dual_receipt",
+    "leniency_probe",
+    "level",
+    "matrix",
+    "objectives",
+    "positive_control",
+    "psd_min_eigenvalues",
+    "residuals",
+    "schema_tamper",
+    "solver"
+  ],
+  "expected": {
+    "len_claim_006_nonstring_type_upper_prose": {
+      "accepted": true,
+      "exit_code": 0,
+      "failed_checks": [],
+      "id": "len_claim_006_nonstring_type_upper_prose",
+      "kind": "npa_degree4",
+      "ok": true,
+      "status": "verified_upper_exclusion"
+    },
+    "len_claim_007_missing_type_upper_prose": {
+      "accepted": true,
+      "exit_code": 0,
+      "failed_checks": [],
+      "id": "len_claim_007_missing_type_upper_prose",
+      "kind": "npa_degree4",
+      "ok": true,
+      "status": "verified_upper_exclusion"
+    },
+    "len_mat_008_dtype_omitted": {
+      "accepted": true,
+      "exit_code": 0,
+      "failed_checks": [],
+      "id": "len_mat_008_dtype_omitted",
+      "kind": "npa_degree4",
+      "ok": true,
+      "status": "verified_upper_exclusion"
+    },
+    "len_obj_010_claimed_gap_non_numeric_ignored": {
+      "accepted": true,
+      "exit_code": 0,
+      "failed_checks": [],
+      "id": "len_obj_010_claimed_gap_non_numeric_ignored",
+      "kind": "npa_degree4",
+      "ok": true,
+      "status": "verified_upper_exclusion"
+    },
+    "len_receipt_025_threshold_omitted_defaults_11": {
+      "accepted": true,
+      "exit_code": 0,
+      "failed_checks": [],
+      "id": "len_receipt_025_threshold_omitted_defaults_11",
+      "kind": "npa_degree4",
+      "ok": true,
+      "status": "verified_upper_exclusion"
+    },
+    "len_res_013_top_level_aliases_only": {
+      "accepted": true,
+      "exit_code": 0,
+      "failed_checks": [],
+      "id": "len_res_013_top_level_aliases_only",
+      "kind": "npa_degree4",
+      "ok": true,
+      "status": "verified_upper_exclusion"
+    },
+    "len_solver_018_prose_scs_only_ignored": {
+      "accepted": true,
+      "exit_code": 0,
+      "failed_checks": [],
+      "id": "len_solver_018_prose_scs_only_ignored",
+      "kind": "npa_degree4",
+      "ok": true,
+      "status": "verified_upper_exclusion"
+    },
+    "len_tmat_004_valid_extra_matrix": {
+      "accepted": true,
+      "exit_code": 0,
+      "failed_checks": [],
+      "id": "len_tmat_004_valid_extra_matrix",
+      "kind": "npa_degree4",
+      "ok": true,
+      "status": "verified_upper_exclusion"
+    },
+    "neg_claim_001_lower": {
+      "accepted": false,
+      "exit_code": 0,
+      "failed_checks": [],
+      "id": "neg_claim_001_lower",
+      "kind": "npa_degree4",
+      "ok": true,
+      "status": "checks_passed_non_certificate"
+    },
+    "neg_claim_002_diagnostic": {
+      "accepted": false,
+      "exit_code": 0,
+      "failed_checks": [],
+      "id": "neg_claim_002_diagnostic",
+      "kind": "npa_degree4",
+      "ok": true,
+      "status": "checks_passed_non_certificate"
+    },
+    "neg_claim_003_invalid_string": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "schema.claim_type"
+      ],
+      "id": "neg_claim_003_invalid_string",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_claim_004_missing_type_and_claim": {
+      "accepted": false,
+      "exit_code": 0,
+      "failed_checks": [],
+      "id": "neg_claim_004_missing_type_and_claim",
+      "kind": "npa_degree4",
+      "ok": true,
+      "status": "checks_passed_non_certificate"
+    },
+    "neg_claim_005_empty_string": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "schema.claim_type"
+      ],
+      "id": "neg_claim_005_empty_string",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_json_001_duplicate_key": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "json.strict_parse"
+      ],
+      "id": null,
+      "kind": "parse_error",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_json_002_trailing_garbage": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "json.strict_parse"
+      ],
+      "id": null,
+      "kind": "parse_error",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_json_003_invalid_utf8": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "json.strict_parse"
+      ],
+      "id": null,
+      "kind": "parse_error",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_json_004_empty_file": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "json.strict_parse"
+      ],
+      "id": null,
+      "kind": "parse_error",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_json_005_non_object_list": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "schema.kind"
+      ],
+      "id": null,
+      "kind": "unknown",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_level_001_value3": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "degree.level_4",
+        "degree.all_level_fields_consistent_4"
+      ],
+      "id": "neg_level_001_value3",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_level_002_npa_level5_only": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "degree.level_4",
+        "degree.all_level_fields_consistent_4"
+      ],
+      "id": "neg_level_002_npa_level5_only",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_level_003_bool_true": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "degree.level_4",
+        "degree.all_level_fields_consistent_4"
+      ],
+      "id": "neg_level_003_bool_true",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_level_004_float_4_0": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "degree.level_4",
+        "degree.all_level_fields_consistent_4"
+      ],
+      "id": "neg_level_004_float_4_0",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_level_005_string_4": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "degree.level_4",
+        "degree.all_level_fields_consistent_4"
+      ],
+      "id": "neg_level_005_string_4",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_level_006_missing": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "degree.level_4",
+        "degree.all_level_fields_consistent_4"
+      ],
+      "id": "neg_level_006_missing",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_level_007_definition_moment_degree3": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "degree.level_4",
+        "degree.all_level_fields_consistent_4"
+      ],
+      "id": "neg_level_007_definition_moment_degree3",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_level_008_mixed_degree2": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "degree.level_4",
+        "degree.all_level_fields_consistent_4"
+      ],
+      "id": "neg_level_008_mixed_degree2",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_level_009_definition_npa_degree5": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "degree.level_4",
+        "degree.all_level_fields_consistent_4"
+      ],
+      "id": "neg_level_009_definition_npa_degree5",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_level_010_definition_level3": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "degree.level_4",
+        "degree.all_level_fields_consistent_4"
+      ],
+      "id": "neg_level_010_definition_level3",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_mat_001_missing_path": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.matrix[0].path",
+        "dual_receipt.eigenvalue_data_present",
+        "dual_receipt.claimed_min_eigenvalue_matches"
+      ],
+      "id": "neg_mat_001_missing_path",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_mat_002_nonexistent_file": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.matrix[0].exists",
+        "dual_receipt.eigenvalue_data_present",
+        "dual_receipt.claimed_min_eigenvalue_matches"
+      ],
+      "id": "neg_mat_002_nonexistent_file",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_mat_003_hash_mismatch": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.matrix[0].sha256"
+      ],
+      "id": "neg_mat_003_hash_mismatch",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_mat_004_hash_uppercase": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.matrix[0].sha256"
+      ],
+      "id": "neg_mat_004_hash_uppercase",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_mat_005_wrong_shape_declared": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.matrix[0].shape"
+      ],
+      "id": "neg_mat_005_wrong_shape_declared",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_mat_006_malformed_shape": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.matrix[0].shape"
+      ],
+      "id": "neg_mat_006_malformed_shape",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_mat_007_wrong_dtype_declared": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.matrix[0].dtype"
+      ],
+      "id": "neg_mat_007_wrong_dtype_declared",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_mat_009_string_array_dtype": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.matrix[0].numeric_dtype",
+        "dual_receipt.eigenvalue_data_present",
+        "dual_receipt.claimed_min_eigenvalue_matches"
+      ],
+      "id": "neg_mat_009_string_array_dtype",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_mat_010_ndim_1d": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.matrix[0].ndim",
+        "dual_receipt.eigenvalue_data_present",
+        "dual_receipt.claimed_min_eigenvalue_matches"
+      ],
+      "id": "neg_mat_010_ndim_1d",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_mat_011_empty_0x2": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.eigenvalue_data_present",
+        "dual_receipt.claimed_min_eigenvalue_matches"
+      ],
+      "id": "neg_mat_011_empty_0x2",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_mat_012_nonhermitian": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.matrix[0].hermitian",
+        "dual_receipt.eigenvalue_data_present",
+        "dual_receipt.claimed_min_eigenvalue_matches"
+      ],
+      "id": "neg_mat_012_nonhermitian",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_mat_013_nan_entries": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.matrix[0].finite",
+        "dual_receipt.eigenvalue_data_present",
+        "dual_receipt.claimed_min_eigenvalue_matches"
+      ],
+      "id": "neg_mat_013_nan_entries",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_mat_014_nonpsd": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.matrix[0].psd"
+      ],
+      "id": "neg_mat_014_nonpsd",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_mat_015_min_eig_claim_mismatch": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.matrix[0].min_eigenvalue_match"
+      ],
+      "id": "neg_mat_015_min_eig_claim_mismatch",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_mat_016_min_eig_claim_non_numeric": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.matrix[0].min_eigenvalue_match"
+      ],
+      "id": "neg_mat_016_min_eig_claim_non_numeric",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_mat_017_unsupported_suffix": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.matrix[0].format",
+        "dual_receipt.eigenvalue_data_present",
+        "dual_receipt.claimed_min_eigenvalue_matches"
+      ],
+      "id": "neg_mat_017_unsupported_suffix",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_mat_018_npz_wrong_key": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.matrix[0].npz_key",
+        "dual_receipt.eigenvalue_data_present",
+        "dual_receipt.claimed_min_eigenvalue_matches"
+      ],
+      "id": "neg_mat_018_npz_wrong_key",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_mat_019_npz_ambiguous_no_key": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.matrix[0].npz_key",
+        "dual_receipt.eigenvalue_data_present",
+        "dual_receipt.claimed_min_eigenvalue_matches"
+      ],
+      "id": "neg_mat_019_npz_ambiguous_no_key",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_mat_020_npz_dataset_3d": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.matrix[0].ndim",
+        "dual_receipt.eigenvalue_data_present",
+        "dual_receipt.claimed_min_eigenvalue_matches"
+      ],
+      "id": "neg_mat_020_npz_dataset_3d",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_mat_021_corrupt_npy_load": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.matrix[0].load",
+        "dual_receipt.eigenvalue_data_present",
+        "dual_receipt.claimed_min_eigenvalue_matches"
+      ],
+      "id": "neg_mat_021_corrupt_npy_load",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_mat_022_object_array_pickle": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.matrix[0].load",
+        "dual_receipt.eigenvalue_data_present",
+        "dual_receipt.claimed_min_eigenvalue_matches"
+      ],
+      "id": "neg_mat_022_object_array_pickle",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_obj_001_primal_missing": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "objectives.primal"
+      ],
+      "id": "neg_obj_001_primal_missing",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_obj_002_dual_missing": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "objectives.dual",
+        "dual_receipt.claimed_dual_objective_matches"
+      ],
+      "id": "neg_obj_002_dual_missing",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_obj_003_primal_string": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "objectives.primal"
+      ],
+      "id": "neg_obj_003_primal_string",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_obj_004_dual_bool": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "objectives.dual",
+        "dual_receipt.claimed_dual_objective_matches"
+      ],
+      "id": "neg_obj_004_dual_bool",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_obj_005_both_non_numeric": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "objectives.primal",
+        "objectives.dual",
+        "dual_receipt.claimed_dual_objective_matches"
+      ],
+      "id": "neg_obj_005_both_non_numeric",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_obj_006_actual_gap_too_large": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "objectives.primal_dual_agreement"
+      ],
+      "id": "neg_obj_006_actual_gap_too_large",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_obj_007_claimed_gap_too_small": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "objectives.primal_dual_gap_consistent"
+      ],
+      "id": "neg_obj_007_claimed_gap_too_small",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_obj_008_claimed_gap_mismatch_zero_actual": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "objectives.primal_dual_gap_consistent"
+      ],
+      "id": "neg_obj_008_claimed_gap_mismatch_zero_actual",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_obj_009_gap_alias_mismatch": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "objectives.gap_consistent"
+      ],
+      "id": "neg_obj_009_gap_alias_mismatch",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_psd_001_below_tol": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "psd.min_eigenvalues_bounded"
+      ],
+      "id": "neg_psd_001_below_tol",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_psd_002_just_below_tol": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "psd.min_eigenvalues_bounded"
+      ],
+      "id": "neg_psd_002_just_below_tol",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_psd_003_empty_object": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "psd.min_eigenvalues_bounded"
+      ],
+      "id": "neg_psd_003_empty_object",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_psd_004_missing_key": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "psd.min_eigenvalues_bounded"
+      ],
+      "id": "neg_psd_004_missing_key",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_psd_005_string_with_valid_other": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "psd.entries_numeric"
+      ],
+      "id": "neg_psd_005_string_with_valid_other",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_psd_006_all_non_numeric": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "psd.entries_numeric",
+        "psd.min_eigenvalues_bounded"
+      ],
+      "id": "neg_psd_006_all_non_numeric",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_psd_007_bool": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "psd.entries_numeric",
+        "psd.min_eigenvalues_bounded"
+      ],
+      "id": "neg_psd_007_bool",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_psd_008_list_only": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "psd.min_eigenvalues_bounded"
+      ],
+      "id": "neg_psd_008_list_only",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_psd_009_nested_list_below_tol": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "psd.min_eigenvalues_bounded"
+      ],
+      "id": "neg_psd_009_nested_list_below_tol",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_psd_010_nan_raw_json": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "json.strict_parse"
+      ],
+      "id": null,
+      "kind": "parse_error",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_receipt_001_null": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.present"
+      ],
+      "id": "neg_receipt_001_null",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_receipt_002_absent_key": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.present"
+      ],
+      "id": "neg_receipt_002_absent_key",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_receipt_003_wrong_type_list": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.present"
+      ],
+      "id": "neg_receipt_003_wrong_type_list",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_receipt_004_empty_object": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.eigenvalue_data_present"
+      ],
+      "id": "neg_receipt_004_empty_object",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_receipt_005_claims_without_eig_data": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.eigenvalue_data_present"
+      ],
+      "id": "neg_receipt_005_claims_without_eig_data",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_receipt_006_matrices_not_list": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.matrices_list",
+        "dual_receipt.eigenvalue_data_present",
+        "dual_receipt.claimed_min_eigenvalue_matches"
+      ],
+      "id": "neg_receipt_006_matrices_not_list",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_receipt_007_eigenvalues_empty": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.eigenvalues_numeric",
+        "dual_receipt.eigenvalue_data_present"
+      ],
+      "id": "neg_receipt_007_eigenvalues_empty",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_receipt_008_eigenvalues_scalar": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.eigenvalues_numeric",
+        "dual_receipt.eigenvalue_data_present"
+      ],
+      "id": "neg_receipt_008_eigenvalues_scalar",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_receipt_009_eigenvalues_with_nonnumeric": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.eigenvalues_numeric"
+      ],
+      "id": "neg_receipt_009_eigenvalues_with_nonnumeric",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_receipt_010_eigenvalues_negative": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.eigenvalues_psd"
+      ],
+      "id": "neg_receipt_010_eigenvalues_negative",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_receipt_011_eigenvalues_just_below_tol": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.eigenvalues_psd"
+      ],
+      "id": "neg_receipt_011_eigenvalues_just_below_tol",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_receipt_012_claimed_min_mismatch": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.claimed_min_eigenvalue_matches"
+      ],
+      "id": "neg_receipt_012_claimed_min_mismatch",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_receipt_013_claimed_min_non_numeric": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.claimed_min_eigenvalue_matches"
+      ],
+      "id": "neg_receipt_013_claimed_min_non_numeric",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_receipt_014_claimed_dual_mismatch": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.claimed_dual_objective_matches"
+      ],
+      "id": "neg_receipt_014_claimed_dual_mismatch",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_receipt_015_claimed_dual_non_numeric": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.claimed_dual_objective_matches"
+      ],
+      "id": "neg_receipt_015_claimed_dual_non_numeric",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_receipt_016_threshold_below_dual": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.positive_margin_to_threshold"
+      ],
+      "id": "neg_receipt_016_threshold_below_dual",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_receipt_017_margin_below_1e-6": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.positive_margin_to_threshold"
+      ],
+      "id": "neg_receipt_017_margin_below_1e-6",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_receipt_018_threshold_non_numeric": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.threshold_numeric"
+      ],
+      "id": "neg_receipt_018_threshold_non_numeric",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_receipt_019_threshold_bool": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.threshold_numeric"
+      ],
+      "id": "neg_receipt_019_threshold_bool",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_receipt_020_margin_claim_mismatch": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.claimed_margin_matches"
+      ],
+      "id": "neg_receipt_020_margin_claim_mismatch",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_receipt_021_margin_claim_non_numeric": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.claimed_margin_matches"
+      ],
+      "id": "neg_receipt_021_margin_claim_non_numeric",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_receipt_022_claimed_bound_inconsistent": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "claim.claimed_bound_consistent"
+      ],
+      "id": "neg_receipt_022_claimed_bound_inconsistent",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_receipt_023_claimed_bound_non_numeric": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "claim.claimed_bound_consistent"
+      ],
+      "id": "neg_receipt_023_claimed_bound_non_numeric",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_receipt_024_mixed_min_mismatch": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "dual_receipt.claimed_min_eigenvalue_matches"
+      ],
+      "id": "neg_receipt_024_mixed_min_mismatch",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_res_001_primal_gt_tol": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "residuals.bounded"
+      ],
+      "id": "neg_res_001_primal_gt_tol",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_res_002_dual_gt_tol": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "residuals.bounded"
+      ],
+      "id": "neg_res_002_dual_gt_tol",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_res_003_negative_primal": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "residuals.bounded"
+      ],
+      "id": "neg_res_003_negative_primal",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_res_004_negative_dual": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "residuals.bounded"
+      ],
+      "id": "neg_res_004_negative_dual",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_res_005_nonnumeric_string": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "residuals.entries_numeric",
+        "residuals.primal_and_dual_present",
+        "residuals.bounded"
+      ],
+      "id": "neg_res_005_nonnumeric_string",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_res_006_missing_dual": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "residuals.primal_and_dual_present",
+        "residuals.bounded"
+      ],
+      "id": "neg_res_006_missing_dual",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_res_007_empty_object": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "residuals.primal_and_dual_present",
+        "residuals.bounded"
+      ],
+      "id": "neg_res_007_empty_object",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_res_008_key_missing": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "residuals.primal_and_dual_present",
+        "residuals.bounded"
+      ],
+      "id": "neg_res_008_key_missing",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_res_009_bool_primal": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "residuals.entries_numeric",
+        "residuals.primal_and_dual_present",
+        "residuals.bounded"
+      ],
+      "id": "neg_res_009_bool_primal",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_res_010_nested_nonnumeric": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "residuals.entries_numeric",
+        "residuals.bounded"
+      ],
+      "id": "neg_res_010_nested_nonnumeric",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_res_011_top_max_gt_tol": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "residuals.bounded"
+      ],
+      "id": "neg_res_011_top_max_gt_tol",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_res_012_top_primal_only": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "residuals.primal_and_dual_present",
+        "residuals.bounded"
+      ],
+      "id": "neg_res_012_top_primal_only",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_res_014_nan_raw_json": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "json.strict_parse"
+      ],
+      "id": null,
+      "kind": "parse_error",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_res_015_infinity_raw_json": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "json.strict_parse"
+      ],
+      "id": null,
+      "kind": "parse_error",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_res_016_overflow_1e999_raw": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "json.strict_parse"
+      ],
+      "id": null,
+      "kind": "parse_error",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_schema_001_manifest_kind_unknown": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "schema.kind"
+      ],
+      "id": "neg_schema_001_manifest_kind_unknown",
+      "kind": "npa_degree5",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_schema_002_manifest_kind_missing": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "schema.kind"
+      ],
+      "id": "neg_schema_002_manifest_kind_missing",
+      "kind": "unknown",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_schema_003_claim_id_missing": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "schema.claim_id"
+      ],
+      "id": null,
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_schema_004_claim_id_whitespace": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "schema.claim_id"
+      ],
+      "id": "   ",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_schema_005_definition_empty_object": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "schema.definition"
+      ],
+      "id": "neg_schema_005_definition_empty_object",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_schema_006_definition_empty_string": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "schema.definition"
+      ],
+      "id": "neg_schema_006_definition_empty_string",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_schema_007_definition_empty_list": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "schema.definition"
+      ],
+      "id": "neg_schema_007_definition_empty_list",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_schema_008_definition_missing": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "schema.definition"
+      ],
+      "id": "neg_schema_008_definition_missing",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_solver_001_scs_primary": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "solver.clarabel_only"
+      ],
+      "id": "neg_solver_001_scs_primary",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_solver_002_unknown_mosek": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "solver.clarabel_only"
+      ],
+      "id": "neg_solver_002_unknown_mosek",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_solver_003_missing_solver": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "solver.clarabel_only"
+      ],
+      "id": "neg_solver_003_missing_solver",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_solver_004_top_scs_only_flag": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "solver.clarabel_only"
+      ],
+      "id": "neg_solver_004_top_scs_only_flag",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_solver_005_top_only_scs_flag": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "solver.clarabel_only"
+      ],
+      "id": "neg_solver_005_top_only_scs_flag",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_solver_006_top_scs_only_claim_flag": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "solver.clarabel_only"
+      ],
+      "id": "neg_solver_006_top_scs_only_claim_flag",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_solver_007_nested_scs_only_flag": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "solver.clarabel_only"
+      ],
+      "id": "neg_solver_007_nested_scs_only_flag",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_solver_008_nested_only_scs_flag": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "solver.clarabel_only"
+      ],
+      "id": "neg_solver_008_nested_only_scs_flag",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_solver_009_hidden_backend_scs": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "solver.clarabel_only"
+      ],
+      "id": "neg_solver_009_hidden_backend_scs",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_solver_010_solvers_used_list": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "solver.clarabel_only"
+      ],
+      "id": "neg_solver_010_solvers_used_list",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_solver_011_solver_list_with_scs": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "solver.clarabel_only"
+      ],
+      "id": "neg_solver_011_solver_list_with_scs",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_solver_012_status_missing": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "solver.status_decisive"
+      ],
+      "id": "neg_solver_012_status_missing",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_solver_013_status_max_iter": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "solver.status_decisive"
+      ],
+      "id": "neg_solver_013_status_max_iter",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_solver_014_status_feasible": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "solver.status_decisive"
+      ],
+      "id": "neg_solver_014_status_feasible",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_solver_015_nested_bad_overrides_top_good": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "solver.status_decisive"
+      ],
+      "id": "neg_solver_015_nested_bad_overrides_top_good",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_solver_016_top_status_bad": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "solver.status_decisive"
+      ],
+      "id": "neg_solver_016_top_status_bad",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_solver_017_second_solver_name_scs": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "solver.clarabel_only"
+      ],
+      "id": "neg_solver_017_second_solver_name_scs",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_tmat_001_nonpsd": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "matrix[0].psd"
+      ],
+      "id": "neg_tmat_001_nonpsd",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_tmat_002_bad_hash": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "matrix[0].sha256"
+      ],
+      "id": "neg_tmat_002_bad_hash",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "neg_tmat_003_matrices_not_list": {
+      "accepted": false,
+      "exit_code": 1,
+      "failed_checks": [
+        "matrices.list"
+      ],
+      "id": "neg_tmat_003_matrices_not_list",
+      "kind": "npa_degree4",
+      "ok": false,
+      "status": "rejected"
+    },
+    "pos_001_baseline_upper": {
+      "accepted": true,
+      "exit_code": 0,
+      "failed_checks": [],
+      "id": "pos_001_baseline_upper",
+      "kind": "npa_degree4",
+      "ok": true,
+      "status": "verified_upper_exclusion"
+    },
+    "pos_002_receipt_eigenvalues_only": {
+      "accepted": true,
+      "exit_code": 0,
+      "failed_checks": [],
+      "id": "pos_002_receipt_eigenvalues_only",
+      "kind": "npa_degree4",
+      "ok": true,
+      "status": "verified_upper_exclusion"
+    },
+    "pos_003_npz_keyed_matrix": {
+      "accepted": true,
+      "exit_code": 0,
+      "failed_checks": [],
+      "id": "pos_003_npz_keyed_matrix",
+      "kind": "npa_degree4",
+      "ok": true,
+      "status": "verified_upper_exclusion"
+    },
+    "pos_004_solver_lowercase_clarabel": {
+      "accepted": true,
+      "exit_code": 0,
+      "failed_checks": [],
+      "id": "pos_004_solver_lowercase_clarabel",
+      "kind": "npa_degree4",
+      "ok": true,
+      "status": "verified_upper_exclusion"
+    },
+    "pos_005_alt_level_key_npa_level": {
+      "accepted": true,
+      "exit_code": 0,
+      "failed_checks": [],
+      "id": "pos_005_alt_level_key_npa_level",
+      "kind": "npa_degree4",
+      "ok": true,
+      "status": "verified_upper_exclusion"
+    },
+    "pos_006_alt_top_level_objectives_solver": {
+      "accepted": true,
+      "exit_code": 0,
+      "failed_checks": [],
+      "id": "pos_006_alt_top_level_objectives_solver",
+      "kind": "npa_degree4",
+      "ok": true,
+      "status": "verified_upper_exclusion"
+    },
+    "pos_007_boundary_tolerances": {
+      "accepted": true,
+      "exit_code": 0,
+      "failed_checks": [],
+      "id": "pos_007_boundary_tolerances",
+      "kind": "npa_degree4",
+      "ok": true,
+      "status": "verified_upper_exclusion"
+    },
+    "pos_008_claimed_bound_consistent": {
+      "accepted": true,
+      "exit_code": 0,
+      "failed_checks": [],
+      "id": "pos_008_claimed_bound_consistent",
+      "kind": "npa_degree4",
+      "ok": true,
+      "status": "verified_upper_exclusion"
+    },
+    "pos_009_alternative_definition_keys": {
+      "accepted": true,
+      "exit_code": 0,
+      "failed_checks": [],
+      "id": "pos_009_alternative_definition_keys",
+      "kind": "npa_degree4",
+      "ok": true,
+      "status": "verified_upper_exclusion"
+    },
+    "pos_010_claim_type_case_whitespace": {
+      "accepted": true,
+      "exit_code": 0,
+      "failed_checks": [],
+      "id": "pos_010_claim_type_case_whitespace",
+      "kind": "npa_degree4",
+      "ok": true,
+      "status": "verified_upper_exclusion"
+    },
+    "pos_011_psd_nested_lists": {
+      "accepted": true,
+      "exit_code": 0,
+      "failed_checks": [],
+      "id": "pos_011_psd_nested_lists",
+      "kind": "npa_degree4",
+      "ok": true,
+      "status": "verified_upper_exclusion"
+    },
+    "pos_012_receipt_eigenvalues_boundary": {
+      "accepted": true,
+      "exit_code": 0,
+      "failed_checks": [],
+      "id": "pos_012_receipt_eigenvalues_boundary",
+      "kind": "npa_degree4",
+      "ok": true,
+      "status": "verified_upper_exclusion"
+    },
+    "pos_013_solver_optimal_inaccurate": {
+      "accepted": true,
+      "exit_code": 0,
+      "failed_checks": [],
+      "id": "pos_013_solver_optimal_inaccurate",
+      "kind": "npa_degree4",
+      "ok": true,
+      "status": "verified_upper_exclusion"
+    },
+    "pos_014_receipt_mixed_consistent": {
+      "accepted": true,
+      "exit_code": 0,
+      "failed_checks": [],
+      "id": "pos_014_receipt_mixed_consistent",
+      "kind": "npa_degree4",
+      "ok": true,
+      "status": "verified_upper_exclusion"
+    },
+    "pos_015_nonzero_tiny_gap_consistent": {
+      "accepted": true,
+      "exit_code": 0,
+      "failed_checks": [],
+      "id": "pos_015_nonzero_tiny_gap_consistent",
+      "kind": "npa_degree4",
+      "ok": true,
+      "status": "verified_upper_exclusion"
+    }
+  },
+  "fixture_count": 150,
+  "manifest_dir": "fixtures/manifests",
+  "manifest_sha256": {
+    "len_claim_006_nonstring_type_upper_prose": "4d3d4fbb3986993e3cecccc5227cd5e8a4a3e9e7160259059b2734bf584ef29d",
+    "len_claim_007_missing_type_upper_prose": "0a60ac2f44ecb1fc5a59d416ab49731f136754f966cd7775934d68b71f5e118f",
+    "len_mat_008_dtype_omitted": "ec9018ebc05af6f23e80bb48b3e69d13ac296a7d776d3453166c95956fdc7d74",
+    "len_obj_010_claimed_gap_non_numeric_ignored": "e2a6175b4021f5e7cfe83f5c8405515ccb0a8853b4b0a5c97b040b0ab25c04e7",
+    "len_receipt_025_threshold_omitted_defaults_11": "4b0b16aa7be94188db6d6f1421b61ccb1cf29387b33fca0d61f14cd85a553bfb",
+    "len_res_013_top_level_aliases_only": "211aa5dae1185d51de6251e7f133c8645478ab5a6cfd955f3e8a7e4712d914c1",
+    "len_solver_018_prose_scs_only_ignored": "0a3797cc26ad1d22b9e63e97f5e87a3cb06bd500dc1b3c4c6b4ee2e8fb6e3e65",
+    "len_tmat_004_valid_extra_matrix": "de8342644e1c09a98303a0277e3f1f0c3010b8bdbeef12bc9a45a0ea52b085ff",
+    "neg_claim_001_lower": "06657080881fdf200f3ead13e488101a4307f5e4ebaba1219392401a674f0144",
+    "neg_claim_002_diagnostic": "3a669438f56953fb36035de69af0ab300a1acecf65cb2c65cd80dd91d18afec2",
+    "neg_claim_003_invalid_string": "e7fee0b88a607e83be739d1eec0fc0a3aad6a4e079b8ed351345ab73e70c47ac",
+    "neg_claim_004_missing_type_and_claim": "fbf38753c59cf87ab73fa6e6b5873da3648ff50989003f903341945b7c4f44ab",
+    "neg_claim_005_empty_string": "9f3b189f3460e4120276a18d9f667cd29d1db12c17e4b88a5975039c4b1ee1ac",
+    "neg_json_001_duplicate_key": "6a0f3deeaa4cdb814f2e992466129c0f712e8b57938663c19b5cfe733a51789d",
+    "neg_json_002_trailing_garbage": "971b4f0e4e8961177ebd8ed984375fddd4023f3f19337b99b19b071719269746",
+    "neg_json_003_invalid_utf8": "6990007068108feafa608abaf1d5db6c86db49223fe2bb0c5d64968bd964d382",
+    "neg_json_004_empty_file": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "neg_json_005_non_object_list": "67358ed8fd6cd4d8aac33acaa376b58237beb891c3e984e505d3e57e43f7d320",
+    "neg_level_001_value3": "c797dc5fbdd9f9821e26dae098b4e59ca0ab7a99da02ab68fd599a0027eb6e66",
+    "neg_level_002_npa_level5_only": "baace063b08802eb29d21962f8cf60b36f5a99daebe87f74dee04ee075378503",
+    "neg_level_003_bool_true": "af8a93fcdb452253133b6184c8b2aa23fb8c28eeb853f7b9b395437f4a0ccfc9",
+    "neg_level_004_float_4_0": "b2020b352f222d89de0fe0412b999ccc50d3213fb09ea4254497849b8868e11b",
+    "neg_level_005_string_4": "41d82c8339840a30f325bde7b64a4743225b6533efeac2354636a3647cde9884",
+    "neg_level_006_missing": "b13641e9651c78fd6bc20a2c0d309260021e156af06fedc304944e936e807ed7",
+    "neg_level_007_definition_moment_degree3": "45fcce1d38b7dff26f18778a989073293613dc8b427d4f0f49d21610afc5f623",
+    "neg_level_008_mixed_degree2": "6ca376d1c23cc2edf530b99a0799a6b100dd9f480347e5101e96bebdcc32d59c",
+    "neg_level_009_definition_npa_degree5": "ccb001fdb9fb9b22358360bb1614a9ac4bd33ed0c9690e817328d8b06e48b709",
+    "neg_level_010_definition_level3": "41ef9c1e24aac677ae28cf890c4a52e08e9461790e59e756c56f7bcc828b0d54",
+    "neg_mat_001_missing_path": "3486e2dddc5ed6958fc816a88e384a80583ebe111e2c447a1eb4875ac509d5af",
+    "neg_mat_002_nonexistent_file": "b7156ffb01fd6b49217009264afb7db1b2971aa131a9ad1618880140e293f871",
+    "neg_mat_003_hash_mismatch": "a18dc24960c277f814d48b03c8c4f82c9afcc463dafa7a2d74a95a1d67e48168",
+    "neg_mat_004_hash_uppercase": "f5db8a7e3adc6069fc105be52f02c9b21e1521d0853d069cc9d9da68ea5c0c87",
+    "neg_mat_005_wrong_shape_declared": "94c8386ec1fd50a1790ec5ca6478cd63fe8bacbbb710160887d8f1e73d91b33a",
+    "neg_mat_006_malformed_shape": "37926f5b6c5ddedb8b1475669fe38724683fde89a70a8ec6cb2913500bcfa5ac",
+    "neg_mat_007_wrong_dtype_declared": "ea355f5a64502fd34b905965baaf86555b95bd8767502b51f67e52e704fca474",
+    "neg_mat_009_string_array_dtype": "24da3ddfa8c3115e9a4a8804417acf31321c4bf95d9aac316a211995fbf08e07",
+    "neg_mat_010_ndim_1d": "84a370881d8d649f3939c9004ba01250a5d9e5dcd9775ad918c2d52c6b3ef305",
+    "neg_mat_011_empty_0x2": "f6d7ec7ab33abd5d7cd0000163946d38acb18ad8216738c77a87d6cdc669dc55",
+    "neg_mat_012_nonhermitian": "af274124d300a8466aceedd0a5270475938e2d6f26c5668064cdb73351c379df",
+    "neg_mat_013_nan_entries": "ef0d1f1941e255eb684c87fd8849322f8eba2ed4a83b45c1c8e3d11730433b2e",
+    "neg_mat_014_nonpsd": "6f42973bc851d29f9e315159ce374c8c9df6fbdb0e4f05ab8ff3a697e00d4c26",
+    "neg_mat_015_min_eig_claim_mismatch": "0914b7a497888be2dabcb81ad1c878678dd7981ed4266792122a71326998c255",
+    "neg_mat_016_min_eig_claim_non_numeric": "5b5d741f7b237f47068f0da3ceb3c699290bbaa9e5545b02f11c86ed0e67676e",
+    "neg_mat_017_unsupported_suffix": "32b9e728d9bf08b24c672b2a5d7f7eaf14d784812217f149d6ea679cc0b14131",
+    "neg_mat_018_npz_wrong_key": "3669fc17d3cf4444611b52873a4b8d7a1ddfdc099168e01f7ed6d38998d03191",
+    "neg_mat_019_npz_ambiguous_no_key": "f890f1458f674d57e612b92b5e603eb5c4376ee8388fea4d30b975ac48cbeec2",
+    "neg_mat_020_npz_dataset_3d": "7b31cfad0f1e3a3fa45a9c3220d4167d434f4cb0a67bf606df3cfbf2668c32ee",
+    "neg_mat_021_corrupt_npy_load": "48f595424605b69944bad27ef40ab71feaaae08bcb7af8bb44edc7ec6392e6be",
+    "neg_mat_022_object_array_pickle": "38728d2dc154bb6955c1d4d964b711f8aad3a2d3fbfc9dc0f8d197dde868b801",
+    "neg_obj_001_primal_missing": "4d480ed644153fd704cfbc6e05d4fb13373b58c9b52af84281dbbb54e1527969",
+    "neg_obj_002_dual_missing": "1ca8888148980f6600b6862ceef0b75bce9f7a6760fba49724147bf7d84f278d",
+    "neg_obj_003_primal_string": "2ac2d0b5926edef1dde722b261409480c7c961c83628e25f173d2f0284a489b0",
+    "neg_obj_004_dual_bool": "cb93962faddfde2056d6dc1aba9ec21ad24e13595910a7506ede7e4170ac4a30",
+    "neg_obj_005_both_non_numeric": "9a473e7050b791fdcf31224ed7f8d0fa6553320364bd0cf8b6d8a89f8a248d05",
+    "neg_obj_006_actual_gap_too_large": "077e282591bc58aea1207d4047c14eb6ef0bf0ad31ae8c021088ffcf60dc2ee1",
+    "neg_obj_007_claimed_gap_too_small": "e1db11cf12d8e8a2b4139cf06a026ec8cdf9938c96c03c843da0758d26d034b1",
+    "neg_obj_008_claimed_gap_mismatch_zero_actual": "3a4035257c33e854a411828b0d06c3969318ac3ab7c97d178f42751d922f1292",
+    "neg_obj_009_gap_alias_mismatch": "ce7f112a1b580071ad42d492dcb6501bfaca5da1caedff7ad19affc66647f05d",
+    "neg_psd_001_below_tol": "edfbb2127147693ad5fd0d169464a2c9c92c827d71935e99688257a3e584dce4",
+    "neg_psd_002_just_below_tol": "464ff6aab31cc8953cf440b6d8ebdd8e986077c12ac3a110e1139464415b7511",
+    "neg_psd_003_empty_object": "0842ef45d967267a26c8b289752d025eb00186d54b186a658191f8255091cd05",
+    "neg_psd_004_missing_key": "2c722f909cbb75c47e69a90c8b92ddb8942d659a1e6ae07800f0083bf92fc6d7",
+    "neg_psd_005_string_with_valid_other": "aaa762e4ebdc9480446f951f41d941f7434ca7cdc8e0526df509a1011555f113",
+    "neg_psd_006_all_non_numeric": "ac3ddf0066bf91223925b968bb4bc489c563f34468b2af554520cf821273d65c",
+    "neg_psd_007_bool": "3ebe8598273b3643a03c1bc849fbb0bee28bb8ea4be8c9cca3125c26c50679fc",
+    "neg_psd_008_list_only": "fe0b8a0c99a4e4e7d4eefd0d5149c2e59033dc0492eb19ec33b2d08919a12573",
+    "neg_psd_009_nested_list_below_tol": "dbdf7a8432294ff605377769c9be1ad9141aa7174e32f0fb8898b6dd66345cd4",
+    "neg_psd_010_nan_raw_json": "71e4bc252de8755ee8feb08427efd93aa45de84158da9101d4979c10900ce18d",
+    "neg_receipt_001_null": "6192a48d1f9d922f1e0f587bdba5635096085f2c676f657fb22299869b535847",
+    "neg_receipt_002_absent_key": "e04cda4780ba412a5297addfc20f49f0c72e3a3ecda30afc5eb734199cb341b7",
+    "neg_receipt_003_wrong_type_list": "c5a3186b1adbedf0685416d8177c489882f7e4de45517de4bc3da49a5737e396",
+    "neg_receipt_004_empty_object": "795e0772f940d2a43f44adfdf310ebe957e47c657d27dda52c2f6cf17ea18db3",
+    "neg_receipt_005_claims_without_eig_data": "ffd69084799a4f5c2cf780326b83b66897652383df32e2e71f2e078ac729a5bf",
+    "neg_receipt_006_matrices_not_list": "08be4576ccfff094477bc0350de767e2e742b6dbac891d39850bd247c70f6bb8",
+    "neg_receipt_007_eigenvalues_empty": "14849b7d741426f9840ec254d88fc19fe560236d3a6280fe278065cbbed0a386",
+    "neg_receipt_008_eigenvalues_scalar": "6168a082633f75fd368a30abe75b87c5e3a589f274a6a2a8fd79767ea6baf954",
+    "neg_receipt_009_eigenvalues_with_nonnumeric": "06e44105ba25bdf3d67d0acc027c7f02c90923b3b8a5f62317e422fe1259d8c7",
+    "neg_receipt_010_eigenvalues_negative": "6de6663f6aed154d493e0b07c15905580f243656f84a10ef944561363e27c78c",
+    "neg_receipt_011_eigenvalues_just_below_tol": "e7089f2a785c3e42457a6c9791f85a26264108acb2eceb3d607249539c0a4758",
+    "neg_receipt_012_claimed_min_mismatch": "f670c100ef5c8233f4e454a1713ebff166f2a6bc8d10007c1dedd680c925e0be",
+    "neg_receipt_013_claimed_min_non_numeric": "f18aa65e8244ef38046398f76b8e600a7a371b634302471af974619523e19802",
+    "neg_receipt_014_claimed_dual_mismatch": "1c2760260b954f808beba1aa4ba0c95672f75a8e1fe849b5df8d0e887288b8ed",
+    "neg_receipt_015_claimed_dual_non_numeric": "530876158c612d5562ea1fdf6243c31f69f1b9c2a0f907d7bae2aa356b7eebf0",
+    "neg_receipt_016_threshold_below_dual": "c331aff1f7e775d66d3ca28f2f78eb8a92c131c14f3b0a98fe834b8c6a90a44d",
+    "neg_receipt_017_margin_below_1e-6": "a84f5b2eb8a7115d087475eb450697450e567beb56dac7efa324c7b00b3f9f22",
+    "neg_receipt_018_threshold_non_numeric": "e8e98b2936f2559952ffd297276822bd04d1ea38f7aea72fa20a7dbec50fc0da",
+    "neg_receipt_019_threshold_bool": "d7a6267b6335f2e6e60949b8dc959d3552d1a2d64d943f066789c6a86ae290ca",
+    "neg_receipt_020_margin_claim_mismatch": "b85fbcb1b369bb509af0b712c7ec125646af218d36b0561443f8dd2c0cce115f",
+    "neg_receipt_021_margin_claim_non_numeric": "8b5715cdb503f1ffc55afb6bd15eb0bfee73e2fa6abbe8331923ca3c6dfb4354",
+    "neg_receipt_022_claimed_bound_inconsistent": "ceb478148a6d506117c038085bc536fe8bbe06312c2db063939b62783fbf069e",
+    "neg_receipt_023_claimed_bound_non_numeric": "ce6193edc9e5a637492a453bc7ba9192133b3c176c5c44426e789204d47873ef",
+    "neg_receipt_024_mixed_min_mismatch": "fe7cb4d08edee78e4a72a2004fd14077db1c7a5fa43bb497890c933c038bfd14",
+    "neg_res_001_primal_gt_tol": "720c1b577fc6a8587f20a3d03644afd6955b83562a0dd845f81926814fa96ad9",
+    "neg_res_002_dual_gt_tol": "71517e1071df21b16ffc2bd127fd8d31d6cfaf21195194fbd9228c3a67317397",
+    "neg_res_003_negative_primal": "a3a2918fc938d6c8e383101061f353f0e54184686e0d53b38d48e41013422894",
+    "neg_res_004_negative_dual": "785ec7c4be1135753ef2d7bbc4a19d6c783b75e68655f6a21761d47b6cc6720f",
+    "neg_res_005_nonnumeric_string": "da1af404b302377582586b8da73d11967149cb10cc06020c9f3e0b5612ce0771",
+    "neg_res_006_missing_dual": "99eff1df83afbdc1be1e49581e7351d6ca85539323f165a9a06906a5b6e7ced6",
+    "neg_res_007_empty_object": "13cbbd7c1b1c8453e99a502c2432c471588f338aefaa87897d2b1f18f43235d5",
+    "neg_res_008_key_missing": "da6ebe3139a5d2ad14abb7fc2c8da8e1c64fc6cb7a4797b36f18a0393ae57661",
+    "neg_res_009_bool_primal": "f376ac10222168af87dbff6b1bed9df29d6428b6888104056464d810710c4bfd",
+    "neg_res_010_nested_nonnumeric": "a9e28b92e965f7d61a5eface7939911d467b67910de630d6c60dd5e138bf30dd",
+    "neg_res_011_top_max_gt_tol": "c584aedcb176f33b456229117198b6106fd56b63412c80167a49c2206720f929",
+    "neg_res_012_top_primal_only": "da0ee38f7cba18a920a1935831e557c7e6a4c5a6800b5bc72c18864bfc0b2bfb",
+    "neg_res_014_nan_raw_json": "8c5851f568f6c5f1969be2d4f903c109ee94630dbbaa4400e7daaf0e1131012b",
+    "neg_res_015_infinity_raw_json": "9318adc057fd18cce15eb0014987b484aa0b0d3d23805aa64eae0741adb690c5",
+    "neg_res_016_overflow_1e999_raw": "f7df16af16dc2985800ed83172855570603f2c4b8ecdcc490732ecd2be0daf87",
+    "neg_schema_001_manifest_kind_unknown": "d69068310723eb7f220a8a470edf2985c578309d509dc440fa8901aa38e83c1f",
+    "neg_schema_002_manifest_kind_missing": "1f4e9c97e1b85124fe1de43f2b99dccc376f0ee8adff930c902600f9adb6e962",
+    "neg_schema_003_claim_id_missing": "ebd40746310cf4af85ca3c01ff4491112530990c15df276a9f44595134c0b009",
+    "neg_schema_004_claim_id_whitespace": "1b8c2e4c5821beceafc12c24c846b4ddb60c06005b3d8caae05231708dcff55e",
+    "neg_schema_005_definition_empty_object": "810df36d4a8bb76420315dd92a1ac2de79238b6114312272fa89dbfcc81ec861",
+    "neg_schema_006_definition_empty_string": "d833ef0a47fb1c5bd9412a17ec1eb675ccfade3faf55b1b4a64f388c306c4a63",
+    "neg_schema_007_definition_empty_list": "ae91e660a03528ddf88cfbcc4b0187514361a8ea43333649d3a28f27cf3c4b67",
+    "neg_schema_008_definition_missing": "0845dcb53bd189941495d72908ae49af40e1edf910e2d9807ef3c6257102779e",
+    "neg_solver_001_scs_primary": "998feed5476465de7abb1e201bbc2639e46878a301db029f756959a9f95e6eb8",
+    "neg_solver_002_unknown_mosek": "29eda1fb2faae068903aeff1e70fac87da3b3862a06f1812ba8a00f334b89b0c",
+    "neg_solver_003_missing_solver": "8bcda9738003290f9fb0be92c0280766685ae5be6143b82125bbc71423ed4a19",
+    "neg_solver_004_top_scs_only_flag": "739983e0c33c5ca453bca1e122a102df7a90bc1a69d2845e4e48714f9db90a07",
+    "neg_solver_005_top_only_scs_flag": "3f05abfc12db57717ab5a1ca7d9aca1c1594cbe15d2896896214074cfac3e4e5",
+    "neg_solver_006_top_scs_only_claim_flag": "ccb111b49d887d1c45f747d0d8e4636f10b9e1e8d18161b6c1255cfc30e66cb8",
+    "neg_solver_007_nested_scs_only_flag": "f4b63eab48dbef17770fcd42859cbd59579bc693107b5d065004e55ef47531c5",
+    "neg_solver_008_nested_only_scs_flag": "dccf7445008a90343a43d43701e1fca490225425adcb3b92613f17aca4fe497e",
+    "neg_solver_009_hidden_backend_scs": "9ec04bd6aacbb667212a2a4b396ab2a3131bd20aa3fc75c7b10566113ea3508c",
+    "neg_solver_010_solvers_used_list": "c1f8aaa480997f36633ccb870ad7b59887e549208da23901cf83ea65eb6b4f0e",
+    "neg_solver_011_solver_list_with_scs": "001e94923218db35d4b567295455234f929792d7a2b95f821d9e771d62d25474",
+    "neg_solver_012_status_missing": "6e069f03d1ff7e86c248b226201cf01f5fdd980a63f5f3c849eafd43107a04be",
+    "neg_solver_013_status_max_iter": "afed82642c5dd8bb4253b994cf13bc2c2a2ac43ee2c387cd9e5a466da7bee3da",
+    "neg_solver_014_status_feasible": "3331109b62734abde634f6b67a45cc47123bd8e9f0074441725877212915d0fc",
+    "neg_solver_015_nested_bad_overrides_top_good": "661cddb7bf967dfbd6b5cc457a65dfafa0629f7c2d7a72a865fbf63fc87159d5",
+    "neg_solver_016_top_status_bad": "5a98e20616e21ba4179e8f9c8b565d7d310ef422fb7d7a0dcad5df9f739850d2",
+    "neg_solver_017_second_solver_name_scs": "1926f61e98982ae46980275f241e147d275e73e2325bd2082aeb7ba94692561d",
+    "neg_tmat_001_nonpsd": "c8a045e6f0c46318780dad5c410843639021981aee8ec413f444824cbae89849",
+    "neg_tmat_002_bad_hash": "287ca246155324f1c9a1ac2e7d0f6a53930a8a104247a6ccc5b3dbf66a255abd",
+    "neg_tmat_003_matrices_not_list": "6833d6b1b98a2fcae8bca9150d00a6d599149d86f5e75bc744972462aa3e8d19",
+    "pos_001_baseline_upper": "2a9562e9a1f0b5c8a311e3f5a74e9ed03dec7e201b73d9060368be0b397cfc80",
+    "pos_002_receipt_eigenvalues_only": "291e2c9f1bce0063f240d0cb9dd3ab0197a2f1265fe023255fa86b91b937868a",
+    "pos_003_npz_keyed_matrix": "02082a513cf32d8e6483a437e8cfdf2e8701ca8da32e78d83e15e67391ba6ee6",
+    "pos_004_solver_lowercase_clarabel": "4eab868d4a10e375d83a963e4ba06e14652d1ddfa5468107f7726aa7dfb4f84a",
+    "pos_005_alt_level_key_npa_level": "ab1b48e558a651ddef4646af2f8aac5d969438ac8607bbf80846a1e279c19b89",
+    "pos_006_alt_top_level_objectives_solver": "24296eaf9deea07b9b92da9ac368eb7d8c155a4c13ba92c0f01c7146ebaad5b1",
+    "pos_007_boundary_tolerances": "048b61dcc3e996c0084d94e2920996d43ea890402939fcb11a58b64b33bcf189",
+    "pos_008_claimed_bound_consistent": "1fb9fc9bf221154c499d9c15fe02e2bdadf7cfed6e52d3f46e0cf935c7915388",
+    "pos_009_alternative_definition_keys": "2d36d9eef67a3416565660aeab485dc068f979052ad41a237ebe1f62058bb103",
+    "pos_010_claim_type_case_whitespace": "a63019a9142cb8ef3afba8d1a15255517ad28c576b3a278463aa2e7ef838c414",
+    "pos_011_psd_nested_lists": "e4dc92bdb0a545dc153afa9e4090469126fa928631e10eb20f99b5f70d3d45a3",
+    "pos_012_receipt_eigenvalues_boundary": "25940ccaeb4fea48bec8bfcf47edfdd02220aeb0d703b8e9320a1c1440af7789",
+    "pos_013_solver_optimal_inaccurate": "4f505b512a8856dfc8dfb6cd2fbe5e35a0fa0042378fad873debcf6995725e12",
+    "pos_014_receipt_mixed_consistent": "e7ccb65ebc7675b9fbfb753040dd6bea0368cb922156af57463c4fd9096ac2d1",
+    "pos_015_nonzero_tiny_gap_consistent": "065d715ca6cd43f578e5e5a375296cf4a97f9e70dfac8645d650f31e75ac036c"
+  },
+  "matrix_dir": "fixtures/manifests/_matrices",
+  "matrix_sha256": {
+    "_matrices/dual_1d.npy": "97543ef511946fb0ed9a767d663daec2de16bd78efcb58cc58de37e31c96c0e6",
+    "_matrices/dual_3d.npz": "5efb11d43539b0fc8120cb77eb35577f8b994a6f7160f3cd81e1851a87ad7bd6",
+    "_matrices/dual_corrupt.npy": "e56d1a08cc4b30a699fcbc820e354051bb3e3762d84af823ab22feee7701c60c",
+    "_matrices/dual_empty_0x2.npy": "8465b982d07844d91218a2129afe27b20c2809a2de8727045d12fe515ef5c7e9",
+    "_matrices/dual_multi.npz": "faf66f5e1ea91368611ef80b933e20e4a94cdcf1c64589c11b54c19d1688cdc0",
+    "_matrices/dual_nan.npy": "01d1c600faf097437847af4048c277e3cf93ff65c28097898faa8773f24606a5",
+    "_matrices/dual_nonhermitian.npy": "5a30bb8c2509694c407d835e9772be5b97fadcfdc54f7bdbe789e18e625bfde8",
+    "_matrices/dual_nonpsd.npy": "19a9b2ac9763f29cf31bde326ef24907fadcdf294b51735e78e8729b840d5bca",
+    "_matrices/dual_object.npy": "420b3f16d1c7e84e86917157081ed0ceac879884490c9f40d2ecf6fa9dfd85c3",
+    "_matrices/dual_psd.npy": "90bd3138468600f35d51f7703a0d3325dc0c56903c7bb2b2066e11e0b67a4c04",
+    "_matrices/dual_psd_as.txt": "90bd3138468600f35d51f7703a0d3325dc0c56903c7bb2b2066e11e0b67a4c04",
+    "_matrices/dual_strings.npy": "807669d6e08f07b65a57f1c2bde43bdae27603e7286fdae19c7a91edda8a0da5"
+  },
+  "schema": "qd-p6-w04-npa04-fixture-metadata/1"
+}

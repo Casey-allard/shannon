@@ -1,0 +1,33 @@
+{
+  "agent": "qd-p2-w15",
+  "pod": "pod2_vq_model_cert",
+  "assignment": "Independent verification that the 10 reduced VQ blocks reproduce the FULL 1080x1080 K_V at random symmetric/Hermitian moment parameter points (Round 2, task-42).",
+  "claim": "PASS: no critical mismatch. Using the canonical VQ_blocks_rowmajor.npz rows R0..R9 (sha256 b05bd57f3080333dadd05a657e28b476041757a0de8b4e8df78b5343640dd315, identical to Round-1 vq_blocks.npz and to the updated manifest), I independently built the full 1080x1080 K_V(x) in two ways (direct full-space moment formula and prior w06 full K_0 conjugated by message permutations). The two full constructions agree to max abs 1.42e-13 and are Hermitian to 0.0. Reconstructing the 10 complex master blocks (dims [42,20,12,6,24,12,24,12,48,24], each stored as row-major upper-triangle sqrt2 realified svec of nreal dims [84,40,24,12,48,24,48,24,96,48]) and applying the H0 copy multiplicities [1,9,1,9,1,9,1,9,2,18] yields exactly 1080 eigenvalues (sum master dim 224 -> 1080; realified 448 -> 2160). Across 29 parameter points (Round-1 SCS candidate, strengthened-SCS x, zero, 5 Gaussian full-parameter random points, small/large/Rademacher random points, 3 equality-consistent x=T_4208 z points, 15 unit basis vectors), the weighted block spectrum matches the full K_V spectrum to worst absolute 2.95823e-03 (at the artificial 1e2-scaled point with |eig|~4.0e5) and worst relative 3.20785e-08 over all points, 1.14519e-08 over the 13 main model points; typical Gaussian points have abs errors 4.7e-5..1.8e-4 at relative ~1e-8, consistent with float32 rounding of the exported rows. At the Round-1 SCS candidate full/union min eig are -0.042622297477293514 / -0.04262229752573979 (diff 4.8e-11), matching the published -0.042622297477293514 / -0.042622297525739636 values. Corrected export sign independently checked: all four updated manifest hashes match, and VQ_full_Apsd_rowmajor.npz VQ rows equal -R_k stacked exactly (max abs diff 0.0 vs +R 1400.82), with VQ b_psd tail zero. This is reduction/implementation verification only; no feasible/infeasible SDP claim, no alpha* claim.",
+  "status": "pass_no_critical_mismatch",
+  "best_residual": 3.207849898303256e-08,
+  "scripts": [
+    "scripts/verify_reduced_full.py",
+    "scripts/verify_vq_sign.py",
+    "scripts/make_summary.py"
+  ],
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/reduced_full_spectrum_check.json",
+    "outputs/vq_sign_check.json",
+    "outputs/logs_verify_reduced_full.log",
+    "outputs/logs_verify_vq_sign.log"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "scripts/verify_reduced_full.py",
+    "scripts/verify_vq_sign.py",
+    "scripts/make_summary.py",
+    "outputs/summary.json",
+    "outputs/reduced_full_spectrum_check.json",
+    "outputs/vq_sign_check.json",
+    "outputs/logs_verify_reduced_full.log",
+    "outputs/logs_verify_vq_sign.log"
+  ],
+  "notes": "best_residual here is the numeric key metric = worst relative spectral discrepancy (max |union_eigs - full_eigs| / max(1,max|eigs|)) across all 29 tested parameter points; it is NOT an SDP feasibility residual. Worst absolute spectral discrepancy is 2.9582292772829533e-03 (artificial 1e2-scaled random point; relative 7.2e-9) and worst over the 13 main model points is 1.1451859899661192e-08 relative. Block master Hermiticity error <=7.28e-12, realified eigenvalue-pair error <=6.40e-10, realification structure error <=4.00e-11. The 10 blocks are realified svec (float32 rows R_k with R_k x = svec(B_k(x))); the corrected full Apsd export stores -R_k on the VQ tail exactly. No missing/duplicated/mis-scaled block detected on any tested point; no critical mismatch to report. Read-only inputs: canonical model under runs/round2/pod1_quantum_upper_vq/model, Round-1 vq artifacts, prior w06 clique_localizers.py. Writes only under runs/round2/pod2_vq_model_cert/agents/qd-p2-w15/. No git, no installs, no __pycache__/binaries; all runs CUDA_VISIBLE_DEVICES='' with pinned Python -B -W error. No claim about VQ SDP feasibility or alpha*(C7^2)."
+}

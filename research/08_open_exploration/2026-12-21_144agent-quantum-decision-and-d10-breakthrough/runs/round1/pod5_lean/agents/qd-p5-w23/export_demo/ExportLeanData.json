@@ -1,0 +1,171 @@
+{
+  "certificate_id": "pod5-w23-example-psd-cholesky-farkas-sdp",
+  "lean_compile": {
+    "axioms": {
+      "Pod5Export.expFarkas_valid": [
+        "propext"
+      ],
+      "Pod5Export.expSdp_infeasible_valid": [
+        "propext"
+      ],
+      "Pod5Export.exp_exA2_cholesky_cholesky_valid": [
+        "propext"
+      ],
+      "Pod5Export.exp_exA_computed_ldl_valid": [
+        "propext"
+      ],
+      "Pod5Export.exp_exA_ldl_ldl_valid": [
+        "propext"
+      ]
+    },
+    "exit_code": 0,
+    "log_path": "compile.log",
+    "missing_axiom_lines": [],
+    "theorems": 5
+  },
+  "lean_declarations": [
+    {
+      "name": "Pod5Export.exp_exA_ldl_A"
+    },
+    {
+      "name": "Pod5Export.exp_exA_ldl_L"
+    },
+    {
+      "name": "Pod5Export.exp_exA_ldl_D"
+    },
+    {
+      "name": "Pod5Export.exp_exA_ldl_ldl_valid"
+    },
+    {
+      "name": "Pod5Export.exp_exA2_cholesky_A"
+    },
+    {
+      "name": "Pod5Export.exp_exA2_cholesky_G"
+    },
+    {
+      "name": "Pod5Export.exp_exA2_cholesky_cholesky_valid"
+    },
+    {
+      "name": "Pod5Export.exp_exA_computed_A"
+    },
+    {
+      "name": "Pod5Export.exp_exA_computed_L"
+    },
+    {
+      "name": "Pod5Export.exp_exA_computed_D"
+    },
+    {
+      "name": "Pod5Export.exp_exA_computed_ldl_valid"
+    },
+    {
+      "name": "Pod5Export.expFarkas_A"
+    },
+    {
+      "name": "Pod5Export.expFarkas_b"
+    },
+    {
+      "name": "Pod5Export.expFarkas_y"
+    },
+    {
+      "name": "Pod5Export.expFarkas_valid"
+    },
+    {
+      "name": "Pod5Export.expSdp_A0"
+    },
+    {
+      "name": "Pod5Export.expSdp_A1"
+    },
+    {
+      "name": "Pod5Export.expSdp_As"
+    },
+    {
+      "name": "Pod5Export.expSdp_b"
+    },
+    {
+      "name": "Pod5Export.expSdp_y"
+    },
+    {
+      "name": "Pod5Export.expSdp_S"
+    },
+    {
+      "name": "Pod5Export.expSdp_SL"
+    },
+    {
+      "name": "Pod5Export.expSdp_SD"
+    },
+    {
+      "name": "Pod5Export.expSdp_infeasible_valid"
+    }
+  ],
+  "lean_schema": "pod5-lean-rational-cert/1.0",
+  "namespace": "Pod5Export",
+  "obligations": [
+    {
+      "certificate_section": "psd_blocks[0](exA_ldl)",
+      "dimension": 3,
+      "kind": "ldl_factorization",
+      "lean_declaration": "Pod5Export.exp_exA_ldl_ldl_valid",
+      "lean_proof": "by decide",
+      "lean_proposition": "ldlValid 3 exp_exA_ldl_A exp_exA_ldl_L exp_exA_ldl_D = true",
+      "obligation_id": "psd.exA_ldl.ldl",
+      "source": "explicit ldl certificate",
+      "status": "emitted"
+    },
+    {
+      "certificate_section": "psd_blocks[1](exA2_cholesky)",
+      "dimension": 3,
+      "kind": "cholesky_factorization",
+      "lean_declaration": "Pod5Export.exp_exA2_cholesky_cholesky_valid",
+      "lean_proof": "by decide",
+      "lean_proposition": "choleskyValid 3 exp_exA2_cholesky_A exp_exA2_cholesky_G = true",
+      "obligation_id": "psd.exA2_cholesky.cholesky",
+      "source": "explicit cholesky certificate",
+      "status": "emitted"
+    },
+    {
+      "certificate_section": "psd_blocks[2](exA_computed)",
+      "dimension": 3,
+      "kind": "ldl_factorization",
+      "lean_declaration": "Pod5Export.exp_exA_computed_ldl_valid",
+      "lean_proof": "by decide",
+      "lean_proposition": "ldlValid 3 exp_exA_computed_A exp_exA_computed_L exp_exA_computed_D = true",
+      "obligation_id": "psd.exA_computed.ldl",
+      "source": "synthesized by exact_ldl_psd (permutation identity)",
+      "status": "emitted"
+    },
+    {
+      "certificate_section": "farkas",
+      "dimension": [
+        3,
+        3
+      ],
+      "kind": "linear_farkas",
+      "lean_declaration": "Pod5Export.expFarkas_valid",
+      "lean_proof": "by decide",
+      "lean_proposition": "farkasValid 3 3 expFarkas_A expFarkas_b expFarkas_y = true",
+      "obligation_id": "farkas.linear_infeasibility",
+      "source": "explicit rational A, b, y",
+      "status": "emitted"
+    },
+    {
+      "certificate_section": "sdp_infeasibility",
+      "dimension": 2,
+      "kind": "sdp_infeasibility",
+      "lean_declaration": "Pod5Export.expSdp_infeasible_valid",
+      "lean_proof": "by decide",
+      "lean_proposition": "sdpInfeasibleValid 2 expSdp_As expSdp_b expSdp_y expSdp_S expSdp_SL expSdp_SD = true",
+      "obligation_id": "sdp_infeasibility.farkas",
+      "source": "explicit equations, y, S, S_ldl",
+      "status": "emitted"
+    }
+  ],
+  "reference_verifier": {
+    "source_report_schema": "pod5-rational-cert/1.0",
+    "status": "PASS",
+    "tool": "rational_verifier_ref.py",
+    "version": "1.0.0"
+  },
+  "source_certificate": "example_certificate.json",
+  "tool": "export_lean_check.py",
+  "version": "1.0.0"
+}

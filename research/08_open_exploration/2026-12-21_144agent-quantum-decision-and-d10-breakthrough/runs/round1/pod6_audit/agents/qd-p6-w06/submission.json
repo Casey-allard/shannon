@@ -1,0 +1,228 @@
+{
+  "schema": "qd-pod6-worker-submission/1",
+  "campaign": "2026-12-21_144agent-quantum-decision-and-d10-breakthrough",
+  "pod": "pod6_audit",
+  "agent": "qd-p6-w06",
+  "reported_to": "qd-pod6",
+  "round": 1,
+  "phase": "pre-sync",
+  "status": "complete",
+  "assignment": "Deterministic adversarial fixture suite for the lean_module manifest path of checks/verify_lower_and_quantum.py; test static forbidden tokens, non-Init imports, wrong Lean version, nonzero compile exit, missing files/hash mismatch, disallowed/claimed-vs-parsed axioms, empty declarations, and --rerun-lean fresh #print axioms behaviour with tiny local Lean modules.",
+  "output_dir": "runs/round1/pod6_audit/agents/qd-p6-w06",
+  "deliverables": {
+    "readme": "README.md",
+    "script": "scripts/build_fixtures_and_run.py",
+    "entrypoint": "scripts/run_all.sh",
+    "results": "results.json",
+    "summary_table": "SUMMARY_TABLE.md",
+    "fixtures_dir": "fixtures/",
+    "fixtures_count": 133,
+    "captures_dir": "captures/",
+    "captures_count": 443,
+    "lean_dir": "lean/",
+    "lean_modules": [
+      "good_decide.lean", "good_classical.lean", "good_omega.lean", "good_rfl.lean",
+      "good_comments.lean", "good_benign_identifiers.lean", "good_namespace.lean",
+      "bad_compile.lean", "bad_sorry.lean", "bad_axiom.lean", "bad_native_decide.lean",
+      "bad_eval.lean", "bad_import_mathlib.lean", "bad_public_import.lean"
+    ]
+  },
+  "reproduce": "sh runs/round1/pod6_audit/agents/qd-p6-w06/scripts/run_all.sh",
+  "verifier": {
+    "path": "checks/verify_lower_and_quantum.py",
+    "version": "1.1.0",
+    "sha256": "da0a578ab9c4e7b9eba15d3b1648eb1ca47b11d320d665013e7b367023a2764d",
+    "sha256_unchanged_after_run": true,
+    "schema_exit_code": 0,
+    "schema_sha256": "4dc675f8088545e0a496da1b88cc68eec8342f3e677c5feda8fdb1a94fdb99bb",
+    "selftest": {
+      "exit_code": 0,
+      "ok": true,
+      "total": 64,
+      "passed": 64,
+      "failed": 0,
+      "capture": "captures/selftest.stdout.json"
+    }
+  },
+  "environment": {
+    "python": "/opt/homebrew/opt/python@3.15/bin/python3",
+    "python_version": "3.15.0",
+    "flags": ["-B", "-W", "error"],
+    "CUDA_VISIBLE_DEVICES": "",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "replay_pinned_lean": {
+      "path": "/Users/casey.allard/.elan/toolchains/leanprover--lean4---v4.32.2/bin/lean",
+      "short_version": "4.32.2",
+      "githash": "f3b06c705e6c85f5314019d5d3baab0fec5b580c",
+      "sha256": "1b370cfcbf44e80d1b004ab1b1ab9a4c73951f9f7c242140bcff9bc577576554"
+    },
+    "homebrew_lean": {
+      "path": "/opt/homebrew/bin/lean",
+      "short_version": "4.32.2",
+      "githash": "f3b06c705e6c85f5314019d5d3baab0fec5b580c",
+      "sha256": "110ee1796ee6343b363b04b87a08b91b736681df859e3161381c6a77e5bb9b5c"
+    }
+  },
+  "counts": {
+    "fixtures": 133,
+    "total_runs": 141,
+    "contract_runs": 123,
+    "contract_passed": 123,
+    "contract_failed": 0,
+    "probe_runs": 18,
+    "probes_matching_expected": 18,
+    "accept_expected_runs": 29,
+    "reject_expected_runs": 112,
+    "exit_code_0_runs": 29,
+    "exit_code_1_runs": 112,
+    "runs_with_empty_stderr": 141
+  },
+  "assertions": {
+    "exit_code_semantics": "all accepted manifests exit 0; all rejected manifests exit 1",
+    "determinism": {
+      "pos_decide_plain_stdout_byte_identical": true,
+      "rerun_pos_decide_stdout_byte_identical": true,
+      "json_out_file_equals_stdout": true
+    },
+    "hygiene": {
+      "clean": true,
+      "pycache_or_binaries": []
+    }
+  },
+  "fresh_axioms_evidence": {
+    "good_decide": {
+      "lean": "lean/good_decide.lean",
+      "statement": "theorem t : 1 + 1 = 2 := by decide",
+      "fresh_print_axioms_plain": "'t' does not depend on any axioms",
+      "lean_exit_code": 0,
+      "verifier_rerun_accept_exit_code": 0,
+      "replay_parsed_axioms": {"t": []}
+    },
+    "good_classical": {
+      "lean": "lean/good_classical.lean",
+      "statement": "theorem t (p : Prop) : p ∨ ¬p := Classical.em p",
+      "fresh_print_axioms_plain": "'t' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "lean_exit_code": 0,
+      "verifier_rerun_accept_exit_code": 0,
+      "replay_parsed_axioms": {"t": ["Classical.choice", "Quot.sound", "propext"]}
+    },
+    "good_omega": {
+      "lean": "lean/good_omega.lean",
+      "statement": "import Init.Omega; theorem t (n : Nat) : n + 1 = 1 + n := by omega",
+      "fresh_print_axioms_plain": "'t' depends on axioms: [propext, Quot.sound]",
+      "lean_exit_code": 0,
+      "verifier_rerun_accept_exit_code": 0,
+      "replay_parsed_axioms": {"t": ["Quot.sound", "propext"]}
+    }
+  },
+  "required_rejections_demonstrated": {
+    "forbidden_word_tokens": "45/45 rejected with file[0].static_no_forbidden_tokens (all LEAN_FORBIDDEN_TOKENS incl. sorry, admit, axiom, unsafe, partial, native_decide, bv_decide, macro, syntax, initialize, ...)",
+    "forbidden_hash_tokens": "6/6 rejected (#eval, #eval!, #exit, #guard_msgs, #guard_panic, #info_trees)",
+    "forbidden_options": "5/5 rejected (debug.skipKernelTC, compiler.extract_closed, warn.sorry, aesop.foo, trace.profiler.foo)",
+    "non_init_imports": "6/6 rejected with file[0].static_imports_init_only (Mathlib, Lean, Std, Foo.Bar, InitExtra, malformed import line); import Init and import Init.Omega accepted",
+    "wrong_lean_version": "7/7 rejected with lean.version_4_32_2 (4.32.1, 4.32.20, 4.32.2.1, 14.32.2, 4.32.3, numeric 4.322, missing); exact 4.32.2 and real long version strings accepted",
+    "compile_exit_nonzero": "5/5 rejected with lean.exit_code_zero (1, false, \"0\", -1, missing)",
+    "missing_file_hash_mismatch": "rejected via file[0].exists / file[0].sha256 (wrong, uppercase, missing, empty/non-list files, non-UTF8)",
+    "disallowed_or_mismatched_axioms": "rejected via axioms.allowed.t (sorryAx, myCustomAxiom, Lean.ofReduceBool) and axioms.claimed_matches.t (overclaim, underclaim, non-list claimed value)",
+    "capture_integrity": "rejected: empty [] axiom list, garbage capture, missing capture file, wrong declaration name, JSONL error message, JSONL sorry warning, conflicting duplicate reports, malformed list, declared declaration missing from axioms mapping",
+    "empty_declarations": "empty declarations list / missing declarations field / empty axioms mapping rejected via schema.declarations_nonempty and schema.axioms_mapping",
+    "schema": "empty claim_id, unknown manifest_kind, declaration not introduced in source, unsafe declaration name rejected"
+  },
+  "rerun_negative_evidence": [
+    {
+      "fixture": "rerun_neg_forged_capture_decide",
+      "plain": "exit 0 accepted (capture claims [propext] for decide theorem)",
+      "rerun": "exit 1 rejected; replay_parsed_axioms {\"t\": []}; failed capture.parsed_matches_replay, axioms.claimed_matches.t"
+    },
+    {
+      "fixture": "rerun_neg_underclaimed_classical",
+      "plain": "exit 0 accepted (capture claims no axioms for Classical.em p)",
+      "rerun": "exit 1 rejected; replay_parsed_axioms all three allowed; failed capture.parsed_matches_replay, axioms.claimed_matches.t"
+    },
+    {
+      "fixture": "rerun_neg_compile_error_forged",
+      "plain": "exit 0 accepted (non-compiling source + forged clean capture + exit_code 0)",
+      "rerun": "exit 1 rejected; fresh replay exit nonzero, replay_parsed_axioms {\"t\": [\"sorryAx\"]}; failed replay.file[0].exit_zero, replay.file[0].no_problems, capture.parsed_matches_replay, axioms.allowed.t, axioms.claimed_matches.t"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "documentation_mismatch",
+      "summary": "--schema/--help say --rerun-lean re-executes lean.command, but active verify_lean never reads lean.command; it independently replays the recorded source with pinned Lean --json --trust=0 and appends #print axioms per declared name, plus an import Init baseline-collision check. Unused _verify_lean_legacy is the only code that executes lean.command.",
+      "evidence_fixtures": ["rerun_pos_no_command", "rerun_probe_command_false", "rerun_probe_command_forged_echo"],
+      "recommendation": "Document actual source-replay semantics; treat lean.command as unvalidated/ignored."
+    },
+    {
+      "id": "F2",
+      "severity": "static_only_gap",
+      "summary": "Static import check can be bypassed with `public import` / `private import` because detection only matches stripped lines beginning with literal `import`; unused _LEAN_IMPORT_LINE_RE would match optional prefixes.",
+      "evidence_fixtures": ["probe_public_import", "probe_private_import"],
+      "recommendation": "Always run --rerun-lean at hard sync; option: wire _LEAN_IMPORT_LINE_RE into static import check."
+    },
+    {
+      "id": "F3",
+      "severity": "high_if_plain_only",
+      "summary": "Plain mode trusts a coherent captured #print axioms log and manifest exit_code 0. Forged/underclaimed captures and non-compiling source are accepted plain but rejected by --rerun-lean via capture.parsed_matches_replay / replay exit / axioms.allowed.",
+      "evidence_fixtures": ["rerun_neg_forged_capture_decide", "rerun_neg_underclaimed_classical", "rerun_neg_compile_error_forged"],
+      "recommendation": "Require --rerun-lean on every lean_module manifest at sync; plain-mode acceptance alone is insufficient."
+    },
+    {
+      "id": "F4",
+      "severity": "scope_limitation",
+      "summary": "Axiom checks iterate only declarations listed in the manifest; extra captured axiom reports (e.g. ghost depending on sorryAx) are ignored in plain and rerun modes.",
+      "evidence_fixtures": ["probe_capture_extra_undeclared_sorryAx"],
+      "recommendation": "Require every relied-upon theorem to be listed in files[*].declarations and axioms."
+    },
+    {
+      "id": "F5",
+      "severity": "low",
+      "summary": "Plain mode does not enforce *.lean extension (src.txt accepted); --rerun-lean rejects via bad_source_basename.",
+      "evidence_fixtures": ["probe_source_not_lean_ext"],
+      "recommendation": "Enforce extension statically or always rerun."
+    },
+    {
+      "id": "F6",
+      "severity": "informational",
+      "summary": "Version check is a substring regex: accepts v4.32.2 and full release strings; rejects 4.32.20, 4.32.2.1, 14.32.2, 4.32.1, 4.32.3, numeric 4.322, missing.",
+      "evidence_fixtures": ["pos_version_v_prefix", "pos_version_long_string", "reject_version_4_32_20", "reject_version_4_32_2_1"],
+      "recommendation": "None required for real lean --version strings; note it is not equality."
+    },
+    {
+      "id": "F7",
+      "severity": "low",
+      "summary": "Claimed axiom comparison is set-based; duplicate entries in claimed list accepted.",
+      "evidence_fixtures": ["probe_claimed_duplicate_axioms"],
+      "recommendation": "Optional strict list check."
+    },
+    {
+      "id": "F8",
+      "severity": "low",
+      "summary": "Declaration provenance accepts suffix matches: manifest declaring unqualified `t` matches source declaration `Foo.t` in namespace Foo; plain accepts, rerun rejects unresolved #print axioms t.",
+      "evidence_fixtures": ["probe_unqualified_name_for_namespaced_decl"],
+      "recommendation": "Use fully qualified names; rerun catches this."
+    },
+    {
+      "id": "F9",
+      "severity": "low",
+      "summary": "Top-level exit_code=0 fallback accepted when lean.exit_code absent.",
+      "evidence_fixtures": ["probe_exit_top_level_fallback"],
+      "recommendation": "Manifests should use nested lean.exit_code."
+    },
+    {
+      "id": "F10",
+      "severity": "hardening_note",
+      "summary": "_find_pinned_lean checks only --short-version == 4.32.2; LEAN_PINNED_SHA256 / LEAN_EXPECTED_COMMIT are not enforced, only recorded. In this environment selected elan binary's sha256 and githash match both constants.",
+      "evidence_fixtures": ["rerun_pos_decide (details.replay.identity)"],
+      "recommendation": "Enforce constants or document version-only gating."
+    }
+  ],
+  "hard_rules": {
+    "wrote_only_under_agent_dir": true,
+    "read_pods_1_to_5_round1_outputs": false,
+    "git_commands": false,
+    "installs": false,
+    "modified_checks": false,
+    "left_pycache_or_binaries": false
+  }
+}

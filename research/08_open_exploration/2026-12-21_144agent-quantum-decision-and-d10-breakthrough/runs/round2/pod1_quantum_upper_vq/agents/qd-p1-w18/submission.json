@@ -1,0 +1,97 @@
+{
+  "agent": "qd-p1-w18",
+  "full_agent_name": "qd-pod1/qd-p1-w18",
+  "pod": "pod1_quantum_upper_vq",
+  "round": 2,
+  "task": "task-41",
+  "tree_id": "tree-a7e8c2de89848c9d",
+  "assignment": "Gap sub-track continuation: investigate whether the valid V_Q Gram localizer / its scalar consequences imply the Gap strip inequality Tr V_{P_a} <= 3 (S_a >= 1) for d >= 4, or yield a new trace inequality; derive analytic bound from K_V PSD (Schur complement / trace consequences involving V_Q=sum_i B_i(Q0)); test numerically on w19 counterexample, w20 d=7 witness, Hales.",
+  "status": "partial/no-proof: K_V and all extracted scalar trace consequences do NOT imply Gap strip inequality; exact obstruction recorded; no counterexample to strip inequality; general Gap statement remains OPEN",
+  "claim": "For any protocol and square Q (B_i=sum_{u in Q}A_i^u, V_Q=sum_i B_i, tau=Tr/d, a=tau(H^2), b=tau(HV_Q), c=tau(V_Q^2)): K_V>=0 gives the 2x2 compression [[a,b],[b,c]]>=0, hence ac>=b^2 (Tr(H^2)Tr(V_Q^2)>=Tr(HV_Q)^2), and Schur complement L_{V_Q^2}>=L_{V_QH}L_{H^2}^dag L_{HV_Q}. Protocol gives c<=b<=a. Summing over a strip gives Tr(HV_{P_a})<=(7/2)Tr(H^2), which for uniform H is only the trivial TrV_P<=7/2 from d(Q)>=0, not 3. No scalar trace consequence implies TrV_P<=3: exact m=11 symmetric-average scalar point d=4, H=I_4/4, V_Q=(11/49)I_4 has a=1/16,b=11/196,c=121/2401, ac=b^2, c<=b<=a, replicated strip trace 22/7>3; Hales saturates ac-b^2=0 on occupied squares. Numerically K_V holds on Hales, w20 witness (lambda_max(sum P_b)=22/7>3 yet scalar K_V margin positive, strip mass=1), and w19 d=4 sum13 SDL counterexample converted to actual strip-local effects (max objective 2.01368<3). No proof of Gap strip inequality from K_V; general statement open.",
+  "status_scope": "Proved: K_V validity as Gram (re-proved), scalar compression ac>=b^2, Schur complement, protocol inequalities c<=b<=a, strip-sum Tr(HV_P)<=(7/2)Tr(H^2), exact scalar obstruction at m=11. Tested: Hales n=7 (d=1,m=10), w20 d=7 cyclic projection witness, w19 d=4 sum13 subspace counterexample (SDL refutation), 125 random admissible tuples. Open/negative: any analytic derivation of Tr V_{P_a}<=3 from K_V or scalar consequences; no new bound beating trivial 7/2; general strip inequality remains open. No alpha*(C7^2)<=10 claim.",
+  "proved": {
+    "K_V_scalar_compression": "For every w in W, [[tau(w^dag H^2 w), tau(w^dag H V_Q w)],[tau(w^dag V_Q H w), tau(w^dag V_Q^2 w)]] >= 0. At w=1: a c >= b^2 with a=tau(H^2), b=tau(HV_Q), c=tau(V_Q^2); unnormalized Tr(H^2)Tr(V_Q^2)>=Tr(HV_Q)^2.",
+    "schur_complement": "L_{V_Q^2} >= L_{V_QH} L_{H^2}^dag L_{H V_Q} on ran L_{H^2}.",
+    "protocol_trace_inequalities": "c <= b <= a, hence b^2/a <= c <= b <= a (or a=0 separately). Proof: c<=b via B_i<=H and V_Q^2=sum B_i^2; b<=a via support pinching Phi(X)=sum P_i X P_i and HS-norm contraction. c<=b and b<=a also hold for any protocol without K_V.",
+    "strip_sum_bound": "Tr(H V_{P_a}) <= (7/2) Tr(H^2), using sum_b V_{Q_{a,b}}=2V_{P_a} and Tr(HV_Q)<=Tr(H^2). For H=I_d/d this is Tr V_{P_a}<=7/2 (trivial d(Q)>=0 sum), not 3.",
+    "uniform_H_scalar_KV_trivial": "For H=I_d/d, w=1 K_V gives Tr(V_Q^2) >= (Tr V_Q)^2/d, the ordinary eigenvalue variance inequality; adds no new bound.",
+    "K_V_universal_PSD": "K_V is the Gram matrix of {H w, V_Q w : w in W} for tracial tau; it is PSD for any actual self-adjoint H,V_Q and operators W. It restricts only non-operator-realizable moment vectors."
+  },
+  "obstruction": {
+    "exact_m11_scalar_replica": {
+      "d": 4, "m": 11, "H": "I_4/4 = (1/4)I_4", "V_Q": "(44/49)H = (11/49)I_4",
+      "a_tau_H2": "1/16", "b_tau_HVQ": "11/196", "c_tau_VQ2": "121/2401",
+      "ac_minus_b2": "0 exactly", "c_le_b_le_a": true,
+      "tau_VQ": "11/49 = 44/(49*4)",
+      "replicated_strip_Tr_VP": "22/7",
+      "conclusion": "All scalar K_V (w=1) consequences plus c<=b<=a are satisfied/saturated at the exact m=11 symmetric average with Tr V_P=22/7>3. No scalar trace consequence of K_V can imply TrV_P<=3."
+    },
+    "Hales_saturation": "Hales n=7 occupied squares have a=b=c=1 so ac-b^2=0; empty squares a=1,b=c=0. No uniform positive determinant margin exists.",
+    "w20_invisible_to_scalar_KV": "w20 witness violates operator bound sum_b P_b<=3I (eigenvalue 22/7>3) while scalar K_V has ac-b^2=10/117649>0 and strip mass=1<=3.",
+    "w19_not_strip_counterexample": "w19 refutes SDL sum dim V_i<=3d (13>12) but actual optimal strip-local PSD effects under H=I_4/4 achieve only 2.0136823761422904<3.",
+    "missing_input": "Extracting Gap bound requires full K_V matrix (degree-4 moments, 13552 svec rows) jointly with all old blocks and message-level equations / multiple squares; no analytic trace route found. Full V_Q SDP expected to constrain moment relaxations (old SCS candidate K_V min eig -0.0426 per interface) but no certificate/proof produced here."
+  },
+  "numerical_tests": {
+    "file": "outputs/vq_config_tests.json",
+    "hales_n7": {
+      "d": 1, "m": 10, "independent_set_verified": true,
+      "strip_masses_Tr_VP": [3,3,3,3,3,2,3],
+      "S_a": [1,1,1,1,1,3,1], "D": 9,
+      "occupied_square": {"a": 1.0, "b": 1.0, "c": 1.0, "ac_minus_b2": 0.0, "psd_2x2_min_eig": 0.0},
+      "empty_square": {"a": 1.0, "b": 0.0, "c": 0.0, "ac_minus_b2": 0.0, "psd_2x2_min_eig": 0.0},
+      "all_squares_max_ac_minus_b2": 0.0,
+      "full_KV_toy_min_eig": 0.0,
+      "conclusion": "K_V PSD/saturated; strip inequality holds."
+    },
+    "w20_d7_witness": {
+      "d": 7, "w": [4,15,-5,15,0,5,10], "norm2": 616, "sum_w": 44, "w_dot_Uw": 0,
+      "idempotence_max_err": "~1e-15", "adjacent_product_max_norm": "~1e-15",
+      "ranks": [1,1,1,1,1,1,1], "sum_ranks": 7,
+      "lambda_max_sum_P_b": 3.142857142857143, "expected_22_7": 3.142857142857143,
+      "strip_local_normalization": "H=I_7/7, C_b=P_b/7, V_Q=(P_0+P_1)/7",
+      "a": 0.02040816326530612, "b": 0.005830903790087462, "c": 0.005830903790087464,
+      "ac_minus_b2": 8.49985975231409e-05, "b2_over_ac": 0.28571428571428553,
+      "strip_mass_Tr_VP": 1.0,
+      "full_KV_toy_min_eig": -5.327903189121697e-19,
+      "conclusion": "Operator bound sum P_b<=3I fails (22/7>3); scalar K_V strict margin positive; strip mass 1<=3."
+    },
+    "w19_d4_sum13_counterexample": {
+      "d": 4, "m": 7, "dims_V_i": [1,2,2,2,2,2,2], "sum_dims": 13, "3d": 12,
+      "max_forbidden_inner_product": 5.551115123125783e-17,
+      "per_message_optima": [0.25, 0.2639320225002103, 0.2928932188134525, 0.36285405741128407, 0.2752551286084109, 0.2517606507011519, 0.3169872981077807],
+      "max_strip_local_objective": 2.0136823761422904,
+      "threshold_3": 3.0,
+      "min_eig_H_minus_M_i": -4.039016602105984e-17,
+      "square_Q00": {"a": 0.0625, "b": 0.03532210566605619, "c": 0.028208473690278048, "ac_minus_b2": 0.0005153784569583394, "b2_over_ac": 0.7076745306437688},
+      "full_KV_toy_min_eig": -1.1854997384171644e-17,
+      "conclusion": "Refutes SDL (13>12) but not strip inequality; actual SL objective 2.01368<3; scalar K_V holds."
+    },
+    "random_lemma_checks": {
+      "file": "outputs/kv_lemma_checks.json", "n_tests": 125, "all_ok": true,
+      "inequalities": ["c <= b", "b <= a", "a*c >= b^2"],
+      "min_ac_minus_b2": 6.94912945961753e-10
+    }
+  },
+  "explicit_matrices": "No counterexample matrices. w20 cyclic projections P_b=U^b|w><w|U^{-b}/616 defined by w=[4,15,-5,15,0,5,10]; w19 exact integer lines read from read-only qd-p1-w19 exact_d4_sum13.json; Hales independent set listed in outputs/vq_config_tests.json. All numeric matrices/quantities are in outputs/vq_config_tests.json (floats) and the exact scalar Fraction values are recorded as strings in the m11 obstruction.",
+  "files": [
+    "GAP_STRIP_VQ.md",
+    "README.md",
+    "submission.json",
+    "scripts/analyze_vq_configs.py",
+    "scripts/verify_kv_lemmas.py",
+    "outputs/vq_config_tests.json",
+    "outputs/kv_lemma_checks.json"
+  ],
+  "read_only_inputs": [
+    "runs/round2/pod1_quantum_upper_vq/VQ_MODEL_INTERFACE.md",
+    "runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w19/outputs/exact_d4_sum13.json",
+    "runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w19/outputs/d4_sum13_real_construction.json",
+    "runs/round1/pod1_quantum_upper/agents/qd-p1-w20/PROJECTION_REPORT.md",
+    "prior campaign lq-p4u-w07/gap_operator.py (Hales sets)"
+  ],
+  "commands": {
+    "config_tests": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/analyze_vq_configs.py",
+    "lemma_checks": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/verify_kv_lemmas.py"
+  },
+  "closed_bucket_check": "Purely quantum Gap Lemma / V_Q Gram localizer analysis; no closed classical buckets revived. Writes only under round2/pod1_quantum_upper_vq/agents/qd-p1-w18/; read-only inputs only; no git, no installs, no GPU, CUDA_VISIBLE_DEVICES=''; pinned python -B -W error; no __pycache__/.pyc/binaries left; no SCS-only certificate claims."
+}

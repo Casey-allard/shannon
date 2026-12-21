@@ -1,0 +1,22 @@
+building independent moment model ...
+  nold=392 nX=20 nE=1463 nT=3082 total=4957  E_zero=162 T_zero=84
+verifying model hashes and formats ...
+evaluating at Round-1 SCS candidate ...
+  SCS K_V min eig -2.126492592242528e-06 svec diff 1.1971753104101594e-13
+  old SCS candidate p=0.0204054472 min eig -0.0426222974772935
+evaluating at random symmetric points ...
+  random z trial 0 svec diff 0.00021589199332083808 min eig -8355.78076262517
+  random z trial 1 svec diff 0.00028000353904644726 min eig -12237.837196927812
+  random z trial 2 svec diff 0.0001395003873767564 min eig -7873.124825121198
+  Aeq793@T max 0.0 raw diff 2.5163658733617922e-05
+  direct HA0 formula check (SCS, j=1) max diff 3.4858661185363297e-13
+explicit valid protocol tests ...
+  Hales K_V min eig -5.555074485656219e-15 mix min eig -1.1627498832645729e-17 random POVM min eig -1.1250783050711977e-16
+wrote /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w02/outputs/independent_rebuild.json elapsed 37.5 s
+{
+  "all_checks_pass": true,
+  "issues": [],
+  "summary": "Independent first-principles rebuild reproduces the exported 10 V_Q blocks: hash/format/row counts/column-major permutation verified, full 1080x1080 K_V(x) from moments matches model/VQ_blocks_rowmajor.npz at the Round-1 SCS candidate and at random S11xAut-symmetric equality-feasible points, spectra match the union of the 10 reduced blocks (with H0 copy weights), and K_V is PSD on explicit valid m=10 protocols (Hales and random direct-sum mixtures) and on arbitrary random POVM tuples as an algebraic Gram matrix.",
+  "issue_report": [],
+  "discrepancy_note": "VQ_MODEL_INTERFACE.md line 52 quotes -0.042622297525739636 as the Round-1 SCS candidate K_V min eig. That value belongs to the OLD unstrengthened scs_probe_x candidate (p=0.020405447160986193, x=reduction_map.T @ xr); it is reproduced to 1e-10 by our independent K_V. The current round-1 scs_vq_x.npz (strengthened SCS, p=0.00016973879645575465) gives K_V min eig -2.1265e-6, matching the model VQ blocks and the SCS PSD residual. No indexing/validity bug in the exported VQ blocks; the interface line is a stale reference to the earlier candidate."
+}

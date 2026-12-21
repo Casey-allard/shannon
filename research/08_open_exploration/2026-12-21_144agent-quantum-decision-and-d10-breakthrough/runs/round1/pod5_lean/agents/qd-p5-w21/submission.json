@@ -1,0 +1,539 @@
+{
+  "round": 1,
+  "agent": "qd-p5-w21",
+  "pod": "pod5_lean",
+  "task": "povm_gram_checker",
+  "claim": "Exact rational POVM/Gram certificate checker and soundness over Lean Init. For the real checker checkReal, acceptance of (B,G) means G = B^T B, conflict-edge Gram entries vanish, and the rank-one effects w_i w_i^T (columns w_i of B) sum entrywise to I; checkReal_sound proves the resulting operators form a valid rank-one POVM code with zero Hilbert-Schmidt inner product on every conflict edge of C7 x C7. For the complex-rational pairs model Cpx = Rat x Rat, checkComplex_sound proves the same for Hermitian effects w_i w_i^H and Gram G = B^H B. Theorems trace_effect_orthogonal and ctrace_ceffect_mul_zero prove the Gram orthogonality implications (zero inner product => zero effect-product trace) algebraically. The concrete rational toy (2 messages, 2 sites, local dimension 4, standard-basis projectors, B = G = I_4) is kernel-checked accepted and instantiated with the soundness theorem; its conflict combinatorics are checked by decide.",
+  "status": "proved (Lean)",
+  "compile_exit_code": 0,
+  "theorem_count": 52,
+  "theorems": [
+    {
+      "name": "Pod5.rsum_zero",
+      "statement": "(n : Nat) : rsum n (fun _ => (0 : Rat)) = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.rsum_congr",
+      "statement": "{n : Nat} {f g : Fin n → Rat} (h : ∀ i, f i = g i) : rsum n f = rsum n g",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.rsum_add",
+      "statement": "{n : Nat} (f g : Fin n → Rat) : rsum n (fun i => f i + g i) = rsum n f + rsum n g",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.rsum_mul_right",
+      "statement": "{n : Nat} (f : Fin n → Rat) (a : Rat) : rsum n (fun i => f i * a) = rsum n f * a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.rsum_mul_left",
+      "statement": "{n : Nat} (f : Fin n → Rat) (a : Rat) : rsum n (fun i => a * f i) = a * rsum n f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.dot_comm",
+      "statement": "{d : Nat} (u v : Fin d → Rat) : dot u v = dot v u",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.trace_mul_outer_eq_dot_mul",
+      "statement": "{d : Nat} (u v : Fin d → Rat) : matTrace (matMul (outer u u) (outer v v)) = dot u v * dot v u",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.trace_effect_orthogonal",
+      "statement": "{d : Nat} (u v : Fin d → Rat) (h : dot u v = 0) : matTrace (matMul (effect u) (effect v)) = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.Cpx.add_re",
+      "statement": "(a b : Cpx) : (a + b).re = a.re + b.re",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.Cpx.add_im",
+      "statement": "(a b : Cpx) : (a + b).im = a.im + b.im",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.Cpx.mul_re",
+      "statement": "(a b : Cpx) : (a * b).re = a.re * b.re - a.im * b.im",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.Cpx.mul_im",
+      "statement": "(a b : Cpx) : (a * b).im = a.re * b.im + a.im * b.re",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.Cpx.zero_re",
+      "statement": ": (0 : Cpx).re = 0",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.Cpx.zero_im",
+      "statement": ": (0 : Cpx).im = 0",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.Cpx.one_re",
+      "statement": ": (1 : Cpx).re = 1",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.Cpx.one_im",
+      "statement": ": (1 : Cpx).im = 0",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.Cpx.ext'",
+      "statement": "{a b : Cpx} (hr : a.re = b.re) (hi : a.im = b.im) : a = b",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.Cpx.add_comm",
+      "statement": "(a b : Cpx) : a + b = b + a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.Cpx.add_assoc",
+      "statement": "(a b c : Cpx) : a + b + c = a + (b + c)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.Cpx.add_four",
+      "statement": "(a b c d : Cpx) : (a + b) + (c + d) = (a + c) + (b + d)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.Cpx.add_zero",
+      "statement": "(a : Cpx) : a + 0 = a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.Cpx.mul_comm",
+      "statement": "(a b : Cpx) : a * b = b * a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.Cpx.mul_assoc",
+      "statement": "(a b c : Cpx) : a * b * c = a * (b * c)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.Cpx.mul_zero",
+      "statement": "(a : Cpx) : a * 0 = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.Cpx.zero_mul",
+      "statement": "(a : Cpx) : 0 * a = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.Cpx.mul_add",
+      "statement": "(a b c : Cpx) : a * (b + c) = a * b + a * c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.Cpx.add_mul",
+      "statement": "(a b c : Cpx) : (a + b) * c = a * c + b * c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.Cconj_re",
+      "statement": "(a : Cpx) : (Cconj a).re = a.re",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.Cconj_im",
+      "statement": "(a : Cpx) : (Cconj a).im = -a.im",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.csum_zero",
+      "statement": "(n : Nat) : csum n (fun _ => (0 : Cpx)) = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.csum_congr",
+      "statement": "{n : Nat} {f g : Fin n → Cpx} (h : ∀ i, f i = g i) : csum n f = csum n g",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.csum_add",
+      "statement": "{n : Nat} (f g : Fin n → Cpx) : csum n (fun i => f i + g i) = csum n f + csum n g",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.csum_mul_right",
+      "statement": "{n : Nat} (f : Fin n → Cpx) (a : Cpx) : csum n (fun i => f i * a) = csum n f * a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.csum_mul_left",
+      "statement": "{n : Nat} (f : Fin n → Cpx) (a : Cpx) : csum n (fun i => a * f i) = a * csum n f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.Cpx.four_swap",
+      "statement": "(a b c d : Cpx) : (a * b) * (c * d) = (a * d) * (b * c)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.ctrace_ceffect_mul",
+      "statement": "{d : Nat} (u v : Fin d → Cpx) : ctrace (cmatMul (ceffect u) (ceffect v)) = cdot v u * cdot u v",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.ctrace_ceffect_mul_zero",
+      "statement": "{d : Nat} (u v : Fin d → Cpx) (h : cdot u v = 0) : ctrace (cmatMul (ceffect u) (ceffect v)) = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.allFin_sound",
+      "statement": "{n : Nat} {p : Fin n → Bool} (h : allFin n p = true) : ∀ i : Fin n, p i = true",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.checkReal_gram",
+      "statement": "{m N d : Nat} {L : Layout m N} {B : Mat d N} {G : Mat N N} (h : checkReal m N d L B G = true) : G = gramB B",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.checkReal_conflict_zero",
+      "statement": "{m N d : Nat} {L : Layout m N} {B : Mat d N} {G : Mat N N} (h : checkReal m N d L B G = true) {i j : Fin N} (hc : conflictB L i j = true) : G i j = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.checkReal_complete",
+      "statement": "{m N d : Nat} {L : Layout m N} {B : Mat d N} {G : Mat N N} (h : checkReal m N d L B G = true) (r c : Fin d) : rsum N (fun i => effectB B i r c) = (if r = c then (1 : Rat) else 0)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.checkReal_sound",
+      "statement": "{m N d : Nat} {L : Layout m N} {B : Mat d N} {G : Mat N N} (h : checkReal m N d L B G = true) : IsValidRealPOVM m N d L (effectB B)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.checkReal_conflict_trace_zero",
+      "statement": "{m N d : Nat} {L : Layout m N} {B : Mat d N} {G : Mat N N} (h : checkReal m N d L B G = true) {i j : Fin N} (hc : conflictB L i j = true) : matTrace (matMul (effectB B i) (effectB B j)) = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.checkComplex_gram",
+      "statement": "{m N d : Nat} {L : Layout m N} {B : CMat d N} {G : CMat N N} (h : checkComplex m N d L B G = true) : G = cgramB B",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.checkComplex_conflict_zero",
+      "statement": "{m N d : Nat} {L : Layout m N} {B : CMat d N} {G : CMat N N} (h : checkComplex m N d L B G = true) {i j : Fin N} (hc : conflictB L i j = true) : G i j = (0 : Cpx)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.checkComplex_complete",
+      "statement": "{m N d : Nat} {L : Layout m N} {B : CMat d N} {G : CMat N N} (h : checkComplex m N d L B G = true) (r c : Fin d) : csum N (fun i => ceffectB B i r c) = (if r = c then (1 : Cpx) else 0)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.checkComplex_sound",
+      "statement": "{m N d : Nat} {L : Layout m N} {B : CMat d N} {G : CMat N N} (h : checkComplex m N d L B G = true) : IsValidComplexPOVM m N d L (ceffectB B)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.checkComplex_conflict_trace_zero",
+      "statement": "{m N d : Nat} {L : Layout m N} {B : CMat d N} {G : CMat N N} (h : checkComplex m N d L B G = true) {i j : Fin N} (hc : conflictB L i j = true) : ctrace (cmatMul (ceffectB B i) (ceffectB B j)) = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.toy_check",
+      "statement": ": checkReal 2 4 4 toyLayout toyB toyG = true",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.toy_code",
+      "statement": ": IsValidRealPOVM 2 4 4 toyLayout (effectB toyB)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.toy_conflict_true",
+      "statement": ": conflictB toyLayout 0 3 = true",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.toy_conflict_false",
+      "statement": ": conflictB toyLayout 0 2 = false",
+      "axioms": [
+        "propext"
+      ]
+    }
+  ],
+  "key_theorems": [
+    "Pod5.checkReal_sound",
+    "Pod5.checkReal_gram",
+    "Pod5.checkReal_conflict_zero",
+    "Pod5.checkReal_complete",
+    "Pod5.checkReal_conflict_trace_zero",
+    "Pod5.trace_effect_orthogonal",
+    "Pod5.trace_mul_outer_eq_dot_mul",
+    "Pod5.checkComplex_sound",
+    "Pod5.checkComplex_gram",
+    "Pod5.checkComplex_conflict_zero",
+    "Pod5.checkComplex_complete",
+    "Pod5.checkComplex_conflict_trace_zero",
+    "Pod5.ctrace_ceffect_mul_zero",
+    "Pod5.ctrace_ceffect_mul",
+    "Pod5.toy_check",
+    "Pod5.toy_code",
+    "Pod5.toy_conflict_true",
+    "Pod5.toy_conflict_false"
+  ],
+  "definitions": [
+    "Pod5.Cpx",
+    "Pod5.Mat",
+    "Pod5.CMat",
+    "Pod5.Layout",
+    "Pod5.checkReal",
+    "Pod5.checkComplex",
+    "Pod5.IsValidRealPOVM",
+    "Pod5.IsValidComplexPOVM",
+    "Pod5.conflictB",
+    "Pod5.adj7x2B"
+  ],
+  "files": [
+    "qd-p5-w21.lean",
+    "compile.log",
+    "axioms.log",
+    "exit_code.txt",
+    "lean_manifest.json",
+    "verifier.log",
+    "verifier_result.json",
+    "README.md",
+    "submission.json"
+  ],
+  "outputs": [
+    "compile.log",
+    "axioms.log",
+    "exit_code.txt",
+    "lean_manifest.json",
+    "verifier.log",
+    "verifier_result.json"
+  ],
+  "verifier": {
+    "tool": "checks/verify_lower_and_quantum.py",
+    "version": "1.1.0",
+    "ok": true,
+    "status": "verified",
+    "accepted": true,
+    "summary": {
+      "accepted_as_certificate": 1,
+      "checked": 1,
+      "failed": 0,
+      "passed": 1
+    },
+    "checks_total": 228,
+    "checks_failed": 0,
+    "replayed_declarations": 52,
+    "printed_declarations": 52,
+    "axiom_union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "manifest_declarations": 52
+  },
+  "source_sha256": "5704026edf7d3e7135d0ec39d53fd4d2309f8c26679b23f88ee2590e546ee702",
+  "manifest_sha256": "46b241a2501c8ad94eb3f79903ba76a00412545cd6e25fac7cf4c814e0def12d",
+  "falsifier": "A bug in the Lean kernel or a mismatch between the stated checker conditions and POVM semantics. The checker only accepts exact rational equalities (decidable Rat/Cpx equality); no floating point, no native_decide, no oracle. Scope limit: the module formalizes the checker semantics and C7 x C7 conflict predicate; it does not assert that any specific m=11 numerical POVM survives rationalization, nor does it supply a C7 x C7 m=11 certificate. The toy is a real rational 2-message x 2-site projector control, not an m=11 code.",
+  "closed_buckets_avoided": "N/A - Pod-5 certificate-verification formalization; no upper-bound mechanism or closed Bucket 1-37 family used.",
+  "blockers": []
+}

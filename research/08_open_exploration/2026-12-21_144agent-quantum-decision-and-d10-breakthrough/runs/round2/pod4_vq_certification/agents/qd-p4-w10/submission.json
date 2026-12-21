@@ -1,0 +1,104 @@
+{
+  "agent": "qd-p4-w10",
+  "pod": "pod4_vq_certification",
+  "round": 2,
+  "assignment": "Rational-dual / interval-certificate extraction attempt from any near-dual or candidate of the V_Q-strengthened model: exact rationalization of dual blocks/coefficients, interval arithmetic margins, test against checks/verify_rational_farkas.py schema; report honestly if no valid rational dual exists yet.",
+  "status": "honest_negative_gap_with_sign_erratum",
+  "claim": "No valid rational dual or interval Farkas certificate exists yet for the corrected-sign V_Q-strengthened model. The only available near-dual (w07 legacy candidate: stationarity 9.786e-11, bTy=8.491e-5<1, cone-feasible to ~2.6e-16) was built for the superseded pre-fix +R export enforcing the wrong inequality K_V<=0; on the corrected-sign model its stationarity residual is 877.286 and repair stalls (~413.5). Corrected-sign SCS (196 iters, inaccurate) gives p~0.020403, dual bound ~0.020666, dual residual 0.0673, no exclusion dual. Exact rational export VQ_exact_rational_* absent at finalization. Schema roundtrip diagnostic fixture passes 16/16 (ok=true, accepted=false); no full-model rational_farkas exclusion manifest is claimed.",
+  "sign_erratum": {
+    "issue": "First Pod1 Round-2 VQ export (~11:11 ET) stacked the 10 VQ blocks as +R instead of -R in conic form Ax+s=b, enforcing K_V(x)<=0 (invalid).",
+    "corrected_export_utc": "2026-12-21T16:23:35Z (11:23 UTC / 11:23 ET)",
+    "current_sign_check": "max|Apsd[19496:33048] + Rstack| = 0.0 (corrected -R); max|Apsd[19496:33048] - Rstack| = 1400.8226",
+    "hash_checks_all_match": true,
+    "pre_fix_artifacts_superseded": [
+      "Round-1 scs_vq_probe.py p~1.70e-4 result (withdrawn by Pod1)",
+      "w07 dual_candidate_legacy_wrong_sign.npz (pre-fix near-dual)",
+      "w07 dual_repair_run1/run2 summaries and legacy SCS dual"
+    ]
+  },
+  "key_numbers": {
+    "legacy_candidate_pre_fix_stationarity_linf": 9.78612746393992e-11,
+    "legacy_candidate_corrected_stationarity_linf": 877.2861485622809,
+    "legacy_candidate_y_ineq_min": 0.0,
+    "legacy_candidate_dual_block_min_eig_hermitian": -2.587249953156297e-16,
+    "legacy_candidate_bTy_float": 8.491002575269576e-05,
+    "legacy_candidate_corrected_model_valid": false,
+    "w07_corrected_repair_probe_stalled_stationarity_approx": 413.5,
+    "w07_corrected_scs_iters": 196,
+    "w07_corrected_scs_status": "solved (inaccurate - reached time_limit_secs)",
+    "w07_corrected_scs_p": 0.020403016872696286,
+    "w07_corrected_scs_dual_bound_bTy": 0.020665732637706543,
+    "w07_corrected_scs_dual_stationarity_linf": 0.06730692250629793,
+    "w07_corrected_scs_primal_res": 0.0010958741360889918,
+    "rationalization_bits20_stationarity": 0.0014976171143333047,
+    "rationalization_bits20_min_block_eig": -1.4103402760236287e-06,
+    "rationalization_bits20_n_indefinite_blocks": 15,
+    "rationalization_bits20_exact_bTy": "89/1048576",
+    "rationalization_bits40_stationarity": 8.195256772943312e-10,
+    "rationalization_bits40_min_block_eig": -1.6940658945174114e-21,
+    "rationalization_bits40_exact_bTy": "93359561/1099511627776",
+    "rationalization_bits60_stationarity": 9.78612746393992e-11,
+    "rationalization_bits60_exact_bTy": "24473648661751/288230376151711744",
+    "exact_rational_dual_achieved": false,
+    "schema_roundtrip_ok": true,
+    "schema_roundtrip_accepted": false,
+    "schema_roundtrip_checks_passed": "16/16"
+  },
+  "rationalization_attempt": {
+    "target": "legacy w07 near-dual for superseded +R model (methodological only; NOT a V_Q certificate)",
+    "bits_tested": [20, 40, 60],
+    "result": "Rounding leaves nonzero stationarity residual and boundary PSD blocks only PSD to float tolerance at 40-60 bits; at 20 bits 15 blocks indefinite. Exact rational PSD and exact zero stationarity were not achieved. Exact rational algebraic coefficient export absent. No exclusion manifest emitted."
+  },
+  "schema_test": {
+    "verifier": "checks/verify_rational_farkas.py v1.0.1",
+    "fixture": "outputs/schema_roundtrip_diagnostic_manifest.json",
+    "fixture_kind": "50x50 rational PSD block (dimension matching old:M2_triv), L=1 Tr(X)=50, feasibility_primal X=I_50, claim_type diagnostic",
+    "report": "outputs/schema_roundtrip_verify.json",
+    "ok": true,
+    "accepted": false,
+    "note": "format/parser test only; NOT a V_Q or C7 certificate"
+  },
+  "closed_buckets_screened": [
+    "No Bucket 1-37 mechanism reopened; this is Round-2 V_Q model certification support (task-44) checking whether the strengthened degree-4 model yields a Farkas dual.",
+    "Sign-corrected V_Q model only; pre-fix +R artifacts and any dual bound bTy<1 derived from them are rejected."
+  ],
+  "assumption_broken": "The Round-1/early-Round-2 +R VQ export and its near-dual (bTy=8.491e-5<1) would have appeared to certify exclusion; the sign erratum invalidates that. No assumption-broken new bound is claimed.",
+  "honest_verdict": "No valid rational dual, interval certificate, or accepted rational_farkas manifest for the corrected-sign V_Q-strengthened model exists at this seat. The apparent near-dual is an artifact of the superseded wrong-sign model. Corrected-sign solver evidence is inaccurate/incomplete and numerically near p~1/49, not an exclusion. Record the sign erratum and wait for (i) corrected-sign exact rational model export and (ii) a converged corrected-sign primal/dual candidate before rational-dual extraction.",
+  "limitations": [
+    "Legacy near-dual invalid on corrected model (stationarity 877.286 vs 9.786e-11 on pre-fix).",
+    "No exact rational coefficient export VQ_exact_rational_* present at finalization; exported matrices are float images of algebraic coefficients.",
+    "Exact PSD of rounded boundary blocks not established; exact zero rational stationarity not achieved.",
+    "Full-model rational_farkas manifest not serialized: verifier requires dense length-L free-variable coefficients (L~33841), impractical plus no certificate exists.",
+    "Schema roundtrip fixture is diagnostic only, accepted=false by design."
+  ],
+  "evidence_files": [
+    "README.md",
+    "submission.json",
+    "scripts/final_rationalization_audit.py",
+    "scripts/inspect_round1_vq_dual.py",
+    "outputs/final_rationalization_audit.json",
+    "outputs/schema_roundtrip_diagnostic_manifest.json",
+    "outputs/schema_roundtrip_verify.json",
+    "outputs/round1_scs_vq_dual_inspection.json"
+  ],
+  "outputs": [
+    "outputs/final_rationalization_audit.json",
+    "outputs/schema_roundtrip_diagnostic_manifest.json",
+    "outputs/schema_roundtrip_verify.json"
+  ],
+  "scripts": [
+    "scripts/final_rationalization_audit.py",
+    "scripts/inspect_round1_vq_dual.py"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "scripts/final_rationalization_audit.py",
+    "scripts/inspect_round1_vq_dual.py",
+    "outputs/final_rationalization_audit.json",
+    "outputs/schema_roundtrip_diagnostic_manifest.json",
+    "outputs/schema_roundtrip_verify.json",
+    "outputs/round1_scs_vq_dual_inspection.json"
+  ],
+  "notes": "Superseded pre-fix inspection output round1_scs_vq_dual_inspection.json retained for history; authoritative corrected-sign audit is final_rationalization_audit.json. No protected paths, no git, no new agents."
+}

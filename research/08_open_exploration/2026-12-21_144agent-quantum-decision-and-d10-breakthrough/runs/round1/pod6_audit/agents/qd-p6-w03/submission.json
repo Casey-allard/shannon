@@ -1,0 +1,258 @@
+{
+  "agent": "qd-p6-w03",
+  "artifact_manifest": {
+    "file_count": 276,
+    "path": "captured/artifact_manifest.json",
+    "sha256": "b82125847b677b3719ad689a8e9cb82bc8dd41ba4f5589bd0f0e8dedb7b8133c"
+  },
+  "assignment": "Deterministic adversarial fixture suite for the exact Fraction continuous_torus path: valid exact rational packings including boundary cases must be accepted; tampered/invalid ones must be rejected with captured exit codes and exact failed_checks.",
+  "campaign": "2026-12-21_144agent-quantum-decision-and-d10-breakthrough",
+  "captured_checks": {
+    "batch_controls": {
+      "accept_batch": {
+        "checked": 29,
+        "exit_code": 0,
+        "ok": true,
+        "report": "captured/batch_accept.json",
+        "report_sha256": "a26ff6d560fdc31421eac0ff37975e1a132dbbfdf5c5401bbc2a387e7a6b111a",
+        "summary": {
+          "accepted_as_certificate": 29,
+          "checked": 29,
+          "failed": 0,
+          "passed": 29
+        }
+      },
+      "all_batch": {
+        "checked": 129,
+        "exit_code": 1,
+        "ok": true,
+        "report": "captured/batch_all.json",
+        "report_sha256": "0482fa809d47fa4097d4147d3b2f6f93e78de0223c2e807000dbb6f51a81f57b",
+        "summary": {
+          "accepted_as_certificate": 29,
+          "checked": 129,
+          "failed": 100,
+          "passed": 29
+        }
+      },
+      "schema": {
+        "exit_code": 0,
+        "ok": true,
+        "problems": [],
+        "report": "captured/verifier_schema.json",
+        "report_sha256": "4dc675f8088545e0a496da1b88cc68eec8342f3e677c5feda8fdb1a94fdb99bb"
+      },
+      "selftest": {
+        "exit_code": 0,
+        "failed": 0,
+        "ok": true,
+        "passed": 64,
+        "problems": [],
+        "report": "captured/verifier_selftest.json",
+        "report_sha256": "cb8fc0e981df70cabf7cd4fb0730bea8ec18dc5e14cc71a75c565622e79f21f0",
+        "total": 64
+      }
+    },
+    "exit_codes": "captured/exit_codes.json",
+    "per_fixture_reports_dir": "captured/reports/",
+    "run_log": "captured/run_log.json",
+    "summary_table": "captured/summary.md"
+  },
+  "determinism": {
+    "fixture_build_replay": {
+      "all_identical": true,
+      "exit_code": 0,
+      "fixture_count_after": 129,
+      "fixture_count_before": 129,
+      "manifest_sha256_after": "29410734f7a83b83d47c7cd70c34a63a83a7313d2a92045f8010d7c8adbeb959",
+      "manifest_sha256_before": "29410734f7a83b83d47c7cd70c34a63a83a7313d2a92045f8010d7c8adbeb959",
+      "schema": "pod6-torus-build-determinism/1",
+      "stderr_empty": true
+    },
+    "verifier_replay": {
+      "all_identical": true,
+      "fixtures_checked": 129,
+      "fixtures_with_identical_empty_stderr": 129,
+      "fixtures_with_identical_exit_code": 129,
+      "fixtures_with_identical_stdout": 129,
+      "mismatches": [],
+      "report_files_equal_to_stdout": 129,
+      "schema": "pod6-torus-determinism/1"
+    }
+  },
+  "findings": [
+    "All 129 fixtures matched their expected classification and exact ordered failed_checks; 29 expected accepts exited 0 with accepted=true and 100 expected rejects exited 1 with accepted=false.",
+    "Cyclic-Linfinity boundary convention confirmed: distance exactly 1 in at least one coordinate is accepted (including wrap side 0 vs 5/2), while strictly <1 in every coordinate is rejected via conflict_certificate with the exact first pair.",
+    "Exact Fraction arithmetic is not fooled by float64 rounding: d=1 and d=2 pairs at exact distance 1-10^-30 are rejected, while 1+10^-30 and wrap-side 5/2-10^-30 are accepted; 7/2+10^-30, -10^-30 and 7/2 are rejected by the exact half-open [0,7/2) range check.",
+    "Integral-valued JSON floats (0.0, 1.0, 1e0) are rejected as floats; decimal/scientific strings, zero denominators (1/0, 0/0), negative or plus-signed denominators (1/-2, 1/+2), and malformed strings including trailing newlines and non-ASCII digits are rejected under schema.coords_exact_rational_in_range.",
+    "Quoted 'NaN'/'Infinity' strings fail schema.coords_exact_rational_in_range as bad rational strings; bare JSON NaN/Infinity/-Infinity, 1e400 overflow, duplicate object keys, trailing comma, UTF-8 BOM and invalid UTF-8 are rejected earlier as kind=parse_error with failed_checks ['json.strict_parse'].",
+    "Duplicate points fail both duplicates_unique and conflict_certificate; canonical Fraction equality catches 1/2 vs 2/4, JSON int 1 vs string 2/2, and a huge-denominator equivalent of 1/2.",
+    "Missing/invalid kind returns the single early failure schema.kind (result kind 'unknown' when missing/non-object); missing points, invalid d, invalid claimed_M and other envelope failures produce exactly the schema failures recorded in EXPECTED.json without over-running skipped checks.",
+    "Large-M integer-LCM path verified in both branches: d=6 M=729 numpy int64 path and d=5 M=243 pure-Python big-int path (P=3.5e20 > 2^62). Both accept valid boundary packings with fraction_crosscheck_sample passing, and both reject tampered conflict pairs [0,1] with failed checks ['fraction_crosscheck_sample','conflict_certificate'].",
+    "No accept/reject discrepancy or verifier defect was found in the pinned v1.1.0 continuous_torus path within this adversarial scope."
+  ],
+  "fixture_suite": {
+    "accept_exit_code": 0,
+    "all_assertions_passed": true,
+    "categories": {
+      "accept_boundary": 22,
+      "conflict_strictly_below_one": 15,
+      "dimension_schema": 16,
+      "dispatch_schema": 4,
+      "duplicates": 4,
+      "envelope": 16,
+      "format_float": 4,
+      "format_string": 22,
+      "format_tolerance": 3,
+      "huge_denominator": 3,
+      "large_M_integer_lcm": 2,
+      "nan_inf": 5,
+      "range": 5,
+      "strict_json": 8
+    },
+    "expected_accept": 29,
+    "expected_reject": 100,
+    "expected_sha256": "3d018b055575a55ac7a5f0e8eaa9b3eda15dd8f533d899f4cb7f5fffd589731a",
+    "expected_table": "EXPECTED.json",
+    "fixture_count": 129,
+    "fixtures_dir": "fixtures/",
+    "per_fixture_assertions_failed": 0,
+    "per_fixture_assertions_passed": 129,
+    "reject_exit_code": 1
+  },
+  "hygiene": {
+    "no_binaries": true,
+    "no_git_commands": true,
+    "no_installs": true,
+    "no_other_campaign_writes": true,
+    "no_pycache_or_pyc": true,
+    "pods_1_to_5_outputs_unread": true,
+    "scratch_removed": true
+  },
+  "independent_recheck": {
+    "note": "Independent reimplementation; does not import the pinned verifier. Uses strict JSON re-parsing plus exact Fraction and integer-LCM cyclic-distance methods.",
+    "script": "scripts/independent_check.py",
+    "summary": {
+      "all_ok": true,
+      "checked": 129,
+      "math_assertion_failures": 0,
+      "method_disagreements": 0,
+      "verdict_agreements": 129,
+      "verdict_mismatches": 0
+    }
+  },
+  "key_artifact_hashes": {
+    "EXPECTED.json": {
+      "sha256": "3d018b055575a55ac7a5f0e8eaa9b3eda15dd8f533d899f4cb7f5fffd589731a",
+      "size_bytes": 82111
+    },
+    "README.md": {
+      "sha256": "f5ee7178cadd3b1ea82c716f3fa60ec66fbde1aa72400ad78dd7e14a5d60abd6",
+      "size_bytes": 11769
+    },
+    "captured/artifact_manifest.json": {
+      "sha256": "b82125847b677b3719ad689a8e9cb82bc8dd41ba4f5589bd0f0e8dedb7b8133c",
+      "size_bytes": 50732
+    },
+    "captured/batch_accept.json": {
+      "sha256": "a26ff6d560fdc31421eac0ff37975e1a132dbbfdf5c5401bbc2a387e7a6b111a",
+      "size_bytes": 62417
+    },
+    "captured/batch_all.json": {
+      "sha256": "0482fa809d47fa4097d4147d3b2f6f93e78de0223c2e807000dbb6f51a81f57b",
+      "size_bytes": 219296
+    },
+    "captured/build_determinism.json": {
+      "sha256": "f5a1c1c93da6494e4e99bb93edf747ba30887832a62009bcfa580fdaf1b1a34c",
+      "size_bytes": 368
+    },
+    "captured/determinism.json": {
+      "sha256": "1bb2e9b131b1344860480aa4a78449753e90457294ebc519557657aaf7f51cb4",
+      "size_bytes": 286
+    },
+    "captured/exit_codes.json": {
+      "sha256": "80df461e6dbd07fdad7d124e36702cf881fd27f577c85ac711860150ba3eb66e",
+      "size_bytes": 4674
+    },
+    "captured/independent_check.json": {
+      "sha256": "cd08dc4a0313932b5c6020ddc736a1c7dc26719e7799e88c62b4046f52505a1b",
+      "size_bytes": 62254
+    },
+    "captured/run_log.json": {
+      "sha256": "af9cd2fdd0c9af771fcfe27bad1ab47b9418d56068800eb05912ca8c771a807e",
+      "size_bytes": 185459
+    },
+    "captured/summary.md": {
+      "sha256": "9a664da174c55d8de0beef154699d51b55491df5eaeb83c05c3fd490e7348170",
+      "size_bytes": 13827
+    },
+    "captured/verifier_identity.json": {
+      "sha256": "05a0619e8207c343d9596309f210ba4675e84304aff33bed252793cc81f06e3e",
+      "size_bytes": 491
+    },
+    "captured/verifier_schema.json": {
+      "sha256": "4dc675f8088545e0a496da1b88cc68eec8342f3e677c5feda8fdb1a94fdb99bb",
+      "size_bytes": 5912
+    },
+    "captured/verifier_selftest.json": {
+      "sha256": "cb8fc0e981df70cabf7cd4fb0730bea8ec18dc5e14cc71a75c565622e79f21f0",
+      "size_bytes": 17861
+    },
+    "scripts/build_fixtures.py": {
+      "sha256": "ee13dcc2f00561d01ad6da48c19ca60bc4bef8bbf4ddcb3da6e3c469a12209c6",
+      "size_bytes": 47039
+    },
+    "scripts/check_build_determinism.py": {
+      "sha256": "3dcc93659ccece5a5b82c7e743f60b1734331e2472243a4884a4570b491d0ddd",
+      "size_bytes": 1973
+    },
+    "scripts/independent_check.py": {
+      "sha256": "ed808e94de2172eefe2d87c082eea80f434ed364fd1ebcf17c19547ad4ad75ce",
+      "size_bytes": 10864
+    },
+    "scripts/make_submission.py": {
+      "sha256": "bee1d7002844d95c38ed672ea48586189147d76ddf94b1c61a914c9c11a60c9d",
+      "size_bytes": 10535
+    },
+    "scripts/run_suite.py": {
+      "sha256": "5ecaf5aa6b45d1b821ab8f2f698945716f34843c788d154356bdc9734af6c056",
+      "size_bytes": 21977
+    }
+  },
+  "limitations": [
+    "Scope is the pinned v1.1.0 continuous_torus exact Fraction path only; other verifier kinds are not exercised here.",
+    "Round-1 isolation observed: no Pod-1..5 outputs were read; only campaign-root briefs, the shared checks/ verifier and this agent's own workspace were used.",
+    "Large-M fixtures are structured product-grid packings designed to trigger exact integer-LCM branches at modest size; they are verifier-path tests, not record-scale torus constructions.",
+    "Passing this suite checks the pinned implementation on these adversarial classes; it is not a proof of universal verifier correctness."
+  ],
+  "pinned_verifier": {
+    "path": "checks/verify_lower_and_quantum.py",
+    "selftest": {
+      "exit_code": 0,
+      "failed": 0,
+      "ok": true,
+      "passed": 64,
+      "problems": [],
+      "report": "captured/verifier_selftest.json",
+      "report_sha256": "cb8fc0e981df70cabf7cd4fb0730bea8ec18dc5e14cc71a75c565622e79f21f0",
+      "total": 64
+    },
+    "sha256_after_runs": "da0a578ab9c4e7b9eba15d3b1648eb1ca47b11d320d665013e7b367023a2764d",
+    "sha256_before_runs": "da0a578ab9c4e7b9eba15d3b1648eb1ca47b11d320d665013e7b367023a2764d",
+    "sha256_pinned": "da0a578ab9c4e7b9eba15d3b1648eb1ca47b11d320d665013e7b367023a2764d",
+    "version": "1.1.0"
+  },
+  "pod": "pod6_audit",
+  "reproduce_commands": [
+    "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/build_fixtures.py",
+    "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/independent_check.py",
+    "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/run_suite.py",
+    "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/run_suite.py --determinism",
+    "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/check_build_determinism.py",
+    "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/make_submission.py"
+  ],
+  "role": "independent adversarial auditor (worker w03)",
+  "round": 1,
+  "schema": "pod6-agent-submission/1",
+  "status": "complete"
+}

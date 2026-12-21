@@ -1,0 +1,132 @@
+{
+ "schema": "qcert-vq-submission-v2",
+ "agent": "qd-p1-w09",
+ "pod": "qd-pod1",
+ "parent": "qd-pod1",
+ "task_id": "task-41",
+ "tree_id": "tree-a7e8c2de89848c9d",
+ "round": 2,
+ "assignment": "adapt rationalization/certification pipeline to VQ-strengthened model; monitor w07/w08/w17 candidates; exact dual/Farkas verification with 32 PSD blocks, 44 ineq, free y_eq; exact factorization/shift; adapter for w03 exact-rational basis export; honest status if no candidate",
+ "status": "pipeline_and_adapters_ready_validated_no_valid_dual_no_exact_certificate",
+ "exact_certificate_status": {
+  "m11_vq_certificate": "NOT PRODUCED",
+  "valid_numeric_dual_Y_ge_0_available": false,
+  "reason": "No valid numeric dual candidate exists on disk for the corrected VQ model; corrected primal appears feasible near p=1/49. All observed SCS/CLARABEL outputs are diagnostic with nonzero dual stationarity and/or exact-PSD failures after rationalization. Exact rational run on corrected w17 feas_p_1e-3 dual returned not_certified (stationarity residual 9.875e-6, pairing +5.5e-13, 22/32 blocks PSD).",
+  "claim_alpha_star_c7_sq_le_10": false,
+  "alpha_star_status": "open; 10 <= alpha*(C7^2) <= 11"
+ },
+ "corrected_model_guard": {
+  "VQ_MODEL_SHA256.json_sha256": "ab7f1a54f797dcd96af02f43ed2bf7fe09cd1e85b15e454edf5022014ebe7b8a",
+  "corrected_full_rowmajor_Apsd_sha256": "51caee1a030490871b4ec1fd892a2e4b1ca75a5da9f2a5da871bfb83b199b2ad",
+  "corrected_red4208_rowmajor_Apsd_sha256": "3d1a3a2d6ae8e74f4833c522ba806ba8022ca7a0e1ba8a404b7551225a9f8457",
+  "old_exports_refused": true,
+  "pre_erratum_candidates_rationalized": false,
+  "note": "VQ rows now -R; slack b-Ax=+svec(K_V); Round-1 scs_vq_probe p=1.7e-4 withdrawn"
+ },
+ "deliverables": {
+  "README.md": {
+   "sha256": "c575dbc019556eb8baeb1d354623c96953917e386ad87515178db65222b4f869",
+   "bytes": 12021
+  },
+  "scripts/certify_dual.py": {
+   "sha256": "0eb60e514cb1d26508533d5fab5158e8e514159c1d9276703543dd9ba6fc69cc",
+   "bytes": 146469,
+   "capabilities": [
+    "round-1 natural rational block pipeline preserved",
+    "VQ conic adapter: 32 PSD blocks up to 96 real/48 complex, 44 ineq lambdas, free y_eq; corrected-model hash guard",
+    "exact Q(sqrt2) LDL PSD for svec sqrt2 rowmajor and colmajor layouts, zero-pivot boundary handling, optional sparse factorization with factor_ok",
+    "exact integer-scaled stationarity A^T z + q = 0 and exact pairing b^T z sign",
+    "exact rational per-block diagonal shift search (shifted z is certified object)",
+    "synthetic VQ-like selftests incl. positive/negative/layout/auto-shift",
+    "w03 exact-rational 32-block basis export adapter to natural rational block spec"
+   ]
+  },
+  "outputs/vq_pipeline_selftest.json": {
+   "sha256": "8b0d4bf4dbc2d2e404e344fdf87aec2fc1a389ef0608c3783d74232cbfec873e",
+   "bytes": 10329,
+   "all_passed": true,
+   "passed": 5,
+   "total": 5
+  },
+  "outputs/pipeline_selftest_round1_compat.json": {
+   "sha256": "27e4de9636a929165315d5237e609c99abcdfaf5ce60527926493778a2f8dc76",
+   "bytes": 24834,
+   "all_passed": true,
+   "passed": 9,
+   "total": 9
+  },
+  "outputs/cand_scs_vq_feas_p_1e-3_exact.json": {
+   "sha256": "877eb0d1078be150b4719f17799acd71f3f34ab5aa1b3017708d14492337dcbd",
+   "bytes": 333273,
+   "status": "not_certified",
+   "candidate": "qd-p1-w17/outputs/scs_vq_feas_p_1e-3_y.npz",
+   "corrected_apsd_sha256": "3d1a3a2d6ae8e74f4833c522ba806ba8022ca7a0e1ba8a404b7551225a9f8457",
+   "result_summary": {
+    "variant": "red", "layout": "rowmajor", "data_den": 1099511627776, "z_den": 1099511627776,
+    "lambda_all_nonneg": true,
+    "all_dual_blocks_psd_exact": false,
+    "n_blocks_exact_psd": 22,
+    "n_blocks_total": 32,
+    "stationarity_exact": false,
+    "stationarity_max_abs_residual": 9.87512124614158e-06,
+    "stationarity_n_nonzero": 2033,
+    "pairing_fraction": "166301133735/302231454903657293676544",
+    "pairing_float": 5.502442946847211e-13,
+    "pairing_negative": false,
+    "certified": false
+   }
+  },
+  "outputs/w03_exact_adapter_full.json": {
+   "sha256": "71d4ca5d349df2724e9ba97827621e4a52e732eebfb6331c2731ea313b32830d",
+   "bytes": 696,
+   "summary": "4957 vars, 76 blocks (32 PSD + 44 ineq), PSD coef nnz 196533, ineq nnz 251, 749 eq (12864 nnz)"
+  },
+  "outputs/w03_exact_adapter_red.json": {
+   "sha256": "46c7f8a7b3a13e89648853a4b85bea57465969736136fb38f8670b2535ad2a91",
+   "bytes": 690,
+   "summary": "4208 vars, 76 blocks (32 PSD + 44 ineq), PSD coef nnz 1005647, ineq nnz 202, 0 eq"
+  },
+  "outputs/w03_exact_adapter_full_normalized.json": {
+   "sha256": "92dcddaba378e13596f8f0d7e632d71d4b12c26293355cd0fc7a620aeee73c6d",
+   "bytes": 870,
+   "normalize_data_sha256": "f17268d13379e7498765bfcecf6cf86087d47f3f15b41d5877a36ed2742f493c",
+   "normalize_elapsed_s": 11.12819566600956
+  }
+ },
+ "vq_selftest_summary": [
+  {"name": "vq_like_farkas_rowmajor", "passed": true, "certified": true, "note": "Q(sqrt2) PSD block3 PD + block2 rank1 zero-pivot; exact A^T z=0; pairing -1; factor_ok"},
+  {"name": "vq_like_farkas_colmajor", "passed": true, "certified": true, "note": "same in CLARABEL column-major triangle ordering"},
+  {"name": "vq_like_stationarity_inexact_rejected", "passed": true, "certified": false, "note": "nonzero exact stationarity rejected"},
+  {"name": "vq_like_negative_lambda_rejected", "passed": true, "certified": false, "note": "lambda<0 rejected"},
+  {"name": "vq_like_auto_shift_certified", "passed": true, "certified": true, "note": "exact rational shift +1 applied; shifted z certified with stationarity 0, pairing -1"}
+ ],
+ "real_candidate_inventory": {
+  "w17_scs_corrected": ["feas_p_1e-3", "feas_p_cap", "elastic_cap", "elastic_1e-3", "maxp150", "farkas_1e-3"],
+  "w08_clarabel": ["bench_full_maxp_nochordal (NumericalError, stat~7.5e5)", "bench_vq_triv_maxp (NumericalError)", "vq_conditioning"],
+  "w07_scs": ["smoke_maxp (stale pre-erratum, refused)", "homog_red_long corrected-model inaccurate diagnostic; not rationalized"],
+  "valid_dual_found": false
+ },
+ "w03_exact_adapter": {
+  "source_dir": "runs/round2/pod1_quantum_upper_vq/model/VQ_exact_rational_*",
+  "validated": true,
+  "full_variant": {"n_vars": 4957, "n_blocks": 76, "n_psd": 32, "n_ineq": 44, "n_eq": 749, "normalize_data_sha256": "f17268d13379e7498765bfcecf6cf86087d47f3f15b41d5877a36ed2742f493c"},
+  "reduced_variant": {"n_vars": 4208, "n_blocks": 76, "n_psd": 32, "n_ineq": 44, "n_eq": 0},
+  "conventions": "32 Gaussian-integer Hermitian block tensors realified as [[Re,-Im],[Im,Re]]; S0 only old:M2_triv [0,0]=1; reduced 8*B(Tz)=8*S0+sum z_q C_red_int[q]; E749 exact integer; inequality blocks b-Ax>=0 scaled positive",
+  "ready_for": "future exact/rational dual candidate in w03 basis (Y blocks + nu) via certify(); Pod6 rational_farkas conversion also available"
+ },
+ "honest_limitations": [
+  "No valid exact certificate for m=11; corrected VQ model appears feasible near p=1/49.",
+  "Observed SCS/CLARABEL candidates have nonzero stationarity and/or exact PSD failures; float-only/inexact candidates are rejected.",
+  "Large-system exact stationarity correction for the 4957/4208 conic dual was not implemented/run; a future exact dual must satisfy exact stationarity or be repairable by dedicated sparse rational methods.",
+  "Pre-erratum candidates were discarded/refused; corrected-model manifest guard enforced.",
+  "Certificates concern explicitly rationalized data (data_sha256), never float64 SDP."
+ ],
+ "hygiene": {
+  "writes_only_under_own_round2_agent_dir": true,
+  "no_git": true,
+  "no_installs": true,
+  "no_sympy": true,
+  "python": "/opt/homebrew/opt/python@3.15/bin/python3 -B -W error",
+  "no_pycache_or_pyc": true
+ }
+}

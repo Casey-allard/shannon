@@ -1,0 +1,55 @@
+======================================================================================
+V_Q-strengthened SDP full assembly audit (qd-p4-w04, Round 2)
+======================================================================================
+
+[0] Inputs / Pod1 interface & SHA summary inventory
+  Pod1 interface: VQ_MODEL_INTERFACE.md | export UTC: 2026-12-21T16:11:21Z
+
+[1] Prior w06 m=11 K-lift export
+  prior A (19593, 4957), stored nnz 749500, true nnz 269877; 22 blocks dims=[42, 20, 12, 6, 24, 12, 24, 12, 48, 24, 50, 49, 84, 40, 24, 12, 48, 24, 48, 24, 96, 48] rows=19496
+
+[2] Round-1 V_Q blocks source (qd-pod1 vq_blocks)
+  VQ source: 10 blocks dims=[84, 40, 24, 12, 48, 24, 48, 24, 96, 48] rows=[3570, 820, 300, 78, 1176, 300, 1176, 300, 4656, 1176] total=13552
+
+[3] Pod1 export metadata: labels / dims / row layout
+
+[4] Rebuild row-major PSD matrix (22 prior + 10 VQ) and compare
+  rebuilt row-major (33048, 4957) nnz=3463538; Pod1 diff: {'diff_nnz': 0, 'max_abs_diff': 0.0, 'nnz_A': 3463538, 'nnz_B': 3463538}
+
+[5] Row-major vs COLUMN-major svec permutation check
+  perm exact; perm blockwise; colmajor exact = rowmajor[perm]; nnz=3463538
+
+[6] Equality rows (793 all; exact rank; 749 independent selection)
+  equality row composition: {'old_53': 53, 'zero_552': 552, 'new_sum_rules_188': 188, 'total': 793}
+  E793 rank mod p: {'1000003': 749, '998244353': 749}; exact rank Q=749 via Tint nullspace; Aeq749 nnz=12864
+
+[7] 44 inequality rows, b and q vectors
+  Aineq44 shape=(44, 4957) nnz=251 ranks={'1000003': 21, '998244353': 21} aug_rank=22; q=-e0; bpsd idx=[3444]; bineq idx=[1]
+
+[8] Reduced 4208-variable model (Apsd@T, Aineq@T, T^T q, b unchanged)
+  reduced row (33048, 4208) nnz=6811320; col nnz=6811320; ineq nnz=202; products match: row=True col=True ineq=True
+
+[9] Total assembly dimension table
+  full canonical: [33841, 4957] nnz=3476653
+  full all-eq:    [33885, 4957] nnz=3480337
+  reduced 4208:   [33092, 4208] nnz=6811522
+
+[10] Pod1 VQ_MODEL_SHA256.json field & file hash table comparison
+  file inventory: 21 files, mismatches=[]
+
+[11] Independent svec convention fixture (Clarabel COLUMN-major, SCS ROW-major)
+  fixture: Clarabel col=Solved, row=PrimalInfeasible; SCS row=solved, col=infeasible
+  Clarabel 0.11.1, SCS 3.4.0
+
+======================================================================================
+RESULT: PASS: 129/129 checks passed; failures=0; elapsed=16.65s
+Key dimensions:
+  variables=4957 (old392 + X20 + E1463 + T3082)
+  PSD blocks=32 (22 K + 10 V_Q); PSD svec rows=33048 (19496 + 13552)
+  full rowmajor PSD 33048x4957 nnz=3463538 (prior 268671 + VQ 3194867)
+  colmajor = rowmajor[perm] exact; perm blockwise, 33048 entries
+  Aeq793 793x4957 nnz=16548 rank_Q=749; Aeq749 749x4957 nnz=12864
+  Aineq44 44x4957 nnz=251 rank_Q=21 (aug rank 22); T 4957x4208 nnz=18745
+  full canonical (eq749+ineq44+PSD32) 33841x4957 nnz=3476653
+  reduced (PSD32+ineq44) 33092x4208 nnz=6811522
+======================================================================================

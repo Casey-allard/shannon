@@ -1,0 +1,94 @@
+{
+  "agent": "qd-p2-w08",
+  "pod": "pod2_quantum_lower",
+  "assignment": "d=7 Z7²-covariant general PSD beta and block-frame search",
+  "claim": "No exact covariant m=11 ensemble exists at d=7 for full site-translation Z7²-Weyl covariance: general PSD, any rank per site covariance beta_i^{u+t}=D_t beta_i^u D_t^* forces beta_i^u=D_u B_i D_u^*, same-site cross => B_i B_j=0 (ranges pairwise orthogonal), twirl => rho=I/7 and Tr B_i=1/49, hence sum rank(B_i)<=7 and m<=7<11. Scalar-character twisted covariance is impossible for PSD on odd Z7², and single nontrivial Weyl adjoint character sectors contain no nonzero Hermitian PSD operator. Covariant outer-product SDP relaxations (cvxpy CLARABEL) are optimal/loose even at m=11 and are not witnesses. Prior r=7 candidates re-audited with pinned verify_ensemble: best residual_metric 3.0597028225856407e-3 (prior lq-p4l-w01 r07_best), 0/15 below 1e-12; no m=11 code, no witness, alpha*(C7⊠²) remains in {10,11}.",
+  "status": "numerical + proved (restricted structural no-go); no m=11 witness",
+  "best_residual": 0.0030597028225856407,
+  "best_residual_context": "best independently re-audited r=7 numeric residual among prior candidates (lq-p4l-w01/r07_best), pinned c7sq.verify_ensemble; NOT a new optimization and NOT <1e-12; not a code/certificate.",
+  "scripts": [
+    "scripts/w08_lib.py",
+    "scripts/s01_weyl_structure.py",
+    "scripts/s02_covariant_sdp.py",
+    "scripts/s02b_cyclic_sdp.py",
+    "scripts/s03_prior_r7_survey.py",
+    "scripts/s04_summarize.py"
+  ],
+  "outputs": [
+    "outputs/weyl_checks.json",
+    "outputs/s01_structural.json",
+    "outputs/weyl_D7.npz",
+    "outputs/s02_sdp_results.json",
+    "outputs/s02b_cyclic_sdp.json",
+    "outputs/prior_r7_residuals.json",
+    "outputs/summary.json",
+    "outputs/logs/s02_sdp.log",
+    "outputs/logs/s02b_cyclic_sdp.log",
+    "outputs/logs/s03_prior_r7.log"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "scripts/w08_lib.py",
+    "scripts/s01_weyl_structure.py",
+    "scripts/s02_covariant_sdp.py",
+    "scripts/s02b_cyclic_sdp.py",
+    "scripts/s03_prior_r7_survey.py",
+    "scripts/s04_summarize.py",
+    "outputs/weyl_checks.json",
+    "outputs/s01_structural.json",
+    "outputs/weyl_D7.npz",
+    "outputs/s02_sdp_results.json",
+    "outputs/s02b_cyclic_sdp.json",
+    "outputs/prior_r7_residuals.json",
+    "outputs/summary.json",
+    "outputs/logs/s02_sdp.log",
+    "outputs/logs/s02b_cyclic_sdp.log",
+    "outputs/logs/s03_prior_r7.log"
+  ],
+  "exact_results": {
+    "full_site_translation_covariant_general_PSD": {
+      "rho": "I/7",
+      "Tr_B_i": "1/49 for every message i",
+      "same_site_cross": "B_i B_j = 0 for i != j => ranges pairwise orthogonal in C^7",
+      "rank_cap": "sum_i rank(B_i) <= 7",
+      "max_m_at_d7": 7,
+      "m11_feasible": false
+    },
+    "twisted_scalar_character_PSD": "impossible on odd-order Z7^2: nontrivial characters are nonreal, PSD spectrum fixed under conjugation forces chi(t)=1",
+    "single_nontrivial_weyl_adjoint_sector": "D_u non-Hermitian for u!=0; only trivial scalar sector cI is PSD",
+    "weyl_identity_errors": {
+      "unitarity": 3.9968028886505635e-15,
+      "weyl_relation": 4.103697288266033e-15,
+      "conjugation": 6.504997463037233e-15,
+      "orthogonality": 1.4210854715202004e-14,
+      "basis_expansion": 4.5843775940831135e-15,
+      "twirl": 3.9079998466282046e-14
+    }
+  },
+  "sdp_relaxation": {
+    "solver": "CLARABEL via cvxpy",
+    "completed_status_all_optimal": true,
+    "full_cov_m11_s1_optimal": true,
+    "full_cov_m11_s2_optimal": true,
+    "full_cov_m11_s3_optimal": true,
+    "cyclic_t10_m11_s1_I7_optimal": true,
+    "cyclic_solve_time_sec": 174.16,
+    "loose_relaxation": true,
+    "note": "Rank-1-dropped outer-product Gram SDP is feasible even at m=11 for full covariance where the exact rank-count no-go excludes the actual ensemble; feasibility is not a witness. Cyclic Z7 t=(1,0), s=1, rho=I/7 also only a feasible relaxation (max cross residual 2.9e-15, min eig P/Q ~2.915e-3). Remaining cyclic/(s>=2) runs not completed."
+  },
+  "prior_r7_numeric": {
+    "verifier": "PRIOR/common/c7sq.verify_ensemble",
+    "n_candidates": 15,
+    "n_below_1e-12": 0,
+    "best_residual_metric": 0.0030597028225856407,
+    "best_candidate": "lq-p4l-w01/r07_best",
+    "next_best": {
+      "lq-p4l-w11/blockframe_r7_K4_warm": 0.0035523417677486148,
+      "lq-p4l-w11/blockframe_r7_K7_warm": 0.0036369795761579805,
+      "lq-p4l-w11/blockframe_r7_K1_warm": 0.004026977543795418
+    }
+  },
+  "notes": "No subagents spawned; all writes only under this agent dir. No residual <1e-12; no POVM m=11 manifest; no exact cyclotomic lift attempted; nonconvex cyclic factor refinement and block-frame s=2..7 optimization were not completed before wrap-up (prior W11 K4/K7 r=7 block frames re-verified only). alpha*(C7⊠²) in {10,11} unchanged. Full aggregate + file sha256 hashes in outputs/summary.json; detailed tables in README.md.",
+  "falsifier": "For the exact no-go: an explicit general-PSD ensemble at d=7 with full site-translation Z7²-Weyl covariance and m=11 (would contradict B_iB_j=0 => rank sum<=7, possibly indicating a normalization/sign error if found). For numeric negatives: an explicit m=11 r=7 ensemble with verify_ensemble residual_metric <1e-12."
+}

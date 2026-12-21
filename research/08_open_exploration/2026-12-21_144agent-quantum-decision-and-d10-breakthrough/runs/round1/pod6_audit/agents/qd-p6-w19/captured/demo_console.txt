@@ -1,0 +1,123 @@
+==============================================================================
+RATIONAL FARKAS PROTOTYPE -- TOY CLARABEL -> EXACT RATIONAL CERTIFICATE
+==============================================================================
+python: 3.15.0
+numpy: 2.5.4   cvxpy: 1.9.4   clarabel: 0.11.1
+exact arithmetic: fractions.Fraction only (no sympy, no float in verifier)
+
+------------------------------------------------------------------------------
+1. TOY A: CLARABEL primal max M12, then exact rational dual bound
+------------------------------------------------------------------------------
+CLARABEL status: 0.9999999999997958   primal optimum (float): 0.999999999999796
+solver_info: {'solver_name': 'CLARABEL', 'solve_time': 0.000660292, 'num_iters': 7}
+float equality duals y: {'M00': 3.5924664656060633e-13, 'M01': -2.9481717423872074e-13, 'M02': -2.964555475190025e-13, 'M11': 0.49999999999988337, 'M22': 0.4999999999998838}
+float M:
+[[1.  0.6 0.6]
+ [0.6 1.  1. ]
+ [0.6 1.  1. ]]
+rationalized y (limit_denominator 1000): {'M00': '0', 'M01': '0', 'M02': '0', 'M11': '1/2', 'M22': '1/2'}
+exact dual bound: ok=True beta=1 gap_to_threshold_101/100=1/100
+exact blocks: [{'block': 'M', 'psd': True, 'rank': 1, 'nullity': 2, 'pivots': ['0', '1/2', '0'], 'reason': 'all LDL^T pivots non-negative and zero-pivot rows vanished'}]
+Interpretation: exact S = (1/2) * v v^T with v=(0,1,-1); rank 1 PSD.
+max M12 <= 1 exactly; CLARABEL dual values round to 0,0,0,1/2,1/2.
+
+Farkas form for threshold tau=101/100 (M12 >= tau -> -M12 <= -tau):
+  same y, z=1 on -M12<=-tau; exact ok=True beta=-1/100 margin=1/100
+  blocks: [{'block': 'M', 'psd': True, 'rank': 1, 'nullity': 2, 'pivots': ['0', '1/2', '0'], 'reason': 'all LDL^T pivots non-negative and zero-pivot rows vanished'}]
+
+------------------------------------------------------------------------------
+2. TOY B: normalized Farkas SDP min beta with trace(S)+z=1
+------------------------------------------------------------------------------
+CLARABEL status: -0.0036800422795073146   optimum beta (float): -0.00368004227950731
+solver_info: {'solver_name': 'CLARABEL', 'solve_time': 0.000296833, 'num_iters': 8}
+float vals: {'y00': 0.2632784440640635, 'y01': -0.4404121989173921, 'y02': -0.44041219891738403, 'y11': 0.1841803889840021, 'y22': 0.18418038898399514, 'z': 0.3683607779679394}
+float S eigen (numpy, diagnostic only): [1.6078644999001508e-14, 2.884420253239837e-14, 0.6316392220320157]
+naive fixed-denominator rounding of the *optimal* singular dual
+(non-monotonic: some D land on the PSD side, some do not; exact test decides):
+  D=10      ok=False beta=13/125       block0=PSD
+  D=100     ok=False beta=-153/10000   block0=negative pivot
+  D=1000    ok=False beta=-93/25000    block0=negative pivot
+  D=10000   ok=True  beta=-113/31250   block0=PSD
+  D=100000  ok=True  beta=-9191/2500000 block0=PSD
+  D=1000000 ok=False beta=-368109/100000000 block0=negative pivot
+limit_denominator(1000): ok=False  y={'M00': '114/433', 'M01': '-85/193', 'M02': '-85/193', 'M11': '163/885', 'M22': '163/885'} z={'M12_le': '319/866'}
+  -> rejected: negative pivot
+Reason: the optimal slack is rank-1 with a 2-dimensional nullspace;
+        independent coordinate rounding breaks the exact nullspace.
+
+Exact rational face certificate (unnormalized):
+  y={'M00': '36/25', 'M01': '-12/5', 'M02': '-12/5', 'M11': '1', 'M22': '1'} z={'M12_le': '2'}
+  ok=True beta=-1/50 margin=1/50
+  blocks: [{'block': 'M', 'psd': True, 'rank': 1, 'nullity': 2, 'pivots': ['36/25', '0', '0'], 'reason': 'all LDL^T pivots non-negative and zero-pivot rows vanished'}]
+  S == v v^T with v=(6/5,-1,-1): True
+  rational nullspace basis (5,6,0),(5,0,6): S v = [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)] , [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]
+  -> exact face reconstruction: enforce S v=0 on rational nullspace
+     vectors plus beta normalization; solve linear system over Q.
+
+------------------------------------------------------------------------------
+3. TOY B CURED: strictified dual (max margin, beta <= -1/1000)
+------------------------------------------------------------------------------
+CLARABEL status: 0.0008900719241305513   mu (min eig lower bound-ish): 0.000890071924131  beta: -0.000999999999394
+solver_info: {'solver_name': 'CLARABEL', 'solve_time': 0.000121458, 'num_iters': 7}
+float vals: {'y00': 0.2634655442239318, 'y01': -0.4392362240057645, 'y02': -0.4392362240057715, 'y11': 0.1845786499064529, 'y22': 0.18457864990645867, 'z': 0.36737715596315673}
+fixed-denominator rounding of strictified dual:
+  D=10      ok=False beta=13/125       block0=PSD
+  D=100     ok=False beta=-153/10000   block0=negative pivot
+  D=1000    ok=True  beta=-23/100000   block0=PSD
+  D=10000   ok=True  beta=-443/500000  block0=PSD
+  D=100000  ok=True  beta=-4991/5000000 block0=PSD
+  D=1000000 ok=True  beta=-99853/100000000 block0=PSD
+first exact-success denominator: D=1000, beta=-23/100000
+all exact pivots at D=1000: ['263/1000', '1899/1052000', '37/21100']
+
+------------------------------------------------------------------------------
+4. SYMMETRY-REDUCED TOY (swap 1<->2): blocks R(2x2), a(1x1)
+------------------------------------------------------------------------------
+reduced spec sha256: 8d1df5a6100303be09369e01a6f1a7a2bc351b1cd19e994a358abce25176ec4b
+full    spec sha256: 608f551c973b270ed378aaaef26358011c7ec54728d500237ac7ef9c7e1421ad
+reduced certificate y={'u': '36/25', 'v': '-12/5', 'w_plus_2a': '1/2'} z={'w_minus_2a_le': '1/2'}
+reduced exact result: ok=True beta=-1/50 margin=1/50
+reduced blocks: [{'block': 'R', 'psd': True, 'rank': 1, 'nullity': 1, 'pivots': ['36/25', '0'], 'reason': 'all LDL^T pivots non-negative and zero-pivot rows vanished'}, {'block': 'a', 'psd': True, 'rank': 0, 'nullity': 1, 'pivots': ['0'], 'reason': 'all LDL^T pivots non-negative and zero-pivot rows vanished'}]
+lifted full y={'M00': '36/25', 'M01': '-12/5', 'M02': '-12/5', 'M11': '1', 'M22': '1'} z={'M12_le': '2'}
+lifted full exact result: ok=True beta=-1/50 (equals reduced beta: True)
+symmetry/reconstruction exact checks: {"M_invariant_swap12": true, "block_diag_congruence_identity": true, "constraint_functional_equivalence": true, "dual_lift_beta_identity": true, "dual_lift_beta_value": "3559/450", "dual_lift_slack_identity": true, "primal_project_roundtrip": true}
+primal lift map sha256: 7f842ae40ada7fdd92a6420b084866aba49cc963c9aabebb147e3d4db38bad32
+dual   lift map sha256: 3437a4ab02889b3630d0b13d296216ae84a675fba0449546d939f64579737c5e
+
+------------------------------------------------------------------------------
+5. INTERVAL-ARITHMETIC ALTERNATIVE (exact rational endpoints)
+------------------------------------------------------------------------------
+strictified dual, y/z radius 1/100    -> interval PD cert: False beta_iv=['-2067152228935751429/45035996273704960000', '1977080236442953979/45035996273704960000']
+strictified dual, y/z radius 1/1000   -> interval PD cert: False beta_iv=['-1236238097576669977/225179981368524800000', '785878135112682727/225179981368524800000']
+strictified dual, y/z radius 1/10000  -> interval PD cert: True  beta_iv=['-1631428964332306301/1125899906842624000000', '-620370847987629949/1125899906842624000000']
+strictified dual, y/z radius 1/100000 -> interval PD cert: True  beta_iv=['-5882264059886009713/5629499534213120000000', '-5376735001713671537/5629499534213120000000']
+strictified dual, y/z radius 1/1000000 -> interval PD cert: True  beta_iv=['-28273879918542287669/28147497671065600000000', '-28021115389456118581/28147497671065600000000']
+singular face cert, radius 1e-6 -> interval PD cert: False (pivot interval not strictly positive)
+Exact rational interval endpoints have zero rounding error; intervals
+only certify strict positivity, so singular boundary points need the
+exact rational LDL^T/factor route instead.
+
+------------------------------------------------------------------------------
+6. SELF-CONTAINED CERTIFICATE JSON + TAMPER REJECTION
+------------------------------------------------------------------------------
+full certificate: verify ok=True beta=-1/50 margin=1/50
+reduced certificate: verify ok=True beta=-1/50 margin=1/50
+strictified-rounded certificate D=1000: verify ok=True beta=-23/100000
+tampered z:2->1 certificate: verify ok=False problems=["exact certificate check failed: [{'block': 'M', 'shape': [3, 3], 'psd': False, 'reason': 'zero diagonal with nonzero off-diagonal (non-PSD 2x2 principal minor)', 'failure': {'ok': False, 'reason': 'zero diagonal with nonzero off-diagonal (non-PSD 2x2 principal minor)', 'zero_pivot_index': 1, 'nonzero_offdiag_column': 2, 'offdiag_value': '-1/2'}, 'pivots_until_failure': ['36/25', '0']}]", 'artifact_sha256_without_result mismatch']
+  rejected block detail: zero diagonal with nonzero off-diagonal (non-PSD 2x2 principal minor)
+
+==============================================================================
+SUMMARY (all exact checks are pure Fraction; numpy eigenvalues are
+shown only as diagnostics and are never used by the verifier):
+  toy_A_primal_dual_bound_exact                      PASS
+  toy_A_farkas_threshold_exact                       PASS
+  toy_B_optimal_dual_rounding_is_fragile             PASS
+  toy_B_exact_face_certificate                       PASS
+  toy_B_strictified_rounding_success                 PASS
+  symmetry_reduction_and_lift                        PASS
+  certificate_roundtrip_full                         PASS
+  certificate_roundtrip_reduced                      PASS
+  certificate_roundtrip_strictified                  PASS
+  tampered_certificate_rejected                      PASS
+==============================================================================
+artifacts written under: captured

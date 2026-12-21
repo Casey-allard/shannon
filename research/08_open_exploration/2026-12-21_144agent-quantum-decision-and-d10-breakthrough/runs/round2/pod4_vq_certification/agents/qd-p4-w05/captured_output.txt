@@ -1,0 +1,38 @@
+=== qd-p4-w05 Round-2: baseline rebuild + V_Q difference ledger ===
+repo root        : /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon
+raw export       : research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round2/pod4_upper_round2/agents/lq-p4u-w06/outputs/sdp_export/m11
+round2 VQ model  : research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod1_quantum_upper_vq/model
+checks           : 96/96 passed, 0 failed
+
+[cleaned degree-4 model]
+  raw A (19593, 4957), stored nnz 749500, explicit zeros 479623, true nnz 269877
+  cleaned: eq53 nnz 955 (955 expected), ineq44 nnz 251 (251), psd19496 nnz 268671 (268671), total 269877
+  Aord_clean zero columns: 0 (the 552 are forced-zero variables via unit equality rows, not zero columns of A)
+
+[552 zero-variable elimination and exact Q ranks]
+  zero cols 552 breakdown {'X': 3, 'E': 177, 'T': 372, 'old': 0}; unit rows in E793: 555 (= 552 new zero-variable unit rows + 3 old closed-orbit unit rows [11, 12, 15]); all 552 zero cols present as unit rows: True
+  rank old53 = 27; old53+552 = 579; E778 = 746; E793 = 749; A_aug746 = 746
+  nullities 4930 -> 4378 -> 4211 -> 4208
+
+[44 inequality rows]
+  rank coeff 21, rank augmented 22, exact duplicate pairs [(3, 4)]
+
+[baseline B749 vs strengthened S749]
+  baseline    : vars 4957, rows 20289 = 749 eq + 44 ineq + 19496 PSD (22 blocks), nnz 281786
+  strengthened: vars 4957, rows 33841 = 749 eq + 44 ineq + 33048 PSD (32 blocks), nnz 3476653
+  difference  : +10 PSD blocks, +13552 svec rows, +3194867 nnz, RHS suffix zeros, objective/equalities/inequalities unchanged
+  VQ raw R-blocks identical to Round-1 lead blocks: True; Round-2 appends -Rstack (sign-corrected A=-R convention)
+  SIGN ERRATUM: Round-1 scs_vq_probe.py stacked +R rows with A=-R prior rows (opposite-sign VQ constraint); Round-2 export fixes to -R.
+  corrected-sign tail == -Rstack: True; tail == +Rstack: False
+
+[reduced 4208 model]
+  T shape (4957, 4208), nnz 18745; Aeq793 @ Nint == 0: residual_nnz 0
+  max|Apsd_red - Apsd_full@T| = 0.000e+00; max|Aineq_red - Aineq@T| = 0.000e+00; max|qred - T^T q| = 0.000e+00
+  rowmajor/colmajor permutation exact for full and reduced; w04 reduced Apsd/Aineq/q/bpsd cross-check passed
+  Aineq@T zero rows: [7, 11, 23]
+
+[round2 model hash manifest]
+  files checked 21, all sha256+bytes match: True
+
+report: /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod4_vq_certification/agents/qd-p4-w05/verification_report.json
+ledger: /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod4_vq_certification/agents/qd-p4-w05/difference_ledger.json

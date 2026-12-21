@@ -1,0 +1,83 @@
+{
+  "agent": "qd-p1-w18",
+  "full_agent_name": "qd-pod1/qd-p1-w18",
+  "pod": "pod1_quantum_upper",
+  "tree_id": "tree-a7e8c2de89848c9d",
+  "shared_task": "task-35",
+  "assignment": "Core Gap strip inequality: prove or refute Tr V_{P_a} <= 3 (equivalently S_a >= 1) for a general possibly noncommuting quantum protocol for C7 with d-dimensional local systems, all d >= 4.",
+  "status": "partial: general strip inequality remains OPEN (no proof, no counterexample); new rigorous reductions + literature-based all-d projection subcase proved; negative partial numerical search",
+  "claim": "For a quantum protocol on C7^2, S_a = 7 - 2 Tr V_{P_a} and D=sum_a S_a=49-4m == 1 (mod 4). The strip-local problem is equivalent to PSD effects C_i^b with sum_b C_i^b <= H and C_i^b C_j^{b'}=0 for i!=j, |b-b'|<=1, maximizing sum Tr C_i^b. Lemma A (all d, all H): sum Tr C_i^b <= sum_i Tr(H P_{V_i}) with V_i=span_b ran C_i^b. Hence the strip inequality follows from WSSI or (uniform H) the subspace-dimension lemma SDL sum_i dim V_i <= 3d. SDL is equivalent to a direct-sum subspace arrangement problem for which only sum dim V_i <= 7d/2 is proved. The all-d projection theorem alpha_p(C7)=3 is proved from published results (Gribling-de Laat-Laurent arXiv:1708.09696 + PSSTW16; independent tracial inertia bound alpha_tr(C7)<=n(A(C7))=3, arXiv:2107.02567), which gives sum_b rank P_b <= 3d for cyclic projections P_b P_{b+1}=0 and extends to per-message mutually orthogonal decompositions. Commuting/diagonal protocols obey <=3 (prior w07 R2-A). General noncommuting PSD strip inequality for d>=4 remains OPEN.",
+  "status_scope": "Proved: exact arithmetic/incidence identities (machine-checked), Lemma A range reduction (elementary proof), Lemma B equivalence and 7d/2 partial bound, the projection/orthogonal-decomposition subcase for all d (via cited literature), and the commuting/diagonal subcase (prior + re-proof). Open: general PSD/noncommuting strip inequality Tr V_{P_a}<=3, subspace lemma SDL, weighted WSSI. No alpha*(C7^2)<=10 claim is made.",
+  "scripts": [
+    "scripts/finalize_outputs.py",
+    "scripts/search_sdl.py",
+    "scripts/search_sdl_targeted.py"
+  ],
+  "outputs": [
+    "outputs/strip_identities.json",
+    "outputs/search_sdl_summary.json",
+    "outputs/search_sdl_d3m4.log"
+  ],
+  "files": [
+    "GAP_STRIP_REPORT.md",
+    "README.md",
+    "submission.json",
+    "scripts/finalize_outputs.py",
+    "scripts/search_sdl.py",
+    "scripts/search_sdl_targeted.py",
+    "outputs/strip_identities.json",
+    "outputs/search_sdl_summary.json",
+    "outputs/search_sdl_d3m4.log"
+  ],
+  "proved_lemmas": {
+    "identities": {
+      "S_a": "7 - 2 Tr V_{P_a}",
+      "D": "sum_a S_a = 49 - 4m == 1 (mod 4)",
+      "equivalence": "Tr V_{P_a} <= 3 iff S_a >= 1",
+      "consequence": "S_a>=1 for all a => D>=7 and D==1 mod4 => D>=9 => m<=10",
+      "average_m11": "sum_a Tr V_{P_a} = 2m = 22; average 22/7 > 3"
+    },
+    "Lemma_A_range_reduction": "For SL variables C_i^b>=0 with sum_b C_i^b<=H and cross-message adjacent orthogonality, let M_i=sum_b C_i^b, R_i^b=ran C_i^b, V_i=sum_b R_i^b. Then M_i = P_{V_i} M_i P_{V_i} <= P_{V_i} H P_{V_i}, so sum_{i,b} Tr C_i^b <= sum_i Tr(H P_{V_i}); for H=I_d/d <= (1/d) sum_i dim V_i.",
+    "Lemma_B_direct_sum": "SDL equivalent to: subspaces S_i^b with cross-message orthogonality and per-message direct sum; then T_b=oplus_i S_i^b has T_b ∩ T_{b+1}=0, giving dim T_b+dim T_{b+1}<=d and sum_{i,b} dim S_i^b <= 7d/2. The 7d/2 constant is not improved.",
+    "projection_theorem_all_d": "alpha_p(C7)=3. Chain: alpha_p(G)=xi_stab*(G)<=xi_stab^infty(G); vertex-transitive xi_stab^infty(G) xi_col^infty(G)=|V(G)|; xi_col^infty(C7)=xi_tr(C7)=7/3 (PSSTW16 Thm 7.4 cited in arXiv:1708.09696); so xi_stab^infty(C7)=3. Lower bound alpha_p(C7)>=alpha(C7)=3. Independent: alpha_p(C7)<=alpha_tr(C7)<=n(A(C7))=min(3,4)=3 via inertia bound (arXiv:2107.02567), C7 adjacency eigenvalues 2cos(2pi k/7) with inertia (3,0,4). Hence sum_b rank P_b<=3d for all d>=1 for cyclic projections P_b P_{b+1}=0. This proves the d>=4 case left open in prior w10/projection_rank.json.",
+    "orthogonal_decomposition_subcase": "If R_i^b are mutually orthogonal within each message and cross-message orthogonal at |b-b'|<=1, then T_b=sum_i R_i^b are pairwise orthogonal for adjacent columns, so sum_i dim V_i = sum_b dim T_b <=3d and uniform-H strip-local bound <=3 follows from Lemma A. In particular uniform-H orthogonal-decomposition/PVM protocols with H=I_d/d and sum_b C_i^b=H satisfy Tr V_{P_a}=m<=3 (alpha_q(C7)=3).",
+    "commuting_diagonal": "For commuting H and C_i^b, diagonalize; per eigen-coordinate s, active messages have column supports at pairwise cyclic distance >=2, so at most alpha(C7)=3 active messages, each contributing <=lambda_s; summing gives sum Tr C_i^b <=3. (Prior w07 R2-A / w08; re-proved.)",
+    "elementary_cases": "m=1: <=Tr H=1; m<=3: each message contributes <=Tr H=1 so total <=m<=3."
+  },
+  "open_targets": {
+    "general_strip_inequality": "Tr V_{P_a} <= 3 / S_a >=1 for general noncommuting PSD effects/ranges, all d>=4: OPEN, no proof, no counterexample.",
+    "SDL": "sum_i dim V_i <= 3d for C7-cyclic cross-orthogonal ranges: OPEN; only direct-sum equivalence and 7d/2 proved.",
+    "WSSI": "sum_i Tr(H P_{V_i}) <= 3 Tr H for general density H: OPEN.",
+    "scope_caveat": "A counterexample to strip-local SL would refute the local sufficient statement and the prior reduction route, not necessarily produce a full 49-site protocol. No counterexample found."
+  },
+  "numerical_search": {
+    "method": "Complex Stiefel frames U_{i,b} in C^{d x k_{i,b}}, Adam + QR retraction on cross-message overlap penalty F = sum_{i!=j, |b-b'|<=1} ||U_{i,b}^* U_{j,b'}||_F^2; feasible if F<1e-9; actual dims from rank(sum_b U_{i,b} U_{i,b}^*).",
+    "captured_targeted_run": {
+      "script": "scripts/search_sdl_targeted.py",
+      "settings": "seed 11, steps 250, n 120, d 3, m 4, style rank1_three",
+      "status": "interrupted by harness restart; last progress line [90/120]; last FEASIBLE event t=95; no completion JSON written by search",
+      "log": "outputs/search_sdl_d3m4.log",
+      "parsed_summary": "outputs/search_sdl_summary.json",
+      "feasible_events_recorded": 18,
+      "penalty_range": "1.13e-11 to 1.15e-10 (<1e-9 threshold)",
+      "prescribed_total_rank": 12,
+      "three_d": 9,
+      "max_actual_sum_dim": 9,
+      "events_with_actual_total_gt_3d": 0,
+      "interpretation": "All zero-penalty profiles collapsed same-message pieces to actual span dim <=9=3d; no SDL counterexample found. Nonconvex/incomplete search is negative evidence only, not proof."
+    },
+    "smoke_run": "search_sdl.py --seed 1 --steps 15 over 108 profiles: 0 feasible candidates, maxratio_feasible=0; JSON not saved, short smoke test only, not claimed as evidence.",
+    "explicit_counterexample_matrices": "none (none found)"
+  },
+  "explicit_matrices_in_outputs": "No counterexample matrices exist in outputs. outputs/strip_identities.json contains exact incidence/identity data and the coordinate-subspace d=4 attainment example V0=C^4, V1=V6=0, V2=V4=span(e1,e2), V3=V5=span(e3,e4), ranks [4,0,2,2,2,2,0] summing 12=3d with consecutive orthogonality verified. outputs/search_sdl_summary.json contains only scalar dims/penalties parsed from the captured log.",
+  "falsifier": {
+    "strip_inequality": "Explicit H, C_i^b>=0 satisfying SL with sum Tr C_i^b > 3; or explicit C7-cyclic ranges with sum_i dim V_i > 3d (uniform H); or an actual m=11 protocol on C7^2. None found.",
+    "proved_claims": "Counterexample to Lemma A (would violate operator inequality M_i<=P H P); counterexample to alpha_p(C7)=3 (impossible by published proof); counterexample to commuting bound."
+  },
+  "closed_bucket_check": "Purely quantum Gap Lemma strip inequality; no closed classical upper-bound bucket 1-37, POD, or variance mechanisms revived or claimed. No files outside agent directory modified; no git; no package installs; no GPU; CUDA_VISIBLE_DEVICES=''; pinned python -B -W error; no SCS-only or float-only proof claims. Downloaded literature source archives were deleted after extracting quoted statements; no __pycache__/.pyc/binaries left.",
+  "verified_by": "Self-written exact checks run in scripts/finalize_outputs.py (exit 0, warnings clean), captured log parsed deterministically. Proofs Lemma A/B/commuting are complete short arguments in GAP_STRIP_REPORT.md; all-d projection theorem relies on published results (Gribling-de Laat-Laurent arXiv:1708.09696; tracial Haemers arXiv:2107.02567; PSSTW16 as cited there). Independent Pod-6/lead rerun pending.",
+  "commands": {
+    "finalize": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/finalize_outputs.py",
+    "search": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/search_sdl_targeted.py --seed 11 --steps 250 --n 120 --d 3 --m 4 --style rank1_three --out outputs/search_sdl_d3m4.json"
+  }
+}

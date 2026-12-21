@@ -1,0 +1,123 @@
+{
+  "agent": "qd-p1-w21",
+  "pod": "pod1_quantum_upper",
+  "seat": 21,
+  "task": "task-35 (Pod 1 Gap Lemma sub-track)",
+  "tree": "tree-a7e8c2de89848c9d",
+  "claim": "No feasible strip-local general-PSD configuration with Tr V_{P_a} = T = (1/d) sum_{i,b} Tr X_i^b > 3 was found for d=4..8 (m=11, C7-cyclic constraints X_i^b>=0, sum_b X_i^b<=I_d, X_i^b X_j^{b'}=0 for i!=j and |b-b'|_cyc<=1). T=3 is attained exactly by a rational classical configuration (three messages with I on columns 0,2,4) and numerically to residual <=6.5e-10 by cyclic equality projections for d=4..8. Prior Round-2 numbers were reproduced exactly and are infeasible points. The Gap strip inequality remains open; no proof and no counterexample.",
+  "status": "negative numerical counterexample search + exact rational T=3 evidence; no strip-local counterexample; inequality open",
+  "scripts": [
+    "scripts/prior_repro.py",
+    "scripts/psd_lib.py",
+    "scripts/ratio_search.py",
+    "scripts/projected_search.py",
+    "scripts/tangent_check.py",
+    "scripts/equality_points.py",
+    "scripts/tangent_equality.py",
+    "scripts/verify_exact_evidence.py"
+  ],
+  "outputs": [
+    "outputs/prior_repro_refined.json",
+    "outputs/prior_repro_weak.json",
+    "outputs/ratio_test.json",
+    "outputs/projected_test.json",
+    "outputs/tangent_check.json",
+    "outputs/tangent_equality.json",
+    "outputs/tangent_equality_d78.json",
+    "outputs/equality_points.json",
+    "outputs/equality_projections.npz",
+    "outputs/exact_evidence.json"
+  ],
+  "files": [
+    "SEARCH_REPORT.md",
+    "README.md",
+    "submission.json",
+    "scripts/prior_repro.py",
+    "scripts/psd_lib.py",
+    "scripts/ratio_search.py",
+    "scripts/projected_search.py",
+    "scripts/tangent_check.py",
+    "scripts/equality_points.py",
+    "scripts/tangent_equality.py",
+    "scripts/verify_exact_evidence.py",
+    "outputs/prior_repro_refined.json",
+    "outputs/prior_repro_weak.json",
+    "outputs/ratio_test.json",
+    "outputs/projected_test.json",
+    "outputs/tangent_check.json",
+    "outputs/tangent_equality.json",
+    "outputs/tangent_equality_d78.json",
+    "outputs/equality_points.json",
+    "outputs/equality_projections.npz",
+    "outputs/exact_evidence.json"
+  ],
+  "falsifier": "A strip-local counterexample would be PSD matrices X_i^b (i=0..10, b in Z7, d=4..8) with sum_b X_i^b <= I_d, X_i^b X_j^{b'}=0 for i!=j and |b-b'|_cyc<=1, and T=(1/d) sum Tr X_i^b > 3; none was found. All points with T>3 produced by the searches violate the sum and/or orthogonality constraints by >=1e-2 (or leave orthogonality penalty P>=0.41 when the sum constraint is exact).",
+  "evidence": {
+    "prior_repro_strong_penalty": {
+      "lam": 200.0,
+      "iters": 600,
+      "classical_starts": {
+        "d2": {"T": 3.221866, "sum_violation": 0.034799, "orthogonality_max_abs": 0.016043},
+        "d3": {"T": 3.246298, "sum_violation": 0.065759, "orthogonality_max_abs": 0.020096},
+        "d4": {"T": 3.447684, "sum_violation": 0.150795, "orthogonality_max_abs": 0.026615}
+      },
+      "random_starts": {
+        "d2": {"T": 10.947091, "sum_violation": 0.003296, "orthogonality_max_abs": 0.072691},
+        "d3": {"T": 10.984241, "sum_violation": 0.001901, "orthogonality_max_abs": 0.205711},
+        "d4": {"T": 8.197280, "sum_violation": 0.000443, "orthogonality_max_abs": 0.119756}
+      },
+      "feasible": false
+    },
+    "prior_repro_weak_penalty": {
+      "lam": 4.0,
+      "T_range": [12.033224, 12.058199],
+      "sum_violation_range": [0.0964, 0.0976],
+      "orthogonality_max_abs_range": [0.024530, 0.137508],
+      "feasible": false
+    },
+    "ratio_search_d4_pilot": {
+      "method": "scale-invariant f=tr/(d*max_i lambda_max(A_i)); loss=-f+lam*P/tr^2; L-BFGS-B; 8 starts; lam schedule 1..1e4",
+      "best_f_found": 2.597056,
+      "best_g_at_best_f": 2.838e-07,
+      "f_at_exact_classical_point": 3.0,
+      "feasible_above_3": false
+    },
+    "projected_search_d4_pilot": {
+      "method": "Dykstra projection onto {X>=0, sum_b X_i^b<=I}; minimise P + mu*max(0,d*target-tr)^2; target 3.02; 120 iters",
+      "best": {"start": "classical_noise", "T": 3.019533, "P": 0.409845, "sum_le_I_violation": 0.0, "orthogonality_max_eig": 0.03246},
+      "random_rank2": {"T": 3.019453, "P": 6.1337, "sum_le_I_violation": 0.0, "orthogonality_max_eig": 0.09608},
+      "random_rank1": {"T": 3.019408, "P": 5.7693, "sum_le_I_violation": 0.0, "orthogonality_max_eig": 0.1261},
+      "feasible": false
+    },
+    "equality_points_T3": {
+      "d4": {"ranks": [1,2,2,2,1,2,2], "sum": 12, "loss": 8.77e-26, "exact_adjacent_frob_max": 2.178e-13},
+      "d5": {"ranks": [2,2,3,2,2,3,1], "sum": 15, "loss": 9.66e-26, "exact_adjacent_frob_max": 2.081e-13},
+      "d6": {"ranks": [3,2,3,2,3,3,2], "sum": 18, "loss": 9.12e-26, "exact_adjacent_frob_max": 1.426e-13},
+      "d7": {"ranks": [3,3,4,3,3,4,1], "sum": 21, "loss": 1.82e-22, "exact_adjacent_frob_max": 7.143e-12},
+      "d8": {"ranks": [4,4,4,4,4,4,0], "sum": 24, "loss": 1.34e-18, "exact_adjacent_frob_max": 6.528e-10},
+      "note": "floating projection matrices; exact rational residuals computed from stored binary floats; not exact certificates"
+    },
+    "tangent_cone_sdp": {
+      "description": "max first-order trace increment at T=3 base points; CLARABEL; numerically zero",
+      "classical_d2": 2.29e-10,
+      "classical_d3": 5.34e-10,
+      "classical_d4": 7.22e-10,
+      "equality_d4": 1.36e-07,
+      "equality_d5": 1.28e-10,
+      "equality_d6": 1.96e-09,
+      "equality_d7": 5.56e-11,
+      "equality_d8": 1.40e-08,
+      "note": "CLARABEL numerical SDP values; do not exclude non-local/second-order branches"
+    },
+    "exact_rational_T3": {
+      "construction": "X_0^0 = X_1^2 = X_2^4 = I_4, all other X_i^b=0, d=4, m=11",
+      "checked": "exact Fraction arithmetic: sum_b X_i^b is 0 or I_4; all confusable products exactly zero; trace=12; T=3; PSD trivial (0/I)",
+      "feasible_exact": true
+    }
+  },
+  "verified_by": "self-verified; all scripts run CPU-only with python -B -W error and captured outputs; no independent pod-6 audit yet; no exact counterexample to audit.",
+  "closed_bucket_check": {
+    "closest_buckets": [27, 28, 37],
+    "why_not_closed": "This seat performs negative numerical counterexample search and exact-rational T=3 evidence on the open Pod-4 Gap Lemma strip-local relaxation. It does not revive any closed Bucket 1-37 mechanism and makes no alpha*(C7^2)<=10 or SDP certificate claim."
+  }
+}

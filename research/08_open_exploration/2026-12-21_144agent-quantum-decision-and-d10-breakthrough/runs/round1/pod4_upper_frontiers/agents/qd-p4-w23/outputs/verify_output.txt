@@ -1,0 +1,155 @@
+
+==============================================================================
+1. theta(C7) anchors (high-precision decimal + exact Q(rho))
+==============================================================================
+  pi_digits: 90-digit decimal pi hard-coded (verified by series remainder bound)
+  cos_pi_7: 0.90096886790241912623610231950744505116591916213185715005356242319943
+  theta_C7: 3.31766720739409539273320829807238137146193102199667737918055132200577
+  theta_C7_float: 3.3176672073940954
+  theta_C7_squared: 11.0069156990181355709568137194035836648244387714305170944717771910873
+  theta_C7_squared_float: 11.006915699018135
+  theta_C7_cubed: 36.5172832691837252472295105697216015478635486778235719185445744406713
+  theta_C7_cubed_float: 36.51728326918373
+  claimed_theta_3.3176672073940954: MATCH
+  theta_exact_in_Q(rho): -1 + 6*rho - 2*rho^2, rho=2cos(pi/7)
+  theta2_exact_coeffs_[1,rho,rho^2]: ['21', '-56', '28']
+  theta3_exact_coeffs_[1,rho,rho^2]: ['-245', '686', '-294']
+  theta2_exact_decimal: 11.0069156990181355709568137194035836648244387714305170
+  theta3_exact_decimal: 36.5172832691837252472295105697216015478635486778235719
+  minpoly_q(x)=x^3+7x^2-49x+49 at theta (decimal, should be ~0): -5.90E-85
+  minpoly_q(theta)_abs: 5.9e-85
+  theta^3+7theta^2-49theta+49: -5.90E-85
+  theta_q_vs_decimal: 4.356E-86
+  theta2_q_vs_decimal: -7.697E-85
+  theta3_q_vs_decimal: 8.1139E-84
+  theta2_over_theta_squared_float_check: 0.0
+  theta3_vs_36.51728326918373: 0.0
+
+==============================================================================
+2. alpha(C7^2)=10 and alpha(C7^3)=33 (exact witness + HiGHS MILP)
+==============================================================================
+  C7^2: status=0 opt=10.0 dual_bound=10.0 witness=10 exact=True t=0.6s msg=Optimization terminated successfully. (HiGHS Status 7: Optimal)
+  C7^3: status=1 opt=26.999999999999975 dual_bound=38.0 witness=27 exact=True t=20.2s msg=Time limit reached. (HiGHS Status 13: Time limit reached)
+
+==============================================================================
+3. theta and theta' on C5^d, C7^d (translation-averaged Fourier LP)
+==============================================================================
+  C5^1 theta: 2.23606797749979 min_fhat=-2.7755575615628914e-17 min_x=0.12360679774997899 (0.137s)
+     top x: [((2,), 0.123606798)]
+  C5^1 theta_prime: 2.23606797749979 min_fhat=-2.7755575615628914e-17 min_x=0.12360679774997899 (0.004s)
+     top x: [((2,), 0.123606798)]
+  C5^2 theta: 5.000000000000001 min_fhat=-2.7755575615628914e-17 min_x=-0.0 (0.004s)
+     top x: [((2, 0), 0.02472136), ((1, 2), 0.02472136), ((1, 3), 0.01527864), ((2, 3), 0.01527864)]
+  C5^2 theta_prime: 5.0 min_fhat=-2.0816681711721685e-17 min_x=-0.0 (0.004s)
+     top x: [((2, 4), 0.04), ((1, 2), 0.04)]
+  C7^1 theta: 3.3176672073940945 min_fhat=-2.7755575615628914e-17 min_x=0.05098512398460134 (0.002s)
+     top x: [((2,), 0.114562534), ((3,), 0.050985124)]
+  C7^1 theta_prime: 3.3176672073940945 min_fhat=-2.7755575615628914e-17 min_x=0.05098512398460134 (0.002s)
+     top x: [((2,), 0.114562534), ((3,), 0.050985124)]
+  C7^2 theta: 11.006915699018121 min_fhat=-1.8735013540549517e-16 min_x=-0.005840984983991431 (0.003s)
+     top x: [((1, 2), 0.013124574), ((2, 4), 0.013124574), ((2, 6), 0.013124574), ((3, 2), 0.013124574), ((3, 6), 0.007283589), ((1, 3), 0.007283589)]
+  C7^2 theta_prime: 11.006915699018133 min_fhat=-8.673617379884035e-17 min_x=-0.0 (0.004s)
+     top x: [((2, 0), 0.016366076), ((3, 2), 0.014281453), ((1, 2), 0.014281453), ((1, 5), 0.009368213), ((2, 5), 0.009368213), ((3, 3), 0.007283589)]
+  C7^3 theta: 36.51728326918404 min_fhat=-9.796850830579018e-16 min_x=-0.0015698568356418197 (0.59s)
+     top x: [((0, 2, 0), 0.001732246), ((1, 5, 2), 0.001617082), ((2, 4, 0), 0.001551792), ((0, 2, 4), 0.001474562), ((2, 0, 3), 0.001413327), ((3, 0, 5), 0.001398652)]
+  C7^3 theta_prime: 36.517283269184155 min_fhat=-8.604228440844963e-16 min_x=0.0 (1.895s)
+     top x: [((1, 3, 1), 0.001662019), ((1, 5, 0), 0.001452566), ((2, 1, 1), 0.001354175), ((3, 5, 6), 0.001259115), ((1, 4, 5), 0.001253571), ((2, 0, 6), 0.001239552)]
+
+==============================================================================
+4. group orders, orbit counts, adjacency invariance
+==============================================================================
+{
+  "|C7 wr S3| = 7^3 * 3!": 2058,
+  "|D7 wr S3| = 14^3 * 3!": 16464,
+  "|C7 wr S3| == 2058": true,
+  "|D7 wr S3| == 16464": true,
+  "brief_2058_labeled_D7_wr_S3": "WRONG: 2058 = |C7 wr S3| (rotations only); |D7 wr S3| = 16464",
+  "|B3| (stabilizer of 0 inside D7 wr S3)": 48,
+  "B3_vertex_orbit_count": 20,
+  "B3_orbit_sizes_histogram": {
+    "1": 1,
+    "6": 3,
+    "8": 3,
+    "12": 3,
+    "24": 9,
+    "48": 1
+  },
+  "|S0| (non-neighbors of 0)": 316,
+  "B3_2pt_orbit_count (incl. zero)": 17,
+  "B3_3pt_orbit_count": 406,
+  "2pt_orbit_count + 3pt_orbit_count": 423,
+  "matches_423_SDP_vars": true,
+  "B3_preserves_adjacency": true,
+  "D7_wr_S3_order_equals_343_times_48": true,
+  "note": "2058 = |C7 wr S3| = 7^3*6; 16464 = |D7 wr S3| = 14^3*6 = 343*48. The 3-point SDP orbit reduction uses the stabilizer of 0, |B3|=48, giving 17 two-point orbits (incl. zero) + 406 three-point orbits = 423 variables."
+}
+
+==============================================================================
+5. exp168-173 absence claim
+==============================================================================
+{
+  "raw_repo_files_containing_exp168_to_exp173": [],
+  "raw_scan_seconds": 0.2,
+  "verdict": "exp168-173 absent from the entire indexed archive (max exp label = 133) and from raw repository text except this campaign's own briefs/messages (0 raw hits, all in campaign briefs/docs referencing the kill-list)."
+}
+
+==============================================================================
+6. Pod-4 worker artifacts currently present
+==============================================================================
+  w01: {"file": "agents/qd-p4-w01/outputs/f2_haemers_verification.json", "rows_len": 14, "shape": [14, 14], "symmetric": true, "rank_F2_independent_recompute": 7, "rank_matches_claim_7": true, "diagonal_all_ones": false, "symmetric_offdiag_check": true, "claim": "H_f^{F2}(C7)=7/2, H_f^{F2}(C7^boxtimes k)=(7/2)^k; matches closed Bucket 16 family", "also_has_submission": false}
+  w03: {"file": "agents/qd-p4-w03/certificates/c7_f5_d2_fractional_certificate.json", "M_shape": [14, 14], "B_shape": [14, 7], "rank_F5_M_independent": 7, "rank_F5_B_independent": 7, "B_Bt_equals_2I_mod5": true, "M_equals_BBt": true, "fitting_diagonal_blocks_identity": true, "fitting_nonedge_blocks_zero": true, "verdict": "VALID explicit F5 fractional-Haemers witness with value 7/2 on C7; agrees with closed Bucket 16 (H_f=7/2 for all fields) and gives no improvement below theta(C7)."}
+  hygiene: {
+ "total_files": 212,
+ "__pycache___dirs": [],
+ "zero_byte_files": [
+  "agents/qd-p4-w20/group_tensor_ranks.err",
+  "agents/qd-pod4/lead_theta_prime_d4.log",
+  "agents/qd-p4-w21/outputs/calibration_audit_stderr.txt",
+  "agents/qd-p4-w21/outputs/calibration_audit_stdout.txt",
+  "agents/qd-p4-w17/outputs/final_stderr.txt",
+  "agents/qd-p4-w09/outputs/captured_orbit_tables.err"
+ ],
+ "compiled_binaries": [],
+ "agents_with_submission_json": [
+  "qd-p4-w02",
+  "qd-p4-w03",
+  "qd-p4-w04",
+  "qd-p4-w05",
+  "qd-p4-w06",
+  "qd-p4-w07",
+  "qd-p4-w08",
+  "qd-p4-w09",
+  "qd-p4-w12",
+  "qd-p4-w16",
+  "qd-p4-w17",
+  "qd-p4-w18",
+  "qd-p4-w19",
+  "qd-p4-w20",
+  "qd-p4-w21",
+  "qd-p4-w22",
+  "qd-pod4"
+ ],
+ "agents_with_README_md": [
+  "qd-p4-w01",
+  "qd-p4-w02",
+  "qd-p4-w03",
+  "qd-p4-w04",
+  "qd-p4-w05",
+  "qd-p4-w06",
+  "qd-p4-w07",
+  "qd-p4-w08",
+  "qd-p4-w09",
+  "qd-p4-w12",
+  "qd-p4-w17",
+  "qd-p4-w18",
+  "qd-p4-w19",
+  "qd-p4-w20",
+  "qd-p4-w21",
+  "qd-p4-w22",
+  "qd-pod4"
+ ],
+ "agents_total": 24,
+ "worker_dirs_without_any_artifact": []
+}
+
+wrote research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod4_upper_frontiers/agents/qd-p4-w23/outputs/verify_output.json

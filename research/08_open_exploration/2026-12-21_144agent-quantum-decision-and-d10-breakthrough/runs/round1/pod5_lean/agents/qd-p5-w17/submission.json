@@ -1,0 +1,302 @@
+{
+  "round": 1,
+  "agent": "qd-p5-w17",
+  "pod": "pod5_lean",
+  "task": "R1 rational Farkas verifier track: executable exact rational symmetric PSD checker (fixed-order LDL^T / Schur complement with zero-row pivoting) and kernel-proved soundness",
+  "claim": "p5PsdCheck is a total executable Bool checker over Rat matrices. If p5PsdCheck n A = true then A is symmetric and positive semidefinite (for all x : Fin n -> Rat, 0 <= x^T A x). Soundness is proved by structural induction on n using the exact rational Schur-complement identity x^T A x = a*(x_0 + (1/a)L)^2 + y^T S y and the zero-row decomposition. It also proves completeness on the positive-definite subclass. Concrete rational matrices (positive definite, rank-one singular, rational pivots, 3x3) are accepted and indefinite ones rejected by kernel decide.",
+  "status": "proved (Lean)",
+  "theorems": [
+    {
+      "name": "Pod5.p5PsdCheck_sound",
+      "statement": "p5PsdCheck n A = true -> p5Symm A and p5PSD A (soundness; by induction on n)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5PsdCheck_psd",
+      "statement": "p5PsdCheck n A = true -> p5PSD A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5PsdCheck_symm",
+      "statement": "p5PsdCheck n A = true -> p5Symm A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5PsdCheck_total",
+      "statement": "p5PsdCheck n A = true or p5PsdCheck n A = false (total)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5PsdCheck_succ",
+      "statement": "definitional unfolding equation of the structural recursion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5Schur_step",
+      "statement": "one-step inductive Schur lemma: Symm A -> 0 < A 0 0 -> PSD (schur A) -> PSD A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5Zero_step",
+      "statement": "one-step zero-pivot lemma: Symm A -> A 0 0 = 0 -> row 0 = 0 -> PSD (rest A) -> PSD A",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5QForm_schur_decomp",
+      "statement": "exact Schur identity: qform A x = a*(x_0 + (1/a)*L)^2 + qform (schur A) y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5QForm_schur",
+      "statement": "qform (schur A) y = sum y_i C_ij y_j - (1/a)*L*L",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5QForm_zero_decomp",
+      "statement": "zero-row decomposition: qform A x = qform (rest A) y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5QForm_succ_symm",
+      "statement": "symmetric split of qform at coordinate 0",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5SqNonneg",
+      "statement": "0 <= x*x for every rational x",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5PsdCheck_complete_pd",
+      "statement": "completeness on positive-definite subclass: Symm A -> p5PD A -> p5PsdCheck n A = true",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5Ex1_check",
+      "statement": "p5PsdCheck 2 [[2,1],[1,2]] = true (kernel decide)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5Ex1_psd",
+      "statement": "p5PSD [[2,1],[1,2]]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5ExRank1_check",
+      "statement": "p5PsdCheck 2 [[1,1],[1,1]] = true (singular PSD; kernel decide)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5ExRank1_psd",
+      "statement": "p5PSD [[1,1],[1,1]]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5ExNeg_reject",
+      "statement": "p5PsdCheck 2 [[1,2],[2,1]] = false (kernel decide)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5ExNeg_not_psd",
+      "statement": "not p5PSD [[1,2],[2,1]] (witness x=(1,-1), qform=-2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5ExZeroDiagBad_reject",
+      "statement": "p5PsdCheck 2 [[0,1],[1,0]] = false (kernel decide)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5ExZeroDiagBad_not_psd",
+      "statement": "not p5PSD [[0,1],[1,0]] (witness x=(1,-1), qform=-2)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5ExNeg1_reject",
+      "statement": "p5PsdCheck 1 [[-1]] = false (kernel decide)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5Ex3_check",
+      "statement": "p5PsdCheck 3 [[4,2,0],[2,3,1],[0,1,2]] = true (two pivots; kernel decide)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5Ex3_psd",
+      "statement": "p5PSD [[4,2,0],[2,3,1],[0,1,2]]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5ExRat_check",
+      "statement": "p5PsdCheck 2 [[1/2,1/3],[1/3,1/4]] = true (rational pivots; kernel decide)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5ExRat_psd",
+      "statement": "p5PSD [[1/2,1/3],[1/3,1/4]]",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "axiom_union": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "declaration_count": 68,
+  "all_declarations_axiom_printed": true,
+  "imports": [
+    "Init",
+    "Init.Omega"
+  ],
+  "lean_version": "4.32.2",
+  "compile_exit_code": 0,
+  "compile_time_real_seconds": 1.56,
+  "manifest": "lean_manifest.json",
+  "lean_file_sha256": "a9a6d2b65538dcd3be88f65a942caa3fad405d163ab5089dc3cd59db47debd4a",
+  "verifier": {
+    "version": "1.1.0",
+    "command": "checks/verify_lower_and_quantum.py --manifest runs/round1/pod5_lean/agents/qd-p5-w17/lean_manifest.json --rerun-lean --json-out runs/round1/pod5_lean/agents/qd-p5-w17/verifier_result.json",
+    "ok": true,
+    "accepted": true,
+    "status": "verified",
+    "checks_passed": 292,
+    "checks_total": 292,
+    "summary": {
+      "accepted_as_certificate": 1,
+      "checked": 1,
+      "failed": 0,
+      "passed": 1
+    }
+  },
+  "files": [
+    "qd-p5-w17.lean",
+    "compile.log",
+    "axioms.log",
+    "exit_code.txt",
+    "time.log",
+    "lean_manifest.json",
+    "make_manifest.py",
+    "verifier_result.json",
+    "verifier_stdout.txt",
+    "README.md",
+    "submission.json"
+  ],
+  "scripts": [
+    "make_manifest.py"
+  ],
+  "outputs": [
+    "compile.log",
+    "axioms.log",
+    "exit_code.txt",
+    "time.log",
+    "verifier_result.json",
+    "verifier_stdout.txt"
+  ],
+  "falsifier": "A kernel-checking error, a forbidden token (#eval/native_decide/sorry/admit/axiom/unsafe/...), a manifest or declaration mismatch, an axiom outside {propext, Classical.choice, Quot.sound}, or an accepted matrix violating x^T A x >= 0. Independent static scan and full Lean replay by checks/verify_lower_and_quantum.py v1.1.0: 292/292 checks passed. The checker is a sound verifier; full completeness on singular PSD matrices beyond the positive-definite subclass is not formalized (the algorithm itself is the standard complete LDL^T test because a PSD symmetric matrix with zero diagonal has zero row).",
+  "closed_buckets_avoided": "N/A - kernel-certified rational linear-algebra verifier infrastructure; no upper-bound bucket mechanism used.",
+  "blockers": []
+}

@@ -1,0 +1,22 @@
+{
+  "agent": "qd-p1-w19",
+  "pod": "pod1_quantum_upper",
+  "task": "task-35",
+  "campaign": "2026-12-21_144agent-quantum-decision-and-d10-breakthrough",
+  "tree": "tree-a7e8c2de89848c9d",
+  "parent": "qd-pod1",
+  "status": "complete_counterexample",
+  "verdict": "The C7-cyclic cross-orthogonal subspace-dimension lemma sum_i dim V_i <= 3d is FALSE for d=4 and all d>=4: explicit real 14-line, 7-message configuration in R^4 with dim V=(1,2,2,2,2,2,2), sum=13>12=3d, max forbidden inner product ~1e-15. Direct sums give f(d)>=3d+1 for all d>=4. Exact maximum f(d) and matching upper bound remain open; trivial f(d)<=7d. This refutes the prior sufficient lemma R2-B (uniform-H route), not the Gap strip inequality or alpha*(C7^2)<=10.",
+  "claims": [
+    {"id":"C1","claim":"Explicit 14-line 7-message C7-cyclic cross-orthogonal family in R^4 with sum_i dim V_i=13>3d=12.","status":"verified_numeric_1e-15","evidence":["outputs/d4_sum13_real_construction.json","outputs/verify_output.json","scripts/verify_construction.py"]},
+    {"id":"C2","claim":"f(d)=max sum_i dim V_i satisfies f(d)>=3d+1 for all d>=4 by orthogonal direct sum with (d-4) 1-D blocks.","status":"proved_from_C1","evidence":["SUBSPACE_REPORT.md:direct-sum"]},
+    {"id":"C3","claim":"Orthogonality graph structure: column confusability is C7 with loops; slot graph H4 has 14 vertices 31 edges, clique number 4, chromatic number 4, real orthogonal rank <=4.","status":"exact_combinatorics","evidence":["scripts/analyze_H4.py","SUBSPACE_REPORT.md"]},
+    {"id":"C4","claim":"Trivial general upper bound f(d)<=7d; exact maximum and matching upper bound remain open.","status":"proved_upper_trivial_open_sharp","evidence":["SUBSPACE_REPORT.md"]}
+  ],
+  "scripts": ["scripts/vecopt.py","scripts/opt.py","scripts/lines.py","scripts/search.py","scripts/analyze_H4.py","scripts/save_real_construction.py","scripts/verify_construction.py"],
+  "outputs": ["outputs/summary.json","outputs/d4_sum13_real_construction.json","outputs/verify_output.json","outputs/d4_sum13_F.npy","outputs/d4_sum13_meta.json"],
+  "files": ["SUBSPACE_REPORT.md","README.md","submission.json"],
+  "falsifier": "The lemma is refuted by C1. A proof of a sharp upper bound f(d)=... or a larger construction would refine the exact constant.",
+  "honest_caveats": ["vectors are high-precision real numbers, not an exact rational/algebraic certificate","no upper bound matching 3d+1 was proved","no claim on alpha*(C7^2) or general strip inequality"],
+  "environment": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error"
+}

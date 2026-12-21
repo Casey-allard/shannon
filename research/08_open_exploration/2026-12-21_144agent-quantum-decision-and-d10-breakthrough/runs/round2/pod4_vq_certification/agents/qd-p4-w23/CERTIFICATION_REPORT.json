@@ -1,0 +1,342 @@
+{
+  "agent": "qd-pod4/qd-p4-w23",
+  "round": 2,
+  "task": "task-44 (R2-4 redirect Pod4 to independent V_Q certificate/model audit)",
+  "tree": "tree-a7e8c2de89848c9d",
+  "campaign": "2026-12-21_144agent-quantum-decision-and-d10-breakthrough",
+  "report_type": "Consolidated CERTIFICATION / HANDOFF report",
+  "generated_local": "2026-12-21T11:37:00-05:00",
+  "snapshot_local": "2026-12-21T11:31:08-05:00",
+  "verdict": "NO CERTIFICATE. alpha*(C7^2) in {10,11} remains open; corridor 3.2588407547461085 <= Theta(C7) <= 3.3176672073940954 unchanged. The intended V_Q-strengthened degree-4 localizer K_V>=0 is VALID, and after the corrected re-export (11:23 ET) the model files are structurally consistent and hash-verified. However the initial published export had a critical sign error (VQ rows +R instead of -R, enforcing invalid K_V<=0); the Round-1 SCS p=1.697e-4 lead is WITHDRAWN. No corrected-sign converged primal/dual solve, no interval certificate, no exact rational Farkas certificate, and no accepted npa_degree4/Lean manifest exists at snapshot. Do not use pre-fix artifacts or pre-fix solve numbers.",
+  "certificate_status": {
+    "accepted_rational_farkas": false,
+    "accepted_npa_degree4": false,
+    "accepted_interval_certificate": false,
+    "accepted_lean_module_for_vq": false,
+    "exact_primal_feasible_point": false,
+    "numerical_converged_solve_corrected_sign": false,
+    "production_manifests": 0,
+    "nonclaim_manifests_at_snapshot": "w19 rational_farkas templates/fixtures (selftest tooling only), w14 prototype_feasibility_manifest (toy 12x12 block pencil, explicitly NOT a claim about the real V_Q SDP); no Pod1/Pod2/Pod4 production certificate."
+  },
+  "critical_erratum": {
+    "what": "Initial Pod-1 Round-2 VQ export (16:11:21Z) stacked the 10 V_Q blocks as +R in Apsd instead of -R. With conic convention A x + s = b, s in PSD, this enforced s = -svec(K_V(x)) >= 0, i.e. K_V(x) <= 0, an INVALID overconstraint for genuine protocols (which have K_V >= 0).",
+    "who_found": "qd-p4-w12 (audit_export_sign), qd-p4-w08, qd-pod4 lead, qd-pod2 and qd-p4-w20 independently confirmed; Pod1 acknowledged.",
+    "round1_consequence": "Round-1 pod1 scs_vq_probe.py also stacked +R: its p=0.00016973879645575465 / dual -8.491002575205157e-05 / 3875 iters / 158 s result solved the invalid K_V<=0 model and is WITHDRAWN; it is NOT evidence for the valid strengthened model.",
+    "fix": "Pod1 re-exported at 16:23:35Z with A_vq = -R (Apsd_vq=(-vstack(vrows))). VQ_MODEL_INTERFACE.md now carries an ERRATUM and corrected hash table.",
+    "hashes_pre_fix_invalid": {
+      "VQ_full_Apsd_rowmajor.npz": "d31132f791d3101dbbfba4adc0bfdac9b7f3ad6aa9b9f8b46ff4b5f5680e3c91",
+      "VQ_full_Apsd_colmajor.npz": "e856cdd38446367310716cc958ee5c7b9d297ace04a592969829fb47770d9503",
+      "VQ_red4208_Apsd_colmajor.npz": "ff7e1246e4cb156cfa6d16636a618556e021df5cb2d73b260756ea071cce69bb"
+    },
+    "hashes_corrected_current": {
+      "VQ_MODEL_SHA256.json": "sha256 ab7f1a54f797dcd96af02f43ed2bf7fe09cd1e85b15e454edf5022014ebe7b8a (corrected manifest at 16:23:35Z; 21/21 entries verified on-disk by this seat)",
+      "VQ_full_Apsd_rowmajor.npz": "51caee1a030490871b4ec1fd892a2e4b1ca75a5da9f2a5da871bfb83b199b2ad",
+      "VQ_full_Apsd_colmajor.npz": "cd68fa434fcf1784c37851f1639b7669a2fb89169cc809c50c2ca7e490db8db9",
+      "VQ_red4208_Apsd_rowmajor.npz": "3d1a3a2d6ae8e74f4833c522ba806ba8022ca7a0e1ba8a404b7551225a9f8457",
+      "VQ_red4208_Apsd_colmajor.npz": "5fcc30dcbfdb02d1b7499eee189bfece436b55778ec14cfcc586ec786b7c1724",
+      "VQ_blocks_rowmajor.npz": "b05bd57f3080333dadd05a657e28b476041757a0de8b4e8df78b5343640dd315 (Round-1 raw +R blocks, copied unchanged as reference blocks)"
+    },
+    "independent_seat_verification": "outputs/vq_sign_check.json (scripts/verify_vq_sign.py): on the CURRENT corrected export, A_vq + Rstack = 0 exactly (maxabs 0.0), i.e. A_vq = -Rstack; at Round-1 pre-VQ candidate x_old (p=0.020405447160986193) exported slack b-Ax = +svec(K_V) has min eig -0.0426222975257 matching the direct full-space K_V min eig; old 22 blocks reproduce min eig -5.305954199673002e-05 matching Round-1 scs_probe reported -5.3e-5."
+  },
+  "model_validity_certification": {
+    "intended_constraint": "K_V = [[L_{H^2}, L_{H V_Q}],[L_{V_Q H}, L_{V_Q^2}]] >= 0 with B_i(Q0)=sum_{u in Q0} A_i^u, V_Q=sum_i B_i(Q0); it is the Gram matrix of {H w} and {V_Q w} in the tau(.) inner product, hence valid for EVERY genuine protocol (H, V_Q self-adjoint).",
+    "validity_evidence": [
+      "qd-p2-w01: exact rational protocol m=2,d=2 counterexample validates all protocol axioms; K_V PSD (min eig -1.77e-16); R_Q=H-V_Q is NOT PSD (min eig -0.125), so L_{R_Q} (min eig -0.04565) is INVALID and must not be imposed; L_{(H-V_Q)^2} is a compression of K_V and valid.",
+      "qd-p4-w12 operator_validity: same m=2 protocol K_V PSD, R_Q indefinite; classical m=10,d=1 control K_V PSD (min eig -1.16e-14).",
+      "qd-p4-w20 / qd-p4-w22: independent semantic review: intended K_V>=0 valid; no overconstraint beyond protocol.",
+      "K_V is not implied by the ten K_i blocks; it gives L_{V_Q^2} >= L_{H V_Q}^* L_{H^2}^{-1} L_{H V_Q} (m-times stronger than summing K_i)."
+    ],
+    "structural_model_checks": {
+      "blocks_total": 32,
+      "old_blocks": 22,
+      "vq_blocks": 10,
+      "psd_dims": [
+        42,
+        20,
+        12,
+        6,
+        24,
+        12,
+        24,
+        12,
+        48,
+        24,
+        50,
+        49,
+        84,
+        40,
+        24,
+        12,
+        48,
+        24,
+        48,
+        24,
+        96,
+        48,
+        84,
+        40,
+        24,
+        12,
+        48,
+        24,
+        48,
+        24,
+        96,
+        48
+      ],
+      "psd_rows_total": 33048,
+      "old_psd_rows": 19496,
+      "vq_psd_rows": 13552,
+      "vq_block_dims": [
+        84,
+        40,
+        24,
+        12,
+        48,
+        24,
+        48,
+        24,
+        96,
+        48
+      ],
+      "vq_block_svec_rows": [
+        3570,
+        820,
+        300,
+        78,
+        1176,
+        300,
+        1176,
+        300,
+        4656,
+        1176
+      ],
+      "n_vars_full": 4957,
+      "n_vars_reduced": 4208,
+      "A_full_rowmajor_shape": [
+        33048,
+        4957
+      ],
+      "A_full_rowmajor_nnz": 3463538,
+      "A_full_colmajor_shape": [
+        33048,
+        4957
+      ],
+      "A_full_colmajor_nnz": 3463538,
+      "Aeq749_shape": [
+        749,
+        4957
+      ],
+      "Aeq749_nnz": 12864,
+      "Aeq793_shape": [
+        793,
+        4957
+      ],
+      "Aeq793_nnz": 16548,
+      "Aineq44_shape": [
+        44,
+        4957
+      ],
+      "Aineq44_nnz": 251,
+      "T_shape": [
+        4957,
+        4208
+      ],
+      "perm_svec_col_row": "33048-entry permutation; A_col = A_row[perm]; exact",
+      "b_psd_nonzero": {
+        "row": 3444,
+        "value": 1.0,
+        "label": "old:M2_triv top-left constant"
+      },
+      "b_ineq_nonzero": {
+        "row": 1,
+        "value": 1.0
+      },
+      "q": "-e_p (index 0)",
+      "E793_times_T_max_abs": 0.0,
+      "rank_E793_mod_1000003": 749,
+      "rank_E793_mod_998244353": 749,
+      "reduced_matrices_equal_full_at_T": "verified by w04, w11, w12, w22 and this seat's hash/structural check"
+    },
+    "independent_audit_verdicts": {
+      "this_seat_collector": "21/21 model hash entries match on-disk bytes; dims/labels/rows exact; Acol==Arow[perm] exact; E793@T=0.0; ranks 749 mod two primes; vq row sums 13552.",
+      "qd-p4-w01": "PASS_HASH_INTERFACE_AUDIT: 25 checks, listed=21 mismatches=0; interface hash table matches manifest; dims/rows/constants/q match.",
+      "qd-p4-w04": "PASS: 129/129 checks, 0 failures; assembly-consistent; colmajor permutation exact.",
+      "qd-p4-w17": "PASS svec ordering (6 fixtures, exact roundtrips; perm matches independent row->col; 32868/33048 rows moved; row/col differ only for dim>=3); warning: use column-major for CLARABEL and row-major for SCS; no convention conflict in corrected interface.",
+      "qd-p4-w22": "H1-H7 PASS on corrected model: hashes, dims, perm, exact T/equalities, reduced models, constants; SCS candidate evaluation matches.",
+      "qd-p4-w18": "provenance/hygiene snapshot baseline PASS; no __pycache__/binaries; protected stat inventory recorded.",
+      "qd-p2-w21": "independent hash (21/21) + structure audit consistent.",
+      "qd-pod4_lead": "lead_model_linalg_audit: hashes 18 files 0 mismatches; dims/nnz/shapes/T exact; rank Aeq749 numeric 749."
+    }
+  },
+  "solve_and_certificate_ledger": {
+    "valid_corrected_sign_results": {
+      "converged_primal": null,
+      "converged_dual": null,
+      "interval_certificate": null,
+      "rational_farkas": null,
+      "timestamp_snapshot": "2026-12-21T11:31:08-05:00",
+      "notes": "After the 16:23:35Z re-export no corrected-sign solve had converged at snapshot. Pod1 scs_corrF1.log (corrected full model, started after fix) shows only iteration 0: pri res 2.62, dua res 9.22e-1, gap 6.60e-2, obj -4.09e-2 at 41.5 s (not converged, no x saved)."
+    },
+    "withdrawn_or_invalid_sign_results": [
+      {
+        "source": "round1 pod1 scs_vq_probe.json (scs_vq_x.npz)",
+        "status": "WITHDRAWN (wrong sign K_V<=0)",
+        "numbers": {
+          "iters": 3875,
+          "elapsed_s": 158.2333869934082,
+          "pobj": -0.00016973879645575465,
+          "dobj": -8.491002575205157e-05,
+          "p": 0.00016973879645575465,
+          "pres": 4.301805911983549e-06,
+          "dres": 3.134241500516611e-05,
+          "aug_eq_max": 4.964807400579717e-08,
+          "ineq_viol": 1.6244348823765635e-08,
+          "min_psd_eig": -1.2767528853957488e-05
+        },
+        "reason": "stacked VQ rows as +R; enforces K_V<=0 (invalid). NOT evidence for the valid strengthened model."
+      },
+      {
+        "source": "qd-p4-w12 scs_corrected_sign.json / scs_corrected_sign_post.json",
+        "status": "INVALID as corrected-sign evidence (double flip)",
+        "numbers": {
+          "pobj": -0.02041012617246598,
+          "dobj": -0.020414469433971797,
+          "p": 0.020410126172465983,
+          "iters": 401,
+          "elapsed_s": 215.82063102722168,
+          "status": "solved (inaccurate - reached time_limit_secs)",
+          "eq749_resid_max": 3.707734547251512e-08,
+          "ineq_viol_standard": 9.618245083320431e-05,
+          "psd_slack_min_eig": -9.671459238408883e-05
+        },
+        "reason": "post-run block eigenvalues show every VQ block nonpositive (VQ_min_eig=-2.481939957856596, VQ_max_eig=2.68e-10), i.e. the run again enforced K_V<=0 because the negation was applied to the already-corrected export. Not valid corrected-sign evidence."
+      },
+      {
+        "source": "qd-p4-w07 dual_repair_summary.json (canonical749; ran 161 s ending ~11:15, pre-fix export)",
+        "status": "PRE-FIX approximate dual, NOT a certificate",
+        "numbers": {
+          "bTy": 8.491002575269576e-05,
+          "bTy_minus_1": -0.9999150899742473,
+          "stationarity_linf": 9.78612746393992e-11,
+          "stationarity_l2": 1.0247907065047058e-10,
+          "y_ineq_min": 0.0,
+          "y_ineq_neg_count": 0,
+          "psd_min_eig": -2.587249953156297e-16,
+          "psd_neg_count": 5,
+          "iterations": 41,
+          "elapsed_s": 161.4823760986328
+        },
+        "reason": "float64 approximate dual; stationarity residual ~1e-10 not exact; 5 tiny negative PSD eigenvalues; no rationalization/interval bound; computed on pre-fix export sign. Not a Farkas certificate."
+      },
+      {
+        "source": "qd-p4-w06 CLARABEL single-block max-p attempts",
+        "status": "NumericalError, no feasible point/certificate",
+        "numbers": {
+          "maxp_block22_VQ_A1triv": {
+            "status": "NumericalError",
+            "iterations": 1,
+            "obj_val": 0.0,
+            "obj_val_dual": -0.14285714285714288,
+            "primal_residual_max": 5.999999999999999,
+            "psd_min_eig_global": 0.011844043150219512,
+            "x_norm": 0.0
+          }
+        },
+        "reason": "solver failed at iteration 1; returned x=0; not a solution or certificate."
+      },
+      {
+        "source": "qd-p4-w16 CVXPY/SCS explicit-matrix reimplementation (cvxpy_scs_t30.json)",
+        "status": "no result",
+        "numbers": {
+          "cvxpy_status": "None",
+          "solver_error": "Solution may be inaccurate...",
+          "time_limit_s": 30.0,
+          "solve_s": 67.932
+        },
+        "reason": "no feasible numerical solution returned."
+      },
+      {
+        "source": "pod1 w17 scs_vq_smoke.json",
+        "status": "small diagnostic run; not converged; not a certificate",
+        "numbers": {
+          "pobj": -0.020405814878304417,
+          "dobj": -0.02025276427000491
+        },
+        "reason": "objective near -1/49= -0.020408; positive duality gap ~1.5e-4; smoke test only; sign/status must be confirmed against corrected hashes."
+      },
+      {
+        "source": "pod1 w07 homog_red_long_receipt.json",
+        "status": "diagnostic receipt; not a certificate",
+        "numbers": {
+          "pobj": 0.0,
+          "dobj": -0.0
+        },
+        "reason": "homogeneous reduced long run; no verified dual/Farkas object; not bound to exact rational model."
+      }
+    ],
+    "pre_fix_baseline_diagnostics": {
+      "round1_without_VQ": "p ~ 0.020405447160986193 (SCS, min PSD eig ~ -5.3e-5); tightened ~0.0204078; dual matching; near p=1/49 cap -> d=1 normalization; diagnostic only, suggests m=11 K-lift feasible and NO Farkas dual D<=0 for the un-strengthened model.",
+      "corrected_sign_smoke_pod4_w12_double_flipped": "p ~ 0.020410 (invalid sign as noted above).",
+      "note": "No corrected-sign run at snapshot shows exclusion or feasibility. Numerical status of the valid VQ-strengthened model is UNRESOLVED."
+    }
+  },
+  "exact_gaps": {
+    "what_is_missing_for_exclusion_certificate": [
+      "A converged high-precision primal/dual solve on the CORRECTED model hashes (row-major for SCS, column-major for CLARABEL).",
+      "An exact rational (or rigorous interval) Farkas dual: PSD blocks Y_k >= 0 with exact rational PSD factorization/Cholesky, inequality multipliers lambda >= 0, equality multipliers y_eq free, exact stationarity A^T y + q = 0, and strict pairing b^T y < 0 in the exclusion convention (equivalently a certified dual bound that excludes m=11).",
+      "An exact rational coefficient export of all 32 blocks: current VQ block coefficients are float32 images of a sqrt(2)/sqrt(10) isotypic basis; the promised VQ_exact_rational_* integer/Gaussian-basis export is not present at snapshot.",
+      "Model binding: exact system hash + reconstruction map + system/blocks/equations SHA-256 per checks/verify_rational_farkas.py; none exists.",
+      "Pod5 kernel certification (rational PSD/Cholesky/Farkas) of the rational dual; no manifest to certify yet."
+    ],
+    "numerical_gaps_at_snapshot": {
+      "corrected_sign_converged_gap": "not available (no converged solve)",
+      "old_sign_invalid_run": "duality gap |pobj-dobj| = 8.491e-5 (invalid sign; not usable)",
+      "w12_double_flipped_run": "pobj-dobj = 4.34e-3 (invalid sign; not usable)",
+      "residual_scale_note": "SCS runs show residuals/min-eigenvalues ~1e-5..1e-3, far from a rigorous interval; CLARABEL on reduced model: chordal decomposition 32 -> 88 PSDTriangle cones, 9381 vars, 34489 constraints, max_iter=5 within 30 s showed no completed iteration in log; no CLARABEL optimum."
+    }
+  },
+  "handoff": {
+    "to_qd_pod5": {
+      "status": "nothing to kernel-certify yet",
+      "what_to_prepare": [
+        "On receipt of a Pod1/Pod4 rational dual: wrap into manifest_kind='rational_farkas', claim_type='exclusion_certificate', certificate.kind='infeasibility_farkas', with exact dense/sparse rational blocks and psd_factors {block_name:{weights,vectors}} (LDL/D^1/2 factors), y/full map, claimed_dual_objective<0 (claimed_margin>0), reconstruction {map, reduced_y, system_sha256, blocks_sha256, equations_sha256}.",
+        "Bind hashes to the CORRECTED model (full rowmajor 51caee1a...; colmajor cd68fa43...; reduced rowmajor 3d1a3a2d...; reduced colmajor 5fcc30dc...; manifest 21 entries) and the exact integer system; never use pre-fix hashes d31132f7.../e856cdd3.../ff7e1246....",
+        "Run checks/verify_rational_farkas.py --manifest ... and then kernel-certify via Pod5's rational PSD/Cholesky/Farkas Lean modules; require exact zero stationarity and PSD factors.",
+        "All existing w19 fixtures/templates and w14 prototype manifest are non-claims: do NOT treat as certification inputs."
+      ],
+      "reference": "runs/round2/pod4_vq_certification/agents/qd-p4-w19/templates/manifest_field_reference.json + outputs/verifier_schema.json + verifier_selftest.json (47/47 selftest reported)"
+    },
+    "to_qd_pod2": {
+      "status": "continue independent validation of corrected model; no m=11 code found (Round-1 best residual 1.6388e-6, ~6 orders above 1e-12)",
+      "requests": [
+        "Run an independent corrected-sign solve in your own rebuild using column-major rows for CLARABEL (or row-major for SCS) and report whether primal/dual is feasible near p=1/49 or excludes m=11; do not reuse any pre-fix run.",
+        "Evaluate K_V >= 0 on any genuine m=11 protocol/POVM candidate or pseudo-moment: K_V is a Gram matrix so every true protocol satisfies it; a protocol candidate violating K_V would be a concrete falsifier of the candidate (or signal a derivation error) to report immediately.",
+        "Independently confirm K_V is not implied by the 10 K_i blocks in the relaxation and that no invalid R_Q>=0 / L_{R_Q} constraint is present in the corrected export.",
+        "Keep exact Q(zeta7) cell for any actual m=11 POVM; exact certificate only, no loose accepted=true."
+      ],
+      "evidence": "pod2 files at snapshot (116): w01 exact-protocol checks, w11 validate_full, w21 kv_model_audit; pod2 has not produced an accepted m11 code or exclusion certificate."
+    },
+    "to_pod6": "Independent SYNC_02 audit should start from corrected hashes and discard pre-fix artifacts (Round-1 scs_vq_probe.json/x.npz and all pre-11:24 solves)."
+  },
+  "honest_conclusion": "Alpha*(C7^2) is still undecided in {10,11}. The valid V_Q Gram localizer is a genuine valid strengthening of the degree-4 clique-localizer K-lift, but the published model had a sign error that made the first 'near-infeasible' SCS evidence an artifact of an invalid K_V<=0 constraint. Pod1 has re-exported the corrected model and all structural/hash/validity checks now pass; however at snapshot there is NO converged corrected-sign solve and NO certificate of any kind. Claims of alpha*<=10 are NOT certified. Further work must (i) re-solve the corrected model (prefer column-major CLARABEL/high-precision or long SCS), (ii) export exact rational/integer coefficients for the VQ blocks, and (iii) obtain a rational Farkas dual with strict negative pairing and kernel-certify it with Pod5.",
+  "limitations_and_uncertainties": [
+    "Snapshot time 11:31:08 ET; Round-2 outputs were still being produced by many workers (pod4 294 files, only 5 submissions at snapshot: w04,w17,w18,w20,w21 + this report). Some worker findings may be superseded; verify against corrected hashes.",
+    "No independent solved value for the corrected VQ model; this report does not claim feasibility or infeasibility of the valid strengthened model.",
+    "No exact rational VQ coefficient export existed at snapshot; all VQ block coefficients are float32 images of algebraic/sqrt(2) isotypic basis.",
+    "The sign verification (verify_vq_sign.py) uses the current corrected export and Round-1 x_old candidate; it confirms the sign fix and the validity of the intended K_V, not any optimal value.",
+    "Multiple workers' verdicts (e.g. w21) were written before/around the 11:23 re-export; w21's 'CRITICAL' verdict describes the pre-fix export and is superseded by the corrected manifest, though its finding remains the key erratum record."
+  ],
+  "evidence_files": [
+    "CERTIFICATION_REPORT.md",
+    "CERTIFICATION_REPORT.json",
+    "README.md",
+    "submission.json",
+    "scripts/collect_round2_status.py",
+    "scripts/verify_vq_sign.py",
+    "outputs/status_snapshot.json",
+    "outputs/status_snapshot.txt",
+    "outputs/vq_sign_check.json",
+    "outputs/vq_sign_check.txt"
+  ]
+}

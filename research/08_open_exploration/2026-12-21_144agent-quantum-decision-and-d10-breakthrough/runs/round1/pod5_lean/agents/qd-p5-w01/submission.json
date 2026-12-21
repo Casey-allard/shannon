@@ -1,0 +1,399 @@
+{
+  "agent": "qd-p5-w01",
+  "pod": "pod5_lean",
+  "round": "round1",
+  "task": "generic O(M) spatial-bucket independence checker for Z7^d packings",
+  "claim": "Pure-Lean 4.32.2 Init-only generic checker for lists S of points Point d = Fin d -> Fin 7: bucket each point by its first k coordinates (hk : k <= d); for every ordered pair of buckets whose keys are coordinatewise cyclically within distance <2, check every cross-pair is non-conflicting up to equality; also check Nodup. Proves checker_sound : checker hk S = true -> Packing d S (Nodup and no conflicting distinct pair), plus completeness checker_complete and exactness checker_iff_packing, and support lemmas (cyc7 symmetry, conflict symmetry, keyNear reflexivity/symmetry, bucket membership/preservation, pair coverage).",
+  "status": "proved (Lean kernel); verifier v1.1.0 accepted 1/1 including --rerun-lean replay",
+  "scope": {
+    "kernel_proven": "all 40 exported theorems: generic soundness+completeness of the spatial-bucket checker, soundness of the direct pair-filter checker, cyclic-distance/conflict/keyNear/bucket-membership/pair-coverage lemmas",
+    "kernel_evaluated": "eight closed `by decide` example theorems on concrete Point 2 lists (positive and negative checker results, example_good_packing, example_bad_not_packing)",
+    "not_done_here": "no concrete d5 M=367, d6 M=1120, or d10 M=134705 witness is embedded or certified in this module; no bit-packed encoding; no formal asymptotic complexity theorem; no large-witness kernel runtime measurement"
+  },
+  "definitions": {
+    "Point": "abbrev Point (d : Nat) := Fin d → Fin 7",
+    "cyc7": "def cyc7 (a b : Fin 7) : Nat",
+    "Conflict": "def Conflict (d : Nat) (x y : Point d) : Prop := ∀ i : Fin d, cyc7 (x i) (y i) < 2",
+    "conflictB": "def conflictB (d : Nat) (x y : Point d) : Bool",
+    "Packing": "def Packing (d : Nat) (S : List (Point d)) : Prop := S.Nodup ∧ ∀ x ∈ S, ∀ y ∈ S, x ≠ y → ¬ Conflict d x y",
+    "keyOf": "def keyOf {d k : Nat} (hk : k ≤ d) (x : Point d) : Point k := fun i => x (Fin.castLE hk i)",
+    "keyNear": "def keyNear {k : Nat} (a b : Point k) : Bool",
+    "group": "def group {d k : Nat} (hk : k ≤ d) : List (Point d) → List (Point k × List (Point d))",
+    "bucketOK": "def bucketOK {d k : Nat} (b1 b2 : Point k × List (Point d)) : Bool",
+    "bucketsOK": "def bucketsOK {d k : Nat} (bs : List (Point k × List (Point d))) : Bool",
+    "checker": "def checker {d k : Nat} (hk : k ≤ d) (S : List (Point d)) : Bool := nodupB S && bucketsOK (group hk S)",
+    "directChecker": "def directChecker {d k : Nat} (hk : k ≤ d) (S : List (Point d)) : Bool := nodupB S && checkAll hk S"
+  },
+  "main_theorems": [
+    {
+      "name": "QDP5.checker_sound",
+      "statement": "{d k : Nat} (hk : k ≤ d) {S : List (Point d)} (h : checker hk S = true) : Packing d S",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.checker_complete",
+      "statement": "{d k : Nat} (hk : k ≤ d) {S : List (Point d)} (hS : Packing d S) : checker hk S = true",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.checker_iff_packing",
+      "statement": "{d k : Nat} (hk : k ≤ d) (S : List (Point d)) : checker hk S = true ↔ Packing d S",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.directChecker_sound",
+      "statement": "{d k : Nat} (hk : k ≤ d) {S : List (Point d)} (h : directChecker hk S = true) : Packing d S",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "theorems": [
+    {
+      "name": "QDP5.allB_eq_true_iff",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.bucketAdd_members",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.bucketAdd_preserves",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.bucketOK_true",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.bucketOK_true_of_packing",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.bucketsOK_of_packing",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.bucketsOK_pair",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.checkAll_sound",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.checkList_sound",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.checker_complete",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.checker_iff_packing",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.checker_pair_coverage",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.checker_sound",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.conflictB_comm",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.conflictB_eq_true_iff",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.conflict_comm",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.cyc7_comm",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.cyc7_lt_two_of_eq",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.cyc7_self",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.cyc7_self_lt_two",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.directChecker_sound",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.example_bad_conflict",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.example_bad_not_packing",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.example_good_bucket",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.example_good_direct",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.example_good_packing",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.example_k2_bad",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.example_k2_good",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.example_same_bucket_ok",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.group_members",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.keyNear_comm",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.keyNear_eq_true_iff",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.keyNear_of_conflict",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.keyNear_self",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.memB_eq_true_iff",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.mem_bucketAdd_self",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.mem_group_of_mem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.nodupB_eq_true_iff",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.nonconflictB_true_of_ne",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "QDP5.pointEqB_eq_true_iff",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "files": [
+    "qd-p5-w01.lean",
+    "compile.log",
+    "axioms.log",
+    "exit_code.txt",
+    "time.log",
+    "lean_manifest.json",
+    "verifier.log",
+    "verifier_result.json",
+    "README.md",
+    "submission.json"
+  ],
+  "scripts": [],
+  "outputs": [
+    "compile.log",
+    "axioms.log",
+    "exit_code.txt",
+    "time.log",
+    "verifier.log",
+    "verifier_result.json"
+  ],
+  "hashes": {
+    "qd-p5-w01.lean": "ffde1caad7212e88bb955806f55fd06b4a7ccf1fe3fe740494f758f96d0d2606",
+    "compile.log": "08e86d0148d4695bdb2d0491fb6edbc8931a444b54100829e3d713e8a2de34e9",
+    "axioms.log": "08e86d0148d4695bdb2d0491fb6edbc8931a444b54100829e3d713e8a2de34e9",
+    "lean_manifest.json": "f787a193dd5d77c5201e48df1e30823c211a01d431a6a125a743ef20df38de5b"
+  },
+  "axiom_union": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "timings": {
+    "compile_lean": "0.887 s real (clean recompile; see time.log)",
+    "lean_version": "4.32.2"
+  },
+  "verification": {
+    "verifier": "checks/verify_lower_and_quantum.py v1.1.0",
+    "command": "CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error ../../../../../checks/verify_lower_and_quantum.py --manifest lean_manifest.json --rerun-lean --json-out verifier_result.json > verifier.log 2>&1",
+    "ok": true,
+    "accepted": true,
+    "status": "verified",
+    "reexecuted_lean": true,
+    "static_no_forbidden_tokens": true,
+    "declarations_printed_and_replayed": 40,
+    "summary": {
+      "accepted_as_certificate": 1,
+      "checked": 1,
+      "failed": 0,
+      "passed": 1
+    }
+  },
+  "falsifier": "Soundness/completeness are purely formal; a defect would require a Lean kernel inconsistency or a mismatch between #print axioms and the checked source. The module does not by itself assert any numerical lower bound: it is conditional on a concrete list S with checker hk S = true.",
+  "closed_buckets_avoided": "N/A — formal certification tooling for lower-bound witnesses; no upper-bound mechanism used.",
+  "blockers": []
+}

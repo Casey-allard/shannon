@@ -1,0 +1,144 @@
+{
+  "guide_schema": "pod5-rational-integration/1.0",
+  "agent": "qd-p5-w23",
+  "campaign": "2026-12-21_144agent-quantum-decision-and-d10-breakthrough",
+  "canonical_certificate_schema": "pod5-rational-cert/1.0",
+  "lean_schema": "pod5-lean-rational-cert/1.0",
+  "files": {
+    "reference_checker": "rational_verifier_ref.py",
+    "exporter": "export_lean_check.py",
+    "lean_primary": "qd-p5-w23.lean",
+    "lean_manifest": "lean_manifest.json",
+    "canonical_example": "example_certificate.json",
+    "pod1_alias_example": "pod1_style_example.json",
+    "exported_lean_demo": "export_demo/ExportedCheck.lean",
+    "exported_lean_pod1_demo": "export_demo_pod1/ExportedCheck.lean"
+  },
+  "rational_encoding": {
+    "json": "integer or string 'p' or 'p/q' with q > 0; JSON floats, bools, NaN and Infinity are rejected",
+    "lean": "Q := Int x Nat; qEq cross-multiplies; qWF requires denominator > 0; matrices are List (List Q)",
+    "reference_arithmetic": "fractions.Fraction only (no float anywhere)",
+    "lean_arithmetic": "exact integer pair arithmetic; kernel reduction via ordinary def and by decide"
+  },
+  "certificate_sections": {
+    "psd_blocks": {
+      "purpose": "PSD blocks of the rational dual / moment matrix (Y >= 0 blocks)",
+      "accepted_keys": ["A", "matrix", "ldl", "L", "D", "cholesky", "G", "id", "block_id"]
+    },
+    "farkas": {
+      "purpose": "linear infeasibility certificate A x <= b: y >= 0, y^T A = 0, y^T b < 0",
+      "accepted_keys": ["A", "A_ub", "A_ineq", "b", "b_ub", "rhs", "y", "dual", "multiplier"]
+    },
+    "sdp_infeasibility": {
+      "purpose": "SDP infeasibility certificate <A_i,X> = b_i, X >= 0: S = sum_i y_i A_i >= 0 and y^T b < 0",
+      "accepted_keys": ["equations", "constraints", "y", "dual", "multiplier", "S", "S_ldl", "ldl"]
+    }
+  },
+  "field_mapping": [
+    {
+      "obligation_id": "psd.<block>.ldl",
+      "pod1_semantic_field": "symmetry-reduced rational PSD block / dual matrix Y with an exact rational LDL^T factorization",
+      "pod1_field_aliases": [
+        "psd_blocks[i].A", "psd_blocks[i].matrix", "psd[i].A", "blocks[i].A", "psd_blocks[i].L", "psd_blocks[i].D"
+      ],
+      "reference_field": "psd_blocks[i].A plus psd_blocks[i].ldl = {L: matrix, D: vector-or-diagonal-matrix}",
+      "reference_check": "A symmetric; L unit lower triangular; D_i >= 0; exact entrywise identity A = L diag(D) L^T over Fraction",
+      "lean_data": ["exp_<id>_A : List (List Q)", "exp_<id>_L : List (List Q)", "exp_<id>_D : List (List Q) (diagonal)"],
+      "lean_obligation": "ldlValid n exp_<id>_A exp_<id>_L exp_<id>_D = true",
+      "lean_declaration_pattern": "Pod5Export.<id>_ldl_valid",
+      "lean_proof": "by decide",
+      "soundness": "A = L D L^T with L unit lower triangular and D >= 0 gives x^T A x = sum_i D_i (L^T x)_i^2 >= 0, hence A is PSD"
+    },
+    {
+      "obligation_id": "psd.<block>.cholesky",
+      "pod1_semantic_field": "exact rational Cholesky / square-root factor G for a PSD block",
+      "pod1_field_aliases": ["psd_blocks[i].cholesky.G", "psd_blocks[i].G"],
+      "reference_field": "psd_blocks[i].A plus psd_blocks[i].cholesky = {G: matrix}",
+      "reference_check": "A symmetric; exact entrywise identity A = G G^T over Fraction",
+      "lean_data": ["exp_<id>_A : List (List Q)", "exp_<id>_G : List (List Q)"],
+      "lean_obligation": "choleskyValid n exp_<id>_A exp_<id>_G = true",
+      "lean_declaration_pattern": "Pod5Export.<id>_cholesky_valid",
+      "lean_proof": "by decide",
+      "soundness": "A = G G^T gives x^T A x = (G^T x)^T (G^T x) >= 0, hence A is PSD"
+    },
+    {
+      "obligation_id": "psd.<block>.computed",
+      "pod1_semantic_field": "PSD block with no explicit factorization supplied",
+      "pod1_field_aliases": ["psd_blocks[i].A", "psd_blocks[i].matrix"],
+      "reference_field": "psd_blocks[i].A only",
+      "reference_check": "exact Fraction symmetric-pivoted LDL^T algorithm accepts PSD, rejects negative pivot / zero diagonal with nonzero residual block",
+      "lean_data": ["exp_<id>_A", "synthesized exp_<id>_L and exp_<id>_D when the computed permutation is identity"],
+      "lean_obligation": "ldlValid n exp_<id>_A exp_<id>_L exp_<id>_D = true when permutation = identity; otherwise obligation deferred",
+      "lean_declaration_pattern": "Pod5Export.<id>_ldl_valid",
+      "lean_proof": "by decide",
+      "soundness": "same LDL^T soundness; non-identity symmetric permutation is not yet supported by a Lean permutation-soundness lemma"
+    },
+    {
+      "obligation_id": "farkas.linear_infeasibility",
+      "pod1_semantic_field": "rational linear Farkas dual: y >= 0, y^T A = 0, y^T b = -gap < 0 proves A x <= b infeasible",
+      "pod1_field_aliases": [
+        "farkas.A", "farkas.A_ub", "farkas.A_ineq", "farkas.b", "farkas.b_ub", "farkas.rhs",
+        "farkas.y", "farkas.dual", "farkas.multiplier", "farkas_dual"
+      ],
+      "reference_field": "farkas = {A: m x n, b: [m], y: [m]}",
+      "reference_check": "y_i >= 0; every entry of y^T A is exactly 0; y^T b < 0",
+      "lean_data": ["expFarkas_A : List (List Q)", "expFarkas_b : List Q", "expFarkas_y : List Q"],
+      "lean_obligation": "farkasValid m n expFarkas_A expFarkas_b expFarkas_y = true",
+      "lean_declaration": "Pod5Export.expFarkas_valid",
+      "lean_proof": "by decide",
+      "soundness": "for any x with A x <= b, 0 = y^T A x <= y^T b < 0 is a contradiction"
+    },
+    {
+      "obligation_id": "sdp_infeasibility.farkas",
+      "pod1_semantic_field": "exact rational SDP infeasibility witness: equations <A_i,X> = b_i, X >= 0, multiplier y, S = sum_i y_i A_i >= 0, y^T b < 0",
+      "pod1_field_aliases": [
+        "sdp_infeasibility.equations", "sdp.constraints", "sdp_infeasibility.y", "sdp.dual",
+        "sdp_infeasibility.S", "sdp_infeasibility.S_ldl", "sdp.ldl"
+      ],
+      "reference_field": "sdp_infeasibility = {equations: [{A: n x n, b}], y: [...], S?: n x n, S_ldl?: {L, D}}",
+      "reference_check": "S equals sum_i y_i A_i exactly; S symmetric PSD by exact LDL^T or supplied S_ldl; y^T b < 0",
+      "lean_data": ["expSdp_A<i>", "expSdp_As : List (List (List Q))", "expSdp_b", "expSdp_y", "expSdp_S", "expSdp_SL", "expSdp_SD"],
+      "lean_obligation": "sdpInfeasibleValid n expSdp_As expSdp_b expSdp_y expSdp_S expSdp_SL expSdp_SD = true",
+      "lean_declaration": "Pod5Export.expSdp_infeasible_valid",
+      "lean_proof": "by decide",
+      "soundness": "for any X >= 0 with <A_i,X> = b_i: 0 <= <S,X> = sum_i y_i <A_i,X> = y^T b < 0, a contradiction"
+    },
+    {
+      "obligation_id": "reconstruction.map_and_hashes",
+      "pod1_semantic_field": "explicit reconstruction map from symmetry-reduced variables back to the full degree-4 moment/localizer system, with hashes of equation and block data",
+      "pod1_field_aliases": ["reconstruction.map", "reconstruction.hashes", "reconstruction"],
+      "reference_field": "not part of pod5-rational-cert/1.0 verification sections; carried as metadata",
+      "reference_check": "metadata only: the reference checker does not validate reconstruction maps",
+      "lean_data": [],
+      "lean_obligation": "NOT exported in this round",
+      "lean_declaration": null,
+      "lean_proof": null,
+      "status": "metadata_only",
+      "soundness": "must be checked by Pod-1/Pod-6 reconstruction code and SHA-256 pinning; open obligation for the full Pod-1 certificate"
+    },
+    {
+      "obligation_id": "provenance.solver_and_hashes",
+      "pod1_semantic_field": "CLARABEL locate-only provenance, source file hashes, certificate hashes",
+      "pod1_field_aliases": ["solver", "provenance", "source", "hashes"],
+      "reference_field": "metadata only",
+      "reference_check": "not a mathematical certificate; solver output alone never accepted",
+      "lean_data": [],
+      "lean_obligation": "NOT exported",
+      "lean_declaration": null,
+      "lean_proof": null,
+      "status": "metadata_only",
+      "soundness": "CLARABEL only locates the rational candidate; the exact Fraction reference checker and the Lean kernel check are the proof"
+    }
+  ],
+  "dimension_and_scale": {
+    "tested_kernel_dimensions": {"psd_blocks": [3], "sdp_S": [2], "farkas": {"m": 3, "n": 3}},
+    "direct_decide_scope": "small certificate cores (tested 2x2 and 3x3 blocks)",
+    "pod1_full_scale": "the full degree-4 symmetry-reduced SDP has thousands of variables; direct kernel reduction of a single by decide term is not a scalable path for the full matrix",
+    "scale_path": [
+      "export the exact rational data unchanged into the same Q/List schema",
+      "replace the concrete by decide certificate check with a generic Lean checker plus a once-proven soundness theorem",
+      "pin the reconstruction map and all input hashes as a separate metadata obligation"
+    ],
+    "not_claimed": "No full Pod-1 4,957-variable SDP dual or reconstruction map is kernel-certified by this package; only the end-to-end schema, reference checker, exporter, and small concrete kernel-checked fixtures are delivered."
+  }
+}

@@ -1,0 +1,70 @@
+{
+ "schema": "qcert-prior-w04-audit-v1",
+ "auditor": "qd-p1-w09",
+ "audited_source": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round2/pod4_upper_round2/agents/lq-p4u-w04/",
+ "files_inspected": [
+  "README.md",
+  "exact_certificate.py",
+  "exact_rational.py",
+  "outputs/r2_status.json (via README description only)"
+ ],
+ "overall_verdict": "Round-2 w04 correctly declared the work partial/not executed and made no alpha*(C7^2)<=10 claim. The exact/interval tools are useful but contain concrete correctness and completeness gaps that must not be used as-is for a certificate.",
+ "gaps": [
+  {
+   "id": "w04-gap-01",
+   "severity": "critical",
+   "location": "exact_certificate.py:214-238, 243-276",
+   "summary": "PSD shift is not propagated to stationarity or dual objective.",
+   "detail": "In check_conic_dual the optional shift is added only to the diagonal of the matrix passed to ldlt_psd_q2 (M[i][j]=Q2(diag) with Fraction(shifts[k])). Stationarity z_used and dual objective D=b^T z_used are still computed from the unshifted/rounded z. exact_certificate then combines lambda_all_nonneg, all_dual_blocks_psd_exact (of Z+shift I) and stationarity_exact (of unshifted Z at the solver dual, not the shifted exact object). For shift>0 this can return exact_certificate=True for a z whose unshifted dual block is not PSD. w09 reproduced this logic on a synthetic 1x1 block analytically: z=-1, shift=2 gives PSD true though z is negative; our pipeline instead defines Y_cert = rounded Y + shift I and recomputes stationarity/pairing on Y_cert, or refuses a certificate."
+  },
+  {
+   "id": "w04-gap-02",
+   "severity": "critical",
+   "location": "exact_certificate.py:182-277; README.md:85-91",
+   "summary": "Exact stationarity is only checked, never achieved or corrected; independent rounding of a solver dual generically leaves a nonzero residual.",
+   "detail": "z is rounded entrywise to Qz; A,b,q to Qbits. The only proposed correction is prose design in README (solve G alpha=-r over a full-column-rank subset); no implementation or captured run exists. A certificate with nonzero stationarity is not a proof (e.g. equality rows are not satisfied), yet the code has no exact-system repair path to produce one. qd-p1-w09 implements and tests an exact rational stationarity correction (sparse independent-coordinate selection + exact Gaussian solve) for small/medium systems."
+  },
+  {
+   "id": "w04-gap-03",
+   "severity": "critical",
+   "location": "exact_certificate.py:275-276; README.md:55-69",
+   "summary": "exact_certificate=True ignores the sign/semantics of the pairing, so it is not equivalent to an infeasibility or exclusion certificate.",
+   "detail": "The boolean is lambda_all_nonneg and all_dual_blocks_psd_exact and stationarity_exact. It does not require D<=0 (or b^T z<0 in conic feasibility form) nor does it check a primal gap. The README explains the threshold-semantics trap, but the machine-readable flag is still named exact_certificate and would be True for D=0.015168 (no exclusion). Our pipeline separates all_dual_blocks_psd_exact, stationarity_identity_exact, exact_farkas_infeasibility_certificate (requires strict negative pairing) and exact_dual_bound_certified."
+  },
+  {
+   "id": "w04-gap-04",
+   "severity": "high",
+   "location": "exact_rational.py:241-346, especially 319 and 343-344",
+   "summary": "exact_dual_check mixes rounded block data with raw float c and has no pairing/gap sign requirement.",
+   "detail": "Block data are rounded to 2^Qbits (block_int_data), y/lam/Z to 2^z_round_bits, but c is read as Fraction(float(v)) without rounding, and e/h via int(round(...)). The stationarity comparison is therefore against a different rationalization of the objective than the block data. exact_certificate does not require a strict gap, sign, or primal feasibility; it also returns no factorization, hashes, or reconstruction map."
+  },
+  {
+   "id": "w04-gap-05",
+   "severity": "high",
+   "location": "exact_certificate.py:283-308; outputs/r2_status.json; README.md:26,62-91",
+   "summary": "No executable validation suite or captured certificate output.",
+   "detail": "Round 2 stopped before execution. The only fixture is a single exact 3x3 correlation SDP dual-optimality example; there is no infeasible-SDP Farkas fixture, no rejection/negative test for float-only or stationarity-inexact candidates, no semidefinite zero-pivot boundary fixture separate from the rank-2 correlation example, no test of shift semantics, and no emitted certificate JSON with factorization/hashes/reconstruction map. Our pipeline provides 9 deterministic captured tests (9/9 pass), including exact feasible/infeasible cases and negative tests."
+  },
+  {
+   "id": "w04-gap-06",
+   "severity": "medium",
+   "location": "exact_certificate.py:43-52; README.md:74-78",
+   "summary": "Interval/perturbation accounting is prose-only and not tied to the exact verdict.",
+   "detail": "The Weyl-norm paragraph does not compute an actual certified bound from the rounded data or connect the shift/rounding error to the stationarity/objective values used in the verdict. Our pipeline avoids this gap by treating the rationalized data (with explicit data_sha256) as the exact SDP instance, computing exact rational LDL^T factorizations with zero-pivot boundary handling, exact positive/nonnegative shifts, and exact rational stationarity/pairing (so the certified bound is exact, not an interval claim about the original float64 data). Optional rational shift gives a rigorous lambda_min >= -shift statement for the rounded matrix."
+  },
+  {
+   "id": "w04-gap-07",
+   "severity": "medium",
+   "location": "exact_certificate.py:138-172, 214-238",
+   "summary": "Q(sqrt(2)) LDL is a good idea but lacks explicit factorization output/verification in the return object and exact data provenance.",
+   "detail": "ldlt_psd_q2 returns only float pivots and string reprs, not L,D with a verified factorization identity; check_conic_dual does not output hashes of the exact rationalized A,b,q or an explicit reconstruction map. Our module includes Q2 exact LDL with sparse L and exact factor_ok verification, plus optional svec-cone fixture; primary natural-block mode uses rational LDL with exact L,D and factor_ok."
+  }
+ ],
+ "positive_aspects": [
+  "w04 explicitly labels the Round-2 result partial and warns against max-p/threshold bookkeeping misinterpretation.",
+  "Q(sqrt(2)) is the right exact field for CLARABEL's sqrt(2)-scaled svec triangle dual.",
+  "Zero-pivot PSD handling in the Fraction LDL (exact_psd_ldlt) is mathematically sound for PSD matrices.",
+  "The 3x3 correlation fixture is a valid hand-checkable exact dual-optimality example."
+ ],
+ "nonexclusive_note": "This audit is based on static reading of the read-only w04 sources and analytic reproduction of the shift bug; no file outside qd-p1-w09/ was modified."
+}

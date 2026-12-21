@@ -1,0 +1,96 @@
+{
+  "agent": "qd-p2-w23",
+  "pod": "pod2_vq_model_cert",
+  "assignment": "Perturbation/cutting-plane analysis from the most negative K_V direction at the round-1 SCS candidate: full K_V/K_0 negative eigenvectors, violated quadratic form as linear functional in x, cut-off/corrected-point test, bounded min-residual search on pseudo-moment variables with K_V PSD penalty.",
+  "claim": "Full 1080x1080 K_V at the round-1 SCS candidate (p=0.020405447160986193) has min eig -0.04262229747729354 (14 eigenvalues below -1e-6), while K_0 is numerically PSD (min eig -1.22e-17). The most negative reduced VQ block VQ:A1_triv gives a valid linear cut c^T x >= 0 with ||c||=327.79 and c^T x_SCS = -0.0426222975257396 (normalized violation -1.3003e-4); 8 cuts from the top 4 distinct doubled modes are saved in x (4957) and z (4208) coordinates. All 8 cuts cut off x_SCS, but all 8 are positive (+0.0152..+0.03429) at the lead's sign-corrected SCS point (p=0.020408282, old min eig -1.18e-4, VQ min eig -1.06e-6), so the cuts do not exclude the corrected near-feasible region. Bounded L-BFGS-B min-residual search in exact-equality reduced variables z (x=Tz) with corrected K_V PSD penalty reduces VQ min eig from -1.06e-6 to -2.69e-10 (lead start) and from -0.183 to -1.6e-9 (z_ls start), while p stays 0.02040..0.02041 (NOT driven to 0); residual floor is old-block PSD violation ~8.3e-5 (old:E_triv), same order as lead SCS. Numerical evidence only: valid-K_V strengthened model remains near-feasible at m=11; no certificate; no p/tau->0 collapse. Also found and reported critical sign inversion in the initial round-2 VQ export (A_VQ=+R instead of -R); Pod1 fixed it (corrected hash 51caee1a...b199b2ad) and our analysis uses the corrected model.",
+  "status": "numerical",
+  "status_detail": {
+    "numerical": "Float64 spectral, cutting-plane and min-residual diagnostics only; no exact feasible point, no Farkas dual, no certificate.",
+    "exact": false,
+    "certified": false
+  },
+  "best_residual": {
+    "J_psd": 3.042033196499306e-08,
+    "min_eig_VQ10": -2.6923145747756866e-10,
+    "min_eig_old22": -8.351200507872284e-05,
+    "p": 0.020404776907513467,
+    "run": "minres_leadstart_free_p",
+    "note": "Bounded 80-iteration L-BFGS-B from lead corrected SCS point projected to canonical equalities; K_V PSD to ~3e-10, old blocks still ~8e-5 negative; NOT a feasible point or certificate."
+  },
+  "key_numbers": {
+    "full_K0_min_eig": -1.217864620504799e-17,
+    "full_KV_min_eig": -0.04262229747729354,
+    "full_KV_n_neg_below_-1e-6": 14,
+    "round1_scs_p": 0.020405447160986193,
+    "top_cut_lambda": -0.04262229752573972,
+    "top_cut_c_norm": 327.7925890670846,
+    "top_cut_normalized_violation": -0.00013002825246002383,
+    "top_cut_value_at_lead_corrected_scs_x": 0.03429429,
+    "cuts_positive_at_lead_corrected_x": "8/8",
+    "minres_leadstart_pinned_cap_p": 0.0204081643844874,
+    "minres_leadstart_pinned_cap_min_eig_VQ10": -2.70635080307323e-10,
+    "minres_leadstart_pinned_cap_min_eig_old22": -8.312825450389948e-05,
+    "minres_zls_free_p_p": 0.020400073011418187,
+    "minres_zls_free_p_min_eig_VQ10": -1.6136609616032128e-09,
+    "minres_zls_free_p_min_eig_old22": -0.0001789136194403136
+  },
+  "sign_audit": {
+    "issue": "Initial canonical round-2 export stored VQ PSD rows as A=+R instead of A=-R, so documented slack b-Ax=-K_V would impose -K_V>=0; reported to qd-pod2/qd-pod1 and fixed by Pod1.",
+    "corrected_full_Apsd_rowmajor_sha256": "51caee1a030490871b4ec1fd892a2e4b1ca75a5da9f2a5da871bfb83b199b2ad",
+    "corrected_red4208_Apsd_rowmajor_sha256": "3d1a3a2d6ae8e74f4833c522ba806ba8022ca7a0e1ba8a404b7551225a9f8457",
+    "evidence": "Ared VQ rows == -R0@T (maxdiff 0); b-Ax VQ:A1_triv min eig -0.042622297525739775 == direct R0 x -0.042622297525739636 == full K_V min eig -0.04262229747729354; wrong-sign -R gives -2.6737433901."
+  },
+  "scripts": [
+    "scripts/vqlib.py",
+    "scripts/full_kv_spectrum.py",
+    "scripts/cuts_from_kv.py",
+    "scripts/minres_search.py"
+  ],
+  "outputs": [
+    "outputs/full_kv_spectrum.json",
+    "outputs/kv_cuts.json",
+    "outputs/kv_cuts_evaluated.json",
+    "outputs/minres_results.json",
+    "outputs/model_sign_audit.json",
+    "outputs/logs/full_kv_spectrum.log",
+    "outputs/logs/cuts_from_kv.log",
+    "outputs/logs/minres_search.log",
+    "outputs/arrays/full_KV_K0_spectrum.npz",
+    "outputs/arrays/kv_cuts.npz",
+    "outputs/arrays/minres_leadstart_free_p.npz",
+    "outputs/arrays/minres_leadstart_pinned_cap.npz",
+    "outputs/arrays/minres_zls_free_p.npz",
+    "outputs/arrays/minres_zls_pinned_scs.npz"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "scripts/vqlib.py",
+    "scripts/full_kv_spectrum.py",
+    "scripts/cuts_from_kv.py",
+    "scripts/minres_search.py",
+    "outputs/full_kv_spectrum.json",
+    "outputs/kv_cuts.json",
+    "outputs/kv_cuts_evaluated.json",
+    "outputs/minres_results.json",
+    "outputs/model_sign_audit.json",
+    "outputs/logs/full_kv_spectrum.log",
+    "outputs/logs/cuts_from_kv.log",
+    "outputs/logs/minres_search.log",
+    "outputs/arrays/full_KV_K0_spectrum.npz",
+    "outputs/arrays/kv_cuts.npz",
+    "outputs/arrays/minres_leadstart_free_p.npz",
+    "outputs/arrays/minres_leadstart_pinned_cap.npz",
+    "outputs/arrays/minres_zls_free_p.npz",
+    "outputs/arrays/minres_zls_pinned_scs.npz"
+  ],
+  "notes": [
+    "All results are float64 diagnostics only; no exact feasibility certificate, no Farkas dual, no p/tau->0 conclusion; valid-K_V strengthened model appears numerically near-feasible at m=11 with p~1/49, consistent with lead corrected SCS.",
+    "K_0 at round-1 SCS is numerically PSD (min -1.22e-17); all violation is K_V (min -0.04262, 14 negative eigs below -1e-6).",
+    "Cuts: for realified VQ block svec(B_k(x))=R_k x and unit eigenvector u, c=R_k^T w(u), w_diag=u_i^2, w_off=sqrt(2)u_i u_j, gives u^T B_k u = c^T x; c^T x_SCS=lambda verified to <=2.8e-16 in full x and via T z. Top cut c norm 327.79; c has zero p coefficient and nonzero components in old/X/E/T variable groups.",
+    "Cut-off/corrected-point: all 8 selected cuts negative at round-1 SCS (-0.04262..-0.00872) and positive at lead corrected SCS x (+0.0152..+0.03429); adding these valid inequalities cuts off the old point but not the corrected near-feasible region.",
+    "Min-residual search: variables z in R^4208, x=T z (749 canonical equalities exact); objective sum negative PSD eig^2 over all 32 corrected blocks + 100*ineq violation^2 + optional p penalty; gradient FD check rel err 1.52e-5; L-BFGS-B 80 iterations/run. From z_lead: J 9.84e-8 -> 3.04e-8 (free p) / 3.09e-8 (pinned cap), VQ min eig -1.06e-6 -> -2.69e-10 / -2.71e-10, old min eig -1.18e-4 -> -8.35e-5 / -8.31e-5, p=0.0204048 / 0.0204082. From z_ls: J 0.0885 -> 2.62e-7 / 1.91e-7, VQ min eig -0.183 -> -1.61e-9 / -1.62e-9, old min eig -0.0158 -> -1.79e-4 / -1.37e-4, p=0.0204001 / 0.0204054. p never driven to 0.",
+    "Critical sign bug caught before analysis, reported immediately, verified fixed (corrected full Apsd sha256 51caee1a030490871b4ec1fd892a2e4b1ca75a5da9f2a5da871bfb83b199b2ad). Old 22 blocks were correct; only VQ rows were sign-inverted in initial export.",
+    "Writes only under runs/round2/pod2_vq_model_cert/agents/qd-p2-w23/; corrected model, lead corrected SCS x, and prior campaign sources were read-only; no subagents spawned."
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "agent": "qd-p1-w06",
+  "task": "task-41",
+  "tree": "tree-a7e8c2de89848c9d",
+  "pod": "pod1_quantum_upper_vq_round2",
+  "status": "complete_exact_formulation_and_verifier_selftests_no_certificate",
+  "verdict": "Exact Farkas formulation + Pod-6 rational_farkas encoder delivered. Exact Fraction VQ-like toy manifests in BOTH orientations are accepted by checks/verify_rational_farkas.py v1.1.0 (ok=true, accepted=true, 0 failed checks). NO exact/rational Farkas certificate for the actual VQ model exists; corrected-sign VQ model appears feasible near p~0.0204~1/49, so no exclusion witness exists for it. No alpha*(C7^2)<=10 claim.",
+  "claims": [
+    "VQ-strengthened m=11 exclusion is equivalent to C_VQ intersect {p=x_0=1} = empty, where C_VQ is the closed convex cone of homogenized constraints with t=tau(1) free; genuine m=11 protocols have p=1/(49d)>0 and scale to p=1; p=1 forces t>=49.",
+    "Strict Farkas witness conditions: E^T y_eq + A_ineq^T lambda + y_N c - sum_k <Y_k,S_ki>_F = 0; -b_eq^T y_eq - b_ineq^T lambda - sum_k <Y_k,S0_k>_F = 0; lambda>=0, Y_k>=0, y_N<0 (normalize y_N=-1).",
+    "Pod6 dual-feasibility Form B: 32 PSD blocks Y_<label>, 44 1x1 lambda_000..043 blocks, 749 sparse free y_eq_000..748, L=4958 equations; x-stationarity RHS = c=e_p (single 1 at p=x_0 row), tau row RHS=0; certificate kind feasibility_primal / claim_type feasibility_certificate, R=0 reconstruction accepted by v1.1.0.",
+    "Pod6 primal-infeasibility Form A: 32 PSD slack blocks S_<label> +44 1x1 ineq_slack_<l> + free x,t, L=33048+749+44+1=33842 rows; certificate kind infeasibility_farkas / claim_type exclusion_certificate, with y_diag=Y_ii, y_offdiag=2Y_ij (i<j), y=map@reduced_y using R=1 map [[y_k]], reduced_y=[1].",
+    "Generator converts exact rational (Y blocks, lambda, y_eq, optional y_N<0) into Pod6 system + manifest with canonical hashes identical to verify_rational_farkas.py --hash-system.",
+    "Normalization erratum for w10 packaged system: setting stationarity RHS to 0 and requiring D<0 (last row rhs>0) is impossible because bineq>=0, S0>=0, lambda>=0, Y>=0 imply D>=0, and it omits the y_N c normalization coupling. Corrected system uses rhs row p=1 and tau RHS=0 (or general y_N c); see outputs/ALIGNMENT_NOTE_w10.md."
+  ],
+  "honest_gaps": [
+    "No Farkas certificate exists for the actual VQ model; no accepted exclusion_certificate manifest for the real model.",
+    "Corrected-sign SCS diagnostics (lead/w17) reach p~0.020407/near 1/49, so C_VQ intersect {p=1} appears feasible; the earlier p~1.70e-4 VQ lead was from invalid +R export and is withdrawn.",
+    "Exact rational VQ blocks (model/VQ_exact_rational_*) are available from w03; w10 owns final packaging. This worker did not run a full-size Pod6 verification of a real VQ certificate because no certificate exists.",
+    "Farkas certificate sufficiency is unconditional; converse infeasible=>strict witness needs closed-image/Slater or facial reduction and is not assumed.",
+    "No protected paths modified, no git, no installs; no __pycache__/.pyc/binaries."
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "FARKAS_SPEC_R2.md",
+    "scripts/farkas_encoding_vq.py",
+    "scripts/run_selftests_vq.py",
+    "outputs/selftest.json",
+    "outputs/ALIGNMENT_NOTE_w10.md",
+    "outputs/selftest_vq_like/dual_toy.system.json",
+    "outputs/selftest_vq_like/dual_toy.manifest.json",
+    "outputs/selftest_vq_like/dual_toy.bundle.json",
+    "outputs/selftest_vq_like/dual_toy_verifier_report.json",
+    "outputs/selftest_vq_like/primal_toy.system.json",
+    "outputs/selftest_vq_like/primal_toy.manifest.json",
+    "outputs/selftest_vq_like/primal_toy.bundle.json",
+    "outputs/selftest_vq_like/primal_toy_verifier_report.json",
+    "outputs/selftest_vq_like/bad_psd.system.json",
+    "outputs/selftest_vq_like/bad_psd.manifest.json",
+    "outputs/selftest_vq_like/bad_psd_verifier_report.json",
+    "outputs/selftest_vq_like/bad_yeq.system.json",
+    "outputs/selftest_vq_like/bad_yeq.manifest.json",
+    "outputs/selftest_vq_like/bad_yeq_verifier_report.json"
+  ],
+  "evidence": {
+    "selftest": {
+      "file": "outputs/selftest.json",
+      "status": "pass",
+      "summary": {"n_tests": 5, "n_fail": 0, "failed": []},
+      "dual_feasibility_toy": {"system_sha256": "7c7d209bdca4f0047d81584e5f939e9ab1c5be491900d24f6088c18cc1c9db7f", "accepted": true, "ok": true, "failed_checks": []},
+      "primal_infeasibility_toy": {"system_sha256": "5484def3d64ca4c72d7ccdee82425a8f6bfe67f1d19f0f7cb108e1441b84282d", "accepted": true, "ok": true, "failed_checks": []},
+      "exact_stationarity_check_ok": true,
+      "negative_controls": ["non-PSD Y rejected", "non-stationary y_eq rejected", "positive y_N raises ValueError"],
+      "json_roundtrip_hash_equal": true,
+      "hash_system_cli_agrees": true,
+      "verifier": "checks/verify_rational_farkas.py v1.1.0"
+    },
+    "corrected_vq_model": {
+      "manifest": "runs/round2/pod1_quantum_upper_vq/model/VQ_MODEL_SHA256.json",
+      "manifest_sha256": "ab7f1a54f797dcd96af02f43ed2bf7fe09cd1e85b15e454edf5022014ebe7b8a",
+      "interface_sha256_at_write": "6b2f83ff697a5f9ee0372bd6035da4db4939bec3808d5685687b9d1c917470ef",
+      "full_rowmajor_Apsd_sha256": "51caee1a030490871b4ec1fd892a2e4b1ca75a5da9f2a5da871bfb83b199b2ad",
+      "red4208_rowmajor_Apsd_sha256": "3d1a3a2d6ae8e74f4833c522ba806ba8022ca7a0e1ba8a404b7551225a9f8457",
+      "sign": "corrected -R rows; slack b-Ax=+svec(B_k(x)); old +R invalid and withdrawn",
+      "exact_rational_export": "model/VQ_exact_rational_* from qd-p1-w03 (Gaussian-integer isotypic basis; blocks_full4957, blocks_reduced4208, E749, Aineq44, T, constants)"
+    },
+    "w10_package_warning": {
+      "file": "outputs/ALIGNMENT_NOTE_w10.md",
+      "issue": "w10 vq_system.json has stationarity RHS=0 and last row RHS>0 requiring D<0; impossible since D>=0 for nonnegative lambda,Y,bineq,S0; missing y_N c normalization. Corrected dual-feasibility system has rhs=e_p on x rows and 0 on tau row.",
+      "w10_system_hashes_invalid_for_exclusion": ["8d7c8266c4d152a5bda76d54b972a6a058a7ff136ddf2f85877f43335ef1d6b3", "c305aea9eb7361ae3b61ff0ad1267979a258655536c8f41cf0076dd06460d73e", "1e51b08769a6729f8e19e9b3e39dc11cdf1e067988189d78da3b0170406d8d3a"]
+    },
+    "crosscheck": "qd-p1-w13 independently derived matching Form A/B equations and reported toy manifests accepted by v1.1.0; qd-p1-w10 owns final exact package."
+  },
+  "interface": {
+    "module": "scripts/farkas_encoding_vq.py",
+    "api": ["ExactBlock.from_dense", "ExactModel.from_dense", "ExactModel.from_json_dict", "ExactModel.to_json_dict", "build_dual_feasibility_system", "build_primal_feasibility_system", "make_manifest_for_farkas", "bundle_with_system", "run_verifier"],
+    "cli": "python -B -W error scripts/farkas_encoding_vq.py build --model MODEL.json --certificate CERT.json --orientation dual|primal --out-prefix PREFIX [--verify]; hash-system SYSTEM.json; model-summary MODEL.json",
+    "certificate_json_schema": {"Y": "list of 32 symmetric rational matrices or {sparse:[[i,j,rat],...]} or dict by block name/Y_<name>", "lambda": "44 rationals >=0", "y_eq": "749 rationals", "y_N": "optional rational <0, default -1", "claim_id": "optional string"},
+    "rationals": "int / Fraction / string num/den; floats rejected everywhere in exact path"
+  },
+  "run_commands": [
+    "cd runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w06 && CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/run_selftests_vq.py"
+  ],
+  "verified_by": "self exact Fraction checks + fresh subprocess checks/verify_rational_farkas.py v1.1.0 on generated toy manifests; awaits lead/Pod-6/Pod-5 independent review."
+}

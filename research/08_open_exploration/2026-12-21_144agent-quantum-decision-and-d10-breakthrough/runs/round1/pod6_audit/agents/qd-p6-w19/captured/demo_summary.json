@@ -1,0 +1,2254 @@
+{
+ "all_pass": true,
+ "captured_stdout": "==============================================================================\nRATIONAL FARKAS PROTOTYPE -- TOY CLARABEL -> EXACT RATIONAL CERTIFICATE\n==============================================================================\npython: 3.15.0\nnumpy: 2.5.4   cvxpy: 1.9.4   clarabel: 0.11.1\nexact arithmetic: fractions.Fraction only (no sympy, no float in verifier)\n\n------------------------------------------------------------------------------\n1. TOY A: CLARABEL primal max M12, then exact rational dual bound\n------------------------------------------------------------------------------\nCLARABEL status: 0.9999999999997958   primal optimum (float): 0.999999999999796\nsolver_info: {'solver_name': 'CLARABEL', 'solve_time': 0.000660292, 'num_iters': 7}\nfloat equality duals y: {'M00': 3.5924664656060633e-13, 'M01': -2.9481717423872074e-13, 'M02': -2.964555475190025e-13, 'M11': 0.49999999999988337, 'M22': 0.4999999999998838}\nfloat M:\n[[1.  0.6 0.6]\n [0.6 1.  1. ]\n [0.6 1.  1. ]]\nrationalized y (limit_denominator 1000): {'M00': '0', 'M01': '0', 'M02': '0', 'M11': '1/2', 'M22': '1/2'}\nexact dual bound: ok=True beta=1 gap_to_threshold_101/100=1/100\nexact blocks: [{'block': 'M', 'psd': True, 'rank': 1, 'nullity': 2, 'pivots': ['0', '1/2', '0'], 'reason': 'all LDL^T pivots non-negative and zero-pivot rows vanished'}]\nInterpretation: exact S = (1/2) * v v^T with v=(0,1,-1); rank 1 PSD.\nmax M12 <= 1 exactly; CLARABEL dual values round to 0,0,0,1/2,1/2.\n\nFarkas form for threshold tau=101/100 (M12 >= tau -> -M12 <= -tau):\n  same y, z=1 on -M12<=-tau; exact ok=True beta=-1/100 margin=1/100\n  blocks: [{'block': 'M', 'psd': True, 'rank': 1, 'nullity': 2, 'pivots': ['0', '1/2', '0'], 'reason': 'all LDL^T pivots non-negative and zero-pivot rows vanished'}]\n\n------------------------------------------------------------------------------\n2. TOY B: normalized Farkas SDP min beta with trace(S)+z=1\n------------------------------------------------------------------------------\nCLARABEL status: -0.0036800422795073146   optimum beta (float): -0.00368004227950731\nsolver_info: {'solver_name': 'CLARABEL', 'solve_time': 0.000296833, 'num_iters': 8}\nfloat vals: {'y00': 0.2632784440640635, 'y01': -0.4404121989173921, 'y02': -0.44041219891738403, 'y11': 0.1841803889840021, 'y22': 0.18418038898399514, 'z': 0.3683607779679394}\nfloat S eigen (numpy, diagnostic only): [1.6078644999001508e-14, 2.884420253239837e-14, 0.6316392220320157]\nnaive fixed-denominator rounding of the *optimal* singular dual\n(non-monotonic: some D land on the PSD side, some do not; exact test decides):\n  D=10      ok=False beta=13/125       block0=PSD\n  D=100     ok=False beta=-153/10000   block0=negative pivot\n  D=1000    ok=False beta=-93/25000    block0=negative pivot\n  D=10000   ok=True  beta=-113/31250   block0=PSD\n  D=100000  ok=True  beta=-9191/2500000 block0=PSD\n  D=1000000 ok=False beta=-368109/100000000 block0=negative pivot\nlimit_denominator(1000): ok=False  y={'M00': '114/433', 'M01': '-85/193', 'M02': '-85/193', 'M11': '163/885', 'M22': '163/885'} z={'M12_le': '319/866'}\n  -> rejected: negative pivot\nReason: the optimal slack is rank-1 with a 2-dimensional nullspace;\n        independent coordinate rounding breaks the exact nullspace.\n\nExact rational face certificate (unnormalized):\n  y={'M00': '36/25', 'M01': '-12/5', 'M02': '-12/5', 'M11': '1', 'M22': '1'} z={'M12_le': '2'}\n  ok=True beta=-1/50 margin=1/50\n  blocks: [{'block': 'M', 'psd': True, 'rank': 1, 'nullity': 2, 'pivots': ['36/25', '0', '0'], 'reason': 'all LDL^T pivots non-negative and zero-pivot rows vanished'}]\n  S == v v^T with v=(6/5,-1,-1): True\n  rational nullspace basis (5,6,0),(5,0,6): S v = [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)] , [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]\n  -> exact face reconstruction: enforce S v=0 on rational nullspace\n     vectors plus beta normalization; solve linear system over Q.\n\n------------------------------------------------------------------------------\n3. TOY B CURED: strictified dual (max margin, beta <= -1/1000)\n------------------------------------------------------------------------------\nCLARABEL status: 0.0008900719241305513   mu (min eig lower bound-ish): 0.000890071924131  beta: -0.000999999999394\nsolver_info: {'solver_name': 'CLARABEL', 'solve_time': 0.000121458, 'num_iters': 7}\nfloat vals: {'y00': 0.2634655442239318, 'y01': -0.4392362240057645, 'y02': -0.4392362240057715, 'y11': 0.1845786499064529, 'y22': 0.18457864990645867, 'z': 0.36737715596315673}\nfixed-denominator rounding of strictified dual:\n  D=10      ok=False beta=13/125       block0=PSD\n  D=100     ok=False beta=-153/10000   block0=negative pivot\n  D=1000    ok=True  beta=-23/100000   block0=PSD\n  D=10000   ok=True  beta=-443/500000  block0=PSD\n  D=100000  ok=True  beta=-4991/5000000 block0=PSD\n  D=1000000 ok=True  beta=-99853/100000000 block0=PSD\nfirst exact-success denominator: D=1000, beta=-23/100000\nall exact pivots at D=1000: ['263/1000', '1899/1052000', '37/21100']\n\n------------------------------------------------------------------------------\n4. SYMMETRY-REDUCED TOY (swap 1<->2): blocks R(2x2), a(1x1)\n------------------------------------------------------------------------------\nreduced spec sha256: 8d1df5a6100303be09369e01a6f1a7a2bc351b1cd19e994a358abce25176ec4b\nfull    spec sha256: 608f551c973b270ed378aaaef26358011c7ec54728d500237ac7ef9c7e1421ad\nreduced certificate y={'u': '36/25', 'v': '-12/5', 'w_plus_2a': '1/2'} z={'w_minus_2a_le': '1/2'}\nreduced exact result: ok=True beta=-1/50 margin=1/50\nreduced blocks: [{'block': 'R', 'psd': True, 'rank': 1, 'nullity': 1, 'pivots': ['36/25', '0'], 'reason': 'all LDL^T pivots non-negative and zero-pivot rows vanished'}, {'block': 'a', 'psd': True, 'rank': 0, 'nullity': 1, 'pivots': ['0'], 'reason': 'all LDL^T pivots non-negative and zero-pivot rows vanished'}]\nlifted full y={'M00': '36/25', 'M01': '-12/5', 'M02': '-12/5', 'M11': '1', 'M22': '1'} z={'M12_le': '2'}\nlifted full exact result: ok=True beta=-1/50 (equals reduced beta: True)\nsymmetry/reconstruction exact checks: {\"M_invariant_swap12\": true, \"block_diag_congruence_identity\": true, \"constraint_functional_equivalence\": true, \"dual_lift_beta_identity\": true, \"dual_lift_beta_value\": \"3559/450\", \"dual_lift_slack_identity\": true, \"primal_project_roundtrip\": true}\nprimal lift map sha256: 7f842ae40ada7fdd92a6420b084866aba49cc963c9aabebb147e3d4db38bad32\ndual   lift map sha256: 3437a4ab02889b3630d0b13d296216ae84a675fba0449546d939f64579737c5e\n\n------------------------------------------------------------------------------\n5. INTERVAL-ARITHMETIC ALTERNATIVE (exact rational endpoints)\n------------------------------------------------------------------------------\nstrictified dual, y/z radius 1/100    -> interval PD cert: False beta_iv=['-2067152228935751429/45035996273704960000', '1977080236442953979/45035996273704960000']\nstrictified dual, y/z radius 1/1000   -> interval PD cert: False beta_iv=['-1236238097576669977/225179981368524800000', '785878135112682727/225179981368524800000']\nstrictified dual, y/z radius 1/10000  -> interval PD cert: True  beta_iv=['-1631428964332306301/1125899906842624000000', '-620370847987629949/1125899906842624000000']\nstrictified dual, y/z radius 1/100000 -> interval PD cert: True  beta_iv=['-5882264059886009713/5629499534213120000000', '-5376735001713671537/5629499534213120000000']\nstrictified dual, y/z radius 1/1000000 -> interval PD cert: True  beta_iv=['-28273879918542287669/28147497671065600000000', '-28021115389456118581/28147497671065600000000']\nsingular face cert, radius 1e-6 -> interval PD cert: False (pivot interval not strictly positive)\nExact rational interval endpoints have zero rounding error; intervals\nonly certify strict positivity, so singular boundary points need the\nexact rational LDL^T/factor route instead.\n\n------------------------------------------------------------------------------\n6. SELF-CONTAINED CERTIFICATE JSON + TAMPER REJECTION\n------------------------------------------------------------------------------\nfull certificate: verify ok=True beta=-1/50 margin=1/50\nreduced certificate: verify ok=True beta=-1/50 margin=1/50\nstrictified-rounded certificate D=1000: verify ok=True beta=-23/100000\ntampered z:2->1 certificate: verify ok=False problems=[\"exact certificate check failed: [{'block': 'M', 'shape': [3, 3], 'psd': False, 'reason': 'zero diagonal with nonzero off-diagonal (non-PSD 2x2 principal minor)', 'failure': {'ok': False, 'reason': 'zero diagonal with nonzero off-diagonal (non-PSD 2x2 principal minor)', 'zero_pivot_index': 1, 'nonzero_offdiag_column': 2, 'offdiag_value': '-1/2'}, 'pivots_until_failure': ['36/25', '0']}]\", 'artifact_sha256_without_result mismatch']\n  rejected block detail: zero diagonal with nonzero off-diagonal (non-PSD 2x2 principal minor)\n\n==============================================================================\nSUMMARY (all exact checks are pure Fraction; numpy eigenvalues are\nshown only as diagnostics and are never used by the verifier):\n  toy_A_primal_dual_bound_exact                      PASS\n  toy_A_farkas_threshold_exact                       PASS\n  toy_B_optimal_dual_rounding_is_fragile             PASS\n  toy_B_exact_face_certificate                       PASS\n  toy_B_strictified_rounding_success                 PASS\n  symmetry_reduction_and_lift                        PASS\n  certificate_roundtrip_full                         PASS\n  certificate_roundtrip_reduced                      PASS\n  certificate_roundtrip_strictified                  PASS\n  tampered_certificate_rejected                      PASS\n==============================================================================\n",
+ "checks_summary": {
+  "certificate_roundtrip_full": true,
+  "certificate_roundtrip_reduced": true,
+  "certificate_roundtrip_strictified": true,
+  "symmetry_reduction_and_lift": true,
+  "tampered_certificate_rejected": true,
+  "toy_A_farkas_threshold_exact": true,
+  "toy_A_primal_dual_bound_exact": true,
+  "toy_B_exact_face_certificate": true,
+  "toy_B_optimal_dual_rounding_is_fragile": true,
+  "toy_B_strictified_rounding_success": true
+ },
+ "demo": "rational_farkas_proto",
+ "sections": {
+  "certificate_roundtrip": {
+   "full": {
+    "certificate": {
+     "artifact_sha256_without_result": "0c3c63f77a4a62afd40dd0a5206bcea126927d578090537f254beec82afdce81",
+     "certificate": {
+      "y": {
+       "M00": "36/25",
+       "M01": "-12/5",
+       "M02": "-12/5",
+       "M11": "1",
+       "M22": "1"
+      },
+      "z": {
+       "M12_le": "2"
+      }
+     },
+     "certificate_kind": "rational_farkas_proto_v1",
+     "claim_id": "toy_full_farkas_M12_le_minus29_100",
+     "convention": {
+      "beta": "sum_i y_i b_i + sum_j z_j c_j",
+      "dual_bound": "beta < threshold gives max <C,X> <= beta < threshold",
+      "dual_slack": "S_k = sum_i y_i A_i[k] + sum_j z_j B_j[k] - C[k] PSD",
+      "farkas": "C=0 and beta<0: 0 <= <S,X> <= beta < 0 is a contradiction",
+      "primal": "max <C,X> s.t. eq <A_i,X>=b_i, ineq <B_j,X><=c_j, X blocks PSD"
+     },
+     "exact_result": {
+      "S": [
+       [
+        [
+         "36/25",
+         "-6/5",
+         "-6/5"
+        ],
+        [
+         "-6/5",
+         "1",
+         "1"
+        ],
+        [
+         "-6/5",
+         "1",
+         "1"
+        ]
+       ]
+      ],
+      "beta": "-1/50",
+      "blocks": [
+       {
+        "block": "M",
+        "nullity": 2,
+        "pivots": [
+         "36/25",
+         "0",
+         "0"
+        ],
+        "psd": true,
+        "rank": 1,
+        "reason": "all LDL^T pivots non-negative and zero-pivot rows vanished",
+        "shape": [
+         3,
+         3
+        ]
+       }
+      ],
+      "margin": "1/50",
+      "margin_name": "farkas_margin_minus_beta",
+      "objective_ok": true,
+      "ok": true,
+      "semantics": "farkas_infeasibility",
+      "spec_name": "toy_full_3x3_M12_le_minus29_100",
+      "spec_sha256": "608f551c973b270ed378aaaef26358011c7ec54728d500237ac7ef9c7e1421ad",
+      "y": {
+       "M00": "36/25",
+       "M01": "-12/5",
+       "M02": "-12/5",
+       "M11": "1",
+       "M22": "1"
+      },
+      "z": {
+       "M12_le": "2"
+      },
+      "z_nonnegative": true
+     },
+     "provenance": {
+      "clarabel_version": "0.11.1",
+      "cvxpy_version": "1.9.4",
+      "float_optimal_y": {
+       "y00": 0.2632784440640635,
+       "y01": -0.4404121989173921,
+       "y02": -0.44041219891738403,
+       "y11": 0.1841803889840021,
+       "y22": 0.18418038898399514,
+       "z": 0.3683607779679394
+      },
+      "python": "3.15.0",
+      "rationalization": "exact face certificate (rank-1 nullspace enforced over Q)",
+      "solver": "CLARABEL via CVXPY"
+     },
+     "reconstruction": {
+      "dual_lift": {
+       "beta_identity": "beta_full = y_u + (6/5) y_v + 4 y_w - (29/25) z = beta_reduced",
+       "slack_identity": "S_full = B S_R B^T + (S_a/2) g g^T, S_R=[[y_u,y_v/2],[y_v/2,y_w+z]], S_a=2 y_w-2 z",
+       "y_full": {
+        "M00": "y_u",
+        "M01": "y_v",
+        "M02": "y_v",
+        "M11": "2*y_w",
+        "M22": "2*y_w"
+       },
+       "z_full": {
+        "M12_le": "4*z"
+       }
+      },
+      "dual_lift_sha256": "3437a4ab02889b3630d0b13d296216ae84a675fba0449546d939f64579737c5e",
+      "primal_coordinates": [
+       "u",
+       "v",
+       "w",
+       "a"
+      ],
+      "primal_full_entries": [
+       "M00",
+       "M01",
+       "M02",
+       "M11",
+       "M12",
+       "M22"
+      ],
+      "primal_lift_coefficients": {
+       "M00": {
+        "a": "0",
+        "u": "1",
+        "v": "0",
+        "w": "0"
+       },
+       "M01": {
+        "a": "0",
+        "u": "0",
+        "v": "1/2",
+        "w": "0"
+       },
+       "M02": {
+        "a": "0",
+        "u": "0",
+        "v": "1/2",
+        "w": "0"
+       },
+       "M11": {
+        "a": "1/2",
+        "u": "0",
+        "v": "0",
+        "w": "1/4"
+       },
+       "M12": {
+        "a": "-1/2",
+        "u": "0",
+        "v": "0",
+        "w": "1/4"
+       },
+       "M22": {
+        "a": "1/2",
+        "u": "0",
+        "v": "0",
+        "w": "1/4"
+       }
+      },
+      "primal_lift_sha256": "7f842ae40ada7fdd92a6420b084866aba49cc963c9aabebb147e3d4db38bad32"
+     },
+     "semantics": "farkas_infeasibility",
+     "spec": {
+      "C": [
+       [
+        [
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0"
+        ]
+       ]
+      ],
+      "block_names": [
+       "M"
+      ],
+      "block_sizes": [
+       3
+      ],
+      "constraints": [
+       {
+        "blocks": [
+         [
+          [
+           "1",
+           "0",
+           "0"
+          ],
+          [
+           "0",
+           "0",
+           "0"
+          ],
+          [
+           "0",
+           "0",
+           "0"
+          ]
+         ]
+        ],
+        "kind": "eq",
+        "name": "M00",
+        "rhs": "1"
+       },
+       {
+        "blocks": [
+         [
+          [
+           "0",
+           "1/2",
+           "0"
+          ],
+          [
+           "1/2",
+           "0",
+           "0"
+          ],
+          [
+           "0",
+           "0",
+           "0"
+          ]
+         ]
+        ],
+        "kind": "eq",
+        "name": "M01",
+        "rhs": "3/5"
+       },
+       {
+        "blocks": [
+         [
+          [
+           "0",
+           "0",
+           "1/2"
+          ],
+          [
+           "0",
+           "0",
+           "0"
+          ],
+          [
+           "1/2",
+           "0",
+           "0"
+          ]
+         ]
+        ],
+        "kind": "eq",
+        "name": "M02",
+        "rhs": "3/5"
+       },
+       {
+        "blocks": [
+         [
+          [
+           "0",
+           "0",
+           "0"
+          ],
+          [
+           "0",
+           "1",
+           "0"
+          ],
+          [
+           "0",
+           "0",
+           "0"
+          ]
+         ]
+        ],
+        "kind": "eq",
+        "name": "M11",
+        "rhs": "1"
+       },
+       {
+        "blocks": [
+         [
+          [
+           "0",
+           "0",
+           "0"
+          ],
+          [
+           "0",
+           "0",
+           "1/2"
+          ],
+          [
+           "0",
+           "1/2",
+           "0"
+          ]
+         ]
+        ],
+        "kind": "ineq",
+        "name": "M12_le",
+        "rhs": "-29/100"
+       },
+       {
+        "blocks": [
+         [
+          [
+           "0",
+           "0",
+           "0"
+          ],
+          [
+           "0",
+           "0",
+           "0"
+          ],
+          [
+           "0",
+           "0",
+           "1"
+          ]
+         ]
+        ],
+        "kind": "eq",
+        "name": "M22",
+        "rhs": "1"
+       }
+      ],
+      "name": "toy_full_3x3_M12_le_minus29_100"
+     },
+     "spec_sha256": "608f551c973b270ed378aaaef26358011c7ec54728d500237ac7ef9c7e1421ad"
+    },
+    "verification": {
+     "exact_result": {
+      "beta": "-1/50",
+      "blocks": [
+       {
+        "block": "M",
+        "nullity": 2,
+        "pivots": [
+         "36/25",
+         "0",
+         "0"
+        ],
+        "psd": true,
+        "rank": 1,
+        "reason": "all LDL^T pivots non-negative and zero-pivot rows vanished",
+        "shape": [
+         3,
+         3
+        ]
+       }
+      ],
+      "margin": "1/50",
+      "margin_name": "farkas_margin_minus_beta",
+      "objective_ok": true,
+      "ok": true,
+      "semantics": "farkas_infeasibility",
+      "spec_name": "toy_full_3x3_M12_le_minus29_100",
+      "spec_sha256": "608f551c973b270ed378aaaef26358011c7ec54728d500237ac7ef9c7e1421ad",
+      "y": {
+       "M00": "36/25",
+       "M01": "-12/5",
+       "M02": "-12/5",
+       "M11": "1",
+       "M22": "1"
+      },
+      "z": {
+       "M12_le": "2"
+      },
+      "z_nonnegative": true
+     },
+     "ok": true,
+     "problems": [],
+     "spec_name": "toy_full_3x3_M12_le_minus29_100",
+     "spec_sha256": "608f551c973b270ed378aaaef26358011c7ec54728d500237ac7ef9c7e1421ad"
+    },
+    "verify_ok": true
+   },
+   "reduced": {
+    "certificate": {
+     "artifact_sha256_without_result": "766d89fc3a40ce5825b48375cd3a9aa08144c14ad5cd71ce89fa8fa4fe62bb29",
+     "certificate": {
+      "y": {
+       "u": "36/25",
+       "v": "-12/5",
+       "w_plus_2a": "1/2"
+      },
+      "z": {
+       "w_minus_2a_le": "1/2"
+      }
+     },
+     "certificate_kind": "rational_farkas_proto_v1",
+     "claim_id": "toy_reduced_farkas_M12_le_minus29_100",
+     "convention": {
+      "beta": "sum_i y_i b_i + sum_j z_j c_j",
+      "dual_bound": "beta < threshold gives max <C,X> <= beta < threshold",
+      "dual_slack": "S_k = sum_i y_i A_i[k] + sum_j z_j B_j[k] - C[k] PSD",
+      "farkas": "C=0 and beta<0: 0 <= <S,X> <= beta < 0 is a contradiction",
+      "primal": "max <C,X> s.t. eq <A_i,X>=b_i, ineq <B_j,X><=c_j, X blocks PSD"
+     },
+     "exact_result": {
+      "S": [
+       [
+        [
+         "36/25",
+         "-6/5"
+        ],
+        [
+         "-6/5",
+         "1"
+        ]
+       ],
+       [
+        [
+         "0"
+        ]
+       ]
+      ],
+      "beta": "-1/50",
+      "blocks": [
+       {
+        "block": "R",
+        "nullity": 1,
+        "pivots": [
+         "36/25",
+         "0"
+        ],
+        "psd": true,
+        "rank": 1,
+        "reason": "all LDL^T pivots non-negative and zero-pivot rows vanished",
+        "shape": [
+         2,
+         2
+        ]
+       },
+       {
+        "block": "a",
+        "nullity": 1,
+        "pivots": [
+         "0"
+        ],
+        "psd": true,
+        "rank": 0,
+        "reason": "all LDL^T pivots non-negative and zero-pivot rows vanished",
+        "shape": [
+         1,
+         1
+        ]
+       }
+      ],
+      "margin": "1/50",
+      "margin_name": "farkas_margin_minus_beta",
+      "objective_ok": true,
+      "ok": true,
+      "semantics": "farkas_infeasibility",
+      "spec_name": "toy_reduced_R2_plus_a1_M12_le_minus29_100",
+      "spec_sha256": "8d1df5a6100303be09369e01a6f1a7a2bc351b1cd19e994a358abce25176ec4b",
+      "y": {
+       "u": "36/25",
+       "v": "-12/5",
+       "w_plus_2a": "1/2"
+      },
+      "z": {
+       "w_minus_2a_le": "1/2"
+      },
+      "z_nonnegative": true
+     },
+     "provenance": {
+      "note": "symmetry-reduced exact certificate",
+      "solver": "CLARABEL via CVXPY"
+     },
+     "reconstruction": {
+      "dual_lift": {
+       "beta_identity": "beta_full = y_u + (6/5) y_v + 4 y_w - (29/25) z = beta_reduced",
+       "slack_identity": "S_full = B S_R B^T + (S_a/2) g g^T, S_R=[[y_u,y_v/2],[y_v/2,y_w+z]], S_a=2 y_w-2 z",
+       "y_full": {
+        "M00": "y_u",
+        "M01": "y_v",
+        "M02": "y_v",
+        "M11": "2*y_w",
+        "M22": "2*y_w"
+       },
+       "z_full": {
+        "M12_le": "4*z"
+       }
+      },
+      "dual_lift_sha256": "3437a4ab02889b3630d0b13d296216ae84a675fba0449546d939f64579737c5e",
+      "primal_coordinates": [
+       "u",
+       "v",
+       "w",
+       "a"
+      ],
+      "primal_full_entries": [
+       "M00",
+       "M01",
+       "M02",
+       "M11",
+       "M12",
+       "M22"
+      ],
+      "primal_lift_coefficients": {
+       "M00": {
+        "a": "0",
+        "u": "1",
+        "v": "0",
+        "w": "0"
+       },
+       "M01": {
+        "a": "0",
+        "u": "0",
+        "v": "1/2",
+        "w": "0"
+       },
+       "M02": {
+        "a": "0",
+        "u": "0",
+        "v": "1/2",
+        "w": "0"
+       },
+       "M11": {
+        "a": "1/2",
+        "u": "0",
+        "v": "0",
+        "w": "1/4"
+       },
+       "M12": {
+        "a": "-1/2",
+        "u": "0",
+        "v": "0",
+        "w": "1/4"
+       },
+       "M22": {
+        "a": "1/2",
+        "u": "0",
+        "v": "0",
+        "w": "1/4"
+       }
+      },
+      "primal_lift_sha256": "7f842ae40ada7fdd92a6420b084866aba49cc963c9aabebb147e3d4db38bad32"
+     },
+     "semantics": "farkas_infeasibility",
+     "spec": {
+      "C": [
+       [
+        [
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0"
+        ]
+       ],
+       [
+        [
+         "0"
+        ]
+       ]
+      ],
+      "block_names": [
+       "R",
+       "a"
+      ],
+      "block_sizes": [
+       2,
+       1
+      ],
+      "constraints": [
+       {
+        "blocks": [
+         [
+          [
+           "1",
+           "0"
+          ],
+          [
+           "0",
+           "0"
+          ]
+         ],
+         [
+          [
+           "0"
+          ]
+         ]
+        ],
+        "kind": "eq",
+        "name": "u",
+        "rhs": "1"
+       },
+       {
+        "blocks": [
+         [
+          [
+           "0",
+           "1/2"
+          ],
+          [
+           "1/2",
+           "0"
+          ]
+         ],
+         [
+          [
+           "0"
+          ]
+         ]
+        ],
+        "kind": "eq",
+        "name": "v",
+        "rhs": "6/5"
+       },
+       {
+        "blocks": [
+         [
+          [
+           "0",
+           "0"
+          ],
+          [
+           "0",
+           "1"
+          ]
+         ],
+         [
+          [
+           "-2"
+          ]
+         ]
+        ],
+        "kind": "ineq",
+        "name": "w_minus_2a_le",
+        "rhs": "-29/25"
+       },
+       {
+        "blocks": [
+         [
+          [
+           "0",
+           "0"
+          ],
+          [
+           "0",
+           "1"
+          ]
+         ],
+         [
+          [
+           "2"
+          ]
+         ]
+        ],
+        "kind": "eq",
+        "name": "w_plus_2a",
+        "rhs": "4"
+       }
+      ],
+      "name": "toy_reduced_R2_plus_a1_M12_le_minus29_100"
+     },
+     "spec_sha256": "8d1df5a6100303be09369e01a6f1a7a2bc351b1cd19e994a358abce25176ec4b"
+    },
+    "verification": {
+     "exact_result": {
+      "beta": "-1/50",
+      "blocks": [
+       {
+        "block": "R",
+        "nullity": 1,
+        "pivots": [
+         "36/25",
+         "0"
+        ],
+        "psd": true,
+        "rank": 1,
+        "reason": "all LDL^T pivots non-negative and zero-pivot rows vanished",
+        "shape": [
+         2,
+         2
+        ]
+       },
+       {
+        "block": "a",
+        "nullity": 1,
+        "pivots": [
+         "0"
+        ],
+        "psd": true,
+        "rank": 0,
+        "reason": "all LDL^T pivots non-negative and zero-pivot rows vanished",
+        "shape": [
+         1,
+         1
+        ]
+       }
+      ],
+      "margin": "1/50",
+      "margin_name": "farkas_margin_minus_beta",
+      "objective_ok": true,
+      "ok": true,
+      "semantics": "farkas_infeasibility",
+      "spec_name": "toy_reduced_R2_plus_a1_M12_le_minus29_100",
+      "spec_sha256": "8d1df5a6100303be09369e01a6f1a7a2bc351b1cd19e994a358abce25176ec4b",
+      "y": {
+       "u": "36/25",
+       "v": "-12/5",
+       "w_plus_2a": "1/2"
+      },
+      "z": {
+       "w_minus_2a_le": "1/2"
+      },
+      "z_nonnegative": true
+     },
+     "ok": true,
+     "problems": [],
+     "spec_name": "toy_reduced_R2_plus_a1_M12_le_minus29_100",
+     "spec_sha256": "8d1df5a6100303be09369e01a6f1a7a2bc351b1cd19e994a358abce25176ec4b"
+    },
+    "verify_ok": true
+   },
+   "strictified_rounded": {
+    "certificate": {
+     "artifact_sha256_without_result": "59529019459afa590e8f9f1c172eda718468d8a4fb11d48fb8a326ca76d9b8e3",
+     "certificate": {
+      "y": {
+       "M00": "263/1000",
+       "M01": "-439/1000",
+       "M02": "-439/1000",
+       "M11": "37/200",
+       "M22": "37/200"
+      },
+      "z": {
+       "M12_le": "367/1000"
+      }
+     },
+     "certificate_kind": "rational_farkas_proto_v1",
+     "claim_id": "toy_full_farkas_strictified_rounded_D1000",
+     "convention": {
+      "beta": "sum_i y_i b_i + sum_j z_j c_j",
+      "dual_bound": "beta < threshold gives max <C,X> <= beta < threshold",
+      "dual_slack": "S_k = sum_i y_i A_i[k] + sum_j z_j B_j[k] - C[k] PSD",
+      "farkas": "C=0 and beta<0: 0 <= <S,X> <= beta < 0 is a contradiction",
+      "primal": "max <C,X> s.t. eq <A_i,X>=b_i, ineq <B_j,X><=c_j, X blocks PSD"
+     },
+     "exact_result": {
+      "S": [
+       [
+        [
+         "263/1000",
+         "-439/2000",
+         "-439/2000"
+        ],
+        [
+         "-439/2000",
+         "37/200",
+         "367/2000"
+        ],
+        [
+         "-439/2000",
+         "367/2000",
+         "37/200"
+        ]
+       ]
+      ],
+      "beta": "-23/100000",
+      "blocks": [
+       {
+        "block": "M",
+        "nullity": 0,
+        "pivots": [
+         "263/1000",
+         "1899/1052000",
+         "37/21100"
+        ],
+        "psd": true,
+        "rank": 3,
+        "reason": "all LDL^T pivots non-negative and zero-pivot rows vanished",
+        "shape": [
+         3,
+         3
+        ]
+       }
+      ],
+      "margin": "23/100000",
+      "margin_name": "farkas_margin_minus_beta",
+      "objective_ok": true,
+      "ok": true,
+      "semantics": "farkas_infeasibility",
+      "spec_name": "toy_full_3x3_M12_le_minus29_100",
+      "spec_sha256": "608f551c973b270ed378aaaef26358011c7ec54728d500237ac7ef9c7e1421ad",
+      "y": {
+       "M00": "263/1000",
+       "M01": "-439/1000",
+       "M02": "-439/1000",
+       "M11": "37/200",
+       "M22": "37/200"
+      },
+      "z": {
+       "M12_le": "367/1000"
+      },
+      "z_nonnegative": true
+     },
+     "provenance": {
+      "rationalization": "fixed denominator D=1000",
+      "raw_float_vals": {
+       "y00": 0.2634655442239318,
+       "y01": -0.4392362240057645,
+       "y02": -0.4392362240057715,
+       "y11": 0.1845786499064529,
+       "y22": 0.18457864990645867,
+       "z": 0.36737715596315673
+      },
+      "solver": "CLARABEL via CVXPY",
+      "solver_mu_float": 0.0008900719241305513
+     },
+     "reconstruction": {
+      "dual_lift": {
+       "beta_identity": "beta_full = y_u + (6/5) y_v + 4 y_w - (29/25) z = beta_reduced",
+       "slack_identity": "S_full = B S_R B^T + (S_a/2) g g^T, S_R=[[y_u,y_v/2],[y_v/2,y_w+z]], S_a=2 y_w-2 z",
+       "y_full": {
+        "M00": "y_u",
+        "M01": "y_v",
+        "M02": "y_v",
+        "M11": "2*y_w",
+        "M22": "2*y_w"
+       },
+       "z_full": {
+        "M12_le": "4*z"
+       }
+      },
+      "dual_lift_sha256": "3437a4ab02889b3630d0b13d296216ae84a675fba0449546d939f64579737c5e",
+      "primal_coordinates": [
+       "u",
+       "v",
+       "w",
+       "a"
+      ],
+      "primal_full_entries": [
+       "M00",
+       "M01",
+       "M02",
+       "M11",
+       "M12",
+       "M22"
+      ],
+      "primal_lift_coefficients": {
+       "M00": {
+        "a": "0",
+        "u": "1",
+        "v": "0",
+        "w": "0"
+       },
+       "M01": {
+        "a": "0",
+        "u": "0",
+        "v": "1/2",
+        "w": "0"
+       },
+       "M02": {
+        "a": "0",
+        "u": "0",
+        "v": "1/2",
+        "w": "0"
+       },
+       "M11": {
+        "a": "1/2",
+        "u": "0",
+        "v": "0",
+        "w": "1/4"
+       },
+       "M12": {
+        "a": "-1/2",
+        "u": "0",
+        "v": "0",
+        "w": "1/4"
+       },
+       "M22": {
+        "a": "1/2",
+        "u": "0",
+        "v": "0",
+        "w": "1/4"
+       }
+      },
+      "primal_lift_sha256": "7f842ae40ada7fdd92a6420b084866aba49cc963c9aabebb147e3d4db38bad32"
+     },
+     "semantics": "farkas_infeasibility",
+     "spec": {
+      "C": [
+       [
+        [
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0"
+        ]
+       ]
+      ],
+      "block_names": [
+       "M"
+      ],
+      "block_sizes": [
+       3
+      ],
+      "constraints": [
+       {
+        "blocks": [
+         [
+          [
+           "1",
+           "0",
+           "0"
+          ],
+          [
+           "0",
+           "0",
+           "0"
+          ],
+          [
+           "0",
+           "0",
+           "0"
+          ]
+         ]
+        ],
+        "kind": "eq",
+        "name": "M00",
+        "rhs": "1"
+       },
+       {
+        "blocks": [
+         [
+          [
+           "0",
+           "1/2",
+           "0"
+          ],
+          [
+           "1/2",
+           "0",
+           "0"
+          ],
+          [
+           "0",
+           "0",
+           "0"
+          ]
+         ]
+        ],
+        "kind": "eq",
+        "name": "M01",
+        "rhs": "3/5"
+       },
+       {
+        "blocks": [
+         [
+          [
+           "0",
+           "0",
+           "1/2"
+          ],
+          [
+           "0",
+           "0",
+           "0"
+          ],
+          [
+           "1/2",
+           "0",
+           "0"
+          ]
+         ]
+        ],
+        "kind": "eq",
+        "name": "M02",
+        "rhs": "3/5"
+       },
+       {
+        "blocks": [
+         [
+          [
+           "0",
+           "0",
+           "0"
+          ],
+          [
+           "0",
+           "1",
+           "0"
+          ],
+          [
+           "0",
+           "0",
+           "0"
+          ]
+         ]
+        ],
+        "kind": "eq",
+        "name": "M11",
+        "rhs": "1"
+       },
+       {
+        "blocks": [
+         [
+          [
+           "0",
+           "0",
+           "0"
+          ],
+          [
+           "0",
+           "0",
+           "1/2"
+          ],
+          [
+           "0",
+           "1/2",
+           "0"
+          ]
+         ]
+        ],
+        "kind": "ineq",
+        "name": "M12_le",
+        "rhs": "-29/100"
+       },
+       {
+        "blocks": [
+         [
+          [
+           "0",
+           "0",
+           "0"
+          ],
+          [
+           "0",
+           "0",
+           "0"
+          ],
+          [
+           "0",
+           "0",
+           "1"
+          ]
+         ]
+        ],
+        "kind": "eq",
+        "name": "M22",
+        "rhs": "1"
+       }
+      ],
+      "name": "toy_full_3x3_M12_le_minus29_100"
+     },
+     "spec_sha256": "608f551c973b270ed378aaaef26358011c7ec54728d500237ac7ef9c7e1421ad"
+    },
+    "verification": {
+     "exact_result": {
+      "beta": "-23/100000",
+      "blocks": [
+       {
+        "block": "M",
+        "nullity": 0,
+        "pivots": [
+         "263/1000",
+         "1899/1052000",
+         "37/21100"
+        ],
+        "psd": true,
+        "rank": 3,
+        "reason": "all LDL^T pivots non-negative and zero-pivot rows vanished",
+        "shape": [
+         3,
+         3
+        ]
+       }
+      ],
+      "margin": "23/100000",
+      "margin_name": "farkas_margin_minus_beta",
+      "objective_ok": true,
+      "ok": true,
+      "semantics": "farkas_infeasibility",
+      "spec_name": "toy_full_3x3_M12_le_minus29_100",
+      "spec_sha256": "608f551c973b270ed378aaaef26358011c7ec54728d500237ac7ef9c7e1421ad",
+      "y": {
+       "M00": "263/1000",
+       "M01": "-439/1000",
+       "M02": "-439/1000",
+       "M11": "37/200",
+       "M22": "37/200"
+      },
+      "z": {
+       "M12_le": "367/1000"
+      },
+      "z_nonnegative": true
+     },
+     "ok": true,
+     "problems": [],
+     "spec_name": "toy_full_3x3_M12_le_minus29_100",
+     "spec_sha256": "608f551c973b270ed378aaaef26358011c7ec54728d500237ac7ef9c7e1421ad"
+    },
+    "verify_ok": true
+   },
+   "tampered_z": {
+    "exact_result": {
+     "beta": "27/100",
+     "blocks": [
+      {
+       "block": "M",
+       "failure": {
+        "nonzero_offdiag_column": 2,
+        "offdiag_value": "-1/2",
+        "ok": false,
+        "reason": "zero diagonal with nonzero off-diagonal (non-PSD 2x2 principal minor)",
+        "zero_pivot_index": 1
+       },
+       "pivots_until_failure": [
+        "36/25",
+        "0"
+       ],
+       "psd": false,
+       "reason": "zero diagonal with nonzero off-diagonal (non-PSD 2x2 principal minor)",
+       "shape": [
+        3,
+        3
+       ]
+      }
+     ],
+     "margin": "-27/100",
+     "margin_name": "farkas_margin_minus_beta",
+     "objective_ok": false,
+     "ok": false,
+     "semantics": "farkas_infeasibility",
+     "spec_name": "toy_full_3x3_M12_le_minus29_100",
+     "spec_sha256": "608f551c973b270ed378aaaef26358011c7ec54728d500237ac7ef9c7e1421ad",
+     "y": {
+      "M00": "36/25",
+      "M01": "-12/5",
+      "M02": "-12/5",
+      "M11": "1",
+      "M22": "1"
+     },
+     "z": {
+      "M12_le": "1"
+     },
+     "z_nonnegative": true
+    },
+    "problems": [
+     "exact certificate check failed: [{'block': 'M', 'shape': [3, 3], 'psd': False, 'reason': 'zero diagonal with nonzero off-diagonal (non-PSD 2x2 principal minor)', 'failure': {'ok': False, 'reason': 'zero diagonal with nonzero off-diagonal (non-PSD 2x2 principal minor)', 'zero_pivot_index': 1, 'nonzero_offdiag_column': 2, 'offdiag_value': '-1/2'}, 'pivots_until_failure': ['36/25', '0']}]",
+     "artifact_sha256_without_result mismatch"
+    ],
+    "verify_ok": false
+   }
+  },
+  "interval_alternative": {
+   "singular_face_box": {
+    "all_blocks_interval_PD": false,
+    "beta_interval": [
+     "-2000449/100000000",
+     "-1999551/100000000"
+    ],
+    "blocks": [
+     {
+      "block": "M",
+      "ok": false,
+      "pivot_index": 1,
+      "pivot_interval": [
+       "-14559997/5759996000000",
+       "14560003/5760004000000"
+      ],
+      "pivots_lo": [
+       "1439999/1000000"
+      ],
+      "reason": "pivot interval not strictly positive"
+     }
+    ],
+    "margin_lower": "1999551/100000000",
+    "objective_upper_bound_ok": true,
+    "ok": false,
+    "z_interval_nonnegative": true
+   },
+   "strictified_boxes": [
+    {
+     "beta_interval": [
+      "-2067152228935751429/45035996273704960000",
+      "1977080236442953979/45035996273704960000"
+     ],
+     "entry_radius": "1/100",
+     "first_block": {
+      "block": "M",
+      "ok": false,
+      "pivot_index": 1,
+      "pivot_interval": [
+       "-5032977501823467228505662786836177/205635679534490871803929630972313600",
+       "5800462794107409128198221309471023/221861607217412208143087432001126400"
+      ],
+      "pivots_lo": [
+       "114150733051815929/450359962737049600"
+      ],
+      "reason": "pivot interval not strictly positive"
+     },
+     "ok": false
+    },
+    {
+     "beta_interval": [
+      "-1236238097576669977/225179981368524800000",
+      "785878135112682727/225179981368524800000"
+     ],
+     "entry_radius": "1/1000",
+     "first_block": {
+      "block": "M",
+      "ok": false,
+      "pivot_index": 1,
+      "pivot_interval": [
+       "-5454203129435458228700956995435113/5323433674795136828913766035881984000",
+       "21629397610391732663058753245332887/5363998494002440169761660538454016000"
+      ],
+      "pivots_lo": [
+       "591019863582246877/2251799813685248000"
+      ],
+      "reason": "pivot interval not strictly positive"
+     },
+     "ok": false
+    },
+    {
+     "beta_interval": [
+      "-1631428964332306301/1125899906842624000000",
+      "-620370847987629949/1125899906842624000000"
+     ],
+     "entry_radius": "1/10000",
+     "first_block": {
+      "block": "M",
+      "ok": true,
+      "pivots_lo": [
+       "2965232417072818001/11258999068426240000",
+       "167958937858901657682528294470765503/133542196085960583307382964050984960000",
+       "17745376811772284637419850075151733810258541202810869293553026175466438718110356535757259137917654390285501/24689283237826607603397706167567673893419113234433399270291217320316858930576685426113703500149033386639360000"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "beta_interval": [
+      "-5882264059886009713/5629499534213120000000",
+      "-5376735001713671537/5629499534213120000000"
+     ],
+     "entry_radius": "1/100000",
+     "first_block": {
+      "block": "M",
+      "ok": true,
+      "pivots_lo": [
+       "14831228634944881813/56294995342131200000",
+       "4960605594223114239860888082077738407/3339695787689219989145921134159462400000",
+       "550741079645136348963674886211162157953888757254926717150645951809421860679012190714141827971029048653531468709/455587517084311854062804931776287492882363229459319888886153712955574828333696171545216229737379274510722662400000"
+      ]
+     },
+     "ok": true
+    },
+    {
+     "beta_interval": [
+      "-28273879918542287669/28147497671065600000000",
+      "-28021115389456118581/28147497671065600000000"
+     ],
+     "entry_radius": "1/1000000",
+     "first_block": {
+      "block": "M",
+      "ok": true,
+      "pivots_lo": [
+       "74158676449514804969/281474976710656000000",
+       "125919432001832688619590791395694210383/83495246906081013244801395936198656000000",
+       "31288347522497966936614729300658956077323513516426400322299622913203464911195084230430013087835489950495033405229/25009051067455325615624842984843105104152433615168301165731135252881561401347155875122992833107060886910009344000000"
+      ]
+     },
+     "ok": true
+    }
+   ]
+  },
+  "toy_A_farkas_threshold_101_100": {
+   "exact_result": {
+    "beta": "-1/100",
+    "blocks": [
+     {
+      "block": "M",
+      "nullity": 2,
+      "pivots": [
+       "0",
+       "1/2",
+       "0"
+      ],
+      "psd": true,
+      "rank": 1,
+      "reason": "all LDL^T pivots non-negative and zero-pivot rows vanished",
+      "shape": [
+       3,
+       3
+      ]
+     }
+    ],
+    "margin": "1/100",
+    "margin_name": "farkas_margin_minus_beta",
+    "objective_ok": true,
+    "ok": true,
+    "semantics": "farkas_infeasibility",
+    "spec_name": "toy_full_3x3_M12_ge_101_100",
+    "spec_sha256": "0b1f8068c329b5a370e60c1a769f43d96869ea499be265143b7fb17d321bd19d",
+    "y": {
+     "M00": "0",
+     "M01": "0",
+     "M02": "0",
+     "M11": "1/2",
+     "M22": "1/2"
+    },
+    "z": {
+     "neg_M12_le": "1"
+    },
+    "z_nonnegative": true
+   },
+   "rational_y": {
+    "M00": "0",
+    "M01": "0",
+    "M02": "0",
+    "M11": "1/2",
+    "M22": "1/2"
+   },
+   "rational_z": {
+    "neg_M12_le": "1"
+   },
+   "threshold": "101/100"
+  },
+  "toy_A_primal_max": {
+   "exact_result": {
+    "beta": "1",
+    "blocks": [
+     {
+      "block": "M",
+      "nullity": 2,
+      "pivots": [
+       "0",
+       "1/2",
+       "0"
+      ],
+      "psd": true,
+      "rank": 1,
+      "reason": "all LDL^T pivots non-negative and zero-pivot rows vanished",
+      "shape": [
+       3,
+       3
+      ]
+     }
+    ],
+    "gap": "1/100",
+    "margin": "1/100",
+    "margin_name": "threshold_minus_beta",
+    "objective_ok": true,
+    "ok": true,
+    "semantics": "dual_upper_bound",
+    "spec_name": "toy_full_3x3_max_M12",
+    "spec_sha256": "348ca29fc0482140029d3dd0308a281e1ba100cd67b1652c54d6bb77107b7eb7",
+    "threshold": "101/100",
+    "y": {
+     "M00": "0",
+     "M01": "0",
+     "M02": "0",
+     "M11": "1/2",
+     "M22": "1/2"
+    },
+    "z": {},
+    "z_nonnegative": true
+   },
+   "rational_y": {
+    "M00": "0",
+    "M01": "0",
+    "M02": "0",
+    "M11": "1/2",
+    "M22": "1/2"
+   },
+   "solver": {
+    "M": [
+     [
+      1.0,
+      0.6000000000000001,
+      0.6000000000000001
+     ],
+     [
+      0.6000000000000001,
+      1.0,
+      0.9999999999997958
+     ],
+     [
+      0.6000000000000001,
+      0.9999999999997958,
+      1.0
+     ]
+    ],
+    "cvxpy_psd_dual": [
+     [
+      6.174083170013684e-13,
+      -1.4740823732787024e-13,
+      -1.4822742253651974e-13
+     ],
+     [
+      -1.4740823732787024e-13,
+      0.5000000000001414,
+      -0.5
+     ],
+     [
+      -1.4822742253651974e-13,
+      -0.5,
+      0.500000000000142
+     ]
+    ],
+    "optimal_value": 0.9999999999997958,
+    "solver_info": {
+     "num_iters": 7,
+     "solve_time": 0.000660292,
+     "solver_name": "CLARABEL"
+    },
+    "status": "0.9999999999997958",
+    "y": {
+     "M00": 3.5924664656060633e-13,
+     "M01": -2.9481717423872074e-13,
+     "M02": -2.964555475190025e-13,
+     "M11": 0.49999999999988337,
+     "M22": 0.4999999999998838
+    },
+    "z": {}
+   }
+  },
+  "toy_B_exact_face_certificate": {
+   "S": [
+    [
+     "36/25",
+     "-6/5",
+     "-6/5"
+    ],
+    [
+     "-6/5",
+     "1",
+     "1"
+    ],
+    [
+     "-6/5",
+     "1",
+     "1"
+    ]
+   ],
+   "exact_result": {
+    "beta": "-1/50",
+    "blocks": [
+     {
+      "D": [
+       "36/25",
+       "0",
+       "0"
+      ],
+      "L": [
+       [
+        "1",
+        "0",
+        "0"
+       ],
+       [
+        "-5/6",
+        "1",
+        "0"
+       ],
+       [
+        "-5/6",
+        "0",
+        "1"
+       ]
+      ],
+      "block": "M",
+      "nullity": 2,
+      "pivots": [
+       "36/25",
+       "0",
+       "0"
+      ],
+      "psd": true,
+      "rank": 1,
+      "reason": "all LDL^T pivots non-negative and zero-pivot rows vanished",
+      "shape": [
+       3,
+       3
+      ]
+     }
+    ],
+    "margin": "1/50",
+    "margin_name": "farkas_margin_minus_beta",
+    "objective_ok": true,
+    "ok": true,
+    "semantics": "farkas_infeasibility",
+    "spec_name": "toy_full_3x3_M12_le_minus29_100",
+    "spec_sha256": "608f551c973b270ed378aaaef26358011c7ec54728d500237ac7ef9c7e1421ad",
+    "y": {
+     "M00": "36/25",
+     "M01": "-12/5",
+     "M02": "-12/5",
+     "M11": "1",
+     "M22": "1"
+    },
+    "z": {
+     "M12_le": "2"
+    },
+    "z_nonnegative": true
+   },
+   "nullspace_basis": [
+    [
+     "5",
+     "6",
+     "0"
+    ],
+    [
+     "5",
+     "0",
+     "6"
+    ]
+   ],
+   "y": {
+    "M00": "36/25",
+    "M01": "-12/5",
+    "M02": "-12/5",
+    "M11": "1",
+    "M22": "1"
+   },
+   "z": {
+    "M12_le": "2"
+   }
+  },
+  "toy_B_optimal_singular_rounding": {
+   "fixed_denominator_chain": [
+    {
+     "D": 10,
+     "beta": "13/125",
+     "blocks": [
+      {
+       "block": "M",
+       "pivots": [
+        "3/10",
+        "1/15",
+        "0"
+       ],
+       "psd": true,
+       "reason": "all LDL^T pivots non-negative and zero-pivot rows vanished"
+      }
+     ],
+     "method": "fixed_denominator",
+     "ok": false,
+     "y": {
+      "M00": "3/10",
+      "M01": "-2/5",
+      "M02": "-2/5",
+      "M11": "1/5",
+      "M22": "1/5"
+     },
+     "z": {
+      "M12_le": "2/5"
+     }
+    },
+    {
+     "D": 100,
+     "beta": "-153/10000",
+     "blocks": [
+      {
+       "block": "M",
+       "pivots": null,
+       "psd": false,
+       "reason": "negative pivot"
+      }
+     ],
+     "method": "fixed_denominator",
+     "ok": false,
+     "y": {
+      "M00": "13/50",
+      "M01": "-11/25",
+      "M02": "-11/25",
+      "M11": "9/50",
+      "M22": "9/50"
+     },
+     "z": {
+      "M12_le": "37/100"
+     }
+    },
+    {
+     "D": 1000,
+     "beta": "-93/25000",
+     "blocks": [
+      {
+       "block": "M",
+       "pivots": null,
+       "psd": false,
+       "reason": "negative pivot"
+      }
+     ],
+     "method": "fixed_denominator",
+     "ok": false,
+     "y": {
+      "M00": "263/1000",
+      "M01": "-11/25",
+      "M02": "-11/25",
+      "M11": "23/125",
+      "M22": "23/125"
+     },
+     "z": {
+      "M12_le": "46/125"
+     }
+    },
+    {
+     "D": 10000,
+     "beta": "-113/31250",
+     "blocks": [
+      {
+       "block": "M",
+       "pivots": [
+        "2633/10000",
+        "591/13165000",
+        "0"
+       ],
+       "psd": true,
+       "reason": "all LDL^T pivots non-negative and zero-pivot rows vanished"
+      }
+     ],
+     "method": "fixed_denominator",
+     "ok": true,
+     "y": {
+      "M00": "2633/10000",
+      "M01": "-1101/2500",
+      "M02": "-1101/2500",
+      "M11": "921/5000",
+      "M22": "921/5000"
+     },
+     "z": {
+      "M12_le": "921/2500"
+     }
+    },
+    {
+     "D": 100000,
+     "beta": "-9191/2500000",
+     "blocks": [
+      {
+       "block": "M",
+       "pivots": [
+        "3291/12500",
+        "5347/2106240000",
+        "0"
+       ],
+       "psd": true,
+       "reason": "all LDL^T pivots non-negative and zero-pivot rows vanished"
+      }
+     ],
+     "method": "fixed_denominator",
+     "ok": true,
+     "y": {
+      "M00": "3291/12500",
+      "M01": "-44041/100000",
+      "M02": "-44041/100000",
+      "M11": "9209/50000",
+      "M22": "9209/50000"
+     },
+     "z": {
+      "M12_le": "9209/25000"
+     }
+    },
+    {
+     "D": 1000000,
+     "beta": "-368109/100000000",
+     "blocks": [
+      {
+       "block": "M",
+       "pivots": null,
+       "psd": false,
+       "reason": "negative pivot"
+      }
+     ],
+     "method": "fixed_denominator",
+     "ok": false,
+     "y": {
+      "M00": "131639/500000",
+      "M01": "-110103/250000",
+      "M02": "-110103/250000",
+      "M11": "9209/50000",
+      "M22": "9209/50000"
+     },
+     "z": {
+      "M12_le": "368361/1000000"
+     }
+    }
+   ],
+   "limit_denominator_1000": {
+    "exact_result": {
+     "beta": "-10889251/2958342600",
+     "blocks": [
+      {
+       "block": "M",
+       "failure": {
+        "negative_pivot_index": 1,
+        "ok": false,
+        "reason": "negative pivot"
+       },
+       "pivots_until_failure": [
+        "114/433",
+        "-4151/5010735480"
+       ],
+       "psd": false,
+       "reason": "negative pivot",
+       "shape": [
+        3,
+        3
+       ]
+      }
+     ],
+     "margin": "10889251/2958342600",
+     "margin_name": "farkas_margin_minus_beta",
+     "objective_ok": true,
+     "ok": false,
+     "semantics": "farkas_infeasibility",
+     "spec_name": "toy_full_3x3_M12_le_minus29_100",
+     "spec_sha256": "608f551c973b270ed378aaaef26358011c7ec54728d500237ac7ef9c7e1421ad",
+     "y": {
+      "M00": "114/433",
+      "M01": "-85/193",
+      "M02": "-85/193",
+      "M11": "163/885",
+      "M22": "163/885"
+     },
+     "z": {
+      "M12_le": "319/866"
+     },
+     "z_nonnegative": true
+    },
+    "y": {
+     "M00": "114/433",
+     "M01": "-85/193",
+     "M02": "-85/193",
+     "M11": "163/885",
+     "M22": "163/885"
+    },
+    "z": {
+     "M12_le": "319/866"
+    }
+   },
+   "solver": {
+    "S": [
+     [
+      0.2632784440640635,
+      -0.22020609945869604,
+      -0.22020609945869202
+     ],
+     [
+      -0.22020609945869604,
+      0.1841803889840021,
+      0.1841803889839697
+     ],
+     [
+      -0.22020609945869202,
+      0.1841803889839697,
+      0.18418038898399514
+     ]
+    ],
+    "beta": -0.0036800422795073146,
+    "solver_info": {
+     "num_iters": 8,
+     "solve_time": 0.000296833,
+     "solver_name": "CLARABEL"
+    },
+    "status": "-0.0036800422795073146",
+    "vals": {
+     "y00": 0.2632784440640635,
+     "y01": -0.4404121989173921,
+     "y02": -0.44041219891738403,
+     "y11": 0.1841803889840021,
+     "y22": 0.18418038898399514,
+     "z": 0.3683607779679394
+    }
+   }
+  },
+  "toy_B_strictified_rounding": {
+   "first_success": {
+    "D": 1000,
+    "beta": "-23/100000",
+    "blocks": [
+     {
+      "block": "M",
+      "pivots": [
+       "263/1000",
+       "1899/1052000",
+       "37/21100"
+      ],
+      "psd": true,
+      "reason": "all LDL^T pivots non-negative and zero-pivot rows vanished"
+     }
+    ],
+    "method": "fixed_denominator",
+    "ok": true,
+    "y": {
+     "M00": "263/1000",
+     "M01": "-439/1000",
+     "M02": "-439/1000",
+     "M11": "37/200",
+     "M22": "37/200"
+    },
+    "z": {
+     "M12_le": "367/1000"
+    }
+   },
+   "fixed_denominator_chain": [
+    {
+     "D": 10,
+     "beta": "13/125",
+     "blocks": [
+      {
+       "block": "M",
+       "pivots": [
+        "3/10",
+        "1/15",
+        "0"
+       ],
+       "psd": true,
+       "reason": "all LDL^T pivots non-negative and zero-pivot rows vanished"
+      }
+     ],
+     "method": "fixed_denominator",
+     "ok": false,
+     "y": {
+      "M00": "3/10",
+      "M01": "-2/5",
+      "M02": "-2/5",
+      "M11": "1/5",
+      "M22": "1/5"
+     },
+     "z": {
+      "M12_le": "2/5"
+     }
+    },
+    {
+     "D": 100,
+     "beta": "-153/10000",
+     "blocks": [
+      {
+       "block": "M",
+       "pivots": null,
+       "psd": false,
+       "reason": "negative pivot"
+      }
+     ],
+     "method": "fixed_denominator",
+     "ok": false,
+     "y": {
+      "M00": "13/50",
+      "M01": "-11/25",
+      "M02": "-11/25",
+      "M11": "9/50",
+      "M22": "9/50"
+     },
+     "z": {
+      "M12_le": "37/100"
+     }
+    },
+    {
+     "D": 1000,
+     "beta": "-23/100000",
+     "blocks": [
+      {
+       "block": "M",
+       "pivots": [
+        "263/1000",
+        "1899/1052000",
+        "37/21100"
+       ],
+       "psd": true,
+       "reason": "all LDL^T pivots non-negative and zero-pivot rows vanished"
+      }
+     ],
+     "method": "fixed_denominator",
+     "ok": true,
+     "y": {
+      "M00": "263/1000",
+      "M01": "-439/1000",
+      "M02": "-439/1000",
+      "M11": "37/200",
+      "M22": "37/200"
+     },
+     "z": {
+      "M12_le": "367/1000"
+     }
+    },
+    {
+     "D": 10000,
+     "beta": "-443/500000",
+     "blocks": [
+      {
+       "block": "M",
+       "pivots": [
+        "527/2000",
+        "20897/13175000",
+        "538857/417940000"
+       ],
+       "psd": true,
+       "reason": "all LDL^T pivots non-negative and zero-pivot rows vanished"
+      }
+     ],
+     "method": "fixed_denominator",
+     "ok": true,
+     "y": {
+      "M00": "527/2000",
+      "M01": "-549/1250",
+      "M02": "-549/1250",
+      "M11": "923/5000",
+      "M22": "923/5000"
+     },
+     "z": {
+      "M12_le": "1837/5000"
+     }
+    },
+    {
+     "D": 100000,
+     "beta": "-4991/5000000",
+     "blocks": [
+      {
+       "block": "M",
+       "pivots": [
+        "26347/100000",
+        "1991741/1317350000",
+        "500365209/398348200000"
+       ],
+       "psd": true,
+       "reason": "all LDL^T pivots non-negative and zero-pivot rows vanished"
+      }
+     ],
+     "method": "fixed_denominator",
+     "ok": true,
+     "y": {
+      "M00": "26347/100000",
+      "M01": "-10981/25000",
+      "M02": "-10981/25000",
+      "M11": "9229/50000",
+      "M22": "9229/50000"
+     },
+     "z": {
+      "M12_le": "18369/50000"
+     }
+    },
+    {
+     "D": 1000000,
+     "beta": "-99853/100000000",
+     "blocks": [
+      {
+       "block": "M",
+       "pivots": [
+        "131733/500000",
+        "210701/139400000",
+        "5294312803/4214020000000"
+       ],
+       "psd": true,
+       "reason": "all LDL^T pivots non-negative and zero-pivot rows vanished"
+      }
+     ],
+     "method": "fixed_denominator",
+     "ok": true,
+     "y": {
+      "M00": "131733/500000",
+      "M01": "-109809/250000",
+      "M02": "-109809/250000",
+      "M11": "184579/1000000",
+      "M22": "184579/1000000"
+     },
+     "z": {
+      "M12_le": "367377/1000000"
+     }
+    }
+   ],
+   "solver": {
+    "S": [
+     [
+      0.2634655442239318,
+      -0.21961811200288225,
+      -0.21961811200288575
+     ],
+     [
+      -0.21961811200288225,
+      0.1845786499064529,
+      0.18368857798157837
+     ],
+     [
+      -0.21961811200288575,
+      0.18368857798157837,
+      0.18457864990645867
+     ]
+    ],
+    "beta": -0.0009999999993936526,
+    "mu": 0.0008900719241305513,
+    "solver_info": {
+     "num_iters": 7,
+     "solve_time": 0.000121458,
+     "solver_name": "CLARABEL"
+    },
+    "status": "0.0008900719241305513",
+    "vals": {
+     "y00": 0.2634655442239318,
+     "y01": -0.4392362240057645,
+     "y02": -0.4392362240057715,
+     "y11": 0.1845786499064529,
+     "y22": 0.18457864990645867,
+     "z": 0.36737715596315673
+    }
+   }
+  },
+  "toy_symmetry_reduction": {
+   "full_spec_sha256": "608f551c973b270ed378aaaef26358011c7ec54728d500237ac7ef9c7e1421ad",
+   "lifted_exact_result": {
+    "beta": "-1/50",
+    "blocks": [
+     {
+      "block": "M",
+      "nullity": 2,
+      "pivots": [
+       "36/25",
+       "0",
+       "0"
+      ],
+      "psd": true,
+      "rank": 1,
+      "reason": "all LDL^T pivots non-negative and zero-pivot rows vanished",
+      "shape": [
+       3,
+       3
+      ]
+     }
+    ],
+    "margin": "1/50",
+    "margin_name": "farkas_margin_minus_beta",
+    "objective_ok": true,
+    "ok": true,
+    "semantics": "farkas_infeasibility",
+    "spec_name": "toy_full_3x3_M12_le_minus29_100",
+    "spec_sha256": "608f551c973b270ed378aaaef26358011c7ec54728d500237ac7ef9c7e1421ad",
+    "y": {
+     "M00": "36/25",
+     "M01": "-12/5",
+     "M02": "-12/5",
+     "M11": "1",
+     "M22": "1"
+    },
+    "z": {
+     "M12_le": "2"
+    },
+    "z_nonnegative": true
+   },
+   "lifted_y": {
+    "M00": "36/25",
+    "M01": "-12/5",
+    "M02": "-12/5",
+    "M11": "1",
+    "M22": "1"
+   },
+   "lifted_z": {
+    "M12_le": "2"
+   },
+   "reconstruction_metadata": {
+    "dual_lift": {
+     "beta_identity": "beta_full = y_u + (6/5) y_v + 4 y_w - (29/25) z = beta_reduced",
+     "slack_identity": "S_full = B S_R B^T + (S_a/2) g g^T, S_R=[[y_u,y_v/2],[y_v/2,y_w+z]], S_a=2 y_w-2 z",
+     "y_full": {
+      "M00": "y_u",
+      "M01": "y_v",
+      "M02": "y_v",
+      "M11": "2*y_w",
+      "M22": "2*y_w"
+     },
+     "z_full": {
+      "M12_le": "4*z"
+     }
+    },
+    "dual_lift_sha256": "3437a4ab02889b3630d0b13d296216ae84a675fba0449546d939f64579737c5e",
+    "primal_coordinates": [
+     "u",
+     "v",
+     "w",
+     "a"
+    ],
+    "primal_full_entries": [
+     "M00",
+     "M01",
+     "M02",
+     "M11",
+     "M12",
+     "M22"
+    ],
+    "primal_lift_coefficients": {
+     "M00": {
+      "a": "0",
+      "u": "1",
+      "v": "0",
+      "w": "0"
+     },
+     "M01": {
+      "a": "0",
+      "u": "0",
+      "v": "1/2",
+      "w": "0"
+     },
+     "M02": {
+      "a": "0",
+      "u": "0",
+      "v": "1/2",
+      "w": "0"
+     },
+     "M11": {
+      "a": "1/2",
+      "u": "0",
+      "v": "0",
+      "w": "1/4"
+     },
+     "M12": {
+      "a": "-1/2",
+      "u": "0",
+      "v": "0",
+      "w": "1/4"
+     },
+     "M22": {
+      "a": "1/2",
+      "u": "0",
+      "v": "0",
+      "w": "1/4"
+     }
+    },
+    "primal_lift_sha256": "7f842ae40ada7fdd92a6420b084866aba49cc963c9aabebb147e3d4db38bad32"
+   },
+   "reduced_exact_result": {
+    "S": [
+     [
+      [
+       "36/25",
+       "-6/5"
+      ],
+      [
+       "-6/5",
+       "1"
+      ]
+     ],
+     [
+      [
+       "0"
+      ]
+     ]
+    ],
+    "beta": "-1/50",
+    "blocks": [
+     {
+      "block": "R",
+      "nullity": 1,
+      "pivots": [
+       "36/25",
+       "0"
+      ],
+      "psd": true,
+      "rank": 1,
+      "reason": "all LDL^T pivots non-negative and zero-pivot rows vanished",
+      "shape": [
+       2,
+       2
+      ]
+     },
+     {
+      "block": "a",
+      "nullity": 1,
+      "pivots": [
+       "0"
+      ],
+      "psd": true,
+      "rank": 0,
+      "reason": "all LDL^T pivots non-negative and zero-pivot rows vanished",
+      "shape": [
+       1,
+       1
+      ]
+     }
+    ],
+    "margin": "1/50",
+    "margin_name": "farkas_margin_minus_beta",
+    "objective_ok": true,
+    "ok": true,
+    "semantics": "farkas_infeasibility",
+    "spec_name": "toy_reduced_R2_plus_a1_M12_le_minus29_100",
+    "spec_sha256": "8d1df5a6100303be09369e01a6f1a7a2bc351b1cd19e994a358abce25176ec4b",
+    "y": {
+     "u": "36/25",
+     "v": "-12/5",
+     "w_plus_2a": "1/2"
+    },
+    "z": {
+     "w_minus_2a_le": "1/2"
+    },
+    "z_nonnegative": true
+   },
+   "reduced_spec_sha256": "8d1df5a6100303be09369e01a6f1a7a2bc351b1cd19e994a358abce25176ec4b",
+   "reduced_y": {
+    "u": "36/25",
+    "v": "-12/5",
+    "w_plus_2a": "1/2"
+   },
+   "reduced_z": {
+    "w_minus_2a_le": "1/2"
+   },
+   "symmetry_checks": {
+    "M_invariant_swap12": true,
+    "block_diag_congruence_identity": true,
+    "constraint_functional_equivalence": true,
+    "dual_lift_beta_identity": true,
+    "dual_lift_beta_value": "3559/450",
+    "dual_lift_slack_identity": true,
+    "primal_project_roundtrip": true
+   }
+  }
+ }
+}

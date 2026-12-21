@@ -1,0 +1,461 @@
+{
+  "schema": "qd-p1-w12.calibration_small_m.v1",
+  "generated_utc": "2026-12-21T15:00:50Z",
+  "agent": "qd-p1-w12",
+  "pod": "pod1_quantum_upper",
+  "lead": "qd-pod1",
+  "tree": "tree-a7e8c2de89848c9d",
+  "shared_task": "task-35",
+  "campaign_root": "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough",
+  "agent_dir": "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-p1-w12",
+  "assignment": "Calibration of the degree-4 clique-localizer/NPA model on small m (m=2..10, especially 3,4,5,10): semantic correctness / valid relaxation, m=10 classical feasibility, m=11 target, direct-feasibility formulation and Farkas dual on small m, reduced vs full comparison, honest assessment.",
+  "overall_status": "numerical calibration complete (honest negative: model admits m=11 at p~1/49)",
+  "headline": {
+    "alpha_C7boxC7_classical": 10,
+    "m10_max_p_solved": 0.02040816326530612,
+    "m11_degree3_max_p_reached": 0.020402665031283167,
+    "m11_degree3_p1over49_feasibility": "solved (inaccurate - reached time_limit_secs)",
+    "m11_degree4_K_lift_lead_reported_max_p": 0.020405,
+    "conclusion": "The old degree-3 NPA relaxation and (per lead SCS diagnostic) the degree-4 clique-localizer K-lift both admit pseudo-moments at m=11 with p ~ 1/49, the same value attained by the classical m=10 optimum. Therefore the degree-4 K-lift does NOT exclude alpha*(C7^2) >= 11; it provides no m=11 infeasibility or Farkas certificate. The relaxation is too weak at this normalization."
+  },
+  "independent_set_m10": {
+    "source_file": "outputs/independent_set_m10.json",
+    "alpha_C7boxC7_milp": 10,
+    "n_confusable_pairs": 196,
+    "witness_size": 10,
+    "witness_vertices": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        4
+      ]
+    ],
+    "witness_independent_verified": true,
+    "elapsed_s": 0.3370323181152344,
+    "interpretation": "alpha(C7 box C7)=10 by exact HiGHS MILP (optimal). The listed 10 vertices are pairwise non-confusable. This gives a classical d=1 feasible point for m=10 with p=1/49, saturating N*p<=1; no classical 11-set exists, so an m=11 strategy must be genuinely quantum (or a pseudomoment of the relaxation)."
+  },
+  "svec_convention_check": {
+    "source_file": "outputs/svec_convention_check.json",
+    "tests": {
+      "colmajor_of_PSD": {
+        "clarabel_status": "Solved",
+        "scs_status": "infeasible"
+      },
+      "rowmajor_of_PSD": {
+        "clarabel_status": "PrimalInfeasible",
+        "scs_status": "solved"
+      }
+    },
+    "w02_direct_sdp_svec_is_colmajor": true,
+    "w06_svec_rows_are_rowmajor": true,
+    "w06_svec_rows_are_colmajor": false,
+    "conclusion": "CLARABEL PSDTriangleConeT uses column-major upper-triangle svec; SCS 3.4 uses row-major. w02/direct_sdp (Clarabel) is column-major and consistent; w06 clique_localizers svec rows are row-major (consistent with SCS, NOT with Clarabel).",
+    "impact": "CLARABEL PSDTriangleConeT expects column-major upper-triangle svec; SCS 3.4 expects row-major. w02/direct_sdp SvecBlocks are column-major (consistent with Clarabel); the prior w06 clique_localizers._svec_rows_* helpers are row-major, so the prior w06 full-K direct CLARABEL run handed Clarabel permuted PSD rows (NOT the intended PSD matrices) for blocks of size >=3. Any cleaned/reduced model must match the solver convention (Clarabel: column-major; SCS: row-major)."
+  },
+  "degree3_scs": {
+    "model": "old degree-3 NPA-2 reduced model (392 vars, 12 PSD blocks, 53 eq, 44 ineq; npa3_data.build_npa3)",
+    "solver": "SCS 3.4.0 via scripts/scs_adapter.py (diagnostic only; not a certificate)",
+    "settings": {
+      "eps_abs": 1e-08,
+      "eps_rel": 1e-08,
+      "max_iters": 300000,
+      "time_limit_secs": 300.0
+    },
+    "raw_file": "outputs/old_degree3_scs.json",
+    "results": {
+      "3": {
+        "n_variables": 392,
+        "n_psd_blocks": 12,
+        "block_sizes": [
+          42,
+          20,
+          12,
+          6,
+          24,
+          12,
+          24,
+          12,
+          48,
+          24,
+          50,
+          49
+        ],
+        "eq_rows": 53,
+        "ineq_rows": 44,
+        "runs": {
+          "max_p": {
+            "status": "solved",
+            "elapsed_s": 4.48,
+            "objective": "max_p",
+            "p_fixed": null,
+            "p": 0.020408163265305947,
+            "min_block_eig": -7.337880303381894e-16,
+            "eq_max_abs": 1.2836953722228372e-16,
+            "ineq_max_violation": -6.554874246453358e-18,
+            "pobj": -0.020408163265305947,
+            "dobj": -0.020408163265304962,
+            "res_pri": 8.708995752247319e-15,
+            "res_dual": 1.0621807334474668e-13,
+            "iters": 176.0,
+            "dual_stationarity_linf": 1.0621807565663064e-13,
+            "bTy": 0.020408163265304965
+          },
+          "feas_p_1over49": {
+            "status": "solved",
+            "elapsed_s": 1.75,
+            "objective": "feas",
+            "p_fixed": 0.02040816326530612,
+            "p": 0.020408163264889503,
+            "min_block_eig": -2.6923776048253314e-09,
+            "eq_max_abs": 1.2613687004614516e-11,
+            "ineq_max_violation": 2.1638373983721783e-12,
+            "pobj": 0.0,
+            "dobj": 4.817865622362838e-11,
+            "res_pri": 9.735968603733127e-10,
+            "res_dual": 3.616956289774505e-09,
+            "iters": 75.0,
+            "dual_stationarity_linf": 3.6169562930628208e-09,
+            "bTy": -4.817865621427678e-11
+          }
+        }
+      },
+      "4": {
+        "n_variables": 392,
+        "n_psd_blocks": 12,
+        "block_sizes": [
+          42,
+          20,
+          12,
+          6,
+          24,
+          12,
+          24,
+          12,
+          48,
+          24,
+          50,
+          49
+        ],
+        "eq_rows": 53,
+        "ineq_rows": 44,
+        "runs": {
+          "max_p": {
+            "status": "solved",
+            "elapsed_s": 3.22,
+            "objective": "max_p",
+            "p_fixed": null,
+            "p": 0.020408163265306162,
+            "min_block_eig": -2.283538527550493e-17,
+            "eq_max_abs": 1.9992688060632702e-16,
+            "ineq_max_violation": 1.9984014443252818e-15,
+            "pobj": -0.020408163265306162,
+            "dobj": -0.020408163265295022,
+            "res_pri": 1.847426396127857e-15,
+            "res_dual": 5.013209149172225e-13,
+            "iters": 175.0,
+            "dual_stationarity_linf": 5.028200078527334e-13,
+            "bTy": 0.020408163265295022
+          },
+          "feas_p_1over49": {
+            "status": "solved",
+            "elapsed_s": 2.03,
+            "objective": "feas",
+            "p_fixed": 0.02040816326530612,
+            "p": 0.020408163265203245,
+            "min_block_eig": -8.885931244290157e-10,
+            "eq_max_abs": 3.4242491654679075e-12,
+            "ineq_max_violation": 5.920504379869409e-13,
+            "pobj": 0.0,
+            "dobj": -5.056954213339076e-13,
+            "res_pri": 2.467531591963408e-10,
+            "res_dual": 3.5289725601252906e-11,
+            "iters": 100.0,
+            "dual_stationarity_linf": 3.528972780281769e-11,
+            "bTy": 5.056954034937233e-13
+          }
+        }
+      },
+      "5": {
+        "n_variables": 392,
+        "n_psd_blocks": 12,
+        "block_sizes": [
+          42,
+          20,
+          12,
+          6,
+          24,
+          12,
+          24,
+          12,
+          48,
+          24,
+          50,
+          49
+        ],
+        "eq_rows": 53,
+        "ineq_rows": 44,
+        "runs": {
+          "max_p": {
+            "status": "solved",
+            "elapsed_s": 3.41,
+            "objective": "max_p",
+            "p_fixed": null,
+            "p": 0.020408163280811884,
+            "min_block_eig": -2.263753420828074e-13,
+            "eq_max_abs": 8.579660419616442e-14,
+            "ineq_max_violation": 7.597822371252505e-10,
+            "pobj": -0.020408163280811884,
+            "dobj": -0.02040816335117846,
+            "res_pri": 7.597820119355218e-10,
+            "res_dual": 5.639155339711934e-09,
+            "iters": 175.0,
+            "dual_stationarity_linf": 5.639155386561961e-09,
+            "bTy": 0.02040816335117846
+          },
+          "feas_p_1over49": {
+            "status": "solved",
+            "elapsed_s": 2.31,
+            "objective": "feas",
+            "p_fixed": 0.02040816326530612,
+            "p": 0.020408163264879455,
+            "min_block_eig": -4.161740875259067e-09,
+            "eq_max_abs": 1.362605471164069e-11,
+            "ineq_max_violation": 2.39806834076142e-12,
+            "pobj": 0.0,
+            "dobj": 2.955102097340305e-11,
+            "res_pri": 9.450293896971332e-10,
+            "res_dual": 2.038542596255343e-09,
+            "iters": 100.0,
+            "dual_stationarity_linf": 2.0385426065787476e-09,
+            "bTy": -2.9551020976076184e-11
+          }
+        }
+      },
+      "10": {
+        "n_variables": 392,
+        "n_psd_blocks": 12,
+        "block_sizes": [
+          42,
+          20,
+          12,
+          6,
+          24,
+          12,
+          24,
+          12,
+          48,
+          24,
+          50,
+          49
+        ],
+        "eq_rows": 53,
+        "ineq_rows": 44,
+        "runs": {
+          "max_p": {
+            "status": "solved",
+            "elapsed_s": 7.46,
+            "objective": "max_p",
+            "p_fixed": null,
+            "p": 0.02040816326312334,
+            "min_block_eig": -3.1014113867349964e-11,
+            "eq_max_abs": 8.72970044776128e-14,
+            "ineq_max_violation": 1.4316640849520045e-15,
+            "pobj": -0.020408163263123336,
+            "dobj": -0.020408163272183363,
+            "res_pri": 1.5742074107098532e-09,
+            "res_dual": 1.3005301583462658e-08,
+            "iters": 375.0,
+            "dual_stationarity_linf": 1.3005301583443353e-08,
+            "bTy": 0.020408163272183363
+          },
+          "feas_p_1over49": {
+            "status": "solved",
+            "elapsed_s": 8.54,
+            "objective": "feas",
+            "p_fixed": 0.02040816326530612,
+            "p": 0.02040816326531207,
+            "min_block_eig": -4.807128855217058e-19,
+            "eq_max_abs": 1.6166251280355648e-13,
+            "ineq_max_violation": 2.915445662665661e-13,
+            "pobj": 0.0,
+            "dobj": 3.0690040638195394e-14,
+            "res_pri": 1.1778606756524541e-09,
+            "res_dual": 2.243792602862614e-09,
+            "iters": 475.0,
+            "dual_stationarity_linf": 2.2437926027876547e-09,
+            "bTy": -3.069007721567818e-14
+          }
+        }
+      },
+      "11": {
+        "n_variables": 392,
+        "n_psd_blocks": 12,
+        "block_sizes": [
+          42,
+          20,
+          12,
+          6,
+          24,
+          12,
+          24,
+          12,
+          48,
+          24,
+          50,
+          49
+        ],
+        "eq_rows": 53,
+        "ineq_rows": 44,
+        "runs": {
+          "max_p": {
+            "status": "solved (inaccurate - reached time_limit_secs)",
+            "elapsed_s": 300.9,
+            "objective": "max_p",
+            "p_fixed": null,
+            "p": 0.020402665031283167,
+            "min_block_eig": -6.328001194078898e-05,
+            "eq_max_abs": 2.6472381543796164e-09,
+            "ineq_max_violation": -3.0642736592929817e-10,
+            "pobj": -0.020402665031283167,
+            "dobj": -0.020398324765256198,
+            "res_pri": 0.00026941346712487223,
+            "res_dual": 0.00011206555679122815,
+            "iters": 19917.0,
+            "dual_stationarity_linf": 0.00011206555679146717,
+            "bTy": 0.020398324765256205
+          },
+          "feas_p_1over49": {
+            "status": "solved (inaccurate - reached time_limit_secs)",
+            "elapsed_s": 300.45,
+            "objective": "feas",
+            "p_fixed": 0.02040816326530612,
+            "p": 0.02040816326033993,
+            "min_block_eig": -5.703199671108319e-05,
+            "eq_max_abs": 1.716393789250037e-09,
+            "ineq_max_violation": 3.3413653860440097e-10,
+            "pobj": 0.0,
+            "dobj": 7.777267630805915e-08,
+            "res_pri": 2.454646285575251e-05,
+            "res_dual": 1.0023410201382183e-06,
+            "iters": 17096.0,
+            "dual_stationarity_linf": 1.002341020138895e-06,
+            "bTy": -7.777267630805816e-08
+          },
+          "feas_p_0.0005": {
+            "status": "solved",
+            "elapsed_s": 12.36,
+            "objective": "feas",
+            "p_fixed": 0.0005,
+            "p": 0.0005000000000025227,
+            "min_block_eig": -1.8338084135097359e-09,
+            "eq_max_abs": 1.3587628701152463e-12,
+            "ineq_max_violation": 2.020428347422573e-10,
+            "pobj": 0.0,
+            "dobj": -2.0810167212261164e-16,
+            "res_pri": 2.7914453763155548e-09,
+            "res_dual": 5.428424573287917e-09,
+            "iters": 475.0,
+            "dual_stationarity_linf": 5.428424573293223e-09,
+            "bTy": 2.081016721226116e-16
+          }
+        }
+      }
+    },
+    "reading": [
+      "m=3,4,5,10 max_p: solved accurately; p equals 1/49=0.0204081632653 within ~1e-15; min block eig >= -3.1e-11; equality residual <= 1e-13.",
+      "m=11 max_p: SCS hits the 300 s time limit, status 'solved (inaccurate - reached time_limit_secs)', p=0.0204026650 (~1/49 - 5.5e-6), min eig -6.3e-5, res_pri 2.7e-4, res_dual 1.1e-4. This is a near-max-p pseudo-moment at m=11, essentially the same cap as m=10.",
+      "m=11 fixed p=1/49 feasibility: reaches p=0.0204081632603 (within 5e-12 of 1/49), min eig -5.7e-5, eq residual 1.7e-9, ineq violation 3.3e-10; SCS hits the time limit and reports inaccurate but strongly consistent with feasibility.",
+      "m=11 fixed p=0.0005 feasibility: solved accurately (p=0.0005, min eig -1.8e-9, res_pri 2.8e-9). Expected: the zero pseudo-moment (p=0, all non-identity moments 0, M00=1) is always feasible, and convex mixing with it yields arbitrary small p; such small-p feasibility was never evidence for or against m=11."
+    ]
+  },
+  "degree4_k_lift": {
+    "independently_reproduced_by_w12": false,
+    "lead_reported_diagnostic": {
+      "source": "lead qd-pod1 messages (2026-12-21), same pod",
+      "cleaned_reduced_K_lift_m11_SCS_max_p": 0.020405,
+      "cleaned_reduced_K_lift_m11_SCS_dual": -0.020403,
+      "tightened_746eq_model_m11_p": 0.020408,
+      "comment": "Lead's cleaned reduced K-lift SCS diagnostic at m=11 reaches p ~ 0.020405, within ~3e-6 of 1/49, and the tightened 746-equality version p ~ 0.020408. This is consistent with feasibility at the p=1/49 slice and does not exclude m=11. w12 did not finish an independent K-lift build/solve after the harness restart."
+    },
+    "prior_w06_full_K_status": {
+      "m10_status": "MaxTime after 1 iteration (CLARABEL, from prior R2 report)",
+      "m11_status": "MaxTime after 1 iteration (CLARABEL, from prior R2 report)",
+      "semantic_bug_found": "w06 full-K CLARABEL assembly used row-major svec rows while CLARABEL's PSDTriangleConeT expects column-major svec; therefore the prior full-K Clarabel receipts did not enforce the intended PSD blocks. Mode X/E via w02/direct_sdp used column-major SvecBlocks and are semantically aligned with CLARABEL (but were numerically non-convergent: NumericalError/inaccurate)."
+    }
+  },
+  "semantic_assessment": {
+    "is_valid_relaxation": "Yes, structurally: the old degree-3 moment/localizer system and the degree-4 clique localizer blocks K_i(Q)=[[L_{H^2},L_{H B_i(Q)}],[L_{B_i(Q)H},L_{B_i(Q)^2}]] are valid consequences of any true POVM protocol (0<=B_i(Q)<=H, A_i(Q)A_j(Q)=0). The symmetry reduction by S_m x Aut(C7^2) and the isotypic block decomposition preserve the PSD conditions when computed in the matching svec convention.",
+    "normalization_and_direct_feasibility": "With tau(X)=Tr(X)/d, tau(1)=1, H=sum_u A_i^u <= I, p=tau(A_a) and N*p=tau(H)<=1. For a true standard POVM (H=I_d) by symmetry N*p=1 so p=1/49 exactly. Thus p=1/49 is a complete (WLOG) direct-feasibility slice for true protocols: if the relaxed system is infeasible at p=1/49, no m-message protocol exists. Conversely the SDP always contains the zero pseudomoment (p=0, all non-identity moments zero, M00=1), and the feasible set is star-shaped around it (convex combination with the evaluation-at-zero positive functional), so raw feasibility without a p>0 slice is trivial for every m, and fixed small-p witnesses (e.g. p=0.0005) are expected.",
+    "does_degree4_model_exclude_m11": "No, not on this evidence. To exclude m=11 the p=1/49 normalized system would need to be infeasible and admit a Farkas dual certificate. Instead the old degree-3 model already admits m=11 pseudo-moments with p ~ 1/49 (SCS diagnostic), and the lead's degree-4 K-lift reaches p ~ 0.020405 (~1/49). So the degree-4 localizer model only supplies valid upper-bound inequalities; it cannot by itself prove alpha*(C7^2) <= 10. Any upper-bound conclusion needs an additional argument (e.g. the Gap Lemma strip inequality Tr V_P <= 3, still open) or an infeasibility certificate at p=1/49, which was not found.",
+    "farkas_dual_small_m": "For m<=10 a feasible primal point exists at p=1/49 (classical independent set / symmetrized moments), so NO Farkas infeasibility certificate can exist there; any dual y with A^T y = 0, y in dual cone must satisfy -b^T y >= 0 (weak duality). At m=11 the old degree-3 SCS solutions at p=1/49 have dual objective ~1e-7 ~ 0 (feasibility problem), i.e. no dual ray with b^T y < 0 certifying infeasibility was found; the solve ends time-limited/inaccurate. The fixed-p feasibility problem is not a Farkas certificate generator unless infeasible.",
+    "max_p_is_not_alpha_star": "max p is not alpha* and is not a monotone upper bound on alpha*: padding a protocol with extra zero dimensions scales all non-identity moments by c<1 (convex mix with delta_0), so any genuine strategy has feasible pseudo-moments with p in (0,1/49]. The fact that max p ~ 1/49 at m=11 is therefore a statement about the relaxation admitting a 'd=1-like' pseudo-moment, not about alpha*."
+  },
+  "honest_surprises": [
+    "Degree-3 max-p does not distinguish m=10 from m=11: both relax to p ~ 1/49 (m=11 time-limited at 0.020402665).",
+    "Fixed p=1/49 is feasible/inaccurate at m=11 already in the degree-3 model; the degree-4 K-lift does not remove this pseudo-moment (lead SCS p~0.020405).",
+    "The prior fixed-p=0.0005 SCS witness was a small-p near-zero point, not a max-p optimum; zero is always feasible, so such witnesses are uninformative.",
+    "Prior w06 clique_localizers svec rows are row-major while CLARABEL expects column-major: the prior full-K CLARABEL SDP enforced permuted PSD blocks. SCS uses row-major; Clarabel-facing code must use column-major (direct_sdp/w02 SvecBlock is correct).",
+    "alpha(C7 box C7)=10 verified exactly by HiGHS MILP (witness 10 vertices saved)."
+  ],
+  "not_done_limitations": [
+    "No independent degree-4 K-lift SCS/CLARABEL solve by w12 after the harness restart (lead-reported numbers used, labelled as such).",
+    "Degree-3 m=11 results are SCS diagnostic time-limited/inaccurate; not certificates.",
+    "No Farkas rational/interval dual constructed (none can exist for m<=10; m=11 appears feasible at p=1/49).",
+    "m=2 was not calibrated with the clique-localizer code (old npar=338; reduced block code requires m>=3 because OOdiff category is empty); this does not affect m>=3 conclusions.",
+    "Gap Lemma strip inequality not addressed here (other workers)."
+  ],
+  "files": {
+    "scripts/scs_adapter.py": "SCS 3.4 adapter for SDPData (row-major svec); verified conventions",
+    "scripts/run_old_degree3_scs.py": "degree-3 SCS calibration driver",
+    "scripts/check_svec_convention.py": "Clarabel vs SCS svec ordering check + prior helper check",
+    "scripts/find_independent_set.py": "exact MILP alpha(C7 box C7)=10 witness",
+    "scripts/build_calibration_report.py": "assembles this JSON",
+    "outputs/old_degree3_scs.json": "raw SCS receipts for m=3,4,5,10,11",
+    "outputs/old_degree3_scs.log": "captured log",
+    "outputs/independent_set_m10.json": "alpha=10 witness + verification",
+    "outputs/svec_convention_check.json": "svec convention tests",
+    "outputs/calibration_small_m.json": "this summary",
+    "README.md": "human-readable report",
+    "submission.json": "structured submission"
+  },
+  "sha256_of_raw_outputs": {
+    "old_degree3_scs.json": "a958664244c6fe96c94add266d3b31e4a7b6c99aec0a673898c06c4236a535ee",
+    "independent_set_m10.json": "36668a5774946a12b7b549f22fda43b56b9fb1cc2b95eb937f593dc90a0b1176",
+    "svec_convention_check.json": "8d1ba90be8a5a74b5420574c64d3ae1b0fb30e58a47076bf453680f6d057c2e3"
+  }
+}

@@ -1,0 +1,82 @@
+{
+ "agent": "qd-p1-w15",
+ "pod": "pod1_quantum_upper_vq",
+ "round": 2,
+ "task": "task-41 / QD Pod 1 Round 2 (VQ strengthened degree-4 K-lift)",
+ "tree": "tree-a7e8c2de89848c9d",
+ "assignment": "Exact rational PSD/certification for VQ dual blocks: extend exact_psd.py to real dim 96 (48 complex / w03 exact-basis sizes), benchmark Bareiss LDL^T + shift/factorization, prepare Pod-6 psd_factors encoders, run exact decision + factorization on all 32 blocks for rational dual candidates from w09/w17/w07, test synthetic/backend VQ structures.",
+ "status": "tooling_extended_selftested_candidate_checked_no_certificate",
+ "claim": "extended exact_psd.py with complex Hermitian realification (up to 48 complex = 96 real), exact Q(sqrt2) LDL^T for svec sqrt2 dual blocks, VQ 32-block layout/loaders/batch certification and Pod-6 encoders. Round-2 selftest 26/26 PASS (~36 s; includes Round-1 regression 47/47 and live Pod-6 verification on VQ dim 48). Independent exact Q(sqrt2) check of w09 candidate cand_scs_vq_feas_p_1e-3_exact.json: 22 PSD / 10 NOT PSD, agreement 32/32 with w09; NOT a certificate. No valid exact dual Y>=0 exists for the corrected VQ model (feasible numerically near p~1/49), so no factorization certified and alpha*(C7^2)<=10 NOT claimed.",
+ "deliverables": {
+  "scripts": [
+   "scripts/exact_psd.py",
+   "scripts/vq_exact_psd_selftest.py",
+   "scripts/certify_w09_svec_candidate.py"
+  ],
+  "outputs": [
+   "outputs/exact_psd_selftest.json",
+   "outputs/vq_exact_psd_selftest.json",
+   "outputs/candidate_w09_scs_vq_feas_p_1e-3_exact_w15.json"
+  ],
+  "docs": ["README.md", "submission.json"]
+ },
+ "selftest": {
+  "all_passed": true,
+  "total_cases": 26,
+  "passed": 26,
+  "failed": 0,
+  "wall_s": 36.0,
+  "groups": {
+   "round1_regression": {"total": 1, "passed": 1, "note": "Round-1 exact_psd.run_selftest 47/47"},
+   "hermitian_fixtures": {"total": 5, "passed": 5},
+   "hermitian_randomized": {"total": 1, "passed": 1},
+   "hermitian_float_rationalization": {"total": 2, "passed": 2},
+   "complex_dimensions": {"total": 4, "passed": 4},
+   "vq_layout": {"total": 1, "passed": 1},
+   "vq_blocks": {"total": 5, "passed": 5},
+   "q2_blocks": {"total": 4, "passed": 4},
+   "encoders": {"total": 1, "passed": 1},
+   "pod6_integration": {"total": 1, "passed": 1},
+   "loaders": {"total": 1, "passed": 1}
+  },
+  "vq_layout_verified": {"n_blocks": 32, "total_real_dims": 1219, "total_svec_rows": 33048, "max_real_dim": 96},
+  "pod6_integration": "VQ dim 48 (VQ:E_std) rational PSD block: checks/verify_rational_farkas.py --manifest exit 0 ok=true for both {L,D} (2.28 s) and {weights,vectors} (1.69 s)"
+ },
+ "benchmarks": {
+  "complex_hermitian_psd_decision_s": {"complex_12_real_24": 0.003, "complex_24_real_48": 0.173, "complex_48_real_96": 0.817},
+  "all_32_vq_dim_dense_psd_decision_s": 2.76,
+  "all_32_vq_dim_rank_deficient_boundary_s": 2.70,
+  "31_psd_plus_one_indefinite_96_with_witness_s": 5.36,
+  "all_32_hermitian_backend_30_herm_2_real_s": 5.13,
+  "auto_shift_24_near_psd": {"shift": "33/32768", "factorization_verified": true},
+  "ad_hoc_41bit_dense_real96": {"decision_s": 10.55, "with_factorization_s": 13.09, "verify_factorization_fraction_s": 75.3, "note": "development probe not in saved JSON; exact Fraction verification at 96 too slow for routine runs"},
+  "saved_in": "outputs/exact_psd_selftest.json"
+ },
+ "candidate_check": {
+  "file": "../qd-p1-w09/outputs/cand_scs_vq_feas_p_1e-3_exact.json",
+  "schema": "qcert-vq-certificate-v1",
+  "w09_status": "not_certified",
+  "z_denominator": 1099511627776,
+  "convention": "rowmajor sqrt2 svec; W=2*Dz*Z in Q(sqrt2), diag 2*z_ii, offdiag z_ij*sqrt2",
+  "w15_method": "independent exact Q(sqrt2) LDL^T on all 32 blocks (ldlt_psd_q2)",
+  "n_blocks": 32,
+  "n_psd": 22,
+  "n_not_psd": 10,
+  "failed_block_indices": [0, 1, 2, 6, 8, 10, 14, 15, 22, 30],
+  "failed_block_labels": ["old:A1_triv", "old:A1_std", "old:A2_triv", "old:B2_triv", "old:E_triv", "old:M2_triv", "clique_K:A2_triv", "clique_K:A2_std", "VQ:A1_triv", "VQ:E_triv"],
+  "agreement_with_w09_block_psd": "32/32",
+  "elapsed_s": 3.97,
+  "output": "outputs/candidate_w09_scs_vq_feas_p_1e-3_exact_w15.json",
+  "is_certificate": false
+ },
+ "candidate_status_other_seats_at_finalize": {
+  "w17": "SCS diagnostics only (scs_vq_*.json/_y.npz, summary.json); no certified rational dual Y>=0",
+  "w07": "SCS receipts/logs (smoke_maxp_receipt.json, homog_red_long_BADZERO artifacts); no candidate"
+ },
+ "outcome": "Per lead: corrected-sign VQ model remains numerically feasible at p~1/49; no valid exact dual Y>=0 / Farkas exclusion; nothing to factorize; alpha*(C7^2)<=10 NOT claimed. No new lower-bound record. No corridor movement.",
+ "falsifier": "Selftest fails if any of the 26 cases fails; in particular if Hermitian realification/POD6-sturm agreement breaks, if Q(sqrt2) LDL disagrees with w09's 32-block PSD pattern, if any VQ-dim synthetic PSD is misclassified, if a non-PSD witness has nonnegative quadratic form, or if Pod-6 rejects either encoder. All pass in outputs/exact_psd_selftest.json.",
+ "reproduce": [
+  "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/vq_exact_psd_selftest.py --out outputs/exact_psd_selftest.json",
+  "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/certify_w09_svec_candidate.py --candidate ../qd-p1-w09/outputs/cand_scs_vq_feas_p_1e-3_exact.json --out outputs/candidate_w09_scs_vq_feas_p_1e-3_exact_w15.json"
+ ]
+}

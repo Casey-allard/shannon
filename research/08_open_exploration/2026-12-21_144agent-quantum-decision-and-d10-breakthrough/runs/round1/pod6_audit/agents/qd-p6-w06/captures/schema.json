@@ -1,0 +1,164 @@
+{
+  "cli": {
+    "--authorize-pod-scan": "required with --scan-dir on Pod-1..5 directories (root hard-sync only)",
+    "--json-out PATH": "also write the JSON report to PATH",
+    "--manifest PATH": "verify one npa_degree4, povm_code, or lean_module JSON manifest (repeatable)",
+    "--rerun-lean": "re-execute lean.command from each lean_module manifest and parse fresh #print axioms output",
+    "--scan-dir DIR": "recursively discover kind-tagged witness/manifest JSON files (repeatable)",
+    "--schema": "print this interface document and exit",
+    "--selftest": "run deterministic positive + intentional-failure fixtures",
+    "--witness PATH": "verify one discrete_z7 or continuous_torus JSON witness (repeatable)"
+  },
+  "limits_and_conventions": {
+    "discrete_methods_independent": true,
+    "no_arbitrary_resource_limits": true,
+    "no_floats_for_lower_bound_certification": true,
+    "torus_large_M_method": "exact integer LCM scaling equivalent to Fraction; Fraction direct for pairs*d <= 2e6"
+  },
+  "manifest_formats": {
+    "lean_module": {
+      "acceptance": "sha256 matches, static scan clean, exit 0, version 4.32.2, every declaration parsed with axioms subset of allowed and matching claimed",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axioms": "{declaration: [axiom names]} matching parsed #print axioms output",
+      "files": "[{'path':'*.lean','sha256':...,'declarations':['name',...]}]",
+      "forbidden_static_tokens": [
+        "sorry",
+        "admit",
+        "sorryAx",
+        "axiom",
+        "unsafe",
+        "partial",
+        "implemented_by",
+        "extern",
+        "csimp",
+        "native_decide",
+        "bv_decide",
+        "ofReduceBool",
+        "ofReduceNat",
+        "trustCompiler",
+        "skipKernelTC",
+        "by_elab",
+        "by_elabq",
+        "run_cmd",
+        "run_elab",
+        "run_meta",
+        "run_tac",
+        "run_tacq",
+        "run_io",
+        "initialize",
+        "builtin_initialize",
+        "macro",
+        "macro_rules",
+        "syntax",
+        "elab",
+        "elab_rules",
+        "declare_syntax_cat",
+        "simproc",
+        "addDecl",
+        "addDeclCore",
+        "addAndCompile",
+        "addAsAxiom",
+        "addDeclWithoutChecking",
+        "mkSorry",
+        "evalExpr",
+        "evalConst",
+        "dbg_trace",
+        "dbgTrace",
+        "prelude",
+        "leading_parser",
+        "trailing_parser"
+      ],
+      "lean": "{'version':'4.32.2','exit_code':0,'stdout_path'|'log_path'|'print_axioms_output':...,'command':[...] optional for --rerun-lean}",
+      "manifest_kind": "lean_module",
+      "required": [
+        "manifest_kind",
+        "claim_id",
+        "files",
+        "lean",
+        "axioms"
+      ]
+    },
+    "npa_degree4": {
+      "acceptance": "all checks pass, claim_type upper, CLARABEL-only, level 4, threshold-dual >= 1e-6, verified PSD eigenvalue receipt",
+      "claim_type": "upper | lower | diagnostic; only upper can be accepted as exclusion certificate",
+      "dual_receipt": "{'threshold': 11.0, 'margin': positive, 'claimed_dual_objective': number, 'claimed_min_eigenvalue': number, 'matrices': [{'path','sha256','shape','dtype','key'?,'min_eigenvalue'?}]} or {'eigenvalues':[...]}",
+      "level": "must be 4",
+      "manifest_kind": "npa_degree4",
+      "objectives": "{'primal': number, 'dual': number}",
+      "psd_min_eigenvalues": "non-empty object name -> min eigenvalue >= -1e-7",
+      "required": [
+        "manifest_kind",
+        "claim_id",
+        "claim_type",
+        "level",
+        "definition",
+        "solver",
+        "objectives",
+        "residuals",
+        "psd_min_eigenvalues",
+        "dual_receipt"
+      ],
+      "residuals": "non-empty object of non-negative numeric residuals <= 1e-6",
+      "solver": "{'name':'CLARABEL',...} (CLARABEL-only; SCS-only rejected)"
+    },
+    "povm_code": {
+      "arrays": "rho (r,r) Hermitian PSD trace 1, rank r; effects (m,49,r,r) Hermitian PSD; optional vectors (m,49,r) rank-one, effects = w w^H",
+      "claim_type": "povm_m11_code | povm_control; only povm_m11_code with m=11 on C7\u22a0\u00b2 is accepted",
+      "data": "{'path':'arrays.npz','sha256':...,'rho_key':'rho','effects_key':'effects','vectors_key':'vectors'}",
+      "manifest_kind": "povm_code",
+      "required": [
+        "manifest_kind",
+        "claim_id",
+        "claim_type",
+        "graph",
+        "m",
+        "rank",
+        "local_dimension",
+        "sites",
+        "data"
+      ],
+      "sites": "all 49 vertices [[x,y],...] of C7 strong C7 in effect-axis order",
+      "tolerances": "hermitian/PSD 1e-9, completeness Frobenius 1e-9, Gram 1e-12, orthogonality Frobenius 1e-12, trace 1e-9"
+    }
+  },
+  "tool": "verify_lower_and_quantum.py",
+  "version": "1.1.0",
+  "witness_format": {
+    "continuous_torus": {
+      "claimed_M": "int >=1 == len(points)",
+      "d": "int 1..16",
+      "points": "list of claimed_M lists of d coordinate strings 'p'/'p/q' or JSON ints; each 0 <= x < 7/2; exact Fraction certification; floats/bools rejected",
+      "required": [
+        "witness_id",
+        "kind",
+        "d",
+        "claimed_M",
+        "points",
+        "source"
+      ],
+      "source": "{pod, agent, method} non-empty strings; optional notes must be a string"
+    },
+    "discrete_z7": {
+      "claimed_M": "int >=1 == len(points)",
+      "d": "int 1..16",
+      "methods": [
+        "bigint coordinate-value bitmask over point indices",
+        "direct cyclic Chebyshev L_infinity pairwise check"
+      ],
+      "points": "list of claimed_M lists of d JSON integers in [0,6] (bool/float/str rejected)",
+      "required": [
+        "witness_id",
+        "kind",
+        "d",
+        "claimed_M",
+        "points",
+        "source"
+      ],
+      "source": "{pod, agent, method} non-empty strings; optional notes must be a string"
+    }
+  }
+}

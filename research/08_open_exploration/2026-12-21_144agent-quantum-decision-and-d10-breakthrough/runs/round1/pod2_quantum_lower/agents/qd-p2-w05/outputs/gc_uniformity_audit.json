@@ -1,0 +1,70 @@
+{
+  "agent": "qd-p2-w05",
+  "purpose": "confirm prior/fresh Gc r16/r25/r36 seeds are genuinely non-uniform (unlike Gu/gns_norm/uniform leads)",
+  "source": "read-only w01 canonical arrays, audited by qd-p2-w05 with PRIOR common/c7sq.verify_ensemble",
+  "w01_canonical_gc": {
+    "r16": {
+      "file": "agents/qd-p2-w01/outputs/canonical/gns_gc_d4_r16.npz",
+      "residual_metric": 3.263580081073688e-05,
+      "sum_residual": 5.551115123125783e-17,
+      "rho_min_eig": 0.0188,
+      "rho_full_rank": true,
+      "uniform_rel_diff_min_med_max": [
+        0.874,
+        0.926,
+        1.013
+      ],
+      "beta_pair_rel_spread_med_max": [
+        0.953,
+        1.097
+      ]
+    },
+    "r25": {
+      "file": "agents/qd-p2-w01/outputs/canonical/gns_gc_d5_r25.npz",
+      "residual_metric": 1.6761291522817453e-05,
+      "sum_residual": 4.163336342344337e-17,
+      "rho_min_eig": 0.012,
+      "rho_full_rank": true,
+      "uniform_rel_diff_min_med_max": [
+        1.052,
+        1.084,
+        1.096
+      ],
+      "beta_pair_rel_spread_med_max": [
+        1.02,
+        1.211
+      ]
+    },
+    "r36": {
+      "file": "agents/qd-p2-w01/outputs/canonical/gns_gc_d6_r36.npz",
+      "residual_metric": 1.1743091597754527e-05,
+      "sum_residual": 5.127040007824046e-10,
+      "rho_min_eig": 0.00831,
+      "rho_full_rank": true,
+      "uniform_rel_diff_min_med_max": [
+        0.93,
+        1.032,
+        1.378
+      ],
+      "beta_pair_rel_spread_med_max": [
+        1.043,
+        1.342
+      ]
+    }
+  },
+  "w02_init_projected_gc": {
+    "source": "agents/qd-p2-w02/outputs/init_states.json",
+    "r16_mc": 3.263580081073646e-05,
+    "r25_mc": 1.6753630059792236e-05,
+    "r36_mc": 1.1738032977696715e-05
+  },
+  "w02_rlbfgs_improved_quantum_lower_leads": {
+    "source": "agents/qd-p2-w02/outputs/runs/rlbfgs_d{4,5,6}.json and outputs/best/rlbfgs_d4_best_arrays.npz",
+    "r16_best_saved_mc": 6.50770528804529e-06,
+    "r16_best_saved_note": "AUDIT: saved d4 best arrays are uniform to 6.5e-8 relative and rho eig min/max=0.0624999997; mc equals rank-16 uniform floor 1/(16^1.5*2401)=6.507705e-6. So the d4 polished result collapsed to the uniform artifact; NOT a nontrivial lead.",
+    "r25_current_history_mc": 4.064352422178169e-06,
+    "r36_current_history_mc": 2.2852269113025183e-06,
+    "r25_r36_note": "JSON current/history mc at wrap-up read; no best_saved npz existed yet and runs had no stop_reason/verify_best. Treat as provisional Gc-line residuals, still ~4e-6/2.3e-6 >> 1e-12, not codes, not certified."
+  },
+  "conclusion": "Gc r16/r25/r36 raw seeds are genuinely non-uniform (full-rank rho, uniform-distance ~0.9-1.4, beta spread ~1.0). Gu/gns_norm/polished_d4/d5/d6 are uniform artifacts. No residual <1e-12 anywhere; w02 r16 saved polish is also uniform-floor."
+}

@@ -1,0 +1,54 @@
+{
+  "agent": "qd-p4-w08",
+  "summary": "Pre-fix exported VQ rows were +R_k=+svec(K_V(x)) while old 22 rows use A=-R; conic b-Ax then gave -K_V(x) (reversed cone). Pod1 re-exported at 11:23 UTC with VQ rows negated; verified block0 == -R0 exactly (maxdiff 0).",
+  "pre_fix_evidence": {
+    "disk_export_was_modified_by_pod1_after_our_audit": true,
+    "pre_fix_check": "VQ block0 rows == +R0 round1 (maxdiff 0)",
+    "old_SCS_x_exported_blocks_b_minus_Ax_min_eig": {
+      "old_blocks_min_eig_approx": -5.3e-05,
+      "vq_blocks_as_exported_min_eig": -2.67374339009893,
+      "vq_blocks_intended_Rx_min_eig": -0.042622297525739775
+    },
+    "old_SCS_x_from": "round1/pod1_quantum_upper/agents/qd-pod1/outputs/scs_probe_x.npz (reduced 4378)",
+    "vq_blocks_at_old_SCS_x_from_round1_build": "min eig -0.042622297525739636 (round1 vq_build3.log; same as 1080x1080 direct)"
+  },
+  "post_fix_evidence": {
+    "re_export_time_utc": "2026-12-21 11:23 UTC (file mtimes 11:22:49-11:23:18 local)",
+    "block0_vs_minus_R0_maxdiff": 0.0,
+    "sha256_prefixes": {
+      "full_rowmajor": "51caee1a03049087",
+      "full_colmajor": "cd68fa434fcf1784",
+      "red_colmajor": "5fcc30dcbfdb02d1"
+    },
+    "note": "hash prefixes recorded by qd-p4-w08; full manifest is VQ_MODEL_SHA256.json in pod1 dir"
+  },
+  "our_reduced_model_builder": {
+    "file": "outputs/vq_model.npz (built from pre-fix export with VQ rows negated in solve script; equivalent corrected cone)",
+    "n_reduced": 4208,
+    "n_aug_eq_rows": 746,
+    "aug_eq_on_reduced_max_abs": 8.0,
+    "comment": "pod1 4208-var T eliminates all 793 eqs exactly; our independent exact-rational nullspace of the 746-row Aaug has 4211 free vars (outputs/Aaug_nullspace_S.npz, nnz 16962) - cross-check only."
+  },
+  "solve_status": {
+    "corrected_sign_run": "scripts/solve_clarabel.py --sign correct --prescale none --equil 1 --time-limit 30 --max-iter 5 --tag probe_correct_30s",
+    "log": "outputs/clarabel_probe_correct_30s.log",
+    "external_kill_after_s": 150,
+    "clarabel_setup_completed": true,
+    "chordal_decomposition_after_merge": {
+      "initial": 32,
+      "decomposable": 27,
+      "after_decomposition": 105,
+      "after_merges": 88
+    },
+    "clarabel_reported_variables": 9381,
+    "constraints": 34489,
+    "nnz_A": 6821868,
+    "iterations_completed": 0,
+    "status": "no status returned; externally killed after 150 s wall with zero IPM iterations logged",
+    "p": null,
+    "residuals": null,
+    "PSD_eigs_solution": null,
+    "certified": false,
+    "diagnostic_only": true
+  }
+}

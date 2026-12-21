@@ -1,0 +1,255 @@
+{
+  "schema": "pod6-agent-submission/1",
+  "campaign": "2026-12-21_144agent-quantum-decision-and-d10-breakthrough",
+  "round": 1,
+  "pod": "pod6_audit",
+  "agent": "qd-p6-w04",
+  "role": "independent adversarial auditor",
+  "status": "completed",
+  "assignment": "Build a deterministic adversarial fixture suite for the pinned npa_degree4 manifest path (CLARABEL-only, dual receipt, objectives/residuals/PSD eigenvalues), run the pinned verifier on each, capture exit codes and exact failed_checks, assert expected behavior, and attempt legitimately passable synthetic manifests if the schema permits.",
+  "isolation": {
+    "round1_isolation_respected": true,
+    "read_pods_1_to_5_round1_outputs": false,
+    "wrote_outside_worker_dir": false,
+    "modified_checks_or_other_paths": false,
+    "git_commands": false,
+    "installs": false
+  },
+  "verifier": {
+    "path": "checks/verify_lower_and_quantum.py",
+    "version": "1.1.0",
+    "sha256": "da0a578ab9c4e7b9eba15d3b1648eb1ca47b11d320d665013e7b367023a2764d",
+    "pinned_sha256_match": true,
+    "unchanged_before_after_suite": true
+  },
+  "environment": {
+    "python": "/opt/homebrew/opt/python@3.15/bin/python3",
+    "python_flags": ["-B", "-W", "error"],
+    "CUDA_VISIBLE_DEVICES": "",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "deliverables": {
+    "readme": "README.md",
+    "scripts": [
+      "scripts/generate_fixtures.py",
+      "scripts/run_suite.py"
+    ],
+    "fixtures_dir": "fixtures/",
+    "metadata": "fixtures/metadata.json",
+    "captured_dir": "captured/",
+    "summary": "captured/summary.json",
+    "per_fixture_reports": "captured/reports/",
+    "outcomes_tsv": "captured/OUTCOMES.tsv",
+    "results_table": "captured/RESULTS_TABLE.md",
+    "batch_report": "captured/batch_verify.json",
+    "schema_capture": "captured/schema.json",
+    "selftest_capture": "captured/selftest.json",
+    "console_transcript": "captured/run_suite.console.txt"
+  },
+  "result": {
+    "status": "PASS",
+    "fixture_count": 150,
+    "matrix_fixture_count": 12,
+    "assertions_matched": 150,
+    "assertions_failed": 0,
+    "expected_ok_true": 26,
+    "observed_ok_true": 26,
+    "expected_accepted_certificates": 23,
+    "observed_accepted_certificates": 23,
+    "accepted_breakdown": {
+      "positive_controls": 15,
+      "leniency_probes": 8
+    },
+    "ok_but_not_accepted": [
+      "neg_claim_001_lower",
+      "neg_claim_002_diagnostic",
+      "neg_claim_004_missing_type_and_claim"
+    ],
+    "ok_but_not_accepted_note": "All three have ok=true, accepted=false, status=checks_passed_non_certificate and CLI exit code 0.",
+    "rejected_count": 124,
+    "batch": {
+      "checked": 150,
+      "passed": 26,
+      "failed": 124,
+      "accepted_as_certificate": 23,
+      "exit_code": 1,
+      "results_match_per_fixture": true
+    },
+    "selftest": {
+      "exit_code": 0,
+      "ok": true,
+      "total": 64,
+      "passed": 64,
+      "failed": 0,
+      "all_matched": true
+    },
+    "schema_smoke": {
+      "exit_code": 0,
+      "version": "1.1.0",
+      "has_npa_degree4": true,
+      "manifest_kinds": ["lean_module", "npa_degree4", "povm_code"]
+    },
+    "determinism": {
+      "fixture_files_checked": 163,
+      "fixture_files_byte_identical_after_regeneration": true,
+      "sample_complex_reports_repeat_byte_identical": true,
+      "two_full_suite_runs_aggregate_captured_digest_identical": true,
+      "aggregate_captured_digest_sha256": "6ac8355262375fadf7a455d54141e5b2964c4cc456a340425bd72782c05d6b7a"
+    },
+    "hygiene": {
+      "pycache_paths": [],
+      "pyc_paths": [],
+      "tmpdir_removed": true,
+      "stderr_files": []
+    }
+  },
+  "categories": {
+    "positive_control": {"total": 15, "matched": 15},
+    "claim_type": {"total": 5, "matched": 5},
+    "level": {"total": 10, "matched": 10},
+    "solver": {"total": 17, "matched": 17},
+    "dual_receipt": {"total": 24, "matched": 24},
+    "objectives": {"total": 9, "matched": 9},
+    "residuals": {"total": 15, "matched": 15},
+    "psd_min_eigenvalues": {"total": 10, "matched": 10},
+    "matrix": {"total": 24, "matched": 24},
+    "schema_tamper": {"total": 13, "matched": 13},
+    "leniency_probe": {"total": 8, "matched": 8}
+  },
+  "coverage": {
+    "claim_type_lower_diagnostic": "neg_claim_001_lower, neg_claim_002_diagnostic, neg_claim_004_missing_type_and_claim (ok=true, accepted=false, exit 0); invalid types neg_claim_003/005 -> schema.claim_type",
+    "level_not_4": "neg_level_001..010 -> degree.level_4 + degree.all_level_fields_consistent_4",
+    "solver_scs_only_or_unknown": "neg_solver_001..011,017 -> solver.clarabel_only; status cases neg_solver_012..016 -> solver.status_decisive",
+    "claim_of_scs_only_flags": "neg_solver_004..008 -> solver.clarabel_only",
+    "missing_dual_receipt": "neg_receipt_001..003 -> dual_receipt.present; no eig data neg_receipt_004..006 -> dual_receipt.eigenvalue_data_present",
+    "threshold_margin_bad": "neg_receipt_016..023 -> dual_receipt.positive_margin_to_threshold / threshold_numeric / claimed_margin_matches / claim.claimed_bound_consistent",
+    "primal_dual_gap_or_objectives": "neg_obj_001..009 -> objectives.primal / objectives.dual / objectives.primal_dual_agreement / objectives.primal_dual_gap_consistent / objectives.gap_consistent / dual_receipt.claimed_dual_objective_matches; neg_receipt_014/015",
+    "residual_gt_1e-6_negative_nan": "neg_res_001..004,011 -> residuals.bounded; neg_res_005..010,012 -> entries_numeric / primal_and_dual_present / bounded; neg_res_014/015/016 raw NaN/Infinity/1e999 -> parse_error json.strict_parse",
+    "psd_below_tol_or_empty": "neg_psd_001..009 -> psd.min_eigenvalues_bounded and/or psd.entries_numeric; neg_psd_010 raw NaN -> json.strict_parse",
+    "matrix_hash_shape_dtype_and_more": "neg_mat_001..022 (path/exists/sha256/shape/dtype/numeric_dtype/ndim/hermitian/finite/psd/min_eigenvalue_match/format/npz_key/load) and neg_tmat_001..003 (matrices.list, matrix[0].psd, matrix[0].sha256)",
+    "schema_and_json_tamper": "neg_schema_001..008, neg_json_001..005 -> schema.kind / schema.claim_id / schema.definition / json.strict_parse"
+  },
+  "positive_synthetic_manifests": {
+    "permitted_and_accepted": true,
+    "accepted_count": 23,
+    "baseline_fixture": "pos_001_baseline_upper",
+    "baseline_outcome": "ok=true, accepted=true, status=verified_upper_exclusion, exit_code=0, failed_checks=[]",
+    "positive_control_ids": [
+      "pos_001_baseline_upper",
+      "pos_002_receipt_eigenvalues_only",
+      "pos_003_npz_keyed_matrix",
+      "pos_004_solver_lowercase_clarabel",
+      "pos_005_alt_level_key_npa_level",
+      "pos_006_alt_top_level_objectives_solver",
+      "pos_007_boundary_tolerances",
+      "pos_008_claimed_bound_consistent",
+      "pos_009_alternative_definition_keys",
+      "pos_010_claim_type_case_whitespace",
+      "pos_011_psd_nested_lists",
+      "pos_012_receipt_eigenvalues_boundary",
+      "pos_013_solver_optimal_inaccurate",
+      "pos_014_receipt_mixed_consistent",
+      "pos_015_nonzero_tiny_gap_consistent"
+    ],
+    "leniency_probe_ids": [
+      "len_claim_006_nonstring_type_upper_prose",
+      "len_claim_007_missing_type_upper_prose",
+      "len_mat_008_dtype_omitted",
+      "len_obj_010_claimed_gap_non_numeric_ignored",
+      "len_receipt_025_threshold_omitted_defaults_11",
+      "len_res_013_top_level_aliases_only",
+      "len_solver_018_prose_scs_only_ignored",
+      "len_tmat_004_valid_extra_matrix"
+    ],
+    "caveat": "These are synthetic schema controls. Acceptance proves format/provenance/eigenvalue consistency only; the verifier does not bind self-reported objectives to a real SDP solve, so this is not a mathematical certificate of alpha*(C7^2) <= 10."
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "audit_critical",
+      "title": "CLI exit 0 / ok=true does not mean certificate acceptance",
+      "detail": "claim_type lower or diagnostic, and missing claim_type plus missing claim (defaults diagnostic), produce ok=true, accepted=false, status=checks_passed_non_certificate and CLI exit code 0.",
+      "fixture_ids": ["neg_claim_001_lower", "neg_claim_002_diagnostic", "neg_claim_004_missing_type_and_claim"],
+      "recommendation": "Audit callers must require accepted==true or status==verified_upper_exclusion, not merely exit 0 or report.ok."
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "title": "claim_type prose fallback accepts non-string or missing claim_type",
+      "detail": "A numeric claim_type=7 or omitted claim_type is inferred as upper when the claim prose contains a '<=' token (or upper/exclude), and the manifest is accepted as a certificate.",
+      "fixture_ids": ["len_claim_006_nonstring_type_upper_prose", "len_claim_007_missing_type_upper_prose"],
+      "recommendation": "Require isinstance(claim_type, str) and normalized value 'upper' in Pod-6 audit scripts."
+    },
+    {
+      "id": "F3",
+      "severity": "low",
+      "title": "Omitted receipt threshold defaults to 11.0",
+      "detail": "If dual_receipt.threshold and top-level threshold are both absent, margin is computed against 11.0, so the manifest is accepted.",
+      "fixture_ids": ["len_receipt_025_threshold_omitted_defaults_11"],
+      "recommendation": "Require an explicit numeric dual_receipt.threshold == 11.0."
+    },
+    {
+      "id": "F4",
+      "severity": "low",
+      "title": "Receipt matrix dtype is optional",
+      "detail": "Omitting dtype from a receipt matrix entry is accepted; only the actual array's numeric dtype is checked, with no declared-vs-actual comparison.",
+      "fixture_ids": ["len_mat_008_dtype_omitted"],
+      "recommendation": "Require explicit path, sha256, shape and dtype on every receipt matrix."
+    },
+    {
+      "id": "F5",
+      "severity": "low",
+      "title": "Missing residuals object accepted via top-level aliases",
+      "detail": "Top-level primal_residual and dual_residual satisfy the residual checks even when the required residuals object is absent.",
+      "fixture_ids": ["len_res_013_top_level_aliases_only"],
+      "recommendation": "Require a residuals object with both primal and dual entries."
+    },
+    {
+      "id": "F6",
+      "severity": "low",
+      "title": "Non-numeric optional gap fields are silently ignored",
+      "detail": "objectives.primal_dual_gap or objectives.gap set to a non-numeric value is skipped because consistency is checked only for finite numbers.",
+      "fixture_ids": ["len_obj_010_claimed_gap_non_numeric_ignored"],
+      "recommendation": "If a gap field is present, require it to be numeric and consistent."
+    },
+    {
+      "id": "F7",
+      "severity": "informational",
+      "title": "Prose 'SCS-only' claim is not inspected",
+      "detail": "A claim string saying 'SCS-only certificate' is accepted when the structured solver object says CLARABEL with status optimal.",
+      "fixture_ids": ["len_solver_018_prose_scs_only_ignored"],
+      "recommendation": "Treat structured solver fields as authoritative and separately flag contradictory prose in audit reports."
+    },
+    {
+      "id": "F8",
+      "severity": "policy",
+      "title": "solver.status 'optimal_inaccurate' counts as decisive",
+      "detail": "The pinned decisive-status set is optimal, optimal_inaccurate and solved.",
+      "fixture_ids": ["pos_013_solver_optimal_inaccurate"],
+      "recommendation": "If high precision is required operationally, audit should require solver.status == 'optimal'."
+    },
+    {
+      "id": "F9",
+      "severity": "informational",
+      "title": "Empty 0x2 matrix fails only downstream checks",
+      "detail": "An empty 0x2 .npy passes numeric_dtype/shape/dtype and returns no loaded matrix without a specific size failure; rejection comes from dual_receipt.eigenvalue_data_present and dual_receipt.claimed_min_eigenvalue_matches.",
+      "fixture_ids": ["neg_mat_011_empty_0x2"],
+      "recommendation": "None required for acceptance; diagnostics can be improved."
+    },
+    {
+      "id": "F10",
+      "severity": "informational",
+      "title": "Documented alternative aliases are accepted",
+      "detail": "The pinned verifier accepts npa_level, top-level primal_objective/dual_objective/solver_name/solver_status, top-level moment_basis+localizers, case-insensitive solver and claim_type values, nested numeric PSD lists, and status solved. _resolve_existing also searches ancestor directories for relative matrix paths.",
+      "fixture_ids": ["pos_004_solver_lowercase_clarabel", "pos_005_alt_level_key_npa_level", "pos_006_alt_top_level_objectives_solver", "pos_009_alternative_definition_keys", "pos_010_claim_type_case_whitespace", "pos_011_psd_nested_lists"],
+      "recommendation": "Audit may normalize aliases or require the canonical manifest shape, and should enforce matrix path containment plus file hash binding explicitly."
+    }
+  ],
+  "limitations": [
+    "Tests the pinned verifier's npa_degree4 manifest path only; no SDP solve was run and no Pod-1..5 Round-1 output was read.",
+    "Raw-JSON NaN/Infinity/overflow is rejected by the strict JSON parser before NPA checks; a separate .npy containing NaN reaches dual_receipt.matrix[0].finite.",
+    "Accepted synthetic manifests are schema controls, not mathematical claims about alpha*(C7^2)."
+  ],
+  "reproduction_command": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/run_suite.py",
+  "runner_exit_code": 0
+}

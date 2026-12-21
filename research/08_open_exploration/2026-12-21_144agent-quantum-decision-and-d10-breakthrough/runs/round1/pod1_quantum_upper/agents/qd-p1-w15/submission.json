@@ -1,0 +1,141 @@
+{
+ "agent": "qd-p1-w15",
+ "pod": "pod1_quantum_upper",
+ "seat": 15,
+ "tree": "tree-a7e8c2de89848c9d",
+ "task": "task-35 / QD Pod 1",
+ "assignment": "Exact rational PSD witness/factorization specialist: exact LDL^T / integer-preserving Cholesky with boundary + shift handling, independent exact cross-check (Sturm / rational Gershgorin), synthetic + candidate dual block tests.",
+ "claim": "Exact rational PSD toolkit implemented and self-tested: fraction-free Bareiss LDL^T with exact negative-pivot and zero-pivot-nonzero-row witnesses, singular-PSD zero-row boundary handling, exact sum-of-squares factorization, exact rational diagonal shift, independent Fraction LDL^T / Sturm charpoly / rational generalized Gershgorin cross-checks, and Pod-6 psd_factors encodings. Selftest 47/47 PASS including exhaustive 2x2 (27) and 3x3 (729) {-1,0,1} sweeps and live acceptance by checks/verify_rational_farkas.py. NO valid exact dual Y>=0 for the m=11 K-lift was available; no exact factorization was certified and alpha*(C7^2)<=10 is NOT claimed.",
+ "status": "tooling_verified_no_dual_certificate",
+ "scripts": [
+  "scripts/exact_psd.py"
+ ],
+ "outputs": [
+  "outputs/exact_psd_selftest.json"
+ ],
+ "files": [
+  "README.md",
+  "submission.json",
+  "scripts/exact_psd.py",
+  "outputs/exact_psd_selftest.json"
+ ],
+ "selftest": {
+  "all_passed": true,
+  "total_cases": 47,
+  "passed": 47,
+  "failed": 0,
+  "wall_under_2min": true,
+  "groups": {
+   "fixtures": {
+    "total": 17,
+    "passed": 17
+   },
+   "exhaustive": {
+    "total": 2,
+    "passed": 2
+   },
+   "randomized": {
+    "total": 2,
+    "passed": 2
+   },
+   "boundary": {
+    "total": 3,
+    "passed": 3
+   },
+   "shift": {
+    "total": 2,
+    "passed": 2
+   },
+   "gershgorin": {
+    "total": 3,
+    "passed": 3
+   },
+   "float_rationalization": {
+    "total": 2,
+    "passed": 2
+   },
+   "benchmark": {
+    "total": 15,
+    "passed": 15
+   },
+   "pod6_integration": {
+    "total": 1,
+    "passed": 1
+   }
+  },
+  "exhaustive_checks": "all symmetric 2x2 (3^3=27) and 3x3 (3^6=729) {-1,0,1} matrices: Bareiss LDL^T = Fraction LDL^T = Sturm = Sylvester principal-minor criterion",
+  "randomized_checks": "60 random PSD/singular/indefinite integer matrices (LDL vs Fraction vs Sturm, factorization identity, negative witness) and 25 rational-denominator PSD matrices: all agree",
+  "pod6_integration": "checks/verify_rational_farkas.py --manifest returned exit 0 and ok=true for both {L,D} and {weights,vectors} psd_factors encodings in synthetic manifest (both accepted)"
+ },
+ "benchmarks": {
+  "dense_integer_PD_41bit_entry_bareiss_ldlt_s": {
+   "8": 0.0003,
+   "16": 0.057,
+   "24": 0.15,
+   "32": 0.136,
+   "48": 0.517,
+   "64": 1.407
+  },
+  "dense_rational_PD_denom_2pow32_bareiss_ldlt_s": {
+   "16": 0.013,
+   "32": 0.083,
+   "48": 0.56
+  },
+  "verify_factorization_s": {
+   "16": 0.02,
+   "32": 0.366,
+   "48": 0.921
+  },
+  "sturm_psd_s": {
+   "4": 0.0007,
+   "8": 0.055,
+   "12": 0.206
+  },
+  "honest_scale_note": "Fast final selftest (kept <2 min) covers n<=64 integer / n<=48 rational blocks. Algorithm is O(n^3) big-integer operations; exact at any size; cost grows with bit length. Not benchmarked at n~100-300 in the saved run."
+ },
+ "exact_methods": [
+  "primary: fraction-free integer-preserving Bareiss symmetric LDL^T, exact Sylvester division, negative/2x2-breakdown witnesses, zero-row singular boundary pivots, exact L diag(D) L^T factorization, static diagonal_desc symmetric permutation",
+  "reference: direct Fraction LDL^T (independent code path)",
+  "independent exact: Faddeev-LeVerrier characteristic polynomial + Sturm sequence negative-eigenvalue count (small blocks)",
+  "independent exact sufficient: rational generalized Gershgorin diagonal-dominance with rational weights",
+  "independent verification: exact O(n^3) identity check M+shift*I = L diag(D) L^T with D>=0 and quadratic_form_exact(M,v)"
+ ],
+ "candidate_block_status": {
+  "w09_outputs_at_finalize": [
+   "scripts/certify_dual.py",
+   "outputs/pipeline_selftest.json",
+   "outputs/audit_prior_w04.json"
+  ],
+  "w07_outputs_at_finalize": [
+   "scripts/*.py",
+   "outputs/clean_model_receipt.json",
+   "outputs/identity_counts_*.json",
+   "outputs/zero_cols_tmp.npy"
+  ],
+  "live_m11_dual_blocks_available": false,
+  "only_dual_like_block_tested": "prior Round-2 hand fixture Z=(1/20)[[13,-10,-3],[-10,12,-2],[-3,-2,5]] (PSD, rank 2, one zero pivot; exact factorization verified)"
+ },
+ "pod_outcome_context": {
+  "source": "lead report + ../qd-pod1/outputs/{scs_probe,scs_aug_probe,homog_feas_probe,scs_candidate_raw_check}.json",
+  "scs_probe": {
+   "p": 0.020405447160986193,
+   "min_psd_eig": -5.305954199673006e-05,
+   "status": "solved (inaccurate - reached time_limit_secs)"
+  },
+  "scs_aug_probe": {
+   "p": 0.020407797316860394,
+   "min_psd_eig": -6.0253954618970414e-05,
+   "status": "solved (inaccurate - reached time_limit_secs)"
+  },
+  "homog_feas_probe": {
+   "p": 0.9999999927289585,
+   "min_psd_eig": -0.000634326393146668,
+   "status": "solved"
+  },
+  "interpretation": "SCS primal iterates appear near-feasible around p~1/49 but have negative minimum PSD eigenvalues; no valid exact dual Y>=0 with nondeclining inequality multipliers and exact stationarity, and no Farkas exclusion with D<=0 was obtained. Hence no exact dual block exists to factorize."
+ },
+ "no_claim": "alpha*(C7^2)<=10 is NOT claimed. No exact dual certificate was produced. No new lower-bound record. No corridor movement.",
+ "falsifier": "Self-test fails if ldlt_psd, ldlt_psd_fraction, sturm_psd or Sylvester principal-minor criterion disagree on any of the 27+729 exhaustive matrices or the 85 randomized/rational matrices; or if verify_factorization rejects a returned factorization; or if checks/verify_rational_farkas.py rejects the exported psd_factors encodings. All checks pass in outputs/exact_psd_selftest.json. An exact PSD verdict for a supplied matrix is falsified by giving D>=0,L with M+shift I != L D L^T or a negative quadratic form for a 'PSD' verdict.",
+ "closed_bucket_check": "No closed classical upper-bound bucket (1-37) re-proposed; this is exact certificate infrastructure for the open Pod-1 degree-4 quantum relaxation. No SCS-only claim, no float-only verdict, no corridor movement.",
+ "reproduce": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/exact_psd.py selftest --out outputs/exact_psd_selftest.json"
+}

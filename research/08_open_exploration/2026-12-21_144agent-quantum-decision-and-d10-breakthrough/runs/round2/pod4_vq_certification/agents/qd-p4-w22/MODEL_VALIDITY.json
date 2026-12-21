@@ -1,0 +1,1105 @@
+{
+ "schema": "pod4-model-validity-v1",
+ "agent": "qd-p4-w22",
+ "pod": "pod4_vq_certification",
+ "round": 2,
+ "task": "task-44",
+ "assignment": "Consolidated MODEL_VALIDITY report for the V_Q-strengthened degree-4 model: exact definitions, operator inequality checks, svec convention, dimension/block/hash tables, verified vs unverified, invalidity risks.",
+ "generated_utc_date": "2026-12-21",
+ "verdict": {
+  "one_line": "Intended K_V Gram localizer is mathematically valid; the initial Pod1 Round-2 export (16:11:21Z) had a critical +R sign error (enforced K_V<=0) and was invalid; Pod1 re-exported corrected (-R) model at 16:23:35Z, independently re-verified here (12/12 checks pass). Corrected model is structurally valid K_V>=0; its sufficiency for excluding m=11 is OPEN, no certificate exists.",
+  "initial_export_status": "INVALID sign for VQ rows (A=+R -> slack -R x -> K_V<=0); superseded hashes: {\"VQ_full_Apsd_rowmajor.npz\": {\"bytes\": 11227318, \"sha256\": \"d31132f791d3101dbbfba4adc0bfdac9b7f3ad6aa9b9f8b46ff4b5f5680e3c91\"}, \"VQ_full_Apsd_colmajor.npz\": {\"bytes\": 11058145, \"sha256\": \"e856cdd38446367310716cc958ee5c7b9d297ace04a592969829fb47770d9503\"}, \"VQ_red4208_Apsd_rowmajor.npz\": {\"bytes\": 17016014, \"sha256\": \"df0cd59a371cf00860d817855390ecc156f3c7b82d463d0f2e11eb2d1a26dd02\"}, \"VQ_red4208_Apsd_colmajor.npz\": {\"bytes\": 16967246, \"sha256\": \"ff7e1246e4cb156cfa6d16636a618556e021df5cb2d73b260756ea071cce69bb\"}}",
+  "current_export_status": "CORRECTED/VALID sign for VQ rows (A=-Rstack; diff nnz 0), old rows unchanged; manifest sha256 ab7f1a54f797dcd96af02f43ed2bf7fe09cd1e85b15e454edf5022014ebe7b8a (bytes 3865), interface sha256 6b2f83ff697a5f9ee0372bd6035da4db4939bec3808d5685687b9d1c917470ef (bytes 12201).",
+  "certificate_status": "NONE. No exact rational/interval Farkas or primal certificate; no CLARABEL/high-precision solution. Corrected-sign SCS diagnostic only (inaccurate/time-limited; p~0.02041, PSD slack min eig -9.67e-5, ineq viol 0.0204).",
+  "alpha_star_bracket": "10 <= alpha*(C7^2) <= 11 (unchanged); no alpha*<=10 claim."
+ },
+ "exact_definitions": {
+  "graph_protocol": "G=C7 boxtimes C7 on Z7^2, 49 vertices; u~=v iff cyclic L_infty distance <=1. m=11 messages. H>=0, Tr H=1; A_i^u>=0; sum_u A_i^u=H for each i; A_i^u A_j^v=0 for i!=j and u~=v. tau(X)=Tr(X)/d, tau(1)=1, tau(H)=1/d, p=tau(A_i^u)=1/(49d).",
+  "word_space": "W = span{1} union {A_{j,x}: j in [m], x in Z7^2}; dim W = 1+49m = 540 at m=11.",
+  "localizer": "L_{XY}[w,w'] = tau(w^dagger X Y w'); for X=Y=P>=0 it is the Gram matrix of {P^{1/2} w} in <U,V>=tau(U^dagger V), hence PSD.",
+  "clique_Q0": "Q0={(0,0),(0,1),(1,0),(1,1)}; B_i(Q0)=sum_{u in Q0} A_i^u (clique operator); V_Q=sum_{i=0}^{m-1} B_i(Q0); R_Q=H-V_Q.",
+  "prior_K_i": "K_i(Q0)=[[L_{H^2}, L_{H B_i}],[L_{B_i H}, L_{B_i^2}]] >= 0; equivalently L_{(cH+dB_i)^2}>=0 for all real c,d.",
+  "new_K_V": "K_V = [[L_{H^2}, L_{H V_Q}],[L_{V_Q H}, L_{V_Q^2}]] >= 0; equivalently L_{(cH+dV_Q)^2}>=0 for all real c,d. Covers L_{V_Q^2} (bottom-right block) and L_{(H-V_Q)^2}=[I,-I]K_V[I;-I]^T (compression).",
+  "not_implied_by_K_i": "Summing K_i gives [[m L_{H^2}, L_{H V_Q}],[L_{V_Q H}, sum_i L_{B_i^2}]]>=0 with V_Q^2=sum_i B_i^2 (B_iB_j=0, i!=j, since every pair in Q0 is confusable). Its Schur complement gives only L_{V_Q^2} >= (1/m)L_{H V_Q}^* L_{H^2}^{-1} L_{H V_Q}; K_V gives the m-times stronger L_{V_Q^2} >= L_{H V_Q}^* L_{H^2}^{-1} L_{H V_Q}. So K_V is a strictly stronger valid constraint.",
+  "valid_but_weaker_others": "L_{(H-V_Q)^2} and L_{V_Q^2} are compressions of K_V and add nothing once K_V is imposed.",
+  "invalid_not_imposed": "V_Q<=H / R_Q>=0 / L_{R_Q}>=0 is FALSE for non-uniform H; explicit m=2,d=2 protocol counterexample (w12/w20): H=[[1,1/2],[1/2,1]]/2 (Tr=1), A_1(Q0)=diag(3/8,0)+? scaled so V_Q=diag(3/8,3/8), R_Q has negative eigenvalue -1/8; K_V remains PSD (min eig ~ -1.8e-16), L_{R_Q} min eig -0.04565. Only Tr V_Q <= Tr H survives.",
+  "semantics_of_exclusion": "Exclusion of m=11 iff homogeneous cone C cap {p=1}=empty (or exact dual D<=0; because x=0 is feasible in raw affine form, the only possible exclusion is D=0). Raw x=0 is always feasible; naive p=1 raw is unsound. SCS max-p p>0 or small p is not a proof."
+ },
+ "operator_inequality_checks": {
+  "proof": "For genuine protocol, H and V_Q are Hermitian. For real c,d, P=cH+dV_Q is Hermitian, so P^2>=0; L_{P^2}[w,w']=tau(w^dagger P^2 w') is the Gram matrix of {P w} in the Hilbert-Schmidt inner product <U,V>=tau(U^dagger V), hence PSD. [c,d] K_V [c,d]^T = L_{(cH+dV_Q)^2}; all real (c,d) give K_V PSD. This is valid even though V_Q<=H is false.",
+  "independent_numeric": {
+   "m2_d2_counterexample": {
+    "K_V_min_eig": -1.77e-16,
+    "K_V_max_eig": 1.3242466179783885,
+    "K_V_trace": 1.5439453125,
+    "K_0_message0_min_eig": -1.994e-16,
+    "V_Q_le_H": false,
+    "R_Q_min_eig": -0.125,
+    "L_RQ_min_eig": -0.04564698658602676,
+    "L_RQ2_compression_min_eig": -2.786e-17
+   },
+   "classical_m10_d1": {
+    "K_V_min_eig": -1.16e-14,
+    "K_V_max_eig": 22.0,
+    "K_V_trace": 22.0,
+    "V_Q_scalar": 1
+   },
+   "m1_uniform_povm": {
+    "K_V_min_eig": -1.22e-16,
+    "K_V_max_eig": 2.0544161021343146
+   },
+   "source": "qd-p4-w12/out/operator_validity.json; qd-p4-w20/outputs/model_validity_checks.json"
+  },
+  "exported_block_checks": {
+   "VQ_at_weak_scs_candidate": {
+    "VQ:A1_triv": {
+     "min_eig": -0.042622297525739775,
+     "max_eig": 2.67374339009893
+    },
+    "VQ:A1_std": {
+     "min_eig": 0.007414197250899232,
+     "max_eig": 0.8222073850205052
+    },
+    "VQ:A2_triv": {
+     "min_eig": -0.009240043531082003,
+     "max_eig": 0.09186861027238508
+    },
+    "VQ:A2_std": {
+     "min_eig": 0.002806984529018634,
+     "max_eig": 0.09186861085964788
+    },
+    "VQ:B1_triv": {
+     "min_eig": -0.0008944199722809908,
+     "max_eig": 0.15634069320710173
+    },
+    "VQ:B1_std": {
+     "min_eig": 0.006530236992704808,
+     "max_eig": 0.1563406932659457
+    },
+    "VQ:B2_triv": {
+     "min_eig": -0.000978097511457296,
+     "max_eig": 0.20811875193503948
+    },
+    "VQ:B2_std": {
+     "min_eig": 0.0018953667500407163,
+     "max_eig": 0.20811875211018915
+    },
+    "VQ:E_triv": {
+     "min_eig": -0.0011953472861845412,
+     "max_eig": 0.2681313828752222
+    },
+    "VQ:E_std": {
+     "min_eig": 0.00416389628211415,
+     "max_eig": 0.26813138296656647
+    }
+   },
+   "union_min_eig_weak": -0.042622297525739775,
+   "reported_round1_build3_match_maxdiff": 1.3877787807814457e-16,
+   "K0_min_eig_weak_reported": -1.6186e-17,
+   "top_left_H2_block_reuse_maxdiff_x1": 6.321579342823038e-19,
+   "top_left_H2_block_reuse_maxdiff_xweak": 6.375681926851229e-09,
+   "complex_hermiticity_maxdiff": 0.0,
+   "note": "VQ block spectra at the pre-VQ weak SCS candidate reproduce round-1 vq_build3.log / vq_blocks_at_scs.json exactly; top-left H^2 block of each VQ block equals matching clique_K block numerically."
+  }
+ },
+ "svec_convention": {
+  "scaling": "upper-triangle, diagonal unscaled, off-diagonal multiplied by sqrt(2); then svec(M)^T svec(N)=Tr(MN).",
+  "complex_realification": "Hermitian nc x nc Z=A+iB -> real symmetric 2nc x 2nc [[A,-B],[B,A]]; nreal=2*nc; e.g. b=21 -> nc=42 -> nreal=84 -> svec rows 84*85/2=3570.",
+  "rowmajor": "i outer, j>=i; SCS 3.4 PSD cone expects this order.",
+  "colmajor": "j outer, i<=j; CLARABEL PSDTriangleConeT expects this order; VQ_svec_col_row_perm.npy: colmajor_row[k]=rowmajor_row[perm[k]].",
+  "conic_form": "A x + s = b, s in K. PSD rows must store A=-R where R x=svec(B(x)), b_psd=constant part. Nonneg rows A_ineq x + s = b_ineq. q=-e_p at index 0.",
+  "verification": "w01 svec convention probe: CLARABEL accepts column-major, SCS row-major; w17 exact Q(sqrt2) 6-fixture audit (all roundtrips exact; wrong order changes matrix for d>=3); this report H3/H10 exact permutation and row/sign checks.",
+  "sign_erratum": {
+   "initial_export_utc": "2026-12-21T16:11:21Z",
+   "bug": "VQ rows 19496:33048 stored A=+R (b_VQ=0) while all other PSD rows store A=-R. Standard slack s=b-Ax=-R x=-svec(K_V(x)) then enforces K_V(x)<=0 (opposite cone).",
+   "detected_by": "qd-p4-w12, qd-p4-w08, qd-pod4 lead (and qd-pod2); independently reproduced here (pre-fix state recorded in w12 audit_export_sign.json and w08 build_vq_model.py comments).",
+   "old_hashes_superseded": {
+    "VQ_full_Apsd_rowmajor.npz": {
+     "bytes": 11227318,
+     "sha256": "d31132f791d3101dbbfba4adc0bfdac9b7f3ad6aa9b9f8b46ff4b5f5680e3c91"
+    },
+    "VQ_full_Apsd_colmajor.npz": {
+     "bytes": 11058145,
+     "sha256": "e856cdd38446367310716cc958ee5c7b9d297ace04a592969829fb47770d9503"
+    },
+    "VQ_red4208_Apsd_rowmajor.npz": {
+     "bytes": 17016014,
+     "sha256": "df0cd59a371cf00860d817855390ecc156f3c7b82d463d0f2e11eb2d1a26dd02"
+    },
+    "VQ_red4208_Apsd_colmajor.npz": {
+     "bytes": 16967246,
+     "sha256": "ff7e1246e4cb156cfa6d16636a618556e021df5cb2d73b260756ea071cce69bb"
+    }
+   },
+   "fixed_export_utc": "2026-12-21T16:23:35Z",
+   "fixed_hashes": {
+    "VQ_full_Apsd_rowmajor.npz": {
+     "sha256": "51caee1a030490871b4ec1fd892a2e4b1ca75a5da9f2a5da871bfb83b199b2ad",
+     "bytes": 11227253
+    },
+    "VQ_full_Apsd_colmajor.npz": {
+     "sha256": "cd68fa434fcf1784c37851f1639b7669a2fb89169cc809c50c2ca7e490db8db9",
+     "bytes": 11058030
+    },
+    "VQ_red4208_Apsd_rowmajor.npz": {
+     "sha256": "3d1a3a2d6ae8e74f4833c522ba806ba8022ca7a0e1ba8a404b7551225a9f8457",
+     "bytes": 17016233
+    },
+    "VQ_red4208_Apsd_colmajor.npz": {
+     "sha256": "5fcc30dcbfdb02d1b7499eee189bfece436b55778ec14cfcc586ec786b7c1724",
+     "bytes": 16967298
+    }
+   },
+   "fixed_check": "current VQ rows = -Rstack exactly (diff nnz 0); old rows = prior w06 Araw (diff nnz 0); interface erratum present; interface table 21/21 match current manifest.",
+   "withdrawn": "Round-1 scs_vq_probe.py stacked +R VQ rows with b=0, hence solved the invalid K_V<=0 model; its p=0.00016974 result is WITHDRAWN and is not evidence for the valid model."
+  }
+ },
+ "dimension_tables": {
+  "variables": {
+   "total": 4957,
+   "blocks": {
+    "old_degree3": [
+     0,
+     391,
+     392,
+     "p,a_d,b_d,real T3(371)"
+    ],
+    "X": [
+     392,
+     411,
+     20
+    ],
+    "E": [
+     412,
+     1874,
+     1463
+    ],
+    "T": [
+     1875,
+     4956,
+     3082
+    ]
+   }
+  },
+  "constraints": {
+   "Aeq793_all": {
+    "shape": [
+     793,
+     4957
+    ],
+    "nnz": 16548,
+    "rank_Q": 749,
+    "composition": "53 old equalities + 552 zero-variable rows + 188 sum-rule rows"
+   },
+   "Aeq749": {
+    "shape": [
+     749,
+     4957
+    ],
+    "nnz": 12864,
+    "rank_Q": 749,
+    "note": "independent selection from Aeq793; spans all 793 rows."
+   },
+   "Aineq44": {
+    "shape": [
+     44,
+     4957
+    ],
+    "nnz": 251,
+    "rank_Q": 21,
+    "essential": 19,
+    "polyhedrally_redundant": 25,
+    "rows": "includes 49p<=1 (row 1, RHS 1)"
+   },
+   "b_psd": {
+    "len": 33048,
+    "nonzero": [
+     3444
+    ],
+    "value": [
+     1.0
+    ],
+    "meaning": "old:M2_triv top-left constant tau(1)"
+   },
+   "b_ineq": {
+    "len": 44,
+    "nonzero": [
+     1
+    ],
+    "value": [
+     1.0
+    ],
+    "meaning": "49 p <= 1"
+   },
+   "q": {
+    "len": 4957,
+    "nonzero": [
+     0
+    ],
+    "value": [
+     -1.0
+    ],
+    "meaning": "max p = -min q^T x (q=-e_p)"
+   },
+   "T_parameterization": {
+    "shape": [
+     4957,
+     4208
+    ],
+    "nnz": 18745,
+    "note": "x=T z; integer N with common denominator 8; E793@N=0 exactly; free block 8I -> full column rank 4208"
+   }
+  },
+  "psd_blocks": {
+   "count": 32,
+   "labels_old_cliqueK_vq": [
+    12,
+    10,
+    10
+   ],
+   "dims": [
+    42,
+    20,
+    12,
+    6,
+    24,
+    12,
+    24,
+    12,
+    48,
+    24,
+    50,
+    49,
+    84,
+    40,
+    24,
+    12,
+    48,
+    24,
+    48,
+    24,
+    96,
+    48,
+    84,
+    40,
+    24,
+    12,
+    48,
+    24,
+    48,
+    24,
+    96,
+    48
+   ],
+   "rows_per_block": [
+    903,
+    210,
+    78,
+    21,
+    300,
+    78,
+    300,
+    78,
+    1176,
+    300,
+    1275,
+    1225,
+    3570,
+    820,
+    300,
+    78,
+    1176,
+    300,
+    1176,
+    300,
+    4656,
+    1176,
+    3570,
+    820,
+    300,
+    78,
+    1176,
+    300,
+    1176,
+    300,
+    4656,
+    1176
+   ],
+   "row_starts": [
+    0,
+    903,
+    1113,
+    1191,
+    1212,
+    1512,
+    1590,
+    1890,
+    1968,
+    3144,
+    3444,
+    4719,
+    5944,
+    9514,
+    10334,
+    10634,
+    10712,
+    11888,
+    12188,
+    13364,
+    13664,
+    18320,
+    19496,
+    23066,
+    23886,
+    24186,
+    24264,
+    25440,
+    25740,
+    26916,
+    27216,
+    31872,
+    33048
+   ],
+   "old22_rows": 19496,
+   "vq10_rows": 13552,
+   "total_rows": 33048,
+   "rowmajor_shape": [
+    33048,
+    4957
+   ],
+   "rowmajor_nnz": 3463538,
+   "colmajor_shape": [
+    33048,
+    4957
+   ],
+   "colmajor_nnz": 3463538,
+   "old22_nnz": 268671,
+   "vq10_nnz": 3194867,
+   "red_rowmajor_shape": [
+    33048,
+    4208
+   ],
+   "red_rowmajor_nnz": 6811320,
+   "red_colmajor_shape": [
+    33048,
+    4208
+   ],
+   "red_colmajor_nnz": 6811320,
+   "Aineq_red_nnz": 202,
+   "full_canonical_shape_749eq44ineq_psd": [
+    33841,
+    4957
+   ],
+   "full_canonical_nnz": 3476653,
+   "full_with_793eq_shape": [
+    33885,
+    4957
+   ],
+   "full_with_793eq_nnz": 3480337,
+   "reduced_exported_shape_psd32_ineq44": [
+    33092,
+    4208
+   ],
+   "reduced_exported_nnz": 6811522,
+   "blocks": [
+    {
+     "index": 0,
+     "label": "old:A1_triv",
+     "dim": 42,
+     "svec_rows": 903,
+     "row_start": 0,
+     "row_end": 902
+    },
+    {
+     "index": 1,
+     "label": "old:A1_std",
+     "dim": 20,
+     "svec_rows": 210,
+     "row_start": 903,
+     "row_end": 1112
+    },
+    {
+     "index": 2,
+     "label": "old:A2_triv",
+     "dim": 12,
+     "svec_rows": 78,
+     "row_start": 1113,
+     "row_end": 1190
+    },
+    {
+     "index": 3,
+     "label": "old:A2_std",
+     "dim": 6,
+     "svec_rows": 21,
+     "row_start": 1191,
+     "row_end": 1211
+    },
+    {
+     "index": 4,
+     "label": "old:B1_triv",
+     "dim": 24,
+     "svec_rows": 300,
+     "row_start": 1212,
+     "row_end": 1511
+    },
+    {
+     "index": 5,
+     "label": "old:B1_std",
+     "dim": 12,
+     "svec_rows": 78,
+     "row_start": 1512,
+     "row_end": 1589
+    },
+    {
+     "index": 6,
+     "label": "old:B2_triv",
+     "dim": 24,
+     "svec_rows": 300,
+     "row_start": 1590,
+     "row_end": 1889
+    },
+    {
+     "index": 7,
+     "label": "old:B2_std",
+     "dim": 12,
+     "svec_rows": 78,
+     "row_start": 1890,
+     "row_end": 1967
+    },
+    {
+     "index": 8,
+     "label": "old:E_triv",
+     "dim": 48,
+     "svec_rows": 1176,
+     "row_start": 1968,
+     "row_end": 3143
+    },
+    {
+     "index": 9,
+     "label": "old:E_std",
+     "dim": 24,
+     "svec_rows": 300,
+     "row_start": 3144,
+     "row_end": 3443
+    },
+    {
+     "index": 10,
+     "label": "old:M2_triv",
+     "dim": 50,
+     "svec_rows": 1275,
+     "row_start": 3444,
+     "row_end": 4718
+    },
+    {
+     "index": 11,
+     "label": "old:M2_std",
+     "dim": 49,
+     "svec_rows": 1225,
+     "row_start": 4719,
+     "row_end": 5943
+    },
+    {
+     "index": 12,
+     "label": "clique_K:A1_triv",
+     "dim": 84,
+     "svec_rows": 3570,
+     "row_start": 5944,
+     "row_end": 9513
+    },
+    {
+     "index": 13,
+     "label": "clique_K:A1_std",
+     "dim": 40,
+     "svec_rows": 820,
+     "row_start": 9514,
+     "row_end": 10333
+    },
+    {
+     "index": 14,
+     "label": "clique_K:A2_triv",
+     "dim": 24,
+     "svec_rows": 300,
+     "row_start": 10334,
+     "row_end": 10633
+    },
+    {
+     "index": 15,
+     "label": "clique_K:A2_std",
+     "dim": 12,
+     "svec_rows": 78,
+     "row_start": 10634,
+     "row_end": 10711
+    },
+    {
+     "index": 16,
+     "label": "clique_K:B1_triv",
+     "dim": 48,
+     "svec_rows": 1176,
+     "row_start": 10712,
+     "row_end": 11887
+    },
+    {
+     "index": 17,
+     "label": "clique_K:B1_std",
+     "dim": 24,
+     "svec_rows": 300,
+     "row_start": 11888,
+     "row_end": 12187
+    },
+    {
+     "index": 18,
+     "label": "clique_K:B2_triv",
+     "dim": 48,
+     "svec_rows": 1176,
+     "row_start": 12188,
+     "row_end": 13363
+    },
+    {
+     "index": 19,
+     "label": "clique_K:B2_std",
+     "dim": 24,
+     "svec_rows": 300,
+     "row_start": 13364,
+     "row_end": 13663
+    },
+    {
+     "index": 20,
+     "label": "clique_K:E_triv",
+     "dim": 96,
+     "svec_rows": 4656,
+     "row_start": 13664,
+     "row_end": 18319
+    },
+    {
+     "index": 21,
+     "label": "clique_K:E_std",
+     "dim": 48,
+     "svec_rows": 1176,
+     "row_start": 18320,
+     "row_end": 19495
+    },
+    {
+     "index": 22,
+     "label": "VQ:A1_triv",
+     "dim": 84,
+     "svec_rows": 3570,
+     "row_start": 19496,
+     "row_end": 23065
+    },
+    {
+     "index": 23,
+     "label": "VQ:A1_std",
+     "dim": 40,
+     "svec_rows": 820,
+     "row_start": 23066,
+     "row_end": 23885
+    },
+    {
+     "index": 24,
+     "label": "VQ:A2_triv",
+     "dim": 24,
+     "svec_rows": 300,
+     "row_start": 23886,
+     "row_end": 24185
+    },
+    {
+     "index": 25,
+     "label": "VQ:A2_std",
+     "dim": 12,
+     "svec_rows": 78,
+     "row_start": 24186,
+     "row_end": 24263
+    },
+    {
+     "index": 26,
+     "label": "VQ:B1_triv",
+     "dim": 48,
+     "svec_rows": 1176,
+     "row_start": 24264,
+     "row_end": 25439
+    },
+    {
+     "index": 27,
+     "label": "VQ:B1_std",
+     "dim": 24,
+     "svec_rows": 300,
+     "row_start": 25440,
+     "row_end": 25739
+    },
+    {
+     "index": 28,
+     "label": "VQ:B2_triv",
+     "dim": 48,
+     "svec_rows": 1176,
+     "row_start": 25740,
+     "row_end": 26915
+    },
+    {
+     "index": 29,
+     "label": "VQ:B2_std",
+     "dim": 24,
+     "svec_rows": 300,
+     "row_start": 26916,
+     "row_end": 27215
+    },
+    {
+     "index": 30,
+     "label": "VQ:E_triv",
+     "dim": 96,
+     "svec_rows": 4656,
+     "row_start": 27216,
+     "row_end": 31871
+    },
+    {
+     "index": 31,
+     "label": "VQ:E_std",
+     "dim": 48,
+     "svec_rows": 1176,
+     "row_start": 31872,
+     "row_end": 33047
+    }
+   ],
+   "vq_blocks": [
+    {
+     "index": 22,
+     "label": "VQ:A1_triv",
+     "b_complex": 21,
+     "nreal": 84,
+     "svec_rows": 3570,
+     "herm_build": 4.263256414560601e-14
+    },
+    {
+     "index": 23,
+     "label": "VQ:A1_std",
+     "b_complex": 10,
+     "nreal": 40,
+     "svec_rows": 820,
+     "herm_build": 7.105427357601002e-15
+    },
+    {
+     "index": 24,
+     "label": "VQ:A2_triv",
+     "b_complex": 6,
+     "nreal": 24,
+     "svec_rows": 300,
+     "herm_build": 1.4210854715202004e-14
+    },
+    {
+     "index": 25,
+     "label": "VQ:A2_std",
+     "b_complex": 3,
+     "nreal": 12,
+     "svec_rows": 78,
+     "herm_build": 1.7763568394002505e-15
+    },
+    {
+     "index": 26,
+     "label": "VQ:B1_triv",
+     "b_complex": 12,
+     "nreal": 48,
+     "svec_rows": 1176,
+     "herm_build": 4.263256414560601e-14
+    },
+    {
+     "index": 27,
+     "label": "VQ:B1_std",
+     "b_complex": 6,
+     "nreal": 24,
+     "svec_rows": 300,
+     "herm_build": 7.105427357601002e-15
+    },
+    {
+     "index": 28,
+     "label": "VQ:B2_triv",
+     "b_complex": 12,
+     "nreal": 48,
+     "svec_rows": 1176,
+     "herm_build": 3.019806626980426e-14
+    },
+    {
+     "index": 29,
+     "label": "VQ:B2_std",
+     "b_complex": 6,
+     "nreal": 24,
+     "svec_rows": 300,
+     "herm_build": 7.105427357601002e-15
+    },
+    {
+     "index": 30,
+     "label": "VQ:E_triv",
+     "b_complex": 24,
+     "nreal": 96,
+     "svec_rows": 4656,
+     "herm_build": 2.398081733190338e-14
+    },
+    {
+     "index": 31,
+     "label": "VQ:E_std",
+     "b_complex": 12,
+     "nreal": 48,
+     "svec_rows": 1176,
+     "herm_build": 3.552713678800501e-15
+    }
+   ]
+  },
+  "groups_orbits": {
+   "Aut_C7sq_order": 392,
+   "S11_order": 39916800,
+   "Aut_x_S11_order": 15647385600,
+   "H0_S10_x_D4_order": 29030400,
+   "D4_Q0_order": 8,
+   "D4_isotypic_multiplicities": {
+    "A1": 10,
+    "A2": 3,
+    "B1": 6,
+    "B2": 6,
+    "E": 12
+   },
+   "K_and_VQ_complex_sizes": [
+    42,
+    20,
+    12,
+    6,
+    24,
+    12,
+    24,
+    12,
+    48,
+    24
+   ],
+   "old_complex_block_sizes": [
+    21,
+    10,
+    6,
+    3,
+    12,
+    6,
+    12,
+    6,
+    24,
+    12
+   ],
+   "M2_real_block_sizes": [
+    50,
+    49
+   ],
+   "old_orbits": {
+    "total": 392,
+    "p": 1,
+    "a_d": 10,
+    "b_d": 10,
+    "real_T3": 371
+   },
+   "X_orbits": 20,
+   "E_orbit_count": 1463,
+   "T_orbit_count": 3082,
+   "D4_ordered_pair_orbits": 325,
+   "translation_h0_site_pair_count": 1625,
+   "triple_orbits": {
+    "VO": 325,
+    "CY": 109,
+    "zero_two": 117,
+    "zero_dist": 55
+   },
+   "zero_rows_psd_full": 5134,
+   "zero_rows_psd_red4208": 5282,
+   "source": "qd-p4-w11 outputs/part1_counts.json; qd-p4-w02 run_stdout.txt; qd-p4-w04 audit_report.json; qd-p4-w01 INTERFACE_AUDIT.md"
+  },
+  "scs_round1_probe_dimensions": {
+   "n": 4957,
+   "m": 33838,
+   "z": 746,
+   "l": 44,
+   "s": 33048,
+   "ssize": 32,
+   "decomposition": "746 aug eq + 44 ineq + 22 old/K PSD rows(19496) + 10 VQ PSD rows(13552)"
+  }
+ },
+ "hash_tables": {
+  "hash_kind": "sha256 of exact on-disk file bytes",
+  "manifest_path": "runs/round2/pod1_quantum_upper_vq/model/VQ_MODEL_SHA256.json",
+  "manifest_sha256": "ab7f1a54f797dcd96af02f43ed2bf7fe09cd1e85b15e454edf5022014ebe7b8a",
+  "manifest_bytes": 3865,
+  "exported_utc": "2026-12-21T16:23:35Z",
+  "sign_convention_field": "PSD rows A=-R with R x = svec(B(x)); slack b-Ax=+svec(B(x)). VQ rows corrected to -R (initial export had +R; erratum).",
+  "interface_path": "runs/round2/pod1_quantum_upper_vq/VQ_MODEL_INTERFACE.md",
+  "interface_sha256": "6b2f83ff697a5f9ee0372bd6035da4db4939bec3808d5685687b9d1c917470ef",
+  "interface_bytes": 12201,
+  "current_files": {
+   "VQ_full_Apsd_rowmajor.npz": {
+    "sha256": "51caee1a030490871b4ec1fd892a2e4b1ca75a5da9f2a5da871bfb83b199b2ad",
+    "bytes": 11227253
+   },
+   "VQ_full_Apsd_colmajor.npz": {
+    "sha256": "cd68fa434fcf1784c37851f1639b7669a2fb89169cc809c50c2ca7e490db8db9",
+    "bytes": 11058030
+   },
+   "VQ_red4208_Apsd_rowmajor.npz": {
+    "sha256": "3d1a3a2d6ae8e74f4833c522ba806ba8022ca7a0e1ba8a404b7551225a9f8457",
+    "bytes": 17016233
+   },
+   "VQ_red4208_Apsd_colmajor.npz": {
+    "sha256": "5fcc30dcbfdb02d1b7499eee189bfece436b55778ec14cfcc586ec786b7c1724",
+    "bytes": 16967298
+   },
+   "VQ_full_Aineq44.npz": {
+    "sha256": "0c29dca8d392d0857e760a181505910f2d9de3dfd9fafb0cd6d4af4a17126791",
+    "bytes": 1242
+   },
+   "VQ_red4208_Aineq44.npz": {
+    "sha256": "4d5a0032101245490be0539add1d8efaa90429e95f921cf456cca01383caef2c",
+    "bytes": 1246
+   },
+   "VQ_full_Aeq749.npz": {
+    "sha256": "c46eabc8cf242857417e2c1dfa5ffcae3e86d7c85e7f8712c968ee3c5c81f95e",
+    "bytes": 23849
+   },
+   "VQ_full_Aeq793_all.npz": {
+    "sha256": "38f4c0afc4a87c81080e7996ac15e3071c8186aceb1698bdb32d61ff7aa10e2e",
+    "bytes": 26406
+   },
+   "VQ_T_4208_float.npz": {
+    "sha256": "a808274ebb0a3fb9c5af622eeb919292a76b65076b11990887ddcf470365e212",
+    "bytes": 32807
+   },
+   "VQ_full_q.npy": {
+    "sha256": "a696f2b15e07d3b4eb2cbe3d557eeafc85f93e037ec621e8be4d9ba6f0d5d6b5",
+    "bytes": 39784
+   },
+   "VQ_full_bpsd.npy": {
+    "sha256": "d7220e3d997a9a68a0b6ebfba1922d1fa823977d46556a82d2fbe8fbface4bd0",
+    "bytes": 264512
+   },
+   "VQ_full_bineq.npy": {
+    "sha256": "f28f106a0165a094830cd53b8680e6bfdce019ab616706630a8dcc2a6c0331c8",
+    "bytes": 480
+   },
+   "VQ_red4208_q.npy": {
+    "sha256": "7049a514fa578282ca2162ce2b8053ee001b8bdaa01b7960da34c78231482735",
+    "bytes": 33792
+   },
+   "VQ_red4208_bpsd.npy": {
+    "sha256": "d7220e3d997a9a68a0b6ebfba1922d1fa823977d46556a82d2fbe8fbface4bd0",
+    "bytes": 264512
+   },
+   "VQ_red4208_bineq.npy": {
+    "sha256": "f28f106a0165a094830cd53b8680e6bfdce019ab616706630a8dcc2a6c0331c8",
+    "bytes": 480
+   },
+   "VQ_psd_dims.npy": {
+    "sha256": "b316ca5abfa8e38b44a1f5f61528557389c300400f6f971220b7a8e5645a7909",
+    "bytes": 384
+   },
+   "VQ_svec_col_row_perm.npy": {
+    "sha256": "e7d0261e960263c7846a72ce8257530f61759fa9b3368002977cd52b02d24cdd",
+    "bytes": 264512
+   },
+   "VQ_eq749_row_indices.npy": {
+    "sha256": "797dd668ceffd8eec7cf4f4e16ada71e0cb1a4a4d610cf70b032fb833efb0bad",
+    "bytes": 6120
+   },
+   "VQ_psd_labels.json": {
+    "sha256": "03dde296b9b2ba64b785251f280018a22fd648eb5b19fd409609614c161bdcd1",
+    "bytes": 1051
+   },
+   "VQ_blocks_rowmajor.npz": {
+    "sha256": "b05bd57f3080333dadd05a657e28b476041757a0de8b4e8df78b5343640dd315",
+    "bytes": 11486390
+   },
+   "VQ_blocks_meta.json": {
+    "sha256": "af48cbb871ece9285d9479137e18f72ad03088f8a422d86aa1bf360674d06fa1",
+    "bytes": 1219
+   }
+  },
+  "current_all_match": true,
+  "old_superseded": {
+   "VQ_full_Apsd_rowmajor.npz": {
+    "bytes": 11227318,
+    "sha256": "d31132f791d3101dbbfba4adc0bfdac9b7f3ad6aa9b9f8b46ff4b5f5680e3c91"
+   },
+   "VQ_full_Apsd_colmajor.npz": {
+    "bytes": 11058145,
+    "sha256": "e856cdd38446367310716cc958ee5c7b9d297ace04a592969829fb47770d9503"
+   },
+   "VQ_red4208_Apsd_rowmajor.npz": {
+    "bytes": 17016014,
+    "sha256": "df0cd59a371cf00860d817855390ecc156f3c7b82d463d0f2e11eb2d1a26dd02"
+   },
+   "VQ_red4208_Apsd_colmajor.npz": {
+    "bytes": 16967246,
+    "sha256": "ff7e1246e4cb156cfa6d16636a618556e021df5cb2d73b260756ea071cce69bb"
+   }
+  },
+  "interface_table_now_matches": true,
+  "w01_snapshot_note": "At 16:25Z w01 recorded manifest 21/21 match but 8 stale interface table rows; current interface (sha above) now includes erratum and matches manifest/files (H10)."
+ },
+ "verified": [
+  "Current re-export hash integrity: 21/21 files in VQ_MODEL_SHA256.json match actual bytes/sha256 (H1); current manifest sha256 ab7f1a54f797dcd96af02f43ed2bf7fe09cd1e85b15e454edf5022014ebe7b8a, exported 2026-12-21T16:23:35Z, sign_convention field present.",
+  "Dimensions/labels: 32 PSD blocks, dims match manifest, per-block svec rows = d(d+1)/2, total 33,048 = 19,496 old22 + 13,552 VQ10, row offsets contiguous (H2).",
+  "Row-major vs column-major: column-major matrix equals row-major[perm] exactly (nnz diff 0), perm is a bijection of 0..33047 (H3).",
+  "Equalities: E749 = E793[keep] exactly; E793@T = 0 and E749@T = 0 (max abs 0.0 floating); T equals the exact integer parameterization N/8 (max diff 0.0) with E793@N=0 exactly (H4).",
+  "Reduced matrices: Apsd_full@T equals reduced row-major/col-major exports (max abs diff 0.0), Aineq@T equals reduced Aineq (0.0), qred = T^T q (0.0) (H5).",
+  "VQ blocks are identical to the Round-1 source vq_blocks.npz (max abs diff 0.0); metadata identical; b_psd nonzero only at row 3444=1.0, b_ineq only at row 1=1.0, q=-e_p at index 0 (H6).",
+  "Corrected sign convention: current VQ rows 19496:33048 equal -Rstack exactly (diff nnz 0); old rows 0:19496 equal prior w06 Araw PSD rows (diff nnz 0); interface erratum present; all 21 interface hash-table rows match the current manifest/current files (H10).",
+  "Round-1 SCS candidate x1 (scs_vq_x, 4957): p=0.00016973879645575465, q@x=-p, E749 residual max 4.965e-08, ineq violation 1.624e-08, 32-block min eig -1.276753e-05 reproduces scs_vq_probe.json block min eigs exactly (max diff 0.0).",
+  "Pre-VQ weak SCS candidate (T_reduction @ scs_probe_x): VQ block min eigs reproduce round-1 vq_build3.log (max diff 1.388e-16), union min eig -0.0426222975257398 = vq_blocks_at_scs.union_min_eig.",
+  "K_V operator structure check: complex top-left b x b block of each VQ block equals the top-left H^2 block of the matching clique_K block at both x1 and x_weak (max abs diff 6.322e-19 / 6.376e-09); reconstructed complex blocks Hermitian (0.0).",
+  "Mathematical validity of K_V: Gram matrix of {H w, V_Q w} in the tau inner product, hence PSD for every genuine protocol; equiv. L_{(cH+dV_Q)^2}>=0 for all real c,d (proof + w12/w20 exact/symbolic tests incl. m=2 protocol with V_Q not <= H).",
+  "Independent structural audits on same structure (sign-invariant): w04 129/129 checks PASS; w01 manifest 21/21 hashes match; w17 Q(sqrt2) svec row/column-major + realification audit; w11 orbit/facial/redundancy counts; w18 provenance/hashes; w21 reference re-verification 25/25 PASS."
+ ],
+ "unverified": [
+  "Independent first-principles derivation of all 10 V_Q coefficient matrices: this report verifies the exported matrices against the Round-1 coefficient source (vq_blocks.npz) and reproduces its spectra, but does not itself re-derive the W=span{1,A} Gram coefficients from protocol algebra. w02 orbit census is present; w03/w13 independent coefficient validation is not yet complete/present in the snapshot.",
+  "No exact rational / interval PSD or Farkas certificate for the corrected-sign model. No CLARABEL / high-precision primal-dual solution; no verified dual Y>=0 with D<=0.",
+  "The corrected-sign SCS diagnostic (w12, 401 iters, 215.8 s, status inaccurate, time limit) gives p~0.020410 with min PSD slack eig -9.67e-5 and ineq violation 0.0204: it is neither a feasible point nor a certificate and cannot be read as evidence of infeasibility or feasibility.",
+  "Exact rational/integer-isotypic export promised in interface section 6 (VQ_exact_rational_*) is absent at snapshot; all arrays are float64/float32 images of exact algebraic coefficients.",
+  "w07 alternating-projection 'dual candidate' has bTy=+8.491e-5>0 (not a Farkas exclusion); w07 sign_audit records it as not a certificate for the valid model; corrected-sign stationarity numbers need final reconciliation.",
+  "Threading/mathematical sufficiency: whether K_V is strong enough to exclude m=11 is OPEN; no claim of infeasibility/feasibility is made here."
+ ],
+ "invalidity_risks": [
+  "SIGN BUG (pre-fix export; RESOLVED by 16:23:35Z re-export): initial export stacked VQ rows as +R instead of -R under the stated A=-R convention. With b_VQ=0 and s=b-Ax, that enforced s=-R x=-svec(K_V(x)) >=0, i.e. K_V<=0 (opposite cone). Old hashes (rowmajor d31132f7, colmajor e856cdd3, red rowmajor df0cd59a, red colmajor ff7e1246) are superseded/invalid; any solve started before the re-export on old files must be discarded. Round-1 scs_vq_probe.py also stacked +R; its p=1.697e-4 is WITHDRAWN and is not evidence for the valid model. Current corrected hashes: rowmajor 51caee1a..., colmajor cd68fa43..., red rowmajor 3d1a3a2d..., red colmajor 5fcc30dc....",
+  "Do NOT impose V_Q <= H / R_Q >= 0 / L_{R_Q} >= 0: false for non-uniform H (explicit m=2, d=2 protocol in w12/w20/w06 notes: scaled H=[[1,1/2],[1/2,1]]/2 with V_Q=diag(3/4,0)+diag(0,3/4) scaled, R_Q min eig -1/8; L_{R_Q} min eig -0.04565). K_V uses only Hermitian squares; L_{R_Q^2} is valid and a compression of K_V. w20 found no R_Q first-order block label in the export.",
+  "Notation collision B_i(Q): prior w06 notes defined B_i(Q)=H-A_i(Q) (complement); the Round-1/Round-2 V_Q build uses B_i(Q)=sum_{u in Q} A_i^u. The built V_Q=sum_i sum_{u in Q0} A_i^u equals the prior note's V_Q; do not confuse with the complement. Also H_0=D4 x S_{m-1} and D7 wr S3 order conventions differ between documents (w11: Aut(C7^2) order 392, S11 order 39,916,800, Aut x S11=15,647,385,600, H0=S10 x D4 order 29,030,400).",
+  "svec convention mix-up: SCS 3.4 consumes row-major upper-triangle sqrt2 svec; CLARABEL PSDTriangleConeT consumes column-major. Complex Hermitian blocks are realified [[Re,-Im],[Im,Re]] (nreal=2*nc, e.g. b=21 -> nc=42 -> nreal=84). Wrong order silently changes the matrix for d>=3 (w17 exact fixtures); use VQ_svec_col_row_perm.npy (colmajor[k]=rowmajor[perm[k]]).",
+  "Float images: all coefficients float64/float32; row counts are exact but rational Farkas/POD5 certification must not treat float arrays as exact; reconstruct exact rational/integer blocks (T integer N denominators {1,2,4,8}) before an exact certificate.",
+  "Raw affine feasibility is vacuous: x=0 is always feasible; naive p=1 in raw variables is unsound (N p<=1); the correct exclusion is the homogeneous cone C cap {p=1}=empty or exact dual with D<=0 (D=0 needed). A positive dual bound (e.g. 8.49e-5) is not an exclusion.",
+  "Re-export / stale table: w01 snapshot at 16:25Z found manifest 21/21 match but 8 interface table rows stale; current interface (sha256 6b2f83ff697a5f9ee0372bd6035da4db4939bec3808d5685687b9d1c917470ef, 12201 bytes) contains the erratum and its 21-row table now matches the current manifest/files (H10). Always re-hash before use.",
+  "Some worker outputs were produced on the pre-fix export (hashes d311.../e856.../df0c.../ff7e...), e.g. w11 counts/facial, w14 exposed-block audit, w16 candidate spectra, w04 historical audit hashes. Their structural counts are sign-invariant, but their hash tables and VQ spectra/sign diagnostics refer to superseded files; cite corrected-export checks (this report H1-H10) for current state.",
+  "Expectation risk: the corrected-sign SCS diagnostic (w12) no longer shows p collapsing to ~1e-4; it sits near 1/49 (0.02041) in an inaccurate, time-limited run. Do not cite w12 as evidence that K_V makes the model infeasible; it is only a diagnostic. No feasibility claim either (residuals large).",
+  "Operator-validity checks confirm K_V is a valid constraint, not that all 10 exported VQ blocks are correctly indexed/projected; this rests on coefficient consistency with the validated-clique-localizer source plus pending w03/w13 first-principles rebuild. A misindexed block could over-constrain and create a spurious exclusion."
+ ],
+ "worker_evidence": [
+  {
+   "agent": "qd-pod1",
+   "path": "runs/round2/pod1_quantum_upper_vq/VQ_MODEL_INTERFACE.md",
+   "role": "published interface + ERRATUM (corrected hashes, withdrawn Round-1 p=1.70e-4).",
+   "sha256_at_report": "6b2f83ff697a5f9ee0372bd6035da4db4939bec3808d5685687b9d1c917470ef"
+  },
+  {
+   "agent": "qd-pod1",
+   "path": "runs/round2/pod1_quantum_upper_vq/model/VQ_MODEL_SHA256.json",
+   "role": "current manifest: exported 2026-12-21T16:23:35Z; sign_convention states VQ rows corrected to -R.",
+   "sha256_at_report": "ab7f1a54f797dcd96af02f43ed2bf7fe09cd1e85b15e454edf5022014ebe7b8a"
+  },
+  {
+   "agent": "qd-pod4/qd-p4-w01",
+   "path": "runs/round2/pod4_vq_certification/agents/qd-p4-w01/INTERFACE_AUDIT.md",
+   "role": "interface/hash audit: 21/21 manifest files match; at 16:25Z 8 interface table rows stale; svec convention probe (SCS row-major, CLARABEL col-major)."
+  },
+  {
+   "agent": "qd-p4-w02",
+   "path": "runs/round2/pod4_vq_certification/agents/qd-p4-w02/run_stdout.txt",
+   "role": "independent orbit/layout reconstruction log (D4 isotypic multiplicities {A1:10,A2:3,B1:6,B2:6,E:12}, blocks [21,10,6,3,12,6,12,6,24,12])."
+  },
+  {
+   "agent": "qd-p4-w04",
+   "path": "runs/round2/pod4_vq_certification/agents/qd-p4-w04/outputs/audit_report.json",
+   "role": "full strengthened SDP assembly audit: 129/129 PASS on structural dimensions, indices, svec ordering, ranks, reduced parameterization (pre-fix hash table; structure sign-invariant)."
+  },
+  {
+   "agent": "qd-p4-w08",
+   "path": "runs/round2/pod4_vq_certification/agents/qd-p4-w08/outputs/vq_model_meta.json",
+   "role": "independent rebuild; caught sign: 'R_k gives svec(K_V(x)) positive; valid strengthening is R_k x >=0 i.e. A_vq=-R_k'; R_sign_correct_r nnz 2,771,531."
+  },
+  {
+   "agent": "qd-p4-w08",
+   "path": "runs/round2/pod4_vq_certification/agents/qd-p4-w08/outputs/clarabel_probe_correct_30s.log",
+   "role": "correct-sign CLARABEL probe log (30s limit; no completed iteration/result in snapshot)."
+  },
+  {
+   "agent": "qd-p4-w11",
+   "path": "runs/round2/pod4_vq_certification/agents/qd-p4-w11/outputs/part1_counts.json",
+   "role": "group/orbit counts, rank/redundancy (Aeq793 rank 749, Aineq44 rank 21, 19 essential/25 implied), zero rows; sign_diagnostic on old export (+R)."
+  },
+  {
+   "agent": "qd-p4-w12",
+   "path": "runs/round2/pod4_vq_certification/agents/qd-p4-w12/out/audit_export_sign.json",
+   "role": "decisive sign audit: old VQ export = +R exactly (fro diff 0.0 vs +R; 49149.6 vs -R); at old SCS candidate K_V eig [-0.042622, 2.673743], exported-slack min eig -2.673743. Corrected-sign SCS diagnostic p~0.020410 (inaccurate)."
+  },
+  {
+   "agent": "qd-p4-w12",
+   "path": "runs/round2/pod4_vq_certification/agents/qd-p4-w12/out/operator_validity.json",
+   "role": "operator validity: m=2 d=2 protocol with V_Q not <= H (R_Q eig -0.125), K_V PSD (-1.8e-16..), L_{R_Q} non-PSD (-0.04565), L_{R_Q^2} PSD; classical m=10 d=1 and m=1 uniform controls."
+  },
+  {
+   "agent": "qd-p4-w14",
+   "path": "runs/round2/pod4_vq_certification/agents/qd-p4-w14/outputs/audit_exposed_blocks.json",
+   "role": "exposed-block rational/POD5 audit (pre-fix hashes)."
+  },
+  {
+   "agent": "qd-p4-w17",
+   "path": "runs/round2/pod4_vq_certification/agents/qd-p4-w17/outputs/svec_audit_ledger.json",
+   "role": "exact Q(sqrt2) svec row/column-major + realification audit; 6 fixtures, all exact; wrong order changes matrix for d>=3."
+  },
+  {
+   "agent": "qd-p4-w18",
+   "path": "runs/round2/pod4_vq_certification/agents/qd-p4-w18/outputs/ADDENDUM_VQ_SIGN_ERROR.md",
+   "role": "provenance/hash audit unchanged (hashes authentic) + addendum recording sign error and need for re-export."
+  },
+  {
+   "agent": "qd-p4-w20",
+   "path": "runs/round2/pod4_vq_certification/agents/qd-p4-w20/outputs/model_validity_checks.json",
+   "role": "model-validity cross-review from Pod2 perspective: exact m=2 counterexample (V_Q<=H false, K_V PSD), general identities, corrected export structure (A=-R), no R_Q block labels found."
+  },
+  {
+   "agent": "qd-p4-w21",
+   "path": "runs/round2/pod4_vq_certification/agents/qd-p4-w21/AUDIT.json",
+   "role": "independent round-2 audit: reference VQ verification 25/25 PASS; stage snapshot."
+  },
+  {
+   "agent": "qd-pod4",
+   "path": "runs/round2/pod4_vq_certification/agents/qd-pod4/lead_model_linalg_audit.json",
+   "role": "lead linear-algebra/dimension/hash audit of model."
+  },
+  {
+   "agent": "qd-p4-w07",
+   "path": "runs/round2/pod4_vq_certification/agents/qd-p4-w07/outputs/sign_audit.json",
+   "role": "dual candidate y bTy=+8.491e-5 (not exclusion); sign audit across published/corrected conventions."
+  },
+  {
+   "agent": "qd-p4-w16",
+   "path": "runs/round2/pod4_vq_certification/agents/qd-p4-w16/outputs/direct_clarabel_corrected.json",
+   "role": "independent CLARABEL attempt on corrected model: NumericalError after 1 iteration, x=0 candidate (no result)."
+  }
+ ],
+ "independent_checks": {
+  "script": "runs/round2/pod4_vq_certification/agents/qd-p4-w22/scripts/model_validity_checks.py",
+  "capture": "runs/round2/pod4_vq_certification/agents/qd-p4-w22/captured/model_validity_checks.json",
+  "summary": {
+   "n_checks": 12,
+   "failed": [],
+   "all_passed": true
+  },
+  "check_ids": [
+   "H10_sign_convention_erratum",
+   "H1_model_sha256",
+   "H2_dims_labels_rows",
+   "H3_col_row_perm",
+   "H4_T_float_vs_exact",
+   "H4_equalities_exact",
+   "H5_reduced_models",
+   "H6_vq_blocks_constants",
+   "H7_scs_candidate_eval",
+   "H8_weak_candidate_vq",
+   "H9_top_left_H2_reuse_x1",
+   "H9_top_left_H2_reuse_x_weak"
+  ],
+  "all_passed": true
+ },
+ "evidence_files": [
+  "runs/round2/pod4_vq_certification/agents/qd-p4-w22/MODEL_VALIDITY.json",
+  "runs/round2/pod4_vq_certification/agents/qd-p4-w22/MODEL_VALIDITY.md",
+  "runs/round2/pod4_vq_certification/agents/qd-p4-w22/README.md",
+  "runs/round2/pod4_vq_certification/agents/qd-p4-w22/submission.json",
+  "runs/round2/pod4_vq_certification/agents/qd-p4-w22/scripts/model_validity_checks.py",
+  "runs/round2/pod4_vq_certification/agents/qd-p4-w22/scripts/build_model_validity_report.py",
+  "runs/round2/pod4_vq_certification/agents/qd-p4-w22/captured/model_validity_checks.json"
+ ],
+ "limitations": [
+  "This report validates the mathematical model and the exported arrays; it does NOT decide alpha*(C7^2) in {10,11} and produces no certificate.",
+  "Independent coefficient derivation from first principles (w03/w13) was not complete in snapshot; validation of V_Q coefficients rests on consistency with the Round-1 source + operator proof + finite tests.",
+  "Numerical values from workers are quoted as recorded; no long solver was rerun here (my checks are linear algebra/hash/consistency checks only).",
+  "Corrected-sign SCS/CLARABEL diagnostic runs were inaccurate/time-limited or NumericalError; their p values are not feasible points and prove nothing.",
+  "Some worker artifacts (w04, w11, w14, w16 candidate) were produced on the pre-fix export; structural results are sign-invariant but hash lists/sign diagnostics refer to superseded hashes.",
+  "The interface was updated after w01's 16:25Z snapshot; current interface digest is reported here and was rehashed at report time."
+ ]
+}

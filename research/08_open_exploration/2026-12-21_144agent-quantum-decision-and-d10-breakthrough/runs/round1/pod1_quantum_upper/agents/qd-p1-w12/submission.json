@@ -1,0 +1,93 @@
+{
+  "agent": "qd-p1-w12",
+  "pod": "pod1_quantum_upper",
+  "seat": 12,
+  "task": "task-35",
+  "tree": "tree-a7e8c2de89848c9d",
+  "lead": "qd-pod1",
+  "campaign_root": "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough",
+  "agent_dir": "runs/round1/pod1_quantum_upper/agents/qd-p1-w12",
+  "claim": "Calibration of the degree-3/degree-4 clique-localizer NPA models on small m. Exact HiGHS MILP verifies alpha(C7 box C7)=10 (verified 10-vertex independent set; no 11-set). SCS diagnostics on the old degree-3 model (392 vars, 12 PSD blocks, 53 eq, 44 ineq) give max p = 1/49 = 0.0204081632653 accurately at m=3,4,5,10, and p=0.0204026650 (time-limited inaccurate) at m=11; fixed p=1/49 at m=11 reaches 0.0204081632603 with min block eig -5.7e-5 (near-feasible/inaccurate). Lead-reported cleaned reduced degree-4 K-lift SCS reaches p~0.020405 (tightened 746-eq model p~0.020408). Therefore the degree-3 and degree-4 clique-localizer relaxations both admit p~1/49 pseudo-moments at m=11 and DO NOT exclude m=11; no Farkas/infeasibility certificate exists on this evidence. A separate svec-convention check found that prior w06 full-K CLARABEL assembly used row-major svec rows while CLARABEL expects column-major (SCS uses row-major), so that prior full-K Clarabel run enforced permuted PSD blocks; w02/direct_sdp is column-major and consistent with CLARABEL.",
+  "status": "numerical",
+  "status_note": "SCS diagnostic only, no certificate, no alpha* claim. Honest negative: model feasible at m=11 near p=1/49.",
+  "scripts": [
+    "scripts/scs_adapter.py",
+    "scripts/run_old_degree3_scs.py",
+    "scripts/check_svec_convention.py",
+    "scripts/find_independent_set.py",
+    "scripts/build_calibration_report.py"
+  ],
+  "outputs": [
+    "outputs/calibration_small_m.json",
+    "outputs/old_degree3_scs.json",
+    "outputs/old_degree3_scs.log",
+    "outputs/independent_set_m10.json",
+    "outputs/independent_set_m10.log",
+    "outputs/svec_convention_check.json",
+    "outputs/svec_convention_check.log"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "scripts/scs_adapter.py",
+    "scripts/run_old_degree3_scs.py",
+    "scripts/check_svec_convention.py",
+    "scripts/find_independent_set.py",
+    "scripts/build_calibration_report.py",
+    "outputs/calibration_small_m.json",
+    "outputs/old_degree3_scs.json",
+    "outputs/old_degree3_scs.log",
+    "outputs/independent_set_m10.json",
+    "outputs/independent_set_m10.log",
+    "outputs/svec_convention_check.json",
+    "outputs/svec_convention_check.log"
+  ],
+  "evidence": {
+    "solver": "SCS 3.4.0 diagnostic (no certificate); HiGHS MILP via scipy for alpha(C7 box C7); CLARABEL 0.11.1 toy svec-convention tests",
+    "environment": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error",
+    "independent_set": {
+      "alpha_C7boxC7_milp": 10,
+      "witness_size": 10,
+      "witness_vertices": [[0,0],[0,2],[1,5],[2,1],[2,3],[3,5],[4,1],[4,3],[5,6],[6,4]],
+      "witness_independent_verified": true,
+      "interpretation": "classical d=1 feasible point for m=10 with p=1/49; no classical 11-set."
+    },
+    "degree3_scs_m_table": {
+      "m3_max_p": {"status": "solved", "p": 0.020408163265305947, "min_block_eig": -7.337880303381894e-16, "eq_max_abs": 1.2836953722228372e-16, "res_pri": 8.708995752247319e-15, "elapsed_s": 4.5},
+      "m4_max_p": {"status": "solved", "p": 0.020408163265306162, "min_block_eig": -2.283538527550493e-17, "eq_max_abs": 1.9992688060632702e-16, "res_pri": 1.847426396127857e-15, "elapsed_s": 3.2},
+      "m5_max_p": {"status": "solved", "p": 0.020408163280811884, "min_block_eig": -2.263753420828074e-13, "eq_max_abs": 8.579660419616442e-14, "res_pri": 7.597820119355218e-10, "elapsed_s": 3.4},
+      "m10_max_p": {"status": "solved", "p": 0.02040816326312334, "min_block_eig": -3.1014113867349964e-11, "eq_max_abs": 8.72970044776128e-14, "res_pri": 1.5742074107098532e-9, "elapsed_s": 7.5},
+      "m11_max_p": {"status": "solved (inaccurate - reached time_limit_secs)", "p": 0.020402665031283167, "min_block_eig": -6.328001194078898e-5, "eq_max_abs": 2.6472381543796164e-9, "res_pri": 2.6941346712487223e-4, "res_dual": 1.1206555679122815e-4, "elapsed_s": 300.9},
+      "m11_feas_p_1over49": {"status": "solved (inaccurate - reached time_limit_secs)", "p": 0.02040816326033993, "min_block_eig": -5.703199671108319e-5, "eq_max_abs": 1.716393789250037e-9, "res_pri": 2.454646285575251e-5, "res_dual": 1.0023410201382183e-6, "elapsed_s": 300.5},
+      "m11_feas_p_0.0005": {"status": "solved", "p": 0.0005000000000025227, "min_block_eig": -1.8338084135097359e-9, "eq_max_abs": 1.3587628701152463e-12, "res_pri": 2.7914453763155548e-9, "elapsed_s": 12.4}
+    },
+    "degree4_k_lift_lead_reported": {
+      "independently_reproduced_by_w12": false,
+      "cleaned_reduced_K_lift_m11_SCS_max_p": 0.020405,
+      "cleaned_reduced_K_lift_m11_SCS_dual": -0.020403,
+      "tightened_746eq_model_m11_p": 0.020408,
+      "note": "From lead qd-pod1 messages (same pod); not independently re-run by w12 after restart."
+    },
+    "svec_convention": {
+      "clarabel_PSDTriangle_expects": "column-major upper-triangle svec",
+      "scs_expects": "row-major upper-triangle svec",
+      "w02_direct_sdp_svec_is_colmajor": true,
+      "w06_svec_rows_are_rowmajor": true,
+      "impact": "Prior w06 full-K direct CLARABEL assembly passed row-major rows to Clarabel, enforcing permuted PSD cones on blocks of size >=3. Any cleaned model must use column-major for CLARABEL or row-major for SCS."
+    },
+    "semantics": {
+      "p_1over49_slice": "For a true standard POVM H=I_d, symmetry gives p=tau(A_a)=1/49 for all m. Thus infeasibility at p=1/49 would prove alpha*<=10; feasibility at p=1/49 proves nothing.",
+      "zero_pseudomoment": "p=0, all non-identity moments 0, M00=1 is always feasible for every m and every lift; feasible set is star-shaped around it (convex mix with evaluation-at-zero). Hence raw feasibility is trivial and small fixed-p witnesses are uninformative.",
+      "max_p_not_alpha_star": "Padding protocols with zero dimensions scales non-identity moments by c<1, so max p ~1/49 at m=11 reflects a d=1-like pseudomoment, not alpha*."
+    }
+  },
+  "honest_verdict": "The degree-4 clique-localizer/NPA model is a valid relaxation but does NOT exclude m=11; it is feasible at p~1/49 already at degree 3 and per lead SCS diagnostic at degree 4. It can only supply upper-bound inequalities, not an m=11 exclusion or alpha*(C7 box C7)<=10 claim. The Gap Lemma strip inequality (Tr V_P<=3, S_a>=1, D>=9) remains the separate open route.",
+  "falsifier": "A certified proof that the p=1/49 normalized degree-4 K-lift (with correct svec ordering and all valid zero/sum equalities) is infeasible, with an exact rational Farkas dual, would supersede this negative; conversely the reported SCS near-feasible p~1/49 points at m=11 show no such Farkas certificate exists at this level. Any claim that max-p at m=11 excludes m=11 would be false because quantum protocols can be padded to arbitrary small positive p and max-p is not alpha*.",
+  "closed_bucket_check": "Inside Pod 1 quantum upper route (degree-4 clique localizers, alpha*(C7 box C7)); no closed Bucket 1-37 mechanism re-proposed; no git/installs/protected paths; writes only in agent dir; SCS diagnostic only, no certificate claim.",
+  "not_done_limitations": [
+    "No independent degree-4 K-lift solve by w12 (lead-reported numbers used, labelled).",
+    "m=11 SCS results are time-limited inaccurate diagnostics, not certificates.",
+    "m=2 not calibrated with clique-localizer code (old npar=338, reduced block code requires m>=3).",
+    "Gap Lemma strip inequality not addressed by this seat."
+  ]
+}

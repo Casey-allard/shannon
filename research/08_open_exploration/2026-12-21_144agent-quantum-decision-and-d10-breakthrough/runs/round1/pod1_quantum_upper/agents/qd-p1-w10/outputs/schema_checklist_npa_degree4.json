@@ -1,0 +1,90 @@
+{
+  "schema": "pod1-schema-checklist/1",
+  "manifest_kind": "npa_degree4",
+  "source": {
+    "verifier": "checks/verify_lower_and_quantum.py",
+    "version": "1.1.0",
+    "sha256": "da0a578ab9c4e7b9eba15d3b1648eb1ca47b11d320d665013e7b367023a2764d",
+    "code": "verify_npa() lines 1026-1292; --schema output",
+    "note": "re-read verifier --schema / code if the pinned file changes"
+  },
+  "tolerances": {
+    "NPA_LEVEL": 4,
+    "NPA_GAP_TOL": 1e-6,
+    "NPA_RESIDUAL_TOL": 1e-6,
+    "NPA_PSD_TOL": 1e-7,
+    "NPA_EIG_MATCH_TOL": 1e-6,
+    "NPA_MIN_MARGIN": 1e-6,
+    "hermitian_max_abs_deviation": 1e-9
+  },
+  "strict_json": [
+    "duplicate object keys rejected",
+    "NaN / Infinity / -Infinity rejected",
+    "booleans are not numbers (type(v) is int excludes bool)",
+    "level/shape/claimed_M must be JSON ints, not floats",
+    "unknown top-level keys are ignored (extra fields allowed)"
+  ],
+  "required_top_level": [
+    "manifest_kind",
+    "claim_id",
+    "claim_type",
+    "level",
+    "definition",
+    "solver",
+    "objectives",
+    "residuals",
+    "psd_min_eigenvalues",
+    "dual_receipt (required when claim_type == upper)"
+  ],
+  "field_rules": {
+    "manifest_kind": "exactly 'npa_degree4' (read from manifest_kind or kind). check: schema.manifest_kind",
+    "claim_id": "non-empty string (fallback witness_id/id). check: schema.claim_id",
+    "claim_type": "one of 'upper' | 'lower' | 'diagnostic' (case-insensitive after strip; fallback parses claim string for <=/upper/exclude). ONLY 'upper' can be accepted; lower/diagnostic yield status 'checks_passed_non_certificate'. check: schema.claim_type",
+    "level": "must be JSON int 4. Every present alias among level, npa_level, degree, moment_degree and definition.{moment_degree,degree,npa_degree,level} must also be int 4. checks: degree.level_4, degree.all_level_fields_consistent_4",
+    "definition": "non-empty string, non-empty object, or non-empty list; fallback moment_basis+localizers present. check: schema.definition",
+    "solver": {
+      "names": "all strings extracted from top-level solver/solver_name/solvers/solver_names/solvers_used/backend must normalize (upper/strip) to exactly ['CLARABEL']; boolean flags scs_only/only_scs/scs_only_claim (top-level or inside solver dict) must be false. check: solver.clarabel_only",
+      "status": "solver.status (preferred) or top-level solver_status, stripped+lower, must be in {'optimal','optimal_inaccurate','solved'}. NOTE: 'PrimalInfeasible' (a natural CLARABEL status for an infeasibility ray) is NOT accepted here; a Farkas certificate from such a run must be reported via a bounded/normalised problem solved to optimality, or the schema convention must be agreed with Pod 6/root. check: solver.status_decisive"
+    },
+    "objectives": {
+      "fields": "objectives.primal and objectives.dual finite numbers (aliases primal_objective/dual_objective and top-level primal/dual)",
+      "agreement": "|primal - dual| <= 1e-6 * max(1, |primal|, |dual|). check: objectives.primal_dual_agreement",
+      "gap_alias": "if objectives.primal_dual_gap or objectives.gap present it must equal |p-d| within 1e-6*max(1,gap). checks: objectives.primal_dual_gap_consistent / objectives.gap_consistent"
+    },
+    "residuals": {
+      "shape": "non-empty dict; every leaf anywhere nested must be a finite JSON number; at least one leaf key (split on non-alphanumerics) contains token 'primal' and at least one contains 'dual' or 'duality'. Top-level primal_residual/dual_residual/max_residual/residual are appended as leaves too.",
+      "bounds": "every residual value must satisfy 0 <= val <= 1e-6. checks: residuals.entries_numeric, residuals.primal_and_dual_present, residuals.bounded",
+      "trick": "one key 'primal_dual_gap' already supplies both tokens"
+    },
+    "psd_min_eigenvalues": {
+      "shape": "non-empty object name -> finite number (or scalar; aliases psd, psd_min_eigenvalue, min_eigenvalue); all leaves numeric",
+      "bounds": "every value >= -1e-7. checks: psd.entries_numeric, psd.min_eigenvalues_bounded"
+    },
+    "matrices": "optional top-level list: every entry loaded and checked exactly like dual_receipt.matrices",
+    "dual_receipt": {
+      "required_for": "claim_type == upper -> dual_receipt.present; otherwise dual_receipt.present_if_supplied",
+      "fields": {
+        "threshold": "finite number, default 11.0 (receipt.threshold or top-level threshold). check: dual_receipt.threshold_numeric",
+        "margin_rule": "margin = threshold - objectives.dual must be >= 1e-6. check: dual_receipt.positive_margin_to_threshold",
+        "claimed_dual_objective": "optional; if present (or dual_objective) must match objectives.dual within 1e-6*max(1,|dual|,|claimed|). check: dual_receipt.claimed_dual_objective_matches",
+        "claimed_min_eigenvalue": "optional (or min_eigenvalue); must match min over declared receipt eigenvalues/matrices within 1e-6*max(1,|min|). check: dual_receipt.claimed_min_eigenvalue_matches",
+        "claimed_margin": "optional; must match computed margin within 1e-6*max(1,|margin|). check: dual_receipt.claimed_margin_matches",
+        "claimed_bound": "optional (or claimed_upper_bound); must be finite and >= objectives.dual - 1e-6*max(1,|dual|). check: claim.claimed_bound_consistent"
+      },
+      "eigenvalue_data": "need at least one verified matrix in receipt.matrices OR a non-empty numeric eigenvalues list (alias dual_eigenvalues). checks: dual_receipt.eigenvalue_data_present, dual_receipt.eigenvalues_numeric, dual_receipt.eigenvalues_psd (min >= -1e-7)",
+      "matrices": "list of entries {path, sha256, shape:[r,c] JSON ints matching actual, optional dtype string matching actual, optional key for npz, optional name, optional min_eigenvalue preserving tolerance}. path resolves relative to manifest dir (then ancestor walk up to 8 for existence); suffix .npy or .npz (npz needs key if >1 array); load allow_pickle=False; 2-D; dtype kind f/i/u/c; all finite; Hermitian max|M-M^H| <= 1e-9; min eigenvalue >= -1e-7. checks per entry: entry, path, exists, sha256, npz_key/format/load, ndim, numeric_dtype, shape, dtype, finite, hermitian, psd, optional min_eigenvalue_match"
+    }
+  },
+  "semantic_gaps_the_verifier_does_not_check": [
+    "does NOT bind declared dual matrices to the SDP affine data (no stationarity A^T z + q = 0 check, no PSD-slack-vs-block-coefficient check)",
+    "does NOT check that the objective is an alpha* bound: threshold is free, margin = threshold - dual >= 1e-6 can pass for a p=tau(A_a)-scale dual (e.g. dual 0.02, threshold 11)",
+    "an eigenvalue-only receipt has no matrix hash/PSD proof; prefer hash-bound .npy matrices",
+    "does NOT know the model is the C7 degree-4 clique-localizer/NPA relaxation; Pod-6 audit binds the model via generating scripts/report",
+    "for claim_type upper, a document with solver CLARABEL + status optimal/solved, agreeing objectives, tiny residuals, PSD dual matrices and margin >=1e-6 is accepted even if mathematically meaningless; the rational_farkas certificate + semantics argument is what makes an exclusion proof"
+  ],
+  "honest_mapping_used_by_builder": {
+    "farkas_infeasible": "c == 0 feasibility problem; primal objective identically 0. Report objectives.primal = 0.0, objectives.dual = float(D_scaled) where D_scaled = 2^-k * D < 0 is a positive-scaling normalisation of the homogeneous Farkas ray so |D_scaled| <= 1e-8; margin = threshold - dual > 11; claimed_bound = 10.0 >= dual. exact Farkas constant and normalisation recorded in exact_certificate + exact_check_report.json.",
+    "dual_bound_le_zero": "p = tau(A_a)-type objective with exact dual bound D <= 0; every protocol has p > 0 -> excluded. objectives.primal/dual must agree within 1e-6 from the actual run.",
+    "dual_bound_le_claimed_bound": "exact dual bound D <= claimed_bound <= 10."
+  }
+}

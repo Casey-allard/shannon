@@ -1,0 +1,215 @@
+{
+  "agent": "qd-p5-w22",
+  "pod": "pod5_lean",
+  "task": "rational_schur_psd_farkas_verifier",
+  "claim": "Exact rational formalization in plain Lean Init of block completion of squares for [[A,B],[B^T,D]] with Schur complement S=D-B^T A^{-1}B, forward and converse PSD transfer, an LDL factor form with explicit inverse formula and inverse-free factor completion, the complete 2x2 PSD criterion, and concrete rational examples including an rfl-decided Boolean certificate. The hypothesis of a general inverse is an explicit matrix Ainv with A*Ainv=I; ldl_inverse constructs such an inverse for A=L*diag(d)*L^T.",
+  "status": "proved (Lean 4.32.2; strict v1.1.0 verifier accepted)",
+  "theorems": [
+    {
+      "name": "Pod5.quad_block_expand",
+      "statement": "quad (blockMat A B D) (blockVec x y) = quad A x + dot x (matVec B y) + dot y (matVec (transpose B) x) + quad D y",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.block_completion",
+      "statement": "If transpose A = A and matMul A Ainv = ident n, then quad (blockMat A B D) (blockVec x y) = quad A (vadd x (matVec Ainv (matVec B y))) + quad (schur Ainv B D) y.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.block_psd_of_schur",
+      "statement": "If transpose A = A, matMul A Ainv = ident n, A is PSD and schur Ainv B D is PSD, then blockMat A B D is PSD.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.block_psd_of_pd_and_schur",
+      "statement": "If transpose A = A, matMul A Ainv = ident n, A is PD and schur Ainv B D is PSD, then blockMat A B D is PSD.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.schur_psd_of_block_psd",
+      "statement": "If transpose A = A, matMul A Ainv = ident n and blockMat A B D is PSD, then schur Ainv B D is PSD (substituting x = -Ainv B y).",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.ldl_inverse",
+      "statement": "For A = L diag(d) L^T with two-sided inverse Linv of L and all d_i != 0, ldlInv Linv d = Linv^T diag(d^{-1}) Linv satisfies A * Ainv = 1 and Ainv * A = 1.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.quad_ldl",
+      "statement": "For A = L diag(d) L^T, quad A x = sum_k d_k * (L^T x)_k * (L^T x)_k.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.ldl_psd",
+      "statement": "A = L diag(d) L^T with every d_k >= 0 is PSD.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.ldl_block_completion",
+      "statement": "Factor-form block completion: quad (blockMat (ldlMat L d) B D) (blockVec x y) = sum_k d_k * ((L^T x)_k + (d_k)^{-1} (Linv (B y))_k)^2 + quad (schur (ldlInv Linv d) B D) y.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.ldl_block_psd",
+      "statement": "A = ldlMat L d with all d_k > 0 and a PSD Schur complement yields a PSD block matrix.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.quad2_eq",
+      "statement": "quad2 a b c x y = a*x*x + b*x*y + b*y*x + c*y*y.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.psd2_iff",
+      "statement": "IsPSD (mat2 a b c) iff 0 <= a and 0 <= c and 0 <= a*c - b*b.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.psd2_iff_piecewise",
+      "statement": "IsPSD (mat2 a b c) iff 0 <= a and (a = 0 -> b = 0 and 0 <= c) and (0 < a -> 0 <= a*c - b*b).",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.not_psd2_literal",
+      "statement": "The literal criterion 0 <= a and (0 < a -> 0 <= a*c - b*b) is NOT equivalent to PSD; proved as a formal negation.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.psd2_of_diagonalCert",
+      "statement": "If psd2DiagonalCert a b c = true then IsPSD (mat2 a b c).",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.psd2DiagonalCert_203",
+      "statement": "psd2DiagonalCert 2 0 3 = true, decided by rfl.",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.example_psd2_203",
+      "statement": "The concrete rational matrix [[2,0],[0,3]] is PSD, via the rfl-decided diagonal certificate.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.example_psd2_211",
+      "statement": "The concrete rational matrix [[2,1],[1,1]] is PSD, via determinant 1.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "files": [
+    "qd-p5-w22.lean",
+    "compile.log",
+    "axioms.log",
+    "exit_code.txt",
+    "lean_manifest.json",
+    "verifier_result.json",
+    "verifier_stdout.txt",
+    "verifier_stderr.txt",
+    "README.md",
+    "submission.json"
+  ],
+  "scripts": [],
+  "outputs": [
+    "compile.log",
+    "axioms.log",
+    "verifier_result.json",
+    "verifier_stdout.txt"
+  ],
+  "falsifier": "The literal 2x2 task statement without the a=0 case is false: a=0,b=1,c=0 gives q(x,y)=2xy, which is -2 at (1,-1), while a>=0 and (a>0 -> a*c-b*b>=0) hold vacuously; formalized as Pod5.not_psd2_literal. Pod5.psd2_iff_piecewise is the corrected criterion and Pod5.psd2_iff is the standard a>=0, c>=0, ac-b^2>=0 criterion. The block converse is proved stronger than requested (does not require PD, only symmetry and right inverse). No numeric lower-bound or quantum claim is made.",
+  "closed_buckets_avoided": "N/A — exact rational linear algebra / PSD certificate kernel library supporting Pod 1 and Pod 2; no upper-bound bucket mechanism used.",
+  "blockers": [],
+  "round": 1,
+  "strict_verifier": {
+    "tool": "checks/verify_lower_and_quantum.py",
+    "version": "1.1.0",
+    "ok": true,
+    "status": "verified",
+    "checked": 1,
+    "passed": 1,
+    "failed": 0,
+    "accepted_as_certificate": 1,
+    "checks_passed": 380,
+    "checks_total": 380,
+    "declarations": 90,
+    "axiom_union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "manifest": "lean_manifest.json",
+    "receipt": "verifier_result.json",
+    "stdout": "verifier_stdout.txt",
+    "stderr": "verifier_stderr.txt"
+  }
+}

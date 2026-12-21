@@ -1,0 +1,74 @@
+{
+  "purpose": "schema semantics probes on our own m=10 control; probes 1,2,4 expected rejected, probe 3 (automorphism relabeling) expected to remain a valid checked_noncertificate control",
+  "probes": [
+    {
+      "probe": "m11_claim_on_m10",
+      "manifest_rel": "outputs/probes/m11_claim_on_m10.manifest.json",
+      "report_rel": "outputs/logs/probe_m11_claim_on_m10.json",
+      "exit_code": 1,
+      "ok": false,
+      "accepted": false,
+      "status": "rejected",
+      "failed_checks": [
+        "claim.m_equals_11"
+      ],
+      "basic_validation_problems": [
+        "povm_m11_code requires m == 11"
+      ],
+      "n_checks": 29
+    },
+    {
+      "probe": "tampered_sha256",
+      "manifest_rel": "outputs/probes/tampered_sha256.manifest.json",
+      "report_rel": "outputs/logs/probe_tampered_sha256.json",
+      "exit_code": 1,
+      "ok": false,
+      "accepted": false,
+      "status": "rejected",
+      "failed_checks": [
+        "data.sha256"
+      ],
+      "basic_validation_problems": [
+        "data.sha256 mismatch: declared=0000000000000000000000000000000000000000000000000000000000000000 actual=9976b5ba2321580b26b977128e49e03e6c761cf1e694852faddd14be2e1e2204"
+      ],
+      "n_checks": 28
+    },
+    {
+      "probe": "reversed_sites_automorphism",
+      "manifest_rel": "outputs/probes/reversed_sites_automorphism.manifest.json",
+      "report_rel": "outputs/logs/probe_reversed_sites_automorphism.json",
+      "exit_code": 0,
+      "ok": true,
+      "accepted": false,
+      "status": "checked_noncertificate",
+      "failed_checks": [],
+      "basic_validation_problems": [],
+      "n_checks": 28
+    },
+    {
+      "probe": "swapped_sites_unpermuted",
+      "manifest_rel": "outputs/probes/swapped_sites_unpermuted.manifest.json",
+      "report_rel": "outputs/logs/probe_swapped_sites_unpermuted.json",
+      "exit_code": 1,
+      "ok": false,
+      "accepted": false,
+      "status": "rejected",
+      "failed_checks": [
+        "orthogonality.confusable_pairs_zero"
+      ],
+      "basic_validation_problems": [],
+      "n_checks": 28
+    }
+  ],
+  "summary": {
+    "rejected_probe_names": [
+      "m11_claim_on_m10",
+      "tampered_sha256",
+      "swapped_sites_unpermuted"
+    ],
+    "noncertificate_probe_names": [
+      "reversed_sites_automorphism"
+    ],
+    "accepted_any": false
+  }
+}

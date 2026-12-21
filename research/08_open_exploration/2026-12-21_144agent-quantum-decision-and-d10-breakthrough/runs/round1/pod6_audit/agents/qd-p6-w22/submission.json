@@ -1,0 +1,174 @@
+{
+  "agent": "qd-p6-w22",
+  "pod": "Pod 6 — independent adversarial auditor",
+  "round": 1,
+  "tree_id": "tree-a7e8c2de89848c9d",
+  "assignment": "Implement and self-test a standalone exact rational linear algebra utility using fractions.Fraction only: RREF/Gaussian elimination, rank, determinant, nullspace, rational matrix multiply/inverse/solve, symmetric LDL^T with pivoting (zero pivots/indefinite/singular handled), exact PSD decision, and exact check of Y = L D L^T with D diagonal nonnegative; exhaustive small-matrix tests and random integer cross-checks; deliver module, tests, captured outputs, README, submission.",
+  "status": "complete",
+  "result": "ALL_TESTS_PASSED",
+  "isolation": {
+    "read_pods_1_to_5_round1_outputs": false,
+    "writes_only_under": "runs/round1/pod6_audit/agents/qd-p6-w22/",
+    "git_commands": false,
+    "installs": false,
+    "modified_checks": false,
+    "pycache_or_binaries_left": false
+  },
+  "environment": {
+    "cuda_visible_devices": "",
+    "python": "3.15.0",
+    "interpreter": "/opt/homebrew/opt/python@3.15/bin/python3 -B -W error",
+    "dependencies": "Python standard library only: fractions, re (tests also use itertools, random with fixed local seeds, traceback)",
+    "sympy_used": false,
+    "numpy_used": false,
+    "floats_in_certificate_math": false
+  },
+  "commands": {
+    "tests": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error test_exact_rational_linalg.py",
+    "demo": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error demo_exact_rational_linalg.py"
+  },
+  "test_results": {
+    "top_level_tests_total": 15,
+    "top_level_tests_passed": 15,
+    "top_level_tests_failed": 0,
+    "exit_code": 0,
+    "stderr_bytes": 0,
+    "final_line": "ALL TESTS PASSED",
+    "deterministic": true,
+    "test_names": [
+      "test_rational_coercion",
+      "test_shape_and_error_handling",
+      "test_basic_matrix_arithmetic",
+      "test_rref_known_cases",
+      "test_rref_random_and_properties",
+      "test_determinant_known_cases",
+      "test_determinant_exhaustive_small_integer",
+      "test_inverse_and_solve",
+      "test_ldlt_psd_known_cases",
+      "test_congruence_general_ldlt",
+      "test_check_ldlt_psd_tamper",
+      "test_psd_exhaustive_small_symmetric",
+      "test_random_symmetric_psd_cross_check",
+      "test_determinism_and_formatting",
+      "test_large_enough_exact_psd_certificate"
+    ]
+  },
+  "demo_results": {
+    "exit_code": 0,
+    "stderr_bytes": 0,
+    "final_line": "DEMO COMPLETED ALL ASSERTIONS",
+    "highlights": {
+      "psd_2x2": {
+        "Y": [[4, 2], [2, 5]],
+        "L": [["1", "0"], ["1/2", "1"]],
+        "D": ["4", "4"],
+        "check_ok": true,
+        "max_abs_error": "0"
+      },
+      "nonpsd_zero_diagonal": {
+        "Z": [[0, 1], [1, 0]],
+        "reason": "zero_diagonal_nonzero_offdiagonal",
+        "witness_v": ["1", "-1"],
+        "vT_Z_v": "-2"
+      },
+      "general_indefinite_zero_diagonal": {
+        "M": [[0, 1, 0], [1, 0, 0], [0, 0, -1]],
+        "inertia": [1, 2, 0],
+        "D": ["-1", "2", "-1/2"],
+        "ldlt_general_exact": true
+      },
+      "tampered_L": {
+        "check_ok": false,
+        "max_abs_error": "1001/250000"
+      }
+    }
+  },
+  "module_api": {
+    "module": "exact_rational_linalg.py",
+    "arithmetic": "fractions.Fraction + re only; strict rational encoding int (not bool) | Fraction | ^[+-]?[0-9]+(/[0-9]+)?$ with positive denominator",
+    "rref_rank_nullspace": [
+      "rref",
+      "rref_with_pivots",
+      "rref_with_transform",
+      "rank",
+      "nullspace",
+      "row_space_basis",
+      "column_space_basis",
+      "quadratic_form"
+    ],
+    "determinants": ["determinant", "bareiss_determinant"],
+    "matrix_arithmetic_inverse_solve": [
+      "zeros",
+      "identity",
+      "transpose",
+      "mat_add",
+      "mat_sub",
+      "mat_scale",
+      "mat_mul",
+      "mat_vec_mul",
+      "inverse",
+      "solve_linear_system",
+      "solve",
+      "solve_unique",
+      "solve_matrix"
+    ],
+    "symmetric_ldlt_and_psd": [
+      "congruence_diagonalize",
+      "inertia",
+      "is_psd_congruence",
+      "ldlt_congruence",
+      "ldlt_psd",
+      "is_psd",
+      "psd_principal_minor_certificate",
+      "is_psd_principal_minors"
+    ],
+    "exact_certificate_check": [
+      "check_ldlt_factorization",
+      "check_ldlt_psd",
+      "assert_ldlt_psd"
+    ],
+    "formatting": ["to_fraction", "as_vector", "as_matrix", "fraction_to_str", "vector_to_strs", "matrix_to_strs"]
+  },
+  "algorithm_notes": {
+    "psd_ldlt": "Deterministic symmetric diagonal-pivot LDL^T. Positive pivots are eliminated by exact Schur complements; zero diagonal entries are skipped by symmetric permutation pivoting; an all-zero remaining block gives zero D entries (singular PSD success); a negative pivot returns exact rational v with v^T Y v = D[k] < 0; a zero-diagonal active block with nonzero off-diagonal a returns exact rational v with v^T Y v = -2|a| < 0.",
+    "general_congruence": "Exact congruence diagonalization C^T A C = diag(D) for every symmetric rational matrix, using row/column i += row/column j when an active block has all-zero diagonal and a nonzero off-diagonal entry. ldlt_congruence returns L = C^{-T} with A = L diag(D) L^T for indefinite and singular matrices.",
+    "psd_cross_checks": "ldlt_psd (Schur complement), is_psd_congruence (Sylvester inertia), and psd_principal_minor_certificate (all principal minors >= 0) are three independent exact decisions. PSD cases have exact L D L^T factorization certificates; non-PSD cases have exact negative-direction and/or negative principal-minor witnesses.",
+    "ldlt_check": "check_ldlt_psd recomputes every entry of L diag(D) L^T with Fractions and requires symmetry, shapes, D diagonal, D nonnegative, and exact entrywise equality (max_abs_reconstruction_error == 0); D may be a length-n vector or n x n diagonal matrix. No tolerance."
+  },
+  "coverage_counts": {
+    "determinant_2x2_exhaustive_entries_-2_to_2": 625,
+    "determinant_2x2_singular": 129,
+    "determinant_3x3_exhaustive_entries_-1_to_1": 19683,
+    "determinant_4x4_random_vs_local_leibniz_and_bareiss": 40,
+    "symmetric_psd_2x2_exhaustive_entries_-2_to_2": 125,
+    "symmetric_psd_2x2_psd_count": 19,
+    "symmetric_psd_3x3_exhaustive_entries_-1_to_1": 729,
+    "diagonal_psd_3x3_exhaustive_entries_-2_to_2": 125,
+    "random_integer_invertible_and_solve_matrices_sizes_1_to_5": 125,
+    "constructed_consistent_rectangular_systems": 30,
+    "random_symmetric_integer_matrices_sizes_1_to5": 125,
+    "random_symmetric_rational_matrices_sizes_2_to4": 45,
+    "gram_psd_matrices_n_1_to_6_all_r_0_to_n+1_trials3": 105,
+    "constructed_congruence_known_inertia": 40,
+    "random_rref_property_matrices_12_shapes_x_12_plus_zero": 156,
+    "large_end_to_end_gram_order": 8
+  },
+  "artifacts_sha256": {
+    "exact_rational_linalg.py": "665f5e7eb6b0417ef6e7831a77e402f50dd374d974812c57aff84f5acb56bdf5",
+    "test_exact_rational_linalg.py": "2151eeb1d8824dcff4fafb892dd27e99384aa5bf6af00ee0452ec3d8fbe3bcdf",
+    "demo_exact_rational_linalg.py": "fba0d844d03b3f54854fd7d671480d2c343a31f74520d1cb4b0c45ea130893b4",
+    "test_output.txt": "04433da1e4aa66ed8c2832eeb9c9a761a338f3ddc15906a42dc8013c8c0eef4f",
+    "demo_output.txt": "da4997817415e9f8883ec0937dc5bfd0256fd05bbd095691bce9d193759e863d",
+    "README.md": "0394251fcf5f4cedc344dfb58a0fbd1b9636f839ce9d7ed9feb84d86f8a55c30"
+  },
+  "honest_scope": "General exact rational linear algebra utility and self-test deliverable for Pod 6's rational Farkas/PSD audit infrastructure. No new mathematical bound, quantum result, or Theta(C7) corridor claim is made. Standalone; shares no code with checks/verify_rational_farkas.py and does not modify checks/ or any other path.",
+  "deliverables": [
+    "exact_rational_linalg.py",
+    "test_exact_rational_linalg.py",
+    "test_output.txt",
+    "demo_exact_rational_linalg.py",
+    "demo_output.txt",
+    "README.md",
+    "submission.json"
+  ]
+}

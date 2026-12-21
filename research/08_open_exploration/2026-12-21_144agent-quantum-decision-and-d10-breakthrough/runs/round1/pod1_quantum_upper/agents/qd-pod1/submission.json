@@ -1,0 +1,78 @@
+{
+ "agent": "qd-pod1",
+ "pod": "pod1_quantum_upper",
+ "role": "lead",
+ "tree": "tree-a7e8c2de89848c9d",
+ "shared_task": "task-35",
+ "campaign": "2026-12-21_144agent-quantum-decision-and-d10-breakthrough",
+ "round": 1,
+ "status": "complete_honest_negative",
+ "verdict": "No alpha*(C7\u22a02)<=10 certificate obtained; alpha*(C7\u22a02) in {10,11} remains open. Four blockers were addressed: explicit-zero bloat removed (749,500 stored -> 269,877 true nnz, 0 explicit zeros); 552 structural zero columns (X 3, E 177, T 372) identified, eliminated and independently verified; rank-21 inequality redundancy claim corrected to 19 essential rows / 25 implied modulo equalities with exact rational witnesses; max-p semantics replaced by direct homogeneous-cone m=11 feasibility/Farkas formulation C cap {p=1} (with t=tau(1) free). Exact rational Farkas exclusion certificate: NONE. High-precision CLARABEL on the cleaned 4,378-var model: setup 15.5s and no completed iteration in 75-90s (chordal decomposition 22->40 PSD cones); prior unreduced 577s/iter. SCS diagnostics (not certificates): cleaned reduced max-p p~0.0204054 (dual bound +0.020403), PSD min eig -5.3e-5; tightened 746-row augmented model p~0.0204078, dual +0.0204072, aug-eq residual 1.2e-8, min eig -6.0e-5; independent w17 reproduction p~0.0204059; fixed p=1/49 p~0.02040816. Degree-3 calibration m=3,4,5,10 gives p=1/49 exactly; m=11 also near 1/49. Conclusion: the degree-4 clique-localizer K-lift is numerically saturated at the d=1 normalization cap p=1/49 at m=11 and does NOT exclude m=11; no Farkas/dual D<=0 certificate exists for this relaxation. New finding: the valid optional V_Q Gram localizer K_V=[[L_H2,L_HVQ],[L_HVQ*,L_VQ2]] (V_Q=sum_i B_i(Q0)), omitted from the K-lift, is strongly violated at the SCS candidate (min eig -0.0426) - concrete Round-2 strengthening to test. Gap strip inequality remains open; projections rank bound proved all d, operator bound refuted.",
+ "claims": [
+  {
+   "claim": "cleaned reduced m=11 K-lift: 4,957 vars -> 4,378 free after 552 zero cols + 27 pivots; 22 PSD blocks; 44 ineq",
+   "status": "computer-assisted exact arithmetic",
+   "evidence": "agents/qd-pod1/outputs/{Ared.npz,reduction_map.npz,reduction_summary.json}"
+  },
+  {
+   "claim": "augmented 746 independent equality rows (old 53 + 552 zeros + 167 sum-rule) -> 4,211 free; 749/4,208 with 3 cross rules",
+   "status": "computer-assisted exact (two-prime rank; exact T_aug)",
+   "evidence": "agents/qd-p14/outputs/augmented_rows_basis.npz; agents/qd-pod1/outputs/{A_aug_rows.npz,vq_blocks*}"
+  },
+  {
+   "claim": "SCS diagnostics on cleaned/tightened m=11 K-lift reach p~0.020405/0.020408 with matching duals and PSD min eig -5..-6e-5",
+   "status": "numerical diagnostic only (NOT a certificate)",
+   "evidence": "agents/qd-pod1/outputs/scs_probe.json, scs_aug_probe.json, scs_candidate_raw_check.json; agents/qd-p1-w17/outputs/*"
+  },
+  {
+   "claim": "rank-21 inequality deficiency does not justify dropping 23 rows; 19 essential rows, 25 implied modulo equalities with exact rational witnesses",
+   "status": "computer-assisted exact rational",
+   "evidence": "agents/qd-p1-w05/outputs/redundancy_report.json; agents/qd-p1-w16/outputs/blocker_audit.json"
+  },
+  {
+   "claim": "exact rational Farkas/exclusion certificate for alpha*<=10",
+   "status": "NONE obtained",
+   "evidence": "no rational_farkas exclusion manifest; w09/w15 pipelines selftested only; no valid dual Y>=0"
+  },
+  {
+   "claim": "optional valid V_Q Gram localizer violated at SCS candidate (K_0 PSD ~0, K_V min eig -0.0426)",
+   "status": "numerical probe; valid constraint, not yet added to solved model",
+   "evidence": "agents/qd-pod1/outputs/vq_block_probe.json (+ vq_blocks.npz when rebuilt)"
+  },
+  {
+   "claim": "Gap strip inequality Tr V_P<=3 general noncommuting open; subspace-dim lemma refuted d>=4; projection rank bound proved all d; sum P_b<=3I refuted d=7",
+   "status": "mixed proved/refuted/open",
+   "evidence": "agents/qd-p1-w18..w23"
+  },
+  {
+   "claim": "valid optional V_Q Gram localizer added to tightened m=11 K-lift drops SCS p from ~0.020408 to ~1.70e-4 (dual bound 8.49e-5, still decreasing at 158s time limit)",
+   "status": "numerical diagnostic only; not converged; not a certificate",
+   "evidence": "agents/qd-pod1/outputs/scs_vq_probe.{json,log}, scs_vq_x.npz, vq_blocks.npz, vq_blocks_at_scs.json"
+  }
+ ],
+ "blockers": {
+  "explicit_zero_bloat": "FIXED: 749,500 stored nnz -> 269,877 true; cleaned matrices 0 explicit zeros; Ared 276,629 nnz",
+  "552_missing_zero_rows": "FIXED: 552 = X 3 [392,393,396] + E 177 + T 372; eliminated via reduction_map / augmented basis",
+  "redundant_inequalities": "CORRECTED: rank 21 != 23 removable; 19 essential, 25 implied modulo equalities with exact rational witnesses; model keeps all 44 rows",
+  "max_p_semantics": "REPLACED: homogeneous cone with t=tau(1) free; m=11 exclusion iff C cap {p=1}=empty; exact Farkas formulation; numerically C cap {p=1} appears feasible so no certificate"
+ },
+ "evidence": [
+  "agents/qd-pod1/scripts/clean_build.py",
+  "agents/qd-pod1/scripts/zeros_and_elim.py",
+  "agents/qd-pod1/scripts/build_augmented.py",
+  "agents/qd-pod1/scripts/scs_probe.py",
+  "agents/qd-pod1/scripts/scs_aug_probe.py",
+  "agents/qd-pod1/scripts/homog_feas_probe.py",
+  "agents/qd-pod1/scripts/test_vq_block.py",
+  "agents/qd-pod1/scripts/build_vq_blocks.py",
+  "agents/qd-pod1/outputs/"
+ ],
+ "honest_gaps": [
+  "No exact/rational Farkas or interval dual certificate; no npa_degree4 manifest (no valid CLARABEL primal/dual arrive).",
+  "fragile SCS feasibility evidence only (min PSD eig ~-5e-5, residual ~1e-4): the K-lift appears feasible near p=1/49, not certified either way.",
+  "Full degree-4 moment matrix M4 (31,809 free params) not solved/tested.",
+  "Optional valid V_Q Gram localizers omitted from K-lift but violated at SCS point; adding them is the concrete next test.",
+  "alpha*(C7\u22a02) in {10,11} unchanged."
+ ],
+ "new_vq_gram_result": "Adding the valid optional V_Q Gram localizer blocks (10 symmetry-reduced blocks, 13,552 svec rows; full-space validated min eig -0.042622 at the old SCS candidate) to the tightened 746-eq m=11 K-lift drops SCS max-p from p~0.020408 to p=0.00016974 after 3,875 iters/158s (time-limited, not converged; dual bound +8.49e-5, aug eq residual 5.0e-8, ineq 1.6e-8, min PSD eig -1.28e-5). The objective is still decreasing: strong numerical evidence the strengthened degree-4 model is (near-)infeasible at m=11 and the V_Q Gram localizer is the missing valid constraint. Diagnostic only; NO certificate yet."
+}

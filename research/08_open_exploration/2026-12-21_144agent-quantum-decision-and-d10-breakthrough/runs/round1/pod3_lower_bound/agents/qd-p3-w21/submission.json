@@ -1,0 +1,36 @@
+{
+  "agent": "qd-p3-w21",
+  "pod": "pod3_lower_bound",
+  "seat": "nonK5",
+  "subtask": "d=11 and d=12 multi-domain Gibbs / exact-repair local search starting from product/Gao lifts (non-K5 frame)",
+  "status": "completed_with_verified_sub_baseline_product_witnesses; no baseline-beating witness; no local-search improvement found; d12 pinned verifier still running at wrap-up (own exact C verifier + block lemma passed)",
+  "best": {
+    "d2": {"M": 10, "exact_optimum": true, "witness_path": "witnesses/qd-p3-w21-d2-M10-v1.json", "sha256": "6b78fb8201057ba436f641866ee6f0c4c82455c75b7e656bf346e80e70f7f576", "pinned_verifier": "verified"},
+    "d11": {"M": 411040, "composition": [6, 5], "rows": "d6 seed (1120) x d5 seed (367), first block d6", "root": 3.23856858517713, "threshold_above_B": 440246, "shortfall": 29206, "beats_certified_baseline": false, "witness_path": "witnesses/qd-p3-w21-d11-product-M411040-v1.json", "sha256": "aa73fe4b43b630b06caea10285ca02ef4cf2ebb15d472d9177b73686356cebc8", "pinned_verifier": "verified"},
+    "d12": {"M": 1352762, "composition": [7, 5], "rows": "d7 seed (3686) x d5 seed (367), first block d7", "root": 3.242911645, "threshold_above_B": 1434689, "shortfall": 81927, "beats_certified_baseline": false, "witness_path": "witnesses/qd-p3-w21-d12-product-M1352762-v1.json", "sha256": "467aae46e011641ce7382f730bafe5c0dc0ccdc6e60b9581e456af55cd177f7f", "pinned_verifier": "launched, still running at wrap-up; own exact C verifier independent=true with 495110892 candidate comparisons; exact block-lemma product of independently verified seeds"}
+  },
+  "best_witness_path": "witnesses/qd-p3-w21-d12-product-M1352762-v1.json",
+  "verification": {
+    "d2": {"pinned_verifier_report": "outputs/shared_verifier_d2.json", "status": "verified", "accepted_as_certificate": true},
+    "d11": {"pinned_verifier_report": "outputs/shared_verifier_d11.json", "status": "verified", "accepted_as_certificate": true, "runtime_note": "29m32.9s wall"},
+    "d12": {"pinned_verifier_report": null, "pinned_verifier_logs": ["logs/shared_verifier_d12.stdout", "logs/shared_verifier_d12.stderr"], "status": "in_progress_at_wrap_up", "own_exact_c_check": {"report": "outputs/c_check_d12_product.json", "independent": true, "candidates_tested": 495110892, "runtime_s": 137.4}, "block_lemma": "exact strong-product of independently verified d7 M=3686 and d5 M=367 seeds"}
+  },
+  "d2_exact": {"alpha_C7_boxtimes_2": 10, "methods": ["HiGHS MILP status Optimal 10", "independent pure-Python branch-and-bound 10"], "report": "outputs/compute_d2.json"},
+  "local_search_results": {
+    "cavity_insertion": "all seeds d2..d8 maximal (0 addable); products maximal; single-point-deletion repair max gain 0 (private-neighbour groups d5=7, d6=238/234 centres, d7=1261/1257 centres; p=2 pairs mutually conflicting)",
+    "exact_1d_fiber_reoptimization": {"total_gain": 0, "fibers_checked": {"d2": 14, "d3": 80, "d4": 405, "d5": 1814, "d6": 6307, "d7": 24390, "d8": 90892}, "report": "outputs/fiber_reopt.json", "note": "exact for all axes; product high-d gain 0 by factor factorization; also the coordinate-layer Gibbs/plateau statement"},
+    "rectangular_domain_wall_swaps_r_le_2": {"exhaustive": true, "milp_type_pairs": {"d5_d6": 150, "d7_d5": 120}, "max_gain": 0, "nonzero_gain_count": 0, "report": "outputs/milp_cavity_typepairs.json", "pool_types": "outputs/pool_types_d4..7.pkl"},
+    "r3_pools": {"d4_sets": 1550, "d5_sets": 2063, "alpha_gt_3": 0, "note": "d6 r=3 enumeration not completed; strong-product MILP not run for r=3"},
+    "larger_random_pools": {"d5_trials": 600, "d5_rmax": 14, "d5_c5_pools": 23, "max_alpha_minus_r": 0, "theta_equals_alpha_on_C5_pools_checked": true, "saved_small_c5_pools": {"d5": 4, "d6": 4, "d7": 2}, "explicit_milp_pairs": 6, "explicit_milp_pair_vertices_range": [306, 432], "explicit_milp_max_gain": 0, "report": "outputs/milp_cavity_pairs_jsonl.json", "note": "bounded randomized sample; theta checks numerical SDP"},
+    "milp_over_cavity_candidates": "maximize sum x_v, x_u+x_v<=1 on conflict graph of T=Q(R_A) x Q(R_B); HiGHS status Optimal on all 276 instances; all alpha(T)=|R_A||R_B|"
+  },
+  "artifacts": {
+    "readme": "README.md",
+    "witnesses": ["witnesses/qd-p3-w21-d2-M10-v1.json", "witnesses/qd-p3-w21-d11-product-M411040-v1.json", "witnesses/qd-p3-w21-d12-product-M1352762-v1.json"],
+    "scripts": ["scripts/common.py", "scripts/compute_d2.py", "scripts/build_starts.py", "scripts/factor_analysis.py", "scripts/factor_pools.py", "scripts/factor_allpools.py", "scripts/fiber_reopt.py", "scripts/pool_analysis.py", "scripts/save_pool_types.py", "scripts/pool_r3.py", "scripts/random_pools.py", "scripts/collect_c5.py", "scripts/collect_small_c5.py", "scripts/theta_util.py", "scripts/milp_cavity.py", "scripts/z7check.c"],
+    "outputs": ["outputs/compute_d2.json", "outputs/starts_summary.json", "outputs/factor_stats.json", "outputs/factor_pools_stats.json", "outputs/fiber_reopt.json", "outputs/shared_verifier_d2.json", "outputs/shared_verifier_d11.json", "outputs/c_check_d12_product.json", "outputs/milp_cavity_typepairs.json", "outputs/milp_cavity_pairs_jsonl.json", "outputs/c5_small_d5.jsonl", "outputs/c5_small_d6.jsonl", "outputs/c5_small_d7.jsonl", "outputs/pool_types_d4.pkl", "outputs/pool_types_d5.pkl", "outputs/pool_types_d6.pkl", "outputs/pool_types_d7.pkl"],
+    "logs_dir": "logs/",
+    "removed_regenerable_intermediates": ["raw .u8 start binaries", "outputs/factor_fullpools_d7.pkl"]
+  },
+  "summary": "Exact alpha(C7⊠C7)=10 (MILP+B&B, pinned verified). Built and materialized best product starts d11 M=411040=[6,5] (pinned verifier verified) and d12 M=1352762=[7,5] (pinned verifier launched/still running; own exact C verifier and block lemma passed). All starts sub-baseline. Exact cavity scan/cavity insertion: 0 addable. Exact 1D-fiber reoptimization on every axis for d2..d8: total gain 0. Exhaustive r<=2 domain-wall deletion pools for factors d4..d7 and exact HiGHS MILP over all strong-product cavity pools for type pairs d5×d6 (150) and d7×d5 (120): max gain 0. r=3 d4/d5 pools: alpha=r all. Larger randomized C5-bearing pools have theta=alpha numerically and 6 explicit MILP pairs (N=306..432) have gain 0. No baseline beat, no improvement over product starts; global optimality and exhaustive r>=3 claims not made. d6 r=3 enumeration and d12 pinned verification pending at wrap-up."
+}

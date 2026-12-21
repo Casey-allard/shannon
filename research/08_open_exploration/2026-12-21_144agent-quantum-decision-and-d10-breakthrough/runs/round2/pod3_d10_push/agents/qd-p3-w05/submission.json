@@ -1,0 +1,73 @@
+{
+  "agent": "qd-p3-w05",
+  "pod": "pod3_d10_push",
+  "round": 2,
+  "seat": "d10",
+  "subtask": "Attack the giant c<=2 cavity / multi-point swap MILP of the d10 M=134705 Gao seed; decompose giant (min-cut/clique cover/window ILP/local search/SA) for positive-gain independent sets; attack the 4 open size-358 allowed masks and coupled exchanges.",
+  "status": "completed_no_improvement",
+  "best": {
+    "d": 10,
+    "M": 134753,
+    "produced_by_this_agent": false,
+    "note": "Round-2 verified best d10 M=134753 (canonical PS, sibling w02) unchanged; seed M=134705 unchanged. Threshold to beat baseline is 135093. No M>134753 witness produced by this agent; no improvement over M=134705 either.",
+    "beats_baseline": false,
+    "threshold_d10": 135093
+  },
+  "witness_path": null,
+  "verification": {
+    "new_witness_materialized": false,
+    "pinned_verifier_invoked": false,
+    "independent_checks": [
+      "r2_small_milp.py: exact profit MILP on all 1331 small components of round-1 c<=2 coupled graph; all status Optimal, optimum histogram {0:1331}, sum 0",
+      "r2_block_subpools.py aux: exact MILP on auxiliary-only subpool (5858 cells, 2908 blockers, 27,296 rows); Optimal obj 0; selected 1505 cells with 1505 blockers net 0",
+      "r2_bb_components.py: BxB subpool 152710 cells splits into 335 components (largest 75333; next 1593,1557,1200x5,1130,207x315,172x11); all 334 components <=1593 cells exact MILP Optimal obj 0",
+      "r2_bb_giant_milp.py --lp-only: exact LP relaxation of 75333-cell component max profit 20928.5 (x in {0,0.5}); only upper bound obtained",
+      "r2_rowcol_milp.py: exact profit MILP on each of 183 row fibers and 183 column fibers (+attached c1 cells): 366/366 Optimal with optimum 0",
+      "r2_window_milp.py: 180 exact window MILPs (random row/col subsets, rectangles, coordinate windows, blocker neighborhoods, random blocker subsets) all Optimal obj 0",
+      "r2_profit_greedy.py: best feasible profit 0; r2_lp_round.py: 167 LP-guided rounding trials + local search best score 0",
+      "r2_refill_358.py: corrected LNS on four size-358 cosets (rows 482,594,632,726; allowed 14566 each): best stays 358, 0 conflicts, all allowed, ~7.7k iters each"
+    ],
+    "bounds": {
+      "giant_c_le_2_pool_optimum": "exact 0 on all solved subpools (small components, aux-only, 334 BxB components, 366 row/col fibers, 180 windows); remaining single 75333-cell component: 0 <= OPT <= 20928.5 (LP bound), best feasible found 0",
+      "size358_cosets_alpha": "lower bound 358 (current fiber, verified); exact optimum not proven; no >358 independent set found by LNS"
+    },
+    "retracted_or_invalid": [
+      "first run of r2_refill_358.py reported invalid ~9500-9650 vertex sets with ~1.4M conflict incidences (state-reversion bug decrementing counts for unapplied trial additions); bug fixed, buggy outputs deleted/overwritten, corrected runs all show best 358 with 0 conflicts",
+      "full 75333-cell MILP launched with time_limit 240s did not return within 13m24s and was killed; no incumbent/dual bound claimed from it"
+    ]
+  },
+  "artifacts": [
+    {"path": "README.md", "role": "full round-2 report with commands/results/bounds"},
+    {"path": "r2_small_milp.py", "role": "exact small-component profit MILPs"},
+    {"path": "r2_small_milp_out.json", "role": "small-component results, optimum 0 x1331", "sha256": "4c8b671ac43a654853194bf22aebeb8161181eb61fe5d5ad036978fc839402dc"},
+    {"path": "r2_small_milp_stdout.txt", "role": "captured output"},
+    {"path": "r2_block_subpools.py", "role": "block-induced subpool MILPs"},
+    {"path": "r2_subpool_aux.json", "role": "aux-only exact optimum 0", "sha256": "fcd79626304a897fe65184ac582a01b87905e94cf7857c1677093fa9b8158f2e"},
+    {"path": "r2_subpool_aux_stdout.txt", "role": "captured output"},
+    {"path": "r2_bb_components.py", "role": "BxB subpool decomposition and exact component MILPs"},
+    {"path": "r2_bb_components_out.json", "role": "335 components; 334 exact optimum 0", "sha256": "6634d45ee86330b628bc6360dd06b09e9d3459df111ca93826b5db2c691391f4"},
+    {"path": "r2_bb_components_stdout.txt", "role": "captured output"},
+    {"path": "r2_bb_giant.npz", "role": "75333-cell component cells", "sha256": "f4ffadc8da7cd8a246c4df7ab926a18bd40e250f161050caeb39ba94998fa4af"},
+    {"path": "r2_bb_giant_milp.py", "role": "LP + MILP model for 75333-cell component"},
+    {"path": "r2_bb_giant_lp.json", "role": "LP optimum 20928.5", "sha256": "23bae3a3f2a03bacd8372e6c3fa2175a67202e415212038dfa328289c6aaa114"},
+    {"path": "r2_bb_giant_lp.npz", "role": "LP solution vectors"},
+    {"path": "r2_bb_giant_lp_stdout.txt", "role": "captured LP output"},
+    {"path": "r2_bb_giant_milp_stdout.txt", "role": "records killed full-MILP attempt (no result)"},
+    {"path": "r2_rowcol_milp.py", "role": "exact per-row/column fiber profit MILPs"},
+    {"path": "r2_rowcol_milp_out.json", "role": "366/366 optimum 0", "sha256": "e64c466b34565de518c032f34f4d97d87c771f4cf1cb65b08ad4f4d362710567"},
+    {"path": "r2_rowcol_milp_stdout.txt", "role": "captured output"},
+    {"path": "r2_window_milp.py", "role": "targeted window profit MILPs"},
+    {"path": "r2_window_milp_out.json", "role": "180 windows all optimum 0", "sha256": "15b468655bbe8eed37086d8a722f74f6638ccd326a45453fec928ec47e26cfc5"},
+    {"path": "r2_window_milp_stdout.txt", "role": "captured output"},
+    {"path": "r2_profit_greedy.py", "role": "randomized investment-greedy profit search"},
+    {"path": "r2_profit_greedy_r1.json", "role": "best profit 0", "sha256": "100346f1fce68f32a8fc822b31084c218bca3ddc7781ce94bf13b058ee3a6d19"},
+    {"path": "r2_lp_round.py", "role": "LP-guided randomized rounding + local search"},
+    {"path": "r2_lp_round_out.json", "role": "best score 0", "sha256": "3cf1f75eb33fbd51873188a7fd6262d0563c67f8cfafb4b6cec277f5589cc068"},
+    {"path": "r2_refill_358.py", "role": "size-358 coset allowed-set LNS (corrected)"},
+    {"path": "r2_refill358_row482.json", "role": "best 358, 0 conflicts", "sha256": "d05c0b7c3154d90b74b0dad0d5af497fe261ffc3d7863c3d8cab9dac5dc69618"},
+    {"path": "r2_refill358_row594.json", "role": "best 358, 0 conflicts", "sha256": "ece20abda90bddcb6c9b8e5aeecd881b6e8b4e252d4d80c7975fdddb1d260a48"},
+    {"path": "r2_refill358_row632.json", "role": "best 358, 0 conflicts", "sha256": "f387a1f37649f8531a7bbaecf27db2f724e702eb016b9dd4d10afabffcd712b1"},
+    {"path": "r2_refill358_row726.json", "role": "best 358, 0 conflicts", "sha256": "e30ca06248ef23e480305350ca389d463a073813004baf0a5bcd528c28d58e89"}
+  ],
+  "summary": "Round 2 attacked the giant c<=2 cavity of the d10 M=134705 Gao seed. Exact profit-MILP optima are 0 for all 1,331 small round-1 components, the auxiliary-only subpool (5,858 cells/2,908 blockers), 334 of 335 BxB-interior components (all <=1,593 cells), all 366 single-row/column fibers, and 180 targeted windows. The single remaining 75,333-cell BxB component is a structured 183x183 blocker sub-grid (33,485 blockers, 357,170 conflict edges); its LP relaxation is exactly 20,928.5 (x in {0,0.5}), the full HiGHS MILP returned nothing within 13m24s and was killed, and randomized greedy / LP-guided rounding / local search found only objective 0. On the four open size-358 cosets (allowed 14,566 each), corrected LNS (~7.7k iterations each) never exceeded the current 358-point fiber (0 conflicts). No positive-gain multi-point swap, no refill gain, no new witness, no baseline beat; best d10 remains prior M=134753 (threshold 135093)."
+}

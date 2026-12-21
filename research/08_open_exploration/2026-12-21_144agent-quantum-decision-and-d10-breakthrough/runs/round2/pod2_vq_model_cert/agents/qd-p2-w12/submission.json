@@ -1,0 +1,58 @@
+{
+  "agent": "qd-p2-w12",
+  "pod": "pod2_vq_model_cert",
+  "assignment": "Independent dual/Farkas-side analysis of the strengthened V_Q model: sign audit, SCS dual objective/bound sign, exclusion-certificate feasibility, K_V dual effects, bounded independent reduced SCS diagnostic",
+  "claim": "Diagnostic only, no certificate. Round-1 scs_vq_probe.py stacked VQ rows as +R, imposing invalid K_V<=0; its p=1.6974e-4 and D=8.491e-5 are not valid-model evidence. The corrected round-2 export has A_vq=-R exactly (hashes/permutation/reduction verified, maxabs diff 0). On the valid-sign model the lead corrected SCS point has p=0.020408282 ~= 1/49 cap, negative old PSD eig -1.18e-4, VQ blocks near PSD (min -1.06e-6), and dual quantity D=b^T y=+0.020414 (>0, above cap; dres 1.07e-3, not dual feasible). Exclusion requires exact D=0 (A^T y=e_p, y in K*)); D~1/49 is vacuous. No dual/Farkas exclusion evidence exists; valid V_Q model appears feasible near cap. In the invalid wrong-sign dual, VQ blocks are essential for stationarity (residual 3.19e-5 -> 938 without their dual gradients) but this is not valid-model evidence.",
+  "status": "diagnostic_only (no Farkas/dual certificate; no m=11 exclusion; no alpha* claim)",
+  "best_residual": null,
+  "best_residual_note": "not a primitive-code search; numeric key metrics are in key_metrics",
+  "key_metrics": {
+    "round1_wrongsign_p": 0.00016973879645575465,
+    "round1_wrongsign_D_bTy": 8.491002575205157e-05,
+    "round1_wrongsign_dual_res_l2": 3.191398202049052e-05,
+    "round1_saved_y_residual_on_wrong_plusR_model": 3.191398202049052e-05,
+    "round1_saved_y_residual_on_valid_minusR_model": 1876.1064554618204,
+    "corrected_export_A_vq_plus_R_maxabs": 0.0,
+    "corrected_lead_p": 0.020408282198113803,
+    "corrected_lead_D_bTy": 0.020414018039406207,
+    "cap_1_over_49": 0.02040816326530612,
+    "corrected_lead_dual_residual": 0.0010708857564977012,
+    "corrected_lead_old_psd_min_eig": -0.00011839426602208714,
+    "corrected_lead_VQ_min_eig": -1.0555475635874709e-06,
+    "independent_reduced_SCS_p_iter97": 0.020279924627904965,
+    "independent_reduced_SCS_D": 0.02016375953570022,
+    "independent_reduced_SCS_pres": 0.006283693232656828,
+    "independent_reduced_SCS_dres": 0.1270260925127393,
+    "independent_reduced_SCS_actual_PSD_slack_min_eig": -0.002200735162544012,
+    "wrongsign_vq_dual_norm": 0.5183924165322276,
+    "wrongsign_vq_gradient_norm": 938.0532307189541,
+    "wrongsign_stationarity_res_without_VQ": 938.0532247428666,
+    "wrongsign_stationarity_res_with_VQ": 3.191398202049052e-05
+  },
+  "scripts": [
+    "scripts/analyze_probe_dual.py",
+    "scripts/analyze_corrected.py",
+    "scripts/scs_reduced_corrected.py"
+  ],
+  "outputs": [
+    "outputs/dual_probe_analysis.json",
+    "outputs/corrected_model_analysis.json",
+    "outputs/scs_reduced_corrected.json",
+    "outputs/scs_reduced_corrected_arrays.npz",
+    "logs/analyze_probe_dual.log",
+    "logs/analyze_corrected.log",
+    "logs/scs_reduced_corrected.log"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "scripts/analyze_probe_dual.py",
+    "scripts/analyze_corrected.py",
+    "scripts/scs_reduced_corrected.py",
+    "outputs/dual_probe_analysis.json",
+    "outputs/corrected_model_analysis.json",
+    "outputs/scs_reduced_corrected.json",
+    "outputs/scs_reduced_corrected_arrays.npz"
+  ],
+  "notes": "Round-1 scs_vq_probe.py used A_vq=+R (wrong sign, K_V<=0); corrected round-2 export uses A_vq=-R exactly (sha256 51caee1a...b199b2ad). Hash/shape/permutation/reduction checks all exact. No certificate; SCS inaccurate. Report critical findings to lead: round-1 p=1.6974e-4 / D=8.491e-5 invalid; corrected model p~1/49 and D~+0.020414 (vacuous, not D=0), so no Farkas exclusion from valid K_V model; independent reduced SCS crude p=0.02028 at 97 iterations with pres=6.3e-3. No subagents, writes only under this agent directory."
+}

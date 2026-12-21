@@ -1,0 +1,165 @@
+{
+  "agent": "qd-p4-w16",
+  "round": 2,
+  "task": "task-44 / R2-4",
+  "assignment": "Independent reimplementation of the V_Q-strengthened model in a different framework/solver path (CVXPY explicit column-major svec / scipy HiGHS LP / direct Clarabel) for cross-check; verify objective/status differences; deliver comparison table.",
+  "status": "complete_with_erratum",
+  "verdict": "NO CERTIFICATE / NO VALID BOUND. The published-sign SCS suppression (p=1.697e-4) came from the sign erratum (+R rows enforcing invalid K_V<=0) and must not be used as evidence of m=11 exclusion. On the corrected-sign model our independent CVXPY-SCS path reaches the p=1/49 cap (optimal_inaccurate, min PSD eig -1.324e-4), and the HiGHS diagonal-relaxation LP attains p=1/49 exactly with zero residuals. alpha*(C7^2) in {10,11} remains open.",
+  "sign_erratum": {
+    "published_initial_export": "VQ rows 19496:33048 were +R instead of -R; conic slack = b-Ax = -R x = -K_V(x), enforcing K_V <= 0 (invalid; valid is K_V >= 0).",
+    "corrected_export": "Pod1 re-exported at 2026-12-21T16:23:35Z with VQ rows = -Rstack; slack = +K_V(x) >= 0; VQ_MODEL_SHA256.json records sign_convention and erratum.",
+    "initial_hashes": {
+      "VQ_full_Apsd_rowmajor.npz": "d31132f791d3101dbbfba4adc0bfdac9b7f3ad6aa9b9f8b46ff4b5f5680e3c91",
+      "VQ_full_Apsd_colmajor.npz": "e856cdd38446367310716cc958ee5c7b9d297ace04a592969829fb47770d9503"
+    },
+    "corrected_hashes": {
+      "VQ_full_Apsd_rowmajor.npz": "51caee1a030490871b4ec1fd892a2e4b1ca75a5da9f2a5da871bfb83b199b2ad",
+      "VQ_full_Apsd_colmajor.npz": "cd68fa434fcf1784c37851f1639b7669a2fb89169cc809c50c2ca7e490db8db9"
+    },
+    "raw_vq_blocks_unchanged": "VQ_blocks_rowmajor.npz sha256 b05bd57f3080333dadd05a657e28b476041757a0de8b4e8df78b5343640dd315 (stores +R; negate when assembling A)",
+    "K_V_eigen_evidence": {
+      "at_scs_aug_x_pre_VQ_candidate": {"x0": 0.020407797316860394, "min_eig_KV_10_reduced_blocks": -0.023989591884809966, "min_block": "A1_triv", "max_eig_KV": 2.6700274376989306, "K_V_is_not_PSD": true},
+      "at_scs_vq_x_VQ_probe_candidate": {"x0": 0.00016973879645575465, "min_eig_KV_10_reduced_blocks": -2.1264925190153423e-06, "min_block": "A1_triv", "max_eig_KV": 5.772807099094755e-06}
+    }
+  },
+  "independent_verification": {
+    "all_18_authoritative_hashes_match": true,
+    "corrected_rebuild_from_round1_primitives_equals_pod1_rowmajor": true,
+    "rebuild_nnz_difference": 0,
+    "Aineq44_rebuild_vs_pod1_max_abs_diff": 0.0,
+    "colmajor_is_rowmajor_permuted": true,
+    "independent_upper_tri_permutation_matches_pod1_perm": true,
+    "cvxpy_PSD_expression_vs_direct_reconstruction_max_abs_diff": {"scs_aug_x": 2.7755575615628914e-17, "scs_vq_x": 1.3234889800848443e-23},
+    "model_shapes": {"n_vars": 4957, "n_eq": 749, "n_ineq": 44, "n_psd_blocks": 32, "total_psd_svec_rows": 33048, "Aeq_nnz": 12864, "Aineq_nnz": 251, "Apsd_nnz": 3463538},
+    "candidate_scs_vq_x_residuals": {"x0": 0.00016973879645575465, "Aeq749_inf": 4.964807400579717e-08, "Aineq44_violation": 1.6244348823765635e-08, "min_psd_eig": -1.2767528853957488e-05, "min_psd_block": "old:M2_triv", "VQ_A1_triv_min_eig": -2.1264925190153423e-06}
+  },
+  "comparison_table": [
+    {
+      "run": "Pod1 Round1 probe",
+      "sign": "published +R (INVALID)",
+      "framework_solver": "direct SCS 3.4.0, 746-eq variant",
+      "status": "solved (inaccurate - reached time_limit_secs)",
+      "p_or_objective": 0.00016973879645575465,
+      "dual_bound": 8.491002575205157e-05,
+      "min_psd_eig": -1.2767528853957488e-05,
+      "min_psd_block": "K0_old:M2_triv",
+      "eq_inf": 4.964807400579717e-08,
+      "ineq_viol": 1.6244348823765635e-08,
+      "elapsed_s": 158.2333869934082,
+      "iters": 3875,
+      "use_as_valid_bound": false
+    },
+    {
+      "run": "ours corrected-sign CVXPY",
+      "sign": "corrected -R",
+      "framework_solver": "CVXPY 1.9.4 explicit symmetric PSD blocks (32 blocks) + SCS 3.4.0",
+      "status": "optimal_inaccurate",
+      "p_or_objective": 0.020408117755684265,
+      "qx_objective": -0.020408117755684265,
+      "min_psd_eig": -0.0001324172705608391,
+      "min_psd_block": "old:E_triv",
+      "eq_inf": 1.1861704586027706e-07,
+      "ineq_viol": 1.3974649809103433e-07,
+      "elapsed_s": 229.649,
+      "solve_s": 228.59,
+      "iters": 301,
+      "cap_1_over_49": 0.02040816326530612,
+      "feasible_certificate": false,
+      "use_as_valid_bound": false
+    },
+    {
+      "run": "ours corrected-sign HiGHS LP",
+      "sign": "corrected -R",
+      "framework_solver": "scipy.optimize.linprog(method='highs') on diagonal PSD relaxation",
+      "status": "optimal",
+      "p_or_objective": 0.02040816326530612,
+      "fun_qx": -0.02040816326530612,
+      "min_psd_eig": null,
+      "eq_inf": 0.0,
+      "ineq_viol": 0.0,
+      "elapsed_s": 0.593,
+      "n_diag_rows": 1219,
+      "use_as_valid_bound": false
+    },
+    {
+      "run": "ours direct Clarabel corrected-sign",
+      "sign": "corrected -R",
+      "framework_solver": "direct clarabel 0.11.1 (Rust), independent colmajor rebuild",
+      "status": "not completed before finalize order",
+      "p_or_objective": null,
+      "use_as_valid_bound": false,
+      "note": "The only direct Clarabel run was on the pre-rebuild-patch +R model and returned NumericalError after 1 iteration; archived under superseded_published_sign."
+    },
+    {
+      "run": "ours superseded CVXPY-SCS (published sign)",
+      "sign": "published +R (INVALID)",
+      "framework_solver": "CVXPY + SCS 3.4.0, 150 s limit",
+      "status": "optimal_inaccurate",
+      "p_or_objective": 0.0005737218685570172,
+      "min_psd_eig": -0.00015370852494248812,
+      "min_psd_block": "old:M2_triv",
+      "eq_inf": 6.242765095530508e-07,
+      "ineq_viol": 2.1421264263358386e-07,
+      "elapsed_s": 225.711,
+      "iters": 401,
+      "use_as_valid_bound": false,
+      "note": "archived only as erratum diagnostic; not a valid model result"
+    },
+    {
+      "run": "ours superseded direct Clarabel pre-rebuild-patch",
+      "sign": "+R (INVALID, pre sign-patch)",
+      "framework_solver": "direct clarabel 0.11.1",
+      "status": "NumericalError",
+      "p_or_objective": 0.0,
+      "dual_objective": -1.9070650929333028,
+      "iters": 1,
+      "elapsed_s": 66.18,
+      "use_as_valid_bound": false
+    }
+  ],
+  "key_numbers": {
+    "one_over_49": 0.02040816326530612,
+    "corrected_cvxpy_scs_p": 0.020408117755684265,
+    "corrected_cvxpy_scs_min_psd_eig": -0.0001324172705608391,
+    "highs_lp_p": 0.02040816326530612,
+    "published_sign_pod1_p": 0.00016973879645575465,
+    "corrected_rebuild_nnz_difference": 0,
+    "authoritative_hashes_checked": 18
+  },
+  "evidence_files": [
+    "README.md",
+    "submission.json",
+    "scripts/independent_audit.py",
+    "scripts/cvxpy_reimpl.py",
+    "scripts/lp_highs.py",
+    "scripts/sign_erratum_check.py",
+    "scripts/direct_clarabel.py",
+    "scripts/direct_scs.py",
+    "outputs/independent_audit.json",
+    "outputs/independent_audit.log",
+    "outputs/cvxpy_scs_corrected.json",
+    "outputs/cvxpy_scs_corrected.log",
+    "outputs/cvxpy_mapping_check.json",
+    "outputs/lp_highs.json",
+    "outputs/lp_highs.log",
+    "outputs/lp_highs_x.npz",
+    "outputs/sign_erratum_check.json",
+    "outputs/sign_erratum_check.log",
+    "outputs/superseded_published_sign/cvxpy_scs_published_sign.json",
+    "outputs/superseded_published_sign/cvxpy_scs_published_sign.log",
+    "outputs/superseded_published_sign/cvxpy_scs_published_sign_t30.json",
+    "outputs/superseded_published_sign/cvxpy_scs_published_sign_t30.log",
+    "outputs/superseded_published_sign/independent_audit_before_erratum.json",
+    "outputs/superseded_published_sign/independent_audit_before_erratum.log",
+    "outputs/superseded_published_sign/direct_clarabel_pre_rebuild_signpatch.json",
+    "outputs/superseded_published_sign/direct_clarabel_pre_rebuild_signpatch.log"
+  ],
+  "limitations": [
+    "No exact/rational Farkas dual and no certificate; alpha*(C7^2) remains open.",
+    "Corrected CVXPY-SCS output is optimal_inaccurate with min PSD eig -1.324e-4; it is not a feasible point. We do not claim corrected model is feasible or infeasible, only that the published-sign p=1.697e-4 suppression is not valid evidence.",
+    "Corrected direct-Clarabel solve was not completed before the finalize order; only a pre-rebuild-patch run is archived (NumericalError).",
+    "HiGHS LP is only a diagonal relaxation of the 32 PSD blocks.",
+    "scripts/direct_scs.py was prepared but not executed before finalize.",
+    "The interface's -0.042622 full-space K_V value was not reproduced at scs_aug_x (our 10-block min is -0.0239896); likely measured at a different reduced candidate; both negative."
+  ]
+}

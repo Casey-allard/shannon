@@ -1,0 +1,86 @@
+{
+  "agent": "qd-p1-w22",
+  "round": 2,
+  "tree": "tree-a7e8c2de89848c9d",
+  "pod": "pod1_quantum_upper_vq",
+  "task": "task-41 (Gap strip sub-track, Round 2)",
+  "assignment": "After w19 refuted SD (d>=4) and w20 refuted sum P_b<=3I, look for a corrected trace inequality or trace-valued matrix Fejer/SOS certificate for Tr V_P<=3; analyze why operator-norm/theta bounds fail; examine V_Q Gram/localizer PSD and tracial rank inequalities; state broken assumptions.",
+  "status": "partial: corrected trace reformulation (CTI, equivalent to Local-S) + new proved adjacent-overlap trace inequality + exact rational operator obstructions + theta/Fejer/localizer analysis; general strip inequality OPEN",
+  "status_scope": "No proof/counterexample of Tr V_{P_a}<=3; no trace-SOS/Fejer/rational certificate; no alpha*(C7^2)<=10 claim. Numeric probes are diagnostics only; exact rational counterexample and algebraic lemmas are proved in OPERATOR_PROOF_R2.md.",
+  "proved": [
+    "w19 d=4 SD counterexample independently rechecked in float64: sum dim V_i=13>12; exact ray SDP on its 14 rays at H=I_4 gives T=9.316058045410733<12 (not a strip counterexample).",
+    "Corrected trace inequality CTI: Local-S iff sum_i f_i(H;R_i)<=3TrH for all cyclic cross-orthogonal range families, where f_i=max{sum_bTrX_i^b: 0<=X_i^b supported R_i^b, sum_bX_i^b<=H}=min{Tr(Y_iH):Y_i>=0, P_bY_iP_b>=P_b}. Proved equivalence and bounds f_i<=min{Tr(HP_{V_i}),sum_bTr(HP_b)}.",
+    "New Lemma: 0<=Tr(S^b S^{b+1})<=(1/4)Tr(H^2) for S^b=sum_i X_i^b; proof via (A-B)^2>=0, orthogonal ranges of Y_i=X_i^b+X_i^{b+1}, compression trace-square monotonicity.",
+    "Square-defect trace pair bound Tr S^b+Tr S^{b+1}<=TrH, hence T<=(7/2)TrH.",
+    "Exact rational d=2 counterexample to operator S^b<=H and V_Q<=H: H=[[1,-1/2],[-1/2,1]], X1=(3/4)|e1><e1|, X2=(3/4)|e2><e2|; H-(X1+X2) has eigenvalue -1/4; all constraints/traces hold.",
+    "Linear PSD dual impossibility for m>=4 using only X_i^b>=0 and H-sum_bX_i^b>=0 (coefficient matching forces Z_i>=I and sum_i Z_i=3I).",
+    "K_V Gram/localizer PSD is tautological for arbitrary self-adjoint H,V_Q; scalar w=1 block is Cauchy-Schwarz only; cannot imply V_Q<=H."
+  ],
+  "obstructions": [
+    "Operator strengthening S=sum X_i^b<=3H and sum P_b<=3I false: d=3 C7 orthogonal representation has top eigenvalue theta(C7)=7cos(pi/7)/(1+cos(pi/7))=3.317667207394095>3 while trace=7<=9 (Round-1 exact example; independently explains w20).",
+    "Scalar column-trace LP gives only (7/2)TrH; theta/Fejer linear relaxation gives only theta(C7)>3; both cannot prove 3.",
+    "Naive range-projection trace bound T<=Tr(H sum Q_i^b) loose (Round 1 d=2 example gives 4>3 at normalized H=I/2).",
+    "Uniform-H dimension bound SD false by w19; corrected f_i needed.",
+    "K_V localizer alone supplies no standalone analytic strip bound.",
+    "No trace-valued matrix SOS/Fejer certificate found; no exact rational Farkas certificate produced in this seat."
+  ],
+  "assumptions_broken": {
+    "commuting_R2A": "CTI/lemmas do not assume simultaneous diagonalizability, but CTI remains open.",
+    "uniform_H_SD": "Uniform-H dimension bound SD is refuted (w19); CTI is the corrected trace-valued replacement, arbitrary H allowed in formulation.",
+    "operator_order": "naive operator strengthenings S^b<=H, V_Q<=H, S<=3H, sum P_b<=3I are all false; proof must be trace-based.",
+    "linear_PD_dual": "linear PSD dual from positivity/budget constraints impossible m>=4; must use zero-product or nonlinear trace-SOS moments.",
+    "VQ_localizer": "K_V PSD automatic in full operator algebra; only fills missing moments of truncated degree-4 SDP; not a standalone strip inequality.",
+    "closed_buckets": "No closed Bucket 1-37, P3^d/T4/POD1C, circulant/Bragg or unreduced K-lift mechanism revived."
+  },
+  "scripts": [
+    "scripts/check_w19_and_strip_sdp.py",
+    "scripts/r2_trace_inequalities.py",
+    "scripts/r2_operator_counterexample.py",
+    "scripts/search_CTI.py"
+  ],
+  "outputs": [
+    "outputs/check_w19_and_strip_sdp.json",
+    "outputs/r2_trace_inequalities.json",
+    "outputs/r2_operator_counterexample.json",
+    "outputs/search_CTI.json"
+  ],
+  "files": [
+    "OPERATOR_PROOF_R2.md",
+    "README.md",
+    "submission.json",
+    "scripts/check_w19_and_strip_sdp.py",
+    "scripts/r2_trace_inequalities.py",
+    "scripts/r2_operator_counterexample.py",
+    "scripts/search_CTI.py",
+    "outputs/check_w19_and_strip_sdp.json",
+    "outputs/r2_trace_inequalities.json",
+    "outputs/r2_operator_counterexample.json",
+    "outputs/search_CTI.json"
+  ],
+  "key_numbers": {
+    "w19_sum_dim_V_i": 13,
+    "w19_3d": 12,
+    "w19_ray_SDP_T": 9.316058045410733,
+    "w19_sum_f_i": 9.316058045410733,
+    "w19_f_i": [
+      1.0,
+      1.2746290918740746,
+      1.1308183810247232,
+      1.8853143566420958,
+      1.1845906237719288,
+      1.0518376359217079,
+      1.7888679591100503
+    ],
+    "theta_C7": 3.317667207394095,
+    "exact_counterexample_H_minus_S_det": "-3/16",
+    "exact_counterexample_trace_S": "3/2",
+    "exact_counterexample_trace_H": "2"
+  },
+  "probe_summary": "search_CTI.py: 32 random rank-1 patterns across d=4,m=7/8 and d=5,m=8/9; 1 feasible (d=5,m=8, loss 9.58e-27, sum dim V_i=13, sum f_i=10.642327186091363, ratio 2.1285<3). Inconclusive non-finding only.",
+  "falsifier": {
+    "strip_local": "Explicit PSD X_i^b,H with sum_bX_i^b<=H, X_i^bX_j^{b'}=0 on edges and T>3TrH; equivalently cross-orthogonal range family with sum_i f_i(H)>3TrH. None found.",
+    "proved_lemmas": "A violation of Theorem 1 equivalence, Lemma 4 bound, or exact rational counterexample arithmetic; none."
+  },
+  "environment": "CUDA_VISIBLE_DEVICES='' ; /opt/homebrew/opt/python@3.15/bin/python3 -B -W error ; OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 ; no git/installs/GPU ; no __pycache__/.pyc/binaries left.",
+  "notes": "Written only under runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w22/. w19 inputs read-only. w20 refutation taken from lead message and independently explained by exact theta(C7) d=3 projection example. No alpha*(C7^2)<=10 claim."
+}

@@ -1,0 +1,59 @@
+{
+  "agent": "qd-p2-w16",
+  "pod": "pod2_quantum_lower",
+  "assignment": "Structural/spectral theory of the residual floor and rank constraints",
+  "claim": "Numerical structural/spectral audit only: no m=11 code, no residual <1e-12, no exact witness. All prior near-candidates are far from the support-rank manifold (all 49 vertices and 49 cliques overfull; all 24255 support overlaps violated at numerical rank). W06 polished d6/d5/d4 and Gu/GNS candidates have abelian span-2 algebra (commutant dim r); Gc r16 is noncommutative full M16 (commutant dim 1) but non-stationary (affine projected gradient ratio 0.7508, conic forbidden residual 0.6917) and violates clique inequality R_Q>=0 on 49/49 cliques (min eig -7.07e-3). Lovasz theta=11.006915724698 optimal, rank X_opt=25, abelian orbital algebra. HS-Gram reduces exactly to a 20-var LP: feasible m=9,10,11 and infeasible m>=12; in the S_m x Aut symmetric sector rank(P-Q)=48 always and rank(P+10Q)>=9 => rank G_avg>=489, but this is only a symmetric-ansatz statement, not a valid general exclusion at d=7..11.",
+  "status": "numerical_structural_diagnostics_only; no m=11 code; no <1e-12 candidate; no exact/cyclotomic lift; KKT/Hessian completed for Gc r16 only (d=6 polished KKT/Hessian not completed before wrap-up)",
+  "best_residual": 2.5093447466420672e-06,
+  "best_residual_candidate": "w06_polished_d6 (r=36, prior round-2 lq-p4l-w06 polished_d6.npz; abelian span-2 candidate, NOT a witness)",
+  "scripts": [
+    "scripts/common_struct.py",
+    "scripts/01_support_inventory.py",
+    "scripts/02_algebra_theta.py",
+    "scripts/03_kkt_hessian.py",
+    "scripts/04_hsgram_spectral.py",
+    "scripts/explore_hsgram.py"
+  ],
+  "outputs": [
+    "outputs/support_inventory.json",
+    "outputs/support_inventory.log",
+    "outputs/algebra_theta.json",
+    "outputs/algebra_theta.log",
+    "outputs/hsgram_spectral.json",
+    "outputs/hsgram_spectral.log",
+    "outputs/kkt_hessian_gc_r16.json",
+    "outputs/kkt_hessian_partial_lead_gc_r16.json"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "scripts/common_struct.py",
+    "scripts/01_support_inventory.py",
+    "scripts/02_algebra_theta.py",
+    "scripts/03_kkt_hessian.py",
+    "scripts/04_hsgram_spectral.py",
+    "scripts/explore_hsgram.py",
+    "outputs/support_inventory.json",
+    "outputs/support_inventory.log",
+    "outputs/algebra_theta.json",
+    "outputs/algebra_theta.log",
+    "outputs/hsgram_spectral.json",
+    "outputs/hsgram_spectral.log",
+    "outputs/kkt_hessian_gc_r16.json",
+    "outputs/kkt_hessian_partial_lead_gc_r16.json",
+    "outputs/kkt_hessian.log",
+    "logs/01_support_inventory.log",
+    "logs/02_algebra_theta.log",
+    "logs/02b_theta_rerun.log",
+    "logs/04_hsgram_spectral.log"
+  ],
+  "notes": [
+    "No <1e-12 claim and no exact lift. alpha*(C7^2) remains in {10,11}.",
+    "Support ranks: w06_polished_d6 r=36 has rank 33 on all 539 blocks, vertex/clique rank sum 363 vs r=36 (49/49 overfull), R_Q min eig -3.69e-17, trace uniform 1/49, supports overlap 33D on all 24255 confusable message pairs; Gc r16 full rank 16 (vertex sum 176 vs 16), R_Q min eig -7.07e-3 (49/49 cliques negative); W05 r5 full rank 5 (sum 55 vs 5).",
+    "Algebra: w06 polished d6/d5/d4 and Gu/GNS span complex-dim 2 (with I), commutant dim r, abelian; Gc r16 span 50, commutant dim 1 -> full M16, commutator rel max 0.2061; W05 r5 span 7, commutant dim1 but rel commutator max only 5.46e-10 (near-abelian).",
+    "Lovasz theta SDP (CLARABEL): 11.006915724697796 optimal, X_opt rank 25 after 1e-7 truncation (multiplicities 1,4,8,8,4 positive and 24 zero), lies in 10-dim commutative orbital algebra, generated algebra abelian, commutant dim 737; orbital algebra closure residual 3.55e-14.",
+    "HS-Gram Fourier LP (HiGHS): m=9,10,11 feasible, m=12,13 infeasible. At m=11 all 48 nontrivial character eigenvalues of P-Q forced positive => rank(P-Q)=48; rank(P+10Q) min 9; random 400 extreme points rank G_avg 489..505. Conditioning on S_m symmetry only; averaging can increase rank so this is not a valid general dimension exclusion at d=7..11.",
+    "Gc r16 KKT/Hessian (saved partial run): ||G||=1.793e-4, affine projected gradient ratio 0.7508, PSD-metric ratio 0.7508, conic forbidden-block residual rel 0.6917, sum Lambda traceless rel 0.4044; HVP vs finite-difference rel err 4.5e-6; 10 affine-tangent random Rayleigh all positive ~1.15e-3; 13-step Lanczos Ritz interval [-1.87e-3,+1.87e-3]. Nonzero gradient => not a local minimum. d=6 polished KKT/Hessian not completed; no stationarity claim for it.",
+    "All runs CPU only with pinned Python; no installs, no subagents, no git, no writes outside this agent directory."
+  ]
+}

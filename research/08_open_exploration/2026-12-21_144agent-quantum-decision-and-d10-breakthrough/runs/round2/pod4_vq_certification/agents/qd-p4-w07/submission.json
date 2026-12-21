@@ -1,0 +1,78 @@
+{
+ "agent": "qd-p4-w07",
+ "pod": "pod4_vq_certification",
+ "round": 2,
+ "assignment": "Independent dual/Farkas infeasibility search for the strengthened degree-4 V_Q Gram localizer model (direct m=11 feasibility or exact dual); construct dual candidate, test y>=0 / objective sign / block PSD; read SYNC_01 §6 and Pod1 VQ_MODEL_INTERFACE.md; deliver honest status and any dual certificate candidate.",
+ "mechanism": "Conic SDP dual search for A x + s = b, s in K: raw dual A^T y=e0, y in K* (y_ineq>=0, PSD dual blocks>=0), b^T y=D; exclusion of m=11 needs homogeneous Farkas witness with D<=0 (only D=0 possible since x=0 feasible). Candidate refinement by LSQR affine projection + cone projection; independent SCS diagnostic on corrected-sign VQ model.",
+ "status": "honest_negative_no_certificate_diagnostic_feasibility_signal",
+ "verdict": "NO DUAL/FARKAS CERTIFICATE on corrected valid V_Q model; corrected model numerically feasible near p~1/49 (diagnostic only); alpha*(C7^2) in {10,11} remains open.",
+ "honest_verdict": "No dual/Farkas infeasibility certificate was obtained. The first Pod1 VQ export had VQ rows +R (enforcing invalid K_V(x)<=0); the corrected 11:23 ET export has -R (maxdiff 0 vs -Rstack). Our refined legacy candidate (D=bTy=8.491e-5>0, stationarity 9.786e-11 on the pre-fix +R matrix, 877.286 on corrected) is for the invalid sign and is NOT a certificate; D>0 would fail Farkas exclusion anyway. A fresh SCS run on the corrected valid model gives p=0.0204030 ~ 1/49, dual bound 0.0206657>0, primal PSD min eig -2.12e-4, dual stationarity 0.0673 (inaccurate/time-limited, diagnostic only): no infeasibility signal, apparent feasibility near the d=1 normalization cap. The earlier p~1.7e-4 'infeasibility evidence' was a sign-bug artifact and is withdrawn.",
+ "sign_erratum": {
+  "pre_fix_export": "~11:11 ET, VQ rows 19496:33048 = +R -> slack b-Ax = -R x = -K_V(x), enforces K_V(x)<=0 (invalid).",
+  "corrected_export": "11:23 ET, VQ rows = -R -> slack = +K_V(x)>=0 (valid).",
+  "audit": "current_VQ_tail_equals_minus_Rstack maxdiff 0.0; current_plus_R_maxdiff 1400.8226318359375; current rowmajor Apsd sha256 51caee1a030490871b4ec1fd892a2e4b1ca75a5da9f2a5da871bfb83b199b2ad; colmajor cd68fa434fcf1784c37851f1639b7669a2fb89169cc809c50c2ca7e490db8db9; manifest ab7f1a54..."
+ },
+ "closed_buckets_screened": [],
+ "assumption_broken": "None. This is a numerical certificate search on a strengthened degree-4 clique-localizer SDP, not a new spectral-point family; no Bucket 1-37 assumption is broken. A valid D=0 homogeneous Farkas witness would prove no m=11 protocol in the relaxation (alpha*(C7^2)<=10), but none was found and the corrected diagnostic points the other way (feasible near p=1/49).",
+ "key_numbers": {
+  "dims": {"A_shape": [33841, 4957], "A_nnz": 3476653, "n_eq": 749, "n_ineq": 44, "n_psd_blocks": 32, "psd_svec_rows": 33048, "old_psd_rows": 19496, "vq_psd_rows": 13552},
+  "legacy_dual_wrong_sign": {
+   "D_bTy": 8.491002575269576e-05,
+   "D_minus_1": -0.9999150899742473,
+   "y_ineq_min": 0.0,
+   "psd_min_eig": -2.587249953156297e-16,
+   "psd_neg_count_roundoff": 5,
+   "stationarity_linf_legacy_pre_fix_model": 9.78612746393992e-11,
+   "stationarity_linf_corrected_model": 877.2861485622809,
+   "is_farkas_certificate": false
+  },
+  "corrected_scs": {
+   "solver": "SCS 3.4.0", "status": "solved (inaccurate - reached time_limit_secs)",
+   "iters": 196, "elapsed_s": 151.91503882408142,
+   "p": 0.020403016872696286, "p_cap_1_over_49": 0.02040816326530612,
+   "dual_bTy": 0.020665732637706543,
+   "dual_stationarity_linf": 0.06730692250629793,
+   "dual_y_ineq_min": -8.169988750766903e-22, "dual_psd_min_eig": -4.059324497518101e-15,
+   "primal_eq_max_resid": 6.332529650676134e-08,
+   "primal_ineq_min_slack": -1.7431236790637643e-07,
+   "primal_psd_min_eig": -0.00021242002237554158,
+   "diagnostic_only": true
+  }
+ },
+ "calibration": {
+  "note": "No new bound calibration required; all numbers are solver diagnostics. The relevant thresholds are p=1/49=0.02040816326530612 (classical d=1 cap) and D<=0 for Farkas exclusion. Legacy wrong-sign D=8.491e-5 is positive and invalid sign; corrected SCS D=0.020666>0 and p=0.020403 near cap."
+ },
+ "evidence_files": [
+  "README.md",
+  "submission.json",
+  "scripts/dual_repair.py",
+  "scripts/sign_audit.py",
+  "scripts/scs_corrected.py",
+  "scripts/corrected_scs_audit.py",
+  "outputs/sign_audit.json",
+  "outputs/sign_audit.log",
+  "outputs/dual_candidate_legacy_wrong_sign.npz",
+  "outputs/dual_repair_summary_legacy_wrong_sign.json",
+  "outputs/dual_repair_run2.log",
+  "outputs/dual_repair_failed_corrected_poccs.log",
+  "outputs/scs_corrected.json",
+  "outputs/scs_corrected.log",
+  "outputs/scs_corrected_xy.npz",
+  "outputs/corrected_scs_summary.json",
+  "outputs/corrected_scs_audit.log"
+ ],
+ "limitations": [
+  "No exact/rational certificate; all outputs are float64 solver diagnostics.",
+  "Corrected-model SCS was time-limited/inaccurate: primal PSD min eig -2.12e-4, eq max 6.3e-8, ineq min slack -1.7e-7; dual stationarity 0.0673, so neither primal feasibility nor a dual bound is certified at high accuracy.",
+  "The legacy refined dual candidate was computed on the pre-fix +R (invalid) model; it must not be used for certification.",
+  "No CLARABEL high-precision solve was completed by this seat; Pod1/other seats may produce one.",
+  "The corrected-model diagnostic suggests apparent feasibility at p~1/49 (m=11 not excluded by this relaxation), but this is numerical only and not a protocol or proof."
+ ],
+ "prior_art": [
+  "runs/round2/pod1_quantum_upper_vq/VQ_MODEL_INTERFACE.md (erratum at top, corrected hashes)",
+  "runs/round1/pod1_quantum_upper/agents/qd-p1-w06/FARKAS_SPEC.md and agents/qd-p1-w13/SEMANTICS_PROOF.md (homogeneous cone C cap {p=1}, dual D<=0 only possible exclusion)",
+  "runs/round1/pod1_quantum_upper/agents/qd-pod1/outputs/scs_vq_probe.json (withdrawn pre-fix diagnostic)"
+ ],
+ "tree": "tree-a7e8c2de89848c9d",
+ "task": "task-44"
+}

@@ -1,0 +1,443 @@
+{
+ "agent": "qd-pod1",
+ "pod": "pod1_quantum_upper_vq",
+ "role": "lead",
+ "round": 2,
+ "task": "task-41",
+ "tree": "tree-a7e8c2de89848c9d",
+ "campaign": "2026-12-21_144agent-quantum-decision-and-d10-breakthrough",
+ "status": "complete_honest_negative_with_new_strengthening",
+ "verdict": "No alpha*(C7\u22a02)<=10 certificate; alpha*(C7\u22a02) in {10,11} unchanged. Corrected-sign VQ-strengthened degree-4 clique-localizer model (32 PSD blocks, 33,048 svec rows, 749 eq, 44 ineq, 4957 vars; reduced 4208) is numerically FEASIBLE at m=11 near p=1/49: SCS full 4957+749eq gives p=0.02040740, dual bound +0.02040739, eq 1.54e-8, ineq 5.29e-9, min PSD eig -6.72e-5 (2001 iters/944s, time-limited); w07 reduced p~0.0204; Pod2 independent p=0.02040828; w17 p=0.001 solved feasible (min eig -2.65e-7), Farkas margin t~0. So the valid V_Q Gram localizer alone does NOT exclude m=11. No exact/rational Farkas dual Y>=0 (dual bound positive), no accepted rational_farkas or npa_degree4 certificate. CLARABEL on corrected 33k-row model: setup 33.6s, 1 iteration 117s (58s/iter), NumericalError; not practical. ERRATUM: initial export had VQ rows +R (enforced K_V<=0); caught by Pod2/Pod4; fixed; Round-1 scs_vq_probe p=1.70e-4 and pre-erratum Round-2 scs_long1/scs_longF1 runs WITHDRAWN. NEW stronger VALID localizer built: M3=Gram{Hw,B0(Q0)w,V_Q w} (10 blocks, dims [126,60,36,18,72,36,72,36,144,72], 30,324 svec rows), violated at the corrected VQ SCS point in 8/10 blocks (up to -2.48e-4) while K0/KV are PSD; no M3-augmented SDP solve run due to wrap-up (primary Round-3 lead).",
+ "claims": [
+  {
+   "claim": "VQ-strengthened corrected model: 32 PSD blocks, 33,048 svec rows, 749 eq (rank 749), 44 ineq (rank 21), T 4957x4208 exact",
+   "status": "computer-assisted exact check + hashes",
+   "evidence": "model/VQ_MODEL_SHA256.json; agents/qd-p1-w11, w01, w14"
+  },
+  {
+   "claim": "K_V=Gram{Hw,V_Q w} valid for all protocols; not implied by K_i; L_(H-VQ)^2 and L_VQ2 are compressions",
+   "status": "proved (written) + numerical check",
+   "evidence": "agents/qd-p1-w13/VQ_SEMANTICS_PROOF.md; agents/qd-p1-w01/VQ_VALIDITY_REVIEW.md"
+  },
+  {
+   "claim": "Corrected VQ model numerically feasible at m=11 near p=1/49 (p=0.02040740, dual bound +0.02040739)",
+   "status": "numerical diagnostic only (SCS), not a proof of feasibility",
+   "evidence": "agents/qd-pod1/outputs/scs_corrF1.{json,log}; agents/qd-p1-w07; pod2 lead_scs_corrected.json; agents/qd-p1-w17"
+  },
+  {
+   "claim": "No exact/rational Farkas/exclusion certificate",
+   "status": "NONE",
+   "evidence": "no rational_farkas exclusion manifest; no valid dual Y>=0"
+  },
+  {
+   "claim": "M3=Gram{Hw,B0(Q0)w,V_Q w} valid stronger localizer; violated at corrected VQ SCS point (up to -2.48e-4) while K0/KV PSD",
+   "status": "valid constraint proved; violation numerical probe; M3-augmented SDP not solved",
+   "evidence": "model/VQM3_*; agents/qd-pod1/outputs/m3_gram_probe.json, channel_gram_probe.json"
+  },
+  {
+   "claim": "Gap: f(d)=floor(7d/2) sharp subspace-dim theorem all d>=1 with exact integer attainments",
+   "status": "proved + exact integer verification",
+   "evidence": "agents/qd-p1-w19/SUBSPACE_REPORT_R2.md"
+  },
+  {
+   "claim": "Gap: projection rank bound all d; operator sum P_b<=3I false; corrected trace inequality; K_V does not imply strip inequality",
+   "status": "proved/partial/refuted per seat",
+   "evidence": "agents/qd-p1-w18..w22"
+  }
+ ],
+ "erratum": {
+  "issue": "initial Round-2 VQ export (~11:11 ET) stacked VQ rows as +R in Apsd; with conic Ax+s=b, s>=0 this enforced -K_V(x)>=0 (NSD), invalid.",
+  "found_by": "qd-pod4 + qd-pod2 (independent)",
+  "fixed": "~11:23 ET: VQ rows = -R; verified slack b-Ax=+svec(K_V(x)) exactly; VQ tail = -R0 maxdiff 0; colmajor=rowmajor[perm].",
+  "superseded_hashes": {
+   "VQ_full_Apsd_rowmajor_old": "d31132f791d3101dbbfba4adc0bfdac9b7f3ad6aa9b9f8b46ff4b5f5680e3c91",
+   "VQ_full_Apsd_colmajor_old": "e856cdd38446367310716cc958ee5c7b9d297ace04a592969829fb47770d9503",
+   "VQ_red4208_Apsd_colmajor_old": "ff7e1246e4cb156cfa6d16636a618556e021df5cb2d73b260756ea071cce69bb"
+  },
+  "corrected_hashes": {
+   "VQ_full_Apsd_rowmajor": "51caee1a030490871b4ec1fd892a2e4b1ca75a5da9f2a5da871bfb83b199b2ad",
+   "VQ_full_Apsd_colmajor": "cd68fa434fcf1784c37851f1639b7669a2fb89169cc809c50c2ca7e490db8db9",
+   "VQ_red4208_Apsd_rowmajor": "3d1a3a2d6ae8e74f4833c522ba806ba8022ca7a0e1ba8a404b7551225a9f8457",
+   "VQ_red4208_Apsd_colmajor": "5fcc30dcbfdb02d1b7499eee189bfece436b55778ec14cfcc586ec786b7c1724",
+   "Aeq749": "c46eabc8cf242857417e2c1dfa5ffcae3e86d7c85e7f8712c968ee3c5c81f95e",
+   "Aineq44": "0c29dca8d392d0857e760a181505910f2d9de3dfd9fafb0cd6d4af4a17126791",
+   "manifest_VQ_MODEL_SHA256": "ab7f1a54f797dcd96af02f43ed2bf7fe09cd1e85b15e454edf5022014ebe7b8a",
+   "interface_final": "e0b93d1a11eddb64cc75061fee05ba72f2a25497b7e90614e1d940940e4bd434",
+   "VQM3_manifest": "cb0112c16bb5cbb930ace2a0b742d8ade1c6b94c5fc7e7404a65589581ead52f",
+   "VQM3_A_M3": "fef0d53f6f6e33d40834bdd2fae7b0c8acb12d426e4d97dbe0886151708d70f6"
+  },
+  "withdrawn_results": [
+   "Round-1 scs_vq_probe.py p=1.697e-4 (stacked +R; solved invalid K_V<=0 model)",
+   "Round-2 scs_long1.* and scs_longF1.* (pre-erratum +R runs; moved to agents/qd-pod1/outputs/WITHDRAWN_prerratum/)"
+  ]
+ },
+ "model": {
+  "corrected_export": {
+   "n_vars": 4957,
+   "psd_blocks": 32,
+   "psd_dims": [
+    42,
+    20,
+    12,
+    6,
+    24,
+    12,
+    24,
+    12,
+    48,
+    24,
+    50,
+    49,
+    84,
+    40,
+    24,
+    12,
+    48,
+    24,
+    48,
+    24,
+    96,
+    48,
+    84,
+    40,
+    24,
+    12,
+    48,
+    24,
+    48,
+    24,
+    96,
+    48
+   ],
+   "psd_svec_rows": 33048,
+   "vq_blocks": 10,
+   "vq_svec_rows": 13552,
+   "eq_rows_749": 749,
+   "eq_rows_all": 793,
+   "eq_rank": 749,
+   "ineq_rows": 44,
+   "ineq_rank": 21,
+   "reduced_free_vars": 4208,
+   "Apsd_rowmajor_nnz": 3463538,
+   "Apsd_colmajor_nnz": 3463538,
+   "reduced_Apsd_rowmajor_nnz": 6811320,
+   "Apsd_old_nnz": 268671,
+   "Apsd_vq_nnz": 3194867,
+   "sign_convention": "A=-R; slack b-Ax=+svec(B(x)); VQ rows corrected -R"
+  },
+  "tightened_basis": "749 rows = old 53 + 552 zero-variable + 167 independent sum-rule rows (of 188 candidates; 793 rows total, rank 749); Aeq793@T=0 exact (T integer*8)"
+ },
+ "solver_receipts": [
+  {
+   "solver": "SCS 3.4.0 (corrected full 4957 + 749 eq, row-major)",
+   "settings": "eps 1e-7, max_iters 30000, time_limit 900s",
+   "result": "p=0.02040740, dual bound +0.02040739, eq 1.54e-8, ineq 5.29e-9, min PSD eig -6.72e-5, 2001 iters/944s (time limit); status solved(inaccurate)",
+   "verdict": "diagnostic only; feasible ~1/49; no exclusion"
+  },
+  {
+   "solver": "SCS (w07 reduced 4208, row-major, corrected)",
+   "result": "reduced 4208, eps 1e-8, 1800s limit: p=0.02040652, dual bound +0.02040605, gap 4.7e-7, 3551 iters/1852s, min PSD eig -6.24e-5; homogeneous C_VQ cap {p=1}: not infeasible, bTy=+9.75e-7 (no Farkas witness)",
+   "verdict": "diagnostic only"
+  },
+  {
+   "solver": "SCS (Pod2 independent corrected)",
+   "result": "p=0.020408282 ~1/49, 405 iters/240s, eq 1.65e-7, ineq 5.8e-6, min eig -1.18e-4",
+   "verdict": "diagnostic only"
+  },
+  {
+   "solver": "SCS (w17) feasibility/elastic/Farkas margin",
+   "result": "p=0.001 solved feasible (min eig -2.65e-7); p=1/49 near-feasible inaccurate; Farkas margin t_margin ~ -5.17e-7 at p=0.001 (no positive margin); all bTy>=0",
+   "verdict": "no Farkas cert; model appears feasible"
+  },
+  {
+   "solver": "CLARABEL 0.11.1 (w08, corrected, COLUMN-major)",
+   "result": "full 32-block 4208-var: setup 33.6s, 117s for 1 iter (58s/iter), NumericalError at iter1 step0 x=0, dual stationarity 7.5e5, no solution; vq_triv 27 blocks: 47s/iter NumericalError; chordal-on slower.",
+   "verdict": "not usable; no dual candidate"
+  },
+  {
+   "solver": "SCS pre-erratum runs",
+   "result": "WITHDRAWN (invalid +R sign; solved K_V<=0)",
+   "verdict": "not evidence"
+  }
+ ],
+ "stronger_localizers": {
+  "VQ_verdict": "valid but insufficient: corrected model numerically feasible ~1/49 at m=11; no exclusion",
+  "M3": {
+   "definition": "M3=Gram{Hw, B_0(Q0)w, V_Q w}=[[HH,HA,HA_V],[HA*,AA,AA],[HA_V*,AA,AA_V]]; principal compression of full channel Gram Gram{Hw,B_0w,...,B_{m-1}w}",
+   "blocks": 10,
+   "dims": [
+    126,
+    60,
+    36,
+    18,
+    72,
+    36,
+    72,
+    36,
+    144,
+    72
+   ],
+   "svec_rows": 30324,
+   "a_m3_nnz": 3489193,
+   "validity": "valid for every protocol; stronger than K_i+K_V",
+   "probe": "at corrected VQ SCS point: K0/KV PSD; M3 negative in 8/10 blocks: A2_triv -1.01e-4, B1_triv -2.48e-4, B2_triv -2.04e-4, E_triv -2.27e-4, others ~1e-6..7e-7, A1 ~ -5e-10",
+   "status": "built+validated+probed; NO SCS/CLARABEL solve yet (wrap-up); primary Round-3 lead",
+   "files": "model/VQM3_full_A_M3_rowmajor.npz (sha fef0d53f...), VQM3_M3_dims.npy, VQM3_M3_meta.json, VQM3_psd_dims.npy, VQM3_psd_labels.json, VQM3_validation_at_corrF1.json; manifest VQM3_MODEL_SHA256.json (sha cb0112c1...)"
+  },
+  "full_channel_gram_probe": "Schur complement test at corrected VQ SCS point indicates violation (regularized min eig negative down to -0.086 at reg 1e-3; nullspace component 6e-3); numerically delicate due to near-singular E_i; further check needed",
+  "compressions": "L_(H-V_Q)^2=[I,-I]K_V[I;-I]^T and L_VQ2=[0,I]K_V[0;I]^T are compressions of K_V; add nothing once K_V imposed"
+ },
+ "exact_certificate_status": {
+  "farkas_dual": "NONE; corrected model numerically feasible (p*~1/49>0); SCS dual bound +0.02040739; no dual Y>=0 with D<=0; no rational_farkas exclusion manifest; no npa_degree4 manifest",
+  "exact_rational_basis": "COMPLETE (w03): model/VQ_exact_rational_* (13 files), manifest sha 784c7ece86cfe7ac0e9f6a327c8b9e5e88b4871d65ad4f284433dd889a59e17a; 32 Gaussian-integer blocks, E793/E749, T_int8, Aineq44, constants, congruence maps; verify PASS. No rational dual/certificate exists.",
+  "tooling": "w09 rational pipeline, w15 exact PSD up to dim 96, w10 Pod6 packaging/binding, w06 Farkas encoding \u2014 selftested only; Pod6 verifier ready",
+  "caveat": "alpha*(C7\u22a02) in {10,11} remains open; no corridor move"
+ },
+ "gap_subtrack": {
+  "w19": "SHARP THEOREM: f(d)=max sum_i dim V_i = floor(7d/2) for all d>=1 (values 3,7,10,14,17,21,24,28...); proved via dual cycle inequality; exact integer vector attainments d=1..12; d=4 extremal sum14 dims (2,2,2,2,2,2,2); Round-1 SDL counterexample sum13 now exact over Q too; uniform-H subspace route dead with sharp constant floor(7d/2)",
+  "w20": "projection rank bound sum rank P_b<=3d proved all d; operator bound sum P_b<=3I refuted (exact rational d=7); extensions/counterexample search",
+  "w21": "numerical PSD strip-local search no T>3; exact T=3 evidence",
+  "w22": "corrected trace inequality (CTI) equivalent to Local-S; new trace bound Tr(S^b S^{b+1})<=Tr(H^2)/4; exact rational d=2 counterexamples to S^b<=H,V_Q<=H; linear/Fejer/SOS obstructions; K_V scalar w=1 block only Cauchy-Schwarz; general strip OPEN",
+  "w18": "K_V and scalar trace consequences do NOT imply Gap strip inequality; exact m=11 scalar point ac=b^2 saturated; general strip OPEN",
+  "w23": "Round-2 audit ledger (see report)"
+ },
+ "new_round3_leads": [
+  "Solve the M3-augmented model (32 VQ blocks + 10 M3 blocks, 63,372 svec rows) with SCS then high-precision/rational: M3 is valid and violated at corrected VQ SCS point (up to -2.48e-4); may partially close the gap. Files VQM3_* hashes in manifest.",
+  "Full channel Gram G=Gram{Hw,B_0w,...,B_{m-1}w} (valid, implies K_i,K_V,M3): needs symmetry-reduced block build; probe indicates violation (Schur test negative) at corrected VQ point.",
+  "Full degree-4 moment matrix M4 (31,809 free params; blocks up to 1592) still untested (resource-limited).",
+  "Exact rational isotypic basis COMPLETE (w03, `model/VQ_exact_rational_*`); additionally w04 found 7 new valid equality rows (rank 749->756, nullity 4208->4201) to merge as a further tightening.",
+  "Gap: f(d)=floor(7d/2) sharp; general strip inequality open; CTI/Local-S trace formulation (w22) is the corrected target; operator-order strengthenings all false."
+ ],
+ "retractions_and_caveats": [
+  "SIGN ERRATUM: initial Round-2 VQ export stored +R for VQ rows (enforced -K_V>=0); fixed ~11:23 ET; new hashes; old hashes listed in erratum are invalid.",
+  "Round-1 scs_vq_probe.py p=1.697e-4 WITHDRAWN (solved invalid K_V<=0 model).",
+  "Pre-erratum Round-2 runs scs_long1/scs_longF1 WITHDRAWN and moved to outputs/WITHDRAWN_prerratum/; corrected run scs_corrF1 is the only valid SCS evidence.",
+  "Round-1 lead hypothesis that V_Q Gram localizer is 'the missing constraint' is REFUTED by the corrected-sign solve (model still feasible ~1/49).",
+  "VQ_MODEL_INTERFACE.md doc corrections (w01): L_VQ2 is not m x representative AA block at coefficient level; float64 full-space vs float32 reduced spectrum separated. Interface final sha e0b93d1a...; manifest VQ_MODEL_SHA256 ab7f1a54... unchanged (corrected export).",
+  "SCS is first-order diagnostic only; corrected SCS min PSD eig ~ -6.7e-5 means not certified feasible nor infeasible; conclusion 'appears feasible at ~1/49' is numerical.",
+  "CLARABEL used correct COLUMN-major svec in w08; no solution; earlier lead bench on pre-fix export not used.",
+  "Coefficients in corrected float model are float64/float32 images of exact algebraic numbers (sqrt2, sqrt10); exact rational basis pending.",
+  "1,523,393 svec nnz is non-structural (Round-1 w11); exact corrected svec support 268,671 old + 3,194,867 VQ.",
+  "alpha*(C7\u22a02) in {10,11} unchanged.",
+  "w10 packaged an exact Pod-6 dual-feasibility system from the w03 exact-rational model (vq_system.json sha256 8d7c8266c4d152a5bda76d54b972a6a058a7ff136ddf2f85877f43335ef1d6b3, 76 PSD blocks, L=4958) as a diagnostic template only; w06 flags that its stationarity RHS/normalisation convention (RHS=0 plus last RHS>0) differs from the standard dual-feasibility normalisation (RHS=e_p, tau RHS=0) and omits y_N*c \u2014 no certificate depends on it; must be reconciled before any real certificate is packaged.",
+  "Exact rational VQ model (w03) delivered: model/VQ_exact_rational_* manifest sha256 784c7ece86cfe7ac0e9f6a327c8b9e5e88b4871d65ad4f284433dd889a59e17a. w04 additionally found 7 valid equality rows (rank 749->756, nullity 4208->4201) not yet merged."
+ ],
+ "members": [
+  {
+   "name": "qd-pod1",
+   "seat": 0,
+   "assignment": "Lead: VQ model export/interface, corrected diagnostics, M3 localizer, reports",
+   "status": "complete_honest_negative_with_new_strengthening",
+   "verdict": "No alpha*(C7\u22a02)<=10 certificate; alpha*(C7\u22a02) in {10,11} unchanged. Corrected-sign VQ-strengthened degree-4 clique-localizer model (32 PSD blocks, 33,048 svec rows, 749 eq, 44 ineq, 4957 vars; reduced 4208) is numerically FEASIBLE at m=11 near p=1/49: SCS full 4957+749eq gives p=0.02040740, dual bound +0.02040739, eq 1.54e-8, ineq 5.29e-9, min PSD eig -6.72e-5 (2001 iters/944s, time-limited); w07 reduced p~0.0204; Pod2 independent p=0.02040828; w17 p=0.001 solved feasible (min eig -2.65e-7), Far",
+   "files": 20,
+   "dir": "agents/qd-pod1/"
+  },
+  {
+   "name": "qd-p1-w01",
+   "seat": 1,
+   "assignment": "VQ model validity/correctness audit; interface doc corrections (K_V Gram proof, non-implication, compressions)",
+   "status": "complete",
+   "verdict": "PASS: K_V is a valid PSD Gram constraint for every protocol; exported V_Q model is internally consistent (21/21 hashes, 32 PSD blocks/33,048 rows = 19,496+13,552, A=-R sign, equality rank 749, exact T/reduced identities); 10-block reduction reproduces full 1080x1080 K_V spectrum (expanded multiset max diff 8.63e-9; direct min eig -0.04262229747729385, float32 reduced min eig -0.042622297525739636). Two VQ_MODEL_INTERFACE.md wording inaccuracies flagged and accepted by lead for patching; no model",
+   "files": 8,
+   "dir": "agents/qd-p1-w01/"
+  },
+  {
+   "name": "qd-p1-w02",
+   "seat": 2,
+   "assignment": "Independent first-principles rebuild of the 10 V_Q blocks; sign/slack verification on corrected export",
+   "status": "proved (exact finite arithmetic / float64 independent rebuild); all checks PASS; no SDP bound claimed",
+   "verdict": "{'all_checks_pass': True, 'issues': [], 'indexing_or_validity_issue_in_model': 'none', 'discrepancy': 'VQ_MODEL_INTERFACE.md line 52 value -0.042622297525739636 is for the old unstrengthened scs_probe_x candidate p=0.020405447160986193 (reproduced to 4.8e-11). Current round-1 scs_vq_x.npz p=0.00016973879645575465 gives K_V min eig -2.126492592242528e-6, matching model VQ blocks. Documentation should be corrected; exported blocks are correct.', 'sign_slack_verification': 'VQ_blocks_rowmajor store",
+   "files": 6,
+   "dir": "agents/qd-p1-w02/"
+  },
+  {
+   "name": "qd-p1-w03",
+   "seat": 3,
+   "assignment": "Exact rational/integer VQ-strengthened model in Round-1 w03 isotypic basis (Gaussian-integer congruent blocks)",
+   "status": "exact-rational 32-block VQ model export COMPLETE; no SDP solve and no certificate",
+   "verdict": "Complete exact rational/integer VQ-strengthened 32-PSD-block model in the lead's full 4957 variable ordering and reduced 4208 free-variable ordering: 22 prior + 10 new V_Q Gram block coefficient tensors are Gaussian integers and Hermitian in the Round-1 rational isotypic basis; only old:M2_triv has constant S0[0,0]=1; exact E793 (793x4957 int64) and independent E749 (749 rows) equality matrices, exact T (T_int8/8, 4957x4208 with 749 pivot and 4208 free columns), exact Aineq44 (44x4957 int64) wit",
+   "files": 20,
+   "dir": "agents/qd-p1-w03/"
+  },
+  {
+   "name": "qd-p1-w04",
+   "seat": 4,
+   "assignment": "Exact equality system: 793->749 rank, T_4208 exact, search for additional valid identities",
+   "status": "computer-assisted (exact arithmetic)",
+   "verdict": "VQ full equality system model/VQ_full_Aeq793_all.npz is 793x4957 integer, nnz 16548, exact rank 749 over Q and mod primes 1000003 and 1000000007; nullity 4208 (365 old +14 X +1232 E +2597 T). model/VQ_T_4208_float.npz is exactly the rational RREF nullspace parameterization: 8*T is integer (denominators 1,2,4,8), E793@(8T) has exact integer residual 0, free rows identity. Zero-product scan of all active X/E/T orbit expansions finds exactly the known 552 zero columns and no additional forced-zero ",
+   "files": 29,
+   "dir": "agents/qd-p1-w04/"
+  },
+  {
+   "name": "qd-p1-w05",
+   "seat": 5,
+   "assignment": "Inequality analysis on VQ model: 19 essential / 25 implied witnesses, sound minimal subset",
+   "status": "computer-assisted exact rational",
+   "verdict": "On the current corrected VQ model (VQ Apsd sign erratum fixed, all file hashes verified against current VQ_MODEL_SHA256.json): rank_Q(A_ineq44)=21, rank_Q(E749)=749, rank_Q(E793)=749, rank_Q([E749;A_ineq])=766, rowspace intersection dim=4. The 19 essential rows S19=[1,2,6,10,14,15,18,19,22,26,27,30,31,34,35,38,39,42,43] are unchanged and every row has an exact rational separating point satisfying E749 and all other 43 reduced inequalities. The 25 rows D25=[0,3,4,5,7,8,9,11,12,13,16,17,20,21,23,2",
+   "files": 11,
+   "dir": "agents/qd-p1-w05/"
+  },
+  {
+   "name": "qd-p1-w06",
+   "seat": 6,
+   "assignment": "Exact Farkas formulation + Pod-6 rational_farkas encoding for VQ model + selftests",
+   "status": "complete_exact_formulation_and_verifier_selftests_no_certificate",
+   "verdict": "Exact Farkas formulation + Pod-6 rational_farkas encoder delivered. Exact Fraction VQ-like toy manifests in BOTH orientations are accepted by checks/verify_rational_farkas.py v1.1.0 (ok=true, accepted=true, 0 failed checks). NO exact/rational Farkas certificate for the actual VQ model exists; corrected-sign VQ model appears feasible near p~0.0204~1/49, so no exclusion witness exists for it. No alpha*(C7^2)<=10 claim.",
+   "files": 23,
+   "dir": "agents/qd-p1-w06/"
+  },
+  {
+   "name": "qd-p1-w07",
+   "seat": 7,
+   "assignment": "Long SCS on corrected VQ model (full and reduced); trajectory + receipts",
+   "status": "diagnostic-only, no certificate, no exclusion; honest outcome: corrected-sign VQ model max-p stays p\u22480.0204065\u22481/49 (dual bound 0.02040605, gap 4.71e-7), no drop to 0, SCS did not report infeasible; homogeneous p=1 run inaccurate (no negative Farkas pairing bTy=+9.75e-7)",
+   "verdict": "",
+   "files": 14,
+   "dir": "agents/qd-p1-w07/"
+  },
+  {
+   "name": "qd-p1-w08",
+   "seat": 8,
+   "assignment": "High-precision CLARABEL (COLUMN-major) on corrected VQ model: timing, conditioning, no solution",
+   "status": "diagnostics_only_no_certificate",
+   "verdict": "CLARABEL (0.11.1 direct API, correct column-major PSDTriangleConeT svec verified exact) does not converge on the corrected reduced VQ model under the loaded host. Full model (32 PSD blocks, 33,048 rows, 4,208 cols, 6.81M nnz, chordal off): setup 33.64 s, 1 iteration in 117.33 s solve wall (~58 s/iter), NumericalError at iter 1 with step 0 and x=0, dual obj -1.91035, r_prim 0.9426, r_dual 764.36, dual stationarity 7.48e5, dual PSD min eig 0.765 (cone-feasible z but NOT dual-feasible). Fixed p=1/4",
+   "files": 20,
+   "dir": "agents/qd-p1-w08/"
+  },
+  {
+   "name": "qd-p1-w09",
+   "seat": 9,
+   "assignment": "Rationalization/certification pipeline adapted to VQ model (no valid dual candidate)",
+   "status": "pipeline_and_adapters_ready_validated_no_valid_dual_no_exact_certificate",
+   "verdict": "",
+   "files": 9,
+   "dir": "agents/qd-p1-w09/"
+  },
+  {
+   "name": "qd-p1-w10",
+   "seat": 10,
+   "assignment": "Pod-6 rational_farkas manifest/system packaging + binding doc + format tests",
+   "status": "numerical",
+   "verdict": "Built the exact rational Pod-6 rational_farkas system for the corrected V_Q-strengthened m=11 model in dual-feasibility encoding: 32 dual slack blocks Y_k (realified dims [42,20,12,6,24,12,24,12,48,24,50,49,84,40,24,12,48,24,48,24,96,48,84,40,24,12,48,24,48,24,96,48]) + 44 1x1 lambda blocks, 749 sparse free y_eq variables, L=4958 equations (4957 stationarity + normalisation). System vq_system.json sha256/canonical system_sha256 8d7c8266c4d152a5bda76d54b972a6a058a7ff136ddf2f85877f43335ef1d6b3; bl",
+   "files": 13,
+   "dir": "agents/qd-p1-w10/"
+  },
+  {
+   "name": "qd-p1-w11",
+   "seat": 11,
+   "assignment": "Independent structural audit of corrected VQ model (hashes, dims, signs, T, ranks)",
+   "status": "PASS_WITH_FLAGGED_DISCREPANCIES",
+   "verdict": "PASS on all model-data checks (43/44 checks true; 1 flagged packaging discrepancy: hash manifest omits 3 metadata/block files)",
+   "files": 4,
+   "dir": "agents/qd-p1-w11/"
+  },
+  {
+   "name": "qd-p1-w12",
+   "seat": 12,
+   "assignment": "Calibration of VQ model: K_V PSD on explicit protocols, m=10 feasibility, m=11 honest",
+   "status": "numerical",
+   "verdict": "Calibration of the CORRECTED-sign VQ-strengthened degree-4 clique-localizer NPA model. (1) K_V is PSD on explicit valid protocols: m=10 Hales classical d=1 protocol (full 982x982 K_V, min eig -5.6e-15) and 6 random valid noncommuting POVM tuples (m=2,3,4; d=2,3,4; protocol axioms verified; K_V min eig >= -6.1e-16). (2) m=10 remains feasible at p=1/49: classical alpha(C7 box C7)=10, K_V PSD on it, symmetrized moments feasible; independent m=10 32-block VQ model built and SCS gives max_p p=0.02040",
+   "files": 20,
+   "dir": "agents/qd-p1-w12/"
+  },
+  {
+   "name": "qd-p1-w13",
+   "seat": 13,
+   "assignment": "VQ semantics proof: K_V validity, exclusion theorem, homogeneous cone, Pod6 binding checklist, sign erratum",
+   "status": "proved (written mathematical proof note for VQ semantics) + exact read-only hash/semantics verification of the corrected VQ model; no solver certificate; no corridor movement",
+   "verdict": "VQ_SEMANTICS_PROOF.md proves: (i) K_V=[[L_H2,L_HV_Q],[L_V_QH,L_V_Q2]] is the Gram matrix of {Hw} U {V_Q w} (w in W, dim W=540 at m=11) under <U,V>_tau=tau(U^dag V), hence K_V>=0 for every CLMW protocol, equivalently L_{(cH+dV_Q)^2}>=0 for all real c,d; (ii) the prior message blocks give only the 1/m Schur bound L_V_Q2 >= (1/m)L_V_QH L_H2^-1 L_HV_Q while K_V gives the m-fold stronger bound; scalar counterexample L_H2=1,L_HBi=1,L_Bi2=1 satisfies every K_i>=0 and aggregation but K_V=[[1,m],[m,m]] h",
+   "files": 11,
+   "dir": "agents/qd-p1-w13/"
+  },
+  {
+   "name": "qd-p1-w14",
+   "seat": 14,
+   "assignment": "Structure of VQ model: exact ranks, facial reduction, diagonal/invariant dual LP, symmetry/irreducibility",
+   "status": "exact ranks/nullspace/trivial-dual + numerical facial reduction, symmetry/irreducibility and small-ansatz dual search; no upper certificate",
+   "verdict": "VQ-strengthened m=11 model structure: Aeq749 rank 749 (nullspace 4208), Aeq793 rank 749, Aineq44 rank 21 (nullspace 4936), combined [Aeq749;Aineq44] rank 766 (nullspace 4191, inequalities add 17 independent directions; overlap 4). Exact nullspace parameterization T (4957x4208, 18745 nnz) satisfies 8T integer, Aeq749*8T = Aeq793*8T = 0 exactly in int64, rank(T)=4208, Apsd@T = Ared_rowmajor (diff 0.0), T^T q = qred (diff 0.0). Facial reduction over 32 blocks and the 4208-dim affine hull: 61 real b",
+   "files": 26,
+   "dir": "agents/qd-p1-w14/"
+  },
+  {
+   "name": "qd-p1-w15",
+   "seat": 15,
+   "assignment": "Exact rational PSD/factorization tooling for VQ dual blocks (up to real dim 96); no dual to certify",
+   "status": "tooling_extended_selftested_candidate_checked_no_certificate",
+   "verdict": "extended exact_psd.py with complex Hermitian realification (up to 48 complex = 96 real), exact Q(sqrt2) LDL^T for svec sqrt2 dual blocks, VQ 32-block layout/loaders/batch certification and Pod-6 encoders. Round-2 selftest 26/26 PASS (~36 s; includes Round-1 regression 47/47 and live Pod-6 verification on VQ dim 48). Independent exact Q(sqrt2) check of w09 candidate cand_scs_vq_feas_p_1e-3_exact.json: 22 PSD / 10 NOT PSD, agreement 32/32 with w09; NOT a certificate. No valid exact dual Y>=0 exist",
+   "files": 8,
+   "dir": "agents/qd-p1-w15/"
+  },
+  {
+   "name": "qd-p1-w16",
+   "seat": 16,
+   "assignment": "Independent red-team audit of corrected VQ artifacts (sign, hashes, validity, hygiene)",
+   "status": "complete_honest_negative",
+   "verdict": "Corrected Round-2 VQ export audited (VQ tail -R; pre-erratum +R export withdrawn): PASS on hash manifest (21 files), 32 blocks dims/labels/coeffs (33048=19496+13552 rows; old rows==prior; VQ rows==-VQ_blocks_rowmajor), row/col svec permutation correctness (full+reduced), 749 equality rank (two primes; 552 zero cols match Round-1 reference; T==w04 exact param; E793@T=0 exact) and 44 ineq rank 21, zero explicit zeros, K_V Gram validity/independent rebuild (matches exported block spectra on SCS can",
+   "files": 9,
+   "dir": "agents/qd-p1-w16/"
+  },
+  {
+   "name": "qd-p1-w17",
+   "seat": 17,
+   "assignment": "Independent cross-solver/dual-Farkas feasibility on corrected VQ model (SCS, CLARABEL elastic, Farkas margin)",
+   "status": "numerical_diagnostic",
+   "verdict": "On the corrected-sign VQ model (hashes re-verified: full rowmajor 51caee1a..., red4208 rowmajor 3d1a3a2d..., manifest ab7f1a54..., interface 6b2f83ff...), independent SCS 'solved' the feasibility problem at p=0.001 in 125 iterations (123 s): p=0.00099999999998, raw full-model eq749 residual 3.4e-20, ineq violation 3.1e-9, min PSD eigenvalue -2.65e-7. Thus the VQ-strengthened relaxation admits a positive-p point and does NOT exclude m=11 under the max-p=0 criterion. SCS never reported primal infe",
+   "files": 35,
+   "dir": "agents/qd-p1-w17/"
+  },
+  {
+   "name": "qd-p1-w18",
+   "seat": 18,
+   "assignment": "Gap: whether K_V / V_Q scalar consequences imply Gap strip inequality; exact obstruction",
+   "status": "partial/no-proof: K_V and all extracted scalar trace consequences do NOT imply Gap strip inequality; exact obstruction recorded; no counterexample to strip inequality; general Gap statement remains OPEN",
+   "verdict": "For any protocol and square Q (B_i=sum_{u in Q}A_i^u, V_Q=sum_i B_i, tau=Tr/d, a=tau(H^2), b=tau(HV_Q), c=tau(V_Q^2)): K_V>=0 gives the 2x2 compression [[a,b],[b,c]]>=0, hence ac>=b^2 (Tr(H^2)Tr(V_Q^2)>=Tr(HV_Q)^2), and Schur complement L_{V_Q^2}>=L_{V_QH}L_{H^2}^dag L_{HV_Q}. Protocol gives c<=b<=a. Summing over a strip gives Tr(HV_{P_a})<=(7/2)Tr(H^2), which for uniform H is only the trivial TrV_P<=7/2 from d(Q)>=0, not 3. No scalar trace consequence implies TrV_P<=3: exact m=11 symmetric-aver",
+   "files": 7,
+   "dir": "agents/qd-p1-w18/"
+  },
+  {
+   "name": "qd-p1-w19",
+   "seat": 19,
+   "assignment": "Gap: sharp subspace-dimension constant f(d)=floor(7d/2) proved; exact integer attainments d=1..12",
+   "status": "complete_sharp_theorem",
+   "verdict": "Solved the C7 subspace-dimension constant exactly: f(d) = floor(7d/2) for all d>=1. Proved matching upper bound and gave exact integer constructions. In particular f(4)=14 (new extremal 14-line arrangement with all dims 2; dims (2,2,2,2,2,2,2)), f(5)=17, f(6)=21, f(7)=24. The Round-1 3d+1 lower bound was not sharp. Both the Round-1 d=4 sum-13 pattern and the new sum-14 sharp pattern now have exact integer/Q certificates.",
+   "files": 16,
+   "dir": "agents/qd-p1-w19/"
+  },
+  {
+   "name": "qd-p1-w20",
+   "seat": 20,
+   "assignment": "Gap: projection rank theorem proof note; operator counterexamples; exact constructions",
+   "status": "rank theorem PROVED all d>=1 (exact inertia); operator bound sum P_b<=3I REFUTED (exact rational d=7, lambdamax=22/7>3); PSD-effect extension proved for 0<=X_b<=I; no counterexample found to general strip Tr V_P<=3 at d=4..7 (open); uniform-H R2-B inequality unaffected",
+   "verdict": "",
+   "files": 14,
+   "dir": "agents/qd-p1-w20/"
+  },
+  {
+   "name": "qd-p1-w21",
+   "seat": 21,
+   "assignment": "Gap: numerical counterexample search for strip inequality; negative results + exact T=3 evidence",
+   "status": "negative numerical counterexample search + exact rational T=3 witnesses; no strip-local counterexample; open",
+   "verdict": "No feasible strip-local general-PSD configuration with Tr V_{P_a} = T = (1/d) sum_{i,b} Tr X_i^b > 3 was found for d=4..8 (m=11, C7-cyclic constraints X_i^b>=0, sum_b X_i^b<=I_d, X_i^b X_j^{b'}=0 for i!=j and |b-b'|_cyc<=1). Improved multi-start ratio maximisation, projected-gradient feasibility search with the sum constraint exact, and seeds from the Round-1 w19 subspace-dimension counterexample and w20 operator-sum counterexample (sum P_b eigenvalue 22/7 > 3) all failed to exceed 3. Every T>3 ",
+   "files": 21,
+   "dir": "agents/qd-p1-w21/"
+  },
+  {
+   "name": "qd-p1-w22",
+   "seat": 22,
+   "assignment": "Gap: corrected trace inequality (CTI), trace bounds, operator/linear-SOS obstructions, VQ scalar limits",
+   "status": "partial: corrected trace reformulation (CTI, equivalent to Local-S) + new proved adjacent-overlap trace inequality + exact rational operator obstructions + theta/Fejer/localizer analysis; general strip inequality OPEN",
+   "verdict": "",
+   "files": 11,
+   "dir": "agents/qd-p1-w22/"
+  },
+  {
+   "name": "qd-p1-w23",
+   "seat": 23,
+   "assignment": "Round-2 auditor/evidence ledger: corrected hashes, erratum, per-worker claim audit, overclaim/hygiene",
+   "status": "complete_audit_with_incomplete_24_deliverable_snapshot: VQ model audit 5/5 PASS; claim rechecks 8/8 PASS; 24/24 README/submission NOT complete at latest finalize snapshot (12:05:01: README 22/24, submission 21/24, both 21/24)",
+   "verdict": "",
+   "files": 16,
+   "dir": "agents/qd-p1-w23/"
+  }
+ ]
+}

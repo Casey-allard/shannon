@@ -1,0 +1,43 @@
+{
+  "agent": "qd-p1-w02",
+  "pod": "pod1_quantum_upper_vq",
+  "round": 2,
+  "tree": "tree-a7e8c2de89848c9d",
+  "shared_task": "task-41",
+  "assignment": "Independent first-principles rebuild of the 10 V_Q Gram blocks K_V: construct full 1080x1080 K_V from moments at random symmetric points and at the round-1 SCS candidate, project onto H0=S_10 x D4(Q0) isotypic basis, compare with model/VQ_blocks_rowmajor.npz (hash/entries/spectra), verify 13,552 svec rows, row/column-major conventions, and test K_V >= 0 on explicit valid protocols (m=10 Hales, random POVM tuples).",
+  "status": "proved (exact finite arithmetic / float64 independent rebuild); all checks PASS; no SDP bound claimed",
+  "claim": "Independent from-scratch implementation (no import of prior w06 clique_localizers.py and no reuse of lead build_vq_blocks.py) reproduces the 10 exported V_Q Gram blocks and the full 1080x1080 K_V(x) = [[L_H2,L_HV_Q],[L_V_QH,L_V_Q2]] at the round-1 SCS candidate(x) and at random S11xAut-symmetric equality-feasible points: model/VQ_blocks_rowmajor.npz hash b05bd57f... matches; 10 block row counts [3570,820,300,78,1176,300,1176,300,4656,1176] total 13,552 match; realified dims [84,40,24,12,48,24,48,24,96,48]; VQ full A rows = -stacked positive R exactly; VQ b_psd rows zero (slack s_vq = +R x = svec(K_V)); independent column-major permutation matches VQ_svec_col_row_perm.npy and Acol=Arow[perm] exactly. Current strengthened SCS candidate scs_vq_x.npz (p=0.00016973879645575465, eq residual 4.96e-8): full K_V min eig -2.126492592242528e-6, model block union min eig -2.1264925190153423e-6, svec max abs diff 1.20e-13, full-vs-H0-weighted-blocks spectrum max diff 6.8e-21 over 1080 eigenvalues. Old unstrengthened SCS candidate (p=0.020405447160986193) reproduces interface line 52 value: full K_V min eig -0.0426222974772935 vs -0.042622297525739636 (4.8e-11). Random Tz symmetric points: relative svec diff 3.4e-8..4.6e-8 (float32 model storage), spectra max diff <=2.8e-11. Direct-moment formula check tau(H V_Q A_jv) <=3.5e-13. Explicit valid m=10 Hales and random direct-sum protocols: K_V PSD min eig -5.6e-15 / -1.2e-17 with zero sum-rule/zero-product residuals; arbitrary m=11 random POVM tuple d=3: K_V min eig -1.1e-16. No indexing or validity bug in exported VQ blocks. Documentation discrepancy: VQ_MODEL_INTERFACE.md line 52 quotes the old p=0.020405447 candidate's -0.0426223 as if current; current scs_vq_x candidate gives -2.1265e-6, consistent with its SCS residual.",
+  "scripts": [
+    "scripts/independent_vq_rebuild.py",
+    "scripts/vq_independent_lib.py"
+  ],
+  "outputs": [
+    "outputs/independent_rebuild.json"
+  ],
+  "logs": [
+    "logs/independent_vq_rebuild.log"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "scripts/independent_vq_rebuild.py",
+    "scripts/vq_independent_lib.py",
+    "outputs/independent_rebuild.json",
+    "logs/independent_vq_rebuild.log"
+  ],
+  "verdict": {
+    "all_checks_pass": true,
+    "issues": [],
+    "indexing_or_validity_issue_in_model": "none",
+    "discrepancy": "VQ_MODEL_INTERFACE.md line 52 value -0.042622297525739636 is for the old unstrengthened scs_probe_x candidate p=0.020405447160986193 (reproduced to 4.8e-11). Current round-1 scs_vq_x.npz p=0.00016973879645575465 gives K_V min eig -2.126492592242528e-6, matching model VQ blocks. Documentation should be corrected; exported blocks are correct.",
+    "sign_slack_verification": "VQ_blocks_rowmajor stores positive R_k; full Apsd VQ rows = -R_k exactly (max diff 0.0); b_psd VQ rows all zero; hence slack s=b-Ax=+R x=svec(K_V). b_psd nonzero only row 3444=1 old M2_triv constant. Col-major perm independently reproduced exactly; Acolmajor=Arowmajor[perm] exact.",
+    "spectra": "Full 1080x1080 K_V spectra equal H0-copy-weighted union of the 10 projected blocks to <=2.8e-11 (current SCS 6.8e-21; old SCS 4.3e-15; random symmetric 1.9e-11..2.8e-11).",
+    "protocol_tests": "m=10 Hales rank-1 K_V dim 982 min eig -5.56e-15; m=10 random direct-sum of 8 Hales images K_V dim 982 min eig -1.16e-17; m=11 arbitrary random POVM tuple d=3 K_V dim 1080 min eig -1.13e-16 (sum-rule 5.6e-16; zero-product invalid as expected, pure Gram check)."
+  },
+  "falsifier": "Rerun scripts/independent_vq_rebuild.py. Any mismatch of model/VQ_blocks_rowmajor.npz hash or 13,552 row counts, any nonzero max|A_vq+R|, any column-major permutation mismatch, any svec difference >1e-6 relative at SCS/Tz points, any full-vs-block spectrum difference >1e-8, any negative K_V eigenvalue (<-1e-9) on an actual valid protocol, or failure to reproduce -0.042622297477 at the old scs_probe_x candidate would falsify these claims. Any concrete valid m=11 protocol with a negative K_V eigenvalue would refute the Gram validity identity.",
+  "closed_bucket_check": {
+    "closest_buckets": [20, 25, 26, 27],
+    "why_not_closed": "Exact symmetry/rebuild audit of the still-open quantum benchmark alpha*(C7 strong-square) in {10,11}; no classical Bucket 1-37 mechanism is re-proposed and no corridor movement is claimed."
+  },
+  "no_overclaim": "No SDP solve, no Farkas/CLARABEL certificate, no alpha*<=10 or >=11 claim. Only independent algebraic/format/spectral verification of the V_Q blocks and explicit lower-dimensional protocol checks."
+}

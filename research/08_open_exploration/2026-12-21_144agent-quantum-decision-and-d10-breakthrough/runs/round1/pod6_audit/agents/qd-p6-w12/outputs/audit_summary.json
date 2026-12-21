@@ -1,0 +1,1290 @@
+{
+  "agent": "qd-p6-w12",
+  "assertions": {
+    "failed": 0,
+    "failures": [],
+    "passed": 859,
+    "total": 859
+  },
+  "equivalence_tests": {
+    "failed": 0,
+    "ok": true,
+    "passed": 12,
+    "total": 12
+  },
+  "findings": [
+    {
+      "actual_code": "checks/verify_lower_and_quantum.py::verify_torus computes pairs = M*(M-1)//2*d and uses exact_fraction_pairwise iff pairs <= 120_000; otherwise exact_integer_lcm_pairwise, plus a sampled Fraction cross-check named fraction_crosscheck_sample.",
+      "evidence": {
+        "gap_fixtures": [
+          "pos_d5_M220_lcm_branch.json",
+          "neg_d5_M221_conflict_lcm_branch.json"
+        ],
+        "gap_fixtures_count": 2,
+        "neg_d5_M221_conflict_lcm_branch": {
+          "M": 221,
+          "coord_pair_ops": 121550,
+          "d": 5,
+          "verifier_method": "exact_integer_lcm_pairwise"
+        },
+        "pos_d5_M219_fraction_branch": {
+          "M": 219,
+          "coord_pair_ops": 119355,
+          "d": 5,
+          "verifier_method": "exact_fraction_pairwise"
+        },
+        "pos_d5_M220_lcm_branch": {
+          "M": 220,
+          "coord_pair_ops": 120450,
+          "d": 5,
+          "verifier_method": "exact_integer_lcm_pairwise"
+        }
+      },
+      "id": "D1",
+      "impact": "The schema's 'Fraction direct for pairs*d <= 2e6' is not what the code does: for values in (120000, 2000000] the verifier already uses exact integer-LCM scaling and only samples fractions.Fraction pairs. The fallback is exact and all 42 fixture verdicts, conflict pairs and bound certificates agree with the independent all-Fraction checker; so this is a documentation/precision-of-claim issue, not a soundness bug. Also 'pairs' in the code is already the coordinate-pair count M(M-1)/2*d, while details['pairs_checked'] is the point-pair count M(M-1)/2.",
+      "kind": "schema_vs_code_threshold_mismatch",
+      "schema_text": "exact integer LCM scaling equivalent to Fraction; Fraction direct for pairs*d <= 2e6",
+      "severity": "documentation only; no verdict error found"
+    },
+    {
+      "evidence_fixtures": [
+        "schema_endpoint_7over2.json",
+        "schema_negative_coord.json",
+        "schema_float_coord.json",
+        "schema_coord_4_out_of_range.json"
+      ],
+      "id": "A1",
+      "kind": "domain_convention",
+      "text": "Coordinates are strictly half-open [0, 7/2). The verifier rejects coordinate 7/2 (which equals 0 mod 7/2) and negative representatives such as -1/7, and rejects coordinates >=7/2 rather than reducing them. Witness producers must normalize mod 7/2 into [0, 7/2) before submission. JSON floats (including exact dyadic 0.5) are rejected; use rational strings or JSON ints."
+    },
+    {
+      "evidence_fixtures": [
+        "pos_d1_M3_noncanonical_strings.json",
+        "neg_d1_duplicate_equal_fraction.json",
+        "schema_whitespace_string.json",
+        "schema_trailing_newline.json",
+        "schema_negative_denominator.json",
+        "schema_zero_denominator.json"
+      ],
+      "id": "A2",
+      "kind": "rational_string_grammar",
+      "text": "Rational strings must fullmatch [+-]?[0-9]+(?:/[0-9]+)?: leading '+' and leading zeros are accepted ('+0', '01/1', '2/1'), and '-0' normalizes to 0; whitespace, trailing newlines, expressions and negative denominators ('1/-2') are rejected. '1/0' passes the regex and is rejected by Fraction with a parse error. Duplicate detection is after Fraction canonicalization ('1/2' and '2/4' are duplicates)."
+    },
+    {
+      "evidence_fixtures": [
+        "pos_d2_exact_boundary_1.json",
+        "pos_d2_boundary_one_coord.json",
+        "pos_d1_wrap_exact_boundary.json",
+        "pos_d1_M3_mixed_boundary.json",
+        "pos_d3_one_far_coord.json",
+        "neg_d1_wrap_conflict.json"
+      ],
+      "id": "A3",
+      "kind": "strict_boundary_and_Linf_semantics",
+      "text": "Conflict is STRICT: a pair conflicts iff EVERY coordinate has cyclic distance < 1. One coordinate at cyclic distance exactly 1 makes the pair acceptable, and cyclic L_infinity is max_i cyc_i (so 'cyclic L_inf >= 1' means exists a far coordinate, not all coordinates >= 1). Distance is min(|dx|, 7/2 - |dx|) with wrap-around. Verified by exact-boundary and single-far-coordinate fixtures."
+    },
+    {
+      "evidence_fixtures": [
+        "neg_d1_duplicate_equal_fraction.json",
+        "schema_claimed_mismatch.json"
+      ],
+      "id": "A4",
+      "kind": "duplicates_and_schema_rejection_interaction",
+      "text": "Equal-fraction duplicates fail both duplicates_unique and conflict_certificate (distance 0). A claimed_M mismatch rejects the witness even when the packing itself is valid. In general status='verified'/accepted requires every schema and mathematical check to pass."
+    },
+    {
+      "computer_checks": {
+        "embed_conflict_equivalence_d3_exhaustive": true,
+        "embed_scaled_isometry_d1_exhaustive": true,
+        "embed_scaled_isometry_d2_exhaustive": true,
+        "integer_lcm_scaling_equals_fraction_random": true,
+        "random_torus_packings_round_to_same_size_z7_code": true,
+        "random_z7_codes_embed_to_valid_torus_packings": true,
+        "round_embed_identity_d1_d2_d3_exhaustive": true,
+        "rounding_difference_adversarial_near_boundary": true,
+        "rounding_difference_subset_2_3_4_grid_N56": true,
+        "rounding_preserves_far_grid_N56_d1": true,
+        "rounding_preserves_far_random_rationals": true,
+        "z7_alpha_C7_equals_3_exhaustive": true
+      },
+      "id": "E1",
+      "kind": "equivalence_verified",
+      "text": "M_torus(d) = alpha(C7^strong d) for all d via e(z)=z/2 and R(2x)=floor(2x+1/2) mod 7. R(2x) is a size-preserving map from every valid torus packing to a zero-conflict Z7 code (for a far coordinate orient scaled cyclic distance delta' in [2, 7/2]; the rounded difference is in {floor(delta'), floor(delta')+1} subset {2,3,4}, all of cyclic Z7 distance >= 2), and e maps every Z7 zero-conflict code to a valid torus packing with R(e(z))=z. Exact Fraction arithmetic was used throughout the independent checker; integer-LCM scaling was independently re-derived and agrees on every fixture and 5000 random rational pairs."
+    }
+  ],
+  "fixture_counts": {
+    "conflict": 6,
+    "rejected": 26,
+    "schema": 20,
+    "total": 42,
+    "valid": 16
+  },
+  "method_evidence": [
+    {
+      "M_actual": 1,
+      "coord_pair_ops": 0,
+      "d": 1,
+      "file": "pos_d1_M1_single_point.json",
+      "independent_method": "exact_fraction_pairwise",
+      "ops_le_120000": true,
+      "ops_le_2e6_schema_claim": true,
+      "pair_count": 0,
+      "verifier_method": "exact_fraction_pairwise"
+    },
+    {
+      "M_actual": 3,
+      "coord_pair_ops": 3,
+      "d": 1,
+      "file": "pos_d1_M3_ints.json",
+      "independent_method": "exact_fraction_pairwise",
+      "ops_le_120000": true,
+      "ops_le_2e6_schema_claim": true,
+      "pair_count": 3,
+      "verifier_method": "exact_fraction_pairwise"
+    },
+    {
+      "M_actual": 3,
+      "coord_pair_ops": 3,
+      "d": 1,
+      "file": "pos_d1_M3_json_ints.json",
+      "independent_method": "exact_fraction_pairwise",
+      "ops_le_120000": true,
+      "ops_le_2e6_schema_claim": true,
+      "pair_count": 3,
+      "verifier_method": "exact_fraction_pairwise"
+    },
+    {
+      "M_actual": 3,
+      "coord_pair_ops": 3,
+      "d": 1,
+      "file": "pos_d1_M3_rationals_offgrid.json",
+      "independent_method": "exact_fraction_pairwise",
+      "ops_le_120000": true,
+      "ops_le_2e6_schema_claim": true,
+      "pair_count": 3,
+      "verifier_method": "exact_fraction_pairwise"
+    },
+    {
+      "M_actual": 3,
+      "coord_pair_ops": 3,
+      "d": 1,
+      "file": "pos_d1_M3_mixed_boundary.json",
+      "independent_method": "exact_fraction_pairwise",
+      "ops_le_120000": true,
+      "ops_le_2e6_schema_claim": true,
+      "pair_count": 3,
+      "verifier_method": "exact_fraction_pairwise"
+    },
+    {
+      "M_actual": 2,
+      "coord_pair_ops": 1,
+      "d": 1,
+      "file": "pos_d1_wrap_exact_boundary.json",
+      "independent_method": "exact_fraction_pairwise",
+      "ops_le_120000": true,
+      "ops_le_2e6_schema_claim": true,
+      "pair_count": 1,
+      "verifier_method": "exact_fraction_pairwise"
+    },
+    {
+      "M_actual": 3,
+      "coord_pair_ops": 3,
+      "d": 1,
+      "file": "pos_d1_M3_noncanonical_strings.json",
+      "independent_method": "exact_fraction_pairwise",
+      "ops_le_120000": true,
+      "ops_le_2e6_schema_claim": true,
+      "pair_count": 3,
+      "verifier_method": "exact_fraction_pairwise"
+    },
+    {
+      "M_actual": 9,
+      "coord_pair_ops": 72,
+      "d": 2,
+      "file": "pos_d2_M9_grid.json",
+      "independent_method": "exact_fraction_pairwise",
+      "ops_le_120000": true,
+      "ops_le_2e6_schema_claim": true,
+      "pair_count": 36,
+      "verifier_method": "exact_fraction_pairwise"
+    },
+    {
+      "M_actual": 10,
+      "coord_pair_ops": 90,
+      "d": 2,
+      "file": "pos_d2_M10_halfgrid.json",
+      "independent_method": "exact_fraction_pairwise",
+      "ops_le_120000": true,
+      "ops_le_2e6_schema_claim": true,
+      "pair_count": 45,
+      "verifier_method": "exact_fraction_pairwise"
+    },
+    {
+      "M_actual": 10,
+      "coord_pair_ops": 90,
+      "d": 2,
+      "file": "pos_d2_M10_offgrid_shift.json",
+      "independent_method": "exact_fraction_pairwise",
+      "ops_le_120000": true,
+      "ops_le_2e6_schema_claim": true,
+      "pair_count": 45,
+      "verifier_method": "exact_fraction_pairwise"
+    },
+    {
+      "M_actual": 2,
+      "coord_pair_ops": 2,
+      "d": 2,
+      "file": "pos_d2_exact_boundary_1.json",
+      "independent_method": "exact_fraction_pairwise",
+      "ops_le_120000": true,
+      "ops_le_2e6_schema_claim": true,
+      "pair_count": 1,
+      "verifier_method": "exact_fraction_pairwise"
+    },
+    {
+      "M_actual": 2,
+      "coord_pair_ops": 2,
+      "d": 2,
+      "file": "pos_d2_boundary_one_coord.json",
+      "independent_method": "exact_fraction_pairwise",
+      "ops_le_120000": true,
+      "ops_le_2e6_schema_claim": true,
+      "pair_count": 1,
+      "verifier_method": "exact_fraction_pairwise"
+    },
+    {
+      "M_actual": 2,
+      "coord_pair_ops": 3,
+      "d": 3,
+      "file": "pos_d3_one_far_coord.json",
+      "independent_method": "exact_fraction_pairwise",
+      "ops_le_120000": true,
+      "ops_le_2e6_schema_claim": true,
+      "pair_count": 1,
+      "verifier_method": "exact_fraction_pairwise"
+    },
+    {
+      "M_actual": 219,
+      "coord_pair_ops": 119355,
+      "d": 5,
+      "file": "pos_d5_M219_fraction_branch.json",
+      "independent_method": "exact_fraction_pairwise",
+      "ops_le_120000": true,
+      "ops_le_2e6_schema_claim": true,
+      "pair_count": 23871,
+      "verifier_method": "exact_fraction_pairwise"
+    },
+    {
+      "M_actual": 220,
+      "coord_pair_ops": 120450,
+      "d": 5,
+      "file": "pos_d5_M220_lcm_branch.json",
+      "independent_method": "exact_fraction_pairwise",
+      "ops_le_120000": false,
+      "ops_le_2e6_schema_claim": true,
+      "pair_count": 24090,
+      "verifier_method": "exact_integer_lcm_pairwise"
+    },
+    {
+      "M_actual": 3,
+      "coord_pair_ops": 3,
+      "d": 1,
+      "file": "pos_d1_M3_unsorted_order.json",
+      "independent_method": "exact_fraction_pairwise",
+      "ops_le_120000": true,
+      "ops_le_2e6_schema_claim": true,
+      "pair_count": 3,
+      "verifier_method": "exact_fraction_pairwise"
+    },
+    {
+      "M_actual": 2,
+      "coord_pair_ops": 1,
+      "d": 1,
+      "file": "neg_d1_near_below1.json",
+      "independent_method": "exact_fraction_pairwise",
+      "ops_le_120000": true,
+      "ops_le_2e6_schema_claim": true,
+      "pair_count": 1,
+      "verifier_method": "exact_fraction_pairwise"
+    },
+    {
+      "M_actual": 2,
+      "coord_pair_ops": 1,
+      "d": 1,
+      "file": "neg_d1_wrap_conflict.json",
+      "independent_method": "exact_fraction_pairwise",
+      "ops_le_120000": true,
+      "ops_le_2e6_schema_claim": true,
+      "pair_count": 1,
+      "verifier_method": "exact_fraction_pairwise"
+    },
+    {
+      "M_actual": 2,
+      "coord_pair_ops": 1,
+      "d": 1,
+      "file": "neg_d1_duplicate_equal_fraction.json",
+      "independent_method": "exact_fraction_pairwise",
+      "ops_le_120000": true,
+      "ops_le_2e6_schema_claim": true,
+      "pair_count": 1,
+      "verifier_method": "exact_fraction_pairwise"
+    },
+    {
+      "M_actual": 2,
+      "coord_pair_ops": 2,
+      "d": 2,
+      "file": "neg_d2_all_coords_close.json",
+      "independent_method": "exact_fraction_pairwise",
+      "ops_le_120000": true,
+      "ops_le_2e6_schema_claim": true,
+      "pair_count": 1,
+      "verifier_method": "exact_fraction_pairwise"
+    },
+    {
+      "M_actual": 2,
+      "coord_pair_ops": 2,
+      "d": 2,
+      "file": "neg_d2_wrap_plus_close.json",
+      "independent_method": "exact_fraction_pairwise",
+      "ops_le_120000": true,
+      "ops_le_2e6_schema_claim": true,
+      "pair_count": 1,
+      "verifier_method": "exact_fraction_pairwise"
+    },
+    {
+      "M_actual": 221,
+      "coord_pair_ops": 121550,
+      "d": 5,
+      "file": "neg_d5_M221_conflict_lcm_branch.json",
+      "independent_method": "exact_fraction_pairwise",
+      "ops_le_120000": false,
+      "ops_le_2e6_schema_claim": true,
+      "pair_count": 24310,
+      "verifier_method": "exact_integer_lcm_pairwise"
+    },
+    {
+      "M_actual": 2,
+      "coord_pair_ops": 1,
+      "d": 1,
+      "file": "schema_claimed_mismatch.json",
+      "independent_method": "exact_fraction_pairwise",
+      "ops_le_120000": true,
+      "ops_le_2e6_schema_claim": true,
+      "pair_count": 1,
+      "verifier_method": "exact_fraction_pairwise"
+    },
+    {
+      "M_actual": 2,
+      "coord_pair_ops": 1,
+      "d": 1,
+      "file": "schema_missing_source.json",
+      "independent_method": "exact_fraction_pairwise",
+      "ops_le_120000": true,
+      "ops_le_2e6_schema_claim": true,
+      "pair_count": 1,
+      "verifier_method": "exact_fraction_pairwise"
+    },
+    {
+      "M_actual": 2,
+      "coord_pair_ops": 1,
+      "d": 1,
+      "file": "schema_missing_witness_id.json",
+      "independent_method": "exact_fraction_pairwise",
+      "ops_le_120000": true,
+      "ops_le_2e6_schema_claim": true,
+      "pair_count": 1,
+      "verifier_method": "exact_fraction_pairwise"
+    },
+    {
+      "M_actual": 2,
+      "coord_pair_ops": 1,
+      "d": 1,
+      "file": "schema_empty_witness_id.json",
+      "independent_method": "exact_fraction_pairwise",
+      "ops_le_120000": true,
+      "ops_le_2e6_schema_claim": true,
+      "pair_count": 1,
+      "verifier_method": "exact_fraction_pairwise"
+    },
+    {
+      "M_actual": 2,
+      "coord_pair_ops": 1,
+      "d": 1,
+      "file": "schema_notes_nonstring.json",
+      "independent_method": "exact_fraction_pairwise",
+      "ops_le_120000": true,
+      "ops_le_2e6_schema_claim": true,
+      "pair_count": 1,
+      "verifier_method": "exact_fraction_pairwise"
+    }
+  ],
+  "ok": true,
+  "per_fixture": [
+    {
+      "category": "valid",
+      "conflict_pair": null,
+      "file": "pos_d1_M1_single_point.json",
+      "independent_accepted": true,
+      "independent_failed_checks": [],
+      "independent_method": "exact_fraction_pairwise",
+      "independent_ok": true,
+      "independent_status": "verified",
+      "min_cyclic_linf": null,
+      "verdict_agreement": true,
+      "verifier_accepted": true,
+      "verifier_failed_checks": [],
+      "verifier_method": "exact_fraction_pairwise",
+      "verifier_ok": true,
+      "verifier_status": "verified"
+    },
+    {
+      "category": "valid",
+      "conflict_pair": null,
+      "file": "pos_d1_M3_ints.json",
+      "independent_accepted": true,
+      "independent_failed_checks": [],
+      "independent_method": "exact_fraction_pairwise",
+      "independent_ok": true,
+      "independent_status": "verified",
+      "min_cyclic_linf": "1",
+      "verdict_agreement": true,
+      "verifier_accepted": true,
+      "verifier_failed_checks": [],
+      "verifier_method": "exact_fraction_pairwise",
+      "verifier_ok": true,
+      "verifier_status": "verified"
+    },
+    {
+      "category": "valid",
+      "conflict_pair": null,
+      "file": "pos_d1_M3_json_ints.json",
+      "independent_accepted": true,
+      "independent_failed_checks": [],
+      "independent_method": "exact_fraction_pairwise",
+      "independent_ok": true,
+      "independent_status": "verified",
+      "min_cyclic_linf": "1",
+      "verdict_agreement": true,
+      "verifier_accepted": true,
+      "verifier_failed_checks": [],
+      "verifier_method": "exact_fraction_pairwise",
+      "verifier_ok": true,
+      "verifier_status": "verified"
+    },
+    {
+      "category": "valid",
+      "conflict_pair": null,
+      "file": "pos_d1_M3_rationals_offgrid.json",
+      "independent_accepted": true,
+      "independent_failed_checks": [],
+      "independent_method": "exact_fraction_pairwise",
+      "independent_ok": true,
+      "independent_status": "verified",
+      "min_cyclic_linf": "7/6",
+      "verdict_agreement": true,
+      "verifier_accepted": true,
+      "verifier_failed_checks": [],
+      "verifier_method": "exact_fraction_pairwise",
+      "verifier_ok": true,
+      "verifier_status": "verified"
+    },
+    {
+      "category": "valid",
+      "conflict_pair": null,
+      "file": "pos_d1_M3_mixed_boundary.json",
+      "independent_accepted": true,
+      "independent_failed_checks": [],
+      "independent_method": "exact_fraction_pairwise",
+      "independent_ok": true,
+      "independent_status": "verified",
+      "min_cyclic_linf": "1",
+      "verdict_agreement": true,
+      "verifier_accepted": true,
+      "verifier_failed_checks": [],
+      "verifier_method": "exact_fraction_pairwise",
+      "verifier_ok": true,
+      "verifier_status": "verified"
+    },
+    {
+      "category": "valid",
+      "conflict_pair": null,
+      "file": "pos_d1_wrap_exact_boundary.json",
+      "independent_accepted": true,
+      "independent_failed_checks": [],
+      "independent_method": "exact_fraction_pairwise",
+      "independent_ok": true,
+      "independent_status": "verified",
+      "min_cyclic_linf": "1",
+      "verdict_agreement": true,
+      "verifier_accepted": true,
+      "verifier_failed_checks": [],
+      "verifier_method": "exact_fraction_pairwise",
+      "verifier_ok": true,
+      "verifier_status": "verified"
+    },
+    {
+      "category": "valid",
+      "conflict_pair": null,
+      "file": "pos_d1_M3_noncanonical_strings.json",
+      "independent_accepted": true,
+      "independent_failed_checks": [],
+      "independent_method": "exact_fraction_pairwise",
+      "independent_ok": true,
+      "independent_status": "verified",
+      "min_cyclic_linf": "1",
+      "verdict_agreement": true,
+      "verifier_accepted": true,
+      "verifier_failed_checks": [],
+      "verifier_method": "exact_fraction_pairwise",
+      "verifier_ok": true,
+      "verifier_status": "verified"
+    },
+    {
+      "category": "valid",
+      "conflict_pair": null,
+      "file": "pos_d2_M9_grid.json",
+      "independent_accepted": true,
+      "independent_failed_checks": [],
+      "independent_method": "exact_fraction_pairwise",
+      "independent_ok": true,
+      "independent_status": "verified",
+      "min_cyclic_linf": "1",
+      "verdict_agreement": true,
+      "verifier_accepted": true,
+      "verifier_failed_checks": [],
+      "verifier_method": "exact_fraction_pairwise",
+      "verifier_ok": true,
+      "verifier_status": "verified"
+    },
+    {
+      "category": "valid",
+      "conflict_pair": null,
+      "file": "pos_d2_M10_halfgrid.json",
+      "independent_accepted": true,
+      "independent_failed_checks": [],
+      "independent_method": "exact_fraction_pairwise",
+      "independent_ok": true,
+      "independent_status": "verified",
+      "min_cyclic_linf": "1",
+      "verdict_agreement": true,
+      "verifier_accepted": true,
+      "verifier_failed_checks": [],
+      "verifier_method": "exact_fraction_pairwise",
+      "verifier_ok": true,
+      "verifier_status": "verified"
+    },
+    {
+      "category": "valid",
+      "conflict_pair": null,
+      "file": "pos_d2_M10_offgrid_shift.json",
+      "independent_accepted": true,
+      "independent_failed_checks": [],
+      "independent_method": "exact_fraction_pairwise",
+      "independent_ok": true,
+      "independent_status": "verified",
+      "min_cyclic_linf": "1",
+      "verdict_agreement": true,
+      "verifier_accepted": true,
+      "verifier_failed_checks": [],
+      "verifier_method": "exact_fraction_pairwise",
+      "verifier_ok": true,
+      "verifier_status": "verified"
+    },
+    {
+      "category": "valid",
+      "conflict_pair": null,
+      "file": "pos_d2_exact_boundary_1.json",
+      "independent_accepted": true,
+      "independent_failed_checks": [],
+      "independent_method": "exact_fraction_pairwise",
+      "independent_ok": true,
+      "independent_status": "verified",
+      "min_cyclic_linf": "1",
+      "verdict_agreement": true,
+      "verifier_accepted": true,
+      "verifier_failed_checks": [],
+      "verifier_method": "exact_fraction_pairwise",
+      "verifier_ok": true,
+      "verifier_status": "verified"
+    },
+    {
+      "category": "valid",
+      "conflict_pair": null,
+      "file": "pos_d2_boundary_one_coord.json",
+      "independent_accepted": true,
+      "independent_failed_checks": [],
+      "independent_method": "exact_fraction_pairwise",
+      "independent_ok": true,
+      "independent_status": "verified",
+      "min_cyclic_linf": "1",
+      "verdict_agreement": true,
+      "verifier_accepted": true,
+      "verifier_failed_checks": [],
+      "verifier_method": "exact_fraction_pairwise",
+      "verifier_ok": true,
+      "verifier_status": "verified"
+    },
+    {
+      "category": "valid",
+      "conflict_pair": null,
+      "file": "pos_d3_one_far_coord.json",
+      "independent_accepted": true,
+      "independent_failed_checks": [],
+      "independent_method": "exact_fraction_pairwise",
+      "independent_ok": true,
+      "independent_status": "verified",
+      "min_cyclic_linf": "3/2",
+      "verdict_agreement": true,
+      "verifier_accepted": true,
+      "verifier_failed_checks": [],
+      "verifier_method": "exact_fraction_pairwise",
+      "verifier_ok": true,
+      "verifier_status": "verified"
+    },
+    {
+      "category": "valid",
+      "conflict_pair": null,
+      "file": "pos_d5_M219_fraction_branch.json",
+      "independent_accepted": true,
+      "independent_failed_checks": [],
+      "independent_method": "exact_fraction_pairwise",
+      "independent_ok": true,
+      "independent_status": "verified",
+      "min_cyclic_linf": "1",
+      "verdict_agreement": true,
+      "verifier_accepted": true,
+      "verifier_failed_checks": [],
+      "verifier_method": "exact_fraction_pairwise",
+      "verifier_ok": true,
+      "verifier_status": "verified"
+    },
+    {
+      "category": "valid",
+      "conflict_pair": null,
+      "file": "pos_d5_M220_lcm_branch.json",
+      "independent_accepted": true,
+      "independent_failed_checks": [],
+      "independent_method": "exact_fraction_pairwise",
+      "independent_ok": true,
+      "independent_status": "verified",
+      "min_cyclic_linf": "1",
+      "verdict_agreement": true,
+      "verifier_accepted": true,
+      "verifier_failed_checks": [],
+      "verifier_method": "exact_integer_lcm_pairwise",
+      "verifier_ok": true,
+      "verifier_status": "verified"
+    },
+    {
+      "category": "valid",
+      "conflict_pair": null,
+      "file": "pos_d1_M3_unsorted_order.json",
+      "independent_accepted": true,
+      "independent_failed_checks": [],
+      "independent_method": "exact_fraction_pairwise",
+      "independent_ok": true,
+      "independent_status": "verified",
+      "min_cyclic_linf": "1",
+      "verdict_agreement": true,
+      "verifier_accepted": true,
+      "verifier_failed_checks": [],
+      "verifier_method": "exact_fraction_pairwise",
+      "verifier_ok": true,
+      "verifier_status": "verified"
+    },
+    {
+      "category": "conflict",
+      "conflict_pair": [
+        0,
+        1
+      ],
+      "file": "neg_d1_near_below1.json",
+      "independent_accepted": false,
+      "independent_failed_checks": [
+        "conflict_certificate"
+      ],
+      "independent_method": "exact_fraction_pairwise",
+      "independent_ok": false,
+      "independent_status": "rejected",
+      "min_cyclic_linf": "999999/1000000",
+      "verdict_agreement": true,
+      "verifier_accepted": false,
+      "verifier_failed_checks": [
+        "conflict_certificate"
+      ],
+      "verifier_method": "exact_fraction_pairwise",
+      "verifier_ok": false,
+      "verifier_status": "rejected"
+    },
+    {
+      "category": "conflict",
+      "conflict_pair": [
+        0,
+        1
+      ],
+      "file": "neg_d1_wrap_conflict.json",
+      "independent_accepted": false,
+      "independent_failed_checks": [
+        "conflict_certificate"
+      ],
+      "independent_method": "exact_fraction_pairwise",
+      "independent_ok": false,
+      "independent_status": "rejected",
+      "min_cyclic_linf": "1/2",
+      "verdict_agreement": true,
+      "verifier_accepted": false,
+      "verifier_failed_checks": [
+        "conflict_certificate"
+      ],
+      "verifier_method": "exact_fraction_pairwise",
+      "verifier_ok": false,
+      "verifier_status": "rejected"
+    },
+    {
+      "category": "conflict",
+      "conflict_pair": [
+        0,
+        1
+      ],
+      "file": "neg_d1_duplicate_equal_fraction.json",
+      "independent_accepted": false,
+      "independent_failed_checks": [
+        "duplicates_unique",
+        "conflict_certificate"
+      ],
+      "independent_method": "exact_fraction_pairwise",
+      "independent_ok": false,
+      "independent_status": "rejected",
+      "min_cyclic_linf": "0",
+      "verdict_agreement": true,
+      "verifier_accepted": false,
+      "verifier_failed_checks": [
+        "duplicates_unique",
+        "conflict_certificate"
+      ],
+      "verifier_method": "exact_fraction_pairwise",
+      "verifier_ok": false,
+      "verifier_status": "rejected"
+    },
+    {
+      "category": "conflict",
+      "conflict_pair": [
+        0,
+        1
+      ],
+      "file": "neg_d2_all_coords_close.json",
+      "independent_accepted": false,
+      "independent_failed_checks": [
+        "conflict_certificate"
+      ],
+      "independent_method": "exact_fraction_pairwise",
+      "independent_ok": false,
+      "independent_status": "rejected",
+      "min_cyclic_linf": "9/10",
+      "verdict_agreement": true,
+      "verifier_accepted": false,
+      "verifier_failed_checks": [
+        "conflict_certificate"
+      ],
+      "verifier_method": "exact_fraction_pairwise",
+      "verifier_ok": false,
+      "verifier_status": "rejected"
+    },
+    {
+      "category": "conflict",
+      "conflict_pair": [
+        0,
+        1
+      ],
+      "file": "neg_d2_wrap_plus_close.json",
+      "independent_accepted": false,
+      "independent_failed_checks": [
+        "conflict_certificate"
+      ],
+      "independent_method": "exact_fraction_pairwise",
+      "independent_ok": false,
+      "independent_status": "rejected",
+      "min_cyclic_linf": "9/10",
+      "verdict_agreement": true,
+      "verifier_accepted": false,
+      "verifier_failed_checks": [
+        "conflict_certificate"
+      ],
+      "verifier_method": "exact_fraction_pairwise",
+      "verifier_ok": false,
+      "verifier_status": "rejected"
+    },
+    {
+      "category": "conflict",
+      "conflict_pair": [
+        0,
+        220
+      ],
+      "file": "neg_d5_M221_conflict_lcm_branch.json",
+      "independent_accepted": false,
+      "independent_failed_checks": [
+        "conflict_certificate"
+      ],
+      "independent_method": "exact_fraction_pairwise",
+      "independent_ok": false,
+      "independent_status": "rejected",
+      "min_cyclic_linf": "1/4",
+      "verdict_agreement": true,
+      "verifier_accepted": false,
+      "verifier_failed_checks": [
+        "conflict_certificate"
+      ],
+      "verifier_method": "exact_integer_lcm_pairwise",
+      "verifier_ok": false,
+      "verifier_status": "rejected"
+    },
+    {
+      "category": "schema",
+      "conflict_pair": null,
+      "file": "schema_endpoint_7over2.json",
+      "independent_accepted": false,
+      "independent_failed_checks": [
+        "schema.coords_exact_rational_in_range"
+      ],
+      "independent_method": null,
+      "independent_ok": false,
+      "independent_status": "rejected",
+      "min_cyclic_linf": null,
+      "verdict_agreement": true,
+      "verifier_accepted": false,
+      "verifier_failed_checks": [
+        "schema.coords_exact_rational_in_range"
+      ],
+      "verifier_method": null,
+      "verifier_ok": false,
+      "verifier_status": "rejected"
+    },
+    {
+      "category": "schema",
+      "conflict_pair": null,
+      "file": "schema_negative_coord.json",
+      "independent_accepted": false,
+      "independent_failed_checks": [
+        "schema.coords_exact_rational_in_range"
+      ],
+      "independent_method": null,
+      "independent_ok": false,
+      "independent_status": "rejected",
+      "min_cyclic_linf": null,
+      "verdict_agreement": true,
+      "verifier_accepted": false,
+      "verifier_failed_checks": [
+        "schema.coords_exact_rational_in_range"
+      ],
+      "verifier_method": null,
+      "verifier_ok": false,
+      "verifier_status": "rejected"
+    },
+    {
+      "category": "schema",
+      "conflict_pair": null,
+      "file": "schema_float_coord.json",
+      "independent_accepted": false,
+      "independent_failed_checks": [
+        "schema.coords_exact_rational_in_range"
+      ],
+      "independent_method": null,
+      "independent_ok": false,
+      "independent_status": "rejected",
+      "min_cyclic_linf": null,
+      "verdict_agreement": true,
+      "verifier_accepted": false,
+      "verifier_failed_checks": [
+        "schema.coords_exact_rational_in_range"
+      ],
+      "verifier_method": null,
+      "verifier_ok": false,
+      "verifier_status": "rejected"
+    },
+    {
+      "category": "schema",
+      "conflict_pair": null,
+      "file": "schema_bool_coord.json",
+      "independent_accepted": false,
+      "independent_failed_checks": [
+        "schema.coords_exact_rational_in_range"
+      ],
+      "independent_method": null,
+      "independent_ok": false,
+      "independent_status": "rejected",
+      "min_cyclic_linf": null,
+      "verdict_agreement": true,
+      "verifier_accepted": false,
+      "verifier_failed_checks": [
+        "schema.coords_exact_rational_in_range"
+      ],
+      "verifier_method": null,
+      "verifier_ok": false,
+      "verifier_status": "rejected"
+    },
+    {
+      "category": "schema",
+      "conflict_pair": null,
+      "file": "schema_zero_denominator.json",
+      "independent_accepted": false,
+      "independent_failed_checks": [
+        "schema.coords_exact_rational_in_range"
+      ],
+      "independent_method": null,
+      "independent_ok": false,
+      "independent_status": "rejected",
+      "min_cyclic_linf": null,
+      "verdict_agreement": true,
+      "verifier_accepted": false,
+      "verifier_failed_checks": [
+        "schema.coords_exact_rational_in_range"
+      ],
+      "verifier_method": null,
+      "verifier_ok": false,
+      "verifier_status": "rejected"
+    },
+    {
+      "category": "schema",
+      "conflict_pair": null,
+      "file": "schema_whitespace_string.json",
+      "independent_accepted": false,
+      "independent_failed_checks": [
+        "schema.coords_exact_rational_in_range"
+      ],
+      "independent_method": null,
+      "independent_ok": false,
+      "independent_status": "rejected",
+      "min_cyclic_linf": null,
+      "verdict_agreement": true,
+      "verifier_accepted": false,
+      "verifier_failed_checks": [
+        "schema.coords_exact_rational_in_range"
+      ],
+      "verifier_method": null,
+      "verifier_ok": false,
+      "verifier_status": "rejected"
+    },
+    {
+      "category": "schema",
+      "conflict_pair": null,
+      "file": "schema_trailing_newline.json",
+      "independent_accepted": false,
+      "independent_failed_checks": [
+        "schema.coords_exact_rational_in_range"
+      ],
+      "independent_method": null,
+      "independent_ok": false,
+      "independent_status": "rejected",
+      "min_cyclic_linf": null,
+      "verdict_agreement": true,
+      "verifier_accepted": false,
+      "verifier_failed_checks": [
+        "schema.coords_exact_rational_in_range"
+      ],
+      "verifier_method": null,
+      "verifier_ok": false,
+      "verifier_status": "rejected"
+    },
+    {
+      "category": "schema",
+      "conflict_pair": null,
+      "file": "schema_negative_denominator.json",
+      "independent_accepted": false,
+      "independent_failed_checks": [
+        "schema.coords_exact_rational_in_range"
+      ],
+      "independent_method": null,
+      "independent_ok": false,
+      "independent_status": "rejected",
+      "min_cyclic_linf": null,
+      "verdict_agreement": true,
+      "verifier_accepted": false,
+      "verifier_failed_checks": [
+        "schema.coords_exact_rational_in_range"
+      ],
+      "verifier_method": null,
+      "verifier_ok": false,
+      "verifier_status": "rejected"
+    },
+    {
+      "category": "schema",
+      "conflict_pair": null,
+      "file": "schema_coord_4_out_of_range.json",
+      "independent_accepted": false,
+      "independent_failed_checks": [
+        "schema.coords_exact_rational_in_range"
+      ],
+      "independent_method": null,
+      "independent_ok": false,
+      "independent_status": "rejected",
+      "min_cyclic_linf": null,
+      "verdict_agreement": true,
+      "verifier_accepted": false,
+      "verifier_failed_checks": [
+        "schema.coords_exact_rational_in_range"
+      ],
+      "verifier_method": null,
+      "verifier_ok": false,
+      "verifier_status": "rejected"
+    },
+    {
+      "category": "schema",
+      "conflict_pair": null,
+      "file": "schema_point_length_mismatch.json",
+      "independent_accepted": false,
+      "independent_failed_checks": [
+        "schema.coords_exact_rational_in_range"
+      ],
+      "independent_method": null,
+      "independent_ok": false,
+      "independent_status": "rejected",
+      "min_cyclic_linf": null,
+      "verdict_agreement": true,
+      "verifier_accepted": false,
+      "verifier_failed_checks": [
+        "schema.coords_exact_rational_in_range"
+      ],
+      "verifier_method": null,
+      "verifier_ok": false,
+      "verifier_status": "rejected"
+    },
+    {
+      "category": "schema",
+      "conflict_pair": null,
+      "file": "schema_claimed_mismatch.json",
+      "independent_accepted": false,
+      "independent_failed_checks": [
+        "schema.claimed_M_matches"
+      ],
+      "independent_method": "exact_fraction_pairwise",
+      "independent_ok": false,
+      "independent_status": "rejected",
+      "min_cyclic_linf": "1",
+      "verdict_agreement": true,
+      "verifier_accepted": false,
+      "verifier_failed_checks": [
+        "schema.claimed_M_matches"
+      ],
+      "verifier_method": "exact_fraction_pairwise",
+      "verifier_ok": false,
+      "verifier_status": "rejected"
+    },
+    {
+      "category": "schema",
+      "conflict_pair": null,
+      "file": "schema_missing_source.json",
+      "independent_accepted": false,
+      "independent_failed_checks": [
+        "schema.source"
+      ],
+      "independent_method": "exact_fraction_pairwise",
+      "independent_ok": false,
+      "independent_status": "rejected",
+      "min_cyclic_linf": "1",
+      "verdict_agreement": true,
+      "verifier_accepted": false,
+      "verifier_failed_checks": [
+        "schema.source"
+      ],
+      "verifier_method": "exact_fraction_pairwise",
+      "verifier_ok": false,
+      "verifier_status": "rejected"
+    },
+    {
+      "category": "schema",
+      "conflict_pair": null,
+      "file": "schema_missing_witness_id.json",
+      "independent_accepted": false,
+      "independent_failed_checks": [
+        "schema.witness_id"
+      ],
+      "independent_method": "exact_fraction_pairwise",
+      "independent_ok": false,
+      "independent_status": "rejected",
+      "min_cyclic_linf": "1",
+      "verdict_agreement": true,
+      "verifier_accepted": false,
+      "verifier_failed_checks": [
+        "schema.witness_id"
+      ],
+      "verifier_method": "exact_fraction_pairwise",
+      "verifier_ok": false,
+      "verifier_status": "rejected"
+    },
+    {
+      "category": "schema",
+      "conflict_pair": null,
+      "file": "schema_empty_witness_id.json",
+      "independent_accepted": false,
+      "independent_failed_checks": [
+        "schema.witness_id"
+      ],
+      "independent_method": "exact_fraction_pairwise",
+      "independent_ok": false,
+      "independent_status": "rejected",
+      "min_cyclic_linf": "1",
+      "verdict_agreement": true,
+      "verifier_accepted": false,
+      "verifier_failed_checks": [
+        "schema.witness_id"
+      ],
+      "verifier_method": "exact_fraction_pairwise",
+      "verifier_ok": false,
+      "verifier_status": "rejected"
+    },
+    {
+      "category": "schema",
+      "conflict_pair": null,
+      "file": "schema_notes_nonstring.json",
+      "independent_accepted": false,
+      "independent_failed_checks": [
+        "schema.notes_type"
+      ],
+      "independent_method": "exact_fraction_pairwise",
+      "independent_ok": false,
+      "independent_status": "rejected",
+      "min_cyclic_linf": "1",
+      "verdict_agreement": true,
+      "verifier_accepted": false,
+      "verifier_failed_checks": [
+        "schema.notes_type"
+      ],
+      "verifier_method": "exact_fraction_pairwise",
+      "verifier_ok": false,
+      "verifier_status": "rejected"
+    },
+    {
+      "category": "schema",
+      "conflict_pair": null,
+      "file": "schema_d_zero.json",
+      "independent_accepted": false,
+      "independent_failed_checks": [
+        "schema.d"
+      ],
+      "independent_method": null,
+      "independent_ok": false,
+      "independent_status": "rejected",
+      "min_cyclic_linf": null,
+      "verdict_agreement": true,
+      "verifier_accepted": false,
+      "verifier_failed_checks": [
+        "schema.d"
+      ],
+      "verifier_method": null,
+      "verifier_ok": false,
+      "verifier_status": "rejected"
+    },
+    {
+      "category": "schema",
+      "conflict_pair": null,
+      "file": "schema_d_17.json",
+      "independent_accepted": false,
+      "independent_failed_checks": [
+        "schema.d"
+      ],
+      "independent_method": null,
+      "independent_ok": false,
+      "independent_status": "rejected",
+      "min_cyclic_linf": null,
+      "verdict_agreement": true,
+      "verifier_accepted": false,
+      "verifier_failed_checks": [
+        "schema.d"
+      ],
+      "verifier_method": null,
+      "verifier_ok": false,
+      "verifier_status": "rejected"
+    },
+    {
+      "category": "schema",
+      "conflict_pair": null,
+      "file": "schema_points_not_list.json",
+      "independent_accepted": false,
+      "independent_failed_checks": [
+        "schema.points_list"
+      ],
+      "independent_method": null,
+      "independent_ok": false,
+      "independent_status": "rejected",
+      "min_cyclic_linf": null,
+      "verdict_agreement": true,
+      "verifier_accepted": false,
+      "verifier_failed_checks": [
+        "schema.points_list"
+      ],
+      "verifier_method": null,
+      "verifier_ok": false,
+      "verifier_status": "rejected"
+    },
+    {
+      "category": "schema",
+      "conflict_pair": null,
+      "file": "schema_claimed_not_int.json",
+      "independent_accepted": false,
+      "independent_failed_checks": [
+        "schema.claimed_M"
+      ],
+      "independent_method": null,
+      "independent_ok": false,
+      "independent_status": "rejected",
+      "min_cyclic_linf": null,
+      "verdict_agreement": true,
+      "verifier_accepted": false,
+      "verifier_failed_checks": [
+        "schema.claimed_M"
+      ],
+      "verifier_method": null,
+      "verifier_ok": false,
+      "verifier_status": "rejected"
+    },
+    {
+      "category": "schema",
+      "conflict_pair": null,
+      "file": "schema_duplicate_json_key.json",
+      "independent_accepted": false,
+      "independent_failed_checks": [
+        "json.strict_parse"
+      ],
+      "independent_method": null,
+      "independent_ok": false,
+      "independent_status": "rejected",
+      "min_cyclic_linf": null,
+      "verdict_agreement": true,
+      "verifier_accepted": false,
+      "verifier_failed_checks": [
+        "json.strict_parse"
+      ],
+      "verifier_method": null,
+      "verifier_ok": false,
+      "verifier_status": "rejected"
+    }
+  ],
+  "python": "3.15.0",
+  "tool": "run_audit.py",
+  "verdicts": {
+    "bound_certificates_checked": 27,
+    "bound_certificates_matching": 27,
+    "conflict_pairs_checked": 6,
+    "conflict_pairs_matching": 6,
+    "independent_matching_expected": 42,
+    "independent_vs_verifier_agreement": 42,
+    "lcm_vs_fraction_checked": 22,
+    "lcm_vs_fraction_matching": 22,
+    "methods_checked": 27,
+    "methods_matching": 27,
+    "rounding_equivalence_valid_checked": 16,
+    "rounding_equivalence_valid_matching": 16,
+    "sha256_checked": 42,
+    "sha256_matching": 42,
+    "verifier_matching_expected": 42
+  },
+  "verifier": {
+    "path": "checks/verify_lower_and_quantum.py",
+    "selftest_ok": true,
+    "selftest_passed": 64,
+    "selftest_total": 64,
+    "sha256": "da0a578ab9c4e7b9eba15d3b1648eb1ca47b11d320d665013e7b367023a2764d",
+    "sha256_matches_pinned_v110": true,
+    "version": "1.1.0"
+  }
+}

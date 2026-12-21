@@ -1,0 +1,112 @@
+{
+  "agent": "qd-p6-w20",
+  "pod": "pod6_audit",
+  "role": "worker",
+  "status": "complete",
+  "assignment": "Build a deterministic generator of small exact rational toy certificates that the future checks/verify_rational_farkas.py must accept, plus deliberately-broken variants it must reject. Include: (a) rational PSD dual witness for an infeasible moment/localizer toy SDP with exact Farkas identity, positive margin, rational symmetric matrices and exact PSD factorization; (b) rational feasible primal witness x; (c) larger block-structured example approximating the moment-matrix block layout with reconstruction-map fields and hashes. Fixtures in intended manifest shape, expected accept/reject labels, runner invoking the verifier when present. Deliver scripts, fixtures, expected results, README.md, submission.json.",
+  "spec_source": "No runs/round1/pod6_audit/agents/qd-p6-w07/SPEC.md was present; followed lead instruction to read checks/verify_rational_farkas.py --schema/source and generate to the exact rational_farkas v1.0.x schema (system psd_blocks/rhs/free_variables, reconstruction map/reduced_y + canonical hashes, certificate infeasibility_farkas or feasibility_primal).",
+  "verifier": {
+    "path": "checks/verify_rational_farkas.py",
+    "version": "1.0.1",
+    "sha256": "37bf62ac72620182d21b461e46c71d8061b3ae007230a9720698d8e554d72232",
+    "selftest": "47/47 passed, exit 0",
+    "note": "Final build: PSD pivot-row fix + sparse symmetric coefficient encoding. Earlier during this task the live file was sha256 177c5d69d4145fdeeb8e04d5099d89e65d8a5b315eaf5a8739111485d70cb2ee (v1.0.1, selftest 41/41); all 43 fixtures matched that build as well."
+  },
+  "summary": {
+    "fixtures_total": 43,
+    "expected_accept_certificates": 5,
+    "expected_reject": 37,
+    "diagnostic_ok_but_not_accepted": 1,
+    "actual_matched": 43,
+    "mismatches": 0,
+    "expected_failed_check_substrings_matched": 43,
+    "actual_ok_true_count": 6,
+    "actual_accepted_true_count": 5,
+    "independent_oracle_matched": "43/43",
+    "oracle_agrees_with_verifier": true,
+    "determinism": "byte-identical fixtures+expected across two generator runs; byte-identical runner/oracle reports across two runs"
+  },
+  "deliverables": {
+    "generator": "scripts/generate_fixtures.py",
+    "runner": "scripts/run_fixtures.py",
+    "independent_oracle": "scripts/independent_oracle.py",
+    "fixtures_dir": "fixtures/ (43 JSON manifests)",
+    "expected_results": "expected/expected_results.json",
+    "runner_report": "outputs/runner_report.json",
+    "oracle_report": "outputs/oracle_report.json",
+    "determinism_hashes": "outputs/determinism_fixtures.sha256",
+    "readme": "README.md",
+    "submission": "submission.json"
+  },
+  "requirement_coverage": {
+    "a_dual_infeasible_moment_localizer": [
+      "accept_dual_minimal_2x2",
+      "accept_dual_moment_localizer_3x3_2x2",
+      "accept_dual_doubled_block_reduced_map"
+    ],
+    "a_properties": "exact rational symmetric slack matrices Y_M / Y_L (PSD), exact Farkas identity via stationarity S_b=sum_k y_k C_{b,k}, strict dual objective obj=y.rhs<0 and positive margin, full-matrix rational representation, exact PSD factorizations in both shapes: L diag(D) L^T with D>=0 and sum_j w_j v_j v_j^T with w_j>=0.",
+    "b_feasible_primal": [
+      "accept_primal_moment_localizer_3x3_2x2",
+      "accept_primal_doubled_block_reduced_map"
+    ],
+    "c_block_structured_reconstruction_hashes": [
+      "accept_dual_doubled_block_reduced_map",
+      "accept_primal_doubled_block_reduced_map"
+    ],
+    "c_properties": "4x4 moment block + two 2x2 localizer blocks (x/y symmetry copies), 32 equations, 10 free variables; non-identity 32x16 reconstruction map (each reduced multiplier split 1/2 to each copy), reduced_y, reduced_system (16 equations, 2 blocks, 5 free variables), exact canonical sha256 fields system_sha256/blocks_sha256/equations_sha256/reduced_system_sha256.",
+    "negative_variants": "37 fixtures covering dual/primal objective and margin mismatches, sign flip, zero margin on feasible system, non-PSD slack, negative weight / negative D, wrong/incomplete factorization, non-symmetric or float or negative-denominator data, duplicate block names, missing fields/blocks, stale/tampered hashes, map dimension mismatch, free-variable non-stationarity, claim-type mismatch, non-PSD primal blocks, primal equation mismatch, missing reconstruction; labels and expected failed-check substrings in expected/expected_results.json."
+  },
+  "evidence": {
+    "runner_report": {
+      "verifier_present": true,
+      "verifier_sha256": "37bf62ac72620182d21b461e46c71d8061b3ae007230a9720698d8e554d72232",
+      "verifier_selftest": {
+        "ok": true,
+        "passed": 47,
+        "total": 47,
+        "failed": 0
+      },
+      "summary": {
+        "total": 43,
+        "matched": 43,
+        "mismatched": 0,
+        "actual_ok_count": 6,
+        "actual_accepted_count": 5
+      },
+      "status": "pass",
+      "all_matched": true
+    },
+    "oracle_report": {
+      "total": 43,
+      "matched": 43,
+      "mismatched": 0,
+      "ok": true
+    },
+    "determinism": {
+      "generator": "byte-identical (diff clean)",
+      "runner_and_oracle": "byte-identical reports (diff clean)"
+    },
+    "hygiene": {
+      "wrote_only_under": "runs/round1/pod6_audit/agents/qd-p6-w20/",
+      "no_pod1_to_5_outputs_read": true,
+      "no_checks_or_other_files_modified": true,
+      "no_git_commands": true,
+      "no_package_installs": true,
+      "pycache_or_pyc_left": 0,
+      "compiled_binaries_left": 0
+    }
+  },
+  "observations": [
+    "All 43 fixture verdicts and expected failed-check substrings matched the final verifier build 37bf62ac... (v1.0.1, selftest 47/47).",
+    "No mismatch to report against either the interim 177c5d69... build or the final 37bf62ac... build.",
+    "The verifier checks reconstruction.map shape and y_full=map@reduced_y but does not semantically compare map against reduced_system (only reduced_system structure and reduced_system_sha256). Our doubled-lift map is nonetheless algebraically valid for arbitrary reduced_y: shared moment block receives both half-multipliers (recovering reduced S_M); each localizer copy receives half of reduced S_L (PSD); free-variable pairs receive half of reduced stationarity; objective equals reduced objective.",
+    "For feasibility_primal, psd_factors is not part of the certificate schema; informational LDL^T factors of primal blocks are stored in ignored top-level annotation fields and re-checked by independent_oracle.py.",
+    "diagnostic claim_type on otherwise valid exclusion algebra returns ok=true, accepted=false as designed and is tested by diagnostic_minimal_algebra_valid_not_accepted."
+  ],
+  "reproduce": [
+    "cd runs/round1/pod6_audit/agents/qd-p6-w20",
+    "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/generate_fixtures.py",
+    "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/independent_oracle.py --json-out outputs/oracle_report.json",
+    "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/run_fixtures.py"
+  ]
+}

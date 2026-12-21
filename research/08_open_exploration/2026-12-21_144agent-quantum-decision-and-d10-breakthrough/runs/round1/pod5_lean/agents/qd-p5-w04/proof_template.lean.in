@@ -1,0 +1,607 @@
+import Init
+import Init.Omega
+
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 0
+
+namespace Pod5
+
+/-! ## Canonical Z_7^d packing definitions (same interface as prior Pod 5 work) -/
+
+/-- Cyclic distance on `Z/n`. -/
+def p5Cyc (n a b : Nat) : Nat :=
+  let d := (a + n - b) % n
+  min d (n - d)
+
+/-- Discrete `Z_7^d` points. -/
+def Z7Point (d : Nat) := Fin d → Fin 7
+
+/-- Two discrete points conflict if every coordinate is cyclically within 2. -/
+def p5Z7Conflict (d : Nat) (x y : Z7Point d) : Prop :=
+  ∀ i : Fin d, p5Cyc 7 (x i).val (y i).val < 2
+
+/-- A cyclic-L-infinity packing in `Z_7^d`. -/
+def p5Z7Packing (d : Nat) (S : List (Z7Point d)) : Prop :=
+  S.Nodup ∧ ∀ x ∈ S, ∀ y ∈ S, x ≠ y → ¬ p5Z7Conflict d x y
+
+/-- A canonical `Fin 7` element from a natural number. -/
+def z7 (a : Nat) : Fin 7 := ⟨a % 7, Nat.mod_lt a (by decide)⟩
+
+/-! ## Fast integer conflict test and its finite correctness lemma -/
+
+/-- Fast cyclic-close test on values known to lie in `0..6`. -/
+def close (a b : Nat) : Bool :=
+  a == b || a + 1 == b || b + 1 == a || (a == 0 && b == 6) || (a == 6 && b == 0)
+
+/-- Absolute-difference formulation of cyclic closeness (symmetric by construction). -/
+def natAbs (a b : Nat) : Nat := if a ≥ b then a - b else b - a
+
+def CClose (a b : Nat) : Prop := natAbs a b ≤ 1 ∨ natAbs a b = 6
+
+theorem natAbs_symm (a b : Nat) : natAbs a b = natAbs b a := by
+  unfold natAbs
+  split <;> split <;> omega
+
+theorem CClose_symm (a b : Nat) : CClose a b ↔ CClose b a := by
+  unfold CClose
+  rw [natAbs_symm a b]
+
+theorem CClose_refl (a : Nat) : CClose a a := by
+  unfold CClose natAbs
+  simp
+
+theorem close_true_iff (a b : Nat) : close a b = true ↔
+    ((((a = b ∨ a + 1 = b) ∨ b + 1 = a) ∨ a = 0 ∧ b = 6) ∨ a = 6 ∧ b = 0) := by
+  unfold close
+  simp [Bool.or_eq_true, beq_iff_eq]
+
+theorem close_symm_bool (a b : Nat) : close a b = close b a := by
+  apply Bool.eq_iff_iff.mpr
+  rw [close_true_iff, close_true_iff]
+  constructor <;> intro h <;> rcases h with (h | h | h | h) <;> omega
+
+theorem close_fin_CClose (a b : Fin 7) :
+    close a.val b.val = true ↔ CClose a.val b.val := by
+  unfold CClose natAbs
+  revert a b
+  decide
+
+theorem close_iff_CClose {a b : Nat} (ha : a < 7) (hb : b < 7) :
+    close a b = true ↔ CClose a b := by
+  have h := close_fin_CClose ⟨a, ha⟩ ⟨b, hb⟩
+  simpa using h
+
+theorem CClose_fin_cyc (a b : Fin 7) :
+    CClose a.val b.val ↔ p5Cyc 7 a.val b.val < 2 := by
+  unfold CClose natAbs p5Cyc
+  revert a b
+  decide
+
+theorem CClose_iff_cyc {a b : Nat} (ha : a < 7) (hb : b < 7) :
+    CClose a b ↔ p5Cyc 7 a b < 2 := by
+  have h := CClose_fin_cyc ⟨a, ha⟩ ⟨b, hb⟩
+  simpa using h
+
+theorem p5Cyc_self (n a : Nat) (hn : 0 < n) : p5Cyc n a a < 2 := by
+  unfold p5Cyc
+  have h1 : a + n - a = n := by omega
+  rw [h1, Nat.mod_self]
+  simp
+
+/-! ## Coordinate vectors, indexed by their number of coordinates -/
+
+/-- `CV n` is a vector of `n` natural coordinates; the head is the highest
+coordinate, the tail holds the lower coordinates. -/
+inductive CV : Nat → Type
+  | nil : CV 0
+  | cons : {n : Nat} → Nat → CV n → CV (n + 1)
+
+/-- Componentwise cyclic-close relation on coordinate vectors. -/
+def CV.close : {n : Nat} → CV n → CV n → Prop
+  | 0, .nil, .nil => True
+  | _ + 1, .cons a x, .cons b y => CClose a b ∧ CV.close x y
+
+theorem CV.close_self : {n : Nat} → (x : CV n) → CV.close x x
+  | 0, .nil => trivial
+  | _ + 1, .cons a x => ⟨CClose_refl a, CV.close_self x⟩
+
+theorem CV.close_symm : {n : Nat} → (x y : CV n) → (CV.close x y ↔ CV.close y x)
+  | 0, .nil, .nil => Iff.rfl
+  | _ + 1, .cons a x, .cons b y => by
+      constructor
+      · intro h
+        exact ⟨(CClose_symm a b).mp h.1, (CV.close_symm x y).mp h.2⟩
+      · intro h
+        exact ⟨(CClose_symm a b).mpr h.1, (CV.close_symm x y).mpr h.2⟩
+
+/-- Read coordinate `i` of a vector (higher coordinates are the outer conses). -/
+def cvGet : {n : Nat} → CV n → Fin n → Nat
+  | 0, .nil, i => Fin.elim0 i
+  | _ + 1, .cons a x, i =>
+      Fin.cases (motive := fun _ => Nat) a (fun j => cvGet x j) i
+
+/-- Prop: every coordinate of a vector lies in `0..6`. -/
+def CVBound : {n : Nat} → CV n → Prop
+  | 0, .nil => True
+  | _ + 1, .cons a x => a < 7 ∧ CVBound x
+
+theorem cvGet_lt : {n : Nat} → (x : CV n) → CVBound x → ∀ i : Fin n, cvGet x i < 7
+  | 0, .nil, _, i => Fin.elim0 i
+  | _ + 1, .cons a x, hb, i =>
+      Fin.cases (motive := fun i => cvGet (CV.cons a x) i < 7)
+        hb.1 (fun j => cvGet_lt x hb.2 j) i
+
+/-- The `Z_7^n` point represented by a bounded vector. -/
+def cvToPoint : {n : Nat} → CV n → Z7Point n
+  | _, x => fun i => z7 (cvGet x i)
+
+theorem cvClose_iff_get : {n : Nat} → (x y : CV n) →
+    (CV.close x y ↔ ∀ i : Fin n, CClose (cvGet x i) (cvGet y i))
+  | 0, .nil, .nil => by
+      constructor
+      · intro _ i; exact Fin.elim0 i
+      · intro _; trivial
+  | k + 1, .cons a x, .cons b y => by
+      constructor
+      · intro h i
+        refine Fin.cases (motive := fun i => CClose (cvGet (CV.cons a x) i) (cvGet (CV.cons b y) i)) ?_ ?_ i
+        · exact h.1
+        · intro j
+          exact (cvClose_iff_get x y).mp h.2 j
+      · intro h
+        constructor
+        · have h0 := h 0
+          simpa [cvGet] using h0
+        · apply (cvClose_iff_get x y).mpr
+          intro j
+          have hj := h j.succ
+          simpa [cvGet] using hj
+
+theorem cvClose_iff_point {n : Nat} (x y : CV n) (hx : CVBound x) (hy : CVBound y) :
+    CV.close x y ↔ p5Z7Conflict n (cvToPoint x) (cvToPoint y) := by
+  rw [cvClose_iff_get]
+  constructor
+  · intro h i
+    have hltx : cvGet x i < 7 := cvGet_lt x hx i
+    have hlty : cvGet y i < 7 := cvGet_lt y hy i
+    have hcyc : p5Cyc 7 (cvGet x i) (cvGet y i) < 2 :=
+      (CClose_iff_cyc hltx hlty).mp (h i)
+    have hxm : (cvGet x i) % 7 = cvGet x i := Nat.mod_eq_of_lt hltx
+    have hym : (cvGet y i) % 7 = cvGet y i := Nat.mod_eq_of_lt hlty
+    simpa [p5Z7Conflict, cvToPoint, z7, hxm, hym] using hcyc
+  · intro h i
+    have hltx : cvGet x i < 7 := cvGet_lt x hx i
+    have hlty : cvGet y i < 7 := cvGet_lt y hy i
+    have hxm : (cvGet x i) % 7 = cvGet x i := Nat.mod_eq_of_lt hltx
+    have hym : (cvGet y i) % 7 = cvGet y i := Nat.mod_eq_of_lt hlty
+    have hcyc : p5Cyc 7 (cvGet x i) (cvGet y i) < 2 := by
+      have hi := h i
+      simpa [p5Z7Conflict, cvToPoint, z7, hxm, hym] using hi
+    exact (CClose_iff_cyc hltx hlty).mpr hcyc
+
+theorem cv_eq_of_toPoint_eq : {n : Nat} → (x y : CV n) →
+    CVBound x → CVBound y → cvToPoint x = cvToPoint y → x = y := by
+  intro n
+  induction n with
+  | zero =>
+      intro x y _ _ _
+      cases x
+      cases y
+      rfl
+  | succ k ih =>
+      intro x y hx hy heq
+      cases x with
+      | cons a xs =>
+        cases y with
+        | cons b ys =>
+          have hval : ∀ i : Fin (k + 1),
+              (cvToPoint (CV.cons a xs) i).val = (cvToPoint (CV.cons b ys) i).val := by
+            intro i
+            rw [heq]
+          have h0 := hval 0
+          have ha : a = b := by
+            have hxm : a % 7 = a := Nat.mod_eq_of_lt hx.1
+            have hym : b % 7 = b := Nat.mod_eq_of_lt hy.1
+            simpa [cvToPoint, z7, cvGet, hxm, hym] using h0
+          subst ha
+          have hrest : cvToPoint xs = cvToPoint ys := by
+            funext j
+            apply Fin.ext
+            have hj := hval j.succ
+            have hxlt : cvGet xs j < 7 := cvGet_lt xs hx.2 j
+            have hylt : cvGet ys j < 7 := cvGet_lt ys hy.2 j
+            have hxm : (cvGet xs j) % 7 = cvGet xs j := Nat.mod_eq_of_lt hxlt
+            have hym : (cvGet ys j) % 7 = cvGet ys j := Nat.mod_eq_of_lt hylt
+            simpa [cvToPoint, z7, cvGet, hxm, hym] using hj
+          have hxy := ih xs ys hx.2 hy.2 hrest
+          subst hxy
+          rfl
+
+/-! ## Packing predicate and list lemmas -/
+
+def PackCV {n : Nat} (l : List (CV n)) : Prop :=
+  l.Nodup ∧ ∀ x ∈ l, ∀ y ∈ l, x ≠ y → ¬ CV.close x y
+
+theorem pack_nil {n : Nat} : PackCV ([] : List (CV n)) :=
+  ⟨List.nodup_nil, by intro x hx; cases hx⟩
+
+theorem pack_append {n : Nat} {l1 l2 : List (CV n)}
+    (h1 : PackCV l1) (h2 : PackCV l2)
+    (hc : ∀ x ∈ l1, ∀ y ∈ l2, ¬ CV.close x y) : PackCV (l1 ++ l2) := by
+  obtain ⟨hnd1, hpw1⟩ := h1
+  obtain ⟨hnd2, hpw2⟩ := h2
+  constructor
+  · rw [List.nodup_append]
+    refine ⟨hnd1, hnd2, ?_⟩
+    intro a ha b hb heq
+    subst heq
+    exact hc a ha a hb (CV.close_self a)
+  · intro a ha b hb hne hcl
+    rw [List.mem_append] at ha hb
+    rcases ha with ha | ha <;> rcases hb with hb | hb
+    · exact hpw1 a ha b hb hne hcl
+    · exact hc a ha b hb hcl
+    · exact hc b hb a ha ((CV.close_symm a b).mp hcl)
+    · exact hpw2 a ha b hb hne hcl
+
+theorem nodup_map_of_inj_on {α β : Type} {f : α → β} {l : List α}
+    (hinj : ∀ a ∈ l, ∀ b ∈ l, f a = f b → a = b) (hnd : l.Nodup) :
+    (l.map f).Nodup := by
+  induction l with
+  | nil => exact List.nodup_nil
+  | cons x xs ih =>
+      rw [List.nodup_cons] at hnd
+      obtain ⟨hxnot, hxs⟩ := hnd
+      rw [List.map_cons, List.nodup_cons]
+      refine ⟨?_, ih (fun a ha b hb => hinj a (by simp [ha]) b (by simp [hb])) hxs⟩
+      intro hmem
+      obtain ⟨y, hy, hyeq⟩ := List.mem_map.mp hmem
+      have hyx : y = x := hinj y (by simp [hy]) x (by simp) hyeq
+      subst hyx
+      exact hxnot hy
+
+theorem pack_map_cons {n : Nat} (v : Nat) {l : List (CV n)} (h : PackCV l) :
+    PackCV (l.map (CV.cons v)) := by
+  obtain ⟨hnd, hpw⟩ := h
+  constructor
+  · apply nodup_map_of_inj_on (l := l) (f := fun x => CV.cons v x)
+    · intro a ha b hb heq
+      cases heq
+      rfl
+    · exact hnd
+  · intro a ha b hb hne hcl
+    obtain ⟨x, hx, rfl⟩ := List.mem_map.mp ha
+    obtain ⟨y, hy, rfl⟩ := List.mem_map.mp hb
+    have hxy : x ≠ y := by
+      intro hxy
+      subst hxy
+      exact hne rfl
+    exact hpw x hx y hy hxy hcl.2
+
+
+/-! ## Fast leaf checks and their specifications -/
+
+def okPairs : List Nat → Bool
+  | [] => true
+  | x :: xs => xs.all (fun y => !close x y) && okPairs xs
+
+def okCrossLeaf : List Nat → List Nat → Bool
+  | [], _ => true
+  | x :: xs, ys => ys.all (fun y => !close x y) && okCrossLeaf xs ys
+
+theorem bool_and_left {a b : Bool} (h : (a && b) = true) : a = true := by
+  cases a <;> simp_all
+
+theorem bool_and_right {a b : Bool} (h : (a && b) = true) : b = true := by
+  cases a <;> simp_all
+
+theorem bool_not_true {b : Bool} (h : (!b) = true) : b = false := by
+  cases b <;> simp_all
+
+theorem okPairs_spec : ∀ xs : List Nat, okPairs xs = true →
+    xs.Nodup ∧ ∀ a ∈ xs, ∀ b ∈ xs, a ≠ b → close a b = false := by
+  intro xs
+  induction xs with
+  | nil =>
+      intro _
+      exact ⟨List.nodup_nil, by intro a ha; cases ha⟩
+  | cons x xs ih =>
+      intro h
+      simp only [okPairs] at h
+      have h1 : xs.all (fun y => !close x y) = true := bool_and_left h
+      have h2 : okPairs xs = true := bool_and_right h
+      obtain ⟨hnd, hpw⟩ := ih h2
+      have hxall : ∀ y ∈ xs, close x y = false := by
+        intro y hy
+        have hy' := (List.all_eq_true.mp h1) y hy
+        exact bool_not_true hy'
+      have hxnot : x ∉ xs := by
+        intro hmem
+        have hc := hxall x hmem
+        rw [show close x x = true from by unfold close; simp] at hc
+        exact Bool.noConfusion hc
+      refine ⟨List.nodup_cons.mpr ⟨hxnot, hnd⟩, ?_⟩
+      intro a ha b hb hne
+      rcases List.mem_cons.mp ha with rfl | ha'
+      · rcases List.mem_cons.mp hb with rfl | hb'
+        · exact absurd rfl hne
+        · exact hxall b hb'
+      · rcases List.mem_cons.mp hb with rfl | hb'
+        · rw [close_symm_bool]
+          exact hxall a ha'
+        · exact hpw a ha' b hb' hne
+
+theorem okCrossLeaf_spec : ∀ xs ys : List Nat, okCrossLeaf xs ys = true →
+    ∀ a ∈ xs, ∀ b ∈ ys, close a b = false := by
+  intro xs
+  induction xs with
+  | nil =>
+      intro ys _ a ha
+      cases ha
+  | cons x xs ih =>
+      intro ys h a ha b hb
+      simp only [okCrossLeaf] at h
+      have h1 : ys.all (fun y => !close x y) = true := bool_and_left h
+      have h2 : okCrossLeaf xs ys = true := bool_and_right h
+      rcases List.mem_cons.mp ha with rfl | ha'
+      · have hy := (List.all_eq_true.mp h1) b hb
+        exact bool_not_true hy
+      · exact ih ys h2 a ha' b hb
+
+/-! ## Depth-indexed spatial-bucket trees and their semantics -/
+
+abbrev T0 := List Nat
+abbrev T1 := List (Nat × T0)
+abbrev T2 := List (Nat × T1)
+abbrev T3 := List (Nat × T2)
+abbrev T4 := List (Nat × T3)
+abbrev T5 := List (Nat × T4)
+
+/-- Semantic points of a depth-0 leaf bucket (suffix coordinate values). -/
+def pts0 (xs : T0) : List (CV 1) := xs.map (fun s => CV.cons s CV.nil)
+
+/-- Lift a family of semantic point lists by prepending a higher coordinate. -/
+def lift {α : Type} {k : Nat} (pa : α → List (CV k)) (xs : List (Nat × α)) :
+    List (CV (k + 1)) :=
+  xs.flatMap (fun p => (pa p.2).map (fun vec => CV.cons p.1 vec))
+
+def pts1 : T1 → List (CV 2) := lift pts0
+def pts2 : T2 → List (CV 3) := lift pts1
+def pts3 : T3 → List (CV 4) := lift pts2
+def pts4 : T4 → List (CV 5) := lift pts3
+def pts5 : T5 → List (CV 6) := lift pts4
+
+theorem mem_lift {α : Type} {k : Nat} (pa : α → List (CV k))
+    (xs : List (Nat × α)) (z : CV (k + 1)) :
+    z ∈ lift pa xs ↔ ∃ p ∈ xs, ∃ u ∈ pa p.2, z = CV.cons p.1 u := by
+  unfold lift
+  rw [List.mem_flatMap]
+  constructor
+  · rintro ⟨p, hp, hz⟩
+    rw [List.mem_map] at hz
+    obtain ⟨u, hu, huz⟩ := hz
+    exact ⟨p, hp, u, hu, huz.symm⟩
+  · rintro ⟨p, hp, u, hu, rfl⟩
+    exact ⟨p, hp, List.mem_map.mpr ⟨u, hu, rfl⟩⟩
+
+/-! ## Well-formedness (bounded values and distinct child keys) -/
+
+def AllLt7 (xs : List Nat) : Prop := ∀ x ∈ xs, x < 7
+
+/-- All first components in a list of (key, child) pairs are distinct. -/
+def KeysNodup {α : Type} : List (Nat × α) → Prop
+  | [] => True
+  | (k, _) :: rest => (∀ p ∈ rest, p.1 ≠ k) ∧ KeysNodup rest
+
+def keysNodupB {α : Type} : List (Nat × α) → Bool
+  | [] => true
+  | (k, _) :: rest => rest.all (fun p => decide (p.1 ≠ k)) && keysNodupB rest
+
+theorem keysNodupB_sound {α : Type} : ∀ xs : List (Nat × α),
+    keysNodupB xs = true → KeysNodup xs := by
+  intro xs
+  induction xs with
+  | nil => intro _; trivial
+  | cons pair rest ih =>
+      obtain ⟨k, t⟩ := pair
+      intro h
+      simp only [keysNodupB] at h
+      have h1 : rest.all (fun p => decide (p.1 ≠ k)) = true := bool_and_left h
+      have h2 : keysNodupB rest = true := bool_and_right h
+      refine ⟨?_, ih h2⟩
+      intro p hp
+      exact of_decide_eq_true ((List.all_eq_true.mp h1) p hp)
+
+def WF0 (xs : T0) : Prop := AllLt7 xs
+def WF1 (xs : T1) : Prop := KeysNodup xs ∧ ∀ p ∈ xs, p.1 < 7 ∧ WF0 p.2
+def WF2 (xs : T2) : Prop := KeysNodup xs ∧ ∀ p ∈ xs, p.1 < 7 ∧ WF1 p.2
+def WF3 (xs : T3) : Prop := KeysNodup xs ∧ ∀ p ∈ xs, p.1 < 7 ∧ WF2 p.2
+def WF4 (xs : T4) : Prop := KeysNodup xs ∧ ∀ p ∈ xs, p.1 < 7 ∧ WF3 p.2
+def WF5 (xs : T5) : Prop := KeysNodup xs ∧ ∀ p ∈ xs, p.1 < 7 ∧ WF4 p.2
+
+def allLt7B : List Nat → Bool
+  | [] => true
+  | x :: xs => decide (x < 7) && allLt7B xs
+
+def WFb0 (xs : T0) : Bool := allLt7B xs
+def WFb1 (xs : T1) : Bool :=
+  keysNodupB xs && xs.all (fun p => decide (p.1 < 7) && WFb0 p.2)
+def WFb2 (xs : T2) : Bool :=
+  keysNodupB xs && xs.all (fun p => decide (p.1 < 7) && WFb1 p.2)
+def WFb3 (xs : T3) : Bool :=
+  keysNodupB xs && xs.all (fun p => decide (p.1 < 7) && WFb2 p.2)
+def WFb4 (xs : T4) : Bool :=
+  keysNodupB xs && xs.all (fun p => decide (p.1 < 7) && WFb3 p.2)
+def WFb5 (xs : T5) : Bool :=
+  keysNodupB xs && xs.all (fun p => decide (p.1 < 7) && WFb4 p.2)
+
+theorem allLt7B_sound : ∀ xs : List Nat, allLt7B xs = true → AllLt7 xs := by
+  intro xs
+  induction xs with
+  | nil => intro _ x hx; cases hx
+  | cons x xs ih =>
+      intro h y hy
+      simp only [allLt7B] at h
+      have h1 : decide (x < 7) = true := bool_and_left h
+      have h2 : allLt7B xs = true := bool_and_right h
+      rcases List.mem_cons.mp hy with rfl | hy'
+      · exact of_decide_eq_true h1
+      · exact ih h2 y hy'
+
+theorem WFb0_sound {xs : T0} (h : WFb0 xs = true) : WF0 xs :=
+  allLt7B_sound xs h
+
+theorem WFb1_sound {xs : T1} (h : WFb1 xs = true) : WF1 xs := by
+  unfold WFb1 at h
+  have h1 := bool_and_left h
+  have h2 := bool_and_right h
+  refine ⟨keysNodupB_sound xs h1, ?_⟩
+  intro p hp
+  have hp' := (List.all_eq_true.mp h2) p hp
+  refine ⟨of_decide_eq_true (bool_and_left hp'), WFb0_sound (bool_and_right hp')⟩
+
+theorem WFb2_sound {xs : T2} (h : WFb2 xs = true) : WF2 xs := by
+  unfold WFb2 at h
+  have h1 := bool_and_left h
+  have h2 := bool_and_right h
+  refine ⟨keysNodupB_sound xs h1, ?_⟩
+  intro p hp
+  have hp' := (List.all_eq_true.mp h2) p hp
+  refine ⟨of_decide_eq_true (bool_and_left hp'), WFb1_sound (bool_and_right hp')⟩
+
+theorem WFb3_sound {xs : T3} (h : WFb3 xs = true) : WF3 xs := by
+  unfold WFb3 at h
+  have h1 := bool_and_left h
+  have h2 := bool_and_right h
+  refine ⟨keysNodupB_sound xs h1, ?_⟩
+  intro p hp
+  have hp' := (List.all_eq_true.mp h2) p hp
+  refine ⟨of_decide_eq_true (bool_and_left hp'), WFb2_sound (bool_and_right hp')⟩
+
+theorem WFb4_sound {xs : T4} (h : WFb4 xs = true) : WF4 xs := by
+  unfold WFb4 at h
+  have h1 := bool_and_left h
+  have h2 := bool_and_right h
+  refine ⟨keysNodupB_sound xs h1, ?_⟩
+  intro p hp
+  have hp' := (List.all_eq_true.mp h2) p hp
+  refine ⟨of_decide_eq_true (bool_and_left hp'), WFb3_sound (bool_and_right hp')⟩
+
+theorem WFb5_sound {xs : T5} (h : WFb5 xs = true) : WF5 xs := by
+  unfold WFb5 at h
+  have h1 := bool_and_left h
+  have h2 := bool_and_right h
+  refine ⟨keysNodupB_sound xs h1, ?_⟩
+  intro p hp
+  have hp' := (List.all_eq_true.mp h2) p hp
+  refine ⟨of_decide_eq_true (bool_and_left hp'), WFb4_sound (bool_and_right hp')⟩
+
+/-! ## O(M) spatial-bucket checkers, one specialized pair per depth -/
+
+def checkW0 (xs : T0) : Bool := okPairs xs
+def checkC0 (xs ys : T0) : Bool := okCrossLeaf xs ys
+
+__CHECKER_DEFS__
+
+/-! ## Soundness of the checkers -/
+
+theorem checkW0_sound {xs : T0} (hwf : WF0 xs) (h : checkW0 xs = true) :
+    PackCV (pts0 xs) := by
+  obtain ⟨hnd, hpw⟩ := okPairs_spec xs h
+  constructor
+  · apply nodup_map_of_inj_on (l := xs) (f := fun s => CV.cons s CV.nil)
+    · intro a ha b hb heq
+      cases heq
+      rfl
+    · exact hnd
+  · intro x hx y hy hne hcl
+    obtain ⟨a, ha, rfl⟩ := List.mem_map.mp hx
+    obtain ⟨b, hb, rfl⟩ := List.mem_map.mp hy
+    have hab : a ≠ b := by
+      intro hab
+      subst hab
+      exact hne rfl
+    have hclb : close a b = false := hpw a ha b hb hab
+    have ha7 : a < 7 := hwf a ha
+    have hb7 : b < 7 := hwf b hb
+    have hC : CClose a b := hcl.1
+    have ht : close a b = true := (close_iff_CClose ha7 hb7).mpr hC
+    rw [hclb] at ht
+    exact Bool.noConfusion ht
+
+theorem checkC0_sound {xs ys : T0} (hwx : WF0 xs) (hwy : WF0 ys)
+    (h : checkC0 xs ys = true) :
+    ∀ x ∈ pts0 xs, ∀ y ∈ pts0 ys, ¬ CV.close x y := by
+  intro x hx y hy hcl
+  obtain ⟨a, ha, rfl⟩ := List.mem_map.mp hx
+  obtain ⟨b, hb, rfl⟩ := List.mem_map.mp hy
+  have hclb : close a b = false := okCrossLeaf_spec xs ys h a ha b hb
+  have ha7 : a < 7 := hwx a ha
+  have hb7 : b < 7 := hwy b hb
+  have hC : CClose a b := hcl.1
+  have ht : close a b = true := (close_iff_CClose ha7 hb7).mpr hC
+  rw [hclb] at ht
+  exact Bool.noConfusion ht
+
+__CHECKER_SOUNDNESS__
+
+/-! ## Seed data (literal bucket tree) and kernel-checked packing -/
+
+def buckets : T5 :=
+__BUCKET_LITERAL__
+
+theorem seedWFb : WFb5 buckets = true := by decide
+
+theorem seedWF : WF5 buckets := WFb5_sound seedWFb
+
+theorem seedCheck : checkW5 buckets = true := by decide
+
+theorem seedCV_pack : PackCV (pts5 buckets) :=
+  checkW5_sound seedWF seedCheck
+
+def seedCV : List (CV 6) := pts5 buckets
+
+def seedPoints : List (Z7Point 6) := seedCV.map (fun x => cvToPoint x)
+
+theorem pts0_bound {xs : T0} (h : WF0 xs) : ∀ x ∈ pts0 xs, CVBound x := by
+  intro x hx
+  obtain ⟨s, hs, rfl⟩ := List.mem_map.mp hx
+  exact ⟨h s hs, trivial⟩
+
+__PTS_BOUND__
+
+theorem seedCV_bound : ∀ x ∈ seedCV, CVBound x :=
+  pts5_bound seedWF
+
+theorem seedPoints_nodup : seedPoints.Nodup := by
+  apply nodup_map_of_inj_on (l := seedCV) (f := fun x : CV 6 => cvToPoint x)
+  · intro a ha b hb heq
+    exact cv_eq_of_toPoint_eq a b (seedCV_bound a ha) (seedCV_bound b hb) heq
+  · exact seedCV_pack.1
+
+theorem seedPoints_packing : p5Z7Packing 6 seedPoints := by
+  constructor
+  · exact seedPoints_nodup
+  · intro x hx y hy hne hconf
+    have hx' : x ∈ seedCV.map (fun a : CV 6 => cvToPoint a) := hx
+    have hy' : y ∈ seedCV.map (fun a : CV 6 => cvToPoint a) := hy
+    obtain ⟨u, hu, rfl⟩ := List.mem_map.mp hx'
+    obtain ⟨v, hv, rfl⟩ := List.mem_map.mp hy'
+    have huv : u ≠ v := by
+      intro huv
+      subst huv
+      exact hne rfl
+    have hcl : CV.close u v :=
+      (cvClose_iff_point u v (seedCV_bound u hu) (seedCV_bound v hv)).mpr hconf
+    exact seedCV_pack.2 u hu v hv huv hcl
+
+theorem seedPoints_length : seedPoints.length = __M__ := by
+  decide
+
+theorem p5SeedD6_packing :
+    ∃ S : List (Z7Point 6), p5Z7Packing 6 S ∧ S.length = __M__ :=
+  ⟨seedPoints, seedPoints_packing, seedPoints_length⟩
+
+end Pod5
+
+__PRINT_AXIOMS__

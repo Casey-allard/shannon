@@ -1,0 +1,16 @@
+import Init
+import Init.Omega
+#check @Fin.lastCases
+#check @Fin.reverseInduction
+#check @Fin.cases
+#check @Fin.cons
+#check @Nat.gcd
+#check @Rat.natCast_add
+#check @Rat.natCast_succ
+#check @Nat.cast_add
+#check @Rat.neg_le_neg
+#check @Rat.neg_nonneg
+#check @Rat.neg_le_neg_iff
+#check @Rat.sub_nonneg
+#check @Rat.mul_self
+#check @Rat.natCast_succ

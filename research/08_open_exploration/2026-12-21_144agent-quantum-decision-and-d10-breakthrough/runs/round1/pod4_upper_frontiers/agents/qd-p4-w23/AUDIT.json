@@ -1,0 +1,92 @@
+{
+  "agent": "qd-pod4/qd-p4-w23",
+  "role": "Independent audit of Pod-4 outputs and numerical verification",
+  "campaign": "2026-12-21_144agent-quantum-decision-and-d10-breakthrough",
+  "timeline": {"tree": "tree-a7e8c2de89848c9d", "task": "task-38"},
+  "generated_local": "2026-12-21",
+  "verdict": "No Pod-4 claim moves the certified corridor 3.2588407547461085 <= Theta(C7) <= 3.3176672073940954. One Bucket-27 printed anchor is NOT reproduced: theta_3(C7^3)=35.127881 appears only in MASTER_OBSTRUCTION_MAP; primary receipts and two independent workers give ~35.12731 (Delta 5.74e-4); qualitative finite-d conclusion unchanged (33 < 35.1273 < theta^3). Brief arithmetic error theta(C7)^3=36.517666 is wrong; exact value 36.517283269183725. Group-order discrepancy resolved: 2058 = |C7 wr S3|, 16464 = |D7 wr S3|. exp168-173 absent from checkout (archive ends at exp133). All verified Pod-4 mechanisms are KILLED/CLOSED; zero live candidate.",
+  "anchor_recomputation": {
+    "theta_C7_closed_form": "7*cos(pi/7)/(1+cos(pi/7)) = -1+6*rho-2*rho^2 in Q(rho), rho=2cos(pi/7), rho^3=rho^2+2rho-1",
+    "theta_C7_60digits": "3.31766720739409539273320829807238137146193102199667737918055132200577",
+    "theta_C7_float": 3.3176672073940954,
+    "theta_C7_squared": 11.0069156990181355709568137194035836648244387714305170944717771910873,
+    "theta_C7_squared_exact_Qrho_coeffs_[1,rho,rho^2]": ["21", "-56", "28"],
+    "theta_C7_cubed": 36.5172832691837252472295105697216015478635486778235719185445744406713,
+    "theta_C7_cubed_exact_Qrho_coeffs_[1,rho,rho^2]": ["-245", "686", "-294"],
+    "minimal_polynomial": "x^3+7x^2-49x+49; |q(theta)| = 5.9e-85 at 90-digit precision",
+    "brief_cubed_36.517666": "WRONG by -3.827308e-4; exact is 36.517283269183725",
+    "status": "PASS (confirmed to 60 digits and exactly in Q(rho))"
+  },
+  "group_order_discrepancy": {
+    "C7_wr_S3_order": 2058,
+    "C7_wr_S3_formula": "7^3 * 3!",
+    "D7_wr_S3_order": 16464,
+    "D7_wr_S3_formula": "14^3 * 3! = 343 * 48",
+    "brief_claim": "'quotient by D7 wr S3 (order 2058)' - mislabels C7 wr S3 as D7 wr S3",
+    "resolution": "2058 = |C7 wr S3| (coordinate translations + S3); 16464 = |D7 wr S3| (translations + sign reflections + S3). The point-stabilizer is B3 = {+-1}^3 rtimes S3 of order 48. Orbit counts on C7^3 recomputed: 20 B3 vertex orbits; 17 two-point orbits (incl. zero) + 406 three-point orbits = 423 SDP variables; B3 preserves adjacency; D7 wr S3 is transitive (343*48=16464).",
+    "status": "PASS (discrepancy verified; brief label wrong, task-38/ROSTER already use corrected 16464)"
+  },
+  "exp168_173_absence": {
+    "archive_index_max_exp_number": 133,
+    "archive_chunks_matching_exp168_to_exp173": 0,
+    "raw_grep_hits_in_research_docs_memory": 0,
+    "note": "exp labels 1..133 exist; 134-173 do not appear. Even exp129/exp130 labels appear only in MASTER_OBSTRUCTION_MAP, not in any source file; the real sources for the 3-point values are stage32 receipts and the cycle23 probe. The brief's 'not closed by exp168-173' is therefore vacuous/dangling.",
+    "status": "PASS (absence confirmed within checkout; cannot exclude external uncommitted artifacts)"
+  },
+  "claims": [
+    {"id": "A1", "claimant": "prompt/anchor", "claim": "theta(C7)=3.3176672073940954", "status": "PASS", "evidence": "60-digit decimal cos series + exact Q(rho); q(theta)=0 to 5.9e-85", "evidence_file": "outputs/verify_output.json#theta_anchors"},
+    {"id": "A2", "claimant": "prompt/anchor", "claim": "theta(C7)^2=11.006915699018135", "status": "PASS", "evidence": "exact Q(rho) 21-56rho+28rho^2; decimal matches to <1e-80", "evidence_file": "outputs/verify_output.json#theta_anchors"},
+    {"id": "A3", "claimant": "prompt/anchor", "claim": "theta(C7)^3=36.517666", "status": "FAIL (arithmetic erratum)", "evidence": "exact 36.517283269183725; prompt/brief value differs by 3.827308e-4", "evidence_file": "outputs/verify_output.json#theta_anchors"},
+    {"id": "A4", "claimant": "known / ShannonC7", "claim": "alpha(C7^2)=10", "status": "PASS", "evidence": "independent HiGHS MILP optimum 10 (mip_gap 0, dual bound 10, 0.6s); explicit 10-point witness exact 0-conflict", "evidence_file": "outputs/verify_output.json#alpha_C7_powers"},
+    {"id": "A5", "claimant": "known / ShannonC7 AlphaC7Cube", "claim": "alpha(C7^3)=33", "status": "PASS (known/Lean-certified; witness verified here)", "evidence": "prior benchmark_kit 33-point witness exact 0-conflict; our 20s HiGHS MILP was time-limited (incumbent 27, bound 38) and does not re-prove the upper bound", "evidence_file": "outputs/verify_output.json#alpha_C7_powers"},
+    {"id": "B1", "claimant": "MASTER_OBSTRUCTION_MAP Bucket 27", "claim": "theta_3(C7^3)=35.127881 (3-point Terwilliger/Lasserre-1.5 SDP)", "status": "FAIL / NOT REPRODUCED", "evidence": "value 35.127881 exists only in MASTER_OBSTRUCTION_MAP; primary stage32 receipts give 35.12751009 (L0+G), 35.12750861 (L0+G+BF), 35.12730932 (L0+L0bar+BF); worker w12 audit rerun [35.12750681,35.12730684]; worker w21 CLARABEL rerun 35.127306891554696; Delta 5.74e-4. Qualitative ordering 33 < 35.1273 < 36.51728 unchanged.", "evidence_file": "outputs/verify_output.json + worker w12/w21 outputs"},
+    {"id": "B2", "claimant": "w12/w14/lead qd-pod4", "claim": "theta'(C7^3)=theta(C7^3)=36.5172832691837 (level-1 Schrijver collapse)", "status": "PASS", "evidence": "independent translation+full-orbit Fourier LP: theta 36.51728326918404, theta' 36.517283269184155, min_x>=0, min_fhat=-8.6e-16; matches w14 independent LP (36.51728326918370/764) to 4e-13", "evidence_file": "outputs/verify_output.json#theta_LP"},
+    {"id": "C1", "claimant": "w01 (F2)", "claim": "H_f^{F2}(C7)=7/2, H_f^{F2}(C7^k)=(7/2)^k; explicit 14x14 fitting matrix rank 7", "status": "PASS as math / KILLED mechanism (closed Bucket 16+28)", "evidence": "recomputed rank_F2=7 of symmetric 14x14 witness; rank/d=7/2 > theta; matches closed Bucket 16/28; no new bound"},
+    {"id": "C2", "claimant": "w03 (F5)", "claim": "explicit F5 fractional-Haemers certificate H_f^{F5}(C7)=7/2 (M=B B^T, B^T B=2I mod5)", "status": "PASS as math / KILLED mechanism (closed Bucket 16+28)", "evidence": "independently verified M=B B^T, B^T B=2I mod5, rank_F5(M)=rank_F5(B)=7, diagonal 2x2 blocks I, nonedge blocks 0; all-field value 7/2 > theta"},
+    {"id": "C3", "claimant": "w02,w04,w05 (F3,F7,F11)", "claim": "H_f^{F_p}(C7)=7/2, (7/2)^k > theta^k for all tested primes", "status": "CONSISTENT (not recomputed line-by-line here)", "evidence": "agrees with closed Bucket 16/28 and exact certificates from w01/w03; no sub-theta value claimed"},
+    {"id": "C4", "claimant": "w06,w07,w08,w16,w18,w19,w20", "claim": "quantum functionals / support functionals / tensor-rank / polynomial lifts: no sub-theta point or finite-d bound below theta^3", "status": "SCREENED KILL / no live candidate", "evidence": "consistent with closed Buckets 2,8,11,14,16,24,27,28,30,31; values reported are >= H_f floor (7/2)^k or trivial >=7; no corridor move claimed"},
+    {"id": "C5", "claimant": "w12", "claim": "Las_2^+(C7^3) in [33.968681306,34.029026734] (prior Stage-41 value; fresh d=3 ADMM interrupted, NOT independently certified here)", "status": "PARTIAL / UNVERIFIED in this seat", "evidence": "prior stage41 JSON cited with sha256 ff6cdf82...; w12 honestly labels its fresh d=3 run as killed by harness restart. Numerical finite-d only; supermultiplicative; no asymptotic gain."},
+    {"id": "C6", "claimant": "w09,w13", "claim": "symmetry quotient counts for C7^3 (orders 2058/16464, pair orbits, B3 blocks, 17+406=423 vars)", "status": "PASS on group orders and 423 orbit-variable count", "evidence": "my independent enumeration: |C7 wr S3|=2058, |D7 wr S3|=16464, |B3|=48, B3 vertex orbits=20, 2pt=17, 3pt=406, 17+406=423; w09 reports same orders and 17+406=423; w13 symmetry_counts.out shows Z7^3 rtimes S3 k=2 all=43 indep=42 (consistent with 84 pair orbits under C7 wr S3 pair ordering)"},
+    {"id": "C7", "claimant": "w21", "claim": "calibration quartet PASS; flags theta_3(C7^3)=35.127881 not reproduced by CLARABEL rerun 35.127306891554696", "status": "PASS (independently agrees with my anchor audit)", "evidence": "matches my anchor numbers and reproduces the Bucket-27 discrepancy; calibration ledger present"},
+    {"id": "C8", "claimant": "w22", "claim": "prior-art screening ledger; exp168-173 absent/dangling; no live mechanism", "status": "PASS on absence; repeats map errata 35.127881 and Las_2 numbers without independent recomputation", "evidence": "my sqlite/raw grep confirms exp168-173 absent and max exp=133; w22 reproduces the Bucket-27 printed value without flagging it"}
+  ],
+  "verified_kills": [
+    "fractional Haemers H_f^{F_p}(C7^k)=(7/2)^k for p in {2,3,5,7,11}: explicit certificates valid, closed Bucket 16+28; always > theta(C7)^k",
+    "non-Lovasz quantum/Strassen functionals, clique tensor functionals, support functionals on C7 and C7^2: no sub-theta point; closed Buckets 2/14/24/28/30/31",
+    "level-1 Schrijver theta'(C7^3) = theta(C7)^3 = 36.517283269 (verified); no finite-d gap from entrywise nonnegativity at level 1",
+    "polynomial/tensor-rank/slice-rank/subrank lifts on C7^3: all reported ranks/floors >= (7/2)^k > theta^3 or trivial >=7; closed Buckets 8/11/14/16/30",
+    "asymptotic-spectrum admissibility screening: no new submultiplicative spectral point; abstract axiom LP optimum = certified lower 3.2588407547",
+    "Las_2^+ (nonnegative Lasserre-2) on C7^3 finite-d ceiling ~34.03 (prior value, not independently certified here); finite-d only, supermultiplicative, no asymptotic gain"
+  ],
+  "live_candidates": [],
+  "overclaims_and_errata": [
+    "MASTER_OBSTRUCTION_MAP Bucket 27 theta_3(C7^3)=35.127881 is not reproducible; true value ~35.12731 (Delta 5.74e-4). Propagated uncritically by w11,w19,w22; flagged correctly by w12,w21.",
+    "Brief/prompt theta(C7)^3=36.517666 is arithmetically wrong; exact 36.517283269183725. Flagged by w09,w10,w12,w14,w21; w20 still quotes the wrong value in its verdict text.",
+    "Brief 'D7 wr S3 (order 2058)' mislabels |C7 wr S3|=2058 (corrected in task-38/ROSTER: |D7 wr S3|=16464).",
+    "ASSUMPTIONS: no Pod-4 worker claims a live mechanism; all explicitly label kills/closed families or finite-d numerical ceilings. No float-only bound is proposed as a certified upper bound."
+  ],
+  "calibration_and_hygiene": {
+    "calibration_anchor_checks": "PASS: theta(C7), theta^2, theta^3 exact; alpha(C7^2)=10 MILP; alpha(C7^3)=33 witness; theta/theta' d=1..3 LP calibrated on C5,C5^2 (5.0 exact) and C7,C7^2 (theta^d)",
+    "submission_json_present_count": 19,
+    "readme_present_count": 19,
+    "missing_submission_at_scan": ["qd-p4-w10", "qd-p4-w13", "qd-p4-w14", "qd-p4-w15", "qd-p4-w23 (this audit, written now)"],
+    "missing_readme_at_scan": ["qd-p4-w10", "qd-p4-w13", "qd-p4-w14", "qd-p4-w15", "qd-p4-w23 (this audit, written now)"],
+    "pycache_or_compiled_binaries": "none observed in pod4 agents tree (190 files at scan)",
+    "zero_byte_files_at_scan": ["agents/qd-p4-w11/logs/d2_clarabel.log", "agents/qd-p4-w20/group_tensor_ranks.err", "agents/qd-pod4/lead_theta_prime_d4.log", "agents/qd-p4-w21/outputs/calibration_audit_stderr.txt", "agents/qd-p4-w17/outputs/final_stderr.txt", "agents/qd-p4-w15/outputs/counts.txt", "agents/qd-p4-w09/outputs/captured_orbit_tables.err"]
+  },
+  "limitations": [
+    "theta_3(C7^3)=35.127881 was not independently re-solved by my own SDP in this session; finding is based on primary stage32 receipts (35.12751009/35.12750861/35.12730932), worker w12 audit reproduction [35.12750681,35.12730684] and worker w21 CLARABEL rerun 35.127306891554696. The discrepancy is established; the exact optimum to 1e-9 is not.",
+    "alpha(C7^3)=33 upper bound is taken from known Lean-certified ShannonC7 result; my own time-limited MILP did not prove it, only verified an explicit 33-point witness.",
+    "Worker certificates for F3, F7, F11 (w02, w04, w05) and exotic tensor workers (w16-w20) were not line-by-line recomputed; their claims agree with closed prior results and claim no new bound.",
+    "exp168-173 absence verified in this checkout's archive index (max exp=133) and raw text; external/uncommitted material not excluded.",
+    "All LP/MILP numeric values are float64 solver outputs (HiGHS/CLARABEL) with residuals reported; theta(C7) anchors were verified with 90-digit decimal and exact Q(rho) arithmetic."
+  ],
+  "evidence_files": [
+    "scripts/verify_pod4_audit.py",
+    "outputs/verify_output.txt",
+    "outputs/verify_output.json",
+    "AUDIT.md",
+    "README.md",
+    "submission.json"
+  ]
+}

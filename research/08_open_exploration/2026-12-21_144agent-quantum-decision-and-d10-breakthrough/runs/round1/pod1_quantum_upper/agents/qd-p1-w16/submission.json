@@ -1,0 +1,199 @@
+{
+ "agent": "qd-p1-w16",
+ "pod": "pod1_quantum_upper",
+ "role": "independent blocker audit + red team",
+ "task": "task-35",
+ "campaign": "2026-12-21_144agent-quantum-decision-and-d10-breakthrough",
+ "tree": "tree-a7e8c2de89848c9d",
+ "parent": "qd-pod1",
+ "status": "complete_honest_negative",
+ "verdict": "Independent blocker audit complete. No alpha*(C7^2)<=10 certificate in Pod 1; alpha*(C7^2) in {10,11} remains open. (i) explicit zeros removed PASS; (ii) 552 zero variables eliminated/proved PASS (X3/E177/T372, free dim 4378); (iii) original 23-redundant-inequality claim UNSOUND as rank-only (greedy rank complement has 18 essential rows); exact sound reduction verified: 19 essential rows / 25 implied mod equalities / 12 inequality-only with exact rational witnesses; (iv) direct m=11 feasibility/Farkas FAIL: qred still max-p, SCS iterate p=0.02040545 with eq 7.4e-18, ineq 0, min PSD eig -5.31e-5 is NOT a verified feasible point, and no Farkas certificate exists; (v) symmetry PARTIAL: Aut 392 verified, reconstruction exact, full Sym-quotiented SDP not delivered, S11 invalid as fixed-site symmetry; (vi) solver receipts PASS honest negative: 0 manifests, 0 certificate-eligible receipts, 0 overclaims. Hygiene clean: no pycache/pyc/binaries; no pod1 protected-path writes; no kill-list violations.",
+ "blockers": {
+  "i_explicit_zeros": {
+   "status": "PASS",
+   "pass": true
+  },
+  "ii_552_zero_rows": {
+   "status": "PASS",
+   "pass": true
+  },
+  "iii_redundant_inequalities": {
+   "status": "CORRECTED_UNSOUND_AS_STATED",
+   "pass_original_statement": false,
+   "pass_corrected_statement": true
+  },
+  "iv_direct_feasibility_farkas": {
+   "status": "FAIL_NO_CERTIFICATE_HONEST_OPEN",
+   "pass": false
+  },
+  "v_symmetry_reduction": {
+   "status": "PARTIAL_PASS_RECONSTRUCTION__NOT_DELIVERED_FULL_QUOTIENT",
+   "pass_aut_group": true,
+   "pass_reconstruction": true,
+   "pass_full_generator_invariance": false
+  },
+  "vi_solver_receipts": {
+   "status": "PASS_HONEST_NEGATIVE",
+   "pass": true
+  }
+ },
+ "red_team_findings": [
+  "Blocker iii: the prior '23 redundant inequalities' claim is rank-only and UNSOUND as a removal recipe. Greedy basis-complement has 23 rows but 18 are essential (nonnegativity + Np<=1); true reductions are 25-implied mod equalities (19 essential) or 12-implied inequality-only (32 essential), with exact rational witnesses.",
+  "Full S11 is not a symmetry of a fixed labelled 11-site configuration (w02 counterexample; alpha=10/omega=4 logic). Only S_m on message labels before vertex fixing is valid; do not claim S11 invariance of the labelled site SDP.",
+  "SCS max-p iterate at m=11 on reduced K-lift is NOT a verified feasible point: min PSD eig -5.31e-5 (13/22 blocks negative, 5 substantive), though eq/ineq residuals are ~0 and p=0.02040545 ~ 1/49. Do not report 'K-lift feasible at p=1/49' as verified; it is diagnostic/near-feasible only. Conversely no Farkas certificate exists either.",
+  "Ared keeps 53 identically-zero equality rows (and 3367 zero rows total from PSD realification) after substitution - cosmetic bloat; drop zero rows in solvers. w01 reduction_spec also notes 746 augmented equality rows rank 746 (zero rows + sum rules, nullspace 4211) not added to delivered reduced model; adding valid sum rules would tighten further.",
+  "Prior export equalities: 53 rows, 18 identically zero, 35 distinct nonzero rows, rank 27. Explicit zeros bloat equality/inequality blocks (261,766/217,857 explicit zeros)."
+ ],
+ "claims": [
+  {
+   "id": "A1",
+   "claim": "Prior export has 479623 explicit zeros (749500 stored vs 269877 true nnz); cleaned Aord_clean/Ared have 0 explicit zeros.",
+   "status": "verified_exact",
+   "evidence": [
+    "outputs/blocker_audit.json:prior_export.sparse_stats",
+    "outputs/blocker_audit.json:reduced_model.sparse_stats"
+   ]
+  },
+  {
+   "id": "A2",
+   "claim": "552 structural zero variables recomputed independently (X3/E177/T372); reduction_map zero_cols same set; T reconstruction exact; RREF rank 27 pivots match T.",
+   "status": "verified_exact",
+   "evidence": [
+    "outputs/blocker_audit.json:reference_zero_columns",
+    "outputs/blocker_audit.json:reduced_model"
+   ]
+  },
+  {
+   "id": "A3",
+   "claim": "The '23 rank-redundant inequalities' removal recipe is unsound: 18 of a greedy rank-complement are essential. Sound sets: 19 essential mod equalities / 25 implied; 32 essential / 12 implied inequality-only; exact rational witnesses verified.",
+   "status": "verified_exact",
+   "evidence": [
+    "outputs/blocker_audit.json:inequality_redundancy",
+    "qd-p1-w05/outputs/redundancy_report.json"
+   ]
+  },
+  {
+   "id": "A4",
+   "claim": "SCS reduced m=11 iterate is not a verified feasible point: p=0.020405447, eq 7.37e-18, ineq 0, min PSD eig -5.305954e-5 (5 substantive negative blocks); purification did not reach PSD feasibility. No Farkas certificate; alpha*(C7^2)<=10 not certified.",
+   "status": "numerical_diagnostic_honest_negative",
+   "evidence": [
+    "outputs/blocker_audit.json:scs_iterate",
+    "outputs/scs_iterate_independent_check.json"
+   ]
+  },
+  {
+   "id": "A5",
+   "claim": "Aut(C7xC7)=D7 wr S2 order 392 verified by enumeration; full S11 is not a fixed-labelled-site symmetry; full Aut x S_m quotient SDP not delivered.",
+   "status": "verified_exact_partial",
+   "evidence": [
+    "outputs/blocker_audit.json:symmetry",
+    "qd-p1-w02/outputs/graph_group_analysis.json"
+   ]
+  },
+  {
+   "id": "A6",
+   "claim": "No certificate manifests, no certificate-eligible solver receipts, no overclaim; hygiene clean (no pycache/pyc/binaries; no pod1 protected writes; no kill-list violations).",
+   "status": "verified_audit",
+   "evidence": [
+    "outputs/blocker_audit.json:receipts_and_claims",
+    "outputs/blocker_audit.json:hygiene"
+   ]
+  }
+ ],
+ "deliverables": [
+  {
+   "path": "README.md",
+   "sha256": "0c864bc836fabc1d3d3230472df7d0d72d81b75591e60a97a206ec4a2208d02f",
+   "bytes": 7593
+  },
+  {
+   "path": "AUDIT_REPORT.md",
+   "sha256": "31d6a5cd685db0e1c990b49185fdbc0dd11c8a156a7496f829f4252ed640e281",
+   "bytes": 18699
+  },
+  {
+   "path": "outputs/blocker_audit.json",
+   "sha256": "bd3fca0c350f1baf2d6fed7ee6cf40129d2ab0f5424c5c0e9b21ceac33640a3f",
+   "bytes": 81748
+  },
+  {
+   "path": "scripts/audit_blockers.py",
+   "sha256": "9f7b7f6e549b7efab57e966a2408accf99e5041b86d639c7d8fb6453f215d8bd",
+   "bytes": 71138
+  },
+  {
+   "path": "scripts/render_report.py",
+   "sha256": "e09ce69f6c8e61fb303f1566b488bfff0305c3739bff6362b14883be98d06f8e",
+   "bytes": 19670
+  },
+  {
+   "path": "scripts/verify_scs_iterate.py",
+   "sha256": "6d681b26f55f40633bdecd2ae3ad4be2958e2412028bcf94e2ad798b18107e42",
+   "bytes": 5840
+  },
+  {
+   "path": "scripts/purify_scs_point.py",
+   "sha256": "e4e9b6eb00910d1781547af7091cf7dfacac6b601f2d7d98a71d8c5afce74683",
+   "bytes": 6304
+  },
+  {
+   "path": "scripts/purify_barrier.py",
+   "sha256": "4506f310725f2cc1c6c360bdbbab77ddf00c08ce3cad5fdeacfd6912f71663b0",
+   "bytes": 6252
+  },
+  {
+   "path": "scripts/purify_gn.py",
+   "sha256": "96268bd687ba8b8ed1b59d89f15fa31008206879c096c14036a21aadaccfe1d5",
+   "bytes": 6618
+  },
+  {
+   "path": "scripts/probe_ineq.py",
+   "sha256": "86bde39e6eaa6982ac05ea5f54253bea900c49d9d081a7ee01c7d5169e1d216f",
+   "bytes": 2871
+  },
+  {
+   "path": "scripts/probe_ineq_eq.py",
+   "sha256": "639f49fa0bd1c6890d8a2e47ac08a37272a700483f1716f6e110477fa40c82bd",
+   "bytes": 2111
+  },
+  {
+   "path": "scripts/probe_ineq_min.py",
+   "sha256": "3dd6ecbaaa7e339b5ecad92e8c8f27a96cd5ccde195e9466796cda63c6a6ece6",
+   "bytes": 1921
+  },
+  {
+   "path": "scripts/probe_recon.py",
+   "sha256": "6abcfe3c3667446cc6219081c178b31980e74ac51b1b2d52852e874e23c4d650",
+   "bytes": 4154
+  },
+  {
+   "path": "outputs/scs_iterate_independent_check.json",
+   "sha256": "ed7ead1ef4dca4da4c19c99c95f1f61be1b3641d14d7b12f6bfadbf2eeb6f5e4",
+   "bytes": 6340
+  },
+  {
+   "path": "outputs/purified_point_check.json",
+   "sha256": "9a3be928428de6f0d983d3f73880f11242476c3994da18bcf3856dfde3341509",
+   "bytes": 3588
+  },
+  {
+   "path": "outputs/barrier_purified_check.json",
+   "sha256": "0d6b46c409ea0d6691ba317d64511a7bd3d5a615e2c23f2e0cc8126b36c280af",
+   "bytes": 5283
+  },
+  {
+   "path": "outputs/purified_gn_check.json",
+   "sha256": "38b483784a989642adf980dca60a76f76f87fada2f03080092ff2a3c5d5febfe",
+   "bytes": 2975
+  },
+  {
+   "path": "outputs/audit_run.log",
+   "sha256": "408e249870a983e5f2c46877927c4796606696442c21556f9fd9bfed466ea144",
+   "bytes": 701
+  }
+ ],
+ "no_certificate_claim": true,
+ "alpha_star_status": "open: 10 <= alpha*(C7 box C7) <= 11",
+ "environment": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error",
+ "audit_elapsed_s": 52.18586611747742
+}

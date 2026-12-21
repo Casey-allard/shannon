@@ -1,0 +1,522 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pod6/audit_ledger.schema.json",
+  "title": "Pod 6 sync-audit ledger (witness/manifest candidates + evidence documents)",
+  "description": "Machine-readable schema for the discovery and verification ledgers emitted by discover_candidates.py and audit_runner.py. One top-level object per run. Paths are relative to the campaign root (POSIX); sha256 values are lowercase hex. A candidate is a JSON file recognized by the kind-tagged witness/manifest contract; an evidence file is submission.json/README.md/POD_REPORT*/ROSTER*. In a discovery ledger every candidate has verdict 'pending' and all verification counts are zero.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "ledger_kind",
+    "generated_at_utc",
+    "completed_at_utc",
+    "tool",
+    "campaign_root",
+    "mode",
+    "root_sync_signal",
+    "scope",
+    "verifier",
+    "pod_roots",
+    "summary",
+    "candidates",
+    "evidence_files",
+    "verifier_runs",
+    "scan_events",
+    "anomalies",
+    "infra_errors",
+    "notes"
+  ],
+  "properties": {
+    "schema": {
+      "const": "pod6.audit_ledger/1"
+    },
+    "ledger_kind": {
+      "enum": ["discovery", "verification"]
+    },
+    "generated_at_utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "completed_at_utc": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "tool": {
+      "$ref": "#/$defs/tool"
+    },
+    "campaign_root": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mode": {
+      "enum": ["live", "test"]
+    },
+    "root_sync_signal": {
+      "type": "boolean"
+    },
+    "scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "verifier": {
+      "$ref": "#/$defs/verifier"
+    },
+    "pod_roots": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/podRoot"
+      }
+    },
+    "summary": {
+      "$ref": "#/$defs/summary"
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/candidate"
+      }
+    },
+    "evidence_files": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidenceFile"
+      }
+    },
+    "verifier_runs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/verifierRun"
+      }
+    },
+    "scan_events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/scanEvent"
+      }
+    },
+    "anomalies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "infra_errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1}
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rounds", "pods", "test_dir", "excluded"],
+      "properties": {
+        "rounds": {
+          "type": "array",
+          "items": {"enum": ["round1", "round2"]}
+        },
+        "pods": {
+          "type": "array",
+          "items": {"enum": ["pod1", "pod2", "pod3", "pod4", "pod5"]}
+        },
+        "test_dir": {"type": ["string", "null"]},
+        "excluded": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "verifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256",
+        "expected_sha256",
+        "pinned_sha256_match",
+        "version",
+        "expected_version",
+        "version_match",
+        "schema_error"
+      ],
+      "properties": {
+        "path": {"const": "checks/verify_lower_and_quantum.py"},
+        "sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+        "expected_sha256": {"const": "da0a578ab9c4e7b9eba15d3b1648eb1ca47b11d320d665013e7b367023a2764d"},
+        "pinned_sha256_match": {"type": "boolean"},
+        "version": {"type": ["string", "null"]},
+        "expected_version": {"const": "1.1.0"},
+        "version_match": {"type": "boolean"},
+        "schema_error": {"type": ["string", "null"]}
+      }
+    },
+    "podRoot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "round",
+        "pod",
+        "path",
+        "present",
+        "candidate_count",
+        "evidence_count",
+        "other_json_count",
+        "notes"
+      ],
+      "properties": {
+        "round": {"enum": ["round1", "round2", null]},
+        "pod": {"enum": ["pod1", "pod2", "pod3", "pod4", "pod5", null]},
+        "path": {"type": ["string", "null"]},
+        "present": {"type": "boolean"},
+        "candidate_count": {"type": "integer", "minimum": 0},
+        "evidence_count": {"type": "integer", "minimum": 0},
+        "other_json_count": {"type": "integer", "minimum": 0},
+        "notes": {"type": "string"}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_files",
+        "candidate_count",
+        "evidence_count",
+        "other_json_count",
+        "candidates_by_kind",
+        "evidence_by_kind",
+        "pending_verification",
+        "verified_survivors",
+        "verified_ok",
+        "accepted_certificates",
+        "rejected",
+        "not_checked",
+        "claimed_baseline_beats",
+        "verified_baseline_beats",
+        "by_kind",
+        "baseline_beats",
+        "claimed_baseline_beats_list"
+      ],
+      "properties": {
+        "total_files": {"type": "integer", "minimum": 0},
+        "candidate_count": {"type": "integer", "minimum": 0},
+        "evidence_count": {"type": "integer", "minimum": 0},
+        "other_json_count": {"type": "integer", "minimum": 0},
+        "candidates_by_kind": {
+          "type": "object",
+          "additionalProperties": {"type": "integer", "minimum": 0}
+        },
+        "evidence_by_kind": {
+          "type": "object",
+          "additionalProperties": {"type": "integer", "minimum": 0}
+        },
+        "pending_verification": {"type": "integer", "minimum": 0},
+        "verified_survivors": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Candidates with verified == true (all verifier checks passed; equivalent to verified_ok)."
+        },
+        "verified_ok": {"type": "integer", "minimum": 0},
+        "accepted_certificates": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Candidates with accepted == true (verified object counts as a certificate/exclusion: discrete/torus zero-conflict, npa upper exclusion, povm m=11 code, or Lean module)."
+        },
+        "rejected": {"type": "integer", "minimum": 0},
+        "not_checked": {"type": "integer", "minimum": 0},
+        "claimed_baseline_beats": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Candidates whose CLAIMED (M, d) exactly beats the certified lower bound (claims only, never evidence of truth)."
+        },
+        "verified_baseline_beats": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Verified witnesses (verified == true) that also beat the certified baseline (M^(1/d) > 3.2588407547461085, exact Fraction comparison). This is the only count that may be reported as verified lower-bound beats."
+        },
+        "by_kind": {
+          "type": "object",
+          "additionalProperties": {"$ref": "#/$defs/kindSummary"}
+        },
+        "baseline_beats": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/beatEntry"}
+        },
+        "claimed_baseline_beats_list": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/beatEntry"}
+        }
+      }
+    },
+    "kindSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidates", "verified_survivors", "accepted", "rejected", "verified_baseline_beats"],
+      "properties": {
+        "candidates": {"type": "integer", "minimum": 0},
+        "verified_survivors": {"type": "integer", "minimum": 0},
+        "accepted": {"type": "integer", "minimum": 0},
+        "rejected": {"type": "integer", "minimum": 0},
+        "verified_baseline_beats": {"type": "integer", "minimum": 0}
+      }
+    },
+    "beatEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "id", "kind", "M", "d", "root", "verified", "accepted", "status"],
+      "properties": {
+        "path": {"type": "string"},
+        "id": {"type": ["string", "null"]},
+        "kind": {"type": "string"},
+        "M": {"type": ["integer", "null"]},
+        "d": {"type": ["integer", "null"]},
+        "root": {"type": ["string", "null"]},
+        "verified": {"type": "boolean"},
+        "accepted": {"type": "boolean"},
+        "status": {"type": ["string", "null"]}
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256",
+        "size_bytes",
+        "round",
+        "pod",
+        "pod_dir",
+        "agent",
+        "id",
+        "role",
+        "kind",
+        "verifier_target",
+        "claimed",
+        "verdict",
+        "verifier_status",
+        "verified",
+        "accepted",
+        "failed_checks",
+        "verified_beats_baseline",
+        "notes"
+      ],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+        "size_bytes": {"type": ["integer", "null"], "minimum": 0},
+        "round": {"enum": ["round1", "round2", null]},
+        "pod": {"enum": ["pod1", "pod2", "pod3", "pod4", "pod5", null]},
+        "pod_dir": {"type": ["string", "null"]},
+        "agent": {"type": ["string", "null"]},
+        "id": {
+          "type": ["string", "null"],
+          "description": "witness_id (witness kinds) or claim_id (manifest kinds)."
+        },
+        "role": {"enum": ["witness", "manifest"]},
+        "kind": {
+          "enum": ["discrete_z7", "continuous_torus", "npa_degree4", "povm_code", "lean_module", "pod5_lean_evidence"]
+        },
+        "verifier_target": {"const": true},
+        "claimed": {"$ref": "#/$defs/claimed"},
+        "verdict": {
+          "enum": [
+            "pending",
+            "not_checked",
+            "verified",
+            "verified_upper_exclusion",
+            "verified_m11_code",
+            "checks_passed_non_certificate",
+            "checked_noncertificate",
+            "rejected"
+          ],
+          "description": "Discovery: 'pending'. Verification: the raw pinned-verifier status, or 'not_checked' when the runner refused/failed before a result. 'verified' and 'rejected' are the usual witness/Lean statuses."
+        },
+        "verifier_status": {
+          "enum": [
+            null,
+            "verified",
+            "verified_upper_exclusion",
+            "verified_m11_code",
+            "checks_passed_non_certificate",
+            "checked_noncertificate",
+            "rejected"
+          ]
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "True iff the fresh pinned verifier returned ok == true (all checks passed). Not identical to accepted: an NPA diagnostic or POVM control can pass checks without being accepted as a certificate."
+        },
+        "accepted": {
+          "type": "boolean",
+          "description": "True iff the fresh pinned verifier returned accepted == true."
+        },
+        "failed_checks": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "verified_beats_baseline": {
+          "type": ["boolean", "null"],
+          "description": "For witness kinds: true iff verified == true and the exact Fraction bound certificate says M^(1/d) > baseline. false for non-beating or rejected witnesses. null for non-witness kinds."
+        },
+        "notes": {"type": "string"}
+      }
+    },
+    "claimed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "M",
+        "d",
+        "record",
+        "record_source",
+        "root",
+        "beats_certified_baseline",
+        "minimal_M_to_beat_baseline",
+        "claim_type",
+        "claim_id",
+        "witness_id",
+        "threshold",
+        "claimed_bound",
+        "m",
+        "level"
+      ],
+      "properties": {
+        "M": {"type": ["integer", "null"], "minimum": 1},
+        "d": {"type": ["integer", "null"], "minimum": 1},
+        "record": {
+          "type": ["string", "null"],
+          "description": "Claimed record value from the artifact if present, else the Decimal root of claimed (M, d); a display value only."
+        },
+        "record_source": {"type": ["string", "null"]},
+        "root": {"type": ["string", "null"]},
+        "beats_certified_baseline": {"type": ["boolean", "null"]},
+        "minimal_M_to_beat_baseline": {"type": ["integer", "null"]},
+        "claim_type": {"type": ["string", "null"]},
+        "claim_id": {"type": ["string", "null"]},
+        "witness_id": {"type": ["string", "null"]},
+        "threshold": {"type": ["number", "null"]},
+        "claimed_bound": {"type": ["number", "null"]},
+        "m": {"type": ["integer", "null"]},
+        "level": {"type": ["integer", "null"]}
+      }
+    },
+    "evidenceFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256",
+        "size_bytes",
+        "round",
+        "pod",
+        "pod_dir",
+        "agent",
+        "owner",
+        "kind",
+        "role",
+        "verifier_target",
+        "json_parse_ok",
+        "notes"
+      ],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+        "size_bytes": {"type": ["integer", "null"], "minimum": 0},
+        "round": {"enum": ["round1", "round2", null]},
+        "pod": {"enum": ["pod1", "pod2", "pod3", "pod4", "pod5", null]},
+        "pod_dir": {"type": ["string", "null"]},
+        "agent": {"type": ["string", "null"]},
+        "owner": {"type": ["string", "null"]},
+        "kind": {"enum": ["submission", "readme", "pod_report", "roster"]},
+        "role": {"const": "evidence"},
+        "verifier_target": {"const": false},
+        "json_parse_ok": {"type": ["boolean", "null"]},
+        "notes": {"type": "string"}
+      }
+    },
+    "verifierRun": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slug",
+        "round",
+        "pod",
+        "pod_dir",
+        "scan_dir",
+        "command",
+        "cwd",
+        "env_overrides",
+        "exit_code",
+        "report_path",
+        "stderr_path",
+        "completed_ok",
+        "tool",
+        "version",
+        "report_ok",
+        "summary",
+        "discovery",
+        "candidate_results",
+        "scan_event_count",
+        "duration_seconds",
+        "error"
+      ],
+      "properties": {
+        "slug": {"type": "string"},
+        "round": {"enum": ["round1", "round2", null]},
+        "pod": {"enum": ["pod1", "pod2", "pod3", "pod4", "pod5", null]},
+        "pod_dir": {"type": ["string", "null"]},
+        "scan_dir": {"type": "string"},
+        "command": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "cwd": {"type": "string"},
+        "env_overrides": {
+          "type": "object",
+          "additionalProperties": {"type": "string"}
+        },
+        "exit_code": {"type": ["integer", "null"]},
+        "report_path": {"type": "string"},
+        "stderr_path": {"type": "string"},
+        "completed_ok": {"type": "boolean"},
+        "tool": {"type": ["string", "null"]},
+        "version": {"type": ["string", "null"]},
+        "report_ok": {"type": ["boolean", "null"]},
+        "summary": {"type": ["object", "null"]},
+        "discovery": {"type": ["object", "null"]},
+        "candidate_results": {"type": "integer", "minimum": 0},
+        "scan_event_count": {"type": "integer", "minimum": 0},
+        "duration_seconds": {"type": "number", "minimum": 0},
+        "error": {"type": ["string", "null"]}
+      }
+    },
+    "scanEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["run_slug", "kind", "path", "ok", "failed_checks", "notes"],
+      "properties": {
+        "run_slug": {"type": "string"},
+        "kind": {"type": "string"},
+        "path": {"type": "string"},
+        "ok": {"type": "boolean"},
+        "failed_checks": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}

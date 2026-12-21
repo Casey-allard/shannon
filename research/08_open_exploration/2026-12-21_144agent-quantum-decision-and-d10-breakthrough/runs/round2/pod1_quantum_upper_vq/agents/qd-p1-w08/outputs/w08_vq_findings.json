@@ -1,0 +1,521 @@
+{
+ "agent": "qd-p1-w08",
+ "pod": "pod1_quantum_upper_vq",
+ "round": 2,
+ "task": "task-41",
+ "assignment": "high-precision CLARABEL with correct column-major svec on VQ model; timing; scaling/equilibration diagnosis; smaller submodel attempt",
+ "model_hashes_loaded": {
+  "VQ_red4208_Apsd_colmajor.npz": "5fcc30dcbfdb02d1b7499eee189bfece436b55778ec14cfcc586ec786b7c1724",
+  "VQ_red4208_Aineq44.npz": "4d5a0032101245490be0539add1d8efaa90429e95f921cf456cca01383caef2c",
+  "VQ_red4208_q.npy": "7049a514fa578282ca2162ce2b8053ee001b8bdaa01b7960da34c78231482735",
+  "VQ_psd_dims.npy": "b316ca5abfa8e38b44a1f5f61528557389c300400f6f971220b7a8e5645a7909",
+  "VQ_MODEL_SHA256.json": "ab7f1a54f797dcd96af02f43ed2bf7fe09cd1e85b15e454edf5022014ebe7b8a"
+ },
+ "erratum": {
+  "description": "Initial export (~11:11 ET) stored VQ rows as +R (enforced K_V<=0, invalid). Corrected ~11:23 ET (VQ rows now -R; slack b-Ax = +svec(K_V)). My first chordal-ON benchmark (started ~11:18 ET) ran on the pre-erratum export and is DISCARDED (kept only as obsolete timing note). All runs from 11:25 ET onward loaded corrected files whose red4208 colmajor sha256 starts 5fcc30dc (full hash in model_hashes_loaded).",
+  "obsolete_run": "outputs/logs/bench_full_maxp_PRE_ERRATUM_obsolete.log"
+ },
+ "conditioning_summary": {
+  "global": {
+   "Apsd_shape": [
+    33048,
+    4208
+   ],
+   "Apsd_nnz": 6811320,
+   "Apsd_explicit_zeros": 0,
+   "Apsd_density": 0.04897905155584273,
+   "Aineq_shape": [
+    44,
+    4208
+   ],
+   "Aineq_nnz": 202,
+   "Apsd_zero_rows": 5282,
+   "Apsd_rows": 33048,
+   "Apsd_active_rows": 27766,
+   "Apsd_zero_cols": 0,
+   "col_nnz": {
+    "min": 18.0,
+    "max": 6016.0,
+    "min_nonzero": 18.0,
+    "quantiles_0_10_50_90_100": [
+     18.0,
+     533.1000000000001,
+     1392.0,
+     2704.0,
+     6016.0
+    ],
+    "max_min_ratio": 334.22222222222223
+   },
+   "row_nnz_nonzero": {
+    "min": 1.0,
+    "max": 1299.0,
+    "min_nonzero": 1.0,
+    "quantiles_0_10_50_90_100": [
+     1.0,
+     2.0,
+     80.0,
+     660.0,
+     1299.0
+    ],
+    "max_min_ratio": 1299.0
+   },
+   "col_norm": {
+    "min": 3.6742346002010233,
+    "max": 5633.725640269149,
+    "min_nonzero": 3.6742346002010233,
+    "quantiles_0_10_50_90_100": [
+     3.6742346002010233,
+     21.90890210680758,
+     76.83749084919418,
+     520.6659260027286,
+     5633.725640269149
+    ],
+    "max_min_ratio": 1533.3059135529666
+   },
+   "row_norm_nonzero": {
+    "min": 2.0828556128361034e-32,
+    "max": 3762.2705224273604,
+    "min_nonzero": 2.0828556128361034e-32,
+    "quantiles_0_10_50_90_100": [
+     2.0828556128361034e-32,
+     2.828427124746191,
+     18.86796226411321,
+     121.17688068280277,
+     3762.2705224273604
+    ],
+    "max_min_ratio": 1.806304046829485e+35
+   },
+   "Aineq_row_norms": {
+    "min": 0.0,
+    "max": 49.0,
+    "min_nonzero": 1.0,
+    "quantiles_0_10_50_90_100": [
+     0.0,
+     1.0,
+     15.524174696260024,
+     16.0312195418814,
+     49.0
+    ],
+    "max_min_ratio": 49.0
+   },
+   "Aineq_col_norms": {
+    "min": 0.0,
+    "max": 49.02040391510457,
+    "min_nonzero": 7.0710678118654755,
+    "quantiles_0_10_50_90_100": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     49.02040391510457
+    ],
+    "max_min_ratio": 6.932532004974806
+   },
+   "nnz_bytes_csc_estimate_MB": 81.752672,
+   "dense_KKT_nxn_plus_m": 37300,
+   "dense_KKT_GB_if_dense": 11.13032
+  },
+  "block_totals": {
+   "n_blocks": 32,
+   "psd_rows": 33048,
+   "active_rows": 27766,
+   "zero_rows": 5282,
+   "unused_indices_total": 36,
+   "reduced_dim_sum": 1183,
+   "reduced_svec_rows_sum": 31722,
+   "orig_dim_sum": 1219
+  },
+  "column_equilibration": {
+   "definition": "z = diag(s) y with s_j = 1/||A_col_j||_2 over [Aineq; Apsd]",
+   "col_norm_before": {
+    "min": 3.6742346002010233,
+    "max": 5633.725640269149,
+    "min_nonzero": 3.6742346002010233,
+    "quantiles_0_10_50_90_100": [
+     3.6742346002010233,
+     21.90890210680758,
+     76.83749084919418,
+     520.6659260027286,
+     5633.725640269149
+    ],
+    "max_min_ratio": 1533.3059135529666
+   },
+   "col_norm_after": {
+    "min": 0.5568460463897045,
+    "max": 1.000000000000004,
+    "min_nonzero": 0.5568460463897045,
+    "quantiles_0_10_50_90_100": [
+     0.5568460463897045,
+     0.9999999999999991,
+     1.0,
+     1.0000000000000007,
+     1.000000000000004
+    ],
+    "max_min_ratio": 1.7958284996068044
+   },
+   "row_norm_after_active": {
+    "min": 2.808463778495691e-34,
+    "max": 5.21028030046982,
+    "min_nonzero": 2.808463778495691e-34,
+    "quantiles_0_10_50_90_100": [
+     2.808463778495691e-34,
+     0.012223495929248708,
+     0.14556012410554395,
+     0.6031536841708782,
+     5.21028030046982
+    ],
+    "max_min_ratio": 1.8552065155209597e+34
+   },
+   "s_min_max": [
+    0.00017750243157957997,
+    0.2721655280110008
+   ],
+   "max_abs_entry": 0.8302699940330699
+  },
+  "psd_diagonal_congruence": {
+   "definition": "block congruence D_k S_k D_k; svec entry (i,j) scaled by d_i d_j; d_i chosen to make diagonal svec row norms 1 on column-equilibrated matrix",
+   "d_min_max": [
+    0.6730362500916914,
+    124.17916122313478
+   ],
+   "row_norm_before_active": {
+    "min": 2.808463778495691e-34,
+    "max": 5.21028030046982,
+    "min_nonzero": 2.808463778495691e-34,
+    "quantiles_0_10_50_90_100": [
+     2.808463778495691e-34,
+     0.012223495929248708,
+     0.14556012410554395,
+     0.6031536841708782,
+     5.21028030046982
+    ],
+    "max_min_ratio": 1.8552065155209597e+34
+   },
+   "row_norm_after_active": {
+    "min": 3.1222024864105184e-34,
+    "max": 55.168688005311296,
+    "min_nonzero": 3.1222024864105184e-34,
+    "quantiles_0_10_50_90_100": [
+     3.1222024864105184e-34,
+     0.17503138576511135,
+     0.8314021330195366,
+     1.8123196088366793,
+     55.168688005311296
+    ],
+    "max_min_ratio": 1.7669798241925273e+35
+   },
+   "max_abs_entry": 37.59939529755491,
+   "note": "generic per-row Ruiz is NOT cone-valid for PSD rows; only diagonal congruence is used here."
+  },
+  "rhs_and_obj": {
+   "bpsd_nonzero": [
+    [
+     3444,
+     1.0
+    ]
+   ],
+   "bineq_nonzero": [
+    [
+     1,
+     1.0
+    ]
+   ],
+   "qred_nonzero": [
+    [
+     0,
+     -1.0
+    ]
+   ]
+  },
+  "T_map": {
+   "T_shape": [
+    4957,
+    4208
+   ],
+   "T_nnz": 18745,
+   "z_cols_identified_single_entry": 3586,
+   "family_counts": {
+    "old": 392,
+    "X": 20,
+    "E": 1463,
+    "T": 1711,
+    "other": 622
+   },
+   "col_norm_by_family": {
+    "old": {
+     "min": 5.656854249492381,
+     "max": 5633.725640269149,
+     "min_nonzero": 5.656854249492381,
+     "quantiles_0_10_50_90_100": [
+      5.656854249492381,
+      11.313708391058558,
+      178.8797365722064,
+      1125.018221518002,
+      5633.725640269149
+     ],
+     "max_min_ratio": 995.9114008947098
+    },
+    "X": {
+     "min": 16.970562620970217,
+     "max": 27.712812858934374,
+     "min_nonzero": 16.970562620970217,
+     "quantiles_0_10_50_90_100": [
+      16.970562620970217,
+      16.970562676348266,
+      22.759440293442452,
+      26.101947789171412,
+      27.712812858934374
+     ],
+     "max_min_ratio": 1.632993170461547
+    },
+    "E": {
+     "min": 3.6742346002010233,
+     "max": 607.275886515617,
+     "min_nonzero": 3.6742346002010233,
+     "quantiles_0_10_50_90_100": [
+      3.6742346002010233,
+      15.748015646409714,
+      59.86651887925288,
+      469.1780055283644,
+      607.275886515617
+     ],
+     "max_min_ratio": 165.27956230187152
+    },
+    "T": {
+     "min": 5.1961523560103595,
+     "max": 856.7193248542902,
+     "min_nonzero": 5.1961523560103595,
+     "quantiles_0_10_50_90_100": [
+      5.1961523560103595,
+      73.32121269173314,
+      96.66436707498768,
+      715.1838927200035,
+      856.7193248542902
+     ],
+     "max_min_ratio": 164.87571305782208
+    },
+    "other": {
+     "min": 7.999999897314374,
+     "max": 1246.428504359867,
+     "min_nonzero": 7.999999897314374,
+     "quantiles_0_10_50_90_100": [
+      7.999999897314374,
+      21.908902174483295,
+      76.524506776598,
+      190.36806525100272,
+      1246.428504359867
+     ],
+     "max_min_ratio": 155.8035650448317
+    }
+   }
+  },
+  "ineq_zero_rows_note": "rows 7,11,23 of Aineq are identically zero with b=0 (harmless 0>=0); only b nonzero row is row 1 (Np<=1, norm 49)."
+ },
+ "clarabel_runs": {
+  "bench_full_maxp_nochordal_receipt": {
+   "status": "NumericalError",
+   "iterations": 1,
+   "obj_val_primal": 0.0,
+   "obj_val_dual": -1.910354361917922,
+   "r_prim": 0.9425810650564908,
+   "r_dual": 764.3596990733486,
+   "p_value": 0.0,
+   "x_l2": 0.0,
+   "z_l2": 5077.428605346429,
+   "bTz": 1.910354361917922,
+   "dual_stationarity_linf": 747671.306623167,
+   "primal_min_psd_eig": 0.0,
+   "dual_min_psd_eig": 0.7651679227643287,
+   "dual_nonneg_min": 0.14285714285714288,
+   "setup_s": 33.64078520901967,
+   "solve_wall_s": 117.3276304169849,
+   "mem_mb_peak": 1821.515625,
+   "solve_time_clarabel_s": 147.387098875,
+   "model_sha_colmajor": null,
+   "blocks_mode": "full",
+   "arrays_file": "bench_full_maxp_nochordal_arrays.npz"
+  },
+  "bench_vq_triv_maxp_receipt": {
+   "status": "NumericalError",
+   "iterations": 1,
+   "obj_val_primal": 0.0,
+   "obj_val_dual": -1.910354361917922,
+   "r_prim": 0.9425833236127936,
+   "r_dual": 678.0379994681754,
+   "p_value": 0.0,
+   "x_l2": 0.0,
+   "z_l2": 4799.908308992681,
+   "bTz": 1.910354361917922,
+   "dual_stationarity_linf": 747671.273013306,
+   "primal_min_psd_eig": 0.0,
+   "dual_min_psd_eig": 0.7651679227643287,
+   "dual_nonneg_min": 0.14285714285714288,
+   "setup_s": 16.691540708008688,
+   "solve_wall_s": 93.88153091698769,
+   "mem_mb_peak": 2464.0625,
+   "solve_time_clarabel_s": 108.732777666,
+   "model_sha_colmajor": "5fcc30dcbfdb02d1b7499eee189bfece436b55778ec14cfcc586ec786b7c1724",
+   "blocks_mode": "vq_triv",
+   "arrays_file": "bench_vq_triv_maxp_arrays.npz"
+  },
+  "bench_full_fixedp1_49": {
+   "log": "outputs/logs/bench_full_fixedp1_49.log",
+   "bytes": 2698,
+   "setup_s": 32.75,
+   "setup_mem_mb": 1969.5,
+   "clarabel_variables": 4208,
+   "clarabel_constraints": 33093,
+   "clarabel_nnz_A": 6811523,
+   "iter_lines": [
+    "0  +0.0000e+00  -1.9104e+00  1.91e+00  9.43e-01  7.65e+02  1.00e+00  1.00e+00   ------   ",
+    "EXIT=124"
+   ],
+   "n_iter_rows": 2,
+   "exit_code": 124
+  },
+  "bench_full_maxp_PRE_ERRATUM_obsolete": {
+   "log": "outputs/logs/bench_full_maxp_PRE_ERRATUM_obsolete.log",
+   "bytes": 2900,
+   "setup_s": 52.91,
+   "setup_mem_mb": 2285.5,
+   "psd_cones_after_merges": 88,
+   "clarabel_variables": 9381,
+   "clarabel_constraints": 34489,
+   "clarabel_nnz_A": 6821868,
+   "iter_lines": [
+    "0  +0.0000e+00  -1.9104e+00  1.91e+00  9.80e-01  4.35e+02  1.00e+00  1.00e+00   ------   ",
+    "EXIT=124"
+   ],
+   "n_iter_rows": 2,
+   "exit_code": 124,
+   "obsolete_pre_erratum": true
+  },
+  "bench_full_maxp_nochordal_log": {
+   "log": "outputs/logs/bench_full_maxp_nochordal.log",
+   "bytes": 3605,
+   "setup_s": 33.64,
+   "setup_mem_mb": 1427.5,
+   "clarabel_variables": 4208,
+   "clarabel_constraints": 33092,
+   "clarabel_nnz_A": 6811522,
+   "status": "NumericalError",
+   "clarabel_reported_solve_time_s": 147.387098875,
+   "iter_lines": [
+    "0  +0.0000e+00  -1.9104e+00  1.91e+00  9.43e-01  7.64e+02  1.00e+00  1.00e+00   ------   ",
+    "  1  +0.0000e+00  -1.9104e+00  1.91e+00  9.43e-01  7.64e+02  1.00e+00  1.00e+00  0.00e+00"
+   ],
+   "n_iter_rows": 2,
+   "summary": {
+    "status": "NumericalError",
+    "iterations": 1,
+    "obj_val_primal": 0.0,
+    "obj_val_dual": -1.910354361917922,
+    "r_prim": 0.9425810650564908,
+    "r_dual": 764.3596990733486,
+    "p_value": 0.0,
+    "setup_s": 33.64078520901967,
+    "solve_wall_s": 117.3276304169849,
+    "primal_min_psd_eig": 0.0,
+    "dual_min_psd_eig": 0.7651679227643287,
+    "bTz": 1.910354361917922,
+    "error": null
+   },
+   "exit_code": 0
+  },
+  "bench_vq_triv_maxp_log": {
+   "log": "outputs/logs/bench_vq_triv_maxp.log",
+   "bytes": 4086,
+   "setup_s": 16.69,
+   "setup_mem_mb": 2464.1,
+   "clarabel_variables": 4208,
+   "clarabel_constraints": 30418,
+   "clarabel_nnz_A": 5280510,
+   "status": "NumericalError",
+   "clarabel_reported_solve_time_s": 108.732777666,
+   "iter_lines": [
+    "0  +0.0000e+00  -1.9104e+00  1.91e+00  9.43e-01  6.78e+02  1.00e+00  1.00e+00   ------   ",
+    "  1  +0.0000e+00  -1.9104e+00  1.91e+00  9.43e-01  6.78e+02  1.00e+00  1.00e+00  0.00e+00"
+   ],
+   "n_iter_rows": 2,
+   "summary": {
+    "status": "NumericalError",
+    "iterations": 1,
+    "obj_val_primal": 0.0,
+    "obj_val_dual": -1.910354361917922,
+    "r_prim": 0.9425833236127936,
+    "r_dual": 678.0379994681754,
+    "p_value": 0.0,
+    "setup_s": 16.691540708008688,
+    "solve_wall_s": 93.88153091698769,
+    "primal_min_psd_eig": 0.0,
+    "dual_min_psd_eig": 0.7651679227643287,
+    "bTz": 1.910354361917922,
+    "error": null
+   },
+   "exit_code": 0
+  },
+  "bench_vq_triv_maxp_coleq": {
+   "log": "outputs/logs/bench_vq_triv_maxp_coleq.log",
+   "bytes": 3209,
+   "setup_s": 30.82,
+   "setup_mem_mb": 821.6,
+   "clarabel_variables": 4208,
+   "clarabel_constraints": 30418,
+   "clarabel_nnz_A": 5280510,
+   "iter_lines": [
+    "0  +0.0000e+00  -5.0180e+01  5.02e+01  7.39e-01  2.25e+00  1.00e+00  1.00e+00   ------   ",
+    "EXIT=124"
+   ],
+   "n_iter_rows": 2,
+   "exit_code": 124
+  }
+ },
+ "timing_table": {
+  "host_load_note": "host load average 165-377 during these runs (8 cores); OPENBLAS/OMP=1; CLARABEL internal faer reported 8 threads.",
+  "full_colmajor_chordal_off_corrected": {
+   "setup_s": 33.64,
+   "solve_wall_s": 117.33,
+   "iters_completed": 1,
+   "status": "NumericalError",
+   "mem_peak_mb": 1821.5,
+   "per_iter_estimate_s": "~58 s per iteration (2 iteration rows within 117.3 s)",
+   "outcome": "x=0 initial point only; dual stationarity 7.5e5 (invalid dual); no candidate."
+  },
+  "full_colmajor_chordal_off_fixedp1_49_corrected": {
+   "setup_s": 32.75,
+   "status": "killed by external timeout 190s after iteration 0 row",
+   "iters_completed": 0,
+   "note": "iteration 1 did not finish in remaining ~155 s under load ~377."
+  },
+  "full_colmajor_chordal_on_PRE_ERRATUM_obsolete": {
+   "setup_s": 52.91,
+   "mem_mb": 2285.5,
+   "status": "killed by timeout 150s after iter0",
+   "note": "INVALID model sign; timing only: chordal decomposition turned 32 PSD cones into 88 and vars 4208->9381; slower setup and more memory than chordal off."
+  },
+  "vq_triv_submodel_maxp_corrected": {
+   "blocks": "vq_triv: all 22 prior + 5 triv VQ blocks = 27 blocks, 30,374 PSD rows, 5,280,510 nnz",
+   "setup_s": 16.69,
+   "solve_wall_s": 93.88,
+   "iters_completed": 1,
+   "status": "NumericalError (step 0.00e+00 at iter 1)",
+   "mem_peak_mb": 2464.1,
+   "outcome": "x=0, obj_primal 0, obj_dual -1.9104, r_prim 0.9426, r_dual 678.04, dual stationarity 7.48e5 (invalid dual), dual PSD min eig 0.765 (cone-feasible z but NOT dual-feasible)."
+  },
+  "vq_triv_submodel_maxp_coleq_corrected": {
+   "blocks": "same vq_triv submodel + column equilibration (z=diag(s)y, s=1/||col||)",
+   "setup_s": 30.82,
+   "status": "killed by external timeout 170s after iteration 0 row",
+   "iters_completed": 0,
+   "iter0_row": "pcost 0, dcost -50.18, gap 50.18, pres 0.739, dres 2.25, k/t 1.0, mu 1.0",
+   "note": "column equilibration changed iter0 but did not produce a completed iteration within the remaining ~139 s under load ~428."
+  }
+ },
+ "conclusion": {
+  "high_precision_clarabel_solution": "NONE. Full reduced corrected VQ model is too slow/ill-conditioned for CLARABEL on this loaded host: setup 33-53 s, ~60-120 s/iteration, chordal-off max-p aborts at iteration 1 with NumericalError and zero step (x=0). Fixed p=1/49 did not complete iteration 1 within 190 s.",
+  "feasibility_status": "Corrected-sign VQ model: lead's corrected SCS at ~iter 250 still reports p~0.0204 (no drop yet), so the VQ constraint likely does NOT exclude m=11; my CLARABEL runs neither confirm nor certify; no certificate, no Farkas dual, no valid dual candidate.",
+  "scaling_diagnosis": "Apsd 33,048x4,208 with 6,811,320 nnz (4.9% dense) and 5,282 structurally zero PSD rows; column norm range 3.67..5633.7 (1533x); nonzero row norms 2.08e-32..3762 (many near-zero rows dominate); Aineq rows 7,11,23 identically zero with b=0 (harmless), only b nonzero row 1 (Np<=1, norm49). Column equilibration brings col norms to [0.557,1.0] but row norms stay 2.8e-34..5.21. PSD diagonal congruence (valid D S D) on the column-equilibrated matrix moves median row norm 0.146->0.83 but max stays 55.2 and min ~3e-34. CLARABEL internal Ruiz (min_scale 1e-4, max_scale 1e4) cannot resolve the tiny near-zero rows. Structural block shrink could reduce dims 1219->1183 and svec rows 33,048->31,722 (unused indices 36) - modest.",
+  "smaller_submodel": "vq_triv submodel (27 blocks, 30,374 rows) reduced setup to 16.7 s and ~47 s/iter but ALSO aborted at iteration 1 with NumericalError/step 0 and x=0; its returned z is cone-feasible (dual min eig 0.765, nonneg min 0.143) yet has stationarity residual 7.48e5, so it is NOT a dual candidate. Column-equilibrated variant setup 30.8 s, killed after iter0 at 170 s.",
+  "recommendation": "High-precision CLARABEL on this dense 33k-row model is not realistic under current host load (~1h+ for tens of iterations). Alternatives: use SCS diagnostics for feasibility statements, or build sparse/chordal-reduced formulation, or work on the dual-only formulation with sparse structure. No numerical exclusion of m=11 from this model is expected (corrected-sign SCS still p~0.0204)."
+ }
+}

@@ -1,0 +1,76 @@
+{
+  "agent": "qd-p1-w06",
+  "pod": "pod1_quantum_upper",
+  "tree": "tree-a7e8c2de89848c9d",
+  "task": "task-35",
+  "seat_topic": "Blocker 4: replace max-p with direct m=11 feasibility/Farkas infeasibility SDP in reduced variables",
+  "status": "formulation_harness_validated_no_certificate",
+  "claim": "Formulated the direct m=11 exclusion as emptiness of C ∩ {p=1}, where C is the closed convex cone of homogenized reduced constraints (tau=tau(1) free; constants replaced by tau*const). Derived the homogeneous Farkas alternative: Y=(y_E,y_N,lambda,Z_k) in K* with A^T Y=0 and strict margin b^T Y = y_N < 0 (normalized y_N=-1). Derived the exact mapping: a strict direct certificate divided by nu=-y_N>0 gives the raw max-c dual with D=0 exactly; excluding m=11 gives alpha*(C7^2)<=10 and hence =10 using the known classical lower bound 10. No max-p objective is used. Proved the raw affine feasibility system is vacuous: x=0 is feasible for the as-built w06 m=11 export, so no raw-system Farkas certificate can exist; naive p=1 in raw variables contradicts Np<=1 (slack -48). Honest context per lead: SCS diagnostics reach p~0.0204 (tightened 746-eq model p~0.020408~1/49), so C ∩ {p=1} appears feasible for this K-lift model; no exclusion certificate exists for it and none is claimed. NO alpha*(C7^2)<=10 claim, NO full-scale solve run here.",
+  "scripts": [
+    "scripts/farkas_formulation.py",
+    "scripts/run_selftests.py",
+    "scripts/validate_asbuilt_m11.py"
+  ],
+  "outputs": [
+    "outputs/selftest.json",
+    "outputs/asbuilt_m11_check.json"
+  ],
+  "files": [
+    "FARKAS_SPEC.md",
+    "README.md",
+    "submission.json",
+    "scripts/farkas_formulation.py",
+    "scripts/run_selftests.py",
+    "scripts/validate_asbuilt_m11.py",
+    "outputs/selftest.json",
+    "outputs/asbuilt_m11_check.json"
+  ],
+  "formulation": {
+    "raw_reduced_SDP": "E x=f, G x>=h, B_k(x)=B_k0+sum_i x_i B_ki >=0, c=e_p (p=tau(A_i^u)).",
+    "homogenized_cone": "Variables xi=(x,tau): E x - f tau=0, G x - h tau>=0, tau B_k0 + sum_i x_i B_ki >=0. Closed convex cone C.",
+    "direct_m11_problem": "C ∩ {c^T x = 1} = empty?  Equivalent to no point of C with p>0 because C is a cone and every m=11 protocol has p=1/(49d)>0. At p=1 the Np<=1 row forces tau>=49, and x/tau is raw feasible with p=1/tau>0.",
+    "farkas_dual": "Standard conic form A z+s=b, s in K, z=(x,tau). Certificate Y in K* with lambda>=0, Z_k>=0, A^T Y=0, b^T Y=y_N<0. Normalize y_N=-1. Stationarity: E^T y_E + y_N c - G^T lambda - sum_k Tr(Z_k B_ki)=0 for all i; -f^T y_E + h^T lambda - sum_k Tr(Z_k B_k0)=0. Margin b^TY=y_N.",
+    "maxp_mapping": "With nu=-y_N>0, y^o=(y_E/nu, lambda/nu, Z_k/nu) satisfies raw max-c dual stationarity and D=f^T y_E^o - h^T lambda^o + sum_k Tr(Z_k^o B_k0)=0 exactly. Conversely a raw max-c dual with D=0 gives direct certificate y_N=-1. Weak duality with raw x=0 forces D>=0.",
+    "strictness": "Strict certificate required: y_N<0 exactly (normalize -1). Non-strict y_N=0 rays prove nothing. Strict certificate => exclusion unconditionally; converse needs closed image / Slater-type qualification or facial reduction; if C intersects {p=1}, no strict certificate exists by weak duality."
+  },
+  "evidence": {
+    "selftest": {
+      "file": "outputs/selftest.json",
+      "status": "pass",
+      "summary": {"n_tests": 7, "n_pass": 7, "n_fail": 0},
+      "exact_tests": ["T2 raw pure PSD infeasible, exact Z=diag(0,1), margin -1", "T3 mixed eq+ineq+PSD infeasible, exact dual y_E=1, lambda=6/5, Z=[[1,-3/5],[-3/5,1]], margin -1/5", "T4 direct homogenized strict Farkas y_E=1,y_N=-1,lambda=1,Z=0 margin -1; maps to max-p dual D=0; symbolic slack identity", "T5 infeasible homogenized toy with no strict certificate (only y_N=0 ray); CLARABEL NumericalError", "T7 rejection controls"],
+      "numerical_crosschecks": ["T1 CLARABEL Solved and raw point recovered with p>0", "T2/T3/T4/T6 CLARABEL PrimalInfeasible with b^Tz~-1 and float dual checks passed"]
+    },
+    "asbuilt_m11_check": {
+      "file": "outputs/asbuilt_m11_check.json",
+      "source": "prior w06 export sdp_export/m11 (read-only, SHA-256 recorded)",
+      "raw_shape_A": [19593, 4957],
+      "direct_homogeneous_shape_A": [19594, 4958],
+      "raw_x_zero_feasible": true,
+      "raw_residuals_at_zero": {"eq_max_abs": 0.0, "ineq_max_violation": 0.0, "psd_min_eig": 0.0},
+      "naive_p1_Np_slack": -48.0,
+      "raw_farkas_absent": true,
+      "lead_SCS_diagnostics": "lead-provided: full K-lift p~0.0204; tightened 746-eq model p~0.020408~1/49; so C∩{p=1} appears feasible, no Farkas exclusion for this model",
+      "not_run_here": ["no CLARABEL/SCS solve on full 4957-variable model", "no certificate"]
+    },
+    "hashes_sha256": {
+      "FARKAS_SPEC.md": "7635874b26d1f36ae8834aee316c728d1ef22244e7aeed09fda1658f16c5c5ca",
+      "README.md": "96b9c65d36835bae39142a8012f58767fe70f7cfc28cac13530cffb12376b2a4",
+      "scripts/farkas_formulation.py": "aba89d55cee759c73628733ae3ad3b1e0aa7feba2c2d231e44503e4ea34bd09d",
+      "scripts/run_selftests.py": "fccb74663da6a121117ef7a330a0228d8e6383acd9d4b3ad9eb1528dd80ea30c",
+      "scripts/validate_asbuilt_m11.py": "f93a62caa09c24c14d71021276ca81bbe9e595838ae4f397603142c93cf87788",
+      "outputs/selftest.json": "8647c781dbe0cf68efde57d11ceee9bb9efcbc36337652b460b083cfc0e700ca",
+      "outputs/asbuilt_m11_check.json": "7e27d0504e93c46bbfd019e4da6df90b8a61bc85e8eaa5fdfee8f2ea2a084682"
+    }
+  },
+  "interface_for_w07_w08_w17": {
+    "module": "scripts/farkas_formulation.py",
+    "entry_points": ["build_direct_from_affine", "psd_block_from_full", "AffineSDP", "PSDBlockFloat", "load_w06_export", "ExactReducedSDP", "check_exact_direct_farkas", "direct_to_maxp_dual", "maxp_to_direct_farkas"],
+    "conventions": "A_eq x=b_eq; A_ineq x>=b_ineq; B_k(x)=B_k0+sum x_i B_ki>=0; c^T x=1 with c=e_p for p=tau(A_i^u). svec row-major upper triangle with sqrt(2) off-diagonals. direct_conic() returns standard form A z+s=b with z=(x,tau), zero_dim=me+1, nonneg_dim=mi, psd_slices.",
+    "required_metadata": ["m", "n and p index", "block labels/dims", "matrix hashes", "sign convention", "normalization c", "reconstruction map to full 4957-var model"],
+    "rational_requirement": "exact Fraction/int matrices and exact rational PSD/stationarity check (or Pod6 exact rational verifier); float/CLARABEL only locates candidates."
+  },
+  "falsifier": "A valid rational direct Farkas certificate for a sound m=11 reduced model would prove alpha*(C7^2)<=10; none is produced here. For the as-built w06 model, a feasible C∩{p=1} point (lead SCS diagnostics p~0.0204) shows no exclusion certificate exists for that model. selftests would fail if the exact Farkas identities, PSD LDL^T checks, or direct<->max-p D=0 mapping were wrong; T5 demonstrates that a non-strict ray (y_N=0) must not be accepted.",
+  "closed_bucket_check": "No classical upper-bound bucket 1-37 revisited; this is the Pod-1 quantum degree-4 blocker-4 formulation only. No protected/old paths modified; no git; no installs; writes only under this agent directory. CUDA_VISIBLE_DEVICES=\"\", pinned python -B -W error, single-thread BLAS/OMP, no __pycache__/.pyc/binaries expected.",
+  "verified_by": "self exact Fraction selftests + CLARABEL numerical crosschecks in outputs/selftest.json; as-built structural check outputs/asbuilt_m11_check.json; awaits lead/Pod-6 independent review."
+}

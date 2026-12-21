@@ -1,0 +1,78 @@
+{
+ "agent": "qd-p4-w07",
+ "pod": "pod4_upper_frontiers",
+ "assignment": "Non-Lovasz quantum functionals F_theta (Vrana-Zuiddam/Christandl-Vrana-Zuiddam) on C7 strong-square (49 vertices): implement over a theta grid, exploit Aut(C7^2)=D7 wr S2 symmetry and vertex transitivity, compare with theta(C7)^2, alpha(C7^2)=10, certified lower baseline squared, calibrate on C5^2, C5, K2, report direction/buckets/assumption-break and kill/live verdict.",
+ "mechanism": "Order-3 CVZ upper=lower quantum functional F_theta(T)=2^{max_{X in GL} sum_i theta_i H(rho_i(X.T))} evaluated on the functorial clique 3-tensor A_G (A[i,j,k]=1 iff {i,j,k} is a clique) of C7^2, C7, C5^2, C5 and on identity/K2/diagonal benchmarks; S3/Aut(D7 wr S2) symmetry makes the X=I orbit bound theta-independent, damped quantum Sinkhorn gives the max for each theta.",
+ "status": "numerical + prior-theory kill (no live point)",
+ "verdict": "KILL",
+ "honest_verdict": "KILL: no theta on the 15-point 2-simplex grid (or 4 heavy points) gives a value below theta(C7)^2=11.006915699; the canonical clique tensor gives F_theta=49 (numerical Sinkhorn; exact flattening rank 49 at vertices, explicit X=I orbit lower bound 23.728809871 for every theta). The whole clique-fitting CVZ quantum-functional program is closed by the fractional-Haemers / Haemers-minrank collapse (repo Buckets 14,24,28,30,31,41; Mergen 2026 preprint), giving F_theta >= H_f^C(C7^2)=12.25 for every clique-fitting tensor, above 11.006915699. Not a new bound; no corridor move.",
+ "direction": "For fixed fitting tensor A, F_theta(A) lower-bounds tensor asymptotic rank and >= alpha(G). Via the functorial clique tensor it is a graph spectral point, hence an UPPER bound on Theta(G) (Theta = min over spectral points). A value in [10.6200430648, 11.006915699) would beat theta(C7) after square root; below 10.6200430648 would contradict the certified lower bound/invalid. None observed.",
+ "closed_buckets_screened": [14, 16, 24, 28, 30, 31, 41],
+ "closed_buckets_screened_detail": {
+  "14": "Clique 3-tensor functor F_theta=7 on C7, 5 on C5; no sub-theta value.",
+  "16": "Fractional/non-commutative Haemers H_f^F(C_n)=n/2 in all characteristics; locked at 7/2 on C7.",
+  "24": "All scalar 3-tensor / non-self-dual cone functors including CVZ F_theta collapse to >= H_f=7/2.",
+  "28": "Bukh-Cox multiplicativity of fractional Haemers: H_f(C7^2)=(7/2)^2=12.25; minrk_F(C7^2)>=13.",
+  "30": "Diagonal-slice minrank embeds an n x n fitting matrix in every flattening; rate >= H_f.",
+  "31": "Ordered degree-3/degree-4 factorization gauge dichotomy; 3-tensor cones collapse.",
+  "41": "All-order partition/slice-rank collapse: F_theta >= asymptotic slice rank >= partition rank >= H_f^F(C7)=7/2 via Christandl-Vrana-Zuiddam domination."
+ },
+ "assumption_broken": "None in this work. A live spectral point with F(C7^2)<theta(C7)^2 would, by multiplicativity, give F(C7)<theta(C7), i.e. break the closure assumption that every clique-fitting tensor/CVZ quantum-functional rate is >= H_f^F(G) (and that all known graph spectral points are >= theta); it would be a new point in the W32.3 window and a proof of Theta(C7)<theta(C7). Our values are 23.73 (X=I orbit bound) / 49 (Sinkhorn), far above the window.",
+ "key_numbers": {
+  "theta_C7": 3.317667207394096,
+  "theta_C7_sq": 11.006915699018139,
+  "certified_lower_C7": 3.2588407547461085,
+  "certified_lower_C7_sq": 10.620043064794185,
+  "alpha_C7_sq": 10,
+  "C7_sq_clique_tensor_flattening_rank_exact": 49,
+  "C7_sq_theta_grid_points": 15,
+  "C7_sq_theta_grid_min_F_theta_lower_bound": 49.000000000000014,
+  "C7_sq_theta_grid_max_F_theta_lower_bound": 49.000000000000036,
+  "C7_sq_explicit_identity_orbit_bound_all_theta": 23.728809871262758,
+  "C7_sq_identity_marginal_entropy": 3.1666899162722633,
+  "C7_sq_heavy_points_F": {"vertex (1,0,0)": 49.000000000000014, "centroid (1/3,1/3,1/3)": 49.000000000000014, "0.5,0.25,0.25": 49.000000000000036, "0.8,0.1,0.1": 49.00000000000006},
+  "H_f_C7_sq_floor": 12.25,
+  "minrk_C7_sq_floor_over_every_field": 13,
+  "gap_to_theta_sq": 37.993084301,
+  "gap_of_H_f_floor_above_theta_sq": 1.243084301
+ },
+ "calibration": {
+  "W_state_exact": 1.88988157484231,
+  "W_state_computed_F_lower_bound": 1.8898815748423097,
+  "identity_2": 2.0,
+  "identity_3": 3.0,
+  "identity_5": 5.0,
+  "K2_complete_clique_tensor_exact": 1.0,
+  "K2_complete_clique_tensor_computed": 1.0,
+  "Kbar2_diagonal_tensor": 2.0,
+  "C5_clique_tensor_F_theta": 5.0,
+  "C5_sq_clique_tensor_F_theta": 25.0,
+  "C7_clique_tensor_F_theta": 7.0,
+  "C7_sq_clique_tensor_F_theta": 49.0,
+  "calibration_note": "C5^2 canonical clique tensor gives 25, not 5: a valid but loose upper bound (>= H_f(C5)^2=6.25, theta(C5)^2=5). It is not a tight spectral point. Benchmarks W-state/identity/K2 all pass to 1e-15."
+ },
+ "evidence_files": [
+  "scripts/quantum_functional_c7sq.py",
+  "outputs/quantum_functional_c7sq.json",
+  "outputs/summary.json",
+  "outputs/run.log",
+  "README.md",
+  "submission.json"
+ ],
+ "limitations": [
+  "Numerical Sinkhorn/orbit evaluations in float64; no interval-certified global maximum of the entropy program was produced. The X=I orbit bound 23.728809871 is an explicit lower bound on the supremum and already exceeds all thresholds; exact vertex values equal the exact flattening rank 49 (rank mod 2=49 on a 49-row matrix implies rank_Q=49).",
+  "Only the canonical functorial clique tensors were evaluated numerically. The claim that NO fitting tensor and NO theta can be below 11.0069 uses the cited closed barrier H_f^C(C7^2)=12.25 (repo Buckets 24/28/30/41, external Mergen 2026 preprint), not an exhaustive optimization over all fitting tensors.",
+  "Mergen 2026 collapse preprint is not peer-reviewed; the repo's independent Stage 41/Bucket 30 closures agree.",
+  "Gauge choices of the CVZ functional (order-3 clique tensor, spectral point normalization) are stated explicitly; if a different non-clique tensor ansatz is intended, the numeric table here does not cover it, but any clique-fitting ansatz is covered by the H_f floor."
+ ],
+ "prior_art": [
+  "research/01_spectral_and_upper_atlas/MASTER_OBSTRUCTION_MAP_2026-12-20.md Buckets 14,16,24,28,30,31,41",
+  "research/01_spectral_and_upper_atlas/c7_new_math/cycle36/option1_cvz_3tensor_quantum.py and cycle38/option1_seeded_cvz3_and_mult_3pt.py (CVZ implementation and C5/C7 values)",
+  "research/05_exact_theta_stages/stage41_las2_decision_spectral_and_u_dual/phase3_audit/AUDIT_A_PROOFS_OPUS55.md (F_theta >= asymptotic slice rank >= partition rank over C)",
+  "https://www.gokhanmergen.com/agentic-information-theory/papers/haemers-quantum-functional-barrier.html (collapse to Haemers minrank; exact ranks 14 and 49 for C7^2, C7^3)"
+ ],
+ "reproduce": "cd this dir && CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/quantum_functional_c7sq.py --out outputs/quantum_functional_c7sq.json",
+ "elapsed_s": 34.66563010215759,
+ "agent_tree": "tree-a7e8c2de89848c9d",
+ "task": "task-38"
+}

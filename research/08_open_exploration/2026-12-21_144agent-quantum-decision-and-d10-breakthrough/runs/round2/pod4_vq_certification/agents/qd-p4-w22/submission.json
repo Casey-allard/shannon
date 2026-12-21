@@ -1,0 +1,72 @@
+{
+ "agent": "qd-p4-w22",
+ "pod": "pod4_vq_certification",
+ "round": 2,
+ "task": "task-44",
+ "assignment": "Consolidated MODEL_VALIDITY report for the V_Q-strengthened degree-4 model.",
+ "claim": "Model-validity verdict: intended K_V Gram localizer is valid; initial Pod1 export had a critical +R sign error (invalid K_V<=0); Pod1 re-exported corrected -R model at 16:23:35Z; current corrected export independently re-verified (12/12 checks pass). No certificate; m=11 still open.",
+ "status": "COMPLETE \u2014 consolidated validity report; current model valid/structure-consistent; no primal/dual certificate; no alpha*<=10 claim.",
+ "new_certificate": false,
+ "model_state": {
+  "initial_export": "INVALID (VQ rows +R; enforced K_V<=0); superseded hashes rowmajor d31132f7, colmajor e856cdd3, red rowmajor df0cd59a, red colmajor ff7e1246",
+  "current_export": "CORRECTED (VQ rows -R; slack +svec(K_V(x))); manifest sha256 ab7f1a54f797dcd96af02f43ed2bf7fe09cd1e85b15e454edf5022014ebe7b8a, exported 2026-12-21T16:23:35Z",
+  "corrected_key_hashes": {
+   "VQ_full_Apsd_rowmajor.npz": "51caee1a030490871b4ec1fd892a2e4b1ca75a5da9f2a5da871bfb83b199b2ad",
+   "VQ_full_Apsd_colmajor.npz": "cd68fa434fcf1784c37851f1639b7669a2fb89169cc809c50c2ca7e490db8db9",
+   "VQ_red4208_Apsd_rowmajor.npz": "3d1a3a2d6ae8e74f4833c522ba806ba8022ca7a0e1ba8a404b7551225a9f8457",
+   "VQ_red4208_Apsd_colmajor.npz": "5fcc30dcbfdb02d1b7499eee189bfece436b55778ec14cfcc586ec786b7c1724"
+  },
+  "interface_sha256": "6b2f83ff697a5f9ee0372bd6035da4db4939bec3808d5685687b9d1c917470ef",
+  "interface_bytes": 12201,
+  "mathematical_validity": "K_V=[[L_H2,L_HV_Q],[L_VQH,L_VQ2]]>=0 is the Gram matrix of {H w, V_Q w}; valid for every protocol; equiv. L_{(cH+dV_Q)^2}>=0. V_Q<=H / L_{R_Q} NOT valid and not imposed.",
+  "certificate_status": "none; Round-1 scs_vq_probe p=1.697e-4 WITHDRAWN (wrong-sign model); corrected-sign SCS diagnostic p~0.02041 inaccurate, no feasible point; no CLARABEL/high-precision solution; m=11 open."
+ },
+ "key_findings": [
+  "Sign bug: initial export VQ rows stored +R instead of -R => standard slack s=-R x=-svec(K_V(x)) forced K_V<=0; found by w12/w08/lead; current export fixed and independently verified (VQ rows=-Rstack diff nnz 0; old rows unchanged).",
+  "K_V is a valid PSD localizer (Gram of {H w,V_Q w}); strictly stronger than sum of K_i by factor m in the Schur complement; L_{(H-V_Q)^2}, L_{V_Q^2} are compressions; L_{R_Q} invalid (V_Q<=H false; explicit m=2 protocol with R_Q min eig -1/8).",
+  "Dimensions: 4957 vars; 32 PSD blocks (22 prior + 10 VQ); 33,048 svec rows (19,496+13,552); E749 rank 749, E793 rank 749, Aineq44 rank 21; T 4957x4208 exact; full canonical A 33,841x4957.",
+  "svec: upper-triangle sqrt2 realified; SCS row-major, CLARABEL column-major; colmajor=rowmajor[perm] exact; realification [[Re,-Im],[Im,Re]] (nreal=2*nc).",
+  "Round-1 SCS candidate: VQ at weak candidate min eig -0.042622 (A1_triv) matches direct; at x1 all 32 block min eigs reproduce scs_vq_probe exactly; top-left H^2 reuse holds.",
+  "Remaining: independent coefficient rebuild (w03/w13 pending), exact rational export absent, no high-precision solution/dual; corrected-sign SCS p~0.02041 inaccurate is not evidence for infeasibility."
+ ],
+ "verified_checks": {
+  "n_checks": 12,
+  "failed": [],
+  "all_passed": true
+ },
+ "invalidity_risks": [
+  "SIGN BUG (pre-fix export; RESOLVED by 16:23:35Z re-export): initial export stacked VQ rows as +R instead of -R under the stated A=-R convention. With b_VQ=0 and s=b-Ax, that enforced s=-R x=-svec(K_V(x)) >=0, i.e. K_V<=0 (opposite cone). Old hashes (rowmajor d31132f7, colmajor e856cdd3, red rowmajor df0cd59a, red colmajor ff7e1246) are superseded/invalid; any solve started before the re-export on old files must be discarded. Round-1 scs_vq_probe.py also stacked +R; its p=1.697e-4 is WITHDRAWN and is not evidence for the valid model. Current corrected hashes: rowmajor 51caee1a..., colmajor cd68fa43..., red rowmajor 3d1a3a2d..., red colmajor 5fcc30dc....",
+  "Do NOT impose V_Q <= H / R_Q >= 0 / L_{R_Q} >= 0: false for non-uniform H (explicit m=2, d=2 protocol in w12/w20/w06 notes: scaled H=[[1,1/2],[1/2,1]]/2 with V_Q=diag(3/4,0)+diag(0,3/4) scaled, R_Q min eig -1/8; L_{R_Q} min eig -0.04565). K_V uses only Hermitian squares; L_{R_Q^2} is valid and a compression of K_V. w20 found no R_Q first-order block label in the export.",
+  "Notation collision B_i(Q): prior w06 notes defined B_i(Q)=H-A_i(Q) (complement); the Round-1/Round-2 V_Q build uses B_i(Q)=sum_{u in Q} A_i^u. The built V_Q=sum_i sum_{u in Q0} A_i^u equals the prior note's V_Q; do not confuse with the complement. Also H_0=D4 x S_{m-1} and D7 wr S3 order conventions differ between documents (w11: Aut(C7^2) order 392, S11 order 39,916,800, Aut x S11=15,647,385,600, H0=S10 x D4 order 29,030,400).",
+  "svec convention mix-up: SCS 3.4 consumes row-major upper-triangle sqrt2 svec; CLARABEL PSDTriangleConeT consumes column-major. Complex Hermitian blocks are realified [[Re,-Im],[Im,Re]] (nreal=2*nc, e.g. b=21 -> nc=42 -> nreal=84). Wrong order silently changes the matrix for d>=3 (w17 exact fixtures); use VQ_svec_col_row_perm.npy (colmajor[k]=rowmajor[perm[k]]).",
+  "Float images: all coefficients float64/float32; row counts are exact but rational Farkas/POD5 certification must not treat float arrays as exact; reconstruct exact rational/integer blocks (T integer N denominators {1,2,4,8}) before an exact certificate.",
+  "Raw affine feasibility is vacuous: x=0 is always feasible; naive p=1 in raw variables is unsound (N p<=1); the correct exclusion is the homogeneous cone C cap {p=1}=empty or exact dual with D<=0 (D=0 needed). A positive dual bound (e.g. 8.49e-5) is not an exclusion."
+ ],
+ "evidence_files": [
+  "runs/round2/pod4_vq_certification/agents/qd-p4-w22/MODEL_VALIDITY.json",
+  "runs/round2/pod4_vq_certification/agents/qd-p4-w22/MODEL_VALIDITY.md",
+  "runs/round2/pod4_vq_certification/agents/qd-p4-w22/README.md",
+  "runs/round2/pod4_vq_certification/agents/qd-p4-w22/submission.json",
+  "runs/round2/pod4_vq_certification/agents/qd-p4-w22/scripts/model_validity_checks.py",
+  "runs/round2/pod4_vq_certification/agents/qd-p4-w22/scripts/build_model_validity_report.py",
+  "runs/round2/pod4_vq_certification/agents/qd-p4-w22/captured/model_validity_checks.json",
+  "runs/round2/pod4_vq_certification/agents/qd-p4-w12/out/audit_export_sign.json",
+  "runs/round2/pod4_vq_certification/agents/qd-p4-w12/out/operator_validity.json",
+  "runs/round2/pod4_vq_certification/agents/qd-p4-w12/out/scs_corrected_sign.json",
+  "runs/round2/pod4_vq_certification/agents/qd-p4-w08/outputs/vq_model_meta.json",
+  "runs/round2/pod4_vq_certification/agents/qd-p4-w08/scripts/build_vq_model.py",
+  "runs/round2/pod4_vq_certification/agents/qd-p4-w20/outputs/model_validity_checks.json",
+  "runs/round2/pod4_vq_certification/agents/qd-p4-w01/INTERFACE_AUDIT.md",
+  "runs/round2/pod4_vq_certification/agents/qd-p4-w17/outputs/svec_audit_ledger.json",
+  "runs/round2/pod4_vq_certification/agents/qd-p4-w04/outputs/audit_report.json",
+  "runs/round2/pod4_vq_certification/agents/qd-pod4/lead_model_linalg_audit.json"
+ ],
+ "limitations": [
+  "This report validates the mathematical model and the exported arrays; it does NOT decide alpha*(C7^2) in {10,11} and produces no certificate.",
+  "Independent coefficient derivation from first principles (w03/w13) was not complete in snapshot; validation of V_Q coefficients rests on consistency with the Round-1 source + operator proof + finite tests.",
+  "Numerical values from workers are quoted as recorded; no long solver was rerun here (my checks are linear algebra/hash/consistency checks only).",
+  "Corrected-sign SCS/CLARABEL diagnostic runs were inaccurate/time-limited or NumericalError; their p values are not feasible points and prove nothing.",
+  "Some worker artifacts (w04, w11, w14, w16 candidate) were produced on the pre-fix export; structural results are sign-invariant but hash lists/sign diagnostics refer to superseded hashes.",
+  "The interface was updated after w01's 16:25Z snapshot; current interface digest is reported here and was rehashed at report time."
+ ]
+}

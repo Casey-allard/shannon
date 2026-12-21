@@ -1,0 +1,2010 @@
+{
+ "schema": "pod1_vq_round2_audit/v1",
+ "generated_at": "2026-12-21T12:05:24.873367-05:00",
+ "auditor": "qd-p1-w16",
+ "role": "Round-2 independent red-team audit of V_Q-strengthened model artifacts",
+ "tree": "tree-a7e8c2de89848c9d",
+ "shared_task": "task-41",
+ "campaign": "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough",
+ "pod": "runs/round2/pod1_quantum_upper_vq",
+ "scope": {
+  "model_dir": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod1_quantum_upper_vq/model",
+  "pod_dir": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod1_quantum_upper_vq",
+  "self_dir": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w16"
+ },
+ "note_on_erratum": "Initial Round-2 VQ export (~11:11 ET) stacked VQ rows with +R, enforcing K_V<=0 (wrong sign); caught by Pod2/Pod4; fixed ~11:23 ET to -R. This audit verifies the CORRECTED export: VQ rows == -VQ_blocks_rowmajor exactly and slack b-Ax = +svec(K_V(x)); at Round-1 SCS candidate VQ union min eig = -0.0426223 (violated as expected). Round-1 scs_vq_probe p=1.70e-4 is withdrawn/invalid (sign) and not used.",
+ "blockers": {
+  "hash_manifest": {
+   "status": "PASS",
+   "verdict": "manifest verifies 21 declared files (SHA-256 + bytes), bad 0; missing listed 0; manifest sha ab7f1a54f797dcd96af02f43ed2bf7fe09cd1e85b15e454edf5022014ebe7b8a (matches announced ab7f1a54...); interface sha ef401409c9ff2e78b9196b0ca7da5238b1480d7d77b16cfbb201b6714d29cb81. Additional files in model/ not covered by this manifest (20): ['VQM3_M3_dims.npy', 'VQM3_M3_meta.json', 'VQM3_MODEL_SHA256.json', 'VQM3_full_A_M3_rowmajor.npz', 'VQM3_psd_dims.npy', 'VQM3_psd_labels.json', 'VQM3_validation_at_corrF1.json', 'VQ_exact_rational_Aineq44.npz', 'VQ_exact_rational_Aineq44_reduced4208_num.npz', 'VQ_exact_rational_E749.npz', 'VQ_exact_rational_E793.npz', 'VQ_exact_rational_SHA256.json', 'VQ_exact_rational_T.npz', 'VQ_exact_rational_blocks_full4957.npz', 'VQ_exact_rational_blocks_reduced4208.npz', 'VQ_exact_rational_congruence_maps.npz', 'VQ_exact_rational_constants.npz', 'VQ_exact_rational_ineq_rhs_obj.npz', 'VQ_exact_rational_meta.json', 'VQ_exact_rational_row_indices749.npy'] (separate later artifacts: w03 VQ_exact_rational_* and VQM3_*).",
+   "detail": {
+    "n_files_checked": 21,
+    "n_bad": 0,
+    "bad": [],
+    "ok": true,
+    "unlisted_model_files": [
+     "VQM3_M3_dims.npy",
+     "VQM3_M3_meta.json",
+     "VQM3_MODEL_SHA256.json",
+     "VQM3_full_A_M3_rowmajor.npz",
+     "VQM3_psd_dims.npy",
+     "VQM3_psd_labels.json",
+     "VQM3_validation_at_corrF1.json",
+     "VQ_exact_rational_Aineq44.npz",
+     "VQ_exact_rational_Aineq44_reduced4208_num.npz",
+     "VQ_exact_rational_E749.npz",
+     "VQ_exact_rational_E793.npz",
+     "VQ_exact_rational_SHA256.json",
+     "VQ_exact_rational_T.npz",
+     "VQ_exact_rational_blocks_full4957.npz",
+     "VQ_exact_rational_blocks_reduced4208.npz",
+     "VQ_exact_rational_congruence_maps.npz",
+     "VQ_exact_rational_constants.npz",
+     "VQ_exact_rational_ineq_rhs_obj.npz",
+     "VQ_exact_rational_meta.json",
+     "VQ_exact_rational_row_indices749.npy"
+    ],
+    "missing_listed_files": []
+   },
+   "sign_convention": "PSD rows A=-R with R x = svec(B(x)); slack b-Ax=+svec(B(x)). VQ rows corrected to -R (initial export had +R; erratum).",
+   "script_hashes": {
+    "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod1_quantum_upper_vq/agents/qd-pod1/scripts/assemble_round2_report.py": "3739794e70345d8130819a7e9c0231f82cc678ae600f4111c591028f4ee1c49d",
+    "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod1_quantum_upper_vq/agents/qd-pod1/scripts/build_m3_blocks.py": "ff692609f9280615eb322e86b35edad287ce9aec9eecf76ab92b0c3138a62020",
+    "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod1_quantum_upper_vq/agents/qd-pod1/scripts/export_vq_model.py": "c412e2870755d1f79e93bb265e28668aabfde30b1e4a1beef26c47ac901137ef",
+    "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod1_quantum_upper_vq/agents/qd-pod1/scripts/probe_channel_gram.py": "1e02ab567ec4abbd910bf2ac79c60430ad568b116e5ee88e65b1770004b0f39b",
+    "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod1_quantum_upper_vq/agents/qd-pod1/scripts/run_long_scs.py": "b6f1f41c3acf827159c132245334019c877151be8134870b2014335798dc41bc",
+    "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod1_quantum_upper_vq/agents/qd-pod1/scripts/run_long_scs_full.py": "6648cbf99a16e479852f143432a8e9f44b9eb900f919086c406f58ae6c1c76e4",
+    "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/assemble_pod_report.py": "6f85b7446d122b6f4018d412b91bba996846a0ecc2477f726a746da7c852875f",
+    "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/build_augmented.py": "f002122188113b958ebf3255e9bee0d951e37605e658efd502afcfd1bc728185",
+    "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/build_vq_blocks.py": "183c1f4cd8029fc335c1fa6290f7c4c4fb0cc0b5f07557bb2632975d4f6215d6",
+    "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/clarabel_bench.py": "8cad5187aaadeec25d66bf9f1a92a476ba5732baa10c92e94e7de9387690fa06",
+    "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/clean_build.py": "89a610729aac272e40c123689747a2d08307115db9da2bcaef1344be66ccfca0",
+    "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/debug_vq.py": "226c52916e3a1ad41104b875bb31ab4cf1e48775d66151d110eab991af0bf9c5",
+    "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/debug_vq2.py": "25ed011c4441f85f6354009030ad3bf0217935c82d5bc01f202194f050bcf61a",
+    "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/debug_vq3.py": "1127e95680680d4b2ab2efd3f6498f78eb7d1278ac185479490d7b1cdd8f4f96",
+    "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/deg3_fixedp.py": "5dfcdf6a5957e089e172e58d60e853b75509ce124005d8c7bceeb1916cccbbef",
+    "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/deg3_maxp.py": "d351b0c02308945db96241cb7369c93e61ba7aea375c71d10f0ca2efd0daab1c",
+    "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/homog_feas_probe.py": "f70e7aaa88407cd51ea24a465e4bc389c3656fadbca122a4f0d11b3301853873",
+    "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/inspect_export.py": "4d90567ec24cf3b4e9502faa87cb68062eb3785cc7b3e3a9208acea0314e54e1",
+    "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/scs_aug_probe.py": "7f078f6b4fc990defb7ebe4d9817632a2321c04686f184994cc2634bef0c77eb",
+    "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/scs_probe.py": "1157ded1bcff418e4a1775d9618e511f70177d364e85fed9c9b1bd785b864ddb",
+    "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/scs_vq_probe.py": "4fbbca8c0a758998a1c5e7007f211cb28a1def825601b13b8ae5769bf5c24081",
+    "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/test_vq_block.py": "0c0c008f236294bd17007be89c37f86d35fcfec0d29261a30d83fe20230b9659",
+    "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/verify_scs_candidate.py": "b35d0b30d76d0a43942a88c0e37e6926aad57ecbeaea6baecf66f714a4b738f3",
+    "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/zeros_and_elim.py": "aa2145aae510858dfb674789bc146cf1b98e7794e1a84c3a3e85866bc0551ed9"
+   },
+   "script_hashes_declared_in_manifest": [],
+   "export_script_static_sign_fix": {
+    "has_negated_vq_rows": true,
+    "mentions_erratum": true,
+    "sha256": "c412e2870755d1f79e93bb265e28668aabfde30b1e4a1beef26c47ac901137ef"
+   }
+  },
+  "blocks_dims_labels_coefficients": {
+   "status": "PASS",
+   "verdict": "32 blocks; dims/labels match prior 22 and VQ 10; rows total 33048 = 19496 old + 13552 VQ; old rows == prior A_psd exactly; VQ rows == -VQ_blocks_rowmajor exactly (corrected sign, A=-R); bpsd nonzero [3444]=1; q=-e_p; b_ineq prior.",
+   "blocks": {
+    "n_blocks": 32,
+    "dims": [
+     42,
+     20,
+     12,
+     6,
+     24,
+     12,
+     24,
+     12,
+     48,
+     24,
+     50,
+     49,
+     84,
+     40,
+     24,
+     12,
+     48,
+     24,
+     48,
+     24,
+     96,
+     48,
+     84,
+     40,
+     24,
+     12,
+     48,
+     24,
+     48,
+     24,
+     96,
+     48
+    ],
+    "dims_match_labels_json": true,
+    "dims_match_manifest": true,
+    "old22_dims_match_prior": true,
+    "vq10_dims_equal_prior_K_master_dims": true,
+    "labels_count": 32,
+    "old22_labels_match_prior": true,
+    "vq10_labels_match_blocks_meta": true,
+    "labels_unique": true,
+    "row_counts_per_block_first_old": [
+     903,
+     210
+    ],
+    "sum_rows": 33048,
+    "old_rows": 19496,
+    "vq_rows": 13552,
+    "rows_match_expected": true,
+    "vq_blocks_meta_rows_sum": 13552,
+    "vq_blocks_meta_herm_max": 4.263256414560601e-14
+   },
+   "coefficients": {
+    "old_rows_equal_prior_A_psd": {
+     "nnz_diff": 0,
+     "max_abs": 0.0
+    },
+    "vq_rows_equal_negated_blocks_rowmajor": {
+     "nnz_diff": 0,
+     "max_abs": 0.0
+    },
+    "vq_row_nnz": 3194867,
+    "old_row_nnz": 268671,
+    "Aineq_equals_prior": {
+     "nnz_diff": 0,
+     "max_abs": 0.0
+    },
+    "b_ineq_equals_prior": true,
+    "q_equals_prior": true,
+    "bpsd_nonzero": [
+     3444
+    ],
+    "bpsd_values": [
+     1.0
+    ],
+    "bpsd_tail_all_zero": true,
+    "bpsd_equals_prior_plus_zeros": true,
+    "bineq_nonzero": [
+     1
+    ],
+    "bineq_values": [
+     1.0
+    ],
+    "q_nonzero": [
+     0
+    ],
+    "q_values": [
+     -1.0
+    ]
+   }
+  },
+  "svec_rowmajor_colmajor_permutation": {
+   "status": "PASS",
+   "verdict": "perm is a valid blockwise permutation equal to independently computed row-major->column-major upper-triangle order; full and reduced colmajor matrices equal rowmajor[perm] exactly.",
+   "detail": {
+    "length": 33048,
+    "is_permutation": true,
+    "equals_independent_expected_rowmajor_to_colmajor": true,
+    "blockwise": true,
+    "colmajor_full_equals_rowmajor_permuted": {
+     "nnz_diff": 0,
+     "max_abs": 0.0
+    },
+    "colmajor_red_equals_rowmajor_permuted": {
+     "nnz_diff": 0,
+     "max_abs": 0.0
+    }
+   }
+  },
+  "eq749_rank_and_T": {
+   "status": "PASS",
+   "verdict": "E793 = 53 old rows (negated w06 A_eq; sign irrelevant for homogeneous eq) + 552 single-entry zero rows at the 552 reference zero columns + 188 sum-rule rows; rank over F_p = 749 for both primes; E749 = E793[keep] with 749 sorted indices; T (4957x4208) matches Round-1 w04 exact rational parameterization, E793@T=0 exactly (float and integer den-8 check), rank(T)=4208=4957-749, free rows identity. Note: mathematical validity of the 188 sum-rule rows is inherited from w04 construction, not re-derived from scratch here.",
+   "equalities": {
+    "E793_shape": [
+     793,
+     4957
+    ],
+    "E793_nnz": 16548,
+    "E749_shape": [
+     749,
+     4957
+    ],
+    "E749_nnz": 12864,
+    "n_single_entry_rows": 555,
+    "rows_53_605_single_entry_ok": true,
+    "rows_53_605_cols_equal_reference_552_zero_cols": true,
+    "reference_zero_cols_source": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-p1-w16/outputs/blocker_audit.json",
+    "first53_equal_negative_prior_Aeq": {
+     "nnz_diff": 0,
+     "max_abs": 0.0
+    },
+    "keep_indices_len": 749,
+    "keep_sorted_unique_in_range": true,
+    "E749_equals_E793_keep": {
+     "nnz_diff": 0,
+     "max_abs": 0.0
+    },
+    "rank_E793_mod_p_1000003": 749,
+    "rank_E793_mod_p_998244353": 749,
+    "rank_E749_mod_p_1000003": 749,
+    "rank_Aeq749_exact_is_749": true,
+    "is_full_row_rank_749": true,
+    "sumrule_rows_605_792": {
+     "count": 188,
+     "nnz_min": 18,
+     "nnz_max": 335,
+     "support_min_col": 392,
+     "support_max_col": 4956
+    }
+   },
+   "T": {
+    "shape": [
+     4957,
+     4208
+    ],
+    "nnz": 18745,
+    "data_zeros": 0,
+    "rank_mod_p_1000003": 4208,
+    "E793_T_nnz": 0,
+    "E793_T_maxabs": 0.0,
+    "E793_T_exact_zero": true,
+    "matches_round1_w04_exact_parameterization": {
+     "nnz_diff": 0,
+     "max_abs": 0.0
+    },
+    "free_cols": 4208,
+    "pivot_cols": 749,
+    "free_rows_identity": true,
+    "E793_integer_den8_product_exact_zero": true
+   }
+  },
+  "ineq44_rank": {
+   "status": "PASS",
+   "verdict": "44 inequality rows equal prior w06 A_ineq exactly; rank 21 over F_p (two primes); b_ineq only row 1 (=1). Note: 44-row set contains the 25 rows that are redundant modulo equalities (Round-1 audit); keeping them is sound, just not minimal.",
+   "detail": {
+    "shape": [
+     44,
+     4957
+    ],
+    "nnz": 251,
+    "rank_mod_p_1000003": 21,
+    "rank_mod_p_998244353": 21,
+    "rank_is_21": true
+   },
+   "Aineq_equals_prior": {
+    "nnz_diff": 0,
+    "max_abs": 0.0
+   },
+   "b_ineq_equals_prior": true
+  },
+  "no_explicit_zero_bloat": {
+   "status": "PASS",
+   "verdict": "explicit zeros across all model sparse arrays: 0 (all stored nnz == true nnz). Detailed per-file stats in sparse_stats.",
+   "sparse_stats": {
+    "VQM3_full_A_M3_rowmajor.npz": {
+     "is_sparse": true,
+     "shape": [
+      30324,
+      4957
+     ],
+     "dtype": "float64",
+     "stored_nnz": 3489193,
+     "explicit_zeros": 0,
+     "true_nnz": 3489193,
+     "min_abs_nonzero": 1.401298464324817e-45,
+     "max_abs": 700.4113142361415
+    },
+    "VQ_T_4208_float.npz": {
+     "is_sparse": true,
+     "shape": [
+      4957,
+      4208
+     ],
+     "dtype": "float64",
+     "stored_nnz": 18745,
+     "explicit_zeros": 0,
+     "true_nnz": 18745,
+     "min_abs_nonzero": 0.125,
+     "max_abs": 48.0
+    },
+    "VQ_blocks_rowmajor.npz": {
+     "is_sparse": false
+    },
+    "VQ_exact_rational_Aineq44.npz": {
+     "is_sparse": true,
+     "shape": [
+      44,
+      4957
+     ],
+     "dtype": "int64",
+     "stored_nnz": 251,
+     "explicit_zeros": 0,
+     "true_nnz": 251,
+     "min_abs_nonzero": 1.0,
+     "max_abs": 49.0
+    },
+    "VQ_exact_rational_Aineq44_reduced4208_num.npz": {
+     "is_sparse": true,
+     "shape": [
+      44,
+      4208
+     ],
+     "dtype": "int64",
+     "stored_nnz": 202,
+     "explicit_zeros": 0,
+     "true_nnz": 202,
+     "min_abs_nonzero": 8.0,
+     "max_abs": 392.0
+    },
+    "VQ_exact_rational_E749.npz": {
+     "is_sparse": true,
+     "shape": [
+      749,
+      4957
+     ],
+     "dtype": "int64",
+     "stored_nnz": 12864,
+     "explicit_zeros": 0,
+     "true_nnz": 12864,
+     "min_abs_nonzero": 1.0,
+     "max_abs": 32.0
+    },
+    "VQ_exact_rational_E793.npz": {
+     "is_sparse": true,
+     "shape": [
+      793,
+      4957
+     ],
+     "dtype": "int64",
+     "stored_nnz": 16548,
+     "explicit_zeros": 0,
+     "true_nnz": 16548,
+     "min_abs_nonzero": 1.0,
+     "max_abs": 32.0
+    },
+    "VQ_exact_rational_T.npz": {
+     "is_sparse": false
+    },
+    "VQ_exact_rational_blocks_full4957.npz": {
+     "is_sparse": false
+    },
+    "VQ_exact_rational_blocks_reduced4208.npz": {
+     "is_sparse": false
+    },
+    "VQ_exact_rational_congruence_maps.npz": {
+     "is_sparse": false
+    },
+    "VQ_exact_rational_constants.npz": {
+     "is_sparse": false
+    },
+    "VQ_exact_rational_ineq_rhs_obj.npz": {
+     "is_sparse": false
+    },
+    "VQ_full_Aeq749.npz": {
+     "is_sparse": true,
+     "shape": [
+      749,
+      4957
+     ],
+     "dtype": "int64",
+     "stored_nnz": 12864,
+     "explicit_zeros": 0,
+     "true_nnz": 12864,
+     "min_abs_nonzero": 1.0,
+     "max_abs": 32.0
+    },
+    "VQ_full_Aeq793_all.npz": {
+     "is_sparse": true,
+     "shape": [
+      793,
+      4957
+     ],
+     "dtype": "int64",
+     "stored_nnz": 16548,
+     "explicit_zeros": 0,
+     "true_nnz": 16548,
+     "min_abs_nonzero": 1.0,
+     "max_abs": 32.0
+    },
+    "VQ_full_Aineq44.npz": {
+     "is_sparse": true,
+     "shape": [
+      44,
+      4957
+     ],
+     "dtype": "float64",
+     "stored_nnz": 251,
+     "explicit_zeros": 0,
+     "true_nnz": 251,
+     "min_abs_nonzero": 1.0,
+     "max_abs": 49.0
+    },
+    "VQ_full_Apsd_colmajor.npz": {
+     "is_sparse": true,
+     "shape": [
+      33048,
+      4957
+     ],
+     "dtype": "float64",
+     "stored_nnz": 3463538,
+     "explicit_zeros": 0,
+     "true_nnz": 3463538,
+     "min_abs_nonzero": 1.401298464324817e-45,
+     "max_abs": 700.4113159179688
+    },
+    "VQ_full_Apsd_rowmajor.npz": {
+     "is_sparse": true,
+     "shape": [
+      33048,
+      4957
+     ],
+     "dtype": "float64",
+     "stored_nnz": 3463538,
+     "explicit_zeros": 0,
+     "true_nnz": 3463538,
+     "min_abs_nonzero": 1.401298464324817e-45,
+     "max_abs": 700.4113159179688
+    },
+    "VQ_red4208_Aineq44.npz": {
+     "is_sparse": true,
+     "shape": [
+      44,
+      4208
+     ],
+     "dtype": "float64",
+     "stored_nnz": 202,
+     "explicit_zeros": 0,
+     "true_nnz": 202,
+     "min_abs_nonzero": 1.0,
+     "max_abs": 49.0
+    },
+    "VQ_red4208_Apsd_colmajor.npz": {
+     "is_sparse": true,
+     "shape": [
+      33048,
+      4208
+     ],
+     "dtype": "float64",
+     "stored_nnz": 6811320,
+     "explicit_zeros": 0,
+     "true_nnz": 6811320,
+     "min_abs_nonzero": 1.401298464324817e-45,
+     "max_abs": 1085.8843383789062
+    },
+    "VQ_red4208_Apsd_rowmajor.npz": {
+     "is_sparse": true,
+     "shape": [
+      33048,
+      4208
+     ],
+     "dtype": "float64",
+     "stored_nnz": 6811320,
+     "explicit_zeros": 0,
+     "true_nnz": 6811320,
+     "min_abs_nonzero": 1.401298464324817e-45,
+     "max_abs": 1085.8843383789062
+    }
+   }
+  },
+  "K_V_gram_validity_and_rebuild": {
+   "status": "PASS",
+   "verdict": "K_V is the Gram matrix of {H w} \u222a {V_Q w}, w\u2208W (dim 540), hence PSD for any self-adjoint operators; verified on explicit random d=2 operator tuples (completeness sum_u A_i^u=H) : Gram 1080x1080 Hermitian, min eig >= -1e-10, equals moment formula. Explicit valid classical Hales m=10 protocol: K_V 982x982 PSD. Independent full 1080x1080 rebuild from prior w06 moments + message-counting formulas matches spectra of the 10 exported reduced VQ blocks on SCS candidate (maxdiff 8.6e-9, float32 precision) and on 2 random x (relative diff <1e-6). No explicit valid m=11 protocol is known (would prove alpha*>=11); exported m=11 blocks were checked at x=0 (PSD=0) and via the independent rebuild.",
+   "independent_rebuild": {
+    "method": "full 1080x1080 K_V(x) rebuilt from prior w06 orbit data + interface message-counting formulas for T_V/E_V; compared spectrum with exported 10 VQ blocks (+copies) on SCS candidate and 2 random x.",
+    "copies_per_block": [
+     1,
+     9,
+     1,
+     9,
+     1,
+     9,
+     1,
+     9,
+     2,
+     18
+    ],
+    "trials": [
+     {
+      "tag": "round1_scs_candidate",
+      "full_dim": 1080,
+      "hermiticity_HH": 0.0,
+      "hermiticity_AA": 0.0,
+      "hermiticity_K": 0.0,
+      "full_min_eig": -0.042622297477293514,
+      "full_max_eig": 2.6737433987330474,
+      "exported_vq_block_min_eigs": {
+       "VQ:A1_triv": -0.042622297525739775,
+       "VQ:A1_std": 0.007414197250899232,
+       "VQ:A2_triv": -0.009240043531082003,
+       "VQ:A2_std": 0.002806984529018634,
+       "VQ:B1_triv": -0.0008944199722809908,
+       "VQ:B1_std": 0.006530236992704808,
+       "VQ:B2_triv": -0.000978097511457296,
+       "VQ:B2_std": 0.0018953667500407163,
+       "VQ:E_triv": -0.0011953472861845412,
+       "VQ:E_std": 0.00416389628211415
+      },
+      "union_len": 2160,
+      "expected_len": 2160,
+      "spectrum_max_abs_diff_full_vs_exported_blocks": 8.634117421024712e-09,
+      "spectrum_rel_diff": 3.2292243994378765e-09
+     },
+     {
+      "tag": "random_trial_1",
+      "full_dim": 1080,
+      "hermiticity_HH": 0.0,
+      "hermiticity_AA": 0.0,
+      "hermiticity_K": 0.0,
+      "full_min_eig": -6450.628855346577,
+      "full_max_eig": 6059.06453917918,
+      "exported_vq_block_min_eigs": {
+       "VQ:A1_triv": -6450.628808621459,
+       "VQ:A1_std": -339.97649679184593,
+       "VQ:A2_triv": -1197.6532932016964,
+       "VQ:A2_std": -143.90909322996882,
+       "VQ:B1_triv": -1590.1460145376568,
+       "VQ:B1_std": -238.73693512008492,
+       "VQ:B2_triv": -2204.3877634250516,
+       "VQ:B2_std": -276.2904888959574,
+       "VQ:E_triv": -1958.6508647556002,
+       "VQ:E_std": -290.679615210487
+      },
+      "union_len": 2160,
+      "expected_len": 2160,
+      "spectrum_max_abs_diff_full_vs_exported_blocks": 4.672513296100078e-05,
+      "spectrum_rel_diff": 7.243500441398492e-09
+     },
+     {
+      "tag": "random_trial_2",
+      "full_dim": 1080,
+      "hermiticity_HH": 0.0,
+      "hermiticity_AA": 0.0,
+      "hermiticity_K": 0.0,
+      "full_min_eig": -8677.659831843563,
+      "full_max_eig": 8079.991985909398,
+      "exported_vq_block_min_eigs": {
+       "VQ:A1_triv": -8677.659781812808,
+       "VQ:A1_std": -342.5985269909825,
+       "VQ:A2_triv": -1113.1184237125472,
+       "VQ:A2_std": -189.9602806365553,
+       "VQ:B1_triv": -1522.0064041074697,
+       "VQ:B1_std": -248.05394346247883,
+       "VQ:B2_triv": -1931.9908767366594,
+       "VQ:B2_std": -343.4466626786926,
+       "VQ:E_triv": -1953.246541456888,
+       "VQ:E_std": -284.75785747097586
+      },
+      "union_len": 2160,
+      "expected_len": 2160,
+      "spectrum_max_abs_diff_full_vs_exported_blocks": 5.003075966669712e-05,
+      "spectrum_rel_diff": 5.765466800519665e-09
+     }
+    ]
+   },
+   "explicit_protocol_tests": {
+    "test_A_selfadjoint_operator_Gram": {
+     "description": "d=2, m=11, N=49 random PSD A_i^u with normalized completeness sum_u A_i^u = H = I/d; NO graph orthogonality imposed (tests the Gram identity alone).",
+     "completeness_max_abs_err": 4.996005018366819e-16,
+     "Gram_dim": 1080,
+     "Gram_hermiticity_err": 0.0,
+     "Gram_min_eig": -2.4523684485593585e-16,
+     "Gram_max_eig": 0.47716418051256215,
+     "Gram_equals_moment_formula_L_max_diff": 4.558043107853e-18,
+     "psd_pass": true
+    },
+    "test_B_explicit_valid_classical_Hales_m10": {
+     "description": "explicit valid CLMW protocol for C7xC7 at m=10 (Hales independent set): d=1, H=1, A_i^{u_i}=1 on the 10 independent vertices; K_V Gram over W (dim 1+10*49=491) -> 982x982.",
+     "independent_set_recomputed": true,
+     "completeness_ok": false,
+     "cross_orthogonality_ok": true,
+     "K_V_dim": 1964,
+     "K_V_min_eig": 0.0,
+     "K_V_max_eig": 1.0,
+     "K_V_psd_pass": true,
+     "caveat": "m=10 protocol; the exported model is m=11. No explicit valid m=11 protocol is known (its existence would prove alpha*(C7xC7)>=11, the open question); hence exported m=11 blocks cannot be protocol-tested at m=11 without a new quantum construction."
+    },
+    "test_C_exported_blocks_at_x0": {
+     "description": "x=0 is a feasible point of the exported homogeneous SDP (A eq/ineq zero, all blocks B(0)=0 or constant PSD); evaluated exported 10 VQ blocks at x=0.",
+     "min_eigs": {
+      "VQ:A1_triv": 0.0,
+      "VQ:A1_std": 0.0,
+      "VQ:A2_triv": 0.0,
+      "VQ:A2_std": 0.0,
+      "VQ:B1_triv": 0.0,
+      "VQ:B1_std": 0.0,
+      "VQ:B2_triv": 0.0,
+      "VQ:B2_std": 0.0,
+      "VQ:E_triv": 0.0,
+      "VQ:E_std": 0.0
+     },
+     "all_psd": true
+    }
+   }
+  },
+  "K_V_adversarial_scs_candidate": {
+   "status": "PASS",
+   "verdict": "Round-1 SCS candidate x (p=0.02040545): full K_V(x) min eig -0.0426222974773; exported VQ min -0.0426222975257; matches interface claim -0.042622297525739636; violated as expected (the SCS pseudo-moment is cut off by K_V).",
+   "detail": {
+    "p": 0.020405447160986193,
+    "full_KV_min_eig": -0.042622297477293514,
+    "exported_vq_min_eig": -0.042622297525739775,
+    "expected_violation_about_minus_0.04262": true,
+    "interface_claim_min_eig": -0.042622297525739636,
+    "match_with_interface": true,
+    "blocks_with_negative_min_eig": [
+     "VQ:A1_triv",
+     "VQ:A2_triv",
+     "VQ:B1_triv",
+     "VQ:B2_triv",
+     "VQ:E_triv"
+    ],
+    "verdict": "VIOLATED as expected: K_V(x_SCS) is NOT PSD (min eig ~ -0.04262), so the SCS pseudo-moment of the old K-lift is cut off by the valid K_V constraint."
+   }
+  },
+  "receipts_and_claims": {
+   "status": "PASS_HONEST_NEGATIVE",
+   "verdict": "manifests 7 (accepted-upper 0; 6 are toy/selftest fixtures from w13/w06, 1 is w10 rational_farkas diagnostic claim_type=diagnostic); solver-like receipts 15 (all SCS diagnostics or CLARABEL NumericalError; none is a certificate); pre-erratum hash mentions in outputs are documentation/withdrawn records (lead ROUND2_REPORT/submission/assemble script; 0 in valid receipts); pre-erratum VQ export was invalid (+R enforced K_V<=0), fixed 11:23 ET; pre-erratum receipts quarantined under WITHDRAWN_prerratum/ and Round-1 scs_vq_probe p=1.70e-4 withdrawn. Overclaim regex hits 0 after negation-aware scan. No certificate exists; alpha*<=10 not certified.",
+   "receipts": [
+    {
+     "file": "agents/qd-p1-w17/outputs/scs_vq_farkas_1e-3.json",
+     "solver": "SCS",
+     "status": "solved",
+     "class": "decisive",
+     "diagnostic_only": true,
+     "pobj": 5.172950416097042e-07,
+     "dobj": -3.01671866255913e-07
+    },
+    {
+     "file": "agents/qd-p1-w17/outputs/scs_vq_elastic_1e-3.json",
+     "solver": "SCS",
+     "status": "solved (inaccurate - reached time_limit_secs)",
+     "class": "decisive",
+     "diagnostic_only": true,
+     "pobj": -2.4023121392344866e-06,
+     "dobj": -9.887419986049431e-08
+    },
+    {
+     "file": "agents/qd-p1-w17/outputs/scs_vq_elastic_cap.json",
+     "solver": "SCS",
+     "status": "solved (inaccurate - reached time_limit_secs)",
+     "class": "decisive",
+     "diagnostic_only": true,
+     "pobj": -2.8567393803628217e-06,
+     "dobj": -4.580882897075534e-06
+    },
+    {
+     "file": "agents/qd-p1-w17/outputs/scs_vq_feas_p_1e-3.json",
+     "solver": "SCS",
+     "status": "solved",
+     "class": "decisive",
+     "diagnostic_only": true,
+     "pobj": 0.0,
+     "dobj": -5.503282540838705e-13,
+     "primal_p": 0.0009999999999801045,
+     "primal_min_psd_eig": -2.6463230941610003e-07,
+     "primal_ineq_viol_max": 3.1084566105781184e-09
+    },
+    {
+     "file": "agents/qd-p1-w17/outputs/scs_vq_feas_p_cap.json",
+     "solver": "SCS",
+     "status": "solved (inaccurate - reached time_limit_secs)",
+     "class": "decisive",
+     "diagnostic_only": true,
+     "pobj": 0.0,
+     "dobj": -2.1466548188937815e-06,
+     "primal_p": 0.02040816139143646,
+     "primal_min_psd_eig": -0.00040539679962239416,
+     "primal_ineq_viol_max": 0.0
+    },
+    {
+     "file": "agents/qd-p1-w17/outputs/scs_vq_farkas_cap.json",
+     "solver": "SCS",
+     "status": "solved (inaccurate - reached time_limit_secs)",
+     "class": "decisive",
+     "diagnostic_only": true,
+     "pobj": 0.001422628308798544,
+     "dobj": 0.000246937787840257
+    },
+    {
+     "file": "agents/qd-p1-w17/outputs/scs_vq_maxp150.json",
+     "solver": "SCS",
+     "status": "solved (inaccurate - reached time_limit_secs)",
+     "class": "decisive",
+     "diagnostic_only": true,
+     "pobj": -0.020415560181845774,
+     "dobj": -0.02037951397997593,
+     "primal_p": 0.020415560181845777,
+     "primal_min_psd_eig": -0.00018221763021395292,
+     "primal_ineq_viol_max": 0.00036244891044301397
+    },
+    {
+     "file": "agents/qd-pod1/outputs/scs_corrF1.json",
+     "solver": "SCS",
+     "status": "solved (inaccurate - reached time_limit_secs)",
+     "class": "decisive",
+     "diagnostic_only": true,
+     "p": 0.020407402617231993,
+     "pobj": -0.020407402617231993,
+     "dobj": -0.020407391963149463,
+     "min_psd_eig": -6.718876807531527e-05,
+     "ineq_viol": 5.28684544713347e-09
+    },
+    {
+     "file": "agents/qd-pod1/outputs/WITHDRAWN_prerratum/scs_longF1.json",
+     "solver": "SCS",
+     "status": "solved (inaccurate - reached time_limit_secs)",
+     "class": "decisive",
+     "diagnostic_only": true,
+     "p": 0.00018460658523770224,
+     "pobj": -0.0001846065852377022,
+     "dobj": -9.23110917804814e-05,
+     "min_psd_eig": -1.503460231343662e-05,
+     "ineq_viol": 2.0004024651551427e-08
+    },
+    {
+     "file": "agents/qd-pod1/outputs/WITHDRAWN_prerratum/scs_long1.json",
+     "solver": "SCS",
+     "status": "solved (inaccurate - reached time_limit_secs)",
+     "class": "decisive",
+     "diagnostic_only": true,
+     "p": 0.00038880050942592404,
+     "pobj": -0.00038880050942592393,
+     "dobj": -0.00019447217710596366,
+     "min_psd_eig": -0.00014440403270868564,
+     "ineq_viol": 7.29881334622448e-08
+    },
+    {
+     "file": "agents/qd-p1-w08/outputs/bench_vq_triv_maxp.json",
+     "solver": "CLARABEL 0.11.1",
+     "status": "NumericalError",
+     "class": "nondecisive",
+     "diagnostic_only": false
+    },
+    {
+     "file": "agents/qd-p1-w08/outputs/bench_full_maxp_nochordal.json",
+     "solver": "CLARABEL 0.11.1",
+     "status": "NumericalError",
+     "class": "nondecisive",
+     "diagnostic_only": false
+    },
+    {
+     "file": "agents/qd-p1-w07/outputs/maxp_red_long_receipt.json",
+     "solver": "SCS",
+     "status": "solved (inaccurate - reached time_limit_secs)",
+     "class": "decisive",
+     "diagnostic_only": true,
+     "p": 0.020406522735677807,
+     "min_psd_eig": -6.237811454471785e-05
+    },
+    {
+     "file": "agents/qd-p1-w07/outputs/smoke_maxp_receipt.json",
+     "solver": "SCS",
+     "status": "solved (inaccurate - reached max_iters)",
+     "class": "decisive",
+     "diagnostic_only": true,
+     "p": 0.028288845572090122,
+     "min_psd_eig": -0.03465481437807718
+    },
+    {
+     "file": "agents/qd-p1-w07/outputs/homog_red_long_receipt.json",
+     "solver": "SCS",
+     "status": "solved (inaccurate - reached time_limit_secs)",
+     "class": "decisive",
+     "diagnostic_only": true,
+     "p": 1.0000000247114167,
+     "min_psd_eig": -0.005702383528927992
+    }
+   ],
+   "manifests": [
+    {
+     "file": "agents/qd-p1-w10/outputs/vq_exact_package/rational_farkas_manifest.json",
+     "manifest_kind": "rational_farkas",
+     "claim_type": "diagnostic"
+    },
+    {
+     "file": "agents/qd-p1-w13/outputs/pod6_toy_fixture/toy_formB_manifest.json",
+     "manifest_kind": "rational_farkas",
+     "claim_type": "feasibility_certificate"
+    },
+    {
+     "file": "agents/qd-p1-w13/outputs/pod6_toy_fixture/toy_formA_manifest.json",
+     "manifest_kind": "rational_farkas",
+     "claim_type": "exclusion_certificate"
+    },
+    {
+     "file": "agents/qd-p1-w06/outputs/selftest_vq_like/bad_yeq.manifest.json",
+     "manifest_kind": "rational_farkas",
+     "claim_type": "feasibility_certificate"
+    },
+    {
+     "file": "agents/qd-p1-w06/outputs/selftest_vq_like/primal_toy.manifest.json",
+     "manifest_kind": "rational_farkas",
+     "claim_type": "exclusion_certificate"
+    },
+    {
+     "file": "agents/qd-p1-w06/outputs/selftest_vq_like/dual_toy.manifest.json",
+     "manifest_kind": "rational_farkas",
+     "claim_type": "feasibility_certificate"
+    },
+    {
+     "file": "agents/qd-p1-w06/outputs/selftest_vq_like/bad_psd.manifest.json",
+     "manifest_kind": "rational_farkas",
+     "claim_type": "feasibility_certificate"
+    }
+   ],
+   "accepted_upper_manifest_count": 0,
+   "stale_pre_erratum_hash_hits": [
+    {
+     "file": "ROUND2_REPORT.json",
+     "old_hash_prefix": "d31132f791d3"
+    },
+    {
+     "file": "ROUND2_REPORT.json",
+     "old_hash_prefix": "e856cdd38446"
+    },
+    {
+     "file": "ROUND2_REPORT.json",
+     "old_hash_prefix": "ff7e1246e4cb"
+    },
+    {
+     "file": "agents/qd-pod1/submission.json",
+     "old_hash_prefix": "d31132f791d3"
+    },
+    {
+     "file": "agents/qd-pod1/submission.json",
+     "old_hash_prefix": "e856cdd38446"
+    },
+    {
+     "file": "agents/qd-pod1/submission.json",
+     "old_hash_prefix": "ff7e1246e4cb"
+    },
+    {
+     "file": "agents/qd-pod1/scripts/assemble_round2_report.py",
+     "old_hash_prefix": "d31132f791d3"
+    },
+    {
+     "file": "agents/qd-pod1/scripts/assemble_round2_report.py",
+     "old_hash_prefix": "e856cdd38446"
+    },
+    {
+     "file": "agents/qd-pod1/scripts/assemble_round2_report.py",
+     "old_hash_prefix": "ff7e1246e4cb"
+    },
+    {
+     "file": "agents/qd-p1-w23/scripts/audit_vq_model.py",
+     "old_hash_prefix": "d31132f791d3"
+    },
+    {
+     "file": "agents/qd-p1-w23/scripts/audit_vq_model.py",
+     "old_hash_prefix": "e856cdd38446"
+    },
+    {
+     "file": "agents/qd-p1-w23/scripts/audit_vq_model.py",
+     "old_hash_prefix": "df0cd59a371c"
+    },
+    {
+     "file": "agents/qd-p1-w23/scripts/audit_vq_model.py",
+     "old_hash_prefix": "ff7e1246e4cb"
+    }
+   ],
+   "stale_hit_count": 13,
+   "stale_hits_in_scripts_scan_tools": 7,
+   "stale_hits_in_outputs_receipts": 6,
+   "overclaim_hits": [],
+   "overclaim_count": 0,
+   "stale_hits_in_valid_receipts": 0
+  },
+  "hygiene_protected_killlist": {
+   "status": "PASS",
+   "verdict": "no __pycache__/.pyc/ELF-Mach-O-PE binaries under round2 pod dir; no kill-list ops in pod scripts; protected-path scan: no new files above Round-2 interface T0 in protected paths except concurrent old-tournament activity (if any; see protected_paths).",
+   "hygiene": {
+    "total_files": 412,
+    "total_bytes": 97344834,
+    "file_counts": {
+     "ROSTER.md": 1,
+     "VQ_MODEL_INTERFACE.md": 1,
+     "ROSTER.json": 1,
+     "ROUND2_REPORT.md": 1,
+     "ROUND2_REPORT.json": 1,
+     "qd-p1-w21": 21,
+     "qd-p1-w19": 16,
+     "qd-p1-w10": 13,
+     "qd-p1-w17": 35,
+     "qd-p1-w16": 6,
+     "qd-p1-w11": 4,
+     "qd-p1-w18": 7,
+     "qd-p1-w20": 14,
+     "qd-p1-w02": 6,
+     "qd-p1-w05": 11,
+     "qd-p1-w04": 29,
+     "qd-p1-w03": 20,
+     "qd-pod1": 20,
+     "qd-p1-w22": 11,
+     "qd-p1-w14": 26,
+     "qd-p1-w13": 11,
+     "qd-p1-w12": 20,
+     "qd-p1-w15": 8,
+     "qd-p1-w23": 16,
+     "qd-p1-w06": 20,
+     "qd-p1-w01": 8,
+     "qd-p1-w08": 20,
+     "qd-p1-w09": 9,
+     "qd-p1-w07": 14,
+     "model": 42
+    },
+    "pycache_dirs": [],
+    "pyc_files": [],
+    "binary_magic_files": [],
+    "archives": [],
+    "protected_paths": {
+     "ShannonC7": {
+      "exists": true,
+      "count_newer_than_round2_interface": 0,
+      "samples": [],
+      "max_mtime": 1797283010.4595764
+     },
+     "papers": {
+      "exists": true,
+      "count_newer_than_round2_interface": 0,
+      "samples": [],
+      "max_mtime": 1797570887.6949437
+     },
+     "RESULTS.md": {
+      "exists": true,
+      "count_newer_than_round2_interface": 0,
+      "samples": [],
+      "max_mtime": 1797570887.6755776
+     },
+     "research/02_discovery_stages": {
+      "exists": true,
+      "count_newer_than_round2_interface": 0,
+      "samples": [],
+      "max_mtime": 1797828318.289052
+     },
+     "research/05_exact_theta_stages": {
+      "exists": true,
+      "count_newer_than_round2_interface": 0,
+      "samples": [],
+      "max_mtime": 1797828318.289697
+     },
+     "old_tournament_2026-12-20": {
+      "exists": true,
+      "count_newer_than_round2_interface": 0,
+      "samples": [],
+      "max_mtime": 1797841124.547899
+     },
+     "prior_campaign_2026-12-21": {
+      "exists": true,
+      "count_newer_than_round2_interface": 0,
+      "samples": [],
+      "max_mtime": 1797827523.8626504
+     },
+     "round1_pod1_dir": {
+      "exists": true,
+      "count_newer_than_round2_interface": 0,
+      "samples": [],
+      "max_mtime": 1797867825.7283738
+     }
+    },
+    "T0_interface_mtime": 1797872672.5272608,
+    "kill_list_hits": [],
+    "kill_list_scan_tool_definition_hits": 4
+   },
+   "protected_summary": {
+    "ShannonC7": 0,
+    "papers": 0,
+    "RESULTS.md": 0,
+    "research/02_discovery_stages": 0,
+    "research/05_exact_theta_stages": 0,
+    "old_tournament_2026-12-20": 0,
+    "prior_campaign_2026-12-21": 0,
+    "round1_pod1_dir": 0
+   }
+  }
+ },
+ "hashes": {
+  "manifest_sha256": "ab7f1a54f797dcd96af02f43ed2bf7fe09cd1e85b15e454edf5022014ebe7b8a",
+  "interface_sha256": "ef401409c9ff2e78b9196b0ca7da5238b1480d7d77b16cfbb201b6714d29cb81",
+  "manifest_exported_utc": "2026-12-21T16:23:35Z",
+  "sign_convention": "PSD rows A=-R with R x = svec(B(x)); slack b-Ax=+svec(B(x)). VQ rows corrected to -R (initial export had +R; erratum).",
+  "manifest_check": {
+   "n_files_checked": 21,
+   "n_bad": 0,
+   "bad": [],
+   "ok": true,
+   "unlisted_model_files": [
+    "VQM3_M3_dims.npy",
+    "VQM3_M3_meta.json",
+    "VQM3_MODEL_SHA256.json",
+    "VQM3_full_A_M3_rowmajor.npz",
+    "VQM3_psd_dims.npy",
+    "VQM3_psd_labels.json",
+    "VQM3_validation_at_corrF1.json",
+    "VQ_exact_rational_Aineq44.npz",
+    "VQ_exact_rational_Aineq44_reduced4208_num.npz",
+    "VQ_exact_rational_E749.npz",
+    "VQ_exact_rational_E793.npz",
+    "VQ_exact_rational_SHA256.json",
+    "VQ_exact_rational_T.npz",
+    "VQ_exact_rational_blocks_full4957.npz",
+    "VQ_exact_rational_blocks_reduced4208.npz",
+    "VQ_exact_rational_congruence_maps.npz",
+    "VQ_exact_rational_constants.npz",
+    "VQ_exact_rational_ineq_rhs_obj.npz",
+    "VQ_exact_rational_meta.json",
+    "VQ_exact_rational_row_indices749.npy"
+   ],
+   "missing_listed_files": []
+  },
+  "manifest_nnz_claims": {
+   "Apsd_rowmajor_nnz": 3463538,
+   "Apsd_colmajor_nnz": 3463538,
+   "Apsd_old_nnz": 268671,
+   "Apsd_vq_nnz": 3194867,
+   "Aineq_nnz": 251,
+   "Aeq749_nnz": 12864,
+   "Apsd_red_rowmajor_nnz": 6811320,
+   "Apsd_red_colmajor_nnz": 6811320,
+   "Aineq_red_nnz": 202,
+   "b_psd_nonzero": [
+    3444
+   ],
+   "b_psd_values": [
+    1.0
+   ],
+   "b_ineq_nonzero": [
+    1
+   ],
+   "b_ineq_values": [
+    1.0
+   ],
+   "q_nonzero": [
+    0
+   ],
+   "q_values": [
+    -1.0
+   ],
+   "reduced_n_vars": 4208,
+   "psd_blocks": 32,
+   "psd_rows_total": 33048,
+   "old_k_psd_rows": 19496,
+   "vq_psd_rows": 13552
+  },
+  "script_hashes": {
+   "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod1_quantum_upper_vq/agents/qd-pod1/scripts/assemble_round2_report.py": "3739794e70345d8130819a7e9c0231f82cc678ae600f4111c591028f4ee1c49d",
+   "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod1_quantum_upper_vq/agents/qd-pod1/scripts/build_m3_blocks.py": "ff692609f9280615eb322e86b35edad287ce9aec9eecf76ab92b0c3138a62020",
+   "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod1_quantum_upper_vq/agents/qd-pod1/scripts/export_vq_model.py": "c412e2870755d1f79e93bb265e28668aabfde30b1e4a1beef26c47ac901137ef",
+   "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod1_quantum_upper_vq/agents/qd-pod1/scripts/probe_channel_gram.py": "1e02ab567ec4abbd910bf2ac79c60430ad568b116e5ee88e65b1770004b0f39b",
+   "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod1_quantum_upper_vq/agents/qd-pod1/scripts/run_long_scs.py": "b6f1f41c3acf827159c132245334019c877151be8134870b2014335798dc41bc",
+   "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod1_quantum_upper_vq/agents/qd-pod1/scripts/run_long_scs_full.py": "6648cbf99a16e479852f143432a8e9f44b9eb900f919086c406f58ae6c1c76e4",
+   "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/assemble_pod_report.py": "6f85b7446d122b6f4018d412b91bba996846a0ecc2477f726a746da7c852875f",
+   "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/build_augmented.py": "f002122188113b958ebf3255e9bee0d951e37605e658efd502afcfd1bc728185",
+   "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/build_vq_blocks.py": "183c1f4cd8029fc335c1fa6290f7c4c4fb0cc0b5f07557bb2632975d4f6215d6",
+   "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/clarabel_bench.py": "8cad5187aaadeec25d66bf9f1a92a476ba5732baa10c92e94e7de9387690fa06",
+   "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/clean_build.py": "89a610729aac272e40c123689747a2d08307115db9da2bcaef1344be66ccfca0",
+   "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/debug_vq.py": "226c52916e3a1ad41104b875bb31ab4cf1e48775d66151d110eab991af0bf9c5",
+   "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/debug_vq2.py": "25ed011c4441f85f6354009030ad3bf0217935c82d5bc01f202194f050bcf61a",
+   "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/debug_vq3.py": "1127e95680680d4b2ab2efd3f6498f78eb7d1278ac185479490d7b1cdd8f4f96",
+   "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/deg3_fixedp.py": "5dfcdf6a5957e089e172e58d60e853b75509ce124005d8c7bceeb1916cccbbef",
+   "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/deg3_maxp.py": "d351b0c02308945db96241cb7369c93e61ba7aea375c71d10f0ca2efd0daab1c",
+   "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/homog_feas_probe.py": "f70e7aaa88407cd51ea24a465e4bc389c3656fadbca122a4f0d11b3301853873",
+   "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/inspect_export.py": "4d90567ec24cf3b4e9502faa87cb68062eb3785cc7b3e3a9208acea0314e54e1",
+   "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/scs_aug_probe.py": "7f078f6b4fc990defb7ebe4d9817632a2321c04686f184994cc2634bef0c77eb",
+   "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/scs_probe.py": "1157ded1bcff418e4a1775d9618e511f70177d364e85fed9c9b1bd785b864ddb",
+   "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/scs_vq_probe.py": "4fbbca8c0a758998a1c5e7007f211cb28a1def825601b13b8ae5769bf5c24081",
+   "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/test_vq_block.py": "0c0c008f236294bd17007be89c37f86d35fcfec0d29261a30d83fe20230b9659",
+   "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/verify_scs_candidate.py": "b35d0b30d76d0a43942a88c0e37e6926aad57ecbeaea6baecf66f714a4b738f3",
+   "research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/scripts/zeros_and_elim.py": "aa2145aae510858dfb674789bc146cf1b98e7794e1a84c3a3e85866bc0551ed9"
+  },
+  "script_hashes_declared_in_manifest": [],
+  "export_script_static_sign_fix": {
+   "has_negated_vq_rows": true,
+   "mentions_erratum": true,
+   "sha256": "c412e2870755d1f79e93bb265e28668aabfde30b1e4a1beef26c47ac901137ef"
+  }
+ },
+ "structure": {
+  "sparse_stats": {
+   "VQM3_full_A_M3_rowmajor.npz": {
+    "is_sparse": true,
+    "shape": [
+     30324,
+     4957
+    ],
+    "dtype": "float64",
+    "stored_nnz": 3489193,
+    "explicit_zeros": 0,
+    "true_nnz": 3489193,
+    "min_abs_nonzero": 1.401298464324817e-45,
+    "max_abs": 700.4113142361415
+   },
+   "VQ_T_4208_float.npz": {
+    "is_sparse": true,
+    "shape": [
+     4957,
+     4208
+    ],
+    "dtype": "float64",
+    "stored_nnz": 18745,
+    "explicit_zeros": 0,
+    "true_nnz": 18745,
+    "min_abs_nonzero": 0.125,
+    "max_abs": 48.0
+   },
+   "VQ_blocks_rowmajor.npz": {
+    "is_sparse": false
+   },
+   "VQ_exact_rational_Aineq44.npz": {
+    "is_sparse": true,
+    "shape": [
+     44,
+     4957
+    ],
+    "dtype": "int64",
+    "stored_nnz": 251,
+    "explicit_zeros": 0,
+    "true_nnz": 251,
+    "min_abs_nonzero": 1.0,
+    "max_abs": 49.0
+   },
+   "VQ_exact_rational_Aineq44_reduced4208_num.npz": {
+    "is_sparse": true,
+    "shape": [
+     44,
+     4208
+    ],
+    "dtype": "int64",
+    "stored_nnz": 202,
+    "explicit_zeros": 0,
+    "true_nnz": 202,
+    "min_abs_nonzero": 8.0,
+    "max_abs": 392.0
+   },
+   "VQ_exact_rational_E749.npz": {
+    "is_sparse": true,
+    "shape": [
+     749,
+     4957
+    ],
+    "dtype": "int64",
+    "stored_nnz": 12864,
+    "explicit_zeros": 0,
+    "true_nnz": 12864,
+    "min_abs_nonzero": 1.0,
+    "max_abs": 32.0
+   },
+   "VQ_exact_rational_E793.npz": {
+    "is_sparse": true,
+    "shape": [
+     793,
+     4957
+    ],
+    "dtype": "int64",
+    "stored_nnz": 16548,
+    "explicit_zeros": 0,
+    "true_nnz": 16548,
+    "min_abs_nonzero": 1.0,
+    "max_abs": 32.0
+   },
+   "VQ_exact_rational_T.npz": {
+    "is_sparse": false
+   },
+   "VQ_exact_rational_blocks_full4957.npz": {
+    "is_sparse": false
+   },
+   "VQ_exact_rational_blocks_reduced4208.npz": {
+    "is_sparse": false
+   },
+   "VQ_exact_rational_congruence_maps.npz": {
+    "is_sparse": false
+   },
+   "VQ_exact_rational_constants.npz": {
+    "is_sparse": false
+   },
+   "VQ_exact_rational_ineq_rhs_obj.npz": {
+    "is_sparse": false
+   },
+   "VQ_full_Aeq749.npz": {
+    "is_sparse": true,
+    "shape": [
+     749,
+     4957
+    ],
+    "dtype": "int64",
+    "stored_nnz": 12864,
+    "explicit_zeros": 0,
+    "true_nnz": 12864,
+    "min_abs_nonzero": 1.0,
+    "max_abs": 32.0
+   },
+   "VQ_full_Aeq793_all.npz": {
+    "is_sparse": true,
+    "shape": [
+     793,
+     4957
+    ],
+    "dtype": "int64",
+    "stored_nnz": 16548,
+    "explicit_zeros": 0,
+    "true_nnz": 16548,
+    "min_abs_nonzero": 1.0,
+    "max_abs": 32.0
+   },
+   "VQ_full_Aineq44.npz": {
+    "is_sparse": true,
+    "shape": [
+     44,
+     4957
+    ],
+    "dtype": "float64",
+    "stored_nnz": 251,
+    "explicit_zeros": 0,
+    "true_nnz": 251,
+    "min_abs_nonzero": 1.0,
+    "max_abs": 49.0
+   },
+   "VQ_full_Apsd_colmajor.npz": {
+    "is_sparse": true,
+    "shape": [
+     33048,
+     4957
+    ],
+    "dtype": "float64",
+    "stored_nnz": 3463538,
+    "explicit_zeros": 0,
+    "true_nnz": 3463538,
+    "min_abs_nonzero": 1.401298464324817e-45,
+    "max_abs": 700.4113159179688
+   },
+   "VQ_full_Apsd_rowmajor.npz": {
+    "is_sparse": true,
+    "shape": [
+     33048,
+     4957
+    ],
+    "dtype": "float64",
+    "stored_nnz": 3463538,
+    "explicit_zeros": 0,
+    "true_nnz": 3463538,
+    "min_abs_nonzero": 1.401298464324817e-45,
+    "max_abs": 700.4113159179688
+   },
+   "VQ_red4208_Aineq44.npz": {
+    "is_sparse": true,
+    "shape": [
+     44,
+     4208
+    ],
+    "dtype": "float64",
+    "stored_nnz": 202,
+    "explicit_zeros": 0,
+    "true_nnz": 202,
+    "min_abs_nonzero": 1.0,
+    "max_abs": 49.0
+   },
+   "VQ_red4208_Apsd_colmajor.npz": {
+    "is_sparse": true,
+    "shape": [
+     33048,
+     4208
+    ],
+    "dtype": "float64",
+    "stored_nnz": 6811320,
+    "explicit_zeros": 0,
+    "true_nnz": 6811320,
+    "min_abs_nonzero": 1.401298464324817e-45,
+    "max_abs": 1085.8843383789062
+   },
+   "VQ_red4208_Apsd_rowmajor.npz": {
+    "is_sparse": true,
+    "shape": [
+     33048,
+     4208
+    ],
+    "dtype": "float64",
+    "stored_nnz": 6811320,
+    "explicit_zeros": 0,
+    "true_nnz": 6811320,
+    "min_abs_nonzero": 1.401298464324817e-45,
+    "max_abs": 1085.8843383789062
+   }
+  },
+  "explicit_zero_total": 0,
+  "any_explicit_zeros": false,
+  "blocks": {
+   "n_blocks": 32,
+   "dims": [
+    42,
+    20,
+    12,
+    6,
+    24,
+    12,
+    24,
+    12,
+    48,
+    24,
+    50,
+    49,
+    84,
+    40,
+    24,
+    12,
+    48,
+    24,
+    48,
+    24,
+    96,
+    48,
+    84,
+    40,
+    24,
+    12,
+    48,
+    24,
+    48,
+    24,
+    96,
+    48
+   ],
+   "dims_match_labels_json": true,
+   "dims_match_manifest": true,
+   "old22_dims_match_prior": true,
+   "vq10_dims_equal_prior_K_master_dims": true,
+   "labels_count": 32,
+   "old22_labels_match_prior": true,
+   "vq10_labels_match_blocks_meta": true,
+   "labels_unique": true,
+   "row_counts_per_block_first_old": [
+    903,
+    210
+   ],
+   "sum_rows": 33048,
+   "old_rows": 19496,
+   "vq_rows": 13552,
+   "rows_match_expected": true,
+   "vq_blocks_meta_rows_sum": 13552,
+   "vq_blocks_meta_herm_max": 4.263256414560601e-14
+  },
+  "coefficients": {
+   "old_rows_equal_prior_A_psd": {
+    "nnz_diff": 0,
+    "max_abs": 0.0
+   },
+   "vq_rows_equal_negated_blocks_rowmajor": {
+    "nnz_diff": 0,
+    "max_abs": 0.0
+   },
+   "vq_row_nnz": 3194867,
+   "old_row_nnz": 268671,
+   "Aineq_equals_prior": {
+    "nnz_diff": 0,
+    "max_abs": 0.0
+   },
+   "b_ineq_equals_prior": true,
+   "q_equals_prior": true,
+   "bpsd_nonzero": [
+    3444
+   ],
+   "bpsd_values": [
+    1.0
+   ],
+   "bpsd_tail_all_zero": true,
+   "bpsd_equals_prior_plus_zeros": true,
+   "bineq_nonzero": [
+    1
+   ],
+   "bineq_values": [
+    1.0
+   ],
+   "q_nonzero": [
+    0
+   ],
+   "q_values": [
+    -1.0
+   ]
+  },
+  "permutation": {
+   "length": 33048,
+   "is_permutation": true,
+   "equals_independent_expected_rowmajor_to_colmajor": true,
+   "blockwise": true,
+   "colmajor_full_equals_rowmajor_permuted": {
+    "nnz_diff": 0,
+    "max_abs": 0.0
+   },
+   "colmajor_red_equals_rowmajor_permuted": {
+    "nnz_diff": 0,
+    "max_abs": 0.0
+   }
+  },
+  "equalities": {
+   "E793_shape": [
+    793,
+    4957
+   ],
+   "E793_nnz": 16548,
+   "E749_shape": [
+    749,
+    4957
+   ],
+   "E749_nnz": 12864,
+   "n_single_entry_rows": 555,
+   "rows_53_605_single_entry_ok": true,
+   "rows_53_605_cols_equal_reference_552_zero_cols": true,
+   "reference_zero_cols_source": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-p1-w16/outputs/blocker_audit.json",
+   "first53_equal_negative_prior_Aeq": {
+    "nnz_diff": 0,
+    "max_abs": 0.0
+   },
+   "keep_indices_len": 749,
+   "keep_sorted_unique_in_range": true,
+   "E749_equals_E793_keep": {
+    "nnz_diff": 0,
+    "max_abs": 0.0
+   },
+   "rank_E793_mod_p_1000003": 749,
+   "rank_E793_mod_p_998244353": 749,
+   "rank_E749_mod_p_1000003": 749,
+   "rank_Aeq749_exact_is_749": true,
+   "is_full_row_rank_749": true,
+   "sumrule_rows_605_792": {
+    "count": 188,
+    "nnz_min": 18,
+    "nnz_max": 335,
+    "support_min_col": 392,
+    "support_max_col": 4956
+   }
+  },
+  "T_parameterization": {
+   "shape": [
+    4957,
+    4208
+   ],
+   "nnz": 18745,
+   "data_zeros": 0,
+   "rank_mod_p_1000003": 4208,
+   "E793_T_nnz": 0,
+   "E793_T_maxabs": 0.0,
+   "E793_T_exact_zero": true,
+   "matches_round1_w04_exact_parameterization": {
+    "nnz_diff": 0,
+    "max_abs": 0.0
+   },
+   "free_cols": 4208,
+   "pivot_cols": 749,
+   "free_rows_identity": true,
+   "E793_integer_den8_product_exact_zero": true
+  },
+  "inequalities": {
+   "shape": [
+    44,
+    4957
+   ],
+   "nnz": 251,
+   "rank_mod_p_1000003": 21,
+   "rank_mod_p_998244353": 21,
+   "rank_is_21": true
+  },
+  "reduced": {
+   "red_rowmajor_equals_full_T": {
+    "nnz_diff": 0,
+    "max_abs": 0.0
+   },
+   "red_colmajor_equals_fullcol_T": {
+    "nnz_diff": 0,
+    "max_abs": 0.0
+   },
+   "red_ineq_equals_full_ineq_T": {
+    "nnz_diff": 0,
+    "max_abs": 0.0
+   },
+   "qred_equals_TT_q_maxabs": 0.0,
+   "qred_nnz": 1,
+   "qred_nonzero": [
+    0
+   ],
+   "qred_values": [
+    -1.0
+   ],
+   "red_bpsd_equals_full": true,
+   "red_bineq_equals_full": true
+  }
+ },
+ "kv_rebuild_and_tests": {
+  "independent_rebuild": {
+   "method": "full 1080x1080 K_V(x) rebuilt from prior w06 orbit data + interface message-counting formulas for T_V/E_V; compared spectrum with exported 10 VQ blocks (+copies) on SCS candidate and 2 random x.",
+   "copies_per_block": [
+    1,
+    9,
+    1,
+    9,
+    1,
+    9,
+    1,
+    9,
+    2,
+    18
+   ],
+   "trials": [
+    {
+     "tag": "round1_scs_candidate",
+     "full_dim": 1080,
+     "hermiticity_HH": 0.0,
+     "hermiticity_AA": 0.0,
+     "hermiticity_K": 0.0,
+     "full_min_eig": -0.042622297477293514,
+     "full_max_eig": 2.6737433987330474,
+     "exported_vq_block_min_eigs": {
+      "VQ:A1_triv": -0.042622297525739775,
+      "VQ:A1_std": 0.007414197250899232,
+      "VQ:A2_triv": -0.009240043531082003,
+      "VQ:A2_std": 0.002806984529018634,
+      "VQ:B1_triv": -0.0008944199722809908,
+      "VQ:B1_std": 0.006530236992704808,
+      "VQ:B2_triv": -0.000978097511457296,
+      "VQ:B2_std": 0.0018953667500407163,
+      "VQ:E_triv": -0.0011953472861845412,
+      "VQ:E_std": 0.00416389628211415
+     },
+     "union_len": 2160,
+     "expected_len": 2160,
+     "spectrum_max_abs_diff_full_vs_exported_blocks": 8.634117421024712e-09,
+     "spectrum_rel_diff": 3.2292243994378765e-09
+    },
+    {
+     "tag": "random_trial_1",
+     "full_dim": 1080,
+     "hermiticity_HH": 0.0,
+     "hermiticity_AA": 0.0,
+     "hermiticity_K": 0.0,
+     "full_min_eig": -6450.628855346577,
+     "full_max_eig": 6059.06453917918,
+     "exported_vq_block_min_eigs": {
+      "VQ:A1_triv": -6450.628808621459,
+      "VQ:A1_std": -339.97649679184593,
+      "VQ:A2_triv": -1197.6532932016964,
+      "VQ:A2_std": -143.90909322996882,
+      "VQ:B1_triv": -1590.1460145376568,
+      "VQ:B1_std": -238.73693512008492,
+      "VQ:B2_triv": -2204.3877634250516,
+      "VQ:B2_std": -276.2904888959574,
+      "VQ:E_triv": -1958.6508647556002,
+      "VQ:E_std": -290.679615210487
+     },
+     "union_len": 2160,
+     "expected_len": 2160,
+     "spectrum_max_abs_diff_full_vs_exported_blocks": 4.672513296100078e-05,
+     "spectrum_rel_diff": 7.243500441398492e-09
+    },
+    {
+     "tag": "random_trial_2",
+     "full_dim": 1080,
+     "hermiticity_HH": 0.0,
+     "hermiticity_AA": 0.0,
+     "hermiticity_K": 0.0,
+     "full_min_eig": -8677.659831843563,
+     "full_max_eig": 8079.991985909398,
+     "exported_vq_block_min_eigs": {
+      "VQ:A1_triv": -8677.659781812808,
+      "VQ:A1_std": -342.5985269909825,
+      "VQ:A2_triv": -1113.1184237125472,
+      "VQ:A2_std": -189.9602806365553,
+      "VQ:B1_triv": -1522.0064041074697,
+      "VQ:B1_std": -248.05394346247883,
+      "VQ:B2_triv": -1931.9908767366594,
+      "VQ:B2_std": -343.4466626786926,
+      "VQ:E_triv": -1953.246541456888,
+      "VQ:E_std": -284.75785747097586
+     },
+     "union_len": 2160,
+     "expected_len": 2160,
+     "spectrum_max_abs_diff_full_vs_exported_blocks": 5.003075966669712e-05,
+     "spectrum_rel_diff": 5.765466800519665e-09
+    }
+   ]
+  },
+  "scs_candidate_test": {
+   "p": 0.020405447160986193,
+   "full_KV_min_eig": -0.042622297477293514,
+   "exported_vq_min_eig": -0.042622297525739775,
+   "expected_violation_about_minus_0.04262": true,
+   "interface_claim_min_eig": -0.042622297525739636,
+   "match_with_interface": true,
+   "blocks_with_negative_min_eig": [
+    "VQ:A1_triv",
+    "VQ:A2_triv",
+    "VQ:B1_triv",
+    "VQ:B2_triv",
+    "VQ:E_triv"
+   ],
+   "verdict": "VIOLATED as expected: K_V(x_SCS) is NOT PSD (min eig ~ -0.04262), so the SCS pseudo-moment of the old K-lift is cut off by the valid K_V constraint."
+  },
+  "explicit_protocol_tests": {
+   "test_A_selfadjoint_operator_Gram": {
+    "description": "d=2, m=11, N=49 random PSD A_i^u with normalized completeness sum_u A_i^u = H = I/d; NO graph orthogonality imposed (tests the Gram identity alone).",
+    "completeness_max_abs_err": 4.996005018366819e-16,
+    "Gram_dim": 1080,
+    "Gram_hermiticity_err": 0.0,
+    "Gram_min_eig": -2.4523684485593585e-16,
+    "Gram_max_eig": 0.47716418051256215,
+    "Gram_equals_moment_formula_L_max_diff": 4.558043107853e-18,
+    "psd_pass": true
+   },
+   "test_B_explicit_valid_classical_Hales_m10": {
+    "description": "explicit valid CLMW protocol for C7xC7 at m=10 (Hales independent set): d=1, H=1, A_i^{u_i}=1 on the 10 independent vertices; K_V Gram over W (dim 1+10*49=491) -> 982x982.",
+    "independent_set_recomputed": true,
+    "completeness_ok": false,
+    "cross_orthogonality_ok": true,
+    "K_V_dim": 1964,
+    "K_V_min_eig": 0.0,
+    "K_V_max_eig": 1.0,
+    "K_V_psd_pass": true,
+    "caveat": "m=10 protocol; the exported model is m=11. No explicit valid m=11 protocol is known (its existence would prove alpha*(C7xC7)>=11, the open question); hence exported m=11 blocks cannot be protocol-tested at m=11 without a new quantum construction."
+   },
+   "test_C_exported_blocks_at_x0": {
+    "description": "x=0 is a feasible point of the exported homogeneous SDP (A eq/ineq zero, all blocks B(0)=0 or constant PSD); evaluated exported 10 VQ blocks at x=0.",
+    "min_eigs": {
+     "VQ:A1_triv": 0.0,
+     "VQ:A1_std": 0.0,
+     "VQ:A2_triv": 0.0,
+     "VQ:A2_std": 0.0,
+     "VQ:B1_triv": 0.0,
+     "VQ:B1_std": 0.0,
+     "VQ:B2_triv": 0.0,
+     "VQ:B2_std": 0.0,
+     "VQ:E_triv": 0.0,
+     "VQ:E_std": 0.0
+    },
+    "all_psd": true
+   }
+  }
+ },
+ "receipts_and_hygiene": {
+  "receipts_count": 15,
+  "receipts": [
+   {
+    "file": "agents/qd-p1-w17/outputs/scs_vq_farkas_1e-3.json",
+    "solver": "SCS",
+    "status": "solved",
+    "class": "decisive",
+    "diagnostic_only": true,
+    "pobj": 5.172950416097042e-07,
+    "dobj": -3.01671866255913e-07
+   },
+   {
+    "file": "agents/qd-p1-w17/outputs/scs_vq_elastic_1e-3.json",
+    "solver": "SCS",
+    "status": "solved (inaccurate - reached time_limit_secs)",
+    "class": "decisive",
+    "diagnostic_only": true,
+    "pobj": -2.4023121392344866e-06,
+    "dobj": -9.887419986049431e-08
+   },
+   {
+    "file": "agents/qd-p1-w17/outputs/scs_vq_elastic_cap.json",
+    "solver": "SCS",
+    "status": "solved (inaccurate - reached time_limit_secs)",
+    "class": "decisive",
+    "diagnostic_only": true,
+    "pobj": -2.8567393803628217e-06,
+    "dobj": -4.580882897075534e-06
+   },
+   {
+    "file": "agents/qd-p1-w17/outputs/scs_vq_feas_p_1e-3.json",
+    "solver": "SCS",
+    "status": "solved",
+    "class": "decisive",
+    "diagnostic_only": true,
+    "pobj": 0.0,
+    "dobj": -5.503282540838705e-13,
+    "primal_p": 0.0009999999999801045,
+    "primal_min_psd_eig": -2.6463230941610003e-07,
+    "primal_ineq_viol_max": 3.1084566105781184e-09
+   },
+   {
+    "file": "agents/qd-p1-w17/outputs/scs_vq_feas_p_cap.json",
+    "solver": "SCS",
+    "status": "solved (inaccurate - reached time_limit_secs)",
+    "class": "decisive",
+    "diagnostic_only": true,
+    "pobj": 0.0,
+    "dobj": -2.1466548188937815e-06,
+    "primal_p": 0.02040816139143646,
+    "primal_min_psd_eig": -0.00040539679962239416,
+    "primal_ineq_viol_max": 0.0
+   },
+   {
+    "file": "agents/qd-p1-w17/outputs/scs_vq_farkas_cap.json",
+    "solver": "SCS",
+    "status": "solved (inaccurate - reached time_limit_secs)",
+    "class": "decisive",
+    "diagnostic_only": true,
+    "pobj": 0.001422628308798544,
+    "dobj": 0.000246937787840257
+   },
+   {
+    "file": "agents/qd-p1-w17/outputs/scs_vq_maxp150.json",
+    "solver": "SCS",
+    "status": "solved (inaccurate - reached time_limit_secs)",
+    "class": "decisive",
+    "diagnostic_only": true,
+    "pobj": -0.020415560181845774,
+    "dobj": -0.02037951397997593,
+    "primal_p": 0.020415560181845777,
+    "primal_min_psd_eig": -0.00018221763021395292,
+    "primal_ineq_viol_max": 0.00036244891044301397
+   },
+   {
+    "file": "agents/qd-pod1/outputs/scs_corrF1.json",
+    "solver": "SCS",
+    "status": "solved (inaccurate - reached time_limit_secs)",
+    "class": "decisive",
+    "diagnostic_only": true,
+    "p": 0.020407402617231993,
+    "pobj": -0.020407402617231993,
+    "dobj": -0.020407391963149463,
+    "min_psd_eig": -6.718876807531527e-05,
+    "ineq_viol": 5.28684544713347e-09
+   },
+   {
+    "file": "agents/qd-pod1/outputs/WITHDRAWN_prerratum/scs_longF1.json",
+    "solver": "SCS",
+    "status": "solved (inaccurate - reached time_limit_secs)",
+    "class": "decisive",
+    "diagnostic_only": true,
+    "p": 0.00018460658523770224,
+    "pobj": -0.0001846065852377022,
+    "dobj": -9.23110917804814e-05,
+    "min_psd_eig": -1.503460231343662e-05,
+    "ineq_viol": 2.0004024651551427e-08
+   },
+   {
+    "file": "agents/qd-pod1/outputs/WITHDRAWN_prerratum/scs_long1.json",
+    "solver": "SCS",
+    "status": "solved (inaccurate - reached time_limit_secs)",
+    "class": "decisive",
+    "diagnostic_only": true,
+    "p": 0.00038880050942592404,
+    "pobj": -0.00038880050942592393,
+    "dobj": -0.00019447217710596366,
+    "min_psd_eig": -0.00014440403270868564,
+    "ineq_viol": 7.29881334622448e-08
+   },
+   {
+    "file": "agents/qd-p1-w08/outputs/bench_vq_triv_maxp.json",
+    "solver": "CLARABEL 0.11.1",
+    "status": "NumericalError",
+    "class": "nondecisive",
+    "diagnostic_only": false
+   },
+   {
+    "file": "agents/qd-p1-w08/outputs/bench_full_maxp_nochordal.json",
+    "solver": "CLARABEL 0.11.1",
+    "status": "NumericalError",
+    "class": "nondecisive",
+    "diagnostic_only": false
+   },
+   {
+    "file": "agents/qd-p1-w07/outputs/maxp_red_long_receipt.json",
+    "solver": "SCS",
+    "status": "solved (inaccurate - reached time_limit_secs)",
+    "class": "decisive",
+    "diagnostic_only": true,
+    "p": 0.020406522735677807,
+    "min_psd_eig": -6.237811454471785e-05
+   },
+   {
+    "file": "agents/qd-p1-w07/outputs/smoke_maxp_receipt.json",
+    "solver": "SCS",
+    "status": "solved (inaccurate - reached max_iters)",
+    "class": "decisive",
+    "diagnostic_only": true,
+    "p": 0.028288845572090122,
+    "min_psd_eig": -0.03465481437807718
+   },
+   {
+    "file": "agents/qd-p1-w07/outputs/homog_red_long_receipt.json",
+    "solver": "SCS",
+    "status": "solved (inaccurate - reached time_limit_secs)",
+    "class": "decisive",
+    "diagnostic_only": true,
+    "p": 1.0000000247114167,
+    "min_psd_eig": -0.005702383528927992
+   }
+  ],
+  "manifests": [
+   {
+    "file": "agents/qd-p1-w10/outputs/vq_exact_package/rational_farkas_manifest.json",
+    "manifest_kind": "rational_farkas",
+    "claim_type": "diagnostic"
+   },
+   {
+    "file": "agents/qd-p1-w13/outputs/pod6_toy_fixture/toy_formB_manifest.json",
+    "manifest_kind": "rational_farkas",
+    "claim_type": "feasibility_certificate"
+   },
+   {
+    "file": "agents/qd-p1-w13/outputs/pod6_toy_fixture/toy_formA_manifest.json",
+    "manifest_kind": "rational_farkas",
+    "claim_type": "exclusion_certificate"
+   },
+   {
+    "file": "agents/qd-p1-w06/outputs/selftest_vq_like/bad_yeq.manifest.json",
+    "manifest_kind": "rational_farkas",
+    "claim_type": "feasibility_certificate"
+   },
+   {
+    "file": "agents/qd-p1-w06/outputs/selftest_vq_like/primal_toy.manifest.json",
+    "manifest_kind": "rational_farkas",
+    "claim_type": "exclusion_certificate"
+   },
+   {
+    "file": "agents/qd-p1-w06/outputs/selftest_vq_like/dual_toy.manifest.json",
+    "manifest_kind": "rational_farkas",
+    "claim_type": "feasibility_certificate"
+   },
+   {
+    "file": "agents/qd-p1-w06/outputs/selftest_vq_like/bad_psd.manifest.json",
+    "manifest_kind": "rational_farkas",
+    "claim_type": "feasibility_certificate"
+   }
+  ],
+  "manifests_count": 7,
+  "accepted_upper_manifest_count": 0,
+  "stale_pre_erratum_hash_hits": [
+   {
+    "file": "ROUND2_REPORT.json",
+    "old_hash_prefix": "d31132f791d3"
+   },
+   {
+    "file": "ROUND2_REPORT.json",
+    "old_hash_prefix": "e856cdd38446"
+   },
+   {
+    "file": "ROUND2_REPORT.json",
+    "old_hash_prefix": "ff7e1246e4cb"
+   },
+   {
+    "file": "agents/qd-pod1/submission.json",
+    "old_hash_prefix": "d31132f791d3"
+   },
+   {
+    "file": "agents/qd-pod1/submission.json",
+    "old_hash_prefix": "e856cdd38446"
+   },
+   {
+    "file": "agents/qd-pod1/submission.json",
+    "old_hash_prefix": "ff7e1246e4cb"
+   },
+   {
+    "file": "agents/qd-pod1/scripts/assemble_round2_report.py",
+    "old_hash_prefix": "d31132f791d3"
+   },
+   {
+    "file": "agents/qd-pod1/scripts/assemble_round2_report.py",
+    "old_hash_prefix": "e856cdd38446"
+   },
+   {
+    "file": "agents/qd-pod1/scripts/assemble_round2_report.py",
+    "old_hash_prefix": "ff7e1246e4cb"
+   },
+   {
+    "file": "agents/qd-p1-w23/scripts/audit_vq_model.py",
+    "old_hash_prefix": "d31132f791d3"
+   },
+   {
+    "file": "agents/qd-p1-w23/scripts/audit_vq_model.py",
+    "old_hash_prefix": "e856cdd38446"
+   },
+   {
+    "file": "agents/qd-p1-w23/scripts/audit_vq_model.py",
+    "old_hash_prefix": "df0cd59a371c"
+   },
+   {
+    "file": "agents/qd-p1-w23/scripts/audit_vq_model.py",
+    "old_hash_prefix": "ff7e1246e4cb"
+   }
+  ],
+  "stale_hit_count": 13,
+  "stale_hits_in_scripts_scan_tools": 7,
+  "stale_hits_in_outputs_receipts": 6,
+  "overclaim_hits": [],
+  "overclaim_count": 0,
+  "hygiene": {
+   "total_files": 412,
+   "total_bytes": 97344834,
+   "file_counts": {
+    "ROSTER.md": 1,
+    "VQ_MODEL_INTERFACE.md": 1,
+    "ROSTER.json": 1,
+    "ROUND2_REPORT.md": 1,
+    "ROUND2_REPORT.json": 1,
+    "qd-p1-w21": 21,
+    "qd-p1-w19": 16,
+    "qd-p1-w10": 13,
+    "qd-p1-w17": 35,
+    "qd-p1-w16": 6,
+    "qd-p1-w11": 4,
+    "qd-p1-w18": 7,
+    "qd-p1-w20": 14,
+    "qd-p1-w02": 6,
+    "qd-p1-w05": 11,
+    "qd-p1-w04": 29,
+    "qd-p1-w03": 20,
+    "qd-pod1": 20,
+    "qd-p1-w22": 11,
+    "qd-p1-w14": 26,
+    "qd-p1-w13": 11,
+    "qd-p1-w12": 20,
+    "qd-p1-w15": 8,
+    "qd-p1-w23": 16,
+    "qd-p1-w06": 20,
+    "qd-p1-w01": 8,
+    "qd-p1-w08": 20,
+    "qd-p1-w09": 9,
+    "qd-p1-w07": 14,
+    "model": 42
+   },
+   "pycache_dirs": [],
+   "pyc_files": [],
+   "binary_magic_files": [],
+   "archives": [],
+   "protected_paths": {
+    "ShannonC7": {
+     "exists": true,
+     "count_newer_than_round2_interface": 0,
+     "samples": [],
+     "max_mtime": 1797283010.4595764
+    },
+    "papers": {
+     "exists": true,
+     "count_newer_than_round2_interface": 0,
+     "samples": [],
+     "max_mtime": 1797570887.6949437
+    },
+    "RESULTS.md": {
+     "exists": true,
+     "count_newer_than_round2_interface": 0,
+     "samples": [],
+     "max_mtime": 1797570887.6755776
+    },
+    "research/02_discovery_stages": {
+     "exists": true,
+     "count_newer_than_round2_interface": 0,
+     "samples": [],
+     "max_mtime": 1797828318.289052
+    },
+    "research/05_exact_theta_stages": {
+     "exists": true,
+     "count_newer_than_round2_interface": 0,
+     "samples": [],
+     "max_mtime": 1797828318.289697
+    },
+    "old_tournament_2026-12-20": {
+     "exists": true,
+     "count_newer_than_round2_interface": 0,
+     "samples": [],
+     "max_mtime": 1797841124.547899
+    },
+    "prior_campaign_2026-12-21": {
+     "exists": true,
+     "count_newer_than_round2_interface": 0,
+     "samples": [],
+     "max_mtime": 1797827523.8626504
+    },
+    "round1_pod1_dir": {
+     "exists": true,
+     "count_newer_than_round2_interface": 0,
+     "samples": [],
+     "max_mtime": 1797867825.7283738
+    }
+   },
+   "T0_interface_mtime": 1797872672.5272608,
+   "kill_list_hits": [],
+   "kill_list_scan_tool_definition_hits": 4
+  },
+  "stale_hits_in_documentation_or_scan_tools": 13,
+  "stale_hits_in_valid_receipts": 0
+ },
+ "run_elapsed_s": 51.012049198150635
+}

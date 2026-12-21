@@ -1,0 +1,82 @@
+{
+ "agent": "qd-p4-w20",
+ "pod": "pod4_vq_certification",
+ "round": 2,
+ "task": "task-44",
+ "assignment": "Model-validity cross-review with qd-pod2 perspective: independently check whether V_Q Gram localizer constraints are valid consequences for the C7^2 entanglement-assisted alpha* bound (operator inequalities, normalization, positivity); identify semantic overclaims/gaps; document exact conditions; record export sign erratum.",
+ "status": "complete",
+ "verdict": "INTENDED K_V>=0 IS VALID; initial export sign was invalid and is corrected in republished model. No certificate/infeasibility claim by this seat.",
+ "claim": "K_V=[[L_H2,L_HV_Q],[L_VQ H,L_VQ^2]] is the Hilbert-Schmidt Gram matrix of {H w, V_Q w} for w in W=span{1} union {A_jx}; hence K_V>=0 is a necessary PSD consequence of the CLMW protocol axioms. Validity requires only H,V_Q self-adjoint and tau positive tracial; it does NOT require V_Q<=H or commutation. Initial 16:11:21Z export stored VQ rows A=+R instead of -R (with b=0 and Ax+s=b, s in PSD cone), enforcing K_V<=0 (invalid). Republished 16:23:35Z export (manifest sha256 ab7f1a54...) verified A_last=-R.",
+ "key_numbers": {
+  "W_dim_m11": 540,
+  "KV_full_complex_dim": 1080,
+  "vq_blocks": 10,
+  "vq_realified_dims": [
+   84,
+   40,
+   24,
+   12,
+   48,
+   24,
+   48,
+   24,
+   96,
+   48
+  ],
+  "vq_rows_total": 13552,
+  "psd_blocks_total": 32,
+  "H0_dim_reconstruction": 1080,
+  "counterexample_m2_d2": {
+   "TrV": "3/2",
+   "TrH": "2",
+   "R_Q_det": "-3/16",
+   "L_RQ_negative_quadratic_value": "-3/20",
+   "KV_rank_exact": 4,
+   "R_Q_squared_psd": true,
+   "L_RQ2_equals_compression_of_KV": true,
+   "V_sq_equals_sum_B_sq": true
+  },
+  "corrected_fullA_last_rows_plus_unsigned_R_nnz": 0,
+  "initial_wrong_sign_plus_unsigned_R_nnz": 0,
+  "round1_scs_candidate_KV_union_min_eig": -0.042622297525739636,
+  "manifest_sha256": "ab7f1a54f797dcd96af02f43ed2bf7fe09cd1e85b15e454edf5022014ebe7b8a"
+ },
+ "exact_conditions": [
+  "B_i(Q0)=sum_{u in Q0} A_i^u (=A_i(Q0)), V_Q=sum_i B_i(Q0); NOT B_i=H-A_i(Q0) (naming differs from old w06 DEFINITIONS.md).",
+  "H and V_Q self-adjoint; tau normalized positive tracial state; W any word space.",
+  "V_Q^2=sum_i B_i(Q0)^2 uses B_i B_j=0 for i!=j, valid because Q0 is a clique (all pairs u,v in Q0 confusable including u=v).",
+  "No V_Q<=H, no R_Q>=0, no [H,V_Q]=0 needed for K_V>=0.",
+  "Tr V_Q<=Tr H is valid (orthogonal ranges, B_i<=H), but L_{R_Q} with R_Q=H-V_Q is NOT valid; L_{R_Q^2}=[I,-I]K_V[I;-I]^T is valid and redundant.",
+  "VQ conic rows must be A=-R with b=0 so slack s=b-Ax=+R x=svec(K_V)>=0; A=+R enforces K_V<=0 and is invalid."
+ ],
+ "semantic_findings": [
+  "Export sign erratum: initial 16:11:21Z model had VQ PSD rows A=+R (invalid reversed cone); corrected 16:23:35Z model has A=-R (verified nnz=0 for A_last+Rstack). VQ_blocks_rowmajor.npz remains unsigned R coefficient blocks.",
+  "Naming ambiguity: old DEFINITIONS.md B_i=H-A_i(Q) vs Round-2 VQ interface B_i(Q0)=sum A_i^u; VQ uses the sum convention.",
+  "Not-implied-by-ten-K_i: proved for the naive sum (m L_H2 weaker); full old K-lift non-implication is numerically supported (K0~0, KV min eig -0.0426) not algebraically proved in interface.",
+  "p=tau(A_i^u)=1/(49d) holds for genuine protocols only after Aut(C7^2)xS_m averaging; protocol axioms alone give sum_u tau(A_i^u)=tau(H)=1/d.",
+  "Schur-complement m-times stronger wording needs L_H2 positive definite/pseudoinverse; K_V>=0 itself is exact.",
+  "K_V is necessary only; no infeasibility/certificate follows from PSDness; initial-export diagnostics must be recomputed under corrected sign.",
+  "Exported blocks are float32/float64 images of algebraic coefficients; exact rational basis needed for certificate (acknowledged in interface section 6)."
+ ],
+ "scripts": [
+  "model_validity_review.py"
+ ],
+ "outputs": [
+  "model_validity_review.out",
+  "model_validity_review.err",
+  "outputs/model_validity_checks.json"
+ ],
+ "evidence_files": [
+  "README.md",
+  "submission.json",
+  "model_validity_review.py",
+  "model_validity_review.out",
+  "model_validity_review.err",
+  "outputs/model_validity_checks.json"
+ ],
+ "limitations": [
+  "No independent exact Farkas/dual or primal certificate; no m=11 decision.",
+  "Exact checks are operator-algebra and structural; block-entry numerical reconstruction is covered by peer seats w02/w03.",
+  "Current export may be revised by Pod1; hashes recorded for 16:23:35Z manifest ab7f1a54..."
+ ]
+}

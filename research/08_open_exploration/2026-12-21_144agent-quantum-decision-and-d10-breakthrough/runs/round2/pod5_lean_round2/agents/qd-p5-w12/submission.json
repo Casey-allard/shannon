@@ -1,0 +1,299 @@
+{
+  "round": 2,
+  "agent": "qd-p5-w12",
+  "pod": "pod5_lean_round2",
+  "task": "Priority B: extend/instantiate Round-1 cyclic-boundary/bucket-pair coverage for d=10 M=134753 auditing; keep new-record warp coverage ready",
+  "claim": "Round-2 standalone Lean extension: dimension-generic coordinate/warp coverage in cycBucketPairs, d=10 prefix-bucket at-least-one and exact-once coverage for any prefix length k<=10 (named k=1,3,5 instantiations), nine first-half fiber rectangle numeric profile with weight 134753 and threshold shortfall 340, and concrete d=10 wrap sanity examples. Also exact Python structural audit of the nine first-half fiber rectangles of witness M=134753 (sha256 661c3bf2...1e94): union equals witness, all factor sets independent, all 36 rectangle pairs cross-free.",
+  "status": "proved (Lean library + numeric profile; Python exact fiber audit); full Lean kernel certificate of M=134753 not claimed in this seat",
+  "files": [
+    "qd-p5-w12.lean",
+    "compile.log",
+    "axioms.log",
+    "exit_code.txt",
+    "lean_manifest.json",
+    "verifier_result.json",
+    "verifier_stdout.txt",
+    "make_manifest.py",
+    "audit_fibers_9rect.py",
+    "fiber9_audit.log",
+    "fiber9_audit.json",
+    "fiber9_data.json",
+    "README.md",
+    "submission.json"
+  ],
+  "scripts": [
+    "make_manifest.py",
+    "audit_fibers_9rect.py"
+  ],
+  "outputs": [
+    "compile.log",
+    "axioms.log",
+    "exit_code.txt",
+    "lean_manifest.json",
+    "verifier_result.json",
+    "verifier_stdout.txt",
+    "fiber9_audit.log",
+    "fiber9_audit.json",
+    "fiber9_data.json"
+  ],
+  "lean": {
+    "version": "4.32.2",
+    "exit_code": 0,
+    "exported_declarations_printed": 114,
+    "manifest_theorem_declarations": 92,
+    "axioms_union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "axiom_distribution_all_printed": {
+      "()": 56,
+      "('Classical.choice', 'Quot.sound', 'propext')": 4,
+      "('Quot.sound', 'propext')": 17,
+      "('propext',)": 37
+    },
+    "axioms_union_manifest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "new_theorems": [
+    {
+      "name": "Pod5.conflict_coord_bucketPair_exactly_one",
+      "statement": "forall {d : Nat} {p q : Point d}, Conflict p q -> forall i : Fin d, canonPair (p i) (q i) in cycBucketPairs /\\ forall x y, (x,y) in cycBucketPairs -> ((x = p i /\\ y = q i) \\/ (x = q i /\\ y = p i)) -> (x,y) = canonPair (p i) (q i)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.wrap_coord_canonPair",
+      "statement": "forall {a b : Fin 7}, (a.val = 0 /\\ b.val = 6) \\/ (a.val = 6 /\\ b.val = 0) -> canonPair a b = (0,6) /\\ (0,6) in cycBucketPairs",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.conflict_coord_wrap_mem",
+      "statement": "forall {d : Nat} {p q : Point d}, Conflict p q -> forall i : Fin d, ((p i).val = 0 /\\ (q i).val = 6) \\/ ((p i).val = 6 /\\ (q i).val = 0) -> cyc (p i) (q i) < 2 /\\ canonPair (p i) (q i) = (0,6) /\\ (0,6) in cycBucketPairs",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.conflict_coord_canonPair_mem",
+      "statement": "forall {d : Nat} {p q : Point d}, Conflict p q -> forall i : Fin d, canonPair (p i) (q i) in cycBucketPairs",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.fiber9Profile_length",
+      "statement": "fiber9Profile.length = 9",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.fiber9Profile_weight",
+      "statement": "totalPairWeight fiber9Profile = 134753",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.fiber9Profile_below_d10_threshold",
+      "statement": "totalPairWeight fiber9Profile < 135093",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.fiber9Profile_shortfall",
+      "statement": "135093 - totalPairWeight fiber9Profile = 340",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.d10_conflict_bucket_candidate_mem",
+      "statement": "forall (k : Nat), k <= 10 -> forall {ks : List (Key k)} {p q : Point 10}, prefKey hk p in ks -> prefKey hk q in ks -> Conflict p q -> (prefKey hk p, prefKey hk q) in candidateBucketPairs ks \\/ (prefKey hk q, prefKey hk p) in candidateBucketPairs ks",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.d10_conflict_bucket_candidate_exactly_one",
+      "statement": "forall (k : Nat), k <= 10 -> forall {ks : List (Key k)}, ks.Nodup -> forall {p q : Point 10}, prefKey hk p in ks -> prefKey hk q in ks -> Conflict p q -> exactly-once canonical bucket-pair coverage in Z7^10 prefix length k",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.d10_conflict_bucket_k1_mem",
+      "statement": "prefix length 1 (single-coordinate buckets including wrap) at-least-one candidate coverage in Z7^10",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.d10_conflict_bucket_k3_mem",
+      "statement": "prefix length 3 at-least-one candidate coverage in Z7^10",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.d10_fiber5_conflict_prefix_close",
+      "statement": "Conflict p q -> keyClose (prefKey hk5 p) (prefKey hk5 q) for p q : Point 10",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.d10_fiber5_conflict_candidate_mem",
+      "statement": "prefix length 5 (first-half fiber) at-least-one candidate coverage in Z7^10",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.d10_fiber5_conflict_coord_lt_two",
+      "statement": "for p q : Point 10, Conflict p q -> forall i : Fin 5, cyc ((prefKey hk5 p) i) ((prefKey hk5 q) i) < 2",
+      "axioms": []
+    }
+  ],
+  "fiber9_audit": {
+    "witness_sha256": "661c3bf2aa8f9778f7ba12f23062024c9a1447252c9565c0ab3e25d5d1921e94",
+    "d": 10,
+    "M": 134753,
+    "prefix_length": 5,
+    "distinct_fiber_sets": 9,
+    "classes": [
+      {
+        "class_id": 0,
+        "X_size": 32,
+        "F_size": 367,
+        "product": 11744,
+        "X_independent": true,
+        "F_independent": true
+      },
+      {
+        "class_id": 1,
+        "X_size": 327,
+        "F_size": 359,
+        "product": 117393,
+        "X_independent": true,
+        "F_independent": true
+      },
+      {
+        "class_id": 2,
+        "X_size": 3,
+        "F_size": 348,
+        "product": 1044,
+        "X_independent": true,
+        "F_independent": true
+      },
+      {
+        "class_id": 3,
+        "X_size": 5,
+        "F_size": 341,
+        "product": 1705,
+        "X_independent": true,
+        "F_independent": true
+      },
+      {
+        "class_id": 4,
+        "X_size": 5,
+        "F_size": 26,
+        "product": 130,
+        "X_independent": true,
+        "F_independent": true
+      },
+      {
+        "class_id": 5,
+        "X_size": 3,
+        "F_size": 19,
+        "product": 57,
+        "X_independent": true,
+        "F_independent": true
+      },
+      {
+        "class_id": 6,
+        "X_size": 290,
+        "F_size": 8,
+        "product": 2320,
+        "X_independent": true,
+        "F_independent": true
+      },
+      {
+        "class_id": 7,
+        "X_size": 26,
+        "F_size": 8,
+        "product": 208,
+        "X_independent": true,
+        "F_independent": true
+      },
+      {
+        "class_id": 8,
+        "X_size": 19,
+        "F_size": 8,
+        "product": 152,
+        "X_independent": true,
+        "F_independent": true
+      }
+    ],
+    "weight_sum": 134753,
+    "union_equals_witness_exactly": true,
+    "all_pairs_separated": true,
+    "separated_by_X_only": 26,
+    "separated_by_F_only": 10,
+    "beats_d10_baseline_threshold": false,
+    "d10_threshold": 135093,
+    "shortfall": 340,
+    "scope": "exact Python structural audit only; not a Lean kernel certificate of M=134753"
+  },
+  "verifier": {
+    "tool": "checks/verify_lower_and_quantum.py",
+    "version": "1.1.0",
+    "manifest": "runs/round2/pod5_lean_round2/agents/qd-p5-w12/lean_manifest.json",
+    "ok": true,
+    "status": "verified",
+    "summary": {
+      "checked": 1,
+      "passed": 1,
+      "failed": 0,
+      "accepted_as_certificate": 1
+    },
+    "checks_total": 388,
+    "checks_failed": 0
+  },
+  "strict_verifier": {
+    "tool": "verify_lower_and_quantum.py",
+    "version": "1.1.0",
+    "ok": true,
+    "status": "verified",
+    "claim_id": "pod5r2-qd-p5-w12",
+    "summary": {
+      "checked": 1,
+      "passed": 1,
+      "failed": 0,
+      "accepted_as_certificate": 1
+    },
+    "checks_total": 388,
+    "checks_failed": 0
+  },
+  "sha256": {
+    "qd-p5-w12.lean": "5edd2ad617d442a111db702818dd9dd53824942be81f4f1c19fdfd6bc03dc4fc",
+    "compile.log": "509dfd6954df24fde66457f1edf48b395654b7ef0511d6e6d5c2b3f45db0b32e",
+    "axioms.log": "509dfd6954df24fde66457f1edf48b395654b7ef0511d6e6d5c2b3f45db0b32e",
+    "exit_code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "lean_manifest.json": "2068017534934f225837ec87756622f5595dbc7996fea565bb5d10166723706f",
+    "verifier_result.json": "7361d474fb9c4341289f754b156e9fa7e2fa39911e7349084bfebe29cd1c6d50",
+    "verifier_stdout.txt": "7361d474fb9c4341289f754b156e9fa7e2fa39911e7349084bfebe29cd1c6d50",
+    "make_manifest.py": "c16fc1bbf3b16886922c1e389bf931b129427b1d98913edb23f7ec8b5ee43418",
+    "audit_fibers_9rect.py": "7ac8750718c895a8c4b3613daacadc4cb44473abbbce9f0b7aa39d9a03058ccb",
+    "fiber9_audit.log": "eaad98425e7799e2a2e61fb0e6c0f1cdf089fb9e146c4d865bd7a71a66356e06",
+    "fiber9_audit.json": "8f8aef57fc2b4099beaed2a5623ab4a8680f18297965df201a128d8a6f3a8a7c",
+    "fiber9_data.json": "229d177d3d651a55c9f510537b174f09b444bed98293b40a9b0e775b51827a48",
+    "README.md": "ee68f556ace1cf8b65256457c653376f335f5e5da61bdafffd79790a6a8cf099"
+  },
+  "falsifier": "All Lean declarations are kernel-checked by Lean 4.32.2 and the 92 theorem declarations are replayed with --trust=0 by the strict v1.1.0 verifier; the nine-fiber structural facts are checked with exact integer arithmetic in audit_fibers_9rect.py. Scope limits: the Lean module does not contain a full kernel certificate of the 134753 witness; M=134753 does not beat baseline threshold 135093.",
+  "blockers": []
+}

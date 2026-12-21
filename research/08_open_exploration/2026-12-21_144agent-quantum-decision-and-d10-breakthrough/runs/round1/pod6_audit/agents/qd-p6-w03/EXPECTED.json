@@ -1,0 +1,2909 @@
+{
+  "agent": "qd-p6-w03",
+  "conventions": {
+    "accept": "all pairs have at least one coordinate with cyclic distance >= 1; boundary distance exactly 1 passes",
+    "conflict": "a pair is confusable iff EVERY coordinate has cyclic distance < 1",
+    "cyclic_distance_per_coord": "min(|a-b|, 7/2 - |a-b|)",
+    "range": "0 <= x < 7/2 (half-open)",
+    "torus": "(R / (7/2) Z)^d"
+  },
+  "counts": {
+    "expected_accept": 29,
+    "expected_reject": 100,
+    "total": 129
+  },
+  "fixtures": [
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "accept_boundary",
+      "description": "single point, d=1, string coordinate; M=1 has zero pairs",
+      "expected": {
+        "accepted": true,
+        "exit_code": 0,
+        "failed_checks": [],
+        "ok": true,
+        "result_kind": "continuous_torus",
+        "status": "verified"
+      },
+      "file": "acc_d1_M1_single_zero_string.json",
+      "id": "acc_d1_M1_single_zero_string",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "accept_boundary",
+      "description": "single point with JSON integer coordinate 3 (inside [0,7/2)); schema allows JSON ints",
+      "expected": {
+        "accepted": true,
+        "exit_code": 0,
+        "failed_checks": [],
+        "ok": true,
+        "result_kind": "continuous_torus",
+        "status": "verified"
+      },
+      "file": "acc_d1_M1_single_json_int_3.json",
+      "id": "acc_d1_M1_single_json_int_3",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "accept_boundary",
+      "description": "d=1 pair at cyclic distance exactly 1 (0 and 1): boundary is accepted (>=1)",
+      "expected": {
+        "accepted": true,
+        "exit_code": 0,
+        "failed_checks": [],
+        "ok": true,
+        "result_kind": "continuous_torus",
+        "status": "verified"
+      },
+      "file": "acc_d1_M2_exact_dist_1.json",
+      "id": "acc_d1_M2_exact_dist_1",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "accept_boundary",
+      "description": "d=1 pair (0, 5/2): raw diff 5/2, wrap distance min(5/2, 7/2-5/2)=1 exactly",
+      "expected": {
+        "accepted": true,
+        "exit_code": 0,
+        "failed_checks": [],
+        "ok": true,
+        "result_kind": "continuous_torus",
+        "status": "verified"
+      },
+      "file": "acc_d1_M2_exact_wrap_boundary_5_2.json",
+      "id": "acc_d1_M2_exact_wrap_boundary_5_2",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "accept_boundary",
+      "description": "d=1 pair of JSON integer coordinates (0,1), distance exactly 1",
+      "expected": {
+        "accepted": true,
+        "exit_code": 0,
+        "failed_checks": [],
+        "ok": true,
+        "result_kind": "continuous_torus",
+        "status": "verified"
+      },
+      "file": "acc_d1_M2_json_ints.json",
+      "id": "acc_d1_M2_json_ints",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "huge_denominator",
+      "description": "d=1 pair (0, 1+1/10^30): exact cyclic distance 1+10^-30 >= 1; 30-digit denominator",
+      "expected": {
+        "accepted": true,
+        "exit_code": 0,
+        "failed_checks": [],
+        "ok": true,
+        "result_kind": "continuous_torus",
+        "status": "verified"
+      },
+      "file": "acc_d1_M2_huge_denominator_above_boundary.json",
+      "id": "acc_d1_M2_huge_denominator_above_boundary",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "huge_denominator",
+      "description": "d=1 pair (0, 5/2 - 1/10^30): wrap distance 1+10^-30 >= 1 exactly; floats would round to 5/2",
+      "expected": {
+        "accepted": true,
+        "exit_code": 0,
+        "failed_checks": [],
+        "ok": true,
+        "result_kind": "continuous_torus",
+        "status": "verified"
+      },
+      "file": "acc_d1_M2_huge_denominator_wrap_above_boundary.json",
+      "id": "acc_d1_M2_huge_denominator_wrap_above_boundary",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "accept_boundary",
+      "description": "d=1 maximal integer packing {0,1,2}: cyclic distances 1, 1.5, 1.5",
+      "expected": {
+        "accepted": true,
+        "exit_code": 0,
+        "failed_checks": [],
+        "ok": true,
+        "result_kind": "continuous_torus",
+        "status": "verified"
+      },
+      "file": "acc_d1_M3_integers_0_1_2.json",
+      "id": "acc_d1_M3_integers_0_1_2",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "accept_boundary",
+      "description": "d=1 3-point packing {0,1,5/2}: gaps 1, 1.5, wrap boundary exactly 1",
+      "expected": {
+        "accepted": true,
+        "exit_code": 0,
+        "failed_checks": [],
+        "ok": true,
+        "result_kind": "continuous_torus",
+        "status": "verified"
+      },
+      "file": "acc_d1_M3_tight_wrap_0_1_5_2.json",
+      "id": "acc_d1_M3_tight_wrap_0_1_5_2",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "accept_boundary",
+      "description": "d=1 3-point packing {1/3,4/3,17/6}: wrap distance 1 exactly with non-dyadic rationals",
+      "expected": {
+        "accepted": true,
+        "exit_code": 0,
+        "failed_checks": [],
+        "ok": true,
+        "result_kind": "continuous_torus",
+        "status": "verified"
+      },
+      "file": "acc_d1_M3_thirds_wrap.json",
+      "id": "acc_d1_M3_thirds_wrap",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "accept_boundary",
+      "description": "d=2 pair ((0,0),(999/1000,1)): coord 1 is 0.999 < 1 but coord 2 is exactly 1; far in one coordinate suffices",
+      "expected": {
+        "accepted": true,
+        "exit_code": 0,
+        "failed_checks": [],
+        "ok": true,
+        "result_kind": "continuous_torus",
+        "status": "verified"
+      },
+      "file": "acc_d2_M2_asymmetric_far_only_one_coord.json",
+      "id": "acc_d2_M2_asymmetric_far_only_one_coord",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "accept_boundary",
+      "description": "d=2 pair ((0,0),(0,5/2)): first coord equal, second coord wrap-boundary exactly 1",
+      "expected": {
+        "accepted": true,
+        "exit_code": 0,
+        "failed_checks": [],
+        "ok": true,
+        "result_kind": "continuous_torus",
+        "status": "verified"
+      },
+      "file": "acc_d2_M2_asymmetric_far_only_wrap_coord.json",
+      "id": "acc_d2_M2_asymmetric_far_only_wrap_coord",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "accept_boundary",
+      "description": "d=2 pair ((0,0),(7/4,7/4)): each coord is at maximum torus distance 7/4 >= 1",
+      "expected": {
+        "accepted": true,
+        "exit_code": 0,
+        "failed_checks": [],
+        "ok": true,
+        "result_kind": "continuous_torus",
+        "status": "verified"
+      },
+      "file": "acc_d2_M2_diagonal_7_4.json",
+      "id": "acc_d2_M2_diagonal_7_4",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "accept_boundary",
+      "description": "d=2 pair ((0,0),(5/2,5/2)): both coordinates at wrap boundary exactly 1",
+      "expected": {
+        "accepted": true,
+        "exit_code": 0,
+        "failed_checks": [],
+        "ok": true,
+        "result_kind": "continuous_torus",
+        "status": "verified"
+      },
+      "file": "acc_d2_M2_exact_opposite_boundary.json",
+      "id": "acc_d2_M2_exact_opposite_boundary",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "format_tolerance",
+      "description": "d=2 pair ((+0/7,00),(02/2,1/01)): exact non-canonical strings accepted by the strict regex+Fraction",
+      "expected": {
+        "accepted": true,
+        "exit_code": 0,
+        "failed_checks": [],
+        "ok": true,
+        "result_kind": "continuous_torus",
+        "status": "verified"
+      },
+      "file": "acc_d2_M2_noncanonical_exact_strings.json",
+      "id": "acc_d2_M2_noncanonical_exact_strings",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "format_tolerance",
+      "description": "d=2 pair with JSON int coordinate and rational string coordinate; both exact forms are schema-valid",
+      "expected": {
+        "accepted": true,
+        "exit_code": 0,
+        "failed_checks": [],
+        "ok": true,
+        "result_kind": "continuous_torus",
+        "status": "verified"
+      },
+      "file": "acc_d2_M2_json_int_and_string_mix.json",
+      "id": "acc_d2_M2_json_int_and_string_mix",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "accept_boundary",
+      "description": "d=2 four corners {0,1}^2: every pair differs by exactly 1 in some coordinate",
+      "expected": {
+        "accepted": true,
+        "exit_code": 0,
+        "failed_checks": [],
+        "ok": true,
+        "result_kind": "continuous_torus",
+        "status": "verified"
+      },
+      "file": "acc_d2_M4_grid_corners.json",
+      "id": "acc_d2_M4_grid_corners",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "accept_boundary",
+      "description": "d=2 full 3x3 integer grid {0,1,2}^2, M=9",
+      "expected": {
+        "accepted": true,
+        "exit_code": 0,
+        "failed_checks": [],
+        "ok": true,
+        "result_kind": "continuous_torus",
+        "status": "verified"
+      },
+      "file": "acc_d2_M9_product_integers.json",
+      "id": "acc_d2_M9_product_integers",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "accept_boundary",
+      "description": "d=2 product {0,7/6,7/3}^2, M=9: pairwise cyclic spacing 7/6 >= 1 (wrap included)",
+      "expected": {
+        "accepted": true,
+        "exit_code": 0,
+        "failed_checks": [],
+        "ok": true,
+        "result_kind": "continuous_torus",
+        "status": "verified"
+      },
+      "file": "acc_d2_M9_product_rational_sevenths.json",
+      "id": "acc_d2_M9_product_rational_sevenths",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "accept_boundary",
+      "description": "d=3 pair ((0,0,0),(999/1000,0,7/4)): two coordinates <1 (0.999 and 0), third = 7/4 >= 1",
+      "expected": {
+        "accepted": true,
+        "exit_code": 0,
+        "failed_checks": [],
+        "ok": true,
+        "result_kind": "continuous_torus",
+        "status": "verified"
+      },
+      "file": "acc_d3_M2_one_far_coord.json",
+      "id": "acc_d3_M2_one_far_coord",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "accept_boundary",
+      "description": "d=3 pair ((0,0,0),(1/2,1/2,5/2)): two coordinates 1/2 <1, third exactly wrap boundary 1",
+      "expected": {
+        "accepted": true,
+        "exit_code": 0,
+        "failed_checks": [],
+        "ok": true,
+        "result_kind": "continuous_torus",
+        "status": "verified"
+      },
+      "file": "acc_d3_M2_boundary_coord_and_far.json",
+      "id": "acc_d3_M2_boundary_coord_and_far",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "accept_boundary",
+      "description": "d=3 product {0,1,5/2}^3, M=27: all pairwise one-coordinate distances are 1, 1 or 3/2",
+      "expected": {
+        "accepted": true,
+        "exit_code": 0,
+        "failed_checks": [],
+        "ok": true,
+        "result_kind": "continuous_torus",
+        "status": "verified"
+      },
+      "file": "acc_d3_M27_product_boundary_values.json",
+      "id": "acc_d3_M27_product_boundary_values",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "accept_boundary",
+      "description": "d=3 product {1/3,4/3,17/6}^3, M=27: rational product with tight wrap boundaries",
+      "expected": {
+        "accepted": true,
+        "exit_code": 0,
+        "failed_checks": [],
+        "ok": true,
+        "result_kind": "continuous_torus",
+        "status": "verified"
+      },
+      "file": "acc_d3_M27_product_thirds.json",
+      "id": "acc_d3_M27_product_thirds",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "accept_boundary",
+      "description": "d=4 product {0,1,2}^4, M=81 (Fraction pairwise path, 12,960 coordinate-pair checks)",
+      "expected": {
+        "accepted": true,
+        "exit_code": 0,
+        "failed_checks": [],
+        "ok": true,
+        "result_kind": "continuous_torus",
+        "status": "verified"
+      },
+      "file": "acc_d4_M81_product_integers.json",
+      "id": "acc_d4_M81_product_integers",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "accept_boundary",
+      "description": "d=6 pair equal in five coordinates, wrap-boundary exactly 1 in the last coordinate",
+      "expected": {
+        "accepted": true,
+        "exit_code": 0,
+        "failed_checks": [],
+        "ok": true,
+        "result_kind": "continuous_torus",
+        "status": "verified"
+      },
+      "file": "acc_d6_M2_far_only_last_coord.json",
+      "id": "acc_d6_M2_far_only_last_coord",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_integer_lcm_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "fraction_crosscheck_sample",
+          "conflict_certificate"
+        ]
+      },
+      "category": "large_M_integer_lcm",
+      "description": "d=6 product {0,1,5/2}^6, M=729: pairs*d exceeds 120000, triggering exact integer LCM pairwise (numpy int64 branch)",
+      "expected": {
+        "accepted": true,
+        "exit_code": 0,
+        "failed_checks": [],
+        "ok": true,
+        "result_kind": "continuous_torus",
+        "status": "verified"
+      },
+      "file": "acc_d6_M729_int64_lcm_boundary.json",
+      "id": "acc_d6_M729_int64_lcm_boundary",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_integer_lcm_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "fraction_crosscheck_sample",
+          "conflict_certificate"
+        ]
+      },
+      "category": "large_M_integer_lcm",
+      "description": "d=5 product {0, 1+1/10^20, 2+2/10^20}^5, M=243: integer LCM path with P=7*10^20/2 > 2^62, exercising pure-Python big-int fallback",
+      "expected": {
+        "accepted": true,
+        "exit_code": 0,
+        "failed_checks": [],
+        "ok": true,
+        "result_kind": "continuous_torus",
+        "status": "verified"
+      },
+      "file": "acc_d5_M243_bigint_lcm_huge_denom.json",
+      "id": "acc_d5_M243_bigint_lcm_huge_denom",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "accept_boundary",
+      "description": "d=16 upper schema boundary with a single all-zero point; still accepted since d in 1..16",
+      "expected": {
+        "accepted": true,
+        "exit_code": 0,
+        "failed_checks": [],
+        "ok": true,
+        "result_kind": "continuous_torus",
+        "status": "verified"
+      },
+      "file": "acc_d16_M1_single_point.json",
+      "id": "acc_d16_M1_single_point",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "format_tolerance",
+      "description": "valid witness with optional notes string and an unknown extra top-level field; verifier ignores extras",
+      "expected": {
+        "accepted": true,
+        "exit_code": 0,
+        "failed_checks": [],
+        "ok": true,
+        "result_kind": "continuous_torus",
+        "status": "verified"
+      },
+      "file": "acc_notes_string_and_extra_fields.json",
+      "id": "acc_notes_string_and_extra_fields",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "conflict_pair": [
+          0,
+          1
+        ],
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique"
+        ]
+      },
+      "category": "conflict_strictly_below_one",
+      "description": "d=1 pair (0, 999999/1000000): cyclic distance 0.999999 < 1",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "conflict_certificate"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_d1_conflict_below_one_999999_1000000.json",
+      "id": "rej_d1_conflict_below_one_999999_1000000",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "conflict_pair": [
+          0,
+          1
+        ],
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique"
+        ]
+      },
+      "category": "conflict_strictly_below_one",
+      "description": "d=1 pair (0, 2501/1000): raw diff 2.501, wrap distance 7/2-2.501 = 0.999 < 1",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "conflict_certificate"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_d1_conflict_wrap_side_2501_1000.json",
+      "id": "rej_d1_conflict_wrap_side_2501_1000",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "conflict_pair": [
+          0,
+          3
+        ],
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique"
+        ]
+      },
+      "category": "conflict_strictly_below_one",
+      "description": "d=1 points {0,1,2,3}: 0 and 3 have cyclic distance 7/2-3 = 1/2 < 1; 4 points cannot fit on circumference 7/2 with spacing >=1",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "conflict_certificate"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_d1_M4_pigeonhole_conflict.json",
+      "id": "rej_d1_M4_pigeonhole_conflict",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "conflict_pair": [
+          0,
+          1
+        ],
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique"
+        ]
+      },
+      "category": "conflict_strictly_below_one",
+      "description": "d=1 pair (0, (10^30-1)/10^30): exact distance 1-10^-30 < 1, but rounds to 1.0 in float64; exact Fraction path must reject",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "conflict_certificate"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_d1_conflict_beyond_float_precision.json",
+      "id": "rej_d1_conflict_beyond_float_precision",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "conflict_pair": [
+          0,
+          1
+        ],
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique"
+        ]
+      },
+      "category": "conflict_strictly_below_one",
+      "description": "d=1 pair (0, 5/2+10^-30): exact wrap distance 1-10^-30 < 1, but coordinate rounds to 5/2 in float64; exact Fraction path must reject",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "conflict_certificate"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_d1_conflict_wrap_beyond_float_precision.json",
+      "id": "rej_d1_conflict_wrap_beyond_float_precision",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "conflict_pair": [
+          0,
+          1
+        ],
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique"
+        ]
+      },
+      "category": "conflict_strictly_below_one",
+      "description": "d=2 pair ((0,0),(1/2,3/4)): both coordinates < 1, so the pair is near/conflicting",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "conflict_certificate"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_d2_conflict_both_coords_below_one.json",
+      "id": "rej_d2_conflict_both_coords_below_one",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "conflict_pair": [
+          0,
+          1
+        ],
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique"
+        ]
+      },
+      "category": "conflict_strictly_below_one",
+      "description": "d=2 pair ((0,0),(2501/1000,13/5)): wrap distances 0.999 and 0.9, both < 1",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "conflict_certificate"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_d2_conflict_wrap_both_coords.json",
+      "id": "rej_d2_conflict_wrap_both_coords",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "conflict_pair": [
+          0,
+          1
+        ],
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique"
+        ]
+      },
+      "category": "conflict_strictly_below_one",
+      "description": "d=2 pair ((7/4,0),(7/4,13/5)): first coord equal (distance 0), second coord wraps to 0.9 < 1",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "conflict_certificate"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_d2_conflict_wrap_second_coord_only.json",
+      "id": "rej_d2_conflict_wrap_second_coord_only",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "conflict_pair": [
+          0,
+          9
+        ],
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique"
+        ]
+      },
+      "category": "conflict_strictly_below_one",
+      "description": "d=2 3x3 grid plus interior point (1/2,1/2): the interior point conflicts with (0,0) (both coords 1/2 < 1)",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "conflict_certificate"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_d2_M10_dense_grid_plus_interior.json",
+      "id": "rej_d2_M10_dense_grid_plus_interior",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "conflict_pair": [
+          0,
+          1
+        ],
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique"
+        ]
+      },
+      "category": "conflict_strictly_below_one",
+      "description": "d=2 accepted boundary pair ((0,0),(0,1)) tampered to ((0,0),(0,999999/1000000)): now strictly below 1",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "conflict_certificate"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_d2_boundary_broken_by_micro_shift.json",
+      "id": "rej_d2_boundary_broken_by_micro_shift",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "conflict_pair": [
+          0,
+          1
+        ],
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique"
+        ]
+      },
+      "category": "conflict_strictly_below_one",
+      "description": "d=2 pair ((0,0),((10^30-1)/10^30,(10^30-1)/10^30)): both exact distances 1-10^-30, float64 would round to (1,1) and wrongly accept",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "conflict_certificate"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_d2_huge_denominator_conflict_both_coords.json",
+      "id": "rej_d2_huge_denominator_conflict_both_coords",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "conflict_pair": [
+          0,
+          1
+        ],
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique"
+        ]
+      },
+      "category": "conflict_strictly_below_one",
+      "description": "d=3 pair ((0,0,0),(1/2,1/2,1/2)): all three coordinates 1/2 < 1",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "conflict_certificate"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_d3_conflict_near_center.json",
+      "id": "rej_d3_conflict_near_center",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "conflict_pair": [
+          0,
+          1
+        ],
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique"
+        ]
+      },
+      "category": "conflict_strictly_below_one",
+      "description": "d=3 pair ((7/4,0,0),(7/4,13/5,0)): equal/far coordinates: 0, 0.9, 0 -> third coordinate 0.9 < 1 makes conflict",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "conflict_certificate"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_d3_conflict_wrap_one_coord.json",
+      "id": "rej_d3_conflict_wrap_one_coord",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "conflict_pair": [
+          0,
+          1
+        ],
+        "method": "exact_integer_lcm_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique"
+        ]
+      },
+      "category": "conflict_strictly_below_one",
+      "description": "d=5 huge-denominator product grid with point 0 last coordinate tampered from 0 to 1-1/10^20; conflicts with point 1 (last coord 1+1/10^20) in integer-LCM big-int path",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "fraction_crosscheck_sample",
+          "conflict_certificate"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_d5_M243_bigint_lcm_huge_denom_conflict.json",
+      "id": "rej_d5_M243_bigint_lcm_huge_denom_conflict",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "conflict_pair": [
+          0,
+          1
+        ],
+        "method": "exact_integer_lcm_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique"
+        ]
+      },
+      "category": "conflict_strictly_below_one",
+      "description": "d=6 product {0,1,5/2}^6 with point 0 last coordinate tampered to 999/1000; conflicts with point 1 (last coord 1) in integer-LCM int64 path",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "fraction_crosscheck_sample",
+          "conflict_certificate"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_d6_M729_int64_lcm_conflict.json",
+      "id": "rej_d6_M729_int64_lcm_conflict",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "got float"
+        ]
+      },
+      "category": "format_float",
+      "description": "JSON float 0.5 where exact rational string/int required",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_float_json_0_5.json",
+      "id": "rej_float_json_0_5",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "got float"
+        ]
+      },
+      "category": "format_float",
+      "description": "JSON float 1.0 (integral value, wrong type): floats are rejected even when integral",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_float_json_1_0.json",
+      "id": "rej_float_json_1_0",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "got float"
+        ]
+      },
+      "category": "format_float",
+      "description": "JSON float 0.0 (integral zero, wrong type): rejected",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_float_json_0_0.json",
+      "id": "rej_float_json_0_0",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "got float"
+        ]
+      },
+      "category": "format_float",
+      "description": "raw JSON literal 1e0 parses to float 1.0: rejected as float coordinate",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_raw_scientific_json_1e0_float.json",
+      "id": "rej_raw_scientific_json_1e0_float",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "bad rational string"
+        ]
+      },
+      "category": "format_string",
+      "description": "decimal string '0.5' is not a p or p/q rational string",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_decimal_string_0_5.json",
+      "id": "rej_decimal_string_0_5",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "bad rational string"
+        ]
+      },
+      "category": "format_string",
+      "description": "decimal string '1.0' is rejected even though its value is integral",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_decimal_string_1_0.json",
+      "id": "rej_decimal_string_1_0",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "bad rational string"
+        ]
+      },
+      "category": "format_string",
+      "description": "decimal string '.5' is rejected (no leading-digit-less decimal form)",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_decimal_string_dot5.json",
+      "id": "rej_decimal_string_dot5",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "bad rational string"
+        ]
+      },
+      "category": "format_string",
+      "description": "scientific-notation string '1e0' is rejected",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_scientific_string_1e0.json",
+      "id": "rej_scientific_string_1e0",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "bad rational"
+        ]
+      },
+      "category": "format_string",
+      "description": "zero denominator '1/0' matches the regex but Fraction raises ZeroDivisionError -> parse error",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_zero_denominator_1_0.json",
+      "id": "rej_zero_denominator_1_0",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "bad rational"
+        ]
+      },
+      "category": "format_string",
+      "description": "zero denominator with zero numerator '0/0' is rejected",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_zero_denominator_0_0.json",
+      "id": "rej_zero_denominator_0_0",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "bad rational string"
+        ]
+      },
+      "category": "format_string",
+      "description": "negative denominator string '1/-2' fails the strict regex (denominator must be digits only)",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_negative_denominator_1_over_neg2.json",
+      "id": "rej_negative_denominator_1_over_neg2",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "bad rational string"
+        ]
+      },
+      "category": "format_string",
+      "description": "explicit plus sign on denominator '1/+2' fails the strict regex",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_positive_sign_denominator_1_over_plus2.json",
+      "id": "rej_positive_sign_denominator_1_over_plus2",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "outside [0, 7/2)"
+        ]
+      },
+      "category": "format_string",
+      "description": "negative numerator '-1/2' matches the regex but is outside the half-open range [0,7/2)",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_negative_numerator.json",
+      "id": "rej_negative_numerator",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "bad rational string"
+        ]
+      },
+      "category": "format_string",
+      "description": "whitespace around slash '1 / 2' is rejected",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_malformed_space_around_slash.json",
+      "id": "rej_malformed_space_around_slash",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "bad rational string"
+        ]
+      },
+      "category": "format_string",
+      "description": "leading whitespace ' 1/2' is rejected (Fraction would strip it, regex does not)",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_malformed_leading_space.json",
+      "id": "rej_malformed_leading_space",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "bad rational string"
+        ]
+      },
+      "category": "format_string",
+      "description": "trailing whitespace '1/2 ' is rejected",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_malformed_trailing_space.json",
+      "id": "rej_malformed_trailing_space",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "bad rational string"
+        ]
+      },
+      "category": "format_string",
+      "description": "trailing newline '1/2\\n' is rejected (fullmatch, not Python $)",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_malformed_trailing_newline_fraction.json",
+      "id": "rej_malformed_trailing_newline_fraction",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "bad rational string"
+        ]
+      },
+      "category": "format_string",
+      "description": "trailing newline '1\\n' is rejected",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_malformed_trailing_newline_integer.json",
+      "id": "rej_malformed_trailing_newline_integer",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "bad rational string"
+        ]
+      },
+      "category": "format_string",
+      "description": "double slash '1//2' is rejected",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_malformed_double_slash.json",
+      "id": "rej_malformed_double_slash",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "bad rational string"
+        ]
+      },
+      "category": "format_string",
+      "description": "empty coordinate string is rejected",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_malformed_empty_string.json",
+      "id": "rej_malformed_empty_string",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "bad rational string"
+        ]
+      },
+      "category": "format_string",
+      "description": "missing denominator '1/' is rejected",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_malformed_missing_denominator.json",
+      "id": "rej_malformed_missing_denominator",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "bad rational string"
+        ]
+      },
+      "category": "format_string",
+      "description": "missing numerator '/2' is rejected",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_malformed_missing_numerator.json",
+      "id": "rej_malformed_missing_numerator",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "bad rational string"
+        ]
+      },
+      "category": "format_string",
+      "description": "parenthesized rational '(1/2)' is rejected",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_malformed_parentheses.json",
+      "id": "rej_malformed_parentheses",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "bad rational string"
+        ]
+      },
+      "category": "format_string",
+      "description": "underscore digit separator '1_0/2' is rejected",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_malformed_underscore.json",
+      "id": "rej_malformed_underscore",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "bad rational string"
+        ]
+      },
+      "category": "format_string",
+      "description": "Unicode Arabic-Indic digits are rejected (regex is ASCII [0-9])",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_malformed_unicode_arabic_indic_digits.json",
+      "id": "rej_malformed_unicode_arabic_indic_digits",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "bad rational string"
+        ]
+      },
+      "category": "format_string",
+      "description": "Unicode fullwidth digits are rejected",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_malformed_fullwidth_digits.json",
+      "id": "rej_malformed_fullwidth_digits",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "bad rational string"
+        ]
+      },
+      "category": "nan_inf",
+      "description": "string 'NaN' is not a rational p/q string",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_string_NaN.json",
+      "id": "rej_string_NaN",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "bad rational string"
+        ]
+      },
+      "category": "nan_inf",
+      "description": "string 'Infinity' is not a rational p/q string",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_string_Infinity.json",
+      "id": "rej_string_Infinity",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "bad rational string"
+        ]
+      },
+      "category": "nan_inf",
+      "description": "string '-Infinity' is not a rational p/q string",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_string_neg_Infinity.json",
+      "id": "rej_string_neg_Infinity",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "bad rational string"
+        ]
+      },
+      "category": "nan_inf",
+      "description": "string 'inf' is not a rational p/q string",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_string_inf_lowercase.json",
+      "id": "rej_string_inf_lowercase",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "bad rational string"
+        ]
+      },
+      "category": "nan_inf",
+      "description": "string 'nan' is not a rational p/q string",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_string_nan_lowercase.json",
+      "id": "rej_string_nan_lowercase",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "outside [0, 7/2)"
+        ]
+      },
+      "category": "range",
+      "description": "coordinate -1/10^30: negative but rounds to 0.0 in float64; exact range check must reject",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_negative_tiny_beyond_float_precision.json",
+      "id": "rej_negative_tiny_beyond_float_precision",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "outside [0, 7/2)"
+        ]
+      },
+      "category": "range",
+      "description": "coordinate 7/2 + 1/10^30: above the half-open upper bound but rounds to 3.5 in float64; exact check must reject",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_just_above_7_over_2_huge_denominator.json",
+      "id": "rej_just_above_7_over_2_huge_denominator",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "outside [0, 7/2)"
+        ]
+      },
+      "category": "range",
+      "description": "coordinate exactly '7/2' is outside the half-open range [0,7/2)",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_half_open_upper_endpoint_7_over_2.json",
+      "id": "rej_half_open_upper_endpoint_7_over_2",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "outside [0, 7/2)"
+        ]
+      },
+      "category": "range",
+      "description": "negative JSON integer coordinate -1 is outside [0,7/2)",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_negative_json_int.json",
+      "id": "rej_negative_json_int",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "outside [0, 7/2)"
+        ]
+      },
+      "category": "range",
+      "description": "JSON integer coordinate 4 is outside [0,7/2)",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_json_int_4_out_of_range.json",
+      "id": "rej_json_int_4_out_of_range",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "outside [0, 7/2)"
+        ]
+      },
+      "category": "huge_denominator",
+      "description": "huge JSON integer 10^40 is in-range-typed but far outside [0,7/2)",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_huge_json_int_out_of_range.json",
+      "id": "rej_huge_json_int_out_of_range",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_detail_contains": [
+          "non-finite JSON constant rejected: NaN"
+        ]
+      },
+      "category": "strict_json",
+      "description": "raw bare JSON NaN token is rejected by strict loads (parse_constant)",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "json.strict_parse"
+        ],
+        "ok": false,
+        "result_kind": "parse_error",
+        "status": "rejected"
+      },
+      "file": "rej_raw_json_NaN_token.json",
+      "id": "rej_raw_json_NaN_token",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_detail_contains": [
+          "non-finite JSON constant rejected: Infinity"
+        ]
+      },
+      "category": "strict_json",
+      "description": "raw bare JSON Infinity token is rejected by strict loads",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "json.strict_parse"
+        ],
+        "ok": false,
+        "result_kind": "parse_error",
+        "status": "rejected"
+      },
+      "file": "rej_raw_json_Infinity_token.json",
+      "id": "rej_raw_json_Infinity_token",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_detail_contains": [
+          "non-finite JSON constant rejected: -Infinity"
+        ]
+      },
+      "category": "strict_json",
+      "description": "raw bare JSON -Infinity token is rejected by strict loads",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "json.strict_parse"
+        ],
+        "ok": false,
+        "result_kind": "parse_error",
+        "status": "rejected"
+      },
+      "file": "rej_raw_json_neg_Infinity_token.json",
+      "id": "rej_raw_json_neg_Infinity_token",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_detail_contains": [
+          "non-finite JSON number rejected: 1e400"
+        ]
+      },
+      "category": "strict_json",
+      "description": "raw numeric literal 1e400 overflows to float inf and is rejected by finite-JSON parse_float",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "json.strict_parse"
+        ],
+        "ok": false,
+        "result_kind": "parse_error",
+        "status": "rejected"
+      },
+      "file": "rej_raw_json_overflow_1e400.json",
+      "id": "rej_raw_json_overflow_1e400",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_detail_contains": [
+          "duplicate JSON object key"
+        ]
+      },
+      "category": "strict_json",
+      "description": "duplicate JSON object key 'claimed_M' is rejected by the strict object_pairs_hook",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "json.strict_parse"
+        ],
+        "ok": false,
+        "result_kind": "parse_error",
+        "status": "rejected"
+      },
+      "file": "rej_raw_json_duplicate_key.json",
+      "id": "rej_raw_json_duplicate_key",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_detail_contains": [
+          "invalid JSON"
+        ]
+      },
+      "category": "strict_json",
+      "description": "raw JSON trailing comma is invalid JSON and rejected",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "json.strict_parse"
+        ],
+        "ok": false,
+        "result_kind": "parse_error",
+        "status": "rejected"
+      },
+      "file": "rej_raw_json_trailing_comma.json",
+      "id": "rej_raw_json_trailing_comma",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_detail_contains": [
+          "invalid UTF-8"
+        ]
+      },
+      "category": "strict_json",
+      "description": "witness file bytes are not valid UTF-8 and rejected before JSON parsing",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "json.strict_parse"
+        ],
+        "ok": false,
+        "result_kind": "parse_error",
+        "status": "rejected"
+      },
+      "file": "rej_invalid_utf8.json",
+      "id": "rej_invalid_utf8",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_detail_contains": [
+          "invalid JSON"
+        ]
+      },
+      "category": "strict_json",
+      "description": "UTF-8 BOM before otherwise valid JSON is rejected by json.loads",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "json.strict_parse"
+        ],
+        "ok": false,
+        "result_kind": "parse_error",
+        "status": "rejected"
+      },
+      "file": "rej_raw_json_bom.json",
+      "id": "rej_raw_json_bom",
+      "note": ""
+    },
+    {
+      "assertions": {},
+      "category": "dimension_schema",
+      "description": "d=0 below allowed range 1..16; only schema.d is inspected (point length is not checked once d invalid)",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.d"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_d_zero.json",
+      "id": "rej_d_zero",
+      "note": ""
+    },
+    {
+      "assertions": {},
+      "category": "dimension_schema",
+      "description": "d=-1 below allowed range 1..16",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.d"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_d_negative.json",
+      "id": "rej_d_negative",
+      "note": ""
+    },
+    {
+      "assertions": {},
+      "category": "dimension_schema",
+      "description": "d=17 above allowed range 1..16 (even though point length is 17)",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.d"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_d_17_above_max.json",
+      "id": "rej_d_17_above_max",
+      "note": ""
+    },
+    {
+      "assertions": {},
+      "category": "dimension_schema",
+      "description": "missing d field fails schema.d; point length validation is skipped",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.d"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_d_missing.json",
+      "id": "rej_d_missing",
+      "note": ""
+    },
+    {
+      "assertions": {},
+      "category": "dimension_schema",
+      "description": "d=2.0 is a float, not a JSON integer (is_int excludes floats)",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.d"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_d_float_2_0.json",
+      "id": "rej_d_float_2_0",
+      "note": ""
+    },
+    {
+      "assertions": {},
+      "category": "dimension_schema",
+      "description": "d='2' is a string, not a JSON integer",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.d"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_d_string_2.json",
+      "id": "rej_d_string_2",
+      "note": ""
+    },
+    {
+      "assertions": {},
+      "category": "dimension_schema",
+      "description": "d=true is a JSON boolean, explicitly excluded from integer d",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.d"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_d_bool_true.json",
+      "id": "rej_d_bool_true",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "point 1 length 1 != d=2"
+        ]
+      },
+      "category": "dimension_schema",
+      "description": "d=2 but point 1 has length 1",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_point_too_short.json",
+      "id": "rej_point_too_short",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "point 1 length 3 != d=2"
+        ]
+      },
+      "category": "dimension_schema",
+      "description": "d=2 but point 1 has length 3",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_point_too_long.json",
+      "id": "rej_point_too_long",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "point 1 is not a list"
+        ]
+      },
+      "category": "dimension_schema",
+      "description": "point 1 is a bare string, not a list of coordinates",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_point_not_list_string.json",
+      "id": "rej_point_not_list_string",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "got NoneType"
+        ]
+      },
+      "category": "dimension_schema",
+      "description": "coordinate null is rejected",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_point_coordinate_null.json",
+      "id": "rej_point_coordinate_null",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "boolean is not a rational coordinate"
+        ]
+      },
+      "category": "dimension_schema",
+      "description": "coordinate true (JSON boolean, an int subclass in Python) is explicitly rejected",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_point_coordinate_bool_true.json",
+      "id": "rej_point_coordinate_bool_true",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "got list"
+        ]
+      },
+      "category": "dimension_schema",
+      "description": "coordinate is a nested list, not an int/rational string",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_point_coordinate_list.json",
+      "id": "rej_point_coordinate_list",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "parse_errors_contains": [
+          "got dict"
+        ]
+      },
+      "category": "dimension_schema",
+      "description": "coordinate is a JSON object, not an int/rational string",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.coords_exact_rational_in_range"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_point_coordinate_object.json",
+      "id": "rej_point_coordinate_object",
+      "note": ""
+    },
+    {
+      "assertions": {},
+      "category": "dimension_schema",
+      "description": "points is a JSON object rather than a list; only schema.points_list fails",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.points_list"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_points_not_list_object.json",
+      "id": "rej_points_not_list_object",
+      "note": ""
+    },
+    {
+      "assertions": {},
+      "category": "dimension_schema",
+      "description": "missing points field fails schema.points_list; coordinate checks are skipped",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.points_list"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_points_missing.json",
+      "id": "rej_points_missing",
+      "note": ""
+    },
+    {
+      "assertions": {},
+      "category": "dispatch_schema",
+      "description": "missing kind cannot be dispatched; verifier emits single schema.kind failure and kind='unknown'",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.kind"
+        ],
+        "ok": false,
+        "result_kind": "unknown",
+        "status": "rejected"
+      },
+      "file": "rej_missing_kind.json",
+      "id": "rej_missing_kind",
+      "note": ""
+    },
+    {
+      "assertions": {},
+      "category": "dispatch_schema",
+      "description": "kind 'continuous-torus' (hyphen) is not the exact recognized tag 'continuous_torus'",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.kind"
+        ],
+        "ok": false,
+        "result_kind": "continuous-torus",
+        "status": "rejected"
+      },
+      "file": "rej_wrong_kind_hyphen.json",
+      "id": "rej_wrong_kind_hyphen",
+      "note": ""
+    },
+    {
+      "assertions": {},
+      "category": "dispatch_schema",
+      "description": "top-level JSON array is not an object; verifier treats kind as None and emits schema.kind failure",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.kind"
+        ],
+        "ok": false,
+        "result_kind": "unknown",
+        "status": "rejected"
+      },
+      "file": "rej_top_level_list.json",
+      "id": "rej_top_level_list",
+      "note": ""
+    },
+    {
+      "assertions": {},
+      "category": "dispatch_schema",
+      "description": "empty JSON object has no kind and is rejected with the single schema.kind dispatch failure",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.kind"
+        ],
+        "ok": false,
+        "result_kind": "unknown",
+        "status": "rejected"
+      },
+      "file": "rej_empty_object.json",
+      "id": "rej_empty_object",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "envelope",
+      "description": "missing witness_id fails schema.witness_id but coordinates are still fully checked",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.witness_id"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_missing_witness_id.json",
+      "id": "rej_missing_witness_id",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "envelope",
+      "description": "whitespace-only witness_id fails is_nonempty_str",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.witness_id"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_empty_witness_id.json",
+      "id": "rej_empty_witness_id",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "envelope",
+      "description": "numeric witness_id fails schema.witness_id",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.witness_id"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_witness_id_nonstring.json",
+      "id": "rej_witness_id_nonstring",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "envelope",
+      "description": "missing source object fails schema.source",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.source"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_missing_source.json",
+      "id": "rej_missing_source",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "envelope",
+      "description": "empty source object misses pod/agent/method",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.source"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_source_empty_object.json",
+      "id": "rej_source_empty_object",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "envelope",
+      "description": "source missing agent field fails schema.source",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.source"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_source_missing_agent.json",
+      "id": "rej_source_missing_agent",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "envelope",
+      "description": "source.method whitespace-only fails is_nonempty_str",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.source"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_source_empty_method.json",
+      "id": "rej_source_empty_method",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "envelope",
+      "description": "optional notes present but non-string fails schema.notes_type; rest still checked",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.notes_type"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_notes_wrong_type.json",
+      "id": "rej_notes_wrong_type",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "schema.coords_exact_rational_in_range",
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "envelope",
+      "description": "claimed_M=3 with 2 points fails schema.claimed_M_matches; coordinate checks still run and pass",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.claimed_M_matches"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_claimed_M_mismatch_high.json",
+      "id": "rej_claimed_M_mismatch_high",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "schema.coords_exact_rational_in_range",
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "envelope",
+      "description": "claimed_M=1 with 2 points fails schema.claimed_M_matches",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.claimed_M_matches"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_claimed_M_mismatch_low.json",
+      "id": "rej_claimed_M_mismatch_low",
+      "note": ""
+    },
+    {
+      "assertions": {},
+      "category": "envelope",
+      "description": "claimed_M=0 fails schema.claimed_M (must be >=1); coordinate block is skipped",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.claimed_M"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_claimed_M_zero_with_empty_points.json",
+      "id": "rej_claimed_M_zero_with_empty_points",
+      "note": ""
+    },
+    {
+      "assertions": {},
+      "category": "envelope",
+      "description": "claimed_M=-1 fails schema.claimed_M",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.claimed_M"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_claimed_M_negative.json",
+      "id": "rej_claimed_M_negative",
+      "note": ""
+    },
+    {
+      "assertions": {},
+      "category": "envelope",
+      "description": "claimed_M=2.0 is a float, rejected by is_int",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.claimed_M"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_claimed_M_float.json",
+      "id": "rej_claimed_M_float",
+      "note": ""
+    },
+    {
+      "assertions": {},
+      "category": "envelope",
+      "description": "claimed_M=true is a boolean, excluded from integer claimed_M",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.claimed_M"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_claimed_M_bool.json",
+      "id": "rej_claimed_M_bool",
+      "note": ""
+    },
+    {
+      "assertions": {},
+      "category": "envelope",
+      "description": "missing claimed_M fails schema.claimed_M",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.claimed_M"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_claimed_M_missing.json",
+      "id": "rej_claimed_M_missing",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "method": "exact_fraction_pairwise",
+        "required_checks_ok": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ]
+      },
+      "category": "envelope",
+      "description": "claimed_M=1 with points=[]: schema.claimed_M passes and matches fails; the empty coordinate block still adds passing duplicates/conflict checks",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "schema.claimed_M_matches"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_claimed_M_positive_with_empty_points.json",
+      "id": "rej_claimed_M_positive_with_empty_points",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "conflict_pair": [
+          0,
+          1
+        ],
+        "duplicates_detail": "unique=1 len=2",
+        "method": "exact_fraction_pairwise"
+      },
+      "category": "duplicates",
+      "description": "exact duplicate point ('0','0'): fails duplicates_unique and conflict_certificate (distance 0 < 1)",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_duplicate_exact_d1.json",
+      "id": "rej_duplicate_exact_d1",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "conflict_pair": [
+          0,
+          1
+        ],
+        "duplicates_detail": "unique=1 len=2",
+        "method": "exact_fraction_pairwise"
+      },
+      "category": "duplicates",
+      "description": "equivalent rationals ('1/2' vs '2/4', '0' vs '0/3'): canonical Fraction tuples collide",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_duplicate_equivalent_fractions_d2.json",
+      "id": "rej_duplicate_equivalent_fractions_d2",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "conflict_pair": [
+          0,
+          1
+        ],
+        "duplicates_detail": "unique=1 len=2",
+        "method": "exact_fraction_pairwise"
+      },
+      "category": "duplicates",
+      "description": "JSON integer 1 and string '2/2' are the same Fraction: duplicate and conflict",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_duplicate_int_vs_fraction_string.json",
+      "id": "rej_duplicate_int_vs_fraction_string",
+      "note": ""
+    },
+    {
+      "assertions": {
+        "conflict_pair": [
+          0,
+          1
+        ],
+        "duplicates_detail": "unique=1 len=2",
+        "method": "exact_fraction_pairwise"
+      },
+      "category": "duplicates",
+      "description": "huge-denominator representation 5*10^29/10^30 equals 1/2: canonical Fraction duplicate with first point",
+      "expected": {
+        "accepted": false,
+        "exit_code": 1,
+        "failed_checks": [
+          "duplicates_unique",
+          "conflict_certificate"
+        ],
+        "ok": false,
+        "result_kind": "continuous_torus",
+        "status": "rejected"
+      },
+      "file": "rej_duplicate_huge_denominator.json",
+      "id": "rej_duplicate_huge_denominator",
+      "note": ""
+    }
+  ],
+  "pinned_verifier": {
+    "path": "checks/verify_lower_and_quantum.py",
+    "sha256": "da0a578ab9c4e7b9eba15d3b1648eb1ca47b11d320d665013e7b367023a2764d",
+    "version": "1.1.0"
+  },
+  "pod": "pod6_audit",
+  "schema": "pod6-torus-adversarial-expectations/1"
+}

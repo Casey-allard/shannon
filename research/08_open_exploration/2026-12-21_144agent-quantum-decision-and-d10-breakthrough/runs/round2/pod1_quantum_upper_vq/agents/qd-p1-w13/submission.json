@@ -1,0 +1,89 @@
+{
+  "agent": "qd-p1-w13",
+  "pod": "pod1_quantum_upper_vq",
+  "round": 2,
+  "tree": "tree-a7e8c2de89848c9d",
+  "task": "task-41",
+  "assignment": "Extend SEMANTICS_PROOF.md to the VQ-strengthened exact model: prove K_V validity, non-implication by K_i (Schur factor m), compression relations, exclusion theorem with homogeneous cone C_VQ cap {p=1} / weak-duality D<=0, Pod6 rational_farkas binding checklist, honest SCS status. Include conic sign erratum.",
+  "claim": "VQ_SEMANTICS_PROOF.md proves: (i) K_V=[[L_H2,L_HV_Q],[L_V_QH,L_V_Q2]] is the Gram matrix of {Hw} U {V_Q w} (w in W, dim W=540 at m=11) under <U,V>_tau=tau(U^dag V), hence K_V>=0 for every CLMW protocol, equivalently L_{(cH+dV_Q)^2}>=0 for all real c,d; (ii) the prior message blocks give only the 1/m Schur bound L_V_Q2 >= (1/m)L_V_QH L_H2^-1 L_HV_Q while K_V gives the m-fold stronger bound; scalar counterexample L_H2=1,L_HBi=1,L_Bi2=1 satisfies every K_i>=0 and aggregation but K_V=[[1,m],[m,m]] has determinant m(1-m)<0 for m>1; the 10 exported clique_K blocks are isotypic blocks of representative K_0(Q0); (iii) L_V_Q2 and L_(H-V_Q)^2 are compressions of K_V; three scalar compressions do not imply K_V; (iv) exact rational Farkas dual (y,lambda,Y_k>=0) with stationarity e_p=E^Ty+G^Tlambda-sum_k A_k^*(Y_k) and D=y^Tf+lambda^Th+sum_k Tr(Y_k M_k^0)=0, or equivalently homogeneous cone C_VQ={(t,x): t b-A_VQ x in K_VQ} Farkas for C_VQ cap {p=1}=empty, implies no m=11 protocol and alpha*(C7^2)<=10 (classical >=10 gives equality); implication needs only weak duality; x=0 feasible on t=1 slice so bare A^Tz=0,b^Tz<0 cannot exist and Pod6 system must homogenize with t free and p=1 normalization; (v) detailed Pod6 rational_farkas <-> full VQ model binding checklist (variables/blocks/equations, svec row/col-major, sqrt2/realification factors, orbit ordering, exact rational basis, T map, audit items); (vi) numerical SCS status honest: ALL pre-erratum +R runs are WITHDRAWN (invalid K_V<=0): old p~1.70e-4, scs_long1 p~3.888e-4, scs_longF1 p~1.846e-4 (latter two moved to WITHDRAWN_prerratum/). The only valid corrected-sign run is scs_corrF1.json (full 4957+749eq, 2001 iters/944 s, non-converged): p~0.02040740 (~1/49), dual upper bound ~0.02040739, eq 1.54e-8, ineq 5.29e-9, min eig -6.72e-5 (VQ blocks near nonnegative/positive); diagnostic only, does NOT show tightening. Also added Pod6 Form B feasibility_primal dictionary and verified rational toy fixtures for Form A and Form B (both accepted by v1.1.0). No exact certificate exists; alpha*(C7^2) in {10,11} unchanged.",
+  "status": "proved (written mathematical proof note for VQ semantics) + exact read-only hash/semantics verification of the corrected VQ model; no solver certificate; no corridor movement",
+  "critical_sign_convention": "Valid constraint is K_V(x)>=0. Corrected export stores PSD rows A=-R with R x = svec(K_V(x)) and b_psd=svec(K_V^0); slack s=b-Ax=+R x=+svec(K_V(x)) (VQ blocks have zero constant). Initial export stored A=+R, giving slack -svec(K_V(x)) and enforcing invalid K_V(x)<=0; fixed ~11:23 ET. Corrected interface SHA-256: 6b2f83ff697a5f9ee0372bd6035da4db4939bec3808d5685687b9d1c917470ef; corrected manifest model/VQ_MODEL_SHA256.json SHA-256: ab7f1a54f797dcd96af02f43ed2bf7fe09cd1e85b15e454edf5022014ebe7b8a. All 22 listed model file hashes verified OK by scripts/check_vq_model_semantics.py.",
+  "scripts": [
+    "scripts/check_vq_model_semantics.py",
+    "scripts/make_pod6_toy_fixtures.py"
+  ],
+  "outputs": [
+    "outputs/vq_model_semantics_check.json",
+    "outputs/pod6_toy_fixture_results.json",
+    "outputs/pod6_toy_fixture/toy_formA_manifest.json",
+    "outputs/pod6_toy_fixture/toy_formB_manifest.json",
+    "outputs/pod6_toy_fixture/formA_verifier_report.json",
+    "outputs/pod6_toy_fixture/formB_verifier_report.json"
+  ],
+  "files": [
+    "VQ_SEMANTICS_PROOF.md",
+    "README.md",
+    "submission.json",
+    "scripts/check_vq_model_semantics.py",
+    "scripts/make_pod6_toy_fixtures.py",
+    "outputs/vq_model_semantics_check.json",
+    "outputs/pod6_toy_fixture_results.json",
+    "outputs/pod6_toy_fixture/toy_formA_manifest.json",
+    "outputs/pod6_toy_fixture/toy_formB_manifest.json",
+    "outputs/pod6_toy_fixture/formA_verifier_report.json",
+    "outputs/pod6_toy_fixture/formB_verifier_report.json"
+  ],
+  "falsifier": [
+    "A point x with p(x)>0 that is exactly feasible for the corrected exact 32-block VQ system (equivalently an exact primal feasible normalized point) would show this strengthened relaxation cannot exclude m=11 (it would not construct an m=11 protocol nor prove alpha*>=11).",
+    "An exact rational Farkas certificate for C_VQ cap {p=1} (equivalently exact dual y,lambda,Y_k>=0 with A^Tz=e_p and D=b^Tz=0 in the full model, or accepted Pod6 rational_farkas manifest on the homogenized normalized full system) would prove alpha*(C7^2)<=10 and if alpha*>=11 were later constructed would refute one of them; no such certificate exists in current artifacts.",
+    "Finding that the corrected VQ tail rows in Apsd are not -R (i.e. slack not +svec(K_V(x))) would invalidate the model binding; our exact read-only check verified all listed hashes and constants, and the corrected interface documents maxdiff 0 for b-Ax vs +svec(K_V(x)). A certificate built from the old +R export is invalid because it enforces K_V<=0.",
+    "A counterexample to Theorem 1 (a CLMW protocol with K_V not PSD) would refute the Gram proof; impossible since K_V is a Gram matrix of operators under tau(U^dag V) with H,V_Q self-adjoint.",
+    "A valid derivation of K_V from the prior K_i blocks would refute the non-implication claim; the explicit scalar family K_i=[[1,1],[1,1]]>=0 with K_V=[[1,m],[m,m]] not PSD (m>1) falsifies that implication."
+  ],
+  "closed_bucket_check": "No closed classical upper-bound bucket (1-37) is revived or re-proposed. Only the open quantum alpha*(C7^2) degree-4 clique-localizer SDP semantics (VQ-strengthened exact model) is addressed. No classical spectral candidate, no Gap/strip claim, no SCS-only claim, no alpha*(C7^2)<=10 claim. Other pods' Round-1/Round-2 outputs were not modified; only own Round-2 agent dir written.",
+  "evidence": {
+    "deliverable": "VQ_SEMANTICS_PROOF.md (sections 1-8; includes critical conic sign erratum section 1.4).",
+    "proofs": {
+      "K_V_validity": "K_V is the block Gram matrix of {H w} U {V_Q w} under <U,V>=tau(U^dag V); PSD by Gram property; equivalent to L_{(cH+dV_Q)^2}>=0 for all real c,d because cH+dV_Q is Hermitian.",
+      "non_implication": "sum_i K_i = [[m L_H2,L_HV_Q],[L_V_QH,L_V_Q2]] >=0 gives Schur bound L_V_Q2 >= (1/m)L_V_QH L_H2^-1 L_HV_Q; K_V>=0 gives L_V_Q2 >= L_V_QH L_H2^-1 L_HV_Q (m times stronger). Scalar counterexample A=1,C_i=1,D_i=1: all K_i=[[1,1],[1,1]]>=0, aggregation C=m,D=m, K_V=[[1,m],[m,m]] det=m(1-m)<0 for m>1.",
+      "compressions": "L_V_Q2=[0,I]K_V[0;I]^T; L_(H-V_Q)^2=[I,-I]K_V[I;-I]^T; L_H2=[I,0]K_V[I;0]^T; compressions of PSD are PSD; conversely A=D=1,C=-2 gives all three nonneg but det K_V=-3<0.",
+      "exclusion_theorem": "For exact rational y,lambda>=0,Y_k>=0 satisfying e_p=E^Ty+G^Tlambda-sum_k A_k^*(Y_k) and D=y^Tf+lambda^Th+sum_k Tr(Y_k M_k^0)=0: D-p(x)=lambda^T(h-Gx)+sum_k Tr(Y_k M_k(x))>=0 on P_VQ, so p<=0; every genuine m=11 protocol gives averaged feasible point with p=1/(49d)>0, contradiction; alpha*(C7^2)<=10; with alpha>=10 equality. Equivalent homogeneous cone C_VQ={(t,x):t b-A_VQ x in K_VQ} Farkas for C_VQ cap {p=1}=empty; strict multiplier divides to D=0. Unconditional weak duality for implication; converse needs regularity not assumed.",
+      "normalization_gap": "x=0 feasible on t=1 VQ slice (b_eq=0, b_ineq>=0, only constant PSD old:M2_triv=diag(1,0,...,0), VQ constants zero, q=-e_p), so D>=0 always and only D=0 can exclude; bare Farkas A^Tz=0,b^Tz<0 impossible. Pod6 system must use homogenized variables (t=tau(1) free) plus normalization equation p=x_0=1; then normalization multiplier nu<0 (obj=nu<0) and t-stationarity is D=0."
+    },
+    "vq_model_semantics_check": {
+      "output_file": "outputs/vq_model_semantics_check.json",
+      "all_listed_hashes_ok": true,
+      "interface_sha256": "6b2f83ff697a5f9ee0372bd6035da4db4939bec3808d5685687b9d1c917470ef",
+      "manifest_sha256": "ab7f1a54f797dcd96af02f43ed2bf7fe09cd1e85b15e454edf5022014ebe7b8a",
+      "manifest_exported_utc": "2026-12-21T16:23:35Z",
+      "n_blocks": 32,
+      "dims": [42,20,12,6,24,12,24,12,48,24,50,49,84,40,24,12,48,24,48,24,96,48,84,40,24,12,48,24,48,24,96,48],
+      "svec_rows_total": 33048,
+      "rows_vq_10_blocks": 13552,
+      "b_psd_nonzero": [3444],
+      "b_psd_nonzero_values": [1.0],
+      "b_ineq_nonzero": [1],
+      "b_ineq_nonzero_values": [1.0],
+      "q_nonzero": [0],
+      "q_nonzero_values": [-1.0],
+      "vq_blocks_constant_zero": true,
+      "x_zero_feasible_on_as_built_t1_slice": true,
+      "Aeq793_T_max_abs_residual_float64": 0.0,
+      "Aeq793_T_exact_zero_in_float64": true,
+      "shapes_ok": true
+    },
+    "scs_status": {
+      "withdrawn_pre_erratum_runs": "All +R invalid-sign (enforced K_V<=0) SCS runs are WITHDRAWN: old p~1.6974e-4 (3875 iters/158 s), reduced scs_long1.json p~3.888e-4, full scs_longF1.json p~1.846e-4; the latter two files moved to agents/qd-pod1/outputs/WITHDRAWN_prerratum/. NOT evidence for valid model.",
+      "valid_corrected_sign_run": {"file": "agents/qd-pod1/outputs/scs_corrF1.json", "model": "VQ-strengthened FULL 4957 vars + 749 eq + 44 ineq + 32 PSD blocks, row-major corrected signs", "status": "solved (inaccurate - reached time_limit_secs)", "iters": 2001, "elapsed_s": 944.2438991069794, "p": 0.020407402617231993, "dual_upper_bound_on_p": 0.020407391963149463, "pobj_qTx": -0.020407402617231993, "dobj_negD": -0.020407391963149463, "gap": 1.0654082531484816e-08, "pres": 4.1870366298284175e-05, "dres": 1.2520602545347219e-05, "eq_resid": 1.5407370909919366e-08, "ineq_viol": 5.28684544713347e-09, "min_psd_eig": -6.718876807531527e-05, "negative_blocks": ["old:A1_triv", "old:A2_triv", "old:B1_triv", "old:B2_triv", "old:E_triv", "old:M2_std"], "vq_block_min_eigs": {"VQ:A1_triv": -1.2016748694179845e-10, "VQ:A1_std": -2.7783761027236183e-10, "VQ:A2_triv": 0.00014957121846363348, "VQ:A2_std": 0.00014957096154247273, "VQ:B1_triv": 5.142759581321008e-05, "VQ:B1_std": 0.0003265520703954473, "VQ:B2_triv": 4.937415496971095e-06, "VQ:B2_std": 0.0004896458952352826, "VQ:E_triv": 8.781429739764035e-05, "VQ:E_std": 8.781423303950353e-05}},
+      "interpretation": "NUMERICAL ONLY; the only valid corrected-sign SCS trajectory is non-converged/inaccurate with p~0.02040740 (~1/49 classical scale), dual upper bound ~0.02040739, eq residual 1.54e-8, ineq violation 5.29e-9, min PSD eig -6.72e-5 (mostly old blocks; VQ blocks near nonnegative/positive). It does NOT demonstrate numerical tightening from K_V, is not an exact primal witness or exact dual certificate, and does not prove infeasibility or feasibility. alpha*(C7^2) in {10,11} unchanged."
+    },
+    "pod6_formB_and_toy_crosscheck": {
+      "formB_definition": "Dual-feasibility encoded as feasibility_primal: PSD blocks Y_k (32) and lambda_l (44 1x1); free variables y_eq (749); L=4958 equations: for j=0..4956 sum_r E_{r,j} y_eq,r + sum_l G_{l,j} lambda_l - sum_k Tr(Y_k M_k^j) = delta_{j,p}; t-row -sum_k Tr(Y_k M_k^0) - sum_l h_l lambda_l = 0. Equivalent to stationarity (S_VQ) with normalization multiplier nu=-1 and D=0. Certificate blocks Y_k,lambda_l PSD + free_values y_eq; verifier v1.1.0 accepts Lx0 reconstruction map with reduced_y=[].",
+      "toy_model": "M(t,x)=diag(t+x,t-x)>=0, x<=0, p=x=1 (infeasible). Form A L=4 reduced_y=[0,0,1,-1] accepted=true; Form B L=2 blocks Y=0,lambda=1 map=2x0 accepted=true.",
+      "files": ["outputs/pod6_toy_fixture_results.json", "outputs/pod6_toy_fixture/toy_formA_manifest.json", "outputs/pod6_toy_fixture/toy_formB_manifest.json", "outputs/pod6_toy_fixture/formA_verifier_report.json", "outputs/pod6_toy_fixture/formB_verifier_report.json"],
+      "verifier_version": "verify_rational_farkas.py v1.1.0 (sha256 51f6f137dc1974f7063f11b9d2bbcaa864644b29245717156ae4b99860cd6886)"
+    },
+    "binding_checklist_summary": "Pod6 rational_farkas system: free scalars = t plus 4957 moments (or reduced z via exact N); PSD variables = 32 blocks + 44 1x1 inequality slacks; L=33048+749+44+1=33842 equations for full system with independent equalities (or 33886 with all 793); block-entry eqs <C_{b,a},X_b> - t M_b^0 - sum_j x_j R_b^j = 0; equality rows E x=0; inequality slacks X_sl=h t-Gx; normalization x_p=1 (unique nonzero RHS 1). Pod6 Farkas y maps to Y_b=S_b>=0, lambda_l>=0, y_eq free, nu<0 on normalization; x-stationarity gives E^Ty_eq+G^Tlambda-sum_b Tr(Y_b R_b^j)+nu delta_{j,p}=0; t-stationarity gives -sum_b Tr(Y_b M_b^0)-lambda^T h=0 i.e. D=0; obj=nu<0 -> z'=z/(-nu) satisfies A^T z'=e_p, D=0. Audit checklist includes exact rational w03 Gaussian-integer isotypic basis rebuild (float VQ arrays are float64 images with sqrt2,sqrt10 factors), congruence/multiplicity weights, orbit ordering, svec rowmajor/colmajor and sqrt2/realification factors, A=-R erratum, hash binding, no omitted VQ blocks, exact PSD elimination, reconstruction map, deterministic fresh Pod6 verifier."
+  },
+  "verified_by": "Self: exact read-only model hash/semantics check (outputs/vq_model_semantics_check.json; all 22 model files match post-erratum VQ_MODEL_SHA256.json; interface and manifest hashes recorded). Mathematical proofs in VQ_SEMANTICS_PROOF.md are written proofs; independent audit by another agent/pod not performed by this worker (Pod 6 owns fresh independent audit). No exact solver certificate exists to verify."
+}

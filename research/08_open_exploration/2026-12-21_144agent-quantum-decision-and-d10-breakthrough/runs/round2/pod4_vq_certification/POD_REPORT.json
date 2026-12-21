@@ -1,0 +1,385 @@
+{
+  "pod": "pod4_vq_certification",
+  "campaign": "2026-12-21_144agent-quantum-decision-and-d10-breakthrough",
+  "round": 2,
+  "lead": "qd-pod4",
+  "reallocation": "R2-4 task-44: redirect Pod4 to independent V_Q certificate/model audit",
+  "timeline": {
+    "tree": "tree-a7e8c2de89848c9d",
+    "task": "task-44",
+    "root_tasks": [
+      "qd-pod4",
+      "qd-reallocate"
+    ]
+  },
+  "headcount": 24,
+  "worker_count": 23,
+  "roster_file": "ROSTER.json",
+  "status": "complete_honest_negative_no_certificate",
+  "corridor": {
+    "upper": 3.3176672073940954,
+    "lower_certified": 3.2588407547461085,
+    "moved": false,
+    "certificate_obtained": false,
+    "alpha_star_bracket": "10 <= alpha*(C7^2) <= 11 (open)"
+  },
+  "headline": "NO CERTIFICATE obtained. The intended V_Q Gram localizer K_V>=0 is mathematically valid, and the corrected Pod1 export (16:23:35Z, manifest ab7f1a54..., interface 6b2f83ff...) is structurally consistent and hash-verified. A CRITICAL sign erratum was found and fixed: the initial 16:11:21Z export stored the 13,552 VQ PSD rows as +R instead of -R, so the conic slack b-Ax=-svec(K_V(x)) enforced the invalid K_V(x)<=0 (NSD); the same bug was in Round-1 scs_vq_probe.py, whose p=1.697e-4 is WITHDRAWN. After the -R re-export, corrected-sign diagnostics sit near p~1/49=0.020408 (not 1.7e-4): w06 single-block CLARABEL AlmostSolved p=0.0204077; w12 SCS p=0.0204101; w07 SCS p=0.0204030; w16 CVXPY-SCS p=0.0204081; qd-pod2 SCS p=0.0204083. No corrected-sign primal/dual or exact rational/interval certificate exists; no m=11 exclusion signal. alpha*(C7^2) in {10,11} remains open; corridor unchanged.",
+  "critical_erratum": {
+    "what": "Initial Pod1 VQ export (exported_utc 2026-12-21T16:11:21Z, manifest bcc79eda.../interface 43a84a35...) stored VQ PSD rows 19496:33048 as +Rstack (R x = svec(K_V(x))) instead of -Rstack; old 22 blocks used A=-R. With A x + s = b, s in K, the VQ slack was s = -R x = -svec(K_V(x)), enforcing K_V(x) <= 0 (NSD) instead of the valid K_V(x) >= 0.",
+    "detected_by": [
+      "qd-p4-w12",
+      "qd-p4-w08",
+      "qd-pod4 lead",
+      "qd-pod2",
+      "qd-p4-w20",
+      "qd-p4-w21"
+    ],
+    "consequences": "Round-1 scs_vq_probe.py stacked +R with b=0 and its p=1.697e-4 / \"120x drop\" is WITHDRAWN; pre-fix solve/dual artifacts are not evidence for the valid V_Q model. At the Round-1 SCS candidate K_V min/max eig = -0.0426222975 / +2.6737433901, so the pre-fix exported slack min eig = -2.673743.",
+    "fix": "Pod1 re-exported at 2026-12-21T16:23:35Z with A_vq = -Rstack exactly in full/reduced rowmajor/colmajor; manifest ab7f1a54...; interface updated (final sha 6b2f83ff...). Lead verified export_equals_minus_R=true, max|tail+R|=1400.82, max|tail-R|=0.0; VQ_blocks_rowmajor.npz remains raw +R coefficient blocks (unchanged, b05bd57f...).",
+    "superseded_hashes": {
+      "VQ_full_Apsd_rowmajor": "d31132f7...",
+      "VQ_full_Apsd_colmajor": "e856cdd3...",
+      "VQ_red4208_Apsd_rowmajor": "df0cd59a...",
+      "VQ_red4208_Apsd_colmajor": "ff7e1246...",
+      "manifest": "bcc79eda...",
+      "interface": "43a84a35..."
+    },
+    "corrected_hashes": {
+      "VQ_full_Apsd_rowmajor": "51caee1a030490871b4ec1fd892a2e4b1ca75a5da9f2a5da871bfb83b199b2ad",
+      "VQ_full_Apsd_colmajor": "cd68fa434fcf1784c37851f1639b7669a2fb89169cc809c50c2ca7e490db8db9",
+      "VQ_red4208_Apsd_rowmajor": "3d1a3a2d6ae8e74f4833c522ba806ba8022ca7a0e1ba8a404b7551225a9f8457",
+      "VQ_red4208_Apsd_colmajor": "5fcc30dcbfdb02d1b7499eee189bfece436b55778ec14cfcc586ec786b7c1724",
+      "manifest": "ab7f1a54f797dcd96af02f43ed2bf7fe09cd1e85b15e454edf5022014ebe7b8a",
+      "interface_final": "6b2f83ff697a5f9ee0372bd6035da4db4939bec3808d5685687b9d1c917470ef"
+    },
+    "residual_minor": "w01: interface header still prints Generated 16:11:21Z vs manifest 16:23:35Z (minor); w01 48/49 checks pass. w18 confirms 21/21 final interface hash rows resolve."
+  },
+  "model_validity": {
+    "verdict": "INTENDED K_V>=0 VALID; corrected export valid and structurally consistent; pre-fix export invalid (fixed)",
+    "definition": "W=span{1} u {A_{j,x}} dim 540 (m=11,N=49); B_i(Q0)=sum_{u in Q0} A_i^u; V_Q=sum_i B_i(Q0); K_V=[[L_H2,L_HVQ],[L_VQH,L_VQ2]] = Hilbert-Schmidt Gram matrix of {H w, V_Q w}; valid for every protocol from H,V_Q self-adjoint and tau positive tracial (no V_Q<=H, no commutation, no H=I/d).",
+    "operator_facts": [
+      "B_i(Q0)>=0, B_i(Q0)<=H",
+      "B_i(Q0) B_j(Q0)=0 for i!=j (clique confusability)",
+      "V_Q^2 = sum_i B_i(Q0)^2",
+      "L_{V_Q^2} bottom-right block of K_V; L_{(H-V_Q)^2}=[I,-I]K_V[I;-I]^T compression",
+      "V_Q<=H FALSE: exact m=2,d=2 protocol has H-V_Q det -3/16, eigen -1/4; L_{R_Q} min eig -0.04565 INVALID and not imposed",
+      "K_V not implied by ten K_i: sum_i K_i = [[m L_H2, L_HVQ],[L_VQH,L_VQ2]]; Schur complement m-times weaker"
+    ],
+    "pre_fix_invalidity": "VQ rows +R enforced K_V<=0; fixed to -R at 16:23:35Z.",
+    "documentation_erratum_w02": "Interface \u00a72 claim \"L_{V_Q^2} is also m x old block AA\" is blockwise FALSE in the fixed H0-reduced basis: old K_0 AA times 11 differs from AA_V by 20.0%-46.6% relative max-norm across all 10 blocks (abs max 120). True statement: L_{V_Q^2}=sum_i L_{A_i(Q0)^2}; only L_{H^2} is blockwise identical to old HH. Exported VQ AA blocks match the true operator sum (w02 rebuild).",
+    "naming_hazard": "Prior DEFINITIONS.md B_i(Q)=H-A_i(Q) vs Round-2 interface B_i(Q0)=sum_{u in Q0} A_i^u; must not mix (w13/w20)."
+  },
+  "structure_audit": {
+    "n_vars": 4957,
+    "var_layout": "old 0..391, X 392..411, E 412..1874, T 1875..4956",
+    "psd_blocks": 32,
+    "psd_dims_old": [
+      42,
+      20,
+      12,
+      6,
+      24,
+      12,
+      24,
+      12,
+      48,
+      24,
+      50,
+      49,
+      84,
+      40,
+      24,
+      12,
+      48,
+      24,
+      48,
+      24,
+      96,
+      48
+    ],
+    "psd_dims_vq": [
+      84,
+      40,
+      24,
+      12,
+      48,
+      24,
+      48,
+      24,
+      96,
+      48
+    ],
+    "psd_rows": 33048,
+    "psd_rows_old": 19496,
+    "psd_rows_vq": 13552,
+    "Apsd_rowmajor_nnz": 3463538,
+    "Apsd_old_nnz": 268671,
+    "Apsd_vq_nnz": 3194867,
+    "Aeq793_rank": 749,
+    "Aeq749_rank": 749,
+    "Aineq44_rank": 21,
+    "Aineq44_aug_rank": 22,
+    "T_shape": [
+      4957,
+      4208
+    ],
+    "T_nnz": 18745,
+    "T_exact_integer_denominators": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "Aeq793_T_residual": 0.0,
+    "reduced_Apsd_nnz_each": 6811320,
+    "reduced_Aineq_nnz": 202,
+    "b_psd_nonzero_rows": [
+      3444
+    ],
+    "b_psd_values": [
+      1.0
+    ],
+    "b_ineq_nonzero_rows": [
+      1
+    ],
+    "b_ineq_values": [
+      1.0
+    ],
+    "q_nonzero": [
+      0
+    ],
+    "q_values": [
+      -1.0
+    ],
+    "svec": "rowmajor upper-triangle sqrt2 realified [[Re,-Im],[Im,Re]] for SCS; colmajor (outer j, inner i<=j) for CLARABEL PSDTriangleConeT; A_col=A_row[perm] exact full+reduced; perm bijection 33048, 32868 rows move, 180 fixed",
+    "sign_convention": "PSD rows A=-R with R x = svec(B(x)); slack b-Ax=+svec(B(x)); nonneg rows A_ineq x + s <= b_ineq; b_ineq row1: 49p<=1",
+    "independent_rebuilds": "w02 independent-from-definitions rebuild matches Pod1 VQ blocks max abs diff 4.019e-14 over 67,194,864 entries (0 >1e-6); w04 independent rebuild old+(-R) rowmajor diff nnz 0; w16 same; w05 baseline B749 + 10 VQ blocks only, 96/96 checks."
+  },
+  "exact_reduction": {
+    "w11": "equality elimination 4957->4208 vars (749 independent from 793; 44 redundant augmented rows); inequalities 44 -> 19 essential / 25 implied modulo equalities (RHS-compatible nonneg LP witnesses); common-kernel facial reduction removes 61 real dims (53 base + 8 VQ: VQ:A1_triv 4, VQ:A1_std 4), dims 1219->1158, rows 33048->30517 (base 17449, VQ 13068, max residual 1.4e-8); native complex Hermitian cones cut PSD rows 33048->17494 (-47.1%), after facial 30517->16219; Aut=392; S11xAut=15,647,385,600; H0=29,030,400; D4 ordered-pair orbits 325; H0 site-pair index 1625.",
+    "w05": "cleaned raw->clean: A 19593x4957, stored nnz 749,500, explicit zeros 479,623, true nnz 269,877; 552 forced-zero variables are 552 unit equality rows (X=3,E=177,T=372), Aord_clean has 0 all-zero columns; old53 rank 27; old53+552=579; E_aug_core_778 rank 746; Aeq749 rank 749; nullities 4930->4378->4211->4208; 44 ineq rank 21/aug 22, only exact duplicate pair (3,4); after T rows 7,11,23 zero.",
+    "w03": "realified-Hermitian row structure checked; duplicate rows bitwise exact; B-antisymmetry <=2.01e-14; 8112 unique rows, 5440 duplicates-beyond-first, 3481 groups, 1767 exact-zero rows; at Round-1 SCS candidate union reduced min eig -0.04262229752573979 vs direct 1080x1080 -0.042622297477293514 (diff 4.845e-11 abs; float32 quantization; interface claimed exact match to last digit is too strong)."
+  },
+  "corrected_sign_diagnostics": {
+    "note": "All diagnostics, NOT certificates; none reaches a valid primal/dual certificate or exclusion.",
+    "w06_single_VQ_A1triv_block_CLARABEL": "AlmostSolved, 6 iters, 27.86s, p=0.020407717656, dual -0.020408323531, eq res 6.91e-10, ineq viol 0, PSD min +2.588e-6 (s) / -2.692e-7 (b-Ax); omits 31/32 PSD blocks -> not decisive.",
+    "w06_full_clarabel": "corrected export COLUMN-major, chordal 88 PSD cones, 10,131 vars, 35,239 constraints, 791,217 nnz after 1e-12 cleanup; zero iterations before manual stop ~278 s; no status/residuals.",
+    "w07_SCS_corrected": "196 iters / 151.9s inaccurate/time-limited: p=0.0204030169, dual bTy=0.0206657>0, eq 6.3e-8, ineq -1.7e-7, PSD min eig -2.124e-4; no Farkas/infeasibility signal.",
+    "w08_CLARABEL_corrected": "setup+chordal decomposition complete (88 cones, 9381 vars, 34489 constraints, nnz 6,821,868); zero iterations logged before 150s timeout; no status.",
+    "w12_SCS_corrected": "401 iters / 215.8s inaccurate/time-limited: p=0.020410126172, dual -0.020414469434, eq 3.7e-8, ineq viol 9.6e-5, overall PSD slack min -9.67e-5 (old:E_triv); VQ blocks valid orientation: block eigs min >= -2.685e-10, max +2.48194 (lead inspected post JSON). NOTE: w23 snapshot claimed w12 double-flipped; final w12 post file contradicts that (VQ eigs positive).",
+    "w16_CVXPY_SCS_corrected": "optimal_inaccurate, 301 iters, p=0.020408117756 (~1/49 cap), min PSD eig -1.324e-4 (old:E_triv), eq 1.186e-7, ineq 1.397e-7; HiGHS diagonal LP optimal p=1/49=0.020408163265, zero residuals, 0.59s.",
+    "qd_pod2_independent_SCS": "240s/405 iters p=0.020408282 (pres 9.72e-5, dres 1.07e-3, min PSD eig -1.18e-4 old:E_triv; VQ worst -1.06e-6)."
+  },
+  "certificate_status": {
+    "rational_farkas": "NONE",
+    "interval_certificate": "NONE",
+    "npa_degree4": "NONE",
+    "lean_module": "NONE",
+    "exact_rational_export": "VQ_exact_rational_* ABSENT/PENDING; real blocks are float32/float64 algebraic images (sqrt2,sqrt10); 2,695,369 float32 underflow entries <1e-12 (w06). Exact rational/integer isotypic export required before any exact Farkas certificate (interface \u00a76).",
+    "legacy_near_dual": "w07 legacy y: bTy=+8.491e-5>0 (not Farkas even on wrong sign), stationarity 9.786e-11 only on superseded +R matrix; on corrected model residual 877.286 -> invalid. Exact dyadic rationalization fails exact stationarity. Discarded.",
+    "verifier_tools": "checks/verify_rational_farkas.py v1.0.1 sha 37bf62ac..., selftest 47/47; w19 42/42 roundtrip cases; w14 synthetic accepted exclusion + feasibility prototypes; w15 accepted feasibility manifest only for scalar row1 49p<=1 slice (sha 44dbf892...), explicitly NOT a VQ certificate. Full 32-block dense rational parse cost L*64,877 cells (48.6M at L=749 -> 2.2B at L~33,885); sparse/streaming or reduced/split needed."
+  },
+  "pod5_pod2_handoff": {
+    "to_pod5": "Nothing to kernel-certify yet. On any rational dual: wrap rational_farkas exclusion_certificate with psd_factors weights/vectors, y/map/reduced_y, claimed_dual_objective<0, reconstruction system/blocks/equations sha256 bound to CORRECTED-sign hashes; run verify_rational_farkas.py + Pod5 PSD/Cholesky/Farkas modules; Lean kernel proof then binds only supplied rational system (model-to-C7^2 binding via interface/hashes).",
+    "to_pod2": "Continue independent corrected-sign solve (COLUMN-major CLARABEL), evaluate K_V>=0 on m=11 POVM candidates, confirm no R_Q>=0 constraint; no m=11 code (Round-1 best residual 1.6388e-6)."
+  },
+  "errata_and_notes": [
+    "CRITICAL sign erratum (+R pre-fix -> invalid K_V<=0) fixed by Pod1 re-export 16:23:35Z (-R); Round-1 scs_vq_probe p=1.697e-4 WITHDRAWN.",
+    "w02 documentation erratum: L_{V_Q^2} is NOT blockwise m*old AA; true L_{V_Q^2}=sum_i L_{A_i(Q0)^2}; exported blocks match true sum.",
+    "Naming hazard: prior B_i(Q)=H-A_i(Q) vs Round-2 B_i(Q0)=sum_{u in Q0} A_i^u.",
+    "w01 minor: interface header timestamp still says Generated 16:11:21Z though updated; 48/49 checks pass; only minor failure.",
+    "w03: interface claim union vs direct min eig exact match too strong (diff 4.845e-11 abs, float32 R quantization); consistent, no sign/scale/perm error.",
+    "w23 snapshot (11:31 ET) predates final corrected-sign results; its \"w12 double-flipped\" note is contradicted by w12 final post JSON (VQ block eigs positive); its \"no corrected-sign result\" is superseded by w06/w07/w12/w16/qd-pod2 diagnostics listed above.",
+    "w05: 552 forced-zero variables are forced by 552 valid unit equality rows, NOT zero columns of Aord_clean.",
+    "w14: float32 underflow/denormal entries exist in real VQ blocks; not exact-rational certified; exact export pending.",
+    "w11: facial reduction numerical kernels residual <=1.4e-8; native complex Hermitian cone reformulation rows 33048->17494."
+  ],
+  "pod1_wrap_addendum": {
+    "reported_by": "qd-pod1 R2 wrap status",
+    "interface_final_sha256": "49f5f472cfcd05d90ec81620697d4314047a6ac400bc7ba13b00c21a2912ae70",
+    "interface_changes": "doc corrections from w01 + manifest note (21 files) + \u00a78 M3 addendum; corrected VQ model hashes unchanged (rowmajor 51caee1a..., colmajor cd68fa43..., red rowmajor 3d1a3a2d..., red colmajor 5fcc30dc..., manifest ab7f1a54...)",
+    "new_M3_localizer": "M3 = Gram{H w, B0(Q0) w, V_Q w} built by Pod1; valid stronger localizer; 10 blocks dims [126,60,36,18,72,36,72,36,144,72], 30,324 svec rows; file VQM3_full_A_M3_rowmajor.npz sha fef0d53f6f6e33d40834bdd2fae7b0c8acb12d426e4d97dbe0886151708d70f6; manifest VQM3_MODEL_SHA256.json sha cb0112c16bb5cbb930ace2a0b742d8ade1c6b94c5fc7e7404a65589581ead52f",
+    "M3_probe": "at corrected VQ SCS point K0/KV PSD but M3 violated up to -2.48e-4 (8/10 blocks) -> stronger valid constraint for Round 3 / independent test; NO M3 SDP solve run by Pod1 (wrap-up)",
+    "VQ_corrected_SCS": "Pod1 corrected-sign SCS on VQ model p=0.02040740 (dual +0.02040739) => VQ alone numerically feasible at ~1/49, no exclusion; pre-errata runs withdrawn",
+    "note": "Not audited by Pod4 (arrived post-wrap); recorded for Round 3 / independent M3 test. VQ model hashes unchanged so Pod4 Round-2 audit remains valid for the VQ model."
+  },
+  "agents": [
+    {
+      "agent": "qd-p4-w01",
+      "dir": "agents/qd-p4-w01",
+      "has_submission": true,
+      "has_readme": true,
+      "verdict": "PASS_HASH_INTERFACE_AUDIT_WITH_HEADER_TIMESTAMP_NOTE: post-fix model files 21/21 match manifest ab7f1a54... and corrected interface 6b2f83ff... hash table 21/21; 48/49 checks pass; only minor failure is interface header still prints Generated 16:11:21Z vs manifest exported_utc 16:23:35Z. No hash mismatch/missing listed/unlisted model file. Pre-fix +R export was mathematically sign-inconsistent and its Round-1 SCS p~1.70e-4 result is withdrawn per interface ERRATUM. VQ_exact_rational_* export sti"
+    },
+    {
+      "agent": "qd-p4-w02",
+      "dir": "agents/qd-p4-w02",
+      "has_submission": true,
+      "has_readme": true,
+      "verdict": "VALID_RECONSTRUCTION: independent rebuild matches Pod1 VQ block export up to float32 rounding (max abs diff 4.019e-14; 0 entries >1e-6); corrected-sign round-2 model verified (-R tail, manifest sha ab7f1a54\u2026, all 21 hashes match). One documentation erratum: L_{V_Q\u00b2} is NOT m\u00d7old K_0 AA blockwise in the fixed H0 basis (20.0\u201346.6% relative max-norm discrepancy); exported coefficients match the true sum definition. No coefficient/certificate defect in VQ blocks."
+    },
+    {
+      "agent": "qd-p4-w03",
+      "dir": "agents/qd-p4-w03",
+      "has_submission": true,
+      "has_readme": true,
+      "verdict": "VALID_BLOCKS - no critical invalidity found in the corrected V_Q blocks/rows; minor float32-rounding caveats only"
+    },
+    {
+      "agent": "qd-p4-w04",
+      "dir": "agents/qd-p4-w04",
+      "has_submission": true,
+      "has_readme": true,
+      "verdict": "POST-FIX PASS \u2014 148/148 checks passed, 0 failures, elapsed 19.61 s; zero dimension/index/hash mismatches on the current Pod1 export (manifest sha256 ab7f1a54\u2026, exported 2026-12-21T16:23:35Z, VQ rows -Rstack). Pre-fix +R export (manifest bcc79eda\u2026, 16:11:21Z) is recorded as superseded sign erratum and preserved under outputs/pre_fix_plusR/."
+    },
+    {
+      "agent": "qd-p4-w05",
+      "dir": "agents/qd-p4-w05",
+      "has_submission": true,
+      "has_readme": true,
+      "verdict": "PASS (96/96 exact checks). Strengthened V_Q model = independently rebuilt non-V_Q baseline B749 + 10 appended V_Q PSD blocks only. A Round-1 sign-convention erratum in the V_Q SCS probe was found; Round-2 export uses the corrected -R sign. No SDP solve or certificate is claimed."
+    },
+    {
+      "agent": "qd-p4-w06",
+      "dir": "agents/qd-p4-w06",
+      "has_submission": true,
+      "has_readme": true,
+      "verdict": "No certificate, bound, or exclusion obtained. Full corrected-sign CLARABEL feasibility attempt reached chordal setup but zero iterations before stop (~278 s). Smallest exact solved subsystem (single VQ:A1_triv PSD block only) is AlmostSolved at the 49p<=1 cap p=0.0204077; it omits 31/32 PSD blocks and is not decisive."
+    },
+    {
+      "agent": "qd-p4-w07",
+      "dir": "agents/qd-p4-w07",
+      "has_submission": true,
+      "has_readme": true,
+      "verdict": "NO DUAL/FARKAS CERTIFICATE on corrected valid V_Q model; corrected model numerically feasible near p~1/49 (diagnostic only); alpha*(C7^2) in {10,11} remains open."
+    },
+    {
+      "agent": "qd-p4-w08",
+      "dir": "agents/qd-p4-w08",
+      "has_submission": true,
+      "has_readme": true,
+      "verdict": "No certified value and no converged diagnostic. The corrected-sign Clarabel attempt completed model setup and chordal decomposition (32 PSD cones -> 105 -> 88 after merge; 9381 variables, 34489 constraints, nnz(A)=6,821,868) but logged zero iterations before an external 150 s timeout killed it. No p value, residuals, or PSD eigenvalues of a solution were obtained. Separately we found and numerically verified a sign error in the pre-fix V_Q export: VQ rows were +R_k = +svec(K_V(x)) while old rows"
+    },
+    {
+      "agent": "qd-p4-w09",
+      "dir": "agents/qd-p4-w09",
+      "has_submission": true,
+      "has_readme": true,
+      "verdict": "NO certificate. Corrected-sign model passes structural/hash audit (all 21 manifest sha256 match; exported_utc 2026-12-21T16:23:35Z; A_vq = -R exactly, max|A_vq + R|=0; old rows A=-R; svec column/row-major permutation verified; reduced parameterization consistency exact). No dual candidate is dual feasible on the valid model with b^T y <= 0: legacy w07 dual y (sha f50af585...) is dual feasible (stationarity 9.79e-11) only in the superseded +R orientation, gives b^T y = +8.491003e-5 > 0 (not exclu"
+    },
+    {
+      "agent": "qd-p4-w10",
+      "dir": "agents/qd-p4-w10",
+      "has_submission": true,
+      "has_readme": true,
+      "verdict": "No valid rational dual, interval certificate, or accepted rational_farkas manifest for the corrected-sign V_Q-strengthened model exists at this seat. The apparent near-dual is an artifact of the superseded wrong-sign model. Corrected-sign solver evidence is inaccurate/incomplete and numerically near p~1/49, not an exclusion. Record the sign erratum and wait for (i) corrected-sign exact rational model export and (ii) a converged corrected-sign primal/dual candidate before rational-dual extraction"
+    },
+    {
+      "agent": "qd-p4-w11",
+      "dir": "agents/qd-p4-w11",
+      "has_submission": true,
+      "has_readme": true,
+      "verdict": "Complete exact reduction/ledger for the corrected-sign V_Q-strengthened 32-block/4957-var SDP. Main exact gains: equality elimination 4957->4208 vars (749 independent rows from 793; 44 redundant); inequality compression 44->19 essential/25 implied; native complex Hermitian cones cut PSD rows 33048->17494 (47.1%, or 30517->16219 after facial); common-kernel facial reduction removes 61 real block dims (53 base + 8 VQ: VQ A1_triv/A1_std 4 each) lowering rows 33048->30517. Model is already fully blo"
+    },
+    {
+      "agent": "qd-p4-w12",
+      "dir": "agents/qd-p4-w12",
+      "has_submission": true,
+      "has_readme": true,
+      "verdict": "The intended V_Q Gram localizer K_V = [[L_H2, L_HVQ],[L_VQH, L_VQ2]] is a valid PSD consequence of every genuine protocol (Gram of {H w, V_Q w}; no V_Q<=H needed). HOWEVER the initial Round-2 export and Round-1 scs_vq_probe.py had a critical sign error: the 10 VQ PSD blocks (13,552 rows) were stored as A=+R where R x=+svec(K_V(x)), while the conic convention is A=-R for Ax+s=b, s in K; with b=0 this enforced the invalid K_V(x)<=0 (NSD), which excludes every genuine protocol. Pod1 re-exported the"
+    },
+    {
+      "agent": "qd-p4-w13",
+      "dir": "agents/qd-p4-w13",
+      "has_submission": true,
+      "has_readme": true,
+      "verdict": "verified_exact_operator_algebra_and_exports_no_new_certificate"
+    },
+    {
+      "agent": "qd-p4-w14",
+      "dir": "agents/qd-p4-w14",
+      "has_submission": true,
+      "has_readme": true,
+      "verdict": "NO CERTIFICATE for the real V_Q-strengthened SDP. Corrected export verified: 21/21 SHA-256 hashes OK; 32 blocks / 33048 rows; corrected VQ tail equals -R exactly (float), colmajor permutation OK; b_psd nonzero only row 3444. Exact rational export PENDING/absent at audit time -> real 32 blocks remain float32/float64 images of algebraic coefficients (sqrt2, sqrt10; float32 denormal noise) and are NOT exact-rational certified. Toolchain PROVEN on exact prototype: Pod6 feasibility_certificate accept"
+    },
+    {
+      "agent": "qd-p4-w15",
+      "dir": "agents/qd-p4-w15",
+      "has_submission": true,
+      "has_readme": true,
+      "verdict": "NO accepted rational Farkas/exclusion certificate; honest negative/blocked record. Corrected model hashes verified (manifest ab7f1a54..., 0/21 mismatches). Legacy w07 dual candidate: stationarity 9.8e-11 on wrong-sign (+R) matrix but b\u00b7y=+8.491e-5>0 and 877.29 on corrected matrix -> invalid. Corrected-model SCS dual: stationarity 0.0673, b\u00b7y=+0.0206657>0 -> not Farkas. Exact rationalization of legacy candidate fails exact stationarity (~850 residual at bits 8/10/12). Candidate only yields weak-d"
+    },
+    {
+      "agent": "qd-p4-w16",
+      "dir": "agents/qd-p4-w16",
+      "has_submission": true,
+      "has_readme": true,
+      "verdict": "NO CERTIFICATE / NO VALID BOUND. The published-sign SCS suppression (p=1.697e-4) came from the sign erratum (+R rows enforcing invalid K_V<=0) and must not be used as evidence of m=11 exclusion. On the corrected-sign model our independent CVXPY-SCS path reaches the p=1/49 cap (optimal_inaccurate, min PSD eig -1.324e-4), and the HiGHS diagonal-relaxation LP attains p=1/49 exactly with zero residuals. alpha*(C7^2) in {10,11} remains open."
+    },
+    {
+      "agent": "qd-p4-w17",
+      "dir": "agents/qd-p4-w17",
+      "has_submission": true,
+      "has_readme": true,
+      "verdict": "PASS ON SVEC ORDERING WITH CONVERSION WARNING; VQ SIGN ERRATUM RECORDED AND VERIFIED FIXED"
+    },
+    {
+      "agent": "qd-p4-w18",
+      "dir": "agents/qd-p4-w18",
+      "has_submission": true,
+      "has_readme": true,
+      "verdict": "PASS"
+    },
+    {
+      "agent": "qd-p4-w19",
+      "dir": "agents/qd-p4-w19",
+      "has_submission": true,
+      "has_readme": true,
+      "verdict": "handoff_ready_no_certificate"
+    },
+    {
+      "agent": "qd-p4-w20",
+      "dir": "agents/qd-p4-w20",
+      "has_submission": true,
+      "has_readme": true,
+      "verdict": "INTENDED K_V>=0 IS VALID; initial export sign was invalid and is corrected in republished model. No certificate/infeasibility claim by this seat."
+    },
+    {
+      "agent": "qd-p4-w21",
+      "dir": "agents/qd-p4-w21",
+      "has_submission": true,
+      "has_readme": true,
+      "verdict": "ERRATUM CONFIRMED AND FIXED at this snapshot: pre-fix export had VQ rows = +R (invalid K_V<=0 overconstraint; Round-1 SCS p~1.70e-4 withdrawn); post-fix export rows = -R exactly (max|A+R|=0), slack=+svec(K_V(x)); corrected-sign SCS diagnostic returns p~0.02041 (inaccurate/time-limited, not feasible). Reference V_Q artifacts independently re-verified: PASS (25 checks, 0 failed); Round-2 VQ_MODEL_INTERFACE.md/model: PASS (20 checks, 0 failed). AUDITED (FINAL SNAPSHOT): 23/23 worker dirs populated,"
+    },
+    {
+      "agent": "qd-p4-w22",
+      "dir": "agents/qd-p4-w22",
+      "has_submission": true,
+      "has_readme": true,
+      "verdict": "COMPLETE \u2014 consolidated validity report; current model valid/structure-consistent; no primal/dual certificate; no alpha*<=10 claim."
+    },
+    {
+      "agent": "qd-p4-w23",
+      "dir": "agents/qd-p4-w23",
+      "has_submission": true,
+      "has_readme": true,
+      "verdict": "NO CERTIFICATE. alpha*(C7^2) in {10,11} remains open; corridor 3.2588407547461085 <= Theta(C7) <= 3.3176672073940954 unchanged. The valid V_Q Gram localizer K_V>=0 is mathematically valid, and after the corrected re-export (16:23:35Z) the 32-block model is structurally exact and 21/21 hash-verified (32 blocks = 22 old + 10 VQ; 19,496+13,552=33,048 svec rows; 4,957 vars / 4,208 reduced; A_col=A_row[perm]; E793@T=0; rank 749; VQ rows now -R). CRITICAL ERRATUM: initial Pod1 Round-2 export stored VQ"
+    },
+    {
+      "agent": "qd-pod4",
+      "dir": "agents/qd-pod4",
+      "has_submission": true,
+      "has_readme": true,
+      "verdict": "NO CERTIFICATE. Intended K_V>=0 valid; initial export had +R sign error enforcing K_V<=0 (invalid, p=1.697e-4 withdrawn); Pod1 re-export 16:23:35Z corrected to -R (lead verified VQ rows == -Rstack exactly). Corrected model structurally consistent/hash-verified (32 blocks/33,048 rows/4,957 vars; T 4,957x4,208). Corrected-sign diagnostics near p~1/49=0.020408, no exclusion signal; no primal/dual/rational/interval certificate. alpha*(C7^2) in {10,11} open; corridor unchanged."
+    }
+  ],
+  "all_members_have_submission": true,
+  "all_members_have_readme": true,
+  "pod5_readiness_note": {
+    "source": "qd-p5-w19 Round-2 readiness message",
+    "lean": "rational_farkas system-form Farkas semantics compiled/verified (39 decls, Pod5.RFSystem + rational_farkas_infeasible)",
+    "model_binding_audit_of_pod1_w10_corrected_vq_system": "PASS 50/50; vq_system.json sha256 8d7c8266...1d6b3; 32 Y_k blocks dims up to 96 + 44 lambda 1x1; 749 free y_eq; L=4958; corrected model hash record ab7f1a54...; pre-fix hashes d31132f7/e856cdd3/ff7e1246 rejected",
+    "status": "shipped manifest diagnostic only; NO certificate; Pod4 has no rational dual to hand over",
+    "details_path": "runs/round2/pod5_lean_round2/agents/qd-p5-w19/MODEL_BINDING_AUDIT.md"
+  }
+}

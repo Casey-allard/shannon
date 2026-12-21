@@ -1,0 +1,147 @@
+{
+  "agent": "qd-p2-w06",
+  "pod": "pod2_vq_model_cert",
+  "assignment": "Independent evaluation of K_V on round-1 SCS candidates scs_probe_x.npz and scs_vq_x.npz",
+  "claim": "Independent full-space (1080x1080 complex Hermitian) reconstruction confirms the reported K_V violation at scs_probe_x: min eig = -0.04262229747729354 (Pod1 reported -0.042622297477293514, diff 2.8e-17; canonical 10-block union min -0.04262229752573979 vs reported -0.042622297525739636), while K_0 min eig = -1.2179e-17 (PSD to roundoff). At scs_vq_x: K_V spectrum range [-2.126492592242528e-06, +5.772807172321945e-06], min eig -2.126492592242528e-06, still violates K_V by 2.13e-6; other block violations old:M2_triv -1.2767528853957488e-05, old:M2_std -1.9074e-7, clique_K:A1_triv -3.9502e-8, VQ:A1_triv -2.1265e-6; all-32-block min -1.27675e-5; old-53/new-749 equality residual 4.964807400579717e-08, inequality violation 1.6244348823765635e-08. p values: scs_probe_x 0.020405447160986193, scs_vq_x 0.00016973879645575465. Corrected Pod1 export (VQ_MODEL_SHA256.json exported 2026-12-21T16:23:35Z; VQ_full_Apsd_rowmajor.npz sha256 51caee1a030490871b4ec1fd892a2e4b1ca75a5da9f2a5da871bfb83b199b2ad) has VQ tail A=-R (slack=+K_V, correct) on all 10 blocks; earlier export had A=+R (slack=-K_V, wrong sign), which is what round-1 scs_vq_x enforced. No certificate/feasibility claim.",
+  "status": "numerical_independent_evaluation_confirmed_no_certificate",
+  "best_residual": null,
+  "best_residual_note": "Not a feasibility/candidate search; no residual <1e-12 or certificate is claimed. Numeric key metrics below.",
+  "numeric_key_metrics": {
+    "scs_probe_x_p": 0.020405447160986193,
+    "scs_probe_x_full_KV_min_eig": -0.04262229747729354,
+    "scs_probe_x_full_KV_max_eig": 2.6737433987330452,
+    "scs_probe_x_full_K0_min_eig": -1.217864620504799e-17,
+    "scs_probe_x_KV_n_neg_1e-8": 14,
+    "scs_probe_x_KV_sum_negative_eigs": -0.08129808738408474,
+    "scs_probe_x_KV_min_eigvec_H_norm2": 0.45352681847240023,
+    "scs_probe_x_KV_min_eigvec_V_norm2": 0.5464731815275998,
+    "scs_vq_x_p": 0.00016973879645575465,
+    "scs_vq_x_full_KV_min_eig": -2.126492592242528e-06,
+    "scs_vq_x_full_KV_max_eig": 5.772807172321945e-06,
+    "scs_vq_x_full_K0_min_eig": -3.950183209702414e-08,
+    "scs_vq_x_KV_n_neg_1e-8": 1,
+    "scs_vq_x_KV_sum_negative_eigs": -2.126497991730838e-06,
+    "scs_vq_x_min_psd_eig_all_32_blocks": -1.2767528853957488e-05,
+    "scs_vq_x_old_model_Aeq53_max_abs": 4.964807400579717e-08,
+    "scs_vq_x_new_model_Aeq749_max_abs": 4.964807400579717e-08,
+    "scs_vq_x_Aineq44_max_violation": 1.6244348823765635e-08
+  },
+  "key_metric": {
+    "name": "full 1080x1080 K_V min eig at scs_probe_x",
+    "value": -0.04262229747729354
+  },
+  "sign_check_corrected_export": {
+    "manifest_exported_utc": "2026-12-21T16:23:35Z",
+    "VQ_full_Apsd_rowmajor_sha256": "51caee1a030490871b4ec1fd892a2e4b1ca75a5da9f2a5da871bfb83b199b2ad",
+    "all_10_VQ_blocks_sign": "A=-R (slack=+K_V) correct; max|Ax+Rx| <= 3.5e-17, max|Ax-Rx| 0.10..2.54",
+    "old_wrong_sign_note": "Initial 11:11 export had A=+R with b=0 -> slack b-Ax = -K_V, imposing K_V<=0. Round-1 scs_vq_x was generated under that wrong sign; its K_V range [-2.13e-6,+5.77e-6] confirms it (solver enforced -K_V PSD, max eig 5.77e-6)."
+  },
+  "reported_vs_independent": {
+    "reported_probe_KV_min_eig_vq_block_probe": -0.042622297477293514,
+    "our_probe_KV_min_eig": -0.04262229747729354,
+    "diff": -2.7755575615628914e-17,
+    "reported_union_min_eig": -0.042622297525739636,
+    "our_canonical_union_min_eig": -0.04262229752573979,
+    "diff_union": -1.5e-16,
+    "reported_probe_K0_min_eig": -1.6185921796222306e-17,
+    "our_probe_K0_min_eig": -1.217864620504799e-17,
+    "reported_scs_vq_min_psd_eig": -1.2767528853957488e-05,
+    "our_scs_vq_min_psd_eig": -1.2767528853957488e-05,
+    "reported_scs_vq_aug_eq_max": 4.964807400579717e-08,
+    "our_scs_vq_aug_eq_max": 4.964807400579717e-08,
+    "reported_scs_vq_ineq_viol": 1.6244348823765635e-08,
+    "our_scs_vq_ineq_viol": 1.6244348823765635e-08,
+    "agreement": "no material disagreement; small differences are numerical roundoff/float32 block rounding"
+  },
+  "negative_blocks_at_scs_probe_x": [
+    {
+      "block": "VQ:A1_triv",
+      "copies": 1,
+      "min_eig": -0.04262229752573979,
+      "n_neg_1e-6": 3
+    },
+    {
+      "block": "VQ:A2_triv",
+      "copies": 1,
+      "min_eig": -0.009240043531082019,
+      "n_neg_1e-6": 2
+    },
+    {
+      "block": "VQ:B1_triv",
+      "copies": 1,
+      "min_eig": -0.000894419972280989,
+      "n_neg_1e-6": 1
+    },
+    {
+      "block": "VQ:B2_triv",
+      "copies": 1,
+      "min_eig": -0.0009780975114572772,
+      "n_neg_1e-6": 2
+    },
+    {
+      "block": "VQ:E_triv",
+      "copies": 2,
+      "min_eig": -0.0011953472861845234,
+      "n_neg_1e-6": 3
+    }
+  ],
+  "negative_blocks_at_scs_vq_x": [
+    {
+      "block": "old:M2_triv",
+      "min_eig": -1.2767528853957488e-05,
+      "n_neg_1e-6": 1,
+      "n_neg_1e-8": 25
+    },
+    {
+      "block": "old:M2_std",
+      "min_eig": -1.907403218160144e-07,
+      "n_neg_1e-6": 0,
+      "n_neg_1e-8": 1
+    },
+    {
+      "block": "clique_K:A1_triv",
+      "min_eig": -3.9501832097024174e-08,
+      "n_neg_1e-6": 0,
+      "n_neg_1e-8": 1
+    },
+    {
+      "block": "VQ:A1_triv",
+      "min_eig": -2.1264925190153423e-06,
+      "n_neg_1e-6": 1,
+      "n_neg_1e-8": 1
+    }
+  ],
+  "scripts": [
+    "scripts/eval_vq.py"
+  ],
+  "outputs": [
+    "outputs/results.json",
+    "outputs/full_spectra_scs_probe_x.npz",
+    "outputs/full_spectra_scs_vq_x.npz",
+    "outputs/canonical_blocks_scs_probe_x.npz",
+    "outputs/canonical_blocks_scs_vq_x.npz",
+    "logs/eval_vq.log"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "scripts/eval_vq.py",
+    "outputs/results.json",
+    "outputs/full_spectra_scs_probe_x.npz",
+    "outputs/full_spectra_scs_vq_x.npz",
+    "outputs/canonical_blocks_scs_probe_x.npz",
+    "outputs/canonical_blocks_scs_vq_x.npz",
+    "logs/eval_vq.log"
+  ],
+  "hashes": {
+    "scripts/eval_vq.py": "a19ae81a6702f68620ebeb1278ec4642a845295c66fe965327fe919ebc8b6d69",
+    "README.md": "378a4d48aa43e9aeea414b5a8c0e93c4807d320ec81b3ee81a296e19340f9b45",
+    "outputs/results.json": "a4e78928f2446d5609c297574ee3b2e4d168d21fee136398b0040d2f4dea1327",
+    "outputs/full_spectra_scs_probe_x.npz": "9c083f7a801696e577f543635f495503f1c00549f7cbf95e81fed2c0f39e65ce",
+    "outputs/full_spectra_scs_vq_x.npz": "0f99594e0b81ebd05356ecc9d410ad2c01ea97c7594937b821a0cca879015446",
+    "outputs/canonical_blocks_scs_probe_x.npz": "68f098dadbf1e5f3d6b81830b63ad99eb341013ea384a8b2ab06bd4b41090aac",
+    "outputs/canonical_blocks_scs_vq_x.npz": "fd19f04970bec8bb0e29529036777ff099648257c879e139bda86a1178178bc7",
+    "logs/eval_vq.log": "3b2f493da898e73984bffb3c6a6078bff3ce3fb5b07b0845d4ea0daefa78b03e"
+  },
+  "notes": "Full-space K_V/K_0 independently assembled from first principles in scripts/eval_vq.py; cross-validated against round-1 vq_blocks.npz reduced blocks repeated by symmetry multiplicities: full 1080-eig vs canonical union max diff 8.63e-9 at scs_probe_x (float32 R_k roundoff) and 7.32e-14 at scs_vq_x; K0 vs canonical clique_K max diff 8.94e-15 / 8.47e-22. All 32 canonical blocks reconstructed (22 old from prior export A=-R, b constant; 10 VQ from round1 R_k with R_k x = svec(K_V)). Note K_V off-diagonal L_{H V_Q} is not itself Hermitian (HAV deviation 5.06e-3 at probe), paired with L_{V_Q H}=HAV^H so full K_V Hermiticity error is 0.0. At scs_probe_x min-eigvec: H norm^2 0.4535, V norm^2 0.5465, Rayleigh H 0.04937, V 0.04541, cross -0.13740; at scs_vq_x H 0.2491, V 0.7509, Rayleigh H 9.479e-7, V -1.190e-7, cross -2.955e-6. scs_probe_x also has residual 0.1484 against round1 A_aug_rows(746) and 4.2718 against new Aeq749/793 (it is from the older 53-equality cleaned model, not the tightened hull). All work used CUDA_VISIBLE_DEVICES='' and /opt/homebrew/opt/python@3.15/bin/python3 -B -W error; no installs, no git, no pycache/binaries; writes only under this agent directory."
+}

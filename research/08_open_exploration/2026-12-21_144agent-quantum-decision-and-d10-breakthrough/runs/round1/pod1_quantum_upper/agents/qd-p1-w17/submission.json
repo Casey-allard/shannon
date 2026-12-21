@@ -1,0 +1,128 @@
+{
+  "agent": "qd-p1-w17",
+  "pod": "pod1_quantum_upper",
+  "role": "independent cross-solver and dual-feasibility seat",
+  "campaign": "2026-12-21_144agent-quantum-decision-and-d10-breakthrough",
+  "tree": "tree-a7e8c2de89848c9d",
+  "task": "task-35",
+  "parent": "qd-pod1",
+  "status": "numerical_diagnostic",
+  "status_note": "Diagnostic cross-solver evidence only. No certificate, no new alpha* upper bound. SCS never used as a sole claim.",
+  "verdict": "Independent SCS cross-check on the cleaned reduced m=11 degree-4 clique-localizer K-lift (lead qd-pod1 model: 4,378 free vars, 44 inequalities, 22 realified PSD blocks, rows 19,593x4,378; exact reduction verified against the raw w06 export) finds near-feasible primal points with p>0: p=0.0204059458 for max-p (6,324 iters, 180 s) and p=0.0204081632613 at the fixed cap p=1/49 (6,309 iters, 180 s), both with zero equality/inequality residual and min PSD eigenvalue about -5e-5. The min-form dual objective approaches -1/49=-0.0204081633, i.e. a dual upper bound +0.0204039190 on p (NOT 0). Therefore the as-built w06 K-lift is numerically feasible near p=1/49 and NO Farkas/m=11 exclusion certificate exists from it. alpha*(C7 box C7) remains in {10,11}. CLARABEL elastic phase-I on the full reduced model returned NumericalError at iteration 1 (83 s) with an infeasible x=0; no CLARABEL certificate. The direct dual Farkas margin SDP was implemented and passed three tiny self-tests, but was not run to completion on the full model (expected margin 0). Exact gap: stronger relaxation needed (full M4 and/or extra valid moment identities; w14's extra sum-rule rows raise equality rank to 746, nullspace 4,211 vs 4,378 as-built).",
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "Independent exact verification of the lead's cleaned reduced m=11 model against the raw prior w06 export: T (4957x4378) has identity free-block, zero zero-columns, annihilates all 53 raw equality rows; Araw_lead @ T == Ared exactly (diff nnz 0); bord == b_raw reordered; qred == T^T qraw exactly.",
+      "status": "verified_exact",
+      "evidence": [
+        "scripts/verify_reduced_model.py",
+        "outputs/reduction_verification.json"
+      ]
+    },
+    {
+      "id": "C2",
+      "claim": "Independent SCS max-p diagnostic on the reduced m=11 K-lift: status solved(inaccurate, time limit), 6,324 iters, p=0.0204059457780, min-form dobj=-0.0204039190355 (upper bound on p = +0.0204039190), SCS res_pri=1.087e-4, res_dual=7.527e-5, gap=2.03e-6; raw-export evaluation: p=0.020405945778, eq max 2.60e-18, ineq violation 0, min PSD eig -5.2607e-5 (worst block old:E_triv).",
+      "status": "numerical_diagnostic",
+      "evidence": [
+        "scripts/run_scs_crosscheck.py",
+        "outputs/scs17_maxp180.json",
+        "outputs/log_scs_maxp180.txt",
+        "outputs/certificate_crosscheck.json"
+      ]
+    },
+    {
+      "id": "C3",
+      "claim": "Independent SCS fixed-cap feasibility (p=1/49 equality added): status solved(inaccurate, time limit), 6,309 iters, p=0.0204081632613 (=1/49 - 4.04e-12), raw eq max 8.24e-18, ineq violation 0, min PSD eig -5.0163e-5. The relaxation admits points with p>0 even at the cap p=1/49.",
+      "status": "numerical_diagnostic",
+      "evidence": [
+        "scripts/run_scs_crosscheck.py",
+        "outputs/scs17_fixedcap180.json",
+        "outputs/log_scs_fixedcap180.txt",
+        "outputs/certificate_crosscheck.json"
+      ]
+    },
+    {
+      "id": "C4",
+      "claim": "The dual objective approaches -1/49 (min-form), i.e. +1/49 upper bound on p, not 0. SCS dual y: cone min PSD eig -1.43e-17, nonneg min -1.29e-24, reduced stationarity 7.53e-5; after restoring the 53 eliminated equality multipliers by least squares, full stationarity linf 4.60e-5 (l2 7.89e-5), b^T y = +0.0204039190. Not an exact certificate (nonzero stationarity, tiny negative PSD eig, positive bound cannot exclude p>0).",
+      "status": "numerical_diagnostic",
+      "evidence": [
+        "scripts/verify_certificate.py",
+        "outputs/certificate_crosscheck.json"
+      ]
+    },
+    {
+      "id": "C5",
+      "claim": "Lead SCS candidate (scs_probe_x) independently re-evaluated on the raw 4,957-var w06 export through T: p=0.0204054471610, eq max 7.37e-18, ineq violation 0, min PSD eig -5.3060e-5, reproducing the lead's numbers.",
+      "status": "numerical_diagnostic",
+      "evidence": [
+        "scripts/verify_certificate.py",
+        "outputs/certificate_crosscheck.json"
+      ]
+    },
+    {
+      "id": "C6",
+      "claim": "CLARABEL direct-API elastic phase-I (min t over p=1/49, inequality slacks + t >=0, PSD blocks + t I >=0, t>=0; 4,379 vars, 22 PSD blocks): NumericalError after 1 iteration, wall 83.1 s, obj_val_primal=0, obj_val_dual=-1.3436, r_prim=0.965, r_dual=363.66; returned x=0 has p=0 and equality residual 0.020408. No CLARABEL certificate or margin.",
+      "status": "numerical_failure",
+      "evidence": [
+        "scripts/phase1_elastic.py",
+        "outputs/phase1_smoke.json",
+        "outputs/certificate_crosscheck.json"
+      ]
+    },
+    {
+      "id": "C7",
+      "claim": "Direct dual Farkas margin SDP (max t s.t. z in K*, A^T z=0, b^T z + t <=0, trace normalization; CLARABEL direct API) implemented and toy-validated: infeasible equality+nonneg toy t*=0.500, infeasible equality+PSD toy t*=0.500, feasible toy t*=-4.6e-11 (no certificate). Full-model Farkas run not completed; no Farkas certificate claimed.",
+      "status": "selftest_only",
+      "evidence": [
+        "scripts/farkas_dual.py",
+        "outputs/farkas_toy_infeasible_eq_nonneg.json",
+        "outputs/farkas_toy_infeasible_psd.json",
+        "outputs/farkas_toy_feasible.json"
+      ]
+    },
+    {
+      "id": "C8",
+      "claim": "Honest conclusion: the as-built cleaned w06 K-lift is not numerically infeasible at m=11 (p>0 primal candidates), so it yields no m=11 exclusion/Farkas certificate. Exact gap: need stronger relaxation (full M4 and/or extra valid identities; w14 augmented equality rank 746 / nullspace 4,211 vs as-built 4,378).",
+      "status": "conclusion",
+      "evidence": [
+        "README.md",
+        "outputs/summary.json"
+      ]
+    }
+  ],
+  "scripts": [
+    "scripts/w17lib.py",
+    "scripts/verify_reduced_model.py",
+    "scripts/run_scs_crosscheck.py",
+    "scripts/verify_certificate.py",
+    "scripts/phase1_elastic.py",
+    "scripts/farkas_dual.py"
+  ],
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/reduction_verification.json",
+    "outputs/certificate_crosscheck.json",
+    "outputs/scs17_maxp180.json",
+    "outputs/scs17_maxp180_x.npz",
+    "outputs/scs17_maxp180_y.npz",
+    "outputs/scs17_fixedcap180.json",
+    "outputs/scs17_fixedcap180_x.npz",
+    "outputs/scs17_fixedcap180_y.npz",
+    "outputs/phase1_smoke.json",
+    "outputs/phase1_smoke_u.npz",
+    "outputs/farkas_toy_infeasible_eq_nonneg.json",
+    "outputs/farkas_toy_infeasible_psd.json",
+    "outputs/farkas_toy_feasible.json",
+    "outputs/log_scs_maxp180.txt",
+    "outputs/log_scs_fixedcap180.txt"
+  ],
+  "certificate": null,
+  "honest_limitations": [
+    "All primal candidates are SCS-inaccurate: min PSD eigenvalue about -5e-5 and residuals about 1e-4; not exact feasible points and not a rational/interval certificate.",
+    "SCS dual y is not an exact dual certificate (restored full stationarity 4.6e-5, tiny negative PSD eig -1.4e-17) and its b^T y=+0.0204>0 cannot exclude m=11 even if exact.",
+    "CLARABEL did not converge on the full reduced model (NumericalError at iter 1 on the elastic phase-I; prior max-p also stalled), so no CLARABEL primal/dual objective was obtained here.",
+    "Direct full-size Farkas margin SDP was not run to completion; only toy self-tests pass.",
+    "The solved model is the lead's cleaned as-built w06 model (552 zero cols + 27 pivots eliminated), which does not include the additional sum-rule identities (w14 augmented rank 746, nullspace 4,211).",
+    "alpha*(C7 box C7) in {10,11} remains open; no upper-bound or lower-bound claim is made."
+  ]
+}

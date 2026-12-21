@@ -1,0 +1,20 @@
+{
+  "agent": "qd-p4-w13",
+  "pod": "pod4_vq_certification",
+  "round": 2,
+  "task": "task-44",
+  "assignment": "Exact algebraic verification of the operator inequalities and coefficients behind the V_Q Gram localizer blocks: re-derive using exact arithmetic, check signs/equality cases/normalization, verify each coefficient against Pod1's exported definition, flag any coefficient/sign error.",
+  "claim": "K_V=[[L_H2,L_HV_Q],[L_VQH,L_VQ2]]>=0 is valid for every protocol (Gram matrix of {Hw,V_Qw}); V_Q^2=sum_i B_i^2; sum_i K_i=[[mL_H2,L_HV_Q],[L_VQH,L_VQ2]] (K_V stronger by factor m in Schur complement); L_(H-V_Q)^2=[I,-I]K_V[I;-I]^T. No new coefficient error found in corrected export; old-part formulas hold modulo the 793 augmented equality rows; message counting val0+(m-1)val3 / val1+val2+(m-2)val4 is correct. Pre-fix export sign erratum (+R instead of -R) recorded; current corrected export verified A_VQ=-Rstack.",
+  "status": "verified_exact_operator_algebra_and_exports_no_new_certificate",
+  "key_findings": {
+    "operator_inequalities": "verified exact (integer/rational derivation)",
+    "coefficient_formulas": "old-part formulas termwise differ from naive expansion but agree modulo exact equality row span (residual <=8.6e-14); message-counting T/E formula re-derived correct",
+    "sign_erratum": "pre-fix export enforced K_V<=0 (+R); corrected re-export enforces K_V>=0 (-R); own check max|A_VQ+Rstack|=0.0, max|A_VQ-Rstack|=1400.8226318359375",
+    "naming_hazard": "w06 B_i(Q)=H-A_i(Q) vs interface B_i(Q0)=sum_{u in Q0} A_i^u; audit uses interface convention",
+    "field": "non-rational factors from D4 eigenvectors and Helmert 1/sqrt(j(j+1)) in Q(sqrt2,sqrt3,sqrt5,sqrt7), plus sqrt2 svec; Q(zeta7) not involved; exact rational w03-basis export pending"
+  },
+  "scripts": ["scripts/verify_vq_exact.py", "scripts/probe_old_identities.py", "scripts/probe_old2.py", "scripts/probe_old3.py"],
+  "outputs": ["outputs/verification_results.json"],
+  "files": ["README.md", "submission.json", "scripts/verify_vq_exact.py", "scripts/probe_old_identities.py", "scripts/probe_old2.py", "scripts/probe_old3.py", "outputs/verification_results.json"],
+  "notes": "Checked against VQ_MODEL_INTERFACE.md corrected model sha256 51caee1a... (rowmajor Apsd). No claim from pre-fix export or Round-1 scs_vq_probe. No SDP certificate claimed."
+}

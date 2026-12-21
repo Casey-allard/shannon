@@ -1,0 +1,199 @@
+{
+  "agent": "qd-p6-w08",
+  "assignment": "Standalone exact rational linear algebra prototype for a PSD/Farkas verifier: strict Fraction parsing/validation, exact symmetric PSD decision via congruence/LDL^T with zero-pivot and semidefinite handling, exact factorization verification Y=L D L^T, exact Farkas identity/margin checks, exact objective gap, deterministic self-tests, documented algorithms/failure modes, README and submission.",
+  "deliverables": [
+    {
+      "bytes": 83931,
+      "description": "Standalone exact rational linear algebra prototype for PSD/Farkas verification (stdlib only).",
+      "path": "rational_farkas_proto.py",
+      "sha256": "69904e0df5a8a2b2676375e4b2c699cdee5c351cc1115d80d8ecae0a0e988dbd"
+    },
+    {
+      "bytes": 41873,
+      "description": "Deterministic exact unittest suite: 31 test methods.",
+      "path": "test_rational_farkas_proto.py",
+      "sha256": "8283d15bb6757fccceb244c346f01c5651e4fe2c62feda90e608143d6d46eb99"
+    },
+    {
+      "bytes": 8229,
+      "description": "Read-only cross-check probe of checks/verify_rational_farkas.py PSD logic against this prototype.",
+      "path": "probe_shared_verifier.py",
+      "sha256": "991afea348dfa89705d6a0f57b6c04095e94db49995a9d8b540dcd497b0f51e7"
+    },
+    {
+      "bytes": 3094,
+      "description": "Captured deterministic self-test output (31 tests, OK, exit 0).",
+      "path": "selftest_output.txt",
+      "sha256": "ec6c6e3ad3132756bd6e4c996f923310a6e8e753e3a5e738c93f21e334a002eb"
+    },
+    {
+      "bytes": 4327,
+      "description": "Captured deterministic demo output of rational_farkas_proto.py --demo.",
+      "path": "demo_output.txt",
+      "sha256": "91a6fc489237e167ad8faf9839ed0d9afb671c9f1daf4922191e059e4aeda08c"
+    },
+    {
+      "bytes": 2519,
+      "description": "Captured v1.0.1 shared-verifier re-audit: 0 disagreements over exhaustive/random/PSD cases.",
+      "path": "verifier_edge_probe_output.txt",
+      "sha256": "19e00dea3a9c977ad5daaea21b3c6d4519924febbdbb8b39d70c4f05cbeadfbe"
+    },
+    {
+      "bytes": 18867,
+      "description": "Algorithms, API, conventions, evidence, and documented failure modes.",
+      "path": "README.md",
+      "sha256": "0a48369fedcd838f6db7369695e44d16d61079a565e6e22222dcbb68d0edf6cb"
+    }
+  ],
+  "demo": {
+    "command": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error rational_farkas_proto.py --demo",
+    "exit_code": 0,
+    "output_path": "demo_output.txt"
+  },
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "checks_modified": false,
+    "dependencies": "Python standard library only (fractions, dataclasses, json, re, sys, typing, unittest, random, itertools, importlib.util, hashlib, os, pathlib); sympy/numpy/scipy not used",
+    "flags": "-B -W error",
+    "pycache_or_binaries": "none",
+    "python": "/opt/homebrew/opt/python@3.15/bin/python3",
+    "writes_confined_to": "runs/round1/pod6_audit/agents/qd-p6-w08/"
+  },
+  "notes": [
+    "No Pods 1-5 Round-1 outputs were read; only campaign brief/schema files and the shared checks/ verifier infrastructure were inspected.",
+    "Exact arithmetic only: zero tolerance; floats/bools/non-positive denominators rejected at parse time.",
+    "Strict margin requires >0; exact zero margin rejected. PSD zero-diagonal/singular cases handled by exact congruence with negative-curvature witnesses.",
+    "README.md documents algorithms, API conventions, and failure modes/limitations."
+  ],
+  "pod": "pod6_audit",
+  "prototype_api": [
+    "parse_rational / rational_from_parts / parse_rational_vector / parse_rational_matrix / parse_rational_object / format_fraction",
+    "psd_decide (exact positive-pivot congruence + Schur complement; PSD -> L,D_diag factorization; non-PSD -> rational negative-curvature witness)",
+    "quadratic_form / symmetric_inertia (exact 1x1 and 2x2-block congruence) / det_exact / all_principal_minors / psd_via_principal_minors",
+    "verify_factorization(Y, L, D=...|D_diag=...|D_blocks=...)",
+    "verify_psd_factor(matrix, factor) for shared-verifier shapes weights+vectors and L+D",
+    "check_linear_combination / check_farkas_identity (sum_eq_neg_b|sum_eq_b|sum_eq_zero) / check_farkas_margin",
+    "check_farkas_certificate (Y=sum y_k A_k PSD, strict margin=-sum y_k b_k>0)",
+    "check_farkas_block_system (S_b=sum y_k C_bk PSD, free pairing sum y_k F=0, y.rhs<0, optional per-block factors)",
+    "exact_objective_gap / check_objective_gap / exact_threshold_gap / check_threshold_gap"
+  ],
+  "role": "Independent adversarial auditor \u2014 exact rational linear algebra prototype worker",
+  "round": 1,
+  "self_tests": {
+    "command": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error test_rational_farkas_proto.py -v",
+    "deterministic": true,
+    "exit_code": 0,
+    "output_path": "selftest_output.txt",
+    "randomness": "fixed seeds only (random.Random(...))",
+    "result": "OK",
+    "test_methods": 31
+  },
+  "shared_verifier_alignment": {
+    "bug_found": "In v1.0.0 symmetric_psd_evidence zeroed row_i[r] inside the r loop while later rows still used row_i[c], corrupting the Schur complement for n>=3; gave both false positives and false negatives. Reported to qd-pod6 with concrete counterexamples; fixed by lead in v1.0.1 with pivot_row snapshot + regressions.",
+    "counterexamples_v1_0_0": [
+      {
+        "matrix": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "truth": "non-PSD (inertia 2 positive, 1 negative; det=-1)",
+        "v1_0_0_result": "false positive PSD",
+        "v1_0_1_result": "non-PSD (agrees)"
+      },
+      {
+        "matrix": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            2
+          ],
+          [
+            1,
+            2,
+            2
+          ]
+        ],
+        "truth": "PSD rank 2 (inertia 2 positive, 1 zero)",
+        "v1_0_0_result": "false negative",
+        "v1_0_1_result": "PSD (agrees)"
+      },
+      {
+        "matrix": [
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "truth": "PSD rank 2 (inertia 2 positive, 1 zero)",
+        "v1_0_0_result": "false negative",
+        "v1_0_1_result": "PSD (agrees)"
+      }
+    ],
+    "recheck": {
+      "command": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error probe_shared_verifier.py",
+      "exit_code": 0,
+      "output_path": "verifier_edge_probe_output.txt",
+      "script": "probe_shared_verifier.py",
+      "summary": {
+        "exhaustive_2x2_values_m3_to_3": {
+          "mismatch_count": 0,
+          "total_matrices": 343
+        },
+        "exhaustive_3x3_values_012": {
+          "mismatch_count": 0,
+          "total_matrices": 729
+        },
+        "exhaustive_3x3_values_m2_to_2": {
+          "mismatch_count": 0,
+          "total_matrices": 15625
+        },
+        "known_regression_disagreement_count": 0,
+        "random_psd_zero_pivot_and_factor_checks": {
+          "factor_check_failures": 0,
+          "psd_or_zero_pivot_failures": 0,
+          "total_matrices": 150
+        },
+        "random_rational_symmetric_n1_to_6": {
+          "mismatch_count": 0,
+          "total_matrices": 360
+        }
+      }
+    },
+    "remaining_counterexamples": "none found against v1.0.1",
+    "shared_verifier": "checks/verify_rational_farkas.py",
+    "v1.0.1_sha256": "37bf62ac72620182d21b461e46c71d8061b3ae007230a9720698d8e554d72232",
+    "version_found_bug": "1.0.0",
+    "version_reaudited": "1.0.1"
+  },
+  "status": "complete"
+}

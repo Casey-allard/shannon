@@ -1,0 +1,190 @@
+{
+  "agent": "qd-pod4/qd-p4-w12",
+  "round": 2,
+  "task": "task-44",
+  "assignment": "Semantics/validity audit of the V_Q Gram localizer constraints K_V on C7^boxtimes2 at m=11: validity from quantum operator inequalities, over-constraint check, whether the strengthened optimum brackets alpha*(C7^2), tests on known feasible points, corrected-sign SCS diagnostic, immediate critical-invalidity report.",
+  "status": "complete_audit",
+  "verdict": "The intended V_Q Gram localizer K_V = [[L_H2, L_HVQ],[L_VQH, L_VQ2]] is a valid PSD consequence of every genuine protocol (Gram of {H w, V_Q w}; no V_Q<=H needed). HOWEVER the initial Round-2 export and Round-1 scs_vq_probe.py had a critical sign error: the 10 VQ PSD blocks (13,552 rows) were stored as A=+R where R x=+svec(K_V(x)), while the conic convention is A=-R for Ax+s=b, s in K; with b=0 this enforced the invalid K_V(x)<=0 (NSD), which excludes every genuine protocol. Pod1 re-exported the corrected model at 16:23:35Z (VQ rows = -Rstack exactly). Corrected-sign SCS diagnostic at 401 iters/215.8s (time-limited, inaccurate) gives p=0.020410126 ~ 1/49, dual +0.020414469: NO 120x drop. The reported p=1.697e-4 was an artifact of the wrong sign. alpha*(C7^2) bracket 10<=alpha*<=11 unchanged; no certificate exists either way. Valid K_V does not over-constrain in principle; the pre-fix model did (invalidly).",
+  "mechanism": "Audit of V_Q=sum_i B_i(Q0), B_i(Q0)=sum_{u in Q0} A_i^u on C7^boxtimes2 (49 vertices, m=11): operator-algebra validity proof for K_V; sign/convention audit of exported Round-2 model (row-major sqrt2 realified svec, A=-R convention, SCS Ax+s=b); explicit genuine-protocol tests; corrected-sign SCS diagnostic.",
+  "findings": [
+    {
+      "id": "VQ-VALIDITY",
+      "status": "proved (operator algebra)",
+      "claim": "For every genuine protocol (E): H>=0, A_i^u>=0, Tr H=1, sum_u A_i^u=H, A_i^u A_j^v=0 for i!=j and u~=v, the matrix K_V=[[L_H2,L_HVQ],[L_VQH,L_VQ2]] is PSD, where L_XY[w,w']=tau(w^dag X Y w'), w in W=span{1}U{A_{j,x}}.",
+      "proof": "H and V_Q=sum_i B_i(Q0) are self-adjoint (sums of PSD operators). K_V is the Gram matrix of the vectors H w and V_Q w under <X,Y>=tau(X^dag Y); hence K_x>=0. Equivalently L_{(cH+dV_Q)^2}>=0 for all real c,d. No V_Q<=H, H=I/d, projectivity or commutation assumed.",
+      "consequences": [
+        "V_Q^2 = sum_i B_i(Q0)^2 because B_i(Q0) B_j(Q0)=0 for i!=j (all vertices of the clique are mutually confusable); verified numerically on explicit protocol.",
+        "L_{(H-V_Q)^2}=[I,-I] K_V [I;-I]^T is a valid PSD compression; L_{R_Q} with R_Q=H-V_Q is NOT valid (R_Q indefinite for non-uniform H).",
+        "K_V is not implied by the ten K_i blocks: sum_i K_i has m L_H2 top-left; Schur gives L_VQ2 >= (1/m)L_HVQ^* L_H2^{-1} L_HVQ, whereas K_V gives the m-times stronger L_VQ2 >= L_HVQ^* L_H2^{-1} L_HVQ.",
+        "At the old SCS candidate K_0 is PSD (~0) while K_V min eig = -0.042622297525739636, so the constraint is genuinely violated there."
+      ]
+    },
+    {
+      "id": "VQ-SIGN-BUG-PREFIX",
+      "status": "refuted/retracted as exported (critical invalidity)",
+      "claim": "The pre-fix Round-2 exported VQ model and Round-1 scs_vq_probe.py stacked the VQ rows with the wrong sign: A_vq=+R (R x=+svec(K_V(x))), while old rows and the declared convention use A=-R for A x+s=b. With b=0 the conic slack is s=b-Ax=-R x=-svec(K_V(x)); requiring s in PSD enforces K_V(x)<=0 (NSD), not PSD.",
+      "evidence": {
+        "pre_fix_vq_export_equals": "+R",
+        "fro_diff_to_plusR": 0.0,
+        "fro_diff_to_minusR": 49149.616741495294,
+        "Rstack_fro_norm": 24574.808370747647,
+        "reduced_rows_equal_plusR_T": 0.0,
+        "SCS_convention_toy": "nonneg cone A=+1,b=0,c=-1 gives optimum x=0 (Ax+s=b, s>=0 => x<=0); A=-1 is unbounded",
+        "old_candidate_K_V_min_eig": -0.042622297525739636,
+        "old_candidate_K_V_max_eig": 2.673743390098932,
+        "old_candidate_exported_slack_min_eig": -2.673743390098932,
+        "pre_fix_hashes": {
+          "VQ_full_Apsd_rowmajor.npz": "d31132f791d3101dbbfba4adc0bfdac9b7f3ad6aa9b9f8b46ff4b5f5680e3c91",
+          "VQ_full_Apsd_colmajor.npz": "e856cdd38446367310716cc958ee5c7b9d297ace04a592969829fb47770d9503",
+          "VQ_red4208_Apsd_rowmajor.npz": "df0cd59a371cf00860d817855390ecc156f3c7b82d463d0f2e11eb2d1a26dd02",
+          "VQ_red4208_Apsd_colmajor.npz": "ff7e1246e4cb156cfa6d16636a618556e021df5cb2d73b260756ea071cce69bb"
+        }
+      },
+      "consequence": "Every genuine protocol has K_V(x) PSD and trace>0 (top-left entry tau(H^2)>0), so -K_V has negative eigenvalues; the pre-fix model excludes every genuine protocol via an invalid constraint. The Round-1/early-Round-2 SCS p=0.00016974 (dual 8.49e-5) is an artifact of the K_V<=0 model and NOT evidence for the valid strengthened model. Any alpha*<=10 claim from the pre-fix model is unsound."
+    },
+    {
+      "id": "VQ-SIGN-FIX-POSTFIX",
+      "status": "verified corrected export",
+      "claim": "Pod1 re-exported corrected model at 2026-12-21T16:23:35Z; minimal fix is negate all 13,552 VQ rows of full row-major A, then derive colmajor by perm and reduced by right-multiplying T; b, eq/ineq, q unchanged.",
+      "evidence": {
+        "vq_rows_vs_minusR_fro": 0.0,
+        "vq_rows_vs_plusR_fro": 49149.616741495294,
+        "red_vq_vs_minusR_T_fro": 0.0,
+        "red_vq_vs_plusR_T_fro": 58534.9685738866,
+        "manifest_matches_all_four": true,
+        "post_fix_hashes": {
+          "VQ_full_Apsd_rowmajor.npz": "51caee1a030490871b4ec1fd892a2e4b1ca75a5da9f2a5da871bfb83b199b2ad",
+          "VQ_full_Apsd_colmajor.npz": "cd68fa434fcf1784c37851f1639b7669a2fb89169cc809c50c2ca7e490db8db9",
+          "VQ_red4208_Apsd_rowmajor.npz": "3d1a3a2d6ae8e74f4833c522ba806ba8022ca7a0e1ba8a404b7551225a9f8457",
+          "VQ_red4208_Apsd_colmajor.npz": "5fcc30dcbfdb02d1b7499eee189bfece436b55778ec14cfcc586ec786b7c1724",
+          "VQ_MODEL_SHA256.json": "ab7f1a54f797dcd96af02f43ed2bf7fe09cd1e85b15e454edf5022014ebe7b8a"
+        },
+        "model_integrity": "old 19,496 PSD rows identical to prior w06 export (fro 0); b_psd/b_ineq/q identical; E793@T=0 (nnz 0); Ared=A@T exactly; E749 rows all in E793; T data multiples of 1/8 exactly",
+        "recipe_file": "SIGN_FIX_RECIPE.md"
+      }
+    },
+    {
+      "id": "CORRECTED-SIGN-SCS-DIAGNOSTIC",
+      "status": "diagnostic only (SCS 3.4.0, inaccurate/time-limited)",
+      "claim": "On the corrected-sign model, a bounded SCS run does NOT show the reported 120x drop; p stays near the classical 1/49 scale.",
+      "setup": "4957 variables; 749 equality rows; 44 inequalities; 32 PSD blocks (old 22 + VQ 10), 33,048 svec rows, row-major; SCS eps_abs=eps_rel=1e-5, max_iters=3500, time_limit_secs=150",
+      "result": {
+        "status": "solved (inaccurate - reached time_limit_secs)",
+        "iters": 401,
+        "elapsed_s": 215.82063102722168,
+        "primal_p": 0.020410126172465983,
+        "49p": 1.0000961824508332,
+        "dual_bound": 0.020414469433971797,
+        "eq749_residual_max": 3.707734547251512e-08,
+        "ineq_violation_max": 9.618245083320431e-05,
+        "psd_slack_min_eig_all_blocks": -9.671459238408883e-05,
+        "vq_blocks_min_eig": -2.6847705479425976e-10,
+        "vq_blocks_max_eig": 2.481939957856596,
+        "x_l2": 0.11950139459553415
+      },
+      "conclusion": "Corrected-sign SCS at this budget is consistent with a feasible point near p=1/49 (within ~1e-4 tolerance); no evidence of near-infeasibility. The earlier p=1.697e-4 is attributed to the wrong-sign K_V<=0 constraint. Diagnostic only, NOT a certificate or proof of feasibility/infeasibility.",
+      "note": "Run was assembled in memory from the pre-fix +R export with VQ rows negated, identical to the post-fix on-disk model; post-check against re-exported model in out/scs_corrected_sign_post.json."
+    },
+    {
+      "id": "EXPLICIT-PROTOCOL-TESTS",
+      "status": "verified on explicit genuine protocols",
+      "m2_nonuniform_counterexample": {
+        "source": "w06 DEFINITIONS m=2 full protocol on C7^2, scaled Tr H=1, d=2",
+        "protocol_ok": true,
+        "H_min_eig": 0.25,
+        "R_Q_min_eig": -0.125,
+        "V_Q_eig": 0.375,
+        "VQ2_minus_sum_Bi2_fro": 0.0,
+        "K_V_min_eig": -1.7703877620108462e-16,
+        "K_V_max_eig": 1.3242466179783885,
+        "K_V_trace": 1.5439453125,
+        "L_RQ_min_eig": -0.04564698658602676,
+        "L_RQsq_compression_min_eig": -2.785864602299375e-17,
+        "K_0_min_eig": -1.9942539068423935e-16
+      },
+      "classical_m10_d1": {
+        "independent_set": ["(0,0)","(0,2)","(1,4)","(2,0)","(2,2)","(3,4)","(4,1)","(4,6)","(5,3)","(6,5)"],
+        "protocol_ok": true,
+        "K_V_min_eig": -1.1596143725369791e-14,
+        "K_V_max_eig": 22.0,
+        "K_V_trace": 22.0,
+        "R_Q_eq_H_minus_VQ_eigs": [0.0, 0.0],
+        "V_Q_scalar": 1
+      },
+      "interpretation": "Invalid constraints would be suspected if K_V were not PSD on genuine protocols; both tests confirm PSD (to numerical precision). The m=2 protocol also refutes V_Q<=H while K_V remains PSD; L_{R_Q} has a negative eigenvalue and is correctly not imposed."
+    }
+  ],
+  "key_numbers": {
+    "p_corrected_scs": 0.020410126172465983,
+    "dual_bound_corrected_scs": 0.020414469433971797,
+    "scs_iters": 401,
+    "scs_elapsed_s": 215.82063102722168,
+    "old_wrong_sign_p_reported": 0.00016973879645575465,
+    "old_wrong_sign_dual_bound_reported": 8.491002575205157e-05,
+    "old_candidate_KV_min_eig": -0.042622297525739636,
+    "old_candidate_KV_max_eig": 2.673743390098932,
+    "m2_KV_min_eig": -1.7703877620108462e-16,
+    "m2_KV_max_eig": 1.3242466179783885,
+    "m2_RQ_min_eig": -0.125,
+    "m2_LRQ_min_eig": -0.04564698658602676,
+    "classical_m10_KV_min_eig": -1.1596143725369791e-14,
+    "classical_m10_KV_max_eig": 22.0,
+    "alpha_star_bracket": "10 <= alpha*(C7^2) <= 11 (unchanged)"
+  },
+  "calibration": {
+    "C5_run": false,
+    "operator_validity": "general proof + explicit m=2 (d=2 non-uniform H), classical m=10 (d=1), m=1 uniform POVM controls",
+    "scs_diagnostic_only": true,
+    "corridor_move": false
+  },
+  "closed_buckets_screened": [
+    "Not a classical upper-bound mechanism; audit only. No closed Bucket 1-37 family revived.",
+    "V_Q<=H is FALSE and was not used; L_{R_Q} invalid and not imposed; only squares/comprressions of K_V are valid."
+  ],
+  "assumption_broken": "Pre-fix export implicitly assumed K_V <= 0 (negative semidefinite) by sign error; corrected to K_V >= 0. No assumption of V_Q<=H, H=I/d, projectivity or commutativity is needed for validity.",
+  "evidence_files": [
+    "README.md",
+    "submission.json",
+    "SIGN_FIX_RECIPE.md",
+    "scripts/audit_export_sign.py",
+    "scripts/audit_postfix_model.py",
+    "scripts/audit_model_integrity.py",
+    "scripts/audit_operator_validity.py",
+    "scripts/run_scs_corrected_sign.py",
+    "out/audit_export_sign.json",
+    "out/audit_export_sign.log",
+    "out/model_sign_snapshots.json",
+    "out/model_sign_snapshots.log",
+    "out/model_integrity.json",
+    "out/model_integrity.log",
+    "out/operator_validity.json",
+    "out/operator_validity.log",
+    "out/scs_corrected_sign.json",
+    "out/scs_corrected_sign.log",
+    "out/scs_corrected_sign_x.npz",
+    "out/scs_corrected_sign_post.json"
+  ],
+  "limitations": [
+    "Corrected-sign SCS run is time-limited/inaccurate (PSD min eig -9.67e-5, ineq violation 9.6e-5, 401 iters); diagnostic only, not proof of feasibility/infeasibility and not a certificate.",
+    "No genuine m=11 protocol exists to test directly; explicit operator tests are at m=2 (d=2 non-uniform H), m=10 (d=1 classical) and m=1; general m=11 validity is the operator-algebra proof.",
+    "Did not re-run high-precision CLARABEL on the corrected model; no exact rational Farkas dual exists.",
+    "VQ_blocks_rowmajor coefficients are float32; acceptable for diagnostics only, not for exact rational certificates.",
+    "Pre-fix audit JSON retains the pre-fix snapshot; current on-disk state is verified in out/model_sign_snapshots.json."
+  ],
+  "scripts": [
+    "scripts/audit_export_sign.py",
+    "scripts/audit_postfix_model.py",
+    "scripts/audit_model_integrity.py",
+    "scripts/audit_operator_validity.py",
+    "scripts/run_scs_corrected_sign.py"
+  ],
+  "outputs": [
+    "out/audit_export_sign.json",
+    "out/model_sign_snapshots.json",
+    "out/model_integrity.json",
+    "out/operator_validity.json",
+    "out/scs_corrected_sign.json",
+    "out/scs_corrected_sign_post.json"
+  ],
+  "verified_by": "Self-verified with scripts; sign bug independently confirmed by lead and w08; Pod1 re-exported corrected model (manifest ab7f1a54...). No files outside this seat dir written; no git; no __pycache__."
+}

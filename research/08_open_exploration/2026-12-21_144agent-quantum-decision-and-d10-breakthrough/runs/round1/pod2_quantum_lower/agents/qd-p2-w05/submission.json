@@ -1,0 +1,109 @@
+{
+  "agent": "qd-p2-w05",
+  "pod": "pod2_quantum_lower",
+  "assignment": "Deep polish and floor diagnosis of d=6 lead 2.5093e-6 / uniform artifact discovery",
+  "claim": "The assigned d=6 lead PRIOR/agents/lq-p4l-w06/outputs/arrays/polished_d6.npz is EXACTLY the trivial uniform ensemble beta_i^u = rho/49 for all 11 messages and 49 sites (max ||beta_i^u-rho/49||_F = 7.87e-17, relative 2.1e-14; all 539 blocks share spectrum eig(rho)/49 and commute to ~3e-20). Verified residual_metric=2.5093447466420677e-06, sum_residual=2.776e-17, min_eig_beta=-8.19e-19, min_eig_rho=+3.47e-17, rho rank 33. The cross residual is the exact identity mc=||rho^2||_F/2401=sqrt(Tr rho^4)/2401=2.509344746642e-06; all 24255 pair residuals are equal to 4e-14 relative, so no constraint dominates. PRIOR gns_norm_d4/d5/d6 are also exactly rho/49; polished_d4/d5/d6 are uniform artifacts (d4 7.169204e-6, d5 4.033718e-6, d6 2.509345e-6). Uniform-family floor is 1/(r^(3/2)*2401): r=36 -> 1.928208925293e-6, achieved by rho=I/36 (saved and re-verified; still ~6 orders above 1e-12). Fixed-rho second variation at uniform X=rho/49 is strictly positive: Q(delta) >= C*sum Tr(delta_i^u^2 X^2) with C=90-2*max(9,10|mu_min|)=41.8837358517 (mu_min(M)=-2.4058132074); saturating Fourier direction attains C and FD confirms Hessian=2Q. Fixed-rho projected gradient is machine zero (8.8e-20), J^T r ~4.4e-20 so Gauss-Newton/KKT step is zero; the only first-order descent is the uniform rho-shift toward I/36. Feasible fixed-rho normalized-A perturbations (t=0.02,0.1,0.3,0.6) strictly increase mc (2.5138,2.5360,2.6232,2.8395e-6). Corrected Gc r16/r25/r36 seeds are genuinely non-uniform (residuals 3.263580e-5, 1.676129e-5, 1.174309e-5; rho full-rank); w02 Gc-line R-LBFGS residuals 4.064e-6 (r25, JSON history only) and 2.285e-6 (r36, JSON history only) are provisional real leads; w02 saved r16 best 6.507705e-6 is itself the uniform r=16 floor. NO residual <1e-12, no m=11 code, no povm_code manifest, no exact lift; alpha*(C7^2) in {10,11} unchanged.",
+  "status": "numerical diagnosis / negative polish result; no witness; no exact certificate",
+  "best_residual": 1.928208925293473e-06,
+  "best_residual_qualifier": "best value produced is the trivial uniform full-rank floor 1/(36^(3/2)*2401) at rho=I_36/36, beta=I_36/(49*36); NOT a code candidate. Assigned lead residual reproduced: 2.5093447466420677e-06.",
+  "best_original_lead_residual": 2.5093447466420677e-06,
+  "builds_on": [
+    "PRIOR/agents/lq-p4l-w06/outputs/arrays/polished_d6.npz",
+    "PRIOR/common/c7sq.py",
+    "agents/qd-p2-w01/outputs/canonical/gns_gc_d4_r16.npz",
+    "agents/qd-p2-w01/outputs/canonical/gns_gc_d5_r25.npz",
+    "agents/qd-p2-w01/outputs/canonical/gns_gc_d6_r36.npz",
+    "agents/qd-p2-w02/outputs/init_states.json",
+    "agents/qd-p2-w02/outputs/runs/rlbfgs_d4.json",
+    "agents/qd-p2-w02/outputs/runs/rlbfgs_d5.json",
+    "agents/qd-p2-w02/outputs/runs/rlbfgs_d6.json"
+  ],
+  "scripts": [
+    "scripts/qdl.py",
+    "scripts/optlib.py",
+    "scripts/diag_leads.py",
+    "scripts/uniform_identity.py",
+    "scripts/hessian_probe.py",
+    "scripts/hessian_bound.py",
+    "scripts/uniform_polish.py",
+    "scripts/kkt_perturb.py",
+    "scripts/factor_run.py",
+    "scripts/kkt_reopt_clean.py"
+  ],
+  "scripts_not_executed": [
+    "scripts/factor_run.py (PSD factor Y(11,49,36,s) experiment written but not run before wrap-up; no result claimed)",
+    "scripts/kkt_reopt_clean.py (projection-free exact-sum fixed-rho A re-optimization written but not run; no result claimed)"
+  ],
+  "outputs": [
+    "outputs/diag_prior_leads.json",
+    "outputs/uniform_identity.json",
+    "outputs/hessian_probe.json",
+    "outputs/hessian_bound.json",
+    "outputs/uniform_polish.json",
+    "outputs/kkt_perturb.json",
+    "outputs/gc_uniformity_audit.json"
+  ],
+  "arrays": [
+    {
+      "path": "arrays/uniform_refined_d6.npz",
+      "sha256": "2aa4fad0584bde69f196a8f570e1a15a1324ae21bd04fadf27a20e602d5db64d",
+      "verify_residual_metric": 1.928208925293481e-06,
+      "verify_sum_residual": 3.8163916471489756e-17,
+      "verify_min_eig_rho": 0.027777774721849946,
+      "verify_min_eig_beta": 0.0005668933616704068,
+      "note": "uniform branch rho polish; betas=rho/49; trivial uniform floor, NOT a witness"
+    },
+    {
+      "path": "arrays/uniform_Ifull_d6.npz",
+      "sha256": "df243d2799167696714c5bd5bf6f3b1d9ac5ef9b407c7bb1fe6ee9e9097c7c8e",
+      "verify_residual_metric": 1.928208925293473e-06,
+      "verify_sum_residual": 2.0816681711721685e-17,
+      "verify_min_eig_rho": 0.027777777777777776,
+      "verify_min_eig_beta": 0.0005668934240362811,
+      "note": "exact rho=I_36/36, beta=I_36/(49*36); uniform full-rank floor, NOT a witness"
+    }
+  ],
+  "manifests": [
+    "arrays/uniform_refined_d6.manifest.json",
+    "arrays/uniform_Ifull_d6.manifest.json"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "scripts/qdl.py",
+    "scripts/optlib.py",
+    "scripts/diag_leads.py",
+    "scripts/uniform_identity.py",
+    "scripts/hessian_probe.py",
+    "scripts/hessian_bound.py",
+    "scripts/uniform_polish.py",
+    "scripts/kkt_perturb.py",
+    "scripts/factor_run.py",
+    "scripts/kkt_reopt_clean.py",
+    "outputs/diag_prior_leads.json",
+    "outputs/uniform_identity.json",
+    "outputs/hessian_probe.json",
+    "outputs/hessian_bound.json",
+    "outputs/uniform_polish.json",
+    "outputs/kkt_perturb.json",
+    "outputs/gc_uniformity_audit.json",
+    "arrays/uniform_refined_d6.npz",
+    "arrays/uniform_refined_d6.manifest.json",
+    "arrays/uniform_Ifull_d6.npz",
+    "arrays/uniform_Ifull_d6.manifest.json",
+    "logs/diag_leads.log",
+    "logs/uniform_identity.log",
+    "logs/hessian_probe.log",
+    "logs/hessian_bound.log",
+    "logs/uniform_polish.log",
+    "logs/kkt_perturb.log"
+  ],
+  "notes": [
+    "All residuals here are numerical and far above 1e-12 (uniform-family minimum 1.928209e-6). No feasible_numeric_1e-12, no m=11 povm_code manifest, no exact cyclotomic lift.",
+    "WARNING: outputs/kkt_perturb.json fixed_rho_A_pgd steps 11-13 are INVALID (Dykstra projection nonconvergence after a giant step: A_sum_err 0.227..1.0, beta_sum_residual up to 0.018). Their apparent mc 1.17e-6/1.44e-6 is off-constraint. The file is annotated WARNING_SPURIOUS_INFEASIBLE_STEPS and VALID_SCOPE. Valid parts: kkt_stationarity, rho_line_search, fixed_rho_perturbations (mc strictly increases with t).",
+    "Uniform identity also holds for all PRIOR gns_norm_d4/d5/d6 and polished_d4/d5/d6; W06 PGD improvement was rho flattening only, not nontrivial structure.",
+    "Gc r16/r25/r36 from w01 canonical are genuinely non-uniform and are the only prior non-uniform seeds. w02 init projected Gc residual metrics: 3.263580e-5, 1.675363e-5, 1.173803e-5. w02 R-LBFGS current history mc: r25 4.064352e-6, r36 2.285227e-6 (JSON only, no saved arrays at read time); w02 saved r16 best mc 6.507705e-6 was audited to be the uniform r=16 floor (rho ~ I/16, uniform deviation 6.5e-8).",
+    "Second-variation bound verified analytically and numerically: mu_min(M)=-2.405813207414515, mu_max=9, C=41.8837358517097; saturating direction Q/sumTr=41.88373585170969, FD second derivative/(2Q)=1.0000000279, first derivative 0.0.",
+    "CPU only; CUDA_VISIBLE_DEVICES='' and /opt/homebrew/opt/python@3.15/bin/python3 -B -W error on every invocation. No subagents, no installs, no git, no writes outside this agent directory."
+  ]
+}

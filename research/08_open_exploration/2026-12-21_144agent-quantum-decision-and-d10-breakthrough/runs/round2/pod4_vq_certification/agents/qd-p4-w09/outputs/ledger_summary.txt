@@ -1,0 +1,338 @@
+V_Q-strengthened m=11 SDP -- independent primal/dual verification ledger (qd-p4-w09)
+========================================================================================================
+generated_utc: 2026-12-21T16:41:01Z
+model dir: /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod1_quantum_upper_vq/model
+hash manifest: all_match=True n_files=21 exported_utc=2026-12-21T16:23:35Z
+structural: vars=4957 psd_rows=33048 dims_sum=33048 dims_len=32 labels=32
+  b_psd nonzero rows: [3444] vals [1.0]
+  b_ineq nonzero rows: [1] vals [1.0]
+  q nonzero rows: [0] vals [-1.0]
+  svec: colmajor perm formula=True; Apsd_col==rowmajor[perm]=0
+  reduced: Aeq793@T=0 Aeq749@T=0 Apsd_red==Apsd@T=0 red==Tt q=0
+
+SIGN CONVENTION AUDIT (dynamic, from current files)
+  VQ rows: max|A-R|=1.4e+03  max|A+R|=0
+  => A_vq = -R  (DECLARED CONVENTION; valid: slack +R x = K_V(x) >= 0)
+  export_is_valid_sign=True
+  old rows at scs_aug_x: slack min eig=-6.025e-05 (old:E_triv) -> old rows follow A=-R
+  history: 16:11:21Z export stored +R (invalid; enforced K_V(x)<=0); Pod1 regenerated at 16:23:35Z
+           (current files). The current check above determines the on-disk orientation.
+
+CERTIFICATE SEMANTICS
+  conic_form: min c^T x  s.t.  A x + s = b, s in K = {0}^749 x R_+^44 x PSD(32 blocks); c = -e_0, q = -e_0; p := x[0]
+  primal_objective_sign: q^T x = -p; optimal p = -pobj. p is capped by 49 p <= 1 (ineq row 1).
+  dual_form: max -b^T y  s.t.  A^T y + c = 0, y in K* (y_eq free, y_ineq >= 0, dual PSD blocks >= 0)
+  weak_duality: for dual-feasible y: p <= b^T y (since c^T x=-p >= -b^T y).
+  when_dual_certifies_exclusion_of_m11: Only for a VALID relaxation (every protocol satisfies the constraints, i.e. VQ rows = -R): a dual-feasible y with b^T y <= 0 (strictly < 0 for margin) implies max p <= 0, so no feasible point with p=1 (homogeneous cone C cap {p=1}=empty), excluding m=11. Equivalently a Farkas ray y in K* with A^T y = 0 and b^T y < 0 for the homogeneous system. Small positive p (e.g. 1.7e-4) or a positive bound b^T y > 0 is NOT an exclusion certificate.
+  primal_certificate_semantics: A primal point with p=1 and zero residuals on the VALID model would refute the strengthened exclusion (pseudo-moment feasible point). No such point is in the ledger.
+  valid_model_requirement: The VQ blocks must enter as -R rows (R x = svec(K_V(x))) so that slack b - A x = K_V(x) >= 0. If the exported VQ rows are +R the exported model enforces K_V(x) <= 0 (invalid). This ledger detects the orientation from the files and checks both; see sign_convention_audit.
+
+--------------------------------------------------------------------------------------------------------
+[r1_pod1_scs_vq_x] /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/outputs/scs_vq_x.npz
+  sha256=fd2f5cf54e14e626caedea684616c0528fbddfdb4c9440784a925f9fe91b26c0  bytes=135940  kind=primal_full+dual_probe746
+  PRIMAL: p=x0=0.000169738796 | q^T x=-0.000169738796 (= -p: True) | 49p-1 slack=0.992 | x_maxabs=0.00017
+    eq: Aeq749 maxabs=4.965e-08 l2=5.583e-08; Aeq793 maxabs=4.965e-08
+    ineq: min slack=-1.624e-08 max violation=1.624e-08
+    old blocks slack=b-Ax: min eig=-1.277e-05 (old:M2_triv); violating=['old:M2_triv', 'old:M2_std', 'clique_K:A1_triv']
+    valid VQ blocks K_V(x)=R x: min eig=-2.126e-06 (VQ:A1_triv); violating=['VQ:A1_triv']
+    as-exported slack b-Ax: global min eig=-1.277e-05 (old:M2_triv); VQ slice min eig=-2.126e-06 (VQ:A1_triv)
+    feasible valid model @1e-9=False @1e-5=False
+  DUAL (probe746 model): len=33838 bTy=8.491003e-05 (bound p<=bTy; exclusion needs bTy<=0: False)
+    cones: y_ineq_min=-7.110e-21; dual PSD min eig=-8.741e-16 (old:M2_triv)
+    [exported_rows] stationarity linf=8.773e+02 (eq 8.77e+02, ineq 3.71e-04, psd 5.90e-03) | valid_orientation=True | dual_feasible@1e-8=False @1e-6=False | exclusion@1e-8=False
+    [negated_VQ_rows] stationarity linf=3.134e-05 (eq 3.13e-05, ineq 5.13e-20, psd 7.85e-18) | valid_orientation=False | dual_feasible@1e-8=False @1e-6=False | exclusion@1e-8=False
+    => valid-model dual feasible@1e-8=False @1e-6=False; exclusion cert for valid model@1e-8=False
+--------------------------------------------------------------------------------------------------------
+[r1_pod1_scs_aug_x] /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/outputs/scs_aug_x.npz
+  sha256=9f2f74ffb9f7cf24a7e7434719b9d31dc3f1a25bc4f02b2daf79e2642eff4551  bytes=94755  kind=primal_full
+  PRIMAL: p=x0=0.0204077973 | q^T x=-0.0204077973 (= -p: True) | 49p-1 slack=1.79e-05 | x_maxabs=0.0542
+    eq: Aeq749 maxabs=1.356e-02 l2=1.388e-02; Aeq793 maxabs=1.356e-02
+    ineq: min slack=-3.655e-09 max violation=3.655e-09
+    old blocks slack=b-Ax: min eig=-6.025e-05 (old:E_triv); violating=['old:A1_triv', 'old:A2_triv', 'old:B1_triv', 'old:B2_triv', 'old:E_triv', 'old:M2_triv']
+    valid VQ blocks K_V(x)=R x: min eig=-2.399e-02 (VQ:A1_triv); violating=['VQ:A1_triv', 'VQ:A2_triv', 'VQ:A2_std', 'VQ:B1_triv', 'VQ:B1_std', 'VQ:B2_triv', 'VQ:B2_std', 'VQ:E_triv', 'VQ:E_std']
+    as-exported slack b-Ax: global min eig=-2.399e-02 (VQ:A1_triv); VQ slice min eig=-2.399e-02 (VQ:A1_triv)
+    feasible valid model @1e-9=False @1e-5=False
+--------------------------------------------------------------------------------------------------------
+[r1_pod1_scs_probe_x] /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round1/pod1_quantum_upper/agents/qd-pod1/outputs/scs_probe_x.npz
+  sha256=aef2fbd50a3a76e050d884001427e40a0a35a7f79ecd167d7f79a7a26ca691a4  bytes=66332  kind=primal_reduced4378
+  PRIMAL: p=x0=0.0204054472 | q^T x=-0.0204054472 (= -p: True) | 49p-1 slack=0.000133 | x_maxabs=0.211
+    eq: Aeq749 maxabs=4.272e+00 l2=4.293e+00; Aeq793 maxabs=4.272e+00
+    ineq: min slack=0.000e+00 max violation=0.000e+00
+    old blocks slack=b-Ax: min eig=-5.306e-05 (old:E_triv); violating=['old:A1_triv', 'old:A2_triv', 'old:B1_triv', 'old:B2_triv', 'old:E_triv']
+    valid VQ blocks K_V(x)=R x: min eig=-4.262e-02 (VQ:A1_triv); violating=['VQ:A1_triv', 'VQ:A2_triv', 'VQ:B1_triv', 'VQ:B2_triv', 'VQ:E_triv']
+    as-exported slack b-Ax: global min eig=-4.262e-02 (VQ:A1_triv); VQ slice min eig=-4.262e-02 (VQ:A1_triv)
+    feasible valid model @1e-9=False @1e-5=False
+- r2_pod4_w07_dual_y: NOT PRESENT
+--------------------------------------------------------------------------------------------------------
+[r2_pod4_w06_maxp_block22_x] /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod4_vq_certification/agents/qd-p4-w06/outputs/maxp_block22_VQ_A1triv_solution.npz
+  sha256=705de00359bc0677bf83ce7591039416e43f9c021b15c374bdc3a6488575aab5  bytes=1602  kind=primal_full
+  PRIMAL: p=x0=0 | q^T x=0 (= -p: True) | 49p-1 slack=1 | x_maxabs=0
+    eq: Aeq749 maxabs=0.000e+00 l2=0.000e+00; Aeq793 maxabs=0.000e+00
+    ineq: min slack=0.000e+00 max violation=0.000e+00
+    old blocks slack=b-Ax: min eig=0.000e+00 (old:A1_triv); violating=[]
+    valid VQ blocks K_V(x)=R x: min eig=0.000e+00 (VQ:A1_triv); violating=[]
+    as-exported slack b-Ax: global min eig=0.000e+00 (old:A1_triv); VQ slice min eig=0.000e+00 (VQ:A1_triv)
+    feasible valid model @1e-9=True @1e-5=True
+    NOTE: all-zero vector (trivial; solver returned no iterate).
+--------------------------------------------------------------------------------------------------------
+[r2_pod4_w06_maxp_block10_22_x] /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod4_vq_certification/agents/qd-p4-w06/outputs/maxp_block10_22_M2_VQ_A1_solution.npz
+  sha256=7e6e2b4dfb03d725c715442306331e842bd4d9f633be1c85572075aee3dd385b  bytes=1929  kind=primal_full
+  PRIMAL: p=x0=0 | q^T x=0 (= -p: True) | 49p-1 slack=1 | x_maxabs=0
+    eq: Aeq749 maxabs=0.000e+00 l2=0.000e+00; Aeq793 maxabs=0.000e+00
+    ineq: min slack=0.000e+00 max violation=0.000e+00
+    old blocks slack=b-Ax: min eig=0.000e+00 (old:A1_triv); violating=[]
+    valid VQ blocks K_V(x)=R x: min eig=0.000e+00 (VQ:A1_triv); violating=[]
+    as-exported slack b-Ax: global min eig=0.000e+00 (old:A1_triv); VQ slice min eig=0.000e+00 (VQ:A1_triv)
+    feasible valid model @1e-9=True @1e-5=True
+    NOTE: all-zero vector (trivial; solver returned no iterate).
+--------------------------------------------------------------------------------------------------------
+[auto:runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w07/outputs/homog_red_long_xy_BADZERO.npz] /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w07/outputs/homog_red_long_xy_BADZERO.npz
+  sha256=d88501f1327849fd3a48539c3e9e0a95cd7c24e1d33819449969e3681371f8b4  bytes=1437  kind=auto_primal
+  PRIMAL: p=x0=0 | q^T x=0 (= -p: True) | 49p-1 slack=1 | x_maxabs=0
+    eq: Aeq749 maxabs=0.000e+00 l2=0.000e+00; Aeq793 maxabs=0.000e+00
+    ineq: min slack=0.000e+00 max violation=0.000e+00
+    old blocks slack=b-Ax: min eig=0.000e+00 (old:A1_triv); violating=[]
+    valid VQ blocks K_V(x)=R x: min eig=0.000e+00 (VQ:A1_triv); violating=[]
+    as-exported slack b-Ax: global min eig=0.000e+00 (old:A1_triv); VQ slice min eig=0.000e+00 (VQ:A1_triv)
+    feasible valid model @1e-9=True @1e-5=True
+    NOTE: all-zero vector (trivial; solver returned no iterate).
+--------------------------------------------------------------------------------------------------------
+[auto:runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w07/outputs/smoke_maxp_xy.npz] /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w07/outputs/smoke_maxp_xy.npz
+  sha256=c3bc4693dfe1b3e4d91d8af47c5e78bb340380d81f39228a6f4a76309f819ad1  bytes=239544  kind=auto_primal_reduced
+  PRIMAL: p=x0=0.0282888456 | q^T x=-0.0282888456 (= -p: True) | 49p-1 slack=-0.386 | x_maxabs=0.0283
+    eq: Aeq749 maxabs=3.524e-18 l2=3.652e-18; Aeq793 maxabs=3.524e-18
+    ineq: min slack=-3.862e-01 max violation=3.862e-01
+    old blocks slack=b-Ax: min eig=-3.465e-02 (old:A1_triv); violating=['old:A1_triv', 'old:A1_std', 'old:A2_triv', 'old:A2_std', 'old:B1_triv', 'old:B1_std', 'old:B2_triv', 'old:B2_std', 'old:E_triv', 'old:E_std', 'clique_K:A1_triv', 'clique_K:A1_std', 'clique_K:A2_triv', 'clique_K:A2_std', 'clique_K:B1_triv', 'clique_K:B1_std', 'clique_K:B2_triv', 'clique_K:B2_std', 'clique_K:E_triv', 'clique_K:E_std']
+    valid VQ blocks K_V(x)=R x: min eig=-1.436e-04 (VQ:A1_triv); violating=['VQ:A1_triv', 'VQ:A1_std', 'VQ:A2_triv', 'VQ:A2_std', 'VQ:B1_triv', 'VQ:B1_std', 'VQ:B2_triv', 'VQ:B2_std', 'VQ:E_triv', 'VQ:E_std']
+    as-exported slack b-Ax: global min eig=-3.465e-02 (old:A1_triv); VQ slice min eig=-1.436e-04 (VQ:A1_triv)
+    feasible valid model @1e-9=False @1e-5=False
+--------------------------------------------------------------------------------------------------------
+[auto:runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w08/outputs/bench_full_maxp_nochordal_arrays.npz] /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w08/outputs/bench_full_maxp_nochordal_arrays.npz
+  sha256=7687fa4fa9c8d7bcc03b29c67f12e863fee13416c0419d0db1d0c492e7898155  bytes=6328  kind=auto_primal_reduced
+  PRIMAL: p=x0=0 | q^T x=0 (= -p: True) | 49p-1 slack=1 | x_maxabs=0
+    eq: Aeq749 maxabs=0.000e+00 l2=0.000e+00; Aeq793 maxabs=0.000e+00
+    ineq: min slack=0.000e+00 max violation=0.000e+00
+    old blocks slack=b-Ax: min eig=0.000e+00 (old:A1_triv); violating=[]
+    valid VQ blocks K_V(x)=R x: min eig=0.000e+00 (VQ:A1_triv); violating=[]
+    as-exported slack b-Ax: global min eig=0.000e+00 (old:A1_triv); VQ slice min eig=0.000e+00 (VQ:A1_triv)
+    feasible valid model @1e-9=True @1e-5=True
+    NOTE: all-zero vector (trivial; solver returned no iterate).
+--------------------------------------------------------------------------------------------------------
+[auto:runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w08/outputs/bench_vq_triv_maxp_arrays.npz] /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w08/outputs/bench_vq_triv_maxp_arrays.npz
+  sha256=c2f3087bd3005ef9b48adae38082a3f4a87e5ab8048468e2eaed4e55991c75d7  bytes=5823  kind=auto_primal_reduced
+  PRIMAL: p=x0=0 | q^T x=0 (= -p: True) | 49p-1 slack=1 | x_maxabs=0
+    eq: Aeq749 maxabs=0.000e+00 l2=0.000e+00; Aeq793 maxabs=0.000e+00
+    ineq: min slack=0.000e+00 max violation=0.000e+00
+    old blocks slack=b-Ax: min eig=0.000e+00 (old:A1_triv); violating=[]
+    valid VQ blocks K_V(x)=R x: min eig=0.000e+00 (VQ:A1_triv); violating=[]
+    as-exported slack b-Ax: global min eig=0.000e+00 (old:A1_triv); VQ slice min eig=0.000e+00 (VQ:A1_triv)
+    feasible valid model @1e-9=True @1e-5=True
+    NOTE: all-zero vector (trivial; solver returned no iterate).
+--------------------------------------------------------------------------------------------------------
+[auto:runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w17/outputs/scs_vq_elastic_cap_x.npz] /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w17/outputs/scs_vq_elastic_cap_x.npz
+  sha256=8f6fa52ba52b19cce0cbd7238fb12819f321e0cb63e4ac15f2211bc6375b5a4e  bytes=18656  kind=auto_primal_reduced
+  PRIMAL: p=x0=0.0204081655 | q^T x=-0.0204081655 (= -p: True) | 49p-1 slack=-1.09e-07 | x_maxabs=0.0592
+    eq: Aeq749 maxabs=7.303e-16 l2=9.987e-16; Aeq793 maxabs=7.303e-16
+    ineq: min slack=-5.624e-05 max violation=5.624e-05
+    old blocks slack=b-Ax: min eig=-1.853e-04 (old:E_triv); violating=['old:A1_triv', 'old:A2_triv', 'old:B1_triv', 'old:B2_triv', 'old:E_triv', 'clique_K:A1_triv']
+    valid VQ blocks K_V(x)=R x: min eig=-5.640e-05 (VQ:A1_triv); violating=['VQ:A1_triv']
+    as-exported slack b-Ax: global min eig=-1.853e-04 (old:E_triv); VQ slice min eig=-5.640e-05 (VQ:A1_triv)
+    feasible valid model @1e-9=False @1e-5=False
+--------------------------------------------------------------------------------------------------------
+[auto:runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w17/outputs/scs_vq_feas_p_1e-3_x.npz] /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w17/outputs/scs_vq_feas_p_1e-3_x.npz
+  sha256=4d7116a9909e24329bb82f6897cbb69460aae3ba0f19f910c777d70b37452b3a  bytes=18388  kind=auto_primal_reduced
+  PRIMAL: p=x0=0.001 | q^T x=-0.001 (= -p: True) | 49p-1 slack=0.951 | x_maxabs=0.001
+    eq: Aeq749 maxabs=3.438e-20 l2=3.757e-20; Aeq793 maxabs=3.438e-20
+    ineq: min slack=-3.108e-09 max violation=3.108e-09
+    old blocks slack=b-Ax: min eig=-2.646e-07 (old:A1_triv); violating=['old:A1_triv', 'old:A2_triv', 'old:B1_triv', 'old:B2_triv', 'old:E_triv']
+    valid VQ blocks K_V(x)=R x: min eig=-1.020e-14 (VQ:A1_triv); violating=[]
+    as-exported slack b-Ax: global min eig=-2.646e-07 (old:A1_triv); VQ slice min eig=-1.020e-14 (VQ:A1_triv)
+    feasible valid model @1e-9=False @1e-5=True
+--------------------------------------------------------------------------------------------------------
+[auto:runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w17/outputs/scs_vq_feas_p_cap_x.npz] /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w17/outputs/scs_vq_feas_p_cap_x.npz
+  sha256=010853d5610dd22cbc64e38346585988f71b509007c8664c1125168a915fb94d  bytes=18354  kind=auto_primal_reduced
+  PRIMAL: p=x0=0.0204081614 | q^T x=-0.0204081614 (= -p: True) | 49p-1 slack=9.18e-08 | x_maxabs=0.0669
+    eq: Aeq749 maxabs=3.179e-16 l2=3.846e-16; Aeq793 maxabs=3.229e-16
+    ineq: min slack=0.000e+00 max violation=0.000e+00
+    old blocks slack=b-Ax: min eig=-4.054e-04 (old:E_triv); violating=['old:A1_triv', 'old:A2_triv', 'old:B1_triv', 'old:B2_triv', 'old:E_triv', 'old:M2_triv', 'clique_K:A1_triv', 'clique_K:A1_std', 'clique_K:A2_triv', 'clique_K:A2_std', 'clique_K:B1_triv', 'clique_K:B2_triv', 'clique_K:E_triv', 'clique_K:E_std']
+    valid VQ blocks K_V(x)=R x: min eig=-3.781e-05 (VQ:A1_triv); violating=['VQ:A1_triv', 'VQ:B1_triv', 'VQ:B2_triv', 'VQ:E_triv']
+    as-exported slack b-Ax: global min eig=-4.054e-04 (old:E_triv); VQ slice min eig=-3.781e-05 (VQ:A1_triv)
+    feasible valid model @1e-9=False @1e-5=False
+--------------------------------------------------------------------------------------------------------
+[auto:runs/round2/pod1_quantum_upper_vq/agents/qd-pod1/outputs/scs_long1_xy.npz] /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod1_quantum_upper_vq/agents/qd-pod1/outputs/scs_long1_xy.npz
+  sha256=9f92bc6ff4eda5e16cbd92ee87404a54d38e0a6f982f4489367e977b01880830  bytes=173914  kind=auto_primal_reduced
+  PRIMAL: p=x0=0.000388800509 | q^T x=-0.000388800509 (= -p: True) | 49p-1 slack=0.981 | x_maxabs=0.000389
+    eq: Aeq749 maxabs=1.588e-22 l2=1.588e-22; Aeq793 maxabs=1.588e-22
+    ineq: min slack=-7.299e-08 max violation=7.299e-08
+    old blocks slack=b-Ax: min eig=-6.004e-05 (old:M2_triv); violating=['old:M2_triv', 'old:M2_std', 'clique_K:A1_triv']
+    valid VQ blocks K_V(x)=R x: min eig=-5.476e-05 (VQ:A1_triv); violating=['VQ:A1_triv']
+    as-exported slack b-Ax: global min eig=-6.004e-05 (old:M2_triv); VQ slice min eig=-5.476e-05 (VQ:A1_triv)
+    feasible valid model @1e-9=False @1e-5=False
+--------------------------------------------------------------------------------------------------------
+[auto:runs/round2/pod1_quantum_upper_vq/agents/qd-pod1/outputs/scs_longF1_xy.npz] /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod1_quantum_upper_vq/agents/qd-pod1/outputs/scs_longF1_xy.npz
+  sha256=fe621f9405d5e09e95e7da67e5fb39f15a6d1b5fb1e3bfbb70a8bfab55708362  bytes=169950  kind=auto_primal
+  PRIMAL: p=x0=0.000184606585 | q^T x=-0.000184606585 (= -p: True) | 49p-1 slack=0.991 | x_maxabs=0.000185
+    eq: Aeq749 maxabs=5.830e-08 l2=6.623e-08; Aeq793 maxabs=5.830e-08
+    ineq: min slack=-2.000e-08 max violation=2.000e-08
+    old blocks slack=b-Ax: min eig=-1.503e-05 (old:M2_triv); violating=['old:M2_triv', 'old:M2_std', 'clique_K:A1_triv']
+    valid VQ blocks K_V(x)=R x: min eig=-3.193e-06 (VQ:A1_triv); violating=['VQ:A1_triv']
+    as-exported slack b-Ax: global min eig=-1.503e-05 (old:M2_triv); VQ slice min eig=-3.193e-06 (VQ:A1_triv)
+    feasible valid model @1e-9=False @1e-5=False
+--------------------------------------------------------------------------------------------------------
+[auto:runs/round2/pod2_vq_model_cert/agents/qd-p2-w06/outputs/full_spectra_scs_probe_x.npz] /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod2_vq_model_cert/agents/qd-p2-w06/outputs/full_spectra_scs_probe_x.npz
+  sha256=9c083f7a801696e577f543635f495503f1c00549f7cbf95e81fed2c0f39e65ce  bytes=2330879  kind=auto_primal
+  PRIMAL: p=x0=0.0204054472 | q^T x=-0.0204054472 (= -p: True) | 49p-1 slack=0.000133 | x_maxabs=0.211
+    eq: Aeq749 maxabs=4.272e+00 l2=4.293e+00; Aeq793 maxabs=4.272e+00
+    ineq: min slack=0.000e+00 max violation=0.000e+00
+    old blocks slack=b-Ax: min eig=-5.306e-05 (old:E_triv); violating=['old:A1_triv', 'old:A2_triv', 'old:B1_triv', 'old:B2_triv', 'old:E_triv']
+    valid VQ blocks K_V(x)=R x: min eig=-4.262e-02 (VQ:A1_triv); violating=['VQ:A1_triv', 'VQ:A2_triv', 'VQ:B1_triv', 'VQ:B2_triv', 'VQ:E_triv']
+    as-exported slack b-Ax: global min eig=-4.262e-02 (VQ:A1_triv); VQ slice min eig=-4.262e-02 (VQ:A1_triv)
+    feasible valid model @1e-9=False @1e-5=False
+--------------------------------------------------------------------------------------------------------
+[auto:runs/round2/pod2_vq_model_cert/agents/qd-p2-w06/outputs/full_spectra_scs_vq_x.npz] /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod2_vq_model_cert/agents/qd-p2-w06/outputs/full_spectra_scs_vq_x.npz
+  sha256=0f99594e0b81ebd05356ecc9d410ad2c01ea97c7594937b821a0cca879015446  bytes=2583664  kind=auto_primal
+  PRIMAL: p=x0=0.000169738796 | q^T x=-0.000169738796 (= -p: True) | 49p-1 slack=0.992 | x_maxabs=0.00017
+    eq: Aeq749 maxabs=4.965e-08 l2=5.583e-08; Aeq793 maxabs=4.965e-08
+    ineq: min slack=-1.624e-08 max violation=1.624e-08
+    old blocks slack=b-Ax: min eig=-1.277e-05 (old:M2_triv); violating=['old:M2_triv', 'old:M2_std', 'clique_K:A1_triv']
+    valid VQ blocks K_V(x)=R x: min eig=-2.126e-06 (VQ:A1_triv); violating=['VQ:A1_triv']
+    as-exported slack b-Ax: global min eig=-1.277e-05 (old:M2_triv); VQ slice min eig=-2.126e-06 (VQ:A1_triv)
+    feasible valid model @1e-9=False @1e-5=False
+--------------------------------------------------------------------------------------------------------
+[auto:runs/round2/pod2_vq_model_cert/agents/qd-p2-w11/outputs/clarabel_feas_p1_full_direct_solution.npz] /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod2_vq_model_cert/agents/qd-p2-w11/outputs/clarabel_feas_p1_full_direct_solution.npz
+  sha256=613f8483d07a75e335266e1636d8b54496e74410bed806e515ed3abbe227459d  bytes=10928  kind=auto_primal
+  PRIMAL: p=x0=0 | q^T x=0 (= -p: True) | 49p-1 slack=1 | x_maxabs=0
+    eq: Aeq749 maxabs=0.000e+00 l2=0.000e+00; Aeq793 maxabs=0.000e+00
+    ineq: min slack=0.000e+00 max violation=0.000e+00
+    old blocks slack=b-Ax: min eig=0.000e+00 (old:A1_triv); violating=[]
+    valid VQ blocks K_V(x)=R x: min eig=0.000e+00 (VQ:A1_triv); violating=[]
+    as-exported slack b-Ax: global min eig=0.000e+00 (old:A1_triv); VQ slice min eig=0.000e+00 (VQ:A1_triv)
+    feasible valid model @1e-9=True @1e-5=True
+    NOTE: all-zero vector (trivial; solver returned no iterate).
+--------------------------------------------------------------------------------------------------------
+[auto:runs/round2/pod2_vq_model_cert/agents/qd-p2-w11/outputs/clarabel_feas_p1_full_solution.npz] /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod2_vq_model_cert/agents/qd-p2-w11/outputs/clarabel_feas_p1_full_solution.npz
+  sha256=272d3cc7b2a3611ccdeb6ba7870267b7bd5f382ddf8f6828e776c152e4f2d8b0  bytes=11794  kind=auto_primal
+  PRIMAL: p=x0=0 | q^T x=0 (= -p: True) | 49p-1 slack=1 | x_maxabs=0
+    eq: Aeq749 maxabs=0.000e+00 l2=0.000e+00; Aeq793 maxabs=0.000e+00
+    ineq: min slack=0.000e+00 max violation=0.000e+00
+    old blocks slack=b-Ax: min eig=0.000e+00 (old:A1_triv); violating=[]
+    valid VQ blocks K_V(x)=R x: min eig=0.000e+00 (VQ:A1_triv); violating=[]
+    as-exported slack b-Ax: global min eig=0.000e+00 (old:A1_triv); VQ slice min eig=0.000e+00 (VQ:A1_triv)
+    feasible valid model @1e-9=True @1e-5=True
+    NOTE: all-zero vector (trivial; solver returned no iterate).
+--------------------------------------------------------------------------------------------------------
+[auto:runs/round2/pod2_vq_model_cert/agents/qd-pod2/outputs/lead_scs_corrected_x.npz] /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod2_vq_model_cert/agents/qd-pod2/outputs/lead_scs_corrected_x.npz
+  sha256=c0c5b16ee1a682226a48eb792c260f4209974fbc6b9da2a0f10775c99442097f  bytes=21935  kind=auto_primal
+  PRIMAL: p=x0=0.0204082822 | q^T x=-0.0204082822 (= -p: True) | 49p-1 slack=-5.83e-06 | x_maxabs=0.0732
+    eq: Aeq749 maxabs=1.648e-07 l2=1.879e-07; Aeq793 maxabs=1.648e-07
+    ineq: min slack=-5.828e-06 max violation=5.828e-06
+    old blocks slack=b-Ax: min eig=-1.184e-04 (old:E_triv); violating=['old:A1_triv', 'old:A2_triv', 'old:B1_triv', 'old:B2_triv', 'old:E_triv', 'old:M2_triv', 'old:M2_std', 'clique_K:A2_std', 'clique_K:B1_triv', 'clique_K:B2_triv', 'clique_K:E_triv', 'clique_K:E_std']
+    valid VQ blocks K_V(x)=R x: min eig=-1.056e-06 (VQ:E_triv); violating=['VQ:E_triv']
+    as-exported slack b-Ax: global min eig=-1.184e-04 (old:E_triv); VQ slice min eig=-1.056e-06 (VQ:E_triv)
+    feasible valid model @1e-9=False @1e-5=False
+--------------------------------------------------------------------------------------------------------
+[auto:runs/round2/pod4_vq_certification/agents/qd-p4-w06/outputs/maxp_block22_VQ_A1triv_signfix_clean_solution.npz] /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod4_vq_certification/agents/qd-p4-w06/outputs/maxp_block22_VQ_A1triv_signfix_clean_solution.npz
+  sha256=fad01e3ed127b206fec7bbaa078ffa022bb62bf6eeb892143f11aa7cc32527d6  bytes=44148  kind=auto_primal
+  PRIMAL: p=x0=0.0204077177 | q^T x=-0.0204077177 (= -p: True) | 49p-1 slack=2.18e-05 | x_maxabs=2.29
+    eq: Aeq749 maxabs=6.910e-10 l2=1.084e-09; Aeq793 maxabs=6.638e-09
+    ineq: min slack=-6.907e-08 max violation=6.907e-08
+    old blocks slack=b-Ax: min eig=-9.597e+01 (clique_K:A1_triv); violating=['old:M2_triv', 'old:M2_std', 'clique_K:A1_triv', 'clique_K:A1_std', 'clique_K:A2_triv', 'clique_K:A2_std', 'clique_K:B1_triv', 'clique_K:B1_std', 'clique_K:B2_triv', 'clique_K:B2_std', 'clique_K:E_triv', 'clique_K:E_std']
+    valid VQ blocks K_V(x)=R x: min eig=-3.934e+01 (VQ:B1_triv); violating=['VQ:A1_triv', 'VQ:A1_std', 'VQ:A2_triv', 'VQ:A2_std', 'VQ:B1_triv', 'VQ:B1_std', 'VQ:B2_triv', 'VQ:B2_std', 'VQ:E_triv', 'VQ:E_std']
+    as-exported slack b-Ax: global min eig=-9.597e+01 (clique_K:A1_triv); VQ slice min eig=-3.934e+01 (VQ:B1_triv)
+    feasible valid model @1e-9=False @1e-5=False
+--------------------------------------------------------------------------------------------------------
+[auto:runs/round2/pod4_vq_certification/agents/qd-p4-w07/outputs/dual_candidate_legacy_wrong_sign.npz] /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod4_vq_certification/agents/qd-p4-w07/outputs/dual_candidate_legacy_wrong_sign.npz
+  sha256=f50af585f6c84b2381701805f6d955ffc5bd0f967f965410b9697fe1dac3fbd5  bytes=228486  kind=auto_dual
+  DUAL (canonical749 model): len=33841 bTy=8.491003e-05 (bound p<=bTy; exclusion needs bTy<=0: False)
+    cones: y_ineq_min=0.000e+00; dual PSD min eig=-2.587e-16 (old:M2_triv)
+    [exported_rows] stationarity linf=8.773e+02 (eq 8.77e+02, ineq 3.71e-04, psd 5.90e-03) | valid_orientation=True | dual_feasible@1e-8=False @1e-6=False | exclusion@1e-8=False
+    [negated_VQ_rows] stationarity linf=9.786e-11 (eq 9.79e-11, ineq 1.52e-13, psd 1.99e-12) | valid_orientation=False | dual_feasible@1e-8=True @1e-6=True | exclusion@1e-8=False
+    => valid-model dual feasible@1e-8=False @1e-6=False; exclusion cert for valid model@1e-8=False
+--------------------------------------------------------------------------------------------------------
+[auto:runs/round2/pod4_vq_certification/agents/qd-p4-w07/outputs/scs_corrected_xy.npz] /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod4_vq_certification/agents/qd-p4-w07/outputs/scs_corrected_xy.npz
+  sha256=d68c83015ffe5a9e23b6b6fc532e0cfed884d4500da2dcf7fe807995e69764be  bytes=136146  kind=auto_primal
+  PRIMAL: p=x0=0.0204030169 | q^T x=-0.0204030169 (= -p: True) | 49p-1 slack=0.000252 | x_maxabs=0.0727
+    eq: Aeq749 maxabs=6.333e-08 l2=8.172e-08; Aeq793 maxabs=6.333e-08
+    ineq: min slack=-1.743e-07 max violation=1.743e-07
+    old blocks slack=b-Ax: min eig=-2.124e-04 (old:A1_triv); violating=['old:A1_triv', 'old:A2_triv', 'old:B1_triv', 'old:B2_triv', 'old:E_triv', 'old:M2_triv', 'old:M2_std', 'clique_K:B2_std', 'clique_K:E_triv']
+    valid VQ blocks K_V(x)=R x: min eig=-2.643e-09 (VQ:A1_triv); violating=[]
+    as-exported slack b-Ax: global min eig=-2.124e-04 (old:A1_triv); VQ slice min eig=-2.643e-09 (VQ:A1_triv)
+    feasible valid model @1e-9=False @1e-5=False
+--------------------------------------------------------------------------------------------------------
+[auto:runs/round2/pod4_vq_certification/agents/qd-p4-w12/out/scs_corrected_sign_x.npz] /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod4_vq_certification/agents/qd-p4-w12/out/scs_corrected_sign_x.npz
+  sha256=2dbeaf739082afda6298445a9aabb2b3a5a140cd9acedd3702768b82e1ac26a6  bytes=138657  kind=auto_primal
+  PRIMAL: p=x0=0.0204101262 | q^T x=-0.0204101262 (= -p: True) | 49p-1 slack=-9.62e-05 | x_maxabs=0.0733
+    eq: Aeq749 maxabs=3.708e-08 l2=4.330e-08; Aeq793 maxabs=3.708e-08
+    ineq: min slack=-9.618e-05 max violation=9.618e-05
+    old blocks slack=b-Ax: min eig=-9.671e-05 (old:E_triv); violating=['old:A1_triv', 'old:A2_triv', 'old:B1_triv', 'old:B2_triv', 'old:E_triv']
+    valid VQ blocks K_V(x)=R x: min eig=-2.685e-10 (VQ:A1_std); violating=[]
+    as-exported slack b-Ax: global min eig=-9.671e-05 (old:E_triv); VQ slice min eig=-2.685e-10 (VQ:A1_std)
+    feasible valid model @1e-9=False @1e-5=False
+--------------------------------------------------------------------------------------------------------
+[auto:runs/round2/pod4_vq_certification/agents/qd-p4-w16/outputs/direct_clarabel_x.npz] /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod4_vq_certification/agents/qd-p4-w16/outputs/direct_clarabel_x.npz
+  sha256=f6b4cbfcf69be229d09611f5d109de1c8a348759304ae60b76177d457b91e595  bytes=265  kind=auto_primal
+  PRIMAL: p=x0=0 | q^T x=0 (= -p: True) | 49p-1 slack=1 | x_maxabs=0
+    eq: Aeq749 maxabs=0.000e+00 l2=0.000e+00; Aeq793 maxabs=0.000e+00
+    ineq: min slack=0.000e+00 max violation=0.000e+00
+    old blocks slack=b-Ax: min eig=0.000e+00 (old:A1_triv); violating=[]
+    valid VQ blocks K_V(x)=R x: min eig=0.000e+00 (VQ:A1_triv); violating=[]
+    as-exported slack b-Ax: global min eig=0.000e+00 (old:A1_triv); VQ slice min eig=0.000e+00 (VQ:A1_triv)
+    feasible valid model @1e-9=True @1e-5=True
+    NOTE: all-zero vector (trivial; solver returned no iterate).
+--------------------------------------------------------------------------------------------------------
+[auto:runs/round2/pod4_vq_certification/agents/qd-p4-w16/outputs/lp_highs_x.npz] /Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-quantum-decision-and-d10-breakthrough/runs/round2/pod4_vq_certification/agents/qd-p4-w16/outputs/lp_highs_x.npz
+  sha256=01151b28b1affd25c8b74bd2c2530ada4b42dad86fbf3c98b658cadfb3b79f3b  bytes=807  kind=auto_primal
+  PRIMAL: p=x0=0.0204081633 | q^T x=-0.0204081633 (= -p: True) | 49p-1 slack=1.11e-16 | x_maxabs=0.0204
+    eq: Aeq749 maxabs=0.000e+00 l2=0.000e+00; Aeq793 maxabs=0.000e+00
+    ineq: min slack=0.000e+00 max violation=0.000e+00
+    old blocks slack=b-Ax: min eig=-1.888e-01 (old:M2_triv); violating=['old:M2_triv']
+    valid VQ blocks K_V(x)=R x: min eig=0.000e+00 (VQ:A1_triv); violating=[]
+    as-exported slack b-Ax: global min eig=-1.888e-01 (old:M2_triv); VQ slice min eig=0.000e+00 (VQ:A1_triv)
+    feasible valid model @1e-9=False @1e-5=False
+
+OVERALL VERDICT
+  exported_orientation: A_vq = -R  (DECLARED CONVENTION; valid: slack +R x = K_V(x) >= 0)
+  export_is_valid_sign: True
+  exclusion_certificate_found_for_valid_model: False
+  valid_dual_feasible_candidate_found: False
+  strict_primal_feasible_candidate_found_on_valid_model: False
+  nonconverged_primal_iterates:
+    - r1_pod1_scs_vq_x: p=1.697388e-04 min_violation={'eq_maxabs': 4.964807400579717e-08, 'ineq_max_violation': 1.6244348823765635e-08, 'old_blocks_min_eig': -1.2767528853957488e-05, 'valid_KV_min_eig': -2.126492519015341e-06, 'as_exported_PSD_min_eig': -1.2767528853957488e-05}
+    - r1_pod1_scs_aug_x: p=2.040780e-02 min_violation={'eq_maxabs': 0.013559133628786742, 'ineq_max_violation': 3.655045982950869e-09, 'old_blocks_min_eig': -6.0253954618970414e-05, 'valid_KV_min_eig': -0.02398959188481005, 'as_exported_PSD_min_eig': -0.02398959188481005}
+    - r1_pod1_scs_probe_x: p=2.040545e-02 min_violation={'eq_maxabs': 4.27184371768709, 'ineq_max_violation': 0.0, 'old_blocks_min_eig': -5.305954199673002e-05, 'valid_KV_min_eig': -0.042622297525739775, 'as_exported_PSD_min_eig': -0.042622297525739775}
+    - auto:runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w07/outputs/smoke_maxp_xy.npz: p=2.828885e-02 min_violation={'eq_maxabs': 3.5236570605778894e-18, 'ineq_max_violation': 0.3861534330324159, 'old_blocks_min_eig': -0.03465481437807718, 'valid_KV_min_eig': -0.00014359183696326488, 'as_exported_PSD_min_eig': -0.03465481437807718}
+    - auto:runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w17/outputs/scs_vq_elastic_cap_x.npz: p=2.040817e-02 min_violation={'eq_maxabs': 7.303185833862358e-16, 'ineq_max_violation': 5.624048736103994e-05, 'old_blocks_min_eig': -0.0001852644007500985, 'valid_KV_min_eig': -5.6396631603243434e-05, 'as_exported_PSD_min_eig': -0.0001852644007500985}
+    - auto:runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w17/outputs/scs_vq_feas_p_1e-3_x.npz: p=1.000000e-03 min_violation={'eq_maxabs': 3.4384243702604254e-20, 'ineq_max_violation': 3.1084566105781184e-09, 'old_blocks_min_eig': -2.6463230941610024e-07, 'valid_KV_min_eig': -1.0201319642414011e-14, 'as_exported_PSD_min_eig': -2.6463230941610024e-07}
+    - auto:runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w17/outputs/scs_vq_feas_p_cap_x.npz: p=2.040816e-02 min_violation={'eq_maxabs': 3.178880769727499e-16, 'ineq_max_violation': 0.0, 'old_blocks_min_eig': -0.00040539679962239464, 'valid_KV_min_eig': -3.780683246860894e-05, 'as_exported_PSD_min_eig': -0.00040539679962239464}
+    - auto:runs/round2/pod1_quantum_upper_vq/agents/qd-pod1/outputs/scs_long1_xy.npz: p=3.888005e-04 min_violation={'eq_maxabs': 1.5881867761018131e-22, 'ineq_max_violation': 7.29881334622448e-08, 'old_blocks_min_eig': -6.0039742436457127e-05, 'valid_KV_min_eig': -5.4758214350497435e-05, 'as_exported_PSD_min_eig': -6.0039742436457127e-05}
+    - auto:runs/round2/pod1_quantum_upper_vq/agents/qd-pod1/outputs/scs_longF1_xy.npz: p=1.846066e-04 min_violation={'eq_maxabs': 5.829741575702202e-08, 'ineq_max_violation': 2.0004024651551427e-08, 'old_blocks_min_eig': -1.503460231343662e-05, 'valid_KV_min_eig': -3.192826974221922e-06, 'as_exported_PSD_min_eig': -1.503460231343662e-05}
+    - auto:runs/round2/pod2_vq_model_cert/agents/qd-p2-w06/outputs/full_spectra_scs_probe_x.npz: p=2.040545e-02 min_violation={'eq_maxabs': 4.27184371768709, 'ineq_max_violation': 0.0, 'old_blocks_min_eig': -5.305954199673002e-05, 'valid_KV_min_eig': -0.042622297525739775, 'as_exported_PSD_min_eig': -0.042622297525739775}
+    - auto:runs/round2/pod2_vq_model_cert/agents/qd-p2-w06/outputs/full_spectra_scs_vq_x.npz: p=1.697388e-04 min_violation={'eq_maxabs': 4.964807400579717e-08, 'ineq_max_violation': 1.6244348823765635e-08, 'old_blocks_min_eig': -1.2767528853957488e-05, 'valid_KV_min_eig': -2.126492519015341e-06, 'as_exported_PSD_min_eig': -1.2767528853957488e-05}
+    - auto:runs/round2/pod2_vq_model_cert/agents/qd-pod2/outputs/lead_scs_corrected_x.npz: p=2.040828e-02 min_violation={'eq_maxabs': 1.6475432664778307e-07, 'ineq_max_violation': 5.827707576289143e-06, 'old_blocks_min_eig': -0.00011839426602208714, 'valid_KV_min_eig': -1.0555475635874709e-06, 'as_exported_PSD_min_eig': -0.00011839426602208714}
+    - auto:runs/round2/pod4_vq_certification/agents/qd-p4-w06/outputs/maxp_block22_VQ_A1triv_signfix_clean_solution.npz: p=2.040772e-02 min_violation={'eq_maxabs': 6.909982031011452e-10, 'ineq_max_violation': 6.906982227853523e-08, 'old_blocks_min_eig': -95.96635936960669, 'valid_KV_min_eig': -39.341761660711995, 'as_exported_PSD_min_eig': -95.96635936960669}
+    - auto:runs/round2/pod4_vq_certification/agents/qd-p4-w07/outputs/scs_corrected_xy.npz: p=2.040302e-02 min_violation={'eq_maxabs': 6.332529650676134e-08, 'ineq_max_violation': 1.7431236790637643e-07, 'old_blocks_min_eig': -0.00021242002237554158, 'valid_KV_min_eig': -2.6429947775621217e-09, 'as_exported_PSD_min_eig': -0.00021242002237554158}
+    - auto:runs/round2/pod4_vq_certification/agents/qd-p4-w12/out/scs_corrected_sign_x.npz: p=2.041013e-02 min_violation={'eq_maxabs': 3.707734547251512e-08, 'ineq_max_violation': 9.618245083320431e-05, 'old_blocks_min_eig': -9.671459238408883e-05, 'valid_KV_min_eig': -2.6847705479425976e-10, 'as_exported_PSD_min_eig': -9.671459238408883e-05}
+    - auto:runs/round2/pod4_vq_certification/agents/qd-p4-w16/outputs/lp_highs_x.npz: p=2.040816e-02 min_violation={'eq_maxabs': 0.0, 'ineq_max_violation': 0.0, 'old_blocks_min_eig': -0.18883219721378242, 'valid_KV_min_eig': 0.0, 'as_exported_PSD_min_eig': -0.18883219721378242}
+  summary: No exclusion certificate found. No dual candidate is dual feasible for the VALID (sign-corrected) model at 1e-6; no non-zero primal candidate is feasible on the valid model at 1e-5. Zero-vector solver outputs (w06 x, pod2 w11 x) are trivial feasible points with p=0 and are not candidates/certificates. The legacy w07 dual y is dual feasible (stationarity ~9.8e-11) only in the superseded +R orientation and fails on the valid orientation (~8.77e2); its bound is b^T y = +8.491e-5 > 0 so it is not an exclusion certificate even there. The saved round-1 probe y is dual feasible only to 3.1e-5 on the superseded +R probe orientation (b^T y = +8.491e-5 > 0, not exclusion). Auto-discovered in-progress SCS/LP iterates from pod1/pod2/pod4 are recorded in the auto-discovered ledger; none is feasible at 1e-5 on the valid model.
+
+AUTO-DISCOVERED CANDIDATE FILES (auto-evaluated when shape matched):
+  runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w07/outputs/homog_red_long_xy_BADZERO.npz role=primal key=x_full shapes={'x': [4209], 'y': [33093], 's': [33093], 'x_full': [4957]}
+  runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w07/outputs/smoke_maxp_xy.npz role=primal_reduced key=x shapes={'x': [4208], 'y': [33092], 's': [33092], 'x_full': [4957]}
+  runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w08/outputs/bench_full_maxp_nochordal_arrays.npz role=primal_reduced key=x shapes={'x': [4208], 'z': [33092], 's': [33092]}
+  runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w08/outputs/bench_vq_triv_maxp_arrays.npz role=primal_reduced key=x shapes={'x': [4208], 'z': [30418], 's': [30418]}
+  runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w17/outputs/scs_vq_elastic_cap_x.npz role=primal_reduced key=x shapes={'x': [4208], 't': [1]}
+  runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w17/outputs/scs_vq_feas_p_1e-3_x.npz role=primal_reduced key=x shapes={'x': [4208]}
+  runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w17/outputs/scs_vq_feas_p_cap_x.npz role=primal_reduced key=x shapes={'x': [4208]}
+  runs/round2/pod1_quantum_upper_vq/agents/qd-pod1/outputs/scs_long1_xy.npz role=primal_reduced key=x shapes={'x': [4208], 'y': [33092], 's': [33092]}
+  runs/round2/pod1_quantum_upper_vq/agents/qd-pod1/outputs/scs_longF1_xy.npz role=primal key=x shapes={'x': [4957], 'y': [33841], 's': [33841]}
+  runs/round2/pod2_vq_model_cert/agents/qd-p2-w06/outputs/full_spectra_scs_probe_x.npz role=primal key=x_full shapes={'KV': [1080, 1080], 'K0': [1080, 1080], 'eigvals_KV': [1080], 'eigvec_min_KV': [1080], 'eigvals_K0': [1080], 'eigvec_min_K0': [1080], 'x_full': [4957], 'p': [1]}
+  runs/round2/pod2_vq_model_cert/agents/qd-p2-w06/outputs/full_spectra_scs_vq_x.npz role=primal key=x_full shapes={'KV': [1080, 1080], 'K0': [1080, 1080], 'eigvals_KV': [1080], 'eigvec_min_KV': [1080], 'eigvals_K0': [1080], 'eigvec_min_K0': [1080], 'x_full': [4957], 'p': [1]}
+  runs/round2/pod2_vq_model_cert/agents/qd-p2-w11/outputs/clarabel_feas_p1_full_direct_solution.npz role=primal key=x shapes={'x': [4957], 'z': [33842], 's': [33842], 'q': [4957], 'b': [33842]}
+  runs/round2/pod2_vq_model_cert/agents/qd-p2-w11/outputs/clarabel_feas_p1_full_solution.npz role=primal key=x shapes={'x': [4957], 'z': [33842], 's': [33842], 'q': [4957], 'b': [33842]}
+  runs/round2/pod2_vq_model_cert/agents/qd-pod2/outputs/lead_scs_corrected_x.npz role=primal key=x shapes={'x': [4957]}
+  runs/round2/pod4_vq_certification/agents/qd-p4-w06/outputs/maxp_block22_VQ_A1triv_signfix_clean_solution.npz role=primal key=x shapes={'x': [4957], 's': [4363], 'z': [4363]}
+  runs/round2/pod4_vq_certification/agents/qd-p4-w07/outputs/dual_candidate_legacy_wrong_sign.npz role=dual key=y shapes={'y': [33841], 'eq': [749], 'ineq': [44], 'psd': [33048]}
+  runs/round2/pod4_vq_certification/agents/qd-p4-w07/outputs/scs_corrected_xy.npz role=primal key=x shapes={'x': [4957], 'y': [33841]}
+  runs/round2/pod4_vq_certification/agents/qd-p4-w12/out/scs_corrected_sign_x.npz role=primal key=x shapes={'x': [4957], 'y': [33841]}
+  runs/round2/pod4_vq_certification/agents/qd-p4-w16/outputs/direct_clarabel_x.npz role=primal key=x shapes={'x': [4957]}
+  runs/round2/pod4_vq_certification/agents/qd-p4-w16/outputs/lp_highs_x.npz role=primal key=x shapes={'x': [4957]}

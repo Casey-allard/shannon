@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Render INTERFACE_AUDIT.md from INTERFACE_AUDIT.json (deterministic human-readable report)."""
+from __future__ import annotations
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parents[1]
+d = json.loads((HERE / "INTERFACE_AUDIT.json").read_text())
+s = d["model_schema"]
+e = d["extracted_interface"]
+p = d["hash_verification"]
+L = []
+a = L.append
+
+a("# INTERFACE_AUDIT — Pod1 Round-2 V_Q-strengthened degree-4 model")
+a("")
+a(f"**Auditor:** `{d['auditor']}` (Pod 4 V_Q certification)  ")
+a(f"**Audit snapshot (UTC):** `{d['audit_utc']}`  ")
+a(f"**Verdict:** **{d['verdict']}**  ")
+a(f"**Snapshot inventory digest (sha256):** `{d['inventory_digest_sha256']}`  ")
+a(f"**Total files enumerated in Pod1 Round-2 tree:** {d['counts']['total_files_in_pod1_round2_snapshot']}  ")
+a(f"**Manifest hash verification:** {d['counts']['hash_matches']}/{d['counts']['manifest_listed_files']} listed files match sha256+bytes; mismatches={d['counts']['hash_mismatches']}; interface table rows={d['counts']['interface_md_hash_rows']}, mismatches={d['counts']['interface_md_hash_mismatches']}  ")
+a(f"**Checks:** {d['counts']['checks_passed']}/{d['counts']['checks_total']} passed")
+a("")
+a("## 1. Scope and method")
+a("")
+a("Read-only inspection of `runs/round2/pod1_quantum_upper_vq/**` (interface, `model/`, exporter script, and every Pod1 worker artifact present at snapshot) plus the read-only Round-1/prior provenance inputs. No other Pod's Round-2 outputs were read. Only this worker directory was written.")
+a("")
+a(f"- Interface document: `{d['interface_document']['path']}` bytes={d['interface_document']['bytes']} sha256=`{d['interface_document']['sha256']}`")
+a(f"  - generated header timestamp: `{d['interface_document'].get('generated_header_timestamp')}`")
+a(f"- Hash manifest: `{d['hash_manifest']['path']}` bytes={d['hash_manifest']['bytes']} sha256=`{d['hash_manifest']['sha256']}` exported_utc=`{d['hash_manifest']['exported_utc']}`")
+a("- Verification scripts: `scripts/audit_interface.py`, `scripts/svec_convention_probe.py`, `scripts/build_audit_md.py`; raw log `outputs/audit_run.log`; JSON slices `outputs/artifact_inventory.json`, `outputs/hash_verification.json`, `outputs/checks.json`, `outputs/svec_convention_probe.json`.")
+a("")
+a("## 2. Hash verdict and flags")
+a("")
+a("All 21 files listed in `model/VQ_MODEL_SHA256.json` (`files` 18 + `extra_files` 3) exist with matching byte sizes and exact on-disk SHA-256; the 21-row hash table in `VQ_MODEL_INTERFACE.md` matches both the files and the manifest; all model-directory files except the manifest itself are listed. **No hash mismatch, no missing listed file, no unlisted model file.**")
+a("")
+a("Flags / ambiguities:")
+for f in d["flags"]:
+    a(f"- **[{f['severity']}] {f['kind']}:** {f['message']}")
+a("")
+er = d.get("erratum_and_revision_history", {})
+if er:
+    a("### 2.1 Pre-fix / post-fix revision erratum history")
+    a("")
+    a(f"- **Pre-fix snapshot:** {er['pre_fix_snapshot']['finding']}")
+    a(f"  - pre-fix manifest sha256 `{er['pre_fix_snapshot']['manifest_sha256']}` bytes {er['pre_fix_snapshot']['manifest_bytes']}; pre-fix interface sha256 `{er['pre_fix_snapshot']['interface_md_sha256']}` bytes {er['pre_fix_snapshot']['interface_md_bytes']}; pre-fix exporter sha256 `{er['pre_fix_snapshot']['exporter_sha256']}`.")
+    a(f"- **Post-fix snapshot:** exported_utc={er['post_fix_snapshot']['observed_export_utc']}, manifest sha256 `{er['post_fix_snapshot']['manifest_sha256']}` bytes {er['post_fix_snapshot']['manifest_bytes']}, interface sha256 `{er['post_fix_snapshot']['interface_md_sha256']}` bytes {er['post_fix_snapshot']['interface_md_bytes']}, exporter sha256 `{er['post_fix_snapshot']['exporter_sha256']}`.")
+    a(f"  - change: {er['post_fix_snapshot']['change']}")
+    a("- **Changed model files (old → new):**")
+    for c in er["changed_model_files"]:
+        a(f"  - `{c['file']}`: {c['old_bytes']}B `{c['old_sha256']}` → {c['new_bytes']}B `{c['new_sha256']}`")
+    a(f"- **Unchanged model files:** {er['unchanged_files']}")
+    a(f"- **Status at audit snapshot:** `{er['status_at_audit_snapshot']}`")
+    a("")
+a("## 3. Model schema (verified from files)")
+a("")
+a(f"- Variables: **{e['variables']['total']}** = old degree-3 392 (p=1, a_d=10, b_d=10, real T3=371) + X 20 + E 1463 + T 3082. Order: `{e['variables']['order']}`.")
+a(f"- PSD blocks: **{s['n_psd_blocks']}** = 22 prior old+K blocks + 10 `VQ:*` blocks. Dims: `{s['psd_dims']}`.")
+a(f"- PSD svec rows: **{s['psd_rows_total']}** = old/K {s['old_k_psd_rows']} + VQ {s['vq_psd_rows']}. Per-block rows: `{s['psd_rows_per_block']}`.")
+a(f"- Sparse shapes/nnz: `{s['array_shapes']}`; nnz `{s['nnz']}`.")
+a(f"- `b_psd`: nonzero only at row **{s['b_psd_nonzero_rows']}** value {s['b_psd_nonzero_values']} = first row of block 10 `old:M2_triv` (offset {s['block10_M2_triv_offset_row']}).")
+a(f"- `b_ineq`: nonzero only at row **{s['b_ineq_nonzero_rows']}** value {s['b_ineq_nonzero_values']}; row 1 is `49 p <= 1`, nonzeros `{s['Aineq_row1_nonzeros']}`.")
+a(f"- `q_full = {s['q_full_nonzero']}` = `-e_p`; q reduced nonzero count {s['q_red_nonzero_count']}; `qred = T^T qfull` exact.")
+a(f"- Equality ranks (mod primes {s['ranks_mod_primes']['primes']}): Aeq793 {s['ranks_mod_primes']['Aeq793']}, Aeq749 {s['ranks_mod_primes']['Aeq749']}, Aineq44 {s['ranks_mod_primes']['Aineq44']}. `Aeq749` is rows of `Aeq793` selected by `VQ_eq749_row_indices.npy`; rank 749 over three primes ⇒ exact rank_Q 749 (selected 749 rows gives ≤749).")
+a(f"- Reduced parameterization: T is 4957×4208 float64 sparse (nnz 18745), equals Round-1 w04 `N_num/N_den` with denominators {e['reduced_parameterization']['denominators']}; `Aeq793 @ N_int == 0` exactly; `Aeq793 @ T == 0` to float roundoff 0.0; reduced files = full @ T.")
+a("")
+a("## 4. Extracted definitions / operator inequalities / coefficients")
+a("")
+a("### 4.1 Protocol (unchanged CLMW degree-4)")
+a("")
+a(f"- Graph: {e['protocol_graph']['graph']}; m={e['protocol_graph']['m_messages']}, N={e['protocol_graph']['N_vertices']}, M sites={e['protocol_graph']['M_sites']}, Q0={e['protocol_graph']['Q0']}.")
+a(f"- Constraints: {e['protocol_graph']['clmw_constraints']}.")
+a(f"- Normalization: {e['protocol_graph']['tau_normalization']}.")
+a("")
+a("### 4.2 Prior K_i localizers")
+a("")
+a(f"- `K_i(Q0) = [[L_(H^2), L_(H B_i)],[L_(B_i H), L_(B_i^2)]] >= 0`, `B_i(Q0)=sum_(u in Q0) A_i^u`.")
+a(f"- {e['prior_K_localizers']['sum_over_i']}.")
+a("")
+a("### 4.3 New valid V_Q Gram localizer (omitted from prior K-lift)")
+a("")
+n = e["new_VQ_localizer"]
+a(f"- `B_i(Q0) = sum_(u in Q0) A_i^u`, **`V_Q = sum_(i=0)^(m-1) B_i(Q0)`**.")
+a(f"- Basis `W = {n['basis']}`; Gram matrix `{n['L_XY']}`.")
+a(f"- Validity: {n['validity']}")
+a(f"- **Operator inequality:** `{n['operator_inequality']}`")
+a(f"- Not implied by K_i: {n['not_implied_argument']}")
+a(f"- Other localizers: {n['other_localizers']}; symmetry: {n['symmetry']}")
+a("- Coefficient build (exact algebra, prior orbit data):")
+for k, v in n["coefficient_build"].items():
+    a(f"  - `{k}`: {v}")
+a("")
+a("### 4.4 svec conventions (CRITICAL) and independent solver probe")
+a("")
+sc = e["svec_convention"]
+for k, v in sc.items():
+    a(f"- **{k}:** {v}")
+a("")
+probe = d.get("svec_solver_probe", {})
+if probe:
+    a(f"- Independent probe (`scripts/svec_convention_probe.py`): versions clarabel={probe.get('versions', {}).get('clarabel')}, scs={probe.get('versions', {}).get('scs')}; tests `{probe.get('tests')}`; verified={probe.get('verified')}. Conclusion: {probe.get('conclusion')}")
+a("")
+a("### 4.5 Equalities, inequalities, objective, reduced parameterization")
+a("")
+for k, v in e["equalities_inequalities"].items():
+    a(f"- **{k}:** {v}")
+a("")
+for k, v in e["intended_strengthened_sdp"].items():
+    a(f"- **{k}:** {v}")
+a("")
+a("## 5. Complete file inventory at snapshot")
+a("")
+a("| relpath under `runs/round2/pod1_quantum_upper_vq/` | bytes | sha256 | role |")
+a("|---|---:|---|---|")
+for x in d["inventory"]:
+    a(f"| `{x['relpath']}` | {x['bytes']} | `{x['sha256']}` | {x['role']} |")
+a("")
+a("## 6. Verification checks (all executed by `scripts/audit_interface.py`)")
+a("")
+for c in d["checks"]:
+    a(f"- {'PASS' if c['ok'] else 'FAIL'} — `{c['check']}`" + (f" — {c['detail']}" if c["detail"] else ""))
+a("")
+a("## 7. Provenance inputs (read-only) and versions")
+a("")
+for k, v in d["provenance"].items():
+    a(f"- `{k}`: exists={v.get('exists')} bytes={v.get('bytes')} sha256=`{v.get('sha256')}`")
+a("")
+a(f"- Runtime versions at audit: `{d['versions']}`")
+a(f"- Round-1 SCS diagnostic (NOT a certificate): `{d['diagnostic_round1_scs']}`")
+a("")
+a("## 8. Snapshot caveat")
+a("")
+a(d["snapshot_note"])
+a("")
+(HERE / "INTERFACE_AUDIT.md").write_text("\n".join(L) + "\n")
+print("wrote", HERE / "INTERFACE_AUDIT.md", "lines", len(L))

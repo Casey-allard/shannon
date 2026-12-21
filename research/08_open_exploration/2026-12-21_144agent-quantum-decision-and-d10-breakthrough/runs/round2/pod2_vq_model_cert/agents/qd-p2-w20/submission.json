@@ -1,0 +1,69 @@
+{
+  "agent": "qd-p2-w20",
+  "pod": "pod2_vq_model_cert",
+  "round": 2,
+  "assignment": "Independent re-derivation of K_V's validity as a sum-of-squares/compression statement and check that adding it cannot exclude true protocols: show K_V is a compression of the full degree-4 moment matrix (Gram of {H w, V_Q w} over w in W), verify moment entries and Hermitian symmetries match Pod1's E/T/X variables, check implied/missing valid constraints (e.g. L_{(H-V_Q)^2}, trace bounds), and run numerical consistency checks on random true protocols.",
+  "claim": "K_V is a valid Gram/compression localizer for every true protocol: K_V = Gram_tau({H w} union {V_Q w}) = C^dagger M_2 C >= 0, with W=span{1} union {A_{j,x}}, V_Q=sum_i B_i, B_i=A_i(Q0). Adding it cannot exclude any true protocol. Independent assembly of full-space K_V(x) from Pod1 E/T/X definitions and message-category counting matches Pod1 exported R0..R9 @ x on 21 test vectors: max abs diff 1.1576e-3 at max output 3.5035e4 (float32 export precision). Layout 4957 vars (old392+X20+E1463+T3082), 84 zero T/162 zero E orbits, Hermitian symmetries verified. Corrected Pod1 model: all 18 file hashes/sizes match; last 13552 Apsd rowmajor rows equal -R exactly (max diff 0.0), column-major equals permuted row-major exactly. Implied by K_V: L_H2, L_VQ2, L_VQH, L_(H-V_Q)^2. Invalid: L_{R_Q} (scaled m=2 protocol R_Q min eig -0.125 while K_V PSD). Trace bound Tr V_Q<=Tr H valid generally and at m=11 is 5p>=0, already implied by exported row0 -p<=0; Tr H<=1 is row1 49p<=1. Potential additional valid constraint not in exported 32 blocks: full joint Gram G of {H w,B_0 w,...,B_{m-1} w} (off-diagonal L_{B_i B_j}=0 for i!=j), which compresses to K_V and contains every K_i; generic block algebra shows K_i+K_V do not imply G; whether S_m x D4 symmetry makes it redundant on the invariant cone is untested and recommended. Six random true protocols (m=2,3,5,10, d=2..24) pass all protocol axioms; direct Gram K_V equals block assembly with max diff 0.0; min eig over all -1.1351e-16 (roundoff, all PSD within 1e-11); max |V_Q^2-sum B_i^2| 4.6e-18; max |B_iB_j| 5.0e-18; L_(H-V)^2, scalar localizer and L_VQ PSD; trace bound holds; 3 protocols have R_Q min eig negative (-0.125, -0.01859, -0.03049) while K_V remains PSD. No certificate, no m=11 exclusion, no alpha* change claimed.",
+  "status": "complete_independent_validity_audit_no_certificate",
+  "best_residual": null,
+  "key_metrics": {
+    "max_abs_diff_independent_vs_pod1_rows": 0.0011575802054721862,
+    "max_abs_pod1_output_on_tests": 35035.15769863129,
+    "pod1_R_dtype": "float32",
+    "all_variables_match_within_float32_precision": true,
+    "model_hashes_all_ok": true,
+    "model_files_checked": 18,
+    "apsd_tail_equals_minus_R_exact": true,
+    "apsd_tail_max_abs_diff": 0.0,
+    "all_vq_rows": 13552,
+    "psd_blocks": 32,
+    "variable_count": 4957,
+    "random_true_protocols_n": 6,
+    "all_random_protocols_valid": true,
+    "min_eig_K_V_over_random_protocols": -1.1350737412957973e-16,
+    "max_gram_vs_block_diff_random_protocols": 0.0,
+    "max_V2_minus_sum_Bi2_diff": 4.631713711198777e-18,
+    "max_BiBj_diff": 4.995356116933806e-18,
+    "n_random_protocols_with_R_Q_not_PSD": 3,
+    "min_eig_R_Q_over_random_protocols": -0.125,
+    "trace_bound_TrV_le_TrH_holds_all": true,
+    "trace_bound_5p_ge_0_implied_by_Aineq_row0": true
+  },
+  "scripts": [
+    "scripts/independent_kv_coefficients.py",
+    "scripts/random_protocol_checks.py",
+    "scripts/model_integrity.py"
+  ],
+  "outputs": [
+    "OPERATOR_ALGEBRA_NOTE.md",
+    "outputs/independent_kv_coefficients.json",
+    "outputs/random_protocol_checks.json",
+    "outputs/model_integrity.json",
+    "outputs/logs/"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "OPERATOR_ALGEBRA_NOTE.md",
+    "scripts/independent_kv_coefficients.py",
+    "scripts/random_protocol_checks.py",
+    "scripts/model_integrity.py",
+    "outputs/independent_kv_coefficients.json",
+    "outputs/random_protocol_checks.json",
+    "outputs/model_integrity.json",
+    "outputs/logs/model_integrity.stdout.txt",
+    "outputs/logs/model_integrity.stderr.txt",
+    "outputs/logs/independent_kv.stdout.txt",
+    "outputs/logs/independent_kv.stderr.txt",
+    "outputs/logs/random_protocols.stdout.txt",
+    "outputs/logs/random_protocols.stderr.txt"
+  ],
+  "notes": [
+    "K_V validity is an operator-algebra theorem independent of m: it is the Gram matrix of {H w, V_Q w} and a compression of the degree-4 moment matrix M_2; no true protocol is excluded.",
+    "Pod1 corrected export uses A=-R for the VQ tail so b-Ax=+svec(K_V(x)); exact blockwise max|A+R|=0.0 verified against R0..R9. The earlier +R export enforced -K_V>=0 and was invalid; current hash manifest and all 18 files match.",
+    "X is real symmetric (20 orbits), E is Hermitian via conjugate swap-paired real/imag parameters, T is complex independent and its conjugate order is the bottom-left L_{V_Q H}=L_{H V_Q}^* block. Zero patterns (84 T, 162 E) match operator identities B_0 A_c=0 / A_b B_0=0.",
+    "K_V implies L_H2, L_VQ2, L_VQH, L_(H-V_Q)^2 and the scalar family L_(cH+dV_Q)^2; it is the full block Gram and is strictly stronger than the scalar family in arbitrary SDP variable space (block counterexample in note). L_{R_Q} is invalid and not imposed; only Tr V_Q<=Tr H holds, which at m=11 is 5p>=0 already implied by Aineq row0 -p<=0 (tau(H)=49p, tau(V_Q)=44p).",
+    "Additional valid constraint flagged: full joint Gram G of {H w, B_0 w,...,B_{m-1} w} with L_{B_i B_j}=0 for i!=j. G>=0 implies K_V and all K_i as compressions/principal blocks, is a degree-4 moment compression, is not among exported 32 blocks, and generic block algebra shows pairwise K_i+K_V do not imply G. Whether symmetry makes it redundant on the invariant cone is untested; recommended for Pod1 to test.",
+    "Random true protocols only exist/are constructed for m=2,3,5,10; no m=11 true protocol is known or claimed (that is the open question). No CLARABEL/Farkas certificate, no SDP solve, no exclusion of m=11, no alpha*(C7^2) change. Reads were limited to read-only prior w06 files and current Pod1 interface/model; writes only under this agent directory; no git/installs/bytecode."
+  ]
+}

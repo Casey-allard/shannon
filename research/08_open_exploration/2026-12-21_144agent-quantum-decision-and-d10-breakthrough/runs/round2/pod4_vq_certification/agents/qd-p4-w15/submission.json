@@ -1,0 +1,64 @@
+{
+  "agent": "qd-p4-w15",
+  "round": 2,
+  "assignment": "Build/validate a rational or interval Farkas manifest from any candidate dual or infeasibility system of the V_Q-strengthened model, using shared checks/verify_rational_farkas.py schema/parser; report verifier verdict honestly (accepted only if exact system is bound to the actual C7⊠2 model).",
+  "mechanism": "Checked qd-p4-w07 legacy/corrected dual candidates and corrected-model SCS dual against the corrected-sign VQ canonical749 model; exact rational stationarity/PSD checks; built shared-verifier rational_farkas manifests.",
+  "closed_buckets_screened": [
+    "No new spectral mechanism; this is the Round-2 V_Q-strengthened degree-4 clique-localizer SDP. Sign erratum (initial +R VQ rows enforced invalid K_V<=0) recorded; pre-fix outputs quarantined."
+  ],
+  "assumption_broken": "None established. Corrected V_Q Gram localizer appears numerically feasible at p~1/49 (SCS primal 0.0204030, exact LP dual bound p<=1/49), so no infeasibility/Farkas exclusion exists for this relaxation.",
+  "honest_verdict": "NO accepted rational Farkas/exclusion certificate; honest negative/blocked record. Corrected model hashes verified (manifest ab7f1a54..., 0/21 mismatches). Legacy w07 dual candidate: stationarity 9.8e-11 on wrong-sign (+R) matrix but b·y=+8.491e-5>0 and 877.29 on corrected matrix -> invalid. Corrected-model SCS dual: stationarity 0.0673, b·y=+0.0206657>0 -> not Farkas. Exact rationalization of legacy candidate fails exact stationarity (~850 residual at bits 8/10/12). Candidate only yields weak-duality bound p<=b·y, never exclusion. Shared verifier: selftest passes; accepted=true only for a scalar row-1 feasibility slice (49p+s=1), explicitly NOT a V_Q certificate. Full VQ rational manifest not verified because shared verifier dense-parses L*sum n_b^2 ~3.8e8 rational cells (documented 600s timeout on 11MB 22-block diagnostic manifest). No exact rational VQ model VQ_exact_rational_* was present.",
+  "key_numbers": {
+    "model_manifest_sha256": "ab7f1a54f797dcd96af02f43ed2bf7fe09cd1e85b15e454edf5022014ebe7b8a",
+    "model_files_hash_mismatches": 0,
+    "model_n_vars": 4957,
+    "model_psd_blocks": 32,
+    "model_psd_svec_rows": 33048,
+    "model_eq_rows": 749,
+    "model_ineq_rows": 44,
+    "vq_rows": 13552,
+    "vq_sign_corrected": "-R (psd slack = +K_V(x) >= 0)",
+    "w07_legacy_bTy": 8.491002575269576e-05,
+    "w07_legacy_stationarity_wrong_sign_model": 9.78612746393992e-11,
+    "w07_legacy_stationarity_corrected_model": 877.2861485622809,
+    "w07_legacy_psd_min_eig": -2.587249953156297e-16,
+    "w07_corrected_scs_dual_bTy": 0.020665732637706543,
+    "w07_corrected_scs_dual_stationarity": 0.06730692250629793,
+    "w07_corrected_scs_primal_p": 0.020403016872696286,
+    "diagonal_LP_dual_bTy": 0.02040816326530612,
+    "diagonal_LP_dual_exact_bound": "1/49",
+    "exact_stationarity_legacy_bits8_residual": 850.1484375,
+    "exact_stationarity_legacy_bits10_residual": 850.720703125,
+    "exact_stationarity_legacy_bits12_residual": 850.074951171875,
+    "verifier_selftest_passed": true,
+    "accepted_manifest_for_model_row1": true,
+    "accepted_manifest_is_vq_exclusion_certificate": false,
+    "full_vq_farkas_certificate": null,
+    "shared_verifier_timeout_seconds_on_11MB_22block_diagnostic": 600,
+    "full_vq_dual_feas_system_expected_L": 4958,
+    "full_vq_dual_feas_system_parse_cell_estimate": 3.8e8
+  },
+  "calibration": {
+    "exact_rational_check": "diagonal LP dual y_ineq[1]=1/49: stationarity 1.1e-16, b·y=1/49 exactly; matches corrected SCS primal p~1/49",
+    "verifier_selftest": "checks/verify_rational_farkas.py v1.0.1 --selftest exit 0",
+    "row1_slice_manifest": "49p+s=1 from corrected VQ_full_Aineq44 row1 (nonzero 49.0 at p, b=1); accepted=true 16/16 checks",
+    "caveat": "row1 manifest is feasibility only for scalars, not a V_Q/Farkas exclusion; candidate diagnostics are float64 except exact rational stationarity checks."
+  },
+  "evidence_files": [
+    "README.md",
+    "submission.json",
+    "scripts/round2_w15_tools.py",
+    "outputs/candidate_diagnostics.json",
+    "outputs/manifest_row1_49p_feasibility.json",
+    "outputs/verifier_row1_manifest_report.json",
+    "outputs/verifier_row1_manifest_stdout.txt",
+    "outputs/verifier_selftest_stdout.txt"
+  ],
+  "limitations": [
+    "No valid rational or interval Farkas exclusion manifest could be built: corrected V_Q model appears feasible at p~1/49 and all available dual candidates fail Farkas conditions.",
+    "Shared verifier dense-parses all constraint_coeffs matrices and did not finish even the 11MB 22-block L=4379 diagnostic within 600s; full VQ-scale verification is not practical with this parser.",
+    "Exact rational VQ model (VQ_exact_rational_*) was not available; exported matrices are float64 images of algebraic numbers (sqrt2/sqrt10). The 2^-bits rationalization is approximate, not the exact C7⊠2 model.",
+    "The accepted row-1 manifest certifies only feasibility of scalar row 49p+s=1, NOT a V_Q or alpha*(C7⊠2)<=10 claim.",
+    "All numeric candidate diagnostics are float64 and diagnostics only; no m=11 protocol or exclusion claimed."
+  ]
+}

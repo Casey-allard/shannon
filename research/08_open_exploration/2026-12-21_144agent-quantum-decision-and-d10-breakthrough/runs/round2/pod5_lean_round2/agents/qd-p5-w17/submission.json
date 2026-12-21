@@ -1,0 +1,143 @@
+{
+  "round": 2,
+  "agent": "qd-p5-w17",
+  "pod": "pod5_lean_round2",
+  "task": "R2 task-45 priority A: rational PSD checker readiness for rational_farkas block PSD obligations",
+  "claim": "Round-1 executable exact rational symmetric PSD checker (fixed-order diagonal LDL^T/Schur with zero-row dropping, kernel-proved sound) is retained and connected to checks/verify_rational_farkas.py v1.1.0 block PSD obligations via p5BlockPSD/p5BlockPSD_of_check/p5Frob/p5Frob_rankOne and dense/sparse block embedders. Exact rational block fixtures are kernel-decided: Pod4 qd-p4-w14 dense PSD blocks proto_VQ_A2std_d6 (6x6) and proto_VQ_A2_std_d12 (12x12) accepted; dense rational 3x3 and sparse rational 8x8 tridiagonal PSD accepted; dense indefinite 3x3, asymmetry-tampered 6x6, and sparse [[0,1],[1,0]] rejected. Verifier PSD decision agrees on all 7 fixtures and its selftest is 50/50 with exhaustive exact 3x3 729/729.",
+  "status": "proved (Lean)",
+  "theorems": [
+    {
+      "name": "Pod5.p5PsdCheck_sound",
+      "statement": "p5PsdCheck n A = true -> p5Symm A and p5PSD A"
+    },
+    {
+      "name": "Pod5.p5BlockPSD_of_check",
+      "statement": "p5PsdCheck n S = true -> p5BlockPSD S (rational_farkas block PSD obligation)"
+    },
+    {
+      "name": "Pod5.p5Frob_rankOne",
+      "statement": "p5Frob (x x^T) S = p5QForm S x"
+    },
+    {
+      "name": "Pod5.p5FixtureDense6_check",
+      "statement": "p5PsdCheck 6 (p5DenseBlock 6 p5FixtureDense6) = true (Pod4 w14 proto_VQ_A2std_d6)"
+    },
+    {
+      "name": "Pod5.p5FixtureDense12_check",
+      "statement": "p5PsdCheck 12 (p5DenseBlock 12 p5FixtureDense12) = true (Pod4 w14 proto_VQ_A2_std_d12)"
+    },
+    {
+      "name": "Pod5.p5FixtureDenseRat3_check",
+      "statement": "dense rational 3x3 PSD block accepted"
+    },
+    {
+      "name": "Pod5.p5FixtureSparse8_check",
+      "statement": "sparse rational 8x8 tridiagonal PSD block accepted"
+    },
+    {
+      "name": "Pod5.p5FixtureDenseIndef3_reject",
+      "statement": "dense indefinite 3x3 rejected"
+    },
+    {
+      "name": "Pod5.p5FixtureDense6Asym_reject",
+      "statement": "asymmetry-tampered 6x6 block rejected"
+    },
+    {
+      "name": "Pod5.p5FixtureSparseIndef2_reject",
+      "statement": "sparse [[0,1],[1,0]] zero-diagonal/nonzero-offdiag rejected"
+    },
+    {
+      "name": "Pod5.p5FixtureDense6_blockPSD",
+      "statement": "p5BlockPSD of Pod4 dense 6x6",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5FixtureDense12_blockPSD",
+      "statement": "p5BlockPSD of Pod4 dense 12x12",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5FixtureDenseRat3_blockPSD",
+      "statement": "p5BlockPSD of dense rational 3x3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5FixtureSparse8_blockPSD",
+      "statement": "p5BlockPSD of sparse rational 8x8",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "axiom_union": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "declaration_count": 93,
+  "imports": [
+    "Init",
+    "Init.Omega"
+  ],
+  "lean_version": "4.32.2",
+  "compile_exit_code": 0,
+  "compile_time_real_seconds": 5.08,
+  "manifest": "lean_manifest.json",
+  "lean_file_sha256": "fb6255970cab9b129cc47e397cab12a9f9697760d737c53926bf53f747219568",
+  "verifier": {
+    "version": "1.1.0",
+    "ok": true,
+    "accepted": true,
+    "status": "verified",
+    "checks_passed": 392,
+    "checks_total": 392,
+    "command": "checks/verify_lower_and_quantum.py --manifest runs/round2/pod5_lean_round2/agents/qd-p5-w17/lean_manifest.json --rerun-lean --json-out runs/round2/pod5_lean_round2/agents/qd-p5-w17/verifier_result.json"
+  },
+  "verifier_psd_audit": {
+    "script": "audit_psd_fixtures.py",
+    "output": "audit_psd_fixtures.json",
+    "fixtures_all_match": true,
+    "fixtures": 7,
+    "selftest": {
+      "exhaustive_3x3_tests_ok": true,
+      "exhaustive_3x3_total": 729,
+      "ok": true,
+      "passed": 50,
+      "total": 50
+    }
+  },
+  "vq_mapping": "For V_Q rational_farkas, each dual block S_b = sum_k y_k C_{b,k} (b=0..31, sizes [42,20,12,6,24,12,24,12,48,24,50,49,84,40,24,12,48,24,48,24,96,48,84,40,24,12,48,24,48,24,96,48]; plus 44 1x1 inequality slack blocks if encoded as PSD blocks -> 76 blocks; max n=96). Each block obligation is exactly p5BlockPSD S_b; instantiate p5PsdCheck n_b S_b = true by kernel reduction then p5BlockPSD_of_check. Cost: exact rational LDL O(n_b^3) multiply/subtract per block; worst block n=96 ~ 295k rational ops (dense); sum_b n_b^3 ~ 2.3M rational ops; sparse factors/rows can reduce fill; kernel `decide +kernel` is pure kernel reduction. Current v1.1.0 verifier dense-parses all L*sum n_b^2 coefficients and is not practical for L>=749 full VQ; a pre-aggregated sparse per-block S_b (or the optional explicit L/D or weights+vectors factorization) is the practical handoff. No exact rational VQ system/dual exists yet (Pod1 status PENDING); this module is readiness only.",
+  "files": [
+    "qd-p5-w17.lean",
+    "compile.log",
+    "axioms.log",
+    "exit_code.txt",
+    "time.log",
+    "lean_manifest.json",
+    "make_manifest.py",
+    "audit_psd_fixtures.py",
+    "audit_psd_fixtures.json",
+    "verifier_result.json",
+    "verifier_stdout.txt",
+    "README.md",
+    "submission.json"
+  ],
+  "falsifier": "Kernel error, forbidden static token, forbidden axiom, or a fixture result disagreeing with exact PSD status; pinned verifier v1.1.0 replay passed 392/392. No VQ certificate is claimed; exact rational VQ system was pending and not audited as a model.",
+  "blockers": [
+    "No exact rational V_Q system/dual available at delivery time (Pod1 PENDING; Pod4 w14 confirms); module is readiness + fixture certification only."
+  ]
+}

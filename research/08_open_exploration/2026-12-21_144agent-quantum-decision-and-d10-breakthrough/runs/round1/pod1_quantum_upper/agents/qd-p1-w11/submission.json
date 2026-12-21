@@ -1,0 +1,44 @@
+{
+  "agent": "qd-p1-w11",
+  "pod": "pod1_quantum_upper",
+  "seat": 11,
+  "tree": "tree-a7e8c2de89848c9d",
+  "shared_task": "task-35",
+  "status": "computer-assisted exact rebuild + tight-tolerance export audit (PASS 57/57 checks; 3 reporting/strength discrepancies)",
+  "claim": "Independently rebuilt from first principles the degree-4 2x2-clique master-localizer K-block coefficient generation in exact integer rational symmetry-adapted bases, and verified the prior w06 m=11 export: 4,957 variables (old 392 + X 20 + E 1,463 + T 3,082; offsets 0/392/412/1875), 22 realified PSD blocks with dims [42,20,12,6,24,12,24,12,48,24,50,49,84,40,24,12,48,24,48,24,96,48], 19,496 PSD svec rows, A shape 19,593x4,957 (stored nnz 749,500; true nnz 269,877; PSD true nnz 268,671), 53 equality rows with exact Q-rank 27 (nullspace 4,930; 36 distinct rows; 955 true nnz), 44 inequality rows with exact Q-rank 21 (23 redundant; 251 true nnz), 20 real X orbits with 3 identically-zero X orbits (ids 0,1,4; keys (0,0,0),(0,0,1),(0,1,1); cols 392,393,396), plus 177 E extra-zero and 186 T extra-zero orbits (552 missing zero columns total). All 10 K master blocks and 10 old localizer blocks agree with the export coefficientwise after exact multiplicity-basis alignment to <=2.4e-12 and round to exact rebuilt Gaussian integers with 0 mismatches; 2 M2 blocks match exactly. Independent 1080x1080 K(x): compression error 1.36e-12, spectrum error 4.0e-11 vs repeated reduced copies, H0 invariance 3.7e-15. DISCREPANCY: claimed conic svec nnz 1,523,393 is not structural; exact exported PSD-svec support is 268,671 (1,523,393 is w05's pre-threshold roundoff-inflated coef_svec.nnz and differs at m=10: 1,528,868). Auxiliary w03 E fixed/pair split 173/645 vs correct 105/679 (same 1,463 total). No alpha*(C7^2)<=10 certificate produced; alpha*(C7^2) remains in {10,11}.",
+  "status_detail": {
+    "checks_total": 57,
+    "checks_passed": 57,
+    "failed_checks": [],
+    "verdict": "PASS with reporting-only discrepancies D1 (svec nnz metric) and D2 (w03 auxiliary orbit split); D3 confirms missing valid zero rows/sum rules (relaxation strength only)."
+  },
+  "scripts": [
+    "scripts/rebuild_blocks.py"
+  ],
+  "outputs": [
+    "outputs/rebuild_check.json"
+  ],
+  "reproduce": "cd runs/round1/pod1_quantum_upper/agents/qd-p1-w11 && CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/rebuild_blocks.py",
+  "evidence": {
+    "rebuild_check_json": "outputs/rebuild_check.json",
+    "all_10_K_blocks_max_abs_coeff_diff": 2.3874235921539366e-12,
+    "all_10_K_blocks_integer_mismatches": 0,
+    "all_10_old_blocks_max_abs_coeff_diff": 1.0793453130335636e-13,
+    "all_10_old_blocks_integer_mismatches": 0,
+    "M2_blocks_max_abs_diff": 0.0,
+    "full_K_1080_compression_max_abs_err": 1.3642420526593924e-12,
+    "full_K_1080_spectrum_max_abs_err": 4.001776687800884e-11,
+    "full_K_H0_invariance_err": 3.66205343881779e-15,
+    "true_A_nnz": 269877,
+    "stored_A_nnz": 749500,
+    "true_PSD_svec_nnz": 268671,
+    "claimed_svec_nnz_1523393_is_structural": false,
+    "w05_m10_coef_nnz": 1528868
+  },
+  "discrepancies": [
+    "D1 diagnostic/reporting only: claimed conic svec nnz 1,523,393 equals w05 pre-threshold coef_svec.nnz including floating roundoff; exact exported PSD-svec support is 268,671 (K 212,352 + old 56,319); w05 m=10 build reports 1,528,868, so metric is m-dependent and not structural. Export SDP numeric data itself is correct.",
+    "D2 auxiliary only: w03 structure_r2.json E_fixed_orbits_active=173 / E_paired_orbit_pairs=645 should be 105 fixed active full TE orbits / 679 swapped pairs (both decompositions total 1,463 real E params); no model impact.",
+    "D3 relaxation strength only: confirmed 552 exact zero columns (3 X, 177 E, 372 T) left free and X/E/T sum-rule identities not added; missing valid constraints weaken relaxation and do not invalidate it; no wrong orbit sum, sign error, missing localizer, or invalid constraint found."
+  ],
+  "honest_scope": "Model/export verification only; no alpha*(C7^2)<=10 certificate, no Farkas dual, no claim resolving alpha*(C7^2) in {10,11}. No other Pod-1/2..6 Round-1 outputs were read."
+}

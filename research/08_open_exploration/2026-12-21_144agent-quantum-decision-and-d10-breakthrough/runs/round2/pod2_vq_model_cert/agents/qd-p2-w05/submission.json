@@ -1,0 +1,51 @@
+{
+  "agent": "qd-p2-w05",
+  "pod": "pod2_vq_model_cert",
+  "assignment": "Formula audit of round1 qd-pod1/scripts/build_vq_blocks.py against direct full-space K_V definitions; verify per_site coefficients, T/E same/diff factors 1,m-1,m-2, AA_V cA2V=m*cA2 and cAA1V terms, HA Hermitian symmetry, R_k x vs symmetry-projected full K_V at SCS and random consistent x; compare corrected exported model.",
+  "claim": "build_vq_blocks.py coefficient formulas are CORRECT: independent raw moment re-summation from OLD.tval_dense/degree-2 orbits matches tau(H V_Q)=m*cHA, tau(V_Q^2)=m*cA2, tau(H V_Q A_{j,v})/(tau(A_{j,v} H V_Q))/(tau(V_Q^2 A_{j,v})) = cHA1_rel[0]+(m-1)cHA1_rel[1] etc to <=2.6e-13 absolute (<=6.9e-16 relative) at SCS x and 2 random consistent x; brute-force sum over actual message i matches T/E orbit combinations with factors (1,m-1,m-2) to 5.2e-18 (SCS) / 3.2e-14 (random); HA[1:,0]=conj(HA[0,1:]) holds to 0.0 at SCS and <=2.6e-13 at random consistent x; direct full 1080x1080 K_V at SCS x has min eig -0.042622297477 and ten reduced R_k x blocks match symmetry-projected full K_V to max 2.224e-8 absolute / 1.75e-8 relative (float32 R_k storage precision; union min eig -0.04262229752573979 matches reported -0.042622297525739636, full-union spec err 8.63e-9). No factor-of-2, missing-conjugate or misindex error found in build_vq_blocks coefficients. CRITICAL: original round2 export and round1 scs_vq_probe.py stacked VQ rows as A=+R (b=0), giving conic slack -R x = -svec(K_V) and enforcing K_V <= 0; round1 vq_blocks.npz R itself is correct (R x=svec(K_V)) and bit-identical in corrected export. Pod1 corrected export at 2026-12-21T16:23:35Z now has VQ tail A=-R: rowmajor sha256 51caee1a030490871b4ec1fd892a2e4b1ca75a5da9f2a5da871bfb83b199b2ad, matrix-level max|A_tail+R|=0.0, max|A_tail-R|=1400.8226, SCS tail max|A_tail x+R x|=2.22e-16, corrected slack union min eig -0.042622297525739594. Old clique_K rows verified A=-R correctly (max|C_slack-K0_proj| <=1.17e-15). Reduced and colmajor rows inherit corrected sign: A_col=A_row[perm] exactly (diff 0.0), Ared_row z=Afull_row x to 2.96e-12, Ared_col z=Afull_col x to 2.96e-12 at random z. Reported -0.0426222975 is unaffected (it is true K_V min eig); pre-correction SCS/Clarabel solves (incl. p~1.6974e-4 diagnostic) used wrong sign for 10 VQ blocks and must be discarded/rerun. No <1e-12 or certificate claim.",
+  "status": "formula audit PASS; critical export sign error identified and verified corrected in current model; no certificate",
+  "best_residual": null,
+  "numeric_key_metric": {
+    "direct_full_KV_min_eig_at_scs": -0.042622297477294235,
+    "reduced_union_min_eig_at_scs": -0.04262229752573979,
+    "corrected_model_slack_union_min_eig_at_scs": -0.042622297525739594,
+    "reported_interface_value": -0.042622297525739636,
+    "max_term_raw_vs_formula_abs_scs": 1.1102230246251565e-16,
+    "max_term_raw_vs_formula_abs_random_x": 2.5579538487363607e-13,
+    "max_T_combo_bruteforce_vs_closedform_scs": 5.204170427930421e-18,
+    "max_E_combo_bruteforce_vs_closedform_scs": 4.163336342344337e-17,
+    "max_block_Rx_minus_symproj_KV_abs_scs": 2.2243331065929794e-08,
+    "max_block_Rx_minus_symproj_KV_rel_scs": 1.7524593132200643e-08,
+    "union_vs_full_spec_max_abs_scs": 8.634117421024712e-09,
+    "corrected_rowmajor_sha256": "51caee1a030490871b4ec1fd892a2e4b1ca75a5da9f2a5da871bfb83b199b2ad",
+    "pre_correction_rowmajor_sha256": "d31132f791d3101dbbfba4adc0bfdac9b7f3ad6aa9b9f8b46ff4b5f5680e3c91"
+  },
+  "scripts": [
+    "scripts/audit_vq_formulas.py"
+  ],
+  "scripts_prepared_not_executed": [
+    "scripts/postprocess_audit.py"
+  ],
+  "outputs": [
+    "outputs/audit_vq_formulas.json",
+    "outputs/direct_KV_at_scs.npz"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "scripts/audit_vq_formulas.py",
+    "scripts/postprocess_audit.py",
+    "outputs/audit_vq_formulas.json",
+    "outputs/direct_KV_at_scs.npz",
+    "logs/audit_vq_formulas.log"
+  ],
+  "notes": [
+    "All formula checks at both scs_probe_x (round1 reduction_map) and two random consistent x_full=VQ_T_4208 z (max|Aeq793 x| <= 4.2e-13).",
+    "build_vq_blocks.py actually saves correct positive svec R_k (R x=svec(K_V)); its meta comment 'A_row=-R' was only a convention note for assembly, and both round1 scs_vq_probe.py and original round2 export failed to apply the minus to VQ rows.",
+    "CRITICAL pre-correction sign: original rowmajor tail matched +R exactly (max|A-R|=0.0 for all 10 blocks, max|A+R|=1400.8226 for A1_triv), b=0 => slack=-svec(K_V), enforced K_V<=0. Round1 scs_vq_probe.py lines ~15-18 stacks Vrows=R directly; original round2 export hash d31132...; both invalid for strengthened model.",
+    "Corrected export confirmation: current rowmajor hash 51caee1a...b199b2ad (manifest exported 2026-12-21T16:23:35Z); matrix-level VQ tail max|A+R|=0.0, SCS tail max|A x+R x|=2.22e-16; reduced/colmajor inherit sign (A_col=A_row[perm] exact; reduced row/col equal full row/col to 3e-12; both colmajor tails equal -(Rstack)[perm_seg]). Old clique_K rows A=-R verified via slack vs projected direct K0 (<=1.17e-15).",
+    "Reported -0.0426222975 is unaffected by export sign bug (true min eig of K_V at SCS x; direct rebuild -0.042622297477, corrected slack -0.04262229752574). Pre-correction SCS strengthened-model p~1.6974e-4 is NOT valid evidence and must be rerun on corrected model.",
+    "HA[1:,0]=conj(HA[0,1:]) holds to 0.0 at SCS / <=2.56e-13 at random consistent x; full HA block itself is not Hermitian (T_V Hermiticity err 0.00506 at SCS) because L_{H V_Q} uses non-Hermitian H V_Q; K_V Hermiticity err 0.0 via lower-left HA^H.",
+    "No writes outside this agent directory; read-only Pod1/PRIOR inputs; CPU only; no subagents/installs/git; no certificate or <1e-12 claim."
+  ]
+}

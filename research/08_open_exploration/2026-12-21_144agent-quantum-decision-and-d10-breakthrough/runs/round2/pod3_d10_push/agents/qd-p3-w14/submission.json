@@ -1,0 +1,109 @@
+{
+ "agent": "qd-p3-w14",
+ "seat": "nonK5->d10",
+ "pod": "pod3_d10_push",
+ "round": 2,
+ "subtask": "Exact MILP/CP feasibility search for high-t d5 gadgets (t=9..21) and auxiliary X for t=9/10 orientations; test asymmetric pairs of known gadgets for t1*t2 maximization; materialize+pinned-verify any d10 witness >134753.",
+ "status": "round2_completed_honest_no_new_witness",
+ "best": {
+  "d": 10,
+  "M": 134753,
+  "root": 3.2580207372932457,
+  "beats_baseline": false,
+  "threshold_M": 135093,
+  "note": "Best verified d=10 value remains the prior canonical-PS Gao product M=134753 (367^2+8^2), not produced by this seat in round 2. No witness >134753 materialized here yet. Verified-gadget asymmetric pair best canonical x canonical = 134753; high-t X5 gadget (t=10,s=363) x canonical = 134709."
+ },
+ "witness_path": null,
+ "verification": {
+  "new_witness": null,
+  "prior_reference": "round1 qd-p3-w02 canonical PS d10 M=134753 (pinned verifier accepted; read-only prior)",
+  "exact_checks": "All round-2 candidate X/code outputs are exact-checked for independence and disjointness from Z; HiGHS MILP for X on t=10 orientation returned time-limit without incumbent/bound (no certificate claimed).",
+  "d5_best_orientations": {
+   "code_hash": "09358577e9e36cc52f755d06f82b51cb44bf09a4b447df66b673c07ab3e8b4e0",
+   "t_private_pairs": 10,
+   "valid_orientations_t9": 320,
+   "valid_orientations_t10": 32,
+   "Z_size_t10_range": [
+    1240,
+    1268
+   ],
+   "Z_size_t9_range": [
+    1098,
+    1128
+   ]
+  },
+  "aux_X_results": {
+   "t10_allowed_LNS": {
+    "iters": 48859,
+    "seconds": 300,
+    "best_X": 363,
+    "improved": false
+   },
+   "t9_energy_LNS": {
+    "best_G": 364,
+    "best_E": 3,
+    "best_X": 364,
+    "best_code_size": 367,
+    "iters": 98378,
+    "seconds": 204.9,
+    "target_X": 367,
+    "reached_target": false
+   },
+   "t10_energy_LNS": {
+    "best_G": 363,
+    "best_E": 4,
+    "best_X": 363,
+    "best_code_size": 367,
+    "iters": 106849,
+    "seconds": 240.2,
+    "target_X": 366,
+    "reached_target": false
+   },
+   "energy_LNS_note": "t=9 log printed E=0 later for a 363-point allowed-only independent set (not a 367-code); summary corrected to true best G=364 E=3; energy_lns.py E==0 branch bug fixed.",
+   "milp_t10_minZ": {
+    "status": 1,
+    "message": "Time limit reached",
+    "no_incumbent": true,
+    "no_dual_bound": true,
+    "wall_seconds": 798.8,
+    "vars": 15567,
+    "clique_rows": 16807,
+    "nnz": 498144
+   }
+  },
+  "high_t_ILS": {
+   "from_X5_t10_iters": 20000,
+   "from_T12_t12_iters": 30000,
+   "improved_tpriv": false
+  }
+ },
+ "artifacts": {
+  "readme": "runs/round2/pod3_d10_push/agents/qd-p3-w14/README.md",
+  "scripts": [
+   "scripts/d5lib.py",
+   "scripts/z7engine.py",
+   "scripts/stage1_library_scan.py",
+   "scripts/ils_max_t.py",
+   "scripts/lns_aux_X.py",
+   "scripts/energy_lns.py",
+   "scripts/milp_aux_X.py",
+   "scripts/asymmetric_pairs.py"
+  ],
+  "outputs": [
+   "outputs/stage1_library_scan.json",
+   "outputs/asymmetric_pairs.json",
+   "outputs/ilsA_summary.json",
+   "outputs/ilsT12_summary.json",
+   "outputs/xlnsA_summary.json",
+   "outputs/elns_t9_A_run.log",
+   "outputs/elns_t10_A_run.log",
+   "outputs/elns_t9_A_summary.json",
+   "outputs/elns_t10_A_summary.json",
+   "outputs/elns_t9_A_best_code.npy",
+   "outputs/elns_t9_A_best_X.npy",
+   "outputs/elns_t10_A_best_X.npy"
+  ],
+  "inputs": "inputs/ (21-code census, orientation counts, canonical/seed gadgets, prior aux results, read-only copies)"
+ },
+ "summary": "Round-2 seat: re-verified the 21-code d5 M=367 library (all orientation counts reproduced). Only code 09358577e9e3 has gadget-valid orientations with t>=9 (320 at t=9, 32 at t=10); t=12-private-pair code 26172bddbfb2 has max valid t=8. Auxiliary-X search: allowed-LNS from prior size-363 X stayed 363 (48,859 iters/300s); energy LNS over 367-codes improved overlap E 4->3 at t=9 (best X=364, 98,378 iters/204.9s) and E 6->4 at t=10 (X=363, 106,849 iters/240.2s), still below the 366/367 needed to beat 134753. Exact HiGHS MILP for X (15,567 binaries, 16,807 clique rows) hit time limit with no incumbent/bound. ILS max-t_priv 20k+30k iters found no improvement. Asymmetric verified-gadget best remains canonical x canonical 134753. No new d10 witness >134753; no baseline beat; no corridor movement. (An E=0 log print in the t=9 energy run was a 363-point allowed-only set, not a 367-code; corrected summary saved, script bug fixed.)"
+}

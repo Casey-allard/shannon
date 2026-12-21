@@ -1,0 +1,72 @@
+{
+  "schema": "shannon-c7-pod1-submission-w20-r2-v1",
+  "agent": "qd-p1-w20",
+  "pod": "pod1_quantum_upper_vq",
+  "round": 2,
+  "task": "task-41",
+  "tree": "tree-a7e8c2de89848c9d",
+  "status": "rank theorem PROVED all d>=1 (exact inertia); operator bound sum P_b<=3I REFUTED (exact rational d=7, lambdamax=22/7>3); PSD-effect extension proved for 0<=X_b<=I; no counterexample found to general strip Tr V_P<=3 at d=4..7 (open); uniform-H R2-B inequality unaffected",
+  "claims": [
+    {
+      "id": "W20-R2-RANK",
+      "statement": "For orthogonal projections P_0..P_6 on C^d with cyclic P_b P_{b+1}=0, sum_b rank P_b <= 3d for every d>=1; equality attained for every d.",
+      "status": "proved",
+      "method": "projective-packing inertia bound alpha_p(G)<=n0(W)+min(n+,n-) (Wocjan-Elphick arXiv:1808.10820 Thm 2); W=adjacency(C7), exact rational congruence inertia (n+,n0,n-)=(3,0,4); exact charpoly (x-2)(x^3+x^2-2x-1)^2 checked at 9 points; tensor congruence gives inertia d*(3,0,4); equality by direct sums of P0=P2=P4=1.",
+      "evidence": ["scripts/rank_theorem_r2.py", "outputs/rank_theorem_r2.json"]
+    },
+    {
+      "id": "W20-R2-OPERATOR-FALSE",
+      "statement": "sum_b P_b <= 3I is false for d>=4 (already d=3).",
+      "status": "proved_false",
+      "witness": {
+        "d": 7,
+        "w": [4, 15, -5, 15, 0, 5, 10],
+        "U": "cyclic right shift, (Ux)_k=x_{(k-1) mod 7}",
+        "P_b": "U^b |w><w| U^{-b} / 616",
+        "wT_U_w": 0,
+        "sum_w": 44,
+        "norm_sq_w": 616,
+        "rayleigh_ones_over_d": "22/7",
+        "S_ones_exact_eigenvalue": "22/7",
+        "exact_charpoly_root_22_7_verified": true,
+        "trace_sum_Pb": 7,
+        "rank_bound_3d": 21,
+        "trace_bound_holds": true
+      },
+      "additional_witnesses": ["d=3 algebraic: U=diag(1,zeta7^3,zeta7^4), w=(sqrt(2cos(pi/7)),1,1), top eigenvalue theta(C7)=3.3176672074>3", "rational scan: w=(0,-3,1,-2,-1,-1,-2) gives 16/5=3.2>3"],
+      "evidence": ["scripts/operator_counterexample_r2.py", "outputs/operator_counterexample_r2.json"]
+    },
+    {
+      "id": "W20-R2-PSD-EXT",
+      "statement": "If X_0..X_6 are PSD on C^d with 0<=X_b<=I_d and X_b X_{b+1}=0 cyclic, then sum_b Tr X_b <=3d. Without <=I, X_0=X_2=X_4=cI gives 3cd unbounded.",
+      "status": "proved",
+      "method": "support projections Q_b onto ran X_b satisfy Q_b Q_{b+1}=0; rank theorem gives sum rank X_b<=3d; 0<=X_b<=I gives Tr X_b<=rank X_b.",
+      "evidence": ["PROJECTION_REPORT_R2.md section 2"]
+    },
+    {
+      "id": "W20-R2-STRIP-GRAPH",
+      "statement": "Per-message orthogonal decompositions on the strip correspond to projective packings of G_m; inertia bound applies but does not give 3d; theta(G_m)=m for m<=3 and theta(C7)=3.317667... for m>=4; no 3d proof or counterexample.",
+      "status": "open (numerical theta, heuristic search)",
+      "evidence": ["scripts/strip_graph_theta.py", "outputs/strip_graph_theta.json", "scripts/strip_line_search.py", "outputs/strip_line_search.json"]
+    },
+    {
+      "id": "W20-R2-GENERAL-STRIP-SEARCH",
+      "statement": "No exact/algebraic counterexample found to general strip inequality Tr V_P<=3 for d=4..7. w19 R^4 subspace family yields PSD-only T=2.329015<3; orthogonal-decomposition line search and general PSD penalized search found no feasible T>3 (nonzero residuals).",
+      "status": "no counterexample found; general strip inequality open",
+      "evidence": ["scripts/strip_psd_effects_r2.py", "outputs/strip_psd_effects_r2.json", "scripts/strip_line_search.py", "outputs/strip_line_search.json"]
+    },
+    {
+      "id": "W20-R2-UNIFORM-H",
+      "statement": "w19 refutes the all-subspace R2-B lemma but gives no PSD-effect counterexample and does not contradict the cyclic rank theorem; our sum P_b>3I witness does not invalidate the rank-based R2-B uniform-H inequality (its trace=7<=21).",
+      "status": "checked",
+      "evidence": ["PROJECTION_REPORT_R2.md section 5", "outputs/strip_psd_effects_r2.json"]
+    }
+  ],
+  "scripts": ["scripts/rank_theorem_r2.py", "scripts/operator_counterexample_r2.py", "scripts/strip_graph_theta.py", "scripts/strip_line_search.py", "scripts/strip_psd_effects_r2.py"],
+  "outputs": ["outputs/rank_theorem_r2.json", "outputs/operator_counterexample_r2.json", "outputs/strip_graph_theta.json", "outputs/strip_line_search.json", "outputs/strip_psd_effects_r2.json", "outputs/strip_psd_effects_r2.log"],
+  "report": "PROJECTION_REPORT_R2.md",
+  "readme": "README.md",
+  "alpha_star_claim": "none; alpha*(C7^2) in {10,11} remains open",
+  "environment": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error",
+  "notes": "No git, no installs, no protected paths, no __pycache__/.pyc/binaries."
+}

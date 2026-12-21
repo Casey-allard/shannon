@@ -1,0 +1,99 @@
+{
+ "schema": "qcert-dual-submission-v1",
+ "agent": "qd-p1-w09",
+ "pod": "qd-pod1",
+ "parent": "qd-pod1",
+ "task_id": "task-35",
+ "tree_id": "tree-a7e8c2de89848c9d",
+ "distinct_assignment": "rationalization / exact interval-certification pipeline for a dual Farkas witness Y>=0 (zero float-only claims)",
+ "status": "pipeline_implemented_and_selftested_no_exact_m11_certificate",
+ "exact_certificate_status": {
+  "synthetic_selftests": "9/9 pass; exact rational Farkas and dual-optimality certificates plus negative/rejection tests",
+  "m11_k_lift_certificate": "NOT PRODUCED",
+  "reason": "No valid numeric dual Y>=0 exists for the m=11 K-lift at handoff; w17 SCS diagnostics have dual stationarity ~6e-5..7.5e-5 and slightly negative min PSD eigenvalue at float tolerance, while the primal appears feasible near p=1/49. Lead confirms no valid numeric dual Y>=0 exists. A float-only or stationarity-inexact candidate is explicitly rejected by the pipeline.",
+  "claim_alpha_star_c7_sq_le_10": false,
+  "alpha_star_status": "open from this seat's evidence (10 <= alpha*(C7^2) <= 11)"
+ },
+ "deliverables": {
+  "scripts/certify_dual.py": {
+   "sha256": "c08216f605a68aa63dbc363cb2c46d7724dd5b4da7f96832b75f75827dd08f77",
+   "bytes": 94466,
+   "runnable": true,
+   "role": "standalone exact-arithmetic rationalization/PSD/stationarity/pairing certificate pipeline; stdlib Fraction/int only; no sympy"
+  },
+  "outputs/pipeline_selftest.json": {
+   "sha256": "ddb2675328d433c5a11242beafd3b6bf4ad7ae5c4b42bb46faca34a868404cf0",
+   "bytes": 24832,
+   "all_passed": true,
+   "passed": 9,
+   "total": 9
+  },
+  "outputs/audit_prior_w04.json": {
+   "sha256": "367413583e70ca25ab3935adc4427544427d451cc153168e617c969371df484a",
+   "bytes": 6898,
+   "role": "structured audit of prior w04 exact certificate tools; 7 gaps incl. shift-not-propagated bug and stationarity-corrected pipeline absence"
+  },
+  "README.md": {
+   "sha256": "2ca939c53cd4b94c2671fc774e83dd4ecc90b542103e2e88ec4c7ccc99765323",
+   "bytes": 16355,
+   "role": "pipeline semantics, selftest table, w04 audit, real-data status, Pod6 rational_farkas conversion map"
+  }
+ },
+ "selftest_summary": {
+  "all_passed": true,
+  "passed": 9,
+  "total": 9,
+  "tests": [
+   {"name": "feasible_corr3_hand_verified", "passed": true, "certified": true, "note": "hand rational dual Z rank-2 PSD boundary; exact A*(Z)=-c; pairing 3/2; primal x=(1,1,1) exact; gap 0"},
+   {"name": "infeasible_block2_farkas", "passed": true, "certified": true, "note": "hand non-diagonal Farkas Y=[[2,1],[1,1]]>0; pairing -2; exact factorization"},
+   {"name": "infeasible_scalar_mixed_farkas", "passed": true, "certified": true, "note": "equality + two 1x1 PSD blocks; Farkas Y=(1,1), pairing -1"},
+   {"name": "singular_boundary_psd_accept", "passed": true, "certified": false, "note": "rank-2 block with zero pivot accepted exactly; not Farkas because pairing positive"},
+   {"name": "feasible_two_ineq_dual_opt", "passed": true, "certified": true, "note": "exact dual optimum Y=(1,0), primal x=1, gap 0"},
+   {"name": "noisy_farkas_without_repair_rejected", "passed": true, "certified": false, "note": "rounded noisy float dual has nonzero exact stationarity -> rejected"},
+   {"name": "noisy_farkas_with_repair_certified", "passed": true, "certified": true, "note": "exact rational stationarity correction recovers exact Farkas witness"},
+   {"name": "shift_repair_psd_boundary", "passed": true, "certified": false, "note": "exact auto shift makes block PSD; stationarity/pairing recomputed on shifted object"},
+   {"name": "svec_conic_q2_farkas", "passed": true, "certified": true, "note": "exact Q(sqrt2) LDL PSD in CLARABEL sqrt2-svec triangle cone; pairing -1"}
+  ]
+ },
+ "implemented_capabilities": [
+  "exact rational LDL^T PSD test with zero-pivot boundary handling and entrywise-verified sparse factorization L diag(D) L^T",
+  "exact rational auto/explicit PSD shift search; shifted Y_cert used consistently for stationarity and pairing",
+  "rational rounding of dual candidate with chosen common denominator and recorded rounding-error bounds",
+  "exact integer-scaled stationarity A*(Y,nu)=target and exact pairing/gap sign, separating Farkas and dual-optimality verdicts",
+  "optional exact rational stationarity repair by independent dual-coordinate selection and exact Gaussian solve",
+  "certificate JSON with integer numerator matrices/factorization, data_sha256, reconstruction map and explicit verdicts",
+  "optional exact Q(sqrt2) CLARABEL svec-cone adapter with factorization verification"
+ ],
+ "prior_w04_audit": {
+  "file": "outputs/audit_prior_w04.json",
+  "critical_gaps": [
+   "shift added only in PSD check, not propagated to stationarity/objective (exact_certificate could be True for non-PSD unshifted dual block)",
+   "stationarity only checked, never corrected; independent rounding leaves nonzero residual",
+   "exact_certificate ignores pairing sign/threshold semantics; D>0 is not an exclusion"
+  ],
+  "high_gaps": [
+   "exact_rational.py mixes rounded block data with raw float c; no pairing/gap sign requirement; no factorization/hashes/reconstruction",
+   "no executed validation: single feasible fixture only, no infeasible Farkas/negative/boundary fixtures or captured certificate JSON"
+  ],
+  "other_gaps": ["prose-only interval accounting", "Q(sqrt2) LDL lacks emitted verified factorization/data provenance"]
+ },
+ "input_format_needed": {
+  "own_pipeline": "qcert-dual-input-v1 JSON: blocks (const + dense coef or coef_sparse), optional equalities {E,e}, optional objective/mode, dual_candidate {Y,nu}, optional rounding, primal_candidate, reconstruction; see scripts/certify_dual.py docstring. CLI: --input spec.json --out cert.json --y-bits B [--data-bits B] [--shift auto] [--repair-stationarity].",
+  "pod6_verifier": "checks/verify_rational_farkas.py manifest_kind='rational_farkas' with system {psd_blocks, rhs, free_variables} exact rationals (integers or 'p/q' strings, no floats), certificate, reconstruction (map,reduced_y,system_sha256,blocks_sha256,equations_sha256). Conversion from our canonical system: for each block b and i<=j equation row C_{b,ij} (1 at (i,i) or 1 at both (i,j),(j,i)), rhs=<C,M_b0>, F_{k,row}=-<C,M_bk>; equality rows C=0, F=E, rhs=e; Pod6 dual block S_b equals our Y_b and obj equals P(Y,nu)."
+ },
+ "honest_limitations": [
+  "No real m=11 dual certificate; only synthetic exact fixtures are certified.",
+  "Exact stationarity repair is practical for small/medium n; large n may be limited by --max-repair-vars and reports non-repair honestly.",
+  "Pure-Python Q(sqrt2) LDL on very large svec blocks was not run on the 4957-variable K-lift.",
+  "Certificates concern the explicitly rationalized data with recorded data_sha256, never a float64 SDP."
+ ],
+ "hygiene": {
+  "writes_only_under_own_agent_dir": true,
+  "no_git": true,
+  "no_installs": true,
+  "no_sympy": true,
+  "cuda_visible_devices_empty": true,
+  "python": "/opt/homebrew/opt/python@3.15/bin/python3 -B -W error",
+  "no_pycache_or_pyc": true
+ }
+}

@@ -1,0 +1,42 @@
+{
+  "agent": "qd-p1-w11",
+  "pod": "pod1_quantum_upper_vq",
+  "round": 2,
+  "seat": 11,
+  "tree": "tree-a7e8c2de89848c9d",
+  "shared_task": "task-41",
+  "status": "PASS_WITH_FLAGGED_DISCREPANCIES",
+  "verdict": "PASS on all model-data checks (43/44 checks true; 1 flagged packaging discrepancy: hash manifest omits 3 metadata/block files)",
+  "claim": "Independent structural audit of the corrected VQ-strengthened degree-4 model export. Verified: 32 realified PSD blocks with exact dims and labels order [42,20,12,6,24,12,24,12,48,24,50,49,84,40,24,12,48,24,48,24,96,48,84,40,24,12,48,24,48,24,96,48]; total svec rows 33,048 = 19,496 old/prior + 13,552 VQ; variables 4,957; full Apsd rowmajor/colmajor stored=true nnz=3,463,538 with 0 explicit zeros (old 268,671 + VQ 3,194,867); reduced Apsd 6,811,320 stored=true nnz, 0 explicit zeros; A_eq749 shape 749x4957, true nnz 12,864, rank 749 modulo two primes 1e9+7 and 1e9+9 (hence exact Q rank 749; selected rows E793[idx]); E793_all true nnz 16,548 rank 749; A_ineq44 true nnz 251 rank 21 mod two primes (exact Q rank 21); col-major permutation independently derived and exact, colmajor==rowmajor[perm] for full+reduced; T_4208 shape 4957x4208, true nnz 18,745, dyadic denom 8, E793@T==0 and E749@T==0 exactly; old 22 rows bitwise equal prior w06 PSD rows; VQ block labels/dims ordering independently verified mathematically by HH=L_H2 coefficient equality to paired clique_K blocks (max abs 2.32e-5 only from float32 VQ R storage, imag diff 0). Corrected sign erratum explicitly verified: full VQ tail == -Rstack bitwise exactly for all 10 blocks (max|tail+Rstack|=0.0), b_psd VQ tail=0, so slack b-Ax=+Rstack x=+svec(K_V(x)); corrected hashes match actual. FLAGGED: VQ_MODEL_SHA256.json lists only 18 files and omits VQ_blocks_meta.json, VQ_blocks_rowmajor.npz, VQ_psd_labels.json; interface table lists all 21 and all 21 actual hashes match. No certificate claimed; alpha*(C7^2) in {10,11} unresolved.",
+  "scripts": ["scripts/audit_vq_model.py"],
+  "outputs": ["outputs/rebuild_check.json"],
+  "reproduce": "cd runs/round2/pod1_quantum_upper_vq/agents/qd-p1-w11 && CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/audit_vq_model.py",
+  "evidence_summary": {
+    "n_checks": 44,
+    "n_checks_true": 43,
+    "failed_model_data_checks": [],
+    "flagged_non_data_checks": ["manifest_covers_all_21_model_data_files"],
+    "Aeq749_rank_two_primes": [749, 749],
+    "Aeq793_rank_two_primes": [749, 749],
+    "Aineq44_rank_two_primes": [21, 21],
+    "full_Apsd_stored_nnz": 3463538,
+    "full_Apsd_true_nnz": 3463538,
+    "old22_true_nnz": 268671,
+    "vq10_true_nnz": 3194867,
+    "E793_at_T_max_abs": 0.0,
+    "VQ_tail_plus_Rstack_max_abs": 0.0,
+    "slack_minus_plus_Rstack_x_max_abs": 0.0,
+    "VQ_HH_vs_K_HH_max_abs_re": 2.3154672135206056e-05,
+    "VQ_HH_vs_K_HH_max_abs_im": 0.0,
+    "manifest_listed_files": 18,
+    "manifest_missing_files": ["VQ_blocks_meta.json", "VQ_blocks_rowmajor.npz", "VQ_psd_labels.json"],
+    "interface_table_files_all_matching": 21,
+    "corrected_hashes_match": true
+  },
+  "discrepancies": [
+    "D1 packaging only: model/VQ_MODEL_SHA256.json lists 18 of 21 data files; VQ_blocks_meta.json, VQ_blocks_rowmajor.npz, VQ_psd_labels.json are omitted from the manifest, though VQ_MODEL_INTERFACE.md lists all 21 with hashes that match actual on-disk bytes. All 18 manifest-listed entries also match.",
+    "D2 documented precision caveat: VQ_blocks_rowmajor.npz stores R_k in float32 and full Apsd VQ tail is its exact float64 negative; HH=VQ vs K matches to <=2.32e-5 abs (4.27e-8 rel), imag diff 0. Use exact-rational export for rational Farkas certification.",
+    "D3 resolved: earlier +R sign erratum fixed; current export verified VQ tail == -Rstack bitwise and slack = +svec(K_V(x)); corrected hashes match qd-pod1 erratum."
+  ],
+  "honest_scope": "Structural audit only; no feasible primal/dual certificate and no claim deciding alpha*(C7 box C7) in {10,11}."
+}

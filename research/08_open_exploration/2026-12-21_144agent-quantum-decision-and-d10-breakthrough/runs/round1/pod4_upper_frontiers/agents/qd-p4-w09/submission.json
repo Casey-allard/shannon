@@ -1,0 +1,245 @@
+{
+  "agent": "qd-pod4/qd-p4-w09",
+  "assignment": "Symmetry quotient of C7^{boxtimes 3} (343 vertices): verify group orders (C7 wr S3 = 2058 vs D7 wr S3 = 16464; brief mislabel correction), enumerate vertex / pair / ordered-tuple orbits under both groups, determine symmetry-adapted block structure for moment/theta SDPs (translation-Fourier character blocks 84 S3-orbits refined to 20 B3-orbits; stabilizer Wedderburn blocks), deliver machine-readable tables + reusable pure numpy/scipy reduction code, validate the group action and sanity-check theta(C7)^3 and Bucket-27 theta_3(C7^3).",
+  "mechanism": "Exact finite-group symmetry reduction (not a new upper-bound engine): Z7^3 translation-Fourier diagonalisation + S3/B3 orbit quotient + character-theoretic Wedderburn block decomposition of the point-stabiliser modules W+={0} u S0 (317) and V (343) for Lovasz-theta and 3-point Terwilliger/theta_3 moment SDPs on C7^{boxtimes 3}.",
+  "closed_buckets_screened": [
+    "Bucket 27 (fixed-level Terwilliger / Lasserre-k): this work supplies the exact symmetry quotient underlying the exp129-exp130 3-point SDP (423 vars, 10 B3 blocks); the fixed-level asymptotic kill theta_k(C7^d)/theta^d -> 1 is unchanged and is NOT claimed broken.",
+    "Bucket 25/26 (finite-d degree-2/4 RLT and frame cuts): finite-d only; our theta_3 check is a finite-d reproducibility sanity check, not an all-d candidate.",
+    "Bucket 1-24, 28-37: no new spectral point / upper-bound mechanism proposed, so none re-opened."
+  ],
+  "assumption_broken": "None of the closed upper-bound assumptions. The only assumption corrected is a labeling/arithmetic one: the brief's 'D7 wr S3 (order 2058)' is actually C7 wr S3 = Z7^3 rtimes S3 (translations only); the full automorphism group D7 wr S3 = Z7^3 rtimes (C2^3 rtimes S3) has order 16464 and C7 wr S3 has index 8. Also the quoted theta(C7)^3 = 36.517666 is arithmetically wrong; exact value is 36.51728326918374.",
+  "honest_verdict": "Exact symmetry quotient delivered and validated: group orders 2058 (C7 wr S3) vs 16464 (D7 wr S3) verified by explicit permutation generation (BFS from generators matches parametrised set exactly); vertex orbits 1 (size 343); pair orbits 84 (C7 wr S3, 9 edge orbits) and 20 (D7 wr S3, 3 edge orbits), sizes summing to 117649; ordered-tuple orbit counts k=1..5; Fourier character orbits 84 -> 20; B3 stabilizer Wedderburn blocks [17,4,9,1,18,8,27,17,22,12] (M+, W+ size 317) and [20,4,10,1,20,8,30,18,24,12] (M-, V size 343), matching exp130/r2_p3_w05; theta_3 variables 17+406=423 matching Bucket 27. theta(C7)^3 reproduced by the reduced Fourier LP to 1.4e-13 = 36.51728326918374. Independent reduced theta_3 SDP gives 35.1273078016 (optimal; vs exp130 35.127881, diff 5.73e-4; vs tighter prior r2_p3_w05 35.1273078015, diff 6.4e-10; float64 only). NO new Theta(C7) upper bound and NO corridor move; finite-d sanity checks only.",
+  "key_numbers": {
+    "group_orders": {
+      "C7_wr_S3": 2058,
+      "D7_wr_S3": 16464,
+      "index_C7wrS3_in_D7wrS3": 8,
+      "stabilizer_order_S3": 6,
+      "stabilizer_order_B3": 48
+    },
+    "group_order_correction": "brief 'D7 wr S3 (order 2058)' = C7 wr S3 = Z7^3 rtimes S3; |D7 wr S3| = 14^3*6 = 16464",
+    "vertex_orbits": {
+      "C7wrS3": 1,
+      "D7wrS3": 1,
+      "orbit_size": 343
+    },
+    "pair_orbits": {
+      "C7wrS3": {
+        "n": 84,
+        "edge_orbits": 9,
+        "size_histogram": {
+          "1": 7,
+          "3": 42,
+          "6": 35
+        }
+      },
+      "D7wrS3": {
+        "n": 20,
+        "edge_orbits": 3,
+        "size_histogram": {
+          "1": 1,
+          "6": 3,
+          "8": 3,
+          "12": 3,
+          "24": 9,
+          "48": 1
+        }
+      },
+      "sum_pair_orbit_sizes": 117649
+    },
+    "ordered_tuple_orbit_counts_all": {
+      "C7wrS3": {
+        "k1": 1,
+        "k2": 84,
+        "k3": 20825,
+        "k4": 6784540,
+        "k5": 2309764401
+      },
+      "D7wrS3": {
+        "k1": 1,
+        "k2": 20,
+        "k3": 2925,
+        "k4": 862924,
+        "k5": 289442201
+      }
+    },
+    "ordered_tuple_orbit_counts_distinct": {
+      "C7wrS3": {
+        "k2": 83,
+        "k3": 20575,
+        "k4": 6660508,
+        "k5": 2242643700
+      },
+      "D7wrS3": {
+        "k2": 19,
+        "k3": 2867,
+        "k4": 845588,
+        "k5": 280914360
+      }
+    },
+    "fourier_character_orbits": {
+      "S3_or_ordered_pairs_2058": 84,
+      "B3_or_ordered_pairs_16464": 20,
+      "S3_size_histogram": {
+        "1": 7,
+        "3": 42,
+        "6": 35
+      },
+      "B3_size_histogram": {
+        "1": 1,
+        "6": 3,
+        "8": 3,
+        "12": 3,
+        "24": 9,
+        "48": 1
+      },
+      "sum_orbit_sizes": 343
+    },
+    "theta_fourier_lp": {
+      "B3_20vars": 36.5172832691836,
+      "S3_84vars": 36.51728326918354,
+      "theta7_cubed_exact": 36.51728326918374,
+      "max_abs_diff": 2.1e-13,
+      "theta7": 3.317667207394096
+    },
+    "theta7_cubed_arithmetic_correction": "36.51728326918374 (NOT 36.517666; cube root of 36.517666 is 3.3176788 != theta(C7))",
+    "wedderburn_B3_blocks": {
+      "M_plus_Wplus_317": [
+        17,
+        4,
+        9,
+        1,
+        18,
+        8,
+        27,
+        17,
+        22,
+        12
+      ],
+      "M_minus_V_343": [
+        20,
+        4,
+        10,
+        1,
+        20,
+        8,
+        30,
+        18,
+        24,
+        12
+      ],
+      "max_block": 30,
+      "n_psd_blocks": 20,
+      "irrep_dims": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3
+      ],
+      "dim_check_Wplus": 317,
+      "dim_check_V": 343
+    },
+    "wedderburn_S3_blocks": {
+      "M_plus_Wplus_317": [
+        75,
+        34,
+        104
+      ],
+      "M_minus_V_343": [
+        84,
+        35,
+        112
+      ]
+    },
+    "terwilliger_theta3_variables": {
+      "B3_quotient": {
+        "n2_ind": 17,
+        "n3_ind": 406,
+        "total": 423,
+        "all_distinct_triples_orbits": 530
+      },
+      "S3_only_quotient": {
+        "n2_ind": 75,
+        "n3_ind": 2706,
+        "total": 2781,
+        "all_distinct_triples_orbits": 3453
+      }
+    },
+    "theta3_C7_cubed_bucket27_reference": 35.127881,
+    "theta3_C7_cubed_own_reduced_sdp": 35.127307801636675,
+    "theta3_over_theta7_cubed_bucket27": 0.962,
+    "theta3_sdp_details": {
+      "status": "optimal",
+      "n_vars": 423,
+      "n_psd_blocks": 20,
+      "max_block": 30,
+      "solver": "CLARABEL via cvxpy",
+      "scalar_cuts": false,
+      "theta3_per_dim": 3.275027532791446,
+      "ratio_to_theta7_cubed": 0.9619365039479801,
+      "dual_obj": 35.12730779968011,
+      "duality_gap": 1.956564688043727e-09,
+      "min_primal_eig": -1.404333542287086e-09,
+      "min_dual_eig": 8.804313935213327e-10,
+      "rel_dual_stationarity_viol": 1.9587765373920997e-09,
+      "abs_diff_vs_exp130_35.127881": 0.0005731983633268101,
+      "abs_diff_vs_r2_p3_w05_35.127307801": 6.366747129504802e-10
+    }
+  },
+  "calibration": {
+    "exact_combinatorial_checks": [
+      "orbit sizes sum to 343 (vertices), 117649 = 343^2 (pairs), 343 (characters)",
+      "BFS group closure from generators equals parametrised permutation set: 2058 and 16464",
+      "all group elements are bijections preserving adjacency (image of N[0] = N[g(0)])",
+      "Burnside counts match direct k=3 enumeration: 20825 (S3) / 2925 (B3); distinct triples 20575 / 2867",
+      "Wedderburn multiplicity sums: sum d_rho*m_rho = 317 (W+) and 343 (V); explicit (0,0)-entry projector ranks equal m_rho (idempotency < 1e-10)",
+      "terwilliger triple variable count 17+406=423 matches Bucket-27 exp130 and prior r2_p3_w05"
+    ],
+    "numerical_sanity": [
+      "translation-Fourier theta LP optimum = 36.5172832691836 (B3, 20 vars) / 36.51728326918354 (S3, 84 vars) vs exact theta(C7)^3 = 36.51728326918374, abs diff <= 2.1e-13",
+      "independent H0=B3-reduced 3-point Terwilliger SDP (check_theta3.py, cvxpy+CLARABEL, no scalar cuts): theta_3(C7^3) = 35.127307801636675, status optimal, duality gap 1.96e-9, min dual eig +8.80e-10, min primal eig -1.40e-9; matches r2_p3_w05 35.1273078015 to 6.4e-10 and exp130 35.127881 to 5.73e-4 (float64 only, not an exact certificate)"
+    ],
+    "not_applicable": "This deliverable is an exact symmetry/combinatorics reduction, not a new upper-bound functional; the 3-gate calibration of the obstruction map does not apply because no new spectral point is claimed."
+  },
+  "evidence_files": [
+    "README.md",
+    "orbit_blocks.py",
+    "check_theta3.py",
+    "submission.json",
+    "outputs/group_orders.json",
+    "outputs/vertex_orbits.json",
+    "outputs/pair_orbits_C7wrS3.json",
+    "outputs/pair_orbits_D7wrS3.json",
+    "outputs/character_orbits_S3.json",
+    "outputs/character_orbits_B3.json",
+    "outputs/character_orbit_refinement.json",
+    "outputs/tuple_orbits.json",
+    "outputs/tuple_orbits_k3_C7wrS3.npz",
+    "outputs/tuple_orbits_k3_D7wrS3.npz",
+    "outputs/terwilliger_triple_orbits_B3.json",
+    "outputs/terwilliger_triple_orbits_S3.json",
+    "outputs/wedderburn_blocks_B3.json",
+    "outputs/wedderburn_blocks_S3.json",
+    "outputs/theta_fourier_lp_B3.json",
+    "outputs/theta_fourier_lp_S3.json",
+    "outputs/captured_orbit_tables.txt",
+    "outputs/captured_orbit_tables.err",
+    "outputs/theta3_sdp_check.json",
+    "outputs/theta3_orbits_used.json",
+    "outputs/captured_theta3.txt",
+    "outputs/captured_theta3.err"
+  ],
+  "limitations": [
+    "No new asymptotic upper bound on Theta(C7); no corridor move. finite-d combinatorics/SDP sanity only.",
+    "theta_3 SDP values are float64 CLARABEL solutions, not exact rational certificates; exp130 quoted 35.127881 while the tighter prior exact rerun gave 35.127307801; our independent solve should be quoted at ~35.127 (agreement < 1e-3).",
+    "The 84-orbit pair/character structure is under C7 wr S3 (2058, translations only); for a symmetric translation-invariant X, evenness + S3-invariance already implies B3-invariance so the symmetric matrix space is the 20-dim one. Both LP formulations were solved and agree.",
+    "The assignment's quoted theta(C7)^3 = 36.517666 is arithmetically incorrect; correct value 36.51728326918374.",
+    "Round-1 isolation: no other Pod Round-1 outputs were read; only prior-campaign sources (exp130/r2_p3_w05 definitions) and the shared brief/TARGETS/PRIOR_STATE/master map were used."
+  ]
+}

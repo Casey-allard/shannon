@@ -1,0 +1,128 @@
+{
+ "agent": "qd-p4-w06",
+ "round": 2,
+ "task": "task-44",
+ "pod": "pod4_vq_certification",
+ "assignment": "Independent direct m=11 feasibility / primal CLARABEL attempt on Pod1's V_Q-strengthened degree-4 SDP (COLUMN-major svec for PSD cones); report solver status/objective/residuals/PSD min-eigs/time; no overclaim; solve smallest exact subsystem if full too big.",
+ "date": "2026-12-21",
+ "status": "honest_incomplete_no_certificate",
+ "verdict": "No certificate, bound, or exclusion obtained. Full corrected-sign CLARABEL feasibility attempt reached chordal setup but zero iterations before stop (~278 s). Smallest exact solved subsystem (single VQ:A1_triv PSD block only) is AlmostSolved at the 49p<=1 cap p=0.0204077; it omits 31/32 PSD blocks and is not decisive.",
+ "sign_erratum": {
+  "finding": "Pod1 initial export rows 19496:33048 stored +R for VQ blocks; conic form A x + s = b would enforce -K_V(x) >= 0 (invalid). Pod1 re-exported corrected model at 2026-12-21T16:23:35Z with VQ rows = -R.",
+  "independent_check": "New VQ tail minus (-R_round1) max abs diff = 0.0 over all 13,552 rows; all 18 manifest hashes match; column-major = row-major[perm].",
+  "old_scs_value_status": "Round-1 SCS p=0.00016974 was obtained on the invalid sign and is withdrawn per VQ_MODEL_INTERFACE erratum; not evidence for the valid model."
+ },
+ "model_hashes": {
+  "VQ_full_Apsd_rowmajor.npz": "51caee1a03049087",
+  "VQ_full_Apsd_colmajor.npz": "cd68fa434fcf1784",
+  "VQ_red4208_Apsd_rowmajor.npz": "3d1a3a2d6ae8e74f",
+  "VQ_red4208_Apsd_colmajor.npz": "5fcc30dcbfdb02d1"
+ },
+ "numerical_hygiene": {
+  "psd_nnz_exported": 3463538,
+  "entries_abs_lt_1e-12": 2695785,
+  "vq_entries_abs_lt_1e-12": 2695369,
+  "vq_min_abs_nonzero": 1.401298464324817e-45,
+  "vq_max_abs": 700.4113159179688,
+  "oldK_nnz": 268671,
+  "psd_nnz_after_drop_1e-12": 767753,
+  "full_assembled_A_nnz_after_clean": 780871,
+  "cleaning_is_numerical_cleanup_not_exact_identity": true
+ },
+ "full_attempt": {
+  "mode": "direct homogeneous m=11 feasibility z=(x,tau), q=0",
+  "variables": 4958,
+  "zero_rows": 750,
+  "nonneg_rows": 44,
+  "psd_blocks": 32,
+  "psd_svec_rows": 33048,
+  "A_shape": [
+   33842,
+   4958
+  ],
+  "A_nnz": 780871,
+  "after_chordal_decomposition": {
+   "psd_cones": 88,
+   "variables": 10131,
+   "constraints": 35239,
+   "nnz_A": 791217
+  },
+  "settings": {
+   "solver": "CLARABEL 0.11.1",
+   "direct_solver": "faer 8 threads",
+   "max_iter": 200,
+   "time_limit_s": 300.0,
+   "tol_gap_abs": 1e-08,
+   "tol_gap_rel": 1e-08,
+   "tol_feas": 1e-08
+  },
+  "status": "NoIterationReachedBeforeManualStop",
+  "iterations_observed": 0,
+  "wall_s_before_stop_approx": 278,
+  "objective": null,
+  "residuals": null,
+  "psd_min_eigs": null,
+  "note": "No CLARABEL status/objective/residuals for full 32-block corrected-sign system; not evidence of feasibility or infeasibility. Process stopped by lead stop-new-runs order."
+ },
+ "solved_subsystem": {
+  "name": "maxp with only PSD block 22 (VQ:A1_triv, 84x84, 3570 svec rows) plus all 749 equality rows and 44 inequality rows",
+  "solver": "CLARABEL 0.11.1 (faer, 8 threads)",
+  "status": "AlmostSolved",
+  "iterations": 6,
+  "solve_time_s": 27.861966877,
+  "setup_s": 1.2,
+  "total_s": 27.948,
+  "A_shape": [
+   4363,
+   4957
+  ],
+  "A_nnz": 132565,
+  "x0_p": 0.020407717656274582,
+  "obj_val": -0.020407717656274582,
+  "obj_val_dual": -0.020408323531240533,
+  "p_cap_1_over_49": 0.02040816326530612,
+  "primal_residual_2norm": 2.7648692727447396e-05,
+  "primal_residual_max": 8.10973912090951e-06,
+  "eq_residual_max": 6.909982031011452e-10,
+  "ineq_violation": 0.0,
+  "nonneg_slack_min": 5.1696893675543516e-08,
+  "psd_min_eig_from_s": 2.5884098616130496e-06,
+  "psd_min_eig_from_b_minus_Ax": -2.6922028194543174e-07,
+  "psd_s_vs_b_minus_Ax_max": 2.8580873199235413e-06,
+  "missing": "31 of 32 PSD blocks / 29,478 of 33,048 svec rows (12 old, 10 K, 9 VQ blocks); only a relaxation, not decisive for the full model",
+  "run_provenance": "executed on the pre-re-export file with explicit VQ-row negation; corrected re-export stores exactly -R (verified maxdiff 0.0 vs round-1 R), so mathematical rows identical up to the same 1e-12 cleanup"
+ },
+ "calibration": "Old-block-only development checks (old:M2_triv, unaffected by VQ sign): max-p Solved p=1/49 in 13 iterations; direct feasibility Solved p=1, tau approx 52.16. Validates column-major cone ordering/normalization.",
+ "key_findings": [
+  "Sign erratum confirmed and corrected export validated independently (VQ tail = -R, maxdiff 0.0).",
+  "Exported VQ blocks contain millions of float32 underflow entries (<1e-12; 2,695,369 VQ entries); cleaning required or CLARABEL returns NumericalError at iteration 1.",
+  "Full corrected-sign CLARABEL feasibility system assembles to 33,842x4,958, nnz 780,871; chordal decomposition yields 88 PSD cones, 10,131 variables, 35,239 constraints; no iteration completed before stop.",
+  "Single-block VQ:A1_triv subsystem AlmostSolved at p=0.0204077 (cap 1/49); no exclusion.",
+  "No CLARABEL certificate/rational Farkas dual obtained."
+ ],
+ "evidence_files": [
+  "README.md",
+  "submission.json",
+  "clarabel_vq_attempt.py",
+  "verify_model_conventions.py",
+  "outputs_feas_full_corrected_clean.log",
+  "outputs/feas_full_corrected_clean_attempt.json",
+  "outputs_maxp_block22_signfix_clean.log",
+  "outputs/maxp_block22_VQ_A1triv_signfix_clean.json",
+  "outputs/maxp_block22_VQ_A1triv_signfix_clean_solution.npz",
+  "outputs_model_convention_verification.log",
+  "outputs/model_convention_verification.json",
+  "outputs_maxp_block22.log",
+  "outputs/maxp_block22_VQ_A1triv.json",
+  "outputs_maxp_block10_22.log",
+  "outputs/maxp_block10_22_M2_VQ_A1.json"
+ ],
+ "limitations": [
+  "Full model run was stopped in setup before iteration 0; no solver status/objective/residuals/PSD min-eigs for the full 32-block corrected-sign system.",
+  "Solved subsystem includes only 1 of 32 PSD blocks; 31 blocks (29,478 svec rows) missing; feasibility at cap is expected for a weak relaxation and does not imply full-model feasibility.",
+  "All runs used float64 matrices after dropping |a|<1e-12 float32 underflow entries; this is a numerical cleanup, not an exact identity.",
+  "No exact rational/integer-basis VQ model was available (Pod1 interface lists VQ_exact_rational_* as PENDING); no rational Farkas certificate possible yet.",
+  "SCS is diagnostic only; no SCS value is cited as evidence for the valid corrected-sign model.",
+  "No new runs after lead stop order; CUDA_VISIBLE_DEVICES='', pinned Python -B -W error; no __pycache__, no git, no protected paths modified."
+ ]
+}

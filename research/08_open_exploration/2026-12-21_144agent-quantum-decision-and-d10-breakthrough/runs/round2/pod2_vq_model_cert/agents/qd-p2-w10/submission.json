@@ -1,0 +1,46 @@
+{
+  "agent": "qd-p2-w10",
+  "pod": "pod2_vq_model_cert",
+  "assignment": "Audit alternative valid/invalid localizers and hidden assumptions; verify L_{B_i^2}, L_{(H-B_i)^2}, L_{H^2}, K_0, L_{(H-V_Q)^2}=L_{R_Q^2}, L_{V_Q^2}, L_{R_Q} (invalid); prove B_iB_j=0 and V_Q^2=sum B_i^2; check whether K_V's 10 blocks encode invalid R_Q>=0 or Tr(V_Q)<=?; reproduce explicit non-uniform protocol with R_Q not PSD; check Pod1 exported blocks match intended K_V.",
+  "claim": "Validity audit PASS: L_{B_i^2}, L_{(H-B_i)^2}, L_{H^2}, K_0, L_{R_Q^2}, L_{V_Q^2} are valid protocol localizers (Gram/compression proofs); L_{R_Q} is INVALID (explicit exact-rational non-uniform m=2 full protocol has R_Q eigenvalues -1/8,3/8 and L_{R_Q} min eig -0.02282349329301339 with exact rational negative direction). B_iB_j=0 and V_Q^2=sum_i B_i^2 hold exactly. Pod1's corrected 11:22/11:23 export matches the intended full 1080x1080 K_V(x) to float32 precision (max relative error 4.43e-8 across 5 test points; VQ tail A=-R exactly; old rows equal prior Araw=-R; colmajor/reduced consistent; p-column zero => no hidden R_Q>=0 or Tr(V_Q)<=? inequality). Initial ~11:11 export had VQ tail +R, a critical sign inconsistency enforcing K_V<=0; reported immediately, fixed by Pod1, Round-1 scs_vq_probe p=1.70e-4 withdrawn. No alpha* certificate or m=11 code claimed.",
+  "status": "audit complete; model-validity results exact/verified; no certificate/code claim; corrected Pod1 export audited (rowmajor full Apsd sha256 51caee1a030490871b4ec1fd892a2e4b1ca75a5da9f2a5da871bfb83b199b2ad)",
+  "best_residual": null,
+  "key_metrics": {
+    "R_Q_min_eig_exact_counterexample": -0.125,
+    "R_Q_max_eig_exact_counterexample": 0.375,
+    "L_R_Q_min_eig_counterexample": -0.02282349329301339,
+    "L_R_Q_exact_negative_quadratic_form": "-71052956366367547783151/3113150096167046305395200",
+    "max_relative_identity_error_counterexample": 0.0,
+    "max_relative_KV_rebuild_error_vs_export": 4.4257292973870286e-08,
+    "max_relative_KV_conic_slack_error_vs_export": 4.4257292973870286e-08,
+    "max_abs_VQ_tail_plus_Rstack": 0.0,
+    "max_abs_old_rows_vs_prior_Araw": 0.0,
+    "max_abs_p_column_coefficient_in_VQ_blocks": 0.0,
+    "K_V_min_eig_at_old_round1_scs_probe": -0.04262229747729379,
+    "K_V_hermiticity_error_full_rebuild": 0.0,
+    "counterexample_Tr_V_Q": 0.75,
+    "counterexample_Tr_H": 1.0
+  },
+  "scripts": [
+    "scripts/audit_localizers.py",
+    "scripts/audit_kv_exports.py"
+  ],
+  "outputs": [
+    "outputs/localizer_audit.json",
+    "outputs/kv_export_audit.json",
+    "outputs/log_audit_localizers.txt",
+    "outputs/log_audit_kv_exports.txt"
+  ],
+  "files": [
+    "AUDIT_REPORT.md",
+    "README.md",
+    "submission.json",
+    "scripts/audit_localizers.py",
+    "scripts/audit_kv_exports.py",
+    "outputs/localizer_audit.json",
+    "outputs/kv_export_audit.json",
+    "outputs/log_audit_localizers.txt",
+    "outputs/log_audit_kv_exports.txt"
+  ],
+  "notes": "Definitions follow Round-2 interface B_i(Q0)=sum_{u in Q0} A_i^u (note Round-1 w06 DEFINITIONS.md used B_i=H-A_i(Q0); naming difference documented). Valid list: L_{B_i^2}, L_{(H-B_i)^2}, L_{H^2}, K_0, L_{(H-V_Q)^2}=L_{R_Q^2}, L_{V_Q^2}; invalid: L_{R_Q} (R_Q not PSD). Exact m=2 counterexample: H=[[1/2,1/4],[1/4,1/2]], A_0^{(0,0)}=diag(3/8,0), A_0^{(3,3)}=H-diag(3/8,0), A_1^{(0,1)}=diag(0,3/8), A_1^{(3,5)}=H-diag(0,3/8); all protocol checks exact rational. K_V block audit uses independent full-space rebuild from definitions and prior w06 orbit/D4 data only. Critical sign bug: initial export VQ tail +R under Ax+s=b, b=0 enforced -K_V>=0; reported; Pod1 fixed to -R at ~11:22/11:23 and withdrew scs_vq_probe p=1.70e-4. Current corrected Apsd exports verified; standalone VQ_blocks_rowmajor.npz still stores raw +R coefficients and its meta note 'A_row=-R' is stale. Weighted realified reduced dimension 2160=2*1080. 1767 of 13552 VQ svec rows are identically zero (harmless). Read-only on other agents/prior; no git/installs/subagents/__pycache__."
+}

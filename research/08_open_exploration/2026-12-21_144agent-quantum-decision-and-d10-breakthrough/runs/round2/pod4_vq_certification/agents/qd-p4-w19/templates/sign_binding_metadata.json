@@ -1,0 +1,42 @@
+{
+ "note": "Optional target/source metadata; not mathematically validated by verify_rational_farkas.py, but preserved in its result. sign_binding_check.py enforces this contract at handoff.",
+ "sign_binding": {
+  "corrected": {
+   "corrected_model_dir_expected": "runs/round2/pod1_quantum_upper_vq/model_corrected_sign/ (expected; confirm with Pod1)",
+   "corrected_system_sha256": "TO_BE_FILLED_BY_POD1_WHEN_EXACT_RATIONAL_CORRECTED_SIGN_SYSTEM_IS_EXPORTED",
+   "requirement": "negate VQ rows 19496:33048 (13552 rows) and re-export the exact rational V_Q system; bind manifest to that exact corrected-sign system",
+   "warning": "Any manifest whose reconstruction.system_sha256 equals a hash of a published uncorrected model system, or whose system encodes K_V <= 0, must be REJECTED in handoff. The verifier only proves infeasibility of the manifest-supplied exact system; the sign/model binding is audited separately."
+  },
+  "corrected_export": {
+   "VQ_MODEL_INTERFACE.md_sha256": "6b2f83ff697a5f9ee0372bd6035da4db4939bec3808d5685687b9d1c917470ef",
+   "VQ_full_Apsd_colmajor_sha256": "cd68fa434fcf1784c37851f1639b7669a2fb89169cc809c50c2ca7e490db8db9",
+   "VQ_full_Apsd_rowmajor_sha256": "51caee1a030490871b4ec1fd892a2e4b1ca75a5da9f2a5da871bfb83b199b2ad",
+   "VQ_red4208_Apsd_colmajor_sha256": "5fcc30dcbfdb02d1b7499eee189bfece436b55778ec14cfcc586ec786b7c1724",
+   "VQ_red4208_Apsd_rowmajor_sha256": "3d1a3a2d6ae8e74f4833c522ba806ba8022ca7a0e1ba8a404b7551225a9f8457",
+   "exported_utc": "2026-12-21T16:23:35Z",
+   "model_sha256_manifest_sha256": "ab7f1a54f797dcd96af02f43ed2bf7fe09cd1e85b15e454edf5022014ebe7b8a",
+   "note": "these are float npz raw hashes; the exact rational V_Q system VQ_exact_rational_* is still PENDING (VQ_MODEL_INTERFACE.md \u00a76). A rational_farkas manifest must bind to the exact rational corrected-sign system's canonical sha256 when it is exported.",
+   "sign_convention_declared": "PSD rows A=-R with R x = svec(B(x)); slack b-Ax=+svec(B(x)). VQ rows corrected to -R (initial export had +R; erratum)."
+  },
+  "forbidden_system_hashes_are_model_npz_not_canonical": "sign_binding_metadata.json currently lists npz raw hashes; pass explicit --forbidden-system-hash values for any known uncorrected rational system hash once available",
+  "pre_fix_erratum": {
+   "interface_sha256_prefix_buggy": "43a84a35001982cb35e8496ddc349d9d76aaf5b84f5ef03a011e0aa891935f63",
+   "published_VQ_full_Apsd_colmajor_buggy_sha256": "e856cdd38446367310716cc958ee5c7b9d297ace04a592969829fb47770d9503",
+   "published_VQ_full_Apsd_rowmajor_buggy_sha256": "d31132f791d3101dbbfba4adc0bfdac9b7f3ad6aa9b9f8b46ff4b5f5680e3c91",
+   "published_VQ_red4208_Apsd_colmajor_buggy_sha256": "ff7e1246e4cb156cfa6d16636a618556e021df5cb2d73b260756ea071cce69bb",
+   "published_VQ_red4208_Apsd_rowmajor_buggy_sha256": "df0cd59a371cf00860d817855390ecc156f3c7b82d463d0f2e11eb2d1a26dd02",
+   "what": "initial Round-2 Pod1 export (model files mtimes ~11:14-11:17 EST) had VQ rows 19496:33048 = +R instead of -R in A x + s = b; it enforced K_V <= 0 and is INVALID. Do not bind any certificate to these hashes."
+  },
+  "published_buggy": {
+   "model_dir": "runs/round2/pod1_quantum_upper_vq/model/",
+   "model_sha256_manifest": "VQ_MODEL_SHA256.json",
+   "published_Apsd_colmajor_sha256": "e856cdd38446367310716cc958ee5c7b9d297ace04a592969829fb47770d9503",
+   "published_Apsd_rowmajor_sha256": "d31132f791d3101dbbfba4adc0bfdac9b7f3ad6aa9b9f8b46ff4b5f5680e3c91",
+   "published_red4208_Apsd_colmajor_sha256": "ff7e1246e4cb156cfa6d16636a618556e021df5cb2d73b260756ea071cce69bb",
+   "published_red4208_Apsd_rowmajor_sha256": "df0cd59a371cf00860d817855390ecc156f3c7b82d463d0f2e11eb2d1a26dd02",
+   "what": "published VQ_full_*/VQ_red4208_* PSD rows 19496:33048 have the wrong sign (+R instead of -R in A x + s = b convention); K_V <= 0 is enforced, model is invalid"
+  },
+  "required_for_any_certificate": "CORRECTED-SIGN V_Q system: rows 19496..33048 of the published PSD matrix are -R (negated 13552 rows), so the PSD block is +R_stack(z) = K_V block and PSD enforces K_V(z) >= 0. The published Round-2 export rows 19496..33048 are +R in conic form A x + s = b (i.e. effectively -R in the equation K_V(x) = R x form); using the published sign enforces K_V <= 0 and is INVALID.",
+  "status": "CORRECTED-SIGN MODEL RE-EXPORTED 2026-12-21T16:23:35Z (11:23 EST) after lead/w12/w08 sign bug; pre-fix export was INVALID (K_V <= 0)"
+ }
+}
