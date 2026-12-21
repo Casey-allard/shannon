@@ -1,0 +1,129 @@
+{
+  "agent_id": "r2_p2_w06",
+  "role": "Non-scalar block-diagonal-pinched Kronecker corner (d=2,3)",
+  "pod": "pod2_vrana",
+  "round": "round2_agy",
+  "gate_version": "2026-12-20-v8",
+  "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+  "status": "proved (written proof)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "closest_buckets": [3, 10, 29, 32, 37],
+  "new_exclusions_checked": [
+    "POD1C-FINITE-POSET-ANSATZ (Cbar_7 sqcup K_1, Paley(17))",
+    "T4-SHEARER-TC-1118",
+    "P_3^d local Lovasz-field Phi_I(x)",
+    "p2_w11 (T_7(1.75)) retired"
+  ],
+  "title": "Universal Positive-Map Factorization Theorem & Audit of 7 Non-Scalar k x k (k=2,3; d=1,2,3) Matrix Corners",
+  "summary": "Proved a 6-line Universal Positive-Map Factorization Theorem extending Bucket 29: for ANY finite family P of positive linear maps Phi_j: M_k -> M_k (even non-unital, non-CP, and indecomposable such as Choi's map on M_3, partial transpose T_2, and reduction R_k) and ANY non-scalar Hermitian D > 0, W >= 0 (W != 0), the two-block conic corner over K_P = PSD + sum_j (id x Phi_j*)(PSD) equals phi_{P;D,W}(K_1) * vartheta(G) identically for all graphs G, even when optimal M_0 has strictly negative eigenvalues (min_eig_M0 down to -0.1307). Tested 7 concrete k x k (k=2,3) non-commuting matrix-corner families (M1-M7) across all 19 Gate v8 Species-2 graphs, Cbar_7 sqcup K_1, Paley(17), and d=2,3 powers (C_5^2, C_5^3, C_7^2, C_7^3, C_9^2); every family either collapses identically to c * vartheta(G) or is refuted by explicit Gate v8 failures (P_3, C_4, K_2, P_6, C_5, C_13, Paley(17), Cbar_7 sqcup K_1).",
+  "theorem": {
+    "name": "Universal Positive-Map Factorization Theorem",
+    "statement": "For any finite family P of positive maps Phi_j: M_k -> M_k and any D > 0, W >= 0 (W != 0), phi_{P;D,W}(G) = phi_{P;D,W}(K_1) * vartheta(G) for every graph G.",
+    "proof_status": "proved (written proof)",
+    "verification": {
+      "k2_PPT_star_NS": {
+        "c_K1_primal": 1.0481045965224327,
+        "c_K1_dual": 1.0481045950166232,
+        "K1_duality_gap": 1.50580947710921e-09,
+        "strict_shrink_vs_psd": 0.9349107555241308,
+        "max_rel_err_6_graphs": 1.3790781008590308e-08,
+        "C5_sq_DFT_rel_err": 3.4071652492172925e-08
+      },
+      "k3_Choi_star_NS": {
+        "c_K1_primal": 1.1751868228185953,
+        "c_K1_dual": 1.1751868171647952,
+        "K1_duality_gap": 5.653800094762573e-09,
+        "strict_shrink_vs_psd": 0.9333282043471334,
+        "max_rel_err_6_graphs": 2.5699589135267363e-08,
+        "C5_sq_DFT_rel_err": 2.889276498142784e-07
+      },
+      "k3_genChoi_0.5_2_0.5_NS_cplx": {
+        "c_K1_primal": 1.4464125097221852,
+        "c_K1_dual": 1.446412482435444,
+        "K1_duality_gap": 2.728674108887219e-08,
+        "strict_shrink_vs_psd": 0.9384265788297125,
+        "max_rel_err_6_graphs": 2.7408696598517765e-08
+      },
+      "k3_PPT_and_Choi_star_NS_cplx": {
+        "c_K1_primal": 1.3956334672499875,
+        "c_K1_dual": 1.3956333405438375,
+        "K1_duality_gap": 1.2670615001653118e-07,
+        "strict_shrink_vs_psd": 0.9054813417115782,
+        "max_rel_err_6_graphs": 1.1711570031067703e-06
+      }
+    }
+  },
+  "families_tested": [
+    {
+      "id": "M1_anisotropic_DW",
+      "verdict": "killed",
+      "detail": "Collapses identically to lambda_max(D^{-1/2} W D^{-1/2}) * vartheta(G) (max err <= 1.19e-6 across 12-13 graphs incl. Paley(17); explicit Hermitian dual gap <= 1.44e-7, min_eig_S >= -4.45e-9)."
+    },
+    {
+      "id": "M2_variable_diag",
+      "verdict": "killed",
+      "detail": "op_norm_le_1 collapses to vartheta(G) (err <= 1.52e-7); tr_aniso_le_1 collapses to max(w)*vartheta(G); det(B_u)=1 with rank-1 handle gives Kbar_2=0.2 < 2 at R=10."
+    },
+    {
+      "id": "M3_nonherm_rho",
+      "verdict": "refuted",
+      "detail": "Non-Hermitian non-commuting circulant rho(H) on C_5, C_7, C_9, C_13 optimizes back to scalar vartheta(C_n) ([X,Y]=0, margin <= 4.44e-16). General k=2 rho(H) violates P_3>=2 (1.248411) and C_4>=2 (1.738555); P_6=3.299536 > 3."
+    },
+    {
+      "id": "M4_posmap_duals",
+      "verdict": "killed",
+      "detail": "PPT*, R_k*, Choi*, only_Choi*, non-unital genChoi(0.5,2,0.5)*, and PPT*+Choi* all collapse to c_P(D,W)*vartheta(G) (and exactly vartheta(G) for D=W=I_k across C_5, C_7, Cbar_7, C_9, Cbar_9, C_13, Paley(17)). CCNR realignment norm gives sqrt(nk) (3.7417 for k=2, 4.5826 for k=3 on C_7), failing Kbar_m validity."
+    },
+    {
+      "id": "M5_local_r_psd",
+      "verdict": "refuted",
+      "detail": "k=2 agrees with k=1 to <= 1.2e-8 on P_6, C_5, C_7, Cbar_7; fails C_7 >= 3.258840 for r=3 (2.899495), r=4 (3.130495), r=5 (3.248711), collapsing to vartheta(C_7)=3.317667 at r=6."
+    },
+    {
+      "id": "M6_indef_schur_pinch",
+      "verdict": "killed",
+      "detail": "Mode A (M>=0, B o M>=0) equals vartheta(C_n)^d across d=1,2,3 (k=2,3; C_5^3=11.180340, C_7^3=36.517283, Cbar_7=2.109916, Paley(17)=4.123106). Handle-only (b=1.5, k=2) passes P_6<=Kbar_3 (2.4<=3.0) and Cbar_9<=Cbar_7 (1.651342<=1.687933) but fails K_2=0.8<1, P_3=1.242641<2, C_4=1.6<2, P_6=2.4<3, C_5=1.788854<sqrt(5), C_13=5.123335<sqrt(39), Paley(17)=3.298485<sqrt(17), C_7*Cbar_7=4.48<7, C_9*Cbar_9=5.76<9, Pet*Petbar=6.4<10, and Cbar_7 sqcup K_1=2.131231<2.687933."
+    },
+    {
+      "id": "M7_block_DNN_star",
+      "verdict": "killed",
+      "detail": "k=2 collapses to 0.0 (W^{1/2}>=0 absorbed in entrywise-nonneg N). k=3 NS (W_3 has negative entry) gives c_K1=0.206310462 and equals c_K1*vartheta(G) to rel_err=8.08e-8 across K_2..Cbar_7."
+    }
+  ],
+  "cohomomorphisms_verified": {
+    "P6_le_Kbar3": [0, 0, 1, 1, 2, 2],
+    "Kbar3_le_P6": [0, 2, 4],
+    "P6_le_C7": [0, 0, 2, 2, 4, 4],
+    "P3_le_Kbar2": [0, 0, 1],
+    "C4_le_Kbar2": [0, 0, 1, 1],
+    "Cbar9_le_Cbar7": [0, 1, 2, 3, 4, 5, 6, 5, 6],
+    "Cbar7_le_C5": [0, 2, 4, 1, 4, 1, 3],
+    "C5_le_C7": [0, 1, 2, 3, 4],
+    "C7_le_C9": [0, 1, 2, 3, 4, 5, 6],
+    "C7_le_Pet": [0, 0, 1, 1, 2, 2, 3],
+    "K2_le_Cbar9": [0, 1]
+  },
+  "baseline_clarabel_receipt_C7": {
+    "solver": "CLARABEL",
+    "status": "optimal",
+    "val": 3.31766715413,
+    "dual_obj": 3.3176671258539225,
+    "min_dual_eig": 2.649996513254161e-09,
+    "max_eq_residual": 7.191709344987545e-13,
+    "duality_gap": 2.8276162744589328e-08
+  },
+  "files_written": [
+    "script.py",
+    "output.json",
+    "verify_theorem_checks.py",
+    "verify_theorem.json",
+    "submission.json",
+    "README.md"
+  ],
+  "reproduce_commands": [
+    "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error script.py",
+    "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error verify_theorem_checks.py"
+  ],
+  "next_direction": "Any matrix corner that escapes both Bucket 29 and this Universal Positive-Map Factorization Theorem must break either (1) scalar PSD_{n+1}-module invariance of the cone (beyond all positive maps Phi_j and DNN*), (2) vertex-independence/linearity of the handle/diagonal block normalization, or (3) the two-block (handle, graph) order (moving to >=3-point/degree-4 Terwilliger/Lasserre-2 moments)."
+}

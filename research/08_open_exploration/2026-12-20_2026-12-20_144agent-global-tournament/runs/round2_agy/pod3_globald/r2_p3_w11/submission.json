@@ -1,0 +1,33 @@
+{
+  "agent": "r2_p3_w11",
+  "pod": "pod3_globald",
+  "subteam": "d4_terwilliger_rlt2_combined_sdp",
+  "claim": "Exact B_4-symmetry-reduced d=4 3-point Terwilliger SDP (19 nonzero real orthogonal irreps, max block 58x58, 3130 S_3-symmetric 3-pt orbits, verified on staged M=108 witness to min_eig=-2.26e-19, row_sum_err=5.55e-17) combined with Bucket 25 (RLT-2, C x C, Shor/PSD, edge-zero, B_0=0 / Qraw) and Bucket 26 (subcube-alpha 3,10,33) constraints: pure d=4 Terwilliger yields T<=119.939470 (rho=3.309333, gap=1.60e-10 via SCS CPU_INDIRECT) and with z>=0 drops to T<=119.643474 (rho=3.307290, gap=1.23e-06), numerically killing the Boolean/edge=0 P_4(vartheta) face (T=121.152193) and implying alpha(C_7^4)<=119; however, at rho=3.30 (T=118.592100<119.643474), the full combined Boolean feasibility problem (with z>=0, 3-pt sum, C x C, subcube-alpha, edge=0, Qraw) is SOLVED feasible (gap=9.62e-10, 34.1s), so Phi_4(3.30)=1.000000. CLARABEL 0.11.1 certified d=1..3 and all 8 d=4 2-pt baselines (gaps<=8.34e-10), but sparse qdldl hit NumericalError / 2975s for 3 iters on d=4 3-pt blocks; all d=4 3-pt results are reported as numerical (SCS CPU_INDIRECT), not CLARABEL-certified and not all-d Theta(C_7) bounds.",
+  "status": "numerical",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": [
+    "bd_sym.py",
+    "solver_rlt_terw.py",
+    "script.py",
+    "run_d4_scs_suite.py",
+    "run_d4_scs_clean.py",
+    "run_d4_normalized.py",
+    "run_d4_fast_final.py"
+  ],
+  "outputs": [
+    "output.json",
+    "d4_scs_suite.json",
+    "d4_scs_clean.json",
+    "d4_scs_normalized.json",
+    "d4_scs_final.json"
+  ],
+  "files": [
+    "README.md"
+  ],
+  "falsifier": "Verify B1_terw_plain_tight <= 119.939470 / B2_terw_z0_maxT <= 119.643474 with an independent interior-point SDP solver (e.g. MOSEK/CSDP/dense-KKT CLARABEL) OR exhibit an explicit zero-conflict independent set in C_7^{boxtimes 4} of size >= 120; check B5_feas_330_3ptsum by testing feasibility with a stronger solver or adding higher-degree (degree-4 / Lasserre-3) constraints.",
+  "closed_bucket_check": {
+    "closest_buckets": [25, 26, 27],
+    "why_not_closed": "Directly extends Bucket 25 (RLT-2+C×C+edge=0), Bucket 26 (subcube-alpha/triangle), and Bucket 27 (fixed-level 3-pt Terwilliger) to their exact combined d=4 measurement as assigned. Finite-d=4 only; does NOT escape Bucket 27's fixed-level asymptotic barrier theta_3(C_7^d)/vartheta^d >= 1 - (3/7)^d -> 1 (d=4 ratio climbed to 0.987547)."
+  }
+}

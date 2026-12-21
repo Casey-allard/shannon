@@ -1,13 +1,20 @@
-#!/usr/bin/env python3
-"""60-second executable gate for the 144-agent Theta(C7) tournament.
+#!/opt/homebrew/opt/python@3.15/bin/python3
+"""60-second executable gate (v8) for the 144-agent Theta(C7) tournament.
 
-This script runs a candidate evaluator, checks the formal Species 1 or Species 2
-gate inequalities, and writes a machine-readable result. Passing this gate means
-"eligible for adversarial verification"; it is not a proof of the candidate.
+Pins execution to /opt/homebrew/opt/python@3.15/bin/python3 (numpy, scipy,
+cvxpy, clarabel, scs), enforces Buckets 1-37 metadata attestation, expanded
+Species 2 lower bounds and co-homomorphism monotonicities (incl. K_2, Cbar9,
+C13, C9_sq, Petbar), AST anti-hardcoding screening, Species 1 C5@sqrt(5)
+null-separation + certification flags, and mandatory CLARABEL dual-eig /
+residual receipts for SDP evaluators.
+
+Passing this gate means "eligible for adversarial verification"; it is not a
+proof of the candidate.
 """
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 import math
 import os
@@ -18,24 +25,39 @@ from datetime import datetime, timezone
 from fractions import Fraction
 from pathlib import Path
 
-GATE_VERSION = "2026-12-20-v7"
+GATE_VERSION = "2026-12-20-v8"
+PINNED_PYTHON = Path("/opt/homebrew/opt/python@3.15/bin/python3")
 SQRT5 = math.sqrt(5.0)
+SQRT18 = math.sqrt(18.0)
+SQRT39 = math.sqrt(39.0)
 VARTHETA_C7 = 7.0 * math.cos(math.pi / 7.0) / (1.0 + math.cos(math.pi / 7.0))
 VARTHETA_C7_COMP = 7.0 / VARTHETA_C7
 THETA_LOWER_LEAN = 3.258840066218353
+
+ALPHA_K2 = 1.0
 ALPHA_C5_SQ = 5.0
 ALPHA_C7_SQ = 10.0
 ALPHA_C7_X_CBAR7 = 7.0
 ALPHA_P3 = 2.0
 ALPHA_C4 = 2.0
 ALPHA_P6 = 3.0
-ALPHA_C9 = 4.0
+ALPHA_C9 = SQRT18
+ALPHA_CBAR9 = 2.0
+ALPHA_C9_SQ = 18.0
+ALPHA_C13 = SQRT39
 ALPHA_PET = 4.0
-# A strict inequality must clear floating-point representation error. A rounded
-# value equal to vartheta to machine precision is not a separation.
+ALPHA_PETBAR = 2.0
+
+# A strict inequality must clear floating-point representation error.
 STRICT_MARGIN = 1e-9
 LOWER_BOUND_EPS = 1e-14
+DUAL_EIG_MIN = -1e-9
+EQ_RESIDUAL_MAX = 1e-8
+DUALITY_GAP_MAX = 1e-7
+MAX_BUCKET_ID = 37
+
 SPECIES2_KEYS = (
+    "K_2",
     "Kbar_2",
     "Kbar_3",
     "Kbar_4",
@@ -43,15 +65,25 @@ SPECIES2_KEYS = (
     "C4",
     "P6",
     "C9",
+    "Cbar9",
+    "C13",
     "Pet",
+    "Petbar",
     "C5",
     "C7",
     "Cbar7",
     "C5_sq",
     "C7_sq",
+    "C9_sq",
     "C7_x_Cbar7",
 )
 SPECIES1_DIMS = (4, 5, 6, 7)
+
+
+def _resolve_python() -> str:
+    if PINNED_PYTHON.is_file() and os.access(PINNED_PYTHON, os.X_OK):
+        return str(PINNED_PYTHON)
+    return sys.executable
 
 
 def _finite_number(x: object) -> bool:
@@ -82,14 +114,112 @@ def _failed(checks: list[dict]) -> list[str]:
     return [c["id"] for c in checks if not c["passed"]]
 
 
+def _is_const_expr(node: ast.AST, const_names: set[str]) -> bool:
+    if isinstance(node, ast.Constant):
+        return isinstance(node.value, (int, float, complex, bool, str, type(None)))
+    if isinstance(node, ast.Name):
+        return node.id in const_names
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub, ast.Not)):
+        return _is_const_expr(node.operand, const_names)
+    if isinstance(node, ast.BinOp) and isinstance(
+        node.op, (ast.Add, ast.Sub, ast.Mult, ast.Div, ast.FloorDiv, ast.Pow, ast.Mod)
+    ):
+        return _is_const_expr(node.left, const_names) and _is_const_expr(node.right, const_names)
+    if isinstance(node, ast.Call):
+        if (
+            isinstance(node.func, ast.Attribute)
+            and isinstance(node.func.value, ast.Name)
+            and node.func.value.id in {"math", "json"}
+            and node.func.attr in {"sqrt", "cos", "sin", "tan", "pi", "log", "log2", "exp", "loads", "dumps", "pow"}
+        ):
+            return all(_is_const_expr(a, const_names) for a in node.args) and all(
+                _is_const_expr(kw.value, const_names) for kw in node.keywords
+            )
+        if isinstance(node.func, ast.Name) and node.func.id in {"float", "int", "abs"}:
+            return all(_is_const_expr(a, const_names) for a in node.args)
+    return False
+
+
+def _ast_audit_script(script: Path, species: str | None) -> dict:
+    """Static AST screen detecting hardcoded constant tables and cvxpy/SDP usage."""
+    info: dict = {
+        "parsed": False,
+        "imports_cvxpy": False,
+        "hardcoded_dict_keys": 0,
+        "has_compute_construct": False,
+        "is_hardcoded": False,
+        "reason": "ok",
+    }
+    try:
+        source = script.read_text(encoding="utf-8")
+        tree = ast.parse(source, filename=str(script))
+    except Exception as exc:  # noqa: BLE001
+        info["reason"] = f"ast parse failed: {type(exc).__name__}: {exc}"
+        return info
+
+    info["parsed"] = True
+    const_names: set[str] = set()
+    compute_nodes = 0
+    species_key_set = set(SPECIES2_KEYS) if species == "species2" else {"d4", "d5", "d6", "d7", "4", "5", "6", "7", "d=4", "d=5", "d=6", "d=7"}
+
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                if alias.name == "cvxpy" or alias.name.startswith("cvxpy."):
+                    info["imports_cvxpy"] = True
+        elif isinstance(node, ast.ImportFrom):
+            mod = node.module or ""
+            if mod == "cvxpy" or mod.startswith("cvxpy."):
+                info["imports_cvxpy"] = True
+        elif isinstance(node, (ast.For, ast.AsyncFor, ast.While, ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)):
+            compute_nodes += 1
+        elif isinstance(node, ast.FunctionDef):
+            if any(
+                isinstance(sub, (ast.For, ast.While, ast.ListComp, ast.DictComp, ast.Subscript))
+                for sub in ast.walk(node)
+            ):
+                compute_nodes += 1
+
+    # Gather simple constant aliases (multiple passes handle chained aliases).
+    for _ in range(3):
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+                if _is_const_expr(node.value, const_names):
+                    const_names.add(node.targets[0].id)
+
+    info["has_compute_construct"] = compute_nodes > 0
+
+    max_hardcoded = 0
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Dict):
+            matched_const = 0
+            for k, val in zip(node.keys, node.values):
+                if isinstance(k, ast.Constant) and isinstance(k.value, str) and k.value in species_key_set:
+                    if _is_const_expr(val, const_names):
+                        matched_const += 1
+            if matched_const > max_hardcoded:
+                max_hardcoded = matched_const
+
+    info["hardcoded_dict_keys"] = max_hardcoded
+    threshold = 5 if species == "species2" else 4
+    if max_hardcoded >= threshold:
+        info["is_hardcoded"] = True
+        info["reason"] = f"literal dict maps {max_hardcoded} {species} keys directly to constant expressions (threshold={threshold})"
+    elif compute_nodes == 0:
+        info["is_hardcoded"] = True
+        info["reason"] = "evaluator contains zero computational constructs (no loops, comprehensions, or non-trivial functions)"
+    return info
+
+
 def _run_evaluator(script: Path, timeout: float) -> tuple[dict | None, dict]:
+    py_exe = _resolve_python()
     env = dict(os.environ)
     env["CUDA_VISIBLE_DEVICES"] = ""
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     started = time.monotonic()
     try:
         proc = subprocess.run(
-            [sys.executable, "-B", "-W", "error", str(script)],
+            [py_exe, "-B", "-W", "error", str(script)],
             cwd=str(script.parent),
             env=env,
             capture_output=True,
@@ -99,6 +229,7 @@ def _run_evaluator(script: Path, timeout: float) -> tuple[dict | None, dict]:
         )
         elapsed = time.monotonic() - started
         meta = {
+            "python_executable": py_exe,
             "exit_code": proc.returncode,
             "runtime_seconds": round(elapsed, 6),
             "timeout_seconds": timeout,
@@ -119,6 +250,7 @@ def _run_evaluator(script: Path, timeout: float) -> tuple[dict | None, dict]:
     except subprocess.TimeoutExpired as exc:
         elapsed = time.monotonic() - started
         return None, {
+            "python_executable": py_exe,
             "exit_code": None,
             "runtime_seconds": round(elapsed, 6),
             "timeout_seconds": timeout,
@@ -165,20 +297,20 @@ def _metadata_checks(manifest: dict, checks: list[dict]) -> None:
     )
     novelty = manifest.get("novelty")
     if not isinstance(novelty, dict):
-        _check(checks, "metadata.novelty", False, novelty, "object with Buckets 1-28 attestation")
+        _check(checks, "metadata.novelty", False, novelty, f"object with Buckets 1-{MAX_BUCKET_ID} attestation")
         return
     closest = novelty.get("closest_buckets")
     closest_ok = (
         isinstance(closest, list)
         and len(closest) > 0
-        and all(isinstance(x, int) and not isinstance(x, bool) and 1 <= x <= 28 for x in closest)
+        and all(isinstance(x, int) and not isinstance(x, bool) and 1 <= x <= MAX_BUCKET_ID for x in closest)
     )
     _check(
         checks,
         "metadata.closest_buckets",
         closest_ok,
         closest,
-        "non-empty list of Bucket IDs in 1..28",
+        f"non-empty list of Bucket IDs in 1..{MAX_BUCKET_ID}",
     )
     why = novelty.get("why_not_any_closed_bucket")
     _check(
@@ -203,6 +335,50 @@ def _metadata_checks(manifest: dict, checks: list[dict]) -> None:
     )
 
 
+def _check_solver_receipt(manifest: dict, out: dict, ast_info: dict, checks: list[dict]) -> None:
+    receipt = out.get("solver_receipt")
+    needs_receipt = bool(ast_info.get("imports_cvxpy")) or bool(manifest.get("uses_sdp")) or receipt is not None
+    if not needs_receipt:
+        return
+    if not isinstance(receipt, dict):
+        _check(
+            checks,
+            "solver.clarabel_certified_receipt",
+            False,
+            receipt,
+            "dict with solver='CLARABEL', status='optimal', min_dual_eig>=-1e-9, max_eq_residual<=1e-8, duality_gap<=1e-7",
+        )
+        return
+    solver_name = str(receipt.get("solver", "")).strip().upper()
+    status = str(receipt.get("status", "")).strip().lower()
+    min_eig = receipt.get("min_dual_eig")
+    eq_res = receipt.get("max_eq_residual")
+    gap = receipt.get("duality_gap")
+    ok = (
+        solver_name == "CLARABEL"
+        and status == "optimal"
+        and _finite_number(min_eig)
+        and float(min_eig) >= DUAL_EIG_MIN
+        and _finite_number(eq_res)
+        and 0.0 <= float(eq_res) <= EQ_RESIDUAL_MAX
+        and _finite_number(gap)
+        and 0.0 <= float(gap) <= DUALITY_GAP_MAX
+    )
+    _check(
+        checks,
+        "solver.clarabel_certified_receipt",
+        ok,
+        {
+            "solver": solver_name,
+            "status": status,
+            "min_dual_eig": min_eig,
+            "max_eq_residual": eq_res,
+            "duality_gap": gap,
+        },
+        f"solver='CLARABEL', status='optimal', min_dual_eig>={DUAL_EIG_MIN:g}, max_eq_residual<={EQ_RESIDUAL_MAX:g}, duality_gap<={DUALITY_GAP_MAX:g}",
+    )
+
+
 def _checks_species2(manifest: dict, out: dict, checks: list[dict]) -> None:
     sid = _normalise_species(out.get("species"))
     _check(checks, "output.species", sid == "species2", out.get("species"), "species2")
@@ -223,7 +399,7 @@ def _checks_species2(manifest: dict, out: dict, checks: list[dict]) -> None:
         "output.values_present",
         all(k in values for k in SPECIES2_KEYS),
         sorted(k for k in SPECIES2_KEYS if k not in values),
-        "all required species2 graph keys present",
+        "all required v8 species2 graph keys present",
     )
     if not all(k in values and _finite_number(values[k]) for k in SPECIES2_KEYS):
         _check(
@@ -239,61 +415,41 @@ def _checks_species2(manifest: dict, out: dict, checks: list[dict]) -> None:
 
     _check(
         checks,
-        "gate0.known_lower_bound.C5_sq",
-        v["C5_sq"] >= ALPHA_C5_SQ - LOWER_BOUND_EPS,
-        v["C5_sq"],
-        f">= alpha(C5^2) = {ALPHA_C5_SQ:g}",
-    )
-    _check(
-        checks,
         "gate0.known_lower_bound.C7",
         v["C7"] >= THETA_LOWER_LEAN - LOWER_BOUND_EPS,
         v["C7"],
         f">= certified Theta(C7) lower = {THETA_LOWER_LEAN:.16f}",
     )
-    _check(
-        checks,
-        "gate0.known_lower_bound.C7_sq",
-        v["C7_sq"] >= ALPHA_C7_SQ - LOWER_BOUND_EPS,
-        v["C7_sq"],
-        f">= alpha(C7^2) = {ALPHA_C7_SQ:g}",
-    )
-    _check(
-        checks,
-        "gate0.known_lower_bound.C7_x_Cbar7",
-        v["C7_x_Cbar7"] >= ALPHA_C7_X_CBAR7 - LOWER_BOUND_EPS,
-        v["C7_x_Cbar7"],
-        f">= alpha(C7 x Cbar7) lower = {ALPHA_C7_X_CBAR7:g}",
-    )
     for key, alpha_lb in (
+        ("K_2", ALPHA_K2),
+        ("C5_sq", ALPHA_C5_SQ),
+        ("C7_sq", ALPHA_C7_SQ),
+        ("C7_x_Cbar7", ALPHA_C7_X_CBAR7),
         ("P3", ALPHA_P3),
         ("C4", ALPHA_C4),
         ("P6", ALPHA_P6),
         ("C9", ALPHA_C9),
+        ("Cbar9", ALPHA_CBAR9),
+        ("C9_sq", ALPHA_C9_SQ),
+        ("C13", ALPHA_C13),
         ("Pet", ALPHA_PET),
+        ("Petbar", ALPHA_PETBAR),
     ):
         _check(
             checks,
             f"gate0.known_lower_bound.{key}",
             v[key] >= alpha_lb - LOWER_BOUND_EPS,
             v[key],
-            f">= alpha({key}) = {alpha_lb:g}",
+            f">= lower bound {alpha_lb:.16g}",
         )
-    _check(
-        checks,
-        "gate0.monotonicity.Cbar7_le_C5",
-        v["Cbar7"] <= v["C5"] + 1e-12,
-        {"Cbar7": v["Cbar7"], "C5": v["C5"]},
-        "Cbar7 <= C5 for a co-homomorphism-monotone spectral point",
-    )
-    _check(
-        checks,
-        "gate0.monotonicity.C5_le_C7",
-        v["C5"] <= v["C7"] + 1e-12,
-        {"C5": v["C5"], "C7": v["C7"]},
-        "C5 <= C7 for a co-homomorphism-monotone spectral point",
-    )
+
     for lower_key, upper_key in (
+        ("Cbar7", "C5"),
+        ("C5", "C7"),
+        ("K_2", "Cbar9"),
+        ("Cbar9", "Cbar7"),
+        ("C7", "C9"),
+        ("C7", "Pet"),
         ("P3", "Kbar_2"),
         ("C4", "Kbar_2"),
         ("P6", "Kbar_3"),
@@ -318,6 +474,7 @@ def _checks_species2(manifest: dict, out: dict, checks: list[dict]) -> None:
     products = (
         ("C5_sq", "C5", "C5"),
         ("C7_sq", "C7", "C7"),
+        ("C9_sq", "C9", "C9"),
         ("C7_x_Cbar7", "C7", "Cbar7"),
     )
     for lhs_key, a_key, b_key in products:
@@ -360,14 +517,19 @@ def _checks_species2(manifest: dict, out: dict, checks: list[dict]) -> None:
         },
         f"> vartheta(Cbar7) plus relative margin {STRICT_MARGIN:g}",
     )
-    prod = v["C7"] * v["Cbar7"]
-    _check(
-        checks,
-        "complement_duality.C7_Cbar7",
-        prod >= 7.0 - 1e-9,
-        {"product": prod, "deficit": 7.0 - prod},
-        ">= 7",
-    )
+    for a_key, b_key, target_n in (
+        ("C7", "Cbar7", 7.0),
+        ("C9", "Cbar9", 9.0),
+        ("Pet", "Petbar", 10.0),
+    ):
+        prod = v[a_key] * v[b_key]
+        _check(
+            checks,
+            f"complement_duality.{a_key}_{b_key}",
+            prod >= target_n - 1e-9,
+            {"product": prod, "deficit": target_n - prod},
+            f">= {target_n:g}",
+        )
 
 
 def _get_dim_value(values: dict, d: int) -> object:
@@ -448,10 +610,45 @@ def _checks_species1(manifest: dict, out: dict, checks: list[dict]) -> None:
             }
         )
 
+    # Gate v8: Species 1 C5@sqrt(5) null-separation and explicit certification flags.
+    c5_ctrl = out.get("c5_control")
+    c5_present = isinstance(c5_ctrl, dict) and all(_finite_number(_get_dim_value(c5_ctrl, d)) for d in SPECIES1_DIMS)
+    _check(
+        checks,
+        "species1.c5_control_present",
+        c5_present,
+        c5_ctrl,
+        "dict with finite C5@sqrt(5) control values at d=4,5,6,7",
+    )
+    if c5_present:
+        c5_vals = {f"d{d}": float(_get_dim_value(c5_ctrl, d)) for d in SPECIES1_DIMS}
+        _check(
+            checks,
+            "species1.c5_null_separation",
+            all(val <= STRICT_MARGIN for val in c5_vals.values()),
+            c5_vals,
+            f"all C5@sqrt(5) control margins <= {STRICT_MARGIN:g}",
+        )
+    _check(
+        checks,
+        "species1.certified_all_coords",
+        out.get("is_certified_all_coords") is True,
+        out.get("is_certified_all_coords"),
+        "explicit boolean true (certified over all 7^d coordinates, not empirical record codes)",
+    )
+    _check(
+        checks,
+        "species1.no_irrational_size_assumption",
+        out.get("assumes_irrational_integer_size") is False,
+        out.get("assumes_irrational_integer_size"),
+        "explicit boolean false (does not assume non-integer |I|=vartheta(C7)^d)",
+    )
 
-def evaluate(manifest_path: Path, timeout: float) -> dict:
+
+def evaluate(manifest_path: Path, timeout: float, *, skip_ast_check: bool = False) -> dict:
     result: dict = {
         "gate_version": GATE_VERSION,
+        "python_executable": _resolve_python(),
         "manifest": str(manifest_path),
         "evaluated_at_utc": datetime.now(timezone.utc).isoformat(),
         "timeout_seconds": timeout,
@@ -507,6 +704,18 @@ def evaluate(manifest_path: Path, timeout: float) -> dict:
     if not script.is_file():
         result["failed_checks"] = _failed(checks)
         return result
+
+    ast_info = _ast_audit_script(script, result["species"])
+    result["ast_audit"] = ast_info
+    if not skip_ast_check:
+        _check(
+            checks,
+            "code_audit.not_hardcoded_table",
+            ast_info["parsed"] and not ast_info["is_hardcoded"],
+            ast_info["reason"],
+            "computed evaluator (no hardcoded constant lookup table or zero-compute script)",
+        )
+
     out, run_meta = _run_evaluator(script, timeout)
     result["run"] = run_meta
     _check(
@@ -528,6 +737,7 @@ def evaluate(manifest_path: Path, timeout: float) -> dict:
         result["failed_checks"] = _failed(checks)
         return result
     result["raw_output"] = out
+    _check_solver_receipt(manifest, out, ast_info, checks)
     if result["species"] == "species2":
         _checks_species2(manifest, out, checks)
     elif result["species"] == "species1":
@@ -547,7 +757,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.selftest:
         test_script = Path(__file__).resolve().with_name("test_verify_candidate.py")
-        return subprocess.run([sys.executable, "-B", "-W", "error", str(test_script)], check=False).returncode
+        return subprocess.run([_resolve_python(), "-B", "-W", "error", str(test_script)], check=False).returncode
 
     if not args.manifest:
         parser.error("--manifest is required unless --selftest is used")
@@ -560,6 +770,7 @@ def main(argv: list[str] | None = None) -> int:
     except Exception as exc:  # noqa: BLE001 - always produce a gate record
         result = {
             "gate_version": GATE_VERSION,
+            "python_executable": _resolve_python(),
             "manifest": str(manifest_path),
             "passed": False,
             "error": f"{type(exc).__name__}: {exc}",

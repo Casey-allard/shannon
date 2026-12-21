@@ -1,0 +1,23 @@
+{
+  "agent": "r2_p3_w22",
+  "pod": "pod3_globald",
+  "subteam": "decimal_interval_certifier",
+  "claim": "Built a standalone stdlib-only (decimal + fractions, zero numpy/scipy) 140-digit directed-rounding interval-arithmetic verifier (ROUND_FLOOR/ROUND_CEILING over {+,-,*,/,sqrt} plus proved Taylor/artanh remainder bounds < 10^-136 for exp/ln and IVT bracketing of rho = 2 cos(pi/7) in Z[rho]) certifying every Donsker-Varadhan bound from p3_w23 to 134-135 exact decimal digits (far above the 100-digit requirement). Auditing p3_w23's exact published float64 lambda_raw (via exact Fraction) eliminates its float64-only gap: p3_w23 overclaimed by +1.230956e-15 at d=4 and +4.194918e-16 at d=7, and underclaimed by -6.213599e-16 at d=5 and -1.129352e-15 at d=6. Refined 110-digit exact terminating Decimal multipliers certify C_7@vartheta B>=1 bounds d4=0.0475434595253251265221..., d5=0.0407116624337670703585..., d6=0.0320926651835933554567..., d7=0.0239467080770086295286... (width <= 7.258e-135, primal-dual gap <= 3.332e-110, 1.409282x/2.815806x/5.179245x/9.017441x above (3/7)^d), plus d=2,3,8,9,10,12, C_5@sqrt(5) controls (d4..d7 = 0.015421..0.005916, strictly positive), and 13 exact integer-M full-band bounds on Z_q^d\\{0} with zero irrational-size assumption (incl. d6 M=1118: 0.06956391635177890760..., d7 M=3686: 0.04631799980681676414..., d8 M=12143: 0.03056951099560660157..., and floor(vartheta^d) = 121, 401, 1333, 4424). Does NOT prove Theta(C_7) < vartheta(C_7).",
+  "status": "computer-assisted (exact arithmetic)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": [
+    "script.py"
+  ],
+  "outputs": [
+    "output.json"
+  ],
+  "files": [
+    "README.md"
+  ],
+  "falsifier": "Re-run `CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error script.py` and verify (a) any certified interval [dv_lo_exact, dv_hi_exact] fails to contain the true -log((1/|band|) * sum_{chi in band} exp(lambda . (e(chi) - ebar))) for the exact terminating Decimal lambda_raw_exact_dec in output.json, (b) any Z[rho] vanishing identity sum_{r=0}^d rho^{d-r} e_r(chi) = (0,0,0) fails, or (c) any certified width exceeds 1e-100.",
+  "closed_bucket_check": {
+    "closest_buckets": [3, 7, 9, 21, 25],
+    "why_not_closed": "This submission is an exact-arithmetic verification tool (not a new Theta(C_7) upper-bound candidate) that eliminates the float64-only gap in Round-1 p3_w23. It inherits p3_w23's exact honest Bucket 25 disclosure: e_1..e_d are the Fourier duals of S_d-averaged degree-2 edge-zero equalities, C_5@sqrt(5) is certified strictly positive (0.015421..0.005916 at d=4..7, failing Gate v8's 1e-9 null-separation check), and q* stays well below the pointwise Fourier cap (0.0298..0.0032). It does NOT claim to break Buckets 1-37 or to prove Theta(C_7) < vartheta(C_7)."
+  }
+}

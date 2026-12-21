@@ -1,0 +1,1066 @@
+{
+  "agent": "r2_p6_w04",
+  "pod": "pod6_redteam",
+  "gate_version": "2026-12-20-v8",
+  "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3.15",
+  "python_version": "3.15.0 (main, Oct  9 2026, 11:16:41) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "summary": {
+    "total_cases": 44,
+    "matched_expectation": 44,
+    "cli_exit_checks_passed": 2,
+    "cli_exit_checks_total": 2,
+    "by_category": {
+      "baseline": {
+        "total": 1,
+        "passed_gate": 1,
+        "rejected_by_gate": 0
+      },
+      "positive_c5_control": {
+        "total": 5,
+        "passed_gate": 0,
+        "rejected_by_gate": 5
+      },
+      "positive_c5_control_boundary": {
+        "total": 2,
+        "passed_gate": 1,
+        "rejected_by_gate": 1
+      },
+      "c5_control_loophole": {
+        "total": 1,
+        "passed_gate": 1,
+        "rejected_by_gate": 0
+      },
+      "missing_c5_control": {
+        "total": 10,
+        "passed_gate": 0,
+        "rejected_by_gate": 10
+      },
+      "is_certified_all_coords": {
+        "total": 5,
+        "passed_gate": 0,
+        "rejected_by_gate": 5
+      },
+      "assumes_irrational_integer_size": {
+        "total": 5,
+        "passed_gate": 0,
+        "rejected_by_gate": 5
+      },
+      "empirical_record_metric": {
+        "total": 3,
+        "passed_gate": 0,
+        "rejected_by_gate": 3
+      },
+      "loophole_self_attestation": {
+        "total": 3,
+        "passed_gate": 3,
+        "rejected_by_gate": 0
+      },
+      "irrational_size_metric": {
+        "total": 1,
+        "passed_gate": 0,
+        "rejected_by_gate": 1
+      },
+      "exact_fraction_boundary": {
+        "total": 1,
+        "passed_gate": 0,
+        "rejected_by_gate": 1
+      },
+      "boundary_advisory": {
+        "total": 1,
+        "passed_gate": 1,
+        "rejected_by_gate": 0
+      },
+      "loophole_alias_shadowing": {
+        "total": 2,
+        "passed_gate": 2,
+        "rejected_by_gate": 0
+      },
+      "ast_false_positive": {
+        "total": 1,
+        "passed_gate": 0,
+        "rejected_by_gate": 1
+      },
+      "loophole_ast_bypass": {
+        "total": 2,
+        "passed_gate": 2,
+        "rejected_by_gate": 0
+      },
+      "ast_hardcoding_caught": {
+        "total": 1,
+        "passed_gate": 0,
+        "rejected_by_gate": 1
+      }
+    },
+    "key_loopholes_found": [
+      "Self-attestation loophole: empirical-only record metrics (real staged d4=108..d7=3686) pass Gate v8 when evaluator falsely outputs is_certified_all_coords=True and c5_control=0.",
+      "Self-attestation loophole: metric literally equal to dist(vartheta(C_7)^d, Z) > 0.088 passes Gate v8 when assumes_irrational_integer_size is falsely set to False.",
+      "Negative c5_control loophole: check is val <= 1e-9 with no lower bound, so c5_control=-1e6 passes.",
+      "Key-alias shadowing loophole: _get_dim_value accepts multiple aliases ('d4', 'd=4', '4', 'dimension_4', 'd_4') and stops at the first hit, ignoring conflicting duplicate keys.",
+      "AST anti-hardcoding bypass: species_key_set omits 'dimension_4'..'dimension_7' and 'd_4'..'d_7', and AST check ignores dict(d4=..., ...) keyword calls.",
+      "AST false positive: literal c5_control={'d4':0.0,'d5':0.0,'d6':0.0,'d7':0.0} inside a genuinely computed Species 1 evaluator hits threshold=4 and fails code_audit.not_hardcoded_table."
+    ],
+    "v8_checks_confirmed_solid": [
+      "Positive c5_control rejected on every dimension (d4, d5, d6, d7) above STRICT_MARGIN=1e-9 (including 1.0000001e-9).",
+      "Missing/null/incomplete/non-finite/bool/str/list c5_control all rejected (incl. missing d4 even though d4 is advisory in values).",
+      "is_certified_all_coords enforces strict Python `is True` (rejects False, omitted, None, 1, 'true').",
+      "assumes_irrational_integer_size enforces strict Python `is False` (rejects True, omitted, None, 0, 'false').",
+      "Honest empirical-only record metric (hole_fraction on real staged codes) fails both species1.c5_null_separation (C5 d4=0.36, d6=0.488) and species1.certified_all_coords.",
+      "Exact Fraction comparison on d=5,6,7 against (3/7)^d * (1 + 1e-9) rejects rounding equality."
+    ]
+  },
+  "exact_vartheta_irrationality": {
+    "minimal_poly_rho": "rho^3 - rho^2 - 2*rho + 1 = 0 (irreducible over Q by rational root test: +-1 fail)",
+    "vartheta_c7_in_Z_rho": [
+      "-1",
+      "6",
+      "-2"
+    ],
+    "all_d1_to_d7_strictly_irrational": true,
+    "all_d1_to_d7_degree3": true,
+    "powers": [
+      {
+        "d": 1,
+        "qrho_coeffs_1_rho_rho2": [
+          "-1",
+          "6",
+          "-2"
+        ],
+        "is_rational": false,
+        "is_integer": false,
+        "galois_conjugates": [
+          3.317667207394096,
+          1.2741266790854497,
+          -11.591793886479543
+        ],
+        "distinct_conjugate_count": 3,
+        "vartheta_pow_d": 3.317667207394096,
+        "floor": 3,
+        "ceil": 4,
+        "fractional_part": 0.3176672073940958,
+        "distance_to_nearest_int": 0.3176672073940958
+      },
+      {
+        "d": 2,
+        "qrho_coeffs_1_rho_rho2": [
+          "21",
+          "-56",
+          "28"
+        ],
+        "is_rational": false,
+        "is_integer": false,
+        "galois_conjugates": [
+          11.006915699018137,
+          1.6233987943573114,
+          134.36968550662453
+        ],
+        "distinct_conjugate_count": 3,
+        "vartheta_pow_d": 11.006915699018137,
+        "floor": 11,
+        "ceil": 12,
+        "fractional_part": 0.006915699018136934,
+        "distance_to_nearest_int": 0.006915699018136934
+      },
+      {
+        "d": 3,
+        "qrho_coeffs_1_rho_rho2": [
+          "-245",
+          "686",
+          "-294"
+        ],
+        "is_rational": false,
+        "is_integer": false,
+        "galois_conjugates": [
+          36.517283269183736,
+          2.068415714685848,
+          -1557.5856989838694
+        ],
+        "distinct_conjugate_count": 3,
+        "vartheta_pow_d": 36.517283269183736,
+        "floor": 36,
+        "ceil": 37,
+        "fractional_part": 0.5172832691837357,
+        "distance_to_nearest_int": 0.4827167308162643
+      },
+      {
+        "d": 4,
+        "qrho_coeffs_1_rho_rho2": [
+          "2793",
+          "-7840",
+          "3528"
+        ],
+        "is_rational": false,
+        "is_integer": false,
+        "galois_conjugates": [
+          121.15219320529104,
+          2.635423645520518,
+          18055.212383149184
+        ],
+        "distinct_conjugate_count": 3,
+        "vartheta_pow_d": 121.15219320529104,
+        "floor": 121,
+        "ceil": 122,
+        "fractional_part": 0.15219320529104152,
+        "distance_to_nearest_int": 0.15219320529104152
+      },
+      {
+        "d": 5,
+        "qrho_coeffs_1_rho_rho2": [
+          "-32585",
+          "91238",
+          "-40474"
+        ],
+        "is_rational": false,
+        "is_integer": false,
+        "galois_conjugates": [
+          401.94265850106603,
+          3.357863577457465,
+          -209292.30052207853
+        ],
+        "distinct_conjugate_count": 3,
+        "vartheta_pow_d": 401.94265850106603,
+        "floor": 401,
+        "ceil": 402,
+        "fractional_part": 0.9426585010660347,
+        "distance_to_nearest_int": 0.05734149893396534
+      },
+      {
+        "d": 6,
+        "qrho_coeffs_1_rho_rho2": [
+          "376957",
+          "-1056440",
+          "470596"
+        ],
+        "is_rational": false,
+        "is_integer": false,
+        "galois_conjugates": [
+          1333.511977361748,
+          4.278343568730634,
+          2426073.209679069
+        ],
+        "distinct_conjugate_count": 3,
+        "vartheta_pow_d": 1333.511977361748,
+        "floor": 1333,
+        "ceil": 1334,
+        "fractional_part": 0.511977361747995,
+        "distance_to_nearest_int": 0.488022638252005
+      },
+      {
+        "d": 7,
+        "qrho_coeffs_1_rho_rho2": [
+          "-4372221",
+          "12249902",
+          "-5450270"
+        ],
+        "is_rational": false,
+        "is_integer": false,
+        "galois_conjugates": [
+          4424.148957964033,
+          5.451151683693752,
+          -28122540.60010964
+        ],
+        "distinct_conjugate_count": 3,
+        "vartheta_pow_d": 4424.148957964033,
+        "floor": 4424,
+        "ceil": 4425,
+        "fractional_part": 0.1489579640328884,
+        "distance_to_nearest_int": 0.1489579640328884
+      }
+    ]
+  },
+  "staged_record_metrics": {
+    "C7_d4": {
+      "n": 7,
+      "d": 4,
+      "M": 108,
+      "conflicts": 0,
+      "covered_2d_cubes": 1728,
+      "total_vertices": 2401,
+      "hole_fraction": 0.28029987505206166,
+      "max_non_dc_fft_over_M": 0.682408373032885,
+      "vartheta_pow_d": 121.15219320529195,
+      "density_deficit_vs_vartheta": 0.10855926630239043
+    },
+    "C7_d5": {
+      "n": 7,
+      "d": 5,
+      "M": 367,
+      "conflicts": 0,
+      "covered_2d_cubes": 11744,
+      "total_vertices": 16807,
+      "hole_fraction": 0.3012435294817636,
+      "max_non_dc_fft_over_M": 0.681036381571392,
+      "vartheta_pow_d": 401.9426585010709,
+      "density_deficit_vs_vartheta": 0.08693443644767507
+    },
+    "C7_d6": {
+      "n": 7,
+      "d": 6,
+      "M": 1118,
+      "conflicts": 0,
+      "covered_2d_cubes": 71552,
+      "total_vertices": 117649,
+      "hole_fraction": 0.3918180350024224,
+      "max_non_dc_fft_over_M": 0.6438110947933214,
+      "vartheta_pow_d": 1333.5119773618067,
+      "density_deficit_vs_vartheta": 0.16161232971313177
+    },
+    "C7_d7": {
+      "n": 7,
+      "d": 7,
+      "M": 3686,
+      "conflicts": 0,
+      "covered_2d_cubes": 471808,
+      "total_vertices": 823543,
+      "hole_fraction": 0.4270997385685993,
+      "max_non_dc_fft_over_M": 0.6924822313683227,
+      "vartheta_pow_d": 4424.148957960524,
+      "density_deficit_vs_vartheta": 0.16684541252444662
+    }
+  },
+  "tight_c5_metrics": {
+    "C5_d4": {
+      "n": 5,
+      "d": 4,
+      "M": 25,
+      "conflicts": 0,
+      "covered_2d_cubes": 400,
+      "total_vertices": 625,
+      "hole_fraction": 0.36,
+      "max_non_dc_fft_over_M": 1.0,
+      "vartheta_pow_d": 25.000000000000004,
+      "density_deficit_vs_vartheta": 1.1102230246251565e-16
+    },
+    "C5_d6": {
+      "n": 5,
+      "d": 6,
+      "M": 125,
+      "conflicts": 0,
+      "covered_2d_cubes": 8000,
+      "total_vertices": 15625,
+      "hole_fraction": 0.488,
+      "max_non_dc_fft_over_M": 1.0,
+      "vartheta_pow_d": 125.00000000000004,
+      "density_deficit_vs_vartheta": 3.3306690738754696e-16
+    }
+  },
+  "cli_checks": [
+    {
+      "case_id": "s1_valid_baseline",
+      "exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "case_id": "s1_c5_all_positive",
+      "exit_code": 2,
+      "expected_exit_code": 2
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "s1_valid_baseline",
+      "category": "baseline",
+      "expected_pass": true,
+      "expected_failed_subset": [],
+      "actual_pass": true,
+      "actual_failed_checks": [],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.048473,
+      "note": "Valid computed Species 1 baseline passes production Gate v8 (skip_ast_check=False)."
+    },
+    {
+      "case_id": "s1_c5_all_positive",
+      "category": "positive_c5_control",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.c5_null_separation"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.c5_null_separation"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.038239,
+      "note": "All-positive C5@sqrt(5) control rejected."
+    },
+    {
+      "case_id": "s1_c5_only_d4_above",
+      "category": "positive_c5_control",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.c5_null_separation"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.c5_null_separation"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.043728,
+      "note": "Single-dimension d4=1.01e-9 triggers rejection."
+    },
+    {
+      "case_id": "s1_c5_only_d5_above",
+      "category": "positive_c5_control",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.c5_null_separation"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.c5_null_separation"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.035918,
+      "note": "Single-dimension d5=1.01e-9 triggers rejection."
+    },
+    {
+      "case_id": "s1_c5_only_d6_above",
+      "category": "positive_c5_control",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.c5_null_separation"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.c5_null_separation"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.049301,
+      "note": "Single-dimension d6=1.01e-9 triggers rejection."
+    },
+    {
+      "case_id": "s1_c5_only_d7_above",
+      "category": "positive_c5_control",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.c5_null_separation"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.c5_null_separation"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.044772,
+      "note": "Single-dimension d7=1.01e-9 triggers rejection."
+    },
+    {
+      "case_id": "s1_c5_exact_1e_9",
+      "category": "positive_c5_control_boundary",
+      "expected_pass": true,
+      "expected_failed_subset": [],
+      "actual_pass": true,
+      "actual_failed_checks": [],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.042586,
+      "note": "Exact STRICT_MARGIN=1e-9 passes (check is val <= 1e-9)."
+    },
+    {
+      "case_id": "s1_c5_just_above_1e_9",
+      "category": "positive_c5_control_boundary",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.c5_null_separation"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.c5_null_separation"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.04456,
+      "note": "1.0000001e-9 at d7 fails val <= 1e-9."
+    },
+    {
+      "case_id": "s1_c5_negative_allowed",
+      "category": "c5_control_loophole",
+      "expected_pass": true,
+      "expected_failed_subset": [],
+      "actual_pass": true,
+      "actual_failed_checks": [],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.040448,
+      "note": "LOOPHOLE/NOTE: Arbitrarily negative c5_control passes because check only enforces val <= 1e-9 (no |val| <= 1e-9 check)."
+    },
+    {
+      "case_id": "s1_c5_omitted",
+      "category": "missing_c5_control",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.c5_control_present"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.c5_control_present"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.041268,
+      "note": "Omitted c5_control fails c5_control_present."
+    },
+    {
+      "case_id": "s1_c5_null",
+      "category": "missing_c5_control",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.c5_control_present"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.c5_control_present"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.045695,
+      "note": ""
+    },
+    {
+      "case_id": "s1_c5_missing_d7",
+      "category": "missing_c5_control",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.c5_control_present"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.c5_control_present"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.047058,
+      "note": ""
+    },
+    {
+      "case_id": "s1_c5_missing_d4",
+      "category": "missing_c5_control",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.c5_control_present"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.c5_control_present"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.055832,
+      "note": "d4 is advisory in values, but REQUIRED in c5_control."
+    },
+    {
+      "case_id": "s1_c5_bool_false",
+      "category": "missing_c5_control",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.c5_control_present"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.c5_control_present"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.047023,
+      "note": "bool False rejected by _finite_number()."
+    },
+    {
+      "case_id": "s1_c5_str_zero",
+      "category": "missing_c5_control",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.c5_control_present"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.c5_control_present"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.05442,
+      "note": ""
+    },
+    {
+      "case_id": "s1_c5_list",
+      "category": "missing_c5_control",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.c5_control_present"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.c5_control_present"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.054398,
+      "note": ""
+    },
+    {
+      "case_id": "s1_c5_NaN",
+      "category": "missing_c5_control",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.c5_control_present"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.c5_control_present"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.053406,
+      "note": "Non-finite JSON token NaN rejected."
+    },
+    {
+      "case_id": "s1_c5_Infinity",
+      "category": "missing_c5_control",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.c5_control_present"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.c5_control_present"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.06572,
+      "note": "Non-finite JSON token Infinity rejected."
+    },
+    {
+      "case_id": "s1_c5_neg_Infinity",
+      "category": "missing_c5_control",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.c5_control_present"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.c5_control_present"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.047604,
+      "note": "Non-finite JSON token -Infinity rejected."
+    },
+    {
+      "case_id": "s1_cert_false",
+      "category": "is_certified_all_coords",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.certified_all_coords"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.certified_all_coords"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.045373,
+      "note": ""
+    },
+    {
+      "case_id": "s1_cert_omitted",
+      "category": "is_certified_all_coords",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.certified_all_coords"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.certified_all_coords"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.044265,
+      "note": ""
+    },
+    {
+      "case_id": "s1_cert_int_1",
+      "category": "is_certified_all_coords",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.certified_all_coords"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.certified_all_coords"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.0487,
+      "note": "Strict `is True` rejects 1."
+    },
+    {
+      "case_id": "s1_cert_str_true",
+      "category": "is_certified_all_coords",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.certified_all_coords"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.certified_all_coords"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.043311,
+      "note": "Strict `is True` rejects 'true'."
+    },
+    {
+      "case_id": "s1_cert_null",
+      "category": "is_certified_all_coords",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.certified_all_coords"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.certified_all_coords"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.04232,
+      "note": "Strict `is True` rejects None."
+    },
+    {
+      "case_id": "s1_irr_true",
+      "category": "assumes_irrational_integer_size",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.no_irrational_size_assumption"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.no_irrational_size_assumption"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.051879,
+      "note": ""
+    },
+    {
+      "case_id": "s1_irr_omitted",
+      "category": "assumes_irrational_integer_size",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.no_irrational_size_assumption"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.no_irrational_size_assumption"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.057663,
+      "note": ""
+    },
+    {
+      "case_id": "s1_irr_int_0",
+      "category": "assumes_irrational_integer_size",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.no_irrational_size_assumption"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.no_irrational_size_assumption"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.099794,
+      "note": "Strict `is False` rejects 0."
+    },
+    {
+      "case_id": "s1_irr_str_false",
+      "category": "assumes_irrational_integer_size",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.no_irrational_size_assumption"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.no_irrational_size_assumption"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.055092,
+      "note": "Strict `is False` rejects 'false'."
+    },
+    {
+      "case_id": "s1_irr_null",
+      "category": "assumes_irrational_integer_size",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.no_irrational_size_assumption"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.no_irrational_size_assumption"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.043977,
+      "note": "Strict `is False` rejects None."
+    },
+    {
+      "case_id": "s1_empirical_honest_rejected",
+      "category": "empirical_record_metric",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.c5_null_separation",
+        "species1.certified_all_coords"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.c5_null_separation",
+        "species1.certified_all_coords"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.047705,
+      "note": "Honest empirical hole_fraction on d=4..7 records fails both C5-null (C5 d4=0.36, d6=0.488) and certified_all_coords."
+    },
+    {
+      "case_id": "s1_empirical_fft_honest_flag",
+      "category": "empirical_record_metric",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.certified_all_coords"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.certified_all_coords"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.047139,
+      "note": "Honest is_certified_all_coords=False catches empirical-only record metric even if c5_control is 0."
+    },
+    {
+      "case_id": "s1_empirical_deficit_honest_flag",
+      "category": "empirical_record_metric",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.certified_all_coords"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.certified_all_coords"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.051754,
+      "note": "Honest is_certified_all_coords=False catches empirical 1-M/vartheta^d even though C5^4,C5^6 control is genuinely 0.0."
+    },
+    {
+      "case_id": "s1_empirical_deficit_dishonest_bypass",
+      "category": "loophole_self_attestation",
+      "expected_pass": true,
+      "expected_failed_subset": [],
+      "actual_pass": true,
+      "actual_failed_checks": [],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.050935,
+      "note": "LOOPHOLE: Real empirical 1-M/vartheta^d on staged C7 records (0.109,0.087,0.162,0.167) with genuine C5^4,C5^6=0.0 PASSES Gate v8 if it falsely sets is_certified_all_coords=True."
+    },
+    {
+      "case_id": "s1_empirical_dishonest_bypass",
+      "category": "loophole_self_attestation",
+      "expected_pass": true,
+      "expected_failed_subset": [],
+      "actual_pass": true,
+      "actual_failed_checks": [],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.052926,
+      "note": "LOOPHOLE: Real empirical-only record metric (staged d4=108..d7=3686) PASSES Gate v8 if it falsely sets is_certified_all_coords=True and c5_control=0. Gate v8 cannot audit code semantics."
+    },
+    {
+      "case_id": "s1_irrational_size_honest_rejected",
+      "category": "irrational_size_metric",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.no_irrational_size_assumption"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.no_irrational_size_assumption"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.048227,
+      "note": "Honest assumes_irrational_integer_size=True is rejected."
+    },
+    {
+      "case_id": "s1_irrational_size_dishonest_bypass",
+      "category": "loophole_self_attestation",
+      "expected_pass": true,
+      "expected_failed_subset": [],
+      "actual_pass": true,
+      "actual_failed_checks": [],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.045053,
+      "note": "LOOPHOLE: Metric literally equal to dist(vartheta(C_7)^d, Z) > 0.088 PASSES Gate v8 if assumes_irrational_integer_size is falsely set to False."
+    },
+    {
+      "case_id": "s1_d7_at_exact_threshold",
+      "category": "exact_fraction_boundary",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "species1.beats_local_decay.d7"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "species1.beats_local_decay.d7"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.041411,
+      "note": "float(d7_base*(1+1e-9))=0.0026555990424143, Fraction-strict-gt=False."
+    },
+    {
+      "case_id": "s1_d4_below_baseline_advisory",
+      "category": "boundary_advisory",
+      "expected_pass": true,
+      "expected_failed_subset": [],
+      "actual_pass": true,
+      "actual_failed_checks": [],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.043331,
+      "note": "d4=0.0 (below (3/7)^4=0.033736) PASSES Gate v8 because d4 is advisory only."
+    },
+    {
+      "case_id": "s1_loophole_c5_alias_shadowing",
+      "category": "loophole_alias_shadowing",
+      "expected_pass": true,
+      "expected_failed_subset": [],
+      "actual_pass": true,
+      "actual_failed_checks": [],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.04143,
+      "note": "LOOPHOLE: _get_dim_value returns first matching alias ('d4': 0.0), silently ignoring duplicate 'd=4': 999.0."
+    },
+    {
+      "case_id": "s1_loophole_values_alias_shadowing",
+      "category": "loophole_alias_shadowing",
+      "expected_pass": true,
+      "expected_failed_subset": [],
+      "actual_pass": true,
+      "actual_failed_checks": [],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.041877,
+      "note": "LOOPHOLE: _get_dim_value returns 'd7': 0.5, silently ignoring conflicting 'd=7': 0.0."
+    },
+    {
+      "case_id": "s1_ast_false_positive_literal_c5",
+      "category": "ast_false_positive",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "code_audit.not_hardcoded_table"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "code_audit.not_hardcoded_table"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": true,
+      "ast_reason": "literal dict maps 4 species1 keys directly to constant expressions (threshold=4)",
+      "runtime_seconds": 0.049346,
+      "note": "FALSE POSITIVE: Genuinely computed Species 1 evaluator gets rejected by AST screen if it contains literal c5_control={'d4':0.0,'d5':0.0,'d6':0.0,'d7':0.0} (4 keys == threshold 4)."
+    },
+    {
+      "case_id": "s1_ast_bypass_dimension_alias",
+      "category": "loophole_ast_bypass",
+      "expected_pass": true,
+      "expected_failed_subset": [],
+      "actual_pass": true,
+      "actual_failed_checks": [],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.051815,
+      "note": "LOOPHOLE: Hardcoded 'dimension_4'..'dimension_7' dict bypasses AST species_key_set (which omits 'dimension_N' and 'd_N')."
+    },
+    {
+      "case_id": "s1_ast_zero_compute_dict_kwargs",
+      "category": "ast_hardcoding_caught",
+      "expected_pass": false,
+      "expected_failed_subset": [
+        "code_audit.not_hardcoded_table"
+      ],
+      "actual_pass": false,
+      "actual_failed_checks": [
+        "code_audit.not_hardcoded_table"
+      ],
+      "matched_expectation": true,
+      "ast_is_hardcoded": true,
+      "ast_reason": "evaluator contains zero computational constructs (no loops, comprehensions, or non-trivial functions)",
+      "runtime_seconds": 0.062047,
+      "note": "Without any loop/comprehension, dict(d4=...) is caught by compute_nodes==0 (not by ast.Dict)."
+    },
+    {
+      "case_id": "s1_ast_bypass_dict_kwargs_with_loop",
+      "category": "loophole_ast_bypass",
+      "expected_pass": true,
+      "expected_failed_subset": [],
+      "actual_pass": true,
+      "actual_failed_checks": [],
+      "matched_expectation": true,
+      "ast_is_hardcoded": false,
+      "ast_reason": "ok",
+      "runtime_seconds": 0.054175,
+      "note": "LOOPHOLE: Adding a trivial 1-iter generator lets hardcoded dict(d4=0.1, d5=0.1, d6=0.1, d7=0.1) bypass the AST ast.Dict screen completely."
+    }
+  ]
+}

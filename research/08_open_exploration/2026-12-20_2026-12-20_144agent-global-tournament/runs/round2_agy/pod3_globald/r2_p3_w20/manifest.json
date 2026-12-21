@@ -1,0 +1,22 @@
+{
+  "candidate_id": "R2-P3-W20-INT-M-EDGE-SHELL-GIBBS-KL",
+  "species": "species1",
+  "claim": "Repairs p3_w23's irrational-|I| flaw by certifying the exact full-band Donsker-Varadhan edge-shell Gibbs KL lower bound on ALL q^d - 1 non-DC characters for LITERAL integer M = floor(vartheta(C_7)^d) in {121,401,1333,4424} (Lovasz-excess D_exc_LB = 0.047658, 0.040749, 0.032120, 0.023952 nats; conditional B>=1 D_cond_b1_LB = 0.047392, 0.040477, 0.032061, 0.023945 nats) AND certifying exact infeasibility (kbar < 0, D_KL >= +inf via Lovasz dual ray) for M = ceil(vartheta(C_7)^d) in {122,402,1334,4425} in 100-digit directed-rounding interval arithmetic. Honest Gate v8 result: C_5 at floor(sqrt(5)^d) = {25,55,125,279} remains strictly positive (0.015421, 0.011534, 0.008650, 0.005888 >> 1e-9), so this fails species1.c5_null_separation and does NOT prove Theta(C_7) < vartheta(C_7).",
+  "definitions": "For any 0-1 independent set I in C_q^{boxplus d} of literal integer size M in {1..q^d-1}, let q(chi) = |p_hat(chi)|^2 / (q^d/M - 1) on Z_q^d \\ {0}. Exact independence forces E_q[e_r] = -C(d,r)2^r/(q^d/M - 1) for r=1..d, and K_hat_d(chi) = 1 + sum_{r=1}^d e_Lov^r e_r(chi) automatically forces E_q[K_hat_d] = kbar(q,d,M) = (q^d/M - (q/vartheta(C_q))^d)/(q^d/M - 1). For M = ceil(vartheta^d), kbar < 0 certifies infeasibility (+inf). For M = floor(vartheta^d), kbar > 0 allows B_0-leakage bounded by Markov sandwich s_0 in [kbar/k_max_B0, kbar/k_min_B0]; D_exc_LB = D_full_LB - D_lov_UB subtracts the exact 1-constraint Lovasz-only KL baseline D_lov, and D_cond_b1_LB certifies D_KL(q_{B>=1} || u_{B>=1}) using explicit (lambda, alpha, mu). All certificates are verified in 100-digit Decimal directed-rounding interval arithmetic with exact integer orbit counts.",
+  "metric_name": "integer_m_lovasz_excess_gibbs_kl_nats",
+  "direction": "higher_is_better",
+  "script": "evaluate.py",
+  "source": {
+    "pod": "pod3_globald",
+    "agent": "r2_p3_w20"
+  },
+  "novelty": {
+    "closest_buckets": [3, 7, 9, 21, 25, 35],
+    "why_not_any_closed_bucket": "Repairs p3_w23's irrational-|I| assumption (which assumed M = vartheta(C_7)^d and supp(q) subseteq B>=1) by working strictly on literal integer M = floor(vartheta^d) and M = ceil(vartheta^d) over ALL q^d - 1 non-DC characters with exact 100-digit interval arithmetic and explicit B_0-leakage Markov sandwich. Differs from Bucket 3 (Lovasz) by subtracting D_lov explicitly; differs from Bucket 7 by using exact signed-cosine Parseval spectra; differs from Bucket 9/21 by solving the joint multi-parameter Donsker-Varadhan I-projection over all e_1..e_d; differs from Bucket 35 by avoiding diagonal-deficit KM inequalities. Honest limitation vs Bucket 25: e_1..e_d are the Fourier duals of S_d-averaged degree-2 edge-zero equations, q* satisfies the pointwise Fourier cap with wide margin (0.0298..0.0032), and C_5 at floor(sqrt(5)^d) stays strictly positive (0.015421..0.005888), failing Gate v8 C_5 null separation.",
+    "prior_art_queries": [
+      "p3_w23 edge-shell Gibbs KL irrational vartheta^d",
+      "Donsker-Varadhan B_0 leakage Lovasz slack floor ceil",
+      "Bucket 25 degree-2 RLT-2 edge-zero Fourier dual"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "candidate_id": "R2-P2-W13-H3-BLINDSPOT-KILLED",
+  "species": "species2",
+  "claim": "Diagnostic only (KILLED outside Gate v8): H3(eps_hi_d3=0.005, del_hi_tri=0.70) passes all 19 Gate v8 checks while failing C7^3 (3.2195/dim < 3.25884), C13^2 raw (35.2504 < 39), C25 raw (11.8870 < 12), P6 raw (2.9901 < 3), and Axiom 3 (C7<=C9).",
+  "definitions": "C_H3(G) = {b >= 0 : exists Y >= 0, Y_ii = b_i, [1,b^T;b,Y] >= 0, Y_ij=0 on dist=2 non-edges, 0<=Y_ij<=0.005*sqrt(b_i b_j) on dist>=3 non-edges, Y_ij<=0.70*sqrt(b_i b_j) on triangle edges} intersected with STAB(G)^o; evaluated by exact Cayley/SRG LP (and CLARABEL SDP on P3,C4,P6).",
+  "script": "blindspot_eval.py",
+  "source": {
+    "pod": "pod2_vrana",
+    "agent": "r2_p2_w13"
+  },
+  "novelty": {
+    "closest_buckets": [3, 10, 13, 36, 37],
+    "why_not_any_closed_bucket": "Explicitly breaks self-polarity C(Gbar)=C(G)^o (avoiding Bucket 36 polar-paired reciprocal law) via local distance>=3 non-edge leak and triangle-edge cap, distinct from Schrijver/Szegedy theta'/theta+ (Bucket 10) and Schatten/Bessel (Bucket 13). KILLED as a valid spectral point by C7^3, C13^2, C25, P6 raw, and Axiom 3 pullback.",
+    "prior_art_queries": [
+      "asymmetric dual corner homotopy non-self-polar leaky Lovasz theta",
+      "distance 3 triangle edge cap convex corner STAB polar"
+    ]
+  }
+}

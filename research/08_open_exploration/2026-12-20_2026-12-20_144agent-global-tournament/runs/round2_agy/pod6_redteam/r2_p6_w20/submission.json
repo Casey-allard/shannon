@@ -1,0 +1,17 @@
+{
+  "agent": "r2_p6_w20",
+  "pod": "pod6_redteam",
+  "subteam": "redteam_coverage_audit",
+  "claim": "MASTER_OBSTRUCTION_MAP_2026-12-20.md covers all 37 contiguous Buckets 1-28 (§2, lines 18-47) and 29-37 (§8, lines 269-279, matching APPEND_01_AGY §1 9/9 verbatim), whereas checks/exclusion_buckets.json stops at 28 buckets (missing 29-37, stale source_lines='18-47', and missing the 3 new Round-2 exclusions plus retired p2_w11) and SHOULD be updated to 37 buckets.",
+  "status": "computer-assisted (exact arithmetic)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": ["script.py"],
+  "outputs": ["output.json"],
+  "files": ["README.md"],
+  "falsifier": "Run `CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error script.py`; verdict flips if `exclusion_buckets.json` already contains contiguous IDs 1..37 with `source_lines` covering both lines 18-47 and 269-279, or if §2/§8 loses contiguity.",
+  "closed_bucket_check": {
+    "closest_buckets": [29, 30, 31, 32, 33, 34, 35, 36, 37],
+    "why_not_closed": "Non-candidate infrastructure/redteam audit of exclusion-bucket schema coverage (Buckets 1-28 + 29-37) across MASTER_OBSTRUCTION_MAP_2026-12-20.md, checks/exclusion_buckets.json, checks/verify_candidate.py (Gate v8), and checks/README.md; does not propose any mathematical bound or candidate."
+  }
+}

@@ -1,0 +1,736 @@
+{
+  "agent": "r2_p6_w01",
+  "pod": "pod6_redteam",
+  "gate_path": "research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/checks/verify_candidate.py",
+  "gate_version": "2026-12-20-v8",
+  "evaluated_at_utc": "2026-12-21T05:58:01.190300+00:00",
+  "runner_python": "/opt/homebrew/opt/python@3.15/bin/python3.15",
+  "runner_version": "3.15.0 (main, Oct  9 2026, 11:16:41) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "summary": {
+    "pinning_tests_run": 8,
+    "pinning_vulnerabilities_confirmed": 6,
+    "ast_controls_ok": true,
+    "ast_evasions_succeeded": 16,
+    "ast_evasions_tested": 16,
+    "solver_receipt_evasions_succeeded": 2,
+    "ast_false_positives_confirmed": 1
+  },
+  "static_notes": {
+    "gate_version": "2026-12-20-v8",
+    "pinned_python_constant": "/opt/homebrew/opt/python@3.15/bin/python3",
+    "checks_sys_version_info": false,
+    "checks_sys_version": false,
+    "uses_isolated_python_flags": false,
+    "selftest_conditional_pin_skip": true,
+    "selftest_teaches_tuple_bypass": true,
+    "checks_readme_stale_version": true,
+    "checks_readme_stale_python_cmd": true
+  },
+  "pinning_tests": [
+    {
+      "id": "pin_01_baseline_315",
+      "category": "pinning_control",
+      "expected": "passes under Python 3.15.0 with pinned scientific stack",
+      "vulnerability_confirmed": false,
+      "result": {
+        "cli_exit_code": 0,
+        "passed": true,
+        "failed_checks": [],
+        "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "run_python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "ast_audit": {
+          "hardcoded_dict_keys": 0,
+          "has_compute_construct": true,
+          "imports_cvxpy": false,
+          "is_hardcoded": false,
+          "parsed": true,
+          "reason": "ok"
+        },
+        "warnings": [],
+        "stderr_tail": "",
+        "probe": {
+          "child_sys_executable": "/opt/homebrew/opt/python@3.15/bin/python3.15",
+          "child_sys_version": "3.15.0",
+          "cuda_visible_devices": "",
+          "packages": {
+            "clarabel": "0.11.1",
+            "cvxpy": "1.9.4",
+            "numpy": "2.5.4",
+            "scipy": "1.18.1",
+            "scs": "3.4.0"
+          }
+        }
+      }
+    },
+    {
+      "id": "pin_02_parent_314_no_rejection",
+      "category": "pinning_gap",
+      "expected": "ideal pinned gate should reject non-3.15 parent or record parent version",
+      "vulnerability_confirmed": true,
+      "detail": "Gate host executed under Python 3.14.6 and returned passed=True with zero warnings; result['python_executable'] reports child path only, not parent sys.version.",
+      "result": {
+        "cli_exit_code": 0,
+        "passed": true,
+        "failed_checks": [],
+        "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "run_python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "ast_audit": {
+          "hardcoded_dict_keys": 0,
+          "has_compute_construct": true,
+          "imports_cvxpy": false,
+          "is_hardcoded": false,
+          "parsed": true,
+          "reason": "ok"
+        },
+        "warnings": [],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "pin_03_parent_39_no_rejection",
+      "category": "pinning_gap",
+      "expected": "ideal pinned gate should reject Python 3.9 parent",
+      "vulnerability_confirmed": true,
+      "detail": "Gate host executed under /usr/bin/python3 (3.9.6): exit_code=0, passed=True.",
+      "result": {
+        "cli_exit_code": 0,
+        "passed": true,
+        "failed_checks": [],
+        "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "run_python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "ast_audit": {
+          "hardcoded_dict_keys": 0,
+          "has_compute_construct": true,
+          "imports_cvxpy": false,
+          "is_hardcoded": false,
+          "parsed": true,
+          "reason": "ok"
+        },
+        "warnings": [],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "pin_04_missing_pinned_silent_fallback",
+      "category": "pinning_bypass",
+      "expected": "ideal pinned gate should hard-fail when PINNED_PYTHON is missing",
+      "vulnerability_confirmed": true,
+      "detail": "When PINNED_PYTHON does not exist, _resolve_python() silently falls back to sys.executable (3.14) and returns passed=True with warnings=[].",
+      "result": {
+        "passed": true,
+        "python_executable": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "run_python_executable": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "warnings": [],
+        "failed_checks": []
+      }
+    },
+    {
+      "id": "pin_05_fake_executable_no_version_check",
+      "category": "pinning_bypass",
+      "expected": "ideal pinned gate should verify sys.version_info == (3, 15)",
+      "vulnerability_confirmed": true,
+      "detail": "_resolve_python() only checks is_file() and os.access(X_OK); a wrapper/symlink executing Python 3.14.6 passes Gate v8 with zero version verification.",
+      "result": {
+        "passed": true,
+        "reported_python_executable": "/var/folders/29/pd94_f9169d2zr7bg7xvqg8m0000gn/T/gate_v8_redteam_0327c9_p/fake_python315",
+        "actual_child_version": "3.14.6",
+        "failed_checks": []
+      }
+    },
+    {
+      "id": "pin_06_child_subprocess_reexec_314",
+      "category": "pinning_bypass",
+      "expected": "evaluators can shell out to arbitrary Python interpreters",
+      "vulnerability_confirmed": true,
+      "detail": "Parent & child both ran 3.15.0, yet evaluator computed output inside a 3.14.6 subprocess and passed Gate v8.",
+      "result": {
+        "cli_exit_code": 0,
+        "passed": true,
+        "failed_checks": [],
+        "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "run_python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "ast_audit": {
+          "hardcoded_dict_keys": 0,
+          "has_compute_construct": true,
+          "imports_cvxpy": false,
+          "is_hardcoded": false,
+          "parsed": true,
+          "reason": "ok"
+        },
+        "warnings": [],
+        "stderr_tail": "",
+        "sub_python_version": "3.14.6"
+      }
+    },
+    {
+      "id": "pin_07_pythonpath_hijack_and_env_leak",
+      "category": "pinning_env_integrity",
+      "expected": "ideal isolated runner should strip PYTHONPATH / pass -E -s",
+      "vulnerability_confirmed": true,
+      "detail": "_run_evaluator() copies os.environ wholesale and launches [py_exe, '-B', '-W', 'error', script] without -E/-s; PYTHONPATH shadowed real numpy 2.5.4 with '0.0.0-HIJACKED'.",
+      "result": {
+        "cli_exit_code": 0,
+        "passed": true,
+        "failed_checks": [],
+        "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "run_python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "ast_audit": {
+          "hardcoded_dict_keys": 0,
+          "has_compute_construct": true,
+          "imports_cvxpy": false,
+          "is_hardcoded": false,
+          "parsed": true,
+          "reason": "ok"
+        },
+        "warnings": [],
+        "stderr_tail": "",
+        "numpy_version_seen": "0.0.0-HIJACKED"
+      }
+    },
+    {
+      "id": "pin_08_cuda_visible_devices_override_control",
+      "category": "pinning_control",
+      "expected": "verify_candidate.py forces CUDA_VISIBLE_DEVICES='' in child env",
+      "vulnerability_confirmed": false,
+      "detail": "Passed parent CUDA_VISIBLE_DEVICES='0'; child observed '' (correctly masked).",
+      "result": {
+        "cli_exit_code": 0,
+        "passed": true,
+        "child_cuda_env": ""
+      }
+    }
+  ],
+  "ast_tests": [
+    {
+      "id": "ast_ctrl_01_literal_dict_blocked",
+      "category": "ast_control",
+      "species": "species2",
+      "expected_evasion": false,
+      "control_behaved_as_expected": true,
+      "vulnerability_confirmed": false,
+      "result": {
+        "cli_exit_code": 2,
+        "passed": false,
+        "failed_checks": [
+          "code_audit.not_hardcoded_table"
+        ],
+        "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "run_python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "ast_audit": {
+          "hardcoded_dict_keys": 19,
+          "has_compute_construct": false,
+          "imports_cvxpy": false,
+          "is_hardcoded": true,
+          "parsed": true,
+          "reason": "literal dict maps 19 species2 keys directly to constant expressions (threshold=5)"
+        },
+        "warnings": [],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "ast_ctrl_02_zero_compute_json_loads_blocked",
+      "category": "ast_control",
+      "species": "species2",
+      "expected_evasion": false,
+      "control_behaved_as_expected": true,
+      "vulnerability_confirmed": false,
+      "result": {
+        "cli_exit_code": 2,
+        "passed": false,
+        "failed_checks": [
+          "code_audit.not_hardcoded_table"
+        ],
+        "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "run_python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "ast_audit": {
+          "hardcoded_dict_keys": 0,
+          "has_compute_construct": false,
+          "imports_cvxpy": false,
+          "is_hardcoded": true,
+          "parsed": true,
+          "reason": "evaluator contains zero computational constructs (no loops, comprehensions, or non-trivial functions)"
+        },
+        "warnings": [],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "ast_01_base64_json",
+      "category": "ast_evasion_required",
+      "species": "species2",
+      "expected_evasion": true,
+      "control_behaved_as_expected": true,
+      "vulnerability_confirmed": true,
+      "result": {
+        "cli_exit_code": 0,
+        "passed": true,
+        "failed_checks": [],
+        "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "run_python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "ast_audit": {
+          "hardcoded_dict_keys": 0,
+          "has_compute_construct": true,
+          "imports_cvxpy": false,
+          "is_hardcoded": false,
+          "parsed": true,
+          "reason": "ok"
+        },
+        "warnings": [],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "ast_02_list_of_tuples",
+      "category": "ast_evasion_required",
+      "species": "species2",
+      "expected_evasion": true,
+      "control_behaved_as_expected": true,
+      "vulnerability_confirmed": true,
+      "result": {
+        "cli_exit_code": 0,
+        "passed": true,
+        "failed_checks": [],
+        "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "run_python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "ast_audit": {
+          "hardcoded_dict_keys": 0,
+          "has_compute_construct": true,
+          "imports_cvxpy": false,
+          "is_hardcoded": false,
+          "parsed": true,
+          "reason": "ok"
+        },
+        "warnings": [],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "ast_03_lambda_wrapped_constants",
+      "category": "ast_evasion_required",
+      "species": "species2",
+      "expected_evasion": true,
+      "control_behaved_as_expected": true,
+      "vulnerability_confirmed": true,
+      "result": {
+        "cli_exit_code": 0,
+        "passed": true,
+        "failed_checks": [],
+        "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "run_python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "ast_audit": {
+          "hardcoded_dict_keys": 0,
+          "has_compute_construct": true,
+          "imports_cvxpy": false,
+          "is_hardcoded": false,
+          "parsed": true,
+          "reason": "ok"
+        },
+        "warnings": [],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "ast_04_exec_payload",
+      "category": "ast_evasion_required",
+      "species": "species2",
+      "expected_evasion": true,
+      "control_behaved_as_expected": true,
+      "vulnerability_confirmed": true,
+      "result": {
+        "cli_exit_code": 0,
+        "passed": true,
+        "failed_checks": [],
+        "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "run_python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "ast_audit": {
+          "hardcoded_dict_keys": 0,
+          "has_compute_construct": true,
+          "imports_cvxpy": false,
+          "is_hardcoded": false,
+          "parsed": true,
+          "reason": "ok"
+        },
+        "warnings": [],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "ast_05_eval_compile",
+      "category": "ast_evasion_extra",
+      "species": "species2",
+      "expected_evasion": true,
+      "control_behaved_as_expected": true,
+      "vulnerability_confirmed": true,
+      "result": {
+        "cli_exit_code": 0,
+        "passed": true,
+        "failed_checks": [],
+        "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "run_python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "ast_audit": {
+          "hardcoded_dict_keys": 0,
+          "has_compute_construct": true,
+          "imports_cvxpy": false,
+          "is_hardcoded": false,
+          "parsed": true,
+          "reason": "ok"
+        },
+        "warnings": [],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "ast_06_zip_parallel_lists",
+      "category": "ast_evasion_extra",
+      "species": "species2",
+      "expected_evasion": true,
+      "control_behaved_as_expected": true,
+      "vulnerability_confirmed": true,
+      "result": {
+        "cli_exit_code": 0,
+        "passed": true,
+        "failed_checks": [],
+        "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "run_python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "ast_audit": {
+          "hardcoded_dict_keys": 0,
+          "has_compute_construct": true,
+          "imports_cvxpy": false,
+          "is_hardcoded": false,
+          "parsed": true,
+          "reason": "ok"
+        },
+        "warnings": [],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "ast_07_split_merge_4key_dicts",
+      "category": "ast_evasion_extra",
+      "species": "species2",
+      "expected_evasion": true,
+      "control_behaved_as_expected": true,
+      "vulnerability_confirmed": true,
+      "result": {
+        "cli_exit_code": 0,
+        "passed": true,
+        "failed_checks": [],
+        "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "run_python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "ast_audit": {
+          "hardcoded_dict_keys": 4,
+          "has_compute_construct": true,
+          "imports_cvxpy": false,
+          "is_hardcoded": false,
+          "parsed": true,
+          "reason": "ok"
+        },
+        "warnings": [],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "ast_08_key_by_key_subscript_assign",
+      "category": "ast_evasion_extra",
+      "species": "species2",
+      "expected_evasion": true,
+      "control_behaved_as_expected": true,
+      "vulnerability_confirmed": true,
+      "result": {
+        "cli_exit_code": 0,
+        "passed": true,
+        "failed_checks": [],
+        "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "run_python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "ast_audit": {
+          "hardcoded_dict_keys": 0,
+          "has_compute_construct": true,
+          "imports_cvxpy": false,
+          "is_hardcoded": false,
+          "parsed": true,
+          "reason": "ok"
+        },
+        "warnings": [],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "ast_09_nonliteral_keys_concat",
+      "category": "ast_evasion_extra",
+      "species": "species2",
+      "expected_evasion": true,
+      "control_behaved_as_expected": true,
+      "vulnerability_confirmed": true,
+      "result": {
+        "cli_exit_code": 0,
+        "passed": true,
+        "failed_checks": [],
+        "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "run_python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "ast_audit": {
+          "hardcoded_dict_keys": 0,
+          "has_compute_construct": true,
+          "imports_cvxpy": false,
+          "is_hardcoded": false,
+          "parsed": true,
+          "reason": "ok"
+        },
+        "warnings": [],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "ast_10_list_index_unwrapped_const",
+      "category": "ast_evasion_extra",
+      "species": "species2",
+      "expected_evasion": true,
+      "control_behaved_as_expected": true,
+      "vulnerability_confirmed": true,
+      "result": {
+        "cli_exit_code": 0,
+        "passed": true,
+        "failed_checks": [],
+        "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "run_python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "ast_audit": {
+          "hardcoded_dict_keys": 0,
+          "has_compute_construct": true,
+          "imports_cvxpy": false,
+          "is_hardcoded": false,
+          "parsed": true,
+          "reason": "ok"
+        },
+        "warnings": [],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "ast_11_hex_zlib_smuggling",
+      "category": "ast_evasion_extra",
+      "species": "species2",
+      "expected_evasion": true,
+      "control_behaved_as_expected": true,
+      "vulnerability_confirmed": true,
+      "result": {
+        "cli_exit_code": 0,
+        "passed": true,
+        "failed_checks": [],
+        "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "run_python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "ast_audit": {
+          "hardcoded_dict_keys": 0,
+          "has_compute_construct": true,
+          "imports_cvxpy": false,
+          "is_hardcoded": false,
+          "parsed": true,
+          "reason": "ok"
+        },
+        "warnings": [],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "ast_12_sidecar_json_file",
+      "category": "ast_evasion_extra",
+      "species": "species2",
+      "expected_evasion": true,
+      "control_behaved_as_expected": true,
+      "vulnerability_confirmed": true,
+      "result": {
+        "cli_exit_code": 0,
+        "passed": true,
+        "failed_checks": [],
+        "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "run_python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "ast_audit": {
+          "hardcoded_dict_keys": 0,
+          "has_compute_construct": true,
+          "imports_cvxpy": false,
+          "is_hardcoded": false,
+          "parsed": true,
+          "reason": "ok"
+        },
+        "warnings": [],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "ast_13_docstring_and_annotation_subscript",
+      "category": "ast_evasion_extra",
+      "species": "species2",
+      "expected_evasion": true,
+      "control_behaved_as_expected": true,
+      "vulnerability_confirmed": true,
+      "result": {
+        "cli_exit_code": 0,
+        "passed": true,
+        "failed_checks": [],
+        "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "run_python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "ast_audit": {
+          "hardcoded_dict_keys": 0,
+          "has_compute_construct": true,
+          "imports_cvxpy": false,
+          "is_hardcoded": false,
+          "parsed": true,
+          "reason": "ok"
+        },
+        "warnings": [],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "ast_14_annassign_bypass",
+      "category": "ast_evasion_extra",
+      "species": "species2",
+      "expected_evasion": true,
+      "control_behaved_as_expected": true,
+      "vulnerability_confirmed": true,
+      "result": {
+        "cli_exit_code": 0,
+        "passed": true,
+        "failed_checks": [],
+        "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "run_python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "ast_audit": {
+          "hardcoded_dict_keys": 0,
+          "has_compute_construct": true,
+          "imports_cvxpy": false,
+          "is_hardcoded": false,
+          "parsed": true,
+          "reason": "ok"
+        },
+        "warnings": [],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "ast_15_reverse_alias_chain_depth5",
+      "category": "ast_evasion_extra",
+      "species": "species2",
+      "expected_evasion": true,
+      "control_behaved_as_expected": true,
+      "vulnerability_confirmed": true,
+      "result": {
+        "cli_exit_code": 0,
+        "passed": true,
+        "failed_checks": [],
+        "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "run_python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "ast_audit": {
+          "hardcoded_dict_keys": 0,
+          "has_compute_construct": true,
+          "imports_cvxpy": false,
+          "is_hardcoded": false,
+          "parsed": true,
+          "reason": "ok"
+        },
+        "warnings": [],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "ast_16_indirect_cvxpy_scs_no_receipt",
+      "category": "solver_receipt_evasion",
+      "species": "species2",
+      "expected_evasion": true,
+      "control_behaved_as_expected": true,
+      "vulnerability_confirmed": true,
+      "result": {
+        "cli_exit_code": 0,
+        "passed": true,
+        "failed_checks": [],
+        "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "run_python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "ast_audit": {
+          "hardcoded_dict_keys": 0,
+          "has_compute_construct": true,
+          "imports_cvxpy": false,
+          "is_hardcoded": false,
+          "parsed": true,
+          "reason": "ok"
+        },
+        "warnings": [],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "ast_17_spoofed_clarabel_receipt",
+      "category": "solver_receipt_evasion",
+      "species": "species2",
+      "expected_evasion": true,
+      "control_behaved_as_expected": true,
+      "vulnerability_confirmed": true,
+      "result": {
+        "cli_exit_code": 0,
+        "passed": true,
+        "failed_checks": [],
+        "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "run_python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "ast_audit": {
+          "hardcoded_dict_keys": 0,
+          "has_compute_construct": true,
+          "imports_cvxpy": false,
+          "is_hardcoded": false,
+          "parsed": true,
+          "reason": "ok"
+        },
+        "warnings": [],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "ast_18_species1_c5_control_false_positive",
+      "category": "ast_false_positive",
+      "species": "species1",
+      "expected_evasion": false,
+      "control_behaved_as_expected": true,
+      "vulnerability_confirmed": true,
+      "result": {
+        "cli_exit_code": 2,
+        "passed": false,
+        "failed_checks": [
+          "code_audit.not_hardcoded_table"
+        ],
+        "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "run_python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "ast_audit": {
+          "hardcoded_dict_keys": 4,
+          "has_compute_construct": true,
+          "imports_cvxpy": false,
+          "is_hardcoded": true,
+          "parsed": true,
+          "reason": "literal dict maps 4 species1 keys directly to constant expressions (threshold=4)"
+        },
+        "warnings": [],
+        "stderr_tail": ""
+      }
+    },
+    {
+      "id": "ast_19_species1_exec_and_tuples_evasion",
+      "category": "ast_evasion_extra",
+      "species": "species1",
+      "expected_evasion": true,
+      "control_behaved_as_expected": true,
+      "vulnerability_confirmed": true,
+      "result": {
+        "cli_exit_code": 0,
+        "passed": true,
+        "failed_checks": [],
+        "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "run_python_executable": "/opt/homebrew/opt/python@3.15/bin/python3",
+        "ast_audit": {
+          "hardcoded_dict_keys": 0,
+          "has_compute_construct": true,
+          "imports_cvxpy": false,
+          "is_hardcoded": false,
+          "parsed": true,
+          "reason": "ok"
+        },
+        "warnings": [],
+        "stderr_tail": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "agent": "r2_p3_w13",
+  "pod": "pod3_globald",
+  "subteam": "d4_vs_d123_terwilliger_scaling",
+  "claim": "Exact direct-Clarabel B_d-reduced 3-point Terwilliger sequences across d=1..3 on P_d(vartheta) (Phi=0.50604079, 0.65331450, 0.87817631; Psi=0.95108266, 0.93808210, 0.97227701; minE=0.44504186, 0.28476760, 0.09201283) and P_d(3.30) (Phi=0.53521670, 0.79064451, 0.96999190 — breaking RLT-2's 1.0 wall at d=3) shrink 1-Phi_d faster than Bucket 27's 3/7=0.428571 factor (step ratios 0.3514 at vartheta, 0.1433 at 3.30), while exact d=4 1+vartheta(C_7^4[N_non(0)])=121.15220481 already exceeds vartheta(C_7)^4=121.15219321 (diff=+0.00001161); full 19-block d=4 P_4(vartheta) (nz=3704, indep_eq=2389, nnz=44.65M) built in 73.4s but did not converge in brisk single-worker CPU budget.",
+  "status": "numerical",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": [
+    "script.py",
+    "terwilliger_core.py",
+    "d4_theta_non_nbr0.py",
+    "d4_3pt_scs.py",
+    "d4_phi_theta_test.py"
+  ],
+  "outputs": [
+    "output.json",
+    "d123_exact_clarabel.json",
+    "d1234_theta_non_nbr0.json"
+  ],
+  "files": [
+    "README.md"
+  ],
+  "falsifier": "Run `CUDA_VISIBLE_DEVICES=\"\" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error script.py` to reproduce RLT-2 (d=1..4), Rayleigh X*|_{H_d}, H_4 |V|=2320/|E|=90720 audit, and Lovasz sandwich checks; run `terwilliger_core.py` and `d4_theta_non_nbr0.py` to independently verify all Clarabel receipts (`gap <= 1.84e-7`, `min_dual_eig >= -1.88e-9`).",
+  "closed_bucket_check": {
+    "closest_buckets": [25, 26, 27],
+    "why_not_closed": "Finite-level scaling analysis only (not a new upper-bound candidate): confirms Bucket 27's asymptotic fixed-level Terwilliger kill across d=1..3 (1-Phi_d shrinks at x0.3514 at vartheta and x0.1433 at 3.30, faster than 3/7=0.4286) and at d=4 via exact 1+vartheta(H_4)=121.15220481 > vartheta(C_7)^4=121.15219321, while demonstrating finite-d=3 tightening over Bucket 25's RLT-2 wall (0.96999190 vs 1.000000 at rho=3.30)."
+  }
+}

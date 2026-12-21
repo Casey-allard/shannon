@@ -1,0 +1,17 @@
+{
+  "agent": "r2_p6_w21",
+  "pod": "pod6_redteam",
+  "subteam": "d4_terwilliger_equilibration_audit",
+  "claim": "Extended Round 1 p6_w03 scale-disparity audit to full 19-block d=4 B_4=Z_2^4 rtimes S_4 Schur-Weyl Terwilliger-sized SDPs (block sizes [60,60,60,45,...,1], sum_n=507, sum_tri=10,491) across 135 main solves (9 scenarios x 5 blind equilibration regimes x 3 solver profiles), 6 deep SCS_1e-10 (5k-iter) checks, and 12 C_5@sqrt(5) tight controls. Blind 10-iteration symmetric Ruiz congruence + row equilibration (ruiz_sym_10) collapsed max row spread from 1.00e7 to 1.00, eliminated all CLARABEL SolverError crashes (8/18 in raw_solver_eq_on -> 0/18 in ruiz_sym_10; 3/3 -> 0/3 on C_5 controls), raised CLARABEL infeasibility certification on provably infeasible d=4 SDPs from 0/14 (raw) and 6/14 (block_scalar/diag_jacobi) to 12/14, and drove CLARABEL false-'optimal' claims from 10/14 (raw_eq_off) and 2/14 (raw_eq_on) to 0/14. Across all 105 infeasible d=4 solves, Gate v8's unscaled min_dual_eig>=-1e-9 accepted 15/105 (14.3%) false optima and unscaled -1e-8 accepted 48/105 (45.7%); adding block-relative and Ruiz-equilibrated relative eigenvalue checks plus row-normalized equality residuals cut false accepts to 4/105 (3.8%) overall and 0/14 (0.0%) on ruiz_sym_10+CLARABEL (residual 4 all at delta=1e-8 under 1e-3*1e-2 scaling, effective margin 1e-13). Proved by explicit 3x3 counterexample that non-congruent entrywise svec Ruiz breaks PSDness (min_eig 0 -> -1.372281), whereas symmetric Ruiz congruence preserves PSDness (min_eig -1.11e-16). Also recomputed exact B_4 orbit sizes on Z_7^4 (35 orbits total, 30 in Nbar(0), sizes 1..192, ratio 192:1).",
+  "status": "numerical",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": ["script.py"],
+  "outputs": ["output.json"],
+  "files": ["README.md"],
+  "falsifier": "Run `CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round2_agy/pod6_redteam/r2_p6_w21/script.py` and verify output.json reports ruiz_sym_10 max_row_spread_after <= 1.01, clarabel_exceptions_by_regime.ruiz_sym_10 == 0 < raw_solver_eq_on == 8, ruiz_sym_10__CLARABEL infeas_cert_infeas == 6/7 each with 0 false accepts, gate_v8_false_accepts_total == 15 > triple_eq_false_accepts_total == 4, and non_congruent_ruiz_counterexample.entrywise_breaks_psd == true && congruence_preserves_psd == true.",
+  "closed_bucket_check": {
+    "closest_buckets": [3, 20, 27],
+    "why_not_closed": "Not a Theta(C_7) upper-bound candidate (is_candidate=false). Uses exact Lovasz vartheta dual LMIs (Bucket 3, closed as a bound) strictly as ground-truth cores embedded inside exact d=4 B_4 Schur-Weyl Terwilliger-sized 19-block SDPs (Bucket 27 geometry) to test blind diagonal equilibration / symmetric Ruiz rescaling and recommend Gate/Pod-3/Pod-6 verification tolerances."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "agent": "r2_p3_w12",
+  "pod": "pod3_globald",
+  "subteam": "d4_dual_certificate_verifier",
+  "claim": "Built an AST-audited, zero-shared-solver-code independent dual certificate verifier (dual_verifier.py: zero cvxpy/clarabel/scs/scipy.optimize/sibling imports; dual-driver eigvalsh + eigh(evr), strict/shifted Cholesky, Gershgorin bound, 50-digit Decimal objective cross-check, direct unscaled Frobenius stationarity, weak-duality sign check, and row-scaling trap diagnostics). Passed 14/14 synthetic adversarial tests (including p6_w03 -1.742e-9 fake-optimal eig, -2e-10 threshold boundary, wrong sqrt(2) svec factor, asymmetric Z, perturbed/sign-flipped y, negative lam, gap 5e-7, and 1e-6 row-scaling trap) and 3/3 real-certificate mutation/CLI checks. Extracted and independently audited 78 explicit dual PSD blocks Z_i across 5 real Pod 3 Terwilliger SDPs (all 78/78 pass strict unshifted Cholesky and min_eig(Z_i) > 0): d=4 C_5^4 fractional_phi4 (16 blocks, verified=True, gap=4.722e-9, min_eig=+7.724e-12, stat=2.052e-9), d=4 C_5^4 vartheta3_size (16 blocks, verified=True, gap=1.493e-9, min_eig=+2.379e-12, stat=4.245e-10), d=4 C_5^4 boolean_phi4 (16 blocks, min_eig=+7.665e-11, stat=8.624e-9, flagged gap=5.072e-8 > 1e-8), d=2 C_7^2 theta_3 (no scalar ineqs, 10 blocks, verified=True, p=10.260282702010, gap=1.596e-11, min_eig=+1.577e-11, stat=1.876e-9), and d=3 C_7^3 theta_3 (no scalar ineqs, 20 blocks, p=35.127307801499, gap=1.956e-9, min_eig=+8.803e-10, rel_stat=2.037e-9, flagged absolute stat=6.987e-7 > 1e-8). No d=4 C_7^4 solved certificate existed in pod3_globald at run time; dual_verifier.py is ready via CLI for incoming Pod 3 exports.",
+  "status": "numerical",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": ["dual_verifier.py", "script.py"],
+  "outputs": [
+    "output.json",
+    "certificates/c5_d4_boolean_phi4.npz",
+    "certificates/c5_d4_fractional_phi4.npz",
+    "certificates/c5_d4_vartheta3_size.npz",
+    "certificates/c7_d2_theta3.npz",
+    "certificates/c7_d3_theta3_duals.npz"
+  ],
+  "files": ["README.md"],
+  "falsifier": "Run script.py or dual_verifier.py --cert certificates/c5_d4_vartheta3_size.npz under Python 3.15 (-B -W error); any AST forbidden-import violation, synthetic test failure, strict Cholesky failure, min_eig < -1e-10, or unscaled stationarity / gap mismatch against output.json refutes the claim.",
+  "closed_bucket_check": {
+    "closest_buckets": [25, 27],
+    "why_not_closed": "Independent verification and dual-certificate extraction tooling only (not a new Theta(C_7) upper bound or candidate). Supports Pod 3's finite-d Terwilliger SDP audits; Bucket 27's asymptotic kill of fixed-level Terwilliger as d->inf remains unchanged."
+  }
+}

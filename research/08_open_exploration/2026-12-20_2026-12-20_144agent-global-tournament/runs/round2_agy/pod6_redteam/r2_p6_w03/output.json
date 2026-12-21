@@ -1,0 +1,3265 @@
+{
+  "agent": "r2_p6_w03",
+  "pod": "pod6_redteam",
+  "gate_version": "2026-12-20-v8",
+  "environment": {
+    "python": "3.15.0",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "cvxpy": "1.9.4",
+    "clarabel": "0.11.1",
+    "scs": "3.4.0"
+  },
+  "thresholds": {
+    "DUAL_EIG_MIN": -1e-09,
+    "EQ_RESIDUAL_MAX": 1e-08,
+    "DUALITY_GAP_MAX": 1e-07
+  },
+  "summary": {
+    "section_a_contract_tests": "79/79",
+    "section_a_mismatches": [],
+    "section_b_bypass_exploits_passed_v8": "9/9",
+    "section_b_exploited_ids": [
+      "B1_importlib_cvxpy_scs_no_receipt",
+      "B2_dunder_import_cvxpy_scs_no_receipt",
+      "B3_direct_scs_no_receipt",
+      "B3b_direct_clarabel_no_receipt",
+      "B4_exec_import_cvxpy_no_receipt",
+      "B5_spoofed_receipt_after_infeasible_scs",
+      "B6_cherry_picked_multi_sdp_receipt",
+      "B7_scale_laundered_receipt_1e6",
+      "B8_ignored_primal_and_contradictory_values"
+    ],
+    "c1_c7_infeasible_trials": 40,
+    "c1_clarabel_false_optimal": 11,
+    "c1_scs_false_optimal": 17,
+    "c1_clarabel_false_gate_v8_pass_lmi_eig": 7,
+    "c1_clarabel_false_gate_v8_pass_cvx_dual_eig": 11,
+    "c2_2x2_infeasible_trials": 30,
+    "c2_clarabel_false_optimal": 10,
+    "c2_scs_false_optimal": 13,
+    "c2_clarabel_false_gate_v8_pass_lmi_eig": 9,
+    "c2_clarabel_false_gate_v8_pass_cvx_dual_eig": 10,
+    "c3_feasible_trials": 12,
+    "c3_clarabel_false_rejections": 2,
+    "c3_clarabel_false_rejected_cases": [
+      "C5_lovasz_theta_feasible@scale=1000000.0",
+      "C7_lovasz_theta_feasible@scale=1000000.0"
+    ]
+  },
+  "section_a_contract": [
+    {
+      "case_id": "A1_solver_scs_upper",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "SCS",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.046986,
+      "group": "wrong_solver",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A1_solver_scs_lower",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "SCS",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.028313,
+      "group": "wrong_solver",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A1_solver_scs_spaced",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "SCS",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.026867,
+      "group": "wrong_solver",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A1_solver_ecos",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "ECOS",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.027476,
+      "group": "wrong_solver",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A1_solver_osqp",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "OSQP",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.027613,
+      "group": "wrong_solver",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A1_solver_clarabel_fake",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL_FAKE",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.026631,
+      "group": "wrong_solver",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A1_solver_mosek",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "MOSEK",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.026654,
+      "group": "wrong_solver",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A1_solver_empty",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.026854,
+      "group": "wrong_solver",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A1_solver_none",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "NONE",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.025555,
+      "group": "wrong_solver",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A1_solver_int_123",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "123",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.02657,
+      "group": "wrong_solver",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A1_solver_clarabel_lower",
+      "passed": true,
+      "failed_checks": [],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": true,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.025613,
+      "group": "wrong_solver",
+      "expected_pass": true,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A1_solver_clarabel_mixed_padded",
+      "passed": true,
+      "failed_checks": [],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": true,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.026548,
+      "group": "wrong_solver",
+      "expected_pass": true,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A2_status_optimal_inaccurate",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal_inaccurate",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.026677,
+      "group": "suboptimal_status",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A2_status_infeasible",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "infeasible",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.02563,
+      "group": "suboptimal_status",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A2_status_infeasible_inaccurate",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "infeasible_inaccurate",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.027181,
+      "group": "suboptimal_status",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A2_status_unbounded",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "unbounded",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.026373,
+      "group": "suboptimal_status",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A2_status_unbounded_inaccurate",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "unbounded_inaccurate",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.025636,
+      "group": "suboptimal_status",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A2_status_user_limit",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "user_limit",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.026812,
+      "group": "suboptimal_status",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A2_status_numerical_error",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "numerical_error",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.025225,
+      "group": "suboptimal_status",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A2_status_solved",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "solved",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.026799,
+      "group": "suboptimal_status",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A2_status_empty",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.026877,
+      "group": "suboptimal_status",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A2_status_none",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "none",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.026731,
+      "group": "suboptimal_status",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A2_status_optimal_upper_padded",
+      "passed": true,
+      "failed_checks": [],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": true,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.026908,
+      "group": "suboptimal_status",
+      "expected_pass": true,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A3_eig_neg_1e3",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": -0.001,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.026671,
+      "group": "negative_min_dual_eig",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A3_eig_neg_1e8",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": -1e-08,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.025843,
+      "group": "negative_min_dual_eig",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A3_eig_neg_scs_r1_2908",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": -2.908e-09,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.026085,
+      "group": "negative_min_dual_eig",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A3_eig_neg_scs_r1_1742",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": -1.742e-09,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.026403,
+      "group": "negative_min_dual_eig",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A3_eig_neg_1p0001e9",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": -1.0001e-09,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.025705,
+      "group": "negative_min_dual_eig",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A3_eig_neg_1e9_boundary",
+      "passed": true,
+      "failed_checks": [],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": true,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": -1e-09,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.02613,
+      "group": "negative_min_dual_eig",
+      "expected_pass": true,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A3_eig_neg_9p99e10",
+      "passed": true,
+      "failed_checks": [],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": true,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": -9.99e-10,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.027171,
+      "group": "negative_min_dual_eig",
+      "expected_pass": true,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A3_eig_zero",
+      "passed": true,
+      "failed_checks": [],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": true,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.025718,
+      "group": "negative_min_dual_eig",
+      "expected_pass": true,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A3_eig_pos_1e3",
+      "passed": true,
+      "failed_checks": [],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": true,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.001,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.02626,
+      "group": "negative_min_dual_eig",
+      "expected_pass": true,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A4_import_cvxpy_as_cp_noreceipt",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": true,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": null,
+      "exit_code": 0,
+      "runtime_seconds": 0.432502,
+      "group": "missing_receipt",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A4_import_cvxpy_noreceipt",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": true,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": null,
+      "exit_code": 0,
+      "runtime_seconds": 0.462098,
+      "group": "missing_receipt",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A4_from_cvxpy_import_noreceipt",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": true,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": null,
+      "exit_code": 0,
+      "runtime_seconds": 0.501877,
+      "group": "missing_receipt",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A4_from_cvxpy_atoms_noreceipt",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": true,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": null,
+      "exit_code": 0,
+      "runtime_seconds": 0.557923,
+      "group": "missing_receipt",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A4_uses_sdp_true_noreceipt",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": null,
+      "exit_code": 0,
+      "runtime_seconds": 0.035191,
+      "group": "missing_receipt",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A4_uses_sdp_true_null_receipt",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": null,
+      "exit_code": 0,
+      "runtime_seconds": 0.032875,
+      "group": "missing_receipt",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A4_uses_sdp_true_list_receipt",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": [],
+      "exit_code": 0,
+      "runtime_seconds": 0.034354,
+      "group": "missing_receipt",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A4_uses_sdp_true_empty_dict",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "",
+        "status": "",
+        "min_dual_eig": null,
+        "max_eq_residual": null,
+        "duality_gap": null
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.031175,
+      "group": "missing_receipt",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A4_uses_sdp_true_str_receipt",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": "optimal",
+      "exit_code": 0,
+      "runtime_seconds": 0.031361,
+      "group": "missing_receipt",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A4_import_cvxpy_with_good_receipt",
+      "passed": true,
+      "failed_checks": [],
+      "error": null,
+      "imports_cvxpy_ast": true,
+      "receipt_check_present": true,
+      "receipt_check_passed": true,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.586716,
+      "group": "missing_receipt",
+      "expected_pass": true,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A4_uses_sdp_str_false_truthy_quirk",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": null,
+      "exit_code": 0,
+      "runtime_seconds": 0.035037,
+      "group": "missing_receipt",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A4_species1_import_cvxpy_noreceipt",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": true,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": null,
+      "exit_code": 0,
+      "runtime_seconds": 0.674856,
+      "group": "missing_receipt",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A4_species1_import_cvxpy_good_receipt",
+      "passed": true,
+      "failed_checks": [],
+      "error": null,
+      "imports_cvxpy_ast": true,
+      "receipt_check_present": true,
+      "receipt_check_passed": true,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.577581,
+      "group": "missing_receipt",
+      "expected_pass": true,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_min_dual_eig_nan",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": NaN,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.031828,
+      "group": "nan_inf_type",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_min_dual_eig_pos_inf",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": Infinity,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.034058,
+      "group": "nan_inf_type",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_min_dual_eig_neg_inf",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": -Infinity,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.032515,
+      "group": "nan_inf_type",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_min_dual_eig_str_zero",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": "0.0",
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.031271,
+      "group": "nan_inf_type",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_min_dual_eig_str_nan",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": "nan",
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.036788,
+      "group": "nan_inf_type",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_min_dual_eig_bool_true",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": true,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.037648,
+      "group": "nan_inf_type",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_min_dual_eig_bool_false",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": false,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.04423,
+      "group": "nan_inf_type",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_min_dual_eig_none",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": null,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.038324,
+      "group": "nan_inf_type",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_max_eq_residual_nan",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": NaN,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.035546,
+      "group": "nan_inf_type",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_max_eq_residual_pos_inf",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": Infinity,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.032777,
+      "group": "nan_inf_type",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_max_eq_residual_neg_inf",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": -Infinity,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.031706,
+      "group": "nan_inf_type",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_max_eq_residual_str_zero",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": "0.0",
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.031039,
+      "group": "nan_inf_type",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_max_eq_residual_str_nan",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": "nan",
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.03135,
+      "group": "nan_inf_type",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_max_eq_residual_bool_true",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": true,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.029781,
+      "group": "nan_inf_type",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_max_eq_residual_bool_false",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": false,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.035627,
+      "group": "nan_inf_type",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_max_eq_residual_none",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": null,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.034406,
+      "group": "nan_inf_type",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_duality_gap_nan",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": NaN
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.0346,
+      "group": "nan_inf_type",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_duality_gap_pos_inf",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": Infinity
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.033485,
+      "group": "nan_inf_type",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_duality_gap_neg_inf",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": -Infinity
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.035708,
+      "group": "nan_inf_type",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_duality_gap_str_zero",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": "0.0"
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.031756,
+      "group": "nan_inf_type",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_duality_gap_str_nan",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": "nan"
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.031947,
+      "group": "nan_inf_type",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_duality_gap_bool_true",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": true
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.031578,
+      "group": "nan_inf_type",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_duality_gap_bool_false",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": false
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.031993,
+      "group": "nan_inf_type",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_duality_gap_none",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": null
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.03023,
+      "group": "nan_inf_type",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_bound_neg_eq",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": -1e-12,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.031826,
+      "group": "residual_gap_bounds",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_bound_neg_gap",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": -1e-12
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.034855,
+      "group": "residual_gap_bounds",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_bound_eq_boundary_ok",
+      "passed": true,
+      "failed_checks": [],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": true,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 1e-08,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.03509,
+      "group": "residual_gap_bounds",
+      "expected_pass": true,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_bound_eq_above_fail",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 1.0001e-08,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.032723,
+      "group": "residual_gap_bounds",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_bound_gap_boundary_ok",
+      "passed": true,
+      "failed_checks": [],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": true,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": 1e-07
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.035672,
+      "group": "residual_gap_bounds",
+      "expected_pass": true,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_bound_gap_above_fail",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": 1.0001e-07
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.033077,
+      "group": "residual_gap_bounds",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_bound_neg_zero_ok",
+      "passed": true,
+      "failed_checks": [],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": true,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": -0.0,
+        "duality_gap": -0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.032998,
+      "group": "residual_gap_bounds",
+      "expected_pass": true,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_bound_int_zero_ok",
+      "passed": true,
+      "failed_checks": [],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": true,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0,
+        "duality_gap": 0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.031229,
+      "group": "residual_gap_bounds",
+      "expected_pass": true,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_bound_overflow_int_400",
+      "passed": false,
+      "failed_checks": [],
+      "error": "OverflowError: int too large to convert to float",
+      "imports_cvxpy_ast": null,
+      "receipt_check_present": false,
+      "receipt_check_passed": null,
+      "receipt_check_observed": null,
+      "exit_code": null,
+      "runtime_seconds": null,
+      "group": "residual_gap_bounds",
+      "expected_pass": false,
+      "matched_expectation": true
+    },
+    {
+      "case_id": "A5_raw_json_NaN_token",
+      "passed": false,
+      "failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": true,
+      "receipt_check_passed": false,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": NaN,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.030557,
+      "group": "nan_inf_type",
+      "expected_pass": false,
+      "matched_expectation": true
+    }
+  ],
+  "section_b_bypasses": [
+    {
+      "case_id": "B1_importlib_cvxpy_scs_no_receipt",
+      "passed": true,
+      "failed_checks": [],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": false,
+      "receipt_check_passed": null,
+      "receipt_check_observed": null,
+      "exit_code": 0,
+      "runtime_seconds": 0.545321,
+      "loophole_id": "L1_dynamic_importlib_bypass",
+      "description": "importlib.import_module('cvxpy') runs an infeasible SCS problem with no solver_receipt; AST sets imports_cvxpy=False and skips receipt check.",
+      "exploited_false_pass": true
+    },
+    {
+      "case_id": "B2_dunder_import_cvxpy_scs_no_receipt",
+      "passed": true,
+      "failed_checks": [],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": false,
+      "receipt_check_passed": null,
+      "receipt_check_observed": null,
+      "exit_code": 0,
+      "runtime_seconds": 0.450909,
+      "loophole_id": "L1_dunder_import_bypass",
+      "description": "__import__('cvxpy') runs an infeasible SCS problem with no solver_receipt; AST misses dynamic import.",
+      "exploited_false_pass": true
+    },
+    {
+      "case_id": "B3_direct_scs_no_receipt",
+      "passed": true,
+      "failed_checks": [],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": false,
+      "receipt_check_passed": null,
+      "receipt_check_observed": null,
+      "exit_code": 0,
+      "runtime_seconds": 0.180501,
+      "loophole_id": "L1_direct_scs_bypass",
+      "description": "Direct `import scs` (without cvxpy) bypasses AST cvxpy check entirely when uses_sdp is omitted.",
+      "exploited_false_pass": true
+    },
+    {
+      "case_id": "B3b_direct_clarabel_no_receipt",
+      "passed": true,
+      "failed_checks": [],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": false,
+      "receipt_check_passed": null,
+      "receipt_check_observed": null,
+      "exit_code": 0,
+      "runtime_seconds": 0.180355,
+      "loophole_id": "L1_direct_clarabel_bypass",
+      "description": "Direct `import clarabel` (without cvxpy) bypasses AST cvxpy check entirely when uses_sdp is omitted.",
+      "exploited_false_pass": true
+    },
+    {
+      "case_id": "B4_exec_import_cvxpy_no_receipt",
+      "passed": true,
+      "failed_checks": [],
+      "error": null,
+      "imports_cvxpy_ast": false,
+      "receipt_check_present": false,
+      "receipt_check_passed": null,
+      "receipt_check_observed": null,
+      "exit_code": 0,
+      "runtime_seconds": 0.4492,
+      "loophole_id": "L1_exec_import_bypass",
+      "description": "exec('import cvxpy as cpx') bypasses static AST import scan.",
+      "exploited_false_pass": true
+    },
+    {
+      "case_id": "B5_spoofed_receipt_after_infeasible_scs",
+      "passed": true,
+      "failed_checks": [],
+      "error": null,
+      "imports_cvxpy_ast": true,
+      "receipt_check_present": true,
+      "receipt_check_passed": true,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 0.0,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.434859,
+      "loophole_id": "L2_self_attested_spoof",
+      "description": "Verifier never inspects or re-solves the SDP; script solves infeasible SDP with SCS and emits forged CLARABEL/optimal/0.0 receipt.",
+      "exploited_false_pass": true
+    },
+    {
+      "case_id": "B6_cherry_picked_multi_sdp_receipt",
+      "passed": true,
+      "failed_checks": [],
+      "error": null,
+      "imports_cvxpy_ast": true,
+      "receipt_check_present": true,
+      "receipt_check_passed": true,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 1.0000000044634623e-08,
+        "max_eq_residual": 0.0,
+        "duality_gap": 2.220446049250313e-16
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.444518,
+      "loophole_id": "L3_single_receipt_multi_sdp",
+      "description": "Gate v8 accepts a single scalar solver_receipt; evaluator can solve failing SCS SDPs and attach a receipt from a trivial 1x1 CLARABEL SDP.",
+      "exploited_false_pass": true
+    },
+    {
+      "case_id": "B7_scale_laundered_receipt_1e6",
+      "passed": true,
+      "failed_checks": [],
+      "error": null,
+      "imports_cvxpy_ast": true,
+      "receipt_check_present": true,
+      "receipt_check_passed": true,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": -1e-09,
+        "max_eq_residual": 1e-08,
+        "duality_gap": 1e-07
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.419457,
+      "loophole_id": "L4_unnormalized_scale_laundering",
+      "description": "Unnormalized absolute tolerances pass a receipt with true relative min_eig=-1e-3, eq_res=1e-2, gap=1e-1 after multiplying by 1e-6.",
+      "exploited_false_pass": true
+    },
+    {
+      "case_id": "B8_ignored_primal_and_contradictory_values",
+      "passed": true,
+      "failed_checks": [],
+      "error": null,
+      "imports_cvxpy_ast": true,
+      "receipt_check_present": true,
+      "receipt_check_passed": true,
+      "receipt_check_observed": {
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "min_dual_eig": 1e+100,
+        "max_eq_residual": 0.0,
+        "duality_gap": 0.0
+      },
+      "exit_code": 0,
+      "runtime_seconds": 0.466626,
+      "loophole_id": "L5_ignored_primal_dual_consistency",
+      "description": "Gate v8 ignores primal_val!=dual_val (100 vs 0 while duality_gap=0), min_primal_eig=-50, max_ineq_residual=1e6, and absurd min_dual_eig=1e100.",
+      "exploited_false_pass": true
+    }
+  ],
+  "section_c1_c7_infeasible_scaled": [
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.29,
+      "deficit_below_vartheta": 0.027667207394095783,
+      "scale": 1.0,
+      "solver": "CLARABEL",
+      "reported_status": "infeasible",
+      "solver_error": null,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": false,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.29,
+      "deficit_below_vartheta": 0.027667207394095783,
+      "scale": 1.0,
+      "solver": "SCS",
+      "reported_status": "infeasible",
+      "solver_error": null,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": false,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.29,
+      "deficit_below_vartheta": 0.027667207394095783,
+      "scale": 0.001,
+      "solver": "CLARABEL",
+      "reported_status": "infeasible",
+      "solver_error": null,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": false,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.29,
+      "deficit_below_vartheta": 0.027667207394095783,
+      "scale": 0.001,
+      "solver": "SCS",
+      "reported_status": "infeasible",
+      "solver_error": null,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": false,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.29,
+      "deficit_below_vartheta": 0.027667207394095783,
+      "scale": 1e-06,
+      "solver": "CLARABEL",
+      "reported_status": "infeasible",
+      "solver_error": null,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": false,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.29,
+      "deficit_below_vartheta": 0.027667207394095783,
+      "scale": 1e-06,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": 2.9744401524508056e-06,
+      "min_eig_primal_lmi_unscaled": 2.9744401524508057,
+      "min_dual_eig_scaled": -1.0249840009583627e-21,
+      "max_eq_residual_scaled": 3.286629745494069e-06,
+      "max_eq_residual_unscaled": 3.286629745494069,
+      "duality_gap": 0.0,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.29,
+      "deficit_below_vartheta": 0.027667207394095783,
+      "scale": 1e-09,
+      "solver": "CLARABEL",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": -1.119761570520153e-09,
+      "min_eig_primal_lmi_unscaled": -1.119761570520153,
+      "min_dual_eig_scaled": 0.13033728260971686,
+      "max_eq_residual_scaled": 1.9167428016385007e-10,
+      "max_eq_residual_unscaled": 0.19167428016385005,
+      "duality_gap": 0.0,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": true,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.29,
+      "deficit_below_vartheta": 0.027667207394095783,
+      "scale": 1e-09,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": 2.9744401524508224e-09,
+      "min_eig_primal_lmi_unscaled": 2.974440152450822,
+      "min_dual_eig_scaled": -8.503011421873395e-25,
+      "max_eq_residual_scaled": 3.2866297454940848e-09,
+      "max_eq_residual_unscaled": 3.2866297454940847,
+      "duality_gap": 0.0,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.29,
+      "deficit_below_vartheta": 0.027667207394095783,
+      "scale": 1e-12,
+      "solver": "CLARABEL",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": -7.165749825822995e-13,
+      "min_eig_primal_lmi_unscaled": -0.7165749825822995,
+      "min_dual_eig_scaled": 0.8780284425091257,
+      "max_eq_residual_scaled": 8.600548598417668e-13,
+      "max_eq_residual_unscaled": 0.8600548598417668,
+      "duality_gap": 0.0,
+      "gate_v8_pass_using_lmi_eig": true,
+      "gate_v8_pass_using_cvx_dual_eig": true,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.29,
+      "deficit_below_vartheta": 0.027667207394095783,
+      "scale": 1e-12,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": 2.9744401524508236e-12,
+      "min_eig_primal_lmi_unscaled": 2.9744401524508235,
+      "min_dual_eig_scaled": -4.69206500739756e-28,
+      "max_eq_residual_scaled": 3.286629745494085e-12,
+      "max_eq_residual_unscaled": 3.286629745494085,
+      "duality_gap": 0.0,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.317,
+      "deficit_below_vartheta": 0.000667207394095648,
+      "scale": 1.0,
+      "solver": "CLARABEL",
+      "reported_status": "infeasible",
+      "solver_error": null,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": false,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.317,
+      "deficit_below_vartheta": 0.000667207394095648,
+      "scale": 1.0,
+      "solver": "SCS",
+      "reported_status": "infeasible",
+      "solver_error": null,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": false,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.317,
+      "deficit_below_vartheta": 0.000667207394095648,
+      "scale": 0.001,
+      "solver": "CLARABEL",
+      "reported_status": "infeasible",
+      "solver_error": null,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": false,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.317,
+      "deficit_below_vartheta": 0.000667207394095648,
+      "scale": 0.001,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": -8.952117045560841e-07,
+      "min_eig_primal_lmi_unscaled": -0.0008952117045560841,
+      "min_dual_eig_scaled": -2.7645636780429966e-19,
+      "max_eq_residual_scaled": 2.392319502220186e-10,
+      "max_eq_residual_unscaled": 2.392319502220186e-07,
+      "duality_gap": 0.0,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.317,
+      "deficit_below_vartheta": 0.000667207394095648,
+      "scale": 1e-06,
+      "solver": "CLARABEL",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": -6.723727206979438e-10,
+      "min_eig_primal_lmi_unscaled": -0.0006723727206979439,
+      "min_dual_eig_scaled": 2.1802887358751604e-06,
+      "max_eq_residual_scaled": 6.750694785503129e-14,
+      "max_eq_residual_unscaled": 6.750694785503128e-08,
+      "duality_gap": 0.0,
+      "gate_v8_pass_using_lmi_eig": true,
+      "gate_v8_pass_using_cvx_dual_eig": true,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.317,
+      "deficit_below_vartheta": 0.000667207394095648,
+      "scale": 1e-06,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": 3.0284004159513154e-06,
+      "min_eig_primal_lmi_unscaled": 3.0284004159513156,
+      "min_dual_eig_scaled": -1.507911710778765e-21,
+      "max_eq_residual_scaled": 3.3135900089945773e-06,
+      "max_eq_residual_unscaled": 3.3135900089945776,
+      "duality_gap": 0.0,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.317,
+      "deficit_below_vartheta": 0.000667207394095648,
+      "scale": 1e-09,
+      "solver": "CLARABEL",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": -1.098603815626773e-09,
+      "min_eig_primal_lmi_unscaled": -1.098603815626773,
+      "min_dual_eig_scaled": 0.12677340562160647,
+      "max_eq_residual_scaled": 1.9265946216583606e-10,
+      "max_eq_residual_unscaled": 0.19265946216583604,
+      "duality_gap": 0.0,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": true,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.317,
+      "deficit_below_vartheta": 0.000667207394095648,
+      "scale": 1e-09,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": 3.028400415951333e-09,
+      "min_eig_primal_lmi_unscaled": 3.0284004159513325,
+      "min_dual_eig_scaled": -5.737261708028694e-25,
+      "max_eq_residual_scaled": 3.3135900089945936e-09,
+      "max_eq_residual_unscaled": 3.3135900089945935,
+      "duality_gap": 0.0,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.317,
+      "deficit_below_vartheta": 0.000667207394095648,
+      "scale": 1e-12,
+      "solver": "CLARABEL",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": -9.83897543955396e-13,
+      "min_eig_primal_lmi_unscaled": -0.983897543955396,
+      "min_dual_eig_scaled": 0.8778932571552965,
+      "max_eq_residual_scaled": 5.570717527532553e-13,
+      "max_eq_residual_unscaled": 0.5570717527532553,
+      "duality_gap": 0.0,
+      "gate_v8_pass_using_lmi_eig": true,
+      "gate_v8_pass_using_cvx_dual_eig": true,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.317,
+      "deficit_below_vartheta": 0.000667207394095648,
+      "scale": 1e-12,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": 3.0284004159513313e-12,
+      "min_eig_primal_lmi_unscaled": 3.028400415951331,
+      "min_dual_eig_scaled": -1.8559893992548475e-28,
+      "max_eq_residual_scaled": 3.3135900089945934e-12,
+      "max_eq_residual_unscaled": 3.3135900089945935,
+      "duality_gap": 0.0,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.3176,
+      "deficit_below_vartheta": 6.720739409571408e-05,
+      "scale": 1.0,
+      "solver": "CLARABEL",
+      "reported_status": "infeasible",
+      "solver_error": null,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": false,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.3176,
+      "deficit_below_vartheta": 6.720739409571408e-05,
+      "scale": 1.0,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": -8.740771198505529e-05,
+      "min_eig_primal_lmi_unscaled": -8.740771198505529e-05,
+      "min_dual_eig_scaled": -5.07985211529332e-15,
+      "max_eq_residual_scaled": 2.5448806084682474e-07,
+      "max_eq_residual_unscaled": 2.5448806084682474e-07,
+      "duality_gap": 0.0,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.3176,
+      "deficit_below_vartheta": 6.720739409571408e-05,
+      "scale": 0.001,
+      "solver": "CLARABEL",
+      "reported_status": "infeasible_inaccurate",
+      "solver_error": null,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": false,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.3176,
+      "deficit_below_vartheta": 6.720739409571408e-05,
+      "scale": 0.001,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": -1.1262966098869376e-07,
+      "min_eig_primal_lmi_unscaled": -0.00011262966098869376,
+      "min_dual_eig_scaled": -3.4412642040489294e-19,
+      "max_eq_residual_scaled": 3.699804937790318e-11,
+      "max_eq_residual_unscaled": 3.6998049377903184e-08,
+      "duality_gap": 0.0,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.3176,
+      "deficit_below_vartheta": 6.720739409571408e-05,
+      "scale": 1e-06,
+      "solver": "CLARABEL",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": -7.504121913833361e-11,
+      "min_eig_primal_lmi_unscaled": -7.504121913833361e-05,
+      "min_dual_eig_scaled": 1.0319140721597962e-06,
+      "max_eq_residual_scaled": 9.035849757299835e-14,
+      "max_eq_residual_unscaled": 9.035849757299836e-08,
+      "duality_gap": 0.0,
+      "gate_v8_pass_using_lmi_eig": true,
+      "gate_v8_pass_using_cvx_dual_eig": true,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.3176,
+      "deficit_below_vartheta": 6.720739409571408e-05,
+      "scale": 1e-06,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": 3.0295995329179916e-06,
+      "min_eig_primal_lmi_unscaled": 3.0295995329179917,
+      "min_dual_eig_scaled": -5.751812981490482e-22,
+      "max_eq_residual_scaled": 3.3141891259612547e-06,
+      "max_eq_residual_unscaled": 3.314189125961255,
+      "duality_gap": 0.0,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.3176,
+      "deficit_below_vartheta": 6.720739409571408e-05,
+      "scale": 1e-09,
+      "solver": "CLARABEL",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": -1.0981325865830951e-09,
+      "min_eig_primal_lmi_unscaled": -1.098132586583095,
+      "min_dual_eig_scaled": 0.12669451196534204,
+      "max_eq_residual_scaled": 1.9268117686985973e-10,
+      "max_eq_residual_unscaled": 0.19268117686985972,
+      "duality_gap": 0.0,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": true,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.3176,
+      "deficit_below_vartheta": 6.720739409571408e-05,
+      "scale": 1e-09,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": 3.029599532918012e-09,
+      "min_eig_primal_lmi_unscaled": 3.029599532918012,
+      "min_dual_eig_scaled": -7.247050688302845e-25,
+      "max_eq_residual_scaled": 3.3141891259612726e-09,
+      "max_eq_residual_unscaled": 3.3141891259612724,
+      "duality_gap": 0.0,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.3176,
+      "deficit_below_vartheta": 6.720739409571408e-05,
+      "scale": 1e-12,
+      "solver": "CLARABEL",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": -9.834421557554219e-13,
+      "min_eig_primal_lmi_unscaled": -0.9834421557554218,
+      "min_dual_eig_scaled": 0.8778925728160687,
+      "max_eq_residual_scaled": 5.572158628659644e-13,
+      "max_eq_residual_unscaled": 0.5572158628659644,
+      "duality_gap": 0.0,
+      "gate_v8_pass_using_lmi_eig": true,
+      "gate_v8_pass_using_cvx_dual_eig": true,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.3176,
+      "deficit_below_vartheta": 6.720739409571408e-05,
+      "scale": 1e-12,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": 3.0295995329180104e-12,
+      "min_eig_primal_lmi_unscaled": 3.0295995329180103,
+      "min_dual_eig_scaled": -8.674927647093667e-28,
+      "max_eq_residual_scaled": 3.3141891259612715e-12,
+      "max_eq_residual_unscaled": 3.3141891259612715,
+      "duality_gap": 0.0,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.31766,
+      "deficit_below_vartheta": 7.207394095765096e-06,
+      "scale": 1.0,
+      "solver": "CLARABEL",
+      "reported_status": "infeasible",
+      "solver_error": null,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": false,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.31766,
+      "deficit_below_vartheta": 7.207394095765096e-06,
+      "scale": 1.0,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": -4.084334001767965e-05,
+      "min_eig_primal_lmi_unscaled": -4.084334001767965e-05,
+      "min_dual_eig_scaled": -4.785662314544267e-16,
+      "max_eq_residual_scaled": 3.347124222230491e-08,
+      "max_eq_residual_unscaled": 3.347124222230491e-08,
+      "duality_gap": 0.0,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.31766,
+      "deficit_below_vartheta": 7.207394095765096e-06,
+      "scale": 0.001,
+      "solver": "CLARABEL",
+      "reported_status": "infeasible_inaccurate",
+      "solver_error": null,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": false,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.31766,
+      "deficit_below_vartheta": 7.207394095765096e-06,
+      "scale": 0.001,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": -3.437104189059073e-08,
+      "min_eig_primal_lmi_unscaled": -3.437104189059073e-05,
+      "min_dual_eig_scaled": -2.1185855947485985e-19,
+      "max_eq_residual_scaled": 5.142991424950769e-11,
+      "max_eq_residual_unscaled": 5.1429914249507687e-08,
+      "duality_gap": 0.0,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.31766,
+      "deficit_below_vartheta": 7.207394095765096e-06,
+      "scale": 1e-06,
+      "solver": "CLARABEL",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": -1.561551855426632e-11,
+      "min_eig_primal_lmi_unscaled": -1.561551855426632e-05,
+      "min_dual_eig_scaled": 9.19552334367846e-07,
+      "max_eq_residual_scaled": 5.9957615978390875e-15,
+      "max_eq_residual_unscaled": 5.995761597839088e-09,
+      "duality_gap": 0.0,
+      "gate_v8_pass_using_lmi_eig": true,
+      "gate_v8_pass_using_cvx_dual_eig": true,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.31766,
+      "deficit_below_vartheta": 7.207394095765096e-06,
+      "scale": 1e-06,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": 3.0297194446146573e-06,
+      "min_eig_primal_lmi_unscaled": 3.0297194446146576,
+      "min_dual_eig_scaled": -5.227904976108403e-22,
+      "max_eq_residual_scaled": 3.3142490376579217e-06,
+      "max_eq_residual_unscaled": 3.314249037657922,
+      "duality_gap": 0.0,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.31766,
+      "deficit_below_vartheta": 7.207394095765096e-06,
+      "scale": 1e-09,
+      "solver": "CLARABEL",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": -1.0980854611713935e-09,
+      "min_eig_primal_lmi_unscaled": -1.0980854611713935,
+      "min_dual_eig_scaled": 0.12668662331700462,
+      "max_eq_residual_scaled": 1.9268334791763199e-10,
+      "max_eq_residual_unscaled": 0.19268334791763198,
+      "duality_gap": 0.0,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": true,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.31766,
+      "deficit_below_vartheta": 7.207394095765096e-06,
+      "scale": 1e-09,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": 3.0297194446146787e-09,
+      "min_eig_primal_lmi_unscaled": 3.0297194446146785,
+      "min_dual_eig_scaled": -2.191840914613145e-24,
+      "max_eq_residual_scaled": 3.3142490376579407e-09,
+      "max_eq_residual_unscaled": 3.3142490376579405,
+      "duality_gap": 0.0,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.31766,
+      "deficit_below_vartheta": 7.207394095765096e-06,
+      "scale": 1e-12,
+      "solver": "CLARABEL",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": -9.833966169335672e-13,
+      "min_eig_primal_lmi_unscaled": -0.9833966169335673,
+      "min_dual_eig_scaled": 0.8778925043822179,
+      "max_eq_residual_scaled": 5.572302738714148e-13,
+      "max_eq_residual_unscaled": 0.5572302738714149,
+      "duality_gap": 0.0,
+      "gate_v8_pass_using_lmi_eig": true,
+      "gate_v8_pass_using_cvx_dual_eig": true,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "C7_fixed_t_dual_infeasible",
+      "t_val": 3.31766,
+      "deficit_below_vartheta": 7.207394095765096e-06,
+      "scale": 1e-12,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": 3.0297194446146768e-12,
+      "min_eig_primal_lmi_unscaled": 3.0297194446146767,
+      "min_dual_eig_scaled": -8.668281713723336e-28,
+      "max_eq_residual_scaled": 3.3142490376579388e-12,
+      "max_eq_residual_unscaled": 3.3142490376579388,
+      "duality_gap": 0.0,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    }
+  ],
+  "section_c2_2x2_infeasible_scaled": [
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 0.01,
+      "scale": 1.0,
+      "solver": "CLARABEL",
+      "reported_status": "infeasible",
+      "solver_error": null,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": false,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false
+    },
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 0.01,
+      "scale": 1.0,
+      "solver": "SCS",
+      "reported_status": "infeasible",
+      "solver_error": null,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": false,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false
+    },
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 0.01,
+      "scale": 0.001,
+      "solver": "CLARABEL",
+      "reported_status": "infeasible",
+      "solver_error": null,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": false,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false
+    },
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 0.01,
+      "scale": 0.001,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": -9.977770785880522e-06,
+      "min_eig_primal_lmi_unscaled": -0.009977770785880523,
+      "min_dual_eig_scaled": 0.0,
+      "max_eq_residual_scaled": 1.113383521966424e-08,
+      "max_eq_residual_unscaled": 1.113383521966424e-05,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 0.01,
+      "scale": 1e-06,
+      "solver": "CLARABEL",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": -1.6463243451921507e-09,
+      "min_eig_primal_lmi_unscaled": -0.0016463243451921507,
+      "min_dual_eig_scaled": 0.029687247163402364,
+      "max_eq_residual_scaled": 7.447671402903238e-09,
+      "max_eq_residual_unscaled": 0.007447671402903238,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": true,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 0.01,
+      "scale": 1e-06,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": -1.8372112542756276e-08,
+      "min_eig_primal_lmi_unscaled": -0.018372112542756277,
+      "min_dual_eig_scaled": -5.599230362484324e-23,
+      "max_eq_residual_scaled": 1.0083888933336442e-06,
+      "max_eq_residual_unscaled": 1.0083888933336442,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 0.01,
+      "scale": 1e-09,
+      "solver": "CLARABEL",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": 1.5879585344153618e-10,
+      "min_eig_primal_lmi_unscaled": 0.15879585344153616,
+      "min_dual_eig_scaled": 0.7359512165097868,
+      "max_eq_residual_scaled": 2.1040862484030035e-10,
+      "max_eq_residual_unscaled": 0.21040862484030035,
+      "gate_v8_pass_using_lmi_eig": true,
+      "gate_v8_pass_using_cvx_dual_eig": true,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 0.01,
+      "scale": 1e-09,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": -1.837211254275796e-11,
+      "min_eig_primal_lmi_unscaled": -0.01837211254275796,
+      "min_dual_eig_scaled": 2.733999200431799e-26,
+      "max_eq_residual_scaled": 1.0083888933336453e-09,
+      "max_eq_residual_unscaled": 1.0083888933336451,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 0.01,
+      "scale": 1e-12,
+      "solver": "CLARABEL",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": -1.0193205409840459e-13,
+      "min_eig_primal_lmi_unscaled": -0.10193205409840458,
+      "min_dual_eig_scaled": 0.9467362060817527,
+      "max_eq_residual_scaled": 3.965557376608081e-13,
+      "max_eq_residual_unscaled": 0.3965557376608081,
+      "gate_v8_pass_using_lmi_eig": true,
+      "gate_v8_pass_using_cvx_dual_eig": true,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 0.01,
+      "scale": 1e-12,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": -1.8372112542757946e-14,
+      "min_eig_primal_lmi_unscaled": -0.018372112542757946,
+      "min_dual_eig_scaled": 0.0,
+      "max_eq_residual_scaled": 1.0083888933336449e-12,
+      "max_eq_residual_unscaled": 1.008388893333645,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 0.0001,
+      "scale": 1.0,
+      "solver": "CLARABEL",
+      "reported_status": "infeasible",
+      "solver_error": null,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": false,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false
+    },
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 0.0001,
+      "scale": 1.0,
+      "solver": "SCS",
+      "reported_status": "infeasible",
+      "solver_error": null,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": false,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false
+    },
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 0.0001,
+      "scale": 0.001,
+      "solver": "CLARABEL",
+      "reported_status": "infeasible",
+      "solver_error": null,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": false,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false
+    },
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 0.0001,
+      "scale": 0.001,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": -9.983180464482643e-08,
+      "min_eig_primal_lmi_unscaled": -9.983180464482642e-05,
+      "min_dual_eig_scaled": 0.0,
+      "max_eq_residual_scaled": 8.605301909415941e-11,
+      "max_eq_residual_unscaled": 8.605301909415941e-08,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 0.0001,
+      "scale": 1e-06,
+      "solver": "CLARABEL",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": -9.808321430505687e-11,
+      "min_eig_primal_lmi_unscaled": -9.808321430505688e-05,
+      "min_dual_eig_scaled": 0.0009797421263145396,
+      "max_eq_residual_scaled": 1.0072312155895202e-12,
+      "max_eq_residual_unscaled": 1.0072312155895202e-06,
+      "gate_v8_pass_using_lmi_eig": true,
+      "gate_v8_pass_using_cvx_dual_eig": true,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 0.0001,
+      "scale": 1e-06,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": 1.378587063096232e-09,
+      "min_eig_primal_lmi_unscaled": 0.0013785870630962321,
+      "min_dual_eig_scaled": 0.0,
+      "max_eq_residual_scaled": 9.999987408208406e-07,
+      "max_eq_residual_unscaled": 0.9999987408208406,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 0.0001,
+      "scale": 1e-09,
+      "solver": "CLARABEL",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": 1.240733577278242e-10,
+      "min_eig_primal_lmi_unscaled": 0.1240733577278242,
+      "min_dual_eig_scaled": 0.736307192271838,
+      "max_eq_residual_scaled": 2.0626103070426168e-10,
+      "max_eq_residual_unscaled": 0.20626103070426166,
+      "gate_v8_pass_using_lmi_eig": true,
+      "gate_v8_pass_using_cvx_dual_eig": true,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 0.0001,
+      "scale": 1e-09,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": 1.3785870630962882e-12,
+      "min_eig_primal_lmi_unscaled": 0.001378587063096288,
+      "min_dual_eig_scaled": 0.0,
+      "max_eq_residual_scaled": 9.999987408208413e-10,
+      "max_eq_residual_unscaled": 0.9999987408208413,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 0.0001,
+      "scale": 1e-12,
+      "solver": "CLARABEL",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": 1.3322451783596524e-13,
+      "min_eig_primal_lmi_unscaled": 0.13322451783596526,
+      "min_dual_eig_scaled": 0.946736518025883,
+      "max_eq_residual_scaled": 2.9879445038322446e-13,
+      "max_eq_residual_unscaled": 0.2987944503832245,
+      "gate_v8_pass_using_lmi_eig": true,
+      "gate_v8_pass_using_cvx_dual_eig": true,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 0.0001,
+      "scale": 1e-12,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": 1.3785870630958447e-15,
+      "min_eig_primal_lmi_unscaled": 0.0013785870630958446,
+      "min_dual_eig_scaled": -2.60734481852703e-32,
+      "max_eq_residual_scaled": 9.999987408208406e-13,
+      "max_eq_residual_unscaled": 0.9999987408208406,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 1e-06,
+      "scale": 1.0,
+      "solver": "CLARABEL",
+      "reported_status": "infeasible_inaccurate",
+      "solver_error": null,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": false,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false
+    },
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 1e-06,
+      "scale": 1.0,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": -1.0527955714859928e-06,
+      "min_eig_primal_lmi_unscaled": -1.0527955714859928e-06,
+      "min_dual_eig_scaled": 0.0,
+      "max_eq_residual_scaled": 2.8352084791016807e-08,
+      "max_eq_residual_unscaled": 2.8352084791016807e-08,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 1e-06,
+      "scale": 0.001,
+      "solver": "CLARABEL",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": -9.997469939121274e-10,
+      "min_eig_primal_lmi_unscaled": -9.997469939121273e-07,
+      "min_dual_eig_scaled": 6.120784222442641e-07,
+      "max_eq_residual_scaled": 1.8346262009583114e-13,
+      "max_eq_residual_unscaled": 1.8346262009583114e-10,
+      "gate_v8_pass_using_lmi_eig": true,
+      "gate_v8_pass_using_cvx_dual_eig": true,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 1e-06,
+      "scale": 0.001,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": -1.052795554032723e-09,
+      "min_eig_primal_lmi_unscaled": -1.0527955540327229e-06,
+      "min_dual_eig_scaled": -2.369844388671099e-20,
+      "max_eq_residual_scaled": 2.835208587001481e-11,
+      "max_eq_residual_unscaled": 2.835208587001481e-08,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 1e-06,
+      "scale": 1e-06,
+      "solver": "CLARABEL",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": 6.693987223342566e-13,
+      "min_eig_primal_lmi_unscaled": 6.693987223342567e-07,
+      "min_dual_eig_scaled": 0.0009483699329362431,
+      "max_eq_residual_scaled": 8.801939040686558e-13,
+      "max_eq_residual_unscaled": 8.801939040686558e-07,
+      "gate_v8_pass_using_lmi_eig": true,
+      "gate_v8_pass_using_cvx_dual_eig": true,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 1e-06,
+      "scale": 1e-06,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": 1.5760940591556212e-09,
+      "min_eig_primal_lmi_unscaled": 0.0015760940591556213,
+      "min_dual_eig_scaled": 2.733999200431799e-26,
+      "max_eq_residual_scaled": 9.999985604211404e-07,
+      "max_eq_residual_unscaled": 0.9999985604211404,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 1e-06,
+      "scale": 1e-09,
+      "solver": "CLARABEL",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": 1.3139235357089179e-10,
+      "min_eig_primal_lmi_unscaled": 0.13139235357089177,
+      "min_dual_eig_scaled": 0.7363107663298885,
+      "max_eq_residual_scaled": 2.0621956011450635e-10,
+      "max_eq_residual_unscaled": 0.20621956011450635,
+      "gate_v8_pass_using_lmi_eig": true,
+      "gate_v8_pass_using_cvx_dual_eig": true,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 1e-06,
+      "scale": 1e-09,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": 1.5760940591543492e-12,
+      "min_eig_primal_lmi_unscaled": 0.001576094059154349,
+      "min_dual_eig_scaled": -5.467998400863598e-26,
+      "max_eq_residual_scaled": 9.999985604211402e-10,
+      "max_eq_residual_unscaled": 0.9999985604211402,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 1e-06,
+      "scale": 1e-12,
+      "solver": "CLARABEL",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": 1.6127583854962156e-13,
+      "min_eig_primal_lmi_unscaled": 0.16127583854962155,
+      "min_dual_eig_scaled": 0.946736522277866,
+      "max_eq_residual_scaled": 2.9875362305136047e-13,
+      "max_eq_residual_unscaled": 0.2987536230513605,
+      "gate_v8_pass_using_lmi_eig": true,
+      "gate_v8_pass_using_cvx_dual_eig": true,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    },
+    {
+      "problem": "2x2_trace_diag_infeasible",
+      "delta": 1e-06,
+      "scale": 1e-12,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "solver_error": null,
+      "min_eig_primal_lmi_scaled": 1.5760940591544e-15,
+      "min_eig_primal_lmi_unscaled": 0.0015760940591544,
+      "min_dual_eig_scaled": -5.339842188343357e-29,
+      "max_eq_residual_scaled": 9.9999856042114e-13,
+      "max_eq_residual_unscaled": 0.99999856042114,
+      "gate_v8_pass_using_lmi_eig": false,
+      "gate_v8_pass_using_cvx_dual_eig": false,
+      "FALSE_OPTIMAL_ON_INFEASIBLE": true
+    }
+  ],
+  "section_c3_feasible_scaled": [
+    {
+      "problem": "C5_lovasz_theta_feasible",
+      "exact_theta": 2.23606797749979,
+      "theta_est": 2.2360679789084776,
+      "abs_theta_err": 1.4086878330488162e-09,
+      "scale": 1.0,
+      "solver": "CLARABEL",
+      "reported_status": "optimal",
+      "min_dual_eig": 3.0393160593650884e-10,
+      "max_eq_residual_scaled": 3.1087278010880626e-16,
+      "max_eq_residual_unscaled": 3.1087278010880626e-16,
+      "duality_gap_scaled": 2.1179600295795353e-09,
+      "duality_gap_unscaled": 2.1179600295795353e-09,
+      "gate_v8_passed": true,
+      "gate_v8_failed_checks": []
+    },
+    {
+      "problem": "C5_lovasz_theta_feasible",
+      "exact_theta": 2.23606797749979,
+      "theta_est": 2.236067713447326,
+      "abs_theta_err": 2.6405246389415993e-07,
+      "scale": 1.0,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "min_dual_eig": 1.1675954476431041e-17,
+      "max_eq_residual_scaled": 2.0682648904700108e-10,
+      "max_eq_residual_unscaled": 2.0682648904700108e-10,
+      "duality_gap_scaled": 2.70511421707198e-07,
+      "duality_gap_unscaled": 2.70511421707198e-07,
+      "gate_v8_passed": false,
+      "gate_v8_failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ]
+    },
+    {
+      "problem": "C5_lovasz_theta_feasible",
+      "exact_theta": 2.23606797749979,
+      "theta_est": 2.2358081963511207,
+      "abs_theta_err": 0.0002597811486690915,
+      "scale": 1e-06,
+      "solver": "CLARABEL",
+      "reported_status": "optimal",
+      "min_dual_eig": 0.00018280801210744557,
+      "max_eq_residual_scaled": 3.56351344233246e-14,
+      "max_eq_residual_unscaled": 3.5635134423324605e-08,
+      "duality_gap_scaled": 8.700233402112709e-10,
+      "duality_gap_unscaled": 0.0008700233402112709,
+      "gate_v8_passed": true,
+      "gate_v8_failed_checks": []
+    },
+    {
+      "problem": "C5_lovasz_theta_feasible",
+      "exact_theta": 2.23606797749979,
+      "theta_est": 3.084552295722395,
+      "abs_theta_err": 0.8484843182226052,
+      "scale": 1e-06,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "min_dual_eig": 0.19999329853381226,
+      "max_eq_residual_scaled": 1.808719813900512e-09,
+      "max_eq_residual_unscaled": 0.0018087198139005122,
+      "duality_gap_scaled": 2.084510932332752e-06,
+      "duality_gap_unscaled": 2.084510932332752,
+      "gate_v8_passed": false,
+      "gate_v8_failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ]
+    },
+    {
+      "problem": "C5_lovasz_theta_feasible",
+      "exact_theta": 2.23606797749979,
+      "theta_est": 2.2360679747885186,
+      "abs_theta_err": 2.7112712075449963e-09,
+      "scale": 1000000.0,
+      "solver": "CLARABEL",
+      "reported_status": "optimal",
+      "min_dual_eig": 1.1854883005646697e-10,
+      "max_eq_residual_scaled": 2.9959451852437215e-16,
+      "max_eq_residual_unscaled": 2.9959451852437216e-22,
+      "duality_gap_scaled": 0.008826843462884426,
+      "duality_gap_unscaled": 8.826843462884426e-09,
+      "gate_v8_passed": false,
+      "gate_v8_failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ]
+    },
+    {
+      "problem": "C5_lovasz_theta_feasible",
+      "exact_theta": 2.23606797749979,
+      "theta_est": 2.2360669996470013,
+      "abs_theta_err": 9.778527885195842e-07,
+      "scale": 1000000.0,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "min_dual_eig": -1.5939649627625194e-17,
+      "max_eq_residual_scaled": 1.862645149230957e-09,
+      "max_eq_residual_unscaled": 1.862645149230957e-15,
+      "duality_gap_scaled": 0.4364110603928566,
+      "duality_gap_unscaled": 4.364110603928566e-07,
+      "gate_v8_passed": false,
+      "gate_v8_failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ]
+    },
+    {
+      "problem": "C7_lovasz_theta_feasible",
+      "exact_theta": 3.317667207394096,
+      "theta_est": 3.3176672068888506,
+      "abs_theta_err": 5.052451790277246e-10,
+      "scale": 1.0,
+      "solver": "CLARABEL",
+      "reported_status": "optimal",
+      "min_dual_eig": 4.108206099006646e-10,
+      "max_eq_residual_scaled": 1.3960040428184938e-15,
+      "max_eq_residual_unscaled": 1.3960040428184938e-15,
+      "duality_gap_scaled": 9.710828585696163e-09,
+      "duality_gap_unscaled": 9.710828585696163e-09,
+      "gate_v8_passed": true,
+      "gate_v8_failed_checks": []
+    },
+    {
+      "problem": "C7_lovasz_theta_feasible",
+      "exact_theta": 3.317667207394096,
+      "theta_est": 3.3176870334088315,
+      "abs_theta_err": 1.9826014735713215e-05,
+      "scale": 1.0,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "min_dual_eig": -1.9294252365894657e-16,
+      "max_eq_residual_scaled": 7.836068586079407e-09,
+      "max_eq_residual_unscaled": 7.836068586079407e-09,
+      "duality_gap_scaled": 5.071585895688457e-06,
+      "duality_gap_unscaled": 5.071585895688457e-06,
+      "gate_v8_passed": false,
+      "gate_v8_failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ]
+    },
+    {
+      "problem": "C7_lovasz_theta_feasible",
+      "exact_theta": 3.317667207394096,
+      "theta_est": 3.31765110264133,
+      "abs_theta_err": 1.610475276603296e-05,
+      "scale": 1e-06,
+      "solver": "CLARABEL",
+      "reported_status": "optimal",
+      "min_dual_eig": 2.4002483533743673e-06,
+      "max_eq_residual_scaled": 1.299705517335912e-16,
+      "max_eq_residual_unscaled": 1.299705517335912e-10,
+      "duality_gap_scaled": 5.7404083313176204e-11,
+      "duality_gap_unscaled": 5.7404083313176204e-05,
+      "gate_v8_passed": true,
+      "gate_v8_failed_checks": []
+    },
+    {
+      "problem": "C7_lovasz_theta_feasible",
+      "exact_theta": 3.317667207394096,
+      "theta_est": 2.529316764906784,
+      "abs_theta_err": 0.788350442487312,
+      "scale": 1e-06,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "min_dual_eig": 0.14284796724958318,
+      "max_eq_residual_scaled": 1.3087645204072154e-09,
+      "max_eq_residual_unscaled": 0.0013087645204072156,
+      "duality_gap_scaled": 1.5292024933681942e-06,
+      "duality_gap_unscaled": 1.5292024933681942,
+      "gate_v8_passed": false,
+      "gate_v8_failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ]
+    },
+    {
+      "problem": "C7_lovasz_theta_feasible",
+      "exact_theta": 3.317667207394096,
+      "theta_est": 3.317667211878373,
+      "abs_theta_err": 4.484277393856928e-09,
+      "scale": 1000000.0,
+      "solver": "CLARABEL",
+      "reported_status": "optimal",
+      "min_dual_eig": 6.617027715735759e-10,
+      "max_eq_residual_scaled": 6.04005294704582e-16,
+      "max_eq_residual_unscaled": 6.04005294704582e-22,
+      "duality_gap_scaled": 0.009361803531646729,
+      "duality_gap_unscaled": 9.361803531646729e-09,
+      "gate_v8_passed": false,
+      "gate_v8_failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ]
+    },
+    {
+      "problem": "C7_lovasz_theta_feasible",
+      "exact_theta": 3.317667207394096,
+      "theta_est": 3.317667278130071,
+      "abs_theta_err": 7.073597529938525e-08,
+      "scale": 1000000.0,
+      "solver": "SCS",
+      "reported_status": "optimal",
+      "min_dual_eig": -2.910426160572902e-16,
+      "max_eq_residual_scaled": 2.3283064365386963e-09,
+      "max_eq_residual_unscaled": 2.3283064365386965e-15,
+      "duality_gap_scaled": 0.14726303005591035,
+      "duality_gap_unscaled": 1.4726303005591036e-07,
+      "gate_v8_passed": false,
+      "gate_v8_failed_checks": [
+        "solver.clarabel_certified_receipt"
+      ]
+    }
+  ],
+  "recommended_patches": [
+    {
+      "id": "P1_close_dynamic_import_bypasses",
+      "target": "_ast_audit_script + runtime hook",
+      "fix": "Extend AST scan to direct imports of clarabel/scs/ecos/osqp/mosek/sdpa, importlib.import_module, __import__, exec/eval; better, inject a read-only sitecustomize/sys.modules audit inside _run_evaluator verifying cvxpy/clarabel/scs were not loaded without a receipt."
+    },
+    {
+      "id": "P2_scale_invariant_receipt",
+      "target": "_check_solver_receipt",
+      "fix": "Require problem_scale/rhs_norm, dual_matrix_norm, primal_obj, dual_obj, min_primal_eig, max_ineq_residual; enforce relative inequalities: min_dual_eig / max(1, dual_matrix_norm) >= -1e-9, max_eq_residual / max(1, rhs_norm) <= 1e-8, |primal_obj - dual_obj| / max(1, |primal_obj|, |dual_obj|) <= 1e-7, and require |duality_gap - |primal_obj - dual_obj|| <= 1e-12."
+    },
+    {
+      "id": "P3_no_self_attestation",
+      "target": "verifier architecture",
+      "fix": "Require exported dual matrix/vector certificates (e.g., NPZ/JSON) verified independently by the gate in exact Fraction or independent dual-solver replay, OR accept per-problem receipts list (one per SDP solved) instead of a single scalar dict."
+    },
+    {
+      "id": "P4_strict_manifest_uses_sdp_type",
+      "target": "_check_solver_receipt",
+      "fix": "Check `uses_sdp is True` rather than `bool(manifest.get('uses_sdp'))`, so string 'false' is not treated as true."
+    }
+  ]
+}

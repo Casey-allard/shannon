@@ -1,0 +1,29 @@
+{
+  "agent": "r2_p3_w07",
+  "pod": "pod3_globald",
+  "subteam": "terwilliger_d4_booleanity",
+  "claim": "The exact H_0-reduced 3-point Terwilliger/Lasserre-2 SDP on P_4(vartheta) for C_7^4 (1,350 vars, 19 B_4-isotypic blocks, max 44x44, sum 368 after B_0 projection) breaks strictly below 1.000000 — breaking Bucket 25/26's 2-point LP wall at d=4: M0+M1 gives certified upper bound Phi_4(vartheta) <= 0.99028562 (margin 0.009714, 38.6x residual penalty 2.517e-4); M0+M1+MQ gives certified upper bound Phi_4(vartheta) <= 0.94324009 (margin 0.056760, 368x residual penalty 1.544e-4) and certified lower bound min E_edge >= 0.04162185 (72x residual penalty 5.796e-4). Tight C_5^2 and C_5^4 controls hit Phi = 1.00000000 identically via CLARABEL.",
+  "status": "numerical",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": [
+    "script.py",
+    "proto_terwilliger.py",
+    "clarabel_controls_and_verify.py",
+    "scs_preview_d4.py",
+    "certify_d4_dual.py"
+  ],
+  "outputs": [
+    "output.json",
+    "clarabel_controls.json",
+    "certified_dual_d4.json"
+  ],
+  "files": [
+    "README.md"
+  ],
+  "falsifier": "Re-run `CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error clarabel_controls_and_verify.py` (CLARABEL d=1..3 and C_5^2..4 controls) and verify any brute-force q^d x q^d identity exceeds 1e-11 or any C_5^{2,4} control drops below 1-1e-6; or exhibit an explicit x in P_4(vartheta) with Phi_4(x) > 0.94324009 or E_edge(x) < 0.04162185 (or refute the box bounds a_o in [0,c], lam_z in [0,lam_0], |T_hat| <= c*lam_0).",
+  "closed_bucket_check": {
+    "closest_buckets": [25, 26, 27],
+    "why_not_closed": "This is a finite-d (d=4) SDP diagnostic specifically assigned to break Bucket 25/26's degree-2 RLT-2+Shor LP wall (Phi_4 = 1.000000) on P_4(vartheta) using 3-point PSD moments M0, M1, and clique localizer MQ. It does NOT propose a fixed-level Terwilliger hierarchy as an all-d Theta(C_7) upper bound (Bucket 27 already proves every fixed level k satisfies vartheta_k(C_7^d)^{1/d} -> vartheta(C_7))."
+  }
+}

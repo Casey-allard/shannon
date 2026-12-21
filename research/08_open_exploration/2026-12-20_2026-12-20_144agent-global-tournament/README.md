@@ -75,6 +75,24 @@ Dated entries, newest last. Record negative results too.
   `MASTER_OBSTRUCTION_MAP_APPEND_01.md` preserved intact). Note
   `verify_candidate.py` default PATH `python3` (3.14) vs Python 3.15
   (`numpy`/`scipy`/`cvxpy`/`clarabel`/`scs`) must be pinned in Round 2.
+- **2026-12-21 03:18 EST** — Complete **Round-2 AGY** (`runs/round2_agy/`,
+  144/144 unique agents, 0 errors, strict isolation from `runs/round2/`) under
+  **Gate v8 (`2026-12-20-v8`, pinned to Python 3.15, `27/27 PASS`)**:
+  `5/5` standard `manifest.json` fail Gate v8 (`0` proof-verified survivors,
+  `escalation_triggered: false`, corridor unchanged); off-name diagnostic
+  `r2_p2_w13/blindspot_manifest.json` passes `55/55` as an intentional killed
+  trap. **NEW `d=6` RECORD `M=1,119`** (`10/10` unique maximal sets, rate
+  `3.222095050286`); **`d=4` 3-point Terwilliger SDP** breaks Buckets 25–26 on
+  `P_4(vartheta)` (`cl=True: max Phi_4=0.941844, min E_edge=0.042270`,
+  `CLARABEL optimal`) while saturating `P_4(3.30)` at `(1, 0)`; **Bucket 27
+  `d=4` erratum corrected** (`theta_3(C_7^4) ≈ 119.5367`, root `3.306552`,
+  `alpha<=119`); **`p2_w12` proved for all `k>=1`** and killed as a `Theta(C_7)`
+  engine; **`Paley(17)` `H_8`** (`3.301694`) supersedes `Petbar`; **`21/21`
+  standalone pure Lean 4.32.2 modules** (`0` errors, `0` `sorry`, `19/21` strict
+  zero-warning, `429/429` inline `#print axioms`, `ShannonC7/` untouched).
+  **Buckets 38–44** integrated into `MASTER_OBSTRUCTION_MAP_2026-12-20.md` §9;
+  full brief in `SYNC_02_AGY.{md,json}` and
+  `MASTER_OBSTRUCTION_MAP_APPEND_02_AGY.md`.
 
 ## Claims
 
