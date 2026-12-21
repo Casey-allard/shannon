@@ -1,0 +1,47 @@
+{
+  "name": "c7-l-w1",
+  "role": "direct worker, Pod L, Phase 8 task-90",
+  "direction": "Exact infeasibility certificate attempt for 90-orbit size-22 row-fibre model via HiGHS tuned MIP/direct API",
+  "status": "phase8_partial_stopped_by_lead_deadline: rigorous 21<=alpha(Q^2)<=22 unchanged; 90 known orbits with sparse orbit cuts (11748 rows incl duplicates; 10646 unique); HiGHS 180s run kTimeLimit nodes3590 no incumbent; 600s run stopped at228.8s/10689nodes/54.53%explored with BestSol inf, no status2; no certificate; no new orbit; no 22-set",
+  "claims": [
+    {
+      "id": "C1",
+      "status": "computer_checked_partial",
+      "statement": "Built 98-binary-variable MILP (q_i=[m_i>=1], r_i=[m_i>=2]), clique constraints, sum=22, m0=1, and sparse exact-assignment cuts sum_{ones} y <=21 for all m0=1 images of the 90 known orbits. Direct HiGHS model rows: 11748 cuts (duplicates from orbit147/98 images repeated by perms; logical unique10646).",
+      "evidence": ["scripts/p8_highs_proof.py", "outputs/p8_highs_log.txt", "outputs/p8_state.json"]
+    },
+    {
+      "id": "C2",
+      "status": "honest_partial_no_certificate",
+      "statement": "HiGHS direct API with 8 threads, parallel on, presolve on, symmetry detection on, mip_heuristic_effort=0, mip_rel_gap=0, objective0: 180s run returned HighsModelStatus.kTimeLimit with3590 nodes, primal_status0, dual_status0, has_x False, bound0. A second 600s-limit run was stopped at lead deadline after228.8s wall, 10689 nodes, 54.53% B&B explored, BestBound0, BestSol inf, has_x False. No status2/Infeasible certificate; enumeration certificate remains incomplete.",
+      "evidence": ["outputs/p8_highs_log.txt", "outputs/p8_highs_result.json", "outputs/p8_highs_log600.txt", "outputs/p8_state.json"]
+    },
+    {
+      "id": "C3",
+      "status": "verified_prior",
+      "statement": "All90 known orbits lift-UNSAT (prior phases); no new phase8 orbit found; no SAT lift/22-set. Earlier LP with all90 cuts gave optimum24.1538461538 (not decisive). Rigorous interval remains21<=alpha(Q^2)<=22; alpha(Q^2)<=21 NOT proved.",
+      "evidence": ["phase5/6/7 audit outputs", "outputs/p8_state.json", "README.md"]
+    },
+    {
+      "id": "C4",
+      "status": "cleanup",
+      "statement": "No binaries or scratch intermediates remain; long MILP process stopped; state/log saved for continuation. Lead instructed wrap due deadline.",
+      "evidence": ["outputs/p8_state.json", "README.md"]
+    }
+  ],
+  "evidence": [
+    "README.md",
+    "scripts/p8_highs_proof.py, qh_common.py, csp_general.py",
+    "outputs/p8_highs_log.txt, outputs/p8_highs_log600.txt, outputs/p8_highs_result.json, outputs/p8_state.json, outputs/qh_max_cliques.json"
+  ],
+  "blockers": [
+    "No HiGHS status2/Infeasible certificate. 180s run kTimeLimit; longer run stopped at lead deadline at54.53% B&B explored, no incumbent.",
+    "No new orbit; no 22-set/SAT lift; enum incomplete only in certificate sense (all90 known lifts UNSAT).",
+    "LP bound24.1538 not decisive."
+  ],
+  "next_steps": [
+    "Run single long zero-objective HiGHS direct solve (8 threads) for ~450-600s under free CPU; completion needs genuine status2 Infeasible. If returned with all known orbit cuts and all lifts UNSAT -> alpha(Q^2)<=21 -> exact21 with verified21-set.",
+    "Optionally dedupe cuts to10646 unique rows to save solver work; keep cuts only m0=1 images; save full log/status.",
+    "If any incumbent/new pattern found, lift-test with csp_general.py; if SAT verify22 points (231 pairs 0 conflicts) and report alpha=22."
+  ]
+}

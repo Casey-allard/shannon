@@ -1,0 +1,58 @@
+{
+  "name": "c7-l-w4",
+  "role": "direct worker, Pod L phase 8 — stronger MILP formulations/case splits for size-22 orbit completion",
+  "direction": "Starting from canonical known90 orbits, test m0=1 normalization, split-by-k double rows, variable branch cases, and recursive branching with all known orbit cuts; audit phase8 siblings.",
+  "status": "phase8 PARTIAL: no complete certificate; attempts mostly kTimeLimit, one isolated branch m0=1,m1=2 kInfeasible3.2s, recursive branching killed at deadline incomplete. Certified bounds remain 21<=alpha(Q^2)<=22; exact OPEN; no22-set; no lift SAT; no global status2.",
+  "claims": [
+    {
+      "id": "P8-W4-1",
+      "statement": "m0=1 normalization model (valid since all-2 pattern infeasible) with only m0=1 Aut(Q)-image cuts: cuts10646, rows12075; ran60s -> HighsModelStatus.kTimeLimit, no valid incumbent (65.4s wall). Not a proof.",
+      "status": "numerical timeout only",
+      "evidence": ["scripts/01_m0eq1_test.py", "outputs/m0eq1_test.json", "outputs/01_run.log"]
+    },
+    {
+      "id": "P8-W4-2",
+      "statement": "Split by k=number of double rows (known k0=84,k1=3,k2=1,k3=2 orbits): k=0 cuts10142,k=1 cuts300,k=2 cuts108,k=3 cuts96; each 25s -> kTimeLimit no valid incumbent. Random-objective search k=0..3 found only known orbits; k>=4 no valid incumbent in12s. No new orbit.",
+      "status": "timeouts; no new witness",
+      "evidence": ["scripts/02_split_k.py", "outputs/split_k.json", "outputs/02_run.log"]
+    },
+    {
+      "id": "P8-W4-3",
+      "statement": "Variable branch v=1 with m0=1: val0 ->20s kTimeLimit; val1 ->20s kTimeLimit; val2 -> kInfeasible in3.2s. This is only one isolated subcase; remaining branches not exhausted. Recursive variable-branching MILP (4s node limit, all90 cuts) killed at lead deadline before saving stats; incomplete.",
+      "status": "partial subcase proof only; no global certificate",
+      "evidence": ["scripts/03_branch_mv.py", "scripts/04_recursive_branch.py", "outputs/branch_v1.json", "outputs/03_run.log", "outputs/04_run.log"]
+    },
+    {
+      "id": "P8-W4-4",
+      "statement": "Phase8 sibling audit snapshot: w2 consolidation bounds unchanged; w3 B&B outputs empty at inspection; lead SA bestP=0/sa_new empty; no new orbit/completion claim from any worker. All known90 lifts UNSAT per phase7 audits (w5 CSP171 patterns all UNSAT). Hence alpha(Q^2) stays open in {21,22}.",
+      "status": "audit snapshot",
+      "evidence": ["README.md", "outputs/phase8_final.json"]
+    }
+  ],
+  "evidence": [
+    "README.md",
+    "scripts/01_m0eq1_test.py",
+    "scripts/02_split_k.py",
+    "scripts/03_branch_mv.py",
+    "scripts/04_recursive_branch.py",
+    "outputs/phase8_final.json",
+    "outputs/m0eq1_test.json",
+    "outputs/split_k.json",
+    "outputs/branch_v1.json",
+    "outputs/01_run.log",
+    "outputs/02_run.log",
+    "outputs/03_run.log",
+    "outputs/04_run.log",
+    "outputs/SHA256SUMS.txt"
+  ],
+  "blockers": [
+    "Only isolated branch m0=1,m1=2 returned kInfeasible in3.2s; all other tested branches/cases returned kTimeLimit without valid incumbent. Recursive branch search was killed before completing or saving stats.",
+    "No global HiGHS status2/infeasible; no exhaustive orbit certificate; no new orbit; no SAT lift.",
+    "Exact alpha(Q^2) remains open in {21,22}; no22-set found; all known90 lifts UNSAT."
+  ],
+  "next_steps": [
+    "Continue recursive variable branch-and-bound (short node time limits, prune infeasible leaves) from the m0=1 model; the m1=2 infeasible leaf shows sub-MILP pruning can be fast. Track full tree coverage/completion before claiming proof.",
+    "Explore clique-sum branching and carry the isolated infeasibility cuts upward; only a complete branch proof or global HiGHS status2 with all lifts UNSAT certifies alpha(Q^2)=21.",
+    "Audit w3 C++ B&B when outputs appear; SA alone is heuristic, not a proof."
+  ]
+}

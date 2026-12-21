@@ -77,6 +77,11 @@ Dated entries, newest last. Record negative results too.
   general nonlinear/window global minimizers remain open. `α(Q_H²)` still
   [21,22]; 90 orbits UNSAT, incomplete. Pod V: 39 entries, 0 solution claims.
   See `PHASE7_SYNTHESIS.md`.
+- **2026-12-21 15:59 EST (Phase 8)** — Entropy-gap `H≥(17/16)L_n` or
+  `H≥(2/3)n ln7` remains unproved/no counterexample; u1 face reduced to
+  `||p||²≤7^{-2n/3}`. Q_H histogram decomposition eliminates nonbinary
+  a=1,2,3 orbits; only binary a=0 and a≥4 open. Pod V: 32 entries, 0 solution
+  claims. See `PHASE8_SYNTHESIS.md`.
 
 ## Claims
 

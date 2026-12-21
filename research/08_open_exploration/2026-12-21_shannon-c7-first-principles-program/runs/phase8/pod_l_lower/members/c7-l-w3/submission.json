@@ -1,0 +1,44 @@
+{
+  "name": "c7-l-w3",
+  "role": "direct worker, Pod L phase8, exact raw-pattern verification and custom B&B prototypes",
+  "task": "task-90",
+  "direction": "Custom exact B&B for all m in{0,1,2}^49 sum22 clique constraints; compare raw feasible patterns with known90 orbits (23912 raw images); find new pattern or prove only90.",
+  "status": "PARTIAL: verified canonical90 orbits expand to exactly23912 valid distinct raw patterns; custom B&B prototypes written but did NOT exhaust; no new raw pattern found; exhaustion/only90 NOT proved; no SAT lift; interval remains21<=alpha(Q^2)<=22.",
+  "claims": [
+    {
+      "id": "P8-1",
+      "status": "proved by exact expansion + constraint checking",
+      "statement": "The canonical90 Aut(Q)-orbits (sizes294x73,147x16,98x1) expand to exactly23912 distinct raw m patterns; per-orbit image counts match declared sizes; all23912 satisfy sum22, entries in{0,1,2}, and sum_{v in C}m_v<=4 for all1379 maximal cliques. Thus the known raw image set has exact size23912 (matches expected raw count).",
+      "evidence": "scripts/verify_known_raw.py; outputs/known_raw_verification.json; outputs/max_cliques.txt"
+    },
+    {
+      "id": "P8-2",
+      "status": "incomplete / not proved; prototypes only",
+      "statement": "Custom C++ B&B prototypes (ternary MRV/cap search m22_bb.cpp; binary-support incremental-cap B&B binary_bb*.cpp with x0=1) did not finish raw enumeration. Binary B&B found only12 solutions in first10^6 nodes(~1.8s) before nontermination; ternary DFS found no first solution in short test. Therefore no proof that only90 orbits exist and no new pattern beyond known23912 found. No SAT lift/no22-set/no M22_FOUND.",
+      "evidence": "scripts/m22_bb.cpp; scripts/binary_bb.cpp; scripts/binary_bb2.cpp; scripts/binary_bb_x0.cpp; README.md"
+    }
+  ],
+  "evidence": {
+    "scripts": [
+      "scripts/verify_known_raw.py",
+      "scripts/m22_bb.cpp",
+      "scripts/binary_bb.cpp",
+      "scripts/binary_bb2.cpp",
+      "scripts/binary_bb_x0.cpp"
+    ],
+    "outputs": [
+      "outputs/known_raw_verification.json",
+      "outputs/max_cliques.txt"
+    ],
+    "readme": "README.md"
+  },
+  "blockers": [
+    "Custom exact B&B did not finish; raw enumeration of all feasible m is incomplete. only90/exhaustion not proved.",
+    "No new raw pattern found; no22-set; exact alpha(Q^2) remains in{21,22}; no proof alpha<=21.",
+    "Need stronger pruning/memoization/symmetry or lead's symmetry-broken MILP to complete raw count comparison."
+  ],
+  "next_steps": [
+    "Continue improved B&B with stronger clique-cover/LP upper bounds, symmetry breaking under Stab0, or lead's symmetry-broken MILP; if total raw solutions equals known23912 exactly => only90 orbits and (all lifts UNSAT) alpha(Q^2)=21.",
+    "Any new raw m: lift-test via MAC; SAT=>verified22-set; if all lifts UNSAT with exhaustion then alpha=21 exact."
+  ]
+}

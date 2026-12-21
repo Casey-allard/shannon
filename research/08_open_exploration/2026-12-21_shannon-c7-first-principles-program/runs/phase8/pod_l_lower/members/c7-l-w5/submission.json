@@ -1,0 +1,54 @@
+{
+  "name": "c7-l-w5",
+  "role": "direct worker Pod L Phase 8",
+  "direction": "Penalty local search / simulated annealing over size-22 row-fibre patterns m in {0,1,2}^49 (sum22) minimizing maximal-clique violations; escape the known canonical90 orbit union; MILP random sampling; exhaustive lift CSP on any new pattern.",
+  "status": "Phase 8 completed: penalty SA ran 914 chains / 2,237,132 steps (45 s), best penalty0 reached only at known feasible patterns, 0 new feasible patterns found; canonical90 raw orbit images (23912) cover all 171 known collected patterns; 5 extra MILP-sampled patterns all known and exhaustively UNSAT; no 22-set; alpha(Q^2) remains in {21,22}.",
+  "claims": [
+    {
+      "id": "P8-orbit-closure",
+      "status": "exact computation",
+      "statement": "Lead canonical known_union_all.json contains 90 size-22 orbits. Their raw Aut(Q)-orbit images (Aut order 294) give 23912 distinct encoded patterns (base-3 encoding). All 171 collected known patterns from the phase-7 loader lie in these raw images (171/171 covered), so the canonical90 is orbit-closed over all known patterns."
+    },
+    {
+      "id": "P8-penalty-SA",
+      "status": "heuristic search with exact penalty arithmetic",
+      "statement": "Penalty P(m)=sum over 1379 maximal cliques C of max(0, sum_{x in C} m_x -4) for m in {0,1,2}^49, sum m=22. Unit-transfer moves i->j; delta computed via clique incidence bitsets (Delta = #{C in C_j\\C_i: S_C>=4} - #{C in C_i\\C_j: S_C>=5}), maintained by A4/A5 threshold bitsets. SA chains start from known patterns perturbed by 1-6 random unit moves (75%) or random capacity-2 compositions (25%), T from 1.2 to 0.03, 2500 steps/chain. Run SA_BUDGET=45 s: 914 chains, 2237132 steps; best penalty reached 0 only at known patterns; 0 new feasible patterns (not in raw known images); new_patterns.json empty; no SAT lift (found_sat=false)."
+    },
+    {
+      "id": "P8-milp-samples",
+      "status": "computed + exhaustive CSP",
+      "statement": "MILP random-objective sampling: 5 feasible size-22 patterns obtained from 11 trials within 25 s (integer bounds 0..4, sum22 over 1379 maximal-clique constraints, sometimes forcing m_v>=2). All 5 lie in the raw90 known image set and all 5 are exhaustively UNSAT under the phase-7 AC-3+MRV lift CSP H_m -> complement(Q) (nodes 23,23,23,23,55505). Outputs/milp_sample_check.json."
+    },
+    {
+      "id": "P8-coverage",
+      "status": "heuristic coverage record",
+      "statement": "No new feasible size-22 pattern/orbit found; canonical90 raw set not escaped in this search. Sibling orbit enumeration remains incomplete (phase-7 MILPs hit time limits with 0 new orbits), so alpha(Q^2) remains in {21,22}; certified interval 21<=alpha(Q^2)<=22 unchanged; not a proof alpha=21."
+    },
+    {
+      "id": "P8-rates-H3",
+      "status": "context from prior phases",
+      "statement": "If alpha(Q^2)=21 pure Q^2 product rate sqrt(21)=4.582575695; if 22 rate sqrt(22)=4.690415760; both < theta(Q)=5.216754753; product families capped at sqrt22; theta(Q^2)=27.214530 far above finite bounds. H3 route closed per Phase-6 synthesis (exact PSD U1=4.06288159,U2=4.01221759 force C>=21/U^2 and C rho2(Q)>=21/U2=5.234013>theta(Q)); universal finite H3 open. Theta(Q)=theta(Q)=>Theta(C7)=theta one-way open."
+    }
+  ],
+  "evidence": [
+    "README.md",
+    "scripts/escape_search.py",
+    "outputs/escape_search.json",
+    "outputs/escape_search.log",
+    "outputs/new_patterns.json",
+    "outputs/milp_sample_check.json",
+    "outputs/p8_summary.txt"
+  ],
+  "blockers": [
+    "No new feasible size-22 pattern/orbit found: 2.24M SA penalty steps and MILP sampling revisited only the known raw90 image set (23912 patterns).",
+    "Known orbit enumeration remains incomplete (phase-7 sibling MILPs time-limited, 0 new orbits); unenumerated Aut(Q)-orbits of feasible size-22 patterns remain the open search space.",
+    "Exact alpha(Q^2) remains in {21,22}; no 22-set found; no proof alpha=21.",
+    "SA search is heuristic (finite 45 s run); no exhaustive proof over all feasible m; no all-n theta-rate family (product rates capped at sqrt22<theta(Q))."
+  ],
+  "next_steps": [
+    "Run longer/more diverse penalty search (2-unit/k-opt moves, tabu, parallel restarts) or exhaustive enumeration of all Aut(Q)-orbits of feasible size-22 patterns; if all UNSAT, alpha(Q^2)<=21.",
+    "If any new feasible pattern is found, run exhaustive AC-3+MRV lift CSP H_m->complement(Q); if SAT verify 231 pairs and save/lift to 1078 words in C7^6.",
+    "Investigate structural invariant/certificate for UNSAT of H_m->complement(Q) to avoid per-orbit search.",
+    "Continue theta-tightness investigation for Q and the one-way implication Theta(Q)=theta(Q)=>Theta(C7)=theta; universal finite H3 remains open."
+  ]
+}

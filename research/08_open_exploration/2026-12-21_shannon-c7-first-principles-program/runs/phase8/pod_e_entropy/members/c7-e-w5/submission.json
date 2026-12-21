@@ -1,0 +1,86 @@
+{
+  "member": "c7-e-w5",
+  "phase": 8,
+  "task": "task-88",
+  "role": "Pod E phase-8 PTC harness: entropy-gap reductions, candidate margin table, member-claim audit",
+  "status": "partial",
+  "harness_status": "PASS",
+  "harness_checks": 5,
+  "mission_result": "Exact reductions verified: H>=(17/16)L_n => nDelta>=I_q/16 => TRMI(1/16); H>=(2/3)n ln7 => H>=(17/16)L_n and TRMI(beta0=.08172655709>1/16); u1 face norm floor ||p||^2<=7^{-2n/3} => H>=H2>=(2/3)nln7; qx<=m^{1/16} <=> H2>=(17/16)L_n <=> norm2<=m^{17/16}. 16-row candidate table: all known window candidates pass H gap, H2 gap, qx/norm bounds, H floor and TRMI(1/16)/TRMI(beta0); u1 hyperplane tightest (H=3.89182030, L=3.59778584, gap17=.069173, floor23 equality, qx .745251<=m^{1/16}=.798627, norm2 .020408<=m^{17/16}=.021870, Delta=.0980115). H deformation s=.6 exact KKT/SOSC non-global has H=H2=ln49 equality in H/H2 floors, passes entropy gaps/TRMI(1/16)/beta0 but fails TRMI(1/8) ratio .11694495. Outside crystal s=.7 and s=1 code10 fail gaps/bounds/TRMI(1/16). No proof of entropy-gap lemma and no certified-global violation found.",
+  "status_detail": "5/5 checks PASS. (1) implications.exact_reductions: symbolic proofs + rational-interval constants ((2/3)ln7=1.29727343>(17/16)ln\u03b8=1.27421576, beta0=.08172655709>.0625, delta0=.09801154512). (2) entropy_gap.table: 16 rows computed with exact rational/interval arithmetic where possible (S62,S65,p*,n2 S20,n1 BranchA,n4 product,H deform,u1 hyperplane,crystal s=.7,s=1 code10) and numeric for other u1 face points; all window rows pass all entropy/H2/qx/norm/TRMI(1/16)/TRMI(beta0) flags; u1 hyperplane tightest; H deform non-global equality in H and H2 floors; outside rows fail expected. Equivalence qx<=m^1/16 iff norm<=m^17/16 iff H2>=17/16L, H_floor=>Hgap=>TRMI1/16, H_floor=>TRMIbeta0, face norm floor=>H floor all verified row-by-row. (3) audit.phase8_member_claims: w1 entropy_floor/gap/known_ratio tables agree; w2 face entropy sampling 7/400/357 points zero violations max norm ratio .933; w4 entropy table window pass; w4 ph_artifact_check/global_search_n3.log correct earlier pH tie: p1\u2297p2 has strictly lower energy than p_H for s>u1, pHtie=False; no proof/counterexample. (4) inventory audited.",
+  "candidate_name": "Entropy-gap sufficiency for TRMI(1/16) / TRMI(beta0): prove H(p)>=(17/16)L_n (or H>=(2/3)n ln7, or u1 face ||p||\u00b2<=7^{-2n/3}) for all window global minimizers; all known candidates pass, u1 hyperplane sharp equality; unproved",
+  "definition": "C7 on Z7; W_s=I+sA(C7); W_s^{otimes n}(x,y)=s^{a(x,y)} if all coordinates equal or adjacent else 0; a=#adjacent coords. m_n(s)=min_{p in Delta} p^T W^{otimes n}p; q=p_xp_y W/m; H=-sum p log p; L_n=-ln m_n(s); nDelta_n=H-L_n; Lambda_n=E_q[a]/n; I_q=L_n-n Lambda_n ln(1/s)<=L_n. q_x=sum p_x^2/m=|p|^2/m; H2=-ln sum p_x^2=L_n+ln(1/q_x). H_gap: H>=(17/16)L_n. H_floor: H>=(2/3)n ln7. delta0=(2/3)ln7-ln theta=.098011545123; beta0=delta0/ln theta=.081726557092. u1=1/(2cos(pi/7))=.5549581320873712; theta=7/(1+2u1)=3.3176672073940954. EOH out of scope.",
+  "laws": [
+    "H>=(17/16)L_n => nDelta=H-L_n>=(1/16)L_n; I_q=L_n-n Lambda ln(1/s)<=L_n (Lambda>=0, ln(1/s)>=0) => nDelta>=I_q/16 => TRMI(1/16)",
+    "H>=(2/3)n ln7 => H>=(17/16)L_n because L_n/n<=ln theta and (2/3)ln7=1.29727343>(17/16)ln theta=1.27421576; also Delta>=(2/3)ln7-ln theta=delta0 and I_q/n<=ln theta => Delta>=beta0 I_q/n with beta0=.08172655709>1/16",
+    "H>=H2=-ln sum p_x^2; ||p||^2<=7^{-2n/3} => H2>=(2n/3)ln7 => H>=(2/3)nln7 (u1 face; any p with norm floor)",
+    "q_x=|p|^2/m; H2=-ln sum p_x^2=L_n+ln(1/q_x); H2>=(17/16)L_n <=> q_x<=m^{1/16} <=> ||p||^2<=m^{17/16}",
+    "H deformation p_H at s=.6: exact boundary KKT strict SOSC non-global, m=179/6125, H=H2=ln49, qx=125/179, norm2=1/49; H/H2 floors equality, H\u221217/16L=.138275, passes TRMI(1/16) and beta0; fails TRMI(1/8) ratio .11694495; entropy gaps alone not enough for TRMI(1/8)",
+    "Outside window crystal n2 s=.7: H=2.481728<2.594547, L=2.340274, H\u221217/16L=-.004813<0, H2gap=-.055064<0, qx=.912832>.863927, norm=.087907>.083197, Delta=.070727<delta0; s=1 code10 H=L=ln10, gap17=-.143912, qx=1>.865964, norm=.1>.086596, Delta=0; both fail"
+  ],
+  "calibration": [
+    {
+      "test": "Core constants and exact inequality constants",
+      "result": "PASS: u1=.5549581320873712, theta=3.3176672073940954, ln theta=1.19926188758, ln7=1.94591014906, delta0=.098011545123, beta0=.081726557092. (2/3)ln7=1.29727343270 > (17/16)ln theta=1.27421575555; beta0>1/16=.0625; gap constant (2/3ln7-17/16ln\u03b8)=.023057677>0.",
+      "artifact": "outputs/ptc_phase8_report.json#core.constants,implications.exact_reductions"
+    },
+    {
+      "test": "Exact implications H_gap=>TRMI(1/16), H_floor=>H_gap & TRMI(beta0), norm floor=>H floor, qx/H2/norm equivalence",
+      "result": "PASS: symbolic derivations verified and constants checked in rational intervals; row-wise on all 16 candidate rows: H_ge_17over16L iff TRMI1over16 (all window), H_ge_floor23 => H_gap and TRMIbeta0 (all rows), qx<=m^1/16 iff norm2<=m^17/16 iff H2>=17/16L (all rows), u1 face norm floor=>H floor (all u1 rows).",
+      "artifact": "outputs/ptc_phase8_report.json#implications.exact_reductions,entropy_gap.table"
+    },
+    {
+      "test": "16-row candidate entropy/H2/norm/qx margin table",
+      "result": "PASS: all window rows pass all checks. u1 hyperplane: H[3.891820292,3.891820297], L[3.597785637,3.597786038], H\u221217/16L\u2248+.069173, H\u2212floor23=0 equality, qx .745251<=m^1/16=.798627, norm2=.020408<=m^17/16=.021870, Delta .0980115, TRMI ratio .093411. H deform s=.6: H=ln49 equality H/H2 floors, gap17 .138275, non-global KKT/SOSC, passes TRMI1/16/beta0, fails1/8 ratio .11694495. S62 gap17 .197186/gap23 .076813; S65 .228209/.106755; p* .265869/.156580; n2 S20 .214796/.140919; n1 BranchA .256710/.214391; n4 product .429591/.281838; u1 p2 .298103/.251987; p1\u2297p2 .551525/.482352; all pass. Outside crystal .7 gap17=-.004813,gap23=-.112819,qx .912832>.863927,norm .087907>.083197; s=1 code10 gap17=-.143912,Delta0,qx1>.865964; fail expected.",
+      "artifact": "outputs/ptc_phase8_report.json#entropy_gap.table"
+    },
+    {
+      "test": "Audit phase8 w1/w2/w4 artifacts",
+      "result": "PASS audit: w1 entropy_floor_candidate window holds/outside fails; w1 entropy_gap_table tightest H gap .069173 at u1 hyperplane, all window rows pass 17/16,H2,2/3; w1 known_ratio_table min .09341109 at hyperplane, candidate betas below .0934 not refuted; w2 01 face entropy search counts 7/400/357 points, zero violations, max norm/qx ratio .933165<1; w4 entropy_gap_table window rows all pass; w4 ph_artifact_check all pH_minus_product>0 and global_search_n3.log pHtie=False correct earlier w4 global_search.log pH tie at s=.5552/.5560: p1\u2297p2 has lower energy than p_H for s>u1, so p_H not global there. No entropy-gap proof or new global violation. Late w3 outputs: 01_entropy_gap_checks 14 rows/zero window failures/tightest .069173, 02_face_n1_exact 7 vertices maxnorm .230851<=.273276/minH1.527638>floor; w4 global_search_n3.json all pH_is_global_tie=False (p1\u2297p2 beats p_H for s>u1), numeric only. Consistent.",
+      "artifact": "outputs/ptc_phase8_report.json#audit.phase8_member_claims,audit.phase8_inventory"
+    }
+  ],
+  "blocker": "Entropy-gap lemma unproved: no proof of H(p)>=(17/16)L_n for all window global minimizers, nor stronger H>=(2/3)n ln7, nor u1 face norm floor ||p||^2<=7^{-2n/3}; all known window candidates pass with equality at u1 hyperplane (H=H2=ln49, Delta=delta0 sharp). H deformation p_H s=.6 shows entropy gaps can hold on a non-global KKT/SOSC point that fails TRMI(1/8); gaps imply only TRMI(1/16)/beta0. Linear K^perp polynomial method covers only linear Fourier support; nonlinear u1 face points and s>u1 global minimizers unclassified. No certified-global violation of entropy gaps found. Conditional on H_gap, TRMI(1/16) and Phase-7 integration give Theta<=3.3141480544<theta; conditional on H_floor, TRMI(beta0) gives Theta<=3.31277934; both conditional/unproved. Outside-window crystal s=.7 and s=1 codes fail gaps as expected. Global optimality n=2 s<1 (K1 gap .52746%), n=3,n=4 open; corridor unchanged; no finite-only Theta claim; EOH out of scope.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/ptc_core.py",
+    "scripts/exact_cert.py",
+    "scripts/renyi_cert.py",
+    "scripts/phase8_harness.py",
+    "outputs/ptc_phase8_report.json",
+    "outputs/ptc_phase8_report.txt"
+  ],
+  "claims": [
+    {
+      "text": "Exact reductions verified: H>=(17/16)L_n => nDelta>=I_q/16 => TRMI(1/16) using I_q=L_n-n\u039bln(1/s)<=L_n; H>=(2/3)nln7 => H>=(17/16)L_n and TRMI(beta0=.08172655709>1/16); ||p||\u00b2<=7^{-2n/3} => H>=H2>=(2/3)nln7; qx<=m^{1/16} <=> H2>=(17/16)L_n <=> ||p||\u00b2<=m^{17/16}. Constants (2/3)ln7=1.29727343>(17/16)ln\u03b8=1.27421576 checked in rational intervals.",
+      "status": "exact",
+      "evidence": "outputs/ptc_phase8_report.json#implications.exact_reductions; scripts/phase8_harness.py"
+    },
+    {
+      "text": "16-row candidate table: all known window candidates pass H>=(17/16)L_n, H2>=(17/16)L_n, qx<=m^{1/16}, ||p||\u00b2<=m^{17/16}, H>=(2/3)nln7, TRMI(1/16), TRMI(beta0). u1 hyperplane tightest: H=3.89182030, L=3.59778584, H\u221217/16L=.069173, H\u2212floor23=0 equality, qx=.745251<=m^{1/16}=.798627, norm\u00b2=.020408<=m^{17/16}=.021870, Delta=.0980115. S62 gap17 .197186/gap23 .076813; S65 .228209/.106755; p* .265869/.156580; n2 S20 .214796/.140919; n1 BranchA .256710/.214391; n4 product .429591/.281838; all u1 face points pass.",
+      "status": "exact",
+      "evidence": "outputs/ptc_phase8_report.json#entropy_gap.table"
+    },
+    {
+      "text": "H deformation p_H at s=.6: exact boundary KKT strict SOSC non-global, m=179/6125, H=H2=ln49=3.8918203, qx=125/179=.698324, norm\u00b2=1/49=.020408; H and H2 floors equality, H\u221217/16L=.138275, passes TRMI(1/16) and beta0, fails TRMI(1/8) ratio .11694495. Entropy gaps alone insufficient for TRMI(1/8); global structure needed. Outside crystal n2 s=.7 and s=1 code10 fail gaps/qx/norm/TRMI(1/16).",
+      "status": "exact",
+      "evidence": "outputs/ptc_phase8_report.json#entropy_gap.table; phase6 exact H deform check"
+    },
+    {
+      "text": "No proof of H>=(17/16)L_n or H>=(2/3)nln7 for all window global minimizers; no proof of u1 face norm floor; no certified-global violation found. Linear K^perp phase-7 polynomial method covers only linear Fourier support; nonlinear face points and s>u1 global minimizers remain open. Conditional integration gives Theta<=3.3141480544 if H_gap proved (beta=1/16), <=3.31277934 if H_floor proved (beta0); both conditional.",
+      "status": "proof-sketch",
+      "evidence": "outputs/ptc_phase8_report.json#entropy_gap.table,implications.exact_reductions; README section4"
+    },
+    {
+      "text": "Phase8 member audits: w1 entropy_floor/gap/known_ratio tables and w2 face entropy search (7/400/357 points, zero violations, max norm ratio .933165) and w4 entropy_gap_table all consistent; w4 ph_artifact_check/global_search_n3.log correct earlier pH tie claim: p1\u2297p2 has strictly lower energy than p_H for every s>u1 tested, pHtie=False; earlier tie was local/FISTA artifact. No entropy-gap proof or new certified-global violation.",
+      "status": "numeric",
+      "evidence": "outputs/ptc_phase8_report.json#audit.phase8_member_claims"
+    },
+    {
+      "text": "Late phase8 audit: w3 01_entropy_gap_checks zero window failures min gap17 .069173/H floor equality; w3 02_face_n1_exact 7 u1 n1 vertices maxnorm2 .230851<=.273276, minH1.527638>1.297273; w4 global_search_n3.json all pH_is_global_tie=False, p1\u2297p2 lower energy than p_H for s>u1; no proof/counterexample.",
+      "status": "numeric",
+      "evidence": "outputs/ptc_phase8_report.json#audit.phase8_member_claims"
+    }
+  ]
+}
