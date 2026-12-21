@@ -1,0 +1,32 @@
+{
+  "agent": "c7-a-w3",
+  "phase": "phase5",
+  "pod": "pod_a_algebraic",
+  "parent": "c7-pod-a",
+  "timeline": "tree-6be26c8968d658d3",
+  "task": "task-75",
+  "scope": "G_p(C7) for 0<p<0.6162986961; block-identity gives G_p>=7^p, lead pinching DP gives >=theta for p>=0.123818; remaining p<0.123818 and G_p>=H_f open",
+  "definitions": {
+    "G_p": "G_p(G)=inf_{d>=1} inf_{M d-representation} ||M||_p^p/d, ||M||_p^p=sum_i sigma_i(M)^p; C7: n=7, alpha=3, H_f=7/2, theta=3.3176672073940954, Theta_lo=3.2588407547461085",
+    "upper_witness": "N_7 d=2: sigma=2 mult7,0 mult7; G_p(C7)<=3.5*2^p"
+  },
+  "claims": [
+    {"id": "W3P5-C1", "statement": "limsup_{p->0+} G_p(C7) <= 7/2 = H_f(C7), because the d=2 clique witness N_7 gives value (7/2)2^p -> 7/2.", "status": "proved", "evidence": "README section 1.1; outputs/phase5_smallp.json limits"},
+    {"id": "W3P5-C2", "statement": "For every fixed d-representation M, lim_{p->0+} sum sigma_i(M)^p = rank(M) >= (7/2)d. The lower limit liminf_{p->0+} G_p(C7)>=7/2 is open and equivalent to the small-p G_p>=H_f statement; no counterexample found.", "status": "conjecture", "evidence": "README section 1.2; outputs/phase5_smallp.json"},
+    {"id": "W3P5-C3", "statement": "The concave-tangent formula x^p=min_{t>0}[p t^{p-1}x+(1-p)t^p] (and q=p/2 on sigma^2) makes each fixed tangent an UPPER bound on sum sigma_i^p; inserting trace/rank/Frobenius gives upper bounds on G_p, not lower bounds. No new lower bound closure from this dual.", "status": "proved", "evidence": "README section 1.3; outputs/phase5_smallp.json variational_dual_check"},
+    {"id": "W3P5-C4", "statement": "New conjecture: for every d-representation M of C7, prod_{i=1}^{ceil(7d/2)} sigma_i(M) >= 1. If proved, AM-GM gives sum sigma_i^p >= ceil(7d/2) for all p>0, hence G_p(C7)>=7/2 for all p>0, G_p>theta for all p, G_p>=H_f, and lim_{p->0}G_p=7/2, closing the entire G_p question.", "status": "conjecture", "evidence": "numerical evidence d=1,2,3 in outputs/phase5_product_topk.json and phase5_smallp.json; d=1 L-BFGS-B min log product 2.6e-14 at identity, d=2 3-start min 4.7e-14 at identity, random minima >1 at all scales; not proved"},
+    {"id": "W3P5-C5", "statement": "Monotonicity of G_p(C7) is not proved; fixed-matrix S_M(p)=sum sigma_i^p is log-convex (log-sum-exp of p log sigma_i) and nonmonotone (valid d=2 t=1.1 edge-block matrix: S_M(p)/2 = 6.97 at p=.02 vs 6.765 at p=.5). Power-mean interpolation gives only L^p d^{p/q-1}->0 as d->inf; chord log-convexity between G_0=3.5 and G_{p*}=theta would give an upper bound >theta, not a lower bound. No closure for p<0.123818.", "status": "proved", "evidence": "README section 3; outputs/phase5_smallp.json interpolation_notes"},
+    {"id": "W3P5-C6", "statement": "For p<0.123818 no new rigorous lower bound beyond max(7^p, 3, Theta_lo, DP_pinching) was obtained; abstract singular-value profiles satisfying trace/rank/Fan/Frobenius/block-identity still allow values <3.5.", "status": "proved", "evidence": "README section 2; Phase-2 explicit profiles cited"}
+  ],
+  "blockers": [
+    "Prove liminf_{p->0} G_p(C7)>=7/2 (equiv. G_p>=H_f at small p): no proof and no counterexample.",
+    "Prove the top-singular-product conjecture prod_{i=1}^{ceil(7d/2)} sigma_i(M)>=1 for all d-representations of C7 (or refute it by a representation with product<1).",
+    "Monotonicity/log-convexity/interpolation of G_p(C7) not available to close p<0.123818 from the DP point."
+  ],
+  "artifacts": [
+    "README.md", "submission.json",
+    "scripts/phase5_smallp.py", "outputs/phase5_smallp.json", "outputs/phase5_smallp.run.log",
+    "scripts/phase5_product_topk.py", "outputs/phase5_product_topk.json", "outputs/phase5_product_topk.run.log"
+  ],
+  "verdict": "Phase 5: limsup_{p->0}G_p(C7)<=7/2 proved (clique witness); liminf>=7/2 open and equivalent to small-p G_p>=H_f. Concave-tangent variational dual yields upper bounds, not lower bounds; no closure for p<0.123818. Monotonicity of G_p not proved; fixed-M profiles are nonmonotone; interpolation insufficient. New numerically supported conjecture: product of top ceil(7d/2) singular values of any C7 d-representation >=1; if proved it yields G_p(C7)>=7/2 for all p>0 (G_p>theta all p, G_p>=H_f, lim=7/2), closing the entire G_p question. Not proved."
+}

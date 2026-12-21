@@ -43,8 +43,11 @@ genuine restriction-monotone multiplicative normalised `H` with
    `(7,7,6)`) — **w1 exact-rational Fraction interval audit ACCEPTED both**
    (`audit_krawczyk_w3_E77_8.json`, `..._E77_30.json`; exact J rank 64/64,
    inclusion on all 64 rows; min exact margins `9.984913894735075e-11` and
-   `9.991614683053245e-11`) ⇒ `Q_C(T)≥4`, all admissible `H≥4`. Pod V
-   exact-rational audit requested. Maps-only rank 64 at the exact roots gives
+   `9.991614683053245e-11`) ⇒ `Q_C(T)≥4`, all admissible `H≥4`. **Pod V
+   `c7-v-w1` independently ACCEPTED both** (exact-rational own intervals: E77_8
+   min exact margin `≈4.44709995e-7`; E77_30 `≈4.78762424e-9`). All four
+   E77_9,E77_20,E77_8,E77_30 are Pod V-accepted. Maps-only rank 64 at exact
+   roots gives
    generic `Q(T)≥4` on Zariski-open dense subsets of the corresponding support
    strata (valid submersion criterion).
 4. **O34_allones:** F357/F367 `Q≥4` accepted (Pod V exact-rational audit of
@@ -91,7 +94,7 @@ genuine restriction-monotone multiplicative normalised `H` with
 - **F567 O34_allones** (numeric-only; general maps-only rank max ~59; symmetric
   37–39; no rank-64 point found; exact rational maps unknown).
 - **hard P3:** P3rec6, rec8, rec9, rec10, rec11, rec13, rec15 (rank `(7,6,7)`).
-- **hard 77:** E77_0,2,6,7,10,11,13,16,17,24,28 (E77_9,E77_20,E77_8,E77_30 accepted (E77_9/20 Pod V; 8/30 w1 exact-rational, PodV requested)).
+- **hard 77:** E77_0,2,6,7,10,11,13,16,17,24,28 (E77_9,E77_20,E77_8,E77_30 all Pod V-accepted).
 - **new hard:** `coordblock_p3_23_ones` (7 offdiag).
 - **Higher-order** sparse escape (P4/P5) and non-monomial border degenerations
   beyond 4-minimizer coordinate weights: unclassified.

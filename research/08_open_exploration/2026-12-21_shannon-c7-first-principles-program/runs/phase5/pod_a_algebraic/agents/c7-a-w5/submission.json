@@ -1,0 +1,86 @@
+{
+  "agent": "c7-a-w5",
+  "role": "Phase-5 Pod A direct worker: independent verification of pinching/DP, block-identity check, small-p G_p search, read-only peer recheck.",
+  "phase": 5,
+  "task": "task-75",
+  "tree": "tree-6be26c8968d658d3",
+  "objects": [
+    {
+      "name": "partition_pinching_inequality",
+      "definition": "For orthogonal projections P_i summing I (k projections, arbitrary ranks) and 0<p<=1: ||sum_i P_i M P_i||_p^p <= k^{1-p}||M||_p^p. Graph form: G_p(G) >= k^{p-1} sum_i G_p(G[V_i]) for any partition V(G)=disjoint union V_i.",
+      "laws": {
+        "proof": "Z=sum omega^i P_i unitary; average Z^m M Z^{-m}=sum P_i M P_i; Rotfel'd-Thompson subadditivity for concave x^p gives bound.",
+        "tests_corrected": "after thresholding zero singular values (s>1e-9*max) all 600-tests x 7 p values valid for unequal ranks (max ratio<=1); subadditivity 8400 tests valid. Unthresholded initial test false violations due to (1e-16)^0.01~0.70 artifact; fixed."
+      },
+      "calibration": {"source": "scripts/pinching_dp_verify.py; outputs/pinching_dp_verify.json"}
+    },
+    {
+      "name": "recursive_DP_lower_bound",
+      "definition": "DP over induced subgraphs of C7 with bases independent set G_p(E_m)=m, alpha, block identity m^p, K2=2^p, exact component additivity, all set-partition pinching k^{p-1} sum.",
+      "laws": {
+        "values": "matches lead gp_pinching_dp2.json to 0.0; equals closed form B(p)=2^{p-1}(5+2^p) from partition {0,2,4,5}|{1,3,6}",
+        "threshold": "p*=0.12381820485186334 (bisection); lead 0.123818359375 agrees within 1.5e-7; p* solves u^2+5u-2theta=0 with u=2^p"
+      },
+      "calibration": {"p_star": 0.12381820485186334, "B_at_p_star": 3.3176672073940954, "theta": 3.317667207394096, "source": "outputs/pinching_dp_verify.json"}
+    },
+    {
+      "name": "block_identity_schatten_lemma_check",
+      "definition": "w4 Phase-4 theorem: every M in C^{nd x nd} with diagonal dxd blocks I_d satisfies ||M||_p^p >= d n^p for 0<p<=1, via Rotfel'd-Thompson + pinching; hence G_p(G)>=n^p, C7 G_p>=7^p, p>=log_7 theta=0.6162986961 closed.",
+      "laws": {
+        "statement_verdict": "proof chain valid; only external input cited Rotfel'd-Thompson (Thompson 1976), not re-proved; holds for arbitrary ranks and complex matrices",
+        "numeric": "block-identity random/adversarial tests n=2,3,4,7 d=1,2,3 p=.01-.9 all ratios>=1; equality J_n⊗I_d ratio=1, pinching ratio 1 (dev2e-16); w4 phase4_bounds table formula/threshold verified (diff1.1e-16); w4 saved tests 0 violations",
+        "gaps": "w4 subadditivity test untresholded zero singular values (mathematical 0^p=0); w4 pinching test equal-rank blocks only (we test unequal ranks). No gap in theorem."
+      },
+      "calibration": {"log7_theta": 0.6162986960946103, "source": "scripts/verify_block_identity.py; outputs/verify_block_identity.json"}
+    },
+    {
+      "name": "small_p_search_C7",
+      "definition": "Search p<0.1238 for explicit integer/rational d=2,d=1 representations of C7 with G_p<theta; test rank-minimal split-clique strata.",
+      "laws": {
+        "results": "d=1 real fitting gradient best 4.106/4.215/4.260 at p=.05/.1/.12; d=2 0/1 local search best=N7 (3.548858/3.623427/3.751207/3.813604 at p=.02/.05/.1/.1238); small-integer local search same N7; rank8..14 split-clique strata all above theta; no candidate below theta",
+        "verdict": "any_below_theta=false; min tested value at p=.02 is 3.548858>theta"
+      },
+      "calibration": {"theta": 3.317667207394096, "source": "scripts/search_smallp.py; outputs/search_smallp.json"}
+    },
+    {
+      "name": "peer_recheck_phase5",
+      "definition": "Read-only check of lead, w1, w2, w3, w4 Phase-5 outputs.",
+      "laws": {
+        "lead": "closed form B(p)=2^{p-1}(5+2^p), pinching_numeric_violations=0, dp2 matches ours 0.0",
+        "w1": "general complex d=2 best=N7; path DP gain0; no candidate below theta",
+        "w3": "smallp/product outputs consistent, no certified sub-theta candidate",
+        "w4": "partition DP agrees; unequal pinching general viol_gen=False all lines; separate candidate sum(m^p)/N^p violated (viol_cand=True), not pinching theorem",
+        "w2": "no Phase-5 outputs present at close-out"
+      },
+      "calibration": {"source": "scripts/recheck_phase5_peers.py; outputs/recheck_phase5_peers.json"}
+    }
+  ],
+  "claims": [
+    {"claim": "Partition-pinching inequality ||E(M)||_p^p<=k^{1-p}||M||_p^p holds for arbitrary orthogonal projections summing I (unequal ranks) and 0<p<=1; thresholded numerical tests all valid; initial unthresholded false violations were a zero-singular-value artifact ((1e-16)^0.01~0.70).", "status": "proved analytically + corrected numerical tests", "evidence": "README §1; outputs/pinching_dp_verify.json"},
+    {"claim": "Recursive DP reproduced lead gp_pinching_dp2 exactly (max diff 0.0); threshold p*=0.12381820485186334; DP equals closed form B(p)=2^{p-1}(5+2^p); component additivity/alpha/K2/independent-set bases verified.", "status": "verified exact/numerical", "evidence": "outputs/pinching_dp_verify.json"},
+    {"claim": "w4 block-identity proof statement valid (Rotfel'd-Thompson cited + pinching); random/adversarial block-identity tests all≥1; equality cases exact; w4 bounds table and saved tests verified; gaps only external theorem + untresholded w4 subadditivity test + equal-rank w4 pinching test.", "status": "read-only proof audit + numerical verification", "evidence": "scripts/verify_block_identity.py; outputs/verify_block_identity.json"},
+    {"claim": "Independent small-p search finds no explicit d=1/d=2 representation below theta; best d=2 0/1/integer =N7 values >theta; rank-minimal split-clique strata all above theta.", "status": "negative search + exact/numeric receipts", "evidence": "scripts/search_smallp.py; outputs/search_smallp.json"},
+    {"claim": "Phase-5 peer outputs read-only rechecked and consistent; no certified sub-theta G_p candidate; w2 no outputs present.", "status": "read-only recheck", "evidence": "scripts/recheck_phase5_peers.py; outputs/recheck_phase5_peers.json"},
+    {"claim": "No G_p(C7)<theta candidate; open only p<p*=0.1238182049; no Theta bound claimed.", "status": "open/blocked", "evidence": "README §3"}
+  ],
+  "verification": {
+    "status": "PASS",
+    "receipts": ["outputs/pinching_dp_verify.json", "outputs/verify_block_identity.json", "outputs/search_smallp.json", "outputs/recheck_phase5_peers.json"],
+    "pinching_unequal_rank_all_valid": true,
+    "subadditivity_all_valid": true,
+    "zero_singular_value_artifact_fixed": true,
+    "dp_threshold": 0.12381820485186334,
+    "dp_matches_lead_dp2_max_diff": 0.0,
+    "block_identity_all_tests_ge_1": true,
+    "log7_theta": 0.6162986960946103,
+    "search_any_below_theta": false,
+    "peer_rechecks": {"lead": "PASS", "c7-a-w1": "PASS", "c7-a-w2": "no Phase-5 outputs", "c7-a-w3": "PASS", "c7-a-w4": "PASS"}
+  },
+  "blockers": [
+    "G_p(C7)<theta open for p<0.1238182049: need explicit rational/integer d=2 rank>=8 or d>=3 representation with sharp interval certificate below theta, or stronger lower-bound inequality.",
+    "Rank>=8 d=2 and all d>=3 lower bounds remain open; rank-7 classification handles rank7 only.",
+    "w4 block-identity proof relies on cited Rotfel'd-Thompson theorem (not independently re-proved)."
+  ],
+  "artifacts": ["README.md", "submission.json", "scripts/pinching_dp_verify.py", "scripts/verify_block_identity.py", "scripts/search_smallp.py", "scripts/recheck_phase5_peers.py", "outputs/pinching_dp_verify.json", "outputs/verify_block_identity.json", "outputs/search_smallp.json", "outputs/recheck_phase5_peers.json"],
+  "verdict": "Phase-5 complete. Independently proved partition-pinching via phase averaging + Rotfel'd-Thompson and verified numerically after thresholding zero singular values (corrected false artifact); reproduced recursive DP exactly (threshold p*=0.12381820485186334, closed form 2^{p-1}(5+2^p), component/alpha/K2 bases exact). Block-identity theorem statement/numerics checked read-only (valid; gaps noted). Independent small-p search (d=1 fitting gradient, d=2 0/1 and integer local search, rank-minimal strata) finds no sub-theta candidate; all peers consistent. No Theta bound claimed."
+}

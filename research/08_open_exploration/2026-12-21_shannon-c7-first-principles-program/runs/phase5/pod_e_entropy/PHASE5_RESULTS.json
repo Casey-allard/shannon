@@ -1,0 +1,46 @@
+{
+  "program": "Shannon C7 first-principles program",
+  "phase": 5,
+  "goal_round": 4,
+  "pod": "pod_e_entropy",
+  "timeline": "tree-6be26c8968d658d3",
+  "shared_task": "task-72",
+  "lead": "c7-pod-e",
+  "roster": ["c7-pod-e", "c7-e-w1", "c7-e-w2", "c7-e-w3", "c7-e-w4", "c7-e-w5"],
+  "corridor": {"lower": 3.2588407547461085, "upper_vartheta": 3.3176672073940954, "changed": false},
+  "focus": "TRMI(1/8) on stationary W_s^{otimes n}p=m1 and/or KKT classes; stationarity-only proof or exact rational falsifier; continue RENYI-LP/global certification; EOH out of scope",
+  "status": "phase5 complete: stationary class fully classified and TRMI(1/8), RENYI(3/2), RENYI-LP proved on all stationary points for s in (u1,1]; at s=u1 all stationary points are global minimizers (face entropy floor open); KKT class not refuted, no exact rational KKT falsifier found at n=1,2,3; global certification unchanged; no Theta(C7) bound claimed",
+  "stationary_theorem": {
+    "eigenvalues": "lambda_k(s)=1+2s cos(2pi k/7); on [u1,1]: lambda0,lambda1,lambda2>0; lambda3=1-2s cos(pi/7)=1-s/u1, zero only at s=u1 (negative for s>u1)",
+    "s_gt_u1": "W_s and W_s^{otimes n} invertible; W_s 1=(1+2s)1; unique stationary W^{otimes n}p=m1 is p=uniform=7^{-n}1, m=(1+2s)^n/7^n",
+    "uniform_formulas": {"Delta_n": "log(1+2s)", "Lambda_n": "2s/(1+2s)", "q": "q_1^{otimes n}, q_1(x,y)=W_s(x,y)/(7(1+2s)) (diag 1/(7(1+2s)); 14 adjacent ordered entries s/(7(1+2s)))", "I_q_over_n": "log(7/(1+2s))+(2s/(1+2s)) log s <= log7"},
+    "uniform_TRMI_proof": "8 Delta_n >= 8 log(1+2u1)=5.973186 > log7=1.945910 >= I_q/n; ratio Delta/(I_q/n) min .8394096 at u1, .8971767 at .6, 1.2966069 at s=1; independent of n",
+    "uniform_RENYI32_proof": "D_{3/2} <= D_infty = log(7/(1+2s)) <= log theta = 1.199262 << 8 Delta_n; ratio min 6.55574 at u1, 7.04706 at .6",
+    "uniform_RENYI_LP_proof": "F_n<=1 => B_LP<=L_n; 8 Delta_n>=L_n iff 9 log(1+2s)>=log7; min at u1 4.774>0",
+    "s_eq_u1": "W=theta^{-1}J+R (R>=0,R1=0); W^{otimes n}=theta^{-n}J^{otimes n}+R_n; stationary p => R_n p=(m-theta^{-n})1; pairing with 1 gives m=theta^{-n}, p in ker R_n cap Delta=Argmin_n(u1); affine face dim 7^n-5^n (2,24,218); linear kernel dim 7^n-5^n+1 (3,25,219)",
+    "u1_face_sufficient": "TRMI follows from Delta_n>=(1/8)log theta=.1499077359 (equiv H(p)>=(9/8)n log theta=1.34917 n) or collision q_x<=theta^{-n/8}; unproved all-n",
+    "u1_face_samples": "n1 exact min TRMI .30937956; n2 sampled min .206456 (w1/w3; w2 .253162); n3 known p1xp2 .240263, sampled min .288883 (w1)/.284159 (w2); no face counterexample; known/sampled min Delta ~.224 > .1499"
+  },
+  "kkt_class": {
+    "full_support": "KKT=stationary solved above",
+    "n1": "exhaustive all 127 supports over 11 rational s in [u1,.6]: 15 valid exact KKT per s, 0 violations; min TRMI .29152725 at s=3/5 (saddle support {0,1,2,3,4,5}, m=83/270 exact); other s min .30938-.31080; min RENYI 2.31065; LP margin >=1.4229; s=1: 15 KKT, 14 violations outside window",
+    "n2": "w2 40 FISTA starts at s=.56/.57/.58/.59/.60 -> 40/40/40/39/39 distinct exact rational KKT, 0 violations; min TRMI .19764613/.18488532/.17910182/.17210966/.16360081; S20 s=.6 exact TRMI .16360084, RENYI 1.29770193, LP margin .66632711; w1/w4 scans/support-swap no TRMI<1/8; S65 start improved .13532328 (>1/8)",
+    "n3": "w2 12 starts s=.56/.58/.60 -> 7/11/12 distinct exact rational KKT, 0 violations; min TRMI .24356170/.17839816/.15331925 (lowest s=.6 support70 m=.028722272); p* s=.6 TRMI .14528833, RENYI 1.15320286, LP margin .51585673; S62 tightest exact rational KKT anywhere: TRMI .1272978422 (G=.00756399, margin +.00229784 over 1/8), RENYI 1.00438962, LP margin .01176522; S65 .13718986; TRMI(1/7) fails both",
+    "s62_s65_domain": "S62/S65 KKT only at s=3/5; off-support slack negative for s<.6 (S62 -.000548 at .59, -.001321 at .58, -.002050 at .57, -.002739 at .56)",
+    "negative_sampling": "random-support KKT search without SOSC filter: 8000 trials n=2 s=.6, 4000 n=3 s=.6, 2500 n=3 s=.58 -> 0 feasible KKT supports; 4000 multi-swap around S62 -> 0 new feasible local KKT",
+    "status": "not refuted, not proved; no exact rational KKT falsifier found n=1,2,3 in window; any KKT-universal TRMI constant <= .1272978422"
+  },
+  "global_certification": {
+    "unchanged_from_phase4": true,
+    "K1_n2": "exact rational lower m>=92765173/1000000000=.092765173; gap to candidate 143104/1534511 = .000491897 (0.52746%); replayed PASS w2/w5",
+    "KKT_MILP_n2": "tightened with K1 LB, candidate UB, Stage30 cuts, highspy 20s: B1a TimeLimit incumbent .093257070168 dual .09276517 gap .0052747; B2/B1b no incumbent dual K1 floor; no improvement; case A H40 not ruled out (DNN .101101859, FISTA .103866731, threshold .102848412)",
+    "K1_n3": "incomplete no bound",
+    "open": ["n2 s<1", "n3 p*", "n4"],
+    "certified_global_failures_only_outside_window": "n2 Stage-30 crystals s=.70-.95 TRMI .0607-.0616; RENYI .486-.492; s=1 crystals"
+  },
+  "audit": {"w5_harness": "11/11 PASS", "details": "independent exact rational determinant/eigenvalue checks for s in (.u1,1]; unique uniform stationary residual 0 at n=1,2,3 and 8 rational s; exact interval TRMI/RENYI/RENYI-LP certificates uniform; stationary/face consistency"},
+  "missing_lemma": "KKT-class (or global) TRMI(1/8): 8nDelta_n(s;p)>=I_q for all n>=1, s in [u1,3/5], all KKT/global minimizers; stationary class proved for s in (u1,1]; u1 face sufficient entropy floor H>=(9/8)n log theta unproved; global RENYI(3/2)/RENYI-LP still unproved",
+  "conditional_theta": {"value": 3.3093664483, "note": "conditional on global TRMI(1/8); NOT proved"},
+  "artifacts": ["PHASE5_BRIEF.md", "PHASE5_RESULTS.md", "PHASE5_RESULTS.json", "BLOCKER.md", "LEDGER.md", "ROSTER.json", "POD_REPORT.md", "POD_REPORT.json", "members/c7-pod-e/", "members/c7-e-w1/", "members/c7-e-w2/", "members/c7-e-w3/", "members/c7-e-w4/", "members/c7-e-w5/"],
+  "honesty": "All finite data exact/certified where marked else lab/numeric; no finite-only Theta claim; EOH out of scope; corridor unchanged"
+}

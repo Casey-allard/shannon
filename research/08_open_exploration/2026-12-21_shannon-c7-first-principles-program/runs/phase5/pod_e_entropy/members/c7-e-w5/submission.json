@@ -1,0 +1,116 @@
+{
+  "member": "c7-e-w5",
+  "phase": 5,
+  "task": "task-72",
+  "role": "Pod E phase-5 PTC verification harness: independent stationary classification verification, exact rational KKT station/residual/ratio audits of w1/w2/w3/w4 claims, phase-4 consistency",
+  "status": "partial",
+  "status_detail": "11/11 PTC checks PASS. Stationary classification independently verified: W_s eigenvalues 1+2s cos(2pi k/7), invertible for s in (u1,1], unique uniform stationary p=1/7^n, m=(1+2s)^n/7^n (exact n=1,2,3 checks); uniform stationary TRMI/RENYI(3/2)/RENYI-LP all n with huge margins, exact rational interval certificates n=1,2,3 at s=14/25,3/5,7/10. s=u1: R=W-theta^{-1}J PSD, R1=0, stationary points=ker R_n cap Delta=Argmin_n(u1)=global minimizers; face samples all pass, analytic all-n proof on face open. Exact rational KKT: all 15 n=1 KKT points at 9 rational s in window re-enumerated and certified (TRMI G>0, RENYI G_R>0, 0 violations); w3 15 n1 exact rational points at s=3/5, w4 75 n1 rows over 5 s, w4 n2 S20 and n3 S87/S62/S65-support exact KKT claims all independently re-solved and certified, all PASS. No rational KKT falsifier claimed or found. Phase-4 K1/RENYI exact results remain consistent. No all-n KKT/global proof; no certified-global counterexample in window; no new global certificate.",
+  "candidate_name": "TRMI(1/8) on stationary/KKT classes: stationary class fully classified (uniform for s>u1; stationary=global face at s=u1), TRMI/RENYI(3/2)/RENYI-LP hold with huge margin on uniform stationary points all n; all exact rational KKT stations tested pass; all-KKT/all-global strengthening remains open",
+  "definition": "C7 on Z7; W_s=I+sA(C7); W_s^{otimes n}(x,y)=s^{a(x,y)} if every coordinate equal or C7-adjacent else 0; a(x,y)=number adjacent coordinates. m_n(s)=min_{p in Delta} p^T W^{otimes n}p; q=p_x p_y W^{otimes n}/m; H=-sum p log p; Delta_n=(H+lnm)/n; Lambda_n=E_q[a]/n; I_q=2H(p)-H(q)=n Lambda ln s - ln m. Stationary class: full-support W_s^{otimes n}p=m1. KKT class: p in Delta, (Wp)_x=m on supp p and >=m off supp. TRMI(1/8): 8 n Delta_n >= I_q for all global minimizers. RENYI(alpha): 8nDelta_n >= D_alpha, D_alpha=(ln(p^T W_{s^alpha}^{otimes n}p)-alpha ln m)/(alpha-1); alpha=3/2 candidate. RENYI-LP: 8nDelta>=B_LP=L_n+2lnF_n, L_n=-lnm, F_n=q_x+eta[(1-theta_LP)sqrt(s)+theta_LP s^{n/2}], theta_LP=(nLambda/eta-1)/(n-1) for n>1, F_1=q_x+eta sqrt(s). u1=1/(2cos(pi/7))=0.5549581320873712; theta=vartheta=7/(1+2u1)=3.3176672073940954. EOH out of scope.",
+  "laws": [
+    "W_s eigenvalues 1+2s cos(2pi k/7), k=0..6; only zero on [u1,1] is s=u1 at k=3,4",
+    "For s in (u1,1], W_s invertible; W_s1=(1+2s)1; W_s^{otimes n}1=(1+2s)^n1; stationary W_s^{otimes n}p=m1 => p=uniform, m=(1+2s)^n/7^n",
+    "Uniform stationary: q=q_1^{otimes n}; Delta_n=ln(1+2s) independent of n; I_q/n=ln(7/(1+2s))+(2s/(1+2s))ln s independent of n; Lambda=2s/(1+2s)",
+    "TRMI ratio Delta/(I_q/n) independent of n; huge margin: at u1 .8394096024, at s=3/5 .897176662; RENYI(3/2) ratio min 6.555739905 at u1; RENYI-LP ratio min 6.5557 (n=1,u1), decreasing with n but >6.17 for n<=6",
+    "s=u1: W=theta^{-1}J+R, R PSD, R1=0, ker R dim3=span1+ker W; W^{otimes n}=theta^{-n}J_n+R_n, R_n PSD, R_n1=0; stationary => R_n p=(m-theta^{-n})1 => m=theta^{-n}, R_n p=0 => p in ker R_n cap Delta = Argmin_n(u1); p^T W^{otimes n}p=theta^{-n}+p^T R_n p >= theta^{-n}",
+    "Linear kernel ker R_n dimension 7^n-5^n+1 (3,25,219 for n=1,2,3); affine/convex face ker R_n cap Delta dimension 7^n-5^n (2,24,218)",
+    "n=1 KKT exact enumeration: 127 supports give exactly 15 feasible KKT points for each rational s in [u1,3/5] tested",
+    "Exact rational KKT station: p>0 on support, sum p=1, (Wp)_x=m on support, (Wp)_x>=m off support; exact m,E_q[a],q_x,off_slack independently matched to member claims"
+  ],
+  "calibration": [
+    {
+      "test": "Eigenvalues/invertibility W_s for s in (u1,1]; exact rational determinants; roots of 1+2s cos(2pi k/7); s=u1 R PSD/zero counts",
+      "result": "PASS: rational samples s=14/25,29/50,3/5,5/8,2/3,7/10,4/5,9/10,1 have exact det nonzero, numeric eigenvalues match formula <1e-12; only root in [u1,1] is s=u1 (k=3,4), others negative or >1. At u1 W kernel dim2 zero count2; R=W-theta^{-1}J PSD (min eig >-1e-10), R1 residual <1e-12, zero count3.",
+      "artifact": "outputs/ptc_phase5_report.json#stationary.eigenvalues_invertibility"
+    },
+    {
+      "test": "Uniqueness of stationary p=uniform, m=(1+2s)^n/7^n; exact rational n=1,2,3 checks",
+      "result": "PASS EXACT: at n=1,2,3 and s=14/25,29/50,3/5,5/8,7/10,4/5,9/10,1, p uniform/m formula: W^{otimes n}p=m1 residual exactly 0, energy=m exactly, exact row-sum identity (1+2s)^n. At s=1 uniform is stationary but non-global (m=9/49>m2=1/10 at n=2), so stationarity does not imply global optimality.",
+      "artifact": "outputs/ptc_phase5_report.json#stationary.uniform_exact_n123"
+    },
+    {
+      "test": "Uniform stationary TRMI/RENYI(3/2)/RENYI-LP all n with exact rational interval certificates",
+      "result": "PASS RIGOROUS: formulas Delta=ln(1+2s), I_q/n=ln(7/(1+2s))+(2s/(1+2s))ln s independent of n; q_x=1/(1+2s)^n, Lambda=2s/(1+2s). Exact certs n=1,2,3 at s=14/25,3/5,7/10 all pass huge margin: at s=3/5 TRMI ratio [0.8971766613,0.8971766638], 8Delta-I_q/n~5.4288; RENYI32 ratio [7.04706146,7.04706159]; RENYI-LP B_LP~0.89507646, ratio~7.0470615. At u1 min TRMI ratio .8394096024, min RENYI32 ratio 6.555739905; RENYI-LP ratios n=1..6 at u1: 6.5557,6.5557,6.4865,6.3875,6.2796,6.1736. Matches w1/w4/lead <1e-8.",
+      "artifact": "outputs/ptc_phase5_report.json#stationary.uniform_TRMI_RENYI_RENYILP"
+    },
+    {
+      "test": "s=u1 stationary/global face characterization and samples",
+      "result": "PASS classification: W=theta^{-1}J+R PSD, R1=0; R_n PSD for n=1,2 with zero count 3,25 = 7^n-5^n+1; stationary=>m=theta^{-n}, R_n p=0=>p in Argmin_n(u1); conversely p in ker R_n cap Delta stationary. Face dimension affine 7^n-5^n=2,24,218 (linear kernel 7^n-5^n+1=3,25,219; w1 README §1.4 wording should use affine dim). Exact products p1 vertex n1, p1^{otimes2,3}, uniform at u1 have residual <3e-17; ratios p1 products .30937956 TRMI/2.44116302 RENYI; uniform .83940960/6.55573991. w1 face samples (n1 37,n2 80,n3 55 rows) all pass zero violations; w4 face scan n1/n2 161, n3 101 rows (81/81/41 vertices) all pass; minima n1 .30937956,n2 .20645598,n3 .28888305 (w1 120 vertices) vs .30127898 (w4 41 vertices). No stationary counterexample; analytic all-n proof on entire u1 face open.",
+      "artifact": "outputs/ptc_phase5_report.json#stationary.u1_face_and_classification"
+    },
+    {
+      "test": "Exact n=1 all-KKT enumeration and w1/w2 n1 scans",
+      "result": "PASS EXACT: 127 supports at s=14/25,29/50,3/5 -> 15 feasible KKT each; every point rigorous TRMI G>0 and RENYI G_R>0, 0 violations. Min RENYI ratios 2.44500545262 (m=779/2579,supp5),2.45611041568 (m=3109/10209,supp5),2.31064517941 (m=83/270,supp6); min TRMI .3097358962,.3106482165,.2915272508; match w1 all_kkt_n1_renyi <1e-9. Extended to all 9 rational s of w1 n1_kkt_window_scan (111/200,14/25,113/200,57/100,29/50,117/200,59/100,119/200,3/5): 15 KKT each, 0 violations, min ratios match w1/w2 <2e-6. w2 n1_exhaustive 11 rows all 15 KKT/0 TRMI/ all RENYI32 hold; w1 local n2/n3 scans 0 violations (evidence only, weights not saved).",
+      "artifact": "outputs/ptc_phase5_report.json#kkt.n1_all_exact_and_claim_audit,kkt.n1_window_all_exact_11s"
+    },
+    {
+      "test": "Independent exact audit of claimed rational KKT stations from w3/w4",
+      "result": "PASS EXACT: w3 15 n1 rational points at s=3/5: p,m,support match our exact solve; sum=1, positive, residual0, off-slack>=0, all TRMI G>0 and RENYI G_R>0; m 31/101 (7),83/270 (7),11/35 (1); supports equal our enumeration. w4 75 n1 rows at s=14/25,57/100,29/50,59/100,3/5: every row re-solved exact; positivity, sum1, residual0, exact m and off_min_slack match, rigorous TRMI/RENYI pass; beta .2915272508-.8971766629, all TRMI/RENYI/LP pass true. w4 n2 S20 exact m=143104/1534511 beta .1636008143 RENYI 1.297701935; w4 n3 S87 m=2218112/77998197 beta .1452883295 RENYI 1.153202856; S62 beta .1272978422 RENYI 1.004389619; n3 S65-search support (size65, new best) beta .1353232755 RENYI 1.067147015: all m,E,qx,off_slack exactly match, residual0, TRMI/RENYI rigorous pass. No rational KKT falsifier claimed.",
+      "artifact": "outputs/ptc_phase5_report.json#kkt.claimed_exact_rational_stations_audit"
+    },
+    {
+      "test": "Audit w2/w3/w4 numeric KKT/stationary/face searches and tightened MILP",
+      "result": "PASS audit: w2 01_stationary any_violation false, min TRMI .253162 over tested stationary points, uniform_closed_form consistent. w2 02_kkt_search summary total_TRMI_violations=0; n2 40/40/40/39/39 distinct exact KKT at .56/.57/.58/.59/.60 min TRMI .197646/.184885/.179102/.172110/.163601, all RENYI32 hold; n3 7/11/12 at .56/.58/.60 min TRMI .243562/.178398/.153319; S62/S65 witnesses invalid at other s (negative off-slack), correctly not claimed KKT; weights not saved -> evidence. w3 kkt n1 window rows zero violations (s=1 row expected 14 crystal violations outside window); n2 248/n3 70 local min TRMI .152142637/.148445529, RENYI15 1.199269/1.172293, zero violations (numeric). w4 kkt_search 10 rows best beta .127297842(S62)-.234326802, all >=1/8. w1 random support search 8000/4000/2500 trials 0 feasible KKT hits; w1 face n2 1200 vertices min .20645598, n3 120 min .28888305 zero violations. w4 milp_tight all B1a/B1b/B2 status kTimeLimit 20s; B1a objective .0932570702 dual .09276517 gap .00527467, B1b/B2 no objective -> no global cert.",
+      "artifact": "outputs/ptc_phase5_report.json#audit.phase5_search_face_scan_claims"
+    },
+    {
+      "test": "Audit lead/w1/w4 stationary artifacts vs independent formulas",
+      "result": "PASS: lead lead_stationary_check.json values match Delta=ln(1+2s), I_q/n=I1 independent of n; eigenvalues at u1 and s=.6; uniform ratio .89717666 at s=.6 and .83940960 at u1. w1 stationary_class.json: eigenvalue grid invertible true for all s>u1, zero count2 at u1; 18 uniform rows all pass TRMI/RENYI/LP with values matching formulas <1e-8; u1 face n1/n2/n3 samples all pass. w4 stationary_class.json: 13 uniform rows all pass; min TRMI .8394096, min RENYI .6.5557399; RENYI-LP B_LP at s=.6 matches our exact interval formulas n=1..6 <1e-7.",
+      "artifact": "outputs/ptc_phase5_report.json#audit.lead_w1_w4_stationary"
+    },
+    {
+      "test": "Re-verify phase-4 exact results consistency",
+      "result": "PASS: K1 rational n=2 certificate re-verified exactly (H0 symmetric/invariant, 49 positive LDLT pivots, all 20825 monomials, min bound 92765173/1000000000, gap .000491897); phase4 report PASS 14/14; recomputed RENYI(3/2) S62 [1.0043896016,1.0043896372]>0, p* [1.1532028378,1.1532028744]>0, crystal .7 [0.4908780123,0.4908780419]<0 match phase4 stored intervals/signs.",
+      "artifact": "outputs/ptc_phase5_report.json#phase4.consistency_reverified"
+    }
+  ],
+  "blocker": "All-KKT/all-global TRMI(1/8) (or RENYI(3/2)) remains open: stationary class is fully solved (s>u1 uniform all n; s=u1 stationary=global face), but the entire u1 face has only sampled proof and all boundary KKT supports in window are not exhausted. No rational KKT falsifier exists in enumerated/searched sets: n=1 exact 15 KKT per s over 9 rational s all pass; w3 15 n1 s=3/5, w4 75 n1 over 5 s, w4 n2 S20/n3 S87/S62/S65-support exact KKT all pass; w2/w3/w4 n2/n3 multistart/local scans 0 violations (numeric, non-exhaustive, weights not saved). Tightest exact local KKT S62 .127297842 (TRMI margin .00229784, RENYI32 ratio 1.0043896 narrow). u1 face analytic all-n TRMI open; face dimension wording corrected (affine 7^n-5^n, linear kernel 7^n-5^n+1). w4 tightened KKT-MILP B1a/B1b/B2 time-limited 20s (B1a gap .00527467, dual .09276517), no new global certificate; K1 n=2 gap .52746% remains; global optimality n=2 s<1, n=3, n=4 OPEN. No finite-only Theta claim; EOH out of scope.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/ptc_core.py",
+    "scripts/exact_cert.py",
+    "scripts/renyi_cert.py",
+    "scripts/k1_verify.py",
+    "scripts/phase5_harness.py",
+    "outputs/ptc_phase5_report.json",
+    "outputs/ptc_phase5_report.txt"
+  ],
+  "claims": [
+    {
+      "text": "Stationary classification verified: W_s eigenvalues 1+2s cos(2pi k/7); only zero on [u1,1] at s=u1 (k=3,4); exact rational det nonzero for samples s>u1. For s in (u1,1], stationary W_s^{otimes n}p=m1 has unique solution p=uniform, m=(1+2s)^n/7^n; exact rational check n=1,2,3 residual0 energy=m. At s=1 uniform stationary non-global.",
+      "status": "exact",
+      "evidence": "outputs/ptc_phase5_report.json#stationary.eigenvalues_invertibility,stationary.uniform_exact_n123"
+    },
+    {
+      "text": "Uniform stationary TRMI/RENYI(3/2)/RENYI-LP all n: Delta=ln(1+2s) independent n; I_q/n=I1=ln(7/(1+2s))+(2s/(1+2s))ln s independent n; TRMI ratio min .8394096024 at u1 (passes 1/8 huge); RENYI(3/2) ratio min 6.555739905 at u1; RENYI-LP ratio >=6.1736 for n<=6 grid; exact rational interval certs n=1,2,3 s=14/25,3/5,7/10 all pass; at s=3/5 TRMI ratio [.8971766613,.8971766638], RENYI ratio [7.04706146,7.04706159], LP B=.89507646.",
+      "status": "exact",
+      "evidence": "outputs/ptc_phase5_report.json#stationary.uniform_TRMI_RENYI_RENYILP"
+    },
+    {
+      "text": "s=u1: W=theta^{-1}J+R PSD, R1=0, kerR dim3; R_n PSD n=1,2 with zero count 7^n-5^n+1; stationary=>m=theta^{-n} and R_n p=0 => p in kerR_n cap Delta = Argmin_n(u1) = global minimizers; affine face dim 7^n-5^n=2,24,218 (linear kernel 7^n-5^n+1=3,25,219; w1 §1.4 wording correction). Exact products/uniform at u1 residual<3e-17 and pass TRMI/RENYI; w1/w4 face samples all pass zero violations; all-n analytic proof on entire face remains open.",
+      "status": "proof-sketch",
+      "evidence": "outputs/ptc_phase5_report.json#stationary.u1_face_and_classification,audit.lead_w1_w4_stationary,audit.phase5_search_face_scan_claims"
+    },
+    {
+      "text": "Exact n=1 KKT enumeration: 15 feasible KKT points at each of 9 rational s in [111/200,3/5] (and specifically 14/25,29/50,3/5); every point rigorous TRMI G>0 and RENYI(3/2) G_R>0, 0 violations; min RENYI ratios 2.44500545262,2.45611041568,2.31064517941 at 3 primary s; matches w1/w2 <2e-6. w3 15 n1 rational points s=3/5, w4 75 n1 rows over 5 s, w4 n2 S20 and n3 S87/S62/S65-search exact KKT points independently re-solved and certified positive TRMI/RENYI. No rational KKT falsifier claimed/found.",
+      "status": "exact",
+      "evidence": "outputs/ptc_phase5_report.json#kkt.n1_all_exact_and_claim_audit,kkt.n1_window_all_exact_11s,kkt.claimed_exact_rational_stations_audit"
+    },
+    {
+      "text": "Numeric KKT/face searches: w2 02_kkt_search total_TRMI_violations=0, n2 min TRMI .1636008 at s=3/5, n3 min .153319 at s=3/5; w3 n2 248/n3 70 local KKT zero violations min TRMI .1521426/.1484455, RENYI15 1.199269/1.172293; w4 kkt_search best beta min .127297842 (S62) all >=1/8; w1 random support search 0 feasible KKT hits; u1 face samples w1/w4 zero violations with minima n1 .30937956,n2 .20645598,n3 .28888305 (w1 120 vertices) vs .30127898 (w4 41 vertices). Evidence only, non-exhaustive; no falsifier.",
+      "status": "numeric",
+      "evidence": "outputs/ptc_phase5_report.json#audit.phase5_search_face_scan_claims"
+    },
+    {
+      "text": "w4 tightened KKT-MILP: B1a/B1b/B2 all kTimeLimit 20s; B1a objective .0932570702, dual .09276517, gap .00527467; B1b/B2 no objective; no new global cert. Phase-4 exact K1 rational n=2 certificate and RENYI ratios re-verified consistent (phase4 report PASS 14/14; K1 min bound 92765173/1e9 gap .000491897).",
+      "status": "numeric",
+      "evidence": "outputs/ptc_phase5_report.json#audit.phase5_search_face_scan_claims,phase4.consistency_reverified"
+    },
+    {
+      "text": "No all-n proof on the entire KKT/global class or entire u1 face; no certified-global counterexample in window; global optimality open n=2 s<1, n=3, n=4; no finite-only Theta claim; EOH out of scope.",
+      "status": "proof-sketch",
+      "evidence": "outputs/ptc_phase5_report.json overall; README section 4"
+    }
+  ]
+}

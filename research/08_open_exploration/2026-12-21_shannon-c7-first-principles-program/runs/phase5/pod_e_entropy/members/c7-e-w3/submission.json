@@ -1,0 +1,85 @@
+{
+  "member": "c7-e-w3",
+  "role": "Phase 5: TRMI(1/8) on the stationary and KKT classes; stationary classification, exact all-n uniform bounds, s=u1 face analysis, exhaustive n=1 KKT search, n=2/n=3 first-order KKT scans",
+  "status": "partial",
+  "candidate_name": "Stationary class fully controlled (uniform all-n proof of TRMI/RENYI(3/2)/RENYI-LP; s=u1 face reduced to entropy/collision floor) and no KKT counterexample found in the window (exact exhaustive n=1, partial n=2/n=3); KKT-universal proof/open",
+  "definition": "W_s=I+s A(C7); W_s^{ox n}(x,y)=s^{a(x,y)} if all coordinates equal or C7-adjacent else 0. Stationary class: W_s^{ox n}p=m1 with p in Delta, m=p^T W p. KKT class: (Wp)_x=m on supp p, (Wp)_x>=m off supp. m_n(s)=min p^T Wp; q=p_xp_yW/m; K_xy=p_yW_xy/m; K_xx=p_x/m; n Delta_n=H(p)+log m=E_p[-log K_xx]; Lambda_n=E_q[a]/n; q_x=||p||^2/m; L_n=-log m_n; I_q=L_n-n Lambda_n log(1/s). TRMI(1/8): 8n Delta>=I_q. RENYI(3/2): 8n Delta>=D_{3/2}=2log(E_{3/2}/m^{3/2}); RENYI-LP: 8n Delta>=B_LP=L_n+2log F_n with F_n=q_x+(1-q_x)[(1-theta)sqrt(s)+theta s^{n/2}], theta=(nLambda/(1-q_x)-1)/(n-1). Natural logs. No Theta claim; EOH out of scope.",
+  "laws": [
+    "Stationary classification: eigenvalues of W_s are 1+2s cos(2pi k/7), k=0..3 (mult 1,2,2,2). k=0,1,2 positive for s in [u1,1]; k=3 value 1-1.8019377s is zero only at s=u1 and negative for s>u1. Hence W_s invertible for s in (u1,1], and W_s^{ox n}p=m1 has the unique solution p=7^{-n}, m=(1+2s)^n/7^n.",
+    "Uniform stationary point all n: H(p)=n ln7, nDelta=n ln(1+2s), Delta_n=ln(1+2s); q=q_1^{ox n}, q_1(x,y)=W_s(x,y)/(7(1+2s)), I_q/n=I_1(s)=(1/w)ln(7/w)+(2s/w)ln(7s/w), w=1+2s. Since I_q<=H(p)=n ln7 and 8 Delta_n>=8 ln(1+2u1)=5.973186>ln7=1.945910, TRMI(1/8) holds for all n, s in [u1,1] (ratio Delta/I_1=.839410 at u1, 1.296607 at s=1). RENYI(3/2) holds all n since D_{3/2}<=D_infinity=ln(7/w)<=ln vartheta=1.199262<8 ln(1+2u1). RENYI-LP holds all n since F_n<=1 implies B_LP<=L_n=n ln(7/w), and 8 Delta_n>=L_n iff 9 ln(1+2s)>=ln7, whose minimum on [u1,1] is 9 ln(1+2u1)-ln7=4.774>0.",
+    "s=u1 face: W_{u1}=vartheta^{-1}J+R with R>=0, R1=0 (eigenvalues {0,0,0,.753020x2,1.692021x2}); R_n:=W_{u1}^{ox n}-vartheta^{-n}J^{ox n}>=0, R_n1=0. For p in Delta, W_{u1}^{ox n}p=m1 iff R_np=(m-vartheta^{-n})1; symmetry and R_n1=0 force m=vartheta^{-n}; hence stationary points at u1 = ker R_n cap Delta = Argmin_n(u1) (all are global minimisers).",
+    "TRMI on the s=u1 face: L_n=n ln vartheta, nDelta=H(p)-n ln vartheta, I_q/n=ln vartheta-Lambda_n ln(1/u1)<=ln vartheta. Hence Delta_n>=ln vartheta/8=0.1499077359 suffices for TRMI(1/8), and by the phase-1 collision bound Delta_n>=ln(1/q_x)/n the condition q_x<=vartheta^{-n/8} also suffices. Known face points satisfy with room: n=1 vertex Delta=.328376,q_x=.765887<=.860787; n=2 u1 minimiser Delta=.224005,q_x=.695342<=.740955; n=3 p1 x p2 Delta=.258795,q_x=.532553<=.637805 (TRMI ratios .309380,.206456,.240263; RENYI(3/2) ratios 2.441163,1.627585,1.894656; LP margins +1.550878,+1.381997,+2.926309). All-n face entropy/collision floor OPEN; no counterexample.",
+    "KKT class n=1 exhaustive over all 127 nonempty supports: at s=u1 9 KKT (all second-order, min TRMI .309380, min RENYI 2.441163, min LP margin +1.550878); at s=.56,.58,.60,.70 15 KKT each (7 second-order + 8 saddles), 0 TRMI/RENYI/LP violations, min TRMI ratios .309736,.31065,.291527,.17844; at s=1 15 KKT and 14 violations (outside window). At s=3/5 all 15 KKT supports verified with exact rational arithmetic (rational p,m recorded in outputs/02_kkt_class.json n1_exact_rational_s3over5).",
+    "KKT class n=2/n=3 scans at s=3/5 (phase-0 projected-gradient/polish helpers, no second-order filter): 248 distinct n=2 first-order KKT points (all second-order local in these runs; no saddles found), min TRMI ratio .152143, min RENYI(3/2) ratio 1.199269, min LP margin +.437236, 0 violations; 70 distinct n=3 first-order KKT points (all second-order local), min TRMI .148446, min RENYI 1.172293, min LP margin +.569430, 0 violations. Exact S62/S65 strict-local KKT from phase 0 remain closest: S62 TRMI .127298, RENYI 1.004390, LP margin +.011765; S65 .137190,1.081989,+.270233. No KKT counterexample in window found; n>=2 search not exhaustive.",
+    "KKT universal proof OPEN. KKT alone gives p_x<=m, |supp p|>=1/m, q marginals p and reversible; SOSC adds K_T>=0; phase-1 universal bounds and phase-4 RENYI-LP are the only derived inequalities. No KKT counterexample found; any KKT-universal constant <=.127298 (S62)."
+  ],
+  "calibration": [
+    {
+      "test": "Stationary classification/eigenvalues and uniform stationary ratios all n",
+      "result": "W_s singular only at s=u1 among [u1,1]; unique uniform stationary p=7^{-n},m=(1+2s)^n/7^n; 8 ln(1+2u1)=5.973186>ln7=1.945910>=I_q/n; uniform TRMI ratio .839410 at u1 and 1.296607 at s=1; RENYI ratio 6.555740 at u1; LP margin 5.062048 at n=1,u1 (grows with n).",
+      "artifact": "scripts/01_stationary_class.py; outputs/01_stationary_class.json"
+    },
+    {
+      "test": "s=u1 face proof and known face points",
+      "result": "R1 min eig -3.4e-16 (PSD), eigenvalues {0,0,0,.753020x2,1.692021x2}; R_n proof gives stationary=Argmin; n=1,2,3 face points have Wp-m1 residual <=4e-16, Delta .328376/.224005/.258795, q_x .765887/.695342/.532553, TRMI .309380/.206456/.240263, RENYI 2.441163/1.627585/1.894656; TRMI sufficient thresholds Delta>=.149907736, q_x<=.860787/.740955/.637805 respectively.",
+      "artifact": "scripts/01_stationary_class.py; outputs/01_stationary_class.json"
+    },
+    {
+      "test": "Exhaustive n=1 KKT support enumeration at s in {u1,.56,.58,.6,.7,1} and exact rational n=1 s=3/5 KKT verification",
+      "result": "9 KKT at u1 (all second-order); 15 at .56,.58,.6,.7; exact rational Gaussian elimination gives 15 exact rational KKT points at s=3/5; 0 TRMI/RENYI/LP violations for s in [u1,.7]; min TRMI .291527 at s=.6 (saddle); s=1 has 14 violations (outside window).",
+      "artifact": "scripts/02_kkt_class.py; outputs/02_kkt_class.json; outputs/02_run.log"
+    },
+    {
+      "test": "n=2/n=3 first-order KKT scans at s=3/5",
+      "result": "n=2 248 distinct KKT, all second-order local found, min TRMI .152143, min RENYI 1.199269, min LP margin +.437236, 0 violations; n=3 70 distinct KKT, all second-order local, min TRMI .148446, min RENYI 1.172293, min LP margin +.569430, 0 violations; S62 closest overall TRMI .127298/RENYI 1.004390/LP +.011765.",
+      "artifact": "scripts/02_kkt_class.py; outputs/02_kkt_class.json; outputs/02_run.log"
+    }
+  ],
+  "blocker": "No all-n proof of TRMI(1/8) on the full global-minimizer class, and no KKT-universal proof/counterexample. Proved: stationary class for s in (u1,1] is unique uniform and satisfies TRMI/RENYI(3/2)/RENYI-LP for all n; s=u1 stationary points equal the global-minimizer face ker R_n cap Delta, where TRMI follows from the open entropy floor Delta_n>=ln(vartheta)/8=.1499077359 (or the sufficient collision bound q_x<=vartheta^{-n/8}); known face points satisfy with room (Delta .328,.224,.259; phase-0 numerical min entropy at u1 ~.224). KKT class: exhaustive n=1 at s in [u1,.7] (including saddles) has no TRMI/RENYI/LP violations, exact rational 15 KKT at s=3/5; n=2/n=3 scans find 248/70 KKT points with 0 violations (n>=2 search not exhaustive). KKT-universal TRMI remains open; any universal KKT constant <=.127298 (S62). For the full global-minimizer class, phase-4 RENYI-LP (8nDelta>=L_n+2lnF_n) remains the sharp sufficient unproved sublemma. Least falsifiers: exact rational KKT (or certified-global) window point with 8nDelta<I_q (or <B_LP for RENYI-LP); face point in ker R_n cap Delta with Delta<ln vartheta/8 (refutes sufficient floor) or 8nDelta<I_q; exact crystal global minimiser at s in (u1,3/5]. No Theta(C7) bound; corridor unchanged.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_stationary_class.py",
+    "outputs/01_stationary_class.json",
+    "scripts/02_kkt_class.py",
+    "outputs/02_kkt_class.json",
+    "outputs/02_run.log"
+  ],
+  "claims": [
+    {
+      "text": "Stationary classification: W_s invertible for s in (u1,1], unique stationary point uniform p=7^{-n}, m=(1+2s)^n/7^n",
+      "status": "exact",
+      "evidence": "eigenvalue proof in README Sec 1.1; eigenvalues recorded in outputs/01_stationary_class.json"
+    },
+    {
+      "text": "Uniform stationary point satisfies TRMI(1/8), RENYI(3/2), RENYI-LP for all n and s in [u1,1]",
+      "status": "exact",
+      "evidence": "explicit bounds in README Sec 1.2: 8 ln(1+2u1)=5.973186>ln7>=I_q/n; D_{3/2}<=ln vartheta=1.199262<8 ln(1+2u1); 9ln(1+2u1)-ln7=4.774>0; rows in outputs/01_stationary_class.json"
+    },
+    {
+      "text": "At s=u1 stationary points = ker R_n cap Delta = Argmin_n(u1), all global minimisers; TRMI follows from Delta_n>=ln vartheta/8=.1499077359 or from q_x<=vartheta^{-n/8}",
+      "status": "exact",
+      "evidence": "README Sec 1.3; R1 PSD and residual checks in outputs/01_stationary_class.json"
+    },
+    {
+      "text": "Known s=u1 face points (n=1 vertex, n=2 phase-0 u1 minimiser, n=3 p1 x p2, uniform) satisfy TRMI/RENYI(3/2)/RENYI-LP with margins; no face counterexample found; all-n entropy floor open",
+      "status": "numeric",
+      "evidence": "outputs/01_stationary_class.json u1_face.points"
+    },
+    {
+      "text": "Exhaustive n=1 KKT: no TRMI/RENYI/LP violations for s in [u1,.7]; exact rational 15 KKT points at s=3/5; s=1 has 14 violations outside window",
+      "status": "exact",
+      "evidence": "scripts/02_kkt_class.py; outputs/02_kkt_class.json n1 and n1_exact_rational_s3over5"
+    },
+    {
+      "text": "n=2/n=3 first-order KKT scans at s=3/5: 248/70 distinct points (all second-order local found), 0 TRMI/RENYI/LP violations; min ratios .152143/.148446; not exhaustive for n>=2",
+      "status": "numeric",
+      "evidence": "outputs/02_kkt_class.json kkt_n2_n3; outputs/02_run.log"
+    },
+    {
+      "text": "KKT-universal TRMI proof or exact n>=2 KKT falsifier | OPEN; all-n global proof still open | proof-sketch",
+      "status": "proof-sketch",
+      "evidence": "README Sec 3"
+    }
+  ]
+}

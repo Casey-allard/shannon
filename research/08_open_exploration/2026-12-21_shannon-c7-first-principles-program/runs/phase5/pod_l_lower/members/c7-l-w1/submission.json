@@ -1,0 +1,65 @@
+{
+  "name": "c7-l-w1",
+  "role": "direct worker, Pod L, Phase 5 task-73 (goal round 4)",
+  "direction": "Size-22 row-fibre integer pattern orbit enumeration and lift realizability testing for alpha(Q^2) in {21,22}",
+  "status": "phase5_wrapup_partial: rigorous 21<=alpha(Q^2)<=22 unchanged; no 22-set; pattern space m_x in {0,1,2} with a 1 verified; independent enumeration 44 orbits (incomplete), w3 67 orbits (incomplete), union75 distinct orbits all lifts UNSAT by our CSP; no proof of alpha=21",
+  "claims": [
+    {
+      "id": "C1",
+      "status": "computer_checked_exact",
+      "statement": "Size-22 row-fibre patterns satisfy m_x<=2 for all x and cannot be all-even (m in{0,2}): for every x, no size-22 pattern with m_x>=3 exists (49/49 MILPs infeasible), and all-{0,2} pattern (m=2v, sum v=11) infeasible. Hence every size-22 pattern has some m_x=1; translating that vertex to 0 gives m_0=1 wlog, so enumerating m in{0,1,2}, m_0=1 covers all patterns up to Aut(Q).",
+      "evidence": ["scripts/probe_size22.py", "scripts/enum_orbits_m012.py", "README.md"]
+    },
+    {
+      "id": "C2",
+      "status": "computer_checked_exact_partial",
+      "statement": "Independent MILP orbit enumeration (m in{0,1,2}, m0=1; binary q,r; no-good cuts under full Aut-orbit images with m0=1) logged 44 distinct Aut(Q)-orbits before wrap-up. It did not reach infeasibility; completeness NOT proved. Canonical cross-check: w3 log has 67 distinct orbits; intersection36, union75 distinct orbits (outputs/compare_orbits.json).",
+      "evidence": ["scripts/enum_orbits_m012.py", "outputs/enum_orbits_m012.txt", "outputs/size22_orbits_m012.json", "scripts/compare_orbits.py", "outputs/compare_orbits.json", "outputs/phase5_status.json"]
+    },
+    {
+      "id": "C3",
+      "status": "computer_checked_exact",
+      "statement": "Fast AC-3+MRV CSP (csp_general.py, 49-bit domains, colour-translation symmetry fixed) tests lift H_m -> complement(Q). All 67 w3 orbits independently audited UNSAT: 66/67 in 23-41 nodes, one hard orbit ~32759 nodes; all lifts False (outputs/audit_w3_orbits.json). All 8 orbits found only by us (44 minus intersection36) tested UNSAT in audit_ours (20 tested incl overlap; outputs/audit_ours_extras.json). Union coverage: 75 distinct orbits, all lifts UNSAT. This is partial coverage; it does not prove alpha<=21.",
+      "evidence": ["scripts/csp_general.py", "scripts/audit_w3_orbits.py", "scripts/audit_w3_new.py", "outputs/audit_w3_orbits.json", "scripts/audit_ours.py", "outputs/audit_ours_extras.json"]
+    },
+    {
+      "id": "C4",
+      "status": "computer_checked_exact_partial",
+      "statement": "Additional CSP tests: lead binary size-22 support UNSAT 24 nodes/1.0s; our binary support UNSAT 23 nodes/0.44s; 11 random size-22 patterns (9 binary; with 2s: (0:28,1:20,2:1),(0:30,1:16,2:3),(0:29,1:18,2:2)) all UNSAT 23-101 nodes; 4 forced m_x>=2 patterns UNSAT 23 nodes. No SAT, no 22-set.",
+      "evidence": ["outputs/test_more22.txt", "outputs/test_more22.json", "outputs/test_supports22.txt", "outputs/sample_patterns22.txt", "outputs/sample_patterns22.json", "outputs/probe_size22.txt"]
+    },
+    {
+      "id": "C5",
+      "status": "honest_negative_partial",
+      "statement": "2D-fibre LP (140301 rows, 2055256 nnz, 2401 vars) did not complete within 240s wall; no LP value claimed. Parallel C++ ILS (4 seeds, warm-started from verified 21-set) stopped at wall timeout without improving total21; no 22-set found. Therefore rigorous bounds remain 21<=alpha(Q^2)<=22 with exact open in {21,22}.",
+      "evidence": ["scripts/fibre2_lp_q2.py", "outputs/fibre2_lp_q2.txt", "scripts/ils_q2.cpp", "outputs/q2_ils_s11.json", "outputs/q2_ils_s12.json", "outputs/q2_ils_s13.json", "outputs/q2_ils_s14.json"]
+    },
+    {
+      "id": "C6",
+      "status": "cleanup_and_correction",
+      "statement": "Early enum_orbits_m012.py sign bug (r_i-q_i<=0 row had q_i-r_i<=0) was fixed; rerun produced the 44-orbit partial log. output size22_orbits_m012.json overwritten with the 44-orbit partial status (completed=false). All compiled binaries, large edge-list intermediates and pycache deleted; no running processes.",
+      "evidence": ["scripts/enum_orbits_m012.py", "outputs/size22_orbits_m012.json", "outputs/phase5_status.json", "README.md"]
+    }
+  ],
+  "evidence": [
+    "README.md (89 lines)",
+    "scripts/qh_common.py, csp_fast.py, csp_general.py, probe_size22.py, sample_patterns22.py, test_supports22.py, test_more22.py, sample_orbits22.py",
+    "scripts/enum_orbits_m012.py -> outputs/enum_orbits_m012.txt, outputs/size22_orbits_m012.json",
+    "scripts/audit_w3_orbits.py, audit_w3_new.py -> outputs/audit_w3_orbits.json, outputs/audit_w3_orbits.txt, outputs/audit_w3_new.txt",
+    "scripts/audit_ours.py -> outputs/audit_ours_extras.json, outputs/audit_ours_extras.txt",
+    "scripts/compare_orbits.py -> outputs/compare_orbits.json, outputs/compare_orbits.txt",
+    "scripts/export_q2_graph.py -> outputs/q2_meta.json, outputs/export_q2_graph.txt",
+    "scripts/fibre2_lp_q2.py -> outputs/fibre2_lp_q2.txt; scripts/ils_q2.cpp -> outputs/q2_ils_s11..14.json/.log",
+    "outputs/phase5_status.json, outputs/qh_max_cliques.json, outputs/qh_rowlp.json"
+  ],
+  "blockers": [
+    "Exact alpha(Q^2) remains open in {21,22}. Orbit enumeration incomplete: our independent enumeration logged 44 orbits, w3 logged 67; union75 distinct orbits audited, all lifts UNSAT, but neither enumeration reached infeasibility/completion.",
+    "No 22-set found; no proof alpha<=21; 2D-fibre LP did not finish; ILS stopped without improvement.",
+    "If a 22-set exists it must be a lift of one of the remaining untested size-22 Aut(Q)-orbits (m in{0,1,2}, m0=1)."
+  ],
+  "next_steps": [
+    "Finish exhaustive Aut(Q)-orbit enumeration of size-22 patterns m in{0,1,2}, m0=1 (or a certified covering); our scheme is independent and faster than w3's cut-all-images version, and currently yields 44 orbits.",
+    "Audit/test lifts of every remaining orbit with csp_general.py; if all UNSAT, alpha(Q^2)<=21 and exact alpha=21 (given verified 21-set); if any SAT, record verified 22-set and alpha=22.",
+    "Alternatively find a direct 22-set by stronger local search/branch-and-bound, or a better LP/SDP upper bound below22."
+  ]
+}

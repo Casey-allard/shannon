@@ -1,0 +1,112 @@
+{
+  "agent": "c7-pod-a/c7-a-w1",
+  "role": "Phase 5 direct worker Pod A: G_p(C7) small-p, rank>=8 d=2, induced subgraphs P3..P6",
+  "tree_task": {"tree": "tree-6be26c8968d658d3", "phase": 5, "task": "task-75"},
+  "scope": "G_p(C7) for p<0.6162986961 only; Q_H not considered.",
+  "objects": [
+    {
+      "name": "G_p(C7) small-p lower/upper",
+      "definition": "G_p(G)=inf_d inf_{d-reps M} (sum_i sigma_i(M)^p)/d; inherited block-identity lower G_p>=n^p and clique witness upper G_p(C7)<=(7/2)2^p.",
+      "laws": {
+        "normalization": "alpha(C7)=3, Theta(C7) lower 3.2588407547461085, block-identity 7^p; theta=3.3176672073940954.",
+        "monotonicity": "G_p submultiplicative under strong product; pinching partition k^{p-1} recursion.",
+        "submultiplicativity": "holds; inherited."
+      },
+      "calibration": {
+        "upper_N7": "(7/2)2^p",
+        "best_small_p_d2_search": {"0.005": 3.5121511198, "0.05": 3.6234272334, "0.08": 3.6995631418, "0.12": 3.8035720188},
+        "subtheta_candidate": null
+      }
+    },
+    {
+      "name": "Rank-7 vs rank>=8 d=2 representations of C7",
+      "definition": "d=2 representation: M in C^{14x14}, diagonal 2x2 blocks I2, zero blocks on nonedges of C7.",
+      "laws": {
+        "normalization": "rank M>=7 (H_f=7/2). If rank=7, inherited Phase-2 theorem: M block-diagonal similar to N7, M^2=2M, spectrum {2^7,0^7}, value >=(7/2)2^p.",
+        "monotonicity": "rank-7 classification exact; rank>=8 rigidity not proved.",
+        "submultiplicativity": "N/A."
+      },
+      "calibration": {
+        "rank7_exact": "(7/2)2^p",
+        "rank8_sample": "spectrum 2^6,1^2,0^6 gives 3*2^p+1 > (7/2)2^p for p<1",
+        "rank10_12_14_samples": [5.0074010175, 6.0045095654, 6.9877450],
+        "no_rank8_counterexample": true
+      }
+    },
+    {
+      "name": "Induced subgraphs P3,P4,P5,P6",
+      "definition": "Paths induced on consecutive vertices of C7; G_p as above.",
+      "laws": {
+        "normalization": "G_p(P_k)>=alpha(P_k)=ceil(k/2) and >=k^p; clique partition upper floor(k/2)2^p+(k mod2).",
+        "monotonicity": "pinching partition recursion; disjoint union additive.",
+        "submultiplicativity": "N/A for induced paths."
+      },
+      "calibration": {
+        "P3": {"alpha": 2, "clique_upper_p02": 2.013959, "best_numeric_p02": 2.013959},
+        "P4": {"alpha": 2, "clique_upper_p02": 2.027919, "best_numeric_p02": 2.027919},
+        "P5": {"alpha": 3, "clique_upper_p02": 3.027919, "best_numeric_p02": 3.027919},
+        "P6": {"alpha": 3, "clique_upper_p02": 3.041878, "best_numeric_p02": 3.041878}
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "P5-C1_rank7_restated",
+      "statement": "Inherited Phase-2 theorem: every rank-7 d=2 representation of C7 is block-diagonal similar to N7, with value (7/2)2^p; any sub-N7 d=2 counterexample must have rank>=8.",
+      "status": "proved",
+      "evidence": "Phase-2 README section 2 (tree same); restated in Phase-5 README section 2."
+    },
+    {
+      "id": "P5-C2_rank8_no_proof_no_counterexample",
+      "statement": "For rank>=8 d=2 representations, neither (7/2)2^p nor theta lower bound was proved, and no counterexample was found. Fresh small-p d=2 general complex L-BFGS global best exactly equals N7 at p=0.005,0.05,0.08,0.12.",
+      "status": "numerical",
+      "evidence": "scripts/03_general_d2_smallp.py; outputs/03_general_d2_smallp.json/.log; table in README section 3 (best 3.512151, 3.623427, 3.699563, 3.803572; medians ~6.5-6.9)."
+    },
+    {
+      "id": "P5-C3_small_p_search_no_subtheta",
+      "statement": "No explicit d=2 or d=3 representation with sum sigma_i^p/d < theta was found at small p; best remains N7=(7/2)2^p > 3.5 > theta. No rational/integer sub-theta matrix or exact interval certificate exists.",
+      "status": "numerical",
+      "evidence": "scripts/03_general_d2_smallp.py; Phase-2 structured searches (block-circulant/matching/signed/phase) all >=N7; d=3 values 6.879/6.519/6.005."
+    },
+    {
+      "id": "P5-C4_paths_numeric",
+      "statement": "Numerical d=1,2 optimizations for P3..P6 at p=.02,.05,.08,.1,.12 attain the clique-partition values floor(k/2)2^p+(k mod2) as best found upper values; no improvement found.",
+      "status": "numerical",
+      "evidence": "scripts/02_paths_numeric_gp.py; outputs/02_paths_numeric_gp.json/.log (P3 2.013959, P4 2.027919, P5 3.027919, P6 3.041878 at p=.02). Partial-isometry feasibility search negative (script 01)."
+    },
+    {
+      "id": "P5-C5_paths_rigorous_lower",
+      "statement": "Rigorous lower bounds for P3..P6 at p<=.12 are alpha(P_k)=2,2,3,3 (independent-set bound), plus k^p and pinching partition bounds which are smaller; exact G_p(P_k) is not proved.",
+      "status": "proved",
+      "evidence": "alpha bound general; block-identity lemma; pinching recursion; README section 4."
+    },
+    {
+      "id": "P5-C6_path_conjecture_no_DP_gain",
+      "statement": "Replaying the C7 pinching DP with conjectural exact path values G_p(P_k)=floor(k/2)2^p+(k mod2) gives zero gain in the full C7 bound at p=.02..0.2 relative to our rigorous base replay; path values are not binding in this implementation.",
+      "status": "computer-assisted",
+      "evidence": "scripts/04_dp_with_path_values.py; outputs/04_dp_with_path_values.json/.log (gain 0.0 at p=.02,.05,.08,.1,.12,.13,.14,.15,.2)."
+    }
+  ],
+  "blockers": [
+    "Single missing lemma (a): prove for rank>=8 d=2 representations M of C7 and p<0.1238 that (1/2)sum sigma_i(M)^p >= theta (or >=(7/2)2^p), or find an explicit counterexample; same open for d>=3.",
+    "No certified sub-theta explicit representation for G_p(C7) in the open p-range.",
+    "Exact G_p(P_k) for k=3..6 not proved; only numerical upper values/clique formula and rigorous alpha lower bounds. Path base improvements give zero gain in our DP replay."
+  ],
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_paths_partial_isometry.py",
+    "scripts/02_paths_numeric_gp.py",
+    "scripts/03_general_d2_smallp.py",
+    "scripts/04_dp_with_path_values.py",
+    "outputs/01_paths_partial_isometry.json",
+    "outputs/01_paths_partial_isometry.log",
+    "outputs/02_paths_numeric_gp.json",
+    "outputs/02_paths_numeric_gp.log",
+    "outputs/03_general_d2_smallp.json",
+    "outputs/03_general_d2_smallp.log",
+    "outputs/04_dp_with_path_values.json",
+    "outputs/04_dp_with_path_values.log"
+  ],
+  "verdict": "No new certified sub-theta value for G_p(C7) and no rank>=8 d=2 proof or counterexample in the open p<0.1238 window. Rank-7 classification stands: value (7/2)2^p. Fresh general complex d=2 L-BFGS at p=.005,.05,.08,.12 has global best exactly N7, medians 6.5-6.9. Numerical d=1,2 searches for P3..P6 reproduce clique-partition values floor(k/2)2^p+(k mod2); rigorous path lower bounds remain alpha=2,2,3,3 at these p. Replaying pinching DP with conjectural exact path values gives zero gain, so path exactness is not the binding bottleneck. Missing: rank>=8 d=2 lower bound or explicit sub-theta matrix. Finite-level results are not Theta(C7) bounds."
+}

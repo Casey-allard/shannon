@@ -49,8 +49,11 @@ D4-failure screen with zero flags.**
    exact J ranks 64/64, Y ranks 64/64, inclusion TRUE on all 64 rows; min
    exact margins `9.984913894735075e-11` (E77_8) and
    `9.991614683053245e-11` (E77_30)) ⇒ `Q_C(T)≥4`, all admissible `H≥4>theta`.
-   Pod V exact-rational audit requested; not yet in Pod V's written audit.
-   (E77_9, E77_20 already Pod V-accepted.)
+   **Pod V `c7-v-w1` independently ACCEPTED both** with own exact-rational
+   Fraction interval arithmetic (`krawczyk64_exact_audit.json`): E77_8 min exact
+   margin `≈4.44709995e-7` (radius 1/500000, B den 1e8); E77_30 min exact
+   margin `≈4.78762424e-9` (radius 1e-6, B den 1e8). All four E77_9,E77_20,
+   E77_8,E77_30 are now Pod V-accepted computer-assisted exact (`Q(T)≥4`).
    **Corollary (w5, for accepted E77_9/E77_20):** maps-only rank 64 at the
    exact root implies a nonzero 64×64 minor persists in the Krawczyk box, so
    the submersion criterion yields `Q(T)≥4` on a nonempty Zariski-open dense

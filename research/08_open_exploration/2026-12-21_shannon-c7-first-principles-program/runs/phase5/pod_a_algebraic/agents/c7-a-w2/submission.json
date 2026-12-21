@@ -1,0 +1,116 @@
+{
+  "agent": "c7-a-w2",
+  "role": "Phase 5 direct worker, Pod A (lead c7-pod-a), task-75, tree tree-6be26c8968d658d3; G_p(C7) p<0.6162986961 only",
+  "objects": [
+    {
+      "name": "Pinching inequality for arbitrary orthogonal projections (unequal ranks)",
+      "definition": "P_1,...,P_k orthogonal projections on C^N summing to I, arbitrary ranks; E(M)=sum_i P_i M P_i. For 0<p<=1, ||M||_p^p=sum sigma_j(M)^p.",
+      "laws": {
+        "normalization": "||E(M)||_p^p <= k^{1-p} ||M||_p^p for every M; rank-independent constant; sharp via rank-one u u^* with ||P_i u||^2=1/k.",
+        "monotonicity": "not applicable",
+        "submultiplicativity": "Rotfel'd-Thompson subadditivity ||sum A_r||_p^p<=sum||A_r||_p^p and cyclic-unitary averaging Z=sum omega^i P_i give E(M)=(1/k)sum Z^r M Z^{-r} and the bound."
+      },
+      "calibration": {
+        "random_tests": 270,
+        "violations": 0,
+        "max_ratio_seen": 1.0817152089026563,
+        "sharpness_p0.5": {
+          "k2_ranks1,3": 1.4142135624,
+          "k3_ranks1,2,3": 1.7320508076,
+          "k4_ranks1,1,2,3": 2.0
+        },
+        "consequence_partition": "G_p(G)>=k^{p-1} sum_i G_p(G[V_i]) for any vertex partition; G_p additive on disjoint unions."
+      }
+    },
+    {
+      "name": "Vertex-partition pinching DP on induced subgraphs of C7",
+      "definition": "Recursive DP over all 127 nonempty induced subgraphs of C7 with bases alpha, block-identity |S|^p, exact K2=2^p, exact independent set G_p(E_m)=m, exact component additivity, and all vertex-partition pinching inequalities; optional exact path bases P3=2^p+1,P5=2*2^p+1.",
+      "laws": {
+        "normalization": "gives lower bounds G_p(C7)>=DP(p)>=Theta_lo; threshold p* where DP(p)>=theta(C7).",
+        "monotonicity": "none",
+        "submultiplicativity": "uses only pinching, alpha, block identity, K2 and additivity."
+      },
+      "calibration": {
+        "baseline_threshold": 0.12381820489559323,
+        "bound_at_threshold": 3.3176672075126525,
+        "threshold_with_path_bases": 0.12381820489559323,
+        "path_additions_change_threshold": false,
+        "active_partition": "{0,2,4,5}|{1,3,6}",
+        "active_formula": "2^(p-1)*(5+2^p) (parts: 2K1+K2 value 1+1+2^p; independent E3 value 3)",
+        "formula_root": 0.12381820485186336,
+        "optimality_within_vertex_pinching": "active parts already exact and k=2 constant sharp, so no recursive refinement or alternative vertex partition improves for p<=p*."
+      }
+    },
+    {
+      "name": "Exact/improved path base bounds",
+      "definition": "Induced proper connected subgraphs of C7 are paths P_k (k=1..6).",
+      "laws": {
+        "normalization": "G_p(P_{2m})=(m)2^p = (k/2)2^p exact; P1=1,P2=2^p,P4=2*2^p,P6=3*2^p; P3 in [2,2^p+1]; P5 in [3,2*2^p+1].",
+        "monotonicity": "none",
+        "submultiplicativity": "none"
+      },
+      "calibration": {
+        "even_paths_proof": "bipartition pinching lower 2^{p-1}(m+m)=m2^p; perfect matching clique partition upper m2^p",
+        "P3_lower": 2,
+        "P3_upper": "2^p+1",
+        "P5_lower": 3,
+        "P5_upper": "2*2^p+1",
+        "numeric_d1": "P3 and P5 d=1 optimisation matches clique-partition upper (P3 2.014..2.414 for p=.02-.5); d=2..4 random multistart found no lower P3 representation.",
+        "alpha_path_powers": "alpha(P_k^m)=ceil(k/2)^m for k=3..6,m<=3 (MILP), so no improvement from alpha tensor powers."
+      }
+    },
+    {
+      "name": "Alternative/weighted/non-vertex-aligned and Fourier pinching screens",
+      "definition": "Weighted/unequal-rank projections; Fourier/cycle-shift averaging E(M)=(1/7)sum_{r}Z^r M Z^{-r}; mixed partitions.",
+      "laws": {
+        "normalization": "pinching constant k^{1-p} independent of ranks and sharp, so weights cannot improve; Fourier pinching gives only G_p>=7^{2p-1}d^{p-1} (at d=1 7^{2p-1}, tiny).",
+        "monotonicity": "none",
+        "submultiplicativity": "none"
+      },
+      "calibration": {
+        "threshold_improvement": null,
+        "best_threshold": 0.12381820489559323,
+        "conclusion": "no weighted/non-vertex-aligned/Fourier decomposition pushed threshold below 0.123818; only non-partition inequalities remain."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "P5-PINCH",
+      "statement": "For arbitrary orthogonal projections P_i summing to I (unequal ranks allowed) and 0<p<=1, ||E(M)||_p^p<=k^{1-p}||M||_p^p; constant sharp via rank-one equal-mass example; consequently G_p(G)>=k^{p-1} sum_i G_p(G[V_i]) and G_p is additive on disjoint unions.",
+      "status": "proved",
+      "evidence": "README section1; outputs/pinching_dp_verify.json pinching_verification (270 random tests, 0 violations; sharpness ratios equal k^{1-p})."
+    },
+    {
+      "id": "P5-DP",
+      "statement": "Vertex-partition pinching DP over all induced subgraphs of C7 reproduces threshold p*=0.12381820489559323; active decomposition {0,2,4,5}|{1,3,6} gives 2^{p-1}(5+2^p), whose root equals theta(C7) at p*=0.12381820485186; parts are exact and constant sharp, so no vertex-aligned refinement or added P3/P5 bases can improve the threshold.",
+      "status": "proved",
+      "evidence": "README section2; scripts/pinching_dp_verify.py; outputs/pinching_dp_verify.json."
+    },
+    {
+      "id": "P5-PATHS",
+      "statement": "Even paths have exact G_p(P_{2m})=(m)2^p; P3 lower 2 upper 2^p+1; P5 lower 3 upper 2*2^p+1; numeric d=1 matches upper for P3/P5; alpha(P_k^m)=ceil(k/2)^m for k=3..6,m<=3.",
+      "status": "proved",
+      "evidence": "README section3; exact bipartition pinching/matching upper; numerical d=1/d>=2 searches; MILP path alpha values reported."
+    },
+    {
+      "id": "P5-OPEN",
+      "statement": "No direct all-p proof G_p(C7)>=theta or >=(7/2)2^p obtained; remaining open range 0<p<0.1238182049, where only Theta_lo=3.2588407547461085 and DP(p)<theta hold; improvement requires a non-partition inequality (fractional-Haemers/rank/representation-theoretic quantitative bound).",
+      "status": "conjecture",
+      "evidence": "README sections4-5; all pinching/Fourier/weighted screens exhausted at threshold; no sub-theta representation issue here (upper remains (7/2)2^p>theta)."
+    }
+  ],
+  "blockers": [
+    "Improve lower bound for 0<p<0.1238182049 beyond DP(p)=2^{p-1}(5+2^p); vertex-aligned pinching DP is proven ceiling at threshold.",
+    "Prove direct all-p G_p(C7)>=theta(C7) or >=(7/2)2^p; requires non-partition inequality or quantitative fractional-Haemers/rank bound, since pinching bases degrade below 3.5 as p->0 while H_f(C7)=3.5.",
+    "Exact G_p(P3), G_p(P5) remain open (small gap upper 2^p+1 vs lower 2; 2*2^p+1 vs lower 3), though even if exact they do not improve the C7 threshold."
+  ],
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/pinching_dp_verify.py",
+    "outputs/pinching_dp_verify.json",
+    "outputs/pinching_dp_verify.log"
+  ],
+  "verdict": "Pinching inequality ||E(M)||_p^p<=k^{1-p}||M||_p^p proved and numerically verified for arbitrary orthogonal projections/unequal ranks, sharp. Vertex-partition DP over C7 reproduces threshold 0.1238182049 from active partition {0,2,4,5}|{1,3,6} formula 2^{p-1}(5+2^p), and is proved optimal within vertex-aligned pinching (exact parts, sharp constant); adding exact path bases P3/P5 does not move it. Exact even-path bounds proved. No non-vertex/weighted/Fourier decomposition improves threshold; direct all-p proof not obtained. Open range 0<p<0.1238182049 remains."
+}

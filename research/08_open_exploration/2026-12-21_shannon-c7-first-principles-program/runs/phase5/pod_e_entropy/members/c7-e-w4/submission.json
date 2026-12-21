@@ -1,0 +1,60 @@
+{
+  "member": "c7-e-w4",
+  "phase": 5,
+  "role": "Pod E worker: stationary and KKT class tests of TRMI(1/8); exact rational KKT falsifier search n=1,2,3; RENYI(3/2)/RENYI-LP checks; brief global-certification check",
+  "status": "partial",
+  "target": "TRMI(1/8) on all stationary points W_s^{tensor n}p=m1 and all KKT points ((Wp)_x=m on supp, >=m off) in s in [u1,3/5]; search for an exact rational KKT counterexample at n=1,2,3; brief n=2 certification check",
+  "definition": "W_s=I+sA(C7); W_s^{tensor n}(x,y)=s^{a(x,y)} if every coordinate equal/adjacent else 0, a=#{i:x_i~y_i}; q=p_xp_yW/m; Delta=(H(p)+ln m)/n; Lambda=E_q[a]/n; I_q=H(p)-H(Y|X)=n Lambda ln s - ln m. TRMI(1/8): Delta>=I_q/(8n) <=> 8H(p)+9lnm-E_q[a]lns>=0. Stationary class: W_s^{tensor n}p=m1. KKT class: (Wp)_x=m on supp p, >=m off supp.",
+  "laws": [
+    "PROVED (stationary classification all n): for s in (u1,1], W_s eigenvalues 1+2s cos(2pi k/7) are all nonzero (k=3 is 1-2s cos(pi/7)<0), W_s invertible, so W_s^{tensor n}p=m1 has unique solution p=uniform, m=(1+2s)^n/7^n. At s=u1, W_{u1}^{tensor n}=theta^{-n}J^{tensor n}+A_n (A_n>=0, A_n1=0); stationary p in Delta satisfies m=theta^{-n} and A_n p=0, so stationary points = ker A_n ∩ Delta = Argmin_n(u1) = {p in Delta: p_hat(xi)=0 for xi in {0,+-1,+-2}^n\\{0}}, dim 7^n-5^n+1.",
+    "PROVED (uniform stationary point exact values): Delta_n=ln(1+2s); I_q/n=I_1(s)=ln(7/(1+2s))+(2s/(1+2s))ln s; TRMI beta=ln(1+2s)/I_1(s) independent of n, grid min 0.8394096 at s=u1 (0.89718 at .6, 1.29661 at 1). RENYI(3/2) ratio=8ln(1+2s)/[2(ln(1+2s^{3/2})-1.5ln(1+2s)+0.5ln7)] independent of n, grid min 6.55574 at u1. RENYI-LP ratio min over grid: n=1 6.5557, n=2 6.5557, n=3 6.4865, n=4 6.3875, n=5 6.2796, n=6 6.1736; n->inf limit 4.98>1. All pass with huge margin.",
+    "NUMERIC (u1 face sampling): LP vertices of M_n via random objectives plus random convex combinations; n=1 161 rows min beta .309380, min RENYI(3/2) 2.441163, min LP margin 1.550878; n=2 161 rows min beta .206456, RENYI 1.627585, LP margin 1.381997; n=3 101 rows min beta .301279, RENYI 2.335893, LP margin 4.119702; 0 TRMI/0 RENYI/0 LP violations. Sampling, not exhaustive proof over continuum.",
+    "EXACT (n=1 all KKT points): exhaustive rational enumeration over all 2^7 supports at s=14/25,57/100,29/50,59/100,3/5 gives 15 feasible KKT points per s (7 global + 8 other). All pass TRMI/RENYI(3/2)/RENYI-LP. Min beta .309736,.310293,.310648,.310801,.291527; min RENYI ratio 2.445005,2.451389,2.456110,2.459151,2.310645; min LP margin 1.554631,1.560854,1.565434,1.568346,1.422942.",
+    "NUMERIC+EXACT KKT search n=2,3 s in {.56,.57,.58,.59,.60}: support-swap hill climb with exact float KKT feasibility; NO beta<.125 found. n=2 best beta .163601(.60,S20), .172110(.59), .179102(.58). n=3 best beta .234327(.56,supp105), .192130(.57,99), .164061(.58,90), .154703(.59,87), .145288(.60,87 p*); S62 start best .12729784 (support62, exact ratio verified); S65 start improved to .13532328 (support65, exact verified). No exact rational KKT counterexample at n=2,3.",
+    "EXACT rational KKT verification at s=3/5 (Fraction solve, p>0, on-support residual exactly 0, off-slack>0; 70-digit Decimal): n=2 S20 beta .16360081 RENYI 1.29770193 LP margin .66632711 with m=143104/1534511, E=2057387565/6862333192, qx=661685385041/878378648576, off-slack 51358/7672555; n=3 p* beta .14528833 RENYI 1.15320286 LP .51585673; S62 beta .12729784 RENYI 1.00438962 LP .01176522; S65-search beta .13532328 RENYI 1.06714702 LP .22078096.",
+    "NEGATIVE/INCOMPLETE global certification: tightened KKT-MILP n=2,s=.6 (K1 LB m>=.09276517, UB m<=.09325708, Stage-30 cuts, warm start, highspy 20s) gives B1a time-limit incumbent .093257070168, dual .09276517, gap .0052747; B2/B1b time-limit no incumbent, dual .09276517. K1 n=2 exact rational lower .092765173 (w2) gap .000491897 (0.5275%). Case-A H40 not ruled out (phase4: DNN LB .101101859, FISTA .103866731, threshold .102848412). No global certificate n=2/3/4; p* global open."
+  ],
+  "calibration": [
+    {"test": "Stationary class: exact uniform formulas and dense grid over s in [u1,1] for n=1..6; classification proof", "result": "unique uniform for s>u1; at u1 stationary=Argmin face; uniform TRMI beta min .83941, RENYI(3/2) min 6.55574, LP ratios min >=6.17", "artifact": "outputs/stationary_class.json; scripts/01_stationary_class.py"},
+    {"test": "s=u1 stationary/global-minimizer face sampling by random LP vertices and convex mixes (n=1,2,3)", "result": "161/161/101 rows, 0 TRMI/0 RENYI/0 LP violations; min beta .309380/.206456/.301279; min LP margin 1.550878/1.381997/4.119702", "artifact": "outputs/u1_face_scan.json; outputs/u1_face_scan.log; scripts/02_u1_face_scan.py"},
+    {"test": "All exact rational KKT points at n=1 (all 2^7 supports at 5 rational s)", "result": "15 KKT points per s, all pass; min beta .291527 at s=.6, min RENYI 2.310645, min LP margin 1.422942", "artifact": "outputs/n1_all_kkt.json; scripts/04_n1_all_KKT.py"},
+    {"test": "KKT support-swap search at n=2,3 s=.56-.60 for beta<1/8", "result": "no violation; tightest S62 beta .12729784; S65-search .13532328; all n=2 best .163601+", "artifact": "outputs/kkt_search.json; outputs/kkt_search.log; scripts/03_kkt_search.py"},
+    {"test": "Exact rational KKT verification of best supports at s=3/5", "result": "p*, S62, S65-search, n2 S20 all valid exact KKT (residual 0, positive/slacks); ratios as listed; no counterexample", "artifact": "outputs/exact_kkt_verify.json; scripts/05_exact_kkt_verify.py"},
+    {"test": "Brief tightened KKT-MILP n=2,s=.6 (20s highspy)", "result": "B1a incumbent .093257070168 dual .09276517 gap .0052747; B2/B1b no incumbent dual .09276517; no global certification", "artifact": "outputs/milp_brief_0.6_B1a.log; outputs/milp_brief_0.6_B2.log; outputs/milp_brief_0.6_B1b.log; outputs/milp_tight_B1a.json; outputs/milp_tight_B2.json; outputs/milp_tight_B1b.json"}
+  ],
+  "blocker": "No exact rational KKT falsifier of TRMI(1/8) found at n=1,2,3 in the window; all-KKT strengthening is not refuted and remains open. Stationary class is fully proved to satisfy TRMI with huge margin (uniform unique for s>u1; at u1 stationary=global-minimizer face, sampled no violations). Tightest exact rational KKT point is S62 n=3,s=3/5: beta=.12729784 (margin +.00229784 over 1/8), RENYI(3/2) ratio 1.00438962, RENYI-LP margin .01176522. Global-minimizer proof of TRMI/RENYI remains missing; no n=2 s=3/5 global certificate (K1 gap .000491897; brief MILP dual bound remains K1 .09276517); case-A H40 not ruled out; p*, n=4 global open. No finite-only Theta claim; EOH out of scope.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_stationary_class.py",
+    "scripts/02_u1_face_scan.py",
+    "scripts/03_kkt_search.py",
+    "scripts/04_n1_all_KKT.py",
+    "scripts/05_exact_kkt_verify.py",
+    "scripts/06_milp_tight_brief.py",
+    "outputs/stationary_class.json",
+    "outputs/u1_face_scan.json",
+    "outputs/u1_face_scan.log",
+    "outputs/kkt_search.json",
+    "outputs/kkt_search.log",
+    "outputs/n1_all_kkt.json",
+    "outputs/exact_kkt_verify.json",
+    "outputs/milp_brief_0.6_B1a.log",
+    "outputs/milp_brief_0.6_B2.log",
+    "outputs/milp_brief_0.6_B1b.log",
+    "outputs/milp_tight_B1a.json",
+    "outputs/milp_tight_B2.json",
+    "outputs/milp_tight_B1b.json"
+  ],
+  "claims": [
+    {"text": "Stationary classification: unique uniform point for s>u1 (p=1/7^n, m=(1+2s)^n/7^n); at s=u1 stationary points=Argmin_n(u1)=ker A_n ∩ Delta with dim 7^n-5^n+1", "status": "exact", "evidence": "README §1; scripts/01_stationary_class.py"},
+    {"text": "Uniform stationary point passes TRMI/RENYI(3/2)/RENYI-LP all n: exact formulas; grid mins beta .83941, RENYI(3/2) 6.55574, LP >=6.17 (n<=6)", "status": "exact", "evidence": "outputs/stationary_class.json"},
+    {"text": "s=u1 face sampled (LP vertices+mixes, n=1,2,3): 0 TRMI/RENYI/LP violations; min beta .309380/.206456/.301279", "status": "numeric", "evidence": "outputs/u1_face_scan.json"},
+    {"text": "All 15 exact rational n=1 KKT points per s (s=.56-.60) pass TRMI/RENYI(3/2)/RENYI-LP; min beta .291527", "status": "exact", "evidence": "outputs/n1_all_kkt.json"},
+    {"text": "No exact rational KKT counterexample at n=2,3 in window in support-swap search; tightest S62 beta .12729784", "status": "numeric", "evidence": "outputs/kkt_search.json, outputs/exact_kkt_verify.json"},
+    {"text": "Exact rational KKT verification of n=2 S20, n=3 p*, S62, S65-search at s=3/5 (residual 0, positivity/slacks); ratios and RENYI/LP values as in README", "status": "exact", "evidence": "outputs/exact_kkt_verify.json"},
+    {"text": "Tightened KKT-MILP 20s: B1a gap .5275%, dual bound .09276517; B2/B1b dual .09276517 no incumbent; no global cert", "status": "numeric", "evidence": "outputs/milp_brief_0.6_*.log, outputs/milp_tight_*.json"},
+    {"text": "No all-n proof of TRMI/RENYI; no global-minimizer counterexample inside window; all-KKT strengthening open (not refuted)", "status": "proof-sketch", "evidence": "README §4"},
+    {"text": "Corridor unchanged; no finite-only Theta claim; EOH out of scope", "status": "exact", "evidence": "README header/status"}
+  ]
+}

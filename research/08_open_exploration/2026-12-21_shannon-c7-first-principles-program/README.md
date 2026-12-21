@@ -59,6 +59,12 @@ Dated entries, newest last. Record negative results too.
   C7); finite-only `rho2(Q_H)=4` and `VSC(Q_H)=5.0786<theta(Q_H)`; four new
   exact Krawczyk64 tensor seals. Pod V: 46 entries, 0 solution claims.
   See `PHASE4_SYNTHESIS.md`.
+- **2026-12-21 15:25 EST (Phase 5)** — TRMI stationary class solved for all n;
+  `H3` C≤5/4 rescinded as non-exact (numerical rho2(Q) bound only), exact
+  C≥5/4 and size-dependent H3 bound proved; G_p closed for p≥0.1238182 via
+  arbitrary-partition pinching; 11 more exact tensor seals, alpha(Q_H²)
+  unchanged in [21,22] (75 orbits tested, incomplete). Pod V: 46 entries,
+  0 solution claims. See `PHASE5_SYNTHESIS.md`.
 
 ## Claims
 

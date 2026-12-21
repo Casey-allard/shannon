@@ -1,0 +1,142 @@
+{
+  "member": "c7-e-w1",
+  "phase": 4,
+  "task": "task-70",
+  "role": "Pod E member: RENYI(3/2) and TRMI(1/8) all-n proof attempt via PSD W_{s^{3/2}}, endpoint-MGF reduction, sharp boundaries, local/global counterexample search",
+  "status": "candidate",
+  "phase4_status": "no all-n proof; new all-n endpoint-MGF sufficient inequality M_b<=e^{4H}m^{9/2} holds all computed window points, S62 and S65, fails outside window; PSD W_t verified but operator norm bounds too weak; no local or global counterexample inside window; no new global certificate",
+  "target": "RENYI(3/2): 8 n Delta_n(s;p) >= D_{3/2}(q||p tensor p), D_alpha=(1/(alpha-1)) ln(p^T W_{s^alpha}^{tensor n}p/m_n(s)^alpha), for all n>=1, s in [u1,3/5], all GLOBAL minimizers p; implies TRMI(1/8): 8 n Delta_n >= I_q. Natural logs. W_s=I+sA(C7), q(x,y)=p_x p_y W_xy/m, K_xy=p_y W_xy/m, a=#{i:x_i~y_i}, H(p)=-sum p ln p, Delta_n=(H(p)+ln m_n)/n, Lambda_n=E_q[a]/n, I_q=2H(p)-H(q)=n Lambda_n ln s - ln m_n. u1=0.5549581320873712, vartheta=3.3176672073940954.",
+  "candidate_name": "Endpoint-MGF sufficient form of RENYI(3/2): M_b(p,s,n) <= e^{4H(p)} m_n(s)^{9/2}, M_b=q_x+A s^{1/2}+B s^{n/2}, A=[n(1-q_x)-nLambda]/(n-1), B=[nLambda-(1-q_x)]/(n-1), n>=2; n=1 M_b=q_x+(1-q_x)s^{1/2} (unproved all-n; RENYI(3/2)/TRMI(1/8) still open)",
+  "phase4_findings": [
+    "PSD check: for s in [u1,3/5], t=s^{3/2} in [0.4134,0.4648] < u1, so W_t and W_t^{tensor n} are PSD (eigenvalues 1+2t cos(2pi k/7)>0). At s=.6,t=.464758 min eigenvalues .1625 (n=1), .0264 (n=2), .0043 (n=3).",
+    "PSD/operator bounds too weak: support-restricted norm bound E_t<=lambda_max((W_t)_SS)||p||^2 gives at p* .07135 vs E_t=.026093 (factor 2.73), at S62 .04221 vs .025847 (factor 1.63); full-space bound worse; W_s indefinite for s>u1 so Loewner comparison W_t<=cW_s invalid. PSD+norm alone does not close RENYI(3/2).",
+    "NEW all-n endpoint-MGF inequality (proved algebra): for any law of a in {0..n} with Pr[a=0]=q_x and mean mu=n Lambda, convexity on {1..n} gives E_q[s^{a/2}] <= M_b=q_x+A s^{1/2}+B s^{n/2}. RENYI(3/2) is equivalent to M<=T=e^{4H}m_n^{9/2}, so M_b<=T is sufficient, equivalently H(p)>=(1/4)ln M_b-(9/8)ln m_n(s). Holds at n=1 (.948167<=2.078313), n=2 all window candidates (.935121<=1.304844 at s=.6), p* (.919008<=1.189422), exact S62 (.900742<=.906057; margin .005315, ratio .99413), exact S65 (.896349<=1.026025); fails outside window n=2 s=.70,.80,.90,1 and n=3 s=.62,.625,.70. Unproved all-n; the remaining gap is a sharp entropy lower bound (needed H>=3.96716 at S62 vs actual 3.968633; cap+collision 3.907289; waterfill/Renyi-conditional only bound H(Y|X)).",
+    "Variance/LP version: on a in {0,1,2,3} at n=3, LP maximizing E[e^{-c a}] with mean mu and variance V at S62 gives .900066<=T=.906057 for actual V=.801378; with universal Vmax=n^2 Lambda(1-Lambda)=1.259397 gives .909953>T (fails). Sufficient threshold V*=1.078910; actual .801378. No sharper universal variance bound found.",
+    "Boundary scans RENYI(3/2): n=1 exact grid ratios 2.445..2.461 for s<=.6, holds all s<1, fails s=1; n=2 candidates ratio 1.03791 at s=.65, .49088 at s=.70; n=3 p*-branch ratios .6 1.15320, .6025 1.13183, .605 1.10918, .6075 1.08507, .61 1.05921, .6125 1.03116, .615 1.00005, .6175 .96309, .62 .86055 -> crosses near s~.6151. S62 alpha threshold alpha*=1.693414985 (D_alpha=8nDelta); alpha=3/2 passes, 7/4 fails.",
+    "Local KKT RENYI(3/2) scans: n=1 all 15 KKT at s=.56,.58,.60 pass (min ratios 2.445005,2.456110,2.310645); n=2 random local KKT (100/97/99) min ratios 1.560264,1.417803,1.297702; n=3 (50/50/50) min ratios 1.758128,1.379788,1.193128; S62 1.004390 closest; S65 1.081989. No local-KKT violation found (all-KKT RENYI plausible).",
+    "Global status: no certified-global counterexample inside [u1,3/5] at n=3 or n=4; no new global certificate obtained (p* n=3 open; n=2 s<1 equality open with K1 bracket; n=4 open). Certified-global outside-window n=2 crystal s=.70-.95 fails RENYI(3/2) (ratios .49088,.49245,.49248,.49121,.48887,.48563) and TRMI (.0607-.0616); s=1 crystals fail all alpha>1."
+  ],
+  "proof_attempt_steps": [
+    "PSD of W_{s^{3/2}} verified (t<u1); support-restricted top-eigenvalue bound E_t<=lambda_max||p||^2 too weak (factor 1.6-2.7); no operator interpolation/Loewner bound found because W_s is indefinite for s>u1.",
+    "Endpoint-MGF reduction M_b<=T (new all-n sufficient inequality) extracted using only a in {0..n}, Pr[a=0]=q_x, mean mu=n Lambda; holds all computed window points, S62 and S65, fails outside window; unproved because it requires sharp entropy lower bound H>=(1/4)ln M_b-(9/8)ln m.",
+    "Variance-LP reformulation: sufficient universal Var_q(a) bound <=1.078910 at S62; actual .801378, universal mean bound 1.259397 too loose; no sharper variance bound proved.",
+    "Boundary/alpha scans locate RENYI(3/2) boundary near s=.6151 on n=3 p*-branch and between .65,.70 on n=2 branch; S62 alpha*=1.693414985; crystals fail all alpha>1.",
+    "Local counterexample search across n=1 all KKT, random n=2/n=3 local KKT, exact S62/S65: no RENYI(3/2) violation; S62 closest margin 8nDelta-D=.014650.",
+    "Global counterexample search: none inside window at n=3/n=4; no new global certificate; outside-window certified crystals exact."
+  ],
+  "missing_all_n_lemma": "RENYI(3/2): 8 n Delta_n(s;p) >= D_{3/2}(q||p tensor p) for all n>=1, s in [u1,3/5], all global minimizers p. Equivalent new sufficient all-n form: M_b(p,s,n) <= e^{4H(p)} m_n(s)^{9/2} (M_b=q_x+A s^{1/2}+B s^{n/2}), or H(p)>=(1/4)ln M_b-(9/8)ln m_n(s). RENYI(3/2) implies TRMI(1/8) since D_{3/2}>=I_q; either gives interval entropy floor via I_q/n>=L0 and conditional Theta(C7)<vartheta by R30-1 (conditional only).",
+  "falsifiers": [
+    "No local KKT or global candidate counterexample found inside [u1,3/5] at n=1..4; no certified-global counterexample inside window.",
+    "Outside-window certified-global n=2 crystal s=.70-.95 fails RENYI(3/2) (.4856-.4925) and TRMI (.0607-.0616); s=1 crystals fail all alpha>1.",
+    "PSD operator bound, pure mean/variance universal bound (Vmax too loose), cap+collision, waterfill all insufficient at S62; endpoint-MGF inequality is the sharpest sufficient reduction found but unproved."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase4/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase2.md",
+    "README_phase1.md",
+    "README_phase0.md",
+    "submission.json",
+    "submission_phase2.json",
+    "scripts/entropy_lib.py",
+    "scripts/opt_lib.py",
+    "scripts/psd_bound_tests.py",
+    "scripts/endpoint_mgf_bound.py",
+    "scripts/mgf_moment_bound.py",
+    "scripts/mgf_variance_threshold.py",
+    "scripts/boundary_renyi_scan.py",
+    "scripts/all_kkt_n1_renyi.py",
+    "scripts/local_kkt_renyi_scan.py",
+    "scripts/renyi_alpha_tests.py",
+    "scripts/renyi_alpha_threshold.py",
+    "scripts/spectral_candidate_tests.py",
+    "scripts/spectral_components.py",
+    "scripts/verify_s62_trmi.py",
+    "scripts/crystal_global_trmi.py",
+    "scripts/sharp_constants.py",
+    "scripts/proof_attempts.py",
+    "scripts/n1_exact.py",
+    "scripts/n2_minimizers.py",
+    "scripts/n3_minimizers.py",
+    "scripts/exact_ineq_check.py",
+    "scripts/inequality_analysis.py",
+    "outputs/psd_bound_tests.json",
+    "outputs/endpoint_mgf_bound.json",
+    "outputs/mgf_moment_bound.json",
+    "outputs/mgf_variance_threshold.json",
+    "outputs/boundary_renyi.json",
+    "outputs/all_kkt_n1_renyi.json",
+    "outputs/local_kkt_renyi_scan.json",
+    "outputs/renyi_alpha_tests.json",
+    "outputs/renyi_alpha_threshold.json",
+    "outputs/renyi_alpha_window_scan.json",
+    "outputs/spectral_candidate_tests.json",
+    "outputs/spectral_components.json",
+    "outputs/s62_s65_trmi_check.json",
+    "outputs/crystal_global_trmi.json",
+    "outputs/sharp_constants.json",
+    "outputs/proof_attempts.json",
+    "outputs/n1_exact.json",
+    "outputs/n2_minimizers.json",
+    "outputs/n3_minimizers.json",
+    "outputs/exact_ineq.json",
+    "outputs/inequality_tests.json"
+  ],
+  "claims": [
+    {
+      "text": "W_{s^{3/2}} PSD for s in [u1,3/5], t in [.4134,.4648]<u1; min eigenvalues at s=.6: .1625/.0264/.0043 for n=1/2/3",
+      "status": "exact spectral fact, numerically verified",
+      "evidence": "scripts/psd_bound_tests.py; outputs/psd_bound_tests.json"
+    },
+    {
+      "text": "Support-restricted PSD norm bound E_t<=lambda_max||p||^2 too weak: p* .07135 vs .026093; S62 .04221 vs .025847",
+      "status": "numeric negative step",
+      "evidence": "outputs/psd_bound_tests.json"
+    },
+    {
+      "text": "Endpoint-MGF bound M<=M_b=q_x+A s^{1/2}+B s^{n/2} for any a in {0..n} with Pr[a=0]=q_x and mean n Lambda",
+      "status": "proved algebra (convexity chord on {1,n})",
+      "evidence": "README.md section 2.1"
+    },
+    {
+      "text": "M_b<=T=e^{4H}m^{9/2} sufficient for RENYI(3/2); holds all computed window points, exact S62 (.900742<=.906057, ratio .99413), exact S65 (.896349<=1.026025); fails outside window n=2 s=.70,.80,.90,1 and n=3 s=.62,.625,.70",
+      "status": "numeric at exact rational/KKT points; all-n sufficient inequality unproved",
+      "evidence": "scripts/endpoint_mgf_bound.py; outputs/endpoint_mgf_bound.json"
+    },
+    {
+      "text": "Variance/LP at S62: actual V=.801378 gives LP max .900066<=T .906057; universal Vmax=1.259397 gives .909953>T; threshold V*=1.078910",
+      "status": "numeric LP; variance upper bound sublemma unproved",
+      "evidence": "outputs/mgf_moment_bound.json; outputs/mgf_variance_threshold.json"
+    },
+    {
+      "text": "RENYI(3/2) boundary: n=2 candidate ratio 1.03791 at .65, .49088 at .70; n=3 p* branch crosses near s=.6151 (1.00005 at .615, .96309 at .6175); n=1 holds all s<1, fails s=1",
+      "status": "numeric continuation/grid; local/bracket unless certified",
+      "evidence": "outputs/boundary_renyi.json"
+    },
+    {
+      "text": "Local KKT RENYI(3/2): n=1 all 15 KKT pass at .56/.58/.60; n=2 random local min ratios 1.560264/1.417803/1.297702; n=3 1.758128/1.379788/1.193128; S62 1.004390 closest, S65 1.081989; no local violation",
+      "status": "numeric/exact local evidence; all-KKT plausible",
+      "evidence": "outputs/all_kkt_n1_renyi.json; outputs/local_kkt_renyi_scan.json"
+    },
+    {
+      "text": "S62 Renyi alpha threshold alpha*=1.693414985; alpha=3/2 passes (1.004390), 7/4 fails (.998808); crystals fail all alpha>1",
+      "status": "numeric root; exact-point evaluation",
+      "evidence": "outputs/renyi_alpha_threshold.json; outputs/renyi_alpha_tests.json"
+    },
+    {
+      "text": "Certified-global outside-window n=2 crystals s=.70-.95 fail RENYI(3/2) (.49088,.49245,.49248,.49121,.48887,.48563) and TRMI (.0607-.0616); exact",
+      "status": "exact rational-log certificate; Stage-30 certified global outside window",
+      "evidence": "outputs/crystal_global_trmi.json; outputs/renyi_alpha_tests.json"
+    },
+    {
+      "text": "No certified-global counterexample inside [u1,3/5] at n=3/n=4; no new global certificate obtained",
+      "status": "negative search/status",
+      "evidence": "README.md section 4"
+    },
+    {
+      "text": "RENYI(3/2), endpoint-MGF M_b<=T, TRMI(1/8) all remain OPEN; single missing lemma isolated",
+      "status": "open/candidate",
+      "evidence": "submission.json; README.md section 5"
+    }
+  ]
+}

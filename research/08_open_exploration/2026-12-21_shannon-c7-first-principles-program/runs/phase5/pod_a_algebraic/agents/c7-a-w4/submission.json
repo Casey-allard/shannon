@@ -1,0 +1,82 @@
+{
+  "agent": "c7-a-w4",
+  "role": "Pod A direct worker, Phase 5: partition-pinching DP verification and strengthening for G_p(C7), p<0.6163",
+  "phase": "phase5",
+  "objects": [
+    {
+      "name": "G_p: fractional Schatten-p fitting functional",
+      "definition": "G_p(G)=inf over d>=1 and d-representations M (M_vv=I_d, M_uv=0 on ordered nonedges) of ||M||_p^p/d, 0<p<=1.",
+      "laws": {
+        "normalization": "alpha(G)<=G_p(G); Phase 4 proved G_p(G)>=n^p (block-identity lemma); Phase 5 DP gives stronger graph-specific lower bounds.",
+        "monotonicity": "Induced-subgraph monotone; G_p(G)=n for p>=1; G_p->H_f as p->0+.",
+        "submultiplicativity": "G_p(G boxtimes H)<=G_p(G)G_p(H); component additivity G_p(G disjoint H)=G_p(G)+G_p(H) exact."
+      },
+      "calibration": {
+        "C7_upper": "clique d=2 witness gives G_p(C7)<=3.5*2^p.",
+        "C7_lower": "Phase 5: G_p(C7)>=theta(C7)=3.3176672073940954 for all p>=p*=0.12381820485186351 (proved via partition pinching DP); additionally G_p(C7)>=7^p (Phase 4).",
+        "open_range": "0<p<p*=0.12381820485186351 remains open."
+      }
+    },
+    {
+      "name": "Partition pinching inequality (PP)",
+      "definition": "For mutually orthogonal projections P_1,...,P_k summing to I on C^N (arbitrary, possibly unequal ranks) and E(M)=sum_i P_i M P_i: ||E(M)||_p^p <= k^{1-p}||M||_p^p for 0<p<=1.",
+      "laws": {
+        "normalization": "Constant k^{1-p}; sharp even for unequal ranks (tested ranks [1,2]).",
+        "monotonicity": "Not applicable (linear map inequality).",
+        "submultiplicativity": "Derived from Rotfel'd-Thompson subadditivity ||A+B||_p^p<=||A||_p^p+||B||_p^p and phase average E(M)=k^{-1} sum_{t=0}^{k-1} Z^t M Z^{-t}, Z=sum_i omega^i P_i unitary."
+      },
+      "calibration": {
+        "numerical": "scripts/unequal_pinching_test.py: no violation over ranks [1,2],[1,3],[2,1],[1,1,2],[1,1,1,2],[1,2,3],[2,2,1], p=.1,.3,.5,.8; rank-dependent candidate constant sum(m_i^p)/N^p is false (ranks [1,2] attain 2^{1-p}=1.414214 at p=.5 vs candidate 1.393847)."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "P5-W4-C1",
+      "statement": "Partition pinching inequality (PP) holds for arbitrary mutually orthogonal projections with unequal ranks: ||E(M)||_p^p <= k^{1-p}||M||_p^p, 0<p<=1. Proof: Z=sum_i omega^i P_i is unitary, E(M)=k^{-1} sum_{t=0}^{k-1} Z^t M Z^{-t}, each conjugate is unitarily similar to M, and Rotfel'd-Thompson subadditivity gives the bound. No equal-rank hypothesis needed.",
+      "status": "proved",
+      "evidence": "README section 1; analytic proof; numerical check scripts/unequal_pinching_test.py -> outputs/unequal_pinching_test.txt (no violations)."
+    },
+    {
+      "id": "P5-W4-C2",
+      "statement": "DP recursion over induced subgraphs of C7 using independent sets exact, alpha, block identity |S|^p, exact component additivity, K2=2^p and partition rule G_p(G[S])>=k^{p-1} sum_i G_p(G[S_i]) is valid by induction on |S| (every rule is a proved inequality/equality).",
+      "status": "proved",
+      "evidence": "README section 2; component additivity proof via zero cross-blocks and padding M->M tensor I_l; scripts/partition_dp.py."
+    },
+    {
+      "id": "P5-W4-C3",
+      "statement": "The DP gives the explicit closed-form threshold p* = log_2((sqrt(25+8*theta)-5)/2) = 0.12381820485186351... from the final 2-partition A={0,2,4,5} (K2 + 2 isolated vertices, G_p(A)=2^p+2) and B={1,3,6} (independent 3, G_p(B)=3): G_p(C7) >= 2^{p-1}(2^p+5), which is >=theta iff p>=p*. Hence G_p(C7)>=theta(C7) for all p>=p*. 80-digit Decimal DP reproduces values (e.g. p=.12->3.3073334870, p=.124->3.3181601136) and threshold bracket 0.12381820485184..0.12381820485189.",
+      "status": "computer_assisted",
+      "evidence": "scripts/partition_dp.py -> outputs/partition_dp.json; scripts/threshold_formula.py -> outputs/threshold_formula.json (theta=3.317667207394096, p*=0.12381820485186351, bound-theta~8.9e-16)."
+    },
+    {
+      "id": "P5-W4-C4",
+      "statement": "Rank-sharpening attempt fails: the candidate constant ||E(M)||_p^p <= (sum_i m_i^p / N^p)||M||_p^p for projection ranks m_i is false; ranks [1,2] at p=0.5 attain 1.414214 = 2^{1-p}, exceeding candidate 1.393847. General k^{1-p} is sharp for unequal ranks.",
+      "status": "computer_assisted",
+      "evidence": "scripts/unequal_pinching_test.py -> outputs/unequal_pinching_test.txt (viol_cand=True for ranks [1,2] and [1,3] cases)."
+    },
+    {
+      "id": "P5-W4-C5",
+      "statement": "Status for G_p(C7): proved G_p(C7)>=theta(C7) for p>=p*=0.12381820485186351 and G_p(C7)>=7^p (Phase 4); upper remains 3.5*2^p. Only 0<p<p* remains open. No further strengthening beyond the DP partition/component/base rules was obtained; G_p>=H_f(C7)=3.5 open.",
+      "status": "proved",
+      "evidence": "README sections 2-3; outputs/partition_dp.json; outputs/threshold_formula.json."
+    }
+  ],
+  "blockers": [
+    "Prove G_p(C7)>=theta(C7) for 0<p<p*=0.12381820485186351; the partition DP with current base bounds saturates at p*, so a new inequality beyond vertex partitions (or G_p>=H_f) is needed.",
+    "G_p>=H_f (H_f(C7)=3.5) remains open; it would cover the small-p range.",
+    "Threshold certification of the DP uses high-precision Decimal transcendentals rather than rational interval arithmetic; the final bound 2^{p-1}(2^p+5) is exact algebraic and monotonicity gives the equivalence with p>=p*."
+  ],
+  "artifacts": [
+    "runs/phase5/pod_a_algebraic/agents/c7-a-w4/README.md",
+    "runs/phase5/pod_a_algebraic/agents/c7-a-w4/submission.json",
+    "runs/phase5/pod_a_algebraic/agents/c7-a-w4/scripts/unequal_pinching_test.py",
+    "runs/phase5/pod_a_algebraic/agents/c7-a-w4/scripts/partition_dp.py",
+    "runs/phase5/pod_a_algebraic/agents/c7-a-w4/scripts/threshold_formula.py",
+    "runs/phase5/pod_a_algebraic/agents/c7-a-w4/scripts/validate_deliverables.py",
+    "runs/phase5/pod_a_algebraic/agents/c7-a-w4/outputs/unequal_pinching_test.txt",
+    "runs/phase5/pod_a_algebraic/agents/c7-a-w4/outputs/partition_dp.json",
+    "runs/phase5/pod_a_algebraic/agents/c7-a-w4/outputs/threshold_formula.json"
+  ],
+  "verdict": "Verified the partition-pinching inequality ||E(M)||_p^p<=k^{1-p}||M||_p^p for arbitrary mutually orthogonal projections with unequal ranks (analytic proof via phase averaging + Rotfel'd-Thompson subadditivity; numerical checks no violations). Refuted the rank-dependent sharper constant (ranks [1,2] attain the general constant). Re-derived and checked the DP recursion over all induced subgraphs of C7 in 80-digit Decimal arithmetic: DP bound reproduced (3.0024 at p=.001, 3.1240 at .05, 3.3073 at .12, 3.3182 at .124) with threshold p*=0.12381820485186351, and the optimal final partition A={0,2,4,5}=K2+2 isolated (G_p=2^p+2), B={1,3,6}=independent3 (G_p=3) gives the exact closed-form lower bound G_p(C7)>=2^{p-1}(2^p+5). Solving 2^{p-1}(2^p+5)=theta gives p*=log_2((sqrt(25+8theta)-5)/2). Hence G_p(C7)>=theta(C7)=3.3176672073940954 is proved for all p>=0.12381820485186351 (extending Phase 4's p>=0.6162986961 down to 0.12381820485186). Only 0<p<0.12381820485186351 remains open; no new bound beyond the DP was found, and G_p>=H_f remains open."
+}

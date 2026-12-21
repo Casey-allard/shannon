@@ -1,0 +1,51 @@
+{
+  "name": "c7-l-w3",
+  "role": "direct worker, Pod L phase5, size-22 row-fibre pattern enumeration and lift refutations (partial; stopped at lead deadline)",
+  "task": "task-73",
+  "direction": "Enumerate Aut(Q)-orbits of size-22 integer row-fibre relaxation solutions m, test lift homomorphisms H_m -> complement(Q); seek alpha(Q^2)<=21 or a 22-set.",
+  "status": "PARTIAL honest timeout: 67 Aut(Q)-orbits enumerated, all lift tests UNSAT (no node limit hit); enumeration did NOT reach infeasibility; rigorous interval stays 21<=alpha(Q^2)<=22; NOT a proof of alpha(Q^2)<=21; no 22-set found.",
+  "claims": [
+    {
+      "id": "P5-1",
+      "status": "partial exact coverage (not complete)",
+      "statement": "67 distinct Aut(Q)-orbits of size-22 integer row-fibre solutions m (sum22, entries in{0,1,2}, sum over each of1379 maximal cliques <=4) were enumerated and tested. Pattern counts: 61 orbits (rows_with_2=0, rows_with_1=22), 3 orbits (1,20), 2 orbits (3,16), 1 orbit (2,18). All 67 lift tests H_m -> complement(Q) returned UNSAT; maximum MAC search nodes27953 (<200000 limit), so no search was truncated by the node limit.",
+      "evidence": "scripts/enumerate_m22.py; outputs/enumerate_m22_log.txt; outputs/m22_enumerate.json; outputs/m22_enumerate_progress.json"
+    },
+    {
+      "id": "P5-2",
+      "status": "explicitly NOT proved; enumeration incomplete",
+      "statement": "The orbit enumeration MILP was stopped by the lead deadline while still feasible/unexhausted (completed=false). Therefore the all-False lift results are certified partial coverage only and do NOT prove alpha(Q^2)<=21. Rigorous interval remains 21<=alpha(Q^2)<=22 (alpha(G') in [20,21]); no 22-set was found and no M22_FOUND exists.",
+      "evidence": "outputs/m22_enumerate.json (completed=false, num_orbits_tested=67, all_lifts_false=true); README.md"
+    },
+    {
+      "id": "P5-3",
+      "status": "observed structural reason / negative",
+      "statement": "Many size-22 binary support orbits exist beyond subsets/removals of the147 size-23 supports: 61 binary orbits already found. The fractional chromatic lower bound chi_f(H_m)=|S|/4=5.5 for sampled binary supports is below chi_f(complement(Q))=49/8=6.125, so it does not yield a uniform homomorphism obstruction.",
+      "evidence": "README.md Section2; enumeration pattern counts"
+    }
+  ],
+  "evidence": {
+    "scripts": [
+      "scripts/enumerate_m22.py",
+      "scripts/_monitor_progress.sh"
+    ],
+    "outputs": [
+      "outputs/enumerate_m22_log.txt",
+      "outputs/m22_enumerate.json",
+      "outputs/m22_enumerate_progress.json"
+    ],
+    "readme": "README.md",
+    "reproduction": "Run CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -u scripts/enumerate_m22.py from this member dir (was stopped by deadline; normal completion writes outputs/m22_enumerate.json with completed=true)."
+  },
+  "blockers": [
+    "Orbit enumeration incomplete (stopped at 67 orbits by lead deadline; MILP still returning feasible new orbits). Remaining orbits unclassified.",
+    "No proof of alpha(Q^2)<=21; no 22-set constructed. Exact value remains in {21,22}.",
+    "No uniform structural obstruction found for H_m -> complement(Q); sampled fractional chromatic bound 5.5<6.125 is insufficient.",
+    "Theta(Q)=theta(Q) remains open; no new all-n bound in phase5."
+  ],
+  "next_steps": [
+    "Resume scripts/enumerate_m22.py from scratch (or with an optimized/parallel MILP) until status nonzero: if all orbits lift UNSAT -> alpha(Q^2)<=21; if any lift True -> write M22_FOUND and verify 210 pairs/22-set.",
+    "Optimize enumeration: incremental highspy warm starts, C++ lift test/CSP, or parallel pattern splitting; current rate roughly 7-12 s per orbit and 67 orbits reached before deadline.",
+    "Alternatively seek a structural universal obstruction for all size-22 row-fibre patterns (e.g., weighted fractional chromatic/other homomorphism-monotone invariant) or construct a 22-set directly."
+  ]
+}
