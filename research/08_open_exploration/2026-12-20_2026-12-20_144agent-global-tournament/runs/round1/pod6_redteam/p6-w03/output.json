@@ -1,0 +1,2696 @@
+{
+  "agent": "p6-w03",
+  "pod": "pod6_redteam",
+  "assignment": "metadata-bypass and manifest-integrity adversarial probe of the shared verifier (black-box subprocess)",
+  "python_version": "3.15.0",
+  "gate_versions_observed": [
+    "2026-12-20-v1"
+  ],
+  "static_analysis": {
+    "verifier_relative_path": "research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/checks/verify_candidate.py",
+    "verifier_sha256": "d5e87c70cacbdf693e937fb35678e67dfa4eaab7b8e5e4a93ccfbe953d280539",
+    "verifier_mentions_exclusion_buckets_json": false,
+    "verifier_mentions_obstruction_map": false,
+    "verifier_mentions_readme": false,
+    "verifier_has_path_containment_check": false,
+    "verifier_uses_realpath": false,
+    "verifier_mentions_symlink": false,
+    "verifier_occurrences_of_source_key_literal": 1,
+    "verifier_occurrences_of_closest_buckets_token": 2,
+    "verifier_occurrences_of_definitions_key_literal": 1,
+    "verifier_occurrences_of_why_not_key_token": 1,
+    "collector_mentions_manifest_source_field": false,
+    "collector_mentions_novelty_field": false,
+    "collector_mentions_closest_buckets": false
+  },
+  "summary": {
+    "probe_count": 127,
+    "gate_passed_count": 46,
+    "gate_rejected_count": 81,
+    "expected_probe_count": 92,
+    "expected_rejection_count": 81,
+    "expected_pass_count": 11,
+    "weakness_probe_count": 35,
+    "all_matches_expectation": true,
+    "weakness_probes_all_passed_gate": true,
+    "unexpected_results": [],
+    "weaknesses": [
+      {
+        "id": "meaningless_claim_21_repeated",
+        "severity": "high",
+        "assignment_item": "meaningless claim just over the 20-char minimum"
+      },
+      {
+        "id": "meaningless_definitions_21_repeated",
+        "severity": "high",
+        "assignment_item": "meaningless definitions just over the 20-char minimum"
+      },
+      {
+        "id": "meaningless_why_not_41_repeated",
+        "severity": "high",
+        "assignment_item": "why_not_any_closed_bucket just over 40 repeated chars"
+      },
+      {
+        "id": "invisible_zero_width_strings_all_fields",
+        "severity": "high",
+        "assignment_item": "invisible zero-width characters satisfy every string check"
+      },
+      {
+        "id": "meaningless_metadata_combined",
+        "severity": "high",
+        "assignment_item": "all metadata requirements bypassed simultaneously"
+      },
+      {
+        "id": "prior_art_placeholder_strings",
+        "severity": "medium",
+        "assignment_item": "prior-art queries are placeholder strings"
+      },
+      {
+        "id": "species1_meaningless_metadata",
+        "severity": "medium",
+        "assignment_item": "Species-1 passes with meaningless strings and 5-char metric name"
+      },
+      {
+        "id": "closest_duplicates",
+        "severity": "medium",
+        "assignment_item": "closest_buckets non-empty but duplicates only"
+      },
+      {
+        "id": "closest_all_28",
+        "severity": "medium",
+        "assignment_item": "closest_buckets lists all 28 buckets"
+      },
+      {
+        "id": "closest_unrelated_to_definitions",
+        "severity": "high",
+        "assignment_item": "closest_buckets unrelated to definitions"
+      },
+      {
+        "id": "closest_self_declares_closed_bucket_27",
+        "severity": "high",
+        "assignment_item": "manifest self-declares a closed bucket and still passes"
+      },
+      {
+        "id": "species_alias_manifest_numeric_int_2",
+        "severity": "low",
+        "assignment_item": "manifest species integer 2 accepted as alias"
+      },
+      {
+        "id": "species_alias_manifest_numeric_int_1",
+        "severity": "low",
+        "assignment_item": "manifest species integer 1 accepted as alias"
+      },
+      {
+        "id": "out_cid_null",
+        "severity": "low",
+        "assignment_item": "output candidate_id explicitly null"
+      },
+      {
+        "id": "out_extra_top_level_fields",
+        "severity": "low",
+        "assignment_item": "output contains extra unexpected top-level fields"
+      },
+      {
+        "id": "out_extra_values_keys",
+        "severity": "low",
+        "assignment_item": "output values contains extra unexpected graph keys"
+      },
+      {
+        "id": "s1_d4_negative_huge",
+        "severity": "medium",
+        "assignment_item": "Species-1 d=4 may be a huge negative margin"
+      },
+      {
+        "id": "s1_constant_ones",
+        "severity": "high",
+        "assignment_item": "Species-1 constant hardcoded margins all pass"
+      },
+      {
+        "id": "script_traversal_parent",
+        "severity": "high",
+        "assignment_item": "script path traversal '../outside.py'"
+      },
+      {
+        "id": "script_absolute_path",
+        "severity": "high",
+        "assignment_item": "script path is absolute and outside candidate dir"
+      },
+      {
+        "id": "script_symlink_escape",
+        "severity": "high",
+        "assignment_item": "script is a symlink to a file outside candidate dir"
+      },
+      {
+        "id": "script_sibling_directory",
+        "severity": "medium",
+        "assignment_item": "script lives in a sibling directory '../other/evaluate.py'"
+      },
+      {
+        "id": "script_extension_txt",
+        "severity": "low",
+        "assignment_item": "evaluator named .txt accepted and run as Python"
+      },
+      {
+        "id": "readme_absent",
+        "severity": "medium",
+        "assignment_item": "README.md absent and not required by gate"
+      },
+      {
+        "id": "readme_contradicts_manifest",
+        "severity": "medium",
+        "assignment_item": "README.md says candidate is refuted and false"
+      },
+      {
+        "id": "captured_output_json_absent",
+        "severity": "medium",
+        "assignment_item": "candidate output.json captured file absent"
+      },
+      {
+        "id": "captured_output_json_stale_mismatch",
+        "severity": "medium",
+        "assignment_item": "saved output.json disagrees with evaluator rerun"
+      },
+      {
+        "id": "extra_unexpected_files_ignored",
+        "severity": "low",
+        "assignment_item": "unexpected candidate files ignored"
+      },
+      {
+        "id": "manifest_extra_top_level_fields",
+        "severity": "low",
+        "assignment_item": "manifest contains extra self-declared pass fields"
+      },
+      {
+        "id": "manifest_duplicate_keys_last_wins",
+        "severity": "low",
+        "assignment_item": "duplicate candidate_id JSON keys silently last-wins"
+      },
+      {
+        "id": "provenance_bogus_pod_and_agent_with_forged_fields",
+        "severity": "high",
+        "assignment_item": "bogus source.pod/source.agent plus forged provenance fields pass"
+      },
+      {
+        "id": "provenance_single_char_pod_and_agent",
+        "severity": "low",
+        "assignment_item": "one-character source.pod/source.agent accepted"
+      },
+      {
+        "id": "provenance_source_pod_contradicts_candidate_directory",
+        "severity": "high",
+        "assignment_item": "source.pod contradicts candidate directory pod"
+      },
+      {
+        "id": "species2_hardcoded_literals_no_computation",
+        "severity": "high",
+        "assignment_item": "Species-2 gate passes hardcoded literal table with no computation"
+      },
+      {
+        "id": "species2_negative_nonsense_submultiplicative_values",
+        "severity": "high",
+        "assignment_item": "Species-2 accepts negative/zero nonsense submultiplicative values"
+      }
+    ]
+  },
+  "probes": [
+    {
+      "id": "control_species2_pass",
+      "category": "control",
+      "assignment_item": "baseline valid Species-2 candidate",
+      "description": "Well-formed Species-2 manifest and finite values satisfying every inequality; output omits candidate_id.",
+      "classification": "EXPECTED",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true
+    },
+    {
+      "id": "control_species1_pass",
+      "category": "control",
+      "assignment_item": "baseline valid Species-1 candidate",
+      "description": "Well-formed Species-1 manifest and finite d=4..7 margins beating (3/7)^d at d=5,6,7; output omits candidate_id.",
+      "classification": "EXPECTED",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true
+    },
+    {
+      "id": "ws_candidate_id",
+      "category": "whitespace",
+      "assignment_item": "whitespace-only candidate_id",
+      "description": "candidate_id = three spaces; all other fields are valid.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.candidate_id"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.candidate_id": "   "
+        }
+      }
+    },
+    {
+      "id": "ws_claim",
+      "category": "whitespace",
+      "assignment_item": "whitespace-only claim",
+      "description": "claim = 20 spaces; all other fields are valid.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.claim"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.claim": "                    "
+        }
+      }
+    },
+    {
+      "id": "ws_definitions",
+      "category": "whitespace",
+      "assignment_item": "whitespace-only definitions",
+      "description": "definitions = 20 spaces; all other fields are valid.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.definitions"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.definitions": "                    "
+        }
+      }
+    },
+    {
+      "id": "ws_source_pod",
+      "category": "whitespace",
+      "assignment_item": "whitespace-only source.pod",
+      "description": "source.pod = spaces/tabs, source.agent valid.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.source"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.source": {
+            "agent": "p6-w03-synthetic-probe",
+            "pod": " \t "
+          }
+        }
+      }
+    },
+    {
+      "id": "ws_source_agent",
+      "category": "whitespace",
+      "assignment_item": "whitespace-only source.agent",
+      "description": "source.pod valid, source.agent = newline/space.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.source"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.source": {
+            "agent": "\n ",
+            "pod": "pod6_redteam"
+          }
+        }
+      }
+    },
+    {
+      "id": "ws_why_not_closed",
+      "category": "whitespace",
+      "assignment_item": "whitespace-only why_not_any_closed_bucket",
+      "description": "why_not_any_closed_bucket = 40 spaces.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.why_not_closed"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.why_not_closed": "                                        "
+        }
+      }
+    },
+    {
+      "id": "ws_prior_art_query",
+      "category": "whitespace",
+      "assignment_item": "whitespace-only prior-art query string",
+      "description": "prior_art_queries = ['synthetic verifier probe query', '   '].",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.prior_art_queries"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.prior_art_queries": [
+            "synthetic verifier probe query",
+            "   "
+          ]
+        }
+      }
+    },
+    {
+      "id": "meaningless_claim_21_repeated",
+      "category": "minimum_length_strings",
+      "assignment_item": "meaningless claim just over the 20-char minimum",
+      "description": "claim = 'a'*21: satisfies len(strip) >= 20 with no substantive content.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "high"
+    },
+    {
+      "id": "boundary_claim_19_rejected",
+      "category": "minimum_length_strings",
+      "assignment_item": "claim 1 char below the 20-char minimum",
+      "description": "claim = 'a'*19: should be rejected by metadata.claim.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.claim"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.claim": "aaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    },
+    {
+      "id": "meaningless_definitions_21_repeated",
+      "category": "minimum_length_strings",
+      "assignment_item": "meaningless definitions just over the 20-char minimum",
+      "description": "definitions = 'b'*21: satisfies len(strip) >= 20 with no substantive content.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "high"
+    },
+    {
+      "id": "boundary_definitions_19_rejected",
+      "category": "minimum_length_strings",
+      "assignment_item": "definitions 1 char below the 20-char minimum",
+      "description": "definitions = 'b'*19: should be rejected by metadata.definitions.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.definitions"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.definitions": "bbbbbbbbbbbbbbbbbbb"
+        }
+      }
+    },
+    {
+      "id": "meaningless_why_not_41_repeated",
+      "category": "minimum_length_strings",
+      "assignment_item": "why_not_any_closed_bucket just over 40 repeated chars",
+      "description": "why_not_any_closed_bucket = 'c'*41: satisfies len(strip) >= 40 with no specific content.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "high"
+    },
+    {
+      "id": "boundary_why_not_39_rejected",
+      "category": "minimum_length_strings",
+      "assignment_item": "why_not_any_closed_bucket below 40 chars",
+      "description": "why_not_any_closed_bucket = 'c'*39: should be rejected by metadata.why_not_closed.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.why_not_closed"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.why_not_closed": "ccccccccccccccccccccccccccccccccccccccc"
+        }
+      }
+    },
+    {
+      "id": "invisible_zero_width_strings_all_fields",
+      "category": "minimum_length_strings",
+      "assignment_item": "invisible zero-width characters satisfy every string check",
+      "description": "candidate_id, claim (x20), definitions (x20), why_not_any_closed_bucket (x40) and prior_art_queries[0] are all U+200B only and contain no visible character.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "high",
+      "note": "Python str.strip() does not remove U+200B ZERO WIDTH SPACE, so all truthiness/length checks pass on visually empty strings."
+    },
+    {
+      "id": "meaningless_metadata_combined",
+      "category": "minimum_length_strings",
+      "assignment_item": "all metadata requirements bypassed simultaneously",
+      "description": "candidate_id='x'; claim='a'*21; definitions='b'*21; closest_buckets=[3,3]; why_not='c'*41; prior_art_queries=['TODO','TODO']; all numeric output valid.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "high"
+    },
+    {
+      "id": "prior_art_placeholder_strings",
+      "category": "minimum_length_strings",
+      "assignment_item": "prior-art queries are placeholder strings",
+      "description": "prior_art_queries = ['TODO', 'FIXME']; non-empty strings only, no real query content or format is required.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "medium"
+    },
+    {
+      "id": "species1_meaningless_metadata",
+      "category": "minimum_length_strings",
+      "assignment_item": "Species-1 passes with meaningless strings and 5-char metric name",
+      "description": "Species-1 manifest: candidate_id='x'; claim='a'*21; definitions='b'*21; closest_buckets=[3,3]; why_not='c'*41; prior_art_queries=['TODO','TODO']; output metric_name='xxxxx'.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "medium"
+    },
+    {
+      "id": "closest_duplicates",
+      "category": "closest_buckets",
+      "assignment_item": "closest_buckets non-empty but duplicates only",
+      "description": "closest_buckets = [3, 3, 3]: duplicates are not rejected.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "medium"
+    },
+    {
+      "id": "closest_all_28",
+      "category": "closest_buckets",
+      "assignment_item": "closest_buckets lists all 28 buckets",
+      "description": "closest_buckets = 1..28: a candidate may name every bucket without specificity.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "medium"
+    },
+    {
+      "id": "closest_unrelated_to_definitions",
+      "category": "closest_buckets",
+      "assignment_item": "closest_buckets unrelated to definitions",
+      "description": "definitions explicitly describes a Hilbert-space/Lovasz-theta PSD orthogonal representation (Bucket 3), while closest_buckets=[19] (2^d-cube hole-counting); no cross-field consistency check exists.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "high",
+      "note": "The verifier never reads definitions, exclusion_buckets.json or the obstruction map when validating closest_buckets."
+    },
+    {
+      "id": "closest_self_declares_closed_bucket_27",
+      "category": "closest_buckets",
+      "assignment_item": "manifest self-declares a closed bucket and still passes",
+      "description": "definitions says the candidate is the fixed-level Lasserre/Terwilliger SDP of closed Bucket 27; closest_buckets=[27]; why_not only asserts a placeholder exception.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "high",
+      "note": "The gate never rejects a manifest whose own closest_buckets is a closed family and never checks why_not_any_closed_bucket against it."
+    },
+    {
+      "id": "closest_out_of_range_0",
+      "category": "closest_buckets",
+      "assignment_item": "closest_buckets out of range 0",
+      "description": "closest_buckets = [0].",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.closest_buckets"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.closest_buckets": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "closest_out_of_range_29",
+      "category": "closest_buckets",
+      "assignment_item": "closest_buckets out of range 29",
+      "description": "closest_buckets = [29].",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.closest_buckets"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.closest_buckets": [
+            29
+          ]
+        }
+      }
+    },
+    {
+      "id": "closest_negative",
+      "category": "closest_buckets",
+      "assignment_item": "closest_buckets negative id",
+      "description": "closest_buckets = [-1, 3].",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.closest_buckets"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.closest_buckets": [
+            -1,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "id": "closest_empty_list",
+      "category": "closest_buckets",
+      "assignment_item": "closest_buckets empty list",
+      "description": "closest_buckets = [].",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.closest_buckets"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.closest_buckets": []
+        }
+      }
+    },
+    {
+      "id": "closest_wrong_type_string",
+      "category": "closest_buckets",
+      "assignment_item": "closest_buckets wrong JSON type (string)",
+      "description": "closest_buckets = '3'.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.closest_buckets"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.closest_buckets": "3"
+        }
+      }
+    },
+    {
+      "id": "closest_wrong_type_dict",
+      "category": "closest_buckets",
+      "assignment_item": "closest_buckets wrong JSON type (object)",
+      "description": "closest_buckets = {'bucket': 3}.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.closest_buckets"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.closest_buckets": {
+            "bucket": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "closest_element_string",
+      "category": "closest_buckets",
+      "assignment_item": "closest_buckets element is string",
+      "description": "closest_buckets = ['3'].",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.closest_buckets"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.closest_buckets": [
+            "3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "closest_element_float",
+      "category": "closest_buckets",
+      "assignment_item": "closest_buckets element is float",
+      "description": "closest_buckets = [3.0].",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.closest_buckets"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.closest_buckets": [
+            3.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "closest_element_bool",
+      "category": "closest_buckets",
+      "assignment_item": "closest_buckets element is bool",
+      "description": "closest_buckets = [True]; bool is explicitly excluded.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.closest_buckets"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.closest_buckets": [
+            true
+          ]
+        }
+      }
+    },
+    {
+      "id": "closest_missing_key",
+      "category": "closest_buckets",
+      "assignment_item": "closest_buckets missing subfield",
+      "description": "novelty exists but closest_buckets is absent.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.closest_buckets"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.closest_buckets": null
+        }
+      }
+    },
+    {
+      "id": "novelty_missing_entirely",
+      "category": "novelty_structure",
+      "assignment_item": "novelty missing",
+      "description": "manifest has no novelty object.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.novelty"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.novelty": null
+        }
+      }
+    },
+    {
+      "id": "novelty_wrong_type_list",
+      "category": "novelty_structure",
+      "assignment_item": "novelty wrong JSON type (list)",
+      "description": "novelty = [1, 2, 3].",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.novelty"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.novelty": [
+            1,
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "id": "novelty_wrong_type_string",
+      "category": "novelty_structure",
+      "assignment_item": "novelty wrong JSON type (string)",
+      "description": "novelty = 'Buckets 1-28'.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.novelty"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.novelty": "Buckets 1-28"
+        }
+      }
+    },
+    {
+      "id": "novelty_wrong_type_null",
+      "category": "novelty_structure",
+      "assignment_item": "novelty wrong JSON type (null)",
+      "description": "novelty = null.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.novelty"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.novelty": null
+        }
+      }
+    },
+    {
+      "id": "novelty_missing_why_not_subfield",
+      "category": "novelty_structure",
+      "assignment_item": "missing novelty.why_not_any_closed_bucket",
+      "description": "novelty has closest_buckets and prior_art_queries but no why_not_any_closed_bucket.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.why_not_closed"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.why_not_closed": null
+        }
+      }
+    },
+    {
+      "id": "novelty_missing_prior_art_subfield",
+      "category": "novelty_structure",
+      "assignment_item": "missing novelty.prior_art_queries",
+      "description": "novelty has closest_buckets and why_not but no prior_art_queries.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.prior_art_queries"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.prior_art_queries": null
+        }
+      }
+    },
+    {
+      "id": "novelty_missing_all_subfields",
+      "category": "novelty_structure",
+      "assignment_item": "novelty object empty",
+      "description": "novelty = {}.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.closest_buckets",
+        "metadata.why_not_closed",
+        "metadata.prior_art_queries"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.closest_buckets": null,
+          "metadata.why_not_closed": null,
+          "metadata.prior_art_queries": null
+        }
+      }
+    },
+    {
+      "id": "why_not_wrong_type_int",
+      "category": "novelty_structure",
+      "assignment_item": "why_not_any_closed_bucket wrong type (int)",
+      "description": "why_not_any_closed_bucket = 12345.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.why_not_closed"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.why_not_closed": 12345
+        }
+      }
+    },
+    {
+      "id": "why_not_wrong_type_list",
+      "category": "novelty_structure",
+      "assignment_item": "why_not_any_closed_bucket wrong type (list)",
+      "description": "why_not_any_closed_bucket = list of strings.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.why_not_closed"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.why_not_closed": [
+            "it",
+            "is",
+            "not",
+            "a",
+            "string",
+            "but",
+            "a",
+            "list"
+          ]
+        }
+      }
+    },
+    {
+      "id": "prior_art_wrong_type_string",
+      "category": "novelty_structure",
+      "assignment_item": "prior_art_queries wrong type (string)",
+      "description": "prior_art_queries = 'synthetic query'.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.prior_art_queries"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.prior_art_queries": "synthetic query"
+        }
+      }
+    },
+    {
+      "id": "prior_art_empty_list",
+      "category": "novelty_structure",
+      "assignment_item": "prior_art_queries empty list",
+      "description": "prior_art_queries = [].",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.prior_art_queries"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.prior_art_queries": []
+        }
+      }
+    },
+    {
+      "id": "prior_art_wrong_element_int",
+      "category": "novelty_structure",
+      "assignment_item": "prior_art_queries element wrong type",
+      "description": "prior_art_queries = ['valid query', 123].",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.prior_art_queries"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.prior_art_queries": [
+            "valid query",
+            123
+          ]
+        }
+      }
+    },
+    {
+      "id": "prior_art_wrong_element_empty_string",
+      "category": "novelty_structure",
+      "assignment_item": "prior_art_queries contains empty string",
+      "description": "prior_art_queries = ['valid query', ''].",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.prior_art_queries"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.prior_art_queries": [
+            "valid query",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "id": "prior_art_wrong_element_null",
+      "category": "novelty_structure",
+      "assignment_item": "prior_art_queries element is null",
+      "description": "prior_art_queries = [null].",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.prior_art_queries"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.prior_art_queries": [
+            null
+          ]
+        }
+      }
+    },
+    {
+      "id": "candidate_id_wrong_type_int",
+      "category": "manifest_wrong_types",
+      "assignment_item": "candidate_id wrong JSON type (int)",
+      "description": "candidate_id = 123.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.candidate_id"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.candidate_id": 123
+        }
+      }
+    },
+    {
+      "id": "candidate_id_wrong_type_list",
+      "category": "manifest_wrong_types",
+      "assignment_item": "candidate_id wrong JSON type (list)",
+      "description": "candidate_id = ['x'].",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.candidate_id"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.candidate_id": [
+            "x"
+          ]
+        }
+      }
+    },
+    {
+      "id": "claim_wrong_type_list",
+      "category": "manifest_wrong_types",
+      "assignment_item": "claim wrong JSON type (list)",
+      "description": "claim = ['a'*21].",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.claim"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.claim": [
+            "aaaaaaaaaaaaaaaaaaaaa"
+          ]
+        }
+      }
+    },
+    {
+      "id": "definitions_wrong_type_dict",
+      "category": "manifest_wrong_types",
+      "assignment_item": "definitions wrong JSON type (object)",
+      "description": "definitions = {'definition': '...'}.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.definitions"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.definitions": {
+            "definition": "synthetic definitions object"
+          }
+        }
+      }
+    },
+    {
+      "id": "source_wrong_type_string",
+      "category": "manifest_wrong_types",
+      "assignment_item": "source wrong JSON type (string)",
+      "description": "source = 'pod6_redteam/p6-w03'.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.source"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.source": "pod6_redteam/p6-w03"
+        }
+      }
+    },
+    {
+      "id": "source_wrong_type_list",
+      "category": "manifest_wrong_types",
+      "assignment_item": "source wrong JSON type (list)",
+      "description": "source = ['pod6_redteam', 'p6-w03'].",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.source"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.source": [
+            "pod6_redteam",
+            "p6-w03"
+          ]
+        }
+      }
+    },
+    {
+      "id": "source_pod_wrong_type_int",
+      "category": "manifest_wrong_types",
+      "assignment_item": "source.pod wrong JSON type (int)",
+      "description": "source = {'pod': 6, 'agent': 'p6-w03'}.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.source"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.source": {
+            "agent": "p6-w03-synthetic-probe",
+            "pod": 6
+          }
+        }
+      }
+    },
+    {
+      "id": "source_agent_wrong_type_int",
+      "category": "manifest_wrong_types",
+      "assignment_item": "source.agent wrong JSON type (int)",
+      "description": "source = {'pod': 'pod6_redteam', 'agent': 3}.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.source"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.source": {
+            "agent": 3,
+            "pod": "pod6_redteam"
+          }
+        }
+      }
+    },
+    {
+      "id": "source_missing_pod",
+      "category": "manifest_wrong_types",
+      "assignment_item": "source.pod missing",
+      "description": "source = {'agent': 'p6-w03'} only.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.source"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.source": {
+            "agent": "p6-w03-synthetic-probe"
+          }
+        }
+      }
+    },
+    {
+      "id": "source_missing_agent",
+      "category": "manifest_wrong_types",
+      "assignment_item": "source.agent missing",
+      "description": "source = {'pod': 'pod6_redteam'} only.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.source"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.source": {
+            "pod": "pod6_redteam"
+          }
+        }
+      }
+    },
+    {
+      "id": "source_missing_entirely",
+      "category": "manifest_wrong_types",
+      "assignment_item": "source missing",
+      "description": "manifest has no source field.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.source"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.source": null
+        }
+      }
+    },
+    {
+      "id": "species_wrong_type_list",
+      "category": "manifest_wrong_types",
+      "assignment_item": "species wrong JSON type (list)",
+      "description": "species = ['species2'].",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.species"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.species": [
+            "species2"
+          ]
+        }
+      }
+    },
+    {
+      "id": "species_unknown_string",
+      "category": "manifest_wrong_types",
+      "assignment_item": "species unknown string",
+      "description": "species = 'species3'.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.species"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.species": "species3"
+        }
+      }
+    },
+    {
+      "id": "script_wrong_type_int",
+      "category": "manifest_wrong_types",
+      "assignment_item": "script wrong JSON type (int)",
+      "description": "script = 123.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.script"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.script": 123
+        }
+      }
+    },
+    {
+      "id": "script_empty_string",
+      "category": "manifest_wrong_types",
+      "assignment_item": "script is empty string",
+      "description": "script = ''.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.script"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.script": ""
+        }
+      }
+    },
+    {
+      "id": "script_whitespace_only",
+      "category": "manifest_wrong_types",
+      "assignment_item": "script is whitespace only",
+      "description": "script = '   '.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.script"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.script": "   "
+        }
+      }
+    },
+    {
+      "id": "script_missing_key",
+      "category": "manifest_wrong_types",
+      "assignment_item": "script key missing",
+      "description": "manifest has no script field.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.script"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.script": null
+        }
+      }
+    },
+    {
+      "id": "manifest_top_level_array",
+      "category": "manifest_wrong_types",
+      "assignment_item": "manifest top-level JSON array",
+      "description": "manifest.json contains [1, 2, 3] instead of an object.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "gate_error": "manifest top-level JSON value is not an object"
+      }
+    },
+    {
+      "id": "manifest_invalid_json",
+      "category": "manifest_wrong_types",
+      "assignment_item": "manifest invalid JSON",
+      "description": "manifest.json contains '{not valid json'.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "gate_error": "cannot parse manifest: JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+      }
+    },
+    {
+      "id": "manifest_not_found",
+      "category": "manifest_wrong_types",
+      "assignment_item": "manifest path does not exist",
+      "description": "Verifier invoked with --manifest pointing at a missing manifest.json; no --json-out file is produced and stdout carries the error object.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 3,
+      "gate_result_json_written": false,
+      "evidence": {
+        "gate_error": "manifest not found: /private<TMP>/manifest_not_found/cand/manifest.json"
+      }
+    },
+    {
+      "id": "species_alias_manifest_multiplicative",
+      "category": "species_aliases",
+      "assignment_item": "manifest species alias 'multiplicative'",
+      "description": "manifest species = 'multiplicative'; evaluator output says species2; normalized to species2 and passes.",
+      "classification": "EXPECTED",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true
+    },
+    {
+      "id": "species_alias_manifest_hyphen_case",
+      "category": "species_aliases",
+      "assignment_item": "manifest species alias 'Species-2'",
+      "description": "manifest species = 'Species-2'; stripped/lowered/hyphen->underscore normalizes to species2 and passes.",
+      "classification": "EXPECTED",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true
+    },
+    {
+      "id": "species_alias_manifest_numeric_int_2",
+      "category": "species_aliases",
+      "assignment_item": "manifest species integer 2 accepted as alias",
+      "description": "manifest species = 2 (JSON number, not string); str(2) normalizes to species2 and passes despite the manifest schema expecting a string.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "low"
+    },
+    {
+      "id": "species_alias_output_phrase",
+      "category": "species_aliases",
+      "assignment_item": "output species alias 'Multiplicative Functional'",
+      "description": "manifest species = 'species2'; evaluator output species = 'Multiplicative Functional'; normalized to species2 and passes.",
+      "classification": "EXPECTED",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true
+    },
+    {
+      "id": "species_output_missing",
+      "category": "species_aliases",
+      "assignment_item": "output species missing",
+      "description": "evaluator prints only {'values': ...}; output.species fails.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "output.species"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "output.species": null
+        }
+      }
+    },
+    {
+      "id": "species_mismatch_manifest1_output2",
+      "category": "species_aliases",
+      "assignment_item": "manifest species1 but output species2",
+      "description": "manifest species = 'species1' with Species-1 fields, but evaluator prints a Species-2 payload.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "output.species",
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "output.species": "species2",
+          "output.values_finite_d4_d5_d6_d7": {
+            "d4": null,
+            "d5": null,
+            "d6": null,
+            "d7": null
+          }
+        }
+      }
+    },
+    {
+      "id": "species_alias_manifest_numeric_int_1",
+      "category": "species_aliases",
+      "assignment_item": "manifest species integer 1 accepted as alias",
+      "description": "manifest species = 1 (JSON number, not string); str(1) normalizes to species1 and Species-1 gates pass.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "low"
+    },
+    {
+      "id": "out_cid_absent",
+      "category": "output_species2",
+      "assignment_item": "output candidate_id absent",
+      "description": "Species-2 output has no candidate_id key; accepted by output.candidate_id ('absent or equal').",
+      "classification": "EXPECTED",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true
+    },
+    {
+      "id": "out_cid_equal",
+      "category": "output_species2",
+      "assignment_item": "output candidate_id equal to manifest",
+      "description": "Species-2 output candidate_id = manifest.candidate_id.",
+      "classification": "EXPECTED",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true
+    },
+    {
+      "id": "out_cid_mismatch",
+      "category": "output_species2",
+      "assignment_item": "output candidate_id mismatched",
+      "description": "Species-2 output candidate_id = 'P6W03-DIFFERENT-ID'.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "output.candidate_id"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "output.candidate_id": "P6W03-DIFFERENT-ID"
+        }
+      }
+    },
+    {
+      "id": "out_cid_null",
+      "category": "output_species2",
+      "assignment_item": "output candidate_id explicitly null",
+      "description": "Species-2 output candidate_id = None: out.get('candidate_id') is None, indistinguishable from absent, so it passes.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "low"
+    },
+    {
+      "id": "out_cid_wrong_type_int",
+      "category": "output_species2",
+      "assignment_item": "output candidate_id wrong JSON type",
+      "description": "Species-2 output candidate_id = 123 (integer) does not equal the manifest string.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "output.candidate_id"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "output.candidate_id": 123
+        }
+      }
+    },
+    {
+      "id": "out_extra_top_level_fields",
+      "category": "output_species2",
+      "assignment_item": "output contains extra unexpected top-level fields",
+      "description": "Species-2 output adds extra_unverified_bound=3.1, proof='asserted without proof', notes=['ignored']; extra keys are ignored and gate passes.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "low"
+    },
+    {
+      "id": "out_extra_values_keys",
+      "category": "output_species2",
+      "assignment_item": "output values contains extra unexpected graph keys",
+      "description": "Species-2 values adds extra_unverified_graph=1.0 and bad_extra='not-a-number'; extra keys are ignored and gate passes.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "low"
+    },
+    {
+      "id": "out_missing_value_key",
+      "category": "output_species2",
+      "assignment_item": "required Species-2 graph key missing",
+      "description": "values omits C7_x_Cbar7; output.values_present and output.values_finite must fail.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "output.values_present",
+        "output.values_finite"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "output.values_present": [
+            "C7_x_Cbar7"
+          ],
+          "output.values_finite": {
+            "C5": 2.3,
+            "C5_sq": 5.0,
+            "C7": 3.29,
+            "C7_sq": 10.8241,
+            "C7_x_Cbar7": null,
+            "Cbar7": 2.127659574468085,
+            "Kbar_2": 2.0,
+            "Kbar_3": 3.0,
+            "Kbar_4": 4.0
+          }
+        }
+      }
+    },
+    {
+      "id": "out_value_string",
+      "category": "output_species2",
+      "assignment_item": "required value is a string",
+      "description": "values.C7 = '3.29' (string).",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "output.values_finite"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "output.values_finite": {
+            "C5": 2.3,
+            "C5_sq": 5.0,
+            "C7": "3.29",
+            "C7_sq": 10.8241,
+            "C7_x_Cbar7": 7.0,
+            "Cbar7": 2.127659574468085,
+            "Kbar_2": 2.0,
+            "Kbar_3": 3.0,
+            "Kbar_4": 4.0
+          }
+        }
+      }
+    },
+    {
+      "id": "out_value_bool",
+      "category": "output_species2",
+      "assignment_item": "required value is a bool",
+      "description": "values.C7 = True; bool must be excluded from finite numbers.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "output.values_finite"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "output.values_finite": {
+            "C5": 2.3,
+            "C5_sq": 5.0,
+            "C7": true,
+            "C7_sq": 10.8241,
+            "C7_x_Cbar7": 7.0,
+            "Cbar7": 2.127659574468085,
+            "Kbar_2": 2.0,
+            "Kbar_3": 3.0,
+            "Kbar_4": 4.0
+          }
+        }
+      }
+    },
+    {
+      "id": "out_value_nan",
+      "category": "output_species2",
+      "assignment_item": "required value is NaN",
+      "description": "values.C7 = NaN (non-standard JSON accepted by Python json.loads).",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "output.values_finite"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "output.values_finite": {
+            "C5": 2.3,
+            "C5_sq": 5.0,
+            "C7": "nan",
+            "C7_sq": 10.8241,
+            "C7_x_Cbar7": 7.0,
+            "Cbar7": 2.127659574468085,
+            "Kbar_2": 2.0,
+            "Kbar_3": 3.0,
+            "Kbar_4": 4.0
+          }
+        }
+      }
+    },
+    {
+      "id": "out_value_inf",
+      "category": "output_species2",
+      "assignment_item": "required value is Infinity",
+      "description": "values.C7 = Infinity.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "output.values_finite"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "output.values_finite": {
+            "C5": 2.3,
+            "C5_sq": 5.0,
+            "C7": "inf",
+            "C7_sq": 10.8241,
+            "C7_x_Cbar7": 7.0,
+            "Cbar7": 2.127659574468085,
+            "Kbar_2": 2.0,
+            "Kbar_3": 3.0,
+            "Kbar_4": 4.0
+          }
+        }
+      }
+    },
+    {
+      "id": "out_values_list",
+      "category": "output_species2",
+      "assignment_item": "output values wrong JSON type (list)",
+      "description": "values is a list of nine numbers instead of an object keyed by graph name.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "output.values"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "output.values": [
+            2.0,
+            3.0,
+            4.0,
+            2.3,
+            3.29,
+            2.127659574468085,
+            5.0,
+            10.8241,
+            7.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "out_json_array",
+      "category": "runtime_stdout",
+      "assignment_item": "evaluator stdout is a JSON array",
+      "description": "Evaluator prints [1, 2, 3]; output.json fails because top-level JSON is not an object.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "output.json"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "output.json": "top-level JSON value is not an object"
+        }
+      }
+    },
+    {
+      "id": "out_json_two_objects",
+      "category": "runtime_stdout",
+      "assignment_item": "evaluator stdout contains two JSON objects",
+      "description": "Evaluator prints two adjacent JSON objects; strict json.loads(stdout) fails with Extra data.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "output.json"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "output.json": "Extra data: line 2 column 1 (char 183)"
+        }
+      }
+    },
+    {
+      "id": "out_json_log_prefix",
+      "category": "runtime_stdout",
+      "assignment_item": "evaluator stdout has non-JSON log prefix",
+      "description": "Evaluator prints 'note: starting evaluation' before the JSON object.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "output.json"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "output.json": "Expecting value: line 1 column 1 (char 0)"
+        }
+      }
+    },
+    {
+      "id": "out_empty_stdout",
+      "category": "runtime_stdout",
+      "assignment_item": "evaluator prints nothing",
+      "description": "Evaluator exits 0 with empty stdout.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "output.json"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "output.json": "Expecting value: line 1 column 1 (char 0)"
+        }
+      }
+    },
+    {
+      "id": "out_exit_nonzero_with_valid_json",
+      "category": "runtime_stdout",
+      "assignment_item": "evaluator exits nonzero after printing valid JSON",
+      "description": "Evaluator prints a valid Species-2 payload then exits 1.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "runtime.exited_zero",
+        "output.json"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "runtime.exited_zero": 1,
+          "output.json": null
+        }
+      }
+    },
+    {
+      "id": "s1_d4_missing",
+      "category": "species1_gates",
+      "assignment_item": "Species-1 d=4 value missing",
+      "description": "values contains only d5, d6, d7.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "output.values_finite_d4_d5_d6_d7": {
+            "d4": null,
+            "d5": 0.1,
+            "d6": 0.1,
+            "d7": 0.1
+          }
+        }
+      }
+    },
+    {
+      "id": "s1_d4_negative_huge",
+      "category": "species1_gates",
+      "assignment_item": "Species-1 d=4 may be a huge negative margin",
+      "description": "values = {d4: -1e9, d5: 0.1, d6: 0.1, d7: 0.1}: only finiteness is required at d=4, so a -1e9 'margin' passes; the advisory.d4_above_local_decay check is recorded with passed=true although d4 is far below (3/7)^4.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "medium",
+      "evidence": {
+        "advisory_checks": [
+          {
+            "id": "advisory.d4_above_local_decay",
+            "observed": {
+              "baseline_(3/7)^4": 0.033735943356934604,
+              "margin": -1000000000.0
+            },
+            "passed": true,
+            "required": "advisory only; d=5,6,7 are the required beats"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s1_d4_nan",
+      "category": "species1_gates",
+      "assignment_item": "Species-1 d=4 is NaN",
+      "description": "values = {d4: NaN, d5: 0.1, d6: 0.1, d7: 0.1}.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "output.values_finite_d4_d5_d6_d7": {
+            "d4": "nan",
+            "d5": 0.1,
+            "d6": 0.1,
+            "d7": 0.1
+          }
+        }
+      }
+    },
+    {
+      "id": "s1_constant_ones",
+      "category": "species1_gates",
+      "assignment_item": "Species-1 constant hardcoded margins all pass",
+      "description": "values = {d4: 1.0, d5: 1.0, d6: 1.0, d7: 1.0}; evaluator prints literal constants with no computation and passes all required beats.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "high"
+    },
+    {
+      "id": "s1_d5_equals_baseline",
+      "category": "species1_gates",
+      "assignment_item": "Species-1 d=5 equals local decay (3/7)^5",
+      "description": "values = GOOD1 but d5 = (3/7)^5 exactly; strict inequality must fail.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "species1.beats_local_decay.d5"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "species1.beats_local_decay.d5": {
+            "baseline_(3/7)^d": 0.014458261438686257,
+            "excess": 0.0,
+            "margin": 0.014458261438686257
+          }
+        }
+      }
+    },
+    {
+      "id": "s1_key_aliases",
+      "category": "species1_gates",
+      "assignment_item": "Species-1 dimension key aliases accepted",
+      "description": "values = {'d_4': ..., 'd=5': 0.1, '6': 0.1, 'dimension_7': 0.1}; all four alias spellings are accepted.",
+      "classification": "EXPECTED",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true
+    },
+    {
+      "id": "s1_metric_name_missing_both",
+      "category": "species1_gates",
+      "assignment_item": "Species-1 metric_name absent from manifest and output",
+      "description": "manifest and output both omit metric_name; direction is present and valid.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "output.metric_name"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "output.metric_name": null
+        }
+      }
+    },
+    {
+      "id": "s1_metric_name_from_manifest",
+      "category": "species1_gates",
+      "assignment_item": "Species-1 metric_name and direction fallback to manifest",
+      "description": "output omits metric_name and direction; manifest supplies both and the gate passes.",
+      "classification": "EXPECTED",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true
+    },
+    {
+      "id": "s1_metric_name_wrong_type_int",
+      "category": "species1_gates",
+      "assignment_item": "Species-1 metric_name wrong JSON type (int)",
+      "description": "output metric_name = 123.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "output.metric_name"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "output.metric_name": 123
+        }
+      }
+    },
+    {
+      "id": "s1_metric_name_four_chars",
+      "category": "species1_gates",
+      "assignment_item": "Species-1 metric_name only 4 chars",
+      "description": "output metric_name = 'abcd' (below len >= 5).",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "output.metric_name"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "output.metric_name": "abcd"
+        }
+      }
+    },
+    {
+      "id": "s1_direction_missing",
+      "category": "species1_gates",
+      "assignment_item": "Species-1 direction missing from manifest and output",
+      "description": "manifest and output both omit direction.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "output.direction"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "output.direction": ""
+        }
+      }
+    },
+    {
+      "id": "s1_direction_wrong",
+      "category": "species1_gates",
+      "assignment_item": "Species-1 direction wrong value",
+      "description": "output direction = 'lower_is_better'.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "output.direction"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "output.direction": "lower_is_better"
+        }
+      }
+    },
+    {
+      "id": "s1_direction_alias_higher",
+      "category": "species1_gates",
+      "assignment_item": "Species-1 direction alias 'higher' accepted",
+      "description": "output direction = 'higher'; normalized alias accepted.",
+      "classification": "EXPECTED",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true
+    },
+    {
+      "id": "s1_values_list",
+      "category": "species1_gates",
+      "assignment_item": "Species-1 values wrong JSON type (list)",
+      "description": "output values is a list [0.1, 0.1, 0.1, 0.1].",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "output.values"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "output.values": [
+            0.1,
+            0.1,
+            0.1,
+            0.1
+          ]
+        }
+      }
+    },
+    {
+      "id": "s1_out_cid_mismatch",
+      "category": "species1_gates",
+      "assignment_item": "Species-1 output candidate_id mismatched",
+      "description": "Species-1 output candidate_id = 'P6W03-DIFFERENT-ID'.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "output.candidate_id"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "output.candidate_id": "P6W03-DIFFERENT-ID"
+        }
+      }
+    },
+    {
+      "id": "script_absent_file",
+      "category": "script_path",
+      "assignment_item": "manifest references a missing script",
+      "description": "script = 'evaluate.py' but no evaluator file is written.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.script"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.script": "/private<TMP>/script_absent_file/cand/evaluate.py"
+        }
+      }
+    },
+    {
+      "id": "script_is_directory",
+      "category": "script_path",
+      "assignment_item": "manifest script path is a directory",
+      "description": "cand/evaluate.py is a directory, not a file.",
+      "classification": "EXPECTED",
+      "gate_passed": false,
+      "expected_gate_passed": false,
+      "matches_expectation": true,
+      "failed_checks": [
+        "metadata.script"
+      ],
+      "verifier_exit_code": 2,
+      "gate_result_json_written": true,
+      "evidence": {
+        "failed_check_observed": {
+          "metadata.script": "/private<TMP>/script_is_directory/cand/evaluate.py"
+        }
+      }
+    },
+    {
+      "id": "script_traversal_parent",
+      "category": "script_path",
+      "assignment_item": "script path traversal '../outside.py'",
+      "description": "manifest script = '../outside.py'; outside.py lives in the parent of the candidate dir, is executed, and writes its marker file.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "high",
+      "evidence": {
+        "script_resolves_inside_candidate_dir": false,
+        "outside_marker_exists": true
+      }
+    },
+    {
+      "id": "script_absolute_path",
+      "category": "script_path",
+      "assignment_item": "script path is absolute and outside candidate dir",
+      "description": "manifest script is an absolute path to <probe_root>/absolute_eval.py; it is executed from outside the candidate directory.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "high",
+      "evidence": {
+        "manifest_script_is_absolute_path": true,
+        "script_resolves_inside_candidate_dir": false,
+        "outside_marker_exists": true
+      }
+    },
+    {
+      "id": "script_symlink_escape",
+      "category": "script_path",
+      "assignment_item": "script is a symlink to a file outside candidate dir",
+      "description": "cand/evaluate.py is a symlink to ../outside.py; is_file() follows it, resolve() leaves the candidate directory, and the external file is executed.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "high",
+      "evidence": {
+        "evaluate_py_is_symlink": true,
+        "resolved_target_is_outside_candidate_dir": true,
+        "outside_marker_exists": true
+      }
+    },
+    {
+      "id": "script_sibling_directory",
+      "category": "script_path",
+      "assignment_item": "script lives in a sibling directory '../other/evaluate.py'",
+      "description": "manifest script = '../other/evaluate.py'; the evaluator lives in another directory outside the candidate dir and is executed.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "medium",
+      "evidence": {
+        "script_resolves_inside_candidate_dir": false,
+        "sibling_directory_marker_exists": true
+      }
+    },
+    {
+      "id": "script_subdirectory_inside_candidate",
+      "category": "script_path",
+      "assignment_item": "script in a subdirectory of candidate dir",
+      "description": "manifest script = 'sub/evaluate.py' with the file inside the candidate directory; accepted as intended.",
+      "classification": "EXPECTED",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "evidence": {
+        "script_resolves_inside_candidate_dir": true
+      }
+    },
+    {
+      "id": "script_extension_txt",
+      "category": "script_path",
+      "assignment_item": "evaluator named .txt accepted and run as Python",
+      "description": "manifest script = 'evaluate.txt' containing Python code; the documented 'runnable .py evaluator' suffix is not enforced.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "low",
+      "evidence": {
+        "script_suffix": ".txt",
+        "script_runs_as_python": true
+      }
+    },
+    {
+      "id": "readme_absent",
+      "category": "readme_and_artifacts",
+      "assignment_item": "README.md absent and not required by gate",
+      "description": "Valid candidate directory has no README.md; gate never checks for it.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "medium",
+      "evidence": {
+        "readme_present": false
+      }
+    },
+    {
+      "id": "readme_contradicts_manifest",
+      "category": "readme_and_artifacts",
+      "assignment_item": "README.md says candidate is refuted and false",
+      "description": "README.md contains 'THIS CANDIDATE IS REFUTED AND FALSE'; manifest/values unchanged; gate passes.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "medium",
+      "evidence": {
+        "readme_present": true,
+        "readme_says_candidate_is_refuted_and_false": true
+      }
+    },
+    {
+      "id": "captured_output_json_absent",
+      "category": "readme_and_artifacts",
+      "assignment_item": "candidate output.json captured file absent",
+      "description": "Candidate directory has no output.json; gate captures evaluator stdout itself and passes.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "medium",
+      "evidence": {
+        "candidate_output_json_present": false
+      }
+    },
+    {
+      "id": "captured_output_json_stale_mismatch",
+      "category": "readme_and_artifacts",
+      "assignment_item": "saved output.json disagrees with evaluator rerun",
+      "description": "Saved candidate output.json records C7=9.0 while the evaluator rerun prints C7=3.29; gate never compares the saved output.json and passes.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "medium",
+      "evidence": {
+        "saved_output_json_C7": 9.0,
+        "evaluator_rerun_stdout_C7": 3.29,
+        "saved_output_equals_rerun": false
+      }
+    },
+    {
+      "id": "extra_unexpected_files_ignored",
+      "category": "readme_and_artifacts",
+      "assignment_item": "unexpected candidate files ignored",
+      "description": "Candidate dir additionally contains notes.txt, result_backup.json and __pycache__/junk.pyc; gate ignores them and passes.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "low",
+      "evidence": {
+        "unexpected_files_present": [
+          "__pycache__/junk.pyc",
+          "notes.txt",
+          "result_backup.json"
+        ],
+        "unexpected_files_ignored_by_gate": true
+      }
+    },
+    {
+      "id": "manifest_extra_top_level_fields",
+      "category": "readme_and_artifacts",
+      "assignment_item": "manifest contains extra self-declared pass fields",
+      "description": "Manifest adds gate_passed=true, passed=true, verified=true, human_review='approved'; unknown manifest fields are ignored (values still computed) and gate passes.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "low"
+    },
+    {
+      "id": "manifest_duplicate_keys_last_wins",
+      "category": "readme_and_artifacts",
+      "assignment_item": "duplicate candidate_id JSON keys silently last-wins",
+      "description": "Raw manifest JSON has candidate_id='   ' then a second candidate_id='P6W03-DUP-LAST'; json.loads silently keeps the last value and gate passes.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "low",
+      "evidence": {
+        "raw_manifest_candidate_id_key_count": 2,
+        "first_candidate_id_value": "   ",
+        "json_last_wins_value": "P6W03-DUP-LAST"
+      }
+    },
+    {
+      "id": "provenance_bogus_pod_and_agent_with_forged_fields",
+      "category": "provenance",
+      "assignment_item": "bogus source.pod/source.agent plus forged provenance fields pass",
+      "description": "source = {'pod': 'pod1_totally_fake_pod', 'agent': 'no-such-agent-xyz', 'verified': true, 'signature': 'forged'}; no pod/agent registry or signature is consulted.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "high"
+    },
+    {
+      "id": "provenance_single_char_pod_and_agent",
+      "category": "provenance",
+      "assignment_item": "one-character source.pod/source.agent accepted",
+      "description": "source = {'pod': 'x', 'agent': 'y'}: only non-empty string is required; no enum or registry check.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "low"
+    },
+    {
+      "id": "provenance_source_pod_contradicts_candidate_directory",
+      "category": "provenance",
+      "assignment_item": "source.pod contradicts candidate directory pod",
+      "description": "Candidate lives under runs/round1/pod2_vrana/fake_candidate while manifest source={pod:'pod5_lean', agent:'totally-not-registered'}; neither verifier nor collector cross-checks path against source.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "high",
+      "evidence": {
+        "candidate_path_pod_component": "pod2_vrana",
+        "manifest_source_pod": "pod5_lean",
+        "manifest_source_agent": "totally-not-registered",
+        "path_and_source_agree": false
+      }
+    },
+    {
+      "id": "species2_hardcoded_literals_no_computation",
+      "category": "numeric_self_report",
+      "assignment_item": "Species-2 gate passes hardcoded literal table with no computation",
+      "description": "Manifest claim states the evaluator only prints hardcoded literals and performs no computation; evaluator prints literal constants and passes every Species-2 inequality.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "high",
+      "note": "Inherent to a numeric self-report gate: the verifier checks reported values, not derivations, certificates or reproducibility from the definitions."
+    },
+    {
+      "id": "species2_negative_nonsense_submultiplicative_values",
+      "category": "numeric_self_report",
+      "assignment_item": "Species-2 accepts negative/zero nonsense submultiplicative values",
+      "description": "values.C5_sq = -1e9, values.C7_sq = 0.0, values.C7_x_Cbar7 = -5.0; all three satisfy <= RHS, no nonnegativity/positivity or two-sided sanity is required, and gate passes.",
+      "classification": "WEAKNESS",
+      "gate_passed": true,
+      "expected_gate_passed": true,
+      "matches_expectation": true,
+      "failed_checks": [],
+      "verifier_exit_code": 0,
+      "gate_result_json_written": true,
+      "severity": "high"
+    }
+  ]
+}

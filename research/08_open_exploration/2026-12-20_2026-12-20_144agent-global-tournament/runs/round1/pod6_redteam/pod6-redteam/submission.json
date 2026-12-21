@@ -1,0 +1,17 @@
+{
+  "agent": "pod6-redteam",
+  "pod": "pod6_redteam",
+  "subteam": "redteam-lead",
+  "claim": "Pre-sync adversarial audit of the tournament gate across its v1->v5 history. v1 (sha d5e87c70..., selftest 8/8) suffered float-equality Gate-3 false positives, no lower-bound anchors, negative/degenerate Species-2 tables, and arbitrarily weak Species-1 tables. v5 FINAL (sha cbd50cc9..., selftest 15/15) requires 14 Species-2 keys with alpha anchors C5_sq>=5, C7>=3.258840066218353, C7_sq>=10, C7_x_Cbar7>=7, P3>=2, C4>=2, P6>=3, C9>=4, Pet>=4 and a 1e-9 absolute strict margin; the named strict-margin test confirms rounding-equality rejection (10/10) with a residual relative-margin gap (C7=vartheta-2e-9 passes v5, rel margin 6e-10<1e-9). Still accepted by v5: squeeze violations Cbar7>C5 and C5=100/Cbar7=100, inflated Kbar, and 1e-12 tolerance slacks below certified lower bounds; Species-1 gate still accepts constants/local-decay+1e-6/vartheta^d; metadata remains length-only. Root-reported p2_w12 is not a survivor.",
+  "status": "computer-assisted (exact arithmetic)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": ["script.py", "strict_margin_test.py"],
+  "outputs": ["output.json", "strict_margin_test_output.json", "output_v1_prepatch.json"],
+  "files": ["README.md"],
+  "falsifier": "Re-run `python3 -B -W error script.py` and `python3 -B -W error strict_margin_test.py` here under gate v5 (sha cbd50cc9...) and compare every probe verdict and assertion to the recorded JSON outputs; any mismatch refutes the recorded table.",
+  "closed_bucket_check": {
+    "closest_buckets": [27],
+    "why_not_closed": "Not a mathematical candidate: this is the Pod 6 gate-harness audit, so no closed upper-bound engine is proposed."
+  }
+}

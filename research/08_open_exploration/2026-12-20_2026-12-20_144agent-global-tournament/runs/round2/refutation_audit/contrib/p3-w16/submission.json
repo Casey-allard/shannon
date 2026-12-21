@@ -1,0 +1,33 @@
+{
+  "agent": "p3-w16",
+  "pod": "pod3_globald",
+  "workstream": "refutation_audit",
+  "subteam": "refutation_audit",
+  "status": "refuted",
+  "is_candidate": false,
+  "gate_passed": false,
+  "claim": "Adversarial rescue attempt and independent confirmation: gate v7's co-homomorphism refutations of P2-W04-CLOSEDWALK-FCC and P2-W22-MS-QUAD-47 are correct. Fresh v7 verifier runs exit 2 with passed=false: P2-W04 fails 4 monotonicity checks (P3<=Kbar_2, C4<=Kbar_2, P6<=Kbar_3, P6<=C7) and P2-W22 fails P6<=Kbar_3. All six co-homomorphisms are explicitly verified; the failing values were recomputed independently from the candidate formulas with exact rational interval / rational witness certificates. No rescue was found; PO-1 and PO-2 obligations are dead.",
+  "audited_candidates": {
+    "P2-W04-CLOSEDWALK-FCC": {
+      "gate_v7_passed": false,
+      "failed_checks": [
+        "gate0.monotonicity.P3_le_Kbar_2",
+        "gate0.monotonicity.C4_le_Kbar_2",
+        "gate0.monotonicity.P6_le_Kbar_3",
+        "gate0.monotonicity.P6_le_C7"
+      ]
+    },
+    "P2-W22-MS-QUAD-47": {
+      "gate_v7_passed": false,
+      "failed_checks": ["gate0.monotonicity.P6_le_Kbar_3"]
+    }
+  },
+  "scripts": ["script.py"],
+  "outputs": ["output.json", "v7_fresh/gate_v7_P2-W04.json", "v7_fresh/gate_v7_P2-W22.json"],
+  "files": ["script.py", "output.json", "submission.json", "README.md", "v7_fresh/gate_v7_P2-W04.json", "v7_fresh/gate_v7_P2-W22.json"],
+  "falsifier": "Rerun CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error script.py. A rescue would require either (i) one of the six explicit co-homomorphism maps to fail non-adjacency preservation, (ii) an exact recomputation reversing a proven strict violation: P2-W04 P3=2.436977360451807>2=Kbar_2, C4=2.068510089292281>2, P6=3.373720863910995>3=Kbar_3 and >3.278602262107158=C7, or P2-W22 P6=201/61>3=Kbar_3, or (iii) a valid Vrana interpretation in which the monotonicity direction is reversed (refuted by the contravariance proof and direct cone witness). None found.",
+  "closed_bucket_check": {
+    "closest_buckets": [],
+    "why_not_closed": "Not a candidate mechanism: this is an adversarial refutation audit confirming gate-v7 co-homomorphism kills of two round-1 provisional tables; no bucket claim or new obstruction is proposed."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "agent": "p4-w17",
+  "pod": "pod4_witness",
+  "subteam": "local_obstruction_diagnostics",
+  "claim": "Exact local-obstruction census around the record independent sets in C_7^{boxtimes d}: for d=6, M=1109, the 116540 outside vertices have conflict-degree histogram 0:0, 1:620, 2:1299, 3:6427, 4:14014, 5:18084, 6:20816, 7:17377, 8:10304, 9:5818, 10:5703, 11:5439, 12:3987, 13:3272, 14:1861, 15:978, 16:292, 17:144, 18:41, 19:56, 20:5, 21:3 (sum 807352 = 1109*(3^6-1), 0 free vertices), every codeword has internal degree 0, 620 private candidates split over v as 491 with 0, 616 with 1 and 2 with 2; there are 620 valid 1-for-1 swaps, none leaves a free vertex, and the only 2 candidate pairs for 1-for-2 improvement are both conflicting, so M=1110 is not reachable by <=1 removal + 2 additions. For d=7, M=3686, the 819857 outside vertices have 0 free vertices and histogram 1:1261, 2:10278, 3:19721, 4:44575, 5:52822, 6:87113, 7:53127, 8:89219, 9:29338, 10:103073, 11:37458, 12:107083, 13:24561, 14:66897, 15:20592, 16:23296, 17:5962, 18:15724, 19:4173, 20:4927, 21:7423, 22:1950, 23:1534, 24:3135, 25:1395, 26:677, 27:1022, 28:592, 29:241, 30:318, 31:178, 32:86, 33:40, 34:10, 35:43, 36:10, 37:0, 38:0, 39:0, 40:1, 41:0, 42:1, 43:1 (sum 8057596 = 3686*(3^7-1)); private counts per v are 2429 with 0, 1253 with 1 and 4 with 2 (1261 total); 1261 valid 1-for-1 swaps, none leaves a free vertex, and the only 4 candidate pairs for 1-for-2 improvement are all conflicting, so M=3687 is not reachable by <=1 removal + 2 additions. All three exact degree engines agree on all 7^d vertices and both seed sets verify with 0 conflicting pairs.",
+  "status": "computer-assisted (exact arithmetic)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": [
+    "script.py",
+    "standalone_verify.py"
+  ],
+  "outputs": [
+    "output.json",
+    "captured_output.txt",
+    "standalone_verifier_output.json"
+  ],
+  "files": [
+    "README.md",
+    "inputs/seed_d6_1109.txt",
+    "inputs/seed_d7_3686.txt"
+  ],
+  "falsifier": "Run `CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error script.py` from this directory, or run `standalone_verify.py` on the seed inputs. The claim is refuted by any nonzero conflicting-pair count or internal degree, by a byte-level mismatch between captured_output.txt and output.json, by a bitmask/box-sum degree mismatch on any vertex, or by exhibiting an outside vertex with d=0, a 1-for-1 swap after which its updated conflict degree is 0, or a non-conflicting pair among the private candidates C_v of some v in I.",
+  "closed_bucket_check": {
+    "closest_buckets": [27, 26],
+    "why_not_closed": "Not a proposal of any upper-bound engine and not a spectral/SDP/LP functional; this is an exact finite combinatorial census of the local conflict-degree neighbourhood of two staged record codes (empirical local-move obstruction), closest in spirit to Bucket 27's local/fixed-level conditioning decay and Bucket 26's 2-point cut diagnostics. No new Lasserre/Terwilliger SDP, Hilbert norm, Haemers rank, RLT/Shor LP or 3-tensor functor is proposed, and no global upper bound or optimality is claimed."
+  }
+}

@@ -1,0 +1,4881 @@
+{
+  "agent": "p3-w02",
+  "pod": "pod3_globald",
+  "subteam": "spectral_bohr",
+  "task": "Independent recomputation of exp111 canonical Bohr/Fourier diagnostics on five staged record codes",
+  "status_label": "numerical Fourier diagnostics; integer counts/ranks/autocorrelation exact",
+  "finite_only_warning": "These are finite-level diagnostics on five fixed codes. They are not a Theta(C7) bound and imply no corridor movement.",
+  "convention": {
+    "ring": "Z_7^d, x is the {0,1} indicator of the code",
+    "fourier": "xhat = numpy.fft.fftn(x), unnormalised",
+    "B_0": "{0,+-1,+-2}^d = {0,1,2,5,6}^d",
+    "outside_coordinate": "+-3 = {3,4} mod 7",
+    "b_chi": "number of coordinates of chi in {3,4}",
+    "normalisation": "principal mode chi=0 excluded from all non-principal fractions",
+    "heavy_b1": "b(chi)=1 and |xhat(chi)|/M >= 0.25",
+    "slab": "one coordinate fixed to a cyclic window of 3 consecutive residues",
+    "L4": "sum_chi |xhat(chi)|^4 / M^4 (float); exact rational 7^d E_add / M^4",
+    "python": "python3 -B -W error with numpy (float64 FFT)"
+  },
+  "inputs": {
+    "M108_d4": {
+      "relpath": "research/02_discovery_stages/stage12/plan_a1_cont_md/seeds/seed_d4_108.txt",
+      "sha256": "fe438f33338f2401d4647edf6a8596988621ba101363ea1637e6561bb693ee20",
+      "format": "txt: one whitespace-separated d-tuple per line",
+      "nonempty_lines": 108,
+      "coordinate_wrap_count": 0
+    },
+    "M367_d5": {
+      "relpath": "research/02_discovery_stages/stage12/plan_a1_cont_md/seeds/seed_d5_367.txt",
+      "sha256": "d10f43a2b03eb020099dce3502ce8f9b07d4d8d9adaf416816be1d311a1837d0",
+      "format": "txt: one whitespace-separated d-tuple per line",
+      "nonempty_lines": 367,
+      "coordinate_wrap_count": 0
+    },
+    "M1109_d6": {
+      "relpath": "research/02_discovery_stages/stage12/plan_a1_cont_md/seeds/seed_d6_1109.txt",
+      "sha256": "57cf1b4d244de1117ba5e1c46ac1ced2e839175d3ebd29dd2f623a719681e714",
+      "format": "txt: one whitespace-separated d-tuple per line",
+      "nonempty_lines": 1109,
+      "coordinate_wrap_count": 0
+    },
+    "M3670_d7": {
+      "relpath": "research/04_specialized_attacks/stage25_theta_c7/primal/d7_seed_3670_chiral.json",
+      "sha256": "6c167dea3c1d0bfebbe01b0074cb7c25dfac0f5344702f63474f36fe9559d806",
+      "format": "json: vertices list, d, size",
+      "json_size_field": 3670,
+      "coordinate_wrap_count": 0
+    },
+    "M3686_d7": {
+      "relpath": "research/02_discovery_stages/stage12/plan_a1_cont_md/seeds/seed_d7_3686.txt",
+      "sha256": "a03c223141d149a98af5b91ca3cd2061d6bf6688b0fcc9c0dfd68a8175f80c9a",
+      "format": "txt: one whitespace-separated d-tuple per line",
+      "nonempty_lines": 3686,
+      "coordinate_wrap_count": 0
+    }
+  },
+  "records": [
+    {
+      "name": "M108_d4",
+      "d": 4,
+      "M": 108,
+      "n": 2401,
+      "M_root": 3.2237097954706257,
+      "M_over_theta_d": 0.8914407336976096,
+      "input": {
+        "relpath": "research/02_discovery_stages/stage12/plan_a1_cont_md/seeds/seed_d4_108.txt",
+        "sha256": "fe438f33338f2401d4647edf6a8596988621ba101363ea1637e6561bb693ee20",
+        "format": "txt: one whitespace-separated d-tuple per line",
+        "nonempty_lines": 108,
+        "coordinate_wrap_count": 0
+      },
+      "independence_audit": {
+        "size": 108,
+        "unique": 108,
+        "independent": true,
+        "adjacent_pairs": 0,
+        "neighbor_autocorrelation_sum": 108,
+        "autocorrelation_rounding_max_abs_error": 2.842170943040401e-14,
+        "autocorrelation_sum_equals_M_squared": true,
+        "autocorrelation_at_zero_equals_M": true
+      },
+      "parseval": {
+        "total_squared_mass": 259308.0,
+        "expected_n_times_M": 259308.0,
+        "relative_error": 0.0,
+        "principal_squared_mass": 11664.0,
+        "nonprincipal_squared_mass": 247644.0
+      },
+      "principal_mass_fraction": 0.044981257809246146,
+      "nonprincipal_mass_fraction": 0.9550187421907539,
+      "mass_fraction_by_b_total": [
+        0.11115100929481306,
+        0.6057111249172209,
+        0.2304799286456852,
+        0.04985186350591144,
+        0.0028060736363693163
+      ],
+      "mass_fraction_by_b_nonprincipal": [
+        0.06928633812335198,
+        0.6342400396538367,
+        0.2413355031305234,
+        0.05219987975477251,
+        0.0029382393375153634
+      ],
+      "mass_fraction_by_b_total_sum": 0.9999999999999999,
+      "mass_fraction_by_b_nonprincipal_sum": 1.0,
+      "nonprincipal_b1_mass_fraction": 0.6342400396538367,
+      "b0_nonprincipal_mass_fraction": 0.06928633812335198,
+      "b0_nonprincipal_mass_fraction_over_total": 0.06616975148556689,
+      "b0_total_mass_fraction": 0.11115100929481306,
+      "b1_to_b3_mass_fraction_nonprincipal": 0.9277754225391326,
+      "b1_to_b3_mass_fraction_total": 0.8860429170688175,
+      "top6_nonprincipal_modes": [
+        {
+          "freq": [
+            0,
+            1,
+            6,
+            3
+          ],
+          "abs_xhat_over_M": 0.6846130347527161,
+          "b": 1,
+          "nonprincipal_mass_fraction": 0.022075473525581753
+        },
+        {
+          "freq": [
+            0,
+            6,
+            1,
+            4
+          ],
+          "abs_xhat_over_M": 0.6846130347527161,
+          "b": 1,
+          "nonprincipal_mass_fraction": 0.022075473525581753
+        },
+        {
+          "freq": [
+            3,
+            6,
+            0,
+            6
+          ],
+          "abs_xhat_over_M": 0.6846069787655265,
+          "b": 1,
+          "nonprincipal_mass_fraction": 0.02207508297446223
+        },
+        {
+          "freq": [
+            4,
+            1,
+            0,
+            1
+          ],
+          "abs_xhat_over_M": 0.6846069787655265,
+          "b": 1,
+          "nonprincipal_mass_fraction": 0.02207508297446223
+        },
+        {
+          "freq": [
+            1,
+            3,
+            6,
+            6
+          ],
+          "abs_xhat_over_M": 0.6702137209149586,
+          "b": 1,
+          "nonprincipal_mass_fraction": 0.021156622164801044
+        },
+        {
+          "freq": [
+            6,
+            4,
+            1,
+            1
+          ],
+          "abs_xhat_over_M": 0.6702137209149586,
+          "b": 1,
+          "nonprincipal_mass_fraction": 0.021156622164801044
+        }
+      ],
+      "top6_all_modes": [
+        {
+          "freq": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "abs_xhat_over_M": 1.0,
+          "b": 0,
+          "total_mass_fraction": 0.044981257809246146
+        },
+        {
+          "freq": [
+            0,
+            1,
+            6,
+            3
+          ],
+          "abs_xhat_over_M": 0.6846130347527161,
+          "b": 1,
+          "total_mass_fraction": 0.02108249095966637
+        },
+        {
+          "freq": [
+            0,
+            6,
+            1,
+            4
+          ],
+          "abs_xhat_over_M": 0.6846130347527161,
+          "b": 1,
+          "total_mass_fraction": 0.02108249095966637
+        },
+        {
+          "freq": [
+            3,
+            6,
+            0,
+            6
+          ],
+          "abs_xhat_over_M": 0.6846069787655265,
+          "b": 1,
+          "total_mass_fraction": 0.021082117976027444
+        },
+        {
+          "freq": [
+            4,
+            1,
+            0,
+            1
+          ],
+          "abs_xhat_over_M": 0.6846069787655265,
+          "b": 1,
+          "total_mass_fraction": 0.021082117976027444
+        },
+        {
+          "freq": [
+            1,
+            3,
+            6,
+            6
+          ],
+          "abs_xhat_over_M": 0.6702137209149586,
+          "b": 1,
+          "total_mass_fraction": 0.020204970688833316
+        }
+      ],
+      "top6_distinct_nonprincipal_shells": [
+        {
+          "freq": [
+            0,
+            1,
+            6,
+            3
+          ],
+          "abs_xhat_over_M": 0.6846130347527161,
+          "b": 1,
+          "multiplicity_within_1e-7": 2
+        },
+        {
+          "freq": [
+            3,
+            6,
+            0,
+            6
+          ],
+          "abs_xhat_over_M": 0.6846069787655265,
+          "b": 1,
+          "multiplicity_within_1e-7": 2
+        },
+        {
+          "freq": [
+            1,
+            3,
+            6,
+            6
+          ],
+          "abs_xhat_over_M": 0.6702137209149586,
+          "b": 1,
+          "multiplicity_within_1e-7": 2
+        },
+        {
+          "freq": [
+            1,
+            0,
+            3,
+            1
+          ],
+          "abs_xhat_over_M": 0.6493137355413118,
+          "b": 1,
+          "multiplicity_within_1e-7": 2
+        },
+        {
+          "freq": [
+            2,
+            6,
+            4,
+            5
+          ],
+          "abs_xhat_over_M": 0.5710779844887146,
+          "b": 1,
+          "multiplicity_within_1e-7": 2
+        },
+        {
+          "freq": [
+            3,
+            5,
+            1,
+            3
+          ],
+          "abs_xhat_over_M": 0.564978762836862,
+          "b": 2,
+          "multiplicity_within_1e-7": 2
+        }
+      ],
+      "max_nonprincipal_abs_xhat_over_M": 0.6846130347527161,
+      "max_nonprincipal_freq": [
+        0,
+        1,
+        6,
+        3
+      ],
+      "l4_additive_energy": {
+        "sum_abs_xhat4_over_M4_float": 4.411663730075399,
+        "sum_abs_xhat4_over_M4_exact_rational": "150050495/34012224",
+        "exact_numerator": 150050495,
+        "exact_denominator": 34012224,
+        "float_from_exact_rational": 4.411663730075399,
+        "float_minus_exact": 0.0,
+        "additive_energy_E_add_exact": 249980,
+        "additive_energy_from_float_fft": 249980.0
+      },
+      "heavy_b1": {
+        "threshold_abs_xhat_over_M_ge": 0.25,
+        "count": 34,
+        "f7_rank": 4,
+        "full_rank_equals_d": true,
+        "rank_fraction_of_full": "4/4",
+        "modes": [
+          [
+            0,
+            1,
+            6,
+            3
+          ],
+          [
+            0,
+            6,
+            1,
+            4
+          ],
+          [
+            1,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            1,
+            2,
+            4
+          ],
+          [
+            1,
+            2,
+            0,
+            3
+          ],
+          [
+            1,
+            3,
+            5,
+            6
+          ],
+          [
+            1,
+            3,
+            6,
+            6
+          ],
+          [
+            1,
+            4,
+            5,
+            2
+          ],
+          [
+            1,
+            6,
+            4,
+            5
+          ],
+          [
+            2,
+            0,
+            3,
+            1
+          ],
+          [
+            2,
+            2,
+            2,
+            4
+          ],
+          [
+            2,
+            3,
+            1,
+            0
+          ],
+          [
+            2,
+            3,
+            2,
+            0
+          ],
+          [
+            2,
+            6,
+            4,
+            5
+          ],
+          [
+            3,
+            0,
+            6,
+            2
+          ],
+          [
+            3,
+            5,
+            1,
+            2
+          ],
+          [
+            3,
+            6,
+            0,
+            5
+          ],
+          [
+            3,
+            6,
+            0,
+            6
+          ],
+          [
+            4,
+            0,
+            1,
+            5
+          ],
+          [
+            4,
+            1,
+            0,
+            1
+          ],
+          [
+            4,
+            1,
+            0,
+            2
+          ],
+          [
+            4,
+            2,
+            6,
+            5
+          ],
+          [
+            5,
+            0,
+            4,
+            6
+          ],
+          [
+            5,
+            1,
+            3,
+            2
+          ],
+          [
+            5,
+            4,
+            5,
+            0
+          ],
+          [
+            5,
+            4,
+            6,
+            0
+          ],
+          [
+            5,
+            5,
+            5,
+            3
+          ],
+          [
+            6,
+            0,
+            4,
+            6
+          ],
+          [
+            6,
+            1,
+            3,
+            2
+          ],
+          [
+            6,
+            3,
+            2,
+            5
+          ],
+          [
+            6,
+            4,
+            1,
+            1
+          ],
+          [
+            6,
+            4,
+            2,
+            1
+          ],
+          [
+            6,
+            5,
+            0,
+            4
+          ],
+          [
+            6,
+            6,
+            5,
+            3
+          ]
+        ]
+      },
+      "three_consecutive_coset_slab": {
+        "definition": "fix one coordinate j to a cyclic window {c,c+1,c+2} mod 7; max over j in 0..d-1 and c in 0..6; denominator = non-principal squared mass",
+        "max_nonprincipal_mass_fraction": 0.4617117274179291,
+        "max_total_mass_fraction": 0.44094335317339084,
+        "argmax_coordinate_j": 2,
+        "argmax_window": [
+          3,
+          4,
+          5
+        ],
+        "per_coordinate_max_nonprincipal_mass_fraction": [
+          0.452591031719228,
+          0.4535495179525674,
+          0.4617117274179291,
+          0.452591031719228
+        ],
+        "per_coordinate_best_window": [
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            3,
+            4,
+            5
+          ],
+          [
+            2,
+            3,
+            4
+          ]
+        ],
+        "sensitivity_union_over_all_coordinates_same_window": {
+          "definition": "union over j=0..d-1 of {chi : chi_j in one common cyclic 3-window}; max over the 7 windows; denominator = non-principal squared mass",
+          "max_nonprincipal_mass_fraction": 0.9896294811871698,
+          "argmax_start_c": 2,
+          "by_start_c": [
+            {
+              "window": [
+                0,
+                1,
+                2
+              ],
+              "nonprincipal_mass_fraction": 0.9072316330140878
+            },
+            {
+              "window": [
+                1,
+                2,
+                3
+              ],
+              "nonprincipal_mass_fraction": 0.8941681000773152
+            },
+            {
+              "window": [
+                2,
+                3,
+                4
+              ],
+              "nonprincipal_mass_fraction": 0.9896294811871698
+            },
+            {
+              "window": [
+                3,
+                4,
+                5
+              ],
+              "nonprincipal_mass_fraction": 0.9896294811871698
+            },
+            {
+              "window": [
+                4,
+                5,
+                6
+              ],
+              "nonprincipal_mass_fraction": 0.8941681000773151
+            },
+            {
+              "window": [
+                5,
+                6,
+                0
+              ],
+              "nonprincipal_mass_fraction": 0.9072316330140878
+            },
+            {
+              "window": [
+                6,
+                0,
+                1
+              ],
+              "nonprincipal_mass_fraction": 0.878611989512155
+            }
+          ]
+        },
+        "sensitivity_b1_to_b3_hamming_shells": {
+          "definition": "sum of non-principal squared mass over b in {1,2,3} (three consecutive Hamming-weight shells), not a coordinate slab",
+          "nonprincipal_mass_fraction": 0.9277754225391326,
+          "total_mass_fraction": 0.8860429170688175
+        }
+      }
+    },
+    {
+      "name": "M367_d5",
+      "d": 5,
+      "M": 367,
+      "n": 16807,
+      "M_root": 3.257865966783516,
+      "M_over_theta_d": 0.9130655635523249,
+      "input": {
+        "relpath": "research/02_discovery_stages/stage12/plan_a1_cont_md/seeds/seed_d5_367.txt",
+        "sha256": "d10f43a2b03eb020099dce3502ce8f9b07d4d8d9adaf416816be1d311a1837d0",
+        "format": "txt: one whitespace-separated d-tuple per line",
+        "nonempty_lines": 367,
+        "coordinate_wrap_count": 0
+      },
+      "independence_audit": {
+        "size": 367,
+        "unique": 367,
+        "independent": true,
+        "adjacent_pairs": 0,
+        "neighbor_autocorrelation_sum": 367,
+        "autocorrelation_rounding_max_abs_error": 1.7053025658242404e-13,
+        "autocorrelation_sum_equals_M_squared": true,
+        "autocorrelation_at_zero_equals_M": true
+      },
+      "parseval": {
+        "total_squared_mass": 6168169.0,
+        "expected_n_times_M": 6168169.0,
+        "relative_error": 0.0,
+        "principal_squared_mass": 134689.0,
+        "nonprincipal_squared_mass": 6033480.0
+      },
+      "principal_mass_fraction": 0.021836139703694888,
+      "nonprincipal_mass_fraction": 0.9781638602963051,
+      "mass_fraction_by_b_total": [
+        0.08045663699651448,
+        0.5239530640642742,
+        0.2945850176449625,
+        0.07751584225307136,
+        0.01415980522115621,
+        0.009329633820021329
+      ],
+      "mass_fraction_by_b_nonprincipal": [
+        0.05992911788323716,
+        0.5356495831951494,
+        0.3011612160315623,
+        0.07924627498463323,
+        0.014475903062772046,
+        0.009537904842645892
+      ],
+      "mass_fraction_by_b_total_sum": 1.0,
+      "mass_fraction_by_b_nonprincipal_sum": 1.0,
+      "nonprincipal_b1_mass_fraction": 0.5356495831951494,
+      "b0_nonprincipal_mass_fraction": 0.05992911788323716,
+      "b0_nonprincipal_mass_fraction_over_total": 0.05862049729281959,
+      "b0_total_mass_fraction": 0.08045663699651448,
+      "b1_to_b3_mass_fraction_nonprincipal": 0.916057074211345,
+      "b1_to_b3_mass_fraction_total": 0.8960539239623081,
+      "top6_nonprincipal_modes": [
+        {
+          "freq": [
+            0,
+            1,
+            3,
+            6,
+            1
+          ],
+          "abs_xhat_over_M": 0.6740633834483571,
+          "b": 1,
+          "nonprincipal_mass_fraction": 0.010142983593701086
+        },
+        {
+          "freq": [
+            0,
+            6,
+            4,
+            1,
+            6
+          ],
+          "abs_xhat_over_M": 0.6740633834483571,
+          "b": 1,
+          "nonprincipal_mass_fraction": 0.010142983593701086
+        },
+        {
+          "freq": [
+            1,
+            3,
+            6,
+            6,
+            0
+          ],
+          "abs_xhat_over_M": 0.6662708026482616,
+          "b": 1,
+          "nonprincipal_mass_fraction": 0.00990982111699465
+        },
+        {
+          "freq": [
+            6,
+            4,
+            1,
+            1,
+            0
+          ],
+          "abs_xhat_over_M": 0.6662708026482616,
+          "b": 1,
+          "nonprincipal_mass_fraction": 0.00990982111699465
+        },
+        {
+          "freq": [
+            1,
+            1,
+            0,
+            1,
+            4
+          ],
+          "abs_xhat_over_M": 0.6648971638538339,
+          "b": 1,
+          "nonprincipal_mass_fraction": 0.00986900143125426
+        },
+        {
+          "freq": [
+            6,
+            6,
+            0,
+            6,
+            3
+          ],
+          "abs_xhat_over_M": 0.6648971638538339,
+          "b": 1,
+          "nonprincipal_mass_fraction": 0.00986900143125426
+        }
+      ],
+      "top6_all_modes": [
+        {
+          "freq": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "abs_xhat_over_M": 1.0,
+          "b": 0,
+          "total_mass_fraction": 0.021836139703694888
+        },
+        {
+          "freq": [
+            0,
+            1,
+            3,
+            6,
+            1
+          ],
+          "abs_xhat_over_M": 0.6740633834483571,
+          "b": 1,
+          "total_mass_fraction": 0.009921499986936744
+        },
+        {
+          "freq": [
+            0,
+            6,
+            4,
+            1,
+            6
+          ],
+          "abs_xhat_over_M": 0.6740633834483571,
+          "b": 1,
+          "total_mass_fraction": 0.009921499986936744
+        },
+        {
+          "freq": [
+            1,
+            3,
+            6,
+            6,
+            0
+          ],
+          "abs_xhat_over_M": 0.6662708026482616,
+          "b": 1,
+          "total_mass_fraction": 0.009693428878645329
+        },
+        {
+          "freq": [
+            6,
+            4,
+            1,
+            1,
+            0
+          ],
+          "abs_xhat_over_M": 0.6662708026482616,
+          "b": 1,
+          "total_mass_fraction": 0.009693428878645329
+        },
+        {
+          "freq": [
+            1,
+            1,
+            0,
+            1,
+            4
+          ],
+          "abs_xhat_over_M": 0.6648971638538339,
+          "b": 1,
+          "total_mass_fraction": 0.009653500537265427
+        }
+      ],
+      "top6_distinct_nonprincipal_shells": [
+        {
+          "freq": [
+            0,
+            1,
+            3,
+            6,
+            1
+          ],
+          "abs_xhat_over_M": 0.6740633834483571,
+          "b": 1,
+          "multiplicity_within_1e-7": 2
+        },
+        {
+          "freq": [
+            1,
+            3,
+            6,
+            6,
+            0
+          ],
+          "abs_xhat_over_M": 0.6662708026482616,
+          "b": 1,
+          "multiplicity_within_1e-7": 2
+        },
+        {
+          "freq": [
+            1,
+            1,
+            0,
+            1,
+            4
+          ],
+          "abs_xhat_over_M": 0.6648971638538339,
+          "b": 1,
+          "multiplicity_within_1e-7": 2
+        },
+        {
+          "freq": [
+            1,
+            0,
+            1,
+            3,
+            1
+          ],
+          "abs_xhat_over_M": 0.6524992020146305,
+          "b": 1,
+          "multiplicity_within_1e-7": 2
+        },
+        {
+          "freq": [
+            3,
+            6,
+            6,
+            0,
+            1
+          ],
+          "abs_xhat_over_M": 0.6407230569511968,
+          "b": 1,
+          "multiplicity_within_1e-7": 2
+        },
+        {
+          "freq": [
+            2,
+            3,
+            0,
+            2,
+            1
+          ],
+          "abs_xhat_over_M": 0.5514540900091973,
+          "b": 1,
+          "multiplicity_within_1e-7": 2
+        }
+      ],
+      "max_nonprincipal_abs_xhat_over_M": 0.6740633834483571,
+      "max_nonprincipal_freq": [
+        0,
+        1,
+        3,
+        6,
+        1
+      ],
+      "l4_additive_energy": {
+        "sum_abs_xhat4_over_M4_float": 6.183431007024936,
+        "sum_abs_xhat4_over_M4_exact_rational": "112174405469/18141126721",
+        "exact_numerator": 112174405469,
+        "exact_denominator": 18141126721,
+        "float_from_exact_rational": 6.183431007024936,
+        "float_minus_exact": 0.0,
+        "additive_energy_E_add_exact": 6674267,
+        "additive_energy_from_float_fft": 6674267.0
+      },
+      "heavy_b1": {
+        "threshold_abs_xhat_over_M_ge": 0.25,
+        "count": 52,
+        "f7_rank": 5,
+        "full_rank_equals_d": true,
+        "rank_fraction_of_full": "5/5",
+        "modes": [
+          [
+            0,
+            1,
+            3,
+            6,
+            1
+          ],
+          [
+            0,
+            1,
+            3,
+            6,
+            2
+          ],
+          [
+            0,
+            1,
+            6,
+            5,
+            3
+          ],
+          [
+            0,
+            2,
+            6,
+            5,
+            3
+          ],
+          [
+            0,
+            5,
+            1,
+            2,
+            4
+          ],
+          [
+            0,
+            6,
+            1,
+            2,
+            4
+          ],
+          [
+            0,
+            6,
+            4,
+            1,
+            5
+          ],
+          [
+            0,
+            6,
+            4,
+            1,
+            6
+          ],
+          [
+            1,
+            0,
+            1,
+            3,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            1,
+            4
+          ],
+          [
+            1,
+            1,
+            4,
+            2,
+            2
+          ],
+          [
+            1,
+            2,
+            0,
+            1,
+            4
+          ],
+          [
+            1,
+            2,
+            3,
+            0,
+            5
+          ],
+          [
+            1,
+            2,
+            3,
+            0,
+            6
+          ],
+          [
+            1,
+            3,
+            6,
+            5,
+            0
+          ],
+          [
+            1,
+            3,
+            6,
+            6,
+            0
+          ],
+          [
+            1,
+            4,
+            2,
+            5,
+            1
+          ],
+          [
+            1,
+            6,
+            5,
+            4,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            3,
+            1
+          ],
+          [
+            2,
+            1,
+            1,
+            4,
+            5
+          ],
+          [
+            2,
+            3,
+            0,
+            1,
+            1
+          ],
+          [
+            2,
+            3,
+            0,
+            2,
+            1
+          ],
+          [
+            2,
+            5,
+            6,
+            6,
+            4
+          ],
+          [
+            2,
+            6,
+            5,
+            4,
+            0
+          ],
+          [
+            2,
+            6,
+            5,
+            4,
+            6
+          ],
+          [
+            3,
+            0,
+            1,
+            6,
+            2
+          ],
+          [
+            3,
+            0,
+            2,
+            6,
+            2
+          ],
+          [
+            3,
+            5,
+            2,
+            1,
+            6
+          ],
+          [
+            3,
+            6,
+            5,
+            0,
+            1
+          ],
+          [
+            3,
+            6,
+            6,
+            0,
+            1
+          ],
+          [
+            4,
+            0,
+            5,
+            1,
+            5
+          ],
+          [
+            4,
+            0,
+            6,
+            1,
+            5
+          ],
+          [
+            4,
+            1,
+            1,
+            0,
+            6
+          ],
+          [
+            4,
+            1,
+            2,
+            0,
+            6
+          ],
+          [
+            4,
+            2,
+            5,
+            6,
+            1
+          ],
+          [
+            5,
+            0,
+            6,
+            4,
+            6
+          ],
+          [
+            5,
+            1,
+            2,
+            3,
+            0
+          ],
+          [
+            5,
+            1,
+            2,
+            3,
+            1
+          ],
+          [
+            5,
+            2,
+            1,
+            1,
+            3
+          ],
+          [
+            5,
+            4,
+            0,
+            5,
+            6
+          ],
+          [
+            5,
+            4,
+            0,
+            6,
+            6
+          ],
+          [
+            5,
+            6,
+            6,
+            3,
+            2
+          ],
+          [
+            6,
+            0,
+            6,
+            4,
+            6
+          ],
+          [
+            6,
+            1,
+            2,
+            3,
+            0
+          ],
+          [
+            6,
+            3,
+            5,
+            2,
+            6
+          ],
+          [
+            6,
+            4,
+            1,
+            1,
+            0
+          ],
+          [
+            6,
+            4,
+            1,
+            2,
+            0
+          ],
+          [
+            6,
+            5,
+            0,
+            6,
+            3
+          ],
+          [
+            6,
+            5,
+            4,
+            0,
+            1
+          ],
+          [
+            6,
+            5,
+            4,
+            0,
+            2
+          ],
+          [
+            6,
+            6,
+            0,
+            6,
+            3
+          ],
+          [
+            6,
+            6,
+            3,
+            5,
+            5
+          ]
+        ]
+      },
+      "three_consecutive_coset_slab": {
+        "definition": "fix one coordinate j to a cyclic window {c,c+1,c+2} mod 7; max over j in 0..d-1 and c in 0..6; denominator = non-principal squared mass",
+        "max_nonprincipal_mass_fraction": 0.44006639698377836,
+        "max_total_mass_fraction": 0.43045704566033893,
+        "argmax_coordinate_j": 0,
+        "argmax_window": [
+          3,
+          4,
+          5
+        ],
+        "per_coordinate_max_nonprincipal_mass_fraction": [
+          0.44006639698377836,
+          0.439791009719151,
+          0.43924023518989624,
+          0.43896484792526885,
+          0.43841407339601424
+        ],
+        "per_coordinate_best_window": [
+          [
+            3,
+            4,
+            5
+          ],
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            3,
+            4
+          ]
+        ],
+        "sensitivity_union_over_all_coordinates_same_window": {
+          "definition": "union over j=0..d-1 of {chi : chi_j in one common cyclic 3-window}; max over the 7 windows; denominator = non-principal squared mass",
+          "max_nonprincipal_mass_fraction": 0.9947548345870381,
+          "argmax_start_c": 2,
+          "by_start_c": [
+            {
+              "window": [
+                0,
+                1,
+                2
+              ],
+              "nonprincipal_mass_fraction": 0.9394913720549642
+            },
+            {
+              "window": [
+                1,
+                2,
+                3
+              ],
+              "nonprincipal_mass_fraction": 0.9472061286814724
+            },
+            {
+              "window": [
+                2,
+                3,
+                4
+              ],
+              "nonprincipal_mass_fraction": 0.9947548345870381
+            },
+            {
+              "window": [
+                3,
+                4,
+                5
+              ],
+              "nonprincipal_mass_fraction": 0.994754834587038
+            },
+            {
+              "window": [
+                4,
+                5,
+                6
+              ],
+              "nonprincipal_mass_fraction": 0.9472061286814724
+            },
+            {
+              "window": [
+                5,
+                6,
+                0
+              ],
+              "nonprincipal_mass_fraction": 0.939491372054964
+            },
+            {
+              "window": [
+                6,
+                0,
+                1
+              ],
+              "nonprincipal_mass_fraction": 0.9413165750246495
+            }
+          ]
+        },
+        "sensitivity_b1_to_b3_hamming_shells": {
+          "definition": "sum of non-principal squared mass over b in {1,2,3} (three consecutive Hamming-weight shells), not a coordinate slab",
+          "nonprincipal_mass_fraction": 0.916057074211345,
+          "total_mass_fraction": 0.8960539239623081
+        }
+      }
+    },
+    {
+      "name": "M1109_d6",
+      "d": 6,
+      "M": 1109,
+      "n": 117649,
+      "M_root": 3.217278013254208,
+      "M_over_theta_d": 0.8316385745511062,
+      "input": {
+        "relpath": "research/02_discovery_stages/stage12/plan_a1_cont_md/seeds/seed_d6_1109.txt",
+        "sha256": "57cf1b4d244de1117ba5e1c46ac1ced2e839175d3ebd29dd2f623a719681e714",
+        "format": "txt: one whitespace-separated d-tuple per line",
+        "nonempty_lines": 1109,
+        "coordinate_wrap_count": 0
+      },
+      "independence_audit": {
+        "size": 1109,
+        "unique": 1109,
+        "independent": true,
+        "adjacent_pairs": 0,
+        "neighbor_autocorrelation_sum": 1109,
+        "autocorrelation_rounding_max_abs_error": 2.2737367544323206e-13,
+        "autocorrelation_sum_equals_M_squared": true,
+        "autocorrelation_at_zero_equals_M": true
+      },
+      "parseval": {
+        "total_squared_mass": 130472741.0,
+        "expected_n_times_M": 130472741.0,
+        "relative_error": 0.0,
+        "principal_squared_mass": 1229881.0,
+        "nonprincipal_squared_mass": 129242860.0
+      },
+      "principal_mass_fraction": 0.009426344465316322,
+      "nonprincipal_mass_fraction": 0.9905736555346837,
+      "mass_fraction_by_b_total": [
+        0.047750467664962735,
+        0.35003215404094873,
+        0.37668870540917454,
+        0.1672407130123747,
+        0.0425123093427524,
+        0.011758766040095014,
+        0.004016884489691852
+      ],
+      "mass_fraction_by_b_nonprincipal": [
+        0.03868881731864768,
+        0.3533630761177585,
+        0.38027329245481356,
+        0.16883218332926783,
+        0.04291685843371784,
+        0.011870662998551041,
+        0.004055109347243494
+      ],
+      "mass_fraction_by_b_total_sum": 1.0,
+      "mass_fraction_by_b_nonprincipal_sum": 1.0,
+      "nonprincipal_b1_mass_fraction": 0.3533630761177585,
+      "b0_nonprincipal_mass_fraction": 0.03868881731864768,
+      "b0_nonprincipal_mass_fraction_over_total": 0.03832412319964641,
+      "b0_total_mass_fraction": 0.047750467664962735,
+      "b1_to_b3_mass_fraction_nonprincipal": 0.9024685519018399,
+      "b1_to_b3_mass_fraction_total": 0.893961572462498,
+      "top6_nonprincipal_modes": [
+        {
+          "freq": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          "abs_xhat_over_M": 0.6791843032152293,
+          "b": 1,
+          "nonprincipal_mass_fraction": 0.004389669395632039
+        },
+        {
+          "freq": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "abs_xhat_over_M": 0.6791843032152293,
+          "b": 1,
+          "nonprincipal_mass_fraction": 0.004389669395632039
+        },
+        {
+          "freq": [
+            2,
+            5,
+            2,
+            5,
+            2,
+            0
+          ],
+          "abs_xhat_over_M": 0.5325580336812031,
+          "b": 0,
+          "nonprincipal_mass_fraction": 0.00269892249609897
+        },
+        {
+          "freq": [
+            5,
+            2,
+            5,
+            2,
+            5,
+            0
+          ],
+          "abs_xhat_over_M": 0.5325580336812031,
+          "b": 0,
+          "nonprincipal_mass_fraction": 0.00269892249609897
+        },
+        {
+          "freq": [
+            0,
+            3,
+            1,
+            6,
+            6,
+            0
+          ],
+          "abs_xhat_over_M": 0.43686974687221175,
+          "b": 1,
+          "nonprincipal_mass_fraction": 0.0018161866302299563
+        },
+        {
+          "freq": [
+            0,
+            4,
+            6,
+            1,
+            1,
+            0
+          ],
+          "abs_xhat_over_M": 0.43686974687221175,
+          "b": 1,
+          "nonprincipal_mass_fraction": 0.0018161866302299563
+        }
+      ],
+      "top6_all_modes": [
+        {
+          "freq": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "abs_xhat_over_M": 1.0,
+          "b": 0,
+          "total_mass_fraction": 0.009426344465316322
+        },
+        {
+          "freq": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          "abs_xhat_over_M": 0.6791843032152293,
+          "b": 1,
+          "total_mass_fraction": 0.004348290859819954
+        },
+        {
+          "freq": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "abs_xhat_over_M": 0.6791843032152293,
+          "b": 1,
+          "total_mass_fraction": 0.004348290859819954
+        },
+        {
+          "freq": [
+            2,
+            5,
+            2,
+            5,
+            2,
+            0
+          ],
+          "abs_xhat_over_M": 0.5325580336812031,
+          "b": 0,
+          "total_mass_fraction": 0.00267348152296555
+        },
+        {
+          "freq": [
+            5,
+            2,
+            5,
+            2,
+            5,
+            0
+          ],
+          "abs_xhat_over_M": 0.5325580336812031,
+          "b": 0,
+          "total_mass_fraction": 0.00267348152296555
+        },
+        {
+          "freq": [
+            0,
+            3,
+            1,
+            6,
+            6,
+            0
+          ],
+          "abs_xhat_over_M": 0.43686974687221175,
+          "b": 1,
+          "total_mass_fraction": 0.0017990666294401066
+        }
+      ],
+      "top6_distinct_nonprincipal_shells": [
+        {
+          "freq": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          "abs_xhat_over_M": 0.6791843032152293,
+          "b": 1,
+          "multiplicity_within_1e-7": 2
+        },
+        {
+          "freq": [
+            2,
+            5,
+            2,
+            5,
+            2,
+            0
+          ],
+          "abs_xhat_over_M": 0.5325580336812031,
+          "b": 0,
+          "multiplicity_within_1e-7": 2
+        },
+        {
+          "freq": [
+            0,
+            3,
+            1,
+            6,
+            6,
+            0
+          ],
+          "abs_xhat_over_M": 0.43686974687221175,
+          "b": 1,
+          "multiplicity_within_1e-7": 2
+        },
+        {
+          "freq": [
+            1,
+            6,
+            6,
+            0,
+            4,
+            0
+          ],
+          "abs_xhat_over_M": 0.4362525816122382,
+          "b": 1,
+          "multiplicity_within_1e-7": 2
+        },
+        {
+          "freq": [
+            1,
+            1,
+            0,
+            3,
+            1,
+            0
+          ],
+          "abs_xhat_over_M": 0.43549271377772464,
+          "b": 1,
+          "multiplicity_within_1e-7": 2
+        },
+        {
+          "freq": [
+            1,
+            0,
+            3,
+            1,
+            6,
+            0
+          ],
+          "abs_xhat_over_M": 0.4348824260077829,
+          "b": 1,
+          "multiplicity_within_1e-7": 2
+        }
+      ],
+      "max_nonprincipal_abs_xhat_over_M": 0.6791843032152293,
+      "max_nonprincipal_freq": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "l4_additive_energy": {
+        "sum_abs_xhat4_over_M4_float": 4.286540301224855,
+        "sum_abs_xhat4_over_M4_exact_rational": "6483852040617/1512607274161",
+        "exact_numerator": 6483852040617,
+        "exact_denominator": 1512607274161,
+        "float_from_exact_rational": 4.286540301224855,
+        "float_minus_exact": 0.0,
+        "additive_energy_E_add_exact": 55111833,
+        "additive_energy_from_float_fft": 55111833.0
+      },
+      "heavy_b1": {
+        "threshold_abs_xhat_over_M_ge": 0.25,
+        "count": 70,
+        "f7_rank": 6,
+        "full_rank_equals_d": true,
+        "rank_fraction_of_full": "6/6",
+        "modes": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            1,
+            4,
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            1,
+            4,
+            2,
+            2,
+            0
+          ],
+          [
+            0,
+            3,
+            1,
+            6,
+            6,
+            0
+          ],
+          [
+            0,
+            3,
+            1,
+            6,
+            6,
+            1
+          ],
+          [
+            0,
+            3,
+            1,
+            6,
+            6,
+            6
+          ],
+          [
+            0,
+            3,
+            2,
+            6,
+            6,
+            0
+          ],
+          [
+            0,
+            4,
+            5,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            4,
+            6,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            4,
+            6,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            4,
+            6,
+            1,
+            1,
+            6
+          ],
+          [
+            0,
+            6,
+            3,
+            5,
+            5,
+            0
+          ],
+          [
+            0,
+            6,
+            3,
+            6,
+            5,
+            0
+          ],
+          [
+            1,
+            0,
+            3,
+            1,
+            6,
+            0
+          ],
+          [
+            1,
+            0,
+            3,
+            1,
+            6,
+            1
+          ],
+          [
+            1,
+            0,
+            3,
+            1,
+            6,
+            6
+          ],
+          [
+            1,
+            0,
+            3,
+            2,
+            6,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            3,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            3,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            3,
+            1,
+            6
+          ],
+          [
+            1,
+            1,
+            0,
+            3,
+            2,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            6,
+            3,
+            0
+          ],
+          [
+            1,
+            3,
+            5,
+            1,
+            5,
+            0
+          ],
+          [
+            1,
+            4,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            1,
+            4,
+            2,
+            2,
+            0,
+            0
+          ],
+          [
+            1,
+            5,
+            6,
+            4,
+            2,
+            0
+          ],
+          [
+            1,
+            6,
+            6,
+            0,
+            4,
+            0
+          ],
+          [
+            1,
+            6,
+            6,
+            0,
+            4,
+            1
+          ],
+          [
+            1,
+            6,
+            6,
+            0,
+            4,
+            6
+          ],
+          [
+            2,
+            0,
+            6,
+            3,
+            5,
+            0
+          ],
+          [
+            2,
+            0,
+            6,
+            3,
+            6,
+            0
+          ],
+          [
+            2,
+            2,
+            0,
+            6,
+            3,
+            0
+          ],
+          [
+            2,
+            5,
+            2,
+            5,
+            2,
+            3
+          ],
+          [
+            2,
+            5,
+            2,
+            5,
+            2,
+            4
+          ],
+          [
+            2,
+            6,
+            6,
+            0,
+            4,
+            0
+          ],
+          [
+            3,
+            1,
+            6,
+            6,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            6,
+            6,
+            0,
+            1
+          ],
+          [
+            3,
+            1,
+            6,
+            6,
+            0,
+            6
+          ],
+          [
+            3,
+            2,
+            6,
+            6,
+            0,
+            0
+          ],
+          [
+            3,
+            5,
+            5,
+            0,
+            1,
+            0
+          ],
+          [
+            3,
+            6,
+            5,
+            0,
+            1,
+            0
+          ],
+          [
+            4,
+            1,
+            2,
+            0,
+            6,
+            0
+          ],
+          [
+            4,
+            2,
+            2,
+            0,
+            6,
+            0
+          ],
+          [
+            4,
+            5,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            4,
+            6,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            4,
+            6,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            4,
+            6,
+            1,
+            1,
+            0,
+            6
+          ],
+          [
+            5,
+            0,
+            1,
+            4,
+            1,
+            0
+          ],
+          [
+            5,
+            0,
+            1,
+            4,
+            2,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            0,
+            3,
+            0
+          ],
+          [
+            5,
+            2,
+            5,
+            2,
+            5,
+            3
+          ],
+          [
+            5,
+            2,
+            5,
+            2,
+            5,
+            4
+          ],
+          [
+            5,
+            5,
+            0,
+            1,
+            4,
+            0
+          ],
+          [
+            6,
+            0,
+            4,
+            5,
+            1,
+            0
+          ],
+          [
+            6,
+            0,
+            4,
+            6,
+            1,
+            0
+          ],
+          [
+            6,
+            0,
+            4,
+            6,
+            1,
+            1
+          ],
+          [
+            6,
+            0,
+            4,
+            6,
+            1,
+            6
+          ],
+          [
+            6,
+            1,
+            1,
+            0,
+            3,
+            0
+          ],
+          [
+            6,
+            1,
+            1,
+            0,
+            3,
+            1
+          ],
+          [
+            6,
+            1,
+            1,
+            0,
+            3,
+            6
+          ],
+          [
+            6,
+            2,
+            1,
+            3,
+            5,
+            0
+          ],
+          [
+            6,
+            3,
+            5,
+            5,
+            0,
+            0
+          ],
+          [
+            6,
+            3,
+            6,
+            5,
+            0,
+            0
+          ],
+          [
+            6,
+            4,
+            2,
+            6,
+            2,
+            0
+          ],
+          [
+            6,
+            5,
+            0,
+            1,
+            4,
+            0
+          ],
+          [
+            6,
+            6,
+            0,
+            4,
+            5,
+            0
+          ],
+          [
+            6,
+            6,
+            0,
+            4,
+            6,
+            0
+          ],
+          [
+            6,
+            6,
+            0,
+            4,
+            6,
+            1
+          ],
+          [
+            6,
+            6,
+            0,
+            4,
+            6,
+            6
+          ]
+        ]
+      },
+      "three_consecutive_coset_slab": {
+        "definition": "fix one coordinate j to a cyclic window {c,c+1,c+2} mod 7; max over j in 0..d-1 and c in 0..6; denominator = non-principal squared mass",
+        "max_nonprincipal_mass_fraction": 0.47404936703272404,
+        "max_total_mass_fraction": 0.47900715887082473,
+        "argmax_coordinate_j": 5,
+        "argmax_window": [
+          6,
+          0,
+          1
+        ],
+        "per_coordinate_max_nonprincipal_mass_fraction": [
+          0.4337296362714679,
+          0.43372963627146793,
+          0.4337296362714679,
+          0.43372963627146793,
+          0.4337296362714679,
+          0.47404936703272404
+        ],
+        "per_coordinate_best_window": [
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            3,
+            4,
+            5
+          ],
+          [
+            3,
+            4,
+            5
+          ],
+          [
+            6,
+            0,
+            1
+          ]
+        ],
+        "sensitivity_union_over_all_coordinates_same_window": {
+          "definition": "union over j=0..d-1 of {chi : chi_j in one common cyclic 3-window}; max over the 7 windows; denominator = non-principal squared mass",
+          "max_nonprincipal_mass_fraction": 0.9949757992780215,
+          "argmax_start_c": 2,
+          "by_start_c": [
+            {
+              "window": [
+                0,
+                1,
+                2
+              ],
+              "nonprincipal_mass_fraction": 0.9654112173945691
+            },
+            {
+              "window": [
+                1,
+                2,
+                3
+              ],
+              "nonprincipal_mass_fraction": 0.9620497401062551
+            },
+            {
+              "window": [
+                2,
+                3,
+                4
+              ],
+              "nonprincipal_mass_fraction": 0.9949757992780215
+            },
+            {
+              "window": [
+                3,
+                4,
+                5
+              ],
+              "nonprincipal_mass_fraction": 0.9949757992780215
+            },
+            {
+              "window": [
+                4,
+                5,
+                6
+              ],
+              "nonprincipal_mass_fraction": 0.9620497401062551
+            },
+            {
+              "window": [
+                5,
+                6,
+                0
+              ],
+              "nonprincipal_mass_fraction": 0.9654112173945689
+            },
+            {
+              "window": [
+                6,
+                0,
+                1
+              ],
+              "nonprincipal_mass_fraction": 0.969651107927189
+            }
+          ]
+        },
+        "sensitivity_b1_to_b3_hamming_shells": {
+          "definition": "sum of non-principal squared mass over b in {1,2,3} (three consecutive Hamming-weight shells), not a coordinate slab",
+          "nonprincipal_mass_fraction": 0.9024685519018399,
+          "total_mass_fraction": 0.893961572462498
+        }
+      }
+    },
+    {
+      "name": "M3670_d7",
+      "d": 7,
+      "M": 3670,
+      "n": 823543,
+      "M_root": 3.2302639388852024,
+      "M_over_theta_d": 0.8295380727171137,
+      "input": {
+        "relpath": "research/04_specialized_attacks/stage25_theta_c7/primal/d7_seed_3670_chiral.json",
+        "sha256": "6c167dea3c1d0bfebbe01b0074cb7c25dfac0f5344702f63474f36fe9559d806",
+        "format": "json: vertices list, d, size",
+        "json_size_field": 3670,
+        "coordinate_wrap_count": 0
+      },
+      "independence_audit": {
+        "size": 3670,
+        "unique": 3670,
+        "independent": true,
+        "adjacent_pairs": 0,
+        "neighbor_autocorrelation_sum": 3670,
+        "autocorrelation_rounding_max_abs_error": 1.8189894035458565e-12,
+        "autocorrelation_sum_equals_M_squared": true,
+        "autocorrelation_at_zero_equals_M": true
+      },
+      "parseval": {
+        "total_squared_mass": 3022402810.0,
+        "expected_n_times_M": 3022402810.0,
+        "relative_error": 0.0,
+        "principal_squared_mass": 13468900.0,
+        "nonprincipal_squared_mass": 3008933910.0
+      },
+      "principal_mass_fraction": 0.0044563550415703855,
+      "nonprincipal_mass_fraction": 0.9955436449584296,
+      "mass_fraction_by_b_total": [
+        0.021887432830255578,
+        0.1996004055252666,
+        0.45519317089131406,
+        0.23854278871065668,
+        0.06343970451957534,
+        0.013909950186316198,
+        0.007332145773694135,
+        9.440156292132339e-05
+      ],
+      "mass_fraction_by_b_nonprincipal": [
+        0.01750910457513196,
+        0.20049387742674124,
+        0.4572307534646774,
+        0.23961057852025902,
+        0.06372367986159398,
+        0.013972215338582195,
+        0.007364966680089952,
+        9.482413292414244e-05
+      ],
+      "mass_fraction_by_b_total_sum": 0.9999999999999999,
+      "mass_fraction_by_b_nonprincipal_sum": 0.9999999999999999,
+      "nonprincipal_b1_mass_fraction": 0.20049387742674124,
+      "b0_nonprincipal_mass_fraction": 0.01750910457513196,
+      "b0_nonprincipal_mass_fraction_over_total": 0.01743107778868519,
+      "b0_total_mass_fraction": 0.021887432830255578,
+      "b1_to_b3_mass_fraction_nonprincipal": 0.8973352094116777,
+      "b1_to_b3_mass_fraction_total": 0.8933363651272374,
+      "top6_nonprincipal_modes": [
+        {
+          "freq": [
+            3,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "abs_xhat_over_M": 0.7405813207414514,
+          "b": 1,
+          "nonprincipal_mass_fraction": 0.0024550762641974183
+        },
+        {
+          "freq": [
+            4,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "abs_xhat_over_M": 0.7405813207414514,
+          "b": 1,
+          "nonprincipal_mass_fraction": 0.0024550762641974183
+        },
+        {
+          "freq": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            3,
+            6
+          ],
+          "abs_xhat_over_M": 0.6836174448315077,
+          "b": 1,
+          "nonprincipal_mass_fraction": 0.0020919232807058057
+        },
+        {
+          "freq": [
+            0,
+            0,
+            6,
+            0,
+            6,
+            4,
+            1
+          ],
+          "abs_xhat_over_M": 0.6836174448315077,
+          "b": 1,
+          "nonprincipal_mass_fraction": 0.0020919232807058057
+        },
+        {
+          "freq": [
+            0,
+            0,
+            1,
+            3,
+            6,
+            6,
+            0
+          ],
+          "abs_xhat_over_M": 0.665025278335005,
+          "b": 1,
+          "nonprincipal_mass_fraction": 0.001979683607614962
+        },
+        {
+          "freq": [
+            0,
+            0,
+            6,
+            4,
+            1,
+            1,
+            0
+          ],
+          "abs_xhat_over_M": 0.665025278335005,
+          "b": 1,
+          "nonprincipal_mass_fraction": 0.001979683607614962
+        }
+      ],
+      "top6_all_modes": [
+        {
+          "freq": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "abs_xhat_over_M": 1.0,
+          "b": 0,
+          "total_mass_fraction": 0.0044563550415703855
+        },
+        {
+          "freq": [
+            3,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "abs_xhat_over_M": 0.7405813207414514,
+          "b": 1,
+          "total_mass_fraction": 0.0024441355727100223
+        },
+        {
+          "freq": [
+            4,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "abs_xhat_over_M": 0.7405813207414514,
+          "b": 1,
+          "total_mass_fraction": 0.0024441355727100223
+        },
+        {
+          "freq": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            3,
+            6
+          ],
+          "abs_xhat_over_M": 0.6836174448315077,
+          "b": 1,
+          "total_mass_fraction": 0.002082600927847254
+        },
+        {
+          "freq": [
+            0,
+            0,
+            6,
+            0,
+            6,
+            4,
+            1
+          ],
+          "abs_xhat_over_M": 0.6836174448315077,
+          "b": 1,
+          "total_mass_fraction": 0.002082600927847254
+        },
+        {
+          "freq": [
+            0,
+            0,
+            1,
+            3,
+            6,
+            6,
+            0
+          ],
+          "abs_xhat_over_M": 0.665025278335005,
+          "b": 1,
+          "total_mass_fraction": 0.001970861434589453
+        }
+      ],
+      "top6_distinct_nonprincipal_shells": [
+        {
+          "freq": [
+            3,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "abs_xhat_over_M": 0.7405813207414514,
+          "b": 1,
+          "multiplicity_within_1e-7": 2
+        },
+        {
+          "freq": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            3,
+            6
+          ],
+          "abs_xhat_over_M": 0.6836174448315077,
+          "b": 1,
+          "multiplicity_within_1e-7": 2
+        },
+        {
+          "freq": [
+            0,
+            0,
+            1,
+            3,
+            6,
+            6,
+            0
+          ],
+          "abs_xhat_over_M": 0.665025278335005,
+          "b": 1,
+          "multiplicity_within_1e-7": 2
+        },
+        {
+          "freq": [
+            0,
+            0,
+            0,
+            1,
+            3,
+            6,
+            6
+          ],
+          "abs_xhat_over_M": 0.6639392096055811,
+          "b": 1,
+          "multiplicity_within_1e-7": 2
+        },
+        {
+          "freq": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            3
+          ],
+          "abs_xhat_over_M": 0.6626024005298838,
+          "b": 1,
+          "multiplicity_within_1e-7": 2
+        },
+        {
+          "freq": [
+            1,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "abs_xhat_over_M": 0.6590922246218714,
+          "b": 1,
+          "multiplicity_within_1e-7": 2
+        }
+      ],
+      "max_nonprincipal_abs_xhat_over_M": 0.7405813207414514,
+      "max_nonprincipal_freq": [
+        3,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "l4_additive_energy": {
+        "sum_abs_xhat4_over_M4_float": 14.288909234401403,
+        "sum_abs_xhat4_over_M4_exact_rational": "259216913126143/18141126721000",
+        "exact_numerator": 259216913126143,
+        "exact_denominator": 18141126721000,
+        "float_from_exact_rational": 14.288909234401405,
+        "float_minus_exact": -1.7763568394002505e-15,
+        "additive_energy_E_add_exact": 3147582010,
+        "additive_energy_from_float_fft": 3147582009.9999995
+      },
+      "heavy_b1": {
+        "threshold_abs_xhat_over_M_ge": 0.25,
+        "count": 72,
+        "f7_rank": 7,
+        "full_rank_equals_d": true,
+        "rank_fraction_of_full": "7/7",
+        "modes": [
+          [
+            0,
+            0,
+            0,
+            1,
+            3,
+            6,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            3,
+            6,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            6,
+            5,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            6,
+            5,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            4,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            4,
+            1,
+            2
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            1,
+            3,
+            6
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            4,
+            2,
+            5
+          ],
+          [
+            0,
+            0,
+            1,
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            0,
+            1,
+            2,
+            3,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            2,
+            3,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            1,
+            3,
+            6,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            3,
+            6,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            4,
+            2,
+            5,
+            6
+          ],
+          [
+            0,
+            0,
+            1,
+            6,
+            5,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            1,
+            3,
+            6
+          ],
+          [
+            0,
+            0,
+            2,
+            1,
+            1,
+            4,
+            2
+          ],
+          [
+            0,
+            0,
+            2,
+            3,
+            0,
+            1,
+            6
+          ],
+          [
+            0,
+            0,
+            2,
+            3,
+            0,
+            2,
+            6
+          ],
+          [
+            0,
+            0,
+            2,
+            5,
+            6,
+            6,
+            3
+          ],
+          [
+            0,
+            0,
+            2,
+            6,
+            5,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            1,
+            6,
+            5
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            2,
+            6,
+            5
+          ],
+          [
+            0,
+            0,
+            3,
+            5,
+            2,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            3,
+            6,
+            5,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            3,
+            6,
+            6,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            4,
+            0,
+            5,
+            1,
+            2
+          ],
+          [
+            0,
+            0,
+            4,
+            0,
+            6,
+            1,
+            2
+          ],
+          [
+            0,
+            0,
+            4,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            4,
+            1,
+            2,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            4,
+            2,
+            5,
+            6,
+            6
+          ],
+          [
+            0,
+            0,
+            5,
+            0,
+            6,
+            4,
+            1
+          ],
+          [
+            0,
+            0,
+            5,
+            1,
+            2,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            2,
+            1,
+            1,
+            4
+          ],
+          [
+            0,
+            0,
+            5,
+            4,
+            0,
+            5,
+            1
+          ],
+          [
+            0,
+            0,
+            5,
+            4,
+            0,
+            6,
+            1
+          ],
+          [
+            0,
+            0,
+            5,
+            6,
+            6,
+            3,
+            5
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            6,
+            4,
+            1
+          ],
+          [
+            0,
+            0,
+            6,
+            1,
+            2,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            3,
+            5,
+            2,
+            1
+          ],
+          [
+            0,
+            0,
+            6,
+            4,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            4,
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            5,
+            0,
+            6,
+            4
+          ],
+          [
+            0,
+            0,
+            6,
+            5,
+            4,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            6,
+            5,
+            4,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            6,
+            6,
+            0,
+            6,
+            4
+          ],
+          [
+            0,
+            0,
+            6,
+            6,
+            3,
+            5,
+            2
+          ],
+          [
+            1,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            3,
+            2,
+            5,
+            2,
+            5,
+            2
+          ],
+          [
+            1,
+            3,
+            5,
+            2,
+            5,
+            2,
+            5
+          ],
+          [
+            2,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            3,
+            2,
+            5,
+            2,
+            5,
+            2
+          ],
+          [
+            2,
+            3,
+            5,
+            2,
+            5,
+            2,
+            5
+          ],
+          [
+            2,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            6,
+            2,
+            5,
+            2,
+            5,
+            2
+          ],
+          [
+            3,
+            6,
+            5,
+            2,
+            5,
+            2,
+            5
+          ],
+          [
+            4,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            1,
+            2,
+            5,
+            2,
+            5,
+            2
+          ],
+          [
+            4,
+            1,
+            5,
+            2,
+            5,
+            2,
+            5
+          ],
+          [
+            4,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            4,
+            2,
+            5,
+            2,
+            5,
+            2
+          ],
+          [
+            5,
+            4,
+            5,
+            2,
+            5,
+            2,
+            5
+          ],
+          [
+            6,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            6,
+            4,
+            2,
+            5,
+            2,
+            5,
+            2
+          ],
+          [
+            6,
+            4,
+            5,
+            2,
+            5,
+            2,
+            5
+          ]
+        ]
+      },
+      "three_consecutive_coset_slab": {
+        "definition": "fix one coordinate j to a cyclic window {c,c+1,c+2} mod 7; max over j in 0..d-1 and c in 0..6; denominator = non-principal squared mass",
+        "max_nonprincipal_mass_fraction": 0.4737943090810018,
+        "max_total_mass_fraction": 0.4761392684646317,
+        "argmax_coordinate_j": 1,
+        "argmax_window": [
+          6,
+          0,
+          1
+        ],
+        "per_coordinate_max_nonprincipal_mass_fraction": [
+          0.4554717267422233,
+          0.4737943090810018,
+          0.4318427425033707,
+          0.43211332217228676,
+          0.43373680018578303,
+          0.43157216283445465,
+          0.43103100349662254
+        ],
+        "per_coordinate_best_window": [
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            6,
+            0,
+            1
+          ],
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            3,
+            4,
+            5
+          ],
+          [
+            2,
+            3,
+            4
+          ]
+        ],
+        "sensitivity_union_over_all_coordinates_same_window": {
+          "definition": "union over j=0..d-1 of {chi : chi_j in one common cyclic 3-window}; max over the 7 windows; denominator = non-principal squared mass",
+          "max_nonprincipal_mass_fraction": 0.9980980424653251,
+          "argmax_start_c": 2,
+          "by_start_c": [
+            {
+              "window": [
+                0,
+                1,
+                2
+              ],
+              "nonprincipal_mass_fraction": 0.9781499401281567
+            },
+            {
+              "window": [
+                1,
+                2,
+                3
+              ],
+              "nonprincipal_mass_fraction": 0.9739172766259008
+            },
+            {
+              "window": [
+                2,
+                3,
+                4
+              ],
+              "nonprincipal_mass_fraction": 0.9980980424653251
+            },
+            {
+              "window": [
+                3,
+                4,
+                5
+              ],
+              "nonprincipal_mass_fraction": 0.9980980424653251
+            },
+            {
+              "window": [
+                4,
+                5,
+                6
+              ],
+              "nonprincipal_mass_fraction": 0.9739172766259008
+            },
+            {
+              "window": [
+                5,
+                6,
+                0
+              ],
+              "nonprincipal_mass_fraction": 0.9781499401281567
+            },
+            {
+              "window": [
+                6,
+                0,
+                1
+              ],
+              "nonprincipal_mass_fraction": 0.9831248252523317
+            }
+          ]
+        },
+        "sensitivity_b1_to_b3_hamming_shells": {
+          "definition": "sum of non-principal squared mass over b in {1,2,3} (three consecutive Hamming-weight shells), not a coordinate slab",
+          "nonprincipal_mass_fraction": 0.8973352094116777,
+          "total_mass_fraction": 0.8933363651272374
+        }
+      }
+    },
+    {
+      "name": "M3686_d7",
+      "d": 7,
+      "M": 3686,
+      "n": 823543,
+      "M_root": 3.2322720320894334,
+      "M_over_theta_d": 0.8331545874755534,
+      "input": {
+        "relpath": "research/02_discovery_stages/stage12/plan_a1_cont_md/seeds/seed_d7_3686.txt",
+        "sha256": "a03c223141d149a98af5b91ca3cd2061d6bf6688b0fcc9c0dfd68a8175f80c9a",
+        "format": "txt: one whitespace-separated d-tuple per line",
+        "nonempty_lines": 3686,
+        "coordinate_wrap_count": 0
+      },
+      "independence_audit": {
+        "size": 3686,
+        "unique": 3686,
+        "independent": true,
+        "adjacent_pairs": 0,
+        "neighbor_autocorrelation_sum": 3686,
+        "autocorrelation_rounding_max_abs_error": 2.2737367544323206e-12,
+        "autocorrelation_sum_equals_M_squared": true,
+        "autocorrelation_at_zero_equals_M": true
+      },
+      "parseval": {
+        "total_squared_mass": 3035579498.0,
+        "expected_n_times_M": 3035579498.0,
+        "relative_error": 0.0,
+        "principal_squared_mass": 13586596.0,
+        "nonprincipal_squared_mass": 3021992902.0
+      },
+      "principal_mass_fraction": 0.004475783292432818,
+      "nonprincipal_mass_fraction": 0.9955242167075672,
+      "mass_fraction_by_b_total": [
+        0.024844818163692935,
+        0.240782317517753,
+        0.42321453206777127,
+        0.2256902795340652,
+        0.06293645970354046,
+        0.015227601578234776,
+        0.0068134860807612975,
+        0.0004905053541810315
+      ],
+      "mass_fraction_by_b_nonprincipal": [
+        0.02046061213721682,
+        0.2418648521821767,
+        0.4251172648189728,
+        0.226704961814466,
+        0.06321941610992261,
+        0.015296063443434895,
+        0.006844118873667483,
+        0.0004927106201426702
+      ],
+      "mass_fraction_by_b_total_sum": 1.0,
+      "mass_fraction_by_b_nonprincipal_sum": 1.0,
+      "nonprincipal_b1_mass_fraction": 0.2418648521821767,
+      "b0_nonprincipal_mass_fraction": 0.02046061213721682,
+      "b0_nonprincipal_mass_fraction_over_total": 0.020369034871260117,
+      "b0_total_mass_fraction": 0.024844818163692935,
+      "b1_to_b3_mass_fraction_nonprincipal": 0.8936870788156155,
+      "b1_to_b3_mass_fraction_total": 0.8896871291195895,
+      "top6_nonprincipal_modes": [
+        {
+          "freq": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            3
+          ],
+          "abs_xhat_over_M": 0.6924822313683227,
+          "b": 1,
+          "nonprincipal_mass_fraction": 0.002155929177703547
+        },
+        {
+          "freq": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            4
+          ],
+          "abs_xhat_over_M": 0.6924822313683227,
+          "b": 1,
+          "nonprincipal_mass_fraction": 0.002155929177703547
+        },
+        {
+          "freq": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            6
+          ],
+          "abs_xhat_over_M": 0.6751947043223907,
+          "b": 1,
+          "nonprincipal_mass_fraction": 0.0020496290913099144
+        },
+        {
+          "freq": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            1
+          ],
+          "abs_xhat_over_M": 0.6751947043223907,
+          "b": 1,
+          "nonprincipal_mass_fraction": 0.0020496290913099144
+        },
+        {
+          "freq": [
+            2,
+            5,
+            2,
+            5,
+            2,
+            0,
+            0
+          ],
+          "abs_xhat_over_M": 0.532654100489915,
+          "b": 0,
+          "nonprincipal_mass_fraction": 0.0012755802052961719
+        },
+        {
+          "freq": [
+            5,
+            2,
+            5,
+            2,
+            5,
+            0,
+            0
+          ],
+          "abs_xhat_over_M": 0.532654100489915,
+          "b": 0,
+          "nonprincipal_mass_fraction": 0.0012755802052961719
+        }
+      ],
+      "top6_all_modes": [
+        {
+          "freq": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "abs_xhat_over_M": 1.0,
+          "b": 0,
+          "total_mass_fraction": 0.004475783292432818
+        },
+        {
+          "freq": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            3
+          ],
+          "abs_xhat_over_M": 0.6924822313683227,
+          "b": 1,
+          "total_mass_fraction": 0.0021462797059103133
+        },
+        {
+          "freq": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            4
+          ],
+          "abs_xhat_over_M": 0.6924822313683227,
+          "b": 1,
+          "total_mass_fraction": 0.0021462797059103133
+        },
+        {
+          "freq": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            6
+          ],
+          "abs_xhat_over_M": 0.6751947043223907,
+          "b": 1,
+          "total_mass_fraction": 0.0020404553956673453
+        },
+        {
+          "freq": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            1
+          ],
+          "abs_xhat_over_M": 0.6751947043223907,
+          "b": 1,
+          "total_mass_fraction": 0.0020404553956673453
+        },
+        {
+          "freq": [
+            2,
+            5,
+            2,
+            5,
+            2,
+            0,
+            0
+          ],
+          "abs_xhat_over_M": 0.532654100489915,
+          "b": 0,
+          "total_mass_fraction": 0.0012698709847251493
+        }
+      ],
+      "top6_distinct_nonprincipal_shells": [
+        {
+          "freq": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            3
+          ],
+          "abs_xhat_over_M": 0.6924822313683227,
+          "b": 1,
+          "multiplicity_within_1e-7": 2
+        },
+        {
+          "freq": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            6
+          ],
+          "abs_xhat_over_M": 0.6751947043223907,
+          "b": 1,
+          "multiplicity_within_1e-7": 2
+        },
+        {
+          "freq": [
+            2,
+            5,
+            2,
+            5,
+            2,
+            0,
+            0
+          ],
+          "abs_xhat_over_M": 0.532654100489915,
+          "b": 0,
+          "multiplicity_within_1e-7": 2
+        },
+        {
+          "freq": [
+            0,
+            3,
+            1,
+            6,
+            6,
+            0,
+            0
+          ],
+          "abs_xhat_over_M": 0.5267116061365986,
+          "b": 1,
+          "multiplicity_within_1e-7": 2
+        },
+        {
+          "freq": [
+            1,
+            6,
+            6,
+            0,
+            4,
+            0,
+            0
+          ],
+          "abs_xhat_over_M": 0.5267013455366836,
+          "b": 1,
+          "multiplicity_within_1e-7": 2
+        },
+        {
+          "freq": [
+            3,
+            1,
+            6,
+            6,
+            0,
+            0,
+            0
+          ],
+          "abs_xhat_over_M": 0.5258756370430461,
+          "b": 1,
+          "multiplicity_within_1e-7": 2
+        }
+      ],
+      "max_nonprincipal_abs_xhat_over_M": 0.6924822313683227,
+      "max_nonprincipal_freq": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3
+      ],
+      "l4_additive_energy": {
+        "sum_abs_xhat4_over_M4_float": 8.349088025258194,
+        "sum_abs_xhat4_over_M4_exact_rational": "770602418612467/92297795433608",
+        "exact_numerator": 770602418612467,
+        "exact_denominator": 92297795433608,
+        "float_from_exact_rational": 8.349088025258194,
+        "float_minus_exact": 0.0,
+        "additive_energy_E_add_exact": 1871432138,
+        "additive_energy_from_float_fft": 1871432138.0
+      },
+      "heavy_b1": {
+        "threshold_abs_xhat_over_M_ge": 0.25,
+        "count": 70,
+        "f7_rank": 7,
+        "full_rank_equals_d": true,
+        "rank_fraction_of_full": "7/7",
+        "modes": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            6
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            4
+          ],
+          [
+            0,
+            1,
+            4,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            4,
+            2,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            1,
+            6,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            2,
+            6,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            5,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            6,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            3,
+            5,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            3,
+            6,
+            5,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            3,
+            1,
+            6,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            3,
+            2,
+            6,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            3,
+            2,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            6,
+            3,
+            0,
+            0
+          ],
+          [
+            1,
+            3,
+            5,
+            1,
+            5,
+            0,
+            0
+          ],
+          [
+            1,
+            4,
+            1,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            4,
+            2,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            5,
+            6,
+            4,
+            2,
+            0,
+            0
+          ],
+          [
+            1,
+            6,
+            6,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            6,
+            3,
+            5,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            6,
+            3,
+            6,
+            0,
+            0
+          ],
+          [
+            2,
+            1,
+            3,
+            5,
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            2,
+            0,
+            6,
+            3,
+            0,
+            0
+          ],
+          [
+            2,
+            5,
+            2,
+            5,
+            2,
+            1,
+            3
+          ],
+          [
+            2,
+            5,
+            2,
+            5,
+            2,
+            3,
+            5
+          ],
+          [
+            2,
+            5,
+            2,
+            5,
+            2,
+            3,
+            6
+          ],
+          [
+            2,
+            5,
+            2,
+            5,
+            2,
+            4,
+            1
+          ],
+          [
+            2,
+            5,
+            2,
+            5,
+            2,
+            4,
+            2
+          ],
+          [
+            2,
+            5,
+            2,
+            5,
+            2,
+            6,
+            4
+          ],
+          [
+            2,
+            6,
+            2,
+            1,
+            3,
+            0,
+            0
+          ],
+          [
+            2,
+            6,
+            6,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            6,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            2,
+            6,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            5,
+            1,
+            5,
+            6,
+            0,
+            0
+          ],
+          [
+            3,
+            5,
+            5,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            3,
+            6,
+            5,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            4,
+            1,
+            2,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            4,
+            2,
+            2,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            4,
+            2,
+            6,
+            2,
+            1,
+            0,
+            0
+          ],
+          [
+            4,
+            5,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            6,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            1,
+            4,
+            1,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            1,
+            4,
+            2,
+            0,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            5,
+            1,
+            5,
+            6,
+            4,
+            0,
+            0
+          ],
+          [
+            5,
+            2,
+            5,
+            2,
+            5,
+            1,
+            3
+          ],
+          [
+            5,
+            2,
+            5,
+            2,
+            5,
+            3,
+            5
+          ],
+          [
+            5,
+            2,
+            5,
+            2,
+            5,
+            3,
+            6
+          ],
+          [
+            5,
+            2,
+            5,
+            2,
+            5,
+            4,
+            1
+          ],
+          [
+            5,
+            2,
+            5,
+            2,
+            5,
+            4,
+            2
+          ],
+          [
+            5,
+            2,
+            5,
+            2,
+            5,
+            6,
+            4
+          ],
+          [
+            5,
+            5,
+            0,
+            1,
+            4,
+            0,
+            0
+          ],
+          [
+            5,
+            6,
+            4,
+            2,
+            6,
+            0,
+            0
+          ],
+          [
+            6,
+            0,
+            4,
+            5,
+            1,
+            0,
+            0
+          ],
+          [
+            6,
+            0,
+            4,
+            6,
+            1,
+            0,
+            0
+          ],
+          [
+            6,
+            1,
+            1,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            6,
+            2,
+            1,
+            3,
+            5,
+            0,
+            0
+          ],
+          [
+            6,
+            3,
+            5,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            6,
+            3,
+            6,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            6,
+            4,
+            2,
+            6,
+            2,
+            0,
+            0
+          ],
+          [
+            6,
+            5,
+            0,
+            1,
+            4,
+            0,
+            0
+          ],
+          [
+            6,
+            6,
+            0,
+            4,
+            5,
+            0,
+            0
+          ],
+          [
+            6,
+            6,
+            0,
+            4,
+            6,
+            0,
+            0
+          ]
+        ]
+      },
+      "three_consecutive_coset_slab": {
+        "definition": "fix one coordinate j to a cyclic window {c,c+1,c+2} mod 7; max over j in 0..d-1 and c in 0..6; denominator = non-principal squared mass",
+        "max_nonprincipal_mass_fraction": 0.45923088675594603,
+        "max_total_mass_fraction": 0.46165125211806746,
+        "argmax_coordinate_j": 5,
+        "argmax_window": [
+          6,
+          0,
+          1
+        ],
+        "per_coordinate_max_nonprincipal_mass_fraction": [
+          0.4315758870583318,
+          0.4315758870583317,
+          0.4316028280991469,
+          0.4315758870583318,
+          0.43160282809914696,
+          0.45923088675594603,
+          0.4450579823058357
+        ],
+        "per_coordinate_best_window": [
+          [
+            3,
+            4,
+            5
+          ],
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            3,
+            4,
+            5
+          ],
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            6,
+            0,
+            1
+          ],
+          [
+            6,
+            0,
+            1
+          ]
+        ],
+        "sensitivity_union_over_all_coordinates_same_window": {
+          "definition": "union over j=0..d-1 of {chi : chi_j in one common cyclic 3-window}; max over the 7 windows; denominator = non-principal squared mass",
+          "max_nonprincipal_mass_fraction": 0.9975900227433872,
+          "argmax_start_c": 2,
+          "by_start_c": [
+            {
+              "window": [
+                0,
+                1,
+                2
+              ],
+              "nonprincipal_mass_fraction": 0.9784972789100436
+            },
+            {
+              "window": [
+                1,
+                2,
+                3
+              ],
+              "nonprincipal_mass_fraction": 0.9759789549696428
+            },
+            {
+              "window": [
+                2,
+                3,
+                4
+              ],
+              "nonprincipal_mass_fraction": 0.9975900227433872
+            },
+            {
+              "window": [
+                3,
+                4,
+                5
+              ],
+              "nonprincipal_mass_fraction": 0.9975900227433872
+            },
+            {
+              "window": [
+                4,
+                5,
+                6
+              ],
+              "nonprincipal_mass_fraction": 0.9759789549696428
+            },
+            {
+              "window": [
+                5,
+                6,
+                0
+              ],
+              "nonprincipal_mass_fraction": 0.9784972789100436
+            },
+            {
+              "window": [
+                6,
+                0,
+                1
+              ],
+              "nonprincipal_mass_fraction": 0.9839000078223573
+            }
+          ]
+        },
+        "sensitivity_b1_to_b3_hamming_shells": {
+          "definition": "sum of non-principal squared mass over b in {1,2,3} (three consecutive Hamming-weight shells), not a coordinate slab",
+          "nonprincipal_mass_fraction": 0.8936870788156155,
+          "total_mass_fraction": 0.8896871291195895
+        }
+      }
+    }
+  ],
+  "map_claim_comparison": {
+    "b1_nonprincipal_63p4_at_d4_dropping_to_24p2_at_d7": {
+      "claimed_d4_percent": 63.4,
+      "computed_d4_M108_percent": 63.42400396538367,
+      "claimed_d7_percent": 24.2,
+      "computed_d7_M3686_percent": 24.186485218217673,
+      "computed_d7_M3670_percent": 20.049387742674124,
+      "note": "24.2% matches M3686_d7; M3670_d7 is 20.05%"
+    },
+    "max_abs_xhat_over_M_approx_0p65_to_0p71": {
+      "computed": {
+        "M108_d4": 0.6846130347527161,
+        "M367_d5": 0.6740633834483571,
+        "M1109_d6": 0.6791843032152293,
+        "M3670_d7": 0.7405813207414514,
+        "M3686_d7": 0.6924822313683227
+      },
+      "note": "d=4,5,6 and M3686_d7 lie in 0.65..0.71; M3670_d7 is 0.74058"
+    },
+    "full_f7_rank_d_over_d_of_heavy_b1_modes": {
+      "computed_rank_over_d": {
+        "M108_d4": "4/4",
+        "M367_d5": "5/5",
+        "M1109_d6": "6/6",
+        "M3670_d7": "7/7",
+        "M3686_d7": "7/7"
+      },
+      "all_full_rank": true,
+      "heavy_b1_counts": {
+        "M108_d4": 34,
+        "M367_d5": 52,
+        "M1109_d6": 70,
+        "M3670_d7": 72,
+        "M3686_d7": 70
+      }
+    },
+    "88_to_93_percent_mass_in_3_consecutive_cosets": {
+      "primary_definition_single_coordinate_slab_max_nonprincipal_percent": {
+        "M108_d4": 46.17117274179291,
+        "M367_d5": 44.00663969837784,
+        "M1109_d6": 47.404936703272405,
+        "M3670_d7": 47.379430908100176,
+        "M3686_d7": 45.923088675594606
+      },
+      "primary_definition_does_not_reproduce_88_to_93_percent": true,
+      "alternative_union_over_all_coordinates_same_window_percent": {
+        "M108_d4": 98.96294811871698,
+        "M367_d5": 99.4754834587038,
+        "M1109_d6": 99.49757992780215,
+        "M3670_d7": 99.80980424653251,
+        "M3686_d7": 99.75900227433871
+      },
+      "alternative_b1_to_b3_hamming_shells_nonprincipal_percent": {
+        "M108_d4": 92.77754225391325,
+        "M367_d5": 91.6057074211345,
+        "M1109_d6": 90.246855190184,
+        "M3670_d7": 89.73352094116777,
+        "M3686_d7": 89.36870788156155
+      },
+      "alternative_b1_to_b3_hamming_shells_total_percent": {
+        "M108_d4": 88.60429170688175,
+        "M367_d5": 89.60539239623081,
+        "M1109_d6": 89.3961572462498,
+        "M3670_d7": 89.33363651272373,
+        "M3686_d7": 88.96871291195895
+      },
+      "note": "A single-coordinate 3-consecutive-coset slab carries only 44.0-47.4% of non-principal mass. The 88-93% figure is matched numerically by b=1..3 Hamming shells (89.4-92.8% non-principal; 88.6-89.6% of total), and the union of one common window over all coordinates gives 90.7-97.9%. The original exp111 definition is not present in the repository, so the exact intended slab is unresolved; all candidate readings are reported.",
+      "argmax": {
+        "M108_d4": {
+          "coordinate": 2,
+          "window": [
+            3,
+            4,
+            5
+          ]
+        },
+        "M367_d5": {
+          "coordinate": 0,
+          "window": [
+            3,
+            4,
+            5
+          ]
+        },
+        "M1109_d6": {
+          "coordinate": 5,
+          "window": [
+            6,
+            0,
+            1
+          ]
+        },
+        "M3670_d7": {
+          "coordinate": 1,
+          "window": [
+            6,
+            0,
+            1
+          ]
+        },
+        "M3686_d7": {
+          "coordinate": 5,
+          "window": [
+            6,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    "additive_energy_L4_claim_context": {
+      "computed_L4_over_M4": {
+        "M108_d4": 4.411663730075399,
+        "M367_d5": 6.183431007024936,
+        "M1109_d6": 4.286540301224855,
+        "M3670_d7": 14.288909234401403,
+        "M3686_d7": 8.349088025258194
+      },
+      "map_text_says_Eadd_grows_to_13p69x_random_at_d7": "M3670_d7 L4 = 14.2889, M3686_d7 L4 = 8.3491; neither equals 13.69 exactly. Recorded here as a finite diagnostic only."
+    }
+  },
+  "canonical_stats_crosscheck": {
+    "available": true,
+    "path": "runs/round1/pod3_globald/canonical_stats.json (read-only)",
+    "max_abs_diff_over_all_numeric_fields": 0.0,
+    "per_record": [
+      {
+        "name": "M108_d4",
+        "present_in_canonical_stats": true,
+        "abs_diffs": {
+          "principal_mass_fraction": 0.0,
+          "nonprincipal_mass_fraction": 0.0,
+          "max_nonprincipal_abs_xhat_over_M": 0.0,
+          "b1_mass_fraction_total": 0.0,
+          "b1_mass_fraction_nonprincipal": 0.0,
+          "b0_nonprincipal_mass_fraction": 0.0,
+          "l4_energy_over_M4": 0.0,
+          "heavy_b1_count": 0.0,
+          "heavy_b1_f7_rank": 0.0
+        },
+        "integer_fields_match": true
+      },
+      {
+        "name": "M367_d5",
+        "present_in_canonical_stats": true,
+        "abs_diffs": {
+          "principal_mass_fraction": 0.0,
+          "nonprincipal_mass_fraction": 0.0,
+          "max_nonprincipal_abs_xhat_over_M": 0.0,
+          "b1_mass_fraction_total": 0.0,
+          "b1_mass_fraction_nonprincipal": 0.0,
+          "b0_nonprincipal_mass_fraction": 0.0,
+          "l4_energy_over_M4": 0.0,
+          "heavy_b1_count": 0.0,
+          "heavy_b1_f7_rank": 0.0
+        },
+        "integer_fields_match": true
+      },
+      {
+        "name": "M1109_d6",
+        "present_in_canonical_stats": true,
+        "abs_diffs": {
+          "principal_mass_fraction": 0.0,
+          "nonprincipal_mass_fraction": 0.0,
+          "max_nonprincipal_abs_xhat_over_M": 0.0,
+          "b1_mass_fraction_total": 0.0,
+          "b1_mass_fraction_nonprincipal": 0.0,
+          "b0_nonprincipal_mass_fraction": 0.0,
+          "l4_energy_over_M4": 0.0,
+          "heavy_b1_count": 0.0,
+          "heavy_b1_f7_rank": 0.0
+        },
+        "integer_fields_match": true
+      },
+      {
+        "name": "M3670_d7",
+        "present_in_canonical_stats": true,
+        "abs_diffs": {
+          "principal_mass_fraction": 0.0,
+          "nonprincipal_mass_fraction": 0.0,
+          "max_nonprincipal_abs_xhat_over_M": 0.0,
+          "b1_mass_fraction_total": 0.0,
+          "b1_mass_fraction_nonprincipal": 0.0,
+          "b0_nonprincipal_mass_fraction": 0.0,
+          "l4_energy_over_M4": 0.0,
+          "heavy_b1_count": 0.0,
+          "heavy_b1_f7_rank": 0.0
+        },
+        "integer_fields_match": true
+      },
+      {
+        "name": "M3686_d7",
+        "present_in_canonical_stats": true,
+        "abs_diffs": {
+          "principal_mass_fraction": 0.0,
+          "nonprincipal_mass_fraction": 0.0,
+          "max_nonprincipal_abs_xhat_over_M": 0.0,
+          "b1_mass_fraction_total": 0.0,
+          "b1_mass_fraction_nonprincipal": 0.0,
+          "b0_nonprincipal_mass_fraction": 0.0,
+          "l4_energy_over_M4": 0.0,
+          "heavy_b1_count": 0.0,
+          "heavy_b1_f7_rank": 0.0
+        },
+        "integer_fields_match": true
+      }
+    ]
+  }
+}

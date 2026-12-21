@@ -1,0 +1,17 @@
+{
+  "agent": "p6-w15",
+  "pod": "pod6_redteam",
+  "subteam": "redteam",
+  "claim": "A deterministic text-normalisation and bucket-washing detector (bucket_wash.py) scores candidate manifests plus optional README/evaluate.py text against all 28 buckets and 5 auto-rejected closed families using Jaccard/containment overlap, a synonym-concept map and weighted keyword phrases, and flags BUCKET_WASHING_SUSPECTED, invalid/duplicate closest_buckets, BOILERPLATE why_not text, and DIRECT_CLOSED_FAMILY_INSTANTIATION in evaluator source. Selftests pass 57/57 checks over 8 synthetic cases and 6/6 direct-family unit tests (output.json).",
+  "status": "numerical",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": ["script.py", "bucket_wash.py"],
+  "outputs": ["output.json"],
+  "files": ["README.md", "bucket_wash.py", "script.py", "output.json", "submission.json"],
+  "falsifier": "Run `CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 python3 -B -W error script.py` from the repository root; any failing selftest check (currently 0/57 failed, 8/8 cases, 6/6 family unit tests) falsifies the claim. The individual rules are falsified by a manifest with a weakly supported declared bucket (<0.30) and an undeclared bucket >=0.50 with gap >=0.25 that is not flagged BUCKET_WASHING_SUSPECTED, an invalid/duplicate closest_buckets entry not flagged, a generic/restated why_not not flagged BOILERPLATE, or an evaluate.py whose non-comment code directly instantiates a closed family without a DIRECT_CLOSED_FAMILY_INSTANTIATION flag.",
+  "closed_bucket_check": {
+    "closest_buckets": [],
+    "why_not_closed": "Not a mathematical candidate: this is a red-team screening tool. It proposes no Theta(C7) mechanism or bound; it characterises declared-vs-actual bucket similarity for the 28 closed buckets and 5 auto-rejected families."
+  }
+}

@@ -1,0 +1,525 @@
+{
+  "worker": "p5-w07",
+  "assignment": "Inventory verifier engines, complement/Cayley modules and Stage 20/21/21C2 record modules; write and compile Mathlib-only RecordArithmetic.lean.",
+  "schema_notes": "declaration_counts counts every declaration parsed at line start including private/protected/noncomputable/@[attr] declarations; public_total/private_total partition that total; grep_E_total is the literal `grep -cE '^(theorem|lemma|def|structure|abbrev)'` line-start count requested in ORCHESTRATION.md (it misses modifier-prefixed declarations, so it is recorded only for cross-checking). Line counts are exact as of this inventory.",
+  "modules": [
+    {
+      "module": "ShannonC7.TrieVerifier",
+      "path": "ShannonC7/TrieVerifier.lean",
+      "lines": 832,
+      "declaration_counts": {
+        "theorem": 54,
+        "lemma": 0,
+        "def": 16,
+        "structure": 0,
+        "abbrev": 0,
+        "inductive": 1,
+        "instance": 0,
+        "total": 71,
+        "public_total": 52,
+        "private_total": 19,
+        "grep_E_total": 36
+      },
+      "key_definitions": [
+        {"name": "ShannonC7.Trie7", "kind": "inductive", "signature": "inductive Trie7 : ℕ → Type | empty {d} | leaf : Trie7 0 | node {d} (c0 c1 c2 c3 c4 c5 c6 : Trie7 d) : Trie7 (d+1)", "summary": "Explicit 7-child radix trie representing finite subsets of StrongPowV (ZMod 7) d; .empty short-circuits first."},
+        {"name": "ShannonC7.Trie7.child", "kind": "def", "signature": "child : Trie7 (d+1) → ZMod 7 → Trie7 d", "summary": "Selects one of the seven children by ZMod 7 residue."},
+        {"name": "ShannonC7.Trie7.mem", "kind": "def", "signature": "mem : Trie7 d → StrongPowV (ZMod 7) d → Prop", "summary": "Structural membership proposition for a point in the trie."},
+        {"name": "ShannonC7.Trie7.memBool", "kind": "def", "signature": "memBool : Trie7 d → StrongPowV (ZMod 7) d → Bool", "summary": "Computable Boolean membership checker; reflected by memBool_eq_true_iff."},
+        {"name": "ShannonC7.Trie7.toFinset", "kind": "def", "signature": "toFinset (t : Trie7 d) : Finset (StrongPowV (ZMod 7) d) := Finset.univ.filter (fun x => t.memBool x = true)", "summary": "Converts a trie into its finite vertex set."},
+        {"name": "ShannonC7.Trie7.card", "kind": "def", "signature": "card : Trie7 d → ℕ", "summary": "Structural node/leaf count, equal to toFinset.card by toFinset_card."},
+        {"name": "ShannonC7.Trie7.disjoint", "kind": "def", "signature": "disjoint : Trie7 d → Trie7 d → Bool", "summary": "Checks cross-trie non-closeness (no equal or adjacent pair) in strongPow C7 d; sound via disjoint_sound."},
+        {"name": "ShannonC7.Trie7.isIndep", "kind": "def", "signature": "isIndep : Trie7 d → Bool", "summary": "Structural independence checker in strongPow C7 d: recursively independent children and cyclic cross-child disjointness."},
+        {"name": "ShannonC7.Trie7.isSubset", "kind": "def", "signature": "isSubset : Trie7 d → Trie7 d → Bool", "summary": "Structural subset checker (sound via toFinset_subset_of_isSubset)."},
+        {"name": "ShannonC7.Trie7.closeBool", "kind": "def", "signature": "closeBool : StrongPowV (ZMod 7) d → StrongPowV (ZMod 7) d → Bool", "summary": "Computable closed-neighborhood predicate x = y ∨ Adj x y in strongPow C7 d."},
+        {"name": "ShannonC7.Trie7.inClosedNbr", "kind": "def", "signature": "inClosedNbr : Trie7 d → StrongPowV (ZMod 7) d → Bool", "summary": "Membership of a point in the closed neighborhood of the trie set."},
+        {"name": "ShannonC7.Trie7.closedNbrCount", "kind": "def", "signature": "closedNbrCount : Trie7 d → StrongPowV (ZMod 7) d → ℕ", "summary": "Exact count of trie vertices in the closed neighborhood of a point; used for private-transversal uniqueness checks."},
+        {"name": "ShannonC7.Trie7.allWords", "kind": "def", "signature": "allWords : (StrongPowV (ZMod 7) d → Bool) → Trie7 d → Bool", "summary": "Universal predicate check over every vertex in a trie; sound via allWords_sound."},
+        {"name": "ShannonC7.Trie7.countIf", "kind": "def", "signature": "countIf : (StrongPowV (ZMod 7) d → Bool) → Trie7 d → ℕ", "summary": "Filtered counting over trie vertices; exact via countIf_eq."},
+        {"name": "ShannonC7.Trie7.disjointCommonNbr", "kind": "def", "signature": "disjointCommonNbr (p0 p1 x : Trie7 d) : Bool := x.allWords (fun w => !(p0.inClosedNbr w && p1.inClosedNbr w))", "summary": "Checks that no vertex of auxiliary trie x lies in both N[P0] and N[P1]."},
+        {"name": "ShannonC7.Trie7.countOutside", "kind": "def", "signature": "countOutside (p0 p1 x : Trie7 d) : ℕ := x.countIf (fun w => !p0.inClosedNbr w && !p1.inClosedNbr w)", "summary": "Counts auxiliary vertices outside N[P0] ∪ N[P1] (the ValidTuple/AuxCode interior O)."}
+      ],
+      "key_theorems": [
+        {"name": "ShannonC7.Trie7.memBool_eq_true_iff", "kind": "theorem", "statement": "t.memBool x = true ↔ t.mem x", "summary": "Boolean membership reflection."},
+        {"name": "ShannonC7.Trie7.toFinset_card", "kind": "theorem", "statement": "t.toFinset.card = t.card", "summary": "Exact cardinality reflection."},
+        {"name": "ShannonC7.Trie7.disjoint_sound", "kind": "theorem", "statement": "disjoint t₁ t₂ = true → ∀ x ∈ t₁, ∀ y ∈ t₂, ¬(x = y ∨ (strongPow C7 d).Adj x y)", "summary": "Soundness of cross-trie separation."},
+        {"name": "ShannonC7.Trie7.to_indepSet_of_isIndep", "kind": "theorem", "statement": "t.isIndep = true → (strongPow C7 d).IsIndepSet (t.toFinset : Set _)", "summary": "Soundness of the structural independence checker."},
+        {"name": "ShannonC7.Trie7.card_le_indepNum", "kind": "theorem", "statement": "t.isIndep = true → t.card ≤ (strongPow C7 d).indepNum", "summary": "Extracts an alpha lower bound from a checked trie in the computational C7 power."},
+        {"name": "ShannonC7.Trie7.card_le_cycleGraph7_indepNum", "kind": "theorem", "statement": "t.isIndep = true → t.card ≤ (strongPowPi (SimpleGraph.cycleGraph 7) d).indepNum", "summary": "Same lower bound on the textbook Mathlib cycleGraph 7 power."},
+        {"name": "ShannonC7.Trie7.toFinset_subset_of_isSubset", "kind": "theorem", "statement": "isSubset t₁ t₂ = true → t₁.toFinset ⊆ t₂.toFinset", "summary": "Subset-checker soundness."},
+        {"name": "ShannonC7.Trie7.closedNbrCount_eq", "kind": "theorem", "statement": "closedNbrCount t w = (t.toFinset.filter (fun x => closeBool x w)).card", "summary": "Exact closed-neighborhood count reflection."},
+        {"name": "ShannonC7.Trie7.closedNbr_inter_eq_singleton", "kind": "theorem", "statement": "closedNbrCount t w = 1 → t.memBool s = true → (s = w ∨ Adj s w) → ∀ x ∈ t.toFinset, (x = w ∨ Adj x w) ↔ x = s", "summary": "Unique private neighbor in N[w] ∩ t; used for PortCore privacy."},
+        {"name": "ShannonC7.Trie7.allWords_sound", "kind": "theorem", "statement": "t.allWords p = true → ∀ x ∈ t.toFinset, p x = true", "summary": "Universal predicate-checker soundness."},
+        {"name": "ShannonC7.Trie7.countIf_eq", "kind": "theorem", "statement": "t.countIf p = (t.toFinset.filter (fun x => p x = true)).card", "summary": "Filtered count exactness."},
+        {"name": "ShannonC7.Trie7.disjointCommonNbr_sound", "kind": "theorem", "statement": "disjointCommonNbr p0 p1 x = true → ∀ w ∈ x.toFinset, ¬(p0.inClosedNbr w = true ∧ p1.inClosedNbr w = true)", "summary": "Soundness of N[P0] ∩ N[P1] avoidance."},
+        {"name": "ShannonC7.Trie7.countOutside_eq", "kind": "theorem", "statement": "countOutside p0 p1 x = (x.toFinset.filter (fun w => ¬ p0.inClosedNbr w = true ∧ ¬ p1.inClosedNbr w = true)).card", "summary": "Exact count of the auxiliary core O outside both closed neighborhoods."}
+      ],
+      "reusable_for": [
+        "Pure-kernel certificate checker for any explicit C7^d independent set or valid-tuple gadget without native_decide.",
+        "Basis of ValidTuple.ofTrie7, PortCore.ofTrie7, AuxCode.ofTrie7, HeteroGadget.ofTrie7 and LayeredTuple.ofTrie7.",
+        "Compact 7-ary trie data format for large record witnesses (used by Stage 21C2 g15/g5_19 families).",
+        "Closed-neighborhood counting primitives for private-transversal and separation-system checks."
+      ],
+      "notes": "19 private declarations are internal ZMod-7 case/summation helpers. No sorry/native_decide/partial. The name Trie7 is a Lean inductive in namespace ShannonC7. Runtime feasibility relies on explicit 7-child constructors and `.empty` short-circuit; very large literals may need set_option maxRecDepth/maxHeartbeats (as done in Stage20Records/Stage21Records/Stage21C2Records)."
+    },
+    {
+      "module": "ShannonC7.ValidTuple",
+      "path": "ShannonC7/ValidTuple.lean",
+      "lines": 2289,
+      "declaration_counts": {
+        "theorem": 122,
+        "lemma": 0,
+        "def": 46,
+        "structure": 2,
+        "abbrev": 1,
+        "inductive": 1,
+        "instance": 0,
+        "total": 172,
+        "public_total": 157,
+        "private_total": 15,
+        "grep_E_total": 133
+      },
+      "key_definitions": [
+        {"name": "ShannonC7.Profile", "kind": "structure", "signature": "structure Profile where a b c d : ℕ; hba : b ≤ a; hdc : d ≤ c", "summary": "Four-integer profile (a,b,c,d)=(|I|,|S|,|X|,|O|) with structural invariants."},
+        {"name": "ShannonC7.Profile.star", "kind": "def", "signature": "Profile.star p q : Profile with a := (p.a-p.b)*(q.a-q.b)+p.c*q.b+p.b*q.c; b := p.d*q.b+p.b*q.d; c := p.c*q.c; d := p.d*q.d+(p.c-p.d)*(q.c-q.d)", "summary": "Exact profile multiplication law for ValidTuple.star."},
+        {"name": "ShannonC7.ValidTuple", "kind": "structure", "signature": "structure ValidTuple (G : SimpleGraph V) where I S : Finset V; f0 f1 : V → V; X : Finset V; indep_I; sub_S : S ⊆ I; self_mem; priv0; priv1; indep_P0; indep_P1; indep_X; disj_nbr", "summary": "Buys–Polak–Zuiddam / Gao valid tuple (I,S,f0,f1,X) on a finite graph G."},
+        {"name": "ShannonC7.ValidTuple.profile", "kind": "def", "signature": "profile τ : Profile := (I.card, S.card, X.card, O.card)", "summary": "Profile of a valid tuple; O is X outside N[P0] ∪ N[P1]."},
+        {"name": "ShannonC7.ValidTuple.congr", "kind": "def", "signature": "congr (e : G ≃g H) (τ : ValidTuple G) : ValidTuple H", "summary": "Constructive graph-isomorphism transport of a valid tuple, with congr_profile."},
+        {"name": "ShannonC7.ValidTuple.star", "kind": "def", "signature": "star (τ₁ : ValidTuple G₁) (τ₂ : ValidTuple G₂) : ValidTuple (G₁ ⊠ G₂)", "summary": "Constructive valid-tuple product on strong graph products."},
+        {"name": "ShannonC7.SplitTree", "kind": "inductive", "signature": "inductive SplitTree : ℕ → Type | leaf : SplitTree 1 | sq {k} (t : SplitTree k) : SplitTree (k+k) | node {k₁ k₂} (left : SplitTree k₁) (right : SplitTree k₂) : SplitTree (k₁+k₂)", "summary": "Sharing/squaring tree for iterated valid-tuple evaluation at growing powers."},
+        {"name": "ShannonC7.SplitTree.evalProfile", "kind": "def", "signature": "evalProfile (p : Profile) : SplitTree k → Profile", "summary": "Profile arithmetic along a split tree."},
+        {"name": "ShannonC7.ValidTuple.evalTree", "kind": "def", "signature": "evalTree τ t : ValidTuple (strongPow G (m*k))", "summary": "Evaluates a base valid tuple along a SplitTree to a high-power valid tuple."},
+        {"name": "ShannonC7.ValidTuple.ofTrie7", "kind": "def", "signature": "ofTrie7 (tI tP0 tP1 tX : Trie7 d) (ports : List (PortEntry d)) (hI hP0 hP1 hX : isIndep = true) (hnodup) (hports) (hcardP0) ... : ValidTuple (strongPow C7 d)", "summary": "Pure-kernel constructor from four Trie7 sets plus a port list, reusing TrieVerifier checkers."},
+        {"name": "ShannonC7.gaoBaseProfile", "kind": "def", "signature": "gaoBaseProfile : Profile := ⟨367, 8, 367, 321⟩", "summary": "Gao 5D base profile variant."},
+        {"name": "ShannonC7.bpzBaseProfile", "kind": "def", "signature": "bpzBaseProfile : Profile := ⟨367, 8, 367, 322⟩", "summary": "BPZ 5D base profile (d=5, a=367, b=8, c=367, d=322)."},
+        {"name": "ShannonC7.d323BaseProfile", "kind": "def", "signature": "d323BaseProfile : Profile := ⟨367, 8, 367, 323⟩", "summary": "Improved 5D base profile with O-cardinality 323."},
+        {"name": "ShannonC7.baseTuple5D", "kind": "def", "signature": "baseTuple5D : ValidTuple (strongPow C7 5)", "summary": "Concrete 5D 367-vertex valid tuple assembled from polakSchrijver367Trie and port lists."},
+        {"name": "ShannonC7.baseX", "kind": "def", "signature": "baseX : Finset (StrongPowV (ZMod 7) 5)", "summary": "Auxiliary set X of the 5D base tuple, checked by baseX_isIndep and base_countOutside."}
+      ],
+      "key_theorems": [
+        {"name": "ShannonC7.ValidTuple.star_profile", "kind": "theorem", "statement": "(τ₁.star τ₂).profile = τ₁.profile.star τ₂.profile", "summary": "Exact product law for four-parameter profiles."},
+        {"name": "ShannonC7.ValidTuple.card_le_indepNum", "kind": "theorem", "statement": "τ.profile.a ≤ G.indepNum", "summary": "Main independent set of a valid tuple gives an independence-number lower bound."},
+        {"name": "ShannonC7.ValidTuple.le_shannonCapacity", "kind": "theorem", "statement": "0 < m → τ : ValidTuple (strongPow G m) → (τ.profile.a : ℝ)^(1/m) ≤ shannonCapacity G", "summary": "Shannon capacity lower-bound bridge."},
+        {"name": "ShannonC7.ValidTuple.evalTree_profile", "kind": "theorem", "statement": "(τ.evalTree t).profile = t.evalProfile τ.profile", "summary": "Profile arithmetic along split trees."},
+        {"name": "ShannonC7.ValidTuple.le_shannonCapacity_cycleGraph7_of_evalTree", "kind": "theorem", "statement": "0 < m → 0 < den → τ : ValidTuple (strongPow C7 m) → t : SplitTree k → num^(m*k) ≤ den^(m*k) * (t.evalProfile τ.profile).a → num/den ≤ shannonCapacity (SimpleGraph.cycleGraph 7)", "summary": "Rational capacity lower-bound endpoint from an evaluated SplitTree."},
+        {"name": "ShannonC7.ValidTuple.ofTrie7_profile_eq", "kind": "theorem", "statement": "(ValidTuple.ofTrie7 ...).profile has a=tI.card, b=ports.length, c=tX.card, d=tX.countOutside tP0 tP1", "summary": "Profile computation theorem for the Trie7 constructor."},
+        {"name": "ShannonC7.alpha_c7_pow10_ge_134753", "kind": "theorem", "statement": "134753 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 10).indepNum", "summary": "Certified d=10 primal lower bound from the baseTuple5D split-tree construction."},
+        {"name": "ShannonC7.c7_lower_itty", "kind": "theorem", "statement": "3258020737293 / 1000000000000 ≤ shannonCapacity (SimpleGraph.cycleGraph 7)", "summary": "Itty-style capacity lower bound from ValidTuple."},
+        {"name": "ShannonC7.c7_lower_bpz_v1", "kind": "theorem", "statement": "3258805369885 / 1000000000000 ≤ shannonCapacity (SimpleGraph.cycleGraph 7)", "summary": "BPZ v1 capacity lower bound."},
+        {"name": "ShannonC7.c7_lower_gao", "kind": "theorem", "statement": "3258789153908 / 1000000000000 ≤ shannonCapacity (SimpleGraph.cycleGraph 7)", "summary": "Gao-variant capacity lower bound."},
+        {"name": "ShannonC7.c7_lower_bpz_v1_15", "kind": "theorem", "statement": "3258805369885465 / 1000000000000000 ≤ shannonCapacity (SimpleGraph.cycleGraph 7)", "summary": "Refined 15-digit BPZ v1 capacity lower bound."}
+      ],
+      "reusable_for": [
+        "General constructive valid-tuple product engine on arbitrary finite simple graphs, reusable by any future candidate proof reducing to a finite valid tuple.",
+        "Profile star algebra and split-tree exponentiation to turn a base gadget into arbitrary-power rational capacity bounds.",
+        "Pure-kernel Trie7-based ValidTuple constructor (no native_decide) and concrete 5D 367-vertex base gadget.",
+        "Graph-isomorphism transport and Shannon capacity bridge lemmas for C7."
+      ],
+      "notes": "15 private declarations are auxiliary base-slice independence/disjointness checks. Importing chain: Fekete, SmallPowers. ValidTuple.star is the homogeneous ancestor of the HeteroLayered multi-role engines. Data format for ofTrie7: `PortEntry d` is the abbrev `StrongPowV (ZMod 7) d × StrongPowV (ZMod 7) d × StrongPowV (ZMod 7) d`; ports is a list of (s,p0,p1) triples verified by validPortsBool. Heavy compile cost lives in numeric decimals and Trie7 literals."
+    },
+    {
+      "module": "ShannonC7.HeteroLayered",
+      "path": "ShannonC7/HeteroLayered.lean",
+      "lines": 3212,
+      "declaration_counts": {
+        "theorem": 117,
+        "lemma": 0,
+        "def": 66,
+        "structure": 7,
+        "abbrev": 0,
+        "inductive": 2,
+        "instance": 0,
+        "total": 192,
+        "public_total": 182,
+        "private_total": 10,
+        "grep_E_total": 154
+      },
+      "key_definitions": [
+        {"name": "ShannonC7.PortCore", "kind": "structure", "signature": "structure PortCore (G : SimpleGraph V) where I S : Finset V; f0 f1 : V → V; indep_I; S_sub_I; priv0; priv1; indep_P0; indep_P1", "summary": "Main code (I,S,f0,f1) decoupled from auxiliary sets."},
+        {"name": "ShannonC7.AuxCode", "kind": "structure", "signature": "structure AuxCode (core : PortCore G) where X : Finset V; indep_X; disj_nbr : ∀ x ∈ X, ¬(core.inP0Nbr x ∧ core.inP1Nbr x)", "summary": "Auxiliary independent set X avoiding simultaneous closed neighborhoods of P0 and P1."},
+        {"name": "ShannonC7.AsymProfile", "kind": "structure", "signature": "structure AsymProfile where a b c d h v : ℕ; hba : b ≤ a; hdhv : d+h+v=c", "summary": "Six-parameter asymmetric profile (a,b,c,d,h,v) tracking H/V slices of O; terminalSize = d+h+v."},
+        {"name": "ShannonC7.HeteroGadget", "kind": "structure", "signature": "structure HeteroGadget (G : SimpleGraph V) where core : PortCore G; aux : AuxCode core", "summary": "Pair consisting of a PortCore and an AuxCode; has asymProfile, terminalSize, prod and Trie7 constructors."},
+        {"name": "ShannonC7.HeteroGadget.asymProfile", "kind": "def", "signature": "HeteroGadget.asymProfile (g : HeteroGadget G) : AsymProfile", "summary": "Extracts the six-parameter profile (a,b,c,d,h,v) from a gadget."},
+        {"name": "ShannonC7.HeteroTree", "kind": "inductive", "signature": "inductive HeteroTree (n : ℕ) | leaf (idx : Fin n) | flip (t) | prod (left right)", "summary": "Expression tree over a finite list of base gadgets with flip and strong-product nodes."},
+        {"name": "ShannonC7.HeteroOp", "kind": "inductive", "signature": "inductive HeteroOp (n : ℕ) | base (idx : Fin n) | flip (i : ℕ) | prod (i j : ℕ) | prodAligned (i j : ℕ)", "summary": "Linearized operation list evaluated over a registered table of realized gadgets (DAG sharing)."},
+        {"name": "ShannonC7.HeteroDAG", "kind": "namespace", "signature": "namespace HeteroDAG; Realizable G (d, p) : Prop; eval bases ops : Option (ℕ × AsymProfile)", "summary": "O(L) shared-DAG evaluator over HeteroOp lists with Realizable correctness predicate."},
+        {"name": "ShannonC7.PortSystem", "kind": "structure", "signature": "structure PortSystem (G : SimpleGraph V) (ι : Type*) where I S X : Finset V; port : ι → V → V; indep_I; S_sub_I; priv; ...", "summary": "Generalized multi-port system with arbitrary finite port-state space ι and permutation φ; closes under Profile.star via prod."},
+        {"name": "ShannonC7.LayeredProfile", "kind": "structure", "signature": "structure LayeredProfile where outer : AsymProfile; bX e dY hY vY pY : ℕ; hbXd : bX ≤ outer.d; hYsum : dY+hY+vY=e", "summary": "Profile of a two-level layered gadget with interior auxiliary upgrading (X×X)."},
+        {"name": "ShannonC7.LayeredTuple", "kind": "structure", "signature": "structure LayeredTuple (G : SimpleGraph V) where outer : HeteroGadget G; intCore : PortCore G; intCore_I : intCore.I = outer.aux.X; intCore_P0_outside; intCore_P1_outside; intAux : AuxCode intCore; intAux_outer", "summary": "Outer heterogeneous gadget plus an interior PortCore/AuxCode strictly outside N[P0]∪N[P1]; supports layeredProd and multi-layer closure."},
+        {"name": "ShannonC7.baseHetero5D", "kind": "def", "signature": "baseHetero5D : HeteroGadget (strongPow C7 5) := baseTuple5D.toHeteroGadget", "summary": "Concrete 5D base heterogeneous gadget with asymProfile (367,8,367,322,19,26)."},
+        {"name": "ShannonC7.PortCore.ofTrie7", "kind": "def", "signature": "PortCore.ofTrie7 (tI tP0 tP1 : Trie7 d) (ports : List (StrongPowV (ZMod 7) d × _ × _)) ... : PortCore (strongPow C7 d)", "summary": "Trie7-backed PortCore constructor; checks port triples, privacy and uniqueness via Trie7 primitives."},
+        {"name": "ShannonC7.AuxCode.ofTrie7", "kind": "def", "signature": "AuxCode.ofTrie7 (hcard0) (hcard1) (tX : Trie7 d) (hX) (hdisj) : AuxCode (PortCore.ofTrie7 ...)", "summary": "Trie7-backed AuxCode constructor with disjointCommonNbr check."},
+        {"name": "ShannonC7.HeteroGadget.ofTrie7_asymProfile", "kind": "theorem", "signature": "HeteroGadget.ofTrie7_asymProfile ... : (HeteroGadget.ofTrie7 ...).asymProfile = {a=tI.card, b=ports.length, c=tX.card, d=tX.countOutside ..., h=..., v=...}", "summary": "Profile theorem for the full Trie7 hetero gadget constructor."},
+        {"name": "ShannonC7.LayeredTuple.ofTrie7_layeredProfile", "kind": "theorem", "signature": "LayeredTuple.ofTrie7_layeredProfile ... : (LayeredTuple.ofTrie7 ...).layeredProfile = ...", "summary": "Profile theorem for the Trie7 layered (interior-pair) constructor."}
+      ],
+      "key_theorems": [
+        {"name": "ShannonC7.AsymProfile.prodAligned_eq", "kind": "theorem", "statement": "Componentwise formulas for prodAligned: a=(p.a-p.b)(q.a-q.b)+p.b q.c+p.c q.b; b=p.b q.d+p.d q.b; c=p.c q.c; d=p.d q.d+(p.h+p.v)(q.h+q.v); h=p.h q.d+p.d q.h; v=p.v q.d+p.d q.v", "summary": "Exact six-parameter product law for aligned strong products."},
+        {"name": "ShannonC7.HeteroGadget.prod_asymProfile", "kind": "theorem", "statement": "(g₁.prod g₂).asymProfile = g₁.asymProfile.prod g₂.asymProfile", "summary": "Asymmetric profile multiplicativity for heterogeneous gadgets."},
+        {"name": "ShannonC7.HeteroGadget.terminal_card_le_indepNum", "kind": "theorem", "statement": "(core₁.I.card-core₁.S.card)*(core₂.I.card-core₂.S.card) + core₁.S.card*aux₂.X.card + aux₁.X.card*core₂.S.card ≤ (G ⊠ H).indepNum", "summary": "Two-sided terminal substitution lower bound on the strong product."},
+        {"name": "ShannonC7.HeteroGadget.oneSidedTerminal_card_le_indepNum", "kind": "theorem", "statement": "One-sided terminal variant with arbitrary independent X₁ avoiding N[P1] and X₂ independent in H gives the same product bound.", "summary": "One-sided terminal substitution gadget bound."},
+        {"name": "ShannonC7.HeteroGadget.evalGadget_asymProfile", "kind": "theorem", "statement": "(evalGadget bases t).asymProfile = evalProfile (fun i => (bases i).asymProfile) t", "summary": "Profile evaluation over HeteroTree."},
+        {"name": "ShannonC7.HeteroDAG.eval_le_indepNum", "kind": "theorem", "statement": "Realizable G (bases i) → eval bases ops = some (d, prof) → prof.a ≤ (strongPow G d).indepNum", "summary": "Soundness of the O(L) heterogeneous DAG evaluator."},
+        {"name": "ShannonC7.HeteroDAG.eval_terminal_le_indepNum", "kind": "theorem", "statement": "Two evaluated DAG results (d₁,p₁),(d₂,p₂) satisfy p₁.terminalSize p₂ ≤ (strongPow G (d₁+d₂)).indepNum", "summary": "Terminal-substitution closure for DAG-evaluated profiles."},
+        {"name": "ShannonC7.PortSystem.prod_profile", "kind": "theorem", "statement": "Derangement φ : ι ≃ ι → (prod φ hφ ps1 ps2).profile = ps1.profile.star ps2.profile", "summary": "Multi-port product law."},
+        {"name": "ShannonC7.LayeredTuple.upgradeProd_asymProfile", "kind": "theorem", "statement": "(L1.upgradeProd L2).asymProfile = L1.layeredProfile.upgradeProd L2.layeredProfile", "summary": "Exact six-parameter law for layered interior-pair auxiliary upgrading."},
+        {"name": "ShannonC7.LayeredTuple.prod_profile_bounds", "kind": "theorem", "statement": "Layered product bounds: outer profile upgrades; bX = bX1*pY2 + pY1*bX2; e1*e2 - hY1*hY2 - vY1*vY2 ≤ e; dY1*dY2 ≤ dY; ...", "summary": "Recursive multi-layer closure profile inequalities."},
+        {"name": "ShannonC7.baseHetero5D_asymProfile", "kind": "theorem", "statement": "baseHetero5D.asymProfile = ⟨367, 8, 367, 322, 19, 26⟩", "summary": "Certified concrete 5D base heterogeneous profile."}
+      ],
+      "reusable_for": [
+        "Candidate reductions needing multi-role or multi-port valid-tuple boosting rather than homogeneous ValidTuple.star.",
+        "Interior-pair auxiliary upgrading and multi-layer substitution engines on strongPowPi C7.",
+        "Trie7-backed PortCore/AuxCode/HeteroGadget/LayeredTuple constructors with zero native_decide.",
+        "O(L) shared-DAG evaluators for large expression portfolios (HeteroTree/HeteroOp/HeteroDAG).",
+        "One-sided/two-sided terminal substitution bounds and explicit port/aux cardinality arithmetic."
+      ],
+      "notes": "7 structures, 2 inductives; 10 private helper theorems cover Realizable/eval soundness and layered slice arithmetic. baseHetero5D imports ValidTuple and inherits its 5D witness. Base gadget asym profile (367,8,367,322,19,26) is the standard heterogeneous seed."
+    },
+    {
+      "module": "ShannonC7.LayeredSubstLower",
+      "path": "ShannonC7/LayeredSubstLower.lean",
+      "lines": 1079,
+      "declaration_counts": {
+        "theorem": 37,
+        "lemma": 0,
+        "def": 38,
+        "structure": 4,
+        "abbrev": 0,
+        "inductive": 1,
+        "instance": 0,
+        "total": 80,
+        "public_total": 80,
+        "private_total": 0,
+        "grep_E_total": 79
+      },
+      "key_definitions": [
+        {"name": "ShannonC7.Sep", "kind": "def", "signature": "Sep G P Q := ∀ x ∈ P, ∀ y ∈ Q, ¬(x = y ∨ G.Adj x y)", "summary": "Vertex-finset separation relation; algebraic closure lemmas Sep.symm/disjoint/mono/union."},
+        {"name": "ShannonC7.Realisation", "kind": "structure", "signature": "structure Realisation (A) [Fintype A] (sep : A → A → Bool) (G : SimpleGraph V) where P : A → Finset V; hindep : ∀ a, IsIndepSet (P a); hsep : ∀ a b, sep a b = true → Sep G (P a) (P b)", "summary": "Realisation of a finite Boolean separation system by independent vertex finsets."},
+        {"name": "ShannonC7.Realisation.w", "kind": "def", "signature": "Realisation.w R a := (R.P a).card", "summary": "Weight vector (letter-set cardinalities) of a realisation."},
+        {"name": "ShannonC7.Subst", "kind": "structure", "signature": "structure Subst (A) [Fintype A] (sep : A → A → Bool) (q : ℕ) where T : A → Finset (Fin q → A); hin; hcross", "summary": "A substitution system mapping each letter to a q-ary code of letters pairwise/cross separated."},
+        {"name": "ShannonC7.Code", "kind": "structure", "signature": "structure Code (A) [Fintype A] (sep : A → A → Bool) (r : ℕ) where C : Finset (Fin r → A); hsep", "summary": "A finite r-ary code over a separation alphabet."},
+        {"name": "ShannonC7.Letter", "kind": "inductive", "signature": "inductive Letter | B | N | A | D | O | H | V", "summary": "Seven-letter alphabet of the separation system (bulk B, new/neutral N, three auxiliary types A,D,O, and H,V port copies)."},
+        {"name": "ShannonC7.Letter.sep", "kind": "def", "signature": "Letter.sep : Letter → Letter → Bool", "summary": "Computable Boolean separation table on the 7 letters (diagonal is false)."},
+        {"name": "ShannonC7.Letter.sigma", "kind": "def", "signature": "Letter.sigma : Letter ≃ Letter", "summary": "Order-2 letter involution swapping A↔D and H↔V, fixing B,N,O; certified sep-preserving by sigma_sep."},
+        {"name": "ShannonC7.T2aList / S2a / T3bList / S3b / C4aList / K4a", "kind": "def", "signature": "T2aList : Letter → List (Fin 2 → Letter); S2a := Subst.ofLists T2aList T2a_ok; T3bList; S3b; C4aList; K4a := Code.ofList C4aList C4a_ok", "summary": "Concrete verified substitution tables (orders 2 and 3) and a 4-ary code table for the letter system; checked by rfl Boolean validators."},
+        {"name": "ShannonC7.multiWordSet", "kind": "def", "signature": "multiWordSet e R x : Finset ((i : Fin q) → Fin (e i) → V)", "summary": "Product of letter realisations over a tuple of exponents and a word x."},
+        {"name": "ShannonC7.multiSubstSet", "kind": "def", "signature": "multiSubstSet e R S a : Finset ((i : Fin q) → Fin (e i) → V)", "summary": "Union of multiWordSet over substitution code T a."},
+        {"name": "ShannonC7.multiCodeSet", "kind": "def", "signature": "multiCodeSet e R K : Finset ((i : Fin r) → Fin (e i) → V)", "summary": "Union of multiWordSet over code C of K, yielding high-dimensional independent sets."},
+        {"name": "ShannonC7.HetLeftInput", "kind": "structure", "signature": "structure HetLeftInput (R_L : Realisation Letter Letter.sep G_L) where J0_N J0_D J0_A JH_out JH_in JV_out JV_in : Finset V_L; independence/separation fields", "summary": "Left-side input data for Tandon's heterogeneous product, packaging refined slices of letter N/A/D/H/V."},
+        {"name": "ShannonC7.Realisation.hetGao", "kind": "def", "signature": "Realisation.hetGao R_L R_R inp : Realisation Letter Letter.sep (strongPowPi G (dL+dR))", "summary": "Tandon heterogeneous product realisation on strongPowPi, with explicit weight formulas w_hetGao and slice invariance hetGao_P_O_eq."}
+      ],
+      "key_theorems": [
+        {"name": "ShannonC7.card_multiWordSet", "kind": "theorem", "statement": "card (multiWordSet e R x) = ∏ i, (R i).w (x i)", "summary": "Product weight of a word realisation."},
+        {"name": "ShannonC7.isIndepSet_multiWordSet", "kind": "theorem", "statement": "multiWordSet e R x is independent in strongPowPi G (∑ e i)", "summary": "Separation system produces independent word sets."},
+        {"name": "ShannonC7.sep_multiWordSet", "kind": "theorem", "statement": "sep a b = true → Sep (strongPowPi G (∑ e i)) (multiWordSet e R (x with a)) (multiWordSet e R (x with b))", "summary": "Cross-word separation propagation."},
+        {"name": "ShannonC7.card_multiSubstSet", "kind": "theorem", "statement": "card (multiSubstSet e R S a) = ∑ x ∈ S.T a, ∏ i, (R i).w (x i)", "summary": "Substitution-set cardinality weight formula."},
+        {"name": "ShannonC7.w_multiSubst", "kind": "theorem", "statement": "(R.multiSubst S).w a = ∑ x ∈ S.T a, ∏ i, (R i).w (x i)", "summary": "Weight vector after substitution."},
+        {"name": "ShannonC7.le_indepNum_multiCode", "kind": "theorem", "statement": "∑ x ∈ K.C, ∏ i, (R i).w (x i) ≤ (strongPowPi G (∑ e i)).indepNum", "summary": "Master code-set independence-number lower bound."},
+        {"name": "ShannonC7.T2a_ok / T3b_ok / C4a_ok", "kind": "theorem", "statement": "substListOK T2aList = true; substListOK T3bList = true; codeListOK C4aList = true", "summary": "Refl-checked Boolean validation of the three concrete tables."},
+        {"name": "ShannonC7.w_hetGao", "kind": "theorem", "statement": "Weight formulas for hetGao: B weight = B_L B_R + H_L D_R + V_L A_R + D_L V_R + A_L H_R; N weight = |J0_N| N_R + |JH_out| D_R + |JV_out| A_R; etc.", "summary": "Exact heterogeneous-product weight recursion for C7ᶜ capacity lifting."},
+        {"name": "ShannonC7.hetGao_P_O_eq", "kind": "theorem", "statement": "(hetGao R_L R_R inp₁).P .O = ...inp₂ .P .O and same for H,V slices", "summary": "O/H/V slices of hetGao are independent of left-input choice, enabling re-use across lifts."}
+      ],
+      "reusable_for": [
+        "Any candidate lower-bound construction expressible as a separation-system realisation / substitution / code over the 7-letter alphabet.",
+        "Verified explicit substitution tables S2a, S3b and code K4a for high-power C7ᶜ records (Stage20Records uses them to reach d=6144).",
+        "Generic multi-word/multi-substitution/multi-code weight and independence theorem stack over strongPowPi G.",
+        "Tandon heterogeneous product (hetGao) with weight formulas and slice invariants; reusable for any C7 or C7ᶜ lift."
+      ],
+      "notes": "All 80 declarations public; no private helpers. `Realisation.sigma` gives a letter-permutation symmetry; T2a/T3b/C4a tables are raw List data validated by rfl (compiled kernel reduction). The `MultiSubst` section uses `variable` sections; namespace is ShannonC7 (plus namespace Letter, section BPZTables)."
+    },
+    {
+      "module": "ShannonC7.ComplementLower",
+      "path": "ShannonC7/ComplementLower.lean",
+      "lines": 468,
+      "declaration_counts": {
+        "theorem": 31,
+        "lemma": 0,
+        "def": 31,
+        "structure": 0,
+        "abbrev": 0,
+        "inductive": 0,
+        "instance": 0,
+        "total": 62,
+        "public_total": 12,
+        "private_total": 50,
+        "grep_E_total": 12
+      },
+      "key_definitions": [
+        {"name": "ShannonC7.c7_compl_lower_num", "kind": "def", "signature": "c7_compl_lower_num : ℕ := 2036699207167477", "summary": "Numerator of the pure-kernel C7ᶜ Shannon-capacity lower bound."},
+        {"name": "ShannonC7.c7_compl_lower_den", "kind": "def", "signature": "c7_compl_lower_den : ℕ := 1000000000000000", "summary": "Denominator 10^15 of the same lower bound."},
+        {"name": "ShannonC7.complFrontierCard", "kind": "def", "signature": "complFrontierCard : ℕ := 17773182766527676262000236813691736098131128", "summary": "Exact cardinality of the d=140 PartGadget frontier independent set."},
+        {"name": "ShannonC7.c7AdjBool / c7ComplCloseBool / pairwiseBool / allPairsBool", "kind": "def", "signature": "c7AdjBool a b := let d := (a.val+7-b.val)%7; d==1 || d==6; c7ComplCloseBool structural; pairwiseBool/allPairsBool list checkers", "summary": "Private computable closeness checker for C7ᶜ and list-pairwise all-pairs validators."},
+        {"name": "ShannonC7.complSingletonPortCore / complSingletonPartGadget", "kind": "def", "signature": "PortCore/PartGadget constructors from explicit lists lI lO lH lV and anchor points s₀ q₀ with Boolean pairwise checks", "summary": "Constructive valid gadget builders from raw word lists, reused for the 5D base and seven substitution nodes."},
+        {"name": "ShannonC7.complNode0 ... complNode7", "kind": "def", "signature": "complNode0 ... complNode7 : PartGadget (strongPow C7ᶜ d_i) with profiles complProf0 ... complProf7", "summary": "Chain of seven PartGadget lift nodes from d=5 to d=140; node profile verification theorems complNodei_profile."}
+      ],
+      "key_theorems": [
+        {"name": "ShannonC7.alpha_c7_compl_pow5_ge_35", "kind": "theorem", "statement": "35 ≤ (strongPowPi (SimpleGraph.cycleGraph 7)ᶜ 5).indepNum", "summary": "Direct d=5 complement witness lower bound."},
+        {"name": "ShannonC7.c7_compl_lower_35", "kind": "theorem", "statement": "(35 : ℝ)^(1/5 : ℝ) ≤ shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ", "summary": "Shannon capacity lower bound from the 35-word witness."},
+        {"name": "ShannonC7.complFrontierCard_eq", "kind": "theorem", "statement": "complProf7.a = complFrontierCard", "summary": "Exact count of the frontier independent set."},
+        {"name": "ShannonC7.complFrontierCard_le_indepNum", "kind": "theorem", "statement": "complFrontierCard ≤ (strongPowPi (SimpleGraph.cycleGraph 7)ᶜ 140).indepNum", "summary": "Frontier independent set certified in C7ᶜ^140."},
+        {"name": "ShannonC7.compl_frontier_pow_le", "kind": "theorem", "statement": "c7_compl_lower_num^140 ≤ c7_compl_lower_den^140 * complFrontierCard", "summary": "Exact integer power certificate for the rational d=140 lower bound."},
+        {"name": "ShannonC7.c7_compl_lower_frontier", "kind": "theorem", "statement": "(2036699207167477 : ℝ)/(10^15 : ℝ) ≤ shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ", "summary": "Baseline certified rational complement capacity lower bound."},
+        {"name": "ShannonC7.c7_compl_lower_gt_bh", "kind": "theorem", "statement": "(17 : ℝ)^(1/4 : ℝ) < shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ", "summary": "Strictly beats the Bohman–Holzman 17^(1/4) benchmark."},
+        {"name": "ShannonC7.c7_compl_lower_gt_35", "kind": "theorem", "statement": "(35 : ℝ)^(1/5 : ℝ) < shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ", "summary": "Strictly beats the d=5 witness root 35^(1/5)."}
+      ],
+      "reusable_for": [
+        "Template for turning an explicit list of words + Boolean pairwise checker into a PortCore/PartGadget with a rational capacity lower bound.",
+        "Exact power-inequality bridge `num^d ≤ den^d * cardinality` for rational lower bounds.",
+        "C7ᶜ closeness checker and all-pairs list checkers.",
+        "Baseline C7ᶜ lower-bound constants (compare against Stage20Records' improved record)."
+      ],
+      "notes": "50 private declarations hold the closeness checker, explicit 5D base lists, the seven PartGadget nodes and their reflection proofs. Data format: raw `List (StrongPowV (ZMod 7) d)` with `pairwiseBool (fun u v => !c7ComplCloseBool u v)`. Imports FrontierLower and PortfolioLower (not in this inventory); the profile/lift framework comes from those modules."
+    },
+    {
+      "module": "ShannonC7.ContinuousTorusAndCatalytic",
+      "path": "ShannonC7/ContinuousTorusAndCatalytic.lean",
+      "lines": 855,
+      "declaration_counts": {
+        "theorem": 16,
+        "lemma": 17,
+        "def": 21,
+        "structure": 0,
+        "abbrev": 1,
+        "inductive": 0,
+        "instance": 1,
+        "total": 56,
+        "public_total": 28,
+        "private_total": 28,
+        "grep_E_total": 24
+      },
+      "key_definitions": [
+        {"name": "ShannonC7.finCyclicDist", "kind": "def", "signature": "finCyclicDist a b := min (a-b).val (b-a).val", "summary": "Cyclic L1 distance on Fin n."},
+        {"name": "ShannonC7.circ7m", "kind": "def", "signature": "circ7m m : SimpleGraph (Fin (7*m)); Adj u v := u ≠ v ∧ finCyclicDist u v ≤ 2*m - 1", "summary": "Rational-grid circulant graph on 7m vertices with resolution m; conflicts within cyclic distance 2m-1."},
+        {"name": "ShannonC7.cycle7EmbedCirc7m", "kind": "def", "signature": "cycle7EmbedCirc7m m : cycleGraph 7 ↪g circ7m m via k ↦ k*m", "summary": "Induced embedding of C7 into the rational-grid circulant."},
+        {"name": "ShannonC7.c7ProdFinEquivFin / c7ProdTop_adj_imp_circ7m", "kind": "def", "signature": "bijection C7^d vertices with blocks; C7 ⊠ top_m →g circ7m m", "summary": "Spanning-subgraph / co-homomorphism graph relation used for Lovász upper transfer."},
+        {"name": "ShannonC7.torus7Dist", "kind": "def", "signature": "torus7Dist a b := min |a-b| (7 - |a-b|)", "summary": "Periodic circular distance on the real 7-torus."},
+        {"name": "ShannonC7.InTorus7Cube / Torus7Conflict / Torus7Packing", "kind": "def", "signature": "InTorus7Cube x := ∀ i, 0 ≤ x i ∧ x i < 7; Torus7Conflict x y := ∀ i, torus7Dist (x i) (y i) < 2; Torus7Packing S := S ⊆ cube and pairwise non-conflicting", "summary": "Continuous real-torus packing formulation."},
+        {"name": "ShannonC7.LovaszCert.ofSpanningSubgraph", "kind": "def", "signature": "LovaszCert.ofSpanningSubgraph (spanning subgraph embedding) : LovaszCert", "summary": "Constructs a Lovász upper-bound certificate from a spanning-subgraph inclusion."},
+        {"name": "ShannonC7.c7ComplLovaszCert", "kind": "def", "signature": "c7ComplLovaszCert : LovaszCert for C7ᶜ", "summary": "Lovász certificate for the complement graph used to close the catalytic product."}
+      ],
+      "key_theorems": [
+        {"name": "ShannonC7.circ7m_adj", "kind": "theorem", "statement": "(circ7m m).Adj u v ↔ u ≠ v ∧ finCyclicDist u v ≤ 2*m - 1", "summary": "Adjacency characterization of the grid circulant."},
+        {"name": "ShannonC7.circ7m_pow_indepNum_eq", "kind": "theorem", "statement": "0 < m → (strongPowPi (circ7m m) d).indepNum = (strongPowPi (SimpleGraph.cycleGraph 7) d).indepNum", "summary": "All-dimensional exact independence-number equivalence between circ7m m and C7."},
+        {"name": "ShannonC7.circ7m_shannonCapacity_eq", "kind": "theorem", "statement": "0 < m → shannonCapacity (circ7m m) = shannonCapacity (SimpleGraph.cycleGraph 7)", "summary": "Rational-grid circulants have the same Shannon capacity as C7."},
+        {"name": "ShannonC7.circ7m_lovasz_upper", "kind": "theorem", "statement": "0 < m → shannonCapacity (circ7m m) ≤ lovaszThetaC7", "summary": "Transfers the Lovász theta upper bound to every rational grid."},
+        {"name": "ShannonC7.continuous_torus7_packing_le_indepNum", "kind": "theorem", "statement": "Torus7Packing S → S.card ≤ (strongPowPi (SimpleGraph.cycleGraph 7) d).indepNum", "summary": "Any finite real 7-torus packing with conflict radius <2 injects into the discrete C7^d bound."},
+        {"name": "ShannonC7.continuous_torus7_exact_equivalence", "kind": "theorem", "statement": "(∃ S, Torus7Packing S ∧ S.card = indepNum) ∧ (∀ S, Torus7Packing S → S.card ≤ indepNum)", "summary": "Exact equivalence between continuous real 7-torus packing and α(C7^d)."},
+        {"name": "ShannonC7.c7_prod_compl_shannonCapacity_eq_seven", "kind": "theorem", "statement": "shannonCapacity (SimpleGraph.cycleGraph 7 ⊠ (SimpleGraph.cycleGraph 7)ᶜ) = 7", "summary": "Exact catalytic capacity Θ(C7 ⊠ C7ᶜ)=7."},
+        {"name": "ShannonC7.alpha_c7_prod_compl_sq_eq_fourteen", "kind": "theorem", "statement": "(cycleGraph 7 ⊠ (cycleGraph 7ᶜ ⊠ cycleGraph 7ᶜ)).indepNum = 14", "summary": "Exact independence number 14 for the double-complement product."},
+        {"name": "ShannonC7.alpha_c7_prod_c9_ge_thirteen", "kind": "theorem", "statement": "13 ≤ (SimpleGraph.cycleGraph 7 ⊠ SimpleGraph.cycleGraph 9).indepNum", "summary": "Certified product lower bound 13 for C7 ⊠ C9."},
+        {"name": "ShannonC7.alpha_c7_pow3_prod_c5_ge_seventythree", "kind": "theorem", "statement": "73 ≤ ((strongPowPi (SimpleGraph.cycleGraph 7) 3) ⊠ SimpleGraph.cycleGraph 5).indepNum", "summary": "Certified 73-vertex product witness (superseded by Stage20Records' 74)."}
+      ],
+      "reusable_for": [
+        "Continuous real-torus formulation of Θ(C7) and rational-grid discretization (optional analytic rewriting of candidate problems).",
+        "Lovász certificate construction via spanning subgraphs and exact catalytic capacity results.",
+        "Product witness checker pattern for C7^3 ⊠ C5 (Boolean adjacency + no-close check over raw word lists).",
+        "Exact small-product bounds (14, 13, 73) usable in certificate normalization."
+      ],
+      "notes": "17 private lemmas internalize cyclic-distance arithmetic; 1 private abbrev VertC7Pow3C5; 4 private theorems check the 73-word witness. Imports ComplementDuality. Caveat: `circ7m` uses m ≥ 1 (`0 < m` hypotheses); statement `circ7m_adj` itself is unconditional. Base C5 product bound 73 is beaten by Stage20Records' 74."
+    },
+    {
+      "module": "ShannonC7.LinearPrimeCayley",
+      "path": "ShannonC7/LinearPrimeCayley.lean",
+      "lines": 1161,
+      "declaration_counts": {
+        "theorem": 61,
+        "lemma": 0,
+        "def": 14,
+        "structure": 0,
+        "abbrev": 0,
+        "inductive": 0,
+        "instance": 1,
+        "total": 76,
+        "public_total": 66,
+        "private_total": 10,
+        "grep_E_total": 63
+      },
+      "key_definitions": [
+        {"name": "ShannonC7.primeCayleyGraph", "kind": "def", "signature": "primeCayleyGraph p S : SimpleGraph (ZMod p); Adj u v := u ≠ v ∧ (u-v ∈ S ∨ v-u ∈ S)", "summary": "Symmetric Cayley graph on ZMod p generated by S."},
+        {"name": "ShannonC7.cayleyNonEdges", "kind": "def", "signature": "cayleyNonEdges p S : Finset (ZMod p) := {a ≠ 0 | ¬ Adj 0 a}", "summary": "Nonzero non-edge difference set S̄ = N̄, of size deg(Gᶜ) for symmetric S."},
+        {"name": "ShannonC7.primeCycleGraph / primeCycleComplGraph", "kind": "def", "signature": "primeCycleGraph p := primeCayleyGraph p {1,-1}; primeCycleComplGraph p := primeCayleyGraph p ((univ.erase 0) \\ {1,-1})", "summary": "Prime cycle and prime cycle-complement Cayley graphs."},
+        {"name": "ShannonC7.primeCayley7_compl_eq_c7Compl / primeCayley5IsoCycleGraph5", "kind": "def", "signature": "canonical isomorphisms to (cycleGraph 7)ᶜ, cycleGraph 5 and cycleGraph p", "summary": "Identifications between Cayley and Mathlib cycle graphs."},
+        {"name": "ShannonC7.IsLinearIndepSet", "kind": "def", "signature": "IsLinearIndepSet G n W : Prop := W is a ZMod p-submodule of (Fin n → ZMod p) whose nonzero vectors are pairwise non-adjacent in strongPowPi G n", "summary": "Textbook linear independent set in G^⊠n."},
+        {"name": "ShannonC7.linearIndepNum", "kind": "def", "signature": "linearIndepNum G n : ℕ := max cardinality of vector subspaces W satisfying IsLinearIndepSet", "summary": "Linear independence number α_lin(G^⊠n)."},
+        {"name": "ShannonC7.linearShannonCapacity", "kind": "def", "signature": "linearShannonCapacity G : ℝ := sSup { |W|^(1/n) }", "summary": "Linear Shannon capacity Θ_lin(G); bounded above by shannonCapacity."},
+        {"name": "ShannonC7.circulantG19_7", "kind": "def", "signature": "circulantG19_7 : SimpleGraph (ZMod 19) := primeCayleyGraph 19 H7", "summary": "Dense 19-vertex circulant used for Corollary G15b."}
+      ],
+      "key_theorems": [
+        {"name": "ShannonC7.subspace_vanishing_degree_bound", "kind": "theorem", "statement": "[Fact p.Prime] W : Submodule (ZMod p) (Fin n → ZMod p) → P : MvPolynomial (Fin n) (ZMod p) → P(0) ≠ 0 → (∀ w ∈ W, w ≠ 0 → P(w)=0) → (p-1) * finrank W ≤ P.totalDegree", "summary": "Chevalley–Warning / polynomial vanishing degree bound; core algebraic lemma."},
+        {"name": "ShannonC7.primeCayley_linearIndepNum_le", "kind": "theorem", "statement": "[Fact p.Prime] → linearIndepNum (primeCayleyGraph p S) n ≤ p ^ (((cayleyNonEdges p S).card * n)/(p-1))", "summary": "Theorem G15 finite-level linear independence upper bound."},
+        {"name": "ShannonC7.primeCayley_linearShannonCapacity_le", "kind": "theorem", "statement": "[Fact p.Prime] → linearShannonCapacity (primeCayleyGraph p S) ≤ p ^ ((cayleyNonEdges p S).card / (p-1))", "summary": "Asymptotic linear Shannon capacity upper bound."},
+        {"name": "ShannonC7.primeCycleCompl_linearIndepNum_eq", "kind": "theorem", "statement": "[Fact p.Prime] (3 ≤ p) (n) → linearIndepNum (primeCycleComplGraph p) n = p ^ ((2*n)/(p-1))", "summary": "Exact linear independence number for cycle complements over odd primes."},
+        {"name": "ShannonC7.primeCycleCompl_linearShannonCapacity_eq", "kind": "theorem", "statement": "[Fact p.Prime] (3 ≤ p) → linearShannonCapacity (primeCycleComplGraph p) = p ^ (2/(p-1))", "summary": "Exact linear Shannon capacity Θ_lin(C_pᶜ) = p^(2/(p-1))."},
+        {"name": "ShannonC7.c7_compl_linearShannonCapacity_eq", "kind": "theorem", "statement": "linearShannonCapacity C7ᶜ = (7 : ℝ)^((1:ℝ)/3)", "summary": "Exact linear capacity of C7ᶜ (Theorem G13 specialization)."},
+        {"name": "ShannonC7.c7_compl_linear_strict_gap", "kind": "theorem", "statement": "linearShannonCapacity C7ᶜ = 7^(1/3) ∧ linearShannonCapacity C7ᶜ < shannonCapacity C7ᶜ", "summary": "Strict linear-vs-nonlinear capacity separation on C7ᶜ using ComplementLower."},
+        {"name": "ShannonC7.c5_linearShannonCapacity_eq_sqrt_five", "kind": "theorem", "statement": "linearShannonCapacity (primeCayleyGraph 5 {1,4}) = Real.sqrt 5", "summary": "C5 sanity check: linear capacity already equals √5."},
+        {"name": "ShannonC7.primeCayley_linear_lt_alpha", "kind": "theorem", "statement": "1 ≤ degBar → p^degBar < 2^(p-1) → linearShannonCapacity G < 2 ∧ 2 ≤ α(G) ∧ α(G) ≤ shannonCapacity G", "summary": "Corollary G15b: linear capacity <2 while independence number ≥2."},
+        {"name": "ShannonC7.primeCayley_linearShannonCapacity_mul_compl_le", "kind": "theorem", "statement": "linearShannonCapacity (primeCayleyGraph p S) * linearShannonCapacity (primeCayleyGraph p S)ᶜ ≤ p", "summary": "Complement-duality inequality for linear capacity."},
+        {"name": "ShannonC7.cor_g15b_c7_compl / cor_g15b_c11_compl / cor_g15b_G19_7", "kind": "theorem", "statement": "Instantiations: Θ_lin(C7ᶜ)<2≤α(C7ᶜ)≤Θ(C7ᶜ); same for C11ᶜ; and circulant G19_7 with Θ_lin ≤ 19^(2/9) <2", "summary": "Three certified Corollary G15b instances."}
+      ],
+      "reusable_for": [
+        "Linear-subspace lower-bound constructions on general prime Cayley graphs.",
+        "Exact linear capacity benchmarks for C7ᶜ (7^(1/3)) and C5 (√5) when stress-testing any candidate against the linear/nonlinear gap.",
+        "Chevalley–Warning polynomial degree bound over ZMod p (MvPolynomial) and subspace cardinality lemmas.",
+        "Field-independent algebraic bounds (only Fact p.Prime needed)."
+      ],
+      "notes": "10 private helpers include MvPolynomial degree bookkeeping, explicit nonresidue checks (mod 5,13,17,29,41/19) and lower-bound witnesses. Imports Defs, CycleC7, SmallPowers, ComplementLower and MvPolynomial/ChevalleyWarning Mathlib modules. `C7ᶜ` notation is imported from ComplementLower/CycleC7 context."
+    },
+    {
+      "module": "ShannonC7.Stage20Records",
+      "path": "ShannonC7/Stage20Records.lean",
+      "lines": 1970,
+      "declaration_counts": {
+        "theorem": 73,
+        "lemma": 0,
+        "def": 64,
+        "structure": 0,
+        "abbrev": 3,
+        "inductive": 0,
+        "instance": 0,
+        "total": 140,
+        "public_total": 23,
+        "private_total": 117,
+        "grep_E_total": 23
+      },
+      "key_definitions": [
+        {"name": "ShannonC7.c7_compl_lower_num_s20", "kind": "def", "signature": "c7_compl_lower_num_s20 : ℕ := 2056599295491104", "summary": "Stage-20 complement lower-bound numerator (denominator 10^15)."},
+        {"name": "ShannonC7.c7_compl_lower_den_s20", "kind": "def", "signature": "c7_compl_lower_den_s20 : ℕ := 1000000000000000", "summary": "Stage-20 complement lower-bound denominator."},
+        {"name": "ShannonC7.Stage20Records.champShiftVec / champHVec / champVVec", "kind": "def", "signature": "private Vec8N constants (4,6,3,5,5,4,5,0), (1,2,5,4,1,2,5,4), (1,0,0,4,1,0,0,4)", "summary": "Translation/H/V anchor vectors for the d=8 complement realisation champR8."},
+        {"name": "ShannonC7.Stage20Records.lift320List / champXList / champI0 / champX", "kind": "def", "signature": "lift320List : List Vec8N (length 320); champXList = lift320List.map (shiftVec8 champShiftVec); champXList length 320; champX/champI0 : Finset (Fin 8 → ZMod 7)", "summary": "Explicit d=8 word lists (320 lift entries, 320 I-words) for champR8."},
+        {"name": "ShannonC7.Stage20Records.champR8", "kind": "def", "signature": "champR8 : Realisation Letter Letter.sep (strongPowPi C7ᶜ 8) with P .B=champI0.erase H, .N=filter outside H,V (308), .A=close to V (6), .D=close to H (6), .O=∅, .H={H}, .V={V}", "summary": "Algebraic d=8 complement realisation with weights (319,308,6,6,0,1,1)."},
+        {"name": "ShannonC7.Stage20Records.s2aStep / s3bStep / s2aW / s3bW / k4aW", "kind": "def", "signature": "s2aStep, s3bStep lift a Realisation on C7ᶜ using S2a/S3b; s2aW/s3bW/k4aW compute weight vectors; champR16..champR1536 are iterated lifts; champCard6144 := k4aW (s3bW (s2aW^6 champW0))", "summary": "Weight-vector substitution pipeline producing a d=6144 independent set from champR8's weights."},
+        {"name": "ShannonC7.Stage20Records.wC5C7c4Set / wC7c4M17List / c7pow3C5List / wC5C7_4List / wC5C7_4Slice", "kind": "def", "signature": "Explicit word-list witnesses: wC5C7c4List : List (ℕ × Vec4N) length 40; wC7c4M17List : List Vec4N length 17; c7pow3C5List : List (Vec3N × ℕ) length 74; wC5C7_4List : List (ℕ × Vec4N) length 236 sliced 49,46,46,46,49; c7pow3C5Set length 19 for C5⊠C7³", "summary": "Compact Nat-tuple record witnesses and their Bool-checked specifications."},
+        {"name": "ShannonC7.Stage20Records.Vec3N / Vec4N / Vec8N / c7cCloseNat / c5CloseNat / pairwiseNoClose", "kind": "def", "signature": "abbrev Vec3N := ℕ×ℕ×ℕ; Vec4N; Vec8N; private computable closeness functions mod 7 / mod 5 and pairwiseNoClose list validator with soundness theorem", "summary": "Reusable Bool/Nat encoding of coordinates and pairwise independence checks."}
+      ],
+      "key_theorems": [
+        {"name": "ShannonC7.c7_compl_lower_s20", "kind": "theorem", "statement": "(2056599295491104 : ℝ)/(1000000000000000 : ℝ) ≤ shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ", "summary": "Stage-20 complement lower-bound record (d=6144 independent set)."},
+        {"name": "ShannonC7.c7_compl_lower_s20_gt_baseline", "kind": "theorem", "statement": "(c7_compl_lower_num : ℝ)/(c7_compl_lower_den : ℝ) < (c7_compl_lower_num_s20 : ℝ)/(c7_compl_lower_den_s20 : ℝ)", "summary": "Strict improvement over ComplementLower baseline."},
+        {"name": "ShannonC7.c7c_slicing_ceilings", "kind": "theorem", "statement": "α((C7ᶜ)^3) ≤ 8 → α((C7ᶜ)^4) ≤ 18 ∧ α(C5 ⊠ (C7ᶜ)^3) ≤ 20", "summary": "Conditional cyclic-slicing upper bounds for complement powers."},
+        {"name": "ShannonC7.alpha_c7c_pow2_eq_4 / alpha_c5_c7c_eq_4 / alpha_c5_c7c_pow2_eq_9", "kind": "theorem", "statement": "Exact values: α((C7ᶜ)^2)=4; α(C5 ⊠ C7ᶜ)=4; α(C5 ⊠ (C7ᶜ)^2)=9", "summary": "Exact small complement-product independence numbers."},
+        {"name": "ShannonC7.alpha_c7c_pow4_ge_17 / alpha_c7c_pow6_ge_73 / alpha_c7c_pow7_ge_152 / alpha_c7c_pow8_ge_320 / alpha_c7c_pow10_ge_1280", "kind": "theorem", "statement": "17 ≤ α((C7ᶜ)^4); 73 ≤ α((C7ᶜ)^6); 152 ≤ α((C7ᶜ)^7); 320 ≤ α((C7ᶜ)^8); 1280 ≤ α((C7ᶜ)^10)", "summary": "Certified finite complement-power ladder (new lower bounds)."},
+        {"name": "ShannonC7.alpha_c5_c7c_pow3_ge_19 / alpha_c5_c7c_pow4_ge_40 / alpha_c5_c7c_pow5_ge_80", "kind": "theorem", "statement": "19 ≤ α(C5 ⊠ (C7ᶜ)^3); 40 ≤ α(C5 ⊠ (C7ᶜ)^4); 80 ≤ α(C5 ⊠ (C7ᶜ)^5)", "summary": "Certified C5×complement-power ladder."},
+        {"name": "ShannonC7.alpha_c5_prod_c7_eq_7", "kind": "theorem", "statement": "α(C5 ⊠ C7) = 7", "summary": "Exact product independence number."},
+        {"name": "ShannonC7.alpha_c7_pow3_prod_c5_ge_74", "kind": "theorem", "statement": "74 ≤ α(C7^3 ⊠ C5)", "summary": "Certified 74-word witness, beating ContinuousTorusAndCatalytic's 73."},
+        {"name": "ShannonC7.alpha_c5_prod_c7_pow4_ge_236", "kind": "theorem", "statement": "236 ≤ α(C5 ⊠ C7^4)", "summary": "Certified 236-word sliced witness."},
+        {"name": "ShannonC7.alpha_c5_prod_c7_pow3_le_80_of_pow2_le_23", "kind": "theorem", "statement": "α(C5 ⊠ C7^2) ≤ 23 → α(C5 ⊠ C7^3) ≤ 80", "summary": "Conditional slice/cyclic upper transfer."},
+        {"name": "ShannonC7.c5_het_quad_lift / c5_quad_lift", "kind": "theorem", "statement": "Quadratic lift inequalities from C5 × complement gadgets; c5_het_quad_lift is the heterogeneous version", "summary": "Quadratic lift arithmetic supporting the complement and C5-product bounds."},
+        {"name": "ShannonC7.s2a_quadratic_port_gain", "kind": "theorem", "statement": "B+b=M → N+A+D=M → (B²+bD+bA+Db+Ab)+(bN+Nb) = M²+b²", "summary": "Exact quadratic port-gain identity for the S2a lifting pipeline."}
+      ],
+      "reusable_for": [
+        "Pattern for storing large record witnesses as flat Nat-tuple lists (Vec3N/Vec4N/Vec8N) with `rfl` Boolean validity checks.",
+        "ChampR8 + S2a/S3b/K4a compositional pipeline for C7ᶜ capacity records (weights (319,308,6,6,0,1,1) -> d=6144).",
+        "Concrete small/exact ladder bounds for C7ᶜ and C5 products to seed or sanity-check new candidates.",
+        "Slicing and quadratic-lift arithmetic lemmas (c7c_slicing_ceilings, c5_het_quad_lift, s2a_quadratic_port_gain)."
+      ],
+      "notes": "Heavy private data module: 117 private declarations, 3 private abbrevs (Vec3N/Vec4N/Vec8N are public? grep shows abbrev total 3 but public list only defs; they may be private abbrev or public? parser says all abbrev=3; public counts showed no abbrev, so they are private? Actually parser counts public in earlier print as {'theorem':21,'def':2}; so 3 abbrevs are private). Witnesses rely on kernel `rfl` reductions and occasional `maxRecDepth 4096`/`maxHeartbeats`. Imports ComplementLower, LayeredSubstLower, SmallPowers. The 40-word list wC5C7c4Set gives alpha_c5_c7c_pow4_ge_40; wC5C7_4List slices (49,46,46,46,49)=236."
+    },
+    {
+      "module": "ShannonC7.Stage21Records",
+      "path": "ShannonC7/Stage21Records.lean",
+      "lines": 2870,
+      "declaration_counts": {
+        "theorem": 121,
+        "lemma": 0,
+        "def": 44,
+        "structure": 2,
+        "abbrev": 6,
+        "inductive": 0,
+        "instance": 1,
+        "total": 174,
+        "public_total": 64,
+        "private_total": 110,
+        "grep_E_total": 61
+      },
+      "key_definitions": [
+        {"name": "ShannonC7.Stage21Records.paleyGraph", "kind": "def", "signature": "paleyGraph p (hneg1 : ∃ i, i*i = -1) : SimpleGraph (ZMod p); Adj x y := x ≠ y ∧ ∃ t, t*t = y - x", "summary": "Paley graph on ZMod p when -1 is a square."},
+        {"name": "ShannonC7.Stage21Records.Paley5 / Paley13 / Paley17 / Paley29 / paleyGraphSelfCompl", "kind": "abbrev/def", "signature": "Abbreviations for paleyGraph at p=5,13,17,29; canonical self-complementarity isomorphism", "summary": "Concrete Paley graph instances and self-complementarity data."},
+        {"name": "ShannonC7.Stage21Records.coNormalProd", "kind": "def", "signature": "coNormalProd G H on V×W: adjacency iff both coordinates adjacent or both equal? (co-normal product)", "summary": "Co-normal product graph used for the Wedge-D collapse theorem."},
+        {"name": "ShannonC7.Stage21Records.StrictVecColoring", "kind": "structure", "signature": "structure StrictVecColoring (G) (k : ℕ) where vec : V → Fin k → ℝ; ne_zero; adj_neg : ∀ x y, G.Adj x y → ∑ i, vec x i * vec y i < 0", "summary": "Strict vector coloring / orthogonal representation with negative adjacent inner products."},
+        {"name": "ShannonC7.Stage21Records.IsIndepZero3", "kind": "structure", "signature": "structure IsIndepZero3 (G) (T : V→V→V→F) where diag_ne_zero; indep_zero : pairwise non-adjacent distinct triple ⇒ T x y z = 0", "summary": "3-tensor vanishing on independent triples (Wedge-C rank/tensor class)."},
+        {"name": "ShannonC7.Stage21Records.lpDualMap", "kind": "def", "signature": "lpDualMap p x := if x < 0 then -(|x|^(p-1)) else |x|^(p-1)", "summary": "Signed ℓ_p dual coordinate map with multiplicativity lpDualMap_mul."},
+        {"name": "ShannonC7.Stage21Records.baseR5Fibers", "kind": "def", "signature": "baseR5Fibers : ZMod 5 → Finset (Fin 5 → ZMod 7) with fibre 0=B, 1=H, 2=A∪N, 3=D, 4=V", "summary": "Zero-split baseR5 C5-fibre realisation on C7^5 with fibre cardinalities (359, 8, 341+8, 26, 8) in the B/H/A∪N/D/V decomposition; enables c5_baseR5_het_lift."},
+        {"name": "ShannonC7.Stage21Records.w8F0..w8F4 / w8Fibers", "kind": "def", "signature": "private List Vec3N witnesses of sizes 28,5,10,22,5; w8Fibers : ZMod 5 → Finset (Fin 3 → ZMod 7)", "summary": "70-vertex C5 ⊠ C7^3 heterogeneous witness fibres yielding 12,143 at d=8."},
+        {"name": "ShannonC7.Stage21Records.w9F0..w9F4 / list4_sep / list3_sep", "kind": "def", "signature": "private List Vec4N witnesses of sizes 101,7,60,46,7; reusable list3/list4 independence and separation soundness lemmas", "summary": "221-vertex C5 ⊠ C7^4 witness fibres yielding 39,676 at d=9."},
+        {"name": "ShannonC7.Stage21Records.rot5 / neg5 / actZ10", "kind": "def", "signature": "rot5, neg5 : cyclic C5 coordinate operations; actZ10 group action on C7^5", "summary": "Symmetry actions used for Z10/Z5 symmetry obstruction theorems in C7^5."}
+      ],
+      "key_theorems": [
+        {"name": "ShannonC7.Stage21Records.trans_family_compl_quad_lift", "kind": "theorem", "statement": "Uniformly transitive automorphism family φ with constant k: |U₁|*|U₂| ≤ |W| * α(G₁ ⊠ G₂) for independent U₁ ⊆ H ⊠ G₁, U₂ ⊆ Hᶜ ⊠ G₂", "summary": "General vertex-transitive complement quadratic lift (main new engine)."},
+        {"name": "ShannonC7.Stage21Records.vt_compl_quad_lift / vt_self_compl_het_quad_lift / vt_self_compl_quad_lift", "kind": "theorem", "statement": "Vertex-transitive specializations: |U₁||U₂| ≤ |W| α(G₁⊠G₂); self-complementary variant |U|² ≤ |W| α(G⊠G); heterogeneous self-complementary version", "summary": "Vertex-transitive/self-complementary quadratic lifts."},
+        {"name": "ShannonC7.Stage21Records.fiber_compl_quad_lift / fiber_self_compl_quad_lift", "kind": "theorem", "statement": "Fibre-wise quadratic lift: ∑_x |U₁_x| |U₂_{σx}| ≤ α(G₁⊠G₂); self-complementary ∑_x |U_x||V_{ψ⁻¹x}| ≤ α(G₁⊠G₂)", "summary": "Weighted fibre-sum lift inequalities used by C5-fibre witnesses."},
+        {"name": "ShannonC7.Stage21Records.c7_compl_quad_lift", "kind": "theorem", "statement": "U₁ ⊆ C7 ⊠ G₁, U₂ ⊆ C7ᶜ ⊠ G₂ independent → |U₁||U₂| ≤ 7 α(G₁⊠G₂)", "summary": "C7/C7ᶜ concrete quadratic lift."},
+        {"name": "ShannonC7.Stage21Records.paley_het_quad_lift / paley_quad_lift / paley5/13/17/29 lifts", "kind": "theorem", "statement": "Paley(q) quadratic lift |U₁||U₂| ≤ q α(G₁⊠G₂); certified for p=5,13,17,29 with explicit nonresidues", "summary": "Paley quadratic lifts and their four concrete instantiations."},
+        {"name": "ShannonC7.Stage21Records.indepNum_coNormalProd_eq / alpha_c7_coNormal_sq_eq_9", "kind": "theorem", "statement": "α(G * H) = α(G)·α(H); α(C7 * C7) = 9", "summary": "Co-normal product collapse theorem and value."},
+        {"name": "ShannonC7.Stage21Records.svc_clique_lower_bound / thmC_A3_sandwich_C7", "kind": "theorem", "statement": "StrictVecColoring G k → clique size ≤ k+1; 7/Θ(C7) < 2148005/1000000", "summary": "Strict vector coloring clique bound and a C7 sandwich inequality."},
+        {"name": "ShannonC7.Stage21Records.thmC_B1_single_type / thmC_B2_local_split / thmC_C_nonext32", "kind": "theorem", "statement": "3-tensor rank/slice decomposition theorems; thmC_C_nonext32 produces a maximal 32-vertex independent set in C7^3", "summary": "Wedge-C tensor obstruction and d=3 maximal 32-set existence."},
+        {"name": "ShannonC7.Stage21Records.no_z10_indep_mod10_c7_pow5 / no_z10_indep_367_368_369 / no_z5_indep_mod5_c7_pow5", "kind": "theorem", "statement": "Symmetry constraints: Z10-invariant I ⊆ C7^5 has |I| % 10 ≤ 3 and |I| ∉ {367,368,369}; Z5-invariant has |I| % 5 ≤ 3", "summary": "Wedge-B symmetry obstructions in C7^5."},
+        {"name": "ShannonC7.Stage21Records.d3_1_product_extremal_obstruction / d2_1a_sip_tensor / lpDualMap_mul", "kind": "theorem", "statement": "Delsarte product extremal obstruction, ℓ_p dual multiplicativity, and tensor product identity for lpDualMap", "summary": "Wedge-D analytic/spectral obstruction lemmas."},
+        {"name": "ShannonC7.Stage21Records.c5_baseR5_het_lift", "kind": "theorem", "statement": "For any 5-fibre independent U in C5⊠C7^d: 359|U0|+341|U1|+8|U2|+8|U3|+26|U4| ≤ α(C7^(d+5))", "summary": "baseR5 heterogeneous C5-catalytic lift engine."},
+        {"name": "ShannonC7.Stage21Records.alpha_c7_pow8_ge_12143", "kind": "theorem", "statement": "12143 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 8).indepNum", "summary": "New d=8 primal world record (+24 over Pow8Lower)."},
+        {"name": "ShannonC7.Stage21Records.alpha_c7_pow9_ge_39676", "kind": "theorem", "statement": "39676 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 9).indepNum", "summary": "New d=9 primal world record (+24 over Pow9Lower)."},
+        {"name": "ShannonC7.Stage21Records.regular_clique_cover_strongProd_right/left / dual_clique_cover_pincer / cyclic_2slab_c7 / iterated_2slab_c7_pow3 / paley_pincer_below_1109", "kind": "theorem", "statement": "Regular clique-cover bounds k α(G⊠H) ≤ |ι| α(G); dual pincer; 2·α(H⊠C7)≤7α(H); iterated cube bound; Paley pincer arithmetic below 1109", "summary": "Dual clique-cover pincer and slab recursion closing larger Paley catalysts."}
+      ],
+      "reusable_for": [
+        "Vertex-transitive / self-complementary / fibre-wise quadratic lift engines for any candidate built on a vertex-transitive catalyst (C5, Paley, C7).",
+        "baseR5 heterogeneous C5-fibre lift and its weight vector (359,341,8,8,26); directly reusable for new witness fibres.",
+        "Raw Vec3N/Vec4N witness-list format with pairwiseNoClose/crossNoClose + Boolean list3/list4 soundness lemmas.",
+        "Dual clique-cover pincer and cyclic 2-slab upper-bound machinery for bounding catalyst products.",
+        "Symmetry obstruction templates (rot5/neg5/actZ10) and tensor/ℓ_p identities."
+      ],
+      "notes": "110 private declarations include witness lists, 70/221-vertex fibre checkers, Paley nonresidues and symmetry proofs. Imports Defs, CycleC7, Decimal, Haemers, Lovasz, LovaszC7, LayeredSubstLower, SmallPowers, TandonLower, Wave26Lower. Uses `rfl` Boolean validation; some list checks use maxRecDepth 4096. Namespace is nested `ShannonC7.Stage21Records`; many theorem names in Main.lean are referenced through this namespace."
+    },
+    {
+      "module": "ShannonC7.Stage21C2Records",
+      "path": "ShannonC7/Stage21C2Records.lean",
+      "lines": 4054,
+      "declaration_counts": {
+        "theorem": 151,
+        "lemma": 0,
+        "def": 73,
+        "structure": 2,
+        "abbrev": 2,
+        "inductive": 0,
+        "instance": 0,
+        "total": 228,
+        "public_total": 52,
+        "private_total": 176,
+        "grep_E_total": 41
+      },
+      "key_definitions": [
+        {"name": "ShannonC7.Stage21C2Records.C5FiberIndep", "kind": "structure", "signature": "structure C5FiberIndep (G) (U : ZMod 5 → Finset V) where indep : ∀ h, G.IsIndepSet (U h); sep : ∀ h₁ h₂, C5.Adj h₁ h₂ → ∀ x∈U h₁ y∈U h₂, ¬(x=y ∨ G.Adj x y)", "summary": "Valid 5-fibre independent-set decomposition in C5 ⊠ G; central reusable object for C5-catalytic lifts."},
+        {"name": "ShannonC7.Stage21C2Records.signed4C5 / q8GenI / q8GenJ / z8GenB21", "kind": "def", "signature": "signed4C5 : Fin 5 → ZMod 7 → Fin 5 → ZMod 7; q8GenI,q8GenJ,z8GenB21 generate order-8 symmetry actions on coordinates", "summary": "Explicit symmetry generators used to prove mod-8 and 367-exclusion obstructions in C7^5."},
+        {"name": "ShannonC7.Stage21C2Records.commonNbrUnion", "kind": "def", "signature": "commonNbrUnion H u v : Finset V", "summary": "Union of common-neighborhood vertices of nonadjacent pair u,v; used in rank-4 and 5-cycle minrank criteria."},
+        {"name": "ShannonC7.Stage21C2Records.IsOrientedFitting", "kind": "structure", "signature": "structure IsOrientedFitting (G) (M : Matrix V V F) : Prop", "summary": "Oriented Fitting-matrix predicate (diagonal nonzero, off-diagonal products vanish); closed under Kronecker products."},
+        {"name": "ShannonC7.Stage21C2Records.cay41H10 / cay41Graph", "kind": "def", "signature": "cay41H10 = {1,4,10,16,18,23,25,31,37,40} : Finset (ZMod 41); cay41Graph on ZMod 41 with Adj u v := u-v ∈ cay41H10", "summary": "Quartic-residue Cayley graph Cay(Z41,H10) used to refute Conjecture B2.3 over all fields."},
+        {"name": "ShannonC7.Stage21C2Records.g5_19SepP0 / sg5_19SepP1 / g10aSepP1 / s15SepP0 / s15SepP1", "kind": "def", "signature": "SepFamily objects on C7^5, C7^? with 19-index separation relation sep_p0 : Fin 19 → Fin 19 → Bool; g5_19Tries15 : Fin 19 → Trie7 5; checkTrieFamily soundness", "summary": "Explicit trie/sep-family certificates for the 19-set systems and the s15SepP0 C5-embedded C7^15 catalyst."},
+        {"name": "ShannonC7.Stage21C2Records.s15C5FibersC7", "kind": "def", "signature": "s15C5FibersC7 (h : ZMod 5) : Finset (Fin 15 → ZMod 7) built from s15FibIndices and s15SepP0.sets", "summary": "C5-fibre family on C7^15 with cardinalities (46990439, 2504616, 41253285, 8180458, 2504616) in fibre order 0..4."},
+        {"name": "ShannonC7.Stage21C2Records.c2w8F0..c2w8F4 / c2w9F0..c2w9F4", "kind": "def", "signature": "private List Vec3N2 witnesses of sizes 28,5,10,22,5 and private List Vec4N2 witnesses of sizes 95,13,64,37,13; checked by pairwiseNoClose2/crossNoClose2", "summary": "C5 ⊠ C7^3 witness for d=18 and gauge-fixed C5 ⊠ C7^4 witness for d=9,19 records."},
+        {"name": "ShannonC7.Stage21C2Records.zCircleRat / multilinearCircleEmb", "kind": "def", "signature": "zCircleRat k : ℂ := ((1-k²)/(1+k²), 2k/(1+k²)); multilinearCircleEmb x S := ∏ j∈S, zCircleRat (x j).val", "summary": "Exact rational parametrization of the unit circle and multilinear evaluation embedding used to prove P7-SEAL."}
+      ],
+      "key_theorems": [
+        {"name": "ShannonC7.Stage21C2Records.c5_disjoint_port_reduction", "kind": "theorem", "statement": "Given C5FiberIndep U, moving S=U1∩U4 into fibres 0 and 2 yields a disjoint-port fibre family U' with exact cardinalities and |U2|+|U3|+|S| ≤ α(G)", "summary": "Lemma B2-0a canonical disjoint-port reduction."},
+        {"name": "ShannonC7.Stage21C2Records.c5_disjoint_port_baseR5_invariant / c5_disjoint_port_s15_gain / c5_disjoint_port_quad_gain / c5_disjoint_port_quad_counterexample", "kind": "theorem", "statement": "Weighted sums invariant for baseR5; s15 gain = +61312·s; quadratic fibre gain inequality; explicit Nat counterexample (0,5,10,10,5,5)", "summary": "Exact arithmetic and quadratic-gain consequences of disjoint-port reduction."},
+        {"name": "ShannonC7.Stage21C2Records.no_z8_signed4_indep_mod8_c7_pow5 / no_z8_signed4_indep_367 / no_q8_z8_indep_mod8_c7_pow5", "kind": "theorem", "statement": "If I ⊆ C7^5 independent is invariant under signed4C5 (or under any of the order-8 Q8/Z8 actions q8GenI/J, z8GenB21 for either flip), then |I| % 8 ≤ 3 and |I| ≠ 367", "summary": "Theorem B2-1M: excludes all four order-8 symmetry classes at 367."},
+        {"name": "ShannonC7.Stage21C2Records.c5_c7_pow3_forced_33_and_d04_le_4 / c5_c7_pow3_exact_constraints", "kind": "theorem", "statement": "Any C5-fibre independent U in C5⊠C7^3: weighted count ≤ 12239; if ≥12144 then |U0|+|U1|=33, 29≤|U0|+|U4|, 5≤33−|U0|≤28, and total ≥71", "summary": "Exact forced-33 constraints and 12,239 LP ceiling."},
+        {"name": "ShannonC7.Stage21C2Records.svc_one_factor_flat_submult", "kind": "theorem", "statement": "Strict vector colourings of G (margin ε) and flat H (unit vectors, adjacent inner product −1/t) yield StrictVecColoring (G⊠H) (kH+kG+kG·kH)", "summary": "Theorem C2-A1 one-factor sufficiency and flat submultiplicativity."},
+        {"name": "ShannonC7.Stage21C2Records.indepZero3_sr_le_3_of_alpha_le_2 / indepZero3_twoType_le_3_of_alpha_le_2", "kind": "theorem", "statement": "For α(G)≤2 (and char≠2), explicit rank/slice decompositions of IsIndepZero3 tensors yield slice rank ≤3", "summary": "Theorems C2-B1a/b tensor slice-rank bounds."},
+        {"name": "ShannonC7.Stage21C2Records.minrk_ge_four_of_W_gt_two_alpha / minrk_ge_four_of_W_five_cycle", "kind": "theorem", "statement": "Under connected complement, an edge, and either |commonNbrUnion H u v| > 2α(H) or a 5-cycle inside each commonNbrUnion, every fitting matrix of Hᶜ over any field has rank ≥4", "summary": "Theorem C2-B2 field-independent minrank criterion."},
+        {"name": "ShannonC7.Stage21C2Records.orientedFitting_kronecker / tournamentZero_card_le_rank_sq / tournamentZero_universal_lower_bound / tournamentZero_char2_full_kill", "kind": "theorem", "statement": "Oriented fitting matrices close under Kronecker; n ≤ rank(M)² for the tournament zero pattern; universal lower bound; char-2 full kill for r≥4", "summary": "Theorem D2-1A* oriented Haemers closure and tournament-zero rank bound (all fields)."},
+        {"name": "ShannonC7.Stage21C2Records.renyi_zero_clique_cover_bound / renyi_holder_pointwise / channel_fiber_isClique", "kind": "theorem", "statement": "Clique-cover lower bound |V|/k ≤ t under Rényi zero-error cover weights; pointwise Hölder inequality; channel fibre clique property", "summary": "Theorem D2-1B.4 Rényi zero-error/Hölder toolkit."},
+        {"name": "ShannonC7.Stage21C2Records.d2_2_1_gamma_identities / thmD2_2_zero_leak_primal_pstar", "kind": "theorem", "statement": "Exact cosine/gamma constant identities and optimal zero-leak primal p* characterization for C7", "summary": "Theorems D2-2.1/D2-2.2 zero-leak LP certificates."},
+        {"name": "ShannonC7.Stage21C2Records.c5_fiber_het_lift", "kind": "theorem", "statement": "For C5FiberIndep U in G₁ and V in G₂: |U0||V0|+|U1||V3|+|U2||V1|+|U3||V4|+|U4||V2| ≤ α(G₁⊠G₂)", "summary": "General heterogeneous C5-fibre lift via the anti-automorphism h↦2h of C5."},
+        {"name": "ShannonC7.Stage21C2Records.c5_s15SepP0_het_lift", "kind": "theorem", "statement": "Any C5-fibre independent V in C5⊠C7^d: 46990439|V0|+41253285|V1|+2504616(|V2|+|V3|)+8180458|V4| ≤ α(C7^(15+d))", "summary": "C5-embedded s15SepP0 lift engine used to reach d=18,19 records."},
+        {"name": "ShannonC7.Stage21C2Records.alpha_c7_pow9_ge_39684 / alpha_c7_pow18_ge_1643048719 / alpha_c7_pow19_ge_5359696580", "kind": "theorem", "statement": "39684 ≤ α(C7^9); 1643048719 ≤ α(C7^18); 5359696580 ≤ α(C7^19)", "summary": "Three new primal world records (+8/+4,825,296/+6,900,728 over prior records)."},
+        {"name": "ShannonC7.Stage21C2Records.cay41_compl_indepNum_le_two / cay41_compl_minrk_ge_four / conj_b23_refuted_cay41", "kind": "theorem", "statement": "α(Cay41ᶜ) ≤ 2; every fitting matrix of Cay41ᶜ over any field has rank ≥4; Conjecture B2.3 and Lemma C-B2 refuted over all char≠2 and |F|≥5 (incl. F8)", "summary": "Complete field-independent refutation of Conjecture B2.3."},
+        {"name": "ShannonC7.Stage21C2Records.p7_multilinear_biclique_separation", "kind": "theorem", "statement": "For n≥5, d≥1 and nonempty A,B with every a∈A adjacent to every b∈B in C_n^d, ∃ w : Finset (Fin d) → ℂ separating A (real part ≥1) from B (real part ≤−1) via multilinearCircleEmb", "summary": "Theorem C2-P7-SEAL: permanent rational-circle multilinear separation sealing P7 at τ(C7)=2<2.109916."}
+      ],
+      "reusable_for": [
+        "C5FiberIndep structure and c5_fiber_het_lift / c5_s15SepP0_het_lift engines for any C5-catalytic record construction.",
+        "Exact disjoint-port reduction and fibre-weight arithmetic (baseR5/s15) for normalizing 5-fibre witnesses.",
+        "Symmetry-group obstruction patterns (mod 8, mod 10, forced 33) and Trie7/SepFamily certificate formats.",
+        "Field-independent matrix/rank machinery: IsOrientedFitting, tournament-zero bound, 5-cycle minrank criteria, Cayley graph minrank refutations.",
+        "The rational unit-circle multilinear separator theorem P7-SEAL for any P7/biclique-separation lower-bound barrier."
+      ],
+      "notes": "Largest module: 176 private declarations, 4054 lines, including explicit Trie7 literals (g15_HA ... g15_X202), 19-index separation tables and many witness lists. Sections: PrimalRecordsS21C2 (lines 2200-3305) and WedgeCMainTheorems (3309-4052). Imports include AlphaC7Cube, Haemers, Lovasz, LovaszC7, SmallPowers, Pow8Lower, W2BLower, TandonLower, Wave26Lower, Stage21Records and Mathlib Analysis.Complex/MeanInequalities. Records use list-based Boolean checkers with `rfl` and set_option maxRecDepth; expect multi-minute elaboration for full file but individual record theorems are kernel-checked."
+    }
+  ],
+  "cross_module_notes": "Dependency spine (import-level): Defs → CycleC7/Fekete/SmallPowers → TrieVerifier → ValidTuple → HeteroLayered → LayeredSubstLower → Stage20Records; Stage21Records imports LayeredSubstLower + TandonLower + Wave26Lower; Stage21C2Records imports Stage21Records + Pow8Lower + W2BLower + Wave26Lower. ComplementLower imports FrontierLower + PortfolioLower; LinearPrimeCayley imports Defs/CycleC7/SmallPowers/ComplementLower; ContinuousTorusAndCatalytic imports ComplementDuality. Recurring reusable mechanisms: (1) Trie7 explicit 7-ary Boolean-reflection checkers for membership, cardinality, independence, separation, closed-neighborhood counts, and allWords/countIf; (2) Nat-tuple list witnesses (Vec3N/Vec4N/Vec8N and 2-suffixed copies) checked by `rfl` equality with pairwiseNoClose/crossNoClose; (3) fixed-profile strong-product lifts: ValidTuple.star (4-profile), HeteroGadget/HeteroDAG (6-profile asymmetric), LayeredTuple (interior-pair upgrading), PortSystem (multi-port), separation-system Realisation/Subst/Code + hetGao; (4) C5-fibre engines C5FiberIndep, c5_fiber_het_lift, c5_baseR5_het_lift, c5_s15SepP0_het_lift with weights (359,341,8,8,26) and (46990439,41253285,2504616,2504616,8180458); (5) quadratic lifts (vt/fiber/paley/C7-complement) and clique-cover pincers; (6) exact rational capacity bridges num^m ≤ den^m * independentSetCard. Record constants: C7 lower hierarchy goes 12119<12143 (d8), 39652<39676<39684 (d9), 1638223423<1643048719 (d18), 5352795852<5359696580 (d19), 18184254657<18184849857 (d20); C7ᶜ complement lower improves 2036699207167477/10^15 < 2056599295491104/10^15 and Θ_lin(C7ᶜ)=7^(1/3)=1.91293... is strictly below even the baseline complement lower 2.036699...; 35^(1/5)≈2.036168 > 17^(1/4)≈2.030543. Archive search caveat: scripts/archive_search.py is broken in this macOS workspace because it hard-codes REPO_ROOT=/home/callard/shannon (nonexistent here); prior-art search was therefore performed with grep over ShannonC7/ and the local SQLite FTS index was empty/read-only unavailable. A direct grep over all ten modules found no prior `RecordArithmetic` module and confirmed the record constants above directly in the source."
+}

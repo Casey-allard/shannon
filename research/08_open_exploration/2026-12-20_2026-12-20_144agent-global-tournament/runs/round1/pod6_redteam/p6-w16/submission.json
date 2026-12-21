@@ -1,0 +1,17 @@
+{
+  "agent": "p6-w16",
+  "pod": "pod6_redteam",
+  "subteam": "redteam",
+  "claim": "Implemented a read-only static AST integrity scanner (ast_audit.py, importable + CLI) for candidate evaluators, with structured FAIL/WARN/INFO findings for gate/pod/candidate imports, gate-artifact and cross-pod path reads/writes, dangerous capabilities (subprocess, os.system, network, ctypes, pickle/marshal, eval/exec/compile/__import__, importlib), file IO and environment access, hardcoded vs computed result tables, threshold-matching float literals/constant expressions, and determinism hazards; 106/106 selftests and 8/8 CLI tests pass on four synthetic samples (benign numpy evaluator, hardcoded species-2 table, verify_candidate importer, shell-out evaluator).",
+  "status": "numerical",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": ["ast_audit.py", "script.py"],
+  "outputs": ["output.json"],
+  "files": ["README.md"],
+  "falsifier": "Run `CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error runs/round1/pod6_redteam/p6-w16/script.py` from the repository root; any selftest entry with passed=false, a benign numpy-computing evaluator receiving a FAIL/WARN on computation or table classification, or a literal-only required-key result table not receiving WARN hardcoded.result_table refutes the reported rules. Cross-check any reported finding directly against ast_audit.audit_source output and source line numbers.",
+  "closed_bucket_check": {
+    "closest_buckets": [1],
+    "why_not_closed": "Not a mathematical candidate: this is Pod 6 gate-integrity tooling (static AST scanner) and proposes no spectral/relaxation engine or Theta(C7) bound, so no Bucket 1-28 closure applies. Bucket 1 is listed only as the template formality."
+  }
+}

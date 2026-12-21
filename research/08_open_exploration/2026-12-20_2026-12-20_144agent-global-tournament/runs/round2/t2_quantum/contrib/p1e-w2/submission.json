@@ -1,0 +1,63 @@
+{
+  "agent": "p1e-w2",
+  "pod": "pod1_transplant",
+  "subteam": "quantum_information",
+  "round": 2,
+  "workstream": "T-2",
+  "claim": "For the universal graph projection algebra A(G)=C*<p_v: p_v=p_v*=p_v^2, p_u p_v=0 for non-adjacent u,v>, the state, tracial-state and K_0/order corners form the exact chain CLQ(G) subset T_tr(G) subset TH(bar G) subset STAB(G)^circ, forcing chi_bar_f >= phi_tr >= theta >= alpha. The all-state valuation collapses to Lovasz theta (gate v7 fails only the strict C7/Cbar7 boundary equalities), the tracial valuation is forced onto chi_bar_f on C5,C7,Cbar7 by prior NPA_2^tr dual bounds (C7=7/2=3.5>theta(C7), failing gate3.C7_below_vartheta), and the K_0/order relaxation collapses to alpha (fails Gate 1 at C5^2: 5>4, Gate 2 at C5: 2<sqrt5, Gate 3 at Cbar7, complement duality and the certified C7 lower bound). Natural multiplicative matrix tensor norms of M_G=J+A_G (rank, Schatten/operator norms) also fail (rank(M_C7)=7 over Q,F2,F5,F7; norms give 15.9879/9/9.5394 at C7 or violate phi(K_m)=1). No operator-algebraic state/tracial/K_0 valuation was found below theta(C7); no candidate passed gate v7.",
+  "status": "proved (written proof)",
+  "secondary_status": "computer-assisted (exact arithmetic); SDP residuals numerical",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": [
+    "script.py"
+  ],
+  "outputs": [
+    "output.json"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "script.py",
+    "output.json",
+    "kills/theta_state_corner/manifest.json",
+    "kills/theta_state_corner/evaluate.py",
+    "kills/theta_state_corner/output.json",
+    "kills/theta_state_corner/gate_result.json",
+    "kills/tracial_chibarf/manifest.json",
+    "kills/tracial_chibarf/evaluate.py",
+    "kills/tracial_chibarf/output.json",
+    "kills/tracial_chibarf/gate_result.json",
+    "kills/k0_order_alpha/manifest.json",
+    "kills/k0_order_alpha/evaluate.py",
+    "kills/k0_order_alpha/output.json",
+    "kills/k0_order_alpha/gate_result.json"
+  ],
+  "falsifier": "A state phi on A(C7) with sum_v phi(p_v) > theta(Cbar7)=2.109916264 would falsify the all-state/theta-body equality; a tracial state tau on A(C7) with sum_v tau(p_v) > 2.000007 (or on A(C5) >2.000019, or on A(Cbar7) >3.000018) would falsify the prior NPA_2^tr dual bounds forcing the tracial endpoint onto chi_bar_f; an explicit K_0/order state outside STAB(G)^circ would falsify the K_0 relaxation collapse; and a verified spectral point in Vrana's Delta with phi(C7)<theta(C7) would falsify the overall no-go. Smallest concrete gate witness recorded in the kill records: C5^2 alpha=5>4=alpha(C5)^2 (K_0 endpoint) and C7=7/2>theta(C7) (tracial endpoint).",
+  "closed_bucket_check": {
+    "closest_buckets": [3, 16, 28],
+    "why_not_closed": "The candidate object is genuinely different: states/tracial states/K_0-order dimension functions on the universal graph projection algebra, not a PSD SDP, matrix rank, submodular dimension or fractional packing relaxation. The no-go theorem shows it collapses to the existing Bucket 3 (theta) or Bucket 16/28 (chi_bar_f) endpoints or to the non-multiplicative alpha, so no closed engine is re-proposed and no candidate survives gate v7."
+  },
+  "gate_kill_records": [
+    {
+      "path": "kills/theta_state_corner/gate_result.json",
+      "candidate_id": "P1E-W2-R2-ALLSTATE-THETA",
+      "passed": false,
+      "failed_checks": ["gate3.C7_below_vartheta", "gate3.Cbar7_above_vartheta"]
+    },
+    {
+      "path": "kills/tracial_chibarf/gate_result.json",
+      "candidate_id": "P1E-W2-R2-TRACIAL-CHIBARF",
+      "passed": false,
+      "failed_checks": ["gate3.C7_below_vartheta"]
+    },
+    {
+      "path": "kills/k0_order_alpha/gate_result.json",
+      "candidate_id": "P1E-W2-R2-K0-ORDER-ALPHA",
+      "passed": false,
+      "failed_checks": ["gate0.known_lower_bound.C7", "gate1.submultiplicative.C5_sq", "gate1.submultiplicative.C7_sq", "gate1.submultiplicative.C7_x_Cbar7", "gate2.C5", "gate3.Cbar7_above_vartheta", "complement_duality.C7_Cbar7"]
+    }
+  ],
+  "closed_assumption_attacked": "state-level theta-tightness and Bucket 16/28 submodular-dimension/Hilbert-rank lock",
+  "why_it_breaks_or_collapses": "State/tracial/K_0 valuations are ordered opposite to the desired direction: all states give exactly theta (Bucket 3), tracial states sit in [theta, chi_bar_f] and are forced to chi_bar_f on C5,C7,Cbar7 (Bucket 16/28 ceiling), and the K_0/order relaxation gives alpha which fails multiplicativity at C5^2 (5>4)."
+}

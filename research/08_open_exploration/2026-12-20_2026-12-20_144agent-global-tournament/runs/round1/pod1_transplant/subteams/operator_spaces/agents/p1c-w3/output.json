@@ -1,0 +1,301 @@
+{
+  "agent": "p1c-w3",
+  "pod": "pod1_transplant",
+  "subteam": "operator_spaces",
+  "gate_schema_seen": "2026-12-20-v5 (14 Species-2 keys)",
+  "external_sources": {
+    "attribution_correction": "The verbatim 'flat vs contracting' case split is in Anthropic's Nov-2026 VP!=VNP paper (Def 2.1 / Thm 2.2; App D Def D.1 / Thm D.2), not in OpenAI's VP/VNP paper. OpenAI's Euclidean-geometry preprint proves spectral flats of every finite dimension over every field (thm:flats, Theorem 1.2). Szeider, Zenodo 24630109 (28 Nov 2026) observes that the flat case therefore holds over every field and Lean-checks the combination.",
+    "urls": [
+      "https://zenodo.org/records/24630109",
+      "https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+      "https://github.com/anthropics/formal-math/blob/main/vp-vnp/paper.pdf",
+      "https://raw.githubusercontent.com/xennygrimmato/math/refs/heads/main/research/ports/ideas-ports.md"
+    ],
+    "what_primary_texts_say": "Anthropic splits the arithmetic-geometry argument into a flat case (existence of arbitrarily large Euclidean spectral flats) and a contracting case (a strict contraction inequality for spectral prices, equivalent to a ports/Poincare inequality). OpenAI proves the flat case over every field; the contracting branch is then unnecessary. This is a property of the class of tensor spectral points over a field, not a partition of graph spectral points.",
+    "graph_tensor_analogue": "Tomar, 'Euclidean prices for tensors and graphs', Hexagon 2612.00226 v5 (2 Dec 2026) develops Euclidean price geometry for graph tensors and determines asymptotic rank of graph tensors for most 7-vertex graphs (incl. C7) under hypotheses. It is a tensor-spectrum invariant, not a Vrana graph spectral point, and gives no bound on Theta(C7).",
+    "verdict": "No faithful analogue of the Anthropic flat-vs-contracting dichotomy exists for Vrana's Delta(G,<=) on C7 vs Cbar7: there is no field characteristic, no finite set of tensor sites, no binary wires, and no linear maps in the graph semiring definition; the Euclidean object in Delta(G,<=) is the classical Lovasz theta body (a Gram spectrahedron), whose existence does not decide Theta(C7)."
+  },
+  "cohom_poset": {
+    "order_definition": "G <= H iff there is a homomorphism bar(G) -> bar(H) (Vrana co-homomorphism)",
+    "strict_upper_sets": {
+      "K2": [
+        "P3",
+        "P6",
+        "C4",
+        "C5",
+        "C7",
+        "Cbar7",
+        "C9",
+        "Pet"
+      ],
+      "P3": [
+        "P6",
+        "C4",
+        "C5",
+        "C7",
+        "Cbar7",
+        "C9",
+        "Pet"
+      ],
+      "P6": [
+        "C7",
+        "C9",
+        "Pet"
+      ],
+      "C4": [
+        "P3",
+        "P6",
+        "C5",
+        "C7",
+        "Cbar7",
+        "C9",
+        "Pet"
+      ],
+      "C5": [
+        "P6",
+        "C7",
+        "C9",
+        "Pet"
+      ],
+      "C7": [
+        "C9",
+        "Pet"
+      ],
+      "Cbar7": [
+        "P6",
+        "C5",
+        "C7",
+        "C9",
+        "Pet"
+      ],
+      "C9": [],
+      "Pet": []
+    },
+    "verified_chain": [
+      "Cbar7 <= C5 <= P6 <= C7 <= C9",
+      "Cbar7 <= C5 <= P6 <= C7 <= Pet",
+      "K2 <= every nonempty graph in the poset",
+      "P6 <= C7, P6 <= C9, P6 <= Pet"
+    ]
+  },
+  "forced_values": {
+    "phi_Kbar_m": "m (additivity under disjoint union, phi(K1)=1)",
+    "phi_P6": 3.0,
+    "phi_C5_range": [
+      2.23606797749979,
+      2.5
+    ],
+    "phi_P3": 2.0,
+    "phi_C4": 2.0
+  },
+  "value_relaxation": {
+    "x_range_without_extra_assumptions": [
+      3.2588407547461085,
+      3.317667207394096
+    ],
+    "y_range": [
+      "7/x <= y <= 7/3",
+      "2.109916264174742 < y <= 7/3"
+    ],
+    "note": "The bare poset + alpha + fractional-clique-cover + complement-duality inequalities admit points with phi(C7) < vartheta(C7): the value relaxation is NONEMPTY.  At x=3.26 the window is y in [2.147239, 2.333333]; if phi(C5)=sqrt(5) (Lovasz-flat on C5) it narrows to [2.147239, 2.236068].  This is the Stage-37 wedge.",
+    "rational_value_relaxation_witness_NOT_A_SPECTRAL_POINT": {
+      "x_phi_C7": 3.26,
+      "y_phi_Cbar7": 2.2,
+      "C5": 2.24,
+      "C9": 4.2,
+      "Pet": 4.2,
+      "checks": "alpha<=v<=chi_bar_f, monotonicity Cbar7<=C5<=P6<=C7<=C9,Pet, P3=2, C4=2, P6=3, Kbar_m=m, xy=7.172>=7"
+    },
+    "note_on_witness": "This rational tuple satisfies every value inequality and would pass the Species-2 numeric gate. It is NOT a Vrana point: no body family realizes it. It shows the finite value LP alone cannot exclude a contracting point."
+  },
+  "asymmetric_ansatz": {
+    "parameter_c": 0.30685,
+    "definitions": {
+      "C_C7": "conv_{down}( TH(Cbar7) union { c * 1_7 } )",
+      "C_Cbar7": "TH(C7) intersect { b >= 0 : sum_v b_v <= 1/c }",
+      "C_C5": "TH(Cbar5)  [the Lovasz/theta corner]",
+      "other_poset_graphs": "C(G) = TH(bar G) (theta corner); P3,C4,P6 are perfect so value = alpha",
+      "products": "C(C5^2)=TH(Cbar5^2) (self-complement); C(C7^2)=conv_down(TH(Cbar7^2) union C(C7) tensor C(C7)); C(C7 x Cbar7)=conv_down(TH(Cbar7 x C7) union C(C7) tensor C(Cbar7)); all have the listed uniform radii x^2 and xy."
+    },
+    "values": {
+      "Kbar_2": 2.0,
+      "Kbar_3": 3.0,
+      "Kbar_4": 4.0,
+      "P3": 2.0,
+      "C4": 2.0,
+      "P6": 3.0,
+      "C9": 4.360089581434065,
+      "Pet": 4.0,
+      "C5": 2.23606797749979,
+      "C7": 3.258921297050676,
+      "Cbar7": 2.1479500000000002,
+      "C5_sq": 5.0,
+      "C7_sq": 10.620568020370461,
+      "C7_x_Cbar7": 7.0
+    },
+    "value_identities": {
+      "x": 3.258921297050676,
+      "y": 2.1479500000000002,
+      "c": 0.30685,
+      "x_times_y": 7.0,
+      "margin_below_vartheta": 0.058745910343419805,
+      "margin_above_vartheta_Cbar7": 0.03803373582525804,
+      "C7_above_lean_lower_margin": 8.123083232280948e-05,
+      "C7_above_audited_lower_margin": 8.054230456755462e-05
+    },
+    "numeric_gate_v5_mirror": {
+      "all_pass": true,
+      "checks": [
+        [
+          "C5_sq>=5",
+          true
+        ],
+        [
+          "C7>=lean_lower",
+          true
+        ],
+        [
+          "C7_sq>=10",
+          true
+        ],
+        [
+          "C7_x_Cbar7>=7",
+          true
+        ],
+        [
+          "P3>=2",
+          true
+        ],
+        [
+          "C4>=2",
+          true
+        ],
+        [
+          "P6>=3",
+          true
+        ],
+        [
+          "C9>=4",
+          true
+        ],
+        [
+          "Pet>=4",
+          true
+        ],
+        [
+          "Kbar_2>=2",
+          true
+        ],
+        [
+          "Kbar_3>=3",
+          true
+        ],
+        [
+          "Kbar_4>=4",
+          true
+        ],
+        [
+          "C5_sq<=C5^2",
+          true
+        ],
+        [
+          "C7_sq<=C7^2",
+          true
+        ],
+        [
+          "C7xCbar7<=C7*Cbar7",
+          true
+        ],
+        [
+          "C5>=sqrt5",
+          true
+        ],
+        [
+          "C7<vartheta-1e-9",
+          true
+        ],
+        [
+          "Cbar7>vartheta(Cbar7)+1e-9",
+          true
+        ],
+        [
+          "C7*Cbar7>=7",
+          true
+        ]
+      ]
+    },
+    "status": "NOT SUBMITTED AS A CANDIDATE.  The finite value tuple passes every Species-2 v5 numeric inequality, but the ansatz is only a partially specified convex-corner family: validity and the screened Kronecker/contravariance pinches pass on the minimal poset, while a global definition of C(G) for all graphs and a proof of full Kronecker closure C(G) tensor C(H) subset C(G boxtimes H) are missing.  Submitting the tuple would be a numeric-gate false positive.  It is a conjecture-level finite screen, not a spectral point."
+  },
+  "axiom_screens": {
+    "validity_C7_exact": {
+      "c<=1/3": true,
+      "max_independent_set_size_C7": 3,
+      "3c": 0.92055,
+      "TH(Cbar7)_subset_STAB(C7)^circ": "standard Lovasz theta inclusion"
+    },
+    "validity_Cbar7": "TH(C7) subset QSTAB(C7)=STAB(Cbar7)^circ; intersection preserves it",
+    "uniform_radii": {
+      "c(C7)": 0.30685,
+      "c(Cbar7)": 0.4655601852929537,
+      "theta_reference_c0": 0.3014166091678203,
+      "C7_value": 3.258921297050676,
+      "Cbar7_value": 2.1479500000000002
+    },
+    "contravariance_Cbar7_to_C5": {
+      "num_cohoms": 70,
+      "every_map_is_verified_cohom": true,
+      "sorted_multiplicity_types": [
+        [
+          1,
+          1,
+          1,
+          2,
+          2
+        ]
+      ],
+      "max_over_TH(Cbar5)_of_weighted_sum": 3.196557662718716,
+      "threshold_1_over_c": 3.258921297050676,
+      "passes": true,
+      "note": "matches the 3.196558 cross-graph pinch of map section 5"
+    },
+    "screened_pinches": {
+      "validity_apex_x_theta_on_C7xC7": {
+        "max_c_times_theta": 0.9461320477898709,
+        "passes_1": true,
+        "source": "alternating MWIS/theta, explore1.py (30 starts); witness max 3.0838724"
+      },
+      "kronecker_validity_C7_x_Cbar7": {
+        "diagonal_independent_set": "{(v,v): v in V(C7)} size 7",
+        "forced_constraint": "c * sum_v y_v <= 1 for all y in C(Cbar7)",
+        "max_c_times_weighted_theta_at_diag": 1.0,
+        "passes_1": true,
+        "note": "tight by construction of the sum cut; all other tested independent sets give <=1"
+      },
+      "validity_apex_x_theta_on_C5_x_C7": {
+        "max_c_times_theta": 0.980703890921887,
+        "passes_1": true,
+        "source": "explore6/explore7 corrected body C(C5)=TH(Cbar5)"
+      }
+    }
+  },
+  "definitions": {
+    "vrana_point": "phi: finite graphs -> R_{>=0} with phi(G boxplus H)=phi(G)+phi(H), phi(G boxtimes H)=phi(G)phi(H), phi(K1)=1, and G<=H (co-homomorphism order) => phi(G)<=phi(H).  Equivalently a convex anti-blocking family C(G) satisfying (V1) C(G) subset STAB(G)^circ, (V2) C(G) tensor C(H) subset C(G boxtimes H), (V3) contravariance for co-homomorphisms.",
+    "euclidean_flat_reference": "The Lovasz theta point, C_theta(G)=TH(Gbar), phi_theta(G)=vartheta(G): its corner is a Gram spectrahedron.  This is the only canonical Euclidean/Hilbertian object in Delta(G,<=).  (It is not itself a 'large flat' theorem: existence is classical and gives no C7 contraction.)",
+    "flat_at_G": "phi(G) = vartheta(G) (matches the Euclidean reference at G).",
+    "contracting_at_G": "phi(G) < vartheta(G) (strict contraction below the Euclidean reference).",
+    "E_vs_Ebar_ratio": "rho(phi) = phi(C7) phi(Cbar7) / 7 >= 1; flat (complement-tight) if rho=1, strictly contracting if rho>1.",
+    "cohom_chain_contraction": "Contraction along Cbar7 <= C5 <= P6 <= C7 <= C9,Pet means strict inequalities. Since phi(P6)=3 and phi(C5) in [sqrt5,5/2], a point with phi(C7)<vartheta is strictly contracting at C7 and forces phi(C7)<=phi(C9),phi(Pet).",
+    "clique_flat_point": "phi = chi_bar_f is the pointwise maximal spectral point (C(G) smallest / clique-saturated).  It gives 3.5 on C7 > vartheta, so clique-flat points cannot beat vartheta; the contracting-theta direction is the only live one.",
+    "structural_verdict": "The Anthropic/OpenAI flat-vs-contracting case split is a property of a tensor spectral class over a field (existence of Euclidean spectral flats vs a strict contraction / ports inequality).  Vrana's Delta(G,<=) has no field, sites, wires, linear maps or Euclidean flats; the only faithful graph-side analogue is the single theta (Gram) point.  Therefore no faithful 'flat case exists => contracting case impossible' hinge exists on C7/Cbar7.  In particular, the existence of the theta point (flat at vartheta) does NOT exclude a contracting point phi(C7)<vartheta; excluding it is exactly the open problem Theta(C7)=vartheta(C7)."
+  },
+  "verdicts": {
+    "poset": "Exact co-hom order computed: Cbar7 <= C5 <= P6 <= C7 <= C9,Pet; K2 <= all; C7 not <= C5; C5 not <= Cbar7.",
+    "flat_vs_contracting_analogue": "NO faithful analogue; see definitions.structural_verdict.",
+    "candidates": "None submitted. Raw ansatz values satisfy the 14-key Species-2 v5 numeric gate, but the ansatz is only a finite-poset convex-corner screen and has no global graph functional / full Kronecker-closure proof. No manifest.json or candidate/ directory was created and no gate_result.json was produced.",
+    "kills": [
+      "Value relaxation alone cannot exclude a contracting point (rational witness x=3.26,y=2.2).",
+      "Prior-art kills: Vrana E_alpha^QR and vertex-transitive convex-corner interpolations (cycle23 Thm B23.2); standalone 2-copy Vrana convex corners (cycle8-13, Thm B11.1).",
+      "Gate-only false-positive risk: raw finite tuple passes v5 schema; this is recorded, not submitted."
+    ]
+  }
+}

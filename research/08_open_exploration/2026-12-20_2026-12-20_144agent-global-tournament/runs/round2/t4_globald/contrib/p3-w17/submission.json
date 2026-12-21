@@ -1,0 +1,52 @@
+{
+  "agent": "p3-w17",
+  "pod": "pod3_globald",
+  "workstream": "t4_globald",
+  "round": 2,
+  "tree": "c5f2cc0dd3e255de",
+  "order": "ORD-8",
+  "worker_dir": "runs/round2/t4_globald/contrib/p3-w17",
+  "claim": "Variational/spectral all-d dual route on the Fourier-zero optimal-face constraint system Q_d(rho)={x>=0 on Z_7^d: sum x=rho^d, xhat=0 on B_0\\{0}, 2^d-clique sums (K*x)(a)<=1} fails by an exact sharp obstruction: for every d>=1, Q_d(rho) is nonempty iff rho<=7/2, because the uniform vector x_a=rho^d/7^d has all nonprincipal Fourier coefficients zero and every 2^d-clique sums to (2rho/7)^d; summing clique inequalities gives the converse. Hence any inequality valid on those constraints has sharp constant >=7/2 and cannot prove rho_*<vartheta (exact gap 7/2-vartheta=0.18233279260590418). The natural weighted-Parseval Boolean Fourier-uncertainty bound rho_unc(d)=[7^d(2^d-w_min(d))/(4^d-w_min(d))]^(1/d), w_min(d)=lambda*mu^(d-1), lambda=4cos^2(3pi/7)=2-2cos(pi/7), mu=4cos^2(2pi/7), gives rho_unc(1)=vartheta exactly but rho_unc(2)=3.395398107, rho_unc(3)=3.437314454, rho_unc(4)=3.461065401, rho_unc(5)=3.475082099, rho_unc(6)=3.483648638, rho_unc(7)=3.489044861 (all >vartheta), tending to 7/2; so it proves no sub-vartheta all-d bound at d>=2. Corrected benchmark records d4 M=108, d5 M=367, d6 M=1118, d7 M=3670/M=3686 are verified unique independent sets with saturated weighted Parseval W=G(N-G) but nonzero nonprincipal B_0 leakage 6.929%/5.993%/4.590%/1.751%/2.046%, hence lie outside the Fourier-zero optimal face. No Species-1 candidate packaged; finite diagnostics are numerical only; no Theta(C7) bound.",
+  "status": "proved (written proof)",
+  "all_d_proof_status": {
+    "theta_upper_bound_proved": false,
+    "all_d_obstruction_proved": false,
+    "route_verdict": "FAILED with exact sharp no-go: the Fourier-zero + clique constraint system has optimum rho=7/2 for every d (uniform vector); the weighted-Parseval Fourier-uncertainty dual gives rho_unc(1)=vartheta but rho_unc(d)>vartheta for all d>=2 and rho_unc(d)->7/2. No dual certificate of rho_*<vartheta exists from these hypotheses.",
+    "proved_written": [
+      "Uniform-vector theorem: sup{rho: Q_d(rho) nonempty} = 7/2 for every d>=1; uniform x_a=rho^d/7^d satisfies all nonprincipal Fourier zeros and all 2^d-clique sums <=1 iff rho<=7/2.",
+      "Weighted-Parseval Boolean bound rho_unc(d) formula and exact identity rho_unc(1)=vartheta; strict rho_unc(d)>vartheta for d>=2; limit 7/2 (numerical table d=1..12, float64)."
+    ],
+    "numerical_only": [
+      "Corrected-benchmark record diagnostics (full 7^d FFT: B_0 leakage fractions, weighted Parseval W/cap, record rates).",
+      "Weighted-Parseval rho_unc(d) table values for d=1..12."
+    ],
+    "open_for_repair": "Any all-d proof must add a constraint excluding the uniform vector (Booleanity plus degree-4/Lasserre-2 3-point moments, Lovasz complementary-slackness quadratic at rho<vartheta, or a nonconvex inverse theorem) and quantitatively beat the 7/2 wall."
+  },
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": ["script.py"],
+  "outputs": ["output.json"],
+  "files": ["README.md", "script.py", "output.json", "submission.json"],
+  "key_results": {
+    "theta_C7_vartheta": 3.317667207394096,
+    "seven_halves": 3.5,
+    "exact_gap_seven_halves_minus_theta": 0.18233279260590418,
+    "rho_unc_by_d": {"1": 3.3176672073940954, "2": 3.395398107, "3": 3.437314454, "4": 3.461065401, "5": 3.475082099, "6": 3.483648638, "7": 3.489044861, "12": 3.498182943},
+    "uniform_vector_feasible_at_theta_d1_to_7": true,
+    "uniform_vector_feasible_at_rho_7_over_2": true,
+    "all_records_independent": true,
+    "all_records_in_fourier_zero_face": false,
+    "corrected_benchmark": "d4 M=108; d5 M=367; d6 M=1118; d7 M=3670 and M=3686",
+    "d6_M1118_b0_nonprincipal_leakage_fraction": 0.045895528
+  },
+  "falsifier": "The uniform-vector no-go is refuted by any d>=1, rho>7/2 and x>=0 with sum x=rho^d, xhat=0 on B_0\\{0}, all 2^d-clique sums <=1 (impossible: summing clique inequalities gives 2^d rho^d<=7^d). The weighted-Parseval table is refuted by finding at some d>=2 a 0/1 x with sum x=rho^d, xhat=0 on B_0\\{0}, clique sums <=1 and rho^d>7^d(2^d-w_min(d))/(4^d-w_min(d)), w_min(d)=4cos^2(3pi/7)*(4cos^2(2pi/7))^(d-1). Record diagnostics are refuted by rerunning script.py (CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error script.py > output.json) and checking the full-7^d FFT values.",
+  "closed_bucket_check": {
+    "closest_buckets": [17, 21, 27, 20],
+    "why_not_closed": "This is a T-4 all-d variational dual-certificate attempt, not another fixed-record diagnostic: it proves an exact no-go for the Fourier-zero + 2^d-clique constraint system (sharp constant 7/2) and derives/refutes the natural all-d weighted-Parseval Fourier-uncertainty bound (rho_unc(1)=vartheta, rho_unc(d)>vartheta for d>=2). It re-analyzes rather than re-proposes Bucket 21 weighted Parseval water-filling and Bucket 17 single-kernel L^{2q}/Bohr bias, and does not use any fixed-level Lasserre/Terwilliger SDP (Bucket 27) or degree-2 RLT/Shor LP (Bucket 20); the no-go sharpness is exactly what shows those Fourier-plus-clique hypotheses are insufficient. No new Theta(C7) bound is claimed.",
+    "prior_art_queries": [
+      "grep optimal-face-booleanity notes for uniform vector / x_v=theta^d/7^d / weighted Parseval / w_min (found uniform point noted as feasible interior starting point; no 7/2 sharp no-go found)",
+      "read MASTER_OBSTRUCTION_MAP_2026-12-20.md Buckets 17, 21, 22, 27 and MASTER_OBSTRUCTION_MAP_APPEND_01.md",
+      "read T-4 teammates p3-w01 (corrected benchmark E3 M=1118), p3-w02 (canonical Fourier diagnostics), p3-w03 (prior-art/Bucket audit), p3-w08 (exact autocorrelation identity no-go), p3-w12 (scaling audit), p3-w18 (entropy+Fourier gap), p3-w20 (independent audit), p3-w23 (T4-BOHR-LINF-1118 candidate)"
+    ]
+  }
+}

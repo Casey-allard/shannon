@@ -1,0 +1,42 @@
+{
+  "agent": "p3-w02",
+  "pod": "pod3_globald",
+  "subteam": "spectral_bohr",
+  "worker_dir": "runs/round1/pod3_globald/workers_lead/p3-w02",
+  "claim": "Independent float64-FFT recomputation of the exp111 canonical Bohr/Fourier diagnostics on five staged record codes (d=4 M=108; d=5 M=367; d=6 M=1109; d=7 M=3670 JSON and M=3686 txt): non-principal b=1 mass is 63.4240%, 53.5650%, 35.3363%, 20.0494% (M3670), 24.1865% (M3686); max_{chi!=0}|xhat|/M is 0.684613, 0.674063, 0.679184, 0.740581, 0.692482; L4=sum|xhat|^4/M^4 is 4.411664, 6.183431, 4.286540, 14.288909, 8.349088; heavy b=1 modes at |xhat|/M>=0.25 number 34, 52, 70, 72, 70 with exact F_7 ranks 4/4, 5/5, 6/6, 7/7, 7/7; the literal single-coordinate 3-consecutive-coset slab max is 46.17%, 44.01%, 47.40%, 47.38%, 45.92% of non-principal mass (NOT 88-93%; b=1..3 Hamming shells give 92.78%, 91.61%, 90.25%, 89.73%, 89.37%). Finite-level diagnostics only; no Theta(C7) bound.",
+  "status": "numerical",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": ["script.py"],
+  "outputs": ["output.json"],
+  "files": ["README.md"],
+  "falsifier": "Re-run: CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error script.py > output.json; any difference from the recorded mass fractions, heavy-mode counts/F_7 ranks, autocorrelation audit (adjacent_pairs=0), exact E_add/L4 rationals, or from the pod-root canonical_stats.json (max_abs_diff currently 0.0) refutes this submission. For the 88-93% wording, an exp111 source defining a different slab statistic would supersede the literal coordinate-slab reading recorded here.",
+  "key_values": {
+    "M108_d4": {"M": 108, "nonprincipal_b1": 0.6342400396538367, "max_nonprincipal_abs_xhat_over_M": 0.6846130347527161, "L4": 4.411663730075399, "heavy_b1_count": 34, "heavy_b1_f7_rank": 4, "single_coord_3coset_slab_max": 0.4617117274179291},
+    "M367_d5": {"M": 367, "nonprincipal_b1": 0.5356495831951494, "max_nonprincipal_abs_xhat_over_M": 0.6740633834483571, "L4": 6.183431007024936, "heavy_b1_count": 52, "heavy_b1_f7_rank": 5, "single_coord_3coset_slab_max": 0.44006639698377836},
+    "M1109_d6": {"M": 1109, "nonprincipal_b1": 0.3533630761177585, "max_nonprincipal_abs_xhat_over_M": 0.6791843032152293, "L4": 4.286540301224855, "heavy_b1_count": 70, "heavy_b1_f7_rank": 6, "single_coord_3coset_slab_max": 0.47404936703272404},
+    "M3670_d7": {"M": 3670, "nonprincipal_b1": 0.20049387742674124, "max_nonprincipal_abs_xhat_over_M": 0.7405813207414514, "L4": 14.288909234401403, "heavy_b1_count": 72, "heavy_b1_f7_rank": 7, "single_coord_3coset_slab_max": 0.4737943090810018},
+    "M3686_d7": {"M": 3686, "nonprincipal_b1": 0.2418648521821767, "max_nonprincipal_abs_xhat_over_M": 0.6924822313683227, "L4": 8.349088025258194, "heavy_b1_count": 70, "heavy_b1_f7_rank": 7, "single_coord_3coset_slab_max": 0.45923088675594603}
+  },
+  "checks": {
+    "independence_audit_all_full_sets": true,
+    "adjacent_pairs_all_zero": true,
+    "parseval_relative_error_all_zero": true,
+    "autocorrelation_rounding_max_abs_error": 2.2737367544323206e-12,
+    "canonical_stats_crosscheck_max_abs_diff": 0.0,
+    "exact_integer_quantities": "neighbour autocorrelation, F_7 ranks, heavy counts, additive energy E_add exact",
+    "exact_rational_quantities": "L4 = 7^d E_add / M^4 (numerators/denominators in output.json)"
+  },
+  "closed_bucket_check": {
+    "closest_buckets": [18, 12, 17],
+    "why_not_closed": "No new mechanism and no candidate: this is an independent finite-level diagnostic recomputation inside closed Bucket 18 (Multi-Mode Bohr-Set Dichotomy), with Bucket 12 (L4 additive energy) and Bucket 17 (Bohr bias) as context. It breaks no closed assumption, does not claim a Theta(C7) bound, and does not move the corridor.",
+    "prior_art_queries": [
+      "find research -path '*/runs/round1' -prune -o -iname '*exp111*' -print",
+      "rg -l --glob '!**/runs/round1/**' 'exp111' research",
+      "rg -l --glob '!**/runs/round1/**' -i 'bohr.{0,30}(bias|heavy|condens)|heavy.{0,20}mode|b1_mass|max_nonprincipal|three.consecutive.coset' research",
+      "rg -l --glob '!**/runs/round1/**' -i 'consecutive coset|3-coset|3 coset|three.*cosets|slab' research",
+      "rg -l --glob '!**/runs/round1/**' 'heavy_b1|b1_mass_fraction|b0_nonprincipal|max_nonprincipal|three_consecutive|consecutive_coset' ."
+    ],
+    "queries_outcome": "No exp111 source/report exists outside runs/round1; exp111 is cited only in the campaign README/COMMON_BRIEF/MASTER_OBSTRUCTION_MAP. No prior copy of these diagnostic fields was found. The 88-93% '3 consecutive cosets' definition could not be recovered from the archive."
+  }
+}

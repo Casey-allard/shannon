@@ -1,0 +1,2813 @@
+{
+  "worker": "p5-w05",
+  "modules": [
+    {
+      "module": "ShannonC7.FrontierLower",
+      "path": "ShannonC7/FrontierLower.lean",
+      "lines": 1442,
+      "declaration_counts": {
+        "def": 26,
+        "theorem": 47,
+        "lemma": 0,
+        "structure": 2,
+        "abbrev": 1
+      },
+      "key_definitions": [
+        {
+          "name": "ShannonC7.AuxPartition",
+          "kind": "structure",
+          "signature": "AuxPartition (core : PortCore G) : Type*",
+          "summary": "3-way auxiliary partition (O,H,V) with internal independence, pairwise non-closeness, and avoidance of opposite ports P0/P1."
+        },
+        {
+          "name": "ShannonC7.PartGadget",
+          "kind": "structure",
+          "signature": "PartGadget (G : SimpleGraph α)",
+          "summary": "Pairs a PortCore G with an AuxPartition core."
+        },
+        {
+          "name": "ShannonC7.AsymProfile.prodXupg1",
+          "kind": "def",
+          "signature": "AsymProfile → AsymProfile → AsymProfile",
+          "summary": "Profile arithmetic for left-auxiliary upgrading via the right core B∪P0/P1."
+        },
+        {
+          "name": "ShannonC7.AsymProfile.prodXupg2",
+          "kind": "def",
+          "signature": "AsymProfile → AsymProfile → AsymProfile",
+          "summary": "Profile arithmetic for right-auxiliary upgrading via the left core B∪P0/P1."
+        },
+        {
+          "name": "ShannonC7.PartGadget.prodStd",
+          "kind": "def",
+          "signature": "PartGadget G → PartGadget H → PartGadget (G ⊠ H)",
+          "summary": "Standard aligned product gadget operator."
+        },
+        {
+          "name": "ShannonC7.PartGadget.prodXupg1",
+          "kind": "def",
+          "signature": "PartGadget G → PartGadget H → PartGadget (G ⊠ H)",
+          "summary": "Product operator upgrading the left auxiliary via the right core."
+        },
+        {
+          "name": "ShannonC7.PartGadget.prodXupg2",
+          "kind": "def",
+          "signature": "PartGadget G → PartGadget H → PartGadget (G ⊠ H)",
+          "summary": "Product operator upgrading the right auxiliary via the left core."
+        },
+        {
+          "name": "ShannonC7.frontierCard",
+          "kind": "def",
+          "signature": "frontierCard : ℕ",
+          "summary": "113-digit cardinality of the explicit independent set in C₇^⊠220."
+        },
+        {
+          "name": "ShannonC7.c7_lower_num",
+          "kind": "def",
+          "signature": "c7_lower_num : ℕ := 3258822357711717",
+          "summary": "Numerator of the frontier rational lower bound."
+        },
+        {
+          "name": "ShannonC7.c7_lower_den",
+          "kind": "def",
+          "signature": "c7_lower_den : ℕ := 1000000000000000",
+          "summary": "Denominator 10^15."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.card_le_indepNum",
+          "kind": "theorem",
+          "statement": "∀ (g : PartGadget G), g.asymProfile.a ≤ G.indepNum",
+          "summary": "Reduces the gadget profile's first coordinate to an independence-number lower bound."
+        },
+        {
+          "name": "ShannonC7.prodStd_asymProfile",
+          "kind": "theorem",
+          "statement": "(g1.prodStd g2).asymProfile = ...",
+          "summary": "Profile law for prodStd."
+        },
+        {
+          "name": "ShannonC7.prodXupg1_asymProfile",
+          "kind": "theorem",
+          "statement": "(g1.prodXupg1 g2).asymProfile = g1.asymProfile.prodXupg1 g2.asymProfile",
+          "summary": "Profile law for prodXupg1."
+        },
+        {
+          "name": "ShannonC7.prodXupg2_asymProfile",
+          "kind": "theorem",
+          "statement": "(g1.prodXupg2 g2).asymProfile = g1.asymProfile.prodXupg2 g2.asymProfile",
+          "summary": "Profile law for prodXupg2."
+        },
+        {
+          "name": "ShannonC7.gamma6Pow4_card_le_cycleGraph7_indepNum",
+          "kind": "theorem",
+          "statement": "gamma6Pow4_card_le_cycleGraph7_indepNum : ... ≤ (SimpleGraph.cycleGraph 7).indepNum",
+          "summary": "4-fold Γ₆ pullback weight-to-independence reduction."
+        },
+        {
+          "name": "ShannonC7.frontierCard_le_indepNum",
+          "kind": "theorem",
+          "statement": "frontierCard ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 220).indepNum",
+          "summary": "Certifies the explicit d=220 independent set from the gadget DAG."
+        },
+        {
+          "name": "ShannonC7.c7_lower_frontier",
+          "kind": "theorem",
+          "statement": "(c7_lower_num : ℝ)/(c7_lower_den : ℝ) ≤ shannonCapacity (SimpleGraph.cycleGraph 7)",
+          "summary": "First pure-kernel lower bound 3.258822357712... in the hierarchy."
+        },
+        {
+          "name": "ShannonC7.c7_lower_gt_bpz_v1",
+          "kind": "theorem",
+          "statement": "(3258805369885465 : ℝ)/10^15 < c7_lower_num/c7_lower_den",
+          "summary": "Strict comparison against the earlier BPZ benchmark."
+        }
+      ],
+      "reusable_for": [
+        "AuxPartition/PartGadget tower operators (prodStd, prodXupg1, prodXupg2) for any graph lower bound",
+        "Γ₆^⊠4 weighted-pullback pattern and its card_to_indepNum reduction",
+        "base gadget/DAG pattern reused by PortfolioLower and all later towers"
+      ],
+      "notes": "Imports ValidTuple, HeteroLayered, Decimal. Pure-kernel proof of the 113-digit cardinality; header claims zero sorry/native_decide and axioms ⊆ {propext, Classical.choice, Quot.sound}."
+    },
+    {
+      "module": "ShannonC7.PortfolioLower",
+      "path": "ShannonC7/PortfolioLower.lean",
+      "lines": 643,
+      "declaration_counts": {
+        "def": 28,
+        "theorem": 41,
+        "lemma": 0,
+        "structure": 0,
+        "abbrev": 6
+      },
+      "key_definitions": [
+        {
+          "name": "ShannonC7.AuxPartition.mapIso",
+          "kind": "def",
+          "signature": "AuxPartition c → AuxPartition (c.mapIso e)",
+          "summary": "Transports an AuxPartition along a graph isomorphism."
+        },
+        {
+          "name": "ShannonC7.AuxPartition.upg1FreeJ",
+          "kind": "def",
+          "signature": "PartGadget G → PartGadget H → AuxPartition a₂' → independent J₂ → AuxPartition ...",
+          "summary": "Decoupled free-J upgrading: uses an independent set J₂ of the right graph to enlarge the left auxiliary partition."
+        },
+        {
+          "name": "ShannonC7.portfolioCard",
+          "kind": "def",
+          "signature": "portfolioCard : ℕ",
+          "summary": "113-digit exact independent-set cardinality in C₇^⊠220."
+        },
+        {
+          "name": "ShannonC7.c7_portfolio_num",
+          "kind": "def",
+          "signature": "c7_portfolio_num : ℕ := 3258827798879807",
+          "summary": "Numerator of the portfolio lower bound."
+        },
+        {
+          "name": "ShannonC7.c7_portfolio_den",
+          "kind": "def",
+          "signature": "c7_portfolio_den : ℕ := 1000000000000000",
+          "summary": "Denominator 10^15."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.AuxPartition.upg1FreeJ_cards",
+          "kind": "theorem",
+          "statement": "card identities for the upg1FreeJ auxiliary partition",
+          "summary": "Exact cardinality formula of the decoupled free-J upgrade."
+        },
+        {
+          "name": "ShannonC7.AuxPartition.exists_upg1FreeJ_iso",
+          "kind": "theorem",
+          "statement": "existence of an isomorphic upgraded PartGadget with a prescribed independent J₂",
+          "summary": "Packages upg1FreeJ for recursive tower construction."
+        },
+        {
+          "name": "ShannonC7.gamma6TripleBlock_card",
+          "kind": "theorem",
+          "statement": "cardinality of a Γ₆^⊠3 block",
+          "summary": "Block-cardinality input for the three-fold pullback."
+        },
+        {
+          "name": "ShannonC7.gamma6Pow3_weight_le_indepNum",
+          "kind": "theorem",
+          "statement": "21-term Γ₆^⊠3 weighted list bound ≤ indepNum",
+          "summary": "General weighted pullback for Γ₆^⊠3."
+        },
+        {
+          "name": "ShannonC7.gamma6Pow3_card_le_strongPow_indepNum",
+          "kind": "theorem",
+          "statement": "gamma6Pow3_card ≤ strongPow indepNum",
+          "summary": "3-core pullback cardinality theorem."
+        },
+        {
+          "name": "ShannonC7.gamma6Pow4_card_le_strongPow_indepNum",
+          "kind": "theorem",
+          "statement": "gamma6Pow4_card ≤ strongPow indepNum",
+          "summary": "4-pullback case reused from FrontierLower."
+        },
+        {
+          "name": "ShannonC7.portfolioCard_le_indepNum",
+          "kind": "theorem",
+          "statement": "portfolioCard ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 220).indepNum",
+          "summary": "Certifies the portfolio d=220 independent set."
+        },
+        {
+          "name": "ShannonC7.c7_lower_portfolio",
+          "kind": "theorem",
+          "statement": "(c7_portfolio_num : ℝ)/(c7_portfolio_den : ℝ) ≤ shannonCapacity (SimpleGraph.cycleGraph 7)",
+          "summary": "Second rational lower bound 3.258827798880... in the hierarchy."
+        },
+        {
+          "name": "ShannonC7.c7_lower_portfolio_gt_frontier",
+          "kind": "theorem",
+          "statement": "frontier < portfolio (both over ℝ)",
+          "summary": "Strict improvement of portfolio over frontier."
+        }
+      ],
+      "reusable_for": [
+        "Decoupled independent-set upgrading (upg1FreeJ) without consuming the core's auxiliary port",
+        "Γ₆^⊠3 weighted pullback and block-card computations",
+        "Template for recursive tower DAGs with exact cardinality arithmetic"
+      ],
+      "notes": "Imports FrontierLower only. Header states pure-kernel with zero new 5D trie witnesses beyond M3 baseHetero5D."
+    },
+    {
+      "module": "ShannonC7.TandonDataLower",
+      "path": "ShannonC7/TandonDataLower.lean",
+      "lines": 706,
+      "declaration_counts": {
+        "def": 203,
+        "theorem": 228,
+        "lemma": 0,
+        "structure": 1,
+        "abbrev": 0
+      },
+      "key_definitions": [
+        {
+          "name": "ShannonC7.TandonData.T5_fn",
+          "kind": "def",
+          "signature": "StrongPowV (ZMod 7) 5 → StrongPowV (ZMod 7) 5",
+          "summary": "Linear C₇^⊠5 automorphism (w0..w4) ↦ (2-w1,w3,w0,2-w2,w4)."
+        },
+        {
+          "name": "ShannonC7.TandonData.T5_inv",
+          "kind": "def",
+          "signature": "StrongPowV (ZMod 7) 5 → StrongPowV (ZMod 7) 5",
+          "summary": "Inverse of T5_fn."
+        },
+        {
+          "name": "ShannonC7.TandonData.tB5",
+          "kind": "def",
+          "signature": "Trie7 5",
+          "summary": "One of eight base 5D leaf tries tB5,tS5,tPH5,tPV5,tX05,tXH5,tXV5,tX15."
+        },
+        {
+          "name": "ShannonC7.TandonData.tRect0",
+          "kind": "def",
+          "signature": "Trie7 5",
+          "summary": "One of the rectangle factor tries tRect0..tRect16."
+        },
+        {
+          "name": "ShannonC7.TandonData.Vec16",
+          "kind": "structure",
+          "signature": "structure Vec16 where v0..v15 : Nat := 0",
+          "summary": "Deriving BEq/DecidableEq, the 16-bin histogram vector used throughout the tower."
+        },
+        {
+          "name": "ShannonC7.TandonData.Vec16.add",
+          "kind": "def",
+          "signature": "Vec16 → Vec16 → Vec16",
+          "summary": "Componentwise addition of 16-bin histograms."
+        },
+        {
+          "name": "ShannonC7.TandonData.dist10_16_hist",
+          "kind": "def",
+          "signature": "List (Nat × Nat) → List (Nat × Nat) → Vec16",
+          "summary": "10D-to-16-class distribution histogram builder from sorted key/count lists."
+        },
+        {
+          "name": "ShannonC7.TandonData.rectAt",
+          "kind": "def",
+          "signature": "Nat → Trie7 5",
+          "summary": "Indexed 5D rectangle factor selector."
+        },
+        {
+          "name": "ShannonC7.TandonData.inRects",
+          "kind": "def",
+          "signature": "List (Nat × Nat)",
+          "summary": "Rectangle index list for the inner/avoidance data."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.TandonData.tB5_card",
+          "kind": "theorem",
+          "statement": "tB5.card = 359 (and tS5=8, tPH5=8, tPV5=8, tX05=322, tXH5=26, tXV5=19, tX15=45)",
+          "summary": "Exact kernel-checked base-trie cardinalities."
+        },
+        {
+          "name": "ShannonC7.TandonData.tTB5_map_ok",
+          "kind": "theorem",
+          "statement": "trieAll (fun w => tTB5.memBool (T5_fn w)) tB5 = true",
+          "summary": "Membership preservation of the transformed table (one of tT*_map_ok)."
+        },
+        {
+          "name": "ShannonC7.TandonData.tTB5_card_eq",
+          "kind": "theorem",
+          "statement": "tTB5.card = tB5.card",
+          "summary": "Cardinality preservation of the T5-transformed table (one of tT*_card_eq)."
+        },
+        {
+          "name": "ShannonC7.TandonData.c2_exact_val_eq",
+          "kind": "theorem",
+          "statement": "∑ c2_i = 12839823",
+          "summary": "Exact C2 clean count from the c2_i tables."
+        },
+        {
+          "name": "ShannonC7.TandonData.c4_exact_val_eq",
+          "kind": "theorem",
+          "statement": "∑ c4_i = 841760069965664",
+          "summary": "Exact C4 clean count from the c4_i tables."
+        },
+        {
+          "name": "ShannonC7.TandonData.d16_TPH_val_eq",
+          "kind": "theorem",
+          "statement": "dist10_16_hist ... = d16_TPH_val (and similarly for all d16_* tables)",
+          "summary": "Kernel `decide` evaluation of every 16D Vec16 distribution."
+        },
+        {
+          "name": "ShannonC7.TandonData.d15_TB_val_eq",
+          "kind": "theorem",
+          "statement": "lift15 ... = d15_TB_val (and similarly for all d15_* tables)",
+          "summary": "Kernel `decide` evaluation of every 15D Vec16 distribution."
+        },
+        {
+          "name": "ShannonC7.TandonData.c2_0_val_eq",
+          "kind": "theorem",
+          "statement": "countAvoid15 d16_TB_val d5_TB5_val = c2_0_val",
+          "summary": "One of the seven C2 countAvoid15 table equalities."
+        },
+        {
+          "name": "ShannonC7.TandonData.c4_0_val_eq",
+          "kind": "theorem",
+          "statement": "countAvoid30 d15_TB_val d15_TB_val = c4_0_val",
+          "summary": "One of the seven C4 countAvoid30 table equalities."
+        }
+      ],
+      "reusable_for": [
+        "Vec16 16-bin histograms and componentwise addition for any multi-class avoid/count tower",
+        "dist10_16_row / dist10_16_hist distribution kernels",
+        "lift15 / countAvoid15 / countAvoid30 table-propagation pattern",
+        "T5 automorphism and transformed 5D trie kit reused by W2B, Wave18, Wave26"
+      ],
+      "notes": "Definitions live in namespace ShannonC7.TandonData. The file is data-heavy (~409 KB); most tables are kernel `rfl`/`decide` facts. It is imported by TandonLower and by later data modules for T5/T4 tables."
+    },
+    {
+      "module": "ShannonC7.TandonLower",
+      "path": "ShannonC7/TandonLower.lean",
+      "lines": 3550,
+      "declaration_counts": {
+        "def": 29,
+        "theorem": 204,
+        "lemma": 0,
+        "structure": 0,
+        "abbrev": 0,
+        "private_def": 3,
+        "private_theorem": 31
+      },
+      "key_definitions": [
+        {
+          "name": "ShannonC7.T5_iso",
+          "kind": "def",
+          "signature": "strongPow C7 5 ≃g strongPow C7 5",
+          "summary": "Graph isomorphism for the T5 5D automorphism."
+        },
+        {
+          "name": "ShannonC7.T5_pi_iso",
+          "kind": "def",
+          "signature": "strongPowPi C7 5 ≃g strongPowPi C7 5",
+          "summary": "Pi-form T5 automorphism; T10/T15/T30_pi_iso are built from it and strongProdIsoAdd."
+        },
+        {
+          "name": "ShannonC7.baseR5",
+          "kind": "def",
+          "signature": "Realisation Letter Letter.sep (strongPowPi C7 5)",
+          "summary": "Base 5D 7-letter realisation (B,N,A,D,O,H,V) used by every later tower."
+        },
+        {
+          "name": "ShannonC7.R10A",
+          "kind": "def",
+          "signature": "Realisation Letter Letter.sep (strongPowPi C7 10) := s2aProd baseR5.sigma baseR5",
+          "summary": "Asymmetric 10D product realisation; R10 := s2aProd baseR5 baseR5."
+        },
+        {
+          "name": "ShannonC7.s2aFam",
+          "kind": "def",
+          "signature": "Rom_L → Realisation → Realisation → Letter → Finset (V_L × V_R)",
+          "summary": "Seven-letter family (B,N,A,D,O,H,V) on a strong product; the new letters include O,H,V ports."
+        },
+        {
+          "name": "ShannonC7.s2aProd",
+          "kind": "def",
+          "signature": "Realisation G dL → Realisation G dR → Realisation G (dL + dR)",
+          "summary": "Heterogeneous product of Realisations, transported via strongProdIsoAdd."
+        },
+        {
+          "name": "ShannonC7.vec16Eval",
+          "kind": "def",
+          "signature": "Vec16 → (Nat → Nat) → Nat",
+          "summary": "Evaluates a Vec16 histogram against a signature/indicator function."
+        },
+        {
+          "name": "ShannonC7.histEval",
+          "kind": "def",
+          "signature": "List (Nat × Nat) → (Nat → Nat) → Nat",
+          "summary": "Evaluates sorted key/count histograms against a weight function."
+        },
+        {
+          "name": "ShannonC7.m620Card",
+          "kind": "def",
+          "signature": "m620Card : ℕ",
+          "summary": "Exact cardinality of the explicit independent set in C₇^⊠620."
+        },
+        {
+          "name": "ShannonC7.c7_lower_num_m1",
+          "kind": "def",
+          "signature": "c7_lower_num_m1 : ℕ := 3258835618853760",
+          "summary": "Numerator of the Tandon m1 lower bound."
+        },
+        {
+          "name": "ShannonC7.c7_lower_den_m1",
+          "kind": "def",
+          "signature": "c7_lower_den_m1 : ℕ := 1000000000000000",
+          "summary": "Denominator 10^15."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.s2aFam_hindep",
+          "kind": "theorem",
+          "statement": "∀ a, (G_L ⊠ G_R).IsIndepSet (s2aFam R_L R_R a)",
+          "summary": "Independence of all seven product letter classes."
+        },
+        {
+          "name": "ShannonC7.s2aFam_hsep",
+          "kind": "theorem",
+          "statement": "Letter.sep a b = true → Sep (G_L ⊠ G_R) (s2aFam R_L R_R a) (s2aFam R_L R_R b)",
+          "summary": "Pairwise separation of the seven product letter classes."
+        },
+        {
+          "name": "ShannonC7.w_s2aProd",
+          "kind": "theorem",
+          "statement": "seven weight formulas for .w after s2aProd",
+          "summary": "Closed-form cardinality arithmetic on the seven letters for any s2aProd; drives all later tower computations."
+        },
+        {
+          "name": "ShannonC7.vec16Eval_eq_sum",
+          "kind": "theorem",
+          "statement": "vec16Eval (Vec16) g = sum of bin_i * g i",
+          "summary": "Vec16 evaluation as a literal 16-term sum."
+        },
+        {
+          "name": "ShannonC7.sum_trie_eq_histEval",
+          "kind": "theorem",
+          "statement": "sum over a Trie7 of weights = histEval (histOf t) weight",
+          "summary": "Trie-to-histogram evaluation bridge."
+        },
+        {
+          "name": "ShannonC7.countAvoid15_outer",
+          "kind": "theorem",
+          "statement": "outer countAvoid15 evaluation formula",
+          "summary": "Top-level avoid-count expansion used in the data tables."
+        },
+        {
+          "name": "ShannonC7.J10_out_card",
+          "kind": "theorem",
+          "statement": "J10_out.card = ...",
+          "summary": "Exact 10D clean-avoid count (one of the J10/J15/J30/J45 layer card theorems)."
+        },
+        {
+          "name": "ShannonC7.J10_out_indep",
+          "kind": "theorem",
+          "statement": "(strongPowPi C7 10).IsIndepSet J10_out",
+          "summary": "Independence of the 10D clean set."
+        },
+        {
+          "name": "ShannonC7.J10_out_sep_R10N",
+          "kind": "theorem",
+          "statement": "Sep (strongPowPi C7 10) J10_out (R10.P .N)",
+          "summary": "Avoidance/separation from the N port."
+        },
+        {
+          "name": "ShannonC7.c7_lower_m1_card",
+          "kind": "theorem",
+          "statement": "m620Card ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 620).indepNum",
+          "summary": "Certifies the explicit d=620 independent set."
+        },
+        {
+          "name": "ShannonC7.c7_lower_m1_pow_le",
+          "kind": "theorem",
+          "statement": "c7_lower_num_m1^620 ≤ c7_lower_den_m1^620 * m620Card",
+          "summary": "Rational-to-cardinality inequality for the d=620 bound."
+        },
+        {
+          "name": "ShannonC7.c7_lower_m1",
+          "kind": "theorem",
+          "statement": "(c7_lower_num_m1 : ℝ)/(c7_lower_den_m1 : ℝ) ≤ shannonCapacity (SimpleGraph.cycleGraph 7)",
+          "summary": "Third rational lower bound 3.258835618854... in the hierarchy."
+        },
+        {
+          "name": "ShannonC7.c7_lower_m1_gt_portfolio",
+          "kind": "theorem",
+          "statement": "portfolio < tandon_m1",
+          "summary": "Strict improvement over PortfolioLower."
+        },
+        {
+          "name": "ShannonC7.c7_lower_m1_gt_bpz_v2",
+          "kind": "theorem",
+          "statement": "(3258827985920007 : ℝ)/10^15 < c7_lower_num_m1/c7_lower_den_m1",
+          "summary": "Strict comparison against BPZ v2 benchmark."
+        },
+        {
+          "name": "ShannonC7.c7_lower_m1_gt_tandon",
+          "kind": "theorem",
+          "statement": "(3258832620353266 : ℝ)/10^15 < c7_lower_num_m1/c7_lower_den_m1",
+          "summary": "Strict comparison against the earlier Tandon benchmark."
+        },
+        {
+          "name": "ShannonC7.c7_lower_m1_sharp",
+          "kind": "theorem",
+          "statement": "c7_lower_den_m1^620 * m620Card < (c7_lower_num_m1 + 1)^620",
+          "summary": "Sharpness: the d=620 integer root rounds down to c7_lower_num_m1."
+        }
+      ],
+      "reusable_for": [
+        "s2aProd / Realisation Letter tower and its weight formulas w_s2aProd",
+        "Vec16 and sorted-histogram evaluation bridges to Trie7 sums",
+        "T5/T10/T15/T30 coordinate isomorphisms and strongProdIsoAdd reassociation",
+        "J10/J15/J30/J45 layer construction and avoid-count templates reused by every Wave module"
+      ],
+      "notes": "Core reusable library of the lower hierarchy (~198 KB). Imports TandonDataLower, Decimal, PortfolioLower. Contains 3 private defs and 31 private theorems in addition to the public counts listed."
+    },
+    {
+      "module": "ShannonC7.J10ppDataLower",
+      "path": "ShannonC7/J10ppDataLower.lean",
+      "lines": 6379,
+      "declaration_counts": {
+        "def": 637,
+        "theorem": 970,
+        "lemma": 0,
+        "structure": 0,
+        "abbrev": 0,
+        "inductive": 1,
+        "private_def": 1969,
+        "private_theorem": 1823
+      },
+      "key_definitions": [
+        {
+          "name": "ShannonC7.J10ppData.ppRect0",
+          "kind": "def",
+          "signature": "Trie7 5",
+          "summary": "First of 156 factor tries ppRect0..ppRect155."
+        },
+        {
+          "name": "ShannonC7.J10ppData.ppRectAt",
+          "kind": "def",
+          "signature": "Nat → Trie7 5",
+          "summary": "Indexed accessor for the 156 ppRect factor tries."
+        },
+        {
+          "name": "ShannonC7.J10ppData.MTrie7",
+          "kind": "inductive",
+          "signature": "MTrie7 : ℕ → Type | empty | leaf (val : ℕ) | node c0..c6",
+          "summary": "Weighted 7-way radix trie carrying Nat payloads (rename-invariant rectangle indices)."
+        },
+        {
+          "name": "ShannonC7.J10ppData.ppMTrie",
+          "kind": "def",
+          "signature": "MTrie7 5",
+          "summary": "Weighted membership map for the 156 distinct 5D rectangle factors."
+        },
+        {
+          "name": "ShannonC7.J10ppData.T5_keyTrie",
+          "kind": "def",
+          "signature": "MTrie7 5",
+          "summary": "Memoized map from 5D points to their T5-transformed key index."
+        },
+        {
+          "name": "ShannonC7.J10ppData.mergeSortedHist",
+          "kind": "def",
+          "signature": "List (Nat × Nat) → List (Nat × Nat) → List (Nat × Nat)",
+          "summary": "Linear merge of sorted key/count histograms."
+        },
+        {
+          "name": "ShannonC7.J10ppData.histOf_pp",
+          "kind": "def",
+          "signature": "Trie7 5 → List (Nat × Nat)",
+          "summary": "Sorted histogram of a 5D trie using ppMTrie/T5_keyTrie keys."
+        },
+        {
+          "name": "ShannonC7.J10ppData.dist10_16_hist_pp",
+          "kind": "def",
+          "signature": "List (Nat × Nat) → List (Nat × Nat) → Vec16",
+          "summary": "10D 16-class distribution histogram for the ++ witness."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.J10ppData.ppMTrie_testBit",
+          "kind": "theorem",
+          "statement": "ppMTrie membership/bitmask test equals the rectangle-index predicate",
+          "summary": "Soundness of the weighted rectangle membership map."
+        },
+        {
+          "name": "ShannonC7.J10ppData.T5_keyTrie_ok",
+          "kind": "theorem",
+          "statement": "allVals predicate for the T5 key map holds",
+          "summary": "Soundness of the memoized T5 key trie."
+        },
+        {
+          "name": "ShannonC7.J10ppData.T5_keyTrie_getVal_eq",
+          "kind": "theorem",
+          "statement": "getVal w = expected T5 key (for w in support)",
+          "summary": "Exact lookup semantics of T5_keyTrie."
+        },
+        {
+          "name": "ShannonC7.J10ppData.t5ppRect0_card_eq",
+          "kind": "theorem",
+          "statement": "t5ppRect0.card = (ppRectAt 0).card (and for all 156 rectangles)",
+          "summary": "Cardinality preservation of every T5-transformed factor."
+        },
+        {
+          "name": "ShannonC7.J10ppData.t5ppRect0_map_ok",
+          "kind": "theorem",
+          "statement": "trieAll (fun w => t5ppRect0.memBool (T5_fn w)) (ppRectAt 0) = true (and for all 156)",
+          "summary": "Membership preservation of every T5-transformed factor."
+        },
+        {
+          "name": "ShannonC7.J10ppData.dist10_16_hist_pp_eq_pre",
+          "kind": "theorem",
+          "statement": "dist10_16_hist_pp hA hB = dist10_16_hist_pre preA hB",
+          "summary": "Bridges the fast chunked precomputation to the specification."
+        },
+        {
+          "name": "ShannonC7.J10ppData.c4_pp_exact_val_eq",
+          "kind": "theorem",
+          "statement": "∑ c4_pp_i = 842152880291812",
+          "summary": "Exact C4 sum for the J10++ witness."
+        },
+        {
+          "name": "ShannonC7.J10ppData.c5_pp_exact_val_eq",
+          "kind": "theorem",
+          "statement": "∑ c5_pp_i = 44533418777857086691200",
+          "summary": "Exact C5 clean count for the J10++ witness."
+        },
+        {
+          "name": "ShannonC7.J10ppData.c1_pp_exact_val_eq / c3_pp_exact_val_eq",
+          "kind": "theorem",
+          "statement": "exact C1/C3 histogram totals (header-documented tables)",
+          "summary": "Lower-layer C1/C3 distributions accompanying C4/C5."
+        }
+      ],
+      "reusable_for": [
+        "Weighted MTrie7 structure and getVal/allVals/inClosedNbrMask checkers for arbitrary rectangle datasets",
+        "Memoized key trie (T5_keyTrie) + sorted merge / chunked precomputation for fast kernel `decide` histograms",
+        "Exact count-sum pattern and 156-rectangle factor set reused by ParityPeakLower and W2B data"
+      ],
+      "notes": "Very large data module (~2.25 MB; 6379 lines). Imports TandonDataLower. Counts include 1969 private defs and 1823 private theorems generated by the chunked histogram pipeline. Header documents 134,753 vertices, 90 pairwise-separated rectangles over 156 distinct 5D sets, 712 distinct vertices."
+    },
+    {
+      "module": "ShannonC7.ParityPeakDataLower",
+      "path": "ShannonC7/ParityPeakDataLower.lean",
+      "lines": 446,
+      "declaration_counts": {
+        "def": 153,
+        "theorem": 193,
+        "lemma": 0,
+        "structure": 0,
+        "abbrev": 0
+      },
+      "key_definitions": [
+        {
+          "name": "ShannonC7.ParityPeakData.T4_fn",
+          "kind": "def",
+          "signature": "StrongPowV (ZMod 7) 5 → StrongPowV (ZMod 7) 5",
+          "summary": "Non-uniform block-0/1 automorphism (w0,w1,w2,w3,w4) ↦ (w0,2-w2,w4,w1,2-w3)."
+        },
+        {
+          "name": "ShannonC7.ParityPeakData.T4_inv",
+          "kind": "def",
+          "signature": "StrongPowV (ZMod 7) 5 → StrongPowV (ZMod 7) 5",
+          "summary": "Inverse of T4_fn."
+        },
+        {
+          "name": "ShannonC7.ParityPeakData.t4B5",
+          "kind": "def",
+          "signature": "Trie7 5",
+          "summary": "One of the T4-transformed base tries t4B5..t4X15."
+        },
+        {
+          "name": "ShannonC7.ParityPeakData.t4TRect0",
+          "kind": "def",
+          "signature": "Trie7 5",
+          "summary": "One of the T4-transformed rectangle tries t4TRect0...."
+        },
+        {
+          "name": "ShannonC7.ParityPeakData.d5_T4_B5_val",
+          "kind": "def",
+          "signature": "Vec16 := ⟨0,14,25,0,320,0,...⟩",
+          "summary": "One of the exact Vec16 distributions under T4."
+        },
+        {
+          "name": "ShannonC7.ParityPeakData.rectAt",
+          "kind": "def",
+          "signature": "Nat → Trie7 5",
+          "summary": "Indexed 5D rectangle factor selector."
+        },
+        {
+          "name": "ShannonC7.ParityPeakData.inRects",
+          "kind": "def",
+          "signature": "List ...",
+          "summary": "Inner-rectangle data used for the avoid_X1 sum."
+        },
+        {
+          "name": "ShannonC7.ParityPeakData.sig5Bool",
+          "kind": "def",
+          "signature": "StrongPowV (ZMod 7) 5 → Bool",
+          "summary": "Boolean 3-signature classifier for 5D points."
+        },
+        {
+          "name": "ShannonC7.ParityPeakData.dist5_3Trie",
+          "kind": "def",
+          "signature": "... → Trie7 5 → Vec16",
+          "summary": "Signature distribution of a 5D trie."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.ParityPeakData.t4B5_card_eq",
+          "kind": "theorem",
+          "statement": "t4B5.card = 359 (and t4S5=8, t4PH5=8, t4PV5=8, t4X05=322, t4XH5=26, t4XV5=19, t4X15=45)",
+          "summary": "Exact cardinalities of the T4-transformed base tries."
+        },
+        {
+          "name": "ShannonC7.ParityPeakData.t4B5_map_ok",
+          "kind": "theorem",
+          "statement": "trieAll (fun w => t4B5.memBool (T4_fn w)) tB5 = true",
+          "summary": "Membership preservation of T4-transformed base tries."
+        },
+        {
+          "name": "ShannonC7.ParityPeakData.t4TRect0_card_eq",
+          "kind": "theorem",
+          "statement": "t4TRect0.card = (rectAt 0).card (and for all transformed rectangles)",
+          "summary": "Cardinality preservation of T4-transformed rectangle factors."
+        },
+        {
+          "name": "ShannonC7.ParityPeakData.t4TRect0_map_ok",
+          "kind": "theorem",
+          "statement": "trieAll (fun w => t4TRect0.memBool (T4_fn w)) (rectAt 0) = true",
+          "summary": "Membership preservation of T4-transformed rectangle factors."
+        },
+        {
+          "name": "ShannonC7.ParityPeakData.c5_exact_val_eq",
+          "kind": "theorem",
+          "statement": "∑ c5_i = 44503522727863088449703",
+          "summary": "Exact non-uniform C5 clean count; header notes +200,450,281,393,856 over uniform T5."
+        },
+        {
+          "name": "ShannonC7.ParityPeakData.inRects_avoid_X1_sum",
+          "kind": "theorem",
+          "statement": "∑ over inRects of countInAvoidX1_pair = 104761",
+          "summary": "Exact inner-rectangle avoidance total."
+        },
+        {
+          "name": "ShannonC7.ParityPeakData.d5_sig_rect0_eq",
+          "kind": "theorem",
+          "statement": "dist5_3Trie sig5Bool (rectAt 0) = d5_sig_rect0 (and for all rects)",
+          "summary": "Kernel-checked 5D signature distributions."
+        },
+        {
+          "name": "ShannonC7.ParityPeakData.inRects_avoid_X1",
+          "kind": "theorem",
+          "statement": "inRects.all ... = true (boolean avoidance cover)",
+          "summary": "Exhaustive Bool check of the inner avoidance cover."
+        }
+      ],
+      "reusable_for": [
+        "Non-uniform 5D automorphism T4 and its transformed table kit",
+        "dist5_3Trie signature-distribution computation pattern",
+        "T4/T5 tables reused by ParityPeakLower, W2BJ15Data, Wave18Data/Wave26Lower"
+      ],
+      "notes": "~215 KB data module (446 lines). Imports TandonDataLower and J10ppDataLower. T4 table validation and C5 sums are pure kernel `decide`/`rfl`."
+    },
+    {
+      "module": "ShannonC7.ParityPeakLower",
+      "path": "ShannonC7/ParityPeakLower.lean",
+      "lines": 2911,
+      "declaration_counts": {
+        "def": 13,
+        "theorem": 159,
+        "lemma": 0,
+        "structure": 0,
+        "abbrev": 0,
+        "private_def": 3,
+        "private_theorem": 48
+      },
+      "key_definitions": [
+        {
+          "name": "ShannonC7.T4_iso",
+          "kind": "def",
+          "signature": "strongPow C7 5 ≃g strongPow C7 5",
+          "summary": "Graph isomorphism form of the T4 coordinate automorphism."
+        },
+        {
+          "name": "ShannonC7.T4_pi_iso",
+          "kind": "def",
+          "signature": "strongPowPi C7 5 ≃g strongPowPi C7 5",
+          "summary": "Pi-form T4 isomorphism."
+        },
+        {
+          "name": "ShannonC7.T10_T4_pi_iso",
+          "kind": "def",
+          "signature": "strongPowPi C7 10 ≃g strongPowPi C7 10",
+          "summary": "Product T4^2 10D isomorphism."
+        },
+        {
+          "name": "ShannonC7.T15_T4_pi_iso",
+          "kind": "def",
+          "signature": "strongPowPi C7 15 ≃g strongPowPi C7 15",
+          "summary": "Product T4^3 15D isomorphism."
+        },
+        {
+          "name": "ShannonC7.T30_T4_pi_iso",
+          "kind": "def",
+          "signature": "strongPowPi C7 30 ≃g strongPowPi C7 30",
+          "summary": "Product T4^6 30D isomorphism."
+        },
+        {
+          "name": "ShannonC7.T45_nonunif_iso",
+          "kind": "def",
+          "signature": "strongPowPi C7 45 ≃g strongPowPi C7 45",
+          "summary": "Non-uniform 45D automorphism built from T4/T5 blocks."
+        },
+        {
+          "name": "ShannonC7.T45_pp_iso",
+          "kind": "def",
+          "signature": "strongPowPi C7 45 ≃g strongPowPi C7 45",
+          "summary": "Final J45++ coordinate isomorphism."
+        },
+        {
+          "name": "ShannonC7.rectPi10_pp",
+          "kind": "def",
+          "signature": "Nat → Nat → Finset (Fin 10 → ZMod 7)",
+          "summary": "10D rectangle block for the ++ witness."
+        },
+        {
+          "name": "ShannonC7.vec16OfRects_pp",
+          "kind": "def",
+          "signature": "... → Vec16",
+          "summary": "Aggregates rectangle contributions into a Vec16 histogram."
+        },
+        {
+          "name": "ShannonC7.m660Card",
+          "kind": "def",
+          "signature": "m660Card : ℕ",
+          "summary": "Exact cardinality of the d=660 parity-peak independent set."
+        },
+        {
+          "name": "ShannonC7.c7_lower_num_parity_peak",
+          "kind": "def",
+          "signature": "c7_lower_num_parity_peak : ℕ := 3258838085571675",
+          "summary": "Numerator of the parity-peak lower bound."
+        },
+        {
+          "name": "ShannonC7.c7_lower_den_parity_peak",
+          "kind": "def",
+          "signature": "c7_lower_den_parity_peak : ℕ := 1000000000000000",
+          "summary": "Denominator 10^15."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.rectPi10_pp_indep",
+          "kind": "theorem",
+          "statement": "independence of a 10D ++ rectangle block",
+          "summary": "Block-level independence of the ++ witness."
+        },
+        {
+          "name": "ShannonC7.rectPi10_pp_sep",
+          "kind": "theorem",
+          "statement": "pairwise separation of 10D ++ rectangle blocks",
+          "summary": "Block-level separation combinatorics."
+        },
+        {
+          "name": "ShannonC7.rectPi10_pp_card",
+          "kind": "theorem",
+          "statement": "exact cardinality of a 10D ++ rectangle block",
+          "summary": "Block cardinality formula."
+        },
+        {
+          "name": "ShannonC7.J10pp_out_card",
+          "kind": "theorem",
+          "statement": "J10pp_out.card = ...",
+          "summary": "10D clean-out cardinality for the ++ witness."
+        },
+        {
+          "name": "ShannonC7.J10pp_out_indep",
+          "kind": "theorem",
+          "statement": "(strongPowPi C7 10).IsIndepSet J10pp_out",
+          "summary": "Independence of J10pp_out."
+        },
+        {
+          "name": "ShannonC7.J10pp_out_sep_R10N",
+          "kind": "theorem",
+          "statement": "Sep ... J10pp_out (R10.P .N)",
+          "summary": "Avoidance of the R10 N-port."
+        },
+        {
+          "name": "ShannonC7.sum_T10_pp_J10_out",
+          "kind": "theorem",
+          "statement": "T10_pp histogram sum = ...",
+          "summary": "10D T4-transformed histogram evaluation."
+        },
+        {
+          "name": "ShannonC7.sum_T15_pp_P_B",
+          "kind": "theorem",
+          "statement": "T15_pp histogram sum on letter B = ...",
+          "summary": "One of the seven 15D letter sums for the ++ tower."
+        },
+        {
+          "name": "ShannonC7.c7_lower_parity_peak_card",
+          "kind": "theorem",
+          "statement": "m660Card ≤ (strongPowPi C7 660).indepNum",
+          "summary": "Certifies the d=660 parity-peak independent set."
+        },
+        {
+          "name": "ShannonC7.shannon_capacity_c7_lower_parity_peak",
+          "kind": "theorem",
+          "statement": "(c7_lower_num_parity_peak : ℝ)/(c7_lower_den_parity_peak : ℝ) ≤ shannonCapacity (SimpleGraph.cycleGraph 7)",
+          "summary": "Fourth rational lower bound 3.258838085572... in the hierarchy."
+        },
+        {
+          "name": "ShannonC7.c7_lower_parity_peak_gt_m1",
+          "kind": "theorem",
+          "statement": "tandon_m1 < parity_peak",
+          "summary": "Strict improvement over TandonLower."
+        },
+        {
+          "name": "ShannonC7.c7_lower_parity_peak_gt_bundle_m660",
+          "kind": "theorem",
+          "statement": "(3258838085571600 : ℝ)/10^15 < parity_peak",
+          "summary": "Comparison against the earlier d=660 bundle benchmark."
+        },
+        {
+          "name": "ShannonC7.c7_lower_parity_peak_sharp",
+          "kind": "theorem",
+          "statement": "den^660 * m660Card < (num+1)^660",
+          "summary": "Sharpness of the d=660 integer root."
+        }
+      ],
+      "reusable_for": [
+        "T45_pp/T4^d isomorphism composition and non-uniform block-upgrade template",
+        "Reusing a data module (J10ppDataLower) plus an automorphism to raise a clean count without new trie witnesses",
+        "d=660 tower scaffolding reused by W2BLower"
+      ],
+      "notes": "Imports TandonLower, ParityPeakDataLower, J10ppDataLower. Namespace ShannonC7. Counts include 3 private defs and 48 private theorems."
+    },
+    {
+      "module": "ShannonC7.W2BJ10Data",
+      "path": "ShannonC7/W2BJ10Data.lean",
+      "lines": 6056,
+      "declaration_counts": {
+        "def": 641,
+        "theorem": 964,
+        "lemma": 0,
+        "structure": 0,
+        "abbrev": 0,
+        "private_def": 1971,
+        "private_theorem": 1823
+      },
+      "key_definitions": [
+        {
+          "name": "ShannonC7.W2BJ10Data.w2bRect0",
+          "kind": "def",
+          "signature": "Trie7 5",
+          "summary": "First of 152 W2B 5D rectangle factor tries."
+        },
+        {
+          "name": "ShannonC7.W2BJ10Data.w2bRectAt",
+          "kind": "def",
+          "signature": "Nat → Trie7 5",
+          "summary": "Indexed accessor for the 152 W2B rectangles."
+        },
+        {
+          "name": "ShannonC7.W2BJ10Data.w2bMTrie",
+          "kind": "def",
+          "signature": "MTrie7 5",
+          "summary": "Weighted membership map for the 152 W2B rectangle factors."
+        },
+        {
+          "name": "ShannonC7.W2BJ10Data.T5_w2b_keyTrie",
+          "kind": "def",
+          "signature": "MTrie7 5",
+          "summary": "Memoized T5 key map for the W2B witness."
+        },
+        {
+          "name": "ShannonC7.W2BJ10Data.histOf_w2b",
+          "kind": "def",
+          "signature": "Trie7 5 → List (Nat × Nat)",
+          "summary": "Sorted histogram of a 5D trie under the W2B key map."
+        },
+        {
+          "name": "ShannonC7.W2BJ10Data.dist10_16_hist_w2b",
+          "kind": "def",
+          "signature": "List (Nat × Nat) → List (Nat × Nat) → Vec16",
+          "summary": "W2B 10D 16-class distribution histogram."
+        },
+        {
+          "name": "ShannonC7.W2BJ10Data.c21_w2b_0_val",
+          "kind": "def",
+          "signature": "Nat",
+          "summary": "One of 21 exact C21 avoid counts for the 45D C21 code; summed in c21_w2b_exact_val_eq."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.W2BJ10Data.w2bRectAt_indep",
+          "kind": "theorem",
+          "statement": "i < 152 → (w2bRectAt i).isIndep = true",
+          "summary": "All 152 W2B rectangle factors are independent."
+        },
+        {
+          "name": "ShannonC7.W2BJ10Data.w2bMTrie_testBit",
+          "kind": "theorem",
+          "statement": "w2bMTrie membership/bitmask equals the W2B rectangle-index predicate",
+          "summary": "Soundness of the weighted W2B rectangle map."
+        },
+        {
+          "name": "ShannonC7.W2BJ10Data.T5_w2b_keyTrie_ok",
+          "kind": "theorem",
+          "statement": "allVals predicate for T5_w2b_keyTrie holds",
+          "summary": "Soundness of the memoized W2B T5 key trie."
+        },
+        {
+          "name": "ShannonC7.W2BJ10Data.T5_w2b_keyTrie_getVal_eq",
+          "kind": "theorem",
+          "statement": "getVal w = expected W2B T5 key",
+          "summary": "Exact lookup semantics of T5_w2b_keyTrie."
+        },
+        {
+          "name": "ShannonC7.W2BJ10Data.c4_w2b_exact_val_eq",
+          "kind": "theorem",
+          "statement": "∑ c4_w2b_i = 842153256554016",
+          "summary": "Exact W2B C4 clean count."
+        },
+        {
+          "name": "ShannonC7.W2BJ10Data.c5_w2b_exact_val_eq",
+          "kind": "theorem",
+          "statement": "∑ c5_w2b_i = 44533437908687626600716",
+          "summary": "Exact W2B C5 clean count."
+        },
+        {
+          "name": "ShannonC7.W2BJ10Data.c21_w2b_exact_val_eq",
+          "kind": "theorem",
+          "statement": "∑ c21_w2b_i = exact 45D avoid count",
+          "summary": "Exact C21 45D avoid count sum used by S3bJ45Lower and Wave18+."
+        },
+        {
+          "name": "ShannonC7.W2BJ10Data.d15_JJ_w2b_B_val_eq",
+          "kind": "theorem",
+          "statement": "lift15 ... = d15_JJ_w2b_B_val (and for all letters)",
+          "summary": "Kernel-checked 15D JJ_w2b Vec16 distributions."
+        }
+      ],
+      "reusable_for": [
+        "W2B 152-rectangle factor dataset and MTrie7/histogram machinery",
+        "W2B T5 key trie and Vec16 distribution tables reused by W2BLower/S3b/Wave modules",
+        "C21 45D avoid-count tables reused by S3bJ45Lower, Wave18Lower, Wave24Lower, Wave26Lower"
+      ],
+      "notes": "~2.24 MB data module (6056 lines); imports J10ppDataLower. Counts include 1971 private defs and 1823 private theorems. Header documents 134,753 vertices, 86 st10-split rectangles over 152 distinct 5D sets, 710 distinct vertices."
+    },
+    {
+      "module": "ShannonC7.W2BJ15Data",
+      "path": "ShannonC7/W2BJ15Data.lean",
+      "lines": 1071,
+      "declaration_counts": {
+        "def": 97,
+        "theorem": 125,
+        "lemma": 0,
+        "structure": 0,
+        "abbrev": 0,
+        "private_theorem": 94
+      },
+      "key_definitions": [
+        {
+          "name": "ShannonC7.W2BJ15Data.T0_fn",
+          "kind": "def",
+          "signature": "StrongPowV (ZMod 7) 5 → StrongPowV (ZMod 7) 5",
+          "summary": "5D automorphism (w0,w1,w2,w3,w4) ↦ (w2,2-w4,2-w1,w3,w0)."
+        },
+        {
+          "name": "ShannonC7.W2BJ15Data.T0_inv",
+          "kind": "def",
+          "signature": "StrongPowV (ZMod 7) 5 → StrongPowV (ZMod 7) 5",
+          "summary": "Inverse of T0_fn."
+        },
+        {
+          "name": "ShannonC7.W2BJ15Data.T0_iso",
+          "kind": "def",
+          "signature": "strongPow C7 5 ≃g strongPow C7 5",
+          "summary": "Graph isomorphism form of T0."
+        },
+        {
+          "name": "ShannonC7.W2BJ15Data.g15At",
+          "kind": "def",
+          "signature": "Nat → Trie7 5",
+          "summary": "One of the 15 G15 5D factor sets."
+        },
+        {
+          "name": "ShannonC7.W2BJ15Data.j15Blocks",
+          "kind": "def",
+          "signature": "List (Nat × Nat × Nat)",
+          "summary": "The 339 Γ₁₅³ blocks as triples of G15 indices."
+        },
+        {
+          "name": "ShannonC7.W2BJ15Data.J15_w2b",
+          "kind": "def",
+          "signature": "Finset (Fin 15 → ZMod 7)",
+          "summary": "W2B 15D independent set of size 49,496,279."
+        },
+        {
+          "name": "ShannonC7.W2BJ15Data.J15_w2b_out",
+          "kind": "def",
+          "signature": "Finset (Fin 15 → ZMod 7)",
+          "summary": "Clean part of J15_w2b avoiding R15_AX.P.N."
+        },
+        {
+          "name": "ShannonC7.W2BJ15Data.J15_w2b_in",
+          "kind": "def",
+          "signature": "Finset (Fin 15 → ZMod 7)",
+          "summary": "The complementary in-neighborhood part."
+        },
+        {
+          "name": "ShannonC7.W2BJ15Data.d0At",
+          "kind": "def",
+          "signature": "Nat → Vec16",
+          "summary": "Signature distribution of T0-transformed G15At."
+        },
+        {
+          "name": "ShannonC7.W2BJ15Data.d4At",
+          "kind": "def",
+          "signature": "Nat → Vec16",
+          "summary": "Signature distribution of T4-transformed G15At."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.W2BJ15Data.j15Blocks_bound",
+          "kind": "theorem",
+          "statement": "∀ b ∈ j15Blocks, b.1<15 ∧ b.2.1<15 ∧ b.2.2<15",
+          "summary": "Index well-formedness of all Γ₁₅³ blocks."
+        },
+        {
+          "name": "ShannonC7.W2BJ15Data.j15Blocks_disj",
+          "kind": "theorem",
+          "statement": "blocksListPairwiseDisj j15Blocks = true",
+          "summary": "Pairwise disjointness of the 339 blocks."
+        },
+        {
+          "name": "ShannonC7.W2BJ15Data.j15Blocks_card_sum",
+          "kind": "theorem",
+          "statement": "∑ block cardinalities = 49496279",
+          "summary": "Exact total cardinality of J15_w2b."
+        },
+        {
+          "name": "ShannonC7.W2BJ15Data.J15_w2b_indep",
+          "kind": "theorem",
+          "statement": "(strongPowPi C7 15).IsIndepSet J15_w2b",
+          "summary": "Independence of the 15D W2B set."
+        },
+        {
+          "name": "ShannonC7.W2BJ15Data.J15_w2b_out_indep",
+          "kind": "theorem",
+          "statement": "(strongPowPi C7 15).IsIndepSet J15_w2b_out",
+          "summary": "Independence of the clean part."
+        },
+        {
+          "name": "ShannonC7.W2BJ15Data.J15_w2b_out_sep_R15N",
+          "kind": "theorem",
+          "statement": "Sep (strongPowPi C7 15) J15_w2b_out (R15_AX.P .N)",
+          "summary": "Clean part avoids the R15_AX N-port."
+        },
+        {
+          "name": "ShannonC7.W2BJ15Data.J15_w2b_out_card",
+          "kind": "theorem",
+          "statement": "J15_w2b_out.card = 12843088",
+          "summary": "Exact clean count under (T0,T4,T4)."
+        },
+        {
+          "name": "ShannonC7.W2BJ15Data.J15_w2b_in_card",
+          "kind": "theorem",
+          "statement": "J15_w2b_in.card = 36653191",
+          "summary": "Exact in-part cardinality."
+        },
+        {
+          "name": "ShannonC7.W2BJ15Data.d0At_eq",
+          "kind": "theorem",
+          "statement": "dist5_3Trie sig5Bool (t0G15At i) = d0At i",
+          "summary": "Kernel-checked T0 distributions for all 15 factor sets."
+        },
+        {
+          "name": "ShannonC7.W2BJ15Data.d4At_eq",
+          "kind": "theorem",
+          "statement": "dist5_3Trie sig5Bool (t4G15At i) = d4At i",
+          "summary": "Kernel-checked T4 distributions for all 15 factor sets."
+        },
+        {
+          "name": "ShannonC7.W2BJ15Data.eval_countAvoid15_3_prod",
+          "kind": "theorem",
+          "statement": "product evaluation of countAvoid15 on three factor tries",
+          "summary": "Triple-product avoid-count evaluator used for J15_w2b_out."
+        },
+        {
+          "name": "ShannonC7.W2BJ15Data.sum_biUnion_blockPi15_map_T15_w2b",
+          "kind": "theorem",
+          "statement": "biUnion of Γ₁₅³ blocks after (T0,T4,T4) has the claimed size",
+          "summary": "Sum of the 15D block images."
+        }
+      ],
+      "reusable_for": [
+        "Γ₁₅³ block decomposition, separation and triple-product avoid counting",
+        "T0/T4 automorphism tables and per-factor Vec16 distributions",
+        "J15^{W2B} clean-count data reused by W2BLower and all subsequent towers"
+      ],
+      "notes": "~290 KB data module (1071 lines); imports ParityPeakLower. Counts include 94 private theorems. Header documents 339 Γ₁₅³ blocks over 15 G15 5D sets summing to 742 vertices."
+    },
+    {
+      "module": "ShannonC7.W2BLower",
+      "path": "ShannonC7/W2BLower.lean",
+      "lines": 2493,
+      "declaration_counts": {
+        "def": 6,
+        "theorem": 142,
+        "lemma": 0,
+        "structure": 0,
+        "abbrev": 0,
+        "private_def": 3,
+        "private_theorem": 44
+      },
+      "key_definitions": [
+        {
+          "name": "ShannonC7.rectPi10_w2b",
+          "kind": "def",
+          "signature": "Nat → Nat → Finset (Fin 10 → ZMod 7)",
+          "summary": "10D W2B rectangle block."
+        },
+        {
+          "name": "ShannonC7.vec16OfRects_w2b",
+          "kind": "def",
+          "signature": "... → Vec16",
+          "summary": "Aggregates W2B rectangles into a Vec16 histogram."
+        },
+        {
+          "name": "ShannonC7.R15_het_w2b",
+          "kind": "def",
+          "signature": "Realisation Letter Letter.sep (strongPowPi C7 15)",
+          "summary": "Heterogeneous 15D realisation used by later modules."
+        },
+        {
+          "name": "ShannonC7.R15_Ahet_w2b",
+          "kind": "def",
+          "signature": "Realisation Letter Letter.sep (strongPowPi C7 15)",
+          "summary": "Asymmetric variant of R15_het_w2b."
+        },
+        {
+          "name": "ShannonC7.R30L_w2b",
+          "kind": "def",
+          "signature": "Realisation Letter Letter.sep (strongPowPi C7 30)",
+          "summary": "30D tower realisation built from W2B components."
+        },
+        {
+          "name": "ShannonC7.R45L_w2b",
+          "kind": "def",
+          "signature": "Realisation Letter Letter.sep (strongPowPi C7 45)",
+          "summary": "45D tower realisation; N-port used for all later J45 avoids."
+        },
+        {
+          "name": "ShannonC7.R15_JJ_w2b",
+          "kind": "def",
+          "signature": "Realisation Letter Letter.sep (strongPowPi C7 15)",
+          "summary": "JJ 15D realisation with sigma variant; factor of all later C21 codes."
+        },
+        {
+          "name": "ShannonC7.m660Card_w2b",
+          "kind": "def",
+          "signature": "m660Card_w2b : ℕ",
+          "summary": "Exact cardinality of the W2B d=660 independent set."
+        },
+        {
+          "name": "ShannonC7.c7_lower_num_w2b",
+          "kind": "def",
+          "signature": "c7_lower_num_w2b : ℕ := 3258838151461088",
+          "summary": "Numerator of the W2B lower bound."
+        },
+        {
+          "name": "ShannonC7.c7_lower_den_w2b",
+          "kind": "def",
+          "signature": "c7_lower_den_w2b : ℕ := 1000000000000000",
+          "summary": "Denominator 10^15."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.rectPi10_w2b_indep",
+          "kind": "theorem",
+          "statement": "independence of a 10D W2B rectangle block",
+          "summary": "Block-level independence."
+        },
+        {
+          "name": "ShannonC7.rectPi10_w2b_sep",
+          "kind": "theorem",
+          "statement": "pairwise separation of 10D W2B rectangle blocks",
+          "summary": "Block-level separation."
+        },
+        {
+          "name": "ShannonC7.J10w2b_out_card",
+          "kind": "theorem",
+          "statement": "J10w2b_out.card = ...",
+          "summary": "10D clean-out cardinality for W2B."
+        },
+        {
+          "name": "ShannonC7.sum_T10_w2b_J10_out",
+          "kind": "theorem",
+          "statement": "T10_w2b histogram sum on J10w2b_out = ...",
+          "summary": "10D signature-histogram evaluation."
+        },
+        {
+          "name": "ShannonC7.sum_T15_w2b_P_B",
+          "kind": "theorem",
+          "statement": "T15_w2b histogram sum on letter B = ...",
+          "summary": "One of seven 15D letter sums."
+        },
+        {
+          "name": "ShannonC7.idx30Of4_eq_sig30Pi_w2b",
+          "kind": "theorem",
+          "statement": "idx30Of4 signature equals sig30Pi_w2b",
+          "summary": "30D four-state signature compatibility bridge."
+        },
+        {
+          "name": "ShannonC7.J45_w2b_out_card",
+          "kind": "theorem",
+          "statement": "J45_w2b_out.card = ...",
+          "summary": "Exact 45D clean-out count."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w2b_card",
+          "kind": "theorem",
+          "statement": "m660Card_w2b ≤ (strongPowPi C7 660).indepNum",
+          "summary": "Certifies the W2B d=660 independent set."
+        },
+        {
+          "name": "ShannonC7.shannon_capacity_c7_lower_w2b",
+          "kind": "theorem",
+          "statement": "(c7_lower_num_w2b : ℝ)/(c7_lower_den_w2b : ℝ) ≤ shannonCapacity (SimpleGraph.cycleGraph 7)",
+          "summary": "Fifth rational lower bound 3.258838151461... in the hierarchy."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w2b_gt_parity_peak",
+          "kind": "theorem",
+          "statement": "parity_peak < w2b",
+          "summary": "Strict improvement over ParityPeakLower."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w2b_sharp",
+          "kind": "theorem",
+          "statement": "den^660 * m660Card_w2b < (num+1)^660",
+          "summary": "Sharpness of the W2B d=660 integer root."
+        }
+      ],
+      "reusable_for": [
+        "R15_JJ_w2b / R15_Ahet_w2b / R30L_w2b / R45L_w2b realisations reused by S3bJ45Lower and all Wave18-26 modules",
+        "idx30Of4 four-state 30D signature bridge",
+        "W2B J45 data/card and signature-histogram infrastructure"
+      ],
+      "notes": "~168 KB lower module (2493 lines); imports W2BJ10Data, W2BJ15Data. Namespace ShannonC7. Counts include 3 private defs and 44 private theorems."
+    },
+    {
+      "module": "ShannonC7.S3bJ45Lower",
+      "path": "ShannonC7/S3bJ45Lower.lean",
+      "lines": 887,
+      "declaration_counts": {
+        "def": 10,
+        "theorem": 47,
+        "lemma": 0,
+        "structure": 0,
+        "abbrev": 0,
+        "private_def": 3,
+        "private_theorem": 19
+      },
+      "key_definitions": [
+        {
+          "name": "ShannonC7.C21List",
+          "kind": "def",
+          "signature": "List (Letter × Letter × Letter)",
+          "summary": "The 21-word 3-letter code used for all C21 upgrades."
+        },
+        {
+          "name": "ShannonC7.word3Sep",
+          "kind": "def",
+          "signature": "Letter × Letter × Letter → Letter × Letter × Letter → Bool",
+          "summary": "Pairwise separation predicate on 3-letter words."
+        },
+        {
+          "name": "ShannonC7.c21PairwiseSep",
+          "kind": "def",
+          "signature": "List (Letter×Letter×Letter) → Bool",
+          "summary": "All-pairs separation checker for a 3-letter word list."
+        },
+        {
+          "name": "ShannonC7.block45_c21",
+          "kind": "def",
+          "signature": "Letter × Letter × Letter → Finset (Fin 45 → ZMod 7)",
+          "summary": "45D rectangle block associated to one C21 word."
+        },
+        {
+          "name": "ShannonC7.J45_C21_raw",
+          "kind": "def",
+          "signature": "@[irreducible] Finset (Fin 45 → ZMod 7)",
+          "summary": "Union of the 21 blocks before final automorphism."
+        },
+        {
+          "name": "ShannonC7.C2List_s3b",
+          "kind": "def",
+          "signature": "List ...",
+          "summary": "Secondary 2-letter list used in the S3b tower."
+        },
+        {
+          "name": "ShannonC7.m330Card_s3b",
+          "kind": "def",
+          "signature": "m330Card_s3b : ℕ",
+          "summary": "Exact cardinality of the d=330 S3b independent set."
+        },
+        {
+          "name": "ShannonC7.c7_lower_num_s3b",
+          "kind": "def",
+          "signature": "c7_lower_num_s3b : ℕ := 3258838602444507",
+          "summary": "Numerator of the S3b lower bound."
+        },
+        {
+          "name": "ShannonC7.c7_lower_den_s3b",
+          "kind": "def",
+          "signature": "c7_lower_den_s3b : ℕ := 1000000000000000",
+          "summary": "Denominator 10^15."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.C21List_sep_ok",
+          "kind": "theorem",
+          "statement": "c21PairwiseSep C21List = true",
+          "summary": "Complete kernel check that the 21 words are pairwise separated."
+        },
+        {
+          "name": "ShannonC7.block45_c21_indep",
+          "kind": "theorem",
+          "statement": "(strongPowPi C7 45).IsIndepSet (block45_c21 w)",
+          "summary": "Every C21 word block is independent."
+        },
+        {
+          "name": "ShannonC7.block45_c21_sep",
+          "kind": "theorem",
+          "statement": "word3Sep u v → Sep (strongPowPi C7 45) (block45_c21 u) (block45_c21 v)",
+          "summary": "Separated words give separated 45D blocks."
+        },
+        {
+          "name": "ShannonC7.block45_c21_card",
+          "kind": "theorem",
+          "statement": "card of block45_c21 w = ...",
+          "summary": "Exact cardinality of one C21 block."
+        },
+        {
+          "name": "ShannonC7.J45_C21_raw_card",
+          "kind": "theorem",
+          "statement": "J45_C21_raw.card = 121977107319906017802671",
+          "summary": "Raw 45D C21 independent-set cardinality."
+        },
+        {
+          "name": "ShannonC7.J45_C21_out_card",
+          "kind": "theorem",
+          "statement": "J45_C21_out.card = 44530273667449530095796",
+          "summary": "Clean C21 J45 count avoiding R45L_w2b.P.N."
+        },
+        {
+          "name": "ShannonC7.c7_lower_s3b_card",
+          "kind": "theorem",
+          "statement": "m330Card_s3b ≤ (strongPowPi C7 330).indepNum",
+          "summary": "Certifies the d=330 S3b independent set."
+        },
+        {
+          "name": "ShannonC7.shannon_capacity_c7_lower_s3b",
+          "kind": "theorem",
+          "statement": "(c7_lower_num_s3b : ℝ)/(c7_lower_den_s3b : ℝ) ≤ shannonCapacity (SimpleGraph.cycleGraph 7)",
+          "summary": "Sixth rational lower bound 3.258838602445... in the hierarchy."
+        },
+        {
+          "name": "ShannonC7.c7_lower_s3b_gt_w2b",
+          "kind": "theorem",
+          "statement": "w2b < s3b",
+          "summary": "Strict improvement over W2BLower."
+        },
+        {
+          "name": "ShannonC7.c7_lower_s3b_sharp",
+          "kind": "theorem",
+          "statement": "den^330 * m330Card_s3b < (num+1)^330",
+          "summary": "Sharpness of the d=330 integer root."
+        }
+      ],
+      "reusable_for": [
+        "C21List 21-word code and its pairwise-separation checker",
+        "block45_c21 / J45_C21_raw base reused by Wave18Lower-Wave26Lower",
+        "S3b/C2List_s3b tower and d=330 root pattern"
+      ],
+      "notes": "~52 KB lower module (887 lines); imports W2BLower. Namespace ShannonC7. Counts include 3 private defs and 19 private theorems."
+    },
+    {
+      "module": "ShannonC7.Wave18Data",
+      "path": "ShannonC7/Wave18Data.lean",
+      "lines": 7977,
+      "declaration_counts": {
+        "def": 478,
+        "theorem": 948,
+        "lemma": 0,
+        "structure": 0,
+        "abbrev": 0,
+        "private_def": 2586,
+        "private_theorem": 2277
+      },
+      "key_definitions": [
+        {
+          "name": "ShannonC7.Wave18Data.T32_fn",
+          "kind": "def",
+          "signature": "StrongPowV (ZMod 7) 5 → StrongPowV (ZMod 7) 5",
+          "summary": "5D T32 automorphism (one of the non-uniform 15D block transforms)."
+        },
+        {
+          "name": "ShannonC7.Wave18Data.t32B5",
+          "kind": "def",
+          "signature": "Trie7 5",
+          "summary": "One of the T32-transformed base tries t32B5..t32X15."
+        },
+        {
+          "name": "ShannonC7.Wave18Data.d5_T32_B5_val",
+          "kind": "def",
+          "signature": "Vec16 := ⟨0,16,23,0,320,0,...⟩",
+          "summary": "One of the exact Vec16 distributions under T32."
+        },
+        {
+          "name": "ShannonC7.Wave18Data.d5_T4_B5_val",
+          "kind": "def",
+          "signature": "Vec16 := ⟨0,14,25,0,320,0,...⟩",
+          "summary": "One of the exact Vec16 distributions under T4 (re-exported for Wave18)."
+        },
+        {
+          "name": "ShannonC7.Wave18Data.t4w2bRect0",
+          "kind": "def",
+          "signature": "Trie7 5",
+          "summary": "One of 152 T4-transformed W2B rectangle tries."
+        },
+        {
+          "name": "ShannonC7.Wave18Data.T4_w2b_keyTrie",
+          "kind": "def",
+          "signature": "MTrie7 5",
+          "summary": "Key trie for T4-transformed W2B rectangle histograms."
+        },
+        {
+          "name": "ShannonC7.Wave18Data.histOf_w2b_t4",
+          "kind": "def",
+          "signature": "Trie7 5 → List (Nat × Nat)",
+          "summary": "Sorted T4-transformed histogram for W2B tries."
+        },
+        {
+          "name": "ShannonC7.Wave18Data.d15JJ_444Vec",
+          "kind": "def",
+          "signature": "Letter → Vec16",
+          "summary": "15D distributions of R15_JJ_w2b under (T4,T4,T4)."
+        },
+        {
+          "name": "ShannonC7.Wave18Data.d15het_5532Vec",
+          "kind": "def",
+          "signature": "Letter → Vec16",
+          "summary": "15D distributions of R15_het_w2b.sigma under (T5,T5,T32)."
+        },
+        {
+          "name": "ShannonC7.Wave18Data.d15JJ_5532Vec",
+          "kind": "def",
+          "signature": "Letter → Vec16",
+          "summary": "15D distributions of R15_JJ_w2b.sigma under (T5,T5,T32)."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.Wave18Data.t32B5_card_eq",
+          "kind": "theorem",
+          "statement": "t32B5.card = tB5.card (and for all T32 base tables)",
+          "summary": "Cardinality preservation of T32-transformed tries."
+        },
+        {
+          "name": "ShannonC7.Wave18Data.t32B5_map_ok",
+          "kind": "theorem",
+          "statement": "trieAll (fun w => t32B5.memBool (T32_fn w)) tB5 = true",
+          "summary": "Membership preservation of T32-transformed tries."
+        },
+        {
+          "name": "ShannonC7.Wave18Data.d5_T32_B5_val_eq",
+          "kind": "theorem",
+          "statement": "dist5_3List t32B5 = d5_T32_B5_val (and for all T32/T4 vectors)",
+          "summary": "Kernel-checked exact Vec16 values."
+        },
+        {
+          "name": "ShannonC7.Wave18Data.t4w2bRect0_card_eq",
+          "kind": "theorem",
+          "statement": "t4w2bRect0.card = w2bRect0.card (and for all 152)",
+          "summary": "Cardinality preservation of T4-transformed W2B rectangles."
+        },
+        {
+          "name": "ShannonC7.Wave18Data.t4w2bRect0_map_ok",
+          "kind": "theorem",
+          "statement": "trieAll (fun w => t4w2bRect0.memBool (T4_fn w)) w2bRect0 = true (and for all 152)",
+          "summary": "Membership preservation of T4-transformed W2B rectangles."
+        },
+        {
+          "name": "ShannonC7.Wave18Data.d15_JJ_444_B_val_eq",
+          "kind": "theorem",
+          "statement": "lift15 ... = d15_JJ_444_B_val (and for all letters/vectors)",
+          "summary": "Kernel-checked 15D Vec16 distributions for U0."
+        },
+        {
+          "name": "ShannonC7.Wave18Data.d15_JJ_5532_B_val_eq",
+          "kind": "theorem",
+          "statement": "lift15 ... = d15_JJ_5532_B_val (and for all letters/vectors)",
+          "summary": "Kernel-checked 15D Vec16 distributions for U2."
+        },
+        {
+          "name": "ShannonC7.Wave18Data.c21_w18_exact_val_eq",
+          "kind": "theorem",
+          "statement": "∑ c21_w18_i = exact 45D C21 count",
+          "summary": "Exact C21 avoid-count sum for Wave18 J45 upgrade."
+        }
+      ],
+      "reusable_for": [
+        "T32 automorphism table kit and Vec16 values",
+        "T4-transformed W2B rectangle factor tries/key trie and histogram machinery",
+        "15D distributions d15JJ_444Vec/d15het_5532Vec/d15JJ_5532Vec shared by Wave18Lower and later Waves",
+        "C21 exact avoid-count tables reused by Wave18Lower/Wave20-26"
+      ],
+      "notes": "Large data module (~1.9 MB; 7977 lines); imports W2BJ10Data and ParityPeakDataLower. Counts include 2586 private defs and 2277 private theorems. Header notes J45_out raised from 44530273667449530095796 to 44535970210648602319904."
+    },
+    {
+      "module": "ShannonC7.Wave18Lower",
+      "path": "ShannonC7/Wave18Lower.lean",
+      "lines": 1557,
+      "declaration_counts": {
+        "def": 13,
+        "theorem": 65,
+        "lemma": 0,
+        "structure": 0,
+        "abbrev": 0,
+        "private_def": 3,
+        "private_theorem": 40
+      },
+      "key_definitions": [
+        {
+          "name": "ShannonC7.T32_iso",
+          "kind": "def",
+          "signature": "strongPow C7 5 ≃g strongPow C7 5",
+          "summary": "Graph isomorphism for T32."
+        },
+        {
+          "name": "ShannonC7.T32_pi_iso",
+          "kind": "def",
+          "signature": "strongPowPi C7 5 ≃g strongPowPi C7 5",
+          "summary": "Pi-form T32 isomorphism."
+        },
+        {
+          "name": "ShannonC7.T15_444_pi_iso",
+          "kind": "def",
+          "signature": "strongPowPi C7 15 ≃g strongPowPi C7 15",
+          "summary": "15D isomorphism (T4,T4,T4)."
+        },
+        {
+          "name": "ShannonC7.T15_5532_pi_iso",
+          "kind": "def",
+          "signature": "strongPowPi C7 15 ≃g strongPowPi C7 15",
+          "summary": "15D isomorphism (T5,T5,T32)."
+        },
+        {
+          "name": "ShannonC7.T30_w18_pi_iso",
+          "kind": "def",
+          "signature": "strongPowPi C7 30 ≃g strongPowPi C7 30",
+          "summary": "30D isomorphism composed from T15 blocks."
+        },
+        {
+          "name": "ShannonC7.T45_w18_pi_iso",
+          "kind": "def",
+          "signature": "strongPowPi C7 45 ≃g strongPowPi C7 45",
+          "summary": "45D C21 upgrade isomorphism."
+        },
+        {
+          "name": "ShannonC7.vec16OfRects_w2b_t4",
+          "kind": "def",
+          "signature": "... → Vec16",
+          "summary": "T4-transformed W2B rectangle aggregation."
+        },
+        {
+          "name": "ShannonC7.m330Card_w18",
+          "kind": "def",
+          "signature": "m330Card_w18 : ℕ",
+          "summary": "Exact cardinality of the Wave18 d=330 independent set."
+        },
+        {
+          "name": "ShannonC7.c7_lower_num_w18",
+          "kind": "def",
+          "signature": "c7_lower_num_w18 : ℕ := 3258838605574037",
+          "summary": "Numerator of the Wave18 lower bound."
+        },
+        {
+          "name": "ShannonC7.c7_lower_den_w18",
+          "kind": "def",
+          "signature": "c7_lower_den_w18 : ℕ := 1000000000000000",
+          "summary": "Denominator 10^15."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.sum_T10_T4_w2b_J10_out",
+          "kind": "theorem",
+          "statement": "T10_T4 histogram sum on J10_out = ...",
+          "summary": "10D T4-transformed signature evaluation."
+        },
+        {
+          "name": "ShannonC7.sum_T15_JJ_444_P_B",
+          "kind": "theorem",
+          "statement": "T15_JJ_444 letter-B histogram sum = ...",
+          "summary": "One of seven U0 15D letter sums."
+        },
+        {
+          "name": "ShannonC7.sum_T15_het_5532_P_B",
+          "kind": "theorem",
+          "statement": "T15_het_5532 letter-B histogram sum = ...",
+          "summary": "One of seven U1 15D letter sums."
+        },
+        {
+          "name": "ShannonC7.sum_T15_JJ_5532_P_B",
+          "kind": "theorem",
+          "statement": "T15_JJ_5532 letter-B histogram sum = ...",
+          "summary": "One of seven U2 15D letter sums."
+        },
+        {
+          "name": "ShannonC7.J45_w18_indep",
+          "kind": "theorem",
+          "statement": "(strongPowPi C7 45).IsIndepSet J45_w18",
+          "summary": "Independence of the upgraded J45_w18."
+        },
+        {
+          "name": "ShannonC7.J45_w18_card",
+          "kind": "theorem",
+          "statement": "J45_w18.card = 121977107319906017802671",
+          "summary": "Full 45D C21 cardinality (unchanged)."
+        },
+        {
+          "name": "ShannonC7.J45_w18_out_card",
+          "kind": "theorem",
+          "statement": "J45_w18_out.card = 44535970210648602319904",
+          "summary": "Upgraded clean count avoiding R45L_w2b.P.N."
+        },
+        {
+          "name": "ShannonC7.J45_w18_in_card",
+          "kind": "theorem",
+          "statement": "J45_w18_in.card = 77441137109257415482767",
+          "summary": "Complementary in-part cardinality."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w18_card",
+          "kind": "theorem",
+          "statement": "m330Card_w18 ≤ (strongPowPi C7 330).indepNum",
+          "summary": "Certifies the Wave18 d=330 independent set."
+        },
+        {
+          "name": "ShannonC7.shannon_capacity_c7_lower_w18",
+          "kind": "theorem",
+          "statement": "(c7_lower_num_w18 : ℝ)/(c7_lower_den_w18 : ℝ) ≤ shannonCapacity (SimpleGraph.cycleGraph 7)",
+          "summary": "Seventh rational lower bound 3.258838605574... in the hierarchy."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w18_gt_s3b",
+          "kind": "theorem",
+          "statement": "s3b < w18",
+          "summary": "Strict improvement over S3bJ45Lower."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w18_sharp",
+          "kind": "theorem",
+          "statement": "den^330 * m330Card_w18 < (num+1)^330",
+          "summary": "Sharpness of the d=330 integer root."
+        }
+      ],
+      "reusable_for": [
+        "Non-uniform 15D automorphism construction and its composition through strongProdIsoAdd",
+        "T15_444/T15_5532/T30/T45 pi-isomorphism kit reused by Wave20-26",
+        "Template for trading a new automorphism for a clean-count upgrade with zero new trie tables"
+      ],
+      "notes": "~113 KB lower module (1557 lines); imports S3bJ45Lower, Wave18Data. Counts include 3 private defs and 40 private theorems."
+    },
+    {
+      "module": "ShannonC7.Wave20Lower",
+      "path": "ShannonC7/Wave20Lower.lean",
+      "lines": 748,
+      "declaration_counts": {
+        "def": 13,
+        "theorem": 50,
+        "lemma": 0,
+        "structure": 0,
+        "abbrev": 0,
+        "private_def": 10,
+        "private_theorem": 21
+      },
+      "key_definitions": [
+        {
+          "name": "ShannonC7.T15_4432_pi_iso",
+          "kind": "def",
+          "signature": "strongPowPi C7 15 ≃g strongPowPi C7 15",
+          "summary": "15D isomorphism (T4,T4,T32)."
+        },
+        {
+          "name": "ShannonC7.T30_w20_pi_iso",
+          "kind": "def",
+          "signature": "strongPowPi C7 30 ≃g strongPowPi C7 30",
+          "summary": "30D isomorphism pairing T15_4432 with T15_5532."
+        },
+        {
+          "name": "ShannonC7.d15JJ_4432Vec",
+          "kind": "def",
+          "signature": "Letter → Vec16",
+          "summary": "15D distributions under (T4,T4,T32)."
+        },
+        {
+          "name": "ShannonC7.dot.../ d15_JJ_4432_B_val",
+          "kind": "def",
+          "signature": "Vec16 values d15_JJ_4432_{B,O,H,V,N,A,D}_val",
+          "summary": "Seven exact letter distribution vectors for the new left factor."
+        },
+        {
+          "name": "ShannonC7.m330Card_w20",
+          "kind": "def",
+          "signature": "m330Card_w20 : ℕ",
+          "summary": "Exact cardinality of the Wave20 d=330 independent set."
+        },
+        {
+          "name": "ShannonC7.c7_lower_num_w20",
+          "kind": "def",
+          "signature": "c7_lower_num_w20 : ℕ := 3258838605588745",
+          "summary": "Numerator of the Wave20 lower bound."
+        },
+        {
+          "name": "ShannonC7.c7_lower_den_w20",
+          "kind": "def",
+          "signature": "c7_lower_den_w20 : ℕ := 1000000000000000",
+          "summary": "Denominator 10^15."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.sum_T15_JJ_4432_P_B",
+          "kind": "theorem",
+          "statement": "T15_JJ_4432 letter-B sum = ...",
+          "summary": "One of seven new left-factor 15D histogram sums."
+        },
+        {
+          "name": "ShannonC7.J30_w20_indep",
+          "kind": "theorem",
+          "statement": "(strongPowPi C7 30).IsIndepSet J30_w20",
+          "summary": "Independence of the upgraded J30_w20."
+        },
+        {
+          "name": "ShannonC7.J30_w20_card",
+          "kind": "theorem",
+          "statement": "J30_w20.card = 2455726444728097",
+          "summary": "Full 30D cardinality."
+        },
+        {
+          "name": "ShannonC7.J30_w20_out_card",
+          "kind": "theorem",
+          "statement": "J30_w20_out.card = 842153910191228",
+          "summary": "Clean out cardinality avoiding R30L_w2b.P.N."
+        },
+        {
+          "name": "ShannonC7.J30_w20_in_card",
+          "kind": "theorem",
+          "statement": "J30_w20_in.card = 1613572534536869",
+          "summary": "Complementary in-part cardinality."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w20_card",
+          "kind": "theorem",
+          "statement": "m330Card_w20 ≤ (strongPowPi C7 330).indepNum",
+          "summary": "Certifies the Wave20 d=330 independent set."
+        },
+        {
+          "name": "ShannonC7.shannon_capacity_c7_lower_w20",
+          "kind": "theorem",
+          "statement": "(c7_lower_num_w20 : ℝ)/(c7_lower_den_w20 : ℝ) ≤ shannonCapacity (SimpleGraph.cycleGraph 7)",
+          "summary": "Eighth rational lower bound 3.258838605589... in the hierarchy."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w20_gt_w18",
+          "kind": "theorem",
+          "statement": "w18 < w20",
+          "summary": "Strict improvement over Wave18Lower."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w20_sharp",
+          "kind": "theorem",
+          "statement": "den^330 * m330Card_w20 < (num+1)^330",
+          "summary": "Sharpness of the d=330 integer root."
+        }
+      ],
+      "reusable_for": [
+        "Heterogeneous 15+15 stacking via s2aProd with asymmetric left/right automorphisms",
+        "Reusable pattern for stacking a new J30 upgrade onto the previous Wave's J45 witness"
+      ],
+      "notes": "~50 KB lower module (748 lines); imports Wave18Lower. Counts include 10 private defs and 21 private theorems."
+    },
+    {
+      "module": "ShannonC7.Wave21Lower",
+      "path": "ShannonC7/Wave21Lower.lean",
+      "lines": 953,
+      "declaration_counts": {
+        "def": 6,
+        "theorem": 40,
+        "lemma": 0,
+        "structure": 0,
+        "abbrev": 0,
+        "private_def": 7,
+        "private_theorem": 49
+      },
+      "key_definitions": [
+        {
+          "name": "ShannonC7.shuffle30_iso",
+          "kind": "def",
+          "signature": "((strongPowPi C7 10 ⊠ strongPowPi C7 10) ⊠ (strongPowPi C7 5 ⊠ strongPowPi C7 5)) ≃g ((strongPowPi C7 10 ⊠ strongPowPi C7 5) ⊠ (strongPowPi C7 10 ⊠ strongPowPi C7 5))",
+          "summary": "Coordinate shuffle reassociating 10+10+5+5 blocks into 15+15."
+        },
+        {
+          "name": "ShannonC7.crossBlock30_w21_iso",
+          "kind": "def",
+          "signature": "strongPowPi C7 30 ≃g strongPowPi C7 30",
+          "summary": "Cross-block 30D isomorphism applying the six 5D automorphisms."
+        },
+        {
+          "name": "ShannonC7.block30_c21_w21",
+          "kind": "def",
+          "signature": "Letter × Letter × Letter → Finset (Fin 30 → ZMod 7)",
+          "summary": "30D block for each C21 word in the new alignment."
+        },
+        {
+          "name": "ShannonC7.m330Card_w21",
+          "kind": "def",
+          "signature": "m330Card_w21 : ℕ",
+          "summary": "Exact cardinality of the Wave21 d=330 independent set."
+        },
+        {
+          "name": "ShannonC7.c7_lower_num_w21",
+          "kind": "def",
+          "signature": "c7_lower_num_w21 : ℕ := 3258838752429883",
+          "summary": "Numerator of the Wave21 lower bound."
+        },
+        {
+          "name": "ShannonC7.c7_lower_den_w21",
+          "kind": "def",
+          "signature": "c7_lower_den_w21 : ℕ := 1000000000000000",
+          "summary": "Denominator 10^15."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.block30_c21_w21_indep",
+          "kind": "theorem",
+          "statement": "(strongPowPi C7 30).IsIndepSet (block30_c21_w21 w)",
+          "summary": "Each Wave21 30D C21 block is independent."
+        },
+        {
+          "name": "ShannonC7.block30_c21_w21_sep",
+          "kind": "theorem",
+          "statement": "word3Sep u v → Sep ... (block30_c21_w21 u) (block30_c21_w21 v)",
+          "summary": "Separated C21 words yield separated 30D blocks."
+        },
+        {
+          "name": "ShannonC7.block30_c21_w21_card",
+          "kind": "theorem",
+          "statement": "card of block30_c21_w21 w = ...",
+          "summary": "Exact block cardinality."
+        },
+        {
+          "name": "ShannonC7.J30_w21_raw_card",
+          "kind": "theorem",
+          "statement": "J30_w21_raw.card = ...",
+          "summary": "Raw 30D C21 cardinality."
+        },
+        {
+          "name": "ShannonC7.J30_w21_out_card",
+          "kind": "theorem",
+          "statement": "J30_w21_out.card = 842167111246522",
+          "summary": "Upgraded 30D clean-out count."
+        },
+        {
+          "name": "ShannonC7.J30_w21_in_card",
+          "kind": "theorem",
+          "statement": "J30_w21_in.card = 1613785260136422",
+          "summary": "Complementary in-part cardinality."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w21_card",
+          "kind": "theorem",
+          "statement": "m330Card_w21 ≤ (strongPowPi C7 330).indepNum",
+          "summary": "Certifies the Wave21 d=330 independent set."
+        },
+        {
+          "name": "ShannonC7.shannon_capacity_c7_lower_w21",
+          "kind": "theorem",
+          "statement": "(c7_lower_num_w21 : ℝ)/(c7_lower_den_w21 : ℝ) ≤ shannonCapacity (SimpleGraph.cycleGraph 7)",
+          "summary": "Ninth rational lower bound 3.258838752430... in the hierarchy."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w21_gt_w20",
+          "kind": "theorem",
+          "statement": "w20 < w21",
+          "summary": "Strict improvement over Wave20Lower."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w21_sharp",
+          "kind": "theorem",
+          "statement": "den^330 * m330Card_w21 < (num+1)^330",
+          "summary": "Sharpness of the d=330 integer root."
+        }
+      ],
+      "reusable_for": [
+        "shuffle30_iso / crossBlock30_w21_iso style coordinate reassociation for cross-block codes",
+        "block30_c21_w21 construction reused as the basis of Wave23/Wave24 block30_c21 codes"
+      ],
+      "notes": "~59 KB lower module (953 lines); imports Wave20Lower. Counts include 7 private defs and 49 private theorems. Header states ZERO new 5D/10D trie tables."
+    },
+    {
+      "module": "ShannonC7.Wave22Lower",
+      "path": "ShannonC7/Wave22Lower.lean",
+      "lines": 3013,
+      "declaration_counts": {
+        "def": 123,
+        "theorem": 160,
+        "lemma": 0,
+        "structure": 0,
+        "abbrev": 0,
+        "private_def": 954,
+        "private_theorem": 987
+      },
+      "key_definitions": [
+        {
+          "name": "ShannonC7.swap55_iso",
+          "kind": "def",
+          "signature": "(strongPowPi C7 5 ⊠ strongPowPi C7 5) ≃g (strongPowPi C7 5 ⊠ strongPowPi C7 5)",
+          "summary": "Swaps the two 5D halves of a 10D product."
+        },
+        {
+          "name": "ShannonC7.T10_swap_T5_pi_iso",
+          "kind": "def",
+          "signature": "strongPowPi C7 10 ≃g strongPowPi C7 10",
+          "summary": "10D isomorphism swapping halves then applying T5."
+        },
+        {
+          "name": "ShannonC7.T15_5532_swap_pi_iso",
+          "kind": "def",
+          "signature": "strongPowPi C7 15 ≃g strongPowPi C7 15",
+          "summary": "15D isomorphism (T5,T5,swap T5) or equivalent swap block."
+        },
+        {
+          "name": "ShannonC7.T45_w22_pi_iso",
+          "kind": "def",
+          "signature": "strongPowPi C7 45 ≃g strongPowPi C7 45",
+          "summary": "Final 45D C21 swap isomorphism."
+        },
+        {
+          "name": "ShannonC7.v_w2b_out_swap_0",
+          "kind": "def",
+          "signature": "Vec16",
+          "summary": "One of the Vec16 tables for the swapped J10_out; similarly v_w2b_out_swap_0..18 and v_w2b_in_swap_*."
+        },
+        {
+          "name": "ShannonC7.m330Card_w22",
+          "kind": "def",
+          "signature": "m330Card_w22 : ℕ",
+          "summary": "Exact cardinality of the Wave22 d=330 independent set."
+        },
+        {
+          "name": "ShannonC7.c7_lower_num_w22",
+          "kind": "def",
+          "signature": "c7_lower_num_w22 : ℕ := 3258838754499826",
+          "summary": "Numerator of the Wave22 lower bound."
+        },
+        {
+          "name": "ShannonC7.c7_lower_den_w22",
+          "kind": "def",
+          "signature": "c7_lower_den_w22 : ℕ := 1000000000000000",
+          "summary": "Denominator 10^15."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.v_w2b_out_swap_0_eq",
+          "kind": "theorem",
+          "statement": "Vec16 swapped-table equality for J10_out (and for all v_w2b_*_swap_* tables)",
+          "summary": "Kernel `decide` verification of the bulk swap Vec16 tables."
+        },
+        {
+          "name": "ShannonC7.sum_T10_swap_w2b_J10_out",
+          "kind": "theorem",
+          "statement": "T10_swap histogram sum on J10_out = ...",
+          "summary": "10D swapped histogram evaluation."
+        },
+        {
+          "name": "ShannonC7.sum_T15_JJ_5532_swap_P_B",
+          "kind": "theorem",
+          "statement": "T15_JJ_5532_swap letter-B sum = ...",
+          "summary": "One of seven swapped 15D letter sums."
+        },
+        {
+          "name": "ShannonC7.J45_w22_indep",
+          "kind": "theorem",
+          "statement": "(strongPowPi C7 45).IsIndepSet J45_w22",
+          "summary": "Independence of swapped J45_w22."
+        },
+        {
+          "name": "ShannonC7.J45_w22_card",
+          "kind": "theorem",
+          "statement": "J45_w22.card = 121977107319906017802671",
+          "summary": "Full 45D C21 cardinality."
+        },
+        {
+          "name": "ShannonC7.J45_w22_out_card",
+          "kind": "theorem",
+          "statement": "J45_w22_out.card = 44539736149698788371348",
+          "summary": "Upgraded clean count avoiding R45L_w2b.P.N."
+        },
+        {
+          "name": "ShannonC7.J45_w22_in_card",
+          "kind": "theorem",
+          "statement": "J45_w22_in.card = 77437371170207229431323",
+          "summary": "Complementary in-part cardinality."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w22_card",
+          "kind": "theorem",
+          "statement": "m330Card_w22 ≤ (strongPowPi C7 330).indepNum",
+          "summary": "Certifies the Wave22 d=330 independent set."
+        },
+        {
+          "name": "ShannonC7.shannon_capacity_c7_lower_w22",
+          "kind": "theorem",
+          "statement": "(c7_lower_num_w22 : ℝ)/(c7_lower_den_w22 : ℝ) ≤ shannonCapacity (SimpleGraph.cycleGraph 7)",
+          "summary": "Tenth rational lower bound 3.258838754500... in the hierarchy."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w22_gt_w21",
+          "kind": "theorem",
+          "statement": "w21 < w22",
+          "summary": "Strict improvement over Wave21Lower."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w22_sharp",
+          "kind": "theorem",
+          "statement": "den^330 * m330Card_w22 < (num+1)^330",
+          "summary": "Sharpness of the d=330 integer root."
+        }
+      ],
+      "reusable_for": [
+        "swap55_iso / T10_swap_T5_pi_iso / T45_w22_pi_iso slot-swap patterns",
+        "Bulk Vec16 exchange-table verification by `decide` for any slot permutation",
+        "Swapped C21 block / clean-count construction reused by Wave23+"
+      ],
+      "notes": "Large lower module (~607 KB; 3013 lines); imports Wave21Lower. Counts include 954 private defs and 987 private theorems (mostly Vec16 swap table equalities). Header states ZERO new 5D tries."
+    },
+    {
+      "module": "ShannonC7.Wave23Lower",
+      "path": "ShannonC7/Wave23Lower.lean",
+      "lines": 1209,
+      "declaration_counts": {
+        "def": 8,
+        "theorem": 56,
+        "lemma": 0,
+        "structure": 0,
+        "abbrev": 0,
+        "private_def": 28,
+        "private_theorem": 76
+      },
+      "key_definitions": [
+        {
+          "name": "ShannonC7.crossBlock30_w23_iso",
+          "kind": "def",
+          "signature": "(strongPowPi C7 10 ⊠ strongPowPi C7 10) ⊠ strongPowPi C7 10 ≃g strongPowPi C7 30",
+          "summary": "Cross-block 30D isomorphism for the new J30 alignment."
+        },
+        {
+          "name": "ShannonC7.block30_c21_w23",
+          "kind": "def",
+          "signature": "Letter × Letter × Letter → Finset (Fin 30 → ZMod 7)",
+          "summary": "30D block for each C21 word in the Wave23 alignment."
+        },
+        {
+          "name": "ShannonC7.T30_w23_pi_iso",
+          "kind": "def",
+          "signature": "strongPowPi C7 30 ≃g strongPowPi C7 30",
+          "summary": "30D isomorphism assembled from T15/T10 blocks."
+        },
+        {
+          "name": "ShannonC7.T45_w23_pi_iso",
+          "kind": "def",
+          "signature": "strongPowPi C7 45 ≃g strongPowPi C7 45",
+          "summary": "45D C21 swap isomorphism."
+        },
+        {
+          "name": "ShannonC7.block45_c21_w23",
+          "kind": "def",
+          "signature": "Letter × Letter × Letter → Finset (Fin 45 → ZMod 7)",
+          "summary": "45D block for each C21 word."
+        },
+        {
+          "name": "ShannonC7.m330Card_w23",
+          "kind": "def",
+          "signature": "m330Card_w23 : ℕ",
+          "summary": "Exact cardinality of the Wave23 d=330 independent set."
+        },
+        {
+          "name": "ShannonC7.c7_lower_num_w23",
+          "kind": "def",
+          "signature": "c7_lower_num_w23 : ℕ := 3258838754551849",
+          "summary": "Numerator of the Wave23 lower bound."
+        },
+        {
+          "name": "ShannonC7.c7_lower_den_w23",
+          "kind": "def",
+          "signature": "c7_lower_den_w23 : ℕ := 1000000000000000",
+          "summary": "Denominator 10^15."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.block30_c21_w23_indep",
+          "kind": "theorem",
+          "statement": "(strongPowPi C7 30).IsIndepSet (block30_c21_w23 w)",
+          "summary": "Independence of each Wave23 30D C21 block."
+        },
+        {
+          "name": "ShannonC7.block30_c21_w23_sep",
+          "kind": "theorem",
+          "statement": "word3Sep u v → Sep ... (block30_c21_w23 u) (block30_c21_w23 v)",
+          "summary": "Separation of Wave23 30D C21 blocks."
+        },
+        {
+          "name": "ShannonC7.block30_c21_w23_card",
+          "kind": "theorem",
+          "statement": "exact cardinality of a Wave23 30D block",
+          "summary": "Block cardinality."
+        },
+        {
+          "name": "ShannonC7.J30_w23_out_card",
+          "kind": "theorem",
+          "statement": "J30_w23_out.card = 842169415054938",
+          "summary": "Upgraded Wave23 30D clean-out count."
+        },
+        {
+          "name": "ShannonC7.block45_c21_w23_indep",
+          "kind": "theorem",
+          "statement": "(strongPowPi C7 45).IsIndepSet (block45_c21_w23 w)",
+          "summary": "Independence of each Wave23 45D C21 block."
+        },
+        {
+          "name": "ShannonC7.block45_c21_w23_sep",
+          "kind": "theorem",
+          "statement": "word3Sep u v → Sep ... (block45_c21_w23 u) (block45_c21_w23 v)",
+          "summary": "Separation of Wave23 45D C21 blocks."
+        },
+        {
+          "name": "ShannonC7.block45_c21_w23_card",
+          "kind": "theorem",
+          "statement": "exact cardinality of a Wave23 45D block",
+          "summary": "Block cardinality."
+        },
+        {
+          "name": "ShannonC7.J45_w23_out_card",
+          "kind": "theorem",
+          "statement": "J45_w23_out.card = 44539736433323312868774",
+          "summary": "Upgraded Wave23 45D clean-out count."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w23_card",
+          "kind": "theorem",
+          "statement": "m330Card_w23 ≤ (strongPowPi C7 330).indepNum",
+          "summary": "Certifies the Wave23 d=330 independent set."
+        },
+        {
+          "name": "ShannonC7.shannon_capacity_c7_lower_w23",
+          "kind": "theorem",
+          "statement": "(c7_lower_num_w23 : ℝ)/(c7_lower_den_w23 : ℝ) ≤ shannonCapacity (SimpleGraph.cycleGraph 7)",
+          "summary": "Eleventh rational lower bound 3.258838754552... in the hierarchy."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w23_gt_w22",
+          "kind": "theorem",
+          "statement": "w22 < w23",
+          "summary": "Strict improvement over Wave22Lower."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w23_sharp",
+          "kind": "theorem",
+          "statement": "den^330 * m330Card_w23 < (num+1)^330",
+          "summary": "Sharpness of the d=330 integer root."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w23_tight",
+          "kind": "theorem",
+          "statement": "tightness of the Wave23 rational root",
+          "summary": "Tightness check for the d=330 bound."
+        }
+      ],
+      "reusable_for": [
+        "Dual-slot C21 code construction at d=30 and d=45",
+        "crossBlock30_w23_iso / T30_w23_pi_iso / T45_w23_pi_iso glue reused by Wave24 and Wave25"
+      ],
+      "notes": "~77 KB lower module (1209 lines); imports Wave22Lower. Counts include 28 private defs and 76 private theorems. Header states ZERO new 5D/10D/15D trie tables."
+    },
+    {
+      "module": "ShannonC7.Wave24Lower",
+      "path": "ShannonC7/Wave24Lower.lean",
+      "lines": 1583,
+      "declaration_counts": {
+        "def": 9,
+        "theorem": 83,
+        "lemma": 0,
+        "structure": 0,
+        "abbrev": 0,
+        "private_def": 6,
+        "private_theorem": 60
+      },
+      "key_definitions": [
+        {
+          "name": "ShannonC7.R20L_w24",
+          "kind": "def",
+          "signature": "Realisation Letter Letter.sep (strongPowPi C7 20) := s2aProd R10A R10A.sigma",
+          "summary": "20D tower realisation."
+        },
+        {
+          "name": "ShannonC7.R45L_w24",
+          "kind": "def",
+          "signature": "Realisation Letter Letter.sep (strongPowPi C7 45) := s2aProd R30L_w24 R15_Ahet_w2b.sigma",
+          "summary": "45D tower realisation used by Wave25/26."
+        },
+        {
+          "name": "ShannonC7.T20_w24_pi_iso",
+          "kind": "def",
+          "signature": "strongPowPi C7 20 ≃g strongPowPi C7 20",
+          "summary": "20D isomorphism (T4,T4) on R10A blocks."
+        },
+        {
+          "name": "ShannonC7.block20_c2_w24",
+          "kind": "def",
+          "signature": "Letter × Letter → Finset (Fin 20 → ZMod 7)",
+          "summary": "20D C2 block."
+        },
+        {
+          "name": "ShannonC7.T30_c21_w24_pi_iso",
+          "kind": "def",
+          "signature": "strongPowPi C7 30 ≃g strongPowPi C7 30",
+          "summary": "30D C21 upgrade isomorphism."
+        },
+        {
+          "name": "ShannonC7.block30_c21_w24",
+          "kind": "def",
+          "signature": "Letter × Letter × Letter → Finset (Fin 30 → ZMod 7)",
+          "summary": "30D C21 block for R30L_w24 tail factor."
+        },
+        {
+          "name": "ShannonC7.T30_w24_444_pi_iso",
+          "kind": "def",
+          "signature": "strongPowPi C7 30 ≃g strongPowPi C7 30",
+          "summary": "30D isomorphism (T4,T4,T4)^2 block."
+        },
+        {
+          "name": "ShannonC7.T45_w24_pi_iso",
+          "kind": "def",
+          "signature": "strongPowPi C7 45 ≃g strongPowPi C7 45",
+          "summary": "45D isomorphism (T15_444, T15_444, T15_5532_swap)."
+        },
+        {
+          "name": "ShannonC7.m330Card_w24",
+          "kind": "def",
+          "signature": "m330Card_w24 : ℕ",
+          "summary": "Exact cardinality of the Wave24 d=330 independent set."
+        },
+        {
+          "name": "ShannonC7.c7_lower_num_w24",
+          "kind": "def",
+          "signature": "c7_lower_num_w24 : ℕ := 3258839177505738",
+          "summary": "Numerator of the Wave24 lower bound."
+        },
+        {
+          "name": "ShannonC7.c7_lower_den_w24",
+          "kind": "def",
+          "signature": "c7_lower_den_w24 : ℕ := 1000000000000000",
+          "summary": "Denominator 10^15."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.J20_w24_out_card",
+          "kind": "theorem",
+          "statement": "J20_w24_out.card = 5416543392",
+          "summary": "Clean 20D tower count."
+        },
+        {
+          "name": "ShannonC7.J30_w24_out_card",
+          "kind": "theorem",
+          "statement": "J30_w24_out.card = 841392805134096",
+          "summary": "Clean 30D tower count."
+        },
+        {
+          "name": "ShannonC7.J45_w24_out_card",
+          "kind": "theorem",
+          "statement": "J45_w24_out.card = 44501627003646149809618",
+          "summary": "Clean 45D tower count."
+        },
+        {
+          "name": "ShannonC7.J20_w24_indep",
+          "kind": "theorem",
+          "statement": "(strongPowPi C7 20).IsIndepSet J20_w24",
+          "summary": "Independence of the 20D tower set."
+        },
+        {
+          "name": "ShannonC7.J30_w24_indep",
+          "kind": "theorem",
+          "statement": "(strongPowPi C7 30).IsIndepSet J30_w24",
+          "summary": "Independence of the 30D tower set."
+        },
+        {
+          "name": "ShannonC7.J45_w24_indep",
+          "kind": "theorem",
+          "statement": "(strongPowPi C7 45).IsIndepSet J45_w24",
+          "summary": "Independence of the 45D tower set."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w24_card",
+          "kind": "theorem",
+          "statement": "m330Card_w24 ≤ (strongPowPi C7 330).indepNum",
+          "summary": "Certifies the Wave24 d=330 independent set."
+        },
+        {
+          "name": "ShannonC7.shannon_capacity_c7_lower_w24",
+          "kind": "theorem",
+          "statement": "(c7_lower_num_w24 : ℝ)/(c7_lower_den_w24 : ℝ) ≤ shannonCapacity (SimpleGraph.cycleGraph 7)",
+          "summary": "Twelfth rational lower bound 3.258839177506... in the hierarchy."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w24_gt_w23",
+          "kind": "theorem",
+          "statement": "w23 < w24",
+          "summary": "Strict improvement over Wave23Lower."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w24_sharp",
+          "kind": "theorem",
+          "statement": "den^330 * m330Card_w24 < (num+1)^330",
+          "summary": "Sharpness of the d=330 integer root."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w24_tight",
+          "kind": "theorem",
+          "statement": "tightness of the Wave24 rational root",
+          "summary": "Tightness check for the d=330 bound."
+        }
+      ],
+      "reusable_for": [
+        "Recursive s2aProd tower construction with sig20Pi/idx30Of4 signature distributions",
+        "idx30Of4 / conv4 Vec16 bridge for 20D and 30D histograms",
+        "R20L_w24/R45L_w24 and T45_w24_pi_iso reused by Wave25Lower/Wave26Lower"
+      ],
+      "notes": "~88 KB lower module (1583 lines); imports Wave23Lower. Counts include 6 private defs and 60 private theorems. Header states ZERO new 5D/10D trie tables."
+    },
+    {
+      "module": "ShannonC7.Wave25Lower",
+      "path": "ShannonC7/Wave25Lower.lean",
+      "lines": 522,
+      "declaration_counts": {
+        "def": 4,
+        "theorem": 29,
+        "lemma": 0,
+        "structure": 0,
+        "abbrev": 0,
+        "private_def": 4,
+        "private_theorem": 27
+      },
+      "key_definitions": [
+        {
+          "name": "ShannonC7.block45_c21_w25",
+          "kind": "def",
+          "signature": "Letter × Letter × Letter → Finset (Fin 45 → ZMod 7)",
+          "summary": "45D block using the cross-slot permutation (w.1, w.2.2.sigma, w.2.1.sigma)."
+        },
+        {
+          "name": "ShannonC7.m330Card_w25",
+          "kind": "def",
+          "signature": "m330Card_w25 : ℕ",
+          "summary": "Exact cardinality of the Wave25 d=330 independent set."
+        },
+        {
+          "name": "ShannonC7.c7_lower_num_w25",
+          "kind": "def",
+          "signature": "c7_lower_num_w25 : ℕ := 3258839180620259",
+          "summary": "Numerator of the Wave25 lower bound."
+        },
+        {
+          "name": "ShannonC7.c7_lower_den_w25",
+          "kind": "def",
+          "signature": "c7_lower_den_w25 : ℕ := 1000000000000000",
+          "summary": "Denominator 10^15."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.block45_c21_w25_indep",
+          "kind": "theorem",
+          "statement": "(strongPowPi C7 45).IsIndepSet (block45_c21_w25 w)",
+          "summary": "Independence of each cross-slot-permuted block."
+        },
+        {
+          "name": "ShannonC7.block45_c21_w25_sep",
+          "kind": "theorem",
+          "statement": "word3Sep u v → Sep ... (block45_c21_w25 u) (block45_c21_w25 v)",
+          "summary": "Separation of cross-slot-permuted blocks."
+        },
+        {
+          "name": "ShannonC7.block45_c21_w25_card",
+          "kind": "theorem",
+          "statement": "exact cardinality of a Wave25 45D block",
+          "summary": "Block cardinality."
+        },
+        {
+          "name": "ShannonC7.J45_w25_indep",
+          "kind": "theorem",
+          "statement": "(strongPowPi C7 45).IsIndepSet J45_w25",
+          "summary": "Independence of J45_w25."
+        },
+        {
+          "name": "ShannonC7.J45_w25_card",
+          "kind": "theorem",
+          "statement": "J45_w25.card = 121977107319906017802671",
+          "summary": "Full 45D C21 cardinality."
+        },
+        {
+          "name": "ShannonC7.J45_w25_out_card",
+          "kind": "theorem",
+          "statement": "J45_w25_out.card = 44507301201847525884338",
+          "summary": "Clean count avoiding R45L_w24.P.N."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w25_card",
+          "kind": "theorem",
+          "statement": "m330Card_w25 ≤ (strongPowPi C7 330).indepNum",
+          "summary": "Certifies the Wave25 d=330 independent set."
+        },
+        {
+          "name": "ShannonC7.shannon_capacity_c7_lower_w25",
+          "kind": "theorem",
+          "statement": "(c7_lower_num_w25 : ℝ)/(c7_lower_den_w25 : ℝ) ≤ shannonCapacity (SimpleGraph.cycleGraph 7)",
+          "summary": "Thirteenth rational lower bound 3.258839180620... in the hierarchy."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w25_gt_w24",
+          "kind": "theorem",
+          "statement": "w24 < w25",
+          "summary": "Strict improvement over Wave24Lower."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w25_sharp",
+          "kind": "theorem",
+          "statement": "den^330 * m330Card_w25 < (num+1)^330",
+          "summary": "Sharpness of the d=330 integer root."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w25_tight",
+          "kind": "theorem",
+          "statement": "tightness of the Wave25 rational root",
+          "summary": "Tightness check for the d=330 bound."
+        }
+      ],
+      "reusable_for": [
+        "Cross-slot permuted block45_c21_w25 construction",
+        "Minimal-diff upgrade pattern: reuse R45L_w24 and Wave24's iso kit, add one new block/clean-count layer"
+      ],
+      "notes": "Smallest lower module (~30 KB; 522 lines); imports Wave24Lower. Counts include 4 private defs and 27 private theorems. Header states ZERO new trie tables and ZERO new Vec16 tables."
+    },
+    {
+      "module": "ShannonC7.Wave26Lower",
+      "path": "ShannonC7/Wave26Lower.lean",
+      "lines": 2170,
+      "declaration_counts": {
+        "def": 3,
+        "theorem": 127,
+        "lemma": 0,
+        "structure": 0,
+        "abbrev": 0,
+        "private_def": 16,
+        "private_theorem": 69,
+        "private_structure": 1
+      },
+      "key_definitions": [
+        {
+          "name": "ShannonC7.Vec4",
+          "kind": "structure",
+          "signature": "private structure Vec4 where v0 v1 v2 v3 : ℕ (deriving DecidableEq)",
+          "summary": "Four-state signature monoid used to aggregate 30D/40D/75D tower distributions."
+        },
+        {
+          "name": "ShannonC7.Vec4.conv",
+          "kind": "def",
+          "signature": "Vec4 → Vec4 → Vec4",
+          "summary": "Associative-commutative convolution matching idx30Of4."
+        },
+        {
+          "name": "ShannonC7.Vec4.eval",
+          "kind": "def",
+          "signature": "Vec4 → (ℕ → ℕ) → ℕ",
+          "summary": "Evaluates a Vec4 against a natural-number weight vector."
+        },
+        {
+          "name": "ShannonC7.sigR",
+          "kind": "def",
+          "signature": "Realisation G d → (Fin d → ZMod 7) → ℕ",
+          "summary": "Four-state signature of a point: 2·inNbr(P.N) + inNbr(P.A ∪ P.D)."
+        },
+        {
+          "name": "ShannonC7.blockC21",
+          "kind": "def",
+          "signature": "Realisation → Realisation → Realisation → isos → Letter×Letter×Letter → Finset (Fin d → ZMod 7)",
+          "summary": "Generic C21 block builder parameterized by three Realisations and their isomorphisms."
+        },
+        {
+          "name": "ShannonC7.R20_p",
+          "kind": "def",
+          "signature": "Realisation Letter Letter.sep (strongPowPi C7 20)",
+          "summary": "One of the +baseR5 pumping ladder realisations R20_p..R45_p (with R25_p, R30_p, R35_p, R40_p, R45_p)."
+        },
+        {
+          "name": "ShannonC7.R40_w26",
+          "kind": "def",
+          "signature": "Realisation Letter Letter.sep (strongPowPi C7 40)",
+          "summary": "Slot 0 tower realisation of d=40."
+        },
+        {
+          "name": "ShannonC7.R55_w26",
+          "kind": "def",
+          "signature": "Realisation Letter Letter.sep (strongPowPi C7 55)",
+          "summary": "Slot-2 (d=55) pumping realisation."
+        },
+        {
+          "name": "ShannonC7.R75_w26",
+          "kind": "def",
+          "signature": "Realisation Letter Letter.sep (strongPowPi C7 75)",
+          "summary": "Slot-1 (d=75) asymmetric tower realisation using inp20_s1_w26."
+        },
+        {
+          "name": "ShannonC7.m340Card_w26",
+          "kind": "def",
+          "signature": "m340Card_w26 : ℕ",
+          "summary": "Exact cardinality of the d=340 Wave26 independent set."
+        },
+        {
+          "name": "ShannonC7.c7_lower_num_w26",
+          "kind": "def",
+          "signature": "c7_lower_num_w26 : ℕ := 3258840066218353",
+          "summary": "Numerator of the canonical strongest lower bound."
+        },
+        {
+          "name": "ShannonC7.c7_lower_den_w26",
+          "kind": "def",
+          "signature": "c7_lower_den_w26 : ℕ := 1000000000000000",
+          "summary": "Denominator 10^15."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.Vec4.eval_conv",
+          "kind": "theorem",
+          "statement": "(a.conv b).eval g = a.eval (fun u => b.eval (fun v => g (idx30Of4 u v)))",
+          "summary": "Multiplicativity/compatibility of Vec4 convolution with idx30Of4."
+        },
+        {
+          "name": "ShannonC7.Vec4.eval_avoid",
+          "kind": "theorem",
+          "statement": "a.eval (fun s => if s<2 then 1 else 0) = a.avoid",
+          "summary": "Avoid count as evaluation of the four-state vector."
+        },
+        {
+          "name": "ShannonC7.sigR_s2aProd",
+          "kind": "theorem",
+          "statement": "sigR (s2aProd R_L R_R) x = idx30Of4 (sigR R_L ..) (sigR R_R ..)",
+          "summary": "Signature multiplicativity across s2aProd, the algebraic heart of the Vec4 tower."
+        },
+        {
+          "name": "ShannonC7.alpha_c7_pow20_ge_18184849857",
+          "kind": "theorem",
+          "statement": "18184849857 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 20).indepNum",
+          "summary": "Upgraded pure-kernel d=20 finite-power record."
+        },
+        {
+          "name": "ShannonC7.alpha_c7_pow20_w26_gt_pow20",
+          "kind": "theorem",
+          "statement": "(18184254657 : ℕ) < 18184849857",
+          "summary": "Strict improvement of the d=20 record over Pow20Lower."
+        },
+        {
+          "name": "ShannonC7.J20_w26_out_card",
+          "kind": "theorem",
+          "statement": "J20_w26_out.card = 5417458344",
+          "summary": "Clean d=20 count in the Wave26 tower."
+        },
+        {
+          "name": "ShannonC7.J25_w26_out_card",
+          "kind": "theorem",
+          "statement": "J25_w26_out.card = 2168581262535",
+          "summary": "Clean d=25 count along the +baseR5 ladder."
+        },
+        {
+          "name": "ShannonC7.J35_w26_out_card",
+          "kind": "theorem",
+          "statement": "J35_w26_out.card = 319815425606940743",
+          "summary": "Clean d=35 count along the ladder."
+        },
+        {
+          "name": "ShannonC7.J40_w26_out_card",
+          "kind": "theorem",
+          "statement": "J40_w26_out.card = 119862784795595905616",
+          "summary": "Clean d=40 count."
+        },
+        {
+          "name": "ShannonC7.J45_p_w26_out_card",
+          "kind": "theorem",
+          "statement": "J45_p_w26_out.card = 44469199701243452198295",
+          "summary": "Clean d=45 count for the new asymmetric slot."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w26_card",
+          "kind": "theorem",
+          "statement": "m340Card_w26 ≤ (strongPowPi C7 340).indepNum",
+          "summary": "Certifies the canonical d=340 strongest independent set."
+        },
+        {
+          "name": "ShannonC7.shannon_capacity_c7_lower_w26",
+          "kind": "theorem",
+          "statement": "(c7_lower_num_w26 : ℝ)/(c7_lower_den_w26 : ℝ) ≤ shannonCapacity (SimpleGraph.cycleGraph 7)",
+          "summary": "Canonical strongest pure-kernel lower bound 3.258840066218... at d=340."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w26_gt_w25",
+          "kind": "theorem",
+          "statement": "w25 < w26",
+          "summary": "Strict improvement over Wave25Lower (delta 885598094/10^15)."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w26_sharp",
+          "kind": "theorem",
+          "statement": "den^340 * m340Card_w26 < (num+1)^340",
+          "summary": "Sharpness of the d=340 integer root."
+        },
+        {
+          "name": "ShannonC7.c7_lower_w26_tight",
+          "kind": "theorem",
+          "statement": "tightness of the Wave26 rational root",
+          "summary": "Tightness check for the canonical d=340 bound."
+        }
+      ],
+      "reusable_for": [
+        "Generic Vec4 four-state signature monoid and sigR_s2aProd multiplicativity for any s2aProd chain",
+        "Generic C21 block builder `blockC21` parameterized by three Realisations and isomorphisms",
+        "+baseR5 pumping-ladder mechanism and asymmetric `inp20_s1_w26` slot construction",
+        "m340Card_w26 / c7_lower_w26 as canonical strongest rational lower constants"
+      ],
+      "notes": "~115 KB lower module (2170 lines); imports Wave25Lower. Counts include 16 private defs, 69 private theorems, and 1 private structure (Vec4). Header states ZERO new trie tables and ZERO new Vec16 tables."
+    }
+  ],
+  "cross_module_notes": "All 20 modules sit on one pure-kernel lower-bound spine: data modules (TandonDataLower, J10ppDataLower, ParityPeakDataLower, W2BJ10Data, W2BJ15Data, Wave18Data) supply explicit radix-7 trie factor sets (Trie7 from ShannonC7.TrieVerifier), weighted MTrie7 tables (introduced in J10ppDataLower), Vec16 16-bin histogram vectors (introduced in TandonDataLower), and kernel-checked exact count tables. Lower-bound modules combine these through seven-letter Realisation objects (Letter = B,N,A,D,O,H,V; baseR5 in TandonLower, R15_JJ_w2b/R15_Ahet_w2b/R30L_w2b/R45L_w2b in W2BLower, R20L_w24/R45L_w24 in Wave24Lower) and the heterogeneous product s2aProd, transported by strongProdIsoAdd and graph isomorphisms T5/T4/T32/T10/T15/T30/T45. Every tower ultimately reduces to Trie7 membership/independence and Vec16/histogram avoid-counts, then to a rational inequality num^d ≤ 10^(15d) * card yielding a bound on shannonCapacity (SimpleGraph.cycleGraph 7). The 14 bound constants are strictly increasing: FrontierLower < PortfolioLower < TandonLower < ParityPeakLower < W2BLower < S3bJ45Lower < Wave18Lower < Wave20Lower < Wave21Lower < Wave22Lower < Wave23Lower < Wave24Lower < Wave25Lower < Wave26Lower (all denominator 10^15). Wave18Lower and later reuse the S3bJ45Lower C21List and the Wave18Data/W2BLower realisations; Wave23+ reuse the block30/block45 C21 constructions; Wave26Lower adds the generic Vec4 signature monoid and generic blockC21 builder. Only the two complement constants (ComplementLower baseline and Stage20Records s20) refer to C7ᶜ rather than C7."
+}

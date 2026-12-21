@@ -1,0 +1,28 @@
+{
+  "candidate_id": "P3-B0-LEAK",
+  "species": "species1",
+  "claim": "Finite-level Fourier diagnostic: for d=4,5,6,7 the minimum over the staged record independent sets at d of the non-principal B_0-leakage fraction is d4=0.0692863381 (M=108), d5=0.0599291179 (M=367), d6=0.0386888173 (M=1109), d7=0.0175091046 (M=3670, minimum of M=3670 and M=3686); these values exceed (3/7)^d at every d=4..7, but the margin is a finite-level B_0-leakage diagnostic adjacent to Bucket 22's B_0-leakage observation, not a new obstruction and not a Theta(C_7) bound.",
+  "definitions": "Let Z_7={0,...,6}, B_0={0,+-1,+-2}^d={0,1,2,5,6}^d (complement per coordinate {3,4}={+-3}). For a stored record code I subset Z_7^d with indicator x, let xhat(chi)=sum_{v in I} exp(-2*pi*i*chi.v/7). Define the non-principal B_0-leakage fraction leakage_d(I)=sum_{chi in B_0, chi != 0}|xhat(chi)|^2 / sum_{chi != 0}|xhat(chi)|^2 in [0,1], computed from all 7^d coordinates; the denominator is 7^d*|I|-|I|^2 exactly by Parseval and is cross-checked against the FFT sum. The certified finite-level margin is m_d=min over staged record codes at dimension d of leakage_d(I): d4 {M108}, d5 {M367}, d6 {M1109}, d7 {M3670,M3686}. Higher-is-better; the gate compares m_d against the local-conditioning decay (3/7)^d. The evaluator also audits independence of every record code via exact-integer autocorrelation and independently recomputes the numerator with the autocorrelation kernel.",
+  "metric_name": "nonprincipal_b0_leakage_fraction",
+  "direction": "higher_is_better",
+  "script": "evaluate.py",
+  "source": {
+    "pod": "pod3_globald",
+    "agent": "p3-w16"
+  },
+  "novelty": {
+    "closest_buckets": [22, 18],
+    "why_not_any_closed_bucket": "Not a new obstruction and not claimed as novelty: this is the B_0-leakage diagnostic already observed in Bucket 22 (exp122-exp123, macroscopic B_0 leakage decaying heuristically as (5/7)^d), and adjacent to Bucket 18's full-rank heavy-mode B_0/B_1 analysis. The candidate merely packages the minimum leakage over the staged d=4..7 record codes as a higher-is-better finite-level margin and tests it against the (3/7)^d local-conditioning decay. It breaks no closed-bucket assumption; it is submitted as a numerical diagnostic only, not a bound on Theta(C_7).",
+    "prior_art_queries": [
+      "B_0 leakage Fourier Bohr",
+      "Bohr AND leakage",
+      "B_0 AND leakage",
+      "nonprincipal AND B_0",
+      "exp122",
+      "exp123",
+      "B_0 AND \"mass fraction\"",
+      "three-point correlation autocorrelation Z_7^d independent set",
+      "Fourier AND independent set AND record"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "candidate_id": "POD1F-W3-SHIFTRADIUS",
+  "species": "species2",
+  "claim": "The shifted spectral-radius functional phi(G)=rho(I+A_G) is exactly strong-product multiplicative and passed the historical v1/v2 Species-2 gate (26/26 checks, preserved in gate_result_v1_pass_loophole.json) with phi(C7)=3<vartheta(C7), phi(Cbar7)=5>2.109916; it is NOT a valid Theta upper bound: phi(P6)=2.8019377358<3=alpha(P6)=theta(P6) is the smallest validity witness, phi(C7^2)=9<10=alpha(C7^2), phi(C7)=3<3.258840066218353<=Theta(C7), and phi(C9)=3<4=alpha(C9). The updated v5 gate now rejects it on gate0.known_lower_bound.{P6,C9,C7,C7_sq}; it is retained as a historical gate-loophole/kill witness and must not enter the pool.",
+  "definitions": "phi(G) := rho(I + A_G) = lim_{m->inf} ||(I+A_G)^m||^{1/m}, the spectral radius of the shifted adjacency matrix, equal to 1 + rho(A_G). On every graph used by the gate it is computed by eigendecomposition of the explicitly constructed adjacency matrix (numpy eigvalsh, snapped to integers when within 1e-9). Because I+A_{G⊠H} = (I+A_G) tensor (I+A_H), phi is exactly multiplicative on strong products: phi(G⊠H)=phi(G)phi(H). Gate values: Kbar_2=2, Kbar_3=3, Kbar_4=4, P3=1+sqrt2=2.4142135624, C4=3, P6=1+2cos(pi/7)=2.8019377358, C9=3 (C9 is 2-regular so rho(A_C9)=2; note 1+2cos(pi/9)=2.879385 is NOT phi(C9)), Pet=4 (Petersen is 3-regular, rho(A_Pet)=3), C5=3, C7=3, Cbar7=5, C5^2=9, C7^2=9, C7 x Cbar7=15.",
+  "metric_name": "shifted_spectral_radius_rho_I_plus_A",
+  "direction": "higher_is_better",
+  "script": "evaluate.py",
+  "source": {
+    "pod": "pod1_transplant",
+    "agent": "p1f-w3 (spectral_limits)"
+  },
+  "novelty": {
+    "closest_buckets": [3, 13, 27],
+    "why_not_any_closed_bucket": "It is not a closed positive result: it removes the PSD/orthogonal-representation constraint of Bucket 3 and replaces Lovasz theta by the unconstrained shifted spectral radius. That breaks validity: the smallest witness is the perfect graph P6, where phi(P6)=1+2cos(pi/7)=2.8019377358<3=alpha(P6)=theta(P6); other witnesses are C9 (3<4), C7 (3<3.25884) and C7^2 (9<10=alpha). The historical v1/v2 gate passed because it checked no known lower-bound/validity anchors; the v5 gate now fails P6, C9, C7 and C7^2. Retained as a kill record; it does not break the theta-tightness wall.",
+    "prior_art_queries": [
+      "spectral graph limit",
+      "spectral radius projective tensor strong product",
+      "1 + spectral radius shifted adjacency",
+      "Perron eigenvalue multiplicative upper bound strong product",
+      "F04-C1 nonstationary interlacing-count capacity",
+      "rate flag capacity graphon"
+    ]
+  }
+}

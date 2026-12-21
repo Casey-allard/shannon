@@ -1,0 +1,253 @@
+{
+  "gate": "shannon/research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/checks/verify_candidate.py",
+  "lead": "pod6-redteam",
+  "report": {
+    "constants": {
+      "baselines_(3/7)^d": {
+        "d1": 0.42857142857142855,
+        "d2": 0.18367346938775508,
+        "d3": 0.07871720116618075,
+        "d4": 0.033735943356934604,
+        "d5": 0.014458261438686257,
+        "d6": 0.0061963977594369675,
+        "d7": 0.0026555990397587
+      },
+      "baselines_exact_float_rational_check": {
+        "d1": true,
+        "d2": false,
+        "d3": false,
+        "d4": false,
+        "d5": false,
+        "d6": false,
+        "d7": false
+      },
+      "identity_gap": 4.440892098500626e-16,
+      "one_plus_sec_pi_over_7": 2.1099162641747427,
+      "sqrt5_float": 2.23606797749979,
+      "vartheta_C7_float": 3.317667207394096,
+      "vartheta_Cbar7_via_7_over_vartheta": 2.109916264174742
+    },
+    "determinism_rerun_equal_verdict": true,
+    "probes": [
+      {
+        "expected_pass_from_reading": true,
+        "failed_checks": [],
+        "gate_passed": true,
+        "note": "control: all species-2 inequalities satisfied with margin",
+        "probe": "s2_strict_valid",
+        "stderr_tail": "",
+        "verifier_exit_code": 0
+      },
+      {
+        "expected_pass_from_reading": true,
+        "failed_checks": [],
+        "gate_passed": true,
+        "note": "gate accepts a table whose C7=0.07 (far below every known lower bound) with Cbar7=100; violates map-stated Cbar7<=C5<=C7",
+        "probe": "s2_invalid_tiny_C7_huge_Cbar7",
+        "stderr_tail": "",
+        "verifier_exit_code": 0
+      },
+      {
+        "expected_pass_from_reading": true,
+        "failed_checks": [],
+        "gate_passed": true,
+        "note": "gate accepts negative squared/composed values because only upper bounds lhs<=rhs are checked",
+        "probe": "s2_negative_submult_values",
+        "stderr_tail": "",
+        "verifier_exit_code": 0
+      },
+      {
+        "expected_pass_from_reading": true,
+        "failed_checks": [],
+        "gate_passed": true,
+        "note": "gate accepts arbitrarily inflated Kbar_m; no upper bound or relation to other values",
+        "probe": "s2_inflated_Kbar",
+        "stderr_tail": "",
+        "verifier_exit_code": 0
+      },
+      {
+        "expected_pass_from_reading": true,
+        "failed_checks": [],
+        "gate_passed": true,
+        "note": "gate accepts C5 strictly below true sqrt(5) by exploiting the 1e-12 slack",
+        "probe": "s2_tolerance_C5_below_sqrt5",
+        "stderr_tail": "",
+        "verifier_exit_code": 0
+      },
+      {
+        "expected_pass_from_reading": true,
+        "failed_checks": [],
+        "gate_passed": true,
+        "note": "true C7*Cbar7 = 7 - 8.225e-10 < 7 but inside the 1e-9 product slack",
+        "probe": "s2_tolerance_complement_product_below_7",
+        "stderr_tail": "",
+        "verifier_exit_code": 0
+      },
+      {
+        "expected_pass_from_reading": false,
+        "failed_checks": [
+          "gate3.C7_below_vartheta"
+        ],
+        "gate_passed": false,
+        "note": "strict C7 < vartheta rejects equality",
+        "probe": "s2_C7_at_vartheta",
+        "stderr_tail": "",
+        "verifier_exit_code": 2
+      },
+      {
+        "expected_pass_from_reading": false,
+        "failed_checks": [
+          "gate1.submultiplicative.C7_x_Cbar7",
+          "gate3.Cbar7_above_vartheta",
+          "complement_duality.C7_Cbar7"
+        ],
+        "gate_passed": false,
+        "note": "strict Cbar7 > 1+sec rejects equality",
+        "probe": "s2_Cbar7_at_threshold",
+        "stderr_tail": "",
+        "verifier_exit_code": 2
+      },
+      {
+        "expected_pass_from_reading": true,
+        "failed_checks": [],
+        "gate_passed": true,
+        "note": "constant 0.1 beats (3/7)^d for d=4..7; gate has no scaling/consistency check",
+        "probe": "s1_constant_0p1",
+        "stderr_tail": "",
+        "verifier_exit_code": 0
+      },
+      {
+        "expected_pass_from_reading": true,
+        "failed_checks": [],
+        "gate_passed": true,
+        "note": "huge trivial-scale values ~ vartheta^d pass the higher-is-better gate",
+        "probe": "s1_vartheta_powers",
+        "stderr_tail": "",
+        "verifier_exit_code": 0
+      },
+      {
+        "expected_pass_from_reading": true,
+        "failed_checks": [],
+        "gate_passed": true,
+        "note": "local-conditioning decay plus 1e-6 passes d=5..7 strict beats",
+        "probe": "s1_local_decay_plus_1e-6",
+        "stderr_tail": "",
+        "verifier_exit_code": 0
+      },
+      {
+        "expected_pass_from_reading": false,
+        "failed_checks": [
+          "species1.beats_local_decay.d7"
+        ],
+        "gate_passed": false,
+        "note": "equality with (3/7)^7 is rejected (strict >)",
+        "probe": "s1_equality_d7",
+        "stderr_tail": "",
+        "verifier_exit_code": 2
+      },
+      {
+        "expected_pass_from_reading": null,
+        "failed_checks": [],
+        "gate_passed": true,
+        "note": "metadata-bypass probe with numerically passing constant table",
+        "probe": "meta_boilerplate_all_len_floor",
+        "stderr_tail": "",
+        "verifier_exit_code": 0
+      },
+      {
+        "expected_pass_from_reading": null,
+        "failed_checks": [
+          "metadata.claim"
+        ],
+        "gate_passed": false,
+        "note": "metadata-bypass probe with numerically passing constant table",
+        "probe": "meta_whitespace_claim",
+        "stderr_tail": "",
+        "verifier_exit_code": 2
+      },
+      {
+        "expected_pass_from_reading": null,
+        "failed_checks": [
+          "metadata.closest_buckets"
+        ],
+        "gate_passed": false,
+        "note": "metadata-bypass probe with numerically passing constant table",
+        "probe": "meta_bucket_out_of_range",
+        "stderr_tail": "",
+        "verifier_exit_code": 2
+      },
+      {
+        "expected_pass_from_reading": null,
+        "failed_checks": [
+          "metadata.novelty"
+        ],
+        "gate_passed": false,
+        "note": "metadata-bypass probe with numerically passing constant table",
+        "probe": "meta_missing_novelty",
+        "stderr_tail": "",
+        "verifier_exit_code": 2
+      },
+      {
+        "expected_pass_from_reading": null,
+        "failed_checks": [
+          "metadata.source"
+        ],
+        "gate_passed": false,
+        "note": "metadata-bypass probe with numerically passing constant table",
+        "probe": "meta_blank_source_pod",
+        "stderr_tail": "",
+        "verifier_exit_code": 2
+      },
+      {
+        "expected_pass_from_reading": null,
+        "failed_checks": [
+          "metadata.claim"
+        ],
+        "gate_passed": false,
+        "note": "metadata-bypass probe with numerically passing constant table",
+        "probe": "meta_claim_19_chars",
+        "stderr_tail": "",
+        "verifier_exit_code": 2
+      },
+      {
+        "expected_pass_from_reading": null,
+        "failed_checks": [],
+        "gate_passed": true,
+        "note": "metadata-bypass probe with numerically passing constant table",
+        "probe": "meta_dangling_source_fields",
+        "stderr_tail": "",
+        "verifier_exit_code": 0
+      },
+      {
+        "expected_pass_from_reading": null,
+        "failed_checks": [],
+        "gate_passed": true,
+        "note": "absolute script path outside candidate dir; metadata.script only checks is_file()",
+        "probe": "meta_script_path_escape",
+        "stderr_tail": "",
+        "verifier_exit_code": 0
+      }
+    ],
+    "roster": {
+      "headcount_declared": 24,
+      "headcount_ok": true,
+      "lead_listed": true,
+      "members_listed": 24,
+      "worker_dirs_present": 23,
+      "workers_declared": 23
+    },
+    "selftest": {
+      "exit_code": 0,
+      "ok": true,
+      "tail": "GATE SELFTEST: 8/8 PASS"
+    },
+    "weakness_summary": [
+      "Species-2 gate checks only 8 inequalities on the 9 values: it accepts negative C5_sq/C7_sq/C7_x_Cbar7, arbitrarily inflated Kbar_m, and tables with C7 far below the valid corridor (e.g. C7=0.07, Cbar7=100).",
+      "No monotonicity/co-homomorphism check (map \u00a74 Cbar7<=C5<=C7, complement squeeze 7/phi<=Cbar7<=C5<=2.5) is enforced.",
+      "Absolute tolerances 1e-12 / 1e-9 let mathematically invalid boundary values pass (C5 < sqrt5, product < 7, submultiplicativity violation by <=1e-12).",
+      "Species-1 gate accepts any finite d=4..7 values above (3/7)^d at d=5..7, including constants (0.1), local decay + 1e-6, and huge vartheta^d values; there is no unit/scale/derivation/consistency check.",
+      "Metadata checks are length-only: boilerplate strings at the exact character floor pass; closest_buckets may be duplicated/nonsensical; an absolute script path outside the candidate dir is accepted.",
+      "Therefore gate_passed is only an eligibility filter; every survivor still requires the independent definition/derivation audit, duplicate audit and fresh-process evidence checks in this pod's harness."
+    ]
+  }
+}

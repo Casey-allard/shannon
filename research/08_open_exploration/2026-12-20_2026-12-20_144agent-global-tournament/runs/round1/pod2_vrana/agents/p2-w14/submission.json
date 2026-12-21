@@ -1,0 +1,64 @@
+{
+  "agent": "p2-w14",
+  "pod": "pod2_vrana",
+  "subteam": "polynomial_cones",
+  "claim": "Asymmetric slot-weighted degree-4 cosquare and degree-3 x^2*x polynomial cones placed in the Lovasz-theta dual corner reduce exactly to phi(G)=alpha(G)/r (r=w_d/w_0^2) and phi(G)=alpha(G); no parameter passes the Species-2 gate-v5/v6 simultaneously (Gate 2 needs r<=0.894427191, Gate 3 C7 needs r>0.9042498275), and relaxing the non-edge zeros or using a clique-local PSD sparse-support cone collapses to phi<=1 (invalid).",
+  "status": "killed",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": [
+    "script.py",
+    "candidates/P2-W14-SLOTCOP-R080/evaluate.py",
+    "candidates/P2-W14-CUBIC-ALPHA/evaluate.py"
+  ],
+  "outputs": [
+    "output.json",
+    "candidates/P2-W14-SLOTCOP-R080/output.json",
+    "candidates/P2-W14-SLOTCOP-R080/gate_result.json",
+    "candidates/P2-W14-CUBIC-ALPHA/output.json",
+    "candidates/P2-W14-CUBIC-ALPHA/gate_result.json"
+  ],
+  "files": [
+    "README.md",
+    "submission.json"
+  ],
+  "falsifier": "For P2-W14-SLOTCOP-R080: phi(C7)=3.75 vs vartheta(C7)=3.3176672073940954 (failed check gate3.C7_below_vartheta). Analytic falsifier for all r: Gate 2 requires r<=2/sqrt5=0.8944271910 while Gate 3 C7 requires r>3/vartheta(C7)=0.9042498275. For the free-nonedge relaxation: Kbar_2 independent set {1,2} with b=(1,1) has b(I)=2>1. For the clique-local PSD sparse-support cone: phi=1<2 on Kbar_2.",
+  "closed_bucket_check": {
+    "closest_buckets": [
+      6,
+      14,
+      3
+    ],
+    "why_not_closed": "Tested a genuinely different non-SOS slot-weighted quartic cosquare cone Q_M(x)=sum w_ab M_ab x_a^2 x_b^2>=0 (unequal 0-row/diagonal/edge/non-edge slot weights) and asymmetric-slot cubic cone p_M(x)=sum w_ab M_ab x_a^2 x_b>=0 inside the Vrana dual corridor, with no SOS Gram matrix, no S_d slot symmetrisation, no scalar 3-tensor functor and no fixed-level Lasserre SDP. Killed: exact collapse to phi=alpha/r (or alpha), with Gate2-vs-Gate3 interval gap 0.0098226365, plus exact validity witnesses for free-nonedge and clique-local sparse-support variants."
+  },
+  "candidates": [
+    {
+      "candidate_id": "P2-W14-SLOTCOP-R080",
+      "gate_version": "2026-12-20-v6",
+      "gate_passed": false,
+      "failed_checks": [
+        "gate3.C7_below_vartheta"
+      ],
+      "C7": 3.75,
+      "Cbar7": 2.5,
+      "C5": 2.5
+    },
+    {
+      "candidate_id": "P2-W14-CUBIC-ALPHA",
+      "gate_version": "2026-12-20-v6",
+      "gate_passed": false,
+      "failed_checks": [
+        "gate0.known_lower_bound.C7",
+        "gate1.submultiplicative.C5_sq",
+        "gate1.submultiplicative.C7_sq",
+        "gate1.submultiplicative.C7_x_Cbar7",
+        "gate2.C5",
+        "gate3.Cbar7_above_vartheta",
+        "complement_duality.C7_Cbar7"
+      ],
+      "C7": 3.0,
+      "Cbar7": 2.0,
+      "C5": 2.0
+    }
+  ]
+}

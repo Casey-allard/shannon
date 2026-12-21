@@ -1,0 +1,48 @@
+{
+  "agent": "p5-w18",
+  "pod": "pod5_lean",
+  "subteam": "information-theory-lemmas",
+  "claim": "In Lean 4 with Mathlib v4.32.2, prove wrappers for the elementary real-log inequalities log x <= x - 1 and 1 - 1/x <= log x on x > 0, the finite Kullback-Leibler nonnegativity theorem 0 <= sum_i p_i log(p_i/q_i) for strictly positive probability vectors p,q, its quantitative sub-probability form 1 - sum_i q_i <= sum_i p_i log(p_i/q_i), nonnegativity of finite Shannon entropy, the decomposition sum_i P_i log(1/a_i) = klDiv P a + entropy P, and for strictly positive a with sum_i a_i <= 1 and probability P the anti-blocking functional bound entropy P <= sum_i P_i log(1/a_i) (hence 0 <= sum_i P_i log(1/a_i)); also prove the two-point Bernoulli KL formula and its nonnegativity.",
+  "status": "proved (Lean)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": [],
+  "outputs": [
+    "GibbsKL.lean.compile.log"
+  ],
+  "files": [
+    "GibbsKL.lean",
+    "GibbsKL.lean.compile.log",
+    "README.md",
+    "submission.json"
+  ],
+  "lean_file": "GibbsKL.lean",
+  "namespace": "GibbsKL",
+  "theorem_names": [
+    "GibbsKL.log_le_sub_one",
+    "GibbsKL.one_sub_inv_le_log",
+    "GibbsKL.sub_le_mul_log_div",
+    "GibbsKL.klDiv_ge_one_sub_sum",
+    "GibbsKL.klDiv_nonneg",
+    "GibbsKL.klDiv_self",
+    "GibbsKL.entropy_nonneg",
+    "GibbsKL.spectralFunctional_eq_klDiv_add_entropy",
+    "GibbsKL.spectralFunctional_ge_entropy_add_one_sub_sum",
+    "GibbsKL.spectralFunctional_ge_entropy",
+    "GibbsKL.spectralFunctional_nonneg",
+    "GibbsKL.klDiv_bernoulli",
+    "GibbsKL.klDiv_bernoulli_nonneg"
+  ],
+  "compile": {
+    "command": "cd research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod5_lean/staging && lake env lean ../workers/p5-w18/GibbsKL.lean",
+    "exit_code": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log": "GibbsKL.lean.compile.log"
+  },
+  "falsifier": "A Lean kernel error, an axiom outside {propext, Classical.choice, Quot.sound} (e.g. sorryAx) in the compile log, or a concrete finite-type counterexample to any stated theorem. In particular, klDiv_nonneg would be falsified by strictly positive probability vectors p,q with sum_i p_i log(p_i/q_i) < 0, and spectralFunctional_nonneg by strictly positive a with sum_i a_i <= 1, strictly positive probability P, and sum_i P_i log(1/a_i) < 0. Exhaustive or randomized finite checks are not needed for the kernel-checked statements but can be used as independent sanity tests.",
+  "closed_bucket_check": "Not a Theta(C7) upper-bound candidate and not an instance of any closed Bucket 1-28 engine. It formalizes reusable elementary information-theory lemmas in the Bucket 7 (entropic/chain-rule) / Target (b) entropy-functional direction, without claiming a new bound, an all-d certificate, or a gate result. Prior-art check: grep over ShannonC7/ found no KL/Gibbs/entropy/log_le_sub_one declarations; scripts/archive_search.py is broken on macOS due to a hard-coded /home/callard/shannon root, so memory/ARCHIVE_INDEX.sqlite was queried read-only instead and showed no prior ShannonC7/ Lean declarations for Kullback, Gibbs, entropy, or log_le_sub_one (KL substring hits in AlphaC7Cube.lean were unrelated)."
+}

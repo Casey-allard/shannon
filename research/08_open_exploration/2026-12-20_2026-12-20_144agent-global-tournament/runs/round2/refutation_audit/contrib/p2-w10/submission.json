@@ -1,0 +1,97 @@
+{
+  "agent": "p2-w10",
+  "pod": "pod2_vrana",
+  "subteam": "weighted_clique_cover",
+  "workstream": "refutation_audit",
+  "claim": "Independent replay of the shared v7 verifier on bit-identical copies refutes both Round-1 provisional candidates: P2-W04-CLOSEDWALK-FCC fails four co-homomorphism monotonicity checks (P3=2.4369773604518072>2=Kbar_2, margin 0.43697736045180724; C4=2.068510089292281>2=Kbar_2, margin 0.06851008929228097; P6=3.373720863910995>3=Kbar_3, margin 0.3737208639109948; P6=3.373720863910995>3.278602262107158=C7, margin 0.0951186018038368), and P2-W22-MS-QUAD-47 fails only P6_le_Kbar_3 (P6=201/61=3.295081967213115>3, exact margin 18/61=0.29508196721311475). The co-hom P6<=Kbar_3 is verified explicitly by the hom map f:bar(P6)->K3, f=[0,0,1,1,2,2] with colour classes {0,1},{2,3},{4,5}.",
+  "status": "refuted",
+  "is_candidate": false,
+  "gate_passed": false,
+  "gate_version": "2026-12-20-v7",
+  "scripts": ["script.py", "po1_tensor_counterexample.py"],
+  "outputs": ["output.json", "po1_tensor_counterexample_output.json"],
+  "files": [
+    "README.md",
+    "submission.json",
+    "script.py",
+    "output.json",
+    "po1_tensor_counterexample.py",
+    "po1_tensor_counterexample_output.json",
+    "copies/P2-W04-CLOSEDWALK-FCC/manifest.json",
+    "copies/P2-W04-CLOSEDWALK-FCC/evaluate.py",
+    "copies/P2-W04-CLOSEDWALK-FCC/output.json",
+    "copies/P2-W04-CLOSEDWALK-FCC/gate_result.json",
+    "copies/P2-W04-CLOSEDWALK-FCC/gate_result_v7.json",
+    "copies/P2-W04-CLOSEDWALK-FCC/verify_stdout_v7.txt",
+    "copies/P2-W22-MS-QUAD-47/manifest.json",
+    "copies/P2-W22-MS-QUAD-47/evaluate.py",
+    "copies/P2-W22-MS-QUAD-47/output.json",
+    "copies/P2-W22-MS-QUAD-47/gate_result.json",
+    "copies/P2-W22-MS-QUAD-47/gate_result_v7.json",
+    "copies/P2-W22-MS-QUAD-47/verify_stdout_v7.txt"
+  ],
+  "v7_results": {
+    "P2-W04-CLOSEDWALK-FCC": {
+      "passed": false,
+      "verifier_exit_code": 2,
+      "evaluator_exit_code": 0,
+      "gate_version": "2026-12-20-v7",
+      "failed_checks": [
+        "gate0.monotonicity.P3_le_Kbar_2",
+        "gate0.monotonicity.C4_le_Kbar_2",
+        "gate0.monotonicity.P6_le_Kbar_3",
+        "gate0.monotonicity.P6_le_C7"
+      ],
+      "margins_lower_minus_upper": {
+        "gate0.monotonicity.P3_le_Kbar_2": 0.43697736045180724,
+        "gate0.monotonicity.C4_le_Kbar_2": 0.06851008929228097,
+        "gate0.monotonicity.P6_le_Kbar_3": 0.3737208639109948,
+        "gate0.monotonicity.P6_le_C7": 0.0951186018038368
+      },
+      "passing_monotonicity": {
+        "Cbar7_le_C5": "2.4062548822006633 <= 2.5516105845956156",
+        "C5_le_C7": "2.5516105845956156 <= 3.278602262107158"
+      }
+    },
+    "P2-W22-MS-QUAD-47": {
+      "passed": false,
+      "verifier_exit_code": 2,
+      "evaluator_exit_code": 0,
+      "gate_version": "2026-12-20-v7",
+      "failed_checks": ["gate0.monotonicity.P6_le_Kbar_3"],
+      "observed": {"P6": 3.295081967213115, "P6_exact": "201/61", "Kbar_3": 3.0},
+      "margin_exact": "18/61",
+      "margin_decimal": 0.29508196721311475,
+      "passing_monotonicity": {
+        "P3_le_Kbar_2": "2 <= 2",
+        "C4_le_Kbar_2": "2 <= 2",
+        "P6_le_C7": "3.295081967213115 <= 3.295081967213115 (equality)",
+        "Cbar7_le_C5": "2.295081967213115 <= 2.333333333333334",
+        "C5_le_C7": "2.333333333333334 <= 3.295081967213115"
+      }
+    }
+  },
+  "hom_p6bar_to_k3": {
+    "domain": "bar(P6), vertices 0..5, path edges 0-1-2-3-4-5",
+    "codomain": "K3 = bar(Kbar_3)",
+    "map_f": [0, 0, 1, 1, 2, 2],
+    "colour_classes": [[0, 1], [2, 3], [4, 5]],
+    "barP6_edge_count": 10,
+    "all_classes_independent_in_barP6": true,
+    "all_barP6_edges_map_to_distinct_colours_in_K3": true,
+    "verified_by": "script.py::verify_hom_p6bar_to_k3 (integer/boolean arithmetic only)",
+    "conclusion": "hom bar(P6)->K3 verified; hence co-hom P6<=Kbar_3, which forces phi(P6)<=phi(Kbar_3) for any Vrana spectral point"
+  },
+  "copies_integrity": "all copied manifest.json, evaluate.py, output.json, gate_result.json, pod_classification.json sha256 values match the frozen Round-1 originals (see output.json copies_integrity)",
+  "po1_tensor_closure_counterexample_note": {
+    "graph_pair": ["C7", "C7"],
+    "verdict": "b in C(C7), c in C(C7), but (b tensor c)(S)=1.0182401699869565>1 on an independent 10-set S of C7 boxtimes C7, so b tensor c not in C(C7 boxtimes C7): PO-1 global tensor closure fails independently of the co-hom kill",
+    "exact_verifier": "po1_tensor_counterexample.py",
+    "exact_weight": "407296067994782593961/400000000000000000000"
+  },
+  "falsifier": "Re-run checks/verify_candidate.py v7 on bit-identical copies (script.py does this). A candidate would pass only if all six gate0.monotonicity checks hold; both fail strictly and the hom f=[0,0,1,1,2,2] certifies P6<=Kbar_3. For the supporting PO-1 note, exact Fractions show the STAB(C7^2) violation and membership certificates.",
+  "closed_bucket_check": {
+    "closest_buckets": [1, 3, 16],
+    "why_not_closed": "Not a new candidate proposal; this is an independent refutation audit of two Round-1 provisional candidates. The kills are by the verified Vrana P4 co-homomorphism monotonicity axiom (P6<=Kbar_3; plus P3/C4<=Kbar_2 and P6<=C7 for P2-W04), and for the supporting PO-1 note by an exact rational violation of STAB(C7^2)^o."
+  }
+}

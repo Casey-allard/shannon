@@ -1,0 +1,17 @@
+{
+  "agent": "p1_os_w2",
+  "pod": "pod1_transplant",
+  "subteam": "operator_spaces",
+  "claim": "The true completely-bounded Schur-multiplier norm gamma_2(M) breaks Bucket 4 (Hadamard ratio 1.000000 vs l_inf->l_1 ratio 2.0) and Bucket 15 (K_2(1,1)=1.0), and exposes a bug in Cycle 29's diagonal-only SDP (which computed ||M||_op instead of gamma_2(M)), but every natural graph functional built from gamma_2, gamma_2^*, asymmetric row-inf/col-2 nu^2, or ratios over non-Hermitian Haemers-fitting (A_ii=1, A_Ebar=0) or Lovasz-fitting matrices either collapses to 1, n, or vartheta_VT(G), or violates Gate 1 validity/submultiplicativity.",
+  "status": "killed",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": ["script.py"],
+  "outputs": ["output.json"],
+  "files": ["README.md"],
+  "falsifier": "Exhibit any graph G and non-Hermitian fitting matrix A in F_H(G) with gamma_2(A) < 1, gamma_2^*(A) < n, nu(A)^2 < n, or any X with gamma_2(X) <= 1, X_ii = 1, X_E = 0 achieving (1/n) Re<J, X> < vartheta_VT(G) or strictly beating vartheta(C_7) while passing Gates 1-3.",
+  "closed_bucket_check": {
+    "closest_buckets": [3, 4, 15],
+    "why_not_closed": "Breaks Bucket 4's Hadamard failure (gamma_2(H_4) = 2.0 = gamma_2(H_2)^2 vs l_inf->l_1 ratio 8/4 = 2.0) and Bucket 15's l_p->l_q edge-penalty failure (gamma_2(K_2(1,1)) = 1.0, exact multiplicativity on asymmetric matrices). Also corrects Cycle 29's probe_clifford_phase_cvz_and_cbnorm.py diagonal-only SDP bug (which computed ||M||_op, e.g., 4.0 vs true gamma_2(J_4)=1.0 and 3.317667 vs gamma_2(L_7)=2.311941). Nevertheless, all 7 natural cb-Schur functionals tested fail to beat vartheta(C_7): direct gamma_2 collapses to 1 (fails Gate 1), gamma_2^* and nu^2 collapse to n (fails Gate 3 and G_27=27), Lovasz-complement gamma_2 collapses to 1 (fails Gate 1), fixed gamma_2(I+A_G) fails Gate 1 (Kbar_m=1), Grothendieck-Lovasz sqrt(phi_Gr) is strictly supermultiplicative (C5_sq: 13.897324 > 3.343702^2 = 11.180340; C7_sq: 31.027830 > 23.223670; C7xCbar7: 31.027830 > 18.520259), and phi_cb_diag1 collapses identically to vartheta_VT(G) by a 2-line trace/nuclear-norm proof (||X||_1 <= n*gamma_2(X) <= n = Tr(S) forces S >> 0), hitting C7=3.317667, Cbar7=2.109916, G_27=9.0 (Bucket 3)."
+  }
+}

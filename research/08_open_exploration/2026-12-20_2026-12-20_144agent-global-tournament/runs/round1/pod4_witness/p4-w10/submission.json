@@ -1,0 +1,38 @@
+{
+  "agent": "p4-w10",
+  "pod": "pod4_witness",
+  "subteam": "linear_subgroup_codes_F7",
+  "claim": "Explicit linear subspaces H <= F7^d with H intersect {-1,0,1}^d = {0} give independent sets in C7^{boxtimes d} (and all cosets) of exact sizes 7^k: d=4 k=2 (49), d=5 k=3 (343), d=6 k=3 (343), d=7 k=3 (343), d=7 k=4 (2401), d=8 k=4 (2401); each has 0 conflicting pairs and Fourier support exactly the annihilator H^perp of size 7^{d-k}, F7-rank d-k < d, flat equal magnitude |H|/7^d on support and 0 elsewhere (proved linear algebra; full separable FFT residuals <= 4.55e-13). Higher-k targets (4,3), (5,4), (6,4), (7,5), (8,5) are impossible because 7^k > theta(C7)^d, with exhaustive hyperplane proofs also for d=4 and d=5.",
+  "status": "computer-assisted (exact arithmetic)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": [
+    "script.py"
+  ],
+  "outputs": [
+    "output.json",
+    "captured_output.txt"
+  ],
+  "files": [
+    "README.md",
+    "script.py",
+    "output.json",
+    "captured_output.txt",
+    "witnesses/generators.json",
+    "witnesses/d4_k2_49.txt",
+    "witnesses/d5_k3_343.txt",
+    "witnesses/d6_k3_343.txt",
+    "witnesses/d7_k3_343.txt",
+    "witnesses/d7_k4_2401.txt",
+    "witnesses/d8_k4_2401.txt"
+  ],
+  "falsifier": "Run `python3 -B -W error script.py` in this directory and inspect the JSON: a witness is refuted if any distinct pair has all coordinate differences in {0,+-1} mod 7 (conflicting_pairs != 0), if any nonzero codeword in the generator span lies in {0,1,6}^d, or if the FFT/direct character sums contradict support = H^perp with |H| on support and 0 off it. The rank d-k<d is a proved linear-algebra fact (G a^T=0 nullspace); a counterexample would require finding a nonzero generator combination in the forbidden box.",
+  "closed_bucket_check": {
+    "closest_buckets": [
+      18,
+      17,
+      22
+    ],
+    "why_not_closed": "Exact lower-bound witness construction and structural falsifier (proper-subspace flat Fourier support of linear-subgroup codes), not an upper-bound spectral engine; it does not re-propose any closed relaxation and only refutes universal full-rank/full-support heavy-mode claims at finite d."
+  }
+}

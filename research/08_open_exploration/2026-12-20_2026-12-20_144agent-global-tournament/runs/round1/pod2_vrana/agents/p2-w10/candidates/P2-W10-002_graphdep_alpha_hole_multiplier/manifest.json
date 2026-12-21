@@ -1,0 +1,24 @@
+{
+  "candidate_id": "P2-W10-002",
+  "species": "species2",
+  "claim": "Graph-dependent hole-multiplier LP with q(G)=(alpha(G)/|V(G)|)/(3/7), d5=2(7/5)q, d7=3(109/100)q and unit clique RHS: passes C5=2.5, C7=3.27<vartheta, Cbar7=7/3, C5_sq=5.45<=2.5^2, all gate-v5 known lower bounds, and alpha-validity on the vertex-transitive gate graphs, but C7_sq=10.90 > 3.27^2=10.6929, so shared gate v5 fails at C7^2.",
+  "definitions": "phi(G)=LP max sum_v x_v with x>=0, sum_{v in K} x_v <= 1 for every maximal clique K, and sum_{v in H} x_v <= ((|H|-1)/2)*nu_|H|*q(G) for every induced C5 or C7 hole H, where q(G)=(alpha(G)/|V(G)|)/(3/7), nu5=7/5, nu7=109/100. The multipliers are graph-dependent through the independence ratio alpha(G)/n(G) (computed exactly for the nine gate graphs by integer programming); the dual form is a fractional clique/odd-hole cover with the same weights. The hole RHS is tuned to alpha/n so the LP remains >=alpha on the nine gate graphs but drops below the STAB threshold (L-1)/2 on product graphs.",
+  "script": "evaluate.py",
+  "source": {
+    "pod": "pod2_vrana",
+    "agent": "p2-w10",
+    "subteam": "weighted_clique_cover"
+  },
+  "novelty": {
+    "closest_buckets": [
+      1,
+      17
+    ],
+    "why_not_any_closed_bucket": "This attempts to repair the uniform-point obstruction of Bucket 1/phi_OH by making odd-hole weights graph-dependent through a multiplicative-looking density q(G) (a weighted fractional clique cover with signed-like density compensation). The compensation is nonnegative and bounded by alpha/n; it lowers product-graph hole RHS below their STAB values but cannot lower C7^2 enough without violating validity; the exact falsifier is C7^2 with excess 10.90-10.6929=0.207. It also breaks the STAB-validity threshold on product graphs, showing graph-dependent weights do not escape the uniform-point theorem unless they leave the valid packing cone.",
+    "prior_art_queries": [
+      "graph-dependent weighted odd hole inequality fractional clique cover",
+      "independence ratio weighted clique cover LP strong product",
+      "phi_OH weighted repair odd-hole multiplier collapse"
+    ]
+  }
+}

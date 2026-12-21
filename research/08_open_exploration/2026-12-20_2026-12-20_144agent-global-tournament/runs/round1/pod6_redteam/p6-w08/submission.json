@@ -1,0 +1,38 @@
+{
+  "agent": "p6-w08",
+  "pod": "pod6_redteam",
+  "subteam": "redteam",
+  "claim": "Deterministic duplicate/closed-bucket audit procedure (bucket_audit.py, importable + CLI) covers all 28 closed buckets with names byte-identical to checks/exclusion_buckets.json and all 5 auto-rejected families, reporting mechanism, sourced closure, normalized detection signatures, required burden ('name the closed assumption broken'), per-bucket verdict in {CLOSED_DUPLICATE, ADJACENT_NOT_DUPLICATE, NEEDS_MANUAL_REVIEW} and risk-sorted JSON; selftests pass 77/77 cases and 1239/1239 assertions, including one synthetic CLOSED_DUPLICATE per bucket (28), 5 family cases, a 0-signature-hit clean control, metadata/boilerplate flags, 4 rebuttal-precision probes, file ingestion and CLI sorting.",
+  "status": "computer-assisted (exact arithmetic)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": ["script.py", "bucket_audit.py"],
+  "outputs": ["output.json"],
+  "files": ["README.md", "bucket_audit.py", "script.py", "output.json"],
+  "falsifier": "Run python3 -B -W error script.py from the repository root: any synthetic manifest matching a bucket's signatures with a boilerplate/missing why_not that does not get that bucket as CLOSED_DUPLICATE (rank #1), any family not getting CLOSED_DUPLICATE, or the clean non-duplicate control receiving a signature hit or CLOSED_DUPLICATE refutes the procedure. A direct probe of bucket_audit.py on a real manifest that hides a closed mechanism in evaluate.py and still returns NO_DUPLICATE_DETECTED also refutes it.",
+  "closed_bucket_check": {
+    "closest_buckets": [],
+    "why_not_closed": "Not a mathematical candidate: this is the meta-audit procedure itself (all 28 buckets and 5 auto-rejected families are encoded as closed mechanisms with closures sourced from the master obstruction map; no new spectral mechanism or Theta(C7) bound is proposed). Verdicts are a deterministic text-audit triage signal, not a proof of mathematical novelty; a specific-sounding why_not can only be classified as plausible and still needs human verification."
+  },
+  "selftest": {
+    "command": "python3 -B -W error script.py",
+    "status": "PASS",
+    "total_cases": 77,
+    "passed": 77,
+    "failed": 0,
+    "total_assertions": 1239,
+    "passed_assertions": 1239,
+    "failed_assertions": 0,
+    "pass_rate": 1.0,
+    "bucket_closed_duplicate_cases": 28,
+    "bucket_adjacent_plausible_cases": 28,
+    "family_closed_duplicate_cases": 5,
+    "clean_control_cases": 1,
+    "metadata_flag_cases": 7,
+    "rebuttal_precision_cases": 4,
+    "file_ingestion_cases": 1,
+    "cli_cases": 2,
+    "database_cases": 1
+  },
+  "notes": "All artifacts live in runs/round1/pod6_redteam/p6-w08/ as instructed. bucket_audit.py verifies its embedded 28 bucket names and 5 family strings against checks/exclusion_buckets.json at import; output.json is the exact captured stdout of script.py (deterministic, stderr empty, exit 0). README.md contains the full 28-row audit checklist table plus the 5-family table."
+}

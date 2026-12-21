@@ -1,0 +1,3965 @@
+{
+  "agent": "p6-w02",
+  "pod": "pod6_redteam",
+  "assignment": "Independent Species-1 gate reimplementation and boundary/edge-case tests",
+  "spec": "COMMON_BRIEF.md A.2 Species 1 + assignment alias/field semantics",
+  "method": "Write synthetic candidate directories (manifest.json + evaluate.py) in a tempfile; run the independent checker and checks/verify_candidate.py as a black-box subprocess on each; compare passed booleans and inspect shared failed checks.",
+  "independent_gate": {
+    "checks": [
+      "manifest.species normalises to species1 (string only)",
+      "runtime evaluator exits 0 and prints one JSON object",
+      "output.species normalises to species1 (string only)",
+      "output.candidate_id absent or exactly equal to manifest.candidate_id (null is present)",
+      "output.metric_name is a string with len(strip) >= 5 (output-only, no manifest fallback)",
+      "output.direction strip/lower equals higher_is_better (output-only)",
+      "output.values is an object with finite numbers at d=4,5,6,7 via first-present alias order",
+      "d=5,6,7 strictly > exact rational (3/7)^d using Fraction",
+      "d=4 finite only; at/below exact local decay is advisory and non-failing"
+    ],
+    "alias_order": {
+      "4": [
+        "d4",
+        "d=4",
+        "4",
+        "dimension_4",
+        "d_4"
+      ],
+      "5": [
+        "d5",
+        "d=5",
+        "5",
+        "dimension_5",
+        "d_5"
+      ],
+      "6": [
+        "d6",
+        "d=6",
+        "6",
+        "dimension_6",
+        "d_6"
+      ],
+      "7": [
+        "d7",
+        "d=7",
+        "7",
+        "dimension_7",
+        "d_7"
+      ]
+    }
+  },
+  "threshold_audit": {
+    "note": "(3/7)^d is a rational number; float((3/7)^d) is the correctly rounded IEEE double and (3.0/7.0)**d is the verifier's repeated-division baseline. For d=5,6,7 the latter is strictly below the former, which is itself below the exact rational. The independent gate compares exact rationals.",
+    "thresholds": {
+      "4": {
+        "shared_baseline_float_repr": "0.033735943356934604",
+        "correctly_rounded_exact_rational_repr": "0.03373594335693461",
+        "shared_baseline_is_below_exact": true,
+        "correctly_rounded_is_below_exact": false,
+        "correctly_rounded_minus_shared_baseline_in_ulps": 1,
+        "nextafter_shared_baseline_up_repr": "0.03373594335693461",
+        "nextafter_shared_baseline_up_is_above_exact": true,
+        "smallest_float_strictly_above_exact_repr": "0.03373594335693461",
+        "smallest_float_strictly_above_exact_minus_shared_baseline_in_ulps": 1
+      },
+      "5": {
+        "shared_baseline_float_repr": "0.014458261438686257",
+        "correctly_rounded_exact_rational_repr": "0.014458261438686261",
+        "shared_baseline_is_below_exact": true,
+        "correctly_rounded_is_below_exact": true,
+        "correctly_rounded_minus_shared_baseline_in_ulps": 2,
+        "nextafter_shared_baseline_up_repr": "0.01445826143868626",
+        "nextafter_shared_baseline_up_is_above_exact": false,
+        "smallest_float_strictly_above_exact_repr": "0.014458261438686263",
+        "smallest_float_strictly_above_exact_minus_shared_baseline_in_ulps": 3
+      },
+      "6": {
+        "shared_baseline_float_repr": "0.0061963977594369675",
+        "correctly_rounded_exact_rational_repr": "0.006196397759436969",
+        "shared_baseline_is_below_exact": true,
+        "correctly_rounded_is_below_exact": true,
+        "correctly_rounded_minus_shared_baseline_in_ulps": 2,
+        "nextafter_shared_baseline_up_repr": "0.006196397759436968",
+        "nextafter_shared_baseline_up_is_above_exact": false,
+        "smallest_float_strictly_above_exact_repr": "0.00619639775943697",
+        "smallest_float_strictly_above_exact_minus_shared_baseline_in_ulps": 3
+      },
+      "7": {
+        "shared_baseline_float_repr": "0.0026555990397587",
+        "correctly_rounded_exact_rational_repr": "0.002655599039758701",
+        "shared_baseline_is_below_exact": true,
+        "correctly_rounded_is_below_exact": true,
+        "correctly_rounded_minus_shared_baseline_in_ulps": 2,
+        "nextafter_shared_baseline_up_repr": "0.0026555990397587005",
+        "nextafter_shared_baseline_up_is_above_exact": false,
+        "smallest_float_strictly_above_exact_repr": "0.0026555990397587013",
+        "smallest_float_strictly_above_exact_minus_shared_baseline_in_ulps": 3
+      }
+    }
+  },
+  "summary": {
+    "total_cases": 177,
+    "independent_passed_cases": 63,
+    "shared_passed_cases": 75,
+    "agreements": 161,
+    "disagreements": 16,
+    "independent_expected_mismatches": 0,
+    "shared_exit_code_consistent_with_passed": true,
+    "shared_gate_versions_observed": [
+      "2026-12-20-v1"
+    ],
+    "disagreement_cases": [
+      "candidate_id_null",
+      "d4_huge_integer_10pow400",
+      "d5_equal_correctly_rounded_rational",
+      "d5_huge_integer_10pow400",
+      "d5_nextafter_above_shared_baseline",
+      "d6_equal_correctly_rounded_rational",
+      "d6_nextafter_above_shared_baseline",
+      "d7_equal_correctly_rounded_rational",
+      "d7_nextafter_above_shared_baseline",
+      "direction_alias_higher",
+      "direction_alias_higher_is_better_nonnegative",
+      "direction_manifest_alias_higher_output_missing",
+      "direction_missing_output_manifest_valid",
+      "manifest_species_integer_one",
+      "metric_name_missing_output_manifest_valid",
+      "output_species_integer_one"
+    ]
+  },
+  "disagreements": [
+    {
+      "case": "candidate_id_null",
+      "tags": [
+        "candidate_id",
+        "strict_vs_shared"
+      ],
+      "description": "Output candidate_id explicitly JSON null (strict: present and unequal).",
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.candidate_id"
+      ],
+      "shared_passed": true,
+      "shared_failed_checks": [],
+      "shared_error": null
+    },
+    {
+      "case": "output_species_integer_one",
+      "tags": [
+        "species",
+        "coercion",
+        "strict_vs_shared"
+      ],
+      "description": "Output species JSON integer 1 (strict: must be a string).",
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.species"
+      ],
+      "shared_passed": true,
+      "shared_failed_checks": [],
+      "shared_error": null
+    },
+    {
+      "case": "manifest_species_integer_one",
+      "tags": [
+        "species",
+        "coercion",
+        "strict_vs_shared"
+      ],
+      "description": "Manifest species JSON integer 1 (strict: must be a string).",
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "manifest.species"
+      ],
+      "shared_passed": true,
+      "shared_failed_checks": [],
+      "shared_error": null
+    },
+    {
+      "case": "metric_name_missing_output_manifest_valid",
+      "tags": [
+        "metric_name",
+        "manifest_fallback",
+        "strict_vs_shared"
+      ],
+      "description": "Output omits metric_name; manifest metric_name is valid.",
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.metric_name"
+      ],
+      "shared_passed": true,
+      "shared_failed_checks": [],
+      "shared_error": null
+    },
+    {
+      "case": "direction_alias_higher",
+      "tags": [
+        "direction",
+        "lax_alias",
+        "strict_vs_shared"
+      ],
+      "description": "direction 'higher' is accepted by the shared verifier but is not the stated value higher_is_better.",
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.direction"
+      ],
+      "shared_passed": true,
+      "shared_failed_checks": [],
+      "shared_error": null
+    },
+    {
+      "case": "direction_alias_higher_is_better_nonnegative",
+      "tags": [
+        "direction",
+        "lax_alias",
+        "strict_vs_shared"
+      ],
+      "description": "direction 'higher_is_better_nonnegative' is accepted by shared but is not the stated value.",
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.direction"
+      ],
+      "shared_passed": true,
+      "shared_failed_checks": [],
+      "shared_error": null
+    },
+    {
+      "case": "direction_missing_output_manifest_valid",
+      "tags": [
+        "direction",
+        "manifest_fallback",
+        "strict_vs_shared"
+      ],
+      "description": "Output omits direction; manifest direction is canonical.",
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.direction"
+      ],
+      "shared_passed": true,
+      "shared_failed_checks": [],
+      "shared_error": null
+    },
+    {
+      "case": "direction_manifest_alias_higher_output_missing",
+      "tags": [
+        "direction",
+        "manifest_fallback",
+        "lax_alias",
+        "strict_vs_shared"
+      ],
+      "description": "Output omits direction; manifest direction 'higher' (shared fallback + lax alias).",
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.direction"
+      ],
+      "shared_passed": true,
+      "shared_failed_checks": [],
+      "shared_error": null
+    },
+    {
+      "case": "d5_equal_correctly_rounded_rational",
+      "tags": [
+        "threshold",
+        "equality",
+        "floating_boundary",
+        "strict_vs_shared"
+      ],
+      "description": "d=5 is the correctly rounded float nearest to exact (3/7)^5; must still fail a strict > exact test.",
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d5"
+      ],
+      "shared_passed": true,
+      "shared_failed_checks": [],
+      "shared_error": null
+    },
+    {
+      "case": "d5_nextafter_above_shared_baseline",
+      "tags": [
+        "threshold",
+        "floating_boundary",
+        "strict_vs_shared"
+      ],
+      "description": "d=5 is nextafter((3.0/7.0)**d, +inf); still below exact (3/7)^5.",
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d5"
+      ],
+      "shared_passed": true,
+      "shared_failed_checks": [],
+      "shared_error": null
+    },
+    {
+      "case": "d6_equal_correctly_rounded_rational",
+      "tags": [
+        "threshold",
+        "equality",
+        "floating_boundary",
+        "strict_vs_shared"
+      ],
+      "description": "d=6 is the correctly rounded float nearest to exact (3/7)^6; must still fail a strict > exact test.",
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d6"
+      ],
+      "shared_passed": true,
+      "shared_failed_checks": [],
+      "shared_error": null
+    },
+    {
+      "case": "d6_nextafter_above_shared_baseline",
+      "tags": [
+        "threshold",
+        "floating_boundary",
+        "strict_vs_shared"
+      ],
+      "description": "d=6 is nextafter((3.0/7.0)**d, +inf); still below exact (3/7)^6.",
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d6"
+      ],
+      "shared_passed": true,
+      "shared_failed_checks": [],
+      "shared_error": null
+    },
+    {
+      "case": "d7_equal_correctly_rounded_rational",
+      "tags": [
+        "threshold",
+        "equality",
+        "floating_boundary",
+        "strict_vs_shared"
+      ],
+      "description": "d=7 is the correctly rounded float nearest to exact (3/7)^7; must still fail a strict > exact test.",
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d7"
+      ],
+      "shared_passed": true,
+      "shared_failed_checks": [],
+      "shared_error": null
+    },
+    {
+      "case": "d7_nextafter_above_shared_baseline",
+      "tags": [
+        "threshold",
+        "floating_boundary",
+        "strict_vs_shared"
+      ],
+      "description": "d=7 is nextafter((3.0/7.0)**d, +inf); still below exact (3/7)^7.",
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d7"
+      ],
+      "shared_passed": true,
+      "shared_failed_checks": [],
+      "shared_error": null
+    },
+    {
+      "case": "d5_huge_integer_10pow400",
+      "tags": [
+        "large",
+        "robustness",
+        "strict_vs_shared"
+      ],
+      "description": "d=5 is the finite JSON integer 10**400 (above float range); independent exact gate passes.",
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": false,
+      "shared_failed_checks": [],
+      "shared_error": "OverflowError: int too large to convert to float"
+    },
+    {
+      "case": "d4_huge_integer_10pow400",
+      "tags": [
+        "d4",
+        "large",
+        "robustness",
+        "strict_vs_shared"
+      ],
+      "description": "d=4 is finite JSON integer 10**400; independent gate passes (d=4 only required finite).",
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": false,
+      "shared_failed_checks": [],
+      "shared_error": "OverflowError: int too large to convert to float"
+    }
+  ],
+  "observations": {
+    "alias_precedence": {
+      "order": [
+        "d{d}",
+        "d={d}",
+        "{d}",
+        "dimension_{d}",
+        "d_{d}"
+      ],
+      "rule": "For each d, the shared verifier resolves the first present alias in the order above and returns its value without checking that it is finite or well-typed; it never falls back to a later alias. The independent checker uses the same alias set and first-present rule, with exact threshold comparison.",
+      "evidence": [
+        {
+          "case": "coll_d5_d5_bad_d_eq_5_good",
+          "expected_independent_passed": false,
+          "independent_passed": false,
+          "shared_passed": false,
+          "shared_error": null
+        },
+        {
+          "case": "coll_d5_d5_good_d_eq_5_bad",
+          "expected_independent_passed": true,
+          "independent_passed": true,
+          "shared_passed": true,
+          "shared_error": null
+        },
+        {
+          "case": "coll_d5_d_eq_5_bad_5_good",
+          "expected_independent_passed": false,
+          "independent_passed": false,
+          "shared_passed": false,
+          "shared_error": null
+        },
+        {
+          "case": "coll_d5_d_eq_5_good_5_bad",
+          "expected_independent_passed": true,
+          "independent_passed": true,
+          "shared_passed": true,
+          "shared_error": null
+        },
+        {
+          "case": "coll_d5_5_bad_dimension_5_good",
+          "expected_independent_passed": false,
+          "independent_passed": false,
+          "shared_passed": false,
+          "shared_error": null
+        },
+        {
+          "case": "coll_d5_5_good_dimension_5_bad",
+          "expected_independent_passed": true,
+          "independent_passed": true,
+          "shared_passed": true,
+          "shared_error": null
+        },
+        {
+          "case": "coll_d5_dimension_5_bad_d_5_good",
+          "expected_independent_passed": false,
+          "independent_passed": false,
+          "shared_passed": false,
+          "shared_error": null
+        },
+        {
+          "case": "coll_d5_dimension_5_good_d_5_bad",
+          "expected_independent_passed": true,
+          "independent_passed": true,
+          "shared_passed": true,
+          "shared_error": null
+        },
+        {
+          "case": "coll_d5_first_nonfinite_second_good",
+          "expected_independent_passed": false,
+          "independent_passed": false,
+          "shared_passed": false,
+          "shared_error": null
+        },
+        {
+          "case": "coll_d5_first_bool_second_good",
+          "expected_independent_passed": false,
+          "independent_passed": false,
+          "shared_passed": false,
+          "shared_error": null
+        },
+        {
+          "case": "coll_d5_first_null_others_good",
+          "expected_independent_passed": false,
+          "independent_passed": false,
+          "shared_passed": false,
+          "shared_error": null
+        },
+        {
+          "case": "coll_d4_first_nonfinite_second_good",
+          "expected_independent_passed": false,
+          "independent_passed": false,
+          "shared_passed": false,
+          "shared_error": null
+        }
+      ]
+    },
+    "shared_laxness_vs_literal_A2": [
+      {
+        "id": "metric_name_manifest_fallback",
+        "finding": "If the evaluator output omits metric_name, the shared verifier falls back to manifest.metric_name and can pass; the strict independent checker requires the evaluator output itself to carry a valid metric_name.",
+        "evidence": [
+          {
+            "case": "metric_name_missing_output_manifest_valid",
+            "expected_independent_passed": false,
+            "independent_passed": false,
+            "shared_passed": true,
+            "shared_error": null
+          },
+          {
+            "case": "metric_name_missing_both",
+            "expected_independent_passed": false,
+            "independent_passed": false,
+            "shared_passed": false,
+            "shared_error": null
+          }
+        ]
+      },
+      {
+        "id": "direction_manifest_fallback",
+        "finding": "If the evaluator output omits direction, the shared verifier falls back to manifest.direction and can pass; the strict independent checker requires the evaluator output itself to carry direction='higher_is_better'.",
+        "evidence": [
+          {
+            "case": "direction_missing_output_manifest_valid",
+            "expected_independent_passed": false,
+            "independent_passed": false,
+            "shared_passed": true,
+            "shared_error": null
+          },
+          {
+            "case": "direction_manifest_alias_higher_output_missing",
+            "expected_independent_passed": false,
+            "independent_passed": false,
+            "shared_passed": true,
+            "shared_error": null
+          },
+          {
+            "case": "direction_missing_both",
+            "expected_independent_passed": false,
+            "independent_passed": false,
+            "shared_passed": false,
+            "shared_error": null
+          }
+        ]
+      },
+      {
+        "id": "direction_alias_acceptance",
+        "finding": "The shared verifier accepts 'higher' and 'higher_is_better_nonnegative' in addition to 'higher_is_better'; the independent checker accepts only the stated canonical value (after strip/lower).",
+        "evidence": [
+          {
+            "case": "direction_alias_higher",
+            "expected_independent_passed": false,
+            "independent_passed": false,
+            "shared_passed": true,
+            "shared_error": null
+          },
+          {
+            "case": "direction_alias_higher_is_better_nonnegative",
+            "expected_independent_passed": false,
+            "independent_passed": false,
+            "shared_passed": true,
+            "shared_error": null
+          },
+          {
+            "case": "direction_uppercase",
+            "expected_independent_passed": true,
+            "independent_passed": true,
+            "shared_passed": true,
+            "shared_error": null
+          },
+          {
+            "case": "direction_padded",
+            "expected_independent_passed": true,
+            "independent_passed": true,
+            "shared_passed": true,
+            "shared_error": null
+          }
+        ]
+      },
+      {
+        "id": "species_string_coercion",
+        "finding": "The shared verifier applies str() before species normalisation, so JSON integer 1 becomes '1' and is accepted as species1 (in manifest and output); the independent checker requires a JSON string species name.",
+        "evidence": [
+          {
+            "case": "output_species_integer_one",
+            "expected_independent_passed": false,
+            "independent_passed": false,
+            "shared_passed": true,
+            "shared_error": null
+          },
+          {
+            "case": "manifest_species_integer_one",
+            "expected_independent_passed": false,
+            "independent_passed": false,
+            "shared_passed": true,
+            "shared_error": null
+          },
+          {
+            "case": "output_species_string_one",
+            "expected_independent_passed": true,
+            "independent_passed": true,
+            "shared_passed": true,
+            "shared_error": null
+          }
+        ]
+      },
+      {
+        "id": "candidate_id_null_as_absent",
+        "finding": "The shared verifier checks out.get('candidate_id') is None or equal, so an explicit JSON null passes as if the key were absent; the strict independent checker treats only a missing key as absent and rejects explicit null.",
+        "evidence": [
+          {
+            "case": "candidate_id_absent",
+            "expected_independent_passed": true,
+            "independent_passed": true,
+            "shared_passed": true,
+            "shared_error": null
+          },
+          {
+            "case": "candidate_id_null",
+            "expected_independent_passed": false,
+            "independent_passed": false,
+            "shared_passed": true,
+            "shared_error": null
+          }
+        ]
+      },
+      {
+        "id": "float_threshold_uses_rounded_pow",
+        "finding": "The shared verifier compares against the rounded expression (3.0/7.0)**d, which is 1-2 ULPs below the correctly rounded exact rational (3/7)^d for d=5,6,7. It therefore accepts a margin at the correctly rounded equality value or even nextafter above its baseline, although neither is strictly greater than exact (3/7)^d. The independent checker compares exact rational values (Fraction) and rejects these boundary cases.",
+        "evidence": [
+          {
+            "case": "d5_equal_python_pow_float",
+            "expected_independent_passed": false,
+            "independent_passed": false,
+            "shared_passed": false,
+            "shared_error": null
+          },
+          {
+            "case": "d6_equal_python_pow_float",
+            "expected_independent_passed": false,
+            "independent_passed": false,
+            "shared_passed": false,
+            "shared_error": null
+          },
+          {
+            "case": "d7_equal_python_pow_float",
+            "expected_independent_passed": false,
+            "independent_passed": false,
+            "shared_passed": false,
+            "shared_error": null
+          },
+          {
+            "case": "d5_equal_correctly_rounded_rational",
+            "expected_independent_passed": false,
+            "independent_passed": false,
+            "shared_passed": true,
+            "shared_error": null
+          },
+          {
+            "case": "d6_equal_correctly_rounded_rational",
+            "expected_independent_passed": false,
+            "independent_passed": false,
+            "shared_passed": true,
+            "shared_error": null
+          },
+          {
+            "case": "d7_equal_correctly_rounded_rational",
+            "expected_independent_passed": false,
+            "independent_passed": false,
+            "shared_passed": true,
+            "shared_error": null
+          },
+          {
+            "case": "d5_nextafter_above_shared_baseline",
+            "expected_independent_passed": false,
+            "independent_passed": false,
+            "shared_passed": true,
+            "shared_error": null
+          },
+          {
+            "case": "d6_nextafter_above_shared_baseline",
+            "expected_independent_passed": false,
+            "independent_passed": false,
+            "shared_passed": true,
+            "shared_error": null
+          },
+          {
+            "case": "d7_nextafter_above_shared_baseline",
+            "expected_independent_passed": false,
+            "independent_passed": false,
+            "shared_passed": true,
+            "shared_error": null
+          },
+          {
+            "case": "d5_smallest_double_strictly_above_exact",
+            "expected_independent_passed": true,
+            "independent_passed": true,
+            "shared_passed": true,
+            "shared_error": null
+          },
+          {
+            "case": "d6_smallest_double_strictly_above_exact",
+            "expected_independent_passed": true,
+            "independent_passed": true,
+            "shared_passed": true,
+            "shared_error": null
+          },
+          {
+            "case": "d7_smallest_double_strictly_above_exact",
+            "expected_independent_passed": true,
+            "independent_passed": true,
+            "shared_passed": true,
+            "shared_error": null
+          }
+        ]
+      }
+    ],
+    "shared_robustness": [
+      {
+        "id": "huge_finite_integer_overflow",
+        "finding": "A finite JSON integer outside IEEE-754 double range (10**400) makes the shared verifier's float(x) conversion raise OverflowError. The CLI catches it at top level and writes passed=false with an error and no per-check diagnostics, so a valid finite huge d=5 margin is rejected as an internal error rather than failing/passing a Species-1 check cleanly. The independent checker treats Python ints as exact finite numbers and passes it at d=5 and d=4.",
+        "evidence": [
+          {
+            "case": "d5_huge_integer_10pow400",
+            "expected_independent_passed": true,
+            "independent_passed": true,
+            "shared_passed": false,
+            "shared_error": "OverflowError: int too large to convert to float"
+          },
+          {
+            "case": "d4_huge_integer_10pow400",
+            "expected_independent_passed": true,
+            "independent_passed": true,
+            "shared_passed": false,
+            "shared_error": "OverflowError: int too large to convert to float"
+          },
+          {
+            "case": "d5_huge_negative_integer",
+            "expected_independent_passed": false,
+            "independent_passed": false,
+            "shared_passed": false,
+            "shared_error": "OverflowError: int too large to convert to float"
+          }
+        ]
+      }
+    ],
+    "d4_advisory_quirk": {
+      "finding": "The shared verifier's advisory check is named 'advisory.d4_above_local_decay' but is emitted (with passed=true) only when d4 <= (3/7)^4; when d4 > (3/7)^4 no advisory check is emitted. It never affects passed, and d4 finite at/below local decay passes as required.",
+      "evidence": {
+        "d4_equal_shared_baseline": [
+          "advisory.d4_above_local_decay"
+        ],
+        "d4_equal_correctly_rounded_rational": [],
+        "d4_negative": [
+          "advisory.d4_above_local_decay"
+        ],
+        "d4_above_local_decay": []
+      }
+    },
+    "independent_checker_scope": "The independent checker validates manifest.species and all Species-1 output fields listed in the assignment, and enforces evaluator runtime exit 0 + one JSON object. It deliberately does not duplicate the shared verifier's unrelated manifest metadata checks (claim/definitions/novelty/source); all synthetic manifests satisfy those unless a case explicitly mutates manifest species."
+  },
+  "cases": [
+    {
+      "name": "exact_pass",
+      "tags": [
+        "positive"
+      ],
+      "description": "All fields canonical; d4..d7 = 0.1.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "pass_extra_top_level_junk",
+      "tags": [
+        "positive",
+        "junk"
+      ],
+      "description": "Valid output plus ignored non-contract top-level keys.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "pass_extra_values_junk",
+      "tags": [
+        "positive",
+        "junk"
+      ],
+      "description": "Values dict plus ignored junk keys such as d8 and a nested object.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "pass_large_finite_1e300",
+      "tags": [
+        "positive",
+        "large"
+      ],
+      "description": "All margins 1e300: finite and strictly above threshold.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "pass_max_float",
+      "tags": [
+        "positive",
+        "large"
+      ],
+      "description": "d5..d7 = sys.float_info.max: finite and strictly above threshold.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "candidate_id_absent",
+      "tags": [
+        "candidate_id",
+        "positive"
+      ],
+      "description": "Output candidate_id key absent.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "candidate_id_null",
+      "tags": [
+        "candidate_id",
+        "strict_vs_shared"
+      ],
+      "description": "Output candidate_id explicitly JSON null (strict: present and unequal).",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.candidate_id"
+      ],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": false
+    },
+    {
+      "name": "candidate_id_mismatch",
+      "tags": [
+        "candidate_id"
+      ],
+      "description": "Output candidate_id differs from manifest.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.candidate_id"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.candidate_id"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "candidate_id_empty_string",
+      "tags": [
+        "candidate_id"
+      ],
+      "description": "Output candidate_id is the empty string.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.candidate_id"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.candidate_id"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "candidate_id_padded",
+      "tags": [
+        "candidate_id"
+      ],
+      "description": "Output candidate_id has surrounding whitespace.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.candidate_id"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.candidate_id"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "candidate_id_integer",
+      "tags": [
+        "candidate_id"
+      ],
+      "description": "Output candidate_id is JSON integer 123.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.candidate_id"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.candidate_id"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "candidate_id_bool",
+      "tags": [
+        "candidate_id"
+      ],
+      "description": "Output candidate_id is JSON true.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.candidate_id"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.candidate_id"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "output_species_uppercase",
+      "tags": [
+        "species",
+        "positive"
+      ],
+      "description": "Output species 'SPECIES1'.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "output_species_alias_species_1",
+      "tags": [
+        "species",
+        "positive"
+      ],
+      "description": "Output species 'species_1'.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "output_species_mixed_spaces",
+      "tags": [
+        "species",
+        "positive"
+      ],
+      "description": "Output species ' Species 1 ' (case, hyphen/space alias normalisation).",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "output_species_hyphen",
+      "tags": [
+        "species",
+        "positive"
+      ],
+      "description": "Output species 'species-1'.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "output_species_d_asymptotic",
+      "tags": [
+        "species",
+        "positive"
+      ],
+      "description": "Output species 'd_asymptotic'.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "output_species_d_hyphen_obstruction",
+      "tags": [
+        "species",
+        "positive"
+      ],
+      "description": "Output species 'd-asymptotic-obstruction'.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "output_species_spaced_words",
+      "tags": [
+        "species",
+        "positive"
+      ],
+      "description": "Output species 'D ASYMPTOTIC OBSTRUCTION'.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "output_species_string_one",
+      "tags": [
+        "species",
+        "positive"
+      ],
+      "description": "Output species string '1'.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "output_species_integer_one",
+      "tags": [
+        "species",
+        "coercion",
+        "strict_vs_shared"
+      ],
+      "description": "Output species JSON integer 1 (strict: must be a string).",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.species"
+      ],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": false
+    },
+    {
+      "name": "output_species_float_one",
+      "tags": [
+        "species"
+      ],
+      "description": "Output species JSON float 1.0.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.species"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.species"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "output_species_bool_true",
+      "tags": [
+        "species"
+      ],
+      "description": "Output species JSON true.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.species"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.species"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "output_species_wrong_species2",
+      "tags": [
+        "species"
+      ],
+      "description": "Output species 'species2'.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.species"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.species"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "output_species_typo",
+      "tags": [
+        "species"
+      ],
+      "description": "Output species 'd_asymptotics' (typo).",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.species"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.species"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "output_species_missing",
+      "tags": [
+        "species"
+      ],
+      "description": "Output species key absent.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.species"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.species"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "output_species_null",
+      "tags": [
+        "species"
+      ],
+      "description": "Output species explicitly null.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.species"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.species"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "output_species_empty",
+      "tags": [
+        "species"
+      ],
+      "description": "Output species empty string.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.species"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.species"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "output_species_list",
+      "tags": [
+        "species"
+      ],
+      "description": "Output species JSON array ['species1'].",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.species"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.species"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "output_species_double_underscore",
+      "tags": [
+        "species"
+      ],
+      "description": "Output species 'species__1' (double separator is not an accepted alias).",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.species"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.species"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "manifest_species_alias_spaced",
+      "tags": [
+        "species",
+        "positive"
+      ],
+      "description": "Manifest species 'Species 1', output canonical.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "manifest_species_hyphen",
+      "tags": [
+        "species",
+        "positive"
+      ],
+      "description": "Manifest species 'species-1', output canonical.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "manifest_species_d_asymptotic",
+      "tags": [
+        "species",
+        "positive"
+      ],
+      "description": "Manifest species 'd-asymptotic', output canonical.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "manifest_species_integer_one",
+      "tags": [
+        "species",
+        "coercion",
+        "strict_vs_shared"
+      ],
+      "description": "Manifest species JSON integer 1 (strict: must be a string).",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "manifest.species"
+      ],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": false
+    },
+    {
+      "name": "manifest_species_wrong_species2",
+      "tags": [
+        "species"
+      ],
+      "description": "Manifest species 'species2' with Species-1 output.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "manifest.species"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.species",
+        "output.values_present",
+        "output.values_finite"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "manifest_species_missing",
+      "tags": [
+        "species"
+      ],
+      "description": "Manifest species key absent.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "manifest.species"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "metadata.species"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "manifest_species_null",
+      "tags": [
+        "species"
+      ],
+      "description": "Manifest species explicitly null.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "manifest.species"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "metadata.species"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "manifest_species_bool_true",
+      "tags": [
+        "species"
+      ],
+      "description": "Manifest species JSON true.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "manifest.species"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "metadata.species"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "metric_name_len4",
+      "tags": [
+        "metric_name"
+      ],
+      "description": "metric_name 'abcd' has strip length 4.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.metric_name"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.metric_name"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "metric_name_len5",
+      "tags": [
+        "metric_name",
+        "positive"
+      ],
+      "description": "metric_name 'abcde' has strip length 5.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "metric_name_padded_len4",
+      "tags": [
+        "metric_name"
+      ],
+      "description": "metric_name ' abcd ' has strip length 4.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.metric_name"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.metric_name"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "metric_name_padded_len5",
+      "tags": [
+        "metric_name",
+        "positive"
+      ],
+      "description": "metric_name ' abcde ' has strip length 5.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "metric_name_whitespace_only",
+      "tags": [
+        "metric_name"
+      ],
+      "description": "metric_name is five spaces (strip length 0).",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.metric_name"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.metric_name"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "metric_name_nonstring_int",
+      "tags": [
+        "metric_name"
+      ],
+      "description": "metric_name is JSON integer 12345.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.metric_name"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.metric_name"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "metric_name_null",
+      "tags": [
+        "metric_name"
+      ],
+      "description": "metric_name is null although manifest has a valid fallback.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.metric_name"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.metric_name"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "metric_name_missing_output_manifest_valid",
+      "tags": [
+        "metric_name",
+        "manifest_fallback",
+        "strict_vs_shared"
+      ],
+      "description": "Output omits metric_name; manifest metric_name is valid.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.metric_name"
+      ],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": false
+    },
+    {
+      "name": "metric_name_missing_both",
+      "tags": [
+        "metric_name"
+      ],
+      "description": "Output omits metric_name and manifest has none.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.metric_name"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.metric_name"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "metric_name_explicit_empty_shadows_manifest",
+      "tags": [
+        "metric_name"
+      ],
+      "description": "Output metric_name '' shadows a valid manifest metric_name.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.metric_name"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.metric_name"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "metric_name_output_short_shadows_manifest",
+      "tags": [
+        "metric_name"
+      ],
+      "description": "Output metric_name 'abcd' shadows a valid manifest metric_name.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.metric_name"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.metric_name"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "metric_name_output_valid_manifest_short",
+      "tags": [
+        "metric_name",
+        "positive"
+      ],
+      "description": "Output metric_name 'valid_metric' while manifest metric_name is short.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "metric_name_output_valid_manifest_missing",
+      "tags": [
+        "metric_name",
+        "positive"
+      ],
+      "description": "Output metric_name valid while manifest has no metric_name.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "direction_uppercase",
+      "tags": [
+        "direction",
+        "positive"
+      ],
+      "description": "direction 'HIGHER_IS_BETTER' (case-insensitive canonical form).",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "direction_padded",
+      "tags": [
+        "direction",
+        "positive"
+      ],
+      "description": "direction ' higher_is_better ' (whitespace-trimmed canonical form).",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "direction_alias_higher",
+      "tags": [
+        "direction",
+        "lax_alias",
+        "strict_vs_shared"
+      ],
+      "description": "direction 'higher' is accepted by the shared verifier but is not the stated value higher_is_better.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.direction"
+      ],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": false
+    },
+    {
+      "name": "direction_alias_higher_is_better_nonnegative",
+      "tags": [
+        "direction",
+        "lax_alias",
+        "strict_vs_shared"
+      ],
+      "description": "direction 'higher_is_better_nonnegative' is accepted by shared but is not the stated value.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.direction"
+      ],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": false
+    },
+    {
+      "name": "direction_lower_is_better",
+      "tags": [
+        "direction"
+      ],
+      "description": "direction 'lower_is_better'.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.direction"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.direction"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "direction_missing_output_manifest_valid",
+      "tags": [
+        "direction",
+        "manifest_fallback",
+        "strict_vs_shared"
+      ],
+      "description": "Output omits direction; manifest direction is canonical.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.direction"
+      ],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": false
+    },
+    {
+      "name": "direction_missing_both",
+      "tags": [
+        "direction"
+      ],
+      "description": "Output omits direction and manifest has none.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.direction"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.direction"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "direction_null_shadows_manifest",
+      "tags": [
+        "direction"
+      ],
+      "description": "Output direction explicitly null although manifest has canonical fallback.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.direction"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.direction"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "direction_empty",
+      "tags": [
+        "direction"
+      ],
+      "description": "Output direction empty string.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.direction"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.direction"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "direction_nonstring_int",
+      "tags": [
+        "direction"
+      ],
+      "description": "Output direction JSON integer 1.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.direction"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.direction"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "direction_manifest_alias_higher_output_missing",
+      "tags": [
+        "direction",
+        "manifest_fallback",
+        "lax_alias",
+        "strict_vs_shared"
+      ],
+      "description": "Output omits direction; manifest direction 'higher' (shared fallback + lax alias).",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.direction"
+      ],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": false
+    },
+    {
+      "name": "direction_output_valid_manifest_missing",
+      "tags": [
+        "direction",
+        "positive"
+      ],
+      "description": "Output direction canonical while manifest has none.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "values_missing",
+      "tags": [
+        "values"
+      ],
+      "description": "Output values key absent.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "values_null",
+      "tags": [
+        "values"
+      ],
+      "description": "Output values explicitly null.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "values_list",
+      "tags": [
+        "values"
+      ],
+      "description": "Output values is a JSON list.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "values_string",
+      "tags": [
+        "values"
+      ],
+      "description": "Output values is a string.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "values_empty_object",
+      "tags": [
+        "values"
+      ],
+      "description": "Output values is an empty object.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "missing_d4",
+      "tags": [
+        "missing"
+      ],
+      "description": "Required dimension d=4 key absent.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "missing_d5",
+      "tags": [
+        "missing"
+      ],
+      "description": "Required dimension d=5 key absent.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "missing_d6",
+      "tags": [
+        "missing"
+      ],
+      "description": "Required dimension d=6 key absent.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "missing_d7",
+      "tags": [
+        "missing"
+      ],
+      "description": "Required dimension d=7 key absent.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d4_nan",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=4 value is nan.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d4_inf",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=4 value is inf.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d4_neg_inf",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=4 value is neg_inf.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d4_bool_true",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=4 value is bool_true.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d4_bool_false",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=4 value is bool_false.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d4_string",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=4 value is string.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d4_null",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=4 value is null.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d4_list",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=4 value is list.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d5_nan",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=5 value is nan.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d5_inf",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=5 value is inf.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d5_neg_inf",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=5 value is neg_inf.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d5_bool_true",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=5 value is bool_true.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d5_bool_false",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=5 value is bool_false.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d5_string",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=5 value is string.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d5_null",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=5 value is null.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d5_list",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=5 value is list.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d6_nan",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=6 value is nan.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d6_inf",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=6 value is inf.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d6_neg_inf",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=6 value is neg_inf.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d6_bool_true",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=6 value is bool_true.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d6_bool_false",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=6 value is bool_false.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d6_string",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=6 value is string.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d6_null",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=6 value is null.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d6_list",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=6 value is list.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d7_nan",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=7 value is nan.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d7_inf",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=7 value is inf.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d7_neg_inf",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=7 value is neg_inf.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d7_bool_true",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=7 value is bool_true.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d7_bool_false",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=7 value is bool_false.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d7_string",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=7 value is string.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d7_null",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=7 value is null.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d7_list",
+      "tags": [
+        "nonfinite"
+      ],
+      "description": "d=7 value is list.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d5_equal_python_pow_float",
+      "tags": [
+        "threshold",
+        "equality"
+      ],
+      "description": "d=5 equals float baseline (3.0/7.0)**d exactly; strict beat must fail.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d5"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "species1.beats_local_decay.d5"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d5_equal_correctly_rounded_rational",
+      "tags": [
+        "threshold",
+        "equality",
+        "floating_boundary",
+        "strict_vs_shared"
+      ],
+      "description": "d=5 is the correctly rounded float nearest to exact (3/7)^5; must still fail a strict > exact test.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d5"
+      ],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": false
+    },
+    {
+      "name": "d5_nextafter_above_shared_baseline",
+      "tags": [
+        "threshold",
+        "floating_boundary",
+        "strict_vs_shared"
+      ],
+      "description": "d=5 is nextafter((3.0/7.0)**d, +inf); still below exact (3/7)^5.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d5"
+      ],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": false
+    },
+    {
+      "name": "d5_below_shared_baseline",
+      "tags": [
+        "threshold"
+      ],
+      "description": "d=5 is nextafter((3.0/7.0)**d, -inf).",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d5"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "species1.beats_local_decay.d5"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d5_smallest_double_strictly_above_exact",
+      "tags": [
+        "threshold",
+        "floating_boundary",
+        "positive"
+      ],
+      "description": "d=5 is the smallest IEEE double strictly greater than exact (3/7)^5.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d6_equal_python_pow_float",
+      "tags": [
+        "threshold",
+        "equality"
+      ],
+      "description": "d=6 equals float baseline (3.0/7.0)**d exactly; strict beat must fail.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d6"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "species1.beats_local_decay.d6"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d6_equal_correctly_rounded_rational",
+      "tags": [
+        "threshold",
+        "equality",
+        "floating_boundary",
+        "strict_vs_shared"
+      ],
+      "description": "d=6 is the correctly rounded float nearest to exact (3/7)^6; must still fail a strict > exact test.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d6"
+      ],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": false
+    },
+    {
+      "name": "d6_nextafter_above_shared_baseline",
+      "tags": [
+        "threshold",
+        "floating_boundary",
+        "strict_vs_shared"
+      ],
+      "description": "d=6 is nextafter((3.0/7.0)**d, +inf); still below exact (3/7)^6.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d6"
+      ],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": false
+    },
+    {
+      "name": "d6_below_shared_baseline",
+      "tags": [
+        "threshold"
+      ],
+      "description": "d=6 is nextafter((3.0/7.0)**d, -inf).",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d6"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "species1.beats_local_decay.d6"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d6_smallest_double_strictly_above_exact",
+      "tags": [
+        "threshold",
+        "floating_boundary",
+        "positive"
+      ],
+      "description": "d=6 is the smallest IEEE double strictly greater than exact (3/7)^6.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d7_equal_python_pow_float",
+      "tags": [
+        "threshold",
+        "equality"
+      ],
+      "description": "d=7 equals float baseline (3.0/7.0)**d exactly; strict beat must fail.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "species1.beats_local_decay.d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d7_equal_correctly_rounded_rational",
+      "tags": [
+        "threshold",
+        "equality",
+        "floating_boundary",
+        "strict_vs_shared"
+      ],
+      "description": "d=7 is the correctly rounded float nearest to exact (3/7)^7; must still fail a strict > exact test.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d7"
+      ],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": false
+    },
+    {
+      "name": "d7_nextafter_above_shared_baseline",
+      "tags": [
+        "threshold",
+        "floating_boundary",
+        "strict_vs_shared"
+      ],
+      "description": "d=7 is nextafter((3.0/7.0)**d, +inf); still below exact (3/7)^7.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d7"
+      ],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": false
+    },
+    {
+      "name": "d7_below_shared_baseline",
+      "tags": [
+        "threshold"
+      ],
+      "description": "d=7 is nextafter((3.0/7.0)**d, -inf).",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "species1.beats_local_decay.d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d7_smallest_double_strictly_above_exact",
+      "tags": [
+        "threshold",
+        "floating_boundary",
+        "positive"
+      ],
+      "description": "d=7 is the smallest IEEE double strictly greater than exact (3/7)^7.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d4_equal_shared_baseline",
+      "tags": [
+        "d4",
+        "positive"
+      ],
+      "description": "d=4 equals (3.0/7.0)**4; must pass because d=4 has no beat requirement.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true,
+      "shared_advisory_ids": [
+        "advisory.d4_above_local_decay"
+      ]
+    },
+    {
+      "name": "d4_equal_correctly_rounded_rational",
+      "tags": [
+        "d4",
+        "positive"
+      ],
+      "description": "d=4 is the correctly rounded float nearest exact (3/7)^4; must pass.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d4_zero",
+      "tags": [
+        "d4",
+        "positive"
+      ],
+      "description": "d=4 margin is zero; must pass.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true,
+      "shared_advisory_ids": [
+        "advisory.d4_above_local_decay"
+      ]
+    },
+    {
+      "name": "d4_negative",
+      "tags": [
+        "d4",
+        "positive"
+      ],
+      "description": "d=4 margin is -1.0; must pass.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true,
+      "shared_advisory_ids": [
+        "advisory.d4_above_local_decay"
+      ]
+    },
+    {
+      "name": "d4_very_negative",
+      "tags": [
+        "d4",
+        "positive"
+      ],
+      "description": "d=4 margin is -1e300; must pass.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true,
+      "shared_advisory_ids": [
+        "advisory.d4_above_local_decay"
+      ]
+    },
+    {
+      "name": "d4_above_local_decay",
+      "tags": [
+        "d4",
+        "positive"
+      ],
+      "description": "d=4 margin is 1.0 (above local decay); must pass.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d5_huge_integer_10pow400",
+      "tags": [
+        "large",
+        "robustness",
+        "strict_vs_shared"
+      ],
+      "description": "d=5 is the finite JSON integer 10**400 (above float range); independent exact gate passes.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [],
+      "shared_error": "OverflowError: int too large to convert to float",
+      "agrees": false
+    },
+    {
+      "name": "d5_huge_negative_integer",
+      "tags": [
+        "negative",
+        "robustness"
+      ],
+      "description": "d=5 is the finite JSON integer -(10**400); finite but below threshold.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d5"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [],
+      "shared_error": "OverflowError: int too large to convert to float",
+      "agrees": true
+    },
+    {
+      "name": "d5_negative_1e300",
+      "tags": [
+        "negative",
+        "large"
+      ],
+      "description": "d=5 is -1e300: finite but below threshold.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d5"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "species1.beats_local_decay.d5"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d4_huge_integer_10pow400",
+      "tags": [
+        "d4",
+        "large",
+        "robustness",
+        "strict_vs_shared"
+      ],
+      "description": "d=4 is finite JSON integer 10**400; independent gate passes (d=4 only required finite).",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [],
+      "shared_error": "OverflowError: int too large to convert to float",
+      "agrees": false
+    },
+    {
+      "name": "d5_zero_margin",
+      "tags": [
+        "negative"
+      ],
+      "description": "d=5 margin is zero.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d5"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "species1.beats_local_decay.d5"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d5_negative_margin",
+      "tags": [
+        "negative"
+      ],
+      "description": "d=5 margin is negative.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d5"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "species1.beats_local_decay.d5"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d6_zero_margin",
+      "tags": [
+        "negative"
+      ],
+      "description": "d=6 margin is zero.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d6"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "species1.beats_local_decay.d6"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d6_negative_margin",
+      "tags": [
+        "negative"
+      ],
+      "description": "d=6 margin is negative.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d6"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "species1.beats_local_decay.d6"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d7_zero_margin",
+      "tags": [
+        "negative"
+      ],
+      "description": "d=7 margin is zero.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "species1.beats_local_decay.d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "d7_negative_margin",
+      "tags": [
+        "negative"
+      ],
+      "description": "d=7 margin is negative.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "species1.beats_local_decay.d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "alias_d4_d4",
+      "tags": [
+        "alias",
+        "positive"
+      ],
+      "description": "d=4 supplied only under accepted alias 'd4'.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "alias_d4_deq4",
+      "tags": [
+        "alias",
+        "positive"
+      ],
+      "description": "d=4 supplied only under accepted alias 'd=4'.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "alias_d4_4",
+      "tags": [
+        "alias",
+        "positive"
+      ],
+      "description": "d=4 supplied only under accepted alias '4'.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "alias_d4_dimension_4",
+      "tags": [
+        "alias",
+        "positive"
+      ],
+      "description": "d=4 supplied only under accepted alias 'dimension_4'.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "alias_d4_d_4",
+      "tags": [
+        "alias",
+        "positive"
+      ],
+      "description": "d=4 supplied only under accepted alias 'd_4'.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "alias_d5_d5",
+      "tags": [
+        "alias",
+        "positive"
+      ],
+      "description": "d=5 supplied only under accepted alias 'd5'.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "alias_d5_deq5",
+      "tags": [
+        "alias",
+        "positive"
+      ],
+      "description": "d=5 supplied only under accepted alias 'd=5'.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "alias_d5_5",
+      "tags": [
+        "alias",
+        "positive"
+      ],
+      "description": "d=5 supplied only under accepted alias '5'.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "alias_d5_dimension_5",
+      "tags": [
+        "alias",
+        "positive"
+      ],
+      "description": "d=5 supplied only under accepted alias 'dimension_5'.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "alias_d5_d_5",
+      "tags": [
+        "alias",
+        "positive"
+      ],
+      "description": "d=5 supplied only under accepted alias 'd_5'.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "alias_d6_d6",
+      "tags": [
+        "alias",
+        "positive"
+      ],
+      "description": "d=6 supplied only under accepted alias 'd6'.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "alias_d6_deq6",
+      "tags": [
+        "alias",
+        "positive"
+      ],
+      "description": "d=6 supplied only under accepted alias 'd=6'.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "alias_d6_6",
+      "tags": [
+        "alias",
+        "positive"
+      ],
+      "description": "d=6 supplied only under accepted alias '6'.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "alias_d6_dimension_6",
+      "tags": [
+        "alias",
+        "positive"
+      ],
+      "description": "d=6 supplied only under accepted alias 'dimension_6'.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "alias_d6_d_6",
+      "tags": [
+        "alias",
+        "positive"
+      ],
+      "description": "d=6 supplied only under accepted alias 'd_6'.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "alias_d7_d7",
+      "tags": [
+        "alias",
+        "positive"
+      ],
+      "description": "d=7 supplied only under accepted alias 'd7'.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "alias_d7_deq7",
+      "tags": [
+        "alias",
+        "positive"
+      ],
+      "description": "d=7 supplied only under accepted alias 'd=7'.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "alias_d7_7",
+      "tags": [
+        "alias",
+        "positive"
+      ],
+      "description": "d=7 supplied only under accepted alias '7'.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "alias_d7_dimension_7",
+      "tags": [
+        "alias",
+        "positive"
+      ],
+      "description": "d=7 supplied only under accepted alias 'dimension_7'.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "alias_d7_d_7",
+      "tags": [
+        "alias",
+        "positive"
+      ],
+      "description": "d=7 supplied only under accepted alias 'd_7'.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "alias_d4_low_negative_only",
+      "tags": [
+        "alias",
+        "d4",
+        "positive"
+      ],
+      "description": "d=4 supplied under alias 'd_4' with value -5.0; still passes.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true,
+      "shared_advisory_ids": [
+        "advisory.d4_above_local_decay"
+      ]
+    },
+    {
+      "name": "bad_alias_key_leading_space",
+      "tags": [
+        "alias"
+      ],
+      "description": "d=5 supplied only under non-accepted key ' d5'.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "bad_alias_key_uppercase",
+      "tags": [
+        "alias"
+      ],
+      "description": "d=5 supplied only under non-accepted key 'D5'.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "bad_alias_key_hyphen_dimension",
+      "tags": [
+        "alias"
+      ],
+      "description": "d=5 supplied only under non-accepted key 'dimension-5'.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "bad_alias_key_abbreviated_dim",
+      "tags": [
+        "alias"
+      ],
+      "description": "d=5 supplied only under non-accepted key 'dim_5'.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "bad_alias_key_zero_padded",
+      "tags": [
+        "alias"
+      ],
+      "description": "d=5 supplied only under non-accepted key 'd_05'.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "coll_d5_d5_bad_d_eq_5_good",
+      "tags": [
+        "alias_collision",
+        "precedence"
+      ],
+      "description": "d5=0.0 (bad) and d=5=0.1 (good): first alias d5 must win -> fail.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d5"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "species1.beats_local_decay.d5"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "coll_d5_d5_good_d_eq_5_bad",
+      "tags": [
+        "alias_collision",
+        "precedence"
+      ],
+      "description": "d5=0.1 (good) and d=5=0.0 (bad): first alias d5 must win -> pass.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "coll_d5_d_eq_5_bad_5_good",
+      "tags": [
+        "alias_collision",
+        "precedence"
+      ],
+      "description": "d=5=0.0 (bad) and '5'=0.1 (good): d=5 precedes '5' -> fail.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d5"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "species1.beats_local_decay.d5"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "coll_d5_d_eq_5_good_5_bad",
+      "tags": [
+        "alias_collision",
+        "precedence"
+      ],
+      "description": "d=5=0.1 (good) and '5'=0.0 (bad): d=5 precedes '5' -> pass.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "coll_d5_5_bad_dimension_5_good",
+      "tags": [
+        "alias_collision",
+        "precedence"
+      ],
+      "description": "'5'=0.0 (bad) and dimension_5=0.1 (good): '5' precedes dimension_5 -> fail.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d5"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "species1.beats_local_decay.d5"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "coll_d5_5_good_dimension_5_bad",
+      "tags": [
+        "alias_collision",
+        "precedence"
+      ],
+      "description": "'5'=0.1 (good) and dimension_5=0.0 (bad): '5' precedes dimension_5 -> pass.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "coll_d5_dimension_5_bad_d_5_good",
+      "tags": [
+        "alias_collision",
+        "precedence"
+      ],
+      "description": "dimension_5=0.0 (bad) and d_5=0.1 (good): dimension_5 precedes d_5 -> fail.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d5"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "species1.beats_local_decay.d5"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "coll_d5_dimension_5_good_d_5_bad",
+      "tags": [
+        "alias_collision",
+        "precedence"
+      ],
+      "description": "dimension_5=0.1 (good) and d_5=0.0 (bad): dimension_5 precedes d_5 -> pass.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "coll_d5_first_nonfinite_second_good",
+      "tags": [
+        "alias_collision",
+        "precedence"
+      ],
+      "description": "d5='0.1' (string, non-finite) and d=5=0.1 (good): first key wins, no fallback -> fail.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "coll_d5_first_bool_second_good",
+      "tags": [
+        "alias_collision",
+        "precedence"
+      ],
+      "description": "d5=true (bool) and d=5=0.1 (good): bool not finite, no fallback -> fail.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "coll_d5_first_null_others_good",
+      "tags": [
+        "alias_collision",
+        "precedence"
+      ],
+      "description": "d5=null and d=5='5'=dimension_5=d_5=0.1: null shadows all later aliases -> fail.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "coll_d5_first_above_others_below",
+      "tags": [
+        "alias_collision",
+        "precedence"
+      ],
+      "description": "d5=0.1 (good) and all later aliases bad: first wins -> pass.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "coll_d4_first_nonfinite_second_good",
+      "tags": [
+        "alias_collision",
+        "precedence"
+      ],
+      "description": "d4='bad' (non-finite string) and d=4=0.1 (good): first key wins -> fail.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "output.values_finite_d4_d5_d6_d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "coll_d4_first_zero_second_junk",
+      "tags": [
+        "alias_collision",
+        "precedence"
+      ],
+      "description": "d4=0.0 (finite) and d=4='bad': d4 precedes d=4 and is finite -> pass.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true,
+      "shared_advisory_ids": [
+        "advisory.d4_above_local_decay"
+      ]
+    },
+    {
+      "name": "coll_d7_d7_bad_d_eq_7_good",
+      "tags": [
+        "alias_collision",
+        "precedence"
+      ],
+      "description": "d7=0.0 (bad) and d=7=0.1 (good): d7 wins -> fail.",
+      "expected_independent_passed": false,
+      "independent_passed": false,
+      "independent_failed_checks": [
+        "species1.beats_local_decay.d7"
+      ],
+      "shared_passed": false,
+      "shared_exit_code": 2,
+      "shared_failed_checks": [
+        "species1.beats_local_decay.d7"
+      ],
+      "shared_error": null,
+      "agrees": true
+    },
+    {
+      "name": "coll_d7_d7_good_d_eq_7_bad",
+      "tags": [
+        "alias_collision",
+        "precedence"
+      ],
+      "description": "d7=0.1 (good) and d=7=0.0 (bad): d7 wins -> pass.",
+      "expected_independent_passed": true,
+      "independent_passed": true,
+      "independent_failed_checks": [],
+      "shared_passed": true,
+      "shared_exit_code": 0,
+      "shared_failed_checks": [],
+      "shared_error": null,
+      "agrees": true
+    }
+  ]
+}

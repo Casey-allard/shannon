@@ -1,0 +1,24 @@
+{
+  "agent": "p3-w01",
+  "pod": "pod3_globald",
+  "workstream": "t4_globald",
+  "subteam": "provenance",
+  "claim": "Corrected benchmark provenance and independence audit at finite level: the canonical d=6 record is M=1118 (SYNC_01 E3), not M=1109. Four listed M=1118 files encode exactly two distinct zero-conflict independent sets in C7^{\\boxtimes 6}: set A_chiral_1118 (= d6_stage25_1118.txt = d6_stage25_sprint25_1118.txt = d6_chiral_1118_champion.json, identical ordered lists) and set B_cycle2_1118 (= d6_stage25_1118_cycle2.txt; original d6_cycle2_champion.json matches it), each of size 1118, unique, coordinates 0..6, exactly 0 adjacent unordered pairs by exact int64 autocorrelation over all 3^6 shifts of {0,+-1}^6 mod 7 and by an independent rounded float64 FFT with 0 mismatches, Parseval sum|xhat|^2 = 7^6*1118 = 131531582. Set A and B have intersection 718, union 1518, only-in-A=only-in-B=400, and rate 1118^(1/6) = 3.2216149645731527 (matches the stored JSON header). Corrected canonical benchmark table (4,108),(5,367),(6,1118),(7,3670),(7,3686) is emitted in corrected_benchmark.json with paths, SHA-256, M, d, M^(1/d), M/vartheta(C7)^d and per-code independence audit; old d=6 M=1109 (seed_d6_1109.txt) is retained as superseded reference. Exact rational interval arithmetic certifies floor(vartheta(C7)^d) for d=1..7 = [3,11,36,121,401,1333,4424]. Finite-level lower-bound benchmark audit only: no Theta(C7) bound and no corridor movement.",
+  "status": "computer-assisted (exact arithmetic)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": ["script.py"],
+  "outputs": ["output.json", "corrected_benchmark.json"],
+  "files": ["README.md", "prior_art.md"],
+  "falsifier": "Re-run script.py (CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error script.py > output.json) and inspect corrected_benchmark.json. Refuted by any SHA-256 mismatch, duplicate point, coordinate outside 0..6, any nonzero integer autocorrelation r(e) for a nonzero e in {0,+-1}^d mod 7, any FFT-rounded vs exact-integer shift mismatch, Parseval relative error >= 1e-9, failure of the exact Fraction floor certificate, or any SYNC_01 claim check false (two distinct 1118 point sets, intersection 718, union 1518, rate 3.2216149645731527), or failure to exit 0 with summary.all_checks_passed true.",
+  "closed_bucket_check": {
+    "closest_buckets": [18],
+    "why_not_closed": "Not a candidate mechanism: this is a finite-level provenance/independence audit and benchmark correction of the Bucket 18/exp111 record codes (d=6 record updated to M=1118 per SYNC_01 E3). It proposes no upper-bound engine, breaks no closed assumption, and claims no Theta(C7) bound or corridor movement."
+  },
+  "finite_level_only": true,
+  "prior_art_round2_queries": [
+    "(cwd=research) rg -l -i --glob '!08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/**' -e 'd6_chiral_1118_champion' -e 'd6_cycle2_champion' -e 'd6_sprint25_champion' .   # 38 files",
+    "(cwd=research) rg -l -i --glob '!08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/**' -e '1118' 04_specialized_attacks/stage25_theta_c7/primal   # 30 files",
+    "(cwd=research) rg -l -i --glob '!08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/**' -e 'intersection 718' -e 'union 1518' .   # only MASTER_OBSTRUCTION_MAP_2026-12-20.md"
+  ]
+}

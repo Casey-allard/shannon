@@ -1,0 +1,23 @@
+{
+  "candidate_id": "P3-W23-EDGE-SHELL-GIBBS-KL",
+  "species": "species1",
+  "claim": "For every 0-1 independent set I in C_7^{boxplus d} of size M = vartheta(C_7)^d, the normalized non-DC Parseval spectrum q on the Lovasz-admissible band B>=1 = Z_7^d \\ {0,+-1,+-2}^d satisfies a certified all-7^d-coordinate KL divergence lower bound D_KL(q || u_{B>=1}) >= D_d* equal to 0.047543, 0.040712, 0.032093, 0.023947 nats at d=4,5,6,7 (1.41x, 2.82x, 5.18x, 9.02x above (3/7)^d). This is certified as a necessary spectral non-uniformity condition on Boolean independent sets; it does NOT prove Theta(C_7) < vartheta(C_7) because C_5 at sqrt(5) also gives positive D_d* (0.015421..0.005916) and q* is flat well below the Fourier cap (0.0298..0.0032).",
+  "definitions": "Let p = 1_I / M on Z_7^d, q(chi) = |p_hat(chi)|^2 / (7^d/M - 1) for chi != 0, and B>=1 = {chi in Z_7^d : exists j with chi_j in {3,4}}. By exact Lovasz slackness at M = vartheta(C_7)^d, supp(q) is contained in B>=1. By exact independence of I, for every r in {1..d} the elementary symmetric cosine polynomial e_r(chi) = sum_{|S|=r} prod_{j in S} 2 cos(2 pi chi_j / 7) satisfies E_q[e_r] = ebar_r(d) = -C(d,r) 2^r / (7^d/M - 1) (rank d-1 on B>=1, subsuming the disjoint 2^d-cube Parseval weight w(chi) = 2^d sum_{r=0}^d e_r(chi)). By Donsker-Varadhan duality over all |B>=1| = 7^d - 5^d coordinates, D_KL(q || u_{B>=1}) >= -log(E_{u_{B>=1}}[exp(lambda . (e - ebar))]) for every dual vector lambda in R^d, evaluated exactly via the D_14^d x S_d orbit-type partition function.",
+  "metric_name": "edge_shell_gibbs_kl_b1_nats",
+  "direction": "higher_is_better",
+  "script": "evaluate.py",
+  "source": {
+    "pod": "pod3_globald",
+    "agent": "p3_w23"
+  },
+  "novelty": {
+    "closest_buckets": [3, 7, 9, 21, 25],
+    "why_not_any_closed_bucket": "Breaks Bucket 3 (Lovasz vartheta) by conditioning strictly inside B>=1 rather than counting the B_0=0 support gap ln((7^d-1)/(7^d-5^d)) ~ (5/7)^d. Breaks Bucket 7 (vertex-variable Shannon/ZY/Ingleton LP) by operating on the exact signed-cosine spectral Parseval distribution q(chi) over all 7^d coordinates. Breaks Bucket 9 (exp94-98 magnitude/Parseval saddle) by solving the exact multi-parameter Donsker-Varadhan I-projection across all d Hamming edge-zero orbits e_1..e_d simultaneously rather than single-kernel eigenvalue magnitudes. Breaks Bucket 21 (exp120 relaxed g-Parseval water-filling) by using exact Boolean edge-zero equalities e_r = ebar_r and minimizing KL divergence rather than maximizing Phi_d on the relaxed polytope. Honest limitation vs Bucket 25: the constraints are the exact Fourier dual of S_d-averaged degree-2 edge-zero equations on B>=1, so the minimizing Gibbs distribution q* remains strictly feasible under the pointwise Fourier cap (0.0298 down to 0.0032) and C_5 at sqrt(5) is also positive; hence D_d* is a certified necessary condition for Boolean independent sets, NOT a proof of Theta(C_7) < vartheta(C_7).",
+    "prior_art_queries": [
+      "spectral migration b=1 Parseval share D_KL",
+      "g-Parseval water-filling w(chi) 4 cos^2",
+      "complete degree-2 RLT-2 edge-zero elementary symmetric cosine",
+      "Donsker-Varadhan Gibbs I-projection Fourier spectrum C7"
+    ]
+  }
+}

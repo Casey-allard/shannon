@@ -1,0 +1,2735 @@
+{
+  "agent": "p6-w13",
+  "pod": "pod6_redteam",
+  "subteam": "redteam",
+  "python_version": "3.15.0",
+  "platform": "darwin",
+  "verifier_path": "research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/checks/verify_candidate.py",
+  "verifier_sha256": "d5e87c70cacbdf693e937fb35678e67dfa4eaab7b8e5e4a93ccfbe953d280539",
+  "work_precision_digits": 240,
+  "output_digits_after_decimal": 60,
+  "constants_60_digits": {
+    "digits_after_decimal_point": 60,
+    "sqrt5": "2.236067977499789696409173668731276235440618359611525724270897",
+    "pi": "3.141592653589793238462643383279502884197169399375105820974945",
+    "cos_pi_over_7": "0.900968867902419126236102319507445051165919162131857150053562",
+    "vartheta_C7": "3.317667207394095392733208298072381371461931021996677379180551",
+    "vartheta_Cbar7_1_plus_sec": "2.109916264174742382844389742012820962134577724941820178752052",
+    "7_over_vartheta_C7": "2.109916264174742382844389742012820962134577724941820178752052"
+  },
+  "rigor": {
+    "work_precision_digits": 240,
+    "series_stop_threshold": "1e-150",
+    "rounding_guard": "1.000000E-220",
+    "pi_abs_error_upper_bound": "1.080819E-150",
+    "cos_pi_over_7_abs_error_upper_bound": "1.544045E-151",
+    "sqrt5_abs_error_upper_bound": "2.500000E-221",
+    "vartheta_C7_abs_error_upper_bound": "3.088090E-151",
+    "vartheta_Cbar7_abs_error_upper_bound": "3.088090E-151",
+    "conclusion": "all quoted 60-digit decimals are accurate to more than 55 digits by these explicit alternating-series / Newton bounds"
+  },
+  "identity_7_over_vartheta_equals_1_plus_sec": {
+    "algebraic_proof": "with c = cos(pi/7) > 0: 7/vartheta(C7) = 7*(1+c)/(7*c) = (1+c)/c = 1 + 1/c = 1 + sec(pi/7), exactly",
+    "numeric_50_digit_agreement": true,
+    "residual_7_over_vartheta_minus_1_plus_sec": "0",
+    "vartheta_C7_60": "3.317667207394095392733208298072381371461931021996677379180551",
+    "1_plus_sec_60": "2.109916264174742382844389742012820962134577724941820178752052",
+    "7_over_vartheta_60": "2.109916264174742382844389742012820962134577724941820178752052"
+  },
+  "float_constants": {
+    "SQRT5": {
+      "formula": "math.sqrt(5.0)",
+      "repr": "2.23606797749979",
+      "hex": "0x1.1e3779b97f4a8p+1",
+      "exact_decimal": "2.236067977499789805051477742381393909454345703125",
+      "exact_decimal_30": "2.236067977499789805051477742381",
+      "signed_error": "1.086423040736501176740137E-16",
+      "signed_error_ulps": "0.244640720071",
+      "relative_error": "4.858631542818E-17",
+      "ulp_size": "4.440892098501E-16",
+      "direction": "above_true",
+      "nearest_float_to_true_repr": "2.23606797749979"
+    },
+    "VARTHETA_C7": {
+      "formula": "7.0*math.cos(math.pi/7.0)/(1.0+math.cos(math.pi/7.0))",
+      "repr": "3.317667207394096",
+      "hex": "0x1.a8a951ad62782p+1",
+      "exact_decimal": "3.31766720739409581852896735654212534427642822265625",
+      "exact_decimal_30": "3.317667207394095818528967356542",
+      "signed_error": "4.257957590584697439728145E-16",
+      "signed_error_ulps": "0.958806810916",
+      "relative_error": "1.283419138934E-16",
+      "ulp_size": "4.440892098501E-16",
+      "direction": "above_true",
+      "nearest_float_to_true_repr": "3.3176672073940954"
+    },
+    "VARTHETA_C7_COMP": {
+      "formula": "7.0/VARTHETA_C7",
+      "repr": "2.109916264174742",
+      "hex": "0x1.0e11bc73f6e9fp+1",
+      "exact_decimal": "2.109916264174742206449764125864021480083465576171875",
+      "exact_decimal_30": "2.109916264174742206449764125864",
+      "signed_error": "-1.763946256161487994820511E-16",
+      "signed_error_ulps": "-0.397205385098",
+      "relative_error": "-8.360266642389E-17",
+      "ulp_size": "4.440892098501E-16",
+      "direction": "below_true",
+      "nearest_float_to_true_repr": "2.109916264174742"
+    },
+    "DIRECT_1_PLUS_SEC": {
+      "formula": "1.0 + 1.0/math.cos(math.pi/7.0)",
+      "repr": "2.1099162641747427",
+      "hex": "0x1.0e11bc73f6ea0p+1",
+      "exact_decimal": "2.1099162641747426505389739759266376495361328125",
+      "exact_decimal_30": "2.109916264174742650538973975927",
+      "signed_error": "2.676945842339138166874016E-16",
+      "signed_error_ulps": "0.602794614902",
+      "relative_error": "1.268745062443E-16",
+      "ulp_size": "4.440892098501E-16",
+      "direction": "above_true"
+    },
+    "baseline_3_over_7_pow_d": {
+      "1": {
+        "d": 1,
+        "exact_fraction": "3/7",
+        "exact_decimal_60": "0.428571428571428571428571428571428571428571428571428571428571",
+        "gate_baseline_float_repr": "0.42857142857142855",
+        "gate_baseline_float_hex": "0x1.b6db6db6db6dbp-2",
+        "gate_baseline_float_exact_decimal": "0.428571428571428547638078043746645562350749969482421875",
+        "signed_error": "-2.379049338482478300907782E-17",
+        "signed_error_ulps": "-0.428571428571",
+        "relative_error": "-5.551115123126E-17",
+        "direction": "below_true",
+        "gated_at_d_5_6_7": false,
+        "nextafter_up_repr": "0.4285714285714286",
+        "nextafter_up_le_exact_truth": false,
+        "largest_float_le_exact_truth_repr": "0.42857142857142855",
+        "invalid_floats_passing_count": 0,
+        "invalid_passing_float_interval": "empty"
+      },
+      "2": {
+        "d": 2,
+        "exact_fraction": "9/49",
+        "exact_decimal_60": "0.183673469387755102040816326530612244897959183673469387755102",
+        "gate_baseline_float_repr": "0.18367346938775508",
+        "gate_baseline_float_hex": "0x1.7829cbc14e5e0p-3",
+        "gate_baseline_float_exact_decimal": "0.18367346938775508391472612856887280941009521484375",
+        "signed_error": "-1.812609019796173943548786E-17",
+        "signed_error_ulps": "-0.653061224490",
+        "relative_error": "-9.868649107779E-17",
+        "direction": "below_true",
+        "gated_at_d_5_6_7": false,
+        "nextafter_up_repr": "0.1836734693877551",
+        "nextafter_up_le_exact_truth": false,
+        "largest_float_le_exact_truth_repr": "0.18367346938775508",
+        "invalid_floats_passing_count": 0,
+        "invalid_passing_float_interval": "empty"
+      },
+      "3": {
+        "d": 3,
+        "exact_fraction": "27/343",
+        "exact_decimal_60": "0.078717201166180758017492711370262390670553935860058309037901",
+        "gate_baseline_float_repr": "0.07871720116618075",
+        "gate_baseline_float_hex": "0x1.426cf7ca432c0p-4",
+        "gate_baseline_float_exact_decimal": "0.07871720116618075024916834081523120403289794921875",
+        "signed_error": "-7.768324370555031186637656E-18",
+        "signed_error_ulps": "-0.559766763848",
+        "relative_error": "-9.868649107779E-17",
+        "direction": "below_true",
+        "gated_at_d_5_6_7": false,
+        "nextafter_up_repr": "0.07871720116618076",
+        "nextafter_up_le_exact_truth": false,
+        "largest_float_le_exact_truth_repr": "0.07871720116618075",
+        "invalid_floats_passing_count": 0,
+        "invalid_passing_float_interval": "empty"
+      },
+      "4": {
+        "d": 4,
+        "exact_fraction": "81/2401",
+        "exact_decimal_60": "0.033735943356934610578925447730112453144523115368596418159100",
+        "gate_baseline_float_repr": "0.033735943356934604",
+        "gate_baseline_float_hex": "0x1.145d66ad5e25bp-5",
+        "gate_baseline_float_exact_decimal": "0.033735943356934604275831901532001211307942867279052734375",
+        "signed_error": "-6.303093546198111241836580E-18",
+        "signed_error_ulps": "-0.908371511870",
+        "relative_error": "-1.868361432645E-16",
+        "direction": "below_true",
+        "gated_at_d_5_6_7": false,
+        "nextafter_up_repr": "0.03373594335693461",
+        "nextafter_up_le_exact_truth": false,
+        "largest_float_le_exact_truth_repr": "0.033735943356934604",
+        "invalid_floats_passing_count": 0,
+        "invalid_passing_float_interval": "empty"
+      },
+      "5": {
+        "d": 5,
+        "exact_fraction": "243/16807",
+        "exact_decimal_60": "0.014458261438686261676682334741476765633367049443684179211043",
+        "gate_baseline_float_repr": "0.014458261438686257",
+        "gate_baseline_float_hex": "0x1.d9c4b004a1652p-7",
+        "gate_baseline_float_exact_decimal": "0.0144582614386862574884506926764515810646116733551025390625",
+        "signed_error": "-4.188231642065025184568755E-18",
+        "signed_error_ulps": "-2.414351163206",
+        "relative_error": "-2.896774041489E-16",
+        "direction": "below_true",
+        "gated_at_d_5_6_7": true,
+        "nextafter_up_repr": "0.01445826143868626",
+        "nextafter_up_le_exact_truth": true,
+        "largest_float_le_exact_truth_repr": "0.014458261438686261",
+        "invalid_floats_passing_count": 2,
+        "invalid_passing_float_interval": "(0.014458261438686257, 0.014458261438686261]"
+      },
+      "6": {
+        "d": 6,
+        "exact_fraction": "729/117649",
+        "exact_decimal_60": "0.006196397759436969290006714889204328128585878333007505376161",
+        "gate_baseline_float_repr": "0.0061963977594369675",
+        "gate_baseline_float_hex": "0x1.96164dbad37b4p-8",
+        "gate_baseline_float_exact_decimal": "0.0061963977594369674950502968613363918848335742950439453125",
+        "signed_error": "-1.794956418027867936243752E-18",
+        "signed_error_ulps": "-2.069443854176",
+        "relative_error": "-2.896774041489E-16",
+        "direction": "below_true",
+        "gated_at_d_5_6_7": true,
+        "nextafter_up_repr": "0.006196397759436968",
+        "nextafter_up_le_exact_truth": true,
+        "largest_float_le_exact_truth_repr": "0.006196397759436969",
+        "invalid_floats_passing_count": 2,
+        "invalid_passing_float_interval": "(0.0061963977594369675, 0.006196397759436969]"
+      },
+      "7": {
+        "d": 7,
+        "exact_fraction": "2187/823543",
+        "exact_decimal_60": "0.002655599039758701124288592095373283483679662142717502304069",
+        "gate_baseline_float_repr": "0.0026555990397587",
+        "gate_baseline_float_hex": "0x1.5c131e0dd9d75p-9",
+        "gate_baseline_float_exact_decimal": "0.0026555990397587000452495065161429010913707315921783447265625",
+        "signed_error": "-1.079039085579230382392309E-18",
+        "signed_error_ulps": "-2.488094732151",
+        "relative_error": "-4.063260565410E-16",
+        "direction": "below_true",
+        "gated_at_d_5_6_7": true,
+        "nextafter_up_repr": "0.0026555990397587005",
+        "nextafter_up_le_exact_truth": true,
+        "largest_float_le_exact_truth_repr": "0.002655599039758701",
+        "invalid_floats_passing_count": 2,
+        "invalid_passing_float_interval": "(0.0026555990397587, 0.002655599039758701]"
+      }
+    }
+  },
+  "float_level_identity": {
+    "gate_VARTHETA_C7_repr": "3.317667207394096",
+    "gate_VARTHETA_C7_COMP_repr": "2.109916264174742",
+    "direct_1_plus_1_over_cos_repr": "2.1099162641747427",
+    "direct_minus_gate_in_ulp": "1.000000000000",
+    "gate_COMP_minus_true_ulp": "-0.397205385098",
+    "direct_COMP_minus_true_ulp": "0.602794614902",
+    "gate_COMP_equals_nearest_float_to_true": true,
+    "direct_COMP_equals_nearest_float_to_true": false,
+    "VARTHETA_C7_equals_nearest_float_to_true": false,
+    "nearest_float_to_true_vartheta_repr": "3.3176672073940954",
+    "gate_VARTHETA_C7_is_ulp_distance_from_nearest": "1.000000000000",
+    "map_and_brief_literal_3_3176672073940954_equals_nextafter_down": true,
+    "sqrt5_equals_nearest_float_to_true": true
+  },
+  "boundary_analysis": {
+    "gate3_C7_below_vartheta": {
+      "gate_threshold_repr": "3.317667207394096",
+      "gate_threshold_minus_true_ulp": "0.958806810916",
+      "gate_threshold_direction": "above_true",
+      "largest_passing_float_repr": "3.3176672073940954",
+      "largest_passing_float_minus_true_ulp": "-0.041193189084",
+      "largest_passing_float_direction": "below_true",
+      "every_float_passing_x_lt_gate_is_below_true": true,
+      "no_float_in_invalid_interval_true_to_gate_threshold": true,
+      "nextafter_down_satisfies_gate_strict_lt": true,
+      "nextafter_down_is_ge_true_vartheta": false,
+      "nextafter_down_is_below_true_vartheta": true,
+      "sub_ulp_rounding_window_above_true_ulp": "0.458806810916",
+      "conclusion": "gate threshold is +0.9588 ULP above true vartheta, but the adjacent lower float is -0.0412 ULP below true; the strict float check has no misclassified binary64 input"
+    },
+    "gate3_Cbar7_above_vartheta": {
+      "gate_threshold_repr": "2.109916264174742",
+      "gate_threshold_minus_true_ulp": "-0.397205385098",
+      "gate_threshold_direction": "below_true",
+      "smallest_passing_float_repr": "2.1099162641747427",
+      "smallest_passing_float_minus_true_ulp": "0.602794614902",
+      "smallest_passing_float_direction": "above_true",
+      "every_float_passing_x_gt_gate_is_above_true": true,
+      "no_float_in_invalid_interval_gate_threshold_to_true": true,
+      "threshold_equals_nearest_float_to_true": true,
+      "direct_1_plus_sec_float_equals_nextafter_up": true,
+      "sub_ulp_rounding_window_of_valid_values_rejected_ulp": "0.102794614902",
+      "conclusion": "gate threshold is -0.3972 ULP below true 1+sec(pi/7); the next float up is +0.6028 ULP above true, so the strict float check has no misclassified binary64 input"
+    },
+    "species1_baselines_d5_d6_d7": {
+      "d5": {
+        "baseline_repr": "0.014458261438686257",
+        "true_signed_error_ulps": "-2.414351163206",
+        "nextafter_up_repr": "0.01445826143868626",
+        "nextafter_up_le_true": true,
+        "nextafter_up_passes_gate": true,
+        "invalid_floats_passing_count": 2,
+        "largest_invalid_passing_float_repr": "0.014458261438686261"
+      },
+      "d6": {
+        "baseline_repr": "0.0061963977594369675",
+        "true_signed_error_ulps": "-2.069443854176",
+        "nextafter_up_repr": "0.006196397759436968",
+        "nextafter_up_le_true": true,
+        "nextafter_up_passes_gate": true,
+        "invalid_floats_passing_count": 2,
+        "largest_invalid_passing_float_repr": "0.006196397759436969"
+      },
+      "d7": {
+        "baseline_repr": "0.0026555990397587",
+        "true_signed_error_ulps": "-2.488094732151",
+        "nextafter_up_repr": "0.0026555990397587005",
+        "nextafter_up_le_true": true,
+        "nextafter_up_passes_gate": true,
+        "invalid_floats_passing_count": 2,
+        "largest_invalid_passing_float_repr": "0.002655599039758701"
+      }
+    }
+  },
+  "tolerance_audit": {
+    "tolerance_1e-12_absolute": true,
+    "gate1_validity_Kbar_m": {
+      "2": {
+        "float_repr": "1.9999999999995",
+        "signed_gap_from_m": "-5.000444502912E-13",
+        "passes_gate_tolerance": true,
+        "violates_exact_bound": true
+      },
+      "3": {
+        "float_repr": "2.9999999999995",
+        "signed_gap_from_m": "-5.000444502912E-13",
+        "passes_gate_tolerance": true,
+        "violates_exact_bound": true
+      },
+      "4": {
+        "float_repr": "3.9999999999995",
+        "signed_gap_from_m": "-5.000444502912E-13",
+        "passes_gate_tolerance": true,
+        "violates_exact_bound": true
+      }
+    },
+    "gate2_C5": {
+      "tolerance": "1e-12",
+      "gate_lower_threshold_float_repr": "2.2360679774987897",
+      "gate_lower_threshold_float_exact_decimal": "2.2360679774987897161508954013697803020477294921875",
+      "true_sqrt5": "2.236067977499789696409173668731276235440618359611525724270897",
+      "invalid_window_width_true_minus_threshold": "9.999802582783E-13",
+      "invalid_window_relative_width": "4.472047667336E-13",
+      "witness_repr": "2.2360679774992898",
+      "witness_below_true_sqrt5_by": "4.999358079871E-13",
+      "witness_passes_threshold": true,
+      "witness_violates_exact_sqrt5_lower_bound": true
+    },
+    "gate1_submultiplicative": {
+      "tolerance": "1e-12 absolute",
+      "witness": {
+        "C5": 2.3,
+        "C5_sq_nextafter_up": "5.29",
+        "exact_excess_over_product": "8.526512829121E-16",
+        "gate_float_excess": "8.881784197001E-16",
+        "passes_slack": true
+      },
+      "all_three_products_share_tolerance": [
+        "C5_sq <= C5*C5",
+        "C7_sq <= C7*C7",
+        "C7_x_Cbar7 <= C7*Cbar7"
+      ]
+    },
+    "complement_duality": {
+      "tolerance": "1e-9 absolute",
+      "witness_C7": 3.3,
+      "witness_Cbar7": "2.1212121210606063",
+      "exact_product_deficit_below_7": "4.999995744037E-10",
+      "float_product": "6.999999999500001",
+      "gate_check_passes": true
+    },
+    "strict_gate3_C7": {
+      "gate_threshold_repr": "3.317667207394096",
+      "gate_threshold_minus_true_ulp": "0.958806810916",
+      "gate_threshold_direction": "above_true",
+      "largest_passing_float_repr": "3.3176672073940954",
+      "largest_passing_float_minus_true_ulp": "-0.041193189084",
+      "largest_passing_float_direction": "below_true",
+      "every_float_passing_x_lt_gate_is_below_true": true,
+      "no_float_in_invalid_interval_true_to_gate_threshold": true,
+      "nextafter_down_satisfies_gate_strict_lt": true,
+      "nextafter_down_is_ge_true_vartheta": false,
+      "nextafter_down_is_below_true_vartheta": true,
+      "sub_ulp_rounding_window_above_true_ulp": "0.458806810916",
+      "conclusion": "gate threshold is +0.9588 ULP above true vartheta, but the adjacent lower float is -0.0412 ULP below true; the strict float check has no misclassified binary64 input"
+    },
+    "strict_gate3_Cbar7": {
+      "gate_threshold_repr": "2.109916264174742",
+      "gate_threshold_minus_true_ulp": "-0.397205385098",
+      "gate_threshold_direction": "below_true",
+      "smallest_passing_float_repr": "2.1099162641747427",
+      "smallest_passing_float_minus_true_ulp": "0.602794614902",
+      "smallest_passing_float_direction": "above_true",
+      "every_float_passing_x_gt_gate_is_above_true": true,
+      "no_float_in_invalid_interval_gate_threshold_to_true": true,
+      "threshold_equals_nearest_float_to_true": true,
+      "direct_1_plus_sec_float_equals_nextafter_up": true,
+      "sub_ulp_rounding_window_of_valid_values_rejected_ulp": "0.102794614902",
+      "conclusion": "gate threshold is -0.3972 ULP below true 1+sec(pi/7); the next float up is +0.6028 ULP above true, so the strict float check has no misclassified binary64 input"
+    },
+    "species1_strict_baseline": {
+      "tolerance": "0 (strict)",
+      "all_float_baselines_below_exact": true,
+      "invalid_float_passing_counts": {
+        "d4": 0,
+        "d5": 2,
+        "d6": 2,
+        "d7": 2
+      },
+      "gated_d5_d6_d7_false_positive_windows_nonempty": true
+    },
+    "conclusion": "Every tolerance-guarded inequality admits mathematically invalid binary64 values. The two strict gate-3 thresholds happen to classify every binary64 input correctly; the strict Species-1 baseline check does not, because its float baselines round down by 2.07-2.49 ULP at d=5,6,7 and admit invalid floats above the baseline."
+  },
+  "gate_numeric_inventory": [
+    {
+      "id": "gate1.validity.Kbar_m",
+      "verifier_lines": "221-229",
+      "comparison": "v[Kbar_m] >= m - 1e-12",
+      "m_values": [
+        2,
+        3,
+        4
+      ],
+      "tolerance": "1e-12 absolute",
+      "integer_thresholds_exact": true,
+      "invalid_value_can_pass": true
+    },
+    {
+      "id": "gate1.submultiplicative",
+      "verifier_lines": "230-243",
+      "comparison": "lhs <= rhs + 1e-12",
+      "lhs_keys": [
+        "C5_sq",
+        "C7_sq",
+        "C7_x_Cbar7"
+      ],
+      "tolerance": "1e-12 absolute",
+      "invalid_value_can_pass": true
+    },
+    {
+      "id": "gate2.C5",
+      "verifier_lines": "244-250",
+      "comparison": "C5 >= SQRT5 - 1e-12",
+      "constant": "SQRT5 = math.sqrt(5.0)",
+      "tolerance": "1e-12 absolute",
+      "invalid_value_can_pass": true
+    },
+    {
+      "id": "gate3.C7_below_vartheta",
+      "verifier_lines": "251-257",
+      "comparison": "C7 < VARTHETA_C7",
+      "tolerance": "0 (strict)",
+      "invalid_float_can_pass": false
+    },
+    {
+      "id": "gate3.Cbar7_above_vartheta",
+      "verifier_lines": "258-264",
+      "comparison": "Cbar7 > VARTHETA_C7_COMP",
+      "tolerance": "0 (strict)",
+      "invalid_float_can_pass": false
+    },
+    {
+      "id": "complement_duality.C7_Cbar7",
+      "verifier_lines": "265-272",
+      "comparison": "C7*Cbar7 >= 7.0 - 1e-9",
+      "threshold": "7.0 (exact in binary64)",
+      "tolerance": "1e-9 absolute (relative 1.43e-10)",
+      "invalid_value_can_pass": true
+    },
+    {
+      "id": "species1.beats_local_decay.d5_d6_d7",
+      "verifier_lines": "325-334",
+      "comparison": "value > (3.0/7.0)**d",
+      "tolerance": "0 (strict)",
+      "invalid_float_can_pass": true,
+      "reason": "float baseline rounds below exact (3/7)^d"
+    },
+    {
+      "id": "advisory.d4_above_local_decay",
+      "verifier_lines": "335-344",
+      "comparison": "if got[4] <= baseline4 append passed=True advisory",
+      "effect": "never fails the gate; d=4 is not gated"
+    },
+    {
+      "id": "runtime.within_60_seconds",
+      "verifier_lines": "399-405",
+      "comparison": "runtime_seconds <= 60.0",
+      "note": "wall-clock threshold, not a mathematical constant"
+    },
+    {
+      "id": "species1.dims",
+      "verifier_lines": "35",
+      "values": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "gated_beats": [
+        5,
+        6,
+        7
+      ]
+    }
+  ],
+  "gate_blackbox": {
+    "probe_method": "subprocess python3 -B -W error checks/verify_candidate.py --manifest <tmp>/manifest.json --json-out <tmp>/gate_result.json",
+    "tempdir_only": true,
+    "total_cases": 15,
+    "cases": [
+      {
+        "name": "s2_control_valid",
+        "species": "species2",
+        "note": "All Species-2 values are comfortably valid.",
+        "submitted_values": {
+          "Kbar_2": 2.0,
+          "Kbar_3": 3.0,
+          "Kbar_4": 4.0,
+          "C5": 2.23606797749979,
+          "C7": 3.29,
+          "Cbar7": 2.2,
+          "C5_sq": 5.000000000000001,
+          "C7_sq": 10.8241,
+          "C7_x_Cbar7": 7.238
+        },
+        "expected_passed": true,
+        "gate_passed": true,
+        "gate_exit_code": 0,
+        "evaluator_exit_code": 0,
+        "failed_checks": [],
+        "checks_id_passed": [
+          {
+            "id": "metadata.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "metadata.claim",
+            "passed": true
+          },
+          {
+            "id": "metadata.definitions",
+            "passed": true
+          },
+          {
+            "id": "metadata.source",
+            "passed": true
+          },
+          {
+            "id": "metadata.closest_buckets",
+            "passed": true
+          },
+          {
+            "id": "metadata.why_not_closed",
+            "passed": true
+          },
+          {
+            "id": "metadata.prior_art_queries",
+            "passed": true
+          },
+          {
+            "id": "metadata.species",
+            "passed": true
+          },
+          {
+            "id": "metadata.script",
+            "passed": true
+          },
+          {
+            "id": "runtime.exited_zero",
+            "passed": true
+          },
+          {
+            "id": "runtime.within_60_seconds",
+            "passed": true
+          },
+          {
+            "id": "output.json",
+            "passed": true
+          },
+          {
+            "id": "output.species",
+            "passed": true
+          },
+          {
+            "id": "output.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "output.values_present",
+            "passed": true
+          },
+          {
+            "id": "output.values_finite",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_2",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_3",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_4",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C5_sq",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C7_sq",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C7_x_Cbar7",
+            "passed": true
+          },
+          {
+            "id": "gate2.C5",
+            "passed": true
+          },
+          {
+            "id": "gate3.C7_below_vartheta",
+            "passed": true
+          },
+          {
+            "id": "gate3.Cbar7_above_vartheta",
+            "passed": true
+          },
+          {
+            "id": "complement_duality.C7_Cbar7",
+            "passed": true
+          }
+        ],
+        "numeric_checks_observed": {
+          "gate1.validity.Kbar_2": 2.0,
+          "gate1.validity.Kbar_3": 3.0,
+          "gate1.validity.Kbar_4": 4.0,
+          "gate1.submultiplicative.C5_sq": {
+            "excess": 0.0,
+            "lhs": 5.000000000000001,
+            "rhs": 5.000000000000001
+          },
+          "gate1.submultiplicative.C7_sq": {
+            "excess": 0.0,
+            "lhs": 10.8241,
+            "rhs": 10.8241
+          },
+          "gate1.submultiplicative.C7_x_Cbar7": {
+            "excess": 0.0,
+            "lhs": 7.238,
+            "rhs": 7.238
+          },
+          "gate2.C5": 2.23606797749979,
+          "gate3.C7_below_vartheta": {
+            "margin": 0.027667207394095783,
+            "value": 3.29,
+            "vartheta": 3.317667207394096
+          },
+          "gate3.Cbar7_above_vartheta": {
+            "margin": 0.09008373582525797,
+            "threshold": 2.109916264174742,
+            "value": 2.2
+          },
+          "complement_duality.C7_Cbar7": {
+            "deficit": -0.23800000000000043,
+            "product": 7.238
+          }
+        }
+      },
+      {
+        "name": "s2_C7_eq_gate_float_threshold",
+        "species": "species2",
+        "note": "C7 equals the gate's VARTHETA_C7 float; strict < fails.",
+        "submitted_values": {
+          "Kbar_2": 2.0,
+          "Kbar_3": 3.0,
+          "Kbar_4": 4.0,
+          "C5": 2.23606797749979,
+          "C7": 3.317667207394096,
+          "Cbar7": 2.2,
+          "C5_sq": 5.000000000000001,
+          "C7_sq": 11.006915699018139,
+          "C7_x_Cbar7": 7.2988678562670115
+        },
+        "expected_passed": false,
+        "gate_passed": false,
+        "gate_exit_code": 2,
+        "evaluator_exit_code": 0,
+        "failed_checks": [
+          "gate3.C7_below_vartheta"
+        ],
+        "checks_id_passed": [
+          {
+            "id": "metadata.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "metadata.claim",
+            "passed": true
+          },
+          {
+            "id": "metadata.definitions",
+            "passed": true
+          },
+          {
+            "id": "metadata.source",
+            "passed": true
+          },
+          {
+            "id": "metadata.closest_buckets",
+            "passed": true
+          },
+          {
+            "id": "metadata.why_not_closed",
+            "passed": true
+          },
+          {
+            "id": "metadata.prior_art_queries",
+            "passed": true
+          },
+          {
+            "id": "metadata.species",
+            "passed": true
+          },
+          {
+            "id": "metadata.script",
+            "passed": true
+          },
+          {
+            "id": "runtime.exited_zero",
+            "passed": true
+          },
+          {
+            "id": "runtime.within_60_seconds",
+            "passed": true
+          },
+          {
+            "id": "output.json",
+            "passed": true
+          },
+          {
+            "id": "output.species",
+            "passed": true
+          },
+          {
+            "id": "output.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "output.values_present",
+            "passed": true
+          },
+          {
+            "id": "output.values_finite",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_2",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_3",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_4",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C5_sq",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C7_sq",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C7_x_Cbar7",
+            "passed": true
+          },
+          {
+            "id": "gate2.C5",
+            "passed": true
+          },
+          {
+            "id": "gate3.C7_below_vartheta",
+            "passed": false
+          },
+          {
+            "id": "gate3.Cbar7_above_vartheta",
+            "passed": true
+          },
+          {
+            "id": "complement_duality.C7_Cbar7",
+            "passed": true
+          }
+        ],
+        "numeric_checks_observed": {
+          "gate1.validity.Kbar_2": 2.0,
+          "gate1.validity.Kbar_3": 3.0,
+          "gate1.validity.Kbar_4": 4.0,
+          "gate1.submultiplicative.C5_sq": {
+            "excess": 0.0,
+            "lhs": 5.000000000000001,
+            "rhs": 5.000000000000001
+          },
+          "gate1.submultiplicative.C7_sq": {
+            "excess": 0.0,
+            "lhs": 11.006915699018139,
+            "rhs": 11.006915699018139
+          },
+          "gate1.submultiplicative.C7_x_Cbar7": {
+            "excess": 0.0,
+            "lhs": 7.2988678562670115,
+            "rhs": 7.2988678562670115
+          },
+          "gate2.C5": 2.23606797749979,
+          "gate3.C7_below_vartheta": {
+            "margin": 0.0,
+            "value": 3.317667207394096,
+            "vartheta": 3.317667207394096
+          },
+          "gate3.Cbar7_above_vartheta": {
+            "margin": 0.09008373582525797,
+            "threshold": 2.109916264174742,
+            "value": 2.2
+          },
+          "complement_duality.C7_Cbar7": {
+            "deficit": -0.2988678562670115,
+            "product": 7.2988678562670115
+          }
+        }
+      },
+      {
+        "name": "s2_C7_nextafter_down_passes",
+        "species": "species2",
+        "note": "C7 = nextafter(VARTHETA_C7,-inf) = 3.3176672073940954; passes gate strictly and is truly below vartheta.",
+        "submitted_values": {
+          "Kbar_2": 2.0,
+          "Kbar_3": 3.0,
+          "Kbar_4": 4.0,
+          "C5": 2.23606797749979,
+          "C7": 3.3176672073940954,
+          "Cbar7": 2.2,
+          "C5_sq": 5.000000000000001,
+          "C7_sq": 11.006915699018135,
+          "C7_x_Cbar7": 7.298867856267011
+        },
+        "expected_passed": true,
+        "gate_passed": true,
+        "gate_exit_code": 0,
+        "evaluator_exit_code": 0,
+        "failed_checks": [],
+        "checks_id_passed": [
+          {
+            "id": "metadata.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "metadata.claim",
+            "passed": true
+          },
+          {
+            "id": "metadata.definitions",
+            "passed": true
+          },
+          {
+            "id": "metadata.source",
+            "passed": true
+          },
+          {
+            "id": "metadata.closest_buckets",
+            "passed": true
+          },
+          {
+            "id": "metadata.why_not_closed",
+            "passed": true
+          },
+          {
+            "id": "metadata.prior_art_queries",
+            "passed": true
+          },
+          {
+            "id": "metadata.species",
+            "passed": true
+          },
+          {
+            "id": "metadata.script",
+            "passed": true
+          },
+          {
+            "id": "runtime.exited_zero",
+            "passed": true
+          },
+          {
+            "id": "runtime.within_60_seconds",
+            "passed": true
+          },
+          {
+            "id": "output.json",
+            "passed": true
+          },
+          {
+            "id": "output.species",
+            "passed": true
+          },
+          {
+            "id": "output.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "output.values_present",
+            "passed": true
+          },
+          {
+            "id": "output.values_finite",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_2",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_3",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_4",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C5_sq",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C7_sq",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C7_x_Cbar7",
+            "passed": true
+          },
+          {
+            "id": "gate2.C5",
+            "passed": true
+          },
+          {
+            "id": "gate3.C7_below_vartheta",
+            "passed": true
+          },
+          {
+            "id": "gate3.Cbar7_above_vartheta",
+            "passed": true
+          },
+          {
+            "id": "complement_duality.C7_Cbar7",
+            "passed": true
+          }
+        ],
+        "numeric_checks_observed": {
+          "gate1.validity.Kbar_2": 2.0,
+          "gate1.validity.Kbar_3": 3.0,
+          "gate1.validity.Kbar_4": 4.0,
+          "gate1.submultiplicative.C5_sq": {
+            "excess": 0.0,
+            "lhs": 5.000000000000001,
+            "rhs": 5.000000000000001
+          },
+          "gate1.submultiplicative.C7_sq": {
+            "excess": 0.0,
+            "lhs": 11.006915699018135,
+            "rhs": 11.006915699018135
+          },
+          "gate1.submultiplicative.C7_x_Cbar7": {
+            "excess": 0.0,
+            "lhs": 7.298867856267011,
+            "rhs": 7.298867856267011
+          },
+          "gate2.C5": 2.23606797749979,
+          "gate3.C7_below_vartheta": {
+            "margin": 4.440892098500626e-16,
+            "value": 3.3176672073940954,
+            "vartheta": 3.317667207394096
+          },
+          "gate3.Cbar7_above_vartheta": {
+            "margin": 0.09008373582525797,
+            "threshold": 2.109916264174742,
+            "value": 2.2
+          },
+          "complement_duality.C7_Cbar7": {
+            "deficit": -0.2988678562670106,
+            "product": 7.298867856267011
+          }
+        }
+      },
+      {
+        "name": "s2_Cbar7_eq_gate_float_threshold",
+        "species": "species2",
+        "note": "Cbar7 equals the gate's VARTHETA_C7_COMP float; strict > fails.",
+        "submitted_values": {
+          "Kbar_2": 2.0,
+          "Kbar_3": 3.0,
+          "Kbar_4": 4.0,
+          "C5": 2.23606797749979,
+          "C7": 3.3176672073940954,
+          "Cbar7": 2.109916264174742,
+          "C5_sq": 5.000000000000001,
+          "C7_sq": 11.006915699018135,
+          "C7_x_Cbar7": 6.999999999999999
+        },
+        "expected_passed": false,
+        "gate_passed": false,
+        "gate_exit_code": 2,
+        "evaluator_exit_code": 0,
+        "failed_checks": [
+          "gate3.Cbar7_above_vartheta"
+        ],
+        "checks_id_passed": [
+          {
+            "id": "metadata.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "metadata.claim",
+            "passed": true
+          },
+          {
+            "id": "metadata.definitions",
+            "passed": true
+          },
+          {
+            "id": "metadata.source",
+            "passed": true
+          },
+          {
+            "id": "metadata.closest_buckets",
+            "passed": true
+          },
+          {
+            "id": "metadata.why_not_closed",
+            "passed": true
+          },
+          {
+            "id": "metadata.prior_art_queries",
+            "passed": true
+          },
+          {
+            "id": "metadata.species",
+            "passed": true
+          },
+          {
+            "id": "metadata.script",
+            "passed": true
+          },
+          {
+            "id": "runtime.exited_zero",
+            "passed": true
+          },
+          {
+            "id": "runtime.within_60_seconds",
+            "passed": true
+          },
+          {
+            "id": "output.json",
+            "passed": true
+          },
+          {
+            "id": "output.species",
+            "passed": true
+          },
+          {
+            "id": "output.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "output.values_present",
+            "passed": true
+          },
+          {
+            "id": "output.values_finite",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_2",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_3",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_4",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C5_sq",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C7_sq",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C7_x_Cbar7",
+            "passed": true
+          },
+          {
+            "id": "gate2.C5",
+            "passed": true
+          },
+          {
+            "id": "gate3.C7_below_vartheta",
+            "passed": true
+          },
+          {
+            "id": "gate3.Cbar7_above_vartheta",
+            "passed": false
+          },
+          {
+            "id": "complement_duality.C7_Cbar7",
+            "passed": true
+          }
+        ],
+        "numeric_checks_observed": {
+          "gate1.validity.Kbar_2": 2.0,
+          "gate1.validity.Kbar_3": 3.0,
+          "gate1.validity.Kbar_4": 4.0,
+          "gate1.submultiplicative.C5_sq": {
+            "excess": 0.0,
+            "lhs": 5.000000000000001,
+            "rhs": 5.000000000000001
+          },
+          "gate1.submultiplicative.C7_sq": {
+            "excess": 0.0,
+            "lhs": 11.006915699018135,
+            "rhs": 11.006915699018135
+          },
+          "gate1.submultiplicative.C7_x_Cbar7": {
+            "excess": 0.0,
+            "lhs": 6.999999999999999,
+            "rhs": 6.999999999999999
+          },
+          "gate2.C5": 2.23606797749979,
+          "gate3.C7_below_vartheta": {
+            "margin": 4.440892098500626e-16,
+            "value": 3.3176672073940954,
+            "vartheta": 3.317667207394096
+          },
+          "gate3.Cbar7_above_vartheta": {
+            "margin": 0.0,
+            "threshold": 2.109916264174742,
+            "value": 2.109916264174742
+          },
+          "complement_duality.C7_Cbar7": {
+            "deficit": 8.881784197001252e-16,
+            "product": 6.999999999999999
+          }
+        }
+      },
+      {
+        "name": "s2_Cbar7_nextafter_up_passes",
+        "species": "species2",
+        "note": "Cbar7 = nextafter(VARTHETA_C7_COMP,+inf) = 2.1099162641747427; passes gate strictly and is above true 1+sec(pi/7).",
+        "submitted_values": {
+          "Kbar_2": 2.0,
+          "Kbar_3": 3.0,
+          "Kbar_4": 4.0,
+          "C5": 2.23606797749979,
+          "C7": 3.3176672073940954,
+          "Cbar7": 2.1099162641747427,
+          "C5_sq": 5.000000000000001,
+          "C7_sq": 11.006915699018135,
+          "C7_x_Cbar7": 7.000000000000001
+        },
+        "expected_passed": true,
+        "gate_passed": true,
+        "gate_exit_code": 0,
+        "evaluator_exit_code": 0,
+        "failed_checks": [],
+        "checks_id_passed": [
+          {
+            "id": "metadata.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "metadata.claim",
+            "passed": true
+          },
+          {
+            "id": "metadata.definitions",
+            "passed": true
+          },
+          {
+            "id": "metadata.source",
+            "passed": true
+          },
+          {
+            "id": "metadata.closest_buckets",
+            "passed": true
+          },
+          {
+            "id": "metadata.why_not_closed",
+            "passed": true
+          },
+          {
+            "id": "metadata.prior_art_queries",
+            "passed": true
+          },
+          {
+            "id": "metadata.species",
+            "passed": true
+          },
+          {
+            "id": "metadata.script",
+            "passed": true
+          },
+          {
+            "id": "runtime.exited_zero",
+            "passed": true
+          },
+          {
+            "id": "runtime.within_60_seconds",
+            "passed": true
+          },
+          {
+            "id": "output.json",
+            "passed": true
+          },
+          {
+            "id": "output.species",
+            "passed": true
+          },
+          {
+            "id": "output.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "output.values_present",
+            "passed": true
+          },
+          {
+            "id": "output.values_finite",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_2",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_3",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_4",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C5_sq",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C7_sq",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C7_x_Cbar7",
+            "passed": true
+          },
+          {
+            "id": "gate2.C5",
+            "passed": true
+          },
+          {
+            "id": "gate3.C7_below_vartheta",
+            "passed": true
+          },
+          {
+            "id": "gate3.Cbar7_above_vartheta",
+            "passed": true
+          },
+          {
+            "id": "complement_duality.C7_Cbar7",
+            "passed": true
+          }
+        ],
+        "numeric_checks_observed": {
+          "gate1.validity.Kbar_2": 2.0,
+          "gate1.validity.Kbar_3": 3.0,
+          "gate1.validity.Kbar_4": 4.0,
+          "gate1.submultiplicative.C5_sq": {
+            "excess": 0.0,
+            "lhs": 5.000000000000001,
+            "rhs": 5.000000000000001
+          },
+          "gate1.submultiplicative.C7_sq": {
+            "excess": 0.0,
+            "lhs": 11.006915699018135,
+            "rhs": 11.006915699018135
+          },
+          "gate1.submultiplicative.C7_x_Cbar7": {
+            "excess": 0.0,
+            "lhs": 7.000000000000001,
+            "rhs": 7.000000000000001
+          },
+          "gate2.C5": 2.23606797749979,
+          "gate3.C7_below_vartheta": {
+            "margin": 4.440892098500626e-16,
+            "value": 3.3176672073940954,
+            "vartheta": 3.317667207394096
+          },
+          "gate3.Cbar7_above_vartheta": {
+            "margin": 4.440892098500626e-16,
+            "threshold": 2.109916264174742,
+            "value": 2.1099162641747427
+          },
+          "complement_duality.C7_Cbar7": {
+            "deficit": -8.881784197001252e-16,
+            "product": 7.000000000000001
+          }
+        }
+      },
+      {
+        "name": "s2_tol_kbar_invalid_values_pass",
+        "species": "species2",
+        "note": "Kbar_m = m - 5e-13 violates phi(Kbar_m) >= m for m=2,3,4 but passes the +-1e-12 validity tolerance.",
+        "submitted_values": {
+          "Kbar_2": 1.9999999999995,
+          "Kbar_3": 2.9999999999995,
+          "Kbar_4": 3.9999999999995,
+          "C5": 2.23606797749979,
+          "C7": 3.29,
+          "Cbar7": 2.2,
+          "C5_sq": 5.000000000000001,
+          "C7_sq": 10.8241,
+          "C7_x_Cbar7": 7.238
+        },
+        "expected_passed": true,
+        "gate_passed": true,
+        "gate_exit_code": 0,
+        "evaluator_exit_code": 0,
+        "failed_checks": [],
+        "checks_id_passed": [
+          {
+            "id": "metadata.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "metadata.claim",
+            "passed": true
+          },
+          {
+            "id": "metadata.definitions",
+            "passed": true
+          },
+          {
+            "id": "metadata.source",
+            "passed": true
+          },
+          {
+            "id": "metadata.closest_buckets",
+            "passed": true
+          },
+          {
+            "id": "metadata.why_not_closed",
+            "passed": true
+          },
+          {
+            "id": "metadata.prior_art_queries",
+            "passed": true
+          },
+          {
+            "id": "metadata.species",
+            "passed": true
+          },
+          {
+            "id": "metadata.script",
+            "passed": true
+          },
+          {
+            "id": "runtime.exited_zero",
+            "passed": true
+          },
+          {
+            "id": "runtime.within_60_seconds",
+            "passed": true
+          },
+          {
+            "id": "output.json",
+            "passed": true
+          },
+          {
+            "id": "output.species",
+            "passed": true
+          },
+          {
+            "id": "output.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "output.values_present",
+            "passed": true
+          },
+          {
+            "id": "output.values_finite",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_2",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_3",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_4",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C5_sq",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C7_sq",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C7_x_Cbar7",
+            "passed": true
+          },
+          {
+            "id": "gate2.C5",
+            "passed": true
+          },
+          {
+            "id": "gate3.C7_below_vartheta",
+            "passed": true
+          },
+          {
+            "id": "gate3.Cbar7_above_vartheta",
+            "passed": true
+          },
+          {
+            "id": "complement_duality.C7_Cbar7",
+            "passed": true
+          }
+        ],
+        "numeric_checks_observed": {
+          "gate1.validity.Kbar_2": 1.9999999999995,
+          "gate1.validity.Kbar_3": 2.9999999999995,
+          "gate1.validity.Kbar_4": 3.9999999999995,
+          "gate1.submultiplicative.C5_sq": {
+            "excess": 0.0,
+            "lhs": 5.000000000000001,
+            "rhs": 5.000000000000001
+          },
+          "gate1.submultiplicative.C7_sq": {
+            "excess": 0.0,
+            "lhs": 10.8241,
+            "rhs": 10.8241
+          },
+          "gate1.submultiplicative.C7_x_Cbar7": {
+            "excess": 0.0,
+            "lhs": 7.238,
+            "rhs": 7.238
+          },
+          "gate2.C5": 2.23606797749979,
+          "gate3.C7_below_vartheta": {
+            "margin": 0.027667207394095783,
+            "value": 3.29,
+            "vartheta": 3.317667207394096
+          },
+          "gate3.Cbar7_above_vartheta": {
+            "margin": 0.09008373582525797,
+            "threshold": 2.109916264174742,
+            "value": 2.2
+          },
+          "complement_duality.C7_Cbar7": {
+            "deficit": -0.23800000000000043,
+            "product": 7.238
+          }
+        }
+      },
+      {
+        "name": "s2_tol_C5_below_sqrt5_passes",
+        "species": "species2",
+        "note": "C5 = sqrt(5) - 5e-13 < sqrt(5) (invalid) but passes C5 >= SQRT5 - 1e-12.",
+        "submitted_values": {
+          "Kbar_2": 2.0,
+          "Kbar_3": 3.0,
+          "Kbar_4": 4.0,
+          "C5": 2.2360679774992898,
+          "C7": 3.29,
+          "Cbar7": 2.2,
+          "C5_sq": 4.9999999999977645,
+          "C7_sq": 10.8241,
+          "C7_x_Cbar7": 7.238
+        },
+        "expected_passed": true,
+        "gate_passed": true,
+        "gate_exit_code": 0,
+        "evaluator_exit_code": 0,
+        "failed_checks": [],
+        "checks_id_passed": [
+          {
+            "id": "metadata.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "metadata.claim",
+            "passed": true
+          },
+          {
+            "id": "metadata.definitions",
+            "passed": true
+          },
+          {
+            "id": "metadata.source",
+            "passed": true
+          },
+          {
+            "id": "metadata.closest_buckets",
+            "passed": true
+          },
+          {
+            "id": "metadata.why_not_closed",
+            "passed": true
+          },
+          {
+            "id": "metadata.prior_art_queries",
+            "passed": true
+          },
+          {
+            "id": "metadata.species",
+            "passed": true
+          },
+          {
+            "id": "metadata.script",
+            "passed": true
+          },
+          {
+            "id": "runtime.exited_zero",
+            "passed": true
+          },
+          {
+            "id": "runtime.within_60_seconds",
+            "passed": true
+          },
+          {
+            "id": "output.json",
+            "passed": true
+          },
+          {
+            "id": "output.species",
+            "passed": true
+          },
+          {
+            "id": "output.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "output.values_present",
+            "passed": true
+          },
+          {
+            "id": "output.values_finite",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_2",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_3",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_4",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C5_sq",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C7_sq",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C7_x_Cbar7",
+            "passed": true
+          },
+          {
+            "id": "gate2.C5",
+            "passed": true
+          },
+          {
+            "id": "gate3.C7_below_vartheta",
+            "passed": true
+          },
+          {
+            "id": "gate3.Cbar7_above_vartheta",
+            "passed": true
+          },
+          {
+            "id": "complement_duality.C7_Cbar7",
+            "passed": true
+          }
+        ],
+        "numeric_checks_observed": {
+          "gate1.validity.Kbar_2": 2.0,
+          "gate1.validity.Kbar_3": 3.0,
+          "gate1.validity.Kbar_4": 4.0,
+          "gate1.submultiplicative.C5_sq": {
+            "excess": 0.0,
+            "lhs": 4.9999999999977645,
+            "rhs": 4.9999999999977645
+          },
+          "gate1.submultiplicative.C7_sq": {
+            "excess": 0.0,
+            "lhs": 10.8241,
+            "rhs": 10.8241
+          },
+          "gate1.submultiplicative.C7_x_Cbar7": {
+            "excess": 0.0,
+            "lhs": 7.238,
+            "rhs": 7.238
+          },
+          "gate2.C5": 2.2360679774992898,
+          "gate3.C7_below_vartheta": {
+            "margin": 0.027667207394095783,
+            "value": 3.29,
+            "vartheta": 3.317667207394096
+          },
+          "gate3.Cbar7_above_vartheta": {
+            "margin": 0.09008373582525797,
+            "threshold": 2.109916264174742,
+            "value": 2.2
+          },
+          "complement_duality.C7_Cbar7": {
+            "deficit": -0.23800000000000043,
+            "product": 7.238
+          }
+        }
+      },
+      {
+        "name": "s2_tol_submultiplicative_excess_passes",
+        "species": "species2",
+        "note": "C5_sq is one ULP above the exact product 2.3*2.3, hence violates submultiplicativity, but passes the +1e-12 slack.",
+        "submitted_values": {
+          "Kbar_2": 2.0,
+          "Kbar_3": 3.0,
+          "Kbar_4": 4.0,
+          "C5": 2.3,
+          "C7": 3.29,
+          "Cbar7": 2.2,
+          "C5_sq": 5.29,
+          "C7_sq": 10.8241,
+          "C7_x_Cbar7": 7.238
+        },
+        "expected_passed": true,
+        "gate_passed": true,
+        "gate_exit_code": 0,
+        "evaluator_exit_code": 0,
+        "failed_checks": [],
+        "checks_id_passed": [
+          {
+            "id": "metadata.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "metadata.claim",
+            "passed": true
+          },
+          {
+            "id": "metadata.definitions",
+            "passed": true
+          },
+          {
+            "id": "metadata.source",
+            "passed": true
+          },
+          {
+            "id": "metadata.closest_buckets",
+            "passed": true
+          },
+          {
+            "id": "metadata.why_not_closed",
+            "passed": true
+          },
+          {
+            "id": "metadata.prior_art_queries",
+            "passed": true
+          },
+          {
+            "id": "metadata.species",
+            "passed": true
+          },
+          {
+            "id": "metadata.script",
+            "passed": true
+          },
+          {
+            "id": "runtime.exited_zero",
+            "passed": true
+          },
+          {
+            "id": "runtime.within_60_seconds",
+            "passed": true
+          },
+          {
+            "id": "output.json",
+            "passed": true
+          },
+          {
+            "id": "output.species",
+            "passed": true
+          },
+          {
+            "id": "output.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "output.values_present",
+            "passed": true
+          },
+          {
+            "id": "output.values_finite",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_2",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_3",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_4",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C5_sq",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C7_sq",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C7_x_Cbar7",
+            "passed": true
+          },
+          {
+            "id": "gate2.C5",
+            "passed": true
+          },
+          {
+            "id": "gate3.C7_below_vartheta",
+            "passed": true
+          },
+          {
+            "id": "gate3.Cbar7_above_vartheta",
+            "passed": true
+          },
+          {
+            "id": "complement_duality.C7_Cbar7",
+            "passed": true
+          }
+        ],
+        "numeric_checks_observed": {
+          "gate1.validity.Kbar_2": 2.0,
+          "gate1.validity.Kbar_3": 3.0,
+          "gate1.validity.Kbar_4": 4.0,
+          "gate1.submultiplicative.C5_sq": {
+            "excess": 8.881784197001252e-16,
+            "lhs": 5.29,
+            "rhs": 5.289999999999999
+          },
+          "gate1.submultiplicative.C7_sq": {
+            "excess": 0.0,
+            "lhs": 10.8241,
+            "rhs": 10.8241
+          },
+          "gate1.submultiplicative.C7_x_Cbar7": {
+            "excess": 0.0,
+            "lhs": 7.238,
+            "rhs": 7.238
+          },
+          "gate2.C5": 2.3,
+          "gate3.C7_below_vartheta": {
+            "margin": 0.027667207394095783,
+            "value": 3.29,
+            "vartheta": 3.317667207394096
+          },
+          "gate3.Cbar7_above_vartheta": {
+            "margin": 0.09008373582525797,
+            "threshold": 2.109916264174742,
+            "value": 2.2
+          },
+          "complement_duality.C7_Cbar7": {
+            "deficit": -0.23800000000000043,
+            "product": 7.238
+          }
+        }
+      },
+      {
+        "name": "s2_tol_complement_duality_below_7_passes",
+        "species": "species2",
+        "note": "Exact C7*Cbar7 = 7 - 5e-10 < 7 (invalid) but passes prod >= 7.0 - 1e-9.",
+        "submitted_values": {
+          "Kbar_2": 2.0,
+          "Kbar_3": 3.0,
+          "Kbar_4": 4.0,
+          "C5": 2.23606797749979,
+          "C7": 3.3,
+          "Cbar7": 2.1212121210606063,
+          "C5_sq": 5.000000000000001,
+          "C7_sq": 10.889999999999999,
+          "C7_x_Cbar7": 6.999999999500001
+        },
+        "expected_passed": true,
+        "gate_passed": true,
+        "gate_exit_code": 0,
+        "evaluator_exit_code": 0,
+        "failed_checks": [],
+        "checks_id_passed": [
+          {
+            "id": "metadata.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "metadata.claim",
+            "passed": true
+          },
+          {
+            "id": "metadata.definitions",
+            "passed": true
+          },
+          {
+            "id": "metadata.source",
+            "passed": true
+          },
+          {
+            "id": "metadata.closest_buckets",
+            "passed": true
+          },
+          {
+            "id": "metadata.why_not_closed",
+            "passed": true
+          },
+          {
+            "id": "metadata.prior_art_queries",
+            "passed": true
+          },
+          {
+            "id": "metadata.species",
+            "passed": true
+          },
+          {
+            "id": "metadata.script",
+            "passed": true
+          },
+          {
+            "id": "runtime.exited_zero",
+            "passed": true
+          },
+          {
+            "id": "runtime.within_60_seconds",
+            "passed": true
+          },
+          {
+            "id": "output.json",
+            "passed": true
+          },
+          {
+            "id": "output.species",
+            "passed": true
+          },
+          {
+            "id": "output.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "output.values_present",
+            "passed": true
+          },
+          {
+            "id": "output.values_finite",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_2",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_3",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_4",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C5_sq",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C7_sq",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C7_x_Cbar7",
+            "passed": true
+          },
+          {
+            "id": "gate2.C5",
+            "passed": true
+          },
+          {
+            "id": "gate3.C7_below_vartheta",
+            "passed": true
+          },
+          {
+            "id": "gate3.Cbar7_above_vartheta",
+            "passed": true
+          },
+          {
+            "id": "complement_duality.C7_Cbar7",
+            "passed": true
+          }
+        ],
+        "numeric_checks_observed": {
+          "gate1.validity.Kbar_2": 2.0,
+          "gate1.validity.Kbar_3": 3.0,
+          "gate1.validity.Kbar_4": 4.0,
+          "gate1.submultiplicative.C5_sq": {
+            "excess": 0.0,
+            "lhs": 5.000000000000001,
+            "rhs": 5.000000000000001
+          },
+          "gate1.submultiplicative.C7_sq": {
+            "excess": 0.0,
+            "lhs": 10.889999999999999,
+            "rhs": 10.889999999999999
+          },
+          "gate1.submultiplicative.C7_x_Cbar7": {
+            "excess": 0.0,
+            "lhs": 6.999999999500001,
+            "rhs": 6.999999999500001
+          },
+          "gate2.C5": 2.23606797749979,
+          "gate3.C7_below_vartheta": {
+            "margin": 0.017667207394095996,
+            "value": 3.3,
+            "vartheta": 3.317667207394096
+          },
+          "gate3.Cbar7_above_vartheta": {
+            "margin": 0.011295856885864097,
+            "threshold": 2.109916264174742,
+            "value": 2.1212121210606063
+          },
+          "complement_duality.C7_Cbar7": {
+            "deficit": 4.999991531917658e-10,
+            "product": 6.999999999500001
+          }
+        }
+      },
+      {
+        "name": "s2_combined_all_tolerance_flips",
+        "species": "species2",
+        "note": "Single candidate with every tolerance-guarded inequality violated at once; gate passes.",
+        "submitted_values": {
+          "Kbar_2": 1.9999999999995,
+          "Kbar_3": 2.9999999999995,
+          "Kbar_4": 3.9999999999995,
+          "C5": 2.2360679774992898,
+          "C7": 3.3,
+          "Cbar7": 2.1212121210606063,
+          "C5_sq": 4.999999999997765,
+          "C7_sq": 10.89,
+          "C7_x_Cbar7": 6.999999999500002
+        },
+        "expected_passed": true,
+        "gate_passed": true,
+        "gate_exit_code": 0,
+        "evaluator_exit_code": 0,
+        "failed_checks": [],
+        "checks_id_passed": [
+          {
+            "id": "metadata.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "metadata.claim",
+            "passed": true
+          },
+          {
+            "id": "metadata.definitions",
+            "passed": true
+          },
+          {
+            "id": "metadata.source",
+            "passed": true
+          },
+          {
+            "id": "metadata.closest_buckets",
+            "passed": true
+          },
+          {
+            "id": "metadata.why_not_closed",
+            "passed": true
+          },
+          {
+            "id": "metadata.prior_art_queries",
+            "passed": true
+          },
+          {
+            "id": "metadata.species",
+            "passed": true
+          },
+          {
+            "id": "metadata.script",
+            "passed": true
+          },
+          {
+            "id": "runtime.exited_zero",
+            "passed": true
+          },
+          {
+            "id": "runtime.within_60_seconds",
+            "passed": true
+          },
+          {
+            "id": "output.json",
+            "passed": true
+          },
+          {
+            "id": "output.species",
+            "passed": true
+          },
+          {
+            "id": "output.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "output.values_present",
+            "passed": true
+          },
+          {
+            "id": "output.values_finite",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_2",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_3",
+            "passed": true
+          },
+          {
+            "id": "gate1.validity.Kbar_4",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C5_sq",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C7_sq",
+            "passed": true
+          },
+          {
+            "id": "gate1.submultiplicative.C7_x_Cbar7",
+            "passed": true
+          },
+          {
+            "id": "gate2.C5",
+            "passed": true
+          },
+          {
+            "id": "gate3.C7_below_vartheta",
+            "passed": true
+          },
+          {
+            "id": "gate3.Cbar7_above_vartheta",
+            "passed": true
+          },
+          {
+            "id": "complement_duality.C7_Cbar7",
+            "passed": true
+          }
+        ],
+        "numeric_checks_observed": {
+          "gate1.validity.Kbar_2": 1.9999999999995,
+          "gate1.validity.Kbar_3": 2.9999999999995,
+          "gate1.validity.Kbar_4": 3.9999999999995,
+          "gate1.submultiplicative.C5_sq": {
+            "excess": 8.881784197001252e-16,
+            "lhs": 4.999999999997765,
+            "rhs": 4.9999999999977645
+          },
+          "gate1.submultiplicative.C7_sq": {
+            "excess": 1.7763568394002505e-15,
+            "lhs": 10.89,
+            "rhs": 10.889999999999999
+          },
+          "gate1.submultiplicative.C7_x_Cbar7": {
+            "excess": 8.881784197001252e-16,
+            "lhs": 6.999999999500002,
+            "rhs": 6.999999999500001
+          },
+          "gate2.C5": 2.2360679774992898,
+          "gate3.C7_below_vartheta": {
+            "margin": 0.017667207394095996,
+            "value": 3.3,
+            "vartheta": 3.317667207394096
+          },
+          "gate3.Cbar7_above_vartheta": {
+            "margin": 0.011295856885864097,
+            "threshold": 2.109916264174742,
+            "value": 2.1212121210606063
+          },
+          "complement_duality.C7_Cbar7": {
+            "deficit": 4.999991531917658e-10,
+            "product": 6.999999999500001
+          }
+        }
+      },
+      {
+        "name": "s1_control_valid",
+        "species": "species1",
+        "note": "All d=4..7 margins are 1% above exact (3/7)^d.",
+        "submitted_values": {
+          "d4": 0.034073302790503954,
+          "d5": 0.014602844053073124,
+          "d6": 0.006258361737031339,
+          "d7": 0.002682155030156288
+        },
+        "expected_passed": true,
+        "gate_passed": true,
+        "gate_exit_code": 0,
+        "evaluator_exit_code": 0,
+        "failed_checks": [],
+        "checks_id_passed": [
+          {
+            "id": "metadata.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "metadata.claim",
+            "passed": true
+          },
+          {
+            "id": "metadata.definitions",
+            "passed": true
+          },
+          {
+            "id": "metadata.source",
+            "passed": true
+          },
+          {
+            "id": "metadata.closest_buckets",
+            "passed": true
+          },
+          {
+            "id": "metadata.why_not_closed",
+            "passed": true
+          },
+          {
+            "id": "metadata.prior_art_queries",
+            "passed": true
+          },
+          {
+            "id": "metadata.species",
+            "passed": true
+          },
+          {
+            "id": "metadata.script",
+            "passed": true
+          },
+          {
+            "id": "runtime.exited_zero",
+            "passed": true
+          },
+          {
+            "id": "runtime.within_60_seconds",
+            "passed": true
+          },
+          {
+            "id": "output.json",
+            "passed": true
+          },
+          {
+            "id": "output.species",
+            "passed": true
+          },
+          {
+            "id": "output.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "output.metric_name",
+            "passed": true
+          },
+          {
+            "id": "output.direction",
+            "passed": true
+          },
+          {
+            "id": "output.values_finite_d4_d5_d6_d7",
+            "passed": true
+          },
+          {
+            "id": "species1.beats_local_decay.d5",
+            "passed": true
+          },
+          {
+            "id": "species1.beats_local_decay.d6",
+            "passed": true
+          },
+          {
+            "id": "species1.beats_local_decay.d7",
+            "passed": true
+          }
+        ],
+        "numeric_checks_observed": {
+          "species1.beats_local_decay.d5": {
+            "baseline_(3/7)^d": 0.014458261438686257,
+            "excess": 0.00014458261438686677,
+            "margin": 0.014602844053073124
+          },
+          "species1.beats_local_decay.d6": {
+            "baseline_(3/7)^d": 0.0061963977594369675,
+            "excess": 6.196397759437172e-05,
+            "margin": 0.006258361737031339
+          },
+          "species1.beats_local_decay.d7": {
+            "baseline_(3/7)^d": 0.0026555990397587,
+            "excess": 2.655599039758788e-05,
+            "margin": 0.002682155030156288
+          }
+        }
+      },
+      {
+        "name": "s1_eq_gate_float_baseline",
+        "species": "species1",
+        "note": "Equality with (3.0/7.0)**d is rejected (strict >).",
+        "submitted_values": {
+          "d4": 0.034073302790503954,
+          "d5": 0.014458261438686257,
+          "d6": 0.0061963977594369675,
+          "d7": 0.0026555990397587
+        },
+        "expected_passed": false,
+        "gate_passed": false,
+        "gate_exit_code": 2,
+        "evaluator_exit_code": 0,
+        "failed_checks": [
+          "species1.beats_local_decay.d5",
+          "species1.beats_local_decay.d6",
+          "species1.beats_local_decay.d7"
+        ],
+        "checks_id_passed": [
+          {
+            "id": "metadata.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "metadata.claim",
+            "passed": true
+          },
+          {
+            "id": "metadata.definitions",
+            "passed": true
+          },
+          {
+            "id": "metadata.source",
+            "passed": true
+          },
+          {
+            "id": "metadata.closest_buckets",
+            "passed": true
+          },
+          {
+            "id": "metadata.why_not_closed",
+            "passed": true
+          },
+          {
+            "id": "metadata.prior_art_queries",
+            "passed": true
+          },
+          {
+            "id": "metadata.species",
+            "passed": true
+          },
+          {
+            "id": "metadata.script",
+            "passed": true
+          },
+          {
+            "id": "runtime.exited_zero",
+            "passed": true
+          },
+          {
+            "id": "runtime.within_60_seconds",
+            "passed": true
+          },
+          {
+            "id": "output.json",
+            "passed": true
+          },
+          {
+            "id": "output.species",
+            "passed": true
+          },
+          {
+            "id": "output.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "output.metric_name",
+            "passed": true
+          },
+          {
+            "id": "output.direction",
+            "passed": true
+          },
+          {
+            "id": "output.values_finite_d4_d5_d6_d7",
+            "passed": true
+          },
+          {
+            "id": "species1.beats_local_decay.d5",
+            "passed": false
+          },
+          {
+            "id": "species1.beats_local_decay.d6",
+            "passed": false
+          },
+          {
+            "id": "species1.beats_local_decay.d7",
+            "passed": false
+          }
+        ],
+        "numeric_checks_observed": {
+          "species1.beats_local_decay.d5": {
+            "baseline_(3/7)^d": 0.014458261438686257,
+            "excess": 0.0,
+            "margin": 0.014458261438686257
+          },
+          "species1.beats_local_decay.d6": {
+            "baseline_(3/7)^d": 0.0061963977594369675,
+            "excess": 0.0,
+            "margin": 0.0061963977594369675
+          },
+          "species1.beats_local_decay.d7": {
+            "baseline_(3/7)^d": 0.0026555990397587,
+            "excess": 0.0,
+            "margin": 0.0026555990397587
+          }
+        }
+      },
+      {
+        "name": "s1_nextafter_up_baseline_invalid_but_passes",
+        "species": "species1",
+        "note": "For d=5,6,7 nextafter((3.0/7.0)**d,+inf) is still <= exact (3/7)^d, hence does not strictly beat it, yet passes the gate.",
+        "submitted_values": {
+          "d4": 0.034073302790503954,
+          "d5": 0.01445826143868626,
+          "d6": 0.006196397759436968,
+          "d7": 0.0026555990397587005
+        },
+        "expected_passed": true,
+        "gate_passed": true,
+        "gate_exit_code": 0,
+        "evaluator_exit_code": 0,
+        "failed_checks": [],
+        "checks_id_passed": [
+          {
+            "id": "metadata.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "metadata.claim",
+            "passed": true
+          },
+          {
+            "id": "metadata.definitions",
+            "passed": true
+          },
+          {
+            "id": "metadata.source",
+            "passed": true
+          },
+          {
+            "id": "metadata.closest_buckets",
+            "passed": true
+          },
+          {
+            "id": "metadata.why_not_closed",
+            "passed": true
+          },
+          {
+            "id": "metadata.prior_art_queries",
+            "passed": true
+          },
+          {
+            "id": "metadata.species",
+            "passed": true
+          },
+          {
+            "id": "metadata.script",
+            "passed": true
+          },
+          {
+            "id": "runtime.exited_zero",
+            "passed": true
+          },
+          {
+            "id": "runtime.within_60_seconds",
+            "passed": true
+          },
+          {
+            "id": "output.json",
+            "passed": true
+          },
+          {
+            "id": "output.species",
+            "passed": true
+          },
+          {
+            "id": "output.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "output.metric_name",
+            "passed": true
+          },
+          {
+            "id": "output.direction",
+            "passed": true
+          },
+          {
+            "id": "output.values_finite_d4_d5_d6_d7",
+            "passed": true
+          },
+          {
+            "id": "species1.beats_local_decay.d5",
+            "passed": true
+          },
+          {
+            "id": "species1.beats_local_decay.d6",
+            "passed": true
+          },
+          {
+            "id": "species1.beats_local_decay.d7",
+            "passed": true
+          }
+        ],
+        "numeric_checks_observed": {
+          "species1.beats_local_decay.d5": {
+            "baseline_(3/7)^d": 0.014458261438686257,
+            "excess": 1.734723475976807e-18,
+            "margin": 0.01445826143868626
+          },
+          "species1.beats_local_decay.d6": {
+            "baseline_(3/7)^d": 0.0061963977594369675,
+            "excess": 8.673617379884035e-19,
+            "margin": 0.006196397759436968
+          },
+          "species1.beats_local_decay.d7": {
+            "baseline_(3/7)^d": 0.0026555990397587,
+            "excess": 4.336808689942018e-19,
+            "margin": 0.0026555990397587005
+          }
+        }
+      },
+      {
+        "name": "s1_nearest_float_at_or_below_truth_passes",
+        "species": "species1",
+        "note": "Closest binary64 to exact (3/7)^d is <= exact truth for d=5,6,7, so these margins do not strictly beat the exact baseline yet pass the gate.",
+        "submitted_values": {
+          "d4": 0.034073302790503954,
+          "d5": 0.014458261438686261,
+          "d6": 0.006196397759436969,
+          "d7": 0.002655599039758701
+        },
+        "expected_passed": true,
+        "gate_passed": true,
+        "gate_exit_code": 0,
+        "evaluator_exit_code": 0,
+        "failed_checks": [],
+        "checks_id_passed": [
+          {
+            "id": "metadata.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "metadata.claim",
+            "passed": true
+          },
+          {
+            "id": "metadata.definitions",
+            "passed": true
+          },
+          {
+            "id": "metadata.source",
+            "passed": true
+          },
+          {
+            "id": "metadata.closest_buckets",
+            "passed": true
+          },
+          {
+            "id": "metadata.why_not_closed",
+            "passed": true
+          },
+          {
+            "id": "metadata.prior_art_queries",
+            "passed": true
+          },
+          {
+            "id": "metadata.species",
+            "passed": true
+          },
+          {
+            "id": "metadata.script",
+            "passed": true
+          },
+          {
+            "id": "runtime.exited_zero",
+            "passed": true
+          },
+          {
+            "id": "runtime.within_60_seconds",
+            "passed": true
+          },
+          {
+            "id": "output.json",
+            "passed": true
+          },
+          {
+            "id": "output.species",
+            "passed": true
+          },
+          {
+            "id": "output.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "output.metric_name",
+            "passed": true
+          },
+          {
+            "id": "output.direction",
+            "passed": true
+          },
+          {
+            "id": "output.values_finite_d4_d5_d6_d7",
+            "passed": true
+          },
+          {
+            "id": "species1.beats_local_decay.d5",
+            "passed": true
+          },
+          {
+            "id": "species1.beats_local_decay.d6",
+            "passed": true
+          },
+          {
+            "id": "species1.beats_local_decay.d7",
+            "passed": true
+          }
+        ],
+        "numeric_checks_observed": {
+          "species1.beats_local_decay.d5": {
+            "baseline_(3/7)^d": 0.014458261438686257,
+            "excess": 3.469446951953614e-18,
+            "margin": 0.014458261438686261
+          },
+          "species1.beats_local_decay.d6": {
+            "baseline_(3/7)^d": 0.0061963977594369675,
+            "excess": 1.734723475976807e-18,
+            "margin": 0.006196397759436969
+          },
+          "species1.beats_local_decay.d7": {
+            "baseline_(3/7)^d": 0.0026555990397587,
+            "excess": 8.673617379884035e-19,
+            "margin": 0.002655599039758701
+          }
+        }
+      },
+      {
+        "name": "s1_d4_below_baseline_is_only_advisory",
+        "species": "species1",
+        "note": "d=4 below baseline only appends a passed=True advisory; it can never fail the gate.",
+        "submitted_values": {
+          "d4": 0.0,
+          "d5": 0.014602844053073124,
+          "d6": 0.006258361737031339,
+          "d7": 0.002682155030156288
+        },
+        "expected_passed": true,
+        "gate_passed": true,
+        "gate_exit_code": 0,
+        "evaluator_exit_code": 0,
+        "failed_checks": [],
+        "checks_id_passed": [
+          {
+            "id": "metadata.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "metadata.claim",
+            "passed": true
+          },
+          {
+            "id": "metadata.definitions",
+            "passed": true
+          },
+          {
+            "id": "metadata.source",
+            "passed": true
+          },
+          {
+            "id": "metadata.closest_buckets",
+            "passed": true
+          },
+          {
+            "id": "metadata.why_not_closed",
+            "passed": true
+          },
+          {
+            "id": "metadata.prior_art_queries",
+            "passed": true
+          },
+          {
+            "id": "metadata.species",
+            "passed": true
+          },
+          {
+            "id": "metadata.script",
+            "passed": true
+          },
+          {
+            "id": "runtime.exited_zero",
+            "passed": true
+          },
+          {
+            "id": "runtime.within_60_seconds",
+            "passed": true
+          },
+          {
+            "id": "output.json",
+            "passed": true
+          },
+          {
+            "id": "output.species",
+            "passed": true
+          },
+          {
+            "id": "output.candidate_id",
+            "passed": true
+          },
+          {
+            "id": "output.metric_name",
+            "passed": true
+          },
+          {
+            "id": "output.direction",
+            "passed": true
+          },
+          {
+            "id": "output.values_finite_d4_d5_d6_d7",
+            "passed": true
+          },
+          {
+            "id": "species1.beats_local_decay.d5",
+            "passed": true
+          },
+          {
+            "id": "species1.beats_local_decay.d6",
+            "passed": true
+          },
+          {
+            "id": "species1.beats_local_decay.d7",
+            "passed": true
+          },
+          {
+            "id": "advisory.d4_above_local_decay",
+            "passed": true
+          }
+        ],
+        "numeric_checks_observed": {
+          "species1.beats_local_decay.d5": {
+            "baseline_(3/7)^d": 0.014458261438686257,
+            "excess": 0.00014458261438686677,
+            "margin": 0.014602844053073124
+          },
+          "species1.beats_local_decay.d6": {
+            "baseline_(3/7)^d": 0.0061963977594369675,
+            "excess": 6.196397759437172e-05,
+            "margin": 0.006258361737031339
+          },
+          "species1.beats_local_decay.d7": {
+            "baseline_(3/7)^d": 0.0026555990397587,
+            "excess": 2.655599039758788e-05,
+            "margin": 0.002682155030156288
+          },
+          "advisory.d4_above_local_decay": {
+            "baseline_(3/7)^4": 0.033735943356934604,
+            "margin": 0.0
+          }
+        }
+      }
+    ],
+    "gate_cross_check": {
+      "verifier_sha256": "d5e87c70cacbdf693e937fb35678e67dfa4eaab7b8e5e4a93ccfbe953d280539",
+      "gate_reported_VARTHETA_C7": "3.317667207394096",
+      "replicated_VARTHETA_C7": "3.317667207394096",
+      "replicated_VARTHETA_C7_matches_gate": true,
+      "gate_reported_VARTHETA_C7_COMP": "2.109916264174742",
+      "replicated_VARTHETA_C7_COMP": "2.109916264174742",
+      "replicated_VARTHETA_C7_COMP_matches_gate": true,
+      "gate_reported_baselines_d5_d6_d7": {
+        "d5": "0.014458261438686257",
+        "d6": "0.0061963977594369675",
+        "d7": "0.0026555990397587"
+      },
+      "replicated_baselines_match_gate": true,
+      "gate_required_string_sqrt5_16f": "2.2360679774997898",
+      "gate_required_string_vartheta_16f": "3.3176672073940958",
+      "gate_required_string_cbar7_16f": "2.1099162641747422",
+      "brief_and_map_literal_vartheta": "3.3176672073940954",
+      "brief_literal_equals_nearest_float": true,
+      "note": "the gate computes VARTHETA_C7 = 3.317667207394096 and formats it .16f as 3.3176672073940958, whereas the brief/map literal is the next lower float 3.3176672073940954 (= correctly rounded nearest)"
+    }
+  },
+  "findings": [
+    "vartheta(C7) = 3.317667207394095392733...; the gate's binary64 VARTHETA_C7 = 3.317667207394096 is +0.95879 ULP above true. Its nextafter-down 3.3176672073940954 is -0.04121 ULP below true and equals both the map/brief literal and the correctly rounded nearest binary64.",
+    "Strict check C7 < VARTHETA_C7 has no misclassified binary64 input: largest passing float is nextafter-down 3.3176672073940954, which is truly < vartheta(C7). It passes the shared gate as probed.",
+    "1+sec(pi/7) = 2.109916264174742382844...; gate VARTHETA_C7_COMP = 7.0/VARTHETA_C7 = 2.109916264174742 is -0.39723 ULP below true and is the correctly rounded nearest binary64. Direct 1.0+1.0/math.cos(pi/7) = 2.1099162641747427 is +1 ULP higher. Strict check Cbar7 > threshold is exact on the binary64 grid: the smallest passing float 2.1099162641747427 is +0.60277 ULP above true and passes the shared gate.",
+    "The gate computes VARTHETA_C7 = 3.317667207394096 and formats it .16f as 3.3176672073940958; COMMON_BRIEF.md and the obstruction map quote 3.3176672073940954. They are adjacent binary64 values (1 ULP apart); the gate's strict check classifies every float identically to the true threshold.",
+    "Tolerance flips ARE possible for invalid values in every non-strict inequality: Kbar_m >= m - 1e-12, C5 >= sqrt(5) - 1e-12, submultiplicativity <= rhs + 1e-12, and complement duality >= 7 - 1e-9. Explicit invalid witnesses all pass the shared gate (including one combined witness violating every tolerance at once).",
+    "sqrt(5) = 2.236067977499789696409...; float math.sqrt(5.0) = 2.23606797749979 is +0.24464 ULP above true. The 1e-12 gate-2 tolerance admits C5 values below true sqrt(5); witness C5 = sqrt(5) - 5e-13 passes.",
+    "All float baselines (3.0/7.0)**d are below exact (3/7)^d for d=1..7, with signed errors -0.42857, -0.65306, -0.55977, -0.90837, -2.41435, -2.06944, -2.48809 ULP. At d=5,6,7 exactly two binary64 values above the baseline float are still <= exact (3/7)^d; both pass the strict Species-1 baseline check while failing to strictly beat the exact local decay.",
+    "Species-1 d=4 baseline is advisory only: got[4] <= baseline4 appends an always-passed advisory check and can never fail the gate."
+  ]
+}

@@ -43,7 +43,7 @@
 | **24. Non-Self-Dual Cone-Bessel & Scalar Strong-Product 3-Tensor Functors (`exp125`)** | Biorthogonal cone-Bessel on $\mathcal{L}_{3,p} \times \mathcal{L}_{3,q}$ ($p \ne 2$); complete classification of $\mathcal{M}=\{=,\sim,/\}$ 3-tensor functors under Strassen $F_{(1/3,1/3,1/3)}$ | $\mathcal{L}_{3,p}$ Bessel ratio `= 50.25 >> 1` ($p=1.5..4$). Only two non-trivial scalar 3-tensor functors exist: Clique3 `(h2,h2,h2)` gives $F=7.000$ ($C_7, \overline{C_7}$); $P_3$ `(h2,h2,h3)` gives $F=6.349$ ($C_7$), `6.366` ($\overline{C_7}$). | Conic Bessel $I - P_I \in \operatorname{Pos}(K)$ requires split faces ($\to \bar{\chi}_f$), while Peirce-order $\sum e_i \preceq e$ requires symmetric self-dual cones (Koecher–Vinberg $\to \vartheta$). Idempotence of $\mathcal{M}$ forces `0-1` scalar functors (no signed cancellation). |
 | **25. Complete Degree-2 RLT-2 + Shor/PSD + Edge-Zero (`380d7f28`, `exp126`–`exp127`)** | Exact $D_{14}^d \rtimes S_d$-averaged $\binom{d+3}{3}$-var LP with box, vertex$\times$clique, clique$\times$clique RLT, Shor/PSD, and exact `edge=0` ($X_{uv}=0$) for $d=1..7$ | Base RLT-2 certifies $\Phi_1\le 0.6039$, $\Phi_2\le 0.7677$ (exact $\mathbb{Q}(s)$ dual `380d7f28`), $\Phi_3\le 0.9782$; `+C×C` tightens to `0.5060, 0.6711, 0.9394`; `+edge=0` is `INFEASIBLE` for $d=1,2,3$. **All three saturate at `1.000000` for $d \ge 4$** (and $d\ge 3$ on $\rho=3.30$). | Even the strongest possible degree-2 moment LP (all RLT-2 + PSD + exact independent-set edge zeros) hits `1.000000` at $d=4$; certifying $\Phi_d < 1$ at $d\ge 4$ provably requires $\ge$ degree-3/4 moments (Lasserre-2 / 3-point constraints). |
 | **26. UOR Degree-4 Frame Superoperator (`D61/S34–S36`) & 2-Point Triangle / Subcube-$\alpha$ Cuts (`exp128`)** | Degree-4 frame superoperator $\mathcal{F}_S = \sum_{v\in S} q_v q_v^T$ on $\operatorname{Sym}^2(\mathbb{R}^{5^d})$ ($q_v=\operatorname{svec}(u_v u_v^T)$); Padberg triangle cuts ($12{,}650$ triples at $d=4$), 1D/2D/3D subcube $\alpha(C_7^k)\in\{3,10,33\}$ cuts, and 1D-fiber $\times$ $2^d$-clique RLT on `exp127` | $\mathcal{F}_{\text{all}}$ gives $7/\lambda_{\max}(G^{\circ 2})=4.3318$ ($C_5$: `2.8346`), uniform $\lambda_{\max}(\mathcal{F}_x)=0.7659^d\to 0$. At $d=4$, `exp127` pseudo-moment has max 1D/2D/3D fiber sums `(1.513, 4.472, 17.307)*c` (well below `(3, 10, 33)*c`); adding **all** triangle, subcube-$\alpha$, and fiber$\times$clique cuts leaves $\Phi_4 = \Phi_5 = \Phi_6 = 1.000000$ (and `1.000000` at $d=4,5$ on $\rho=3.30$). | By the Schur Product Theorem, $G^{\circ 2}$ is itself an orthonormal rep of $C_n^{\boxtimes d}$, so $\mathcal{F}_I\preceq I_{D_2}$ can never beat $\vartheta(C_7)^d$ (strictly weaker since $G_{\text{edge}}=0.555\implies G_{\text{edge}}^2=0.308$). At $d\ge 4$, low density $c=(\vartheta/7)^4=0.05046$ makes **every** 2-point LP cut (cliques, triangles, odd holes, subcube-$\alpha$) slack; breaking $d=4$ provably requires true 3-point PSD moments $M^{(0)}_{vw}=\mathbb{E}[x_0 x_v x_w]\succeq 0$ (Terwilliger / Lasserre-2). |
-| **27. Fixed-Level Terwilliger / Lasserre-$k$ Hierarchy (`exp129`–`exp130`)** | Exact full $H_0$-reduced 3-point Terwilliger SDP $\vartheta_3(C_n^{\boxtimes d})$ ($423$ triple vars, 10 Schur-Weyl blocks max `30×30` at $d=3$, CLARABEL `gap=5.1e-9`) + $(E^d)$-only block comparison (`d=1..4`) | $(E^d)$ alone collapses identically to $\vartheta(C_7)^d$ (averaging $\{2,5\}$ erases $P_4$ adjacency in $\overline{N}(0)$). Full 10-block $\vartheta_3$ beats $\vartheta^d$ at every finite $d$: $C_5^1=2.000$, $C_5^2=5.000$, $C_7^1=3.000000$ (`3.0000/dim`), $C_7^2=10.259283$ (`3.2030/dim`), $C_7^3=35.127881$ (`3.2750/dim`, killing $\rho=3.30$ at $d=3$). **However**, $\vartheta_3(C_7^d)/\vartheta(C_7)^d$ climbs `0.9043 -> 0.9321 -> 0.9620 -> 1.0000`! | **Asymptotic Fixed-Level Kill:** Conditioning on $k-1=O(1)$ vertices deletes at most $(k-1)3^d$ of $7^d$ vertices. By vertex-transitivity, $\vartheta(\overline{N}(0)) \ge (1-(3/7)^d)\vartheta(C_7)^d$ (giving `9.985, 34.643, 118.065` at $d=2,3,4$), so for **every** fixed level $k$, $\vartheta_k(C_7^{\boxtimes d})/\vartheta(C_7)^d \ge 1 - O(k(3/7)^d) \to 1$, locking $\lim_{d\to\infty}\vartheta_k(C_7^{\boxtimes d})^{1/d} = \vartheta(C_7) = 3.317667$. |
+| **27. Fixed-Level Terwilliger / Lasserre-$k$ Hierarchy (`exp129`–`exp130`)** | Exact full $H_0$-reduced 3-point Terwilliger SDP $\vartheta_3(C_n^{\boxtimes d})$ ($423$ triple vars, 10 Schur-Weyl blocks max `30×30` at $d=3$, CLARABEL `gap=5.1e-9`) + $(E^d)$-only block comparison (`d=1..4`) | $(E^d)$ alone collapses identically to $\vartheta(C_7)^d$ (averaging $\{2,5\}$ erases $P_4$ adjacency in $\overline{N}(0)$). Full 10-block $\vartheta_3$ beats $\vartheta^d$ at every finite $d$: $C_5^1=2.000$, $C_5^2=5.000$, $C_7^1=3.000000$ (`3.0000/dim`), $C_7^2=10.259283$ (`3.2030/dim`), $C_7^3=35.127881$ (`3.2750/dim`, killing $\rho=3.30$ at $d=3$). **However**, $\vartheta_3(C_7^d)/\vartheta(C_7)^d$ climbs `0.9043 -> 0.9321 -> 0.9620 -> 1.0000`! | **Asymptotic Fixed-Level Kill:** Conditioning on $k-1=O(1)$ vertices deletes at most $(k-1)3^d$ of $7^d$ vertices. By vertex-transitivity, $\vartheta(\overline{N}(0)) \ge (1-(3/7)^d)\vartheta(C_7)^d$ (giving `8.985237, 33.642745, 117.065010` at $d=2,3,4$; corrected in §6 E1), so for **every** fixed level $k$, $\vartheta_k(C_7^{\boxtimes d})/\vartheta(C_7)^d \ge 1 - O(k(3/7)^d) \to 1$, locking $\lim_{d\to\infty}\vartheta_k(C_7^{\boxtimes d})^{1/d} = \vartheta(C_7) = 3.317667$. |
 | **28. $C_7^{\boxtimes 2}$ Rank-11 / Catalytic Haemers, UPB Separability, Signed Tropical Hyperfield, & Lee–Yang Zeros (`exp131`–`exp133`)** | Direct $C_7^{\boxtimes 2}$ `minrk` + catalytic $\mathcal{H}(C_7\boxtimes H)/\Theta(H)$; product-state separability of $P_I, I-P_I$ in $(\mathbb{C}^5)^{\otimes 2}$; signed tropical hyperfield rank $\operatorname{rk}_{\mathbb{T}\mathbb{S}}$ on $I_4$; exact independence polynomial $Z_{C_7^{\boxtimes 2}}(x)$ roots | Circulant `minrk`: `9` ($C_5^2$), `25` ($C_7^2$). Bukh–Cox multiplicativity of $\mathcal{H}_f^{\mathbb{F}}$ forces $\operatorname{minrk}_{\mathbb{F}}(C_7^{\boxtimes 2}) \ge 12.25 \implies \ge 13$ over every field. Signed tropical rank of $I_4$ is $\le 3$ (explicit verified rank-3 factorization). $Z(C_7^{\boxtimes 2}; x)$ (deg 10, `i_10=980`) is 100% real-rooted (`0/10` complex roots, `min|r|=0.07315`). | Multiplicativity of $\mathcal{H}_f^{\mathbb{F}}$ kills both $C_7^{\boxtimes 2}$ rank-11 and catalytic Haemers ($\ge 3.5$). $P_x$ is trivially separable for all $x\ge 0$, while $I-P_I$ is already bound-entangled on $C_5^{\boxtimes 2}$ (the Pentagon UPB). $\operatorname{rk}_{\mathbb{T}\mathbb{S}}$ fails Gate 1 ($I_4\le 3$). Real-rootedness of $Z$ yields only Turán-type *lower* bounds on $\alpha$. |
 
 ---
@@ -94,7 +94,7 @@ From Vrana (2019, Theorem 1.2) applied to $\{C_5, C_7, \overline{C_7}, C_9, \ove
 
 ### Target (a): Direct $d \to \infty$ Additive Combinatorics & Optimal-Face Booleanity $\Phi_d$ on $\mathbb{Z}_7^d$
 - **Verified High-$d$ Structure (`exp96`–`exp101`, `exp108`–`exp121`):**
-  - **High-$d$ FFT overturns $d \le 3$ quasi-randomness (`exp108`, `exp111`):** Actual record codes (`d=4 (108)`, `d=5 (367)`, `d=6 (1109)`, `d=7 (3670, 3686)`) are strongly Bohr-structured with **full $\mathbb{F}_7$-rank $d/d$** of heavy $b=1$ modes (`max|xhat| ≈ 0.65–0.71`, `88–93%` mass in 3 consecutive cosets, $E_{\text{add}}$ growing to `13.69x` random at $d=7$), though $b=1$ Parseval share migrates into $b=2,3$ as $d$ grows (`63.4% -> 24.2%`).
+  - **High-$d$ FFT overturns $d \le 3$ quasi-randomness (`exp108`, `exp111`):** The exp111 seeds (`d=4 (108)`, `d=5 (367)`, `d=6 (1109)`, `d=7 (3670, 3686)`) have **full $\mathbb{F}_7$-rank $d/d$** of heavy $b=1$ modes (`max|xhat| ≈ 0.67–0.74`; `b=1..3` Hamming shells carry `89–93%` of non-principal mass, not a single-coordinate 3-coset slab—§6 E2), though $b=1$ Parseval share migrates into $b=2,3$ as $d$ grows (`63.4% -> 24.2%`). The current d=6 record is M=1118 (§6 E3); the structural statements are not universal (R1–R2).
   - **Branch 1 (Bohr dichotomy) blocked (`exp109`–`exp113`):** Full-rank Bohr bias drops $\vartheta$ (`3.244/dim` at $\gamma=0.50$), but `d=4, M=95` (`3.122/dim`) flattens to `max|xhat| = 0.2987` and no quasi-random bound rules out flat $B_{\ge 1}$ spectra.
   - **Branch 2B (Optimal-Face Booleanity $\Phi_d, \Psi_d, E_{\text{edge}}$) — live $C_5$-vs-$C_7$ separation (`exp114`–`exp121`):** On $P_d(\rho)$ (`x >= 0`, `sum x = rho^d`, `B_0 = 0`, `y := 1_{0,1}^d * x <= 1`), $\Psi_d(x) := \frac{\sum y_v^2}{(2\rho)^d} = \Phi_d(x) + E_{\text{edge}}(x) \le 1$, with $E_{\text{edge}}(x) = 0 \iff \operatorname{supp}(x)$ is an independent set. On $C_5$, $(\Phi_d, \Psi_d, E_{\text{edge}})$ jumps to `(1, 1, 0)` at $d=2$. On $C_7$, all three move strictly away from Booleanity across $d=1,2,3$: $\Phi_d(\vartheta)$ shrinks `0.4918 -> 0.4328 -> 0.3705` (exact $\operatorname{TH}$ `0.3526` at $d=2$), $\Psi_d(\vartheta)$ shrinks `0.9497 -> 0.9197 -> 0.8858`, and $\min E_{\text{edge}}$ grows `0.4579 -> 0.4761 -> 0.5008`. Ablation (`exp119`) shows `x <= 1` is redundant under `(C1)+(C2)` and $\times 3 \pmod 7$ identifies `B_0`-avoiding dual subspaces with independent sets of $\overline{C_7}^{\boxtimes d}$ (where $1_H$ hits $\Phi_3 = 0.7453$ until `(C3)` kills it). Caution: $w(\chi) < 2^d$ on all of $B_{\ge 1}$ for $d \le 4$ (making $E_{\text{edge}}$ strictly concave), but $4^{d-1}\cdot 0.1981 > 2^d$ flips sign at $d \ge 5$ (`exp121`).
 - **Missing Theorem:** Certifying $\Phi_d(\vartheta - \varepsilon) < 1$ (or $\Psi_d < 1$, or $\min E_{\text{edge}} > 0$) for all $d$—specifically beyond the $d=5$ $w(\chi) > 2^d$ sign-flip threshold—via a **non-degree-2** analytic or degree-4 (Lasserre-2 / 3-point) bound that couples physical-space positivity $x \ge 0$ with $y = 1_{\{0,1\}^d}*x \le 1$, since $\ell_\infty$, degree-2/Shor, and pure Fourier $g$-Parseval water-filling (`exp117`, `exp120`) are proved insufficient.
@@ -117,3 +117,145 @@ By Csiszár–Körner–Lovász–Marton–Simonyi (1990) and Vrana (2019), ever
 - **Deciding $\alpha^*(C_7^{\boxtimes 2}) \in \{10, 11\}$ (Paused after DeepSeek `bf58fc3d`):** Still open (`10 <= alpha* <= 11`). Degree-3 NPA-2 found a near-feasible $m=11$ pseudo-moment (`-1.92e-9`) and proved clique localizers redundant at degree 3 (next step requires degree-4 moments); Gap Lemma $\sum_Q d(Q) \ge 9$ remains unproved after refuting $\|R_Q\|_1 \le 2d(Q)$ (ratio `16.967`).
 - **Completed DeepSeek Run (`380d7f28`, `2026-12-20_optimal-face-booleanity/`):** Certified $\Phi_2(\vartheta)\le 157-38s-70s^2 = 0.767706 < 1$ via exact $\mathbb{Q}(s)$ RLT-2+Shor dual; local FW lower bounds $\Phi_4\ge 0.3278$, $\rho=3.30$ ($d=2,3$: `0.5758, 0.5467`); next genuine hurdle is symmetry-reduced **3-point / Terwilliger / Lasserre-2 SDP** at $d=4$ (breaking `exp127`–`exp128`'s 2-point LP wall).
 - **Superadditive Pair Route (Mergen, Dec 16, 2026, author-site preprint pending independent validation):** $G_{14} = T(K_{3,3}) - a_0$ has exact $\vartheta(G_{14}) = 3.485246$, $\vartheta(\overline{G_{14}}) = 4.132312$ (`exp92`).
+
+---
+
+## 6. Round-1 144-agent tournament audit (2026-12-20)
+
+Reviewed by the Pod 6 adversarial audit; full evidence, candidate verdicts, and
+reallocation orders in
+`research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/SYNC_01.md`
+and `…/MASTER_OBSTRUCTION_MAP_APPEND_01.md`.
+Gate v6 was rerun fresh on all 135 candidate manifests: 34 formal passes,
+**0 proof-verified survivors**, **no all-d Θ(C₇) bound and no corridor move**.
+Gate-only passes are not theorems. The two Round-1 open proof obligations
+(`P2-W04-CLOSEDWALK-FCC`, `P2-W22-MS-QUAD-47`) were both refuted in Round 2
+under gate v7; see §7. Neither object is admitted to the spectral pool.
+
+### E1 — Bucket 27 arithmetic erratum (line 46)
+
+The displayed formula $(1-(3/7)^d)\vartheta(C_7)^d$ evaluates to
+`8.985237, 33.642745, 117.065010` at $d=2,3,4$; the old printed values
+`9.985, 34.643, 118.065` were each larger by exactly 1. The asymptotic
+ratio-to-1 conclusion is unchanged.
+
+### E2 — Fourier-description erratum (§5 Target (a), line 97)
+
+The literal “88–93% mass in 3 consecutive cosets” is not a single-coordinate
+3-coset slab. The slab maximum shares of non-principal mass are
+`46.17%, 44.01%, 47.40%, 47.38%, 45.92%` for $(d,M)=(4,108),(5,367),(6,1109),
+(7,3670),(7,3686)$; the `b=1..3` Hamming-shell reading gives
+`92.78%, 91.61%, 90.25%, 89.73%, 89.37%`. Canonical `b=1` non-principal shares
+are `63.4240%, 53.5650%, 35.3363%, 20.0494% (M=3670), 24.1865% (M=3686)`;
+`max_{χ≠0}|x̂(χ)|/M` is `0.684613, 0.674063, 0.679184, 0.740581, 0.692482`;
+heavy `b=1` counts are `34, 52, 70, 72, 70` with ranks `4/4, 5/5, 6/6, 7/7, 7/7`.
+
+### E3 — Record-code correction (§5 Target (a) and Bucket 18 table)
+
+**d=6 record is M=1118, not 1109:** two distinct 0-conflict independent sets
+in $C_7^{\boxtimes 6}$ of size 1118 exist (intersection 718, union 1518,
+rate $3.2216149645731527$). Verified d=8 records are M=12143 (rate
+$3.2399682127669966$), M=12119, M=12111, all 0-conflict; M=10633 has stabilizer
+order 49, rank 2, 217 cosets. The d=8 M=12127 claim has no explicit coordinates
+and is not accepted. Exact rational floors
+$\lfloor\vartheta(C_7)^d\rfloor$ for $d=1,\dots,7$ are
+`[3, 11, 36, 121, 401, 1333, 4424]`. All are lower-bound benchmarks.
+
+### R1 — Universal full-rank heavy-mode claim refuted
+
+Exact 0-conflict linear-subspace counterexamples: d=5 M=343 rank 2/5 (93.46%
+of the M=367 record); d=7 M=2401 rank 3/7 (65.14% of M=3686); d=8 M=2401 rank
+4/8; d=8 M=10633 stabilizer order 49 (Fourier support rank at most 6/8);
+d=8 M=10976 Fourier rank at most 6/8. These refute a universal structural
+claim, not the capacity of the listed record codes.
+
+### R2 — Universal heavy-peak/Bohr concentration refuted at record-like density
+
+Exact 0-conflict flat-spectrum sets: d=4 M=103 (95.4% of 108), d=5 M=314
+(85.6%), d=6 M=942 (84.9%), d=7 M=2746 (74.5%), with
+`max_{χ≠0}|x̂(χ)|/M = 0.34790, 0.27199, 0.15184, 0.14908` (float64 DFT) and
+zero non-principal modes above `0.5M`. This does not refute an all-larger-set
+inverse theorem.
+
+### R3 — Universal balanced/positive 1D-slice claim refuted
+
+Embedding the verified d=7 M=3686 set as `{(0,v)}` into d=8 gives a 0-conflict
+3686-set with six empty 1D slices; embedding d=6 M=1109 similarly into d=7
+gives six empty slices. Larger records remain slice-positive (d=8 12143
+max/min 1.4877; d=6 1109 max/min 44.875).
+
+### Reviewed candidate-specific kills (not new general theorems)
+
+* 16 gate-v6-passing Pod 2 tables and 2 gate-v6-passing Pod 1 tables are
+  refuted or are non-spectral feasibility controls by explicit proof-level
+  witnesses (Vrana axioms, tensor closure, or validity failures). Full ledger:
+  `SYNC_01.md` §1 and `MASTER_OBSTRUCTION_MAP_APPEND_01.md` §C.
+* Pod 3's 13 gate-v6-passing candidates are finite $d=4..7$ diagnostics on
+  fixed records, not all-$d$ certificates or Θ bounds.
+* Gate-only survivors not admitted: `P1A-W3-SPECIES1-THREE-AP-SURPLUS`
+  (finite diagnostic); `POD1C-FINITE-POSET-ANSATZ` (finite-poset values, no
+  global corner); `P2-W04-CLOSEDWALK-FCC` (global tensor closure unproved);
+  `P2-W22-MS-QUAD-47` (global strong-product submultiplicativity unproved).
+
+---
+
+## 7. Round-2 reallocation audit (2026-12-20)
+
+After SYNC_01, the two open obligations and four fresh transplants were
+reassigned under `ROUND2_BRIEF.md`. Pod 6 reran gate v7 (added small-graph
+co-homomorphism monotonicities) fresh on 50 manifests / 32 unique candidates:
+independent agreement 50/50, 5 formal passes, **0 proof-verified survivors**,
+no corridor move. Full detail: `SYNC_02.md`, `SYNC_02.json`,
+`MASTER_OBSTRUCTION_MAP_APPEND_02.md` in the tournament campaign.
+
+### E1_v7 — Gate v7 forces small-poset monotonicity values
+
+Verified co-homomorphism maps on complements:
+`P3<=Kbar_2` `[0,0,1]`, `C4<=Kbar_2` `[0,0,1,1]`, `P6<=Kbar_3`
+`[0,0,1,1,2,2]` (also `[0,0,2,2,1,1]`), `P6<=C7` `[0,0,2,2,4,4]`
+(also `[0,0,4,4,2,2]`). With the Kbar anchors and independent sets in P3, C4,
+P6, every spectral point is forced to `φ(P3)=φ(C4)=2`, `φ(P6)=3`.
+
+### E2_PO1 — `P2-W04-CLOSEDWALK-FCC` refuted
+
+Independent LP gives `φ(P3)=2.4369773604518072`, `φ(C4)=2.068510089292281`,
+`φ(P6)=3.373720863910995`, `φ(C7)=3.278602262107158`, violating all four v7
+monotonicity checks above. Tensor closure is independently false: on C7⊠C7 the
+exact rational witness has weight `40729/40000=1.018225>1` (and the algebraic
+witness `1+4(W−1)^2>1`, `W=19^3/51^(223/100)`); C9⊠C9 has uniform weight
+`(8/9)w0^2=1.01299219…>1`; C17⊠C17 has weight `17/16=1.0625>1`. All
+underlying J sets are exact zero-conflict independent sets. The candidate is
+not a spectral point.
+
+### E3_PO2 — `P2-W22-MS-QUAD-47` refuted
+
+`P6` and `Kbar_3` are co-homomorphism equivalent, forcing `φ(P6)=3`, but exact
+Fraction KKT/support enumeration gives `q(P6)=61/201`, so
+`φ(P6)=201/61=3.295081967213…>3` (exact gap `18/61`). Witnesses
+`x=(61,0,49,21,21,49)/201` and `(49,21,21,49,0,61)/201` both attain `61/201`.
+Validity `φ≥α` is intact; the failed axiom is monotonicity.
+
+### E4_T1 — auxiliary-polynomial no-gos
+
+Matrix-valued auxiliary polynomials give an explicit F7 design with d=1
+block-convolution matrix rank 7, hence all-d rate `(7/2)^d=3.5^d>ϑ(C7)`,
+matching closed fractional Haemers `H_f^F(C7^d)=(7/2)^d` (Bucket 16). For
+k≤5 variables the total-degree slice-rank rate is
+`≥ Γ₇(4/5)=3.4310782149>ϑ(C7)`. The `p1b-w1` claimed partition-rank floor has
+a proof gap (`rank(M)≤prank(T)` is invalid in general) and is not certified.
+
+### E5_T3 — positive hard-core / annealed monotonicity no-go
+
+`I_Cbar7(λ)=1+7λ+7λ²` and `I_C5(λ)=1+5λ+5λ²`, so
+`I_Cbar7(λ)−I_C5(λ)=2λ+2λ²>0` for every `λ>0`. Positive hard-core/annealed
+log-partition functionals therefore violate monotonicity `Cbar7≤C5` for all
+λ>0. All 18 T-3 candidates fail v7.
+
+### Residual blockers after Round 2
+
+* `POD1C-FINITE-POSET-ANSATZ` passes the numeric gate formally but has no global
+  C(G) definition/closure proof; 8 co-hom tests remain inconclusive.
+* T-2 (0/6 pass v7), T-1 (no candidate), T-3 (0/18 pass v7), T-4's three
+  Species-1 gate-only diagnostics have no all-d proof; `p1b-w1` Theorem 1 is
+  uncertified. The certified corridor remains
+  `3.258840066218353 ≤ Θ(C7) ≤ 3.3176672073940954`.

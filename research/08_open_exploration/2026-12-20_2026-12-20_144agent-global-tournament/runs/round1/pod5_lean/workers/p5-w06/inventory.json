@@ -1,0 +1,1005 @@
+{
+  "worker": "p5-w06",
+  "assignment": "universal barrier & rank library inventory (six modules) + standalone SchurProduct2x2.lean",
+  "counts_method": "grep -cE '^(private |protected )?(noncomputable )?(theorem|lemma|def|structure|abbrev|inductive|instance) ' on each file; counts include private declarations and exclude local have/let and docstrings.",
+  "modules": [
+    {
+      "module": "ShannonC7.ConicSubmultCollapse",
+      "path": "ShannonC7/ConicSubmultCollapse.lean",
+      "lines": 1524,
+      "declaration_counts": {
+        "def": 7,
+        "theorem": 18,
+        "lemma": 12,
+        "structure": 1,
+        "abbrev": 0,
+        "inductive": 0,
+        "instance": 0,
+        "total_top_level": 38
+      },
+      "role": "Universal tensor-closed copositive-cone collapse to PSD (Buckets 2/24 conic-relaxation families). Any family of copositive cones closed under Kronecker product with Z_E2 = !![1,-1;-1,1] collapses to the PSD cone, hence cannot beat the Lovasz theta bound on C7. Includes the explicit A3 = PSD3+NN3 counterexample showing PSD+NN is not tensor-closed, the all-tensor-powers classification (symmetric and asymmetric), and fitting-slack reductions to lovaszTheta.",
+      "key_definitions": [
+        {
+          "name": "ShannonC7.Z_E2",
+          "kind": "def",
+          "signature": "Z_E2 : Fin 2 → Fin 2 → ℝ := !![(1 : ℝ), -1; -1, 1]",
+          "summary": "The 2x2 Lovasz-slack matrix Z_E2 = 2 I_2 - J_2 used as the tensor-closure probe."
+        },
+        {
+          "name": "ShannonC7.IsCopositiveMatrix",
+          "kind": "def",
+          "signature": "IsCopositiveMatrix {V : Type*} [Fintype V] (M : Matrix V V ℝ) : Prop := ∀ x : V → ℝ, (∀ i : V, 0 ≤ x i) → 0 ≤ star x ⬝ᵥ M.mulVec x",
+          "summary": "Matrix copositivity: nonnegative quadratic form on the nonnegative orthant."
+        },
+        {
+          "name": "ShannonC7.IsCopositiveFn",
+          "kind": "def",
+          "signature": "IsCopositiveFn {n : ℕ} (M : Fin n → Fin n → ℝ) : Prop := ∀ x : Fin n → ℝ, (∀ i : Fin n, 0 ≤ x i) → 0 ≤ ∑ i : Fin n, ∑ j : Fin n, x i * M i j * x j",
+          "summary": "Bilinear-form (unnormalized matrix entry) version of copositivity."
+        },
+        {
+          "name": "ShannonC7.symmPart",
+          "kind": "def",
+          "signature": "symmPart {n : ℕ} (B : Fin n → Fin n → ℝ) : Matrix (Fin n) (Fin n) ℝ := Matrix.of fun i j => (B i j + B j i) / 2",
+          "summary": "Symmetrization (B + B^T)/2 of a bilinear form; the object proved PSD."
+        },
+        {
+          "name": "ShannonC7.TensorClosedCopositiveFamily",
+          "kind": "structure",
+          "signature": "fields: mem : ∀ n : ℕ, Matrix (Fin n) (Fin n) ℝ → Prop; symm; copositive; ze2_mem : mem 2 (Matrix.of Z_E2); tensor_closed : mem n B → IsCopositiveMatrix (Matrix.of Z_E2 ⊗ₖ B)",
+          "summary": "Abstract family of matrix cones closed under Kronecker product with Z_E2."
+        },
+        {
+          "name": "ShannonC7.A3",
+          "kind": "def",
+          "signature": "A3 : Fin 3 → Fin 3 → ℝ := !![(1 : ℝ), -1, 1; -1, 1, 1; 1, 1, 1]",
+          "summary": "Explicit 3x3 matrix in PSD_3 + NN_3 that is copositive but whose Kronecker square is not."
+        },
+        {
+          "name": "ShannonC7.IsCopositivePower",
+          "kind": "def",
+          "signature": "IsCopositivePower {V : Type*} [Fintype V] (M : Matrix V V ℝ) (k : ℕ) : Prop := ∀ w : (Fin k → V) → ℝ, (∀ s, 0 ≤ w s) → 0 ≤ ∑ s, ∑ t, w s * (∏ p : Fin k, M (s p) (t p)) * w t",
+          "summary": "Copositivity of the k-th Kronecker tensor power M^{⊗ k} of an arbitrary matrix."
+        },
+        {
+          "name": "ShannonC7.symmPartMatrix",
+          "kind": "def",
+          "signature": "symmPartMatrix {V : Type*} (M : Matrix V V ℝ) : Matrix V V ℝ := Matrix.of fun i j => (M i j + M j i) / 2",
+          "summary": "Matrix symmetrization used in the asymmetric all-power collapse."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.tensor_closed_copositive_collapse",
+          "kind": "theorem",
+          "statement": "∀ {n} (B : Fin n → Fin n → ℝ), (∀ w ≥ 0, 0 ≤ ∑ a b i j, w a i * (Z_E2 a b * B i j) * w b j) → (∀ v, 0 ≤ ∑ i j, v i * B i j * v j) ∧ (symmPart B).PosSemidef",
+          "summary": "Core collapse: copositivity of Z_E2 ⊗ B forces B to be a PSD quadratic form; B not assumed symmetric."
+        },
+        {
+          "name": "ShannonC7.tensor_closed_copositive_collapse_matrix",
+          "kind": "theorem",
+          "statement": "B.IsSymm → IsCopositiveMatrix (Matrix.of Z_E2 ⊗ₖ B) → B.PosSemidef",
+          "summary": "Symmetric matrix corollary of the collapse."
+        },
+        {
+          "name": "ShannonC7.lovaszTheta_c7_eq",
+          "kind": "theorem",
+          "statement": "lovaszTheta (SimpleGraph.cycleGraph 7) = lovaszThetaC7",
+          "summary": "Aligns Mathlib's cycleGraph 7 Lovasz theta with the library's explicit cubic value lovaszThetaC7."
+        },
+        {
+          "name": "ShannonC7.lovaszTheta_le_of_psd_slack",
+          "kind": "theorem",
+          "statement": "M.IsSymm → (∀ i, M i i ≤ t) → (∀ i j, i ≠ j → ¬ G.Adj i j → M i j = 0) → (M - J).PosSemidef → lovaszTheta G ≤ t",
+          "summary": "A PSD fitting slack Z = M - J gives an explicit Lovasz-theta upper bound t; reusable SDP-to-theta reduction."
+        },
+        {
+          "name": "ShannonC7.conic_family_collapse_ge_lovasz",
+          "kind": "theorem",
+          "statement": "F : TensorClosedCopositiveFamily, M diag ≤ t, M zero on non-edges, M - J ∈ F ⇒ (M - J).PosSemidef ∧ lovaszTheta G ≤ t",
+          "summary": "Conic-family version: tensor-closed copositive relaxation certificates collapse to the Lovasz bound."
+        },
+        {
+          "name": "ShannonC7.conic_family_collapse_c7_ge_lovasz",
+          "kind": "theorem",
+          "statement": "F : TensorClosedCopositiveFamily, M : Matrix (Fin 7) (Fin 7) ℝ with M diag ≤ t, zero on C7 non-edges, M - J ∈ F(7) ⇒ lovaszThetaC7 ≤ t",
+          "summary": "C7 specialization of the conic-family collapse."
+        },
+        {
+          "name": "ShannonC7.a3_psd_plus_nn_copositive",
+          "kind": "theorem",
+          "statement": "IsCopositiveFn A3",
+          "summary": "A3 is copositive; proof gives the explicit SOS-type certificate (x0-x1)^2 + 2(x0*x2+x1*x2) + x2^2."
+        },
+        {
+          "name": "ShannonC7.a3_kronecker_not_copositive",
+          "kind": "theorem",
+          "statement": "¬ IsCopositiveMatrix (Matrix.of A3 ⊗ₖ Matrix.of A3)",
+          "summary": "A3 ⊗ A3 is not copositive, so PSD+NN is not tensor-closed."
+        },
+        {
+          "name": "ShannonC7.a3_kronecker_simplex_witness",
+          "kind": "theorem",
+          "statement": "∃ w : Fin 3 × Fin 3 → ℝ, (∀ p, 0 ≤ w p) ∧ (∑ p, w p = 1) ∧ star w ⬝ᵥ (A3 ⊗ A3).mulVec w = -1/3",
+          "summary": "Explicit normalized nonnegative witness vector at which A3 ⊗ A3 is negative."
+        },
+        {
+          "name": "ShannonC7.tensor_power_copositive_iff",
+          "kind": "theorem",
+          "statement": "M.IsSymm → ((∀ k ≥ 1, IsCopositivePower M k) ↔ (M.PosSemidef ∨ ∀ i j, 0 ≤ M i j))",
+          "summary": "Round-3 full classification for symmetric matrices: all tensor powers copositive iff M is PSD or entrywise nonnegative."
+        },
+        {
+          "name": "ShannonC7.fitting_all_tensor_powers_copositive_ge_lovasz",
+          "kind": "theorem",
+          "statement": "G with non-edge u0 v0, M symmetric, M diag ≤ t, zero on non-edges, all powers of M - J copositive ⇒ (M - J).PosSemidef ∧ lovaszTheta G ≤ t",
+          "summary": "Removes the cone-family axioms and Z_E2 assumption; all-power copositivity of the fitting slack yields the theta bound."
+        },
+        {
+          "name": "ShannonC7.c7_fitting_all_tensor_powers_copositive_ge_lovasz",
+          "kind": "theorem",
+          "statement": "C7 version: M : Matrix (Fin 7) (Fin 7) ℝ with M.IsSymm, diag ≤ t, zero on C7 non-edges, all (M-J)^{⊗ k} copositive ⇒ lovaszThetaC7 ≤ t",
+          "summary": "C7 specialization of the all-power fitting-slack collapse."
+        },
+        {
+          "name": "ShannonC7.asymmetric_tensor_power_copositive_collapse",
+          "kind": "theorem",
+          "statement": "∀ k ≥ 1, IsCopositivePower M k → (symmPartMatrix M).PosSemidef ∨ (∀ i j, 0 ≤ M i j)",
+          "summary": "Round-5 asymmetric generalization: drops M.IsSymm."
+        },
+        {
+          "name": "ShannonC7.asymmetric_fitting_all_tensor_powers_copositive_ge_lovasz",
+          "kind": "theorem",
+          "statement": "General-graph asymmetric fitting-slack version ⇒ (symmPartMatrix (M - J)).PosSemidef ∧ lovaszTheta G ≤ t",
+          "summary": "General-graph reduction for arbitrary (non-symmetric) M."
+        },
+        {
+          "name": "ShannonC7.c7_asymmetric_fitting_all_tensor_powers_copositive_ge_lovasz",
+          "kind": "theorem",
+          "statement": "C7 asymmetric version ⇒ lovaszThetaC7 ≤ t",
+          "summary": "C7 specialization of the asymmetric all-power collapse (last theorem of the file)."
+        }
+      ],
+      "reusable_for": [
+        "Any future 'tensor-closed matrix cone' upper-bound proposal: show it contains Z_E2 and is ⊗-closed, then it collapses to PSD and cannot beat lovaszTheta.",
+        "Reducing an SDP-style fitting certificate Z = M - J to lovaszTheta G ≤ t via lovaszTheta_le_of_psd_slack.",
+        "Copositivity-of-all-powers / symmetric-part lemmas for arbitrary (non-symmetric) matrices; the A3 counterexample template for refuting PSD+NN closure."
+      ],
+      "reusable_proof_structures": [
+        "Z_E2 ⊗ B copositivity applied to nonnegative vectors built from positive/negative parts of v yields the PSD quadratic form of B; symmPart handles non-symmetry.",
+        "Explicit sum-of-squares/positive-term certificates for small copositivity claims (A3 line 404-416).",
+        "Normalized nonnegative witness w with sum = 1 for non-copositivity (a3_kronecker_simplex_witness).",
+        "Private helper toolkit for the all-powers classification: kroneckerPow_posSemidef, kroneckerPow_entry_eq_prod, isCopositivePower_of_posSemidef, sum_rank1_prod_quad, prod_two_mul_split, sum_indicator_entry, avg_pow_le_pow_avg, two_pow_sum_ge_two_avg_pow, tensor_split_bilinear, asymmetric_neg_witness_of_head."
+      ],
+      "notes": "Imports ShannonC7.ComplementDuality + Mathlib Analysis.Matrix.Order + FinCases/Linarith/NormNum/Ring. Single namespace ShannonC7. Largest absolute line count is 1524 but mostly long private proofs; no data tables. Names unique (grep shows no duplicates in ShannonC7). lovaszTheta_c7_eq uses the exact cos(pi/7) cubic arithmetic from ComplementaryDuality."
+    },
+    {
+      "module": "ShannonC7.HigherOrderPartitionRank",
+      "path": "ShannonC7/HigherOrderPartitionRank.lean",
+      "lines": 783,
+      "declaration_counts": {
+        "def": 5,
+        "theorem": 13,
+        "lemma": 10,
+        "structure": 1,
+        "abbrev": 0,
+        "inductive": 0,
+        "instance": 0,
+        "total_top_level": 29
+      },
+      "role": "Universal higher-order partition-rank and slice-rank collapse for clique tensors of any order m ≥ 2 over any field F. A clique tensor with partition rank ≤ k yields a fitting matrix of rank ≤ k over the algebraic closure, so its rank is at least the Haemers minrank of the graph. Combined with Haemers.lean and MinrankLower.lean this gives universal C7 → 4, C7^⊠2 → 12, C7^⊠3 → 35 obstructions for every tensor order and every field.",
+      "key_definitions": [
+        {
+          "name": "ShannonC7.IsCliqueTensor",
+          "kind": "structure",
+          "signature": "IsCliqueTensor (G : SimpleGraph V) (m : ℕ) (T : (Fin m → V) → F) : Prop, fields diag_ne_zero : ∀ u, T (fun _ => u) ≠ 0; nonclique_zero : ¬ G.IsClique (Set.range v) → T v = 0",
+          "summary": "Multilinear evaluation tensor vanishing off cliques with nonzero diagonal."
+        },
+        {
+          "name": "ShannonC7.DependsOnlyOn",
+          "kind": "def",
+          "signature": "DependsOnlyOn (S : Finset (Fin m)) (f : (Fin m → V) → F) : Prop := ∀ x y, (∀ i ∈ S, x i = y i) → f x = f y",
+          "summary": "A tensor factor depends only on the coordinates in S."
+        },
+        {
+          "name": "ShannonC7.IsPartitionRankOne",
+          "kind": "def",
+          "signature": "IsPartitionRankOne m P := ∃ A f g, A.Nonempty ∧ Aᶜ.Nonempty ∧ DependsOnlyOn A f ∧ DependsOnlyOn Aᶜ g ∧ ∀ v, P v = f v * g v",
+          "summary": "Partition-rank-one tensor: product of functions on a nontrivial bipartition of the m slots."
+        },
+        {
+          "name": "ShannonC7.HasPartitionRankLe",
+          "kind": "def",
+          "signature": "HasPartitionRankLe m T k := ∃ P : Fin k → (Fin m → V) → F, (∀ r, IsPartitionRankOne m (P r)) ∧ ∀ v, T v = ∑ r, P r v",
+          "summary": "Partition rank of T is at most k."
+        },
+        {
+          "name": "ShannonC7.IsSliceRankOne",
+          "kind": "def",
+          "signature": "IsSliceRankOne m P := ∃ i₀ a B, DependsOnlyOn ({i₀}ᶜ) B ∧ ∀ v, P v = a (v i₀) * B v",
+          "summary": "Slice-rank-one tensor: a function of one coordinate times a function of the rest."
+        },
+        {
+          "name": "ShannonC7.HasSliceRankLe",
+          "kind": "def",
+          "signature": "HasSliceRankLe m T k := ∃ P : Fin k → (Fin m → V) → F, (∀ r, IsSliceRankOne m (P r)) ∧ ∀ v, T v = ∑ r, P r v",
+          "summary": "Slice rank of T is at most k (Tao/slice-rank decomposition)."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.IsSliceRankOne.isPartitionRankOne",
+          "kind": "theorem",
+          "statement": "2 ≤ m → IsSliceRankOne m P → IsPartitionRankOne m P",
+          "summary": "Every slice-rank-one tensor (m ≥ 2) is partition-rank-one."
+        },
+        {
+          "name": "ShannonC7.HasSliceRankLe.hasPartitionRankLe",
+          "kind": "theorem",
+          "statement": "2 ≤ m → HasSliceRankLe m T k → HasPartitionRankLe m T k",
+          "summary": "Slice rank ≥ partition rank reduction."
+        },
+        {
+          "name": "ShannonC7.cliqueTensor_partitionRank_le_minrank_infinite",
+          "kind": "theorem",
+          "statement": "∀ {V F} [Fintype V] [Field F] [Infinite F] {G} {T : (Fin (m+2) → V) → F} {k}, IsCliqueTensor G (m+2) T → HasPartitionRankLe (m+2) T k → ∃ M : Matrix V V F, IsFittingMatrix G M ∧ M.rank ≤ k",
+          "summary": "Main induction: over an infinite field, partition rank k of any clique-tensor order ≥ 2 yields a fitting matrix of rank ≤ k."
+        },
+        {
+          "name": "ShannonC7.cliqueTensor_partitionRank_ge_minrank_algClosure",
+          "kind": "theorem",
+          "statement": "{V F} [Fintype V] [Field F] {G} {m} (hm : 2 ≤ m) {T : (Fin m → V) → F}, IsCliqueTensor G m T → HasPartitionRankLe m T k → ∃ M : Matrix V V (AlgebraicClosure F), IsFittingMatrix G M ∧ M.rank ≤ k",
+          "summary": "Arbitrary-field base change: lift to AlgebraicClosure F, which is algebraically closed hence infinite."
+        },
+        {
+          "name": "ShannonC7.cliqueTensor_sliceRank_ge_minrank_algClosure",
+          "kind": "theorem",
+          "statement": "Same hypotheses with HasSliceRankLe m T k; conclusion ∃ fitting matrix over AlgebraicClosure F with rank ≤ k",
+          "summary": "Slice-rank version obtained by reduction to partition rank."
+        },
+        {
+          "name": "ShannonC7.c7_cliqueTensor_partitionRank_ge_four",
+          "kind": "theorem",
+          "statement": "2 ≤ m → IsCliqueTensor (cycleGraph 7) m T → HasPartitionRankLe m T k → 4 ≤ k",
+          "summary": "Universal C7 obstruction at every order m ≥ 2 over every field."
+        },
+        {
+          "name": "ShannonC7.c7_cliqueTensor_sliceRank_ge_four",
+          "kind": "theorem",
+          "statement": "Same with HasSliceRankLe m T k → 4 ≤ k",
+          "summary": "Slice-rank C7 obstruction."
+        },
+        {
+          "name": "ShannonC7.c7_pow2_cliqueTensor_partitionRank_ge_twelve",
+          "kind": "theorem",
+          "statement": "2 ≤ m → IsCliqueTensor (strongPowPi (cycleGraph 7) 2) m T → HasPartitionRankLe m T k → 12 ≤ k",
+          "summary": "Universal C7^⊠2 obstruction from MinrankLower's minrank ≥ 12."
+        },
+        {
+          "name": "ShannonC7.c7_pow2_cliqueTensor_sliceRank_ge_twelve",
+          "kind": "theorem",
+          "statement": "Same with HasSliceRankLe m T k → 12 ≤ k",
+          "summary": "Slice-rank C7^⊠2 obstruction."
+        },
+        {
+          "name": "ShannonC7.c7_pow3_cliqueTensor_partitionRank_ge_thirtyfive",
+          "kind": "theorem",
+          "statement": "2 ≤ m → IsCliqueTensor (strongPowPi (cycleGraph 7) 3) m T → HasPartitionRankLe m T k → 35 ≤ k",
+          "summary": "Universal C7^⊠3 obstruction from MinrankLower's minrank ≥ 35."
+        },
+        {
+          "name": "ShannonC7.c7_pow3_cliqueTensor_sliceRank_ge_thirtyfive",
+          "kind": "theorem",
+          "statement": "Same with HasSliceRankLe m T k → 35 ≤ k",
+          "summary": "Slice-rank C7^⊠3 obstruction."
+        }
+      ],
+      "reusable_for": [
+        "Any higher-order tensor/slice-rank upper-bound attempt on C7^⊠k: reducing it to a fitting matrix over the algebraic closure and quoting minrank lower bounds (4 / 12 / 35).",
+        "Group-theoretic / Croot-Lev-Pach style clique-tensor arguments needing a field-independent rank lower bound."
+      ],
+      "reusable_proof_structures": [
+        "Induction on order m via hyperplane avoidance over infinite fields (exists_notMem_finset_submodules) and block-diagonal rank (rank_block_diag_le, fitting_block_diag).",
+        "Base case m = 2: cliqueTensor_two_to_fitting turns a rank-k partition decomposition into a rank-k fitting matrix.",
+        "Arbitrary-field base change to AlgebraicClosure F with infinite_of_isAlgClosed, isCliqueTensor_map, dependsOnlyOn_map, hasPartitionRankLe_map.",
+        "Contraction step contracted_partitionRank_le and rank_submatrix_le_codom_of_ker, cliqueTensor_inductive_step."
+      ],
+      "notes": "Imports ShannonC7.Haemers, ShannonC7.MinrankLower, Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure, dimension and tactic files. Uses IsFittingMatrix from Haemers.lean (not defined here). Depends on the heavy MinrankLower module. Names all unique."
+    },
+    {
+      "module": "ShannonC7.SheafAndSFTBarriers",
+      "path": "ShannonC7/SheafAndSFTBarriers.lean",
+      "lines": 472,
+      "declaration_counts": {
+        "def": 10,
+        "theorem": 9,
+        "lemma": 2,
+        "structure": 2,
+        "abbrev": 0,
+        "inductive": 0,
+        "instance": 0,
+        "total_top_level": 23
+      },
+      "role": "Three structural collapse theorems: (A) any rank-r block-PSD cellular sheaf certificate with zero non-edge blocks, diagonal block trace ≤ r and t M - J_V ⊗ I_r ⪰ 0 forces lovaszTheta G ≤ t; (B) an exact integer octonion model with non-associativity witness and an exact rank-2 factorization octX * conj(octX)^T = 2 I_3 (i.e. I_3 ∈ O_2 over the octonions); (C) a 2-state delayed-separation SFT whose Collatz-Wielandt sub-eigenvalue, minimum row sum and real eigenvalue moduli are all bounded by the separation-clique weight indepWeight sep w.",
+      "key_definitions": [
+        {
+          "name": "ShannonC7.OctZ",
+          "kind": "structure",
+          "signature": "structure OctZ where c0 c1 c2 c3 c4 c5 c6 c7 : ℤ; deriving DecidableEq",
+          "summary": "Integer octonions with 8 integral coordinates."
+        },
+        {
+          "name": "ShannonC7.octZero, octBasis, octAdd, octConj, octMul",
+          "kind": "def",
+          "signature": "OctZ operations: octZero : OctZ; octBasis (i : Fin 8) (s : ℤ := 1) : OctZ; octAdd/octConj/octMul : OctZ → OctZ (→ OctZ)",
+          "summary": "Fano-plane octonion addition, conjugation and multiplication over ℤ."
+        },
+        {
+          "name": "ShannonC7.octX, ShannonC7.octGram",
+          "kind": "def",
+          "signature": "octX : Fin 3 → Fin 2 → OctZ; octGram (i j : Fin 3) : OctZ := octMul (octX i 0) (octConj (octX j 0)) + octMul (octX i 1) (octConj (octX j 1))",
+          "summary": "Explicit 3x2 octonion matrix and its Gram matrix octX * conj(octX)^T computed with octonion multiplication."
+        },
+        {
+          "name": "ShannonC7.IsSepClique",
+          "kind": "def",
+          "signature": "IsSepClique (sep : α → α → Prop) (S : Finset α) : Prop := ∀ a ∈ S, ∀ b ∈ S, a ≠ b → sep a b",
+          "summary": "A finite set of pairwise sep-separated symbols."
+        },
+        {
+          "name": "ShannonC7.indepWeight",
+          "kind": "def",
+          "signature": "noncomputable def indepWeight [Fintype α] (sep : α → α → Prop) (w : α → ℝ) : ℝ := sSup {x | ∃ S : Finset α, IsSepClique sep S ∧ x = ∑ a ∈ S, w a}",
+          "summary": "Maximum total weight of a sep-clique; the SFT eigenvalue ceiling."
+        },
+        {
+          "name": "ShannonC7.TwoStateDelayedSFT",
+          "kind": "structure",
+          "signature": "structure TwoStateDelayedSFT (α : Type*) (sep : α → α → Prop) where active : Fin 2 → α → Fin 2 → Bool; diag_sep; offdiag_merge; offdiag_acyclic",
+          "summary": "Two-state presentation with separation constraints on two-step paths (diag_sep, offdiag_merge, offdiag_acyclic)."
+        },
+        {
+          "name": "ShannonC7.TwoStateDelayedSFT.weightMatrix",
+          "kind": "def",
+          "signature": "TwoStateDelayedSFT.weightMatrix (sft) (w : α → ℝ) : Matrix (Fin 2) (Fin 2) ℝ := Matrix.of fun p q => ∑ a : α, if sft.active p a q = true then w a else 0",
+          "summary": "Weighted 2x2 transition matrix of the SFT."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.sheaf_block_psd_lovasz_collapse",
+          "kind": "theorem",
+          "statement": "[Fintype V] [Nonempty V] (G : SimpleGraph V) {r} (hr : 0 < r) (M : Matrix (V × Fin r) (V × Fin r) ℝ) (t : ℝ), M.PosSemidef → (zero non-adjacent blocks) → (∀ v, ∑ a, M (v,a) (v,a) ≤ r) → (t • M - (1 : Matrix V V ℝ) ⊗ₖ (1 : Matrix (Fin r) (Fin r) ℝ)).PosSemidef → lovaszTheta G ≤ t",
+          "summary": "Rank-r block-PSD cellular sheaf certificates collapse to the Lovasz theta bound."
+        },
+        {
+          "name": "ShannonC7.octonion_nonassoc_witness",
+          "kind": "theorem",
+          "statement": "octMul (octMul (octBasis 1) (octBasis 2)) (octBasis 3) ≠ octMul (octBasis 1) (octMul (octBasis 2) (octBasis 3))",
+          "summary": "Exact non-associativity witness in the integer octonions."
+        },
+        {
+          "name": "ShannonC7.octonion_I3_in_O2_exact",
+          "kind": "theorem",
+          "statement": "∀ i j : Fin 3, octGram i j = if i = j then octBasis 0 2 else octZero",
+          "summary": "octX * conj(octX)^T = 2 I_3 exactly: a rank-2 factorization of 2 I_3 impossible over associative fields."
+        },
+        {
+          "name": "ShannonC7.indepWeight_bddAbove",
+          "kind": "theorem",
+          "statement": "[Fintype α] (sep) {w} (hw : ∀ a, 0 ≤ w a) → BddAbove {x | ∃ S, IsSepClique sep S ∧ x = ∑ a ∈ S, w a}",
+          "summary": "Finiteness/supremum existence for indepWeight."
+        },
+        {
+          "name": "ShannonC7.indepWeight_nonneg",
+          "kind": "theorem",
+          "statement": "[Fintype α] {sep} {w} (hw : ∀ a, 0 ≤ w a) → 0 ≤ indepWeight sep w",
+          "summary": "Nonnegativity of the separation-clique weight."
+        },
+        {
+          "name": "ShannonC7.sum_le_indepWeight",
+          "kind": "theorem",
+          "statement": "[Fintype α] {sep} {w} (hw : ∀ a, 0 ≤ w a) {S : Finset α} (hS : IsSepClique sep S) → ∑ a ∈ S, w a ≤ indepWeight sep w",
+          "summary": "Any sep-clique weight is at most indepWeight."
+        },
+        {
+          "name": "ShannonC7.sft_two_state_perron_le_indepWeight",
+          "kind": "theorem",
+          "statement": "sep irreflexive & symmetric → sft : TwoStateDelayedSFT α sep → hw : ∀ a, 0 ≤ w a → v : Fin 2 → ℝ, v ≥ 0, some v i > 0 → (∀ i, lam * v i ≤ (weightMatrix w).mulVec v i) → lam ≤ indepWeight sep w",
+          "summary": "Any nonnegative Collatz-Wielandt sub-eigenvalue of the 2x2 weight matrix is ≤ indepWeight."
+        },
+        {
+          "name": "ShannonC7.sft_two_state_min_row_sum_le_indepWeight",
+          "kind": "theorem",
+          "statement": "sep irreflexive & symmetric → sft → w ≥ 0 → min (M 0 0 + M 0 1) (M 1 0 + M 1 1) ≤ indepWeight sep w",
+          "summary": "Minimum row sum of the weight matrix is ≤ indepWeight."
+        },
+        {
+          "name": "ShannonC7.sft_two_state_charpoly_abs_le_indepWeight",
+          "kind": "theorem",
+          "statement": "sep irreflexive & symmetric → sft → w ≥ 0 → (lam^2 - (M00+M11)*lam + (M00*M11 - M01*M10) = 0) → |lam| ≤ indepWeight sep w",
+          "summary": "Every real eigenvalue (root of the characteristic polynomial) has modulus ≤ indepWeight."
+        }
+      ],
+      "reusable_for": [
+        "Refuting block-PSD cellular sheaf / higher-rank Gram extensions of the Lovasz SDP.",
+        "Non-associative / octonion-valued 'rank' relaxations: the exact octonion certificate and non-associativity witness.",
+        "Automata-theoretic / SFT upper-bound proposals: any 2-state delayed-separation SFT spectral radius collapses to the separation-clique weight."
+      ],
+      "reusable_proof_structures": [
+        "Block-PSD pairing: pair M with X ⊗ (r^{-1} I_r) using hadamard/product positivity and trace normalization to recover a feasible Lovasz matrix and bound ∑ X_ij by t (lines 39-160).",
+        "Exact integer arithmetic (decide) on OctZ: Fano-plane octonion multiplication, conjugation, Gram matrix; octX (3x2) entry table, octGram (3x3) values.",
+        "SFT collapse: 4 two-entry sum inequalities twoState_pair_sum_le / twoState_matrix_nonneg from diag_sep/offdiag_merge/offdiag_acyclic, giving Perron, min-row-sum and characteristic-polynomial bounds against indepWeight."
+      ],
+      "notes": "Imports ShannonC7.StructuralBounds + fin_cases/linarith/norm_num/ring. Uses Matrix.PosSemidef.hadamard from Mathlib (lines 86-96). Single namespace. No data tables; OctZ definitions are small. Names unique."
+    },
+    {
+      "module": "ShannonC7.SlicePotentialBarrier",
+      "path": "ShannonC7/SlicePotentialBarrier.lean",
+      "lines": 591,
+      "declaration_counts": {
+        "def": 2,
+        "theorem": 24,
+        "lemma": 1,
+        "structure": 0,
+        "abbrev": 0,
+        "inductive": 0,
+        "instance": 0,
+        "total_top_level": 27
+      },
+      "role": "1D unanchored slice-potential barrier for strong products C_p ⊠ G and C_7 ⊠ G: a period-p (or ZMod 7) potential V on slices with step cost (S.card) + V(t+1,S') - V(t,S) ≤ μ for every SliceCompat pair bounds α(C_p ⊠ G) ≤ p μ. Also the universal alternating 2-cycle round-trip barrier α(G) ≤ 2 μ (and (p/2) α(G) ≤ p μ), the tight half-card potential V = S.card/2, and certified C7, C7^⊠2, C7^⊠3 instantiations (21/2, 35, 231/2 barriers).",
+      "key_definitions": [
+        {
+          "name": "ShannonC7.SliceCompat",
+          "kind": "def",
+          "signature": "SliceCompat (G : SimpleGraph α) (S S' : Finset α) : Prop := Disjoint S S' ∧ G.IsIndepSet ((S : Set α) ∪ (S' : Set α))",
+          "summary": "Compatibility of two consecutive slice independent sets; exact condition for {i}×S ∪ {i+1}×S' to be independent in C_n ⊠ G."
+        },
+        {
+          "name": "ShannonC7.halfCardPotential",
+          "kind": "def",
+          "signature": "noncomputable def halfCardPotential {α : Type*} (p : ℕ) : Fin p → Finset α → ℝ := fun _ S => (S.card : ℝ) / 2",
+          "summary": "Tight universal period-p potential V _ S = |S|/2 attaining μ = α(G)/2."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.cycleGraph_strongProd_indepNum_le_of_slicePotential",
+          "kind": "theorem",
+          "statement": "[NeZero n] (hn : 2 ≤ n) {G} (V : Fin n → Finset α → ℝ) (μ : ℝ), (∀ t S S', SliceCompat G S S' → S.card + V (t+1) S' - V t S ≤ μ) → ((cycleGraph n ⊠ G).indepNum : ℝ) ≤ n * μ",
+          "summary": "Period-n telescoping slice-potential bound for C_n ⊠ G."
+        },
+        {
+          "name": "ShannonC7.c7_strongProd_indepNum_le_of_slicePotential",
+          "kind": "theorem",
+          "statement": "{G} (V : ZMod 7 → Finset α → ℝ) (μ : ℝ), (∀ t S S', SliceCompat G S S' → S.card + V (t+1) S' - V t S ≤ μ) → ((C7 ⊠ G).indepNum : ℝ) ≤ 7 * μ",
+          "summary": "ZMod 7 version for C7 = ZMod-7 cycle graph strong product with G."
+        },
+        {
+          "name": "ShannonC7.sliceCompat_iff_union_finset, sliceCompat_symm, sliceCompat_empty_right, sliceCompat_empty_left",
+          "kind": "theorem",
+          "statement": "Basic SliceCompat algebra: union-finset equivalence, symmetry, and compatibility with the empty set for independent S.",
+          "summary": "Structural API for SliceCompat."
+        },
+        {
+          "name": "ShannonC7.SliceCompat.left_isIndepSet, right_isIndepSet, card_add_le_indepNum",
+          "kind": "theorem",
+          "statement": "SliceCompat G S S' → G.IsIndepSet S; → G.IsIndepSet S'; → S.card + S'.card ≤ G.indepNum",
+          "summary": "Immediate consequences of slice compatibility."
+        },
+        {
+          "name": "ShannonC7.sliceCompat_of_cycleGraph_strongProd_isIndepSet",
+          "kind": "theorem",
+          "statement": "An independent set of cycleGraph n ⊠ G induces SliceCompat pairs on consecutive slices.",
+          "summary": "Strong-product-to-slice-compatibility extraction bridge."
+        },
+        {
+          "name": "ShannonC7.sliceCompat_iff_cycleGraph_twoSlice_isIndepSet",
+          "kind": "theorem",
+          "statement": "SliceCompat G S S' ↔ the two-slice set {i}×S ∪ {i+1}×S' is independent in cycleGraph n ⊠ G (n ≥ 2).",
+          "summary": "Exact two-slice independence bridge."
+        },
+        {
+          "name": "ShannonC7.sliceCompat_iff_c7_twoSlice_isIndepSet",
+          "kind": "theorem",
+          "statement": "C7 version of the two-slice independence bridge.",
+          "summary": "C7-specific bridge."
+        },
+        {
+          "name": "ShannonC7.slicePotential_barrier_two_mul",
+          "kind": "theorem",
+          "statement": "[Fintype α] (G : SimpleGraph α) {p} [NeZero p] (V : Fin p → Finset α → ℝ) (μ : ℝ), (∀ t S S', SliceCompat G S S' → S.card + V(t+1) S' - V t S ≤ μ) → (G.indepNum : ℝ) ≤ 2 * μ",
+          "summary": "Alternating 2-cycle barrier α(G) ≤ 2μ independent of the period p."
+        },
+        {
+          "name": "ShannonC7.slicePotential_barrier",
+          "kind": "theorem",
+          "statement": "Same hypotheses → ((p : ℝ)/2) * G.indepNum ≤ p * μ",
+          "summary": "Period-p barrier form (p/2) α(G) ≤ p μ; equivalent to the 2-cycle bound when p > 0."
+        },
+        {
+          "name": "ShannonC7.slicePotential_barrier_subtype",
+          "kind": "theorem",
+          "statement": "Subtype/arbitrary-index-set variant of slicePotential_barrier.",
+          "summary": "General index variant of the barrier."
+        },
+        {
+          "name": "ShannonC7.c7_slicePotential_barrier",
+          "kind": "theorem",
+          "statement": "[Fintype α] (G) (V : Fin 7 → Finset α → ℝ) (μ) → (∀ t S S', SliceCompat G S S' → S.card + V(t+1) S' - V t S ≤ μ) → (7/2 : ℝ) * G.indepNum ≤ 7 * μ",
+          "summary": "C7 period-7 barrier."
+        },
+        {
+          "name": "ShannonC7.c7ZMod_slicePotential_barrier",
+          "kind": "theorem",
+          "statement": "ZMod 7 version of c7_slicePotential_barrier.",
+          "summary": "C7 barrier with ZMod 7 potential index."
+        },
+        {
+          "name": "ShannonC7.halfCardPotential_le",
+          "kind": "theorem",
+          "statement": "[Fintype α] (G) {p} [NeZero p] (t : Fin p) (S S') (h : SliceCompat G S S') → (S.card : ℝ) + halfCardPotential p (t+1) S' - halfCardPotential p t S ≤ G.indepNum / 2",
+          "summary": "The half-card potential satisfies the step inequality with μ = α(G)/2: exact tightness."
+        },
+        {
+          "name": "ShannonC7.cycleGraph7_indepNum_eq_three",
+          "kind": "theorem",
+          "statement": "(SimpleGraph.cycleGraph 7).indepNum = 3",
+          "summary": "Base value α(C7) = 3."
+        },
+        {
+          "name": "ShannonC7.c7_slicePotential_barrier_d1",
+          "kind": "theorem",
+          "statement": "(V : Fin 7 → Finset (Fin 7) → ℝ), (∀ t S S', SliceCompat (cycleGraph 7) S S' → S.card + V(t+1) S' - V t S ≤ μ) → (21/2 : ℝ) ≤ 7 * μ",
+          "summary": "Certified period-7 barrier for G = C7, from α(C7) = 3."
+        },
+        {
+          "name": "ShannonC7.c7_slicePotential_barrier_pow1",
+          "kind": "theorem",
+          "statement": "Same for G = strongPowPi (cycleGraph 7) 1 on (Fin 1 → Fin 7) → (21/2 : ℝ) ≤ 7 * μ",
+          "summary": "Certified barrier at C7^1."
+        },
+        {
+          "name": "ShannonC7.c7_slicePotential_barrier_pow2",
+          "kind": "theorem",
+          "statement": "Same for G = strongPowPi (cycleGraph 7) 2 on (Fin 2 → Fin 7) → (35 : ℝ) ≤ 7 * μ",
+          "summary": "Certified barrier at C7^⊠2, from α = 10."
+        },
+        {
+          "name": "ShannonC7.c7_slicePotential_barrier_pow3",
+          "kind": "theorem",
+          "statement": "Same for G = strongPowPi (cycleGraph 7) 3 on (Fin 3 → Fin 7) → (231/2 : ℝ) ≤ 7 * μ",
+          "summary": "Certified barrier at C7^⊠3, from α = 33."
+        }
+      ],
+      "reusable_for": [
+        "Any layered/slice dynamic-programming upper bound on α(C_p ⊠ G) or α(C7 ⊠ G): give a potential with step costs and obtain a certificate automatically.",
+        "Potential-function (telescoping) proofs for transfer-matrix / slice-based bounds; the tight half-card potential gives the exact benchmark μ = α(G)/2 so any new potential must be measured against it.",
+        "Two-slice independence characterization for C_n ⊠ G used when reducing strong-product independent sets."
+      ],
+      "reusable_proof_structures": [
+        "Telescoping: sum step inequalities over t ∈ Fin p or ZMod 7; potentials cancel leaving ∑ |S_t| ≤ p μ and α(C_p ⊠ G) ≤ p μ (cycleGraph_strongProd_indepNum_le_of_slicePotential, c7_strongProd_indepNum_le_of_slicePotential).",
+        "Alternating 2-cycle: apply the step inequality to (S*, ∅) and (∅, S*) (via sliceCompat_empty_left/right), getting |S*| ≤ 2μ for every independent S* hence α(G) ≤ 2μ; period-p congruence gives (p/2)α ≤ pμ (slicePotential_barrier_aux, slicePotential_barrier_two_mul, slicePotential_barrier).",
+        "Bridges: sliceCompat_iff_cycleGraph_twoSlice_isIndepSet / sliceCompat_iff_c7_twoSlice_isIndepSet and sliceCompat_of_cycleGraph_strongProd_isIndepSet convert between independent sets and sequences of SliceCompat slices."
+      ],
+      "notes": "Strict leaf module importing only Defs, CycleC7, SmallPowers, AlphaC7Cube (+ Mathlib big-operators/linarith/norm_num/ring); deliberately never touches AlphaC7Quad.olean (header lines 31-32). Names unique. No data tables; cheap compile relative to the other five."
+    },
+    {
+      "module": "ShannonC7.UniversalSOSAndTensorBarriers",
+      "path": "ShannonC7/UniversalSOSAndTensorBarriers.lean",
+      "lines": 2273,
+      "declaration_counts": {
+        "def": 33,
+        "theorem": 18,
+        "lemma": 41,
+        "structure": 2,
+        "abbrev": 0,
+        "inductive": 0,
+        "instance": 0,
+        "total_top_level": 94
+      },
+      "role": "Three major obstruction families: (1) Universal submultiplicativity no-go: any submultiplicative F with α(C7^⊠k) ≤ F k satisfies (21/2) < F 2, 108 ≤ F 2^2, and Θ(C7)^d ≤ F d (hence ≥ w2b^d) for all d ≥ 1; rules out submultiplicative extensions of finite-power/3-point bounds below 10.5. (2) Theorem O1: exact Tier1a (SA1 + PSD + 2^k-box) collapse: IsTier1aFeasible is Kronecker-closed, the exact rational enclosure 90096/100000 < cos(π/7) < 90097/100000 holds, an explicit exact Q(cos(π/7)) Fourier-cosine certificate M4 on C7^⊠4 attains lovaszThetaC7^4, and tier1aObj(4q) M = lovaszThetaC7^(4q) for all q ≥ 1. (3) Theorem O3: low-degree Boolean & Coppersmith-Winograd tensor barriers: over any field of characteristic 0 no clique tensor of order m ≥ 3 on a graph with a non-edge has Boolean polynomial degree ≤ m-2; the CW_q tensor has slice rank ≤ 3 over every field and is preserved under multilinear restrictions, so no clique tensor of C7, C7^⊠2, C7^⊠3 is a multilinear restriction of CW_q.",
+      "key_definitions": [
+        {
+          "name": "ShannonC7.boxFinset",
+          "kind": "def",
+          "signature": "boxFinset {k : ℕ} (u : Fin k → ZMod 7) : Finset (Fin k → ZMod 7) — the 2^k-box {u + {0,1}^k} in ZMod 7^k",
+          "summary": "Clique box of size 2^k in the cycle power C7^⊠k."
+        },
+        {
+          "name": "ShannonC7.IsTier1aFeasible",
+          "kind": "structure",
+          "signature": "IsTier1aFeasible (k : ℕ) (M : Matrix (Fin k → ZMod 7) (Fin k → ZMod 7) ℝ) : Prop with fields psd : M.PosSemidef; nonneg : ∀ w v, 0 ≤ M w v; diag_one : ∀ w, M w w = 1; adj_zero : ∀ w v, (strongPowPi C7 k).Adj w v → M w v = 0; box_le : ∀ w u, ∑ v ∈ boxFinset u, M w v ≤ 1",
+          "summary": "Tier-1a SDP feasibility on C7^⊠k: symmetric PSD, entrywise nonnegative, unit diagonal, zero on edges, all 2^k-box clique sums ≤ 1."
+        },
+        {
+          "name": "ShannonC7.tier1aObj",
+          "kind": "def",
+          "signature": "noncomputable def tier1aObj (k : ℕ) (M) : ℝ := (∑ w, ∑ v, M w v) / 7^k",
+          "summary": "Normalized Tier-1a objective."
+        },
+        {
+          "name": "ShannonC7.splitFinEquiv",
+          "kind": "def",
+          "signature": "splitFinEquiv (a b : ℕ) : (Fin (a+b) → ZMod 7) ≃ (Fin a → ZMod 7) × (Fin b → ZMod 7)",
+          "summary": "Splits coordinates for Kronecker products of Tier-1a matrices."
+        },
+        {
+          "name": "ShannonC7.kronC7",
+          "kind": "def",
+          "signature": "noncomputable def kronC7 {a b} (M : Matrix (Fin a → ZMod 7) ...) (N : Matrix (Fin b → ZMod 7) ...) : Matrix (Fin (a+b) → ZMod 7) ... := Matrix.submatrix (M ⊗ₖ N) (splitFinEquiv a b) (splitFinEquiv a b)",
+          "summary": "Kronecker product across a+b coordinates."
+        },
+        {
+          "name": "ShannonC7.QcZ, qcZAdd, qcZSmul, qcZMul16, qcZEval, qcZLo10, qcZHi10",
+          "kind": "def",
+          "signature": "QcZ structure (a b d : ℤ) representing a + b*c + d*c^2 with c = cos(π/7); qcZEval x c = a + b*c + d*c^2; qcZMul16 multiplies with scaling 16 using the cubic 8c^3 = 4c^2 + 4c - 1; qcZLo10/qcZHi10 give integer lower/upper bounds on 10^10 * qcZEval",
+          "summary": "Exact integer-coefficient arithmetic in the cubic ring Z[2cos(π/7)]-style representation, with certified interval evaluation at cos(π/7)."
+        },
+        {
+          "name": "ShannonC7.M4",
+          "kind": "def",
+          "signature": "noncomputable def M4 : Matrix (Fin 4 → ZMod 7) (Fin 4 → ZMod 7) ℝ := Matrix.of fun u v => ∑ ξ, (qcZEval (weight4 (orb1 (ξ 0)) ... ) (Real.cos (Real.pi/7)) / 52437840) * Real.cos ((∑ j, ang (ξ j) (u j)) - (∑ j, ang (ξ j) (v j)))",
+          "summary": "Explicit exact Fourier-cosine Tier-1a certificate on C7^⊠4 attaining lovaszThetaC7^4."
+        },
+        {
+          "name": "ShannonC7.HasBoolPolyDegreeLe",
+          "kind": "def",
+          "signature": "HasBoolPolyDegreeLe (m d : ℕ) (T : (Fin m → V) → F) : Prop := ∃ N P : Fin N → (Fin m → V) → F, (∀ r, ∃ S, S.card ≤ d ∧ DependsOnlyOn S (P r)) ∧ ∀ v, T v = ∑ r, P r v",
+          "summary": "Boolean polynomial degree ≤ d (sum of functions depending on at most d coordinates)."
+        },
+        {
+          "name": "ShannonC7.cwTensor",
+          "kind": "def",
+          "signature": "cwTensor (F) [Zero F] [One F] (q : ℕ) (v : Fin 3 → Fin (q+2)) : F — 0/1 tensor with the six defining patterns for Coppersmith-Winograd CW_q",
+          "summary": "Coppersmith-Winograd tensor CW_q over an arbitrary ring."
+        },
+        {
+          "name": "ShannonC7.IsMultilinearRestriction",
+          "kind": "def",
+          "signature": "IsMultilinearRestriction (m : ℕ) (T : (Fin m → V) → F) (R : (Fin m → W) → F) : Prop := ∃ A : Fin m → V → W → F, ∀ v, T v = ∑ w, (∏ i, A i (v i) (w i)) * R w",
+          "summary": "T is obtained from R by an arbitrary multilinear restriction (sum over w of product of local factors)."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.submult_bound_c7_pow2_sq_ge_108",
+          "kind": "theorem",
+          "statement": "(∀ k ≥ 1, α(C7^⊠k) ≤ F k) → (∀ a b ≥ 1, F(a+b) ≤ F a * F b) → (108 : ℝ) ≤ F 2 ^ 2",
+          "summary": "Any submultiplicative upper bound F must satisfy F(2)^2 ≥ 108 (from α(C7^⊠4) ≥ 108)."
+        },
+        {
+          "name": "ShannonC7.submult_bound_c7_pow2_gt_tier1",
+          "kind": "theorem",
+          "statement": "F upper-bounds α(C7^⊠k), submultiplicative, F k ≥ 0 for k ≥ 1 ⇒ (21 : ℝ)/2 < F 2",
+          "summary": "F(2) strictly exceeds the Tier-1 value 10.5 (uses α(C7^⊠10) ≥ 134753)."
+        },
+        {
+          "name": "ShannonC7.submult_bound_c7_pow_ge_shannonCapacity_pow",
+          "kind": "theorem",
+          "statement": "F upper-bounds α(C7^⊠k), submultiplicative, nonnegative ⇒ shannonCapacity (cycleGraph 7)^d ≤ F d for all d ≥ 1",
+          "summary": "Every submultiplicative upper bound dominates Θ(C7)^d at every power."
+        },
+        {
+          "name": "ShannonC7.submult_bound_c7_pow_ge_w2b_pow",
+          "kind": "theorem",
+          "statement": "Same hypotheses ⇒ (c7_lower_num_w2b / c7_lower_den_w2b)^d ≤ F d for all d ≥ 1",
+          "summary": "Quantitative lower bound on submultiplicative functionals from the d=660 W2B record."
+        },
+        {
+          "name": "ShannonC7.boxFinset_isClique",
+          "kind": "theorem",
+          "statement": "∀ u : Fin k → ZMod 7, (strongPowPi C7 k).IsClique (boxFinset u : Set _)",
+          "summary": "Each 2^k-box is a clique of C7^⊠k."
+        },
+        {
+          "name": "ShannonC7.IsTier1aFeasible.ofIndepSet",
+          "kind": "theorem",
+          "statement": "I nonempty independent in C7^⊠k → (the autocorrelation matrix of I) is Tier1a-feasible and tier1aObj k M = |I|",
+          "summary": "Every nonempty independent set yields a feasible Tier-1a matrix with objective equal to its size."
+        },
+        {
+          "name": "ShannonC7.IsTier1aFeasible.kronecker",
+          "kind": "theorem",
+          "statement": "IsTier1aFeasible a M → IsTier1aFeasible b N → IsTier1aFeasible (a+b) (kronC7 M N) ∧ tier1aObj (a+b) (kronC7 M N) = tier1aObj a M * tier1aObj b N",
+          "summary": "Kronecker-product closure of Tier-1a feasibility with multiplicative objective."
+        },
+        {
+          "name": "ShannonC7.cos_pi_div_seven_bounds",
+          "kind": "theorem",
+          "statement": "(90096 : ℝ)/100000 < Real.cos (Real.pi/7) ∧ Real.cos (Real.pi/7) < (90097 : ℝ)/100000",
+          "summary": "Exact rational enclosure of cos(π/7) by 90096/100000 < cos < 90097/100000."
+        },
+        {
+          "name": "ShannonC7.lovaszThetaC7_pow_four_eq",
+          "kind": "theorem",
+          "statement": "lovaszThetaC7 ^ 4 = qcZEval ⟨2793, -15680, 14112⟩ (Real.cos (Real.pi / 7))",
+          "summary": "Exact cubic-ring evaluation identity for ϑ(C7)^4."
+        },
+        {
+          "name": "ShannonC7.M4_isTier1aFeasible",
+          "kind": "theorem",
+          "statement": "IsTier1aFeasible 4 M4 := by ...",
+          "summary": "Feasibility of the explicit Fourier-cosine certificate M4 (long proof, ~200 lines, lines 1416-1614)."
+        },
+        {
+          "name": "ShannonC7.M4_tier1aObj_eq",
+          "kind": "theorem",
+          "statement": "tier1aObj 4 M4 = lovaszThetaC7 ^ 4",
+          "summary": "Objective value of M4 equals ϑ(C7)^4 (lines 1615-1693)."
+        },
+        {
+          "name": "ShannonC7.tier1a_c7_pow4_exact_collapse",
+          "kind": "theorem",
+          "statement": "∃ M : Matrix (Fin 4 → ZMod 7) (Fin 4 → ZMod 7) ℝ, IsTier1aFeasible 4 M ∧ tier1aObj 4 M = lovaszThetaC7 ^ 4",
+          "summary": "Exact Tier-1a collapse at C7^⊠4: the SDP relaxation has optimum exactly ϑ(C7)^4."
+        },
+        {
+          "name": "ShannonC7.tier1a_c7_pow_4q_exact_collapse",
+          "kind": "theorem",
+          "statement": "∀ q : ℕ, 1 ≤ q → ∃ M, IsTier1aFeasible (4*q) M ∧ tier1aObj (4*q) M = lovaszThetaC7 ^ (4*q)",
+          "summary": "Theorem O1 all-multiples collapse via Kronecker powers of M4."
+        },
+        {
+          "name": "ShannonC7.no_low_degree_clique_tensor",
+          "kind": "theorem",
+          "statement": "[Field F] [CharZero F] {G} {m} (hm : 3 ≤ m) {u w} (hne : u ≠ w) (hnadj : ¬ G.Adj u w) {T : (Fin m → V) → F}, IsCliqueTensor G m T → ¬ HasBoolPolyDegreeLe m (m - 2) T",
+          "summary": "O3a: over characteristic 0 no clique tensor of order m ≥ 3 on a non-complete graph has Boolean polynomial degree ≤ m-2."
+        },
+        {
+          "name": "ShannonC7.cwTensor_hasSliceRankLe_three",
+          "kind": "theorem",
+          "statement": "[CommRing F] (q : ℕ) → HasSliceRankLe 3 (cwTensor F q) 3",
+          "summary": "O3b: the Coppersmith-Winograd tensor CW_q has slice rank ≤ 3 over every field/commutative ring."
+        },
+        {
+          "name": "ShannonC7.HasSliceRankLe.multilinearRestrict",
+          "kind": "theorem",
+          "statement": "[Fintype W] [CommSemiring F] {m k} {T : (Fin m → V) → F} {R : (Fin m → W) → F}, HasSliceRankLe m R k → IsMultilinearRestriction m T R → HasSliceRankLe m T k",
+          "summary": "Slice rank is monotone under arbitrary multilinear restrictions."
+        },
+        {
+          "name": "ShannonC7.c7_no_cwTensor_restriction",
+          "kind": "theorem",
+          "statement": "[Field F] (q : ℕ) {T : (Fin 3 → Fin 7) → F}, IsCliqueTensor (cycleGraph 7) 3 T → ¬ IsMultilinearRestriction 3 T (cwTensor F q)",
+          "summary": "No order-3 clique tensor of C7 is a multilinear restriction of CW_q."
+        },
+        {
+          "name": "ShannonC7.c7_pow2_no_cwTensor_restriction",
+          "kind": "theorem",
+          "statement": "[Field F] (q : ℕ) {T : (Fin 3 → Fin 2 → Fin 7) → F}, IsCliqueTensor (strongPowPi (cycleGraph 7) 2) 3 T → ¬ IsMultilinearRestriction 3 T (cwTensor F q)",
+          "summary": "Same obstruction for C7^⊠2 order-3 clique tensors."
+        },
+        {
+          "name": "ShannonC7.c7_pow3_no_cwTensor_restriction",
+          "kind": "theorem",
+          "statement": "[Field F] (q : ℕ) {T : (Fin 3 → Fin 3 → Fin 7) → F}, IsCliqueTensor (strongPowPi (cycleGraph 7) 3) 3 T → ¬ IsMultilinearRestriction 3 T (cwTensor F q)",
+          "summary": "Same obstruction for C7^⊠3 order-3 clique tensors."
+        }
+      ],
+      "reusable_for": [
+        "Submultiplicativity no-go tests: to refute a proposed submultiplicative upper-bound functional F on C7, it suffices to check F(2) ≤ 10.5 or F(2)^2 < 108 (or F(d) < Θ(C7)^d).",
+        "Any 'Tier-1a' style SDP with unit-diagonal PSD + nonneg + 2^k-box constraints: exact collapse to ϑ(C7)^{4q}; M4 is an explicit rational/cos(π/7) feasible certificate.",
+        "Tensor-rank barrier arguments: order-m clique tensors of C7 powers cannot have Boolean degree ≤ m-2, nor factor through CW_q by multilinear restrictions.",
+        "Exact Q(cos(π/7)) arithmetic package (QcZ, qcZMul16, qcZLo10/qcZHi10) for any future trigonometric certificate at the 7th root."
+      ],
+      "reusable_proof_structures": [
+        "Submultiplicative iteration submult_pow_iter: F(n*d) ≤ (F d)^n from submultiplicativity and nonnegativity; used with the d=10 record (134753) to force F(2) > 21/2.",
+        "Kronecker closure of Tier-1a (splitFinEquiv, kronC7, IsTier1aFeasible.kronecker); box-clique constraint from boxFinset_isClique; independent-set autocorrelation witness IsTier1aFeasible.ofIndepSet.",
+        "Exact cubic-ring arithmetic: QcZ = a + b c + d c^2 with c = cos(π/7), qcZEval_mul16 using the cubic 8c^3 = 4c^2 + 4c - 1, qcZLo10_le/le_qcZHi10 certify sign by integer interval arithmetic; pairCos_eq_qcZEval, lovaszThetaC7_pow_four_eq.",
+        "M4 construction via Fourier-cosine sums: weight4/m4SumZ/m4BoxSumZ, permutation averaging (count4_perm, weight4_perm, qcZEval_m4SumZ_perm), M4_eq_sum_pat / M4_eq_qcZEval, then sign/certification via qcZ bounds (M4_isTier1aFeasible).",
+        "Boolean polynomial degree lower bound: falling-factorial polynomial toolkit (nat_desc_choose_identity, card_bool_slice_ext, descPoly, descPoly_natDegree, descPoly_eval_nat) and polynomial root counting against a non-edge; no_low_degree_clique_tensor.",
+        "CW tensor slice decomposition into ≤ 3 slices (cwTensor_hasSliceRankLe_three) plus monotonicity under multilinear restrictions (HasSliceRankLe.multilinearRestrict) for c7_*_no_cwTensor_restriction."
+      ],
+      "notes": "Imports Defs, Fekete, CycleC7, Lovasz, LovaszC7, CubicBounds, SmallPowers, W2BLower, Pow20Lower, HigherOrderPartitionRank + Mathlib Polynomial.Roots, Fin.Tuple.Sort, Nat.Factorial, tactics. Heavy file (2273 lines); long private arithmetic/proof blocks but no large data tables. Uses IsCliqueTensor/HasSliceRankLe from HigherOrderPartitionRank. Names unique."
+    },
+    {
+      "module": "ShannonC7.MinrankLower",
+      "path": "ShannonC7/MinrankLower.lean",
+      "lines": 2401,
+      "declaration_counts": {
+        "def": 37,
+        "theorem": 40,
+        "lemma": 13,
+        "structure": 2,
+        "abbrev": 2,
+        "inductive": 3,
+        "instance": 0,
+        "total_top_level": 97
+      },
+      "role": "Universal (arbitrary-field) Haemers minrank lower bounds certified by pure-kernel Singleton Arc Consistency (SAC) refutation traces: minrk_F(C7^⊠2) ≥ 12 (exceeding ϑ(C7)^2 ≈ 11.0069) refuting rank r = 11 via 18 shaves and 343 rules; minrk_F(C7^⊠3) ≥ 35 refuting rank r = 34 via 28 shaves and 1025 rules. Also fixes a typo in verify_bundle.py:636 (v[wj,c]=1 → sound neForceU0 rule u[wi,c]=1). All algebraic normalization works over any field F; finite SAC traces are verified purely in the Lean 4 kernel by decide, independent of AlphaC7Quad, AlphaC7Cube and FinitePowerUpper.",
+      "key_definitions": [
+        {
+          "name": "ShannonC7.pullGraph, ShannonC7.pullGraphIso",
+          "kind": "def",
+          "signature": "pullGraph (e : V ≃ W) (H : SimpleGraph W) : SimpleGraph V; pullGraphIso e H : pullGraph e H ≃g H",
+          "summary": "Transport a graph along an equivalence; the isomorphism used for rank invariance."
+        },
+        {
+          "name": "ShannonC7.strongPowPi2IsoProd",
+          "kind": "def",
+          "signature": "strongPowPi2IsoProd (G : SimpleGraph V) : strongPowPi G 2 ≃g (G ⊠ G)",
+          "summary": "Isomorphism between the textbook two-coordinate power and G ⊠ G."
+        },
+        {
+          "name": "ShannonC7.fin49EquivProd7, ShannonC7.fin343EquivPi3",
+          "kind": "def",
+          "signature": "fin49EquivProd7 : Fin 49 ≃ Fin 7 × Fin 7; fin343EquivPi3 : Fin 343 ≃ (Fin 3 → Fin 7)",
+          "summary": "Explicit computable vertex enumerations for C7^⊠2 and C7^⊠3 used by the SAC machines."
+        },
+        {
+          "name": "ShannonC7.c7NonAdjCoord, c7Pow2NonAdjNat, c7Pow3NonAdjNat",
+          "kind": "def",
+          "signature": "c7NonAdjCoord (a b : ℕ) : Bool; c7Pow2NonAdjNat (x y : ℕ) : Bool; c7Pow3NonAdjNat (x y : ℕ) : Bool",
+          "summary": "Computable non-adjacency tests on Fin 7, Fin 49, Fin 343 for the three powers."
+        },
+        {
+          "name": "ShannonC7.Node8, Tree512",
+          "kind": "def",
+          "signature": "structure Node8 (α : Type) with 8 fields; get8Fin/set8Fin/get8/set8/map8; abbrev Tree512 (α : Type) := Node8 (Node8 (Node8 α)); get512/set512/map512",
+          "summary": "Pure 8-ary trie data structure providing 512-slot state arrays for the SAC rows."
+        },
+        {
+          "name": "ShannonC7.RowState, SacState",
+          "kind": "structure",
+          "signature": "structure RowState where uZ uNZ vZ vNZ : ℕ (deriving DecidableEq); abbrev SacState := Tree512 RowState",
+          "summary": "One SAC row's four bitmask fields (u-zero, u-nonzero, v-zero, v-nonzero) and the whole 512-row state."
+        },
+        {
+          "name": "ShannonC7.ContraStep, UnitStep, SacTrace",
+          "kind": "inductive",
+          "signature": "ContraStep | diagEmpty (wi) | neContra (wi wj c0); UnitStep | diagUnit | neForceV0 | neForceU0 | neForceBoth1; SacTrace | contra s | block (units : List UnitStep) (next) | shave (isU : Bool) (wi c0 : ℕ) (testZero : Bool) (branch rest)",
+          "summary": "Instruction language of the kernel-checked SAC refutation traces."
+        },
+        {
+          "name": "ShannonC7.allLt, hasBit, candMask, checkInit, initState, verifyContra, applyUnit, applyUnits, setBitRow, verifyTraceAux, verifyTrace",
+          "kind": "def",
+          "signature": "Boolean verifier functions over ℕ bitmasks and Tree512 state: allLt n p, hasBit x c, candMask allMask uZ vZ, checkInit n_rem m initMasks nonadjI, initState initMasks, verifyContra r n_rem allMask nonadj st s, applyUnit r n_rem allMask nonadj st u, applyUnits ..., setBitRow ..., verifyTraceAux/verifyTrace r n_rem nonadj st tr",
+          "summary": "Kernel-computable execution engine for SAC traces; reduced to Bool equalities checked by decide."
+        },
+        {
+          "name": "ShannonC7.k2ITree, k2RemTree, k2InitMasks, k2Trace, k3ITree, k3RemTree, k3InitMasks, k3Trace",
+          "kind": "def",
+          "signature": "(private) Tree512 Nat trees and SacTrace data: k2* for rank-11 refutation on Fin 49; k3* for rank-34 refutation on Fin 343.",
+          "summary": "The explicit certificate data (independent-set lists I, remaining vertex lists, initial masks, refutation traces)."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.IsFittingMatrix.comap_iso",
+          "kind": "theorem",
+          "statement": "(e : G ≃g H) → IsFittingMatrix H M → IsFittingMatrix G (M.submatrix e.toEquiv e.toEquiv)",
+          "summary": "Fitting matrices pull back along graph isomorphisms."
+        },
+        {
+          "name": "ShannonC7.rank_ge_of_iso",
+          "kind": "theorem",
+          "statement": "(e : G ≃g H) → IsFittingMatrix H M → (∀ N, IsFittingMatrix G N → k ≤ N.rank) → k ≤ M.rank",
+          "summary": "Transfers rank lower bounds across graph isomorphisms (uses Matrix.rank_submatrix)."
+        },
+        {
+          "name": "ShannonC7.c7NonAdjCoord_sound, c7Pow2NonAdjNat_sound, c7Pow3NonAdjNat_sound",
+          "kind": "theorem",
+          "statement": "c7NonAdjCoord a b = true → a ≠ b ∧ ¬ (cycleGraph 7).Adj a b (and analogous statements for pullGraph fin49EquivProd7 (C7 ⊠ C7) and pullGraph fin343EquivPi3 (strongPowPi C7 3))",
+          "summary": "Soundness of the computable non-adjacency tests."
+        },
+        {
+          "name": "ShannonC7.exists_normalized_factorization_of_fitting",
+          "kind": "theorem",
+          "statement": "{N m r} (hmr : m ≤ r) [Field F] {G : SimpleGraph (Fin N)} {M}, IsFittingMatrix G M → M.rank ≤ r → I : Fin m → Fin N injective and pairwise non-adjacent → ∃ U V : Fin N → Fin r → F, (∀ x, ∑ c, U x c * V x c ≠ 0) ∧ (∀ x y, x ≠ y → ¬ G.Adj x y → ∑ c, U x c * V y c = 0) ∧ (∀ w a, w ≠ I a → ¬ G.Adj w (I a) → U w ⟨a⟩ = 0 ∧ V w ⟨a⟩ = 0)",
+          "summary": "Algebraic normalization: a rank-≤ r fitting matrix on a graph with an independent m-set (m ≤ r) admits a rank-r UV factorization with nonzero diagonal, orthogonality on non-edges, and zero columns on non-neighbours of I."
+        },
+        {
+          "name": "ShannonC7.allLt_iff",
+          "kind": "theorem",
+          "statement": "allLt n p = true ↔ ∀ i : ℕ, i < n → p i = true",
+          "summary": "Bit-list bound checker correctness."
+        },
+        {
+          "name": "ShannonC7.hasBit_eq_testBit",
+          "kind": "theorem",
+          "statement": "hasBit x c = x.testBit c",
+          "summary": "Computable bit test equals Nat.testBit."
+        },
+        {
+          "name": "ShannonC7.testBit_candMask",
+          "kind": "theorem",
+          "statement": "testBit (candMask allMask uZ vZ) c = ... characterising the candidate mask by the uZ/vZ masks",
+          "summary": "Specification lemma for the candidate mask."
+        },
+        {
+          "name": "ShannonC7.sac_refutation_sound",
+          "kind": "theorem",
+          "statement": "{N m r n_rem} (hmr : m ≤ r) (hnrem : n_rem ≤ 512) [Field F] {G : SimpleGraph (Fin N)} {M : Matrix (Fin N) (Fin N) F}, IsFittingMatrix G M → M.rank ≤ r → (I : Fin m → Fin N) injective and independent → (rem : Fin n_rem → Fin N) → nonadj/nonadjI Bool tests verifiably sound → checkInit n_rem m initMasks nonadjI = true → verifyTrace r n_rem nonadj (initState initMasks) tr = true → False",
+          "summary": "Master soundness theorem: a valid refutation trace for rank bound r contradicts the existence of a rank-≤ r fitting matrix. The whole SAC verification is sound for every field F."
+        },
+        {
+          "name": "ShannonC7.k2_I_bounds, k2_rem_bounds, k2_I_indep, k2_checkInit_ok, k2_verifyTrace_ok",
+          "kind": "theorem (private)",
+          "statement": "Kernel decide/boolean checks on the k2 certificate: allLt 10 (get512 k2ITree a < 49), allLt ... k2RemTree ..., pairwise independence of k2 I, checkInit ok, verifyTrace ok",
+          "summary": "Certificate validity checks for the rank-11 refutation on C7^⊠2."
+        },
+        {
+          "name": "ShannonC7.haemers_minrank_c7_sq_ge_twelve",
+          "kind": "theorem",
+          "statement": "[Field F] (M : Matrix (Fin 7 × Fin 7) (Fin 7 × Fin 7) F), IsFittingMatrix (C7 ⊠ C7) M → 12 ≤ M.rank",
+          "summary": "Haemers minrank(C7 ⊠ C7) ≥ 12 over every field."
+        },
+        {
+          "name": "ShannonC7.haemers_minrank_c7_pow2_ge_twelve",
+          "kind": "theorem",
+          "statement": "[Field F] (M : Matrix (Fin 2 → Fin 7) (Fin 2 → Fin 7) F), IsFittingMatrix (strongPowPi C7 2) M → 12 ≤ M.rank",
+          "summary": "Public entry: universal minrank lower bound 12 on the textbook C7^⊠2 over every field."
+        },
+        {
+          "name": "ShannonC7.haemers_minrank_c7_strongPow2_ge_twelve",
+          "kind": "theorem",
+          "statement": "[Field F] (M : Matrix (StrongPowV (Fin 7) 2) ... F), IsFittingMatrix (strongPow C7 2) M → 12 ≤ M.rank",
+          "summary": "Nested-power presentation of the rank-12 bound."
+        },
+        {
+          "name": "ShannonC7.haemers_minrank_c7_zmod_sq_ge_twelve",
+          "kind": "theorem",
+          "statement": "[Field F] (M : Matrix (ZMod 7 × ZMod 7) ... F), IsFittingMatrix (C7 ⊠ C7) M → 12 ≤ M.rank",
+          "summary": "ZMod 7 presentation of the rank-12 bound."
+        },
+        {
+          "name": "ShannonC7.haemers_minrank_c7_zmod_strongPow2_ge_twelve",
+          "kind": "theorem",
+          "statement": "[Field F] (M : Matrix (StrongPowV (ZMod 7) 2) ... F), IsFittingMatrix (strongPow C7 2) M → 12 ≤ M.rank",
+          "summary": "ZMod 7 nested-power presentation of the rank-12 bound."
+        },
+        {
+          "name": "ShannonC7.haemers_c7_pow2_exceeds_lovasz",
+          "kind": "theorem",
+          "statement": "[Field F] (M : Matrix (Fin 2 → Fin 7) (Fin 2 → Fin 7) F), IsFittingMatrix (strongPowPi C7 2) M → lovaszThetaC7 ^ 2 < (M.rank : ℝ)",
+          "summary": "Every fitting matrix of C7^⊠2 over every field has rank strictly exceeding ϑ(C7)^2 (≈ 11.0069)."
+        },
+        {
+          "name": "ShannonC7.haemers_minrank_c7_pow3_ge_thirtyfive",
+          "kind": "theorem",
+          "statement": "[Field F] (M : Matrix (Fin 3 → Fin 7) (Fin 3 → Fin 7) F), IsFittingMatrix (strongPowPi C7 3) M → 35 ≤ M.rank",
+          "summary": "Public entry: universal minrank lower bound 35 on C7^⊠3 over every field."
+        },
+        {
+          "name": "ShannonC7.haemers_minrank_c7_strongPow3_ge_thirtyfive",
+          "kind": "theorem",
+          "statement": "[Field F] (M : Matrix (StrongPowV (Fin 7) 3) ... F), IsFittingMatrix (strongPow C7 3) M → 35 ≤ M.rank",
+          "summary": "Nested-power presentation of the rank-35 bound."
+        },
+        {
+          "name": "ShannonC7.haemers_minrank_c7_zmod_strongPow3_ge_thirtyfive",
+          "kind": "theorem",
+          "statement": "[Field F] (M : Matrix (StrongPowV (ZMod 7) 3) ... F), IsFittingMatrix (strongPow C7 3) M → 35 ≤ M.rank",
+          "summary": "ZMod 7 nested-power presentation of the rank-35 bound (last theorem of the file)."
+        },
+        {
+          "name": "ShannonC7.k2_fin49_rank_ge_twelve, ShannonC7.k3_fin343_rank_ge_thirtyfive",
+          "kind": "theorem (private)",
+          "statement": "Fin 49 / Fin 343 formulations of the rank ≥ 12 / rank ≥ 35 lower bounds (after contradiction from M.rank ≤ 11 / ≤ 34, using the soundness theorem and the kernel-checked traces).",
+          "summary": "Internal finite-index engine results feeding the public universal statements."
+        }
+      ],
+      "reusable_for": [
+        "Universal field-independent minrank lower bounds: any Haemers/minrank argument on C7^⊠2, C7^⊠3 can cite 12 and 35 directly (no field or characteristic restriction).",
+        "HigherOrderPartitionRank's clique-tensor obstructions use these bounds.",
+        "The SAC trace verifier + soundness theorem is a reusable pure-kernel certificate checker for any finite Singleton-arc-consistency refutation over bitmask state (RowState, Tree512, SacTrace, verifyTrace).",
+        "Generalized straight-line factorization normalization for fitting matrices (exists_normalized_factorization_of_fitting) usable in other rank lower-bound proofs."
+      ],
+      "reusable_proof_structures": [
+        "Algebraic normalization + contradiction: from a fitting matrix M of rank ≤ r and an independent set I of size m (m ≤ r), produce U, V : Fin N → Fin r → F with nonzero diagonals, non-edge orthogonality and column-zero conditions on non-neighbors of I, then propagate forced zeros/nonzeros through the SAC rules to a contradiction.",
+        "SAC soundness by state invariants: rowCompat/stateCompat relate (U,V) to RowState bitmasks; private lemmas verifyContra_sound, applyUnit_sound, applyUnits_sound, setBitRow_sound_true, verifyTraceAux_sound, prove that every trace step preserves the invariant; sac_refutation_sound reduces to Boolean evaluation of the trace.",
+        "Kernel boolean certificate evaluation: allLt_iff, hasBit_eq_testBit, testBit_candMask, candMask, checkInit; the big data traces k2Trace/k3Trace are checked by decide in the kernel (no native_decide).",
+        "Graph isomorphism transport: rank_ge_of_iso with Matrix.rank_submatrix and IsFittingMatrix.comap_iso, strongPowPi2IsoProd, pullGraphIso fin49EquivProd7 / fin343EquivPi3, strongPowEquivPi, strongPowCongr."
+      ],
+      "notes": "Imports Defs, CycleC7, Haemers, CubicBounds + Mathlib LinearAlgebra.Dimension.Constructions/Free, FinCases, NormNum. Contains very large data definitions (k2Trace, k3Trace ~ hundreds of lines each; k2*_ok theorems lines 2180-2203, 2305-2333) and many private helper lemmas (rowCompat_*, prod_zero_of_candMask_false, sum_eq_zero_of_candMask_zero, sum_eq_single_of_candMask_pow, sum_eq_pair_of_candMask_or). Heavy compile cost expected. Uses IsFittingMatrix from Haemers.lean. Names unique among the six modules."
+    }
+  ],
+  "cross_module_notes": "All six modules live in the single namespace ShannonC7 and are closed with end ShannonC7. Dependency order: SlicePotentialBarrier is a strict leaf (Defs, CycleC7, SmallPowers, AlphaC7Cube only; module header says it is designed not to touch AlphaC7Quad.olean). MinrankLower imports Defs, CycleC7, Haemers, CubicBounds. HigherOrderPartitionRank imports Haemers and MinrankLower (so its universal 12/35 theorems depend on the SAC certificates). ConicSubmultCollapse imports ComplementDuality. SheafAndSFTBarriers imports StructuralBounds. UniversalSOSAndTensorBarriers imports Defs, Fekete, CycleC7, Lovasz, LovaszC7, CubicBounds, SmallPowers, W2BLower, Pow20Lower and HigherOrderPartitionRank (heavy, highest import degree). Shared primitives defined elsewhere: IsFittingMatrix (Haemers.lean) is used by MinrankLower, HigherOrderPartitionRank; lovaszThetaC7 (LovaszC7.lean) and lovaszTheta; strongPowPi/C7 (Defs/CycleC7); IsCliqueTensor/HasSliceRankLe (HigherOrderPartitionRank) reused by UniversalSOSAndTensorBarriers; c7_lower_num_w2b (W2BLower); alpha_c7_pow10_ge_134753 (Pow20Lower). Schema note: these six files define no new Fintype/Decidable instances and have no giant 20k-declaration data-table growth; MinrankLower's data tables are the only large literal definitions (Tree512/SacTrace). Counts above are top-level declaration counts via grep and include private declarations. Duplicate check (grep over ShannonC7/ for each public name) confirms all listed names are unique to their module; ShannonC7/Main.lean lists these exact public entry theorem names.",
+  "prior_art_check": {
+    "archive_search": "Attempted as mandated: `PYTHONDONTWRITEBYTECODE=1 python3 -B -W error scripts/archive_search.py \"Schur product\" --lean` and `... \"Hadamard determinant PSD\" --lean`; both fail on this macOS workspace with FileNotFoundError: '/System/Volumes/Data/home/callard/shannon/.agents/state' (script hardcodes /home/callard paths). Lead confirmed archive_search.py is broken in this workspace. Fallback: grep over ShannonC7/ and the staged Mathlib sources.",
+    "grep_shannonC7_schur_hadamard": "grep -rnE 'Schur|schur|hadamard|Hadamard|entrywise' ShannonC7 -> 29 matches. Relevant: AsymptoticSpectrumProbe.lean:449,560-575 (uses hX_ext_psd.hadamard hG_ext_psd, Matrix.hadamard_apply); StructuralBounds.lean:2107-2147 (X.hadamard cert.psd); SheafAndSFTBarriers.lean:86-96 (Y.hadamard / hM_psd.hadamard); ConicSubmultCollapse.lean:19,75,583,1332 (entrywise wording only); UniversalSOSAndTensorBarriers.lean:36 (entrywise nonnegative wording); Stage21C2Records.lean:1658 (comment about Hadamard product M i j * M j i). No `det` + Hadamard lemma exists in ShannonC7.",
+    "grep_new_names": "grep -rnE 'det_hadamard|det_mul_le_det|corr2|Schur2x2|SchurProduct' ShannonC7 -> no matches. New names in SchurProduct2x2.lean are unique.",
+    "grep_staged_mathlib": "Mathlib v4.32.2 has Matrix.PosSemidef.hadamard (Mathlib/Analysis/Matrix/Order.lean:239) and Matrix.PosDef.hadamard (order.lean:255) — the general Schur Product Theorem; hence a bare 2x2 PSD statement is a specialization, not new. Grep for `det.*[Hh]adamard|[Hh]adamard.*det|Oppenheim|schur.*det` over staged Mathlib returns only unrelated HadamardMatrix.lean results (det A * star det A = n^n); no determinant inequality for the Hadamard product was found in Mathlib. The exact 2x2 identity and determinant inequality proved in SchurProduct2x2.lean are therefore new Lean content (elementary 2x2 algebra)."
+  }
+}

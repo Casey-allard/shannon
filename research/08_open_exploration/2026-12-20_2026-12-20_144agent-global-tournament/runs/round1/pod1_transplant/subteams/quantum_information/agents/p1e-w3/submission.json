@@ -1,0 +1,79 @@
+{
+  "agent": "p1e-w3",
+  "pod": "pod1_transplant",
+  "subteam": "quantum_information",
+  "claim": "Exact no-go audit of quantum/non-signaling global-in-d operations on C7: (1) the non-signaling assisted independence number equals the fractional packing / fractional clique-cover number (Bucket 1), equals |V|/omega on vertex-transitive graphs, is multiplicative, and takes exact values C5=5/2, C7=7/2, Cbar7=7/3, C5^2=25/4, C7^2=49/4, C7 x Cbar7=49/6, so the NS candidate fails Species-2 Gate 3 on C7 (7/2 > vartheta(C7)=3.317667207394...); (2) every entanglement-assisted / Schrijver-Szegedy upper bound satisfies alpha(G)<=alpha*(G)<=floor(vartheta(G)), hence Theta*(G)=sup_d alpha*(G^d)^(1/d)<=vartheta(G), so any such functional bounded by vartheta fails the strict Gate 3 requirement on Cbar7 unconditionally, with exact one-shot values alpha*(C5)=2, alpha*(C7)=3, alpha*(Cbar7)=2, alpha*(C5^2)=5, 10<=alpha*(C7^2)<=11; (3) the integer floor contraction r_d=floor(vartheta(C7)^d)^(1/d) satisfies 0<=vartheta-r_d<=1/(d r_d^(d-1))->0, so even granting the exact integer floor in every dimension d gives rate ceiling vartheta(C7), not a strict gap.",
+  "status": "proved (written proof)",
+  "status_detail": "Written proofs of the three no-go statements, with computer-assisted exact arithmetic certificates in Z[rho], rho=2cos(pi/7), and exact rational interval arithmetic; Decimal/float residuals are display only.",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": [
+    "script.py",
+    "candidate/evaluate.py",
+    "candidate_ea_floor/evaluate.py"
+  ],
+  "outputs": [
+    "output.json",
+    "script_stdout.txt",
+    "candidate/output.json",
+    "candidate/gate_result.json",
+    "candidate_ea_floor/output.json",
+    "candidate_ea_floor/gate_result.json"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "script.py",
+    "output.json",
+    "script_stdout.txt",
+    "candidate/manifest.json",
+    "candidate/evaluate.py",
+    "candidate/output.json",
+    "candidate/gate_result.json",
+    "candidate_ea_floor/manifest.json",
+    "candidate_ea_floor/evaluate.py",
+    "candidate_ea_floor/output.json",
+    "candidate_ea_floor/gate_result.json"
+  ],
+  "candidate_kills": [
+    {
+      "candidate_id": "POD1E-W3-NS-FRAC-PACK",
+      "path": "candidate/",
+      "gate_passed": false,
+      "gate_exit_code": 2,
+      "failed_checks": [
+        "gate3.C7_below_vartheta"
+      ],
+      "reason": "Non-signaling fractional-packing functional equals Bucket 1 fractional clique cover; 7/2 > vartheta(C7)."
+    },
+    {
+      "candidate_id": "POD1E-W3-EA-FLOOR-KILL",
+      "path": "candidate_ea_floor/",
+      "gate_passed": false,
+      "gate_exit_code": 2,
+      "failed_checks": [
+        "gate0.known_lower_bound.C7",
+        "gate1.submultiplicative.C5_sq",
+        "gate1.submultiplicative.C7_sq",
+        "gate1.submultiplicative.C7_x_Cbar7",
+        "gate2.C5",
+        "gate3.Cbar7_above_vartheta",
+        "complement_duality.C7_Cbar7"
+      ],
+      "reason": "Integer floor of vartheta (Beigi upper bound on alpha*) is not strong-product submultiplicative and fails C5 calibration."
+    }
+  ],
+  "falsifier": "Theorem 1: a finite graph with alpha_ns(G) != chi_bar_f(G), or non-multiplicativity of the fractional packing number, or a shared-gate run where candidate/ passes. Theorem 2: a graph with alpha*(G) > floor(vartheta(G)) or a valid EA/tracial/operator-system upper bound <= vartheta violating Gate 3 on Cbar7. Theorem 3: some d with floor(vartheta(C7)^d)^(1/d) >= vartheta(C7), or a uniform epsilon>0 with floor(vartheta(C7)^d)^(1/d) <= vartheta(C7)-epsilon for all d.",
+  "closed_bucket_check": {
+    "closest_buckets": [
+      1,
+      2,
+      3,
+      7,
+      10,
+      28
+    ],
+    "why_not_closed": "No new asymmetric spectral point and no closed assumption claimed broken. The non-signaling operation collapses exactly to Bucket 1 (fractional clique cover / nonnegative packing, value 7/2 = 3.5 on C7); the entanglement-assisted / Schrijver-Szegedy / operator-system operation is capped pointwise by vartheta (Buckets 2,3,10), so it cannot exceed vartheta(Cbar7) as Gate 3 requires; Buckets 7 and 28 were recalled and not re-proposed. The NS and EA-floor candidates are retained as gate kills."
+  },
+  "gate_version": "2026-12-20-v5"
+}

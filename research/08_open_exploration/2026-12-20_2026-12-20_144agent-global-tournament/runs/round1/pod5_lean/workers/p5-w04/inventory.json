@@ -1,0 +1,265 @@
+{
+  "worker": "p5-w04",
+  "assignment": "finite-power exact & record certificates inventory + standalone FinitePowerArithmetic.lean",
+  "scan_date": "2026-12-20",
+  "repo_lean_root": "ShannonC7/ (read-only; declaration counts from a parser that strips leading `set_option ... in` / attribute prefixes)",
+  "modules": [
+    {
+      "module": "ShannonC7.SmallPowers",
+      "path": "ShannonC7/SmallPowers.lean",
+      "lines": 1024,
+      "declaration_counts": {"theorem": 43, "def": 19, "instance": 1},
+      "private_declarations": 35,
+      "public_declarations": 28,
+      "key_definitions": [
+        {"name": "ShannonC7.isoCompl", "kind": "def", "signature": "isoCompl {V W : Type*} {G : SimpleGraph V} {H : SimpleGraph W} (e : G ≃g H) : Gᶜ ≃g Hᶜ", "summary": "Complement functor on graph isomorphisms."},
+        {"name": "ShannonC7.c7Pow3Trie", "kind": "def", "signature": "c7Pow3Trie : Trie7 3", "summary": "Canonical 33-word independent set of C7^⊠3 as a sparse radix-7 trie (33 leaves)."},
+        {"name": "ShannonC7.c7Pow4Trie", "kind": "def", "signature": "c7Pow4Trie : Trie7 4", "summary": "Canonical 108-word independent set of C7^⊠4 as a sparse radix-7 trie."},
+        {"name": "ShannonC7.ps367Slice0..ps367Slice6", "kind": "def", "signature": "ps367Slice{k} : Trie7 4  (k = 0..6)", "summary": "Seven coordinate-0 slices of the 367-word Polak–Schrijver independent set in C7^⊠5."},
+        {"name": "ShannonC7.polakSchrijver367Trie", "kind": "def", "signature": "polakSchrijver367Trie : Trie7 5", "summary": "Canonical 367-word Polak–Schrijver independent set; exported for reuse by ValidTuple and later record modules."}
+      ],
+      "key_theorems": [
+        {"name": "ShannonC7.cycleGraph7_strongPowPi_indepNum_eq", "kind": "theorem", "statement": "(strongPowPi (SimpleGraph.cycleGraph 7) d).indepNum = (strongPow C7 d).indepNum", "summary": "Bridge between textbook Fin d → V and nested C7 strong powers (all d)."},
+        {"name": "ShannonC7.isIndepSet_of_pairwise", "kind": "theorem", "statement": "l.Pairwise (fun u v => ¬ G.Adj u v) → G.IsIndepSet (l.toFinset : Set V)", "summary": "List non-adjacency certificate → Finset independent set."},
+        {"name": "ShannonC7.length_le_indepNum_of_list", "kind": "theorem", "statement": "l.Nodup → l.Pairwise (fun u v => ¬ G.Adj u v) → l.length ≤ G.indepNum", "summary": "List-witness lower-bound bridge used for d = 1, 2."},
+        {"name": "ShannonC7.alpha_c7_pow1", "kind": "theorem", "statement": "(strongPowPi (SimpleGraph.cycleGraph 7) 1).indepNum = 3", "summary": "Exact α(C7) = 3."},
+        {"name": "ShannonC7.alpha_c7_pow2", "kind": "theorem", "statement": "(strongPowPi (SimpleGraph.cycleGraph 7) 2).indepNum = 10", "summary": "Exact α(C7^⊠2) = 10."},
+        {"name": "ShannonC7.c7Pow3Trie_isIndep / c7Pow3Trie_card", "kind": "theorem", "statement": "c7Pow3Trie.isIndep = true / c7Pow3Trie.card = 33", "summary": "Kernel `rfl` checks of independence and leaf count."},
+        {"name": "ShannonC7.alpha_c7_pow3_ge", "kind": "theorem", "statement": "33 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 3).indepNum", "summary": "Pure-kernel 33-word lower bound (upper bound/exact value live in AlphaC7Cube)."},
+        {"name": "ShannonC7.c7Pow4Trie_isIndep / c7Pow4Trie_card", "kind": "theorem", "statement": "c7Pow4Trie.isIndep = true / c7Pow4Trie.card = 108", "summary": "Kernel `rfl` checks for the 108-word trie."},
+        {"name": "ShannonC7.alpha_c7_pow4_ge", "kind": "theorem", "statement": "108 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 4).indepNum", "summary": "Pure-kernel 108-word lower bound for C7^⊠4."},
+        {"name": "ShannonC7.polakSchrijver367Trie_isIndep / polakSchrijver367Trie_card", "kind": "theorem", "statement": "polakSchrijver367Trie.isIndep = true / polakSchrijver367Trie.card = 367", "summary": "Kernel `rfl` checks for the 367-word Polak–Schrijver set."},
+        {"name": "ShannonC7.alpha_c7_pow5_ge_367", "kind": "theorem", "statement": "367 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 5).indepNum", "summary": "Pure-kernel 367-word lower bound for C7^⊠5."},
+        {"name": "ShannonC7.c7_lower_polak_schrijver", "kind": "theorem", "statement": "325786596 / 100000000 ≤ shannonCapacity (SimpleGraph.cycleGraph 7)", "summary": "Rational capacity lower bound from α(C7^⊠5) ≥ 367."},
+        {"name": "ShannonC7.alpha_c7_pow5_ge_343", "kind": "theorem", "statement": "343 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 5).indepNum", "summary": "Baumert et al. 3D linear-subspace lower bound 7^3 = 343."},
+        {"name": "ShannonC7.c7_compl_lower_17", "kind": "theorem", "statement": "17 ^ (1 / 4 : ℝ) ≤ shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ", "summary": "Bohman–Holzman negation-symmetric 17-word witness in C7ᶜ^⊠4."}
+      ],
+      "reusable_for": [
+        "Exact d = 1, 2 values alpha_c7_pow1 / alpha_c7_pow2 used by Main.lean and slice double counting.",
+        "Lower-bound atoms for C7^⊠3, C7^⊠4, C7^⊠5 (33, 108, 367 words) reused in block-product records.",
+        "Reusable trie literals c7Pow3Trie, c7Pow4Trie, ps367Slice0..6, polakSchrijver367Trie; ValidTuple imports SmallPowers for the 367-word splices.",
+        "List-checking bridges isIndepSet_of_pairwise / length_le_indepNum_of_list and complement iso isoCompl."
+      ],
+      "notes": "Light source, but the trie literals (lines ~103–788) dominate the line count. Header says it proves all 7 small-power theorems, but α(C7^⊠3) upper bound/exact value is in AlphaC7Cube; SmallPowers supplies only `alpha_c7_pow3_ge`. Declaration counts include private helpers."
+    },
+    {
+      "module": "ShannonC7.FinitePowerUpper",
+      "path": "ShannonC7/FinitePowerUpper.lean",
+      "lines": 108,
+      "declaration_counts": {"theorem": 9},
+      "private_declarations": 0,
+      "public_declarations": 9,
+      "key_definitions": [],
+      "key_theorems": [
+        {"name": "ShannonC7.alpha_c7_pow_succ_le", "kind": "theorem", "statement": "2 * (strongPowPi (cycleGraph 7) (d + 1)).indepNum ≤ 7 * (strongPowPi (cycleGraph 7) d).indepNum", "summary": "General slice double-counting step: α_{d+1} ≤ 7 α_d / 2."},
+        {"name": "ShannonC7.alpha_c7_pow_succ_le_div", "kind": "theorem", "statement": "α_d ≤ k → α_{d+1} ≤ (7 * k) / 2", "summary": "Nat-division form of the slice double-counting step."},
+        {"name": "ShannonC7.alpha_c7_pow_le_lovasz_pow", "kind": "theorem", "statement": "(α(C7^⊠d) : ℝ) ≤ lovaszThetaC7 ^ d", "summary": "Finite-power Lovász upper bound from Kronecker power certificates, no Real.rpow."},
+        {"name": "ShannonC7.alpha_c7_pow_le_of_rational", "kind": "theorem", "statement": "3 ≤ q → 0 < q^3 + 7 q^2 - 49 q + 49 → q^d < N + 1 → α_d ≤ N", "summary": "Zero-π rational ceiling helper via the minimal cubic of lovaszThetaC7."},
+        {"name": "ShannonC7.alpha_c7_pow4_le_115", "kind": "theorem", "statement": "(strongPowPi (cycleGraph 7) 4).indepNum ≤ 115", "summary": "Unconditional baseline upper bound from α_3 = 33 and double counting; superseded by alpha_c7_pow4_le_114."},
+        {"name": "ShannonC7.alpha_c7_pow5_le_401", "kind": "theorem", "statement": "(strongPowPi (cycleGraph 7) 5).indepNum ≤ 401", "summary": "Unconditional baseline upper bound via lovaszThetaC7 < 33177/10000 (superseded by alpha_c7_pow5_le_399)."},
+        {"name": "ShannonC7.alpha_c7_pow5_le_of_pow4", "kind": "theorem", "statement": "α_4 ≤ k → α_5 ≤ (7 * k) / 2", "summary": "Conditional bridge from d = 4 to d = 5."},
+        {"name": "ShannonC7.alpha_c7_pow5_le_392_of_pow4_le_112", "kind": "theorem", "statement": "α_4 ≤ 112 → α_5 ≤ 392", "summary": "Conditional corollary for a hypothetical α_4 ≤ 112."},
+        {"name": "ShannonC7.alpha_c7_pow5_le_388_of_pow4_le_111", "kind": "theorem", "statement": "α_4 ≤ 111 → α_5 ≤ 388", "summary": "Conditional corollary for a hypothetical α_4 ≤ 111."}
+      ],
+      "reusable_for": [
+        "Transfers any exact/upper α(C7^⊠d) bound to d+1 by 7/2 factor (including 114 → 399 used by AlphaC7Quad).",
+        "Rational-ceiling machinery alpha_c7_pow_le_of_rational for any finite d without redoing real-power analysis.",
+        "Conditional tightening thresholds for future α_4 upper-bound improvements."
+      ],
+      "notes": "Source is only 108 lines, but it imports AlphaC7Cube (plus CycleC7/Lovasz/LovaszC7/CubicBounds), so compiling it inherits the heavy AlphaC7Cube proof. All 9 theorems are public."
+    },
+    {
+      "module": "ShannonC7.AlphaC7Cube",
+      "path": "ShannonC7/AlphaC7Cube.lean",
+      "lines": 5684,
+      "declaration_counts": {"theorem": 42, "lemma": 190, "def": 144, "structure": 4, "inductive": 5, "abbrev": 4},
+      "private_declarations": 387,
+      "public_declarations": 2,
+      "key_definitions": [
+        {"name": "ShannonC7.p4Certs0 / p4Certs1 / p4Certs2", "kind": "def", "signature": "private def p4Certs* : ...", "summary": "Large P4 certificate tables (each spans ~212–213 lines); private."},
+        {"name": "ShannonC7.p5Certs0 / p5Certs1 / p5Certs2", "kind": "def", "signature": "private def p5Certs* : ...", "summary": "Large P5 certificate tables (~128–129 lines each); private."},
+        {"name": "ShannonC7.CubeSlices", "kind": "structure", "signature": "private structure CubeSlices", "summary": "7-slice 49-bit bitset representation used by the cube upper-bound reduction."},
+        {"name": "ShannonC7.Aut2 / Row7N / Grid49 / Constr2D / Tree10", "kind": "structure/inductive", "signature": "private structures and inductives", "summary": "Symmetry, 7×49 grid, row and tree certificate data types supporting the enumeration."},
+        {"name": "ShannonC7.checkAll / checkAll4 / checkC2Aux / checkFarkas2D / checkFarkas3D / checkSqCase / checkP4Case / checkP5Case", "kind": "def", "signature": "private def ... : Bool", "summary": "Pure-kernel boolean checkers for orbit, Farkas/small-case and P4/P5 refutations."}
+      ],
+      "key_theorems": [
+        {"name": "ShannonC7.alpha_c7_pow3_le", "kind": "theorem", "statement": "(strongPowPi (SimpleGraph.cycleGraph 7) 3).indepNum ≤ 33", "summary": "Pure-kernel upper bound from exhaustive 7×7×7 cube-slice analysis (private no_indep_34_cube)."},
+        {"name": "ShannonC7.alpha_c7_pow3", "kind": "theorem", "statement": "(strongPowPi (SimpleGraph.cycleGraph 7) 3).indepNum = 33", "summary": "Exact α(C7^⊠3) = 33 = le_antisymm alpha_c7_pow3_le alpha_c7_pow3_ge_cube."},
+        {"name": "ShannonC7.alpha_c7_pow3_ge_cube (private)", "kind": "theorem", "statement": "33 ≤ (strongPowPi (cycleGraph 7) 3).indepNum", "summary": "Self-contained 33-word witness33 checked by `decide`; private but used in alpha_c7_pow3."}
+      ],
+      "reusable_for": [
+        "Only public reuse points are the two exact-power theorems alpha_c7_pow3_le and alpha_c7_pow3; everything else is private.",
+        "Internal certificate architecture (49-bit SWAR bitsets, orbit reduction, Farkas/small-case refutation) is a template for AlphaC7Quad's d = 4 proof.",
+        "Specialized α(C7^⊠3) upper bound feeding FinitePowerUpper's d = 4 double-counting bound."
+      ],
+      "notes": "Extremely heavy compile weight: 5,684 lines, 389 declarations, only 2 public theorems, many private defs/lemmas and large certificate literals; uses `set_option` tuning (maxRecDepth/maxHeartbeats) locally. Imports only Defs, CycleC7, basic Mathlib plus ZMod; do not import casually."
+    },
+    {
+      "module": "ShannonC7.AlphaC7Quad",
+      "path": "ShannonC7/AlphaC7Quad.lean",
+      "lines": 29208,
+      "declaration_counts": {"theorem": 48, "lemma": 6097, "def": 922, "structure": 9, "inductive": 8, "abbrev": 1},
+      "private_declarations": 7083,
+      "public_declarations": 2,
+      "key_definitions": [
+        {"name": "ShannonC7.QuadCoreTest.Set343", "kind": "structure", "signature": "private structure Set343", "summary": "343-bit set (7×7×7 positions, packed as 49-bit slices/words)."},
+        {"name": "ShannonC7.QuadCoreTest.Aut3", "kind": "structure", "signature": "private structure Aut3", "summary": "Finite symmetry group of the 3D cube gadget; has applyFin/inv/comp/applyMask and D7/Aut2 actions."},
+        {"name": "ShannonC7.QuadCoreTest.QuadSlices", "kind": "structure", "signature": "private structure QuadSlices", "summary": "7 slices of Set343 (the 4D slice state); pop, shift, rev, mapAut3, isIndep, band_sum_le_33."},
+        {"name": "ShannonC7.QuadCoreTest.c7QuadIsoPi", "kind": "def", "signature": "(C7 ⊠ (C7 ⊠ (C7 ⊠ C7))) ≃g strongPowPi (SimpleGraph.cycleGraph 7) 4", "summary": "Canonical nested-to-textbook isomorphism for d = 4."},
+        {"name": "ShannonC7.QuadCoreTest.Aut2 / T10 / RepTree / BitStream / BST / SolFlat / BitStream60 / LeafSpec / Skel / KT / BucketFlat / SwTree / WinTree", "kind": "structure/inductive", "signature": "private data/certificate types", "summary": "Compressed bitstream/tree/skeleton certificate data types for the large 2401-bit enumeration."},
+        {"name": "ShannonC7.QuadCoreTest.winT_c0 ... winT_c15", "kind": "def", "signature": "private def winT_c{0..15} : WinTree", "summary": "16 chunked winning-certificate trees; each is a massive pure-kernel literal."},
+        {"name": "ShannonC7.QuadCoreTest.checkSwarLeaf / checkNode / checkSubPacked / checkCspSteps_sound / checkCspBS_sound", "kind": "def/lemma", "signature": "private boolean checkers and soundness lemmas", "summary": "SWAR leaf/node checkers and CSP soundness lemmas used to validate the chunked proofs."}
+      ],
+      "key_theorems": [
+        {"name": "ShannonC7.alpha_c7_pow4_le_114", "kind": "theorem", "statement": "(strongPowPi (SimpleGraph.cycleGraph 7) 4).indepNum ≤ 114", "summary": "Improved unconditional upper bound via QuadSlices.pop ≤ 114 (private QuadSlices.pop_le_114; alpha_c7_pow4_le_of_quadSlices)."},
+        {"name": "ShannonC7.alpha_c7_pow5_le_399", "kind": "theorem", "statement": "(strongPowPi (SimpleGraph.cycleGraph 7) 5).indepNum ≤ 399", "summary": "Improved unconditional upper bound from alpha_c7_pow4_le_114 via alpha_c7_pow5_le_of_pow4 (FinitePowerUpper)."},
+        {"name": "ShannonC7.QuadCoreTest.alpha_c7_pow4_le_of_quadSlices (private)", "kind": "lemma", "statement": "(∀ q, q.allLt49 → q.isIndep = true → q.pop ≤ N) → α(C7^⊠4) ≤ N", "summary": "Reduction of the 4-D independence number to 7-slice set populations."},
+        {"name": "ShannonC7.QuadCoreTest.QuadSlices.pop_le_114 (private)", "kind": "lemma", "statement": "q.allLt49 → q.isIndep = true → q.pop ≤ 114", "summary": "Main 156-line finite case proof; excludes pop 115 via slice-band sum ≤ 33 and a 10-bucket/refutation argument."}
+      ],
+      "reusable_for": [
+        "Public upper bounds alpha_c7_pow4_le_114 and alpha_c7_pow5_le_399 feed c7_pow4_sandwich / c7_pow5_sandwich in Main.lean.",
+        "The QuadSlices and Set343 2401-bit compression architecture is the current template for exhaustive finite-power upper bounds at d = 4.",
+        "Internal private lemmas are not exported; future work needing them must stay in this namespace or re-derive."
+      ],
+      "notes": "Extremely heavy compile weight: 29,208 lines, 7,085 declarations, only 2 public theorems (at file end in namespace ShannonC7), everything else private inside ShannonC7.QuadCoreTest. Uses many `set_option maxRecDepth 16384/65536 in ... maxHeartbeats 0` wrappers and large single-line literal tables (winT_c0..c15 etc.). Do not import in a lightweight check; compile time and olean size are expected to dominate the finite-power modules."
+    },
+    {
+      "module": "ShannonC7.Pow6Lower",
+      "path": "ShannonC7/Pow6Lower.lean",
+      "lines": 61,
+      "declaration_counts": {"theorem": 17, "def": 8},
+      "private_declarations": 21,
+      "public_declarations": 4,
+      "key_definitions": [
+        {"name": "ShannonC7.d6_1109_Slice0..Slice6", "kind": "def", "signature": "private def d6_1109_Slice{k} : Trie7 5", "summary": "Seven coordinate-0 slices of the 1,109-word trie."},
+        {"name": "ShannonC7.d6_1109_Trie", "kind": "def", "signature": "d6_1109_Trie : Trie7 6", "summary": "Root assembling the 7 slices; 1,109 leaves in C7^⊠6."}
+      ],
+      "key_theorems": [
+        {"name": "ShannonC7.d6_1109_Trie_isIndep", "kind": "theorem", "statement": "d6_1109_Trie.isIndep = true", "summary": "Kernel-checked independence (7 slice checks + 7 disjointness checks, all rfl)."},
+        {"name": "ShannonC7.d6_1109_Trie_card", "kind": "theorem", "statement": "d6_1109_Trie.card = 1109", "summary": "Kernel `rfl` leaf count."},
+        {"name": "ShannonC7.alpha_c7_pow6_ge_1109", "kind": "theorem", "statement": "1109 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 6).indepNum", "summary": "6th-power lower bound, +8 over 3×367=1,101."}
+      ],
+      "reusable_for": [
+        "Only d = 6 bound; trie d6_1109_Trie is a compact reusable witness literal.",
+        "Pattern: 7-slice Trie7 6 certificate for C7^⊠6."
+      ],
+      "notes": "Light compile weight (61 lines), imports only CycleC7 and TrieVerifier. Exports full trie and its checks; slices are private."
+    },
+    {
+      "module": "ShannonC7.Pow8Lower",
+      "path": "ShannonC7/Pow8Lower.lean",
+      "lines": 467,
+      "declaration_counts": {"theorem": 23, "def": 29, "structure": 1},
+      "private_declarations": 14,
+      "public_declarations": 39,
+      "key_definitions": [
+        {"name": "ShannonC7.SepFamily", "kind": "structure", "signature": "structure SepFamily {V : Type*} (G : SimpleGraph V) (ι : Type*) (sep : ι → ι → Bool) : sets : ι → Finset V; indep; separated", "summary": "Family of independent sets with a boolean pairwise-separation certificate."},
+        {"name": "ShannonC7.sep7", "kind": "def", "signature": "sep7 (i j : Fin 7) : Bool", "summary": "Standard 7-letter safe-separation matrix for the 7-coloring gadgets."},
+        {"name": "ShannonC7.g5SepFamily", "kind": "def", "signature": "g5SepFamily : SepFamily (strongPow C7 5) (Fin 7) sep7", "summary": "5D gadget with slice cardinals [359, 322, 19, 26, 8, 8, 8] built from g5Tries."},
+        {"name": "ShannonC7.g3SepFamily", "kind": "def", "signature": "g3SepFamily : SepFamily (strongPow C7 3) (Fin 7) sep7", "summary": "3D split-port gadget with cardinals [31, 29, 1, 2, 2, 2, 2]."},
+        {"name": "ShannonC7.g5_B ... g5_V / g5Tries", "kind": "def", "signature": "g5_* : Trie7 5; g5Tries : Fin 7 → Trie7 5", "summary": "Public 5D trie literals; reused by Pow20Lower and later records."}
+      ],
+      "key_theorems": [
+        {"name": "ShannonC7.strongPowPiAppendIso", "kind": "def/theorem", "statement": "(strongPowPi G a ⊠ strongPowPi G b) ≃g strongPowPi G (a + b)", "summary": "Canonical append isomorphism."},
+        {"name": "ShannonC7.strongPow_prod_indepNum_eq_cycleGraph7", "kind": "theorem", "statement": "(strongPow C7 a ⊠ strongPow C7 b).indepNum = (strongPowPi (cycleGraph 7) (a+b)).indepNum", "summary": "Bridge block-product lower bounds to d = a+b."},
+        {"name": "ShannonC7.SepFamily.blockUnion_card_le_indepNum", "kind": "theorem", "statement": "blocks.Pairwise sep → (Σ_{(i,j)∈blocks} |F₁_i|·|F₂_j|) ≤ (G ⊠ H).indepNum", "summary": "Core block-product lower-bound engine."},
+        {"name": "ShannonC7.SepFamily.listUnion_card_le_indepNum", "kind": "theorem", "statement": "idxs.Pairwise sep → Σ_{i∈idxs} |F_i| ≤ G.indepNum", "summary": "Single-family union lower-bound engine."},
+        {"name": "ShannonC7.SepFamily.compose", "kind": "def", "statement": "SepFamily F₁ F₂ rules → SepFamily (G ⊠ H) ι' sep' (with compose_card)", "summary": "Composition of separation families along symbolic block rules; used for Pow20Lower g10aSepFamily."},
+        {"name": "ShannonC7.checkBlocks_sound / checkList_sound / checkComposeRules_indep / checkComposeRules_sep / checkTrieFamily / sepFamilyOfTrie7 / sepFamilyOfTrie7_card", "kind": "def/theorem", "statement": "Boolean certificate checkers with soundness theorems, and Trie7 → SepFamily bridges", "summary": "Pure-kernel validation infrastructure for all block/separation certificates."},
+        {"name": "ShannonC7.g5SepFamily_card", "kind": "theorem", "statement": "(g5SepFamily.sets i).card = (g5Tries i).card", "summary": "Cardinality bridge for the 5D gadget."},
+        {"name": "ShannonC7.alpha_c7_pow8_ge_12119", "kind": "theorem", "statement": "12119 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 8).indepNum", "summary": "8th-power record via g3SepFamily × g5SepFamily on 7 chosen blocks."}
+      ],
+      "reusable_for": [
+        "The generic SepFamily blockUnion/listUnion/compose engine is the backbone of every later finite-power lower bound (Pow9Lower, Pow20Lower, Pow15to19Lower, Wave modules).",
+        "Append isomorphism strongPowPiAppendIso and bridge strongPow_prod_indepNum_eq_cycleGraph7.",
+        "Public trie gadgets g5_B..g5_V/g5Tries and g5SepFamily reused by Pow20Lower; sep7 separation matrix reused throughout."
+      ],
+      "notes": "Light/moderate (467 lines); imports Defs, CycleC7, TrieVerifier. Most of the search/checking API is public, including some large trie defs; private g3_* slices and chosenBlocks8. Central dependency: do not break its public names."
+    },
+    {
+      "module": "ShannonC7.Pow9Lower",
+      "path": "ShannonC7/Pow9Lower.lean",
+      "lines": 57,
+      "declaration_counts": {"theorem": 5, "def": 10},
+      "private_declarations": 13,
+      "public_declarations": 2,
+      "key_definitions": [
+        {"name": "ShannonC7.g4SepFamily", "kind": "def", "signature": "g4SepFamily : SepFamily (strongPow C7 4) (Fin 7) sep7", "summary": "4D gadget with slice cardinals [106, 99, 7, 2, 2, 2, 2] built from private g4Tries."},
+        {"name": "ShannonC7.g4_B ... g4_V / chosenBlocks9", "kind": "def", "signature": "private def g4_* : Trie7 4; private chosenBlocks9 : List (Fin 7 × Fin 7)", "summary": "Trie literals and 7 chosen block pairs [(0,1),(0,2),(1,3),(2,3),(3,5),(5,0),(6,6)] with sum 39,652."}
+      ],
+      "key_theorems": [
+        {"name": "ShannonC7.alpha_c7_pow9_ge_39652", "kind": "theorem", "statement": "39652 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 9).indepNum", "summary": "Ninth-power record as block product of g4SepFamily (d=4) and g5SepFamily (d=5) along chosenBlocks9."}
+      ],
+      "reusable_for": [
+        "Only public export g4SepFamily (plus the bound); g4 gadget can seed other block products.",
+        "Example of a minimal 57-line record built on Pow8Lower's engine."
+      ],
+      "notes": "Very light, imports only Pow8Lower. The record sum is verified by `rfl` in private chosenBlocks9_sum. Stage 21 upgrades 39676/39684 live in Stage21Records/Stage21C2Records, not here."
+    },
+    {
+      "module": "ShannonC7.Pow20Lower",
+      "path": "ShannonC7/Pow20Lower.lean",
+      "lines": 224,
+      "declaration_counts": {"theorem": 13, "def": 25},
+      "private_declarations": 33,
+      "public_declarations": 5,
+      "key_definitions": [
+        {"name": "ShannonC7.sep19", "kind": "def", "signature": "sep19 (i j : Fin 19) : Bool", "summary": "19-letter separation matrix used by the G10A composition."},
+        {"name": "ShannonC7.g10aSepFamily", "kind": "def", "signature": "g10aSepFamily : SepFamily (strongPow C7 5 ⊠ strongPow C7 5) (Fin 19) sep19", "summary": "Composed 10D family from g5_19SepFamily and sg5_19SepFamily via gao19Rules; cardinals g10aCard (private)."},
+        {"name": "ShannonC7.g5_19Tries / sg5_19Tries / g5_19SepFamily / sg5_19SepFamily / gao19Rules / g10aCard / j10Idxs / chosenBlocks20", "kind": "def", "signature": "private certificate data", "summary": "19-bucket G10A construction data, rules, cardinalities and chosen 49-block list; all private."}
+      ],
+      "key_theorems": [
+        {"name": "ShannonC7.g10aSepFamily_card", "kind": "theorem", "statement": "(g10aSepFamily.sets k).card = g10aCard k", "summary": "Cardinality of each G10A bucket (private g10aCard)."},
+        {"name": "ShannonC7.alpha_c7_pow10_ge_134753", "kind": "theorem", "statement": "134753 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 10).indepNum", "summary": "Tenth-power lower bound via SepFamily.listUnion on indices [0,16,17,18]; 134,753 = B + OA + OB + OC."},
+        {"name": "ShannonC7.alpha_c7_pow20_ge_18184254657", "kind": "theorem", "statement": "18184254657 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 20).indepNum", "summary": "Twentieth-power lower bound via 49 blocks of g10aSepFamily × g10aSepFamily."}
+      ],
+      "reusable_for": [
+        "Supplies BOTH c7_pow10_lower (134,753) and c7_pow20_lower (18,184,254,657) in Main.lean; there is no separate Pow10Lower module.",
+        "Public sep19 matrix and g10aSepFamily allow further 19-bucket compositions at higher powers.",
+        "Template for composing two 5D families into a 10D family and squaring into d = 20."
+      ],
+      "notes": "Moderate compile weight (224 lines with large trie literals); imports Pow8Lower. Reuses public g5_B/g5_N from Pow8Lower. The file name/manifest expectation `ShannonC7.Pow10Lower` does not exist in ShannonC7/; see cross_module_notes and the absent module entry below."
+    },
+    {
+      "module": "ShannonC7.Pow15to19Lower",
+      "path": "ShannonC7/Pow15to19Lower.lean",
+      "lines": 856,
+      "declaration_counts": {"theorem": 59, "def": 86},
+      "private_declarations": 139,
+      "public_declarations": 6,
+      "key_definitions": [
+        {"name": "ShannonC7.sep_p0", "kind": "def", "signature": "private def sep_p0 (i j : Fin 19) : Bool", "summary": "19-bucket separation matrix for the asymmetric d = 15 family."},
+        {"name": "ShannonC7.s15SepP0", "kind": "def", "signature": "@[irreducible] private def s15SepP0 : SepFamily (strongPowPi C7 15) (Fin 19) sep_p0", "summary": "Asymmetric 19-bucket family in C7^⊠15 built from W2B G10A component and J10w2b_in/out via het19Rules; s15Card table private."},
+        {"name": "ShannonC7.c7_1SepFamily / c7_2SepFamily / g3RichSepFamily / g4ExhSepFamily / chosenBlocks16..19 / s15SepP1 / s15SepP1Prod", "kind": "def", "signature": "private helper families and block lists", "summary": "Block-product partners for d = 16..19 and their chosen blocks/cardinal sums."}
+      ],
+      "key_theorems": [
+        {"name": "ShannonC7.alpha_c7_pow15_ge_49496279", "kind": "theorem", "statement": "49496279 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 15).indepNum", "summary": "15th-power record directly from W2BJ15Data.J15_w2b (cardinality bridge J15_w2b_card)."},
+        {"name": "ShannonC7.alpha_c7_pow16_ge_150928469", "kind": "theorem", "statement": "150928469 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 16).indepNum", "summary": "16th power via s15SepP0 × c7_1SepFamily (d = 15 + 1)."},
+        {"name": "ShannonC7.alpha_c7_pow17_ge_499837158", "kind": "theorem", "statement": "499837158 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 17).indepNum", "summary": "17th power via s15SepP0 × c7_2SepFamily (d = 15 + 2)."},
+        {"name": "ShannonC7.alpha_c7_pow18_ge_1638223423", "kind": "theorem", "statement": "1638223423 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 18).indepNum", "summary": "18th power via s15SepP0 × g3RichSepFamily (d = 15 + 3)."},
+        {"name": "ShannonC7.alpha_c7_pow19_ge_5352795852", "kind": "theorem", "statement": "5352795852 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 19).indepNum", "summary": "19th power via s15SepP0 × g4ExhSepFamily (d = 15 + 4)."},
+        {"name": "ShannonC7.alpha_c7_pow2_prod_c5_ge_23", "kind": "theorem", "statement": "23 ≤ ((strongPowPi (SimpleGraph.cycleGraph 7) 2) ⊠ SimpleGraph.cycleGraph 5).indepNum", "summary": "Catalytic strong-product separation witness α(C7^⊠2 ⊠ C5) ≥ 23."}
+      ],
+      "reusable_for": [
+        "Six public lower bounds (d = 15..19 and the C7^2 ⊠ C5 catalytic witness) consumed directly by Main.lean.",
+        "Asymmetric 19-bucket composition pattern s15_p0 → d = 16..19 via private partner families; future refinements can replace one partner family and reuse the same block-matrix engine.",
+        "Shows Stage 21 Cycle 2 upgrades (1643048719, 5359696580) live in separate Stage21C2Records, not here."
+      ],
+      "notes": "Moderate weight (856 lines, large trie literals for 19-bucket asymmetric family). Imports Pow8Lower and W2BLower, so transitively inherits the W2B finite-power data modules. All helper families and block lists are private; only the six entry theorems are public."
+    },
+    {
+      "module": "ShannonC7.Pow10Lower",
+      "path": "ShannonC7/Pow10Lower.lean",
+      "present": false,
+      "lines": 0,
+      "declaration_counts": {},
+      "private_declarations": 0,
+      "public_declarations": 0,
+      "key_definitions": [],
+      "key_theorems": [],
+      "reusable_for": [],
+      "notes": "ABSENT MODULE: no ShannonC7/Pow10Lower.lean exists in the read-only repository. Grep over ShannonC7/ finds no module named Pow10Lower and Main.lean does not import one. The tenth-power lower bound is actually proved in ShannonC7/Pow20Lower.lean as `ShannonC7.alpha_c7_pow10_ge_134753 : 134753 ≤ (strongPowPi (SimpleGraph.cycleGraph 7) 10).indepNum` and exposed in Main.lean as `c7_pow10_lower`. Treat the assignment's `Pow10Lower.lean` reference as an alias/typo for `Pow20Lower.lean`."
+    }
+  ],
+  "cross_module_notes": "1) ABSENT FILE: `ShannonC7/Pow10Lower.lean` does not exist; `ShannonC7/Pow20Lower.lean` proves both α(C7^⊠10) ≥ 134,753 and α(C7^⊠20) ≥ 18,184,254,657. Main.lean imports Pow20Lower and exposes c7_pow10_lower plus c7_pow20_lower. 2) Public entry map: SmallPowers gives alpha_c7_pow1/2 (exact), alpha_c7_pow3_ge/4_ge/5_ge_367, c7_compl_lower_17; AlphaC7Cube gives exact alpha_c7_pow3=33; AlphaC7Quad gives alpha_c7_pow4_le_114/alpha_c7_pow5_le_399; FinitePowerUpper gives baselines alpha_c7_pow4_le_115 / alpha_c7_pow5_le_401 and transfer lemmas; Pow6Lower gives alpha_c7_pow6_ge_1109; Pow8Lower gives alpha_c7_pow8_ge_12119; Pow9Lower gives alpha_c7_pow9_ge_39652; Pow20Lower gives alpha_c7_pow10_ge_134753 / alpha_c7_pow20_ge_18184254657; Pow15to19Lower gives alpha_c7_pow15..19 lower bounds and alpha_c7_pow2_prod_c5_ge_23. 3) Main.lean also cites Stage 21 upgrades (12143, 39676, 39684, 1643048719, 5359696580) and the Wave 26 d=20 upgrade 18184849857 from Stage21Records / Stage21C2Records / Wave modules, which are outside this assigned inventory. 4) Dependency/compile weight: SmallPowers imports CycleC7/TrieVerifier/Decimal (light); FinitePowerUpper imports AlphaC7Cube (heavy transitive); AlphaC7Cube is 5,684 lines/389 decls but exports only alpha_c7_pow3_le and alpha_c7_pow3; AlphaC7Quad is 29,208 lines/7,085 decls and exports only alpha_c7_pow4_le_114 and alpha_c7_pow5_le_399; Pow6Lower, Pow8Lower, Pow9Lower, Pow20Lower, Pow15to19Lower are light-to-moderate, with Pow8Lower's SepFamily engine shared by Pow9Lower/Pow20Lower/Pow15to19Lower. 5) Counts vs per-dimension roots: the raw integer record chain is strictly increasing (3<10<33<108<367<1109<12119<39652<134753<49496279<150928469<499837158<1638223423<5352795852<18184254657<18184849857), but raw counts at different d do not imply monotone per-dimension roots: exact checks show 367^6 > 1109^5 (so 367^(1/5) > 1109^(1/6)) and 49496279^16 > 150928469^15 (so 49496279^(1/15) > 150928469^(1/16)). 6) This inventory was built with grep over read-only ShannonC7/ plus an exact declaration parser; `scripts/archive_search.py` is broken in this macOS workspace (hardcoded /home/callard paths, FileNotFoundError on .agents/state), so no archive_search hits were available. 7) p5-w04's FinitePowerArithmetic.lean is intentionally Mathlib-only (no ShannonC7 imports) and checks arithmetic consistency of the named values; the graph-theoretic content remains in the modules above."
+}

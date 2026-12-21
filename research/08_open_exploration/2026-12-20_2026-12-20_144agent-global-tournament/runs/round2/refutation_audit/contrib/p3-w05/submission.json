@@ -1,0 +1,38 @@
+{
+  "agent": "p3-w05",
+  "pod": "pod3_globald",
+  "workstream": "refutation_audit",
+  "task": "Co-hom certificate verification II — P6 <= Kbar_3 and P6 <= C7",
+  "claim": "Gate v7 uses the co-homomorphism (Vrana C3/P4) order: X <= Y iff there exists f: V(X) -> V(Y) mapping every pair of distinct non-adjacent vertices of X to a distinct non-adjacent pair of Y (equivalently a graph homomorphism bar(X) -> bar(Y)). Exhaustive map enumeration finds exactly 6 co-homomorphisms P6 -> Kbar_3 (out of 3^6 = 729 maps; lexicographically first f = [0,0,1,1,2,2]) and 168 co-homomorphisms P6 -> C7 (out of 7^6 = 117649 maps; lexicographically first f = [0,0,2,2,4,4]); both selected maps pass edge-by-edge checks on all 10 non-edges of P6. Gate v7 therefore checks v[P6] <= v[Kbar_3] + 1e-12 and v[P6] <= v[C7] + 1e-12. The frozen P2-W04-CLOSEDWALK-FCC output violates both (P6 = 3.373720863910995 > Kbar_3 = 3.0 and > C7 = 3.278602262107158); P2-W22-MS-QUAD-47 violates P6 <= Kbar_3 (3.295081967213115 > 3.0) and meets P6 <= C7 at equality.",
+  "status": "computer-assisted (exact arithmetic)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "gate_passed_note": "Not a candidate; gate_passed is false/not applicable. The fresh gate-v7 runs on the two refuted Round-1 provisional candidates both returned passed=false.",
+  "scripts": ["script.py"],
+  "outputs": ["output.json", "certificate.json"],
+  "files": [
+    "README.md",
+    "script.py",
+    "output.json",
+    "certificate.json",
+    "submission.json",
+    "gate_v7_P2-W04-CLOSEDWALK-FCC.json",
+    "gate_v7_P2-W22-MS-QUAD-47.json"
+  ],
+  "falsifier": "Run `CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error script.py`. The certificate is falsified if either explicit map fails any of the 10 non-edge checks or any complement-homomorphism edge check, if exhaustive enumeration returns 0 maps for P6 -> Kbar_3 or P6 -> C7, if checks/verify_candidate.py does not contain the pairs (P6,Kbar_3),(P6,C7) with comparison v[lower_key] <= v[upper_key] + 1e-12, or if the frozen candidate outputs do not violate the stated directions.",
+  "closed_bucket_check": {
+    "closest_buckets": [1, 16],
+    "why_not_closed": "Not a mechanism candidate: this is an independent exact verification of the gate-v7 co-homomorphism order certificates and of the monotonicity refutation of the weighted fractional-clique-cover corner P2-W04 (Bucket-1/16-adjacent). No candidate, cone, or claimed closure is proposed; no closed bucket is reopened."
+  },
+  "key_results": {
+    "graph_order": "co-homomorphism order X <= Y iff hom bar(X) -> bar(Y)",
+    "cohom_P6_to_Kbar_3": {"total_maps": 729, "count": 6, "map": [0, 0, 1, 1, 2, 2]},
+    "cohom_P6_to_C7": {"total_maps": 117649, "count": 168, "map": [0, 0, 2, 2, 4, 4]},
+    "gate_direction": "v[lower] <= v[upper] + 1e-12 for (P6,Kbar_3) and (P6,C7)",
+    "P2_W04_values": {"P6": 3.373720863910995, "Kbar_3": 3.0, "C7": 3.278602262107158},
+    "P2_W04_violates_both": true,
+    "P2_W22_values": {"P6": 3.295081967213115, "Kbar_3": 3.0, "C7": 3.295081967213115},
+    "P2_W22_violates_P6_le_Kbar_3": true,
+    "P2_W22_violates_P6_le_C7": false
+  }
+}

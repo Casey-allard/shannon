@@ -1,0 +1,1923 @@
+{
+  "meta": {
+    "agent": "p1f-w1",
+    "parent": "pod1-limits",
+    "pod": "Pod 1 / spectral_limits subteam",
+    "generated_utc": "2026-12-20T23:47:52.060147+00:00",
+    "python": "3.15.0 (main, Oct  9 2026, 11:16:41) [Clang 21.0.0 (clang-2100.3.34.2)]",
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "numpy": "2.5.4",
+    "run_command": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error script.py"
+  },
+  "verifiability_verdict": {
+    "primary_text_verified": true,
+    "how": "OpenAI GitHub repo openai/math pinned commit 3344da59991ed94f9ba711217b29c1d760badfa6 (Nov 24 2026), plus Anthropic formal-math commit 11b6c7e3c927df2658f513b6b68ea7f8929c62c5 and Hexagon 2611.00954v1; all downloaded files matched GitHub Git blob SHAs.",
+    "claimed_phrase_in_any_primary_text": false,
+    "claimed_phrase_note": "No primary text contains 'flat-vs-contracting', 'flat vs contracting' or 'contracting spectral point'. The words 'flat' and 'contracting' as names of two hypotheses occur in Anthropic's 'VP != VNP over every field' (Definition 2.1 / D.1, Theorem 2.2 / D.2). OpenAI's VP!=VNP paper uses a different hinge ('strict shortening'), and OpenAI's Euclidean-geometry paper proves spectral flats exist in every dimension ('spectral flat' is its term). The 'flat-vs-contracting spectral-point dichotomy' is a secondary repository gloss.",
+    "nov2026_vp_vnp_primary_exists": true,
+    "openai_vp_vnp_paper": "VP and VNP are different, OpenAI, November 23 2026 edition; build/Paper.tex at commit 3344da59991ed94f9ba711217b29c1d760badfa6; theorem: border circuit lower bound exp(Omega((log n)^{5/4})) over every field.",
+    "anthropic_paper": "VP != VNP over every field, Claude (Anthropic), Hexagon preprint 2611.00954v1, November 23 2026; github.com/anthropics/formal-math commit 11b6c7e3c927df2658f513b6b68ea7f8929c62c5; arXiv id 2611.00954 resolves to a different paper (see audit).",
+    "openai_euclid_paper": "Euclidean geometry in the asymptotic spectrum of tensors, OpenAI, November 24 2026 edition; build/*.tex at commit 3344da5; Theorem 1.2 (thm:flats) = spectral flat of every positive finite dimension over every field; Theorem 3.1? (thm:geometry) every complete geodesic spectral space is CAT(0).",
+    "openai_nine_fourths_paper": "The matrix multiplication exponent is nine fourths, OpenAI, November 24 2026 edition; build/*.tex at commit 3344da5; tripod unit arms, shared-label rate 8/3, ratio 6/(8/3)=9/4, Euclidean flats give ratio two.",
+    "szeider_note": "External secondary note (Zenodo 10.5281/zenodo.24630107 -> record 24630109, Nov 28 2026) observes OpenAI's spectral flats imply Anthropic's flat hypothesis over every field; Lean-checked port, no human referee.",
+    "caveats": "Both OpenAI and Anthropic releases are AI-produced research artifacts without human peer review; Anthropic README says 'no human mathematician has checked the proof'. This audit verifies the existence, provenance and wording of the primary texts and recomputes constants stated in them; it does not independently verify the proofs."
+  },
+  "pinned_commits": {
+    "openai_math_main_head_at_retrieval": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+    "openai_math_main_head_date": "2026-12-20T01:19:35Z",
+    "openai_math_cited_pinned_commit": "3344da59991ed94f9ba711217b29c1d760badfa6",
+    "anthropic_formal_math_cited_pinned_commit": "11b6c7e3c927df2658f513b6b68ea7f8929c62c5",
+    "anthropic_formal_math_commit_date": "2026-11-23T21:43:48Z"
+  },
+  "retrieval_audit": [
+    {
+      "id": "net-raw-openai-readme",
+      "kind": "http_get",
+      "tool": "curl",
+      "url": "https://raw.githubusercontent.com/openai/math/main/README.md",
+      "http_status": 200,
+      "bytes": 4417,
+      "stored": "sources/raw_openai_README.md",
+      "outcome": "success: openai/math README ('manuscripts and supporting proof artifacts produced by an unnamed internal OpenAI model')"
+    },
+    {
+      "id": "net-api-openai-root",
+      "kind": "http_get",
+      "tool": "curl",
+      "url": "https://api.github.com/repos/openai/math/contents/",
+      "http_status": 200,
+      "bytes": 7632,
+      "stored": "sources/api_openai_root.json",
+      "outcome": "success: repository root listing"
+    },
+    {
+      "id": "net-api-openai-main-commit",
+      "kind": "http_get",
+      "tool": "curl",
+      "url": "https://api.github.com/repos/openai/math/commits/main",
+      "http_status": 200,
+      "stored": "sources/api_openai_main_commit.json",
+      "outcome": "success: main HEAD = 25d68c071b4859f800ddbe07a3d51f37830104d2, committer date 2026-12-20T01:19:35Z"
+    },
+    {
+      "id": "net-git-ls-remote",
+      "kind": "command",
+      "tool": "git ls-remote https://github.com/openai/math.git HEAD",
+      "http_status": "n/a",
+      "outcome": "exit 0; HEAD = 25d68c071b4859f800ddbe07a3d51f37830104d2"
+    },
+    {
+      "id": "net-gh-cli",
+      "kind": "command",
+      "tool": "gh api repos/openai/math --jq .full_name",
+      "http_status": "n/a",
+      "outcome": "exit 0; printed 'openai/math' (gh CLI has network access)"
+    },
+    {
+      "id": "net-api-openai-preprints",
+      "kind": "http_get",
+      "tool": "curl",
+      "url": "https://api.github.com/repos/openai/math/contents/preprints",
+      "http_status": 200,
+      "bytes": 918881,
+      "stored": "sources/api_openai_preprints.json",
+      "outcome": "success: 787 directory entries; family-379 preprint folders located"
+    },
+    {
+      "id": "net-api-pinned-listings",
+      "kind": "http_get",
+      "tool": "curl",
+      "url": "https://api.github.com/repos/openai/math/contents/preprints/<six family-379 folders>?ref=3344da59991ed94f9ba711217b29c1d760badfa6",
+      "http_status": 200,
+      "stored": "sources/gh/{VP-and-VNP-are-different,Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors,The-matrix-multiplication-exponent-is-nine-fourths,Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent,Paths-trees-and-grids-separate-Valiants-hierarchy,An-exponential-bound-for-sunflowers}.json",
+      "outcome": "success at cited commit 3344da5 (6/6 HTTP 200)"
+    },
+    {
+      "id": "net-raw-pinned-sources",
+      "kind": "http_get",
+      "tool": "curl",
+      "url": "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/<folder>/build/<file> and .../README.md",
+      "http_status": 200,
+      "stored": "sources/primary/{vpvnp,euclid,circuit,nine_fourths,paths,sunflowers}/",
+      "outcome": "success: 25 euclid + 26 circuit + 2 vpvnp + 29 nine-fourths build files + READMEs; all Git blob SHAs matched the API listings"
+    },
+    {
+      "id": "net-anthropic-commit",
+      "kind": "http_get",
+      "tool": "curl",
+      "url": "https://api.github.com/repos/anthropics/formal-math/commits/11b6c7e3c927df2658f513b6b68ea7f8929c62c5",
+      "http_status": 200,
+      "stored": "sources/gh/anthropic_commit_11b6c7e.json",
+      "outcome": "success: 11b6c7e3c927df2658f513b6b68ea7f8929c62c5, committer date 2026-11-23T21:43:48Z"
+    },
+    {
+      "id": "net-anthropic-raw",
+      "kind": "http_get",
+      "tool": "curl",
+      "url": "https://raw.githubusercontent.com/anthropics/formal-math/11b6c7e3c927df2658f513b6b68ea7f8929c62c5/vp-vnp/{README.md,paper.pdf,Statement.lean,Paper.lean}",
+      "http_status": 200,
+      "stored": "sources/primary/anthropic/",
+      "outcome": "success; paper.pdf 1,023,554 bytes, SHA256 882f5eefb1e067cc8c99ddfe660c10d1d67f9fcee7b69364bd0bab06c0c1f97c (matches same-pod sibling cache)"
+    },
+    {
+      "id": "net-hexagon",
+      "kind": "http_get",
+      "tool": "curl",
+      "url": "https://hexagonmath.org/2611.00954v1",
+      "http_status": 200,
+      "bytes": 176161,
+      "stored": "sources/gh/hexagon_2611.00954v1.html",
+      "outcome": "success: HTML title 'VP $\\neq$ VNP over every field · Hexagon' (the real preprint host of 2611.00954v1)"
+    },
+    {
+      "id": "net-arxiv-2611.00954",
+      "kind": "http_get",
+      "tool": "curl",
+      "url": "https://arxiv.org/abs/2611.00954",
+      "http_status": 200,
+      "bytes": 40096,
+      "stored": "sources/gh/arxiv_2611.00954_abs.html",
+      "outcome": "WRONG PAPER on arXiv: title '[2611.00954] Spontaneous Chirality and Collective Chern Bands in a Dipole-Conserving Bose System'. The Anthropic paper's 2611.00954v1 is a Hexagon preprint, not an arXiv paper."
+    },
+    {
+      "id": "net-zenodo-note",
+      "kind": "http_get",
+      "tool": "curl",
+      "url": "https://zenodo.org/records/24630109/files/vpvnp_note.pdf?download=1 (DOI 10.5281/zenodo.24630107 redirects to record 24630109)",
+      "http_status": 200,
+      "bytes": 291904,
+      "stored": "sources/external/szeider_note.pdf",
+      "outcome": "success: Szeider (2026-11-28) note 'Combining Anthropic's proof of VP != VNP with OpenAI's spectral flats: the flat case holds, and the lower bound is quantified'"
+    },
+    {
+      "id": "net-arxiv-followup",
+      "kind": "http_get",
+      "tool": "curl",
+      "url": "https://arxiv.org/abs/2611.38525",
+      "http_status": 200,
+      "bytes": 43184,
+      "stored": "sources/web/https:__arxiv_org_abs_2611.38525.html",
+      "outcome": "success: follow-up 'Asymptotic Spectral Geometry and the Complexity of Tensors' (cites the Flat hypothesis of Anthropic Def. D.1 and the OpenAI spectral flats theorem); secondary, not needed for the verdict"
+    },
+    {
+      "id": "web-search",
+      "kind": "web_search",
+      "tool": "web_search",
+      "url": "queries: 'VP VNP November 2026 openai math'; 'flat contracting spectral point VP VNP'; 'Euclidean geometry asymptotic spectrum tensors'; 'OpenAI VP and VNP are different November 23 2026'",
+      "http_status": "n/a",
+      "outcome": "returned 10 sources incl. Zenodo 24630109 (Szeider), arXiv 2611.38525 follow-up, New Scientist, 36kr, kepuchina, Chinese technical press; none contradict the primary texts found on GitHub"
+    },
+    {
+      "id": "remote-archive-search",
+      "kind": "command",
+      "tool": "ssh -o BatchMode=yes wick 'cd /home/callard/shannon && ... archive_search.py <query>'",
+      "http_status": "n/a",
+      "outcome": "exit 0 for 6 queries (5 plain, 1 --all); each returned 8 hits, mostly unrelated C7 uses of flat/spectral/contraction; the only relevant hit is the in-repo secondary note c7_frontier_v2/seminar1/algebra_complexity_pos1.md. Log: logs/archive_search_remote.log"
+    },
+    {
+      "id": "local-archive-search",
+      "kind": "command",
+      "tool": "python3 -B -W error scripts/archive_search.py 'flat contracting spectral point' (from repo root)",
+      "http_status": "n/a",
+      "outcome": "FAILS on macOS as warned: FileNotFoundError: '/System/Volumes/Data/home/callard/shannon/.agents/state' (hardcoded Linux path). Not used; remote index used instead."
+    },
+    {
+      "id": "openai-git-clone",
+      "kind": "not_performed",
+      "tool": "git clone --depth 1 https://github.com/openai/math",
+      "http_status": "n/a",
+      "outcome": "not needed: git ls-remote + GitHub API contents + raw.githubusercontent.com downloads at pinned commit gave the full primary LaTeX"
+    }
+  ],
+  "hash_audit": {
+    "openai_vpvnp_build": {
+      "listing": "sources/gh/vpvnp_build.json",
+      "n_files": 2,
+      "n_mismatch": 0,
+      "mismatches": [],
+      "files": [
+        {
+          "path": "sources/primary/vpvnp/build/Paper.tex",
+          "bytes": 85754,
+          "sha256": "e67f1b60486ed577d96f99277db328b55c0e4284f93c7a99a13bc03eff9841c2",
+          "git_blob_sha1": "7e83dc86fb95faf3bcf8cb0b4f9eefac2e99c181",
+          "api_git_blob_sha1": "7e83dc86fb95faf3bcf8cb0b4f9eefac2e99c181",
+          "match": true
+        },
+        {
+          "path": "sources/primary/vpvnp/build/references.tex",
+          "bytes": 15416,
+          "sha256": "e394e759a1b0d69e7f930fda69dbeb27930bf387b6a54d8400752a213456f34e",
+          "git_blob_sha1": "049e4564dd0541cb6e5febed5757eea5777a81ea",
+          "api_git_blob_sha1": "049e4564dd0541cb6e5febed5757eea5777a81ea",
+          "match": true
+        }
+      ]
+    },
+    "openai_euclid_build": {
+      "listing": "sources/gh/euclid_build.json",
+      "n_files": 25,
+      "n_mismatch": 0,
+      "mismatches": [],
+      "files": [
+        {
+          "path": "sources/primary/euclid/build/catalysts.tex",
+          "bytes": 5356,
+          "sha256": "30efc0d823d20ab04f6d39efd50dd75d2c7a7cea65cb10cf73798ffc94caadec",
+          "git_blob_sha1": "b3d11c19cc6966defa3a1db4a1015e4e19748a2d",
+          "api_git_blob_sha1": "b3d11c19cc6966defa3a1db4a1015e4e19748a2d",
+          "match": true
+        },
+        {
+          "path": "sources/primary/euclid/build/compaction.tex",
+          "bytes": 3151,
+          "sha256": "bfec64b362c98701dfb0d719462e5845cfd6598c53d6444badae132d1ee3a207",
+          "git_blob_sha1": "d507fd728ba34a7b656f7cc62d6d1e3b2e9f489f",
+          "api_git_blob_sha1": "d507fd728ba34a7b656f7cc62d6d1e3b2e9f489f",
+          "match": true
+        },
+        {
+          "path": "sources/primary/euclid/build/compressor-appendix.tex",
+          "bytes": 6082,
+          "sha256": "6e177ef89069ad9a468644d285744ba5b241b1174553eec0432df1949ca9ce9f",
+          "git_blob_sha1": "b620f6fd0aa309d4bb79ee3386833265c99819ed",
+          "api_git_blob_sha1": "b620f6fd0aa309d4bb79ee3386833265c99819ed",
+          "match": true
+        },
+        {
+          "path": "sources/primary/euclid/build/compressor.tex",
+          "bytes": 36011,
+          "sha256": "1e71b7e2f42fbef493f5d2ce81f75cf8da8962a709abbb9ee78162db6265cf27",
+          "git_blob_sha1": "a5368884147dca2dac0442f715ac8727ed60bd29",
+          "api_git_blob_sha1": "a5368884147dca2dac0442f715ac8727ed60bd29",
+          "match": true
+        },
+        {
+          "path": "sources/primary/euclid/build/crossing-appendix.tex",
+          "bytes": 9103,
+          "sha256": "a7a7466f6a7e3b4eed5d8ed02b45a8228de225a79752f74f1abb8092c2577d02",
+          "git_blob_sha1": "188af506e2a3abde8732967a0a6f69ea22e77970",
+          "api_git_blob_sha1": "188af506e2a3abde8732967a0a6f69ea22e77970",
+          "match": true
+        },
+        {
+          "path": "sources/primary/euclid/build/curvature.tex",
+          "bytes": 15749,
+          "sha256": "917a2c4cfd3a17f2a3feadceb4a30067061e7963d140f3a0cf90aee1cab19bd1",
+          "git_blob_sha1": "9269654e26f361ff7b130ae3adcc8007db719a04",
+          "api_git_blob_sha1": "9269654e26f361ff7b130ae3adcc8007db719a04",
+          "match": true
+        },
+        {
+          "path": "sources/primary/euclid/build/descent.tex",
+          "bytes": 12246,
+          "sha256": "26867c00ed067eaa95326e15111707e203985ac9a20db4890fa0182fbb3b49ed",
+          "git_blob_sha1": "5cb781b316dd549f789f528e639fbaba64fb5433",
+          "api_git_blob_sha1": "5cb781b316dd549f789f528e639fbaba64fb5433",
+          "match": true
+        },
+        {
+          "path": "sources/primary/euclid/build/diagonal.tex",
+          "bytes": 17534,
+          "sha256": "8b3c04de3d98467850fb17e449cd1888bd679f7986c16bc35125e9b12f12cd0e",
+          "git_blob_sha1": "e69332dc1b12d4c5bc4033b6a38262b9aececb09",
+          "api_git_blob_sha1": "e69332dc1b12d4c5bc4033b6a38262b9aececb09",
+          "match": true
+        },
+        {
+          "path": "sources/primary/euclid/build/ew.tex",
+          "bytes": 14595,
+          "sha256": "c32803ed338b4a1a98aba982eda5dae4b71bdda5f6789868d7734c342da64c3c",
+          "git_blob_sha1": "d01621a9ee40b50e75f67fb29fc972f6affb6eda",
+          "api_git_blob_sha1": "d01621a9ee40b50e75f67fb29fc972f6affb6eda",
+          "match": true
+        },
+        {
+          "path": "sources/primary/euclid/build/exact.tex",
+          "bytes": 14576,
+          "sha256": "4c117e5c81545968d813a26e964b0c955afb80cb91ee15c51ea8f4e9e52ee7b4",
+          "git_blob_sha1": "b15103db171da47d6d3292d3d0126d1c8a98b9c8",
+          "api_git_blob_sha1": "b15103db171da47d6d3292d3d0126d1c8a98b9c8",
+          "match": true
+        },
+        {
+          "path": "sources/primary/euclid/build/hilbert.tex",
+          "bytes": 9191,
+          "sha256": "1747ba055ba8375259d39b2f5194108efdb6ef0190f0f42094e2655047d0dde3",
+          "git_blob_sha1": "0eb6c62cecf2c2efd56adab4b84eb10b47a493ee",
+          "api_git_blob_sha1": "0eb6c62cecf2c2efd56adab4b84eb10b47a493ee",
+          "match": true
+        },
+        {
+          "path": "sources/primary/euclid/build/intro.tex",
+          "bytes": 17497,
+          "sha256": "d954afc0f54489e16d5e16b2b3df701f89653bed99e6c6dab822b0637b6b5ccf",
+          "git_blob_sha1": "badaa033ae1b8c48848922d57a6ac5d4e6aaebac",
+          "api_git_blob_sha1": "badaa033ae1b8c48848922d57a6ac5d4e6aaebac",
+          "match": true
+        },
+        {
+          "path": "sources/primary/euclid/build/locators.tex",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "api_git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "match": true
+        },
+        {
+          "path": "sources/primary/euclid/build/main.tex",
+          "bytes": 1509,
+          "sha256": "97ca6821da2c20587dda3b9a3d56f1813292b118fd198287952521a8fcb86d0a",
+          "git_blob_sha1": "724e7c8cb2e5fa6f7045d4698225bab7dc5f214b",
+          "api_git_blob_sha1": "724e7c8cb2e5fa6f7045d4698225bab7dc5f214b",
+          "match": true
+        },
+        {
+          "path": "sources/primary/euclid/build/port-graphs.tex",
+          "bytes": 3053,
+          "sha256": "e723c3f81c1b8feaae99ab86b5bbe0c81ae34c366426b559f6f9aa705916d394",
+          "git_blob_sha1": "418a2e0442817bb69cbbd22abbf8b3009624c289",
+          "api_git_blob_sha1": "418a2e0442817bb69cbbd22abbf8b3009624c289",
+          "match": true
+        },
+        {
+          "path": "sources/primary/euclid/build/ports-appendix.tex",
+          "bytes": 13073,
+          "sha256": "db6bad346a8e6a66e5844a31e1e70426747674f6fd142c2cc1341f2142aea290",
+          "git_blob_sha1": "2a796f6fa252feab37f094cf58f37f0d1c5bcabc",
+          "api_git_blob_sha1": "2a796f6fa252feab37f094cf58f37f0d1c5bcabc",
+          "match": true
+        },
+        {
+          "path": "sources/primary/euclid/build/ports.tex",
+          "bytes": 3533,
+          "sha256": "a834dff84d256a69aee8e14af69bbcbcfc77a1f011823b6bff7c1dfc2de26068",
+          "git_blob_sha1": "80a62e15556f00d5b48d4260cb5559d09b50745a",
+          "api_git_blob_sha1": "80a62e15556f00d5b48d4260cb5559d09b50745a",
+          "match": true
+        },
+        {
+          "path": "sources/primary/euclid/build/prices.tex",
+          "bytes": 31658,
+          "sha256": "46297bc9dde7ccd5e3ceccdad65b08eafde0fc269593d42835d28b8b52180243",
+          "git_blob_sha1": "408773173318cb2dc09b5d288d021c969b7fed76",
+          "api_git_blob_sha1": "408773173318cb2dc09b5d288d021c969b7fed76",
+          "match": true
+        },
+        {
+          "path": "sources/primary/euclid/build/probing-appendix.tex",
+          "bytes": 12008,
+          "sha256": "ce33b2183567ed41157a8af8cd2830957487725a451263cfd2d5cd2a68d6bd1d",
+          "git_blob_sha1": "832e41116d9da31622aa3788fa06e9df96be72c1",
+          "api_git_blob_sha1": "832e41116d9da31622aa3788fa06e9df96be72c1",
+          "match": true
+        },
+        {
+          "path": "sources/primary/euclid/build/protocol.tex",
+          "bytes": 35385,
+          "sha256": "ecc15dcbcf1511eb5b1adfff68aae8eb770246dfbeb00f90ccc31eaf7eb227ba",
+          "git_blob_sha1": "b43f29840dd3f5d34a75da4fdfaf49e3a1b63d2d",
+          "api_git_blob_sha1": "b43f29840dd3f5d34a75da4fdfaf49e3a1b63d2d",
+          "match": true
+        },
+        {
+          "path": "sources/primary/euclid/build/references.bib",
+          "bytes": 11438,
+          "sha256": "72d4dd1e3c10cb2e71b0a9fc9ce6fa050bc3dc7f3fac5407bb752db7381395ef",
+          "git_blob_sha1": "587442cc4a212325f9bdbf8f6fd123807522e683",
+          "api_git_blob_sha1": "587442cc4a212325f9bdbf8f6fd123807522e683",
+          "match": true
+        },
+        {
+          "path": "sources/primary/euclid/build/style.tex",
+          "bytes": 2277,
+          "sha256": "635a3f396e00d3c80bbed343432d058e13e49a77c6e40e6d4a8e58831675ee5f",
+          "git_blob_sha1": "8dbb26ee32f18907cda37f1894fef3da6a991978",
+          "api_git_blob_sha1": "8dbb26ee32f18907cda37f1894fef3da6a991978",
+          "match": true
+        },
+        {
+          "path": "sources/primary/euclid/build/trace-appendix.tex",
+          "bytes": 6485,
+          "sha256": "ebe26324f439ce802028104558e8629bcd017f570e976b2c213806721658e8e8",
+          "git_blob_sha1": "652ecbca74d8f0466ea39fcf7dfd00db5444e893",
+          "api_git_blob_sha1": "652ecbca74d8f0466ea39fcf7dfd00db5444e893",
+          "match": true
+        },
+        {
+          "path": "sources/primary/euclid/build/two.tex",
+          "bytes": 6461,
+          "sha256": "e3cbb1727d3baee66ac2c7e703eadbfc41469c812d7548bfc2f06d017ca587e9",
+          "git_blob_sha1": "38cda4ec6e76bc5d1da8ca0feb6f9fb0930b446f",
+          "api_git_blob_sha1": "38cda4ec6e76bc5d1da8ca0feb6f9fb0930b446f",
+          "match": true
+        },
+        {
+          "path": "sources/primary/euclid/build/width.tex",
+          "bytes": 24560,
+          "sha256": "c2ef6da6927f19ee94b78ace414d4f691502d92f6ad2399dd1ed5f635bb6e4a9",
+          "git_blob_sha1": "9284d3abd9a8e50a835e7fa9d5e5a363fd119dd1",
+          "api_git_blob_sha1": "9284d3abd9a8e50a835e7fa9d5e5a363fd119dd1",
+          "match": true
+        }
+      ]
+    },
+    "openai_circuit_build": {
+      "listing": "sources/gh/circuit_build.json",
+      "n_files": 26,
+      "n_mismatch": 0,
+      "mismatches": [],
+      "files": [
+        {
+          "path": "sources/primary/circuit/build/batch.tex",
+          "bytes": 4754,
+          "sha256": "929b1e622ca1bc5d85d9566dfe3eb89ead1392cb66dbe0a6a7fe6c18b42c3469",
+          "git_blob_sha1": "dbf18a24cd0bac61348c1a3508839bfa5b0f9920",
+          "api_git_blob_sha1": "dbf18a24cd0bac61348c1a3508839bfa5b0f9920",
+          "match": true
+        },
+        {
+          "path": "sources/primary/circuit/build/border.tex",
+          "bytes": 5942,
+          "sha256": "c805d7d46eef0da4f23861a9e56134c463a1fc01934a2ff212e011579fdd70e2",
+          "git_blob_sha1": "d60b19b03e063a38579209281d02186cd0053837",
+          "api_git_blob_sha1": "d60b19b03e063a38579209281d02186cd0053837",
+          "match": true
+        },
+        {
+          "path": "sources/primary/circuit/build/cartier.tex",
+          "bytes": 14078,
+          "sha256": "dc3ed9abd031b90611ff890561237fe2d051c642fbf5e76f88e758159a7c2106",
+          "git_blob_sha1": "0ab23e1af5c2123d70e934ce5ca6b48ce7453631",
+          "api_git_blob_sha1": "0ab23e1af5c2123d70e934ce5ca6b48ce7453631",
+          "match": true
+        },
+        {
+          "path": "sources/primary/circuit/build/clock-figure.tex",
+          "bytes": 1720,
+          "sha256": "c300e3b5dea9d82f62c41a9d7cac622706ab0be2f628036001a2ed8801cab875",
+          "git_blob_sha1": "c12e6d4c8bd8c5641ad124ef9335d57f120ca73b",
+          "api_git_blob_sha1": "c12e6d4c8bd8c5641ad124ef9335d57f120ca73b",
+          "match": true
+        },
+        {
+          "path": "sources/primary/circuit/build/comparison.tex",
+          "bytes": 16271,
+          "sha256": "d6ac093906a075a98ca011caa7e00ccc3750eedbf4cba42936277482980152ff",
+          "git_blob_sha1": "c4e44d122d9ac92d655cb082bd9549e74a2ece7b",
+          "api_git_blob_sha1": "c4e44d122d9ac92d655cb082bd9549e74a2ece7b",
+          "match": true
+        },
+        {
+          "path": "sources/primary/circuit/build/compress.tex",
+          "bytes": 9340,
+          "sha256": "6273f48addd858ba25c97df562698ae669347c54d74335c0dc608cff6343929d",
+          "git_blob_sha1": "4b0887da937eaf4c512232571fae596093a6ee12",
+          "api_git_blob_sha1": "4b0887da937eaf4c512232571fae596093a6ee12",
+          "match": true
+        },
+        {
+          "path": "sources/primary/circuit/build/curve.tex",
+          "bytes": 14675,
+          "sha256": "00ca45612b2d1840c1c5a489389f8b973bc5f77d42f26b5f8f2f24595bdb2dc4",
+          "git_blob_sha1": "6c0e22a9cd2b59c7e79c33659eba2d580057af03",
+          "api_git_blob_sha1": "6c0e22a9cd2b59c7e79c33659eba2d580057af03",
+          "match": true
+        },
+        {
+          "path": "sources/primary/circuit/build/entropy.tex",
+          "bytes": 23507,
+          "sha256": "41371df99333f795a2b146712388f59f48746964f4ad2b3ccd1f54c8eda6baff",
+          "git_blob_sha1": "267da065e125912693ffa5dce25b6b50fd25a91d",
+          "api_git_blob_sha1": "267da065e125912693ffa5dce25b6b50fd25a91d",
+          "match": true
+        },
+        {
+          "path": "sources/primary/circuit/build/exterior.tex",
+          "bytes": 10856,
+          "sha256": "7192796848ea9f844a84740de50422a50dacad853cd9d35872fd885df12bb30d",
+          "git_blob_sha1": "ca8bd2102c4a7550db9f2e4b6a87393198842f22",
+          "api_git_blob_sha1": "ca8bd2102c4a7550db9f2e4b6a87393198842f22",
+          "match": true
+        },
+        {
+          "path": "sources/primary/circuit/build/flags.tex",
+          "bytes": 26194,
+          "sha256": "4a192b504bea5e03c759d77703bda8b834a383f14d0f39abe11a1713f092f7ad",
+          "git_blob_sha1": "543131bae3e1c18c5653a0227c60755617a97da8",
+          "api_git_blob_sha1": "543131bae3e1c18c5653a0227c60755617a97da8",
+          "match": true
+        },
+        {
+          "path": "sources/primary/circuit/build/gadgets.tex",
+          "bytes": 6520,
+          "sha256": "231115099306ee6009cd1679fa6f23303c7f10ad70b90622ba3abca40aea340f",
+          "git_blob_sha1": "b535df1a79e09bd27505b1ec95ef58726ec4353e",
+          "api_git_blob_sha1": "b535df1a79e09bd27505b1ec95ef58726ec4353e",
+          "match": true
+        },
+        {
+          "path": "sources/primary/circuit/build/gap.tex",
+          "bytes": 17134,
+          "sha256": "2401abf1cee65141dbd466e6b2dcf885c8b0952096b22707e9ae5340ae699336",
+          "git_blob_sha1": "6deb6f068a0d28aab5b7cf6966829a9453777fae",
+          "api_git_blob_sha1": "6deb6f068a0d28aab5b7cf6966829a9453777fae",
+          "match": true
+        },
+        {
+          "path": "sources/primary/circuit/build/intro.tex",
+          "bytes": 11959,
+          "sha256": "39c801f44c6023cf4a78c4b566cfe3d385ad89e903af9ed07e0c6f333c85f00a",
+          "git_blob_sha1": "aaa49120b69783ddff944ded9fffe7cd30ec64d2",
+          "api_git_blob_sha1": "aaa49120b69783ddff944ded9fffe7cd30ec64d2",
+          "match": true
+        },
+        {
+          "path": "sources/primary/circuit/build/lamps.tex",
+          "bytes": 22879,
+          "sha256": "6d1829a83fded9ac210d5a3e188e7db61f8ad148789385b5991875371cf1c46a",
+          "git_blob_sha1": "6ab56ca094d6c001ee2dbbfb79959e35b05a256f",
+          "api_git_blob_sha1": "6ab56ca094d6c001ee2dbbfb79959e35b05a256f",
+          "match": true
+        },
+        {
+          "path": "sources/primary/circuit/build/locators.tex",
+          "bytes": 406,
+          "sha256": "e2de9241c366c72117d4b64ff7775314780c0012bc6d592081fe0d31ce81555b",
+          "git_blob_sha1": "e7ecd541650c056dd647f26ea661181cfdb5acb6",
+          "api_git_blob_sha1": "e7ecd541650c056dd647f26ea661181cfdb5acb6",
+          "match": true
+        },
+        {
+          "path": "sources/primary/circuit/build/main.tex",
+          "bytes": 1607,
+          "sha256": "6e96afbc923b60ab0033339f698557164ad2a0ad3650847b0bb8d13084e140fd",
+          "git_blob_sha1": "e5490251a3952297bd10f087e9b2a3cd21b95446",
+          "api_git_blob_sha1": "e5490251a3952297bd10f087e9b2a3cd21b95446",
+          "match": true
+        },
+        {
+          "path": "sources/primary/circuit/build/model.tex",
+          "bytes": 6875,
+          "sha256": "2c5f4f923b199c4757fc35c8fc9ecaa3e3c35122950b797d35cb8cf690e9f35d",
+          "git_blob_sha1": "386fe6f819bfda46dec71f34f2e6cdfb32f9912b",
+          "api_git_blob_sha1": "386fe6f819bfda46dec71f34f2e6cdfb32f9912b",
+          "match": true
+        },
+        {
+          "path": "sources/primary/circuit/build/packing.tex",
+          "bytes": 14691,
+          "sha256": "3c67ab59b597a23ca095ce6223d952e7559a04a4cdfad327f35061b17eac2fe4",
+          "git_blob_sha1": "ff1f1f1a2f32072b2e8ac21970093639e75eb35a",
+          "api_git_blob_sha1": "ff1f1f1a2f32072b2e8ac21970093639e75eb35a",
+          "match": true
+        },
+        {
+          "path": "sources/primary/circuit/build/parse.tex",
+          "bytes": 7146,
+          "sha256": "2ae5f5b43b1ce823cf115f568a828755fb8392d1f88a65897be5fe34635a07e7",
+          "git_blob_sha1": "06d579d66868ac3295e5f8ca08b44ff2504fb63d",
+          "api_git_blob_sha1": "06d579d66868ac3295e5f8ca08b44ff2504fb63d",
+          "match": true
+        },
+        {
+          "path": "sources/primary/circuit/build/plan.tex",
+          "bytes": 1724,
+          "sha256": "818ea0d9375924b3faad12c4c92aa4e2e72727866d3185ea7cfd6480cda2b8c0",
+          "git_blob_sha1": "5835224f942270e0afd688dfbe34b047f4a2b412",
+          "api_git_blob_sha1": "5835224f942270e0afd688dfbe34b047f4a2b412",
+          "match": true
+        },
+        {
+          "path": "sources/primary/circuit/build/prices.tex",
+          "bytes": 13413,
+          "sha256": "200774b8b4ed797505f9df88784bab7b0142524678bf077f3ef7f7e7843ee006",
+          "git_blob_sha1": "c4ba5f4af752f741aee3d6a53f0d0cb76092059c",
+          "api_git_blob_sha1": "c4ba5f4af752f741aee3d6a53f0d0cb76092059c",
+          "match": true
+        },
+        {
+          "path": "sources/primary/circuit/build/product.tex",
+          "bytes": 28798,
+          "sha256": "b6aaaa131aa0b34449103860f2494cd54159ce7330b00ee798abfcb9ae779f6f",
+          "git_blob_sha1": "a23099e8f89e0e9e2754c9776abe6dc96578fcc0",
+          "api_git_blob_sha1": "a23099e8f89e0e9e2754c9776abe6dc96578fcc0",
+          "match": true
+        },
+        {
+          "path": "sources/primary/circuit/build/references.bib",
+          "bytes": 18367,
+          "sha256": "3ecc1a9e23468e173647f546db5f6577570461d742adc06499c2696f855cd09f",
+          "git_blob_sha1": "ea9d425e79b65a1b676acb792a6ceb7a9f669936",
+          "api_git_blob_sha1": "ea9d425e79b65a1b676acb792a6ceb7a9f669936",
+          "match": true
+        },
+        {
+          "path": "sources/primary/circuit/build/style.tex",
+          "bytes": 2280,
+          "sha256": "abd2f55238b11704d08dcbd6eee7b76d6bf1a96b0bb28c8e19f03666515699e3",
+          "git_blob_sha1": "9f602c4405ad9990f7799cf0f89b06868f57d334",
+          "api_git_blob_sha1": "9f602c4405ad9990f7799cf0f89b06868f57d334",
+          "match": true
+        },
+        {
+          "path": "sources/primary/circuit/build/supply-figure.tex",
+          "bytes": 2176,
+          "sha256": "59da27981fad6df65d226be75c5ee3218e1f33454be8ceed8e5b3de0efc037db",
+          "git_blob_sha1": "6dbfc065ba310c92ac6bb0c2d5f92f8c340fbaa3",
+          "api_git_blob_sha1": "6dbfc065ba310c92ac6bb0c2d5f92f8c340fbaa3",
+          "match": true
+        },
+        {
+          "path": "sources/primary/circuit/build/values.tex",
+          "bytes": 8214,
+          "sha256": "f6cf02e0792fca6589ab0cbe8d0ee439912f6013f4e2c14ed9ac6c2a61e28a65",
+          "git_blob_sha1": "11e8d053f3dc049b3cb012ba0a576f2aca4166aa",
+          "api_git_blob_sha1": "11e8d053f3dc049b3cb012ba0a576f2aca4166aa",
+          "match": true
+        }
+      ]
+    },
+    "openai_nine_fourths_build": {
+      "listing": "sources/gh/nine_build.json",
+      "n_files": 29,
+      "n_mismatch": 0,
+      "mismatches": [],
+      "files": [
+        {
+          "path": "sources/primary/nine_fourths/build/assembly.tex",
+          "bytes": 17953,
+          "sha256": "51a367f7daa6a3626ca35b0cd79c42cbd9ef04a1595eff0b7a8949cf40f0c9a3",
+          "git_blob_sha1": "ea0295b5c2744565bb129f49aeffa95bb0f19dce",
+          "api_git_blob_sha1": "ea0295b5c2744565bb129f49aeffa95bb0f19dce",
+          "match": true
+        },
+        {
+          "path": "sources/primary/nine_fourths/build/background.tex",
+          "bytes": 5426,
+          "sha256": "345a8495660aa4bb07f9432235df2473bb3c3cf8fb64bdeda22aca538d5fbea8",
+          "git_blob_sha1": "ecfeb36718c435f4cb5d76ff1d09cc285559b421",
+          "api_git_blob_sha1": "ecfeb36718c435f4cb5d76ff1d09cc285559b421",
+          "match": true
+        },
+        {
+          "path": "sources/primary/nine_fourths/build/boundary.tex",
+          "bytes": 10529,
+          "sha256": "04391783652b9e52ebfab77bbc9ef54d8bc04f0774f5252ea6a1a992290445c6",
+          "git_blob_sha1": "0740c567d31c9ab742316ee83bdde160d080344c",
+          "api_git_blob_sha1": "0740c567d31c9ab742316ee83bdde160d080344c",
+          "match": true
+        },
+        {
+          "path": "sources/primary/nine_fourths/build/consequences.tex",
+          "bytes": 4394,
+          "sha256": "7132e6aa93b7c4b53b314aa2cd862d6a5fa35f7251593e1a97df22712cf4115c",
+          "git_blob_sha1": "61e5d4c58aafaac610a5b848a5f68dd04cb303c5",
+          "api_git_blob_sha1": "61e5d4c58aafaac610a5b848a5f68dd04cb303c5",
+          "match": true
+        },
+        {
+          "path": "sources/primary/nine_fourths/build/contact.tex",
+          "bytes": 35626,
+          "sha256": "213f551dc14438155aa634cb6dae8b9066475c06da587c4f5ad8720f60415871",
+          "git_blob_sha1": "93cafcb85f937b660041fd91b4edb91b9b05b013",
+          "api_git_blob_sha1": "93cafcb85f937b660041fd91b4edb91b9b05b013",
+          "match": true
+        },
+        {
+          "path": "sources/primary/nine_fourths/build/core-width.tex",
+          "bytes": 27531,
+          "sha256": "52631ce508b4acf8f982473766a396d4952f90a90deb97a9daec3684ad09a88a",
+          "git_blob_sha1": "821a20f4214f54be2d03cdd8cb816228b515bb41",
+          "api_git_blob_sha1": "821a20f4214f54be2d03cdd8cb816228b515bb41",
+          "match": true
+        },
+        {
+          "path": "sources/primary/nine_fourths/build/fermions.tex",
+          "bytes": 13383,
+          "sha256": "dad721791b3022095106c00aa51ef315bd6434b4bdd8dbbdde67c51dacb831d1",
+          "git_blob_sha1": "5ec27d9858464052f3cb4f04686bacc99d675d9b",
+          "api_git_blob_sha1": "5ec27d9858464052f3cb4f04686bacc99d675d9b",
+          "match": true
+        },
+        {
+          "path": "sources/primary/nine_fourths/build/history.tex",
+          "bytes": 3860,
+          "sha256": "ec39f49ad605f21e06789bc99e2de331818c7670ca3bfea40401b33682320939",
+          "git_blob_sha1": "ad7b6c535c1e7a0f7c32a0aa6c888e617a26a122",
+          "api_git_blob_sha1": "ad7b6c535c1e7a0f7c32a0aa6c888e617a26a122",
+          "match": true
+        },
+        {
+          "path": "sources/primary/nine_fourths/build/incidence.tex",
+          "bytes": 9940,
+          "sha256": "bb2aae6f36762210622908d5581444d14c57eb7dace24dc73830f0455edb0f19",
+          "git_blob_sha1": "cc1ff8343028f3ad8e718a1f1f374e6efd88266a",
+          "api_git_blob_sha1": "cc1ff8343028f3ad8e718a1f1f374e6efd88266a",
+          "match": true
+        },
+        {
+          "path": "sources/primary/nine_fourths/build/intro.tex",
+          "bytes": 14043,
+          "sha256": "e65c9d0db16a716794515a549fe132afac849e9c87154dd083af6c808ec09b0f",
+          "git_blob_sha1": "82b36d928a495e72a27fd6bb666443e802d8fd5b",
+          "api_git_blob_sha1": "82b36d928a495e72a27fd6bb666443e802d8fd5b",
+          "match": true
+        },
+        {
+          "path": "sources/primary/nine_fourths/build/list.tex",
+          "bytes": 10333,
+          "sha256": "4a3601cf8fd4519ec984538a6f7f6eedeab9338fcf3226e6bd56c73481c12120",
+          "git_blob_sha1": "2d09e2ab48a3f3435ffb68122d51a57b0d63f6fb",
+          "api_git_blob_sha1": "2d09e2ab48a3f3435ffb68122d51a57b0d63f6fb",
+          "match": true
+        },
+        {
+          "path": "sources/primary/nine_fourths/build/local-motion.tex",
+          "bytes": 12336,
+          "sha256": "80c2d54c1c1dae7e2aacf75502155315c05b39836b040411811ef53759641c56",
+          "git_blob_sha1": "df853a62914d1ec8a174a90c767224d53c0e6855",
+          "api_git_blob_sha1": "df853a62914d1ec8a174a90c767224d53c0e6855",
+          "match": true
+        },
+        {
+          "path": "sources/primary/nine_fourths/build/local-plant.tex",
+          "bytes": 15883,
+          "sha256": "4835930317e4f8b82c324ec9a3f4437c67c8f28e7e975c7a38eab3b62d14a309",
+          "git_blob_sha1": "332945fd4c37dbf7b390c7c91bf88a87ce967c29",
+          "api_git_blob_sha1": "332945fd4c37dbf7b390c7c91bf88a87ce967c29",
+          "match": true
+        },
+        {
+          "path": "sources/primary/nine_fourths/build/local.tex",
+          "bytes": 20562,
+          "sha256": "a9e3964f3d35bb4cc87c474e7a260a7d35fe25386cc8deef9f12befffab3e2b3",
+          "git_blob_sha1": "fb039677d9fd88ba3de28fe970acabf9a06be15b",
+          "api_git_blob_sha1": "fb039677d9fd88ba3de28fe970acabf9a06be15b",
+          "match": true
+        },
+        {
+          "path": "sources/primary/nine_fourths/build/locators.tex",
+          "bytes": 503,
+          "sha256": "7ac0c8286b3f4c55f1f629913efb831e50406cdfa69aef5ed6bb2b9e3fa5a31d",
+          "git_blob_sha1": "b874241faa85be5e7df081937da234db6d0057d1",
+          "api_git_blob_sha1": "b874241faa85be5e7df081937da234db6d0057d1",
+          "match": true
+        },
+        {
+          "path": "sources/primary/nine_fourths/build/lookup.tex",
+          "bytes": 2750,
+          "sha256": "a43a6ad5a3281922c6c72cf6edf598a5a55598f278e56b35e1c5b6c83328aeba",
+          "git_blob_sha1": "de9a72481b09915b4dbf7d5a288d40e8b27382a3",
+          "api_git_blob_sha1": "de9a72481b09915b4dbf7d5a288d40e8b27382a3",
+          "match": true
+        },
+        {
+          "path": "sources/primary/nine_fourths/build/main.tex",
+          "bytes": 1574,
+          "sha256": "097200c7b15a7a2a3ea1537d72c125f12678e8620481625bdbc310f9a94d2ed8",
+          "git_blob_sha1": "4dc9f5c516b8fef5c179042fa4d6c59762000377",
+          "api_git_blob_sha1": "4dc9f5c516b8fef5c179042fa4d6c59762000377",
+          "match": true
+        },
+        {
+          "path": "sources/primary/nine_fourths/build/motion.tex",
+          "bytes": 21469,
+          "sha256": "c8d877a5ff426d5ead2e6494a1db856d721e4aa6198998c51752ec6c3fcb867c",
+          "git_blob_sha1": "9432d77608822598aec611fbe4c7119a35acfb9a",
+          "api_git_blob_sha1": "9432d77608822598aec611fbe4c7119a35acfb9a",
+          "match": true
+        },
+        {
+          "path": "sources/primary/nine_fourths/build/obstruction.tex",
+          "bytes": 9352,
+          "sha256": "278bc0cd9fb9697056bcbd3cbefede89d07d965af83cb72a160ffb25f1521dfa",
+          "git_blob_sha1": "e817b4580eb69a590234ddd2dc50982d366e6939",
+          "api_git_blob_sha1": "e817b4580eb69a590234ddd2dc50982d366e6939",
+          "match": true
+        },
+        {
+          "path": "sources/primary/nine_fourths/build/prices.tex",
+          "bytes": 19419,
+          "sha256": "1b9ddc45e8b7db3b554c61e89d4996ab72ece2f75c6ad4e1c0b836f86acbb862",
+          "git_blob_sha1": "873481c9be8c257b89848f75da4e7546427e65a8",
+          "api_git_blob_sha1": "873481c9be8c257b89848f75da4e7546427e65a8",
+          "match": true
+        },
+        {
+          "path": "sources/primary/nine_fourths/build/references.bib",
+          "bytes": 16636,
+          "sha256": "bb636e2516b416dcceb286be6e976b21925171de3a856a4c5c5e12d270f2a380",
+          "git_blob_sha1": "759c54791e5cd50486c28759eebdc1bf38d72cd3",
+          "api_git_blob_sha1": "759c54791e5cd50486c28759eebdc1bf38d72cd3",
+          "match": true
+        },
+        {
+          "path": "sources/primary/nine_fourths/build/round-iteration.tex",
+          "bytes": 6853,
+          "sha256": "d6f02c15a97a248247a414ec5117b6049a2bbb3aa3191099fa8a60c8ff0bd854",
+          "git_blob_sha1": "1198e4e39197ef1bde4a8cf2709e6b7795a3d126",
+          "api_git_blob_sha1": "1198e4e39197ef1bde4a8cf2709e6b7795a3d126",
+          "match": true
+        },
+        {
+          "path": "sources/primary/nine_fourths/build/rounds.tex",
+          "bytes": 20032,
+          "sha256": "b90fd6b657f086b0d59efdaa22f32d7be4831c9f292a6df12986536e37a2e586",
+          "git_blob_sha1": "fef8e5ff5817944ab99d4f13ee9f69992bb13f77",
+          "api_git_blob_sha1": "fef8e5ff5817944ab99d4f13ee9f69992bb13f77",
+          "match": true
+        },
+        {
+          "path": "sources/primary/nine_fourths/build/shaving.tex",
+          "bytes": 6227,
+          "sha256": "7ea6936f1cef0759a6b3f200049d6308371c15baeb7e1b870a4df8befa528365",
+          "git_blob_sha1": "ce3de9bb50ae58f5e015cf330ba981e5037c00e5",
+          "api_git_blob_sha1": "ce3de9bb50ae58f5e015cf330ba981e5037c00e5",
+          "match": true
+        },
+        {
+          "path": "sources/primary/nine_fourths/build/sorting.tex",
+          "bytes": 49516,
+          "sha256": "598f099f1b8d3d049781f249e9b2d71de0c16371ad47707af14cba5c56522423",
+          "git_blob_sha1": "dc93da058eecbea4f4a09c6adabffbb6f3be5f17",
+          "api_git_blob_sha1": "dc93da058eecbea4f4a09c6adabffbb6f3be5f17",
+          "match": true
+        },
+        {
+          "path": "sources/primary/nine_fourths/build/sphere.tex",
+          "bytes": 17221,
+          "sha256": "4f8912577fd5ea50d4707b1ee059376724ce788d830056d9e07f98b794bc0f2b",
+          "git_blob_sha1": "4089d600fee89ca282ff1ab4ea18afc6cf5d290a",
+          "api_git_blob_sha1": "4089d600fee89ca282ff1ab4ea18afc6cf5d290a",
+          "match": true
+        },
+        {
+          "path": "sources/primary/nine_fourths/build/style.tex",
+          "bytes": 2277,
+          "sha256": "1ad4e3d0be281a747223a135cfe07fc089732c822c16c917745b4fb8ccf32beb",
+          "git_blob_sha1": "0529337a5851fa4487a502d0539c67945aae020e",
+          "api_git_blob_sha1": "0529337a5851fa4487a502d0539c67945aae020e",
+          "match": true
+        },
+        {
+          "path": "sources/primary/nine_fourths/build/sync.tex",
+          "bytes": 12464,
+          "sha256": "bb474dbf44e4e2e38c85e8acd5c466fb9fdab33dc019172d9863c548bdbe7d41",
+          "git_blob_sha1": "9187222deb47d0c00b668c4721081e81d7c30673",
+          "api_git_blob_sha1": "9187222deb47d0c00b668c4721081e81d7c30673",
+          "match": true
+        },
+        {
+          "path": "sources/primary/nine_fourths/build/valued.tex",
+          "bytes": 16079,
+          "sha256": "a146e4bd2bb517e65997db6d37b105fdd5d03961f1de25afe977b9bf4eff776a",
+          "git_blob_sha1": "8474d3a4396f465dc4bb5d1a835ce799c05eef45",
+          "api_git_blob_sha1": "8474d3a4396f465dc4bb5d1a835ce799c05eef45",
+          "match": true
+        }
+      ]
+    },
+    "openai_vpvnp_readme": {
+      "path": "sources/primary/vpvnp/README.md",
+      "bytes": 1691,
+      "sha256": "e6e7e516a88076a2b85916a65bd7003fa87d4e1476e5e970b8e52e86f2f65b1c",
+      "git_blob_sha1": "86412712a273705e120a5168891bcd014e96ef86",
+      "api_git_blob_sha1": "86412712a273705e120a5168891bcd014e96ef86",
+      "match": true
+    },
+    "openai_euclid_readme": {
+      "path": "sources/primary/euclid/README.md",
+      "bytes": 2090,
+      "sha256": "06a50b3ce05458fb4d83eb10b52483165b3928cd0ff04c400fc5976ccfffd2c8",
+      "git_blob_sha1": "be4db1541e858fefe0545a95d303a6dbf0e10ec0",
+      "api_git_blob_sha1": "be4db1541e858fefe0545a95d303a6dbf0e10ec0",
+      "match": true
+    },
+    "openai_circuit_readme": {
+      "path": "sources/primary/circuit/README.md",
+      "bytes": 1993,
+      "sha256": "0251484a98de167ded99d60b99a882968d301d5a2186fd22ed52b8955c1fde52",
+      "git_blob_sha1": "a976c1c31cd7835493776fdc91e6a9b9cf07eb32",
+      "api_git_blob_sha1": "a976c1c31cd7835493776fdc91e6a9b9cf07eb32",
+      "match": true
+    },
+    "openai_nine_fourths_readme": {
+      "path": "sources/primary/nine_fourths/README.md",
+      "bytes": 1921,
+      "sha256": "c83864717e5f42acbbef76c7a17a4a8a9ead8df9d07f7701e4a70eb97e127834",
+      "git_blob_sha1": "c9b902564933531951aac69de94d638f92a723f7",
+      "api_git_blob_sha1": "c9b902564933531951aac69de94d638f92a723f7",
+      "match": true
+    },
+    "openai_paths_readme": {
+      "path": "sources/primary/paths/README.md",
+      "bytes": 1893,
+      "sha256": "05dd7ae7f8b7edbd498502d31295946ca7c1eb414864fffa05aabe0c625bef92",
+      "git_blob_sha1": "b06a455ea63327314174fbebdb7d593648bf5ac0",
+      "api_git_blob_sha1": "b06a455ea63327314174fbebdb7d593648bf5ac0",
+      "match": true
+    },
+    "openai_sunflowers_readme": {
+      "path": "sources/primary/sunflowers/README.md",
+      "bytes": 1759,
+      "sha256": "c1c6ddc9fcde13169a9c5b1e2aaed79a96a73096c4afd0e163435a50b42feb75",
+      "git_blob_sha1": "5e1bb29fe991558f4a3abd1e11525ffc215d5057",
+      "api_git_blob_sha1": "5e1bb29fe991558f4a3abd1e11525ffc215d5057",
+      "match": true
+    },
+    "anthropic_vpvnp_files": {
+      "listing": "sources/gh/anthropic_vpvnp.json",
+      "files": [
+        {
+          "path": "sources/primary/anthropic/README.md",
+          "bytes": 1799,
+          "sha256": "25ae4c61e91fa1e04cedeecf2ea41a3d5c134d56462d5aa959534d5248c7965a",
+          "git_blob_sha1": "20bb96a82948c9e04ebba09a7b3ee46929cbda8b",
+          "api_git_blob_sha1": "20bb96a82948c9e04ebba09a7b3ee46929cbda8b",
+          "match": true
+        },
+        {
+          "path": "sources/primary/anthropic/paper.pdf",
+          "bytes": 1023554,
+          "sha256": "882f5eefb1e067cc8c99ddfe660c10d1d67f9fcee7b69364bd0bab06c0c1f97c",
+          "git_blob_sha1": "5f7608fd559424700bd870430f68e6cd08c0a564",
+          "api_git_blob_sha1": "5f7608fd559424700bd870430f68e6cd08c0a564",
+          "match": true
+        },
+        {
+          "path": "sources/primary/anthropic/Statement.lean",
+          "bytes": 4837,
+          "sha256": "f090345dafa13c7629ff0c0737bb1c2fe5d60e8b2d08372281cbb2e65b506ffd",
+          "git_blob_sha1": "e64db90a929defe35d5b76d6eaa9bc0c87843ad3",
+          "api_git_blob_sha1": "e64db90a929defe35d5b76d6eaa9bc0c87843ad3",
+          "match": true
+        },
+        {
+          "path": "sources/primary/anthropic/Paper.lean",
+          "bytes": 662,
+          "sha256": "91e5df3888661e1f39bcec5c7c2bd448d89f1c9f3d7e4f75104762c029403121",
+          "git_blob_sha1": "f7c2293d5d77221ee04e704180d54f7cbd5c8ebf",
+          "api_git_blob_sha1": "f7c2293d5d77221ee04e704180d54f7cbd5c8ebf",
+          "match": true
+        }
+      ]
+    },
+    "openai_root_readme": {
+      "path": "sources/raw_openai_README.md",
+      "bytes": 4417,
+      "sha256": "7296c50d7b653684200c25866b8d92c70468e0e1fa06aacbcdf13744139b2550",
+      "git_blob_sha1": "8b07b1a1981f16eb9d4ef67cf0585e5c79b72183",
+      "api_git_blob_sha1": "8b07b1a1981f16eb9d4ef67cf0585e5c79b72183",
+      "match": true
+    },
+    "szeider_note_pdf": {
+      "path": "sources/external/szeider_note.pdf",
+      "bytes": 291904,
+      "sha256": "c67525fb8c9ab9fc6ac57e72d35d3f01880237547ac8ffa14454e39550cd5337"
+    },
+    "anthropic_paper_pypdf_txt": {
+      "path": "sources/primary/anthropic/paper_pypdf.txt",
+      "bytes": 285170,
+      "sha256": "98ae7571a0a8858a8f28e6eb532da935977a5f7089d9b3f93c4e2f9c4c1d13ad"
+    },
+    "szeider_note_pypdf_txt": {
+      "path": "sources/external/szeider_note_pypdf.txt",
+      "bytes": 13453,
+      "sha256": "6b05471a8b133497879bfd031c58ddf21d9c8e0d19df6f756ac04556981d6cfe"
+    }
+  },
+  "hash_audit_summary": {
+    "n_checked_entries": 93,
+    "n_matching": 93,
+    "n_mismatching": 0,
+    "all_match": true
+  },
+  "in_repo_secondary_files": [
+    {
+      "path": "research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/COMMON_BRIEF.md",
+      "bytes": 10412,
+      "sha256": "da0786b5cf02013006cdfcfee12ce7dc3f4c429e046fb414869d37570028ac18",
+      "exists": true
+    },
+    {
+      "path": "research/01_spectral_and_upper_atlas/MASTER_OBSTRUCTION_MAP_2026-12-20.md",
+      "bytes": 36063,
+      "sha256": "87d3c0bc782624b925ab528e5cdefe1bf3eee4d0e234e8528f180a755a40963a",
+      "exists": true
+    },
+    {
+      "path": "research/01_spectral_and_upper_atlas/c7_frontier_v2/seminar1/algebra_complexity_pos1.md",
+      "bytes": 20591,
+      "sha256": "245421d20a9e1aa4fb2e727826d019b0c47ed5a302443a8e5c516ba3f37990ec",
+      "exists": true
+    },
+    {
+      "path": "research/07_mechanism_campaigns/c7_discovery_lab/OPENAI_MATH_CROSSWALK_AND_GRAND_BLACKBOARD_2026-12-17.md",
+      "bytes": 9480,
+      "sha256": "39db155ee1997249e51a52dd3e519df333cccdb07f418a0d0f5fd4cc2295a8e3",
+      "exists": true
+    },
+    {
+      "path": "research/01_spectral_and_upper_atlas/upper_attack_v6/gen1/spectrum/gen1_phase_d.md",
+      "bytes": 33246,
+      "sha256": "801a425030c35d03ed72d268f9dc1702f7d5db18adb0c5d9a746c56043b6b214",
+      "exists": true
+    }
+  ],
+  "phrase_audit": {
+    "openai_vpvnp_latex": {
+      "n_files": 1,
+      "chars": 85749,
+      "terms": {
+        "flat-vs-contracting": 0,
+        "flat vs contracting": 0,
+        "flat vs. contracting": 0,
+        "contracting spectral point": 0,
+        "contracting spectral-point": 0,
+        "non-Euclidean": 0,
+        "tripod": 0,
+        "CAT(0)": 0,
+        "spectral flat": 0,
+        "spectral flats": 0,
+        "contracting": 1,
+        "flat": 0,
+        "hinge": 3,
+        "strict shortening": 6,
+        "strict-saving": 0,
+        "mean width": 0,
+        "spectral point": 0,
+        "spectral points": 0
+      }
+    },
+    "openai_euclid_latex": {
+      "n_files": 24,
+      "chars": 301116,
+      "terms": {
+        "flat-vs-contracting": 0,
+        "flat vs contracting": 0,
+        "flat vs. contracting": 0,
+        "contracting spectral point": 0,
+        "contracting spectral-point": 0,
+        "non-Euclidean": 0,
+        "tripod": 0,
+        "CAT(0)": 1,
+        "spectral flat": 14,
+        "spectral flats": 2,
+        "contracting": 3,
+        "flat": 45,
+        "hinge": 0,
+        "strict shortening": 0,
+        "strict-saving": 0,
+        "mean width": 11,
+        "spectral point": 41,
+        "spectral points": 6
+      }
+    },
+    "openai_nine_fourths_latex": {
+      "n_files": 28,
+      "chars": 387562,
+      "terms": {
+        "flat-vs-contracting": 0,
+        "flat vs contracting": 0,
+        "flat vs. contracting": 0,
+        "contracting spectral point": 0,
+        "contracting spectral-point": 0,
+        "non-Euclidean": 0,
+        "tripod": 28,
+        "CAT(0)": 7,
+        "spectral flat": 0,
+        "spectral flats": 0,
+        "contracting": 4,
+        "flat": 0,
+        "hinge": 0,
+        "strict shortening": 0,
+        "strict-saving": 2,
+        "mean width": 0,
+        "spectral point": 9,
+        "spectral points": 1
+      }
+    },
+    "openai_circuit_latex": {
+      "n_files": 25,
+      "chars": 273177,
+      "terms": {
+        "flat-vs-contracting": 0,
+        "flat vs contracting": 0,
+        "flat vs. contracting": 0,
+        "contracting spectral point": 0,
+        "contracting spectral-point": 0,
+        "non-Euclidean": 0,
+        "tripod": 0,
+        "CAT(0)": 5,
+        "spectral flat": 0,
+        "spectral flats": 0,
+        "contracting": 1,
+        "flat": 21,
+        "hinge": 0,
+        "strict shortening": 0,
+        "strict-saving": 0,
+        "mean width": 1,
+        "spectral point": 2,
+        "spectral points": 0
+      }
+    },
+    "anthropic_pdf_extract": {
+      "n_files": 1,
+      "chars": 250484,
+      "terms": {
+        "flat-vs-contracting": 0,
+        "flat vs contracting": 0,
+        "flat vs. contracting": 0,
+        "contracting spectral point": 0,
+        "contracting spectral-point": 0,
+        "non-Euclidean": 0,
+        "tripod": 0,
+        "CAT(0)": 25,
+        "spectral flat": 0,
+        "spectral flats": 0,
+        "contracting": 68,
+        "flat": 73,
+        "hinge": 0,
+        "strict shortening": 0,
+        "strict-saving": 0,
+        "mean width": 0,
+        "spectral point": 56,
+        "spectral points": 15
+      }
+    },
+    "szeider_secondary_note": {
+      "n_files": 1,
+      "chars": 13281,
+      "terms": {
+        "flat-vs-contracting": 0,
+        "flat vs contracting": 0,
+        "flat vs. contracting": 0,
+        "contracting spectral point": 0,
+        "contracting spectral-point": 0,
+        "non-Euclidean": 0,
+        "tripod": 0,
+        "CAT(0)": 0,
+        "spectral flat": 4,
+        "spectral flats": 2,
+        "contracting": 8,
+        "flat": 15,
+        "hinge": 0,
+        "strict shortening": 0,
+        "strict-saving": 0,
+        "mean width": 0,
+        "spectral point": 4,
+        "spectral points": 3
+      }
+    },
+    "in_repo_secondary::COMMON_BRIEF.md": {
+      "n_files": 1,
+      "chars": 10313,
+      "terms": {
+        "flat-vs-contracting": 1,
+        "flat vs contracting": 0,
+        "contracting": 1,
+        "tripod": 0,
+        "CAT(0)": 0,
+        "flat": 2
+      }
+    },
+    "in_repo_secondary::algebra_complexity_pos1.md": {
+      "n_files": 1,
+      "chars": 20532,
+      "terms": {
+        "flat-vs-contracting": 0,
+        "flat vs contracting": 0,
+        "contracting": 0,
+        "tripod": 2,
+        "CAT(0)": 7,
+        "flat": 7
+      }
+    }
+  },
+  "quotes": [
+    {
+      "id": "vp_abstract_trade",
+      "path": "sources/primary/vpvnp/build/Paper.tex",
+      "found": true,
+      "line_range": [
+        32,
+        35
+      ],
+      "quote": "The proof trades two kinds of hardness against one another: the rigidity of tensor networks priced in Euclidean space, and the ability to diagonalize even against degenerating nonuniform circuits by replaying their computations inside a wire budget."
+    },
+    {
+      "id": "vp_hinge_sentence",
+      "path": "sources/primary/vpvnp/build/Paper.tex",
+      "found": true,
+      "line_range": [
+        187,
+        188
+      ],
+      "quote": "We organize the proof around that hinge."
+    },
+    {
+      "id": "vp_shortening_def",
+      "path": "sources/primary/vpvnp/build/Paper.tex",
+      "found": true,
+      "line_range": [
+        206,
+        207
+      ],
+      "quote": "A strict shortening is a finite sum identity for this tensor over a field, using $A$ networks in the ball each of cost $\\le w$ where"
+    },
+    {
+      "id": "vp_no_shortening_case",
+      "path": "sources/primary/vpvnp/build/Paper.tex",
+      "found": true,
+      "line_range": [
+        233,
+        233
+      ],
+      "quote": "Suppose no strict shortening works (any $D,m$) over an algebraically closed field."
+    },
+    {
+      "id": "vp_stretch_theorem",
+      "path": "sources/primary/vpvnp/build/Paper.tex",
+      "found": true,
+      "line_range": [
+        283,
+        286
+      ],
+      "quote": "If a strict shortening exists in the characteristic over consideration (which may be zero), then the border cost in Theorem~\\ref{thm:separation} exceeds $2^{n^\\sigma}$, some $\\sigma>0$, for all sufficiently large $n$."
+    },
+    {
+      "id": "vp_border_zariski",
+      "path": "sources/primary/vpvnp/build/Paper.tex",
+      "found": true,
+      "line_range": [
+        58,
+        59
+      ],
+      "quote": "By this we mean that we may take coefficient-wise limits of circuits, in the sense of Zariski closure over the algebraic closure."
+    },
+    {
+      "id": "vp_cartier",
+      "path": "sources/primary/vpvnp/build/Paper.tex",
+      "found": true,
+      "line_range": [
+        181,
+        182
+      ],
+      "quote": "Cartier operators in positive characteristic are key to this step, even if we began in characteristic zero."
+    },
+    {
+      "id": "vp_separation_theorem",
+      "path": "sources/primary/vpvnp/build/Paper.tex",
+      "found": true,
+      "line_range": [
+        71,
+        72
+      ],
+      "quote": "Over every field, border circuits for $f_n$ require $\\exp(\\Omega((\\log n)^{5/4}))$ gates."
+    },
+    {
+      "id": "euclid_thm_main",
+      "path": "sources/primary/euclid/build/intro.tex",
+      "found": true,
+      "line_range": [
+        40,
+        43
+      ],
+      "quote": "Let \\(k\\) be any field and \\(K\\) any real Hilbert space. There is a compatible assignment \\(H(T;x)\\) to every tensor over \\(k\\) and every placement \\(x=(x_1,\\ldots,x_r)\\) of its indices in \\(K\\) with the following properties."
+    },
+    {
+      "id": "euclid_thm_flats",
+      "path": "sources/primary/euclid/build/intro.tex",
+      "found": true,
+      "line_range": [
+        175,
+        176
+      ],
+      "quote": "Over every field there is a spectral flat of every positive finite dimension."
+    },
+    {
+      "id": "euclid_thm_geometry",
+      "path": "sources/primary/euclid/build/curvature.tex",
+      "found": true,
+      "line_range": [
+        177,
+        178
+      ],
+      "quote": "Every complete geodesic spectral space $X$ is $\\operatorname{CAT}(0)$. In particular every spectral space embeds with prices in such a space, called below a \\emph{Hadamard spectral space}."
+    },
+    {
+      "id": "euclid_flatlaw",
+      "path": "sources/primary/euclid/build/ew.tex",
+      "found": true,
+      "line_range": [
+        162,
+        165
+      ],
+      "quote": "Suppose $\\mathbb R^D$ embeds isometrically in a spectral space. For every nonempty finite set $V\\subseteq\\mathbb R^D$, the price of its binary diagonal is $\\delta(V)=W(V)$. Consequently the price of a common $q$-valued label on $V$ is $(\\log q)W(V)$."
+    },
+    {
+      "id": "euclid_half_perimeter",
+      "path": "sources/primary/euclid/build/ew.tex",
+      "found": true,
+      "line_range": [
+        288,
+        288
+      ],
+      "quote": "Averaging gives $W(K)=\\tfrac12\\operatorname{per}(K)$"
+    },
+    {
+      "id": "euclid_closure_lemma",
+      "path": "sources/primary/euclid/build/prices.tex",
+      "found": true,
+      "line_range": [
+        134,
+        136
+      ],
+      "quote": "In a fixed finite tensor format, if $H(U;x)\\le B$ for all nonzero $U$ in a set $\\mathcal A$, the same bound holds at every nonzero point of its Zariski closure."
+    },
+    {
+      "id": "euclid_largest_flat",
+      "path": "sources/primary/euclid/build/intro.tex",
+      "found": true,
+      "line_range": [
+        204,
+        204
+      ],
+      "quote": "Assume there is a largest flat."
+    },
+    {
+      "id": "euclid_cube_exclusion",
+      "path": "sources/primary/euclid/build/intro.tex",
+      "found": true,
+      "line_range": [
+        207,
+        209
+      ],
+      "quote": "A configuration approaching the corners of a Euclidean \\((k+1)\\)-cube could be filled in, rescaled, and passed to a limit to give a larger flat."
+    },
+    {
+      "id": "euclid_ports",
+      "path": "sources/primary/euclid/build/intro.tex",
+      "found": true,
+      "line_range": [
+        252,
+        254
+      ],
+      "quote": "Under cube exclusion, bounded-degree graphs control the mean squared distance between all pairs of vertices by the mean squared distance along their edges, for every placement in a spectral space"
+    },
+    {
+      "id": "euclid_contradiction",
+      "path": "sources/primary/euclid/build/ports.tex",
+      "found": true,
+      "line_range": [
+        4,
+        4
+      ],
+      "quote": "We prove Theorem~\\ref{thm:flats} by contradiction."
+    },
+    {
+      "id": "euclid_field_transfer",
+      "path": "sources/primary/euclid/build/ports.tex",
+      "found": true,
+      "line_range": [
+        13,
+        14
+      ],
+      "quote": "If spectral $a$-flats exist over every finite prime field, then they exist over every field."
+    },
+    {
+      "id": "nine_flat_two",
+      "path": "sources/primary/nine_fourths/build/intro.tex",
+      "found": true,
+      "line_range": [
+        154,
+        155
+      ],
+      "quote": "Prices coming from Euclidean flats give ratio two~\\cite{oaG}. A different geometry is needed to reach \\(9/4\\)."
+    },
+    {
+      "id": "nine_tripod",
+      "path": "sources/primary/nine_fourths/build/intro.tex",
+      "found": true,
+      "line_range": [
+        188,
+        191
+      ],
+      "quote": "The critical ratio occurs at three tips of a tripod with unit arms. The distances between tips are all two. If the shared-label rate is \\(8/3\\), the ratio is \\(6/(8/3)=9/4\\). Under the strict-saving hypothesis such a tripod cannot occur."
+    },
+    {
+      "id": "nine_prop_tripod",
+      "path": "sources/primary/nine_fourths/build/boundary.tex",
+      "found": true,
+      "line_range": [
+        16,
+        18
+      ],
+      "quote": "Over an algebraically closed field, place three sites at pairwise distances \\(a_i+a_j\\) for \\(i\\ne j\\), where \\(a_1,a_2,a_3\\ge0\\). Their common-label rate \\(D(a)\\) satisfies"
+    },
+    {
+      "id": "nine_Dstar_formula",
+      "path": "sources/primary/nine_fourths/build/boundary.tex",
+      "found": true,
+      "line_range": [
+        20,
+        21
+      ],
+      "quote": "D(a)\\ \\ge\\ D_*(a) :=a_1+a_2+a_3-\\bigl(a_1^{-1}+a_2^{-1}+a_3^{-1}\\bigr)^{-1}."
+    },
+    {
+      "id": "nine_theorem_square",
+      "path": "sources/primary/nine_fourths/build/intro.tex",
+      "found": true,
+      "line_range": [
+        13,
+        14
+      ],
+      "quote": "Over every field \\(F\\), the exponent of square matrix multiplication is \\(\\omega_F=9/4\\)."
+    },
+    {
+      "id": "nine_nonpositive",
+      "path": "sources/primary/nine_fourths/build/intro.tex",
+      "found": true,
+      "line_range": [
+        139,
+        140
+      ],
+      "quote": "The companion paper~\\cite{oaG} extends these distances to spaces of nonpositive curvature."
+    },
+    {
+      "id": "nine_boundary_block",
+      "path": "sources/primary/nine_fourths/build/boundary.tex",
+      "found": true,
+      "line_range": [
+        8,
+        9
+      ],
+      "quote": "If the rate of this shared label is \\(8/3\\), its price is \\((8/3)\\log r\\), and price monotonicity gives \\(r\\ge n^{9/4}\\)."
+    },
+    {
+      "id": "circuit_admits_ports",
+      "path": "sources/primary/circuit/build/intro.tex",
+      "found": true,
+      "line_range": [
+        131,
+        133
+      ],
+      "quote": "A characteristic \\emph{admits ports} when there are regular graphs of bounded degree and arbitrarily large order with the following expansion property."
+    },
+    {
+      "id": "circuit_expansion_fails",
+      "path": "sources/primary/circuit/build/intro.tex",
+      "found": true,
+      "line_range": [
+        144,
+        144
+      ],
+      "quote": "When expansion fails."
+    },
+    {
+      "id": "circuit_expansion_holds",
+      "path": "sources/primary/circuit/build/intro.tex",
+      "found": true,
+      "line_range": [
+        183,
+        183
+      ],
+      "quote": "When expansion holds."
+    },
+    {
+      "id": "circuit_log_poincare_title",
+      "path": "sources/primary/circuit/build/entropy.tex",
+      "found": true,
+      "line_range": [
+        54,
+        54
+      ],
+      "quote": "\\begin{theorem}[Logarithmic Poincaré obstruction]\\label{thm:loggraph}"
+    },
+    {
+      "id": "circuit_log_poincare_bound",
+      "path": "sources/primary/circuit/build/entropy.tex",
+      "found": true,
+      "line_range": [
+        61,
+        61
+      ],
+      "quote": "\\beta\\ \\ge\\ c\\,\\frac{\\log n}{\\log(d+1)}"
+    },
+    {
+      "id": "circuit_lamp_certificate",
+      "path": "sources/primary/circuit/build/lamps.tex",
+      "found": true,
+      "line_range": [
+        27,
+        30
+      ],
+      "quote": "For every list of \\(L\\) balanced layouts on \\([n]\\) there is a Hadamard metric cone in \\(\\mathcal M\\), with unit points \\(x_1,\\ldots,x_n\\) of barycenter zero and two points \\(Z_{\\ell,0},Z_{\\ell,1}\\) per layout, such that"
+    },
+    {
+      "id": "circuit_ext_value",
+      "path": "sources/primary/circuit/build/values.tex",
+      "found": true,
+      "line_range": [
+        32,
+        33
+      ],
+      "quote": "The value of a list of suppliers is the largest biased sector price per copy, optimized over the number of copies,"
+    },
+    {
+      "id": "circuit_ext_formula",
+      "path": "sources/primary/circuit/build/values.tex",
+      "found": true,
+      "line_range": [
+        35,
+        37
+      ],
+      "quote": "\\lambda((A_i,y_i,\\theta_i)_i) =\\sup_{\\ell\\ge1}\\frac1\\ell \\max_p\\left\\{H(\\Omega_{\\ell,p};y)+\\sum_i\\theta_i p_i\\right\\}."
+    },
+    {
+      "id": "circuit_pair_law_failure",
+      "path": "sources/primary/circuit/build/flags.tex",
+      "found": true,
+      "line_range": [
+        292,
+        293
+      ],
+      "quote": "A family of these pair laws may fail to admit a common probability space."
+    },
+    {
+      "id": "circuit_three_lines",
+      "path": "sources/primary/circuit/build/flags.tex",
+      "found": true,
+      "line_range": [
+        293,
+        296
+      ],
+      "quote": "For example, take three distinct lines in a two-dimensional space and normalize dimension by $1/2$. Each line has probability $1/2$, while each pair has intersection probability zero. Three events with these probabilities would have union probability $3/2$."
+    },
+    {
+      "id": "circuit_flag_metric",
+      "path": "sources/primary/circuit/build/flags.tex",
+      "found": true,
+      "line_range": [
+        329,
+        331
+      ],
+      "quote": "After identification at distance zero, finite flags have a CAT(0) metric, with geodesic $H_t=((1-t)F+tG)$ defined by the two-flag construction. The completion is Hadamard."
+    },
+    {
+      "id": "circuit_dimension_calculus",
+      "path": "sources/primary/circuit/build/flags.tex",
+      "found": true,
+      "line_range": [
+        178,
+        178
+      ],
+      "quote": "\\dim_*T=r\\!\\binom{P}{Q}-r(Q)"
+    },
+    {
+      "id": "circuit_weighted_zariski",
+      "path": "sources/primary/circuit/build/packing.tex",
+      "found": true,
+      "line_range": [
+        36,
+        39
+      ],
+      "quote": "At any fixed placement, the weighted price has Zariski-closed sublevels. It is monotone under legwise maps preserving weight spaces and additive on grouped products when weights on pairs of letters are added."
+    },
+    {
+      "id": "circuit_pair_law_need_not_extend",
+      "path": "sources/primary/circuit/build/values.tex",
+      "found": true,
+      "line_range": [
+        95,
+        97
+      ],
+      "quote": "Intersection dimensions give a probability law for each \\emph{pair} of events. These laws need not extend to a joint law for all the events"
+    },
+    {
+      "id": "ant_two_cases",
+      "path": "sources/primary/anthropic/paper_pypdf.txt",
+      "found": true,
+      "line_range": [
+        185,
+        187
+      ],
+      "quote": "The proof consists of two cases, the contracting case and the flat case, according to which of two technical hypotheses (described next) holds. Both are hypotheses on the field"
+    },
+    {
+      "id": "ant_flat_hyp_2_1",
+      "path": "sources/primary/anthropic/paper_pypdf.txt",
+      "found": true,
+      "line_range": [
+        248,
+        248
+      ],
+      "quote": "Flat hypothesis: For every finite subset"
+    },
+    {
+      "id": "ant_contracting_hyp_2_1",
+      "path": "sources/primary/anthropic/paper_pypdf.txt",
+      "found": true,
+      "line_range": [
+        200,
+        200
+      ],
+      "quote": "Contracting hypothesis: There are an integer"
+    },
+    {
+      "id": "ant_two_cases_theorem_2_2",
+      "path": "sources/primary/anthropic/paper_pypdf.txt",
+      "found": true,
+      "line_range": [
+        268,
+        269
+      ],
+      "quote": "Over every field k at least one of the two hypotheses of Definition 2.1 holds, that is, one of the two cases occurs."
+    },
+    {
+      "id": "ant_dont_know",
+      "path": "sources/primary/anthropic/paper_pypdf.txt",
+      "found": true,
+      "line_range": [
+        270,
+        271
+      ],
+      "quote": "We do not know which of the two hypotheses holds, even over R, nor do we show that the two are mutually exclusive."
+    },
+    {
+      "id": "ant_def_D1_flat",
+      "path": "sources/primary/anthropic/paper_pypdf.txt",
+      "found": true,
+      "line_range": [
+        1575,
+        1575
+      ],
+      "quote": "Flat hypothesis: All finite subsets of all Euclidean spaces, with their metrics, are prices."
+    },
+    {
+      "id": "ant_def_D1_contracting",
+      "path": "sources/primary/anthropic/paper_pypdf.txt",
+      "found": true,
+      "line_range": [
+        200,
+        200
+      ],
+      "quote": "Contracting hypothesis: There are an integer"
+    },
+    {
+      "id": "ant_theorem_D2",
+      "path": "sources/primary/anthropic/paper_pypdf.txt",
+      "found": true,
+      "line_range": [
+        1582,
+        1583
+      ],
+      "quote": "Theorem D.2 (the two cases). At least one of the two hypotheses of Definition D.1 holds, that is, one of the two cases occurs."
+    },
+    {
+      "id": "ant_not_mutually_exclusive_D3",
+      "path": "sources/primary/anthropic/paper_pypdf.txt",
+      "found": true,
+      "line_range": [
+        1654,
+        1654
+      ],
+      "quote": "We do not show that the two cases exclude each other."
+    },
+    {
+      "id": "ant_flat_metrics_available",
+      "path": "sources/primary/anthropic/paper_pypdf.txt",
+      "found": true,
+      "line_range": [
+        346,
+        346
+      ],
+      "quote": "In the flat case, Euclidean metrics are available"
+    },
+    {
+      "id": "ant_contracting_duality",
+      "path": "sources/primary/anthropic/paper_pypdf.txt",
+      "found": true,
+      "line_range": [
+        347,
+        349
+      ],
+      "quote": "In the contracting case the geometry is used differently: inequalities between lengths that hold for all spectral points turn, by a duality, into identities between tensors"
+    },
+    {
+      "id": "ant_prices_cat0",
+      "path": "sources/primary/anthropic/paper_pypdf.txt",
+      "found": true,
+      "line_range": [
+        1589,
+        1589
+      ],
+      "quote": "every price is pulled back from the metric of a CAT(0) space"
+    },
+    {
+      "id": "ant_appendix_C_title",
+      "path": "sources/primary/anthropic/paper_pypdf.txt",
+      "found": true,
+      "line_range": [
+        1324,
+        1324
+      ],
+      "quote": "Appendix C. Prices have nonpositive curvature"
+    },
+    {
+      "id": "ant_thm_C1",
+      "path": "sources/primary/anthropic/paper_pypdf.txt",
+      "found": true,
+      "line_range": [
+        1332,
+        1332
+      ],
+      "quote": "Theorem C.1 (curvature bound for prices)"
+    },
+    {
+      "id": "ant_contracting_says",
+      "path": "sources/primary/anthropic/paper_pypdf.txt",
+      "found": true,
+      "line_range": [
+        1580,
+        1580
+      ],
+      "quote": "Thus the contracting hypothesis says that for some"
+    },
+    {
+      "id": "sz_flat_contracting",
+      "path": "sources/external/szeider_note_pypdf.txt",
+      "found": true,
+      "line_range": [
+        8,
+        8
+      ],
+      "quote": "distinguishes two cases, flat and contracting, and leaves open"
+    },
+    {
+      "id": "sz_observation",
+      "path": "sources/external/szeider_note_pypdf.txt",
+      "found": true,
+      "line_range": [
+        9,
+        10
+      ],
+      "quote": "We observe that a theorem of OpenAI on spectral flats, released one day later, shows that the flat case occurs over every field."
+    }
+  ],
+  "quotes_summary": {
+    "n_quotes": 57,
+    "n_found": 57,
+    "failed_ids": []
+  },
+  "exact_and_numerical_checks": {
+    "euclidean_flat_triangle_ratio": {
+      "source": "euclid/build/ew.tex Theorem thm:flatlaw + averaging gives W(K)=per(K)/2 (lines 285-289); nine_fourths/build/intro.tex lines 153-155",
+      "formula": "W(triangle) = (a+b+c)/2; ratio = P / W = 2",
+      "examples": {
+        "equilateral_unit": {
+          "sides": [
+            "1",
+            "1",
+            "1"
+          ],
+          "perimeter": "3",
+          "shared_label_rate_W": "3/2",
+          "ratio_P_over_W": "2",
+          "ratio_equals_2": true
+        },
+        "triangle_3_4_5": {
+          "sides": [
+            "3",
+            "4",
+            "5"
+          ],
+          "perimeter": "12",
+          "shared_label_rate_W": "6",
+          "ratio_P_over_W": "2",
+          "ratio_equals_2": true
+        },
+        "triangle_5_6_7": {
+          "sides": [
+            "5",
+            "6",
+            "7"
+          ],
+          "perimeter": "18",
+          "shared_label_rate_W": "9",
+          "ratio_P_over_W": "2",
+          "ratio_equals_2": true
+        }
+      },
+      "all_ratios_equal_2": true
+    },
+    "unit_arm_tripod_ratio": {
+      "source": "nine_fourths/build/boundary.tex Proposition prop:tripod (lines 15-32) and intro.tex lines 188-191",
+      "arms": [
+        "1",
+        "1",
+        "1"
+      ],
+      "pairwise_tip_distances": [
+        "2",
+        "2",
+        "2"
+      ],
+      "perimeter_sum_of_tip_distances": "6",
+      "harmonic_term_(sum 1/a_i)^-1": "1/3",
+      "D_*(1,1,1)": "8/3",
+      "D_*(1,1,1)_decimal": 2.6666666666666665,
+      "ratio_perimeter_over_Dstar": "9/4",
+      "ratio_equals_9_over_4": true,
+      "excess_over_flat_2": "1/4",
+      "excess_decimal": 0.25
+    },
+    "unit_tripod_non_euclidean": {
+      "gram_matrix_diag_offdiag": "diag 1, off-diagonal -1 (from <u_i,u_j> = 1 - d_ij^2/2 with d_ij=2)",
+      "gram_determinant_exact": "-4",
+      "gram_eigenvalues_numeric": [
+        -1.0000000000000002,
+        1.9999999999999996,
+        2.0000000000000004
+      ],
+      "has_negative_eigenvalue": true,
+      "hilbert_embeddable": false,
+      "equilateral_triangle_circumradius_for_side_2_over_unit_arm": 1.1547005383792517,
+      "note": "A Euclidean equilateral triangle with side 2 has circumradius 2/sqrt(3) ~= 1.1547 != 1, so the unit-arm tripod (tips pairwise distance 2) is not a Euclidean configuration. This is the sense in which the 9/4 tripod is a non-Euclidean / CAT(0) spectral placement; the primary text says 'nonpositive curvature' / 'CAT(0)' and 'tripod', never 'non-Euclidean'."
+    },
+    "D_star_spot_values": {
+      "formula": "D_*(a) = a1+a2+a3 - (1/a1+1/a2+1/a3)^-1, reciprocal term 0 if any a_i=0",
+      "values": {
+        "('1', '1', '1')": "8/3",
+        "('2', '1', '1')": "18/5",
+        "('1', '1', '0')": "3/2"
+      }
+    },
+    "gaussian_mean_width_triangles": {
+      "source": "euclid/build/intro.tex eq. W(S)=sqrt(2*pi) E max_s <g,s> (lines 33-35); ew.tex lines 148-151, 205-211",
+      "seed": 20261220,
+      "results": {
+        "equilateral_unit": {
+          "W_monte_carlo": 1.4988622890790482,
+          "W_exact_half_perimeter": 1.5,
+          "abs_error": 0.0011377109209518288,
+          "n_samples": 2000000,
+          "tolerance": 0.01,
+          "pass": true
+        },
+        "triangle_3_4_5": {
+          "W_monte_carlo": 5.9943373340982244,
+          "W_exact_half_perimeter": 6.0,
+          "abs_error": 0.005662665901775554,
+          "n_samples": 2000000,
+          "tolerance": 0.01,
+          "pass": true
+        },
+        "triangle_5_6_7": {
+          "W_monte_carlo": 8.991979435062925,
+          "W_exact_half_perimeter": 9.0,
+          "abs_error": 0.008020564937075036,
+          "n_samples": 2000000,
+          "tolerance": 0.01,
+          "pass": true
+        }
+      },
+      "all_pass": true
+    },
+    "graph_analogue_C7_theta": {
+      "source": "C7 adjacency matrix built here; formula theta(C7)=7 cos(pi/7)/(1+cos(pi/7)) is the standard Lovasz theta of the 7-cycle (graph analogue calibration only; not a transplant theorem from the primary VP/VNP texts)",
+      "C7_degree": 2,
+      "C7_eigenvalues": [
+        -1.8019377358048383,
+        -1.801937735804838,
+        -0.445041867912629,
+        -0.4450418679126286,
+        1.2469796037174667,
+        1.2469796037174674,
+        1.9999999999999996
+      ],
+      "C7_lambda_min": -1.8019377358048383,
+      "theta_C7_from_matrix_formula_7(-lmin)/(d-lmin)": 3.317667207394096,
+      "theta_C7_closed_form": 3.317667207394096,
+      "abs_diff_matrix_vs_closed": 0.0,
+      "Cbar7_degree": 4,
+      "Cbar7_eigenvalues": [
+        -2.246979603717469,
+        -2.2469796037174667,
+        -0.5549581320873713,
+        -0.5549581320873704,
+        0.8019377358048375,
+        0.801937735804839,
+        4.0
+      ],
+      "theta_Cbar7_from_complement_duality_7_thetaC7": 2.109916264174742,
+      "theta_Cbar7_closed_form_1_plus_sec(pi/7)": 2.1099162641747427,
+      "abs_diff_duality_vs_closed": 4.440892098500626e-16,
+      "theta_C7_times_theta_Cbar7": 7.0,
+      "product_equals_7_within_1e-12": true,
+      "note": "Cbar7 is not edge-transitive, so the edge-transitive spectral formula 7(-lmin)/(d-lmin) is not applied to it; complement duality 7/theta(C7) is used and independently matched to 1+sec(pi/7)."
+    }
+  }
+}

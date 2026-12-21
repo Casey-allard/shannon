@@ -1,0 +1,948 @@
+{
+  "audit": "p6-w20 mutation testing of the shared gate selftest (coverage-gap audit)",
+  "agent": "p6-w20",
+  "pod": "pod6_redteam",
+  "subteam": "redteam",
+  "method": {
+    "description": "Copy verify_candidate.py and test_verify_candidate.py into a fresh tempdir, apply exactly one substring replacement to the copied gate, run the copied selftest as a subprocess with cwd=tempdir.",
+    "selftest_command": [
+      "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "-B",
+      "-W",
+      "error",
+      "test_verify_candidate.py"
+    ],
+    "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3.15",
+    "environment": {
+      "CUDA_VISIBLE_DEVICES": "",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "mutants_designed": 26,
+    "mutants_applied": 26,
+    "single_point_textual_mutants": true,
+    "originals_modified": false
+  },
+  "source_files": {
+    "checks_dir_resolved": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/checks",
+    "checks_dir_relative_to_campaign_root": "checks",
+    "verify_candidate_py": {
+      "path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/checks/verify_candidate.py",
+      "sha256": "d5e87c70cacbdf693e937fb35678e67dfa4eaab7b8e5e4a93ccfbe953d280539",
+      "bytes": 15781,
+      "lines": 459
+    },
+    "test_verify_candidate_py": {
+      "path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/checks/test_verify_candidate.py",
+      "sha256": "c09af7ada5fe8dd22fb082f8de8eb23b10077104f27ae931d203b55475d6517d",
+      "bytes": 5410,
+      "lines": 144
+    },
+    "originals_unchanged_after_run": true
+  },
+  "sanity": {
+    "unmutated_copy_returncode": 0,
+    "unmutated_copy_passes": 8,
+    "selftest_declared": {
+      "passed": 8,
+      "total": 8
+    },
+    "selftest_expects_total_tests": 8,
+    "final_line": "GATE SELFTEST: 8/8 PASS",
+    "pass_lines": [
+      "PASS species2 fully valid synthetic table passes",
+      "PASS species2 C5 = 2.2 is rejected",
+      "PASS species2 C5^2 submultiplicativity failure is rejected",
+      "PASS species1 margins beating (3/7)^d at d=5,6,7 pass",
+      "PASS species1 equality with the d=7 local decay is rejected",
+      "PASS species1 needs finite d=4,5,6,7 values",
+      "PASS evaluator timeout is a gate failure",
+      "PASS missing Buckets 1-28 attestation is rejected"
+    ],
+    "sanity_passed_8_of_8": true
+  },
+  "selftest_assertion_order": [
+    {
+      "index": 1,
+      "message": "species2 fully valid synthetic table passes"
+    },
+    {
+      "index": 2,
+      "message": "species2 C5 = 2.2 is rejected"
+    },
+    {
+      "index": 3,
+      "message": "species2 C5^2 submultiplicativity failure is rejected"
+    },
+    {
+      "index": 4,
+      "message": "species1 margins beating (3/7)^d at d=5,6,7 pass"
+    },
+    {
+      "index": 5,
+      "message": "species1 equality with the d=7 local decay is rejected"
+    },
+    {
+      "index": 6,
+      "message": "species1 needs finite d=4,5,6,7 values"
+    },
+    {
+      "index": 7,
+      "message": "evaluator timeout is a gate failure"
+    },
+    {
+      "index": 8,
+      "message": "missing Buckets 1-28 attestation is rejected"
+    }
+  ],
+  "mutants": [
+    {
+      "id": "M01",
+      "target": "metadata.claim length",
+      "old": "len(claim.strip()) >= 20",
+      "new": "len(claim.strip()) >= 0",
+      "applied": true,
+      "occurrences": 1,
+      "syntax_ok": true,
+      "outcome": "SURVIVED",
+      "killed": false,
+      "selftest_returncode": 0,
+      "selftest_passes": 8,
+      "failed_assertion_index": null,
+      "failed_assertion_message": null,
+      "stdout_tail": "GATE SELFTEST: 8/8 PASS",
+      "stderr_tail": "",
+      "coverage_gap": "No selftest supplies a claim shorter than 20 characters, a blank claim, or a non-string claim; relaxing the minimum to 0 leaves all 8 tests green.",
+      "recommended_test": "Add species2 cases with claim='too short' and claim='   ' and require 'metadata.claim' in failed_checks."
+    },
+    {
+      "id": "M02",
+      "target": "metadata.definitions length",
+      "old": "len(definitions.strip()) >= 20",
+      "new": "len(definitions.strip()) >= 0",
+      "applied": true,
+      "occurrences": 1,
+      "syntax_ok": true,
+      "outcome": "SURVIVED",
+      "killed": false,
+      "selftest_returncode": 0,
+      "selftest_passes": 8,
+      "failed_assertion_index": null,
+      "failed_assertion_message": null,
+      "stdout_tail": "GATE SELFTEST: 8/8 PASS",
+      "stderr_tail": "",
+      "coverage_gap": "No selftest supplies short or missing definitions; relaxing the minimum to 0 leaves all 8 tests green.",
+      "recommended_test": "Add cases with definitions='x' and with definitions removed from the manifest; require 'metadata.definitions' in failed_checks."
+    },
+    {
+      "id": "M03",
+      "target": "metadata.source pod/agent",
+      "old": "and bool(source.get(\"agent\", \"\").strip())",
+      "new": "and True",
+      "applied": true,
+      "occurrences": 1,
+      "syntax_ok": true,
+      "outcome": "SURVIVED",
+      "killed": false,
+      "selftest_returncode": 0,
+      "selftest_passes": 8,
+      "failed_assertion_index": null,
+      "failed_assertion_message": null,
+      "stdout_tail": "GATE SELFTEST: 8/8 PASS",
+      "stderr_tail": "",
+      "coverage_gap": "No selftest omits source.agent or source.pod, or supplies blank/non-string values; removing the source.agent non-empty requirement leaves all 8 tests green.",
+      "recommended_test": "Add cases removing source.agent, removing source.pod, and setting each to '   '; require 'metadata.source' in failed_checks."
+    },
+    {
+      "id": "M04",
+      "target": "metadata.closest_buckets range",
+      "old": "1 <= x <= 28 for x in closest",
+      "new": "1 <= x <= 999 for x in closest",
+      "applied": true,
+      "occurrences": 1,
+      "syntax_ok": true,
+      "outcome": "SURVIVED",
+      "killed": false,
+      "selftest_returncode": 0,
+      "selftest_passes": 8,
+      "failed_assertion_index": null,
+      "failed_assertion_message": null,
+      "stdout_tail": "GATE SELFTEST: 8/8 PASS",
+      "stderr_tail": "",
+      "coverage_gap": "No selftest tests closest_buckets outside 1..28, empty lists, bools, or non-integers; allowing up to 999 leaves all 8 tests green.",
+      "recommended_test": "Add cases with closest_buckets=[0], [29], [], and [True]; require 'metadata.closest_buckets' in failed_checks for each."
+    },
+    {
+      "id": "M05",
+      "target": "metadata.why_not length",
+      "old": "len(why.strip()) >= 40",
+      "new": "len(why.strip()) >= 0",
+      "applied": true,
+      "occurrences": 1,
+      "syntax_ok": true,
+      "outcome": "SURVIVED",
+      "killed": false,
+      "selftest_returncode": 0,
+      "selftest_passes": 8,
+      "failed_assertion_index": null,
+      "failed_assertion_message": null,
+      "stdout_tail": "GATE SELFTEST: 8/8 PASS",
+      "stderr_tail": "",
+      "coverage_gap": "No selftest uses a short or blank why_not_any_closed_bucket; relaxing the minimum to 0 leaves all 8 tests green.",
+      "recommended_test": "Add a case with why_not_any_closed_bucket='x' and require 'metadata.why_not_closed' in failed_checks."
+    },
+    {
+      "id": "M06",
+      "target": "metadata.prior_art_queries",
+      "old": "len(queries) > 0",
+      "new": "len(queries) >= 0",
+      "applied": true,
+      "occurrences": 1,
+      "syntax_ok": true,
+      "outcome": "SURVIVED",
+      "killed": false,
+      "selftest_returncode": 0,
+      "selftest_passes": 8,
+      "failed_assertion_index": null,
+      "failed_assertion_message": null,
+      "stdout_tail": "GATE SELFTEST: 8/8 PASS",
+      "stderr_tail": "",
+      "coverage_gap": "No selftest uses an empty prior_art_queries list or a blank/non-string query; accepting [] leaves all 8 tests green.",
+      "recommended_test": "Add cases with prior_art_queries=[] and [''] and require 'metadata.prior_art_queries' in failed_checks."
+    },
+    {
+      "id": "M07",
+      "target": "species normalisation (case folding)",
+      "old": "text = str(raw).strip().lower().replace(\"-\", \"_\").replace(\" \", \"_\")",
+      "new": "text = str(raw).strip().replace(\"-\", \"_\").replace(\" \", \"_\")",
+      "applied": true,
+      "occurrences": 1,
+      "syntax_ok": true,
+      "outcome": "SURVIVED",
+      "killed": false,
+      "selftest_returncode": 0,
+      "selftest_passes": 8,
+      "failed_assertion_index": null,
+      "failed_assertion_message": null,
+      "stdout_tail": "GATE SELFTEST: 8/8 PASS",
+      "stderr_tail": "",
+      "coverage_gap": "All selftest outputs spell species exactly as lowercase 'species1'/'species2'; removing .lower() still normalises them, so uppercase variants are untested.",
+      "recommended_test": "Add species2/species1 outputs with species='SPECIES_2' and ' Species-1 ' that must pass, and with species='species3' that must fail metadata.species."
+    },
+    {
+      "id": "M08",
+      "target": "species normalisation (species2 alias)",
+      "old": "if text in {\"species2\", \"species_2\", \"2\", \"multiplicative_functional\", \"multiplicative\"}:",
+      "new": "if text in {\"species_two\", \"species_2\", \"2\", \"multiplicative_functional\", \"multiplicative\"}:",
+      "applied": true,
+      "occurrences": 1,
+      "syntax_ok": true,
+      "outcome": "KILLED",
+      "killed": true,
+      "selftest_returncode": 1,
+      "selftest_passes": 0,
+      "failed_assertion_index": 1,
+      "failed_assertion_message": "species2 fully valid synthetic table passes",
+      "stdout_tail": "",
+      "stderr_tail": "AssertionError: species2 fully valid synthetic table passes",
+      "coverage_gap": null,
+      "recommended_test": null
+    },
+    {
+      "id": "M09",
+      "target": "script existence check",
+      "old": "\"metadata.script\",\n        script.is_file(),",
+      "new": "\"metadata.script\",\n        True,",
+      "applied": true,
+      "occurrences": 1,
+      "syntax_ok": true,
+      "outcome": "SURVIVED",
+      "killed": false,
+      "selftest_returncode": 0,
+      "selftest_passes": 8,
+      "failed_assertion_index": null,
+      "failed_assertion_message": null,
+      "stdout_tail": "GATE SELFTEST: 8/8 PASS",
+      "stderr_tail": "",
+      "coverage_gap": "No selftest references a missing script path, an empty script string, or a non-string script; marking the existence check always true leaves all 8 tests green.",
+      "recommended_test": "Add cases with script='missing.py', script='', and script=123; require 'metadata.script' in failed_checks and that no evaluator is run."
+    },
+    {
+      "id": "M10",
+      "target": "runtime exit code",
+      "old": "run_meta.get(\"exit_code\") == 0 and not run_meta.get(\"timeout\", False),",
+      "new": "True,",
+      "applied": true,
+      "occurrences": 1,
+      "syntax_ok": true,
+      "outcome": "SURVIVED",
+      "killed": false,
+      "selftest_returncode": 0,
+      "selftest_passes": 8,
+      "failed_assertion_index": null,
+      "failed_assertion_message": null,
+      "stdout_tail": "GATE SELFTEST: 8/8 PASS",
+      "stderr_tail": "",
+      "coverage_gap": "No selftest evaluator exits nonzero: every fixture exits 0 and the timeout fixture still fails via output.json. Removing the exit_code==0 requirement leaves all 8 tests green.",
+      "recommended_test": "Add an evaluator that prints a valid species2 JSON object and then calls sys.exit(1); require 'runtime.exited_zero' in failed_checks."
+    },
+    {
+      "id": "M11",
+      "target": "runtime within 60 seconds",
+      "old": "run_meta.get(\"runtime_seconds\", timeout + 1) <= 60.0,",
+      "new": "run_meta.get(\"runtime_seconds\", timeout + 1) <= 600.0,",
+      "applied": true,
+      "occurrences": 1,
+      "syntax_ok": true,
+      "outcome": "SURVIVED",
+      "killed": false,
+      "selftest_returncode": 0,
+      "selftest_passes": 8,
+      "failed_assertion_index": null,
+      "failed_assertion_message": null,
+      "stdout_tail": "GATE SELFTEST: 8/8 PASS",
+      "stderr_tail": "",
+      "coverage_gap": "No selftest measures the 60-second wall-clock cap; the timeout test passes timeout=0.25 and only asserts run.timeout. Relaxing <=60 to <=600 leaves all 8 tests green.",
+      "recommended_test": "Monkeypatch verify_candidate.time.monotonic to report start t and t+61 for an instant evaluator, then require 'runtime.within_60_seconds' in failed_checks; also pin that exactly 60.0 passes and 60.0+epsilon fails."
+    },
+    {
+      "id": "M12",
+      "target": "output JSON parsing (top-level object)",
+      "old": "if not isinstance(parsed, dict):",
+      "new": "if False:",
+      "applied": true,
+      "occurrences": 1,
+      "syntax_ok": true,
+      "outcome": "SURVIVED",
+      "killed": false,
+      "selftest_returncode": 0,
+      "selftest_passes": 8,
+      "failed_assertion_index": null,
+      "failed_assertion_message": null,
+      "stdout_tail": "GATE SELFTEST: 8/8 PASS",
+      "stderr_tail": "",
+      "coverage_gap": "No selftest emits malformed JSON, empty stdout, or a non-object JSON value (list/string/number); dropping the top-level-dict rejection leaves all 8 tests green (a non-dict output can then raise AttributeError inside _checks_species2).",
+      "recommended_test": "Add evaluators printing 'not json', '', and '[1,2]'; require evaluate not to raise and to put 'output.json' in failed_checks."
+    },
+    {
+      "id": "M13",
+      "target": "species2 key presence",
+      "old": "all(k in values for k in SPECIES2_KEYS),",
+      "new": "all(k in values for k in SPECIES2_KEYS[:4]),",
+      "applied": true,
+      "occurrences": 1,
+      "syntax_ok": true,
+      "outcome": "SURVIVED",
+      "killed": false,
+      "selftest_returncode": 0,
+      "selftest_passes": 8,
+      "failed_assertion_index": null,
+      "failed_assertion_message": null,
+      "stdout_tail": "GATE SELFTEST: 8/8 PASS",
+      "stderr_tail": "",
+      "coverage_gap": "No selftest omits a required species2 graph key; weakening output.values_present to only the first four keys leaves all 8 tests green (output.values_finite still rejects missing keys, but the presence check id itself is untested).",
+      "recommended_test": "For each key in SPECIES2_KEYS, drop that key and require 'output.values_present' in failed_checks, separately from non-numeric values."
+    },
+    {
+      "id": "M14",
+      "target": "finite-number check",
+      "old": "return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(float(x))",
+      "new": "return isinstance(x, (int, float)) and not isinstance(x, bool)",
+      "applied": true,
+      "occurrences": 1,
+      "syntax_ok": true,
+      "outcome": "SURVIVED",
+      "killed": false,
+      "selftest_returncode": 0,
+      "selftest_passes": 8,
+      "failed_assertion_index": null,
+      "failed_assertion_message": null,
+      "stdout_tail": "GATE SELFTEST: 8/8 PASS",
+      "stderr_tail": "",
+      "coverage_gap": "No selftest supplies NaN, Infinity, -Infinity, bool, or string values; removing math.isfinite accepts NaN/Infinity (Python json accepts those tokens by default) and leaves all 8 tests green.",
+      "recommended_test": "Add species2 values containing float('nan'), float('inf'), True, and '2.0' (json.dumps permits NaN/Infinity) and require 'output.values_finite' in failed_checks."
+    },
+    {
+      "id": "M15",
+      "target": "Kbar lower bound direction",
+      "old": "v[key] >= m - 1e-12,",
+      "new": "v[key] <= m - 1e-12,",
+      "applied": true,
+      "occurrences": 1,
+      "syntax_ok": true,
+      "outcome": "KILLED",
+      "killed": true,
+      "selftest_returncode": 1,
+      "selftest_passes": 0,
+      "failed_assertion_index": 1,
+      "failed_assertion_message": "species2 fully valid synthetic table passes",
+      "stdout_tail": "",
+      "stderr_tail": "AssertionError: species2 fully valid synthetic table passes",
+      "coverage_gap": null,
+      "recommended_test": null
+    },
+    {
+      "id": "M16",
+      "target": "submultiplicativity direction (<= flipped to >=)",
+      "old": "v[lhs_key] <= rhs + 1e-12,",
+      "new": "v[lhs_key] >= rhs + 1e-12,",
+      "applied": true,
+      "occurrences": 1,
+      "syntax_ok": true,
+      "outcome": "KILLED",
+      "killed": true,
+      "selftest_returncode": 1,
+      "selftest_passes": 0,
+      "failed_assertion_index": 1,
+      "failed_assertion_message": "species2 fully valid synthetic table passes",
+      "stdout_tail": "",
+      "stderr_tail": "AssertionError: species2 fully valid synthetic table passes",
+      "coverage_gap": null,
+      "recommended_test": null
+    },
+    {
+      "id": "M17",
+      "target": "C5 threshold",
+      "old": "v[\"C5\"] >= SQRT5 - 1e-12,",
+      "new": "v[\"C5\"] >= 0.0,",
+      "applied": true,
+      "occurrences": 1,
+      "syntax_ok": true,
+      "outcome": "KILLED",
+      "killed": true,
+      "selftest_returncode": 1,
+      "selftest_passes": 1,
+      "failed_assertion_index": 2,
+      "failed_assertion_message": "species2 C5 = 2.2 is rejected",
+      "stdout_tail": "PASS species2 fully valid synthetic table passes",
+      "stderr_tail": "AssertionError: species2 C5 = 2.2 is rejected",
+      "coverage_gap": null,
+      "recommended_test": null
+    },
+    {
+      "id": "M18",
+      "target": "C7 strictness (< relaxed to <=)",
+      "old": "v[\"C7\"] < VARTHETA_C7,",
+      "new": "v[\"C7\"] <= VARTHETA_C7,",
+      "applied": true,
+      "occurrences": 1,
+      "syntax_ok": true,
+      "outcome": "SURVIVED",
+      "killed": false,
+      "selftest_returncode": 0,
+      "selftest_passes": 8,
+      "failed_assertion_index": null,
+      "failed_assertion_message": null,
+      "stdout_tail": "GATE SELFTEST: 8/8 PASS",
+      "stderr_tail": "",
+      "coverage_gap": "No selftest probes equality at C7 = vartheta(C7); all test tables are strictly below or far above the threshold, so relaxing < to <= leaves all 8 tests green.",
+      "recommended_test": "Add a species2 table with C7=VARTHETA_C7, Cbar7=VARTHETA_C7_COMP+0.01 and consistent squares/products; require 'gate3.C7_below_vartheta' in failed_checks."
+    },
+    {
+      "id": "M19",
+      "target": "Cbar7 strictness (> relaxed to >=)",
+      "old": "v[\"Cbar7\"] > VARTHETA_C7_COMP,",
+      "new": "v[\"Cbar7\"] >= VARTHETA_C7_COMP,",
+      "applied": true,
+      "occurrences": 1,
+      "syntax_ok": true,
+      "outcome": "SURVIVED",
+      "killed": false,
+      "selftest_returncode": 0,
+      "selftest_passes": 8,
+      "failed_assertion_index": null,
+      "failed_assertion_message": null,
+      "stdout_tail": "GATE SELFTEST: 8/8 PASS",
+      "stderr_tail": "",
+      "coverage_gap": "No selftest probes equality at Cbar7 = vartheta(Cbar7); relaxing > to >= leaves all 8 tests green.",
+      "recommended_test": "Add a species2 table with Cbar7=VARTHETA_C7_COMP exactly and C7=3.5 (so the product >=7 and the C7 check itself fails); require 'gate3.Cbar7_above_vartheta' in failed_checks."
+    },
+    {
+      "id": "M20",
+      "target": "complement duality check removed",
+      "old": "prod >= 7.0 - 1e-9,",
+      "new": "True,",
+      "applied": true,
+      "occurrences": 1,
+      "syntax_ok": true,
+      "outcome": "SURVIVED",
+      "killed": false,
+      "selftest_returncode": 0,
+      "selftest_passes": 8,
+      "failed_assertion_index": null,
+      "failed_assertion_message": null,
+      "stdout_tail": "GATE SELFTEST: 8/8 PASS",
+      "stderr_tail": "",
+      "coverage_gap": "No selftest has a table with C7<vartheta(C7) and Cbar7>vartheta(Cbar7) while C7*Cbar7<7 (the passing fixture has product exactly 7); removing the complement-duality check leaves all 8 tests green.",
+      "recommended_test": "Add a species2 table with C7=3.2, Cbar7=2.12 (product 6.784<7, both strict Gate-3 inequalities satisfied) and all other keys valid; require 'complement_duality.C7_Cbar7' in failed_checks."
+    },
+    {
+      "id": "M21",
+      "target": "species1 metric_name",
+      "old": "isinstance(metric_name, str) and len(metric_name.strip()) >= 5,",
+      "new": "isinstance(metric_name, str) and len(metric_name.strip()) >= 0,",
+      "applied": true,
+      "occurrences": 1,
+      "syntax_ok": true,
+      "outcome": "SURVIVED",
+      "killed": false,
+      "selftest_returncode": 0,
+      "selftest_passes": 8,
+      "failed_assertion_index": null,
+      "failed_assertion_message": null,
+      "stdout_tail": "GATE SELFTEST: 8/8 PASS",
+      "stderr_tail": "",
+      "coverage_gap": "No selftest uses a missing, empty, one-character, or non-string metric_name; relaxing the >=5 check to >=0 leaves all 8 tests green.",
+      "recommended_test": "Add species1 outputs omitting metric_name and with metric_name='x' and 123; require 'output.metric_name' in failed_checks."
+    },
+    {
+      "id": "M22",
+      "target": "species1 direction",
+      "old": "direction in {\"higher_is_better\", \"higher\", \"higher_is_better_nonnegative\"},",
+      "new": "direction in {\"higher_is_better\", \"higher\", \"higher_is_better_nonnegative\", \"lower_is_better\"},",
+      "applied": true,
+      "occurrences": 1,
+      "syntax_ok": true,
+      "outcome": "SURVIVED",
+      "killed": false,
+      "selftest_returncode": 0,
+      "selftest_passes": 8,
+      "failed_assertion_index": null,
+      "failed_assertion_message": null,
+      "stdout_tail": "GATE SELFTEST: 8/8 PASS",
+      "stderr_tail": "",
+      "coverage_gap": "No selftest supplies a wrong or mixed-case direction; adding 'lower_is_better' to the accepted set leaves all 8 tests green.",
+      "recommended_test": "Add species1 outputs with direction='lower_is_better' and direction=''; require 'output.direction' in failed_checks, and optionally check 'HIGHER_IS_BETTER' normalises to accepted."
+    },
+    {
+      "id": "M23",
+      "target": "d=5/6/7 strict > baseline",
+      "old": "value > baseline,",
+      "new": "value >= baseline,",
+      "applied": true,
+      "occurrences": 1,
+      "syntax_ok": true,
+      "outcome": "KILLED",
+      "killed": true,
+      "selftest_returncode": 1,
+      "selftest_passes": 4,
+      "failed_assertion_index": 5,
+      "failed_assertion_message": "species1 equality with the d=7 local decay is rejected",
+      "stdout_tail": "PASS species1 margins beating (3/7)^d at d=5,6,7 pass",
+      "stderr_tail": "AssertionError: species1 equality with the d=7 local decay is rejected",
+      "coverage_gap": null,
+      "recommended_test": null
+    },
+    {
+      "id": "M24",
+      "target": "missing-dim handling",
+      "old": "        return values[key]\n    return None",
+      "new": "        return values[key]\n    return 0.0",
+      "applied": true,
+      "occurrences": 1,
+      "syntax_ok": true,
+      "outcome": "KILLED",
+      "killed": true,
+      "selftest_returncode": 1,
+      "selftest_passes": 5,
+      "failed_assertion_index": 6,
+      "failed_assertion_message": "species1 needs finite d=4,5,6,7 values",
+      "stdout_tail": "PASS species1 equality with the d=7 local decay is rejected",
+      "stderr_tail": "AssertionError: species1 needs finite d=4,5,6,7 values",
+      "coverage_gap": null,
+      "recommended_test": null
+    },
+    {
+      "id": "M25",
+      "target": "tolerance 1e-12 -> 1e-6 (submultiplicativity)",
+      "old": "v[lhs_key] <= rhs + 1e-12,",
+      "new": "v[lhs_key] <= rhs + 1e-6,",
+      "applied": true,
+      "occurrences": 1,
+      "syntax_ok": true,
+      "outcome": "SURVIVED",
+      "killed": false,
+      "selftest_returncode": 0,
+      "selftest_passes": 8,
+      "failed_assertion_index": null,
+      "failed_assertion_message": null,
+      "stdout_tail": "GATE SELFTEST: 8/8 PASS",
+      "stderr_tail": "",
+      "coverage_gap": "No selftest places a value inside the 1e-12..1e-6 tolerance band; relaxing the submultiplicativity tolerance to 1e-6 leaves all 8 tests green (C5_sq=5.1 has excess 0.1, far outside both bounds).",
+      "recommended_test": "Add species2 tables with C7_sq=C7*C7+5e-7 (must fail 'gate1.submultiplicative.C7_sq') and C7_sq=C7*C7+5e-13 (must pass), pinning the 1e-12 tolerance; add analogous Kbar/C5 boundary probes."
+    },
+    {
+      "id": "M26",
+      "target": "runtime timeout flag",
+      "old": "\"timeout\": True,",
+      "new": "\"timeout\": False,",
+      "applied": true,
+      "occurrences": 1,
+      "syntax_ok": true,
+      "outcome": "KILLED",
+      "killed": true,
+      "selftest_returncode": 1,
+      "selftest_passes": 6,
+      "failed_assertion_index": 7,
+      "failed_assertion_message": "evaluator timeout is a gate failure",
+      "stdout_tail": "PASS species1 needs finite d=4,5,6,7 values",
+      "stderr_tail": "AssertionError: evaluator timeout is a gate failure",
+      "coverage_gap": null,
+      "recommended_test": null
+    }
+  ],
+  "mutant_score": {
+    "killed": 7,
+    "survived": 19,
+    "applied_total": 26,
+    "designed_total": 26,
+    "not_applied": 0,
+    "score_killed_over_applied_total": 0.2692307692307692,
+    "score_fraction": "7/26",
+    "killed_ids": [
+      "M08",
+      "M15",
+      "M16",
+      "M17",
+      "M23",
+      "M24",
+      "M26"
+    ],
+    "survived_ids": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M09",
+      "M10",
+      "M11",
+      "M12",
+      "M13",
+      "M14",
+      "M18",
+      "M19",
+      "M20",
+      "M21",
+      "M22",
+      "M25"
+    ]
+  },
+  "survivors": [
+    {
+      "id": "M01",
+      "target": "metadata.claim length",
+      "mutation": {
+        "old": "len(claim.strip()) >= 20",
+        "new": "len(claim.strip()) >= 0"
+      },
+      "outcome": "SURVIVED",
+      "selftest_passes": 8,
+      "coverage_gap": "No selftest supplies a claim shorter than 20 characters, a blank claim, or a non-string claim; relaxing the minimum to 0 leaves all 8 tests green.",
+      "recommended_additional_test": "Add species2 cases with claim='too short' and claim='   ' and require 'metadata.claim' in failed_checks."
+    },
+    {
+      "id": "M02",
+      "target": "metadata.definitions length",
+      "mutation": {
+        "old": "len(definitions.strip()) >= 20",
+        "new": "len(definitions.strip()) >= 0"
+      },
+      "outcome": "SURVIVED",
+      "selftest_passes": 8,
+      "coverage_gap": "No selftest supplies short or missing definitions; relaxing the minimum to 0 leaves all 8 tests green.",
+      "recommended_additional_test": "Add cases with definitions='x' and with definitions removed from the manifest; require 'metadata.definitions' in failed_checks."
+    },
+    {
+      "id": "M03",
+      "target": "metadata.source pod/agent",
+      "mutation": {
+        "old": "and bool(source.get(\"agent\", \"\").strip())",
+        "new": "and True"
+      },
+      "outcome": "SURVIVED",
+      "selftest_passes": 8,
+      "coverage_gap": "No selftest omits source.agent or source.pod, or supplies blank/non-string values; removing the source.agent non-empty requirement leaves all 8 tests green.",
+      "recommended_additional_test": "Add cases removing source.agent, removing source.pod, and setting each to '   '; require 'metadata.source' in failed_checks."
+    },
+    {
+      "id": "M04",
+      "target": "metadata.closest_buckets range",
+      "mutation": {
+        "old": "1 <= x <= 28 for x in closest",
+        "new": "1 <= x <= 999 for x in closest"
+      },
+      "outcome": "SURVIVED",
+      "selftest_passes": 8,
+      "coverage_gap": "No selftest tests closest_buckets outside 1..28, empty lists, bools, or non-integers; allowing up to 999 leaves all 8 tests green.",
+      "recommended_additional_test": "Add cases with closest_buckets=[0], [29], [], and [True]; require 'metadata.closest_buckets' in failed_checks for each."
+    },
+    {
+      "id": "M05",
+      "target": "metadata.why_not length",
+      "mutation": {
+        "old": "len(why.strip()) >= 40",
+        "new": "len(why.strip()) >= 0"
+      },
+      "outcome": "SURVIVED",
+      "selftest_passes": 8,
+      "coverage_gap": "No selftest uses a short or blank why_not_any_closed_bucket; relaxing the minimum to 0 leaves all 8 tests green.",
+      "recommended_additional_test": "Add a case with why_not_any_closed_bucket='x' and require 'metadata.why_not_closed' in failed_checks."
+    },
+    {
+      "id": "M06",
+      "target": "metadata.prior_art_queries",
+      "mutation": {
+        "old": "len(queries) > 0",
+        "new": "len(queries) >= 0"
+      },
+      "outcome": "SURVIVED",
+      "selftest_passes": 8,
+      "coverage_gap": "No selftest uses an empty prior_art_queries list or a blank/non-string query; accepting [] leaves all 8 tests green.",
+      "recommended_additional_test": "Add cases with prior_art_queries=[] and [''] and require 'metadata.prior_art_queries' in failed_checks."
+    },
+    {
+      "id": "M07",
+      "target": "species normalisation (case folding)",
+      "mutation": {
+        "old": "text = str(raw).strip().lower().replace(\"-\", \"_\").replace(\" \", \"_\")",
+        "new": "text = str(raw).strip().replace(\"-\", \"_\").replace(\" \", \"_\")"
+      },
+      "outcome": "SURVIVED",
+      "selftest_passes": 8,
+      "coverage_gap": "All selftest outputs spell species exactly as lowercase 'species1'/'species2'; removing .lower() still normalises them, so uppercase variants are untested.",
+      "recommended_additional_test": "Add species2/species1 outputs with species='SPECIES_2' and ' Species-1 ' that must pass, and with species='species3' that must fail metadata.species."
+    },
+    {
+      "id": "M09",
+      "target": "script existence check",
+      "mutation": {
+        "old": "\"metadata.script\",\n        script.is_file(),",
+        "new": "\"metadata.script\",\n        True,"
+      },
+      "outcome": "SURVIVED",
+      "selftest_passes": 8,
+      "coverage_gap": "No selftest references a missing script path, an empty script string, or a non-string script; marking the existence check always true leaves all 8 tests green.",
+      "recommended_additional_test": "Add cases with script='missing.py', script='', and script=123; require 'metadata.script' in failed_checks and that no evaluator is run."
+    },
+    {
+      "id": "M10",
+      "target": "runtime exit code",
+      "mutation": {
+        "old": "run_meta.get(\"exit_code\") == 0 and not run_meta.get(\"timeout\", False),",
+        "new": "True,"
+      },
+      "outcome": "SURVIVED",
+      "selftest_passes": 8,
+      "coverage_gap": "No selftest evaluator exits nonzero: every fixture exits 0 and the timeout fixture still fails via output.json. Removing the exit_code==0 requirement leaves all 8 tests green.",
+      "recommended_additional_test": "Add an evaluator that prints a valid species2 JSON object and then calls sys.exit(1); require 'runtime.exited_zero' in failed_checks."
+    },
+    {
+      "id": "M11",
+      "target": "runtime within 60 seconds",
+      "mutation": {
+        "old": "run_meta.get(\"runtime_seconds\", timeout + 1) <= 60.0,",
+        "new": "run_meta.get(\"runtime_seconds\", timeout + 1) <= 600.0,"
+      },
+      "outcome": "SURVIVED",
+      "selftest_passes": 8,
+      "coverage_gap": "No selftest measures the 60-second wall-clock cap; the timeout test passes timeout=0.25 and only asserts run.timeout. Relaxing <=60 to <=600 leaves all 8 tests green.",
+      "recommended_additional_test": "Monkeypatch verify_candidate.time.monotonic to report start t and t+61 for an instant evaluator, then require 'runtime.within_60_seconds' in failed_checks; also pin that exactly 60.0 passes and 60.0+epsilon fails."
+    },
+    {
+      "id": "M12",
+      "target": "output JSON parsing (top-level object)",
+      "mutation": {
+        "old": "if not isinstance(parsed, dict):",
+        "new": "if False:"
+      },
+      "outcome": "SURVIVED",
+      "selftest_passes": 8,
+      "coverage_gap": "No selftest emits malformed JSON, empty stdout, or a non-object JSON value (list/string/number); dropping the top-level-dict rejection leaves all 8 tests green (a non-dict output can then raise AttributeError inside _checks_species2).",
+      "recommended_additional_test": "Add evaluators printing 'not json', '', and '[1,2]'; require evaluate not to raise and to put 'output.json' in failed_checks."
+    },
+    {
+      "id": "M13",
+      "target": "species2 key presence",
+      "mutation": {
+        "old": "all(k in values for k in SPECIES2_KEYS),",
+        "new": "all(k in values for k in SPECIES2_KEYS[:4]),"
+      },
+      "outcome": "SURVIVED",
+      "selftest_passes": 8,
+      "coverage_gap": "No selftest omits a required species2 graph key; weakening output.values_present to only the first four keys leaves all 8 tests green (output.values_finite still rejects missing keys, but the presence check id itself is untested).",
+      "recommended_additional_test": "For each key in SPECIES2_KEYS, drop that key and require 'output.values_present' in failed_checks, separately from non-numeric values."
+    },
+    {
+      "id": "M14",
+      "target": "finite-number check",
+      "mutation": {
+        "old": "return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(float(x))",
+        "new": "return isinstance(x, (int, float)) and not isinstance(x, bool)"
+      },
+      "outcome": "SURVIVED",
+      "selftest_passes": 8,
+      "coverage_gap": "No selftest supplies NaN, Infinity, -Infinity, bool, or string values; removing math.isfinite accepts NaN/Infinity (Python json accepts those tokens by default) and leaves all 8 tests green.",
+      "recommended_additional_test": "Add species2 values containing float('nan'), float('inf'), True, and '2.0' (json.dumps permits NaN/Infinity) and require 'output.values_finite' in failed_checks."
+    },
+    {
+      "id": "M18",
+      "target": "C7 strictness (< relaxed to <=)",
+      "mutation": {
+        "old": "v[\"C7\"] < VARTHETA_C7,",
+        "new": "v[\"C7\"] <= VARTHETA_C7,"
+      },
+      "outcome": "SURVIVED",
+      "selftest_passes": 8,
+      "coverage_gap": "No selftest probes equality at C7 = vartheta(C7); all test tables are strictly below or far above the threshold, so relaxing < to <= leaves all 8 tests green.",
+      "recommended_additional_test": "Add a species2 table with C7=VARTHETA_C7, Cbar7=VARTHETA_C7_COMP+0.01 and consistent squares/products; require 'gate3.C7_below_vartheta' in failed_checks."
+    },
+    {
+      "id": "M19",
+      "target": "Cbar7 strictness (> relaxed to >=)",
+      "mutation": {
+        "old": "v[\"Cbar7\"] > VARTHETA_C7_COMP,",
+        "new": "v[\"Cbar7\"] >= VARTHETA_C7_COMP,"
+      },
+      "outcome": "SURVIVED",
+      "selftest_passes": 8,
+      "coverage_gap": "No selftest probes equality at Cbar7 = vartheta(Cbar7); relaxing > to >= leaves all 8 tests green.",
+      "recommended_additional_test": "Add a species2 table with Cbar7=VARTHETA_C7_COMP exactly and C7=3.5 (so the product >=7 and the C7 check itself fails); require 'gate3.Cbar7_above_vartheta' in failed_checks."
+    },
+    {
+      "id": "M20",
+      "target": "complement duality check removed",
+      "mutation": {
+        "old": "prod >= 7.0 - 1e-9,",
+        "new": "True,"
+      },
+      "outcome": "SURVIVED",
+      "selftest_passes": 8,
+      "coverage_gap": "No selftest has a table with C7<vartheta(C7) and Cbar7>vartheta(Cbar7) while C7*Cbar7<7 (the passing fixture has product exactly 7); removing the complement-duality check leaves all 8 tests green.",
+      "recommended_additional_test": "Add a species2 table with C7=3.2, Cbar7=2.12 (product 6.784<7, both strict Gate-3 inequalities satisfied) and all other keys valid; require 'complement_duality.C7_Cbar7' in failed_checks."
+    },
+    {
+      "id": "M21",
+      "target": "species1 metric_name",
+      "mutation": {
+        "old": "isinstance(metric_name, str) and len(metric_name.strip()) >= 5,",
+        "new": "isinstance(metric_name, str) and len(metric_name.strip()) >= 0,"
+      },
+      "outcome": "SURVIVED",
+      "selftest_passes": 8,
+      "coverage_gap": "No selftest uses a missing, empty, one-character, or non-string metric_name; relaxing the >=5 check to >=0 leaves all 8 tests green.",
+      "recommended_additional_test": "Add species1 outputs omitting metric_name and with metric_name='x' and 123; require 'output.metric_name' in failed_checks."
+    },
+    {
+      "id": "M22",
+      "target": "species1 direction",
+      "mutation": {
+        "old": "direction in {\"higher_is_better\", \"higher\", \"higher_is_better_nonnegative\"},",
+        "new": "direction in {\"higher_is_better\", \"higher\", \"higher_is_better_nonnegative\", \"lower_is_better\"},"
+      },
+      "outcome": "SURVIVED",
+      "selftest_passes": 8,
+      "coverage_gap": "No selftest supplies a wrong or mixed-case direction; adding 'lower_is_better' to the accepted set leaves all 8 tests green.",
+      "recommended_additional_test": "Add species1 outputs with direction='lower_is_better' and direction=''; require 'output.direction' in failed_checks, and optionally check 'HIGHER_IS_BETTER' normalises to accepted."
+    },
+    {
+      "id": "M25",
+      "target": "tolerance 1e-12 -> 1e-6 (submultiplicativity)",
+      "mutation": {
+        "old": "v[lhs_key] <= rhs + 1e-12,",
+        "new": "v[lhs_key] <= rhs + 1e-6,"
+      },
+      "outcome": "SURVIVED",
+      "selftest_passes": 8,
+      "coverage_gap": "No selftest places a value inside the 1e-12..1e-6 tolerance band; relaxing the submultiplicativity tolerance to 1e-6 leaves all 8 tests green (C5_sq=5.1 has excess 0.1, far outside both bounds).",
+      "recommended_additional_test": "Add species2 tables with C7_sq=C7*C7+5e-7 (must fail 'gate1.submultiplicative.C7_sq') and C7_sq=C7*C7+5e-13 (must pass), pinning the 1e-12 tolerance; add analogous Kbar/C5 boundary probes."
+    }
+  ],
+  "killed": [
+    {
+      "id": "M08",
+      "target": "species normalisation (species2 alias)",
+      "mutation": {
+        "old": "if text in {\"species2\", \"species_2\", \"2\", \"multiplicative_functional\", \"multiplicative\"}:",
+        "new": "if text in {\"species_two\", \"species_2\", \"2\", \"multiplicative_functional\", \"multiplicative\"}:"
+      },
+      "outcome": "KILLED",
+      "selftest_passes_before_failure": 0,
+      "failed_assertion_index": 1,
+      "failed_assertion_message": "species2 fully valid synthetic table passes"
+    },
+    {
+      "id": "M15",
+      "target": "Kbar lower bound direction",
+      "mutation": {
+        "old": "v[key] >= m - 1e-12,",
+        "new": "v[key] <= m - 1e-12,"
+      },
+      "outcome": "KILLED",
+      "selftest_passes_before_failure": 0,
+      "failed_assertion_index": 1,
+      "failed_assertion_message": "species2 fully valid synthetic table passes"
+    },
+    {
+      "id": "M16",
+      "target": "submultiplicativity direction (<= flipped to >=)",
+      "mutation": {
+        "old": "v[lhs_key] <= rhs + 1e-12,",
+        "new": "v[lhs_key] >= rhs + 1e-12,"
+      },
+      "outcome": "KILLED",
+      "selftest_passes_before_failure": 0,
+      "failed_assertion_index": 1,
+      "failed_assertion_message": "species2 fully valid synthetic table passes"
+    },
+    {
+      "id": "M17",
+      "target": "C5 threshold",
+      "mutation": {
+        "old": "v[\"C5\"] >= SQRT5 - 1e-12,",
+        "new": "v[\"C5\"] >= 0.0,"
+      },
+      "outcome": "KILLED",
+      "selftest_passes_before_failure": 1,
+      "failed_assertion_index": 2,
+      "failed_assertion_message": "species2 C5 = 2.2 is rejected"
+    },
+    {
+      "id": "M23",
+      "target": "d=5/6/7 strict > baseline",
+      "mutation": {
+        "old": "value > baseline,",
+        "new": "value >= baseline,"
+      },
+      "outcome": "KILLED",
+      "selftest_passes_before_failure": 4,
+      "failed_assertion_index": 5,
+      "failed_assertion_message": "species1 equality with the d=7 local decay is rejected"
+    },
+    {
+      "id": "M24",
+      "target": "missing-dim handling",
+      "mutation": {
+        "old": "        return values[key]\n    return None",
+        "new": "        return values[key]\n    return 0.0"
+      },
+      "outcome": "KILLED",
+      "selftest_passes_before_failure": 5,
+      "failed_assertion_index": 6,
+      "failed_assertion_message": "species1 needs finite d=4,5,6,7 values"
+    },
+    {
+      "id": "M26",
+      "target": "runtime timeout flag",
+      "mutation": {
+        "old": "\"timeout\": True,",
+        "new": "\"timeout\": False,"
+      },
+      "outcome": "KILLED",
+      "selftest_passes_before_failure": 6,
+      "failed_assertion_index": 7,
+      "failed_assertion_message": "evaluator timeout is a gate failure"
+    }
+  ]
+}

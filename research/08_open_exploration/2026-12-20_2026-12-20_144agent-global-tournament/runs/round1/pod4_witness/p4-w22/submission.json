@@ -1,0 +1,61 @@
+{
+  "agent": "p4-w22",
+  "pod": "pod4_witness",
+  "subteam": "high-d slice/fiber diagnostics and unbalanced-slice counterexamples",
+  "claim": "Independent exact bitmask verification and exact 1D/2D/3D fiber counts for all nine staged records (d4 108, d5 367, d6 1109, d7 3686, d7 3670, d8 12143, d8 12119, d8 12111, d8 10633): all pass with zero conflicting pairs; d8_venn_12119's claimed min_1d_slice=1105 independently matches at stored column coordinate 1 value 1; all nine records have all 1D slices nonempty (max/min ranges 1.167 to 44.875, with d6_1109 extreme at 44.875 and d7_3670=2.0), while 2D/3D empty slices occur in the staged records; and six explicit verified counterexample codes refute universal 1D/2D/3D slice-balance statements.",
+  "status": "computer-assisted (exact arithmetic)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": [
+    "script.py"
+  ],
+  "outputs": [
+    "output.json",
+    "captured_output.txt"
+  ],
+  "files": [
+    "README.md",
+    "witnesses/ce1_embed_d7_3686_in_d8.txt",
+    "witnesses/ce2_shift_d6_1109_in_d7_to_slice5.txt",
+    "witnesses/ce3_product_d5_367_x_d2_10_d7.txt",
+    "witnesses/ce4_unequal_stack2_3686_3670_d8.txt",
+    "witnesses/ce5_unequal_stack3_3686_3670_1109_d8.txt",
+    "witnesses/ce6_lift_d7_3686_d8_unbalanced_all_nonempty.txt"
+  ],
+  "falsifier": "Re-run the standalone exact big-int bitmask verifier in script.py on the staged coordinate files or witnesses: any nonzero conflicting-pair count refutes a PASS claim, and any count mismatch refutes the corresponding slice table. Concrete positive controls (duplicate d4 vertex; adjacent d2 pair) must fail with exactly one conflicting pair, and the separated d2 pair must pass.",
+  "closed_bucket_check": {
+    "closest_buckets": [18, 26],
+    "why_not_closed": "Not an upper-bound engine or candidate: exact verification, fiber/slice diagnostics, and explicit finite independent-set counterexamples only. Bucket 18 (record-code Fourier/structural diagnostics) and Bucket 26 (1D-fiber/subcube cuts) are the nearest map topics; no closed mechanism is re-proposed and no asymptotic bound is claimed."
+  },
+  "key_results": {
+    "records_all_exact_zero_conflict": true,
+    "records_all_1d_slices_nonempty": true,
+    "record_max_over_min_1d": {
+      "d4_108": 1.2142857142857142,
+      "d5_367": 1.1666666666666667,
+      "d6_1109": 44.875,
+      "d7_3686": 1.9573333333333334,
+      "d7_3670": 2.0,
+      "d8_12143": 1.4877384196185286,
+      "d8_12119": 1.9927601809954751,
+      "d8_12111": 1.5,
+      "d8_10633": 1.48
+    },
+    "venn_12119_min_1d_slice": {
+      "claimed": 1105,
+      "computed": 1105,
+      "matches": true,
+      "argmin_coordinate_value": [1, 1],
+      "convention": "stored columns 0..7 left-to-right, values 0..6"
+    },
+    "counterexamples": {
+      "ce1_embed_d7_3686_in_d8": {"d": 8, "M": 3686, "pass": true, "min_1d": 0, "empty_1d": 6},
+      "ce2_shift_d6_1109_in_d7_to_slice5": {"d": 7, "M": 1109, "pass": true, "min_1d": 0, "empty_1d": 6},
+      "ce3_product_d5_367_x_d2_10_d7": {"d": 7, "M": 3670, "pass": true, "min_1d": 367, "max_1d": 734, "max_over_min": 2.0},
+      "ce4_unequal_stack2_3686_3670_d8": {"d": 8, "M": 7356, "pass": true, "min_1d": 0, "empty_1d": 5, "max_over_min": null},
+      "ce5_unequal_stack3_3686_3670_1109_d8": {"d": 8, "M": 8465, "pass": true, "min_1d": 0, "empty_1d": 4, "max_over_min": null},
+      "ce6_lift_d7_3686_d8_unbalanced_all_nonempty": {"d": 8, "M": 3686, "pass": true, "min_1d": 56, "max_1d": 2000, "max_over_min": 35.714285714285715, "empty_1d": 0}
+    },
+    "d7_3670_exact_product_structure": "367 x 10 Cartesian product (first 5 coords) x (last 2 coords); exact check passes"
+  }
+}

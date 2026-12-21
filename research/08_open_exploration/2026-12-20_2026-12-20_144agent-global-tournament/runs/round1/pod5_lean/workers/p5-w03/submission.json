@@ -1,0 +1,88 @@
+{
+  "agent": "p5-w03",
+  "pod": "pod5_lean",
+  "subteam": "structural bounds / complement duality / asymptotic spectrum inventory",
+  "claim": "Complete declaration inventory of ShannonC7.StructuralBounds (3822 lines; 173 top-level declarations), ComplementDuality (112 lines; 6 declarations), and AsymptoticSpectrumProbe (1056 lines; 32 declarations), plus four new standalone Lean 4 theorems proved from ShannonC7.Defs only: indepNum_strongPowPi_bot, shannonCapacity_le_card, shannonCapacity_bot_eq_card, shannonCapacity_top_eq_one.",
+  "status": "proved (Lean)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": [
+    "StructuralScratch.lean"
+  ],
+  "outputs": [
+    "StructuralScratch.lean.compile.log",
+    "inventory.json"
+  ],
+  "files": [
+    "submission.json",
+    "README.md",
+    "inventory.json",
+    "StructuralScratch.lean",
+    "StructuralScratch.lean.compile.log"
+  ],
+  "theorems": [
+    {
+      "name": "ShannonC7.Scratch.indepNum_strongPowPi_bot",
+      "statement": "(strongPowPi (⊥ : SimpleGraph V) d).indepNum = Fintype.card V ^ d",
+      "module": "workers/p5-w03/StructuralScratch.lean",
+      "status": "proved (Lean)"
+    },
+    {
+      "name": "ShannonC7.Scratch.shannonCapacity_le_card",
+      "statement": "shannonCapacity G ≤ (Fintype.card V : ℝ)",
+      "module": "workers/p5-w03/StructuralScratch.lean",
+      "status": "proved (Lean)"
+    },
+    {
+      "name": "ShannonC7.Scratch.shannonCapacity_bot_eq_card",
+      "statement": "shannonCapacity (⊥ : SimpleGraph V) = (Fintype.card V : ℝ)",
+      "module": "workers/p5-w03/StructuralScratch.lean",
+      "status": "proved (Lean)"
+    },
+    {
+      "name": "ShannonC7.Scratch.shannonCapacity_top_eq_one",
+      "statement": "[Nonempty V] → shannonCapacity (⊤ : SimpleGraph V) = 1",
+      "module": "workers/p5-w03/StructuralScratch.lean",
+      "status": "proved (Lean)"
+    }
+  ],
+  "compile": {
+    "command": "cd $P/staging && lake env lean $P/workers/p5-w03/StructuralScratch.lean",
+    "exit_code": 0,
+    "axioms": {
+      "ShannonC7.Scratch.indepNum_strongPowPi_bot": ["propext", "Classical.choice", "Quot.sound"],
+      "ShannonC7.Scratch.shannonCapacity_le_card": ["propext", "Classical.choice", "Quot.sound"],
+      "ShannonC7.Scratch.shannonCapacity_bot_eq_card": ["propext", "Classical.choice", "Quot.sound"],
+      "ShannonC7.Scratch.shannonCapacity_top_eq_one": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    "log": "StructuralScratch.lean.compile.log",
+    "imports": ["ShannonC7.Defs"]
+  },
+  "inventory": {
+    "file": "inventory.json",
+    "modules": [
+      {
+        "module": "ShannonC7.StructuralBounds",
+        "path": "ShannonC7/StructuralBounds.lean",
+        "lines": 3822,
+        "declaration_total": 173
+      },
+      {
+        "module": "ShannonC7.ComplementDuality",
+        "path": "ShannonC7/ComplementDuality.lean",
+        "lines": 112,
+        "declaration_total": 6
+      },
+      {
+        "module": "ShannonC7.AsymptoticSpectrumProbe",
+        "path": "ShannonC7/AsymptoticSpectrumProbe.lean",
+        "lines": 1056,
+        "declaration_total": 32
+      }
+    ]
+  },
+  "falsifier": "Re-run the exact compile command in pod5_lean/staging and check exit_code=0 and that #print axioms reports only {propext, Classical.choice, Quot.sound} for all four names; any sorryAx or extra axiom invalidates the Lean claims. Re-run the grep declaration counts and check the quoted public theorem statements in ShannonC7/{StructuralBounds,ComplementDuality,AsymptoticSpectrumProbe}.lean to falsify the inventory. The four new theorem statements are absent from ShannonC7/ (grep-checked; related weaker test statements topGraph_shannonCapacity_le_one, bot_shannonCapacity_le_card_via_haemers_rat, and LinearPrimeCayley.indepNum_le_shannonCapacity are not the same statements).",
+  "closed_bucket_check": "Inventory and tiny calibration lemmas only; no candidate mechanism or asymptotic upper bound is proposed and is_candidate=false. It re-proposes none of Buckets 1-28; it records the exact closures (fractional clique cover = 7/2, fractional Haemers = 7/2 in every characteristic, Schrijver collapse on C7 powers, Gilbert-32 non-submultiplicativity) as documented inventory.",
+  "prior_art_check": "Grep over ShannonC7/ (all modules and Tests) for each candidate theorem name and statement; scripts/archive_search.py is nonfunctional on this macOS workspace because it hardcodes /home/callard/shannon, so grep was used per lead instruction.",
+  "blockers": "none; archive_search.py environment issue noted in README"
+}

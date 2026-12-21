@@ -1,0 +1,20 @@
+{
+  "candidate_id": "P2-W21-STAB-TH-KL-TILT",
+  "species": "species2",
+  "claim": "The STAB/theta concave interpolation F_lambda=(1-lambda)F_STAB+lambda F_theta at lambda=1/2 gives phi(G)=alpha(G)^{1-lambda}theta(G)^lambda at uniform; it correctly puts C7=3.155 below vartheta(C7) but fails Gate 2 (C5=2.115<sqrt5), Gate 3 on Cbar7 (2.054<2.110), complement duality (6.481<7), all three submultiplicativity checks, and Vrana P2.",
+  "definitions": "F_STAB(G,P)=H_{STAB(G)^o}(P)=min_{b in STAB(G)^o} sum_v P_v log2(1/b_v) gives the vertex-packing/alpha refinement; F_theta(G,P)=min_{b in TH(Gbar)} sum_v P_v log2(1/b_v) is the Lovasz-theta refinement. F_lambda=(1-lambda)F_STAB+lambda F_theta is concave in P (P1) and satisfies P3, with phi_lambda(G)=alpha(G)^{1-lambda}theta(G)^lambda at uniform on vertex-transitive G.",
+  "script": "evaluate.py",
+  "source": {
+    "pod": "pod2_vrana",
+    "agent": "p2-w21"
+  },
+  "novelty": {
+    "closest_buckets": [7, 3],
+    "why_not_any_closed_bucket": "This is an entropic/geometric interpolation between the stable-set polytope corner and the theta corner, a KL-like tilt between STAB and TH constraints rather than a fixed-level SDP (Bucket 3) or linear entropy LP (Bucket 7). It shows the convex-combination route fails: the STAB endpoint is not a spectral point (P2 tensor inclusion fails at C5 boxtimes C5), and mixing it with theta drags Cbar7 and the complement product below their required bounds.",
+    "prior_art_queries": [
+      "rg -i 'STAB.*TH|theta body|convex corner' research/",
+      "rg -i 'complement-reflection|Marton|entropy interpolation' research/08_open_exploration/",
+      "rg -i 'Vrana.*P2|complement duality' research/"
+    ]
+  }
+}

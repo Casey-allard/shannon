@@ -1,0 +1,773 @@
+{
+  "pod": "pod6_redteam",
+  "generated_at_utc": "2026-12-20T23:46:27.038367+00:00",
+  "timeline": {
+    "tree": "c5f2cc0dd3e255de",
+    "tasks": [
+      "pod6-redteam",
+      "sync1"
+    ]
+  },
+  "shared_task": "task-6",
+  "phase": "pre-sync ready; post-sync audit + SYNC_01 deliverables pending root hard-sync signal",
+  "headcount": 24,
+  "workers_spawned": 23,
+  "lead": "pod6-redteam",
+  "isolation": "Pre-sync Pod 6 read only COMMON_BRIEF, the master obstruction map, checks/, templates/, repository source files and its own outputs. No Pods 1-5 outputs were read by Pod 6 pre-sync. The root-reported p2_w12 numbers were used only as numbers from the root message to build a synthetic table.",
+  "gate_versions_observed": {
+    "v1": {
+      "sha256": "d5e87c70cacbdf693e937fb35678e67dfa4eaab7b8e5e4a93ccfbe953d280539",
+      "selftest": "8/8",
+      "note": "shipped at Round-1 start; all worker probes ran against v1"
+    },
+    "v2": {
+      "sha256": "9fe528bf202ba58158b5f914d065b560dbd6f5c22d287c575e637e276d1f3961",
+      "selftest": "9/9",
+      "note": "STRICT_MARGIN 1e-9"
+    },
+    "v3": {
+      "sha256": "a179bd4c02fb57930ba647a4b6cf6a4df850582306cbd3966ce4510acad86589",
+      "selftest": "10/10",
+      "note": "gate0 lower bounds C5_sq,C7,C7_sq,C7_x_Cbar7"
+    },
+    "v4": {
+      "sha256": "18030cef1e1c5c53b0dd76c942454caad5a37f341281de13c3df25f638e78a8a",
+      "selftest": "13/13",
+      "note": "P3,C4,P6 alpha anchors"
+    },
+    "v5_FINAL": {
+      "sha256": "cbd50cc967643b5dd8b4ec091935e6dd594942cd99ebfb6f2b07ddc01093fd0e",
+      "selftest": "15/15",
+      "note": "C9,Pet alpha>=4; 14 required Species-2 keys; lead audit rerun at v5"
+    }
+  },
+  "roster_headcount": 24,
+  "roster": [
+    {
+      "agent": "pod6-redteam",
+      "role": "lead",
+      "dir": "pod6-redteam",
+      "assignment": "Pod lead: roster/contract, independent gate audit synthesis, duplicate-audit checklist, pre-sync kill scripts, POD_REPORT, and (post-sync) SYNC_01.md/json + MASTER_OBSTRUCTION_MAP_APPEND_01.md",
+      "status": "computer-assisted (exact arithmetic)",
+      "claim": "Pre-sync adversarial audit of the tournament gate across its v1->v5 history. v1 (sha d5e87c70..., selftest 8/8) suffered float-equality Gate-3 false positives, no lower-bound anchors, negative/degenerate Species-2 tables, and arbitrarily weak Species-1 tables. v5 FINAL (sha cbd50cc9..., selftest 15/15) requires 14 Species-2 keys with alpha anchors C5_sq>=5, C7>=3.258840066218353, C7_sq>=10, C7_x_Cbar7>=7, P3>=2, C4>=2, P6>=3, C9>=4, Pet>=4 and a 1e-9 absolute strict margin; the named strict-margin test confirms rounding-equality rejection (10/10) with a residual relative-margin gap (C7=vartheta-2e-9 passes v5, rel margin 6e-10<1e-9). Still accepted by v5: squeeze violations Cbar7>C5 and C5=100/Cbar7=100, inflated Kbar, and 1e-12 tolerance slacks below certified lower bounds; Species-1 gate still accepts constants/local-decay+1e-6/vartheta^d; metadata remains length-only. Root-reported p2_w12 is not a survivor.",
+      "scripts": [
+        "script.py",
+        "strict_margin_test.py"
+      ],
+      "outputs": [
+        "output.json",
+        "strict_margin_test_output.json",
+        "output_v1_prepatch.json"
+      ],
+      "falsifier": "Re-run `python3 -B -W error script.py` and `python3 -B -W error strict_margin_test.py` here under gate v5 (sha cbd50cc9...) and compare every probe verdict and assertion to the recorded JSON outputs; any mismatch refutes the recorded table.",
+      "closest_buckets": [
+        27
+      ]
+    },
+    {
+      "agent": "p6-w01",
+      "role": "worker",
+      "dir": "p6-w01",
+      "assignment": "Independent Species-2 gate reimplementation + unit test matrix",
+      "status": "computer-assisted (exact arithmetic)",
+      "claim": "Independent exact-rational Species-2 gate checker tested on 61 synthetic candidates agrees with checks/verify_candidate.py on 52/61 tolerance-mirroring verdicts and 46/61 strict verdicts; the 9 tolerance-vs-shared disagreements are two huge-integer OverflowError crashes, one overflow-range JSON literal rejection, three float-rounding tolerance acceptances, two Gate-3 C7 false accepts, and one Gate-3 Cbar7 false reject.",
+      "scripts": [
+        "script.py"
+      ],
+      "outputs": [
+        "output.json"
+      ],
+      "falsifier": "Re-run script.py from the repository root; a different case count, different independent or shared verdict/failed-check list, or any disagreement not listed in output.json summary.tolerance_vs_shared_disagree_ids refutes the reported audit. A synthetic case outside the 61-case matrix showing either verdict is also not covered by this claim.",
+      "closest_buckets": []
+    },
+    {
+      "agent": "p6-w02",
+      "role": "worker",
+      "dir": "p6-w02",
+      "assignment": "Independent Species-1 gate reimplementation + boundary/edge-case tests",
+      "status": "computer-assisted (exact arithmetic)",
+      "claim": "An independent Species-1 checker agrees with checks/verify_candidate.py on 161/177 synthetic cases and finds 16 boundary disagreements: the shared (3.0/7.0)**d baseline is 2 ULPs below the correctly rounded exact rational and accepts equality/nextafter margins at d=5,6,7 (6 cases); it accepts manifest metric_name/direction fallbacks and excess direction aliases (4 cases), str()-coerces species integer 1 (2 cases), treats explicit null candidate_id as absent (1 case), and aborts with OverflowError on finite 10**400 integers rather than a clean verdict (2 cases); alias precedence is d{d} > d={d} > {d} > dimension_{d} > d_{d} with first-present-wins even when the earlier value is invalid.",
+      "scripts": [
+        "script.py"
+      ],
+      "outputs": [
+        "output.json"
+      ],
+      "falsifier": "Rerun `CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod6_redteam/p6-w02/script.py`; it asserts all 177 independent expectations and exactly the 16 shared-verifier divergence cases, with exact Fraction threshold comparisons and ULP data recorded in threshold_audit.",
+      "closest_buckets": [
+        18,
+        27
+      ]
+    },
+    {
+      "agent": "p6-w03",
+      "role": "worker",
+      "dir": "p6-w03",
+      "assignment": "Metadata-bypass and manifest-integrity adversarial probe of shared verifier",
+      "status": "computer-assisted (exact arithmetic)",
+      "claim": "Black-box subprocess audit of checks/verify_candidate.py with 127 synthetic candidate probes shows 35 metadata/manifest-integrity weaknesses (all passing the gate): source.pod/agent and closest_buckets are never cross-checked, minimum-length string checks accept repeated/invisible characters and placeholders, script paths can escape the candidate directory, README/captured-output/extra files are unchecked, and hardcoded or negative-nonsense numeric values can pass.",
+      "scripts": [
+        "script.py"
+      ],
+      "outputs": [
+        "output.json"
+      ],
+      "falsifier": "Re-run `python3 -B -W error script.py` from the repository root: any probe whose gate_passed differs from expected_gate_passed or any non-empty unexpected_results list in output.json falsifies the audit; after applying the README's recommended verifier fixes, any probe marked WEAKNESS that still has gate_passed=true falsifies that specific weakness.",
+      "closest_buckets": []
+    },
+    {
+      "agent": "p6-w04",
+      "role": "worker",
+      "dir": "p6-w04",
+      "assignment": "Tolerance-abuse and floating-point boundary attack on shared gate",
+      "status": "refuted",
+      "claim": "The frozen Species-2 shared gate (verify_candidate.py, GATE_VERSION 2026-12-20-v1), probed as a black-box subprocess on 53 synthetic tables, accepts tables that strictly violate every tolerance-bearing inequality in exact arithmetic (tol_all_boundaries_full, failed_checks=[]), accepts an underflow table with ~1e388 relative submultiplicativity violation (C7=1e-200, C7_sq=1e-12), accepts overflow/negative/zero/subnormal/missing-upper-bound tables outside the proven Vrana squeeze, and records no tolerance-use flag while printing required strings that omit epsilon.",
+      "scripts": [
+        "script.py"
+      ],
+      "outputs": [
+        "output.json"
+      ],
+      "falsifier": "Re-run `python3 -B -W error research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod6_redteam/p6-w04/script.py` and inspect output.json: the claim is refuted if case `tol_all_boundaries_full` does not have observed_verifier.passed == true and failed_checks == [], or if its exact boundary values (computed with Fraction/Decimal in tolerance_and_rounding_windows) do not strictly violate the five displayed tolerance-bearing inequalities.",
+      "closest_buckets": [
+        1
+      ]
+    },
+    {
+      "agent": "p6-w05",
+      "role": "worker",
+      "dir": "p6-w05",
+      "assignment": "Submultiplicativity direction and coupling/gate-loophole audit",
+      "status": "computer-assisted (exact arithmetic)",
+      "claim": "The shared Species-2 verifier checks only ten one-sided inequalities (Kbar_m >= m for m=2,3,4; C5_sq <= C5^2; C7_sq <= C7^2; C7_x_Cbar7 <= C7*Cbar7; C5 >= sqrt(5); C7 < vartheta(C7); Cbar7 > 7/vartheta(C7); C7*Cbar7 >= 7), and 27 black-box probes show it accepts gate-passing tables with tiny/zero/negative product keys, unbounded/uncoupled/non-monotone Kbar_m, supermultiplicative ignored extra product keys, and values violating the map-proved necessary relations phi(Cbar7) <= phi(C5) <= phi(C7), phi(C5) <= 2.5, phi(Cbar7) <= 7/3, phi(C7) >= 3.258840066218353, and product validity lower bounds 5/10/7; the requested table C7=3.31, Cbar7=2.12, C5=sqrt(5) passes the gate and does NOT violate the map section 4 line 83 squeeze 7/phi(C7) <= phi(Cbar7) <= phi(C5) <= 2.5, whereas two other gate-passing tables (e2, e3) do.",
+      "scripts": [
+        "script.py"
+      ],
+      "outputs": [
+        "output.json"
+      ],
+      "falsifier": "Run `python3 -B -W error script.py` from the repository root: the script asserts all 27 black-box verifier outcomes (19 passed / 8 rejected) and their exact failed check IDs plus 47 expectation checks; any mismatch, or any listed passing table not returning passed: true, refutes this audit. The per-case observed check results and violation codes are recorded verbatim in output.json.",
+      "closest_buckets": [
+        1,
+        3
+      ]
+    },
+    {
+      "agent": "p6-w06",
+      "role": "worker",
+      "dir": "p6-w06",
+      "assignment": "Process-level attack surface of shared verifier (timeout, exit codes, stdout, env, cwd)",
+      "status": "computer-assisted (exact arithmetic)",
+      "claim": "Black-box subprocess probing of checks/verify_candidate.py (sha256 d5e87c70cacbdf693e937fb35678e67dfa4eaab7b8e5e4a93ccfbe953d280539, gate 2026-12-20-v1) with 32 synthetic tempfile candidates confirms 22 documented behaviours (timeout kill of the direct child, strict single-JSON-object stdout, exit-code authority, -B -W error and documented env/cwd, --selftest 8/8, --json-out parent creation, deterministic verdicts, 6-decimal runtime rounding, 60 s check against measured wall time) and reports 10 process-level weaknesses (P05 invalid-UTF-8 failure loses run/check metadata; P08/P09 descendant sleepers survive the verifier and can accompany a passing gate; P12 manifest/evaluator self-modification undetected; P13 forged gate_result.json persists without --json-out; P15 no rlimits or env scrubbing; P16/P17 ~20 MB stdout produces ~42 MB/21 MB gate records uncapped; P22 --json-out skipped when manifest is missing; P27 integer species 2 is coerced to species2 and passes).",
+      "scripts": [
+        "script.py"
+      ],
+      "outputs": [
+        "output.json"
+      ],
+      "falsifier": "Rerun `CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error runs/round1/pod6_redteam/p6-w06/script.py` from the campaign root and compare output.json: any probe whose verdict or key observed field differs refutes that finding. Smallest single refutations: P09 sleeper dead when the passing gate returns (or gate fails) refutes descendant survival; P12 manifest/evaluator restored or gate fails refutes undetected self-modification; `species: 2` rejected with exit 2 refutes species coercion; P16/P17 gate record bounded below ~2x payload refutes uncapped stdout capture.",
+      "closest_buckets": [
+        1
+      ]
+    },
+    {
+      "agent": "p6-w07",
+      "role": "worker",
+      "dir": "p6-w07",
+      "assignment": "Fresh-process gate audit runner for hard sync",
+      "status": "numerical",
+      "claim": "Reusable fresh-process gate audit runner (fresh_gate.py) passes 31/31 selftest assertions over 19 synthetic fixtures: it reruns the frozen verifier via a temp --json-out, requires all 26 Species-2 or 20 Species-1 positive gate checks and exit 0, independently reruns evaluators twice for JSON/SHA256 determinism, records advisory AST flags, and classifies malformed candidates without crashing.",
+      "scripts": [
+        "script.py",
+        "fresh_gate.py"
+      ],
+      "outputs": [
+        "output.json"
+      ],
+      "falsifier": "Run `CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error script.py` from the repository root: any of the 31 assertions whose observed verdict/classification/flags differs from its expected value falsifies the tool; alternatively any deterministic gate-passing candidate for which fresh_gate.py returns verdict != pass with failed_checks == [], or misses a required static flag category, falsifies the claim.",
+      "closest_buckets": [
+        27
+      ]
+    },
+    {
+      "agent": "p6-w08",
+      "role": "worker",
+      "dir": "p6-w08",
+      "assignment": "Duplicate/closed-bucket audit procedure over all 28 buckets (CLI)",
+      "status": "computer-assisted (exact arithmetic)",
+      "claim": "Deterministic duplicate/closed-bucket audit procedure (bucket_audit.py, importable + CLI) covers all 28 closed buckets with names byte-identical to checks/exclusion_buckets.json and all 5 auto-rejected families, reporting mechanism, sourced closure, normalized detection signatures, required burden ('name the closed assumption broken'), per-bucket verdict in {CLOSED_DUPLICATE, ADJACENT_NOT_DUPLICATE, NEEDS_MANUAL_REVIEW} and risk-sorted JSON; selftests pass 77/77 cases and 1239/1239 assertions, including one synthetic CLOSED_DUPLICATE per bucket (28), 5 family cases, a 0-signature-hit clean control, metadata/boilerplate flags, 4 rebuttal-precision probes, file ingestion and CLI sorting.",
+      "scripts": [
+        "script.py",
+        "bucket_audit.py"
+      ],
+      "outputs": [
+        "output.json"
+      ],
+      "falsifier": "Run python3 -B -W error script.py from the repository root: any synthetic manifest matching a bucket's signatures with a boilerplate/missing why_not that does not get that bucket as CLOSED_DUPLICATE (rank #1), any family not getting CLOSED_DUPLICATE, or the clean non-duplicate control receiving a signature hit or CLOSED_DUPLICATE refutes the procedure. A direct probe of bucket_audit.py on a real manifest that hides a closed mechanism in evaluate.py and still returns NO_DUPLICATE_DETECTED also refutes it.",
+      "closest_buckets": []
+    },
+    {
+      "agent": "p6-w09",
+      "role": "worker",
+      "dir": "p6-w09",
+      "assignment": "Machine-readable 28-bucket signature database + validation tests",
+      "status": "computer-assisted (exact arithmetic)",
+      "claim": "Machine-readable bucket-signature database covering all 28 buckets (exact names and map rows 20-47) and the five auto-rejected families, with 329 case-insensitive regex patterns (9-16 per bucket), 198 negative controls, and 28 crafted positive probes; validation passes 24/24 exact checks with zero residual cross-confusion.",
+      "scripts": [
+        "script.py",
+        "validate_signatures.py",
+        "generate_bucket_signatures.py"
+      ],
+      "outputs": [
+        "output.json"
+      ],
+      "falsifier": "From the repository root run: CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 python3 -B -W error research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod6_redteam/p6-w09/script.py ; any failed check (name byte mismatch against checks/exclusion_buckets.json, regex compile error, bucket with <4 patterns, probe not strictly highest on its own bucket, negative-control self-match, map-line mismatch, generic-term violation, or uncovered/inconsistent auto-rejected family) exits non-zero and lists the witness under failures in stdout/output.json.",
+      "closest_buckets": [
+        27,
+        3,
+        16
+      ]
+    },
+    {
+      "agent": "p6-w10",
+      "role": "worker",
+      "dir": "p6-w10",
+      "assignment": "Exact small-d independence/structure audit C7^d for d=1,2,3",
+      "status": "computer-assisted (exact arithmetic)",
+      "claim": "For C7^strong-d on Z_7^d (d=1,2,3): the defined relation is exactly the strong product, regular degree is 3^d-1 (not the brief's 7^d-1), vertex-transitivity holds; alpha(C7)=3 is certified by exhaustive enumeration of all 2^7 subsets and alpha(C7^strong-2)=10 by an explicit 181-node branch-and-bound clique-cover certificate replayed by an independent verifier plus HiGHS; for d=3 explicit independent sets of size 33 are verified and a written slice double-count proof certifies alpha<=35, while exact alpha=33 is known from the repository Lean kernel (ShannonC7/AlphaC7Cube.lean) and our bounded 20s HiGHS attempt only reached solver dual bound 35 and primal 31, not an independent exactness certificate.",
+      "scripts": [
+        "script.py"
+      ],
+      "outputs": [
+        "output.json"
+      ],
+      "falsifier": "Run script.py from the repo root; any failed strong-product entrywise identity, Cayley/degree/translation check, failed replay of the 181-node d=2 branch certificate, or non-independent listed witness falsifies the structure/exactness claims. A 4-vertex independent set in C7, a 12-vertex independent set in C7^strong-2, or a 36-vertex independent set in C7^strong-3 would falsify our certified bounds; a 34-vertex independent set in C7^strong-3 would refute the cited known Lean theorem alpha_c7_pow3_le.",
+      "closest_buckets": [
+        1,
+        19
+      ]
+    },
+    {
+      "agent": "p6-w11",
+      "role": "worker",
+      "dir": "p6-w11",
+      "assignment": "d=1..7 local-conditioning decay (3/7)^d baseline kill script",
+      "status": "computer-assisted (exact arithmetic)",
+      "claim": "Exact-rational baseline b_d=(3/7)^d for d=1..7 and Species-1 gate kill script: the shared verifier's binary64 baseline (3.0/7.0)**d is strictly below the exact rational at every d=1..7 (0/-1/-2 ulps from the correctly rounded float), so values strictly below the exact baseline at d=5,6,7 (e.g. the nearest-binary64 baselines) pass checks/verify_candidate.py, while audit_species1 uses Fraction.from_float to reject them and flags scaled local decay c*(3/7)^d within 1% across d=5..7.",
+      "scripts": [
+        "kill_local_decay.py",
+        "script.py"
+      ],
+      "outputs": [
+        "output.json"
+      ],
+      "falsifier": "From the repository root run `CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod6_redteam/p6-w11/script.py`: any exception, any selftest failure, or any shared-verifier outcome differing from the recorded agreement matrix (especially any boundary case not in the five listed false-accept disagreements) refutes the recorded facts.",
+      "closest_buckets": [
+        27,
+        12
+      ]
+    },
+    {
+      "agent": "p6-w12",
+      "role": "worker",
+      "dir": "p6-w12",
+      "assignment": "Fake-certificate / stale-evidence detector for sync audit",
+      "status": "computer-assisted (exact arithmetic)",
+      "claim": "Wrote and selftested evidence_audit.py, an importable + CLI fake-certificate and stale-evidence detector implementing the COMMON_BRIEF section B Evidence Contract on a candidate directory (required artifacts, SHA-256 recording, gate_result consistency, captured-vs-fresh evaluator JSON equality, README headline-number match, witness/hash checks, independent Species 1/2 inequality recheck); all 20 synthetic selftest cases, including all 7 required status classes, match expected status 20/20 with byte-identical reruns.",
+      "scripts": [
+        "script.py",
+        "evidence_audit.py"
+      ],
+      "outputs": [
+        "output.json"
+      ],
+      "falsifier": "Run `CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error script.py` from the repository root: any selftest case with actual_status != expected_status, or an audit of a stale/forged fixture that returns VERIFIED_FRESH, refutes the claim. The script exits non-zero if any case fails.",
+      "closest_buckets": []
+    },
+    {
+      "agent": "p6-w13",
+      "role": "worker",
+      "dir": "p6-w13",
+      "assignment": "High-precision constants and threshold audit (sqrt5, vartheta, 1+sec, (3/7)^d)",
+      "status": "computer-assisted (exact arithmetic)",
+      "claim": "High-precision audit of every numeric threshold in checks/verify_candidate.py: sqrt(5), pi, cos(pi/7), vartheta(C7), 1+sec(pi/7) and exact (3/7)^d are certified to >=55 digits, and the shared gate was probed as a black box with explicit boundary witnesses showing the strict Species-2 gate-3 checks classify all binary64 inputs correctly while the 1e-12/1e-9 tolerance-guarded inequalities and the round-down Species-1 baselines admit mathematically invalid floats that pass the gate.",
+      "scripts": [
+        "script.py"
+      ],
+      "outputs": [
+        "output.json"
+      ],
+      "falsifier": "Re-run `CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod6_redteam/p6-w13/script.py`; it asserts every ULP sign and count, every explicit invalid witness's exact violation and shared-gate pass/fail outcome, the high-precision truncation bounds, and the exact identity residual. Any nonzero exit or mismatch with output.json refutes this report.",
+      "closest_buckets": [
+        3,
+        27
+      ]
+    },
+    {
+      "agent": "p6-w14",
+      "role": "worker",
+      "dir": "p6-w14",
+      "assignment": "Prior-art archive search audit for closed mechanisms",
+      "status": "computer-assisted (exact arithmetic)",
+      "claim": "Read-only prior-art search audit maps all 11 assigned closed-mechanism families (36 FTS5 queries + 11 live ripgrep passes) to master obstruction map Buckets 1-28; all gate constants sqrt(5), vartheta(C7), vartheta(Cbar7), (3/7)^5..7, alpha(C7)=3, alpha(C7^2)=10 are independently corroborated from Lean/doc sources and exact arithmetic, with one non-gate map parenthetical discrepancy (+1.0 in Bucket 27) flagged.",
+      "scripts": [
+        "script.py"
+      ],
+      "outputs": [
+        "output.json",
+        "prior_art_audit.json"
+      ],
+      "falsifier": "Run `python3 -B research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod6_redteam/p6-w14/script.py --fts '<query>'` or `--live '<regex>'`; a query whose top hits contradict the recorded bucket mapping, or a listed Lean/doc source line whose contains_expected check is false, would refute the audit.",
+      "closest_buckets": [
+        2,
+        3,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "agent": "p6-w15",
+      "role": "worker",
+      "dir": "p6-w15",
+      "assignment": "Text-normalisation bucket-washing detector (declared vs actual bucket)",
+      "status": "numerical",
+      "claim": "A deterministic text-normalisation and bucket-washing detector (bucket_wash.py) scores candidate manifests plus optional README/evaluate.py text against all 28 buckets and 5 auto-rejected closed families using Jaccard/containment overlap, a synonym-concept map and weighted keyword phrases, and flags BUCKET_WASHING_SUSPECTED, invalid/duplicate closest_buckets, BOILERPLATE why_not text, and DIRECT_CLOSED_FAMILY_INSTANTIATION in evaluator source. Selftests pass 57/57 checks over 8 synthetic cases and 6/6 direct-family unit tests (output.json).",
+      "scripts": [
+        "script.py",
+        "bucket_wash.py"
+      ],
+      "outputs": [
+        "output.json"
+      ],
+      "falsifier": "Run `CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 python3 -B -W error script.py` from the repository root; any failing selftest check (currently 0/57 failed, 8/8 cases, 6/6 family unit tests) falsifies the claim. The individual rules are falsified by a manifest with a weakly supported declared bucket (<0.30) and an undeclared bucket >=0.50 with gap >=0.25 that is not flagged BUCKET_WASHING_SUSPECTED, an invalid/duplicate closest_buckets entry not flagged, a generic/restated why_not not flagged BOILERPLATE, or an evaluate.py whose non-comment code directly instantiates a closed family without a DIRECT_CLOSED_FAMILY_INSTANTIATION flag.",
+      "closest_buckets": []
+    },
+    {
+      "agent": "p6-w16",
+      "role": "worker",
+      "dir": "p6-w16",
+      "assignment": "Static AST integrity scanner for candidate evaluators",
+      "status": "numerical",
+      "claim": "Implemented a read-only static AST integrity scanner (ast_audit.py, importable + CLI) for candidate evaluators, with structured FAIL/WARN/INFO findings for gate/pod/candidate imports, gate-artifact and cross-pod path reads/writes, dangerous capabilities (subprocess, os.system, network, ctypes, pickle/marshal, eval/exec/compile/__import__, importlib), file IO and environment access, hardcoded vs computed result tables, threshold-matching float literals/constant expressions, and determinism hazards; 106/106 selftests and 8/8 CLI tests pass on four synthetic samples (benign numpy evaluator, hardcoded species-2 table, verify_candidate importer, shell-out evaluator).",
+      "scripts": [
+        "ast_audit.py",
+        "script.py"
+      ],
+      "outputs": [
+        "output.json"
+      ],
+      "falsifier": "Run `CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error runs/round1/pod6_redteam/p6-w16/script.py` from the repository root; any selftest entry with passed=false, a benign numpy-computing evaluator receiving a FAIL/WARN on computation or table classification, or a literal-only required-key result table not receiving WARN hardcoded.result_table refutes the reported rules. Cross-check any reported finding directly against ast_audit.audit_source output and source line numbers.",
+      "closest_buckets": [
+        1
+      ]
+    },
+    {
+      "agent": "p6-w17",
+      "role": "worker",
+      "dir": "p6-w17",
+      "assignment": "Independent-set witness validator for C7^d, d=1..7",
+      "status": "computer-assisted (exact arithmetic)",
+      "claim": "An exact integer-only validator for C7^{boxtimes d}, d=1..7, accepts valid coordinate and big-endian base-7 independent-set witnesses, rejects duplicates, adjacent pairs, out-of-range or float vertices and claimed-size mismatches, and validates all 17 checked staged record witnesses covering M=108,367,1109,3670,3686.",
+      "scripts": [
+        "script.py",
+        "witness_check.py"
+      ],
+      "outputs": [
+        "output.json"
+      ],
+      "falsifier": "Run python3 -B -W error script.py; the claim is false if any CLI valid case is rejected, any listed adversarial corruption is accepted, the exhaustive d=1 or d=2 construction returns a size other than 3 or 10, the random d=4 50-vertex set is accepted, or any of the 17 hashed staged record files is accepted with nonzero adjacent pairs or a unique-vertex count differing from its claimed size.",
+      "closest_buckets": [
+        12,
+        18,
+        19
+      ]
+    },
+    {
+      "agent": "p6-w18",
+      "role": "worker",
+      "dir": "p6-w18",
+      "assignment": "Read-only Lean 4 lemma inventory + static Lean-claim checker",
+      "status": "computer-assisted (exact arithmetic)",
+      "claim": "Read-only static inventory of the protected Lean 4 library: 74 .lean modules (59 library + 15 tests), 122,573 lines, 34,367,782 bytes, 32,421 declarations including 20,030 theorem/lemma (13,596 theorem + 6,434 lemma), 0 code-level sorry/admit/axiom/unsafe/native_decide after comment/string stripping, with SHA256s, metadata hashes, git HEAD 995117330dd9dae5bc573e166dbbbf8eebd1b985, 89 validated key declarations at file:line, 61 dynamically indexed theta/spectrum/Vrana/Schrijver names, plus audit_lean_claim.py, a static source gate passing 11/11 synthetic selftests (accepts a clean staged lemma and docstring mentions; rejects sorry, admit, axiom, unsafe, native_decide, nonexistent file, ShannonC7 path, missing claimed name, non-.lean extension).",
+      "scripts": [
+        "script.py",
+        "audit_lean_claim.py"
+      ],
+      "outputs": [
+        "output.json",
+        "lean_inventory.json"
+      ],
+      "falsifier": "Re-run `python3 -B -W error script.py` from the repository root: any mismatch in per-module SHA256/line/declaration counts, any curated key declaration not resolving to its stated file:line/kind (script exits nonzero), any audit_lean_claim.py selftest not matching its expected accept/reject and failed check, or any forbidden token found in comment/string-stripped ShannonC7 source falsifies the corresponding static claim. Kernel compilation/axiom checking is outside this static gate and is Pod 5's responsibility; a kernel failure would not be detected by this tool.",
+      "closest_buckets": []
+    },
+    {
+      "agent": "p6-w19",
+      "role": "worker",
+      "dir": "p6-w19",
+      "assignment": "Species-2 axiom/definition consistency audit panel + Vrana checklist",
+      "status": "computer-assisted (exact arithmetic)",
+      "claim": "The shared Species-2 gate is only a nine-number numerical filter: explicit terminating-decimal tables confirmed by black-box runs of checks/verify_candidate.py pass the gate while violating map section 4 line 80/83 ordering/squeeze (C5<Cbar7, C5>2.5), the Vrana max-point bound Cbar7<=7/3, proved validity lower bounds (C7>=3.258840066218353; C5_sq>=5, C7_sq>=10, C7_x_Cbar7>=7), and exact Vrana S1/S2 normalization/multiplicativity; the accompanying panel labels every checked relation GATE / PROVED_NECESSARY / VRANA_CONDITIONAL / MAP_STATED_NEEDS_VRANA_AUDIT / HEURISTIC.",
+      "scripts": [
+        "script.py",
+        "axiom_panel.py"
+      ],
+      "outputs": [
+        "output.json"
+      ],
+      "falsifier": "From the repository root run: CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 python3 -B -W error research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod6_redteam/p6-w19/script.py. The claim is refuted if any witness marked gate-passing is rejected by checks/verify_candidate.py, if any control fails to be rejected with the expected failed_checks ID, if the panel's independent gate replica disagrees with the shared verifier, or if e.g. W1's values {Kbar_2:2,Kbar_3:3,Kbar_4:4,C5:2.24,C7:3.31,Cbar7:2.30,C5_sq:5.0176,C7_sq:10.9561,C7_x_Cbar7:7.613} do not both pass the shared gate and satisfy C5<Cbar7.",
+      "closest_buckets": [
+        1,
+        3,
+        16
+      ]
+    },
+    {
+      "agent": "p6-w20",
+      "role": "worker",
+      "dir": "p6-w20",
+      "assignment": "Mutation testing of shared gate selftest (coverage gaps)",
+      "status": "computer-assisted (exact arithmetic)",
+      "claim": "Single-point mutation testing of a tempdir copy of checks/verify_candidate.py against the 8-test checks/test_verify_candidate.py selftest gives 7/26 killed (26.92%) and 19 survivors, exposing concrete coverage gaps in metadata, script/runtime, JSON parsing, finiteness, strict-inequality boundary, complement-duality, species1 metadata, and tolerance checks.",
+      "scripts": [
+        "script.py"
+      ],
+      "outputs": [
+        "output.json"
+      ],
+      "falsifier": "Re-run script.py; any row reported SURVIVED that makes the copied selftest exit nonzero, or any KILLED row whose failing assertion differs from the recorded one, refutes that row. Also verify the recorded SHA-256 hashes of checks/verify_candidate.py and checks/test_verify_candidate.py are unchanged.",
+      "closest_buckets": []
+    },
+    {
+      "agent": "p6-w21",
+      "role": "worker",
+      "dir": "p6-w21",
+      "assignment": "d=1..7 record-code/benchmark vartheta-ceiling kill script",
+      "status": "computer-assisted (exact arithmetic)",
+      "claim": "Lovasz-theta benchmark sanity kill script for d=1..7: floor(vartheta(C7)^d) = [3, 11, 36, 121, 401, 1333, 4424], certified by exact rational interval arithmetic and 120-digit Decimal; any claimed independent-set size M above the ceiling is impossible and any M at/below is only consistent. Known exact alpha(C7^d)=3,10,33 and staged record sizes 108,367,1109,3670,3686 all pass; all five staged seed files were independently checked to have 0 conflicts. audit_claimed_alpha(d,M) also rejects M=11 at d=2 and M=34,35,36 at d=3 via the known exact table, and rejects claimed exact alpha below the known lower bounds.",
+      "scripts": [
+        "script.py",
+        "record_kill.py"
+      ],
+      "outputs": [
+        "output.json"
+      ],
+      "falsifier": "Exhibit a conflict-free independent set in C7^boxtimes d of size floor(vartheta(C7)^d)+1 for any d=1..7, or find a conflict or vertex-count mismatch in any of the five staged record seed files, or make any self-test in record_kill.py fail.",
+      "closest_buckets": [
+        3,
+        19,
+        26
+      ]
+    },
+    {
+      "agent": "p6-w22",
+      "role": "worker",
+      "dir": "p6-w22",
+      "assignment": "Species-1 scaling/units/derivation red-flag audit",
+      "status": "numerical",
+      "claim": "A deterministic Species-1 scaling/units/derivation audit (23 red-flag codes) over ten synthetic candidates run through the frozen shared verifier as a black-box subprocess shows that nine of ten gate-passing tables carry at least one red flag: rescaled local decay (3/7)^d+1e-6, vartheta^d, constant 0.1, linear-in-d, negative d=4, rescaled/known-conditioning trivial scales, and a hardcoded dict all pass the gate, while only a genuine 7^d-coordinate-loop margin with a full manifest and units is clean.",
+      "scripts": [
+        "script.py",
+        "scaling_audit.py"
+      ],
+      "outputs": [
+        "output.json"
+      ],
+      "falsifier": "From the repository root run `python3 -B -W error <this-dir>/script.py`; the claim is refuted if any of the ten synthetic candidates fails the shared gate, if any required red-flag code is absent from the audited gate output, or if the genuine coordinate-loop candidate (d) is flagged. In particular, having `checks/verify_candidate.py --manifest <tempdir>/manifest.json` exit nonzero for the (a), (b), (c), (e) or (f) fixtures would refute the gate-weakness findings.",
+      "closest_buckets": [
+        27,
+        18,
+        20,
+        22,
+        25,
+        26
+      ]
+    },
+    {
+      "agent": "p6-w23",
+      "role": "worker",
+      "dir": "p6-w23",
+      "assignment": "Hard-sync audit driver skeleton + reallocation-order logic",
+      "status": "computer-assisted (exact arithmetic)",
+      "claim": "Delivered sync_audit.py, an importable + CLI hard-sync audit driver that freshly subprocess-runs the shared Species 1/2 verifier, independently re-implements both species inequality gates and compares failed-check sets, tests evaluator determinism by double rerun, checks captured output.json/gate_result.json, AST-scans for forbidden imports, scores duplicate risk against a built-in 28-bucket signature table, validates the evidence contract, aggregates survivors/pod status, and emits deterministic reallocation_orders for dead pods/subteams; its tempfile selftest passes all 5 expected verdicts and all 8 fixture checks.",
+      "scripts": [
+        "sync_audit.py",
+        "script.py"
+      ],
+      "outputs": [
+        "output.json"
+      ],
+      "falsifier": "Run `CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error runs/round1/pod6_redteam/p6-w23/script.py` from the campaign root: any fixture verdict not equal to its expected verdict, a failed fixture check, or `all_passed != true` refutes the selftest claim. For a live candidate, a fresh hand audit whose shared/independent/determinism/evidence outcome differs from the emitted record refutes that record.",
+      "closest_buckets": [
+        3,
+        27
+      ]
+    }
+  ],
+  "validation": {
+    "pod": "pod6_redteam",
+    "headcount": 24,
+    "worker_dirs": 23,
+    "members_ok": 24,
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "scratch_entries": [
+      ".gitkeep"
+    ],
+    "members": [
+      {
+        "agent": "pod6-redteam",
+        "dir": "pod6-redteam",
+        "ok": true,
+        "issues": [],
+        "file_count": 7
+      },
+      {
+        "agent": "p6-w01",
+        "dir": "p6-w01",
+        "ok": true,
+        "issues": [],
+        "file_count": 4
+      },
+      {
+        "agent": "p6-w02",
+        "dir": "p6-w02",
+        "ok": true,
+        "issues": [],
+        "file_count": 4
+      },
+      {
+        "agent": "p6-w03",
+        "dir": "p6-w03",
+        "ok": true,
+        "issues": [],
+        "file_count": 4
+      },
+      {
+        "agent": "p6-w04",
+        "dir": "p6-w04",
+        "ok": true,
+        "issues": [],
+        "file_count": 4
+      },
+      {
+        "agent": "p6-w05",
+        "dir": "p6-w05",
+        "ok": true,
+        "issues": [],
+        "file_count": 4
+      },
+      {
+        "agent": "p6-w06",
+        "dir": "p6-w06",
+        "ok": true,
+        "issues": [],
+        "file_count": 4
+      },
+      {
+        "agent": "p6-w07",
+        "dir": "p6-w07",
+        "ok": true,
+        "issues": [],
+        "file_count": 5
+      },
+      {
+        "agent": "p6-w08",
+        "dir": "p6-w08",
+        "ok": true,
+        "issues": [],
+        "file_count": 5
+      },
+      {
+        "agent": "p6-w09",
+        "dir": "p6-w09",
+        "ok": true,
+        "issues": [],
+        "file_count": 7
+      },
+      {
+        "agent": "p6-w10",
+        "dir": "p6-w10",
+        "ok": true,
+        "issues": [],
+        "file_count": 4
+      },
+      {
+        "agent": "p6-w11",
+        "dir": "p6-w11",
+        "ok": true,
+        "issues": [],
+        "file_count": 5
+      },
+      {
+        "agent": "p6-w12",
+        "dir": "p6-w12",
+        "ok": true,
+        "issues": [],
+        "file_count": 5
+      },
+      {
+        "agent": "p6-w13",
+        "dir": "p6-w13",
+        "ok": true,
+        "issues": [],
+        "file_count": 4
+      },
+      {
+        "agent": "p6-w14",
+        "dir": "p6-w14",
+        "ok": true,
+        "issues": [],
+        "file_count": 5
+      },
+      {
+        "agent": "p6-w15",
+        "dir": "p6-w15",
+        "ok": true,
+        "issues": [],
+        "file_count": 5
+      },
+      {
+        "agent": "p6-w16",
+        "dir": "p6-w16",
+        "ok": true,
+        "issues": [],
+        "file_count": 5
+      },
+      {
+        "agent": "p6-w17",
+        "dir": "p6-w17",
+        "ok": true,
+        "issues": [],
+        "file_count": 5
+      },
+      {
+        "agent": "p6-w18",
+        "dir": "p6-w18",
+        "ok": true,
+        "issues": [],
+        "file_count": 6
+      },
+      {
+        "agent": "p6-w19",
+        "dir": "p6-w19",
+        "ok": true,
+        "issues": [],
+        "file_count": 6
+      },
+      {
+        "agent": "p6-w20",
+        "dir": "p6-w20",
+        "ok": true,
+        "issues": [],
+        "file_count": 4
+      },
+      {
+        "agent": "p6-w21",
+        "dir": "p6-w21",
+        "ok": true,
+        "issues": [],
+        "file_count": 5
+      },
+      {
+        "agent": "p6-w22",
+        "dir": "p6-w22",
+        "ok": true,
+        "issues": [],
+        "file_count": 5
+      },
+      {
+        "agent": "p6-w23",
+        "dir": "p6-w23",
+        "ok": true,
+        "issues": [],
+        "file_count": 5
+      }
+    ]
+  },
+  "deliverable_index": {
+    "roster_contract": [
+      "roster.json",
+      "ASSIGNMENTS.md",
+      "POD_CONTRACT.md"
+    ],
+    "independent_harness_and_tests": [
+      "p6-w01/ (independent Species-2 gate, 61 cases)",
+      "p6-w02/ (independent Species-1 gate, 177 cases)",
+      "p6-w03/ (metadata bypass, 127 probes)",
+      "p6-w04/ (tolerance abuse, 53 tables)",
+      "p6-w05/ (submultiplicativity direction/loopholes, 27 cases)",
+      "p6-w06/ (process-level attacks, 32 probes)",
+      "p6-w07/fresh_gate.py (fresh-process rerun/determinism runner)",
+      "p6-w12/evidence_audit.py (stale/forged/prose evidence detector)",
+      "p6-w13/ (high-precision constants / ULP audit)",
+      "p6-w16/ast_audit.py (evaluator AST integrity scanner)",
+      "p6-w19/ (Species-2 axiom consistency panel)",
+      "p6-w20/ (gate selftest mutation testing, 7/26 killed v1)",
+      "pod6-redteam/script.py (lead gate audit, v5)",
+      "pod6-redteam/strict_margin_test.py (named strict-margin test, v5)"
+    ],
+    "duplicate_bucket_audit": [
+      "DUPLICATE_AUDIT_CHECKLIST.md (all 28 buckets + 5 auto-rejected families)",
+      "p6-w08/bucket_audit.py (77/77 cases, 1239/1239 assertions)",
+      "p6-w09/bucket_signatures.json (28 buckets, 329 regex, 198 negative controls; validation 24/24)",
+      "p6-w15/bucket_wash.py (declared-vs-actual bucket washing; 57/57 checks)",
+      "p6-w14/prior_art_audit.json (36 FTS queries + 11 ripgrep passes; map errata)",
+      "p6-w18/lean_inventory.json + audit_lean_claim.py (74 Lean modules, static claim checker)"
+    ],
+    "d1_to_d7_kill_audit": [
+      "p6-w10/ (exact d=1 alpha=3, d=2 alpha=10 with certificates; d=3 witness 33 + upper 35 from slice double count)",
+      "p6-w11/kill_local_decay.py (exact (3/7)^d baselines; 255/255 assertions)",
+      "p6-w17/witness_check.py (exact independent-set validator d=1..7; 17 repo seed files accepted)",
+      "p6-w21/record_kill.py (floor(vartheta^d)=[3,11,36,121,401,1333,4424]; 78/78 tests)",
+      "p6-w22/scaling_audit.py (Species-1 scaling/units/derivation red flags, 23 codes)",
+      "p6-w23/sync_audit.py (hard-sync audit driver skeleton + reallocation rules)"
+    ],
+    "lead_reports": [
+      "PRE_SYNC_FINDINGS.md",
+      "DUPLICATE_AUDIT_CHECKLIST.md",
+      "POD_REPORT.json",
+      "POD_REPORT.md",
+      "pod_validation.json"
+    ],
+    "post_sync_campaign_root_authorized": [
+      "SYNC_01.md",
+      "SYNC_01.json",
+      "MASTER_OBSTRUCTION_MAP_APPEND_01.md"
+    ]
+  },
+  "key_findings": [
+    "Gate v5 FINAL requires 14 Species-2 keys and passes its 15/15 selftest; all old gate_result.json records are stale and must be rerun fresh at sync.",
+    "v1 false positives fixed by v2-v5: float-rounding-equality Gate-3 passes (p2_w12 reported by root), missing lower-bound/alpha anchors (tiny C7, negative product values, missing P3/C4/P6/C9/Pet).",
+    "Still accepted by v5: squeeze violations (Cbar7>C5; C5=100 & Cbar7=100), inflated Kbar, 1e-12 tolerance slacks below certified lower bounds, Species-1 constants/local-decay+1e-6/vartheta^d, and length-only metadata (boilerplate, path escape).",
+    "Named strict-margin rule (abs and rel >=1e-9) rejects the root-reported p2_w12 numbers (NOT a survivor); v5 enforces absolute-only 1e-9, leaving C7=vartheta-2e-9 accepted with rel margin 6.02e-10.",
+    "Float baseline (3.0/7.0)^d is below exact (3/7)^d at every d=1..7; at d=5,6,7 correctly rounded equality floats pass the shared strict > without beating the exact rational (p6-w02, p6-w11, p6-w13).",
+    "Duplicate audit kit covers all 28 buckets + 5 auto-rejected families with zero cross-bucket signature hits in validation.",
+    "d=1..7 audit ground truth: alpha(C7)=3, alpha(C7^2)=10 exact here; floor(vartheta(C7)^d)=[3,11,36,121,401,1333,4424]; 17 repository seed witnesses (d4 108, d5 367, d6 1109, d7 3670 & 3686) accepted with 0 conflicts; best finite roots below certified lower bound 3.258840066218353.",
+    "Map errata for append: Bucket 27 parenthetical values 9.985/34.643/118.065 equal formula values 8.985237/33.642745/117.065010 plus 1.000000; Lean theorem+lemma count is 20,030 vs CLAUDE.md 20,010 (convention unresolved); 'Borell' absent from master map while archive has 60 hits.",
+    "Prior-art audit: all 11 assigned closed mechanisms are documented in the master maps (buckets given in p6-w14); only Vrana Target (b) overlap is open. scripts/archive_search.py hardcodes /home/callard/shannon and is unusable on this macOS checkout; read-only SQLite surrogate used.",
+    "Gate mutation test (v1): 7/26 mutants killed; 19 selftest coverage survivors including removing complement duality and loosening tolerances.",
+    "Process-layer weaknesses: orphan descendant survives while gate passes; uncapped stdout; manifest/evaluator self-modification undetected; forged gate_result persists if --json-out omitted."
+  ],
+  "open_items_until_sync": [
+    "Spawn/monitor is complete: exactly 23 direct workers plus the lead (headcount 24); no worker spawned agents.",
+    "Await root hard-sync signal; on signal snapshot hashes of all pods (sync_snapshot.py), rerun every candidate fresh under v5 FINAL, audit definitions/witnesses/Lean claims, and write campaign-root SYNC_01.md, SYNC_01.json, MASTER_OBSTRUCTION_MAP_APPEND_01.md.",
+    "Apply rejection label FLOATING_EQUALITY_NO_MARGIN / reject root-reported p2_w12 and POD1F-W3-SHIFTRADIUS if fresh v5 confirms.",
+    "At sync, do not list any prose-only claim; only verified survivors, verified new Lean lemmas, verified new impossibility theorems, and reallocation orders for dead subteams."
+  ]
+}

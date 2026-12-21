@@ -1,0 +1,29 @@
+{
+  "agent": "p4-w07",
+  "pod": "pod4_witness",
+  "subteam": "product_lift_provenance",
+  "claim": "Exact verification of base witnesses d=1..5 (M=3,10,33,108,367) and staged records (d6 1109, d7 3686, d8 12143, WIT_STRIKE3 d7 3670, d8 12111). The two WIT_STRIKE3 records are pure Cartesian products with a unique factorizing coordinate split: d7 3670 = (367-pt d5 factor on coords 0..4) x (explicit 10-pt d2 set on coords 5,6), and d8 12111 = (same 367-pt d5 factor on coords 0..4) x (explicit 33-pt d3 set on coords 5,6,7); the d5 factor is exactly the decoded WIT_STRIKE2/CRYSTAL367 d5 witness (not the staged Stage12 seed_d5_367) and the d2/d3 factors are not D14-wreath-S_d equivalent to the staged d2/d3 base seeds. The records d6 1109, d7 3686, d8 12143 are not pure coordinate products under any coordinate split (1109 and 12143 are prime; 3686=2*19*97 has no factorizing split). Exhaustive enumeration of all 45 strong products of verified codes at d=6,7,8 (10+14+21 partitions) gives exact zero-conflict pure-product lower bounds with best M=1101 (367x3) at d6, M=3670 (367x10) at d7, M=12111 (367x33) at d8; the verified records exceed these by +8 (+0.727%), +16 (+0.436%), +32 (+0.264%). Rates are finite diagnostics M^(1/d); no asymptotic upper bound is claimed.",
+  "status": "computer-assisted (exact arithmetic)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": ["script.py"],
+  "outputs": ["output.json", "captured_output.txt", "provenance.json"],
+  "files": [
+    "README.md",
+    "submission.json",
+    "witnesses/base/seed_d1_3.txt",
+    "witnesses/base/seed_d2_10.txt",
+    "witnesses/base/seed_d3_33.txt",
+    "witnesses/base/seed_d4_108.txt",
+    "witnesses/base/seed_d5_367.txt",
+    "witnesses/records/",
+    "witnesses/sources/",
+    "witnesses/factors/",
+    "witnesses/products/"
+  ],
+  "falsifier": "Run `CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 python3 -B -W error script.py`: exit 0 requires all zero-conflict checks to pass (all_verification_checks_pass=true). The claim is falsified by (a) any nonzero conflicting_pairs, duplicate, or out-of-range vertex in any witnesses/ file; (b) any coordinate split C of d6 1109, d7 3686, or d8 12143 with |proj_C(S)|*|proj_comp(S)| == M (would show it is a product); (c) any factorizing split of d7 3670 other than coords {0..4}|{5,6} or of d8 12111 other than {0..4}|{5,6,7}, or failure of product reconstruction equality; (d) any of the 45 product files failing exact zero-conflict verification or having verified M != expected_M; (e) failure of equality of the extracted d5 factor with the decoded WIT_STRIKE2/CRYSTAL367 witness.",
+  "closed_bucket_check": {
+    "closest_buckets": [19, 26],
+    "why_not_closed": "Not an upper-bound mechanism or candidate spectral point. This is exact finite lower-bound bookkeeping and coordinate-product structure diagnostics on explicit independent-set witnesses; it proposes no relaxation from Buckets 1-28 and makes no asymptotic claim. Product-of-independent-sets multiplicativity is classical and exact."
+  }
+}

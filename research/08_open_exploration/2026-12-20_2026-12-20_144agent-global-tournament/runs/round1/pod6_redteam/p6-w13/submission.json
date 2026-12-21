@@ -1,0 +1,17 @@
+{
+  "agent": "p6-w13",
+  "pod": "pod6_redteam",
+  "subteam": "redteam",
+  "claim": "High-precision audit of every numeric threshold in checks/verify_candidate.py: sqrt(5), pi, cos(pi/7), vartheta(C7), 1+sec(pi/7) and exact (3/7)^d are certified to >=55 digits, and the shared gate was probed as a black box with explicit boundary witnesses showing the strict Species-2 gate-3 checks classify all binary64 inputs correctly while the 1e-12/1e-9 tolerance-guarded inequalities and the round-down Species-1 baselines admit mathematically invalid floats that pass the gate.",
+  "status": "computer-assisted (exact arithmetic)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": ["script.py"],
+  "outputs": ["output.json"],
+  "files": ["README.md"],
+  "falsifier": "Re-run `CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod6_redteam/p6-w13/script.py`; it asserts every ULP sign and count, every explicit invalid witness's exact violation and shared-gate pass/fail outcome, the high-precision truncation bounds, and the exact identity residual. Any nonzero exit or mismatch with output.json refutes this report.",
+  "closed_bucket_check": {
+    "closest_buckets": [3, 27],
+    "why_not_closed": "Not a mechanism or bound proposal, so no closed bucket is re-proposed; this is an adversarial audit of the frozen verifier's numerical constants. Bucket 3 supplies the vartheta(C7)/1+sec(pi/7) gate thresholds whose binary64 rounding is audited, and Bucket 27 supplies the (3/7)^d local-conditioning decay baseline whose float rounding is audited."
+  }
+}

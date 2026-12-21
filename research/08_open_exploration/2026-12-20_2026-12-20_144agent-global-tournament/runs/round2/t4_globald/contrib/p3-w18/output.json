@@ -1,0 +1,1072 @@
+{
+  "agent": "p3-w18",
+  "assignment": "Round-2 T-4: genuine all-d theorem attempt via entropy + global Fourier/clique constraints",
+  "candidate_id": "T4-ENTROPY-FOURIER",
+  "constants": {
+    "log2": 0.6931471805599453,
+    "log7": 1.9459101490553132,
+    "target_clique_slack_log7_over_2vartheta": 0.053501080915309696,
+    "target_deficit_log7_over_vartheta": 0.746648261475255,
+    "vartheta_C7": 3.317667207394096
+  },
+  "corrected_benchmark": {
+    "d4": "M=108 seed_d4_108.txt",
+    "d5": "M=367 seed_d5_367.txt",
+    "d6": "M=1118 d6_stage25_1118.txt (corrected from round-1 1109)",
+    "d7": "M=3670 d7_seed_3670_chiral.json and M=3686 seed_d7_3686.txt"
+  },
+  "falsifiers_and_gaps": {
+    "false_claim_1_single_coordinate_shearer": {
+      "H_X_nats": 5.905361848054571,
+      "M": 367,
+      "claim": "H(X) <= (1/2) sum_i H(X_i)  (would give M <= 7^{d/2} = 2.64575^d < vartheta^d)",
+      "deficit_nats": 1.0424165008376898,
+      "equivalent_M_bound_7_pow_d_over_2": 129.64181424216494,
+      "falsifier": "M367_d5",
+      "half_sum_H_single_nats": 4.862945347216881
+    },
+    "false_claim_2_pair_mi_beats_local_decay": {
+      "baseline_(3/7)^5": 0.014458261438686257,
+      "claim": "mean_{i<j} I(X_i;X_j) > (3/7)^d for d=5,6,7 (round-1 P3-PAIRMI-KILL)",
+      "deficit_nats": 0.008981825373691974,
+      "falsifier": "M367_d5",
+      "mean_pair_mi_nats": 0.005476436064994284,
+      "reference": "round1 pod3 candidates_lead/P3-PAIRMI-KILL/gate_result.json"
+    },
+    "shearer_pair_slack_is_huge": {
+      "claim": "pair-Shearer bound U_pair=(1/(d-1)) sum H(X_i,X_j) could certify M<rho^d",
+      "observation": "U_pair is far above log M on every record; slack per coordinate S_d ~0.76 nats, same scale as delta and unrelated to the target 0.0535 nats/coord improvement",
+      "per_code": {
+        "M108_d4": {
+          "H_X_nats": 4.68213122712422,
+          "U_pair_nats": 7.676742105825972,
+          "slack_per_coordinate_nats": 0.748652719675438
+        },
+        "M1118_d6": {
+          "H_X_nats": 7.0192966537150445,
+          "U_pair_nats": 11.582049221737847,
+          "slack_per_coordinate_nats": 0.7604587613371337
+        },
+        "M3670_d7": {
+          "H_X_nats": 8.207946941048617,
+          "U_pair_nats": 13.245815027147925,
+          "slack_per_coordinate_nats": 0.7196954408713298
+        },
+        "M367_d5": {
+          "H_X_nats": 5.905361848054571,
+          "U_pair_nats": 9.712199604271277,
+          "slack_per_coordinate_nats": 0.7613675512433412
+        },
+        "M3686_d7": {
+          "H_X_nats": 8.212297138229768,
+          "U_pair_nats": 13.285032450375482,
+          "slack_per_coordinate_nats": 0.7246764731636733
+        }
+      }
+    }
+  },
+  "fourier_identity_lp_table": [
+    {
+      "d": 2,
+      "lp_max_M": 11.006915699018135,
+      "lp_max_rate": 3.3176672073940954,
+      "lp_success": true,
+      "n_patterns": 10,
+      "ratio_to_7over2_power": 0.8985237305320927,
+      "ratio_to_vartheta_power": 0.9999999999999997,
+      "status": 0
+    },
+    {
+      "d": 3,
+      "lp_max_M": 38.800997819981816,
+      "lp_max_rate": 3.3854335833230764,
+      "lp_success": true,
+      "n_patterns": 20,
+      "ratio_to_7over2_power": 0.9049795409908296,
+      "ratio_to_vartheta_power": 1.0625379093500436,
+      "status": 0
+    },
+    {
+      "d": 4,
+      "lp_max_M": 137.02420302249718,
+      "lp_max_rate": 3.4213643136825933,
+      "lp_success": true,
+      "n_patterns": 35,
+      "ratio_to_7over2_power": 0.913114222557249,
+      "ratio_to_vartheta_power": 1.131008852562084,
+      "status": 0
+    },
+    {
+      "d": 5,
+      "lp_max_M": 499.57394180345324,
+      "lp_max_rate": 3.4651333742714634,
+      "lp_success": true,
+      "n_patterns": 56,
+      "ratio_to_7over2_power": 0.9511730908377761,
+      "ratio_to_vartheta_power": 1.2428985359913525,
+      "status": 0
+    },
+    {
+      "d": 6,
+      "lp_max_M": 1827.9312382747723,
+      "lp_max_rate": 3.4967129005065907,
+      "lp_success": true,
+      "n_patterns": 84,
+      "ratio_to_7over2_power": 0.9943781863814009,
+      "ratio_to_vartheta_power": 1.3707647695006946,
+      "status": 0
+    },
+    {
+      "d": 7,
+      "lp_max_M": 6400.172201571362,
+      "lp_max_rate": 3.497370686114839,
+      "lp_success": true,
+      "n_patterns": 120,
+      "ratio_to_7over2_power": 0.9947532087591472,
+      "ratio_to_vartheta_power": 1.446644826471159,
+      "status": 0
+    },
+    {
+      "d": 8,
+      "lp_max_M": 22423.451506511,
+      "lp_max_rate": 3.4981450037038693,
+      "lp_success": true,
+      "n_patterns": 165,
+      "ratio_to_7over2_power": 0.9957678653030375,
+      "ratio_to_vartheta_power": 1.5277064093355748,
+      "status": 0
+    },
+    {
+      "d": 9,
+      "lp_max_M": 78655.92557793556,
+      "lp_max_rate": 3.4992112395613875,
+      "lp_success": true,
+      "n_patterns": 220,
+      "ratio_to_7over2_power": 0.9979735862497497,
+      "ratio_to_vartheta_power": 1.6152362947864465,
+      "status": 0
+    }
+  ],
+  "margins_by_dimension": {
+    "d4": {
+      "baseline_(3/7)^d": 0.033735943356934604,
+      "clique_slack_above_target": true,
+      "clique_slack_beats_gate_baseline": true,
+      "codes": [
+        {
+          "M": 108,
+          "name": "M108_d4"
+        }
+      ],
+      "delta_above_target": true,
+      "delta_beats_gate_baseline": true,
+      "entropy_clique_slack_per_coordinate_m_nats": 0.08223016171431297,
+      "entropy_deficit_per_coordinate_delta_nats": 0.7753773422742583,
+      "target_clique_slack_log7_over_2vartheta_nats": 0.053501080915309696,
+      "target_deficit_log7_over_vartheta_nats": 0.746648261475255
+    },
+    "d5": {
+      "baseline_(3/7)^d": 0.014458261438686257,
+      "clique_slack_above_target": true,
+      "clique_slack_beats_gate_baseline": true,
+      "codes": [
+        {
+          "M": 367,
+          "name": "M367_d5"
+        }
+      ],
+      "delta_above_target": true,
+      "delta_beats_gate_baseline": true,
+      "entropy_clique_slack_per_coordinate_m_nats": 0.07169059888445373,
+      "entropy_deficit_per_coordinate_delta_nats": 0.764837779444399,
+      "target_clique_slack_log7_over_2vartheta_nats": 0.053501080915309696,
+      "target_deficit_log7_over_vartheta_nats": 0.746648261475255
+    },
+    "d6": {
+      "baseline_(3/7)^d": 0.0061963977594369675,
+      "clique_slack_above_target": true,
+      "clique_slack_beats_gate_baseline": true,
+      "codes": [
+        {
+          "M": 1118,
+          "name": "M1118_d6"
+        }
+      ],
+      "delta_above_target": true,
+      "delta_beats_gate_baseline": true,
+      "entropy_clique_slack_per_coordinate_m_nats": 0.08288019287619386,
+      "entropy_deficit_per_coordinate_delta_nats": 0.7760273734361391,
+      "target_clique_slack_log7_over_2vartheta_nats": 0.053501080915309696,
+      "target_deficit_log7_over_vartheta_nats": 0.746648261475255
+    },
+    "d7": {
+      "baseline_(3/7)^d": 0.0026555990397587,
+      "clique_slack_above_target": true,
+      "clique_slack_beats_gate_baseline": true,
+      "codes": [
+        {
+          "M": 3670,
+          "name": "M3670_d7"
+        },
+        {
+          "M": 3686,
+          "name": "M3686_d7"
+        }
+      ],
+      "delta_above_target": true,
+      "delta_beats_gate_baseline": true,
+      "entropy_clique_slack_per_coordinate_m_nats": 0.07957766303397251,
+      "entropy_deficit_per_coordinate_delta_nats": 0.7727248435939178,
+      "target_clique_slack_log7_over_2vartheta_nats": 0.053501080915309696,
+      "target_deficit_log7_over_vartheta_nats": 0.746648261475255
+    }
+  },
+  "per_code": [
+    {
+      "M": 108,
+      "all_d_quantities": {
+        "beats_vartheta_rate": true,
+        "entropy_clique_slack_per_coordinate_m_nats": 0.08223016171431297,
+        "entropy_deficit_per_coordinate_delta_nats": 0.7753773422742583,
+        "target_clique_slack_log7_over_2vartheta_nats": 0.053501080915309696,
+        "target_deficit_log7_over_vartheta_nats": 0.746648261475255,
+        "target_gap_beyond_vartheta_nats": 0.02872908079900327
+      },
+      "d": 4,
+      "entropy": {
+        "H_X_nats": 4.68213122712422,
+        "H_single_nats": [
+          1.945397238849756,
+          1.9453972388497562,
+          1.9430035927164293,
+          1.9453972388497562
+        ],
+        "max_pairwise_mutual_information_nats": 0.12272562157190414,
+        "mean_pairwise_mutual_information_nats": 0.05122660171986304,
+        "pair_entropy_matrix_nats": [
+          [
+            null,
+            3.7961922180128407,
+            3.8441392300881385,
+            3.8715099596475238
+          ],
+          [
+            3.7961922180128407,
+            null,
+            3.8763548498675657,
+            3.8763548498675657
+          ],
+          [
+            3.8441392300881385,
+            3.8763548498675657,
+            null,
+            3.7656752099942814
+          ],
+          [
+            3.8715099596475238,
+            3.8763548498675657,
+            3.7656752099942814,
+            null
+          ]
+        ],
+        "pair_mi_matrix_nats": [
+          [
+            null,
+            0.0946022596866718,
+            0.04426160147804703,
+            0.01928451805198872
+          ],
+          [
+            0.0946022596866718,
+            null,
+            0.012045981698619812,
+            0.014439627831946744
+          ],
+          [
+            0.04426160147804703,
+            0.012045981698619812,
+            null,
+            0.12272562157190414
+          ],
+          [
+            0.01928451805198872,
+            0.014439627831946744,
+            0.12272562157190414,
+            null
+          ]
+        ],
+        "pair_shearer_identity_residual_nats": 0.0,
+        "pair_shearer_slack_nats": 2.994610878701752,
+        "pair_shearer_slack_per_coordinate_nats": 0.748652719675438,
+        "pair_shearer_upper_bound_nats": 7.676742105825972,
+        "sum_H_single_nats": 7.779195309265698,
+        "sum_pair_entropies_nats": 23.030226317477915,
+        "total_correlation_nats": 3.097064082141478
+      },
+      "fourier": {
+        "N_even_plus": 133492.34269435902,
+        "N_odd": 818968.342694359,
+        "b_shell_mass_fraction_nonprincipal": [
+          0.06928633812335198,
+          0.6342400396538367,
+          0.2413355031305234,
+          0.05219987975477251,
+          0.0029382393375153634
+        ],
+        "b_shell_mass_fraction_total": [
+          0.11115100929481306,
+          0.6057111249172209,
+          0.2304799286456852,
+          0.04985186350591144,
+          0.0028060736363693163
+        ],
+        "clique_parseval_sum_mW_over_7d_2d_M": 1.0000000000000004,
+        "identity_rhs_3dM2_minus_7dM": 685476.0,
+        "max_nonprincipal_abs_xhat_over_M": 0.6846130347527161,
+        "parseval_lhs_over_7dM": 1.0,
+        "principal_mass_fraction": 0.044981257809246146,
+        "signed_window_odd_minus_even": 685476.0,
+        "signed_window_relative_residual": 0.0,
+        "theoretical_principal_mass_fraction_over_7dM": 0.044981257809246146,
+        "window_identity_sum_mK_over_7dM": 1.0,
+        "window_imbalance_ratio_(3/7)^d_M": 3.6434818825489375
+      },
+      "independence_audit": {
+        "adjacent_pairs": 0,
+        "independent": true
+      },
+      "name": "M108_d4",
+      "rate_M_root": 3.2237097954706257,
+      "source_path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/02_discovery_stages/stage12/plan_a1_cont_md/seeds/seed_d4_108.txt",
+      "source_sha256": "fe438f33338f2401d4647edf6a8596988621ba101363ea1637e6561bb693ee20"
+    },
+    {
+      "M": 367,
+      "all_d_quantities": {
+        "beats_vartheta_rate": true,
+        "entropy_clique_slack_per_coordinate_m_nats": 0.07169059888445373,
+        "entropy_deficit_per_coordinate_delta_nats": 0.764837779444399,
+        "target_clique_slack_log7_over_2vartheta_nats": 0.053501080915309696,
+        "target_deficit_log7_over_vartheta_nats": 0.746648261475255,
+        "target_gap_beyond_vartheta_nats": 0.01818951796914403
+      },
+      "d": 5,
+      "entropy": {
+        "H_X_nats": 5.905361848054571,
+        "H_single_nats": [
+          1.9456045760727882,
+          1.9450308385141368,
+          1.944616896533335,
+          1.945296017075396,
+          1.9453423662381057
+        ],
+        "max_pairwise_mutual_information_nats": 0.009709261672739,
+        "mean_pairwise_mutual_information_nats": 0.005476436064994284,
+        "pair_entropy_matrix_nats": [
+          [
+            null,
+            3.8863234878419863,
+            3.8876894559350204,
+            3.8861596216518444,
+            3.8855914043690487
+          ],
+          [
+            3.8863234878419863,
+            null,
+            3.882635514042472,
+            3.8806175939167935,
+            3.888812130857639
+          ],
+          [
+            3.8876894559350204,
+            3.882635514042472,
+            null,
+            3.883911066631286,
+            3.882881804989421
+          ],
+          [
+            3.8861596216518444,
+            3.8806175939167935,
+            3.883911066631286,
+            null,
+            3.8841763368495923
+          ],
+          [
+            3.8855914043690487,
+            3.888812130857639,
+            3.882881804989421,
+            3.8841763368495923,
+            null
+          ]
+        ],
+        "pair_mi_matrix_nats": [
+          [
+            null,
+            0.004311926744938965,
+            0.0025320166711031433,
+            0.004740971496339785,
+            0.005355537941845068
+          ],
+          [
+            0.004311926744938965,
+            null,
+            0.0070122210049996525,
+            0.009709261672739,
+            0.0015610738946034708
+          ],
+          [
+            0.0025320166711031433,
+            0.0070122210049996525,
+            null,
+            0.006001846977444547,
+            0.007077457782019625
+          ],
+          [
+            0.004740971496339785,
+            0.009709261672739,
+            0.006001846977444547,
+            null,
+            0.0064620464639095765
+          ],
+          [
+            0.005355537941845068,
+            0.0015610738946034708,
+            0.007077457782019625,
+            0.0064620464639095765,
+            null
+          ]
+        ],
+        "pair_shearer_identity_residual_nats": 1.1102230246251565e-16,
+        "pair_shearer_slack_nats": 3.806837756216706,
+        "pair_shearer_slack_per_coordinate_nats": 0.7613675512433412,
+        "pair_shearer_upper_bound_nats": 9.712199604271277,
+        "sum_H_single_nats": 9.725890694433762,
+        "sum_pair_entropies_nats": 38.848798417085106,
+        "total_correlation_nats": 3.820528846379191
+      },
+      "fourier": {
+        "N_even_plus": 4613957.8159150295,
+        "N_odd": 31175215.815915026,
+        "b_shell_mass_fraction_nonprincipal": [
+          0.05992911788323716,
+          0.5356495831951494,
+          0.3011612160315623,
+          0.07924627498463323,
+          0.014475903062772046,
+          0.009537904842645892
+        ],
+        "b_shell_mass_fraction_total": [
+          0.08045663699651448,
+          0.5239530640642742,
+          0.2945850176449625,
+          0.07751584225307136,
+          0.01415980522115621,
+          0.009329633820021329
+        ],
+        "clique_parseval_sum_mW_over_7d_2d_M": 1.0,
+        "identity_rhs_3dM2_minus_7dM": 26561258.0,
+        "max_nonprincipal_abs_xhat_over_M": 0.6740633834483571,
+        "parseval_lhs_over_7dM": 1.0,
+        "principal_mass_fraction": 0.021836139703694888,
+        "signed_window_odd_minus_even": 26561257.999999996,
+        "signed_window_relative_residual": -6.039539932290951e-16,
+        "theoretical_principal_mass_fraction_over_7dM": 0.021836139703694888,
+        "window_identity_sum_mK_over_7dM": 1.0000000000000007,
+        "window_imbalance_ratio_(3/7)^d_M": 5.306181947997857
+      },
+      "independence_audit": {
+        "adjacent_pairs": 0,
+        "independent": true
+      },
+      "name": "M367_d5",
+      "rate_M_root": 3.257865966783516,
+      "source_path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/02_discovery_stages/stage12/plan_a1_cont_md/seeds/seed_d5_367.txt",
+      "source_sha256": "d10f43a2b03eb020099dce3502ce8f9b07d4d8d9adaf416816be1d311a1837d0"
+    },
+    {
+      "M": 1118,
+      "all_d_quantities": {
+        "beats_vartheta_rate": true,
+        "entropy_clique_slack_per_coordinate_m_nats": 0.08288019287619386,
+        "entropy_deficit_per_coordinate_delta_nats": 0.7760273734361391,
+        "target_clique_slack_log7_over_2vartheta_nats": 0.053501080915309696,
+        "target_deficit_log7_over_vartheta_nats": 0.746648261475255,
+        "target_gap_beyond_vartheta_nats": 0.029379111960884163
+      },
+      "d": 6,
+      "entropy": {
+        "H_X_nats": 7.0192966537150445,
+        "H_single_nats": [
+          1.9164285060429478,
+          1.9455761589936167,
+          1.945810964684017,
+          1.94553601499483,
+          1.9456267013900794,
+          1.9457329303595445
+        ],
+        "max_pairwise_mutual_information_nats": 0.2299920090717218,
+        "mean_pairwise_mutual_information_nats": 0.020887351575729428,
+        "pair_entropy_matrix_nats": [
+          [
+            null,
+            3.847231931318658,
+            3.840124627196411,
+            3.84861097388301,
+            3.632063198361305,
+            3.854469735629121
+          ],
+          [
+            3.847231931318658,
+            null,
+            3.8876031920909226,
+            3.89026574968159,
+            3.8898044838760164,
+            3.887280873384313
+          ],
+          [
+            3.840124627196411,
+            3.8876031920909226,
+            null,
+            3.8843791700487507,
+            3.8906096539359636,
+            3.889898661179367
+          ],
+          [
+            3.84861097388301,
+            3.89026574968159,
+            3.8843791700487507,
+            null,
+            3.889617071275114,
+            3.887638231309996
+          ],
+          [
+            3.632063198361305,
+            3.8898044838760164,
+            3.8906096539359636,
+            3.889617071275114,
+            null,
+            3.8906485555186947
+          ],
+          [
+            3.854469735629121,
+            3.887280873384313,
+            3.889898661179367,
+            3.887638231309996,
+            3.8906485555186947,
+            null
+          ]
+        ],
+        "pair_mi_matrix_nats": [
+          [
+            null,
+            0.014772733717906217,
+            0.022114843530553596,
+            0.013353547154767664,
+            0.2299920090717218,
+            0.007691700773371224
+          ],
+          [
+            0.014772733717906217,
+            null,
+            0.0037839315867107537,
+            0.0008464243068564414,
+            0.0013983765076797106,
+            0.004028215968848059
+          ],
+          [
+            0.022114843530553596,
+            0.0037839315867107537,
+            null,
+            0.006967809630096244,
+            0.00082801213813255,
+            0.001645233864194573
+          ],
+          [
+            0.013353547154767664,
+            0.0008464243068564414,
+            0.006967809630096244,
+            null,
+            0.0015456451097950463,
+            0.0036307140443785357
+          ],
+          [
+            0.2299920090717218,
+            0.0013983765076797106,
+            0.00082801213813255,
+            0.0015456451097950463,
+            null,
+            0.0007110762309290308
+          ],
+          [
+            0.007691700773371224,
+            0.004028215968848059,
+            0.001645233864194573,
+            0.0036307140443785357,
+            0.0007110762309290308,
+            null
+          ]
+        ],
+        "pair_shearer_identity_residual_nats": 1.1102230246251565e-16,
+        "pair_shearer_slack_nats": 4.562752568022803,
+        "pair_shearer_slack_per_coordinate_nats": 0.7604587613371337,
+        "pair_shearer_upper_bound_nats": 11.582049221737847,
+        "sum_H_single_nats": 11.644711276465035,
+        "sum_pair_entropies_nats": 57.910246108689236,
+        "total_correlation_nats": 4.62541462274999
+      },
+      "fourier": {
+        "N_even_plus": 301532230.3651875,
+        "N_odd": 1081195244.3651876,
+        "b_shell_mass_fraction_nonprincipal": [
+          0.04589552849434349,
+          0.37206794310602725,
+          0.3465490686344846,
+          0.1710031687062834,
+          0.0507754641075556,
+          0.012973158977235765,
+          0.0007356679740699785
+        ],
+        "b_shell_mass_fraction_total": [
+          0.054962233686426075,
+          0.3685322397817955,
+          0.34325586717307516,
+          0.1693781524068365,
+          0.05029295283357752,
+          0.012849877081626371,
+          0.0007286770366628587
+        ],
+        "clique_parseval_sum_mW_over_7d_2d_M": 1.0000000000000002,
+        "identity_rhs_3dM2_minus_7dM": 779663014.0,
+        "max_nonprincipal_abs_xhat_over_M": 0.6438110947933214,
+        "parseval_lhs_over_7dM": 0.9999999999999999,
+        "principal_mass_fraction": 0.00950284320308715,
+        "signed_window_odd_minus_even": 779663014.0000001,
+        "signed_window_relative_residual": 9.06316853626692e-16,
+        "theoretical_principal_mass_fraction_over_7dM": 0.00950284320308715,
+        "window_identity_sum_mK_over_7dM": 0.9999999999999994,
+        "window_imbalance_ratio_(3/7)^d_M": 6.92757269505053
+      },
+      "independence_audit": {
+        "adjacent_pairs": 0,
+        "independent": true
+      },
+      "name": "M1118_d6",
+      "rate_M_root": 3.2216149645731527,
+      "source_path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod4_witness/data/d6_stage25_1118.txt",
+      "source_sha256": "44dc88356a469f9d3829aad93734e65957ea197ee9f90c79b7a80dadb5d8726a"
+    },
+    {
+      "M": 3670,
+      "all_d_quantities": {
+        "beats_vartheta_rate": true,
+        "entropy_clique_slack_per_coordinate_m_nats": 0.08019911977413707,
+        "entropy_deficit_per_coordinate_delta_nats": 0.7733463003340824,
+        "target_clique_slack_log7_over_2vartheta_nats": 0.053501080915309696,
+        "target_deficit_log7_over_vartheta_nats": 0.746648261475255,
+        "target_gap_beyond_vartheta_nats": 0.026698038858827378
+      },
+      "d": 7,
+      "entropy": {
+        "H_X_nats": 8.207946941048617,
+        "H_single_nats": [
+          1.8866967846580784,
+          1.8866967846580784,
+          1.945658006862326,
+          1.945346479138357,
+          1.944672735047896,
+          1.9449812940452884,
+          1.9450842693036745
+        ],
+        "max_pairwise_mutual_information_nats": 1.4708084763221114,
+        "mean_pairwise_mutual_information_nats": 0.07237752187593556,
+        "pair_entropy_matrix_nats": [
+          [
+            null,
+            2.3025850929940455,
+            3.832354791520404,
+            3.8320432637964355,
+            3.831369519705974,
+            3.8316780787033666,
+            3.831781053961752
+          ],
+          [
+            2.3025850929940455,
+            null,
+            3.832354791520404,
+            3.8320432637964355,
+            3.8313695197059743,
+            3.831678078703367,
+            3.8317810539617527
+          ],
+          [
+            3.832354791520404,
+            3.832354791520404,
+            null,
+            3.8871046707413464,
+            3.884922179965507,
+            3.887282296574463,
+            3.8866649798652455
+          ],
+          [
+            3.8320432637964355,
+            3.8320432637964355,
+            3.8871046707413464,
+            null,
+            3.8823596893565124,
+            3.885834697539463,
+            3.888030947958279
+          ],
+          [
+            3.831369519705974,
+            3.8313695197059743,
+            3.884922179965507,
+            3.8823596893565124,
+            null,
+            3.8835695746080283,
+            3.8828818049894203
+          ],
+          [
+            3.8316780787033666,
+            3.831678078703367,
+            3.887282296574463,
+            3.885834697539463,
+            3.8835695746080283,
+            null,
+            3.885200812919367
+          ],
+          [
+            3.831781053961752,
+            3.8317810539617527,
+            3.8866649798652455,
+            3.888030947958279,
+            3.8828818049894203,
+            3.885200812919367,
+            null
+          ]
+        ],
+        "pair_mi_matrix_nats": [
+          [
+            null,
+            1.4708084763221114,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.4708084763221114,
+            null,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            null,
+            0.003899815259336581,
+            0.00540856194471484,
+            0.0033570043331514476,
+            0.004077296300755151
+          ],
+          [
+            0.0,
+            0.0,
+            0.003899815259336581,
+            null,
+            0.00765952482974086,
+            0.00449307564418211,
+            0.0023998004837522124
+          ],
+          [
+            0.0,
+            0.0,
+            0.00540856194471484,
+            0.00765952482974086,
+            null,
+            0.006084454485156154,
+            0.006875199362150308
+          ],
+          [
+            0.0,
+            0.0,
+            0.0033570043331514476,
+            0.00449307564418211,
+            0.006084454485156154,
+            null,
+            0.004864750429595777
+          ],
+          [
+            0.0,
+            0.0,
+            0.004077296300755151,
+            0.0023998004837522124,
+            0.006875199362150308,
+            0.004864750429595777,
+            null
+          ]
+        ],
+        "pair_shearer_identity_residual_nats": 1.1102230246251565e-16,
+        "pair_shearer_slack_nats": 5.037868086099309,
+        "pair_shearer_slack_per_coordinate_nats": 0.7196954408713298,
+        "pair_shearer_upper_bound_nats": 13.245815027147925,
+        "sum_H_single_nats": 13.499136353713698,
+        "sum_pair_entropies_nats": 79.47489016288755,
+        "total_correlation_nats": 5.291189412665082
+      },
+      "fourier": {
+        "N_even_plus": 21088676852.852352,
+        "N_odd": 47522758342.85235,
+        "b_shell_mass_fraction_nonprincipal": [
+          0.01750910457513196,
+          0.20049387742674124,
+          0.4572307534646774,
+          0.23961057852025902,
+          0.06372367986159398,
+          0.013972215338582195,
+          0.007364966680089952,
+          9.482413292414244e-05
+        ],
+        "b_shell_mass_fraction_total": [
+          0.021887432830255578,
+          0.1996004055252666,
+          0.45519317089131406,
+          0.23854278871065668,
+          0.06343970451957534,
+          0.013909950186316198,
+          0.007332145773694135,
+          9.440156292132339e-05
+        ],
+        "clique_parseval_sum_mW_over_7d_2d_M": 1.0000000000000004,
+        "identity_rhs_3dM2_minus_7dM": 26434081490.0,
+        "max_nonprincipal_abs_xhat_over_M": 0.7405813207414514,
+        "parseval_lhs_over_7dM": 1.0,
+        "principal_mass_fraction": 0.0044563550415703855,
+        "signed_window_odd_minus_even": 26434081489.999996,
+        "signed_window_relative_residual": -1.2621405899318232e-15,
+        "theoretical_principal_mass_fraction_over_7dM": 0.0044563550415703855,
+        "window_identity_sum_mK_over_7dM": 0.9999999999999981,
+        "window_imbalance_ratio_(3/7)^d_M": 9.74604847591443
+      },
+      "independence_audit": {
+        "adjacent_pairs": 0,
+        "independent": true
+      },
+      "name": "M3670_d7",
+      "rate_M_root": 3.2302639388852024,
+      "source_path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/04_specialized_attacks/stage25_theta_c7/primal/d7_seed_3670_chiral.json",
+      "source_sha256": "6c167dea3c1d0bfebbe01b0074cb7c25dfac0f5344702f63474f36fe9559d806"
+    },
+    {
+      "M": 3686,
+      "all_d_quantities": {
+        "beats_vartheta_rate": true,
+        "entropy_clique_slack_per_coordinate_m_nats": 0.07957766303397251,
+        "entropy_deficit_per_coordinate_delta_nats": 0.7727248435939178,
+        "target_clique_slack_log7_over_2vartheta_nats": 0.053501080915309696,
+        "target_deficit_log7_over_vartheta_nats": 0.746648261475255,
+        "target_gap_beyond_vartheta_nats": 0.026076582118662817
+      },
+      "d": 7,
+      "entropy": {
+        "H_X_nats": 8.212297138229768,
+        "H_single_nats": [
+          1.9454306137827495,
+          1.9454522421471738,
+          1.94538841932982,
+          1.9454665540351654,
+          1.9453536016565751,
+          1.8934746997339582,
+          1.8948974276566302
+        ],
+        "max_pairwise_mutual_information_nats": 1.3495523195279664,
+        "mean_pairwise_mutual_information_nats": 0.06583745941902587,
+        "pair_entropy_matrix_nats": [
+          [
+            null,
+            3.889129145925288,
+            3.8866212760972343,
+            3.8866874647715246,
+            3.888649910526751,
+            3.838734918336648,
+            3.840098498205285
+          ],
+          [
+            3.889129145925288,
+            null,
+            3.8887137492449413,
+            3.8868665474968886,
+            3.8868499519852877,
+            3.838530335086903,
+            3.8398150269431204
+          ],
+          [
+            3.8866212760972343,
+            3.8887137492449413,
+            null,
+            3.888962036600068,
+            3.8869181403730426,
+            3.8386386918557687,
+            3.840024400340565
+          ],
+          [
+            3.8866874647715246,
+            3.8868665474968886,
+            3.888962036600068,
+            null,
+            3.8889759436210007,
+            3.838667422887997,
+            3.8399977901710862
+          ],
+          [
+            3.888649910526751,
+            3.8868499519852877,
+            3.8869181403730426,
+            3.8889759436210007,
+            null,
+            3.838563763407891,
+            3.8399298805129782
+          ],
+          [
+            3.838734918336648,
+            3.838530335086903,
+            3.8386386918557687,
+            3.838667422887997,
+            3.838563763407891,
+            null,
+            2.438819807862622
+          ],
+          [
+            3.840098498205285,
+            3.8398150269431204,
+            3.840024400340565,
+            3.8399977901710862,
+            3.8399298805129782,
+            2.438819807862622,
+            null
+          ]
+        ],
+        "pair_mi_matrix_nats": [
+          [
+            null,
+            0.0017537100046354226,
+            0.004197757015335313,
+            0.004209703046390345,
+            0.0021343049125737146,
+            0.00017039518005956822,
+            0.0002295432340946313
+          ],
+          [
+            0.0017537100046354226,
+            null,
+            0.0021269122320526357,
+            0.004052248685450621,
+            0.003955891818461232,
+            0.0003966067942289264,
+            0.0005346428606838316
+          ],
+          [
+            0.004197757015335313,
+            0.0021269122320526357,
+            null,
+            0.001892936764917419,
+            0.0038238806133525927,
+            0.00022442720800963656,
+            0.0002614466458856768
+          ],
+          [
+            0.004209703046390345,
+            0.004052248685450621,
+            0.001892936764917419,
+            null,
+            0.0018442120707398146,
+            0.00027383088112653553,
+            0.00036619152070915817
+          ],
+          [
+            0.0021343049125737146,
+            0.003955891818461232,
+            0.0038238806133525927,
+            0.0018442120707398146,
+            null,
+            0.0002645379826424765,
+            0.00032114880022726666
+          ],
+          [
+            0.00017039518005956822,
+            0.0003966067942289264,
+            0.00022442720800963656,
+            0.00027383088112653553,
+            0.0002645379826424765,
+            null,
+            1.3495523195279664
+          ],
+          [
+            0.0002295432340946313,
+            0.0005346428606838316,
+            0.0002614466458856768,
+            0.00036619152070915817,
+            0.00032114880022726666,
+            1.3495523195279664,
+            null
+          ]
+        ],
+        "pair_shearer_identity_residual_nats": 1.1102230246251565e-16,
+        "pair_shearer_slack_nats": 5.0727353121457135,
+        "pair_shearer_slack_per_coordinate_nats": 0.7246764731636733,
+        "pair_shearer_upper_bound_nats": 13.285032450375482,
+        "sum_H_single_nats": 13.515463558342072,
+        "sum_pair_entropies_nats": 79.71019470225289,
+        "total_correlation_nats": 5.303166420112303
+      },
+      "fourier": {
+        "N_even_plus": 18529464454.669178,
+        "N_odd": 45207770408.66918,
+        "b_shell_mass_fraction_nonprincipal": [
+          0.02046061213721682,
+          0.2418648521821767,
+          0.4251172648189728,
+          0.226704961814466,
+          0.06321941610992261,
+          0.015296063443434895,
+          0.006844118873667483,
+          0.0004927106201426702
+        ],
+        "b_shell_mass_fraction_total": [
+          0.024844818163692935,
+          0.240782317517753,
+          0.42321453206777127,
+          0.2256902795340652,
+          0.06293645970354046,
+          0.015227601578234776,
+          0.0068134860807612975,
+          0.0004905053541810315
+        ],
+        "clique_parseval_sum_mW_over_7d_2d_M": 1.0000000000000004,
+        "identity_rhs_3dM2_minus_7dM": 26678305954.0,
+        "max_nonprincipal_abs_xhat_over_M": 0.6924822313683227,
+        "parseval_lhs_over_7dM": 1.0,
+        "principal_mass_fraction": 0.004475783292432818,
+        "signed_window_odd_minus_even": 26678305954.000004,
+        "signed_window_relative_residual": 1.2566619547069427e-15,
+        "theoretical_principal_mass_fraction_over_7dM": 0.004475783292432818,
+        "window_identity_sum_mK_over_7dM": 1.0000000000000007,
+        "window_imbalance_ratio_(3/7)^d_M": 9.788538060550568
+      },
+      "independence_audit": {
+        "adjacent_pairs": 0,
+        "independent": true
+      },
+      "name": "M3686_d7",
+      "rate_M_root": 3.2322720320894334,
+      "source_path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/02_discovery_stages/stage12/plan_a1_cont_md/seeds/seed_d7_3686.txt",
+      "source_sha256": "a03c223141d149a98af5b91ca3cd2061d6bf6688b0fcc9c0dfd68a8175f80c9a"
+    }
+  ],
+  "pod": "pod3_globald",
+  "status": "numerical only / proof attempt failed at identified gap (no all-d theorem proved; finite-level numerical evaluation of genuine all-d quantities)",
+  "workstream": "t4_globald"
+}

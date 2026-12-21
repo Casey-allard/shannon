@@ -1,0 +1,832 @@
+{
+  "worker": "p5-w03",
+  "modules": [
+    {
+      "module": "ShannonC7.StructuralBounds",
+      "path": "ShannonC7/StructuralBounds.lean",
+      "lines": 3822,
+      "declaration_counts": {
+        "theorem": 78,
+        "private_lemma": 36,
+        "def": 13,
+        "noncomputable_def": 12,
+        "private_def": 25,
+        "private_noncomputable_def": 2,
+        "structure": 4,
+        "instance": 3,
+        "total": 173
+      },
+      "key_definitions": [
+        {
+          "name": "ShannonC7.FracCliqueCover",
+          "kind": "structure",
+          "signature": "FracCliqueCover {V : Type*} [Fintype V] (G : SimpleGraph V) where weight : Finset V → ℝ; nonneg : ∀ C, 0 ≤ weight C; clique_of_pos : ∀ C, 0 < weight C → G.IsClique (C : Set V); cover : ∀ v : V, 1 ≤ ∑ C : Finset V, if v ∈ C then weight C else 0",
+          "summary": "A fractional clique cover: nonnegative weights on cliques such that every vertex is covered with total weight at least 1."
+        },
+        {
+          "name": "ShannonC7.FracCliqueCover.total",
+          "kind": "def",
+          "signature": "FracCliqueCover.total (c : FracCliqueCover G) : ℝ := ∑ C : Finset V, c.weight C",
+          "summary": "Total weight of a fractional clique cover."
+        },
+        {
+          "name": "ShannonC7.fracCliqueCoverNum",
+          "kind": "noncomputable def",
+          "signature": "fracCliqueCoverNum (G : SimpleGraph V) : ℝ := sInf {x : ℝ | ∃ c : FracCliqueCover G, c.total = x}",
+          "summary": "Fractional clique cover number χ̄_f(G) = infimum of total cover weights."
+        },
+        {
+          "name": "ShannonC7.FracCliqueCover.ofFamily",
+          "kind": "noncomputable def",
+          "signature": "FracCliqueCover.ofFamily (G) (C : ι → Finset V) (w : ι → ℝ) (hw_nonneg) (hC_clique) (hcover) : FracCliqueCover G",
+          "summary": "Builds a fractional clique cover from an indexed family of cliques and nonnegative weights."
+        },
+        {
+          "name": "ShannonC7.FracCliqueCover.prod",
+          "kind": "noncomputable def",
+          "signature": "FracCliqueCover.prod (c₁ : FracCliqueCover G) (c₂ : FracCliqueCover H) : FracCliqueCover (G ⊠ H)",
+          "summary": "Product of fractional clique covers on the strong product of graphs."
+        },
+        {
+          "name": "ShannonC7.FracCliqueCover.pow",
+          "kind": "noncomputable def",
+          "signature": "FracCliqueCover.pow (c : FracCliqueCover G) : (d : ℕ) → FracCliqueCover (strongPow G d)",
+          "summary": "Iterated product power of a fractional clique cover (unit at d = 0)."
+        },
+        {
+          "name": "ShannonC7.FracIndepSet",
+          "kind": "structure",
+          "signature": "FracIndepSet {V : Type*} [Fintype V] (G : SimpleGraph V) where weight : V → ℝ; nonneg : ∀ v, 0 ≤ weight v; clique_le_one : ∀ C : Finset V, G.IsClique (C : Set V) → ∑ v ∈ C, weight v ≤ 1",
+          "summary": "A fractional independent set: nonnegative vertex weights summing to at most 1 on every clique."
+        },
+        {
+          "name": "ShannonC7.fracIndepNum",
+          "kind": "noncomputable def",
+          "signature": "fracIndepNum (G : SimpleGraph V) : ℝ := sSup {x : ℝ | ∃ y : FracIndepSet G, y.total = x}",
+          "summary": "Fractional independence number α_f(G)."
+        },
+        {
+          "name": "ShannonC7.IsVertexTransitive",
+          "kind": "def",
+          "signature": "IsVertexTransitive (G : SimpleGraph V) : Prop := ∀ u v : V, ∃ e : G ≃g G, e u = v",
+          "summary": "Graph automorphism group acts transitively on vertices."
+        },
+        {
+          "name": "ShannonC7.lovaszThetaOddCycle",
+          "kind": "noncomputable def",
+          "signature": "lovaszThetaOddCycle (k : ℕ) : ℝ := ((2*k+1 : ℝ) * Real.cos (Real.pi / (2*k+1 : ℝ))) / (1 + Real.cos (Real.pi / (2*k+1 : ℝ)))",
+          "summary": "Lovász theta of the odd cycle C_{2k+1}."
+        },
+        {
+          "name": "ShannonC7.lovaszThetaOddCycleCompl",
+          "kind": "noncomputable def",
+          "signature": "lovaszThetaOddCycleCompl (k : ℕ) : ℝ := 1 + (Real.cos (Real.pi / (2*k+1 : ℝ)))⁻¹",
+          "summary": "Lovász theta of the odd-cycle complement C_{2k+1}ᶜ."
+        },
+        {
+          "name": "ShannonC7.lovaszThetaC7Compl",
+          "kind": "noncomputable def",
+          "signature": "lovaszThetaC7Compl : ℝ := 1 + (Real.cos (Real.pi / 7))⁻¹",
+          "summary": "ϑ(C₇ᶜ) = 1 + sec(π/7)."
+        },
+        {
+          "name": "ShannonC7.torusBox",
+          "kind": "def",
+          "signature": "torusBox (n d : ℕ) [NeZero n] (u : Fin d → ZMod n) : Finset (Fin d → ZMod n) := Fintype.piFinset fun i => {u i, u i + 1}",
+          "summary": "The 2^d torus box anchored at u (a unit cube in (ZMod n)^d)."
+        },
+        {
+          "name": "ShannonC7.cyclicDist",
+          "kind": "def",
+          "signature": "cyclicDist (n : ℕ) (a b : ZMod n) : ℕ := min (a - b).val (b - a).val",
+          "summary": "Cyclic L1 distance on ZMod n."
+        },
+        {
+          "name": "ShannonC7.lexIndepBlowup",
+          "kind": "def",
+          "signature": "lexIndepBlowup (G : SimpleGraph V) (k : ℕ) : SimpleGraph (V × Fin k) where Adj x y := G.Adj x.1 y.1",
+          "summary": "Lexicographic independent-set blowup G[E_k]: replace each vertex by an independent k-set and keep edges of G between copies."
+        },
+        {
+          "name": "ShannonC7.HasCliqueCover",
+          "kind": "def",
+          "signature": "HasCliqueCover (G : SimpleGraph V) (m : ℕ) : Prop := ∃ C : Fin m → Finset V, (∀ j, G.IsClique (C j : Set V)) ∧ ∀ v : V, ∃ j, v ∈ C j",
+          "summary": "G admits a cover by m cliques (Rosenfeld equivalence)."
+        },
+        {
+          "name": "ShannonC7.lovaszTheta",
+          "kind": "noncomputable def",
+          "signature": "lovaszTheta (G : SimpleGraph V) : ℝ := sSup {t : ℝ | ∃ X : Matrix V V ℝ, X.PosSemidef ∧ X.trace = 1 ∧ (∀ i j, G.Adj i j → X i j = 0) ∧ t = ∑ i, ∑ j, X i j}",
+          "summary": "Primal SDP definition of the Lovász theta number ϑ(G)."
+        },
+        {
+          "name": "ShannonC7.schrijverTheta",
+          "kind": "noncomputable def",
+          "signature": "schrijverTheta (G : SimpleGraph V) : ℝ := sSup {t : ℝ | ∃ X : Matrix V V ℝ, X.PosSemidef ∧ X.trace = 1 ∧ (∀ i j, G.Adj i j → X i j = 0) ∧ (∀ i j, 0 ≤ X i j) ∧ t = ∑ i, ∑ j, X i j}",
+          "summary": "Primal SDP definition of Schrijver's theta number ϑ'(G) (entrywise nonnegative primal X)."
+        },
+        {
+          "name": "ShannonC7.SchrijverCert",
+          "kind": "structure",
+          "signature": "SchrijverCert {V : Type*} [Fintype V] (G : SimpleGraph V) (β : ℝ) where W : Matrix V V ℝ; hβ : 0 < β; symm : W.IsSymm; diag_le_one : ∀ i, W i i ≤ 1; nonadj_nonpos : ∀ i j, i ≠ j → ¬ G.Adj i j → W i j ≤ 0; psd : (W - β • Matrix.of (fun _ _ => (1 : ℝ))).PosSemidef",
+          "summary": "Dual semidefinite certificate for ϑ'(G) ≤ β⁻¹."
+        },
+        {
+          "name": "ShannonC7.hammingWeight5",
+          "kind": "def",
+          "signature": "hammingWeight5 (n : ℕ) : ℕ := ∑_{i<5} (n.testBit i).toNat",
+          "summary": "Hamming weight of the lowest 5 bits."
+        },
+        {
+          "name": "ShannonC7.gilbert32",
+          "kind": "def",
+          "signature": "gilbert32 : SimpleGraph (Fin 32) where Adj u v := u ≠ v ∧ let d := hammingWeight5 (u.val ^^^ v.val); d = 1 ∨ d = 2",
+          "summary": "Gilbert's 32-vertex graph on {0,1}^5, adjacent iff Hamming distance is 1 or 2."
+        },
+        {
+          "name": "ShannonC7.haemers27",
+          "kind": "def",
+          "signature": "haemers27 : SimpleGraph (Fin 27) where Adj i j := (haemers27Mask i).testBit j.val",
+          "summary": "Haemers' 27-vertex strongly regular graph srg(27,10,1,5) (non-intersection graph of the 27 lines on a cubic surface), with bitmask adjacency table."
+        },
+        {
+          "name": "ShannonC7.schlafli27",
+          "kind": "def",
+          "signature": "schlafli27 : SimpleGraph (Fin 27) := haemers27ᶜ",
+          "summary": "The Schläfli graph srg(27,16,10,8), defined as the complement of haemers27."
+        },
+        {
+          "name": "ShannonC7.haemers27FittingMatrix",
+          "kind": "def",
+          "signature": "haemers27FittingMatrix (F : Type*) [Ring F] : Matrix (Fin 27) (Fin 27) F := Matrix.of fun i j => ∑ k : Fin 7, (haemers27UInt i k : F) * (haemers27VInt j k : F)",
+          "summary": "Explicit rank-7 (at most) Haemers fitting matrix for haemers27 over an arbitrary ring F."
+        },
+        {
+          "name": "ShannonC7.FracHaemersRep",
+          "kind": "structure",
+          "signature": "FracHaemersRep {V : Type*} (G : SimpleGraph V) (F : Type*) [Field F] (s d : ℕ) where hs : 0 < s; A : V → Matrix (Fin s) (Fin d) F; B : V → Matrix (Fin d) (Fin s) F; diag_unit : ∀ v, IsUnit (A v * B v); nonadj_zero : ∀ u v, u ≠ v → ¬ G.Adj u v → A u * B v = 0",
+          "summary": "Fractional Haemers (s,d)-representation of G over field F (Bukh–Cox): A v B v invertible, A u B v = 0 on non-edges."
+        },
+        {
+          "name": "ShannonC7.fracHaemers",
+          "kind": "noncomputable def",
+          "signature": "fracHaemers (F : Type*) [Field F] (G : SimpleGraph V) : ℝ := sInf {q : ℝ | ∃ s d, ∃ _ : FracHaemersRep G F s d, q = (d : ℝ) / (s : ℝ)}",
+          "summary": "Fractional Haemers number ℋ_f^F(G) = inf { d/s | ∃ FracHaemersRep G F s d }."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.cycleGraph_sliceDoubleCount",
+          "kind": "theorem",
+          "statement": "2 * (cycleGraph n ⊠ H).indepNum ≤ n * H.indepNum",
+          "summary": "Slice double-counting upper bound for cycles (2 ≤ n)."
+        },
+        {
+          "name": "ShannonC7.oddCycle_indepNum",
+          "kind": "theorem",
+          "statement": "(SimpleGraph.cycleGraph (2*k+1)).indepNum = k",
+          "summary": "Independence number of an odd cycle (1 ≤ k)."
+        },
+        {
+          "name": "ShannonC7.oddCycle_pow2_indepNum_le",
+          "kind": "theorem",
+          "statement": "(strongPowPi (cycleGraph (2*k+1)) 2).indepNum ≤ k^2 + k/2",
+          "summary": "Upper half of the exact odd-cycle square formula."
+        },
+        {
+          "name": "ShannonC7.oddCycle_pow2_indepNum_ge",
+          "kind": "theorem",
+          "statement": "k^2 + k/2 ≤ (strongPowPi (cycleGraph (2*k+1)) 2).indepNum",
+          "summary": "Explicit construction lower half of the odd-cycle square formula."
+        },
+        {
+          "name": "ShannonC7.oddCycle_pow2_indepNum",
+          "kind": "theorem",
+          "statement": "(strongPowPi (cycleGraph (2*k+1)) 2).indepNum = k^2 + k/2",
+          "summary": "Exact square independence number α(C_{2k+1}^⊠2) = k^2 + floor(k/2) for all k ≥ 1 (values 1, 5, 10, 18, 27, ...)."
+        },
+        {
+          "name": "ShannonC7.oddCycle_pow2_indepNum_eq_div",
+          "kind": "theorem",
+          "statement": "(strongPowPi (cycleGraph (2*k+1)) 2).indepNum = (k * (2*k+1)) / 2",
+          "summary": "Equivalent closed form floor(k(2k+1)/2), giving α(C₇^⊠2) = 10 at k = 3."
+        },
+        {
+          "name": "ShannonC7.FracCliqueCover.total_nonneg",
+          "kind": "theorem",
+          "statement": "0 ≤ c.total",
+          "summary": "Nonnegativity of the total weight of a fractional clique cover."
+        },
+        {
+          "name": "ShannonC7.FracCliqueCover.ofFamily_total",
+          "kind": "theorem",
+          "statement": "(FracCliqueCover.ofFamily G C w ...).total = ∑ i : ι, w i",
+          "summary": "Total weight of a cover built from an indexed clique family."
+        },
+        {
+          "name": "ShannonC7.FracCliqueCover.unit_total",
+          "kind": "theorem",
+          "statement": "(FracCliqueCover.unit).total = 1",
+          "summary": "Unit fractional cover on the one-vertex edgeless graph has total 1."
+        },
+        {
+          "name": "ShannonC7.FracCliqueCover.prod_total",
+          "kind": "theorem",
+          "statement": "(c₁.prod c₂).total = c₁.total * c₂.total",
+          "summary": "Multiplicativity of the total weight under strong product."
+        },
+        {
+          "name": "ShannonC7.FracCliqueCover.pow_total",
+          "kind": "theorem",
+          "statement": "(c.pow d).total = c.total ^ d",
+          "summary": "Power of a fractional clique cover has total weight c.total^d."
+        },
+        {
+          "name": "ShannonC7.fracIndepSet_le_fracCliqueCover",
+          "kind": "theorem",
+          "statement": "y.total ≤ c.total",
+          "summary": "Weak duality α_f(G) ≤ χ̄_f(G): any fractional independent set is dominated by any fractional clique cover."
+        },
+        {
+          "name": "ShannonC7.fracIndepNum_le_fracCliqueCoverNum",
+          "kind": "theorem",
+          "statement": "fracIndepNum G ≤ fracCliqueCoverNum G",
+          "summary": "Weak LP duality at the level of the supremal/infimal numbers."
+        },
+        {
+          "name": "ShannonC7.fracCliqueCoverNum_nonneg",
+          "kind": "theorem",
+          "statement": "0 ≤ fracCliqueCoverNum G",
+          "summary": "Nonnegativity of χ̄_f."
+        },
+        {
+          "name": "ShannonC7.fracCliqueCoverNum_le_of_cover",
+          "kind": "theorem",
+          "statement": "fracCliqueCoverNum G ≤ c.total",
+          "summary": "Any explicit FracCliqueCover gives a χ̄_f upper bound."
+        },
+        {
+          "name": "ShannonC7.indepNum_le_fracCliqueCoverNum",
+          "kind": "theorem",
+          "statement": "(G.indepNum : ℝ) ≤ fracCliqueCoverNum G",
+          "summary": "Independence number lower-bounds χ̄_f."
+        },
+        {
+          "name": "ShannonC7.shannonCapacity_le_fracCliqueCoverNum",
+          "kind": "theorem",
+          "statement": "shannonCapacity G ≤ fracCliqueCoverNum G",
+          "summary": "Shannon capacity is bounded above by the fractional clique cover number (gives Θ(C₇) ≤ 7/2 and Θ(C₇ᶜ) ≤ 7/3)."
+        },
+        {
+          "name": "ShannonC7.fracCliqueCover_prod_bound",
+          "kind": "theorem",
+          "statement": "((G ⊠ H).indepNum : ℝ) ≤ fracCliqueCoverNum G * (H.indepNum : ℝ)",
+          "summary": "Product upper bound mixing χ̄_f on one factor and α on the other."
+        },
+        {
+          "name": "ShannonC7.fracCliqueCoverNum_mul_le",
+          "kind": "theorem",
+          "statement": "fracCliqueCoverNum (G ⊠ H) ≤ fracCliqueCoverNum G * fracCliqueCoverNum H",
+          "summary": "Submultiplicativity of χ̄_f under the strong product."
+        },
+        {
+          "name": "ShannonC7.cycleGraph_isVertexTransitive",
+          "kind": "theorem",
+          "statement": "IsVertexTransitive (SimpleGraph.cycleGraph n)",
+          "summary": "Cycles are vertex-transitive."
+        },
+        {
+          "name": "ShannonC7.isVertexTransitive_compl",
+          "kind": "theorem",
+          "statement": "IsVertexTransitive G → IsVertexTransitive Gᶜ",
+          "summary": "Vertex-transitivity passes to the complement."
+        },
+        {
+          "name": "ShannonC7.isVertexTransitive_strongPowPi",
+          "kind": "theorem",
+          "statement": "IsVertexTransitive G → IsVertexTransitive (strongPowPi G d)",
+          "summary": "Vertex-transitivity passes to strong powers."
+        },
+        {
+          "name": "ShannonC7.fracCliqueCoverNum_eq_card_div_cliqueNum_of_vertexTransitive",
+          "kind": "theorem",
+          "statement": "IsVertexTransitive G → fracCliqueCoverNum G = (Fintype.card V : ℝ) / (G.cliqueNum : ℝ)",
+          "summary": "Exactness χ̄_f(G) = |V| / ω(G) for vertex-transitive finite nonempty graphs."
+        },
+        {
+          "name": "ShannonC7.shannonCapacity_mul_cliqueNum_le_card_of_vertexTransitive",
+          "kind": "theorem",
+          "statement": "IsVertexTransitive G → shannonCapacity G * (G.cliqueNum : ℝ) ≤ (Fintype.card V : ℝ)",
+          "summary": "Trig-free capacity bound Θ(G) ≤ |V|/ω(G) for vertex-transitive graphs."
+        },
+        {
+          "name": "ShannonC7.oddCycle_cliqueNum",
+          "kind": "theorem",
+          "statement": "(SimpleGraph.cycleGraph (2*k+1)).cliqueNum = 2  (k ≥ 2)",
+          "summary": "Clique number of odd cycles of length at least 5."
+        },
+        {
+          "name": "ShannonC7.oddCycle_fracCliqueCoverNum",
+          "kind": "theorem",
+          "statement": "fracCliqueCoverNum (SimpleGraph.cycleGraph (2*k+1)) = (2*k+1 : ℝ) / 2  (k ≥ 2)",
+          "summary": "χ̄_f(C_{2k+1}) = (2k+1)/2 for odd cycles of length at least 5."
+        },
+        {
+          "name": "ShannonC7.c7_fracCliqueCoverNum",
+          "kind": "theorem",
+          "statement": "fracCliqueCoverNum (SimpleGraph.cycleGraph 7) = 7 / 2",
+          "summary": "χ̄_f(C₇) = 7/2."
+        },
+        {
+          "name": "ShannonC7.c7_upper_fracCliqueCover",
+          "kind": "theorem",
+          "statement": "shannonCapacity (SimpleGraph.cycleGraph 7) ≤ 7 / 2",
+          "summary": "Trig-free capacity upper bound Θ(C₇) ≤ 7/2."
+        },
+        {
+          "name": "ShannonC7.c7_compl_fracCliqueCoverNum",
+          "kind": "theorem",
+          "statement": "fracCliqueCoverNum (SimpleGraph.cycleGraph 7)ᶜ = 7 / 3",
+          "summary": "χ̄_f(C₇ᶜ) = 7/3."
+        },
+        {
+          "name": "ShannonC7.c7_compl_upper_fracCliqueCover",
+          "kind": "theorem",
+          "statement": "shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ ≤ 7 / 3",
+          "summary": "Trig-free capacity upper bound Θ(C₇ᶜ) ≤ 7/3."
+        },
+        {
+          "name": "ShannonC7.lovaszThetaOddCycle_mul_compl",
+          "kind": "theorem",
+          "statement": "lovaszThetaOddCycle k * lovaszThetaOddCycleCompl k = (2*k+1 : ℝ)",
+          "summary": "Complement product identity ϑ(C_n) ϑ(C_nᶜ) = n for every odd cycle (1 ≤ k)."
+        },
+        {
+          "name": "ShannonC7.lovaszThetaC7_mul_compl",
+          "kind": "theorem",
+          "statement": "lovaszThetaC7 * lovaszThetaC7Compl = 7",
+          "summary": "ϑ(C₇) ϑ(C₇ᶜ) = 7; the complement-duality bottleneck."
+        },
+        {
+          "name": "ShannonC7.oddCycle_shannonCapacity_mul_compl_le",
+          "kind": "theorem",
+          "statement": "shannonCapacity (cycleGraph (2*k+1)) * shannonCapacity (cycleGraph (2*k+1))ᶜ ≤ (2*k+1 : ℝ)",
+          "summary": "Complement product upper bound Θ(C_n) Θ(C_nᶜ) ≤ n for odd cycles."
+        },
+        {
+          "name": "ShannonC7.c7_shannonCapacity_mul_compl_le",
+          "kind": "theorem",
+          "statement": "shannonCapacity (SimpleGraph.cycleGraph 7) * shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ ≤ 7",
+          "summary": "Θ(C₇) Θ(C₇ᶜ) ≤ 7."
+        },
+        {
+          "name": "ShannonC7.cos_pi_div_seven_inv_eq_poly",
+          "kind": "theorem",
+          "statement": "(Real.cos (Real.pi / 7))⁻¹ = -8 * cos^2 + 4 * cos + 4",
+          "summary": "Exact inverse-cosine quadratic relation in Q(cos(π/7))."
+        },
+        {
+          "name": "ShannonC7.lovaszThetaC7_eq_poly_cos",
+          "kind": "theorem",
+          "statement": "lovaszThetaC7 = -8 * (Real.cos (Real.pi / 7))^2 + 12 * Real.cos (Real.pi / 7) - 1",
+          "summary": "Polynomial expression for ϑ(C₇)."
+        },
+        {
+          "name": "ShannonC7.lovaszThetaC7Compl_eq_poly_cos",
+          "kind": "theorem",
+          "statement": "lovaszThetaC7Compl = -8 * (Real.cos (Real.pi / 7))^2 + 4 * Real.cos (Real.pi / 7) + 5",
+          "summary": "Polynomial expression for ϑ(C₇ᶜ)."
+        },
+        {
+          "name": "ShannonC7.lovaszThetaC7Compl_cubic",
+          "kind": "theorem",
+          "statement": "lovaszThetaC7Compl^3 - 7 * lovaszThetaC7Compl^2 + 7 * lovaszThetaC7Compl + 7 = 0",
+          "summary": "Cubic minimal-polynomial identity satisfied by ϑ(C₇ᶜ)."
+        },
+        {
+          "name": "ShannonC7.cos_pi_div_seven_eq_div_lovaszThetaC7",
+          "kind": "theorem",
+          "statement": "Real.cos (Real.pi / 7) = lovaszThetaC7 / (7 - lovaszThetaC7)",
+          "summary": "Rational expression for cos(π/7) in terms of ϑ(C₇)."
+        },
+        {
+          "name": "ShannonC7.cos_pi_div_seven_eq_inv_lovaszThetaC7Compl",
+          "kind": "theorem",
+          "statement": "Real.cos (Real.pi / 7) = (lovaszThetaC7Compl - 1)⁻¹",
+          "summary": "Rational expression for cos(π/7) in terms of ϑ(C₇ᶜ)."
+        },
+        {
+          "name": "ShannonC7.card_torusBox",
+          "kind": "theorem",
+          "statement": "(torusBox n d u).card = 2^d  (2 ≤ n)",
+          "summary": "A torus box has 2^d elements."
+        },
+        {
+          "name": "ShannonC7.c7Pow_isIndepSet_iff_pairwiseDisjoint_boxes",
+          "kind": "theorem",
+          "statement": "(strongPowPi C7 d).IsIndepSet S ↔ PairwiseDisjoint (torusBox 7 d) on S",
+          "summary": "Independent sets of C₇^⊠d are exactly sets whose 2^d torus boxes are pairwise disjoint (torus packing equivalence)."
+        },
+        {
+          "name": "ShannonC7.c7Pow_volume_bound",
+          "kind": "theorem",
+          "statement": "2^d * (strongPowPi (cycleGraph 7) d).indepNum ≤ 7^d",
+          "summary": "Volume/packing bound α(C₇^⊠d) ≤ (7/2)^d, the d → ∞ shadow of χ̄_f(C₇) = 7/2."
+        },
+        {
+          "name": "ShannonC7.c7Pow_isIndepSet_iff_linf_ge_two",
+          "kind": "theorem",
+          "statement": "(strongPowPi C7 d).IsIndepSet S ↔ ∀ u v ∈ S, u ≠ v → ∃ i, 2 ≤ cyclicDist 7 (u i) (v i)",
+          "summary": "Independent sets of C₇^⊠d are exactly cyclic L∞-separated codes (minimum cyclic distance ≥ 2 in some coordinate)."
+        },
+        {
+          "name": "ShannonC7.shannonCapacity_mono_cohom",
+          "kind": "theorem",
+          "statement": "Gᶜ →g Hᶜ → shannonCapacity G ≤ shannonCapacity H",
+          "summary": "Cohomomorphism (complement homomorphism) monotonicity of Shannon capacity."
+        },
+        {
+          "name": "ShannonC7.shannonCapacity_mul_le",
+          "kind": "theorem",
+          "statement": "shannonCapacity G * shannonCapacity H ≤ shannonCapacity (G ⊠ H)",
+          "summary": "Supermultiplicativity of Shannon capacity under the strong product."
+        },
+        {
+          "name": "ShannonC7.card_le_prod_compl_indepNum",
+          "kind": "theorem",
+          "statement": "Fintype.card V ≤ (G ⊠ Gᶜ).indepNum",
+          "summary": "Diagonal independent set lower bound: α(G ⊠ Gᶜ) ≥ |V|."
+        },
+        {
+          "name": "ShannonC7.c7_prod_compl_shannonCapacity_ge_seven",
+          "kind": "theorem",
+          "statement": "(7 : ℝ) ≤ shannonCapacity (cycleGraph 7 ⊠ (cycleGraph 7)ᶜ)",
+          "summary": "Θ(C₇ ⊠ C₇ᶜ) ≥ 7 from the diagonal witness."
+        },
+        {
+          "name": "ShannonC7.shannonCapacity_cliqueBlowup",
+          "kind": "theorem",
+          "statement": "shannonCapacity (G ⊠ (⊤ : SimpleGraph W)) = shannonCapacity G  [Nonempty W]",
+          "summary": "Clique blowup G ⊠ K_W leaves Shannon capacity unchanged."
+        },
+        {
+          "name": "ShannonC7.shannonCapacity_disjointBlowup",
+          "kind": "theorem",
+          "statement": "shannonCapacity (G ⊠ (⊥ : SimpleGraph (Fin m))) = (m : ℝ) * shannonCapacity G",
+          "summary": "Disjoint (edgeless) blowup multiplies capacity by m; proof derives Θ(⊥_{m+1}) = m+1."
+        },
+        {
+          "name": "ShannonC7.lexIndepBlowup_indepNum",
+          "kind": "theorem",
+          "statement": "(lexIndepBlowup G k).indepNum = k * G.indepNum",
+          "summary": "Independence number of the lexicographic independent-set blowup."
+        },
+        {
+          "name": "ShannonC7.fracCliqueCoverNum_le_of_lexBlowup_cliqueCover",
+          "kind": "theorem",
+          "statement": "0 < k → HasCliqueCover (lexIndepBlowup G k) m → fracCliqueCoverNum G ≤ m / k",
+          "summary": "A clique cover of G[E_k] yields a fractional clique cover upper bound for G (Rosenfeld direction)."
+        },
+        {
+          "name": "ShannonC7.exists_lexBlowup_cliqueCover_of_fracCliqueCover",
+          "kind": "theorem",
+          "statement": "Nonempty V → 0 < ε → ∃ k m, 0 < k ∧ HasCliqueCover (lexIndepBlowup G k) m ∧ m/k ≤ fracCliqueCoverNum G + ε",
+          "summary": "Conversely fractional clique covers are approached by clique covers of finite lexicographic blowups (Rosenfeld equivalence)."
+        },
+        {
+          "name": "ShannonC7.schrijverTheta_le_lovaszTheta",
+          "kind": "theorem",
+          "statement": "schrijverTheta G ≤ lovaszTheta G",
+          "summary": "ϑ'(G) ≤ ϑ(G)."
+        },
+        {
+          "name": "ShannonC7.lovaszTheta_le_of_cert",
+          "kind": "theorem",
+          "statement": "LovaszCert G β → lovaszTheta G ≤ β⁻¹",
+          "summary": "Dual certificate upper bound for ϑ."
+        },
+        {
+          "name": "ShannonC7.schrijverTheta_le_of_cert",
+          "kind": "theorem",
+          "statement": "SchrijverCert G β → schrijverTheta G ≤ β⁻¹",
+          "summary": "Dual certificate upper bound for ϑ'."
+        },
+        {
+          "name": "ShannonC7.le_lovaszTheta_of_primal",
+          "kind": "theorem",
+          "statement": "X.PosSemidef → X.trace = 1 → (∀ i j, G.Adj i j → X i j = 0) → ∑ i, ∑ j, X i j ≤ lovaszTheta G",
+          "summary": "Primal SDP feasible matrix lower bound for ϑ."
+        },
+        {
+          "name": "ShannonC7.le_schrijverTheta_of_primal",
+          "kind": "theorem",
+          "statement": "X.PosSemidef → X.trace = 1 → edge-zero → 0 ≤ X → ∑ i, ∑ j, X i j ≤ schrijverTheta G",
+          "summary": "Primal SDP feasible nonnegative matrix lower bound for ϑ'."
+        },
+        {
+          "name": "ShannonC7.indepNum_le_schrijverTheta",
+          "kind": "theorem",
+          "statement": "(G.indepNum : ℝ) ≤ schrijverTheta G",
+          "summary": "α(G) ≤ ϑ'(G)."
+        },
+        {
+          "name": "ShannonC7.indepNum_le_lovaszTheta",
+          "kind": "theorem",
+          "statement": "(G.indepNum : ℝ) ≤ lovaszTheta G",
+          "summary": "α(G) ≤ ϑ(G)."
+        },
+        {
+          "name": "ShannonC7.gilbert32_sq_indep_twenty",
+          "kind": "theorem",
+          "statement": "20 ≤ (strongPowPi gilbert32 2).indepNum",
+          "summary": "Explicit 20-element independent set in G_32^⊠2."
+        },
+        {
+          "name": "ShannonC7.gilbert32_schrijverTheta_eq_four",
+          "kind": "theorem",
+          "statement": "schrijverTheta gilbert32 = 4",
+          "summary": "Exact Schrijver theta ϑ'(G_32) = 4."
+        },
+        {
+          "name": "ShannonC7.gilbert32_indep_four",
+          "kind": "theorem",
+          "statement": "gilbert32.indepNum = 4",
+          "summary": "Exact independence number α(G_32) = 4."
+        },
+        {
+          "name": "ShannonC7.gilbert32_schrijver_fails_submult",
+          "kind": "theorem",
+          "statement": "schrijverTheta gilbert32 ^ 2 < ((strongPowPi gilbert32 2).indepNum : ℝ) ∧ schrijverTheta gilbert32 < Real.sqrt 20 ∧ Real.sqrt 20 ≤ shannonCapacity gilbert32",
+          "summary": "ϑ'(G_32)^2 = 16 < 20 ≤ α(G_32^⊠2), so Schrijver's ϑ' is not submultiplicative and cannot upper-bound Θ."
+        },
+        {
+          "name": "ShannonC7.gilbert32_lovaszTheta_eq",
+          "kind": "theorem",
+          "statement": "lovaszTheta gilbert32 = 16 / 3",
+          "summary": "Exact Lovász theta ϑ(G_32) = 16/3 (exceeds α = 4 and ϑ' = 4)."
+        },
+        {
+          "name": "ShannonC7.haemers27_minrank_le_seven",
+          "kind": "theorem",
+          "statement": "IsFittingMatrix haemers27 (haemers27FittingMatrix F) ∧ (haemers27FittingMatrix F).rank ≤ 7 ∧ shannonCapacity haemers27 ≤ 7  [Field F]",
+          "summary": "Over every field F, haemers27 has a fitting matrix of rank ≤ 7, hence Θ(H_27) ≤ 7."
+        },
+        {
+          "name": "ShannonC7.haemers27_canonical_fitting_rank_eq_seven",
+          "kind": "theorem",
+          "statement": "(haemers27FittingMatrix F).rank = 7  [Field F] [CharZero F]",
+          "summary": "The canonical fitting matrix has rank exactly 7 in characteristic 0."
+        },
+        {
+          "name": "ShannonC7.haemers27_lovaszTheta_eq_nine",
+          "kind": "theorem",
+          "statement": "lovaszTheta haemers27 = 9",
+          "summary": "Exact Lovász theta ϑ(H_27) = 9."
+        },
+        {
+          "name": "ShannonC7.haemers27_haemers_beats_lovasz",
+          "kind": "theorem",
+          "statement": "6 ≤ (haemers27.indepNum : ℝ) ∧ (haemers27.indepNum : ℝ) ≤ shannonCapacity haemers27 ∧ shannonCapacity haemers27 ≤ 7 ∧ 7 < lovaszTheta haemers27",
+          "summary": "Haemers' graph satisfies α ≥ 6 and Θ(H_27) ≤ 7 < 9 = ϑ(H_27): positive control showing Haemers rank can beat Lovász theta."
+        },
+        {
+          "name": "ShannonC7.schlafli27_exact",
+          "kind": "theorem",
+          "statement": "schlafli27.indepNum = 3 ∧ shannonCapacity schlafli27 = 3 ∧ lovaszTheta schlafli27 = 3",
+          "summary": "On the complement Schläfli graph, α = Θ = ϑ = 3."
+        },
+        {
+          "name": "ShannonC7.haemers27_schlafli27_gate_g3",
+          "kind": "theorem",
+          "statement": "shannonCapacity haemers27 * shannonCapacity schlafli27 ≤ 21 ∧ (21 : ℝ) < lovaszTheta haemers27 * lovaszTheta schlafli27",
+          "summary": "Gate G3 separation: Θ(H_27)·Θ(S_27) ≤ 21 < 27 = ϑ(H_27)·ϑ(S_27)."
+        },
+        {
+          "name": "ShannonC7.indepNum_mul_le_of_fracHaemersRep",
+          "kind": "theorem",
+          "statement": "FracHaemersRep G F s d → G.indepNum * s ≤ d",
+          "summary": "Fractional Haemers representations bound independence number: α(G) ≤ d/s."
+        },
+        {
+          "name": "ShannonC7.shannonCapacity_le_fracHaemers",
+          "kind": "theorem",
+          "statement": "shannonCapacity G ≤ fracHaemers F G",
+          "summary": "Bukh–Cox fractional Haemers bound Θ(G) ≤ ℋ_f^F(G) over any field F."
+        },
+        {
+          "name": "ShannonC7.fracHaemers_le_rank_of_fitting",
+          "kind": "theorem",
+          "statement": "IsFittingMatrix G M → fracHaemers F G ≤ (M.rank : ℝ)",
+          "summary": "Fractional Haemers never exceeds Haemers minrank: ℋ_f^F(G) ≤ minrank_F(G)."
+        },
+        {
+          "name": "ShannonC7.fracHaemers_oddCycle",
+          "kind": "theorem",
+          "statement": "fracHaemers F (SimpleGraph.cycleGraph (2*k+1)) = (2*k+1 : ℝ) / 2  [Field F] (k ≥ 2)",
+          "summary": "Exact odd-cycle fractional Haemers number ℋ_f^F(C_{2k+1}) = (2k+1)/2 over every field."
+        },
+        {
+          "name": "ShannonC7.fracHaemers_c7",
+          "kind": "theorem",
+          "statement": "fracHaemers F (SimpleGraph.cycleGraph 7) = 7 / 2  [Field F]",
+          "summary": "ℋ_f^F(C₇) = 7/2 in every characteristic."
+        },
+        {
+          "name": "ShannonC7.lovaszThetaC7_lt_fracHaemers_c7",
+          "kind": "theorem",
+          "statement": "lovaszThetaC7 < fracHaemers F (SimpleGraph.cycleGraph 7)  [Field F]",
+          "summary": "ϑ(C₇) < 7/2 = ℋ_f^F(C₇): fractional Haemers is strictly weaker than Lovász theta on C₇."
+        }
+      ],
+      "reusable_for": [
+        "Any future upper-bound argument for Θ(C₇) that stays below 7/2 must bypass FracCliqueCover/χ̄_f and Bukh–Cox ℋ_f^F, since shannonCapacity_le_fracCliqueCoverNum and the odd-cycle exact values pin both at 7/2.",
+        "c7_shannonCapacity_mul_compl_le and c7_prod_compl_shannonCapacity_ge_seven are the exact inputs for ComplementDuality style reductions (Θ(C₇)Θ(C₇ᶜ) ∈ [7, 7] type squeezes).",
+        "card_torusBox, c7Pow_isIndepSet_iff_pairwiseDisjoint_boxes, c7Pow_isIndepSet_iff_linf_ge_two give the reusable code/packing interface for any candidate lower-bound witness or upper-bound Fourier argument on C₇^⊠d.",
+        "gilbert32_schrijver_fails_submult is a ready-made counterexample showing ϑ' is not a valid submultiplicative upper-bound engine; haemers27_haemers_beats_lovasz and haemers27_schlafli27_gate_g3 are the positive calibration controls.",
+        "Lovász primal/dual lemmas (lovaszTheta_le_of_cert, le_lovaszTheta_of_primal, Schrijver equivalents) are reusable for formalizing any explicit SDP certificate without re-doing the sSup infrastructure.",
+        "oddCycle_pow2_indepNum and oddCycle_indepNum can be specialized to k = 3 for α(C₇) = 3 and α(C₇^⊠2) = 10 calibration."
+      ],
+      "notes": "Giant structural module (3822 lines, 173 top-level declarations: 78 public theorems, 36 private lemmas, 13 defs, 12 noncomputable defs, 25 private defs, 2 private noncomputable defs, 4 structures, 3 instances; 0 public lemmas). Private helpers (bitmask popcount, integer Gram certificates, cosine sums, SDP set nonempty/bddAbove lemmas) are not enumerated. Compile cost: depends on CycleC7, Fekete, LovaszC7, CubicBounds, SmallPowers, Lovasz, Haemers and uses kernel `decide`/integer certificate unfolding on 27- and 32-vertex graphs plus real cosine identities; cannot be built without those modules. Note `fracCliqueCoverNum` is the fractional clique cover number, dual to the fractional independence number `fracIndepNum`; only weak duality α_f ≤ χ̄_f is formalized (no strong LP duality is needed). `FracIndepSet` is α_f, not fractional chromatic. Comment at header corrects an earlier formula draft: α(C_{2k+1}^⊠2) = k² + floor(k/2) = floor(k(2k+1)/2)."
+    },
+    {
+      "module": "ShannonC7.ComplementDuality",
+      "path": "ShannonC7/ComplementDuality.lean",
+      "lines": 112,
+      "declaration_counts": {
+        "theorem": 5,
+        "structure": 1,
+        "def": 0,
+        "lemma": 0,
+        "total": 6
+      },
+      "key_definitions": [
+        {
+          "name": "ShannonC7.SubmultGraphFunctional",
+          "kind": "structure",
+          "signature": "SubmultGraphFunctional where val : ∀ {V : Type} [Fintype V], SimpleGraph V → ℝ; ge_indepNum : ∀ {V : Type} [Fintype V] (G : SimpleGraph V), (G.indepNum : ℝ) ≤ val G; submult : ∀ {V W : Type} [Fintype V] [Fintype W] (G : SimpleGraph V) (H : SimpleGraph W), val (G ⊠ H) ≤ val G * val H",
+          "summary": "A type-level graph functional on finite graphs that upper-bounds independence number and is submultiplicative under strong product."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.indepNum_c7_prod_compl_ge_seven",
+          "kind": "theorem",
+          "statement": "7 ≤ (SimpleGraph.cycleGraph 7 ⊠ (SimpleGraph.cycleGraph 7)ᶜ).indepNum",
+          "summary": "Diagonal witness for the complement product: α(C₇ ⊠ C₇ᶜ) ≥ 7."
+        },
+        {
+          "name": "ShannonC7.complement_duality_bottleneck",
+          "kind": "theorem",
+          "statement": "F.val (cycleGraph 7) < lovaszThetaC7 → lovaszThetaC7Compl < F.val (cycleGraph 7)ᶜ",
+          "summary": "Any submultiplicative upper-bounding functional that beats ϑ(C₇) on C₇ must strictly exceed ϑ(C₇ᶜ) on the complement."
+        },
+        {
+          "name": "ShannonC7.c7_compl_lovaszTheta_le",
+          "kind": "theorem",
+          "statement": "lovaszTheta (SimpleGraph.cycleGraph 7)ᶜ ≤ lovaszThetaC7Compl",
+          "summary": "Primal SDP value on C₇ᶜ is bounded by 1 + sec(π/7)."
+        },
+        {
+          "name": "ShannonC7.no_functional_le_lovaszC7Compl_beats_c7",
+          "kind": "theorem",
+          "statement": "F.val (cycleGraph 7)ᶜ ≤ lovaszThetaC7Compl → lovaszThetaC7 ≤ F.val (cycleGraph 7)",
+          "summary": "No submultiplicative functional dominated on C₇ᶜ by ϑ(C₇ᶜ) can beat ϑ(C₇)."
+        },
+        {
+          "name": "ShannonC7.no_functional_le_lovasz_beats_c7",
+          "kind": "theorem",
+          "statement": "(∀ {V} [Fintype V] [Nonempty V] (G : SimpleGraph V), F.val G ≤ lovaszTheta G) → lovaszThetaC7 ≤ F.val (cycleGraph 7)",
+          "summary": "No submultiplicative functional dominated pointwise by Lovász theta on all finite nonempty graphs can achieve a value below ϑ(C₇)."
+        }
+      ],
+      "reusable_for": [
+        "A reusable abstract interface (SubmultGraphFunctional) for any candidate spectral functional F: plug in ge_indepNum and submult, and get the complement squeeze 7/F(C₇) ≤ F(C₇ᶜ) for free.",
+        "If a candidate F is claimed to satisfy F(C₇) < vartheta(C₇), complement_duality_bottleneck instantly forces F(C₇ᶜ) > 1 + sec(π/7) ≈ 2.109916 and (with F(C₇ᶜ) ≤ ϑ(C₇ᶜ)) a contradiction; hence every valid candidate must be symmetric-broken on the complement.",
+        "c7_compl_lovaszTheta_le is the bridge from the concrete primal SDP definition to the closed form lovaszThetaC7Compl."
+      ],
+      "notes": "Tiny wrapper module depending on StructuralBounds; all 5 public theorems are short consequences of card_le_prod_compl_indepNum, lovaszThetaC7_mul_compl, and c7_compl_lovaszTheta_le from StructuralBounds plus the abstract functional structure. The header mentions no_functional_le_lovasz_beats_c7 while the Main.lean API summary mentions no_functional_le_lovaszC7Compl_beats_c7; both are present."
+    },
+    {
+      "module": "ShannonC7.AsymptoticSpectrumProbe",
+      "path": "ShannonC7/AsymptoticSpectrumProbe.lean",
+      "lines": 1056,
+      "declaration_counts": {
+        "theorem": 11,
+        "private_lemma": 15,
+        "def": 3,
+        "noncomputable_def": 1,
+        "private_def": 1,
+        "structure": 1,
+        "total": 32
+      },
+      "key_definitions": [
+        {
+          "name": "ShannonC7.LovaszCert.lexIndepBlowup",
+          "kind": "def",
+          "signature": "LovaszCert.lexIndepBlowup (G : SimpleGraph V) {β : ℝ} (cert : LovaszCert G β) {s : ℕ} (hs : 0 < s) : LovaszCert (ShannonC7.lexIndepBlowup G s) (β / (s : ℝ))",
+          "summary": "Lifts a Lovász dual certificate from G to the lexicographic independent-set blowup G[E_s]."
+        },
+        {
+          "name": "ShannonC7.ProjRep",
+          "kind": "structure",
+          "signature": "ProjRep {V : Type*} (G : SimpleGraph V) (d r : ℕ) where hr : 0 < r; B : V → Matrix (Fin d) (Fin r) ℝ; col_orthonormal : ∀ v, (B v)ᵀ * B v = 1; nonadj_orth : ∀ u v, u ≠ v → ¬ G.Adj u v → (B u)ᵀ * B v = 0",
+          "summary": "Projective (orthogonal-projector) representation of G: d×r matrices with orthonormal columns, orthogonal on non-edges."
+        },
+        {
+          "name": "ShannonC7.ProjRep.projector",
+          "kind": "def",
+          "signature": "ProjRep.projector (rep : ProjRep G d r) (v : V) : Matrix (Fin d) (Fin d) ℝ := B v * (B v)ᵀ",
+          "summary": "Rank-r orthogonal projector P v = B v * (B v)ᵀ attached to v."
+        },
+        {
+          "name": "ShannonC7.ProjRep.toFracHaemersRep",
+          "kind": "def",
+          "signature": "ProjRep.toFracHaemersRep (rep : ProjRep G d r) : FracHaemersRep G ℝ r d",
+          "summary": "Converts a projective representation into a rational fractional Haemers representation (s = r, d = d)."
+        },
+        {
+          "name": "ShannonC7.c7NonnegPrimal",
+          "kind": "noncomputable def",
+          "signature": "c7NonnegPrimal : Matrix (Fin 7) (Fin 7) ℝ := Matrix.of fun i j => (Real.cos (6 * Real.pi * ((i.val : ℝ) - (j.val : ℝ)) / 7) + Real.cos (Real.pi / 7)) / (7 * (1 + Real.cos (Real.pi / 7)))",
+          "summary": "Explicit nonnegative rank-3 cosine Gram primal for C₇."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.lovaszTheta_lexIndepBlowup",
+          "kind": "theorem",
+          "statement": "0 < s → lovaszTheta (lexIndepBlowup G s) = (s : ℝ) * lovaszTheta G",
+          "summary": "Barrier B3: Lovász theta scales exactly by s under the lexicographic independent-set blowup."
+        },
+        {
+          "name": "ShannonC7.ProjRep.projector_symm",
+          "kind": "theorem",
+          "statement": "(rep.projector v).IsSymm",
+          "summary": "Projectors are symmetric."
+        },
+        {
+          "name": "ShannonC7.ProjRep.projector_idem",
+          "kind": "theorem",
+          "statement": "rep.projector v * rep.projector v = rep.projector v",
+          "summary": "Projectors are idempotent."
+        },
+        {
+          "name": "ShannonC7.ProjRep.projector_trace",
+          "kind": "theorem",
+          "statement": "(rep.projector v).trace = (r : ℝ)",
+          "summary": "Each projector has trace r (rank r)."
+        },
+        {
+          "name": "ShannonC7.ProjRep.projector_nonadj_zero",
+          "kind": "theorem",
+          "statement": "u ≠ v → ¬ G.Adj u v → rep.projector u * rep.projector v = 0",
+          "summary": "Projectors of distinct non-adjacent vertices are orthogonal."
+        },
+        {
+          "name": "ShannonC7.projRank_ge_fracHaemers",
+          "kind": "theorem",
+          "statement": "ProjRep G d r → fracHaemers ℝ G ≤ (d : ℝ) / (r : ℝ)",
+          "summary": "Every projective representation yields a fractional Haemers upper bound d/r."
+        },
+        {
+          "name": "ShannonC7.projRank_c7_ge_seven_halves",
+          "kind": "theorem",
+          "statement": "ProjRep (cycleGraph 7) d r → (7 : ℝ) / 2 ≤ (d : ℝ) / (r : ℝ)",
+          "summary": "Projective-rank Bessel obstruction on C₇: every projective representation has d/r ≥ 7/2."
+        },
+        {
+          "name": "ShannonC7.projRank_ge_lovaszTheta",
+          "kind": "theorem",
+          "statement": "ProjRep G d r → lovaszTheta G ≤ (d : ℝ) / (r : ℝ)",
+          "summary": "Projective representations also satisfy d/r ≥ ϑ(G)."
+        },
+        {
+          "name": "ShannonC7.pow_schrijverTheta_eq_of_nonneg_primal",
+          "kind": "theorem",
+          "statement": "LovaszCert G β → X ± PSD/trace-1/edge-zero/primal sum = β⁻¹ → schrijverTheta (strongPow G d) = (β⁻¹)^d ∧ lovaszTheta (strongPow G d) = (β⁻¹)^d",
+          "summary": "Barrier B5: a nonnegative Lovász primal attaining LovaszCert G β forces both ϑ' and ϑ to equal (β⁻¹)^d on every strong power G^⊠d."
+        },
+        {
+          "name": "ShannonC7.c7_pow_schrijverTheta_eq",
+          "kind": "theorem",
+          "statement": "schrijverTheta (strongPow (cycleGraph 7) d) = lovaszThetaC7 ^ d",
+          "summary": "For C₇ all strong powers satisfy ϑ'(C₇^⊠d) = ϑ(C₇)^d; Schrijver's theta collapses to the Lovász theta power."
+        },
+        {
+          "name": "ShannonC7.vrana_vt_simplex_collapse",
+          "kind": "theorem",
+          "statement": "IsVertexTransitive G → (concave, Aut(G)-invariant Φ on the probability simplex) → Φ P ≤ Φ (uniform 1/|V|)",
+          "summary": "Barrier B2: any automorphism-invariant concave functional on the probability simplex over a vertex-transitive graph attains its maximum at the uniform distribution."
+        }
+      ],
+      "reusable_for": [
+        "ProjRep + projRank_ge_lovaszTheta / projRank_ge_fracHaemers / projRank_c7_ge_seven_halves give a reusable linear-algebraic obstruction: any claimed C₇ projective/orthogonal representation with d/r < 7/2 is impossible.",
+        "c7_pow_schrijverTheta_eq shows the Schrijver SDP cannot beat ϑ(C₇)^d on any C₇ power, so any candidate spectral functional must leave the Schrijver/Lovász orbit (as also witnessed on G_32 by gilbert32_schrijver_fails_submult).",
+        "vrana_vt_simplex_collapse is reusable for any symmetric concave entropy-type functional: vertex-transitive symmetry forces the maximum at uniform weights.",
+        "lovaszTheta_lexIndepBlowup gives exact scaling of ϑ under G[E_s], useful for Rosenfeld/blowup reductions."
+      ],
+      "notes": "Modules imports Defs, Lovasz, LovaszC7, Haemers, StructuralBounds, so it depends on StructuralBounds being built. Contains a substantial kernel `decide`/real-trig computation for c7NonnegPrimal PSD/trace/adjacency/nonnegativity (rank-3 cosine Gram) and a Kronecker-power argument for pow_schrijverTheta_eq_of_nonneg_primal. `c7NonnegPrimal` is rank 3 (7×7 PSD), not a new bound: it is the nonnegative primal used to force exact Schrijver collapse."
+    }
+  ],
+  "cross_module_notes": "Dependency chain: StructuralBounds.lean imports ShannonC7.CycleC7, Fekete, Mathlib CycleGraph, LovaszC7, CubicBounds, SmallPowers, Clique, FieldSimp/Linarith/NormNum/Ring tactics, Lovasz, Haemers, finrank/PosDef/FinCases. ComplementDuality.lean imports StructuralBounds. AsymptoticSpectrumProbe.lean imports Defs, Lovasz, LovaszC7, Haemers, StructuralBounds and Mathlib convex/trig/PSD/tactic modules. Hence neither ComplementDuality nor AsymptoticSpectrumProbe can be compiled until StructuralBounds and its dependencies are built. Main.lean re-exports the public API: c7_upper_fracCliqueCover, c7_compl_upper_fracCliqueCover, lovaszThetaC7_mul_compl, c7_shannonCapacity_mul_compl_le, c7_prod_compl_shannonCapacity_ge_seven, gilbert32_schrijver_fails_submult, haemers27_haemers_beats_lovasz, schlafli27_exact, haemers27_schlafli27_gate_g3, fracHaemers_c7, lovaszThetaC7_lt_fracHaemers_c7, complement_duality_bottleneck, no_functional_le_lovaszC7Compl_beats_c7, no_functional_le_lovasz_beats_c7, lovaszTheta_lexIndepBlowup, projRank_ge_lovaszTheta, projRank_c7_ge_seven_halves, c7_pow_schrijverTheta_eq, vrana_vt_simplex_collapse. The complement-duality bottleneck (Θ(C₇)Θ(C₇ᶜ) ≤ 7 and ϑ(C₇)ϑ(C₇ᶜ) = 7) means any submultiplicative functional with F(C₇) < ϑ(C₇) must have F(C₇ᶜ) > ϑ(C₇ᶜ) ≈ 2.109916; this is the structural engine ComplementDuality.lean packages. The fractional clique-cover/odd-cycle exactness results pin χ̄_f(C₇) = 7/2 and ℋ_f^F(C₇) = 7/2 in every characteristic, while the SDP chain gives α ≤ ϑ' ≤ ϑ with ϑ(C₇) ≈ 3.317667 < 3.5. New scratch results in StructuralScratch.lean (p5-w03) import only Defs: indepNum_strongPowPi_bot, shannonCapacity_le_card, shannonCapacity_bot_eq_card, shannonCapacity_top_eq_one."
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "p5-w15",
+  "pod": "pod5_lean",
+  "subteam": "formalization: reusable lower-bound infrastructure",
+  "claim": "For every finite graph G and every d : Nat, alpha(G)^d <= alpha(G^⊠d). Moreover there exists an independent set in strongPow G d of cardinality alpha(G)^d, and for d > 0 one has alpha(G) <= alpha(G^⊠d)^(1/d); in particular alpha(G) <= shannonCapacity G, and the weaker root corollary alpha(G)^(1/d) <= shannonCapacity G holds for all d > 0.",
+  "status": "proved (Lean)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": ["PowerLowerBound.lean"],
+  "outputs": ["PowerLowerBound.lean.compile.log"],
+  "files": ["PowerLowerBound.lean", "PowerLowerBound.lean.compile.log", "README.md", "submission.json"],
+  "theorems": [
+    "ShannonC7.indepNum_pow_le_strongPow",
+    "ShannonC7.exists_indepSet_card_pow",
+    "ShannonC7.indepNum_le_strongPow_pow_root",
+    "ShannonC7.shannonCapacity_ge_indepNum",
+    "ShannonC7.indepNum_rpow_le_shannonCapacity"
+  ],
+  "compile": {
+    "directory": "research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod5_lean/staging",
+    "command": "lake env lean $P/workers/p5-w15/PowerLowerBound.lean",
+    "exit_code": 0,
+    "axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "forbidden_constructs": "none: no sorry, admit, custom axiom, native_decide, partial, unsafe, or metaprogramming tricks"
+  },
+  "prior_art": [
+    "ShannonC7/Defs.lean: indepNum_mul_le (alpha(G) * alpha(H) <= alpha(G ⊠ H))",
+    "ShannonC7/Fekete.lean: strongPow_indepNum_mul_le (additive splitting of strong powers)",
+    "ShannonC7/UniversalSOSAndTensorBarriers.lean: inline C7-specific proof of alpha(C7^m)^d <= alpha(C7^(m*d))",
+    "ShannonC7/LinearPrimeCayley.lean: indepNum_le_shannonCapacity (already proves alpha(G) <= Theta(G) via strongPowOneIso; our shannonCapacity_ge_indepNum is an independent route with a distinct name)"
+  ],
+  "falsifier": "No falsifier exists: Lean kernel accepted all five declarations with exit_code=0 and only the standard axioms. A counterexample would be a finite graph G and d with alpha(G)^d > alpha(G^⊠d), which is impossible by the product independent-set argument formalized here.",
+  "closed_bucket_check": "Not a Species 1/2 candidate; no new upper-bound mechanism or Theta(C7) claim is proposed. This is a generic lower-bound lemma library result and does not rely on any Bucket 1-28 mechanism.",
+  "notes": "Optional stretch (root-product inequality for d,e > 0) not attempted. scripts/archive_search.py failed in this macOS workspace due to hardcoded REPO_ROOT=/home/callard/shannon in scripts/archive_index.py; grep over ShannonC7/ was used instead (confirmed by pod lead)."
+}

@@ -1,0 +1,659 @@
+{
+  "agent": "p4-w20",
+  "pod": "pod4_witness",
+  "subteam": "additive_energy_and_gowers_u3",
+  "status": "computer-assisted (exact arithmetic)",
+  "environment": {
+    "python": "3.15.0",
+    "numpy": "2.5.4",
+    "note": "CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1; CPU only"
+  },
+  "definitions": {
+    "group": "G = (Z/7)^d, N = 7^d; I subset G is an independent set of C7^{boxtimes d}",
+    "r_s": "#{(a,b) in I^2 : a+b = s mod 7} (coordinatewise mod 7)",
+    "E_add": "sum_{s in G} r(s)^2 = #{(a,b,c,d) in I^4 : a+b = c+d}",
+    "hat_x": "unnormalized Fourier transform hat x(k)=sum_{v in I} omega^{k.v}",
+    "fourier_L4_identity": "sum_k |hat x(k)|^4 = N * E_add (exact algebraic identity; float FFT checked)",
+    "P": "#{(a,h1,h2,h3) in G^4 : all 8 vertices a + eps_1 h1 + eps_2 h2 + eps_3 h3 are in I}",
+    "U3_standard": "||x||_{U3} = (P / N^4)^(1/8) = (E_{a,h1,h2,h3} prod_{eps in {0,1}^3} x(a+eps.h))^(1/8)",
+    "Lambda3_prompt_suggested": "N^{-2} P (prompt's suggestion); (N^{-2}P)^(1/8) = N^{1/4} * U3_standard",
+    "important_correction": "sum_k |hat x(k)|^8 is NOT ||x||_{U3}^8. The Gowers U3 norm satisfies ||x||_{U3}^8 = P/N^4 = N^{-1} sum_h ||x T_h x||_{U2}^4, not N^{-1} sum_k |hat x(k)|^8. Both Fourier L8 moment and U3 are reported separately."
+  },
+  "inputs": {
+    "d4_108": {
+      "M_parsed": 108,
+      "d": 4,
+      "unique_vertices": 108,
+      "duplicates": 0,
+      "out_of_range": 0,
+      "conflicting_ordered_pairs": 0,
+      "conflicting_unordered_pairs": 0,
+      "pass": true,
+      "rate_M_pow_1_over_d": 3.2237097954706257,
+      "file": "inputs/seed_d4_108.txt",
+      "sha256": "fe438f33338f2401d4647edf6a8596988621ba101363ea1637e6561bb693ee20"
+    },
+    "d5_367": {
+      "M_parsed": 367,
+      "d": 5,
+      "unique_vertices": 367,
+      "duplicates": 0,
+      "out_of_range": 0,
+      "conflicting_ordered_pairs": 0,
+      "conflicting_unordered_pairs": 0,
+      "pass": true,
+      "rate_M_pow_1_over_d": 3.257865966783516,
+      "file": "inputs/seed_d5_367.txt",
+      "sha256": "d10f43a2b03eb020099dce3502ce8f9b07d4d8d9adaf416816be1d311a1837d0"
+    },
+    "d6_1109": {
+      "M_parsed": 1109,
+      "d": 6,
+      "unique_vertices": 1109,
+      "duplicates": 0,
+      "out_of_range": 0,
+      "conflicting_ordered_pairs": 0,
+      "conflicting_unordered_pairs": 0,
+      "pass": true,
+      "rate_M_pow_1_over_d": 3.217278013254208,
+      "file": "inputs/seed_d6_1109.txt",
+      "sha256": "57cf1b4d244de1117ba5e1c46ac1ced2e839175d3ebd29dd2f623a719681e714"
+    },
+    "d7_3686": {
+      "M_parsed": 3686,
+      "d": 7,
+      "unique_vertices": 3686,
+      "duplicates": 0,
+      "out_of_range": 0,
+      "conflicting_ordered_pairs": 0,
+      "conflicting_unordered_pairs": 0,
+      "pass": true,
+      "rate_M_pow_1_over_d": 3.2322720320894334,
+      "file": "inputs/seed_d7_3686.txt",
+      "sha256": "a03c223141d149a98af5b91ca3cd2061d6bf6688b0fcc9c0dfd68a8175f80c9a"
+    },
+    "d7_3670": {
+      "M_parsed": 3670,
+      "d": 7,
+      "unique_vertices": 3670,
+      "duplicates": 0,
+      "out_of_range": 0,
+      "conflicting_ordered_pairs": 0,
+      "conflicting_unordered_pairs": 0,
+      "pass": true,
+      "rate_M_pow_1_over_d": 3.2302639388852024,
+      "file": "inputs/d7_WIT_STRIKE3_3670_coords.txt",
+      "sha256": "49882cd1b4a7c0a50b216db112e5cd0db5a0c6546e0202c48244719bfe2cff54"
+    },
+    "d8_12143": {
+      "M_parsed": 12143,
+      "d": 8,
+      "unique_vertices": 12143,
+      "duplicates": 0,
+      "out_of_range": 0,
+      "conflicting_ordered_pairs": 0,
+      "conflicting_unordered_pairs": 0,
+      "pass": true,
+      "rate_M_pow_1_over_d": 3.2399682127669966,
+      "file": "inputs/d8_stage21_12143.txt",
+      "sha256": "79e5decb5fe82755544db83093f5d57a28025e575aaaf2beea0f4b660542aa59"
+    }
+  },
+  "records": {
+    "d4_108": {
+      "M": 108,
+      "d": 4,
+      "N": 2401,
+      "density_M_over_N": 0.044981257809246146,
+      "rate_M_pow_1_over_d": 3.2237097954706257,
+      "E_add_exact": 249980,
+      "E_add_over_M_cubed": 0.198442183610222,
+      "E_add_over_M_to_4": 0.0018374276260205743,
+      "E_add_over_N": 104.11495210329029,
+      "E_add_random_exact_formula": 77854.49437265527,
+      "E_add_random_exact_fraction_num_den": [
+        186772932,
+        2399
+      ],
+      "E_add_over_E_add_random": 3.2108615181990077,
+      "E_add_seconds": 0.0,
+      "MC20_random_sets": {
+        "seeds": [
+          20261220,
+          20261239
+        ],
+        "values": [
+          77724,
+          77320,
+          78300,
+          77232,
+          76784,
+          76680,
+          77868,
+          77868,
+          77784,
+          76832,
+          77784,
+          79076,
+          77816,
+          77348,
+          77800,
+          78124,
+          76956,
+          77612,
+          77444,
+          77628
+        ],
+        "mean": 77599.0,
+        "min": 76680,
+        "max": 79076,
+        "exact_expected": 77854.49437265527,
+        "rel_err_mean_vs_exact": 0.00328169073235945
+      },
+      "fourier": {
+        "fourier_l2_unnormalized_sum_float": 259308.0,
+        "fourier_l4_unnormalized_sum_float": 600201980.0,
+        "fourier_l8_unnormalized_sum_float": 2.6522706772158936e+16,
+        "exact_identity_l2_N_times_M": 259308,
+        "exact_identity_l4_N_times_E_add": 600201980,
+        "rel_err_l2": 0.0,
+        "rel_err_l4": 0.0,
+        "l2_identity_pass": true,
+        "l4_identity_pass": true,
+        "parseval_l4_normalized_by_N": 1.806045899993604e-05,
+        "parseval_l4_normalized_by_M": 4.411663730075399,
+        "parseval_l2_normalized_by_M": 22.23148148148148,
+        "fourier_L8_normalized": 0.047050047956743765
+      },
+      "u3": {
+        "P_parallelepiped_count_exact": 1944768,
+        "trivial_diagonal_cube_count": 488296,
+        "nontrivial_excess": 1456472,
+        "pair_sum_fibers_nonzero": 1189,
+        "max_pair_sum_fiber": 76,
+        "Lambda3_standard_P_over_N4_float": 5.851930499860666e-08,
+        "U3_standard": 0.12471319198122426,
+        "U3_standard_over_density": 2.772559018027032,
+        "Lambda3_prompt_Nminus2P_float": 0.3373521479752727,
+        "U3_prompt_Nminus2P_root": 0.8729923438685698,
+        "P_compute_seconds": 0.064
+      }
+    },
+    "d5_367": {
+      "M": 367,
+      "d": 5,
+      "N": 16807,
+      "density_M_over_N": 0.021836139703694888,
+      "rate_M_pow_1_over_d": 3.257865966783516,
+      "E_add_exact": 6674267,
+      "E_add_over_M_cubed": 0.13502226331755526,
+      "E_add_over_M_to_4": 0.0003679080744347555,
+      "E_add_over_N": 397.1123341464866,
+      "E_add_random_exact_formula": 1336792.9684617673,
+      "E_add_random_exact_fraction_num_den": [
+        4492961167,
+        3361
+      ],
+      "E_add_over_E_add_random": 4.992745441861506,
+      "E_add_seconds": 0.003,
+      "MC20_random_sets": {
+        "seeds": [
+          20261220,
+          20261239
+        ],
+        "values": [
+          1335475,
+          1336847,
+          1332655,
+          1335031,
+          1337735,
+          1335655,
+          1334091,
+          1328743,
+          1340999,
+          1331955,
+          1335131,
+          1336027,
+          1334423,
+          1334795,
+          1336039,
+          1336555,
+          1333019,
+          1341375,
+          1338511,
+          1337387
+        ],
+        "mean": 1335622.4,
+        "min": 1328743,
+        "max": 1341375,
+        "exact_expected": 1336792.9684617673,
+        "rel_err_mean_vs_exact": 0.0008756542631387102
+      },
+      "fourier": {
+        "fourier_l2_unnormalized_sum_float": 6168169.0,
+        "fourier_l4_unnormalized_sum_float": 112174405469.0,
+        "fourier_l8_unnormalized_sum_float": 4.980345702293145e+20,
+        "exact_identity_l2_N_times_M": 6168169,
+        "exact_identity_l4_N_times_E_add": 112174405469,
+        "rel_err_l2": 0.0,
+        "rel_err_l4": 0.0,
+        "l2_identity_pass": true,
+        "l4_identity_pass": true,
+        "parseval_l4_normalized_by_N": 1.4058305481712722e-06,
+        "parseval_l4_normalized_by_M": 6.183431007024936,
+        "parseval_l2_normalized_by_M": 45.79564032697548,
+        "fourier_L8_normalized": 0.022996790886844917
+      },
+      "u3": {
+        "P_parallelepiped_count_exact": 87734725,
+        "trivial_diagonal_cube_count": 13213845,
+        "nontrivial_excess": 74520880,
+        "pair_sum_fibers_nonzero": 7921,
+        "max_pair_sum_fiber": 256,
+        "Lambda3_standard_P_over_N4_float": 1.0995392043730647e-09,
+        "U3_standard": 0.0758841964820663,
+        "U3_standard_over_density": 3.4751653685942463,
+        "Lambda3_prompt_Nminus2P_float": 0.3105926105405433,
+        "U3_prompt_Nminus2P_root": 0.8640201878069903,
+        "P_compute_seconds": 0.774
+      }
+    },
+    "d6_1109": {
+      "M": 1109,
+      "d": 6,
+      "N": 117649,
+      "density_M_over_N": 0.009426344465316322,
+      "rate_M_pow_1_over_d": 3.217278013254208,
+      "E_add_exact": 55111833,
+      "E_add_over_M_cubed": 0.040406405443806276,
+      "E_add_over_M_to_4": 3.643499138305345e-05,
+      "E_add_over_N": 468.4428511929553,
+      "E_add_random_exact_formula": 15269499.593895297,
+      "E_add_random_exact_fraction_num_den": [
+        1796410818723,
+        117647
+      ],
+      "E_add_over_E_add_random": 3.6092756452892245,
+      "E_add_seconds": 0.078,
+      "MC20_random_sets": {
+        "seeds": [
+          20261220,
+          20261239
+        ],
+        "values": [
+          15275529,
+          15253929,
+          15266465,
+          15261641,
+          15263149,
+          15274621,
+          15259969,
+          15283861,
+          15268361,
+          15270261,
+          15256849,
+          15280389,
+          15261657,
+          15280109,
+          15253357,
+          15268277,
+          15265509,
+          15273025,
+          15270329,
+          15268977
+        ],
+        "mean": 15267813.2,
+        "min": 15253357,
+        "max": 15283861,
+        "exact_expected": 15269499.593895297,
+        "rel_err_mean_vs_exact": 0.00011044198828705939
+      },
+      "fourier": {
+        "fourier_l2_unnormalized_sum_float": 130472741.0,
+        "fourier_l4_unnormalized_sum_float": 6483852040617.0,
+        "fourier_l8_unnormalized_sum_float": 2.5956876816712504e+24,
+        "exact_identity_l2_N_times_M": 130472741,
+        "exact_identity_l4_N_times_E_add": 6483852040617,
+        "rel_err_l2": 0.0,
+        "rel_err_l4": 0.0,
+        "l2_identity_pass": true,
+        "l4_identity_pass": true,
+        "parseval_l4_normalized_by_N": 3.3843879141465354e-08,
+        "parseval_l4_normalized_by_M": 4.286540301224855,
+        "parseval_l2_normalized_by_M": 106.08566275924257,
+        "fourier_L8_normalized": 0.009576202351511192
+      },
+      "u3": {
+        "P_parallelepiped_count_exact": 609745453,
+        "trivial_diagonal_cube_count": 108993785,
+        "nontrivial_excess": 500751668,
+        "pair_sum_fibers_nonzero": 80436,
+        "max_pair_sum_fiber": 674,
+        "Lambda3_standard_P_over_N4_float": 3.1826993103973297e-12,
+        "U3_standard": 0.03654680796674932,
+        "U3_standard_over_density": 3.8770923448873678,
+        "Lambda3_prompt_Nminus2P_float": 0.044052655229634086,
+        "U3_prompt_Nminus2P_root": 0.6768563556527698,
+        "P_compute_seconds": 6.134
+      }
+    },
+    "d7_3686": {
+      "M": 3686,
+      "d": 7,
+      "N": 823543,
+      "density_M_over_N": 0.004475783292432818,
+      "rate_M_pow_1_over_d": 3.2322720320894334,
+      "E_add_exact": 1871432138,
+      "E_add_over_M_cubed": 0.03736870869050153,
+      "E_add_over_M_to_4": 1.0138011039202803e-05,
+      "E_add_over_N": 2272.4158155676146,
+      "E_add_random_exact_formula": 251074980.0703863,
+      "E_add_random_exact_fraction_num_den": [
+        206770540162146,
+        823541
+      ],
+      "E_add_over_E_add_random": 7.453678329379388,
+      "E_add_seconds": 0.327,
+      "fourier": {
+        "fourier_l2_unnormalized_sum_float": 3035579498.0,
+        "fourier_l4_unnormalized_sum_float": 1541204837224933.8,
+        "fourier_l8_unnormalized_sum_float": 4.562201427503018e+28,
+        "exact_identity_l2_N_times_M": 3035579498,
+        "exact_identity_l4_N_times_E_add": 1541204837224934,
+        "rel_err_l2": 0.0,
+        "rel_err_l4": 1.6221075483395547e-16,
+        "l2_identity_pass": true,
+        "l4_identity_pass": true,
+        "parseval_l4_normalized_by_N": 3.350543363294788e-09,
+        "parseval_l4_normalized_by_M": 8.349088025258194,
+        "parseval_l2_normalized_by_M": 223.424579489962,
+        "fourier_L8_normalized": 0.004642057620340135
+      },
+      "u3": {
+        "P_parallelepiped_count_exact": 53205914928,
+        "trivial_diagonal_cube_count": 3729277680,
+        "nontrivial_excess": 49476637248,
+        "pair_sum_fibers_nonzero": 515465,
+        "max_pair_sum_fiber": 2150,
+        "Lambda3_standard_P_over_N4_float": 1.156684178794981e-13,
+        "U3_standard": 0.02414915001794516,
+        "U3_standard_over_density": 5.395513687799406,
+        "Lambda3_prompt_Nminus2P_float": 0.07844898980581541,
+        "U3_prompt_Nminus2P_root": 0.7274839554088994,
+        "P_compute_seconds": 107.436
+      }
+    },
+    "d7_3670": {
+      "M": 3670,
+      "d": 7,
+      "N": 823543,
+      "density_M_over_N": 0.0044563550415703855,
+      "rate_M_pow_1_over_d": 3.2302639388852024,
+      "E_add_exact": 3338803234,
+      "E_add_over_M_cubed": 0.06754491083839666,
+      "E_add_over_M_to_4": 1.840460785787375e-05,
+      "E_add_over_N": 4054.1941756532447,
+      "E_add_random_exact_formula": 246976132.88165373,
+      "E_add_random_exact_fraction_num_den": [
+        203394971449490,
+        823541
+      ],
+      "E_add_over_E_add_random": 13.51872828780541,
+      "E_add_seconds": 0.223,
+      "fourier": {
+        "fourier_l2_unnormalized_sum_float": 3022402810.0,
+        "fourier_l4_unnormalized_sum_float": 2749648031738062.0,
+        "fourier_l8_unnormalized_sum_float": 6.801911782779103e+28,
+        "exact_identity_l2_N_times_M": 3022402810,
+        "exact_identity_l4_N_times_E_add": 2749648031738062,
+        "rel_err_l2": 0.0,
+        "rel_err_l4": 0.0,
+        "l2_identity_pass": true,
+        "l4_identity_pass": true,
+        "parseval_l4_normalized_by_N": 5.977670677912594e-09,
+        "parseval_l4_normalized_by_M": 15.156985969096919,
+        "parseval_l2_normalized_by_M": 224.39863760217983,
+        "fourier_L8_normalized": 0.004879694062179266
+      },
+      "u3": {
+        "status": "not_computed",
+        "reason": "optional record; exact fiber method cost scales with E_add (d=7 3670 has E_add=3338803234 ~1.8x the d=7 3686 run; d=8 12143 has E_add=38051304563, not run within this worker episode)"
+      }
+    },
+    "d8_12143": {
+      "M": 12143,
+      "d": 8,
+      "N": 5764801,
+      "density_M_over_N": 0.0021064040198438766,
+      "rate_M_pow_1_over_d": 3.2399682127669966,
+      "E_add_exact": 38051304563,
+      "E_add_over_M_cubed": 0.021251596712934775,
+      "E_add_over_M_to_4": 1.7501109044663407e-06,
+      "E_add_over_N": 6600.6275954712055,
+      "E_add_random_exact_formula": 4065199992.5954013,
+      "E_add_random_exact_fraction_num_den": [
+        23435060852113977,
+        5764799
+      ],
+      "E_add_over_E_add_random": 9.360254017590506,
+      "E_add_seconds": 3.063,
+      "fourier": {
+        "fourier_l2_unnormalized_sum_float": 70001978543.0,
+        "fourier_l4_unnormalized_sum_float": 2.1935819859608694e+17,
+        "fourier_l8_unnormalized_sum_float": 6.0329741503230576e+32,
+        "exact_identity_l2_N_times_M": 70001978543,
+        "exact_identity_l4_N_times_E_add": 219358198596086963,
+        "rel_err_l2": 0.0,
+        "rel_err_l4": 1.4588011847655112e-16,
+        "l2_identity_pass": true,
+        "l4_identity_pass": true,
+        "parseval_l4_normalized_by_N": 1.9861707897373834e-10,
+        "parseval_l4_normalized_by_M": 10.089041092178466,
+        "parseval_l2_normalized_by_M": 474.7427324384419,
+        "fourier_L8_normalized": 0.0021716114005143664
+      },
+      "u3": {
+        "status": "not_computed",
+        "reason": "optional record; exact fiber method cost scales with E_add (d=7 3670 has E_add=3338803234 ~1.8x the d=7 3686 run; d=8 12143 has E_add=38051304563, not run within this worker episode)"
+      }
+    }
+  },
+  "contrasts": {
+    "linear_F7_subgroup_d5_343": {
+      "construction": "systematic generator G=[I_3 | A], A=[[1,3],[2,5],[4,4]] mod 7 (see linear_d5_343_generator.json)",
+      "verification": {
+        "M_parsed": 343,
+        "d": 5,
+        "unique_vertices": 343,
+        "duplicates": 0,
+        "out_of_range": 0,
+        "conflicting_ordered_pairs": 0,
+        "conflicting_unordered_pairs": 0,
+        "pass": true,
+        "rate_M_pow_1_over_d": 3.214095849716039,
+        "file": "inputs/linear_d5_343.txt",
+        "sha256": "689c00c2dc076262194e631e10a6ea9e9670da7a4e6a4ab0fa042f7c5f1bd314"
+      },
+      "M": 343,
+      "d": 5,
+      "N": 16807,
+      "density": 0.02040816326530612,
+      "E_add_exact": 40353607,
+      "E_add_equals_M_cubed": true,
+      "E_add_over_M_cubed": 1.0,
+      "E_add_random_exact": 1049025.8320142815,
+      "E_add_over_E_add_random": 38.46769618867748,
+      "fourier": {
+        "fourier_l2_unnormalized_sum_float": 5764801.0,
+        "fourier_l4_unnormalized_sum_float": 678223072849.0,
+        "fourier_l8_unnormalized_sum_float": 9.387480337647753e+21,
+        "exact_identity_l2_N_times_M": 5764801,
+        "exact_identity_l4_N_times_E_add": 678223072849,
+        "rel_err_l2": 0.0,
+        "rel_err_l4": 0.0,
+        "l2_identity_pass": true,
+        "l4_identity_pass": true,
+        "parseval_l4_normalized_by_N": 8.499859752314087e-06,
+        "parseval_l4_normalized_by_M": 49.0,
+        "parseval_l2_normalized_by_M": 49.0,
+        "fourier_L8_normalized": 0.033195440034648686
+      },
+      "P_parallelepiped_count_exact": 13841287201,
+      "P_equals_M_to_4": true,
+      "trivial_diagonal_cube_count": 80589565,
+      "nontrivial_excess": 13760697636,
+      "U3_standard": 0.14285714285714285,
+      "U3_exact_analytic": "rho^{1/2} = 1/7 = 0.14285714285714285 (since M=7^3, N=7^5, P=M^4)",
+      "U3_over_density": 7.0
+    },
+    "random_subset_d5_367_seed20261220": {
+      "construction": "numpy.random.default_rng(20261220).choice(7**5, size=367, replace=False), decoded base-7 big-endian",
+      "independence_check": {
+        "M_parsed": 367,
+        "d": 5,
+        "unique_vertices": 367,
+        "duplicates": 0,
+        "out_of_range": 0,
+        "conflicting_ordered_pairs": 2018,
+        "conflicting_unordered_pairs": 1009,
+        "pass": false,
+        "rate_M_pow_1_over_d": 3.257865966783516
+      },
+      "is_independent": false,
+      "M": 367,
+      "d": 5,
+      "N": 16807,
+      "density": 0.021836139703694888,
+      "E_add_exact": 1335475,
+      "E_add_over_M_cubed": 0.027017027803054944,
+      "E_add_random_exact": 1336792.9684617673,
+      "E_add_over_E_add_random": 0.9990140818414956,
+      "fourier": {
+        "fourier_l2_unnormalized_sum_float": 6168169.0,
+        "fourier_l4_unnormalized_sum_float": 22445328324.999996,
+        "fourier_l8_unnormalized_sum_float": 3.2910691462586624e+20,
+        "exact_identity_l2_N_times_M": 6168169,
+        "exact_identity_l4_N_times_E_add": 22445328325,
+        "rel_err_l2": 0.0,
+        "rel_err_l4": 1.6995506639019057e-16,
+        "l2_identity_pass": true,
+        "l4_identity_pass": true,
+        "parseval_l4_normalized_by_N": 2.8129704000739404e-07,
+        "parseval_l4_normalized_by_M": 1.2372620879726008,
+        "parseval_l2_normalized_by_M": 45.79564032697548,
+        "fourier_L8_normalized": 0.021836193081926573
+      },
+      "P_parallelepiped_count_exact": 3609189,
+      "trivial_diagonal_cube_count": 2536261,
+      "nontrivial_excess": 1072928,
+      "U3_standard": 0.050925007671717475,
+      "U3_over_density": 2.3321433349824403
+    }
+  },
+  "u3_validations": {
+    "d1_C7_set_0_2_4": {
+      "points": [
+        0,
+        2,
+        4
+      ],
+      "E_add": 19,
+      "E_add_over_M_cubed": 0.7037037037037037,
+      "P_fiber": 33,
+      "P_brute": 33,
+      "P_fourier_side_sum_h_Eadd_wh": 33,
+      "U3_standard": 0.5851473229548302,
+      "match_brute": true,
+      "match_fourier_side": true,
+      "prior_repo_stage22_u3_raw": 0.5851473229548302
+    },
+    "d2_random8_seed1": {
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "P_fiber": 284,
+      "P_brute": 284,
+      "P_fourier_side_sum_h_Eadd_wh": 284,
+      "match_brute": true,
+      "match_fourier_side": true
+    }
+  },
+  "map_comparison": {
+    "E_add_over_M_cubed_map_values_d1_d2_d3": [
+      0.704,
+      0.494,
+      0.246
+    ],
+    "E_add_over_M_cubed_our_d1_calibration": 0.7037037037037037,
+    "comment_E_add": "Map Bucket 12 values 0.704->0.494->0.246 correspond to d=1,2,3 optimal independent sets (d=1 is exactly 19/27=0.703704). Our record codes d=4..7 have different values: d4_108=0.198442, d5_367=0.135022, d6_1109=0.040406, d7_3686=0.037369, d7_3670=0.067545, d8_12143=0.021252",
+    "U3_map_values_0.407_0.161_0.0273": "NOT reproduced by U3_standard. Our exact standard values: d1 calibrated=0.585147 (matches repo stage22 wd_d1_gowers_and_corners u3_raw=0.585147), and record d4=0.124713, d5=0.075884, d6=0.036547, d7=0.024149.",
+    "fourier_L8_hat_normalized_map_check": "sum_k |hat x(k)|^8 is a separate Fourier L8 moment: d4=0.047050,d5=0.022997,d6=0.009576,d7=0.004642 (NOT U3).",
+    "E_add_random_ratio_13.69x_map_claim": "Our exact random-subset baseline gives d7 3686 ratio=7.4537, d7 3670 ratio=13.5187. Neither equals 13.69 exactly; the closest is d7 3670 at 13.52x (1.3% difference). No 13.69x value is reproduced for the staged d7 records."
+  },
+  "conclusions": {
+    "verified_all_inputs": true,
+    "exact_E_add_computed_for": [
+      "d4_108",
+      "d5_367",
+      "d6_1109",
+      "d7_3686",
+      "d7_3670",
+      "d8_12143"
+    ],
+    "exact_U3_P_computed_for": [
+      "d4_108",
+      "d5_367",
+      "d6_1109",
+      "d7_3686"
+    ],
+    "E_add_over_random_by_code": {
+      "d4_108": 3.2108615181990077,
+      "d5_367": 4.992745441861506,
+      "d6_1109": 3.6092756452892245,
+      "d7_3686": 7.453678329379388,
+      "d7_3670": 13.51872828780541,
+      "d8_12143": 9.360254017590506
+    },
+    "U3_standard_by_code": {
+      "d4_108": 0.12471319198122426,
+      "d5_367": 0.0758841964820663,
+      "d6_1109": 0.03654680796674932,
+      "d7_3686": 0.02414915001794516,
+      "d7_3670": null,
+      "d8_12143": null
+    },
+    "universality_verdict": "Additive energy ratios and normalized U3/L4 are NOT universal structural constants: E_add/E_add_rand varies from 0.999 (uniform random d5) to 38.47 (rank-deficient linear d5 343 code), record codes d4..d7 range ~3.2..13.5; E_add/M^3 ranges from ~0.027 (random d5) to 1.0 (linear subgroup) and decreases with d for record codes; U3_standard/rho ranges 2.33 (random) to 7.0 (linear) with records ~2.8..3.9."
+  },
+  "runtime_seconds": 151.77
+}
