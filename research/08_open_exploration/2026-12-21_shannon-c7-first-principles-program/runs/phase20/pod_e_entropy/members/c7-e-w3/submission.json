@@ -1,0 +1,57 @@
+{
+  "member": "c7-e-w3",
+  "role": "Phase 20 CORRECTED: finite-DAG Bellman equivalence at c_H; retraction of invalid mixture cap/root; low-degree/single-V obstruction; A/B operators",
+  "status": "partial_corrected",
+  "candidate_name": "CORRECTED after Pod V audit: earlier mixture C_full=.26668,R_full=.114899,c_cap=.0191498313 and root1.04875 were from double-counted p_y and are RETRACTED. Corrected mixture 0.8HxH+0.2H2xH2: C_full=.199885639488, target=1.206808258269, R_full=.403201620267, R_full/6=.0672002700445 > c_H=.02708373702955269; root_B at c_H=exp(-.403201620267+6*.027083737)=.786078<1, not an obstruction. Use c_H; H n3/HxH saturate root1 at c_H; H remains tightest known per-coordinate R_full point. Finite-DAG equivalence remains valid at c_H: root=exp(-R+cn), normalized certificate iff target bound; min root=Eproduct/rho^n. No uniform proof, no counterexample; R_full valid H-L bound.",
+  "definition": "Prefix pi=(x,y1..yi); q_i(Y_i|pi); C_i=sum q_i^2. Operator A: T_A V(pi)=E[C_{i+1}C_{i+2}C_{i+3}V(pi_{i+3})|pi]; root E[Z]; R_rep=-ln E[Z]-target. Operator B: T_B V(pi)=E[q_{i+1}(Y)...q_{i+3}(Y)V(pi_{i+3})|pi]; root C_full=E_q[prod q_j(Y_j)]; R_full=-ln C_full-target. Block target rho^3=exp(-3Lambda ln(1/s)-3c); c=c_H=.02708373702955269. u1=.5549581320873712, theta=7/(1+2u1)=3.3176672073940954. Natural logs. No Theta claim; EOH out of scope.",
+  "laws": [
+    "Finite-DAG equivalence valid at c_H: W(pi)=E[prod_{j>i}f_j|pi] with f_j=C_j (A) or q_j(Y_j) (B) satisfies W(terminal)=1, T W=W (harmonic eigenvalue1). V_rho(pi)=rho^{-(n-i)}W(pi) gives T V_rho=rho^3 V_rho, terminal1, root=E[Z]/rho^n (A) or C_full/rho^n (B). Conversely any nonnegative TV<=rho^3 V with V(terminal)>=1 gives Eproduct<=rho^n V(root); if V(root)<=1 target follows. Normalized certificate exists iff Eproduct<=rho^n iff R>=cn; min root exactly Eproduct/rho^n=exp(-R+cn). Bellman LP with arbitrary V circular.",
+    "URGENT CORRECTION: earlier phase-20 values c_cap=.019149831342793466, mixture C_full=.26667962529/R_full=.114898988057 and root_B(c_H)=1.04875467>1 are RETRACTED (p_y double-counted). Corrected Pod V audit: C_full=.199885639488, target=1.206808258269, R_full=.403201620267, R_full/6=.0672002700445 > c_H=.027083737; root_B at c_H=exp(-.403201620267+6*.027083737)=.786078<1. Mixture is not an obstruction; no cap update; use c_H. Earlier mixture V=1 failure/cap claims also retracted.",
+    "Root table at c_H: H n3 rootA=rootB=1.000000; HxH n6=1.000000; H .6 .918173 both; p1^3 .586403 both; p1xp2 A .685706 B .680680; uniform n3 .131395 both; S62 A .859173 B .851871; S65 A .843443 B .836747; p* A .863316 B .854621; corrected mixture rootB .786078 (R_rep not computed). Formula root=exp(-R+n c_H). H remains tightest known per-coordinate R_full point; H/HxH saturate at c_H.",
+    "H/HxH saturation: H R_full=.08125121,n3 => per-n c_H; HxH=.16250242,n6 same per-n. C-sequence H [.58784718,1,1]; HxH [.58784718,1,1,.58784718,1,1]; every 3-window product .58784718=rho^3(c_H); V=1 equality all windows. Absolute H .08125121 < corrected mixture .40320162; per-n mixture .06720027>c_H. R_rep of mixture not computed; R_full cap only; H tightest R_full per-coordinate.",
+    "Low-degree potentials: full indicator basis spans all functions on finite prefix tree including exact backward V_rho; no 'no linear-indicator potential' theorem; full-state LP exact with root Eproduct/rho^n. V=1 passes/saturates H/HxH at c_H, fails at p1^4/p1^6 positive-probability intermediate prefixes (future x=5 triple C=1, M=1>rho^3(p1)=.609673 ratio1.64022); no corrected mixture V=1 claim. Csuf=W_B harmonic eigenvalue1; scaled Csuf/rho^{n-i} exact equality potential root C_full/rho^n. No p-independent low-degree V with root<=1 found; exact V depends on p,c,horizon.",
+    "Obstruction/missing lemma: no cap obstruction at c_H; all corrected checked roots<=1. Missing lemma: prove C_full<=e^{-target-c_H n} (or E[Z] bound) directly; Bellman LP with arbitrary V equivalent to target and provides no independent certificate. A/B distinction maintained; R_full valid H-L lower bound via E_x H(K_x)>=E_x[-ln C_x]>=-ln E_x C_x; R_full/R2 not ordered in general. No uniform proof R_full>=c_H n or R_rep>=c_H n; no counterexample. Any positive uniform c gives H-L>=c n, TRMI(c/ln theta)>0, conditional Theta<theta via Phase7. No Theta claim; corridor unchanged."
+  ],
+  "calibration": [
+    {
+      "test": "Corrected root table and mixture root",
+      "result": "H and HxH root=1 at c_H; other tested roots<1; corrected mixture R_full=.403201620267,R_full/6=.06720027,rootB=.786078<1; earlier c_cap/root1.04875 retracted",
+      "artifact": "scripts/01_potential_equivalence.py; outputs/01_potential_equivalence.json; outputs/01_run.log"
+    }
+  ],
+  "blocker": "No uniform proof of R_full>=c_H n or R_rep>=c_H n; no counterexample. Finite-DAG equivalence valid at c_H: root=exp(-R+n c_H); normalized Bellman certificate iff target; arbitrary V LP circular. H/HxH saturate at c_H; H tightest known per-coordinate R_full (.02708374); corrected mixture R_full=.403201620267, per-n .0672002700445>c_H, root .786078<1, no obstruction. Earlier c_cap=.01914983 and root1.04875 retracted. V=1 fails p1^4/p1^6; Csuf harmonic; no p-independent low-degree V with root<=1 found. Missing lemma: direct bound C_full<=e^{-target-c_H n} or E[Z] bound. No Theta(C7) claim; corridor unchanged.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_potential_equivalence.py",
+    "outputs/01_potential_equivalence.json",
+    "outputs/01_run.log"
+  ],
+  "claims": [
+    {
+      "text": "Finite-DAG Bellman equivalence at c_H: V_rho backward equality root=Eproduct/rho^n=exp(-R+n c_H); normalized certificate iff target bound; min root exact; arbitrary V LP circular",
+      "status": "proof",
+      "evidence": "README Sec1"
+    },
+    {
+      "text": "Urgent correction: mixture C_full=.199885639488,target=1.206808258269,R_full=.403201620267,per-n .06720027>c_H,root .786078<1; earlier c_cap=.01914983 and root1.04875 retracted; no cap update; use c_H",
+      "status": "correction",
+      "evidence": "README Sec2; outputs/01_potential_equivalence.json"
+    },
+    {
+      "text": "H/HxH root1 saturation at c_H; H tightest per-coordinate; all corrected tested roots<=1; no obstruction",
+      "status": "numeric",
+      "evidence": "README Sec2"
+    },
+    {
+      "text": "Full indicator basis includes exact V_rho; no no-linear theorem; V=1 fails p1^4/p1^6; Csuf harmonic; no p-independent low-degree V; V=1 mixture claim retracted",
+      "status": "proof/obstruction",
+      "evidence": "README Sec3"
+    },
+    {
+      "text": "Uniform proof R_full>=c_H n / R_rep>=c_H n | OPEN, no counterexample | proof-sketch",
+      "status": "proof-sketch",
+      "evidence": "README Sec3; blocker"
+    }
+  ]
+}

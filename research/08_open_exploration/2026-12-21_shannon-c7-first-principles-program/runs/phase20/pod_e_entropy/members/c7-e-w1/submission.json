@@ -1,0 +1,67 @@
+{
+  "member": "c7-e-w1",
+  "phase": 20,
+  "task": "task-129",
+  "status": "candidate",
+  "phase20_status": "Finite prefix-tree Bellman LP solved for n=1,2,3 candidates for operators A (C-collisions/R_rep) and B (path probabilities/R_full). LP min root exactly equals backward harmonic potential Eproduct/D=exp(-R+n c_H); terminal leaves1, root slack<=2.2e-15; nonconstant V root<1/leaves1 for all except H u1 (constant V=1). At c=c_H=.02708374 all tested n123 root<=1; H/HxH saturate at exactly1. CORRECTED nonproduct n6 mixture: C_full=.199885639488, R_full=.403201620267, R_full/6=.06720027>c_H; Phase19 c_cap=.01914983 RETRACTED. H remains tightest per-coordinate. No uniform proof; no unconditional Theta claim.",
+  "target": "Phase 20: finite prefix-tree LP for operator B path-prob and A C-collision on n=3 candidates and n=1/n=2; variables V(u) reachable prefixes; constraints V(u)-rho^-3 T V(u)>=0, terminal V>=1, objective min V(root); report min root, nonconstant V stats/slack for c=.02708374 and corrected cap; compare exact backward harmonic; verify nonproduct n6 mixture.",
+  "c_H": 0.02708373702955,
+  "c_cap_retracted": 0.0191498317,
+  "correction": {
+    "phase19_mixture_claim": "0.8 HxH + 0.2 H2xH2 had R_full=.11489899, c_cap=.01914983",
+    "status": "RETRACTED (double-counted p_y in Phase19 w2)",
+    "corrected": "C_full=.199885639488, target=1.206808258269, R_full=.403201620267, R_full/6=.067200270044>c_H.",
+    "consequence": "Use c=c_H=.02708374 only; ignore c_cap; H/HxH saturate at c_H; H remains tightest per-coordinate."
+  },
+  "phase20_findings": [
+    "Finite-DAG LP implemented for n=1,2,3 candidates: variables V(root),V(leaves); minimize V(root) s.t. V(root)-D^-1 sum_leaf w_leaf V(leaf)>=0, V(leaf)>=1, D=exp(-n Lambda ln(1/s)-n c_H). Operator A weights q-joint*prod C => sum=EZ; B weights p_x K_x(y)^2 => sum=C_full. Optimum V(leaf)=1, root=Eproduct/D, slack zero; LP min root matches exact backward harmonic to <=6e-15.",
+    "At c_H=.02708373702955 n123 roots (root_A/root_B): p1 .837013/.837013; p1^2 .700590/.700590; p2 .819230/.813225; n2 S20 .861070/.855459; p1^3 .586403/.586403; p1xp2 .685706/.680680; H u1 1.000000/1.000000; H s=.6 .918173/.918173; uniform n3 .131395/.131395; S62 .859173/.851871; S65 .843443/.836747; p* .863316/.854621. All <=1.",
+    "Nonconstant V stats: leaves count p1 11,p1^2 121,p2 77,S20 68,p1^3 1331,p1xp2 847,H147,Hdef147,uniform9261,S62 216,S65 257,p*509. For all except H: V(root)<1, all leaves=1 -> nonconstant (min root,max1,mean≈1); H V=1 constant. Root slack |<=2.2e-15; terminal slack0; LP root-harmonic diff<=6e-15.",
+    "n6 exact compressed/full tree: HxH leaves21609, EZ=C_full=.345564310301,R_rep=R_full=.162502422177, root_A=root_B=1.000000 at c_H. Nonproduct mixture leaves112945, EZ=.181015374163,C_full=.199885639488,R_rep=.502365052926,R_full=.403201620267,target=1.206808258269,Lambda=.341564751681,root_A=.711868,root_B=.786078 (<1); R_full/6=.067200270044>c_H. Old Phase19 .11489899/.01914983 void.",
+    "No lower R_full/n point found; known ratios: H/HxH .02708374; Hdef .05554; mixture .06720; p* .07945; S62 .08052; S65 .08650; S20 .10514; p2 .13046; p1 .20500; uniform .70360. H remains tightest per-coordinate at c_H. R_full valid lower bound on H-L; root_B<=1 <=> R_full>=n c_H.",
+    "Finite-DAG fact verified: arbitrary nonnegative V LP is equivalent to target, not an independent shortcut; backward potential V(u)=E[future product|u]/D^(blocks) harmonic, root=Eproduct/D^blocks. No positive-probability cycle/path violation; no uniform proof across candidates."
+  ],
+  "proof_attempt_steps": [
+    "Implemented edge/leaf prefix tree recursively for operators A/B and exact leaf weights; built and solved LP for n=1,2,3 candidates with scipy HiGHS.",
+    "Verified LP minimum root equals backward harmonic Eproduct/D and reported V arrays/slacks.",
+    "Computed HxH n6 and corrected nonproduct mixture exact leaf sums/roots; verified R_full=.403201620267 and R_full/6=.06720027>c_H; retracted old c_cap.",
+    "Checked all c_H roots <=1; H and HxH saturate; no lower R_full/n; no cycle counterexample."
+  ],
+  "missing_all_n_lemma": "Prove R_full>=c_H n (or R2/Rphi/R_rep>=c n) uniformly for all window global minimizers. Finite-DAG Bellman LP with terminal>=1/root<=1 is equivalent to this averaged inequality; arbitrary V no shortcut. At c_H all tested roots<=1 with H/HxH exact saturation. No proof; no counterexample. No unconditional Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "LP min root=harmonic at all n123 rows; H root=1, all others <1 at c_H; no root>1 after mixture correction.",
+    "Corrected mixture R_full=.403201620267, R_full/6=.06720027>c_H; root_B=.786078<1. Old R_full=.11489899/c_cap=.01914983 retracted.",
+    "No lower R_full/n than H .02708374; no cycle/path violation; no root>1 at c_H."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase20/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase19.md",
+    "submission.json",
+    "submission_phase19.json",
+    "scripts/bellman_lp.py",
+    "outputs/bellman_lp.json"
+  ],
+  "claims": [
+    {
+      "text": "Finite-DAG LP min root equals exact backward harmonic Eproduct/D; LP/HiGHS verified to <=6e-15 for n=1,2,3 candidates; terminal leaves1, root slack<=2.2e-15; nonconstant V for all except H constant",
+      "status": "proved algebra + numeric LP",
+      "evidence": "scripts/bellman_lp.py; outputs/bellman_lp.json; README.md sections 0-1"
+    },
+    {
+      "text": "At c_H=.02708374 all n123 roots<=1: H=1; Hdef .918173; uniform .131395; p* .854621(B)/.863316(A); p2 .813225/.819230; p1^3 .586403; etc; no root>1",
+      "status": "numeric exact leaf enumeration/LP; c_H only",
+      "evidence": "outputs/bellman_lp.json"
+    },
+    {
+      "text": "Corrected nonproduct mixture: C_full=.199885639488, R_full=.403201620267, R_full/6=.06720027>c_H, R_rep=.502365052926; roots A .711868/B .786078 at c_H; HxH roots1; Phase19 c_cap=.01914983 RETRACTED",
+      "status": "exact full-tree characterization + correction",
+      "evidence": "outputs/bellman_lp.json; README.md sections 0,2"
+    },
+    {
+      "text": "H remains tightest per-coordinate R_full at c_H=.02708374; no lower R_full/n point; no cycle/path counterexample; no uniform proof",
+      "status": "numeric comparison/open",
+      "evidence": "README.md sections 0,2-3"
+    }
+  ]
+}

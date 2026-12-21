@@ -1,0 +1,92 @@
+{
+  "script": "scripts/audit_certificates_phase20.py",
+  "phase": 20,
+  "mixture_Rfull_correction": {
+    "script": "mixture_rfull_audit (inline in phase20 outputs)",
+    "mixture": "p=0.8 HxH+0.2 H2xH2, H=ker(1,2,3 per block), H2=ker(1,2,4 per block); support 2401+2401 union overlap49 =4753; p normalized",
+    "m": 0.0007498995261957689,
+    "rowmass_min": 0.0007498995261957681,
+    "rowmass_max": 0.0007498995261957684,
+    "rowmass_mean": 0.0007498995261957682,
+    "rowmass_maxdev_from_m": 7.589415207398531e-19,
+    "C_full_correct_W2": 0.1998856394879452,
+    "C_full_peer_bug_W1": 0.3812981233877983,
+    "mu": 2.049388510088841,
+    "Lambda": 0.3415647516814735,
+    "target": 1.206808258268961,
+    "R_full_correct": 0.4032016202668427,
+    "R_full_per_n": 0.06720027004447378,
+    "cH": 0.027083737029551063,
+    "Rfull_minus_6cH": 0.24069919808953633,
+    "Rfull_per_n_gt_cH": true,
+    "claimed_phase19_Cfull": 0.26667963,
+    "claimed_phase19_Rfull": 0.11489899,
+    "claimed_c_cap": 0.0191498317,
+    "verdict": "CORRECT C_full=0.199885639 (W_xy^2) -> R_full=0.403201620 positive, per n 0.067200270 > c_H 0.027083737. Phase19 lead claim R_full=.11489899/Cfull=.26667963/c_cap=.01914983 is NOT reproduced; Phase19 mixture row entries double-count p_y and/or do not square W: peer Phase20 w2 uses W^1 giving Cfull=.381298123 and Rfull=-.2426345 (also wrong, overestimates C). Neither is correct; correct Cfull=.199885639, Rfull=.403201620. c_cap update to .01915 is UNFOUNDED; H per-n c=.02708374 remains best known lower per-n R_full among own/verified points."
+  },
+  "mixture_current_Ew1": {
+    "EZ": 0.18101537416320915,
+    "R_rep": 0.5023650529262624,
+    "C_full": 0.19988563948790736,
+    "R_full": 0.4032016202669628,
+    "Lambda": 0.34156475168149303,
+    "target": 1.20680825826903,
+    "leaves": 112945,
+    "c_cap_exact": 0.0672002700444938,
+    "root_A_cH": 0.7118681048347334,
+    "root_B_cH": 0.7860780446065331
+  },
+  "own_root_formula_checks_at_cH": {
+    "H_root_at_cH": 1.0000000000003064,
+    "HxH_root_at_cH": 1.0000000000003064,
+    "mixture_root_B_at_cH": 0.7860780446066282,
+    "mixture_root_A_at_cH_using_Ew1_Rrep": 0.7118681048347342
+  },
+  "bellman_potentials": {
+    "theory": "Finite DAG: W_A(pi)=E[remaining C product|pi], W_B(pi)=E[remaining path probability|pi] harmonic; V_rho=W/rho^{remaining} gives T V=rho3 V exactly, terminal1, root=e^{-R+cn}. Root<=1 iff R>=cn. Normalized super-solution terminal>=1/root<=1 equivalent to target; no universal independent-p shortcut.",
+    "V1": "False at positive-prob prefixes (p1 family max ratio1.640224); H/HxH saturate at cH; carried.",
+    "Ew1_LP_current": "Current bellman_lp.py after lead correction: LP constraints now give min_root=harmonic_root=e^{-R+cn} and root_slack ~0 (p1 .8370125904, p1^2 .7005900764, p2 B .8132252061/A .8192297677, H u1 .9999999999999976, p1^3 .5864027146, p1xp2 B .6806797363/A .6857056300, uniform .1313950268, S62 .8591732202, S65 .8434432368, p* .8633163594). LP root<=1 at cH for all tested points; H/HxH ~1 saturation. Earlier snapshot had reversed constraint sign and spurious min_root0 with negative slack; that artifact was fixed before final; do not cite old zero roots. Current root fields consistent with harmonic formula and no invalid certificate claimed.",
+    "Ew4_current": "E w4 bellman_roots.json corrected: min_Rfull_n_known is H n3 u1 R_full .0812512111/c_cap_Rfull .027083737; mixture_search/min_cap best lambda0 HxH .162502423/.02708373717; roots_gt1_cH only HxH 1.0000000178 floating tolerance (H root .9999999999999976 in Ew1); no ccap .01915 in current file. H remains tight at cH .027083737.",
+    "Ew2_stale": "E w2 01_potential_mixture.json still shows mix_0.8_H_H2 equal HxH .34556431/.16250242 (wrong; actual mixture C_full .199885639/R_full .403201620 from own audit and corrected Ew1 record) and c_cap_old .0191498317; cap_search best HxH .027083737. This Ew2 file is stale/internally inconsistent; do not cite mix point or old ccap.",
+    "Ew1_updated_n6_roots": {
+      "HxH": {
+        "Rfull": 0.16250242217699995,
+        "root_A_cH": 1.0000000000002067,
+        "root_B_cH": 1.0000000000003055,
+        "c_cap_exact": 0.027083737029499993
+      },
+      "mixture": {
+        "Rfull": 0.4032016202669628,
+        "root_A_cH": 0.7118681048347334,
+        "root_B_cH": 0.7860780446065331,
+        "c_cap_exact": 0.0672002700444938
+      }
+    },
+    "verdict": "At corrected cH all tested roots <=1 (H/HxH saturate1); mixture root .786<1; no universal strict potential/Vrho found; root<=1 finite-DAG equivalence, no proof across all global minimizers; no counterexample to R_full after correction; c_cap=.01914983 retracted."
+  },
+  "sos_handelman": {
+    "w1_handlung": {
+      "target": "actual symmetry-reduced SOS/Handelman certificate Q_C0star>=0 on P3",
+      "handelman_formulation": {
+        "group": "G=F7^3 translations x signed coordinate permutations (hyperoctahedral 48), |G|=16464",
+        "variables": "p=pH+B z, z in R^218 (nullspace of face equalities); inequalities g_i(z)=pH_i+(Bz)_i=p_i>=0, i=0..342",
+        "degree3_ansatz": "Q_C0star(z)=sum_{multiindex alpha, |alpha|<=3} c_alpha prod_i g_i(z)^{alpha_i}, c_alpha>=0",
+        "symmetry_reduction": "Q invariant under G; average representation -> nonnegative combination of orbit sums of monomials in p_i (g_i). Exact orbit counts (Burnside) degree0..3: [1,1,20,564]; cumulative 586 orbit variables.",
+        "equality_constraints": "must match Q_C0star polynomial in z; count = dimension of G-invariant polynomial space degree<=3 restricted to z (not assembled)",
+        "solver_status": "NOT RUN: assembling/expanding 586 orbit sums in z (dense orbit sums up to16464 terms; invariant polynomial basis) not completed in wrap. No certificate, no SDP/LP solver objective/gap, no dual/separation vector.",
+        "size_obstruction": "586 nonnegative orbit coefficients; dense orbit averaging and invariant monomial matching too heavy to assemble in remaining time. A full nonsymmetric Handelman degree3 basis would be ~6.8M monomials, so symmetry reduction to586 is the tractable target but still unassembled."
+      },
+      "P3_numerical_status": "Q_C0star>0 at all tested P3 points; H min L=.002224737484; 30 random vertices min .44569; SLSQP from uniform/H_eps/random starts no valid negative (one SLSQP status4 divergence infeasible ignored). No proof/certificate; no counterexample.",
+      "obstruction": "No actual SOS/Handelman certificate or dual gap produced. Remaining task: assemble 586-orbit Handelman LP (or sparse Gram SDP w2) and decide feasibility; if infeasible extract dual direction/separation.",
+      "correction_to_Phase19": "Phase19 w1 statement that no fixed C0 makes Q>=0 on all known Pn was wrong because only C_H and Cstar were tested; w4 C0*=.4048817487 gives positive L at H and p_outer (.00222474/.00222481), uniform6 .03989, HxH .15059. The cubic tangent route is not obstructed by known points; the certificate problem remains open."
+    },
+    "w1_verdict": "NO actual SOS/Handelman certificate and no dual gap produced; symmetry-reduced degree3 Handelman LP has 586 nonnegative orbit variables but equalities not assembled, LP not run; no PSD matrices/objective/gap; numeric Q>=0 sampled only; no proof.",
+    "w5_audit": {
+      "pass": true,
+      "discrepancies": [],
+      "formula": "Q_C0(p)/m^2 = 1 - ln C0 - C_full/C0 - target; target=E_q[a] ln(1/u1)=n Lambda ln(1/u1)"
+    },
+    "Q_status": "Q_C0=1-lnC0-C_full/C0-target<=R_full valid; C0*=.40488175 min sampled L +.0022247389 at H; no negative Q at tested C0*; Q at C1 negative at H is 1-C/R1 failure only, not R_full counterexample. No SOS/PSD/Handelman/dual/exact rational certificate; no proof/counterexample."
+  },
+  "verdict": "No complete proof. Mixture R_full corrected .403201620 (per n .067200270 > cH); old .11489899/c_cap.0191498317 invalid and retracted; R_rep mixture .181015 (R_rep .502365) from Ew1 not own-recomputed. Bellman finite-DAG harmonic potential equivalence only; V=1 false at p1 prefixes; current Ew1 LP roots equal harmonic roots and <=1 at cH; no universal potential certificate. No SOS/Handelman certificate produced (w1 not run, w2 not solved); sampled Q positive only. No R_full/R_J/R2 negative counterexample."
+}

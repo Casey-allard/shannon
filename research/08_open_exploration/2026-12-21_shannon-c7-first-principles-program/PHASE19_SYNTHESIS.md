@@ -13,8 +13,8 @@ prefix `x2=x3=x4=5`, weight `.02738429`; many other exact candidates fail.
 H u1 and H×H saturate ratio 1 (not a violation); Hdef/uniform pass.
 
 No positive-probability cycle/path makes R_rep/R_full nonpositive: the worst
-`C`-path ratio was `1.74768` at a non-product n6 point, but its R_full is
-still `.11489899>0`.  `V=1` failure is not a counterexample to the averaged
+`C`-path ratio was `1.74768` at a non-product n6 point, but its corrected
+R_full is `.40320162>0` (Phase 20 fixed a double-`p_y` bug).  `V=1` failure is not a counterexample to the averaged
 bounds.
 
 The Bellman potential route with arbitrary `V` is equivalent to the target:

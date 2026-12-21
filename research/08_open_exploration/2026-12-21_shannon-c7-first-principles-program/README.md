@@ -136,6 +136,10 @@ Dated entries, newest last. Record negative results too.
   Tangent cubic reduction correct; C0*≈.40488 positive on all known
   benchmarks; no SOS/B&B certificate yet. Pod V: 29 entries, 0 claims.
   See `PHASE19_SYNTHESIS.md`.
+- **2026-12-21 18:13 EST (Phase 20)** — Bellman arbitrary-V LP equivalent
+  to target; no strict potential. c_cap false lower cap retracted; H remains
+  tightest. Actual SOS/Handelman certificate still unbuilt; no Q<0 direction.
+  Pod V: 29 entries, 0 solution claims. See `PHASE20_SYNTHESIS.md`.
 
 ## Claims
 
