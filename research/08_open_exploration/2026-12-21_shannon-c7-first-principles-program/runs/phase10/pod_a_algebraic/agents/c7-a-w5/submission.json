@@ -1,0 +1,76 @@
+{
+  "agent": "c7-a-w5",
+  "role": "Phase-10 Pod A direct worker: independent verification/certification of entropy-gap / weak-TRMI constants, n=1 exact/interval minimizers, candidate checks, peer proof-step audit, definition checks.",
+  "phase": 10,
+  "task": "task-98",
+  "tree": "tree-6be26c8968d658d3",
+  "objects": [
+    {
+      "name": "u1_hyperplane_n3_certificate",
+      "definition": "H={x in Z7^3: x0+2x1+3x2=0 mod7}, |H|=49, p uniform on H, s=u1=1/(2cos(pi/7)). W_s=I+sA(C7), W3=W_s^{tensor3}; m3=min p^T W3 p=theta^-3, theta=7cos/(1+cos).",
+      "laws": {
+        "exact_KKT": "W1(u1) PSD (eigenvalues >=0, mode +-3 zero); W3 PSD; W3 p=m*1_all (max dev 6.9e-18); p>0 on H, so p global convex-QP minimizer",
+        "constants": "m=theta^-3=0.02738429342151753, L=3ln theta=3.5977856627401743, H=ln49=3.8918202981106265, c=(H-L)/3=0.09801154512348405, required c16=L/48=0.0749538679737536, H-17/16 L=0.0691730314491914",
+        "collision": "qx=||p||^2/m=(1/49)/m=0.745250678962933 <= m^(1/16)=exp(-L/16)=0.7986267379203957 (ratio .9331652); norm/m^(17/16)=.9331652; H-2ln7=0",
+        "KL": "E_q[a]=0.7642479631112, Lambda=E[a]/3=.254749321037, I_q=L-E[a]ln(1/u1)=3.14774861573446>0, TRMI ratio=(H-L)/I_q=.0934110919470123"
+      },
+      "calibration": {"source": "outputs/phase10_results.json"}
+    },
+    {
+      "name": "n1_exact_interval_certifiers",
+      "definition": "n=1 global minimizers of p^T W_s p on Delta_7 for s in [u1,3/5]; exact rational KKT enumeration over all nonempty supports; rigorous rational interval Branch-A certifier.",
+      "laws": {
+        "exact_rational": "at s=14/25,57/100,58/100,59/100,3/5: Branch A support {0,1,2,3,5}, p=(1,1-s,1-s,1,0,1+s-s^2,0)/(5-s-s^2), m=(1+s-s^2)/(5-s-s^2); unique global KKT candidate, exact arithmetic; all floors pass",
+        "interval_window": "s in rational bracket [0.55495813208737,3/5]: Branch-A H-17/16L lower .11134>0, H2-17/16L lower .070474>0, H-(2/3)ln7 lower .13356>0, H2-(2/3)ln7 lower .092693>0, qx interval [0.684728,0.862352]; rigorous Fraction interval/log enclosures",
+        "branch": "Branch A is global on (u1,.618...]; interval slightly extends below u1 and certifies positivity of Branch-A floor margins (enough for true window)"
+      },
+      "calibration": {"source": "scripts/entropy_cert.py; scripts/phase10_results.py; outputs/phase10_results.json"}
+    },
+    {
+      "name": "known_window_candidates_check",
+      "definition": "All 11 rows of Phase-10 Pod E entropy_gap_table + cap-collision rows, covering hyperplane/linear code, product laws, nonproduct KKT candidates, uniform n3.",
+      "laws": {
+        "all_pass": "11/11 rows satisfy H>=17/16 L_n, qx<=m_n^(1/16), H>=(2/3)n ln7; cap-collision all pass; tightest actual c and tightest H17 margin = u1 hyperplane H; no counterexample"
+      },
+      "calibration": {"source": "outputs/phase10_results.json candidates_check"}
+    },
+    {
+      "name": "peer_and_definition_checks",
+      "definition": "Read-only Phase-10 peer outputs w1..w4, lead; w3 CE/KL identities spot-checked at hyperplane; definitions I_q, m_n vs L_n, q_x vs norm^2 checked.",
+      "laws": {
+        "peers": "lead n1/n2 consistent; w2 exact n1 agrees, n2 c>0, any_c_nonpositive=false; w1 LP/Delsarte bounds no counterexample; w3 identities confirmed (marginals dev<7e-18, H-L=H(Y|X)-n Lambda ln(1/s) residual0, CE lower bound +.11745586>0); w4 25 configs any_violation=false",
+        "definitions": "I_q=L_n-n Lambda ln(1/s)=D(q||p tensor p)>=0 verified KL residual8e-15; m_n=min quadratic, L_n=-ln m_n; qx=||p||^2/m_n; H2=-ln||p||^2=L_n+ln(1/qx); no sign/constant error found"
+      },
+      "calibration": {"source": "outputs/peers_and_definitions.json"}
+    }
+  ],
+  "claims": [
+    {"claim": "u1 hyperplane H n=3 is a global minimizer (convex QP KKT: W1 PSD, W3p=m1, m=theta^-3) and reproduces c=.0980115451, qx=.74525068<=m^(1/16)=.79862674, H-17/16L=+.06917303, I_q=3.14774862, ratio=.09341109.", "status": "exact algebraic/KKT + numeric interval identities", "evidence": "scripts/phase10_results.py; outputs/phase10_results.json"},
+    {"claim": "All known window candidates pass all floors; tightest is u1 hyperplane H; no violation among hyperplane, product, nonproduct, uniform families and cap-collision table.", "status": "read-only candidate reproduction", "evidence": "outputs/phase10_results.json candidates_check"},
+    {"claim": "n=1 exact rational KKT enumeration certifies Branch A global at rational window points; rigorous rational-interval Branch-A certifier proves all entropy/collision/2/3 floors positive across [u1,3/5].", "status": "exact rational + rigorous interval certification", "evidence": "scripts/entropy_cert.py; outputs/phase10_results.json n1_check"},
+    {"claim": "Peer Phase-10 outputs consistent, no proof/counterexample; w3 Gibbs/kL/CE identities independently verified at hyperplane; w4 found no violation; w1/w2 no counterexample.", "status": "read-only verification + spot-check", "evidence": "outputs/peers_and_definitions.json"},
+    {"claim": "Definitions checked: I_q sign positive KL, m_n vs L_n, qx vs norm^2 and H2, required c=L/(16n); no error found.", "status": "verified", "evidence": "README §0, outputs/peers_and_definitions.json identity_checks"},
+    {"claim": "No uniform proof of entropy gap or collision floor for all n/global minimizers; no certified counterexample; n>=2 global optimality unproved.", "status": "open/blocked", "evidence": "README §3"}
+  ],
+  "verification": {
+    "status": "PASS",
+    "receipts": ["outputs/phase10_results.json", "outputs/peers_and_definitions.json"],
+    "u1": 0.5549581320873712, "theta": 3.3176672073940954,
+    "hyperplane_c": 0.09801154512348405, "hyperplane_qx": 0.745250678962933,
+    "hyperplane_m_pow_1_16": 0.7986267379203957,
+    "hyperplane_qx_le_m16": true,
+    "hyperplane_H_minus_17_16L": 0.0691730314491914,
+    "candidates_all_pass": true,
+    "n1_branchA_global_rational_points": true,
+    "n1_interval_all_floors_positive": true,
+    "peer_any_counterexample": false,
+    "definition_error_found": false
+  },
+  "blockers": [
+    "No proof of entropy-gap H>=(17/16)L_n or collision qx<=m_n^(1/16) for all global minimizers; no uniform c>0 proof.",
+    "Global optimality n>=2 not certified (w2 DNN gap; w1 LP insufficient); only n=1 exact/interval certified.",
+    "u1 hyperplane H is tightest known at c=.0980115451; uniform margin remains open."
+  ],
+  "artifacts": ["README.md", "submission.json", "scripts/entropy_cert.py", "scripts/phase10_results.py", "scripts/peers_and_definitions.py", "outputs/phase10_results.json", "outputs/peers_and_definitions.json"],
+  "verdict": "Phase-10 complete. Independently reproduced u1 hyperplane n3 constants and KKT/convex global certificate (c=.0980115451, qx=.74525068<=m^(1/16)=.79862674); all 11 known window candidates pass; built exact rational n=1 KKT certifier and rigorous rational-interval Branch-A certifier across [u1,3/5] (all entropy/collision floors positive); read-only peer checks consistent (w3 identities spot-checked residual0, w4 no violations); definitions including I_q sign and m_n vs L_n checked with no error. No counterexample or uniform proof; n>=2 global optimality remains open."
+}

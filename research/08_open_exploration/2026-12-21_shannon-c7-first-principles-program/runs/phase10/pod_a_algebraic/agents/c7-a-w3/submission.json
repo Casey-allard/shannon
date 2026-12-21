@@ -1,0 +1,29 @@
+{
+  "agent": "c7-a-w3",
+  "phase": "phase10",
+  "pod": "pod_a_algebraic",
+  "parent": "c7-pod-a",
+  "timeline": "tree-6be26c8968d658d3",
+  "task": "task-98",
+  "scope": "entropy-gap / weak-TRMI independent attack: nonlinear analytic inequalities for H>=L_n+c n or H>=(17/16)L_n at global minimizers",
+  "definitions": {
+    "W_s": "I+sA(C7), s in [u1,3/5], u1=1/(2cos(pi/7))=.5549581320873712, theta=7/(1+2u1)=3.3176672073940954",
+    "m_n": "m_n(s)=min_{p in simplex} p^T W_s^{otimes n} p",
+    "q": "q_xy=p_x p_y M_xy/m, M=W_s^{otimes n}; a=#adjacent coords; Lambda=E_q[a]/n; I_q=L_n-n Lambda ln(1/s); L_n=-ln m; H2=-ln||p||^2; q_x=||p||^2/m"
+  },
+  "claims": [
+    {"id": "W3P10-C1", "statement": "At any KKT (hence any global) minimizer p, the Gibbs coupling q_xy=p_x p_y M_xy/m has both marginals equal to p: Q_x=p_x(Mp)_x/m=p_x since (Mp)_x=m on supp(p), and symmetric for y. Hence I_q=2H(p)-H(q)=H(p)-H(Y|X).", "status": "proved", "evidence": "README Proposition 1; outputs/phase10_entropy_attack.json rowsum_max_dev_from_p=6.9e-18 at hyperplane"},
+    {"id": "W3P10-C2", "statement": "Exact identity H(p)-L_n = H(Y|X) - n Lambda_n ln(1/s).", "status": "proved", "evidence": "README Prop 2; verified to 4.4e-16 at u1 hyperplane n=3 (outputs/phase10_entropy_attack.json)"},
+    {"id": "W3P10-C3", "statement": "New nonlinear conditional-entropy lower bound: since M_xx=1, the conditional law Y|X=x has atom t_x=p_x/m_n, so H(Y|X)>=sum_x p_x h(p_x/m_n) and therefore H(p)-L_n >= sum_x p_x h(p_x/m_n) - n Lambda_n ln(1/s). At the tightest known candidate (u1 hyperplane n=3, uniform on 49-point coset) RHS = +0.11745586174404943 >0 (actual gap 0.2940346354). Uniform positivity c>0 not proved.", "status": "proved", "evidence": "README Prop 3 and section 2; outputs/phase10_entropy_attack.json sum_p_h=0.5674929087, nLamln1s=0.4500370470, bound_gap=+0.1174558617"},
+    {"id": "W3P10-C4", "statement": "Renyi/Holder obstruction: for every alpha>0, monotonicity of Renyi entropy under q's marginals p gives sum p^alpha <= m_n(s)^alpha/m_n(s^alpha) (alpha>1) or >= (alpha<1), yielding H(p)>=B_alpha=[alpha ln m_n(s)-ln m_n(s^alpha)]/(1-alpha) <= L_n (since s^alpha<=s and m_n nondecreasing for alpha>1, reverse for alpha<1). Thus the whole Renyi family yields only bounds <=L_n, no positive gap. alpha=2 gives trivial ||p||^2<=m^2/m(s^2); alpha->inf gives max_x p_x<=m_n(s) (max-atom bound).", "status": "proved", "evidence": "README section 3; outputs/phase10_entropy_attack.json renyi_obstruction"},
+    {"id": "W3P10-C5", "statement": "No proof of H>=L_n+c n (any c>0) or H>=(17/16)L_n was obtained; no counterexample found. Missing lemma: prove sum_x p_x h(p_x/m_n) >= n Lambda_n ln(1/s)+c n (equivalently H(Y|X)>=n Lambda_n ln(1/s)+c n) at all window global minimizers; max-atom bound alone insufficient (concentration at p_x=m gives h=0).", "status": "conjecture", "evidence": "README sections 4-5; outputs/phase10_entropy_attack.json verdict"},
+    {"id": "W3P10-C6", "statement": "Other nonlinear mechanisms attempted (KKT/product states, second-moment Var_q(a)=D_s^2 ln m/PZ, copositivity, tensor-product/marginal product) gave no new valid inequality beyond (CE); PZ/two-moment second-moment lemma remains open; no c<=0 global minimizer found.", "status": "conjecture", "evidence": "README section 4"}
+  ],
+  "blockers": [
+    "Prove uniform lower bound sum_x p_x h(p_x/m_n(s)) - n Lambda_n ln(1/s) >= c n >0 for all window global minimizers (would give entropy-gap H>=L_n+c n and conditional TRMI/Theta<theta).",
+    "Alternatively prove H>=(17/16)L_n, collision ||p||^2<=m_n^{17/16}, or PZ/two-moment lemma.",
+    "Renyi-monotonicity and max-atom-only bounds provably cannot yield positive gap; new global-minimizer structure beyond KKT is needed."
+  ],
+  "artifacts": ["README.md", "submission.json", "scripts/phase10_entropy_attack.py", "outputs/phase10_entropy_attack.json", "outputs/phase10_entropy_attack.run.log"],
+  "verdict": "Phase 10 independent nonlinear attack: proved q has marginals p and identity H-L=H(Y|X)-nLambda ln(1/s); derived new nonlinear bound H-L >= sum_x p_x h(p_x/m_n) - n Lambda ln(1/s), which is strictly positive (+0.11745586) at the tightest known candidate (u1 hyperplane n=3) but uniform c>0 remains open. Proved entire Renyi-monotonicity family gives only bounds <=L_n (no positive gap; alpha->inf only max-atom p_x<=m). No proof of any c>0 or 17/16 entropy gap and no counterexample; exact missing lemma is uniform positivity of the conditional-entropy/binary-entropy lower bound."
+}

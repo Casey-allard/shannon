@@ -1,0 +1,87 @@
+{
+  "agent": "c7-pod-a/c7-a-w1",
+  "role": "Phase 10 direct worker Pod A: u1 face of entropy-gap / weak-TRMI problem",
+  "tree_task": {"tree": "tree-6be26c8968d658d3", "phase": 10, "task": "task-98"},
+  "scope": "u1 face P_n of global minimizers at s=u1; targets ||p||^2<=7^{-2n/3} and H>=(17/16)L_n; no G_p.",
+  "objects": [
+    {
+      "name": "u1 face P_n",
+      "definition": "P_n={p in Delta_{7^n}: Fourier(p)(k)=0 for all k in B^n\\{0}}, B={0,+-1,+-2}, at s=u1=1/(2cos(pi/7)); affine dim 7^n-5^n, m_n(u1)=theta^{-n}, L_n=n ln theta.",
+      "laws": {
+        "normalization": "sum p=1, p>=0; Fourier support in {0} union modes with some coordinate +-3; theta=7/(1+2u1)=3.3176672073940954.",
+        "monotonicity": "P_n convex; entropy concave min at vertex, ||p||^2 convex max at vertex.",
+        "submultiplicativity": "N/A (quadratic form face)."
+      },
+      "calibration": {
+        "n1_p1": {"support": 5, "H": 1.52764, "norm2": 0.2308510081},
+        "n2_p2": {"support": 21, "H": 2.8465342631, "norm2": 0.0631731563, "floor_H": 2.5945468654, "floor_norm2": 0.0746797084, "target17H": 2.5484315111},
+        "n3_hyperplane": {"support": 49, "H": 3.8918202981, "norm2": 0.0204081633, "floor_H": 3.8918202981, "floor_norm2": 0.0204081633, "equality": true}
+      }
+    },
+    {
+      "name": "Box-line avoidance B^n",
+      "definition": "Projective lines L in F7^n with no nonzero vector in B^n; orthogonal hyperplanes H=L^perp yield uniform p in P_n iff L avoids B^n\\{0}.",
+      "laws": {
+        "normalization": "n=2: 8 lines, none avoids B^2\\{0}; n=3: 57 lines, 8 avoid B^3\\{0}, examples (1,2,3),(1,2,4),(1,3,2),(1,3,5),(1,4,2); |H|=49, norm2=1/49=7^{-2}=floor, H=ln49=2ln7=floor.",
+        "monotonicity": "N/A",
+        "submultiplicativity": "N/A"
+      },
+      "calibration": {"n2_avoiding": 0, "n3_avoiding": 8}
+    }
+  ],
+  "claims": [
+    {
+      "id": "P10-C1_box_line",
+      "statement": "All 8 projective lines in F7^2 meet B^2\\{0}, so no uniform line subgroup (size7) lies in P_2; in F7^3 exactly 8 of 57 projective lines avoid B^3\\{0}, and their orthogonal hyperplanes give uniform distributions in P_3 attaining the floor exactly (norm2=1/49=7^{-2}, H=ln49=2ln7).",
+      "status": "computer-assisted",
+      "evidence": "scripts/01_box_line_check.py; outputs/01_box_line_check.log; enum 8 lines n2,57 lines n3,8 avoid."
+    },
+    {
+      "id": "P10-C2_delsarte_lp_insufficient",
+      "statement": "Tensor Delsarte LP for collision bound gives ||p||^2 <= 0.3014166 (n1), 0.0908520 (n2), 0.0273843 (n3); H2 bounds 2.39852 (n2),3.59779 (n3) are strictly below floors 2.59455,3.89182. Linear/tensor LP is insufficient.",
+      "status": "computer-assisted",
+      "evidence": "scripts/02_lp_norm_certificate.py, 03_delsarte_lp_nd.py; outputs/02_lp_norm_certificate.log,03_delsarte_lp_nd.json/.log (HiGHS optimal: Smin n2=4.451746642, n3=9.392812644)."
+    },
+    {
+      "id": "P10-C3_n2_passes_all_known",
+      "statement": "Known nonlinear n=2 vertex p2 (support21) satisfies Fourier zeros to 1.5e-15, norm2=0.06317316<=0.07467971, H=2.84653426>=2.59454687 and >=2.54843151. Frank-Wolfe/SLSQP over P2 found best norm2=0.06317316 and min H=2.84653426 at p2; no violation.",
+      "status": "computer-assisted",
+      "evidence": "scripts/04_n2_face_opt.py; outputs/04_n2_face_opt.json/.log (120 LP vertex samples, 6 SLSQP seeds)."
+    },
+    {
+      "id": "P10-C4_sparse_l1_no_violation",
+      "statement": "Reweighted-L1 sparse face search: n=2 converged to support24, norm2=0.05463205, H=3.008276 (passes); n=3 observed iterates support125, norm2=0.01220214, H=4.564556 (passes floors). No face point with norm2>floor or H below floor/target found.",
+      "status": "numerical",
+      "evidence": "scripts/05_sparse_reweighted_l1.py; outputs/05_sparse_reweighted_l1.log and 05_sparse_reweighted_l1_summary.json (partial run stopped at close-out)."
+    },
+    {
+      "id": "P10-C5_no_proof_no_counterexample",
+      "statement": "No proof of ||p||^2<=7^{-2n/3} for all p in P_n and no counterexample found. The u1-face entropy-gap / weak-TRMI targets remain open; linear/tensor Delsarte LPs are insufficient.",
+      "status": "conjecture",
+      "evidence": "Summary of this report; missing lemma in README section 6."
+    }
+  ],
+  "blockers": [
+    "Prove ||p||^2 <= 7^{-2n/3} (equiv H2 >= (2/3)n ln7) for every p in u1 face P_n, or exhibit p with larger norm2 / lower H; no proof or counterexample yet.",
+    "Linear/tensor Delsarte LP gives only theta^{-n} caps and is insufficient for the (2/3)n ln7 floor.",
+    "Global weak-TRMI/entropy gap for s>u1 and all n remains open; no unconditional Theta(C7) bound."
+  ],
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_box_line_check.py",
+    "scripts/02_lp_norm_certificate.py",
+    "scripts/03_delsarte_lp_nd.py",
+    "scripts/04_n2_face_opt.py",
+    "scripts/05_sparse_reweighted_l1.py",
+    "outputs/01_box_line_check.log",
+    "outputs/02_lp_norm_certificate.log",
+    "outputs/03_delsarte_lp_nd.json",
+    "outputs/03_delsarte_lp_nd.log",
+    "outputs/04_n2_face_opt.json",
+    "outputs/04_n2_face_opt.log",
+    "outputs/05_sparse_reweighted_l1.log",
+    "outputs/05_sparse_reweighted_l1_summary.json"
+  ],
+  "verdict": "u1 face P_n attacked via box-line enumeration, Delsarte LPs, n=2 vertex optimization and reweighted-L1 sparse search. No proof and no counterexample found. Exact: n=2 no line subgroup avoids B^2; n=3 8 hyperplane uniform distributions attain both floors exactly (norm2=1/49=7^{-2}, H=ln49=2ln7). Nonlinear n=2 p2 (support21) passes all floors: norm2=0.06317316<=0.07467971, H=2.84653426>=2.59454687>=(17/16)L2=2.54843151; Frank-Wolfe/SLSQP 120 samples found no worse vertex. Delsarte LP bounds are too weak (H2 bounds 2.39852/3.59779 vs floors2.59455/3.89182). Sparse L1 iterates pass. Missing lemma: weight-sensitive Fourier/nonnegativity inequality ||p||^2<=7^{-2n/3}; no finite-level/Theta bound claimed."
+}

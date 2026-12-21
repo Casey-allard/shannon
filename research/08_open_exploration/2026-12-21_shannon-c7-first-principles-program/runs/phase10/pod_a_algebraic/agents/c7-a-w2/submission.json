@@ -1,0 +1,138 @@
+{
+  "agent": "c7-a-w2",
+  "role": "Phase 10 direct worker, Pod A (lead c7-pod-a), task-98, tree tree-6be26c8968d658d3; entropy-gap / weak-TRMI independent attack for s in [u1,3/5]",
+  "objects": [
+    {
+      "name": "n=1 global minimizer m1(s)",
+      "definition": "m_1(s)=min_{p in Delta_7} p^T W_s p, W_s=I+sA(C7), s in [u1,3/5], u1=1/(2cos(pi/7)).",
+      "laws": {
+        "normalization": "exact global minimizer via finite support KKT enumeration; dual slacks checked.",
+        "monotonicity": "not applicable",
+        "submultiplicativity": "not applicable"
+      },
+      "calibration": {
+        "support": [
+          0,
+          1,
+          2,
+          3,
+          5
+        ],
+        "formula": "m1(s)=(1+s-s^2)/(5-s-s^2), D=1+s-s^2; p=[m/D,m(1-s)/D,m(1-s)/D,m/D,m] on S",
+        "rational_examples": {
+          "14/25": "779/2579=0.3020550601",
+          "29/50": "3109/10209=0.3045352140",
+          "3/5": "31/101=0.3069306931",
+          "57/100": "12451/41051"
+        },
+        "u1_m1": 0.3014166091678203,
+        "c_range": [
+          "0.328376",
+          "0.330531"
+        ],
+        "gap17_positive": true
+      }
+    },
+    {
+      "name": "n=2 candidates and DNN lower bounds",
+      "definition": "m_2(s)=min_{p in Delta_49} p^T (W_s tensor W_s) p; exact rational KKT candidates at rational s from Phase-9 n2_minimizers; DNN copositive relaxation max m s.t. A-mJ=P+N, P PSD,N>=0.",
+      "laws": {
+        "normalization": "KKT candidate is feasible upper bound; DNN gives lower bound; global optimality not certified.",
+        "monotonicity": "not applicable",
+        "submultiplicativity": "not applicable"
+      },
+      "calibration": {
+        "s_u1": {
+          "m": 0.090851972,
+          "H": 2.846534,
+          "c": 0.224005,
+          "gap17": 0.298103,
+          "ratio": 0.206456,
+          "product_tie": true
+        },
+        "s0.56": {
+          "m": 0.091162998,
+          "product_m1sq": 0.09123726,
+          "H": 2.826457,
+          "c": 0.215676,
+          "gap17": 0.281657,
+          "ratio": 0.197646,
+          "DNN_lb": 0.09085207397,
+          "nonproduct_beats_product": true,
+          "exact_KKT": true
+        },
+        "s0.58": {
+          "m": 0.092265388,
+          "product_m1sq": 0.0927417,
+          "H": 2.777767,
+          "c": 0.19734,
+          "gap17": 0.245738,
+          "ratio": 0.179102,
+          "DNN_lb": 0.09085221,
+          "nonproduct_beats_product": true,
+          "exact_KKT": true
+        },
+        "s0.60": {
+          "m": 0.09325707,
+          "product_m1sq": 0.09420645,
+          "H": 2.735466,
+          "c": 0.181535,
+          "gap17": 0.214796,
+          "ratio": 0.163601,
+          "DNN_lb": 0.09085115,
+          "nonproduct_beats_product": true,
+          "exact_KKT": true
+        }
+      }
+    },
+    {
+      "name": "n=3 structured rows and entropy-gap samples",
+      "definition": "prior Phase-9 structured n=3 candidates and c=(H-L_n)/n, gap17, ratio.",
+      "laws": {
+        "normalization": "candidate values only; no global proof.",
+        "monotonicity": "not applicable",
+        "submultiplicativity": "not applicable"
+      },
+      "calibration": {
+        "min_window_c": 0.0980115451,
+        "min_at": "u1 H n=3",
+        "n3_s0.60_pstar_c": 0.16279,
+        "all_c_positive": true,
+        "all_gap17_positive": true
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "P10-N1",
+      "statement": "For all rational s in [u1,3/5] tested, the n=1 global minimizer is exactly support {0,1,2,3,5} with m1(s)=(1+s-s^2)/(5-s-s^2), p=[m/D,m(1-s)/D,m(1-s)/D,m/D,m], D=1+s-s^2; exact rational KKT solve + dual feasibility over all 127 supports. c=(H-L1) in [0.3284,0.3305], gap17>0.",
+      "status": "proved",
+      "evidence": "scripts/entropy_gap_analysis.py; outputs/entropy_gap_analysis.json."
+    },
+    {
+      "id": "P10-N2",
+      "statement": "n=2 exact rational KKT candidates: m2(u1)=0.090851972 (tied with product p1^p1); for s=.56,.58,.60 non-product candidate m2 < m1(s)^2 (0.091163 vs .091237; .092265 vs .092741; .093257 vs .094206), so m_n=m1^n fails for s>u1. c decreases .224->.1815, gap17/ratio positive. DNN copositive lower bounds ~.090852 below candidates; global optimality not certified.",
+      "status": "computer-assisted",
+      "evidence": "outputs/entropy_gap_analysis.json; exact rational KKT at rational s from Phase-9; SCS DNN bounds (floating point)."
+    },
+    {
+      "id": "P10-GAP",
+      "statement": "No sampled window candidate (n=1,2,3) violates H>=(17/16)L_n or has c<=0. Minimum observed c=0.0980115451 at u1 H n=3 (prior); n=1 c~.33; n=2 c .18-.22. No certified counterexample; no all-n proof.",
+      "status": "numerical",
+      "evidence": "outputs/entropy_gap_analysis.json including prior n3 c_table rows; README."
+    }
+  ],
+  "blockers": [
+    "No rigorous global certificate for n>=2 StQP minimizers: DNN copositive relaxation gap ~3e-4 at n=2 s=.56; higher copositive hierarchy or interval branch-and-bound needed.",
+    "All-n / global-minimizer proof of entropy gap H>=(17/16)L_n or any c>0 remains open; no counterexample found.",
+    "Exact global n=1 formula valid on tested rational s; algebraic u1 handled numerically."
+  ],
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/entropy_gap_analysis.py",
+    "outputs/entropy_gap_analysis.json",
+    "outputs/entropy_gap_analysis.log"
+  ],
+  "verdict": "Independent attack: n=1 global minimizer exact formula m1=(1+s-s^2)/(5-s-s^2), support {0,1,2,3,5}, c~.33. n=2 exact rational KKT candidates show non-product minimizers beat product for s>u1 (m2=.091163<.091237 at .56; .093257<.094206 at .6), c decreases .224->.1815; DNN lower bounds ~.090852 give numerical bracket but not global closure. n=3 structured prior tightest c=.0980 at u1 H. No violation of H>=(17/16)L_n or c<=0 found; no proof/counterexample. Missing: global StQP certificates and all-n global-minimizer entropy proof."
+}

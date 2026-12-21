@@ -88,6 +88,12 @@ Dated entries, newest last. Record negative results too.
   open and Θ(C7) corridor unchanged. Entropy-gap/weak-TRMI remains unproved,
   no certified-global counterexample. Pod V: 40 entries, 0 solution claims.
   See `PHASE9_SYNTHESIS.md`.
+- **2026-12-21 16:25 EST (Phase 10)** — Entropy-gap proof sprint: no proof of
+  any positive weak-TRMI constant, no certified counterexample. New
+  Gibbs-coupling CE bound and Paley–Zygmund target; linear/copositive-degree-2/
+  LSI relaxations shown insufficient; n=1 global solved; n=2 nonproduct KKT
+  beats product. α(Q_H²)=21 remains exact finite. Pod V: 38 entries, 0
+  solution claims. See `PHASE10_SYNTHESIS.md`.
 
 ## Claims
 

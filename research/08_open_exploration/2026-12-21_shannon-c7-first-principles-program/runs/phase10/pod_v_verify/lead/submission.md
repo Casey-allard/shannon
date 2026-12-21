@@ -1,0 +1,9 @@
+# c7-pod-v — Phase 10 lead submission
+
+**Answer: NO complete proof of Theta(C7) exists in audited Phase-10 material.** Corridor unchanged `3.2588407547461085 <= Theta(C7) <= vartheta(C7)=3.3176672073940954`; ledger 38 entries, 0 solution claims.
+
+Deliverables: `PHASE10_VERIFICATION.md`, `CLAIM_LEDGER.md/json`, `ROSTER.json`, `POD_REPORT.md/json`, `README.md`; six member dirs with README/submission/scripts/outputs.
+
+**Results:** grand proof sprint on entropy-gap/weak-TRMI/PZ produced NO proof and NO certified-global counterexample: no uniform beta>0 TRMI, no H≥L_n+c n, no PZ E2 condition, no H≥(17/16)L_n, no H≥(2/3)nln7. PZ actual-E2 passes 28/28 window candidates vs mean-only 11/28, tightest S62 margin +.042234; outside crystals fail; H/Hdef/p1 D=0 extremal obstruction prevents pure moment proof. Envelope total second-derivative E2 identity REFUTED (exact n1 BranchA counterexample −.02219896 vs actual .229958); fixed-p identity and E_a=s m'/m only. p1 phase9 threshold .054809 artifact; correct E2=nE=.234113/PZ E2max=.758983. Pod S: 8 lines/56 cosets, p_H single-swap isolated 14406, max-atom p0=θ^-3>1/49 (p_x≤1/49 false), n2 fill bound weak, copositive min-c≈θ^-2 needs no cert below target; naive degree-2 SOS impossible. Pod A: CE inequality valid pointwise RHS+.117455862>0, uniformity open; n1 exact minimizer; n2 non-product KKT m<m1² not global certified; relaxations >target. Carried alpha(Q_H²)=21 finite only; theta(Q) open; theta-tightness OPEN; no Θ(C₇) bound. H3/G_p/Q~ carried.
+
+**Corrections:** P10-CORR-REGISTER (envelope derivative identity false; p1 artifact now correctly diagnosed; root E p1⊗p2/S20² typos; PZ 28/28 vs11/28; D=0 extremal obstruction; copositive literal max-c unbounded→min-c≈θ^-2; max-atom p_x≤1/49 false; CE uniform positivity open; Pod S/A negative coverage only). See `PHASE10_VERIFICATION.md` §2, `POD_REPORT.md` §2.

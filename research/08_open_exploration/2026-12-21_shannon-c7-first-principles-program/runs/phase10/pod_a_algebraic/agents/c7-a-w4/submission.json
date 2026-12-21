@@ -1,0 +1,69 @@
+{
+  "agent": "c7-a-w4",
+  "role": "Pod A direct worker, Phase 10: independent counterexample search / nonconvex global optimization for entropy-gap and weak-TRMI",
+  "phase": "phase10",
+  "objects": [
+    {
+      "name": "Entropy-gap / weak-TRMI candidate tests on d-representation energy minimizers",
+      "definition": "W_s=I+sA(C7), m_n(s)=min_{p in Delta} p^T W_s^{tensor n}p, L_n=-ln m_n(s), H=-sum p log p, q_xy=p_x p_y W^{tensor n}_xy/m_n, a=#adjacent coordinates, E_a=E_q[a], Lambda_n=E_a/n, I_q=L_n-n Lambda_n ln(1/s), q_x=||p||^2/m_n, H2=-ln||p||^2, c=(H-L_n)/n. Targets: H>=(17/16)L_n, q_x<=m_n^{1/16} (||p||^2<=m_n^{17/16}), c>0, in window n=1..5, s in [u1,.6], u1=1/(2cos(pi/7))=.5549581320873712.",
+      "laws": {
+        "normalization": "p in probability simplex on 7^n states; q defined by conditioning W_s^{tensor n} on p (q_xy=p_xp_y W_xy/m_n) is a probability distribution for s>0.",
+        "monotonicity": "Not a graph functional; H>=H2 always; c=(H-L)/n=Delta_n.",
+        "submultiplicativity": "Not applicable; tensor powers used only to build product seeds."
+      },
+      "calibration": {
+        "fast_library": "scripts/fast_entropy.py matrix-free W_s^{tensor n} for n<=5 matches dense Phase-9 entropy_lib.features to 0-2e-16 on n=1,2,3 random tests (scripts/check_fast.py).",
+        "search": "scripts/phase10_search.py: 25 (n,s) configs, n=1,2,3 all s in {u1,.56,.57,.58,.59,.6}; n=4 at u1,.56,.58,.60; n=5 at u1,.57,.60; 6-18 Dirichlet/product/structured seeds each.",
+        "violations": "any_violation=false; overall_violations=[] across all 25 configs; all candidates c>0, gap17>0, q_x/m^{1/16}<1, norm2/m^{17/16}<1."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "P10-W4-C1",
+      "statement": "Matrix-free fast tensor library for W_s^{tensor n} (n<=5) is validated against the dense Phase-9 entropy_lib: energies and features m,H,q_x,E,I_q agree to 0-2.2e-16 on n=1,2,3 random probability vectors.",
+      "status": "computer_assisted",
+      "evidence": "scripts/fast_entropy.py, scripts/check_fast.py; output observed diff 0.0 for energy and <=2.2e-16 for Iq."
+    },
+    {
+      "id": "P10-W4-C2",
+      "statement": "Multi-start analytic-gradient projected FISTA search (nonconvex quadratic p^T W_s^{tensor n}p on simplex; 6-18 seeds per config; 25 configs) over n=1..5, s in [u1,.6] found NO counterexample: any_violation=false; every converged candidate has c>0, H>(17/16)L, q_x<m^{1/16}, norm2<m^{17/16}. Best/minimum observed: min c over all candidates .098012 (n=3 pH at u1); min gap17 .069173 (n=3 pH at u1); max qx/m^{1/16} ~.88; all margins positive.",
+      "status": "numerical",
+      "evidence": "scripts/phase10_search.py -> outputs/phase10_search.json (configs 28 rows, overall_violations empty)."
+    },
+    {
+      "id": "P10-W4-C3",
+      "statement": "Search recovers known global/structured values: n=3 s=u1 m_best=0.02738429342=theta^-3; n=1/2 s=u1 m=0.3014166092/0.0908519723; n=3 s=.6 m_best=0.0284379907 matches prior pstar candidate; n=4 s=u1 m=0.0082540809; n=5 s=u1 m=0.0024879171 (pH tensor p2s6). These are numerical matches, not new exact certificates.",
+      "status": "numerical",
+      "evidence": "outputs/phase10_search.json; prior Phase8/9 exact checkpoints."
+    },
+    {
+      "id": "P10-W4-C4",
+      "statement": "Non-product/correlated seeds (n2 minimizer p2, hyperplane pH, pstar, S62/S65) lower the energy m_n(s) relative to pure p1^{tensor n} product seeds for s>u1 (n=2,3,4,5): e.g. n2 at s=.56 m=.091163 vs product .091237; n3 pstar at .57-.6; n4/n5 p2-minimizer tensor products. All correlated minimizers still satisfy entropy-gap and collision floors with positive margins; none violates.",
+      "status": "numerical",
+      "evidence": "outputs/phase10_search.json fields correlated_beats_product and product_seed_best_m; rows for s>.u1."
+    },
+    {
+      "id": "P10-W4-C5",
+      "statement": "No certified-global counterexample to entropy-gap/weak-TRMI is obtained; for n=3..5, s>.u1 the found minima are numerical multi-start local minima (not certified global). No proof of the entropy-gap/collision floors is obtained either.",
+      "status": "numerical",
+      "evidence": "README sections 1-2; phase10_search.json."
+    }
+  ],
+  "blockers": [
+    "No counterexample found; proof of entropy-gap H>=(17/16)L or collision q_x<=m^{1/16} or any positive linear gap c>0 remains open.",
+    "Global optimality of m_n(s) is not certified for n>=3, s>.u1; multi-start FISTA gives upper approximations and local minima only.",
+    "Need a proof / certified lower bound on H-L_n over all global minimizers, or certified-global counterexample."
+  ],
+  "artifacts": [
+    "runs/phase10/pod_a_algebraic/agents/c7-a-w4/README.md",
+    "runs/phase10/pod_a_algebraic/agents/c7-a-w4/submission.json",
+    "runs/phase10/pod_a_algebraic/agents/c7-a-w4/scripts/fast_entropy.py",
+    "runs/phase10/pod_a_algebraic/agents/c7-a-w4/scripts/check_fast.py",
+    "runs/phase10/pod_a_algebraic/agents/c7-a-w4/scripts/check_seeds.py",
+    "runs/phase10/pod_a_algebraic/agents/c7-a-w4/scripts/phase10_search.py",
+    "runs/phase10/pod_a_algebraic/agents/c7-a-w4/scripts/validate_deliverables.py",
+    "runs/phase10/pod_a_algebraic/agents/c7-a-w4/outputs/phase10_search.json"
+  ],
+  "verdict": "Independent counterexample search over n=1..5, s in [u1,0.6] using matrix-free exact-gradient multi-start projected FISTA on the nonconvex energy p^T W_s^{tensor n}p found NO violation of entropy-gap H>=(17/16)L, positive c=(H-L)/n, collision q_x<=m^{1/16}, or norm bound. 25 configs (n=1,2,3 all 6 s values; n=4 four s; n=5 three s; 6-18 seeds including uniform, p1/p2 minimizers, hyperplane pH, pstar, S62/S65, tensor products and random Dirichlet) all satisfied every floor; smallest observed c=.098012 and gap17=.069173 at n=3 pH s=u1; max qx/m^{1/16}~.88. Search recovers known values (n=3 u1 m=theta^-3=.02738429342; n=2 u1 .0908519723; n=3 .6 pstar .0284379907). Non-product/correlated seeds lower energy relative to pure p1-power products for s>u1 but also pass all floors. No certified-global counterexample; global optimality open for n>=3 s>.u1; no proof obtained either. Functions all numerical float64."
+}

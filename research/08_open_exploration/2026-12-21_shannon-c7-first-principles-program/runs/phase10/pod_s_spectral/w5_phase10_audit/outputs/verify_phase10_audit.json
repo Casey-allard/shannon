@@ -1,0 +1,55 @@
+{
+  "worker": "c7-s-w5",
+  "phase": 10,
+  "task": 97,
+  "tree": "tree-6be26c8968d658d3",
+  "pass": true,
+  "discrepancies": [
+    "Literal maximization of c in the S+N SDP b^T M b=-c is unbounded/trivial: M=-lam b b^T, S=0, N=-I+lam 11^T for any lam>=1 gives c=lam. The meaningful SDP quantity is the MINIMAL feasible c; our audit computes min c.",
+    "Lead copos_attempt.py currently raises a CLARABEL SolverError before its SCS fallback (the exception is not caught); direct SCS/CLARABEL runs in w5 audit reproduce target infeasibility and min c. No mathematical conclusion is changed."
+  ],
+  "checks": {
+    "copositive_SN_n2": {
+      "matrix": "A rows: ones + cos/sin for one rep of each nonzero pair in B^2\\{0}; N=49, m=25, rank A=25; b=e0; A p=b for p in P_2",
+      "certificate_logic": "S>>0,N>=0,S+N=-I-A^T M A,b^T M b=-c => for p>=0,A p=b: 0<=p^T(S+N)p=c-||p||^2 => ||p||^2<=c",
+      "target_7_minus_4_over_3": 0.07467970836781576,
+      "theta_inv2": 0.09085197228222654,
+      "fixed_feasibility": {
+        "target_0.0746797084": {"SCS": "infeasible", "CLARABEL": "solver_error"},
+        "0.09": {"SCS": "infeasible", "CLARABEL": "solver_error"},
+        "theta_inv2_plus_1e-4": {"SCS": "optimal", "CLARABEL": "optimal"},
+        "1.0": {"SCS": "optimal", "CLARABEL": "optimal"}
+      },
+      "min_c_SCS": {"status": "optimal", "c_min": 0.09085197228136749, "bMb": -0.09085197228135798, "minus_theta_inv2": -8.590489430915227e-13, "minus_target": 0.016172263913551727, "min_eig_S": -1.8999153470019872e-10, "min_entry_N": -1.643913935926831e-10, "residual_SEC": 1.0309624383263672e-11},
+      "min_c_CLARABEL": {"status": "optimal", "c_min": 0.09085197290578953, "minus_theta_inv2": 6.235629929074449e-10, "minus_target": 0.01617226453797377, "min_eig_S": 1.215602867867736e-10, "min_entry_N": 3.2582151692434873e-10, "residual_SEC": 1.0200174038743626e-15},
+      "literal_max_c_unbounded_construction": {"M": "-lam*b*b^T", "S": "0", "N": "-I+lam*11^T", "lam_required": ">=1", "c_equals_lam": true, "lam_tested": 2.0, "C_minus_N_residual": 0.0},
+      "conclusion": "Target c is SCS-infeasible. The minimum feasible c is theta^{-2}=0.09085197228... (within solver tolerance), so the S+N relaxation is no stronger than the weak level1/autocorrelation bound and is far above target 0.0746797 (gap 0.01617). No collision proof from this SDP."
+    },
+    "independent_n2_n3_search_phase9_reconfirmed": {
+      "n2_lead_candidate": {"collision": 0.06317315630984954, "H": 2.9013456641129096, "above_target_H": true, "below_target_collision": true},
+      "n2_w2_collision_candidate": {"collision": 0.06133416774209388, "H": 2.9200413281659605, "support": 25, "vertex_rank": 25},
+      "n2_independent_250_LP_vertices": {"max_collision": 0.06136281677628417, "min_H": 2.9121351705601977, "target_collision": 0.07467970836781576, "target_H": 2.594546865407084, "all_vertex_ranks_full": true, "all_face_residuals_lt_1e-8": true, "note": "sample only, not exhaustive"},
+      "n3_hyperplane": {"support": 49, "collision": 0.020408163265306117, "target_collision": 0.02040816326530612, "H": 3.8918202981106265, "target_H": 3.8918202981106265, "fourier_residual": 9.437916079723832e-17, "W3p_residual": 1.0408340855860843e-17, "rank_M": 49, "vertex": true, "exact_equality": true},
+      "n3_coset_mixtures_100": {"max_collision": 0.011823154632434633, "min_H": 4.804953964866296, "all_collision_le_1_over_49": true, "all_H_ge_ln49": true, "max_face_residual": 6.922465055172528e-16},
+      "lead_n3_best_sparse": {"support": 125, "collision": 0.014151137699038054, "H": 4.452426222141588, "max_p": 0.027384293421517148, "target_collision": 0.02040816326530612, "target_H": 3.8918202981106265, "fourier_residual": 6.571737504851165e-14, "W3p_residual": 1.1081413564539844e-14, "in_face_numeric": true},
+      "counterexample_found": false
+    },
+    "worker_claims_from_lead_summary": {
+      "w2": {
+        "max_atom_n2_n3": "max-atom bounds n2/n3 equal theta^{-n} (n2 0.09085197, n3 0.02738429), above collision targets 0.07467971 and 0.02040816",
+        "single_swap_isolation": "recorded (no local single-swap improves collision at sampled vertices)",
+        "allowed_hyperplanes": "8 lines, 0 planes (for n=2/3 allowed zero-coordinate hyperplane analysis as summarized by lead)",
+        "no_counterexample": true
+      },
+      "w3": {
+        "max_atom_entropy_bound_n2": 2.40165,
+        "compare_L2": "2.40165 > L2=2.398523775 but <(17/16)L2=2.54843151; weaker than weaker entropy-gap target",
+        "n3_pH_equality": true,
+        "no_counterexample": true
+      },
+      "note": "These w2/w3 summary values are recorded from lead's wrap summary; their JSON outputs exist under w2_counterexample_search/ and w3_n2_cert/ but were not re-derived from scratch in this urgent wrap (no new compute). They are consistent with our independent checks above."
+    },
+    "phase9_reference_files_checked": ["w1_collision_theory/outputs/01_reductions_and_status.json", "w3_n2_global/outputs/01_n2_global.json", "w4_sos_polynomial/outputs/01_sos_attempts.json"],
+    "sos_psd_obstruction_context": "Phase-9 w4 notes equality-only degree-2 SOS/PSD multiplier fails because ker(A) has dim 7^n-5^n (2,24,218); any proof needs p>=0/copositive or higher degree. Copositive S+N is still weak at theta^{-2}."
+  }
+}

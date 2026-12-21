@@ -1,0 +1,82 @@
+{
+  "constants": {
+    "u1": 0.5549581320873712,
+    "theta": 3.317667207394095,
+    "ln_theta": 1.199261887580058,
+    "ln7": 1.9459101490553132,
+    "entropy_gap_target_per_n": 1.2742157555538116,
+    "H_floor_target_per_n": 1.297273432703542,
+    "collision_floor_target": 0.27327588325319846,
+    "weak_collision_target_theta_minus_17_over_16": 0.27965019635931665
+  },
+  "known_points": [
+    {
+      "name": "n1 p1",
+      "n": 1,
+      "H": 1.5276377847952858,
+      "L": 1.199261887580058,
+      "H_per_n": 1.5276377847952858,
+      "H_minus_17_16_L": 0.25342202924147417,
+      "H_minus_2_3_n_ln7": 0.23036435209174377,
+      "collision": 0.23085100810568696,
+      "collision_target_7_minus_2n_over3": 0.27327588325319846,
+      "collision_weak_theta_minus_17n_over16": 0.27965019635931665,
+      "passes_weak_collision": true,
+      "passes_entropy_gap": true
+    },
+    {
+      "name": "n2 p2",
+      "n": 2,
+      "H": 2.8465342631413355,
+      "L": 2.398523775160116,
+      "H_per_n": 1.4232671315706678,
+      "H_minus_17_16_L": 0.2981027520337123,
+      "H_minus_2_3_n_ln7": 0.2519873977342515,
+      "collision": 0.0631731563098496,
+      "collision_target_7_minus_2n_over3": 0.07467970836781576,
+      "collision_weak_theta_minus_17n_over16": 0.07820423232380436,
+      "passes_weak_collision": true,
+      "passes_entropy_gap": true
+    },
+    {
+      "name": "n3 p_H",
+      "n": 3,
+      "H": 3.8918202981106265,
+      "L": 3.597785662740174,
+      "H_per_n": 1.2972734327035422,
+      "H_minus_17_16_L": 0.06917303144919185,
+      "H_minus_2_3_n_ln7": 0.0,
+      "collision": 0.02040816326530612,
+      "collision_target_7_minus_2n_over3": 0.02040816326530612,
+      "collision_weak_theta_minus_17n_over16": 0.02186982892548151,
+      "passes_weak_collision": true,
+      "passes_entropy_gap": true
+    }
+  ],
+  "proof_structure_observations": {
+    "pointwise_only": "p_x<=theta^{-n} implies H>=H_inf=nln theta; gap to target is 6.25%. For any a=theta^{-n}, a distribution with 1/a atoms at a and infinitesimal remainder has H->nln theta, so max-atom alone (even with arbitrarily large support) cannot prove the gap; equality needs at least two-level mass distribution constraints.",
+    "support_only": "Entropy minimum is at a vertex (P_n compact polytope, H concave). Vertices have support<=5^n. Known minimal supports: p1 n1 5, p2 n2 21, p_H n3 49; support lower bounds from sampling are weak. Even support>=7^{-2n/3} alone does not give H floor under max atom theta^{-n}>7^{-2n/3}; need joint mass distribution.",
+    "vertex_criterion": "Vertices are supported on sets where the box-character columns are independent with the unique positive solution; nonlinear vertices exist n=2, so Alon-Furedi linear-code dim<=n/3 is not exhaustive.",
+    "rank_view": "For any p in P_n, A p=b; on ker(A) (dim 7^n-5^n) the defect form -||v||^2 is negative, so PSD-multiplier SOS degree2 cannot prove C0 collision. Copositivity/higher degree required.",
+    "known_relaxation_bounds_n2": {
+      "level1_moment_SDP_SCS_prior_phase9_w3": 0.09085203283897389,
+      "PD_autocorrelation_LP_prior": 0.0908519722822265,
+      "pair_mass_majorization_prior": 0.0907952843,
+      "target_7_minus_4_over_3": 0.07467970836781576,
+      "all_above_target": true,
+      "note": "prior Phase9 w3 outputs; all essentially at max-atom/theta^{-n} bound, not sufficient."
+    },
+    "weak_vs_strong": {
+      "weak_H_target": "H>=17/16 L_n at u1: H>=17/16 n ln theta=1.27421576 n",
+      "strong_H_target": "(2/3)n ln7=1.29727343 n",
+      "weak_collision_sufficient": "||p||^2<=theta^{-17n/16}; n1 .23085<=.27965, n2 sample .06317<=.07820, n3 p_H .020408<=.02190",
+      "equivalence": "H>=H2=-ln||p||^2; weak collision bound suffices for weak entropy gap on u1 face"
+    },
+    "open_gaps": [
+      "no proof of ||p||^2<=7^{-2n/3} or weak ||p||^2<=theta^{-17n/16} for n>=2",
+      "no proof of entropy-gap H>=17/16 L_n at u1 for n>=2",
+      "no explicit copositive/higher-degree SOS certificate; only degree2 PSD obstruction and relaxation upper bounds",
+      "no counterexample: n<=3 samples satisfy floors; n=3 p_H saturates strong collision floor"
+    ]
+  }
+}

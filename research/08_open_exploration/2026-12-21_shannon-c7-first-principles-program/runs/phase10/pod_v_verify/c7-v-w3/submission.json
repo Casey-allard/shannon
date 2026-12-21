@@ -1,0 +1,174 @@
+{
+ "auditor": "c7-pod-v/c7-v-w3",
+ "phase": 10,
+ "timeline_tree": "tree-6be26c8968d658d3",
+ "shared_task": "task-99",
+ "generated_utc": "2026-12-21T21:25:43Z",
+ "audit_target": "Pod S phase10 entropy-gap proof attempts/counterexamples at u1 face and s>u1 global minimizers (collision/norm/H2/entropy floors, nonlinear Fourier structure, polynomial/uncertainty/compression/SOS/copositive) and Pod A phase10 independent entropy-gap/weak-TRMI attack",
+ "status": "final_audit_at_lead_close",
+ "overall_verdict": {
+  "complete_Theta_C7_proof_exists": "NO",
+  "corridor": "unchanged 3.2588407547461085 <= Theta(C7) <= 3.3176672073940954",
+  "entropy_gap": "OPEN: no proof of H>=(17/16)L_n, H>=L_n+c n (c>0), ||p||^2<=7^{-2n/3}, or q_x<=m_n^{1/16} for all window global minimizers; no certified counterexample found in Pod S or Pod A searches. Pod A w3 proves a valid new nonlinear conditional-entropy lower bound (CE) with positive RHS .11745586 at the tightest u1 hyperplane candidate, but uniform positivity remains unproved. Pod S w3 proves weaker n2 bound H>=fill(theta^-2)=2.401648939>L2=2.398523775 but below (17/16)L2=2.548431511; insufficient. All known candidates satisfy target with min c~.0980115451 at u1 hyperplane n3.",
+  "pod_S": "No proof/no counterexample. n2 max-atom fill-entropy H>=2.40164894>L2 but <target17; n3 max atom theta^-3=.02738429>1/49=.020408 so pointwise atom cap cannot yield collision target; allowed lines8/56 affine hyperplane cosets all equality, mixtures collision<=1/49,H>=ln49, span55-dim of218-dim face not exhaustive; single-swap p_H isolated (14406 supports0 feasible, reported); n2 global uncertified DNN gap; copositive S+N literal maximization unbounded/trivial, meaningful minimal c gives theta^-2=.09085197>target.0746797 (no collision certificate); naive degree2 PSD multipliers impossible; no higher-degree SOS/copositive proof.",
+  "pod_A": "No proof/counterexample. n1 exact global minimizer closed form; n2 non-product KKT candidates m<m1^2 for s>u1 with all c>0,gap17>0 but global optimality uncertified (DNN bracket gap~3e-4); u1 face Delsarte LP bounds .090852(n2),.0273843(n3) exceed targets and insufficient; n2 vertex samples no violation; w3 new valid Gibbs-coupling CE inequality RHS+.11745586 at hyperplane but uniform gap open; w4/lead searches n1..5 window no violation; w5 audits constants/no discrepancies.",
+  "summary": "Phase10: both Pods S and A report no proof and no certified counterexample to entropy gap/collision floor; Pod S w3 valid weaker n2 entropy bound (H>L2 but <target17); Pod A w3 valid new nonlinear CE lower bound positive at tightest candidate but not uniform; copositive degree2 S+N fails/trivial; all linear/SDP/Delsarte relaxations insufficient; n2 global uncertified; no new closure or Theta bound; corridor unchanged. Exact alpha(Q^2)=21 remains finite phase9 result only."
+ },
+ "receipts_scripts": [
+  "scripts/audit_p10_entropy.py",
+  "scripts/audit_phase4_upper22.py",
+  "scripts/audit_h3_rigorous_cert.py",
+  "scripts/build_submission.py"
+ ],
+ "receipts_outputs": [
+  "outputs/audit_p10_entropy.{json,out}",
+  "outputs/audit_phase4_upper22.{json,out}",
+  "outputs/phase10_pods_poll.log"
+ ],
+ "candidates": [
+  {
+   "id": "P10-S1",
+   "source": "Pod S w3 n2 max-atom entropy bound",
+   "claim": "Max atom M1=max_i p_i over P2 =theta^-2=.0908519722822; fill k=11 atoms at M1 plus remainder r=.0006283 gives H(p)>=2.4016489393521 > L2=2ln theta=2.3985237751601.",
+   "checks": [
+    "Independent scripts/audit_p10_entropy.py -> outputs/audit_p10_entropy.{json,out}: theta3.317667207394095,u1.5549581320873712; M=theta^-2=.09085197228222658; k=floor(1/M)=11; r=.0006283048955; Hfill=-11 M ln M - r ln r=2.4016489393520914 > L2=2.398523775160116 by .003125164; <(17/16)L2=2.548431511107623 by -.14678257. Matches w3 values 2.4016489393521017.",
+    "Logic: max atom <=theta^-2 proved analytically for all P_n (W^\u2297n p=theta^-n 1, nonnegative W diag1 => p_x<=theta^-n; phase8 w5/independent). Entropy over probability vectors with p_i<=M is minimized at extreme fill distribution (k atoms M + remainder); valid. w3 LP numerically confirms M1=theta^-2; analytic bound suffices. No rational dual LP cert needed for the bound but w3 labels up-to-LP; analytic p_x bound removes reliance.",
+    "Insufficient for target: Hfill=2.40165<17/16 L2=2.54843 and <entropy floor2.59455; w4 shows max-atom alone cannot give +gap even with arbitrary support (\u03b8^n atoms at\u03b8^-n+infinitesimal tail H\u2192L_n). No TRMI/Theta consequence."
+   ],
+   "outcome": "VALID WEAKER ENTROPY BOUND (H>L2) but INSUFFICIENT for TRMI(1/16)/entropy-gap target; no proof of target.",
+   "verdict": "VALID PARTIAL / INSUFFICIENT"
+  },
+  {
+   "id": "P10-S2",
+   "source": "Pod S w2/w4 structural results (u1 face n=3, max atom, swaps)",
+   "claim": "Exactly8 allowed projective lines in F7^3, 0 allowed planes; 56 affine hyperplane cosets all H=ln49, collision1/49 equality; mixtures collision<=1/49,H>=ln49 span55-dim subpolytope of218-dim face; max atom n3=theta^-3=.027384>1/49 so p_x<=1/49 false; single-swap p_H isolated (14406 supports0 feasible); n3 max-atom vertex support125 H4.5090 collision.012822<1/49.",
+   "checks": [
+    "Independent audit_p10_entropy: enumerated57 projective lines in F7^3; exactly8 avoid B^3\\{0}: (1,2,3),(1,2,4),(1,3,2),(1,3,5),(1,4,2),(1,4,5),(1,5,3),(1,5,4); matches w2/w1. In F7\u00b2 8 lines none allowed per w1; allowed lines0 dim2.",
+    "Allowed uniform subgroup-code minimizers: dim K<=1 via hit-code rate<=1/3; K line among8, H=K\u22a5 support49,7 cosets each =>56 affine hyperplanes; all H=ln49=3.89182,collision1/49=.020408 equality; mixtures convex collision<=1/49, concave H>=ln49; dim span 8*7-1=55? at most55<218 face dim; not exhaustive. Valid consequences.",
+    "Max atom n3=theta^-3=.0273842934>1/49=.0204081633 (my audit); so naive pointwise atom bound p_x<=1/49 false; true analytic p_x<=theta^-3; vertex H4.5090215>floor3.89182, collision.01282238<1/49 fits. Single-swap all14406 supports A_S p=b0 feasible nonnegative reported w2 (not independently re-run by me; algebra logic rank A_H=49 full suggests isolation); count49*294=14406 correct. Sampling/computation exact linear solves; no proof covering all vertices."
+   ],
+   "outcome": "VALID STRUCTURAL/PARTIAL results (line count independently verified; single-swap reported); shows linear-code sector and pointwise atom cap insufficient; NOT a proof/counterexample.",
+   "verdict": "VALID PARTIAL / NOT EXHAUSTIVE"
+  },
+  {
+   "id": "P10-S3",
+   "source": "Pod S w2/w4/lead counterexample searches",
+   "claim": "No violation of collision/norm/H2/entropy floors in n1..5; all known window candidates pass H>=17/16L_n,q_x<=m_n^{1/16}; min window c=.0980115451 at u1 hyperplane n3; max qx ratio .9332; n4 products pass; n2 global optimality uncertified DNN bracket.",
+   "checks": [
+    "Read Pod S PHASE10_RESULTS, w2 README/outputs, w4 proof_structure outputs, w5 audit: all sampled vertices/structured products/coset mixtures pass; no counterexample; n2 4000+ samples minH2.846534 maxcollision.063173<.0746797; n3 random/ascent H>=4.34-4.48>floor3.89182 collision<=.0156<1/49 best p_H equality; n4 p1^4 .002840<.005577,H6.1106>5.1891; products p2x p2 .003675-.003762<target.",
+    "n2 exact global status not certified; DNN lower bounds slightly below candidates gap~3e-4 (Pod A w2); samples not exhaustive. w5 audit records worker JSONs not re-derived from scratch at urgent wrap; my constants audit verified targets/margins."
+   ],
+   "outcome": "VALID NEGATIVE / NO COUNTEREXAMPLE in samples and structured families; does not prove bounds; n2 global open; no finite-only Theta claim.",
+   "verdict": "VALID NEGATIVE / SAMPLES ONLY (open)"
+  },
+  {
+   "id": "P10-S4",
+   "source": "Pod S lead/w1/w5 copositive degree2 S+N attempt",
+   "claim": "Degree-2 copositive S+N SDP attempt for n=2 collision bound; literal max c unbounded/trivial; meaningful minimal c gives theta^-2=.09085197>target.0746797; no valid collision certificate. Earlier 'infeasible at target' superseded.",
+   "checks": [
+    "Read w1 01_copos_n2.py outputs01_copos_n2.json: all runs CLARABEL/SCS target None/target7^-4/3/target\u03b8^-2 report status unbounded, valueinf (6 runs). Lead copositive_n2.json statusunbounded c_starinf target.07468. Root PHASE10_RESULTS \u00a73 explicitly says w1 reran direct formulation all unbounded, formulation has free directions/normalization missing, not evidence; earlier lead 'infeasible at target' superseded.",
+    "w5 audit README/copos_audit.log: literal max c trivial unbounded M=-\u03bbbb\u1d40,S=0,N=-I+\u03bb11\u1d40 \u03bb\u22651 gives c=\u03bb; meaningful minimal feasible c: SCS c_min=.0908519722814 (residual9.5e-15), CLARABEL c_min=.0908519729058; both\u2248theta^-2=.0908519722822, gap to target .0161723; c=.07468/.09 SCS infeasible but CLARABEL solver_error; c=.09095/1 optimal. Thus S+N min-c relaxation value \u03b8^-2\u2248weak level1/autocorrelation bound, far above target; no collision proof."
+   ],
+   "outcome": "VALID NEGATIVE after correction: literal-max formulation unbounded/trivial; meaningful min-c S+N no stronger than \u03b8^-2 and far above target; no certificate. Do not cite earlier 'infeasible at target' as proof.",
+   "verdict": "VALID NEGATIVE / CORRECTED (no certificate)"
+  },
+  {
+   "id": "P10-S5",
+   "source": "Pod S w4/lead SOS/lower-bound obstructions",
+   "claim": "Naive degree-2 PSD-multiplier SOS impossible on face; Delsarte/level1/autocorrelation pair-majorization relaxations all give ~theta^-n above target; no higher-degree SOS/copositive certificate found.",
+   "checks": [
+    "Read w4 README/Phase9 carried: C0-||p||\u00b2=p^T(-I+A^THA)p+const with -I+A^THA>=0 impossible since ker A dim7^n-5^n nonzero gives v^T(-I)v=-||v||\u00b2<0; valid.",
+    "Pod S PHASE10_RESULTS: level1 moment SDP.0908520328; PD autocorrelation LP.0908519723; pair majorization.0907952843; max atom.0908519723 all>target.0746797084; no higher-degree SOS/copositive certificate; no proof/counterexample. Pod A w1 Delsarte LP independent bounds .09085197228(n2),.02738429342(n3) > targets (.0746797,.020408) verified my audit."
+   ],
+   "outcome": "VALID NEGATIVE: degree2 PSD SOS impossible; linear/SDP/copositive relaxations known too weak; missing nonlinear/higher-order/copositive proof; no collision/entropy gap proof.",
+   "verdict": "VALID NEGATIVE / OPEN"
+  },
+  {
+   "id": "P10-A1",
+   "source": "Pod A w3 Gibbs-coupling CE identity/lower bound",
+   "claim": "For KKT/global minimizer p, Gibbs coupling q has both marginals p; exact H(p)-L_n=H(Y|X)-n\u039b_n ln(1/s) >= \u03a3p_x h(p_x/m_n)-n\u039b_n ln(1/s). At u1 hyperplane n=3 RHS=+.11745586>0 (actual gap.29403464). Uniform positivity remains open.",
+   "checks": [
+    "Logic checked: q_xy=p_xp_yM_xy/m; sum_y q_xy=p_x(Mp)_x/m=p_x by KKT equality on support; symmetry gives y-marginal p. I_q=n\u039blns+L_n=2H(p)-H(q)=H(p)-H(Y|X); M_xx=1 gives conditional atom y=x mass p_x/m; entropy of distribution with atom t\u2265h(t); averaging yields CE. Valid.",
+    "Independent audit_p10_entropy: t=p_x/m=.7452506789629328; h(t)=.5674929087497669; 3\u039b ln(1/u1)=3*.25474932103706683*.5888626057616796=.4500370470057175; RHS=.11745586174404937>0; actual gap H-L=.2940346353704526>RHS; matches w3. w5 checks constants/candidate rows no discrepancies.",
+    "Uniform positivity of RHS for all global minimizers (or any H>=L_n+c n c>0) is NOT proved; w3 notes R\u00e9nyi-monotonicity family bounds <=L_n trivial and max-atom alone insufficient. This is a valid new lower bound at candidates, not a solution."
+   ],
+   "outcome": "VALID NEW NONLINEAR IDENTITY/CONDITIONAL LOWER BOUND; positive at tightest known candidate but uniform gap/proof OPEN. No finite-only Theta claim.",
+   "verdict": "VALID PARTIAL / INSUFFICIENT FOR PROOF"
+  },
+  {
+   "id": "P10-A2",
+   "source": "Pod A w2 n1 exact / n2 KKT nonproduct candidates / DNN",
+   "claim": "n1 exact global minimizer support {0,1,2,3,5}, m1(s)=(1+s-s\u00b2)/(5-s-s\u00b2), p explicit; c~.328-.331,gap17>0. n2 non-product KKT candidates beat product for s>u1: s=.56 m.091162998<m1\u00b2.09123726,c.215676,gap17.281657; .58 m.092265388<.09274170,c.197340; .60 m.093257070<.09420645,c.181535; u1 tie. DNN bracket gap~3e-4; global n2 not certified.",
+   "checks": [
+    "Read w2 README/entropy_gap_analysis: exact rational n1 support enumeration127, KKT rational + dual slack; formula checked at rationals .56/.58/.6; valid exact n1 global result (assuming 127 support enumeration code correct; reported w2). n2 candidate values re-evaluated exact rational KKT data phase9; global optimality NOT certified; DNN SCS lower bounds .09085207/.09085221/.09085115 slightly below candidate, gap~3.1e-4; w5 audits definition/constants.",
+    "All candidates c>0,gap17>0; no counterexample H<17/16L or c<=0; but KKT/global not proved; n3 structured prior rows pass."
+   ],
+   "outcome": "VALID EXACT n1 global + CONDITIONAL/numerical n2 KKT candidates and DNN bracket; no proof or counterexample; global n2 open.",
+   "verdict": "CONDITIONAL / PARTIAL (n1 exact, n2 KKT not global)"
+  },
+  {
+   "id": "P10-A3",
+   "source": "Pod A w1 u1 face Delsarte LP/vertex search/box-lines",
+   "claim": "u1 face P_n Fourier zero on B^n\\{0}; Delsarte LP bounds ||p||\u00b2<=theta^-n: n2 .09085197228(n2 target.0746797), n3 .02738429342(target.020408), insufficient; n1 collision analytic .230851<.273276; n2 vertex p2 support21 norm\u00b2.063173,H2.846534 no violation; box-line F7\u00b2 none, F7\u00b3 8 allowed lines equality at n3; sparse search no violation.",
+   "checks": [
+    "Read w1 README/outputs 03_delsarte_lp_nd.json/04_n2_face_opt/05_sparse summary: n2 Delsarte S_min4.45174664 bound_norm2.09085197228>target.074679708; n3 S_min9.39281264 bound.0273842934>target.020408; entropy bound H2 >=2.39852(n2),3.59779(n3) below floors2.59455,3.89182; passes_floor False. My audit constants verify theta^-n values and targets.",
+    "Independent audit_p10_entropy allowed lines57 total8 allowed; matches w1/w2. n2 sampled120 LP vertices minH2.846534 maxnorm2.063173<target; p2 residual1.5e-15; sparse reweighted L1 partial n2 support24 norm.054632,H3.008276; n3 iterates support125 norm.012202,H4.564556; no violation, samples/partial not proof.",
+    "w5 Pod A audits constants/W1, n1 rational intervals, candidate rows/all pass; no discrepancies."
+   ],
+   "outcome": "VALID NEGATIVE/PARTIAL: Delsarte LP too weak; samples/structural tests no violation; no u1-face collision/entropy floor proof; n2 exact global open.",
+   "verdict": "VALID NEGATIVE / SAMPLES ONLY (open)"
+  },
+  {
+   "id": "P10-A4",
+   "source": "Pod A w4/lead searches + overall",
+   "claim": "No proof of any positive uniform beta/c>0 and no certified counterexample; all tested window candidates n1..5,s\u2208[u1,.6] have c>0,gap17>0; min c=.0980115451 at u1 hyperplane n3; max qx ratio .9332; some local minima not global; no finite-only Theta claim.",
+   "checks": [
+    "Read Pod A PHASE10_RESULTS (16:25), w4 phase10_search.json any_violationFalse overall_violations[]; lead entropy_n1/n2 outputs; w5 phase10_results checks constants/candidates/all pass; no proof/counterexample.",
+    "All known endpoints pass; tightest p_H n3 H3.891820,L3.597786,gap.294035,17/16 margin.069173 (my audit); weak collision threshold.0218698 vs p_H collision.020408. But no uniform proof; n2 global uncertified; linear/SDP/copositive insufficient."
+   ],
+   "outcome": "OPEN / CORRECT NEGATIVE STATUS: no proof and no certified counterexample; entropy gap/weak TRMI remains open; no Theta(C7) bound; corridor unchanged.",
+   "verdict": "OPEN / CORRECT NEGATIVE"
+  }
+ ],
+ "errata_and_scope_notes": [
+  {
+   "file": "Pod S lead/w1 copositive S+N",
+   "issue": "Literal maximization of c is unbounded/trivial (w5: M=-\u03bbbb\u1d40,S=0,N=-I+\u03bb11\u1d40 \u03bb\u22651 gives c=\u03bb; lead/w1 all runs unbounded). Earlier 'SDP infeasible at target' is superseded by Pod S PHASE10_RESULTS \u00a73. Meaningful minimal feasible c SCS .0908519722814/CLARABEL .0908519729058\u2248theta^-2=.0908519722822 > target.0746797; S+N min-c relaxation no stronger than weak \u03b8^-2 bound; no collision certificate. Do not cite 'infeasible' as proof.",
+   "severity": "corrected/negative"
+  },
+  {
+   "file": "Pod S w3 n2 entropy bound",
+   "issue": "H>=fill(theta^-2)=2.401648939>L2=2.398523775 is valid (analytic p_x<=theta^-2 suffices; I independently computed); but it is <(17/16)L2=2.548431511 and <entropy floor2.594547; max-atom alone cannot give +gap. Not a proof of entropy-gap/TRMI target.",
+   "severity": "valid weaker bound, insufficient"
+  },
+  {
+   "file": "Pod S w2 max atom n3",
+   "issue": "p_x<=1/49 is false; max atom=theta^-3=.027384293>1/49=.020408; only analytic p_x<=theta^-3 true; pointwise atom cap cannot prove collision target. Max-atom vertex H4.509>floor collision.012822<1/49 passes.",
+   "severity": "scope/correction"
+  },
+  {
+   "file": "Pod S w2 single swaps / w5 audit",
+   "issue": "Single-swap isolation p_H 14406 supports0 feasible is reported w2 computation, not independently re-run by me/w5 urgent wrap; allowed lines8 and constants independently verified. n2 global optimality uncertified DNN gap~3e-4.",
+   "severity": "reported partial"
+  },
+  {
+   "file": "Pod A w3 CE bound",
+   "issue": "CE identity and hyperplane RHS+.117455861744>0 independently verified; uniform positivity for all global minimizers open; R\u00e9nyi-monotonicity/marginal bounds only <=L_n; not a positive uniform gap proof.",
+   "severity": "valid new partial bound"
+  },
+  {
+   "file": "Pod A w2 n2 KKT",
+   "issue": "Non-product KKT candidates beat product for s>u1 and pass c/gap; global optimality NOT certified (DNN bracket gap~3e-4); KKT alone insufficient. n1 exact global reported.",
+   "severity": "conditional/numerical n2"
+  },
+  {
+   "file": "Entropy-gap/corridor",
+   "issue": "No proof/certified counterexample to H>=(17/16)L_n, H>=L_n+c n, ||p||\u00b2<=7^{-2n/3}, qx<=m_n^{1/16}; all known candidates pass; min c~.0980115451; no finite-only Theta(C7) bound; corridor unchanged. Exact alpha(Q\u00b2)=21 phase9 finite result only; \u0398(Q)=\u03b8 open.",
+   "severity": "open/no corridor movement"
+  }
+ ],
+ "prior_art_notes": {
+  "no_duplication": "Phase10 extends phase9 entropy target search: Pod S weaker n2 max-atom entropy bound, structural line/max-atom/isolation, copositive S+N negative/corrected; Pod A new Gibbs-coupling CE nonlinear lower bound, exact n1, n2 KKT/DNN, Delsarte LP too weak. No proof or counterexample; entropy-gap/weak TRMI open.",
+  "open_frontier": "Entropy gap H>=(17/16)L_n / H>=L_n+c n; collision ||p||\u00b2<=7^{-2n/3}; nonlinear Fourier positivity/copositive/higher SOS; n2 exact global minimizer; all-n global minimizers; \u0398(C7)=\u03b8(C7); corridor unchanged."
+ }
+}
