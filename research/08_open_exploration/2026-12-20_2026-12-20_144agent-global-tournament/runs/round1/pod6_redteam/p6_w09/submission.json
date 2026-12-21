@@ -1,0 +1,17 @@
+{
+  "agent": "p6_w09",
+  "pod": "pod6_redteam",
+  "subteam": "verification_harness",
+  "claim": "Built and verified a 16 GB RAM-aware NumPy rfftn and exact integer separable clique-cover convolution (y = 1_{0,1}^d * x) harness for d=1..7: exact brute-force match at d=1,2,3 (all 7^d sites and frequencies, DFT rel err <= 5.82e-16), exact C_5^1/C_5^2 sanity check, and 0-conflict exact Parseval verification on all five staged d=4..7 record codes (parseval_x rel err <= 2.24e-16, parseval_y rel err <= 3.14e-16, total runtime 0.937 s, d=7 estimated array footprint 22.33 MiB, peak RSS 262.5 MiB).",
+  "status": "numerical",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": ["script.py"],
+  "outputs": ["output.json"],
+  "files": ["README.md"],
+  "falsifier": "Run `CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error script.py` and verify any mismatch in brute-force integer convolution equality at d=1,2,3, any Parseval relative error >= 1e-12, any missed conflict canary, or any staged record with y_max > 1 or pairwise_conflicts > 0.",
+  "closed_bucket_check": {
+    "closest_buckets": [9, 12, 18, 21, 22],
+    "why_not_closed": "Infrastructure verification harness only (not a new Theta(C_7) upper bound or Species-1 all-d certificate); does not claim to break Buckets 9, 12, 18, 21, or 22, and does not invoke any auto-rejected relaxation family (no fixed-level Lasserre/Terwilliger SDP, l2/Hilbert norm bound, Haemers rank, degree-2 RLT/Shor LP, or scalar 3-tensor functor)."
+  }
+}

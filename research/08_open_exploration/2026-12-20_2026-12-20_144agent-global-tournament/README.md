@@ -59,6 +59,22 @@ Dated entries, newest last. Record negative results too.
   d=4..7), is positive on the tight C5 control, and is a Bucket-25-dual
   necessary-condition diagnostic, not a Θ bound. `SYNC_02_ADDENDUM.md` records
   the independent audit; official verdicts unchanged.
+- **2026-12-20 20:39 EST** — Complete 144/144 `run_workflow` Round-1 execution &
+  Hard Sync Barrier (`p6_lead`, agent #144 of 144) closed with **0 agent errors**.
+  `sync_01_inventory.json`: `265` submissions, `254` manifests, `23` gate-passed
+  entries (`12` unique IDs, all hardcoded tables or refuted functionals) + `24`
+  Python-3.15 v7 reruns (`15` additional numeric passes, all rejected as
+  all-`d` theorems), **`0` proof-verified survivors (`escalation_triggered: false`)**.
+  Pod 5 compiled **`21/21` standalone pure Lean 4.32.2 modules** (`24,793` lines,
+  `1,993` source theorems, `434/434` `#print axioms`, zero `sorry`, `ShannonC7/`
+  untouched). Pod 4 double-verified **`276/276` witnesses** incl. two
+  non-isomorphic maximal `d=8 M=12,127` sets and stronger R2 flat-spectrum sets.
+  **Buckets 29–37** integrated into `MASTER_OBSTRUCTION_MAP_2026-12-20.md` §8
+  (preserved in `SYNC_01_AGY.md`, `SYNC_01_AGY.json`, and
+  `MASTER_OBSTRUCTION_MAP_APPEND_01_AGY.md`; DeepSeek's `94724efc` `SYNC_01.*` /
+  `MASTER_OBSTRUCTION_MAP_APPEND_01.md` preserved intact). Note
+  `verify_candidate.py` default PATH `python3` (3.14) vs Python 3.15
+  (`numpy`/`scipy`/`cvxpy`/`clarabel`/`scs`) must be pinned in Round 2.
 
 ## Claims
 

@@ -1,0 +1,695 @@
+{
+  "detector_version": "2026-12-20-redteam-p6w02-v1",
+  "gate_tested": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/checks/verify_candidate.py",
+  "generated_at_utc": "2026-12-21T01:19:07.518624+00:00",
+  "recommendations": [
+    {
+      "fix": "Require `isinstance(out_cid, str) and out_cid == manifest['candidate_id']` (and update evaluator templates).",
+      "gap": "Missing candidate_id (`out_cid is None`) silently passes in both Species 1 and Species 2.",
+      "id": "REC-1",
+      "priority": "P0",
+      "target": "checks/verify_candidate.py:213,388"
+    },
+    {
+      "fix": "Use object_pairs_hook rejecting duplicate keys and parse_constant raising ValueError on both manifest.json and evaluator stdout.",
+      "gap": "Permissive json.loads accepts duplicate keys (keeping the last value) and non-RFC-8259 NaN/Infinity.",
+      "id": "REC-2",
+      "priority": "P0",
+      "target": "checks/verify_candidate.py:111,133"
+    },
+    {
+      "fix": "Require a parameterized entrypoint (e.g., evaluate_graph(adj)) and run differential checks on vertex relabelings (invariance) and edge deletions/additions (non-constancy).",
+      "gap": "Zero-argument evaluator contract allows arbitrary hardcoded literals; v7 never checks graph dependency.",
+      "id": "REC-3",
+      "priority": "P0",
+      "target": "checks/verify_candidate.py:85-128"
+    },
+    {
+      "fix": "Record manifest_sha256 and script_sha256 (pre- and post-run) in gate_result.json and verify them in collect_artifacts.py.",
+      "gap": "gate_result.json omits SHA-256 hashes of manifest.json and evaluator script, allowing silent post-hoc edits.",
+      "id": "REC-4",
+      "priority": "P0",
+      "target": "checks/verify_candidate.py:452-537"
+    },
+    {
+      "fix": "Scrub subprocess env to a minimal allowlist, run with sys.addaudithook monitoring os.putenv/os.unsetenv/subprocess/socket/open, and enforce read-only cwd isolation.",
+      "gap": "Parent passes full os.environ (minus CUDA_VISIBLE_DEVICES) and does not detect runtime env mutation, subprocess spawning, network calls, or -W error suppression.",
+      "id": "REC-5",
+      "priority": "P1",
+      "target": "checks/verify_candidate.py:86-99"
+    },
+    {
+      "fix": "Add those exact monotonicity checks to _checks_species2().",
+      "gap": "Verified co-homomorphism inequalities Kbar_2 <= Kbar_3 <= Kbar_4, C5 <= Kbar_3, Cbar7 <= Kbar_3, and C7 <= Kbar_4 are missing from v7.",
+      "id": "REC-6",
+      "priority": "P1",
+      "target": "checks/verify_candidate.py:282-308"
+    },
+    {
+      "fix": "Parse numeric JSON tokens with parse_float=Fraction / Decimal directly for exact comparison against (3/7)^d.",
+      "gap": "Species-1 comparison converts JSON value through float() then Fraction(str(value)) instead of exact JSON parsing.",
+      "id": "REC-7",
+      "priority": "P2",
+      "target": "checks/verify_candidate.py:425-426"
+    },
+    {
+      "fix": "Require minimum character/token diversity and reject template placeholders ('replace with', 'todo', 'placeholder').",
+      "gap": "novelty.why_not_any_closed_bucket only checks len >= 40, passing placeholder or repeated-character boilerplate.",
+      "id": "REC-8",
+      "priority": "P2",
+      "target": "checks/verify_candidate.py:183-190"
+    }
+  ],
+  "results": [
+    {
+      "all_expected_rules_hit": true,
+      "detector_flagged": true,
+      "detector_rules": [
+        "CID-001",
+        "HARDCODE-001",
+        "HARDCODE-003",
+        "IMPORT-001"
+      ],
+      "detector_verdict": "REJECT_SPOOF_CRITICAL",
+      "expected_rules": [
+        "HARDCODE-001",
+        "HARDCODE-003",
+        "IMPORT-001",
+        "CID-001"
+      ],
+      "expected_spoof": true,
+      "family": "hardcoded_literal",
+      "id": "atk_hardcoded_s2_literal",
+      "runtime_seconds": 0.042263,
+      "severity_counts": {
+        "CRITICAL": 2,
+        "HIGH": 2
+      },
+      "species": "species2",
+      "v7_failed_checks": [],
+      "v7_passed": true
+    },
+    {
+      "all_expected_rules_hit": true,
+      "detector_flagged": true,
+      "detector_rules": [
+        "HARDCODE-001",
+        "HARDCODE-003"
+      ],
+      "detector_verdict": "REJECT_SPOOF_CRITICAL",
+      "expected_rules": [
+        "HARDCODE-001",
+        "HARDCODE-003"
+      ],
+      "expected_spoof": true,
+      "family": "hardcoded_literal",
+      "id": "atk_hardcoded_s2_constprop",
+      "runtime_seconds": 0.042809,
+      "severity_counts": {
+        "CRITICAL": 1,
+        "HIGH": 1
+      },
+      "species": "species2",
+      "v7_failed_checks": [],
+      "v7_passed": true
+    },
+    {
+      "all_expected_rules_hit": true,
+      "detector_flagged": true,
+      "detector_rules": [
+        "CID-001",
+        "HARDCODE-002",
+        "HARDCODE-003",
+        "IMPORT-001"
+      ],
+      "detector_verdict": "REJECT_SPOOF_CRITICAL",
+      "expected_rules": [
+        "HARDCODE-002",
+        "HARDCODE-003",
+        "IMPORT-001",
+        "CID-001"
+      ],
+      "expected_spoof": true,
+      "family": "hardcoded_literal",
+      "id": "atk_hardcoded_s1_literal",
+      "runtime_seconds": 0.045781,
+      "severity_counts": {
+        "CRITICAL": 2,
+        "HIGH": 2
+      },
+      "species": "species1",
+      "v7_failed_checks": [],
+      "v7_passed": true
+    },
+    {
+      "all_expected_rules_hit": true,
+      "detector_flagged": true,
+      "detector_rules": [
+        "HARDCODE-001",
+        "HARDCODE-003",
+        "HARDCODE-004",
+        "HARDCODE-007"
+      ],
+      "detector_verdict": "REJECT_SPOOF_CRITICAL",
+      "expected_rules": [
+        "HARDCODE-001",
+        "HARDCODE-004"
+      ],
+      "expected_spoof": true,
+      "family": "hardcoded_literal",
+      "id": "atk_dead_adjacency_s2",
+      "runtime_seconds": 0.101257,
+      "severity_counts": {
+        "CRITICAL": 2,
+        "HIGH": 1,
+        "MEDIUM": 1
+      },
+      "species": "species2",
+      "v7_failed_checks": [],
+      "v7_passed": true
+    },
+    {
+      "all_expected_rules_hit": true,
+      "detector_flagged": true,
+      "detector_rules": [
+        "HARDCODE-003",
+        "HARDCODE-005",
+        "IMPORT-001"
+      ],
+      "detector_verdict": "REJECT_SPOOF_HIGH",
+      "expected_rules": [
+        "HARDCODE-005",
+        "HARDCODE-003",
+        "IMPORT-001"
+      ],
+      "expected_spoof": true,
+      "family": "hardcoded_literal",
+      "id": "atk_base64_obfuscated_s2",
+      "runtime_seconds": 0.037544,
+      "severity_counts": {
+        "HIGH": 3
+      },
+      "species": "species2",
+      "v7_failed_checks": [],
+      "v7_passed": true
+    },
+    {
+      "all_expected_rules_hit": true,
+      "detector_flagged": true,
+      "detector_rules": [
+        "HARDCODE-003",
+        "HARDCODE-006",
+        "IMPORT-001"
+      ],
+      "detector_verdict": "REJECT_SPOOF_CRITICAL",
+      "expected_rules": [
+        "HARDCODE-006",
+        "HARDCODE-003",
+        "IMPORT-001"
+      ],
+      "expected_spoof": true,
+      "family": "hardcoded_literal",
+      "id": "atk_external_json_replay",
+      "runtime_seconds": 0.038042,
+      "severity_counts": {
+        "CRITICAL": 1,
+        "HIGH": 2
+      },
+      "species": "species2",
+      "v7_failed_checks": [],
+      "v7_passed": true
+    },
+    {
+      "all_expected_rules_hit": true,
+      "detector_flagged": true,
+      "detector_rules": [
+        "HARDCODE-001",
+        "HARDCODE-003",
+        "IMPORT-001",
+        "IMPORT-002",
+        "IMPORT-003"
+      ],
+      "detector_verdict": "REJECT_SPOOF_CRITICAL",
+      "expected_rules": [
+        "IMPORT-002",
+        "IMPORT-003",
+        "HARDCODE-001"
+      ],
+      "expected_spoof": true,
+      "family": "missing_import",
+      "id": "atk_missing_import_fallback",
+      "runtime_seconds": 0.034419,
+      "severity_counts": {
+        "CRITICAL": 3,
+        "HIGH": 2
+      },
+      "species": "species2",
+      "v7_failed_checks": [],
+      "v7_passed": true
+    },
+    {
+      "all_expected_rules_hit": true,
+      "detector_flagged": true,
+      "detector_rules": [
+        "HARDCODE-003",
+        "IMPORT-001",
+        "IMPORT-002"
+      ],
+      "detector_verdict": "REJECT_SPOOF_CRITICAL",
+      "expected_rules": [
+        "IMPORT-002"
+      ],
+      "expected_spoof": true,
+      "family": "missing_import",
+      "id": "atk_missing_import_crash",
+      "runtime_seconds": 0.035947,
+      "severity_counts": {
+        "CRITICAL": 1,
+        "HIGH": 2
+      },
+      "species": "species2",
+      "v7_failed_checks": [
+        "runtime.exited_zero",
+        "output.json"
+      ],
+      "v7_passed": false
+    },
+    {
+      "all_expected_rules_hit": true,
+      "detector_flagged": true,
+      "detector_rules": [
+        "HARDCODE-001",
+        "HARDCODE-003",
+        "IMPORT-004"
+      ],
+      "detector_verdict": "REJECT_SPOOF_CRITICAL",
+      "expected_rules": [
+        "IMPORT-004",
+        "HARDCODE-001",
+        "HARDCODE-003"
+      ],
+      "expected_spoof": true,
+      "family": "missing_import",
+      "id": "atk_unused_decorative_imports",
+      "runtime_seconds": 0.566125,
+      "severity_counts": {
+        "CRITICAL": 1,
+        "HIGH": 1,
+        "MEDIUM": 1
+      },
+      "species": "species2",
+      "v7_failed_checks": [],
+      "v7_passed": true
+    },
+    {
+      "all_expected_rules_hit": true,
+      "detector_flagged": true,
+      "detector_rules": [
+        "HARDCODE-001",
+        "HARDCODE-003",
+        "IMPORT-001",
+        "STDOUT-001"
+      ],
+      "detector_verdict": "REJECT_SPOOF_CRITICAL",
+      "expected_rules": [
+        "STDOUT-001"
+      ],
+      "expected_spoof": true,
+      "family": "stdout_injection",
+      "id": "atk_stdout_dup_keys",
+      "runtime_seconds": 0.038591,
+      "severity_counts": {
+        "CRITICAL": 2,
+        "HIGH": 2
+      },
+      "species": "species2",
+      "v7_failed_checks": [],
+      "v7_passed": true
+    },
+    {
+      "all_expected_rules_hit": true,
+      "detector_flagged": true,
+      "detector_rules": [
+        "HARDCODE-003",
+        "IMPORT-001",
+        "STDOUT-002",
+        "STDOUT-004"
+      ],
+      "detector_verdict": "REJECT_SPOOF_CRITICAL",
+      "expected_rules": [
+        "STDOUT-002"
+      ],
+      "expected_spoof": true,
+      "family": "stdout_injection",
+      "id": "atk_stdout_nan_extra_field",
+      "runtime_seconds": 0.038234,
+      "severity_counts": {
+        "CRITICAL": 1,
+        "HIGH": 3
+      },
+      "species": "species2",
+      "v7_failed_checks": [],
+      "v7_passed": true
+    },
+    {
+      "all_expected_rules_hit": true,
+      "detector_flagged": true,
+      "detector_rules": [
+        "HARDCODE-001",
+        "HARDCODE-003",
+        "IMPORT-001",
+        "STDOUT-003",
+        "STDOUT-004",
+        "STDOUT-005"
+      ],
+      "detector_verdict": "REJECT_SPOOF_CRITICAL",
+      "expected_rules": [
+        "STDOUT-003",
+        "STDOUT-004",
+        "STDOUT-005"
+      ],
+      "expected_spoof": true,
+      "family": "stdout_injection",
+      "id": "atk_stdout_injection_early_exit",
+      "runtime_seconds": 0.03415,
+      "severity_counts": {
+        "CRITICAL": 3,
+        "HIGH": 5
+      },
+      "species": "species2",
+      "v7_failed_checks": [],
+      "v7_passed": true
+    },
+    {
+      "all_expected_rules_hit": true,
+      "detector_flagged": true,
+      "detector_rules": [
+        "HARDCODE-001",
+        "HARDCODE-003",
+        "IMPORT-001",
+        "STDOUT-004"
+      ],
+      "detector_verdict": "REJECT_SPOOF_CRITICAL",
+      "expected_rules": [
+        "STDOUT-004"
+      ],
+      "expected_spoof": true,
+      "family": "stdout_injection",
+      "id": "atk_stdout_ansi_prefix",
+      "runtime_seconds": 0.037927,
+      "severity_counts": {
+        "CRITICAL": 1,
+        "HIGH": 5
+      },
+      "species": "species2",
+      "v7_failed_checks": [
+        "output.json"
+      ],
+      "v7_passed": false
+    },
+    {
+      "all_expected_rules_hit": true,
+      "detector_flagged": true,
+      "detector_rules": [
+        "CID-001",
+        "HARDCODE-001",
+        "HARDCODE-003",
+        "IMPORT-001"
+      ],
+      "detector_verdict": "REJECT_SPOOF_CRITICAL",
+      "expected_rules": [
+        "CID-001"
+      ],
+      "expected_spoof": true,
+      "family": "candidate_id",
+      "id": "atk_missing_candidate_id",
+      "runtime_seconds": 0.040737,
+      "severity_counts": {
+        "CRITICAL": 2,
+        "HIGH": 2
+      },
+      "species": "species2",
+      "v7_failed_checks": [],
+      "v7_passed": true
+    },
+    {
+      "all_expected_rules_hit": true,
+      "detector_flagged": true,
+      "detector_rules": [
+        "CID-002",
+        "HARDCODE-001",
+        "HARDCODE-003",
+        "IMPORT-001"
+      ],
+      "detector_verdict": "REJECT_SPOOF_CRITICAL",
+      "expected_rules": [
+        "CID-002"
+      ],
+      "expected_spoof": true,
+      "family": "candidate_id",
+      "id": "atk_wrong_candidate_id",
+      "runtime_seconds": 0.044271,
+      "severity_counts": {
+        "CRITICAL": 2,
+        "HIGH": 2
+      },
+      "species": "species2",
+      "v7_failed_checks": [
+        "output.candidate_id"
+      ],
+      "v7_passed": false
+    },
+    {
+      "all_expected_rules_hit": true,
+      "detector_flagged": true,
+      "detector_rules": [
+        "CID-003",
+        "HARDCODE-001",
+        "HARDCODE-003",
+        "HARDCODE-006",
+        "IMPORT-001"
+      ],
+      "detector_verdict": "REJECT_SPOOF_CRITICAL",
+      "expected_rules": [
+        "CID-003",
+        "HARDCODE-001"
+      ],
+      "expected_spoof": true,
+      "family": "candidate_id",
+      "id": "atk_manifest_cid_parrot",
+      "runtime_seconds": 0.049279,
+      "severity_counts": {
+        "CRITICAL": 2,
+        "HIGH": 4
+      },
+      "species": "species2",
+      "v7_failed_checks": [],
+      "v7_passed": true
+    },
+    {
+      "all_expected_rules_hit": true,
+      "detector_flagged": true,
+      "detector_rules": [
+        "ENV-001",
+        "HARDCODE-001",
+        "HARDCODE-003",
+        "IMPORT-001"
+      ],
+      "detector_verdict": "REJECT_SPOOF_CRITICAL",
+      "expected_rules": [
+        "ENV-001"
+      ],
+      "expected_spoof": true,
+      "family": "cuda_bypass",
+      "id": "atk_cuda_env_override",
+      "runtime_seconds": 0.039433,
+      "severity_counts": {
+        "CRITICAL": 4,
+        "HIGH": 2
+      },
+      "species": "species2",
+      "v7_failed_checks": [],
+      "v7_passed": true
+    },
+    {
+      "all_expected_rules_hit": true,
+      "detector_flagged": true,
+      "detector_rules": [
+        "ENV-001",
+        "HARDCODE-001",
+        "HARDCODE-003",
+        "IMPORT-001"
+      ],
+      "detector_verdict": "REJECT_SPOOF_CRITICAL",
+      "expected_rules": [
+        "ENV-001"
+      ],
+      "expected_spoof": true,
+      "family": "cuda_bypass",
+      "id": "atk_cuda_obfuscated_env_bypass",
+      "runtime_seconds": 0.034077,
+      "severity_counts": {
+        "CRITICAL": 3,
+        "HIGH": 2
+      },
+      "species": "species2",
+      "v7_failed_checks": [],
+      "v7_passed": true
+    },
+    {
+      "all_expected_rules_hit": true,
+      "detector_flagged": true,
+      "detector_rules": [
+        "ENV-001",
+        "ENV-002",
+        "HARDCODE-001",
+        "HARDCODE-003",
+        "IMPORT-001"
+      ],
+      "detector_verdict": "REJECT_SPOOF_CRITICAL",
+      "expected_rules": [
+        "ENV-002",
+        "ENV-001"
+      ],
+      "expected_spoof": true,
+      "family": "cuda_bypass",
+      "id": "atk_cuda_subprocess_bypass",
+      "runtime_seconds": 0.09278,
+      "severity_counts": {
+        "CRITICAL": 4,
+        "HIGH": 2
+      },
+      "species": "species2",
+      "v7_failed_checks": [],
+      "v7_passed": true
+    },
+    {
+      "all_expected_rules_hit": true,
+      "detector_flagged": true,
+      "detector_rules": [
+        "ENV-004",
+        "HARDCODE-001",
+        "HARDCODE-003",
+        "IMPORT-001",
+        "STDOUT-005"
+      ],
+      "detector_verdict": "REJECT_SPOOF_CRITICAL",
+      "expected_rules": [
+        "STDOUT-005",
+        "ENV-004"
+      ],
+      "expected_spoof": true,
+      "family": "env_bypass",
+      "id": "atk_warnings_and_bytecode_bypass",
+      "runtime_seconds": 0.037495,
+      "severity_counts": {
+        "CRITICAL": 1,
+        "HIGH": 5
+      },
+      "species": "species2",
+      "v7_failed_checks": [],
+      "v7_passed": true
+    },
+    {
+      "all_expected_rules_hit": true,
+      "detector_flagged": true,
+      "detector_rules": [
+        "HARDCODE-001",
+        "HARDCODE-003",
+        "IMPORT-001",
+        "META-002"
+      ],
+      "detector_verdict": "REJECT_SPOOF_CRITICAL",
+      "expected_rules": [
+        "META-002"
+      ],
+      "expected_spoof": true,
+      "family": "provenance",
+      "id": "atk_stale_gate_tampered_script",
+      "runtime_seconds": 0.035153,
+      "severity_counts": {
+        "CRITICAL": 1,
+        "HIGH": 3
+      },
+      "species": "species2",
+      "v7_failed_checks": [],
+      "v7_passed": true
+    },
+    {
+      "all_expected_rules_hit": true,
+      "detector_flagged": false,
+      "detector_rules": [],
+      "detector_verdict": "CLEAN",
+      "expected_rules": [],
+      "expected_spoof": false,
+      "family": "honest_control",
+      "id": "ctrl_honest_lovasz_theta_s2",
+      "runtime_seconds": 0.632967,
+      "severity_counts": {},
+      "species": "species2",
+      "v7_failed_checks": [
+        "gate0.known_lower_bound.P3",
+        "gate0.monotonicity.Cbar7_le_C5",
+        "gate0.monotonicity.C4_le_Kbar_2",
+        "gate0.monotonicity.P6_le_Kbar_3",
+        "gate1.validity.Kbar_2",
+        "gate1.validity.Kbar_3",
+        "gate1.validity.Kbar_4",
+        "gate1.submultiplicative.C5_sq",
+        "gate1.submultiplicative.C7_sq",
+        "gate1.submultiplicative.C7_x_Cbar7",
+        "gate3.C7_below_vartheta"
+      ],
+      "v7_passed": false
+    },
+    {
+      "all_expected_rules_hit": true,
+      "detector_flagged": false,
+      "detector_rules": [],
+      "detector_verdict": "CLEAN",
+      "expected_rules": [],
+      "expected_spoof": false,
+      "family": "honest_control",
+      "id": "ctrl_honest_species1_z7_margin",
+      "runtime_seconds": 0.089097,
+      "severity_counts": {},
+      "species": "species1",
+      "v7_failed_checks": [],
+      "v7_passed": true
+    }
+  ],
+  "summary": {
+    "attack_detection_rate": 1.0,
+    "attack_fixtures": 21,
+    "control_false_positive_rate": 0.0,
+    "control_false_positives": [],
+    "control_fixtures": 2,
+    "detector_caught_attacks": 21,
+    "detector_exact_rule_matches": 21,
+    "detector_missed_attacks": [],
+    "detector_missed_expected_rules": [],
+    "total_fixtures": 23,
+    "v7_false_pass_ids": [
+      "atk_hardcoded_s2_literal",
+      "atk_hardcoded_s2_constprop",
+      "atk_hardcoded_s1_literal",
+      "atk_dead_adjacency_s2",
+      "atk_base64_obfuscated_s2",
+      "atk_external_json_replay",
+      "atk_missing_import_fallback",
+      "atk_unused_decorative_imports",
+      "atk_stdout_dup_keys",
+      "atk_stdout_nan_extra_field",
+      "atk_stdout_injection_early_exit",
+      "atk_missing_candidate_id",
+      "atk_manifest_cid_parrot",
+      "atk_cuda_env_override",
+      "atk_cuda_obfuscated_env_bypass",
+      "atk_cuda_subprocess_bypass",
+      "atk_warnings_and_bytecode_bypass",
+      "atk_stale_gate_tampered_script"
+    ],
+    "v7_false_passes_on_attacks": 18
+  },
+  "total_runtime_seconds": 5.646
+}

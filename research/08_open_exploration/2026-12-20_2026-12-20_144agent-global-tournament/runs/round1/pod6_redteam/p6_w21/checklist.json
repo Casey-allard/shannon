@@ -1,0 +1,207 @@
+{
+  "protocol_id": "p6_w21-species1-audit-v1",
+  "owner": {
+    "pod": "pod6_redteam",
+    "agent": "p6_w21"
+  },
+  "purpose": "Independent adversarial audit protocol for Species 1 (d-asymptotic obstruction) claims targeting Theta(C_7) < vartheta(C_7). Closes the three core gaps left open by checks/verify_candidate.py v7: (a) global all-7^d validity vs O(1)-vertex deletion / finite-record diagnostics, (b) false kills of C_5^2, C_5^4 (nonlinear keyed-flat & two-slope), and C_5^6, and (c) exact rational separation and scaling relative to (3/7)^d at d=5,6,7.",
+  "reference_constants": {
+    "vartheta_C7_formula": "7 * cos(pi/7) / (1 + cos(pi/7))",
+    "vartheta_C7_approx": 3.3176672073940954,
+    "vartheta_C7_comp_approx": 2.109916264174742,
+    "theta_lower_lean": 3.258840066218353,
+    "theta_C5_exact": "sqrt(5)",
+    "strict_relative_margin": 1e-9,
+    "local_deletion_base_exact": "3/7",
+    "local_deletion_exact_by_d": {
+      "d4": "81/2401",
+      "d5": "243/16807",
+      "d6": "729/117649",
+      "d7": "2187/823543"
+    },
+    "floor_vartheta_pow_d": {
+      "d1": 3,
+      "d2": 11,
+      "d3": 36,
+      "d4": 121,
+      "d5": 401,
+      "d6": 1333,
+      "d7": 4424
+    }
+  },
+  "pillars": [
+    {
+      "id": "A",
+      "name": "Global all-7^d validity (not O(1)-vertex deletion or local slice)",
+      "checks": [
+        {
+          "id": "A1_scope_all_7d_certified",
+          "severity": "HARD_KILL",
+          "rule": "Claim must explicitly certify over all 7^d coordinates (or all x in P_d(rho)), not empirical measurement on fixed record codes or sampled subsets.",
+          "buckets": [18, 22]
+        },
+        {
+          "id": "A2_no_o1_vertex_deletion",
+          "severity": "HARD_KILL",
+          "rule": "Claim must not derive from conditioning on k-1 = O(1) vertices (Terwilliger / Lasserre-k). By GLS restriction on vertex-transitive C_7^{box d}, deleting |D| <= (k-1)*3^d vertices leaves vartheta(G[V\\D]) >= (1 - (k-1)*(3/7)^d) * vartheta(C_7)^d, locking margin <= (k-1)*(3/7)^d -> 0.",
+          "buckets": [27]
+        },
+        {
+          "id": "A3_no_codim_r_slab_only",
+          "severity": "HARD_KILL",
+          "rule": "Claim must not derive from fixing r = O(1) coordinates (codim-r Bohr/slice restriction), which loses at most a constant factor >= 7^{-r} rather than exponential decay.",
+          "buckets": [17]
+        },
+        {
+          "id": "A4_not_degree2_saturated",
+          "severity": "HARD_KILL",
+          "rule": "Claim must not rely solely on degree-2 moments (RLT-2, Shor SDP, PSD kernels on diag U E, or 2-point LP cuts: triangles, cliques, odd holes, subcube-alpha), all of which saturate at Phi_d = 1.000000 for d >= 4.",
+          "buckets": [20, 25, 26]
+        },
+        {
+          "id": "A5_beyond_d5_sign_flip_or_labeled_finite",
+          "severity": "HARD_KILL",
+          "rule": "Any claim labeled all_d_certified must state an analytic mechanism valid for all d (specifically beyond the d=5 w(chi) > 2^d sign-flip threshold of exp121); otherwise it is a finite diagnostic only.",
+          "buckets": [20, 21]
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "No false kill of C_5^2, C_5^4 (nonlinear keyed-flat & two-slope), C_5^6",
+      "checks": [
+        {
+          "id": "B1_c5_2_linear_survives",
+          "severity": "HARD_KILL",
+          "rule": "Claim must not falsely refute C5^2_linear (M=5 = sqrt(5)^2, 0-conflict).",
+          "buckets": [20]
+        },
+        {
+          "id": "B2_c5_4_linear_survives",
+          "severity": "HARD_KILL",
+          "rule": "Claim must not falsely refute C5^4_linear (M=25 = sqrt(5)^4, 0-conflict).",
+          "buckets": [20]
+        },
+        {
+          "id": "B3_c5_4_keyed_flat_survives",
+          "severity": "HARD_KILL",
+          "rule": "Claim must not falsely refute C5^4_keyed_flat_cal (M=25, non-coset, E_add/M^3=0.36, stab=5, heavy_eq_1M=4, ham_wt1=0, b0_power=0).",
+          "buckets": [12, 18]
+        },
+        {
+          "id": "B4_c5_4_two_slope_survives",
+          "severity": "HARD_KILL",
+          "rule": "Claim must not falsely refute C5^4_two_slope (M=25, non-coset, trivial translation stabilizer stab=1, E_add/M^3=0.5392, ham_wt1=0, b0_power=0).",
+          "buckets": [12, 18]
+        },
+        {
+          "id": "B5_c5_6_linear_survives",
+          "severity": "HARD_KILL",
+          "rule": "Claim must not falsely refute C5^6_linear (M=125 = sqrt(5)^6, 0-conflict).",
+          "buckets": [20]
+        },
+        {
+          "id": "B6_c5_6_keyed_flat_survives",
+          "severity": "HARD_KILL",
+          "rule": "Claim must not falsely refute C5^6_keyed_flat_nested (M=125, non-coset, f5_rk=5/6, E_add/M^3=0.1296, ham_wt1=0, ham_wt<=3=0.110968, heavy_gt_0.5M=4, b0_power=0).",
+          "buckets": [12, 18]
+        },
+        {
+          "id": "B7_no_universal_c5_violated_premise",
+          "severity": "HARD_KILL",
+          "rule": "Tested Species 1 property must not fire as a false kill on any of the 9 exact 0-conflict C_5^{2,4,6} benchmark codes.",
+          "buckets": [12, 18, 20, 22]
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Explicit exact separation from (3/7)^d at d=5,6,7",
+      "checks": [
+        {
+          "id": "C1_finite_higher_is_better_d4_d5_d6_d7",
+          "severity": "HARD_KILL",
+          "rule": "Named higher_is_better metric with finite numeric values at d=4,5,6,7.",
+          "buckets": [27]
+        },
+        {
+          "id": "C2_exact_rational_beat_d5_d6_d7",
+          "severity": "HARD_KILL",
+          "rule": "Using exact Fraction(str(val)), val > (3/7)^d * (1 + 1e-9) at each d in {5, 6, 7}.",
+          "buckets": [27]
+        },
+        {
+          "id": "C3_anti_constant_multiple_scaling",
+          "severity": "SOFT_WARNING",
+          "rule": "Checks normalized ratio r_d = m_d / (3/7)^d across d=4,5,6,7. A constant-multiple bound m_d = C*(3/7)^d (e.g. k-vertex deletion with C=k-1 > 1) passes verify_candidate.py v7 at d=5,6,7 yet still decays to 0 at rate 3/7. Escalates to HARD_KILL when combined with vertex-deletion mechanism.",
+          "buckets": [27]
+        },
+        {
+          "id": "C4_no_rounding_cheat",
+          "severity": "HARD_KILL",
+          "rule": "Rejects values within relative 1e-9 of (3/7)^d at d=5,6,7.",
+          "buckets": [27]
+        },
+        {
+          "id": "C5_no_record_code_conflict",
+          "severity": "HARD_KILL",
+          "rule": "If the claim asserts explicit integer/real upper bounds alpha_ub on C_7^{box d}, they must be >= the verified 0-conflict records (d4>=108, d5>=367, d6>=1109 staged [1118 per map E3], d7>=3686).",
+          "buckets": [18]
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Obstruction-map bucket closure and refuted premises",
+      "checks": [
+        {
+          "id": "D1_bucket_attestation",
+          "severity": "HARD_KILL",
+          "rule": "Names non-empty closest_buckets in 1..28 and explains which closed assumption is broken (>= 40 chars).",
+          "buckets": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]
+        },
+        {
+          "id": "D2_not_auto_rejected_family",
+          "severity": "HARD_KILL",
+          "rule": "Mechanism must not belong to the 5 auto-rejected closed families: fixed-level Lasserre/Terwilliger SDP, l2/Hilbert norm, field/submodular Haemers rank, degree-2 RLT/Shor LP, scalar 3-tensor functor.",
+          "buckets": [2, 3, 14, 16, 20, 24, 25, 27]
+        },
+        {
+          "id": "D3_no_refuted_r1_r2_r3_premise",
+          "severity": "HARD_KILL",
+          "rule": "Must not assume universal full-rank heavy modes (R1), universal heavy-peak/Bohr concentration at record-like density (R2), or universal balanced/positive 1D slices (R3).",
+          "buckets": [18]
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "name": "Reproducibility and honest evidence classification",
+      "checks": [
+        {
+          "id": "E1_evidence_classification",
+          "severity": "HARD_KILL",
+          "rule": "Status must belong to the valid vocabulary: proved (Lean), proved (written proof), computer-assisted (exact arithmetic), numerical, refuted, conjecture, killed.",
+          "buckets": []
+        },
+        {
+          "id": "E2_falsifier_present",
+          "severity": "HARD_KILL",
+          "rule": "Claim must provide a concrete falsifier statement (>= 15 chars).",
+          "buckets": []
+        }
+      ]
+    }
+  ],
+  "c5_property_testers": {
+    "none_graph_specific_c7_only": "Claim explicitly restricts to a C_7-specific property (must still pass Pillars A, C, D, E).",
+    "is_coset": "Tests whether optimal/near-optimal code must be an additive subgroup/coset.",
+    "nontrivial_stabilizer": "Tests whether translation stabilizer order must exceed 1.",
+    "add_energy_ge_threshold": "Tests whether E_add / |I|^3 >= threshold.",
+    "ham_wt1_mass_positive": "Tests whether Hamming-weight-1 non-DC Fourier power share > 0.",
+    "ham_wt_le_3_mass_ge_threshold": "Tests whether Hamming-weight 1..3 non-DC Fourier power share >= threshold.",
+    "heavy_gt_0_5M_ge_fraction": "Tests whether (# non-DC modes with |xhat| > 0.5 M) / M >= threshold.",
+    "phi_d_strictly_below_1_at_vartheta": "Tests whether a graph-blind argument forces Phi_d < 1 at rho = vartheta(G).",
+    "b0_leakage_positive": "Tests whether Parseval mass on B_0 must be strictly positive."
+  }
+}

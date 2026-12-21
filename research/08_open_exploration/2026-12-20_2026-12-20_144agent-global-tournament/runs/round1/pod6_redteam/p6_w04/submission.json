@@ -1,0 +1,17 @@
+{
+  "agent": "p6_w04",
+  "pod": "pod6_redteam",
+  "subteam": "gate_redteam_audit",
+  "claim": "Audited checks/verify_candidate.py (GATE_VERSION 2026-12-20-v7, SHA-256 428ac55187d00454b28110b98a46e638d3e57de164c382c2a1875ca41b5313d8): confirmed it overrides CUDA_VISIBLE_DEVICES='' and PYTHONDONTWRITEBYTECODE='1', runs evaluators with -B -W error, enforces the default 60.0s timeout live (killing at 60.004s, exit 2), and exits non-zero on all tested failure modes (22/22 checks pass; 4 red-team hardening findings logged as RT-01..RT-04). Added read-only protected_path_audit.py confirming 2542/2542 tracked files under ShannonC7/ (74), papers/ (23), RESULTS.md (1), and research/02_discovery_stages/ (2444) match HEAD 94724efce8565cda294a6353e1ee062e1360bb45 blob SHA-1 and mode with 0 missing/modified/mode-mismatch/untracked/ignored files.",
+  "status": "computer-assisted (exact arithmetic)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": ["script.py", "protected_path_audit.py"],
+  "outputs": ["output.json"],
+  "files": ["README.md"],
+  "falsifier": "Re-run `CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error script.py --json-out output.json` (or `protected_path_audit.py`); any failed check, non-zero hash/mode/untracked diff against HEAD, or missing exit-code enforcement refutes the audit.",
+  "closed_bucket_check": {
+    "closest_buckets": [1],
+    "why_not_closed": "Infrastructure/red-team audit of the tournament verifier and protected-path HEAD integrity; proposes no Theta(C7) upper or lower bound candidate and makes no mathematical claim against Buckets 1-28."
+  }
+}

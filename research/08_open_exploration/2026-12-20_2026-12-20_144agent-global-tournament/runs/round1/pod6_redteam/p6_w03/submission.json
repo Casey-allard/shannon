@@ -1,0 +1,17 @@
+{
+  "agent": "p6_w03",
+  "pod": "pod6_redteam",
+  "subteam": "gate_stress_test_solver_audit",
+  "claim": "Built a reusable dual-solver CLARABEL vs SCS cross-check and PSD-witness auditor (script.py), tested it on C_5, C_7, Cbar_7, C_5^2, C_7^2, and G_27 primal/dual Lovasz SDPs plus provably infeasible and scale-disparity stress suites, and re-audited the bf58fc3d m=11 SCS pseudo-witness: SCS reported status='optimal' on 12 mathematically infeasible fixed-t duals (and on 17 raw benchmark solves with negative eigenvalues), reproducing the bf58fc3d signature (C_7 delta=1e-9 SCS_1e-8/1e-9 min_eig=-1.742e-9; C_7^2 delta=1e-9 SCS_1e-8 min_eig=-2.908e-9); under 1e-3..1e-6 scale disparity, both CLARABEL and SCS falsely declared infeasible LMIs 'optimal'.",
+  "status": "numerical",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": ["script.py"],
+  "outputs": ["output.json"],
+  "files": ["README.md"],
+  "falsifier": "Run `CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error script.py` and verify output.json reports raw_residual_overshoot_count > 0, false_optimal_on_infeasible_count > 0, scale_disparity_false_optimal_count > 0, bf58fc3d_p0005_verdict == 'RESIDUAL_OVERSHOOT_BF58FC3D_MODE', and all_clarabel_shifted_duals_ge_exact == all_scs_shifted_duals_ge_exact == true.",
+  "closed_bucket_check": {
+    "closest_buckets": [3, 20, 27],
+    "why_not_closed": "Not a Theta(C_7) upper-bound candidate (is_candidate=false). Uses Lovasz vartheta (Bucket 3, closed as a bound below vartheta) solely as an exact ground-truth calibration benchmark to build a reusable dual-solver CLARABEL vs SCS soundness auditor for gate verification and to stress-test the Stage 40 / bf58fc3d residual-overshoot failure mode."
+  }
+}
