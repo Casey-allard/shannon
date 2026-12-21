@@ -1,0 +1,132 @@
+{
+  "script": "scripts/audit_handelman_sos_phase21.py",
+  "phase": 21,
+  "orbits": {
+    "group_order": 16464,
+    "expected_group_order": 16464,
+    "counts": {
+      "0": 1,
+      "1": 1,
+      "2": 20,
+      "3": 564
+    },
+    "raw_monomials": {
+      "0": 1,
+      "1": 343,
+      "2": 58996,
+      "3": 6784540
+    },
+    "raw_comb_check": {
+      "0": 1,
+      "1": 343,
+      "2": 58996,
+      "3": 6784540
+    },
+    "orbit_size_sums": {
+      "0": 1,
+      "1": 343,
+      "2": 58996,
+      "3": 6784540
+    },
+    "raw_match": true,
+    "size_sums_match": true,
+    "n_orbits_total": 586,
+    "degree_counts_match_1120564": true
+  },
+  "w1_restricted41": {
+    "basis": "const(1)+deg2 pair orbits(20)+deg3 p_i^3(1)+deg3 p_j^2 p_i offdiag ordered pair orbits(19)",
+    "n_vars": 41,
+    "M_train": 300,
+    "rank_train": 21,
+    "LP": {
+      "success": false,
+      "status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+    },
+    "dual_error": "matmul: Input operand 0 does not have enough dimensions (has 0, gufunc core with signature (n?,k),(k,m?)->(n?,m?) requires 1)",
+    "status": "sampled restricted41 infeasible; no dual extracted (dual_error bug); not global."
+  },
+  "w1_full586_M180": {
+    "M_train": 180,
+    "M_test": 40,
+    "rank": 137,
+    "LP": {
+      "success": false,
+      "status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+    },
+    "farkas": {
+      "success": true,
+      "status": 0,
+      "min_bTy": -0.0028355548268450548,
+      "y_norm": 11.825857898524989,
+      "min_ATy": -1.734723475976807e-18
+    },
+    "status": "infeasible on 180 sampled points; dual y min bTy -.00283555<0, min ATy -1.7e-18 (numeric tolerance); no candidate c; sampled only."
+  },
+  "w2_degree2": {
+    "num_vars": 22,
+    "n_samples": 39,
+    "primal_status": "2",
+    "primal_success": false,
+    "farkas": {
+      "status": "0",
+      "success": true,
+      "objective_q_dot_y": -0.8695269575618346,
+      "min_Mt_y": -3.903127820947816e-18,
+      "note": "Farkas certificate is for the degree-2 orbit-sum equality system on the sampled P3 points only; NOT a global infeasibility proof for degree3."
+    },
+    "status": "sampled degree2 LP infeasible; Farkas q.y -.86952696<0, min M^T y -3.9e-18; sample-only, not global and not degree3."
+  },
+  "w2_full586_M140": {
+    "num_vars": 586,
+    "n_samples": 140,
+    "rank": 137,
+    "primal_status": "2",
+    "primal_success": false,
+    "q_range": [
+      1.2514463017588375,
+      1.2658222974420497
+    ],
+    "farkas_min_ATy": -8.673617379884035e-19,
+    "farkas_qdoty": -0.001307884884198529
+  },
+  "w2_farkas_rounded_independent_check": {
+    "shape_A": [
+      140,
+      586
+    ],
+    "q_min": 1.2514463017588375,
+    "q_max": 1.2658222974420497,
+    "A_min": 9.654859428415125e-06,
+    "A_nonnegative": true,
+    "q_positive": true,
+    "y_len": 140,
+    "y_min": -1.0,
+    "y_max": 1.0,
+    "max_abs_y": 1.0,
+    "q_dot_y": -0.0012239837042946622,
+    "min_AT_y": 1.1843951790732696e-09,
+    "is_rational_denom": 1000,
+    "farkas_valid_for_saved_numeric_system": true,
+    "rank_A_eig_svd": 137
+  },
+  "lead_M300": {
+    "C0": 0.404881748688,
+    "M": 300,
+    "rank": 137,
+    "LP_status": 4,
+    "LP_message": "The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unknown; primal_status is Infeasible)"
+  },
+  "w3": {
+    "H_slsqp_fun": 0.002224761133483577,
+    "uniform_fun": 0.8567183634899181,
+    "status": "SLSQP from H/uniform returns same positive values; no Q<0/counterexample; no dual."
+  },
+  "w5_audit": {
+    "pass": true,
+    "audit_complete": true,
+    "discrepancies": []
+  },
+  "verdict": "Orbit counts independently checked: group order16464; raw monomials 1,343,58996,6784540 match comb; orbit counts [1,1,20,564]=586 and orbit-size sums match. Sampled full586 degree<=3 Handelman orbit-sum evaluation system M c=q,c>=0 is infeasible numerically (M140: HiGHS status2; rounded rational y/1000 gives q.y=-.00122398<0, min A^T y=+1.1844e-9>0; w1 M180 similar dual min bTy<0). This numerically rules out a degree<=3 orbit-sum Handelman representation Q=sum c_o S_o with c_o>=0 on those samples (conditional on saved numeric A,q; not exact rational/interval certificate of exact algebraic values). It is NOT a proof Q<0 or Q>=0, not a global SDP/Handelman dual gap, not a certificate; higher-degree Handelman/SOS remain open. No feasible c/certificate exists in outputs; no counterexample Q<0; no Bellman/R_full/R_rep new counterexample. No exact rational nonnegativity/PSD/dual certificate."
+}

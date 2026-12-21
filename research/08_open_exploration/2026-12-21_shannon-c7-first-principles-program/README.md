@@ -140,6 +140,10 @@ Dated entries, newest last. Record negative results too.
   to target; no strict potential. c_cap false lower cap retracted; H remains
   tightest. Actual SOS/Handelman certificate still unbuilt; no Q<0 direction.
   Pod V: 29 entries, 0 solution claims. See `PHASE20_SYNTHESIS.md`.
+- **2026-12-21 18:21 EST (Phase 21)** — Full 586-orbit degree≤3 Handelman
+  LP numerically infeasible at sampled P3 with Farkas separator; not exact
+  (float error comparable to margin), no Q<0 counterexample. Pod V: 20
+  entries, 0 solution claims. See `PHASE21_SYNTHESIS.md`.
 
 ## Claims
 

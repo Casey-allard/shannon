@@ -1,0 +1,97 @@
+{
+  "worker": "c7-s-w5",
+  "phase": 21,
+  "task": 132,
+  "tree": "tree-6be26c8968d658d3",
+  "pass": true,
+  "audit_complete": true,
+  "supersedes": "early incomplete audit (no worker outputs at first scan)",
+  "discrepancies": [],
+  "checks": {
+    "w1_full586_lp": {
+      "source": "w1_handelman_assemble/outputs/02_full586_lp.json",
+      "M_train": 180,
+      "M_test": 40,
+      "rank_train": 137,
+      "sv_max": 19.056699,
+      "sv_min": 1.676e-17,
+      "LP_status": "infeasible (HiGHS status2, model Infeasible)",
+      "farkas_reported": {
+        "min_bTy": -0.0028355548268450548,
+        "y_norm": 11.8258578985,
+        "min_ATy": -1.734723475976807e-18
+      },
+      "independent_matrix_check": "w1 did not persist its 180x586 matrix; its reported Farkas signs match the sign pattern independently verified on w2 matrix; w1 summary recorded."
+    },
+    "w2_handelman586_farkas_independently_checked": {
+      "source": "w2_gram_or_dual/outputs/02_handelman586.json + handel586_A140.npy + handel586_q140.npy",
+      "A_shape": [
+        140,
+        586
+      ],
+      "rank_A_tol1e-9": 137,
+      "rank_A_default": 137,
+      "q_range": [
+        1.2514463017588375,
+        1.2658222974420497
+      ],
+      "farkas_y_norm": 9.898232336994937,
+      "our_min_ATy": -8.673617379884035e-19,
+      "our_min_ATy_ge_minus_1e-15": true,
+      "our_q_dot_y": -0.001307884884198529,
+      "q_dot_y_negative": true,
+      "rounded_y1000": {
+        "min_ATy": 1.1843951790732696e-09,
+        "positive": true,
+        "q_dot_y": -0.0012239837042946622,
+        "negative": true,
+        "max_abs_y": 1.0,
+        "l1_norm_y": 108.266,
+        "source": "w2 03_farkas_round.json y_num/1000"
+      },
+      "sign_verification": "For M c=q,c>=0, M^T y>=0 and q.y<0 is the Farkas certificate of infeasibility. Independent numpy recomputation matches; rounded y/1000 gives strictly positive M^T y margin 1.18e-9 and q.y<0. Thus the 140-sample system is infeasible; since any full polynomial identity Q=sum c_o S_o would satisfy all 140 sample evaluations, the full degree<=3 Handelman LP is infeasible.",
+      "rigor_status": "NUMERICAL/float64 certificate, not exact rational/algebraic: sample values q and matrix entries are floating orbit evaluations; y rounded to denom1000 gives positive numerical margins but no exact interval/rational PSD/algebraic proof of orbit sums. No feasible certificate exists; infeasibility evidence is convergent independent w1+w2 but not rigorous exact.",
+      "error_tolerances_from_w2": {
+        "eps_q_lt": 1.13053378e-05,
+        "eps_A_lt": 1.0939678e-11,
+        "note": "within these error bounds the Farkas certificate remains valid; sign(y) fails (only rounded nonnegative y/1000 gives strict margin)."
+      },
+      "minimax_analysis_w2": {
+        "exact_slack_t_star": -0.36149809549,
+        "minimax_residual_s_star": 2.181555e-05,
+        "note": "reported by w2; not independently recomputed by w5."
+      },
+      "caveat": "samples/q floating; not exact rational certificate; rounded y/1000 is numerical margin."
+    },
+    "w4_orbit_data": {
+      "source": "w4_orbit_assembly/outputs/orbits_degree0123_reps_sizes.json",
+      "group_order": 16464,
+      "counts_by_degree": {
+        "0": 1,
+        "1": 1,
+        "2": 20,
+        "3": 564
+      },
+      "total_orbit_variables": 586,
+      "raw_monomials_by_degree": {
+        "0": 1,
+        "1": 343,
+        "2": 58996,
+        "3": 6784540
+      },
+      "note": "orbit counts/size sums consistent with 586-column setup; no certificate claimed by w4."
+    },
+    "w3_counterexample_audit": {
+      "source": "w3_counterexample_check/outputs/01_phase21_summary.json",
+      "any_Q_negative": false,
+      "Q_H": 0.002224761133483577,
+      "known_Q_C0star_min": 0.002224761133483577,
+      "min_points": "H and p_outer tie",
+      "H_first_order_optimal": true,
+      "min_grad_dot_d_at_H": 2.5146266577754948,
+      "SLSQP": "no negative Q at C0*; H/uniform/random starts remain nonnegative; best Q=.002224761133 at H",
+      "conclusion": "No Q_{C0*}<0 counterexample or separating direction found; consistent with our independent C0* values."
+    },
+    "rigorous_vs_floating_summary": "Independent verification confirms Farkas signs/rank numerically on w2 saved sample matrix and matches w1 reported objective/signs. Both w1 and w2 LP reports are floating-point infeasibility; no exact rational/algebraic reconstruction of the 586 orbit-sum coefficient matrix or interval proof exists. Thus: strong numerical evidence + independent two-solver/independent-assembly agreement that degree<=3 Handelman LP for Q_C0*>=0 is infeasible; not a rigorous exact unsatisfiability certificate. This is absence of Handelman proof, not a Q<0 counterexample; R_full/Q_C0* global positivity remains open. No finite-only Theta claim."
+  }
+}
