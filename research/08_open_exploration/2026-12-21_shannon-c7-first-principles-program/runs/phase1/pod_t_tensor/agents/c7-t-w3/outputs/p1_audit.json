@@ -1,0 +1,722 @@
+{
+ "meta": {
+  "agent": "c7-t-w3",
+  "phase": 1,
+  "date": "2026-12-21",
+  "window_vartheta_units": [
+   3.2588407547461085,
+   3.3176672073940954
+  ],
+  "theta_C7_exact": "root of x^3+7x^2-49x+49 in (3,4)",
+  "H_f_C7": 3.5,
+  "minrank_C7": 4,
+  "alpha_C7": 3,
+  "calibration": "C5 Theta=sqrt5; G27 Theta<=7<9=theta; K2/edgeless sanity; all spectral lower bounds respect Theta(C7)>3.2588407547461085"
+ },
+ "theorem_all_H_lower_bound": {
+  "status": "PROVED (elementary)",
+  "statement": "Let H be any functional satisfying (M1) restriction-monotone, (M2) submultiplicative H(T^{x n})<=H(T)^n, (M3) H(<m>)>=m for all m>=1 (nonnegative). Then for every nonzero tensor T: H(T) >= Q~(T) := lim_n Q(T^{x n})^{1/n}, where Q(T)=max{m: <m> <= T}. In particular if Q(T0)>=4 for a sound tensor T0 on C7 then H(T0)>=4>vartheta(C7) for EVERY admissible H (additive or non-additive), so T0 cannot be a winning pair for any H.",
+  "proof": "If <m> <= T^n then m = H(<m>) = H(<m>)^{?} (M3+normalization) <= H(T^{x n}) <= H(T)^n, so Q(T^{x n})^{1/n} <= H(T) for all n. Q is supermultiplicative (Q(X (x) Y)>=Q(X)Q(Y) via <a>(x)<b>=<ab>), so Fekete gives lim_n Q(T^{x n})^{1/n}=sup_n Q(T^{x n})^{1/n} <= H(T).",
+  "consequence_for_our_certificates": "For all 13 candidates with exact rational D4 maps, Q(T)>=4, hence Q~(T)>=4 and H(T)>=4 for every admissible H. They are universally sealed, not merely sealed for known spectral points."
+ },
+ "audit_no_H_below_theta": {
+  "status": "precise statement",
+  "statement": "The assertion 'no H with H(T)<theta(C7) is known' is equivalent to 'no sound tensor T is known with a certified upper bound Q~(T)<theta(C7)' in the following precise sense: (i) every admissible H satisfies H(T)>=Q~(T), so H(T)<theta forces Q~(T)<theta; (ii) conversely assuming Strassen's duality/compactness Q~(T)=inf_{phi in Lambda} phi(T) over the compact tensor asymptotic spectrum, Q~(T)<theta gives a spectral point phi with phi(T)<theta, and phi satisfies (M1)-(M3). The interval-connectedness strengthening is external/conditional (Pod V correction B9) and is NOT used here.",
+  "what_is_certified_here": "All 13 sparse/cover candidates have exact Q(T)>=4 (rational maps), hence no admissible H can put them in the window. The remaining 5 dense all-ones tensors have only numeric D4 residuals ~1e-15 in this run (not exact certificates); no H value below theta was found for them; their F_theta uniform upper bounds are 7>theta. Lead/w5 generic dominance for the three 77-support families is cited as separate prior evidence (not re-verified here).",
+  "no_finite_only_theta_claim": "All interval values in this work are single-tensor values of genuine (M1)-(M3) functionals (F_theta, Q, Q~). Q(T)>=4 is a LOWER bound on the upper-bound functional Q~, so it does NOT improve Theta(C7); no claim about Theta(C7)<theta is made."
+ },
+ "new_nonadditive_H_attempts": [
+  {
+   "candidate": "Q~ itself",
+   "M1": "yes (monotone under restriction)",
+   "M2": "Q~ is supermultiplicative in general; multiplicativity/submultiplicativity not needed for the direct bound: alpha(C7^n)<=Q(T^n) gives Theta(C7)<=Q~(T) directly",
+   "M3": "Q~(<m>)=m",
+   "verdict": "only logically open route; on all 13 exact-certified candidates Q~=4 or more (>=Q=4), so none is a winner; no upper bound Q~<theta computed anywhere."
+  },
+  {
+   "candidate": "H_inf(T)=inf_{S>=T} F_theta(S)",
+   "M1": "yes",
+   "M2": "yes (submultiplicative via S_X (x) S_Y)",
+   "M3": "yes",
+   "verdict": "equals F_theta(T) because S=T is feasible and F_theta is monotone; hence >=3.5 on every sound C7 tensor, no escape."
+  },
+  {
+   "candidate": "H_sup(T)=sup_{S<=T} F_theta(S)",
+   "M1": "yes",
+   "M2": "NO: supermultiplicative, H_sup(T (x) T') >= H_sup(T) H_sup(T')",
+   "M3": "yes",
+   "verdict": "not a capacity functional; a Q~-like lower envelope."
+  },
+  {
+   "candidate": "inf over a family of spectral points phi_lambda",
+   "M1": "yes",
+   "M2": "not generally multiplicative: inf_lambda phi_lambda(T)phi_lambda(S) >= inf phi(T) * inf phi(S); equality only if a common minimizer exists",
+   "M3": "yes",
+   "verdict": "the infimum over the full spectrum is Q~ by Strassen duality; evaluating it is the open problem."
+  },
+  {
+   "candidate": "max / convex combination / geometric mean of known spectral points",
+   "M1": "yes",
+   "M2": "yes",
+   "M3": "yes",
+   "verdict": "all known components are >=3.5 or >=4 on sound tensors, so no combination enters the window."
+  },
+  {
+   "candidate": "moment-polytope sublinear functionals exp(f(Delta(T))) with f monotone convex positively homogeneous",
+   "M1": "yes",
+   "M2": "yes",
+   "M3": "yes",
+   "verdict": "f is a sup of linear functionals, so exp(f(Delta(T))) = max_theta F_theta(T) >= 3.5 by Stage-34; no escape."
+  },
+  {
+   "candidate": "asymptotic partition rank pr~ (order>=4 slack rank) / non-slice-rank points in Delta(T_4)",
+   "M1": "yes for the asymptotic regularization",
+   "M2": "asymptotic regularization submultiplicative",
+   "M3": "pr~(<m>)=m",
+   "verdict": "not evaluated here; genuinely open/unsealed per Stage-34/Class-#1 partition-rank open lemma; no code/certificate below 3.5 known."
+  },
+  {
+   "candidate": "fixed-basis support entropy rho^theta(supp(T))",
+   "M1": "NO (not restriction-monotone, not GL-invariant)",
+   "M2": "yes",
+   "M3": "yes",
+   "verdict": "not a spectral point; exact counterexample T_cover gives 7 while F_theta=4."
+  }
+ ],
+ "certified_real_spectral_bounds": {
+  "T_clique_K3_allones": {
+   "flattening_ranks_Q": [
+    7,
+    7,
+    7
+   ],
+   "support_size": 49,
+   "offdiag_count": 42,
+   "contained_in_sound_mask": {
+    "K3": true,
+    "P3": true,
+    "S357": true,
+    "S367": true,
+    "S567": true
+   },
+   "F_uniform_certified_interval_combining_theorem_floor": [
+    4.132530120481928,
+    7.0
+   ],
+   "F_uniform_identity_purity_certified_lower": 4.132530120481928,
+   "F_uniform_flattening_certified_upper": 7.0,
+   "in_window_(3.2588,3.3177)": false,
+   "plain_Q_ge_4_exact": false,
+   "D4_method": null,
+   "numeric_D4_residual_if_not_exact": 1.1540250914235266e-15
+  },
+  "T_P3_allones": {
+   "flattening_ranks_Q": [
+    7,
+    7,
+    7
+   ],
+   "support_size": 63,
+   "offdiag_count": 56,
+   "contained_in_sound_mask": {
+    "K3": false,
+    "P3": true,
+    "S357": true,
+    "S367": true,
+    "S567": false
+   },
+   "F_uniform_certified_interval_combining_theorem_floor": [
+    3.784597561269196,
+    7.0
+   ],
+   "F_uniform_identity_purity_certified_lower": 3.784597561269196,
+   "F_uniform_flattening_certified_upper": 7.0,
+   "in_window_(3.2588,3.3177)": false,
+   "plain_Q_ge_4_exact": false,
+   "D4_method": null,
+   "numeric_D4_residual_if_not_exact": 4.4064783191278537e-16
+  },
+  "T_77_S357_allones": {
+   "flattening_ranks_Q": [
+    7,
+    7,
+    7
+   ],
+   "support_size": 77,
+   "offdiag_count": 70,
+   "contained_in_sound_mask": {
+    "K3": false,
+    "P3": false,
+    "S357": true,
+    "S367": false,
+    "S567": false
+   },
+   "F_uniform_certified_interval_combining_theorem_floor": [
+    3.54254722381026,
+    7.0
+   ],
+   "F_uniform_identity_purity_certified_lower": 3.54254722381026,
+   "F_uniform_flattening_certified_upper": 7.0,
+   "in_window_(3.2588,3.3177)": false,
+   "plain_Q_ge_4_exact": false,
+   "D4_method": null,
+   "numeric_D4_residual_if_not_exact": 2.099785194344673e-15
+  },
+  "T_77_S367_allones": {
+   "flattening_ranks_Q": [
+    7,
+    7,
+    7
+   ],
+   "support_size": 77,
+   "offdiag_count": 70,
+   "contained_in_sound_mask": {
+    "K3": false,
+    "P3": false,
+    "S357": false,
+    "S367": true,
+    "S567": false
+   },
+   "F_uniform_certified_interval_combining_theorem_floor": [
+    3.54254722381026,
+    7.0
+   ],
+   "F_uniform_identity_purity_certified_lower": 3.54254722381026,
+   "F_uniform_flattening_certified_upper": 7.0,
+   "in_window_(3.2588,3.3177)": false,
+   "plain_Q_ge_4_exact": false,
+   "D4_method": null,
+   "numeric_D4_residual_if_not_exact": 1.5000794215881287e-15
+  },
+  "T_77_S567_allones": {
+   "flattening_ranks_Q": [
+    7,
+    7,
+    7
+   ],
+   "support_size": 77,
+   "offdiag_count": 70,
+   "contained_in_sound_mask": {
+    "K3": false,
+    "P3": false,
+    "S357": false,
+    "S367": false,
+    "S567": true
+   },
+   "F_uniform_certified_interval_combining_theorem_floor": [
+    3.54254722381026,
+    7.0
+   ],
+   "F_uniform_identity_purity_certified_lower": 3.54254722381026,
+   "F_uniform_flattening_certified_upper": 7.0,
+   "in_window_(3.2588,3.3177)": false,
+   "plain_Q_ge_4_exact": false,
+   "D4_method": null,
+   "numeric_D4_residual_if_not_exact": 3.964584024216323e-15
+  },
+  "T_w4_rank4_P3": {
+   "flattening_ranks_Q": [
+    7,
+    7,
+    4
+   ],
+   "support_size": 14,
+   "offdiag_count": 7,
+   "contained_in_sound_mask": {
+    "K3": true,
+    "P3": true,
+    "S357": true,
+    "S367": true,
+    "S567": true
+   },
+   "F_uniform_certified_interval_combining_theorem_floor": [
+    5.306146370656107,
+    5.808785733563704
+   ],
+   "F_uniform_identity_purity_certified_lower": 5.306146370656107,
+   "F_uniform_flattening_certified_upper": 5.808785733563704,
+   "in_window_(3.2588,3.3177)": false,
+   "plain_Q_ge_4_exact": true,
+   "D4_method": "coordinate_projection",
+   "numeric_D4_residual_if_not_exact": null
+  },
+  "T_lead_minO_allones": {
+   "flattening_ranks_Q": [
+    7,
+    7,
+    7
+   ],
+   "support_size": 27,
+   "offdiag_count": 20,
+   "contained_in_sound_mask": {
+    "K3": false,
+    "P3": true,
+    "S357": true,
+    "S367": true,
+    "S567": false
+   },
+   "F_uniform_certified_interval_combining_theorem_floor": [
+    4.315550492645754,
+    7.0
+   ],
+   "F_uniform_identity_purity_certified_lower": 4.315550492645754,
+   "F_uniform_flattening_certified_upper": 7.0,
+   "in_window_(3.2588,3.3177)": false,
+   "plain_Q_ge_4_exact": true,
+   "D4_method": "block_ansatz_A_eq_B",
+   "numeric_D4_residual_if_not_exact": null
+  },
+  "T_sparse_edge01": {
+   "flattening_ranks_Q": [
+    6,
+    6,
+    6
+   ],
+   "support_size": 13,
+   "offdiag_count": 6,
+   "contained_in_sound_mask": {
+    "K3": true,
+    "P3": true,
+    "S357": true,
+    "S367": true,
+    "S567": true
+   },
+   "F_uniform_certified_interval_combining_theorem_floor": [
+    3.5,
+    6.0
+   ],
+   "F_uniform_identity_purity_certified_lower": 2.449275362318841,
+   "F_uniform_flattening_certified_upper": 6.0,
+   "in_window_(3.2588,3.3177)": false,
+   "plain_Q_ge_4_exact": true,
+   "D4_method": "coordinate_projection",
+   "numeric_D4_residual_if_not_exact": null
+  },
+  "T_sparse_cycle7": {
+   "flattening_ranks_Q": [
+    7,
+    7,
+    7
+   ],
+   "support_size": 14,
+   "offdiag_count": 7,
+   "contained_in_sound_mask": {
+    "K3": true,
+    "P3": true,
+    "S357": true,
+    "S367": true,
+    "S567": true
+   },
+   "F_uniform_certified_interval_combining_theorem_floor": [
+    6.1150632531540925,
+    7.0
+   ],
+   "F_uniform_identity_purity_certified_lower": 6.1150632531540925,
+   "F_uniform_flattening_certified_upper": 7.0,
+   "in_window_(3.2588,3.3177)": false,
+   "plain_Q_ge_4_exact": true,
+   "D4_method": "block_ansatz_A_eq_B",
+   "numeric_D4_residual_if_not_exact": null
+  },
+  "T_sparse_p3_extra14": {
+   "flattening_ranks_Q": [
+    7,
+    7,
+    7
+   ],
+   "support_size": 21,
+   "offdiag_count": 14,
+   "contained_in_sound_mask": {
+    "K3": false,
+    "P3": true,
+    "S357": true,
+    "S367": true,
+    "S567": false
+   },
+   "F_uniform_certified_interval_combining_theorem_floor": [
+    7.0,
+    7.0
+   ],
+   "F_uniform_identity_purity_certified_lower": 7.0,
+   "F_uniform_flattening_certified_upper": 7.0,
+   "in_window_(3.2588,3.3177)": false,
+   "plain_Q_ge_4_exact": true,
+   "D4_method": "coordinate_projection",
+   "numeric_D4_residual_if_not_exact": null
+  },
+  "T_sparse_random_P3_8": {
+   "flattening_ranks_Q": [
+    7,
+    7,
+    6
+   ],
+   "support_size": 15,
+   "offdiag_count": 8,
+   "contained_in_sound_mask": {
+    "K3": false,
+    "P3": true,
+    "S357": true,
+    "S367": true,
+    "S567": false
+   },
+   "F_uniform_certified_interval_combining_theorem_floor": [
+    5.3691270692575745,
+    6.649399761150976
+   ],
+   "F_uniform_identity_purity_certified_lower": 5.3691270692575745,
+   "F_uniform_flattening_certified_upper": 6.649399761150976,
+   "in_window_(3.2588,3.3177)": false,
+   "plain_Q_ge_4_exact": true,
+   "D4_method": "coordinate_projection",
+   "numeric_D4_residual_if_not_exact": null
+  },
+  "T_sparse_random_P3_12": {
+   "flattening_ranks_Q": [
+    7,
+    7,
+    7
+   ],
+   "support_size": 19,
+   "offdiag_count": 12,
+   "contained_in_sound_mask": {
+    "K3": false,
+    "P3": true,
+    "S357": true,
+    "S367": true,
+    "S567": false
+   },
+   "F_uniform_certified_interval_combining_theorem_floor": [
+    5.070829488757819,
+    7.0
+   ],
+   "F_uniform_identity_purity_certified_lower": 5.070829488757819,
+   "F_uniform_flattening_certified_upper": 7.0,
+   "in_window_(3.2588,3.3177)": false,
+   "plain_Q_ge_4_exact": true,
+   "D4_method": "coordinate_projection",
+   "numeric_D4_residual_if_not_exact": null
+  },
+  "T_sparse_random_P3_16": {
+   "flattening_ranks_Q": [
+    7,
+    7,
+    7
+   ],
+   "support_size": 23,
+   "offdiag_count": 16,
+   "contained_in_sound_mask": {
+    "K3": false,
+    "P3": true,
+    "S357": true,
+    "S367": true,
+    "S567": false
+   },
+   "F_uniform_certified_interval_combining_theorem_floor": [
+    5.246390014861455,
+    7.0
+   ],
+   "F_uniform_identity_purity_certified_lower": 5.246390014861455,
+   "F_uniform_flattening_certified_upper": 7.0,
+   "in_window_(3.2588,3.3177)": false,
+   "plain_Q_ge_4_exact": true,
+   "D4_method": "block_ansatz_A_eq_B",
+   "numeric_D4_residual_if_not_exact": null
+  },
+  "T_sparse_random_P3_20": {
+   "flattening_ranks_Q": [
+    7,
+    7,
+    7
+   ],
+   "support_size": 27,
+   "offdiag_count": 20,
+   "contained_in_sound_mask": {
+    "K3": false,
+    "P3": true,
+    "S357": true,
+    "S367": true,
+    "S567": false
+   },
+   "F_uniform_certified_interval_combining_theorem_floor": [
+    4.885339557536722,
+    7.0
+   ],
+   "F_uniform_identity_purity_certified_lower": 4.885339557536722,
+   "F_uniform_flattening_certified_upper": 7.0,
+   "in_window_(3.2588,3.3177)": false,
+   "plain_Q_ge_4_exact": true,
+   "D4_method": "block_ansatz_A_eq_B",
+   "numeric_D4_residual_if_not_exact": null
+  },
+  "T_sparse_random_77_S357_20": {
+   "flattening_ranks_Q": [
+    7,
+    7,
+    7
+   ],
+   "support_size": 27,
+   "offdiag_count": 20,
+   "contained_in_sound_mask": {
+    "K3": false,
+    "P3": false,
+    "S357": true,
+    "S367": false,
+    "S567": false
+   },
+   "F_uniform_certified_interval_combining_theorem_floor": [
+    4.850454420267645,
+    7.0
+   ],
+   "F_uniform_identity_purity_certified_lower": 4.850454420267645,
+   "F_uniform_flattening_certified_upper": 7.0,
+   "in_window_(3.2588,3.3177)": false,
+   "plain_Q_ge_4_exact": true,
+   "D4_method": "coordinate_projection",
+   "numeric_D4_residual_if_not_exact": null
+  },
+  "T_sparse_random_77_S367_20": {
+   "flattening_ranks_Q": [
+    7,
+    7,
+    7
+   ],
+   "support_size": 27,
+   "offdiag_count": 20,
+   "contained_in_sound_mask": {
+    "K3": false,
+    "P3": false,
+    "S357": false,
+    "S367": true,
+    "S567": false
+   },
+   "F_uniform_certified_interval_combining_theorem_floor": [
+    5.177613895477745,
+    7.0
+   ],
+   "F_uniform_identity_purity_certified_lower": 5.177613895477745,
+   "F_uniform_flattening_certified_upper": 7.0,
+   "in_window_(3.2588,3.3177)": false,
+   "plain_Q_ge_4_exact": true,
+   "D4_method": "coordinate_projection",
+   "numeric_D4_residual_if_not_exact": null
+  },
+  "T_sparse_random_77_S567_20": {
+   "flattening_ranks_Q": [
+    7,
+    7,
+    7
+   ],
+   "support_size": 27,
+   "offdiag_count": 20,
+   "contained_in_sound_mask": {
+    "K3": false,
+    "P3": false,
+    "S357": false,
+    "S367": false,
+    "S567": true
+   },
+   "F_uniform_certified_interval_combining_theorem_floor": [
+    4.664732059394517,
+    7.0
+   ],
+   "F_uniform_identity_purity_certified_lower": 4.664732059394517,
+   "F_uniform_flattening_certified_upper": 7.0,
+   "in_window_(3.2588,3.3177)": false,
+   "plain_Q_ge_4_exact": true,
+   "D4_method": "block_ansatz_A_eq_B",
+   "numeric_D4_residual_if_not_exact": null
+  },
+  "T_cover": {
+   "flattening_ranks_Q": [
+    4,
+    4,
+    4
+   ],
+   "support_size": 25,
+   "offdiag_count": 18,
+   "contained_in_sound_mask": {
+    "K3": true,
+    "P3": true,
+    "S357": true,
+    "S367": true,
+    "S567": true
+   },
+   "F_uniform_certified_interval_combining_theorem_floor": [
+    3.5,
+    4.0
+   ],
+   "F_uniform_identity_purity_certified_lower": 3.238341968911917,
+   "F_uniform_flattening_certified_upper": 4.0,
+   "in_window_(3.2588,3.3177)": false,
+   "plain_Q_ge_4_exact": true,
+   "D4_method": "coordinate_projection",
+   "numeric_D4_residual_if_not_exact": null
+  },
+  "T_O34_allones_357": {
+   "flattening_ranks_Q": [
+    7,
+    7,
+    6
+   ],
+   "support_size": 41,
+   "offdiag_count": 34,
+   "family": "357",
+   "F_uniform_certified_interval_combining_theorem_floor": [
+    4.417345002129764,
+    6.649399761150976
+   ],
+   "F_uniform_identity_purity_certified_lower": 4.417345002129764,
+   "F_uniform_flattening_certified_upper": 6.649399761150976,
+   "in_window_(3.2588,3.3177)": false,
+   "plain_Q_ge_4_exact": false,
+   "D4_method": null,
+   "numeric_D4_residual_if_not_exact": 1.8184274955632815e-16
+  },
+  "T_O20_extraheavy_allones_357": {
+   "flattening_ranks_Q": [
+    7,
+    7,
+    7
+   ],
+   "support_size": 27,
+   "offdiag_count": 20,
+   "family": "357",
+   "F_uniform_certified_interval_combining_theorem_floor": [
+    4.0482388013926505,
+    7.0
+   ],
+   "F_uniform_identity_purity_certified_lower": 4.0482388013926505,
+   "F_uniform_flattening_certified_upper": 7.0,
+   "in_window_(3.2588,3.3177)": false,
+   "plain_Q_ge_4_exact": true,
+   "D4_method": "coordinate_projection",
+   "numeric_D4_residual_if_not_exact": null
+  },
+  "T_O34_allones_367": {
+   "flattening_ranks_Q": [
+    7,
+    7,
+    7
+   ],
+   "support_size": 41,
+   "offdiag_count": 34,
+   "family": "367",
+   "F_uniform_certified_interval_combining_theorem_floor": [
+    3.9524960187540494,
+    7.0
+   ],
+   "F_uniform_identity_purity_certified_lower": 3.9524960187540494,
+   "F_uniform_flattening_certified_upper": 7.0,
+   "in_window_(3.2588,3.3177)": false,
+   "plain_Q_ge_4_exact": false,
+   "D4_method": null,
+   "numeric_D4_residual_if_not_exact": 1.095365142497675e-16
+  },
+  "T_O20_extraheavy_allones_367": {
+   "flattening_ranks_Q": [
+    7,
+    7,
+    7
+   ],
+   "support_size": 27,
+   "offdiag_count": 20,
+   "family": "367",
+   "F_uniform_certified_interval_combining_theorem_floor": [
+    4.360051406410555,
+    7.0
+   ],
+   "F_uniform_identity_purity_certified_lower": 4.360051406410555,
+   "F_uniform_flattening_certified_upper": 7.0,
+   "in_window_(3.2588,3.3177)": false,
+   "plain_Q_ge_4_exact": true,
+   "D4_method": "coordinate_projection",
+   "numeric_D4_residual_if_not_exact": null
+  },
+  "T_O34_allones_567": {
+   "flattening_ranks_Q": [
+    5,
+    7,
+    7
+   ],
+   "support_size": 41,
+   "offdiag_count": 34,
+   "family": "567",
+   "F_uniform_certified_interval_combining_theorem_floor": [
+    3.9665493934263516,
+    6.257324745675974
+   ],
+   "F_uniform_identity_purity_certified_lower": 3.9665493934263516,
+   "F_uniform_flattening_certified_upper": 6.257324745675974,
+   "in_window_(3.2588,3.3177)": false,
+   "plain_Q_ge_4_exact": false,
+   "D4_method": null,
+   "numeric_D4_residual_if_not_exact": 1.7536247299743538e-16
+  },
+  "T_O20_extraheavy_allones_567": {
+   "flattening_ranks_Q": [
+    7,
+    7,
+    7
+   ],
+   "support_size": 27,
+   "offdiag_count": 20,
+   "family": "567",
+   "F_uniform_certified_interval_combining_theorem_floor": [
+    4.2521848801845055,
+    7.0
+   ],
+   "F_uniform_identity_purity_certified_lower": 4.2521848801845055,
+   "F_uniform_flattening_certified_upper": 7.0,
+   "in_window_(3.2588,3.3177)": false,
+   "plain_Q_ge_4_exact": true,
+   "D4_method": "coordinate_projection",
+   "numeric_D4_residual_if_not_exact": null
+  }
+ },
+ "sound_77_support_families": {
+  "families_bitmask_convention": "bits 1={12},2={13},4={23}; allowed triple iff its closed-adjacency relation mask contains a mask in the family",
+  "families": {
+   "S357": [
+    3,
+    5,
+    7
+   ],
+   "S367": [
+    3,
+    6,
+    7
+   ],
+   "S567": [
+    5,
+    6,
+    7
+   ]
+  },
+  "relation_mask_counts_on_C7": {
+   "0": 42,
+   "1": 70,
+   "2": 70,
+   "3": 14,
+   "4": 70,
+   "5": 14,
+   "6": 14,
+   "7": 49
+  },
+  "support_sizes_verified": {
+   "S357": 77,
+   "S367": 77,
+   "S567": 77
+  },
+  "clique_part_49_plus_two_P3_extra_sets_14plus14": true,
+  "all_three_allones_tensors_fitting": true,
+  "note": "All candidates in our table are verified to lie in their stated sound masks (diagonal nonzero, zero outside mask). This support-level check is exact integer arithmetic."
+ },
+ "summary": {
+  "exact_Q_ge_4_certified": 16,
+  "total_candidates": 24,
+  "all_sparse_candidates_exact_Q_ge_4": true,
+  "candidates_in_window": 0,
+  "candidates_with_any_known_H_below_theta": 0,
+  "theorem": "Any candidate with exact Q(T)>=4 is universally sealed: H(T)>=4 for every admissible H. Remaining dense all-ones tensors have no certified Q~<theta; their F_theta upper is 7."
+ }
+}

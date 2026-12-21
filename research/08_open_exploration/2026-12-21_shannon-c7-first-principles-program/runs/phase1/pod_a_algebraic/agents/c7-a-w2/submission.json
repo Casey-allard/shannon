@@ -1,0 +1,202 @@
+{
+  "agent": "c7-a-w2",
+  "role": "Phase 1 direct worker, Pod A (lead c7-pod-a), task-54, tree tree-6be26c8968d658d3",
+  "objects": [
+    {
+      "name": "PSD box-secant rank r_+ / Phi_Box=1+r_+ / Theta_box closure (prior-art audit)",
+      "definition": "r_+(G)=min{rank X: X PSD, X_ii>0, X_ij<0 on all non-edges}; Phi_Box=1+r_+; Theta_box(G)=liminf_n Phi_Box(G^{boxtimes n})^{1/n}.",
+      "laws": {
+        "normalization": "alpha(G)<=Phi_Box(G)=d_svc(complement G)+1 <= Theta_box(G)^{1/n} termwise; Theta_box>=Theta.",
+        "monotonicity": "co-homomorphism monotone (Stage27 Thm3.1); induced-subgraph monotone.",
+        "submultiplicativity": "r_+ is NOT submultiplicative (r_+(C7)=2 but r_+(C7^2)>=9); closure Theta_box defined by liminf."
+      },
+      "calibration": {
+        "prior_art": "Defined/established in Stage27 spectrum_proposals.md L266-292, L309, L342-345 (Thm3.1 exact identity; Thm3.2 circulant 24->14 and factorized Haemers wall 3.5; Sub-Lemma3.2), and Stage18 STAGE18_DOSSIER.md L37-38, L56; geometry_r4b.md L44-66 (rank-10 C7^2 witness, rank-41 C7^3 V41, block-simplex lift G4B.1, clique-cover q2=14, circulant ranks 12 and 72). Phase0 lead README L10-26 restates these; only re-verification of rank-10 witness was new.",
+        "discrepancy": "Recorded 'D7xD7-symmetric circulant floor 24' (Stage27 L287) is not a floor under natural coordinatewise D7xD7 / Aut(C7^2) symmetry: explicit rank-16 D7 wr S2-invariant matrix verified (outputs/verify_wreath_rank16.json)."
+      }
+    },
+    {
+      "name": "Symmetry-structured C7^4 bounds (new)",
+      "definition": "Translation-invariant circulant X_{xy}=f(x-y), f(g)=sum_y w_y zeta^{y.g}, w>=0; invariant under symmetry groups. MILP minimizes rank=sum N_r z_r subject to f(0)=1 and margin f(g)<=-eps on non-box differences.",
+      "laws": {
+        "normalization": "each feasible w gives X PSD with strict negative non-edges and positive diagonal, so rank>=r_+(C7^n); invariant classes are restricted families (upper bounds on r_+).",
+        "monotonicity": "none (finite-level symmetry classes).",
+        "submultiplicativity": "none claimed; these are structured upper-bound searches."
+      },
+      "calibration": {
+        "wreath_Aut_C7_wr_Sn_min_rank": {
+          "n2": 16,
+          "n3": 74,
+          "n4": 448,
+          "MILP_status": 0
+        },
+        "sign_flip_C2n_no_perm_n4_incumbent": 312,
+        "sign_flip_status": "MILP time limit (status 1), not proven optimal, margin 1e-5",
+        "full_Z7_4_circulant": "not solved; 1200 Fourier pairs, 1160 non-box difference pairs; prior C7^2 12 (6 pairs), C7^3 72 (36 pairs)",
+        "target_r_le_120": "not reached by any structured ansatz computed",
+        "rigorous_lift_upper_C7_4": 153,
+        "canonical_Lovasz_rank_baseline_C7_4": 624
+      }
+    },
+    {
+      "name": "Block-simplex lift growth rate and clique-cover numbers (new all-n analysis)",
+      "definition": "q_b=\\bar{chi}(C7^b)=chi(overline{C7^b}). rho=lim_b q_b^{1/b}. Lift: Phi_Box(G box H)<=q_b(H) Phi_Box(G).",
+      "laws": {
+        "normalization": "q_b^{1/b} lower bound: fractional clique cover of vertex-transitive C7^b is 7^b/omega(C7^b)=(7/2)^b (omega=2^b); recurrence q_{b+1}>=ceil(7 q_b/2), q_1=4.",
+        "monotonicity": "q_{a+b}<=q_a q_b (product coloring) => rho exists = inf_b q_b^{1/b} (Fekete).",
+        "submultiplicativity": "the lift gives limsup_n Phi_Box(C7^n)^{1/n} <= inf_b q_b^{1/b}=rho; hence rate=rho>=7/2>theta and cannot certify Theta_box<theta."
+      },
+      "calibration": {
+        "q1": 4,
+        "q2_MILP": 14,
+        "q2_status": 0,
+        "q3_MILP": "timeout at 60s (only lower bound ceil(7*14/2)=49)",
+        "recurrence_lower_bounds_b1_to_b7": [
+          4,
+          14,
+          49,
+          172,
+          601,
+          2101,
+          7354
+        ],
+        "rho_lower": 3.5,
+        "rho_upper": 3.7416573867739413,
+        "rho_above_theta": true,
+        "lift_DP_U_n_1_to_12": [
+          3,
+          11,
+          42,
+          154,
+          588,
+          2156,
+          8232,
+          30184,
+          115248,
+          422576,
+          1613472,
+          5916064
+        ],
+        "lift_r_plus_upper_n1_to_12": [
+          2,
+          10,
+          41,
+          153,
+          587,
+          2155,
+          8231,
+          30183,
+          115247,
+          422575,
+          1613471,
+          5916063
+        ],
+        "lift_U_n_roots_n1_to_12": [
+          3.0,
+          3.3166247903554,
+          3.4760266448864496,
+          3.522736669975611,
+          3.5799376697608896,
+          3.594248714520011,
+          3.625416515385269,
+          3.630547297980524,
+          3.6509317200695914,
+          3.652502171350618,
+          3.667262085442728,
+          3.667212463518652
+        ]
+      }
+    },
+    {
+      "name": "Lower-bound audit for r_+(C7^2k) (new)",
+      "definition": "r_+(G)>=alpha(G)-1 (obtuse-set/M-matrix argument).",
+      "laws": {
+        "normalization": "r_+>=alpha-1; C7 tight r_+=2=alpha-1; C7^4 r_+>=107.",
+        "monotonicity": "induced-subgraph monotone r_+(G)<=r_+(G[U]).",
+        "submultiplicativity": "not applicable."
+      },
+      "calibration": {
+        "alpha_anchors": {
+          "C7": 3,
+          "C7^2": 10,
+          "C7^3": 33,
+          "C7^4": 108
+        },
+        "r_plus_lower": {
+          "C7": 2,
+          "C7^2": 9,
+          "C7^3": 32,
+          "C7^4": 107
+        },
+        "invalid_or_weak_bounds": {
+          "n_over_chi_minus_1_C7_4": 28.64,
+          "n_over_chif_minus_1_C7_4": 80.0,
+          "omega_f_complement_minus_1": 11.25,
+          "note": "omega_f-1 contradicted by r_+(C7^2)<=10<12.25"
+        },
+        "no_improvement_beyond_alpha_minus_1": "proved only alpha-1; candidate improvements weaker or false."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "P1-PRIOR",
+      "statement": "Theta_box closure, Phi_Box=1+r_+ identity, monotonicity, finite beats (C7^2<=11, C7^3<=42), block-simplex lift G4B.1, circulant MILP ranks 12/72 and factorized Haemers wall are prior Stage27/Stage18 art; Phase0 lead L1 restated them.",
+      "status": "prior_art",
+      "evidence": "outputs/prior_art_audit.json; Stage27 round1_proposals/spectrum_proposals.md L266-292,L309,L342-345; Stage18 STAGE18_DOSSIER.md L37-38,L56; round4/geometry_r4b.md L44-66; round3/geometry_r3.md L17,L31-33,L86-100; Phase0 pod_a POD_REPORT section3 and lead README L10-26."
+    },
+    {
+      "id": "P1-SYM",
+      "statement": "Aut(C7^n)=D7 wr S_n symmetric circulant minimal ranks: 16 (n=2), 74 (n=3), 448 (n=4). Sign-flip-symmetric (no permutations) n=4 incumbent rank 312 (MILP time limit). No structured ansatz found with r<=120 on C7^4.",
+      "status": "computer_assisted",
+      "evidence": "scripts/symmetric_bounds_c7_4.py; outputs/symmetric_bounds_c7_4.json; HiGHS MILP floating point; wreath status 0 exact optima; sign-flip status 1 (time limit, upper bound only)."
+    },
+    {
+      "id": "P1-R16",
+      "statement": "Explicit D7 wr S2-invariant (hence coordinatewise D7xD7-invariant) rank-16 strict PSD sign matrix on C7^2 exists; recorded floor24 (Stage27 Thm3.2(1)) is not a floor of this symmetry class.",
+      "status": "computer_assisted",
+      "evidence": "scripts/verify_wreath_rank16.py; outputs/verify_wreath_rank16.json: rank 16, lambda_min -2.31e-15, max nonedge -1e-5, min edge +0.3887, invariance diffs <=5.6e-17; Fourier weights nonnegative."
+    },
+    {
+      "id": "P1-LIFT",
+      "statement": "rho=lim_b q_b^{1/b} exists (q_{a+b}<=q_a q_b), rho>=7/2>theta(C7) (fractional clique cover + slice recurrence from q1=4), rho<=sqrt(14) (q2=14). The block-simplex lift yields limsup_n Phi_Box(C7^n)^{1/n}<=rho; hence iterated clique covers cannot give Theta_box<theta. Explicit DP upper bounds: r_+(C7^4)<=153; U_n table.",
+      "status": "proved",
+      "evidence": "scripts/lower_bounds_and_lift_rate.py; outputs/lower_bounds_and_lift_rate.json; q2=14 MILP verified; Stage18 lift theorem G4B.1 quoted."
+    },
+    {
+      "id": "P1-LB",
+      "statement": "r_+(G)>=alpha(G)-1 for every graph G; tight at C7; r_+(C7^4)>=107. No candidate spectral/rank argument improves on alpha-1; omega_f(complement)-1 is invalid.",
+      "status": "proved",
+      "evidence": "README section3; outputs/lower_bounds_and_lift_rate.json (heptagon check; candidate audit)."
+    },
+    {
+      "id": "P1-VERDICT",
+      "statement": "No sub-theta power law for r_+(C7^{2k}) proved; missing lemma remains r_+(C7^{2k})<=11^k-1 or any all-n Phi_Box(C7^n)<=c^n with c<theta; lift rate >=3.5 and structured floors 448/312 leave target <=120 unreached.",
+      "status": "proved",
+      "evidence": "Synthesis of P1-SYM, P1-LIFT, P1-LB."
+    }
+  ],
+  "blockers": [
+    "Missing all-n lemma: prove r_+(C7^{2k})<=11^k-1 (then Theta_box<=sqrt(11)<theta) or any c<theta power law for 1+r_+(C7^n).",
+    "No lower bound beyond alpha-1=107 for C7^4; ruling out rank107 simplex-extremal configurations is open.",
+    "Full Z7^4-circulant minimal Fourier support (1200 Fourier pairs) not solved; sign-flip n=4 MILP timed out at rank312; q3 exact clique cover timed out (lower bound 49 only).",
+    "A genuine non-factorized non-circulant construction must escape the Factorized-Bundle Haemers wall (>=3.5) and the observed 448/312 structured floors."
+  ],
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/prior_art_audit.py",
+    "scripts/symmetric_bounds_c7_4.py",
+    "scripts/verify_wreath_rank16.py",
+    "scripts/lower_bounds_and_lift_rate.py",
+    "outputs/prior_art_audit.json",
+    "outputs/prior_art_audit.log",
+    "outputs/symmetric_bounds_c7_4.json",
+    "outputs/symmetric_bounds_c7_4.log",
+    "outputs/verify_wreath_rank16.json",
+    "outputs/verify_wreath_rank16.log",
+    "outputs/lower_bounds_and_lift_rate.json",
+    "outputs/lower_bounds_and_lift_rate.log"
+  ],
+  "verdict": "Theta_box and Phi_Box=1+r_+ are prior Stage27/Stage18 art; Phase0 Pod A lead's 'new asymptotic closure' duplicates Stage27 L309 and its finite numbers duplicate Stage18. New Phase1: exact Aut(C7^n)-symmetric circulant rank floors 16,74,448 (n=2,3,4) with explicit verified rank-16 D7 wr S2 counterexample to the recorded 24 floor; sign-flip C7^4 incumbent312; rigorous lift DP r_+(C7^4)<=153; all-n lift-rate theorem rho in [3.5,sqrt14] => iterated clique covers cannot beat theta; lower bound audit leaves only r_+>=alpha-1 (C7^4>=107). Missing lemma: all-n power law r_+(C7^{2k})<=11^k-1."
+}

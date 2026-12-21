@@ -1,0 +1,65 @@
+{
+  "program": "Shannon C7 first-principles program",
+  "phase": 1,
+  "pod": "pod_e_entropy",
+  "timeline": "tree-6be26c8968d658d3",
+  "shared_task": "task-53",
+  "lead": "c7-pod-e",
+  "roster": ["c7-pod-e", "c7-e-w1", "c7-e-w2", "c7-e-w3", "c7-e-w4", "c7-e-w5"],
+  "corridor": {"lower": 3.2588407547461085, "upper_vartheta": 3.3176672073940954, "changed": false},
+  "status": "phase1 complete: no all-n proof; no global counterexample inside stated windows at n>=3; certified-global outside-window counterexamples refute interval enlargement; sharp constants/intervals clarified; no Theta(C7) bound claimed",
+  "correction_phase0_s32_s65": "At exact strict-local KKT S62/S65 (n=3,s=3/5): EOH(9/20,1/2) FAILS (Delta/sqrt(Lambda)=0.3405417164/0.3583617637) but TRMI(1/8) HOLDS (n*Delta/I_q=0.1272978422/0.1371898634 > 0.125); TRMI(1/7) fails. Only EOH is refuted as KKT/local inequality.",
+  "candidates": {
+    "TRMI": {
+      "statement": "Delta_n(s;p) >= (1/8) I_q(X;Y)/n for all n>=1, s in [u1,3/5], all global minimizers p (with non-crystallinity; crystals fail at s=1)",
+      "status": "candidate; unproved all-n; no global counterexample inside window at n=3/n=4",
+      "sharp_ratios": {"n1_exact_window_min": 0.3093795631, "n1_at": "s=u1", "n2_kkt_min": 0.1636008143, "n2_at": "s=3/5", "n3_pstar": 0.1452883295, "n4_product_p2xp2": 0.1636008143, "overall_candidate_min": 0.1452883295, "margin_over_1_8": 0.0202883295},
+      "interval_data": {"n1_passes_on_u1_to_1_minus": true, "n3_local_continuation_crosses_1_8": "between s=.615 and .6175", "n2_local_S16_crosses_1_8": 0.6594985658, "n2_exact_bracket": ["659/1000 pass .1253156057", "660/1000 fail .1246784006"], "certified_global_crystal_s_ge_070_fails": true},
+      "certified_global_counterexample_outside_window": {"s_values": ["7/10", "3/4", "4/5", "17/20", "9/10", "19/20"], "trmi_ratios": [0.061471604, 0.0616310934, 0.0616054583, 0.0614258907, 0.0611186327, 0.0607057882], "evidence": "members/c7-e-w1/outputs/crystal_global_trmi.json; w4 Stage-30 certified global crystal; w5 independently exact"},
+      "conditional_theta": {"beta_1_8_via_lambda_route": 3.3093664483, "beta_1_7": 3.3078383416, "note": "conditional only, not proved"}
+    },
+    "EOH": {
+      "statement": "Delta_n(s;p) >= (9/20) Lambda_n(s;p)^{1/2} for all n>=1, s in [14/25,3/5], all global minimizers p (plus non-crystallinity for the floor)",
+      "status": "candidate on stated window; unproved all-n; refuted as KKT/local inequality; interval enlargement refuted",
+      "sharp_ratios": {"n1_window_14_25_to_3_5_min": 0.6800358612, "n1_at": "s=.56", "n1_extended_min": 0.4812118263, "n1_extended_at": "s_A=.618034", "n2_kkt_min": 0.4688712877, "n3_pstar": 0.4521594769, "n4_product_p2xp2": 0.4688712877, "overall_candidate_min": 0.4521594769, "margin_over_0_45": 0.0021594769},
+      "interval_data": {"n2_local_S20_crosses_0_45": 0.6120570476, "n2_exact_bracket": ["612/1000 pass .4501191435", "613/1000 fail .4479642059"], "phase_boundary_s1_star": 0.61803398875, "ratio_at_s1_star": 0.432884, "n2_5_8_kkt_fails": 0.432829, "n2_13_20_kkt_fails": 0.428895, "certified_global_crystal_s_ge_070_fails": true},
+      "certified_global_counterexample_outside_window": {"s_values": ["7/10", "3/4", "4/5", "17/20", "9/10", "19/20"], "eoh_ratios": [0.3018997873, 0.304314502, 0.3062201203, 0.307685737, 0.3087697774, 0.3095219625], "evidence": "members/c7-e-w4/outputs/n2_crystal_exact.json; Stage-30 certified global; w1/w5 exact recomputation"},
+      "local_kkt_refutation": {"S62_ratio": 0.3405417164, "S65_ratio": 0.3583617637},
+      "conditional_theta": {"with_noncrystallinity_s_dependent_integral": 3.3165633946, "note": "conditional only, not proved"}
+    }
+  },
+  "proved_phase1_all_n": [
+    "exact cap-defect KL identity n Delta = H(p)+log m_n = sum p_x log(m_n/p_x); at KKT K_xx=p_x/m => n Delta = E_p[-log K_xx]",
+    "universal: eta=1-q_x=Pr_q[a>=1]>=Lambda_n; q_x<=1-Lambda; ||p||_2^2<=m_n(1-Lambda); Delta_n >= log(1/q_x)/n >= -log(1-Lambda_n)/n >= Lambda_n/n; variance (nLambda)^2(1/eta-1)<=Var_q(a)<=n^2 Lambda(1-Lambda)",
+    "new I_q-Lambda-m envelope: L1(s)=-log m1(s) <= (1/n)log(1/m_n) <= log vartheta; L1(s)-Lambda log(1/s) <= I_q/n <= log vartheta - Lambda log(1/s); c_I(s)=L1(s)-log(1/s)>=log(vartheta u1)=0.6103992818 (0.670308 at s=3/5)",
+    "tensorization/product stability: Delta,Lambda size-weighted averages, I_q additive; TRMI product-stable, EOH stable by sqrt concavity; product induction cannot start (non-product minimizers win at n=2,n=3)",
+    "DNN lower bound = vartheta^{-n} exactly for all n and s>=u1 (PSD + entrywise nonnegative decomposition); symmetry-reduced SDP numerics agree",
+    "global minimality: p global <=> KKT + copositivity of W_s^{otimes n}-m_n J on R_+^{7^n}; within-support global <=> K_T>=0 (local SOSC); 2-point principal copositivity cuts automatic for m<=1/2; symmetry averaging invalid (D7 wr S2 average of p2(.6) raises energy 1.0592x because W_s indefinite)",
+    "non-crystallinity via product-vs-code closed: needs upper bound Theta<1/base; all feasible bases >=1/vartheta; at s=3/5 1/m1=101/31=3.2580645<Theta_lo",
+    "n=1 exact Branch-A interval certificate [277479/500000,3/5] (150 Fraction cells): G=Delta-(1/8)I_q>=0.1943037845; beta=1/7 G>=0.1752811101; ratio lower bounds TRMI 0.3073986662, EOH 0.6764046603"
+  ],
+  "proof_attempts_negative": [
+    "H(p)>=(9/8)(-log m_n) sufficient for TRMI holds window data but fails S62 (H/(-log m)=1.118052<1.125)",
+    "conditional-entropy H(Y|X)>=sum p h2(p/m) from K_xx=p/m; water-filling sharpened bound sufficient n=1,2,p* but short at S62 by 0.00419",
+    "reverse envelope Delta<=F_s(Lambda) wrong direction (slack .2465 at p*)",
+    "Renyi/collision Delta>=-log q_x/n too weak: p* bound .1162325 vs EOH RHS .162109; min Renyi-only ratio .177740",
+    "cap-defect bound .002812 at p* far too weak",
+    "symmetry averaging invalid; tensorization only amplifies products and product induction fails at n=2,n=3",
+    "within-support reweightings/conditioning/KKT+SOSC cannot distinguish global from local; no quantitative entropy bound from outside-support copositivity obtained",
+    "local KKT scans: no TRMI(1/8) violation found (S62/S65 hold; random n=2 99, n=3 60/50 points); EOH refuted at S62/S65"
+  ],
+  "global_status": {
+    "n1": "exact global phase diagram",
+    "n2_s_lt_1": "strict local KKT candidates + prior K1 brackets; global equality OPEN; DNN gap 0.002405099484 (2.579%) at s=3/5; exact global at s=1 and s=u1 product",
+    "n3_pstar": "strict local KKT only; global OPEN; DNN gap 0.001053697267 (3.705%); recorded Lasserre-2 .02751686 gap 0.000921130688 (3.239%)",
+    "n4": "products exact KKT; no non-product below p2xp2 in searches; no global cert",
+    "spectral_psd": "impossible at s=3/5: W_s eigenvalue 1+2s cos(6pi/7)=-0.0811626415<0"
+  },
+  "missing_lemmas": {
+    "M_TRMI": "Delta_n(s;p) >= (1/8) I_q(X;Y)/n for all n>=1, s in [u1,3/5], all global minimizers p; plus non-crystallinity on (u1,3/5]",
+    "M_EOH": "Lambda_n(s;p)>0 and Delta_n(s;p) >= (9/20) Lambda_n(s;p)^{1/2} for all n>=1, s in [14/25,3/5], all global minimizers p",
+    "global_certification": "m_3(3/5) candidate p*, n=2 s<1 equality, n>=4 global"
+  },
+  "artifacts": ["PHASE1_BRIEF.md", "PHASE1_RESULTS.md", "PHASE1_RESULTS.json", "BLOCKER.md", "LEDGER.md", "ROSTER.json", "members/c7-pod-e/", "members/c7-e-w1/", "members/c7-e-w2/", "members/c7-e-w3/", "members/c7-e-w4/", "members/c7-e-w5/"],
+  "honesty": "All finite-level data lab/numeric unless exact; conditional Theta numbers are conditional only; no finite-only Theta claim; corridor unchanged. Weighted-C5 correction carried from phase0; not revived."
+}

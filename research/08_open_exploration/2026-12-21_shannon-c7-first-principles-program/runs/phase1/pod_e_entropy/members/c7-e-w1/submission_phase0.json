@@ -1,0 +1,149 @@
+{
+  "member": "c7-e-w1",
+  "role": "Track C1: all-n C1/SP/G2 entropy architecture and global-minimizer entropy inequalities (Pod E direct worker)",
+  "status": "candidate",
+  "candidate_name": "TRMI(1/8): two-replica mutual-information entropy floor (per-coordinate mutual information)",
+  "definition": "For n>=1, s in [u1,3/5], p in Argmin_{p in Delta_{7^n}} p^T (W_s^{tensor n}) p, W_s=I+sA(C7), u1=1/(2cos(pi/7))=0.5549581320873712, theta=7cos(pi/7)/(1+cos(pi/7))=3.3176672073940954, m_n(s)=p^T W_s^{tensor n}p, q(x,y)=p_x p_y (W_s^{tensor n})_{xy}/m_n(s), a(x,y)=#{i:x_i~y_i} (adjacent only), h(x)=E_q[a|X=x], E=E_q[a], r=a-h(X)-h(Y)+E, K_xy=p_y W_xy/m, Lambda_n=s m_n'/(n m_n)=E_q[a]/n, H(p)=-sum p_x ln p_x, Delta_n(s;p)=(H(p)+ln m_n(s))/n, I_q(X;Y)=D(q||p tensor p)=2H(p)-H(q)=H(p)-H(Y|X)=E_q[a] ln s - ln m_n(s). TRMI(beta): Delta_n(s;p) >= beta * I_q(X;Y)/n for all n, all s in [u1,3/5], all global minimizers p. Target beta=1/8 (data also satisfy 1/7 on the window; minimum observed ratio 0.1452883295 at n=3,s=3/5 p*). Natural logarithms throughout.",
+  "laws": [
+    "Exact identities: C1=Theta_n+2Gamma=Theta_n+E_q[(h(X)-h(Y))^2], Gamma=Vh-Kuu>=0; Vara=2Vh+Varr-2Kuu; Phi_n-C1=2 sum c_j^2(1-lambda_j)^2/lambda_j>=0 when K_T>0; Delta_n=(H-H2)/n+ln(1/qx)/n with H2=-ln||p||^2, qx=||p||^2/m; I_q=2H(p)-H(q)=H(p)-H(Y|X)=n Lambda_n ln s - ln m_n; H(Y|X)=n(Delta_n+Lambda_n ln(1/s)); entropy-slope Delta_n<=F_s(Lambda_n), F_s(x)=h2(x)+x ln(2s); R30-1: (1/n)ln alpha_n=ln theta - int_{u1}^1 Lambda_n(s) ds/s.",
+    "Interval entropy floor => Theta(C7)<theta: if D_n(s)=min_{Argmin}Delta_n(s)>=c>0 for all n and s in [s1,s2] subset (u1,1), then Lambda_n(s)>=F_{s2}^{-1}(c) a.e. and Theta(C7)<=theta*exp(-F_{s2}^{-1}(c)*ln(s2/s1))<theta.",
+    "SP (point floor at s0 in (u1,3/5]) + LC (log-concavity of s->m_n(s)) => Theta<theta via Theta<=theta*exp(-F_{s0}^{-1}(c)(1-u1/s0)). C1>=0 on Argmin a.e. => Phi_n>=0 => LC. G2 (n=2 all-s global optimality on [u1,3/5]) is not a premise of these implications; it is only an n=2 branch-certificate gate.",
+    "Uniform mutual-information lower bound (proved all n, all s in [u1,1]): I_q(X;Y)/n >= ln(theta*u1)=0.6103992818183785>0, using 0<=Lambda_n<=1 in I_q/n=ln theta - int_{u1}^s Lambda_n(t)dt/t + Lambda_n(s) ln s.",
+    "Scaling obstruction: Delta_n<=ln 3 for all n,s in [u1,1]. Hence a constant-beta unscaled inequality Delta_n>=beta*I_q cannot hold for all n: it fails for every n>ln3/(beta*ln(theta*u1)); for beta=1/8 this is n>=15.",
+    "Tensorization: on product global minimizers p=p1 tensor p2 with m_{n1+n2}=m_{n1}m_{n2}, n*Delta_n is additive and I_q=q1+q2 is additive, so TRMI(beta) is preserved under products. It is not an all-n proof because non-product global minimizers exist: m_3(3/5)=0.028437990688 < m_1(3/5)m_2(3/5)=0.028623457180 and p* support 87 != 5*20=100.",
+    "n=1 exact branch classification: Branch A support {0,1,2,3,5}, m_A(s)=(1+s-s^2)/(5-s-s^2), weights (a,b,b,a,0,c,0) with a=1/(5-s-s^2), b=(1-s)/(5-s-s^2), c=m_A, valid on (u1,s_A], s_A=(sqrt5-1)/2=0.61803398875; Branch B support {0,1,3,5}, m_B(s)=(1+s)/(2(2+s)), weights (a,a,0,b,0,b,0), a=1/(2(2+s)), b=m_B, valid on [s_A,1]. At s=1 uniform max-code laws give Delta_1(1)=0.",
+    "Exact obstacles: TRMI(1/8) fails at s=1 for all n because uniform maximum-independent-set laws have Delta_n(1)=0 and I_q=ln(alpha_n)>0 (alpha_1=3, alpha_2=10, alpha_3=33); it also fails outside the window at n=2 s=7/10,4/5,9/10 (exact rational) and numerically at n=3 s=0.62,0.625,0.70. Secondary inequality Delta_n>=Var_q(a)/n holds on computed window minimizers (min ratio 1.093091) but is false on local KKT minima (5/99 at n=2, 24/60 at n=3 at s=3/5; min ratios 0.821637, 0.697168) and at n=2 s=0.70,0.80,0.90 global candidates (ratio ~0.989); it is not a theorem."
+  ],
+  "calibration": [
+    {
+      "test": "n=1 exact rational branch enumeration at 9 rational s in [14/25,1] and exact algebraic u1 value in Q(x), x=2cos(pi/7)",
+      "result": "Branch A/B formulas match all rational minimizers; m_1(3/5)=31/101, m_1(1)=1/3, m_A(u1)=1/theta=(5+2x-2x^2)/7; n=1 exact features at s=3/5: H=1.5116641164, Delta=0.3305308041, Lambda=0.2299584797, C1=0.2108175832, Phi=0.3050383443, Iq=1.0636646285",
+      "artifact": "outputs/n1_exact.json"
+    },
+    {
+      "test": "n=2 multi-start projected gradient + exact rational KKT solve on selected supports for 10 s values",
+      "result": "m_2(3/5)=143104/1534511 exactly at S20 (support 20, exact residual 0, exact min off-slack 51358/7672555); exact rational m_2 at 8 further rational s; all selected points strict local KKT with positive tangent Hessian; global optimality not certified; orbit size 98 generically under D7 wr S2, 392 at s=1 code",
+      "artifact": "outputs/n2_minimizers.json"
+    },
+    {
+      "test": "n=3 exact re-verification of p* at s=3/5 from read-only S87/N87 checkpoint over Q",
+      "result": "support 87, m*=2218112/77998197=0.028437990688425785, exact on-support residual 0, exact off-support min slack 1833619/1949954925=0.000940339172199; C1=0.395917719565, Phi=2.033424745178, Delta=0.162790202898, Iq=3.361389109936",
+      "artifact": "outputs/n3_minimizers.json"
+    },
+    {
+      "test": "n=3 local KKT candidates at s=0.56,0.58,0.62,0.625,0.70 (multi-start/homotopy) plus exact endpoints u1 and s=1",
+      "result": "lowest-m candidates: s=.56 support105 m=.027536244880 (Delta=.25338771); s=.58 support90 m=.028041300171 (Delta=.18236326); s=.62 support57 m=.028772690706; s=.625 support57 m=.028842689194; s=.70 support51 m=.029666254934; at u1 structured p1(x)p2 gives m=theta^-3; at s=1 uniform 33-code gives Delta=0. All n=3 other-s points are strict local KKT candidates, not global certificates.",
+      "artifact": "outputs/n3_minimizers.json"
+    },
+    {
+      "test": "TRMI(beta=1/8) and beta=1/7 across all computed minimizers in window [u1,3/5] and outside",
+      "result": "All window rows hold for both betas; min ratio Delta/(Iq/n)=0.1452883295 at n=3,s=3/5. Holds outside window at n=1 s<1 and n=2 s=5/8,13/20; fails at n=1 s=1 (Delta=0,Iq=ln3); n=2 s=.70,.80,.90,1; n=3 s=.62,.625,.70,1. At s=3/5 ratios: n=1 .31075, n=2 .16360, n=3 .14529.",
+      "artifact": "outputs/inequality_tests.json"
+    },
+    {
+      "test": "Exact rational/interval checks of G=H(p)+ln m-beta*Iq >=0 for beta=1/8",
+      "result": "n=1 Branch A on [r0=277479/500000, 3/5] certified with 100 rational interval cells, 0 uncertified, min lower bound 0.194528803265 (beta=1/8; 0.175560824760 for beta=1/7); n=2 exact at 14/25 G=.158546, 29/50 .119222, 3/5 .085665, 5/8 .032351, 13/20 .012067 (holds), 7/10 -.146187, 4/5 -.145924, 9/10 -.147080 (fails); n=3 p* exact G=.068196969953 (holds); s=1 n=1,2,3 certified G<0.",
+      "artifact": "outputs/exact_ineq.json"
+    },
+    {
+      "test": "Local KKT scan at n=2 and n=3, s=3/5: TRMI(1/8) vs Delta>=Var_q(a)/n",
+      "result": "n=2: 99 local KKT, 0 TRMI(1/8) violations (min ratio .163601), 5/99 violations of Delta>=Vara/n (min ratio .821637). n=3: 60 local KKT, 0 TRMI(1/8) violations (min ratio .152614), 24/60 violations of Delta>=Vara/n (min ratio .697168).",
+      "artifact": "outputs/local_kkt_scan.json"
+    },
+    {
+      "test": "Conditional consequence calculation if all-n TRMI(1/8) on [u1,3/5] were proved",
+      "result": "c=(1/8)ln(theta*u1)=0.0762999102273; F_{3/5}^{-1}(c)=0.0140189570023; integral F_s^{-1}(c) ds/s=0.00110374853424; conditional Theta<=3.314007357225525<theta=3.3176672073940954. NOT a proved Theta bound.",
+      "artifact": "outputs/conditional_bound.json"
+    }
+  ],
+  "obstruction_or_missing_lemma": "Exactly one missing all-n lemma: TRMI(1/8) for all n>=1, all s in [u1,3/5], all global minimizers p of m_n(s). Equivalently H(p)+ln m_n(s) >= (1/8)(2H(p)-H(q)). With the proved Lemma Iq/n>=ln(theta*u1)=0.6103992818183785, this would give D_n(s)>=(1/8)ln(theta*u1)=0.0762999102273 on the whole interval and hence Theta(C7)<theta by R30-1. Exact obstructions recorded: unscaled constant-beta form is impossible for all n>=15 by scaling; any beta-form including s=1 fails exactly (Delta_n(1)=0, Iq=ln alpha_n); the variance form Delta>=Var_q(a)/n is not an identity (local-KKT counterexamples at s=3/5 and global-candidate failures at n=2 s=.7,.8,.9).",
+  "blocker": "All-n proof of TRMI(1/8) (or an interval entropy floor / SP+LC). n>=2 global optimality of the selected branches is not certified: all-s G2 is open (W6_G2 proved only s=555/1000); p* global minimality at n=3,s=3/5 is open. C1<0 local KKT point (W6_C1 support 62, C1=-0.00204904) is not global and not a violation. Finite numbers are laboratory data, never a Theta(C7) bound.",
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase0/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/entropy_lib.py",
+    "scripts/opt_lib.py",
+    "scripts/n1_exact.py",
+    "scripts/n2_minimizers.py",
+    "scripts/n3_minimizers.py",
+    "scripts/exact_ineq_check.py",
+    "scripts/inequality_analysis.py",
+    "scripts/local_kkt_scan.py",
+    "scripts/conditional_bound.py",
+    "outputs/n1_exact.json",
+    "outputs/n2_minimizers.json",
+    "outputs/n3_minimizers.json",
+    "outputs/exact_ineq.json",
+    "outputs/inequality_tests.json",
+    "outputs/local_kkt_scan.json",
+    "outputs/conditional_bound.json"
+  ],
+  "claims": [
+    {
+      "text": "Definition sheet and exact identities (C1=Theta+2Gamma, Vara=2Vh+Varr-2Kuu, Delta=(H-H2)/n+ln(1/qx)/n, Iq=2H(p)-H(q)=H(p)-H(Y|X)=n Lambda ln s - ln m, H(Y|X)=n(Delta+Lambda ln(1/s)), Delta<=F_s(Lambda), R30-1)",
+      "status": "exact/proof (prior R30-1 cited; algebra verified numerically to <=4.4e-16)",
+      "evidence": "README.md sections 1.1-1.3; outputs/inequality_tests.json identity residuals"
+    },
+    {
+      "text": "n=1 exact rational minimizer classification (Branch A/B, transition s_A=(sqrt5-1)/2) and algebraic m_A(u1)=1/theta in Q(2cos(pi/7))",
+      "status": "exact (rational arithmetic; branch A continuum-global classification verified by exact enumeration at 9 rational s, not a full symbolic Sturm exclusion)",
+      "evidence": "scripts/n1_exact.py; outputs/n1_exact.json"
+    },
+    {
+      "text": "TRMI(1/8) (and 1/7) on [u1,3/5] along n=1 Branch A",
+      "status": "computer-assisted exact interval proof on Branch A (100 cells, min lower bound 0.1945288033)",
+      "evidence": "scripts/exact_ineq_check.py; outputs/exact_ineq.json"
+    },
+    {
+      "text": "m_2(3/5)=143104/1534511 at exact rational S20 KKT point; exact rational m_2(s) at 8 further rational s; selected points are strict local KKT",
+      "status": "exact rational KKT + numerical second-order; global optimality not certified",
+      "evidence": "scripts/n2_minimizers.py; outputs/n2_minimizers.json"
+    },
+    {
+      "text": "m_3(3/5) <= m*=2218112/77998197 at exact p* (support 87), exact KKT residual 0, exact off-slack 1833619/1949954925>0",
+      "status": "exact rational KKT upper bound; global minimality open",
+      "evidence": "scripts/n3_minimizers.py; outputs/n3_minimizers.json; prior lock_target.py"
+    },
+    {
+      "text": "TRMI(1/8) holds at all computed global-minimizer candidates in the window [u1,3/5], minimum ratio 0.1452883295 at n=3,s=3/5 p*; also holds at sampled local KKT minima at s=3/5",
+      "status": "numeric for n>=2 and local points; exact at rational n=2 points and n=3 p*; conjecture all-n",
+      "evidence": "outputs/inequality_tests.json; outputs/exact_ineq.json; outputs/local_kkt_scan.json"
+    },
+    {
+      "text": "TRMI(1/8) fails outside the window: exactly at s=1 for all n (Delta=0, Iq=ln alpha_n); exactly at n=2 s=7/10,4/5,9/10; numerically at n=3 s=.62,.625,.70",
+      "status": "exact at s=1 and n=2 rational points; numeric for n=3 other s",
+      "evidence": "outputs/exact_ineq.json; outputs/inequality_tests.json"
+    },
+    {
+      "text": "Unscaled Delta_n>=beta Iq is impossible for all n: fails for every n>ln3/(beta ln(theta u1)) (beta=1/8: n>=15)",
+      "status": "proof-sketch/proved algebra from Lemma Iq/n>=ln(theta u1) and Delta<=ln3",
+      "evidence": "README.md section 3.2; outputs/inequality_tests.json scaling"
+    },
+    {
+      "text": "Iq(X;Y)/n >= ln(theta*u1)=0.6103992818183785 for all n, all s in [u1,1]",
+      "status": "proved",
+      "evidence": "README.md Lemma 3.1; outputs/inequality_tests.json scaling"
+    },
+    {
+      "text": "TRMI(beta) tensorizes on product global minimizers; not an all-n proof because products are not global at n=3,s=3/5 (m_3<m_1m_2) and at n=3,s=.58",
+      "status": "exact algebra + numerical equality obstruction",
+      "evidence": "README.md section 3.5; outputs/inequality_tests.json"
+    },
+    {
+      "text": "Delta_n>=Var_q(a)/n holds at all computed window minimizers (min ratio 1.093091) but is not an identity: fails on local KKT points at s=3/5 (5/99 n=2, 24/60 n=3; min ratios 0.821637,0.697168) and at n=2 global candidates s=.70,.80,.90 (~0.989)",
+      "status": "refuted as theorem/KKT-only; calibrated window conjecture only",
+      "evidence": "outputs/local_kkt_scan.json; outputs/inequality_tests.json"
+    },
+    {
+      "text": "Conditional on all-n TRMI(1/8) on [u1,3/5], Theta(C7)<=3.314007357225525<theta",
+      "status": "conditional only, NOT proved",
+      "evidence": "outputs/conditional_bound.json; README.md section 1.5"
+    },
+    {
+      "text": "C1<0 exact local KKT point at n=3,s=3/5 (support 62, C1=-0.0020490398) is not a global minimizer and not a counterexample",
+      "status": "prior exact witness; not in Argmin (m=0.0287362 > m*=0.0284380)",
+      "evidence": "W6_C1; README.md section 1.6"
+    }
+  ]
+}

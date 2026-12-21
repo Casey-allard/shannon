@@ -1,0 +1,74 @@
+{
+  "name": "c7-l-w2",
+  "role": "direct worker, Pod L (lower-bound / equality architecture), Phase 1",
+  "direction": "Arithmetic/dissociated linear codes in F_7^n avoiding {-1,0,1}^n: systematic-form search, D_7(5) and D_7(7) push, affine/coset and algebraic alternatives, upper bounds.",
+  "status": "Phase 1 converged; D_7(5) in {12,13} remains OPEN; no witness above density 2.5 found",
+  "claims": [
+    {
+      "id": "P1-systematic-form",
+      "statement": "For L=n-m, a linear code H<=F_7^n of dimension L with an information set of size L is H={(u,uB):u in F_7^L} for an L x m matrix B; H is box-avoiding iff for every nonzero u in {-1,0,1}^L, uB is not in {-1,0,1}^m. Thus D_7(m)>=n iff such a B exists.",
+      "status": "proved (standard systematic generator form + linearity)",
+      "evidence": "README.md section 1; scripts/systematic_search.py"
+    },
+    {
+      "id": "P2-systematic-witnesses",
+      "statement": "Explicit systematic matrices B were found and independently verified (all 3^L-1 nonzero box vectors checked): (m,L)=(4,6) n=10 gives size 7^6=117649; (m,L)=(5,7) n=12 gives size 7^7=823543. (2,3) and (3,4) also solve in <0.01s. These recover known D_7(4)=10 and D_7(5)>=12, not new lower bounds.",
+      "status": "proved, exact computational verification",
+      "evidence": "outputs/phase1_summary.json witnesses; outputs/sys_m4_L6_n10.json, outputs/sys_m5_L7_n12.json; scripts/verify_phase1.py"
+    },
+    {
+      "id": "P3-D7(5)-open",
+      "statement": "D_7(5) remains in {12,13}. Lower 12 is proved. No 13-vector witness was found. Best genuine nondegenerate residual over all 5x8 systematic matrices found by simulated annealing is R=8 bad domain vectors (4 +/- pairs) in a 25 s run; that state is a strict 1-entry local minimum. Penalised SA also rejects zero rows, +/- duplicate rows and row dependencies; without those penalties only trivial R=2 degeneracies appear. No upper-bound proof of 13 was obtained.",
+      "status": "open; lower bound proved; heuristic residual only for non-existence",
+      "evidence": "README.md section 3; outputs/best_m5_L8_R8.json; outputs/sys_m5_L8_n13_pen2_seed12.txt; scripts/systematic_search.py"
+    },
+    {
+      "id": "P4-MILP",
+      "statement": "An exact cutting-plane MILP formulation of constraint (*) (integer s=7q+r with binaries marking r in {0,1,6}; sum of bad coordinates <= m-1) is implemented. It did not converge: on the known feasible case m=5,n=12 it stayed undecided after 8 cut rounds/591 active constraints/70 s, and no D_7(5) infeasibility proof was obtained.",
+      "status": "valid formulation, incomplete computation",
+      "evidence": "scripts/milp_cut.py; outputs/milp_m5_n12_test.json"
+    },
+    {
+      "id": "P5-invalid-row-type-reduction",
+      "statement": "The row-type set-cover reduction in setcover_rows.py is INVALID for exact upper bounds: S_r depends on the actual signs/permutations of the row, not only on the coefficient multiset; the type determines S_r only up to a permutation of the universe, and independently replacing rows by type representatives is unsound. It was falsified by false negatives on known feasible (L,m)=(7,5),(6,4),(4,3). Its outputs must not be cited as bounds.",
+      "status": "refuted method, documented",
+      "evidence": "README.md section 3; scripts/setcover_rows.py; outputs/setcover_*.json"
+    },
+    {
+      "id": "P6-no-density-improvement",
+      "statement": "No construction with n/m>2.5 was found. D_7(5)=13 not found (best residual R=8); D_7(7)>=18 search reached residual R=216 and R=260 bad u after 75 s seeds; D_7(9)>=23 and D_7(10)>=26 were not reached computationally. Proved bounds remain floor(5m/2)<=D_7(m)<=floor(2.606193906...m); block density 2.5, theta density 2.606193906097783..., gap 0.106193906....",
+      "status": "proved lower/upper; no improvement found; heuristic residuals only",
+      "evidence": "README.md section 4; outputs/sys_m7_L11_n18_seed*.txt"
+    },
+    {
+      "id": "P7-affine-coset-tests",
+      "statement": "A coset a+H is independent iff H cap D_n={0}, D_n={-2..2}^n. Exhaustive: no line in F_7^2 avoids D_2 (8 lines); 8 of 57 lines in F_7^3 avoid D_3 (e.g. span{(1,2,3)}), giving only a 7-point code in C7^3 (rate 7^{1/3}=1.913); no 3x2 matrix maps D_3\\{0} outside D_2 (all 7^6=117600 checked). Hence no all-n coset improvement over 2.5.",
+      "status": "proved finite exhaustive negatives",
+      "evidence": "scripts/verify_phase1.py; outputs/phase1_summary.json"
+    },
+    {
+      "id": "P8-algebraic-families-and-upper-bounds",
+      "statement": "Cyclic power family from Phase 0 stays negative (no (2,5),(4,10),(5,12),(5,13); only (3,7)). Quadratic/trace/Reed-Solomon-type nonlinear fibres were not positively constructed; a fibre of r independent equations has ~7^{n-r} points and would need r/n >= 1-log_7 theta = 0.383701304 even to stay below theta^n. Alon-Furedi / Combinatorial Nullstellensatz gives D_7(m)<=3m, weaker than counting (2.807m) and theta (2.606193906m); no bound below the theta cap was proved.",
+      "status": "negative/structural; no positive new all-n family",
+      "evidence": "README.md section 5"
+    }
+  ],
+  "evidence": {
+    "report": "README.md",
+    "summary": "outputs/phase1_summary.json",
+    "best_n13_state": "outputs/best_m5_L8_R8.json",
+    "scripts": "scripts/systematic_search.py, verify_phase1.py, milp_cut.py, setcover_rows.py (invalid relaxation), plus Phase 0 scripts under runs/phase0/pod_l_lower/members/c7-l-w2/scripts/"
+  },
+  "blockers": [
+    "D_7(5) in {12,13} undecided: need exact exhaustive/certified search (symmetry-reduced branch-and-bound, full SAT/MILP) or a new combinatorial upper bound ruling out 13.",
+    "No D_7(m) > floor(5m/2) witness; Conjecture C (D_7(m)=floor(5m/2)) still open from m=5 onward.",
+    "No upper bound D_7(m) <= (5/2+o(1))m or below theta density 2.606193906m; theta is the only all-m cap above 2.5.",
+    "D_7(7)>=18 only heuristically unproductive (residual 216/260); D_7(9)>=23 and D_7(10)>=26 not computationally reached."
+  ],
+  "next_steps": [
+    "Finish decision of D_7(5): full MILP/SAT with symmetry breaking (GL/permutation), or canonical augmentation over actual rows (not the invalid type collapse).",
+    "Continue exact/lower search for D_7(7)>=18; if a B witness appears verify all 3^11-1 constraints and form the 7^{11} code with rate 7^{11/18}=3.287... (>7^{3/5}).",
+    "Seek a linear-code-specific Fourier/Delsarte/LP bound below log_7 theta=0.6162986961 (e.g. using the subgroup Fourier identity).",
+    "If D_7(5)=13 is ever found: construct the [13,8]_7 code H={(u,uB)}, verify all pairs, giving Theta(C7)>=7^{8/13}=3.3117712551...."
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "name": "c7-l-w3",
+  "role": "direct worker, Pod L phase1 (c7-pod-l), weighted-theta / equality-architecture no-go",
+  "task": "task-56",
+  "direction": "Structural analysis and impossibility/no-go for VBP/L* using exact theta dual M*, orthonormal representation, weighted theta, defect identity, and noninteger weights.",
+  "status": "phase1 completed; new proved structural no-go classes + equality architecture; no capacity value proved",
+  "claims": [
+    {
+      "id": "W1",
+      "status": "proved (standard weighted-theta calculus)",
+      "statement": "Vertex-weighted theta theta_lambda(G) via orthonormal representations (unit u_a, u_a perp u_b for distinct non-adjacent a,b, unit handle c, min max lambda_a/(c.u_a)^2) satisfies alpha_lambda(G)<=theta_lambda(G), R(G,lambda)<=theta_lambda(G), theta_{lambda tensor mu}(G strong H)<=theta_lambda(G)theta_mu(H), homogeneity and monotonicity. Equivalently theta_w(G_A)=max{sum_{a,b} sqrt(w_a w_b) X_ab: X>=0, TrX=1, X_ab=0 on conflict edges}. Any orthonormal representation/handle is a dual potential; fractional clique covers give theta_lambda<=sum beta_C.",
+      "evidence": "README.md Section 1; scripts/wtheta_lib.py; outputs/weighted_theta_examples.json"
+    },
+    {
+      "id": "F1",
+      "status": "proved (exact from phase0 dual M*) + numerically verified",
+      "statement": "Flat orthonormal representation of C7^m: G_1=I+(y/theta)A(C7)=(M*+J)/theta has eigenvalues 7/theta, alpha/theta, beta/theta,0 (mult 1,2,2,2), rank5; G_m=G_1^{tensor m} has rank 5^m, diag1, entries (y/theta)^dH on related pairs and 0 on non-related pairs. There exist rows u_x and unit handle c with c.u_x=theta^{-m/2}; for m=2 C2.Ux=1/theta and non-related Gram entries <1e-15. For any block system A width m, v_a=w_a^{-1/2} sum_{x in A_a} U_x is an orthonormal representation of the simple conflict graph G_A with c.v_a=sqrt(w_a/theta^m).",
+      "evidence": "scripts/flat_rep_umbrella.py; outputs/flat_rep_umbrella.json"
+    },
+    {
+      "id": "F2",
+      "status": "proved (flat representation and independent compression proof)",
+      "statement": "Weighted-theta ceiling: for every block system A of width m with weights w_a=|A_a|, theta_w(G_A)<=theta^m, hence R_m(A)<=theta_w(G_A)^{1/m}<=theta. More generally theta_lambda(G_A)<=theta^m max_a(lambda_a/w_a) for every real lambda>=0. Compression proof: Z=W X W^T with W_{v,a}=1_{v in A_a}/sqrt(w_a) is feasible for theta SDP of C7^m with objective sum sqrt(w_a w_b)X_ab.",
+      "evidence": "README.md Sections 2-3, 5bis; scripts/flat_rep_umbrella.py; scripts/m2_merge_check.py; outputs/flat_rep_umbrella.json; outputs/m2_merge_check.json"
+    },
+    {
+      "id": "N1",
+      "status": "proved for perfect G_A; computer-assisted m=1 screen",
+      "statement": "Perfect-graph no-go: if G_A is perfect (including s<=4, bipartite, chordal, comparability/co-comparability, disjoint union of cliques) then theta_w(G_A)=alpha_w(G_A)<=alpha_m<theta^m, and R_m(A)<=alpha_m^{1/m}<theta; no such block system is theta-tight. Proof of theta_w=alpha_w via fractional clique cover potential and LP duality of perfect graphs. Exhaustive width-1 screen: 1317 families -> 72 types; max theta_w=theta attained uniquely (within 4e-5 tolerance) by the universal 7-singleton system; all other 71 types <=3.23608<theta; 68 perfect types satisfy theta_w=alpha_w<=3.",
+      "evidence": "README.md Section 3; scripts/m1_theta_check.py; scripts/m1_perfect_check.py; outputs/m1_theta_check.json; outputs/m1_perfect_check.json"
+    },
+    {
+      "id": "N2",
+      "status": "proved refutation of proposed no-go class",
+      "statement": "The class {all versions have size <=alpha_m/2} contains, for every m, the universal singleton block system A_a={a} (a in Z7^m) with w_a=1, G_A=C7^m, theta_w=theta^m and R_m(A)=Theta(C7). Hence a no-go for this class (or for all finite m without excluding the singleton system) would prove Theta(C7)<theta; no unconditional uniform m-bound from the spectral gaps alpha/theta, beta/theta can exist.",
+      "evidence": "README.md Proposition E"
+    },
+    {
+      "id": "E1",
+      "status": "proved identity + computer-assisted verification",
+      "statement": "Umbrella identity: for every independent S in C7^{boxtimes n}, 1-|S|/theta^n = || C^{tensor n} - proj_{span{U_x:x in S}} C^{tensor n} ||^2 (verified n=1,2: error 1e-15). For block row codes with V_w=v_{w1} tensor ... tensor v_{wN}, the same identity holds for C_W(A). Equality R_m(A)=theta iff theta_w(G_A)=theta^m and the handle defect 1-|C_W(A)|/theta^{mN} tends to 0 along extremal independent sets W; G_A must be non-perfect. Separation-pair matrix E=D_w+C/theta^m is PSD, rank<=5^m, E_ab=0 iff a,b separated.",
+      "evidence": "README.md Theorem D; scripts/flat_rep_umbrella.py; scripts/product_defect_check.py; outputs/flat_rep_umbrella.json; outputs/product_defect_check.json"
+    },
+    {
+      "id": "P1",
+      "status": "proved block-level tautology + verified instance",
+      "statement": "For product codes C_W(A), the defect identity (star) becomes D(C_W(A))=theta^{mN}|S|-|S|^2 identically for every independent W (using C_ab=1_{A_a}^T Y_m 1_{A_b}, K_ab=7^m(theta^m w_a delta_ab+C_ab)=7^m theta^m E_ab). It imposes no constraint beyond |S|<=theta^{mN}; no lower bound on phi_{mN}(C_W(A)) in terms of single-version defects follows from (star) alone. Verified m=2 block system weights (3,3,3,3): E eig [0.6455,3,3,5.3545] PSD rank4<=25; S=C_W(A) code in C7^4 size81; defect sum 3252.327649628631 vs RHS 3252.327649628648; phi4=0.0389037 inside bounds [0.020853,1.030745].",
+      "evidence": "README.md Section 4; scripts/product_defect_check.py; outputs/product_defect_check.json"
+    },
+    {
+      "id": "G1",
+      "status": "proved comparison + numerical examples",
+      "statement": "Noninteger weights: theta_{c lambda}=c theta_lambda, theta_lambda<=theta_mu for lambda<=mu, R(G,lambda)<=theta_lambda(G), and canonical bound theta_lambda(G_A)<=theta^m max_a(lambda_a/w_a). Trivial rescaling lambda=cw with c=theta^m/theta_w always makes theta equal theta^m but overcounts if c>1; normalized lambda<=w with max(lambda/w)<1 is strictly below theta^m. Numeric: C7 unit theta_w=theta; halving one C7 weight gives 3.1248<theta; raising one to1.2 gives3.4205>theta; C5 weights (1,1.2,1,1.2,1) theta_w=2.4496>alpha_w=2.4; scaling error<=4e-5; clique-union theta_w=7; edgeless weights(1,2) theta_w=3; K2 weights(1,2)=2.",
+      "evidence": "README.md Proposition G; scripts/weighted_theta_examples.py; outputs/weighted_theta_examples.json"
+    },
+    {
+      "id": "M2",
+      "status": "verified independent numerical check (lead overlap)",
+      "statement": "m=2 merged-pair: for four symmetry types of non-related pairs in C7^2, merging the pair into a weight-2 version (47 singleton weight-1 versions) gives theta_w equal to theta^2 within 2.3e-7 (SDP values slightly above theta^2 only by solver tolerance, theorem forces <=), and the optimal-face block-constancy SDP for C7^2 (optimal primal Z with Z_vv=Z_uu=Z_vu) is feasible with residual ~1e-11 and sum theta^2-2e-11. Non-singleton m=2 systems can therefore satisfy theta_w=theta^2; classification must use weighted-capacity tightness/umbrella defect, not theta_w alone.",
+      "evidence": "scripts/m2_merge_check.py; outputs/m2_merge_check.json"
+    }
+  ],
+  "evidence": {
+    "scripts": [
+      "scripts/wtheta_lib.py",
+      "scripts/m1_theta_check.py",
+      "scripts/m1_perfect_check.py",
+      "scripts/flat_rep_umbrella.py",
+      "scripts/product_defect_check.py",
+      "scripts/weighted_theta_examples.py",
+      "scripts/m2_merge_check.py"
+    ],
+    "outputs": [
+      "outputs/m1_theta_check.json",
+      "outputs/m1_perfect_check.json",
+      "outputs/flat_rep_umbrella.json",
+      "outputs/product_defect_check.json",
+      "outputs/weighted_theta_examples.json",
+      "outputs/m2_merge_check.json"
+    ],
+    "readme": "README.md",
+    "reproduction": "Run each script from this member dir with CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/<name>.py; all exited 0."
+  },
+  "blockers": [
+    "R_m(A)=theta remains equivalent to Theta(C7)=theta; no theta-tight block system constructed and no unconditional exclusion of all block systems.",
+    "The uniform umbrella/Fourier-defect lower bound (phase0 C1) is still the missing analytic lemma; Theorem F shows the defect identity (star) alone is tautological for product codes.",
+    "Classification of theta_w=theta^m systems beyond m=1 is open; m=2 merged pairs show theta_w equality is not restricted to singletons (numerically block-constancy feasible).",
+    "No unconditional finite-m bound from spectral gaps alpha/theta,beta/theta exists because the universal singleton system is a candidate at every m conditional on Theta=theta."
+  ],
+  "next_steps": [
+    "Prove or refute theta_w(G_A)<theta^m for all non-universal block systems (at m=1 numerically true: only universal singleton attains theta).",
+    "For m=2 merged-pair systems with theta_w=theta^2, test weighted-capacity tightness numerically at N=2,3 and check the umbrella defect ||C^{tensor N}-proj C^{tensor N}||^2; try to show a positive lower bound for non-singleton systems.",
+    "Derive a second-order/defect bound distinguishing theta_w from weighted capacity using the optimal face of C7^m and the kernel L_m of the explicit dual M_m.",
+    "Combine with lead compression criterion and perfectness/no-go classes; keep all-n uniformity as the explicit missing lemma."
+  ]
+}

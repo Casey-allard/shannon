@@ -1,0 +1,2070 @@
+{
+  "harness": "c7-e-w5 phase-1 deterministic PTC harness (TRMI/EOH calibration & threshold scan)",
+  "member": "c7-e-w5",
+  "phase": 1,
+  "status": "PASS",
+  "python": "3.15.0",
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1"
+  },
+  "definitions": {
+    "m_n(s)": "min_{p in Delta(V_n)} p^T W_s^{otimes n} p",
+    "W_s": "I+sA(C7); W_s^{otimes n}(x,y)=s^{a(x,y)} if all coords equal or C7-adjacent else 0",
+    "a(x,y)": "# coordinates adjacent (equal gives 0)",
+    "q(x,y)": "p_x p_y W_s^{otimes n}(x,y)/m_n(s)",
+    "Delta_n": "(H(p)+ln m_n(s))/n",
+    "Lambda_n": "E_q[a]/n",
+    "I_q": "2H(p)-H(q)=H(p)-H(Y|X)",
+    "TRMI(beta)": "Delta_n(s;p) >= beta * I_q(X;Y)/n, all n>=1, s in [u1,3/5], all global minimizers",
+    "EOH(c,1/2)": "Delta_n(s;p) >= c * Lambda_n(s;p)^{1/2}, all n>=1, s in [14/25,3/5], all global minimizers with Lambda>0 (c=9/20)",
+    "u1": 0.5549581320873712,
+    "vartheta": 3.317667207394095,
+    "s_A": 0.6180339887498949,
+    "log": "natural"
+  },
+  "checks": [
+    {
+      "id": "core.neighbors_and_constants",
+      "pass": true,
+      "detail": {
+        "neighbors_per_state": {
+          "1": 3,
+          "2": 9,
+          "3": 27
+        },
+        "u1": 0.5549581320873712,
+        "vartheta": 3.317667207394095,
+        "s_A=(sqrt5-1)/2": 0.6180339887498949,
+        "state_spaces": {
+          "n1": 7,
+          "n2": 49,
+          "n3": 343
+        },
+        "definitions": "W_s(x,y)=s^a if every coordinate equal or C7-adjacent else 0; a=#adjacent coords"
+      }
+    },
+    {
+      "id": "n1.exact_phase_diagram",
+      "pass": true,
+      "detail": {
+        "branch_A": "p=(a,b,b,a,0,c,0), a=1/(5-s-s^2), b=(1-s)/(5-s-s^2), c=(1+s-s^2)/(5-s-s^2), m=c; valid on [u1,s_A]",
+        "branch_B": "p=(a,a,0,b,0,b,0), a=1/(2(2+s)), b=(1+s)/(2(2+s)), m=b; valid on [s_A,1]",
+        "transition": "s_A=(sqrt5-1)/2; m_A-m_B numerator=(1-s)(s^2+s-1) over positive denominator; sign flips at s_A",
+        "exact_grid_points": [
+          "14/25",
+          "29/50",
+          "3/5",
+          "5/8",
+          "13/20",
+          "7/10",
+          "4/5",
+          "9/10",
+          "1"
+        ],
+        "exact_support_enumeration_rows": {
+          "14/25": {
+            "s": "14/25",
+            "m_min": "779/2579",
+            "m_float": 0.3020550601008143,
+            "n_feasible_KKT_positive_slack": 15,
+            "n_global_symmetry_copies": 7,
+            "m_A": "779/2579",
+            "m_B": "39/128",
+            "expected_branch_by_(s^2+s-1)": "A",
+            "global_supports": [
+              [
+                0,
+                1,
+                2,
+                3,
+                5
+              ],
+              [
+                0,
+                2,
+                3,
+                4,
+                5
+              ]
+            ],
+            "formula_matches": true,
+            "H_Delta_Iq_Lambda": {
+              "H": 1.525957986641163,
+              "Delta": 0.3288120266305665,
+              "Iq": 1.061588374465898,
+              "Lambda": 0.23379313811913247,
+              "TRMI_ratio": 0.3097358962658168,
+              "EOH_ratio": 0.6800358584028353
+            }
+          },
+          "29/50": {
+            "s": "29/50",
+            "m_min": "3109/10209",
+            "m_float": 0.3045352140268391,
+            "n_feasible_KKT_positive_slack": 15,
+            "n_global_symmetry_copies": 7,
+            "m_A": "3109/10209",
+            "m_B": "79/258",
+            "expected_branch_by_(s^2+s-1)": "A",
+            "global_supports": [
+              [
+                0,
+                1,
+                2,
+                3,
+                5
+              ],
+              [
+                0,
+                2,
+                3,
+                4,
+                5
+              ]
+            ],
+            "formula_matches": true,
+            "H_Delta_Iq_Lambda": {
+              "H": 1.5190327147830402,
+              "Delta": 0.33006416167277863,
+              "Iq": 1.0625013892973756,
+              "Lambda": 0.232166063149585,
+              "TRMI_ratio": 0.3106482165553192,
+              "EOH_ratio": 0.6850132984295639
+            }
+          },
+          "3/5": {
+            "s": "3/5",
+            "m_min": "31/101",
+            "m_float": 0.3069306930693069,
+            "n_feasible_KKT_positive_slack": 15,
+            "n_global_symmetry_copies": 7,
+            "m_A": "31/101",
+            "m_B": "4/13",
+            "expected_branch_by_(s^2+s-1)": "A",
+            "global_supports": [
+              [
+                0,
+                1,
+                2,
+                3,
+                5
+              ],
+              [
+                0,
+                2,
+                3,
+                4,
+                5
+              ]
+            ],
+            "formula_matches": true,
+            "H_Delta_Iq_Lambda": {
+              "H": 1.5116641164221458,
+              "Delta": 0.33053080406603264,
+              "Iq": 1.063664628513407,
+              "Lambda": 0.22995847971893962,
+              "TRMI_ratio": 0.3107471990753206,
+              "EOH_ratio": 0.689266586407047
+            },
+            "s_3_5_exact_weights": [
+              "25/101",
+              "10/101",
+              "10/101",
+              "25/101",
+              "31/101"
+            ],
+            "s_3_5_exact_m": "31/101"
+          },
+          "5/8": {
+            "s": "5/8",
+            "m_min": "13/42",
+            "m_float": 0.30952380952380953,
+            "n_feasible_KKT_positive_slack": 15,
+            "n_global_symmetry_copies": 7,
+            "m_A": "79/255",
+            "m_B": "13/42",
+            "expected_branch_by_(s^2+s-1)": "B",
+            "global_supports": [
+              [
+                0,
+                1,
+                3,
+                5
+              ],
+              [
+                0,
+                2,
+                3,
+                5
+              ]
+            ],
+            "formula_matches": true,
+            "H_Delta_Iq_Lambda": {
+              "H": 1.3576756192148605,
+              "Delta": 0.184955358393029,
+              "Iq": 1.103855260199746,
+              "Lambda": 0.1465201465201465,
+              "TRMI_ratio": 0.16755399467821602,
+              "EOH_ratio": 0.48319034280845813
+            }
+          },
+          "13/20": {
+            "s": "13/20",
+            "m_min": "33/106",
+            "m_float": 0.3113207547169811,
+            "n_feasible_KKT_positive_slack": 15,
+            "n_global_symmetry_copies": 7,
+            "m_A": "491/1571",
+            "m_B": "33/106",
+            "expected_branch_by_(s^2+s-1)": "B",
+            "global_supports": [
+              [
+                0,
+                1,
+                3,
+                5
+              ],
+              [
+                0,
+                2,
+                3,
+                5
+              ]
+            ],
+            "formula_matches": true,
+            "H_Delta_Iq_Lambda": {
+              "H": 1.3559033394050168,
+              "Delta": 0.18897180675942993,
+              "Iq": 1.1028929058965657,
+              "Lambda": 0.14865637507146945,
+              "TRMI_ratio": 0.17134193696332703,
+              "EOH_ratio": 0.4901231839611496
+            }
+          },
+          "7/10": {
+            "s": "7/10",
+            "m_min": "17/54",
+            "m_float": 0.3148148148148148,
+            "n_feasible_KKT_positive_slack": 15,
+            "n_global_symmetry_copies": 7,
+            "m_A": "121/381",
+            "m_B": "17/54",
+            "expected_branch_by_(s^2+s-1)": "B",
+            "global_supports": [
+              [
+                0,
+                1,
+                3,
+                5
+              ],
+              [
+                0,
+                2,
+                3,
+                5
+              ]
+            ],
+            "formula_matches": true,
+            "H_Delta_Iq_Lambda": {
+              "H": 1.3522996843829365,
+              "Delta": 0.1965289818748781,
+              "Iq": 1.1013758308834154,
+              "Lambda": 0.15250544662309365,
+              "TRMI_ratio": 0.17843952660305054,
+              "EOH_ratio": 0.5032501662621295
+            }
+          },
+          "4/5": {
+            "s": "4/5",
+            "m_min": "9/28",
+            "m_float": 0.32142857142857145,
+            "n_feasible_KKT_positive_slack": 15,
+            "n_global_symmetry_copies": 7,
+            "m_A": "29/89",
+            "m_B": "9/28",
+            "expected_branch_by_(s^2+s-1)": "B",
+            "global_supports": [
+              [
+                0,
+                1,
+                3,
+                5
+              ],
+              [
+                0,
+                2,
+                3,
+                5
+              ]
+            ],
+            "formula_matches": true,
+            "H_Delta_Iq_Lambda": {
+              "H": 1.3449037417325984,
+              "Delta": 0.20992380889361395,
+              "Iq": 1.0995603215192686,
+              "Lambda": 0.15873015873015872,
+              "TRMI_ratio": 0.190916136918765,
+              "EOH_ratio": 0.5269045785571957
+            }
+          },
+          "9/10": {
+            "s": "9/10",
+            "m_min": "19/58",
+            "m_float": 0.3275862068965517,
+            "n_feasible_KKT_positive_slack": 15,
+            "n_global_symmetry_copies": 7,
+            "m_A": "109/329",
+            "m_B": "19/58",
+            "expected_branch_by_(s^2+s-1)": "B",
+            "global_supports": [
+              [
+                0,
+                1,
+                3,
+                5
+              ],
+              [
+                0,
+                2,
+                3,
+                5
+              ]
+            ],
+            "formula_matches": true,
+            "H_Delta_Iq_Lambda": {
+              "H": 1.3373329576463218,
+              "Delta": 0.22132892626634293,
+              "Iq": 1.0987945097661775,
+              "Lambda": 0.1633393829401089,
+              "TRMI_ratio": 0.20142886071886318,
+              "EOH_ratio": 0.5476369232623113
+            }
+          },
+          "1": {
+            "s": "1",
+            "m_min": "1/3",
+            "m_float": 0.3333333333333333,
+            "n_feasible_KKT_positive_slack": 8,
+            "n_global_symmetry_copies": 7,
+            "m_A": "1/3",
+            "m_B": "1/3",
+            "expected_branch_by_(s^2+s-1)": "B",
+            "global_supports": [
+              [
+                0,
+                2,
+                4
+              ],
+              [
+                0,
+                2,
+                5
+              ]
+            ],
+            "formula_matches": true,
+            "H_Delta_Iq_Lambda": {
+              "H": 1.0986122886681096,
+              "Delta": -2.220446049250313e-16,
+              "Iq": 1.0986122886681096,
+              "Lambda": 0.0,
+              "TRMI_ratio": -2.0211370946362218e-16,
+              "EOH_ratio": null
+            }
+          }
+        },
+        "kkt_count_reconciliation": "exhaustive interior KKT enumeration yields 15 feasible supports for each rational s<1 (the 15th is the uniform full 7-support, e.g. p=(1/7,...,1/7), m=11/35 at s=3/5, no off-support constraints), matching phase0's '15 KKT supports'; at s=1 there are 8 feasible supports (7 uniform max-independent-triple codes + uniform full 7-support, the latter m=3/7>1/3).",
+        "s_equals_1": {
+          "m_min": "1/3",
+          "n_global_codes": 7,
+          "code_supports": [
+            [
+              0,
+              2,
+              4
+            ],
+            [
+              0,
+              2,
+              5
+            ],
+            [
+              0,
+              3,
+              5
+            ],
+            [
+              1,
+              3,
+              5
+            ],
+            [
+              1,
+              3,
+              6
+            ],
+            [
+              1,
+              4,
+              6
+            ],
+            [
+              2,
+              4,
+              6
+            ]
+          ],
+          "Delta_values": [
+            -2.220446049250313e-16,
+            -2.220446049250313e-16,
+            -2.220446049250313e-16,
+            -2.220446049250313e-16,
+            -2.220446049250313e-16,
+            -2.220446049250313e-16,
+            -2.220446049250313e-16
+          ],
+          "note": "uniform maximum-independent-triple codes are global minimizers at s=1: Delta=0, Lambda=0, Iq=ln 3"
+        },
+        "caveat": "exact enumeration at the listed rational s; continuum branch classification is algebraic for A-vs-B and verified at rational grid in n1.fine_grid; no symbolic Sturm over all supports here"
+      }
+    },
+    {
+      "id": "n1.fine_grid_exact",
+      "pass": true,
+      "detail": {
+        "grid": "s=k/1000, k=555..600 (46 exact rational global-minimizer points, exhaustive 127-support KKT enumeration each)",
+        "min_TRMI_ratio": 0.30938272894685703,
+        "min_EOH_ratio": 0.678681041152143,
+        "all_branch_A": true,
+        "rows_sample": [
+          {
+            "s": "111/200",
+            "m": "49879/165479",
+            "branch_A": true,
+            "TRMI_ratio": 0.30938272894685703,
+            "EOH_ratio": 0.678681041152143
+          },
+          {
+            "s": "139/250",
+            "m": "77929/258429",
+            "branch_A": true,
+            "TRMI_ratio": 0.3094573354108916,
+            "EOH_ratio": 0.678955500228631
+          },
+          {
+            "s": "557/1000",
+            "m": "1246751/4132751",
+            "branch_A": true,
+            "TRMI_ratio": 0.3095299571053101,
+            "EOH_ratio": 0.6792282137142145
+          },
+          {
+            "s": "299/500",
+            "m": "310099/1011099",
+            "branch_A": true,
+            "TRMI_ratio": 0.31077445006993654,
+            "EOH_ratio": 0.6888746005307211
+          },
+          {
+            "s": "599/1000",
+            "m": "1240199/4042199",
+            "branch_A": true,
+            "TRMI_ratio": 0.31076186497254543,
+            "EOH_ratio": 0.689071531514128
+          },
+          {
+            "s": "3/5",
+            "m": "31/101",
+            "branch_A": true,
+            "TRMI_ratio": 0.3107471990753206,
+            "EOH_ratio": 0.689266586407047
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1.branchA_interval_certificate",
+      "pass": true,
+      "detail": {
+        "interval": [
+          "277479/500000",
+          "3/5"
+        ],
+        "r0_less_than_u1": true,
+        "ncells": 150,
+        "arithmetic": "exact Fraction interval arithmetic with outward rounding (18 digits) + rational atanh log bounds (8 terms) + rational sqrt bounds",
+        "TRMI_beta_1_8": {
+          "G=Delta-(1/8)Iq_lower_bound": 0.19430378448346933,
+          "G_upper_bound": 0.19905573192904336,
+          "certified_TRMI_ratio_lower_bound": 0.3073986662348486,
+          "certified_TRMI_ratio_upper_bound": 0.31289431106698534
+        },
+        "TRMI_beta_1_7": {
+          "G_lower_bound": 0.1752811100921042,
+          "G_upper_bound": 0.18013540955181015
+        },
+        "EOH_c_9_20": {
+          "certified_ratio_lower_bound": 0.6764046602668673,
+          "certified_ratio_upper_bound": 0.6916914503312308,
+          "certified_Delta_lower_bound": 0.32746250522302517,
+          "certified_Iq_lower_bound": 1.0575406627585613
+        },
+        "scope": "EXACT on Branch A on [r0,3/5]; includes a small region below u1. Global branch classification on the continuum is not symbolic Sturm (same caveat as phase 0): it uses the algebraic A-vs-B comparison plus exhaustive rational KKT at the grid points."
+      }
+    },
+    {
+      "id": "n2.exact_rational_KKT_points",
+      "pass": true,
+      "detail": {
+        "points": {
+          "14/25": {
+            "s": "14/25",
+            "support_size": 21,
+            "support": [
+              0,
+              4,
+              5,
+              7,
+              9,
+              16,
+              17,
+              18,
+              20,
+              22,
+              23,
+              24,
+              27,
+              31,
+              33,
+              35,
+              36,
+              40,
+              44,
+              45,
+              48
+            ],
+            "m": "13190812676266797/144694809804295625",
+            "m_float": 0.0911629981345412,
+            "matches_recorded_m": true,
+            "all_weights_positive": true,
+            "min_weight": "769442745357/231511695686873",
+            "off_support_min_slack": "2198429625249/5787792392171825",
+            "off_support_min_slack_float": 0.00037983906061012947,
+            "H": 2.8264572913929875,
+            "Delta": 0.21567555247731707,
+            "Lambda": 0.1833890660225992,
+            "E": 0.3667781320451984,
+            "Iq": 2.182441441824222,
+            "qx": 0.7070303089864872,
+            "Theta": 0.1712192748271945,
+            "C1": 0.2874180788371939,
+            "TRMI_ratio": 0.19764613001212245,
+            "EOH_ratio": 0.5036330241370701,
+            "global_status": "s=1 exact global (alpha(C7^2)=10); other s: exact KKT + strict local, prior K1 bracket only (global equality OPEN)",
+            "tangent_min_eig_W_SS": 0.1242714823420707,
+            "strict_local_second_order": true
+          },
+          "57/100": {
+            "s": "57/100",
+            "support_size": 20,
+            "support": [
+              0,
+              4,
+              5,
+              7,
+              9,
+              16,
+              17,
+              18,
+              20,
+              22,
+              23,
+              24,
+              27,
+              31,
+              33,
+              35,
+              36,
+              40,
+              44,
+              45
+            ],
+            "m": "15880849165539901/173128706060368004",
+            "m_float": 0.09172857307673997,
+            "matches_recorded_m": true,
+            "all_weights_positive": true,
+            "min_weight": "250754671622500/43282176515092001",
+            "off_support_min_slack": "28176141282075743/17312870606036800400",
+            "off_support_min_slack_float": 0.0016274679065787648,
+            "H": 2.795124194613309,
+            "Delta": 0.20310141967187367,
+            "Lambda": 0.1706652589797872,
+            "E": 0.3413305179595744,
+            "Iq": 2.1970530137813373,
+            "qx": 0.7224341382426566,
+            "Theta": 0.16678592465881714,
+            "C1": 0.2697531372485147,
+            "TRMI_ratio": 0.18488531537281097,
+            "EOH_ratio": 0.49163228752402666,
+            "global_status": "s=1 exact global (alpha(C7^2)=10); other s: exact KKT + strict local, prior K1 bracket only (global equality OPEN)",
+            "tangent_min_eig_W_SS": 0.11687559730364024,
+            "strict_local_second_order": true
+          },
+          "23/40": {
+            "s": "23/40",
+            "support_size": 20,
+            "support": [
+              0,
+              4,
+              5,
+              7,
+              9,
+              16,
+              17,
+              18,
+              20,
+              22,
+              23,
+              24,
+              27,
+              31,
+              33,
+              35,
+              36,
+              40,
+              44,
+              45
+            ],
+            "m": "10283018594121/111771763352324",
+            "m_float": 0.09200014642076586,
+            "matches_recorded_m": true,
+            "all_weights_positive": true,
+            "min_weight": "146112371600/27942940838081",
+            "off_support_min_slack": "10934500250457/4470870534092960",
+            "off_support_min_slack_float": 0.0024457206190774583,
+            "H": 2.7867013586332265,
+            "Delta": 0.20036812411446348,
+            "Lambda": 0.16778350457899666,
+            "E": 0.3355670091579933,
+            "Iq": 2.200267281114447,
+            "qx": 0.7267664937154368,
+            "Theta": 0.16796965803272254,
+            "C1": 0.270031654482252,
+            "TRMI_ratio": 0.1821307127859266,
+            "EOH_ratio": 0.48916345243140247,
+            "global_status": "s=1 exact global (alpha(C7^2)=10); other s: exact KKT + strict local, prior K1 bracket only (global equality OPEN)",
+            "tangent_min_eig_W_SS": 0.11327687420120285,
+            "strict_local_second_order": true
+          },
+          "29/50": {
+            "s": "29/50",
+            "support_size": 20,
+            "support": [
+              0,
+              4,
+              5,
+              7,
+              9,
+              16,
+              17,
+              18,
+              20,
+              22,
+              23,
+              24,
+              27,
+              31,
+              33,
+              35,
+              36,
+              40,
+              44,
+              45
+            ],
+            "m": "60526034141811/655999347571844",
+            "m_float": 0.09226538771089599,
+            "matches_recorded_m": true,
+            "all_weights_positive": true,
+            "min_weight": "763603575625/163999836892961",
+            "off_support_min_slack": "107393354773031/32799967378592200",
+            "off_support_min_slack_float": 0.0032741909018825497,
+            "H": 2.7777670900194416,
+            "Delta": 0.1973404422508911,
+            "Lambda": 0.16468668577588258,
+            "E": 0.32937337155176516,
+            "Iq": 2.203667579166566,
+            "qx": 0.7314009246031415,
+            "Theta": 0.16899210200079434,
+            "C1": 0.2697035278534046,
+            "TRMI_ratio": 0.17910182471852298,
+            "EOH_ratio": 0.48628049744353974,
+            "global_status": "s=1 exact global (alpha(C7^2)=10); other s: exact KKT + strict local, prior K1 bracket only (global equality OPEN)",
+            "tangent_min_eig_W_SS": 0.1097439414115438,
+            "strict_local_second_order": true
+          },
+          "3/5": {
+            "s": "3/5",
+            "support_size": 20,
+            "support": [
+              0,
+              4,
+              5,
+              7,
+              9,
+              16,
+              17,
+              18,
+              20,
+              22,
+              23,
+              24,
+              27,
+              31,
+              33,
+              35,
+              36,
+              40,
+              44,
+              45
+            ],
+            "m": "143104/1534511",
+            "m_float": 0.09325707016762995,
+            "matches_recorded_m": true,
+            "all_weights_positive": true,
+            "min_weight": "13975/6138044",
+            "off_support_min_slack": "51358/7672555",
+            "off_support_min_slack_float": 0.0066937284907048564,
+            "H": 2.7354657600710635,
+            "Delta": 0.18153517811535447,
+            "Lambda": 0.1499043770855129,
+            "E": 0.2998087541710258,
+            "Iq": 2.219245409980436,
+            "qx": 0.7533031297080178,
+            "Theta": 0.17100466531444666,
+            "C1": 0.26062714136628007,
+            "TRMI_ratio": 0.16360081431188342,
+            "EOH_ratio": 0.46887128768345226,
+            "global_status": "s=1 exact global (alpha(C7^2)=10); other s: exact KKT + strict local, prior K1 bracket only (global equality OPEN)",
+            "tangent_min_eig_W_SS": 0.09626453510208693,
+            "strict_local_second_order": true
+          },
+          "5/8": {
+            "s": "5/8",
+            "support_size": 16,
+            "support": [
+              1,
+              3,
+              10,
+              12,
+              13,
+              14,
+              15,
+              23,
+              24,
+              26,
+              28,
+              33,
+              37,
+              39,
+              46,
+              48
+            ],
+            "m": "3431/36376",
+            "m_float": 0.09432043105344183,
+            "matches_recorded_m": true,
+            "all_weights_positive": true,
+            "min_weight": "112/4547",
+            "off_support_min_slack": "3431/2328064",
+            "off_support_min_slack_float": 0.0014737567352100286,
+            "H": 2.673257195931762,
+            "Delta": 0.15609987164268269,
+            "Lambda": 0.1300686883335213,
+            "E": 0.2601373766670426,
+            "Iq": 2.2387919415104216,
+            "qx": 0.7823990207654667,
+            "Theta": 0.1695481871991538,
+            "C1": 0.24109748315134696,
+            "TRMI_ratio": 0.13945009247922205,
+            "EOH_ratio": 0.43282881498588865,
+            "global_status": "s=1 exact global (alpha(C7^2)=10); other s: exact KKT + strict local, prior K1 bracket only (global equality OPEN)",
+            "tangent_min_eig_W_SS": 0.07311376546865836,
+            "strict_local_second_order": true
+          },
+          "13/20": {
+            "s": "13/20",
+            "support_size": 16,
+            "support": [
+              1,
+              3,
+              10,
+              12,
+              13,
+              14,
+              15,
+              23,
+              24,
+              26,
+              28,
+              33,
+              37,
+              39,
+              46,
+              48
+            ],
+            "m": "123899/1300872",
+            "m_float": 0.09524303697827304,
+            "matches_recorded_m": true,
+            "all_weights_positive": true,
+            "min_weight": "3100/162609",
+            "off_support_min_slack": "3593071/520348800",
+            "off_support_min_slack_float": 0.006905120180924795,
+            "H": 2.644707125507969,
+            "Delta": 0.14669187763510405,
+            "Lambda": 0.11697963098411429,
+            "E": 0.23395926196822858,
+            "Iq": 2.250537717120249,
+            "qx": 0.8017906965094896,
+            "Theta": 0.16675860107830057,
+            "C1": 0.24635147591607764,
+            "TRMI_ratio": 0.13036162559657838,
+            "EOH_ratio": 0.4288949611677636,
+            "global_status": "s=1 exact global (alpha(C7^2)=10); other s: exact KKT + strict local, prior K1 bracket only (global equality OPEN)",
+            "tangent_min_eig_W_SS": 0.022570065673869058,
+            "strict_local_second_order": true
+          },
+          "7/10": {
+            "s": "7/10",
+            "support_size": 13,
+            "support": [
+              0,
+              10,
+              12,
+              15,
+              24,
+              25,
+              27,
+              29,
+              31,
+              32,
+              41,
+              44,
+              46
+            ],
+            "m": "289/3001",
+            "m_float": 0.09630123292235922,
+            "matches_recorded_m": true,
+            "all_weights_positive": true,
+            "min_weight": "100/3001",
+            "off_support_min_slack": "323/30010",
+            "off_support_min_slack_float": 0.010763078973675441,
+            "H": 2.4817278730392767,
+            "Delta": 0.07072685785567079,
+            "Lambda": 0.05488366622890409,
+            "E": 0.10976733245780818,
+            "Iq": 2.301122900177242,
+            "qx": 0.9128318242246818,
+            "Theta": 0.12354607282003646,
+            "C1": 0.12354607282003643,
+            "TRMI_ratio": 0.061471604015781264,
+            "EOH_ratio": 0.3018997873184114,
+            "global_status": "s=1 exact global (alpha(C7^2)=10); other s: exact KKT + strict local, prior K1 bracket only (global equality OPEN)",
+            "tangent_min_eig_W_SS": 0.0899999999999998,
+            "strict_local_second_order": true
+          },
+          "4/5": {
+            "s": "4/5",
+            "support_size": 13,
+            "support": [
+              0,
+              10,
+              12,
+              15,
+              24,
+              25,
+              27,
+              29,
+              31,
+              32,
+              41,
+              44,
+              46
+            ],
+            "m": "81/829",
+            "m_float": 0.097708082026538,
+            "matches_recorded_m": true,
+            "all_weights_positive": true,
+            "min_weight": "25/829",
+            "off_support_min_slack": "99/4145",
+            "off_support_min_slack_float": 0.023884197828709288,
+            "H": 2.467577192236588,
+            "Delta": 0.07090309588686594,
+            "Lambda": 0.05361211633829247,
+            "E": 0.10722423267658494,
+            "Iq": 2.3018446043964613,
+            "qx": 0.9166033745848784,
+            "Theta": 0.13146860749569755,
+            "C1": 0.1314686074956975,
+            "TRMI_ratio": 0.06160545829326874,
+            "EOH_ratio": 0.30622012032326695,
+            "global_status": "s=1 exact global (alpha(C7^2)=10); other s: exact KKT + strict local, prior K1 bracket only (global equality OPEN)",
+            "tangent_min_eig_W_SS": 0.03999999999999998,
+            "strict_local_second_order": true
+          },
+          "9/10": {
+            "s": "9/10",
+            "support_size": 13,
+            "support": [
+              0,
+              10,
+              12,
+              15,
+              24,
+              25,
+              27,
+              29,
+              31,
+              32,
+              41,
+              44,
+              46
+            ],
+            "m": "361/3649",
+            "m_float": 0.09893121403124143,
+            "matches_recorded_m": true,
+            "all_weights_positive": true,
+            "min_weight": "100/3649",
+            "off_support_min_slack": "1349/36490",
+            "off_support_min_slack_float": 0.03696903261167443,
+            "H": 2.454049335033661,
+            "Delta": 0.07035942846504728,
+            "Lambda": 0.05192482439312864,
+            "E": 0.10384964878625728,
+            "Iq": 2.302388825556562,
+            "qx": 0.9207463206631195,
+            "Theta": 0.13679106714323136,
+            "C1": 0.13679106714323128,
+            "TRMI_ratio": 0.06111863268623981,
+            "EOH_ratio": 0.30876977744915807,
+            "global_status": "s=1 exact global (alpha(C7^2)=10); other s: exact KKT + strict local, prior K1 bracket only (global equality OPEN)",
+            "tangent_min_eig_W_SS": 0.010000000000000009,
+            "strict_local_second_order": true
+          },
+          "1": {
+            "s": "1",
+            "support_size": 10,
+            "support": [
+              0,
+              2,
+              11,
+              14,
+              16,
+              25,
+              29,
+              34,
+              38,
+              47
+            ],
+            "m": "1/10",
+            "m_float": 0.1,
+            "matches_recorded_m": true,
+            "all_weights_positive": true,
+            "min_weight": "1/10",
+            "off_support_min_slack": "0",
+            "off_support_min_slack_float": 0.0,
+            "H": 2.3025850929940455,
+            "Delta": 0.0,
+            "Lambda": 0.0,
+            "E": 0.0,
+            "Iq": 2.302585092994045,
+            "qx": 1.0000000000000002,
+            "Theta": 0.0,
+            "C1": 0.0,
+            "TRMI_ratio": 0.0,
+            "EOH_ratio": null,
+            "global_status": "s=1 exact global (alpha(C7^2)=10); other s: exact KKT + strict local, prior K1 bracket only (global equality OPEN)"
+          }
+        },
+        "n2_s3_5_feature_max_abs_diff_vs_phase0": 8.881784197001252e-16,
+        "n2_s3_5_feature_diffs": {
+          "H": 8.881784197001252e-16,
+          "Delta": 4.440892098500626e-16,
+          "Lambda": 2.220446049250313e-16,
+          "E": 4.440892098500626e-16,
+          "Iq": 4.440892098500626e-16,
+          "qx": 3.3306690738754696e-16,
+          "Theta": 1.3877787807814457e-16,
+          "C1": 4.996003610813204e-16
+        },
+        "strict_local_evidence": "tangent eigenvalues of W_SS on sum-zero subspace positive at all s<1 points; exact KKT residual 0, positive weights, positive off-support slack"
+      }
+    },
+    {
+      "id": "n2.exact_crossing_brackets",
+      "pass": true,
+      "detail": {
+        "claim": "EOH(9/20) n=2 S20 crossing bracket [612/1000,613/1000]; TRMI(1/8) n=2 S16 crossing bracket [659/1000,660/1000]",
+        "data": {
+          "EOH_left_612": {
+            "s": "153/250",
+            "m": "21524969640705066211/229495408414957603844",
+            "all_positive": true,
+            "min_slack_float": 0.008829685782810147,
+            "ratio": 0.4501191434551155,
+            "threshold": 0.45,
+            "side": "pass"
+          },
+          "EOH_right_613": {
+            "s": "613/1000",
+            "m": "1405958772359591477283321/14983309013420914357329284",
+            "all_positive": true,
+            "min_slack_float": 0.00901061821390382,
+            "ratio": 0.44796420585589647,
+            "threshold": 0.45,
+            "side": "fail"
+          },
+          "TRMI_left_659": {
+            "s": "659/1000",
+            "m": "749927834039/7849220820312",
+            "all_positive": true,
+            "min_slack_float": 0.00891222452373449,
+            "ratio": 0.12531560569311576,
+            "threshold": 0.125,
+            "side": "pass"
+          },
+          "TRMI_right_660": {
+            "s": "33/50",
+            "m": "4669729/48860032",
+            "all_positive": true,
+            "min_slack_float": 0.009136835857987158,
+            "ratio": 0.12467840058293282,
+            "threshold": 0.125,
+            "side": "fail"
+          }
+        }
+      }
+    },
+    {
+      "id": "n2.crystal_global_enlargement_counterexample",
+      "pass": true,
+      "detail": {
+        "statement": "At the n=2 9K1+K4 crystal phase s=0.70,0.75,0.80,0.85,0.90,0.95 (Stage-30 certified GLOBAL via Parrilo K1 + exhaustive KKT-MILP receipts) BOTH TRMI(1/8) and EOH(9/20,1/2) FAIL: TRMI ratios ~0.0607-0.0616 << 0.125; EOH ratios ~0.3019-0.3095 << 0.45. Hence any interval enlargement containing s>=0.70 is refuted for both candidate inequalities at certified-global points.",
+        "support": [
+          0,
+          1,
+          3,
+          7,
+          8,
+          12,
+          17,
+          22,
+          27,
+          32,
+          35,
+          37,
+          47
+        ],
+        "K4_block": [
+          0,
+          1,
+          7,
+          8
+        ],
+        "m_formula": "m_2(s)=1/(9+4/(1+s)^2); weights p_x=m on the 9 isolated vertices and p_x=m/(1+s)^2 on the K4 block",
+        "stage30_receipts_path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/05_exact_theta_stages/stage30_exact_breakthrough/phase2_track1_coupling/s30_1_receipts.json",
+        "stage30_certification_caveat": "The global optimality certification is Stage-30's receipt (Parrilo-K1 SDP + exhaustive KKT-MILP); this harness independently verifies the exact rational KKT solution, identities, strict local tangent positivity, and matches exact_inv_m2/Lambda2 to the receipts. No SDP is re-run here.",
+        "rows": {
+          "7/10": {
+            "s": "7/10",
+            "s_float": 0.7,
+            "support": [
+              0,
+              1,
+              3,
+              7,
+              8,
+              12,
+              17,
+              22,
+              27,
+              32,
+              35,
+              37,
+              47
+            ],
+            "m": "289/3001",
+            "m_float": 0.09630123292235922,
+            "m_formula_1/(9+4/(1+s)^2)": "289/3001",
+            "m_matches_formula": true,
+            "m_direct_equals": true,
+            "all_weights_positive": true,
+            "min_off_support_slack": "323/30010",
+            "min_off_support_slack_float": 0.010763078973675441,
+            "crystal_weights_formula_exact": true,
+            "H": 2.4817278730392767,
+            "Delta": 0.07072685785567079,
+            "Lambda": 0.05488366622890409,
+            "E": 0.10976733245780818,
+            "Iq": 2.301122900177242,
+            "TRMI_ratio": 0.061471604015781264,
+            "EOH_ratio": 0.3018997873184114,
+            "TRMI_1/8_holds": false,
+            "EOH_9/20_holds": false,
+            "q_ratio_both_fail": true,
+            "tangent_min_eig_W_SS": 0.08999999999999969,
+            "stage30_receipt_s": 0.7,
+            "stage30_status": "CERTIFIED NUMERIC",
+            "stage30_phase": "9K1+K4",
+            "stage30_exact_inv_m2": 10.384083044982699,
+            "stage30_Lambda2": 0.054883666228904095,
+            "matches_stage30_receipt": true,
+            "global_status": "Stage-30 certified GLOBAL (cited Parrilo-K1 + exhaustive KKT-MILP receipts, not re-run here); exact rational KKT independently verified here"
+          },
+          "3/4": {
+            "s": "3/4",
+            "s_float": 0.75,
+            "support": [
+              0,
+              1,
+              3,
+              7,
+              8,
+              12,
+              17,
+              22,
+              27,
+              32,
+              35,
+              37,
+              47
+            ],
+            "m": "49/505",
+            "m_float": 0.09702970297029703,
+            "m_formula_1/(9+4/(1+s)^2)": "49/505",
+            "m_matches_formula": true,
+            "m_direct_equals": true,
+            "all_weights_positive": true,
+            "min_off_support_slack": "7/404",
+            "min_off_support_slack_float": 0.017326732673267328,
+            "crystal_weights_formula_exact": true,
+            "H": 2.4745813407800483,
+            "Delta": 0.07092160480765752,
+            "Lambda": 0.054314002828854326,
+            "E": 0.10862800565770865,
+            "Iq": 2.3014878013708198,
+            "TRMI_ratio": 0.06163109338699511,
+            "EOH_ratio": 0.30431450195073595,
+            "TRMI_1/8_holds": false,
+            "EOH_9/20_holds": false,
+            "q_ratio_both_fail": true,
+            "tangent_min_eig_W_SS": 0.06250000000000008,
+            "stage30_receipt_s": 0.75,
+            "stage30_status": "CERTIFIED NUMERIC",
+            "stage30_phase": "9K1+K4",
+            "stage30_exact_inv_m2": 10.306122448979592,
+            "stage30_Lambda2": 0.05431400282885431,
+            "matches_stage30_receipt": true,
+            "global_status": "Stage-30 certified GLOBAL (cited Parrilo-K1 + exhaustive KKT-MILP receipts, not re-run here); exact rational KKT independently verified here"
+          },
+          "4/5": {
+            "s": "4/5",
+            "s_float": 0.8,
+            "support": [
+              0,
+              1,
+              3,
+              7,
+              8,
+              12,
+              17,
+              22,
+              27,
+              32,
+              35,
+              37,
+              47
+            ],
+            "m": "81/829",
+            "m_float": 0.097708082026538,
+            "m_formula_1/(9+4/(1+s)^2)": "81/829",
+            "m_matches_formula": true,
+            "m_direct_equals": true,
+            "all_weights_positive": true,
+            "min_off_support_slack": "99/4145",
+            "min_off_support_slack_float": 0.023884197828709288,
+            "crystal_weights_formula_exact": true,
+            "H": 2.467577192236588,
+            "Delta": 0.07090309588686594,
+            "Lambda": 0.05361211633829247,
+            "E": 0.10722423267658494,
+            "Iq": 2.3018446043964613,
+            "TRMI_ratio": 0.06160545829326874,
+            "EOH_ratio": 0.30622012032326695,
+            "TRMI_1/8_holds": false,
+            "EOH_9/20_holds": false,
+            "q_ratio_both_fail": true,
+            "tangent_min_eig_W_SS": 0.03999999999999957,
+            "stage30_receipt_s": 0.8,
+            "stage30_status": "CERTIFIED NUMERIC",
+            "stage30_phase": "9K1+K4",
+            "stage30_exact_inv_m2": 10.234567901234568,
+            "stage30_Lambda2": 0.05361211633829245,
+            "matches_stage30_receipt": true,
+            "global_status": "Stage-30 certified GLOBAL (cited Parrilo-K1 + exhaustive KKT-MILP receipts, not re-run here); exact rational KKT independently verified here"
+          },
+          "17/20": {
+            "s": "17/20",
+            "s_float": 0.85,
+            "support": [
+              0,
+              1,
+              3,
+              7,
+              8,
+              12,
+              17,
+              22,
+              27,
+              32,
+              35,
+              37,
+              47
+            ],
+            "m": "1369/13921",
+            "m_float": 0.098340636448531,
+            "m_formula_1/(9+4/(1+s)^2)": "1369/13921",
+            "m_matches_formula": true,
+            "m_direct_equals": true,
+            "all_weights_positive": true,
+            "min_off_support_slack": "8473/278420",
+            "min_off_support_slack_float": 0.03043244019826162,
+            "crystal_weights_formula_exact": true,
+            "H": 2.460729772202248,
+            "Delta": 0.07070591355106481,
+            "Lambda": 0.05280763846958804,
+            "E": 0.10561527693917608,
+            "Iq": 2.3021534633533527,
+            "TRMI_ratio": 0.06142589073803401,
+            "EOH_ratio": 0.3076857369965347,
+            "TRMI_1/8_holds": false,
+            "EOH_9/20_holds": false,
+            "q_ratio_both_fail": true,
+            "tangent_min_eig_W_SS": 0.022500000000000103,
+            "stage30_receipt_s": 0.85,
+            "stage30_status": "CERTIFIED NUMERIC",
+            "stage30_phase": "9K1+K4",
+            "stage30_exact_inv_m2": 10.16873630387144,
+            "stage30_Lambda2": 0.05280763846958804,
+            "matches_stage30_receipt": true,
+            "global_status": "Stage-30 certified GLOBAL (cited Parrilo-K1 + exhaustive KKT-MILP receipts, not re-run here); exact rational KKT independently verified here"
+          },
+          "9/10": {
+            "s": "9/10",
+            "s_float": 0.9,
+            "support": [
+              0,
+              1,
+              3,
+              7,
+              8,
+              12,
+              17,
+              22,
+              27,
+              32,
+              35,
+              37,
+              47
+            ],
+            "m": "361/3649",
+            "m_float": 0.09893121403124143,
+            "m_formula_1/(9+4/(1+s)^2)": "361/3649",
+            "m_matches_formula": true,
+            "m_direct_equals": true,
+            "all_weights_positive": true,
+            "min_off_support_slack": "1349/36490",
+            "min_off_support_slack_float": 0.03696903261167443,
+            "crystal_weights_formula_exact": true,
+            "H": 2.454049335033661,
+            "Delta": 0.07035942846504728,
+            "Lambda": 0.05192482439312864,
+            "E": 0.10384964878625728,
+            "Iq": 2.302388825556562,
+            "TRMI_ratio": 0.06111863268623981,
+            "EOH_ratio": 0.30876977744915807,
+            "TRMI_1/8_holds": false,
+            "EOH_9/20_holds": false,
+            "q_ratio_both_fail": true,
+            "tangent_min_eig_W_SS": 0.009999999999999978,
+            "stage30_receipt_s": 0.9,
+            "stage30_status": "CERTIFIED NUMERIC",
+            "stage30_phase": "9K1+K4",
+            "stage30_exact_inv_m2": 10.10803324099723,
+            "stage30_Lambda2": 0.051924824393128614,
+            "matches_stage30_receipt": true,
+            "global_status": "Stage-30 certified GLOBAL (cited Parrilo-K1 + exhaustive KKT-MILP receipts, not re-run here); exact rational KKT independently verified here"
+          },
+          "19/20": {
+            "s": "19/20",
+            "s_float": 0.95,
+            "support": [
+              0,
+              1,
+              3,
+              7,
+              8,
+              12,
+              17,
+              22,
+              27,
+              32,
+              35,
+              37,
+              47
+            ],
+            "m": "1521/15289",
+            "m_float": 0.09948328863889071,
+            "m_formula_1/(9+4/(1+s)^2)": "1521/15289",
+            "m_matches_formula": true,
+            "m_direct_equals": true,
+            "all_weights_positive": true,
+            "min_off_support_slack": "13299/305780",
+            "min_off_support_slack_float": 0.04349205311007914,
+            "crystal_weights_formula_exact": true,
+            "H": 2.447542827250114,
+            "Delta": 0.0698886124743967,
+            "Lambda": 0.05098352930127408,
+            "E": 0.10196705860254816,
+            "Iq": 2.302535375946588,
+            "TRMI_ratio": 0.06070578824063889,
+            "EOH_ratio": 0.3095219625350496,
+            "TRMI_1/8_holds": false,
+            "EOH_9/20_holds": false,
+            "q_ratio_both_fail": true,
+            "tangent_min_eig_W_SS": 0.002499999999999803,
+            "stage30_receipt_s": 0.95,
+            "stage30_status": "CERTIFIED NUMERIC",
+            "stage30_phase": "9K1+K4",
+            "stage30_exact_inv_m2": 10.051939513477976,
+            "stage30_Lambda2": 0.05098352930127409,
+            "matches_stage30_receipt": true,
+            "global_status": "Stage-30 certified GLOBAL (cited Parrilo-K1 + exhaustive KKT-MILP receipts, not re-run here); exact rational KKT independently verified here"
+          }
+        },
+        "max_TRMI_ratio": 0.06163109338699511,
+        "min_TRMI_ratio": 0.06070578824063889,
+        "max_EOH_ratio": 0.3095219625350496,
+        "min_EOH_ratio": 0.3018997873184114
+      }
+    },
+    {
+      "id": "n3.pstar_exact_stats",
+      "pass": true,
+      "detail": {
+        "s": "3/5",
+        "n": 3,
+        "support_size": 87,
+        "m": "2218112/77998197",
+        "m_float": 0.028437990688425785,
+        "sum_weights": "1",
+        "on_support_max_residual_exact": "0",
+        "off_support_min_slack": "1833619/1949954925",
+        "off_support_min_slack_float": 0.0009403391721990702,
+        "H": 4.048399936137399,
+        "Delta": 0.16279020289839177,
+        "Lambda": 0.1296203689771717,
+        "E": 0.3888611069315151,
+        "Iq": 3.3613891099355984,
+        "qx": 0.7056065225907117,
+        "Theta": 0.27638848516935216,
+        "C1": 0.3959177195645582,
+        "TRMI_ratio": 0.14528832953365883,
+        "EOH_ratio": 0.4521594769391602,
+        "tangent_min_eig_W_SS": 0.008400749826843502,
+        "strict_local_second_order": true,
+        "max_abs_feature_diff_vs_phase0": 1.4988010832439613e-15,
+        "global_status": "OPEN: strict local KKT only; no global certificate here"
+      }
+    },
+    {
+      "id": "s62_s65.local_KKT_distinction",
+      "pass": true,
+      "detail": {
+        "statement": "At exact strict-local KKT S62/S65 (n=3,s=3/5): EOH(9/20,1/2) FAILS at both, while TRMI(1/8) HOLDS at both (ratios >0.125). TRMI(1/7) fails at both; so TRMI(1/8) is narrowly KKT-surviving whereas EOH is not KKT-implied. Neither is global since p* is feasible with strictly lower m.",
+        "data": {
+          "S62": {
+            "support_size": 62,
+            "m": "178469892648246075945699197378528098799720972446982165321647961542824187147805397760796/6210626164165953662086063391527966998878804193945626784201420589095812695946121292975939",
+            "m_float": 0.02873621562958997,
+            "all_positive": true,
+            "min_weight_float": 0.00019086603221155714,
+            "min_off_support_slack": "11005672893375291467744094029767500997719662379859346754563297465169997551432454451927/310531308208297683104303169576398349943940209697281339210071029454790634797306064648796950",
+            "min_off_support_slack_float": 3.5441427651452535e-05,
+            "H": 3.9686333925996546,
+            "Delta": 0.13967876984094518,
+            "Lambda": 0.16823647558859137,
+            "E": 0.5047094267657741,
+            "Iq": 3.2917785753286166,
+            "qx": 0.7010909494923608,
+            "Theta": -0.09201155780317691,
+            "C1": -0.0020490398125320164,
+            "TRMI_ratio": 0.12729784216455184,
+            "EOH_ratio": 0.3405417164414512,
+            "tangent_min_eig_W_SS": 0.07020539184736176,
+            "strict_local_second_order": true,
+            "not_global_because_pstar_feasible_with_lower_m": true
+          },
+          "S65": {
+            "support_size": 65,
+            "m": "214160603791101634685987741844536210971792242310766045663113439878942726160702345200/7445057735229363773345682376029905174369129840787473262520999710424682034324713054783",
+            "m_float": 0.02876547253323669,
+            "all_positive": true,
+            "min_weight_float": 0.0003866202054263,
+            "min_off_support_slack": "457225850353778117373516078164186007609701638440749753168537473837106764197195248/7445057735229363773345682376029905174369129840787473262520999710424682034324713054783",
+            "min_off_support_slack_float": 6.14133384339285e-05,
+            "H": 3.9985748443613733,
+            "Delta": 0.14999845430914402,
+            "Lambda": 0.17519844083221844,
+            "E": 0.5255953224966553,
+            "Iq": 3.2800919229711,
+            "qx": 0.684669289771408,
+            "Theta": -0.07680851505297398,
+            "C1": 0.019933877008554868,
+            "TRMI_ratio": 0.1371898634230431,
+            "EOH_ratio": 0.35836176372595385,
+            "tangent_min_eig_W_SS": 0.022207314679700076,
+            "strict_local_second_order": true,
+            "not_global_because_pstar_feasible_with_lower_m": true
+          }
+        },
+        "target_ratios": {
+          "beta": 0.125,
+          "beta_alt": 0.14285714285714285,
+          "c": 0.45
+        }
+      }
+    },
+    {
+      "id": "sharp.n1_exact_extrema",
+      "pass": true,
+      "detail": {
+        "minima": {
+          "TRMI_window_[u1,3/5]": {
+            "min_ratio": 0.3093795630610763,
+            "at_s": 0.5549581452281875,
+            "interval": [
+              0.5549581320873712,
+              0.6
+            ]
+          },
+          "EOH_window_[u1,3/5]": {
+            "min_ratio": 0.6786695157027832,
+            "at_s": 0.5549581452281875,
+            "interval": [
+              0.5549581320873712,
+              0.6
+            ]
+          },
+          "TRMI_[14/25,3/5]": {
+            "min_ratio": 0.30973589696666565,
+            "at_s": 0.5600000106736848,
+            "interval": [
+              0.56,
+              0.6
+            ]
+          },
+          "EOH_[14/25,3/5]": {
+            "min_ratio": 0.6800358612482943,
+            "at_s": 0.5600000106736848,
+            "interval": [
+              0.56,
+              0.6
+            ]
+          },
+          "TRMI_extended_[u1,1)": {
+            "min_ratio": 0.16646866028096977,
+            "at_s": 0.6180339929413541,
+            "interval": [
+              0.5549581320873712,
+              0.999999999
+            ]
+          },
+          "EOH_extended_[u1,1)": {
+            "min_ratio": 0.48121182625636916,
+            "at_s": 0.6180339929413541,
+            "interval": [
+              0.5549581320873712,
+              0.999999999
+            ]
+          }
+        },
+        "values_at_s": {
+          "0.554958132": {
+            "TRMI_ratio": 0.3093795620665625,
+            "EOH_ratio": 0.678669512083749,
+            "Delta": 0.3283758972152282,
+            "Lambda": 0.23411318061389408,
+            "Iq": 1.061401390000606
+          },
+          "0.560000000": {
+            "TRMI_ratio": 0.30973589626581693,
+            "EOH_ratio": 0.6800358584028353,
+            "Delta": 0.3288120266305665,
+            "Lambda": 0.2337931381191325,
+            "Iq": 1.0615883744658978
+          },
+          "0.580000000": {
+            "TRMI_ratio": 0.3106482165553193,
+            "EOH_ratio": 0.6850132984295637,
+            "Delta": 0.33006416167277863,
+            "Lambda": 0.23216606314958513,
+            "Iq": 1.0625013892973751
+          },
+          "0.600000000": {
+            "TRMI_ratio": 0.31074719907532067,
+            "EOH_ratio": 0.6892665864070475,
+            "Delta": 0.33053080406603286,
+            "Lambda": 0.2299584797189396,
+            "Iq": 1.0636646285134075
+          },
+          "0.618033989": {
+            "TRMI_ratio": 0.16646865962392937,
+            "EOH_ratio": 0.4812118250596031,
+            "Delta": 0.1838065613844,
+            "Lambda": 0.14589803375031546,
+            "Iq": 1.1041511465259515
+          },
+          "0.625000000": {
+            "TRMI_ratio": 0.16755399467821602,
+            "EOH_ratio": 0.48319034280845813,
+            "Delta": 0.184955358393029,
+            "Lambda": 0.1465201465201465,
+            "Iq": 1.103855260199746
+          },
+          "0.700000000": {
+            "TRMI_ratio": 0.17843952660305026,
+            "EOH_ratio": 0.5032501662621283,
+            "Delta": 0.19652898187487766,
+            "Lambda": 0.15250544662309368,
+            "Iq": 1.1013758308834147
+          },
+          "0.800000000": {
+            "TRMI_ratio": 0.190916136918765,
+            "EOH_ratio": 0.5269045785571957,
+            "Delta": 0.20992380889361395,
+            "Lambda": 0.15873015873015872,
+            "Iq": 1.0995603215192686
+          },
+          "0.900000000": {
+            "TRMI_ratio": 0.20142886071886318,
+            "EOH_ratio": 0.5476369232623113,
+            "Delta": 0.22132892626634293,
+            "Lambda": 0.1633393829401089,
+            "Iq": 1.0987945097661775
+          },
+          "0.990000000": {
+            "TRMI_ratio": 0.20948706597561834,
+            "EOH_ratio": 0.5642177780251603,
+            "Delta": 0.2301453641258866,
+            "Lambda": 0.16638375825616378,
+            "Iq": 1.0986137165750969
+          }
+        },
+        "note": "n=1 Branch A/B exact global formula; extrema computed by float optimization over exact branch formulas (LAB/NUM). At s=1 uniform max-code gives Delta=0,Lambda=0,Iq=ln3."
+      }
+    },
+    {
+      "id": "sharp.n2_product_at_u1",
+      "pass": true,
+      "detail": {
+        "description": "p1(u1) tensor p1(u1) on C7^2; m_2(u1)=vartheta^{-2} proved, so this is an exact-global n=2 point at u1; ratios equal n=1 ratios (tensor additive)",
+        "data": {
+          "m": 0.0908519722822266,
+          "m_vs_vartheta_inv2": 1.3877787807814457e-17,
+          "TRMI_ratio": 0.3093795620665627,
+          "EOH_ratio": 0.6786695120837503,
+          "Delta": 0.32837589721522864,
+          "Lambda": 0.23411318061389394,
+          "Iq": 2.1228027800012135
+        }
+      }
+    },
+    {
+      "id": "sharp.n2_window_minima",
+      "pass": true,
+      "detail": {
+        "TRMI_min": {
+          "ratio": 0.16360081431188342,
+          "at": "3/5"
+        },
+        "EOH_min": {
+          "ratio": 0.46887128768345226,
+          "at": "3/5"
+        },
+        "rows": {
+          "14/25": {
+            "TRMI_ratio": 0.19764613001212245,
+            "EOH_ratio": 0.5036330241370701
+          },
+          "57/100": {
+            "TRMI_ratio": 0.18488531537281097,
+            "EOH_ratio": 0.49163228752402666
+          },
+          "23/40": {
+            "TRMI_ratio": 0.1821307127859266,
+            "EOH_ratio": 0.48916345243140247
+          },
+          "29/50": {
+            "TRMI_ratio": 0.17910182471852298,
+            "EOH_ratio": 0.48628049744353974
+          },
+          "3/5": {
+            "TRMI_ratio": 0.16360081431188342,
+            "EOH_ratio": 0.46887128768345226
+          }
+        }
+      }
+    },
+    {
+      "id": "sharp.constants_table",
+      "pass": true,
+      "detail": {
+        "n1_exact_global": {
+          "TRMI_min_[u1,3/5]": {
+            "min_ratio": 0.3093795630610763,
+            "at_s": 0.5549581452281875,
+            "interval": [
+              0.5549581320873712,
+              0.6
+            ]
+          },
+          "EOH_min_[u1,3/5]": {
+            "min_ratio": 0.6786695157027832,
+            "at_s": 0.5549581452281875,
+            "interval": [
+              0.5549581320873712,
+              0.6
+            ]
+          },
+          "TRMI_min_[14/25,3/5]": {
+            "min_ratio": 0.30973589696666565,
+            "at_s": 0.5600000106736848,
+            "interval": [
+              0.56,
+              0.6
+            ]
+          },
+          "EOH_min_[14/25,3/5]": {
+            "min_ratio": 0.6800358612482943,
+            "at_s": 0.5600000106736848,
+            "interval": [
+              0.56,
+              0.6
+            ]
+          },
+          "TRMI_min_extended_[u1,1)": {
+            "min_ratio": 0.16646866028096977,
+            "at_s": 0.6180339929413541,
+            "interval": [
+              0.5549581320873712,
+              0.999999999
+            ]
+          },
+          "EOH_min_extended_[u1,1)": {
+            "min_ratio": 0.48121182625636916,
+            "at_s": 0.6180339929413541,
+            "interval": [
+              0.5549581320873712,
+              0.999999999
+            ]
+          }
+        },
+        "n2_exact_global_at_u1_product": {
+          "m": 0.0908519722822266,
+          "m_vs_vartheta_inv2": 1.3877787807814457e-17,
+          "TRMI_ratio": 0.3093795620665627,
+          "EOH_ratio": 0.6786695120837503,
+          "Delta": 0.32837589721522864,
+          "Lambda": 0.23411318061389394,
+          "Iq": 2.1228027800012135
+        },
+        "n2_KKT_candidates_window_[14/25,3/5]": {
+          "TRMI_min": 0.16360081431188342,
+          "at": "3/5",
+          "EOH_min": 0.46887128768345226,
+          "status": "strict local KKT + prior K1 bracket; global equality OPEN"
+        },
+        "n3_pstar_s3_5": {
+          "TRMI_ratio": 0.14528832953365883,
+          "EOH_ratio": 0.4521594769391602,
+          "status": "exact strict local KKT; global optimality OPEN"
+        },
+        "empirical_sharp_constants": {
+          "beta_emp_TRMI_min_over_recorded_candidates": 0.14528832953365883,
+          "c_emp_EOH_min_over_recorded_candidates": 0.4521594769391602,
+          "attained_at": "n=3 p*, s=3/5",
+          "beta_stated": 0.125,
+          "c_stated": 0.45,
+          "TRMI_margin_ratio_minus_1_8": 0.020288329533658833,
+          "EOH_margin_ratio_minus_0_45": 0.0021594769391601876,
+          "largest_claimed_improvements_if_pstar_global": {
+            "beta_up_to": 0.14528832953365883,
+            "c_up_to": 0.4521594769391602,
+            "note": "if p* is proved global, TRMI(beta) fails for any beta>beta_emp and EOH(c,1/2) fails for any c>c_emp at p*; these are NOT proved failures of the statements over actual global minimizers because p* global optimality is open."
+          },
+          "certified_global_only_n1": {
+            "TRMI_min_[u1,1)": 0.16646866028096977,
+            "EOH_min_[u1,1)": 0.48121182625636916,
+            "conclusion": "No exact-global n=1 point violates beta=1/8 or c=9/20; n=1 alone allows beta up to ~0.16647 (extended) / .30938 (window) and c up to .48121 / .67867. OUTSIDE the stated windows, the Stage-30 certified-GLOBAL n=2 crystal points s=.70,...,.95 violate BOTH: TRMI ratios ~0.0607-0.0616<1/8, EOH ratios ~0.3019-0.3095<9/20 (see n2.crystal_global_enlargement_counterexample)."
+          }
+        }
+      }
+    },
+    {
+      "id": "scan.n2_fine_grid",
+      "pass": true,
+      "detail": {
+        "grid": "2000 float points on [u1,0.999]; each known support solved by float linear algebra, validity checked (weights>0, off-support slack>=0), best = lowest m",
+        "support_validity_intervals_float": {
+          "S21": [
+            [
+              0.5549581320873712,
+              0.5635251880446893
+            ]
+          ],
+          "S20": [
+            [
+              0.5636364485116675,
+              0.6179315563970081
+            ]
+          ],
+          "S16": [
+            [
+              0.6180428168639863,
+              0.7070511904465121
+            ]
+          ],
+          "S13": [
+            [
+              0.6180428168639863,
+              0.9998887395330218
+            ]
+          ],
+          "S10": [
+            [
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "window_[14/25,3/5]": {
+          "TRMI_min_exact_endpoint_table": 0.16360081431188342,
+          "EOH_min_exact_endpoint_table": 0.46887128768345226,
+          "TRMI_min_over_scanned_grid": 0.16376186616644106,
+          "EOH_min_over_scanned_grid": 0.46907588349241053,
+          "count": 180,
+          "note": "exact endpoint s=3/5 from n2.exact_rational_KKT_points gives the true minimum; the linspace grid may not include s=3/5 exactly"
+        },
+        "beyond_3/5_violations": {
+          "first_s_best_candidate_TRMI_below_1/8": 0.659582304066785,
+          "first_s_best_candidate_EOH_below_9/20": 0.6122681880760947,
+          "min_TRMI_ratio_beyond": 0.06021674086417301,
+          "min_EOH_ratio_beyond_positive": 0.29999621971057694,
+          "at_s_0_62_best_branch": [
+            {
+              "s": 0.6191542800747397,
+              "branch": "S16",
+              "m": 0.09408811891741964,
+              "slack": 0.0002358132979759231,
+              "minw": 0.025778801884588025,
+              "TRMI_ratio": 0.14080182685722756,
+              "EOH_ratio": 0.43289794938582304,
+              "Delta": 0.15746332205636238,
+              "Lambda": 0.1323085049752955,
+              "Iq": 2.2366658951950886
+            },
+            {
+              "s": 0.6193764120746961,
+              "branch": "S16",
+              "m": 0.09409704735958895,
+              "slack": 0.000282625366248776,
+              "minw": 0.025736145741282662,
+              "TRMI_ratio": 0.14075476586747504,
+              "EOH_ratio": 0.4328996590448119,
+              "Delta": 0.15741611317292659,
+              "Lambda": 0.13222813794161237,
+              "Iq": 2.2367429223837254
+            }
+          ],
+          "at_s_0_70_best_branch": [
+            {
+              "s": 0.699121800059005,
+              "branch": "S13",
+              "m": 0.09628796273360422,
+              "slack": 0.01064776108443656,
+              "minw": 0.03335208384939048,
+              "TRMI_ratio": 0.06146693508621487,
+              "EOH_ratio": 0.30185235338553196,
+              "Delta": 0.0707212967101658,
+              "Lambda": 0.05489228352127556,
+              "Iq": 2.3011167422280145
+            },
+            {
+              "s": 0.6993439320589614,
+              "branch": "S13",
+              "m": 0.09629132089497264,
+              "slack": 0.010676929676932623,
+              "minw": 0.03334452798631155,
+              "TRMI_ratio": 0.061468122518308556,
+              "EOH_ratio": 0.3018643685548712,
+              "Delta": 0.07072271074635372,
+              "Lambda": 0.05489010876413476,
+              "Iq": 2.3011182983598903
+            }
+          ]
+        },
+        "note": "float scan LAB/NUM; n=2 global equality is OPEN; support validity intervals are numerical"
+      }
+    },
+    {
+      "id": "scan.crossing_thresholds",
+      "pass": true,
+      "detail": {
+        "n2_EOH_ratio_equals_9/20": {
+          "s_root_float": 0.6120570475591435,
+          "branch": "S20",
+          "exact_rational_bracket": [
+            "612/1000",
+            "613/1000"
+          ],
+          "bracket_ratios": [
+            0.4501191434551155,
+            0.44796420585589647
+          ]
+        },
+        "n2_TRMI_ratio_equals_1/8": {
+          "s_root_float": 0.6594985657972382,
+          "branch": "S16",
+          "exact_rational_bracket": [
+            "659/1000",
+            "660/1000"
+          ],
+          "bracket_ratios": [
+            0.12531560569311576,
+            0.12467840058293282
+          ]
+        },
+        "n2_best_branch_m_switch_S16_to_S13": 0.6671119068656434,
+        "n1_crossings": "none on [u1,1): TRMI n=1 ratio min .16647 >1/8; EOH positive-Lambda ratio min .48121 >9/20; at s=1 TRMI fails exactly (Delta=0,Iq=ln3) and EOH is 0>=0 with Lambda=0 (non-crystallinity fails)",
+        "window_conclusions": {
+          "TRMI": "stated upper 3/5 can be enlarged on n<=2 data only to s<~0.659499 (n=2 S16 exact bracket); n=1 alone passes on [u1,1); lower endpoint u1 cannot be lowered for the R30-1 integral; empirically lowering the upper would lose interval for no necessity",
+          "EOH": "stated interval [14/25,3/5] can be lowered empirically to u1 on n=1 and on the exact-global n=2 product at u1 (ratio .67867), and raised only to s<~0.612057 on n=2 S20 candidate (exact bracket); n=1 positive-Lambda passes on [u1,1) (min .48121) but at s=1 Lambda=0 degeneracy remains",
+          "sharp_constants": "beta>1/8 could empirically be raised up to ~0.145288 (p* candidate, global OPEN); c>9/20 only up to ~0.452159 (p* candidate, global OPEN). No exact-global counterexample to beta>1/8 or c>9/20 was found."
+        }
+      }
+    }
+  ],
+  "sharp_constants": {
+    "n1_exact_global": {
+      "TRMI_min_[u1,3/5]": {
+        "min_ratio": 0.3093795630610763,
+        "at_s": 0.5549581452281875,
+        "interval": [
+          0.5549581320873712,
+          0.6
+        ]
+      },
+      "EOH_min_[u1,3/5]": {
+        "min_ratio": 0.6786695157027832,
+        "at_s": 0.5549581452281875,
+        "interval": [
+          0.5549581320873712,
+          0.6
+        ]
+      },
+      "TRMI_min_[14/25,3/5]": {
+        "min_ratio": 0.30973589696666565,
+        "at_s": 0.5600000106736848,
+        "interval": [
+          0.56,
+          0.6
+        ]
+      },
+      "EOH_min_[14/25,3/5]": {
+        "min_ratio": 0.6800358612482943,
+        "at_s": 0.5600000106736848,
+        "interval": [
+          0.56,
+          0.6
+        ]
+      },
+      "TRMI_min_extended_[u1,1)": {
+        "min_ratio": 0.16646866028096977,
+        "at_s": 0.6180339929413541,
+        "interval": [
+          0.5549581320873712,
+          0.999999999
+        ]
+      },
+      "EOH_min_extended_[u1,1)": {
+        "min_ratio": 0.48121182625636916,
+        "at_s": 0.6180339929413541,
+        "interval": [
+          0.5549581320873712,
+          0.999999999
+        ]
+      }
+    },
+    "n2_exact_global_at_u1_product": {
+      "m": 0.0908519722822266,
+      "m_vs_vartheta_inv2": 1.3877787807814457e-17,
+      "TRMI_ratio": 0.3093795620665627,
+      "EOH_ratio": 0.6786695120837503,
+      "Delta": 0.32837589721522864,
+      "Lambda": 0.23411318061389394,
+      "Iq": 2.1228027800012135
+    },
+    "n2_KKT_candidates_window_[14/25,3/5]": {
+      "TRMI_min": 0.16360081431188342,
+      "at": "3/5",
+      "EOH_min": 0.46887128768345226,
+      "status": "strict local KKT + prior K1 bracket; global equality OPEN"
+    },
+    "n3_pstar_s3_5": {
+      "TRMI_ratio": 0.14528832953365883,
+      "EOH_ratio": 0.4521594769391602,
+      "status": "exact strict local KKT; global optimality OPEN"
+    },
+    "empirical_sharp_constants": {
+      "beta_emp_TRMI_min_over_recorded_candidates": 0.14528832953365883,
+      "c_emp_EOH_min_over_recorded_candidates": 0.4521594769391602,
+      "attained_at": "n=3 p*, s=3/5",
+      "beta_stated": 0.125,
+      "c_stated": 0.45,
+      "TRMI_margin_ratio_minus_1_8": 0.020288329533658833,
+      "EOH_margin_ratio_minus_0_45": 0.0021594769391601876,
+      "largest_claimed_improvements_if_pstar_global": {
+        "beta_up_to": 0.14528832953365883,
+        "c_up_to": 0.4521594769391602,
+        "note": "if p* is proved global, TRMI(beta) fails for any beta>beta_emp and EOH(c,1/2) fails for any c>c_emp at p*; these are NOT proved failures of the statements over actual global minimizers because p* global optimality is open."
+      },
+      "certified_global_only_n1": {
+        "TRMI_min_[u1,1)": 0.16646866028096977,
+        "EOH_min_[u1,1)": 0.48121182625636916,
+        "conclusion": "No exact-global n=1 point violates beta=1/8 or c=9/20; n=1 alone allows beta up to ~0.16647 (extended) / .30938 (window) and c up to .48121 / .67867. OUTSIDE the stated windows, the Stage-30 certified-GLOBAL n=2 crystal points s=.70,...,.95 violate BOTH: TRMI ratios ~0.0607-0.0616<1/8, EOH ratios ~0.3019-0.3095<9/20 (see n2.crystal_global_enlargement_counterexample)."
+      }
+    }
+  },
+  "crossing_thresholds": {
+    "n2_eoh_root_float": 0.6120570475591435,
+    "n2_trmi_root_float": 0.6594985657972382,
+    "n2_m_switch_S16_S13_root_float": 0.6671119068656434,
+    "n2_validity_intervals_float": {
+      "S21": [
+        [
+          0.5549581320873712,
+          0.5635251880446893
+        ]
+      ],
+      "S20": [
+        [
+          0.5636364485116675,
+          0.6179315563970081
+        ]
+      ],
+      "S16": [
+        [
+          0.6180428168639863,
+          0.7070511904465121
+        ]
+      ],
+      "S13": [
+        [
+          0.6180428168639863,
+          0.9998887395330218
+        ]
+      ],
+      "S10": [
+        [
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    "n1_minima": {
+      "TRMI_window_[u1,3/5]": {
+        "min_ratio": 0.3093795630610763,
+        "at_s": 0.5549581452281875,
+        "interval": [
+          0.5549581320873712,
+          0.6
+        ]
+      },
+      "EOH_window_[u1,3/5]": {
+        "min_ratio": 0.6786695157027832,
+        "at_s": 0.5549581452281875,
+        "interval": [
+          0.5549581320873712,
+          0.6
+        ]
+      },
+      "TRMI_[14/25,3/5]": {
+        "min_ratio": 0.30973589696666565,
+        "at_s": 0.5600000106736848,
+        "interval": [
+          0.56,
+          0.6
+        ]
+      },
+      "EOH_[14/25,3/5]": {
+        "min_ratio": 0.6800358612482943,
+        "at_s": 0.5600000106736848,
+        "interval": [
+          0.56,
+          0.6
+        ]
+      },
+      "TRMI_extended_[u1,1)": {
+        "min_ratio": 0.16646866028096977,
+        "at_s": 0.6180339929413541,
+        "interval": [
+          0.5549581320873712,
+          0.999999999
+        ]
+      },
+      "EOH_extended_[u1,1)": {
+        "min_ratio": 0.48121182625636916,
+        "at_s": 0.6180339929413541,
+        "interval": [
+          0.5549581320873712,
+          0.999999999
+        ]
+      }
+    }
+  },
+  "positive_steps": [
+    "Exact n=1 phase diagram reproduced from scratch by exhaustive 127-support exact rational KKT enumeration at 9 key rational s: Branch A (support {0,1,2,3,5}) wins for s<s_A=(sqrt5-1)/2, Branch B (support {0,1,3,5}) wins for s>s_A, algebraic numerator (1-s)(s^2+s-1) fixes sign; s=3/5 gives m=31/101 and weights (25,10,10,25,0,31,0)/101.",
+    "Exact n=1 fine rational grid k/1000, k=555..600 (46 points): every point global-minimizes on Branch A; min TRMI ratio and min EOH ratio over that grid are strictly above 1/8 and 9/20 (see n1.fine_grid_exact).",
+    "Rigorous Fraction interval certificate on Branch A over [277479/500000,3/5] (150 cells): TRMI(1/8) G lower bound >0, TRMI(1/7) G lower bound >0, certified TRMI ratio and EOH ratio lower bounds > stated constants.",
+    "All n=2 recorded exact rational KKT values reproduced by independent exact linear solve from supports: m matches all 11 recorded rationals; at s=3/5 features reproduce phase-0 H/Delta/Lambda/E/Iq/qx/Theta/C1 to <1e-9; strict local tangent eigenvalues positive.",
+    "n=3 p* support 87: exact m=2218112/77998197, exact on-support residual 0, exact min off-support slack 1833619/1949954925>0; features reproduce phase-0 stats; TRMI ratio 0.1452883295, EOH ratio 0.4521594769.",
+    "S62/S65 distinction verified: both strict local KKT with m=.0287362/.0287655 > m*=.02843799 (so unconditionally non-global since p* feasible), S62 C1=-.00204904<0, S65 C1=+.01993388>0 and Theta=-.07680852<0; EOH(9/20) FAILS at both (.3405417/.3583618) while TRMI(1/8) HOLDS at both (.1272978/.1371899); TRMI(1/7) fails at both.",
+    "Empirical sharp constants with labels: n=1 exact global gives TRMI min .3093796 (at u1) and EOH min .6800359 on [14/25,3/5] (at .56), extended minima .1664687/.4812118 at s_A; n=2 KKT candidates min .1636008/.4688713 at s=3/5; n=3 p* candidate min .1452883/.4521595. Overall recorded-candidate min = p* (.1452883/.4521595), global status OPEN; if p* global then beta>0.145288 and c>0.452159 fail there.",
+    "Exact rational crossing brackets for n=2: EOH(9/20) crosses on S20 between 612/1000 (ratio .450119) and 613/1000 (.447964); TRMI(1/8) crosses on S16 between 659/1000 (.125316) and 660/1000 (.124678); crossing roots ~.61205705 and ~.65949857.",
+    "Certified-GLOBAL interval counterexample independently verified: at the Stage-30 certified-global n=2 9K1+K4 crystal phase s=.70,.75,.80,.85,.90,.95, exact rational KKT on support 13 gives m=1/(9+4/(1+s)^2), positive weights (p=m on 9 isolates, p=m/(1+s)^2 on K4), positive slack, positive tangent eigenvalues, matching Stage-30 exact_inv_m2/Lambda2 receipts; TRMI ratios .0607-.0616<<1/8 and EOH ratios .3019-.3095<<.45. Hence both statements fail at certified-global points for any interval enlargement containing s>=.70."
+  ],
+  "negative_steps": [
+    "No all-n proof of TRMI(1/8) or EOH(9/20,1/2) obtained; global optimality of n=2 points and n=3 p* remains OPEN. The empirical sharp constants are candidate minima only, not theorems.",
+    "EOH(9/20,1/2) is REFUTED as a KKT/local-stationarity inequality: exact strict local KKT S62/S65 give ratios .3405417/.3583618 <.45 (also any beta<ratio fail; c>0.3405417 fails at S62); a proof must use global minimality. TRMI(1/8) survives both but only narrowly; TRMI(1/7) is refuted at S62/S65 (ratios <.142857), so beta=1/7 is not a local-KKT universal improvement.",
+    "n=2 KKT candidates outside the stated windows violate both: on S20 the EOH ratio drops below .45 at s~.612057; on S16 TRMI ratio drops below 1/8 at s~.659499; the best-m branch switches to S13 around s~.667 where ratios are ~.061/.30, far below constants; at s=1 code gives Delta=Lambda=0, TRMI fails (I_q=ln10), EOH degenerate 0>=0 with non-crystallinity failing.",
+    "n=1 at s=1: uniform maximum-independent-triple global minimizers have Delta=0, I_q=ln3, so TRMI(beta) fails for every beta>0; EOH holds only as 0>=0 with Lambda=0 (non-crystallinity fails). Thus no window can include s=1.",
+    "No global counterexample to TRMI(1/8) or EOH(9/20,1/2) on the stated windows was found: n=1 exact global passes; n=2 KKT candidates pass on [14/25,3/5]; p* passes; but finite absence is not a proof.",
+    "OUTSIDE the stated windows BOTH candidate inequalities are REFUTED at CERTIFIED-GLOBAL n=2 points: the Stage-30-certified global 9K1+K4 crystal phase at s=.70,.75,.80,.85,.90,.95 has TRMI ratios .0607-.0616<1/8 and EOH ratios .3019-.3095<9/20 (exact rational KKT independently verified and matched to Stage-30 receipts). Thus the stated windows are essential; no enlargement containing s>=.70 is possible.",
+    "The conditional Theta improvements (TRMI<=3.314007, EOH<=3.316580) remain conditional on the unproved all-n lemmas; no Theta(C7) bound is claimed."
+  ],
+  "remaining_gaps": [
+    "M-TRMI*: all-n global-minimizer inequality Delta_n >= (1/8) I_q/n on s in [u1,3/5] (or prove a smaller-gap version).",
+    "M-EOH*: all-n global-minimizer inequality Lambda_n>0 and Delta_n >= (9/20) sqrt(Lambda_n) on s in [14/25,3/5] (non-crystallinity included).",
+    "Global optimality of n=2 rational KKT candidates (S30 bracket only) and of n=3 saved p* (strict local only; DNN/level-2 gaps). No exact-global counterexample at n>=2 found.",
+    "Thresholds .61205705 (EOH n=2) and .65949857 (TRMI n=2) are numerical roots on explicit branches with exact rational brackets; no all-n interval theorem."
+  ]
+}

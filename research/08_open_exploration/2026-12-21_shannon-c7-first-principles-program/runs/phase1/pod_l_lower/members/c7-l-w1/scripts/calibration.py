@@ -1,0 +1,20 @@
+import math, numpy as np
+from vbp_core import *
+theta=7*math.cos(math.pi/7)/(1+math.cos(math.pi/7))
+V1,A1=conflict_matrix(1); e1=edge_list_from_conflict(A1)
+val1,_,_=theta_w(np.ones(7),e1,tol=1e-8)
+V2,A2=conflict_matrix(2); e2=edge_list_from_conflict(A2)
+val2,_,_=theta_w(np.ones(49),e2,tol=1e-8)
+val3,_,_=theta_w([10,10,10],[(0,1),(0,2),(1,2)],tol=1e-8)
+val4,_,_=theta_w([3,4,5],[],tol=1e-8)
+val5,_,_=theta_w([10],[],tol=1e-8)
+print("theta =",repr(theta)," theta^2 =",repr(theta*theta))
+print("theta_w(C7,1)^2     =",repr(val1),"err(C7)=",val1-theta)
+print("theta_w(C7^2,1)     =",repr(val2),"err(theta^2)=",val2-theta*theta)
+print("theta_w(K3,[10,10,10]) =",val3," (expect 10)")
+print("theta_w(edgeless,[3,4,5]) =",val4," (expect 12)")
+print("theta_w(single,[10]) =",val5," (expect 10)")
+# calibration of alpha/known lower bounds
+print("sqrt(alpha_2=10) =",math.sqrt(10))
+print("108^(1/4) =",108**0.25," 108^0.25=exp=",math.exp(math.log(108)/4))
+print("1120^(1/6) =",math.exp(math.log(1120)/6))

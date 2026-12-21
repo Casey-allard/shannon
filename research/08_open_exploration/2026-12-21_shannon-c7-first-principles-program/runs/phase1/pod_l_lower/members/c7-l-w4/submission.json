@@ -1,0 +1,81 @@
+{
+  "name": "c7-l-w4",
+  "role": "direct worker, Pod L phase 1 — exact calibration/certification engine",
+  "direction": "Exact block-system verifier/canonicalization (m=1,2,3), exact R_m lower bounds by highspy MILP, canonical m=2 maximal-code catalog and disjoint families, weighted-theta SDP screens with rational dual certificates, exhaustive m=1 weighted-theta table, independent verification of sibling phase-1 outputs.",
+  "status": "phase1 calibration/certification complete; no theta-tight capacity system found; all exact/verification artifacts written under members/c7-l-w4/",
+  "claims": [
+    {
+      "id": "P1-W4-1",
+      "statement": "Exact block-system engine implemented and self-tested: per-point independence test, disjointness, separation A perp B iff A∩N(B)=empty, looped conflict graph H_A, weight rule, canonicalization under Aut(C7^m) (orders 14,392,16464 for m=1,2,3). All exact fields integer/Fraction.",
+      "status": "exact computer-assisted",
+      "evidence": ["scripts/bs_engine.py", "scripts/01_engine_selftest_examples.py", "outputs/engine_examples.json"]
+    },
+    {
+      "id": "P1-W4-2",
+      "statement": "Exact R_m lower weights at N=1,2,3 via highspy MILP (incumbents independently re-verified exact): C7 singletons 3,10,31(time-limited; exact 33-witness separately verified 33); C5 2,5,10; edgeless triple 3,9,27; weighted m1 split 3,9,27; m2 10-code 10,100,1000; C0+point 10,100,1000; C0 split5+5+point 10,100,1000; m3 33-code splits/two-copy 33,1089,35937. All non-time-limited MILPs reported kOptimal gap0.",
+      "status": "MILP numerical optimality, exact incumbent weights; one time-limited case explicitly labelled",
+      "evidence": ["outputs/engine_examples.json", "outputs/engine_examples.txt", "scripts/01_engine_selftest_examples.py"]
+    },
+    {
+      "id": "P1-W4-3",
+      "statement": "TH weighted-theta SDP and lead's spectral weighted-theta SDP are numerically equivalent on all 72 m=1 types (max |diff|=1.002e-7) and all m=2 merge systems (<=2.1e-7). Exact rational dual certificates (Fraction LDL^T PSD true) produced for all small engine/catalog systems (s<=12).",
+      "status": "SDP numerical with exact rational dual upper bounds for small graphs",
+      "evidence": ["outputs/weighted_theta_compression.json", "outputs/engine_examples.json", "outputs/m2_catalog.json"]
+    },
+    {
+      "id": "P1-W4-4",
+      "statement": "Exhaustive m=1 enumeration: 1317 families of disjoint nonempty independent subsets of C7, 72 graph-isomorphism types of (G_A,w); max theta_w=theta uniquely at the 7-singleton system; second largest 3.236068037 (weights [1,1,1,1,1,2], agrees with 1+sqrt5=3.236067978 to 6e-8); all others <=3.2361.",
+      "status": "exact enumeration + numerical SDP values matching w3",
+      "evidence": ["outputs/weighted_theta_compression.json", "outputs/weighted_theta_compression.txt", "scripts/03_weighted_theta_compression.py"]
+    },
+    {
+      "id": "P1-W4-5",
+      "statement": "m=2 maximal-code catalog: 83181 maximal codes, size histogram {7:28,8:9016,9:73157,10:980}; 980 max 10-codes form 3 Aut(C7^2)-orbits sizes 392,392,196. Disjoint families of max codes: totals 2:85946, 3:974316, 4:1537718; Burnside orbit counts 2:244, 3:2498, 4:3993; maximal family size 4. Every disjoint maximal-code family has H_A complete looped, R_2=sqrt(10) exactly, theta_w=10; rational dual certificates PSD exactly for sizes 1-4.",
+      "status": "exact counts and exact reduction; SDP+rartional dual checks",
+      "evidence": ["outputs/m2_catalog.json", "outputs/m2_catalog.txt", "scripts/02_m2_catalog.py"]
+    },
+    {
+      "id": "P1-W4-6",
+      "statement": "Small singleton alphabets from three 10-code orbits (C, C+1 point, C+2 points; s=10,11,12): all valid, MILP N=1,2,3 kOptimal exact weights 10,100,1000, theta_w≈10, rational dual PSD. Dense nested alphabets sizes 15,20,25,30,35,40,45,49 have theta_w≈9.99999994,9.99999990,10.03713388,10.04142323,10.68803301,10.90765621,10.97384479,11.00691584; exact theta^2>11.00646976, so all proper ones shown are numerically screened below theta^2; full 49 reaches theta^2. Numerical SDP only for dense family.",
+      "status": "small exact MILP + numerical SDP; dense numerical screen only",
+      "evidence": ["outputs/m2_catalog.json", "outputs/m2_catalog.txt"]
+    },
+    {
+      "id": "P1-W4-7",
+      "statement": "Weighted-theta compression checks with Z=W X W^T: baseline 49 singletons theta_w=11.00691584; separated pair merges diff2,3,4 give 11.00691573,11.00691574,11.00691574; merges of 10-codes C0,C1,C2 give 10.88361983,10.86976286,10.86133961; line 7-code merge gives 11.00505821. Z trace=1, ambient conflict-edge entries <=2e-11, sumZ=spectral value; excess over exact theta^2 <=2.3e-7 (solver tolerance). Lead's 10.88362 and 11.00506 confirmed; 10-code value depends on orbit.",
+      "status": "numerical SDP with structural Z checks; no discrepancy beyond tolerance",
+      "evidence": ["outputs/weighted_theta_compression.json", "outputs/weighted_theta_compression.txt"]
+    },
+    {
+      "id": "P1-W4-8",
+      "statement": "Cross-worker phase-1 verification: w1 all 10 small_systems valid and theta diff <=1.8e-7, max theta_w 9.0; all 66 random_search valid, theta diff <=6.1e-7, max theta_w 9.10186, max root 3.016928<theta. w2 m4_L6_n10 and m5_L7_n12 verified zero bad {-1,0,1}^L vectors exactly; m5_L8_n13 rejected/residual. w3 1317/72/max/second reproduced; named weighted examples consistent. w5 all 8 m3 coset tight candidates independently reconstructed as valid 49-coset block systems weights7, theta_w=36.51728344 vs reported 36.51728327≈theta^3 (diff1.7e-7); exact N=1 MILP weight28, root3.036589<theta (weighted-theta tight but not capacity-tight; N=2,3 not run).",
+      "status": "independent exact/numerical recheck; one w5 candidate family characterized",
+      "evidence": ["outputs/cross_worker_phase1.json", "outputs/cross_worker_phase1.txt", "scripts/04_cross_worker_verification.py"]
+    }
+  ],
+  "evidence": [
+    "README.md",
+    "scripts/bs_engine.py",
+    "scripts/01_engine_selftest_examples.py",
+    "scripts/02_m2_catalog.py",
+    "scripts/03_weighted_theta_compression.py",
+    "scripts/04_cross_worker_verification.py",
+    "outputs/engine_examples.json",
+    "outputs/m2_catalog.json",
+    "outputs/weighted_theta_compression.json",
+    "outputs/cross_worker_phase1.json",
+    "outputs/SHA256SUMS.txt"
+  ],
+  "blockers": [
+    "CLARABEL SDP values are numerical (~1e-7 tolerance); exact rational dual certificates only for small s<=12 graphs. Large dense alphabets and w5 coset theta values are numerical only.",
+    "No theta-tight capacity block system found; w5 m3 coset candidates are weighted-theta tight (theta_w≈theta^3) but exact N=1 MWIS weight is 28 (root 3.036589<theta); their R_3 at N=2,3 was not computed (MWIS too large for the present run).",
+    "m1 C7 N=3 MILP time-limited with incumbent 31; exact value 33 is from the separately exact-verified external 33-word witness, not certified optimal by this MILP run.",
+    "All finite lower weights are bounded-N values (N=1,2,3), not capacity claims; R_m is a supremum over all N."
+  ],
+  "next_steps": [
+    "Lead: use P1-W4-1..8 in the phase-1 calibration/ledger; the engine and outputs are authoritative for small block systems and the m=2 catalog.",
+    "If desired, run exact rational dual certificates for larger small graphs (s up to ~20) with a higher-precision SDP/solver; current exact checks cover s<=12.",
+    "Investigate whether any m=2/m=3 block system with theta_w=theta^m can have R_m closer to theta (w5 coset candidates currently N=1 weight28; N=2,3 MWIS needed).",
+    "No further action needed from this worker unless a new candidate block system or a corrected/wider catalog is supplied."
+  ]
+}

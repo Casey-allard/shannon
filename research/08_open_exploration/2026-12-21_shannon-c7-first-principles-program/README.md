@@ -27,6 +27,19 @@ Dated entries, newest last. Record negative results too.
 
 - **2026-12-21 12:34 EST** — Program created. `DIAGNOSIS.md` and `PLAN.md`
   written from the full prior record; six-pod first tranche chartered.
+- **2026-12-21 (Phase 0)** — Six pods × six agents. No solution; corridor
+  unchanged. Corrected a reversed inherited weighted-C5 implication. Map now
+  records only live fragments: sparse sound-tensor Q~, TRMI/EOH entropy,
+  PSD box/G_p, Lasserre-2 closure, VBP theta-tight block systems. Pod V
+  audited 100 entries (0 solution claims). See `PHASE0_SYNTHESIS.md`.
+- **2026-12-21 13:47 EST (Phase 1)** — Proof-development round. Pod T sealed
+  generic/dense sound tensors at H≥4, leaving sparse Q~ escape; Pod E found
+  TRMI survives local KKT where EOH fails; Pod S proved H2 and
+  supermultiplicativity for rho_2 (finite deficits halve, θ-tight numerical
+  evidence); Pod L produced eight 49-vertex theta-tight quotient candidates
+  (if one is theta-tight then Θ(C7)=θ); Pod A computed exact χbar(C7³)=49 and
+  rank-146 PSD-box Gram (root 3.482>θ). Pod V: 80 entries, 0 solution claims.
+  See `PHASE1_SYNTHESIS.md`.
 
 ## Claims
 

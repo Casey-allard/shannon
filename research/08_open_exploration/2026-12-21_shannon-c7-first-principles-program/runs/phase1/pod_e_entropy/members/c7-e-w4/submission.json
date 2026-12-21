@@ -1,0 +1,59 @@
+{
+  "member": "c7-e-w4",
+  "phase": 1,
+  "role": "Pod E worker: EOH global-minimizer entropy/overlap inequality (proof attempts, finite refinement, interval sharpening, n=4 search)",
+  "status": "candidate",
+  "candidate_name": "EOH(9/20,1/2): Delta_n(s;p) >= (9/20) Lambda_n(s;p)^(1/2) for all n>=1, s in [14/25,3/5], all global minimizers p",
+  "definition": "W_s=I+sA(C7); W_s^{tensor n}(x,y)=s^{a(x,y)} if every coordinate equal or C7-adjacent else 0, a(x,y)=#{i:x_i~y_i}; m_n(s)=min_{p in Delta} p^T W_s^{tensor n}p; for a global minimizer p, q(x,y)=p_x p_y W_s^{tensor n}(x,y)/m_n(s); Lambda_n(s;p)=E_q[a]/n; Delta_n(s;p)=(H(p)+ln m_n(s))/n; F_s(x)=h_2(x)+x ln(2s); q_x=||p||^2/m_n(s); eta=1-q_x. EOH(9/20,1/2) is Delta_n(s;p) >= (9/20) Lambda_n(s;p)^(1/2) on [14/25,3/5]; at the crystal branch Lambda=0 it reads 0>=0.",
+  "laws": [
+    "PROVED (phase 0, re-used): Delta_n(s;p) <= F_s(Lambda_n(s;p)); atom cap p_x<=m_n(s); crystal equivalence Lambda_n=0 iff p uniform on a maximum independent set with m_n(s)=1/alpha_n.",
+    "PROVED (phase 1, all n, all KKT minimizers): eta=Pr_q[X!=Y] <= E_q[a]=n Lambda_n <= n eta, hence Lambda_n <= eta; Rényi H(p)>=-ln||p||^2 gives Delta_n >= -ln(q_x)/n >= eta/n >= Lambda_n/n. This linear bound is strictly weaker than EOH near small Lambda.",
+    "PROVED (phase 1, all n,k): tensorization stability: for product laws Delta(p tensor r)=(n Delta(p)+k Delta(r))/(n+k), Lambda(p tensor r)=(n Lambda(p)+k Lambda(r))/(n+k); by concavity of sqrt, EOH(c,1/2) at both factors implies EOH(c,1/2) at the product. Hence any factorization of all global minimizers into verified blocks would close EOH.",
+    "PROVED CONDITIONAL (phase 0, unchanged): EOH(c,alpha) with c>0, 0<alpha<1 and non-crystallinity (Lambda>0) on an interval [s1,s2] implies a uniform Lambda floor x0(s)>0 (smaller root of F_s(x)=c x^alpha), hence Theta(C7)<=theta exp(-int x0(s) ds/s)<theta. Numerical radius for c=0.45,[14/25,3/5]: 3.3165802608 (conditional only).",
+    "REFUTED OUTSIDE STATED WINDOW (exact KKT + Stage-30 certified global): at n=2, s=0.70,0.75,0.80,0.85,0.90,0.95 the global minimizer is the 13-support 9K1+K4 crystal with m=(9+4/(1+s)^2)^{-1}, Delta≈0.0699-0.0709, Lambda≈0.0510-0.0549, ratio Delta/sqrt(Lambda)=0.30190..0.30952 < 0.45. Therefore EOH(0.45,1/2) cannot be extended to any interval containing s>=0.70.",
+    "STRONG NUMERIC EVIDENCE ON SHARPER UPPER ENDPOINT: on exact strict-local n=2 phase branches, ratio is 0.454047 at s=.61, crosses 0.45 at s≈0.612057, is 0.432884 at the phase-2->3 boundary s1*=(sqrt5-1)/2=0.618034, 0.36899 at s=.67, 0.30190 at the certified global crystal s=.70. These s=.61-.67 points are exact strict-local KKT on Stage-30's continuation phase diagram but are not globally certified here; they are not counterexamples to [14/25,3/5].",
+    "EXACT/CERTIFIED-GLOBAL CALIBRATION INSIDE/NEAR WINDOW: n=1 exact global at 12 rational s in (u1,1] passes (min ratio 0.48177; dense grid min 0.481214); n=2 at s=3/5 ratio 0.46887 (exact strict-local KKT + prior K1 bracket); n=3 p* at s=3/5 ratio 0.452159 (exact KKT candidate; global optimality open); n=3 numeric refined candidates at s=.56,.57,.58,.59 give ratios 0.56632,0.51018,0.47645,0.46498 with KKT residual <=2e-15; n=4 best numeric candidate p2 tensor p2 gives 0.50363 at .56 and 0.46887 at .60.",
+    "NEGATIVE PROOF STEPS: Rényi-2 alone gives Delta>=0.116233 at p* vs EOH RHS 0.162109; Rényi-only ratio (-ln q_x/n)/sqrt(Lambda) has minimum 0.177740 (n=2 crystal s=.95), so at best a weaker c<=0.1777 could be attacked via Rényi-2. Cap-defect bound gives only 0.002812 at p*. Local KKT points S62/S65 (ratios 0.340542/0.358362) show KKT/local second-order/spectral positivity cannot prove c=0.45; global minimality is essential."
+  ],
+  "calibration": [
+    {"test": "n=2 crystal phase exact rational KKT at s=7/10,3/4,4/5,17/20,9/10,19/20 on support S13 plus 9 isolates + K4 block", "result": "p>0, exact Wp=m1, positive off-support slack, tangent PD; m matches 1/(9+4/(1+s)^2) and Stage-30 certified values; ratio 0.30190..0.30952 <0.45; Stage-30 global certification at these six points", "artifact": "outputs/n2_crystal_exact.json"},
+    {"test": "n=2 exact rational KKT of FISTA branches at s=.61-.67 (phase 2 support20, phase3 support16, phase4 support14)", "result": "all positive/strict-local tangent PD; ratios .454047(.61), .432903(.62), .43256(.63), .43133(.64), .42889(.65), .42474(.66), .36899(.67); .45 crossing on phase2 at s=0.612057048; phase2->3 at s1*=(sqrt5-1)/2 with ratio .432884", "artifact": "outputs/n2_branches_exact.json"},
+    {"test": "n=3 refined FISTA + float active-set KKT at s=.56,.57,.58,.59,.60", "result": "support sizes 105,99,90,87,87; m=0.027536245,0.027809615,0.028041300,0.028246467,0.028437991; ratios .56632,.51018,.47645,.46498,.452159; KKT residual<=2e-15; positive slack and tangent eigenvalues; numeric, not global", "artifact": "outputs/n3_refine.json"},
+    {"test": "n=4 FISTA 8000/4000 iters from p2xp2, p*x p1, p1x p*, random starts at s=.56,.60", "result": "best p2xp2: m=.0083106922 (.56, ratio .50363), m=.0086968811 (.60, ratio .46887); p*xp1 .0087284922 ratio .52050; random best .0088577351 ratio .46963; no violating candidate, no global certificate", "artifact": "outputs/n4_deeper.json"},
+    {"test": "all-n simple bounds and product candidates", "result": "Delta>= -ln q_x/n >= eta/n >= Lambda/n holds at all exact points; product ratios at s=.6: p1^2 .68927, p1xp2 .55018, p2^2 .46887, p2xp* .45884, p*^2 .452159", "artifact": "outputs/phase1_lemmas.json"},
+    {"test": "q_x and Rényi-only ratio at phase-0 points, crystal points, S62/S65", "result": "p* Rényi lower 0.1162325 vs EOH RHS 0.162109; min Rényi-only ratio 0.177740 (n=2 crystal s=.95); S62/S65 ratios 0.288596/0.301679", "artifact": "outputs/qx_renyi.json"},
+    {"test": "phase-1 exploration FISTA branch map n=2, n=3, n=4", "result": "reproduces phase-2/3/4 branches; n=2 crystal not found by generic FISTA from S20 (found via exact support/search); best n=4 p2xp2", "artifact": "outputs/phase1_explore.json"}
+  ],
+  "blocker": "M-EOH* remains the single missing all-n lemma: for every n>=1, every s in [14/25,3/5] and every global minimizer p, Lambda_n(s;p)>0 and Delta_n(s;p) >= (9/20) Lambda_n(s;p)^(1/2). Proving it (or any c>0, 0<alpha<1 version on an interval) plus non-crystallinity gives the strict Theta gap via F_s and R30-1. No all-n proof found; Rényi-2, cap-defect, local KKT/spectral and conditioning attempts are insufficient as documented. Interval: [14/25,3/5] is not enlargable to s>=0.70 (certified-global n=2 crystal ratio ~0.30); exact strict-local n=2 branches cross 0.45 at s~0.612057 and the phase transition at s1*=(sqrt5-1)/2 has ratio 0.432884. c=0.45 has ~0.48% margin at lab point p* (n=3,s=.6, ratio .452159); if p* is global c<=.452159 on the window. No finite-only Theta claim; conditional bound 3.3165802608 is conditional only.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_phase1_explore.py",
+    "scripts/02_crystal_exact.py",
+    "scripts/03_n2_branches_exact.py",
+    "scripts/04_n3_refine.py",
+    "scripts/05_qx_renyi.py",
+    "scripts/06_n4_deeper.py",
+    "scripts/07_phase1_lemmas.py",
+    "outputs/phase1_explore.json",
+    "outputs/n2_crystal_exact.json",
+    "outputs/n2_branches_exact.json",
+    "outputs/n3_refine.json",
+    "outputs/n4_deeper.json",
+    "outputs/n4_deeper.log",
+    "outputs/qx_renyi.json",
+    "outputs/phase1_lemmas.json"
+  ],
+  "claims": [
+    {"text": "EOH(9/20,1/2) holds at all tested points inside [14/25,3/5]: n=1 exact (min .481214 grid), n=2 s=.6 (.46887), n=3 refined s=.56-.60 (min .452159 at .60), n=4 best p2xp2 (.50363/.46887)", "status": "exact", "evidence": "outputs/n3_refine.json, outputs/n4_deeper.json, outputs/phase1_lemmas.json, phase-0 outputs"},
+    {"text": "EOH(9/20,1/2) FAILS at certified-global n=2 crystal points s=.70,.75,.80,.85,.90,.95 (ratio .30190-.30952)", "status": "exact", "evidence": "outputs/n2_crystal_exact.json + Stage-30 KKT-MILP global certification receipts"},
+    {"text": "Exact strict-local n=2 phase branches cross Delta/sqrt(Lambda)=.45 at s=0.612057048; phase-2->3 transition at s1*=(sqrt5-1)/2 has ratio .432884; s=.62-.67 ratios .4329-.3690", "status": "numeric", "evidence": "outputs/n2_branches_exact.json, outputs/phase1_explore.json; global status is Stage-30 continuation phase diagram (not certified here)"},
+    {"text": "Delta_n >= -ln(q_x)/n >= eta_n/n >= Lambda_n/n for all KKT minimizers", "status": "exact", "evidence": "README §3.1; outputs/phase1_lemmas.json"},
+    {"text": "EOH(c,1/2) is stable under tensor products and the ratio Delta/sqrt(Lambda) of a product is at least the minimum of the factors' ratios", "status": "exact", "evidence": "README §3.1; outputs/phase1_lemmas.json"},
+    {"text": "Rényi-2-only route cannot prove c=9/20 (p* lower 0.116233 vs RHS 0.162109); best possible Rényi-only KKT ratio observed 0.177740", "status": "exact", "evidence": "outputs/qx_renyi.json"},
+    {"text": "n=3 s=.56,s=.57 numeric strict-local KKT candidates with supports 105/99 lower m to .027536245/.027809615 (previous p*-branch records .027542816/.027812279)", "status": "numeric", "evidence": "outputs/n3_refine.json"},
+    {"text": "n=4 best candidate is p2 tensor p2; no non-product lower energy found; no global certificate", "status": "numeric", "evidence": "outputs/n4_deeper.json"},
+    {"text": "M-EOH* on [14/25,3/5] with Lambda>0 remains open", "status": "proof-sketch", "evidence": "README §5; blocker field"},
+    {"text": "Conditional bound Theta<=3.3165802608 from EOH(0.45,1/2)+noncrystallinity", "status": "proof-sketch", "evidence": "README §2/§5; phase-0 eoh_calibration.json; conditional only, not a proved theta claim"}
+  ]
+}

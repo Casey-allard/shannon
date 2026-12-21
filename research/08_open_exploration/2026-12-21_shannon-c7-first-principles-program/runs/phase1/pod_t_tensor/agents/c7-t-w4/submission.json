@@ -1,0 +1,75 @@
+{
+  "agent": "c7-t-w4",
+  "phase": 1,
+  "pod": "c7-pod-t",
+  "task": "task-52",
+  "status": "no Q(T)=3 or Q~(T)<theta certificate found; exact 77-support degeneration enumeration and sparse tensor/subrank results delivered",
+  "winning_pair_found": false,
+  "best_exact_subrank_certificate": "Q(T_Q4)=Q~(T_Q4)=4 for the Phase-0 sparse rank-4 tensor (also exact Q>=4 for lead minimal O20 tensor via w3 block maps)",
+  "claims": [
+    {
+      "id": "P1-W4-C1",
+      "status": "computer-assisted-exact",
+      "claim": "The three maximal 77-support sound families F357={3,5,7}, F367={3,6,7}, F567={5,6,7} each have 77 support triples (7 diagonal + 70 off-diagonal; 49 cliques + 28 non-clique); F367 and F567 are mode-permutation images of F357 by [0,2,1] and [2,0,1].",
+      "evidence": ["scripts/lib77.py", "outputs/sparse_candidates.json: family_supports", "scripts/sparse_candidates.py"]
+    },
+    {
+      "id": "P1-W4-C2",
+      "status": "computer-assisted-exact (enumeration + HiGHS LP/ILP + Q verification)",
+      "claim": "For F357={3,5,7}: 90,727 four-matchings in the 77-support, 3,346 symmetry-orbit reps under D7 x mode-swap (28 actions), 139 feasible orbit reps, 3,864 distinct feasible coordinate-weight monomial <4>-degeneration matchings D (diagonal-count hist {0:2688,1:1064,2:112}); 3,752 distinct nonempty off-diagonal hyperedges E_D=D minus diag with size hist {2:112,3:952,4:2688}; exact minimum hitting set = 36 of 70 off-diagonal triples; hence every 77-fitting tensor with >=35 nonzero off-diagonal triples admits a coordinate-weight monomial degeneration <4> <=_deg T, and degeneration-free supports need <=34 nonzero off-diagonal triples. All 139 representative weight certificates rationalised to exact Fractions and verified over Q (all support exponents >=0, the four D minimisers tied for minimum, all other 73 strictly larger).",
+      "evidence": ["scripts/enum77_degen.py", "outputs/enum77_F357.json", "outputs/enum77_degen.log", "scripts/hitting77.py", "outputs/hitting77.json", "scripts/verify77.py", "outputs/verify77.json"]
+    },
+    {
+      "id": "P1-W4-C3",
+      "status": "computer-assisted-exact",
+      "claim": "Explicit maximal 77-support degeneration-free off-diagonal support O34 (34 triples; no E_D subset) and all-ones fitting tensor on diag+O34 has exact flattening ranks (7,7,6) in F357 (and mode-permuted (7,6,7)/(6,7,7) in F367/F567); 210 random integer-coefficient probes on subsets of O34 (sizes 4..34) all have exact flattening rank 7, so all-ones is a special rank-6 point.",
+      "evidence": ["outputs/hitting77.json: O_max_degeneration_free", "scripts/sparse77_tensors.py", "outputs/sparse77_tensors.json"]
+    },
+    {
+      "id": "P1-W4-C4",
+      "status": "computer-assisted-exact",
+      "claim": "Phase-0 sparse tensor T_Q4 (14 nnz, 7 off-diagonal triples) fits all three 77 families and the P3-star family with exact flattening ranks (7,7,4); explicit integer maps A=B=C=projection onto coordinates {0,2,4,6} satisfy (A x B x C)T_Q4=diag(1,1,1,1) exactly over Q, and the (modes12)|mode3 flattening rank is 4, hence Q(T_Q4)=Q~(T_Q4)=4 exactly (also in F357,F367,F567 embeddings). Lead minimal O20 all-ones tensor (27 nnz, 20 offdiag) fits all three 77 families with exact ranks (7,7,7); its exact D4 restriction maps given by w3 block ansatz blocks {[0,2,3,5],[1],[4],[6]} were independently re-verified over Q: (A x B x C)T=diag(1,1,1,1), 0 off-diagonal (hence Q(T_lead)>=4 exactly).",
+      "evidence": ["scripts/subrank_cert.py", "outputs/subrank_certificate_Q4.json", "scripts/sparse_candidates.py", "outputs/sparse_candidates.json", "../c7-t-w3/outputs/p1_d4_certificates.json", "outputs/w3_cert_checked.json"]
+    },
+    {
+      "id": "P1-W4-C5",
+      "status": "negative search / numerical diagnostics labelled",
+      "claim": "No certified Q(T)=3 tensor or Q~(T)<theta(C7)=3.3176672073940954 value was found. All exact flattening ranks in all sparse candidates are >=4 (>=6 except T_Q4's cut rank 4). Numerical D4 least-squares diagnostics: lead minimal O20 all-ones RMS 7.9e-17; O34 all-ones RMS 9.8e-17 (diagnostic only). Numerical coefficient search on O34 for rank<=5 plateaued at relative squared singular tail 2.63e-11 (not certified). Lead O20 and T_Q4 supports contain no P3 or 77 feasible hyperedge E_D; O34 contains no 77 E_D and is degeneration-free for the 77 coordinate-weight class.",
+      "evidence": ["outputs/d4_diagnostics.json", "outputs/d4_lead_numeric.json", "outputs/search_O34_rank.log", "outputs/sparse77_tensors.json", "outputs/hitting77.json"]
+    }
+  ],
+  "calibration_and_checks": {
+    "theta_C7": 3.3176672073940954,
+    "Theta_C7_lower": 3.2588407547461085,
+    "C5_theta": 2.23606797749979,
+    "H_f_C7": 3.5,
+    "alpha_C7": 3,
+    "G27_positive_control": "Haemers rank 7 < 9 (prior work)",
+    "families_verified": "77 support triples each; modes permutations verified on all 77 triples; exact rational/integer rank self-checks",
+    "phase0_Q4_recheck": "ranks (7,7,4) and exact D4 restriction maps verified in all three 77 families",
+    "lead_O20_recheck": "fits all three 77 families, ranks (7,7,7), avoids all P3 and 77 hyperedges, exact D4 from w3 re-verified"
+  },
+  "deliverables": {
+    "readme": "README.md",
+    "submission": "submission.json",
+    "scripts_dir": "scripts/",
+    "outputs_dir": "outputs/",
+    "key_outputs": [
+      "outputs/enum77_F357.json",
+      "outputs/hitting77.json",
+      "outputs/verify77.json",
+      "outputs/sparse_candidates.json",
+      "outputs/sparse77_tensors.json",
+      "outputs/subrank_certificate_Q4.json",
+      "outputs/w3_cert_checked.json",
+      "outputs/d4_diagnostics.json"
+    ]
+  },
+  "limitations": [
+    "Monomial degeneration classification is complete for the coordinate-weight minimiser (4-matching) class; non-monomial GL degenerations and arbitrary spectral points are not classified.",
+    "D4 numerical least-squares residuals are diagnostics, not proofs; only rational maps verified exactly are claimed as certificates.",
+    "The exact Q~=4 for T_Q4 uses the standard inequality Q~ <= cut flattening rank (the cut rank 4 is a monotone multiplicative upper bound on Q~) and the exact restriction <4> <= T_Q4.",
+    "The O34 rank<=5 search is numerical and did not produce a certified tensor.",
+    "No proof that every sparse escape tensor has Q>=4 or Q~>=4 was obtained; no Q=3 candidate was certified."
+  ]
+}

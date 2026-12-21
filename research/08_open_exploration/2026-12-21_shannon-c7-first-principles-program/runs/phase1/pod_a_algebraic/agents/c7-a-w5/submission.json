@@ -1,0 +1,155 @@
+{
+  "agent": "c7-a-w5",
+  "role": "Phase-1 Pod A direct worker: independent verification and certification support for PSD box-secant C7^4 lift, exact clique-cover number, G_p candidates and prior-art audit.",
+  "phase": 1,
+  "task": "task-54",
+  "tree": "tree-6be26c8968d658d3",
+  "objects": [
+    {
+      "name": "exact_clique_cover_C7_3",
+      "definition": "bar_chi(G) = minimum number of cliques partitioning/covering V(G); for C7^3 maximal cliques are boxes a+{0,1}^3.",
+      "laws": {
+        "lower_bound": ">= ceil(7*bar_chi(C7^2)/2)=49 via slice incidence counting; bar_chi(C7^2)=14 exact",
+        "upper_bound": "<=49 via explicit 2D F7-subspace cover H+{0,1}^3=Z7^3",
+        "exact": "bar_chi(C7^3)=49"
+      },
+      "calibration": {
+        "bar_chi_C7_2": 14,
+        "bar_chi_C7_3": 49,
+        "fractional_lower": 42.875,
+        "covering_subspaces": "8/57",
+        "source": "outputs/clique_cover_c73.json"
+      }
+    },
+    {
+      "name": "block_simplex_lift_C7_4_rank146",
+      "definition": "Explicit strict vector coloring U of overline{C7^4} from 49-clique block-simplex lift: 7-gon rank-2 base for C7, regular simplex in R^48, dim 146; integer-scaled W (2401x146, scale 1e7).",
+      "laws": {
+        "validity": "r_+(C7^4) <= rank(W) <= 146; Phi_Box(C7^4) <= 147; all 2,785,160 unordered non-edges have strictly negative exact integer dot product",
+        "rank_certificate": "rank_Q(W)=146 via rank mod 1000000007 and 1000000009 =146 (=number of columns)",
+        "prior_art": "Block-Simplex Lift formula is Stage-18 Thm G4B.1; exact m3=49 and explicit C7^4 rank-146 certificate are Phase-1"
+      },
+      "calibration": {
+        "phi_upper": 147,
+        "fourth_root": 3.482004545227094,
+        "theta": 3.317667207394096,
+        "beats_theta": false,
+        "target_rank_120_reached": false,
+        "source": "outputs/block_simplex_lift_c74.json"
+      }
+    },
+    {
+      "name": "G_p_clique_certificate_and_w4_checks",
+      "definition": "M d-representation of C7 iff M in C^{7d x 7d}, M_vv=I_d, M_uv=0_d on ordered non-edges; G_p(C7)=inf ||M||_p^p/d. N_7 from cliques P_i={(i,0),(i+1,1)}.",
+      "laws": {
+        "exact_N7": "symmetric integer 14x14, diag blocks I2, non-edge blocks zero, N^2=2N, trace14, rank7, singular values exactly 2 (x7) and 0 (x7)",
+        "exact_bound": "G_p(C7) <= ||N_7||_p^p/2 = (7/2)*2^p for all p>0; rigorous rational intervals via 90-bit integer nth roots; minimum tested lower endpoint 3.51215111978326 > theta",
+        "w4_rechecks": "block-circulant d2 p=.005 equals N_7 to 9.62e-12; weighted cliques best rounds exactly to 0-1 perfect-matching matrix with M^2=2M, same spectrum; global scan d2 best 3.5126368788 numerical above theta",
+        "independent_search": "block-circulant d=2 best = clique bound at p=.005..0.5; d=3 best 4.674767413 at p=.005; 120 random LP vertices of d=2 weighted-clique polytope no beat; no candidate below theta"
+      },
+      "calibration": {
+        "C7_theta": 3.317667207394096,
+        "best_upper_formula": "(7/2)*2^p",
+        "p_limit_inf_upper": 3.5,
+        "any_candidate_below_theta": false,
+        "source": "outputs/gp_verify_and_search.json"
+      }
+    },
+    {
+      "name": "prior_art_theta_box_and_block_simplex",
+      "definition": "Theta_Box(G)=liminf Phi_Box(G^{boxtimes n})^{1/n}; Phi_Box(G)=1+rank_+^neg(G), r_+^neg min PSD rank with negative non-edges.",
+      "laws": {
+        "stage18": "Thm G4B.1 block-simplex lift; Phi_Box(C7)=3, Phi_Box(C7^2)<=11<theta^2, bar_chi(C7^2)=14, bar_chi(C7^3)>=49, V_41 gives Phi_Box(C7^3)<=42<42.875, no C7^4 exact bound",
+        "stage27": "Theta_Box definition and chain Theta<=Theta_Z2<=Theta_Box; Thm 3.1 exact sign-rank identity; Thm 3.2 circulant 24->14->10 and factorized-bundle wall >=3.5; multi-power non-factorized compression open",
+        "verdict": "Theta_Box and block-simplex lift are PRIOR ART; not new Phase-1 candidates"
+      },
+      "calibration": {
+        "status": "prior-art audit read directly from Stage-18 round4/geometry_r4b.md and Stage-27 round1_proposals/spectrum_proposals.md"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim": "bar_chi(C7^2)=14 exact (MILP + slice argument) and bar_chi(C7^3)=49 exact: lower bound >=49 by slice counting; explicit 49-box cover from a 2D F7-subspace.",
+      "status": "proved/computer-assisted exact",
+      "evidence": "scripts/clique_cover_c73.py; outputs/clique_cover_c73.json; w1 recheck PASS"
+    },
+    {
+      "claim": "Explicit block-simplex lift gives r_+(C7^4)<=146 and Phi_Box(C7^4)<=147: integer-scaled W 2401x146 with all 2,785,160 unordered non-edges negative exactly, rank_Q=146 mod primes, diag positive.",
+      "status": "computer-assisted exact",
+      "evidence": "scripts/block_simplex_lift_c74.py; outputs/block_simplex_lift_c74.json; _W.npy; w1 witness recheck"
+    },
+    {
+      "claim": "r_+(C7^4)<=146 does not beat theta: 147^(1/4)=3.482004545>3.317667207; target rank<=120 not reached. w1 witness rank146 rechecked (max nonedge dot -1 over 2,785,160 unordered non-edges; rank mod primes 146); w1 truncations k=110/115/120/128 all have positive nonedges (k120 opt max +5.72e-6).",
+      "status": "verified exact/numerical",
+      "evidence": "outputs/block_simplex_lift_c74.json; outputs/recheck_phase1_peers.json; w1 03/04 logs"
+    },
+    {
+      "claim": "N_7 is an exact integer d=2 representation with singular values 2(x7),0(x7); gives rigorous rational-interval upper bound G_p(C7)<=(7/2)2^p, all tested lower endpoints >theta.",
+      "status": "proved/computer-assisted exact",
+      "evidence": "scripts/gp_verify_and_search.py; outputs/gp_verify_and_search.json"
+    },
+    {
+      "claim": "w4 G_p candidates verified: block-circulant d2 best equals N_7 to 9.62e-12; weighted-cliques best equals 0-1 matching matrix with M^2=2M; global scan best 3.5126368788 is numerical and above theta; no candidate below theta.",
+      "status": "verified",
+      "evidence": "outputs/gp_verify_and_search.json"
+    },
+    {
+      "claim": "Independent structured small-d search (block-circulant d=2,3, weighted-clique PSD LP vertices) finds no G_p value below theta; best remains clique bound (7/2)2^p.",
+      "status": "numerical search + exact best certificate",
+      "evidence": "outputs/gp_verify_and_search.json"
+    },
+    {
+      "claim": "Theta_Box and block-simplex lift are prior art (Stage-18/Stage-27); Phase-1 new content is exact m3=49, explicit C7^4 rank-146 certificate, G_p verification/search, and no Theta bound.",
+      "status": "prior-art audit",
+      "evidence": "README section 3; Stage-18 round4/geometry_r4b.md; Stage-27 round1_proposals/spectrum_proposals.md"
+    }
+  ],
+  "verification": {
+    "status": "PASS",
+    "receipts": [
+      "outputs/clique_cover_c73.json",
+      "outputs/block_simplex_lift_c74.json",
+      "outputs/gp_verify_and_search.json",
+      "outputs/recheck_phase1_peers.json"
+    ],
+    "bar_chi_C7_3": 49,
+    "r_plus_C7_4_upper": 146,
+    "Phi_Box_C7_4_upper": 147,
+    "Theta_C7": 3.317667207394096,
+    "beat_theta": false,
+    "Gp_best_rigorous_upper": "(7/2)*2^p",
+    "Gp_any_below_theta": false,
+    "prior_art_status": "Theta_Box/block-simplex lift prior art; exact m3=49 and explicit C7^4 rank-146 certificate are new Phase-1 verification results",
+    "peer_rechecks": {
+      "c7-a-w1": "PASS",
+      "c7-a-w2": "PASS",
+      "c7-a-w3": "no outputs present",
+      "c7-a-w4": "PASS",
+      "lead": "read"
+    }
+  },
+  "blockers": [
+    "r_+(C7^4)<=120 remains open (need non-factorized projective/tropical compression or lower-rank strict coloring; block-simplex lift gives 146).",
+    "G_p(C7)<theta remains open/not found; need G_p>=H_f proof or explicit d-representation with ||M||_p^p/d<theta; best rigorous upper bound (7/2)2^p -> 3.5.",
+    "Theta_Box(C7)<theta still requires all-n power law / non-factorized compression (Stage-27 open lemma)."
+  ],
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/clique_cover_c73.py",
+    "scripts/block_simplex_lift_c74.py",
+    "scripts/gp_verify_and_search.py",
+    "scripts/recheck_phase1_peers.py",
+    "outputs/clique_cover_c73.json",
+    "outputs/clique_cover_c73.log",
+    "outputs/block_simplex_lift_c74.json",
+    "outputs/block_simplex_lift_c74.log",
+    "outputs/block_simplex_lift_c74_W.npy",
+    "outputs/gp_verify_and_search.json",
+    "outputs/gp_verify_and_search.log",
+    "outputs/recheck_phase1_peers.json",
+    "outputs/recheck_phase1_peers.log"
+  ],
+  "verdict": "Independent verification complete: bar_chi(C7^3)=49 exact (slice lower bound + explicit 49-box subspace cover); explicit exact integer block-simplex lift gives r_+(C7^4)<=146, Phi_Box(C7^4)<=147 (all 2,785,160 unordered non-edges negative; rank_Q=146 mod primes), 147^(1/4)=3.482>theta so no Theta beat; G_p candidates verified with exact N_7 singular values 2x7,0x7 and rational-interval bound (7/2)2^p, all w4 search candidates above theta; independent d=2,3 structured search finds none below theta. Prior art: Theta_Box/block-simplex formula are Stage-18/Stage-27; exact m3=49 and C7^4 rank-146 certificate are new Phase-1 verification results. No finite-level value claimed as Theta bound."
+}

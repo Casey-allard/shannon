@@ -1,0 +1,60 @@
+{
+  "agent": "c7-t-w2",
+  "phase": 1,
+  "status": "computer-assisted-exact enumeration + exact invariants; LP-filtered enumeration with exact integer witnesses; subrank mostly exact via cross-referenced w3 certificates",
+  "evidence_paths": [
+    "agents/c7-t-w2/README.md",
+    "agents/c7-t-w2/scripts/enum77.py",
+    "agents/c7-t-w2/scripts/phase1_invariants.py",
+    "agents/c7-t-w2/outputs/enum77_results.json",
+    "agents/c7-t-w2/outputs/matchings77_357.json",
+    "agents/c7-t-w2/outputs/matchings77_367.json",
+    "agents/c7-t-w2/outputs/matchings77_567.json",
+    "agents/c7-t-w2/outputs/phase1_invariants.json",
+    "agents/c7-t-w3/outputs/p1_d4_certificates.json"
+  ],
+  "claims": [
+    {
+      "id": "w2p1-families",
+      "status": "proved",
+      "claim": "Three maximal 77-support sound families F357={3,5,7}, F367={3,6,7}, F567={5,6,7}: 77 triples, 70 off-diagonal each, mode-permutation isomorphic via (0,2,1) and (2,1,0). Seven sound AND-closed subsets containing clique mask 7: {7},{3,7},{5,7},{6,7},{3,5,7},{3,6,7},{5,6,7}.",
+      "evidence": ["outputs/enum77_results.json", "scripts/enum77.py"]
+    },
+    {
+      "id": "w2p1-enum77",
+      "status": "computer-assisted-exact (LP filter + exact integer witnesses for all feasible reps)",
+      "claim": "For each 77 family: 90727 4-matchings, 3346 orbits under D7 x S2 (order 28), 139 feasible orbit representatives verified with exact integer weights (0 violations), 3864 feasible D total, diagonal-count histogram {0:2688,1:1064,2:112}, 3752 unique hyperedges E_D=D\\diag with sizes {2:112,3:952,4:2688}; minimum hitting set 36 of 70 off-diagonals; maximum escape support 34; explicit hitting set Z verified to hit all 3752 edges. Generic/dense 77 support sealed >=4; any 77-fitting T with >=35 nonzero off-diagonal triples contains some E_D.",
+      "evidence": ["outputs/enum77_results.json", "outputs/matchings77_357.json", "scripts/enum77.py"]
+    },
+    {
+      "id": "w2p1-compare-P3",
+      "status": "proved/cross-checked",
+      "claim": "P3 has 8470 feasible matchings, 56 off-diagonals, min hitting set 36, max escape 20 (hyperedge sizes include 14 singletons). 77 families have fewer feasible matchings (3864) and no singleton hyperedges but 70 off-diagonals, so same hitting size 36 leaves max escape 34.",
+      "evidence": ["outputs/enum77_results.json", "README.md"]
+    },
+    {
+      "id": "w2p1-sparse-invariants",
+      "status": "proved exact ranks/entropies; tensor-rank bounds certified",
+      "claim": "Exact sparse escape invariants: F357 O34 all-ones ranks (7,7,6), entropies (2.497799,2.497799,2.081858), Koszul LB9/slice UB17; F367 O34 all-ones (7,7,7), entropies (2.350619,1.974024,2.350619), LB9/UB15; F567 O34 all-ones (5,7,7), entropies (1.813751,2.410897,2.410897), LB8/UB15. O20 extraheavy genuinely 77-specific supports all ranks (7,7,7) with listed entropies and LB/UB (F357 10/17, F367 9/16, F567 9/14). P3 w4 signed rank-4 tensor: offdiag 7, ranks (7,7,4), entropies (2.753434,2.753434,1.875517), Koszul LB7=slice UB7=tensor rank exactly 7; its support all-ones also (7,7,4) tensor rank 7. P3 lead O20 all-ones ranks (7,7,7), entropies (2.473297,2.309231,2.177536), LB8/UB12.",
+      "evidence": ["outputs/phase1_invariants.json", "scripts/phase1_invariants.py"]
+    },
+    {
+      "id": "w2p1-exact-D4",
+      "status": "proved",
+      "claim": "Exact rational plain subrank certificate: for w4 rank-4 P3 tensor (and its embeddings in all three 77 families), A=B=C=coordinate projection onto {0,2,4,6} gives (A(x)B(x)C)T = <4> exactly over Q (diag all 1, offdiag all 0). Flattening rank 4 gives Q~<=4, so Q(T)=Q~(T)=4 exactly; tensor rank exactly 7. Cross-checked w3 has exact D4 certificates for this tensor, lead minimal O20 all-ones, T_cover, T_sparse_edge01 ranks [6,6,6], and random sparse P3/77 candidates including all three 77 families (13/18 exact).",
+      "evidence": ["outputs/phase1_invariants.json", "scripts/phase1_invariants.py", "agents/c7-t-w3/outputs/p1_d4_certificates.json"]
+    },
+    {
+      "id": "w2p1-subrank-remaining",
+      "status": "numeric-diagnostic",
+      "claim": "Our distinct sparse tensors (F357/F367/F567 O34 and O20-extraheavy all-ones, lead P3 O20) have least-squares <4>-restriction residuals <=1.2e-14, strongly indicating plain Q(T)>=4; for tensors not covered by w3 exact certificates these are not proofs. No Q(T)=3 candidate found. No Q~<theta certificate obtained.",
+      "evidence": ["outputs/phase1_invariants.json", "README.md"]
+    }
+  ],
+  "limitations": [
+    "LP feasibility for the 3207 infeasible 77 orbit representatives is floating HiGHS, not backed by exact Farkas duals; all 139 feasible reps have exact integer witnesses and exact substitution checks.",
+    "Enumeration of all maximal escape supports and all subsets <=20 up to symmetry was not attempted; hitting-set threshold and explicit supports are given.",
+    "Exact D4 restriction maps are given for the w4 rank-4 tensor; other distinct sparse candidates have numeric LS evidence or rely on the cited w3 certificates / lead-w5 generic dominance.",
+    "Tensor rank for O34/O20 supports is bounded by Koszul LB and slice-sum UB; exact only for w4 tensor (7) and T_cover (4)."
+  ]
+}

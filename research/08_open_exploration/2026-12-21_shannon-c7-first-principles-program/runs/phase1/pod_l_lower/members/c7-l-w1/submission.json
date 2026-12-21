@@ -1,0 +1,98 @@
+{
+  "name": "c7-l-w1",
+  "role": "direct worker, Pod L (lower-bound / equality architecture), Phase 1 task-56",
+  "direction": "Small-width versioned-block-product search at m=2: weighted conflict graphs H_A, exact N=1,2,3 lower bounds, weighted-theta SDP screening across structured and random candidate alphabets",
+  "status": "phase1_search_complete_no_theta_tight_system_strong_screening_data_and_pending_large_N",
+  "claims": [
+    {
+      "id": "C1",
+      "status": "computer_checked_exact",
+      "statement": "C7^2 has 49 vertices and 196 distinct conflict edges; alpha(C7^2)=10 proved by exact MILP (integration gap 0) and an explicit independent 10-set. Known records used for comparison: alpha_2=10 -> sqrt=3.162277660; alpha_4=108 -> 108^(1/4)=3.223709795; alpha_6>=1120 -> 1120^(1/6)=3.222574779.",
+      "evidence": ["scripts/probe_c7square.py", "outputs/calibration.txt", "README.md#1"]
+    },
+    {
+      "id": "C2",
+      "status": "computer_checked_numerical_SDP",
+      "statement": "Normalized weighted-theta SDP theta_w(G)=max{sum_ij sqrt(w_i w_j)X_ij: X PSD, TrX=1, X_ij=0 on edges} calibrated on C7 (3.3176672104, err 3e-9), C7^2 (11.0069157247, err 2.6e-8 vs theta^2=11.006915699018139), K3 weights [10,10,10] -> 10, edgeless [3,4,5] -> 12, single [10] -> 10. CLARABEL SDP values are numerical, tolerance 1e-7/1e-8.",
+      "evidence": ["scripts/calibration.py", "outputs/calibration.txt", "scripts/vbp_core.py", "README.md#1"]
+    },
+    {
+      "id": "C3",
+      "status": "computer_checked_exact_MILP_and_numerical_SDP",
+      "statement": "66 random partial-colouring systems at m=2 (3<=s<=23): all theta_w^{1/2} in [2.44949,3.01693] < theta=3.317667; 60/66 are SDP-tight theta_w=alpha_w giving R_2(A)=theta_w^{1/2} exactly; 6 non-tight have theta_w in [7.11,9.10] (root <=3.017). No near-theta candidate in this size range.",
+      "evidence": ["scripts/search_random.py", "outputs/search_random.txt", "outputs/random_search.json", "outputs/summary.txt"]
+    },
+    {
+      "id": "C4",
+      "status": "computer_checked_exact_MILP_and_numerical_SDP",
+      "statement": "10 small systems s=4..8: all theta_w=alpha_w; exact N=1,2,3 lower bounds equal alpha_w, alpha_w^2, alpha_w^3 (N=3 computed for s<=6; s=7,8 pending), so R_2(A)=alpha_w^{1/2} exactly in {3.0, 2.828427, 2.645751}. All < theta.",
+      "evidence": ["scripts/small_systems.py", "outputs/small_systems.txt", "outputs/small_systems.json"]
+    },
+    {
+      "id": "C5",
+      "status": "computer_checked_exact_MILP_and_numerical_SDP",
+      "statement": "10-code contraction family (max 10-code C, merge subset/partition, keep other 39 as singletons): alpha_w=10 in listed cases; theta_w^{1/2}=3.31766721 at k=1 (theta^2 within 2.6e-8), 3.31766724 at k=2 (theta^2+2.2e-7), 3.31763700 at k=4 (-2.0e-4), 3.31658821 at k=6, 3.31055832 at k=9, 3.29693239 for whole C. Partitions of C into 9 tested shapes have roots in [3.29693,3.31361]. Across 4 different 10-codes values vary slightly; merge4 stays at theta^2 for code0 but drops ~0.0013-0.0017 for codes 3,5,7. No strict k threshold claimed.",
+      "evidence": ["scripts/probe_code_partitions.py", "outputs/code_partitions.txt", "outputs/code_partitions.json", "scripts/alt_codes_theta.py", "outputs/alt_codes_theta.txt", "outputs/alt_codes_theta.json", "scripts/find_10codes.py", "outputs/found_10codes.json"]
+    },
+    {
+      "id": "C6",
+      "status": "computer_checked_numerical_SDP",
+      "statement": "Induced singleton systems on random subsets U of Z7^2: |U|=44 gives theta_w=10.955856629, root 3.309963237<theta; |U|=40 root 3.271715302; |U|=36 3.195759; |U|=32 3.199884; |U|=28 3.188768; |U|<=24 root<=3.0. All sampled |U|<=44 are <theta; only full/nearly-full sets reach theta^2 within SDP noise.",
+      "evidence": ["scripts/probe_induced.py", "outputs/induced_probe.txt", "outputs/induced_probe.json"]
+    },
+    {
+      "id": "C7",
+      "status": "computer_checked_exact_MILP_and_numerical_SDP",
+      "statement": "Structured orbits: 4 line-coset partitions (7 versions of size 7) give theta_w=7.0, root 2.645751311, alpha_w=7, exact N=2=49; 24 random translation-orbit systems (seed sizes r=2,3,4; s=6..12) have max theta_w^{1/2}=3.000000066, 23/24 SDP-tight (theta_w=alpha_w), N=2=alpha_w^2 in tested cases.",
+      "evidence": ["scripts/structured_orbits.py", "outputs/structured_orbits.txt", "outputs/structured_orbits.json"]
+    },
+    {
+      "id": "C8",
+      "status": "computer_checked_exact_MILP_and_numerical_SDP",
+      "statement": "Non-tight systems exact N=2: s=17 theta_w=7.240559, alpha_w=7, N2=52, N2^{1/4}=2.68535 vs theta_w^{1/2}=2.690829 (near-tight, 0.2% gap); s=18 N2=49 root 2.645751; s=19 theta_w=8.125796, N2=65 root 2.839412 vs theta_w^{1/2}=2.850578; s=22 (484 vertices,40086 edges) and remaining non-tight cases hit 120s MILP time limit with no proved N2 value. All below theta.",
+      "evidence": ["scripts/nontight_eval.py", "outputs/nontight_eval.txt", "outputs/nontight_eval.json"]
+    },
+    {
+      "id": "C9",
+      "status": "computer_checked_numerical_SDP",
+      "statement": "Fractional/real weights on fixed conflict graphs with same total weight W=sum w_a can raise theta_w far above theta^2: random Dirichlet sampling gave maxima 23.63 (s17,W49; root4.86), 27.91 (s22,W49; root5.29), 26.88 (s22,W40), 24.96 (tight s8,W49). Thus arbitrary noninteger weights are not constrained by theta^m and cannot serve as a screen; realizability (disjoint independent blocks with integer weights / total<=49) is essential.",
+      "evidence": ["scripts/real_weight_test.py", "outputs/real_weight_test.txt", "outputs/real_weight_test.json"]
+    },
+    {
+      "id": "C10",
+      "status": "conjecture_from_computation",
+      "statement": "All tested realizable m=2 block systems satisfy theta_w(H_A)<=theta^2 within SDP error (max observed excess +2.2e-7 at a 2-merge, comparable to SDP tolerance; no real system clearly exceeded). Suggests weighted-theta homomorphism monotonicity under folding independent fibers with summed weights; a random-graph sanity test on 12 partitions also satisfied theta_w(G)>=theta_W(H). If proved this is a strong screening theorem (theta_w can never reject a realizable m=2 system; equality theta_w=theta^2 gives the untested theta-tight locus). Not proved; missing lemma.",
+      "evidence": ["outputs/summary.txt", "outputs/code_partitions.txt", "outputs/random_search.json", "README.md#3"]
+    }
+  ],
+  "evidence": [
+    "README.md (definitions, tables, findings, status)",
+    "scripts/vbp_core.py",
+    "scripts/calibration.py -> outputs/calibration.txt",
+    "scripts/summarize.py -> outputs/summary.txt",
+    "scripts/probe_c7square.py",
+    "scripts/search_random.py -> outputs/random_search.json, outputs/search_random.txt",
+    "scripts/small_systems.py -> outputs/small_systems.json, outputs/small_systems.txt",
+    "scripts/probe_code_partitions.py -> outputs/code_partitions.json, outputs/code_partitions.txt",
+    "scripts/alt_codes_theta.py -> outputs/alt_codes_theta.json, outputs/alt_codes_theta.txt",
+    "scripts/find_10codes.py -> outputs/found_10codes.json",
+    "scripts/probe_induced.py -> outputs/induced_probe.json, outputs/induced_probe.txt",
+    "scripts/structured_orbits.py -> outputs/structured_orbits.json, outputs/structured_orbits.txt",
+    "scripts/nontight_eval.py -> outputs/nontight_eval.txt, outputs/nontight_eval.json",
+    "scripts/real_weight_test.py -> outputs/real_weight_test.txt, outputs/real_weight_test.json",
+    "diagnostics: scripts/probe_theta.py, probe_contraction.py, probe_merges.py"
+  ],
+  "blockers": [
+    "No theta-tight block system found: all exact rates computed are <=3.0 or <=sqrt(10)=3.16227766, far below theta=3.317667; near-tight upper-bound systems (small contractions of singleton system: theta_w^{1/2}=3.3174..3.31767; 10-code-plus-singletons: 3.29693..3.31512) have N=1,2,3 lower bounds <=3.22371 (known global records) so they cannot be resolved by m=2 small-N search.",
+    "Exact N=3 MILP for s>=7 timed out at 120s (even alpha(C7^3) on 343 vertices/4459 edges hit the time limit); exact N=2 for s=22 (484 vertices/40086 edges) timed out. Large-s systems have N=2,3 not computed, only N=1 exact and product lower bounds alpha_w^N.",
+    "The weighted-theta homomorphism monotonicity theta_w(H_A)<=theta(C7^m) is only empirical (all tested realizable systems + 12 random graph folds); no proof yet. Without it, theta_w<=theta^2 is only checked case-by-case.",
+    "Arbitrary fractional weights make theta_w exceed theta^2 (up to 27.9) and therefore fail as a screening device unless realizability constraints on weights are imposed.",
+    "alpha_4=108 and alpha_6>=1120 are external known records, not re-proved in this phase (alpha_2=10 was re-proved)."
+  ],
+  "next_steps": [
+    "Prove or refute weighted-theta homomorphism monotonicity: for a homomorphism phi:G->H with independent fibers and W_a=sum_{u in A_a}w_u, prove theta_w(G)>=theta_W(H). Then every realizable m=2 block system satisfies theta_w(H_A)<=theta(C7^2)=theta^2, giving a complete strong screen.",
+    "If theta_w=theta^2 equality cases (small contractions / full singleton) are to be resolved, compute exact N=2,3 via a specialized MWIS/branch-and-bound solver for the large-s cases or restrict to a lower-dimensional family with symmetry.",
+    "Search for block systems where theta_w(H_A) is strictly below theta^2 but N=2/N=3 lower bounds are closer to theta_w (the s=17 system gap 0.0055 is a useful near-tight calibration target); test whether N=2 product independent sets can be lifted to larger N constructions.",
+    "Test whether the theta_w<=theta^2 phenomenon holds for m=3 block systems (not feasible in this phase) and compare with global alpha_6 records."
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "member": "c7-e-w5",
+  "phase": 1,
+  "role": "Pod E phase-1 deterministic PTC calibration/verification harness for TRMI(1/8) and EOH(9/20,1/2); exact n=1/n=2/n=3 reproduction, rigorous Branch-A interval certificates, empirical sharp constants and interval/threshold map; ready to independently re-check incoming global counterexamples/proof fragments",
+  "status": "partial",
+  "status_detail": "15/15 PTC checks PASS. Exact n=1 phase diagram + rigorous Branch-A interval certificates, exact rational n=2 KKT points, exact n=3 p* stats, and S62/S65 distinction independently reproduced. No all-n proof and no global counterexample on the stated windows. NEW: both TRMI(1/8) and EOH(9/20,1/2) are REFUTED for interval enlargement at certified-global Stage-30 n=2 crystal points s=0.70,0.75,0.80,0.85,0.90,0.95 (TRMI ratios 0.0607-0.0616 << 1/8; EOH ratios 0.3019-0.3095 << 9/20); exact rational KKT independently verified and matched to Stage-30 receipts.",
+  "candidate_name": "TRMI(1/8) and EOH(9/20,1/2): global-minimizer entropy inequalities; calibration verified on stated windows, interval enlargement refuted at certified-global n=2 crystal points s>=0.70",
+  "definition": "C7 on Z7; W_s=I+sA(C7); W_s^{otimes n}(x,y)=s^{a(x,y)} if all coordinates equal or C7-adjacent else 0, a(x,y)=#adjacent coordinates. m_n(s)=min_{p in Delta(V_n)} p^T W_s^{otimes n}p; q(x,y)=p_x p_y W_s^{otimes n}(x,y)/m_n(s); Delta_n(s;p)=(H(p)+ln m_n(s))/n; Lambda_n(s;p)=E_q[a]/n; I_q(X;Y)=2H(p)-H(q). TRMI(beta): Delta_n(s;p)>=beta I_q/n for all n>=1, s in [u1,3/5], all p in Argmin_n(s) (beta=1/8). EOH(c,1/2): Delta_n(s;p)>=c Lambda_n(s;p)^{1/2} for all n>=1, s in [14/25,3/5], all global minimizers with Lambda>0 (c=9/20). Natural logs. u1=1/(2cos(pi/7))=0.5549581320873712, vartheta=7/(1+2u1)=3.3176672073940954, s_A=(sqrt5-1)/2=0.6180339887498949.",
+  "laws": [
+    "W_s^{otimes n} is symmetric, nonnegative for s>=0, and supported on equal-or-adjacent coordinate pairs",
+    "q(x,y)=p_x p_y W(x,y)/m_n(s) has both marginals p and is reversible; q_x=||p||^2/m_n(s), eta=1-q_x",
+    "Delta_n<=F_s(Lambda_n) all n,s,p; atom cap p_x<=m_n(s); support |supp p|>=1/m_n(s)>=alpha_n; crystal equivalence Lambda=0 iff p uniform on a max independent set and m=1/alpha_n",
+    "m_n(u1)=vartheta^{-n}; m_2(u1)=vartheta^{-2} achieved by p1(u1) tensor p1(u1); at s=1 uniform max-independent-triple codes are global minimizers with Delta=Lambda=0 and I_q=ln alpha_n",
+    "n=1 exact phase diagram: Branch A support {0,1,2,3,5} on [u1,s_A], Branch B support {0,1,3,5} on [s_A,1]; m_A-m_B numerator (1-s)(s^2+s-1)",
+    "n=2 crystal phase: m_2(s)=1/(9+4/(1+s)^2), p=m on 9 isolated vertices and p=m/(1+s)^2 on K4 block {0,1,7,8}, support S13={0,1,3,7,8,12,17,22,27,32,35,37,47}; Stage-30 certified GLOBAL at s=0.70,0.75,0.80,0.85,0.90,0.95",
+    "All-n targets: TRMI(beta), EOH(c,1/2); EOH requires global minimality (fails at exact strict-local KKT S62/S65)"
+  ],
+  "calibration": [
+    {
+      "test": "n=1 exact phase diagram and KKT enumeration at 9 rational s; fine rational grid k/1000 k=555..600",
+      "result": "PASS exact: Branch A/B formulas, transition s_A, 15 feasible interior KKT supports per s<1 (full uniform 7-support is the 15th, reconciling phase0), 8 at s=1 (7 uniform codes + uniform full support); s=3/5 m=31/101 weights (25,10,10,25,31)/101; fine grid all Branch A, min TRMI ratio 0.30938273, min EOH ratio 0.67868104; s=1 codes Delta=Lambda=0,I_q=ln3",
+      "artifact": "outputs/ptc_report.json#n1.exact_phase_diagram,n1.fine_grid_exact"
+    },
+    {
+      "test": "n=1 rigorous Fraction interval certificate on Branch A over [277479/500000,3/5] (150 cells)",
+      "result": "PASS RIGOROUS: G=Delta-(1/8)Iq lower bound 0.1943037845>0; G=Delta-(1/7)Iq lower bound 0.1752811101>0; certified TRMI ratio lower bound 0.3073986662>1/8, EOH ratio lower bound 0.6764046603>9/20; Delta lower 0.3274625052, Iq lower 1.0575406628; exact on Branch A (Algebraic A-vs-B plus exhaustive rational grid; no symbolic Sturm over continuum)",
+      "artifact": "outputs/ptc_report.json#n1.branchA_interval_certificate"
+    },
+    {
+      "test": "n=2 exact rational KKT points (11 s values) and strict-local tangent eigenvalues",
+      "result": "PASS exact: all 11 recorded m_2(s) rationals reproduced (14/25 13190812676266797/144694809804295625; 57/100; 23/40; 29/50; 3/5 143104/1534511; 5/8 3431/36376; 13/20 123899/1300872; 7/10 289/3001; 4/5 81/829; 9/10 361/3649; 1 1/10); exact residual 0, positive weights/slacks, tangent eigs positive; at 3/5 features match phase0 to 8.9e-16; ratios TRMI .16360081, EOH .46887129 at 3/5; s=14/25 .197646/.503633; s=1 Delta=Lambda=0,TRMI fails,EOH degenerate. Global status: s=1 exact global; others strict local + prior K1 bracket, global equality OPEN.",
+      "artifact": "outputs/ptc_report.json#n2.exact_rational_KKT_points"
+    },
+    {
+      "test": "n=3 saved p* at s=3/5 exact KKT verification and stats",
+      "result": "PASS exact KKT + numeric logs: support 87, m*=2218112/77998197, exact on-support residual 0, exact min off-support slack 1833619/1949954925>0, sum weights 1, tangent eig 8.40e-3>0; H=4.0483999361, Delta=0.1627902029, Lambda=0.1296203690, I_q=3.3613891099, qx=0.7056065226, Theta=0.2763884852, C1=0.3959177196; TRMI ratio 0.1452883295, EOH ratio 0.4521594769; global optimality OPEN.",
+      "artifact": "outputs/ptc_report.json#n3.pstar_exact_stats"
+    },
+    {
+      "test": "S62/S65 exact strict-local KKT distinction at n=3,s=3/5",
+      "result": "PASS exact KKT + numeric logs: S62 (support62,m=0.02873621563,C1=-0.0020490398,Theta=-0.0920115578) EOH ratio 0.3405417164 FAILS, TRMI ratio 0.1272978422 HOLDS 1/8 but <1/7; S65 (support65,m=0.02876547253,C1=+0.0199338770,Theta=-0.0768085151) EOH ratio 0.3583617637 FAILS, TRMI ratio 0.1371898634 HOLDS 1/8 but <1/7. Both strict local, both non-global unconditionally since p* is feasible with m*=0.02843799069 < their m.",
+      "artifact": "outputs/ptc_report.json#s62_s65.local_KKT_distinction"
+    },
+    {
+      "test": "Empirical sharp constants over recorded global-minimizer candidates",
+      "result": "PASS numeric (exact rational KKT + float logs): n=1 exact global window minima TRMI 0.30937956 at u1, EOH 0.67866951 at u1; [14/25,3/5] minima 0.30973590/0.68003586 at 14/25; extended [u1,1) minima 0.16646866/0.48121183 at s_A; n=2 product at u1 exact global ratios 0.30937956/0.67866951; n=2 KKT candidates window minima 0.16360081/0.46887129 at 3/5; n=3 p* minima 0.14528833/0.45215948. Overall recorded-candidate empirical sharp constants beta_emp=0.1452883295, c_emp=0.4521594769 at p* (global OPEN); margins beta=1/8 +0.0202883, c=9/20 +0.00215948.",
+      "artifact": "outputs/ptc_report.json#sharp.n1_exact_extrema,sharp.n2_product_at_u1,sharp.n2_window_minima,sharp.constants_table"
+    },
+    {
+      "test": "Exact rational crossing brackets for n=2 liquid branches and finer scans",
+      "result": "PASS: EOH(9/20) on S20 crosses at s~0.6120570476 with exact bracket [612/1000 (ratio 0.4501191435, pass), 613/1000 (0.4479642059, fail)]; TRMI(1/8) on S16 crosses at s~0.6594985658 with exact bracket [659/1000 (0.1253156057, pass), 660/1000 (0.1246784006, fail)]; best-m branch switches S16->S13 near s~0.6671119069 where ratios ~0.0611/0.30. Float validity intervals S21 [u1,0.563525], S20 [0.563636,0.617932], S16 [0.618043,0.707051], S13 [0.618043,0.999889], S10 at 1. n=1 no ratio crossing on [u1,1).",
+      "artifact": "outputs/ptc_report.json#n2.exact_crossing_brackets,scan.n2_fine_grid,scan.crossing_thresholds"
+    },
+    {
+      "test": "Certified-GLOBAL n=2 crystal phase s=7/10,3/4,4/5,17/20,9/10,19/20: exact KKT + Stage-30 receipts",
+      "result": "PASS exact rational KKT + cited Stage-30 global cert: support S13={0,1,3,7,8,12,17,22,27,32,35,37,47}=9K1+K4{0,1,7,8}; m=1/(9+4/(1+s)^2) exactly (289/3001,49/505,81/829,1369/13921,361/3649,1521/15289); weights p=m on 9 isolates and m/(1+s)^2 on K4 exact; positive weights/slack/tangent eig; 1/m and Lambda2 match Stage-30 s30_1_receipts.json to <1e-10. TRMI ratios 0.06147160,0.06163109,0.06160546,0.06142589,0.06111863,0.06070579 all <<1/8; EOH ratios 0.30189979,0.30431450,0.30622012,0.30768574,0.30876978,0.30952196 all <<9/20. BOTH inequalities REFUTED for any interval enlargement containing s>=0.70 at certified-global points.",
+      "artifact": "outputs/ptc_report.json#n2.crystal_global_enlargement_counterexample"
+    }
+  ],
+  "blocker": "Two unproved all-n global-minimizer lemmas remain: M-TRMI*: Delta_n(s;p) >= (1/8) I_q(X;Y)/n for all n>=1, s in [u1,3/5], all p in Argmin_n(s); M-EOH*: Lambda_n(s;p)>0 and Delta_n(s;p) >= (9/20) Lambda_n(s;p)^{1/2} for all n>=1, s in [14/25,3/5], all global minimizers (fails at local KKT S62/S65 so any proof must use global minimality). Global optimality of n=2 KKT candidates (except s=1) and n=3 saved p* remains OPEN (strict local + prior brackets only); n=4 and n=3 at s<3/5 untested. Intervals are essential: certified-global n=2 crystal points s>=0.70 refute both inequalities for any enlargement beyond the stated windows (TRMI ratios .0607-.0616<<1/8, EOH .3019-.3095<<9/20); n=2 local branches cross earlier at s~.612057 (EOH) and ~.659499 (TRMI). Empirical sharp constants on recorded candidates are beta_emp=0.1452883295 and c_emp=0.4521594769 at p* (global OPEN); stated beta=1/8 and c=9/20 pass all recorded candidates on stated windows with margins +0.0202883 and +0.00215948. No finite-only Theta(C7) claim; conditional Theta bounds remain conditional.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/ptc_core.py",
+    "scripts/ptc_harness.py",
+    "outputs/ptc_report.json",
+    "outputs/ptc_report.txt"
+  ],
+  "claims": [
+    {
+      "text": "n=1 exact phase diagram: Branch A (support {0,1,2,3,5}, m_A=(1+s-s^2)/(5-s-s^2)) for s in [u1,s_A], Branch B (support {0,1,3,5}, m_B=(1+s)/(2(2+s))) for [s_A,1], s_A=(sqrt5-1)/2; exact KKT enumeration at 9 rational s reproduces min(m_A,m_B), 15 interior KKT supports for s<1 and 8 at s=1; s=3/5 m=31/101 weights (25,10,10,25,31)/101; fine exact grid k/1000 k=555..600 all Branch A with min ratios .30938273/.67868104",
+      "status": "exact",
+      "evidence": "outputs/ptc_report.json#n1.exact_phase_diagram,n1.fine_grid_exact; scripts/ptc_harness.py exhaustive 127-support exact rational KKT enumeration"
+    },
+    {
+      "text": "n=1 rigorous Branch-A interval certificate on [277479/500000,3/5]: G_1/8=Delta-(1/8)Iq >=0.1943037845>0, G_1/7>=0.1752811101>0, TRMI ratio>=0.3073986662>1/8, EOH ratio>=0.6764046603>9/20; exact on Branch A with algebraic A-vs-B and rational-grid enumeration caveat (no symbolic Sturm over continuum)",
+      "status": "exact",
+      "evidence": "outputs/ptc_report.json#n1.branchA_interval_certificate; exact Fraction interval arithmetic with rational atanh log bounds and sqrt bounds"
+    },
+    {
+      "text": "All 11 recorded n=2 exact rational KKT m-values reproduced independently with exact residual 0, positive weights/slacks, positive tangent eigenvalues; at s=3/5 m=143104/1534511 and features match phase0 to 8.9e-16; ratios TRMI .16360081, EOH .46887129; at s=1 uniform max-code m=1/10, Delta=Lambda=0, TRMI fails, EOH degenerate",
+      "status": "exact",
+      "evidence": "outputs/ptc_report.json#n2.exact_rational_KKT_points; exact Fraction Gaussian elimination from supports; global equality at s<1 not claimed (prior K1 bracket only)"
+    },
+    {
+      "text": "n=3 saved p* at s=3/5: support 87, exact m*=2218112/77998197, on-support residual 0, exact min off-support slack 1833619/1949954925>0, strict local tangent eig 8.4e-3>0; H=4.0483999361, Delta=0.1627902029, Lambda=0.1296203690, I_q=3.3613891099, qx=0.7056065226, Theta=0.2763884852, C1=0.3959177196; TRMI ratio .1452883295, EOH ratio .4521594769; global optimality OPEN",
+      "status": "exact",
+      "evidence": "outputs/ptc_report.json#n3.pstar_exact_stats; weights parsed read-only from phase0 w4 output, exact KKT and moments recomputed; logs in float"
+    },
+    {
+      "text": "S62/S65 at n=3,s=3/5 are exact strict-local KKT with m=.02873621563/.02876547253>m*=.02843799069 (unconditionally non-global since p* feasible lower); S62 C1=-.0020490398<0, Theta=-.0920115578; S65 C1=+.0199338770>0, Theta=-.0768085151; EOH(9/20) FAILS at both (.3405417164,.3583617637<.45), while TRMI(1/8) HOLDS at both (.1272978422,.1371898634>.125) but TRMI(1/7) fails at both (<.142857)",
+      "status": "exact",
+      "evidence": "outputs/ptc_report.json#s62_s65.local_KKT_distinction; exact KKT solves from W6_C1 supports, features with float logs"
+    },
+    {
+      "text": "Empirical sharp constants over recorded global-minimizer candidates: n=1 exact global window minima TRMI .30937956 (u1), EOH .67866951 (u1); [14/25,3/5] .30973590/.68003586 (at .56); extended [u1,1) .16646866/.48121183 (at s_A); n=2 exact-global product at u1 .30937956/.67866951; n=2 KKT window minima .16360081/.46887129 at 3/5; n=3 p* .14528833/.45215948; overall recorded-candidate empirical constants beta_emp=.1452883295, c_emp=.4521594769 at p* (global OPEN); margins over stated constants +.0202883 and +.00215948",
+      "status": "numeric",
+      "evidence": "outputs/ptc_report.json#sharp.n1_exact_extrema,sharp.n2_product_at_u1,sharp.n2_window_minima,sharp.constants_table; exact rational KKT + float logs/optimization"
+    },
+    {
+      "text": "n=2 exact rational crossing brackets: EOH(9/20) crosses S20 between s=612/1000 (ratio .4501191435 pass) and 613/1000 (.4479642059 fail), root ~.6120570476; TRMI(1/8) crosses S16 between 659/1000 (.1253156057 pass) and 660/1000 (.1246784006 fail), root ~.6594985658; best-m KKT branch switches S16->S13 near .6671119069; beyond that ratios ~.0611/.30; validity intervals S21 [u1,.563525], S20 [.563636,.617932], S16 [.618043,.707051], S13 [.618043,.999889], S10 at1",
+      "status": "numeric",
+      "evidence": "outputs/ptc_report.json#n2.exact_crossing_brackets,scan.n2_fine_grid,scan.crossing_thresholds; exact rational KKT at bracket endpoints, float root finding and validity scans"
+    },
+    {
+      "text": "CERTIFIED-GLOBAL n=2 9K1+K4 crystal phase at s=7/10,3/4,4/5,17/20,9/10,19/20 (Stage-30 certified GLOBAL via Parrilo-K1 SDP + exhaustive KKT-MILP receipts) has exact rational KKT m=1/(9+4/(1+s)^2), weights p=m on 9 isolates and p=m/(1+s)^2 on K4 {0,1,7,8}; TRMI ratios .06147160,.06163109,.06160546,.06142589,.06111863,.06070579 all <<1/8; EOH ratios .30189979,.30431450,.30622012,.30768574,.30876978,.30952196 all <<9/20; hence BOTH TRMI(1/8) and EOH(9/20,1/2) FAIL for every s-interval enlargement containing s>=0.70",
+      "status": "refuted",
+      "evidence": "outputs/ptc_report.json#n2.crystal_global_enlargement_counterexample; exact rational KKT independently verified from support S13, matched to Stage-30 s30_1_receipts.json exact_inv_m2/Lambda2 (<1e-10); global certification cited from Stage-30 receipts (not re-run)"
+    },
+    {
+      "text": "On the stated windows no global counterexample to TRMI(1/8) or EOH(9/20,1/2) was found: n=1 exact-global and n=2 product at u1 pass; n=2 window KKT candidates pass; n=3 p* passes; but n=2 points (except s=1), n=3 p* and n>=4 global optimality are open/untested, so this is not a proof; all-n lemmas M-TRMI*/M-EOH* remain open",
+      "status": "proof-sketch",
+      "evidence": "outputs/ptc_report.json overall; README section 6 remaining gaps; conditional Theta bounds remain conditional only"
+    }
+  ]
+}

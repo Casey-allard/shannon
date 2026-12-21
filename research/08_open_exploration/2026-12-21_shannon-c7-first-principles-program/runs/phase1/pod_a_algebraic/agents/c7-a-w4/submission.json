@@ -1,0 +1,116 @@
+{
+  "agent": "c7-a-w4",
+  "role": "Pod A direct worker, Phase 1 Target 2: Schatten-p block functional G_p",
+  "phase": "phase1",
+  "objects": [
+    {
+      "name": "G_p: fractional (block d-representation) Schatten-p fitting functional",
+      "definition": "For graph G on n vertices and p>0: G_p(G) = inf over d>=1 and d-representations M in C^{nd x nd} (blocks indexed by V x [d], M_vv=I_d, M_uv=0_d for every ordered non-edge u!=v) of ||M||_p^p / d, where ||M||_p^p = sum_i sigma_i(M)^p (0^p:=0).",
+      "laws": {
+        "normalization": "alpha(G) <= G_p(G) for all p>0: for an independent set I, M_II=I_{|I|d}; submatrix log-majorization s(B) <=_log s(A) gives (1/d) sum sigma_i(M)^p >= |I|.",
+        "monotonicity": "Induced-subgraph monotone (and complement-homomorphism monotone where the pullback maps nonedges to nonedges); strong-product compatible.",
+        "submultiplicativity": "G_p(G boxtimes H) <= G_p(G) G_p(H) for all p>0: if M is a d1-representation of G and N a d2-representation of H then M tensor N is a d1*d2-representation of G boxtimes H and Schatten norms multiply."
+      },
+      "calibration": {
+        "limits": "G_p(G)=n for p>=1. G_p(G) -> H_f(G) as p->0+ (fractional Haemers).",
+        "C5": "G_p(C5) >= sqrt(5) (from alpha(C5^2)=5 and multiplicativity); explicit clique witness gives G_p(C5) <= 2.5*2^p; numerical upper bounds at p=0.02..0.75 from 2.5349..4.2045.",
+        "C7": "certified lower bound G_p(C7)>=3.2588407547461085; exact clique witness gives G_p(C7) <= 3.5*2^p for all p>0 (3.51215 at p=0.005, 3.75121 at p=0.1, 4.02044 at p=0.2, 4.94975 at p=0.5, 6.76155 at p=0.95).",
+        "G27": "p->0 limit H_f(G27) <= minrank(G27)=7 < vartheta(G27)=9; p>=1 gives 27."
+      }
+    },
+    {
+      "name": "W_q: explicit clique-partition d=2 representation of odd cycles (exact certificate)",
+      "definition": "Vertices (i,a) in Z_q x {0,1}, P_i={(i,0),(i+1,1)} (mod q), N_q=sum_{i=0}^{q-1} 1_{P_i}1_{P_i}^T in {0,1}^{2q x 2q}.",
+      "laws": {
+        "normalization": "N_q is a valid d=2 representation (diagonal blocks I_2, nonedge blocks zero), so its value ||N_q||_p^p/2 = (q/2)*2^p is an upper bound on G_p(C_q); rank(N_q)=q gives H_f(C_q)<=q/2.",
+        "monotonicity": "Not applicable (single witness).",
+        "submultiplicativity": "Tensor powers of the witness give the same normalized bound (multiplicativity of G_p)."
+      },
+      "calibration": {
+        "exact": "N_q symmetric integer matrix with N_q^2 = 2 N_q and tr N_q = 2q, hence eigenvalues/singular values are 2 (multiplicity q) and 0 (multiplicity q); verified with Python integer arithmetic for q=5,7 in outputs/clique_rep_certificate.json.",
+        "bound": "G_p(C7) <= (7/2) 2^p with rigorous rational interval certificates for p=r/s (width 2.8e-27 at 90 bits)."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "P1-W4-C1",
+      "statement": "G_p satisfies normalization alpha(G)<=G_p(G), induced-subgraph monotonicity, and strong-product submultiplicativity G_p(G boxtimes H)<=G_p(G)G_p(H); G_p(G)=n for p>=1; G_p->H_f as p->0+.",
+      "status": "proved",
+      "evidence": "Phase 1 README section 1; Phase 0 README Theorems 2.2-2.5; exact definitions and proofs reproduced."
+    },
+    {
+      "id": "P1-W4-C2",
+      "statement": "The clique-partition matrix N_q is an exact d=2 representation of C_q with N_q^2=2N_q, singular values 2 (q times), rank q. It proves H_f(C_q)<=q/2 and the rigorous bound G_p(C_q)<=(q/2)2^p for all p>0. For C7: G_p(C7)<=3.5*2^p (e.g. 3.5121511198 at p=1/200, 4.0204442425 at p=1/5, 4.9497474683 at p=1/2), with rational interval certificates.",
+      "status": "computer_assisted",
+      "evidence": "scripts/certify_clique_rep.py -> outputs/clique_rep_certificate.json: diag_blocks_I2=True, nonedges_zero=True, N^2=2N=True, trace=14, rank_exact=7 for q=7; rational intervals width 2.8e-27."
+    },
+    {
+      "id": "P1-W4-C3",
+      "statement": "Block-circulant (Z7-Fourier) d-representations for d=1..5 and d=7 never beat the d=2 clique witness: best values found were 5.0632 (d=1,p=.05), 3.51215 (d=2,p=.005, exactly the witness), 5.8150 (d=3,p=.5), 6.0236 (d=4,p=.5), 6.0509 (d=5,p=.5), 6.0115 (d=7,p=.5).",
+      "status": "numerical",
+      "evidence": "scripts/gp_blockcirculant.py -> outputs/gp_blockcirculant.json; scripts/gp_blockcirculant_d7.py -> outputs/gp_blockcirculant_d7.json; analytic gradients checked by scripts/check_bc_grad.py (err ~1e-9)."
+    },
+    {
+      "id": "P1-W4-C4",
+      "statement": "Global Monte Carlo over general d=2 (7000 samples incl. 3000 block-similarity transforms DND^{-1} of the clique witness) and d=3 (1500 samples) found no value below the clique profile: d=2 best min-over-p 3.512637 (top candidates match the witness profile), d=3 best 6.8854. Differential evolution over a wide box at p=.05,.2,.5 gave much worse values (7.30,8.19,10.42), failing to find the sparse basin.",
+      "status": "numerical",
+      "evidence": "scripts/gp_global_scan.py -> outputs/gp_global_scan.json; scripts/diffev_gp.py -> outputs/diffev_gp.json."
+    },
+    {
+      "id": "P1-W4-C5",
+      "statement": "In the PSD weighted fractional-clique-cover subclasses (all singletons and copy-distinct edge cliques): for d=2 (301 LP vertices, SLSQP from 40 starts per p) best values equal 3.5*2^p at each p (e.g. 3.512151 at p=.005, 4.949747 at p=.5), never beating the clique witness; for d=4 (140 weights, 28 exact-cover constraints, 120 LP vertices, 10 starts per p) best values were 4.0104,4.0419,4.2153,4.4461,5.2426 at p=.005,.02,.1,.2,.5, all worse than the d=2 clique bound.",
+      "status": "computer_assisted",
+      "evidence": "scripts/gp_weighted_cliques.py -> outputs/gp_weighted_cliques.json; scripts/gp_weighted_cliques_d4.py -> outputs/gp_weighted_cliques_d4.json."
+    },
+    {
+      "id": "P1-W4-C6",
+      "statement": "Rigorous bounds for C7: 3.2588407547461085 <= G_p(C7) <= 3.5*2^p for all p in (0,1); the lower bound comes from alpha/power bounds (G_p(C7)>=max(3,sqrt10,33^(1/3),Theta_lo)) and the upper from the clique witness. All certified/sampled upper bounds remain strictly above theta(C7)=3.3176672073940954; no d-representation with G_p value below theta(C7) was found.",
+      "status": "computer_assisted",
+      "evidence": "scripts/gp_lower_bounds.py -> outputs/gp_lower_bounds.json; outputs/clique_rep_certificate.json; outputs/gp_seeded_basin.json."
+    },
+    {
+      "id": "P1-W4-C7",
+      "statement": "CORRECTION (revised, per Pod V audit): the Phase-0 proof of 'G_p(G)>=n^p for 0<p<1' is incomplete because the trace/nuclear bound only gives (1/d)sum sigma_i^p >= (nd)^p/d = n^p d^{p-1} for fixed d (equal to n^p only at d=1). The previously reported counterexample is arithmetically wrong: for U = n stacked d x d unitaries, U^*U=n I_d, so M=U U^* has nonzero singular values n with multiplicity d and ||M||_p^p/d = d n^p/d = n^p, NOT n^{p/2}; e.g. n=3,d=2,p=1/2 gives sqrt(3)=n^p. Hence G_p(G)>=n^p is NOT refuted; it remains OPEN/unrefuted for d>1. The single-matrix F_p retains the proved bound F_p>=n^p (no division by d). Currently proved uniform lower bounds for G_p are only alpha(G), alpha(G^{boxtimes m})^{1/m}, and the fixed-d trace bound.",
+      "status": "proved",
+      "evidence": "Phase 1 README section 1 (revised correction paragraph); arithmetic check U^*U=n I_d and spectrum of UU^* = n (multiplicity d) + zeros, so value n^p; no effect on the C7/C5 upper bounds or certified corridor."
+    },
+    {
+      "id": "P1-W4-C8",
+      "statement": "Theorem attempt: no proof and no counterexample for G_p(G)>=H_f(G) (form A) or G_p(C7)>=theta(C7) (form B). Naive singular-value/nuclear arguments do not suffice because sum sigma_i^p is not lower-bounded by rank when some sigma_i<1; the independent-set, trace and power bounds only reach 3.25884 < theta. All searched families are consistent with G_p(C7) being at least 3.5 in the p->0 limit and at least 3.5*2^p being minimal among found representations.",
+      "status": "conjecture",
+      "evidence": "Phase 1 README section 3; proof-obstruction analysis; numerical searches C3-C6; seeded basin search d=2/d=4 (outputs/gp_seeded_basin.json) returns the witness value with improved=false for every seed and p."
+    }
+  ],
+  "blockers": [
+    "Missing lemma (form A): prove G_p(G)>=H_f(G) for all graphs G and p in (0,1). Would give G_p(C7)>=7/2>theta(C7) and close Target 2.",
+    "Missing lemma (form B): prove directly G_p(C7)>=theta(C7) for all p in (0,1), e.g. via a singular-value majorization/interpolation inequality using M_vv=I_d and non-edge zeros plus the C7 cycle structure.",
+    "Disproof route: exhibit an explicit d-representation (any d, non-PSD allowed) with sum sigma_i(M)^p/d < theta(C7) for some p∈(0,1), certified with rational/interval arithmetic. All searches so far fail; the best rigorous upper bound remains 3.5*2^p.",
+    "The infimum over d-representations is nonconvex and unbounded in matrix entries; no global infeasibility certificate for values below theta is known."
+  ],
+  "artifacts": [
+    "runs/phase1/pod_a_algebraic/agents/c7-a-w4/README.md",
+    "runs/phase1/pod_a_algebraic/agents/c7-a-w4/submission.json",
+    "runs/phase1/pod_a_algebraic/agents/c7-a-w4/scripts/certify_clique_rep.py",
+    "runs/phase1/pod_a_algebraic/agents/c7-a-w4/scripts/gp_blockcirculant.py",
+    "runs/phase1/pod_a_algebraic/agents/c7-a-w4/scripts/gp_blockcirculant_d7.py",
+    "runs/phase1/pod_a_algebraic/agents/c7-a-w4/scripts/gp_global_scan.py",
+    "runs/phase1/pod_a_algebraic/agents/c7-a-w4/scripts/gp_weighted_cliques.py",
+    "runs/phase1/pod_a_algebraic/agents/c7-a-w4/scripts/gp_weighted_cliques_d4.py",
+    "runs/phase1/pod_a_algebraic/agents/c7-a-w4/scripts/gp_seeded_basin.py",
+    "runs/phase1/pod_a_algebraic/agents/c7-a-w4/scripts/diffev_gp.py",
+    "runs/phase1/pod_a_algebraic/agents/c7-a-w4/scripts/gp_lower_bounds.py",
+    "runs/phase1/pod_a_algebraic/agents/c7-a-w4/scripts/check_bc_grad.py",
+    "runs/phase1/pod_a_algebraic/agents/c7-a-w4/scripts/validate_deliverables.py",
+    "runs/phase1/pod_a_algebraic/agents/c7-a-w4/outputs/clique_rep_certificate.json",
+    "runs/phase1/pod_a_algebraic/agents/c7-a-w4/outputs/gp_blockcirculant.json",
+    "runs/phase1/pod_a_algebraic/agents/c7-a-w4/outputs/gp_blockcirculant_d7.json",
+    "runs/phase1/pod_a_algebraic/agents/c7-a-w4/outputs/gp_global_scan.json",
+    "runs/phase1/pod_a_algebraic/agents/c7-a-w4/outputs/gp_weighted_cliques.json",
+    "runs/phase1/pod_a_algebraic/agents/c7-a-w4/outputs/gp_weighted_cliques_d4.json",
+    "runs/phase1/pod_a_algebraic/agents/c7-a-w4/outputs/gp_seeded_basin.json",
+    "runs/phase1/pod_a_algebraic/agents/c7-a-w4/outputs/diffev_gp.json",
+    "runs/phase1/pod_a_algebraic/agents/c7-a-w4/outputs/gp_lower_bounds.json"
+  ],
+  "verdict": "No strict Theta(C7) bound below vartheta(C7)=3.3176672073940954 obtained on Target 2. The Schatten-p block functional G_p remains a valid submultiplicative normalized functional with exact limit H_f(C7)=7/2 as p->0+ and explicit exact d=2 clique witness bound G_p(C7)<=(7/2)2^p (rigorous rational intervals). Extensive Phase 1 searches over block-circulant/Fourier ansatze d=1..5 and d=7, general d=2,d=3 Monte Carlo with block-similarity orbit, PSD weighted fractional-clique covers d=2 and d=4, differential evolution, and seeded d=2/d=4 basin searches found no representation beating the clique witness or any value below theta(C7) or below 3.5. Correction to the Phase 0 lower-bound status: the trace argument only gives (1/d)sum sigma_i^p >= n^p d^{p-1}; the attempted K_n counterexample M=U U^* actually has singular values n (multiplicity d) and value n^p, so G_p>=n^p is open/unrefuted, not false. With only proved bounds the rigorous window is [3.2588407547461085, 3.5*2^p] (conditional on G_p>=n^p one would additionally get G_p(C7)>=7^p, exceeding theta for p>=log_7(theta)~0.616). The theorem G_p>=H_f remains open with no proof or counterexample; the key missing lemma is a singular-value majorization/interpolation lower bound exploiting M_vv=I_d and non-edge zeros."
+}

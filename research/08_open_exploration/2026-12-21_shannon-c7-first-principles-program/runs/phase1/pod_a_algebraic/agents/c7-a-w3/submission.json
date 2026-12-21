@@ -1,0 +1,108 @@
+{
+  "agent": "c7-a-w3",
+  "phase": "phase1",
+  "pod": "pod_a_algebraic",
+  "parent": "c7-pod-a",
+  "timeline": "tree-6be26c8968d658d3",
+  "task": "task-54",
+  "assignment": "Theta_box power-law obstruction/lower-bound side: rigorous lower bounds on r_+(C7^n), rank-constrained SDP at C7^4 near 107..120, and algebraic improvements of the block-simplex/clique-cover lift.",
+  "objects": [
+    {
+      "name": "r_plus_box_secant",
+      "definition": "r_+(G)=min{rank X: X>=0 PSD, X_uu>0 all u, X_uv<0 for every non-edge uv}; Phi_box=1+r_+; Theta_box(G)=liminf_n Phi_box(G^boxtimes n)^(1/n). alpha(G)<=1+r_+(G).",
+      "laws": {
+        "normalization": "proved: alpha(G)<=1+r_+(G), hence r_+(G)>=alpha(G)-1 (negative-obtuse/PSD M-matrix rank argument); Theta_box(G)>=Theta(G)",
+        "monotonicity": "r_+ is monotone under induced subgraphs and under adding edges; not submultiplicative under boxtimes (r_+(C7)=2, r_+(C7^2)>=9)",
+        "submultiplicativity": "FALSE for 1+r_+: (1+r_+(C7))^2=9<10<=1+r_+(C7^2)"
+      },
+      "calibration": {
+        "alpha_C7^n": "3,10,33,108 for n=1..4 (prior anchors)",
+        "r_plus_lower": "2,9,32,107 (=alpha-1, only strong rigorous bound)",
+        "r_plus_upper": "2,10,41,153 (n=1..4; 2 and 10 finite witnesses, 41 reconstructed and certified here, 153 from 2+2 lift)",
+        "Theta_box": "open liminf; finite roots 3, sqrt(11)=3.3166247904<theta, 42^(1/3)=3.476>theta, 154^(1/4)=3.5227>theta"
+      }
+    },
+    {
+      "name": "block_simplex_clique_cover_lift",
+      "definition": "If H has a clique partition into m cliques and G has a strict vector coloring in dimension s=r_+(G) (s=0 for clique), then r_+(G boxtimes H)<=m*(s+1)-1. For C7^k and C7^j: r_+(C7^{k+j})<=m_k*(r_+(C7^j)+1)-1.",
+      "laws": {
+        "normalization": "certified construction: gives a valid PSD sign fitting of the stated dimension (verified for V_41 with integer x10000 certificate on all 54194 non-edges)",
+        "monotonicity": "not applicable (construction)",
+        "submultiplicativity": "asymptotically cannot beat theta: clique-cover root m_k^(1/k)>=7/2=3.5>theta, and the lift value is a weighted geometric mean of m_k^(1/k) and the base strict-rank root; so it cannot lower the liminf below the better ingredient and cannot create a sub-theta rate"
+      },
+      "calibration": {
+        "m_1": "4 exact (MILP optimal; fractional 3.5)",
+        "m_2": "14 exact (MILP optimal; fractional 12.25)",
+        "m_3": "49 <= m_3 <= 56 (slice lower 49; fractional 42.875; explicit product cover 56; MILP 120s incumbent 56)",
+        "lift_upper_bounds_C7^n": "n=1:2, n=2:11 via lift (witness gives10), n=3:41, n=4:153, n=5:587, n=6:2155",
+        "fractional_ideal_n4": "min over splits = 127.625 > 120 = 11^2-1 (split 3+1: 42.875*3-1), so even fractional/overlap clique-cover idealization cannot certify r_+(C7^4)<=120"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "W3P1-C1",
+      "statement": "r_+(C7^n) >= alpha(C7^n)-1 = 2,9,32,107 for n=1..4 (proved via negative-obtuse/PSD rank bound); this is the only strong rigorous lower bound obtained.",
+      "status": "proved",
+      "evidence": "README section 3; prior alpha anchors 3,10,33,108; outputs/psd_lower_bound_screen.json"
+    },
+    {
+      "id": "W3P1-C2",
+      "statement": "Clique cover numbers: m_1=4 exact, m_2=14 exact, 49<=m_3<=56; fractional clique cover chi_fbar(C7^k)=(7/2)^k exactly.",
+      "status": "computer_assisted",
+      "evidence": "outputs/lift_and_cover_bounds.json; HiGHS MILPs d=1,2 optimal, d=3 LP/slice/explicit product cover; prior Stage-18 lower argument"
+    },
+    {
+      "id": "W3P1-C3",
+      "statement": "Block-simplex lift: explicit V_41 for C7^3 reconstructed, rank 41, all non-edge dots <0 (max -0.01317255), integer x10000 certificate; lift gives r_+(C7^4)<=153, r_+(C7^5)<=587, r_+(C7^6)<=2155.",
+      "status": "computer_assisted",
+      "evidence": "outputs/lift_and_cover_bounds.json and run log"
+    },
+    {
+      "id": "W3P1-C4",
+      "statement": "Even the fractional-cover idealization of the lift yields at least 127.625 at n=4 (>120=11^2-1), so no algebraic improvement of clique-cover/simplex-balance type can certify the power-law target r_+(C7^4)<=120 or r_+(C7^{2k})<=11^k-1 by lifting alone.",
+      "status": "proved",
+      "evidence": "README sections 2.4-2.5; outputs/lift_and_cover_bounds.json fractional_ideal_n4"
+    },
+    {
+      "id": "W3P1-C5",
+      "statement": "Asymptotically the lift cannot beat theta(C7): for any split n=k+j the root is a weighted geometric mean of m_k^{1/k}>=3.5>theta and the base strict-rank root; it cannot lower the liminf below the better ingredient.",
+      "status": "proved",
+      "evidence": "README section 2.5"
+    },
+    {
+      "id": "W3P1-C6",
+      "statement": "The power-law target r_+(C7^4)<=120 is neither certified nor falsified: 107 <= r_+(C7^4) <= 153. It is falsified if r_+(C7^4)>=121 (or liminf(1+r_+)^{1/n}>=theta); it is certified if an explicit rank<=120 fitting exists for C7^4.",
+      "status": "conjecture",
+      "evidence": "outputs/psd_lower_bound_screen.json; open heavy computation"
+    },
+    {
+      "id": "W3P1-C7",
+      "statement": "Forster-type bound on the natural sign matrix M=2(I+A_G)-J gives only ~1.0-1.6 for n=1..4; adjacency inertia gives an independence upper bound not a lower bound on r_+; trace/Cauchy-Schwarz bound is trivial; fractional/vector chromatic bounds collapse to alpha-1. No standard inequality beats alpha-1.",
+      "status": "computer_assisted",
+      "evidence": "outputs/psd_lower_bound_screen.json"
+    },
+    {
+      "id": "W3P1-C8",
+      "statement": "Rank-constrained SDP/dual feasibility for C7^4 at r=107..120 was NOT run; no infeasibility certificate or witness at r<=120 was obtained.",
+      "status": "refuted",
+      "evidence": "status recorded in outputs/psd_lower_bound_screen.json c7four_status; 2401 vertices, ~2.78e6 non-edges, ~2.6-2.9e5 factorization variables; heavy open computation"
+    }
+  ],
+  "blockers": [
+    "Power-law obstruction/construction: need either an explicit strict-rank witness r_+(C7^{2k})<=11^k-1 for infinitely many k (k=2: r_+(C7^4)<=120), or a proof r_+(C7^4)>=121 / liminf(1+r_+)^{1/n}>=theta. Block-simplex/clique-cover lift insufficient: integral gives153, fractional ideal min127.625>120, asymptotic clique-cover rate >=3.5>theta.",
+    "Rank-constrained SDP for C7^4 at ranks 107..120 not solved: 2401 vertices, ~2.78e6 non-edge constraints, ~2.6-2.9e5 variables; no certificate or witness obtained.",
+    "m_3 exact value open: 49<=m_3<=56; if m_3=49 then split (3,1) gives r_+(C7^4)<=146 (still >120)."
+  ],
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/lift_and_cover_bounds.py",
+    "scripts/psd_lower_bound_screen.py",
+    "outputs/lift_and_cover_bounds.json",
+    "outputs/lift_and_cover_bounds.run.log",
+    "outputs/psd_lower_bound_screen.json",
+    "outputs/psd_lower_bound_screen.run.log"
+  ],
+  "verdict": "Phase 1 close-out: no rigorous lower bound on r_+(C7^n) beyond alpha-1=2,9,32,107; rank-constrained C7^4 SDP at r=107..120 not run (no certificate/witness). Block-simplex/clique-cover lift cannot beat theta: clique cover rate >=3.5>theta and the lift is a weighted geometric mean; best certified lift gives r_+(C7^4)<=153 and even the fractional-cover idealization has minimum 127.625>120. Power-law target r_+(C7^{2k})<=11^k-1 is OPEN (not falsified, not certified); bracket 107<=r_+(C7^4)<=153. Missing lemma: explicit rank<=120 C7^4 fitting, or proof r_+(C7^4)>=121 / liminf>=theta."
+}

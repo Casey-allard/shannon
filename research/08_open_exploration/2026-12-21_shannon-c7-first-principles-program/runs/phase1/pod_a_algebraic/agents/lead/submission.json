@@ -1,0 +1,20 @@
+{
+  "agent": "c7-pod-a",
+  "role": "lead",
+  "phase": "phase1",
+  "tree": "tree-6be26c8968d658d3",
+  "shared_task": "task-54",
+  "objects": [
+    {"name": "G_p general d=2 multistart search", "definition": "real d=2 block representations of C7, 56 free parameters", "calibration": {"p_grid": [0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5], "best_values_equal_witness": [3.512151119783259, 3.524344425198516, 3.548858179265102, 3.6234272334448216, 3.751207118877026, 4.02044424248959, 4.309005446707207, 4.94974858209067], "below_theta": false}, "status": "numerical"},
+    {"name": "G_p spectral relaxation diagnostic", "definition": "min sum sigma^p/d s.t. sum sigma=7d, top-3d product>=1, rank>=7d/2 (optional sigma<=3)", "status": "numerical diagnostic; shows naive singular-value constraints insufficient at d=2, p in [.05,.2]"},
+    {"name": "independent verification of C7^4 rank-146 witness", "definition": "load w1 witness_C7_4_rank146.npy; verify Gram sign/rank", "calibration": {"n_vertices": 2401, "n_unordered_nonedges": 2785160, "max_nonedges": -1, "min_nonedges": -90099952, "diag_min": 99993674, "diag_max": 100009372, "rank_float": 146, "rank_mod_1000000007": 146}, "status": "computer-assisted PASS"}
+  ],
+  "claims": [
+    {"id": "PL-P1", "statement": "witness_C7_4_rank146.npy is an integer strict Gram of C7^4, rank 146: r_+(C7^4)<=146", "status": "computer-assisted", "evidence": "outputs/lead_c74_verification (inline; see PHASE1_RESULTS)"},
+    {"id": "PL-P2", "statement": "general real d=2 G_p search at p=.005..0.5 finds only clique witness values 3.5*2^p; none below theta", "status": "numerical", "evidence": "outputs/gp_d2_general_search.json"},
+    {"id": "PL-P3", "statement": "trace+Fan+rank spectral relaxation admits <theta at d=2 for p in [.05,.2]; naive spectral inequalities insufficient", "status": "numerical diagnostic", "evidence": "outputs/gp_spectral_relax.json"}
+  ],
+  "blockers": ["G_p>=theta / G_p>=H_f missing lemma; Theta_box power law missing; w3 rank-constrained SDP not run"],
+  "artifacts": ["scripts/clique_cover_search.py", "scripts/gp_d2_search.py", "scripts/gp_spectral_relax.py", "scripts/build_phase1_report.py", "outputs/clique_cover_c73_heuristic.json", "outputs/gp_d2_general_search.json", "outputs/gp_spectral_relax.json"],
+  "verdict": "Lead Phase-1 contributions: verified r_+(C7^4)<=146; G_p search no sub-theta; spectral diagnostic."
+}
