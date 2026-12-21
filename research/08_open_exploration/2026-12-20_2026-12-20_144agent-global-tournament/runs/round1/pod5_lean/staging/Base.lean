@@ -409,22 +409,18 @@ def strongProdAssoc {V : Type u} {W : Type v} {X : Type w}
   right_inv _ := rfl
   map_adj_iff := by
     intro ⟨⟨a₁, b₁⟩, c₁⟩ ⟨⟨a₂, b₂⟩, c₂⟩
-    simp only [strongProd_adj]
-    constructor
-    · rintro ⟨hne, hG, hHK⟩
-      have hne' : ((a₁, b₁), c₁) ≠ ((a₂, b₂), c₂) := by
-        intro h; cases h; exact hne rfl
-      refine ⟨hne', ?_, ?_⟩
-      · rcases hHK with hpair | ⟨_, hH, _⟩
-        · cases hpair; exact Or.inl (by
-            rcases hG with ha | hGa
-            · exact Prod.ext ha rfl
-            · exact False.elim (by
-                -- wait: a₁ ≠ a₂ means we want Or.inr!
-                sorry))
-        · sorry
-      · sorry
-    · sorry
+    have hne : (a₁, (b₁, c₁)) ≠ (a₂, (b₂, c₂)) ↔ ((a₁, b₁), c₁) ≠ ((a₂, b₂), c₂) :=
+      not_congr ⟨fun h => by cases h; rfl, fun h => by cases h; rfl⟩
+    simp only [strongProd_adj, hne]
+    refine and_congr_right fun _ => ?_
+    change ((a₁ = a₂ ∨ G.Adj a₁ a₂) ∧
+      ((b₁, c₁) = (b₂, c₂) ∨ (H ⊠ K).Adj (b₁, c₁) (b₂, c₂))) ↔
+      (((a₁, b₁) = (a₂, b₂) ∨ (G ⊠ H).Adj (a₁, b₁) (a₂, b₂)) ∧
+      (c₁ = c₂ ∨ K.Adj c₁ c₂))
+    rw [eq_or_strongProd_adj_classical (G := H) (H := K),
+        eq_or_strongProd_adj_classical (G := G) (H := H), and_assoc]
+
+/-- Commutativity isomorphism `G ⊠ H ≃g H ⊠ G`. -/
 def strongProdComm {V : Type u} {W : Type v}
     (G : SimpleGraph V) (H : SimpleGraph W) : G ⊠ H ≃g H ⊠ G where
   toFun p := (p.2, p.1)
