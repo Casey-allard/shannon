@@ -3,7 +3,7 @@
 **Date:** 2026-12-21. **Team:** Pods E,V.
 **Verdict:** no solution; corridor unchanged
 `3.2588407547461085 ≤ Θ(C7) ≤ ϑ(C7)=3.3176672073940954`.
-Pod V Phase-15 ledger: 19 entries, **0 solution claims**.
+Pod V Phase-15 ledger: 25 entries, **0 solution claims**.
 
 ## Support-size lower bound is invalid
 

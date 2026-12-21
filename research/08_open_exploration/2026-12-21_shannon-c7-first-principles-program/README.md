@@ -117,7 +117,7 @@ Dated entries, newest last. Record negative results too.
   Pod V: 37 entries, 0 solution claims. See `PHASE14_SYNTHESIS.md`.
 - **2026-12-21 17:35 EST (Phase 15)** — Support-size `H(Y|X)≥E L(a)` route
   refuted (direction error; global H×H n6 counterexample). R_phi/R2 remain
-  valid and positive at all tests, still unproved uniformly. Pod V: 19
+  valid and positive at all tests, still unproved uniformly. Pod V: 25
   entries, 0 solution claims. See `PHASE15_SYNTHESIS.md`.
 
 ## Claims

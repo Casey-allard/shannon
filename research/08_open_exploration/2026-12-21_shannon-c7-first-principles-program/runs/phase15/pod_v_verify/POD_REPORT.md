@@ -1,11 +1,11 @@
 # POD_REPORT — Pod V: Phase-15 sequential-entropy/support-bound audit
 
 - Campaign: `2026-12-21_shannon-c7-first-principles-program`; **phase 15**; pod `pod_v_verify`; lead `c7-pod-v`; same 6-member roster; tree-6be26c8968d658d3; **shared task-116**.
-- Generated (UTC): 2026-12-21T22:37:12+00:00. Companions: `POD_REPORT.json`, `PHASE15_VERIFICATION.md`, `CLAIM_LEDGER.md/json`, `ROSTER.json`.
+- Generated (UTC): 2026-12-21T22:37:36+00:00. Companions: `POD_REPORT.json`, `PHASE15_VERIFICATION.md`, `CLAIM_LEDGER.md/json`, `ROSTER.json`.
 
 ## 0. Answer: does any complete proof of Theta(C7) exist?
 
-**NO.** Phase-15 audited Pod E sequential-entropy support/simple-bound proof attempts. **The proposed support-size bound H(Y|X)≥E[L(a)] is REFUTED in direction: fixed-(X,a) support C(n,a)2^a gives only H(Y|X,a)≤E[L(a)] (upper bound); H(Y|X)≥H(Y|X,a) does not give ≥E[L(a)].** Synthetic general counterexample and, decisively, **exact global u1 minimizer H×H n=6: E[L]=2.1969647949 > H(Y|X)=1.4881433648; Sgap=1.2968907009 > actual gap H−L=.588069271; H−L≥Sgap FALSE.** Sgap positivity is empirical diagnostic only; Sgap≥κμ is algebra about the heuristic only; no uniform Λ≥Λ0>0 proved (known min Λ=.129620369 at p* n3 s=.6; s=1 codes Λ=0 outside window). Pod E corrected root docs17:34:49 retracting all Sgap-bound wording. **R_phi/R2 remain valid lower bounds, positive at all tested candidates but UNPROVED uniformly; no R_phi≤0 counterexample; H×H does not refute R_phi (Rφ=+.304981326>0).** No theta-tightness/Θ(C7) bound; corridor unchanged; **NO complete proof.** Phase-15 ledger: **19 entries, 0 solution claims**; classes: `OPEN`=2`, `OVERCLAIM`=1`, `PRIOR_ART`=2`, `REFUTED`=8`, `VALID_FRAGMENT`=6`.
+**NO.** Phase-15 audited Pod E sequential-entropy support/simple-bound proof attempts. **The proposed support-size bound H(Y|X)≥E[L(a)] is REFUTED in direction: fixed-(X,a) support C(n,a)2^a gives only H(Y|X,a)≤E[L(a)] (upper bound); H(Y|X)≥H(Y|X,a) does not give ≥E[L(a)].** Synthetic general counterexample and, decisively, **exact global u1 minimizer H×H n=6: E[L]=2.1969647949 > H(Y|X)=1.4881433648; Sgap=1.2968907009 > actual gap H−L=.588069271; H−L≥Sgap FALSE.** Sgap positivity is empirical diagnostic only; Sgap≥κμ is algebra about the heuristic only; no uniform Λ≥Λ0>0 proved (known min Λ=.129620369 at p* n3 s=.6; s=1 codes Λ=0 outside window). Pod E corrected root docs17:34:49 retracting all Sgap-bound wording. **R_phi/R2 remain valid lower bounds, positive at all tested candidates but UNPROVED uniformly; no R_phi≤0 counterexample; H×H does not refute R_phi (Rφ=+.304981326>0).** No theta-tightness/Θ(C7) bound; corridor unchanged; **NO complete proof.** Phase-15 ledger: **25 entries, 0 solution claims**; classes: `OPEN`=2`, `OVERCLAIM`=1`, `PRIOR_ART`=4`, `REFUTED`=9`, `VALID_FRAGMENT`=9`.
 
 ## 1. Support-size bound refuted / Sgap diagnostics
 
@@ -27,7 +27,7 @@ WHAT REMAINS VALID BUT UNPROVED — Phase14 sequential full-row entropy bounds R
 ## 4. Worker deliverables
 
 - `c7-v-w1`: README=True, submission.json=True, submission.md=True, scripts=True, outputs=True, reported_items=0
-- `c7-v-w2`: README=False, submission.json=True, submission.md=False, scripts=True, outputs=True, reported_items=6
+- `c7-v-w2`: README=True, submission.json=True, submission.md=True, scripts=True, outputs=True, reported_items=6
 - `c7-v-w3`: README=True, submission.json=True, submission.md=True, scripts=True, outputs=True, reported_items=4
 - `c7-v-w4`: README=True, submission.json=True, submission.md=True, scripts=True, outputs=True, reported_items=5
 - `c7-v-w5`: README=True, submission.json=True, submission.md=True, scripts=True, outputs=True, reported_items=4
