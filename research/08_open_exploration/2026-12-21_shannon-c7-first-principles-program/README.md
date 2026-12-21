@@ -106,6 +106,11 @@ Dated entries, newest last. Record negative results too.
   n=2 B&B LB
   correction (invalid 1/16). Pod V: 31 entries, 0 solution claims.
   See `PHASE12_SYNTHESIS.md`.
+- **2026-12-21 17:12 EST (Phase 13)** — All six θ-tight m=4 quotients now
+  α≤15; five exact (15,14,14,15,15) and (0,1,1,2) in {14,15}. m=5 line
+  quotients: 12 θ-tight but α lower only 28–38 vs θ≈57.4; no promising
+  higher quotient. Pod V: 36 entries, 0 solution claims.
+  See `PHASE13_SYNTHESIS.md`.
 
 ## Claims
 

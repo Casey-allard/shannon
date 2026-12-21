@@ -1,0 +1,56 @@
+{
+  "name": "c7-l-w2",
+  "role": "direct worker, Pod L, Phase 13",
+  "direction": "Support exact alpha closure for m=4 quotient graphs: verify 15/16 witnesses and MILP statuses, clarify origin of upper16 and alpha(C7^4) bounds, analyze Aut/symmetry breaking for MILP, check theta for deg74 and others.",
+  "status": "Phase 13 converged. All available 14/15 witnesses verified; no 16-set. Certified upper16 comes from lift + certified alpha(C7^4)<=112 (not 108; 108 is only lower and its exact-15 use was retracted). Lead phase13 MILP output is invalid. Aut/affine orders and theta table reported.",
+  "claims": [
+    {
+      "id": "P13-witnesses",
+      "statement": "Independently rebuilt all quotient graphs and verified every available witness: w5 sizes 15 for (1,1,2,3),(1,1,1,2), 14 for (1,1,1,3),(0,1,2,3),(1,1,2,2); w3 15-set for (1,1,2,3) with its own HiGHS MILP status kOptimal incumbent15 upper15.00000000000004 (78.3s,343 vertices,13720 edges); w1 15-sets for (1,2,5,5),(1,5,1,4),(1,1,6,5) and 14-sets for (0,1,5,4),(1,4,3,1). All 0 conflicts. No 16-set witness found.",
+      "status": "exact pairwise verification (our own quotient graphs); w3 MILP status recorded from its run",
+      "evidence": "outputs/alpha_witness_verification.json; scripts/verify_alpha_witnesses.py"
+    },
+    {
+      "id": "P13-upper16-origin",
+      "statement": "Authoritative record: 108 <= alpha(C7^4) <= 112 (Lean upper114); 108 is a lower bound, NOT exact (P12-CORR-ALPHA108). Lifting an independent m-set of Q_H to a 7m code in C7^4 gives 7m<=alpha(C7^4). With certified upper112: m<=16 (this is the origin of upper16). Bare Lovasz theta gives alpha(Q_H)<=floor(17.307456)=17. The previously reported <=15 used invalid exact108 and is retracted. Per-graph Phase13 w4 MILP logs at snapshot show intermediate BestBound ~-16.0345 for deg68 (=> alpha<=16) and ~-15.5122 for deg74 (=> alpha<=15), not certified final results.",
+      "status": "bounds derived from Phase12 authoritative alpha(C7^4) interval; w4 logs intermediate only",
+      "evidence": "README.md section 2; outputs/phase13_summary.json; PHASE12_SYNTHESIS.md"
+    },
+    {
+      "id": "P13-lead-milp-invalid",
+      "statement": "Phase13 lead output runs/phase13/.../c7-pod-l/outputs/alpha_1_1_1_3.json is INVALID: reports kOptimal with size343/all vertices and bad_pairs=13377=all edges. The HiGHS row construction is buggy; no alpha conclusion may be drawn (neither exact15 nor 16).",
+      "status": "independent audit rejection",
+      "evidence": "README.md section 2; inspected alpha_1113.out/json and scripts/alpha_milp.py"
+    },
+    {
+      "id": "P13-theta",
+      "statement": "Theta table for all 8 signed-permutation reps: deg74 H=(0,1,1,3) has Lovasz theta=16.5768640430, Schrijver theta'=15.3670249893 (not theta-tight); deg62 H=(0,0,1,2) theta=theta'=11.0069156990; six reps have Lovasz theta=17.307456172184565: [0,1,2,3] deg80, [1,1,1,2] deg72, [1,1,1,3] deg78, [0,1,1,2] deg68 (theta'=17.180196), [1,1,2,2] deg76, [1,1,2,3] deg80. theta values are HiGHS LP results; spectra/distinct-eigenvalue ranks unchanged.",
+      "status": "numerical LP (HiGHS) + exact graph/spectral algebra",
+      "evidence": "outputs/phase13_summary.json; phase12 qh4_orbits_theta.json; README section 3"
+    },
+    {
+      "id": "P13-symmetry",
+      "statement": "Every Q_H is Cayley on F7^3: translation group order343 acts regularly, so MILP can fix x0=1 WLOG. Linear stabilizer L_H orders: orbit1 12, orbit2 12, orbit3 12, orbit4 8, orbit6 8, orbit7 4 (tight six); deg74 orbit5 8; deg62 orbit0 2352. Affine group orders 343*|L_H|: 4116,4116,4116,2744,2744,1372 for tight six, 2744 for deg74, 806736 for deg62. These are lower bounds on full Aut (normality not certified). Symmetry breaking: fix0 by translation, then lex/orbit constraints under generators of L_H; deg62 benefits most from its large 2352 stabilizer.",
+      "status": "exact linear-stabilizer computation; full Aut equality not certified",
+      "evidence": "outputs/phase13_summary.json; phase12 qh4_aut_affine.json; outputs/nontight_affine_aut.json; README section 4"
+    }
+  ],
+  "evidence": {
+    "report": "README.md",
+    "summary": "outputs/phase13_summary.json",
+    "scripts": ["scripts/verify_alpha_witnesses.py", "scripts/phase13_audit.py"],
+    "outputs": ["outputs/alpha_witness_verification.json", "outputs/alpha_witness_verification_stdout.txt", "outputs/nontight_affine_aut.json", "outputs/phase13_summary.json"]
+  },
+  "blockers": [
+    "Exact alpha not closed for five theta-tight quotients: only (1,1,2,3) has own-MILP exact15; others remain 15<=alpha<=16 or 14<=alpha<=16 (using certified alpha(C7^4)<=112).",
+    "No 16-set found; no certified direct-MILP upper15 for the remaining brackets in our hands (w4 logs were intermediate).",
+    "Phase13 lead alpha MILP is invalid due to malformed HiGHS rows (size343/all edges); must be corrected/retracted.",
+    "Full Aut order may be larger than affine subgroup; normality not certified. Theta values are numerical LP, not exact rational certificates."
+  ],
+  "next_steps": [
+    "Fix lead alpha MILP row construction; rerun symmetry-broken MILP (x0=1 + L_H lex-leader/orbit pruning) for remaining degrees 72,76,78,80,68.",
+    "Use w4 running direct MILP bounds: if they finish, certify alpha<=16 (deg68) or <=15 (deg74) without alpha(C7^4); combine with verified sets.",
+    "Recompute/certify alpha(C7^4)<=112 origin if desired; upper16 currently relies on that retained certified input.",
+    "Optionally certify full Aut orders/normality of Q_H and exact alpha for the remaining five."
+  ]
+}

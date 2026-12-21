@@ -1,0 +1,50 @@
+{
+  "name": "c7-l-w5",
+  "role": "direct worker Pod L Phase 13",
+  "direction": "Strong bitset ILS/tabu search for 16-sets (or 15 where only 14 known) in six 343-vertex quotient graphs Q_H=C7^4/H; exact witness verification; lifts to C7^4; time-limited B&B upper attempts; no alpha(C7^4)=108 assumption.",
+  "status": "Phase 13 completed: no 16-set found in any of six graphs; verified 15-sets in H=(1,1,1,3) and H=(1,1,1,2) (105-word lifts verified), best 14 in (0,1,2,3),(1,1,2,2),(0,1,1,2),(0,1,1,3) (98-word lifts verified); theta upper bounds 17/17/17/17/17.18/15.367 without alpha(C7^4)=108; B&B upper attempts timed out without proof.",
+  "claims": [
+    {
+      "id": "P13-search",
+      "status": "finite verified witnesses + heuristic search",
+      "statement": "Strong bitset search (120 random greedy seeds + (1->2)-swap improvement + plateau 1-swaps + ruin-and-recreate r=1..8 for 8s per graph; 1500 random greedy+improve recovery seeds per graph; exhaustive (2->3) swap attempts on new bests) on six 343-vertex quotient graphs Q_H. Verified best independent sets (all pairwise conflict-free in exact graph): H=(1,1,1,3):15; H=(1,1,1,2):15; H=(0,1,2,3):14; H=(1,1,2,2):14; H=(0,1,1,2):14; H=(0,1,1,3):14. No 16-set found in any of the six. The 15-set for (1,1,1,3) was recovered during B&B seeding/expansion; witnesses saved outputs/p13_witness_{0..5}.json and p13_m15_{0,1}.json. Phase-12 also has 15 for (1,1,2,3) outside this six list."
+    },
+    {
+      "id": "P13-upper-bounds",
+      "status": "theta bounds + failed time-limited B&B",
+      "statement": "Theta upper bounds without assuming alpha(C7^4)=108: theta=17.3074561722 for the four theta-tight graphs (1,1,1,3),(1,1,1,2),(0,1,2,3),(1,1,2,2); 17.1801961276 for (0,1,1,2); 15.3670249893 for (0,1,1,3). Hence alpha<=17 for five graphs and alpha<=15 for (0,1,1,3). Time-limited exact maximum-clique branch-and-bound on complement(Q_H) (bitset greedy-colouring; budgets 2s each + 12s for (1,1,1,3)) all timed out with no upper proof completed; it found the (1,1,1,3) 15-set and lower bounds 13-15 for others, not upper certificates. No exact alpha(Q_H) proved here."
+    },
+    {
+      "id": "P13-lifts",
+      "status": "exact verification",
+      "statement": "Size-m independent set in Q_H lifts to union of H-cosets, a 7m-word code in C7^4; all lifts verified pairwise conflict-free: 105 words for the two 15-sets, 98 words for the 14-sets. Lift rates (7m)^(1/4): 3.201085873 (m=15), 3.146346284 (m=14), below certified C7 lower bound 3.2588407547. A hypothetical 16-set would lift to 112 words in C7^4; no such witness found; no claim that 112 is impossible since alpha(C7^4)=108 is not assumed."
+    }
+  ],
+  "evidence": [
+    "README.md",
+    "scripts/p13_search.py",
+    "outputs/p13_search.json",
+    "outputs/p13_search.log",
+    "outputs/p13_summary.txt",
+    "outputs/p13_witness_0.json",
+    "outputs/p13_witness_1.json",
+    "outputs/p13_witness_2.json",
+    "outputs/p13_witness_3.json",
+    "outputs/p13_witness_4.json",
+    "outputs/p13_witness_5.json",
+    "outputs/p13_m15_0.json",
+    "outputs/p13_m15_1.json"
+  ],
+  "blockers": [
+    "No 16-set found in any of the six quotient graphs; no 15-set found for the four graphs with best14 by this search (may exist; heuristic finite runs).",
+    "B&B upper proofs all timed out (2-12s budgets); exact alpha(Q_H) unknown for all six. Theta gives upper17 for five and upper15 for (0,1,1,3).",
+    "No exact upper certificate below theta; no assumption alpha(C7^4)=108 used (a 16-set lift to112 words in C7^4 remains unexcluded by these runs).",
+    "Lifts are below certified C7 lower bound 3.2588407547 (rates 3.1463/3.2011), so no corridor improvement; theta-tightness of Q_H remains open."
+  ],
+  "next_steps": [
+    "Run longer/tuned ILS/tabu/SA or symmetry-reduced exact search on the four graphs with best14, especially the theta-tight (0,1,2,3),(1,1,2,2) and (0,1,1,2), and on all six for 16-sets.",
+    "Complete exact B&B/MILP upper proofs for alpha(Q_H) (theta upper17 or15); any exact alpha=15 for (1,1,1,3),(1,1,1,2) would certify optimality without alpha(C7^4)=108.",
+    "If a 16-set is found, verify pairwise and lift to 112-word code in C7^4 (would address alpha(C7^4) record); if theta-tightness holds for Q_H, relate to Theta(C7)=theta.",
+    "Coordinate with lead/w1/w3 on the six-graph list and any exact upper certificates."
+  ]
+}

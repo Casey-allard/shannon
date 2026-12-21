@@ -1,5 +1,8 @@
 # Pod L — PHASE 12 POD REPORT: exact/certified α of m=4 quotient graphs
 
+> **CORRECTION (Phase 13, P12-CORR-ALPHA108):** `alpha(C7^4)=108` is only a lower bound; authoritative record is `108 <= alpha(C7^4) <= 112` (Lean upper 114). Any upper `alpha(Q_H)<=15` derived from exact108 in this Phase-12 report is **RETRACTED**. Correct lift upper is 16. Phase 13 replaces intervals by direct MILP/B&B certificates without alpha(C7^4) input: alpha=15 exact for (1,1,1,3),(1,1,1,2); alpha=14 exact for (0,1,2,3),(1,1,2,2),(0,1,1,3); 14<=alpha<=15 for (0,1,1,2); no16-set.
+
+
 **Pod:** `c7-pod-l` + same five workers (`c7-l-w1`…`c7-l-w5`), headcount6.
 **Tree/task:** `tree-6be26c8968d658d3`, `task-106` (`solve-p12-l`).
 **Phase-12 dir:** `runs/phase12/pod_l_lower/`.
