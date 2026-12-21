@@ -717,8 +717,8 @@ def main() -> int:
         w_cand_sync[wname] = {
             "candidate_id": cid,
             "worker_gate_passed": wrec["gate_passed"],
-            "rerun_gate_passed": crec["rerun_gate_passed"],
-            "agrees": wrec["gate_passed"] == crec["rerun_gate_passed"],
+            "rerun_gate_passed": crec["rerun_passed"],
+            "agrees": wrec["gate_passed"] == crec["rerun_passed"],
         }
 
     # Check POD3_DEFINITIONS.md vs POD_REPORT.md L4 discrepancy
