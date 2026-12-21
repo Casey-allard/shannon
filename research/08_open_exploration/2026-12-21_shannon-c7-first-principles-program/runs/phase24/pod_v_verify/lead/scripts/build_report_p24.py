@@ -9,7 +9,7 @@ def sha(p):
     for c in iter(lambda:f.read(1<<20),b''): h.update(c)
     f.close(); return h.hexdigest()
 now=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'); L=load(ROOT/'CLAIM_LEDGER.json'); summary=L['summary']
-roles={'c7-v-w1':'exact verifier (submission absent final build; results via messages/Pod E root: wider B1/w1 900 new vertices min.17251070, exact checks; no proof)','c7-v-w2':'Pod E B1 audit (6 entries): B1 positive wider new min .1703205175864; hierarchy valid; w3 corrected; no global proof/counterexample','c7-v-w3':'Pod S validation audit (4 entries arrived18:38): corrected target scaling/polynomial identity; no SDP certificate; no proof','c7-v-w4':'Phase24 audit (6 entries): wider B1 finite negative new min; old target scaling corrected; corrected SDP unsolved no cert; no proof','c7-v-w5':'independent B1/corrected SOS audit; w3 stale flag noted; no certificate; prior art/hygiene'}
+roles={'c7-v-w1':'exact verifier final127 files hash b604b709…123 files: corrected SOS SDP both CLARABEL/SCS numerically infeasible no certificate; w2 fast timed out; B1 positive wider new min .1703205175864; no proof','c7-v-w2':'Pod E B1 audit (6 entries): B1 positive wider new min .1703205175864; hierarchy valid; w3 corrected; no global proof/counterexample','c7-v-w3':'Pod S validation audit (4 entries arrived18:38): corrected target scaling/polynomial identity; no SDP certificate; no proof','c7-v-w4':'Phase24 audit (6 entries): wider B1 finite negative new min; old target scaling corrected; corrected SDP unsolved no cert; no proof','c7-v-w5':'independent B1/corrected SOS audit; w3 stale flag noted; no certificate; prior art/hygiene'}
 workers={}
 for w,role in roles.items():
     wd=ROOT/w; sub=wd/'submission.json'; n=0

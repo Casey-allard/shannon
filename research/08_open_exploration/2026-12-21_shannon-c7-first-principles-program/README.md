@@ -155,7 +155,7 @@ Dated entries, newest last. Record negative results too.
 - **2026-12-21 18:40 EST (Phase 24)** — Face valid; only target scaling was
   wrong. Corrected n=2 level-1 SOS SDP numerically infeasible (CLARABEL,SCS),
   no certificate/dual gap. B1 positive wider samples (min .1703205), no
-  proof. Pod V: 26 entries, 0 claims. See `PHASE24_SYNTHESIS.md`.
+  proof. Pod V: 27 entries, 0 claims. See `PHASE24_SYNTHESIS.md`.
 
 ## Claims
 
