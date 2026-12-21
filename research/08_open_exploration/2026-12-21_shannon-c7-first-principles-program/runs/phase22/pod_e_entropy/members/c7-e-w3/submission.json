@@ -1,0 +1,53 @@
+{
+  "member": "c7-e-w3",
+  "role": "Phase 22: collision moments and variance; quadratic B2 target for R_J; -ln expansion; KKT/moment obstruction and correction on K2",
+  "status": "partial",
+  "candidate_name": "B2=sum_i[z_i+z_i^2/2]-target with z_i=1-E C_i is a valid lower bound for R_J (since -ln(1-z)>=z+z^2/2), positive on all tested candidates, min +.04705074 at H n3 (linear B1=R1=-.037884 fails; quadratic term +.084955 flips it). K2=B2+1/2 sum Var(C_i)=sum E[(1-C)+(1-C)^2/2]-target is valid for R2 but NOT for R_J: S62 K2=.250644 > R_J=.210745; p2 .265648>.234697; p* .301609>.252734. Variance not in R_J; H Var=0 and K2=B2. No uniform proof; exact missing global KKT/potential bound on mean collision deviations z_i; no negative R_J/B2 found.",
+  "definition": "q_i(y_i|prefix); C_i=sum q_i^2 in [1/3,1]; E C_i mean conditional collision; z_i=1-E C_i in [0,2/3]; target=n Lambda ln(1/s)=E[a]ln(1/s). R_J=sum_i -ln(E C_i)-target. B1:=sum z_i-target. B2:=sum(z_i+z_i^2/2)-target <= R_J. R2=sum E[-ln C_i]-target <= H-L. K2:=B2+1/2 sum Var(C_i)=sum E[(1-C_i)+(1-C_i)^2/2]-target <= R2 by E[-lnC]>=E[(1-C)]+1/2E[(1-C)^2]; not ordered with R_J and can exceed it. u1=.5549581320873712, theta=7/(1+2u1)=3.3176672073940954. Natural logs. No Theta claim; EOH out of scope.",
+  "laws": [
+    "Valid expansion: z_i=1-E C_i in [0,2/3]; -ln(E C_i)=-ln(1-z_i)>=z_i+z_i^2/2. Hence B2<=R_J<=R2<=H-L and B1<=B2. Higher z-only truncations B_K=sum_i sum_{k<=K}z_i^k/k-target are also valid lower bounds for R_J. B2 is a cleaner target than R_J; any proof B2>=cn suffices.",
+    "CRITICAL CORRECTION: K2=B2+1/2 sum Var(C_i)=sum E[(1-C_i)+(1-C_i)^2/2]-target is valid for R2 (since E[-lnC]>=E[(1-C)]+1/2E[(1-C)^2]) but NOT for R_J. Numerically S62 K2=.250644>R_J=.210745; p2 K2=.265648>R_J=.234697; p* K2=.301609>R_J=.252734. The proposed B2+1/2 sum Var<=R_J is false. At H all Var=0 and K2=B2=.04705074. Variance/second moments of C_i are irrelevant to R_J except diagnostics; they only strengthen R2.",
+    "Exact B1/B2/K2/R_J values: H u1 EC [.587847,1,1], Var~0, B1=-.037884, B2=+.04705074, K2=.04705074, R_J=.08125121, R2=.08125121. H s=.6 B1=.004528, B2=.113497, K2=.113497, R_J=.166621, R2=.166621. p1 B1=.152402,B2=.194528,K2=.220217,R_J=.20499990,R2=.263963. p2 B1=.181092,B2=.226115,K2=.265648,R_J=.23469653,R2=.311469. S62 B1=.168173,B2=.204982,K2=.250644,R_J=.21074461,R2=.287901. S65 B1=.183900,B2=.225526,K2=.273428,R_J=.23244166,R2=.315645. p* B1=.219403,B2=.249405,K2=.301609,R_J=.25273391,R2=.343801. S20 B1=.163242,B2=.189770,K2=.227883,R_J=.19338871,R2=.262098. uniform n1 B1=.327236,B2=.530125,K2=.530125,R_J=.703599,R2=.703599. HxH B1=-.075768,B2=.094101,K2=.094101,R_J=.16250242,R2=.16250242.",
+    "At H z=(.41215282,0,0); E[(1-C)^k]=(.41215282^k,0,0); z-only truncations B1=-.037884,B2=.04705074,B3=.070388,B4=.077602,R_J=.08125121. Linear R1 fails at H (and HxH) but quadratic term .084955 flips B2 positive. H remains min B2 and min R_J among tested; all tested candidates B2>0; no negative found. S62 raw moment truncations for R2: K1=.168173,K2=.250644,K3=.274214,K4=.282324,R2=.287901.",
+    "Pointwise obstruction: conditional row on <=3 symbols, p=Pr(adjacent|prefix), adjacent masses u,v, z=1-C=2p(1-p)+2uv>=2p(1-p), z<=2p-1.5p^2. Minimal-z function h(p)=2p(1-p)+1/2[2p(1-p)]^2-p ln1/s is negative for p>p*~.75187 (u1) and =-ln1/u1=-.58886 at p=1. Deterministic adjacent rows p=1 have z=0 but energy share ln1/s; H levels i=1,2 have such positive-probability prefixes with target share .150012 each, while i=0 z=.412153, term .497063 covers total target .450037. No pointwise/prefix positivity proof possible; global compensation required.",
+    "KKT/global obstruction: W^{tensor n}p>=m1 equality on support, m=p^TWp, coverage/p_x<=m give no inequality relating mean conditional collisions E C_i (or z_i) to target; H is boundary with deterministic rows; ordinary Hessian/convexity unavailable. q_i support<=3 gives only z_i in [0,2/3]; z_i=0 achievable at positive-probability prefixes. A prefix potential S_L=sum_{i<=L}[z_i+z_i^2/2-p_i ln1/s]>=phi(L) would suffice; H prefix sums (.347,.197,.047)>0 empirical but no KKT drift proof. Variance/second moments cannot help R_J (only R2). Exact missing lemma: prove B2>=E[a]ln1/s+cn (or B2>=0) for all u1-face/window global minimizers, i.e. global lower bound on mean collision deviations z_i/Σz_i² paying deterministic-adjacent rows from earlier branching. No proof; no negative B2/R_J found.",
+    "If uniform B2>=cn (or R_J/R2>=cn) proved then H-L>=cn, TRMI(c/ln theta)>0, conditional Theta<theta via Phase7. No Theta(C7) claim; corridor unchanged; no invalid support-E L used."
+  ],
+  "calibration": [
+    {
+      "test": "Exact moments and B1/B2/K2/R_J/R2 on candidates",
+      "result": "B2 all positive, min H +.04705074; H B1 -.037884, B2 .047051; S62 B2 .204982; p* .249405; p2 .226115; S20 .189770; uniform n1 .530125; HxH .094101. K2>R_J at S62/p2/p* (invalid for R_J), K2<=R2 all; H Var=0 K2=B2. No negative.",
+      "artifact": "scripts/01_moment_bounds.py; outputs/01_moment_bounds.json; outputs/01_run.log"
+    }
+  ],
+  "blocker": "No uniform proof of B2>=c n or R_J>=c n; no negative candidate. B2=sum(z_i+z_i^2/2)-target is valid for R_J (min H +.04705074; linear B1=-.037884 fails, quadratic flips). K2=B2+1/2 sum Var is valid only for R2, not R_J (S62 .250644>.210745; p2 .265648>.234697; p* .301609>.252734); variance cannot help R_J and is zero at H. Pointwise B2 prefix inequality fails for p>.75187 and deterministic adjacent p=1 z=0; H i1,i2 have z=0 with .150012 energy shares, paid by i0. No KKT/support/energy relation to E C_i/z_i; prefix potential only empirical. Exact missing lemma: global KKT/coordinate-compensation lower bound on z_i=1-E C_i / B2 relative to E[a]ln1/s. No Theta claim; corridor unchanged.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_moment_bounds.py",
+    "outputs/01_moment_bounds.json",
+    "outputs/01_run.log"
+  ],
+  "claims": [
+    {
+      "text": "B2=sum(z_i+z_i^2/2)-target valid lower bound for R_J; B1 fails H -.037884, B2 min H +.04705074; all tested B2 positive",
+      "status": "exact/numeric",
+      "evidence": "outputs/01_moment_bounds.json; README Sec1-2"
+    },
+    {
+      "text": "K2=B2+1/2 sum Var(C_i)<=R2 but NOT <=R_J in general; S62 .250644>R_J .210745, p2 .265648>.234697, p* .301609>.252734; H Var=0 K2=B2. Proposed K2<=R_J false",
+      "status": "correction/proof+numeric",
+      "evidence": "README Sec1-2; outputs/01_moment_bounds.json"
+    },
+    {
+      "text": "Exact moments/variance/truncations at H/Hdef/S62/S65/p*/p2/S20/uniform/HxH; B2/H truncations match",
+      "status": "numeric",
+      "evidence": "outputs/01_moment_bounds.json"
+    },
+    {
+      "text": "Pointwise B2 prefix inequality fails p>.75187; deterministic adjacent p=1 z=0; H i1,i2 negative margins; no KKT/support/potential relation found; missing global moment/KKT bound",
+      "status": "obstruction/open",
+      "evidence": "README Sec3; blocker"
+    }
+  ]
+}

@@ -144,6 +144,10 @@ Dated entries, newest last. Record negative results too.
   LP numerically infeasible at sampled P3 with Farkas separator; not exact
   (float error comparable to margin), no Q<0 counterexample. Pod V: 27
   entries, 0 solution claims. See `PHASE21_SYNTHESIS.md`.
+- **2026-12-21 18:26 EST (Phase 22)** — Wider searches: no negative R_J/Q
+  or below-H point. New valid mean-Taylor bound B2 positive all tested
+  (min +.04705 H), still unproved uniformly. Variance correction K2 valid
+  only for R2. Pod V: 29 entries, 0 claims. See `PHASE22_SYNTHESIS.md`.
 
 ## Claims
 

@@ -1,0 +1,55 @@
+{
+  "worker": "c7-s-w5",
+  "phase": 22,
+  "task": 135,
+  "tree": "tree-6be26c8968d658d3",
+  "pass": true,
+  "audit_complete": true,
+  "supersedes": "early audit before full w1-w4 outputs; now re-audited",
+  "discrepancies": [
+    "w1 SLSQP outputs include invalid points with negative mass (summary slsqp_min=-7.09e31; best SLSQP_H_eps0.001 L=0.002224737436 has min_p=-1.121e-13, support49). These are infeasible numerical artifacts, not candidates; excluding them, w1 vertex minimum is H L=0.002224737470 (matches known H). No genuine Q below baseline.",
+    "w4 p1xp2_note says 'support21*5? check'; actual p1xp2 support105 per Phase18; note is resolved by p1p2_support=105."
+  ],
+  "checks": {
+    "base": {
+      "H_n3": {"L_C0star_w3": 0.002224761133483577, "C_full": 0.5878471827791365, "target": 0.45003704700571684, "R_full": 0.08125121108865313, "identity_residual": 0.0},
+      "p_outer_n6": {"Q_C0star_w3": 0.002224761133482467, "C_full_w4": 0.017538288827894415, "target_w4": 1.8586183573162247, "R_full_w4": 2.184750497753832, "K": [1,2,3,1,2,3], "H6_size": 16807, "all_multiples_hit_3_or_4": true},
+      "base_min_match": true
+    },
+    "w1_p3_multistart": {
+      "source": "w1_p3_multistart/outputs/summary.json",
+      "vertices_n": 134, "min_L_vertex": 0.002224737470406516, "min_L_support": 49, "min_L_tag": "grad_H",
+      "mixtures_n": 100, "min_L_mixtures": 0.002224737470406516,
+      "H_ray_scan_n": 60, "min_L_ray": [0.002429726811292062, 0.0001, 11],
+      "slsqp_min_reported": -7.09071450149593e+31,
+      "best_reported": {"tag": "SLSQP_H_eps0.001", "L": 0.0022247374362210893, "min_p": -1.121184501138344e-13, "max_p": 0.020408163265619665, "sum_p": 1.0, "Aeq_residual": 8.673617379884035e-16, "Wp_minus_m1_residual": 2.0816681711721685e-17, "R_full": 0.08125121106984073},
+      "audit": "Valid vertex/mixture minima equal H baseline (no below). SLSQP 'best' has min_p negative -1.12e-13 -> infeasible numerical artifact; diverged negative huge values invalid. negative_found false. No genuine candidate below baseline."
+    },
+    "w2_p6_search": {
+      "hyperplane_orbits": {"n": 8, "min_L_C0star": 0.0022248112292522215, "min_rep": [1,1,2,2,3,3], "H6_rep": [1,2,3,1,2,3], "all_positive": true, "note": "min is p_outer-like .002224811> H .002224761"},
+      "ray_products": {"ray_t_range":[0.001,1.0], "ray_all_positive": true, "min_ray_L": 0.002224811228940693, "products_n": 780, "all_products_positive": true, "best_product_L": 0.03989162066766716, "source": "02_ray_products.json"},
+      "K_second_mixtures": {"K":[1,1,1,2,3,3], "support":16807, "pK_L_C0":0.017458537347237124, "mix_t0.1_L":0.17416632474047122, "mix_t0.5_L":0.13152842107190854, "all_positive": true, "source": "03_K_second_mixtures.json"},
+      "audit": "All w2 candidates > baseline H; no below/Q<0."
+    },
+    "w3_extreme_faces": {
+      "source": "w3_extreme_faces/outputs/01_phase22_scan.json",
+      "C0star": 0.4048817698891116,
+      "hyperplanes_8": "all Q=0.002224761133483577 (H-type)",
+      "low_family_coset_vectors": 56, "min_Q_low_family": 0.0022247611334834105,
+      "LP40_support125_min_L": 0.40565,
+      "reweighted_L": 0.38060,
+      "mixtures200_min_L": 0.05630,
+      "n6_products_min_Q": "positive; see JSON",
+      "audit": "All > H baseline; no Q<0/R_full<=0 candidate; low family cosets tie H."
+    },
+    "w4_theory_structured": {
+      "source": "w4_theory_structured/outputs/02_P3_extremes.json + 01_hyperplane_lines.json",
+      "C0star_w4": 0.40488174868787347,
+      "H_n3_L": 0.002224737470266136, "uniform3": 0.8567184096680408, "p1cube": 0.6075706974794532, "p1xp2": 0.463269206897503,
+      "lowest_L": "H_n3 only; p1xp2_support=105 (note text 'check' resolved)",
+      "hyperplane_lines_8_min_L": 0.00222481122894,
+      "audit": "No candidate below H baseline; consistent with w2/w3."
+    },
+    "candidates_below_base_or_Q_negative": "None genuine. All w1 valid vertices/mixtures >=H; w2/w3/w4 candidates >=H or much larger; w1 low SLSQP points infeasible negative-mass artifacts excluded. w3 LP40/reweighted/mixtures all >.05. No Q<0/R_full<=0 candidate."
+  }
+}
