@@ -1,0 +1,52 @@
+{
+  "name": "c7-l-w3",
+  "role": "direct worker, Pod L phase6, resumed m22 orbit enumeration (PARTIAL, timeout; retracted completed flag)",
+  "task": "task-79",
+  "direction": "Resume exhaustive Aut(Q)-orbit enumeration of size-22 row-fibre m patterns seeded with75 known orbits; test lifts; seek alpha(Q^2)<=21 or 22-set.",
+  "status": "PARTIAL / INCOMPLETE (timeout). RETRACTION: prior completed:true was wrong; final MILP ended HiGHS status1 Time limit reached (primal_status None). 75 known orbits +1 new orbit (76) lift-tested all UNSAT; separate test found another new feasible m solution (new orbit) untested. NOT a proof of alpha(Q^2)<=21. Rigorous interval stays 21<=alpha(Q^2)<=22; no 22-set; no M22_FOUND.",
+  "claims": [
+    {
+      "id": "P6-1",
+      "status": "corrected; partial exact coverage only",
+      "statement": "Seeded with75 known distinct Aut(Q)-orbits from phase5 w3(67)+w1(8 extras); all75 known lift tests are UNSAT (MAC, no node-limit hits). Resumed zero-objective MILP (u0=1, 9041 initial full-orbit cuts) found one new orbit (orbit76, lift UNSAT, nodes23), then ended with HiGHS status1 Time limit reached (primal_status None, 120s). Therefore only76 orbits were enumerated/lift-tested; enumeration is NOT exhaustive and alpha(Q^2)<=21 is NOT proved.",
+      "evidence": "scripts/enumerate_m22_resume.py; outputs/enumerate_m22_resume_log.txt; outputs/m22_resume_final.json (corrected completed:false); outputs/m22_resume_progress.json"
+    },
+    {
+      "id": "P6-2",
+      "status": "RETRACTED overclaim (Pod V audit)",
+      "statement": "m22_resume_final.json previously recorded completed:true due a scripting bug (completed=status!=0 or x is None). Corrected to completed:false; last_status is HiGHS status1 timeout, primal_status None, NOT infeasibility. README/submission corrected.",
+      "evidence": "outputs/m22_resume_final.json; README.md correction section"
+    },
+    {
+      "id": "P6-3",
+      "status": "diagnostic evidence of incompleteness",
+      "statement": "LP relaxation of the 76-orbit-cut model is feasible. A random-objective MILP test found a NEW valid size-22 row-fibre integer solution m beyond the 76 known orbits within30s (log includes m vector); its lift was not tested. Hence remaining orbits exist and partial coverage is strictly incomplete.",
+      "evidence": "scripts/test_remaining.py; outputs/test_remaining_log.txt"
+    }
+  ],
+  "evidence": {
+    "scripts": [
+      "scripts/enumerate_m22_resume.py",
+      "scripts/enumerate_m22_random.py",
+      "scripts/test_remaining.py"
+    ],
+    "outputs": [
+      "outputs/enumerate_m22_resume_log.txt",
+      "outputs/m22_resume_final.json",
+      "outputs/m22_resume_progress.json",
+      "outputs/test_remaining_log.txt",
+      "outputs/enumerate_m22_random_log.txt"
+    ],
+    "readme": "README.md"
+  },
+  "blockers": [
+    "Enumeration incomplete: MILP hit time limit (status1, no primal) after76 orbits; random-objective test found another feasible new orbit beyond these, so not exhaustive.",
+    "No proof of alpha(Q^2)<=21 and no22-set found; rigorous interval remains21<=alpha(Q^2)<=22.",
+    "Need faster/complete enumeration (Pod V C++ DFS / other workers continuing) or stronger MILP infeasibility certificate; lift-test of new orbit(s) pending."
+  ],
+  "next_steps": [
+    "Continue enumeration with C++ DFS/faster solver to exhaustion; add test_remaining-log new orbit and subsequent orbits, lift-test each; if all UNSAT at MILP infeasible => alpha(Q^2)<=21.",
+    "If any lift SAT, write M22_FOUND and verify210/231 pairs as independent22-set.",
+    "Correct any downstream citation: phase6 outputs are partial only; completed:false."
+  ]
+}

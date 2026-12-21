@@ -1,0 +1,36 @@
+{
+  "program": "Shannon C7 first-principles program",
+  "phase": 6,
+  "goal_round": 5,
+  "pod": "pod_e_entropy",
+  "timeline": "tree-6be26c8968d658d3",
+  "shared_task": "task-78",
+  "lead": "c7-pod-e",
+  "roster": ["c7-pod-e", "c7-e-w1", "c7-e-w2", "c7-e-w3", "c7-e-w4", "c7-e-w5"],
+  "corridor": {"lower": 3.2588407547461085, "upper_vartheta": 3.3176672073940954, "changed": false},
+  "status": "phase6 complete: TWO EXACT REFUTATIONS — (A) global-minimizer TRMI(1/8) false on closed [u1,3/5] via hyperplane p_H at n=3,s=u1 (ratio .0934110919<1/8); RENYI(3/2), RENYI-LP, S8, face floors also fail. (B) all-KKT/SOSC strengthening false for s>u1: same p_H is boundary KKT for all s in [u1,.6] (m_H=(1+2s^3)/49), at s=3/5 exact m=179/6125, off-slack 13/6125, strict SOSC, TRMI ratio .116944948<1/8, RENYI .90317<1. Remaining open: GLOBAL-minimizer TRMI/RENYI only on (u1,3/5], or weakened beta at u1. No Theta(C7) bound; corridor unchanged.",
+  "global_refutation_u1_n3": {
+    "construction": "H={x=(x0,x1,x2) in F7^3: x0+2x1+3x2=0 mod7}, |H|=49; p_x=1/49 on H, 0 else; m=theta^{-3}",
+    "global_proof": "Fourier support of p = {0} union span((1,2,3)); all nonzero frequencies have coordinate 3 or 4 (zero modes of W_{u1}); so p in ker R_3 cap Delta = Argmin_3(u1). Exact Q(u1) check W_{u1}^{tensor3}p=theta^{-3}1 all 343 states; p>=0, sum=1",
+    "stats": {"H": "ln49 = 3.8918202981106266", "Delta": 0.0980115451234841, "Lambda": 0.2547493210370668, "I_q": 3.1477486157344563, "TRMI_ratio": 0.0934110919470125, "RENYI32_D": 3.2740858587354967, "8nDelta": 2.35227708296362, "RENYI32_ratio": 0.7184530841448684, "q_x": 0.745251, "face_floor_threshold": 0.14990773594750725},
+    "w5_intervals": {"TRMI_ratio": [0.09341085963, 0.09341112149], "G": [-0.09943470394, -0.09943383186], "RENYI32_ratio": [0.71845109871, 0.71845327721], "RENYI32_margin": [-0.92181581909, -0.92180803211]},
+    "affected_prior": "overturns phase2-5 'no certified-global in-window counterexample'; refutes TRMI/RENYI/LP/S8/face floors on closed window; conditional Theta<=3.3093664483 not assertable on closed window",
+    "verified_by": ["lead independent numpy", "w2 exact field+Decimal", "w3 residual", "w5 rigorous rational intervals", "w1 exact Q(u1)"]
+  },
+  "kkt_refutation_s_gt_u1": {
+    "statement": "same p_H is boundary KKT with strict SOSC for all s in [u1,.6], m_H(s)=(1+2s^3)/49 (counts a=0:1,a=3:2)",
+    "s_eq_3over5_exact": {"m": "179/6125", "on_support": "Wp=m on all 49 H states", "off_support_min": "192/6125", "off_slack": "13/6125", "tangent_min_eig": 0.6108, "TRMI_ratio": 0.116944948, "RENYI32_D": 3.1805392, "8nDelta": 2.8725765, "RENYI32_ratio": 0.903173},
+    "sweep": {"TRMI_ratios": {"0.556": 0.093924, "0.56": 0.095906, "0.58": 0.098416, "0.6": 0.116945, "0.62": 0.128254, "0.65": 0.146124}, "RENYI32_ratios": {"0.556": 0.72245, "0.56": 0.737922, "0.58": 0.818171, "0.6": 0.903173, "0.62": 0.99279, "0.65": 1.13543}, "range": "slack positive throughout; all-KKT/SOSC TRMI(1/8) refuted on (u1,~.614], RENYI(3/2)/RENYI-LP through ~.626"},
+    "not_global_s_gt_u1": "m_H(.6)=.02922449 > p* m=.02843799; p_H non-global boundary KKT",
+    "kkt_universal_constant": "<=.11694495 at s=.6; <=.0934110919 if uniform over (u1,3/5] via s->u1+ limit (at u1 p_H global/KKT .0934110919)"
+  },
+  "remaining_open": {
+    "target": "GLOBAL-MINIMIZER TRMI(1/8)/RENYI(3/2)/RENYI-LP on (u1,3/5], or weakened beta at u1; all known global candidates pass (p* s=.6 TRMI .14528833, RENYI 1.15320286, LP .51585673); no global counterexample s>u1 found",
+    "other_kkt_searches": "n1 exhaustive 127 supports x11 rational s: 15 exact KKT each 0 violations min .29152725; n2 40/40/40/39/39 exact KKT 0 violations min .16360081; n3 7/11/12 exact KKT 0 violations min .15331925; S62 .1272978422 (S65 .13718986) tightest among enumerated subclass; all missed p_H",
+    "independent_set_barrier": "uniform independent S |S|=k: Delta=0,Iq=ln k>0; KKT coverage => k(1+2s)^n>=7^n. Window: n1 k>=3.182>alpha1=3; n2 k>=10.124>alpha2=10; n3 s=.6 k>=32.213 => only k=33 possible, all 1016 Aut(C7^3)-orbits of 33-codes fail coverage; n4 k>=102.495 => only k in {107,108} unresolved; no independent-set KKT n<=3"
+  },
+  "global_certification": {"unchanged": true, "K1_n2": "exact rational m>=92765173/1000000000=.092765173 gap .000491897 (.52746%)", "K1_n3": "incomplete", "KKT_MILP_n2": "20s B1a incumbent .093257070168 dual .09276517 gap .0052747; case A H40 not ruled out", "open": ["n2 s<1", "n3 p*", "n4"], "outside_window_failures": "n2 crystals s=.70-.95, s=1 crystals"},
+  "audit": {"w5_phase6_harness": "PASS 10/10 checks", "details": "independent exact Q(u1) verification + rigorous intervals for counterexample; Fourier/zero-mode characterization; independent-pair failure example; face dims; K1/phase5 consistency; KKT deformation recorded"},
+  "artifacts": ["PHASE6_BRIEF.md", "PHASE6_RESULTS.md", "PHASE6_RESULTS.json", "BLOCKER.md", "LEDGER.md", "ROSTER.json", "POD_REPORT.md", "POD_REPORT.json", "members/c7-pod-e/", "members/c7-e-w1/", "members/c7-e-w2/", "members/c7-e-w3/", "members/c7-e-w4/", "members/c7-e-w5/"],
+  "honesty": "Exact/certified where marked else lab/numeric; no finite-only Theta claim; EOH out of scope; corridor unchanged; prior closed-window TRMI/RENYI/face-floor and all-KKT claims explicitly retracted."
+}

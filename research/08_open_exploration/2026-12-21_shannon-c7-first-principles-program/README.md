@@ -65,6 +65,12 @@ Dated entries, newest last. Record negative results too.
   arbitrary-partition pinching; 11 more exact tensor seals, alpha(Q_H²)
   unchanged in [21,22] (75 orbits tested, incomplete). Pod V: 46 entries,
   0 solution claims. See `PHASE5_SYNTHESIS.md`.
+- **2026-12-21 15:36 EST (Phase 6)** — Exact global counterexample at
+  (n=3,s=u1) and exact KKT/SOSC counterexamples on (u1,3/5] refute TRMI(1/8);
+  only interior global-minimizer TRMI remains open. Exact rational PSD
+  certificates for rho2(Q) rigorously close the H3→F2(Q)<theta route.
+  alpha(Q_H²) remains [21,22]; four new exact Krawczyk40 tensor seals.
+  Pod V: 45 entries, 0 solution claims. See `PHASE6_SYNTHESIS.md`.
 
 ## Claims
 

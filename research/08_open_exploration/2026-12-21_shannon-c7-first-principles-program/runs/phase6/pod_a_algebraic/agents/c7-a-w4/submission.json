@@ -1,0 +1,62 @@
+{
+  "agent": "c7-a-w4",
+  "role": "Pod A direct worker, Phase 6: top-k singular-product conjecture and small-p G_p(C7)",
+  "phase": "phase6",
+  "objects": [
+    {
+      "name": "G_p and the top-k singular-product conjecture",
+      "definition": "G_p(G)=inf over d-representations M of ||M||_p^p/d. Top-k product conjecture for C7: for every d-representation M, prod_{i=1}^{ceil(7d/2)} sigma_i(M) >= 1.",
+      "laws": {
+        "normalization": "G_p(C7)>=B(p)=2^{p-1}(5+2^p)>=theta(C7) for p>=p*=0.12381820485186351 (Phase 5 DP); G_p(C7)<=3.5*2^p.",
+        "monotonicity": "G_p induced-subgraph monotone and strong-product submultiplicative; top-k product is not assumed monotone.",
+        "submultiplicativity": "If top-k product conjecture holds: AM-GM on top k gives sum sigma_i^p >= k for all p>0, hence G_p(C7)>=7/2 for all p>0."
+      },
+      "calibration": {
+        "topk_search": "d=1(k=4), d=2(k=7), d=3(k=11): min top-k product found =1.000000000000 at identity, below_one=False (many random/perturbed seeds).",
+        "rank7_stratum": "d=2 rank 7: M=D N_7 D^{-1}, eigenvalues 2(x7),0(x7), Weyl gives top-7 product >= 2^7=128; random-similarity sampled min=245.30.",
+        "open": "rank>=8 d=2 and d>=3 general proof; 0<p<p* lower bound."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "P6-W4-C1",
+      "statement": "Top-k singular-product counterexample search: minimizing -sum_{i<=k} log sigma_i over all d-representations of C7 for d=1,2,3 with analytic gradient, identity/perturbation/random/sparse seeds finds minimum top-k product exactly 1.000000000000 at identity for k=4,7,11; no product<1 found. Explicit one-edge t=1.1 d=2 example has top-7 product 4.41 (even though product of all nonzero sigma is 0.0441).",
+      "status": "numerical",
+      "evidence": "scripts/topk_product_search.py -> outputs/topk_product_search.json."
+    },
+    {
+      "id": "P6-W4-C2",
+      "statement": "Partial proof of top-k product on d=2 rank-7 stratum: any rank-7 d=2 representation is block-diagonal similar to N_7, hence has eigenvalues 2 with multiplicity 7 and 0 with multiplicity 7; Weyl multiplicative majorization gives prod_{i=1}^7 sigma_i(M) >= prod_{j=1}^7 |lambda_j(M)| = 2^7 = 128 >= 1. Random similarity sampling min 245.30 confirms >=128.",
+      "status": "proved",
+      "evidence": "README section 1; scripts/topk_rank7_similarity.py -> outputs/topk_rank7_similarity.json; Phase-2 rank-7 classification."
+    },
+    {
+      "id": "P6-W4-C3",
+      "statement": "No new lower-bound inequality closing 0<p<p*=0.12381820485186351 was obtained. Rank/H_f=3.5 plus pinching does not compose (integer rank can be approached in closure; spectral relaxation stays <theta); weighted/non-orthogonal phase decompositions cannot improve the sharp k^{1-p} constant; exterior-power/minor route has no diagonal-block-I compound and no single-minor lower bound (principal minors can be <1); concave tangent dual yields upper bounds only. DP saturation remains at p*.",
+      "status": "proved",
+      "evidence": "README section 2; Phase-2 relaxation data; Phase-5 unequal-pinching sharpness; w3 variational analysis."
+    },
+    {
+      "id": "P6-W4-C4",
+      "statement": "Top-k product conjecture remains open in general (d=2 rank>=8, d>=3); if proved it gives G_p(C7)>=7/2 for all p>0 and closes the entire G_p question. No counterexample found.",
+      "status": "conjecture",
+      "evidence": "README sections 1,3; numerical min product=1 at identity; partial rank-7 d=2 result."
+    }
+  ],
+  "blockers": [
+    "Prove prod_{i=1}^{ceil(7d/2)} sigma_i(M)>=1 for all d-representations of C7 (open; proved for d=2 rank 7 only). A proof needs a determinant/minor or exterior-power argument using the nonedge zeros; no valid single-minor lower bound found.",
+    "Or find a counterexample at d=2 rank>=8 or d>=3 with top-k product<1 (none found in gradient multi-start search).",
+    "Alternatively prove G_p(C7)>=theta(C7) for 0<p<p* by a genuinely non-partition inequality; DP saturates at p* and rank/H_f does not combine with pinching."
+  ],
+  "artifacts": [
+    "runs/phase6/pod_a_algebraic/agents/c7-a-w4/README.md",
+    "runs/phase6/pod_a_algebraic/agents/c7-a-w4/submission.json",
+    "runs/phase6/pod_a_algebraic/agents/c7-a-w4/scripts/topk_product_search.py",
+    "runs/phase6/pod_a_algebraic/agents/c7-a-w4/scripts/topk_rank7_similarity.py",
+    "runs/phase6/pod_a_algebraic/agents/c7-a-w4/scripts/validate_deliverables.py",
+    "runs/phase6/pod_a_algebraic/agents/c7-a-w4/outputs/topk_product_search.json",
+    "runs/phase6/pod_a_algebraic/agents/c7-a-w4/outputs/topk_rank7_similarity.json"
+  ],
+  "verdict": "No new lower-bound inequality closing p<p*=0.12381820485186351 was found; top-k singular-product conjecture remains open. Search: minimizing top-k product over d=1,2,3 d-representations (k=4,7,11; many identity/perturbation/random seeds, analytic gradient) gives minimum exactly 1.000000000000 at identity, no product<1 (explicit one-edge t=1.1 d=2 has top7 product 4.41). NEW PARTIAL PROOF: on the d=2 rank-7 stratum M=D N_7 D^{-1} eigenvalues are 2 (x7),0 (x7); Weyl majorization gives top-7 product >=128; random sampling min 245.30. Attempts to close small p: rank/H_f=3.5 with pinching does not compose (spectral relaxation remains <theta); weighted/phase decompositions cannot beat sharp k^{1-p}; exterior-power/minor route fails to produce a diagonal-block-I compound or single minor>=1; tangent dual gives upper bounds; DP saturates at p*. Open missing lemma: prove top-k product for general d (would give G_p(C7)>=7/2 all p and close G_p entirely), or find a counterexample at d=2 rank>=8 / d>=3."
+}

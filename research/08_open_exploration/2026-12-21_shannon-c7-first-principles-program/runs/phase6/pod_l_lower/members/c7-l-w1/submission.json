@@ -1,0 +1,62 @@
+{
+  "name": "c7-l-w1",
+  "role": "direct worker, Pod L, Phase 6 task-79 (goal round 5)",
+  "direction": "Resume exhaustive Aut(Q)-orbit enumeration of size-22 row-fibre patterns m in{0,1,2}, sum22, clique constraints, m0=1, with lift realizability tests for alpha(Q^2) in {21,22}",
+  "status": "phase6_wrapup_incomplete: rigorous 21<=alpha(Q^2)<=22 unchanged; no 22-set; MILP enumeration NOT complete (killed at lead deadline, no infeasibility status2); our resumed MILP reached 86 orbits (75 seeds+11 new all lift-UNSAT); accessible-source union 88 distinct orbits, lead reports known_total91; no proof alpha<=21",
+  "claims": [
+    {
+      "id": "C1",
+      "status": "computer_checked_exact_partial",
+      "statement": "Resumed MILP enumeration seeded with all 75 distinct known orbits (w3 Phase-5 67 + our Phase-5 44, canonical union75), cuts for all m0=1 images under full Aut(Q) order294 (initial 8996 cuts), found 11 new orbits (labels 76..86), all lift-UNSAT by csp_general.py (23 nodes each, 0.5-0.9s). Our log reaches 86 distinct orbits; cutrows 8996+11*132=10448. MILP never returned status2/infeasible; killed at lead deadline while searching next orbit. No SAT/22-set.",
+      "evidence": ["scripts/resume_enum_m22.py", "outputs/resume_log.txt", "outputs/resume_state.json", "outputs/resume_stdout.txt"]
+    },
+    {
+      "id": "C2",
+      "status": "computer_checked_exact",
+      "statement": "Cross-source union from accessible files at wrap-up: w3p5 67, w1p5 44, w3p6 all 76, w4p6 new 6, w1p6 new 11, leadp6 2 + last_milp 1 => 88 distinct Aut(Q)-orbits (outputs/final_union_orbits.json). Lead reports known_total=91; all known lifts UNSAT. Coverage is partial only; enumeration incomplete.",
+      "evidence": ["outputs/final_union_orbits.json", "outputs/union_orbits.json", "outputs/resume_state.json"]
+    },
+    {
+      "id": "C3",
+      "status": "computer_checked_exact_prior",
+      "statement": "Pattern-space reduction stands: no size-22 row-fibre pattern has any m_x>=3 (49/49 MILPs infeasible), and all-{0,2} patterns infeasible; hence patterns have m_x in{0,1,2} with at least one1, and translating a 1-valued vertex to0 gives m0=1 wlog. Enumeration of m in{0,1,2}, m0=1 is exhaustive for the pattern space.",
+      "evidence": ["phase5 outputs/probe_size22.txt", "scripts/resume_enum_m22.py", "README.md"]
+    },
+    {
+      "id": "C4",
+      "status": "computer_checked_exact_partial",
+      "statement": "Independent lift audit (Phase 5): all 67 w3 Phase-5 orbits audited UNSAT by our fast AC-3+MRV CSP; all orbits found only by us also UNSAT; union75 audited. In Phase 6, all 11 new orbits were lift-UNSAT in the resumed enumerator. No SAT lift found anywhere.",
+      "evidence": ["scripts/csp_general.py", "outputs/audit_w3_orbits.json", "outputs/audit_ours_extras.json", "outputs/compare_orbits.json", "outputs/resume_log.txt"]
+    },
+    {
+      "id": "C5",
+      "status": "honest_negative",
+      "statement": "C++ DFS alternative (enum_m22_dfs.cpp) did not finish within short budget; not used for claims. Final rigorous interval remains 21<=alpha(Q^2)<=22 with exact open in {21,22}; no proof alpha<=21 and no 22-set.",
+      "evidence": ["scripts/enum_m22_dfs.cpp", "outputs/enum_m22_dfs_test.txt", "README.md"]
+    },
+    {
+      "id": "C6",
+      "status": "cleanup",
+      "statement": "All compiled binaries (enum_m22_dfs.bin, ils_q2.bin, any other .bin), scratch DFS outputs, large edge-list intermediates, and pycache deleted; no running processes remain. Incremental state/log preserved in outputs/resume_state.json and outputs/resume_log.txt for continuation.",
+      "evidence": ["outputs/resume_state.json", "outputs/resume_log.txt", "README.md"]
+    }
+  ],
+  "evidence": [
+    "README.md (65 lines)",
+    "scripts/resume_enum_m22.py -> outputs/resume_log.txt, outputs/resume_state.json, outputs/resume_stdout.txt",
+    "outputs/final_union_orbits.json, outputs/union_orbits.json",
+    "scripts/qh_common.py, csp_general.py, enum_m22_dfs.cpp",
+    "scripts/audit_w3_orbits.py, audit_w3_new.py, audit_ours.py, compare_orbits.py, export_q2_graph.py",
+    "outputs/audit_w3_orbits.json, outputs/audit_ours_extras.json, outputs/compare_orbits.json, outputs/enum_m22_dfs_test.txt"
+  ],
+  "blockers": [
+    "Exhaustive enumeration incomplete: our resumed MILP got to 86 known orbits (11 new) then was stopped at lead deadline; no infeasibility/status2 certificate. Cross-source accessible union 88 distinct orbits (lead reports known_total91); all known lifts UNSAT.",
+    "No 22-set found; no proof alpha(Q^2)<=21; exact alpha(Q^2) remains open in {21,22}.",
+    "MILP per-orbit solve time grew under heavy machine load (e.g. orbit78 105s, orbit79 117s); longer allocation or faster solver needed to finish."
+  ],
+  "next_steps": [
+    "Resume scripts/resume_enum_m22.py from outputs/resume_state.json (add all newly known orbits as seeds/cuts), continuing until MILP returns status2 infeasible (=> alpha(Q^2)<=21, exact21 with verified 21-set) or a SAT lift is found (verified 22-set, exact22).",
+    "Merge all sources (w3p6, w4p6, lead, w5 extras) into the seed set before resuming; save state after every orbit.",
+    "Alternatively improve C++ DFS/MILP performance or find a direct 22-set; report exact certificate with reproducible status2/UNSAT log."
+  ]
+}

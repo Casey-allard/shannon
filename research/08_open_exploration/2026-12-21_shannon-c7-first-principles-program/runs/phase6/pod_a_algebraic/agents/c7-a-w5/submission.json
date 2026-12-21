@@ -1,0 +1,66 @@
+{
+  "agent": "c7-a-w5",
+  "role": "Phase-6 Pod A direct worker: independent verification and search for top-k singular-product conjecture and small-p G_p(C7).",
+  "phase": 6,
+  "task": "task-81",
+  "tree": "tree-6be26c8968d658d3",
+  "objects": [
+    {
+      "name": "topk_product_conjecture_certifier",
+      "definition": "P_k(M)=prod_{i=1}^{ceil(7d/2)} sigma_i(M) >=1 for every d-representation M of C7. Exact rational/Sturm interval certifier topk_certifier.py computes exact rank factorization, charpoly/Sturm singular-value intervals, and bounds product of top k singular values (lower/upper as Fractions).",
+      "laws": {
+        "identity": "M=I_{7d}: all singular values 1; top-k product exactly 1; interval contains1",
+        "N7_d2": "rank7, singular values 2(x7),0(x7); top7 product 128 certified >=1",
+        "split_strata": "d=2 split-clique k=0..7: singular values 2^(7-k),1^(2k),0; top7 products 2^(7-k)=128..1; all certified >=1 except k=7 exact identity1 (interval contains1)",
+        "tI": "exact rational samples d=1..3 t=+-1/5,1/10,1/2,2 all certified >=1; real-t grid d=1..5 min1 at t=0",
+        "similarity": "rational unimodular D N7 D^-1 rank7 products ~1704, ~19035 certified >=1"
+      },
+      "calibration": {"source": "scripts/topk_certifier.py; outputs/verify_conjecture_edges.json; outputs/search_topk_and_gp.json"}
+    },
+    {
+      "name": "topk_optimization_and_gp_search",
+      "definition": "Optimize sum_{i<=k} log sigma_i (analytic SVD gradient, real/complex L-BFGS,B) for d=1,2,3; evaluate structured/random 0/1/small-integer d=2 reps; d=2 0/1 greedy local search for G_p at p=.02,.05,.1,.1238.",
+      "laws": {
+        "topk_opt": "global min log product=0 at identity P=1 for real d=1,2,3 and complex d=1,2; no below1; next best >2.5",
+        "random_scans": "3000 random 0/1 d=2: min product1.0 (identity), 0 below1; 3000 small-integer/scaled: min1.298, 0 below1",
+        "gp_smallp": "d=2 0/1 local search best=N7: G_p=3.548858/3.623427/3.751207/3.813604 at p=.02/.05/.1/.1238 all > theta=3.317667207; no sub-theta candidate"
+      },
+      "calibration": {"theta": 3.317667207394096, "any_topk_below1": false, "any_smallp_below_theta": false, "source": "outputs/search_topk_and_gp.json"}
+    },
+    {
+      "name": "phase6_peer_recheck",
+      "definition": "Read-only recheck of w1..w4 and lead Phase-6 top-k/G_p outputs.",
+      "laws": {
+        "w1": "d2/d3/d4 product searches no below1; identity landscape/rank strata consistent",
+        "w2": "general d1/d2/d3 min product1 violates False; blockcirculant d2..6 product1 violates False",
+        "w3": "phase6_topk_push no counterexample",
+        "w4": "topk_product_search best_product1 d1/d2/d3; below_one false all entries",
+        "lead": "real/complex d2 minP_top7=1.0 below1=false"
+      },
+      "calibration": {"source": "outputs/recheck_phase6_peers.json"}
+    }
+  ],
+  "claims": [
+    {"claim": "No top-k singular-product violation found: identity P=1 exact, N7 P=128, split-clique strata products 2^{7-k}>=1, rational tI and similarity products certified >=1, real-t scan min1 at t=0, random 0/1/small-integer scans min>=1.", "status": "exact certificates + numerical negative search", "evidence": "outputs/verify_conjecture_edges.json; scripts/topk_certifier.py, verify_conjecture_edges.py"},
+    {"claim": "Independent L-BFGS optimization of top-k product (real d=1,2,3; complex d=1,2) reaches global minimum identity P=1; no P<1.", "status": "numerical optimization", "evidence": "outputs/search_topk_and_gp.json"},
+    {"claim": "No certified sub-theta G_p candidate at small p; d=2 0/1 local search best=N7 >theta at p=.02-.1238; prior Phase-5 rank-minimal/d=1 searches negative.", "status": "numerical/exact negative search", "evidence": "outputs/search_topk_and_gp.json"},
+    {"claim": "Phase-6 peer outputs read-only consistent: w1,w2,w3,w4,lead all report no product<1 and no sub-theta G_p candidate.", "status": "read-only recheck", "evidence": "outputs/recheck_phase6_peers.json"},
+    {"claim": "No proof of top-k conjecture; no sub-theta G_p certificate; no Theta bound claimed.", "status": "open/blocked", "evidence": "README §3"}
+  ],
+  "verification": {
+    "status": "PASS",
+    "receipts": ["outputs/search_topk_and_gp.json", "outputs/verify_conjecture_edges.json", "outputs/recheck_phase6_peers.json"],
+    "identity_product_exact": 1,
+    "N7_top7_product_exact": 128,
+    "any_topk_below1": false,
+    "any_smallp_Gp_below_theta": false,
+    "topk_opt_min_product": 1.0,
+    "peer_rechecks": {"c7-a-w1": "PASS", "c7-a-w2": "PASS", "c7-a-w3": "PASS", "c7-a-w4": "PASS", "lead": "PASS"}
+  },
+  "blockers": [
+    "Prove top-k singular-product conjecture P_k(M)>=1 for all d-representations of C7 (would imply G_p>=H_f=3.5>theta all p>0), or exhibit explicit rational/integer counterexample with P_k<1.",
+    "G_p(C7)<theta open only for p<0.1238182048519: need explicit d=2 rank>=8 or d>=3 rational representation with exact interval below theta, or stronger lower-bound inequality."
+  ],
+  "artifacts": ["README.md", "submission.json", "scripts/topk_certifier.py", "scripts/sharp_certifier.py", "scripts/search_topk_and_gp.py", "scripts/verify_conjecture_edges.py", "scripts/recheck_phase6_peers.py", "outputs/search_topk_and_gp.json", "outputs/verify_conjecture_edges.json", "outputs/recheck_phase6_peers.json"],
+  "verdict": "Phase-6 complete. No top-k product<1 counterexample and no certified subtheta G_p candidate. Exact rational/Sturm top-k certifier confirms identity product1, N7 product128, split-clique strata 2^{7-k}, tI and rational similarity products >=1; real/complex optimization finds identity P=1 as best for d=1,2,3; random scans no violation. Peer outputs (w1..w4, lead) consistent read-only. Conjecture remains open."
+}

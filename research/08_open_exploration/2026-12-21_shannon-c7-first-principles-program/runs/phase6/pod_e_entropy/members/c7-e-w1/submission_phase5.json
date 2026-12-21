@@ -1,0 +1,116 @@
+{
+ "member": "c7-e-w1",
+ "phase": 5,
+ "task": "task-72",
+ "role": "Pod E member: TRMI(1/8) on stationary and KKT classes; exact stationary classification, u1 face tests, exact n=1 all-KKT scan, n=2/3 KKT search",
+ "status": "candidate",
+ "stationary_class_status": "PROVED: TRMI(1/8), RENYI(3/2), RENYI-LP hold for all stationary points for s in (u1,1], all n; stationary points at s=u1 are exactly Argmin_n(u1)=Delta cap ker R_n; all sampled u1 face points pass TRMI with large margin",
+ "kkt_class_status": "OPEN: no KKT counterexample found at n=1,2,3 in window; exact n=1 all-KKT enumeration passes; n=2/n=3 exact/random local KKT pass; random-support KKT search found 0 feasible supports; S62 closest ratio .12729784",
+ "target": "Test TRMI(1/8) on stationary points W_s^{tensor n}p=m1 and KKT points in window [u1,3/5]; verify stationary classification and compute exact uniform ratios; test s=u1 face including non-product; search exact rational KKT counterexamples. Definitions: W_s=I+sA(C7), m_n(s)=min p^T W_s^{tensor n}p, q=p_xp_yW_xy/m, a=#{i:x_i~y_i}, H=-sum p ln p, Delta=(H+ln m)/n, Lambda=E_q[a]/n, I_q=2H(p)-H(q)=H(p)-H(Y|X)=n Lambda ln s - ln m. Natural logs. u1=0.5549581320873712, vartheta=3.3176672073940954.",
+ "candidate_name": "Stationary-class TRMI/RENYI(3/2)/RENYI-LP theorem + open KKT/global TRMI(1/8)",
+ "phase5_findings": [
+  "Eigenvalues W_s: 1+2s cos(2pi k/7). For s in (u1,1], lambda_3=1-s/u1<0 nonzero, lambda_2>0 (cos(4pi/7)>-1/2), others >0; W_s invertible except s=u1 (rank5).",
+  "Unique stationary point for s in (u1,1]: p=1/7^n uniform, m=(1+2s)^n/7^n. Exact all-n formulas: Delta_n=ln(1+2s); I_q/n=I_1(s)=ln(7/(1+2s))+(2s/(1+2s))ln s; 8Delta>=8 ln(7/vartheta)=5.97319... > ln7=1.94591 >= I_1. Thus TRMI(1/8) proved on stationary class for s in (u1,1] with margin 8Delta-I_1>=4.02728. RENYI(3/2) and RENYI-LP also proved there: D_{3/2}<=-lnm<=n ln vartheta=1.1992n, B_LP<=L_n=-lnm, while 8nDelta>=5.97319n.",
+  "At s=u1: W_{u1}=theta^{-1}J+R, R>=0,R1=0; W^{tensor n}=theta^{-n}J^{tensor n}+R_n, R_n>=0,R_n1=0. Stationary W^{tensor n}p=m1 implies R_n p=(m-theta^{-n})1; multiply by 1^T -> m=theta^{-n}; R_n p=0 -> p in ker R_n cap Delta = Argmin_n(u1). All stationary points at u1 are global minimizers; face dim 7^n-5^n+1 (n=1:3,n=2:25,n=3:219).",
+  "Uniform stationary numerical ratios: s=.6: Delta=.78845736, Iq/n=.87882063, TRMI ratio .89717666, 8Delta/Iq/n=7.04706; s=u1: Delta=.74664826, Iq/n=.88949216, TRMI ratio .83940960, 8Delta/I1=6.55574. RENYI32 ratios at s=.6:7.04706 (n1,2),7.04706(n3? computed 7.04706), RENYI-LP n3 6.98585; u1 6.55574/6.48654.",
+  "s=u1 face tests: n=1 7 vertices all ratio .30937956, 3000 random Dirichlet(.5) mixes min .381654, SLSQP over vertex weights min .30937956 (vertex), uniform .839410, RENYI32 min 2.441163. n=2 1200 random LP vertices all pass, min TRMI ratio .206456 at p2 (support21; hit), RENYI32 min 1.62759, RENYI-LP 1.62759; 80 feasible/vertex samples in stationary_class min .241124. n=3 120 random LP vertices all pass, min TRMI .288883 (support125); 55 feasible samples min .291696; known non-product vertex p1\u2297p2 (support105) ratio .240263, RENYI32 1.89466, RENYI-LP 1.89087; p1^3 .309380; uniform .839410. No u1 face counterexample found; analytic proof open.",
+  "u1 face sufficient entropy route: Iq<=-lnm=n ln theta, so TRMI follows from H(p)>=(9/8)n ln theta=1.34917n. Cap+collision distributional minH(theta^-n,||p||^2) exceeds this at p1 (1.50387>1.34917), p2 (2.76635>2.69834), p1\u2297p2 (4.22992>4.04751); unproved for all face points.",
+  "KKT class: full-support KKT=stationary (solved). n=1 exact all-KKT enumeration at 9 rational s in [.555,.6] (111/200,56/100,113/200,57/100,29/50,117/200,59/100,119/200,3/5): 15 KKT points each, 0 violations, min ratios .309383,.309736,.310039,.310293,.310648,.310750,.310801,.310800,.291527.",
+  "n=2/n=3 KKT evidence: exact S20 n=2 s=.6 ratio .16360084/RENYI32 1.29770; exact p* n=3 s=.6 ratio .14528833/RENYI32 1.15320; exact local S62 ratio .12729784 (G=+.00756399, closest anywhere), S65 .13718986; random local KKT scans n=2/3 pass; random-support KKT search (no SOSC filter): 8000 trials n=2 s=.6, 4000 n=3 s=.6, 2500 n=3 s=.58 gave 0 feasible KKT supports; 4000 multi-swap around S62 gave 0 feasible local KKT.",
+  "Non-stationary random p violating TRMI (lead clue) confirms stationarity/KKT is essential; random p is not a counterexample to stationary/KKT/global statements. No finite-only Theta claim; outside-window certified-global n=2 crystals s=.70-.95 still fail TRMI (.0607-.0616) and s=1 crystals fail."
+ ],
+ "proof_attempt_steps": [
+  "Stationary class: eigenvalue sign proof gives invertibility for s in (u1,1]; unique uniform stationary point; exact all-n TRMI/RENYI(3/2)/RENYI-LP proof.",
+  "At s=u1 PSD decomposition W=theta^{-1}J+R gives R_n p=(m-theta^{-n})1; R_n1=0 forces m=theta^{-n} and p in ker R_n cap Delta=Argmin_n(u1).",
+  "u1 face: random LP vertices via kernel parameterization p=p0+B y, p>=0 (p0=uniform); known vertices p1,p2,p1\u2297p2; convex-combination/SLSQP for n=1; all pass TRMI/RENYI with large margins.",
+  "KKT class: exact n=1 all-support rational enumeration across 9 s; n=2/n=3 exact and random local KKT; random-support KKT search including saddles (no SOSC filter) found no feasible supports; no counterexample.",
+  "u1 face analytic route open: sufficient H>=(9/8)n ln theta via Iq<=n ln theta; cap+collision minH exceeds it at known vertices but no all-face proof."
+ ],
+ "missing_all_n_lemma": "KKT-class (or global) TRMI(1/8): 8nDelta_n(s;p)>=I_q(X;Y) for all n>=1, s in [u1,3/5], all KKT points (or all global minimizers) p. Stationary class is proved for s in (u1,1]; at s=u1 all stationary points are global minimizers and all sampled face points pass (sufficient entropy bound H>=(9/8)n ln theta unproved). Global all-n equivalent sufficient sublemmas from Phase 4: RENYI(3/2) / endpoint-MGF M_b<=e^{4H}m^{9/2} remain unproved; no KKT counterexample found.",
+ "falsifiers": [
+  "No stationary counterexample: stationary class proved for s in (u1,1]; u1 face all sampled points pass TRMI with ratio >=.206456 (n=2 p2) / .240263 (n=3 p1\u2297p2) / .309380 (n=1 p1), far above .125.",
+  "No KKT counterexample found n=1,2,3 in window; S62 closest ratio .12729784 (passes, margin .00230 in beta); random non-stationary p is not KKT.",
+  "Outside-window certified-global n=2 crystals s=.70-.95 fail TRMI (.0607-.0616) and s=1 crystals fail; declared window essential."
+ ],
+ "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase5/pod_e_entropy/members/c7-e-w1",
+ "artifacts": [
+  "README.md",
+  "README_phase4.md",
+  "README_phase2.md",
+  "README_phase1.md",
+  "README_phase0.md",
+  "submission.json",
+  "submission_phase4.json",
+  "scripts/entropy_lib.py",
+  "scripts/opt_lib.py",
+  "scripts/stationary_class.py",
+  "scripts/u1_face_search.py",
+  "scripts/n1_face_min.py",
+  "scripts/n1_kkt_window_scan.py",
+  "scripts/kkt_random_support_search.py",
+  "scripts/n1_exact.py",
+  "scripts/n2_minimizers.py",
+  "scripts/n3_minimizers.py",
+  "outputs/stationary_class.json",
+  "outputs/u1_face_search.json",
+  "outputs/n1_face_min.json",
+  "outputs/n1_kkt_window_scan.json",
+  "outputs/kkt_random_support_search.json",
+  "outputs/s62_s65_trmi_check.json",
+  "outputs/crystal_global_trmi.json",
+  "outputs/sharp_constants.json",
+  "outputs/proof_attempts.json",
+  "outputs/n1_exact.json",
+  "outputs/n2_minimizers.json",
+  "outputs/n3_minimizers.json",
+  "outputs/exact_ineq.json",
+  "outputs/inequality_tests.json"
+ ],
+ "claims": [
+  {
+   "text": "W_s invertible for s in (u1,1] and unique stationary point is uniform p=1/7^n with m=(1+2s)^n/7^n",
+   "status": "proved algebra (eigenvalues) + numeric grid",
+   "evidence": "scripts/stationary_class.py; outputs/stationary_class.json"
+  },
+  {
+   "text": "Uniform stationary: Delta=ln(1+2s), Iq/n=ln(7/(1+2s))+(2s/(1+2s))ln s, 8Delta>=ln7>=Iq/n; TRMI(1/8), RENYI(3/2), RENYI-LP proved for all stationary points s in (u1,1], all n",
+   "status": "proved algebra",
+   "evidence": "README.md section 1.3-1.4; outputs/stationary_class.json"
+  },
+  {
+   "text": "At s=u1 stationary set equals Argmin_n(u1)=Delta cap ker R_n, all stationary points are global minimizers, face dim 7^n-5^n+1",
+   "status": "proved algebra (R_n>=0, R_n1=0)",
+   "evidence": "README.md section 1.4"
+  },
+  {
+   "text": "u1 face tests: all sampled points pass; min TRMI ratios n=1 .309380, n=2 .206456 at p2, n=3 .240263 at p1\u2297p2; RENYI32 min 1.62759 (n2), 1.89466 (n3 known product); no face counterexample",
+   "status": "numeric LP vertex/convex-combination samples; analytic face proof open",
+   "evidence": "outputs/u1_face_search.json; outputs/n1_face_min.json; outputs/stationary_class.json"
+  },
+  {
+   "text": "n=1 all 15 KKT at 9 rational s in window pass TRMI(1/8), min ratio .291527 at s=3/5",
+   "status": "exact rational enumeration",
+   "evidence": "scripts/n1_kkt_window_scan.py; outputs/n1_kkt_window_scan.json"
+  },
+  {
+   "text": "n=2/n=3 exact and random local KKT points pass TRMI/RENYI(3/2); S62 closest ratio .12729784; random-support KKT search found 0 feasible supports in 14500 trials",
+   "status": "exact rational + numeric/negative sampling; all-KKT open",
+   "evidence": "outputs/s62_s65_trmi_check.json; outputs/local_kkt_renyi_scan.json; outputs/kkt_random_support_search.json; outputs/local_trmi_multiswap.json"
+  },
+  {
+   "text": "No KKT counterexample found in window; KKT-class TRMI(1/8) remains plausible and unproved",
+   "status": "open/candidate",
+   "evidence": "README.md section 2-3; submission.json"
+  },
+  {
+   "text": "u1 face sufficient entropy bound H>=(9/8)n ln theta; cap+collision bound exceeds it at p1,p2,p1\u2297p2 but unproved all-face",
+   "status": "proved sufficient implication; numeric partial verification",
+   "evidence": "README.md section 1.5"
+  },
+  {
+   "text": "Outside-window certified-global n=2 crystals s=.70-.95 and s=1 fail TRMI (ratios .0607-.0616); window essential; no finite-only Theta claim",
+   "status": "exact rational-log certificate (Phase 1-2 baseline)",
+   "evidence": "outputs/crystal_global_trmi.json; outputs/exact_ineq.json"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+  "name": "c7-l-w4",
+  "role": "direct worker, Pod L phase 6 — independent size-22 orbit enumeration/audit",
+  "direction": "Independent nested-binary MILP orbit enumeration of size-22 row-fibre patterns with full Aut(Q)-orbit cuts, independent expanded-domain lift tests, audit of phase-6 sibling claims and 21-set lower.",
+  "status": "phase6 partial/incomplete: independent enumerator reached known_orbits90 and cuts10691 (84 initial+6 new), stopped by lead deadline before MILP infeasibility; all lifts UNSAT; no 22-set; certified bounds remain 21<=alpha(Q^2)<=22, exact OPEN in {21,22}; NOT a proof alpha<=21",
+  "claims": [
+    {
+      "id": "P6-W4-1",
+      "statement": "Independent enumerator formulation: m_x<=2 for sum22 (max sum m0>=3=19<22, m0>=4=16<22; vertex-transitivity); nested binary u=1[m>=1], w=1[m>=2], w<=u, m=u+w; sum m=22; clique rows sum_{x in C}m_x<=4 for all1379 maximal cliques; u0=1 valid by translations; exact-assignment no-good cuts over all294 Aut(Q) orbit images with u0=1; expanded-domain lift test m=1->49 vertices, m=2->539 T-edges, cross-pair T-adjacency, same-row pair T-adjacent, exhaustive AC-3/MAC.",
+      "status": "formulation sound; tested independently",
+      "evidence": ["scripts/01_complete_enum.py", "scripts/03_full_known_test.py", "README.md"]
+    },
+    {
+      "id": "P6-W4-2",
+      "statement": "Independent run results: 01 enumerator seeded with79 known orbits found orbits80,81 (both lift UNSAT) before its budget; 03 full-known resumable enumerator seeded with84 distinct accessible orbits discovered orbits85-90 (six new), all clique-feasible sum22 m in{0,1,2}, all lifts UNSAT [False,23]. Final saved state: known_orbits90, cuts10691, completed=false, elapsed137.1s; it did not return HiGHS infeasibility/status2, so enumeration is incomplete (NOT a proof alpha(Q^2)<=21).",
+      "status": "partial independent enumeration; no completion",
+      "evidence": ["outputs/full_known_status.json", "outputs/enum_progress.json", "outputs/03_run.log", "outputs/01_run.log"]
+    },
+    {
+      "id": "P6-W4-3",
+      "statement": "Cross-source orbit accounting: w3 phase5 67 partial + w1 phase5 44 independent = union75; w5 extra22 supports add4 new->79; phase6 lead2, w1 resume up to11 stopped by deadline (our accessible canonical union at wrap 90 from w3/w1/w5/lead/full-new; w1 final_union_orbits.json reports88), w3 resume stopped by HiGHS timeout at76, our new orbits80,81,85-90. All known orbit reps valid; every checked lift UNSAT; w5 phase6 exhaustive CSP over145 supplied patterns all UNSAT; no 22-set candidate anywhere.",
+      "status": "audited; partial coverage only",
+      "evidence": ["scripts/02_phase6_audit.py", "outputs/phase6_audit.json", "outputs/phase6_audit.txt"]
+    },
+    {
+      "id": "P6-W4-4",
+      "statement": "Lower bound21 independently re-verified: Phase-3 w1 q2_ils_cpp decoded through matching G' ordering plus origin gives21 vertices,210 pairs,0 conflicts. Hence 21<=alpha(Q^2)<=22; exact value remains open in {21,22}. No false completion or alpha=21 claim found in w1/w2/w3/w5 phase6 outputs.",
+      "status": "exact verification",
+      "evidence": ["outputs/phase6_audit.json"]
+    }
+  ],
+  "evidence": [
+    "README.md",
+    "scripts/01_complete_enum.py",
+    "scripts/02_phase6_audit.py",
+    "scripts/03_full_known_test.py",
+    "scripts/02_dfs_enum.cpp",
+    "outputs/full_known_status.json",
+    "outputs/phase6_audit.json",
+    "outputs/phase6_audit.txt",
+    "outputs/enum_progress.json",
+    "outputs/01_run.log",
+    "outputs/02_run.log",
+    "outputs/03_run.log",
+    "outputs/SHA256SUMS.txt"
+  ],
+  "blockers": [
+    "Enumeration incomplete: our enumerator stopped at known_orbits90/cuts10691 with completed=false at lead deadline; HiGHS never returned status2/infeasible, so alpha(Q^2)=21 is not certified.",
+    "w1/w3 resume runs also stopped by time/deadline (w1 known_total_our_milp86/global union88 reported; w3 timeout at76); no worker completed exhaustive orbit coverage.",
+    "No 22-set candidate found; all known lifts UNSAT; exact alpha remains open in {21,22}.",
+    "Independent DFS C++ enumerator source exists but was not run to completion; binary/scratch deleted."
+  ],
+  "next_steps": [
+    "Resume scripts/03_full_known_test.py from outputs/full_known_status.json (loads saved new orbits) and continue until HiGHS returns infeasible after all orbit cuts and all new lifts UNSAT; that would prove alpha(Q^2)=21.",
+    "Alternatively finish C++ DFS enumeration of all m patterns and canonicalize/dedup under Aut(Q), then run lift CSP on every orbit.",
+    "If any SAT lift appears, verify the resulting22-set exactly (231 pairs,0 conflicts) in Q^2 and report alpha=22.",
+    "Do not cite w3 phase5 m22_enumerate.json as completed; it is partial (completed=false,67 orbits)."
+  ]
+}

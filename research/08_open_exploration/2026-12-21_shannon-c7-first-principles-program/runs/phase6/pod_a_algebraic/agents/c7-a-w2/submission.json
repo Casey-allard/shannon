@@ -1,0 +1,52 @@
+{
+  "agent": "c7-a-w2",
+  "role": "Phase 6 direct worker, Pod A (lead c7-pod-a), task-81, tree tree-6be26c8968d658d3; top-k singular product conjecture / G_p(C7) 0<p<p*",
+  "objects": [
+    {
+      "name": "w3 top-k singular-product conjecture",
+      "definition": "For every d-representation M of C7 (blocks M_vv=I_d, non-edges zero), prod_{i=1}^{ceil(7d/2)} sigma_i(M) >= 1, equivalently ||wedge^{ceil(7d/2)} M|| >= 1.",
+      "laws": {
+        "normalization": "if true, AM-GM gives G_p(C7)>=7/2 for all p>0 (G_p>=H_f, G_p>theta).",
+        "monotonicity": "none",
+        "submultiplicativity": "conjecture closes G_p lower-bound programme."
+      },
+      "calibration": {
+        "d1_k4": "random/optimization min product 1.0 at identity",
+        "d2_k7": "min product 1.0 at identity",
+        "d3_k11": "min product 1.0 at identity",
+        "block_circulant_d2_to_d7": "min product 1.0 each"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "P6-NUM",
+      "statement": "Numeric analytic-gradient minimization of sum log top-k singular values over general complex d-representations at d=1,2,3 and block-circulant d=2..7 found minimum log-product 0.0 (product 1.0) at the identity; no violation of prod top k >=1.",
+      "status": "numerical",
+      "evidence": "scripts/topk_search.py; outputs/topk_general.json, topk_general_d3.json, topk_blockcirculant.json (+logs). Floating-point L-BFGS-B multistart, not global proof."
+    },
+    {
+      "id": "P6-OBS",
+      "statement": "Independent 3-set principal I_{3d} gives 3d singular values >=1; extra ceil(d/2) singular values are the missing part. Exterior formulation ||wedge^k M||>=1. Naive Schur complement minor route fails generally (d=1 random max entry of S can be<1 while top4 product>1); no proof or counterexample.",
+      "status": "proved",
+      "evidence": "README section3; random exploratory checks."
+    }
+  ],
+  "blockers": [
+    "Prove prod_{i=1}^{ceil(7d/2)} sigma_i(M) >= 1 for all d-representations of C7; equivalently ||wedge^k M||>=1. No proof found.",
+    "No counterexample found in d=1,2,3 general or block-circulant d=2..7 searches; global optimality of numeric minima not certified.",
+    "Missing structural inequality: quantitative fractional-Haemers/exterior-algebra bound or kxk minor >=1; Schur complement block-volume completion fails because of YX tilt."
+  ],
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/topk_search.py",
+    "outputs/topk_general.json",
+    "outputs/topk_general.log",
+    "outputs/topk_general_d3.json",
+    "outputs/topk_general_d3.log",
+    "outputs/topk_blockcirculant.json",
+    "outputs/topk_blockcirculant.log"
+  ],
+  "verdict": "Top-k singular-product conjecture remains open: no proof and no counterexample. Numeric searches d=1,2,3 general complex and block-circulant d=2..7 always attain min log-product 0.0 (product1.0) at identity; safe but not proof. Proof attempts: independent-set top3d>=1, exterior-power/minor reformulation, Schur-complement volume route fails due to YX tilt; missing inequality is a quantitative exterior-algebra/minor lower bound."
+}

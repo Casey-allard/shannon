@@ -1,0 +1,42 @@
+{
+  "name": "c7-l-w5",
+  "role": "direct worker Pod L Phase 6",
+  "direction": "Exhaustive CSP test of size-22 row-fibre pattern lifts m -> H_m -> complement(Q) using phase-5 w1/w3/w5 orbit enumerations; rate/theta-tightness context.",
+  "status": "Phase 6 completed: 145 unique feasible size-22 row-fibre patterns (134 binary + 11 with m_x=2) from w1/w3/w5 phase-5 enumerations all exhaustively UNSAT for lifts (49-bit AC-3 + MRV, no heuristic node cap; max 40097 nodes, total 10.3 s). No 22-set found; alpha(Q^2) remains in {21,22}; orbit enumeration incomplete so not a proof alpha=21.",
+  "claims": [
+    {
+      "id": "P6-exhaustive-csp",
+      "status": "computer-assisted exhaustive CSP for collected patterns",
+      "statement": "145 unique size-22 clique-feasible row-fibre patterns m (sum m=22, sum_{x in C} m_x<=4 for all 1379 maximal cliques) collected: 67 from w3 m22_enumerate.json, 44 from w1 size22_orbits_m012.json, 34 binary supports from this worker's phase5 orbits22 (12) + extra22_orbits (22). Shapes: 134 binary (22 rows of size1); 11 integer with m_x=2 (6x {1:20,2:1}, 2x {1:18,2:2}, 3x {1:16,2:3}). Each pattern expands to a 22-vertex graph H_m (copies of row x; edges between distinct copies iff same row or Q-adjacent rows); a lift is exactly a graph homomorphism H_m -> complement(Q) (edge label differences outside T=S_H union {0}). Exhaustive 49-bit arc-consistency + MRV backtracking (max-degree vertex fixed to 0 by translation symmetry; safety deadline 10 s/pattern, no node cap) returns UNSAT for all 145 patterns, total 43793 nodes, max 40097 nodes, total 10.3 s (outputs/exhaustive_csp.json). No 22-set found; no 1078-word C7^6 lift triggered."
+    },
+    {
+      "id": "P6-coverage",
+      "status": "coverage record, not exhaustive over all orbits",
+      "statement": "All collected 145 unique pattern vectors are exhaustively UNSAT. However phase-5 orbit enumerations were incomplete and orbit duplicates across w1/w3/w5 sources were not all removed, so this is NOT a complete enumeration of Aut(Q)-orbits of feasible size-22 row patterns and NOT a proof that alpha(Q^2)<=21. Certified interval remains 21 <= alpha(Q^2) <= 22 from Phase 4 (upper 22 exact chain w1/Pod V; lower 21 verified 21-set)."
+    },
+    {
+      "id": "P6-rates-H3",
+      "status": "conditional / context from Phase 5 synthesis",
+      "statement": "If alpha(Q^2)=21 pure Q^2 product rate sqrt(21)=4.582575695; if alpha(Q^2)=22 rate sqrt(22)=4.690415760; both < theta(Q)=5.216754753; product families capped at sqrt22. theta(Q^2)=27.214530150240957 above finite bounds. H3 corrected note: earlier numeric rho2(Q)<=4.00657 is not an exact PSD certificate; rigorous disjunction is rho2(Q)>=4.0987803 OR H3 with C<=5/4 fails. Exact universal C>=5/4; if rho2(Q)=4 exactly then C>=21/16=1.3125. Proved size-dependent bound rho2(G boxtimes H)<=min(|G|/rho2(G),|H|/rho2(H))*rho2(G)rho2(H). Conditional: if rho2(Q)=4 exactly and H3 with C<theta(Q)/4=1.3041887 (e.g. 5/4), then F2(Q)<=4C<=5<theta(Q), refuting equality route for Q (not a C7 upper bound). Theta(Q)=theta(Q) => Theta(C7)=theta one-way open."
+    }
+  ],
+  "evidence": [
+    "README.md",
+    "scripts/exhaustive_csp.py",
+    "outputs/exhaustive_csp.json",
+    "outputs/exhaustive_csp.log",
+    "outputs/phase6_summary.txt"
+  ],
+  "blockers": [
+    "No 22-set found: all 145 collected feasible size-22 row-fibre patterns (134 binary + 11 with m_x=2) are exhaustively UNSAT for lifts.",
+    "Not a proof alpha(Q^2)<=21: phase-5 orbit enumerations (w1 44, w3 67) were incomplete and cross-source orbit duplicates not fully removed; remaining space is all unenumerated Aut(Q)-orbits of feasible size-22 patterns and integer patterns beyond m_x=2.",
+    "Exact alpha(Q^2) remains in {21,22}; global certified interval 21 <= alpha(Q^2) <= 22 unchanged.",
+    "No all-n theta-rate family: product rates capped at sqrt22=4.6904 < theta(Q)=5.2168; structural non-tightness reason unknown; H3 universal open, rho2(Q) exact value not certified."
+  ],
+  "next_steps": [
+    "Complete enumeration of all Aut(Q)-orbits of feasible size-22 row-fibre patterns (binary and m_x>=2) and run this exhaustive H_m -> complement(Q) CSP on each missing orbit; if every orbit UNSAT, alpha(Q^2)<=21 is certified.",
+    "If any new orbit is SAT, verify 22-set (231 pairs, zero conflicts), save points, lift to 1078 words in C7^6 and analyze structure.",
+    "Investigate whether UNSAT of H_m->complement(Q) can be turned into a human-checkable invariant/certificate per orbit family.",
+    "Pursue theta non-tightness mechanisms for Q (exact rho2/H3 certificate, Schrijver/Haemers/Lasserre gaps) and the conditional equality link Theta(Q)=theta(Q) => Theta(C7)=theta."
+  ]
+}

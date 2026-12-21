@@ -1,0 +1,40 @@
+{
+  "agent": "c7-a-w3",
+  "phase": "phase6",
+  "pod": "pod_a_algebraic",
+  "parent": "c7-pod-a",
+  "timeline": "tree-6be26c8968d658d3",
+  "task": "task-81",
+  "scope": "G_p(C7) for 0<p<p* and the top-k singular-product conjecture",
+  "conjectures": [
+    {
+      "name": "top_k_singular_product",
+      "statement": "For every d-representation M of C7 (7x7 blocks of size d x d, M_vv=I_d, zero on non-adjacent vertex blocks), prod_{i=1}^{ceil(7d/2)} sigma_i(M) >= 1.",
+      "status": "conjecture",
+      "implication": "By AM-GM on top k=ceil(7d/2) singular values: sum sigma_i^p >= k for all p>0, so G_p(C7) >= k/d -> 7/2. Hence G_p(C7)>=H_f=3.5>theta for all p>0, lim_{p->0}G_p=7/2, and the whole G_p lead (p<p*) closes negatively.",
+      "evidence": "d=2 dense/sparse/unitary/translational/similarity families min products >=1.0439/1.0/15.449/368.17/127.9999; d=3 min >=1.0958 (dense) / 1.0 (sparse)/73.658 unitary; d=4 min >=1.1531/1.0/303.3; 112-parameter L-BFGS-B min log product 4.65e-14 = product 1 at identity; d=1 L-BFGS-B min log product 2.6e-14 at identity; d=1 max 4x4 minor >=1.00004 over 1225 minors x 15 samples x 4 scales. No product<1 found."
+    },
+    {
+      "name": "weak_exponential_top_product",
+      "statement": "prod_{i=1}^{ceil(7d/2)} sigma_i(M) >= e^{-d} for all C7 d-representations.",
+      "status": "conjecture",
+      "implication": "AM-GM gives G_p(C7) >= (7/2) e^{-2p/7}, which is >= theta for p <= 0.18725 (at p=.02: 3.480; p=.1: 3.403; p=.1238: 3.378). So this much weaker bound would close the remaining p<0.123818 window.",
+      "evidence": "Not proved; strictly weaker than top-k product>=1 which survived all numerical tests."
+    }
+  ],
+  "claims": [
+    {"id": "W3P6-C1", "statement": "Top-k singular-product conjecture survived all Phase-6 tests: d=2 (14x14, k=7) dense, sparse, unitary-edge, two-vertex t-patterns, translational, N7 block-similarity families and 5-start L-BFGS-B over all 112 real parameters (min log product 4.65e-14, product 1.000000 at identity, xnorm 0); d=3 (k=11) and d=4 (k=14) structured families all min products >1; no product<1 found. Unproved.", "status": "computer_assisted", "evidence": "outputs/phase6_topk_push.json"},
+    {"id": "W3P6-C2", "statement": "If top-k product>=1 holds, AM-GM gives sum sigma_i^p>=ceil(7d/2) for all p>0 and hence G_p(C7)>=7/2 for all p>0 (G_p>theta, G_p>=H_f, lim_{p->0}G_p=7/2). Proved implication.", "status": "proved", "evidence": "README section 0"},
+    {"id": "W3P6-C3", "statement": "Weaker sufficient target: prod_{i<=ceil(7d/2)} sigma_i >= e^{-d} implies G_p(C7) >= (7/2)e^{-2p/7} >= theta for p <= 0.18725, closing the entire remaining p<0.123818 window. Unproved; recorded as sharper missing lemma.", "status": "proved", "evidence": "README sections 0 and 3"},
+    {"id": "W3P6-C4", "statement": "Product of ALL nonzero singular values >=1 is false for valid representations: d=2 edge-block t=1.1 example has singular values (2.1,2.1,0.1,0.1,1x10) product 0.0441<1. So any proof of the conjecture must use the top ceil(7d/2) cutoff.", "status": "computer_assisted", "evidence": "Phase-2 example cited in README section 2"},
+    {"id": "W3P6-C5", "statement": "No product<1 candidate and no new sub-theta G_p certificate found; d=1 random max 4x4 minor >=1.00004, supporting the stronger minor conjecture but unproved.", "status": "computer_assisted", "evidence": "outputs/phase6_topk_push.json max_minor_d1"},
+    {"id": "W3P6-C6", "statement": "Rank/H_f, trace, Frobenius, Fan (sigma_1..3d>=1), block-identity and pinching are all satisfied by abstract profiles with (1/d) sum sigma^p<3.5 for small p (Phase-2 explicit profiles), so none implies G_p>=3.5 without new structure. Subspace-intersection proof of H_f gives dimensions only, not singular-value magnitudes.", "status": "proved", "evidence": "README section 2; Phase-2 profiles"}
+  ],
+  "blockers": [
+    "Prove or refute top-k singular-product conjecture prod_{i=1}^{ceil(7d/2)} sigma_i(M)>=1 for all C7 d-representations. Equivalent sufficient minor form: some ceil(7d/2)xceil(7d/2) minor has |det|>=1; equivalent operator form ||wedge^k M||_op>=1.",
+    "Weaker target prod_top >= e^{-d} would already give G_p(C7)>=theta for p<=0.18725 and close p<0.123818.",
+    "No product<1 counterexample found; no new lower bound for p<0.123818 beyond max(7^p,3,Theta_lo,DP)."
+  ],
+  "artifacts": ["README.md", "submission.json", "scripts/phase6_topk_push.py", "outputs/phase6_topk_push.json", "outputs/phase6_topk_push.run.log"],
+  "verdict": "Phase 6: top-k singular-product conjecture (prod_{1}^{ceil(7d/2)} sigma_i >=1) survives d=2 full 112-parameter optimization (min=1 at identity), d=2/3/4 structured/random/unitary/sparse/translational families, and d=1 minor checks; no product<1 found. Unproved. Proved implications: (★) => G_p(C7)>=7/2 for all p>0 and lim_{p->0}G_p=7/2; weaker target prod_top>=e^{-d} => G_p(C7)>=theta for p<=0.18725, closing remaining p<0.123818 window. Missing lemma is a uniform top-k singular product / large minor inequality; subspace-intersection H_f proof gives rank only. No sub-theta G_p candidate found."
+}

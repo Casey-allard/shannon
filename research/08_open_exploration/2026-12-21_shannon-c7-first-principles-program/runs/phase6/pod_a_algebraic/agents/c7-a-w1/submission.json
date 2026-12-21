@@ -1,0 +1,104 @@
+{
+  "agent": "c7-pod-a/c7-a-w1",
+  "role": "Phase 6 direct worker Pod A: top-k singular-product conjecture, small-p G_p(C7), rank>=8 strata",
+  "tree_task": {"tree": "tree-6be26c8968d658d3", "phase": 6, "task": "task-81"},
+  "scope": "G_p(C7) for 0<p<p*=0.1238182048518635 and top-k singular-product conjecture for d-representations of C7.",
+  "objects": [
+    {
+      "name": "Top-k singular-product functional P_k(M)",
+      "definition": "For a d-representation M of C7, P_k(M)=prod_{i=1}^k sigma_i(M), k=ceil(7d/2), singular values sorted decreasingly.",
+      "laws": {
+        "normalization": "Conjecture P_k(M)>=1 for all d-reps; identity M=I_{7d} attains P_k=1. By AM-GM P_k>=1 implies G_p(C7)>=7/2 for all p>0.",
+        "monotonicity": "N/A (matrix functional).",
+        "submultiplicativity": "N/A; multiplicative candidate for G_p lower bound."
+      },
+      "calibration": {
+        "d2_k": 7,
+        "d3_k": 11,
+        "d4_k": 14,
+        "identity": {"P_k": 1.0, "all_singular_values": 1.0, "G_p": 7.0},
+        "N7_d2": {"P_7": 128.0, "G_p": "(7/2)2^p"},
+        "best_d2_found": 1.0,
+        "best_d3_found": 1.0,
+        "best_d4_found": 1.0,
+        "counterexample_P_lt_1": false
+      }
+    },
+    {
+      "name": "Small-p G_p(C7)",
+      "definition": "G_p(G)=inf_d inf_{d-reps M} sum_i sigma_i(M)^p/d.",
+      "laws": {
+        "normalization": "alpha(C7)=3, Theta lower 3.2588407547461085, block-identity 7^p, Phase-5 B(p)=2^{p-1}(5+2^p)>=theta for p>=p*=.1238182048518635.",
+        "monotonicity": "submultiplicative under strong product.",
+        "submultiplicativity": "inherited."
+      },
+      "calibration": {
+        "p_open_range": [0.0, 0.1238182048518635],
+        "upper_N7": "(7/2)2^p > 3.5 > theta",
+        "best_subtheta_candidate": null,
+        "identity_Gp": 7.0
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "P6-C1_no_d2_counterexample",
+      "statement": "Full 112-real-parameter L-BFGS search over d=2 representations (30 starts: identity, N7, identity perturbations, random/sparse at scales) finds min P_7=1.0 at the identity; no P_7<1 counterexample to the top-k singular-product conjecture.",
+      "status": "numerical",
+      "evidence": "scripts/01_product_d2.py; outputs/01_product_d2.json/.log. Best list: identity 1.0, next random 2.546; N7 128; identity perturbations >=1."
+    },
+    {
+      "id": "P6-C2_no_d3_d4_counterexample",
+      "statement": "d=3 (k=11) and d=4 (k=14) structured/seeded/random searches (identity, scalar tI family, N7 padded for d4, random) find min P_k=1.0 at identity; next best d3 4.2196, d4 4.84696; no P<1.",
+      "status": "numerical",
+      "evidence": "scripts/01_product_d2.py with args 3,4; outputs/01_product_d3.json/.log, 01_product_d4.json/.log."
+    },
+    {
+      "id": "P6-C3_identity_landscape",
+      "statement": "200 random complex perturbations of identity at eps=1e-5..1.0 all satisfy P_7>1 (min 1.0000457 at eps1e-5); scalar tI family M(t)=I+t A(C7) otimes I_d has min P=1 at t=0 for d=2,3; identity is a sharp local/empirical minimum.",
+      "status": "numerical",
+      "evidence": "scripts/02_identity_landscape.py; outputs/02_identity_landscape.json/.log."
+    },
+    {
+      "id": "P6-C4_rank_strata_products",
+      "statement": "Phase-2 rank-stratum samples all have P_7>1: rank8 71.593, rank10 31.614, rank12 24.755, rank14 219.701; identity rank14 has P_7=1; rank7 N7 P=128. No rank>=8 d=2 low-top-product (<1) or subtheta G_p was found.",
+      "status": "numerical",
+      "evidence": "scripts/03_rank_strata_products.py; outputs/03_rank_strata_products.json/.log."
+    },
+    {
+      "id": "P6-C5_no_subtheta_candidate",
+      "statement": "No rational/integer d-representation of C7 with sum sigma_i^p/d < theta was found for p in [0.005,0.12]; no exact interval certificate for a subtheta value exists. Best exact upper remains N7=(7/2)2^p.",
+      "status": "numerical",
+      "evidence": "01_product_d2/d3/d4 searches; identity G_p=7; rank-stratum G_p>=4.04 at p=.02; N7 G_p>3.5>theta."
+    },
+    {
+      "id": "P6-C6_conjecture_would_close_range",
+      "statement": "If the w3 conjecture prod_{i<=ceil(7d/2)} sigma_i(M)>=1 holds for all d-representations of C7, then G_p(C7)>=7/2 for every p>0 (AM-GM), hence G_p(C7)>=theta for all p and the remaining p<p* range is closed. Conjecture sharp at identity; not proved here.",
+      "status": "conjecture",
+      "evidence": "AM-GM on top k singular values; numerical support d=2,3,4 in this report."
+    }
+  ],
+  "blockers": [
+    "Prove or refute top-k singular-product conjecture P_k(M)>=1 for all d-representations of C7; no counterexample found d=2,3,4.",
+    "Prove G_p(C7)>=theta for 0<p<p*=0.1238182048518635 or exhibit a certified rational/integer representation with G_p<theta.",
+    "Exact rank>=8 d=2 lower bound/classification remains open (Phase-5 blocker)."
+  ],
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_product_d2.py",
+    "scripts/02_identity_landscape.py",
+    "scripts/03_rank_strata_products.py",
+    "outputs/01_product_d2.json",
+    "outputs/01_product_d2.log",
+    "outputs/01_product_d3.json",
+    "outputs/01_product_d3.log",
+    "outputs/01_product_d4.json",
+    "outputs/01_product_d4.log",
+    "outputs/02_identity_landscape.json",
+    "outputs/02_identity_landscape.log",
+    "outputs/03_rank_strata_products.json",
+    "outputs/03_rank_strata_products.log"
+  ],
+  "verdict": "No counterexample to the top-k singular-product conjecture P_k(M)>=1 found. d=2 full 112-parameter L-BFGS (30 starts) minimum P_7=1 at identity; d=3 minimum P_11=1 identity (next4.22); d=4 minimum P_14=1 identity (next4.85); identity perturbations all P_7>1, scalar tI family minimum at identity; ranked stratum samples P_7 in [24.8,219.7]. No subtheta G_p representation or rational certificate found; best exact upper stays N7=(7/2)2^p>3.5>theta. Conjecture would imply G_p(C7)>=7/2 all p>0. Finite-level numerics are not proofs or Theta bounds."
+}

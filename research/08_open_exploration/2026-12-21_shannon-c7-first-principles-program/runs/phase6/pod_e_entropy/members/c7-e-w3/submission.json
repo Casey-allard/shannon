@@ -1,0 +1,96 @@
+{
+  "member": "c7-e-w3",
+  "role": "Phase 6: boundary-KKT and s=u1 face analysis; exact hyperplane counterexample H recorded and extended to exact rational KKT at s=3/5; KKT support/coverage identities",
+  "status": "counterexample_found_open_global",
+  "candidate_name": "REFUTED: TRMI(1/8), RENYI(3/2), RENYI-LP on closed window [u1,3/5] (global counterexample H at n=3,s=u1) and on boundary-KKT class for s in (u1,3/5] (exact rational KKT H at s=3/5). SURVIVING OPEN TARGET: global minimizers for s in (u1,3/5] only.",
+  "definition": "C7, W_s=I+sA(C7), W_s^{ox n}(x,y)=s^{a(x,y)} if all coordinates equal/adjacent else 0. m_n=min p^T W_s^{ox n}p, q=p_xp_yW/m, K_xy=p_yW_xy/m, K_xx=p_x/m, nDelta=H(p)+log m=E_p[-log K_xx], Lambda=E_q[a]/n, q_x=||p||^2/m, L_n=-log m_n, I_q=L_n-nLambda log(1/s). TRMI(1/8): 8nDelta>=I_q. RENYI(3/2): 8nDelta>=D_{3/2}=2log(p^T W_{s^{3/2}}^{ox n}p/m^{3/2}). RENYI-LP: 8nDelta>=B_LP=L_n+2log F_n. H={x in F7^3:x0+2x1+3x2=0 mod7}, |H|=49, p=1/49 on H. u1=1/(2cos(pi/7))=.5549581320873712, vartheta=7/(1+2u1)=3.3176672073940954. Natural logs. No Theta claim; EOH out of scope.",
+  "laws": [
+    "H construction: H is a subgroup of F7^3 of size49, Fourier support H^perp={0} plus nonzero multiples k(1,2,3) mod7; every nonzero multiple has at least one coordinate in {3,4}, hence p=1/49 on H lies in ker R_3, R_3=W_{u1}^{ox3}-vartheta^{-3}J^{ox3}>=0. Therefore p is a GLOBAL minimizer at s=u1 with m=vartheta^{-3}=.0273842934215 and W_{u1}^{ox3}p=vartheta^{-3}1 (residual 1.4e-17).",
+    "At s=u1 H has H(p)=ln49=3.891820298, Delta=.0980115451, Lambda=.2547493210, qx=.7452506790, I_q=3.1477486157, nDelta=.2940346354, TRMI ratio nDelta/I_q=.09341109195 <.125 (REFUTED); D_{3/2}=3.2740858587, 8nDelta=2.35227708, RENYI(3/2) ratio .718453084<1 (REFUTED); RENYI-LP margin -0.921809<0 (REFUTED). Face floors Delta>=ln(vartheta)/8=.1499077359, H>=(9/8)*3ln(vartheta)=4.047508871, qx<=vartheta^{-3/8}=.6378046665 all fail.",
+    "H is first-order KKT for all tested s in [u1,3/5]: on-support W_s^{ox3}p is constant (=m), off-support >=m. At s=3/5 this is exact rational: m=179/6125=.02922448979591837; Wp=179/6125 for all x in H; Wp=192/6125>m for all z outside H. Stats at s=3/5: Delta=.11969069, Lambda=.30167598, qx=.698324, I_q=3.07043677, TRMI ratio .11694495<.125 (REFUTED), D_{3/2}=3.18053922, RENYI(3/2) ratio .90317281<1 (REFUTED), LP margin -.307963<0 (REFUTED). Hence boundary-KKT TRMI/RENYI/LP are refuted for s>u1 too, at exact rational s=3/5 and numerically along s=.555,.56,.58,.6.",
+    "p_H is NOT a global minimizer for s>u1: derivative of m_{p_H}(s) at u1 is .0377117245, while face point p1 x p2 has derivative .0307014267 < .0377117245; at s=.6 global candidate p* has m=.02843799 < m_H=.02922449. So the counterexample refutes the closed-endpoint global claim and the KKT-class claim, but does NOT refute global-minimizer TRMI/RENYI on the open-left interval (u1,3/5].",
+    "KKT support identities proved for any KKT point with support S: (1+2s)^n=m|S|+sum_{z notin S}(Wp)_z; m<=m_unif:=((1+2s)/7)^n (strict for boundary KKT); |S|>=1/m>=(7/(1+2s))^n; weighted coverage necessity for z notin S: sum_{y in S}s^{a(z,y)}>=1, equivalently sum_{y in S}W_zy r_y>=1 with r_y=p_y/m<=1, while W_SS r=1_S.",
+    "Contrast: independent-pair support-stationary point S={0,2}, p=(1/2,1/2), m=1/2 at n=1,s=.6 has Delta=0, I_q=ln2, TRMI fails; coverage cov(3)=.6<1 and slack (Wp)_3/m=.6<1. Coverage is necessary to exclude this, but NOT sufficient for TRMI: H satisfies all KKT identities and coverage at s=3/5 yet fails TRMI (.116945). No KKT+coverage proof of TRMI exists.",
+    "n=1 exhaustive KKT audit: 9 KKT at u1, 15 at s=.56,.58,.6; all satisfy m/m_unif<=1 (min .976598 at .6), support bound, coverage (min 1.2), 0 failures, min TRMI .29153. n=2/n=3 projected-gradient/polish scans at s=.6 found 248/70 second-order local KKT (supports 16-25 / 69-101), min TRMI .152143/.148446, min coverage 1.2/1.176, min normalized slack 1.00320/1.00001, 0 violations. H has support49 and is missed by local descent; these scans are not exhaustive and their 0 violations do not contradict H.",
+    "s=u1 face structure unchanged: stationary=ker R_n cap Delta=Argmin_n(u1); Fourier characterization: allowed modes are allzero plus modes with at least one coordinate frequency +-3. H^perp is such a set. The entropy/collision floors on the face are false because H has Delta=.0980115<.1499077359, qx=.745251>.637805. Face sampling/LP vertices in outputs/02_face_search.json (known p1,p2,p3 and random/300 n=2 LP vertices) missed H and are superseded by outputs/03_h_counterexample.json.",
+    "Surviving open target: prove TRMI(1/8) (or RENYI(3/2)/RENYI-LP) for global minimizers on the open-left window s in (u1,3/5], plus non-crystallinity on that interval. All computed global candidates there pass (n=3 p* at .6: TRMI .145288, RENYI 1.153203, LP margin +.515857; phase-4 s=.56-.60 ratios .234327,.192130,.164061,.154905,.145288). At the closed endpoint u1 the global TRMI constant is at most .09341109195 (or u1 must be excluded)."
+  ],
+  "calibration": [
+    {
+      "test": "Exact H construction and global stats at s=u1",
+      "result": "len(H)=49; R3p max residual 1.4e-17; Wp range [vartheta^-3,vartheta^-3]; H=ln49=3.891820298; Delta=.0980115451; Lambda=.2547493210; qx=.7452506790; Iq=3.1477486157; TRMI ratio .09341109195; D15=3.2740858587; RENYI ratio .718453084; LP margin -0.921809; thresholds Delta .1499077359, H 4.047508871, qx .6378046665 all fail.",
+      "artifact": "scripts/03_h_counterexample.py; outputs/03_h_counterexample.json"
+    },
+    {
+      "test": "Exact rational KKT verification of H at s=3/5 and grid KKT/TRMI/RENYI ratios",
+      "result": "m=179/6125; on-support Wp all equal 179/6125 (49 states), off-support all 192/6125>m; exact rational check True. s=3/5 stats Delta=.11969069, qx=.698324, Iq=3.07043677, TRMI .11694495, D15=3.18053922, RENYI .90317281, LP margin -.307963. Grid s=.555,.56,.58,.6 KKT True, TRMI .093411,.095906,.106154,.116945, RENYI .718453,.737922,.818171,.903173, LP margins -.921809,-.855265,-.585757,-.307963.",
+      "artifact": "scripts/03_h_counterexample.py; outputs/03_h_counterexample.json"
+    },
+    {
+      "test": "KKT support/coverage identities and independent-pair contrast",
+      "result": "m/m_unif<=1 and coverage/slack all hold on n=1 9/15 KKT and n=2 248/n=3 70 local-KKT scans; independent pair S={0,2} fails TRMI (ratio 0) and coverage cov=.6<1; H satisfies KKT/coverage yet fails TRMI, so coverage is necessary not sufficient.",
+      "artifact": "scripts/01_kkt_coverage.py; outputs/01_kkt_coverage.json; outputs/01_run.log"
+    },
+    {
+      "test": "s=u1 face Fourier/kernel and sampling",
+      "result": "Known p1,p2,p3 and random face samples/LP vertices pass with Delta .224-.746 and qx .695 max, but H has Delta .098012 and qx .745251; forbidden Fourier coeffs <=1e-17, Rn p <=4e-16; sampled minima are not global. Entropy/collision floors refuted by H.",
+      "artifact": "scripts/02_face_search.py; outputs/02_face_search.json; outputs/02_run.log; scripts/03_h_counterexample.py"
+    }
+  ],
+  "blocker": "Closed-window TRMI(1/8), RENYI(3/2), RENYI-LP and u1 face entropy/collision floors are REFUTED by H at n=3,s=u1 (global) and by H as exact rational KKT at n=3,s=3/5 (and numerically for s in [u1,.6]). Boundary-KKT universal TRMI is false for s>u1. The only surviving target is global-minimizer TRMI/RENYI/RENYI-LP on open-left interval s in (u1,3/5] (plus non-crystallinity); all known global candidates pass (p* .145288 TRMI, RENYI 1.153203, LP +.515857). Open missing lemma: prove RENYI-LP (or TRMI/RENYI) for global minimizers on (u1,3/5] using global minimality beyond KKT/coverage; phase-4/5 global certificates remain open. Least falsifiers: certified-global minimizer in (u1,3/5] with 8nDelta<I_q (or <D_{3/2}/<B_LP); exact crystal global minimizer in (u1,3/5]. At u1 the global TRMI beta<=.09341109195 or exclude u1. No Theta(C7) claim; corridor unchanged.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_kkt_coverage.py",
+    "outputs/01_kkt_coverage.json",
+    "outputs/01_run.log",
+    "scripts/02_face_search.py",
+    "outputs/02_face_search.json",
+    "outputs/02_run.log",
+    "scripts/03_h_counterexample.py",
+    "outputs/03_h_counterexample.json",
+    "outputs/03_run.log"
+  ],
+  "claims": [
+    {
+      "text": "H at n=3,s=u1 is a global minimizer and violates TRMI(1/8) (ratio .0934111), RENYI(3/2) (ratio .718453), RENYI-LP (margin -.921809); face floors fail",
+      "status": "exact",
+      "evidence": "outputs/03_h_counterexample.json; H Fourier/kernel and Wp residual exact/numeric; independently confirmed by lead/w2/w5 exact field verification"
+    },
+    {
+      "text": "H at n=3,s=3/5 is an exact rational first-order KKT point (m=179/6125, on-support Wp=179/6125, off-support Wp=192/6125>m) and violates TRMI (.116945), RENYI(3/2) (.903173), RENYI-LP (-.307963)",
+      "status": "exact",
+      "evidence": "outputs/03_h_counterexample.json exact_rational_s3over5; Fraction Gaussian arithmetic over all 343 states"
+    },
+    {
+      "text": "Boundary-KKT TRMI/RENYI/LP refuted for s in (u1,3/5] as well as at u1; H is KKT along s=.555,.56,.58,.6",
+      "status": "exact/numeric",
+      "evidence": "outputs/03_h_counterexample.json rows"
+    },
+    {
+      "text": "KKT identities: m<=((1+2s)/7)^n, |S|>=(7/(1+2s))^n, coverage sum_{y in S}s^{a(z,y)}>=1 for z outside S; necessary but not sufficient (H satisfies them and fails TRMI)",
+      "status": "exact",
+      "evidence": "README Sec 2; outputs/01_kkt_coverage.json; independent pair contrast"
+    },
+    {
+      "text": "n=1 exhaustive KKT no counterexample; n=2/n=3 projected-gradient scans found only second-order local KKT (248/70) with 0 violations; H support49 missed by these scans; scans not exhaustive",
+      "status": "numeric",
+      "evidence": "outputs/01_kkt_coverage.json; outputs/01_run.log"
+    },
+    {
+      "text": "H is not a global minimizer for s>u1: slope at u1 .0377117 > p1xp2 slope .0307014; at s=.6 m_H=.02922449 > global m=.02843799",
+      "status": "numeric",
+      "evidence": "outputs/03_h_counterexample.json derivative_at_u1; phase-0/4 global m"
+    },
+    {
+      "text": "Global-minimizer TRMI/RENYI/RENYI-LP on open-left (u1,3/5] remains OPEN; all known global candidates pass",
+      "status": "proof-sketch",
+      "evidence": "README Sec 4; phase-2..5 global rows"
+    },
+    {
+      "text": "Closed-window TRMI(1/8), KKT-universal TRMI, u1 face floors are REFUTED",
+      "status": "refuted",
+      "evidence": "outputs/03_h_counterexample.json"
+    }
+  ]
+}
