@@ -3,7 +3,7 @@
 **Date:** 2026-12-21. **Team:** Pod S,V.
 **Verdict:** no solution; corridor unchanged
 `3.2588407547461085 ≤ Θ(C7) ≤ ϑ(C7)=3.3176672073940954`.
-Pod V Phase-21 ledger: 20 entries, **0 solution claims**.
+Pod V Phase-21 ledger: 27 entries, **0 solution claims**.
 
 ## Actual Handelman LP attempt
 

@@ -27,11 +27,11 @@ Companions: `CLAIM_LEDGER.json`, `CLAIM_LEDGER.md`, `POD_REPORT.json`, `POD_REPO
 - w3 SLSQP at C0*: H stays H Q `.002224761133` success nit5 minp0 Rfull `.08125121`; from uniform stationary `.85671836349` nit1 minp `.002915`; random vertex1 descends `.492947→.2708332542` nit20 minp0 Ares2.5e−13 Rfull `.276956279`; other starts not completed; one infeasible diverged run ignored. **No Q<0/no separating direction/no below-H point found; H remains sampled min; finite/local/random only; no full Hessian/global B&B/SOS proof; global open.** At C0=C_H p_outer Q negative only C0-choice failure (R_full2.18475>0).
 
 ### 3. Status / hygiene / carried
-- Phase21 only Pod S and Pod V dirs; no Pod E/A/L/T. **Pod S root now present18:21** (`PHASE21_RESULTS.md`, `BLOCKER.md`, `LEDGER.md`, `POD_REPORT.md/json`, `README.md`, `ROSTER.json`); all Pod S worker outputs present. Pod V w1/w3/w4/w5 submissions present/integrated; **w2 submission absent at final build** — its audit results covered via interim message and `outputs/260_handelman586_farkas_check.txt`.
+- Phase21 only Pod S and Pod V dirs; no Pod E/A/L/T. **Pod S root now present18:21** (`PHASE21_RESULTS.md`, `BLOCKER.md`, `LEDGER.md`, `POD_REPORT.md/json`, `README.md`, `ROSTER.json`); all Pod S worker outputs present. all five worker submissions present/integrated; **w2 final7 arrived18:21** (full586 numerical infeasible/Farkas tolerances/no Q<0/no exact cert).
 - Hygiene (Pod S scope, not Pod V): w2 `.npy` binaries `handel586_A140.npy`/`handel586_q140.npy`; w3 `slsqp_best.npy`; w4 orbits gzip members ~22.9MB — flagged; no Pod V pycache.
 - Carried: corrected Phase20 mixture R_full `.403201620267`, R_rep `.502365052926`, per-n `.067200270>c_H`, roots cH A `.711868`/B `.786078`; old `.11489899/.01914983` retracted; c_H stands H tightest. Bellman finite-DAG equivalence only, no strict V/ρ proof. Phase15 support bound refuted global H×H; Phase16 E[Z] identity false p2; R_full/R_J/R2/Rφ positive tested H min `.0812512111`, H×H `.16250242`; m4 Q_H² product225 best/no code≥226/α∈[225,299] open (no Phase21 update); α(Q_H²)=21 old Q3 exact; m4 Phase13 alpha valid; α(C₇⁴)=108 never upper (authority108–112,Lean114); Phase12 B&B LB1/16 invalid true0; Phase11 rational lower `.0908519569864053` valid weak; n2 global OPEN; K1 gaps8.26e−5/3.11e−4/4.92e−4; H3 route dead; G_p p≥.1238182 proved rest open; Q~ remaining5 numeric; TRMI(1/8) refuted at u1; all-KKT/SOSC refuted interior; true entropy gap/weak TRMI/collision/PZ open/unrefuted. **No θ-tightness/Θ(C7) bound; NO complete proof.**
 
-**Ledger: 20 entries, 0 solution claims** = 6 lead-curated + w3 4 + w4 6 + w5 4 (w1 audits in `P21-W1-REPRO`; w2 submission absent final build). Classes `VALID_FRAGMENT=12`, `OPEN=3`, `OTHER=2`, `OVERCLAIM=1`, `CONDITIONAL=1`, `PRIOR_ART=1`.
+**Ledger: 27 entries, 0 solution claims** = 6 lead-curated + w2 7 + w3 4 + w4 6 + w5 4 (w1 audits in `P21-W1-REPRO`). Classes `VALID_FRAGMENT=16`, `OPEN=3`, `CONDITIONAL=3`, `PRIOR_ART=2`, `OTHER=2`, `OVERCLAIM=1`.
 
 ## 1. Corrections register
 - Main result: full586 sampled degree≤3 Handelman orbit-sum LP numerically infeasible; raw/rounded Farkas values; error margins comparable to strict margins ⇒ no rigorous interval/exact certification; robust numerical obstruction only, not “does not exist” proof, not Q<0/Q≥0 proof.
@@ -44,9 +44,9 @@ Companions: `CLAIM_LEDGER.json`, `CLAIM_LEDGER.md`, `POD_REPORT.json`, `POD_REPO
 | Worker | Deliverables | Key verdicts |
 | :--- | :--- | :--- |
 | **c7-v-w1** | 117 files README/submission/scripts/outputs; manifest `5e692979…` 113 files; ALL_PHASE21_SELFTESTS_PASSED, PHASE21_CLAIM_AUDIT_COMPLETE, HASHES_AND_HYGIENE_OK | Orbit counts586/raw; full586 M180 infeasible Farkas; restricted41 off-simplex invalid evidence; no Q<0/SOS/global cert; no proof |
-| **c7-v-w2** | submission absent final build; outputs/260 independent Farkas check present | Independent A140×586/q range/Farkas raw+rounded check; error caveat; no exact rational/interval cert; no proof |
+| **c7-v-w2** | 7 candidates arrived18:21, README/submission/scripts/outputs, Pod S snapshot | Independent A140×586/q range/Farkas raw+rounded; Farkas error tolerances conditional only; no Q<0; no exact cert/SOS/higher degree; root doc audit; no proof |
 | **c7-v-w3** | 4 candidates, README/submission/scripts/outputs | Sampled infeasible numerical Farkas; eps_q/eps_A; Q search no negative; no exact/global proof |
 | **c7-v-w4** | 6 candidates, README/submission/scripts/outputs | Full586 Farkas raw+rounded independently verified; LS signed not certificate; Q local only; no proof |
 | **c7-v-w5** | 4 candidates, README/submission/scripts/outputs | Independent orbit/Farkas/Q audit; numerical obstruction only; hygiene/prior art; no proof |
 
-w1/w3/w4/w5 submissions integrated; w2 submission not present final build. No Pod V `__pycache__`/`.pyc` remained.
+all five worker submissions integrated (w2 final7 arrived18:21). No Pod V `__pycache__`/`.pyc` remained.

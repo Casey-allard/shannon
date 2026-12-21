@@ -5,7 +5,7 @@
 
 ## Answer
 
-**No complete proof of the Shannon capacity of C7 / no Theta(C7) upper bound exists in the audited Phase-21 material; corridor unchanged** `3.2588407547461085 <= Theta(C7) <= vartheta(C7)=3.3176672073940954`. Phase-21 ledger: **20 entries, 0 solution claims**.
+**No complete proof of the Shannon capacity of C7 / no Theta(C7) upper bound exists in the audited Phase-21 material; corridor unchanged** `3.2588407547461085 <= Theta(C7) <= vartheta(C7)=3.3176672073940954`. Phase-21 ledger: **27 entries, 0 solution claims** (w2 final7 integrated).
 
 Key audited outcomes:
 - **Full 586-orbit degree≤3 Handelman orbit-sum evaluation LP for Q_C0* is numerically INFEASIBLE on sampled P3**, with robust Farkas dual independently verified. Orbit counts G=F7³⋊(C2³⋊S3) order16464; raw monomials deg0..3 `[1,343,58,996,6,784,540]`; orbits `[1,1,20,564]=586`; size sums match.
@@ -15,7 +15,7 @@ Key audited outcomes:
 - **NOT Q<0 counterexample (samples positive; known H min+.00222474) and NOT Q≥0/global proof.** No PSD/Gram/SOS SDP run, no PSD matrices, no global primal/dual SDP gap, no degree4/higher Handelman/other multipliers/denominators/C0. Open.
 - **Invalid/stale evidence:** w1 restricted41-variable LP infeasible but points pH+Bz off-simplex p not≥0 — NOT valid P3 Handelman evidence; dual extraction crashed. Pod S lead M300 status4/15 Unknown artifact—no certificate/dual, ignore. w2 degree2 sampled only.
 - **Q_C0* search finite negative only:** known H/p_outer `+.002224761133`, H×H `+.150591718695`, uniform3 `+.85671836349`, uniform6 `+.03989162`, p1 `.013350214758`, p2 `.161684483225`, p1³ `.607570691353`, p1⊗p2 `.463269210799` positive. SLSQP H stays `.002224761133`, uniform stationary `.85671836349`, random vertex descends `.492947→.2708332542` positive minp0; no Q<0/separating direction/below-H; H first-order tangent LP `+2.5146266578` carried; local/finite only, no full Hessian/global B&B/SOS proof.
-- **Status:** Pod S root present18:21 complete; all worker outputs present; Pod V w1/w3/w4/w5 submissions integrated; **w2 submission absent final build**, audits covered via interim message and `outputs/260_handelman586_farkas_check.txt`. Pod S binary/gz hygiene flags (npy/gz) noted; no Pod V pycache.
+- **Status:** Pod S root present18:21 complete; all worker outputs present; all five worker submissions integrated (w2 final7 arrived18:21; Farkas error tolerances conditional only). Pod S binary/gz hygiene flags (npy/gz) noted; no Pod V pycache.
 - **Carried unchanged:** corrected Phase20 mixture R_full `.403201620267`, R_rep `.502365052926`, per-n `.067200270>c_H`, roots A `.711868`/B `.786078`; old `.11489899/.01914983` retracted; c_H stands H tightest. Bellman finite-DAG equivalence only no strict V/ρ proof. Phase15 support bound refuted global H×H; Phase16 E[Z] identity false p2; R_full/R_J/R2/Rφ positive tested H min `.0812512111`, H×H `.16250242`; m4 Q_H² product225 best/no code≥226/α∈[225,299] open (no Phase21 update); α(Q_H²)=21 old Q3 exact; m4 Phase13 alpha valid (five exact,0112∈{14,15}); α(C₇⁴)=108 never upper (authority108–112,Lean114); Phase12 B&B LB1/16 invalid true0; Phase11 rational lower valid weak; n2 global OPEN; K1 gaps; H3 route dead; G_p p≥.1238182 proved rest open; Q~ remaining5 numeric; TRMI(1/8) refuted at u1; all-KKT/SOSC refuted interior; true entropy gap/weak TRMI/collision/PZ open/unrefuted. **No θ-tightness/Θ(C₇) bound; NO complete proof.**
 
 Deliverables: `PHASE21_VERIFICATION.md`, `CLAIM_LEDGER.md/json`, `ROSTER.json`, `POD_REPORT.md/json`.
