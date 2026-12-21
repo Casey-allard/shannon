@@ -1,0 +1,199 @@
+{
+  "auditor": "c7-pod-v/c7-v-w4",
+  "phase": 12,
+  "role": "independent adversarial audit of proof-carrying rational interval B&B for exact n=2 global optimum and max||p||^2 on P2, plus Pod A phase12 claims (Gibbs variational dual, Fourier-width wildcard, n2/global/entropy)",
+  "tree": "tree-6be26c8968d658d3",
+  "shared_task": "task-108",
+  "audit_window_EST": "2026-12-21 16:49-16:56",
+  "write_scope": "runs/phase12/pod_v_verify/c7-v-w4/",
+  "ground_truth": {
+    "corridor_low": 3.2588407547461085,
+    "theta_C7": 3.3176672073940954,
+    "u1": 0.5549581320873712,
+    "n2_exact_candidates": [
+      0.0911629981345412,
+      0.09226538771089599,
+      0.09325707016762995
+    ],
+    "phase11_rational_lower": 0.0908519569864053
+  },
+  "independent_receipts": [
+    {
+      "check": "Fourier-width counterexample recompute",
+      "result": "PASS: current saved p support125 sum.9999999998 S2.01329090407; R=.37220079224<1; H2q2.934231955>ln7; H2p4.320675382>3.891820298; sum7.254907337>=ln343; collision bound holds on witness S2<1/49",
+      "artifact": "outputs/audit_fourier_width.out"
+    },
+    {
+      "check": "B&B global LB aggregation probe",
+      "result": "FAIL/OVERCLAIM: exact repro of w2 60-node run gives open_boxes12, min_open_heap_LB=0.0, max_seen=.0625, reported certified_global_LB=.0625 for all s. Valid global LB incomplete tree = min open leaves =0.0; reported1/16 invalid",
+      "artifact": "outputs/w2_bnb_probe.json; outputs/w2_bnb_probe.log"
+    }
+  ],
+  "bottom_line": "PHASE 12: NO complete proof of Theta(C7) in audited Pod A; no finite B&B certificate, no entropy-gap proof, no certified counterexample. Gibbs variational dual only UPPER bounds min entropy (D=H+KL>=H); local classes >ln49; p_H D=ln343; no lower certificate. Fourier-width wildcard REFUTED n3 by saved LP vertex: independent recompute S2=.0132909041,R=.37220079224<1,H2q=2.934231955>ln7,H2p=4.320675382>floor3.891820298,sum7.254907>=ln343; collision bound holds on witness; route dead; w3 stale .4246 notes superseded. Rational box B&B method valid exact Fraction (q(l+d)>=q(l)+2 min(Al)^Td via fractional knapsack, midpoint boxes cover, pruning valid), but 60-node run gives NO valid positive global LB: w2/w5/root reported certified_global_LB=1/16=.0625 INVALID (max seen not min open); exact repro open_boxes12,min_open_heap_LB=0.0,max_seen=.0625 all s; true B&B LB remains0; retract1/16 gaps.0287; no-cert conclusion stronger. n2 global open; K1 gaps8.26e-5/3.11e-4/4.92e-4; phase11 rational LB m2>=.0908519569864053 valid separate; no counterexample. Entropy floors open/no proof/no counterexample; CE uniform positivity refuted prior; no new G_p/Q_H/Theta; H3 unchanged; corridor unchanged3.2588407547461085<Theta(C7)<=3.3176672073940954; no finite-only Theta. Root mostly honest but repeats invalid B&B LB1/16 and stale w3 numbers; flagged.",
+  "candidates": [
+    {
+      "id": "A12-01",
+      "pod": "A",
+      "files": [
+        "runs/phase12/pod_a_algebraic/PHASE12_RESULTS.md \u00a70,\u00a71",
+        "runs/phase12/pod_a_algebraic/agents/c7-a-w1/outputs/01_gibbs_local_dual.json",
+        "runs/phase12/pod_a_algebraic/agents/c7-a-w1/outputs/02_local_dual_known_points.log"
+      ],
+      "claim": "Gibbs variational dual with local potentials cannot certify the entropy lower floor; wildcard direction is wrong (w1/w5). For any potential f and q_f\u221de^{-f}: D_f(p)=E_p[f]+logZ_f=H(p)+KL(p||q_f)>=H(p), equality f=-log p+const. Thus U_min(f)=logZ_f+min_{p\u2208P_n}E_p[f] is an UPPER bound on min_p H(p) (every D_f(p)>=H(p), min D_f>=min H => min H<=U_min). If U_min(f)<ln49, some p has H(p)<=D_f(p)<ln49, a counterexample to proposed floor ln49; if U_min(f)>=ln49 no lower certificate (min H may be lower). Maximizing over f only looser upper bounds. w1 alternating p-LP/f-LBFGS n3: best D ti1 4.582913354, ti2 4.710718805, ti12 4.622709863, full12 4.573196464 all >ln49=3.891820298; n2 best D3.00189-3.47355 > floor2.594546865; at p_H n3 every local class including full12 gives D=ln343=5.837730447 (f=0 optimal), gap ln7=1.94591; full12 tight on sparse p2/p2\u2297p1 but not p_H. No D<ln49, no counterexample, no lower certificate. Route dead for lower floor.",
+      "laws_checked": [
+        "D_f(p)=H(p)+KL(p||q_f)>=H(p) exact Gibbs variational identity",
+        "U_min(f)=min_p D_f(p) is upper bound on min H; U_min<ln49 counterexample, U_min>=ln49 inconclusive for lower proof",
+        "local feature classes evaluated numerically; f=0 at p_H yields ln343"
+      ],
+      "exact_checks": "Read w1 logs/outputs, root \u00a71, w5 verification; values consistent: any_D_below_target false; full12 at p2 equals H to 4.9e-15; n3 hyperplane full12 D=ln343. Valid direction/no proof. No unconditional Theta.",
+      "verdict": "VALID NEGATIVE/LOGICAL OBSTRUCTION: Gibbs local dual only gives upper bounds on min entropy; local potentials too loose at p_H; cannot prove floor; no counterexample",
+      "proof_gaps": "No lower-bound certificate from Gibbs variational; local class insufficient at p_H; no entropy-gap proof/counterexample.",
+      "prior_art": "Wildcard Gibbs idea; phase12 w1/w5."
+    },
+    {
+      "id": "A12-02",
+      "pod": "A",
+      "files": [
+        "runs/phase12/pod_a_algebraic/agents/c7-a-w3/outputs/phase12_counterexample.json",
+        "runs/phase12/pod_a_algebraic/PHASE12_RESULTS.md \u00a70,\u00a72",
+        "runs/phase12/pod_v_verify/c7-v-w4/outputs/audit_fourier_width.out"
+      ],
+      "claim": "Wildcard Fourier-width lemma REFUTED at n=3 (numerical LP witness): saved vector p support125 sum~1 min0 constraint residual~5.3e-12, S2=.0132909041; independent recompute (audit_fourier_width.out) gives R=\u03a3_h c(h)\u00b2/(49S2\u00b2)=.3722007922<1, H2(q)=ln(7/R)=2.9342319553>ln7=1.9459101491, H2(p)=4.3206753820>(2/3)*3ln7=3.891820298, H2(p)+H2(q)=7.254907337\u2265ln343=5.837730447; S2=.013290904<1/49=.020408163, so strong collision bound still holds on witness. R=1 equivalent to H2(q)<=ln7 for N=343; R<1 refutes sufficient Fourier-width condition. All 120 random LP vertices R\u2208[.3722,.4973]<1; 56 hyperplane cosets R=1 equality; uniform R=7; mixtures R>=4.93. Current saved vector gives R=.3722 not earlier stale .4246; root notes discrepancy and uses recompute; w3 README/notes stale/inconsistent (says no counterexample in one note while vector violates); use vector. Direct collision/entropy floor untouched/open; no exact algebraic cert but margin .628 from1 and residual5e-12 robust refutation; route dead.",
+      "laws_checked": [
+        "Plancherel \u03a3|Fp|^4=N \u03a3c(h)^2; H2(q)=-ln[\u03a3|Fp|^4/(N^2 S2^2)]; R=\u03a3c^2/(49 S2^2), N=343, 49=N/7; R>=1 \u21d4H2(q)<=ln7",
+        "saved vector feasible P3 numerically; R\u00e9nyi sum\u2265ln343 and S2<7^-2 verify no contradiction with collision/entropy floor"
+      ],
+      "exact_checks": "audit_fourier_width.out from current saved vector: sum .9999999999999998, min0, support125, S2 .01329090407, H2p4.32067538, H2q2.93423196, R .37220079224, sum7.25490734\u2265ln343. Matches w5 recompute/root; w3 README earlier .4246/2.8025 stale. Valid counterexample to Fourier-width; no violation of collision bound/R\u00e9nyi uncertainty.",
+      "verdict": "VALID (computer-assisted numerical, wide margin) REFUTATION of wildcard Fourier-width lemma at n=3; collision/entropy floor still open/no violation; w3 stale numbers flagged",
+      "proof_gaps": "Counterexample float LP vertex not exact rational algebraic cert (not needed for wide-margin refutation); Fourier-width route dead; collision/entropy floor unproved.",
+      "prior_art": "Wildcard Fourier-width; phase12 w3/w5."
+    },
+    {
+      "id": "A12-03",
+      "pod": "A",
+      "files": [
+        "runs/phase12/pod_a_algebraic/agents/c7-a-w2/scripts/bnb_n2.py",
+        "runs/phase12/pod_a_algebraic/agents/c7-a-w2/README.md \u00a72",
+        "runs/phase12/pod_v_verify/c7-v-w4/outputs/w2_bnb_probe.json"
+      ],
+      "claim": "Rational interval box lower-bound method itself is valid: for rational box [l,u] with l>=0 sum l<=1<=sum u, A=W_s\u2297W_s entrywise nonnegative, p=l+d, 0<=d<=w=u-l, sum d=R=1-sum l: q(p)=l^T A l+2d^TAl+d^TAd >= l^TAl+2 min_{0<=d<=w,sum d=R}(Al)^T d; inner min is exact rational fractional knapsack (sort rational costs (Al)_i fill capacities), Fractions only. Splits [l_i,(l_i+u_i)/2],[mid,u_i] exact cover; boxes cover [0,1]^49\u2229sum; pruning lb>=mstar valid (mstar feasible upper). No numerical interval-arithmetic rounding in LB; exact rational. Method is a valid proof-carrying relaxation. However 60-node budget far too weak: no finite certificate, budget exhausted, leaves0, open boxes12.",
+      "laws_checked": [
+        "q(l+d) expansion; d>=0,A>=0 =>d^TAd>=0",
+        "inner linear minimization over box-slice exact fractional knapsack",
+        "midpoint boxes cover; pruning safe"
+      ],
+      "exact_checks": "Code inspection w2 bnb_n2.py; rational Fraction operations; my probe reproduces nodes60 open12. Method valid; only per-box lower bounds. See A12-04 for invalid global LB aggregation.",
+      "verdict": "VALID EXACT RATIONAL BOX RELAXATION/METHOD; exact rational fractional-knapsack LB; no finite certificate in budget",
+      "proof_gaps": "Naive monotone box bound far too weak; tree not exhausted; no global cert; needs tighter alphaBB/K1/SOS/symmetry.",
+      "prior_art": "Wildcard computational 3; phase12 w2."
+    },
+    {
+      "id": "A12-04",
+      "pod": "A",
+      "files": [
+        "runs/phase12/pod_a_algebraic/agents/c7-a-w2/outputs/bnb_n2.json",
+        "runs/phase12/pod_a_algebraic/agents/c7-a-w5/outputs/phase12_verification.json",
+        "runs/phase12/pod_a_algebraic/PHASE12_RESULTS.md \u00a70,\u00a73",
+        "runs/phase12/pod_v_verify/c7-v-w4/outputs/w2_bnb_probe.json",
+        "runs/phase12/pod_v_verify/c7-v-w4/outputs/w2_bnb_probe.log"
+      ],
+      "claim": "MAJOR AUDIT FINDING \u2014 reported 'certified_global_LB=1/16=0.0625' (w2 JSON/README, w5 audit, root \u00a70/\u00a73, gaps .028663/.029765/.030757) is INVALID. w2 code sets certified=max LB ever seen among generated boxes (`if float(lb)>float(certified): certified=lb`), not min over open leaves. With incomplete tree, valid global LB = min over open boxes. I reproduced w2 algorithm exactly at60 nodes: for each s=.56/.58/.60, open_boxes=12, min_open_heap_LB=0.0, max_seen_LB=.0625, reported certified_global_LB=.0625. Some open boxes still have LB 0, so the tree has NOT raised the global lower bound above initial 0. w5 `bound_validity` claim that 'reported LB 1/16 valid... certified update can only understate not overstate' is false; root and w5 missed it. True rigorous global lower bound from this B&B run is 0 (or initial root LB0); reported 1/16 is max-seen overclaim and must be retracted/corrected. Overall conclusion 'no finite certificate / naive B&B too weak' remains true and is stronger (no LB improvement at all). The separate Phase11 w5 exact rational lower m2(s)>=.0908519569864053 remains valid (A12-05) but does not come from this B&B.",
+      "laws_checked": [
+        "global LB of incomplete branch-and-bound tree = min LB over all open leaves; max seen is not valid unless tree exhausted or proven partition",
+        "actual open heap from exact reproduction has min0.0"
+      ],
+      "exact_checks": "outputs/w2_bnb_probe.json from patched copy of w2 bnb_n2.py: nodes60, open_boxes12, min_open_heap_LB 0.0, max_seen_LB .0625, certified_global_LB .0625 for all three s. Matches original output .0625/open12 and w5 reproduction. min open0 => reported .0625 invalid. This is exact-code reproduction (Fraction); no ambiguity. Also w2 README table open boxes61 vs JSON12 stale (w5 noted); root uses12.",
+      "verdict": "OVERCLAIM / INVALID CERTIFIED LB in w2,w5,root: reported 1/16 is max seen not valid global LB; true B&B LB remains0; retract .0625 and gaps .0287; no-certificate conclusion stands; separate phase11 rational bound unaffected",
+      "proof_gaps": "No finite certificate; incorrect LB aggregation; need min-over-open leaves and much tighter relaxation; entropy/n2 global open.",
+      "prior_art": "Phase12 w2; w5 audit missed; root repeats."
+    },
+    {
+      "id": "A12-05",
+      "pod": "A",
+      "files": [
+        "runs/phase12/pod_a_algebraic/PHASE12_RESULTS.md \u00a70,\u00a73",
+        "runs/phase12/pod_a_algebraic/agents/c7-a-w5/outputs/n2_certification.json",
+        "runs/phase12/pod_v_verify/c7-v-w4/outputs/w2_bnb_probe.json"
+      ],
+      "claim": "n=2 global optimality remains OPEN after phase12: exact rational KKT candidates at .56/.58/.60 are feasible upper bounds/local strict minima (Phase11); K1 brackets widths 8.26e-5/.58 3.11e-4/.60 4.92e-4; K1 exact rational only at .60 prior; .56/.58 K1 numeric; Phase11 w5 rigorous exact rational all-window lower bound m_rat=.0908519569864053 remains the strongest proven rational global LB (not from B&B); B&B 60-node run gives no improvement (true LB0); no finite global certificate; no counterexample to global optimality. Need tighter alphaBB/interval-Hessian, exact rational K1/K2 SOS + symmetry/face, or support-orbit exclusion. Corridor unchanged; no Theta bound.",
+      "laws_checked": [
+        "candidate upper bounds exact feasible; K1/K2 not closed; B&B no cert; phase11 rational bound valid separately",
+        "no counterexample claimed"
+      ],
+      "exact_checks": "Read root/w5/w2; phase11 receipts remain; our probe refutes B&B LB1/16. n2 global open; no certified counterexample.",
+      "verdict": "PRIOR/OPEN: n=2 global not certified; no finite interval certificate; strongest proven rational LB .0908519569864053 (phase11); no counterexample",
+      "proof_gaps": "Global n2 gap; K1 .56/.58 numeric; need tighter relaxation/exhaustive support; no Theta.",
+      "prior_art": "Phase11 n2 rational bound/SOSC; phase12 B&B negative."
+    },
+    {
+      "id": "A12-06",
+      "pod": "A",
+      "files": [
+        "runs/phase12/pod_a_algebraic/PHASE12_RESULTS.md \u00a70,\u00a74",
+        "runs/phase12/pod_a_algebraic/PHASE12_BLOCKER.md"
+      ],
+      "claim": "Entropy-gap status phase12: no proof any positive uniform c/\u03b2 or H\u2265(17/16)L_n; no certified counterexample. Phase11 CE uniform positivity already refuted (uniform global minimizers n\u22652 negative CE); Gibbs variational local dual cannot prove lower floor (only upper bounds); Fourier-width sufficient condition refuted n=3; B&B unrelated/no cert. Direct u1-face collision/entropy floors remain open; known candidates pass; actual gaps positive. No new Theta(C7) bound; no finite-only Theta.",
+      "laws_checked": [
+        "local Gibbs upper-bound direction; Fourier-width counterexample; no new lower floor proof",
+        "no counterexample to collision/entropy floor found"
+      ],
+      "exact_checks": "Read root/blocker; phase11 CE obstruction remains; phase12 results consistent no proof/no counterexample. Corridor unchanged.",
+      "verdict": "OPEN / HONEST NEGATIVE: entropy gap unproved; Gibbs/Fourier routes insufficient/refuted; no counterexample; no Theta bound",
+      "proof_gaps": "All-n entropy gap/collision floor; no new mechanism; s>u1 open; no Theta.",
+      "prior_art": "Phase11 CE obstruction; phase12 Gibbs/Fourier."
+    },
+    {
+      "id": "A12-07",
+      "pod": "A",
+      "files": [
+        "runs/phase12/pod_a_algebraic/PHASE12_RESULTS.md",
+        "runs/phase12/pod_a_algebraic/POD_REPORT.md",
+        "runs/phase12/pod_a_algebraic/PHASE12_LEDGER.md",
+        "runs/phase12/pod_a_algebraic/agents/c7-a-w5/outputs/phase12_verification.json"
+      ],
+      "claim": "Pod A phase12 root/docs/overclaim audit: PHASE12_RESULTS.md, BLOCKER, LEDGER, ROSTER, POD_REPORT, STATUS present by16:54; lead+w1-w5 outputs/READMEs present. Root correctly flags Gibbs direction and Fourier-width w3 stale discrepancy (uses recomputed .3722/2.9342), honestly says no finite n2/entropy certificate, no Theta, corridor unchanged. BUT root \u00a70/\u00a73 repeats invalid certified global LB1/16=.0625 and gaps .0287; w2 README/JSON and w5 bound_validity also claim it; my exact probe shows min open heap LB=0.0 -> overclaim/invalid aggregation (A12-04). w2 README table open_boxes61 vs JSON12 stale (w5 noted). w3 README/notes stale numbers .4246/2.8025 and 'no counterexample' note inconsistent with current vector; root notes, use vector. No material overclaim on Gibbs direction/no-cert/no-Theta, but LB1/16 must be retracted/corrected; conclusion naive B&B too weak becomes even stronger.",
+      "laws_checked": [
+        "root vs receipts; distinguish valid method from invalid global LB aggregation; exact vs stale docs"
+      ],
+      "exact_checks": "Root present read; probe outputs/w2_bnb_probe.json min_open_heap_LB0.0 vs reported .0625; audit_fourier_width.out matches root recompute .3722/2.9342. Correct claims verified; LB overclaim flagged.",
+      "verdict": "VALID DOC AUDIT with OVERCLAIM flag: root/w2/w5 certified LB1/16 invalid; stale w3 numbers/open_boxes note; otherwise honest/no cert/no Theta",
+      "proof_gaps": "Correct LB aggregation/no finite cert; entropy gaps open; no Theta.",
+      "prior_art": "Phase12 Pod A root."
+    },
+    {
+      "id": "A12-08",
+      "pod": "A",
+      "files": [
+        "runs/phase12/pod_a_algebraic/PHASE12_RESULTS.md"
+      ],
+      "claim": "Pod A phase12 overall: Gibbs local variational dual is wrong direction for lower floor (only upper bounds); Fourier-width wildcard refuted at n=3 (R=.3722<1); rational B&B method valid but far too weak, and reported certified LB1/16 is invalid (true LB0); no finite exact n=2 certificate, no entropy-gap proof, no certified counterexample; n2 global and floors open; corridor unchanged; no strict Theta bound; H3/closure unchanged.",
+      "laws_checked": [
+        "all outcomes independently checked; invalid B&B LB corrected",
+        "no unconditional Theta"
+      ],
+      "exact_checks": "Receipts audit_fourier_width.out/w2_bnb_probe.json; root/w1-w5 read; no proof/no cert counterexample; corridor unchanged.",
+      "verdict": "OPEN / HONEST NEGATIVE overall, with B&B LB overclaim flagged; no complete proof of Theta(C7); no Theta bound",
+      "proof_gaps": "n2 global; entropy/collision floors; tighter B&B/K2; all-n proof.",
+      "prior_art": "Phase11; phase12 Pod A."
+    },
+    {
+      "id": "ALL12-01",
+      "pod": "ALL",
+      "files": [
+        "runs/phase12/pod_v_verify/c7-v-w4/submission.md",
+        "runs/phase12/pod_v_verify/c7-v-w4/outputs/"
+      ],
+      "claim": "FINAL ANSWER phase12: NO complete proof of Theta(C7) exists in audited Pod A phase12 material; no finite exact n=2 global certificate, no entropy-gap proof, no certified counterexample. Gibbs variational local dual gives only UPPER bounds on min entropy (D=H+KL>=H); local classes values >ln49, at p_H D=ln343; direction cannot certify lower floor. Fourier-width wildcard REFUTED at n=3: independent recompute from saved LP vector S2=.0132909041, R=.3722007922<1, H2(q)=2.934231955>ln7, H2(p)=4.320675382>floor3.891820298, sum7.2549>=ln343; collision bound still holds on witness (S2<1/49); route dead; w3 stale .4246 note superseded. Rational interval B&B box relaxation exact/valid (Fraction fractional-knapsack LB, exact midpoint cover, valid pruning), but 60-node run yields NO valid positive global LB: reported certified_global_LB=1/16=.0625 in w2/w5/root is INVALID (max seen, not min open leaves); my exact reproduction shows open_boxes12, min_open_heap_LB=0.0, max_seen=.0625 at all three s; true B&B LB remains0; retract1/16 and gaps .0287; no-certificate conclusion stands stronger. n2 global open; K1 gaps8.26e-5/3.11e-4/4.92e-4; phase11 rigorous rational LB m2>=.0908519569864053 valid separately; no counterexample. Entropy gap open/no proof/no counterexample; CE uniform positivity refuted prior. No new G_p/Q_H/Theta; H3 unchanged; corridor unchanged3.2588407547461085<Theta(C7)<=3.3176672073940954; no finite-only Theta. Pod A root mostly honest but repeats invalid B&B LB and has stale w3 numbers; flagged.",
+      "laws_checked": [
+        "Gibbs variational direction upper bound",
+        "Fourier-width equivalence/R<1 counterexample; collision bound remains",
+        "B&B per-box bound valid vs global LB aggregation invalid; true LB=min open=0",
+        "no unconditional Theta; corridor unchanged"
+      ],
+      "exact_checks": "Independent outputs audit_fourier_width.out (R .37220079224, H2q2.93423196, H2p4.32067538, sum7.25490734, S2.013290904) and w2_bnb_probe.json (all s min_open_heap_LB0.0, max_seen.0625). Read root/w1-w5; invalid certified LB overclaim identified; no complete proof; no certified counterexample; no finite certificate; no Theta bound.",
+      "verdict": "OPEN / EXPLICIT NO COMPLETE PROOF; Gibbs local dual wrong direction; Fourier-width refuted n3; rational B&B valid but no certificate and reported LB1/16 OVERCLAIM/invalid (true0); n2/entropy open; no Theta bound",
+      "proof_gaps": "No finite B&B certificate; invalid LB aggregation reported; n2 global/K1 gaps; entropy/collision floors; no all-n proof; no Theta.",
+      "prior_art": "Phase11; wildcard ideas; phase12 Pod A."
+    }
+  ]
+}

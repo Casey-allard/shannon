@@ -1,0 +1,79 @@
+{
+  "agent": "c7-pod-a/c7-a-w1",
+  "role": "Phase 12 direct worker Pod A: Gibbs variational dual with local potentials on u1 face",
+  "tree_task": {"tree": "tree-6be26c8968d658d3", "phase": 12, "task": "task-107"},
+  "scope": "u1 face P_n={p in Delta_{7^n}: Fourier(p)=0 on B^n\\{0}}, B={0,+-1,+-2}; floor H>=(2/3)n ln7 (n3 ln49); local 1-body/2-body Gibbs dual.",
+  "objects": [
+    {
+      "name": "Gibbs local dual D_f(p)",
+      "definition": "D_f(p)=E_p[f]+log Z_f, Z_f=sum_x e^{-f(x)}; classes ti1 (translation-invariant 1-body), ti2 (TI 2-body), ti12, full1, full12 (full non-TI 1+2-body). H(p)<=D_f(p).",
+      "laws": {
+        "normalization": "p in P_n, sum p=1; targets n2 (4/3)ln7=2.5945468654, n3 ln49=3.8918202981106265; uniform entropy n3 ln343=5.8377304472.",
+        "monotonicity": "D_f(p)=H(p)+KL(p||q_f)>=H(p); equality iff p=q_f. For fixed f, U_min(f)=logZ+min_P E_pf is an upper bound on min_P H; U_min(f)<target certifies a counterexample, U_min(f)>=target gives no lower certificate. Maximizing over f is not a lower certificate; inner max bounds max entropy, not min.",
+        "submultiplicativity": "N/A."
+      },
+      "calibration": {
+        "n3_best_local_duals": {"ti1": 4.5829133544, "ti2": 4.7107188051, "ti12": 4.6227098630, "full12": 4.5731964636},
+        "n3_target_ln49": 3.8918202981106265,
+        "n3_hyperplane_pH_local_dual_all_classes": 5.8377304471659395,
+        "n2_best_local_duals": {"ti1": 3.0552755696, "ti2": 3.4735479339, "ti12": 3.0628054394, "full12": 3.0018900295},
+        "n2_target": 2.594546865407084
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "P12-C1_direction_rigorous",
+      "statement": "Gibbs variational inequality gives H(p)<=D_f(p) for every p,f. Hence Gibbs can only upper-bound entropy; a certified counterexample to H>=target would follow if an explicit p,f has D_f(p)<target. Maximizing over f or inner max does not certify lower bounds; a genuine lower bound needs a different inequality.",
+      "status": "proved",
+      "evidence": "H(p)<=E_p f+logZ_f with q_f=e^{-f}/Z_f; D=H+KL(p||q_f)>=H. README section 1."
+    },
+    {
+      "id": "P12-C2_n3_alternating_above_target",
+      "statement": "Alternating minimization of D over p in P_3 and local f (2 seeds/class) found minimum values 4.582913 (ti1), 4.710719 (ti2), 4.622710 (ti12), 4.573196 (full12), all strictly above ln49=3.891820; no D<ln49, no counterexample found.",
+      "status": "numerical",
+      "evidence": "scripts/01_gibbs_local_dual.py; outputs/01_gibbs_local_dual.json/.log; table README section 2."
+    },
+    {
+      "id": "P12-C3_n2_sanity_above_floor",
+      "statement": "n=2 alternating local dual values are 3.055276 (ti1), 3.473548 (ti2), 3.062805 (ti12), 3.001890 (full12), all above floor2.594547; no D<floor found. At p2 (.56,H=2.826457), full12 gives D=H exactly (gap1.3e-15), while TI classes have gap~1.03-1.06.",
+      "status": "numerical",
+      "evidence": "scripts/01 and 02; outputs/01_gibbs_local_dual.json/.log, 02_local_dual_known_points.json/.log."
+    },
+    {
+      "id": "P12-C4_hyperplane_not_tight",
+      "statement": "At n=3 hyperplane p_H (support49,H=ln49), every local class including full non-TI 1+2-body has minimum D=ln343=5.8377304472 (gap ln7=1.94591 above H; f=0 numerically optimal). Local finite-range potentials cannot even be tight at the hyperplane; nonlocal/global terms are required for tightness.",
+      "status": "numerical",
+      "evidence": "scripts/02_local_dual_known_points.py; outputs/02_local_dual_known_points.json/.log; README sections 3-4."
+    },
+    {
+      "id": "P12-C5_no_local_gibbs_certificate_for_floor",
+      "statement": "A finite local-potential Gibbs certificate for H>=ln49 is not possible via this inequality because it bounds H from above; local potential duals are strictly loose (>=4.5732>ln49, indeed5.8377 at p_H). Nonlocal terms are needed for a tight Gibbs representation, and a lower-bound inequality is still required.",
+      "status": "proved",
+      "evidence": "Direction argument README section 1 + numerical fixed-point gaps README sections 3-4."
+    },
+    {
+      "id": "P12-C6_known_n3_product_points",
+      "statement": "At n3 p1^tensor3 (H=4.582913), ti1/full1/full12/ti12 are tight at H; at n3 p2⊗p1 (H=4.354095), only full12 is tight; TI classes have gaps. All known points have H>=target.",
+      "status": "numerical",
+      "evidence": "scripts/02; outputs/02_local_dual_known_points.json/.log."
+    }
+  ],
+  "blockers": [
+    "Local Gibbs dual cannot certify a lower bound; it only searches counterexamples. No D<ln49 found at n=3, no D<2.59455 at n=2.",
+    "Local finite-range potentials are not tight at hyperplane p_H (D=ln343 vs ln49); nonlocal/global terms are required for tightness.",
+    "True lower bound H>=ln49 for all p in P_3 remains unproved; a different lower-bound method is needed."
+  ],
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_gibbs_local_dual.py",
+    "scripts/02_local_dual_known_points.py",
+    "scripts/03_inner_lp_extremes.py (written, not run at close-out)",
+    "outputs/01_gibbs_local_dual.json",
+    "outputs/01_gibbs_local_dual.log",
+    "outputs/02_local_dual_known_points.json",
+    "outputs/02_local_dual_known_points.log"
+  ],
+  "verdict": "Gibbs local-potential dual implemented and tested. Direction: H(p)<=D_f(p) is an upper bound; local dual can only find counterexamples if D<target, not prove lower bounds. n=3 best alternating D values 4.582913 (ti1), 4.710719 (ti2), 4.622710 (ti12), 4.573196 (full12), all >ln49=3.891820; no counterexample. n=2 best 3.001890 (full12) > floor2.594547. At hyperplane p_H (H=ln49) all local classes give D=ln343=5.837730 (gap ln7), so local finite-range potentials are not tight; nonlocal terms required. Full non-TI 1+2-body is tight at n2 p2 and n3 p2⊗p1, showing sparsity can make full local tight, but not the hyperplane. No proof/counterexample; no Theta bound."
+}

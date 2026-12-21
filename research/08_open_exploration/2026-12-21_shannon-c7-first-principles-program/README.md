@@ -99,6 +99,12 @@ Dated entries, newest last. Record negative results too.
   weak TRMI remain open/no counterexample. n=2 global optimality reduced
   (K1 gap) but not certified. α(Q_H²)=21 carried. Pod V: 37 entries, 0
   solution claims. See `PHASE11_SYNTHESIS.md`.
+- **2026-12-21 16:57 EST (Phase 12)** — Wildcard Fourier-width lemma
+  refuted; Gibbs variational dual is upper-bound-only; m=4 quotients have
+  six θ-tight orbits, α≥15 for three, α≥14 for three, exact open (α≤17).
+  n=2 B&B LB
+  correction (invalid 1/16). Pod V: 31 entries, 0 solution claims.
+  See `PHASE12_SYNTHESIS.md`.
 
 ## Claims
 

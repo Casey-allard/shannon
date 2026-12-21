@@ -1,0 +1,43 @@
+{
+  "worker": "c7-s-w5",
+  "phase": 12,
+  "task": 105,
+  "tree": "tree-6be26c8968d658d3",
+  "pass": false,
+  "computation_pass": true,
+  "discrepancies": [
+    "Memo/lead preliminary claim of FIVE theta(Q_H)-tight reps is INCORRECT. Independent w5 Delsarte LP (primal and dual checked) and w1/w2 theta outputs agree: there are SIX theta-tight reps: (0,1,1,2), (0,1,2,3), (1,1,1,2), (1,1,1,3), (1,1,2,2), (1,1,2,3), all theta=17.307456172184...=theta(C7)^4/7.",
+    "Correct values for the two non-tight reps: (0,0,1,2) theta=11.006915699018...; (0,1,1,3) theta=16.576864043046... . Lead's earlier 17.180196128 for (0,1,1,2) and 15.367024989 for (0,1,1,3) are wrong (not reproduced by w5 primal/dual LP, w1, or w2).",
+    "Likely source of the 'five' count: w2 reports Schrijver theta' tight list of five (0,1,2,3),(1,1,1,2),(1,1,1,3),(1,1,2,2),(1,1,2,3) excluding (0,1,1,2); theta (not theta') is tight on SIX reps.",
+    "Earlier 'degree80 for all independent lines' was wrong: pi is not injective on D4 generally; simple quotient Cayley degrees are 62,80,72,78,68,74,76,80 for reps (0012,0123,1112,1113,0112,0113,1122,1123); w5 confirms all these degrees and simple graphs."
+  ],
+  "checks": {
+    "lines": {"projective_lines": 400, "independent_HcapD4_0": 360, "orbits": 8, "orbit_sizes": [24, 32, 32, 32, 48, 48, 48, 96]},
+    "B4_check": {"B4_size": 624, "independent_lines": 128, "orbits": 2, "orbit_sizes": [32, 96], "reps": [[0, 1, 2, 3], [1, 1, 2, 3]], "note": "B4={0,±1,±2}^4 is not the intended family; only128 lines/2 orbits."},
+    "quotient_graphs": {
+      "(0,0,1,2)": {"degree": 62, "edges": 10633, "connected": true, "spectrum_err": 1.07e-13, "theta": 11.00691569901809, "theta_tight": false},
+      "(0,1,1,2)": {"degree": 68, "edges": 11662, "connected": true, "spectrum_err": 6.39e-14, "theta": 17.30745617218457, "theta_tight": true},
+      "(0,1,1,3)": {"degree": 74, "edges": 12691, "connected": true, "spectrum_err": 9.24e-14, "theta": 16.57686404304609, "theta_tight": false},
+      "(0,1,2,3)": {"degree": 80, "edges": 13720, "connected": true, "spectrum_err": 6.04e-14, "theta": 17.307456172184537, "theta_tight": true},
+      "(1,1,1,2)": {"degree": 72, "edges": 12348, "connected": true, "spectrum_err": 1.21e-13, "theta": 17.30745617218451, "theta_tight": true},
+      "(1,1,1,3)": {"degree": 78, "edges": 13377, "connected": true, "spectrum_err": 1.71e-13, "theta": 17.307456172184768, "theta_tight": true},
+      "(1,1,2,2)": {"degree": 76, "edges": 13034, "connected": true, "spectrum_err": 1.99e-13, "theta": 17.30745617218458, "theta_tight": true},
+      "(1,1,2,3)": {"degree": 80, "edges": 13720, "connected": true, "spectrum_err": 1.14e-13, "theta": 17.30745617218453, "theta_tight": true}
+    },
+    "theta_target": 17.307456172184565,
+    "theta_tight_reps": [[0, 1, 1, 2], [0, 1, 2, 3], [1, 1, 1, 2], [1, 1, 1, 3], [1, 1, 2, 2], [1, 1, 2, 3]],
+    "theta_non_tight": {"(0,0,1,2)": 11.00691569901809, "(0,1,1,3)": 16.57686404304609},
+    "theta_crosscheck": "w5 dual Delsarte LP over characters k∈H^⊥; primal f-space Delsarte LP checked for (0,1,1,2)=17.307456172184637, (0,1,1,3)=16.576864043046218, (0,0,1,2)=11.006915699018148; w1 01_lines_graphs_theta.json reports SAME values and six tight reps; w2 01_theta_all.json theta_tight_reps also has SIX; w2 theta_prime_tight_reps has five excluding (0,1,1,2). Full 343x343 theta SDP not run; Delsarte LP primal=dual and abelian Cayley theta=LP by symmetrization.",
+    "spectrum": "Characters k∈H^⊥ (343); lambda_k=sum_{s∈S distinct} omega^{k.s}; max diff vs numpy eigvalsh <=1.99e-13; all graphs symmetric/simple/connected.",
+    "equality_implication": {
+      "statement": "Theta(Q_H)=theta(Q_H) => Theta(C7)=theta(C7) (one-way only).",
+      "proof_sketch": "H∩D4={0} (no nonzero multiple in D4) makes each fibre of pi:H-preimage a non-adjacent set in C7^4; preimage of independent set S in Q_H^n under pi^n is independent in C7^{4n} of size 7^n|S| (even though pi is not injective on D4). Hence alpha(C7^{4n})>=7^n alpha(Q_H^n), so Theta(C7)^4>=7 Theta(Q_H), i.e. Theta(Q_H)<=Theta(C7)^4/7=theta(Q_H). If Theta(Q_H)=theta(Q_H), then Theta(C7)^4>=7 theta(Q_H)=theta(C7)^4 => Theta(C7)=theta(C7).",
+      "status": "verified; no converse claimed"
+    },
+    "workers": {
+      "w1": "01_lines_graphs_theta.json agrees with w5 on 400/360/8, degrees, spectra, theta values and six tight reps; w1 lead_theta_values records old lead wrong 0112/0113 values.",
+      "w2": "theta_tight_reps = six (includes 0112); theta_prime_tight_reps = five (excludes 0112); explains memo count.",
+      "w3": "alpha witness A_0123 support14 independent_check true, MILP status time limit (objective14, dual19, gap .357) => NOT exact alpha; theta references; no alpha certified exact in this audit; no counterexample."
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "agent": "c7-a-w2",
+  "role": "Phase 12 direct worker, Pod A (lead c7-pod-a), task-107, tree tree-6be26c8968d658d3; rational interval B&B for n=2 m_2(s) global certification",
+  "objects": [
+    {
+      "name": "Exact rational KKT upper certificates for n=2",
+      "definition": "Exact rational solve 2 W_2[S,S]p=lambda1 over Phase-9 candidate supports at s=14/25,29/50,3/5.",
+      "laws": {
+        "normalization": "feasible p upper bounds m_2(s); exact KKT and strict complementarity verified (Phase 11).",
+        "monotonicity": "not applicable",
+        "submultiplicativity": "not applicable"
+      },
+      "calibration": {
+        "s14_25": {
+          "m_num": 13190812676266797,
+          "m_den": 144694809804295625,
+          "m": 0.0911629981345412,
+          "support": 21
+        },
+        "s29_50": {
+          "m_num": 60526034141811,
+          "m_den": 655999347571844,
+          "m": 0.092265387710896,
+          "support": 20
+        },
+        "s3_5": {
+          "m_num": 143104,
+          "m_den": 1534511,
+          "m": 0.09325707016763,
+          "support": 20
+        }
+      }
+    },
+    {
+      "name": "Proof-carrying rational box B&B lower bound",
+      "definition": "For rational box [l,u] containing simplex points, A>=0 entrywise: q(p)>=l^T A l + 2 min_{0<=d<=u-l, sum d=1-sum l} (Al)^T d (exact rational fractional knapsack). Best-first B&B splitting widest coordinate at rational midpoint.",
+      "laws": {
+        "normalization": "exact rational lower bound; converges in the limit; B&B LB <= m_2(s) <= KKT candidate.",
+        "monotonicity": "not applicable",
+        "submultiplicativity": "not applicable"
+      },
+      "calibration": {
+        "budget_nodes_per_s": 60,
+        "certified_LB_all_s": "1/16=0.0625",
+        "gaps": [
+          0.028663,
+          0.029765,
+          0.030757
+        ],
+        "seconds_total": 3.5,
+        "practical": false,
+        "reason": "dimension49; affine+monotone bound requires splitting all coordinates; tree infeasible"
+      }
+    },
+    {
+      "name": "External K1/DNN/weak bracket context",
+      "definition": "Provided K1 lower bounds 0.09108036/0.09195460/0.092765173, weak exact rational lower 0.0908519569864053, DNN ~0.090852; combine with exact KKT upper candidates.",
+      "laws": {
+        "normalization": "brackets; not our computations for K1/weak.",
+        "monotonicity": "not applicable",
+        "submultiplicativity": "not applicable"
+      },
+      "calibration": {
+        "brackets": {
+          ".56": [
+            0.09108036,
+            0.0911629981345412
+          ],
+          ".58": [
+            0.0919546,
+            0.092265387710896
+          ],
+          ".60": [
+            0.092765173,
+            0.09325707016763
+          ]
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "P12-BNB",
+      "statement": "Implemented proof-carrying exact-rational box B&B using monotone-affine lower bound q(p)>=l^T A l+2 min knapsack (Al)^T d; with 60 nodes per s certified LB=1/16=0.0625, gaps .0287/.0298/.0308 to candidates; tree impractically large for closing ~1e-4 gap.",
+      "status": "computer-assisted",
+      "evidence": "scripts/bnb_n2.py; outputs/bnb_n2.json (+log)."
+    },
+    {
+      "id": "P12-BRACKET",
+      "statement": "Combining exact rational KKT candidates with provided K1 lower bounds gives brackets [.09108036,.0911629981], [.09195460,.0922653877], [.092765173,.0932570702] at s=.56,.58,.60; global optimality not certified; finite B&B certificate not attained.",
+      "status": "numerical",
+      "evidence": "README sections1-4; K1/weak bounds quoted from prompt/parallel work."
+    }
+  ],
+  "blockers": [
+    "Naive rational box B&B monotone-affine bound too weak (LB .0625 after 60 nodes); needs tighter alphaBB/interval Hessian or rational K1/SOS certificate + symmetry/face reduction to close ~1e-4 gaps.",
+    "No exact rational SOS/copositive certificate closing n=2 global optimality; no entropy-gap proof."
+  ],
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/bnb_n2.py",
+    "outputs/bnb_n2.json",
+    "outputs/bnb_n2.log"
+  ],
+  "verdict": "Proof-carrying rational box B&B implemented with exact Fraction fractional-knapsack LB; measured impracticable (60 nodes -> LB=1/16, gaps .029-.031, ~3.5s). Exact rational KKT upper candidates retained; provided K1 bounds give brackets of width 8.3e-5/3.1e-4/4.9e-4 but no global certification. Finite B&B certificate logically possible but not practical with this relaxation; needs tighter alphaBB/K1/SOS and symmetry reduction."
+}

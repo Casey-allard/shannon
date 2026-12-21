@@ -1,0 +1,27 @@
+{
+  "agent": "c7-a-w3",
+  "phase": "phase12",
+  "pod": "pod_a_algebraic",
+  "parent": "c7-pod-a",
+  "timeline": "tree-6be26c8968d658d3",
+  "task": "task-107",
+  "scope": "test wildcard Fourier-width lemma H2(q)<=(n/3)ln7 on P_n at n=3; equivalent quartic R(p)=sum c(h)^2/(49 S2^2)>=1",
+  "definitions": {
+    "P_n": "p in simplex on Z7^n with Fourier transform vanishing on B^n\\{0}, B={0,1,2,5,6}; equivalently p in ker W_u1^{otimes n} cap Delta, Fourier support {0} union modes with some coord +-3",
+    "q": "q_xi=|Fp(xi)|^2/||Fp||_2^2; H2(q)=-ln sum q^2",
+    "R": "R(p)=sum_h c_p(h)^2/(49*(sum p_x^2)^2), c_p(h)=sum_x p_x p_{x+h}; at n=3 R>=1 <=> H2(q)<=ln7"
+  },
+  "claims": [
+    {"id": "W3P12-C1", "statement": "The wildcard Fourier-width bound H2(q)<=ln7 at n=3 (equivalently quartic inequality sum_xi |Fp(xi)|^4 >= N^{5/3}||p||_2^4, i.e. R(p)>=1) is FALSE: an explicit feasible LP vertex of P_3 with support 125 has R=0.42460007 and H2(q)=ln(7/R)=2.80251772 > ln7=1.94591015 (constraint residual ~5.3e-12).", "status": "computer_assisted", "evidence": "outputs/phase12_counterexample.json (p vector, R, H2q, residual); outputs/phase12_fourier_width.json; scripts/phase12_fourier_width.py"},
+    {"id": "W3P12-C2", "statement": "The Renyi-2 uncertainty H2(p)+H2(q)>=n ln7 is NOT violated: counterexample has H2(p)=4.39515891, H2(q)=2.80251772, sum 7.19767663 >= ln343=5.83773045. The counterexample satisfies the strong collision target S2=.0123369 <1/49=.0204082 and has H2(p)>(2/3)ln7=3.89182030; only the Fourier-width sufficient condition fails.", "status": "computer_assisted", "evidence": "outputs/phase12_counterexample.json"},
+    {"id": "W3P12-C3", "statement": "All 56 uniform hyperplane cosets (8 allowed lines x 7 cosets, support49) give R=1 exactly (equality, feasibility dev 1.2e-15); uniform gives R=7; 200 random convex mixtures of uniform+cosets give R>=4.928; but 120 random LP vertices of P_3 (support125) all have R in [0.3722,0.4973]<1.", "status": "computer_assisted", "evidence": "outputs/phase12_fourier_width.json"},
+    {"id": "W3P12-C4", "statement": "Consequence: the Fourier-width route (H2(q)<=(n/3)ln7) to the u1 strong collision/entropy floor is dead at n=3 by explicit counterexample; it cannot certify n=3. Direct targets (strong collision ||p||^2<=7^{-2n/3}, weak collision q_x<=m_n^{1/16}, entropy gap H>=17/16 L_n or H>=L_n+c n) remain open.", "status": "proved", "evidence": "README sections 1-2"},
+    {"id": "W3P12-C5", "statement": "Exact equivalence verified: H2(q)=ln(7/R) at n=3; H2(q)<=ln7 <=> R>=1; sum|Fp|^4=N sum c^2; ||Fp||_2^2=N S2.", "status": "proved", "evidence": "README section 0; outputs/phase12_fourier_width.json notes"}
+  ],
+  "blockers": [
+    "The wildcard Fourier-width bound H2(q)<=(n/3)ln7 is refuted at n=3 by an explicit LP vertex counterexample (R=0.4246<1); that proof route is dead.",
+    "Direct u1 entropy floor / collision targets remain open; no counterexample to ||p||^2<=7^{-2n/3} or entropy gap found (counterexample satisfies collision)."
+  ],
+  "artifacts": ["README.md", "submission.json", "scripts/phase12_fourier_width.py", "outputs/phase12_fourier_width.json", "outputs/phase12_fourier_width.run.log", "outputs/phase12_counterexample.json"],
+  "verdict": "Phase 12: explicit counterexample at n=3 refutes the wildcard Fourier-width lemma H2(q)<=(n/3)ln7 / quartic inequality R>=1: an LP vertex of P_3 with support 125 has R=0.42460007, H2(q)=2.80251772>ln7=1.94591015 (constraint residual 5.3e-12). Renyi-2 uncertainty still holds (H2(p)+H2(q)=7.1977>=ln343) and the counterexample satisfies the strong collision bound, so the u1 entropy floor itself is not refuted; only the Fourier-width proof route is killed at n=3. 56 hyperplane cosets give equality R=1, uniform R=7, random mixtures R>=4.928; 120/120 random LP vertices have R<1."
+}

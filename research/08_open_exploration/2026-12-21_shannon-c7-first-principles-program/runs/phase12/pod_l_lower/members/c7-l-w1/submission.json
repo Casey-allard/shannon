@@ -1,0 +1,47 @@
+{
+  "name": "c7-l-w1",
+  "role": "direct worker, Pod L, Phase 12 task-106",
+  "direction": "m=4 independent-line quotient graphs Q_H=C7^4/H on 343 vertices: line orbit classification, theta-tight identification, exact alpha attempts and lifts",
+  "status": "phase12_complete: 360 independent lines in F7^4, 8 Aut(D4) orbits (sizes32,96,32,48,48,48,32,24); quotient graphs built for all8; exactly five theta-tight orbits (0,1,2,4,6) with theta=theta^4/7=17.307456172; verified alpha=15 exact for deg78/80/72 types (lifts105 in C7^4); types deg80? orbit2 and deg76 orbit4 alpha in[14,15]; orbit7 alpha10 exact (w4), theta=theta^2; no binaries left",
+  "claims": [
+    {
+      "id": "C1",
+      "status": "computer_checked_exact",
+      "statement": "F7^4 has 400 projective lines; exactly 40 meet D4={-1,0,1}^4\\{0} (80 nonzero D4 vectors/± pairs); 360 independent lines remain. Linear Aut(D4) is exactly signed coordinate permutations B4 order384 (overlapping supports would force v±w coordinate±2 out of D4). Under B4 the 360 lines split into 8 orbits of sizes [32,96,32,48,48,48,32,24] with reps (1,2,5,5),(1,5,1,4),(0,1,5,4),(0,1,6,5),(1,4,3,1),(1,0,4,6),(1,1,6,5),(1,0,0,4).",
+      "evidence": ["scripts/lines_quotients.py", "outputs/line_orbits.json", "outputs/line_orbits.txt"]
+    },
+    {
+      "id": "C2",
+      "status": "computer_checked_numerical_LP",
+      "statement": "Quotient Q_H=Cay(F7^3,S_H) built for all8 reps (343 vertices; degrees |S| =78,80,80,68,76,74,72,62; edges13377,13720,13720,11662,13034,12691,12348,10633). Abelian-Cayley Delsarte LP theta: exactly five orbits 0,1,2,4,6 have theta(Q_H)=theta(C7)^4/7=17.307456172184565 (tight); other theta values 17.180196,15.367025,11.006916. Matches w5 five tight reps.",
+      "evidence": ["scripts/quotient_graphs.py", "outputs/quotient_types.json", "outputs/qH_orbit0..7.json", "outputs/quotient_types.txt"]
+    },
+    {
+      "id": "C3",
+      "status": "computer_checked_exact_witness_lower + lift upper",
+      "statement": "Upper alpha(Q_H)<=15 for any independent set in Q_H: lifting gives 7|W| independent words in C7^4; exact alpha(C7^4)=108 (Calibration.md) gives 7|W|<=108. Verified 15-point sets for orbits0 (|S|78, rep(1,2,5,5)),1 (|S|80),6 (|S|72), lifting to 105-word independent codes in C7^4; hence alpha=15 exact for these three theta-tight types. ILS best14 for orbits2 (deg80) and4 (deg76), lifts98 words verified; 14<=alpha<=15, exact open. Orbit7 alpha=10 exact from w4 MILP; theta=11.006915699=theta^2.",
+      "evidence": ["scripts/ils_q4.py", "scripts/ils_q4.cpp", "scripts/verify_lifts.py", "outputs/alpha_lower_type*.json", "outputs/verify_lifts.txt", "outputs/lift_type0_15.json", "phase0 CALIBRATION.md (alpha(C7^4)=108)"]
+    },
+    {
+      "id": "C4",
+      "status": "honest_negative_partial",
+      "statement": "Type0 MILP (0 fixed, 264 free, 8640 edges, 60s) kTimeLimit with incumbent14/dual17; not exact. Types2,4 no15-set found after extensive ILS (68M+ C++ iterations over4 seeds, Python 70k+), exact 14 vs15 remains open. No binaries/scratch/pycache; all processes stopped.",
+      "evidence": ["scripts/alpha_q4_milp.py", "outputs/alpha_q4_type0.txt", "outputs/alpha_q4_type0.json", "outputs/ils_long_k2_s11.log", "outputs/ils_long_k4_s11.log"]
+    }
+  ],
+  "evidence": [
+    "README.md",
+    "scripts/lines_quotients.py, quotient_graphs.py, ils_q4.py, ils_q4.cpp, alpha_q4_milp.py, verify_lifts.py",
+    "outputs/line_orbits.json/.txt, quotient_types.json/.txt, phase12_summary.json, qH_orbit0..7.json, alpha_lower_type*.json, verify_lifts.txt, lift_type0_15.json, alpha_q4_type0.*"
+  ],
+  "blockers": [
+    "Exact alpha for theta-tight orbits2 (deg80, |S|80) and4 (deg76, |S|76) remains in {14,15}; no15-set found, no proof of<=14.",
+    "Exact alpha for non-tight orbits3 (deg68) and5 (deg74) not computed here; orbit7 alpha=10 exact from w4.",
+    "Lead message mentions six Lovasz-tight graphs; our exhaustive B4-orbit enumeration finds exactly five theta-tight among eight line orbits (matches w5)."
+  ],
+  "next_steps": [
+    "Decide alpha=14 vs15 for orbits2 and4 by MILP feasibility/upper bound or longer ILS; both then exact for all five theta-tight types (others 0,1,6 exact15 already).",
+    "Check whether any F7^4 line type outside the eight B4 orbits or a different theta functional yields a sixth Lovasz-tight graph as mentioned by lead.",
+    "Lift any larger quotient code to C7^4; note even alpha=15 only gives 105-word code, rate 3.201 << certified baseline, so finite quotient codes do not move Theta corridor."
+  ]
+}

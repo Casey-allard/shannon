@@ -1,0 +1,56 @@
+{
+  "agent": "c7-a-w4",
+  "role": "Pod A direct worker, Phase 12: Gibbs variational dual with local potentials for u1 entropy floor",
+  "phase": "phase12",
+  "objects": [
+    {
+      "name": "Gibbs/local-potential dual U(phi) over P_n",
+      "definition": "P_n={p in Delta_{7^n}: Fourier p_hat(xi)=0 for all xi in B^n minus {0}}, B={0,1,2,5,6}. For finite potential phi: logZ=log sum exp(phi), h_P(phi)=max_{p in P_n} E_p phi (LP), U(phi)=logZ-h_P(phi).",
+      "laws": {
+        "normalization": "For every phi and inner maximizer p*: H(p*) <= U(phi); U(phi) is an upper bound on min_{p in P_n} H(p). inf over all phi equals min H.",
+        "monotonicity": "U invariant under adding constants to phi; analytic gradient dU/dtheta=F^T(q_phi-p*) with q=softmax(phi).",
+        "submultiplicativity": "Not applicable (dual of entropy minimization over the u1 face)."
+      },
+      "calibration": {
+        "logical_direction": "U(phi)<ln49 gives explicit counterexample p* with H(p*)<ln49 (min H<=U<ln49). U>=ln49 proves nothing about H>=ln49 (upper bound only). inf_local U>ln49 reveals local-potential insufficiency/duality gap, not a counterexample. Non-invariant order-3 hyperplane indicator phi_alpha=alpha*1_{x0+2x1+3x2=0} has U=log(294+49e^alpha)-alpha -> ln49 as alpha->infinity from above, so finite local potentials cannot impose the hard constraint exactly.",
+        "n2_partial": "TI1 (6 params) U=3.05527557; TI2 (12) 3.05527557; noninv1 (12) 3.05527557; noninv2 (60) 3.00343816; all pstar support25; ln49=3.891820298.",
+        "n3_partial": "TI1 (6 params) U=4.58291335, pstar entropy4.582913, support125 (>ln49); TI2/TI3/noninv models were still running at close-out.",
+        "dimensions": "P_3: 343 vars, 125 independent equalities => dim218; P_2: 49 vars,25 equalities=>dim24. Rational interval B&B over full face impractical at n=3."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "P12-W4-C1",
+      "statement": "Exact dual formula and logical direction: U(phi)=logZ(phi)-max_{p in P_n}E_p phi is an upper bound on min entropy on P_n (H(p*)<=U for inner maximizer). U<ln49 yields a counterexample p*; U>=ln49 or inf_local U>ln49 cannot prove H>=ln49; inf_local U>ln49 is local-potential insufficiency/duality gap. inf_all U=min H; non-invariant order-3 hyperplane indicator alpha*1_H gives U(alpha)=log(294+49e^alpha)-alpha -> ln49 from above as alpha->infinity.",
+      "status": "proved",
+      "evidence": "README sections 1-2; derivation via D(p||q_phi)>=0; analytic evaluation for indicator potential."
+    },
+    {
+      "id": "P12-W4-C2",
+      "statement": "Partial numerical local-potential dual optimization (inner HiGHS LP over P_n, outer L-BFGS-B analytic gradient): n=2 TI1/TI2/noninv1 all plateau at U=3.05527557 (matching p1 tensor p1 entropy), non-invariant 1+2-body improves upper bound to U=3.00343816; n=3 TI1 gives U=4.58291335 > ln49=3.891820298. No U<ln49 at n=3 captured; remaining n=3 local orders pending at close-out.",
+      "status": "numerical",
+      "evidence": "scripts/gibbs_local.py; outputs/phase12_gibbs_partial.json."
+    },
+    {
+      "id": "P12-W4-C3",
+      "statement": "Rational interval B&B feasibility assessment: P_3 has dimension 218 (343 vars minus 125 independent Fourier/sum equalities), P_2 dimension24; minimizing concave entropy attains at vertices, so full-face rational B&B is impractical for n=3; a proof needs copositive/K1-K2 or symmetry certificates rather than face triangulation.",
+      "status": "proved",
+      "evidence": "README section 4; constraint count 1+2*((5^n-1)/2)."
+    }
+  ],
+  "blockers": [
+    "Complete n=3 local-potential models (TI 1+2-body, TI 1+2+3-body, non-TI) to determine inf_local U vs ln49; only TI1 captured before close-out (U=4.582913>ln49).",
+    "No counterexample U<ln49 found; no upper-bound proof of H>=ln49 possible from this dual alone (upper-bound direction).",
+    "If inf_local U>ln49, need a higher-order / non-invariant / group-orbit potential or a dual gap statement; hard hyperplane constraint only in alpha->infinity limit.",
+    "Rational interval B&B over P_3 dimension218 impractical; need copositive/K1-K2 or vertex structure."
+  ],
+  "artifacts": [
+    "runs/phase12/pod_a_algebraic/agents/c7-a-w4/README.md",
+    "runs/phase12/pod_a_algebraic/agents/c7-a-w4/submission.json",
+    "runs/phase12/pod_a_algebraic/agents/c7-a-w4/scripts/gibbs_local.py",
+    "runs/phase12/pod_a_algebraic/agents/c7-a-w4/scripts/validate_deliverables.py",
+    "runs/phase12/pod_a_algebraic/agents/c7-a-w4/outputs/phase12_gibbs_partial.json"
+  ],
+  "verdict": "Formulated the Gibbs variational dual U(phi)=logZ(phi)-max_{p in P_n}E_p phi with inner LP over the u1 face P_n (Fourier vanish on B^n minus {0}), analytic gradient F^T(softmax(phi)-p*). Exact logical direction: U(phi) is an UPPER bound on min_{P_n} H; U<ln49 gives an explicit counterexample p*; U>=ln49/inf_local>ln49 cannot prove H>=ln49 (inf_local>ln49 = local-potential insufficiency/duality gap). Partial numerical results captured before close-out: n=2 TI1/TI2/noninv1 U=3.05527557, noninv2 U=3.00343816 (pstar support25); n=3 TI1 U=4.58291335 > ln49=3.891820298; remaining n=3 local orders incomplete. Hyperplane indicator non-invariant order-3 potential: U(alpha)=log(294+49e^alpha)-alpha -> ln49 from above as alpha->infinity. Rational B&B over P_3 dimension218 assessed impractical. No counterexample found; no proof of entropy floor."
+}

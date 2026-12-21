@@ -1,0 +1,58 @@
+{
+  "name": "c7-l-w3",
+  "role": "direct worker, Pod L phase12, 343-vertex m=4 independent-line quotient graph alpha",
+  "task": "task-106",
+  "direction": "Enumerate independent lines in F7^4, build quotient graphs C7^4/H on343 vertices, classify under signed permutations, compute exact/certified alpha via symmetry-fixed HiGHS MILP and witness verification.",
+  "status": "Phase12 wrapped at lead request: independently built 8 independent-line quotient types (360 lines,8 B4 orbits); exact alpha=15 for rep(1,1,2,3) via HiGHS kOptimal78.3s; upper15 for all tight types via alpha(C7^4)=108; exact15 for our indices0,5,6 using verified witnesses; brackets[14,15] for indices3,4; non-tight index7 exact10(w4); no Theta/Theta(C7) claim.",
+  "claims": [
+    {
+      "id": "P12-1",
+      "status": "exact enumeration + verified",
+      "statement": "F7^4 has400 projective lines,360 independent lines (no nonzero multiple in D4); under signed coordinate permutations B4 there are8 orbits with reps (1,1,2,3),(0,1,1,2),(0,1,1,3),(1,1,2,2),(0,1,2,3),(1,1,1,2),(1,1,1,3),(0,0,1,2) and orbit sizes96,48,48,48,32,32,32,24. Quotient graph degrees |S_H|=80,68,74,76,80,72,78,62; edges13720,11662,12691,13034,13720,12348,13377,10633.",
+      "evidence": "scripts/alpha_quotients.py; scripts/verify_summary.py; outputs/phase12_summary.json"
+    },
+    {
+      "id": "P12-2",
+      "status": "proved exact (HiGHS kOptimal)",
+      "statement": "For H=<(1,1,2,3)> (degree80) the 343-vertex quotient graph Q_H has alpha(Q_H)=15 exactly. HiGHS MILP with WLOG vertex0 selected returned HighsModelStatus.kOptimal, incumbent15, dual bound15, gap0 in78.3s. Without fix0 the same model timed out120s at incumbent15/upper18.",
+      "evidence": "scripts/alpha_quotients.py; outputs/alpha_quotients.json; outputs/alpha_test_type0_fix0.log"
+    },
+    {
+      "id": "P12-3",
+      "status": "certified upper + verified witnesses/partial exact",
+      "statement": "alpha(Q_H)<=15 for all quotient types via lift 7|I|<=alpha(C7^4)=108. Independently verified w4/w5 witnesses in our graph construction: our indices5(1,1,1,2) and6(1,1,1,3) have verified15-sets => exact15 with upper15; index0(1,1,2,3) exact15 via our MILP; indices3(1,1,2,2) and4(0,1,2,3) have verified14-sets only => certified brackets[14,15]. Non-tight index7(0,0,1,2) exact alpha10 per w4.",
+      "evidence": "scripts/verify_summary.py; outputs/phase12_summary.json; w4/w5 phase12 outputs"
+    },
+    {
+      "id": "P12-4",
+      "status": "lead/w1/w5 reported / not recomputed here",
+      "statement": "Theta classification reported by lead/w1/w5: six Lovasz-theta-tight types / five Schrijver-theta' tight types; for Lovasz-tight types theta(Q_H)=theta(C7)^4/7=17.307456172184565; non-tight index7 theta=11.006915699.",
+      "evidence": "lead message; w1 phase12 README/outputs; w5 outputs"
+    }
+  ],
+  "evidence": {
+    "scripts": [
+      "scripts/alpha_quotients.py",
+      "scripts/verify_summary.py"
+    ],
+    "outputs": [
+      "outputs/alpha_quotients.json",
+      "outputs/phase12_summary.json",
+      "outputs/greedy_lower_bounds.json",
+      "outputs/alpha_test_type0_fix0.log",
+      "outputs/alpha_test_type0.log",
+      "outputs/alpha_types1to7.log"
+    ],
+    "readme": "README.md"
+  },
+  "blockers": [
+    "Exact alpha for tight indices3 (deg76) and4 (deg80) remains bracket[14,15]; 15-set not found, no infeasibility proof for15.",
+    "Alpha for non-tight indices1,2 not completed; index7 alpha10 from w4 only.",
+    "No Theta(C7) or Theta(Q_H) all-n claim from this finite round."
+  ],
+  "next_steps": [
+    "Decide 15-set existence for reps (1,1,2,2) and (0,1,2,3) via MILP feasibility/symmetry-fixed search; if no15 then exact14; if yes exact15 by upper15.",
+    "Verify theta tight counts (six Lovasz/five Schrijver) independently; complete remaining quotient alphas if needed.",
+    "Any quotient capacity improvement/lift uses 7*alpha; not a Theta proof without all-n."
+  ]
+}
