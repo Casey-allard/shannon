@@ -127,6 +127,10 @@ Dated entries, newest last. Record negative results too.
   `R_J` and `R_full`; all four intermediate bounds positive at tests, still
   unproved uniformly. n=6 non-product face: H×H remains best, no lower point.
   Pod V: 32 entries, 0 solution claims. See `PHASE17_SYNTHESIS.md`.
+- **2026-12-21 17:57 EST (Phase 18)** — Direct optimization of R_J/R_full:
+  no point below H, no R≤0; both valid but unproved uniformly. Abstract
+  non-ordering witness invalid (unnormalized); corrected. Pod V: 26 entries,
+  0 solution claims. See `PHASE18_SYNTHESIS.md`.
 
 ## Claims
 

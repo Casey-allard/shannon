@@ -1,0 +1,43 @@
+# PHASE18_VERIFICATION — Pod V independent audit (Phase 18 / goal round 17)
+
+**Campaign:** research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/ · **Phase:** 18 · **Pod:** `pod_v_verify` (lead `c7-pod-v`, same workers `c7-v-w1`…`c7-v-w5`, headcount 6)
+**Timeline:** `tree-6be26c8968d658d3` · **Shared task:** `task-125` (`solve-p18-v`)
+
+All Phase-18 Pod V writes under `runs/phase18/pod_v_verify/`; earlier phases/other pods read-only; no git/installs/protected paths; no Pod V pycache; Python under `CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error`.
+
+Companions: `CLAIM_LEDGER.json`, `CLAIM_LEDGER.md`, `POD_REPORT.json`, `POD_REPORT.md`, `ROSTER.json`.
+
+## 0. Bottom line
+
+**Any complete proof of Shannon capacity of C7 in Phase-18 material? NO.** Certified corridor unchanged `3.2588407547461085 <= Theta(C7) <= vartheta(C7)=3.3176672073940954`.
+
+- **Valid bounds:** R_J=Σ_i−ln(E C_i)−target≤R2≤H−L (per-level Jensen); R_full=−ln C_full−target≤H−L with C_full=Σ_x p_xC_x=E_q[Σ_yK_x(y)²]=m^{−2}Σp_xp_y²W² via full-row Rényi-2 H(K_x)≥−ln C_x plus Jensen across x; R_rep≤R2≤Rphi≤H−L. R_full vs R2/R_J/R_rep not ordered.
+- **Direct search/optimization: NO R_J≤0, NO R_full≤0, NO feasible point below H u1 `.0812512111` found.** H n3 u1 remains sampled minimum for both: R_J=R_full=R2=`.08125121108865` (E C [.587847,1,1], C_full .587847183, target .450037047006, H−L .294034635); H×H n6 `R_J=R_full=R2=.1625024221773=2H`. R_J/R_full values: p1 .2049999034 both; p2 .2346965315/.2609146756; p1⊗p2 .4396964349/.4659145790; p2² .4693930629/.5218293512; p1⁴ .8199996136 both; H s=.6 .16662106 both; uniform n1/2/3 .70359941/1.40719882/2.11079823 both; S62 .21074461/.24157123; S65 .23244166/.25948500; p* .25273391/.23834819; S20 .19338871/.21028498; BranchA .20850467 both. All positive.
+- **P3 face dim218 (rank125/nullity218):** SLSQP from H gives R_J `.081251211036` (~5e−11 below H) but p_min≈−2.01e−13 negative ⇒ **infeasible numerical slack/H approximation, NOT a genuine below-H counterexample**; feasible tested points min H. R_full H_eps1e−3 SLSQP failed status4 `.08243865`>H; Powell R_full `.0812512111`=H; SLSQP hull R_full `.0812512120`>H, R_J `.0812612356`>H. 12 random LP vertices min R_J `.48490059`/R_full `.41243504`; H→vertices slopes min R_J1.64067/R_full1.04471; H→uniform slopes R_J2.19117/R_full1.18632 positive finite. w3 12 n3 vertices min R_J .50921057/R_full .47428273; 60 n3 mixtures .57579958/.49898016; coset lines min H endpoints/interior higher; n2 random verts R_J .2804–.4173/R_full .2683–.3778 >p2. Pod E w2 98 P3 points any≤0 False min H; 7 ray/gradient slopes positive R_J1.82–2.19,R_full1.09–1.23 at1e−4; interior projected gradient .093238→.08173124 never below H. Pod E w1 n1 p1 min .2049999034 both; n2 p2 min R_J .2346965315/R_full .2609146756; 500 n3 mixtures/100 kernel dirs keep H. Pod E w4 192 rows incl60 n2 LP vertices,25 n3 LP vertices,random mixtures,n4/n6 products: min_RJ_all=min_Rfull_all=H at t=0; any_RJ≤0=[],any_Rfull≤0=[]; n2 vertices min .29334439/.26174244; n3 vertices min .48759280/.45416616.
+- **n6 products/mixtures:** p2² R_J .46939306/R_full .52182935; p1⁴ .81999961; p1²⊗p2 .64469634/.67091448; p1⁵ 1.02499952; S20² .38677742/.42056996; additive. Outer nonproduct **p_outer uniform H6=ker(1,2,3,1,2,3) support16807**: R_J=2.239112263965, R_full=2.184750497754 (R2 2.301911489432; R_full<R_J<R2 here); ray increases monotonically; slopes Rphi9.808188,R2 2.560748,R_J2.191171,R_full1.186316 positive finite (deterministic C_i=1−a_i t gives −ln(E C_i)≈a_i t positive; **no φ-type +∞ barrier for R_J/R_full**). R_full-only n6 coset mixes .163888/.176515/.235915/.586117/.865219≥base; uniform mixes .163222/.169894/.203830/.489126/1.192521/4.221596≥base .162502423; all tested nonproduct mixes above baseline. Dense n6 outer R_J not computed (w3). All n6 tested mixtures above H×H for R_full.
+- **NO uniform/global proof:** no R_J/R_full≥c n proof; no induction/potential/KKT lower bound; H boundary deterministic C_i=1, ordinary Hessian unusable; finite positive slopes only; per-coordinate positivity fails at H deterministic levels; prefix empirical only; tensor only products; nonlinear p2/S62/S65 exist. Searches not exhaustive over P2/P3 dim218/P6; no certified-global counterexample. Conditional only R_J≥c n or R_full≥c n ⇒ H−L≥c n ⇒ TRMI(c/lnθ)>0 ⇒ conditional Θ<θ; unproved; no unconditional Θ.
+- **R_full validity confirmed:** w3 explicitly retracts Phase17 invalid/unproved claim, w4 retracts empirical/not valid, w1 retracts exploratory wording, root Pod E records correction. Phase17 w3 arbitrary joint q1=(.9,.05,.05),c2=(.9,.5,.5),C1=.815: E lnZ−lnC_full=−.056048 ⇒ R2−R_full=+.056048>0, R_full<R2; example satisfies R_full≤R2, NOT counterexample. w5 Phase18 erratum agrees its earlier Phase17 statement sign-reversed.
+- **w5 raw abstract-joint witness invalid:** w5 `abstract_joint_witness` R_full=4.4394>R2=.0173; q entries sum Z=.0236022471342 not1; raw unnormalized sums not probabilities. Normalize q/Z: C_full_norm=.50007447,R_full_norm=.69299825,R2_norm=.73283240 ⇒ R_full<R2; does not witness non-ordering. Root must not cite 4.439/.0173; w3 final repeating abstract witness needs correction. **Non-ordering itself true:** w2 Monte Carlo 200k normalized Dirichlet 2×2×2 found 58,524 with R_full>R2; valid normalized example in w2 receipt R_full1.01613556>R2.93996460≤H (w2 example q; cite w2 receipt).
+- **Carried unchanged:** Phase15 support-size bound refuted global H×H; Phase16 E[Z] identity false p2; m4 Q_H² product225 best/no≥226/α∈[225,299] open (no Phase18 update; Pod L/A absent); α(Q_H²)=21 old Q3 exact finite; m4 Phase13 alpha valid (five exact,0112∈{14,15}); α(C7⁴)=108 NOT exact/never upper (authority108–112,Lean114); Phase12 B&B LB1/16 invalid true0; Phase11 rational lower `.0908519569864053` valid weak; n2 global OPEN; K1 gaps8.26e−5/3.11e−4/4.92e−4; H3 route dead; G_p p≥.1238182 proved rest open; Q~ remaining5 numeric; TRMI(1/8) refuted at u1; all-KKT/SOSC refuted interior; global-minimizer TRMI strictly(u1,.6] open; true entropy gap/weak TRMI/collision/PZ open/unrefuted. **No θ-tightness/Θ(C7) bound; NO complete proof.**
+
+**Ledger: 26 entries, 0 solution claims** = 5 lead-curated + w2 7 + w3 4 + w4 6 + w5 4 (w1 audits in `P18-W1-REPRO`). Classes `VALID_FRAGMENT=15`, `OVERCLAIM=3`, `OPEN=2`, `PROVED_FRAGMENT=2`, `PRIOR_ART=2`, `REFUTED=1`, `CONDITIONAL=1`. Phase18 dirs Pod E/S/V; Pod E/S roots complete; all five worker submissions present/integrated (w2 final7 arrived17:57); no Pod V pycache.
+
+## 1. Corrections register
+
+- R_full valid confirmed; prior Phase17 exploratory/mislabel wording superseded; w3/w4 explicit retractions; root corrected.
+- w5 raw abstract witness 4.439>R2 .0173 invalid unnormalized; normalized gives R_full<R2; non-ordering true via w2 normalized Monte Carlo example (58,524/200k) R_full1.01613556>R2.93996460≤H; root/w3 must not cite raw witness.
+- SLSQP tiny below-H R_J .081251211036 infeasible p_min−2e−13 negative slack—not counterexample; feasible tested min H.
+- R_J/R_full H first slopes finite positive; no φ barrier for these; R_full not always≤R_J (p2 R_full.26091468>R_J.23469653; p* R_full.23834819<R_J.25273391); R_full valid.
+- n6 outer p_outer R_J2.239112264/R_full2.184750498; dense outer R_J not computed; no n6 below-baseline/≤0; searches non-exhaustive no global proof.
+
+## 2. Worker inventory (Phase 18)
+
+| Worker | Deliverables | Key verdicts |
+| :--- | :--- | :--- |
+| **c7-v-w1** | 108 files README/submission/scripts/outputs; manifest `1f3ca0a8…` 104 files; ALL_PHASE18_SELFTESTS_PASSED, PHASE18_CLAIM_AUDIT_COMPLETE, HASHES_AND_HYGIENE_OK | R_full validity confirmed; R_J/R_full positive tested min H; SLSQP slack not counterexample; no proof |
+| **c7-v-w2** | submission absent final; scripts/outputs present | R_full proof verified; normalized non-ordering Monte Carlo example; catches w5 raw abstract witness invalid; 98-point search min H; no proof |
+| **c7-v-w3** | 4 candidates, README/submission/scripts/outputs | Retracts Phase17 R_full invalidity claim; R_full valid; search/optimization no feasible below-H/negative; SLSQP slack flagged; no proof |
+| **c7-v-w4** | 6 candidates, README/submission/scripts/outputs | R_full validity correction; 192 rows min H any≤0 []; n6 mixes above; no proof |
+| **c7-v-w5** | 4 candidates, README/submission/scripts/outputs | Independent evaluator/optimization values match; ordering erratum; prior art/hygiene; raw abstract witness correction via w2; no proof |
+
+all five worker submissions integrated (w2 final7 entries arrived17:57). No Pod V `__pycache__`/`.pyc` remained.

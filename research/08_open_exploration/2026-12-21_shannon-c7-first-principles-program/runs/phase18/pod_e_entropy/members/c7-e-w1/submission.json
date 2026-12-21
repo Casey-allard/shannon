@@ -1,0 +1,78 @@
+{
+  "member": "c7-e-w1",
+  "phase": 18,
+  "task": "task-123",
+  "status": "candidate",
+  "phase18_status": "Fast exact evaluators for R_J and R_full implemented/validated to <=1e-13. n=1 SLSQP multistart gives p1 min R_J=R_full=.2049999034; n=2 SLSQP multistart gives p2 min R_J=.2346965315, R_full=.2609146756; n=3 sampling around H (500 mixtures, lines, 100 kernel directions) keeps H min .0812512111. No R_J<=0 or R_full<=0, no point below H found. R_full valid lower bound on H-L (Phase17), not ordered with R2/R_J. No uniform proof; no unconditional Theta claim.",
+  "target": "Phase 18: fast exact evaluators for R_J=sum_i -ln(E C_i)-target and R_full=-ln C_full-target with C_full=m^-2 sum p_x p_y^2 W^2; optimize over n1 exact face (dim2), n2 u1 face (dim24), sample n3 face (dim218); seek <=0 or below H .08125121; report minima/negatives. Natural logs; u1=.5549581320873712; theta=3.3176672073940954.",
+  "candidate_name": "R_J / R_full search on u1 faces: no counterexample/below-H point found; H remains minimum .0812512111; uniform proof open",
+  "phase18_findings": [
+    "Fast vectorized exact evaluator: K=(p[None,:]*W)/m reshaped (N,7,...,7); level i counts=suffix sums; EC_i=sum_x p_x sum_prefix (sum_z counts^2)/den; C_full=sum_x p_x sum_y K_xy^2; target=(sum p_x sum_y K_xy a)ln(1/s); R_J=sum_i -ln EC_i-target; R_full=-ln C_full-target. Validated to <=1e-13 against Phase17 values p1,p2,H u1,H s=.6,uniform n1-3,p1^2,p1^3,p1xp2,p2^2.",
+    "n=1 P1 (dim2) SLSQP multistart (12 starts, both objectives, p=p0+B y, p>=0) converges to p1 vertex: R_J=R_full=.2049999033999; uniform .70359941; no lower/negative.",
+    "n=2 P2 (dim24) SLSQP multistart (13 starts) including p2,p1^2,uniform,10 random feasible: R_J minimum .23469653146 at p2 (uniform .48956884,p1^2 .40999981); R_full minimum .26091467561 at p2 (uniform .30925099,p1^2 .40999981; random feasible >=.35270); no point <=0 or below p2. Boundary nonsmoothness noted; initial starts included in best.",
+    "n=3 P3 (dim218) known points: H u1 RJ=Rfull=.0812512111; p1^3 .61499971; p1xp2 .4396964349/.4659145790; uniform 2.1107982324. Sampling: 500 random Dirichlet(.5) convex mixtures of {H,p1^3,p1xp2,uniform}; 101-point lines H->each; 100 random kernel directions from H with fractions .01,.1,.5,.9 of nonnegativity limit. Minimum remains H .0812512111 for both; no below-H/negative. Not a full 218-dim global SLSQP, labelled sampling.",
+    "Known s=.6/products remain positive: S62 RJ .21074461/Rfull .24157123; S65 .23244166/.25948500; p* .25273391/.23834819; n2 S20 .19338871/.21028498; H s=.6 .16662106/.16662106; HxH n6 .16250242/.16250242; p1^5 1.02499952/1.02499952; p2^3 .70408959/.78274403; p1^2xp2^2 .87939287; all positive linear. No non-product n6 point newly found below HxH.",
+    "R_full is valid lower bound on H-L per Phase17 synthesis; not ordered vs R2/R_J in general (p2 R_full .26091468>R_J .23469653), though all tested aggregate points R_full<=R2. All four bounds positive; H remains min .0812512111 for RJ and Rfull.",
+    "No uniform proof of R_J>=c n or R_full>=c n. H has deterministic later coordinates and non-smooth boundary; ordinary Hessian/convexity unavailable. No negative/counterexample found."
+  ],
+  "proof_attempt_steps": [
+    "Implemented fast vectorized suffix-sum evaluator for EC_i,R_J,R_full,C_full,target; validated known values.",
+    "Parameterized P1/P2 via p=uniform+B y (kernel orthogonal to constant), constraints p>=0; ran SLSQP multistart for RJ and Rfull.",
+    "Sampled P3 around H via mixtures, lines and kernel directions; found no below-H point.",
+    "Compiled known s=.6/product values from Phase17 and confirmed positivity; no negative.",
+    "Isolated missing uniform proof; R_full status kept valid on H-L but not ordered with R2/R_J."
+  ],
+  "missing_all_n_lemma": "Prove R_J>=c n>0 or R_full>=c n>0 uniformly for all window global minimizers (or R2/Rphi/Rrep/entropy gap). No proof; no counterexample. If either proved: H-L>=c n => TRMI(c/ln theta) => conditional Theta<theta via Phase-7. No unconditional Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "n1 optimization confirms p1 min R_J=Rfull .2049999034; no lower.",
+    "n2 optimization confirms p2 min R_J .2346965315, Rfull .2609146756; no <=0 or below-p2 point.",
+    "n3 sampling around H keeps H .0812512111 minimum; no below/negative.",
+    "Known s=.6/products all positive; HxH .16250242; no non-product n6 point below HxH found."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase18/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase17.md",
+    "submission.json",
+    "submission_phase17.json",
+    "scripts/fast_rj.py",
+    "scripts/verify_fast.py",
+    "scripts/optimize_rj.py",
+    "outputs/optimize_rj.json",
+    "outputs/rj_bound.json",
+    "outputs/rfull_bound.json",
+    "outputs/sequential_chain.json"
+  ],
+  "claims": [
+    {
+      "text": "Fast exact evaluator for R_J/R_full validated to <=1e-13 against Phase17 values",
+      "status": "exact formula + numeric validation",
+      "evidence": "scripts/fast_rj.py; scripts/verify_fast.py; outputs/optimize_rj.json"
+    },
+    {
+      "text": "n1 SLSQP multistart: p1 R_J=R_full=.2049999034 minimum; no lower/negative",
+      "status": "numeric optimization (12 starts); minimum empirical",
+      "evidence": "outputs/optimize_rj.json; scripts/optimize_rj.py"
+    },
+    {
+      "text": "n2 SLSQP multistart: p2 R_J=.2346965315, R_full=.2609146756 minima; no <=0 or below",
+      "status": "numeric optimization (13 starts); minimum empirical",
+      "evidence": "outputs/optimize_rj.json"
+    },
+    {
+      "text": "n3 sampling around H (500 mixtures, 101-point lines, 100 kernel directions): H .0812512111 remains min; no below/negative",
+      "status": "numeric sampling; not exhaustive",
+      "evidence": "outputs/optimize_rj.json; README.md section 2"
+    },
+    {
+      "text": "Known s=.6/products all positive; HxH .16250242; R_full valid on H-L but not ordered with R2/R_J",
+      "status": "Phase17 valid hierarchy + numeric values",
+      "evidence": "outputs/rj_bound.json; outputs/rfull_bound.json; README.md sections 0,3"
+    },
+    {
+      "text": "Uniform proof R_J/R_full>=c n remains open; no negative/counterexample; no unconditional Theta claim",
+      "status": "open/candidate",
+      "evidence": "README.md sections 0,3; submission.json"
+    }
+  ]
+}

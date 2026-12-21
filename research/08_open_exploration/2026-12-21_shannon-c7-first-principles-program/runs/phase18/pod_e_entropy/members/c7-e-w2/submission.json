@@ -1,0 +1,41 @@
+{
+  "member":"c7-e-w2","phase":18,"task":"task-123",
+  "role":"Direct n=3 u1-face optimization/search for R_J<=0 or R_full<=0",
+  "status":"negative-coverage",
+  "candidate_name":"No R_J<=0 or R_full<=0; minimum both remains H u1 +.0812512111; random convex mixtures/LP vertices/SLSQP/Powell hull/interior nullspace projected gradient all >=H; right slopes at H positive",
+  "corridor":"unchanged 3.2588407547461085 <= Theta(C7) <= vartheta(C7)=3.3176672073940954; no unconditional Theta claim; EOH out of scope",
+  "results":{
+    "face_parameterization":"W_3 p=theta^{-3}1; rank(W_3)=125; nullity/face dim=218=7^3-5^3; N from SVD nullspace; p=H+Nz; sum preserved",
+    "base_values":{
+      "H_u1":{"R_J":0.08125121108865274,"R_full":0.08125121108865363,"EC":[0.5878471827791362,1.0,1.0]},
+      "uniform_n3":{"R_J":2.11079823,"R_full":2.11079823},
+      "interior_0.99H_0.01uniform":{"R_J":0.10319999,"R_full":0.09323800},
+      "p1^3":{"R_J":0.61499971,"R_full":0.61499971},
+      "p1_x_p2":{"R_J":0.43969643,"R_full":0.46591458}
+    },
+    "search":{"base_points":15,"random_convex_mixtures":80,"LP_vertices":10,"n3_face_mixtures_note":"60 arbitrary convex combos +20 biased-near-H lambda H+(1-lambda)q lambda~U(.8,1)"},
+    "minima":{"min_R_J":{"kind":"H","value":0.08125121108865274},"min_R_full":{"kind":"H","value":0.08125121108865363}},
+    "any_R_J_le_0":false,"any_R_full_le_0":false,
+    "slopes_at_H_right":{
+      "t":1e-4,
+      "R_J":{"min":1.8175700077616153,"max":2.1912,"values":{"uniform":2.1912,"p1^3":2.0486,"p1_x_p2":1.9301,"LP_0":1.8781,"LP_1":1.8781,"LP_2":1.9014,"LP_3":1.8176}},
+      "R_full":{"min":1.0891772792920307,"max":1.2258,"values":{"uniform":1.1863,"p1^3":1.1863,"p1_x_p2":1.1863,"LP_0":1.1622,"LP_1":1.1585,"LP_2":1.2258,"LP_3":1.0892}},
+      "note":"finite one-sided slopes along (1-t)H+tq; all positive"
+    },
+    "optimization":{
+      "SLSQP_Rfull":{"value":0.08125121200462215,"success":true,"above_H":true},
+      "SLSQP_RJ":{"value":0.0812612355743016,"success":false,"message":"Iteration limit reached","above_H":true},
+      "Powell_Rfull":{"value":0.08125121108865363,"success":false,"above_H":false,"note":"value equals H; xtol/maxiter cap"},
+      "interior_projected_gradient_Rfull":{"gradient_norm":9.1577,"gradient_max_abs":1.66763,"start":0.09323800026011309,"best":0.08173123811215072,"improvement":0.011506762147962368,"min_p":1.179321027693651e-06,"below_H":false}
+    },
+    "coverage_limits":"Not exhaustive 218-dim global optimization; H boundary kink C2=C3=1; one interior projected-gradient run; R_full valid on H-L not ordered with R2; all tested R_full positive.",
+    "artifact":"outputs/01_face_opt.json"
+  },
+  "artifacts":["README.md","submission.json","scripts/01_face_opt.py","outputs/01_face_opt.json"],
+  "claims":[
+    {"text":"No R_J<=0 or R_full<=0 found; minimum both remains H u1 +.0812512111 (R_J=R_full=.08125121108865); 15 base points+80 mixtures+10 LP vertices all >=H.", "status":"numeric","evidence":"scripts/01_face_opt.py; outputs/01_face_opt.json."},
+    {"text":"Right slopes at H along feasible mixture directions are positive: R_J 1.8176-2.1912, R_full 1.0892-1.2258 at t=1e-4.", "status":"numeric","evidence":"outputs/01_face_opt.json slopes_at_H_right."},
+    {"text":"Convex-hull SLSQP/Powell optimization reaches H not below (SLSQP full .0812512120 success; SLSQP J .08126124; Powell .0812512111); nullspace projected gradient from interior .99H+.01uniform reduces R_full .093238->.081731 toward H, never below; min_p~1.18e-6.", "status":"numeric","evidence":"outputs/01_face_opt.json optimization/interior_projected_gradient_Rfull."},
+    {"text":"R_full valid on H-L; all tested R_full positive; coverage not exhaustive over 218-dim face; no exact rational counterexample; no unconditional Theta claim.", "status":"numeric","evidence":"README coverage; outputs/01_face_opt.json."}
+  ]
+}
