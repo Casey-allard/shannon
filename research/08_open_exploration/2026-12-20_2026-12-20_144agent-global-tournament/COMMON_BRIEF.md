@@ -43,7 +43,7 @@ The gate must finish within 60 seconds, exit 0, and report `passed: true`. The c
 **Strict-margin rule (gate v2).** A candidate must clear a strict Gate-3 threshold
 by at least `1e-9`; a value that merely rounds to equality with vartheta is a
 gate failure. This closes the `p2_w12` floating-point false positive found in
-Round 1. Gate version is now `2026-12-20-v6`.
+Round 1. Gate version is now `2026-12-20-v7`.
 
 **Known-lower-bound validity rule (gate v3).** Gate 1 is not satisfied by an
 arbitrary multiplicative formula: every upper-bound functional must dominate
@@ -61,6 +61,12 @@ Gate v6 also (i) uses relative `1e-9` margins for both Gate-3 inequalities,
 `1e-9` relative headroom, and (iv) requires the evaluator path to be relative
 and stay inside the candidate directory. These close the residual strictness
 and squeeze gaps recorded in `PRE_SYNC_FINDINGS.md`.
+
+Gate v7 adds four verified small-graph co-homomorphisms:
+`P3 <= Kbar_2`, `C4 <= Kbar_2`, `P6 <= Kbar_3`, `P6 <= C7`. These reject
+candidates that are numerically multiplicative on the gate products but fail
+Vrana monotonicity on the minimal poset (including both Round-1 provisional
+tables).
 
 The verifier also reports complement duality `φ(C7)φ(Cbar7) >= 7`; a failure there is a gate failure.
 

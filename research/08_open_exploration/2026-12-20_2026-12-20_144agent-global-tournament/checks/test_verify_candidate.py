@@ -143,6 +143,19 @@ def main() -> int:
             "species2 co-homomorphism monotonicity violation Cbar7>C5 is rejected",
         )
 
+        bad_small_monotone = dict(good2, P3=2.1, C4=2.1, P6=3.1)
+        m = _base_manifest("fail_species2_small_monotonicity", "species2")
+        res = evaluate(
+            _write_case(root, "fail_species2_small_monotonicity", m, _species2_script(bad_small_monotone)),
+            10,
+        )
+        expect(
+            not res["passed"]
+            and "gate0.monotonicity.P3_le_Kbar_2" in res["failed_checks"]
+            and "gate0.monotonicity.P6_le_Kbar_3" in res["failed_checks"],
+            "species2 violations of P3<=Kbar2 and P6<=Kbar3 are rejected",
+        )
+
         for key, value in (("P3", 1.8), ("C4", 1.8), ("P6", 2.8), ("C9", 3.8), ("Pet", 3.8)):
             bad_lower = dict(good2)
             bad_lower[key] = value

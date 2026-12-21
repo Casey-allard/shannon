@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 from fractions import Fraction
 from pathlib import Path
 
-GATE_VERSION = "2026-12-20-v6"
+GATE_VERSION = "2026-12-20-v7"
 SQRT5 = math.sqrt(5.0)
 VARTHETA_C7 = 7.0 * math.cos(math.pi / 7.0) / (1.0 + math.cos(math.pi / 7.0))
 VARTHETA_C7_COMP = 7.0 / VARTHETA_C7
@@ -293,6 +293,19 @@ def _checks_species2(manifest: dict, out: dict, checks: list[dict]) -> None:
         {"C5": v["C5"], "C7": v["C7"]},
         "C5 <= C7 for a co-homomorphism-monotone spectral point",
     )
+    for lower_key, upper_key in (
+        ("P3", "Kbar_2"),
+        ("C4", "Kbar_2"),
+        ("P6", "Kbar_3"),
+        ("P6", "C7"),
+    ):
+        _check(
+            checks,
+            f"gate0.monotonicity.{lower_key}_le_{upper_key}",
+            v[lower_key] <= v[upper_key] + 1e-12,
+            {lower_key: v[lower_key], upper_key: v[upper_key]},
+            f"{lower_key} <= {upper_key} (verified co-homomorphism)",
+        )
     for m in (2, 3, 4):
         key = f"Kbar_{m}"
         _check(
