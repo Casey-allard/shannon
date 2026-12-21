@@ -1,0 +1,94 @@
+{
+  "script": "scripts/audit_entropy_floor_phase9.py",
+  "phase": 9,
+  "own_target_constants": {
+    "u1": 0.5549581320873712,
+    "theta": 3.317667207394095,
+    "n1_analytic_upper_(1+2u1^2)/7": 0.2308510081056869,
+    "n1_target_7^{-2/3}": 0.27327588325319846,
+    "n1_bound_lt_target": true,
+    "n2_target_7^{-4/3}": 0.07467970836781576,
+    "n4_target_7^{-8/3}": 0.005577058841902011
+  },
+  "pod_e_vertex_search": {
+    "n1": {
+      "count": 7,
+      "violations": 0,
+      "max_norm2": 0.2308510081056869,
+      "target": 0.27327588325319846
+    },
+    "n2": {
+      "unique_vertices": 825,
+      "violations": 0,
+      "max_norm2": 0.06133416774209388,
+      "target": 0.07467970836781576,
+      "min_H": 2.898993510150806,
+      "floor": 2.594546865407084
+    },
+    "n3_extra": {
+      "unique_vertices": 149,
+      "violations": 0,
+      "max_norm2": 0.020408163265306124,
+      "target": 0.02040816326530612,
+      "min_H": 3.8918202981106265,
+      "floor": 3.8918202981106265
+    }
+  },
+  "pod_e_second_moment": {
+    "num_rows": 10,
+    "note": "Mean-only bound qx<=1-Lambda fails at S62/S65 (1-Lambda > m^(1/16)); Paley-Zygmund using actual E[a^2] and two-moment LP upper bounds on q0 pass all tested points, including tightest hyperplane. This isolates a sufficient second-moment upper bound; no universal improved E[a^2] bound proved (universal Var<=n^2 Lambda(1-Lambda) is equivalent to trivial a<=n and gives only mean-only bound).",
+    "all_E2_actual_le_PZ_threshold": true,
+    "all_BPZ_le_thr": true,
+    "status": "candidate/sufficient lemma only; no universal E2 bound proved"
+  },
+  "pod_e_pz_moment_test": {
+    "n_rows": 16,
+    "n_PZ_le_target17": 16,
+    "failures_PZ17": [],
+    "n_trivial_le_target17": 11,
+    "failures_trivial17": [
+      "phase0_n3_s0.5600_n3_minimizer",
+      "phase0_n3_s0.5800_n3_minimizer",
+      "phase0_n3_s0.6000_n3_minimizer",
+      "S62",
+      "S65"
+    ],
+    "sufficient_lemma": "E_q[a^2] <= mu^2/(1-m_n^{1/16}) would imply q_x<=m_n^{1/16} and hence H2>=(17/16)L_n, TRMI(1/16)",
+    "status": "tested candidates only; lemma unproved"
+  },
+  "pod_s_n2_global": {
+    "target": 0.07467970836781576,
+    "entropy_floor": 2.594546865407084,
+    "sampled_best": {
+      "min_H": 2.8465342631413293,
+      "max_norm2": 0.06317315630984954,
+      "support_of_best_H_vertex": 21,
+      "distinct_sampled_vertices": 1500
+    },
+    "attempted_upper_bounds": {
+      "level1_moment_SDP_bound_SCS": 0.09085203283897389,
+      "positive_definite_autocorrelation_LP_bound": 0.09085197228222652,
+      "pd_autocorr_LP_success": true,
+      "pair_majorization_bound": 0.0907952843103241,
+      "max_atom_M1": 0.0908519722822264,
+      "max_pair_mass_M2": 0.18170394456445702,
+      "all_above_target": true,
+      "note": "all three relaxations give ~0.0908 > target 0.07468; insufficient to certify R\u00e9nyi-2 bound."
+    },
+    "exact_global_status": {
+      "n2_max_norm2_certified": null,
+      "n2_min_H_certified": null,
+      "q_hull_attempt": "halfspace intersection in dim24 with49 facets started but did not complete; no vertex list produced",
+      "sampled_vertices": ">=1500 distinct; supports sizes21-25 observed (best H vertex support21)",
+      "best_norm2_equals_target": false,
+      "counterexample_found": false
+    }
+  },
+  "pod_s_audit": {
+    "pass": true,
+    "discrepancies": [],
+    "theta": 3.317667207394096,
+    "num_checks": 13
+  },
+  "verdict": "Phase-9 Pod E/S entropy-floor/collision-bound: NO proof and NO certified counterexample. n1 analytic bound and sampled n2/n3/n4 candidates pass; second-moment/Paley-Zygmund sufficient lemma only tested on 16 candidates (PZ bound\u2264target17 for all16; trivial only11) and no universal E2 bound proved; Pod S n2 global relaxations too weak (~.0908 > target.07468); Pod S audit pass with no discrepancies. Entropy floor remains OPEN."
+}

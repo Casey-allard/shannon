@@ -1,0 +1,30 @@
+# LEDGER (Phase 9) — Pod E, task-92
+
+**Timeline:** `tree-6be26c8968d658d3` · **Lead:** `c7-pod-e` · **Roster:** unchanged 6.
+**Corridor unchanged:** `3.2588407547461085 <= Theta(C7) <= vartheta(C7)=3.3176672073940954`.
+Labels: `proved`, `conditional`, `unproved`, `lab`, `open`, `negative`. No
+unconditional Theta bound; EOH out of scope.
+
+| ID | Item | Phase-9 results | Status |
+| :--- | :--- | :--- | :--- |
+| P1 | **Entropy-gap/collision/positive c** | H>=17/16L_n, ||p||²<=m^{17/16}, qx<=m^{1/16}, and ANY H>=L_n+c n (c>0) remain unproved; no certified-global counterexample. All 28 known window candidates c_i=(H−L)/n>0; min c=.0980115451 at u1 hyperplane n3/H×H n6; outside n2 crystals min c=.069888612 at s=.95 (s=.70 .070727); s=1 c=0. Thresholds c(β)=βlnθ: 1/16 .074953867; 1/32 .037476934; .05 .059963094; .005 .005996309; .09 .107933569; β0=.098011545; 1/8 .149907735. Any c>0 gives TRMI(β=c/lnθ)>0 ⇒ conditional Θ<θ via Phase 7 | **unproved; no counterexample** |
+| P2 | **Paley–Zygmund second-moment mechanism (w1,w3)** | q_x=Pr(a=0)≤1−(nΛ)²/E2=Var/(Var+(nΛ)²); trivial E2≤nE recovers 1−Λ; PZ/two-moment LP bound passes 16/16 tested window points; trivial 1−Λ only 11/16 (fails n3 s=.56,.58,.6,S62,S65). Actual: S62 B_PZ .75880 B_LP .75543 (thr .80104); S65 .74845/.74504 (.80109); p* .74713/.71570 (.80051); n4 p2⊗p2 .63750/.59649 (.74338); hyperplane .74525; Hdef .69832; S20 .77863/.75330; p1 .76589; p2 .72860/.69534; p1⊗p2 .60121/.55208. PZ NOT strong floor (passes 13/16). w1 note correction p1 E2 actual .234113>threshold .054809 but qx bound passes .765887≤.927786 | **lab positive; no universal bound** |
+| P3 | **Second-moment sufficient lemma (unproved)** | If E_q[a²]≤(nΛ)²/(1−m_n^{1/16}) (PZ; or LP E2_max) for all window globals ⇒ qx≤m_n^{1/16} ⇒ H2≥17/16L_n ⇒ H≥17/16L_n ⇒ TRMI(1/16) ⇒ conditional Θ≤3.3141480544. E2 thresholds (actual, trivial nE): S62 1.32976 (1.05611,1.51413; needs12.2% reduction); S65 1.43450 (1.09819,1.57679;9.0%); p* .76761 (.59799,1.16658;34.2%); p2⊗p2 1.45836 (.99184,2.39847;39.2%). Hyperplane,Hdef,n1 p1,n2 p2,n2 S20,p1⊗p2 trivial E2≤nE already suffices. Deficit D=nE−E2 actual vs required: S62 .45802/.18437; S65 .47860/.14229; p* .56859/.39897; p2⊗p2 1.40663/.94011; hyperplane/Hdef D=0 yet pass ⇒ no universal D>0; Var identity s d/ds E=D_s²lnm; no bound | **unproved** |
+| V1 | **Vertex/box-character structure** | P_n=kerR_n∩Δ ⇔ Fourier vanishes on B^n\{0}, B={0,±1,±2}, |B|=5; vertex iff rank(E_S)=T (E rows B^n chars) ⇔ rank(V_S)=T−1 unique positive nullvector; T≤5^n. Verified p1 n1 T5 E5/V4; p2 n2 nonlinear T21 E21/V20; n2 p1⊗p1 T25; n3 p1³ T125; n3 p1⊗p2 T105; n3 hyperplane T49 E49/V48; uniform n1/n2/n3 T7/49/343 rankE5/25/125<T not vertices. Box kernel K_B PSD max eig5^n; <p,K_B^{⊗n}p>=Σ_{B^n}|p̂|²=1 verified; only lower bound ||p||²≥5^{-n}; φ=[5,1.8019377358,−1.2469796037,.4450418679,.4450418679,−1.2469796037,1.8019377358] | **verified/numeric rank; nonexhaustive** |
+| V2 | **Support-count correction** | T≥7^{2n/3} does NOT imply H≥log T (H≤lnT strict nonuniform; p1 T5 H1.527638<ln5=1.609438; p2 T21 H2.846534<ln21=3.044522); even T=49 with cap p_x≤m=θ^{-3} allows H_min≈3.607123<(2/3)*3ln7=3.891820. Support/cap counting alone cannot prove entropy floor; weight/entropy control essential | **correction/obstruction** |
+| S1 | **Other mechanisms** | Copositivity/outside directions corrected: Q(t)≥0 all t∈[0,1] iff (Wp)·r≥m and r^TWr≥m; no new upper bound (r=δ_z only (Wp)_z≥m; earlier (1+m)/2 algebra corrected). Cap+collision N2_cap(m) only .3–1.3% above m^{17/16} (hyperplane .021936 vs .021870; S62 .023103 vs .023019; S65 .023125 vs .023044; p* .022793 vs .022765; S20 .081447 vs .080406); proving N2≤N2_cap weaker than H2 floor, unproved; at N2=m^{17/16} water-filling minH exceeds target +.00228 at hyperplane. Entropy concave min at vertex; nonlinear p1,p2 remain; linear theorem not applicable p1; K_B only lower norm; SOS/copositivity target 7^{-2n/3}(Σp)²−||p||²≥0 no all-n cert; pH at .6 KKT non-global H=H2=ln49 PZ .69832≤.80188 so KKT/coverage doesn't separate globals | **negative/obstructions** |
+| C1 | **Computational search** | w4 kerR_3∩Δ restricted to H (49 pts): 249 rows rank49 nullity0 ⇒ only uniform pH; n2 12-start FISTA s=.5552–.6 best m .0908673183,.0909177883,.0911630,.0917286,.0922654,.0927757,.0932570702; c .223674,.222538,.215676,.203101,.197340,.190271,.181535; gap17 .29745→.21480; gap23 .25116→.14092; margins positive; matches exact .56–.60. u1 n3 300 random mixtures H,p1³,p1⊗p2,uniform: min gap17 .657416, gap23 .588243, norm margin .006621, qx margin .241799, beta .293205; no violation. n4/n5 K^perp, n6 direct sum equality, products pass. w2 vertices n1 7; n2 825 unique supports22–25 min H2.89899 max norm ratio .78428 0 viol; n3 470 supports123–125 + extra149 incl56 hyperplane cosets support49 (merged49–125 max norm ratio .933165) 0 viol; n4 896 linear cosets support343; caveat random enumeration missed p2 T21 and low-support vertices; nonexhaustive. w3 n2 80 LP vertices T23–25 H2.926770–3.075879 max norm² .060713<.074680; n3 H T49=7²<5³=125 H=floor norm²=1/49 equality | **negative coverage; open** |
+| A1 | **Audit (w5)** | PTC harness PASS 5/5: constants; vertex box-rank criterion; positive-gap thresholds/candidates; member-claim audit; inventory. Rank checks numeric not formal certificates; vertex lists nonexhaustive; w1 threshold note correction recorded | **audit PASS** |
+
+## Verdict
+
+- **No proof** of H≥(17/16)L_n, collision/norm bound, second-moment lemma, or
+  any positive linear gap H≥L_n+c n; **no certified-global counterexample**.
+  All 28 known window candidates c_i>0, min c=.0980115451 at u1 hyperplane/H×H;
+  outside crystals down to .069889, s=1 c=0. Any positive c would give
+  TRMI(β)>0 and conditional Θ<θ.
+- **New mechanism:** PZ/two-moment bound qx≤1−(nΛ)²/E2 is empirically sharper
+  than mean-only and passes 16/16 tested; sufficient lemma
+  E[a²]≤(nΛ)²/(1−m_n^{1/16}) remains unproved. Vertex/box-character structure
+  verified; support/cap counting alone cannot prove entropy floor.
+- Corridor unchanged; no unconditional Theta bound; EOH out of scope.

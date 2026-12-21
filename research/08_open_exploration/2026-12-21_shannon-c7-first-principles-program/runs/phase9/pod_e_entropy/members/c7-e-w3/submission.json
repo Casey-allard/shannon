@@ -1,0 +1,71 @@
+{
+  "member": "c7-e-w3",
+  "role": "Phase 9: vertex/support/entropy and second-moment mechanisms for entropy/collision floor; Paley-Zygmund new sufficient bound",
+  "status": "partial",
+  "candidate_name": "New second-moment sufficient lemma: E_q[a^2] <= (n Lambda_n)^2/(1-m_n^{1/16}) => q_x<=1-(nLambda)^2/E2<=m_n^{1/16} => H2>=(17/16)L_n => H>=(17/16)L_n => TRMI(1/16). PZ bound passes 16/16 tested window points while 1-Lambda fails 5. Also direction correction: support lower bound T>=7^{2n/3} does NOT imply entropy floor (H<=lnT).",
+  "definition": "C7, W_s=I+sA(C7); a=#{i:X_i~Y_i} under q. u1=1/(2cos(pi/7))=.5549581320873712, theta=7/(1+2u1)=3.3176672073940954, ln theta=1.19926188758, ln7=1.94591014906. m_n(s)=min p^T W_s^{ox n}p, q=p_xp_yW/m, nDelta=H(p)+ln m=H-L_n, L_n=-ln m, Lambda=E_q[a]/n, mu=nLambda, Vara=Var_q(a), E2=E_q[a^2]=Vara+mu^2, qx=||p||^2/m=Pr_q[a=0], H2=-ln||p||^2=L_n+ln(1/qx), and H>=H2. Face P_n=ker R_n cap Delta at u1; Fourier vanishes on B^n\\{0}, B={0,+-1,+-2}, |B|=5; vertices support T<=5^n. Box kernel phi(x)=1+2cos(2pi x/7)+2cos(4pi x/7)=[5,1.8019377,-1.2469796,.4450419,...].(17/16)=1.0625; floor (2/3)ln7=1.297273433. Natural logs. No Theta claim; EOH out of scope.",
+  "laws": [
+    "DIRECTION CORRECTION: For any probability supported on T points, H(p)<=ln T (uniform maximum); strict for nonuniform. Hence support lower bound T>=7^{2n/3} gives only an upper entropy bound, NOT H>=ln T>=(2/3)nln7. Explicit: p1 n=1 has T=5=5^1, H=1.527638<ln5=1.609438; p2 n=2 T=21, H=2.846534<ln21=3.044522; H n=3 T=49, H=ln49=3.891820 (uniform equality only).",
+    "Cap-defect counterexample to support+cap sufficiency: at n=3,T=49,m=theta^{-3}=.0273842934, distribution with q=36 atoms at m, remainder 1-36m=.0141654368 on one atom, and 12 atoms ->0+ has H_min approx 3.607123 < floor 3.891820=(2/3)*3ln7. So T>=49 and p_x<=m do not force entropy floor; weight/entropy control is required.",
+    "VERTEX/BOX CHARACTER STRUCTURE: Face p in P_n iff hat p(0)=1 and hat p(k)=0 for k in B^n\\{0}, B={0,+-1,+-2}. Vertices have support T<=5^n with independent box characters and unique positive solution. phi values [5,1.8019377358,-1.2469796037,.4450418679,.4450418679,-1.2469796037,1.8019377358]; box kernel K_B^{ox n}(x,y)=prod_i phi(x_i-y_i); face identity <p,K_B^{ox n}p>=sum_{k in B^n}|hat p(k)|^2=1 verified residuals <=5.8e-15 on p1,p2,H. K_B^{ox n} PSD max eigenvalue 5^n, so identity gives only lower bound ||p||^2>=5^{-n} (at n3 .008 vs H .020408), not an upper norm bound.",
+    "VERTEX DATA: n1 7 vertices, all T=5=5^1, H=1.527638, max norm2=.230851<7^{-2/3}=.273276; n2 known nonlinear vertex p2 T=21<25, weights nonuniform (min .007442,max .084430), H=2.846534, norm2=.063173; 80 random n2 LP vertices T in {23,24,25}, H in [2.926770,3.075879], max norm2=.060713<.074680; all above support floor 7^{4/3}=13.390518 and entropy floor 2*1.297273=2.594547. n3 H vertex T=49=7^2<5^3=125, H=H2=ln49=3.891820 equal floor, norm2=1/49=7^{-2} equal bound.",
+    "PALEY-ZYGMUND BOUND (proved): a is nonnegative integer and a>=1 on {a>=1}; E_q[a]=mu=nLambda, E_q[a^2]=E2. P(a>0)>=mu^2/E2 (Paley-Zygmund) => qx=Pr_q[a=0]<=1-mu^2/E2=Vara/(Vara+mu^2). The trivial a^2<=n a gives E2<=nmu and recovers qx<=1-Lambda. Empirical PZ is strictly sharper when E2<nmu.",
+    "PZ NUMERIC TEST (script 02): on 16 window points (phase-0 n1/n2/n3 candidates + exact S62/S65 + H at u1 and s=.6), PZ<=m_n^{1/16} holds 16/16; trivial 1-Lambda<=m_n^{1/16} holds 11/16, failing n3 s=.56,.58,.6, S62, S65. Key values: p* n3 .6 mu=.3889,E2=.5980,qx=.70561,PZ=.74713,1-Lambda=.87038,target=.80051; S62 mu=.5047,E2=1.0561,qx=.70109,PZ=.75880,1-Lambda=.83176,target=.80104; S65 mu=.5256,E2=1.0982,qx=.68467,PZ=.74845,1-Lambda=.82480,target=.80109; H u1 mu=.7642,E2=2.2927,qx=.74525,PZ=.74525,target=.79863; H .6 PZ=.69832<=.80188; n2 .6 PZ=.77863<=.86219.",
+    "NEW SUFFICIENT SECOND-MOMENT LEMMA (unproved): if for all window global minimizers E_q[a^2]<= (nLambda_n)^2/(1-m_n(s)^{1/16}), then qx<=1-(nLambda)^2/E2<=m_n^{1/16}, hence H2=L_n+ln(1/qx)>=(17/16)L_n, H>=H2>=(17/16)L_n, TRMI(1/16) (using I_q<=L_n), conditional Theta<=3.3141480544<theta via phase-7 integration. This is a clean new analytic target in (Lambda_n,E2,m_n).",
+    "PZ limitation: strong target qx<=exp(L_n-(2/3)nln7) passes PZ bound at only 13/16 tested points (fails p*,S62,S65 as a bound, where actual qx still passes). So PZ is naturally a (17/16)L_n/TRMI(1/16) mechanism, not a proof of the strong H2 floor.",
+    "Other mechanisms: entropy concave => min over P_n at vertex (phase8); but nonlinear vertices p1,p2 remain; linear Fourier-support polynomial theorem covers only linear K, not p1 support {0,3,4} non-additive. SOS/copositivity want 7^{-2n/3}(1^Tp)^2-||p||^2>=0 on V_A cap R_+; K_B identity does not upper bound norm; no all-n SOS certificate found. Any positive linear gap H>=L_n+cn would give some beta>0; no proof. p_H at s=.6 is KKT non-global with H=H2=ln49 and PZ=.69832<=.80188, so KKT/coverage alone does not separate global minimizers."
+  ],
+  "calibration": [
+    {
+      "test": "Face vertex/box-character structure and support/entropy data",
+      "result": "phi values verified; KB identity residuals <=5.8e-15; p1 T5 H1.527638<ln5; p2 T21 H2.846534<ln21 norm .063173; H T49 H3.89182 equal floor norm 1/49 equality; 80 n2 LP vertices T23-25 H>=2.92677 norm<=.060713; cap-defect H_min=3.607123<3.89182 for T49 cap m",
+      "artifact": "scripts/01_face_vertex_structure.py; outputs/01_face_vertex_structure.json"
+    },
+    {
+      "test": "Paley-Zygmund second-moment bound test on 16 window points",
+      "result": "PZ<=m^{1/16} 16/16 pass; trivial 1-Lambda 11/16 pass failing n3 .56,.58,.6,S62,S65; representative p* PZ .74713 vs target .80051; S62 .75880 vs .80104; S65 .74845 vs .80109; H u1 .74525 vs .79863; PZ<=strong target 13/16",
+      "artifact": "scripts/02_pz_moment_test.py; outputs/02_pz_moment_test.json"
+    }
+  ],
+  "blocker": "No all-n proof of entropy/collision floor or positive linear gap. New preferred sufficient lemma: prove E_q[a^2] <= (n Lambda_n)^2/(1-m_n(s)^{1/16}) for all window global minimizers; then Paley-Zygmund qx<=1-(nLambda)^2/E2<=m_n^{1/16} gives H2>=(17/16)L_n => H>=(17/16)L_n => TRMI(1/16). PZ numerically passes 16/16 tested window points while 1-Lambda fails 5; lemma unproved. Alternative prove ||p||^2<=7^{-2n/3} (equiv H2>=(2/3)nln7) on u1 face; support lower bound route invalid because H<=lnT; even T=49 plus cap p_x<=theta^{-3} allows H~3.607<3.89182. Vertex characterization gives T<=5^n independent box characters and KB identity <p,K_B p>=1 (PSD gives only ||p||^2>=5^{-n}); nonlinear vertices p1,p2 not covered by linear polynomial theorem. SOS/copositivity and any positive gap H>=L_n+cn remain open. No certified counterexample. Least falsifiers: face vertex/point with norm2>7^{-2n/3} or H<(2/3)nln7; certified-global minimizer on window with qx>m_n^{1/16}, E_q[a^2]>(nLambda)^2/(1-m_n^{1/16}), H<(17/16)L_n, or Delta<beta0 Iq/n; exact crystal global minimizer in window. No Theta(C7) claim; corridor unchanged.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_face_vertex_structure.py",
+    "outputs/01_face_vertex_structure.json",
+    "scripts/02_pz_moment_test.py",
+    "outputs/02_pz_moment_test.json"
+  ],
+  "claims": [
+    {
+      "text": "Support lower bound T>=7^{2n/3} does not imply entropy floor; H<=lnT; p1 H=1.527638<ln5, p2 H=2.846534<ln21; H T49 H=ln49 equality only. T=49+cap m allows H_min=3.607123<3.89182",
+      "status": "exact direction correction + numeric example",
+      "evidence": "README Sec 1; outputs/01_face_vertex_structure.json"
+    },
+    {
+      "text": "Face vertex/box-character characterization: Fourier vanishes on B^n\\{0}, vertices support T<=5^n; phi values and KB identity <p,K_B p>=1 verified on p1,p2,H; PSD kernel gives only lower bound ||p||^2>=5^{-n}",
+      "status": "exact/numeric verification",
+      "evidence": "outputs/01_face_vertex_structure.json"
+    },
+    {
+      "text": "Vertex data: n1 T5 H1.527638; n2 p2 T21 H2.846534 norm.063173; n2 80 LP vertices T23-25 H>=2.92677 norm<=.060713; n3 H T49 H=floor norm=1/49=7^{-2}",
+      "status": "numeric (random LP vertices) + exact known vertices",
+      "evidence": "outputs/01_face_vertex_structure.json"
+    },
+    {
+      "text": "Paley-Zygmund bound qx<=1-mu^2/E2=Vara/(Vara+mu^2); trivial recovers qx<=1-Lambda; PZ passes qx<=m_n^{1/16} at 16/16 tested window points while 1-Lambda fails 5",
+      "status": "proved bound + numeric test",
+      "evidence": "outputs/02_pz_moment_test.json"
+    },
+    {
+      "text": "Sufficient second-moment lemma E_q[a^2]<=(nLambda)^2/(1-m_n^{1/16}) implies qx<=m_n^{1/16} => H2>=(17/16)L_n => TRMI(1/16) | OPEN lemma",
+      "status": "proof-sketch",
+      "evidence": "README Sec 0/2; blocker"
+    },
+    {
+      "text": "All-n proof of any positive entropy gap or strong H2 face floor; no certified counterexample | OPEN | proof-sketch",
+      "status": "proof-sketch",
+      "evidence": "README Sec 0; blocker"
+    }
+  ]
+}

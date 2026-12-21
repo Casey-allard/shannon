@@ -1,0 +1,181 @@
+{
+ "auditor": "c7-pod-v/c7-v-w3",
+ "phase": 9,
+ "timeline_tree": "tree-6be26c8968d658d3",
+ "shared_task": "task-95",
+ "generated_utc": "2026-12-21T21:07:11Z",
+ "audit_target": "Pod L phase9 Q_H histogram claims (a=#m_x=2 decomposition, known90 distribution, fixed-W a=1,2,3 rep infeasibility, a>=4 search/max-a) and Pod S phase9 entropy/collision counterexample-search claims",
+ "status": "final_audit_at_lead_close",
+ "overall_verdict": {
+  "finite_alpha_proof": "YES \u2014 complete computer-assisted proof of exact alpha(Q_H^2)=21 (finite 49-vertex quotient result), independently reproduced critical MILPs: fixed-W a=1,2,3 all209 kInfeasible; max-twos kOptimal max_a=3; normalized binary a=0 kInfeasible (w1 247.4s nodes18038; my independent reproduction 402.9s nodes17697, rows8143 cols49 cuts6763).",
+  "theta_C7_complete_proof": "NO \u2014 no proof of theta-tightness/Theta(Q)=theta(Q)/weak-TRMI general/closure; corridor unchanged 3.2588407547461085 <= Theta(C7) <= 3.3176672073940954.",
+  "pod_L": "EXACT alpha(Q^2)=21 (alpha(G')=20) now proved computer-assisted. Chain: size22 row counts m<=2 (phase4 ILP m0>=3 max19<22); a=1,2,3 fixed-W all kInfeasible (I independently re-solved all209); a>=4 infeasible max-twos MILP kOptimal max_a=3 (I independently reproduced); a=0 binary normalized u0=1,u1=0 MILP w1 kInfeasible247.4s nodes18038; I independently reproduced kInfeasible402.9s nodes17697 on identical model (rows8143 cols49 cuts6763); only known90 orbits remain, all lifts UNSAT (phase7 w3/w5 exhaustive CSP); verified 21-set => alpha(Q^2)=21 exactly. No 22-set. Theta-tightness/fractional Haemers/H3 constant still open; no finite-only Theta claim.",
+  "pod_S": "No complete weak-TRMI/entropy proof and no certified counterexample to ||p||^2<=7^{-2n/3} or H>=(2/3)n ln7 on P_n at u1. n1 analytic bound valid; n2/n3/n4 samples pass, hyperplane n3 equality; w3 n2 global None; SDP/LP bounds .0908>.07468; PSD equality-constraint multipliers impossible; no SOS/copositive certificate. w5 audit PASS. Target and general weak-TRMI/closure remain OPEN; no Theta(C7) bound.",
+  "summary": "Phase9 achieves exact finite alpha(Q_H^2)=21 computer-assisted: all nonbinary a>=1 excluded (fixed-W a1-3 independently re-solved all209 infeasible; max-twos independently kOptimal max_a=3) and binary a=0 excluded by normalized MILP infeasible (w1 kInfeasible247.4s; my independent reproduction kInfeasible402.9s nodes17697), with all known90 lifts UNSAT and lower21 exact. This is a complete finite proof of alpha(Q^2)=21 (alpha(G')=20), NOT a proof of Theta(C7)=theta or corridor improvement; theta-tightness/H3/fractional Haemers open. Pod S phase9 no proof/no counterexample to collision/entropy target; target and general weak-TRMI/closure open."
+ },
+ "receipts_scripts": [
+  "scripts/audit_hist.py",
+  "scripts/audit_fixedW_repro.py",
+  "scripts/audit_max_a_repro.py",
+  "scripts/audit_phase4_upper22.py",
+  "scripts/audit_h3_rigorous_cert.py",
+  "scripts/audit_h3_w4_rigorous_cert.py",
+  "scripts/build_submission.py",
+  "scripts/audit_binary_a0_repro.py"
+ ],
+ "receipts_outputs": [
+  "outputs/audit_hist.{json,out}",
+  "outputs/audit_fixedW_repro.{json,out}",
+  "outputs/audit_max_a_repro.{json,out}",
+  "outputs/audit_phase4_upper22.{json,out}",
+  "outputs/phase9_pods_poll.log",
+  "outputs/audit_binary_a0_repro.{json,out}"
+ ],
+ "candidates": [
+  {
+   "id": "P9-L1",
+   "source": "Pod L phase8/9 histogram decomposition/known90 distribution",
+   "claim": "Write a=#{x:m_x=2}; known90 orbits have a=0:84,a=1:3,a=2:1,a=3:2; none a>=4; Aut(Q) order294, Stab0 order6.",
+   "checks": [
+    "Independent scripts/audit_hist.py -> outputs/audit_hist.{json,out}: loaded phase8 lead known_union_all.json read-only; known_count90; a_distribution_known {0:84,1:3,2:1,3:2}; all sum22, entries in{0,1,2}, all clique sums<=4 True.",
+    "Aut order294, Stab0 order6, perms bijective; orbit sizes known90 73\u00d7294+16\u00d7147+1\u00d798=23912 raw. Valid."
+   ],
+   "outcome": "VALID exact distribution/decomposition; no known a>=4.",
+   "verdict": "VALID / EXACT"
+  },
+  {
+   "id": "P9-L2",
+   "source": "Pod L phase8 fixed-W a=1,2,3 infeasibility (audited/reproduced in phase9)",
+   "claim": "Fixing doubled support W up to Stab0, a=1 (1 W rep), a=2 (10 W reps), a=3 (198 W reps) binary u MILPs all kInfeasible; hence no unknown size-22 orbit with a=1,2,3.",
+   "checks": [
+    "audit_hist: phase8 fixedW_a1.json 1 entry all kInfeasible W [0]; fixedW_a2.json 10 entries all kInfeasible W size2 distinct10; fixedW_a3.json 198 entries all kInfeasible W size3 distinct198; no m fields (no feasible witness).",
+    "Independent Stab0 orbit enumeration in audit_hist: a1 independent orbits1, rep canonical set equals all True; a2 independent10, equals all True, orbit sizes6\u00d77+2\u00d73=48; a3 independent198, equals all True, orbit sizes6\u00d7182+3\u00d77+2\u00d76+1\u00d73=1128=C(48,2); all W contain0. w4 note70 full-Aut triple orbits consistent with198 Stab0 reps on W containing0 (redundancy under full Aut, not missing).",
+    "Independent re-solve scripts/audit_fixedW_repro.py -> outputs/audit_fixedW_repro.{json,out}: recomputed W orbits/cuts from scratch using read-only build_cuts Q/cliques/Aut; highspy49-binary MILP u_i=1 on W,sum u=22-a, clique sum_C u<=4-|W\u2229C|, no-good cuts for known same-a images with W support. Results a1 1/1 kInfeasible time9.4s; a2 10/10 kInfeasible time19.1s; a3 198/198 kInfeasible time50.5s; all status HighsModelStatus.kInfeasible. (Times differ from lead due threads/settings; statuses match.)"
+   ],
+   "outcome": "VALID / EXACT computer-assisted MILP infeasibility independently reproduced for all209 W reps; no unknown orbits with a=1,2,3.",
+   "verdict": "VALID / EXACT (independently reproduced)"
+  },
+  {
+   "id": "P9-L3",
+   "source": "Pod L phase9 w3 max-twos MILP a>=4 infeasible",
+   "claim": "Maximize a=sum w over binary u,w with w<=u, m=u+w, sum m=22, clique sums<=4: HiGHS kOptimal max a=3; hence a>=4 infeasible.",
+   "checks": [
+    "Read w3 max_twos_milp.json/log: status HighsModelStatus.kOptimal time84.88 max_a3 a_ge4_infeasible True witness_valid True counts{0:30,1:16,2:3} sum22.",
+    "Independent scripts/audit_max_a_repro.py -> outputs/audit_max_a_repro.{json,out}: own highspy formulation 98 binary vars u,w; objective -\u03a3w; 1379 clique rows \u03a3_C(u+w)<=4; w_i<=u_i; \u03a3(u+w)=22; mip_rel_gap0,threads1,time_limit300. Result status HighsModelStatus.kOptimal time91.06 max_a3 witness_counts{0:30,1:16,2:3} sum22 valid True clique_ok True w_le_u True. Lead verify_max_a.log independent kOptimal time91.7 max_a3 same hist.",
+    "Therefore every feasible size-22 row-fibre pattern has a<=3; a>=4 infeasible. Combined with P9-L2 fixed-W a1,2,3 exclusion: NO nonbinary pattern a>=1 exists; only a=0 binary patterns remain."
+   ],
+   "outcome": "VALID / EXACT computer-assisted MILP optimality independently reproduced; eliminates all a>=1 nonbinary patterns.",
+   "verdict": "VALID / EXACT (independently reproduced)"
+  },
+  {
+   "id": "P9-L4",
+   "source": "Pod L phase9 binary a=0 search",
+   "claim": "a=0 binary remaining search; later w1 completed kInfeasible, proving no binary support outside known84 orbits; independently reproduced.",
+   "checks": [
+    "Normalization proof valid: |U|=22 not divisible by7 => exists x\u2208U with x+e1\u2209U; translate x\u21920 (vertex1=(0,1)) gives u0=1,u1=0. 6763 cuts for all known binary images u0=1,u1=0; u(S')<=21; exact.",
+    "Known binary raw images22589 (w3 submission; total23912 raw minus nonbinary1323 consistent). No new binary orbit found; only84 known binary orbits not proved exhaustive.",
+    "LATER PHASE9 COMPLETION: w1 p9_binary_proof on 900s run completed STATUS HighsModelStatus.kInfeasible time247.4s nodes18038 primal_status0 dual_status0 hasx False; model rows8143 vars49 cuts6763, binary84, normalized images6763, Highs 1.16.1 threads8 parallel/presolve/symmetry on heuristic0. p9_result/p9_infeasibility_certificate/appended README; lead updated PHASE9_RESULTS exact alpha=21 requesting Pod V audit.",
+    "Independent reproduction scripts/audit_binary_a0_repro.py -> outputs/audit_binary_a0_repro.{json,out}: own script using read-only build_cuts Q/cliques/Aut/percs, loaded known90, binary84, normalized distinct images6763, built identical model rows8143 cols49 cuts6763 nonzeros158537, same Highs options threads8; result STATUS HighsModelStatus.kInfeasible time402.9s nodes17697 primal_status0 dual_status0 hasx False. Confirms w1 status; no binary support outside known84 normalized orbits.",
+    "Lift UNSAT for known90: prior phase7 w3 retested all90 max153 nodes; phase7 w5 exhaustive AC3/MRV CSP on171 collected patterns incl all90 all UNSAT (335601 nodes, max45497,23.7s); verified lower21-set 210 pairs0 conflicts. Hence no size22 code => alpha(Q^2)<=21 and >=21 => exact21."
+   ],
+   "outcome": "VALID / EXACT COMPLETE (w1 kInfeasible247.4s independently reproduced kInfeasible402.9s nodes17697). Normalization u0=1,u1=0 valid; only known84 binary orbits; combined with a>=1 exclusions only known90 patterns; all known lifts UNSAT; verified21-set => alpha(Q^2)=21 exactly. No 22-set.",
+   "verdict": "VALID / EXACT alpha(Q^2)=21 (independently reproduced)"
+  },
+  {
+   "id": "P9-L5",
+   "source": "Pod L phase9 w2/w3/w4 theta-tightness/H3 carried",
+   "claim": "No theta-tightness/fractional Haemers improvement; exact U1/U2 H3 route dead for every constant; H3 constant open.",
+   "checks": [
+    "w2 phase9_summary matches phase6 exact U1=4.062881587604917,U2=4.012217591308461; C>=21/U2\u00b2=1.30451879097>theta/4; C rho2(Q)>=21/U2=5.234013>theta; theta(G') SDP unsolved; fractional Haemers [sqrt21,6.125]; no new strict multiplicative functional.",
+    "Phase4 upper22 chain independently valid; lower21-set exact =>21<=alpha(Q\u00b2)<=22. H3 constant open; no F2(Q)<theta proof."
+   ],
+   "outcome": "VALID NEGATIVE / open theta-tightness; exact alpha=21 finite separation alpha(Q^2)=21<theta(Q^2)=27.21453, but no Theta(C7) bound.",
+   "verdict": "VALID CARRIED / OPEN"
+  },
+  {
+   "id": "P9-L6",
+   "source": "Pod L phase9 exact alpha(Q^2)=21 proof chain (lead/w1/w3 + phase8 fixedW; audited)",
+   "claim": "EXACT alpha(Q_H^2)=21 (equivalently alpha(G')=20), computer-assisted; complete finite proof.",
+   "checks": [
+    "Row counts m_x<=2 for size22: phase4 integer row-fibre ILP m0>=3 max19<22 (independently audited audit_phase4_upper22 m0 constraints {2:22,3:19,4:16}); sum m=22 and clique sums<=4.",
+    "a=1,2,3 excluded: fixed-W Stab0 orbit reps1/10/198; all209 binary MILPs kInfeasible; independently re-solved all209 (a1 1/1 9.4s,a2 10/10 19.1s,a3 198/198 50.5s).",
+    "a>=4 excluded: max-twos MILP kOptimal max_a=3; independently reproduced kOptimal91.06s valid witness counts{0:30,1:16,2:3}; w3 and lead kOptimal.",
+    "a=0 binary excluded: normalization u0=1,u1=0 (22 not divisible by7); known84 binary orbits give6763 normalized images; normalized MILP rows8143 cols49 cuts6763; w1 Highs kInfeasible247.4s nodes18038; my independent reproduction kInfeasible402.9s nodes17697.",
+    "Only known90 size22 row-fibre orbits remain; all90 lifts UNSAT (phase7 w3 all90 max153 nodes; phase7 w5 exhaustive AC3/MRV on171 collected patterns incl all90 all UNSAT 335601 nodes max45497 23.7s); verified21-point independent set lower (210 pairs0 conflicts). Therefore alpha(Q^2)=21 exactly; no22-set.",
+    "Scope: finite quotient result only; alpha(G')=20; Theta(Q)=theta(Q) and theta-tightness remain open; no finite-only Theta(C7) bound; corridor unchanged."
+   ],
+   "outcome": "VALID / COMPLETE COMPUTER-ASSISTED EXACT PROOF of finite alpha(Q^2)=21, independently reproduced critical MILPs; NOT a proof of Theta(C7)=theta or corridor movement.",
+   "verdict": "VALID / EXACT alpha(Q^2)=21"
+  },
+  {
+   "id": "P9-S1",
+   "source": "Pod S phase9 collision/entropy target search/theory/w5 audit",
+   "claim": "No proof and no certified counterexample to ||p||\u00b2<=7^{-2n/3} or H>=(2/3)nln7 on P_n at u1; n1 analytic bound; n2/n3/n4 samples pass; hyperplane n3 equality; linear/SOS relaxations insufficient.",
+   "checks": [
+    "Pod S PHASE9_RESULTS 16:05; w2 README; w3 01_n2_global; w4 SOS README; w1 01_reductions_and_status; w5 audit PASS no discrepancies.",
+    "n1 analytic checked: p_x=(1/7)(1+2\u03c1cos(2\u03c03x/7\u2212\u03c6)); among7 angles one within\u03c0/7 of\u03c0 \u21d2\u03c1\u22641/(2cos\u03c0/7)=u1; ||p||\u00b2=(1+2\u03c1\u00b2)/7\u22640.230851<7^{-2/3}=0.273276; entropy1.52764>target1.29727. n2 sampled max collision0.063173<target0.074680,minH2.84653>floor2.59455; w5 250 LP vertices maxcoll0.0613628,minH2.91214; w3 exact global status None (no vertex list). n3 hyperplane p_H support49 collision1/49=0.020408=target,Hln49=3.891820=floor, rank49 vertex,Fourier/W residuals~1e-17; lead n3 sparse H4.452426>floor,collision0.014151<target,face residual6.6e-14; w2 13 ascent starts best collision=1/49(p_H),others.0143-.0156,H4.35-.44>floor; w5 100 coset mixtures maxcoll0.011823<=1/49,minH4.805>=ln49. n4 structured products p1^\u22974 collision.002840<target.005577,H6.1106>floor5.1891;p2\u00d7p2 collision.003675-.003762<target,H5.808-5.840>floor.",
+    "Relaxations: n2 level1 SDP.090852, autocorrelation LP.090852, pair majorization.090795 all >target.074680; PSD equality-constraint multipliers alone impossible since ker(A) dim7^n\u22125^n nonzero gives v^TMv=\u2212||v||\u00b2<0; need copositive/higher SOS/entropy; no proof. Sparse support random trials n2 sizes15-25,n3 sizes21-125 no feasible nonneg except residual0 nullspace size25 n2/n125 n3 generic, not vertices necessarily; random not exhaustive.",
+    "Renyi-2 target stronger than entropy floor; collision violation alone doesn't refute entropy; n3 floor3.89182 vs sufficient(17/16)nln\u03b83.8226; point between would falsify stronger conjecture but pass TRMI(1/16); none found."
+   ],
+   "outcome": "OPEN / NO PROOF NO COUNTEREXAMPLE: all samples/structured pass; exact n2/n3 global target unproved; linear/SOS relaxations insufficient; target collision/entropy floor open.",
+   "verdict": "OPEN / CORRECT NEGATIVE (samples only)"
+  },
+  {
+   "id": "P9-S2",
+   "source": "Pod S phase9 general weak-TRMI/closure",
+   "claim": "General weak TRMI(\u03b2) on window/closure remains open; phase7 uniform-code u1 subcase valid; no new proof/refutation/Theta bound.",
+   "checks": [
+    "w1 collision theory: closed_questions proved_bound False,counterexample_found False; target stronger than entropy; proof must use factorization/entropy. w4 null result no SOS/copositive proof; w3 n2 global None; w2 no counterexample; w5 audit PASS.",
+    "Phase7 uniform-code u1 subcase R>=0.081726557>1/16 remains valid independently audited; no extension to nonuniform u1 faces or s>u1; no closure proof; no finite-only Theta(C7) bound."
+   ],
+   "outcome": "OPEN / CORRECT NEGATIVE STATUS; no corridor movement.",
+   "verdict": "OPEN / CONDITIONAL (subcase only)"
+  }
+ ],
+ "errata_and_scope_notes": [
+  {
+   "file": "Pod L phase9 a>=4 claim",
+   "issue": "w4 phase9_final audits says 'Lead reports w3 proved a>=4 infeasible => max a=3 optimal; not independently rerun here.' I independently re-ran w3 max-twos MILP: kOptimal max_a3 valid witness {0:30,1:16,2:3}; lead also kOptimal91.7s. So a>=4 infeasible is VALID and independently reproduced. w3 P9-2 correctly says only a=0 binary remains open; do not mistake this for full alpha proof.",
+   "severity": "valid strong partial result"
+  },
+  {
+   "file": "Pod L phase9 a=0 binary",
+   "issue": "LATER UPDATE: w1 normalized binary MILP completed HighsModelStatus.kInfeasible247.4s nodes18038; my independent reproduction kInfeasible402.9s nodes17697 identical model. Earlier timeouts superseded. a=0 excluded; exact alpha(Q^2)=21 proved. No22-set. Scope: finite result only, not Theta(C7) proof.",
+   "severity": "exact complete finite proof (independently reproduced)"
+  },
+  {
+   "file": "Pod L fixedW a=3 198 reps vs w4 70 triple orbits",
+   "issue": "198 are Stab0-orbit reps on W containing0 (independent enumeration exactly198; orbit sizes sum1128=C(48,2)); full-Aut triple orbits count70 and198 reps cover them with redundancy; not missing reps. Fixed-W MILPs all209 independently kInfeasible.",
+   "severity": "clarification; valid"
+  },
+  {
+   "file": "Pod S phase9 collision/entropy target",
+   "issue": "No proof/no counterexample; n2 exact global not certified (SDP/LP bounds.0908>.07468); n3 hyperplane equality; n4 products pass; all samples only. R\u00e9nyi-2 target stronger than entropy floor; violation would not automatically refute TRMI(1/16).",
+   "severity": "open samples/relaxations"
+  },
+  {
+   "file": "Pod S w4 SOS",
+   "issue": "PSD multipliers of equality constraints alone impossible on face (ker A nonzero); missing copositive/higher-degree/entropy proof; no SOS certificate found.",
+   "severity": "negative theory result"
+  },
+  {
+   "file": "Pod S w5 audit / w2 outputs",
+   "issue": "w5 PASS no discrepancies; lead n3 sparse candidate in face H4.452426>floor,collision0.014151<target; w2 sparse support/random trials not exhaustive; w3 exact n2 None.",
+   "severity": "valid audit/scope"
+  },
+  {
+   "file": "Theta/closure",
+   "issue": "No finite alpha(Q\u00b2)/Pod S phase9 subcase yields Theta(C7) bound; H3 route dead for every constant via phase6 exact U1/U2; H3 constant open; corridor unchanged.",
+   "severity": "scope"
+  },
+  {
+   "file": "Pod L exact alpha=21 scope",
+   "issue": "alpha(Q^2)=21 and alpha(G')=20 exact finite; Theta(Q)=theta(Q) remains OPEN; alpha(Q^2)=21<theta(Q^2)=27.21453 is finite gap only; no finite-only Theta(C7) bound; corridor unchanged; H3 constant open, theta-tightness/fractional Haemers open.",
+   "severity": "scope finite only"
+  }
+ ],
+ "prior_art_notes": {
+  "no_duplication": "Phase9 extends phase8 histogram: independently reproduces fixed-W a1-3 infeasibility, max-twos a>=4 infeasibility, and w1 normalized binary a=0 kInfeasible; together exact alpha(Q^2)=21. Pod S no proof/counterexample to collision/entropy target.",
+  "open_frontier": "Theta(Q)=theta(Q)/theta-tightness open; fractional Haemers/H3 constant open; Pod S collision/entropy floor and general weak TRMI/closure open; corridor unchanged. Exact alpha(Q^2)=21 no longer open; no22-set."
+ }
+}

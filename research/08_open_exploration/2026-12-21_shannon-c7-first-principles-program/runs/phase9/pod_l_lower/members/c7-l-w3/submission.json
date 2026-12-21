@@ -1,0 +1,48 @@
+{
+  "name": "c7-l-w3",
+  "role": "direct worker, Pod L phase9, exact histogram elimination of a>=4 for size-22 row-fibre patterns",
+  "task": "task-94",
+  "direction": "Prove a=#{x:m_x=2}>=4 infeasible for m in{0,1,2}^49 sum22 clique constraints, or find a>=4 feasible pattern.",
+  "status": "phase9 completed for a>=4: exact HiGHS MILP status OPTIMAL proves max a=3, so a>=4 is infeasible. Combined with phase8 a=1,2,3 fixed-W exclusions, all nonbinary patterns a>=1 are excluded; only binary a=0 remains open. Interval stays 21<=alpha(Q^2)<=22; no 22-set/theorem.",
+  "claims": [
+    {
+      "id": "P9-1",
+      "status": "proved computer-assisted exact (HiGHS status kOptimal)",
+      "statement": "Maximizing a=sum_i w_i over binary u_i=1_{m_i>=1}, w_i=1_{m_i=2}, m_i=u_i+w_i in{0,1,2}, w_i<=u_i, sum m_i=22, sum_{v in C}m_v<=4 for all1379 maximal cliques C of Q, gives HiGHS status kOptimal with max a=3. Therefore no feasible size-22 row-fibre pattern with a>=4 exists (a>=4 infeasible). Optimal witness a=3 (16 ones,3 twos) recorded and verified valid.",
+      "evidence": "scripts/max_twos_milp.py; outputs/max_twos_milp.json; outputs/max_twos_milp_log.txt"
+    },
+    {
+      "id": "P9-2",
+      "status": "combined with Phase-8 synthesis (other workers)",
+      "statement": "Phase-8 synthesis reports fixed-W HiGHS infeasibility for all a=1(1 rep), a=2(10 reps), a=3(198 reps) cases. With P9-1 (a>=4 infeasible), every nonbinary a>=1 pattern is excluded; only binary a=0 supports remain (84 known Aut(Q)-orbits, 22589 raw binary images of the known90 union). Binary a=0 remains open; no proof only84 binary orbits, no22-set, no M22_FOUND.",
+      "evidence": "PHASE8_SYNTHESIS.md; P9-1"
+    },
+    {
+      "id": "P9-3",
+      "status": "not changed",
+      "statement": "Rigorous interval remains21<=alpha(Q^2)<=22 (alpha(G') in[20,21]); no proof alpha(Q^2)<=21 or =21; no Theta/Theta(C7) claim.",
+      "evidence": "README.md"
+    }
+  ],
+  "evidence": {
+    "scripts": [
+      "scripts/max_twos_milp.py"
+    ],
+    "outputs": [
+      "outputs/max_twos_milp.json",
+      "outputs/max_twos_milp_log.txt",
+      "outputs/max_cliques.txt"
+    ],
+    "readme": "README.md",
+    "reproduction": "Run CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/max_twos_milp.py from this dir; exited0 and status kOptimal."
+  },
+  "blockers": [
+    "Binary a=0 case remains open (84 known orbits; raw count22589 from known images; only-84 binary orbits not proved).",
+    "No 22-set found; alpha(Q^2) remains in{21,22}; no proof alpha<=21."
+  ],
+  "next_steps": [
+    "Finish binary a=0 exhaustive enumeration or symmetry-broken MILP/stronger B&B; if only84 binary orbits and lifts UNSAT -> alpha(Q^2)=21.",
+    "Any new pattern: lift-test; SAT => verified22-set.",
+    "Do not cite phase9 as proof of alpha<=21; it only excludes all nonbinary a>=1 row-fibre patterns."
+  ]
+}

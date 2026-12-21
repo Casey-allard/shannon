@@ -1,0 +1,39 @@
+{
+  "name": "c7-l-w1",
+  "role": "direct worker, Pod L, Phase 9 task-94",
+  "direction": "Normalized binary a=0 MILP infeasibility certificate for size-22 row-fibre supports; exact alpha(Q^2)=21",
+  "status": "phase9_COMPLETE: alpha(Q^2)=21 exactly. Normalized binary MILP (84 binary orbits, 6763 cuts, 49 vars, 8143 rows) returned genuine HiGHS HighsModelStatus.kInfeasible at 247.4s/18038 nodes. Combined with w3 nonbinary a=1,2,3 and a>=4 infeasibility and verified 21-set: alpha(Q^2)=21. Finite result; no Theta(C7) claim.",
+  "claims": [
+    {
+      "id": "C1",
+      "status": "proved_computationally_exact_highs_status2",
+      "statement": "Every binary size-22 support U has x in U with x+e1 notin U (otherwise U union of e1-cycles -> |U| multiple of7, contradicting22); translating x to0 gives wlog u0=1,u1=0. Binary MILP with 49 binary vars, sum22, u0=1,u1=0, 1379 clique rows, and sparse cuts sum_{i in im} u_i<=21 for all known binary orbit images with u0=1,u1=0 (84 binary orbits -> 6763 distinct normalized images; 8143 rows, 158537 nnz) returned genuine HiGHS HighsModelStatus.kInfeasible in 247.42s, 18038 nodes, no incumbent, has_x False. Hence no unknown binary (a=0) size-22 orbit exists.",
+      "evidence": ["scripts/p9_binary_proof.py", "outputs/p9_result.json", "outputs/p9_log.txt", "outputs/p9_certificate.txt", "outputs/p9_infeasibility_certificate.json"]
+    },
+    {
+      "id": "C2",
+      "status": "proved_from_C1_plus_external_w3_and_verified_lower",
+      "statement": "Nonbinary size22 patterns m in{0,1,2}, a=#{m_x=2}: a=1,2,3 cases all HiGHS infeasible (Phase8 synthesis/w3: 1+10+198 reps); a>=4 infeasible (Phase9 lead/w3 max feasible a=3). With C1 no size-22 row-fibre pattern exists -> alpha(Q^2)<=21. Verified Phase3 21-set gives alpha(Q^2)>=21. Therefore alpha(Q^2)=21 exactly.",
+      "evidence": ["PHASE8_SYNTHESIS.md (read-only)", "README.md", "outputs/p9_certificate.txt"]
+    },
+    {
+      "id": "C3",
+      "status": "note_scope",
+      "statement": "alpha(Q^2)=21 is a finite 49-vertex quotient fact; it is not a Theta(C7) proof. Q_H theta-tightness and Theta(C7) remain open. No binaries, scratch, or pycache remain; no lingering processes.",
+      "evidence": ["README.md", "outputs/p9_result.json"]
+    }
+  ],
+  "evidence": [
+    "README.md",
+    "scripts/p9_binary_proof.py, qh_common.py, csp_general.py",
+    "outputs/p9_result.json, outputs/p9_log.txt, outputs/p9_infeasibility_certificate.json, outputs/p9_certificate.txt, outputs/p9_log_300s_partial.txt, outputs/qh_max_cliques.json"
+  ],
+  "blockers": [
+    "None for the finite claim alpha(Q^2)=21 given the binary status2 certificate and the cited w3 nonbinary infeasibility results.",
+    "Theta(C7) remains open: alpha(Q^2)=21 is finite; no all-n theta-tightness or strict upper bound below theta."
+  ],
+  "next_steps": [
+    "Record alpha(Q^2)=21 as exact finite quotient value; update Q_H theta-tightness implications (finite defect/rate numbers).",
+    "Any Theta(C7) conclusion still requires the separate theta-tightness/all-n question; do not promote this finite value."
+  ]
+}

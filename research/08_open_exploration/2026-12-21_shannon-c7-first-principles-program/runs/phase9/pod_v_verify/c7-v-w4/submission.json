@@ -1,0 +1,231 @@
+{
+  "auditor": "c7-pod-v/c7-v-w4",
+  "phase": 9,
+  "role": "independent adversarial audit of Pod S phase9 entropy-floor/collision proofs and counterexamples for u1 face P_n (norm/collision/H2/H floors), nonlinear Fourier support, polynomial/uncertainty/SOS/compression methods, root docs",
+  "tree": "tree-6be26c8968d658d3",
+  "shared_task": "task-95",
+  "audit_window_EST": "2026-12-21 16:00-16:07",
+  "write_scope": "runs/phase9/pod_v_verify/c7-v-w4/",
+  "ground_truth": {
+    "corridor_low": 3.2588407547461085,
+    "theta_C7": 3.3176672073940954,
+    "u1": 0.5549581320873712,
+    "n1_maxnorm2_exact": 0.2308510081056869,
+    "n1_target": 0.27327588325319846,
+    "n2_target": 0.07467970836781576,
+    "n3_target": 0.02040816326530612,
+    "n4_target": 0.005577058841902011
+  },
+  "independent_receipts": [
+    {
+      "check": "n=1 collision analytic bound/extremal p1",
+      "result": "PASS: p1 weights nonnegative sum1, FT zero k1/k2 ~2e-16, collision .230851008105687==(1+2u1^2)/7; scan 3600 phi max .23085100810568696; target-extremal .04242487514751156>0 strict; H1.5276377848>floor1.2972734327. Valid proof; n1 solved",
+      "artifact": "outputs/audit_n1_collision.out"
+    },
+    {
+      "check": "u1 face dims/ranks n2,n3",
+      "result": "PASS: n2 freqs24 rank24 kernel25 affine24; n3 freqs124 rank124 kernel219 affine218; matches w5 face audit and PSD obstruction ker dims 7^n-5^n=2,24,218",
+      "artifact": "outputs/audit_face_dims.out"
+    }
+  ],
+  "bottom_line": "PHASE 9: NO complete proof for n>=2 exists in audited Pod S/phase9 material; no counterexample found. NEW EXACT: n=1 collision bound ||p||^2<=(1+2u1^2)/7=.2308510081 <7^{-2/3}=.2732758833 (p1 attains, H1.527638>floor1.297273), independently verified analytic Fourier/positivity proof; exact structural obstruction to naive degree-2 PSD-multiplier/SOS: ker A dim 2,24,218 gives v^T(-I+A^THA)v=-||v||^2<0; copositive/higher-degree/nonlinear needed. General P_n n>=2 collision ||p||^2<=7^{-2n/3}/H>=(2/3)nln7/H2 open: no proof no certified counterexample; n2 sampled max collision .063173<.0746797 minH2.846534>2.594547; n3 random max collision .01415<1/49 minH4.34-4.48>ln49; hyperplane p_H exact equality collision1/49=7^-2,H=ln49 vertex; n4 structured pass target7^{-8/3}=.00557706; coset mixtures/products pass; n2 level1 moment SDP .09085203/autocorr LP .09085197/pair bound .09079528 all >target .0746797 insufficient; Qhull incomplete; sparse random supports finite no feasible; no global certificate. Collision/Renyi2 stronger than needed: n3 H2 target ln49=3.89182 vs TRMI(1/16) sufficient H>=17/16*3ln\u03b8=3.822647; point in (3.822647,3.89182) would refute stronger conjecture but still pass entropy route; none found. n1 proof does not extend n>=2. s>u1 not attempted; H3/closure unchanged: universal C open no upper, rigorous lower C>=1.444393409 Paley13, C>=1.304518791 Q cert; H3 F2(Q)<theta dead. Pod S root PHASE9_RESULTS present 16:05:51; w5 audit PASS discrepancies []; minor root numeric/wording notes (w2 minH2.9022 not in saved outputs; 'infeasible' finite random) non-material, no overclaim. Pod E root corroborates no proof/no counterexample. Corridor unchanged 3.2588407547461085<Theta(C7)<=3.3176672073940954. No unconditional Theta bound; no finite-only Theta claim.",
+  "candidates": [
+    {
+      "id": "S9-01",
+      "pod": "S",
+      "files": [
+        "runs/phase9/pod_s_spectral/w4_sos_polynomial/outputs/01_sos_attempts.json",
+        "runs/phase9/pod_s_spectral/PHASE9_RESULTS.md \u00a76",
+        "runs/phase9/pod_v_verify/c7-v-w4/outputs/audit_n1_collision.out"
+      ],
+      "claim": "n=1 collision bound PROVED analytically (w4, independently verified): P_1={p>=0,sum1,hat p(1)=hat p(2)=0}, only nonzero Fourier modes \u00b13, so p_x=(1/7)(1+2 rho cos(2pi*3x/7 - phi)), rho=|hat p(3)|. Among the 7 equally spaced angles one is within pi/7 of pi, so cos<=-cos(pi/7); positivity 0<=1+2 rho cos(pi/7) => rho<=1/(2cos(pi/7))=u1. Hence ||p||^2=(1+2 rho^2)/7 <= (1+2u1^2)/7=0.2308510081056869 < 7^{-2/3}=0.27327588325319846, strict margin .04242487514751156; attained by p1 vertex rho=u1,phi=0 with support5, weights [0.3014166,0.2417174,0.1075743,0.1075743,0.2417174,0,0], H=1.5276377847952867 > H floor1.297273432703542. Strictly below collision target n1, so no n1 counterexample.",
+      "laws_checked": [
+        "Fourier normalization: only modes 0,\u00b13 survive; real p => p_x=(1/7)(1+2rho cos(2pi3x/7-phi))",
+        "7 equally spaced angles: min distance to pi <= pi/7; positivity at closest angle gives rho<=u1",
+        "||p||^2=(1+2rho^2)/7; target7^{-2/3}; H extrema"
+      ],
+      "exact_checks": "audit_n1_collision.out: reconstructed p1, FT at k1,k2 ~2e-16, sum1, min -3e-17 (finite rounding), collision .2308510081056871 vs formula .2308510081056869 matches to 1e-15; scan 3600 phi with bisection rho gives max collision .23085100810568696; target-extremal .04242487514751156>0; H_extremal1.5276377847952867 >floor1.297273432703542. Analytic proof valid; n1 completely solved (max norm2/min H at p1).",
+      "verdict": "VALID PROVED EXACT n=1 COLLISION BOUND; strict gap to target; n1 no counterexample; does not extend to n>=2",
+      "proof_gaps": "n>=2 collision bound remains open; n1 analytic uses only one free Fourier mode.",
+      "prior_art": "Phase8 n1 samples; phase9 w4 analytic proof."
+    },
+    {
+      "id": "S9-02",
+      "pod": "S",
+      "files": [
+        "runs/phase9/pod_s_spectral/w4_sos_polynomial/outputs/01_sos_attempts.json",
+        "runs/phase9/pod_s_spectral/w4_sos_polynomial/README.md",
+        "runs/phase9/pod_v_verify/c7-v-w4/outputs/audit_face_dims.out"
+      ],
+      "claim": "Exact obstruction to naive degree-2 PSD-multiplier/SOS certificate: on affine face A p=b for equality constraints (Fourier box constraints incl zero freq/sum), ansatz C0-||p||^2=p^T(-I+A^T H A)p+const with M=-I+A^T H A PSD is impossible. ker(A) dimension 7^n-5^n=2,24,218 for n=1,2,3; for nonzero v in ker(A), v^T M v = -||v||^2<0, so M cannot be PSD regardless of H. Equivalent zero-mode form p=1/7^n+z, z in V, z_x>=-7^{-n}, target max ||z||^2<=7^{-2n/3}-7^{-n}; convex quadratic max over polytope (copositive QP). SCS infeasible n=1,2; CLARABEL inaccurate; structural obstruction independent of solver tolerance. Proof must use p>=0 genuinely (copositive multipliers), higher-degree SOS, or entropy/nonlinear structure; equality constraints plus PSD quadratic multiplier alone cannot prove collision bound for n>=1 including n=1 (though n=1 has separate analytic proof).",
+      "laws_checked": [
+        "M=-I+A^T H A; for v in ker A, Mv=-v, so v^TMv=-||v||^2<0 => not PSD",
+        "ker(A_with sum/Fourier box) dim=N-rank=7^n-5^n; affine face dim7^n-5^n-1? zero-mode dim 2,24,218; affine dim 7^n-5^n=2,24,218 for P_n with sum=1? phase dims: affine dim 7^n-5^n =2,24,218; V zero-mode dim same; p=u+z with z in V has dim 7^n-5^n; yes"
+      ],
+      "exact_checks": "Structural proof exact; audit_face_dims.out n2 rank24 nonzero constraints kernel25 incl constant => zero-mode V dim25-1=24; n3 ker219-1=218; n1 nonzero rank4 ker3-1=2. Matches 7^n-5^n. w4 SCS infeasibility consistent. No overclaim: explicitly only rules out naive degree2 PSD multiplier, not collision bound itself.",
+      "verdict": "VALID EXACT STRUCTURAL OBSTRUCTION to naive PSD-multiplier/SOS degree-2 proof; not a proof or counterexample to collision bound",
+      "proof_gaps": "Copositive/higher-degree SOS/entropy proof still missing for n>=2; obstruction only degree-2 PSD multipliers on equality constraints.",
+      "prior_art": "Phase8 linear relaxations; phase9 w4 SOS obstruction."
+    },
+    {
+      "id": "S9-03",
+      "pod": "S",
+      "files": [
+        "runs/phase9/pod_s_spectral/PHASE9_RESULTS.md",
+        "runs/phase9/pod_s_spectral/w2_counterexample_search/README.md",
+        "runs/phase9/pod_s_spectral/w3_n2_global/README.md",
+        "runs/phase9/pod_s_spectral/w5_phase9_audit/README.md"
+      ],
+      "claim": "General u1-face collision/entropy floors remain OPEN: no proof and no certified counterexample for ||p||^2<=7^{-2n/3} (equiv H2>=(2/3)nln7) or H>=(2/3)nln7 for all p in P_n, n>=2. Exact n=3 hyperplane p_H is global u1 minimizer and attains equality ||p_H||^2=1/49=7^{-2}, H=ln49=2ln7, vertex rank49; coset mixtures collision sum lambda_i^2/49<=1/49, H>=ln49; products n4 pass; random LP vertices n2 pass max collision .063173<.0746797, minH2.846534>2.594547; n3 random max collision .01415-.01562<1/49, minH4.34-4.48>ln49; n4 structured products pass (target7^{-8/3}=.00557706). Linear relaxations max theta^{-n}>target; nonlinear vertices exist n2 support21. No finite-only Theta claim; corridor unchanged.",
+      "laws_checked": [
+        "collision bound implies H>=H2>=(2/3)nln7; hyperplane equality n3",
+        "u1 face P_n Fourier zeros B^n\\{0}; vertex criterion; samples only",
+        "linear atom/autocorrelation relaxations give theta^{-n}>7^{-2n/3} (ratio ~.9067^n)"
+      ],
+      "exact_checks": "Read Pod S root/w1-w5 outputs; w5 audit PASS discrepancies []; hyperplane exact equality verified phase6; n1 analytic verified audit_n1; n2 samples from phase8/9 consistent; n3 lead candidate H4.452426, collision .014151, residuals 1e-14 in face; no counterexample. All statements labelled open/sample where appropriate. Root quotes one minor w2 minH2.9022 not present in saved outputs (saved best entropy H2.904345, best-collision H2.920041, p2 minH2.903958); immaterial all >target; w5 audit none.",
+      "verdict": "OPEN / honest negative: no proof no certified counterexample for n>=2; exact equality at n3 hyperplane; n1 solved; no overclaim",
+      "proof_gaps": "General P_n collision/H2/H floors open n>=2; no global max norm2/minH certificate n2; n>=4 full face open; nonlinear/copositive proof missing.",
+      "prior_art": "Phase8 entropy floor; phase9 Pod S attempts."
+    },
+    {
+      "id": "S9-04",
+      "pod": "S",
+      "files": [
+        "runs/phase9/pod_s_spectral/w3_n2_global/outputs/01_n2_global.json",
+        "runs/phase9/pod_s_spectral/w3_n2_global/README.md"
+      ],
+      "claim": "n=2 global certification attempts all insufficient: exact target ||p||^2<=7^{-4/3}=.07467970836781576 / H floor2.594546865407084; sampled 1500 distinct LP vertices minH2.8465342631, max||p||^2=.06317315631, supports21-25 (best-H support21 nonuniform). Level-1 moment SDP SCS optimal .09085203283897389; positive-definite autocorrelation LP HiGHS optimal .09085197228222652; pair-mass majorization M1=.09085197228,M2=.18170394456, top1/top2 bound .0907952843103241; all ~.0908 > target .07468, so none certifies. Qhull halfspace intersection dim24/49 facets started but did not complete; no vertex list; no certified global max norm2/min H n2; sampled best vertex not exact-cyclotomic reconstructed; no counterexample found.",
+      "laws_checked": [
+        "moment SDP Y>=0, diagY<=y, AY A^T=bb^T; objective trY gives upper bound only if SDP feasible bound correct; values >target insufficient",
+        "autocorrelation r=p*p~ >=0 in P2, hat r=|hat p|^2>=0 maximizes r0 at ~.090852 > target",
+        "sampled LP vertices only; not global"
+      ],
+      "exact_checks": "Read w3 output/README; w5 audit independently checked n2 candidates in face and relaxation values match phase8 w4; no proof/counterexample. Qhull incomplete/no overclaim. Numeric solver values labelled; not exact global certificate.",
+      "verdict": "VALID NEGATIVE RELAXATION/SEARCH: n2 global collision/H floor unproved, no counterexample; relaxations too weak (~.0908>.07468); exact global status open",
+      "proof_gaps": "No rigorous n2 global max norm2/minH; higher-order SOS/branch-bound/support enumeration absent; Qhull incomplete.",
+      "prior_art": "Phase8 n2 LPs; phase9 w3 moment SDP/autocorr."
+    },
+    {
+      "id": "S9-05",
+      "pod": "S",
+      "files": [
+        "runs/phase9/pod_s_spectral/w2_counterexample_search/outputs/01_sparse_support_search.json",
+        "runs/phase9/pod_s_spectral/w2_counterexample_search/outputs/02_structured.json",
+        "runs/phase9/pod_s_spectral/w2_counterexample_search/outputs/03_collision_ascent_n3.json",
+        "runs/phase9/pod_s_spectral/w5_phase9_audit/outputs/verify_phase9_audit.json"
+      ],
+      "claim": "Nonlinear counterexample searches finite negative: w2 random sparse supports n2 sizes15..25 (300 trials each) and n3 sizes21..125 (80 each) found no feasible nonnegative face point (feasible_nonneg=0; best residual n2 size25 1.2e-15 but nonneg0; n3 size125 residual5e-15), not exhaustive; structured products collide below target and H above floor (p1^tensor4 collision.002840<.005577,H6.1106>5.1891; p2_cxp2_c .003762<.005577,H5.8401>5.1891); n3 collision ascent 13 starts endpoints collision .01432-.01562,H4.3485-4.4138 all below p_H collision1/49 and above H floor; best p_H equality; lead n3 60 sparse-objective LP vertices minH4.452426,maxcollision.014151, in face residuals1e-14; w5 independent 250 random n2 LP vertices max collision .0613628<.0746797,minH2.912135>2.59455; 100 coset mixtures max collision .011823<=1/49,minH4.80495>=ln49. No violation; samples finite.",
+      "laws_checked": [
+        "sparse support linear solve/least squares; infeasible trials only finite",
+        "vertex rank criteria; collision/H computed from p",
+        "coset mixture collision formula sum lambda^2/49; products"
+      ],
+      "exact_checks": "Read w2 outputs/README and w5 audit; w5 PASS discrepancies []; sparse feasible_nonneg0 at all sizes incl25 (root wording 'generic feasible' refers nullspace residual0 not nonneg; w2 README correctly says no feasible random support). All candidates pass; no counterexample.",
+      "verdict": "VALID FINITE LAB / NEGATIVE SEARCH: no nonlinear counterexample n2-4 sampled; sparse infeasibility only random finite; p_H n3 equality best observed",
+      "proof_gaps": "Random sparse search not exhaustive; supports<49 n3 no proof none; n4 full face not sampled; global floor open.",
+      "prior_art": "Phase8 sampling; phase9 w2 counterexample search."
+    },
+    {
+      "id": "S9-06",
+      "pod": "S",
+      "files": [
+        "runs/phase9/pod_s_spectral/PHASE9_RESULTS.md \u00a73",
+        "runs/phase9/pod_s_spectral/w2_counterexample_search/README.md"
+      ],
+      "claim": "Logical distinction verified: collision/Renyi-2 target ||p||^2<=7^{-2n/3} implies H>=H2>=(2/3)nln7, but is stronger than needed for TRMI(1/16): at n3 floor H=(2/3)*3ln7=3.89182030 while (17/16)*3ln(theta)=(17/16)*3*1.1992618876=3.82264727. Thus a point with H in (3.822647,3.891820) would refute the stronger entropy/collision conjecture yet still satisfy H>=(17/16)L_n and the conditional TRMI(1/16) entropy route; only H<3.822647 would threaten TRMI(1/16) via this route. No such point found; no counterexample either way. Collision violation alone does not refute H floor (since H>=H2; larger collision can still have H above floor).",
+      "laws_checked": [
+        "H>=H2=-ln sum p^2; collision bound is sufficient not necessary for H floor/TRMI",
+        "17/16*3 ln theta=3.822647267 vs 2 ln7=3.891820298"
+      ],
+      "exact_checks": "Arithmetic checked: ln theta1.1992618876*3=3.5977856627; *17/16=3.822647267; Hfloor n3=3.891820298; strict gap .06917303. Valid logic; no proof/counterexample claimed. Important for interpreting any future collision candidate.",
+      "verdict": "VALID LOGICAL DISTINCTION/CONSTANT CHECK; collision conjecture stronger than needed; no counterexample found",
+      "proof_gaps": "General collision/H floors open; TRMI entropy-gap proof open.",
+      "prior_art": "Phase8 target distinction; phase9 root \u00a73."
+    },
+    {
+      "id": "S9-07",
+      "pod": "S",
+      "files": [
+        "runs/phase9/pod_s_spectral/PHASE9_RESULTS.md \u00a71",
+        "runs/phase9/pod_s_spectral/w5_phase9_audit/outputs/verify_phase9_audit.json",
+        "runs/phase9/pod_v_verify/c7-v-w4/outputs/audit_face_dims.out"
+      ],
+      "claim": "Exact inherited u1 face structure and corrected n4 constants: P_n={p>=0,sum1,hat p(f)=0 for f in B^n\\{0}}, B={0,\u00b11,\u00b12}; constraint rank5^n-1, kernel dim7^n-5^n+1, affine dim7^n-5^n; vertices iff support S<=5^n with restricted box characters rank|S| and positive unique solution; entropy concave => min at vertex. n=4 collision target corrected 7^{-8/3}=.00557705884 (not .00491); H floor (2/3)*4ln7=5.1890937308. n=3 hyperplane p_H support49 rank49 vertex equality collision1/49,H=ln49; p_x<=theta^{-n} => H>=nln theta weaker. Verified face dims n2/n3; no counterexample; no finite-only Theta.",
+      "laws_checked": [
+        "Fourier face P_n; rank constraints; vertex support criterion",
+        "n4 7^{-8/3}=.00557705884; Hfloor4=(2/3)4ln7=5.1890937308"
+      ],
+      "exact_checks": "audit_face_dims.out n2 rank24/ker25/affine24; n3 rank124/ker219/affine218; w5 face checks n3 rank49 vertex, hyperplane exact equality; n4 arithmetic .00557705884 vs7^{-8/3}; no overclaim.",
+      "verdict": "VALID EXACT/PRIOR STRUCTURE + corrected n4 targets; general floor open; no finite-only Theta",
+      "proof_gaps": "General P_n floor open; n4 full face unenumerated; s>u1 separate.",
+      "prior_art": "Phase8 face structure; phase9 re-verification/correction."
+    },
+    {
+      "id": "S9-08",
+      "pod": "S",
+      "files": [
+        "runs/phase9/pod_s_spectral/PHASE9_RESULTS.md \u00a73,\u00a74",
+        "runs/phase9/pod_s_spectral/BLOCKER.md"
+      ],
+      "claim": "s>u1 not attempted in phase9 beyond conditional reduction; Pod S root explicitly says 's>u1 not attempted'. Phase8 status carries: u1 face floor does not automatically extend to s>u1 global minimizers; known window candidates pass H>=(17/16)L_n and H2 forms; outside-window n2 crystals s=.7-.95 fail; p_H KKT/SOSC non-global for s>u1; no certified-global counterexample; global minimizer entropy floor/TRMI open. No new proof or counterexample; no closure/H3 change: H3 universal C open no upper C; phase6 rigorous lower C>=1.444393409 Paley13, C>=1.304518791 Q cert; H3 F2(Q)<theta dead; no phase9 H3 claim.",
+      "laws_checked": [
+        "u1 face floor u1-specific; s>u1 separate entropy gap H>=(17/16)L_n; no phase9 proof",
+        "H3 unchanged; phase6 certs stand"
+      ],
+      "exact_checks": "Read root/blocker; s>u1 absent from phase9 worker outputs; phase8 evidence/corrections still valid; no H3 phase9 outputs. No overclaim; explicitly open.",
+      "verdict": "PRIOR/OPEN: s>u1 entropy/TRMI unproved, no certified counterexample; H3/S closure unchanged; no phase9 advance",
+      "proof_gaps": "s>u1 global minimizers; H3 universal C; closure; no unconditional Theta.",
+      "prior_art": "Phase8 s>u1; phase6 H3."
+    },
+    {
+      "id": "S9-09",
+      "pod": "S",
+      "files": [
+        "runs/phase9/pod_s_spectral/PHASE9_RESULTS.md",
+        "runs/phase9/pod_s_spectral/w5_phase9_audit/outputs/verify_phase9_audit.json",
+        "runs/phase9/pod_s_spectral/LEDGER.md"
+      ],
+      "claim": "Pod S phase9 root/docs completeness and overclaim audit: PHASE9_RESULTS.md, BLOCKER, LEDGER, ROSTER, POD_REPORT, README present by 16:05:51 EST (no PHASE9_RESULTS.json; md suffices); w1-w5 workers with READMEs/outputs; w5 audit pass True discrepancies []. Root honestly says no proof/no certified counterexample, collision/entropy floor open, stronger relaxations insufficient, s>u1 not attempted, no finite-only Theta. Minor wording/numeric notes: root \u00a72 quotes w2 300 random minH2.9022 not in saved outputs (saved w2 best entropy H2.904345, best-collision H2.920041, p2 minH2.903958; all >target), minor; 'sparse supports15-24 infeasible' is finite random trials, not exhaustive, and w2 README correctly qualifies; n4 target correction explicit. No overclaim affecting conclusions.",
+      "laws_checked": [
+        "compare root claims with w1-w5 outputs and w5 PASS; check exact vs sampled; check open/closed labels"
+      ],
+      "exact_checks": "Read root/workers/w5; w5 PASS discrepancies []; independent receipts audit_n1_collision.out/audit_face_dims.out confirm n1 proof and face dims; root minor numeric/wording notes non-material. All open claims labelled; no finite-only Theta.",
+      "verdict": "VALID DOC/OVERCLAIM AUDIT: complete honest root/w1-w5, w5 PASS; only immaterial numeric/wording notes; no overclaim",
+      "proof_gaps": "General collision/H floors open n>=2; n2 global unverified; s>u1 unattempted; H3 open; no Theta bound.",
+      "prior_art": "Phase9 Pod S root."
+    },
+    {
+      "id": "S9-10",
+      "pod": "E",
+      "files": [
+        "runs/phase9/pod_e_entropy/PHASE9_RESULTS.md"
+      ],
+      "claim": "Pod E phase9 root corroboration (context): no proof of entropy-gap H>=(17/16)L_n, collision ||p||^2<=m_n^{17/16}, H>=(2/3)nln7 or any positive linear gap; no certified-global counterexample; all known window candidates pass; outside crystals fail; new Paley-Zygmund second-moment sufficient mechanism unproved; no unconditional Theta. Consistent with Pod S no proof/no counterexample.",
+      "laws_checked": [
+        "Pod E mechanisms conditional/unproved; no contradiction with Pod S"
+      ],
+      "exact_checks": "Read Pod E PHASE9_RESULTS headline; consistent statuses. Not independently rerun; corroboration only.",
+      "verdict": "PRIOR/CORROBORATION: no proof/no certified counterexample; conditional mechanisms only; no unconditional Theta",
+      "proof_gaps": "Same as S9-03/S9-08.",
+      "prior_art": "Phase9 Pod E root."
+    },
+    {
+      "id": "ALL9-01",
+      "pod": "ALL",
+      "files": [
+        "runs/phase9/pod_v_verify/c7-v-w4/submission.md",
+        "runs/phase9/pod_v_verify/c7-v-w4/outputs/"
+      ],
+      "claim": "FINAL ANSWER phase9: NO complete proof exists in audited Pod S/phase9 material; no counterexample to u1-face collision/entropy floor found. EXACT new result: n=1 collision bound proved analytically ||p||^2<=(1+2u1^2)/7=.2308510081<7^{-2/3}=.2732758833, attained p1, H1.527638>floor1.297273; no n1 counterexample. Exact structural obstruction: naive degree2 PSD-multiplier/SOS on equality constraints impossible since ker A dim 2,24,218 gives v^T(-I+A^THA)v=-||v||^2<0; proof needs copositivity/nonlinearity/higher degree. General P_n (n>=2) collision ||p||^2<=7^{-2n/3} and H>=(2/3)nln7 remain OPEN, no certified counterexample: n2 sampled max collision .063173<.0746797, minH2.846534>2.594547; n3 random max collision .01415<1/49, minH4.34-4.48>ln49, hyperplane p_H exact equality1/49,H=ln49 vertex; n4 structured pass target7^{-8/3}=.00557706; coset mixtures/products pass; n2 level1 moment SDP .0908520/autocorr LP .09085197/pair .0907953 all >target insufficient; Qhull incomplete; sparse random supports no feasible finite tests. Collision bound stronger than needed: n3 collision target H2=ln49=3.89182 vs TRMI(1/16) sufficient H>=17/16*3ln\u03b8=3.822647; point H in gap would refute stronger conjecture but still pass entropy route; none found. n1 analytic does not extend n>=2. s>u1 not attempted; H3/closure unchanged: universal C open no upper, rigorous lower C>=1.444393409 Paley13, C>=1.304518791 Q cert; H3 F2(Q)<theta dead. Root PHASE9_RESULTS present and honest; w5 audit PASS discrepancies []; minor root numeric/wording notes non-material. Corridor unchanged 3.2588407547461085<Theta(C7)<=3.3176672073940954. No unconditional Theta bound; no finite-only Theta claim.",
+      "laws_checked": [
+        "n1 proof via Fourier/positivity; PSD obstruction exact; general n>=2 open",
+        "n2 relaxations above target; samples only; hyperplane equality n3",
+        "s>u1/H3 unchanged; no unconditional Theta"
+      ],
+      "exact_checks": "Independent outputs audit_n1_collision.out (p1 formula/collision .2308510081, target gap .0424248751, H1.527638>1.297273) and audit_face_dims.out (n2 rank24/kernel25/affine24; n3 rank124/kernel219/affine218); read Pod S root/w1-w5/w5 PASS; phase6/7/8 receipts stand. No proof n>=2; no counterexample; no Theta bound.",
+      "verdict": "OPEN / EXPLICIT NO COMPLETE PROOF for n>=2; VALID n1 analytic bound and PSD obstruction; no counterexample; no unconditional Theta bound",
+      "proof_gaps": "Collision/H2/H floor for general P_n n>=2; n2 global certification; nonlinear/copositive/higher-order proof; s>u1; H3 universal C; closure; no unconditional Theta.",
+      "prior_art": "Phase8 entropy floor; phase9 Pod S n1 proof/obstruction/searches."
+    }
+  ]
+}

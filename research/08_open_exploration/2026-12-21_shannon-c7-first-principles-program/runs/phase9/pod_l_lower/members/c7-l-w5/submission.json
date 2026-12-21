@@ -1,0 +1,57 @@
+{
+  "name": "c7-l-w5",
+  "role": "direct worker Pod L Phase 9",
+  "direction": "Search feasible size-22 row-fibre patterns with a=#{m_x=2}>=4 via penalty SA and MILP; binary a=0 normalized MILP (u0=1,u1=0) with no-good cuts for raw known images; exhaustive lift CSP on any new pattern.",
+  "status": "Phase 9 completed: no feasible a>=4 pattern found (SA 130 chains/244097 steps best penalty 20; MILP 5 trials no feasible solution); binary normalized MILP with 7107 raw-orbit cuts timed out in 3/3 trials with no solution; no new feasible pattern, no lift CSP triggered, no 22-set; alpha(Q^2) remains in {21,22}.",
+  "claims": [
+    {
+      "id": "P9-known-raw",
+      "status": "exact computation",
+      "statement": "Aut(Q)-orbit images of canonical90 size-22 patterns = 23912 encoded patterns (base-3), reproduced."
+    },
+    {
+      "id": "P9-sa-a4",
+      "status": "heuristic SA with exact penalty arithmetic",
+      "statement": "Penalty SA over m in {0,1,2}^49, sum22, constrained a=#{m_x=2}>=4 on every move; penalty sum over 1379 maximal cliques max(0,sum_C m-4); unit transfers i->j with exact delta via A4/A5 clique-incidence bitsets; random starts a=4..10, T 1.3->0.03, 2000 steps/chain, 20 s. Result: 130 chains, 244097 steps, best penalty 20 (never 0), 0 feasible a>=4 patterns."
+    },
+    {
+      "id": "P9-milp-a4",
+      "status": "MILP feasibility search (time-limited)",
+      "statement": "MILP with y_i (twos), z_i (ones), m=2y+z, y+z<=1, sum m=22, sum y>=4, 1379 clique rows sum_C m<=4. 5 random-objective trials within 15 s (3 s limit each): no feasible pattern found (no solution/incumbent)."
+    },
+    {
+      "id": "P9-binary-normalized",
+      "status": "MILP with raw-orbit cuts (time-limited)",
+      "statement": "Binary a=0 MILP: 49 binary vars, 1379 clique rows, sum u=22, normalization u0=1,u1=0, plus 7107 no-good cuts sum_{i in S} u_i<=21 for all raw known orbit images with u0=1,u1=0. 3 random-objective trials within 18 s (6 s limit each) all HiGHS Status 13 Time limit reached with no primal solution; no new binary support found. This normalization is not exhaustive over all binary orbits."
+    },
+    {
+      "id": "P9-lift-status",
+      "status": "no candidate found",
+      "statement": "Any penalty-0 feasible pattern would be checked against the 23912 raw known images and, if new, tested by the phase-7 exhaustive AC-3+MRV H_m->complement(Q) lift CSP; if SAT, 22-set verification (231 pairs) and C7^6 lift would follow. None found, so no CSP/witness triggered; found_sat=false."
+    },
+    {
+      "id": "P9-context",
+      "status": "context from prior phases",
+      "statement": "alpha(Q^2) remains in {21,22}; rates sqrt21=4.582575695 / sqrt22=4.690415760 both < theta(Q)=5.216754753; product families capped at sqrt22; theta(Q^2)=27.214530 far above finite bounds. H3 route closed (exact PSD U1,U2 imply C rho2(Q)>=5.234013>theta(Q)); universal finite H3 open; Theta(Q)=theta(Q)=>Theta(C7)=theta one-way open."
+    }
+  ],
+  "evidence": [
+    "README.md",
+    "scripts/p9_search.py",
+    "outputs/p9_search.json",
+    "outputs/p9_search.log",
+    "outputs/p9_summary.txt"
+  ],
+  "blockers": [
+    "No feasible size-22 pattern with a=#{twos}>=4 found by 244097 SA steps or 5 MILP trials; no proof that none exists.",
+    "Binary normalized MILP (u0=1,u1=0, 7107 cuts) timed out in all 3 trials with no primal solution; normalization covers only patterns admitting a raw image with u0=1,u1=0, so it cannot certify all binary orbits.",
+    "No new feasible pattern found at all in phase 9, so exhaustive lift CSP was not triggered; no 22-set witness.",
+    "Exact alpha(Q^2) remains in {21,22}; all unenumerated Aut(Q)-orbits of feasible size-22 patterns remain the gap; no all-n theta-rate family (product rates capped at sqrt22<theta(Q))."
+  ],
+  "next_steps": [
+    "Run longer/tuned SA or tabu search for a>=4, or exhaustive MILP with no-good cuts for the a>=4 branch to either find a feasible pattern or prove infeasibility (would eliminate all nonbinary size-22 patterns).",
+    "Improve binary normalized MILP (better cutting planes / MILP warm starts / symmetry breaking) or enumerate remaining binary orbits outside the 84 known orbits.",
+    "If any new feasible pattern is found, run exhaustive AC-3+MRV H_m->complement(Q) lift CSP; if SAT verify 231 pairs and lift to 1078 words in C7^6.",
+    "Continue theta-tightness investigation for Q; universal finite H3 and the one-way implication Theta(Q)=theta(Q)=>Theta(C7)=theta remain open."
+  ]
+}
