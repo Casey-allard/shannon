@@ -67,6 +67,17 @@ Dated entries, newest last. Record negative results too.
 
 Status is one of: proved (Lean), proved (written proof, independently reviewed), computer-assisted (exact arithmetic), numerical, refuted, conjecture. See `CONTRIBUTING.md`.
 
+## Operational notes
+
+- All six pods finished earlier than the nominal four-hour horizon, so the
+  hard-sync barrier was invoked at 19:08 EST once every pod had reported
+  (no additional work was fabricated to fill the clock).
+- During a Round-1 roster check the Pod 3 lead and the root briefly spawned
+  overlapping worker sets. The root's 23 backups were stood down immediately;
+  the official Pod 3 roster is the lead plus its 23 descendants, and backup
+  artifacts are quarantined and excluded from the 144-agent headcount and all
+  verdict counts.
+
 ## Closing summary (this two-sync tournament)
 
 The tournament moved no Θ(C₇) bound: the certified corridor is still
