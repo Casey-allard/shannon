@@ -3,7 +3,7 @@
 **Date:** 2026-12-21. **Team:** Pods E,S,V.
 **Verdict:** no solution; corridor unchanged
 `3.2588407547461085 ≤ Θ(C7) ≤ ϑ(C7)=3.3176672073940954`.
-Pod V Phase-26 ledger: 23 entries, **0 solution claims**.
+Pod V Phase-26 ledger: 31 entries, **0 solution claims**.
 
 ## Main refutation
 
@@ -17,9 +17,16 @@ An independently reproduced n=2 witness has
 - surplus `Δ=−.0802406537`.
 
 Random search also found arbitrary n=2 points with negative `R_J` itself
-(e.g. `R_J≈−.00153230`, consistent with `R_J≤H−L` since H−L can be
-negative off the face).  n=1 arbitrary R_J≥0 held in >30k samples but
+(e.g. `R_J≈−.00153230`).  Their saved `H−L` is positive (`.03783` / `.03395`),
+so the negativity is a failure of the `R_J` relaxation, not negative `H−L`;
+`R_J≤R2≤H−L` remains valid.  n=1 arbitrary R_J≥0 held in >30k samples but
 is unproved.
+
+**Further evaluator correction:** Pod V w2's arbitrary-p numbers are also
+invalid from the same missing row-mass factor.  The cited counts/values
+`361/4000`, `minΔ−.1209108`, `n3 45/740`, `83/4000 R_J<0`, `minR_J−.0074103`
+must not be used; the universal refutation and negative-R_J findings stand
+via w1/w3/w4/w5 only.
 
 ## Pod S witness correction
 
