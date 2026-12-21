@@ -1,0 +1,103 @@
+{
+  "member": "c7-e-w2",
+  "phase": 2,
+  "task": "task-60",
+  "role": "Certified-global counterexample search / global certification for TRMI at n=2,3,4 via Parrilo copositive SDP, support-face B&B, KKT enumeration",
+  "status": "partial-negative",
+  "candidate_name": "No new candidate; Parrilo K1 n=2 certification improved to an exact rational lower bound; K1 n=3 constructed but solve incomplete",
+  "corridor": "unchanged 3.2588407547461085 <= Theta(C7) <= vartheta(C7)=3.3176672073940954; no finite-only Theta claim",
+  "no_global_cert_or_counterexample": "No global certificate for the n=2/n=3/n=4 candidate minima and no certified-global TRMI(1/8)-violating minimizer inside [u1,3/5] was obtained.",
+  "k1_n2": {
+    "method": "Sign-flip-averaged Parrilo level-1 copositive SDP: (sum y_i)(y^T M y)=sum_i y_i(y^T H_i y)+nonnegative cubic, translation-invariant H_i[j,k]=H_0[j-i,k-i], H_0 symmetric PSD invariant under signed-permutation point group.",
+    "orbit_counts": {"Kh_H_orbit_variables": 181, "Kd_nonzero": 9, "Ktr_triple_orbits": 297, "raw_constraints": 307, "unique_constraints": 73},
+    "values": [
+      {"s": "0.56", "m_K1": 0.091080363, "Stage30_receipt": 0.091080357, "candidate_m2": 0.091162998, "gap": 8.26e-05, "rel_gap": 0.000906},
+      {"s": "0.58", "m_K1": 0.091954596, "Stage30_receipt": 0.091954625, "candidate_m2": 0.092265388, "gap": 0.000311, "rel_gap": 0.003368},
+      {"s": "0.60", "m_K1": 0.092765173, "Stage30_receipt": 0.092765171, "candidate_m2": 0.093257070, "gap": 0.0004919, "rel_gap": 0.005275}
+    ],
+    "exact_rational_certificate": {
+      "m_K1_rational_certificate": "exact rational string in outputs/04_k1_n2_rational_cert.json",
+      "m_K1_rational_certificate_float": 0.092765173,
+      "candidate_m2_exact": "143104/1534511",
+      "candidate_m2_float": 0.09325707016762995,
+      "gap": 0.0004918971676299486,
+      "relative_gap_fraction": 0.005274636729909716,
+      "PSD_verified_by": "exact rational LDL^T, alpha diagonal shift 1/10^9 added after rationalizing with denominator 10^9",
+      "reconstruction": "h_orbit_rationals stored in outputs/04_k1_n2_rational_cert.json; orb=orbit_maps(2)['orb_pair'] in scripts/k1_lib.py; H0[i,j]=Fraction(h_orbit_rationals[orb[i,j]]); constraints rebuilt by build_k1_constraints(2,3/5,orbit_maps(2))."
+    },
+    "conclusion": "K1 does not certify the n=2 candidate global; remaining gap 0.000491897 (0.5275%). Prior K2 dual bound 0.093122280 (Phase-4 record) leaves 1.348e-4."
+  },
+  "k1_n3": {
+    "status": "incomplete_stopped_no_valid_bound",
+    "N": 343,
+    "point_group_order": 48,
+    "Kh_H_orbit_variables": 1536,
+    "Kd_nonzero": 19,
+    "Ktr_triple_orbits": 2867,
+    "raw_constraints": 2887,
+    "deduplicated_exact_constraints": 564,
+    "solver_attempts": [
+      {"script": "scripts/02_k1_n3.py", "solver": "SCS", "eps": 1e-6, "max_iters": 30000, "constraints": 2887, "result": "killed on lead wrap request; no value saved"},
+      {"script": "scripts/02b_k1_n3_solve.py", "solver": "SCS", "eps": 1e-5, "max_iters": 20000, "constraints": 564, "result": "killed on lead wrap request before completion; no value saved"}
+    ],
+    "artifact": "outputs/02_k1_n3_status.json",
+    "candidate_m3": 0.028437990688425785,
+    "candidate_m3_exact": "2218112/77998197",
+    "prior_dnn_n3_lower": 0.0273842934215,
+    "prior_lasserre2_record": 0.02751686,
+    "conclusion": "No K1 n=3 lower bound claimed. Orbit/constraint construction succeeds deterministically in ~1 s; SDP solve not completed. Next step: block-diagonalize H_0 under the 48-element point group or run deduped SDP with longer budget."
+  },
+  "local_kkt_scan": {
+    "method": "fresh FISTA + active-set polish; strict local KKT filtered by tangent curvature lam_min(W_SS|_T)>0; TRMI ratio n*Delta/I_q evaluated",
+    "cases": [
+      {"n": 2, "s": "14/25", "strict_KKT": 23, "TRMI_violations": 0, "min_ratio": 0.19764613},
+      {"n": 2, "s": "29/50", "strict_KKT": 23, "TRMI_violations": 0, "min_ratio": 0.17910182},
+      {"n": 2, "s": "3/5", "strict_KKT": 23, "TRMI_violations": 0, "min_ratio": 0.16360081},
+      {"n": 3, "s": "14/25", "strict_KKT": 6, "TRMI_violations": 0, "min_ratio": 0.24119799},
+      {"n": 3, "s": "29/50", "strict_KKT": 11, "TRMI_violations": 0, "min_ratio": 0.19219047},
+      {"n": 3, "s": "3/5", "strict_KKT": 11, "TRMI_violations": 0, "min_ratio": 0.15492008}
+    ],
+    "artifact": "outputs/03_local_kkt_scan.json",
+    "note": "local-KKT lab data only; not global counterexamples. Phase-1 exact S62 ratio 0.1272978422 (lowest known local) and S65 0.1371898634; both >1/8 and <1/7."
+  },
+  "kkt_milp_status": {
+    "rerun_here": false,
+    "prior_record_n2_s060": {
+      "without_cuts": {"incumbent": 0.09373481, "dual_bound": 0.06449, "gap": 0.31, "time_s": 120},
+      "with_cuts": {"incumbent": 0.09408245, "dual_bound": 0.07774234, "gap": 0.174, "time_s": 419},
+      "status": "not closed"
+    },
+    "prior_record": "Stage-30 globally certified n=2 at s=0.70-0.95 via K1 + exhaustive 4-case symmetry-broken KKT-MILP (outside TRMI window); no KKT-MILP run in this phase-2 slot",
+    "conclusion": "KKT-MILP is a weak-bound negative route at n=2,s=0.60."
+  },
+  "bb_design": "Rigorous support-face B&B: node = face F_A (states in A allowed); compute certified face lower bound LB(A) via DNN/K1 SDP on principal submatrix W_AA; prune if LB(A)>=m_inc; branch on state i in A (exclude i vs include in support; solve face KKT affine system; use Aut(C7^n) orbit reduction for largest-weight state and tie orbit partition); terminate when all leaves pruned (incumbent global) or a face KKT minimizer with m<m_inc is found (update; if global and 8n Delta<I_q, certified TRMI counterexample). Not run to completion: arbitrary faces lose symmetry reduction and n=3 K1 itself did not finish.",
+  "sharp_boundary_lab": {
+    "S62_ratio": 0.127297842165,
+    "S65_ratio": 0.137189863423,
+    "pstar_ratio": 0.145288329534,
+    "stated_beta": 0.125,
+    "beta_pstar_margin": 0.020288329534,
+    "beta_S62_margin": 0.002297842165,
+    "TRMI_1_7_fails_at_S62_S65": true,
+    "certified_global_crystals_s070_095_fail_TRMI": true,
+    "note": "TRMI(1/8) holds at all known local KKT inside window; window endpoints essential. No stronger beta proved."
+  },
+  "all_n_proof_attempt": "No new all-n derivation completed. Universal inequalities too weak: at p*, Lambda/n=0.0432 vs required (1/8)I_q/n=0.1401; at S62 Lambda/n=0.0561 vs I_q/(8n)=0.1372. Spectral/log-Sobolev/HGR route not completed.",
+  "artifacts": [
+    "README.md", "submission.json",
+    "scripts/k1_lib.py", "scripts/k1_n3_lib.py",
+    "scripts/01_k1_n2.py", "scripts/02_k1_n3.py", "scripts/02b_k1_n3_solve.py",
+    "scripts/03_local_kkt_scan.py", "scripts/04_k1_n2_rational_cert.py",
+    "outputs/01_k1_n2.json", "outputs/02_k1_n3_status.json",
+    "outputs/03_local_kkt_scan.json", "outputs/04_k1_n2_rational_cert.json"
+  ],
+  "claims": [
+    {"text": "Parrilo K1 n=2 at s=3/5 has value ~0.092765173, matching Stage-30 receipt 0.092765171; gaps to candidate: 8.26e-5 (.56), 3.11e-4 (.58), 4.919e-4 (.60).", "status": "numeric", "evidence": "scripts/01_k1_n2.py, outputs/01_k1_n2.json; CLARABEL optimal_inaccurate but matched by SCS in debug and Stage-30 receipt."},
+    {"text": "Exact rational PSD H0 certificate proves m_K1(0.60) >= 0.092765173, rigorously certifying the K1 lower bound; gap to candidate m2=143104/1534511 is 0.000491897 (0.5275%).", "status": "exact", "evidence": "scripts/04_k1_n2_rational_cert.py; outputs/04_k1_n2_rational_cert.json; exact rational LDL^T passed; h_orbit_rationals saved for replay."},
+    {"text": "K1 n=3 orbit/constraint data: Kh=1536, Kd_nonzero=19, Ktr=2867, 2887 raw / 564 unique inequalities; SCS solve did not complete; no K1 n=3 bound claimed.", "status": "numeric", "evidence": "scripts/02_k1_n3.py, 02b_k1_n3_solve.py, k1_n3_lib.py; outputs/02_k1_n3_status.json."},
+    {"text": "No TRMI(1/8) violation among strict local KKT+SOSC points found inside the window at n=2/n=3; min ratios 0.16360081 (n2,s=.6) and 0.15492008 (n3,s=.6) in our scan.", "status": "numeric", "evidence": "scripts/03_local_kkt_scan.py, outputs/03_local_kkt_scan.json. Local only, not global."},
+    {"text": "Phase-1 exact S62/S65 ratios 0.1272978422/0.1371898634 are >1/8 and <1/7; EOH fails there but TRMI holds.", "status": "exact", "evidence": "Phase-1 member outputs; recorded in README."},
+    {"text": "No global certificate for n=2/n=3/n=4 candidates and no certified-global TRMI-violating minimizer inside [u1,3/5]; KKT-MILP prior n=2 s=.60 dual bound .07774234 vs incumbent .09408245 (17.4% gap); Stage-30 global certs only s=.70-.95.", "status": "numeric", "evidence": "outputs/01-04; prior record cited in README section 0.5."},
+    {"text": "Support-face B&B rigorous design (certified DNN/K1 face lower bounds, pruning LB(A)>=m_inc, support branching, symmetry orbit reduction) stated; not executed to completion.", "status": "proof-sketch", "evidence": "README section 2."}
+  ]
+}

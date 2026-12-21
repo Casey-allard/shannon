@@ -1,0 +1,77 @@
+{
+  "name": "c7-l-w1",
+  "role": "direct worker, Pod L, Phase 2 task-58 (solve-p2-l)",
+  "direction": "Exact combinatorial search on the eight 49-vertex quotient graphs Q_H: reconstruction/isomorphism, alpha(Q_H^n) for n=1,2,3, algebraic/coset families",
+  "status": "phase2_complete_no_theta_tightness_proved; alpha(Q_H)=4 exact, alpha(Q_H^2) in [20,27] open, alpha(Q_H^3) in [80,141]; corrected MILP/LP status recorded",
+  "claims": [
+    {
+      "id": "C1",
+      "status": "computer_checked_exact + group computation",
+      "statement": "For all eight H=<(1,b,c)> with bc=+-1 mod7: S_H={reduce_line(x): x in {-1,0,1}^3\\{0}} has size 26 (0 absent), Q_H=Cay(Z7^2,S_H) is 26-regular, connected, diameter 2. All eight Q_H are GL(2,7)-equivalent (indeed every pair (i,j) has exactly 6 matrices M with M S_i=S_j; each stabilizer has order 6), so there is one isomorphism class, representative H=(1,2,3).",
+      "evidence": ["scripts/qh_common.py", "scripts/qh_isomorphism.py", "outputs/qh_isomorphism.txt", "outputs/qh_isomorphism.json", "scripts/qh_basic.py", "outputs/qh_basic.txt", "outputs/qh_basic.json"]
+    },
+    {
+      "id": "C2",
+      "status": "computer_checked_exact_MILP + numerical_SDP",
+      "statement": "alpha(Q_H)=4 exact for every H (HiGHS MILP optimal; verified independent 4-set); spectrum [-6.4058132074145,26] and theta(Q_H)=theta(C7)^3/7=5.216754752740535 (Phase-1 w5 SDP 5.21675475278 reproduced/used).",
+      "evidence": ["outputs/qh_isomorphism.txt", "phase1 w5 tight_candidates.json (read-only)", "README.md#1"]
+    },
+    {
+      "id": "C3",
+      "status": "computer_checked_exact",
+      "statement": "alpha(Q_H^2)>=20: an explicit 20-point independent set in Q_H^2 for H=(1,2,3) was found by iterated local search and independently re-verified pairwise (outputs/q2_ils.json; outputs/verify_q2_20.txt). It is non-product (projection sizes 17 and 10). Its lift is a 980-word code in C7^6, independently verified conflict-free, rate 980^(1/6)=3.151647804529 (improves the Phase-1 784-word lift 3.036589).",
+      "evidence": ["scripts/q2_local_search.py", "outputs/q2_ils.json", "scripts/verify_q2_20.py", "outputs/verify_q2_20.txt", "outputs/verify_q2_20.json"]
+    },
+    {
+      "id": "C4",
+      "status": "computer_checked_upper_lower_bounds; exact open",
+      "statement": "20 <= alpha(Q_H^2) <= floor(theta(Q_H)^2)=floor(27.214530150240957)=27. Exact alpha(Q_H^2) remains open. Corrected Delsarte LP n=1 is optimal with bound 5.216754752740532 (=theta(Q_H), matches theta exactly); n=2 LP was not completed (killed after ~5 min wall under load) and no n=2 value is claimed. Corrected symmetry-reduced MILP (fix vertex 0; 1672 variables; 444588 induced edges; 889176 nonzeros with both edge entries) did not complete at wall timeout; no valid optimum or dual bound is obtained/cited. Earlier invalid MILP/LP drafts were discarded and their outputs overwritten.",
+      "evidence": ["scripts/q2_delsarte_lp.py", "outputs/q2_delsarte_lp.txt", "outputs/q2_delsarte_lp_n1.json", "outputs/q2_delsarte_lp.json", "scripts/q2_milp.py", "outputs/q2_milp.txt", "outputs/q2_milp.json"]
+    },
+    {
+      "id": "C5",
+      "status": "computer_checked_exact + theta_upper",
+      "statement": "80 <= alpha(Q_H^3) <= floor(theta(Q_H)^3)=floor(141.9715295048701)=141. Lower bound 80 = verified product of the 20-set in Q_H^2 and an exact independent 4-set in Q_H; the 80-point set is independently verified conflict-free in Q_H^3 (outputs/verify_q2_20.txt). Rate 80^(1/3)=4.308869380064. Trivial 4^3=64 is smaller.",
+      "evidence": ["scripts/verify_q2_20.py", "outputs/verify_q2_20.txt", "outputs/verify_q2_20.json"]
+    },
+    {
+      "id": "C6",
+      "status": "proved_from_verified_finite_products",
+      "statement": "All-n product family: W_2^k is independent of size 20^k in Q_H^{2k}; for odd n=2k+1, W_2^k x W_1 (any independent 4-set) has size 4*20^k. Hence Theta(Q_H)>=sqrt(20)=4.47213595499958. This is an all-n family of constant rate sqrt(20), strictly below theta(Q_H)=5.216754752740535 (gap 0.744618797741). No better all-n algebraic/coset family found. Consequence for C7: coset block-system rate R_3(A)=(7*Theta(Q_H))^(1/3) in [3.151647804529, theta(C7)]; equality iff Theta(Q_H)=theta(Q_H). The 980-word lift is below the global certified lower record 3.2588407547.",
+      "evidence": ["outputs/verify_q2_20.txt", "README.md#3"]
+    },
+    {
+      "id": "C7",
+      "status": "computer_checked_exact_enumeration",
+      "statement": "Linear-subspace search: no nonzero line in F7^2 avoids S_H (alpha(Q_H)=4<7); in F7^4 exactly 112/400 lines avoid S_H^2 (linear 7-codes in Q_H^2, rate sqrt(7)=2.645751); in F7^6 exactly 10808/19608 lines avoid S_H^3 (linear 7-codes, rate 7^(1/3)=1.912931). These are far below sqrt(20); no growing-dimension linear family approaching theta(Q_H) was found (would need dimension fraction d/n -> log_7(theta(Q_H))=0.8489).",
+      "evidence": ["scripts/verify_q2_20.py", "outputs/verify_q2_20.txt"]
+    },
+    {
+      "id": "C8",
+      "status": "process_correction",
+      "statement": "Audit issues fixed: q2_milp.py edge constraints now include both x_i and x_j (was single-column) and sparse shape/data lengths match; q2_delsarte_lp.py Fourier constraint sign fixed (A=-2cos, A b<=1) and allowed/forbidden product differences flattened correctly. Old invalid outputs were discarded/overwritten; only corrected results or honest non-completion status are reported.",
+      "evidence": ["scripts/q2_milp.py", "scripts/q2_delsarte_lp.py", "outputs/q2_milp.txt", "outputs/q2_delsarte_lp.txt"]
+    }
+  ],
+  "evidence": [
+    "README.md (116 lines; definitions, tables, corrected status)",
+    "scripts/qh_common.py, qh_isomorphism.py, qh_basic.py -> outputs/qh_isomorphism.*, outputs/qh_basic.*",
+    "scripts/explore_Q2.py, q2_local_search.py, q2_kick_search.py -> outputs/explore_Q2.txt, q2_local_search.txt, q2_ils.json, q2_kick_search.txt",
+    "scripts/verify_q2_20.py -> outputs/verify_q2_20.txt/.json (20-set, 980-word lift, 80-set in Q^3, linear lines)",
+    "scripts/q2_milp.py -> outputs/q2_milp.txt/.json (corrected, did not complete; no upper bound cited)",
+    "scripts/q2_delsarte_lp.py -> outputs/q2_delsarte_lp.txt, outputs/q2_delsarte_lp_n1.json, outputs/q2_delsarte_lp.json (n=1 optimal = theta(Q_H); n=2 not completed)"
+  ],
+  "blockers": [
+    "Exact alpha(Q_H^2) remains open: [20,27]. Corrected symmetry-reduced MILP did not finish at wall timeout (no valid optimum/dual bound); corrected Delsarte LP n=2 not completed (~5 min wall, killed); theta gives only floor(theta(Q_H)^2)=27.",
+    "Exact alpha(Q_H^3) unknown: [80,141]. Only product lower bound 80 and theta upper bound 141; no direct Q^3 search.",
+    "Theta(Q_H) remains open: only sqrt(20)=4.472135955 <= Theta(Q_H) <= theta(Q_H)=5.216754752741. All-n product family rate sqrt(20) falls short by 0.744619; no theta-approaching algebraic/coset/linear family found.",
+    "Linear-subspace families are tiny: only 7-codes at n=2,3 (rates 2.645751, 1.912931); a growing-dimension linear family would need d/n -> 0.8489 and none exists at n=2,3.",
+    "Lift rate 980^(1/6)=3.151648 is below the global certified lower record 3.2588407547, so this finite quotient witness does not move the C7 corridor."
+  ],
+  "next_steps": [
+    "Run corrected symmetry-reduced MILP with a branch-and-bound/solver allocation long enough to prove alpha(Q_H^2) (target settle 20 vs 21..27), and run corrected Delsarte LP n=2 with symmetry reduction/orbit constraints under no competing load.",
+    "Search for an independent set in Q_H^3 of size >80 (e.g. randomized greedy/ILS with forbidden-set representation on 117649 vertices) or improved algebraic construction; target rate >sqrt(20).",
+    "Try to prove Theta(Q_H)<theta(Q_H) via a multiplicative upper-bound functional specialized to this 49-vertex normal Cayley graph (weighted fractional clique cover / Haemers / umbrella defect), which would refute the quotient theta-tightness target.",
+    "Search for a growing-dimension nonlinear algebraic family in Q_H^n (not linear subspaces) whose rate approaches 5.216754752741; otherwise record the finite alpha_n gap as an obstruction."
+  ]
+}

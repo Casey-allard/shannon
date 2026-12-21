@@ -1,0 +1,111 @@
+{
+  "agent": "c7-a-w4",
+  "role": "Pod A direct worker, Phase 2: G_p(C7) search and lower bounds",
+  "phase": "phase2",
+  "objects": [
+    {
+      "name": "G_p: fractional (block d-representation) Schatten-p fitting functional",
+      "definition": "For graph G on n vertices and p>0: G_p(G) = inf over d>=1 and d-representations M in C^{nd x nd} (blocks indexed by V x [d], M_vv=I_d, M_uv=0_d for every ordered non-edge u!=v) of ||M||_p^p / d, ||M||_p^p = sum_i sigma_i(M)^p (0^p:=0).",
+      "laws": {
+        "normalization": "alpha(G) <= G_p(G) (M_II=I_{|I|d} on an independent set; submatrix log-majorization).",
+        "monotonicity": "Induced-subgraph monotone (and complement-homomorphism monotone where applicable).",
+        "submultiplicativity": "G_p(G boxtimes H) <= G_p(G) G_p(H) (M tensor N is a d1*d2-representation; Schatten norms multiply)."
+      },
+      "calibration": {
+        "C7_upper": "Exact d=2 clique witness N_7 gives G_p(C7) <= 3.5*2^p for all p>0 (3.512151 at p=.005, 3.751207 at .1, 4.020444 at .2, 4.949747 at .5, 6.531231 at .9).",
+        "C7_lower": "G_p(C7) >= 3.2588407547461085 (power bounds + certified Theta lower bound). Window [3.2588407547461085, 3.5*2^p].",
+        "C5": "G_p(C5) >= sqrt(5); explicit witness gives G_p(C5) <= 2.5*2^p; p>=1 gives n.",
+        "limits": "G_p(G)=n for p>=1; G_p -> H_f as p->0+ (H_f(C7)=7/2).",
+        "open": "G_p>=n^p is open/unrefuted (Phase-1 counterexample withdrawn); trace bound is only (1/d)sum sigma_i^p >= n^p d^{p-1}."
+      }
+    },
+    {
+      "name": "N_7: exact d=2 clique-partition witness (best known representation)",
+      "definition": "Vertices (i,a) in Z_7 x {0,1}; P_i={(i,0),(i+1,1)}; N_7=sum_i 1_{P_i}1_{P_i}^T. Integer-verified N_7^2=2N_7, trace=14, diagonal blocks I_2, zero nonedge blocks, rank 7, singular values 2 (multiplicity 7).",
+      "laws": {
+        "normalization": "Value ||N_7||_p^p/2 = 3.5*2^p is an upper bound on G_p(C7).",
+        "monotonicity": "Single witness; tensor powers give no better normalized bound.",
+        "submultiplicativity": "Consistent with G_p multiplicativity."
+      },
+      "calibration": {
+        "status": "Best representation found across all Phase 1 and Phase 2 searches; no improvement."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "P2-W4-C1",
+      "statement": "Full multi-start d=2 optimization (19 seeds per p: identity, witness, witness perturbations, random block-diagonal similarities D N_7 D^{-1}, random Gaussian/sparse starts; eps-homotopy 1e-2->1e-4->1e-6 then exact L-BFGS-B) at p=.005,.02,.05,.1,.2,.35,.5,.7,.9 never improves the clique witness 3.5*2^p. improved=false at every p.",
+      "status": "numerical",
+      "evidence": "scripts/gp_round2_d2.py -> outputs/gp_round2_d2.json."
+    },
+    {
+      "id": "P2-W4-C2",
+      "statement": "General non-block-circulant d=3,4,5,6 searches seeded with identity, direct sum N_2 (+) I_{d-2}, padded witness N_2 tensor I_{d/2} (even d), perturbations and random starts find no value below the d=2 clique witness. d=3 best=base 4.699/4.834/5.206/5.633 (p=.02/.1/.3/.5); d=4 and d=6 reproduce witness exactly with no improvement; d=5 best 6.099 at p=.5 (base 6.180), still above clique 4.950.",
+      "status": "numerical",
+      "evidence": "scripts/gp_round2_dims.py -> outputs/gp_round2_dims.json."
+    },
+    {
+      "id": "P2-W4-C3",
+      "statement": "Hermitian d=2 representations (M=M^*, diagonal blocks I_2, edge blocks arbitrary, includes the real-symmetric clique witness) with witness/perturbation/random seeds do not improve the witness at p=.02,.1,.3,.5 (best equals witness 3.548858, 3.751207, 4.309005, 4.949747).",
+      "status": "numerical",
+      "evidence": "scripts/gp_round2_hermitian.py -> outputs/gp_round2_hermitian.json."
+    },
+    {
+      "id": "P2-W4-C4",
+      "statement": "Alternating projection for rank-deficient targets (d=2 ranks 7..14, d=3 ranks 11..21) finds exact rank>=11 (d=2) and rank>=18 (d=3) representatives, but all have huge norm and Schatten profiles far above the clique witness (e.g. d=2 rank 11: 5.755 at p=.02, 6.911 at .1, 17.832 at .5). No low-profile rank-deficient solution was found.",
+      "status": "numerical",
+      "evidence": "scripts/gp_rank_targets.py -> outputs/gp_rank_targets.json."
+    },
+    {
+      "id": "P2-W4-C5",
+      "statement": "Phase-only twists of the clique witness yield, per matched pair, a 2x2 block [[1,z],[w,1]] with |z|=|w|=1 and sigma_1^2+sigma_2^2=4. For 0<p<2 the concave power function makes sigma_1^p+sigma_2^p smallest at the extreme (4,0), i.e. the untwisted clique witness; generic phases (including (2,2)) increase the value. No improvement within this gauge-twist family.",
+      "status": "proved",
+      "evidence": "Analytic argument in README section 1.5; consistent with full complex d=2 searches."
+    },
+    {
+      "id": "P2-W4-C6",
+      "statement": "Candidate block-identity Schatten lemma: for any M in C^{nd x nd} with all d x d diagonal blocks equal to I_d, and 0<p<=1, conjectured sum_i sigma_i(M)^p >= d*n^p. Numerically verified (no violation) for (n,d)=(2,2),(3,2),(2,3),(3,3),(4,2) and p=0.1,0.5,0.9 with 15 multi-start analytic-gradient optimizations per case; J_n tensor I_d attains equality. If proved, it implies G_p(G)>=n^p for all G, hence G_p(C7)>=7^p (exceeding theta for p>=log_7(theta)~0.6163). Open.",
+      "status": "conjecture",
+      "evidence": "scripts/test_block_np.py -> outputs/test_block_np.txt (e.g. n=2,d=2,p=.5 best 2.838808 vs d*n^p=2.828427; n=4,d=2,p=.5 best 6.707329 vs 4.0)."
+    },
+    {
+      "id": "P2-W4-C7",
+      "statement": "Necessary spectral constraints for d=2 representations (sum sigma_i=14, sum sigma_i^2>=14, top-six product>=1 from M_II=I_6, rank>=7) are insufficient to prove G_p(C7)>=theta: global minimization of (1/2)sum sigma_i^p over them gives 3.0009, 3.0188, 3.0792, 3.2693, 3.6195 at p=.02,.1,.2,.35,.5 (below theta for p<=.35). For general d the one-large feasible pattern A+(3d-1)A^{-1/(3d-1)}=7d gives relaxed values tending to 3 as d->infinity for every fixed p (e.g. p=.5: 3.6195,3.5091,3.3838,3.2144,3.1204 for d=2,4,10,50,200). Trace/Fan/Frobenius/rank/top-product arguments alone cannot yield a uniform theta-level lower bound.",
+      "status": "computer_assisted",
+      "evidence": "scripts/relaxation_global.py -> outputs/relaxation_global.json; scripts/lower_bound_relaxation.py -> outputs/lower_bound_relaxation.json (local SLSQP, superseded)."
+    },
+    {
+      "id": "P2-W4-C8",
+      "statement": "No d-representation with G_p(C7)<theta(C7)=3.3176672073940954 was found in Phase 2; no proof of G_p(G)>=H_f(G) or G_p(C7)>=theta(C7) was obtained. Rigorous window remains [3.2588407547461085, 3.5*2^p].",
+      "status": "computer_assisted",
+      "evidence": "All Phase 2 outputs in outputs/; exact bounds from Phase 0/1 certificate; relaxations show spectral constraints alone are insufficient."
+    }
+  ],
+  "blockers": [
+    "Block-identity Schatten lemma open: prove sum_i sigma_i(M)^p >= d*n^p for matrices with d x d diagonal blocks I_d and 0<p<=1. Would give G_p(C7)>=7^p, closing p>=log_7(theta)~0.6163.",
+    "Target theorem open: prove G_p(G)>=H_f(G) for all G,p in (0,1) (gives G_p(C7)>=3.5>theta), or directly G_p(C7)>=theta.",
+    "Disproof route open: explicit d-representation (non-PSD allowed, any d) with sum sigma_i(M)^p/d < theta(C7), certified in rational/interval arithmetic.",
+    "Simple necessary spectral constraints (trace, Frobenius, rank, top-k products) are insufficient uniformly in d (relaxed infimum tends to 3); a proof needs additional block-tridiagonal/noncommutative structure. No such proof found."
+  ],
+  "artifacts": [
+    "runs/phase2/pod_a_algebraic/agents/c7-a-w4/README.md",
+    "runs/phase2/pod_a_algebraic/agents/c7-a-w4/submission.json",
+    "runs/phase2/pod_a_algebraic/agents/c7-a-w4/scripts/gp_round2_d2.py",
+    "runs/phase2/pod_a_algebraic/agents/c7-a-w4/scripts/gp_round2_dims.py",
+    "runs/phase2/pod_a_algebraic/agents/c7-a-w4/scripts/gp_round2_hermitian.py",
+    "runs/phase2/pod_a_algebraic/agents/c7-a-w4/scripts/gp_rank_targets.py",
+    "runs/phase2/pod_a_algebraic/agents/c7-a-w4/scripts/test_block_np.py",
+    "runs/phase2/pod_a_algebraic/agents/c7-a-w4/scripts/lower_bound_relaxation.py",
+    "runs/phase2/pod_a_algebraic/agents/c7-a-w4/scripts/relaxation_global.py",
+    "runs/phase2/pod_a_algebraic/agents/c7-a-w4/scripts/validate_deliverables.py",
+    "runs/phase2/pod_a_algebraic/agents/c7-a-w4/outputs/gp_round2_d2.json",
+    "runs/phase2/pod_a_algebraic/agents/c7-a-w4/outputs/gp_round2_dims.json",
+    "runs/phase2/pod_a_algebraic/agents/c7-a-w4/outputs/gp_round2_hermitian.json",
+    "runs/phase2/pod_a_algebraic/agents/c7-a-w4/outputs/gp_rank_targets.json",
+    "runs/phase2/pod_a_algebraic/agents/c7-a-w4/outputs/test_block_np.txt",
+    "runs/phase2/pod_a_algebraic/agents/c7-a-w4/outputs/lower_bound_relaxation.json",
+    "runs/phase2/pod_a_algebraic/agents/c7-a-w4/outputs/relaxation_global.json"
+  ],
+  "verdict": "No strict Theta(C7) bound below vartheta(C7)=3.3176672073940954 obtained; no d-representation with G_p(C7)<theta found in Phase 2. Rigorous window stays [3.2588407547461085, 3.5*2^p] for all p in (0,1); exact d=2 clique witness N_7 (singular values 2 x7) remains best. Expanded searches all fail: d=2 full multi-start eps-homotopy (19 seeds x 9 p values) improved=false; general d=3,4,5,6 (direct-sum/padded/random seeds) no improvement; Hermitian d=2 no improvement; rank-deficient alternating projections to r=7..14/21 give huge-norm high-profile solutions; phase-twist family analytically cannot beat the witness. Lower-bound attempts: new candidate block-identity Schatten lemma Sigma sigma_i^p >= d n^p (0<p<=1) numerically supported (no violation for five (n,d) pairs x three p) and would imply G_p(C7)>=7^p closing p>=0.6163, but unproved; necessary spectral constraints (trace/Frobenius/rank/top-product) are insufficient: global relaxed inf for d=2 is 3.0009..3.6195 (below theta for p<=.35) and the general-d one-large pattern tends to 3 as d->infinity. Missing lemmas: prove the block-identity inequality or G_p>=H_f or G_p(C7)>=theta from additional block-tridiagonal structure; or exhibit an explicit d-representation with sum sigma_i^p/d<theta certified with rational/interval arithmetic."
+}

@@ -1,0 +1,61 @@
+{
+  "name": "c7-l-w2",
+  "role": "direct worker, Pod L, Phase 2",
+  "direction": "Upper-bound obstructions for the 49-vertex quotient graphs Q_H (H=< (1,b,c)>, bc=+-1): Schrijver theta', Delsarte/Fourier LP, complement theta, Haemers minrank probes, other multiplicative functionals.",
+  "status": "Phase 2 converged; no strict upper bound < theta(Q_H)=5.216754752740535 found; Q_H theta-tightness remains OPEN",
+  "claims": [
+    {
+      "id": "P2-object",
+      "statement": "Q_H is the normal Cayley graph on Z7^2 with connection set S_H=pi({-1,0,1}^3)\\{0}, |S_H|=26, for H=ker pi=<(1,2,3)>. Verified degree 26, spectrum min/max -6.4058132074/26, theta(Q_H)=5.216754752740535 (reproduced by Fourier LP), alpha(Q_H)=4 (phase 1).",
+      "status": "proved/computational (exact graph construction, spectra numerical)",
+      "evidence": "README.md sections 1; scripts/qh_fourier_lp.py; outputs/phase2_summary.json"
+    },
+    {
+      "id": "P2-schrijver",
+      "statement": "Schrijver theta' equals theta on Q_H for all eight lines (5.21675475274053) and on the strong square Q_H^2: theta=theta'=27.21453015024098=theta(Q_H)^2. The optimal translation-invariant Fourier matrices already have f>=0 (min ~1e-17 / 1e-19). Since theta' is supermultiplicative and theta is multiplicative, theta'(Q_H^n)=theta(Q_H)^n for all n; Schrijver theta' gives no separation at any power.",
+      "status": "numerical LP (HiGHS, ~1e-12) + proved all-n squeeze",
+      "evidence": "outputs/all8_Q1_theta.json; outputs/q2_sym_lp.json; scripts/qh_fourier_lp.py, scripts/qh_q2_sym_lp.py"
+    },
+    {
+      "id": "P2-delsarte",
+      "statement": "For normal Cayley graphs on abelian groups the Delsarte LP of the translation association scheme is exactly the Fourier LP equal to theta; no association-scheme improvement was found.",
+      "status": "standard equivalence; computed value equals theta",
+      "evidence": "README.md section 3"
+    },
+    {
+      "id": "P2-complement",
+      "statement": "theta(complement Q_H)=9.392812643580513 using the 22-element complement connection set; theta(Q_H)*theta(complement)=49.00000000000003=|V|. Hoffman ratio bound 9.686066. No complement/ratio bound below theta(Q_H).",
+      "status": "numerical LP",
+      "evidence": "outputs/q1_complement.json; outputs/phase2_summary.json"
+    },
+    {
+      "id": "P2-haemers",
+      "statement": "Haemers minrank probes: constant diagonal ranks A, A+I over F2,F3,F5,F7 are (42,49),(49,30),(49,49),(49,49); local search over arbitrary nonzero diagonal gives best ranks (49,40,45,46) for F2,F3,F5,F7. Exact CSP rules out symmetric M=BB^T rank<=5 over F2 (15 usable odd vectors, 4816 nodes, complete). No admissible rank<=5 matrix over any field was found; fractional Haemers not implemented. Hence no Haemers strict obstruction proved; all these are restricted ansatze, not lower bounds on true minrank.",
+      "status": "exact negative for the F2 symmetric class; other probes restricted/heuristic; no strict bound",
+      "evidence": "outputs/haemers_probe.json; outputs/haemers_f2_r5_csp.json; scripts/haemers_probe.py, scripts/haemers_f2_csp.py"
+    },
+    {
+      "id": "P2-other",
+      "statement": "No other monotone multiplicative functional < theta(Q_H) was found. Lower data: alpha(Q_H)=4 exact (phase 1), alpha(Q_H^2)>=16 greedy (phase 1), upper theta(Q_H)^2=27.21453015024. No new lower bound computed.",
+      "status": "negative / data only",
+      "evidence": "README.md section 6"
+    }
+  ],
+  "evidence": {
+    "report": "README.md",
+    "summary": "outputs/phase2_summary.json",
+    "key_outputs": ["outputs/all8_Q1_theta.json", "outputs/q2_sym_lp.json", "outputs/q1_complement.json", "outputs/haemers_probe.json", "outputs/haemers_f2_r5_csp.json"],
+    "scripts": ["scripts/qh_fourier_lp.py", "scripts/qh_q2_sym_lp.py", "scripts/haemers_probe.py", "scripts/haemers_f2_csp.py", "scripts/verify_phase2.py"]
+  },
+  "blockers": [
+    "No strict multiplicative/all-n upper bound below theta(Q_H)=5.216754752740535 was proved; Q_H theta-tightness remains open.",
+    "Schrijver theta'=theta on Q_H and Q_H^2 and is forced theta-tight at all powers; Delsarte LP equals theta; complement theta is 9.3928.",
+    "Haemers: no admissible rank<=5 matrix found; only restricted ansatze probed. General non-symmetric minrank over small fields and fractional Haemers remain undecided.",
+    "A strict bound on Q_H alone would refute only this finite theta-tightness candidate, never Theta(C7)<theta by itself."
+  ],
+  "next_steps": [
+    "Attack general (non-symmetric) Haemers minrank of Q_H over F2,F3,F5; target rank <=5 (a rank<=5 admissible matrix gives Theta(Q_H)<=5<theta(Q_H)).",
+    "Or find another multiplicative functional (e.g. fractional Haemers, submultiplicative tensor spectral points, clique/umbrella defects) with value <5.21675475274.",
+    "Try to prove Theta(Q_H)=theta(Q_H) by constructing asymptotic independent sets (phase-1 lower alpha(Q_H^2)>=16; theta^2=27.2145) or a recursive code family."
+  ]
+}

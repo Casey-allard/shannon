@@ -1,0 +1,163 @@
+{
+  "agent": "c7-a-w5",
+  "role": "Phase-2 Pod A direct worker: sharp G_p certifier, independent G_p search, read-only sibling rechecks.",
+  "phase": 2,
+  "task": "task-62",
+  "tree": "tree-6be26c8968d658d3",
+  "objects": [
+    {
+      "name": "sharp_rational_G_p_certifier",
+      "definition": "Exact rational/interval certifier: verify M_vv=I_d, nonedge blocks 0; exact rank factorization M=BX; K=XX^T B^T B; exact charpoly (Faddeev-LeVerrier), squarefree decomposition, Sturm root isolation; singular-value intervals; rational theta enclosure via Machin pi + Taylor cos; certify G_p upper<theta or lower>=theta.",
+      "laws": {
+        "exactness": "all Fraction arithmetic, no floats in bounds; theta rational interval width 3.73e-61 at 60 bits",
+        "certifies": "G_p(M) < theta or G_p(M) >= theta for rational matrices; structure checks exact"
+      },
+      "calibration": {
+        "clique_N7_p1/200": [
+          3.512151119783259,
+          3.512151119783262
+        ],
+        "theta": 3.317667207394096,
+        "above_theta": true,
+        "rational_similarity_p1/200": [
+          3.515837607119465,
+          3.515837607221329
+        ],
+        "integer_rank14_p1/200": [
+          7.00553445890546,
+          7.00553446542472
+        ],
+        "source": "outputs/certify_*.json; scripts/sharp_certifier.py, certify_matrix.py"
+      }
+    },
+    {
+      "name": "clique_witness_exact",
+      "definition": "N_7 = sum_{i} 1_{P_i}1_{P_i}^T with P_i={(i,0),(i+1,1)} in C7[K2], d=2 representation.",
+      "laws": {
+        "structure": "N_vv=I_2, nonedge blocks 0, N^2=2N, trace14, rank7, singular values 2 (x7), 0 (x7)",
+        "exact_Gp": "G_p(N_7)=(7/2)*2^p; rigorous intervals; all values >theta for p>0; limit 3.5>theta"
+      },
+      "calibration": {
+        "p_1/200": 3.51215111978326,
+        "p_1/20": 3.623427233444821,
+        "p_1/5": 4.020444242489623,
+        "p_1/2": 4.949747468305833,
+        "source": "outputs/certify_clique_N7.json"
+      }
+    },
+    {
+      "name": "independent_search_families",
+      "definition": "Random integer/small-integer/rational block matrices (d=2,3), sparse supports, D7-symmetric block-circulant, general d=2 real gradient, similarity D N7 D^-1 samples and gradient, PSD weighted clique-cover LP vertices.",
+      "laws": {
+        "result": "no candidate below theta; best random 3.516556 > clique 3.512151; D7-d2 = clique; similarity gradient never below clique; sparse best 6.005; integer rank13 candidate 6.502263 exact certified >=theta"
+      },
+      "calibration": {
+        "best_min_over_p": 3.51215111978326,
+        "theta": 3.317667207394096,
+        "any_below_theta": false,
+        "source": "outputs/search_gp_phase2.json; outputs/similarity_gradient.json; outputs/best_integer_candidate.json"
+      }
+    },
+    {
+      "name": "singular_value_profile_analysis",
+      "definition": "Profile k large equal a and r-k tiny eps with k a+(r-k)eps=7d; threshold eps* for G_p<theta.",
+      "laws": {
+        "d2_rank7_p0.005_k1": "eps* ~2.4e-6",
+        "d2_rank7_p0.02_k1": "eps* 0.026885",
+        "d2_rank7_p0.05_k1": "eps* 0.174659",
+        "AM_GM_note": "if rank7 d2 reps satisfy prod sigma_i>=2^7 then G_p>=(7/2)2^p by AM-GM; lead pseudodet >=127.9999977"
+      },
+      "calibration": {
+        "theta": 3.317667207394096,
+        "source": "outputs/profile_analysis.json"
+      }
+    },
+    {
+      "name": "prior_art_G_p",
+      "definition": "G_p is Phase-0 w4 new classical block Schatten-p functional; prior Schatten-S_p orthogonal projection collapse p>=1 is different; H_f(C7)=7/2 prior; external O_p is entanglement-assisted Hermitian analogue.",
+      "laws": {
+        "verdict": "no prior G_p<theta candidate or G_p>=H_f theorem in read record; G_p new from Phase 0"
+      },
+      "calibration": {}
+    }
+  ],
+  "claims": [
+    {
+      "claim": "Sharp rational certifier built: verifies structure, exact rank factorization, charpoly/Sturm singular-value intervals, rational theta enclosure; certifies clique N_7 G_p above theta at p=1/200,1/20,1/5,1/2 and non-clique rational/integer candidates above theta.",
+      "status": "computer-assisted exact",
+      "evidence": "scripts/sharp_certifier.py, certify_matrix.py; outputs/certify_clique_N7.json, certify_rational_similarity_d2.json, certify_integer_rank14_d2.json"
+    },
+    {
+      "claim": "Exact d=2 clique witness N_7: rank7, N^2=2N, singular values 2(x7),0(x7); G_p=(7/2)2^p; Phase-1 window [3.2588407547461085,(7/2)2^p] strictly contains theta for all p>0.",
+      "status": "proved/exact",
+      "evidence": "outputs/certify_clique_N7.json; README \u00a71,\u00a73"
+    },
+    {
+      "claim": "Independent search over 920 random matrices, 1120 sparse patterns, D7-symmetric, general d=2 gradient, similarity samples/gradient, weighted-clique LP vertices finds no G_p below theta; best remains clique 3.512151 at p=.005; best integer candidate 6.502263 rank13 exact certified above theta.",
+      "status": "numerical/exact best certificates",
+      "evidence": "outputs/search_gp_phase2.json; outputs/similarity_gradient.json; outputs/best_integer_candidate.json"
+    },
+    {
+      "claim": "Profile analysis: to beat theta at p=.005 rank7 d2 needs one large +6 tiny eps<~2e-6; at p=.02 eps<~0.027; p=.05 eps<~0.175. Product bound >=2^7 would make clique optimal in rank7 via AM-GM; lead rank7 samples pseudodet >=127.9999977.",
+      "status": "numerical diagnostic + open lemma",
+      "evidence": "outputs/profile_analysis.json; outputs/recheck_phase2_peers.json"
+    },
+    {
+      "claim": "Read-only sibling rechecks PASS: w1 best >=clique/>theta incl exact certification of saved 0/1 matrices; w2 all ratio 1 or worse; w3 raw scores inflated by zero-singular values^p and clique p=.2 typo, recomputed best=clique>theta; w4 no improvement (only d5 p.5 6.099>theta); lead rank7 recomputed best=clique, pseudodet~128, complex search>5.87.",
+      "status": "read-only recheck",
+      "evidence": "outputs/recheck_phase2_peers.json/.log"
+    },
+    {
+      "claim": "No sub-theta G_p candidate or proof of G_p>=H_f/theta; missing lemmas: rank7 product>=2^7, block-identity Schatten inequality sum sigma^p>=d n^p, or explicit sub-theta rational d-representation.",
+      "status": "open/blocked",
+      "evidence": "README \u00a76"
+    }
+  ],
+  "verification": {
+    "status": "PASS",
+    "receipts": [
+      "outputs/certify_clique_N7.json",
+      "outputs/certify_rational_similarity_d2.json",
+      "outputs/certify_integer_rank14_d2.json",
+      "outputs/search_gp_phase2.json",
+      "outputs/similarity_gradient.json",
+      "outputs/profile_analysis.json",
+      "outputs/recheck_phase2_peers.json"
+    ],
+    "theta": 3.317667207394096,
+    "theta_rational_interval_width": 3.73e-61,
+    "clique_witness_rank": 7,
+    "clique_Gp_upper_formula": "(7/2)*2^p",
+    "Gp_below_theta_found": false,
+    "peer_rechecks": {
+      "c7-a-w1": "PASS",
+      "c7-a-w2": "PASS",
+      "c7-a-w3": "PASS (zero-singular-value artifact noted; recomputed = clique > theta)",
+      "c7-a-w4": "PASS",
+      "lead": "PASS (raw Gp inflated by zeros; recomputed = clique > theta)"
+    }
+  },
+  "blockers": [
+    "G_p(C7)<theta open; need explicit certified rational d-representation or proof G_p>=H_f=7/2 / G_p>=theta.",
+    "Rank7 d=2 product/pseudodet >=2^7 lemma open (would prove clique optimal in rank7 class via AM-GM).",
+    "w4 block-identity Schatten inequality sum sigma_i^p >= d n^p open (would imply G_p>=7^p, covering p>=0.6163)."
+  ],
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/sharp_certifier.py",
+    "scripts/certify_matrix.py",
+    "scripts/search_gp_phase2.py",
+    "scripts/profile_analysis.py",
+    "scripts/similarity_gradient.py",
+    "scripts/recheck_phase2_peers.py",
+    "outputs/certify_clique_N7.json",
+    "outputs/certify_rational_similarity_d2.json",
+    "outputs/certify_integer_rank14_d2.json",
+    "outputs/search_gp_phase2.json",
+    "outputs/similarity_gradient.json",
+    "outputs/profile_analysis.json",
+    "outputs/recheck_phase2_peers.json"
+  ],
+  "verdict": "Phase-2 G_p job complete with no sub-theta candidate. Built exact rational/interval certifier (charpoly/Sturm singular values, rational theta enclosure) and certified exact clique N_7 witness (G_p=(7/2)2^p, all >theta) plus non-clique rational/integer and w1 0/1 candidates above theta. Independent searches (random integer/small-integer, sparse, D7-symmetric, general d=2 gradient, similarity samples/gradient, weighted-clique LP) all fail to beat clique or theta; rank7 manifold pseudodet ~128; profile thresholds show needed tiny singular values. All read-only sibling rechecks PASS with noted numerical-zero artifacts in w3/lead raw G_p values. Prior art: G_p new from Phase0; prior S_p projection results p>=1 differ. Missing lemmas as listed."
+}

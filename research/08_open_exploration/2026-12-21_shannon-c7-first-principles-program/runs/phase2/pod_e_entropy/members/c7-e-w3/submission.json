@@ -1,0 +1,111 @@
+{
+  "member": "c7-e-w3",
+  "role": "Phase 2: spectral / log-Sobolev / HGR / correlation attempt at all-n TRMI(1/8); new spectral identities and Schur-Horn entropy bound; spectral sufficient inequality S8; KKT/SOSC scans; isolated missing lemma",
+  "status": "partial",
+  "candidate_name": "Spectral route to TRMI(1/8): kernel trace identities, Schur-Horn entropy bound, sufficient inequality S8 (n Delta >= (1/8) ln(1+chi2)), obstruction by reducible K and no MTP2 ordering; no all-n proof",
+  "definition": "W_s=I+s A(C7); m_n(s)=min_{p in Delta} p^T W_s^{ox n} p; p global minimiser; q=p_x p_y W/m; K_xy=p_y W_xy/m; D=diag(p); M=D^{1/2} K D^{-1/2} symmetric nonnegative with eigenvalues lambda_j in [0,1] at SOSC points and stationary eigenvector sqrt(p) with lambda=1; d_x=K_xx=p_x/m; q_x=||p||^2/m=Pr_q[X=Y]=m sum d_x^2; I_q=2H(p)-H(q)=D(q||p x p); Delta_n=(H(p)+ln m)/n; n Delta_n = H(p)+ln m = E_p[-ln K_xx]; chi2(q||p x p)=sum_{j>=2} lambda_j^2 = Tr M^2 - 1. TRMI(1/8): n Delta_n >= (1/8) I_q for all n, s in [u1,3/5], all global minimisers, with no crystal minimisers. S8 sufficient: n Delta_n >= (1/8) ln(1+chi2). Natural logs. EOH out of scope. No Theta bound claimed.",
+  "laws": [
+    "Lemma S1 trace identities (exact all n, all KKT points): Tr K = sum_x K_xx = 1/m_n(s), hence sum_j lambda_j = 1/m_n(s); Tr M^2 = sum_{x,y} p_x p_y W_xy^2/m^2 = 1 + chi2(q||p x p); q_x = m sum_x K_xx^2; Tr M^2 >= q_x/m with equality iff off-diagonal W terms weighted by p vanish; pi_j=m lambda_j is a probability with pi_j<=m.",
+    "Lemma S2 Schur-Horn entropy bound (exact all n, all SOSC points): diagonal d of symmetric M is majorized by eigenvalues lambda; phi(t)=-t ln t is concave, so sum_x phi(d_x) >= sum_j phi(lambda_j) (Karamata). Multiplying by m: n Delta_n = H(p)+ln m = m sum phi(d_x) >= H(pi)-L_n >= 0 where L_n=-ln m_n(s), pi_j=m lambda_j. Rényi bound H(pi)>=2L_n-ln(1+chi2) gives n Delta_n >= L_n-ln(1+chi2).",
+    "Standard KL-chi2 bound I_q = D(q||p x p) <= ln(1+chi2). Hence S8: n Delta_n >= (1/8) ln(1+chi2) implies TRMI(1/8). S8 tensorizes since n Delta is additive and 1+chi2 is multiplicative under tensor products (K=K1 x K2).",
+    "Spectral gap/LSI obstruction: on all computed non-crystal global candidates K is reducible (eigenvalue 1 multiplicity 2 at n=1 and n=3 p*, 3 at n=2 S20 and S62, 6 at S65); standard spectral gap on T is 0, so no n-uniform Poincare/log-Sobolev/SDPI constant exists. Largest eigenvalue below 1 and gap: n=1 0.924225 (gap .075775), n=2 0.988560 (gap .011440), n=3 p* 0.998331 (gap .001669), S62 0.999851 (gap .000149), S65 0.999149 (gap .000851).",
+    "HGR/FKG/Griffiths lattice route blocked at kernel level: no total order on the 7 vertices makes W_s (s>0) log-supermodular/MTP2; all 7!=5040 orderings tested, 0 MTP2.",
+    "S8 test: holds on all computed window global candidates: nDelta/ln(1+chi2)=0.304738 (n=1,s=.6), 0.161060 (n=2,s=.6), 0.143224 (n=3 p*); n=1 s<1 minimum about 0.1649 (s=.62); FAILS at exact strict-local KKT S62 (0.124248<0.125) and at n=2 crystals (0<ln alpha_2). Hence S8 is strictly stronger than TRMI at S62 and cannot be a KKT/SOSC consequence; any proof of S8 needs global minimality.",
+    "S8 not implied by eigenvalue/diagonal data tried: at p*, Schur-Horn gives 0.263713, Rényi-on-pi 0.150195, diagonal second-moment optimization 0.350068, all below required (1/8)ln(1+chi2)=0.426229; at S62 diagonal moment gives 0.357692 < required 0.421571.",
+    "KKT/SOSC scans: extended n=2 s=3/5 gives 248 distinct local KKT/SOSC points, min TRMI ratio 0.152143, 0 local violations; n=3 s=3/5 gives 70 local KKT/SOSC, min 0.148446, 0 violations. Phase-0/1 scans n=1 (15, min .291527), n=2 99 (min .163601), n=3 60 (min .152614); S62 .127298, S65 .137190. No local KKT/SOSC counterexample to TRMI(1/8) found; smallest observed ratio S62=.127298, so any universal KKT/SOSC-implied constant <=.127298.",
+    "Missing lemma: all-n global-minimizer inequality n Delta_n = E_p[-ln K_xx] >= (1/8) I_q on [u1,3/5] plus non-crystallinity. Spectral strengthening S8 is a sufficient all-n target; direct role: need new matrix/entropy inequality for K_{xy}=s^{a(x,y)}K_{yy} with Perron vector sqrt(p), beyond majorization and diagonal second moment, or use the exact I_q<ln(1+chi2) slack plus KKT structure (TRMI may hold at KKT/SOSC level)."
+  ],
+  "calibration": [
+    {
+      "test": "Spectral identities and Schur-Horn bound on n=1 exact weights (12 s), n=2 exact weights (6 rows), n=3 p*, S62/S65, n=2 crystals",
+      "result": "max |Tr K - 1/m| = 7.1e-15; max |sum d_x^2 - q_x/m| = 1.1e-14; Tr M^2 - q_x/m >=0; H(pi)-L_n <= nDelta with schur_horn_slack = nDelta-(H(pi)-L_n) positive: e.g. n1 .330531-.149878=.180653; n2 .363070-.202154=.160916; n3 p* .488371-.263713=.224658",
+      "artifact": "scripts/01_spectral_probe.py; outputs/01_spectral_probe.json"
+    },
+    {
+      "test": "S8 ratio nDelta/ln(1+chi2) on window candidates, S62/S65, crystals",
+      "result": "n1 s=.6 .304738; n2 s=.6 .161060; n3 p* .143224; n1 window min .302052 (s=.56); S65 .133804; S62 .124248 (FAIL <1/8); crystals 0 (FAIL). TRMI ratios: n1 .310747, n2 .163601, n3 .145288, S65 .137190, S62 .127298.",
+      "artifact": "scripts/01_spectral_probe.py; scripts/02_hgr_lsi_checks.py; outputs/01_spectral_probe.json; outputs/02_hgr_lsi_checks.json"
+    },
+    {
+      "test": "MTP2 / log-supermodularity of W_s over all vertex orders",
+      "result": "0 of 5040 orderings make W_s (s=.6) MTP2",
+      "artifact": "scripts/02_hgr_lsi_checks.py; outputs/02_hgr_lsi_checks.json"
+    },
+    {
+      "test": "Spectral gap / eigenvalue-1 multiplicity",
+      "result": "K reducible on every computed non-crystal global candidate: eigenvalue 1 multiplicity 2,3,2,3,6 for n1,n2,p*,S62,S65; below-1 gaps .075775,.011440,.001669,.000149,.000851; n=2 crystal has 10 ones and no below-1 eigenvalue",
+      "artifact": "scripts/01_spectral_probe.py; outputs/01_spectral_probe.json"
+    },
+    {
+      "test": "Diagonal second-moment numerical lower bound m*min sum phi(d_x) vs required (1/8)ln(1+chi2)",
+      "result": "n1 .297208>=.135580; n2 .293910>=.281782; n3 p* .350068<.426229 (fails to prove S8); S62 .357692<.421571",
+      "artifact": "scripts/04_diagonal_moment_bound.py; outputs/04_diagonal_moment_bound.json"
+    },
+    {
+      "test": "Extended local KKT/SOSC scan at s=3/5 for TRMI(1/8) violations",
+      "result": "n=2: 248 distinct local KKT, min ratio 0.152143, 0 violations; n=3: 70 distinct local KKT, min ratio 0.148446, 0 violations",
+      "artifact": "scripts/03_local_kkt_scan.py; outputs/03_local_kkt_scan.json; outputs/03_run.log"
+    }
+  ],
+  "blocker": "No all-n proof of TRMI(1/8). Missing all-n global-minimizer inequality n Delta_n=E_p[-ln K_xx]>= (1/8) I_q on [u1,3/5] (plus non-crystallinity; crystals fail TRMI). Spectral sufficient strengthening S8 n Delta_n >= (1/8) ln(1+chi2) tensorizes and holds on all computed window global candidates (min .143224 at p*) but fails at exact strict-local KKT S62 (.124248<.125) and crystals, so S8 is not KKT/SOSC-provable and needs global minimality. Eigenvalue/diagonal bounds tried are insufficient (at p*: Schur-Horn .263713, Rényi .150195, diagonal second-moment .350068 vs required .426229). Spectral gap/LSI/SDPI route is degenerate: K is reducible on all computed global candidates (eigenvalue 1 multiplicity >=2), standard gap0, within-class gaps shrink .0758->.01144->.001669. HGR/FKG lattice route blocked: W_s is MTP2 in no vertex order (0/5040). TRMI holds at all 15+248+70+local scanned KKT/SOSC points (smallest S62 .127298), so no KKT/SOSC counterexample found; a KKT-level proof must use the exact I_q<ln(1+chi2) slack (not S8). Least falsifier: certified-global minimiser with n Delta <(1/8) I_q in window, or exact crystal global minimiser at s in (u1,3/5].",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_spectral_probe.py",
+    "outputs/01_spectral_probe.json",
+    "scripts/02_hgr_lsi_checks.py",
+    "outputs/02_hgr_lsi_checks.json",
+    "scripts/03_local_kkt_scan.py",
+    "outputs/03_local_kkt_scan.json",
+    "outputs/03_run.log",
+    "scripts/04_diagonal_moment_bound.py",
+    "outputs/04_diagonal_moment_bound.json"
+  ],
+  "claims": [
+    {
+      "text": "Trace identities Tr K=1/m, Tr M^2=1+chi2(q||p x p), q_x=m sum K_xx^2, Tr M^2>=q_x/m",
+      "status": "exact",
+      "evidence": "Lemma S1 proof in README Sec 2; numeric errors <=1.1e-14 in outputs/01_spectral_probe.json"
+    },
+    {
+      "text": "Schur-Horn entropy bound H(p)>=H(pi), nDelta>=H(pi)-L_n>=0, nDelta>=L_n-ln(1+chi2) for all n and all SOSC points",
+      "status": "exact",
+      "evidence": "Lemma S2 proof in README Sec 2; Schur-Horn slack positive on all records in outputs/01_spectral_probe.json"
+    },
+    {
+      "text": "I_q<=ln(1+chi2); S8 nDelta>=(1/8)ln(1+chi2) implies TRMI(1/8) and tensorizes",
+      "status": "exact",
+      "evidence": "README Sec 3; standard KL-chi2 inequality"
+    },
+    {
+      "text": "S8 holds on computed window global candidates but fails at exact strict-local KKT S62 and at crystals",
+      "status": "numeric",
+      "evidence": "outputs/01_spectral_probe.json; outputs/02_hgr_lsi_checks.json; ratios p* .143224, n2 .161060, n1 .304738, S62 .124248, crystals 0"
+    },
+    {
+      "text": "S8 is not provable from spectrum+diagonal second moment: Schur-Horn .263713, Rényi .150195, diagonal-moment optimum .350068 vs required .426229 at p*",
+      "status": "numeric",
+      "evidence": "outputs/01_spectral_probe.json; outputs/04_diagonal_moment_bound.json"
+    },
+    {
+      "text": "K is reducible on all computed non-crystal global candidates (eigenvalue 1 multiplicity >=2), standard spectral gap 0; within-class gaps shrink with n; no n-uniform Poincare/LSI/SDPI constant from this route",
+      "status": "numeric",
+      "evidence": "outputs/01_spectral_probe.json; outputs/02_hgr_lsi_checks.json"
+    },
+    {
+      "text": "W_s is not log-supermodular/MTP2 in any of the 5040 vertex orders",
+      "status": "exact",
+      "evidence": "scripts/02_hgr_lsi_checks.py; outputs/02_hgr_lsi_checks.json"
+    },
+    {
+      "text": "TRMI(1/8) holds at 248 extended n=2 and 70 extended n=3 local KKT/SOSC points (0 violations); smallest observed overall ratio S62 .127298",
+      "status": "numeric",
+      "evidence": "scripts/03_local_kkt_scan.py; outputs/03_local_kkt_scan.json; outputs/01_spectral_probe.json"
+    },
+    {
+      "text": "All-n proof of TRMI(1/8), S8, or a certified-global counterexample",
+      "status": "proof-sketch",
+      "evidence": "OPEN; missing lemma and least falsifiers in README Sec 7"
+    }
+  ]
+}

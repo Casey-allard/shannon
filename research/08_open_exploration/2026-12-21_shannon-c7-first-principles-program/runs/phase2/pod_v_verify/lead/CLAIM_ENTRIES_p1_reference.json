@@ -1,0 +1,285 @@
+{
+ "schema": "pod_v_phase1_claim_entries/1.0",
+ "candidates": [
+  {
+   "id": "P1-CAL-01",
+   "pod": "V (lead harness)",
+   "title": "Phase-1 refreshed exact calibration anchors",
+   "claim": "Re-ran phase-0 exact harnesses in phase1 scope: alpha(C5)=2, alpha(C7)=3, alpha(C7^2)=10, alpha(C7 boxtimes C7bar)=7; C5^2 5-code, C5^4 nonlinear code 25 zero-conflict; G27 SRG(27,10,1,5) alpha=6, omega=3, rank_Q(I-A)=7 => 6<=Theta(G27)<=7<9=vartheta; exact 200-bit brackets sqrt5 and vartheta(C7) root of x^3+7x^2-49x+49; floor(theta^d) d<=10; exact MS-QUAD-47 refutation phi(C7)=201/61, phi(C5[Kbar2])=4, phi(G^2)>=20>16.",
+   "verdict": "VALID_FRAGMENT",
+   "files": [
+    "runs/phase1/pod_v_verify/lead/scripts/pod_v_harness.py",
+    "runs/phase1/pod_v_verify/lead/outputs/pod_v_harness_p1.json",
+    "runs/phase1/pod_v_verify/lead/outputs/check_pod_l_constants_p1.json",
+    "runs/phase1/pod_v_verify/lead/outputs/check_msquad47_p1.json"
+   ],
+   "exact_checks": [
+    "pod_v_harness exit 0 ALL_EXACT_SELFTESTS_PASSED (script sha256 b24568134153...)",
+    "check_pod_l_constants PASS",
+    "check_msquad47 exact L3 refutation reproduced"
+   ],
+   "proof_gaps": [],
+   "claims_solution": false
+  },
+  {
+   "id": "P1-CARRY-WC5",
+   "pod": "programme correction (carried)",
+   "title": "Weighted-C5 -> Theta(C7) implication remains reversed/not established (PV-CORR-WC5-01)",
+   "claim": "Inherited Step-19/21 claim that strict full-support C(C5,P)<lambda(C5,P) implies Theta(C7)<theta is reversed/not established. Primary lines: STEP19_BLACKBOARD_SYNTHESIS.md:56 Theta(C7)^5 >= Theta_w(H6) (lower bound); :132-133 & r3_dual_prover.md:53-54 D2 Theta_w(P*)<=Theta_w(H6)<=322+Theta_w(Q) (weighted pentagons only). Pod S S0 and Pod E weighted-C5 track are not-a-proof-route; TRMI/EOH unaffected.",
+   "verdict": "REFUTED (inherited implication reversed; phase-0 correction carried into phase-1)",
+   "files": [
+    "runs/phase0/pod_v_verify/lead/outputs/weighted_c5_reduction_audit.md",
+    "runs/phase0/pod_v_verify/lead/CLAIM_ENTRIES.json"
+   ],
+   "proof_gaps": [],
+   "claims_solution": false,
+   "notes": [
+    "Check Phase-1 pod docs do not relapse; residual phase0 stale lines: pod_s CALIBRATION.md:52-54 and campaign PLAN.md were to be relabelled. Re-audit in Phase 1."
+   ]
+  },
+  {
+   "id": "P1-GP",
+   "pod": "A (carried live fragment)",
+   "title": "G_p Schatten-p block functional",
+   "claim": "G_p(G)=inf_{d,M}||M||_p^p/d, M_vv=I_d, M_uv=0 on nonedges; alpha<=G_p (Fan interlacing), Kronecker strong-product submultiplicativity, G_p=|V| for p>=1, G_p->H_f as p->0+. Phase-0 best explicit C7 upper 3.5489 at p=.02 (clique-partition d=2 matrix, 3.5*2^p) > theta; no sub-theta value found. Phase-1 question: explicit block matrix with sum sigma^p/d<theta or dual lower bound >=theta.",
+   "verdict": "CONDITIONAL / OPEN (updated by P1-RESULT-A: no sub-theta value; best upper 3.5*2^p; n^p lower bound open/unproved)",
+   "files": [
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/scripts/block_representation_probe.py"
+   ],
+   "proof_gaps": [
+    "No explicit matrix giving G_p(C7)<theta; d->inf limit/lower bound open"
+   ],
+   "claims_solution": false
+  },
+  {
+   "id": "P1-THETABOX",
+   "pod": "A (carried live fragment)",
+   "title": "Theta_box PSD box-secant capacity closure",
+   "claim": "Phi_box=1+r_+, alpha<=Phi_box, r_+(C5)=r_+(C7)=2, non-submultiplicative 1+r_+(C7^2)>=10>9; Theta_box=liminf_n(1+r_+(G^n))^{1/n}>=Theta; finite n=2 rank-10 PSD sign witness gives sqrt11<theta (gap 1.0424e-3) prior Track H only; target power law r_+(C7^{2k})<=11^k-1 along subsequence open.",
+   "verdict": "PRIOR_ART (updated by P1-RESULT-A: Theta_box closure is Stage-27 prior art; open power law; no new object)",
+   "files": [
+    "runs/phase0/pod_a_algebraic/OBJECT.md"
+   ],
+   "proof_gaps": [
+    "No power-law construction for sign matrices; naive Kronecker fails"
+   ],
+   "claims_solution": false
+  },
+  {
+   "id": "P1-F2",
+   "pod": "S (carried live fragment)",
+   "title": "F_2 Lasserre-2 tensor-power closure",
+   "claim": "F_rho(G)=lim_n rho(G^n)^{1/n} closure theorem valid when rho>=alpha normalized monotone and rho(G boxtimes H)<=C rho(G)rho(H). Level-2 Lasserre rho_2 gives F_2 candidate; H2 cohom-monotonicity + H3 constant-C submultiplicativity open; C>=5/4 from C5^2 vs n=4 need C<1.0569; only asymptotic rho_2(C7^n)^{1/n}<theta can work.",
+   "verdict": "CONDITIONAL / OPEN (updated by P1-RESULT-S: H2 proved, rho_2 supermultiplicative => F_2 exists >=Theta; H3 open/C>=5/4; F_2 empirically theta-tight, no strict bound)",
+   "files": [
+    "runs/phase0/pod_s_spectral/w2_graphlimit_corner/submission.md"
+   ],
+   "proof_gaps": [
+    "H2/H3 unproved; no all-n level-2 value below theta"
+   ],
+   "claims_solution": false
+  },
+  {
+   "id": "P1-QTILDE",
+   "pod": "T (carried live fragment)",
+   "title": "Q~ on sparse sound pattern-fitting C7 tensors",
+   "claim": "Only unsealed tensor functional Q~; sound pattern-fitting class (P3-star 63, plus 3 maximal 77-support sound families at s=3). Every P3-fitting tensor with >=21 nonzero off-diagonal triples has monomial <4> degeneration => H>=4; escape locus <=20 nonzero off-diagonal triples. No Q~(T)<theta or >=7/2 bound known; Phase-1 asks explicit sparse T with Q~<theta or rigorous class lower bound.",
+   "verdict": "OPEN (updated by P1-RESULT-T: dense 77/P3 sealed >=4; 16 exact D4 seals; generic Q>=4 on open dense subset; sparse escape <=34 offdiag for 77, <=20 for P3; no Q<theta)",
+   "files": [
+    "runs/phase0/pod_t_tensor/BLOCKER.md"
+   ],
+   "proof_gaps": [
+    "No Q~ bound on sparse escape tensors; Q~ non-additive"
+   ],
+   "claims_solution": false
+  },
+  {
+   "id": "P1-ENTROPY",
+   "pod": "E (carried live fragment)",
+   "title": "TRMI(1/8) / EOH(9/20,1/2) all-n global-minimizer inequalities",
+   "claim": "Candidate all-n inequalities at global minimizers of m_n(s): TRMI(1/8): Delta_n(s;p)>=I_q/(8n) on [u1,3/5]; EOH(9/20,1/2): Delta_n>=0.45 Lambda_n^{1/2} on [14/25,3/5]. Both hold at computed n=1,2,3 global candidate points with small margin, fail at exact strict local KKT minimizers S62/S65; global-minimizer all-n versions open; conditional Theta<=3.3140073572 (TRMI)/3.3165802608 (EOH) unproved. Phase-1 attempts all-n proof or exact global counterexample.",
+   "verdict": "CONDITIONAL / OPEN (updated by P1-RESULT-E: no all-n proof; only EOH fails local KKT; U3 retracted; EOH enlargements refuted; TRMI local-robust)",
+   "files": [
+    "runs/phase0/pod_e_entropy/OBJECT.md",
+    "runs/phase1/pod_e_entropy/PHASE1_BRIEF.md"
+   ],
+   "proof_gaps": [
+    "All-n global-minimizer floor unproved; local KKT counterexamples warn"
+   ],
+   "claims_solution": false
+  },
+  {
+   "id": "P1-LSTAR",
+   "pod": "L (carried live fragment)",
+   "title": "VBP block systems and theta-tight lemma L*",
+   "claim": "Versioned block products: weight formula, R_m(A) rate functional, universality sup R_m=Theta(C7), renormalization monotonicity R_{mN}(B)<=R_m(A); theta not Perron => no finite-state nonnegative-integer linear transfer tower attains theta; theta^d irrational floors d<=10. Lemma L*: existence of theta-tight block system; sequence form tautological/equality branch, fixed-m strictly stronger; no construction. Phase-1 asks actual theta-tight block system or new obstruction.",
+   "verdict": "OPEN / VALID FRAGMENTS (updated by P1-RESULT-L: weighted-theta ceiling, perfect-conflict no-go, m=1 classification, m=2 catalog, quotient conditional reduction; no theta-tight block system)",
+   "files": [
+    "runs/phase0/pod_l_lower/OBJECT.md"
+   ],
+   "proof_gaps": [
+    "No theta-tight block system; L* equivalent to equality branch"
+   ],
+   "claims_solution": false
+  },
+  {
+   "id": "P1-RESULT-T",
+   "pod": "T (phase1)",
+   "title": "Pod T phase1: 77-support classification, generic Q>=4 dominance, 16 exact D4 seals, sparse escape open; no Q~<theta",
+   "claim": "Pod T phase1 (same roster) results: (1) three inclusion-maximal graph-universal sound 3-mode families F357/F367/F567 (masks {3,5,7},{3,6,7},{5,6,7}), each 77 supports = 49 clique + 28 non-clique; P3 63 not maximal; (2) exact 77-support monomial classification: 90,727 4-matchings, 3,346 D7xS2 orbits, 139 feasible orbit reps (weights exact integer, 0 violations), 3,864 feasible D, 3,752 hyperedges, min hitting set 36/70 in all three families -> every 77-fitting tensor with >=35 nonzero off-diagonal triples has <4> <=_deg T, H>=4; escape locus <=34 nonzero off-diagonal; (3) generic plain-subrank dominance: exact rational/integer witnesses in F357 and F567 with (A x B x C)T=D4 over Q and MAPS-ONLY 64x84 Jacobian rank 64 -> by IFT Q(T)>=4 on a nonempty Zariski-open dense subset of each 77-support space (all three by mode permutations). Caveats: sparse/singular points excluded (T_cover, T_Q4 maps-only rank 40); P3/K3 spaces not covered; over Q/C not finite fields; gives Q>=4 not Q~>=7/2; (4) 16 exact rational D4<=T certificates (w3) independently verified incl. lead minimal P3 escape all-ones O20 (27 nnz) -> H(T)>=4 for every admissible monotone submultiplicative normalised H (additive or not); T_Q4 has Q=Q~=4 exactly (flattening ranks (7,7,4); clique-supported); (5) sparse O34 all-ones tensors Q>=4 numeric only (~1e-16 residual; no exact rational maps), Q~<=6/5 by flattening; no Q=3 witness, no Q~<theta, no H<theta. Errata: lead dominance_d4 full-Jacobian docstring wrong (maps-only needed; conclusion stands via witnesses); PHASE1_RESULTS 'all tested sparse candidates have exact Q>=4' false for three O34 numeric-only; O34 choices differ by family.",
+   "verdict": "PROVED_FRAGMENT (new exact lower bounds / open dense dominance / exact D4 seals); ML-P1 remains OPEN; no complete proof",
+   "files": [
+    "runs/phase1/pod_t_tensor/PHASE1_RESULTS.md",
+    "runs/phase1/pod_t_tensor/BLOCKER.md",
+    "runs/phase1/pod_t_tensor/LEDGER.md",
+    "runs/phase1/pod_v_verify/c7-v-w3/submission.json",
+    "runs/phase1/pod_v_verify/c7-v-w3/outputs/verify_w5_dominance.out",
+    "runs/phase1/pod_v_verify/c7-v-w3/outputs/audit_enum77.out"
+   ],
+   "exact_checks": [
+    "w3 independently reproduced 90727 matchings/3346 orbits/139 feasible exact weights/3864 D/3752 hyperedges/min hitting set 36 (HiGHS), max escape offdiag 34",
+    "w3 reconstructed and verified all 16 (A x B x C)T=D4 exact Fraction candidates; maps-only Jacobian rank 64 for lead/w5/w1 witnesses at primes",
+    "w1 independently verified dominance witnesses and 16/16 certs; w2 enumeration set-equality; T_Q4 flattening ranks (7,7,4) exact",
+    "Caveat: 3,207 infeasible orbit reps filtered by floating LP only (no Farkas certs); feasible side exact"
+   ],
+   "proof_gaps": [
+    "No Q(T)=3 witness on sparse escape locus; no proof Q~(T)<theta or H(T)<theta for any sound C7 tensor; sparse O34 Q>=4 numeric only"
+   ],
+   "claims_solution": false
+  },
+  {
+   "id": "P1-RESULT-S",
+   "pod": "S (phase1)",
+   "title": "Pod S phase1: H2 proved, rho_2 supermultiplicative, H3 open/C>=5/4, F_2 theta-tight empirically; alternative closures rho_OC/rho_clq refuted",
+   "claim": "Pod S phase1 results: (1) H2 cohomomorphism monotonicity of level-2 Lasserre rho_2 PROVED for all finite graphs (pseudo-distribution pushforward; verified n<=6 28,594 pairs 0 violations; lead's K1,5 'violation' was solver artifact; rho_2(K1,5)=5); (2) rho_2 is SUPERmultiplicative rho_2(G boxtimes H)>=rho_2(G)rho_2(H) (product pseudo-distribution; proof audited valid; strict C5^2: rho_2(C5^2)=5>4=rho_2(C5)^2), so F_2(G)=sup_n rho_2(G^n)^{1/n}=lim exists by Fekete and F_2>=Theta without H3; supermultiplicativity is the opposite direction to a finite-level submultiplicative handle; 'F_2 is not a spectral point/not a valid spectral point' is NOT proved (exact strong-product multiplicativity and disjoint-union additivity remain open; supermultiplicativity does not refute exact multiplicativity); (3) H3 constant-C upper submultiplicativity OPEN; C=1 FALSE; exact forced lower bounds C>=5/4 (C5^2), C>=7/6 (C5xC7), C>=10/9 (C7^2); observed sup ratio 1.25; (4) exact rational certificates rho_2(C5)=2, rho_2(C7)=3, rho_2(C5^2)=5 via alpha=theta=5; rho_2=alpha on 208 graphs n<=6; G27 rho_2=6; rho_2(C7^2) in [10.006281876,10.014761949], C7^3 [34.052169405,34.113846976], C7^4 [114.955024,116.705994]; roots a_n/theta=.9043,.9537,.9773,.9888; deficits halve => F_2 is theta-tight only as strong numerical evidence (not a theorem); no exponential absolute deficit in data; (5) closure theory: F_liminf validity for any rho>=alpha; strict <theta requires exponential absolute deficit; fixed-level closures theta-tight (prior Bucket-27 covers weaker Terwilliger/theta_k hierarchy, not automatically plain level-2 Lasserre rho_2; an extra lift is unverified; w4's Bucket-27 kill of rho_2 scope-overreaches); new closures rho_OC (odd-cycle-closed theta body) and rho_clq equal theta on C7^n n>=2 and rho_OC(C7)=3<Theta_lo -> not valid UB at n=1; pointwise min/hybrid dead; VSC remains finite-level prior art; (6) product bounds/closure theorems are NOT a Theta improvement. No complete proof.",
+   "verdict": "PROVED_FRAGMENT (H2, supermultiplicativity, exact certificates, closure obstructions); F_2/H3 CONDITIONAL/OPEN; NO complete proof",
+   "files": [
+    "runs/phase1/pod_s_spectral/PHASE1_RESULTS.md",
+    "runs/phase1/pod_s_spectral/BLOCKER.md",
+    "runs/phase1/pod_s_spectral/LEDGER.md",
+    "runs/phase1/pod_v_verify/c7-v-w2/submission.json",
+    "runs/phase1/pod_v_verify/c7-v-w1/submission.json"
+   ],
+   "exact_checks": [
+    "w2 audited H2 proof line-by-line and exhaustive checks; independently verified exact rational rho_2 certs (C5=2,C7=3,C5^2=5) with Fraction LDL; exact alpha(C5xC7)=7 MILP; lead's K1,5 violation solver artifact shown",
+    "w1 independently verified H2 algebra; exact alpha(C5)=2 theta=5 squeeze rho_2(C5^2)=5; supermultiplicativity proof; product ratios <=1.00000004 small pairs",
+    "w4 structural rational checks: local redundancy theta<10/3; rho_OC/rho_clq/powers equal theta; VSC recomputation matches record"
+   ],
+   "proof_gaps": [
+    "H3 constant C unproved; F_2(C7)<theta not proved (values theta-tight empirically); rho_2(C7^2) certified interval still above 10; no strict closure"
+   ],
+   "claims_solution": false,
+   "notes": [
+    "Late overclaims in Pod S root docs flagged by w2: README says unqualified 'F_2 theta-tight'; POD_REPORT/LEDGER say 'not a spectral point' (not proved); BLOCKER 'equivalent to d(G)=theta/rho_2 bounded' is only sufficient via R<=d(G)d(H); w4 'Bucket-27 kills rho_2 theta-tight independently of H2/H3' scope overreach (prior theorem for weaker Terwilliger theta_3, not rho_2). Corrected wording adopted here; no Theta bound claimed."
+   ]
+  },
+  {
+   "id": "P1-RESULT-L",
+   "pod": "L (phase1)",
+   "title": "Pod L phase1: weighted-theta ceiling, perfect-conflict no-go, m=1 classification, m=2/3 screens, quotient reduction; L* OPEN",
+   "claim": "Pod L phase1 results: (1) universal weighted-theta compression ceiling theta_w(G_A)<=theta(C7)^m for every realized block system; R_m(A)<=theta; (2) perfect-conflict no-go: no block system with perfect conflict graph G_A (including s<=4) is theta-tight; (3) exact m=1 classification: theta_w=theta only for all-7-singletons system (analytic + computer-assisted; 1317 families/72 types/68 perfect); (4) m=2 catalog: 83,181 maximal codes, 980 maximum 10-codes, 3 orbits; theta_w screens numeric conditional (separated-pair merges theta_w~theta^2; includes 10-code merges lower); (5) m=3: eight 49-vertex quotient graphs Q_H with theta(Q_H)=theta^3/7~5.2167547527 and alpha(Q_H)=4; one quotient independently verified (diff 4e-11); conditional reduction Theta(Q_H)=theta(Q_H) => Theta(C7)=theta (capacity open); (6) w2 systematic box-avoiding linear codes (4,6,10) and (5,7,12) exhaustively verified (728 and 2186 nonzero u, 0 bad), rates 3.214096 and 3.111529 = known D values; prior-art; row-type set-cover reduction invalid and retracted; D7(5) open {12,13}; no density >2.5; (7) w3 flat representation G1=I+u1 A(C7) etc, defect identity tautological at block level, refuted proposed no-go classes; no unconditional all-m impossibility expected (universal singleton block system has theta_w=theta^m, R_m=Theta); L* remains OPEN with no theta-tight block system. theta_w-tight != capacity-tight.",
+   "verdict": "VALID_FRAGMENT / PROVED_FRAGMENT (weighted-theta ceiling, perfect no-go, m=1 classification, exact catalogues, conditional quotient reduction); L* OPEN; NO complete proof",
+   "files": [
+    "runs/phase1/pod_l_lower/PHASE1_RESULTS.md",
+    "runs/phase1/pod_l_lower/BLOCKER.md",
+    "runs/phase1/pod_v_verify/c7-v-w4/submission.json",
+    "runs/phase1/pod_v_verify/c7-v-w1/submission.json"
+   ],
+   "exact_checks": [
+    "w4 verified w3 flat rep G1 rank5 eigs, c.u=theta^-1/2 err 2.2e-16; w5 Q_H |S|=26 alpha=4 theta=5.21675475278=theta^3/7 diff 4e-11; w2 systematic witnesses exact (w1 independently checked 728 and 2186 vectors)",
+    "m=2 980 max 10-codes and histogram 83181 independently checked (w4, phase0 w4)",
+    "w1 reproduced exact KKT and theta_w relations; no R_m=theta construction"
+   ],
+   "proof_gaps": [
+    "No theta-tight block system; no all-m impossibility; quotient capacity Theta(Q_H) open; systematic code density not improved"
+   ],
+   "claims_solution": false
+  },
+  {
+   "id": "P1-RESULT-E",
+   "pod": "E (phase1)",
+   "title": "Pod E phase1: TRMI(1/8) and EOH(9/20,1/2) still conditional/open; only EOH local-KKT fails; U3 retracted; EOH enlargements refuted",
+   "claim": "Pod E phase1 results: (1) no all-n proof of TRMI(1/8) or EOH(9/20,1/2); no global counterexample inside stated windows at n=3/4; (2) correction to Phase-0 synthesis: at exact strict-local KKT points S62/S65 (n=3,s=3/5), EOH fails (ratios .340542,.358362<.45) but TRMI(1/8) HOLDS (ratios .127298,.137190>.125), TRMI(1/7) fails; other local scans n=3 s=.56/.58/.60 find no TRMI violation; TRMI may be KKT/SOSC-accessible, EOH needs global minimality; (3) w3 draft non-crystallinity Lemma U3 had a sign error (alpha_n>m1^{-n} => 1/alpha_n<m1^n, not m1^n<1/alpha_n); retracted in final Pod E docs; non-crystallinity on (u1,1) remains OPEN; (4) EOH is refuted as KKT/local inequality and for every interval enlargement containing s>=0.70 by certified-global n=2 crystal points (exact ratio .301900 at s=.70); stated window [0.56,0.60] internal to liquid phase; n=2 S20 branch crosses 0.45 near .612057, TRMI(1/8) S16 crossing ~.6595; (5) sharp constants/values: n=1 exact global min ratios TRMI .3093796 (s=u1), EOH .6800359 (s=.56); n=2 KKT .1636008/.4688713; n=3 p* .1452883/.4521595; margins +.02029/+0.002159; improved conditional bounds (correct arithmetic, hypotheses unproved): TRMI(1/8)->Theta<=3.3093664483, TRMI(1/7)->3.3078383416, EOH->3.3165633946 (w4/w3); (6) new proved all-n facts: exact cap-defect KL identity, Delta>=Renyi>=Lambda/n (too weak), product stability of EOH, DNN floor vartheta^{-n} for all n/s>=u1, gap 2.579%/3.705% at s=3/5, no n=2/n=3 global certificate; (7) weighted-C5 track correctly remains NOT A PROOF ROUTE (compliance confirmed). No complete proof.",
+   "verdict": "CONDITIONAL / OPEN (no all-n proof; finite/exact calibration and corrections only; EOH refuted locally/outside window, TRMI survives local KKT); NO complete proof",
+   "files": [
+    "runs/phase1/pod_e_entropy/PHASE1_RESULTS.md",
+    "runs/phase1/pod_e_entropy/BLOCKER.md",
+    "runs/phase1/pod_e_entropy/LEDGER.md",
+    "runs/phase1/pod_v_verify/c7-v-w4/submission.json",
+    "runs/phase1/pod_v_verify/c7-v-w1/submission.json"
+   ],
+   "exact_checks": [
+    "w4 recomputed exact ratios n1 .310747/.689267, n2 .163601/.468871, n3 p* .145288/.452159 from exact rational weights; S62/S65 ratios .127298/.137190 >.125 and EOH .340542/.358362<.45",
+    "w1 exact KKT re-solve p* m=2218112/77998197 margins TRMI +0.0227323, EOH +0.00077747; phase1 w2 n=3 rational points s=14/25,29/50 exact KKT margins positive; w4 n2 branch/crystal exact KKT",
+    "w4 caught U3 sign error; Pod E final docs retracted U3 and corrected S62/S65; w5 PTC harness 15/15 PASS; conditional bounds TRMI/EOH recomputed independently by w4 and w3"
+   ],
+   "proof_gaps": [
+    "All-n global-minimizer TRMI/EOH inequalities unproved; p* global optimality open; U3 retracted so non-crystallinity open; no global counterexample in window"
+   ],
+   "claims_solution": false
+  },
+  {
+   "id": "P1-RESULT-A",
+   "pod": "A (phase1)",
+   "title": "Pod A phase1: Theta_box PRIOR_ART Stage-27; clique covers 14/49 exact; r_+(C7^4)<=146 root 3.482>theta; G_p no sub-theta value; Stage27 rank-24 floor refuted",
+   "claim": "Pod A phase1 results: (1) Theta_box closure + block-simplex lift are prior Stage-27/Stage-18 art (spectrum_proposals.md lines ~266,270-272,278,291-292,309,335-348; Stage18 dossier); treated as PRIOR_ART restatement; finite rank-10 witness same as Stage-18/Stage-18UB; (2) exact clique covers: bar chi(C7^2)=14 (LP 12.25/MILP 14), bar chi(C7^3)=49 (slice bound + explicit 49-box cover verified 343/343, boxes cliques); heuristic 59-cover valid nonoptimal; (3) block-simplex lift: explicit integer strict-Gram V in Z^{2401x146}, verified full Gram rank 146, diag positive, 5,570,320 nonedge pairs strictly negative => r_+(C7^4)<=146, Phi_box(C7^4)<=147, fourth root 147^{1/4}=3.482005>theta (NOT a beat); target r_+(C7^4)<=120 impossible within this lift (m>=ceil((7/2)^3)=43 => rank=3m-1>=128); truncation k<=115 loses strict negativity, k=120 optimization fails (max nonedge positive, crash); clique-cover lift rate in [3.5,~3.659]>theta structurally; (4) G_p: laws valid; d=2 clique representation N_7 (N^2=2N, rank7, singular values all 2) gives G_p(C7)<=3.5*2^p (3.512151 at p=.005, 3.548858 .02, 3.751207 .1, 4.020444 .2, 4.949747 .5, exact 7 p>=1), all >theta; p->0 limit 3.5; no sub-theta block matrix found across block-circulant d<=7, d2/d3 Monte Carlo, DE, PSD weighted cliques, seeded basins; lower rigorous only corridor 3.25884 / alpha-based; G_p>=H_f=3.5 open; (5) NEW prior-art correction: Stage27 Thm 3.2(1) rank-24 floor for every D7xD7-invariant PSD matrix on C7^2 is REFUTED: w2 symmetric floor n=2=16, w5 explicit 49x49 Gram D7 wr S2 (hence D7xD7)-invariant rank16, max nonedge -0.029607, lambda_min -6.1e-15; 24 is only rank of canonical M2; (6) G_p>=n^p for p<1 episode: w4 draft counterexample (U=stacked unitaries M=UU* giving n^{p/2}) arithmetically wrong (singular values n multiplicity d -> n^p); Pod A final docs corrected to open/unrefuted; valid lower bounds are C5 sqrt5, C5^2 5, C7 corridor 3.25884 (n^p neither proved nor refuted; do not cite as lower bound); (7) Pod A root docs complete at 13:42 (PHASE1_RESULTS/PHASE1_LEDGER/PHASE1_BLOCKER/ROSTER); phase-0 errata wording (hom law direction, integer shorthand, etc.) mostly carried, see w5 audit.",
+   "verdict": "PRIOR_ART + PROVED_FRAGMENT (exact clique covers, r_+ C7^4<=146 finite only, rank-16 refutation of Stage27 floor); G_p remains CONDITIONAL/OPEN with no sub-theta value; NO complete proof",
+   "files": [
+    "runs/phase1/pod_a_algebraic/PHASE1_RESULTS.md",
+    "runs/phase1/pod_a_algebraic/PHASE1_LEDGER.md",
+    "runs/phase1/pod_a_algebraic/PHASE1_BLOCKER.md",
+    "runs/phase1/pod_v_verify/c7-v-w5/submission.json",
+    "runs/phase1/pod_v_verify/c7-v-w1/submission.json"
+   ],
+   "exact_checks": [
+    "w5 independently verified w1 rank-146 Gram (all 5,570,320 nonedges negative, rank 146), 49-box C7^3 cover (343/343), G_p clique matrix N^2=2N rank7 sigma=2, clique covers 14/49 by HiGHS/MILP; refuted Stage27 rank-24 floor with rank16 invariant Gram (R=15 infeasible delta -0.02644, R=16 feasible +0.029607), independently re-solved type MILP",
+    "w1 verified clique cover 14/49, clique d=2 witness exact, C7^4 rank146 not re-verified; corrected G_p n^p statement; all phase1 exact claims audited no other false exact claim",
+    "Theta_box prior-art exact lines cited in w5 submission/prior_art_phase1.txt; root STATUS acknowledges"
+   ],
+   "proof_gaps": [
+    "No G_p(C7)<theta explicit block matrix or dual lower bound >=theta; Theta_box power law r_+(C7^{2k})<=11^k-1 unproved; r_+(C7^4)<=120 not reached and lift structurally cannot; Stage27 rank-24 floor refuted but symmetric Gram rank16 >>theta; no complete proof"
+   ],
+   "claims_solution": false
+  },
+  {
+   "id": "P1-W1-REPRO",
+   "pod": "V (w1 exact reproduction harness)",
+   "title": "w1 phase1 exact reproduction/extension: floor(theta^d) d<=20, exact KKT margins, 16/16 D4 certs, dominance witnesses, pod claims audited",
+   "claim": "c7-v-w1 phase1 extended shannon_calib (exact rational interval ln/entropy, simplex KKT, Schatten-p charpoly/Sturm brackets, PSD sign-rank verifier, tensor dominance audit, overclaim cases) and independently reproduced critical exact facts: cubic/bracket, floor(theta^d) d=1..20 [3,11,36,121,401,1333,4424,14677,48696,161557,535995,1778254,5899655,19573094,64937012,215439395,714756218,2371323266,7867261438,26100955285], non-Perron; MS-QUAD-47 exact refutation; Pod E m1(3/5)=31/101, p* exact KKT with off-support slack 1833619/1949954925, certified TRMI +0.0227323 and EOH +0.00077747 margins; Pod T dominance witnesses exact ((A x B x C)T=D4, maps-only rank64 at two primes) and all 16 D4 certs; Pod A rank-10 Gram exact and G_p d=2 clique witness; Pod L exact systematic codes 728/2186 vectors 0 bad. Found Pod A draft G_p>=n^p 'counterexample' arithmetically wrong; Pod A corrected final docs to open/unrefuted. Status: ALL_PHASE1_SELFTESTS_PASSED, ALL_PHASE0_CRITICAL_FACTS_INDEPENDENTLY_REPRODUCED, HASHES_AND_HYGIENE_OK, hash manifest sha256 dd11f1ef...; no complete proof found in audited materials.",
+   "verdict": "VALID_FRAGMENT (independent exact reproductions/audit; no new solution claim)",
+   "files": [
+    "runs/phase1/pod_v_verify/c7-v-w1/submission.json",
+    "runs/phase1/pod_v_verify/c7-v-w1/README.md",
+    "runs/phase1/pod_v_verify/c7-v-w1/outputs/selftest_phase1.txt",
+    "runs/phase1/pod_v_verify/c7-v-w1/outputs/phase1_claim_audit.json"
+   ],
+   "exact_checks": [
+    "selftest_phase1 ALL_PASS; hashes manifest dd11f1ef7f28485488bcc2e7ef36b49ac9d91ceb10a2415fb620e397b17a7d05",
+    "16/16 D4 certs exact; maps-only Jacobian rank64; p* exact KKT margins; floor(theta^d) d<=20"
+   ],
+   "proof_gaps": [],
+   "claims_solution": false
+  },
+  {
+   "id": "P1-CORR-REGISTER",
+   "pod": "V (phase1 corrections register)",
+   "title": "Phase-1 adversarial corrections register (recorded so false claims cannot propagate)",
+   "claim": "Corrections established in Phase 1: (a) Phase-0 synthesis/POD_REPORT statement 'both TRMI and EOH fail at S62/S65' is wrong: TRMI(1/8) HOLDS at S62/S65 (.127298/.137190>.125) and arguably all scanned local KKT n=3 points; only EOH fails (.340542/.358362<.45); both points non-global (m>.m_pstar). (b) Pod E w3 draft U3 non-crystallinity proof has a sign error (alpha_n>m1^{-n} implies 1/alpha_n<m1^n, not m1^n<1/alpha_n); U3 retracted in final Pod E docs; non-crystallinity open. (c) Pod T lead dominance_d4.py docstring 'full Jacobian rank 64 implies open dominance' is insufficient/false as a general criterion (dT columns only give codimension projection); open dominance needs MAPS-ONLY rank 64; witnesses pass maps-only rank 64 so generic Q>=4 theorem stands. (d) Pod A G_p>=n^p for p<1: draft w4 'counterexample' via stacked unitaries is wrong (singular values n mult d -> n^p); Pod A final docs corrected to open/unrefuted; n^p is neither proved nor refuted; do not use as lower bound. (e) Stage27 Thm 3.2(1) rank-24 floor for D7xD7-invariant PSD sign matrices on C7^2 REFUTED by explicit rank-16 D7 wr S2-invariant Gram (w2/w5); 24 only canonical M2 rank. (f) Theta_box closure prior art Stage-27 (not new). (g) Pod T w5 early singleton-only maximality test mistakenly printed False for 77 families; actual inclusion-maximal yes (fixed). (h) PHASE1_RESULTS Pod T 'all tested sparse candidates have exact Q>=4' must read 'all except three O34_allones numeric-only'. (i) Pod S w2 phase0 README / phase1 assignment cohom order parenthetical reversed; correct G<=_c H iff hom(Gbar->Hbar) (declared in Pod S LEDGER P17); Pod E weighted-C5 remains NOT A PROOF ROUTE; TRMI/EOH C1 unaffected. (j) Pod S root docs late overclaims: README unqualified 'F_2 theta-tight' vs POD_REPORT/PHASE1_RESULTS correctly 'strong numerical evidence'; README/POD_REPORT/LEDGER/P5 assert 'F_2 is not a spectral point / not a valid spectral point' which is NOT proved (only not shown; exact multiplicativity/additivity open; supermultiplicativity does not refute exact multiplicativity); BLOCKER 'equivalent to d(G)=theta/rho_2 bounded?' only sufficient via R<=d(G)d(H); w4 Bucket-27 fixed-level theta-tightness kill of rho_2 scope-overreaches (prior theorem for weaker Terwilliger theta_3 hierarchy, not automatically plain level-2 Lasserre rho_2; extra lift unverified).",
+   "verdict": "REFUTED (erroneous subclaims/errata recorded and corrected; does not affect corridor/no-solution status)",
+   "files": [
+    "runs/phase1/pod_v_verify/c7-v-w4/submission.json",
+    "runs/phase1/pod_v_verify/c7-v-w3/submission.json",
+    "runs/phase1/pod_v_verify/c7-v-w5/submission.json",
+    "runs/phase1/pod_v_verify/c7-v-w1/submission.json",
+    "runs/phase1/pod_e_entropy/PHASE1_RESULTS.md",
+    "runs/phase1/pod_a_algebraic/PHASE1_RESULTS.md"
+   ],
+   "exact_checks": [
+    "w4 independent TRMI/EOH ratios at S62/S65; w5 PTC harness confirms; w1 exact KKT",
+    "w4 caught U3 sign error; Pod E final docs retract; w1 verified 16/16 certs and Pod A final G_p wording corrected; w5 rank16 Gram explicit"
+   ],
+   "proof_gaps": [],
+   "claims_solution": false
+  }
+ ]
+}

@@ -1,0 +1,188 @@
+{
+  "agent": "c7-a-w2",
+  "role": "Phase 2 direct worker, Pod A (lead c7-pod-a), task-62, tree tree-6be26c8968d658d3; focus G_p only",
+  "objects": [
+    {
+      "name": "Block-circulant (Z7-equivariant) d-representation G_p functional",
+      "definition": "d-representation M of C7: blocks M_vv=I_d, M_uv=0 for ordered non-edges. Block-circulant: M_{(i,a),(j,b)}=B_{j-i}[a,b], B_0=I_d, B_{+-1}=B_pm free, B_{+-2}=B_{+-3}=0. Unitarily (DFT) M ~= (+)_{m=0}^6 S_m, S_m=I_d+omega^m B_+ + omega^{-m} B_-. G_p(G)=inf_{d,M} ||M||_p^p/d, ||M||_p^p=sum sigma_i^p.",
+      "laws": {
+        "normalization": "alpha(G)<=G_p(G)<=G_p^bc(C7) witness value (7/2)2^p; G_p(G)=n for p>=1; G_p->H_f as p->0+.",
+        "monotonicity": "induced-subgraph monotone (prior).",
+        "submultiplicativity": "G_p(G box H)<=G_p(G)G_p(H) via Kronecker product (prior)."
+      },
+      "calibration": {
+        "G_p_C7_window": "3.2588407547461085 <= G_p(C7) <= (7/2)2^p for 0<p<1 (prior Phase1; witness N_7 d=2)",
+        "witness_N7": {
+          "B_plus": "E_{01}",
+          "B_minus": "E_{10}",
+          "rank": 7,
+          "nonzero_singular_values": "2 (multiplicity 7)",
+          "value": "(7/2)2^p"
+        },
+        "symbol_singular_values_verified": "[2,0] for all 7 symbols",
+        "exact_identities": "sum_m S_m=7I_d; sum_m S_m^*S_m=7(I+B_+^*B_+ + B_-^*B_-), verified to 1e-15",
+        "p1_p2": "G_1=G_2=7 (identity attains); p>=1 G_p=7; p->0+ G_0+=7/2"
+      }
+    },
+    {
+      "name": "Block-circulant G_p lower bounds (new)",
+      "definition": "Fourier objective F_p(B_+,B_-)=(1/d)sum_m tr((S_m^*S_m)^{p/2}). L_p(d)=(3d-1+(4d+1)^p)/d from rank+interlacing+nuclear.",
+      "laws": {
+        "normalization": "L_p(d)<=G_p^bc(C7)<= (7/2)2^p for 0<p<1, all d.",
+        "monotonicity": "none",
+        "submultiplicativity": "none"
+      },
+      "calibration": {
+        "L_p_formula": "L_p(d)=(3d-1+(4d+1)^p)/d (inf over relaxed singular-value constraints; 3d singular values >=1 from independent 3-set principal I_{3d}; rank>=ceil(7d/2); sum sigma>=7d; extremizer 3d-1 at1, one at4d+1, remaining rank values ->0+)",
+        "L_p_at_p0.5": {
+          "d2": 4.0,
+          "d3": 3.8685,
+          "d5": 3.7165,
+          "d10": 3.5403,
+          "d20": 3.4,
+          "witness": 4.9497474683
+        },
+        "note": "L_p(d) strictly below witness; generic spectral inequalities insufficient for all-d optimality",
+        "similarity_orbit": "For every block-diagonal invertible D, D N_7 D^{-1} has rank 7 and nonzero eigenvalues 2^7; Weyl prod sigma>=2^7 => sum sigma^p>=7*2^p => G_p>=(7/2)2^p on the orbit (proved). 200 random similarities: min log product 6.104>7log2=4.852; min p=.5 p-sum 10.857>9.899 witness."
+      }
+    },
+    {
+      "name": "Structured/non-circulant numerical G_p searches (new)",
+      "definition": "Analytic-gradient L-BFGS-B multistart over block-circulant d=2,3,4, Hermitian B_-=B_+^*, reflection B_-=B_+, general non-circulant d=2,3 complex representations.",
+      "laws": {
+        "normalization": "all reported values are feasible upper bounds on G_p(C7); comparisons to witness (7/2)2^p.",
+        "monotonicity": "none",
+        "submultiplicativity": "none"
+      },
+      "calibration": {
+        "witness_d2": {
+          "p0.02": 3.5488581793,
+          "p0.05": 3.6234272334,
+          "p0.1": 3.7512071189,
+          "p0.2": 4.0204442425,
+          "p0.5": 4.9497474683,
+          "p0.8": 6.0938539431
+        },
+        "bc_d3_best": {
+          "p0.02": 5.02487861,
+          "p0.05": 5.72935342,
+          "p0.1": 5.29325298,
+          "p0.2": 5.51636588,
+          "p0.5": 5.6867911,
+          "p0.8": 6.3725054
+        },
+        "bc_d4_best": "equals witness at p0.02,0.05,0.1,0.2,0.5,0.8 (padded N_7)",
+        "hermitian_d2_best": "equals witness p0.05,0.1,0.2,0.5",
+        "reflection_d2_best": {
+          "p0.05": 6.079688,
+          "p0.1": 5.622262,
+          "p0.2": 5.688948,
+          "p0.5": 5.99329
+        },
+        "general_noncirculant_d2_best": "equals witness p0.05,0.1,0.2,0.5 (complex multistart)",
+        "general_noncirculant_d3_best": {
+          "p0.05": 6.662952,
+          "p0.1": 6.587548,
+          "p0.2": 7.0,
+          "p0.5": 6.010662
+        },
+        "d1_best": {
+          "p0.05": 5.063162,
+          "p0.1": 5.129587,
+          "p0.2": 5.272581,
+          "p0.5": 5.789645,
+          "p0.8": 6.457366
+        },
+        "no_beat_of_witness_found": true
+      }
+    },
+    {
+      "name": "Symmetrisation / twisted phase / gauge results (new)",
+      "definition": "Cyclic averaging bar M=(1/7)sum_r (P^r otimes I_d) M (P^r otimes I_d)^-1; gauge D M D^-1 with D diagonal unitary.",
+      "laws": {
+        "normalization": "bar M preserves d-representation axioms; ||bar M||_p<=||M||_p for p>=1 (norm convexity); for 0<p<1 ||.||_p^p nonconvex and averaging can increase objective.",
+        "monotonicity": "none",
+        "submultiplicativity": "none"
+      },
+      "calibration": {
+        "gauge_invariance_max_singular_diff": 1.427630226633016e-16,
+        "symmetrisation_counterexample": {
+          "M": "I+lambda E_{0,1} (d=1 representation)",
+          "lambda100_p0.5": {
+            "M_p_sum": 15.1004949384,
+            "avg_p_sum": 26.4656213246,
+            "ratio": 1.7526327072
+          },
+          "lambda100_p0.1": {
+            "ratio": 1.2656262067
+          },
+          "lambda20_p0.3": {
+            "ratio": 1.2229413831
+          },
+          "lambda9_p0.5": {
+            "ratio": 0.9952225684
+          }
+        },
+        "conclusion": "No general symmetrisation to block-circulant without increasing G_p for p<1; block-circulant restriction is genuine."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "P2-FOURIER",
+      "statement": "Exact Z7-Fourier reduction: block-circulant M is unitarily equivalent to (+)_m S_m, S_m=I_d+omega^m B_+ + omega^-m B_-, with sum_m S_m=7I_d and sum_m S_m^*S_m=7(I+B_+^*B_++B_-^*B_-); G_p optimization reduces to F_p(B_+,B_-)=(1/d)sum_m ||S_m||_p^p for all d.",
+      "status": "proved",
+      "evidence": "README section1; numeric identities to 1e-15 in outputs/gp_exact_and_inequalities.json."
+    },
+    {
+      "id": "P2-EXACT",
+      "statement": "Exact values: G_p(C7)=7 for all p>=1 (identity attains), G_2=7, G_0^+(C7)=H_f(C7)=7/2, witness N_7 gives G_p(C7)<=(7/2)2^p for all p>0; N_7 symbols rank1 eigenvalue2.",
+      "status": "proved",
+      "evidence": "README section1; outputs/gp_exact_and_inequalities.json, outputs/gp_blockcirculant_explore.json; prior Phase1 clique certificate."
+    },
+    {
+      "id": "P2-LOWER",
+      "statement": "Rigorous block-circulant lower bound G_p^bc(C7) >= L_p(d)=(3d-1+(4d+1)^p)/d for 0<p<1 and all d (rank>=ceil(7d/2), 3d singular values>=1 by interlacing from independent 3-set principal matrix I_{3d}, nuclear>=7d). Similarity orbit of N_7 satisfies G_p>=(7/2)2^p exactly by Weyl+AM-GM.",
+      "status": "proved",
+      "evidence": "README section1/3; outputs/gp_exact_and_inequalities.json (L table; Weyl random checks)."
+    },
+    {
+      "id": "P2-NUM",
+      "statement": "Extensive multistart optimisation finds no block-circulant (or Hermitian/reflection/general non-circulant) representation beating (7/2)2^p: d=2 (block-circulant, Hermitian, general non-circulant) return witness values exactly at tested p; d=3,5,7 worse; d=4 equals witness; reflection subfamily worse; d=1 worse; general d=3 worse.",
+      "status": "numerical",
+      "evidence": "scripts/gp_blockcirculant_explore.py, scripts/gp_symmetry_general.py; outputs/gp_blockcirculant_explore.json, outputs/gp_symmetry_general.json; floating-point L-BFGS multistart, not global optimality proofs."
+    },
+    {
+      "id": "P2-SYM",
+      "statement": "For 0<p<1 cyclic averaging cannot be used to reduce G_p to block-circulant: explicit d=1 representation M=I+lambda E_{0,1} has ||M||_p^p=15.1005 vs cyclic average 26.4656 (ratio 1.7526) at lambda=100,p=1/2; averaging can increase or slightly decrease depending on lambda (ratio 0.9952 at lambda=9). For p>=1 averaging is norm-decreasing but G_p=n trivial. Gauge/twisted phase D M D^{-1} preserves all singular values.",
+      "status": "proved",
+      "evidence": "README section3; outputs/gp_blockcirculant_explore.json symmetrization_counterexample; outputs/gp_symmetry_general.json gauge_invariance."
+    },
+    {
+      "id": "P2-WHETHER",
+      "statement": "Block-circulant class can ever beat (7/2)2^p: OPEN; no beat found in all computed families (d<=7 block-circulant, d=2 general). Conjecture: G_p^{bc}(C7)=(7/2)2^p (and G_p(C7)=(7/2)2^p for 0<p<=1 in the block class). Missing proof: F_p(B_+,B_-)>=(7/2)2^p d for all d,p in (0,1).",
+      "status": "conjecture",
+      "evidence": "All numeric evidence in outputs; generic lower bound L_p(d) is strictly weaker."
+    }
+  ],
+  "blockers": [
+    "Prove sum_m tr((S_m^*S_m)^{p/2}) >= (7/2)2^p d for all d>=1, 0<p<1, B_pm in M_d(C), with S_m=I_d+omega^m B_+ + omega^{-m} B_-. Equivalent all-d block-circulant optimality; needed dual inequality interpolating rank and nuclear at symbol level.",
+    "L_p(d)=(3d-1+(4d+1)^p)/d (proved) is strictly below witness; no stronger rigorous lower bound known in the class.",
+    "Global optimality of numerical minima not certified (floating-point nonconvex L-BFGS); no exact rational certificate for d=2 optimality beyond witness value.",
+    "Symmetrisation fails for p<1, so non-block-circulant minimisers cannot be reduced to block-circulant by averaging; whether general (non-circulant) d can beat witness remains open (numerically d=2 equals witness)."
+  ],
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/gp_blockcirculant_explore.py",
+    "scripts/gp_symmetry_general.py",
+    "scripts/gp_exact_and_inequalities.py",
+    "outputs/gp_blockcirculant_explore.json",
+    "outputs/gp_blockcirculant_explore.log",
+    "outputs/gp_symmetry_general.json",
+    "outputs/gp_symmetry_general.log",
+    "outputs/gp_exact_and_inequalities.json",
+    "outputs/gp_exact_and_inequalities.log"
+  ],
+  "verdict": "Exact Fourier reduction and closed forms (G_p=7 for p>=1, G_0+=7/2, witness (7/2)2^p) proved. Rigorous all-d block-circulant lower bound L_p(d)=(3d-1+(4d+1)^p)/d proved but weaker than witness; similarity-orbit optimality proved via Weyl+AM-GM. Extensive structured computations (block-circulant d=2..7, Hermitian/reflection, general non-circulant d=2,3, d=1) find no beat of (7/2)2^p; d=2 block/Hermitian/general all equal witness. Cyclic averaging fails for p<1 (explicit counterexample ratio 1.7526), so block-circulant restriction is genuine. Whether block-circulant can ever beat (7/2)2^p is open; missing lemma: F_p(B_+,B_-)>=(7/2)2^p d for all d,p."
+}

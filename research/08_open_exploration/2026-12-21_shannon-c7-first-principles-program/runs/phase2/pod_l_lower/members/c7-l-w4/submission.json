@@ -1,0 +1,69 @@
+{
+  "name": "c7-l-w4",
+  "role": "direct worker, Pod L phase 2 — exact certification engine for Q_H",
+  "direction": "Independent reconstruction of all eight 49-vertex quotient graphs Q_H, exact alpha(Q_H)=4, theta(Q_H) SDP and rational dual certificate, isomorphism classes, alpha(Q_H^2) bounds, and audit of phase-2 sibling candidates.",
+  "status": "phase2 certification/audit complete; alpha(Q_H^2) remains in [20,27]; no capacity claim; w1 q2_milp.json flagged invalid",
+  "claims": [
+    {
+      "id": "P2-W4-1",
+      "statement": "All eight H=<(1,b,c)>, bc=+-1, reconstructed independently. Quotient label (x0,x1,x2)->(x1-x0*b,x2-x0*c) in Z7^2 gives connection set |S_H|=26, symmetric, no zero; Q_H is simple 49-vertex 26-regular graph with 637 edges and 3038 triangles; adjacency matrices recorded.",
+      "status": "exact integer verification",
+      "evidence": ["scripts/01_qh_exact.py", "outputs/qh_exact.json"]
+    },
+    {
+      "id": "P2-W4-2",
+      "statement": "There are 4 distinct connection sets S_H, paired as [[0,7],[1,6],[2,5],[3,4]]; all 8 Q_H are linearly isomorphic under GL(2,7) (explicit matrices recorded); linear stabilizer size 6, affine automorphism subgroup order 294. All 8 have identical spectrum (11 distinct eigenvalues, multiplicities sum 49).",
+      "status": "exact GL search + numerical spectrum",
+      "evidence": ["outputs/qh_exact.json", "outputs/qh_exact.txt"]
+    },
+    {
+      "id": "P2-W4-3",
+      "statement": "alpha(Q_H)=4 exactly for all eight: exact integer bitset counts of independent k-sets k=0..6 are 1,49,539,1372,735,0,0; explicit independent 4-set witnesses recorded; highspy MILP independently returns kOptimal objective 4, gap 0 for each H. Matches w1 num_indep4=735.",
+      "status": "exact + MILP cross-check",
+      "evidence": ["outputs/qh_exact.json", "outputs/qh_exact.txt"]
+    },
+    {
+      "id": "P2-W4-4",
+      "statement": "theta(Q_H) CLARABEL SDP: all 8 values <=5.2167547948 (within 4.2e-8 of exact theta(C7)^3/7=5.216754752740535), primal/dual residuals recorded (~1e-12 or smaller, min eig ~-1.3e-9). Exact rational dual certificate for representative H=(1,2,3) with eps=1e-5, denominator limit 1e8: rational upper bound 437986921/83956736 = 5.216816921038951, rebuilt rational slack exactly PSD by Fraction LDL^T; valid for all 8 by isomorphism. Rational certificate runtime 193s (long but completed).",
+      "status": "numerical SDP with exact rational dual upper bound for representative (transferred by isomorphism)",
+      "evidence": ["outputs/qh_exact.json", "scripts/qh_engine.py", "scripts/01_qh_exact.py"]
+    },
+    {
+      "id": "P2-W4-5",
+      "statement": "alpha(Q_H^2) bounds for all eight isomorphic Q_H: 20 <= alpha(Q_H^2) <= 27. Lower 20 from w1 ILS points and w5 index witness, both decoded and exactly verified with 190 pairs/0 conflicts; GL(2,7) maps transfer the 20-set to all 8; exact lift to C7^6 gives 980-word code verified with 0 conflicts for every H, rate 980^(1/6)=3.151647804529<theta. Upper 27 from exact theta^6/49 bracket (27<theta^6/49<28, numeric 27.2145301502409). Own greedy lower17, lead18 verified, lead16 verified.",
+      "status": "lower exact verified all8; upper exact rational theta bound",
+      "evidence": ["scripts/02_qh2_bounds.py", "outputs/qh2_bounds.json", "outputs/qh2_bounds.txt"]
+    },
+    {
+      "id": "P2-W4-6",
+      "statement": "Cross-worker phase2 audit: w1 isomorphism claims agree (4 distinct S, one GL class, stabilizer6, 735 indep4); w1 greedy17/ils20 verified; w1 q2_milp.json INVALID (reported 10-set has 3 conflicting pairs, not independent; malformed constraint matrix likely) and must not be used; w1 q2_delsarte_lp infeasible (no bound). w2 theta=theta'=5.2167547527405 (no Schrijver gain); Q2 theta=27.2145301502405=theta^2; complement theta=49/theta; Haemers diagonal ranks40/45/46 no tightening. w3 orbit LP Q2=theta^2 (no improvement), spectra all equal. w5 alpha4 witness verified, Q2 witness20 verified, lifted980 verified; Q3 product80 reported not re-run. Lead qh_basic S/edges/triangles match; lead Q2 candidates 18 and16 verified.",
+      "status": "independent exact/numerical audit; one invalid sibling artifact flagged",
+      "evidence": ["scripts/03_cross_worker_phase2.py", "outputs/cross_worker_phase2.json", "outputs/cross_worker_phase2.txt"]
+    }
+  ],
+  "evidence": [
+    "README.md",
+    "scripts/qh_engine.py",
+    "scripts/01_qh_exact.py",
+    "scripts/02_qh2_bounds.py",
+    "scripts/03_cross_worker_phase2.py",
+    "outputs/qh_exact.json",
+    "outputs/qh_exact.txt",
+    "outputs/qh2_bounds.json",
+    "outputs/qh2_bounds.txt",
+    "outputs/cross_worker_phase2.json",
+    "outputs/cross_worker_phase2.txt",
+    "outputs/SHA256SUMS.txt"
+  ],
+  "blockers": [
+    "alpha(Q_H^2) exact value remains open in [20,27]; no sibling Schrijver/Haemers/Delsarte bound improved the theta(Q_H)^2 upper bound.",
+    "theta SDP values are numerical; exact rational dual certificate is for H=(1,2,3) (eps=1e-5, upper 5.216816921...) and transfers only by the explicit isomorphism; no exact algebraic theta value certificate is claimed.",
+    "w1 q2_milp.json is invalid as a Q_H^2 independent-set bound (3 conflicts; not repaired by this worker).",
+    "No theta-tightness of Q_H (i.e. whether Theta(Q_H)=theta(Q_H)) is decided."
+  ],
+  "next_steps": [
+    "Lead: use P2-W4-1..6; flag w1 q2_milp.json as invalid and do not cite it.",
+    "To shrink alpha(Q_H^2) upper below27, seek an exact Schrijver/Lasserre/Haemers/weighted-clique-cover certificate; to raise lower above20, run stronger Q_H^2 independent-set search.",
+    "If an all-n theta-tightness proof or refutation of Q_H is pursued, the current exact data are alpha=4, theta=5.21675475274..., Q_H^2 in [20,27]."
+  ]
+}

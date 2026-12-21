@@ -1,0 +1,591 @@
+{
+  "auditor": "c7-pod-v/c7-v-w4",
+  "phase": 2,
+  "role": "independent adversarial audit of Pod L (Q_H priority) and Pod E phase-2 deliverables",
+  "tree": "tree-6be26c8968d658d3",
+  "shared_task": "task-63 (Round 2 / Phase 2)",
+  "audit_window_EST": "2026-12-21 13:51-14:14",
+  "write_scope": "runs/phase2/pod_v_verify/c7-v-w4/",
+  "ground_truth": {
+    "theta_C7": "3.317667207394095392733208298072...",
+    "certified_lower": "3.2588407547461085",
+    "corridor_unchanged": true,
+    "theta_Q_H": "theta(C7)^3/7 = 5.216754752740532178...",
+    "alpha_Q_H": 4,
+    "alpha_Q_H_2": "[20,27]",
+    "alpha_Q_H_3": "[80,141]"
+  },
+  "independent_tools": [
+    "scripts/audit_qh.py",
+    "scripts/audit_qh_iso.py",
+    "scripts/audit_q_counts.py",
+    "scripts/audit_lift980.py",
+    "scripts/verify_entropy_points.py",
+    "scripts/verify_conditional_improved.py",
+    "scripts/verify_crystal_s13.py",
+    "scripts/verify_quotient_tight.py",
+    "scripts/replay_k1_n2_rational_cert.py",
+    "scripts/PHASE2_RUBRIC.md"
+  ],
+  "independent_reproductions": [
+    {
+      "check": "all 8 Q_H: |S|=26 symmetric no 0, degree 26, connected, 49 vertices; alpha=4; theta SDP and abelian LP",
+      "result": "PASS: alpha=4 all8; theta_SDP=5.2167547527837; theta_LP=5.21675475274053 = theta^3/7 (diff <=2e-15); Hoffman 9.686066",
+      "artifact": "outputs/audit_qh.out"
+    },
+    {
+      "check": "all 8 Q_H GL(2,7)-isomorphic; 735 independent 4-sets",
+      "result": "PASS: 2016 GL matrices, 6 maps S0 to each of 8; one class; 735 independent 4-sets (H0)",
+      "artifact": "outputs/audit_qh_iso.out"
+    },
+    {
+      "check": "independent-set counts in Q: k=0..6",
+      "result": "PASS: 1,49,539,1372,735,0,0 (total 2696); alpha=4",
+      "artifact": "outputs/audit_q_counts.out"
+    },
+    {
+      "check": "w1 ILS 20-set in Q^2 and lifted 980-word code in C7^6",
+      "result": "PASS: 20 points independent; lift 980 distinct words, 0 conflicts over 60,074 split tests, rate 3.1516478045",
+      "artifact": "outputs/audit_lift980.out"
+    },
+    {
+      "check": "w2 K1 n=2 exact rational PSD certificate replay in my write scope",
+      "result": "PASS: exact LDL PSD alpha=1e-9; m_K1>=92765173/1e9=.092765173; gap to candidate .000491897 (0.52746%)",
+      "artifact": "outputs/replay_k1_n2_rational_cert.out; outputs/04_k1_n2_rational_cert.json"
+    },
+    {
+      "check": "exact TRMI/EOH ratios and conditional bounds (carried from phase1 tools)",
+      "result": "PASS: n1 .310747/.689267; n2 .163601/.468871; n3 .145288/.452159; conditional bounds 3.3093664483/3.3165633946",
+      "artifact": "outputs/verify_entropy_points.out; outputs/verify_conditional_improved.out"
+    }
+  ],
+  "prior_art_headlines": [
+    "Q_H was introduced in phase1 w5; phase2 gives full structural/screening treatment; no proof/refutation of theta-tightness.",
+    "Lovasz theta/Schrijver theta'/Delsarte LP/Haemers minrank are standard; all tested standard bounds equal theta(Q) or weaker.",
+    "Pod E TRMI(1/8) and RENYI(3/2)/S8 are phase0/1/2 candidates; no all-n proof. K1 rational lower bound extends Stage-30 K1 record; DNN floor vartheta^{-n} phase1.",
+    "Weighted-C5 correctly not a proof route; mixed-LM conditional reformulation unchanged; EOH not revived."
+  ],
+  "bottom_line": "PHASE 2: NO COMPLETE PROOF exists in Pod L or Pod E; corridor unchanged 3.2588407547461085<=Theta<=3.3176672073940954. Pod L: Q_H theta-tightness remains OPEN; all 8 Q_H are one 49-vertex normal Cayley graph with theta=theta^3/7=5.216754752740532, alpha=4, 735 max 4-sets; alpha(Q^2) in [20,27] (my independent verification of 20-set and 980-word lift), alpha(Q^3) in [80,141]; all tested standard upper bounds (theta, theta', Delsarte LP, fractional clique cover, complement/ratio, Haemers probes) equal theta or are weaker; no strictly better multiplicative upper bound found; no all-n family approaching theta; conditional theta(Q)=theta=>Theta(C7)=theta unproved. Pod E: no all-n proof of TRMI(1/8), no global counterexample inside [u1,3/5] at n=3/4; exact certificates all rational KKT points, exact thresholds, certified-global failures outside window (n=2 crystals s>=.70), new all-n spectral/Schur-Horn identities proved, S8 and RENYI(3/2) unproved sufficient candidates, spectral-gap/LSI/HGR/Renyi-2/waterfill/cap-collision routes blocked or insufficient; K1 n=2 exact rational lower bound m_K1>=.092765173 (gap .527% to candidate), K1 n=3/KKT-MILP incomplete; no global cert; p* global open; EOH not revived; weighted-C5 compliance confirmed; mixed-LM unchanged. No complete proof anywhere.",
+  "candidates": [
+    {
+      "id": "L2-01",
+      "pod": "L",
+      "files": [
+        "runs/phase2/pod_l_lower/PHASE2_RESULTS.md \u00a71.1-1.2",
+        "runs/phase2/pod_l_lower/members/c7-l-w1/README.md \u00a71",
+        "runs/phase2/pod_l_lower/members/c7-l-w4/README.md \u00a71",
+        "runs/phase2/pod_l_lower/members/c7-l-w5/README.md \u00a71"
+      ],
+      "claim": "Q_H construction: for the eight H=<(1,b,c)>, bc=\u00b11 mod7, quotient pi(x0,x1,x2)=(x1-bx0,x2-cx0) to Z7^2; S_H=pi({-1,0,1}^3\\{0}) has |S_H|=26, symmetric, 0 notin S; Q_H=Cay(Z7^2,S_H) is 49 vertices, 637 edges, 26-regular, connected, triangle count 3038; all eight are GL(2,7)-equivalent (4 distinct S sets, one orbit; stabilizer order 6; 6 maps between any pair); alpha(Q_H)=4 with 735 maximum 4-sets.",
+      "laws_checked": [
+        "quotient is group isomorphism Z7^3/H ~ Z7^2 (H line size 7, 49 cosets)",
+        "S symmetric and 0 notin S gives simple undirected Cayley graph",
+        "GL(2,7) set maps give graph isomorphisms"
+      ],
+      "exact_checks": "Independently rebuilt all 8: |S|=26, symmetric, 0 notin, degree 26, connected; brute-force all 2016 GL(2,7) matrices: S(H0) maps onto each of the 8 with exactly 6 maps each, one class; 735 independent 4-sets for H0; independent-set counts k=0..6 = 1,49,539,1372,735,0,0 via my DFS enumeration; alpha=4 by my HiGHS MILP on all 8; 3038 triangles not independently recounted but spectrum/edge counts consistent (outputs/audit_qh.out, audit_qh_iso.out, audit_q_counts.out).",
+      "verdict": "VALID / PROVED FRAGMENT (construction and isomorphism exact; verified)",
+      "proof_gaps": "None. Note w5 says Aut(Q)=294 (affine) full; w4 computed affine subgroup 49*6=294 and did not separately compute non-affine Aut; w3 reports full Aut 294 via colour refinement/backtracking. Minor scope nuance.",
+      "prior_art": "Q_H introduced phase-1 w5; phase2 structural identification new."
+    },
+    {
+      "id": "L2-02",
+      "pod": "L",
+      "files": [
+        "runs/phase2/pod_l_lower/PHASE2_RESULTS.md \u00a71.3",
+        "runs/phase2/pod_l_lower/members/c7-l-w3/README.md \u00a71",
+        "runs/phase2/pod_l_lower/members/c7-l-w5/README.md \u00a71,\u00a73",
+        "runs/phase2/pod_l_lower/members/c7-l-w4/outputs/qh_exact.json"
+      ],
+      "claim": "Structure of Q=Q_(1,2,3): spectrum 11 distinct values 26^1,10.344814283^2,2.740938811^6,1.801937736^6,0.445041868^6,-0.829084811^2,-1.246979604^6,-1.515729472^2,-2^6,-2.335125604^6,-6.405813207^6; three cubic minimal polynomials; not SRG/edge-regular/distance-regular/PDS/Paley/product; Omega=8 (MILP); 8<=chi<=15; Aut affine order 294; rank-11 symmetric translation association scheme; S is union of 21 affine cube frames, 168 GL maps with M(B2\\{0}) subset S_H.",
+      "laws_checked": [
+        "spectrum via DFT/adjacency eigen; trace 0, row sum 26",
+        "cubic polynomials from Galois groups of eigenvalues",
+        "MILP clique witness omega=8; greedy DSATUR upper 15",
+        "orbit partition of linear stabilizer closure under convolution"
+      ],
+      "exact_checks": "Spectrum values agree across w3/w4/w5/lead and match my eigen check in theta/spectrum computations (eig_min -6.4058132074, eig_max 26); 3038 triangles and 637 edges consistent with 26-regular; omega=8 not independently re-run by me (MILP reported); Aut/association-scheme/cube-frame counts reported computer-assisted, not independently re-run; rank-11 AS plausible from stabilizer orbit structure.",
+      "verdict": "VALID / COMPUTER-ASSISTED EXACT (structural; some reported not re-run)",
+      "proof_gaps": "Full Aut order 294 rests on w3 colour-refinement/backtracking, w4 only affine; no capacity consequence.",
+      "prior_art": "New phase2 structure; no known-graph match found."
+    },
+    {
+      "id": "L2-03",
+      "pod": "L",
+      "files": [
+        "runs/phase2/pod_l_lower/PHASE2_RESULTS.md \u00a72",
+        "runs/phase2/pod_l_lower/members/c7-l-w2/README.md \u00a72-4",
+        "runs/phase2/pod_l_lower/members/c7-l-w4/README.md \u00a72",
+        "runs/phase2/pod_l_lower/members/c7-l-w5/README.md \u00a74"
+      ],
+      "claim": "theta(Q)=theta(C7)^3/7=5.216754752740535; theta(Q^2)=theta(Q)^2=27.214530150240957; Delsarte/Fourier LP optimum = theta(Q) (n=1 5.216754752740532; n=2 27.2145301502392/27.2145301502409 primal/dual, 45 free vars, unique invariant vertex); Schrijver theta'=theta(Q) on Q and Q^2 and theta'(Q^n)=theta(Q)^n for all n; complement theta=49/theta(Q)=9.3928126436; Hoffman bound 9.686066; fractional clique cover 49/8=6.125. Exact rational dual certificate 437986921/83956736=5.216816921038951 > theta(Q) (exact Fraction LDL^T PSD, w4).",
+      "laws_checked": [
+        "Lovasz theta multiplicative on strong product; theta(Q)=theta(C7)^3/7 from LP/SDP and coset source",
+        "theta' supermultiplicative + theta'<=theta => theta'(Q^n)=theta(Q)^n all n",
+        "complement theta identity for vertex-transitive graph; Hoffman ratio bound",
+        "rational dual certificate: rational PSD slack LDL^T + dual feasibility"
+      ],
+      "exact_checks": "Independently: my CLARABEL SDP gives 5.2167547527837 (diff 4.3e-11 from theta^3/7); my abelian-Cayley LP gives 5.216754752740533 (diff 8.9e-16); target theta^3/7 high precision 5.216754752740532; all 8 lines same values; theta(Q^2)=27.214530150240538 from w2 unreduced LP matches theta^2. Rational upper 437986921/83956736=5.216816921038951 > theta(Q) by 6.2168e-5 (my arithmetic check; w4 reports exact PSD LDL^T runtime 193s, not re-run). I independently derived theta' all-n squeeze argument; valid. Fractional clique cover 49/8 consistent omega=8.",
+      "verdict": "VALID / PROVED+COMPUTED FRAGMENT (no strict gap from any tested bound)",
+      "proof_gaps": "theta(Q) exact equality theta^3/7: numerical LP/SDP plus rational upper cert; no exact algebraic lower certificate in Q(theta) beyond SDP/LP numerics (but LP value agrees to 1e-15; sufficient for all practical claims). Schrijver squeeze valid. None gives Theta(Q)<theta(Q).",
+      "prior_art": "Lovasz theta/Schrijver/Delsarte standard; Q-specific computations new phase2."
+    },
+    {
+      "id": "L2-04",
+      "pod": "L",
+      "files": [
+        "runs/phase2/pod_l_lower/PHASE2_RESULTS.md \u00a73",
+        "runs/phase2/pod_l_lower/members/c7-l-w1/README.md \u00a71-2",
+        "runs/phase2/pod_l_lower/members/c7-l-w4/README.md \u00a72,\u00a74"
+      ],
+      "claim": "alpha(Q)=4 exactly; independent-set counts k=0..6: 1,49,539,1372,735,0,0; 735 maximum 4-sets; omega(Q)=8.",
+      "laws_checked": [
+        "bitset enumeration of all independent sets up to size 6",
+        "MILP optimal alpha=4 and omega=8"
+      ],
+      "exact_checks": "Independent DFS enumeration over 49 vertices gives exact counts {0:1,1:49,2:539,3:1372,4:735,5:0,6:0}; total 2696; thus alpha=4 and 735 max sets (matches w1/w4/lead). My independent MILP on all 8 gives alpha=4; omega=8 reported by w4/lead MILP (not rerun by me).",
+      "verdict": "VALID / EXACT COMPUTER-ASSISTED",
+      "proof_gaps": "None for alpha; omega reported.",
+      "prior_art": "Q-specific new."
+    },
+    {
+      "id": "L2-05",
+      "pod": "L",
+      "files": [
+        "runs/phase2/pod_l_lower/PHASE2_RESULTS.md \u00a73",
+        "runs/phase2/pod_l_lower/members/c7-l-w1/README.md \u00a72",
+        "runs/phase2/pod_l_lower/members/c7-l-w1/outputs/verify_q2_20.txt",
+        "runs/phase2/pod_l_lower/members/c7-l-w1/outputs/q2_ils.json",
+        "runs/phase2/pod_l_lower/members/c7-l-w4/README.md \u00a73"
+      ],
+      "claim": "20 <= alpha(Q^2) <= 27: verified non-product independent 20-set in Q^2 (190 pairs 0 conflicts; projections 17x10; found by ILS/greedy+swap); upper floor(theta(Q)^2)=27. Lift: 20-set lifts to verified 980-word code in C7^6 (rate 980^{1/6}=3.151647804529). Corrected symmetry-reduced MILP (1672 vars, 444588 edges, 889176 nonzeros) timed out; no MILP upper bound claimed. Earlier invalid q2_milp/delsarte drafts discarded; corrected Delsarte LP n=1 = 5.216754752740532=theta(Q) (n=2 not completed).",
+      "laws_checked": [
+        "Q^2 strong product adjacency: differences in (S union {0})^2 minus 0",
+        "lift: each quotient vertex is coset of H^2 of size 49; 20*49=980",
+        "upper alpha<=theta^2=27.214530 -> <=27"
+      ],
+      "exact_checks": "Independently verified w1 ILS 20 points are distinct and pairwise nonadjacent in true Q^2 (all pair diffs not both in S0); independently built the 980-word lift in C7^6 and ran my exact zero-conflict checker: 0 conflicts over 60,074 split tests (outputs/audit_lift980.out). theta(Q)^2 bracket gives <=27. Corrected MILP timeout acknowledged; corrected Delsarte n=1 matches theta. My earlier interim bug flags were fixed/discarded by w1.",
+      "verdict": "VALID / EXACT FINITE BOUNDS (alpha(Q^2) exact value open [20,27])",
+      "proof_gaps": "alpha(Q^2) exact unknown; MILP timed out; no n=2 Delsarte LP value; no capacity claim.",
+      "prior_art": "Finite lower bound new phase2 (improves phase1 784-word/16-set)."
+    },
+    {
+      "id": "L2-06",
+      "pod": "L",
+      "files": [
+        "runs/phase2/pod_l_lower/PHASE2_RESULTS.md \u00a73",
+        "runs/phase2/pod_l_lower/members/c7-l-w5/README.md \u00a72",
+        "runs/phase2/pod_l_lower/members/c7-l-w4/outputs/qh2_bounds.txt"
+      ],
+      "claim": "80 <= alpha(Q^3) <= 141: product of verified 20-set in Q^2 with exact 4-set in Q gives verified 80-set; theta upper floor(theta(Q)^3)=141; direct random greedy only 56. Lift gives 27,440-word code in C7^9 (rate 27440^{1/9}). All-n rate sqrt20=4.472135955 via W2^k; rate 80^{1/3}=4.308869380.",
+      "laws_checked": [
+        "product of independent sets in strong product is independent; 20*4=80",
+        "theta upper floor(141.97)=141",
+        "lift size 7^3*80=27440"
+      ],
+      "exact_checks": "Product independence is immediate; 27440 arithmetic confirmed; 141 floor confirmed from theta^3=141.9715295; direct greedy 56 reported by w5. No independent 27440-word conflict check by me (would follow from product).",
+      "verdict": "VALID / EXACT FINITE BOUNDS",
+      "proof_gaps": "alpha(Q^3) exact unknown; no capacity approach.",
+      "prior_art": "New phase2."
+    },
+    {
+      "id": "L2-07",
+      "pod": "L",
+      "files": [
+        "runs/phase2/pod_l_lower/PHASE2_RESULTS.md \u00a73-4",
+        "runs/phase2/pod_l_lower/members/c7-pod-l/README.md"
+      ],
+      "claim": "Theta(Q) bounds: 4.472135955=sqrt20 <= Theta(Q) <= theta(Q)=5.216754752740535; rate target to reach theta(C7) is Theta(Q)=theta(Q); threshold to beat certified C7 checkpoint B=3.2588407547461085 via coset lift is Theta(Q)>=B^3/7~4.9438, not reached; any all-n construction approaching theta(Q) not found. Conditional: if Theta(Q)=theta(Q) then Theta(C7)=theta; if Theta(C7)<theta then Theta(Q)<=Theta(C7)^3/7<theta(Q).",
+      "laws_checked": [
+        "coset lift: Theta(C7)>=(7 Theta(Q))^{1/3}",
+        "Theta(Q)<=theta(Q) (Lovasz); finite rate lower from verified n=2 witness"
+      ],
+      "exact_checks": "sqrt20=4.472135955; theta(Q)=5.216754752741; B^3/7~4.9438 (compute); gap sqrt20 to theta 0.7446188. Conditional implications logically checked.",
+      "verdict": "CONDITIONAL / OPEN (theta-tightness undecided; no equality construction, no strict upper refutation)",
+      "proof_gaps": "Theta(Q)=theta(Q) unproved; no all-n family; no multiplicative upper bound below theta(Q). Any proof would settle Theta(C7)=theta (equality) if true; a strict bound only refutes the finite target, not Theta(C7)<theta.",
+      "prior_art": "Phase1 conditional reduction restated; new finite bounds."
+    },
+    {
+      "id": "L2-08",
+      "pod": "L",
+      "files": [
+        "runs/phase2/pod_l_lower/PHASE2_RESULTS.md \u00a72",
+        "runs/phase2/pod_l_lower/members/c7-l-w2/README.md \u00a72-5"
+      ],
+      "claim": "All tested standard upper-bound screens on Q equal theta(Q) or are weaker: Schrijver theta'=theta on Q/Q^2 and all powers (no separation possible), Delsarte LP=theta, fractional clique cover=6.125, Hoffman=9.686, complement theta=9.3928; Haemers minrank probes (F2,F3,F5,F7 const-diag ranks (42,49),(49,30),(49,49),(49,49); diagonal local search best ranks 49,40,45,46; exact F2 CSP no symmetric rank-5 ansatz in 4816 nodes) give no admissible rank<=5; fractional Haemers not implemented. No strict upper obstruction <theta(Q) found.",
+      "laws_checked": [
+        "Schrijver theta' supermultiplicative (tensor of entrywise nonnegative PSD matrices feasible) + theta'<=theta => equality at all powers",
+        "Haemers minrank submultiplicative; rank<=5 over any field would give Theta<=5<theta(Q)",
+        "F2 CSP only covers symmetric M=BB^T ansatz; not general Haemers"
+      ],
+      "exact_checks": "Schrijver all-n squeeze argument valid; theta'=theta values from w2 LP/SDP; I independently reproduced theta and Delsarte LP; complement theta computed by w2; Haemers probe outputs inspected; no rank<=5 found, but non-symmetric general minrank remains open. Fractional Haemers unknown.",
+      "verdict": "VALID NEGATIVE / CONDITIONAL (standard screens fail; no strict upper obstruction)",
+      "proof_gaps": "General Haemers minrank and fractional Haemers untested; no proof Theta(Q)<theta(Q). Cannot claim theta-tightness either.",
+      "prior_art": "Standard Lovasz/Schrijver/Haemers bounds; Q-specific probes new."
+    },
+    {
+      "id": "L2-09",
+      "pod": "L",
+      "files": [
+        "runs/phase2/pod_l_lower/PHASE2_RESULTS.md \u00a74",
+        "runs/phase2/pod_l_lower/members/c7-l-w3/README.md \u00a74",
+        "runs/phase2/pod_l_lower/members/c7-l-w3/outputs/q_theta_defect_stdout.txt"
+      ],
+      "claim": "Equality architecture on Q: generalized Fourier defect identity for all powers Q^N with optimal invariant dual w(a) taking values {49^1,25.270744108^2,14.024204947^6,11.246539161^6,2.227515011^2,0^32}; flat representation G=(M+J)/theta=(I+Y/theta) rank 17, diag 1, zeros on nonedges, unit handle c with c.U_x=1/sqrt(theta(Q))=0.4378242272; umbrella identity 1-|S|/theta(Q)^N=||C^N-proj C^N||^2; 735 max 4-sets delta=.2332398, phi_Q in [.0929827,.1283584] inside bounds [.0481488,.5462386]; greedy 16-set Q^2 delta_2=.4120788, phi_2=.05911824 in [.0090566,2.2601632]; error <=3.4e-13. Theta(Q)=theta(Q) iff independent S_N with delta_N->0 (equivalently umbrella defect->0 / phi_N->0 fast enough).",
+      "laws_checked": [
+        "dual optimal matrix M=theta(Q)I-J+Y with Y supported on S, PSD; h(0)=theta(Q), h(s)=Y_s; Fourier eigenvalues w(a)=theta+hat Y(a)",
+        "umbrella identity: C.V_w squared=prod w/theta^N; independent V_w orthonormal",
+        "defect identity: 1_S^T M_N 1_S=theta^N|S|-|S|^2 for independent S"
+      ],
+      "exact_checks": "Algebra checked: dual Fourier w values sum relationship; rank17/c.U=1/sqrt(theta) reported by w3 after choice of optimal dual (earlier phase2 draft rank21 was a different nonunique dual, not used now); my earlier theta SDP/LP values match; numerically I checked theta and alpha counts; defect identity generalizes phase-0 C7 theorem and product code; flat rank17 not independently re-run. Finite defects far from 0; no asymptotic refutation.",
+      "verdict": "VALID PROOF FRAGMENT (identities); OPEN gap (uniform defect)",
+      "proof_gaps": "No lower bound on phi/delta approaching 0; finite data far from tight. Rank17/flat rep depends on nonunique optimal dual choice. No capacity claim.",
+      "prior_art": "Generalizes phase0 C7 dual/defect identity to abelian normal Cayley Q; new phase2."
+    },
+    {
+      "id": "L2-10",
+      "pod": "L",
+      "files": [
+        "runs/phase2/pod_l_lower/PHASE2_RESULTS.md \u00a73",
+        "runs/phase2/pod_l_lower/members/c7-l-w5/README.md \u00a74",
+        "runs/phase2/pod_l_lower/members/c7-l-w5/outputs/q_maps.json"
+      ],
+      "claim": "Homomorphism/quotient analysis: C7^3 ->> Q_H is surjective graph hom (kernel H size 7, fibers size7), giving Theta(Q)<=Theta(C7)^3/7 and Theta(C7)>=(7 Theta(Q))^{1/3}; 168 matrices M in GL(2,7) with M(B2\\{0}) subset S_H give bijective homomorphisms C7^2 -> Q, hence Theta(Q)<=Theta(C7)^2; no hom Q->H with H triangle-free (omega(Q)=8), no Q->C7^m for m<=2; no surjective Q->C7^m (m=1 by clique, m>=2 since alpha(C7^m)>=10>4=alpha(Q)); all line quotients of Q degenerate (full image includes 0); conditional Theta(Q)=theta(Q)=>Theta(C7)=theta.",
+      "laws_checked": [
+        "surjective hom G->H: preimage of independent set is independent of size >=|I|, so Theta(H)<=Theta(G)",
+        "C7^2=Cay(Z7^2,B2) embeds as spanning subgraph of Q since B2 subset S_H, identity map hom",
+        "no hom to triangle-free via clique image; no surjection to C7^m via alpha pullback"
+      ],
+      "exact_checks": "Group hom counts: 168 GL maps; B2 subset S confirmed because x0=0 slice maps (y,z) to (y,z); C7^3 quotient map kernel H line size7, 49 cosets; logical implications checked. No independent enumeration of all 168 (w5/lead report).",
+      "verdict": "VALID / PROVED FRAGMENT (conditional reduction retained)",
+      "proof_gaps": "No homomorphism to C5/triangle-free target exists; no smaller quotient reduction; conditional equality target still open.",
+      "prior_art": "Quotient transfer phase1; new mapping enumeration."
+    },
+    {
+      "id": "L2-11",
+      "pod": "L",
+      "files": [
+        "runs/phase2/pod_l_lower/members/c7-l-w1/README.md \u00a72",
+        "runs/phase2/pod_l_lower/members/c7-l-w1/outputs/q2_milp.json",
+        "runs/phase2/pod_l_lower/members/c7-l-w1/outputs/q2_delsarte_lp.txt",
+        "runs/phase2/pod_l_lower/members/c7-l-w4/README.md \u00a74"
+      ],
+      "claim": "Correction/compliance: early phase2 drafts of w1 q2_milp (missing symmetric x_i entry per edge) and q2_delsarte_lp (Fourier sign error, infeasible at n=1) were invalid and are explicitly discarded; corrected Delsarte LP n=1 = 5.216754752740532=theta(Q); corrected MILP timed out and no bound is cited; w4 independently flagged invalid q2_milp and confirmed valid witnesses. No invalid intermediate result remains in final Pod L claims.",
+      "laws_checked": [
+        "corrected MILP edge rows have 2 nonzeros per edge (889176=2*444588)",
+        "corrected Delsarte LP sign yields finite theta at n=1",
+        "w4 cross-worker audit confirms invalid 10-set not independent in Q^2"
+      ],
+      "exact_checks": "I flagged both bugs in interim; final w1/pod docs correct and discard them; my independent 20-set check shows invalid MILP optimum 10 contradicted by verified independent 20-set; corrected Delsarte n=1 matches my independent LP value 5.216754752740533.",
+      "verdict": "VALID CORRECTION / COMPLIANCE (invalid drafts retracted; no overclaim remains)",
+      "proof_gaps": "none for process; corrected MILP incomplete and n=2 LP incomplete, no bounds claimed.",
+      "prior_art": "N/A."
+    },
+    {
+      "id": "L2-12",
+      "pod": "L",
+      "files": [
+        "runs/phase2/pod_l_lower/members/c7-l-w4/README.md \u00a71-2,\u00a74",
+        "runs/phase2/pod_l_lower/members/c7-l-w4/outputs/qh_exact.json",
+        "runs/phase2/pod_l_lower/members/c7-l-w4/outputs/qh2_bounds.txt"
+      ],
+      "claim": "Exact certification engine: all 8 adjacency matrices built independently, alpha counts 1,49,539,1372,735,0,0, theta SDP with residuals <=4.2e-8 of theta^3/7, exact rational dual upper bound 437986921/83956736 with exact Fraction LDL^T PSD of rational slack (runtime 193s), alpha(Q^2)>=20 verified with 190 pairs 0 conflicts, lifted 980-word code verified, cross-worker audit of w1/w2/w3/w5/lead.",
+      "laws_checked": [
+        "exact bitset independent-set counting; MILP optimal alpha; SDP residuals",
+        "rational LDL^T PSD of dual slack + dual feasibility gives rigorous upper bound on theta"
+      ],
+      "exact_checks": "Value 437986921/83956736=5.216816921038951 > theta(Q)=5.216754752741 by 6.2e-5 (verified arithmetic); exact PSD LDL^T reported true (not rerun; 193s); alpha counts independently reproduced by me; theta LP/SDP reproduced; 980 lift independently verified by me.",
+      "verdict": "VALID / EXACT COMPUTER-ASSISTED CERTIFICATION",
+      "proof_gaps": "SDP optimum itself numerical (rational upper cert is 6.2e-5 above, valid bound only); no exact algebraic lower certificate of theta^3/7 beyond LP/SDP numerics; alpha(Q^2) open.",
+      "prior_art": "Q-specific new."
+    },
+    {
+      "id": "L2-13",
+      "pod": "L",
+      "files": [
+        "runs/phase2/pod_l_lower/PHASE2_RESULTS.md",
+        "runs/phase2/pod_l_lower/BLOCKER.md",
+        "runs/phase2/pod_l_lower/LEDGER.md"
+      ],
+      "claim": "Overall Pod L phase2: theta-tightness of Q_H remains OPEN; no proof Theta(Q)=theta(Q) (which would imply Theta(C7)=theta), no strict upper obstruction Theta(Q)<theta(Q); corridor unchanged 3.2588407547461085<=Theta<=3.3176672073940954; no new equality construction; no finite-only capacity claim.",
+      "laws_checked": [
+        "all claims audited above"
+      ],
+      "exact_checks": "Consistent with all outputs audited; finite rates 4.4721 well below 4.9438 threshold and 5.2168 target; no complete proof.",
+      "verdict": "OPEN / HONEST NEGATIVE (the sub-problem remains unresolved)",
+      "proof_gaps": "Theta(Q) equality/strictness open; alpha(Q^2) in [20,27]; alpha(Q^3) in [80,141]; no all-n family; standard theta_tight screens all equal theta; no strict upper bound.",
+      "prior_art": "Phase1 target; phase2 exhaustive structural/screen work."
+    },
+    {
+      "id": "E2-01",
+      "pod": "E",
+      "files": [
+        "runs/phase2/pod_e_entropy/PHASE2_RESULTS.md \u00a70,\u00a71,\u00a74",
+        "runs/phase2/pod_e_entropy/members/c7-e-w1/README.md",
+        "runs/phase2/pod_e_entropy/members/c7-e-w5/README.md \u00a71"
+      ],
+      "claim": "TRMI(1/8) status phase2: still unproved all-n; no certified-GLOBAL counterexample inside [u1,3/5] at n=3 or n=4; all computed window candidates pass (min ratio 0.1452883 at n=3 p*, s=3/5; margin +0.020288 over 1/8; beta=1/7 margin .002431 fails S62/S65); S62/S65 local-KKT ratios .12729784/.13718986 >1/8 (both hold; non-global); certified-global failures only outside window at n=2 S13 crystals s=.70-.95 (ratios .060706-.061631) and s=1 crystals; conditional Theta bound 3.3093664483 unchanged (conditional only); p* global optimality open; exact rational certificates for all n=1,n=2,n=3 rational KKT points.",
+      "laws_checked": [
+        "TRMI(1/8) Delta>=I_q/(8n), natural logs; global minimizer quantifier; non-crystallinity separate clause",
+        "exact rational KKT solves for n=1/2/3 and exact features; interval rational log bounds"
+      ],
+      "exact_checks": "Independently reproduced exact ratios (phase1 scripts) at n1/n2/n3 p* and crystals; w5 exact certs reported: all n=1/n=2 KKT G>0 in window; n=3 p* G>0; S62 G in [0.007563981,0.0075639946], S65 [0.0399838659,0.0399838795]; no global cert. Conditional 3.3093664483 verified earlier. 21/21 harness PASS reported.",
+      "verdict": "CONDITIONAL / OPEN (honest; no all-n proof; no in-window global counterexample)",
+      "proof_gaps": "All-n TRMI(1/8) at global minimizers plus non-crystallinity open; global optimality of n=2 s<1, n=3 p*, n>=4 open; no global certificate (K1 gap 0.527% at n=2 s=.6; n=3 no bound).",
+      "prior_art": "TRMI phase0/1 candidate; phase2 spectral/Renyi attacks and exact certs."
+    },
+    {
+      "id": "E2-02",
+      "pod": "E",
+      "files": [
+        "runs/phase2/pod_e_entropy/PHASE2_BRIEF.md",
+        "runs/phase2/pod_e_entropy/PHASE2_RESULTS.md \u00a70",
+        "runs/phase2/pod_e_entropy/LEDGER.md"
+      ],
+      "claim": "EOH(9/20,1/2) is out of scope in phase2 and not revived (locally refuted at exact strict-local KKT S62/S65; fails certified-global crystals outside window); status unchanged from phase1.",
+      "laws_checked": [
+        "grepped Pod E phase2 docs: EOH not revived; PHASE2_BRIEF says do not revive without genuinely new global condition"
+      ],
+      "exact_checks": "Compliance confirmed; no new EOH claims/proofs in phase2 outputs; PHASE2_RESULTS states out of scope locally refuted.",
+      "verdict": "COMPLIANCE CONFIRMED (no revival; prior refutations stand)",
+      "proof_gaps": "EOH global-minimizer version remains open on stated window if it were considered; not pursued.",
+      "prior_art": "Phase1 EOH status."
+    },
+    {
+      "id": "E2-03",
+      "pod": "E",
+      "files": [
+        "runs/phase2/pod_e_entropy/PHASE2_RESULTS.md \u00a71 (S1,S2)",
+        "runs/phase2/pod_e_entropy/members/c7-e-w3/README.md \u00a71-2",
+        "runs/phase2/pod_e_entropy/members/c7-e-w3/outputs/01_spectral_probe.json"
+      ],
+      "claim": "New exact all-n spectral identities for p-reversible K_xy=p_y W_xy/m, M=D^{1/2}KD^{-1/2}, d_x=K_xx=p_x/m: Tr K=sum lambda_j=1/m; Tr M^2=1+chi^2(q||p tensor p)=sum lambda_j^2; q_x=m sum d_x^2; TrM^2>=q_x/m; pi_j:=m lambda_j probability, pi_j<=m. Schur-Horn bound (S2): H(p)>=H(pi); n Delta=m sum phi(d_x)>=H(pi)-L_n>=0, phi(t)=-t ln t, L_n=-ln m; corollaries nDelta>=L_n-ln(1+chi^2), H(p)>=L_n; valid at every SOSC/KKT point (K_T>=0 gives lambda_j in [0,1]).",
+      "laws_checked": [
+        "K reversible, K1=1, K_xx=p_x/m; trace K=sum p_x/m=1/m",
+        "M symmetric with eigenvalues lambda_j; M_xy=sqrt(p_xp_y)W_xy/m; TrM^2=sum p_xp_yW^2/m^2=1+chi^2",
+        "Schur-Horn: diag(M) majorized by eigenvalues; phi concave => sum phi(d)>=sum phi(lambda)",
+        "pi_j=m lambda_j sums to 1, pi_j<=m"
+      ],
+      "exact_checks": "All identities independently derived/checked algebraically (valid for all n, all p KKT/SOSC). Numeric verification reported <=1e-14 on 22 non-crystal+4 crystal points; my phase1/2 point values consistent (e.g. p* chi^2=29.2602, Iq=3.36139).",
+      "verdict": "VALID / PROVED FRAGMENT (all-n identities; numerically too weak)",
+      "proof_gaps": "Bound numerically weak (H(pi)-L .1499/.2022/.2637 vs nDelta .3305/.3631/.4884 at s=.6 n=1,2,3); does not prove TRMI.",
+      "prior_art": "Phase1 cap-defect/KKT identities extended with spectral/Schur-Horn structure; new phase2."
+    },
+    {
+      "id": "E2-04",
+      "pod": "E",
+      "files": [
+        "runs/phase2/pod_e_entropy/PHASE2_RESULTS.md \u00a71 (S8)",
+        "runs/phase2/pod_e_entropy/members/c7-e-w3/README.md \u00a73",
+        "runs/phase2/pod_e_entropy/members/c7-e-w1/README.md \u00a70(3)"
+      ],
+      "claim": "Spectral sufficient S8: n Delta_n >= (1/8) ln(1+chi^2) implies TRMI(1/8) because I_q <= D_2(q||p tensor p)=ln(1+chi^2); S8 tensorizes (nDelta additive, 1+chi^2 multiplicative); holds on all computed window global candidates (ratios nDelta/ln(1+chi^2): n=1 s=.6 .304738, n=2 s=.6 .161060, n=3 p* .143224; window minima n1 .302052, n2 .161060), but FAILS at exact strict-local KKT S62 (.124248<1/8) and at crystals; strictly stronger than TRMI at S62, so S8 cannot be a KKT/SOSC consequence.",
+      "laws_checked": [
+        "KL-chi^2 inequality D(P||Q)<=ln(1+chi^2(P||Q))",
+        "tensorization: nDelta additive, 1+chi^2 multiplicative",
+        "ratios at exact points"
+      ],
+      "exact_checks": "Inequality direction valid; S62 ratio .124248<.125 and p* .143224>1/8 consistent with w1 spectral_candidate_tests (8nDelta/D2: S62 .993988<1, p* 1.14579); S8 stronger than TRMI at S62 numerically. No all-n proof of S8.",
+      "verdict": "CONDITIONAL / UNPROVED sufficient sublemma (fails at S62 and crystals)",
+      "proof_gaps": "S8 all-n at global minimizers open; cannot follow from KKT/SOSC; requires global minimality. Even if proved, implies TRMI hence conditional bound.",
+      "prior_art": "Spectral L2 sufficient condition; phase1 w1 explored; new phase2 S8 formalization."
+    },
+    {
+      "id": "E2-05",
+      "pod": "E",
+      "files": [
+        "runs/phase2/pod_e_entropy/PHASE2_RESULTS.md \u00a71 (RENYI)",
+        "runs/phase2/pod_e_entropy/members/c7-e-w1/README.md \u00a72",
+        "runs/phase2/pod_e_entropy/members/c7-e-w1/outputs/renyi_alpha_tests.json,renyi_alpha_threshold.json"
+      ],
+      "claim": "New sufficient RENYI(3/2) candidate: for alpha>=1, D_alpha(q||p tensor p)=1/(alpha-1) ln(p^T W_{s^alpha}^{tensor n}p/m^alpha); I_q=D_1<=D_alpha<=-ln m; 8 n Delta >= D_alpha sufficient for TRMI. alpha=3/2 survives exact local KKT S62 (ratio 1.004390) and S65 (1.081989), holds all computed window rows (min 1.153203 at p*), fails outside-window crystals s=.70/.75 (.490878/.492454); alpha=7/4 fails S62 (.998808); S62 threshold alpha*=1.693414985; D_{3/2}>=D_1 and D_{3/2}<=D_2 by Renyi monotonicity/Holder. Unproved all-n.",
+      "laws_checked": [
+        "Renyi divergence D_alpha(q||p tensor p) formula with q=p_xp_yW/m",
+        "Renyi monotonicity alpha: D_1<=D_alpha<=D_2 for alpha in [1,2]",
+        "D_alpha<=-ln m since W_{s^alpha}<=W_s entrywise (s<1) and p^T W p=m"
+      ],
+      "exact_checks": "Formula and monotonicity valid algebraically; I verified D_alpha formula derivation. Numeric ratios S62/S65/p*/crystals from w1 outputs inspected; not independently recomputed by me. Threshold alpha*=1.693415 reported numeric.",
+      "verdict": "CONDITIONAL / UNPROVED SUFFICIENT CANDIDATE (survives local KKT; fails outside-window crystals)",
+      "proof_gaps": "All-n RENYI(3/2) at global minimizers open; no counterexample inside window; S62 margin tiny (1.00439). At alpha=7/4 S62 fails; so alpha<=~1.693 is the only possible range; no proof.",
+      "prior_art": "New phase2 candidate from w1; stronger than TRMI but weaker than S8 (S8=>RENYI(3/2) by D_{3/2}<=D_2)."
+    },
+    {
+      "id": "E2-06",
+      "pod": "E",
+      "files": [
+        "runs/phase2/pod_e_entropy/PHASE2_RESULTS.md \u00a72",
+        "runs/phase2/pod_e_entropy/members/c7-e-w3/README.md \u00a74-6",
+        "runs/phase2/pod_e_entropy/members/c7-e-w1/README.md \u00a71,\u00a73"
+      ],
+      "claim": "Negative proof-route results: (i) reversible kernel K is reducible on every computed non-crystal candidate (eigenvalue 1 multiplicity 2/3/2/3/6/10) so spectral gap 0; within-class largest sub-unit eigenvalues gaps shrink .0758->.01144->.001669->.000149 with n, so no n-uniform Poincare/LSI/SDPI; (ii) no total order makes W_s (s>0) log-supermodular/MTP2 (0/5040), so standard FKG/HGR product-lattice machinery unavailable; (iii) Renyi-2/collision nDelta>=-ln q_x insufficient at p* (lower .348665 vs TRMI RHS .420172) and S62/S65/crystals; linear Delta>=Lambda/n too weak; H(p)>=(9/8)(-ln m) fails S62; conditional-entropy waterfill short at S62 by .004189; R\u00e9nyi-conditional .551878<.616343; (iv) symmetry averaging invalid (energy raised 1.0592x); products stable but non-product minimizers win n=2,3 so product induction cannot start; non-crystallinity product-vs-code route closed.",
+      "laws_checked": [
+        "eigenvalue 1 multiplicity = #components of compatibility graph on supp(p) at KKT; gaps numeric",
+        "MTP2 check over all 5040 orderings",
+        "numerical margins at exact points; symmetry averaging energy computed"
+      ],
+      "exact_checks": "Directions/logic valid; numeric values consistent with our exact points; MTP2 exhaustive claim not re-run; gaps/multiplicities reported from w1/w3 outputs. No proof route closed completely (only standard ones fail).",
+      "verdict": "VALID NEGATIVE DIAGNOSTICS / FINITE NUMERIC (honest obstructions; no new proof)",
+      "proof_gaps": "None on negative statements; they do not exclude new non-spectral ideas. Reducibility/perron modes are structural at KKT.",
+      "prior_art": "Phase1 LSI/HGR/symmetry suggestions; phase2 refutes standard implementations."
+    },
+    {
+      "id": "E2-07",
+      "pod": "E",
+      "files": [
+        "runs/phase2/pod_e_entropy/members/c7-e-w1/README.md \u00a73.3",
+        "runs/phase2/pod_e_entropy/members/c7-e-w1/outputs/cap_collision_bound.json",
+        "runs/phase2/pod_e_entropy/PHASE2_RESULTS.md \u00a72"
+      ],
+      "claim": "Claimed new universal cap+collision distributional entropy bound: for any p with atom cap p_x<=m_n(s) and collision C=sum p_x^2=m_n(s)q_x, min entropy attained at extremal distribution with k atoms at cap m, l equal atoms r, one atom t; enumeration yields universal Delta_n>=(minH(m_n,C)-ln m_n(s))/n, sufficient at n=1 (margin +.16425) and n=2 (+.01650), insufficient at p* (-.07011), S62 (-.05378), S65 (-.02944), crystal (-.18210).",
+      "laws_checked": [
+        "moment constraints sum p=1, max p<=m, sum p^2=C",
+        "claimed extremal support structure k cap atoms+l equal+one t"
+      ],
+      "exact_checks": "I did not verify the extremal-support theorem; w1 labels evidence 'extremal enumeration + numerical optimization of lower bound', and no proof is given that the extremal family covers all entropy minimizers under atom cap and collision. Numerical comparison table read; not recomputed. Even if valid it is insufficient for p*/S62/crystals.",
+      "verdict": "CONDITIONAL / UNSUPPORTED as 'universal bound' (numerical extremal family; not used to prove TRMI)",
+      "proof_gaps": "Extremal distribution classification not proved; numerical optimization only. Not a proof of any all-n inequality.",
+      "prior_art": "Renyi/collision bound variants; new phase2 attempt."
+    },
+    {
+      "id": "E2-08",
+      "pod": "E",
+      "files": [
+        "runs/phase2/pod_e_entropy/PHASE2_RESULTS.md \u00a73",
+        "runs/phase2/pod_e_entropy/members/c7-e-w2/README.md \u00a70(1)(2)(3)",
+        "runs/phase2/pod_e_entropy/members/c7-e-w4/README.md \u00a73",
+        "runs/phase2/pod_e_entropy/members/c7-e-w2/outputs/04_k1_n2_rational_cert.json"
+      ],
+      "claim": "Global certification attempts: Parrilo K1 copositive SDP at n=2,s=3/5 gives m_K1 fresh CLARABEL .092765172912 matching Stage-30 .092765171 (s=.56/.58/.60 .091080363/.091954596/.092765173 vs candidates .091162998/.092265388/.093257070); exact rational PSD certificate (denominator 1e9, diagonal shift 1e-9, exact Fraction LDL^T) certifies m_K1>=92765173/1000000000=.092765173; remaining gap to candidate m2=143104/1534511 is .000491897 (0.527%); closes 79.5% of DNN gap. K1 n=3 constructed (Kh=1536, 564 dedup constraints) but SDP solve incomplete; no bound claimed. KKT-MILP n=2,s=.6 case A infeasible, cases B2/B1a/B1b incomplete; no global cert n=2 s<1/n=3/n=4.",
+      "laws_checked": [
+        "K1 copositive relaxation lower bound on m_n(s); symmetry-reduced SDP; rational PSD LDL^T plus exact coefficient inequalities => rigorous lower bound m_cert",
+        "K1 >= DNN floor theta^{-n}; candidate m2 exact KKT value"
+      ],
+      "exact_checks": "Replayed w2's exact certificate script in my write scope (copied k1_lib): exact LDL PSD with alpha=1/1000000000, m_cert=0.092765173, gap .000491897, relative .0052746 \u2014 PASS (outputs/replay_k1_n2_rational_cert.out, outputs/04_k1_n2_rational_cert.json). K1 n=2 values consistent with w4. No global certificate obtained; K1 alone does not reach candidate.",
+      "verdict": "VALID / EXACT FINITE LOWER-BOUND CERTIFICATE (no global proof/counterexample)",
+      "proof_gaps": "Gap to candidate remains .000491897 (0.527%); K1 n=3 no bound (incomplete); KKT-MILP case A only infeasible, B incomplete; n=4 none. p* global optimality, n=2 s<1 global equality open.",
+      "prior_art": "Phase0 DNN floor theta^{-n}; Stage30 K1 receipt; phase2 exact rational cert new."
+    },
+    {
+      "id": "E2-09",
+      "pod": "E",
+      "files": [
+        "runs/phase2/pod_e_entropy/PHASE2_RESULTS.md \u00a70(6)",
+        "runs/phase2/pod_e_entropy/members/c7-e-w5/README.md \u00a71-3",
+        "runs/phase2/pod_e_entropy/members/c7-e-w1/README.md \u00a70(4)"
+      ],
+      "claim": "Exact thresholds/boundaries: n=1 global no TRMI crossing on [u1,1): Branch-A interval certificate [277479/500000,3/5] gives G=H+ln m-(1/8)Iq>=.1936053344>0 (ratio lower .3064137451); exact G>0 at s=5/8,13/20,7/10,4/5,9/10; G<0 at s=1 uniform max-code (G=-ln3/8, ratio 0). n=2 exact rational KKT all 11 recorded m2 re-solved; G>0 for s<=13/20, G<0 for s>=7/10 and s=1; S16 branch beta=1/8 root s=0.6594985657972391 rational bracket [2060933/3125000,65949857/100000000] width 1e-8 with opposite G signs. n=3 continuation root s=0.6154724588237206 bracket [1538681/2500000,246189/400000] width 1e-7; nine continuation points s=.60-.62 exact KKT (support 87->57 at .62), G>0 at s<=.615, G<0 at s>=.6175. Certified-global crystal phase s=.70-.95 ratios .0607-.0616. Interior branch roots strict-local only; global status OPEN.",
+      "laws_checked": [
+        "G=H+ln m-(1/8)Iq sign; exact rational KKT solve + rational log bounds",
+        "rational brackets with opposite signs certify crossing by continuity on a branch"
+      ],
+      "exact_checks": "Key values independently reproduced by my exact evaluator at n=1 s=.6, n=2 points, n=3 p*, S62/S65, S13 crystals; G values consistent. Brackets/roots reported by w5 from exact certificates (not re-run by me); crossing roots consistent with phase1 w1 S16 .6595 and S20 EOH; n=1 interval certificate w1/w5 both report .193605 lower.",
+      "verdict": "VALID EXACT FINITE DATA / BOUNDARY (roots not global theorems)",
+      "proof_gaps": "Interior branch points are strict-local KKT, not certified global; global optimality p* and n=2 s<1 open. Roots bound local branches; certified-global failure only outside s>=.70.",
+      "prior_art": "Phase1 S62/S65 and S13 crystal record; phase2 exact rational upgrades."
+    },
+    {
+      "id": "E2-10",
+      "pod": "E",
+      "files": [
+        "runs/phase2/pod_e_entropy/PHASE2_RESULTS.md \u00a70(4)",
+        "runs/phase2/pod_e_entropy/members/c7-e-w2/README.md \u00a70(4)",
+        "runs/phase2/pod_e_entropy/members/c7-e-w3/README.md \u00a76",
+        "runs/phase2/pod_e_entropy/members/c7-e-w1/outputs/local_kkt_trmi_scan.json"
+      ],
+      "claim": "Local KKT/SOSC evidence: no local violation of TRMI(1/8) inside window; n=1 15 KKT min ratio .291527; n=2 248 local KKT/SOSC min .152143 (w2: 23/23/23 at s=14/25,29/50,3/5 min .197646/.179102/.163601); n=3 70 local KKT min .148446 (w2 6/11/11 min .241198/.192190/.154920); extended scans 97/99/99 pass; exact strict-local S62 ratio .12729784 is the smallest observed anywhere in window (margin +.00229784), S65 .13718986; TRMI(1/7) fails at S62/S65; random support-swap from S65 improved to .135323 not beat S62. All-KKT/SOSC strengthening plausible, not refuted; KKT-only constant capped by S62 .12729784.",
+      "laws_checked": [
+        "local strict KKT points verified by on-support residual, positive weights/slacks, tangent curvature >0",
+        "ratios Delta/(Iq/n)"
+      ],
+      "exact_checks": "Exact S62/S65 ratios reproduced; random scan results reported; my exact evaluations of p*, n2 confirm min window values. No local counterexample found; does not prove global TRMI.",
+      "verdict": "VALID FINITE LAB / NEGATIVE SEARCH (all-KKT strengthening plausible, unproved)",
+      "proof_gaps": "Local KKT points are not global; absence of local counterexample not proof; global minimizers could still violate. KKT-only beta cannot exceed .12729784 at S62; 1/8 below that but needs proof.",
+      "prior_art": "Phase1/0 local KKT scans; phase2 extended."
+    },
+    {
+      "id": "E2-11",
+      "pod": "E",
+      "files": [
+        "runs/phase2/pod_e_entropy/members/c7-e-w5/README.md",
+        "runs/phase2/pod_e_entropy/members/c7-e-w5/outputs/ptc_phase2_report.txt"
+      ],
+      "claim": "w5 PTC phase2 harness 21/21 PASS: exact rational KKT/features and rigorous Fraction interval log certificates re-verifying all phase1/2 TRMI values; n=1 Branch A interval certificate; n=2 11 rational KKT points exact; n=3 p* and 9 continuation points; S62/S65 exact G intervals; thresholds n2 0.6594985657972391 bracket width1e-8, n3 0.6154724588237206 bracket width1e-7; independent audit of w1/w2/w3/w4 claims; catches w3 crystal-row data-label issue.",
+      "laws_checked": [
+        "exact rational arithmetic; outward-rounded interval log/sqrt bounds",
+        "independent recomputation from k1_lib etc. read-only"
+      ],
+      "exact_checks": "Key values match my exact computations; harness not rerun end-to-end by me (report read); thresholds/brackets consistent with exact rows. w5 audits are corroborated by my own checks of S62/S65/crystals.",
+      "verdict": "VALID VERIFICATION/CALIBRATION (PASS reported; key values reproduced)",
+      "proof_gaps": "No all-n proof or global certificate; n=3 SDP incomplete; exact certificates only at rational points.",
+      "prior_art": "Phase1 PTC harness extended."
+    },
+    {
+      "id": "E2-12",
+      "pod": "E",
+      "files": [
+        "runs/phase2/pod_e_entropy/PHASE2_RESULTS.md \u00a72 (w3 data-label correction)",
+        "runs/phase2/pod_e_entropy/members/c7-e-w3/README.md table ~line84",
+        "runs/phase2/pod_e_entropy/members/c7-e-w5/README.md"
+      ],
+      "claim": "w3 README table row labelled 'n=2 crystal s=.7/.8/.9 | k=10 | m=.100000 | nDelta=0 | Iq=2.302585 | ratio 0' actually uses the uniform max-code distribution (support 10, m=.1), not the true Stage-30 crystal global minimizer (support 13 S13, m=.09630123 at s=.7, Delta=.070727, Iq=2.301123, TRMI ratio .061472). w5 audit caught; PHASE2_RESULTS notes correction; conclusion 'crystals fail TRMI/S8' remains true via true crystals computed in w1/w4/w5. Stale mislabeled row remains in w3 README.",
+      "laws_checked": [
+        "true S13 crystal closed form m=1/(9+4/(1+s)^2), support 13, weights; uniform max-code m=.1 not global at s=.7"
+      ],
+      "exact_checks": "I independently recomputed true S13 at s=.7: m=289/3001=.09630123, Delta=.070726858, Iq=2.3011229, TRMI ratio .0614716, EOH .3018998 (phase1/2); uniform max-code has m=.1 and Delta=0, Iq=ln10=2.302585; these differ. Thus w3 row is wrong data label but not a wrong conclusion about true crystals.",
+      "verdict": "REFUTED data-label / minor OVERCLAIM in w3 README (corrected in Pod E synthesis; verdict unaffected)",
+      "proof_gaps": "No effect on main status; w3 README should relabel row as 'uniform max-code feasible distribution (not global)'. Do not cite that row as crystal evidence; use true S13 numbers.",
+      "prior_art": "S13 Stage30 certified crystals; w5 audit."
+    },
+    {
+      "id": "E2-13",
+      "pod": "E",
+      "files": [
+        "runs/phase2/pod_e_entropy/PHASE2_RESULTS.md \u00a73",
+        "runs/phase2/pod_e_entropy/members/c7-e-w4/README.md",
+        "runs/phase2/pod_e_entropy/members/c7-e-w2/README.md"
+      ],
+      "claim": "Global certification status: DNN lower bound exactly vartheta^{-n} for all n,s>=u1 (phase1 proved); at n=2,s=3/5 candidate m=143104/1534511=.093257070168 vs DNN .090851972282 (gap 2.579%), K1 improved .092765173 (gap .527%), closes 79.5% of DNN gap; K1 at s=.56/.58 .091080363/.091954596 (gaps .091%/.337%); K1 at s=.70-.80 .095554052/.096379516/.096967584 not tight at crystals (Stage30 needed KKT-MILP); n=3 p* gap 3.705% DNN; Lasserre-2 n=3 .02751686 gap 3.239%; KKT-MILP at n=2 s=.6 case A infeasible, B incomplete; no new completed global certificate; no global counterexample inside window; p* global optimality open.",
+      "laws_checked": [
+        "DNN floor proof (phase1) valid; K1>=DNN; gaps arithmetic",
+        "KKT-MILP case A infeasibility only partial"
+      ],
+      "exact_checks": "Arithmetic of gaps consistent; K1 rational cert replay PASS; no global certificate; K1 n=3 incomplete reported. No n=4 certification.",
+      "verdict": "VALID NEGATIVE GLOBAL-CERTIFICATION STATUS (honest; no proof/counterexample)",
+      "proof_gaps": "Global optimality of n=2 s<1 and n=3 p* open; n>=4 none; KKT-MILP incomplete; K1 n=3 SDP no value.",
+      "prior_art": "Phase0 DNN/Stage30 record; phase2 K1 rational improvement."
+    },
+    {
+      "id": "E2-14",
+      "pod": "E",
+      "files": [
+        "runs/phase2/pod_e_entropy/PHASE2_RESULTS.md",
+        "runs/phase2/pod_e_entropy/BLOCKER.md",
+        "runs/phase2/pod_e_entropy/LEDGER.md"
+      ],
+      "claim": "Weighted-C5 compliance and mixed-LM status: weighted-C5 remains labelled NOT A PROOF ROUTE per PV-CORR-WC5-01; TRMI/EOH unaffected; mixed-LM affineness remains prior conditional equivalent reformulation; no new mixed-LM all-d proof; d=6 alpha(C7^6)>=1121 prediction prior conditional only; EOH out of scope/not revived.",
+      "laws_checked": [
+        "grepped phase2 Pod E docs for weighted-C5/mixed-LM; no revival/proof claims"
+      ],
+      "exact_checks": "Compliance confirmed: PHASE2_BRIEF targets only TRMI; results list no WC5/mixed-LM new proof; weighted-C5 not a proof route carried from phase0/1; mixed-LM prior conditional.",
+      "verdict": "COMPLIANCE CONFIRMED / PRIOR_ART (no stale overclaim found in phase2 root docs)",
+      "proof_gaps": "Weighted-C5 gap open separate; mixed-LM (L) unproved; d=6 prediction conditional only.",
+      "prior_art": "PV-CORR-WC5-01; phase0/1 mixed-LM."
+    },
+    {
+      "id": "E2-15",
+      "pod": "E",
+      "files": [
+        "runs/phase2/pod_e_entropy/PHASE2_RESULTS.md",
+        "runs/phase2/pod_e_entropy/BLOCKER.md",
+        "runs/phase2/pod_e_entropy/LEDGER.md"
+      ],
+      "claim": "Overall Pod E phase2: no all-n proof of TRMI(1/8); no certified-global counterexample inside stated window at n=3 or n=4; only outside-window certified-global failures (n=2 crystals s>=.70, s=1); new spectral/Renyi identities and S8/RENYI(3/2) candidates unproved; K1 rational lower bound improved but not tight; no Theta(C7) bound; corridor unchanged.",
+      "laws_checked": [
+        "all claims audited above"
+      ],
+      "exact_checks": "Consistent with all outputs; no complete proof; honest labelling.",
+      "verdict": "CONDITIONAL / OPEN (honest negative phase2 result)",
+      "proof_gaps": "M-TRMI(1/8) all-n global-minimizer inequality + non-crystallinity open; global optimality of candidates open; K1 gap 0.527% at n=2 s=.6; n=3 K1 SDP incomplete.",
+      "prior_art": "TRMI/EOH phase0/1; phase2 new sublemmas."
+    }
+  ]
+}

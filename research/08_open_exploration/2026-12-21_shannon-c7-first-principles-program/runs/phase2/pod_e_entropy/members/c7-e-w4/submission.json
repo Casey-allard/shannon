@@ -1,0 +1,61 @@
+{
+  "member": "c7-e-w4",
+  "phase": 2,
+  "role": "Pod E worker: TRMI(1/8) sharp boundary/global-status checks, K1 SDP and KKT-MILP certification attempts, local KKT TRMI search",
+  "status": "partial",
+  "target": "TRMI(1/8): Delta_n(s;p) >= (1/8) I_q(X;Y)/n for all n>=1, s in [u1,3/5], all global minimizers p; equivalently 8H(p)+9 ln m_n(s) - E_q[a] ln s >= 0",
+  "definition": "W_s=I+sA(C7); W_s^{tensor n}(x,y)=s^{a(x,y)} if every coordinate equal/adjacent else 0, a(x,y)=#{i:x_i~y_i}; m_n(s)=min_{p in Delta} p^T W_s^{tensor n} p; q(x,y)=p_x p_y W_s^{tensor n}(x,y)/m_n(s); Lambda_n=E_q[a]/n; Delta_n=(H(p)+ln m_n(s))/n; I_q=2H(p)-H(q)=H(p)-H(Y|X); I_q/n=Lambda_n ln s +(1/n)ln(1/m_n). TRMI(1/8): Delta_n >= I_q/(8n).",
+  "laws": [
+    "PROVED EQUIVALENCE: TRMI(1/8) <=> 8H(p)+9 ln m_n(s) - E_q[a] ln s >= 0 <=> 7H(p)+H(Y|X)+8 ln m_n >= 0; and beta := Delta /(I_q/n) >= 1/8.",
+    "PROVED (all n,k): TRMI is product-stable: under tensor products Delta and I_q/n are size-weighted averages, so beta_product is the weighted average of factor betas; hence TRMI(1/8) at factors implies it at their tensor product. p* at n=3 is non-product (m(p*)=.028437991 < m1*m2=.02862299), so n=1,2 block factorization is false.",
+    "PROVED trivial bounds: Delta >= -ln(q_x)/n >= Lambda_n/n (Renyi-2/linear). Both are insufficient for TRMI RHS I_q/(8n) at p* (.11623/.04321 vs .14006) and at n=3 local KKT S62/S65; Rényi-2 is sufficient at n=2 s=3/5 (deficit -0.00294 per n) but not at p* (deficit +0.023825 per n), S62 (+0.018785), S65 (+0.010397), or n=2 crystals (+0.098..+0.104 per n).",
+    "EXACT/LAB CALIBRATION (TRMI holds at all tested points inside [u1,3/5]): n=1 exact beta=.3097-.3108; n=2 s=.56,.57,.575,.58,.60 beta=.197646,.184885,.182131,.179102,.163601; n=3 refined s=.56,.57,.58,.59,.60 beta=.234327,.192130,.164061,.154905,.145288; n=4 p2xp2 beta=.163601, p*xp1 .185060, random best .196461. Worst global-candidate beta is .1452883 at p* (if p* global then beta<=.1452883 on window); worst anywhere in window is exact strict-local KKT S62 beta=.12729784 (S65 .13718986; random KKT search improved S65 to .135323 but not S62).",
+    "TRMI BOUNDARY OUTSIDE WINDOW: on the exact n=2 strict-local phase-3 branch (support16), beta=.130362 at s=.65, crosses 1/8 at s=0.659498566, .124678 at s=.66 (FAIL), .094336 at s=.67 (phase4, FAIL). At CERTIFIED-GLOBAL n=2 crystals s=.70,.75,.80,.85,.90,.95, beta=.061472,.061631,.061605,.061426,.061119,.060706 all FAIL; s=1 crystals beta=0 FAIL. The stated window [u1,3/5] is essential; certified-global failure begins at s=.70; exact-branch boundary s~.6595 (interior .66-.67 not globally certified).",
+    "COPOSITIVITY SDP (n=2): independently implemented symmetry-reduced Parrilo K1 SDP (181 S-orbit variables, 73 monomial-orbit constraints, CLARABEL, PSD projection, m_cert checked over all 20825 degree-3 monomials). Reproduces Stage-30 K1 values to 6 digits (.60: 1/m<=10.779907; .70: 10.465281; .75: 10.375649). At s=.60 m_LB=.092765180 vs DNN theta^-2=.090851972 and strict-local candidate .093257070: K1 closes 79.5% of the DNN->candidate gap but leaves .00049189 (0.53%), so K1 alone does NOT certify m_2(3/5). K1 values at .56,.58,.60,.61,.62,.65,.67,.70,.75,.80 with gaps .09-.92% in outputs/k1_n2_sdp.json.",
+    "KKT-MILP (n=2,s=3/5): exact formulation min m s.t. sum p=1, Mp>=m1, Mp<=m1+U(1-z), p<=z, z binary; every feasible point is a KKT point with energy m, so MILP optimum = global minimum. With Stage-30 four-case B2 reduction + max at (0,0): case A proved INFEASIBLE (HiGHS status 2, 0.1s); cases B2/B1a/B1b were not completed at write time (logs outputs/milp_0.6_*.log); candidate S20 lies in case B1a. Hence m_2(3/5)=143104/1534511 is NOT certified globally here.",
+    "NO certified-global counterexample inside window at n=3/n=4: n=3 p* exact KKT candidate passes beta=.145288 but global optimality open (DNN theta^-3=.02738429, Lasserre-2 .0275168605 vs m*=.028437991); n=3 refined .56-.59 numeric candidates pass; n=4 best numeric p2xp2 passes beta=.163601, no lower-energy non-product found; no global certificate at n=3/4.",
+    "LOCAL KKT PROBE: random support-swap search around exact strict-local KKT S62/S65 at n=3,s=3/5 (3000 trials each, valid KKT solve) found no TRMI violation; S62 beta=.12729784 unchanged; S65 improved .13718986 -> .13532328; all >.125. No KKT+SOSC counterexample and no all-n proof obtained."
+  ],
+  "calibration": [
+    {"test": "TRMI beta=Delta/(I_q/n) across all phase0/1 exact and lab points (n=1 exact, n=2 phase map + crystal, n=3 refined + p* + S62/S65, n=4 numeric)", "result": "window all pass; worst global-candidate beta .1452883 at p*; worst window exact local-KKT beta .1272978 at S62; n=2 branch crosses 1/8 at s=.659498566; certified-global n=2 crystals .70-.95 beta .0607-.0616 FAIL", "artifact": "outputs/trmi_branches.json"},
+    {"test": "TRMI equivalent forms, product stability, Rényi-2 deficit table", "result": "equivalences verified; product betas p2^2 .163601, p2xp* .152613, p*^2 .145288; Rényi-2 deficit per n at p* .023825, S62 .018785, S65 .010397, n=2 s=.6 -0.002941", "artifact": "outputs/trmi_lemmas.json"},
+    {"test": "Symmetry-reduced Parrilo K1 copositive SDP for n=2 at s=.56,.58,.60,.61,.62,.65,.67,.70,.75,.80", "result": "reproduces Stage-30 values (6 digits); improves DNN theta^-2=.090851972 to m_LB=.092765180 at s=.60 (1/m<=10.779907, gap .53% to candidate .093257070); closes 79.5% of DNN->candidate gap; does not certify global equality", "artifact": "outputs/k1_n2_sdp.json"},
+    {"test": "KKT-MILP for n=2,s=3/5 with Stage-30 four-case reduction", "result": "case A infeasible (status 2, 0.1s); cases B2/B1a/B1b incomplete at write time (scipy and highspy/threads=2 attempts); no global certification obtained; candidate S20 in case B1a", "artifact": "outputs/kkt_milp_cases_s0.60_A.json; outputs/milp_0.6_A.log; outputs/milp_0.6_B2.log; outputs/milp_0.6_B1a.log; outputs/milp_0.6_B1b.log; outputs/milp_highs_0.6_B2.log; outputs/milp_highs_0.6_B1a.log; outputs/milp_highs_0.6_B1b.log"},
+    {"test": "Random KKT support-swap search for local TRMI violation at n=3,s=3/5 starting S62/S65", "result": "no violation; S62 .12729784 unchanged; S65 .13718986->.13532328; all >1/8", "artifact": "outputs/local_kkt_trmi_search.json"}
+  ],
+  "blocker": "M-TRMI: for all n>=1, s in [u1,3/5], all global minimizers p, 8H(p)+9 ln m_n(s)-E_q[a] ln s >=0 (equivalently Delta>=I_q/(8n)). No all-n proof; Rényi-2/linear bounds are quantitatively insufficient (deficit .023825 per n at p*, .018785 at S62). No certified-global counterexample inside window at n=3/n=4. Sharp constants: window global-candidate min beta .1452883 (p*) vs stated 1/8 margin +.020288; closest exact strict-local KKT S62 .1272978 margin +.002298. Interval sharpness: certified-global n=2 crystals s=.70-.95 fail (beta .061); exact strict-local n=2 branch crosses 1/8 at s=.659498566; stated upper endpoint .6 cannot be extended past .70 rigorously and likely ends ~.6595 if branch global. Global status open: m_2(3/5) not certified (K1 gap .53%, KKT-MILP incomplete); n=3 p* global optimality open (DNN/Lasserre gaps); n=4 no global cert. No finite-only Theta claim.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_k1_sdp_n2.py",
+    "scripts/02_trmi_branches.py",
+    "scripts/03_kkt_milp_n2.py",
+    "scripts/04_kkt_milp_cases.py",
+    "scripts/05_local_kkt_trmi_search.py",
+    "scripts/06_trmi_lemmas.py",
+    "outputs/k1_n2_sdp.json",
+    "outputs/trmi_branches.json",
+    "outputs/trmi_lemmas.json",
+    "outputs/local_kkt_trmi_search.json",
+    "outputs/kkt_milp_cases_s0.60_A.json",
+    "outputs/milp_0.6_A.log",
+    "outputs/milp_0.6_B2.log",
+    "outputs/milp_0.6_B1a.log",
+    "outputs/milp_0.6_B1b.log",
+    "outputs/milp_highs_0.6_B2.log",
+    "outputs/milp_highs_0.6_B1a.log",
+    "outputs/milp_highs_0.6_B1b.log"
+  ],
+  "claims": [
+    {"text": "TRMI(1/8) holds at all exact/lab points tested inside [u1,3/5]: n=1 exact (beta .3097-.3108), n=2 KKT (.1976 at .56 to .1636 at .60), n=3 refined/p* (.2343,.1921,.1641,.1549,.145288), n=4 products (.1636-.1851)", "status": "exact", "evidence": "outputs/trmi_branches.json"},
+    {"text": "Window worst beta: global-candidate .1452883 at p*; including exact strict-local KKT .1272978 at S62", "status": "exact", "evidence": "outputs/trmi_branches.json, outputs/trmi_lemmas.json"},
+    {"text": "n=2 exact strict-local phase-3 branch crosses beta=1/8 at s=0.659498566; fails .66/.67; certified-global n=2 crystals s=.70-.95 beta .0607-.0616 fail; s=1 codes fail", "status": "numeric", "evidence": "outputs/trmi_branches.json; crystal global status from Stage-30 KKT-MILP receipts"},
+    {"text": "K1 SDP reproduces Stage-30 and improves DNN theta^-2=.090851972 to .092765180 at s=.60; remaining gap .00049189 (.53%); no global certification of m_2(3/5)", "status": "exact", "evidence": "outputs/k1_n2_sdp.json, scripts/01_k1_sdp_n2.py (certified numeric projection protocol)"},
+    {"text": "KKT-MILP n=2 s=3/5: case A infeasible; B2/B1a/B1b incomplete; no global certification", "status": "numeric", "evidence": "outputs/milp_0.6_*.log"},
+    {"text": "TRMI product stability and equivalent form 8H+9lnm-E_q[a]lns>=0", "status": "exact", "evidence": "outputs/trmi_lemmas.json, README §4.1"},
+    {"text": "Rényi-2 bound insufficient at p*/S62/S65; deficits .023825/.018785/.010397 per n; linear bound much weaker", "status": "exact", "evidence": "outputs/trmi_lemmas.json"},
+    {"text": "Random KKT support-swap search finds no TRMI local violation (S62 min .127298)", "status": "numeric", "evidence": "outputs/local_kkt_trmi_search.json"},
+    {"text": "No certified-global TRMI counterexample inside window at n=3/n=4; p* global open; n=4 p2xp2 best numeric pass", "status": "numeric", "evidence": "outputs/trmi_branches.json and phase-1 outputs"},
+    {"text": "M-TRMI all-n lemma open; conditional/stated TRMI gives only a conditional Theta bound (not claimed)", "status": "proof-sketch", "evidence": "README §4.4, §5"}
+  ]
+}

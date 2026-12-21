@@ -1,0 +1,130 @@
+{
+  "agent": "c7-pod-a/c7-a-w1",
+  "role": "Phase 2 direct worker, Pod A: Schatten-p block functional G_p for C7, structured d=2/d=3 search and d=2 rank-7 classification",
+  "tree_task": {"tree": "tree-6be26c8968d658d3", "phase": 2, "task": "task-62"},
+  "objects": [
+    {
+      "name": "G_p (Schatten-p block/fractional Haemers functional)",
+      "definition": "For p>0, M is a d-representation of G iff M in C^{nd x nd}, M_vv=I_d and M_uv=0_d for every ordered non-edge u!=v. G_p(G)=inf_{d>=1} inf_{M d-rep} (sum_i sigma_i(M)^p)/d.",
+      "laws": {
+        "normalization": "alpha(G)<=G_p(G); for C7 proved lower bounds include alpha(C7^m)^{1/m} and the certified Theta lower 3.2588407547461085.",
+        "monotonicity": "induced-subgraph monotone.",
+        "submultiplicativity": "G_p(G boxtimes H)<=G_p(G)G_p(H); G_p=n for p>=1; G_p->H_f as p->0+."
+      },
+      "calibration": {
+        "C7_best_exact": "N7 clique witness: G_p(C7) <= (7/2)*2^p; exact N7^2=2N7, rank 7, singular values 2 (x7),0(x7).",
+        "p_values": {"0.005": 3.51215111978326, "0.02": 3.548858179265102, "0.1": 3.751207118877026, "0.5": 4.949747468305834}
+      }
+    },
+    {
+      "name": "d=2 rank-7 representation classification theorem",
+      "definition": "M in C^{14x14} d=2 representation of C7: diagonal 2x2 blocks I2, blocks zero at cyclic distance >=2; rank M=7.",
+      "laws": {
+        "normalization": "All such M are block-diagonal similar to the canonical N7: M_{ij}=C_i^T P_i^T P_j C_j^{-T}, C_i in GL2(C), P_i=[e_{i-1},e_i]; hence M^2=2M, spec={2^7,0^7}, product of nonzero singular values >=2^7, and (1/2)sum sigma_i^p >= (7/2)2^p > theta for every p>0.",
+        "monotonicity": "classification statement (equality case of Bukh-Cox odd-cycle rank bound).",
+        "submultiplicativity": "N/A; finite-level lower bound on rank-7 d=2 representations."
+      },
+      "calibration": {
+        "proof": "README section 2 (equality case of Bukh-Cox Prop.11/Prop.4 then factor-space basis change)",
+        "numerical_confirmation": "61/120 alternating-projection starts converge to rank7; 10 structurally analyzed have ||M^2-2M||_F in [1e-14,2e-9], eigenvalues {2,..,2,0,..,0}, all 14 directed edge 2x2 blocks rank1, kernel edge-supported 1D per cycle edge (sum7)."
+      }
+    },
+    {
+      "name": "Structured d=2/d=3 representations searched",
+      "definition": "0/1 perfect-matching permutation blocks M=I+P; symmetric clique-partition matrices; signed/phase pair blocks; block-circulant/translation-invariant d=2,d=3; general complex d=2 multistart L-BFGS; rank-constrained alternating projections.",
+      "laws": {
+        "normalization": "Each M is a valid d-representation; its value is an explicit upper bound on G_p(C7) at that d.",
+        "monotonicity": "N/A",
+        "submultiplicativity": "N/A; finite-level search."
+      },
+      "calibration": {
+        "perfect_matchings": "16640 total, 16 cycle types; N7 type (2^7) (128 matchings) is unique minimizer at p=0.001..0.99; e.g. p=.02 N7=3.54885818.",
+        "symmetric_clique_partitions": "12480 total by k=0..7 pairs: {1,28,294,1456,3528,3920,1624,128}; value=7-k+k*2^(p-1), minimized at k=7=N7.",
+        "signed_matchings": "4^7=16384 patterns exhaustive; aligned pairs give N7, k anti-aligned adds k*(2^(p/2)-2^(p-1))>0 for p<2.",
+        "phase_variants": "unit phases: pair norm inequality gives >=N7; 2000 random samples confirm.",
+        "block_circulant_d2": {"p0.02": 3.5488581793, "p0.1": 3.7512071189, "p0.5": 4.9497474683},
+        "block_circulant_d3": {"p0.02": 6.8790447948, "p0.1": 6.5184604268, "p0.5": 6.0048305820},
+        "general_lbfgs_d2": {"p0.02": {"best": 3.548858179265102, "median": 6.4904766342}, "p0.1": {"best": 3.751207118877026, "median": 6.5388403786}, "p0.5": {"best": 4.949747467069107, "median": 6.1942565038}},
+        "rank_r_samples": {"7": "N7 3.512151 at p=.005", "8": "4.0107206 (spectrum 2^6,1^2,0^6)", "10": "5.0074010", "12": "6.0045096", "14": "6.9877450"},
+        "zero_one_SA": "no improvement over N7 at p=0.02,0.1,0.5"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "P2-C1_rank7_classification",
+      "statement": "Every d=2 rank-7 representation M of C7 over C is block-diagonal similar to N7, satisfies M^2=2M, spec={2^7,0^7}; consequently (1/2)sum sigma_i(M)^p >= (7/2)2^p > theta(C7) for all p>0.",
+      "status": "proved",
+      "evidence": "README section 2 complete proof: Bukh-Cox Prop11/Prop4 equality gives X_v=L_{v-1}+L_v with L_v lines; basis change makes lines coordinate; A_v=P_v C_v, B_v=P_v D_v with D_v=C_v^{-T}; sum P_kP_k^T=2I; M^2=2M; Weyl product bound + Jensen."
+    },
+    {
+      "id": "P2-C2_no_non_N7_rank7",
+      "statement": "There is no d=2 rank-7 canonical representation other than the N7-equivalent block-diagonal similarity class; sampled rank7 matrices confirm the predicted edge-rank1 and edge-supported kernel structure.",
+      "status": "proved",
+      "evidence": "classification proof in P2-C1; script 05 found 10/10 good samples with M^2-2M residual <=2e-9, 14 edge blocks rank1, edge-supported kernel dims [1,..,1], basis rank 7."
+    },
+    {
+      "id": "P2-C3_matching_enumeration",
+      "statement": "Among all 16640 permutation-block 0/1 matrices M=I+P on allowed neighbor edges of the 2-lift of C7, the N7 involution type (2^7) is the unique minimizer at every p in {0.001,0.005,0.02,0.05,0.1,0.2,0.5,0.8,0.99}.",
+      "status": "computer-assisted",
+      "evidence": "scripts/02_01_matching_search.py: DP count 16640, complete backtracking enumeration, 16 cycle types, singular values 2|cos(pi k/L)| per cycle; outputs/02_matching_search.json."
+    },
+    {
+      "id": "P2-C4_clique_partitions_signed_phase",
+      "statement": "All symmetric clique-partition 0/1 matrices (12480) and all 16384 signed matching patterns have minimum value N7=(7/2)2^p; unit-phase variants are >=N7 by norm inequality.",
+      "status": "proved",
+      "evidence": "scripts/02 and 07; exact count formulas and value 7-k+k2^(p-1); anti-aligned pair singular values sqrt2,sqrt2; outputs/02_matching_search.json, 07_signed_phase_and_exact.json."
+    },
+    {
+      "id": "P2-C5_structured_search_no_subtheta",
+      "statement": "No structured or multistart d=2 search (block-circulant, general complex L-BFGS, 0/1 SA, rank r samples) found any candidate below N7 or below theta; best remains N7=(7/2)2^p>3.5>theta.",
+      "status": "numerical",
+      "evidence": "scripts/03,04,06; outputs/03_rank_r_and_01_search.json, 04_general_lbfgs.json, 06_block_circulant.json/.log. All values >3.5 at p<=0.5."
+    },
+    {
+      "id": "P2-C6_exact_N7_certificate",
+      "statement": "N7 is an exact integer 14x14 d=2 representation with N7^2=2N7, rank 7 (modular ranks 7 mod three primes), singular values 2 (x7),0(x7), giving rigorous G_p(C7)<=(7/2)2^p for all p>0.",
+      "status": "computer-assisted",
+      "evidence": "scripts/07_signed_phase_and_exact.py; outputs/07_signed_phase_and_exact.json; N7^2-2N7 max abs =0; max singular deviation from exact vector 1.4e-17."
+    },
+    {
+      "id": "P2-C7_rank_r_numerics",
+      "statement": "Alternating-projection samples of feasible d=2 representations of ranks 8,10,12,14 have best p-small values 4.0107, 5.0074, 6.0045, 6.9877, all above N7; rank8 best spectrum is 2^6,1^2,0^6 giving 3*2^p+1 > (7/2)2^p for p<1.",
+      "status": "numerical",
+      "evidence": "scripts/03_rank_r_and_01_search.py; outputs/03_rank_r_and_01_search.json (rank9 had 0/14 good)."
+    }
+  ],
+  "blockers": [
+    "Lower bound for rank>=8 d=2 representations: prove (1/2)sum sigma_i(M)^p >=(7/2)2^p (or >=theta for some p) for all d=2 reps; rank7 is fully classified and proved.",
+    "No certified sub-theta candidate for G_p(C7); the best explicit exact upper bound remains (7/2)2^p (approaching 3.5>theta).",
+    "All-d / all-n closure: finite G_p(C7) values are not Theta(C7) bounds; no all-n theorem proved."
+  ],
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/00_inspect_prior.py",
+    "scripts/01_rank7_manifold.py",
+    "scripts/02_01_matching_search.py",
+    "scripts/03_rank_r_and_01_search.py",
+    "scripts/04_general_lbfgs.py",
+    "scripts/05_rank7_structure.py",
+    "scripts/06_block_circulant.py",
+    "scripts/07_signed_phase_and_exact.py",
+    "outputs/00_inspect_prior.log",
+    "outputs/01_rank7_manifold.json",
+    "outputs/01_rank7_manifold.log",
+    "outputs/02_matching_search.json",
+    "outputs/02_matching_search.log",
+    "outputs/03_rank_r_and_01_search.json",
+    "outputs/03_rank_r_and_01_search.log",
+    "outputs/04_general_lbfgs.json",
+    "outputs/04_general_lbfgs.log",
+    "outputs/05_rank7_structure.json",
+    "outputs/05_rank7_structure.log",
+    "outputs/06_block_circulant.json",
+    "outputs/06_block_circulant.log",
+    "outputs/07_signed_phase_and_exact.json",
+    "outputs/07_signed_phase_and_exact.log"
+  ],
+  "verdict": "No certified candidate with sum sigma_i(M)^p/d < theta(C7) found. New proved theorem: every d=2 rank-7 representation of C7 is block-diagonal similar to N7, satisfies M^2=2M, and has (1/2)sum sigma_i^p >= (7/2)2^p > theta for all p>0, so rank7 cannot beat theta and no non-N7 rank7 class exists. Exhaustive enumerations: all 16640 permutation-block matchings, 12480 symmetric clique partitions, 16384 signed matchings; N7 is the exact/observed minimum in each. General d=2 multistart L-BFGS, rank-constrained samples (ranks 8,10,12,14), 0/1 SA, and block-circulant d=2/3 searches find no value below N7; best remains (7/2)2^p. Rank>=8 d=2 lower bound and any certified sub-theta candidate remain open."
+}

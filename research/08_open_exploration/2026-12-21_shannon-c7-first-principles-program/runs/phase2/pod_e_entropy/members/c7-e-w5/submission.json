@@ -1,0 +1,124 @@
+{
+  "member": "c7-e-w5",
+  "phase": 2,
+  "task": "task-60",
+  "role": "Pod E phase-2 PTC calibration/verification harness for TRMI(1/8): exact rational-point certificates, n=3 continuation reproduction, exact threshold refinement, and independent audit of w1/w2/w3/w4 phase-2 claims",
+  "status": "partial",
+  "status_detail": "21/21 PTC checks PASS. Exact re-verification of all TRMI values (n=1 exact global + rigorous interval certificate; 11 n=2 rational KKT points; 6 certified-global n=2 crystal points with Stage-30 receipt match; n=3 p*; S62/S65), independent n=3 continuation reproduced and upgraded to exact rational KKT + rigorous certificates at 9 rational s, exact threshold brackets refined to width 1e-8 (n=2 S16) and 1e-7 (n=3 continuation support87). No all-n proof; no certified-global counterexample inside stated window. w1/w2/w3/w4 phase-2 claims audited: exact identities/inequalities consistent; S8/waterfill/stronger-H all fail at S62; K1 SDP scalars consistent but no certificate matrices saved (not accepted as independently certified); KKT-MILP only case A infeasible (no global cert).",
+  "candidate_name": "TRMI(1/8): Delta_n(s;p) >= (1/8) I_q(X;Y)/n for all n>=1, s in [u1,3/5], all global minimizers p (unproved; verified finite, exact local thresholds refined)",
+  "definition": "C7 on Z7; W_s=I+sA(C7); W_s^{otimes n}(x,y)=s^{a(x,y)} if every coordinate equal or C7-adjacent else 0, a(x,y)=#adjacent coordinates (equal gives 0). m_n(s)=min_{p in Delta(V_n)} p^T W_s^{otimes n}p; q(x,y)=p_x p_y W(x,y)/m_n(s); H=-sum p log p (natural logs); Delta_n=(H(p)+ln m_n(s))/n; Lambda_n=E_q[a]/n; I_q(X;Y)=2H(p)-H(q)=H(p)-H(Y|X)=n Lambda_n ln s - ln m_n(s). TRMI(beta): Delta_n(s;p) >= beta I_q(X;Y)/n, beta=1/8, for all n>=1, s in [u1,3/5], all global minimizers. Equiv G=H(p)+ln m_n(s)-(1/8)I_q >=0; 7H(p)+H(Y|X)+8 ln m_n(s)>=0. u1=1/(2cos(pi/7))=0.5549581320873712; vartheta=7/(1+2u1)=3.3176672073940954; s_A=(sqrt5-1)/2. EOH is out of scope.",
+  "laws": [
+    "exact rational KKT on support: sum_j W_ij p_j = m (i in supp p), sum p =1, off-support (Wp)_j >= m, p>0",
+    "q symmetric with marginals p; sum q=1; q_x=sum_x q(x,x)=||p||^2/m; sum_x K_xx^2=q_x/m; Tr K=1/m; Tr M^2=1+chi^2(q||p x p)>=q_x/m",
+    "I_q = n Lambda_n ln s - ln m_n(s); H(Y|X)=H(q)-H(p)=n(Delta_n + Lambda_n ln(1/s))",
+    "TRMI(1/8) equivalent G=H(p)+ln m_n-(1/8)I_q>=0 and 8H(p)+9ln m_n-E_q[a]ln s>=0",
+    "product stability: Delta and I_q/n size-weighted averages under tensor products; TRMI preserved on products; products are NOT global minimizers at n=2,3 (m2<m1^2, m3<m1*m2)",
+    "stronger sufficient H(p)>=(9/8)(-ln m_n) holds at n1,n2,p*,S65 but fails rigorously at S62 -> not KKT-level",
+    "waterfill conditional-entropy bound H(Y|X)>=sum p_x h2(p_x/m) and K_xy<=s p_y/m valid, sufficient at n1,n2,p* but short at S62 by .0041888",
+    "w3 identities: Tr K=1/m, Tr M^2=1+chi^2>=q_x/m, q_x=m sum K_xx^2, Schur-Horn nDelta>=H(pi)-L, S8 nDelta>=(1/8)ln(1+chi^2) implies TRMI; S8 fails at S62; W_s not MTP2 in any order"
+  ],
+  "calibration": [
+    {
+      "test": "n=1 exact global TRMI re-verification: exact 127-support KKT enumeration at 9 rational s; exact rational-point certificates; rigorous Branch-A interval certificate over [277479/500000,3/5] (100 cells)",
+      "result": "PASS: G>0 at all rational s<1; at s=1 uniform max-code G in [-0.1373265381,-0.1373265338]<0; interval certificate G_lower=0.1936053344, TRMI ratio lower bound 0.3064137451>1/8; no ratio crossing on [u1,1).",
+      "artifact": "outputs/ptc_phase2_report.json#n1.exact_global_and_interval_certificate"
+    },
+    {
+      "test": "All 11 phase-1 n=2 exact rational KKT points re-solved exactly and certified with outward-rounded interval logs",
+      "result": "PASS: all recorded m matched exactly; G rigorously positive at s<=13/20 (e.g. s=3/5 interval [0.0856646753,0.0856646847], ratio [0.1636008121,0.1636008166]); vigorously negative at s=7/10,4/5,9/10 (ratios .06147,.06161,.06112) and at s=1 code (G in [-0.2878231407,-0.2878231320]).",
+      "artifact": "outputs/ptc_phase2_report.json#n2.exact_kkt_rational_certificates"
+    },
+    {
+      "test": "n=2 certified-GLOBAL crystal phase s=7/10,3/4,4/5,17/20,9/10,19/20 exact rational KKT + Stage-30 receipts",
+      "result": "PASS: support S13={0,1,3,7,8,12,17,22,27,32,35,37,47}=9K1+K4{0,1,7,8}; exact m=1/(9+4/(1+s)^2) = 289/3001,49/505,81/829,1369/13921,361/3649,1521/15289; exact weights pattern and positive slack; exact_inv_m2 and Lambda2 match Stage-30 s30_1_receipts to <1e-10. Rigorous G<0 intervals at all six; TRMI ratios [0.0607058,0.0616311] all <<1/8 -> TRMI(1/8) refuted for any interval containing s>=0.70 at certified-global points. Global certification cited from Stage-30 receipts (not re-run).",
+      "artifact": "outputs/ptc_phase2_report.json#n2.crystal_certified_global_exact_certificates"
+    },
+    {
+      "test": "n=3 saved p* exact rational certificate and algebra",
+      "result": "PASS: support87, m=2218112/77998197, residual 0, exact slack 1833619/1949954925>0; G in [0.0681969632,0.0681969769]>0, TRMI ratio [0.1452883275,0.1452883317], stronger G_strong in [0.0433669369,0.04336694896]>0, H/(-lnm) [1.1371816235,1.1371816269]; global OPEN.",
+      "artifact": "outputs/ptc_phase2_report.json#n3.pstar_exact_certificate"
+    },
+    {
+      "test": "S62/S65 exact strict-local KKT rational certificates",
+      "result": "PASS: TRMI(1/8) rigorously HOLDS at both: S62 G in [0.0075639810,0.0075639946]>0 ratio [0.1272978402,0.1272978443]; S65 G in [0.0399838659,0.0399838795]>0 ratio [0.1371898614,0.1371898656]; stronger H>=(9/8)(-ln m) rigorously NEGATIVE at S62 (G_strong in [-0.0246633316,-0.0246633196]) and positive at S65; both non-global since p* feasible with lower m; TRMI(1/7) fails at both.",
+      "artifact": "outputs/ptc_phase2_report.json#s62_s65.exact_certificates"
+    },
+    {
+      "test": "Independent n=3 continuation solver (own FISTA+active-set) at s=3/5,241/400,121/200,243/400,61/100,49/80,123/200,247/400,31/50; then exact rational KKT + rigorous certificates",
+      "result": "PASS: 9/9 reproduced w1 (m diff<1e-10, ratio diff<1e-5), support 87 through 123/200 and 57 at 31/50; exact rational KKT weights positive/slack positive; rigorous G>0 for s<=.615, G<0 for s>=.6175; exact ratio intervals recorded.",
+      "artifact": "outputs/ptc_phase2_report.json#n3.continuation_independent_exact"
+    },
+    {
+      "test": "Exact rational TRMI(1/8) threshold refinement n=2 and n=3 continuation",
+      "result": "PASS: n=2 S16 crossing root .6594985657972391 with exact rational bracket [2060933/3125000=0.65949856, 65949857/100000000=0.65949857] width 1e-8, rigorous left G>0/right G<0. n=3 continuation support87 crossing root .6154724588237206 with exact bracket [1538681/2500000=0.6154724, 246189/400000=0.6154725] width 1e-7, rigorous left G>0/right G<0 (support87 exact KKT; global OPEN). n=1 exact: no crossing, failure only at s=1.",
+      "artifact": "outputs/ptc_phase2_report.json#thresholds.exact_rational_brackets"
+    },
+    {
+      "test": "Independent audit of w1 proof-attempt lemmas",
+      "result": "PASS: algebraic identity I_q=n Lamba ln s-ln m to 4.4e-16; stronger bound signs n1/n2/p*/S65 positive, S62 negative; waterfill values match w1 and are valid <= actual H(Y|X), sufficient at n1/n2/p* but short at S62 by .004188758; product non-minimality exact; symmetry averaging raises energy (ratio 1.05917, lambda_min W1=-.08116264); F_s(Lambda)>Delta upper bound only; n=4 product ratio equals n=2 .1636008143.",
+      "artifact": "outputs/ptc_phase2_report.json#proof_attempts.algebraic_identities,proof_attempts.stronger_bound_status,proof_attempts.conditional_entropy_waterfill,proof_attempts.products_symmetry_slope,n4.product_trmi_ratio"
+    },
+    {
+      "test": "Independent audit of w3 spectral identities, S8, Schur-Horn, MTP2, spectral gap, local scans, diagonal moment bound",
+      "result": "PASS: exact trace identities and TrM2>=qx/m verified at rational points; I_q<=ln(1+chi2) holds; S8 rigorously positive at n1/n2/p*/S65 and NEGATIVE at S62 (ratio interval recorded; exact rational chi2); Schur-Horn slack positive but bound too weak; eigenvalue-1 multiplicities confirmed 2/3/2/3/6 for n1/n2/p*/S62/S65 with shrinking sub-unit gaps; 0/5040 MTP2 orders confirmed independently; w3 local scans (248 n2 min .15214; 70 n3 min .14845, 0 violations) internally consistent; w3 diagonal-moment values consistent (numeric). Correction noted: w3 n2_crystal_s0.70/0.80/0.90 rows are max-code distributions m=0.1, not global minimizers; true Stage-30 crystals independently fail TRMI/S8.",
+      "artifact": "outputs/ptc_phase2_report.json#w3.spectral_identities_S8_MTP2,external.local_KKT_scans_consistency,external.w3_diagonal_moment_consistency"
+    },
+    {
+      "test": "Independent audit of w2/w4 K1 SDP, w2 rational K1 certificate, w4 trmi lemmas, local searches, KKT-MILP status",
+      "result": "PASS/limited: w2 and w4 K1 scalars mutually consistent (<3e-8) and strictly below exact KKT candidate m (gaps .091%, .337%, .527% at s=.56,.58,.60), above DNN theta^-2; w2 rational certificate scalar 92765173/1000000000=0.092765173 within 9e-11 of numeric K1 and below candidate; w4 trmi_lemmas Delta/I_q/TRMI ratios/equivalent form/Renyi-2 and linear lower bounds/deficits independently reproduced; w2/w3/w4 local scans 0 TRMI violations. CAVEAT: no PSD/H0 certificate matrices saved in w2/w4 K1 JSON, so PSD/monomial certificate conditions NOT independently replayable and not accepted as certified global lower bounds; w4 KKT-MILP only case A infeasible (B cases incomplete logs), no global cert. These K1 scalars do NOT certify global optimality or any TRMI counterexample.",
+      "artifact": "outputs/ptc_phase2_report.json#external.w2_w4_k1_scalar_consistency,external.w2_rational_K1_certificate_scalar_check,external.w4_trmi_lemmas_consistency,external.w2_local_KKT_scan_consistency,external.local_KKT_scans_consistency"
+    }
+  ],
+  "blocker": "M-TRMI*: prove for all n>=1, s in [u1,3/5] and all global minimizers p of m_n(s): H(p)+ln m_n(s) >= (1/8) I_q(X;Y), equivalently 7H(p)+H(Y|X)+8 ln m_n(s)>=0, plus non-crystallinity at s<1. Global optimality remains OPEN at n=2 s<1 (K1 SDP gaps .09-.53%; w4 KKT-MILP incomplete; no certificate matrices saved), n=3 p* and continuation candidates (exact strict-local KKT only), n=4/higher. TRMI(1/8) holds at all tested window candidates and exact local KKT (closest S62 ratio .1272978); refuted only outside window: certified-global n=2 crystals s=.70-.95 (ratios .0607-.0616, rigorous G<0, Stage-30 global cert), s=1 code, and exact n=2 strict-local branch crossing at s~.6594985658 (exact rational bracket width 1e-8). n=3 continuation strict-local crossing at s~.6154724588 (exact rational bracket width 1e-7, global OPEN). No all-n proof; KKT-level candidates stronger than TRMI (stronger-H, waterfill, S8) all fail at S62; Rényi-2/linear bounds fail at p*; spectral gap=0 and MTP2 unavailable. No finite-only Theta(C7) claim; EOH out of scope.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/ptc_core.py",
+    "scripts/exact_cert.py",
+    "scripts/phase2_harness.py",
+    "outputs/ptc_phase2_report.json",
+    "outputs/ptc_phase2_report.txt"
+  ],
+  "claims": [
+    {
+      "text": "All exact TRMI values re-verified with rigorous rational-point certificates: n=1 exact global (Branch A interval G/(ratio) lower bounds 0.1936053344 / 0.3064137451; s=1 G=-ln3/8<0), all 11 n=2 rational KKT points (G>0 s<=13/20; G<0 s>=7/10 and s=1), n=2 crystals, n=3 p*, S62/S65",
+      "status": "exact",
+      "evidence": "outputs/ptc_phase2_report.json checks n1.exact_global_and_interval_certificate, n2.exact_kkt_rational_certificates, n2.crystal_certified_global_exact_certificates, n3.pstar_exact_certificate, s62_s65.exact_certificates; scripts/exact_cert.py exact Fraction q + outward-rounded interval log bounds"
+    },
+    {
+      "text": "n=2 certified-GLOBAL crystal phase s=7/10,3/4,4/5,17/20,9/10,19/20: exact rational KKT m=1/(9+4/(1+s)^2), weights pattern p=m on 9 isolates and m/(1+s)^2 on K4 {0,1,7,8}, Stage-30 receipts matched to <1e-10; rigorous G<0 all six (TRMI ratios .0607058-.0616311<<1/8) -> TRMI(1/8) false for any interval containing s>=0.70",
+      "status": "refuted",
+      "evidence": "outputs/ptc_phase2_report.json#n2.crystal_certified_global_exact_certificates; Stage-30 s30_1_receipts.json cited for global Parrilo-K1+KKT-MILP certification (global SDP/MILP not re-run here)"
+    },
+    {
+      "text": "Independent n=3 continuation: own FISTA+active-set reproduces all nine w1 candidates (.60-.62); exact rational KKT re-solve from supports gives rigorous G>0 at s<=.615 and G<0 at s>=.6175, ratio intervals recorded, values match w1 <1e-10 in m and <1e-5 in ratio; global OPEN",
+      "status": "exact",
+      "evidence": "outputs/ptc_phase2_report.json#n3.continuation_independent_exact; supports 87 and 57; exact positive weights/off-support slacks"
+    },
+    {
+      "text": "Exact rational threshold brackets: n=2 S16 crossing ratio=1/8 at s~0.659498565797 with bracket [2060933/3125000,65949857/100000000] width 1e-8 (rigorous G signs); n=3 continuation support87 crossing at s~0.615472458824 with bracket [1538681/2500000,246189/400000] width 1e-7 (rigorous G signs on exact KKT; global OPEN); n=1 no crossing on [u1,1), fails only at s=1",
+      "status": "exact",
+      "evidence": "outputs/ptc_phase2_report.json#thresholds.exact_rational_brackets; exact_cert.rational_point_certificate"
+    },
+    {
+      "text": "w1 proof-attempt audit: I_q=n Lambda ln s - ln m exact/numeric to 4.4e-16; stronger H>=(9/8)(-ln m) certified positive at n1,n2,p*,S65 and negative at S62; waterfill lower bound valid and matches w1, sufficient at n1,n2,p* but short at S62 by .004188758; products non-minimal exact; symmetry averaging invalid (ratio 1.05917, lambda_min W1=-.08116264); F_s(Lambda) upper bound only; n4 product ratio .1636008143",
+      "status": "exact",
+      "evidence": "outputs/ptc_phase2_report.json#proof_attempts.algebraic_identities,proof_attempts.stronger_bound_status,proof_attempts.conditional_entropy_waterfill,proof_attempts.products_symmetry_slope,n4.product_trmi_ratio"
+    },
+    {
+      "text": "w3 audit: exact trace identities TrK=1/m, TrM^2>=q_x/m, sum K_xx^2=q_x/m verified at rational points; S8 nDelta>=(1/8)ln(1+chi^2) rigorously positive at n1/n2/p*/S65 and NEGATIVE at S62; Schur-Horn bound valid but weak; eigenvalue-1 multiplicities 2/3/2/3/6 and shrinking gaps confirmed; 0/5040 MTP2 orders; w3 diagonal moment numeric bound consistent; w3 n2_crystal_s0.70/0.80/0.90 rows are max-code m=0.1 not global minimizers (label caveat; true crystals fail TRMI/S8)",
+      "status": "exact",
+      "evidence": "outputs/ptc_phase2_report.json#w3.spectral_identities_S8_MTP2,external.local_KKT_scans_consistency,external.w3_diagonal_moment_consistency; w3 outputs and README read-only"
+    },
+    {
+      "text": "w2/w4 K1 SDP scalars mutually consistent (diff<3e-8) and strictly below exact KKT candidate m (gaps .091%,.337%,.527% at .56,.58,.60), above DNN theta^-2; w2 rational K1 certificate scalar 92765173/1000000000 within 9e-11 of numeric K1 and below candidate; w4 trmi_lemmas arithmetic/equivalences/Renyi-2 and linear lower bounds/deficits independently reproduced; w2/w3/w4 local scans report 0 TRMI violations. CAVEAT: no PSD/H0 certificate matrices saved, so K1 certificate conditions cannot be independently replayed and are NOT accepted as certified global lower bounds; w4 KKT-MILP only case A infeasible (other cases incomplete), no global cert",
+      "status": "numeric",
+      "evidence": "outputs/ptc_phase2_report.json#external.w2_w4_k1_scalar_consistency,external.w2_rational_K1_certificate_scalar_check,external.w4_trmi_lemmas_consistency,external.local_KKT_scans_consistency,external.w2_local_KKT_scan_consistency"
+    },
+    {
+      "text": "No all-n proof of TRMI(1/8) and no certified-global counterexample inside the stated window; global optimality open for n=2 s<1, n=3 p* and continuation, n=4; exact missing lemma M-TRMI* remains; no finite-only Theta(C7) claim",
+      "status": "proof-sketch",
+      "evidence": "outputs/ptc_phase2_report.json overall; README section 7 remaining gaps"
+    }
+  ]
+}

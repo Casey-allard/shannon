@@ -1,0 +1,111 @@
+{
+ "agent": "c7-t-w5",
+ "pod": "c7-pod-t",
+ "phase": 2,
+ "task": "task-59",
+ "directory": "runs/phase2/pod_t_tensor/agents/c7-t-w5",
+ "deliverables": {
+  "readme": "README.md",
+  "obstruction": "OBSTRUCTION_P2.md",
+  "ledger": "CLAIM_LEDGER_P2.md",
+  "submission": "submission.json",
+  "scripts": [
+   "scripts/lib_exact.py",
+   "scripts/verify_stratum_dominance.py",
+   "scripts/audit_O7_and_escape.py"
+  ],
+  "outputs": [
+   "outputs/stratum_dominance_exact.json",
+   "outputs/verify_stratum_dominance.log",
+   "outputs/audit_O7_escape_krawczyk.json",
+   "outputs/audit_O7_escape_krawczyk.log"
+  ]
+ },
+ "status": "phase-2 audit/lower bounds; containment dominance retracted; Krawczyk O34 incomplete; new all-T 11-strata lower bound and O7 audit done; no Q(T)=3 or Q~<theta",
+ "claims": [
+  {
+   "id": "retraction_stratum_containment",
+   "statement": "im(L_T) subset im(J) / rank([L_T|J])=rank(J) is only first-order necessary, NOT sufficient for dominance. Earlier draft generic_on_stratum_proved true is retracted; true only as first-order diagnostic for 16 exact points (maps-only rank 40..56<64).",
+   "status": "retracted/corrected",
+   "evidence": [
+    "OBSTRUCTION_P2.md \u00a70.1",
+    "outputs/stratum_dominance_exact.json"
+   ]
+  },
+  {
+   "id": "krawczyk_incomplete",
+   "statement": "w3 Krawczyk on O34 validates only a 36x36 square subsystem (36 of 64 rows; 20/56 symmetric vars fixed). Under mode-swap A=B the 64 rows give 40 distinct equations; selected rows cover 36 orbits leaving 4 unenforced; PodV unselected residual ~1e-6. O34 remains numeric-only.",
+   "status": "audit-finding/corrected",
+   "evidence": [
+    "OBSTRUCTION_P2.md \u00a70.2",
+    "outputs/audit_O7_escape_krawczyk.json:krawczyk_audit"
+   ]
+  },
+  {
+   "id": "exact16",
+   "statement": "All 16 Phase-1 exact D4<=T certificates independently verified exactly over Q; exact Fraction ranks maps-only/L_T/combined computed (table in OBSTRUCTION_P2).",
+   "status": "computer-assisted-exact",
+   "evidence": [
+    "outputs/stratum_dominance_exact.json",
+    "outputs/verify_stratum_dominance.log"
+   ]
+  },
+  {
+   "id": "allT_11_strata",
+   "statement": "Exactly 11 of 16 certificate supports are coordinate-sealed: every tensor in their support stratum with nonzero diagonal has Q(T)>=4 (coordinate projection W). Includes entire T_cover 4-clique-block-diagonal support stratum (W=[0,2,4,6]). Other 5 have only point block-ansatz certificates.",
+   "status": "proved + computer-assisted-exact",
+   "evidence": [
+    "OBSTRUCTION_P2.md \u00a72",
+    "outputs/stratum_dominance_exact.json:all_T_sealed_support_strata_via_coordinate"
+   ]
+  },
+  {
+   "id": "O7",
+   "statement": "O7 has 7 P3-offdiag triples; blocks all 35 coordinate 4-subsets W; inclusion-minimal; independent MILP min coordinate-blocking set=7; escapes P3 (7952) and F357 (3752) hyperedges; lead block certificate exact (A\u2297B\u2297C)T=D4 over Q.",
+   "status": "computer-assisted-exact",
+   "evidence": [
+    "outputs/audit_O7_escape_krawczyk.json:O7"
+   ]
+  },
+  {
+   "id": "escape77_audit",
+   "statement": "w4 escape77 MILP 31 supports size hist {31:1,32:1,33:5,34:24}; independently verified all escape-free and inclusion-maximal.",
+   "status": "computer-assisted-exact",
+   "evidence": [
+    "outputs/audit_O7_escape_krawczyk.json:escape77_milp"
+   ]
+  },
+  {
+   "id": "w4_hard_candidates",
+   "statement": "w4 reports: 7 P3 rank-(7,6,7)+4 rank-(7,7,7) escape supports with neither coordinate nor A=B block cert; 77: 15/31 escape both tests incl four rank-(7,7,5); Koszul LBs T_Q4 7, O20 8, O34 9, O7 8, new rank5/rank6 8. Support escape/maximal partly re-audited; ranks/Koszul reported not re-derived.",
+   "status": "reported-by-w4 / partial audit",
+   "evidence": [
+    "OBSTRUCTION_P2.md \u00a74"
+   ]
+  },
+  {
+   "id": "o34_numeric_only",
+   "statement": "w3 p2_o34_probe symmetric numeric residual ~1e-16, rational round false; w2 block scan 8400/family found none; Krawczyk incomplete -> O34 all-ones numeric-only, no exact Q>=4.",
+   "status": "numeric/audit",
+   "evidence": [
+    "OBSTRUCTION_P2.md \u00a70.2, \u00a74"
+   ]
+  },
+  {
+   "id": "rigorous_bounds_now",
+   "statement": "Rigorous: Phase-1 generic full-77 Q>=4 (maps-only rank64 witnesses); all-T Q>=4 on 11 coordinate-sealed strata; exact Q>=4 at all 16 points; T_Q4 Q=Q~=4; Phase-0 size-7 orbit class etc. No Q~>=7/2, no Q=3 witness, no Q~<theta/H<theta.",
+   "status": "proved/exact + open",
+   "evidence": [
+    "OBSTRUCTION_P2.md \u00a72, \u00a75"
+   ]
+  },
+  {
+   "id": "ML_P2",
+   "statement": "ML-P2: exact D4<=T certificate / repaired certified existence proof / structural Q>=4 for remaining sparse escape supports (O34, hard P3/77 rank-drop); or sound T with Q(T)=3 and H(T)<theta (Q~(T)<theta).",
+   "status": "open",
+   "evidence": [
+    "OBSTRUCTION_P2.md \u00a75"
+   ]
+  }
+ ]
+}

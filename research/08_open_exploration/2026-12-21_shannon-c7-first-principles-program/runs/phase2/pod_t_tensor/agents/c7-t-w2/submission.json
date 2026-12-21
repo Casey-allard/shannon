@@ -1,0 +1,45 @@
+{
+  "agent": "c7-t-w2",
+  "phase": 2,
+  "status": "computer-assisted exact negative results + partial randomized/exhaustive scans; no new exact D4 certificates for O34 or hard sparse candidates",
+  "evidence_paths": [
+    "agents/c7-t-w2/README.md",
+    "agents/c7-t-w2/scripts/block_ansatz_scan.py",
+    "agents/c7-t-w2/scripts/zero_one_ansatz.py",
+    "agents/c7-t-w2/scripts/hard_candidates_phase2.py",
+    "agents/c7-t-w2/outputs/block_ansatz_scan.json",
+    "agents/c7-t-w2/outputs/hard_candidates_phase2_partial.json",
+    "agents/c7-t-w2/outputs/zero_one_ansatz_notes.json"
+  ],
+  "claims": [
+    {
+      "id": "w2p2-O34-block-scan",
+      "status": "computer-assisted-exact negative",
+      "claim": "Exhaustive A=B ordered 4-block-partition ansatz over all 8400 partitions gives no exact rational D4 certificate for any of the three O34_allones tensors (F357 mode swap0<->1, F367 0<->2, F567 1<->2); all three scans completed.",
+      "evidence": ["outputs/block_ansatz_scan.json", "scripts/block_ansatz_scan.py"]
+    },
+    {
+      "id": "w2p2-O7-check",
+      "status": "proved",
+      "claim": "Lead O7 block certificate verified exactly: blocks [0,1,2,5],[3],[4],[6], given C rows yield (A x A x C)T = <4> for all-ones on diag+O7.",
+      "evidence": ["outputs/block_ansatz_scan.json"]
+    },
+    {
+      "id": "w2p2-other-ansatze",
+      "status": "partial exact negative / numerical",
+      "claim": "F357 O34 reflection-orbit-union 0/1 A=B row ansatz completed with no certificate; F367/F567 and size<=2 scans not completed. For 26 hard w4 sparse supports, up to 350 random distinct ordered-partition A,B pairs per candidate gave no exact C-linear certificate; partial run covered 17 candidates. LS D4 residuals on those 17 were 7.18e-16..1.42e-11, giving no Q(T)=3 flag (numerical only).",
+      "evidence": ["outputs/zero_one_ansatz_notes.json", "outputs/hard_candidates_phase2_partial.json"]
+    },
+    {
+      "id": "w2p2-O34-status",
+      "status": "numeric-only",
+      "claim": "O34_allones remain numeric-only: symmetry-adapted least-squares D4 maps exist with residuals ~1e-15, but no exact rational A,B,C and no exact infeasibility proof were obtained. Agrees with lead/w3 Krawczyk invalid / O34 not covered by coordinate or A=B block certificates.",
+      "evidence": ["README.md"]
+    }
+  ],
+  "limitations": [
+    "General A,B partition-pair scan is randomized and partial, not exhaustive.",
+    "Hard candidate run stopped by timeout after 17 of 26 candidates; output JSON is partial.",
+    "No exact D4 certificates for O34 or hard w4 sparse supports; no covering theorem proved. LS residuals are not proofs."
+  ]
+}

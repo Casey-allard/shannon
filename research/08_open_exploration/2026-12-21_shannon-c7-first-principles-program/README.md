@@ -40,6 +40,14 @@ Dated entries, newest last. Record negative results too.
   (if one is theta-tight then Θ(C7)=θ); Pod A computed exact χbar(C7³)=49 and
   rank-146 PSD-box Gram (root 3.482>θ). Pod V: 80 entries, 0 solution claims.
   See `PHASE1_SYNTHESIS.md`.
+- **2026-12-21 14:15 EST (Phase 2)** — Second proof-development round. Q_H:
+  all eight quotients are one GL(2,7) class; exact theta(Q)=theta^3/7 and
+  theta(Q^2)=theta^2; alpha(Q^2) in [20,27], theta-tightness open. Tensor:
+  repaired 40x40 interval Krawczyk certified O34 F357/F367 Q≥4; hard sparse
+  escapes remain. Entropy: RENYI(3/2) sufficient candidate; TRMI still open.
+  Closure: reflexive hom-density monomial hypothesis exact-falsified.
+  Schatten: rank-7 d=2 G_p stratum classified. Pod V: 71 entries, 0 solution
+  claims. See `PHASE2_SYNTHESIS.md`.
 
 ## Claims
 
