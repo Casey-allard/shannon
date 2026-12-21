@@ -40,19 +40,24 @@ For independent lines `H≤F7^4`, `Q_H=C7^⊠4/H` has 343 vertices.
 There are **8** line orbits; **6** are θ-tight with
 `θ(Q_H)=θ(C7)^4/7=17.307456172184565` (the earlier five was the θ′ count).
 
-Certified finite independence bounds (Pod V audit):
+Certified finite independence bounds (final Pod V correction):
 
-- verified independent sets: α≥15 for `(1,1,2,3)` (deg80),
-  `(1,1,1,3)` (deg78), `(1,1,1,2)` (deg72); α≥14 for `(0,1,2,3)` (deg80),
-  `(1,1,2,2)` (deg76), `(0,1,1,2)` (deg68).
-- α≤floor θ=17 for all six. Exact α is open for all six θ-tight graphs.
-- Non-tight `(0,0,1,2)` has α=10 exact; the last non-tight rep was not
-  exhaustively computed.
+- exact α=15 for `(1,1,2,3)` (deg80), from its own HiGHS MILP; independent
+  of any α(C7^4) assumption;
+- `15≤α≤16` for `(1,1,1,3)` (deg78) and `(1,1,1,2)` (deg72);
+- `14≤α≤16` for `(0,1,2,3)` (deg80), `(1,1,2,2)` (deg76),
+  `(0,1,1,2)` (deg68);
+- non-tight `(0,0,1,2)` has α=10 exact; non-tight `(0,1,1,3)` has
+  `14≤α≤16`.
+- The upper 16 comes from `7m≤α(C7^4)≤112`; the bare theta upper is 17.
+  No independent set ≥16 was found. The exact values of the remaining five
+  θ-tight quotients are open.
 
 Pod L's reported exact `α=15` (and `α≤15`) used `α(C7^4)=108` as an exact
 input.  That is invalid: the authoritative record has only
 `108≤α(C7^4)≤112` (Lean upper 114), so 108 is a lower bound, not an exact
-value.  Pod V therefore accepts only the intervals above, not exact 15.
+value.  Pod V retracted this in `P12-CORR-ALPHA108`; only the
+`(1,1,2,3)` exact value survives from its own MILP.
 Each independent m-set in `Q_H` lifts to a 7m-word code in `C7^4`.  The θ-tightness
 `Θ(Q_H)=θ(Q_H)` remains open for all six.  The one-way implication still
 holds: if any one is θ-tight, then `Θ(C7)=θ(C7)`.  The proposed target

@@ -101,7 +101,8 @@ Dated entries, newest last. Record negative results too.
   solution claims. See `PHASE11_SYNTHESIS.md`.
 - **2026-12-21 16:57 EST (Phase 12)** — Wildcard Fourier-width lemma
   refuted; Gibbs variational dual is upper-bound-only; m=4 quotients have
-  six θ-tight orbits, α≥15 for three, α≥14 for three, exact open (α≤17).
+  six θ-tight orbits; exact α=15 only for (1,1,2,3), others 15≤α≤16 or
+  14≤α≤16.
   n=2 B&B LB
   correction (invalid 1/16). Pod V: 31 entries, 0 solution claims.
   See `PHASE12_SYNTHESIS.md`.

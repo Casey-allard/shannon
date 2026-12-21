@@ -20,7 +20,7 @@ Phase-12 tested the fresh-eyes wildcard proposals in `WILDCARD_IDEAS_2026-12-21.
 3. **m=4 independent-line quotients: actual EIGHT orbits; SIX θ-tight (five θ′-tight), not five.** θ values are numerical LP (not exact certificates). Exact α only non-tight type0=10; six tight α∈[14,17] or [15,17], exact open; α(Q_H²)≤299, no ≥300; θ-tightness OPEN; new lift105 rate3.201085873 below carried lower; no corridor movement.
 4. **n=2 rational interval B&B:** per-box exact Fraction bound valid, but reported certified global LB=1/16=.0625 is **INVALID** (aggregation used max-seen LB rather than min over open leaves; true global LB from run is 0.0). No closure; n2 global still OPEN. Phase11 all-window rational lower m_rat=.0908519569864053 remains valid (separate).
 
-**Ledger: 31 entries, 0 solution claims** = 8 lead-curated + w2 8 + w4 9 + w5 6 (w1 audits in `P12-W1-REPRO`; w3 submission absent at build, m4 audit covered via w1/w5/Pod S root). Classes `VALID_FRAGMENT=14`, `REFUTED=9`, `OVERCLAIM=4`, `OPEN=2`, `PRIOR_ART=2`.
+**Ledger: 37 entries, 0 solution claims** = 9 lead-curated + w2 8 + w3 5 + w4 9 + w5 6 (w1 audits in `P12-W1-REPRO`). Classes `VALID_FRAGMENT=17`, `REFUTED=11`, `OVERCLAIM=4`, `OPEN=3`, `PRIOR_ART=2`. w3 final submission arrived 16:58 and is integrated (alpha and period-7 corrections below).
 
 ---
 
@@ -88,3 +88,20 @@ Phase-12 tested the fresh-eyes wildcard proposals in `WILDCARD_IDEAS_2026-12-21.
 | **c7-v-w5** | 6 candidates, README/submission/scripts/outputs | Independent Fourier probe, m4 eight orbits/six θ-tight/α audit, Gibbs/B&B numerics, prior art/hygiene; flagged Pod A w3 stale metadata, root squeeze, Pod L θ′ mislabel, memo count |
 
 w1/w2/w4/w5 submissions final and integrated. w3 submission not present at final ledger build (m4 audit covered via w1/w5/Pod S root). No Pod V `__pycache__`/`.pyc` remained.
+
+
+
+---
+
+## 7. ADDENDUM — w3 FINAL as CORRECTED (16:59) — alpha(C7^4)=108 overclaim RETRACTED
+
+- **w3 submission arrived 16:58 (5 candidates) and is integrated; its claimed exact α=15 for three tight reps via “retained exact α(C7^4)=108” is INVALID and retracted here and in `P12-CORR-ALPHA108`.** Repo authority (`STAGE41_REPORT`, `CYCLE4_AUDIT_SYNTHESIS`, Phase0; `PHASE12_SYNTHESIS`) gives only **108≤α(C7^4)≤112** (Lean upper114); 108 is a lower bound/conjecture, **not exact**, and w3 proved no new exact upper α(C7^4)≤108. The earlier addendum text in this file is superseded by this section; ledger entry `P12-CORR-ALPHA108` records the retraction explicitly.
+- **m=4 α, corrected:**
+  - **(1,1,2,3): exact α=15** — w3 own HiGHS MILP `kOptimal15` 78.3s explicit15; this does **not** use α(C7⁴).
+  - **(1,1,1,2),(1,1,1,3): 15≤α≤16** — verified independent sets give ≥15; upper via authoritative α(C7⁴)≤112 gives 7m≤112 ⇒ m≤16; θ alone gives ≤17. **NOT exact.**
+  - **(0,1,2,3),(1,1,2,2),(0,1,1,2): 14≤α≤16** — verified14 sets, no15 witness; upper via α(C7⁴)≤112 gives ≤16; θ alone ≤17. **NOT exact.**
+  - **Non-tight (0,1,1,3): 14≤α≤16** — w4 incumbent14; θ=16.576 gives ≤16; via112 ≤16; exact not computed.
+  - **Non-tight type0 (0,0,1,2): exact α=10** (w3 own MILP kOptimal 0.07s; Pod L w4 1.3s).
+  - No independent set ≥16 found for tight reps. Exact α open for all tight reps except (1,1,2,3). α(Q_H²)≤299/target≥300 impossible if θ correct unaffected; product baseline196/225; θ-tightness OPEN all six; θ values numerical LP not exact certificates. Pod S w4 `02_theta_lp` huge values rejected.
+- **Period-7 diagnostic (wildcard computational 2) NOT REPRODUCED under natural quotient:** unique translation period subgroup of exact21-set g=(1,0,5,6) order7; Q'=Q_H²/<g> has343 vertices; S' image of (S0×S0)\{0} has312 distinct cosets, zero not in S', symmetric regular degree312, edges53508. **α(Q')=3 exact verified** (21-set decomposes into3 cosets; independent HiGHS MILP343 binary vars kOptimal3 ~12s, witness[12,256,342] independent). Lifting arithmetic valid θ(Q_H)²/7=3.887790021462994 ⇒ Θ(Q')≤3.887790021462994. **BUT independent Delsarte θ LP gives θ(Q')=3.3176672073941633, NOT wildcard6.168585526**; since θ=3.317667<3.887790, the θ upper is stronger and **no negative theta-tightness obstruction follows**. Wildcard value unreproduced/refuted under natural definition. α=3 part valid; lifting bound valid; θ wildcard value refuted/unreproduced.
+- w3 deliverables complete: README.md, submission.json (5 candidates +8 errata), submission.md, scripts/outputs. All five workers integrated. No Pod V pycache.
