@@ -1,0 +1,63 @@
+{
+  "member": "c7-e-w1",
+  "phase": 26,
+  "task": "task-146",
+  "status": "candidate",
+  "phase26_status": "UNIVERSAL X-SLICE SUPERADDITIVITY IS FALSE. Independently verified w3 sparse n2 point support [15,30,35,36,40,41] weights [.0030055245,.3862063932,.2562960553,.1029472189,.1041627264,.1473820817]: parent R_J=.230551524317, weighted slice R_J=.310792178046, Delta=-.080240653729<0. Random search: n2 945/4686 negative Delta, min -.1185452358, 12 negative R_J min -.0015726748; n3 360/1250 negative Delta, min -.0468426138, 20 negative R_J min -.0087310656; n1 25615 samples min ~ -2.3e-16 (no negative). Corrected p2 weighted slice R_J=.120481872587 (w4/w3), w2 .110084 was wrong (missing root row mass on nonstationary slices). No all-n proof via iteration; no unconditional Theta claim.",
+  "target": "Phase 26: exact/high-precision arbitrary-p R_J evaluator + X-slice recursion n1,n2,n3; verify known face values/surpluses incl p2 weighted .120482 vs w2 .110084; random arbitrary p Dirichlet/uniform/sparse/near-crystal/atomic; Delta=R_J(p)-sum w_a R_J(p_a), min Delta any negative; equality cases.",
+  "phase26_findings": [
+    "Correct arbitrary-p evaluator uses unnormalized K_x(y)=p_y W_xy/m (row mass may !=1), prefix mass den=sum_suffix K, EC_i=sum_{x,prefix} p_x*num/den, EL_i=sum p_x*den*(-ln C), R_J=sum -ln EC-target. Validated against independent brute leaf walk and fast_rj.fast_metrics. Phase25 w1 rj_r2 omitted root row mass for nonstationary slices, under-reporting nonface slice R_J/R2; Phase26 corrects it.",
+    "p2 discrepancy resolved: correct slice R_J by a=0..6 = [.185725,0,.041478,.041478,0,.185725,.399924], masses [.17299,.122005,.150299,.150299,.122005,.17299,.109412]; weighted slice R_J=.120481872587, Delta=+.114214658869 (w4/w3 correct). w2 .110084 was missing root row mass and is superseded. H slices R_J=0 unchanged.",
+    "w3 counterexample independently verified exactly: n2 support [15,30,35,36,40,41], weights [.0030055245,.3862063932,.2562960553,.1029472189,.1041627264,.1473820817]; parent R_J=.2305515243172555 (EC [.8944822938,.7139116443], target .217954718151); weighted slice R_J=.3107921780460451; Delta=-.08024065372878958. Slices masses a=2 .0030055 (RJ0), a=4 .3862064 (RJ0), a=5 .6107881 (RJ .5088379866); independent brute walk matches.",
+    "Random arbitrary-p n2 4686 samples: 945 negative Delta (20.2%), min Delta=-.11854523581255 at sparse5 (parent R_J .0584926579, weighted .1770378937); 12 negative parent R_J, min -.001572674785 at sparse3 support indices2,23,43 weights .027818,.080696,.891486; equality Delta count443.",
+    "Random arbitrary-p n3 1250 samples: 360 negative Delta (28.8%), min Delta=-.04684261378067 at sparse3 support indices172,173,238 weights .1658,.066492,.767708 (parent .0128174907, weighted .0596601045); 20 negative parent R_J, min -.008731065551 at sparse3; equality Delta count127.",
+    "n1 25615 samples (Dirichlet .05/.2/.5/1/5, sparse, near-crystal, point/edge/uniform): min R_J=-2.335e-16 (roundoff zero), 0 negative, equality count1439 (near point/independent-set zeros). Edge uniform R_J=.40425177>0; uniform .70359941; 2-symbol nonadjacent {0,2} uniform R_J=0 exact.",
+    "Known u1 values (parent -> weighted slice -> Delta): H .0812512111->0->+.0812512111; p2 .2346965315->.1204818726->+.1142146589; p1^2 .4099998068->.2049999034->+.205; p1^3 .6149997102->.41->+.205; p1^4 .82->.615->+.205; p1xp2 .4396964349->.2346965315->+.205; uniform n2 1.4071988216->.7035994108->+.7035994108; uniform n3 2.1107982324->1.4071988216->+.7035994108; S62 u1 .1681479061->.1161623559->+.0519855502; S65 .1874196949->.1263591029->+.0610605919; p* .2132094319->.1450393593->+.0681700727; S20 u1 .1645721856->.0921986998->+.0723734858.",
+    "Iteration identity R_J=leaf_n1_weighted+sum(per-level mass-weighted Delta) holds to roundoff for known points, but Delta can be negative so iteration has no sign and cannot prove R_J>=0 all-n. Equality observed for deterministic/independent-set-supported distributions: n1 exact support independent in C7 (point masses, nonadjacent {0,2}); n2/n3 point/deterministic/independent-set/line crystals and near-crystal limits. No non-crystal positive-R_J equality identified.",
+    "No proof; superadditivity refuted; arbitrary-p R_J can be negative. This does not refute valid face/window lower bounds or corridor. No unconditional Theta claim."
+  ],
+  "proof_attempt_steps": [
+    "Implemented unnormalized-K arbitrary-p evaluator with suffix-sum EC and correct prefix weights; validated against brute leaf walk and fast_metrics.",
+    "Resolved p2 slice discrepancy: weighted .1204818726 correct; w2 .110084 missing root row mass.",
+    "Verified w3 sparse n2 counterexample and ran random n1/n2/n3 arbitrary-p searches for negative Delta and negative R_J; found many.",
+    "Tested equality families (independent sets, point masses, line crystals) and iteration identities."
+  ],
+  "missing_all_n_lemma": "Universal superadditivity R_J(p)>=sum w_a R_J(p_a) is FALSE (w3 sparse point Delta=-.0802406537; random n2/n3 negative Delta; even negative arbitrary-p R_J). No all-n proof via this inequality. Valid face/window uniform positivity lemma remains open for face points only; no unconditional Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "w3 sparse n2 support [15,30,35,36,40,41]: parent R_J .230551524317, weighted slice .310792178046, Delta=-.080240653729; independently reproduced by brute leaf walk.",
+    "Random n2: 945/4686 negative Delta, min -.1185452358; 12 negative R_J min -.0015726748. n3: 360/1250 negative Delta, min -.0468426138; 20 negative R_J min -.0087310656. n1: no negative in 25615 samples.",
+    "p2 weighted slice .120481872587 not .110084; w2 discrepancy from missing root row mass.",
+    "Equality cases deterministic/independent-set/line crystals; no proof from iteration because negative Delta and negative R_J exist."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase26/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase25.md",
+    "submission.json",
+    "submission_phase25.json",
+    "scripts/rj_slicing.py",
+    "outputs/rj_slicing.json"
+  ],
+  "claims": [
+    {
+      "text": "Correct arbitrary-p R_J evaluator (unnormalized K, prefix den) validated against brute walk/fast_metrics; p2 weighted slice .120481872587 and Delta +.114214658869, resolving w2 .110084 discrepancy as missing root row mass",
+      "status": "exact formula + independent numeric validation/correction",
+      "evidence": "scripts/rj_slicing.py; outputs/rj_slicing.json; README.md section 1"
+    },
+    {
+      "text": "Universal X-slice superadditivity FALSE: w3 sparse n2 point parent .230551524317, weighted slice .310792178046, Delta=-.080240653729; our random n2 min -.1185452358 (945/4686 negative), n3 min -.0468426138 (360/1250 negative)",
+      "status": "verified counterexample + random search",
+      "evidence": "outputs/rj_slicing.json; README.md sections 0,2"
+    },
+    {
+      "text": "Arbitrary-p R_J can be negative: n2 min -.0015726748 (12/4686), n3 min -.0087310656 (20/1250); n1 min ~0 no negative in 25615 samples; equality families independent-set/point/line crystals",
+      "status": "numeric search",
+      "evidence": "outputs/rj_slicing.json; README.md sections 2-3"
+    },
+    {
+      "text": "Iteration identity holds but negative Delta/R_J blocks all-n sign proof; no unconditional Theta claim",
+      "status": "verdict/open",
+      "evidence": "README.md sections 0,4-5; submission.json"
+    }
+  ]
+}

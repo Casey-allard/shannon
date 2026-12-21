@@ -160,6 +160,11 @@ Dated entries, newest last. Record negative results too.
   slicing induction false at nonproducts, no amortized potential. Higher-
   degree P2 attempts: level2 SOS timeout, d5 Handelman incomplete, no cert.
   Pod V: 28 entries, 0 claims. See `PHASE25_SYNTHESIS.md`.
+- **2026-12-21 18:52 EST (Phase 26)** — Universal X-slice superadditivity
+  of R_J is false for arbitrary p (verified n2 witness Δ=−.08024; arbitrary
+  R_J can be negative off-face). P_n face still positive empirically, no
+  proof. Pod S witness evaluator corrected; Pod V: 23 entries, 0 claims.
+  See `PHASE26_SYNTHESIS.md`.
 
 ## Claims
 

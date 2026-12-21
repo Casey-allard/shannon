@@ -1,0 +1,59 @@
+{
+  "worker": "c7-s-w5",
+  "phase": 26,
+  "task": 147,
+  "tree": "tree-6be26c8968d658d3",
+  "pass": true,
+  "audit_complete": true,
+  "supersedes": "early audit before violation/witness outputs",
+  "discrepancies": [],
+  "checks": {
+    "violation_found_and_independently_verified": {
+      "source": "lead/outputs/lead_violation_example.json; lead alpha=.05 rng seed0 sample index17 (18th sample), n=2",
+      "p_properties": {"length":49,"sum":1.0000000000000002,"min":8.578498526814083e-37,"all_nonnegative":true,"nz_gt0":49,"support_gt1e-14":41},
+      "our_R_J": 0.19175301573019923,
+      "lead_R_J": 0.19175301573020034,
+      "our_EC": [0.9853517585291542,0.7100181376353513],
+      "lead_EC": [0.9853517585291555,0.7100181376353496],
+      "our_weighted_slice_R_J": 0.24042957340387072,
+      "lead_weighted_slice_R_J": 0.2404295734038709,
+      "our_D_minus_R_J": -0.04867655767367149,
+      "lead_D": -0.048676557673670545,
+      "sign": "D<0 strongly; genuine violation of weighted-slice inequality R_J(p)>=sum w_a R_J(p_a); n=2.",
+      "note": "We used our own Pod E-compatible evaluator (q(y|x)=p_yW_xy/rs_x; target=p@M1p/m*ln(1/u1); EC weights p_x prefix probability). Values match lead to ~1e-15."
+    },
+    "w1_violation_search": {
+      "source":"w1_violation_search/outputs/02_random_search.json + best_p_n2.npy + best_p_n3.npy",
+      "n2":{"count":959,"min_D":-0.09094932235581088,"best":"sparse5_a3.0","n_negative":52},
+      "n3":{"count":494,"min_D":-0.06873338255945019,"best":"ball_frac0.25_a1.0","n_negative":38},
+      "independent_best_witness_check":{"n2":{"support":5,"sum":1.0,"R_J":0.2568868315734085,"weighted":0.3478361539292196,"D":-0.0909493223558111,"matches_min":true},"n3":{"support":5,"sum":1.0,"R_J":0.19427103783843033,"weighted":0.2630044203978804,"D":-0.06873338255945008,"matches_min":true}},
+      "audit":"w1 best witnesses independently recomputed; D negative; supports small; all p>=0,sum1."
+    },
+    "known_Pn_values_and_surpluses": {
+      "p2":{"R_J":0.2346965314568117,"weighted":0.11008353888147052,"surplus":0.1246129925753412},
+      "p1sq":{"R_J":0.4099998068000013,"weighted":0.20499990340000038,"surplus":0.20499990340000093},
+      "uniform2":{"R_J":1.407198821569898,"weighted":0.7035994107849491,"surplus":0.7035994107849489},
+      "p1_3":{"R_J":0.6149997101999993,"weighted":0.40999980680000103,"surplus":0.2049999033999983},
+      "p1xp2":{"R_J":0.43969643485681253,"weighted":0.23469653145681194,"surplus":0.2049999034000006},
+      "uniform3":{"R_J":2.110798232354897,"weighted":1.407198821569898,"surplus":0.703599410784999},
+      "H":{"R_J":0.08125121108865863,"weighted":4.440892098500627e-16,"surplus":0.08125121108865818},
+      "match_PodE_w2":true,
+      "implication":"Candidate weighted-slice induction holds at these known points but fails at lead/w1 random n2/n3; induction is false in general."
+    },
+    "H_slice_crystal": {"slice_R_J":[4.440892098500627e-16,4.440892098500627e-16],"supports":[7,7,7,7,7,7,7],"note":"uniform affine-line independent sets; EC=1,target=0,R_J=0 equality verified."},
+    "w2_equality_crystals": {
+      "source":"w2_equality_crystals/outputs/01_equality_crystals.json",
+      "crystal_n1":"set size3,independent=true, R_J≈0 all weights, EC=[1,1],E_adj0",
+      "crystal_n2":"set size9,independent=true, R_J≈0 to4.4e-16 all weights, all slices crystal, first_marginal_independent=true",
+      "crystal_n3":"set size27,independent=true, R_J≈2e-15 all weights, all slices crystal",
+      "note":"reported equality/crystal data audited from JSON; not all support sets independently reconstructed by w5; H slice crystal above independently verified."
+    },
+    "w3_Pn_exclusion": {
+      "source":"w3_exclusion_quant/outputs/01_exclusion.json",
+      "crystals":{"n2":{"m":10,"alpha_n":10,"theta_pow_n":11.006915699018132,"theta_inv_n":0.09085197228222658,"support_residual_uniform":0.009148027717773427,"support_lower_bound":0.009148027717773427,"R_J":2.220446049250313e-16,"D":2.22e-16},"n3":{"m":33,"alpha_n":33,"theta_pow_n":36.51728326918371,"theta_inv_n":0.02738429342151754,"support_residual_uniform":0.0029187368815127637,"support_lower_bound":0.0029187368815127637,"R_J":1.9984014443252826e-15,"D":1.85e-15}},
+      "interpretation":"Crystals have R_J=0 equality but are NOT in P_n; uniform-supported row residual/lower-bound distances from face Wp=theta^-n1 are .009148 n2 and .0029187 n3. Reported quantitative exclusion; no exact proof of global P_n exclusion from w2-w4 other than this computed distance.",
+      "equality_slice_examples":"n2 delta x p1 R_J=.2049999034,D=0; n3 delta x p2 R_J=.23469653146,D~5e-16 (w3 recorded)"
+    },
+    "audit_conclusion":"Genuine counterexample to weighted-slice induction D<0 verified independently at lead p and w1 best n2/n3 witnesses. Known-P_n inequality holds but is not universal. Crystal equality R_J≈0 verified for H slices and reported w2 n1/n2/n3; P_n exclusion supported by w3 distance residuals .009148/.0029187; no proof beyond finite/numerical sample. No finite-only Theta claim."
+  }
+}
