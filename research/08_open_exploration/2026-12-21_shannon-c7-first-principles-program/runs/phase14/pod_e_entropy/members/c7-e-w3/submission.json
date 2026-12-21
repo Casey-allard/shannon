@@ -1,0 +1,66 @@
+{
+  "member": "c7-e-w3",
+  "role": "Phase 14: sequential conditional collision / scalar φ(C) bound R_phi; verification, tensor scaling, analytic bounds and per-coordinate obstruction",
+  "status": "partial",
+  "candidate_name": "Sequential scalar collision bound R_phi=sum_i E phi(C_i)-n Lambda ln(1/s)>=c n is verified positive on all checked candidates: min c=.05083022098 at H n3 and H^{ox m}; simpler Rényi-2 bound R2=sum E[-ln C_i]-target has min c2=.02708373703 at H. R_phi and R2 tensorize additively (HxH positive with same per-coordinate constant), unlike M_bin. No all-n proof: per-coordinate proof obstructed by deterministic adjacent conditionals (H i=1,2: C=1,phi=0 but Eadj=.254749>0), which must be paid by earlier branching.",
+  "definition": "q(x,y)=p_xp_yW_xy/m, K_x(y)=q/p_x. Given X=x and prefix Y_{<i}=y_{<i}: q_i(y_i)=Pr_q[Y_i=y_i|X=x,Y_{<i}=prefix]; H(Y|X)=sum_i E H(q_i) exact chain; C_i=sum q_i^2 in [1/7,1] (support<=3: diag x_i and two adjacent symbols); phi(C)=min{H(r): r in Delta_7, sum r^2=C} (Lagrange at most two distinct positive values, enumerated m=1..7,k). R_phi=sum_i E phi(C_i)-n Lambda ln(1/s); R2=sum_i E[-ln C_i]-target; R1=sum_i E[1-C_i]-target; H(q_i)>= -ln C_i>=1-C_i, so R_phi>=R2>=R1. U1=1/(2cos(pi/7))=.5549581320873712, theta=7/(1+2u1)=3.3176672073940954. Natural logs. No Theta claim; EOH out of scope.",
+  "laws": [
+    "Chain rule verified: H(Y|X)=sum_x p_x H(K_x)=sum_i E_prefix H(q_i), and H(p)-L_n=H(Y|X)-nLambda ln(1/s). Pilot values match lead to <=1e-8; EH=H(Y|X) residual <=1e-15.",
+    "phi(C) exact two-valued enumeration: minimizer of Shannon entropy on Delta_7 with collision C has at most two distinct positive values (m positive atoms, k high b>a, m-k low a), enumerated m=1..7,k=1..m-1 with a>=0; grid confirms phi(C)>=-ln C>=1-C, often strictly larger (e.g. C=.588 phi=.60236,-lnC=.53103,1-C=.412).",
+    "Positive candidate values: R_phi/n: p1 .32795693, p1^2 .32795693, p1^3 .32795693, p2 .21584268, p1xp2 .25321409, H n3 u1 .05083022 (min known), H s=.6 .06576615, uniform n1/n2/n3 .73993289, S62 .13582688, S65 .14655000, p* .16103250, S20 .17961136. R2/n: p1 .26396303, p2 .15573437, p1xp2 .19181059, H .02708374 (min), H_s.6 .05554035, uniform .70359941, S62 .09596712, S65 .10521494, p* .11460035, S20 .13104876. None negative.",
+    "Known best uniform constant caps: H^{ox m} (n=3m) has R_phi=m*.15249066, c=.05083022098 unchanged; R2=m*.08125121, c2=.02708373703 unchanged. Therefore any uniform c for R_phi must be <=.05083022098; for R2 <=.02708373703. 1-C bound R1 gives c1=-.01262807659<0 at H n3, so linear collision bound fails while log/Rényi-2 bound works.",
+    "Tensor scaling proof: for p⊗r, q_{p⊗r}=q_p⊗q_r; conditional rows for p-block equal those of p (independent of r), then r-block; (C_i) sequence concatenates. Hence EH, sum E phi(C_i), E[a], R_phi, R2 are additive: R_phi(p⊗r)=R_phi(p)+R_phi(r), R2(p⊗r)=R2(p)+R2(r). Thus HxH n6 R_phi=2*.15249066=.30498132>0, c=.05083022; R2=.16250242; p1^{⊗n} R_phi=n*.32795693; uniform-n R_phi=n*.73993289; p1⊗p2 R_phi=.32795693+.43168535=.75964228 exactly. phi(C) itself is nonlinear/not additive; additivity comes from factorization of conditionals.",
+    "Per-coordinate bound: q_i support<=3 with diag mass d=1-p, adjacent total p, collision C_i=d^2+u^2+v^2 <= (1-p)^2+p^2 = 1-2p+2p^2 =: Cmax(p). Since phi nonincreasing in C, phi(C_i)>=phi(Cmax(p)) and -ln C_i >= -ln Cmax(p)=:g(p). Target per coordinate is p ln(1/s). g(p)<p ln(1/s) for p above threshold: s=u1 p*=.7629 (g=.44905 vs .44905 at p*); s=.6 p*=.7899; at p=1 g=0<ln(1/s)=.58886/.51083.",
+    "Exact per-coordinate obstruction: deterministic adjacent conditionals (p=1,C=1,phi=0,-lnC=0) are attained at H n3 u1 levels i=1,2: EH=0,Ephi=0,E[-lnC]=0, EC=1, Ediag=.74525068, Eadj=.25474932, C range [1,1]. Their energy cost Eadj*ln(1/s) is positive and not paid by their own entropy; it is paid by level i=0 (Ephi=.60252771 vs target per coord .15001235). Thus no pointwise prefix inequality phi(C_i)>=p_i ln(1/s)+c_i with c_i>0 can hold; any proof requires cross-coordinate/prefix potential or support/code constraints trading deterministic steps for earlier branching.",
+    "Other bounds: R_phi>=R2>=R1; R1 negative at H (-.037884 total, c1=-.012628), so 1-C insufficient. Jensen E[-ln C_i]>=-ln E C_i is weak; no closed bound on product of expected conditional collisions from Lambda,qx,support,KKT found. Two-valued phi structure explains phi>-lnC gap but not deterministic obstruction. KKT/coverage satisfied by Hdef at .6 which also has positive R_phi/R2."
+  ],
+  "calibration": [
+    {
+      "test": "Sequential conditional rows and pilot/candidate values",
+      "result": "chain rule EH=H(Y|X) <=1e-15; pilot matches lead: p1 EH .46623639 Rphi .32795693; p2 .67652935/.43168535; p1^2 .93247279/.65591386; p1^3 1.39870918/.98387080; p1xp2 1.14276574/.75964228; H_n3 .74407168/.15249066; H_s.6 .82138353/.19729846; uniform n1 1.05641799/.73993289; n2 2.11283598/1.47986578; n3 3.16925396/2.21979867; S62 .67685482/.40748063; S65 .71848292/.43965000; p* .68701083/.48309750; S20 .51622035/.35922273",
+      "artifact": "scripts/01_sequential_phi.py; outputs/01_sequential_phi.json; outputs/01_run.log"
+    },
+    {
+      "test": "R2/R1 bounds, phi grid, thresholds and H deterministic levels",
+      "result": "min c_phi .05083022098 at H; min c2 .02708373703 at H; min c1 -.01262807659 at H; thresholds p*=.7629 at u1, .7899 at .6; phi grid >=-lnC>=1-C; H i1/i2 C=1, EH=0,Ephi=0,Eadj=.25474932",
+      "artifact": "scripts/02_theory_bounds.py; outputs/02_theory_bounds.json"
+    }
+  ],
+  "blocker": "No all-n proof of R_phi>=c n or R2>=c n or weak TRMI. All checked candidates positive; best known uniform caps c<=.05083022098 for R_phi and c<=.02708373703 for R2 because H/HxH/direct sums attain them. R_phi and R2 are additive under tensor products and HxH positive. Exact obstruction: per-coordinate q_i support<=3 has C_i<=1-2p_i+2p_i^2 and phi(C_i)>=-lnC_i>=g(p_i), but g(p_i)<p_i ln(1/s) for p_i>p* (.7629 at u1,.7899 at .6), and p_i=1 deterministic adjacent conditionals occur at H i=1,2 (C=1,phi=0,Eadj=.254749>0) with energy cost paid by i=0. Any proof must be global across coordinates/prefixes (e.g. link frequency of deterministic adjacent steps to earlier branching/support/code constraints), not per-row/per-coordinate. R1=1-C bound fails H (-.01263); Rényi log bound essential. No counterexample found. No Theta(C7) claim; corridor unchanged.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_sequential_phi.py",
+    "outputs/01_sequential_phi.json",
+    "outputs/01_run.log",
+    "scripts/02_theory_bounds.py",
+    "outputs/02_theory_bounds.json"
+  ],
+  "claims": [
+    {
+      "text": "Sequential chain rule verified and pilot/candidate R_phi,R2 all positive; min c=.05083022098 and c2=.02708373703 at H n3/H^{ox m}",
+      "status": "numeric exact-data verification",
+      "evidence": "outputs/01_sequential_phi.json; outputs/02_theory_bounds.json"
+    },
+    {
+      "text": "phi(C) exact two-valued minimizer enumeration; phi(C)>=-ln C>=1-C; R_phi>=R2>=R1 and R1 fails at H",
+      "status": "exact/numeric",
+      "evidence": "outputs/02_theory_bounds.json"
+    },
+    {
+      "text": "Tensor scaling: R_phi(p⊗r)=R_phi(p)+R_phi(r), R2 additive; HxH R_phi=.30498132,c=.05083022; p1^n n*.32795693; phi itself not additive",
+      "status": "proof + numeric",
+      "evidence": "README Sec 3; outputs/01_sequential_phi.json"
+    },
+    {
+      "text": "Per-coordinate obstruction: C_i<=1-2p+2p^2, g(p)<p ln(1/s) for p>p*; H n3 i1,i2 deterministic adjacent C=1,phi=0,Eadj=.254749, paid by i0; no pointwise per-coordinate proof possible",
+      "status": "exact/numeric obstruction",
+      "evidence": "outputs/02_theory_bounds.json; README Sec 4"
+    },
+    {
+      "text": "All-n proof of R_phi>=c n / R2>=c n / any weak TRMI gap | OPEN | proof-sketch",
+      "status": "proof-sketch",
+      "evidence": "README Sec 5; blocker"
+    }
+  ]
+}

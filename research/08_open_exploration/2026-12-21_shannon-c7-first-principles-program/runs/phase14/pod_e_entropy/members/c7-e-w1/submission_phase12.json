@@ -1,0 +1,70 @@
+{
+  "member": "c7-e-w1",
+  "phase": 12,
+  "task": "task-104",
+  "status": "refuted-subtarget",
+  "phase12_status": "Fourier-width lemma H2(q)<=(n/3)ln7 REFUTED independently on exact global minimizers at u1: p1 n1 .78615230>.64863672; p2 n2 1.80688767>1.29727343; p1^3 n3 2.35845689>ln7; p1xp2 n3 2.59303997>ln7; products p1^4/p2^2/p1xp2xp1 also fail. Hyperplane H equality ln7; uniform q=delta0 H2=0. Equivalent quartic inequality fails (ratios <1). Rényi-2 uncertainty and true collision floor H2(p)>=(2/3)nln7 hold at all these points. No unconditional Theta claim.",
+  "target": "Phase 12: independently compute H2(q), sum q^2, q-support for p1,p2,p1^3,p1xp2,H,uniform and products; verify membership/global at u1; confirm Fourier-width failures; quartic ratio. DFT unnormalized hat p(xi)=sum p_x exp(2pi i xi.x/7); q=abs(hat p)^2/||hat p||^2; H2(q)=-ln sum q^2; target (n/3)ln7. Equiv sum q^2>=7^{-n/3}; quartic sum|hat p|^4>=7^{5n/3}||p||^4; ratio=sumq2/7^{-n/3}.",
+  "phase12_findings": [
+    "DFT convention/Parseval verified: sum|hat p|^2=7^n sum p^2; q normalized; H2(q)=-ln sum q^2; quartic ratio sumq2/7^{-n/3}=1 iff H2(q)<= (n/3)ln7.",
+    "Exact p1 n1: support {0,1,2,3,5}, den=5-u-u^2, p1[0]=p1[3]=1/den, p1[1]=p1[2]=(1-u)/den, p1[5]=(1+u-u^2)/den; Wp=theta^-1 1 residual 5.55e-17; H2(q)=.7861522963, sumq2=.4555944194, qsupp3, q weights [.61882833,.19058584,.19058584]; target .64863672, margin +.13751558; quartic ratio .871521.",
+    "Exact algebraic p2 n2 weights in Q(u) solved over support21 (u^3-2u^2-u+1=0), max diff vs stored p2 5.69e-16, m=theta^-2=.090851972282; Wp=theta^-2 1 residual 4.30e-16; H2(q)=1.80688767, sumq2=.16416428, qsupp21; target1.29727343, margin+.50961424; quartic ratio .600727. Examples p2[(0,0)]=p2[(0,5)]=-1/49+10/49u-4/49u^2; p2[(0,4)]=4/49-5/49u+2/49u^2; p2[(1,2)]=5/49-1/49u-1/49u^2; p2[(2,2)]=p2[(2,3)]=9/49-20/49u+8/49u^2.",
+    "n=3 exact global face points: p1^3 support125, qsupp27, sumq2=.09456604, H2(q)=2.35845689 (target ln7=1.94591015, margin+.41254674, quartic ratio .661962); p1xp2 support105, qsupp63, sumq2=.07479233, H2(q)=2.59303997 (margin+.64712982, quartic ratio .523546); p2xp1 identical. H hyperplane support49, qsupp7, sumq2=1/7, H2(q)=ln7 equality, quartic ratio1; uniform n3 qsupp1,H2=0. Wp=theta^-3 1 residuals <=1.4e-16; H exact Q(u) verification from Phase6 (all343 states).",
+    "n=2 products: p1xp1 support25 qsupp9 sumq2=.20756628 H2(q)=1.57230459>1.29727343 margin+.27503116 quartic .759548; uniform n2 H2=0. n=4 products: p1^4 support625 qsupp81 sumq2=.04308376 H2(q)=3.14460919>2.59454687 margin+.55006232 quartic .576914; p2^2 support441 qsupp441 sumq2=.02694991 H2(q)=3.61377534 margin+1.01922847 quartic .360873; p1xp2xp1 support525 qsupp189 sumq2=.03407497 H2(q)=3.379192 quartic .456281. All products global at u1 by energy factorization.",
+    "Tensor factorization confirmed: q_{p⊗r}=q_p⊗q_r; H2(q) additive and q-support multiplicative: p1xp2 .78615230+1.80688767=2.59303997, qsupp3*21=63; p1^3=3*.78615230=2.35845689, qsupp27; p1^4=4*.78615230=3.14460919, qsupp81; p2^2=2*1.80688767=3.61377534, qsupp441.",
+    "Rényi-2 uncertainty H2(p)+H2(q)>=n ln7 holds at every row (uniform equality; H equality; strict elsewhere): p1 2.252135>=1.945910; p2 4.568763>=3.891820; p1^3 6.756405>=5.837730; p1xp2 6.820899>=5.837730; H 5.837730 equality; uniform n3 equality. True collision floor H2(p)>=(2/3)n ln7 holds at all rows: p1 1.465983>=1.297273; p2 2.761876>=2.594547; p1^3 4.397948>=3.891820; p1xp2 4.227859>=3.891820; H equality; uniform n3 5.837730; p1^4 5.863931>=5.189094; p2^2 5.523752>=5.189094. So only Fourier-width upper bound is false; collision floor remains unrefuted at these points.",
+    "Wildcard Fourier-width route as stated is dead for all n>=1 (p1 n1 already; p2 n2; exact n3 global face p1^3,p1xp2; products). Quartic inequality sum|hat p|^4>=7^{5n/3}||p||^4 fails at same points (ratios<1). No unconditional Theta claim; EOH out of scope."
+  ],
+  "proof_attempt_steps": [
+    "Computed unnormalized multidimensional DFT with correct reshape(7,...,7); verified Parseval.",
+    "Reconstructed/verified face points p1 (exact formula), p2 (exact Q(u) weights, support21), H (exact hyperplane), uniform, products; checked Wp=theta^-n 1 residual <=4.3e-16.",
+    "Computed H2(q), sum q^2, q-support, H2(p), Rényi-2 sum, collision floor, quartic ratio on 13 candidate rows n=1..4.",
+    "Confirmed all nonuniform/non-H points violate H2(q)<= (n/3)ln7; H equality; uniform zero; products additive; Rényi/collision floors still hold."
+  ],
+  "missing_all_n_lemma": "True collision/H2 floor ||p||^2<=7^{-2n/3} (equiv H2(p)>=(2/3)n ln7) or any positive entropy gap/weak TRMI remains unproved; the proposed Fourier-width upper bound H2(q)<=(n/3)ln7 is FALSE (not a valid sufficient lemma). No finite-only Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "Exact global u1 face points: p1 H2(q)=.78615230>.64863672; p2 1.80688767>1.29727343; p1^3 2.35845689>ln7; p1xp2 2.59303997>ln7; products p1^4 3.14460919, p2^2 3.61377534>2.59454687.",
+    "Quartic ratios <1 at same points: p1 .871521, p1xp1 .759548, p2 .600727, p1^3 .661962, p1xp2 .523546, p1^4 .576914, p2^2 .360873, p1xp2xp1 .456281; H=1 equality.",
+    "Rényi-2 uncertainty and H2(p) collision floor hold at all these points, so only Fourier-width lemma is refuted, not collision bound."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase12/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase11.md",
+    "README_phase10.md",
+    "submission.json",
+    "submission_phase11.json",
+    "scripts/fourier_width_check.py",
+    "scripts/exact_p2_weights.py",
+    "outputs/fourier_width_check.json",
+    "outputs/exact_p2_weights.json",
+    "outputs/u1_hyperplane_counterexample.json"
+  ],
+  "claims": [
+    {
+      "text": "p1 n1 H2(q)=.78615230>target .64863672; sumq2=.45559442<7^{-1/3}=.52275796; qsupp3; quartic ratio .871521; exact p1 formula verified Wp=theta^-1 1",
+      "status": "exact formula/numeric; global at u1",
+      "evidence": "outputs/fourier_width_check.json; outputs/exact_p2_weights.json; scripts/fourier_width_check.py"
+    },
+    {
+      "text": "p2 n2 H2(q)=1.80688767>1.29727343; sumq2=.16416428; qsupp21; exact algebraic weights in Q(u) support21; Wp=theta^-2 1 residual4.3e-16",
+      "status": "exact algebraic/numeric; global at u1",
+      "evidence": "outputs/exact_p2_weights.json; outputs/fourier_width_check.json"
+    },
+    {
+      "text": "n3 global face p1^3 H2(q)=2.35845689, p1xp2=2.59303997 both >ln7=1.94591015; qsupp27/63; quartic ratios .661962/.523546; H equality ln7; uniform0; membership residuals<=1.4e-16",
+      "status": "numeric/exact products; global at u1",
+      "evidence": "outputs/fourier_width_check.json"
+    },
+    {
+      "text": "Tensor factorization H2(q_{p⊗r})=sum and qsupport multiply; products p1xp1,p1^4,p2^2,p1xp2xp1 all fail Fourier-width; Rényi-2 uncertainty and collision floor H2(p)>=(2/3)nln7 hold all rows",
+      "status": "proved product identities + numeric table",
+      "evidence": "README.md sections 2-3; outputs/fourier_width_check.json"
+    },
+    {
+      "text": "Fourier-width lemma H2(q)<=(n/3)ln7 and quartic inequality are REFUTED; collision bound remains open/unrefuted; no unconditional Theta claim",
+      "status": "refuted-subtarget",
+      "evidence": "README.md sections 0-3; submission.json"
+    }
+  ]
+}

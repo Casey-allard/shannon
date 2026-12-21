@@ -111,6 +111,10 @@ Dated entries, newest last. Record negative results too.
   quotients: 12 θ-tight but α lower only 28–38 vs θ≈57.4; no promising
   higher quotient. Pod V: 36 entries, 0 solution claims.
   See `PHASE13_SYNTHESIS.md`.
+- **2026-12-21 17:29 EST (Phase 14)** — New sequential full-row collision
+  bound R_phi positive at all tested exact minimizers (min +.15249 at n3 H);
+  no uniform proof. m=4 Q_H²: no code≥226, best product225, θ ceiling299.
+  Pod V: 37 entries, 0 solution claims. See `PHASE14_SYNTHESIS.md`.
 
 ## Claims
 

@@ -1,0 +1,91 @@
+{
+  "member": "c7-e-w5",
+  "phase": 14,
+  "task": "task-112",
+  "role": "Pod E phase-14 PTC harness: sequential conditional entropy / scalar collision bound Rphi audit and member-claim audit",
+  "status": "partial",
+  "harness_status": "PASS",
+  "harness_checks": 6,
+  "mission_result": "Definitions/chain rule verified: q_i(\u00b7|x,y_<i) from K_x(y)=p_y W_xy/m; H(Y|X)=sum_i E H(q_i) matches direct sum p_x H(K_x) (residual <=5.4e-14); H(p)-L=sum_i E H(q_i)-n Lambda ln(1/s) (identity residual <=~1e-15). Exact phi(C) enumeration (m<=7,k two-valued) verified on 241-point grid and boundaries: phi(1/7)=ln7, phi(1)=0, phi(.25)=ln4; bounds phi(C)>=-lnC and >=1-C hold. Lead pilot independently reproduced within 6e-6 all fields Ephi,target,Rphi,EH,gap,loss: p1 +.32795693; p2 +.43168535; p1^2 +.65591386; p1^3 +.98387080; p1xp2 +.75964228; H u1 +.15249066; H s=.6 +.19729846; uniform n1 +.73993289,n2 +1.47986580,n3 +2.21979867. All positive; minimum pilot Rphi +.15249066 at H u1. Extra candidates S62 +.40748063,S65 +.43965000,p* +.48309750,n2 S20 +.35922273,n1 BranchA +.32912720 all positive. HxH n6 scaling Rphi=+.30498132=2*H u1 (Ephi1.20505542,target.90007410,EH1.48814336,gap.58806927,loss.28308794); products p1^4 +1.31182773,p2^2 +.86337070,p1^2xp2 +1.08759921 positive. No negative Rphi/counterexample among tested candidates; no proof of uniform Rphi>=c n>0. No unconditional Theta claim; EOH out of scope.",
+  "status_detail": "6/6 checks PASS: core.constants; phi.enumeration_bounds; pilot.values_and_Rphi; scaling.HxH_n6; audit.phase14_member_claims; audit.phase14_inventory.",
+  "candidate_name": "Sequential full-row entropy scalar collision bound R_phi=sum_i E phi(C_i)-n Lambda ln(1/s); positive at all tested pilot/extra/window candidates (min +.15249066 H u1), HxH n6 +.30498132; uniform proof of R_phi>=c n>0 open, no negative found",
+  "definition": "p global minimizer at s on V_n; m=p^T W_s^{\u2297n} p; K_x(y)=p_y W_xy/m; q(x,y)=p_x K_x(y); q_i(\u00b7|x,y_<i)=Pr_q(Y_i=\u00b7|X=x,Y_<i=y_<i) 7-symbol conditional; C_i=sum r_j\u00b2; phi(C)=min entropy on Delta_7 with sum r_j\u00b2=C; EH=sum_i E H(q_i); Ephi=sum_i E phi(C_i); target=n Lambda ln(1/s)=E_q[a]ln(1/s); R_phi=Ephi-target; loss=EH-Ephi; gap=H-L=EH-target. If R_phi>=c n>0 uniformly then H-L>=c n => TRMI(beta=c/ln theta)>0 => conditional Theta<theta via Phase-7. u1=.5549581320873712; theta=3.3176672073940954. EOH out of scope.",
+  "laws": [
+    "Sequential chain rule: q(x,y)=p_x K_x(y); q_i(y_i|x,y_<i)=sum_{y_>i}K_x(y_<i,y_i,y_>i)/sum_{y_>=i}K_x(...); H(Y|X)=sum_i E H(q_i); H(p)-L=H(Y|X)-n Lambda ln(1/s)=sum_i E H(q_i)-n Lambda ln(1/s)",
+    "Exact phi(C) two-valued enumeration: m=1..7, k atoms at b>a (m-k at a), delta\u00b2=(mC-1)/(k(m-k)), a=(1-k delta)/m,b=(1+(m-k)delta)/m, feasible a>=0; plus all-equal C=1/m. phi(1/7)=ln7, phi(1)=0, phi(.25)=ln4, phi(.5)=ln2; phi(C)>=-ln C and phi(C)>=1-C verified on grid",
+    "Pilot Rphi: p1 .32795693; p2 .43168535; p1^2 .65591386; p1^3 .98387080; p1xp2 .75964228; H u1 .15249066; H s=.6 .19729846; uniform n1 .73993289,n2 1.47986578,n3 2.21979867. All Ephi,target,Rphi,EH,gap,loss match lead within 6e-6.",
+    "Extra window candidates Rphi: S62 .40748063; S65 .43965000; p* .48309750; n2 S20 .35922273; n1 BranchA .32912720. HxH n6 Rphi=.30498132=2*H; p1^4=4*.32795693=1.31182773; p2^2=2*.43168535=.86337070; p1^2xp2=Rphi(p1^2)+Rphi(p2)=1.08759921",
+    "Tensor factorization: q_{p\u2297r}=q_p\u2297q_r; sequential C_i sequence concatenates factors, so Rphi additive even though phi(C) nonlinear atomwise; HxH n6 all fields 2x H u1: Ephi1.20505542,target.90007410,EH1.48814336,gap.58806927,loss.28308794",
+    "Positive-gap implication: Rphi>=c n>0 => H-L>=c n => Delta>=c; I_q/n<=ln theta => beta I_q/n=(c/ln theta)(I_q/n)<=c<=Delta => TRMI(beta=c/ln theta)>0 => conditional Theta<theta via Phase-7; beta=1/16 needs c>=.074953867; H u1 Rphi/n=.05083022<that but any c>0 suffices for strict conditional Theta"
+  ],
+  "calibration": [
+    {
+      "test": "Core inputs/definitions constants",
+      "result": "PASS: u1=.5549581320873712, theta=3.3176672073940954, ln_theta=1.19926188758; p1 exact algebraic sum1 support5; p2 stored normalized support21 raw sum1.0000000000000002; pH support49; S62 len62,S65 len65.",
+      "artifact": "outputs/ptc_phase14_report.json#core.constants"
+    },
+    {
+      "test": "phi(C) two-valued enumeration and bounds",
+      "result": "PASS: enumerated m=1..7,k candidates; 241-point grid C\u2208[1/7,1] all phi>=-lnC and phi>=1-C, phi>=0; phi(1/7)=1.945910149=ln7; phi(.25)=1.386294361=ln4; phi(.5)=.693147181=ln2; phi(1)=0; examples C=.682332 phi=.497704389 (m2,k1), C=.364666 phi=1.046763800 (m3,k2).",
+      "artifact": "outputs/ptc_phase14_report.json#phi.enumeration_bounds"
+    },
+    {
+      "test": "Lead pilot values/Rphi at p1,p2,p1\u00b2,p1\u00b3,p1\u2297p2,H(u1,s=.6),uniform n1-3",
+      "result": "PASS: computed Ephi/target/Rphi/EH/gap/loss p1 .46581743/.13786050/.32795693/.46623639/.32837590/.00041897; p2 .66020421/.22851886/.43168535/.67652935/.44801049/.01632514; p1\u00b2 .93163486/.27572100/.65591386/.93247279/.65675179/.00083793; p1\u00b3 1.39745229/.41358149/.98387080/1.39870918/.98512769/.00125690; p1xp2 1.12602164/.36637936/.75964228/1.14276574/.77638639/.01674410; H u1 .60252771/.45003705/.15249066/.74407168/.29403464/.14154397; H s=.6 .65960992/.46231146/.19729846/.82138353/.35907207/.16177361; uniform n1 1.04970262/.30976973/.73993289/1.05641799/.74664826/.00671537; n2 2.09940523/.61953945/1.47986578/2.11283598/1.49329652/.01343074; n3 3.14910785/.92930918/2.21979867/3.16925396/2.23994478/.02014611. All match lead within6e-6; chain residual<=5.4e-14, identity residual tiny.",
+      "artifact": "outputs/ptc_phase14_report.json#pilot.values_and_Rphi,stats"
+    },
+    {
+      "test": "Extra window candidates and H\u00d7H n6/product scaling",
+      "result": "PASS: S62 Ephi .66529914,target .25781851,Rphi .40748063,EH .67685482,gap .41903631; S65 .70813756/.26848756/.43965000/.71848292/.44999536; p* .68173771/.19864022/.48309750/.68701083/.48837061; n2 S20 .51237272/.15314999/.35922273/.51622035/.36307036; n1 BranchA .44659588/.11746868/.32912720/.44799949/.33053080. H\u00d7H n6 Ephi1.20505542,target.90007410,Rphi.30498132,EH1.48814336,gap.58806927,loss.28308794=2*H u1; p1^4 Rphi1.31182773; p2^2 .86337070; p1^2xp2 1.08759921. All positive.",
+      "artifact": "outputs/ptc_phase14_report.json#stats,scaling.HxH_n6"
+    },
+    {
+      "test": "Phase-14 w1-w4 claim audit",
+      "result": "PASS: w1 sequential_chain rows match our Ephi/EH/Rphi within2e-6, all positive; w2 76 points any_R_le_0 False min +.152490663 H u1; w3 phi bounds/samples and cases positive HxH scaling .3049813259 additive; w4 all rows Rphi positive min +.15249066295 H n3 u1, any_Rphi_le_zero []. No negative/counterexample; no uniform proof. DISCREPANCY RESOLVED: w4 S65 row m=.0287704456,Ephi .69711558,Rphi .42944103 differs from exact KKT S65 m=.02876547253323668,Ephi .70813756,Rphi .439650003155385; w1 sequential_chain and w2 01_rphi_search both match our exact S65 value .439650003155385, so w4 S65 row is an outlier (different m/support/weights); w4 min Rphi H u1 and all-positive conclusion unaffected. S62 agrees w1/w2/w4/ours at .407480630827.",
+      "artifact": "outputs/ptc_phase14_report.json#audit.phase14_member_claims,audit.phase14_inventory"
+    }
+  ],
+  "blocker": "No uniform proof of R_phi=\u03a3_i E\u03c6(C_i)\u2212n\u039bln(1/s)\u2265c n>0 for all window global minimizers. Pilot/extra/window candidates all positive: min pilot +.15249066 at H u1 (R_phi/n .05083022), H s=.6 .19729846, p1 .32795693, p2 .43168535, p1\u00b3 .98387080, p1\u2297p2 .75964228, uniform n1/n2/n3 .73993289/1.47986578/2.21979867, S62 .40748063, S65 .43965000, p* .48309750, n2 S20 .35922273, n1 BranchA .32912720; HxH n6 .30498132; products positive. Scalar \u03c6(C) lower bound loses vs EH (loss up to .16177 at H s=.6), and \u03c6\u22651\u2212C/\u2212lnC alone insufficient for target; tensor Rphi additive but scalar \u03c6 not additive atomwise; no analytic uniform margin. No negative Rphi found and no counterexample to wildcard among tested points; this is positive evidence only, not proof. No unconditional Theta claim; corridor unchanged; EOH out of scope.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/ptc_core.py",
+    "scripts/exact_cert.py",
+    "scripts/renyi_cert.py",
+    "scripts/phase14_harness.py",
+    "outputs/ptc_phase14_report.json",
+    "outputs/ptc_phase14_report.txt"
+  ],
+  "claims": [
+    {
+      "text": "Sequential conditionals/chain rule verified: q_i(\u00b7|x,y_<i) from K_x(y)=p_y W_xy/m; H(Y|X)=\u03a3_i E H(q_i) equals direct \u03a3_x p_x H(K_x) (residual \u22645.4e-14); H(p)-L=\u03a3_i E H(q_i)-n\u039bln(1/s)=gap/EH/target identity residual ~1e-15; row sums1. Per-level E C_i/E\u03c6_i/EH_i and C ranges reported (e.g. H u1 EC [.587847,1,1], E\u03c6 levels [.602528,0,0]; uniform all .362994; p2 [.739722,.850667]).",
+      "status": "exact",
+      "evidence": "outputs/ptc_phase14_report.json#stats; README section1"
+    },
+    {
+      "text": "Exact \u03c6(C) two-valued enumeration verified: m=1..7,k Lagrange minimizers; \u03c6(1/7)=ln7, \u03c6(1)=0, \u03c6(.25)=ln4, \u03c6(.5)=ln2; 241-point grid all satisfy \u03c6(C)\u2265\u2212lnC (R\u00e9nyi-2) and \u03c6(C)\u22651\u2212C; observed C values yield p1 E\u03c6 .46581743 matching lead. Scalar bound loss EH\u2212E\u03c6 positive (e.g. H u1 .14154397, H s=.6 .16177361).",
+      "status": "exact",
+      "evidence": "outputs/ptc_phase14_report.json#phi.enumeration_bounds"
+    },
+    {
+      "text": "Lead pilot independently reproduced within6e-6: Rphi p1 .32795693,p2 .43168535,p1\u00b2 .65591386,p1\u00b3 .98387080,p1\u2297p2 .75964228,H u1 .15249066,H s=.6 .19729846,uniform n1 .73993289,n2 1.47986578,n3 2.21979867. All positive; min pilot +.15249066 H u1. Extra S62 .40748063,S65 .43965000,p* .48309750,n2 S20 .35922273,n1 BranchA .32912720 all positive. H\u00d7H n6 Rphi .30498132=2*H (E\u03c61.20505542,target.90007410,EH1.48814336,gap.58806927,loss.28308794); p1\u2074 +1.31182773,p2\u00b2 +.86337070,p1\u00b2\u2297p2 +1.08759921. No negative Rphi/counterexample.",
+      "status": "numeric",
+      "evidence": "outputs/ptc_phase14_report.json#pilot.values_and_Rphi,scaling.HxH_n6"
+    },
+    {
+      "text": "Positive-gap implication: Rphi\u2265c n>0 uniformly => H\u2212L\u2265Rphi\u2265c n => \u0394\u2265c; I_q/n\u2264ln\u03b8 => \u03b2I_q/n=(c/ln\u03b8)(I_q/n)\u2264c\u2264\u0394 => TRMI(\u03b2=c/ln\u03b8)>0 => conditional \u0398<\u03b8 via Phase-7. At H u1 Rphi/n=.05083022; \u03b2=1/16 needs c\u2265ln\u03b8/16=.074953867; any universal c>0 suffices for strict conditional \u0398<\u03b8. No unconditional proof.",
+      "status": "proof-sketch",
+      "evidence": "outputs/ptc_phase14_report.json#pilot.values_and_Rphi; README section0/3"
+    },
+    {
+      "text": "Audit w1-w4: w1 sequential_chain matches E\u03c6/EH/Rphi; w2 76 candidates any_R_le_0=False min +.152490663 H; w3 \u03c6 bounds samples and cases positive, H\u00d7H scaling .3049813259 additive; w4 all rows positive min +.15249066295 H n3 u1 any_Rphi_le_zero empty. No negative counterexample; no uniform proof. Corridor unchanged; no unconditional Theta; EOH out of scope.",
+      "status": "numeric",
+      "evidence": "outputs/ptc_phase14_report.json#audit.phase14_member_claims"
+    },
+    {
+      "text": "S65 discrepancy audit: exact KKT S65 at s=.6 (W6 support, C.kkt_exact) gives m=.02876547253323668, Ephi=.708137561618, target=.268487558463, Rphi=.439650003155; w1 sequential_chain and w2 01_rphi_search agree; w4 sequential_phi S65 row uses m=.028770445614 and gives Rphi=.429441034579 (outlier different m/support/weights, not exact S65 KKT); w4 min remains H u1 .152490663 and all-positive conclusion unaffected. S62 agrees across all at m=.02873621562959,Rphi=.407480630827.",
+      "status": "numeric",
+      "evidence": "outputs/ptc_phase14_report.json#stats,audit.phase14_member_claims"
+    }
+  ]
+}
