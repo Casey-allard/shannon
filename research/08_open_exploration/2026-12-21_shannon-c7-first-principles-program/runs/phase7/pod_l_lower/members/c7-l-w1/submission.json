@@ -1,0 +1,52 @@
+{
+  "name": "c7-l-w1",
+  "role": "direct worker, Pod L, Phase 7 task-86",
+  "direction": "Resumed exhaustive Aut(Q)-orbit enumeration of size-22 row-fibre patterns m in{0,1,2}, m0=1, random-objective MILP with exact-assignment orbit cuts, lift realizability",
+  "status": "phase7_partial_stopped_by_lead: rigorous 21<=alpha(Q^2)<=22 unchanged; loaded known90 with 10646 cuts; no new phase7 orbits; all MILP trials kTimeLimit with no incumbent; no status2 infeasibility certificate; no 22-set; NOT complete",
+  "claims": [
+    {
+      "id": "C1",
+      "status": "computer_checked",
+      "statement": "Loaded lead known_union_all.json: 90 unique Aut(Q)-orbit reps (all valid m in{0,1,2}, sum22, clique constraints, m0=1 after normalization). Built exact-assignment cuts for all m0=1 images under full Aut(Q) order294: 10646 cuts. Sparse equivalent cut sum_{ones y*_j=1} y_j <= 21 (valid because total y weight=22) used in later runs.",
+      "evidence": ["scripts/resume_enum_p7.py", "outputs/log_p7.txt", "outputs/state_p7.json"]
+    },
+    {
+      "id": "C2",
+      "status": "honest_partial_no_certificate",
+      "statement": "Random-objective MILP trials with all90 orbit cuts (mip_rel_gap huge to accept incumbents; time limits 30-90s) all returned HiGHS status13 kTimeLimit with res.x None; zero-objective and random objectives alike. No new orbit found and no status2 infeasible certificate reached. Enumeration NOT complete; alpha(Q^2)<=21 not proved.",
+      "evidence": ["outputs/log_p7.txt", "outputs/stdout_p7.txt", "outputs/stdout_p7b.txt", "outputs/stdout_p7c.txt", "outputs/state_p7.json", "scripts/resume_enum_p7.py"]
+    },
+    {
+      "id": "C3",
+      "status": "computer_checked_numerical_LP",
+      "statement": "LP relaxation with all90 orbit cuts: optimal objective 24.1538461538 (status0, HiGHS); LP alone does not decide. C++ raw-pattern DFS reached >34.6M nodes without a solution in the short test; not used for any claim.",
+      "evidence": ["scripts/lp_with_cuts.py", "outputs/lp_with_cuts.txt", "outputs/lp_with_cuts.json", "scripts/dfs_fast.cpp", "outputs/dfs_err.txt"]
+    },
+    {
+      "id": "C4",
+      "status": "prior_verified_partial",
+      "statement": "All known90 orbits lift-UNSAT in prior phases; w5 phase7 tested 171 unique patterns all UNSAT; our phase-6/7 CSP found no SAT lift. No 22-set exists in tested coverage. Rigorous interval remains 21<=alpha(Q^2)<=22 with exact open {21,22}.",
+      "evidence": ["phase5/6 audit outputs", "outputs/state_p7.json", "README.md"]
+    },
+    {
+      "id": "C5",
+      "status": "cleanup",
+      "statement": "All heavy processes stopped; compiled binaries (dfs_fast.bin etc.), large edge-list intermediates and scratch outputs deleted; no pycache; incremental state/log preserved. Lead is running a symmetry-broken lex-leader MILP alone for possible status2 proof.",
+      "evidence": ["outputs/state_p7.json", "outputs/log_p7.txt", "README.md"]
+    }
+  ],
+  "evidence": [
+    "README.md",
+    "scripts/resume_enum_p7.py, lp_with_cuts.py, dfs_fast.cpp, qh_common.py, csp_general.py",
+    "outputs/state_p7.json, log_p7.txt, stdout_p7*.txt, lp_with_cuts.txt/.json, dfs_err.txt"
+  ],
+  "blockers": [
+    "No MILP status2/infeasibility certificate: every trial hit HiGHS kTimeLimit (status13) with no incumbent, under load average ~180-230. Enumeration incomplete; no proof alpha(Q^2)<=21.",
+    "No new phase7 orbit found beyond known90; no SAT lift/22-set found.",
+    "LP relaxation with all90 cuts has bound 24.1538, not decisive."
+  ],
+  "next_steps": [
+    "Lead's symmetry-broken Stab_Aut(Q)(0) lex-leader MILP alone: if it returns genuine HiGHS status2 with cuts for all discovered orbits and all lifts UNSAT, then alpha(Q^2)<=21 and exact alpha(Q^2)=21 (with verified 21-set). Otherwise interval stays [21,22].",
+    "Resume scripts/resume_enum_p7.py from outputs/state_p7.json when CPU is free; random objectives with huge mip_rel_gap, periodic zero-objective long run; add cuts for any new orbit; verify lift with csp_general.py."
+  ]
+}

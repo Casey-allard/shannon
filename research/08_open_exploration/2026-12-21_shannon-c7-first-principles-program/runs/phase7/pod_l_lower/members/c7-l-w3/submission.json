@@ -1,0 +1,59 @@
+{
+  "name": "c7-l-w3",
+  "role": "direct worker, Pod L phase7, continuation from 90-orbit union (PARTIAL; all MILPs timed out/stopped by lead coordination)",
+  "task": "task-86",
+  "direction": "Resume size-22 orbit enumeration from lead canonical union of 90 orbits using highspy incremental/random-objective MILP and lift tests; completion only on status2 infeasible or SAT lift.",
+  "status": "PARTIAL / INCOMPLETE: 90 known orbits loaded and all 90 lifts independently UNSAT (max nodes153); 10691 full-orbit cuts built; no new phase7 orbits found; every MILP attempt timed out or was stopped for lead CPU coordination; never status2 Infeasible; no SAT lift; no M22_FOUND. Rigorous interval remains 21<=alpha(Q^2)<=22. NOT a proof of alpha(Q^2)<=21.",
+  "claims": [
+    {
+      "id": "P7-1",
+      "status": "verified partial coverage of known union",
+      "statement": "Lead canonical union known_union_all.json contains 90 distinct Aut(Q)-orbits (sizes294x73,147x16,98x1). All 90 known orbits independently lift-tested UNSAT via w4 MAC helper (max nodes153, no node-limit hit). Full u0=1 orbit cuts number10691; model valid.",
+      "evidence": "scripts/resume_from90.py; outputs/resume_from90_log.txt; outputs/progress.json; outputs/phase7_final.json"
+    },
+    {
+      "id": "P7-2",
+      "status": "honest incomplete / timeout only",
+      "statement": "No new phase7 orbits were found and no MILP reached HiGHS status2 Infeasible. All runs ended kTimeLimit/time limit with no valid primal or were stopped per lead CPU coordination: highspy zero-obj30s kTimeLimit; highspy zero-obj600s ran~120s stopped; highspy random kTimeLimit; scipy random normal trials1-2 status1 nox; scipy sparse-int trial1 status1 nox. A zero-array placeholder primal was rejected as invalid. completed=false.",
+      "evidence": "outputs/resume_long_highs_log.txt; outputs/resume_random_highs_log.txt; outputs/resume_scipy_random_log.txt; outputs/resume_scipy_int_log.txt; outputs/phase7_final.json"
+    },
+    {
+      "id": "P7-3",
+      "status": "not proved; interval unchanged",
+      "statement": "Because enumeration did not exhaust all size-22 row-fibre orbits, no claim alpha(Q^2)<=21 or alpha(Q^2)=21 is made; rigorous interval 21<=alpha(Q^2)<=22 remains. No 22-set found; no SAT lift. Lead is running symmetry-broken MILP alone.",
+      "evidence": "outputs/phase7_final.json; README.md"
+    }
+  ],
+  "evidence": {
+    "scripts": [
+      "scripts/resume_from90.py",
+      "scripts/resume_long_highs.py",
+      "scripts/resume_random_highs.py",
+      "scripts/resume_scipy_random.py",
+      "scripts/resume_scipy_int.py",
+      "scripts/dfs_ref.cpp"
+    ],
+    "outputs": [
+      "outputs/phase7_final.json",
+      "outputs/final.json",
+      "outputs/progress.json",
+      "outputs/resume_from90_log.txt",
+      "outputs/resume_long_highs_log.txt",
+      "outputs/resume_random_highs_log.txt",
+      "outputs/resume_scipy_random_log.txt",
+      "outputs/resume_scipy_int_log.txt",
+      "outputs/max_cliques_for_dfs.txt"
+    ],
+    "readme": "README.md"
+  },
+  "blockers": [
+    "All phase7 MILP attempts timed out (kTimeLimit/status1) or were stopped by lead CPU coordination; no status2 infeasible and no new orbit found.",
+    "Enumeration remains incomplete: 90 known orbits all UNSAT, but unenumerated orbits may exist (no completion).",
+    "No proof alpha(Q^2)<=21, no 22-set; exact value remains in{21,22}."
+  ],
+  "next_steps": [
+    "Lead's symmetry-broken (Stab0 lex-leader) MILP alone to finish enumeration; or C++ DFS with max_cliques_for_dfs.txt.",
+    "If any new orbit found: lift-test; if all orbits exhausted with status2 infeasible and all lifts UNSAT -> alpha(Q^2)<=21; if SAT lift -> write M22_FOUND and verify 22-set.",
+    "Never cite phase7 as completed/exhaustive; completed=false."
+  ]
+}

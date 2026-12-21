@@ -1,0 +1,65 @@
+{
+  "member": "c7-e-w2",
+  "phase": 7,
+  "task": "task-84",
+  "role": "u1 face search for ratio->0 / Delta<.098 and entropy floor H>=(2/3)n ln7; linear-subgroup constructions",
+  "status": "negative-coverage",
+  "candidate_name": "No new counterexample; hyperplane/direct-sum remains best at ratio .093411091947, Delta=delta0=.098011545123, H=(2/3)n ln7 equality; floor holds on all tested face points",
+  "corridor": "unchanged 3.2588407547461085 <= Theta(C7) <= vartheta(C7)=3.3176672073940954; no finite-only Theta claim; EOH out of scope",
+  "key_results": {
+    "best_face_point": {
+      "construction": "p_H=uniform on H=ker(k.x), |H|=49, k any of 8 stable frequency lines; n=3 (and direct sums at n=6)",
+      "n": 3,
+      "H": "ln49 = 3.8918202981106266 = (2/3)*3*ln7",
+      "Delta": "delta0 = (2/3)ln7 - ln theta = 0.09801154512348406",
+      "TRMI_ratio": 0.09341109194701235,
+      "note": "direct sums of two 3-block hyperplanes at n=6 give the same Delta=delta0 and ratio .093411091947, H=4ln7"
+    },
+    "entropy_floor_tested": {
+      "statement": "H(p) >= (2/3)n ln7 holds on all tested face points; no violation found",
+      "min_H_over_floor_ratio_by_family": {"n1_vertices": 1.177575788, "n2_60_LP_vertices": 1.1275, "n3_58_points": 1.0, "n4_products": 1.044, "n4_linear_hyperplanes": 1.125, "n5_linear_hyperplanes": 1.2, "n6_2D_linear": 1.0},
+      "min_H_n1": 1.5276377847952858,
+      "min_H_n2": 2.924682481676388,
+      "min_H_n3": 3.8918202981106265,
+      "min_H_n4_products": 5.419458082905912,
+      "n4_linear_H": "3 ln7 = 5.83773044716594",
+      "n6_2D_linear_H": "4 ln7",
+      "no_Delta_below_delta0_found": true,
+      "min_Delta_found": 0.09801154512348405,
+      "no_ratio_below_hyperplane_found": true
+    },
+    "nonlinear_search": {
+      "n1_face_vertices": {"count": 7, "min_H": 1.5276377847952858, "min_Delta": 0.32837589721522753, "min_TRMI_ratio": 0.3093795620665619},
+      "n2_face_LP_vertices": {"count": 60, "min_H": 2.924682481676388, "min_Delta": 0.2630793532581359, "min_TRMI_ratio": 0.2520123154357222},
+      "n3_face_points": {"count": 58, "components": "32 hyperplane coset points (8 stable lines x c=0..3) + uniform + 25 random LP vertices", "min_H": 3.8918202981106265, "min_Delta": 0.09801154512348405, "min_TRMI_ratio": 0.09341109194701235},
+      "n3_mixtures": {"count": 80, "min_H": 4.002981796741366, "min_TRMI_ratio": 0.12965428935320777},
+      "products": {"count": 3923, "families": "n1xn3, n2xn2, n1xn1xn2, n1^4", "min_H": 5.419458082905912, "min_Delta": 0.15560263314641992, "min_TRMI_ratio": 0.1478708365673904},
+      "n4_coverage": "all 128 stable 1D linear-subgroup hyperplanes plus products; no full-face LP/random-vertex enumeration at n=4 (face dim 1776, N=2401)",
+      "artifact": "outputs/02_face_nonlinear.json"
+    },
+    "linear_subgroups": {
+      "stable_1D_line_counts": {"n3": 8, "n4": 128, "n5": 1360, "n6": 12160},
+      "n4_1D_ratio_range": [0.25777082772717225, 0.27802694478358253],
+      "n5_1D_ratio_range": [0.36278222924767656, 0.38581657164275024],
+      "n6_1D_sampled200_min_ratio": 0.435674234801565,
+      "n6_2D_direct_sums": {"count": 64, "min_ratio": 0.09341109194701235, "Delta": 0.09801154512348406},
+      "n6_2D_other_random": {"count": 17, "min_ratio": 0.09557356013920272},
+      "max_dim_found": 2,
+      "polynomial_bound": "dim K <= n/3 (lead verified); consistent with all found dimensions",
+      "conclusion": "linear K^perp families cannot drive ratio->0; equality at n/3 gives the hyperplane ratio .093411091947; all other tested subgroups have strictly higher ratios",
+      "artifact": "outputs/01_linear_subgroups.json"
+    }
+  },
+  "artifacts": [
+    "README.md", "submission.json",
+    "scripts/01_linear_subgroups.py", "scripts/02_face_nonlinear.py",
+    "outputs/01_linear_subgroups.json", "outputs/02_face_nonlinear.json"
+  ],
+  "claims": [
+    {"text": "Uniform on H=ker(k.x) (|H|=49) at n=3 attains H=(2/3)*3*ln7=ln49, Delta=delta0=.09801154512348406, TRMI ratio .09341109194701235; direct sums at n=6 give same Delta/ratio.", "status": "exact", "evidence": "scripts/01_linear_subgroups.py; outputs/01_linear_subgroups.json; exact/70-digit Decimal from Fourier formulas."},
+    {"text": "Entropy floor H>=(2/3)n ln7 holds on all tested face points: n1 vertices minH1.52764, n2 60 LP vertices minH2.92468, n3 58 points minH=ln49, n4 products minH5.41946, n4 linear H=3ln7, n5 linear H=4ln7, n6 2D H=4ln7; no H-floor or Delta<delta0 violation found.", "status": "numeric", "evidence": "outputs/02_face_nonlinear.json; outputs/01_linear_subgroups.json."},
+    {"text": "Nonlinear n=3 search: 58 face points min ratio .093411091947; 80 convex mixtures min ratio .1296542894; 3923 products min ratio .1478708366, min Delta .1556026, min H 5.419458; no ratio<.093411 found.", "status": "numeric", "evidence": "outputs/02_face_nonlinear.json."},
+    {"text": "Stable 1D frequency lines counts n=3..6 are 8,128,1360,12160; n4 ratios .25777-.27803, n5 .36278-.38582, n6 sampled 1D min .43567. n6 2D direct sums (64) give ratio .093411091947; 17 other random 2D subspaces min .09557356; max dim found 2, consistent with polynomial bound dim K<=n/3.", "status": "numeric", "evidence": "scripts/01_linear_subgroups.py; outputs/01_linear_subgroups.json."},
+    {"text": "No exact rational counterexample with Delta<.098011545 or ratio<.0934110919 was found; no ratio->0 construction; entropy floor and weak TRMI remain open (finite sampled coverage only).", "status": "numeric", "evidence": "all outputs; README coverage limitations explicitly stated."}
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "name": "c7-l-w5",
+  "role": "direct worker Pod L Phase 7",
+  "direction": "Exhaustive AC-3+MRV lift CSP for all known size-22 row-fibre patterns (lead canonical union 90 + phase-6 extras + fresh random feasible patterns); targeted 22-set search; theta/H3/rates context.",
+  "status": "Phase 7 completed: no new orbits from phase-7 siblings (w1/w3/w4/lead all report known90, new_count0, incomplete enumeration/time-limit); exhaustive AC-3+MRV lift CSP (no node cap) on 171 unique size-22 patterns (90 canonical + phase-6 extras + 20 fresh random MILP patterns) returns UNSAT for all 171; no 22-set found; certified interval 21<=alpha(Q^2)<=22 unchanged; H3 route closed per Phase-6 synthesis.",
+  "claims": [
+    {
+      "id": "P7-collection",
+      "status": "coordination read + exact pattern collection",
+      "statement": "Lead known_union_all.json has 90 distinct size-22 orbits (reps length49, sum22, entries 0/1/2). Phase-7 sibling outputs w1 state_p7.json, w3 progress.json, w4 phase7_enum_final.json and lead p7_run/p7_test all report known90, new_count/new_orbits=0, completed=false with MILP kTimeLimit; no new phase-7 orbits. Our loader collected 171 unique patterns: 90 from known_union_all, +36 new from w1 size22_orbits_m012.json, +25 new from w1 sample_orbits22.json, +20 fresh random feasible patterns from 26 random-objective MILPs with sum m=22 over the 1379 maximal-clique constraints (some forcing m_v>=2). Shape distribution: 142 binary {1:22}; 6 {1:20,2:1}; 6 {2:3,1:16}; 8 {1:18,2:2}; 9 {1:16,2:3}."
+    },
+    {
+      "id": "P7-exhaustive-csp",
+      "status": "computer-assisted exhaustive for collected patterns (no node cap)",
+      "statement": "Every pattern m expands to 22-vertex graph H_m (copies of row x; edges between distinct copies iff same row or Q-adjacent rows); a lift is exactly a graph homomorphism H_m -> complement(Q) (edge label differences outside T=S_H union {0}). Exhaustive 49-bit domain AC-3 propagation + MRV backtracking (max-degree vertex fixed to label0; no node cap) returns UNSAT for all 171 collected patterns, total 335601 nodes, max 45497 nodes, 23.7 s. No SAT lift, no 22-set witness, no 231-pair verification or 1078-word C7^6 lift triggered."
+    },
+    {
+      "id": "P7-random-patterns",
+      "status": "computed + exhaustive CSP",
+      "statement": "20 fresh feasible size-22 row-fibre patterns generated from 26 random-objective MILP trials (integer bounds 0..4, sum=22, 1379 clique constraints, some forced m_v>=2); all 20 exhaustively UNSAT under the same H_m->complement(Q) AC-3+MRV CSP (outputs/p7_random_patterns.json)."
+    },
+    {
+      "id": "P7-coverage",
+      "status": "coverage record, not exhaustive over all orbits",
+      "statement": "All 171 collected unique patterns are exhaustively UNSAT. Sibling phase-7 orbit enumeration was not exhausted (MILP time limits, no new orbits); hence this is not a proof that alpha(Q^2)<=21. Certified interval remains 21<=alpha(Q^2)<=22 (Phase-4 exact upper 22, verified 21-set lower)."
+    },
+    {
+      "id": "P7-rates-H3",
+      "status": "context from Phase-6 synthesis",
+      "statement": "If alpha(Q^2)=21 pure Q^2 product rate sqrt(21)=4.582575695; if alpha(Q^2)=22 rate sqrt(22)=4.690415760; both < theta(Q)=5.216754753; product families capped at sqrt22. H3 route rigorously closed: exact rational/interval PSD certificates U1=4.06288159, U2=4.01221759 bound rho2(Q); with alpha(Q^2)>=21 any H3 constant C forces C>=21/U^2 (>5/4 with U1; >=1.30451879>theta(Q)/4 with U2) and C*rho2(Q)>=21/U2=5.234013>theta(Q), so the entire H3 => F2(Q)<theta(Q) route is dead. Universal finite H3 remains open. Theta(Q)=theta(Q) => Theta(C7)=theta one-way open."
+    }
+  ],
+  "evidence": [
+    "README.md",
+    "scripts/p7_csp.py",
+    "outputs/p7_csp.json",
+    "outputs/p7_csp.log",
+    "outputs/p7_random_patterns.json",
+    "outputs/p7_summary.txt"
+  ],
+  "blockers": [
+    "No 22-set found: all 171 collected size-22 row-fibre patterns (including all 90 in the lead canonical union and 20 fresh random feasible patterns) are exhaustively UNSAT for lifts.",
+    "Not a proof alpha(Q^2)<=21: phase-7 sibling orbit enumeration remained incomplete (MILP time limits, no new orbits); all unenumerated Aut(Q)-orbits of feasible size-22 patterns remain untested.",
+    "Exact alpha(Q^2) remains in {21,22}; certified interval 21<=alpha(Q^2)<=22 unchanged.",
+    "No all-n theta-rate family: product rates capped at sqrt22=4.6904 < theta(Q)=5.2168; theta-tightness of Q open; H3 route closed, universal finite H3 remains open."
+  ],
+  "next_steps": [
+    "Exhaust the remaining Aut(Q)-orbits of feasible size-22 row-fibre patterns (binary and m_x>=2) via MILP no-good cuts without time cutoffs, and run this no-node-cap AC-3+MRV H_m->complement(Q) CSP on each new orbit; if all UNSAT, alpha(Q^2)<=21 is certified.",
+    "If any new orbit is SAT, verify the 22-set (231 pairs, zero conflicts), save points and lift to 1078 words in C7^6.",
+    "Look for a human-checkable UNSAT invariant/certificate for H_m->complement(Q) across orbit families to avoid per-orbit search.",
+    "Continue theta-tightness investigation for Q (Schrijver/Haemers/Lasserre gaps; exact rho2/H3 remains open universally) and the one-way implication Theta(Q)=theta(Q) => Theta(C7)=theta."
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "member": "c7-e-w1",
+  "phase": 7,
+  "task": "task-84",
+  "status": "candidate",
+  "phase7_status": "Rigorous conditional Theta bounds certified by outward-rounded interval arithmetic for beta in {1/16,1/32,.05,.09,.081732,.005}; TRMI(beta) itself remains unproved. Known window min ratio .0934110919 at u1 hyperplane. No unconditional finite-only Theta claim.",
+  "target": "Phase 7: rigorous small-beta integration / conditional Theta verification. Chain: Delta<=F_s(Lambda), I_q/n>=L1(s)-Lambda ln(1/s), TRMI(beta): Delta>=beta I_q/n => H_s(Lambda)=F_s(Lambda)+beta Lambda ln(1/s)-beta L1(s)>=0; root x_beta(s); Theta<=theta exp(-int_{u1}^{3/5} x_beta(s) ds/s).",
+  "candidate_name": "Conditional Theta upper bounds for weak TRMI(beta), rigorously interval-certified; weak entropy-floor route H>=(2/3)n ln7 (beta0=.08172656)",
+  "beta_results": [
+    {"beta_name": "1/16", "beta": 0.0625, "I_lower": 0.001061294, "I_upper": 0.001061901, "conditional_Theta_upper": 3.3141480544, "conditional_Theta_lower": 3.3141460422, "below_theta": true},
+    {"beta_name": "1/32", "beta": 0.03125, "I_lower": 0.000461493, "I_upper": 0.000461737, "conditional_Theta_upper": 3.3161364819, "conditional_Theta_lower": 3.3161356697, "below_theta": true},
+    {"beta_name": "1/20=.05", "beta": 0.05, "I_lower": 0.000809756, "I_upper": 0.000810208, "conditional_Theta_upper": 3.3149817923, "conditional_Theta_lower": 3.3149802953, "below_theta": true},
+    {"beta_name": "9/100=.09", "beta": 0.09, "I_lower": 0.001660872, "I_upper": 0.001661866, "conditional_Theta_upper": 3.3121615592, "conditional_Theta_lower": 3.3121582695, "below_theta": true},
+    {"beta_name": "0.081732", "beta": 0.081732, "I_lower": 0.00147437, "I_upper": 0.001475241, "conditional_Theta_upper": 3.3127793430, "conditional_Theta_lower": 3.3127764570, "below_theta": true},
+    {"beta_name": "1/200=.005", "beta": 0.005, "I_lower": 0.000055286, "I_upper": 0.000055312, "conditional_Theta_upper": 3.3174837906, "conditional_Theta_lower": 3.3174837066, "below_theta": true}
+  ],
+  "phase7_findings": [
+    "Conditional chain verified: F_s(x)=h2(x)+x ln(2s); G_s(x)=F_s(x)+beta x ln(1/s)=h2(x)+x[ln2+(1-beta)ln s]; H_s=G_s-beta L1(s). For s in [u1,3/5], beta<=.1: C_s=ln2+(1-beta)ln s>0, H_s strictly increasing on [0,1/2], H_s(0)=-beta L1(s)<0, H_s(1/2)>0, H_s(1)>0; unique root x_beta(s) in (0,1/2); H_s increasing in s (d/ds=(1-beta)x/s+beta m1'/m1>0), so x_beta(s) strictly decreasing. TRMI(beta) => Lambda_n>=x_beta(s) => Theta<=theta exp(-int_{u1}^{3/5} x_beta ds/s).",
+    "Rigorous interval method: rational atanh-series log bounds (at most 24-32 terms) rounded outward to denominator 10^30; bisection root enclosures width <=1e-11; rational limits r0=554958/1000000<u1<r1=554959/1000000; 64-panel monotone step bounds; x_beta decreasing gives I_lower via right endpoints on [r1,.6] (subset) and I_upper via left endpoints on [r0,.6] (superset); rational algebraic bracket u1 width 2.05e-56, theta=7/(1+2u) bracket; alternating Taylor exp bounds N=14. Monotone checks passed for all beta. JSON stores exact rational theta bracket, I bounds, Theta bounds.",
+    "Conditional results (if TRMI(beta) holds all n,s on closed [u1,3/5]): beta 1/16 => Theta<=3.3141480544; 1/32 => <=3.3161364819; .05 => <=3.3149817923; .09 => <=3.3121615592; .081732 => <=3.3127793430; .005 => <=3.3174837906. All strictly below theta_hi=3.3176672073940954. Gaps .0055056482 (.09) down to .0001834168 (.005). All conditional only.",
+    "Known ratio table: min known window ratio .093411091947 at u1 hyperplane global counterexample; then H deformation at s=.6 .1169449480 (boundary KKT/SOSC), S62 .1272978422, S65 .1371898634, p* .1452883295, n2 S20 .1636008143, p1⊗p2 .2402626942, p2 .2064559783, p1 .3093795621, uniform .8971766629; outside-window crystals .0614716040 (n2 s=.7), 0 (n1 s=1). Candidate betas .0625,.03125,.05,.09,.081732,.005 all below .0934110919 so not contradicted; 1/8=.125 refuted at u1 hyperplane (and H deformation at s=.6).",
+    "Weak TRMI route: H(p)>=(2/3)n ln7 for all global minimisers on window implies Delta>=(2/3)ln7-ln theta=delta0=.0980115451 and since I_q/n<=ln theta, TRMI(beta0) with beta0=delta0/ln theta=.0817265571 (brief rounded .081732). Bound sharp at u1 hyperplane H=ln49=(2/3)*3ln7 and at H deformation s=.6. Holds on all tested window candidates: p1 1.52764>=1.29727, p2 2.84653>=2.59455, p1⊗p2 4.37417>=3.89182, H 3.89182 equality, S62 3.96863>=3.89182, S65 3.99857, p* 4.04840, n2 S20 2.73547>=2.59455, n1 Branch A .6 1.51166>=1.29727; FAILS outside-window crystals s=.7 H=2.48173<2.59455, s=.8 H=2.46758<2.59455. Unproved; lead polynomial method only covers linear K with k<=n/3.",
+    "Easiest target: proof difficulty decreases with beta; beta=.005 (or 1/32) is the weakest/easiest listed; beta=1/16 is a balanced target with conditional upper 3.31414805; .09 gives strongest bound 3.31216156 but is closest to empirical cap .0934110919; .081732 is the natural target from H>=(2/3)n ln7."
+  ],
+  "proof_attempt_steps": [
+    "Derived monotonicity of H_s(x) in x on [0,1/2] and in s; unique decreasing root x_beta(s).",
+    "Implemented rigorous rational interval arithmetic: atanh log series with outward rounding, sign-certified bisection roots, panel monotone integral bounds, algebraic theta bracket, alternating Taylor exp bounds.",
+    "Computed certified I brackets and conditional Theta upper/lower for six beta values; all upper < theta_hi.",
+    "Built known-ratio table and compared candidate betas to empirical minimum .0934110919; beta=1/8 refuted, smaller betas safe.",
+    "Tested sufficient entropy floor H>=(2/3)n ln7 on known candidates; holds in window (equality at H) but fails outside-window crystals; unproved."
+  ],
+  "missing_all_n_lemma": "TRMI(beta) for some 0<beta<=.0934110919 on closed window [u1,3/5] for all global minimisers (or on (u1,3/5] to avoid the u1 hyperplane counterexample); sufficient concrete route: H(p)>=(2/3)n ln7 for all global minimisers on the window, which yields beta0=.0817265571. TRMI(beta) remains entirely unproved; all Theta bounds are conditional. No finite-only Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "TRMI(1/8) refuted at u1 hyperplane (ratio .0934110919<.125); any global beta on closed window must be <=.0934110919.",
+    "All candidate betas 1/16,1/32,.05,.09,.081732,.005 are below .0934110919 and not contradicted by known points; no counterexample with ratio below any candidate beta known.",
+    "H>=(2/3)n ln7 fails at outside-window crystals s=.7,.8; must use window/global structure."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase7/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase6.md",
+    "README_phase5.md",
+    "README_phase4.md",
+    "README_phase2.md",
+    "README_phase1.md",
+    "README_phase0.md",
+    "submission.json",
+    "submission_phase6.json",
+    "scripts/rigorous_conditional_integration.py",
+    "scripts/known_ratio_table.py",
+    "scripts/entropy_floor_candidate.py",
+    "scripts/u1_hyperplane_counterexample.py",
+    "scripts/u1_hyperplane_deform.py",
+    "scripts/hyperplane_exact_3over5.py",
+    "outputs/rigorous_conditional_integration.json",
+    "outputs/known_ratio_table.json",
+    "outputs/entropy_floor_candidate.json",
+    "outputs/u1_hyperplane_counterexample.json",
+    "outputs/u1_hyperplane_deform.json",
+    "outputs/hyperplane_exact_3over5.json",
+    "outputs/stationary_class.json",
+    "outputs/u1_face_search.json",
+    "outputs/s62_s65_trmi_check.json",
+    "outputs/crystal_global_trmi.json"
+  ],
+  "claims": [
+    {
+      "text": "Phase-1 small-beta chain verified; TRMI(beta) => Lambda_n>=x_beta(s) => Theta<=theta exp(-int_{u1}^{3/5} x_beta(s) ds/s)",
+      "status": "proved conditional implication; TRMI(beta) unproved",
+      "evidence": "README.md section 1; scripts/rigorous_conditional_integration.py"
+    },
+    {
+      "text": "Rigorous outward-rounded interval enclosures for beta 1/16,1/32,.05,.09,.081732,.005: conditional Theta upper bounds 3.3141480544,3.3161364819,3.3149817923,3.3121615592,3.3127793430,3.3174837906, all < theta=3.3176672073940954",
+      "status": "rigorously certified conditional bounds (rational interval arithmetic); not unconditional",
+      "evidence": "outputs/rigorous_conditional_integration.json"
+    },
+    {
+      "text": "Known ratio table: min known window ratio .0934110919 at u1 hyperplane global counterexample; candidate betas all below; 1/8 refuted",
+      "status": "exact/numeric certified global plus finite table",
+      "evidence": "outputs/known_ratio_table.json; README_phase6.md"
+    },
+    {
+      "text": "Weak route H>=(2/3)n ln7 => TRMI(beta0=.0817265571); holds all tested window candidates (equality at H), fails outside-window crystals; unproved",
+      "status": "sufficient implication proved; entropy floor unproved and fails outside window",
+      "evidence": "outputs/entropy_floor_candidate.json"
+    },
+    {
+      "text": "TRMI(beta) remains unproved for every beta>0; no unconditional Theta bound; beta=.005 easiest target, 1/16 balanced, .09 strongest conditional",
+      "status": "open/status",
+      "evidence": "README.md sections 0,5-7"
+    }
+  ]
+}

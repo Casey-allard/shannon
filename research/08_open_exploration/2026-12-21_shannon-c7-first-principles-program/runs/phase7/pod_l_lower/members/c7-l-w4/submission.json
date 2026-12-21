@@ -1,0 +1,48 @@
+{
+  "name": "c7-l-w4",
+  "role": "direct worker, Pod L phase 7 — continuation from 90 size-22 orbits",
+  "direction": "Continue independent highspy incremental orbit enumeration from canonical known90 with full294-image cuts and lift tests; report partial state if timeout.",
+  "status": "phase7 PARTIAL/INCOMPLETE: seeded known90, cuts10691, highspy kTimeLimit timeouts, no new orbits, no status2; stopped at lead deadline. Certified bounds remain 21<=alpha(Q^2)<=22; exact OPEN in {21,22}; no22-set; NOT a proof alpha<=21.",
+  "claims": [
+    {
+      "id": "P7-W4-1",
+      "statement": "Built incremental highspy MILP seeded with lead known_union_all.json (90 canonical Aut(Q)-orbits, orbit sizes294x73,147x16,98x1): nested binary u=1[m>=1],w=1[m>=2],w<=u,m=u+w,sum22,u0=1; 1379 clique rows<=4; exact-assignment no-good cuts over all294 Aut(Q) images with u0=1. Final model rows12120,cuts10691,98 binary vars.",
+      "status": "model built and run; not exhaustive",
+      "evidence": ["scripts/01_resume_enum.py", "outputs/01_run.log", "outputs/phase7_enum_final.json"]
+    },
+    {
+      "id": "P7-W4-2",
+      "statement": "Phase7 run observed only kTimeLimit timeouts: random-objective25s no feasible incumbent; zero-objective180.9s no feasible incumbent; restarted zero-objective600s killed at lead deadline while solving. No new orbit discovered, no SAT lift, no HiGHS status2/infeasible. Final state initial_known90,final_known90,new_count0,cuts10691,completed=false.",
+      "status": "partial; incomplete",
+      "evidence": ["outputs/phase7_enum_final.json", "outputs/phase7_enum_progress.json", "outputs/01_run.log"]
+    },
+    {
+      "id": "P7-W4-3",
+      "statement": "Sibling audit snapshot: w1 timeout90.5s known90 no new; w3 timeout85.8s known90 new0 completedfalse known lifts all false max nodes153; w5 independent expanded CSP over171 patterns all UNSAT (not exhaustive orbit coverage); w2 consolidation no new strict bound; lead recomputed canonical union90 and is running symmetry-broken Stab0 lex-leader MILP. No completion/false alpha=21 claim found. Lower21 remains verified (Phase3 w1 witness 21 vertices,210 pairs,0 conflicts).",
+      "status": "audit snapshot",
+      "evidence": ["README.md", "outputs/phase7_enum_final.json"]
+    }
+  ],
+  "evidence": [
+    "README.md",
+    "scripts/01_resume_enum.py",
+    "scripts/02_dfs_enum.cpp",
+    "scripts/03_cp_enum.cpp",
+    "outputs/phase7_enum_final.json",
+    "outputs/phase7_enum_progress.json",
+    "outputs/01_run.log",
+    "outputs/highs.log",
+    "outputs/SHA256SUMS.txt"
+  ],
+  "blockers": [
+    "HiGHS with all90 orbit cuts did not solve within time limits: only kTimeLimit timeouts, no feasible incumbent and no infeasibility/status2. Thus no exhaustive orbit certificate.",
+    "C++ CP/DFS raw enumeration was attempted but not completed; stopped at lead request before any useful count/certificate.",
+    "Lead is running symmetry-broken Stab0 lex-leader MILP alone; outcome not available in this worker's output.",
+    "Exact alpha(Q^2) remains open in {21,22}; no22-set found; all known lifts UNSAT."
+  ],
+  "next_steps": [
+    "Lead's Stab0 lex-leader symmetry-broken MILP: if it returns infeasible with all orbits/cuts covered and all lifts UNSAT, combine with lower21 to certify alpha(Q^2)=21.",
+    "Alternatively finish CP/DFS raw enumeration: expected raw patterns with m0=1 from known90 orbits is exactly10691; if exhaustive search counts10691 and no other orbit exists, complete. Our CP enumerator prototype was stopped; needs pruning/correction validation before use.",
+    "If any SAT lift appears, verify 22-set exactly (231 pairs,0 conflicts) and report alpha=22."
+  ]
+}

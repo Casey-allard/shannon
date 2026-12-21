@@ -71,6 +71,12 @@ Dated entries, newest last. Record negative results too.
   certificates for rho2(Q) rigorously close the H3→F2(Q)<theta route.
   alpha(Q_H²) remains [21,22]; four new exact Krawczyk40 tensor seals.
   Pod V: 45 entries, 0 solution claims. See `PHASE6_SYNTHESIS.md`.
+- **2026-12-21 15:49 EST (Phase 7)** — Weak TRMI survives: any positive
+  uniform beta on [u1,3/5] yields Θ<θ; β=1/16 gives 3.31414805. TRMI(1/16)
+  proved for linear-code u1 global minimizers via Alon–Füredi rate ≤n/3;
+  general nonlinear/window global minimizers remain open. `α(Q_H²)` still
+  [21,22]; 90 orbits UNSAT, incomplete. Pod V: 39 entries, 0 solution claims.
+  See `PHASE7_SYNTHESIS.md`.
 
 ## Claims
 

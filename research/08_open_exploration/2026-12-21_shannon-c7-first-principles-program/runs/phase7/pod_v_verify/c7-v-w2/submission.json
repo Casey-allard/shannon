@@ -1,0 +1,377 @@
+{
+  "worker": "c7-v-w2",
+  "pod": "pod_v_verify",
+  "target_pod": "pod_e_entropy",
+  "phase": 7,
+  "timeline_tree": "tree-6be26c8968d658d3",
+  "shared_task": "task-87",
+  "calibration_refs": {
+    "conditional_beta": "outputs/81_conditional_beta.txt",
+    "Kfamily": "outputs/82_Kfamily_audit.txt",
+    "entropy_indep": "scripts/60_entropy_indep.py"
+  },
+  "summary": {
+    "n_candidates": 10,
+    "solution_claims": 0,
+    "corridor_moved": false,
+    "verdict_counts": {
+      "VALID_FRAGMENT": 5,
+      "CONDITIONAL": 2,
+      "OVERCLAIM": 2,
+      "PRIOR_ART": 1
+    },
+    "headline": "NO complete proof of weak TRMI(beta) for any beta>0; no unconditional \u0398 bound; corridor unchanged. Verified: conditional reduction (any positive uniform beta on closed [u1,.6] \u21d2 \u0398<\u03b8) and w1 rigorous interval bounds (\u03b2=1/16 \u22643.31414805; 1/32\u22643.31613648; .05\u22643.31498179; .09\u22643.31216156; .081732\u22643.31277934; .005\u22643.31748379; all conditional on unproved TRMI(\u03b2); my scipy matches). Polynomial method: linear K hitting{3,4} has k\u2264n/3; direct sums attain k=n/3, H=(n\u2212k)ln7, \u0394=\u03b40=.09801154512, ratio .093411091947; all K have ratio\u2265\u03b40/ln\u03b8=.08172655709>0 and cannot drive ratio\u21920; minimum over all K not proved .093411. H-floor route A (H\u2265(2/3)nln7 for all window global minimizers) implies TRMI(\u03b20=.08172655709)>1/16; unproved, holds all known window candidates, sharp u1 hyperplane, fails outside crystal s=.7. L2/u1-face route B proved only for linear Fourier support; general face open; NOT sufficient for s>u1 global minimizers. No global window counterexample below .093411 found; w4 FISTA 'pH ties global' FALSE (p1\u2297p2 lower by 1.699e-6 at .5552); pH not global s>u1; global interior open. w4 structured subgroup wrong beta fixed at15:44. Root errors remain: candidate wording backwards, 'cannot refute below .093411' overstates (proved .081726557), FISTA tie, L2 face sufficiency."
+  },
+  "doc_issues": [
+    "PHASE7_RESULTS.md line37 / POD_REPORT line27 / LEDGER W3: candidate betas described 'below .0934110919 and above all other known window ratios' \u2014 backwards; other known window ratios larger (.116945,.127298,...); candidates are below all known window ratios.",
+    "PHASE7_RESULTS line48 'cannot refute weak TRMI below .0934110919': proved K-family bound only \u03b40/ln\u03b8=.08172655709; direct sums attain .093411; minimum over all K not proved; \u03b2=.09 not guaranteed safe by K theorem.",
+    "PHASE7_RESULTS line79 / POD_REPORT line66 / LEDGER E3 / BLOCKER line93 'numeric p_H ties global at s\u2248.5552/.5560': false global claim; p1\u2297p2 strictly lower energy (diff +1.699e-6 at .5552, +7.361e-6 at .556, ...); FISTA artifact; pH not global s>u1.",
+    "Route B L2/u1-face floor listed as sufficient for window global-minimizer TRMI: covers only u1 face; w3 README 'by global minimality on window global minimizers' unsupported; need separate H floor on s>u1 (route A).",
+    "w4 structured_subgroups Hq/Iq/beta initially wrong (.0407 etc) due aggregated class entropy; w4 corrected by 15:44 to .093411/.278027/.391054/.093411; current file correct; my interim bug flag superseded.",
+    "w4 conditional_integration script assertion-failed (G(1) endpoint); not used in root (correct); w1 N64 and w5 N80 only valid integrations.",
+    "Root \u03b2=.09 candidate: conditionally bound 3.31216156<\u03b8 IF TRMI(.09) proved; not protected by K theorem (proven safe K only \u03b2\u2264.081726557); quote \u03b20 or \u22641/16 as primary. Root \u03b20 .0817265570919272 correct; brief rounded .081732 by ~5e-6."
+  ],
+  "audited_candidates": [
+    {
+      "id": "P7-CONDITIONAL-REDUCTION-FORMULA",
+      "title": "TRMI(beta>0) for any positive uniform beta on closed [u1,3/5] implies Theta(C7)<theta: chain checked, CONDITIONAL only",
+      "claim": "For beta>0, x_beta(s)=smaller root in (0,1/2) of G_s(x)=F_s(x)+beta x ln(1/s)=h2(x)+x[ln2+(1-beta)ln s]=beta L1(s), F_s(x)=h2(x)+xln(2s), L1(s)=-ln m1(s), m1 piecewise (1+s-s^2)/(5-s^2-s) for s<=sA else (1+s)/(4+2s). If TRMI(beta): n\u0394>=beta Iq for all n, all global minimizers on [u1,.6], then \u039b_n(s)>=x_beta(s) and Theta(C7)<=theta exp(-\u222b_{u1}^{.6} x_beta(s) ds/s)<theta. Steps: \u0394<=F_s(\u039b); Iq/n=L_n/n\u2212\u039bln(1/s)>=L1(s)\u2212\u039bln(1/s) since m_n<=m1^n (product test); G_s(\u039b)>=0; G_s concave, G_s(0)<0,G_s(1)>0, root<1/2 \u21d2 \u039b>=x_beta on physical range. Envelope \u039b_n=(s/n)d/ds log m_n; integrate logm(.6)\u2212logm(u1)=n\u222b\u039b ds/s; m_n(u1)=theta^{-n}; \u03b1_n<=1/m_n(s) by uniform test code (m_n<=1/\u03b1_n) \u21d2 \u03b1_n^{1/n}<=m_n(s)^{-1/n}; m_n(s)>=theta^{-n}exp(n\u222bx ds/s). Hence Theta<=theta exp(-\u222bx/s ds). Conditional only: hypothesis TRMI(beta) unproved for every beta>0.",
+      "files": [
+        "runs/phase7/pod_e_entropy/PHASE7_RESULTS.md",
+        "runs/phase7/pod_e_entropy/POD_REPORT.md",
+        "runs/phase7/pod_e_entropy/members/c7-e-w1/README.md",
+        "runs/phase7/pod_e_entropy/members/c7-e-w1/outputs/rigorous_conditional_integration.json",
+        "runs/phase7/pod_e_entropy/members/c7-e-w5/outputs/ptc_phase7_report.txt"
+      ],
+      "laws_checked": [
+        "m_n(s2)>=m_n(s1)(s2/s1)^{n\u039b(s2)} by convexity t^a (t=s1/s2<1): E[t^a]>=t^{E a}; equivalently envelope integration",
+        "m_n(s)<=m1(s)^n via product p1^{\u2297n}; m_n(u1)=\u03b8^{-n} DNN; alpha_n<=1/m_n(s) via uniform code energy1/alpha_n",
+        "G_s strictly increasing on [0,1/2] for beta<=.1; G_s(1)=beta ln s+? check G(1)=h2(1)+ln2+(1-beta)lns =ln2+(1-beta)lns>0; concave => single crossing; \u039b>=x\u03b2"
+      ],
+      "exact_checks": [
+        "my scipy brentq+quad outputs/81_conditional_beta.txt: \u03b2=1/8\u21923.3093664483; 1/16\u21923.31414702; 1/32\u21923.31613606; .05\u21923.31498102; .005\u21923.31748375; .081732\u21923.31277786; all <\u03b8=3.3176672074",
+        "w1 rigorous outward-rounded interval table: 1/16 upper3.3141480544, 1/32 3.3161364819, .05 3.3149817923, .09 3.3121615592, .081732 3.3127793430, .005 3.3174837906; monotone_ok True; G min on [x,1] \u2265\u22127e-16",
+        "w5 independent N=80 weaker but consistent uppers: 3.3143275,3.3162149,3.3151189,3.3174937,3.3124419,3.3130306 all <\u03b8; w4 integration script assertion failed (not used)"
+      ],
+      "verdict": "VALID_FRAGMENT",
+      "proof_gaps": [
+        "TRMI(beta) is UNPROVED for every beta>0; bounds are conditional only. No unconditional Theta bound; corridor unchanged.",
+        "w4 conditional integration assertion failure; w1/w5 valid."
+      ],
+      "prior_art": [
+        "Phase1 conditional chain R30-1; phase2/3 improved beta integration"
+      ],
+      "notes": [
+        "A proof of any one positive uniform beta on the closed window would solve Theta(C7)<theta; hardest open step is TRMI(beta)."
+      ],
+      "pod": "pod_e_entropy",
+      "phase": 7,
+      "claims_solution": false
+    },
+    {
+      "id": "P7-CERTIFIED-CONDITIONAL-BOUNDS",
+      "title": "Rigorous conditional upper bounds for beta=1/16,1/32,.05,.09,.081732,.005; w1 interval certified, independently reproduced",
+      "claim": "w1 rigorous outward-rounded rational interval integration (atanh log bounds, bisection width<=1e-11, rational u1 bracket [554958/1e6,554959/1e6], N=64 panels, theta bracket width2.05e-56, Taylor exp N14): conditional \u0398 uppers: \u03b2=1/16 3.3141480544 (lower3.3141460422); 1/32 3.3161364819; .05 3.3149817923; .09 3.3121615592; .081732 3.3127793430; .005 3.3174837906; all strictly <\u03b8hi=3.3176672073940954; weakest .005 gap .0001834168. w5 independent N=80 gives slightly weaker but <\u03b8: 3.3143275,3.3162149,3.3151189,3.3174937,3.3124419,3.3130306. Natural \u03b20=\u03b40/ln\u03b8=.0817265570919272 (brief .081732 rounded by ~5e-6).",
+      "files": [
+        "runs/phase7/pod_e_entropy/members/c7-e-w1/outputs/rigorous_conditional_integration.json",
+        "runs/phase7/pod_e_entropy/members/c7-e-w1/README.md",
+        "runs/phase7/pod_e_entropy/members/c7-e-w5/outputs/ptc_phase7_report.txt",
+        "runs/phase7/pod_e_entropy/PHASE7_RESULTS.md"
+      ],
+      "laws_checked": [
+        "all bounds conditional on unproved TRMI(beta); no finite-only/unconditional \u0398 claim",
+        "w1 outward-rounded interval arithmetic checked for monotonicity/integral lower/upper; w5 independent weaker"
+      ],
+      "exact_checks": [
+        "my outputs/81 scipy: \u03b2=1/16\u21923.31414702; 1/32\u21923.31613606; .05\u21923.31498102; .005\u21923.31748375; .081732\u21923.31277786; matches w1 to ~1e-6 (w1 rigorous looser)",
+        "w1 JSON: monotone_ok True all; I brackets; \u03b8 bracket width2.05e-56",
+        "w5 PASS 6/6 report lists N80 bounds slightly weaker; consistent; w4 conditional script crashed assertion and its numbers not used"
+      ],
+      "verdict": "VALID_FRAGMENT",
+      "proof_gaps": [
+        "Conditional on unproved TRMI(\u03b2); \u03b2=.09 is not protected by any K-family theorem beyond .081726557 (see P7-POLYNOMIAL), though known points pass."
+      ],
+      "prior_art": [
+        "w1 phase7 rigorous_conditional_integration; w5 N80; phase3 w4 verify_conditional_improved"
+      ],
+      "notes": [
+        "Numbers verified; no unconditional consequence."
+      ],
+      "pod": "pod_e_entropy",
+      "phase": 7,
+      "claims_solution": false
+    },
+    {
+      "id": "P7-NO-WEAK-TRMI-PROOF",
+      "title": "No proof of weak TRMI(beta) for any beta>0; no global window counterexample below .0934110919; candidate betas are at most .09 and below all known window ratios",
+      "claim": "Phase7 target: prove TRMI(beta): \u0394_n>=beta Iq/n for all n, all global minimizers, s\u2208[u1,.6]. NO proof obtained for any beta>0. Minimum known window TRMI ratio .093411091947 at u1 hyperplane n=3 (global) (phase6); next H deformation s=.6 .116944948 (KKT non-global), S62 .1272978422, S65 .1371898634, p* .1452883295, n2 S20 .1636008143, p2 .2064559783, p1\u2297p2 .2402626942, p1 .3093795621, uniform .8394/.89718. Candidate betas .0625,.03125,.05,.09,.081726557,.005 are all < minimum known window ratio .0934110919 (and below all other known window ratios, which are larger .1169+), so not contradicted by known window points; outside-window crystals violate (n2 s=.7 ratio .061471604; s=1 zero). No global candidate with ratio below .093411 found.",
+      "files": [
+        "runs/phase7/pod_e_entropy/PHASE7_RESULTS.md",
+        "runs/phase7/pod_e_entropy/members/c7-e-w1/outputs/known_ratio_table.json",
+        "runs/phase7/pod_e_entropy/members/c7-e-w1/outputs/entropy_floor_candidate.json",
+        "runs/phase7/pod_e_entropy/members/c7-e-w4/outputs/candidate_table.json"
+      ],
+      "laws_checked": [
+        "minimum known ratio from u1 hyperplane exact global minimizer; candidates <min known pass all known window candidates",
+        "outside-window crystals violate, so any proof needs window/global structure"
+      ],
+      "exact_checks": [
+        "known_ratio_table matches my phase6 receipts: u1 hyperplane .093411091947; S62 .1272978422; p* .14528833 etc",
+        "candidate_table window rows all beta>=candidates; outside crystal s=.7 beta .06147<candidate .09? .06147<.0625 etc fails",
+        "w2/w3/w5 README all explicitly 'no all-n proof'; w5 harness says no weak-TRMI proof accepted"
+      ],
+      "verdict": "CONDITIONAL",
+      "proof_gaps": [
+        "TRMI(beta) unproved for all beta>0; candidate status is empirical only.",
+        "Known data do not prove the minimum over all window global minimizers is .093411; the u1 hyperplane is only the minimum found."
+      ],
+      "prior_art": [
+        "Phase6 refutations; phase7 candidate table"
+      ],
+      "notes": [
+        "Explicit answer: no complete proof of weak TRMI or Theta<theta exists."
+      ],
+      "pod": "pod_e_entropy",
+      "phase": 7,
+      "claims_solution": false
+    },
+    {
+      "id": "P7-POLYNOMIAL-LINEAR-K-LEMMA",
+      "title": "Polynomial method k<=n/3 for linear K with every nonzero codeword hitting {3,4}; linear K^perp gives TRMI ratio>=delta0/ln\u03b8=.081726557; direct sums attain .093411; cannot drive ratio to 0",
+      "claim": "For linear K<=F7^n with every nonzero codeword a coordinate in {3,4}: g_i(f)=f^2\u22122 vanishes iff f\u2208{3,4}, P=\u220fg_i deg2n, P|_K vanishes on K\\{0}, P(0)=(-2)^n\u22600 mod7; on F7^k a nonzero function vanishing on all nonzero points and nonzero at0 has reduced degree at least k(7\u22121)=6k (indicator \u03b40=\u220f(1\u2212y_j^6)); so 2n>=6k \u21d2 k=dimK<=n/3. For p uniform on H=K^\u22a5, |H|=7^{n\u2212k}; Fourier support K\u2286allowed zero modes \u21d2 p\u2208ker R_n\u2229\u0394=Argmin_n(u1) global minimizer; H(p)=(n\u2212k)ln7; n\u0394=(n\u2212k)ln7\u2212nln\u03b8; Iq/n=\u039blnu1+ln\u03b8; ratio n\u0394/Iq. Since k/n<=1/3: n\u0394/n>=\u03b40=(2/3)ln7\u2212ln\u03b8=.09801154512; Iq<=nln\u03b8 (\u039b>=0, lnu1<0) \u21d2 ratio>=\u03b40/ln\u03b8=.08172655709>0. Direct sums of k copies of 3-block line (1,2,3) attain k=n/3, H=(2/3)nln7, \u0394=\u03b40, ratio .093411091947 for all k (verified k=1,2,3; n=3,6,9). Strictly: this proves K-family cannot refute \u03b2<=.081726557 and cannot yield ratio\u22640; it does NOT prove minimum over all K is .093411 (17 sampled non-direct n6 dim2 min .09557356; n4/n5 1D higher).",
+      "files": [
+        "runs/phase7/pod_e_entropy/members/c7-e-w3/outputs/01_polynomial_linear_lemma.json",
+        "runs/phase7/pod_e_entropy/members/c7-e-w3/README.md",
+        "runs/phase7/pod_e_entropy/members/c7-e-w2/outputs/01_linear_subgroups.json",
+        "runs/phase7/pod_e_entropy/members/c7-e-w2/README.md",
+        "runs/phase7/pod_e_entropy/members/c7-e-w4/outputs/structured_subgroups.json"
+      ],
+      "laws_checked": [
+        "minimal degree of function on F7^k vanishing on F7^k\\{0} and nonzero at0 is k(q\u22121)=6k; reduced polynomial degree comparison; f^2\u22122 zeros exactly3,4; P(0)=(-2)^n nonzero",
+        "uniform on K^\u22a5 Fourier support K; every nonzero frequency in K has zero-mode coordinate \u21d2 p\u2208ker R_n\u2229\u0394 global at u1",
+        "Iq=n\u039blnu1+nln\u03b8\u2264nln\u03b8 because lnu1<0,\u039b>=0"
+      ],
+      "exact_checks": [
+        "w3 enum n3: 57 lines/8 allowed, 57 2D/0 allowed; n4 400 lines/128 allowed,2850 2D/0 allowed; P check n3 P(0)=6 nonzero, zeros on all6 nonzero; n6 direct sum P degree12=\u03b40 degree12",
+        "my outputs/82_Kfamily_audit.txt: line (1,2,3) all6 multiples hit {3,4}; direct sums k=2,3 all nonzero hit; direct sum ratios .093411091947 for k1,2,3; \u03b40/ln\u03b8=.08172655709",
+        "w2 01: n3 8 stable lines min ratio .093411; n4 128 lines ratio .2578\u2013.2780; n5 1360 lines .3628\u2013.3858; n6 sampled 1D min .4357; n6 64 direct sums .093411; 17 non-direct 2D min .0955736; w4 structured corrected n3 .093411,n4 .278027,n5 .391054,n6 direct .093411",
+        "c7-s-w1 external message corroborates rate<=1/3 (Alon-Furedi degree2n>=6k), direct-sum k1..5, uniform-code lower R>=.08172655709>1/16"
+      ],
+      "verdict": "VALID_FRAGMENT",
+      "proof_gaps": [
+        "Only linear K Fourier support; nonlinear face points (p1 has Fourier support {0,\u00b13} not additive) not covered.",
+        "Minimum ratio over all K is not proved .093411; only lower bound .081726557; root phrase 'cannot refute weak TRMI below .093411' overstates. No ratio\u21920 construction."
+      ],
+      "prior_art": [
+        "Lead polynomial-method addendum; c7-s-w1 independent Alon-Furedi bound; phase6 hyperplane"
+      ],
+      "notes": [
+        "Higher-rate K>n/3 impossible; k/n=1/3 direct sums attain .093411; ratio cannot be driven to0."
+      ],
+      "pod": "pod_e_entropy",
+      "phase": 7,
+      "claims_solution": false
+    },
+    {
+      "id": "P7-ENTROPY-FLOOR-ROUTE-A",
+      "title": "Route A: if H(p)>=(2/3)n ln7 for all window global minimizers then \u0394>=\u03b40=.09801154512 and TRMI(beta0=.08172655709)>1/16; unproved, holds all known candidates, fails outside crystal",
+      "claim": "If H(p)>=(2/3)n ln7 for every global minimizer on [u1,.6], then since m_n>=theta^{-n} (DNN) \u21d2 L_n<=nln\u03b8, \u0394=(H\u2212L_n)/n >= (2/3)ln7\u2212ln\u03b8=\u03b40=.098011545123484; universally Iq/n<=ln\u03b8=1.1992618876 (Iq/n=L_n/n\u2212\u039bln(1/s)<=ln\u03b8), so \u0394>=\u03b20(Iq/n) with \u03b20=\u03b40/ln\u03b8=.0817265570919272>1/16=.0625 (margin .01922656). Sharp at u1 hyperplane H=ln49=(2/3)3ln7, \u0394=\u03b40, ratio .0934110919; H\u00d7H n6 equality. Holds on all known window candidates: p1 1.527638, p2 2.846534, p1\u2297p2 4.374172, uniform 3ln7, H 3.89182 equality, H s=.6 equality, S62 3.968633, S65 3.998575, p* 4.048400, n2 S20 2.735466, n1 branchA .6 1.511664, n4 p2\u2297p2 5.47093. Fails outside crystal n2 s=.7 H=2.481728<2.594547 and s=.8 2.46758. UNPROVED all-n.",
+      "files": [
+        "runs/phase7/pod_e_entropy/PHASE7_RESULTS.md",
+        "runs/phase7/pod_e_entropy/members/c7-e-w3/outputs/02_entropy_checks.json",
+        "runs/phase7/pod_e_entropy/members/c7-e-w1/outputs/entropy_floor_candidate.json",
+        "runs/phase7/pod_e_entropy/members/c7-e-w4/outputs/candidate_table.json"
+      ],
+      "laws_checked": [
+        "\u0394=(H+lnm)/n=(H\u2212L_n)/n; L_n<=nln\u03b8; H floor => \u0394>=\u03b40; Iq/n<=ln\u03b8, \u03b20=\u03b40/ln\u03b8; threshold1/16=.0625",
+        "\u03b20=.0817265570919272 >1/16; >0 so any such TRMI(\u03b20) gives \u0398<\u03b8 conditional compactly (via w1 at \u03b2=.081732 slightly larger; \u03b20 smaller bound even closer to\u03b8 but still<\u03b8)"
+      ],
+      "exact_checks": [
+        "w5 entropy_floor_candidate/known table: all rows hold, equality hyperplane; outside crystal s=.7 fails margin \u2212.112819",
+        "my 82: \u03b40=.09801154512348398; \u03b20=.08172655709; H floor=(2/3)nln7; direct sums equality",
+        "p* H=4.04839994 vs required3.89182030 positive margin .15658; S62 3.968633 vs required3.891820 margin .07681"
+      ],
+      "verdict": "CONDITIONAL",
+      "proof_gaps": [
+        "H(p)>=(2/3)nln7 for all window global minimizers is UNPROVED; known candidate checks/sampling not proof. Python/n3 non-linear u1 face evidence fine but not all s>u1.",
+        "H2/L2 face floor alone does not prove this for s>u1 (see next entry)."
+      ],
+      "prior_art": [
+        "w3 sufficient entropy floor; lead addendum"
+      ],
+      "notes": [
+        "Cleanest sufficient route; proving it for any positive lower H c>0 would also give weak TRMI beta=c/ln\u03b8."
+      ],
+      "pod": "pod_e_entropy",
+      "phase": 7,
+      "claims_solution": false
+    },
+    {
+      "id": "P7-L2-FACE-ROUTE-B-OVERCLAIM",
+      "title": "Route B H2/L2 floor: theorem for linear Fourier support at u1 valid; conjecture for all u1 face open; OVERCLAIM that it suffices for s>u1 window global minimizers",
+      "claim": "w3 theorem: for every distribution p whose Fourier support lies in a linear K\u2286A_allowed (K every nonzero hits{3,4}), k<=n/3 and p is coset-uniform on K^\u22a5 \u21d2 H2(p)=\u2212ln||p||\u00b2 >= (2/3)nln7, H(p)>=H2. Sharp at H n3/direct sums. Exact enumeration n3 8 lines,n4 128, etc. Conjecture for arbitrary p\u2208ker R_n\u2229\u0394: ||p||\u00b2<=7^{-2n/3} \u21d4 H2>=(2/3)nln7; sampled verified n1/n2/n3 (max n2 norm\u00b2 .063173<.07468; n3 max .020408=1/49 at H; ascent no improvement). Open. **But w3 README sentence 'it implies entropy floor \u2026 and, by global minimality, on window global minimizers' is UNSUPPORTED: global minimizers at s>u1 (p*, S62) are not in ker R_n\u2229\u0394; L2 floor on u1 face alone gives H floor only on u1 global minimizers. It cannot replace route A for the full window target.** Root LEDGER E2/POD_REPORT item5 and PHASE7_RESULTS routeB list it as 'sharper sufficient' without this restriction \u2014 overclaim if used for s>u1.",
+      "files": [
+        "runs/phase7/pod_e_entropy/members/c7-e-w3/README.md",
+        "runs/phase7/pod_e_entropy/members/c7-e-w3/outputs/01_polynomial_linear_lemma.json",
+        "runs/phase7/pod_e_entropy/members/c7-e-w3/outputs/03_face_collision_bound.json",
+        "runs/phase7/pod_e_entropy/members/c7-e-w4/outputs/face_opt_n3_rows.json"
+      ],
+      "laws_checked": [
+        "coset-uniform entropy: H(p)=H(w)+(n\u2212k)ln7 for p=\u2211w_C uniform on cosets; \u2265(n\u2212k)ln7\u2265(2/3)nln7 for linear K support",
+        "H(p)>=H2(p) (Renyi-2 <= Shannon) \u21d2 H2 floor implies H floor",
+        "global minimizers at s>u1 may be boundary/support not in ker R_n; polynomial/Fourier u1 face structure does not apply"
+      ],
+      "exact_checks": [
+        "w3 01 enum n3 8 allowed lines,0 2D; n4 128 lines,0 2D; w3 H2 margins p*+.016907,S62+.012894,S65+.035579,p1+.168709,p2+.167329,S20+.061136; H\u00d7H equality",
+        "my H floor route math valid; H2 floor unsupported for s>u1; w2 face search n3 58 points min H=ln49; no proof all face",
+        "lead/c7-s-w1 message only uniform-code u1 lower bound R\u2265.081726557; non-uniform u1 and s>u1 search not done"
+      ],
+      "verdict": "OVERCLAIM",
+      "proof_gaps": [
+        "All-u1-face L2/H2 floor unproved (only linear Fourier support proved).",
+        "Extension of u1-face floor to s>u1 global minimizers is false as a logical implication; needs separate route A or other argument. w3 README/root should be corrected."
+      ],
+      "prior_art": [
+        "w3 polynomial linear theorem; face collision ascent; H2 floor"
+      ],
+      "notes": [
+        "Linear-Fourier-support H2 theorem is a valid PROVED fragment; the unproved general face floor is a conjecture; window sufficiency overclaimed."
+      ],
+      "pod": "pod_e_entropy",
+      "phase": 7,
+      "claims_solution": false
+    },
+    {
+      "id": "P7-FACE-GLOBAL-SEARCH-AND-W4-TIE",
+      "title": "Face/global coverage: no point below hyperplane ratio found; w4 FISTA claim 'p_H ties global at s\u2248.5552/.5560' is false (p1\u2297p2 strictly lower energy); global interior remains open",
+      "claim": "w2 coverage: no face point H<(2/3)nln7, \u0394<\u03b40 or ratio<.0934110919: n1 all7 vertices H1.527638; n2 60 LP vertices minH2.924682; n3 58 face points minH=ln49 equality (hyperplane), 80 mixtures minH4.002982, 3923 products minH5.419458; n4 all128 stable 1D hyperplanes H=3ln7=5.83773, products; w4 structured corrected n3 .093411,n4 .278027,n5 .391054,n6 direct .093411; n6 17 non-direct dim2 min .09557356. This is sampled coverage, not all-n proof. **w4 global_search.log FISTA says at s=.5552,.556,.56,.565,.57 pH ties best global m**: FALSE as a global statement; a feasible p1\u2297p2 has strictly lower energy at every s>u1: at .5552 E(pH)=.0273934186371 vs E(p1\u2297p2)=.0273917200142 (diff +1.699e\u22126); .556 +7.361e\u22126; .56 +3.668e\u22125; .565 +7.572e\u22125; .57 +1.174e\u22124; .58 +2.090e\u22124; .59 +3.117e\u22124; .6 +4.256e\u22124. p_H is NOT global for s>u1 (consistent with phase6 derivative slopes H .03771 > p1\u2297p2 .03070; at .6 p* lower). FISTA failed to find lower basin. No global counterexample at s>u1 found; global-minimizer TRMI on (u1,.6] remains OPEN.",
+      "files": [
+        "runs/phase7/pod_e_entropy/members/c7-e-w2/outputs/02_face_nonlinear.json",
+        "runs/phase7/pod_e_entropy/members/c7-e-w2/README.md",
+        "runs/phase7/pod_e_entropy/members/c7-e-w4/outputs/structured_subgroups.json",
+        "runs/phase7/pod_e_entropy/members/c7-e-w4/outputs/global_search.log",
+        "runs/phase7/pod_e_entropy/members/c7-e-w4/scripts/04_global_search.py"
+      ],
+      "laws_checked": [
+        "FISTA numeric best among random starts is NOT a global lower bound; direct comparison with feasible p1\u2297p2 strictly beats pH",
+        "p_H energy follows (1+2s^3)/49; p1\u2297p2 energy computed dense W_s^{\u22973} at s=.5552\u20266; derivative at u1 w3 confirms lower slope"
+      ],
+      "exact_checks": [
+        "my computation: energies at s=.5552 etc listed; p2 from phase6 w1 n2_minimizers row0 (support21), p1 vertex formula; E_pH vs E_p1\u2297p2; all s>u1 pH higher",
+        "w2 02_face_nonlinear n3 minH=ln49 equality; n3 mixtures min4.00298; products min5.41946; w4 structured corrected values; w4 global log tie lines are FISTA artifact"
+      ],
+      "verdict": "VALID_FRAGMENT",
+      "proof_gaps": [
+        "Global-minimizer TRMI/RENI on strictly (u1,.6] remains OPEN; no proof, no global counterexample.",
+        "w4 FISTA tie claim FALSE and must be removed from root docs; no evidence p_H global s>u1. Coverage sampling not proof of H floor."
+      ],
+      "prior_art": [
+        "w2 face search; w4 FISTA; phase6 derivative at u1"
+      ],
+      "notes": [
+        "Correct answer to lead addendum: higher-rate K impossible (k\u2264n/3); K family cannot drive ratio0. pH not global s>u1."
+      ],
+      "pod": "pod_e_entropy",
+      "phase": 7,
+      "claims_solution": false
+    },
+    {
+      "id": "P7-W4-SUBGROUP-ERRATA-AND-INTEGRATION",
+      "title": "w4 structured_subgroups Hq/Iq/beta were wrong then fixed (current values correct); w4 conditional integration assertion-failed, not used",
+      "claim": "At 15:44 earlier w4 structured_subgroups.json reported Hq=.567493,I=7.216148,I/n=2.405383,beta=.040747 for n3 K^\u22a5 and similarly wrong n4/.0998,n5/.1266,n6/.0407; these equal aggregated class-weight entropy, not per-pair q entropy. w4 corrected at 15:44-15:45; current values: n3 Hq4.635892,Iq3.147749,Iq/n1.04925,beta.093411; n4 Hq7.93236,Iq3.743101,Iq/n.935775,beta.278027; n5 Hq10.996731,Iq4.57055,Iq/n.91411,beta.391054; n6 direct Hq9.271784,Iq6.295497,Iq/n1.04925,beta.093411. These match w2 ranges and my receipts. w4 conditional_integration.py still assertion failed at G(1) endpoint check; log empty/aborted; its conditional numbers are NOT used; w1 N64 and w5 N80 are the valid integrations.",
+      "files": [
+        "runs/phase7/pod_e_entropy/members/c7-e-w4/outputs/structured_subgroups.json",
+        "runs/phase7/pod_e_entropy/members/c7-e-w4/scripts/03_structured_subgroups.py",
+        "runs/phase7/pod_e_entropy/members/c7-e-w4/outputs/conditional_integration.log",
+        "runs/phase7/pod_e_entropy/PHASE7_RESULTS.md"
+      ],
+      "laws_checked": [
+        "true Hq=2H\u2212Iq; true Iq=n(\u039blnu1+ln\u03b8); beta=\u0394/(Iq/n); for n3 true beta .093411 not .040747",
+        "current w4 JSON values match independent w2/w3/my receipts"
+      ],
+      "exact_checks": [
+        "current structured_subgroups.json rows printed above match w2 01 ranges and phase6 exact n3; direct sum ratio .093411",
+        "w4 conditional script raised AssertionError G(1) endpoint check failed; root correctly excludes it"
+      ],
+      "verdict": "VALID_FRAGMENT",
+      "proof_gaps": [
+        "w4 global_search tie false (see P7-FACE-GLOBAL-SEARCH); w4 conditional integration absent; w4 subgroup numbers fixed."
+      ],
+      "prior_art": [
+        "w4 phase7 outputs; my interim flag"
+      ],
+      "notes": [
+        "No residual incorrect beta in current w4 structured file; earlier interim bug superseded."
+      ],
+      "pod": "pod_e_entropy",
+      "phase": 7,
+      "claims_solution": false
+    },
+    {
+      "id": "P7-GLOBAL-CERT-STATIONARY-PRIOR",
+      "title": "Global certification unchanged (K1 gap .000491897; no new cert); stationary-class all-n theorem and phase6 refutations remain; no unconditional Theta bound",
+      "claim": "Phase7 adds no unconditional \u0398 bound and no new global certificate. K1 n=2 exact rational lower m>=92765173/1e9=.092765173, gap .000491897 (.52746%) to 143104/1534511 unchanged; K1 n=3/KKT-MILP incomplete; p*, n2 s<1, n4 global optimality OPEN. Phase5 stationary-class theorem (s\u2208(u1,1]: unique uniform stationary; TRMI/RENI all n) remains; phase6 u1 global counterexample and all-KKT/SOCS refutation remain. Corridor unchanged. w1/w3/w5 all state no proof of TRMI(beta); no finite-only \u0398 claim.",
+      "files": [
+        "runs/phase7/pod_e_entropy/PHASE7_RESULTS.md",
+        "runs/phase7/pod_e_entropy/BLOCKER.md",
+        "runs/phase7/pod_e_entropy/LEDGER.md",
+        "runs/phase7/pod_e_entropy/members/c7-e-w5/outputs/ptc_phase7_report.txt"
+      ],
+      "laws_checked": [
+        "conditional bounds not unconditional \u0398; no finite-only claim",
+        "phase6 refutations remain; stationary theorem unaffected"
+      ],
+      "exact_checks": [
+        "w5 harness PASS 6/6; K1 reverify matches phase4/5 constants",
+        "root/brief/READMEs all state corridor unchanged, no unconditional bound"
+      ],
+      "verdict": "PRIOR_ART",
+      "proof_gaps": [
+        "Global optimality and weak TRMI unproved; conditional beta bounds only."
+      ],
+      "prior_art": [
+        "Phase4/5/6"
+      ],
+      "notes": [
+        "The only new phase7 material is conditional reduction/interval bounds, polynomial lemma, sampling."
+      ],
+      "pod": "pod_e_entropy",
+      "phase": 7,
+      "claims_solution": false
+    },
+    {
+      "id": "P7-ROOT-DOCS-AUDIT-OVERCLAIMS",
+      "title": "Root PHASE7_RESULTS/POD_REPORT/LEDGER/BLOCKER: conditional reduction and K lemma correct, but residual wrong statements (candidate wording, K lower bound, FISTA tie, L2 sufficiency) remain at snapshot 15:47",
+      "claim": "Main results correct: conditional reduction formula rigorously certified (w1/w5), no proof of weak TRMI, polynomial k<=n/3 and direct-sum ratios, H routeA unproved. Errors to correct: (1) PHASE7_RESULTS line37/POD_REPORT line27/LEDGER W3 say candidate betas are 'below .0934110919 and above all other known window ratios' \u2014 backwards; other known window ratios are larger (.116945,.127298,.145288,...); candidates are below all known window ratios (hence pass known points). (2) PHASE7_RESULTS line48 says K-family 'cannot refute weak TRMI below .0934110919' \u2014 proved bound only \u03b40/ln\u03b8=.08172655709; direct sums attain .093411; minimum over all K not proved (could refute \u03b2 in (.081726557,.093411) in principle); \u03b2=.09 not protected by K theorem. (3) PHASE7_RESULTS line79/POD_REPORT line66/LEDGER E3/BLOCKER line93 'numeric p_H ties global at s\u2248.5552/.5560' \u2014 FALSE as global claim; p1\u2297p2 strictly lower energy by 1.699e-6 at .5552 etc; FISTA artifact; p_H not global s>u1. (4) PHASE7_RESULTS routeB/POD_REPORT item5/LEDGER E2 list u1-face L2 floor as sufficient for window global-minimizer TRMI; it covers only u1 face; w3 README sentence 'by global minimality on window global minimizers' unsupported. Need separate routeA H floor on s>u1. (5) '\u03b2=.09 strongest conditional .09' is fine conditionally IF TRMI(.09) proved; but cannot claim K family supports .09. \u03b20=.081726557 is natural safe K bound.",
+      "files": [
+        "runs/phase7/pod_e_entropy/PHASE7_RESULTS.md",
+        "runs/phase7/pod_e_entropy/POD_REPORT.md",
+        "runs/phase7/pod_e_entropy/LEDGER.md",
+        "runs/phase7/pod_e_entropy/BLOCKER.md",
+        "runs/phase7/pod_e_entropy/PHASE7_RESULTS.json",
+        "runs/phase7/pod_e_entropy/members/c7-e-w3/README.md"
+      ],
+      "laws_checked": [
+        "conditional reduction/interval numbers verified independently; K polynomial proof/rate bound valid",
+        "candidate wording/mathematical bounds as above; FISTA is not global solver; face L2 floor only u1"
+      ],
+      "exact_checks": [
+        "my outputs/81 (conditional numbers),82 (K bound/ratio), hw comparison p1\u2297p2 vs pH at .5552..6",
+        "grep root at snapshot 15:47 shows wrong statements still present in PHASE7_RESULTS.md lines37,48,79; POD_REPORT lines27,66; LEDGER W3/E2/E3; BLOCKER line93"
+      ],
+      "verdict": "OVERCLAIM",
+      "proof_gaps": [
+        "These are documentation overclaims/errors, not a proof; none changes bottom line: no weak TRMI proof, no unconditional \u0398 bound, global interior open. Need root corrections before final."
+      ],
+      "prior_art": [
+        "Pod E phase7 root docs; my independent receipts"
+      ],
+      "notes": [
+        "w1/w5 rigorous bounds and polynomial theorem are valid; correct the prose."
+      ],
+      "pod": "pod_e_entropy",
+      "phase": 7,
+      "claims_solution": false
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "member": "c7-e-w5",
+  "phase": 7,
+  "task": "task-84",
+  "role": "Pod E phase-7 PTC harness: polynomial-method verification, rigorous conditional small-beta integration, known entropy/ratio table, weak-TRMI claim audit",
+  "status": "partial",
+  "harness_status": "PASS",
+  "harness_checks": 6,
+  "mission_result": "Polynomial-method bound dimK<=n/3 verified with exhaustive n=1,2,3 checks and exact Wp=theta^{-3}1 for all 8 n=3 allowed-line hyperplanes; direct sums preserve ratio .093411091947. Rigorous conditional small-beta integration verified for beta=1/16,1/32,.05,.005,.09,.0817: conditional Theta upper bounds 3.3143275,3.3162149,3.3151189,3.3174937,3.3124419,3.3130306, all strictly <theta=3.3176672074, conditional on unproved TRMI(beta). Known window candidates satisfy H>=(2/3)n ln7 and Delta>=delta0=.0980115451, sharp at u1 hyperplane (H=ln49, H/n=1.297273, Delta=.0980115451, ratio .09341109). No proof of TRMI(beta) or H floor on all global minimizers; no new exact counterexample beyond phase-6. beta0 exact .08172655709 (lead brief .081732 is slightly rounded).",
+  "status_detail": "6/6 checks PASS. (1) polynomial proof checked: g_i=f_i^2-2, P=prod g_i degree2n, vanishes K\\{0}, P(0)=-2^n !=0, delta0 degree6k => 2n>=6k => dimK<=n/3; n=1 1 line/0 allowed, n=2 8 lines/0 allowed, n=3 57 lines/8 allowed lines, all pairs span nonallowed vector; all8 hyperplanes exact Wp=theta^{-3}1 in Q(u1); direct sums same ratio .09341109. (2) rigorous conditional integration with root lower bounds, G1 endpoint check, rational theta bracket: conditional Theta upper bounds listed above all <theta_lo. (3) known table S62/S65/p*/n2 S20/n1 BranchA/n4 product/u1 p1,p2,p1xp1,p1xp2,uniform all pass H and Delta floors; u1 hyperplane sharp equalities; outside-window crystal s=.7 fails both. (4) phase-7 w1/w2/w4 claims audited: w2 linear/nonlinear no lower ratio; w1 deform grid KKT+SOSC u1-.65, min ratio .093411 at u1/.116944948 at .6; w1 hyperplane_exact_3over5 matches; w1 integration stronger than ours; w4 integration log failed G(1) assertion no result; no weak-TRMI proof/counterexample claimed.",
+  "candidate_name": "Weak TRMI(beta) on global minimizers in window; sufficient lemma H(p)>=(2/3)n ln7 (=> Delta>=delta0=.0980115451 => TRMI(beta0=.081726557) => conditional Theta<theta by integration). Lemma unproved; unproved TRMI(beta) is the only remaining condition.",
+  "definition": "C7 on Z7; W_s=I+sA(C7); W_s^{otimes n}(x,y)=s^{a(x,y)} if all coordinates equal or adjacent else 0; a=#adjacent coords. m_n(s)=min p^T W^{otimes n}p over Delta; q=p_xp_y W/m; H=-sum p log p; Delta_n=(H+lnm)/n; Lambda_n=E_q[a]/n; I_q=2H(p)-H(q)=n Lambda ln s - ln m; L_n=-ln m_n. TRMI(beta): nDelta_n>=beta I_q for all global minimizers p at s in [u1,3/5] (implies noncrystallinity). RENYI(3/2):8nDelta>=D_{3/2}. delta0=(2/3)ln7-ln theta=.098011545123484; beta0=delta0/ln theta=.081726557092. u1=1/(2cos(pi/7))=.5549581320873712; theta=7/(1+2u1)=3.3176672073940954. EOH out of scope.",
+  "laws": [
+    "TRMI(beta>0) on closed window => Theta(C7)<=theta*exp(-int_{u1}^{3/5} x_beta(s) ds/s)<theta, where x_beta(s) is the smaller root of G_s(x)=F_s(x)+beta x ln(1/s)=beta L1(s), F_s(x)=h2(x)+x ln(2s), L1(s)=-ln m1(s), m1(s)=(1+s-s^2)/(5-s^2-s) for s<=s_A",
+    "Universal bounds: Delta<=F_s(Lambda), I_q/n=L_n/n-Lambda ln(1/s)>=L1(s)-Lambda ln(1/s), L_n/n<=ln theta; hence G_s(Lambda)>=beta L1(s) and Lambda>=x_beta(s), provided G_s(1)>=beta L1(s) and G_s increasing on [0,x_beta]",
+    "Polynomial method: g_i=f_i^2-2 over F7 vanishes iff f_i in {3,4}; P=prod_i g_i has degree 2n, vanishes on linear K\\{0}, P(0)=(-2)^n !=0; delta0 on K has degree 6k; uniqueness of reduced polynomials over F7 => 2n>=6k => dimK<=n/3",
+    "n=3 allowed linear frequencies: exactly 8 lines in F7^3; all8 hyperplane uniforms satisfy W_{u1}^{otimes3}p_H=theta^{-3}1 exactly in Q(u1); H=ln49, Delta=ln49/3-ln theta=.098011545123484, TRMI ratio .093411091947, RENYI32 ratio .718453084145",
+    "Direct sums of 3-block hyperplane uniforms: nDelta and I_q additive, RENYI D additive; ratio equals block ratio .093411091947; dim K=k=n/3",
+    "Known sufficient lemma: H(p)>=(2/3)n ln7 for all global minimizers implies Delta_n=(H-L_n)/n >= (2/3)ln7-ln theta=delta0 and I_q/n<=ln theta, so TRMI(beta0) with beta0=delta0/ln theta=.081726557; sharp at u1 hyperplane; unproved",
+    "Exact p_H at s=3/5 (phase6): boundary KKT strict SOSC, m=179/6125, off min192/6125, slack13/6125, not global; TRMI ratio .116944948, RENI32 .903173, LP .92065 all fail"
+  ],
+  "calibration": [
+    {
+      "test": "Core constants beta0/delta0",
+      "result": "PASS: u1=.5549581320873712, theta=3.3176672073940954, ln theta=1.199261887580058, delta0=(2/3)ln7-ln theta=.098011545123484, beta0=.081726557092 (lead brief .081732 differs ~5.4e-6; immaterial).",
+      "artifact": "outputs/ptc_phase7_report.json#core.constants"
+    },
+    {
+      "test": "Polynomial-method proof and exhaustive small cases",
+      "result": "PASS: g_i=f_i^2-2; P degree2n vanishes on K\\{0} and P(0)=-2^n !=0; delta0 degree6k => 2n>=6k => dimK<=n/3. Exhaustive n=1:1 line/0 allowed; n=2:8 lines/0 allowed; n=3:57 lines/8 allowed lines (k=1=floor3/3), every pair of allowed lines spans nonallowed vector, full space not allowed. P values [6,0,0,0,0,0,0] and P/P0=1-t^6 on all8 lines. All8 n=3 hyperplane uniforms exact Wp=theta^{-3}1 in Q(u1) (poly diff [0,0,0] all343 states), all ratio .093411091947, RENYI32 .718453084; direct sums preserve ratio.",
+      "artifact": "outputs/ptc_phase7_report.json#polynomial.linear_K_bound"
+    },
+    {
+      "test": "Rigorous conditional small-beta integration",
+      "result": "PASS rigorous/conditional: grid [111/200,.6] N=80, rational theta bracket [3.31766718251,3.31766762279]; root lower bounds verified by h2_upper+x[ln2+(1-beta)ln b]_upper < beta[-ln m1(b)]_lower; c<ln4 => G increasing on[0,.2]; G1 endpoint check at start passed. Conditional Theta upper bounds: 1/16->3.3143275, 1/32->3.3162149, .05->3.3151189, .005->3.3174937, .09->3.3124419, .0817->3.3130306, each strictly <theta_lo=3.31766718251. Conditional on unproved TRMI(beta); no unconditional claim.",
+      "artifact": "outputs/ptc_phase7_report.json#integration.conditional_small_beta"
+    },
+    {
+      "test": "Known minimizer entropy/ratio table and H/Delta floors",
+      "result": "PASS: all known window candidates satisfy H>=(2/3)n ln7 and Delta>=delta0. u1 hyperplane n=3: H=ln49=3.89182030, H/n=1.29727343=(2/3)ln7, Delta=.0980114458-.0980115596 (mid .09801152), TRMI ratio [.0934108596,.0934111215] (min known), RENYI32 [.718451099,.718453277]. S62 H=3.96863339,Delta=.13967877,ratio .12729784; S65 H=3.99857484,Delta=.14999845,ratio .13718986; p* H=4.04839993,Delta=.16279020,ratio .14528833; n2 S20 H=2.73546576>2.59454687,Delta=.18153518,ratio .16360081; n1 BranchA .6 H=1.51166411,Delta=.33053080,ratio .31074720; n4 product H=5.4709315>5.1890937,Delta=.18153518,ratio .16360081; u1 p1^3,p1xp2,p2,p1xp1,uniform all pass. Outside crystal s=.7 H=2.48172787<2.59454687,Delta=.07072686<.09801155 fails both.",
+      "artifact": "outputs/ptc_phase7_report.json#known.table_floors_ratios"
+    },
+    {
+      "test": "Audit new phase-7 w1/w2/w4 claims",
+      "result": "PASS audit: w2 01 linear subgroups n=3 8 dim1 lines all ratio .093411091947, n4/n5 dim1 min .2577708/.3627822 higher, n6 direct sums .093411; w2 02 nonlinear face sampling min ratio .09341109 at u1 hyperplane, no lower, no Delta<delta0; w1 u1_hyperplane_deform 11 rows s=u1-.65 all boundary KKT+strict SOSC, min ratio .093411 at u1, s=.6 .116944948 m=179/6125 slack13/6125 lam_min .61078145; w1 hyperplane_exact_3over5 m179/6125,E162/179,slack13/6125 matches; w1 rigorous integration N64 stronger I_lower than ours for all betas (e.g.1/16 .001061294 vs ours .001007271), consistent conditional Theta<theta; w4 conditional_integration.log failed assertion 'G(1) endpoint check failed' no JSON result; our harness checks G1>=betaL1 and succeeds. No claimed weak-TRMI proof or new exact counterexample. Late outputs also audited: w3 n3/n4 polynomial enumeration (n4 400 lines/128 allowed/2850 2D/0 allowed 2D) and entropy checks (14 rows, all window pass; hyperplane equality; outside crystal fails); w4 candidate_table 34 rows (window pass floors, outside fail), structured subgroups (n3/n6 .093411, n4/n5 .2780/.3911), global_search log numeric p_H tie at s=.5552/.5560; w4 conditional integration log failure as above.",
+      "artifact": "outputs/ptc_phase7_report.json#audit.phase7_member_claims,audit.phase7_inventory"
+    }
+  ],
+  "blocker": "No proof of TRMI(beta) for any beta>0, nor of the sufficient entropy lemma H(p)>=(2/3)n ln7 on all global minimizers in the window (equivalently Delta_n>=delta0=.098011545123484 at s>u1). Conditional integration rigorously proves Theta(C7)<theta for beta=1/16,1/32,.05,.005,.09,.0817 IF TRMI(beta) holds, but it is unproved. Polynomial method controls only linear K<=allowed frequencies (dimK<=n/3; direct sums attain .093411, no ratio->0); nonlinear face points/higher-n subgroups not exhausted. Known window candidates all pass H/Delta floors with equality at u1 rational hyperplane; outside crystal s=.7 fails H floor. Phase-6 refutations stand: TRMI(1/8) false at u1,n=3 global hyperplane; all-KKT/SOSC strengthening false at s=.6. Any global-minimizer beta<=.09341109195 (u1 sharp); KKT-universal beta<=.116944948. beta0 precise .08172655709 (lead .081732 rounded). No finite-only Theta claim; EOH out of scope.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/ptc_core.py",
+    "scripts/exact_cert.py",
+    "scripts/renyi_cert.py",
+    "scripts/phase7_harness.py",
+    "outputs/ptc_phase7_report.json",
+    "outputs/ptc_phase7_report.txt"
+  ],
+  "claims": [
+    {
+      "text": "Polynomial-method bound for linear K<=allowed Fourier support: g_i=f_i^2-2 over F7, P=prod_i g_i degree2n vanishes on K\\{0}, P(0)=(-2)^n !=0, delta0 degree6k; uniqueness reduced polynomials =>2n>=6k => dimK<=n/3. Exhaustive n1:1 line/0 allowed, n2:8 lines/0 allowed, n3:57 lines/8 allowed lines (k=1=floor3/3), all pairs of allowed lines span nonallowed vector; P values and delta0 identity verified on all8 lines.",
+      "status": "exact",
+      "evidence": "outputs/ptc_phase7_report.json#polynomial.linear_K_bound; scripts/phase7_harness.py section1"
+    },
+    {
+      "text": "All8 n=3 allowed-line hyperplane uniforms p=1/49 on H=h^perp satisfy W_{u1}^{otimes3}p=theta^{-3}1 exactly in Q(u1) (polynomial diff [0,0,0] all343 states); H=ln49, Delta=.0980115451, TRMI ratio .093411091947; direct sums preserve ratio (additive nDelta,Iq,D), so linear-K^perp family cannot drive ratio\u21920.",
+      "status": "exact",
+      "evidence": "outputs/ptc_phase7_report.json#polynomial.linear_K_bound hypertable"
+    },
+    {
+      "text": "Rigorous conditional small-beta integration: for beta=1/16,1/32,.05,.005,.09,.0817, root lower bounds x_j<x_beta(s) verified rigorously on grid [111/200,.6] N=80; G_s increasing on[0,.2], G_s(1)>=beta L1(s); positive integral lower bounds; conditional Theta upper bounds 3.3143275,3.3162149,3.3151189,3.3174937,3.3124419,3.3130306 all strictly <theta=3.3176672074. Conditional on unproved TRMI(beta).",
+      "status": "proof-sketch",
+      "evidence": "outputs/ptc_phase7_report.json#integration.conditional_small_beta"
+    },
+    {
+      "text": "Known minimizer entropy/ratio table: all known window candidates satisfy H>=(2/3)n ln7 and Delta>=delta0=.0980115451, sharp at u1 hyperplane n=3: H=ln49=3.89182030, H/n=1.29727343=(2/3)ln7, Delta=.0980115451, TRMI ratio .09341109195 (min known), RENYI32 .718453. S62 H=3.96863,Delta=.139679,ratio .12729784; S65 H=3.99857,Delta=.14999845,ratio .13718986; p* H=4.04840,Delta=.16279020,ratio .14528833; n2 S20 H=2.73547>2.59455,Delta=.181535,ratio .16360081; n1 BranchA H=1.51166,Delta=.330531; n4 product H=5.47093>5.18909,Delta=.181535. Outside crystal s=.7 fails both floors.",
+      "status": "exact",
+      "evidence": "outputs/ptc_phase7_report.json#known.table_floors_ratios"
+    },
+    {
+      "text": "Sufficient lemma H(p)>=(2/3)n ln7 for all global minimizers implies Delta>=delta0 and TRMI(beta0) with beta0=delta0/ln theta=.08172655709, then conditional Theta<theta via integration. Lemma unproved; sharp at u1 hyperplane; no proof of TRMI(beta) for any beta>0 obtained.",
+      "status": "proof-sketch",
+      "evidence": "outputs/ptc_phase7_report.json#known.table_floors_ratios,integration.conditional_small_beta; README sections2-3/5"
+    },
+    {
+      "text": "Audit phase-7 w1/w2/w4 claims: w2 linear subgroups/nonlinear sampling find no ratio below .09341109; w1 deform grid s=u1-.65 all boundary KKT+strict SOSC min ratio .093411 at u1 and .116944948 at .6; w1 hyperplane_exact_3over5 matches our m179/6125,E162/179,slack13/6125; w1 integration N64 gives stronger I_lower than ours and consistent conditional Theta; w4 integration log hit assertion 'G(1) endpoint check failed' with no JSON result (our integration verifies endpoint and succeeds). No claimed weak-TRMI proof or new exact counterexample beyond phase-6.",
+      "status": "numeric",
+      "evidence": "outputs/ptc_phase7_report.json#audit.phase7_member_claims,audit.phase7_inventory"
+    },
+    {
+      "text": "Late phase7 audit: w3 n=4 exhaustive 400 lines/128 allowed/2850 2D subspaces/0 allowed (maxdim1=floor4/3), consistent with polynomial lemma; w3 entropy checks all window rows pass H floor/Delta/qx, hyperplane equality, n6 direct sum equality, outside crystal fails; w4 candidate_table 34 rows window pass/outside fail, structured subgroups n3/n6 beta .093411, n4/n5 .278/.391, global_search log numeric p_H tie at s=.5552/.5560; w4 conditional integration script assertion failure no result. No weak-TRMI proof or new exact counterexample.",
+      "status": "numeric",
+      "evidence": "outputs/ptc_phase7_report.json#audit.phase7_member_claims"
+    },
+    {
+      "text": "Phase-6 refutations remain: TRMI(1/8) false at u1,n=3 certified-global hyperplane ratio .09341109; all-KKT/SOSC strengthening false at s=3/5 boundary KKT strict SOSC p_H ratio .116944948<1/8; surviving open target is global-minimizer TRMI(beta) for beta in (0,.093411] on strict (u1,3/5] plus u1 modified. Corridor unchanged; no finite-only Theta claim; EOH out of scope.",
+      "status": "refuted",
+      "evidence": "outputs/ptc_phase7_report.json#known.table_floors_ratios,audit.phase7_member_claims; phase6 report referenced"
+    }
+  ]
+}
