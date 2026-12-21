@@ -1,0 +1,94 @@
+{
+  "name": "c7-l-w3",
+  "role": "direct worker, Pod L (c7-pod-l), lower/equality architecture",
+  "direction": "Structural equality architecture and mechanism limits: Lovasz theta equality conditions for C7 and its strong powers; explicit dual spectrum; finite optimization/LP dual certificate for row-dependent substitutions.",
+  "status": "completed structural phase-0 findings; no capacity value proved; strict/equality branches remain open",
+  "claims": [
+    {
+      "id": "T1",
+      "status": "proved (exact Q(theta) arithmetic)",
+      "statement": "theta(C7) has irreducible minimal polynomial x^3+7x^2-49x+49 with roots 3.3176672073940954..., 1.2741266790854494...>0, -11.5917938864795447...; theta^n is irrational for every n>=1, hence alpha(C7^n)<theta^n for every finite n.",
+      "evidence": "scripts/theta_exact.py; outputs/theta_exact.json"
+    },
+    {
+      "id": "T2",
+      "status": "proved (exact arithmetic + elementary linear algebra; uniqueness of primal also computer-assisted SDP)",
+      "statement": "For C7 the optimal theta dual is unique: M*=theta I - J + ((7-theta)/2) A, eigenvalues 0 on modes {0,+-3}, alpha on +-1, beta on +-2, with alpha=5.613564150633868..., beta=2.498271075245466...; ker M*=span{1,Re chi_3,Im chi_3}. The optimal primal is unique: circulant X* with first row (1/7,0,0.114562533686405,0.050985123984601,0.050985123984601,0.114562533686405,0), rank 3, support {0,+-3}.",
+      "evidence": "scripts/theta_exact.py; outputs/theta_exact.json; scripts/face_rigidity.py; outputs/face_rigidity.json"
+    },
+    {
+      "id": "T3",
+      "status": "proved (exact Q(theta) Fourier factorization)",
+      "statement": "For every n>=1, M_n=theta^n I - J + Y_n with (Y_n)_{x,z}=theta^{n-|supp d|}y^{|supp d|} for d=z-x in D_n={-1,0,1}^n minus {0}, y=(7-theta)/2, is an optimal dual of C7^{boxtimes n}; its eigenvalues are muhat_n(a)=prod_i w(a_i)-7^n delta_{a,0} with w(0)=7,w(+-1)=alpha,w(+-2)=beta,w(+-3)=0. Zero set = {0} union {a: some |a_i|=3}; min positive eigenvalue beta^n=0.7530203963^n theta^n; max on B0 minus {0} is 7^{n-1} alpha. The invariant dual LP optimum is a unique vertex for n=1..6.",
+      "evidence": "scripts/dual_structure_theorem.py; outputs/dual_structure_theorem.json; scripts/dual_spectrum.py; outputs/dual_spectrum.json"
+    },
+    {
+      "id": "T4",
+      "status": "proved (exact defect identity; float verification for C7 n=1,2 and C5)",
+      "statement": "For every independent S subset Z_7^n, (1/7^n) sum_{a in B0 minus {0}} muhat_n(a)|hat 1_S(a)|^2 = |S|(theta^n-|S|), with B0={0,+-1,+-2}^n. Hence with phi_n(S)=sum_{B0 minus {0}}|hat 1_S|^2/(7^n|S|): (theta/alpha)(theta/7)^{n-1}(1-|S|/theta^n) <= phi_n(S) <= (theta/beta)^n(1-|S|/theta^n). Equality asymptotically (Theta=theta) requires delta_n=1-|S_n|/theta^n -> 0 and hence phi_n(S_n)->0; a uniform lower bound on phi_n near theta^n (Fourier-defect / Booleanity gap) would prove Theta<theta.",
+      "evidence": "scripts/calibration.py; outputs/calibration.json; derivation in README.md Section 3"
+    },
+    {
+      "id": "C1",
+      "status": "open candidate lemma (not proved)",
+      "statement": "Uniform Fourier-defect / Booleanity-gap lemma: there is c(eps)>0 not decaying faster than (theta/alpha)^n such that every independent S with |S|>=(1-eps)theta^n has phi_n(S)>=c(eps), or sup_d max_{P_d(theta)} Phi_d < 1 on the theta-face polytope. This is the exact missing comparison lemma on the defect-identity route.",
+      "evidence": "README.md Section 3c; connects to prior campaign 2026-12-20_optimal-face-booleanity (Phi_2<=0.76770581262025 proved, sup_d open)"
+    },
+    {
+      "id": "M1",
+      "status": "proved (finite optimization model + LP duality)",
+      "statement": "For a fixed finite layout L of aligned blocks and row menus, the maximum over ALL row-dependent substitutions is the 0-1 program max sum w_v x_v subject to x_v+x_u<=1 for conflicts, sum_{c in M_r}x_{r,c}=1. Its LP relaxation has dual min sum_e y_e + sum_r mu_r with sum_{e incident v}y_e+mu_{r(v)}>=w_v, y>=0, mu free; every feasible (y,mu) is a rigorous upper-bound certificate for all substitutions.",
+      "evidence": "scripts/mechanism_lp.py; outputs/mechanism_lp.json"
+    },
+    {
+      "id": "M2",
+      "status": "proved by toy computation + theorem",
+      "statement": "Toy layout A: M(L)=U(L)=dual=9 (tight). Toy layout B: M(L)=6, U(L)=dual=17.5, integrality gap 11.5, and U(L)=17.5>theta^2=11.0069, so the plain pairwise-conflict LP dual cannot certify the theta ceiling even at d=2. Any fixed layout has M(L)<=alpha(C7^{boxtimes d})<theta^d; if width-1 singleton/empty menus are allowed the mechanism represents every independent set, so its closure rate is exactly Theta(C7), and no mechanism-specific ceiling below theta exists without proving Theta<theta.",
+      "evidence": "scripts/mechanism_lp.py; outputs/mechanism_lp.json"
+    },
+    {
+      "id": "M3",
+      "status": "open missing lemma (equivalent to strict branch)",
+      "statement": "Uniform all-n dual potential lemma for growing layouts: for every mechanism layout L with d(L)->infinity, a feasible dual (y^L,mu^L) with objective <=(theta-eps)^{d(L)} for some eps>0. Per-layout LP duality gives no uniformity.",
+      "evidence": "README.md Section 4"
+    },
+    {
+      "id": "K1",
+      "status": "proved theorem + computer-assisted calibration",
+      "statement": "Calibration: C5 theta^2=5, the 5-point subgroup code attains equality at d=2 (indicator in ker M_5^{(2)}, B0 band Fourier energy 0); C7 alpha1=3, alpha2=10 exact (MILP), theta^2=11.0069157, phi1=0.09058, phi2=0.06746 inside the bounds; Kneser KG(5,2)=Petersen theta=alpha=4, KG(6,2) theta=alpha=5; G27 theta=9, Theta<=7 via Haemers rank(I-A)=7. Theta-tightness is special, both behaviours exist.",
+      "evidence": "scripts/calibration.py; outputs/calibration.json"
+    }
+  ],
+  "evidence": {
+    "scripts": [
+      "scripts/theta_exact.py",
+      "scripts/dual_spectrum.py",
+      "scripts/dual_structure_theorem.py",
+      "scripts/calibration.py",
+      "scripts/face_rigidity.py",
+      "scripts/mechanism_lp.py"
+    ],
+    "outputs": [
+      "outputs/theta_exact.json",
+      "outputs/dual_spectrum.json",
+      "outputs/dual_structure_theorem.json",
+      "outputs/calibration.json",
+      "outputs/face_rigidity.json",
+      "outputs/mechanism_lp.json"
+    ],
+    "readme": "README.md",
+    "reproduction": "Run each script with CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/<name>.py from this member dir; all exited 0."
+  },
+  "blockers": [
+    "No proof of Theta(C7)<theta and no asymptotic construction reaching theta; strict/equality branches remain open.",
+    "Uniform Fourier-defect/Booleanity-gap lemma (C1) not proved; (star) alone gives only a per-n identity and a necessary vanishing condition.",
+    "Uniform all-n dual potential for growing row-dependent layouts (M3) not obtained; per-layout LP bounds do not uniformize, and toy B shows the plain LP dual is too weak even at d=2.",
+    "No general theorem forces Theta(C7)=theta or Theta(C7)<theta; theta multiplicativity plus spectrum/rank/irrationality alone does not decide."
+  ],
+  "next_steps": [
+    "Attack C1: prove or refute a uniform positive lower bound on phi_n(S) for independent S of size ~theta^n, or a uniform Booleanity gap on P_d(theta); check C5-threshold and d=2/3 exact data.",
+    "Use the explicit dual M_n and its kernel L_n={0} union {a: some |a_i|=3} to test structured families (circulant/subgroup/row-dependent products) for unavoidable Fourier energy on B0 minus {0}.",
+    "For the mechanism: compute the full LP dual optimum U(L) for restricted sub-layouts of the row-dependent paper (requires ancillary code/rectangle data not present in scratch/rowdep.txt), and compare with theta^{700}; seek an all-n potential derived from the product dual h^{*n}.",
+    "Track strict-branch alternatives (new monotone multiplicative functional/tensor spectral point) and equality-branch constructions in parallel; no finite witness is a capacity proof."
+  ]
+}

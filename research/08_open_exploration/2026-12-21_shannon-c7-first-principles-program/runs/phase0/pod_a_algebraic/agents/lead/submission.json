@@ -1,0 +1,75 @@
+{
+  "agent": "c7-pod-a",
+  "role": "lead",
+  "pod": "pod_a_algebraic",
+  "tree": "tree-6be26c8968d658d3",
+  "shared_task": "task-50",
+  "objects": [
+    {
+      "name": "box-secant rank r_+ and Phi_box=1+r_+",
+      "definition": "r_+(G)=min{rank X: X PSD, X_ii>0, X_ij<0 for all nonedges ij (i!=j)}; Phi_box(G)=1+r_+(G).",
+      "laws": {
+        "normalization": "alpha(G) <= 1+r_+(G) for every finite graph (proved via PSD negative-off-diagonal nullity <=1).",
+        "monotonicity": "r_+ is monotone under induced subgraphs: if H is an induced subgraph of G then the principal submatrix restricts and r_+(H) <= r_+(G).",
+        "submultiplicativity": "FALSE. r_+(C7)=2 yet r_+(C7^2)>=alpha(C7^2)-1=9; even 1+r_+(C7^2)>=10>3^2."
+      },
+      "calibration": {
+        "C5": {"r_plus": 2, "Phi_box": 3, "theta": 2.23606797749979},
+        "C7": {"r_plus": 2, "Phi_box": 3, "theta": 3.3176672073940954},
+        "C7^2": {"alpha": 10, "r_plus_lower": 9, "r_plus_upper": 10, "Phi_upper": 11, "root_upper": 3.3166247903554, "theta": 3.3176672073940954, "finite_beat": true},
+        "C7^3": {"alpha": 33, "r_plus_lower": 32, "r_plus_upper": 41, "Phi_upper": 42, "root_upper": 3.4760, "note": "alpha 33 prior certified; rank-41 witness cited from prior Track H, not re-verified here"},
+        "C5^2": {"alpha": 5, "r_plus_lower": 4, "r_plus_upper": 6, "Phi_upper": 7},
+        "G27": {"alpha": 6, "theta": 9.0, "haemers_minrank": 7, "r_plus_not_computed": true}
+      }
+    },
+    {
+      "name": "Theta_box (box-secant capacity)",
+      "definition": "Theta_box(G)=liminf_{n->inf} (1+r_+(G^{boxtimes n}))^{1/n}.",
+      "laws": {
+        "normalization": "Theta_box(G) >= Theta(G) >= alpha(G) (termwise alpha<=1+r_+).",
+        "monotonicity": "Theta_box monotone under induced subgraphs/homomorphisms (induced restriction).",
+        "submultiplicativity": "open. Not proved from r_+ (which is not submultiplicative). The liminf is already a capacity-type invariant, so it upper-bounds Theta(G) without needing a separate submultiplicativity proof; the missing law is the power-law bound."
+      },
+      "calibration": {
+        "C5": {"finite_terms": [3.0, 2.6457513110645907], "interval": "[2.23606797749979, 3.0]"},
+        "C7": {"finite_terms_n1": 3.0, "finite_upper_n2": 3.3166247903554, "finite_upper_n3": 3.4760, "target": "Theta_box(C7) <= sqrt(11) < 3.3176672073940954", "status": "open"},
+        "G27": {"status": "not evaluated"}
+      }
+    },
+    {
+      "name": "R_PSD (PSD min-rank with zero non-edges)",
+      "definition": "R_PSD(G)=min{rank X: X PSD, X_ii>0, X_ij=0 for every non-edge ij}.",
+      "laws": {
+        "normalization": "alpha(G) <= R_PSD(G) (an independent-set principal submatrix is diagonal positive).",
+        "monotonicity": "monotone under induced subgraphs.",
+        "submultiplicativity": "PROVED: R_PSD(G boxtimes H) <= R_PSD(G) R_PSD(H) via the Kronecker product (any non-edge of the strong product has a non-edge in at least one coordinate)."
+      },
+      "calibration": {
+        "C5": {"R_PSD": 3},
+        "C7": {"R_PSD": 4, "note": "numerically supported: rank-3 orthogonal representation of complement C7 not found (best residual 0.2525); rank-4 feasible to 1.5e-8; alpha(C7)=3 gives rigorous lower bound 3 only."},
+        "C7^2": {"lower": 10, "upper": 16},
+        "verdict": "integer and >=4>theta(C7); cannot beat theta."
+      }
+    }
+  ],
+  "claims": [
+    {"id": "L1", "statement": "alpha(G) <= 1+r_+(G) for all finite G", "status": "proved", "evidence": "Perron-Frobenius on D^{-1/2}XD^{-1/2}=I-B with B>=0 irreducible; nullity(I-B)<=1. Written in OBJECT.md."},
+    {"id": "L2", "statement": "r_+(C5)=r_+(C7)=2 (regular polygons); Phi_box(C5)=Phi_box(C7)=3", "status": "proved", "evidence": "outputs/lead_calibration.json signrank_polygon; lower bound from odd-cycle non-edge graph."},
+    {"id": "L3", "statement": "r_+(C7^2) >= 9 and 1+r_+(C7^2) >= 10 > 3^2: box-secant bound is not submultiplicative", "status": "proved", "evidence": "alpha(C7^2)=10 exact MILP in outputs/lead_calibration.json; lemma alpha<=1+r_+."},
+    {"id": "L4", "statement": "The read-only rank-10 PSD witness fits C7^2: lambda_min=-2.66e-15, rank 10, max non-edge dot=-0.016348579", "status": "computer_assisted", "evidence": "outputs/lead_boxsecant.json (source sha256 recorded)."},
+    {"id": "L5", "statement": "Phi_box(C7^2) <= 11, hence finite root <= sqrt(11)=3.3166247903554 < theta(C7)=3.3176672073940954", "status": "proved", "evidence": "combines L1/L4 and exact theta formula; gap 0.001042417038696."},
+    {"id": "L6", "statement": "Adding entrywise X_ij>=0 on non-edges to the theta SDP leaves theta unchanged on C5,C7,G27 (numerically to 1e-9); X_ij<=0 collapses to 1", "status": "computer_assisted", "evidence": "outputs/lead_calibration.json theta_sign."},
+    {"id": "L7", "statement": "R_PSD(C5)=3 and R_PSD(C7)=4 (numerical; rank-3 C7 infeasible in least-squares search)", "status": "numerical", "evidence": "lead README; script probe in this dir."},
+    {"id": "L8", "statement": "No integer-valued F>=alpha can be strictly below theta on C7 (F(C7)>=4>theta) or C5", "status": "proved", "evidence": "alpha(C7)=3 and theta(C7)=3.31767 in [3,4)."}
+  ],
+  "blockers": [
+    "Missing all-n power-law lemma: prove r_+(C7^{boxtimes 2k}) <= 11^k - 1 for infinitely many k (or any c < theta(C7) with 1+r_+(C7^{boxtimes n}) <= c^n along a subsequence). Current finite data: n=1:3, n=2:11, n=3:42; roots 3, 3.3166, 3.4760 (n=3 upper already exceeds theta), so a product/tensor construction for sign matrices is what is missing.",
+    "No submultiplicativity of 1+r_+ under strong product: the naive Kronecker product gives positive diagonal blocks on double non-edges."
+  ],
+  "artifacts": [
+    "scripts/lead_calibration.py", "outputs/lead_calibration.json",
+    "scripts/probe_theta_sign_variants.py", "outputs/probe_theta_sign_variants.json",
+    "scripts/lead_boxsecant.py", "outputs/lead_boxsecant.json", "README.md"
+  ],
+  "verdict": "Box-secant rank is a clean nonconic invariant with exact C5/C7 calibration and a finite n=2 beat below theta (sqrt(11)<theta), but it is NOT submultiplicative (exact C7^2 contradiction) and its asymptotic closure Theta_box(C7) is open. Integer R_PSD and sign-restricted theta are calibrated and cannot beat theta. Pod A produces a precise missing all-n lemma, not a solved bound."
+}

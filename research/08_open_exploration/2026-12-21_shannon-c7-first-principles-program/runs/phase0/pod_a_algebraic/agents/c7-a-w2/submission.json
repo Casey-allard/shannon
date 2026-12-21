@@ -1,0 +1,225 @@
+{
+  "agent": "c7-a-w2",
+  "role": "direct worker, Pod A (algebraic invariants), lead c7-pod-a; tree tree-6be26c8968d658d3, shared task task-50",
+  "objects": [
+    {
+      "name": "LP_disc / LP_wreath / association-scheme Delsarte envelope (Object A)",
+      "definition": "For G_n=C7^{boxtimes n}=Cay(Z7^n, D_n\\{0}), D_n={0,+-1}^n: LP_disc(n)=max sum_g a_g over real symmetric a with a_0=1, a>=0, a_g=0 on D_n\\{0}, Fourier transform a_hat(y)>=0 for all y in Z7^n. This equals the translation-averaged Schrijver SDP theta'(C7^n). LP_wreath(n) is the theta' SDP averaged over Aut(C7^n)=D7 wr S_n (type variables t=(t0,t1,t2,t3)). For any symmetric association scheme/coherent configuration on Z7^n refining adjacency, LP_C(n) is the Delsarte LP.",
+      "laws": {
+        "normalization": "alpha(C7^n) <= LP_C(n) for every compatible scheme C; LP_disc(n)=theta'(C7^n) >= theta(C7)^n.",
+        "monotonicity": "Refinement monotonicity (proved): C coarser than the discrete scheme => LP_C(n) >= LP_disc(n). All association schemes on Z7^n are coarser than the discrete coherent configuration, so none beats LP_disc.",
+        "submultiplicativity": "theta'(G box H) <= theta'(G) theta'(H) via tensor product of entrywise-nonnegative PSD fitting matrices; numerically LP_disc(n)=LP_wreath(n)=theta(C7)^n for n=1..8 (relative error <=1.7e-14)."
+      },
+      "calibration": {
+        "LP_full_discrete_n1": 3.3176672073940954,
+        "LP_full_discrete_n2": 11.00691569901813,
+        "LP_wreath_n1_to_n8": [
+          3.3176672073940954,
+          11.006915699018132,
+          36.51728326918374,
+          121.15219320529188,
+          401.94265850107087,
+          1333.5119773618076,
+          4424.148957960494,
+          14677.853918452634
+        ],
+        "theta_C7_powers_n1_to_n8": [
+          3.317667207394096,
+          11.006915699018139,
+          36.51728326918374,
+          121.152193205292,
+          401.942658501071,
+          1333.511977361807,
+          4424.148957960524,
+          14677.85391845239
+        ],
+        "max_abs_diff": 2.4374458007514477e-10,
+        "theta_C7": 3.3176672073940954,
+        "theta_C5": 2.23606797749979
+      }
+    },
+    {
+      "name": "Algebraic inner-rank invariant H_A (noncommutative Haemers / module-rank, Object B)",
+      "definition": "For a finite-dimensional semisimple unital C-algebra A and graph G=(V,E), H_A(G)=inf{rk_A(M): M in M_|V|(A), M_xx a unit for all x, M_xy=0 for all distinct non-adjacent x,y}, where rk_A is the inner rank min{k: M=PQ, P in M_{n x k}(A), Q in M_{k x n}(A)}.",
+      "laws": {
+        "normalization": "alpha(G) <= H_A(G) for all finite-dimensional semisimple A (proved: independent-set principal submatrix is diag(units), inner rank |I|; inner rank monotone under submatrices). H_A(K_m)=m.",
+        "monotonicity": "H_A(G) <= H_A(G[U]) for induced subgraphs (principal submatrix). General graph-homomorphism monotonicity is not a law (not needed for the capacity bound).",
+        "submultiplicativity": "H_{A selftensor B}(G box H) <= H_A(G) H_B(H) (proved via Kronecker product of fitting matrices and factoring). Universal H=inf_A H_A is submultiplicative with Theta(G)<=H(G). Exact collapse (proved): for A ~= (+)_i M_{d_i}(C), H_A(G)=max_i h_{d_i}(G), h_d=normalized block-minrank; hence H_A(G)>=H_f^C(G) for all semisimple A, and for group algebras C[H] (trivial irrep present) H_{C[H]}(G)>=minrank_C(G)."
+      },
+      "calibration": {
+        "minrank_F2_C5": 3,
+        "minrank_F2_C7": 4,
+        "minrank_Q_lift_C5": 3,
+        "minrank_Q_lift_C7": 4,
+        "block_d2_witness_rank_C5": 5,
+        "block_d2_witness_rank_C7": 7,
+        "block_d2_ratio_C5": 2.5,
+        "block_d2_ratio_C7": 3.5,
+        "H_f_C5_all_fields_prior_exact": 2.5,
+        "H_f_C7_all_fields_prior_exact": 3.5,
+        "G27_rankQ_I_minus_A": 7,
+        "G27_Theta_upper_from_Haemers": 7,
+        "G27_vartheta_clarabel": 9.00000000092362,
+        "C5_theta": 2.23606797749979,
+        "C7_theta": 3.3176672073940954,
+        "note": "H_A(C7) >= 7/2 = 3.5 > theta(C7); no semisimple-algebra module-rank invariant can beat theta."
+      }
+    },
+    {
+      "name": "Cyclotomic totally-positive algebraic-integer Fourier profile relaxation K_n (Object C)",
+      "definition": "K=Q(theta), theta=2cos(2pi/7), O_K=Z[theta], theta^3+theta^2-2theta-1=0, sigma(theta)=theta^2-2. A size-M profile at level n is a Galois-covariant assignment lambda_y=alpha_j in O_K (totally nonnegative, j over projective classes of nonzero characters, lambda_{-y}=lambda_y, lambda_{a y}=sigma_a(lambda_y)) such that with S(d)=sum_{y!=0} lambda_y zeta^{-<y,d>}: S(0)=7^n M-M^2, S(d)=-M^2 for d in D_n\\{0}, S(d)>=-M^2 for all d. K_n = max feasible M.",
+      "laws": {
+        "normalization": "Every independent set of size M yields a profile (Fourier inversion identity S(d)=7^n c_d-M^2), so alpha(C7^n) <= K_n; forgetting arithmetic gives the Delsarte LP so K_n <= theta(C7)^n. K_1=3=alpha(C7); K_2=10=alpha(C7^2).",
+        "monotonicity": "Not applicable as a graph-homomorphism functional (finite-level sequence relaxation); it is monotone in the trivial sense that actual codes are feasible profiles.",
+        "submultiplicativity": "Not claimed; K_n is not known to be multiplicative and no all-n rate theorem is proved. Finite-level object only."
+      },
+      "calibration": {
+        "K_1": 3,
+        "K_2_MILP": 10,
+        "M11_infeasible_status": 2,
+        "M12_infeasible_status": 2,
+        "M10_feasible_status": 0,
+        "alpha_C7": 3,
+        "alpha_C7_sq": 10,
+        "theta_C7": 3.3176672073940954,
+        "theta_C7_sq": 11.00691569901814,
+        "M11_maxmin_margin": -0.11827698049609126,
+        "trace_bound_T_M11": 209.0,
+        "actual_size10_code_min_conjugate": 0.018786359046605527,
+        "actual_size10_code_identity_error": 0.0
+      }
+    },
+    {
+      "name": "Fourier-full-support integer refinement Lambda_n and full-support lemma (Object D)",
+      "definition": "Lemma: for independent I subset Z7^n and nontrivial character y, hat 1_I(y)=0 => 7 | |I| (because sum_j n_j zeta^j=0 forces n_0=...=n_6 by minimal polynomial Phi_7). Hence 7 not dividing |I| => a_hat(y)>0 for all y!=0. Lambda_n = max integer M <= floor(theta^n) such that either 7|M or there is a Delsarte type-polytope point with sum a=M and a_hat(f)>0 for all nonzero frequency types f.",
+      "laws": {
+        "normalization": "alpha(C7^n) <= Lambda_n <= floor(theta(C7)^n) (proved soundness).",
+        "monotonicity": "Not applicable; Lambda_n is a finite-level relaxation.",
+        "submultiplicativity": "Not claimed."
+      },
+      "calibration": {
+        "Lambda_n_n1_to_n6": [
+          3,
+          11,
+          36,
+          121,
+          401,
+          1333
+        ],
+        "floor_theta_pow_n1_to_n6": [
+          3,
+          11,
+          36,
+          121,
+          401,
+          1333
+        ],
+        "full_support_margin_at_floor_n1_to_n6": [
+          0.13706333954272465,
+          0.0006910919634120678,
+          0.014564269042294254,
+          0.0012666702224287413,
+          0.002351105530213628,
+          0.0003842197071241843
+        ],
+        "known_alpha_n1_to_n5": [
+          3,
+          10,
+          33,
+          108,
+          367
+        ],
+        "lemma_checks_n1": {
+          "independent_sets": 29,
+          "violations": 0,
+          "zero_modes_seen": 6
+        },
+        "lemma_checks_n2": {
+          "independent_order7_subgroups": 4,
+          "support": 7,
+          "zero_modes": 42,
+          "product_9_code_support": 49
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "A1",
+      "statement": "Every symmetric association scheme/coherent configuration on Z7^n compatible with C7^n has Delsarte LP value >= LP_disc(n)=theta'(C7^n) >= theta(C7)^n; hence no association-scheme Delsarte relaxation beats theta.",
+      "status": "proved",
+      "evidence": "Written proof README section 2.1: translation averaging LP_disc=theta', refinement monotonicity; computational verification LP_full n=1,2 and LP_wreath=theta^n n=1..8 in outputs/delsarte_collapse.json (scripts/delsarte_collapse.py)."
+    },
+    {
+      "id": "A2",
+      "statement": "LP_full_discrete(n)=LP_wreath(n)=theta(C7)^n numerically for n=1..8 (max relative deviation 1.7e-14).",
+      "status": "computer-assisted",
+      "evidence": "outputs/delsarte_collapse.json; HiGHS LPs; full discrete n=1 (2 vars) and n=2 (20 vars) agree with type-reduced LP."
+    },
+    {
+      "id": "B1",
+      "statement": "For every finite-dimensional semisimple algebra A, alpha(G)<=H_A(G), H_{A selftensor B}(G box H)<=H_A(G)H_B(H), and H_A(G)=max_i h_{d_i}(G) with h_d the normalized block-minrank; consequently H_A(G)>=H_f^C(G) for all semisimple A and H_{C[H]}(G)>=minrank_C(G) for every finite group H.",
+      "status": "proved",
+      "evidence": "Written proof README section 2.2 (Fourier decomposition, block Gaussian elimination, submatrix inner-rank monotonicity, trivial-irrep obstruction)."
+    },
+    {
+      "id": "B2",
+      "statement": "H_f^C(C7)=7/2 (matching explicit 2x2-block witness rank 7 at q=7 and prior all-field lower bound), minrank_F2(C5)=3, minrank_F2(C7)=4 exhaustively, rank_Q(I-A(G27))=7, vartheta(G27)=9.",
+      "status": "computer-assisted",
+      "evidence": "scripts/calibration_anchors.py, scripts/module_rank_collapse.py; outputs/calibration_anchors.json, outputs/module_rank_collapse.json; lower bound H_f(C_{2m+1})=(2m+1)/2 quoted from prior cycle21 A21.1/Bucket 16."
+    },
+    {
+      "id": "C1",
+      "statement": "For independent I subset Z7^n and any nontrivial character y: hat 1_I(y)=0 implies 7 divides |I|; equivalently 7 not dividing |I| implies the Fourier transform of 1_I is nowhere zero on nontrivial characters (and a_hat(y)>0 for all y!=0).",
+      "status": "proved",
+      "evidence": "Minimal polynomial Phi_7 proof in README section 2.3; exhaustive n=1 verification (29 independent sets, 0 violations) and structured n=2 checks in outputs/arithmetic_fourier_refinement.json."
+    },
+    {
+      "id": "C2",
+      "statement": "The totally-positive algebraic-integer cyclotomic Fourier profile relaxation has K_2=10: no profile of size 11 (or 12) exists at n=2, while size 10 is feasible. Hence alpha(C7^2)<=10 by this relaxation.",
+      "status": "computer-assisted",
+      "evidence": "scripts/cyclotomic_integrality_probe.py, outputs/cyclotomic_integrality_probe.json: HiGHS MILP over 24 integer coordinates with tight trace-cone bounds |x|<=T+1, |y|,|z|<=T/2+1 (T=209 at M=11); M=10 status 0 feasible, M=11,12 status 2 infeasible (with and without divisibility S(d)+M^2=49 u_d). Max-min margin MILP at M=11: t_max=-0.11827698<0 optimal (every integer solution of the equations has a conjugate <= -0.1183). Continuous LP relaxation feasible; Delsarte equalities alone feasible; divisibility-only feasible -> integrality AND total nonnegativity jointly needed. Sanity: explicit independent 10-code in Z7^2 recovers integer O_K profile with max identity error 0 and min conjugate 0.01879. Caveat: floating-point MILP (theta embeddings as float); exact rational certificate not yet extracted. Finite-level only."
+    },
+    {
+      "id": "D1",
+      "statement": "Adding the full-support constraint a_hat(f)>0 for every nonzero frequency type does not reduce the integer Delsarte bound at n<=6: Lambda_n=floor(theta(C7)^n) = 3,11,36,121,401,1333.",
+      "status": "numerical",
+      "evidence": "scripts/arithmetic_fourier_refinement.py, outputs/arithmetic_fourier_refinement.json; positive full-support margins at M=floor(theta^n); soundness alpha<=Lambda passes for n=1..5."
+    },
+    {
+      "id": "V1",
+      "statement": "No all-n strictly sub-theta invariant was produced in this topic; the claimed all-n statements are collapse/no-go theorems (A,B) and the arithmetic lemma C1.",
+      "status": "proved",
+      "evidence": "This README; all finite-level values are labelled finite-level only."
+    }
+  ],
+  "blockers": [
+    "Exact rational/integer certificate for the M=11 infeasibility of the cyclotomic profile relaxation (currently HiGHS floating-point MILP, status 2; coefficients of total-nonnegativity constraints involve the three real embeddings of theta). Need exact-rational interval/branch certificate to promote C2 from computer-assisted floating-point to exact.",
+    "No all-n multiplicative (or rate-decreasing) version of the cyclotomic Fourier profile relaxation K_n: K_n is only finite-level and K_2=10 says nothing about lim_n K_n^{1/n} < theta(C7).",
+    "Sharp missing lemma (Fourier/uncertainty): an independence-specific lower bound |supp hat 1_I| >= c^n with c > 7/theta(C7)=2.1099... (or an equivalent non-convex phase/arithmetic constraint beyond Delsarte). Trivial uncertainty |I||supp|>=7^n is tight for subgroups and gives no rate; subgroup frontier exponents are 7, 2.646 (n=2), 2.646 (n=4), 2.178 (n=5).",
+    "Alternative sharp missing lemma: a non-semisimple/derived/non-conic rank notion whose normalized inner rank on C7 is < 7/2; every semisimple-algebra inner rank is >=7/2 by Theorem B.",
+    "The n=3 extension of the cyclotomic profile MILP (57 projective classes, 171 integer variables) times out in HiGHS (M=35,36, and even the M=30 sanity case at 30 s); K_3 is unresolved. Only K_2=10 is resolved."
+  ],
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/calibration_anchors.py",
+    "scripts/delsarte_collapse.py",
+    "scripts/arithmetic_fourier_refinement.py",
+    "scripts/module_rank_collapse.py",
+    "scripts/cyclotomic_integrality_probe.py",
+    "outputs/calibration_anchors.json",
+    "outputs/delsarte_collapse.json",
+    "outputs/delsarte_collapse.log",
+    "outputs/arithmetic_fourier_refinement.json",
+    "outputs/arithmetic_fourier_refinement.log",
+    "outputs/module_rank_collapse.json",
+    "outputs/module_rank_collapse.log",
+    "outputs/cyclotomic_integrality_probe.json",
+    "outputs/cyclotomic_integrality_probe.log",
+    "scripts/cyclotomic_integrality_n3.py",
+    "outputs/cyclotomic_integrality_n3.json",
+    "outputs/cyclotomic_integrality_n3.log"
+  ],
+  "verdict": "No sub-theta all-n invariant in the association-scheme / representation / group-algebra topic. Proved exact collapses: (A) every association-scheme/coherent-configuration Delsarte LP on Z7^n is >= theta'(C7^n)=theta(C7)^n (verified n=1..8); (B) every finite-dimensional semisimple-algebra inner-rank (noncommutative Haemers/module-rank) bound is >= H_f^C(C7)=7/2>theta, and group algebras give >=minrank_C(C7)=4. Arithmetic Fourier direction: proved full-support lemma (7 not dividing |I| => Fourier transform nowhere zero), showed its integer refinement does not improve floors n<=6, and built a totally-positive algebraic-integer cyclotomic profile relaxation with K_2=10 (M=11 infeasible by MILP; finite-level only, float certificate pending exactification). Missing all-n lemma: independence-specific Fourier-support lower bound, or a rate-decreasing all-n arithmetic profile relaxation. n=3 extension is inconclusive (MILP timeouts)."
+}

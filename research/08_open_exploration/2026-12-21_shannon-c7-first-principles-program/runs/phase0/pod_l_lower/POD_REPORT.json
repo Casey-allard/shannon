@@ -1,0 +1,86 @@
+{
+  "pod": "c7-pod-l",
+  "title": "Pod L — all-n lower-bound / equality architecture",
+  "phase": "phase0",
+  "tree": "tree-6be26c8968d658d3",
+  "task": "task-48",
+  "date": "2026-12-21",
+  "headcount": 6,
+  "corridor": {
+    "lower_certified": "3.2588407547461085",
+    "lower_external_reported": "3.258840854198368",
+    "upper_theta": "3.317667207394095392733208298072381371461931021996677379180551...",
+    "theta_polynomial": "x^3+7x^2-49x+49",
+    "corridor_moved": false
+  },
+  "executive_verdict": "No new all-n construction, no equality proof, no strict upper bound; corridor unchanged. Delivered definition-first VBP architecture, exact rate functional and renormalization, row-budget ceiling, Perron obstruction, local and analytic obstructions, exact calibration, and a single missing lemma L* (theta-tight block system).",
+  "single_missing_lemma": {
+    "id": "L*",
+    "statement": "There exists m>=1 and a width-m block system A=(A_1,...,A_s) of pairwise disjoint independent sets in C7^m such that R_m(A)=theta(C7), where R_m(A)=sup_{N>=1}(max_{W indep. in H_A^{box N}} sum_{w in W} prod_j |A_{w_j}|)^{1/(mN)}.",
+    "equivalents": [
+      "Uniform Fourier-defect / Booleanity gap on near-extremal independent sets (w3)",
+      "Uniform all-n LP dual potential <=(theta-eps)^d for growing row-dependent layouts (w3)",
+      "Dissociated-set density D_7(m)/m -> 1/(1-log_7 theta)=2.606193906... (w2)"
+    ],
+    "status": "open"
+  },
+  "proved_contributions": [
+    {"id": "L-01", "claim": "Versioned block-product family: R_m(A)<=theta(C7); sup_{m,A}R_m(A)=Theta(C7); block separation and weight formula (Lemma 1.3).", "evidence": ["OBJECT.md"]},
+    {"id": "L-02", "claim": "Renormalization monotonicity: block system B built from row codes of A at width mN satisfies R_{mN}(B)<=R_m(A); iterating row-dependent substitution/re-encoding cannot increase the rate beyond the base block system (Lemma 2.1).", "evidence": ["OBJECT.md"]},
+    {"id": "L-03", "claim": "Row-multiplicity ceiling: with version sizes <=rho^m, rate <=rho*|W|^{1/(mN)}; reaching theta needs |W|>=(theta/rho)^{mN} rows (Lemma 2.2). Paper layout L=700,N=22001 has ceiling 3.305468<theta (rho_side=3.258588288) and needs N_min=289955 rows (13.18x actual); with R0=367^{1/5} needs N_min=338630; iterated k=140 needs N_min=309192.", "evidence": ["OBJECT.md", "members/c7-l-w1/outputs/rate_ceiling.txt", "members/c7-l-w4/outputs/break_even_rate.txt"]},
+    {"id": "L-04", "claim": "theta(C7) is not a Perron number: irreducible cubic x^3+7x^2-49x+49 has a real conjugate in (-12,-11) (~-11.591793886), modulus >theta. Hence theta cannot be the spectral radius of any nonnegative integer/rational matrix; no finite-state linear integer transfer tower can attain rate theta.", "evidence": ["OBJECT.md", "members/c7-l-w3/outputs/theta_exact.json"]},
+    {"id": "L-05", "claim": "theta^d irrational for every d>=1; alpha(C7^d)<theta^d strictly; exact floor(theta^d) for d<=10 = 3,11,36,121,401,1333,4424,14677,48696,161557.", "evidence": ["OBJECT.md", "CALIBRATION.md", "members/c7-l-w3/outputs/theta_exact.json", "members/c7-l-w4/outputs/theta_exact_brackets.json"]},
+    {"id": "L-06", "claim": "Explicit optimal theta dual M_n for all strong powers; exact defect identity (1/7^n) sum_{a in B0\\{0}} muhat_n(a)|hat 1_S(a)|^2 = |S|(theta^n-|S|); equality Theta=theta forces delta_n->0 and Fourier defect phi_n->0.", "evidence": ["members/c7-l-w3/README.md", "members/c7-l-w3/outputs/dual_structure_theorem.json"]},
+    {"id": "L-07", "claim": "Arithmetic/dissociated family: D_7(m) exact at m=1,2,3,4,6,8 (2,5,7,10,15,20); floor(5m/2)<=D_7(m)<=floor(2.606193906 m); 3.214095849=7^{3/5} <= 7^{R_lin} <= theta; explicit [5,3] linear code size 343; R_lin in [3/5, log_7 theta].", "evidence": ["members/c7-l-w2/README.md", "members/c7-l-w2/outputs/verification.json"]},
+    {"id": "L-08", "claim": "Homomorphism monotonicity G->H implies Theta(G)<=Theta(H) is false (C5->C3, K2->C5); valid laws: subgraph, surjective pullback, strong product; no free asymptotic transfer.", "evidence": ["members/c7-l-w5/README.md"]},
+    {"id": "L-09", "claim": "Exact price/min-cut algebra matches preprint switch prices 18.874601,15.878019,13.653242,11.988526 (k=3..6), placement price 15.575061; closure/min-cut equivalence 40/40; ordinary algebra bounds 3.261377 (k<=35) and 3.292350<theta.", "evidence": ["members/c7-l-w1/outputs/mincut_closure.txt", "members/c7-l-w1/outputs/ordinary_width_bound.txt", "members/c7-l-w4/outputs/break_even_rate.txt"]}
+  ],
+  "exact_computations": [
+    {"claim": "alpha(C7)=3 exact exhaustive; alpha(C7^2)=10 exact by two exhaustive bitset algorithms (BnB 1061 nodes; Bron-Kerbosch 83,181 maximal sets, 980 maximum 10-sets) + HiGHS MILP; witness verified (45 pairs, 0 conflicts).", "evidence": ["members/c7-l-w4/outputs/exact_small_powers.json", "members/c7-pod-l/outputs/lead_analysis.json"]},
+    {"claim": "alpha(C7^3)>=33 explicit 33-word witness verified (528 pairs, 0 conflicts); upper <=33 cited from read-only pure-kernel Lean ShannonC7/AlphaC7Cube.lean:5679 alpha_c7_pow3 (not recomputed).", "evidence": ["members/c7-l-w4/README.md"]},
+    {"claim": "C5 control exact: alpha(C5)=2, alpha(C5^2)=5, pentagon code; R_1(Z5)=sqrt(5)=theta(C5).", "evidence": ["members/c7-l-w4/outputs/exact_small_powers.json", "members/c7-pod-l/outputs/lead_analysis.json"]},
+    {"claim": "Weight rule (2)/Lemma 2.1 toy validation: 28 codes, 784 width-2 products, 306,936 row pairs, 0 mismatches; weight=popcount; mixed widths and parity histograms exact.", "evidence": ["members/c7-l-w4/outputs/weight_rule_toys.json"]},
+    {"claim": "Delsarte LP over signed-permutation orbits equals theta^n for n=1..5 (3.317667,11.006916,36.517283,121.152193,401.942659); C5 LP=5^{n/2}; strict LP>alpha; fractional complementary-slackness support.", "evidence": ["members/c7-l-w5/outputs/lp_delsarte.json", "members/c7-l-w5/outputs/delsarte_support.json"]},
+    {"claim": "Appendix-A circular rounding reproduced: 382 images, 31 conflict edges, HiGHS exact MIS 362, 362-word code verified independent, rate 3.248940.", "evidence": ["members/c7-l-w5/outputs/circular_rounding.json", "members/c7-l-w5/outputs/appendix_A_362_code.txt"]},
+    {"claim": "Phase-averaged rounding bound Theta>=(N-E)^{1/d}: max over scanned power-7 slopes d<=8 is 3.225373 at (d,N)=(5,382).", "evidence": ["members/c7-l-w5/outputs/averaging_scan.json"]},
+    {"claim": "Translation quotient/gauge codes: d=2 max 7, d=3 max 28, d=4 max translation-invariant 105 (verified witness), d=5 343 linear code; signed-permutation/sign-flip invariant optima 3^d.", "evidence": ["members/c7-l-w5/outputs/quotient_codes.json", "members/c7-l-w5/outputs/union_cosets_n4_105.json"]},
+    {"claim": "Cyclic/power arithmetic family exhaustively fails at (m,n)=(2,5),(4,10),(5,12),(5,13); one exists at (3,7).", "evidence": ["members/c7-l-w2/outputs/cyclic_m5_n12.json", "members/c7-l-w2/outputs/cyclic_m5_n13.json"]}
+  ],
+  "dead_routes": [
+    "iterating row-dependent substitution inside a fixed base (renormalization monotonicity)",
+    "pure products / one-shot / one-version towers",
+    "finite-state nonnegative integer/rational linear transfer towers (Perron obstruction)",
+    "homomorphism monotonicity transfer (refuted)",
+    "full signed-permutation/sign-flip invariant gauge codes (rate 3)",
+    "Delsarte LP as a new tighter bound (equals theta^n; fractional support)",
+    "Appendix-A circular-orbit rounding at d=5 (max 362; rate 3.24894)",
+    "cyclic/power linear codes in tested small cases",
+    "finite witnesses as capacity proofs (all M_d < floor(theta^d) < theta^d)"
+  ],
+  "calibration_quartet": {
+    "C5_control": "PASSED: alpha(C5)=2, alpha(C5^2)=5 exact; pentagon code verified; R_1(Z5)=sqrt(5)=theta(C5); Delsarte LP 5^{n/2} tight at n=2.",
+    "G27_positive_control": "recorded: theta(G27)=9, Theta(G27)<=7<9 (prior Haemers rank-7 certificate); contrast only.",
+    "W32_3_window": "not applicable to constructive lower-bound pod; no new multiplicative Phi claimed.",
+    "null_random_controls": "not applicable to exact constructive codes; all witnesses exact integer with 0 conflicts."
+  },
+  "blockers": [
+    "L* (theta-tight block system) open",
+    "uniform Fourier-defect / Booleanity gap unproved",
+    "no density-2.606193906 dissociated family; D_7(5) in {12,13} open; D_7(m)<=(5/2)m+O(1) unproved",
+    "no uniform all-n dual potential for growing layouts",
+    "preprint ancillary certificate bundle absent repo-wide: J_k,Q_k used as external data only; exact mixed-token DP not replayable",
+    "no general theorem forces Theta(C7)=theta or Theta(C7)<theta"
+  ],
+  "next_steps": [
+    "finite-screen small-width block systems m=2,3,4 via weighted theta SDP on realized conflict graphs",
+    "attack uniform Fourier-defect gap / theta-face Booleanity",
+    "decide D_7(5) in {12,13} and push dissociated-set density bounds",
+    "construct growing-state nonlinear towers (finite-state integer ones excluded)",
+    "if ancillary data available: run mixed-token block-rate DP against rho_theta=3.2706142977"
+  ],
+  "deliverables": [
+    "OBJECT.md", "CALIBRATION.md", "BLOCKER.md", "LEDGER.md", "ROSTER.json", "POD_REPORT.md", "POD_REPORT.json",
+    "members/c7-pod-l/", "members/c7-l-w1/", "members/c7-l-w2/", "members/c7-l-w3/", "members/c7-l-w4/", "members/c7-l-w5/"
+  ],
+  "environment": "CUDA_VISIBLE_DEVICES=\"\"; /opt/homebrew/opt/python@3.15/bin/python3 -B -W error; no installs/network/git/pycache/binaries; only runs/phase0/pod_l_lower touched"
+}

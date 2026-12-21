@@ -1,0 +1,598 @@
+{
+  "harness": "c7-e-w5 calibration_harness (Task A)",
+  "member": "c7-e-w5",
+  "status": "PASS",
+  "python": "3.15.0",
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "cvxpy": "1.9.4"
+  },
+  "ground_truth": {
+    "Theta_C7_corridor_quoted": [
+      3.2588407547461085,
+      3.3176672073940954
+    ],
+    "vartheta_C7_high_precision": "3.3176672073940953927332082980723813714619310219967",
+    "vartheta_C5": 2.23606797749979,
+    "W32_3_window": [
+      2.109916264174742,
+      2.23606797749979
+    ],
+    "note": "finite numerics are laboratory data only, never a Theta(C7) proof"
+  },
+  "checks": [
+    {
+      "id": "C5.theta_formula_exact",
+      "pass": true,
+      "detail": {
+        "cos(pi/5)": "(1+sqrt5)/4",
+        "5cos/(1+cos) in Q(sqrt5)": [
+          "0",
+          "1"
+        ],
+        "equals_sqrt5": true
+      }
+    },
+    {
+      "id": "C5.theta_numeric",
+      "pass": true,
+      "detail": {
+        "5cos/(1+cos)": 2.23606797749979,
+        "sqrt5": 2.23606797749979,
+        "abs_error": 0.0
+      }
+    },
+    {
+      "id": "C5.theta_sdp",
+      "pass": true,
+      "detail": {
+        "sdp_value": 2.2360679774999737,
+        "expected": 2.23606797749979,
+        "abs_error": 1.8385293287792592e-13,
+        "tol": 1e-08,
+        "source": "CLARABEL"
+      }
+    },
+    {
+      "id": "C5.alpha_exact",
+      "pass": true,
+      "detail": {
+        "alpha": 2,
+        "num_max_independent_sets": 5,
+        "witness": [
+          2,
+          4
+        ],
+        "milp": 2,
+        "bruteforce": 2
+      }
+    },
+    {
+      "id": "C5.square.alpha_exact",
+      "pass": true,
+      "detail": {
+        "alpha(C5^2)": 5,
+        "num_max_independent_sets": 10,
+        "milp": 5,
+        "diagonal_code": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        "diagonal_code_conflicts": 0
+      }
+    },
+    {
+      "id": "C5.uniform_type_lambda",
+      "pass": true,
+      "detail": {
+        "lambda(C5,U)": 0.8047189562170501,
+        "log_sqrt5": 0.8047189562170501,
+        "identity": "-log(theta(C5)/5) = log sqrt5",
+        "abs_error": 0.0
+      }
+    },
+    {
+      "id": "C5blowup.alpha_w",
+      "pass": true,
+      "detail": {
+        "q": [
+          359,
+          19,
+          8,
+          8,
+          348
+        ],
+        "alpha_w": 367,
+        "witness_support": [
+          0,
+          2
+        ],
+        "witness_weight": 367
+      }
+    },
+    {
+      "id": "C5blowup.alpha_w2",
+      "pass": true,
+      "detail": {
+        "alpha_w^2 (weighted MIS, colour B&B)": 134753,
+        "alpha_w^2 (MILP)": 134753,
+        "diagonal_code_weight": 134753,
+        "branch_and_bound_support": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        "milp_support": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            2
+          ]
+        ],
+        "recorded_alpha_w3_not_recomputed": 49475407
+      }
+    },
+    {
+      "id": "C5blowup.theta_w_sdp",
+      "pass": true,
+      "detail": {
+        "theta_w_sdp": 367.5885577388696,
+        "theta_w_record": 367.5885577389,
+        "record_rational_bracket": [
+          367.588537328,
+          367.58930018
+        ],
+        "inside_bracket": true,
+        "abs_error_vs_record": 3.041122909053229e-11,
+        "residuals": {
+          "min_eig_X": -2.372210253642312e-15,
+          "trace_error": 2.220446049250313e-16,
+          "max_edge_entry": 4.0399044425809594e-17
+        }
+      }
+    },
+    {
+      "id": "C5blowup.pstar_lambda_identity",
+      "pass": true,
+      "detail": {
+        "pstar_sdp": [
+          0.7009033290580171,
+          0.013183725049150642,
+          0.010227554822535378,
+          0.008450376152177879,
+          0.267235014918119
+        ],
+        "pstar_record": [
+          0.7009033385133604,
+          0.013183724032965688,
+          0.010227557944627553,
+          0.008450370846843754,
+          0.26723500866220257
+        ],
+        "max_abs_pstar_diff": 9.455343286113305e-09,
+        "lambda_sdp": 0.14175225855639262,
+        "lambda_record": 0.14175224710481737,
+        "lambda_with_record_pstar": 0.1417522470704693,
+        "H(pstar)_sdp": 0.7460183252263926,
+        "exp(lambda+sum p log q)": 367.5885577388697,
+        "theta_w": 367.5885577388696,
+        "identity_error": 1.1368683772161603e-13,
+        "note": "lambda=log(theta_w)-sum p*_i log q_i from the 5x5 weighted-theta SDP; with recorded p* it reproduces record lambda to 3e-11"
+      }
+    },
+    {
+      "id": "C5blowup.G1_tight_ratio",
+      "pass": true,
+      "detail": {
+        "alpha_w": 367,
+        "theta_w": 367.5885577388696,
+        "theta_w_over_alpha_w": 1.0016036995609525,
+        "note": "367 < 367.5886 < 371; fractional-Haemers point 371 is strictly weaker"
+      }
+    },
+    {
+      "id": "G27.srg_27_10_1_5",
+      "pass": true,
+      "detail": {
+        "n": 27,
+        "k": 10,
+        "lambda": 1,
+        "mu": 5,
+        "source": "27-line construction as in scripts/calibration_suite.py L47-L85"
+      }
+    },
+    {
+      "id": "G27.alpha_exact",
+      "pass": true,
+      "detail": {
+        "alpha(G27)": 6,
+        "num_max_independent_sets": 72,
+        "milp": 6,
+        "witness": [
+          [
+            "a",
+            0
+          ],
+          [
+            "b",
+            0
+          ],
+          [
+            "c",
+            1,
+            3
+          ],
+          [
+            "c",
+            2,
+            3
+          ],
+          [
+            "c",
+            3,
+            4
+          ],
+          [
+            "c",
+            3,
+            5
+          ]
+        ],
+        "milp_witness": [
+          [
+            "a",
+            5
+          ],
+          [
+            "b",
+            5
+          ],
+          [
+            "c",
+            0,
+            4
+          ],
+          [
+            "c",
+            1,
+            4
+          ],
+          [
+            "c",
+            2,
+            4
+          ],
+          [
+            "c",
+            3,
+            4
+          ]
+        ],
+        "note": "exact alpha=6, matching ROUND4_FOLLOWUP.md line 26 '(re-enumerated: exactly 72 maximum independent sets)'. The task prompt's 'alpha(G27)=7' is a typo; alpha=6 is certified by two exact solvers."
+      }
+    },
+    {
+      "id": "G27.vartheta_exact_9",
+      "pass": true,
+      "detail": {
+        "vartheta_sdp": 9.000000000009234,
+        "exact_primal_X": "(I + J - A)/54; tr=1, edge entries=0, sum=9",
+        "primal_eigenvalues": "1/3 (mult 1), 1/9 (mult 6), 0 (mult 20)",
+        "exact_dual_M": "9I + (9/5)A - J",
+        "dual_eigenvalues": "0 (mult 7), 54/5 (mult 20)",
+        "exact_SRG_relation": "A^2 = 5I - 4A + 5J verified in integer arithmetic",
+        "X_eigs_numeric_min": -3.827540762499743e-17,
+        "M_eigs_numeric_min": -4.520597323839838e-15,
+        "srg_relation_max_abs_error": 0,
+        "X_sum": 9.0,
+        "X_trace": 0.9999999999999998
+      }
+    },
+    {
+      "id": "G27.haemers_rank_7",
+      "pass": true,
+      "detail": {
+        "matrix": "I - A(G27)",
+        "diagonal": "all 1",
+        "zero_on_nonadjacent_pairs": true,
+        "eigenvalues": "-9 (1), 0 (20), 6 (6)",
+        "rank": 7,
+        "numeric_eigs": [
+          -8.999999999999998,
+          -1.6546894210233169e-15,
+          -1.6002024462844026e-15,
+          -9.228406069981282e-16,
+          -7.86936934913758e-16,
+          -5.237157789066535e-16,
+          -4.567541888913111e-16,
+          -3.2152628606227265e-16,
+          -2.408155442508375e-16,
+          -8.557021947588419e-17,
+          1.135630158122385e-17,
+          8.364672208738862e-17,
+          2.1570150011706367e-16,
+          2.738152516306881e-16,
+          3.4263223979310323e-16,
+          4.510596980167215e-16,
+          5.285240726461713e-16,
+          6.790327382979106e-16,
+          8.972039653144375e-16,
+          1.298614489596457e-15,
+          2.0500975050021003e-15,
+          5.999999999999996,
+          5.999999999999998,
+          5.999999999999999,
+          5.999999999999999,
+          6.0,
+          6.000000000000002
+        ],
+        "consequence": "H(G27) <= 7; Theta(G27) <= 7 < 9 = vartheta(G27); 6=alpha(G27) <= Theta(G27) <= 7"
+      }
+    },
+    {
+      "id": "G27.complement_vartheta_3",
+      "pass": true,
+      "detail": {
+        "vartheta(G27bar)": 3.0000000000001346,
+        "theta(G27)*theta(G27bar)": 27.000000000028912,
+        "note": "vertex-transitive theta product = 27"
+      }
+    },
+    {
+      "id": "G27.omega_exact_3",
+      "pass": true,
+      "detail": {
+        "omega(G27)": 3,
+        "num_max_cliques": 45,
+        "note": "SRG(27,10,1,5) has lambda=1, so no K4; triangles exist"
+      }
+    },
+    {
+      "id": "C7.vartheta_formula",
+      "pass": true,
+      "detail": {
+        "decimal_50": "3.3176672073940953927332082980723813714619310219967",
+        "float": 3.317667207394096,
+        "brief_value": 3.3176672073940954,
+        "identity_7s/(s+2)": 3.317667207394096,
+        "minimal_polynomial_residual": "2E-69"
+      }
+    },
+    {
+      "id": "C7.theta_sdp",
+      "pass": true,
+      "detail": {
+        "sdp_value": 3.3176672073943982,
+        "expected": 3.3176672073940954,
+        "abs_error": 3.028688411177427e-13,
+        "tol": 1e-08,
+        "source": "CLARABEL"
+      }
+    },
+    {
+      "id": "C7.complement_theta_sdp",
+      "pass": true,
+      "detail": {
+        "sdp_value": 2.1099162641750837,
+        "expected": 2.109916264174742,
+        "abs_error": 3.4150460237469815e-13,
+        "tol": 1e-08,
+        "source": "CLARABEL; 7/vartheta(C7)"
+      }
+    },
+    {
+      "id": "C7.theta_product_7",
+      "pass": true,
+      "detail": {
+        "theta(C7)": 3.3176672073943982,
+        "theta(C7bar)": 2.1099162641750837,
+        "product": 7.000000000001771
+      }
+    },
+    {
+      "id": "C7.u1_value",
+      "pass": true,
+      "detail": {
+        "u1": 0.5549581320873712,
+        "u1_decimal": "0.55495813208737119142219487100641048106",
+        "1/u1": 1.801937735804838,
+        "2cos(pi/7)": 1.8019377358048383
+      }
+    },
+    {
+      "id": "C7.m1_u1_equals_inv_vartheta",
+      "pass": true,
+      "detail": {
+        "W=I+u1*A(C7) eigenvalues": [
+          7.20452154431284e-17,
+          2.5732290011357337e-16,
+          0.7530203962825329,
+          0.753020396282533,
+          1.6920214716300952,
+          1.6920214716300959,
+          2.1099162641747427
+        ],
+        "min_eigenvalue": 7.20452154431284e-17,
+        "uniform_p_energy": 0.3014166091678203,
+        "1/vartheta(C7)": 0.3014166091678203,
+        "abs_error": 0.0,
+        "multistart_SLSQP_min": 0.30141660916782026,
+        "exact_identity": "(1+2u1)/7 = (1+cos(pi/7))/(7cos(pi/7)) = 1/vartheta",
+        "PSD_note": "u1=1/(2cos(pi/7)) is the unique s giving zero eigenvalue at k=3"
+      }
+    },
+    {
+      "id": "C7.alpha_exact_3",
+      "pass": true,
+      "detail": {
+        "alpha(C7)": 3,
+        "num_max_independent_sets": 7,
+        "milp": 3,
+        "witness": [
+          2,
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "id": "C7.square.alpha_exact_10",
+      "pass": true,
+      "detail": {
+        "n_vertices": 49,
+        "alpha(C7^2)": 10,
+        "num_max_independent_sets": 980,
+        "milp": 10,
+        "witness_size10": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "witness_conflicts": 0,
+        "milp_witness": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            4
+          ]
+        ],
+        "consequence": "every spectral point satisfies f(C7) >= sqrt(alpha(C7^2)) = sqrt(10) = 3.1622776601683795"
+      }
+    },
+    {
+      "id": "C7.W32_3_window",
+      "pass": true,
+      "detail": {
+        "window": "(7/vartheta(C7), sqrt(5)]",
+        "low": 2.109916264174742,
+        "high": 2.23606797749979,
+        "low_equals_theta(C7bar)_sdp": true,
+        "homomorphism_witness_C5_to_C7bar": "i -> (0,2,4,6,3)[i]; consecutive diffs 2,2,2,4= -3,3 in C7bar",
+        "derivation": "f(C7)f(C7bar) >= 7 (C7 x C7bar >= K7) and f(C7bar) <= f(C5)=sqrt5 (hom C5 -> C7bar, f decreasing under homomorphisms)"
+      }
+    }
+  ]
+}

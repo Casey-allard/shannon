@@ -1,0 +1,268 @@
+{
+  "agent": "c7-a-w5",
+  "role": "Pod A direct worker: combinatorial / entropy / fractional / homomorphism invariants (outside closed conic families) + independent verification.",
+  "objects": [
+    {
+      "name": "fractional_clique_cover_theta_f",
+      "definition": "theta_f(G) = min sum_C w_C over cliques C of G with w_C>=0 and sum_{C ni v} w_C >=1 for all v; equals LP dual max sum_v x_v s.t. sum_{v in C} x_v <=1 for every clique, Shannon fractional packing number, = chi_f(complement G).",
+      "laws": {
+        "normalization": "alpha(G) <= theta_f(G) (proved: any clique meets an independent set at most once)",
+        "submultiplicative": "theta_f(G strong-product H) <= theta_f(G) theta_f(H) (proved: product of clique covers)",
+        "monotone": "Known spectral point (bar chi_f, monotone for co-homomorphism order: theta_f=chi_f(complement G) and chi_f is homomorphism-monotone); submultiplicativity + alpha<=theta_f suffice for Fekete.",
+        "vertex_transitive": "theta_f(G)=|V(G)|/omega(G)"
+      },
+      "calibration": {
+        "C5": 2.5,
+        "C7": 3.5,
+        "G27": 9.0,
+        "beats_theta_on_C7": false,
+        "passes_C5_gate": true,
+        "separates_G27_below_9": false,
+        "source": "outputs/calibrate_fractional.json"
+      }
+    },
+    {
+      "name": "fractional_chromatic_chi_f",
+      "definition": "chi_f(G) = max sum_v x_v s.t. x>=0 and sum_{v in I} x_v <=1 for every independent set I; minimum fractional coloring total weight.",
+      "laws": {
+        "normalization": "FAILS F>=alpha: for vertex-transitive G chi_f(G)=|V|/alpha(G); C7=7/3<3, G27=9/2<6",
+        "submultiplicative": "chi_f(G strong-product H) <= chi_f(G) chi_f(H)",
+        "role": "lower-bound / packing side invariant, not a capacity upper bound"
+      },
+      "calibration": {
+        "C5": 2.5,
+        "C7": 2.3333333333333335,
+        "G27": 4.5,
+        "source": "outputs/calibrate_fractional.json"
+      }
+    },
+    {
+      "name": "Korner_graph_entropy_functional",
+      "definition": "H_K(G,P)=min I(X;Y) over X~P, Y random independent set of G containing X; upper-bound ghost phi_K(G)=exp(max_P H_K(complement G,P)).",
+      "laws": {
+        "identity": "max_P H_K(G,P)=log chi_f(G); for vertex-transitive G H_K(G,U)=log(|V|/alpha(G))",
+        "collapse": "phi_K(G)=chi_f(complement G)=theta_f(G); gives 2.5, 3.5, 9 on C5,C7,G27 (the 3.5 wall)",
+        "marton": "lambda(G,P)<=H_K(complement G,P) and max_P lambda(G,P)=log theta(G); theta-tight"
+      },
+      "calibration": {
+        "H_K_C5_uniform": 0.916290731874155,
+        "H_K_C7_uniform": 0.8472978603872037,
+        "H_K_G27_uniform": 1.5040773967762742,
+        "exp_upper_C5": 2.5,
+        "exp_upper_C7": 3.5,
+        "exp_upper_G27": 9.0,
+        "source": "analytic identities + outputs/calibrate_fractional.json (numerical values pending exact evaluation receipt)"
+      }
+    },
+    {
+      "name": "FI4_fractional_cover_block_Marton",
+      "definition": "For independent C subset V(G)^n and fractional coordinate cover (B_j,alpha_j) of [n]: log|C| <= sum_j alpha_j Lambda_{B_j}(q_{B_j}), Lambda_B(q)=H(q)+max_{x in theta body of G^B} sum_v q_v log x_v.",
+      "laws": {
+        "strength": "at most n log theta(G); theta-strength only, not strict",
+        "status": "prior open entropy inequality (W1-IT-03 / field-information FI-4); numerical support on 33-code (+0.03489785) and 108-code (+0.108763); weight-only FS-theta proof numerically refuted",
+        "missing_lemma": "code-aware Shearer defect charge: D_Sh - S >= 0 with strict gap beyond theta"
+      },
+      "calibration": {
+        "C5": "equality at iid uniform theta-design",
+        "C7": "RHS <= n log theta(G); theta-strength only, no strictness; prior numerical support 33-code +0.03489785, 108-code +0.108763",
+        "G27": "not applicable (theta-tight path)",
+        "source": "prior record W1-IT-03 / field-information FI-4; not rerun here"
+      }
+    },
+    {
+      "name": "N1_shearerized_fractional_clique_cover",
+      "definition": "Distribution p over cliques of G; coverage c_p(v)=sum_{C ni v} p_C; F_p(G)=1/min_v c_p(v). Each F_p is exactly multiplicative under product distributions on product cliques; F(G)=inf_p F_p(G) is submultiplicative.",
+      "laws": {
+        "normalization": "alpha(G)<=F_p(G)<=F(G) (proved by clique-intersection counting)",
+        "exact_multiplicativity_each_Fp": "F_{p tensor q}(G boxtimes H)=F_p(G)F_q(H) (coverage factorizes)",
+        "submultiplicativity": "F(G boxtimes H)<=F(G)F(H)",
+        "collapse": "F(G)=theta_f(G) exactly (proved via normalization of fractional clique covers)",
+        "verdict": "collapses to theta_f: 2.5 on C5, 3.5 on C7, 9 on G27; does not beat theta"
+      },
+      "calibration": {
+        "C5": 2.5,
+        "C7": 3.5,
+        "G27": 9.0,
+        "source": "analytic proof + outputs/entropy_calibration.json"
+      }
+    },
+    {
+      "name": "N2_nonlinear_hard_core_partition_function",
+      "definition": "Z_G(lambda)=sum_{I independent} lambda^{|I|}; alpha(G)=lim_{lambda->inf} log Z_G(lambda)/log lambda.",
+      "laws": {
+        "multiplicativity_failure": "Z is supermultiplicative on strong powers and not submultiplicative; explicit C5^2 lambda^2 coefficient 200 > 35 = coefficient of Z_C5^2, so raw Z or its roots give no all-n upper bound",
+        "verdict": "invalid as upper-bound construction; falsified by exact quotient"
+      },
+      "calibration": {
+        "C5": {
+          "Z_lambda2": "1+5l+5l^2"
+        },
+        "C5_sq_coefficient_lambda2": 200,
+        "product_coefficient": 35
+      }
+    },
+    {
+      "name": "homomorphism_counts_flag_density_screen",
+      "definition": "Linear/conic functionals of bounded-size homomorphism counts or subgraph densities, and flag-algebra inequalities.",
+      "laws": {
+        "multiplicativity": "hom(F,G boxtimes H) is not hom(F,G)hom(F,H); hom-count/density functionals do not tensorize under strong product",
+        "conic_collapse": "The Delsarte/theta conic closure equals theta'(C7^n)~theta(C7)^n (w2, independently rechecked PASS); no strict sub-theta bound",
+        "verdict": "no multiplicative strict lead; partition-function nonlinear route is N2 (fails)"
+      },
+      "calibration": {
+        "C5": "theta-style value >=sqrt5",
+        "C7": ">=theta(C7)",
+        "G27": ">=7 (theta=9)"
+      }
+    },
+    {
+      "name": "entropy_floor_SP_and_strict_Marton_gap",
+      "definition": "Open nonlinear entropy targets: (1) Delta_n(s0)=(1/n)[H(p*)+log m_n(s0)]>=c>0 at global minimizers for some s0 in (u1,3/5) (entropy floor SP), or nonlinear SDPI defect Lambda_n(s0)<=G(Delta_n(s0)); (2) full-support P on C5 with C(C5,P)<lambda(C5,P).",
+      "laws": {
+        "implication": "entropy floor SP + recorded Gibbs identity => Theta(C7)<vartheta(C7); strict Marton fixed-type gap at a lambda-optimal type => Theta(C7)<vartheta(C7)",
+        "status": "conjecture / missing lemma; not supplied by any invariant here"
+      },
+      "calibration": {
+        "C5": "no over-kill claimed (C5^{2m} theta-tight)",
+        "C7": "target",
+        "G27": "n/a"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim": "theta_f is a valid all-n submultiplicative alpha-upper bound; C5=2.5, C7=3.5, G27=9; equals fractional packing, chi_f(complement) and the Korner-entropy upper functional; hits 3.5 wall on C7 (>vartheta(C7)) and does not separate G27 below 9.",
+      "status": "proved + exact LP receipt",
+      "evidence": "README 1.1,1.3,2; outputs/calibrate_fractional.json; outputs/entropy_calibration.json"
+    },
+    {
+      "claim": "Fractional chromatic chi_f fails F>=alpha: C7=7/3<3, G27=9/2<6; cannot bound Theta from above.",
+      "status": "proved + exact MILP receipt",
+      "evidence": "README 1.2,2; outputs/calibrate_fractional.json"
+    },
+    {
+      "claim": "Korner graph entropy upper-bound ghost collapses to theta_f (3.5 wall); Marton lambda has max_P lambda = log vartheta (theta-tight).",
+      "status": "known theorem + calibration identities",
+      "evidence": "README 1.3,2; outputs/entropy_calibration.json"
+    },
+    {
+      "claim": "N1 distributional/fractional-cover clique cover F_p has exact strong-product multiplicativity for each p, F=inf_p F_p is submultiplicative with alpha<=F, and F=theta_f exactly (collapse).",
+      "status": "proved",
+      "evidence": "README 1.6; outputs/entropy_calibration.json"
+    },
+    {
+      "claim": "N2 hard-core partition function Z_G(lambda) is supermultiplicative on strong products and fails submultiplicativity exactly on C5^2: coefficient lambda^2 is 200 vs 35 in Z_C5^2.",
+      "status": "proved/falsified",
+      "evidence": "README 1.7; outputs/part_b_verification.json independence_polynomial_counts"
+    },
+    {
+      "claim": "Exact alphas: alpha(C5)=2, alpha(C5^2)=5, alpha(C7)=3, alpha(C7^2)=10, alpha(C7^3)=33, with explicit zero-conflict witnesses (including size-10 in C7^2 and size-33 in C7^3) and independent exact upper bounds (row-DP enumeration / MILP; C7^3: slice trap + five_adj closed-walk check + four-profile exhaustive transfer 0 hits).",
+      "status": "computer-assisted exact",
+      "evidence": "README 2.1; scripts/part_b_verifier.py; outputs/part_b_verification.json, .log"
+    },
+    {
+      "claim": "vartheta(C5)=sqrt5, vartheta(C7)=7cos(pi/7)/(1+cos(pi/7)), vartheta(G27)=9 by CLARABEL SDP and closed/spectral formulas to <=1e-11; minrank(G27)<=7 via exact rational rank 7, mod-p ranks 7, and explicit rational factorization M=BX.",
+      "status": "computer-assisted exact/numeric",
+      "evidence": "README 2.2,2.3; outputs/part_b_verification.json"
+    },
+    {
+      "claim": "Sibling deliverables c7-a-w1..w4 rechecked read-only: all PASS (calibration anchors, saved sign-rank witness arrays, replication of w3 assertions, w4 artifact/submission validation).",
+      "status": "read-only recheck",
+      "evidence": "scripts/recheck_siblings.py; outputs/sibling_rechecks.json"
+    },
+    {
+      "claim": "Certified corridor unchanged; no finite-level value is claimed as a Theta bound. Missing lemma: nonlinear tensorizing entropy defect / entropy floor SP or strict Marton fixed-type gap; FI-4 needs a code-aware Shearer defect charge.",
+      "status": "honest status / open",
+      "evidence": "README 4"
+    }
+  ],
+  "verification": {
+    "status": "PASS",
+    "receipts": [
+      "outputs/calibrate_fractional.json",
+      "outputs/entropy_calibration.json",
+      "outputs/part_b_verification.json",
+      "outputs/part_b_verification.log",
+      "outputs/sibling_rechecks.json"
+    ],
+    "alpha_exact": {
+      "C5": 2,
+      "C5^2": 5,
+      "C7": 3,
+      "C7^2": 10,
+      "C7^3": 33
+    },
+    "witness_sizes": {
+      "C5": 2,
+      "C5^2": 5,
+      "C7": 3,
+      "C7^2": 10,
+      "C7^3": 33
+    },
+    "vartheta": {
+      "C5": 2.2360679774999737,
+      "C7": 3.3176672073943982,
+      "G27": 9.000000000009234,
+      "abs_diff_sdp_closed": {
+        "C5": 1.8385293287792592e-13,
+        "C7": 3.0242475190789264e-13,
+        "G27": 9.233502851202502e-12
+      }
+    },
+    "minrank_G27": {
+      "rank_numpy_svd": 7,
+      "rank_exact_Q": 7,
+      "rank_mod_primes": {
+        "2": 7,
+        "3": 7,
+        "5": 7,
+        "7": 7,
+        "11": 7
+      },
+      "exact_factorization_M_eq_BX": true,
+      "minrank_upper_bound": 7
+    },
+    "C7_3_upper_proof": {
+      "slice_trap": true,
+      "profiles": {
+        "sum_35": 1,
+        "sum_34": 28,
+        "dihedral_reps": 4
+      },
+      "M35_no_odd_closed_walk_3_5_7": true,
+      "M34_transfer_hits": {
+        "P1": 0,
+        "P2": 0,
+        "P3": 0,
+        "P4": 0
+      }
+    },
+    "sibling_rechecks": {
+      "c7-a-w1": "PASS",
+      "c7-a-w2": "PASS",
+      "c7-a-w3": "PASS",
+      "c7-a-w4": "PASS"
+    },
+    "commands": [
+      "CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/calibrate_fractional.py --out outputs/calibrate_fractional.json",
+      "CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/entropy_calibration.py --out outputs/entropy_calibration.json",
+      "CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/part_b_verifier.py --out outputs/part_b_verification.json",
+      "CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/recheck_siblings.py --out outputs/sibling_rechecks.json"
+    ]
+  },
+  "blockers": [],
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/calibrate_fractional.py",
+    "scripts/entropy_calibration.py",
+    "scripts/part_b_verifier.py",
+    "scripts/recheck_siblings.py",
+    "outputs/calibrate_fractional.json",
+    "outputs/entropy_calibration.json",
+    "outputs/part_b_verification.json",
+    "outputs/part_b_verification.log",
+    "outputs/sibling_rechecks.json"
+  ],
+  "verdict": "No combinatorial/entropy/fractional/homomorphism invariant tested gives an all-n multiplicative bound below vartheta(C7). Fractional clique cover theta_f = fractional packing = chi_f(complement) = Korner-entropy upper functional: values C5=2.5, C7=3.5, G27=9 (valid, submultiplicative, passes C5 gate, hits 3.5 wall on C7, does not separate G27). Fractional chromatic chi_f fails normalization (C7 7/3<3, G27 4.5<6). Marton lambda theta-tight (max=log theta). FI-4 Shearer is theta-strength only. New N1 distributional clique cover collapses to theta_f; new N2 hard-core partition function is supermultiplicative and explicitly fails submultiplicativity on C5^2 (lambda^2 coefficient 200 vs 35). Exact verification: alpha(C5)=2, alpha(C5^2)=5, alpha(C7)=3, alpha(C7^2)=10, alpha(C7^3)=33 with explicit zero-conflict witnesses and independent exact upper bounds (M=35 no 7-cycle in five_adj; M=34 four-profile exhaustive transfer 0 hits); vartheta(C5), vartheta(C7), vartheta(G27) by SDP and closed/spectral forms to <=1e-11; minrank(G27)<=7 by exact rational rank, mod-p ranks, explicit M=BX factorization. Sibling w1..w4 rechecks all PASS read-only. Missing lemma: nonlinear tensorizing entropy defect / entropy floor SP or strict Marton fixed-type gap; FI-4 needs a code-aware Shearer defect charge."
+}

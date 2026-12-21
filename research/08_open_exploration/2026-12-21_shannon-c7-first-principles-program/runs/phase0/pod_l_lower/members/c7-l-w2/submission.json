@@ -1,0 +1,75 @@
+{
+  "name": "c7-l-w2",
+  "role": "direct worker, Pod L (lower-bound / equality architecture)",
+  "direction": "Arithmetic/algebraic codes in (Z/7Z)^n avoiding {-1,0,1}^n: F_7-linear subspaces via maximal dissociated sets in F_7^m, cyclic/power families, and small-n exact computation.",
+  "status": "converged report; core linear-rate bounds proved, key open case D_7(5) in {12,13} unresolved",
+  "claims": [
+    {
+      "id": "C1-dictionary",
+      "statement": "D_7(m) = max size of a dissociated set in F_7^m; L_n = max dim of an F_7-subspace H <= F_7^n with (H\\{0}) cap {-1,0,1}^n = empty; L_n = n - min{m : D_7(m) >= n}. A dissociated n-set in F_7^m yields a linear code of length n, dimension n-m, size 7^{n-m}, rate 7^{(n-m)/n} <= Theta(C7).",
+      "status": "proved",
+      "evidence": "README.md section 1"
+    },
+    {
+      "id": "C2-lower-all-m",
+      "statement": "D_7(m) >= floor(5m/2) for all m >= 1 (unconditional), via D_7(m1+m2) >= D_7(m1)+D_7(m2), D_7(1)=2, D_7(2)=5.",
+      "status": "proved",
+      "evidence": "README.md section 2; verification.json table"
+    },
+    {
+      "id": "C3-exact-small",
+      "statement": "D_7(1)=2, D_7(2)=5, D_7(3)=7, D_7(4)=10, D_7(6)=15, D_7(8)=20 (the last four using the rigorous Lovasz theta upper bound theta(C7)=3.3176672073940954). Lower witnesses verified independently via complete {-1,0,1}-relation checks.",
+      "status": "proved (small values); D_7(3,4,6,8) upper bounds rely on the standard theta(C7) upper bound",
+      "evidence": "outputs/verification.json; scripts/verify_claims.py; README.md section 2"
+    },
+    {
+      "id": "C4-theta-upper-on-D",
+      "statement": "D_7(m) <= floor(m/(1-log_7 theta(C7))) = floor(2.606193906... m) for all m; hence R_lin = limsup L_n/n <= log_7 theta(C7) = 0.6162986960946103. Elementary counting gives only D_7(m) <= floor(m log_2 7) and R_lin <= 1-1/log_2 7 = 0.6437928129, which is weaker than the theta cap.",
+      "status": "proved (consequence of alpha(C7^n) <= theta(C7)^n)",
+      "evidence": "README.md sections 2,4; outputs/verification.json asymptotic"
+    },
+    {
+      "id": "C5-explicit-linear-code-n5",
+      "statement": "The [5,3]_7 code H = ker M with M = [[1,0,2,4,1],[0,1,1,1,3]] has 343 codewords, avoids {-1,0,1}^5\\{0}, and all 58,653 pairs of distinct codewords are separated. Hence Theta(C7) >= 343^{1/5} = 7^{3/5} = 3.2140958497160383. Direct coordinate powers give an all-n linear family of rate 7^{3/5}.",
+      "status": "proved, exact exhaustive verification",
+      "evidence": "outputs/verification.json linear_code_n5 (bad_pairs=0, box_hits_nonzero=0); scripts/verify_claims.py"
+    },
+    {
+      "id": "C6-linear-rate",
+      "statement": "3/5 <= R_lin <= log_7 theta(C7) = 0.6162986960946103. Conjecture: D_7(m)=floor(5m/2) for all m; if true L_n=n-ceil(2n/5) and R_lin=3/5 exactly (rate 7^{3/5}=3.2140958497..., strictly below theta).",
+      "status": "lower/upper proved; conjecture open",
+      "evidence": "README.md section 4; outputs/verification.json table"
+    },
+    {
+      "id": "C7-cycle-negative",
+      "statement": "Cyclic power family S={1,alpha,...,alpha^{n-1}} gives no dissociated set for (m,n)=(2,5) [21 irreducibles], (4,10) [588], (5,12) [3360], (5,13) [3360]; it does give one for (m,n)=(3,7) with f=t^3+t^2+t+2 [20 tested].",
+      "status": "computational, exhaustive over all monic irreducible polynomials of given degree",
+      "evidence": "outputs/cyclic_m2_n5.json, cyclic_m3_n7.json, cyclic_m4_n10.json, cyclic_m5_n12.json, cyclic_m5_n13.json; scripts/cyclic_search.py"
+    },
+    {
+      "id": "C8-search-heuristics",
+      "statement": "FFT greedy reaches 5,7,10,11 for m=2,3,4,5; subset-sum SA found a verified 12-vector dissociated set in F_7^5 (not needed since block construction gives 12); relation-count SA reached residual R=4 for a 5x13 matrix after 20s, but this is a degenerate collinear configuration (three columns 1,4,7 span a line with c4=-c1, c7=-2c1); R=2 states are zero/duplicate/opposite-column degeneracies. Hence these heuristics give no positive evidence for 13; D_7(5)=13 is not found and not excluded.",
+      "status": "computational/heuristic evidence only",
+      "evidence": "outputs/greedy_m*.json, outputs/ls_m5_n12_check.json, outputs/anneal_m5_n13_best.json; scripts/greedy_dissoc.py, local_search_dissoc.py, anneal_relations.py"
+    }
+  ],
+  "evidence": {
+    "verification": "outputs/verification.json",
+    "main_report": "README.md",
+    "scripts": "scripts/ (dissoc_small.py, verify_claims.py, cyclic_search.py, greedy_dissoc.py, local_search_dissoc.py, anneal_relations.py, improve_relation_state.py)"
+  },
+  "blockers": [
+    "D_7(5) is not decided: proved 12 <= D_7(5) <= 13. If 13 existed it would give Theta(C7) >= 7^{8/13}=3.3117712551..., far above the certified lower record; no witness was found.",
+    "No proof of D_7(m) <= floor(5m/2)+O(1) or any bound on D_7(m)/m below 2.6061939 (theta cap). Conjecture D_7(m)=floor(5m/2) is unproved for m>=5.",
+    "R_lin is not separated from log_7 theta; the linear-subspace route alone cannot exceed theta, and proving strict inequality needs a new linear-code bound or Conjecture C.",
+    "Exhaustive DFS for D_7(3)<=7 (ruling out 8 vectors) did not finish in 300s; the value relies on the rigorous theta upper bound.",
+    "Non-subgroup nonlinear algebraic families (quadratic forms, trace codes, polynomial fibers, Reed-Solomon-type sets) were not tested."
+  ],
+  "next_steps": [
+    "Decide D_7(5): exhaustive/canonical-augmentation search (up to GL(5,7) and S_5 symmetry), SAT/ILP encoding of no nonzero ternary relation, or a certificate ruling out 13. Also test D_7(7)=18 etc.",
+    "Prove or refute D_7(m)=floor(5m/2); classify maximal dissociated sets in F_7^m for small m (are all direct sums of the 5-element F_7^2 block and the 2-element F_7^1 block?).",
+    "Seek a Fourier/Delsarte/LP or polynomial-method upper bound for linear subspaces avoiding the box that beats the theta exponent 0.6162987; check whether it gives D_7(5)<=12 and D_7(m)<=(5/2)m+O(1).",
+    "Test non-subgroup algebraic families (quadratic forms, trace codes, images of polynomial maps over F_7/F_{7^m}) and compute their rates; any family is capped by theta so compare against 3.2141 and 3.3177.",
+    "If D_7(5)=13 is found, compute the resulting [13,8]_7 code explicitly, verify all pairs, and certify Theta(C7) >= 7^{8/13}."
+  ]
+}

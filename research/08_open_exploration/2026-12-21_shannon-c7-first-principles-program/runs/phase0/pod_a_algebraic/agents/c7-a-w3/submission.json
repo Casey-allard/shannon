@@ -1,0 +1,150 @@
+{
+  "agent": "c7-a-w3",
+  "role": "Pod A direct worker: hypergraph / Q-valuations, polynomial method, analytic rank, slice/partition/support-rank descendants",
+  "timeline": "tree-6be26c8968d658d3",
+  "shared_task": "task-50",
+  "objects": [
+    {
+      "name": "O1_Q-valuation_translate_rank",
+      "definition": "q prime (7 main, 5 calibration), d>=1; group algebra R_d=F_q[y_1..y_d]/(y_i^q), y_i=X_i-1, X_i^q=1. Feasible P=sum_{h in {0,+-1}^d} c_h X^h with c_0!=0. Translate rank tau(P)=dim_Fq(G_P R_d), G_P=sum_h P(h)X^h. tau_d=min_P tau(P), so alpha(C_q^boxtimes d)<=tau_d. For w in Q_{>0}^d: nu_w(v)=min{w.alpha:[y^alpha]v!=0}; in_w(v)=lowest w-weight form; tau_w(P)=dim(in_w(G_P)R_d); M_d(w)=min_{0!=P in W_d} tau_w(P), W_d=span{X^h:h in {0,+-1}^d}.",
+      "laws": {
+        "normalization": "proved: alpha(C_q^boxtimes d)<=tau(P) for every feasible P, hence alpha(C_q^boxtimes d)<=tau_d",
+        "monotonicity": "proved: tau(P)>=tau_w(P) for every rational positive weight w (filtered/associated-graded rank inequality); tau_w(P)>=(q-2)^d for every w in Q_{>0}^d and every nonzero P in W_d",
+        "submultiplicativity": "proved: tau_{d+e}<=tau_d tau_e via product polynomials; rate lim tau_d^(1/d)=q-2 (q=7: 5; q=5: 3)"
+      },
+      "calibration": {
+        "C5_d1": "exact: 49 feasible P, translate-rank histogram {3:1,4:4,5:20}, unique minimiser q0=t^2+1, floor 3=(5-2)",
+        "C5_d2": "exact: product rank 9=(5-2)^2; 120 random feasible min 20>=9; 6 rational weights initial-form min 15>=9",
+        "C7_d1": "exact: 49 feasible P, translate-rank histogram {5:1,6:6,7:42}, unique minimiser q0=t^4+t^2+1, floor 5=(7-2)",
+        "C7_d2": "exact: product rank 25=(7-2)^2; 60 random feasible min 42>=25; 30 random pure W_2 min 42>=25; 6 rational weights initial-form min 42>=25",
+        "C7_d3": "exact: product rank 125=(7-2)^3; 8 random feasible all 343, 4 pure W_3 min 294, all>=125; 4 weights min 294>=125",
+        "anchors": "5^d>=alpha(C7^d); 3^d>=alpha(C5^d); C5 product rank 9>=alpha(C5^2)=5, no overkill"
+      }
+    },
+    {
+      "name": "O2A_clique_conflict_Q_valuation",
+      "definition": "chi_fbar(G)=min{sum_C y_C : y_C>=0, sum_{C ni v} y_C>=1 over maximal cliques C} (fractional clique cover; Q-valuation of the clique-conflict hypergraph).",
+      "laws": {
+        "normalization": "proved: alpha(G)<=chi_fbar(G)",
+        "monotonicity": "proved: monotone under graph homomorphisms",
+        "submultiplicativity": "proved: chi_fbar(G boxtimes H)<=chi_fbar(G)chi_fbar(H); chi_fbar(C_q^d)=(q/2)^d by vertex/clique transitivity"
+      },
+      "calibration": {
+        "C5": "2.5=5/2 (exact LP), >sqrt(5)=2.236 (valid, not tight)",
+        "C7": "3.5=7/2 (exact LP), >vartheta(C7)=3.3176672073940954",
+        "C5^2": "6.25=25/4",
+        "C7^2": "12.25=49/4",
+        "G27": "9.0 = 27/omega(G27), omega(G27)=3, alpha(G27)=6, 45 maximal cliques (exact LP/MILP); equals vartheta(G27)=9, cannot see Haemers Theta(G27)<=7<9"
+      }
+    },
+    {
+      "name": "O2B_alpha_weighted_conflict_Q_valuation",
+      "definition": "kappa(G)=min{sum_S y_S alpha(G[S]) : y_S>=0 over all nonempty vertex subsets S, sum_{S ni v} y_S>=1}.",
+      "laws": {
+        "normalization": "proved: alpha(G)<=kappa(G)",
+        "monotonicity": "proved: kappa(G)=alpha(G) exactly for every finite graph (LP duality)",
+        "submultiplicativity": "REFUTED: kappa(C7)=3 but kappa(C7 boxtimes C7)>=alpha(C7^2)=10>9=kappa(C7)^2"
+      },
+      "calibration": {
+        "C5": "kappa(C5)=2=alpha(C5) (LP over all 31 subsets, exact)",
+        "C7": "kappa(C7)=3=alpha(C7) (LP over all 127 subsets, exact)",
+        "C7sq": "alpha(C7^2)=10 via explicit MILP code [0,2,12,15,17,26,29,31,41,46], 0 conflicts; kappa(C7^2)>=10>9"
+      }
+    },
+    {
+      "name": "O3_Gowers_analytic_rank_screen",
+      "definition": "Gowers norms ||f||_{U^k} on finite abelian groups; U^2/Delsarte LP (variables v_xi=|hat 1_A(xi)|^2/|A|>=0, c(0)=1, c(h)=0 for h in S\\{0}, maximize v_0); higher-order U^k statistics of maximum independent-set indicators; analytic rank AR(T)=-log_q|bias(T)| of the natural closed-clique fitting tensor T_1(i,j,k)=1[pairwise equal-or-adjacent], with Lovett bound Q(T)<=AR(T)/AR(I_1).",
+      "laws": {
+        "normalization": "U^2/Delsarte LP is a valid upper bound and equals vartheta(C_q)^d exactly at d=1,2 (C5: 2.23606797749979/5.0; C7: 3.317667207394096/11.006915699018132): no gain over theta. Analytic-rank level-1 Lovett bound for C7 is ~9.22, far above alpha=3 and above vartheta.",
+        "monotonicity": "raw U^k norms are not monotone under graph homomorphisms; U^2 depends only on the Fourier/autocorrelation spectrum and collapses to Delsarte",
+        "submultiplicativity": "U^k norms are multiplicative under tensor products of functions, but independence gives no small-norm law at k>=3 (explicit max codes have nonzero/increased U^3 and 3-AP counts); analytic rank fails spectral axiom G3 (prior P4-10/W2-13), not a submultiplicative all-n bound"
+      },
+      "calibration": {
+        "delsarte_U2_LP": "C5=2.2360679774997894, C7=3.317667207394096, C5^2=5.0, C7^2=11.006915699018132 (reference vartheta(C7)^2=11.006915699018139)",
+        "U3_structure": "max codes: C5=2/2 ordered 3-APs (U3 0.57996); C7=5/5 (0.58515); C5^2=25 vs random 9 (U3 0.44721 vs 0.35051); C7^2=26/26 (U3 0.34938 vs 0.32235)",
+        "AR_T1_C5_exact": "bias=0.0010003456, AR(T1)=4.2918, AR(I1)=0.63479, Lovett ratio 6.76",
+        "AR_T1_C7_numerical": "Monte-Carlo 200000 samples seed 20261221: E[7^nullity]=4.0075+-0.0821, bias_est=4.866e-6, AR(T1)~6.287+-0.011, AR(I1)=0.68188, Lovett ratio ~9.22 (numerical only)"
+      }
+    },
+    {
+      "name": "O4_tropical_valuation_rank",
+      "definition": "Fitting tropical matrix for C_q: qxq over (R union {infinity}, min, +), finite diagonal, infinity on non-edges, arbitrary finite edge entries. Tropical rank r_tr(M)=max k with a kxk minor having a unique minimising permutation. Independent set => r_tr(M)>=|A|; if submultiplicative under Kronecker then Theta<=min r_tr.",
+      "laws": {
+        "normalization": "proved for every fitting tropical matrix: r_tr(M)>=alpha(C_q)",
+        "monotonicity": "restriction-monotone by definition; no graph-homomorphism monotonicity claimed",
+        "submultiplicativity": "computational sanity check only: 400 random 2x2 tropical matrices (entries {0,1,2,infinity}), Kronecker products 4x4, no violation (max excess 0); general proof not supplied"
+      },
+      "calibration": {
+        "C5_closed_0inf": "tropical rank 3 (alpha=2, sqrt5=2.2361)",
+        "C7_closed_0inf": "tropical rank 5 (alpha=3, vartheta=3.3177)",
+        "weighted_search": "C5 100 random integer edge weightings min 4 (hist {4:32,5:68}); C7 100 weightings min 5 (hist {5:1,6:51,7:48}); overall best tested 3 (C5)/5 (C7)"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "W3-C1",
+      "statement": "Q-valuation translate barrier: for every prime q, d>=1, every w in Q_{>0}^d and every nonzero P in W_d=span{X^h:h in {0,+-1}^d}, dim_Fq(in_w(G_P)R_d)>=(q-2)^d; hence tau_d>=(q-2)^d and tau_d=(q-2)^d by the product polynomial (C7: 5^d; C5: 3^d).",
+      "status": "proved",
+      "evidence": "README section 1.3 (filtered/associated-graded rank inequality applied to W_d=V^{otimes d}, V=span{1,y,y^2 u(y)}); exact d=1 exhaustive and random d=2,3 + rational-weight initial-form tables in outputs/q_valuation_translate.json"
+    },
+    {
+      "id": "W3-C2",
+      "statement": "alpha(C7^d)<=tau_d=5^d and alpha(C5^d)<=tau_d=3^d; rate 5 for C7 and 3 for C5, both above the respective vartheta/Theta.",
+      "status": "proved",
+      "evidence": "README sections 1.2-1.4; outputs/q_valuation_translate.json: C7 d1 min 5 hist {5:1,6:6,7:42}, d2 product 25, d3 product 125; C5 d1 min 3, d2 product 9"
+    },
+    {
+      "id": "W3-C3",
+      "statement": "Rational positive-weight Q-valuations cannot break the 5^d barrier in the translate/polynomial lane.",
+      "status": "proved",
+      "evidence": "W3-C1; outputs/q_valuation_translate.json weight tables (all initial-form ranks >= floor)"
+    },
+    {
+      "id": "W3-C4",
+      "statement": "kappa(G)=alpha(G) for every finite graph, where kappa is the alpha-weighted fractional cover over all induced subgraphs; hence kappa is not submultiplicative under strong product (C7: 9<10<=kappa(C7^2)).",
+      "status": "proved",
+      "evidence": "LP duality proof in README section 2.2; exact LPs for C5 (2.0) and C7 (3.0) in outputs/hypergraph_conflict_valuations.json; explicit C7^2 code of size 10"
+    },
+    {
+      "id": "W3-C5",
+      "statement": "Fractional clique cover gives 2.5 (C5), 3.5 (C7), 25/4 (C5^2), 49/4 (C7^2), 9 (G27) and (7/2)^d for C7^d; all at or above theta, no hypergraph fractional-cover improvement.",
+      "status": "computer_assisted",
+      "evidence": "exact LPs in outputs/hypergraph_conflict_valuations.json; transitivity proof in README section 2.1"
+    },
+    {
+      "id": "W3-C6",
+      "statement": "The U^2/Delsarte level of the Gowers/analytic-rank screen equals vartheta(C_q)^d exactly (C5=2.2360679775, C7=3.317667207394096, C5^2=5.0, C7^2=11.006915699018132); independence permits nonzero/large U^3 and 3-APs (C5^2 and C7^2 max codes), so no higher-order small-norm normalization; analytic rank of the closed-clique fitting tensor gives level-1 Lovett bounds 6.76 (C5 exact) and ~9.22 (C7 numerical), above theta and with no all-n spectral law.",
+      "status": "computer_assisted",
+      "evidence": "outputs/gowers_analytic_screen.json and gowers_analytic_screen.run.log; C7 analytic-rank estimate is marked numerical (Monte-Carlo)"
+    },
+    {
+      "id": "W3-C7",
+      "statement": "Tropical rank of the 0/inf fitting matrix is 3 for C5 and 5 for C7; random integer edge weightings never reduced it below these; tropical-Haemers values are integers far above vartheta.",
+      "status": "computer_assisted",
+      "evidence": "outputs/tropical_valuation_rank.json; exact enumeration of all minors; subset-sum submultiplicativity check on 400 random 2x2 matrices (no violation, not a proof)"
+    }
+  ],
+  "blockers": [
+    "No sub-vartheta invariant found in this topic. The sharp missing object is a non-fitting/non-polynomial tensor or hypergraph invariant Q with Q(C7)<3.3176672073940954, normalization alpha<=Q, restriction-monotonicity and submultiplicative/subadditive closure under strong product (sub-partition-rank Q~<pr~ direction, prior P4-11).",
+    "For O4 tropical rank only a computational check of submultiplicativity on random small matrices was done; a general proof is not supplied.",
+    "For O3 the C7 analytic-rank value AR(T1)~6.287 is a Monte-Carlo estimate, not a certified exact value."
+  ],
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/q_valuation_translate.py",
+    "outputs/q_valuation_translate.json",
+    "outputs/q_valuation_translate.run.log",
+    "scripts/hypergraph_conflict_valuations.py",
+    "outputs/hypergraph_conflict_valuations.json",
+    "outputs/hypergraph_conflict_valuations.run.log",
+    "scripts/gowers_analytic_screen.py",
+    "outputs/gowers_analytic_screen.json",
+    "outputs/gowers_analytic_screen.run.log",
+    "scripts/tropical_valuation_rank.py",
+    "outputs/tropical_valuation_rank.json",
+    "outputs/tropical_valuation_rank.run.log"
+  ],
+  "verdict": "Four executable new/reframed objects in the hypergraph/Q-valuation/polynomial/analytic-rank/tropical topic. O1: Q-valuation translate invariant proved valid, all-n, sharp at 5^d for C7 and 3^d for C5; all rational positive weights are trapped at >=5^d so the polynomial/valuation lane cannot reach theta. O2: fractional clique-conflict cover gives 3.5 (C7), 2.5 (C5), 9 (G27); alpha-weighted conflict Q-valuation collapses exactly to alpha and is non-submultiplicative. O3: U^2/Delsarte LP equals vartheta(C7)^d exactly; independence does not force small U^3; analytic-rank level-1 bounds ~9.22 for C7, no spectral law. O4: tropical rank gives integer >=5 for C7, >=3 for C5. No Theta(C7) improvement; missing object is the sub-partition-rank/non-fitting invariant Q with Q(C7)<vartheta(C7)."
+}

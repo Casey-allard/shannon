@@ -1,0 +1,99 @@
+{
+  "name": "c7-l-w1",
+  "role": "direct worker, Pod L (lower-bound / equality architecture)",
+  "direction": "Recursive row-dependent substitution algebra: formalize the profile/substitution operator, derive the closure/min-cut price, and settle whether iterating the mechanism can approach theta(C7) or has a strict rate ceiling",
+  "status": "phase0_complete_negative_with_rigorous_ceiling_and_exact_price_algebra",
+  "claims": [
+    {
+      "id": "C1",
+      "status": "proved",
+      "statement": "Row-substitution operator on separation profiles: for a profile P=(S,s,_|_) at length L and a set R of rows r=(i_1,...,i_k) pairwise separated in some coordinate, the union of product sets is a code of size W(R)=sum_{r in R} prod_j s(r_j) (weight (2)); Lemma 2.1 and Lemma 4.1 certificates compose exactly in this way. Lemma 5.1 is a local conditional-exchange identity inside one level, not a recursion.",
+      "evidence": ["README.md#1", "scratch/rowdep.txt Sections 2-5 (read-only)"],
+      "notes": "Reading/formalization; no independent certificate files were supplied."
+    },
+    {
+      "id": "C2",
+      "status": "proved+computer_checked",
+      "statement": "Row-dependent variant choice is a maximum-weight closure problem on the separation implication graph: option levels 0=(I_k,U_k), 1=(I'_k,U'_k), 2=(E_k,R_k) satisfy outside level a separates from inside level b iff a<=b; implication arcs impose level(u)<=level(v); the optimum equals sum positive weights minus min s-t cut. Verified brute-force vs Edmonds-Karp on 40/40 random small instances.",
+      "evidence": ["scripts/mincut_closure.py", "outputs/mincut_closure.txt", "README.md#2"]
+    },
+    {
+      "id": "C3",
+      "status": "proved+computer_checked",
+      "statement": "Exact first-order price lambda=a/(b-a)=y/(x-y) with a=dM/dI, b=dM/dU; group change equals x*dQ+y*(dJ-dQ)=(x-y)*dQ+y*dJ=(b-a)(dQ+lambda*dJ). For an alternative (J',Q') the break-even price is lambda_alt=dQ/(-dJ), profitable iff lambda_place<lambda_alt iff x/y>1+1/lambda_alt.",
+      "evidence": ["README.md#2", "outputs/mincut_closure.txt"]
+    },
+    {
+      "id": "C4",
+      "status": "computer_checked_exact",
+      "statement": "Switch prices (|R_k|-Q_k)/(J_k-367^k) equal 18.874600933, 15.878019254, 13.653242003, 11.988526214 for k=3..6, matching the paper to 5e-7; primed prices are 22.9375, 18.939556729, 15.938197408, 13.636883972. Printed placement price lambda*=15.575061; the width-5 repeat dJ=+786432, dQ=-10813440 has cost/gain=55/4=13.75 and dQ+lambda*dJ=1435286.372352>0. Profitable switches at lambda*: k=3,4; profitable primed: k=3,4,5.",
+      "evidence": ["scripts/mincut_closure.py", "outputs/mincut_closure.txt", "scripts/algebra_check.py", "outputs/algebra_check.txt"]
+    },
+    {
+      "id": "C5",
+      "status": "proved+computer_checked_exact",
+      "statement": "Ordinary seed algebra: |N|=|E_k|=(367^k+277^k)/2, |A|+|D|=|R_k|=(367^k-277^k)/2. Non-B letters satisfy rate 367^(1/5)=3.257865966784. B is super-367^k: balanced doubling rate 3.2586275362831; universal monotone bound rate<=3.292350390535855<theta; exact componentwise DP upper bound for widths k<=35 (with flipped seed) is max 3.2613769998951416.",
+      "evidence": ["scripts/algebra_check.py", "outputs/algebra_check.txt", "scripts/ordinary_B_rate.py", "outputs/ordinary_B_rate.txt", "scripts/ordinary_width_bound.py", "outputs/ordinary_width_bound.txt"]
+    },
+    {
+      "id": "C6",
+      "status": "proved",
+      "statement": "Row-budget lemma: if a code is a union of at most N product rows of total length L over blocks of rate <=rho0, then rate <= rho0*N^(1/L). For a degree-k self-similar typed substitution grammar with at most M rows per level and base length L0, R_{t+1}<=R_t*M^(1/(k^{t+1}L0)), hence limsup R_t <= R_0*M^(1/(L0(k-1))).",
+      "evidence": ["README.md#4", "scripts/rate_ceiling.py", "outputs/rate_ceiling.txt"]
+    },
+    {
+      "id": "C7",
+      "status": "proved+computer_checked; conditional on reported block sizes",
+      "statement": "Single-level ceiling for the 10-position layout (L=700, N<=22001 rows): threshold block rate rho_theta=theta*e^(-ln(22001)/700)=3.270614297688. With reported side-code block rate rho_side=3.258588288071 the ceiling is 3.305468184792<theta; with rigorous ordinary-letter DP block rate 3.261376999895 the ceiling is 3.308297016604<theta. Full mixed token entries need the ancillary node table to certify their rate <=rho_theta.",
+      "evidence": ["scripts/rate_ceiling.py", "outputs/rate_ceiling.txt", "README.md#4"],
+      "caveat": "J_k,Q_k and the separation certificate are external reported data; ancillary node/representation tables were not supplied, so the mixed-token DP is not executed here."
+    },
+    {
+      "id": "C8",
+      "status": "proved+computer_checked",
+      "statement": "Iterated scaled layout (degree k=140, L0=5, M=22001 rows/level) cannot approach theta: from R0=367^(1/5) the ceiling is R0*22001^(1/695)=3.305075093874<theta; from the paper's actual level-1 rate rM=3.258840854198 it is rM*22001^(1/97300)=3.259175759779<theta. The per-level row-multiplicity gain dilutes geometrically by 1/140.",
+      "evidence": ["scripts/rate_ceiling.py", "outputs/rate_ceiling.txt", "README.md#4"]
+    },
+    {
+      "id": "C9",
+      "status": "proved+computer_checked",
+      "statement": "Row-multiplicity price to reach theta: needed log budget ln(theta/R0)=0.018189518 vs paper level mu=0.014284062 plus infinite fixed-M tail 0.000102763 (shortfall 0.003802693); single-level N >= (theta/rho_side)^700 = 289954.28 (13.18x actual 22001); iterated from seed N >= (theta/R0)^695 = 309191.15; after the paper level N >= exp(1740.73). Equivalently a positive recursion needs sum_t ln(M_t)/L_{t+1} >= ln(theta/R_base)=0.0178903, i.e. exponentially many pairwise-separated rows, which is a strong-power independent-set construction of rate near theta (circular).",
+      "evidence": ["scripts/rate_ceiling.py", "outputs/rate_ceiling.txt", "README.md#4"]
+    },
+    {
+      "id": "C10",
+      "status": "computer_checked",
+      "statement": "Transfer/nonlinear Perron operator F_a(x)=sum_r prod_j x_{r_j}: for the ordinary algebra exact integer iteration gives B->3.258627536 and N,A,D,O,H,V->367^(1/5); the naive max-plus iteration freezes at seed log-sizes because the map is non-primitive (B,N self-loops) and is not the Perron rate.",
+      "evidence": ["scripts/tropical_perron.py", "outputs/tropical_perron.txt", "scripts/ordinary_B_rate.py", "outputs/ordinary_B_rate.txt"]
+    }
+  ],
+  "evidence": [
+    "README.md (196 lines; definitions, statements, findings, status)",
+    "scripts/explore_basic.py",
+    "scripts/algebra_check.py",
+    "scripts/mincut_closure.py",
+    "scripts/rate_ceiling.py",
+    "scripts/ordinary_B_rate.py",
+    "scripts/ordinary_width_bound.py",
+    "scripts/tropical_perron.py",
+    "outputs/algebra_check.txt",
+    "outputs/mincut_closure.txt",
+    "outputs/rate_ceiling.txt",
+    "outputs/ordinary_B_rate.txt",
+    "outputs/ordinary_width_bound.txt",
+    "outputs/tropical_perron.txt",
+    "external read-only: scratch/rowdep.txt; prior SYNC_01.md, SYNC_02.md"
+  ],
+  "blockers": [
+    "No positive all-n liminf rate >= r (in particular >= theta) was found; the mechanism as reported is a finite-length-700 construction with a fixed finite row set and finite external side-code inputs.",
+    "Conceptual obstruction: row-budget inequality shows any self-similar tower with bounded rows per level is capped; reaching theta needs total row-multiplicity log-budget sum_t ln(M_t)/L_{t+1} >= ~0.01789, i.e. exponentially many pairwise-separated rows per level, which is equivalent to a strong-power independent-set construction of rate near theta (circular).",
+    "Finite verification gap: the ancillary certificate/node-representation tables were not supplied; the exact mixed-token block-rate DP against rho_theta=3.270614297688 remains to be executed on those tables (both certified pure block families are already below rho_theta).",
+    "Reported integers J_k,Q_k,J'_k,Q'_k and separation claims are treated as external data; not independently re-certified here."
+  ],
+  "next_steps": [
+    "If the ancillary companion files become available: rebuild the 264-node token grammar and run the size/rate DP to certify every top-level token entry has rate <= rho_theta=3.270614297688, making the single-level ceiling completely unconditional on the reported separation data.",
+    "Explore whether a side-code generator (five-letter alphabet) can be made self-similar with degree k small enough that M^(1/(L0(k-1))) exceeds theta/R_base without circularity; this is the only route around the row-budget dilution within the mechanism.",
+    "Check the maximum-weight closure selection at updated prices (Section 5.4) for whether any width can have lambda_k > lambda* above 18.87; the reported table currently caps profitable switches at k=3,4 and primes at k=3,4,5.",
+    "Independent Pod V audit of C1-C9 formulas (exact rational arithmetic is already in outputs/mincut_closure.txt and outputs/rate_ceiling.txt)."
+  ]
+}

@@ -1,0 +1,55 @@
+=== A/B. normalization & log-majorization random checks ===
+  C5: alpha=2 n=5
+    min over random feasible of sum sigma^p: p=0.1:4.8684, p=0.25:4.7781, p=0.5:4.8324, p=0.75:4.9989, p=1.0:5.0003, p=2.0:5.0015
+    min product of top-2 singular values: 1.021975 (must be >=1)
+    -> normalized: sum sigma^p >= alpha on all 400 random feasible matrices
+  C7: alpha=3 n=7
+    min over random feasible of sum sigma^p: p=0.1:6.8199, p=0.25:6.7191, p=0.5:6.8568, p=0.75:6.9939, p=1.0:7.0003, p=2.0:7.0023
+    min product of top-3 singular values: 1.033860 (must be >=1)
+    -> normalized: sum sigma^p >= alpha on all 400 random feasible matrices
+  proof gap in docstring repaired via log-majorization + AM-GM
+  weak-majorization counterexample: x=(m,0,..) weak-majorizes (1^m,0..): True; sum x^p=1.7321 < m=3
+=== D. relaxation lower bound for F_p using only sum sigma_i >= n and prod top-m >= 1 ===
+  C5: n=5, m=alpha=2, theta=2.236067977
+    p=0.100: relaxation min >= 2.148698  > theta? False  arg=[4. 1. 0. 0. 0.]
+    p=0.250: relaxation min >= 2.155672  > theta? False  arg=[4.791 0.209 0.    0.    0.   ]
+    p=0.333: relaxation min >= 2.305080  > theta? True  arg=[4.79 0.21 0.   0.   0.  ]
+    p=0.500: relaxation min >= 2.645854  > theta? True  arg=[4.791 0.209 0.    0.    0.   ]
+    p=0.600: relaxation min >= 2.964288  > theta? True  arg=[4.79  0.209 0.    0.    0.   ]
+    p=0.667: relaxation min >= 3.195446  > theta? True  arg=[4.79 0.21 0.   0.   0.  ]
+    p=0.750: relaxation min >= 3.547861  > theta? True  arg=[4.791 0.209 0.    0.    0.   ]
+    p=0.900: relaxation min >= 4.340611  > theta? True  arg=[4.791 0.209 0.    0.    0.   ]
+  C7: n=7, m=alpha=3, theta=3.317667207
+    p=0.100: relaxation min >= 3.174619  > theta? False  arg=[5. 1. 1. 0. 0. 0. 0.]
+    p=0.250: relaxation min >= 3.355098  > theta? True  arg=[5.918 0.892 0.189 0.    0.    0.    0.   ]
+    p=0.333: relaxation min >= 3.321085  > theta? True  arg=[6.195 0.41  0.395 0.    0.    0.    0.   ]
+    p=0.500: relaxation min >= 3.765014  > theta? True  arg=[6.167 0.523 0.31  0.    0.    0.    0.   ]
+    p=0.600: relaxation min >= 4.144971  > theta? True  arg=[6.196 0.402 0.401 0.    0.    0.    0.   ]
+    p=0.667: relaxation min >= 4.467223  > theta? True  arg=[6.196 0.403 0.401 0.    0.    0.    0.   ]
+    p=0.750: relaxation min >= 4.940805  > theta? True  arg=[6.192 0.417 0.391 0.    0.    0.    0.   ]
+    p=0.900: relaxation min >= 6.045937  > theta? True  arg=[6.194e+00 4.110e-01 3.920e-01 1.000e-03 0.000e+00 0.000e+00 0.000e+00]
+  => relaxation values recorded above (it is only a necessary-constraint relaxation; see beats_theta flags)
+  p=1/2 extreme-point check: {'C7_p_half_extreme_1_1_5': 4.23606797749979, 'C7_p_half_extreme_7_3_equal': 4.582575694955841, 'C7_p_half_extreme_1_1_1_4': 5.0, 'theta_C7': 3.317667207394096, 'all_above_theta': True}
+=== C/E. direct multi-start numerical minimisation of F_p(C5), F_p(C7) ===
+  C5 p=0.25: best F_p ~ 4.080443  (theta=2.236068) above_theta=True
+  C5 p=0.50: best F_p ~ 4.278727  (theta=2.236068) above_theta=True
+  C5 p=0.75: best F_p ~ 4.394570  (theta=2.236068) above_theta=True
+  C7 p=0.25: best F_p ~ 6.023227  (theta=3.317667) above_theta=True
+  C7 p=0.50: best F_p ~ 5.908860  (theta=3.317667) above_theta=True
+  C7 p=0.75: best F_p ~ 6.225237  (theta=3.317667) above_theta=True
+  => numerical upper searches found NO p with F_p(C7) below theta; all best values are far above theta.
+=== E. inspect Pod A w4 saved low-rank fitting matrices ===
+  block_representation_probe_C5_d2_r5_M.npy: shape=(10, 10) numeric rank=10 feasible=None diag_dev=None max_nonedge=None
+  block_representation_probe_C7_d2_r7_M.npy: shape=(14, 14) numeric rank=11 feasible=None diag_dev=None max_nonedge=None
+  block_representation_probe_C7_d4_r14_M.npy: shape=(28, 28) numeric rank=28 feasible=None diag_dev=None max_nonedge=None
+  lowrank_fitting_probe_C5_r2.npy: shape=(5, 5) numeric rank=5 feasible=True diag_dev=0.0 max_nonedge=0.0
+     profile g(p)={'0.05': 5.0286, '0.1': 5.1207, '0.25': 5.8339, '0.5': 9.051, '0.75': 16.8042, '1.0': 34.0452, '2.0': 752.0458} theta=2.2361; min-theta=2.7925
+  lowrank_fitting_probe_C5_r3.npy: shape=(5, 5) numeric rank=3 feasible=True diag_dev=0.0 max_nonedge=0.0
+     profile g(p)={'0.05': 3.688, '0.1': 3.6567, '0.25': 4.6562, '0.5': 7.3368, '0.75': 11.7351, '1.0': 19.0336, '2.0': 147.9483} theta=2.2361; min-theta=1.4206
+  lowrank_fitting_probe_C7_r3.npy: shape=(7, 7) numeric rank=7 feasible=True diag_dev=0.0 max_nonedge=0.0
+     profile g(p)={'0.05': 7.0384, '0.1': 7.1887, '0.25': 8.3613, '0.5': 13.4882, '0.75': 25.5702, '1.0': 52.1661, '2.0': 1139.2219} theta=3.3177; min-theta=3.7208
+  lowrank_fitting_probe_C7_r4.npy: shape=(7, 7) numeric rank=4 feasible=True diag_dev=0.0 max_nonedge=0.0
+     profile g(p)={'0.05': 4.9423, '0.1': 4.8919, '0.25': 6.2627, '0.5': 9.8599, '0.75': 15.6177, '1.0': 24.8866, '2.0': 170.233} theta=3.3177; min-theta=1.5742
+VERDICT: VALID/PROVED FRAGMENT but PRIOR-ART DUPLICATE of a recorded KILLED family (gen17 Thm W25.3 psi_p; W1_SPEC KT-SPEC-03: Cycle15 0<p<1 values 4.2153-7 all >theta, family killed). Laws: alpha<=F_p (repair: submatrix singular-value interlacing sigma_i(M)>=1 for i<=alpha, or log-majorization+AM-GM); multiplicativity via M tensor N; p>=1 gives F_p=n exactly; p->0 minrank. NO STRICT IMPROVEMENT: prior upper construction psi_p(C7)<=3*2^p+1 (4.215 at p=.1, 5.243 at p=.5, 7 at p=1), all >theta; my independent multi-start minimisation best 5.91-6.23 for C7 (4.08-4.39 C5) reproduces w4's suboptimal values; the two-law relaxation only gives 3.17 at p=.1 (<theta, too weak) and 3.77 at p=.5 (>theta). The docstring wording 'weak majorization' is insufficient for p<1 and should be replaced.
+ALL SCHATTEN AUDIT ASSERTIONS PASSED
+EXIT=0

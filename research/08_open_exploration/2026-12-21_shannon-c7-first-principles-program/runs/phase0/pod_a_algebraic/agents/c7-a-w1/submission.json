@@ -1,0 +1,215 @@
+{
+  "agent": "c7-pod-a/c7-a-w1",
+  "role": "direct worker, Pod A (nonconic algebraic invariants); topic: PSD sign-rank / box secant / negative-obtuse Gram invariants and multiplicative closures",
+  "tree_task": {
+    "tree": "tree-6be26c8968d658d3",
+    "task": "shared task-50"
+  },
+  "objects": [
+    {
+      "name": "r_+ and Phi_Box",
+      "definition": "r_+(G)=min{rank X : X PSD, X_ii=1, X_uv<0 for all non-edges uv}; Phi_Box(G)=1+r_+(G). Equivalently: strict vector colouring of the complement normalized to unit vectors; diagonal may be any positive numbers by diagonal congruence.",
+      "laws": {
+        "normalization": "alpha(G) <= 1+r_+(G) = Phi_Box(G) (proved, Lemma 3.1/Cor.3.2 in README; sharp +1 from regular simplex; Phi_Box(K1)=2, Phi_Box(K_n)=1+1=2, Phi_Box(E_n)=n).",
+        "monotonicity": "Monotone on induced subgraphs: if G is an induced subgraph of H, restriction of a strict Gram matrix gives r_+(G)<=r_+(H). Strict negative sign is not stable under arbitrary homomorphic identification of vertices.",
+        "submultiplicativity": "FALSE. Phi_Box(C7)^2=9 < 10=alpha(C7^2) <= Phi_Box(C7^2). Exact failed step: (X otimes Y) has entry X_uv Y_ab>0 when both coordinates are non-edges."
+      },
+      "calibration": {
+        "C5": {"alpha": 2, "r_+": 2, "Phi_Box": 3, "evidence": "explicit rank-2 pentagon Gram max nonedge dot -0.809016994375; rank1 impossible since non-edge graph is odd 5-cycle"},
+        "C7": {"alpha": 3, "r_+": 2, "Phi_Box": 3, "evidence": "explicit rank-2 heptagon Gram max nonedge dot -0.222520933956; r>=alpha-1=2"},
+        "C5^2": {"alpha": 5, "r_+": 6, "Phi_Box": 7, "evidence": "prior exact Stage-18 topological pin (r>=6) + own optimizer strict rank-6 Gram max nonedge dot -0.118388; ranks 4,5 positive numerically (+0.00263,+0.00232)"},
+        "C7^2": {"alpha": 10, "r_+": "in [9,10] (rank>=9 exact from alpha; rank<=10 via prior rank-10 witness independently verified)", "Phi_Box": "in [10,11]", "evidence": "alpha=10 exact MILP here; prior 49x10 witness with max nonedge dot -0.0163485790, rank_float 10, lambda_min -2.66e-15, integer-rounded Gram max nonedge dot -15539 and rank 10 mod 1000003"},
+        "G27": {"alpha": 6, "r_+": "in [5,8], numerical evidence r_+=8; r=5,6,7 best positive dot +0.00116,+0.00143,+0.00175; r=8 strict -0.023199", "Phi_Box": "in [7,9], numerical <=9", "vartheta_SDP": 9.000000000009}
+      }
+    },
+    {
+      "name": "Phi_op (semiring operator-norm closure)",
+      "definition": "Phi_op(G)=sup_H Phi_Box(G boxtimes H)/Phi_Box(H), H over nonempty finite graphs.",
+      "laws": {
+        "normalization": "Phi_op(G)>=alpha(G): take H=E_n (empty graph), alpha(G boxtimes E_n)=alpha(G)n, Phi_Box(E_n)=n. Also Phi_op(K1)=1 and Phi_op(K_n)<=? not needed.",
+        "monotonicity": "Induced-subgraph monotone: G induced in G' => G boxtimes H induced in G' boxtimes H; Phi_Box restriction-monotone; take sup.",
+        "submultiplicativity": "PROVED: Phi_op(G boxtimes H)<=Phi_op(G)Phi_op(H) by the standard semiring operator norm product inequality."
+      },
+      "calibration": {
+        "C5": {"lower_bound": "max(alpha=2, Phi_Box(C5^2)/Phi_Box(C5)=7/3)>sqrt(5)=2.236068", "note": "overkill C5"},
+        "C7": {"lower_bound": "Phi_Box(C7^2)/Phi_Box(C7) >= alpha(C7^2)/3 = 10/3 = 3.333333 > vartheta(C7)=3.317667", "note": "overkill C7; same ratio as Stage18 Thm 3B.1 (normalization proof here fixed via empty graphs since Phi_Box(K1)=2)"},
+        "G27": {"lower_bound": "alpha(G27)=6 via H=E_n; also alpha(G27^2)/Phi_Box(G27) >= 36/9=4"}
+      }
+    },
+    {
+      "name": "R (asymptotic/fractional PSD sign-rank, capacity form)",
+      "definition": "R(G)=limsup_{n->infinity} Phi_Box(G^{boxtimes n})^{1/n}.",
+      "laws": {
+        "normalization": "R(G)>=Theta(G)>=alpha(G) (proved from alpha(G^n)<=Phi_Box(G^n)); trivially R(G)<=|V(G)|.",
+        "monotonicity": "Monotone on induced subgraphs.",
+        "submultiplicativity": "OPEN. Would follow from a constant-factor product inequality Phi_Box(X boxtimes Y)<=C Phi_Box(X)Phi_Box(Y) for an absolute C, which is not proved (the case C=1 is false at C7^2)."
+      },
+      "calibration": {
+        "C7": {"lower_bound_sqrt10": 3.1622776601683795, "theta_lower": 3.2588407547461085, "vartheta": 3.3176672073940954, "status": "live but not refuted by n=2; no all-n upper bound"},
+        "C5": {"lower_bound": 2.23606797749979, "finite_values": "Phi_Box(C5)=3, Phi_Box(C5^2)=7; no limsup upper bound"}
+      }
+    },
+    {
+      "name": "Entrywise nonnegative-coefficient Schur-polynomial lifts",
+      "definition": "For a bivariate polynomial f(x,y)=sum c_ij x^i y^j with c_ij>=0, set Z=f(X,Y) entrywise on X_uv,Y_ab. Z is PSD for PSD X,Y since it is a nonnegative combination of Schur powers.",
+      "laws": {
+        "normalization": "No such f can produce a strict Gram matrix of G boxtimes H while f(1,1)>0 (proved Lemma 4.3).",
+        "monotonicity": "not applicable (obstruction class).",
+        "submultiplicativity": "No-go: sign requirements f(x,1)<0, f(1,y)<0, f(x,y)<0 on x,y in [-1,0) are contradictory for nonnegative coefficients."
+      },
+      "calibration": {
+        "LP_check": "finite-grid LP tests for degrees 1..4 give maximal strict slack <1e-9 (shrinking as grid is refined; see 02_obstructions.json); analytic proof is stronger."
+      }
+    },
+    {
+      "name": "PSD contraction lift Q on augmented rank-3 tensor features (Stage-19 NCBC escape test)",
+      "definition": "For C_q take rank-2 cosine Gram X and augmented features a_u=(alpha v_u,1) in R^3 (non-edge inner products negative); tensor features z_{u,b}=a_u otimes a_b in R^9. For arbitrary PSD Q in S^9_+, G_{p,q}=z_p^T Q z_q is a PSD Gram matrix of rank <=9 on the strong product. SDP: maximize m s.t. z_p^T Q z_p=1 and z_p^T Q z_q<=-m on non-edges, Q>=0.",
+      "laws": {
+        "normalization": "Not a valid strict Gram family if optimum m<=0. For C5^2 same ansatz feasible with m*=0.25; for C7^2 canonical rank-3 augmentation optimum m*=-(1-cos(pi/7))/2<0, so infeasible.",
+        "monotonicity": "not applicable (finite-level lift test).",
+        "submultiplicativity": "No multiplicative law; this tests the Stage-19 escape 'arbitrary PSD contraction Q' beyond constant projection. Five random rank-3 strict embeddings of C7 are also infeasible under the contraction SDP."
+      },
+      "calibration": {
+        "C5^2": {"margin": 0.25, "strict": true, "Q_rank": 8, "G_rank": 8},
+        "C7^2": {"margin": -0.0495155660488, "formula": "-(1-cos(pi/7))/2", "G_max_nonedge_dot": 0.0495155660488, "primal_dual_certificate": "sum lambda=1, lambda>=0, S=sum y_p M_pp+sum lambda M_uv PSD to 5.6e-12, sum y_p=-0.04951556604895<0"},
+        "random_rank3_embeddings_C7": {"count": 5, "margins": [-0.4960451165, -0.4960451165, -0.6900741069, -0.5929650181, -0.4960451168], "all_strict_negative": true}
+      }
+    },
+    {
+      "name": "Spectral box-theta variants",
+      "definition": "Relax the theta dual constraints W_ii=1, W_uv=1 on non-edges to W_uv>=1; variant A minimizes lambda_max(W), variant B minimizes ||W||_op with -tI<=W<=tI, variant C requires W>=0.",
+      "laws": {
+        "normalization": "For independent set I, W_II entries >=1 implies lambda_max(W_II)>=|I|, so lambda_max(W)>=|I|; operator norm version likewise; PSD version gives trivial n values.",
+        "monotonicity": "theta-like; constants >=1 are tensor-compatible under Kronecker product (>=1 product >=1); operator norm multiplicative for Kronecker products.",
+        "submultiplicativity": "Tensor-compatible if W_uv>=1 on non-edges and objective is lambda_max (with the sign-definite bound) or ||W||_op; however numerically all variants collapse to vartheta or are larger."
+      },
+      "calibration": {
+        "C5": {"theta": 2.2360679775, "ge_lambda_max": 2.2360679775, "ge_op": 2.2360679775, "ge_psd": 5.0},
+        "C7": {"theta": 3.3176672074, "ge_lambda_max": 3.3176672074, "ge_op": 3.3176672074, "ge_psd": 7.0},
+        "G27": {"theta": 9.0, "ge_lambda_max": 9.0, "ge_op": 9.0, "ge_psd": 27.0},
+        "C5^2": {"theta": 5.0, "ge_lambda_max": 5.0, "ge_op": 7.7254248595, "ge_psd": 25.0}
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1_obtuse_rank_lemma",
+      "statement": "If X is PSD with X_ii>0 and X_ij<0 for i!=j then nullity(X)<=1, hence rank X>=m-1, and therefore alpha(G)<=1+r_+(G).",
+      "status": "proved",
+      "evidence": "README.md section 3: D^{-1/2}XD^{-1/2}=I-P with P>=0 irreducible; X>=0 implies rho(P)<=1; singularity/rho=1 gives geometric multiplicity 1 by Perron-Frobenius. Regular simplex attains +1."
+    },
+    {
+      "id": "C2_exact_C5_C7",
+      "statement": "r_+(C5)=r_+(C7)=2, Phi_Box(C5)=Phi_Box(C7)=3.",
+      "status": "proved",
+      "evidence": "Explicit rank-2 cosine Gram matrices with max non-edge dot -0.8090169944 (C5) and -0.2225209340 (C7), lambda_min~0; rank lower bounds: C5 rank1 would 2-colour an odd non-edge 5-cycle (exhaustive 32 assignments none), C7 r>=alpha-1=2. outputs/01_box_calibration.json."
+    },
+    {
+      "id": "C3_exact_alphas",
+      "statement": "alpha(C5)=2, alpha(C7)=3, alpha(C5^2)=5, alpha(C7^2)=10, alpha(G27)=6.",
+      "status": "computer-assisted",
+      "evidence": "Exact HiGHS MILP via scipy.optimize.milp with mip_rel_gap=0 in scripts/01_box_calibration.py; witnesses recorded in outputs/01_box_calibration.json; C7^2 alpha=10 independently matches anchor."
+    },
+    {
+      "id": "C4_submultiplicativity_failure",
+      "statement": "Phi_Box is not submultiplicative on C7: Phi_Box(C7^2)>=10>9=Phi_Box(C7)^2. Exact failed step is the both-coordinate non-edge sign product (-)(-)>0 in X otimes Y.",
+      "status": "proved",
+      "evidence": "C2 + C3 plus definition alpha<=Phi_Box. Also rank-budget: needed rank >=9, tensor rank 4, affine-sum rank <=5, Schur homogenized rank 8."
+    },
+    {
+      "id": "C5_C5sq_pin",
+      "statement": "Phi_Box(C5^2)=7 (r_+(C5^2)=6); our own strict rank-6 Gram witness confirms the upper bound.",
+      "status": "computer-assisted",
+      "evidence": "Upper bound: own optimizer, witness saved outputs/witness_C5sq_r6.npy, max non-edge dot -0.118388, rank 6, integer-rounded Gram max -117513. Lower bound prior Stage18 Thm 3A.1 homomorphism pin; our numerical r=4,5 runs positive."
+    },
+    {
+      "id": "C6_C7sq_box_range",
+      "statement": "10 <= Phi_Box(C7^2) <= 11; rank-10 strict Gram witness is exact over integers and rank_+=10 is numerically supported but r=9 infeasibility is not proved here.",
+      "status": "computer-assisted",
+      "evidence": "alpha=10 MILP lower; prior 49x10 witness read independently by scripts/02: rank_float=10, lambda_min=-2.66e-15, diag deviation 4e-16, max nonedge dot -0.0163485790, integer-rounded max dot -15539 and rank mod 1000003 =10. Our random optimizer at r=9,10 found only positive margins."
+    },
+    {
+      "id": "C7_G27_numerics",
+      "statement": "alpha(G27)=6, 5<=r_+(G27)<=8, numerical evidence r_+(G27)=8, Phi_Box(G27)<=9 = vartheta(G27).",
+      "status": "numerical",
+      "evidence": "Exact alpha=6 MILP; optimizer runs r=5,6,7 best max nonedge dot +0.00116,+0.00143,+0.00175 (no strict), r=8 strict -0.023199 (witness outputs/witness_G27_r8.npy; rank 8; integer-rounded max -23624). Rank 9 also strict -0.124999 in 01."
+    },
+    {
+      "id": "C8_operator_norm_closure",
+      "statement": "Phi_op(G)=sup_H Phi_Box(G boxtimes H)/Phi_Box(H) is a well-defined submultiplicative induced-subgraph-monotone upper bound with Phi_op>=alpha; Phi_op(C5)>=7/3>sqrt5 and Phi_op(C7)>=10/3>vartheta(C7).",
+      "status": "proved",
+      "evidence": "README section 4.1; normalization via empty graphs E_n; evaluation via exact alpha(C5^2)=5, known Phi_Box(C5^2)=7, alpha(C7^2)=10 and Phi_Box(C7)=3. 10/3 ratio previously recorded in Stage18 Thm 3B.1."
+    },
+    {
+      "id": "C9_entrywise_polynomial_lift_no_go",
+      "statement": "No bivariate polynomial f with nonnegative coefficients and f(1,1)>0 can satisfy f(x,1)<0, f(1,y)<0, f(x,y)<0 for all x,y in [-1,0).",
+      "status": "proved",
+      "evidence": "README section 4.3 leading-order proof: limits x->0- kill c_0j and c_i0; lowest positive x-power and y-power indices must be odd; evaluating at (-eps,-eps) gives positive leading term. LP grid checks in scripts/02."
+    },
+    {
+      "id": "C10_asymptotic_signrank_R",
+      "statement": "R(G)=limsup_n Phi_Box(G^n)^{1/n} satisfies R(G)>=Theta(G)>=alpha(G) and is induced-subgraph monotone; submultiplicativity is open and would follow from a constant-factor product inequality for Phi_Box.",
+      "status": "proved",
+      "evidence": "README section 4.2; alpha(G^n)<=Phi_Box(G^n). At C7 lower bound sqrt10 from n=2 and Theta lower bound 3.25884; no all-n upper bound."
+    },
+    {
+      "id": "C11_flat_band_collapse",
+      "statement": "Flat strict colourings (constant negative non-edge inner product) have k+1>=vartheta(G); near-flat/bilinear-band/phase-multiplicative schemes collapse to >=vartheta or fail at finite level (prior Stage19 Wall32).",
+      "status": "proved",
+      "evidence": "Prior record research/02_discovery_stages/stage19/cycle2/wedge_c_c2.md Thms C2.1-C2.4 and stage19/cycle1/wedge_c_c1.md section 1.2; independently consistent with our rank-budget obstruction rank 8<9."
+    },
+    {
+      "id": "C12_rank_budget_obstruction",
+      "statement": "For C7^2 any strict Gram matrix has rank >=9; tensor product rank 4, affine-sum kernel f=x+y-c rank <=5, and Schur homogenized lift rank 8 cannot be valid strict Gram matrices.",
+      "status": "proved",
+      "evidence": "alpha(C7^2)=10 exact MILP and Lemma 3.1; rank bounds by construction (X otimes Y rank rs; X otimes J + J otimes Y - c J otimes J rank <=r_X+r_Y+1; homogenized piece count (r_X+1)(r_Y+1)-1)."
+    },
+    {
+      "id": "C13_psd_contraction_obstruction",
+      "statement": "For the canonical rank-3 augmentation a_u=(alpha v_u,1) of C7, every PSD contraction Q in S^9_+ has some non-edge of C7^2 with inner product >= (1-cos(pi/7))/2 = 0.0495155660488 >0; hence no strict Gram matrix of C7^2 arises this way. C5^2 is feasible in the same ansatz with margin 0.25. Five random rank-3 embeddings of C7 also fail.",
+      "status": "computer-assisted",
+      "evidence": "SDP primal optimum m*=-0.04951556604897 with CLARABEL; verified dual certificate in outputs/contraction_dual_certificate_C7sq.npz: sum lambda=1, lambda>=0, S PSD (min eig -5.6e-12), sum y_p=-0.04951556604895<0; exact match to -(1-cos(pi/7))/2 within 1e-12. Scripts 03 and 04; outputs 03_psd_contraction_lift.json, 04_contraction_dual.json."
+    },
+    {
+      "id": "C14_G27_saved_witness",
+      "statement": "r_+(G27)<=8 and Phi_Box(G27)<=9=vartheta(G27) numerically; saved rank-8 witness has max non-edge dot -0.023199 and integer-rounded Gram max -23624.",
+      "status": "numerical",
+      "evidence": "scripts/02 loads/saves outputs/witness_G27_r8.npy; rank_float=8, rank mod 1000003=8, lambda_min -1.4e-15."
+    },
+    {
+      "id": "C15_box_theta_variants",
+      "statement": "Relaxing non-edge equality 1 to >=1 in the theta dual leaves the optimum at vartheta on C5,C7,G27 for both lambda_max and operator-norm objectives; PSD version gives trivial n; C5^2 lambda_max still 5, operator-norm 7.7254.",
+      "status": "computer-assisted",
+      "evidence": "CVXPY/CLARABEL SDPs in scripts/06_box_theta_variants.py; outputs/06_box_theta_variants.json. The ge_lambda_max value equals theta to ~1e-9 on C5,C7,G27 (observed collapse; not claimed as theorem)."
+    }
+  ],
+  "blockers": [
+    "Single sharp missing lemma: a tensor-compatible strictification of negative-obtuse Gram matrices. For C7 produce PSD X_n fitting C7^{boxtimes n} with limsup (1+rank X_n)^{1/n} < vartheta(C7); equivalently prove a constant-factor/product inequality for Phi_Box strong products plus an all-n bound, or find another monotone submultiplicative nonconvex PSD-Gram parameter >=alpha with value <vartheta at C7.",
+    "Exact rank r_+(C7^2)=10 (r=9 infeasible certificate) is not proved here; only in [9,10] with numerical support for 10.",
+    "Exact value r_+(G27) in [5,8] not proved; numerical evidence for 8.",
+    "Submultiplicativity of R (asymptotic sign-rank) is open; no all-n upper bound for Phi_Box(C7^n) or R(C7)."
+  ],
+  "artifacts": [
+    "README.md (objects, laws table, exact definitions, proofs/falsifiers, calibration, verdict, missing lemma)",
+    "submission.json (this file)",
+    "scripts/01_box_calibration.py (standalone deterministic graph/MILP/SDP/optimizer calibration; writes outputs/01_box_calibration.json)",
+    "scripts/02_verify_witnesses_and_obstructions.py (independent witness verification, submultiplicativity/rank-budget/entrywise-kernel tests; writes outputs/02_obstructions.json)",
+    "scripts/03_psd_contraction_lift.py (PSD contraction SDP for canonical rank-3 augmented tensor features; writes outputs/03_psd_contraction_lift.json)",
+    "scripts/04_contraction_dual_and_embeddings.py (dual certificate + random rank-3 embeddings; writes outputs/04_contraction_dual.json and certificate npz files), scripts/05_verify_contraction_dual.py (independent certificate verification)",
+    "scripts/06_box_theta_variants.py (spectral box-theta SDP variants)",
+    "outputs/01_box_calibration.json",
+    "outputs/01_box_calibration.log",
+    "outputs/02_obstructions.json",
+    "outputs/02_obstructions.log",
+    "outputs/03_psd_contraction_lift.json",
+    "outputs/03_psd_contraction_lift.log",
+    "outputs/04_contraction_dual.json",
+    "outputs/04_contraction_dual.log",
+    "outputs/contraction_dual_certificate_C7sq.npz", "outputs/contraction_dual_certificate_C5sq.npz", "outputs/contraction_Q_C5sq.npy", "outputs/05_verify_dual.json", "outputs/05_verify_dual.log",
+    "outputs/06_box_theta_variants.json",
+    "outputs/06_box_theta_variants.log",
+    "outputs/witness_G27_r8.npy",
+    "outputs/witness_C5sq_r6.npy"
+  ],
+  "verdict": "No all-n bound strictly below vartheta(C7) obtained. Proved: obtuse-rank lemma alpha<=1+r_+, exact r_+=2 for C5/C7, exact submultiplicativity failure Phi_Box(C7^2)>=10>9=Phi_Box(C7)^2, rank-budget obstruction (need rank>=9 vs tensor/affine/Schur lifts of rank 4/5/8), laws of Phi_op and its over-kill bounds 7/3>sqrt5 and 10/3>vartheta7, and a new entrywise-polynomial kernel no-go. New candidate R=limsup Phi_Box(G^n)^{1/n} is sound and monotone with R(C7)>=sqrt10<vartheta and R>=Theta, but its submultiplicativity/all-n upper bound is the exact missing lemma. The Stage-19 arbitrary-PSD-contraction escape is falsified for canonical rank-3 features of C7 (SDP optimum -(1-cos(pi/7))/2<0, dual-certified) and five random rank-3 embeddings; C5^2 is feasible in the same ansatz. Flat/near-flat/band/phase schemes collapse to vartheta per prior Wall32. Finite-level values are not Theta bounds."
+}

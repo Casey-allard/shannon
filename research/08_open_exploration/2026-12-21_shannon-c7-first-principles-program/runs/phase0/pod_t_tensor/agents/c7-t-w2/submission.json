@@ -1,0 +1,78 @@
+{
+  "agent": "c7-t-w2",
+  "status": "computer-assisted-exact plus numerical-diagnostic subrank probes",
+  "evidence_paths": [
+    "agents/c7-t-w2/README.md",
+    "agents/c7-t-w2/scripts/lib_exact.py",
+    "agents/c7-t-w2/scripts/step1_named_d3.py",
+    "agents/c7-t-w2/scripts/explore_rank_loci.py",
+    "agents/c7-t-w2/scripts/p3_explore.py",
+    "agents/c7-t-w2/scripts/final_w2.py",
+    "agents/c7-t-w2/outputs/step1_named_d3.json",
+    "agents/c7-t-w2/outputs/explore_rank_loci.json",
+    "agents/c7-t-w2/outputs/p3_explore.json",
+    "agents/c7-t-w2/outputs/final_w2.json"
+  ],
+  "claims": [
+    {
+      "id": "w2-clique-d3-table",
+      "status": "proved",
+      "claim": "Exact d=3 flattening ranks over Q and F_2,F_3,F_5,F_7,F_11,F_13: diag (7,7,7); T_clique (7,7,7); T_edge_sum (7,7,7); T_cover (4,4,4); overlapping 4-clique cover (4,4,4) over Q and odd primes (not F_2 fitting). Identity entropies: T_cover 1.763856 bits each; T_clique/T_edge_sum 2.284284; diag 2.807355.",
+      "evidence": ["outputs/step1_named_d3.json", "outputs/final_w2.json"]
+    },
+    {
+      "id": "w2-clique-rank-bounds",
+      "status": "proved/certified bounds",
+      "claim": "d=3 tensor ranks: T_cover exactly 4; any rank-4 clique-supported sum exactly 4; T_edge_sum exactly 7; diag exactly 7; T_clique in [11,14] (Koszul mod2/mod3 ranks (7,48,140,202,140,48), border LB 11; explicit 14-term decomposition). Slice/partition rank d=3 equals slice rank: exactly 4 for rank-4 tensors, in [4,7] for T_clique and T_edge_sum.",
+      "evidence": ["outputs/step1_named_d3.json", "outputs/final_w2.json", "scripts/final_w2.py"]
+    },
+    {
+      "id": "w2-d4-table",
+      "status": "proved",
+      "claim": "d=4 clique-fitting exact all-cut ranks over Q and all tested primes: T_clique 1|3=(7,7,7,7), 2|2=(14,14,14); T_cover all seven cuts 4; T_diag 1|3=(7,7,7,7),2|2=(7,7,7); T_edge_sum same as T_clique. Minimal tuple (4,4,4;4,4,4) attained by T_cover and overlapping cover over Q.",
+      "evidence": ["outputs/final_w2.json"]
+    },
+    {
+      "id": "w2-low-rank-loci",
+      "status": "computer-assisted-exact",
+      "claim": "Exhaustive S3-symmetric d=3 clique-fitting over F_2: rank distribution 4:7, 5:126, 6:1547, 7:14704; the seven rank-4 tensors are exactly the seven disjoint clique covers. Rotation-invariant clique family over F_2,F_3,F_5 has no rank<=5. P3 rotation-invariant (F_2,F_3) and dihedral (F_2,F_3,F_5,F_7) scans have no rank<=5 in char 0-style; random full P3 tensors are (7,7,7) over F_3,F_5,F_7 and mostly (7,7,7) with rare rank-6 modes over F_2.",
+      "evidence": ["outputs/explore_rank_loci.json", "outputs/p3_explore.json"]
+    },
+    {
+      "id": "w2-lead-certificate",
+      "status": "proved",
+      "claim": "Lead adapted P3 monomial <4> degeneration verified exactly: four diagonal tuples all P3-allowed, exponent sums 0; 6 non-diagonal selected P3-allowed triples all have exponent sum >=1 (min +1); per-row minima [61,1,1,118]. Hence every P3-fitting tensor nonzero on those four entries has <4> <=_deg T and every degeneration-monotone spectral point >=4.",
+      "evidence": ["outputs/final_w2.json", "scripts/final_w2.py"]
+    },
+    {
+      "id": "w2-escape-hypergraph",
+      "status": "computer-assisted-exact",
+      "claim": "From 8470 feasible matchings D (w4 JSON): 7952 unique hyperedges E_D=D\\diag of sizes 1:14, 2:322, 3:2338, 4:5278; 14 forced singleton zeros; lead hitting set Z of size 36 hits all 7952 edges, complement O size 20 contains no E_D; minimum hitting size 36. All-ones tensor on diag+O is P3-fitting with exact cut ranks (7,7,7) over Q and primes, entropies (2.473297,2.309231,2.177536), random nonzero coefficients on O all (7,7,7) in 240 F_p samples. 391 random maximal escape specimens observed all size 20; exhaustive orbit classification not finished.",
+      "evidence": ["outputs/final_w2.json"]
+    },
+    {
+      "id": "w2-p4",
+      "status": "proved/certified",
+      "claim": "P4 exact ranks over Q: allones 1|3=(7,7,7,7), 2|2=(7,21,21); clique 1|3=(7,7,7,7), 2|2=(14,14,14); thin cover all seven cuts 4; diag all seven cuts 7. Three w4 P4 adapted monomial degenerations verified each has unique minimizer set equal to its 4-tuple D over all 189 P4-allowed quadruples.",
+      "evidence": ["outputs/final_w2.json"]
+    },
+    {
+      "id": "w2-subrank",
+      "status": "mixed exact-degeneration and numerical-diagnostic",
+      "claim": "Exact: every P3-fitting tensor nonzero on the lead certificate's four positions has Q~(T)>=4 via monomial degeneration; generic Q~ lower bound is Theta(C7)>=3.2588407547461085 for all sound tensors. Plain Q(T): numerical least-squares found <4> restriction residuals <=3e-12 for all named P3 tensors, random P3 tensors, and the maximum escape-support all-ones tensor (residual 3.52e-15), strongly indicating plain Q(T)>=4, but no exact rational certificate was found; no Q(T)=3 tensor was found. No pure monomial universal <4> degeneration using only the 7 true diagonals exists (LP over 840 ordered 4-tuples infeasible; pairwise constraint proof via alpha(C7)=3).",
+      "evidence": ["outputs/final_w2.json", "scripts/final_w2.py", "README.md"]
+    },
+    {
+      "id": "w2-relay-discrepancy",
+      "status": "refuted",
+      "claim": "The relayed w4 weight tuple alpha=(0,-2,-4,-6,2,10,10), beta=gamma=(0,1,2,3,4,4,5) does not have unique minimizers D={(0,6,6),(1,0,0),(2,1,1),(3,2,2)}: over the P3 support its minimum is -2, attained at {(1,0,0),(2,1,1),(3,2,2)}, while (0,6,6) has value 10. Likely a transcription slip; the lead certificate and all P4 certificates verify.",
+      "evidence": ["outputs/final_w2.json"]
+    }
+  ],
+  "limitations": [
+    "No full orbit classification of the 42- or 56-dimensional fitting spaces under D7 x S3 x torus; only structured exhaustive families and named tensors.",
+    "T_clique rank only [11,14]; slice rank exact only for rank-4 tensors, else [4,7].",
+    "Plain subrank Q(T)>=4 is not proved exactly for generic/escape P3 tensors; only degeneration (border/asymptotic subrank) is exact, plus numerical least-squares evidence.",
+    "Escape-support maximal independent-set enumeration is partial (random specimens, not exhaustive orbit list)."
+  ]
+}

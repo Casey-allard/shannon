@@ -1,0 +1,64 @@
+==============================================================================
+A. lead phi_t probe (test_qt.py / LEDGER S8)
+==============================================================================
+PASS phi_0.5714(C7) = 201/61  got 3.295081967213
+PASS phi_0.5714(C5) = 7/3  got 2.333333333333
+PASS phi_0.5714(C7bar) = 140/61  got 2.295081967213
+PASS phi_0.5714(K3) = 7/5  got 1.400000000000
+PASS phi_0.6000(C7) = 101/31  got 3.258064516129
+PASS phi_0.6000(C5) = 25/11  got 2.272727272727
+PASS phi_0.7500(C5) = 15/7  got 2.142857142857
+PASS phi_0.7500(C7) = 22/7  got 3.142857142857
+PASS phi_{4/7}(P6)=201/61>3=phi(E3)  phi(P6)=3.295081967213
+PASS P6bar has a proper 3-colouring (hom P6bar->K3 => cohom P6->E3)  2-colouring {0,2,4},{1,3,5} of P6; gives hom P6bar->K2->K3
+PASS phi_t(K3)=3/(1+2t) != 1=phi_t(K1) for t=4/7 (L2 violation)
+PASS phi_{0.6}(C7)=101/31 < Theta_lo=3.2588407547461085 (so L3 must fail at t=0.6)  3.258064516129
+PASS t=0.75: phi(C5^2)=5 > phi(C5)^2=(15/7)^2=4.5918 (lead L3 witness)  phi(C5)=2.142857143, phi(C5)^2=4.591836735
+
+==============================================================================
+B. w3 01_marton_lambda vs record and independent 05 computation
+==============================================================================
+PASS w3 lambda(C5,U)~0.804718956217  got 0.8047189562174015
+PASS w3 lambda(C5,P2)~0.759995955  got 0.7599959553015112
+PASS w3 lambda(C5,pstar)~0.141752247105  got 0.14175225857367124
+w3 point keys: ['U', 'P2', 'pstar', 'qtype']
+PASS w3 weighted theta identity residual < 1e-10  8.881784197001252e-16
+
+==============================================================================
+C. w1 01_lambda_c5 mislabel and 'exact_certificates'
+==============================================================================
+PASS w1 results['U']['lambda'] mislabel status (expected coincides): field=0.804718956, correct=0.804718956  coincides (uniform)
+PASS w1 results['P2']['lambda'] mislabel status (expected MISLABELED): field=0.789830091, correct=0.759995955  H-lambda instead of lambda
+PASS w1 results['Pstar_qnorm']['lambda'] mislabel status (expected MISLABELED): field=0.704377806, correct=0.193523182  H-lambda instead of lambda
+PASS w1 results['Pstar_theta_optimal']['lambda'] mislabel status (expected MISLABELED): field=0.604266058, correct=0.141752247  H-lambda instead of lambda
+PASS w1 lambda_H22_edge_zero(P2) matches lambda(C5,P)  0.759995955286
+PASS w1 lambda_H22_edge_zero(Pstar_theta_optimal) matches lambda(C5,P)  0.141752246725
+w1 'exact_certificates' are decimal-rounded SDP values (no rational dual/PSD witness stored).
+   e.g. lo_fraction q_Pstar = None
+   NOTE: this file (01_lambda_c5.json) has no exact_certificates; they are in 02_weighted_theta.json
+PASS w1 'exact_certificates.q_Pstar' is a wide numeric bracket (contains true theta), not a rational dual certificate  lo=367.588533658, hi=367.589300160; record exact bracket [367.588537328,367.589300180]
+
+==============================================================================
+D. w4: norm witnesses, fitting-norm normalization, box rank
+==============================================================================
+PASS w4 2->1 nonmultiplicativity: ||A||_2->1^2=11, ||B||^2=11, ||A(x)B||^2=129  got 11.000000, 11.000000, 129.000000
+PASS w4 inf->1 Hadamard: ||H2||=2, ||H2(x)H2||=8>4  2.0, 8.0
+PASS w4 fitted F_root(C7)=sqrt(7)=2.6458 < alpha(C7)=3 => F_root is NOT an alpha/Theta upper bound; only ||M||^2 is  normalization trap flagged
+PASS Phi_Box(C7)=3: rank-2 PSD Gram with all nonedges negative (max=-0.2225)  max nonedge = -0.222521
+PASS Phi_Box(C7^2) >= alpha(C7^2)=10 > 9=Phi_Box(C7)^2 => box parameter not multiplicative
+
+==============================================================================
+E. w5 exact certificates
+==============================================================================
+ theta_C7_bracket = ['973960339004672426170600594948077530562232360859800499948569185736382616283399902132560855384318018384152443809/293567822846729153486185074598667128421960318613539983838411371441526128139326055432962374798096087878991872000', '973960339004672426170600594948077530562232360859800499971556618849370949158775107539815493138599105216906476449/293567822846729153486185074598667128421960318613539983838411371441526128139326055432962374798096087878991872000']
+PASS w5 theta(C7) rational bracket: p(lo)<0<p(hi), p' >0  p(lo)=-1.333e-54, p(hi)=1.053e-54
+PASS w5 theta(C7) bracket agrees with theta=3.3176672073940954 to 1e-15 (the 16-digit decimal is a rounding of theta, not inside a 54-digit bracket)  mid=3.31766720739409537444
+PASS w5 C5 primal X*: trace=1, zero on C5 edges, <J,X>=sqrt5, PSD  tr=1.000000000000, J.X=2.236067977500, mineig=-5.15e-17
+PASS w5 G27 primal X=(1/54)(I+J-A): trace=1, <J,X>=9, PSD  tr=1.000000000000, J.X=9.000000000000, eigen min=-3.83e-17
+PASS w5 alpha(C5^3)=10 rechecked by HiGHS MILP  status=0, value=10.0
+PASS w2/w5: 49 < 5 Theta_lo^2 (7/Theta_lo < sqrt5)  5*Theta_lo^2=53.100215324
+PASS Theta_lo^2 > 49/5 (Theta_lo > 7/sqrt5)
+
+==============================================================================
+SUMMARY: 36 checks, 0 failed
+==============================================================================

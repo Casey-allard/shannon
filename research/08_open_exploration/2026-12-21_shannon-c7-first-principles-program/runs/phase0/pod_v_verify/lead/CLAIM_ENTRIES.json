@@ -1,0 +1,291 @@
+{
+ "schema": "pod_v_claim_entries/1.0",
+ "candidates": [
+  {
+   "id": "PV-CAL-01",
+   "pod": "V (lead harness)",
+   "title": "Exact calibration anchors for Pod V",
+   "claim": "Exact stdlib re-derivation of the calibration quartet: alpha(C5)=2, alpha(C7)=3, alpha(C7bar)=2, alpha(C7^2)=10, alpha(C7 boxtimes C7bar)=7; alpha(G27)=6, omega(G27)=3, rank_Q(I-A)=7 hence 6<=Theta(G27)<=7<9=vartheta(G27); sqrt(5) and vartheta(C7) as rigorous rational brackets of exact defining polynomials; C5^2 and C5^4 nonlinear codes size 5 and 25 zero-conflict.",
+   "verdict": "VALID_FRAGMENT",
+   "files": [
+    "runs/phase0/pod_v_verify/lead/scripts/pod_v_harness.py",
+    "runs/phase0/pod_v_verify/lead/outputs/calibration_receipt.json"
+   ],
+   "exact_checks": [
+    "python3 -B -W error pod_v_harness.py -> ALL_EXACT_SELFTESTS_PASSED (script sha256 b245681341537dc2..., receipt 200-bit brackets)",
+    "vartheta(C7) exact root of x^3+7x^2-49x+49 in (3,4); float64 formula differs by 4.44e-16 (last-ulp only)",
+    "G27 alpha=6, omega=3, rank_Q(I-A)=7 (exact Fraction Gaussian elimination)"
+   ],
+   "proof_gaps": [
+    "Certified lower corridor 3.2588407547461085 is imported from prior audited C23/d700 records, not re-verified here."
+   ],
+   "prior_art": [
+    "scripts/calibration_suite.py (read-only); values independently re-derived."
+   ],
+   "claims_solution": false
+  },
+  {
+   "id": "E-CONST-01",
+   "pod": "E",
+   "title": "Pod E lead exact constants: m1(3/5)=31/101 on C7, weighted-C5 alpha_w=367, alpha_w^2=134753",
+   "claim": "Exact small calibration: m1(3/5)=31/101 with support {0,1,2,3,5} and p=(25,10,10,25,0,31,0)/101; weighted C5 q=(359,19,8,8,348) has alpha_w=367 and diagonal alpha_w^2=134753.",
+   "verdict": "VALID_FRAGMENT",
+   "files": [
+    "runs/phase0/pod_e_entropy/members/c7-pod-e/scripts/lead_constants.py",
+    "runs/phase0/pod_e_entropy/members/c7-pod-e/outputs/lead_constants.json"
+   ],
+   "exact_checks": [
+    "c7-v-w4 independently re-derived m1(3/5)=31/101 by exhaustive 127-support Fraction KKT enumeration and confirmed weighted-C5 alpha_w=367, alpha_w^2=134753."
+   ],
+   "proof_gaps": [
+    "Finite calibration only; not an all-n mechanism or Theta bound."
+   ],
+   "notes": [
+    "Also independently reproduced by c7-v-w2 exact enumeration."
+   ],
+   "claims_solution": false
+  },
+  {
+   "id": "L-DISSOC-01",
+   "pod": "L",
+   "title": "Dissociated/edge-free linear codes in F_7^m as lower-bound family",
+   "claim": "Worker c7-l-w2 searches edge-free linear codes (dissociated sets) in F_7^m and their small-size densities.",
+   "verdict": "PRIOR_ART",
+   "files": [
+    "runs/phase0/pod_l_lower/members/c7-l-w2/scripts/dissoc_small.py",
+    "runs/phase0/pod_l_lower/members/c7-l-w2/outputs/dissoc_m3_n7.json"
+   ],
+   "exact_checks": [
+    "Prior art located by c7-v-w4: memory/WORKING_STATE_HISTORY lines 290-295, edge-free linear codes = dissociated/+-1-zero-sum-free columns, Theta_lin(C7)=7^{1-1/delta}; D_pm(Z_7^r) known for r=1,2,3,4,6,8."
+   ],
+   "proof_gaps": [
+    "Reaching Theta(C7)=3.317667... needs density delta >= 1/(1-ln(theta)/ln 7) = 2.60655...; observed d=2.5 gives 7^{3/5}=3.2141 < theta.",
+    "No new asymptotic density theorem in the pod evidence."
+   ],
+   "notes": [
+    "Not a refutation of the family, but it is a known linear-code family and cannot be sold as a new route to theta without the density bound."
+   ],
+   "claims_solution": false
+  },
+  {
+   "id": "T-COVER-01",
+   "pod": "T",
+   "title": "Cover tensor T_cover = direct sum of clique-supported blocks (all flattening ranks 4)",
+   "claim": "For the partition {0,1},{2,3},{4,5},{6} of V(C7), the cover tensor is C7-fitting, has all three flattening ranks 4 for every tested order, and is a direct sum of 4 simple nonzero tensors; any additive spectral point evaluates it at 4, which cannot beat theta(C7).",
+   "verdict": "VALID_FRAGMENT",
+   "files": [
+    "runs/phase0/pod_t_tensor/agents/c7-pod-t/scripts/lead_checks.py",
+    "runs/phase0/pod_t_tensor/agents/c7-pod-t/outputs/lead_checks.json"
+   ],
+   "exact_checks": [
+    "Lead Pod T computed flattening ranks 7 for T_clique and 4 for T_cover at orders 2,3,5,7,11,13,1000003,1000033.",
+    "c7-v-w3 independently inspected the support: {0,1}^3 u {2,3}^3 u {4,5}^3 u {6}^3 (nnz=25) and agrees with direct-sum reading."
+   ],
+   "proof_gaps": [
+    "This is a no-go/screen for cover-type tensors only; tuned/generic fitting tensors remain the live space."
+   ],
+   "claims_solution": false
+  },
+  {
+   "id": "PV-EXACT-MSQUAD47",
+   "pod": "V (lead exact check, relevant to Pod S S8 and prior PO-2)",
+   "title": "MS-QUAD-47 / phi_{4/7} exact refutation on strong-product submultiplicativity (L3)",
+   "claim": "phi_t(G)=1/min_{x in Delta} x^T(I+tA_G)x. At t=4/7: phi(C5)=7/3, phi(C7)=201/61=3.2950819672..., phi(C7bar)=140/61; but strong-product submultiplicativity fails exactly: G=C5[Kbar_2] has q(G)=1/4 (exhaustive 1023-support Fraction KKT enumeration, 0 singular), phi(G)=4, and the 20-point set {((t,f),(2t,g)): t in Z5, f,g in {0,1}} is independent in G boxtimes G, so x uniform gives q(G^2)<=1/20 and phi(G^2)>=20>16=phi(G)^2 (violation factor >=5/4).",
+   "verdict": "REFUTED",
+   "files": [
+    "runs/phase0/pod_v_verify/lead/scripts/check_msquad47.py",
+    "runs/phase0/pod_v_verify/lead/outputs/msquad47_counterexample.json"
+   ],
+   "laws_checked": [
+    "normalization phi>=alpha: holds for all t>=0 (uniform on an independent set gives m<=1/alpha) \u2014 so the failure is NOT normalization",
+    "strong-product submultiplicativity (L3): FAILS exactly at t=4/7 (counterexample above)",
+    "cohomomorphism monotonicity: fails at P6 vs Kbar_3 (prior PO-2); not needed for the Theta implication but confirms non-spectral-point status"
+   ],
+   "exact_checks": [
+    "exact rational KKT support enumeration: phi(C5)=7/3, phi(C7)=201/61, phi(C7bar)=140/61, q(C5[Kbar2])=1/4",
+    "exact zero-conflict independent set of size 20 in G boxtimes G; q(G^2)<=1/20<1/16=q(G)^2",
+    "script sha256 recorded in output JSON"
+   ],
+   "proof_gaps": [],
+   "prior_art": [
+    "Prior PO-2 refutation (2026-12-20 tournament SYNC_02) used only co-hom monotonicity; partial_counterexample.json in runs/round2/po2_msquad/contrib/p1a-w1 already noted this L3 failure. Lead re-derived both q(G)=1/4 and the 20-set independently."
+   ],
+   "notes": [
+    "Resolves the w2 nuance: although L2 is not needed for Theta<=F(C7), L3 also fails, so phi_{4/7} is not a valid all-n Theta bound."
+   ],
+   "claims_solution": false
+  },
+  {
+   "id": "PV-SYN-S",
+   "pod": "S (synthesis)",
+   "title": "Pod S headline: weighted-C5 type-adaptive spectral point open; all new probe corners killed; Lasserre-2 closure conditional",
+   "claim": "Pod S defines/audits: (S0) RECORDED STRICT-BRANCH REDUCTION IS REVERSED / NOT ESTABLISHED per Pod S w1 and lead audit PV-CORR-WC5-01: the primary Step-19 inequality is Theta(C7)^5 >= Theta_w(H6) (lower bound) and D2 is Theta_w(P*)<=Theta_w(H6)<=322+Theta_w(Q) (weighted-pentagon objects only). A strict gap C(C5,P)<lambda(C5,P) yields a spectral point separating the weighted blow-up C5[q] from theta but no Theta(C7)<theta bound without a NEW reduction; weighted-pentagon gap remains an independent open question (possible lower-bound/C23 route only). (S8) phi_t quadratic probe killed (exactly refuted on L3 at t=4/7 by PV-EXACT-MSQUAD47). (S9) leaky theta corner killed (over-kills C5: f(C5)<sqrt5 for eps>0). (w2) F_2(G)=lim_n rho_2(G^n)^{1/n} with rho_2 level-2 Lasserre: generic closure theorem valid, but H3 constant-C submultiplicativity + H2 cohom-monotonicity of rho_2 are open; C>=sqrt5/rho_2(C5)=1.118 (stronger >=5/4 from C5^2) vs n=4 requirement C<1.0569. Angle-threshold corner C_t and power-projection corner killed. (w4) noncommutative Haemers collapses to H_f=7/2; unitary-invariant norm fitting = |V|; box-secant non-submultiplicative finite beat only. No strict sub-theta all-n candidate survived.",
+   "verdict": "CONDITIONAL",
+   "files": [
+    "runs/phase0/pod_s_spectral/LEDGER.md",
+    "runs/phase0/pod_s_spectral/CALIBRATION.md",
+    "runs/phase0/pod_s_spectral/w2_graphlimit_corner/submission.md",
+    "runs/phase0/pod_s_spectral/w4_beyond_closed/README.md"
+   ],
+   "proof_obligation": "Either (i) prove a NEW upper-bound reduction from weighted C5 to C7 (the recorded Step-19/Step-21 implication is reversed; not a proof route as written), or (ii) prove H2+H3 for rho_2 and a bound rho_2(C7^n)^{1/n}<theta*(rho_2(C5)/sqrt5)^{1/n}, or (iii) any new multiplicative functional with F(C5)>=sqrt5 and F(C7)<theta.",
+   "minimal_obstruction": "Window: any F with F(C5)=sqrt5 and F(C7)<theta must satisfy F(C7bar) in (7/F(C7), sqrt5], theta(C7bar)=2.109916...; all known spectral points (theta, chi_bar_f=3.5, fractional Haemers 3.5, O_p, etc.) have F(C7)>=theta. Finite-level beats (sqrt10, sqrt11 for box/secant at n=2) are not multiplicative.",
+   "exact_checks": [
+    "Lead exact MS-QUAD-47 refutation (L3) recorded in PV-EXACT-MSQUAD47",
+    "w2 independently verified rank-10 PSD sign witness for Phi_box(C7^2)<=11: sqrt11<theta gap 1.0424e-3 finite only",
+    "w2 reports exact calibration defects in Pod S CALIBRATION.md (lambda label swaps etc.) \u2014 see w2 submission"
+   ],
+   "proof_gaps": [
+    "No full all-n candidate with F(C7)<theta",
+    "Weighted-pentagon field itself not refuted; S0 remains an open reduction"
+   ],
+   "claims_solution": false,
+   "notes": [
+    "CORRECTION 13:07: S0 weighted-C5 reduction relabelled NOT A PROOF ROUTE (see PV-CORR-WC5-01). Pod S LEDGER.md:12 and CALIBRATION.md:52-54 stale at 13:06; campaign PLAN.md:33-35,49-52 to be relabelled. Pod E weighted-C5 corner entropy track also not-a-proof-route; TRMI/EOH unaffected."
+   ]
+  },
+  {
+   "id": "PV-SYN-T",
+   "pod": "T (synthesis)",
+   "title": "Pod T headline: sound pattern-fitting tensors (P3-star 63, maximal sound 77) and asymptotic subrank Q~ as only escape; no winning H",
+   "claim": "Clique-fitting (49) is sealed: T_clique >=4 by prior monomial degeneration; T_cover GL-equivalent to <4> so every spectral point gives 4. Live class: sound pattern-fitting tensors for connected pattern T (P3-star 63 = 49 + 14 non-clique triples; P4 189; P5 567), sound because connectedness forces T^{otimes n}|_{S^s} diagonal on independent sets. Capacity implication Theta(C7)<=H(T) valid for every sound tensor and every restriction-monotone multiplicative normalised H. All standard H (cut ranks, cut integral, slice/partition/Strassen/CVZ, integer-valued) are >=3.5 or >=4 on sound C7-fitting tensors; only asymptotic subrank Q~ (non-additive, degeneration-monotone) remains. Structural narrowing: every P3-fitting 3-tensor with >=21 nonzero off-diagonal triples (<=35 zero off-diagonals) admits a coordinate-weight monomial <4> degeneration; escape locus needs >=36 zero off-diagonal triples (<=20 nonzero off-diagonals); explicit sparse escape example has ranks (7,7,7), no Q~ bound. No H(T)<theta constructed.",
+   "verdict": "CONDITIONAL",
+   "files": [
+    "runs/phase0/pod_t_tensor/OBJECT.md",
+    "runs/phase0/pod_t_tensor/BLOCKER.md",
+    "runs/phase0/pod_t_tensor/LEDGER.md",
+    "runs/phase0/pod_t_tensor/ADDENDUM_T_FITTING.md"
+   ],
+   "proof_obligation": "Missing Lemma (ML): exhibit a sound (e.g. sparse P3-star-fitting) C7-fitting tensor T with Q~(T)<theta(C7) (equivalently an explicit restriction-monotone multiplicative normalised non-integer H with H(T) in (3.2588407547, 3.3176672074)); or prove ML': H(T)>=7/2 (or >=theta) for every sound C7-fitting tensor.",
+   "minimal_obstruction": "Facts A/B: integer-valued H>=4>theta; every flattening cut rank>=minrank_F(C7)=4; cut integral is a weighted geometric mean of cut ranks >=4; prior Stage-34 seals slice/partition/quantum functionals >=H_f(C7)=7/2=3.5>theta on every sound family. A winning H must be non-additive, non-integer-valued, non-cut-rank based (only Q~ candidate, currently undefined on sparse tensors).",
+   "exact_checks": [
+    "w3 independently verified soundness implication on random 63-support P3 tensor; T_cover flattening ranks 4; T_clique sealed by S30-3C.1; minrank_F(C7)=4 via explicit block-diag matrix",
+    "w3 found 3 inclusion-maximal 77-support sound families at s=3 (K3 plus two P3 masks), so ADDENDUM's 'P3-star unique maximal' is overstated (unique only among single-connected-pattern classes)"
+   ],
+   "proof_gaps": [
+    "No constructed T with Q~(T)<theta; Q~ not evaluated on any sparse escape tensor",
+    "Governance: sound pattern-fitting (63/77 support) is larger than the literal zero-outside-cliques definition in DIAGNOSIS.md \u2014 root should ratify the class; the capacity implication is nonetheless valid"
+   ],
+   "claims_solution": false
+  },
+  {
+   "id": "PV-SYN-L",
+   "pod": "L (synthesis)",
+   "title": "Pod L headline: versioned block products, renormalization no-free-tower, Perron obstruction, theta-tight block-system lemma L* (open, equality-branch restatement)",
+   "claim": "A width-m block system A=(A_1,...,A_s) of pairwise disjoint independent sets in C7^m yields row codes C_W(A) with exact weight formula and rate R_m(A). sup_{m,A} R_m(A)=Theta(C7); renormalization monotonicity R_{mN}(B)<=R_m(A) (iterated row-dependent substitution cannot exceed its base rate); row-budget ceiling; theta is not a Perron number (Galois conjugate -11.5918 of modulus>theta), so no finite-state nonnegative-integer linear transfer tower attains theta; theta^d irrational for all d, exact floors floor(theta^d) for d<=10 = 3,11,36,121,401,1333,4424,14677,48696,161557. Missing lemma L*: existence of m,A with R_m(A)=theta. No theta-tight system found; best constructions remain below prior baseline.",
+   "verdict": "CONDITIONAL",
+   "files": [
+    "runs/phase0/pod_l_lower/OBJECT.md",
+    "runs/phase0/pod_l_lower/BLOCKER.md",
+    "runs/phase0/pod_l_lower/POD_REPORT.md",
+    "runs/phase0/pod_l_lower/CALIBRATION.md"
+   ],
+   "proof_obligation": "Prove Lemma L*: exhibit width-m block system A and independent sets W_N in H_A^{boxtimes N} with (sum_{w in W_N} prod_j |A_{w_j}|)^{1/(mN)} -> theta(C7); or the analytic uniform Fourier-defect/Booleanity gap forcing Theta=theta => delta_n->0, phi_n->0.",
+   "minimal_obstruction": "At m=1 singleton A_a={a} gives R_1=Theta(C7) tautologically; hence existence of a theta-tight block system (with m or sequence allowed to grow) is equivalent to Theta(C7)=theta (equality branch). Fixed-m existence is strictly stronger and no such system is known. All finite-layout row-dependent gains are O(1e-8) in rate vs theta-B=0.0588; paper layout row-budget ceiling 3.305468<theta unless N_min~289955 rows (13x).",
+   "exact_checks": [
+    "Lead independently verified p irreducible (rational-root test), 3 real roots isolated (-11.5918,1.2741,3.31767), discriminant 153664=392^2, floor(theta^d) table d<=10, theta>7/3, 60-digit truncation consistency: outputs/pod_l_constants_audit.json",
+    "w4 exact re-audit flagged fixable defects: Def 1.5 theta-body missing 0<=x<=1 (theta_w=+inf as written, screen vacuous); Lemma 3.4 floor(theta^d)<=theta^d-1 false at d=1 (should be <theta^d); L* sequence-form wording; w3 exponent slips; w5 transfer-law direction \u2014 none affects main no-free-tower/Perron conclusions"
+   ],
+   "proof_gaps": [
+    "No theta-tight block system / no equality proof",
+    "Several definitional/inequality typos to fix (listed in w4 submission L-05/L-04/L-06/L-12)"
+   ],
+   "claims_solution": false
+  },
+  {
+   "id": "PV-SYN-E",
+   "pod": "E (synthesis)",
+   "title": "Pod E headline: entropy/global-minimizer inequalities and mixed-LM envelope \u2014 conditional only, no strict upper bound",
+   "claim": "(A) C1/SP/G2 architecture: exact n=1,2,3 constants confirmed (m1(3/5)=31/101, n=3 p* support 87, m*=2218112/77998197); new candidates TRMI(1/8) and EOH(9/20,1/2) are global-minimizer inequalities verified only at finite calibration points: EOH holds at global n=1,2,3 points by 0.00216 margin but fails at exact strict local KKT minimizers S62/S65 (0.3405/0.3584<0.45); TRMI min ratio 0.14529 at beta=1/7 margin only 0.00243; both fail outside their windows. Their all-n global-minimizer versions are open; conditional radius 3.3165802608 for EOH on [14/25,3/5] (if M-EOH* holds plus non-crystallinity) is unproved. (B) weighted-C5 corner entropy: RELABELLED NOT-A-PROOF-ROUTE for Theta(C7)<theta by PV-CORR-WC5-01 \u2014 even a strict C(C5,P)<lambda(C5,P) gives only Theta_w(C5[q])<theta_w(C5[q]); the recorded Step-19/Step-21 implication to Theta(C7)<theta is reversed. No strict C<lambda constructed either. TRMI(1/8) and EOH(9/20,1/2) C1/SP/G2 candidates are unaffected. (C) mixed-Lovasz-Motzkin envelope Theta_mix(theta)=sup_d Psi_{d,theta d}^{1/d}: supermultiplicativity via product distributions and concavity f=log Theta_mix valid; endpoints f(0)=log theta, f(1)=log Theta; conditional affineness under discrete convexity of k->log Psi_{d,k} (verified numerically only d=2,3,4) gives Theta_mix(theta)=theta^{1-theta}Theta^theta, an equivalent reformulation with no strict gap lever.",
+   "verdict": "CONDITIONAL",
+   "files": [
+    "runs/phase0/pod_e_entropy/members/c7-pod-e/submission.json",
+    "runs/phase0/pod_e_entropy/members/c7-e-w4/README.md",
+    "runs/phase0/pod_e_entropy/members/c7-e-w5/README.md"
+   ],
+   "proof_obligation": "(A) Prove an all-n global-minimizer entropy/overlap floor (EOH or TRMI version) on an interval [s1,s2] subset (u1,1) plus non-crystallinity, or prove C1 at all global minimizers for all n. (B) NOT A PROOF ROUTE for C7 as written: weighted C5 needs a new upper-bound reduction to C7; gap existence alone insufficient. (C) Prove or refute discrete convexity of k->log Psi_{d,k} for all d; even if proved it yields an equivalent reformulation, not a strict bound.",
+   "minimal_obstruction": "Finite-level/numerical calibration points are not an all-n theorem; EOH is explicitly false for non-global KKT points, so any proof must use global minimality (G2) for all n, currently open. Mixed-LM DNN dual is theta^d-tight and tensor floor Psi_{d,k}>=theta^{d-k} alpha_k only gives f(theta)>=...; no gap lever.",
+   "exact_checks": [
+    "w4 independently re-derived m1(3/5)=31/101 over 127 supports and confirmed weighted-C5 alpha_w=367, alpha_w^2=134753",
+    "w4 verified EOH local-KKT counterexamples and TRMI small margins from Pod E outputs",
+    "w4 verified d=2 slopes of k->log Psi_{d,k} (-0.053435,-0.042503) increasing; d=3,4 finite only"
+   ],
+   "proof_gaps": [
+    "All-n global-minimizer floor unproved; weighted-C5 strict gap not constructed; no strict sub-theta upper bound"
+   ],
+   "claims_solution": false,
+   "notes": [
+    "CORRECTION 13:07: Pod E weighted-C5 track relabelled not-a-proof-route per root + PV-CORR-WC5-01; TRMI/EOH unaffected."
+   ]
+  },
+  {
+   "id": "PV-SYN-A",
+   "pod": "A (synthesis)",
+   "title": "Pod A headline: box-secant capacity closure (conditional), Schatten-p block functional G_p (new live candidate, no beat), integer/collapse obstructions",
+   "claim": "(L1) Box-secant: r_+(G)=min rank X, X PSD, X_ii>0, X_ij<0 on nonedges; Phi_box=1+r_+; alpha<=Phi_box proved (Perron-Frobenius). r_+(C5)=r_+(C7)=2 -> Phi_box(C5)=Phi_box(C7)=3; non-submultiplicative: 1+r_+(C7^2)>=alpha(C7^2)=10>3^2. Capacity closure Theta_box(G)=liminf_n (1+r_+(G^n))^{1/n} >= Theta(G); finite n=2 rank-10 PSD sign witness gives Phi_box(C7^2)<=11 -> sqrt11=3.3166247904<theta gap 1.0424e-3, prior Track H finite-level only. Target conditional: r_+(C7^{2k})<=11^k-1 for infinitely many k (open). (G_p) New candidate: G_p(G)=inf_{d>=1,M d-representation} ||M||_p^p/d with M_vv=I_d, M_uv=0 on nonedges. Proved alpha<=G_p (Fan interlacing), strong-product submultiplicativity via Kronecker (singular values multiply), G_p=n for p>=1, G_p->H_f as p->0+ (2.5 C5, 3.5 C7). Best explicit C7 upper bounds (w5 final clique-partition matrix d=2, all singular values 2, U=3.5*2^p): 3.5489 at p=.02, 3.6234 p=.05, 3.7512 p=.1, 3.8835 p=.15, 4.0204 p=.2, 4.1622 p=.25, 4.9497 p=.5, 5.8863 p=.75, exact 7 p>=1 \u2014 all >theta; p->0+ limit 3.5; earlier w2 block gave 3.5680 at p=.02. C5 intervals [sqrt5,U_p] with U_p=2.5*2^p: .02 2.5349, .05 2.5882, .1 2.6794, .2 2.8717, .25 2.9730, .5 3.5355, .75 [3.3437,4.2045], p>=1 exact 5; C5^2 [5,(2.5*2^p)^2] passes 5<=G_p(C5^2)<=G_p(C5)^2; C5 intervals satisfy G_p(C5)>=sqrt5 and G_p(C5^2)<=G_p(C5)^2. No strict beat. Other: R_PSD integer submultiplicative with values 3(C5),4(C7), >=4>theta; sign-restricted theta (X_ij>=0 on nonedges) numerically unchanged theta on C5,C7,G27 (X_ij<=0 collapses to 1, invalid); Q-valuation rank barrier (q-2)^d rate>=5(C7),3(C5); free-skew-field Haemers collapses to H_f=7/2; no exact archive duplicate for G_p found.",
+   "verdict": "CONDITIONAL",
+   "files": [
+    "runs/phase0/pod_a_algebraic/OBJECT.md",
+    "runs/phase0/pod_a_algebraic/CALIBRATION.md",
+    "runs/phase0/pod_v_verify/c7-v-w5/submission.json",
+    "runs/phase0/pod_v_verify/c7-v-w5/outputs/gp_c5_table.json"
+   ],
+   "proof_obligation": "(L1) prove the power law r_+(C7^{2k})<=11^k-1 along a subsequence (or any c<theta with 1+r_+(C7^n)<=c^n infinitely often). (G_p) find explicit d-representation M with ||M||_p^p/d<theta(C7) at some p in (0,1), or prove inf>=theta; prove limit interchange G_p->H_f. (R_PSD/sign theta/Q-valuation are closed barriers.)",
+   "minimal_obstruction": "Box-secant: naive Kronecker product fails because negative*negative>0 on a double nonedge; no tensor product construction of sign matrices; n=3 witness root 3.476>theta. G_p: d=1 is prior killed Schatten-psi_p family; block dimension d>=2 evades trace obstruction ||M||_*>=Tr M>=nd only down to ~3.5489 currently (3.5*2^p at p=.02); p->0 gives H_f=3.5; no known duality lower bound or optimizer proving >=theta.",
+   "exact_checks": [
+    "w5 independently reproduced: alpha/theta calibration, rank_Q(I-A_G27)=7, rank-10 PSD sign witness (max nonedge -0.0163486, lambda_min -2.6e-15), F_p/w4 probes, G_p block matrix singular values and C5/C5^2 interval table",
+    "w5 flagged definitional error in Pod A OBJECT \u00a70: covariant homomorphism monotonicity G->H => F(G)<=F(H) is false for upper bounds (C5->K3 gives 2<=1); induced-subgraph monotonicity L1.2 is the correct law actually verified. Also flagged lead README integer-obstruction shorthand; OBJECT Lemma A final wording correct."
+   ],
+   "proof_gaps": [
+    "No strict sub-theta value from any Pod A candidate; G_p novelty plausible but not externally certified; no all-n power law for box-secant"
+   ],
+   "claims_solution": false,
+   "notes": [
+    "w5 final submission (23 candidates) audited Pod A root POD_REPORT too; remaining Pod A doc defects: OBJECT \u00a70 hom-direction law still wrong; POD_REPORT repeats integer-obstruction shorthand, coherent-config scope overclaim, W1-D 'proved' and 'minrank(G27)=7' (only rank(I-A)=7 gives <=7). G_p prior-art: no archive duplicate found; novelty plausible not externally certified."
+   ]
+  },
+  {
+   "id": "PV-CORR-WC5-01",
+   "pod": "programme-level diagnosis correction (S w1 finding, audited by V)",
+   "title": "Inherited weighted-C5 -> Theta(C7) strict-branch implication is reversed / not established",
+   "claim": "The inherited Step-19/Step-21 claim 'a strict full-support weighted-C5 gap C(C5,P)<lambda(C5,P) implies Theta(C7)<theta(C7)' is NOT established as written. Primary proved lines: Step-19 STEP19_BLACKBOARD_SYNTHESIS.md:56 gives the letter inequality Theta(C7)^5 >= Theta_w(H6) (a LOWER bound on Theta(C7), with fifth power); :132-133 (and r3_dual_prover.md:53-54) gives Thm D2 Theta_w(P*) <= Theta_w(H6) <= 322+Theta_w(Q), an upper bound on the weighted-pentagon objects only. No recorded inequality bounds Theta(C7) above by Theta_w(P*) or Theta_w(H6).",
+   "verdict": "REFUTED (inherited implication reversed and fifth power dropped; programme-level diagnosis error)",
+   "files": [
+    "runs/phase0/pod_v_verify/lead/outputs/weighted_c5_reduction_audit.md",
+    "runs/phase0/pod_v_verify/lead/outputs/weighted_c5_reduction_audit.json",
+    "runs/phase0/pod_s_spectral/w1_weighted_c5/submission.md",
+    "runs/phase0/pod_s_spectral/w1_weighted_c5/README.md",
+    "runs/phase0/pod_s_spectral/w1_weighted_c5/outputs/summary.json"
+   ],
+   "exact_source_lines": [
+    "STEP19_BLACKBOARD_SYNTHESIS.md:56: Letter inequality [PROVED]: Theta(C7)^5 >= Theta_w(H6)  (lower bound on Theta(C7))",
+    "STEP19_BLACKBOARD_SYNTHESIS.md:132-133: Theorem D2: Theta_w(P*) <= Theta_w(H6) <= 322 + Theta_w(Q), P*=C5[359,19,8,8,348]",
+    "r3_dual_prover.md:53-54: same D2; :167 correct consequence (a): Theta_w(H6)<=367.549380 implies Theta_w(P*)<theta_w(P*)",
+    "STEP21_SYNTHESIS.md:91 (WRONG): 'Step 19 Thm D2: Theta(C7) <= Theta_w(H6) <= 322 + Theta_w(Q)' ; :77 'Thm D2 then gives Theta(C7)<theta directly'; :89-93 Bridge A",
+    "spectral_synth/README.md:120 (WRONG): D2 'gives Theta(C7)<theta'",
+    "2026-12-18_weighted-c5-type-adaptive/README.md:103 (WRONG): sandwich 'Theta(C7) <= Theta_w(H6) <= 322 + Theta_w(Q)'",
+    "campaign DIAGNOSIS.md original lines 68-70 asserted the implication as a recorded theorem; root corrected at 13:06:11 to 'not established as written'",
+    "Pod S stale at 13:06: LEDGER.md:12 (S0) and CALIBRATION.md:52-54 still state the wrong chain; Pod E OBJECT.md:224-231 corrected at 13:06:29"
+   ],
+   "laws_checked": [
+    "direction of Step-19 letter inequality verified: Theta(C7)^5 >= Theta_w(H6) is lower bound; D2 is upper bound on P*/H6/Q only",
+    "W32.3 obstruction independently checked: any spectral point f<=theta pointwise has f(C7)=theta(C7); strict point must exceed theta on C7bar",
+    "exact alpha(C7 boxtimes C7bar)=7 witness confirms f(C7)f(C7bar)>=7"
+   ],
+   "exact_checks": [
+    "lead read-only audit outputs/weighted_c5_reduction_audit.md/json (sha256 recorded) quotes exact repo lines",
+    "Pod S w1 derived same result independently from primary sources (w1_weighted_c5/submission.md \u00a72.3, README \u00a7Reduction audit, outputs/summary.json lines 166-168)",
+    "DIAGNOSIS.md was corrected by root at 13:06:11; campaign PLAN.md and Pod S LEDGER/CALIBRATION/Pod E weighted-C5 track require relabelling 'not-a-proof-route'"
+   ],
+   "proof_obligation": "If a C7 upper bound is ever to be derived from weighted C5, a NEW upper-bound reduction linking Theta(C7) to Theta_w(P*)/Theta_w(H6) (or a new spectral point whose C7 value is controlled) must be proved; the existing D2/letter inequalities do not supply one. The weighted-pentagon gap C(C5,P*)<lambda(C5,P*) remains an independent open question (possible lower-bound/C23 route via sealing).",
+   "minimal_obstruction": "The only H6-C7 link is the lower-bound direction Theta(C7)^5>=Theta_w(H6); D2 bounds weighted pentagon quantities above, not Theta(C7). Zuiddam duality cannot produce a C7-window point from a weighted-blow-up gap unless Theta(C7)<theta is already known. W32.3: theta-strengthenings pointwise <=theta give exactly theta on C7.",
+   "prior_art": [
+    "Step-19 primary synthesis; Step-21 Bridge A error; W-01 README error; corrected campaign DIAGNOSIS 13:06."
+   ],
+   "notes": [
+    "Pod E TRMI(1/8) and EOH(9/20,1/2) C1/SP/G2 candidates are unaffected; Pod E weighted-C5 corner entropy track and Pod S S0 are relabelled not-a-proof-route for the strict C7 upper bound.",
+    "Final relabel status 13:08: Pod S LEDGER/OBJECT/BLOCKER/POD_REPORT corrected (13:06-13:07); Pod S CALIBRATION.md:52-54 still stale; Pod E OBJECT/POD_REPORT corrected; campaign DIAGNOSIS corrected 13:06:11; campaign PLAN lines 33-35,49-52 still need relabel."
+   ],
+   "claims_solution": false
+  }
+ ]
+}

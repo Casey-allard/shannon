@@ -1,0 +1,48 @@
+{
+  "member": "c7-pod-e",
+  "role": "pod lead (entropy / global optimization / proportional rank)",
+  "timeline": "tree-6be26c8968d658d3",
+  "shared_task": "task-49",
+  "status": "synthesis + independent calibration",
+  "candidate_name": "Pod E joint phase-0 object set: (A) all-n entropy/global-minimizer floor (SP/ED, two-replica variants); (B) type-adaptive weighted-C5 corner entropy; (C) mixed Lovasz-Motzkin superadditive envelope Theta_mix(theta)",
+  "definition": "See root OBJECT.md: m_n(s)=min_{p in Delta} p^T (I+sA(C7))^{tensor n} p; Delta_n(s;p)=(H(p)+log m_n(s))/n; D_n(s)=min over global minimizers; C(C5,P) vs lambda(C5,P) fixed-type capacity/theta-corner entropy; Psi_{d,k}=1/min_p p^T L_{u1}^{tensor(d-k)} otimes (I+A)^{tensor k} p and Theta_mix(theta)=sup_d Psi_{d,theta d}^{1/d}.",
+  "laws": [
+    "R30-1: (1/n) log alpha_n = log vartheta - int_{u1}^1 Lambda_n(s) ds/s; interval entropy floor D_n(s)>=c on [s1,s2] subset (u1,1) implies Theta(C7)<vartheta.",
+    "C5 calibration: Theta(C5)=sqrt5=vartheta(C5), C(C5,U)=lambda(C5,U)=log sqrt5; even powers D_{2k}(u1)=0.",
+    "W32.3 window: any spectral point with phi(C5)=sqrt5 and phi(C7)<vartheta must have phi(bar C7) in (2.109916264, sqrt5].",
+    "G27 positive control: Theta(G27)<=7<9=vartheta(G27) (record).",
+    "Mixed-LM: supermultiplicativity Psi_{d1+d2,k1+k2} >= Psi_{d1,k1}Psi_{d2,k2}; f(theta)=log Theta_mix(theta) concave, f(0)=log vartheta, f(1)=log Theta; tensor floor Psi_{d,k}>=vartheta^{d-k} alpha_k; conditional affineness under discrete convexity of k->log Psi_{d,k}."
+  ],
+  "calibration": [
+    {"test": "exact constants s7, u1, vartheta(C7)=3.317667207394096, vartheta(C5)=sqrt5", "result": "exact polynomial + float verified", "artifact": "members/c7-pod-e/outputs/lead_constants.json"},
+    {"test": "n=1 m_1(3/5) over all 127 supports (Fraction)", "result": "31/101, support {0,1,2,3,5}, weights (25,10,10,25,31)/101", "artifact": "members/c7-pod-e/outputs/lead_constants.json"},
+    {"test": "W_{u1}-theta^{-1}J PSD at n=1,2", "result": "min eig -3.4e-16, -1.4e-15 (numeric)", "artifact": "members/c7-pod-e/outputs/lead_constants.json"},
+    {"test": "weighted-C5 alpha_w, diagonal code weight", "result": "367; 134753; |q|=742", "artifact": "members/c7-pod-e/outputs/lead_constants.json"},
+    {"test": "mixed-LM beta=1 discrete convexity of k->log Psi_{d,k}", "result": "holds numerically d=2,3,4 (slopes increasing)", "artifact": "members/c7-pod-e/README.md"},
+    {"test": "C5 theta-body entropy SDP (lead)", "result": "lambda(C5,U)=log sqrt5=0.8047189574; lambda(C5,P*)=0.1417522505 (record 0.141752247105)", "artifact": "members/c7-pod-e/outputs/lead_lambda_c5.json"},
+    {"test": "G27 exact calibration (w5)", "result": "alpha(G27)=6, vartheta(G27)=9, rank(I-A)=7 => Theta in [6,7]", "artifact": "members/c7-e-w5/outputs/calibration_report.json"}
+  ],
+  "blocker": "See root BLOCKER.md. Primary candidate (A): all-n interval entropy floor / minimizer-rigidity; secondary (C): prove discrete convexity of k->log Psi_{d,k} for all d (or find strict violation); secondary (B): construct a new spectral point/corner not contained in TH at C7 with phi(C5)=sqrt5, or prove no such corner yields a strict gap.",
+  "artifacts": [
+    "POD_BRIEF.md",
+    "OBJECT.md",
+    "CALIBRATION.md",
+    "BLOCKER.md",
+    "LEDGER.md",
+    "ROSTER.json",
+    "POD_REPORT.md",
+    "POD_REPORT.json",
+    "members/c7-pod-e/README.md",
+    "members/c7-pod-e/submission.json",
+    "members/c7-pod-e/scripts/lead_constants.py",
+    "members/c7-pod-e/outputs/lead_constants.json"
+  ],
+  "claims": [
+    {"text": "vartheta(C7)=7cos(pi/7)/(1+cos(pi/7))=3.317667207394096; u1=1/(2cos(pi/7)); m_n(u1)=vartheta^{-n}", "status": "proof/record + numeric check", "evidence": "lead_constants.json; W6_SP"},
+    {"text": "m_1(3/5)=31/101 exact over all supports", "status": "exact", "evidence": "lead_constants.py Fraction enumeration"},
+    {"text": "Theta_mix(theta)=sup_d Psi_{d,theta d}^{1/d} for rational theta; log Theta_mix concave with endpoints log vartheta and log Theta(C7)", "status": "proof-sketch (supermultiplicativity + Fekete)", "evidence": "members/c7-pod-e/README.md"},
+    {"text": "If k->log Psi_{d,k} is discretely convex for all d then Theta_mix(theta)=vartheta^{1-theta}Theta(C7)^theta (Track M gives exactly Theta)", "status": "proof conditional on convexity lemma; numerically supported d=2,3,4", "evidence": "members/c7-pod-e/README.md"},
+    {"text": "Delta/I_q decreases .311 -> .0818 -> .0484 for n=1,2,3 at s=3/5; constant-beta two-replica inequality is asymptotically incompatible with a positive Delta floor and linear I_q", "status": "scaling diagnostic", "evidence": "members/c7-e-w4/outputs; members/c7-pod-e/README.md"}
+  ],
+  "notes": "Lead-level independent calibration; full worker results in members/c7-e-w1..w5 and root POD_REPORT."
+}

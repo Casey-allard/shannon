@@ -1,0 +1,72 @@
+{
+  "name": "c7-l-w5",
+  "role": "direct worker, Pod L (lower-bound / equality architecture)",
+  "direction": "Gauge/quotient codes, circular-orbit phase rounding, Fourier/Delsarte association-scheme lower-bound routes; valid embedding/quotient transfer laws replacing the false general homomorphism-monotonicity claim.",
+  "status": "completed with exact constructions, computer-assisted bounds and structural no-go results; no improvement of the certified corridor",
+  "claims": [
+    {
+      "id": "C1-transfer-laws",
+      "status": "proved (elementary)",
+      "statement": "G->H does NOT imply Theta(G)<=Theta(H) (C5->C3, K2->C5); theta is not homomorphism-monotone. Valid laws: subgraph H<=G => Theta(H)<=Theta(G); surjective graph homomorphism G->>H => Theta(H)<=Theta(G) (independent-set pullback); Theta(G⊠H)>=Theta(G)Theta(H). Hence H<=C7^d or H a homomorphic image of C7^d gives Theta(H)<=Theta(C7)^d and any code in H lifts to one in C7^d; upper-bound transfer H->>C7^d or C7^d<=H satisfies F(H)>=F(C7)^d for any homomorphism-monotone multiplicative F. Transfer gives no free asymptotic rate."
+    },
+    {
+      "id": "C2-eigen-Delsarte",
+      "status": "proved reduction + computer-checked n<=5",
+      "statement": "C7^d=Cay(Z7^d, {-1,0,1}^d\\{0}) has eigenvalues prod_i(1+2cos(2a_i pi/7))-1, degree 3^d-1, lambda_min=-0.8019377*3^(d-1)-1; ratio bound at d=1 equals theta(C7)=3.3176672073940954. The Delsarte LP over signed-permutation orbit types equals the Lovasz theta SDP of the abelian Cayley graph, hence LP_n=theta(C7)^n. Computed LP_n=3.317667, 11.006916, 36.517283, 121.152193, 401.942659 for n=1..5 (ratio 1.000000000); C5 calibration LP_n=5^(n/2), n=1..4."
+    },
+    {
+      "id": "C3-Delsarte-gap",
+      "status": "computer-assisted exact/float; structural explanation",
+      "statement": "LP_n > alpha(C7^n) at n=1..5 (3.3177 vs 3; 11.0069 vs 10; 36.517 vs 33; 121.152 vs 108; 401.943 vs >=367), whereas C5 has alpha(C5^2)=5=theta^2. Complementary slackness at n=2 forces fractional inner-distribution support on six orbit types with positive dual weights on five dual types; integral {0,1} optimal designs do not exist. C7 equality Theta=theta would require asymptotic saturation of a fractional LP optimum; no design from the dual is available."
+    },
+    {
+      "id": "C4-appendix-A",
+      "status": "computer-assisted exact (HiGHS + integer verification)",
+      "statement": "For N=382,d=5, slopes (7,49,343,2401,16807), phases (0,14,83,220,379): 382 distinct images; conflict graph has 31 edges, max degree 3, non-circulant; the 20 deleted labels form a vertex cover; remaining 362 words pairwise independent; exact MILP maximum independent set = 362. Rate 362^(1/5)=3.2489401724 < 367^(1/5)=3.2578659668 < certified lower bound 3.2588407547. (Appendix A all-phase upper bound 362 quoted from rowdep.txt, not re-proved.)"
+    },
+    {
+      "id": "C5-averaging-rounding",
+      "status": "proved averaging theorem + exact finite scan",
+      "statement": "For x_i(v)=floor((7^(i+1)v+h_i)/N) mod 7 with uniform random independent phases, expected conflicting pairs E(d,N)=sum_{t=1}^{N-1}(N-t) prod_i p_i(t) with p_i(t)=((N-s_i)1_{k_i mod7 in {0,1,6}} + s_i 1_{(k_i+1) mod7 in {0,1,6}})/N, a_i t=k_i N+s_i. Hence some phases give a code of size at least N-E and rate >= (N-E)^(1/d). Best scanned d<=8: d=5,N=382: E=32.94, N-E=349.0600, rate 3.225373482; d=6,N=905 rate 3.042970; d=7,N=3154 rate 2.932800; d=8,N=6337 rate 2.921631; d=3 rate 2.998221; d=4 rate 2.908296. All below 3.2588407547."
+    },
+    {
+      "id": "C6-quotients",
+      "status": "computer-assisted exact for d=2..4; sampled for d=5",
+      "statement": "Translation-invariant codes (unions of cosets of H<=Z7^d, H∩B={0}): full enumeration gives maxima 7 (d=2), 28 (d=3), and for d=4 a verified 105-word code from H=<(1,2,6,1)> and a 15-point independent set in the 343-vertex quotient; dim2 gives lift 98, dim3 none; hence max 105 for d=4 given alpha(C7^4)=108. For d=5 the explicit [5,3] parity-check code has 343 words and its quotient is complete (48/48 connections) so its lift is exactly 343; samples: 300 random dim2 subgroups greedy alpha(Q)<=6 (lift<=294), 40 random dim1 lines greedy alpha<=38 (lift<=266)."
+    },
+    {
+      "id": "C7-shell-gauge",
+      "status": "computer-assisted exact (MILP + pairwise verification)",
+      "statement": "Codes invariant under the full signed-permutation group (C2)^d rtimes S_d: maximum size 3^d for d=2,3,4,5, uniquely realized by {0,+-2}^d (rates all exactly 3). Sign-flip-invariant maximum also 3^d for d=2,3,4. All far below 3.25884."
+    }
+  ],
+  "evidence": [
+    "outputs/lp_delsarte.json",
+    "outputs/delsarte_support.json",
+    "outputs/delsarte_support.txt",
+    "outputs/quotient_codes.json",
+    "outputs/quotient_codes.log",
+    "outputs/union_cosets_n4_105.json",
+    "outputs/circular_rounding.json",
+    "outputs/appendix_A_362_code.txt",
+    "outputs/averaging_scan.json",
+    "scripts/lp_delsarte.py",
+    "scripts/delsarte_analysis.py",
+    "scripts/quotient_codes.py",
+    "scripts/circular_rounding.py",
+    "scripts/averaging_scan.py",
+    "README.md"
+  ],
+  "blockers": [
+    "No explored route raises the lower bound: Delsarte LP equals theta^n (fractional, not integral); circular phase rounding at d=5 capped at 362 (rate 3.24894); phase-averaging bound peaks at 3.22537; gauge-invariant codes rate 3; small-d quotient codes at most finite alpha.",
+    "No proof that arbitrary-slope / arbitrary-N cyclic phase roundings fail to approach theta; only power-7 slopes for d<=8 and heuristic slope search at d=5 (power-7 E=32.94 is a local optimum) were tested.",
+    "d=5 quotient search is sampled, not exhaustive (~70k independent dim2 subgroups not all classified); exact alpha(C7^5) is open (LP bound 401.942659, record 367).",
+    "Transfer via homomorphisms cannot provide a new asymptotic lower rate by the valid monotonicity laws; any strict upper transfer needs a non-theta/multiplicative bound stronger than theta on a cover of C7^d."
+  ],
+  "next_steps": [
+    "Classify quotient graphs Q_H under GL(d,7) and compute exact alpha via symmetry-reduced MILP; extend to d=5 dim2/1 exhaustively.",
+    "Prove an integrality/rate obstruction for phase-rounding images for arbitrary slopes (or find non-power-7 slopes with smaller expected conflict E).",
+    "Turn the Delsarte n=2 complementary-slackness support condition into an exact finite integrality lemma explaining the C7-vs-C5 discrepancy.",
+    "Test union-of-cosets structures with non-translation group actions and non-symmetric gauges; check whether any structured family can reach 368 in d=5 or 1198 in d=6."
+  ]
+}

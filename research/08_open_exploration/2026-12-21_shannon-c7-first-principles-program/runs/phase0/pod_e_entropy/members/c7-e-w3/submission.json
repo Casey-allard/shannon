@@ -1,0 +1,134 @@
+{
+  "member": "c7-e-w3",
+  "role": "Track M worker: mixed Lovasz-Motzkin proportional-rank kernel (definition sheet, exact/numerical lab data d<=6, all-d non-DNN obstruction, single missing all-d lemma)",
+  "status": "partial",
+  "candidate_name": "Mixed Lovasz-Motzkin proportional-rank family Theta_mix(theta): conditional exact obstruction (discrete convexity (L) => affineness) plus isolated missing all-d non-DNN lemma M2",
+  "definition": "C7 on Z_7, u1=1/(2cos(pi/7))=0.5549581320873712, vartheta=7cos(pi/7)/(1+cos(pi/7))=3.3176672073940954. L_{u1}=I+u1*A(C7) (entries 1 on diag, u1 on cycle neighbours, 0 else; PSD rank 5). Q_{C7}=W_1=I+A(C7) (entries 1 on closed neighbourhood, 0 else; indefinite). W_beta=I+beta*A(C7), beta>=1. M_{d,k}(beta)=L_{u1}^{otimes(d-k)} otimes W_beta^{otimes k}; M_{d,k}=M_{d,k}(1). Psi_{d,k}(beta)=1/min_{p in Delta(V^d)} p^T M_{d,k}(beta) p. Theta_mix(theta)=lim_{d->infty,k/d->theta} Psi_{d,k}(1)^{1/d}, g(theta)=log Theta_mix(theta). h_d(theta)=d^{-1} log Psi_{d,floor(theta d)}. Canonical family is beta=1.",
+  "laws": [
+    "Soundness: alpha(C7^{boxtimes d}) <= Psi_{d,k}(beta) <= vartheta^d for all beta>=1. Proof: uniform on a max independent set gives p^T M p = 1/alpha_d; L_{u1}-(1/vartheta)J is PSD, hence L^{otimes d} >= vartheta^{-d} J^{otimes d} and uniform attains min p^T L^{otimes d} p = vartheta^{-d}, while M >= L^{otimes d} entrywise.",
+    "Monotonicity: beta -> Psi nonincreasing; k -> Psi_{d,k} nonincreasing; Psi_{d,0}=vartheta^d, Psi_{d,d}=alpha_d.",
+    "Supermultiplicativity: Psi_{d1+d2,k1+k2}(beta) >= Psi_{d1,k1}(beta) Psi_{d2,k2}(beta), via product distributions; log Psi is superadditive on {(d,k):0<=k<=d}.",
+    "Product/chord lower bound: Psi_{d,k} >= vartheta^{d-k} alpha_k. Taking k/d->theta gives g(theta) >= (1-theta)log vartheta + theta log Theta.",
+    "Recorded upper bound (U21-2a, K2-cover): Psi_{d,k} <= (7/2)^{d-k} alpha_k, hence g(theta) <= min(log vartheta, (1-theta)log(7/2)+theta log Theta). Elementary upper bound Psi<=vartheta^d proved.",
+    "Concavity/Fekete: g(theta)=log Theta_mix(theta) is concave, continuous, nonincreasing on [0,1], with g(0)=log vartheta (Theta_mix(0)=vartheta) and g(1)=log Theta (Theta_mix(1)=Theta).",
+    "Sandwich (restated): Theta(C7) <= Theta_COP(alpha_theta) <= Theta_mix(theta) <= vartheta. The two elementary ends are proved; Theta<=Theta_COP<=Theta_mix is recorded U21-1 Bridge 1 (Hoeffding convex ordering).",
+    "Only interior proportional regime survives: fixed k (theta=0) gives only vartheta, fixed deficiency d-k (theta=1) gives only Theta, k=d gives alpha_d; strict improvement must have 0<theta<1 with both k and d-k -> infinity.",
+    "Affineness criterion: g affine <=> g(theta)=(1-theta)log vartheta+theta log Theta <=> correlation surplus eps_{d,k}=log Psi_{d,k}-[(d-k)log vartheta+log alpha_k] satisfies eps_{d,k}=o(d) on every proportional ray. g is both concave and >= chord; a strict concave gap is equivalent to limsup eps_{d,k}/d>0.",
+    "Conditional theorem: if (L) discrete convexity k->log Psi_{d,k} on {0,...,d} holds for every d (equiv Psi_{d,k}^2 <= Psi_{d,k-1}Psi_{d,k+1}, equiv k->log min_p p^T M_{d,k}p concave), then g(theta) <= (1-theta)log vartheta+theta log Theta, hence g is affine and Theta_mix(theta)=vartheta^{1-theta}Theta^theta; Track M then gives only Theta (exact obstruction, no strict-gap lever).",
+    "DNN tightness: with X_Lov the Lovasz theta matrix (Tr X_Lov=1, X_Lov>=0, zero on edges, <J,X_Lov>=vartheta), <L,X_Lov>=<Q,X_Lov>=1, so <M_{d,k}, X_Lov^{otimes d}>=1; the DNN dual can only certify Psi_{d,k}<=vartheta^d.",
+    "C5 exact theorem: Psi_{d,k}(C5)=5^{d/2} for all d>=1, 0<=k<d, proved by explicit product distributions (upper bound trivial); at k=d it equals alpha(C5^{boxtimes d}) = 5^{d/2} (d even), 2*5^{(d-1)/2} (d odd)."
+  ],
+  "calibration": [
+    {
+      "test": "Exact algebraic identities in Q(u1): spectra/signs of L_{u1} and Q_{C7}, L_{u1}-(1/vartheta)J PSD, C5 spectrum, exact C5 mixed energies for d<=6",
+      "result": "L_{u1} PSD rank 5 eigenvalues 2.109916,1.692021(x2),0.554958(x2),0(x2); Q_{C7} indefinite eigenvalues 3,1.246980, -0.445042, -1.801938; all assertions exact in Fraction interval arithmetic",
+      "artifact": "scripts/01_exact_definitions.py; outputs/01_exact_definitions.json"
+    },
+    {
+      "test": "C5 mixed identity, new small cases (5,2),(5,3),(6,2),(6,3),(6,5)",
+      "result": "explicit feasible p give energies equal to 5^{-d/2} to <=1.1e-16; factor energies exact in Q(sqrt5); general proof for all k<d given in README Sec 4.3",
+      "artifact": "scripts/03_c5_exact.py; outputs/03_c5_exact.json"
+    },
+    {
+      "test": "C7 beta=1 mixed lab d<=6 (own tensor contractions + polish; prior w3 seeds disclosed as warm starts)",
+      "result": "lower-bound proxies: Psi_{2,1} in [10.317667207,10.434195979]; Psi_{3,1}=34.724870886; Psi_{3,2}=33.317667207; Psi_{4,2}=111.708450767; Psi_{4,3}=109.483017844; Psi_{5,1}=385.388215146; Psi_{5,2}=372.949180230; Psi_{5,3}=370.101339386; Psi_{5,4}=368.207750943; Psi_{6,1}=1278.589856644; Psi_{6,2}=1237.321265275; Psi_{6,3}=1227.873077094; Psi_{6,4}=1221.590780813; Psi_{6,5}=1217.583865114; Psi_{6,6}=1109. All are rigorous lower bounds on Psi, not exact values (except endpoints)",
+      "artifact": "scripts/02_c7_mixed_lab.py; outputs/02_c7_mixed_lab.json; outputs/02_c7_best_vectors.npz; outputs/02_run.log"
+    },
+    {
+      "test": "Proxy discrete convexity (log lower-bound slopes) at d=2..6",
+      "result": "slopes increasing at d=2,3,4,5 and d=6 for k<=4; d=6 last slope -0.09341 (violation at k=5->6 under proxies). d=2 rigorously proved from U21-2b upper 10.4341959791 < sqrt(10)*vartheta=10.4913848938; d>=3 open",
+      "artifact": "scripts/02_c7_mixed_lab.py; scripts/05_structure_checks.py; outputs/02_c7_mixed_lab.json; outputs/05_structure_checks.json"
+    },
+    {
+      "test": "DNN tightness identity and alpha_6 thresholds",
+      "result": "CLARABEL theta SDP: theta=3.31766721043, <L,X_Lov>=0.9999999999999, <Q,X_Lov>=0.9999999999999. (L) at d=6 forces alpha_6 >= 1111.7338979722 (trivial Psi_{6,4}<=vartheta^6=1333.5119773618) and >= 1120.5672476078 (K2-cover Psi_{6,4}<=1323); Lean record is 1109; best-proxy threshold 1213.5900924190",
+      "artifact": "scripts/05_structure_checks.py; outputs/05_structure_checks.json"
+    },
+    {
+      "test": "G27 positive control (SRG(27,10,1,5))",
+      "result": "spectrum 10^1,1^20,(-5)^6; alpha(G27)=6 by MILP with witness; vartheta=9; Psi_{1,0}=9, Psi_{1,1}=6, Psi_{2,0}=81 exact; product lower bounds Psi_{2,1}>=54, Psi_{2,2}>=36 reproduced by optimizer; PASS consistent with Theta(G27)<=7<9",
+      "artifact": "scripts/04_g27_control.py; outputs/04_g27_control.json; outputs/04_run.log"
+    }
+  ],
+  "blocker": "Single missing all-d lemma M2: there exist theta_0 in (0,1) and c>0 such that for all large d (k=floor(theta_0 d)) min_{p in Delta} p^T M_{d,k} p >= (vartheta+c)^{-d}, equivalently g(theta_0)<=log vartheta - c' (Theta_mix(theta_0)<vartheta). This is a non-decoupled, non-DNN all-d inequality, at least as strong as Theta(C7)<vartheta. Conditional obstruction: proving discrete convexity (L) for all d makes g affine (Theta_mix(theta)=vartheta^{1-theta}Theta^theta), so Track M yields no strict-gap lever; (L) at d=6 alone implies alpha(C7^6)>=1112 (trivial UB) or >=1121 (K2 UB), vs record 1109, so the least falsifier of (L) is a proof alpha(C7^6)<=1120 (or exact alpha_6=1109). Known sub-lemmas refuted as strict-gap sources: DNN (tight at vartheta^d), decoupled block covers incl. K2-cover/Koenig parity (U22-1 ceiling beta_r>=vartheta^r; K2^{ox2} ceiling 121.223670>vartheta^4; parity surplus O(1/alpha_k)), 30-state transfer matrix (fixed d=2,k=1,beta=inf only).",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_exact_definitions.py",
+    "outputs/01_exact_definitions.json",
+    "scripts/02_c7_mixed_lab.py",
+    "outputs/02_c7_mixed_lab.json",
+    "outputs/02_c7_best_vectors.npz",
+    "outputs/02_run.log",
+    "scripts/03_c5_exact.py",
+    "outputs/03_c5_exact.json",
+    "scripts/04_g27_control.py",
+    "outputs/04_g27_control.json",
+    "outputs/04_run.log",
+    "scripts/05_structure_checks.py",
+    "outputs/05_structure_checks.json",
+    "outputs/05_run.log"
+  ],
+  "claims": [
+    {
+      "text": "Soundness alpha_d <= Psi_{d,k}(beta) <= vartheta^d and supermultiplicativity Psi_{d1+d2,k1+k2}>=Psi_{d1,k1}Psi_{d2,k2}",
+      "status": "exact",
+      "evidence": "proved in README Sec 2.1,2.3; exact signs in scripts/01_exact_definitions.py"
+    },
+    {
+      "text": "g(theta)=log Theta_mix(theta) is concave, continuous, nonincreasing with g(0)=log vartheta, g(1)=log Theta; chord <= g <= min(log vartheta,(1-theta)log(7/2)+theta log Theta)",
+      "status": "proof-sketch",
+      "evidence": "proved concavity/endpoints in README Sec 2.4,3.1-3.2 via supermultiplicativity/Fekete; upper K2-cover inequality is recorded U21-2a (r>=2 step not independently re-proved here, numerically tested for small graphs)"
+    },
+    {
+      "text": "Conditional affineness: if k->log Psi_{d,k} is discretely convex for every d (L), then Theta_mix(theta)=vartheta^{1-theta}Theta^theta and Track M yields only Theta",
+      "status": "proof-sketch",
+      "evidence": "full proof in README Sec 3.4; only d=2 of (L) is rigorously proved (from U21-2b); d>=3 open"
+    },
+    {
+      "text": "d=2 discrete convexity is rigorous: Psi_{2,1}<=10.4341959791<sqrt(10)*vartheta=10.4913848938",
+      "status": "exact",
+      "evidence": "scripts/05_structure_checks.py; outputs/05_structure_checks.json (uses recorded U21-2b upper bound)"
+    },
+    {
+      "text": "(L) at d=6 forces alpha(C7^6)>=1112 (trivial upper Psi_{6,4}<=vartheta^6) and >=1121 (K2 upper Psi_{6,4}<=1323); proxy threshold ~1213.59; Lean record is 1109",
+      "status": "proof-sketch",
+      "evidence": "README Sec 3.4; scripts/01_exact_definitions.py and 05_structure_checks.py; uses rigorous lower bound Psi_{6,5}>=367*vartheta"
+    },
+    {
+      "text": "C7 beta=1 lower-bound proxies for d<=6 and their discrete convexity pattern (d=2..5 convex proxies, d=6 endpoint slope violation under proxies)",
+      "status": "numeric",
+      "evidence": "scripts/02_c7_mixed_lab.py; outputs/02_c7_mixed_lab.json; outputs/02_c7_best_vectors.npz. Feasible distributions only; not exact Psi values"
+    },
+    {
+      "text": "Psi_{2,1}(C7;1) lies in [7+vartheta=10.3176672074, 10.4341959791]; no feasible distribution reaching the upper endpoint was found in 4000+ basin-hopping trials",
+      "status": "numeric",
+      "evidence": "scripts/02_c7_mixed_lab.py; outputs/02_c7_mixed_lab.json; recorded upper bound U21-2b"
+    },
+    {
+      "text": "C5 exact identity Psi_{d,k}(C5)=5^{d/2} for all d>=1, 0<=k<d",
+      "status": "exact",
+      "evidence": "proof in README Sec 4.3; explicit new small checks (5,2),(5,3),(6,2),(6,3),(6,5) in scripts/03_c5_exact.py; outputs/03_c5_exact.json"
+    },
+    {
+      "text": "G27 control: alpha(G27)=6, vartheta(G27)=9, Psi_{1,0}=9, Psi_{1,1}=6, Psi_{2,0}=81 exact; feasible lower bounds Psi_{2,1}>=54, Psi_{2,2}>=36",
+      "status": "exact",
+      "evidence": "scripts/04_g27_control.py; outputs/04_g27_control.json"
+    },
+    {
+      "text": "DNN/PSD+nonneg dual is vartheta^d-tight because <X_Lov^{otimes d}, M_{d,k}>=1",
+      "status": "exact",
+      "evidence": "proof via <L,X_Lov>=<Q,X_Lov>=1 in README Sec 5.1; numeric verification CLARABEL in scripts/05_structure_checks.py"
+    },
+    {
+      "text": "Decoupled block-cover / K2-cover / r=1 Koenig parity lifting cannot yield an all-d strict sub-vartheta constant",
+      "status": "refuted",
+      "evidence": "prior U22-1: translation-invariant block cover requires beta_r>=vartheta^r and K2^{ox2} ceiling 121.223670>vartheta^4=121.152193; parity surplus O(1/alpha_k) (3811/33 at alpha=33). README Sec 5.2"
+    },
+    {
+      "text": "No all-d non-DNN inequality proving Theta_mix(theta)<vartheta for some theta was obtained; the track's target is isolated as missing lemma M2",
+      "status": "proof-sketch",
+      "evidence": "README Sec 5-6; finite lab data cannot establish an upper bound on Psi"
+    }
+  ]
+}

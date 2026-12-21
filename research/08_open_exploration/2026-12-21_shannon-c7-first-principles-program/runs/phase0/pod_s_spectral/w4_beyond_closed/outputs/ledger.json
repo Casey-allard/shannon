@@ -1,0 +1,151 @@
+{
+  "worker": "c7-pod-s/c7-s-w4",
+  "track": "genuinely new multiplicative graph parameters outside closed conic/rank families",
+  "certified_corridor": {
+    "Theta_lower": 3.2588407547461085,
+    "theta_C7": 3.3176672073940954,
+    "theta_C5": 2.23606797749979,
+    "theta_G27": 9.0
+  },
+  "candidates": [
+    {
+      "id": "NCRANK_FIT",
+      "name": "Free-skew-field (noncommutative) Haemers fitting rank H_nc^F",
+      "definition": "H_nc^F(G) = min rank_K(M) over matrices M in M_n(F<x_1,...,x_m>) with M_ii != 0 and M_ij=0 for i!=j non-edges; rank_K is the inner rank over the universal skew field of fractions K of the free algebra.",
+      "laws": {
+        "validity": "PROVED: alpha(G) <= H_nc^F(G) (M[I,I] invertible over K for every independent set I).",
+        "submultiplicativity": "PROVED via the collapse theorem H_nc^F = H^F (classical Haemers minrank) and the classical Kronecker construction.",
+        "monotonicity": "NOT needed for the obstruction; inherited from the classical Haemers bound only to the extent that bound is monotone.",
+        "normalization": "H_nc(K_n)=1, H_nc(Kbar_n)=n (rank-type normalization)."
+      },
+      "collapse_theorem": "H_nc^F(G) = H^F(G) = min rank_F(A) over A in M_n(F) fitting G. Proof: generic scalar specialization of a fitting free-algebra matrix yields a fitting F-matrix of rank <= inner rank; constant matrices give the reverse inequality. Fractional/blowup version: inf_k H_nc^F(G[Kbar_k])/k = H_f^F(G).",
+      "values": {
+        "C5": 3,
+        "C7": 4,
+        "G27_upper": 7,
+        "fractional_C5": 2.5,
+        "fractional_C7": 3.5
+      },
+      "status": "KILLED",
+      "kill_reason": "Collapses exactly to ordinary Haemers minrank; on C7 value 4 and fractional value 7/2=3.5 > theta(C7). No new spectral point."
+    },
+    {
+      "id": "NCRANK_BLOWUP_WEIGHTED",
+      "name": "Fractional/weighted/blow-up noncommutative fitting rank",
+      "definition": "H_nc,f^F(G)=inf_{k>=1} H_nc^F(G[Kbar_k])/k; weighted multiplicities replace k by vertex weights.",
+      "laws": {
+        "validity": "PROVED via a-integer blow-up: alpha(G) <= H_nc^F(G[Kbar_k])/k.",
+        "multiplicativity": "PROVED for unweighted blowup via collapse to fractional Haemers H_f^F(G); weighted version inherits the weighted fractional-Haemers type-adaptive obstructions already recorded."
+      },
+      "values": {"C5": 2.5, "C7": 3.5},
+      "status": "KILLED",
+      "kill_reason": "Equals fractional Haemers H_f^F; C7 value 7/2 for every field (prior A21.1/all-field result), strictly above theta(C7)."
+    },
+    {
+      "id": "INTEGER_DICHOTOMY",
+      "name": "General integer/half-integer rank-type obstruction",
+      "definition": "Any phi: graphs -> Z with phi(G)>=alpha(G) and phi(G boxtimes H)<=phi(G) phi(H).",
+      "proof": "phi(C7)^2 >= phi(C7^2) >= alpha(C7^2)=10, so phi(C7)>=4 (integer) or >=7/2 (half-integer); both > theta(C7).",
+      "status": "PROVED META-OBSTRUCTION",
+      "kill_reason": "Kills all integer-valued multiplicative upper bounds (Boolean/tropical rank, slice/partition rank, orthogonal rank, plain Haemers, etc.) and all half-integer-valued ones without any monotonicity assumption."
+    },
+    {
+      "id": "SCHATTEN_UNITARY_NORM_FIT",
+      "name": "Unitarily invariant multiplicative matrix-norm fitting",
+      "definition": "For a unitarily invariant norm ||.|| multiplicative under Kronecker products: F_{||.||}(G)=inf{||M|| : M_ii=1 and M_ij=0 for i!=j non-edges}.",
+      "laws": {
+        "validity": "PROVED: |I| = ||I_|I||| <= ||M|| by compression monotonicity and the requirement ||I_k||>=k; equivalently one uses F^p for Schatten p.",
+        "submultiplicativity": "PROVED whenever ||.|| is Kronecker-multiplicative: product matrices fit G boxtimes H.",
+        "obstruction": "PROVED: for every diag-1 M, ||M|| >= (||I_n||/n) * ||M||_nuclear >= ||I_n||; hence F_{||.||}(G)=||I_n||>=n on every n-vertex graph. For Schatten p with power beta>=p the value is n."
+      },
+      "values": {"C5": ">=5", "C7": ">=7", "G27": ">=27", "nuclear_numeric": {"C5": 5.0, "C7": 7.0}},
+      "status": "KILLED",
+      "kill_reason": "Fitting value is graph-independent n (or c_n>=n): trace/nuclear domination; >theta already on C5/C7."
+    },
+    {
+      "id": "ABSOLUTE_AND_FROBENIUS_NORMS",
+      "name": "Absolute norms, Schatten/Frobenius powers, l_inf->2 and l_2->1 fitting",
+      "definition": "F_||.||(G)=inf diag-1 fitting ||M|| (or a power normalized so ||I_k||^beta>=k).",
+      "proof": "Absolute norms satisfy ||M||>=||I_n||>=n. For l_inf->2 and l_2->1: E_{sign x} ||Mx||_2^2 = ||M||_F^2 >= sum_i |M_ii|^2 = n; hence ||M||^2>=n, attained by I_n.",
+      "values": {"C5": 5, "C7": 7},
+      "status": "KILLED",
+      "kill_reason": "Value n on every n-vertex graph before even checking multiplicativity; in fact l_inf->2 and l_2->1 also fail exact Kronecker multiplicativity."
+    },
+    {
+      "id": "LPQ_NORM_FIT",
+      "name": "l_p -> l_q operator-norm fitting",
+      "definition": "F_{p,q}(G)=inf diag-1 fitting ||M||_{p->q} raised to the power 1/(1/q-1/p) when q<p to make identity norm grow from k^{1/q-1/p} to k.",
+      "identity_norms": "p=q or q>p: ||I_k||=1 (cannot bound alpha). (inf,1): ||I_k||=k. (2,1) and (inf,2): ||I_k||=sqrt(k).",
+      "exact_counterexamples": {
+        "(2,1)": "3x3 integer A,B with ||A||^2=11, ||B||^2=11, ||A(x)B||^2=129; ratio^2=129/121>1.",
+        "(inf,2)": "same transposed pair; ||A||^2=11, ||B||^2=11, ||A(x)B||^2=129.",
+        "(inf,1)": "H2=[[1,1],[1,-1]]: ||H2||=2, ||H2(x)H2||=8>4."
+      },
+      "status": "KILLED",
+      "kill_reason": "Growth norms are exactly non-multiplicative; p=q/q>p give no alpha growth; all classical norm fittings either exceed n or fail product law."
+    },
+    {
+      "id": "PSD_BOX",
+      "name": "PSD sign-rank / box parameter Phi_Box(G)=1+r_+(G)",
+      "definition": "r_+(G)=min{rank X : X positive semidefinite, X_uv<0 for every non-edge u!=v}; Phi_Box=1+r_+.",
+      "laws": {
+        "validity": "PROVED (Stage-27 Thm 3.1): alpha(G)<=Phi_Box(G).",
+        "multiplicativity": "FALSE; exact witness Phi_Box(C7^2)>=alpha(C7^2)=10>9=Phi_Box(C7)^2.",
+        "monotonicity": "not needed and not certified here."
+      },
+      "values": {
+        "C5": 3,
+        "C7": 3,
+        "C7_sq_interval": [10, 11],
+        "sqrt10": 3.1622776601683795,
+        "sqrt11": 3.3166247903554,
+        "G27_numerical": "r_+(G27)>=8 numerically (r=6,7 no strict negative; r=8 margin -0.1199), so Phi_Box(G27)~9 > 7"
+      },
+      "status": "DEAD AS SPECTRAL POINT; CONDITIONAL LEAD CB",
+      "kill_reason": "Fails submultiplicativity already C7->C7^2; finite-level Phi(C7^2)<=11 gives sqrt(11)<theta but no all-n closure; G27 value ~9 fails <=7 calibration."
+    },
+    {
+      "id": "CB_CONDITIONAL",
+      "name": "Even-power box-rank inequality (CB)",
+      "statement": "1 + r_+(C7^{boxtimes 2k}) <= 11^k for all integers k>=1.",
+      "implication": "alpha(C7^{2k}) <= 11^k for all k, hence Theta(C7)=lim_k alpha(C7^{2k})^{1/(2k)} <= sqrt(11)=3.3166247903554 < theta(C7).",
+      "evidence": "k=1 is implied by the verified rank-10 Gram witness for C7^2 (upper 11). No k>=2 computation or proof.",
+      "status": "OPEN CONDITIONAL LEAD",
+      "falsifier": "any k>=2 with 1+r_+(C7^{2k}) > 11^k; first nontrivial test k=2 (C7^4, 2401 vertices). Also if the box parameter grows at rate >sqrt(11), e.g. near theta=3.31767, CB fails."
+    },
+    {
+      "id": "FRACTIONAL_COVER_PACKING",
+      "name": "Fractional independence/clique-cover and LP packing-covering functionals",
+      "definition": "alpha_f(G)=max{sum x_i: x_i>=0, x_i+x_j<=1 for edges}; fractional clique cover chi_bar_f(G).",
+      "values": {"C5": 2.5, "C7": 3.5},
+      "proof": "For C7 the uniform LP solution/edge-sum dual gives alpha_f(C7)=chi_bar_f(C7)=7/2 exactly.",
+      "status": "KILLED",
+      "kill_reason": "Known spectral point values 7/2 > theta(C7)."
+    },
+    {
+      "id": "ENTROPY_GRAPH_CAPACITY",
+      "name": "Korner graph entropy / chromatic entropy / guessing number / alpha-star",
+      "status": "KILLED (prior closed families)",
+      "kill_reason": "All lock at alpha*(C7)=7/2 or log 7/2 rates; no below-theta point. See prior spectral_synth and STATE_SYNTHESIS."
+    },
+    {
+      "id": "QUANTUM_NONCOMMUTATIVE_GRAPH",
+      "name": "Noncommutative graph / quantum and tracial theta / Haemers / operator scaling capacity variants",
+      "definition": "S_G=span{|i><j|: ij in E(G)}; quantum theta, nc-graph Haemers bound, fractional real/complex/tracial Haemers, operator scaling capacity.",
+      "status": "KILLED (prior closed families + literature)",
+      "kill_reason": "Quantum theta and nc-graph/fractional/tracial Haemers bounds for classical C7 evaluate >= theta or >=7/2; operator scaling only computes nc-rank and hence collapses to the NCRANK_FIT theorem above."
+    },
+    {
+      "id": "INERTIA_HOFFMAN",
+      "name": "Inertia bound / Hoffman ratio bound",
+      "status": "NOT CANDIDATES",
+      "kill_reason": "Inertia bound is only supermultiplicative under strong product (cannot upper-bound Theta); Hoffman ratio bound equals theta on vertex-transitive C7 (not new)."
+    }
+  ],
+  "baseline_reference_values": {
+    "theta": {"C5": 2.23606797749979, "C7": 3.3176672073940954, "C7_sq": 11.006915699018139, "G27": 9.0},
+    "haemers_minrank": {"C5": 3, "C7": 4, "G27": 7},
+    "fractional_haemers": {"C5": 2.5, "C7": 3.5},
+    "alpha": {"C5": 2, "C7": 3, "C5_sq": 5, "C7_sq": 10, "G27": 6}
+  }
+}

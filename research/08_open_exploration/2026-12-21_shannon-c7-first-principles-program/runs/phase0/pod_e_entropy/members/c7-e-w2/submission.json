@@ -1,0 +1,102 @@
+{
+  "member": "c7-e-w2",
+  "role": "Pod E worker: weighted-C5 type-adaptive spectral points / convex-corner entropy functors",
+  "status": "obstruction",
+  "candidate_name": "Collective-handle (symmetrized-Bessel) theta entropy Lambda_coll, with asymmetric-handle extension Lambda_dir via M_n(U,P)",
+  "definition": "Let C5 have edges i~j iff j-i=+-1 mod 5, and let AG be its complement (edges distance 2). For an orthonormal representation U=(u_i) of AG (unit vectors, u_i perp u_j when i-j=+-2 mod 5), a rational type P with nP_i integral, and x in T_P^n, set v_x = tensor_t u_{x_t} and m_{P,n} = P_sym^n v_x = (1/n!) sum_{sigma in S_n} sigma(v_x) in Sym^n(C^d). Define Lambda_n(U,P) = -(1/n) log ||m_{P,n}||^2, B_n^{coll}(U,P)=||m_{P,n}||^{-2}, Lambda_coll(U,P)=liminf_n Lambda_n(U,P), and Lambda_coll(G,P)=inf_U Lambda_coll(U,P). For real U with Gram G_ij=<u_i,u_j>>=0: lambda_U(P)=min_{pi: marginals P}[2H(P)-H(pi)-sum pi_ij log G_ij]=min_pi[I(pi)-sum pi log G]. Asymmetric extension: M_n(U,P)=max_{||w||=1} min_{x in T_P^n} |<w,v_x>| and Lambda_dir(U,P)=liminf_n -(2/n) log M_n(U,P).",
+  "laws": [
+    "L1 all-n validity [proved]: for every independent code C subset C5^n[T_P^n], |C| <= ||m_{P,n}||^{-2}; hence C(C5,P) <= Lambda_coll(U,P) for every U and C(C5,P) <= Lambda_coll(C5,P).",
+    "L2 normalization/perfect graphs [proved after collapse]: Lambda_coll(U,P)=lambda_U(P), the CKLMS entropy of TH(AG); f_coll(K1)=1 and f_coll agrees with vartheta on perfect graphs.",
+    "L3 corner entropy [proved]: P -> lambda(G,P) is the CKLMS entropy of the convex corner C_f(G)=TH(AG), hence satisfies Vrana (P1)-(P4) and the corner functor satisfies (C1)-(C4); Lambda_coll(G,.) equals it, hence is concave and satisfies the same axioms.",
+    "L4 strong-product/monotonicity [proved]: f_coll(G)=max_P exp(Lambda_coll(G,P))=vartheta(G), which is multiplicative under strong product and monotone under cohomomorphisms.",
+    "L5 uniform-C5 calibration [exact]: Lambda_coll(C5,U)=log sqrt(5), f_coll(C5)=sqrt(5) (Q(sqrt5) arithmetic certificate).",
+    "W32.3 screen: any new spectral point phi with phi(C5)=sqrt(5), phi(C7)<vartheta(C7) must have phi(C7bar) in (7/vartheta_7, sqrt(5)] = (2.109916264174742, 2.23606797749979]; our collapsed point sits at the theta boundary 7/vartheta_7, so no window point is produced."
+  ],
+  "calibration": [
+    {
+      "test": "uniform C5 exact calibration",
+      "result": "Lambda_coll(C5,U)=log sqrt(5)=0.8047189562170501 exactly; f_coll(C5)=sqrt(5). Coupling numerics 0.804718946724 vs log sqrt5.",
+      "artifact": "outputs/02_exact_calibration.json; outputs/01_collective_collapse.json"
+    },
+    {
+      "test": "weighted pentagon constants",
+      "result": "alpha_w=367 exact enumeration; alpha_w^2=134753 exact diagonal code; alpha_w^3=49475407 record; theta_w=367.5885577389 record (SCS 367.588557739465, CLARABEL 367.588557793704); p*=(0.70090333,0.01318373,0.01022755,0.00845038,0.26723501) from SCS.",
+      "artifact": "outputs/01_collective_collapse.json"
+    },
+    {
+      "test": "Marton lambda at p* and collapse identity",
+      "result": "record lambda(C5,p*)=0.141752247105; SDP H_{TH(AG)}(p*)=0.141752251876; optimal rep direct handle value 0.141752252923; coupling value 0.141752239975; |diff|<1.3e-8.",
+      "artifact": "outputs/01_collective_collapse.json; scripts/01_collective_theta_collapse.py"
+    },
+    {
+      "test": "C7/C7bar/G27 scalar controls for f_coll=vartheta",
+      "result": "f_coll(C7)=vartheta_7=3.317667207394096 (>=3, >=sqrt(10)=3.162277660, not <vartheta); f_coll(C7bar)=7/vartheta_7=2.109916264174742; product=7; f_coll(G27)=9=theta(G27) so the <=7 control fails as expected for theta. W32.3 open window not entered.",
+      "artifact": "outputs/04_scalar_calibration.json"
+    },
+    {
+      "test": "W-01 calibration distinction",
+      "result": "H_f(C5)=5/2=2.5 != sqrt(5)=2.2360679775: exact calibration failure, not a proof that the type-refined fractional-Haemers refinement cannot be <lambda at some non-uniform type.",
+      "artifact": "outputs/02_exact_calibration.json; README.md section 7"
+    },
+    {
+      "test": "asymmetric-handle symmetrization lemma SL, finite types",
+      "result": "For 11 representative types at n<=4 (up to 6 words, all sign patterns) M_n(U,P)=||m_{P,n}|| to solver tolerance (max |M_n/||m||-1| < 1.2e-9). No counterexample; SL open for all n.",
+      "artifact": "outputs/03_asymmetric_handle_tests.json; scripts/03_asymmetric_handle_tests.py"
+    }
+  ],
+  "blocker": "Exact obstruction for the symmetric collective handle: proved Lambda_coll(U,P)=min_{||c||=1} -sum_i P_i log |<u_i,c>|^2=lambda_U(P) (Bombieri-Fock norm asymptotics + Laplace on the sphere), hence Lambda_coll(C5,P)=lambda(C5,P) and f_coll=vartheta. The asymmetric extension is blocked by exactly one all-n lemma: the symmetrization lemma SL, M_n(U,P):=max_{||w||=1} min_{x in T_P^n} |<w,v_x>| = ||m_{P,n}|| for all n,U,P. If SL holds the asymmetric class also collapses; if M_n/||m|| is exponentially large along a sequence, Lambda_dir<lambda and the weighted-pentagon target C(C5,P)<lambda(C5,P) is open again.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_collective_theta_collapse.py",
+    "scripts/02_exact_qsqrt5_calibration.py",
+    "scripts/03_asymmetric_handle_tests.py",
+    "scripts/04_scalar_calibration.py",
+    "outputs/01_collective_collapse.json",
+    "outputs/02_exact_calibration.json",
+    "outputs/03_asymmetric_handle_tests.json",
+    "outputs/04_scalar_calibration.json"
+  ],
+  "claims": [
+    {
+      "text": "Finite-n collective-handle validity: for every n, orthonormal representation U of AG, type P, and independent type-P code C, |C| <= ||m_{P,n}||^{-2}.",
+      "status": "proof-sketch",
+      "evidence": "Bessel inequality in README section 5 step 1; uses m_{P,n}=P_sym^n v_x and S_n-invariance <m,v_x>=||m||^2."
+    },
+    {
+      "text": "Collapse theorem: lim_n -(1/n)log||m_{P,n}||^2 = min_{||c||=1} -sum_i P_i log |<u_i,c>|^2 = lambda_U(P), hence Lambda_coll(G,P)=lambda(G,P) (Marton) and f_coll=vartheta.",
+      "status": "proof-sketch",
+      "evidence": "README section 5 proof via Sym^n(C^d) ~ homogeneous polynomials, Bombieri-Fock norm integral, Laplace's method on the sphere; matches numerical optimal-rep check at p* (diff 1.3e-8) and uniform exact calibration."
+    },
+    {
+      "text": "Coupling variational formula: for real U with G_ij=<u_i,u_j>>=0, lambda_U(P)=min_{pi in Pi(P,P)} [2H(P)-H(pi)-sum pi_ij log G_ij] = min_pi [I(pi)-sum pi log G_ij].",
+      "status": "proof-sketch",
+      "evidence": "Permanent/word-pair counting and Stirling/Laplace in README section 5; numerically verified for a=1/2 circulating rep on four types and at p* optimal rep (README section 4-5, outputs/01)."
+    },
+    {
+      "text": "Uniform C5 calibration: Lambda_coll(C5,U)=log sqrt(5), f_coll(C5)=sqrt(5).",
+      "status": "exact",
+      "evidence": "Q(sqrt5) arithmetic: Gram eigenvalues sqrt5,(5-sqrt5)/2 (twice),0 (twice); rank 3; handle <u_i,c>^2=1/sqrt5 exact; outputs/02_exact_calibration.json."
+    },
+    {
+      "text": "Weighted constants: alpha_w=367, alpha_w^2=134753, alpha_w^3=49475407 (record), theta_w=367.5885577389 (record), p* from SCS, lambda(C5,p*)=0.141752247105 (record; our SDP 0.141752251876).",
+      "status": "numeric",
+      "evidence": "scripts/01_collective_theta_collapse.py; outputs/01_collective_collapse.json; exact alpha parts via integer enumeration/arithmetic."
+    },
+    {
+      "text": "C7/C7bar/G27 values of the collapsed object: f_coll(C7)=vartheta_7=3.317667207394096, f_coll(C7bar)=2.109916264174742, f_coll(G27)=9; no W32.3 window entry.",
+      "status": "exact",
+      "evidence": "exact formula for vartheta_7 and product 7; G27 record vartheta=9, Theta<=7; outputs/04_scalar_calibration.json."
+    },
+    {
+      "text": "W-01 logical distinction: H_f(C5)=5/2 != sqrt(5) is a calibration failure only; the non-uniform type-refined fractional-Haemers gap question is logically separate.",
+      "status": "exact",
+      "evidence": "5/2 vs sqrt5; recorded in README section 7 and outputs/02_exact_calibration.json."
+    },
+    {
+      "text": "Asymmetric-handle symmetrization lemma SL: M_n(U,P)=||m_{P,n}|| for all n,U,P.",
+      "status": "numeric",
+      "evidence": "11 representative types n<=4 checked by exhaustive sign-pattern SOCP; max deviation <1.2e-9; outputs/03_asymmetric_handle_tests.json. Open for all n."
+    }
+  ]
+}

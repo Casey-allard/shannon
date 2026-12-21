@@ -1,0 +1,47 @@
+== constants ==
+theta                 = 3.317667207394096
+R0=367^(1/5)          = 3.2578659667835166
+rM=M^(1/700)          = 3.258840854198368
+rho_side=max block rate= 3.2585882880711665 attained at k= 9
+theta-R0 = 0.05980124061057923 ; theta-rM = 0.0588263531957276 ; rM-R0 = 0.0009748874148516329
+log(theta/R0) = 0.018189517969143993 ; log(theta/rM) = 0.017890321626910243 ; log(rM/R0) = 0.00029919634223385074
+theta^700 / M = 274642.39231859054
+
+== single-level ceiling for the 10-position layout with at most N=22001 rows ==
+mu = log(N)/L = 0.014284061694075544 ; exp(mu)=N^(1/700) = 1.0143865663829048
+  bound with block rate R0: 3.304735471781  (<theta: True),  theta-bound=0.012932
+  bound with block rate rho_side: 3.305468184792  (<theta: True),  theta-bound=0.012199
+  bound with block rate rM: 3.305724384479  (<theta: True),  theta-bound=0.011943
+threshold block rate for reaching theta at fixed layout: rho_theta=theta*e^(-mu) = 3.270614297687536
+ratio (theta/(rho_side*N^(1/700)))^700 = 13.179140780711402
+ratio (theta/(R0*N^(1/700)))^700 = 15.391561313082535
+
+== iterated scaled layout: k=140 base blocks per output row ==
+from seed R0, L0=5, degree 140, M=22001: ceiling = 3.305075093874 <theta: True gap 0.012592113519953596
+   log-limit = log(R0)+log(N)/(5*(k-1)) = 1.19545919433876
+   i.e. R0 * N^(1/695) = 3.3050750938741422
+from reported level-1 rate rM, L1=700, degree 140, M=22001: ceiling = 3.259175759779 <theta: True gap 0.05849144761531333
+   i.e. rM * N^(1/97300) = 3.2591757597787825
+
+== row-multiplicity price needed to reach theta ==
+single level from rho_side: N >= (theta/rho_side)^700 = 289954.2763164369
+single level from R0:       N >= (theta/R0)^700      = 338629.74044909293
+iterated from R0 (695):      N >= (theta/R0)^695      = 309191.1547987287
+iterated from rM (97300):    N >= (theta/rM)^97300    = exp( 1740.7282942983666 )
+actual N=22001; ratios:
+  needed_single/22001 = 13.179140780711643
+  needed_iter_base/22001 = 14.053504604278382
+
+== headroom of the fixed-layout ceiling over the actual M ==
+single-level ceiling / rM = 1.014307949568516 ; in M units ^700 = 20839.172817741037
+theta^700 / ceiling^700 = 13.179140780711402
+2.746e5 is needed; allowed headroom (ceiling/M) = 20839.172817741037
+
+== per-level budget bookkeeping ==
+required extra log budget from R0 to theta: 0.018189517969143993
+paper single level contribution mu: 0.014284061694075544
+remaining after paper level: 0.0039054562750684488 ; paper tail (fixed M, k=140) = 0.00010276303377032766
+sum paper-level + tail = 0.014386824727845872 vs required 0.018189517969143993
+shortfall in log units: 0.0038026932412981215
+
+== exact sanity: 15.575061*786432-10813440 == 22426349568/15625

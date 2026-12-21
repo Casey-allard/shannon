@@ -1,0 +1,88 @@
+{
+  "name": "c7-l-w4",
+  "role": "direct worker, Pod L (exact calibration laboratory)",
+  "direction": "Exact calibration, small-power checks, weight-rule validation, and rate/break-even calculator",
+  "status": "complete_phase0_calibration_exact_arithmetic; no corridor movement; alpha(C7^3) upper bound cited from read-only Lean theorem rather than independently recomputed",
+  "claims": [
+    {
+      "id": "W4-C1",
+      "statement": "alpha(C7)=3 and alpha(C7^2)=10 are independently certified here by exact exhaustive integer search; explicit codes: {0,2,4} for d=1, 10 words for d=2 (45 pairs, 0 conflicts).",
+      "status": "computer-assisted exact (integer arithmetic)",
+      "evidence": ["outputs/exact_small_powers.json", "scripts/01_exact_small_powers.py"]
+    },
+    {
+      "id": "W4-C2",
+      "statement": "An explicit 33-word code in C7^3 is verified exactly (528 pairs, 0 conflicts), so alpha(C7^3)>=33. The matching upper bound alpha(C7^3)<=33 is the read-only pure-kernel Lean theorem ShannonC7/AlphaC7Cube.lean:5679 alpha_c7_pow3 (and line 5632 alpha_c7_pow3_le), literature Baumert et al. 1971; it was not independently recomputed by this worker.",
+      "status": "lower bound exact-verified; upper bound cited pure-kernel Lean theorem",
+      "evidence": ["outputs/exact_small_powers.json", "outputs/exact_small_powers.txt"]
+    },
+    {
+      "id": "W4-C3",
+      "statement": "C5 control: alpha(C5)=2 and alpha(C5^2)=5 are exact by exhaustive search; the 5-word code {(i,2i mod5)} is verified with 0 conflicts; 5^(1/2)=sqrt(5)=theta(C5). G27 contrast recorded: theta(G27)=9 but Theta(G27)<=7 via rank-7 Haemers certificate.",
+      "status": "C5 exact independently; G27 recorded from prior/Pod V exact audit",
+      "evidence": ["outputs/exact_small_powers.json", "outputs/theta_exact_brackets.json"]
+    },
+    {
+      "id": "W4-C4",
+      "statement": "Exact bitset implementation of Lemma 2.1 and weight rule (2): exhaustively 784 width-2 products of codes are codes and 306,936 row-pair separation tests have 0 mismatches; weight rule equals popcount on separated toy unions; mixed-width sample 100/100; layerwise neighborhood and toy parity-histogram checks pass. Real preprint certificate files are absent from the repo, so no large-instance validation was possible.",
+      "status": "toy-validated exact; real certificate validation unavailable",
+      "evidence": ["outputs/weight_rule_toys.json", "outputs/weight_rule_toys.txt", "scripts/02_weight_rule_toys.py"]
+    },
+    {
+      "id": "W4-C5",
+      "statement": "theta(C7) is the unique root of p(x)=x^3+7x^2-49x+49 in (7/3,7/2); exact 90-decimal rational bracket: lo/10^90 < theta < (lo+1)/10^90 with lo=3317667207394095392733208298072381371461931021996677379180551322005774435309330447712567427, verified by p(lo)<0<p(lo+1). Exact identities T7(c)+1=(c+1)(8c^3-4c^2-4c+1)^2 and q(x/(7-x))=7p(x)/(7-x)^3 certify theta=7cos(pi/7)/(1+cos(pi/7)). Exact floors floor(theta^d) for d=1..10 are 3,11,36,121,401,1333,4424,14677,48696,161557. Exact comparisons confirm 3<theta, 10<theta^2, 33<theta^3.",
+      "status": "proved/verified by exact integer and rational arithmetic",
+      "evidence": ["outputs/theta_exact_brackets.json", "outputs/theta_exact_brackets.txt", "scripts/03_theta_exact_brackets.py"]
+    },
+    {
+      "id": "W4-C6",
+      "statement": "Break-even rule: with a=outside contexts, b=inside contexts, W=aQ+b(J-Q)=bJ+(a-b)Q; lambda_brief=(a-b)/b, lambda_paper=b/(a-b) (paper weight lambda_paper J+Q); for DeltaJ<0<DeltaQ a change is profitable iff a/b>(DeltaQ-DeltaJ)/DeltaQ iff lambda_brief>(-DeltaJ)/DeltaQ iff lambda_paper<DeltaQ/(-DeltaJ). X^k tie prices lambda_paper exact for k=2..9: 367/16, 614859/32576, 175663735/11063328, 171114181925/12532860832, 4255674265211/354978934790, 32786344470655831/3040237320693831, 3402534344122180118/344443392604567233, 5537506256953123577723/605472251689347128896.",
+      "status": "exact rational; matches paper 6dp values for k=3..6; cross-checked w1",
+      "evidence": ["outputs/break_even_rate.json", "outputs/break_even_rate.txt", "scripts/04_break_even_rate.py"]
+    },
+    {
+      "id": "W4-C7",
+      "statement": "Observed primed ratios DeltaQ/(-DeltaJ) for k=3..6: 367/16, 616975/32576, 5513405/345924, 170813905007/12525875072; break-even lambda_brief c/g = 16/367, 32576/616975, 345924/5513405, 12525875072/170813905007. At placement price lambda_paper=15.575061: X3,X4 profitable, X5..X9 not; primed3,4,5 profitable, primed6 not; width-5 repeat break-even=55/4=13.75, exact change 22426349568/15625>0. Theta-price thresholds (weighted block count reaches theta^(5k)) are exact-bracketed for k=2..9; observed ratios exceed the theta paper-price for all listed k.",
+      "status": "exact rational, verified",
+      "evidence": ["outputs/break_even_rate.json", "outputs/break_even_rate.txt"]
+    },
+    {
+      "id": "W4-C8",
+      "statement": "Exact row-multiplicity thresholds to reach theta in ceiling models: N_min=289955 from rho_side=J9^(1/45) single-level; N_min=338630 from R0=367^(1/5) single-level; N_min=309192 for iterated R0 length695. At N=22001 both single-level ceilings are strictly below theta (exact integer comparisons). Exact rate ordering of all 12 physical side codes has best J9^(1/45).",
+      "status": "exact integer thresholds certified with rational theta bracket",
+      "evidence": ["outputs/break_even_rate.json", "outputs/break_even_rate.txt"]
+    },
+    {
+      "id": "W4-C9",
+      "statement": "Cross-worker exact rechecks: w1 switch prices and primed ratios agree, placement arithmetic agrees, w1's M is arithmetically consistent with preprint's printed root bracket; all five w2 dissociated-set witnesses verify exactly; w3 theta decimal lies in my exact bracket; w5 known_alpha table matches exact values and k4_108/k5_367 witnesses verify.",
+      "status": "independent exact recheck of read-only sibling outputs",
+      "evidence": ["outputs/cross_worker_recheck.json", "outputs/cross_worker_recheck.txt", "scripts/05_cross_worker_recheck.py"]
+    }
+  ],
+  "evidence": [
+    "README.md",
+    "scripts/01_exact_small_powers.py",
+    "scripts/02_weight_rule_toys.py",
+    "scripts/03_theta_exact_brackets.py",
+    "scripts/04_break_even_rate.py",
+    "scripts/05_cross_worker_recheck.py",
+    "outputs/exact_small_powers.json",
+    "outputs/weight_rule_toys.json",
+    "outputs/theta_exact_brackets.json",
+    "outputs/break_even_rate.json",
+    "outputs/cross_worker_recheck.json",
+    "outputs/SHA256SUMS.txt"
+  ],
+  "blockers": [
+    "No bpz_seed.json / rules.json / code.json / rectangles.json / exchanges.txt in the read-only repository, so weight/separation cannot be checked on a real preprint instance; only exact toy validation is available.",
+    "alpha(C7^3) <= 33 is cited from the repo pure-kernel Lean theorem alpha_c7_pow3 (and literature); independent exact recomputation was not completed (raw max-clique run did not finish quickly; HiGHS MILP gave incumbent 33, dual bound 37, not a proof).",
+    "All work is finite calibration; no statement about Theta(C7) beyond the known corridor is proved.",
+    "OBJECT.md lines ~140-143 invert the a/b labels relative to its weight formula; with a=outside, b=inside the formula is bJ+(a-b)Q. Numerically consistent if read as inside/outside respectively."
+  ],
+  "next_steps": [
+    "Lead: cite W4-C1..C9 and exact brackets in OBJECT.md/CALIBRATION.md; fix the a,b label inversion in OBJECT.md.",
+    "If the preprint certificate bundle becomes available in the read-only repo, validate weight rule (2) and separation on its real small rows using scripts/02 primitives.",
+    "Optionally have Pod V replay the read-only Lean theorem alpha_c7_pow3 (or an independent exact max-clique certificate) to upgrade the cited upper bound on alpha(C7^3) to an independently audited one.",
+    "No further finite lower-bound polishing is requested from this calibration worker; exact break-even/rate calculator is ready for any candidate (J,Q,a,b)."
+  ]
+}

@@ -1,0 +1,359 @@
+{
+ "worker": "c7-s-w1",
+ "pod": "c7-pod-s",
+ "topic": "weighted-C5 / type-adaptive route; reduction audit; lambda constants; pinned theta/Haemers functional",
+ "conventions": {
+  "log": "natural logarithm",
+  "C5": "vertices 0..4, edges (i,i+1 mod 5)",
+  "q": [
+   359,
+   19,
+   8,
+   8,
+   348
+  ],
+  "sum_q": 742,
+  "Pstar_theta_optimal": [
+   0.7009033385,
+   0.013183724,
+   0.0102275579,
+   0.0084503708,
+   0.2672350087
+  ],
+  "Pstar_q_normalized_WRONG_for_theta_optimum": [
+   0.4838274932614555,
+   0.025606469002695417,
+   0.01078167115902965,
+   0.01078167115902965,
+   0.46900269541778977
+  ],
+  "lambda_definition": "Marton theta-body entropy H_{TH(C5)}(P) = H(P)+max_{x in TH(C5)} sum P_i log x_i (edge-orthogonal theta body / H22 SDP)."
+ },
+ "lambda": {
+  "U": {
+   "lambda_exact": 0.8047189562170501,
+   "lambda_SDP": 0.8047189562179924,
+   "H": 1.6094379124341005
+  },
+  "P2": {
+   "P": [
+    0.2857142857142857,
+    0.14285714285714285,
+    0.14285714285714285,
+    0.14285714285714285,
+    0.2857142857142857
+   ],
+   "lambda_SDP": 0.7599959552859448,
+   "lambda_dual": 0.7599959552855051,
+   "dual_w": [
+    1.0000000116733612,
+    0.6072237870628134,
+    0.538796260150537,
+    0.6072237739278922,
+    1.0
+   ],
+   "H": 1.5498260458782016
+  },
+  "Pstar": {
+   "P": [
+    0.7009033385,
+    0.013183724,
+    0.0102275579,
+    0.0084503708,
+    0.2672350087
+   ],
+   "lambda_SDP": 0.14175224672526254,
+   "lambda_dual_at_q": 0.14175224721515,
+   "H": 0.7460183044889472,
+   "lambda_other_convention_sigmaP": 0.6042660578658986
+  }
+ },
+ "weighted_theta": {
+  "theta_w_Pstar_CLARABEL": 367.5885577388696,
+  "theta_w_Pstar_SCS": 367.58863521258434,
+  "theta_w_uniform": 2.2360679774997916,
+  "exact_rational_bracket_Pstar": {
+   "lo_fraction": "220553120194686517/600000000000000",
+   "hi_fraction": "1148716563/3125000",
+   "lo_float": 367.58853365781084,
+   "hi_float": 367.58930016
+  },
+  "fifth_root_Pstar": 3.2589102247718817,
+  "p_from_SDP": [
+   0.7009033290580171,
+   0.013183725049150642,
+   0.010227554822535378,
+   0.008450376152177879,
+   0.267235014918119
+  ],
+  "p_record": [
+   0.7009033385,
+   0.013183724,
+   0.0102275579,
+   0.0084503708,
+   0.2672350087
+  ],
+  "max_abs_p_diff": 9.441982862234966e-09
+ },
+ "exact_weighted_alpha": {
+  "alpha_m1": 367,
+  "alpha_m2": 134753,
+  "alpha_m3": 49475407,
+  "m3_milp_status": 0,
+  "m3_mip_gap": 0.0,
+  "rates": {
+   "1": {
+    "alpha_w": 367,
+    "rate_per_block": 367.0,
+    "rate_per_C7_coordinate": 3.257865966783516,
+    "share_rate_over_theta_w": 0.9983988681734536,
+    "share_mass_over_theta_w_pow_m": 0.9983988681734536
+   },
+   "2": {
+    "alpha_w": 134753,
+    "rate_per_block": 367.0871831050493,
+    "rate_per_C7_coordinate": 3.2580207372932457,
+    "share_rate_over_theta_w": 0.9986360439592984,
+    "share_mass_over_theta_w_pow_m": 0.997273948294678
+   },
+   "3": {
+    "alpha_w": 49475407,
+    "rate_per_block": 367.11020604653714,
+    "rate_per_C7_coordinate": 3.2580616035193386,
+    "share_rate_over_theta_w": 0.9986986763263924,
+    "share_mass_over_theta_w_pow_m": 0.9961011071053707
+   }
+  },
+  "thresholds": {
+   "C23_root": 3.2588407547461085,
+   "C23_fifth_power": 367.54938007497844,
+   "theta_fifth_power": 367.58855773887,
+   "needed_share_for_C23": 0.9998934197948582,
+   "alpha3_rate_share_over_theta_w": 0.9986986763263924,
+   "alpha3_rate_per_block": 367.11020604653714,
+   "alpha3_mass_share_over_theta_w_pow_3": 0.9961011071053707
+  }
+ },
+ "new_functional": {
+  "name": "F_pin = min(F_theta, F_{H_f^{F2}})  (theta-pinned fractional-Haemers refinement)",
+  "definition": "F_theta(G,P)=logarithmic probabilistic refinement of Lovasz theta (=Marton entropy for C5); F_{H_f^{F2}} is the refinement of the fractional-Haemers spectral point H_f^{F2}; F_pin=min of the two; f_pin(G)=max_P exp(F_pin(G,P)).",
+  "proved": [
+   "alpha(G^n[T_P^n]) <= exp(n F_pin(G,P)+o(n)) for every finite graph G and type P (squeeze between two valid upper bounds).",
+   "F_pin(C5,U)=log sqrt5 exactly; f_pin(C5)=sqrt5 exactly (uniform C5 pin).",
+   "F_pin is concave in P and monotone in the cohomomorphism (type-respecting) order (min preserves both pointwise inequalities).",
+   "f_pin(G27)<=H_f^{F2}(G27)<=7<9=theta(G27) (positive control passes for the underlying spectral point).",
+   "no finite-level drop on exact type classes n<=4 (theta=alpha on all 120 types) and at n=6 type (2,1,1,1,1) (alpha=45)."
+  ],
+  "assumed_or_missing": [
+   "evaluation lemma: exists P (candidate p*) with F_{H_f^{F2}}(C5,P) < lambda(C5,P) (uniform-in-n upper bound on H_f of type classes).",
+   "tensor subadditivity (Vrana P2) for F_pin: it does NOT follow from min; equivalently f_pin is not known to be a spectral point."
+  ],
+  "killed_or_excluded": [
+   "W32.3 exclusion: F_pin<=F_theta pointwise, so f_pin<=theta pointwise. Any spectral point f with f<=theta cannot satisfy f(C7)<theta(C7), because f(C7bar)<=theta(C7bar)=7/theta(C7) would give f(C7)f(C7bar)<7. Hence F_pin cannot be a strict Theta(C7) engine as a spectral point."
+  ],
+  "status": "LIVE for weighted-C5 fixed-type gap; EXCLUDED (by W32.3) as a pointwise-theta-dominated spectral-point route to Theta(C7)<theta."
+ },
+ "secondary_relaxations": {
+  "schrijver_theta_prime": "equals theta on C5,C5bar,C7,C7bar,G27 and on all exact type graphs n<=4; no separation found.",
+  "lasserre_L2_lab": {
+   "C5": 2.000000033959,
+   "C7": 2.999999995856,
+   "note": "finite laboratory only; not submultiplicative; type-class values not computed."
+  }
+ },
+ "reduction_audit": {
+  "recorded_step21_claim": "spectral_synth/README.md L120 and STEP21_SYNTHESIS.md L89-93: C(C5,p*)<lambda(C5,p*) => Theta_w(P*)<theta_w(P*) => Theta(C7)<theta(C7).",
+  "actual_step19_letter_inequality": "STEP19 L56: Theta(C7)^5 >= Theta_w(H6)  (LOWER bound on Theta(C7), not upper).",
+  "actual_step19_D2": "r3_dual_prover.md L145-183 / STEP19 L132-146: Theta_w(P*) <= Theta_w(H6) <= 322+Theta_w(Q); an upper bound on P*/H6/Q, not on C7.",
+  "gap": "No recorded inequality bounds Theta(C7) above by Theta_w(P*) or Theta_w(H6). The Step21 Bridge A line 'Theta(C7) <= Theta_w(H6)' inverts the proved inequality and drops the fifth power. Zuiddam's theorem only produces a spectral point below theta on C7 if Theta(C7)<theta(C7) is ALREADY known. Hence the fixed-type gap -> Theta(C7)<theta implication is NOT established.",
+  "valid_part": "A strict gap at the unique maximizer p* of lambda(C5,P)+P.log q yields Theta_w(C5[q])<theta_w(C5[q]) (weighted-pentagon gap), and a spectral point f with f(C5[q])<theta_w(C5[q]) exists by Zuiddam; but f(C7) is uncontrolled.",
+  "normalization_errata": [
+   "q=(359,19,8,8,348) sums to 742, not 725 (lead message typo; W-01 has 742).",
+   "p* in W-01/H22 is the theta-optimal type (gradient), NOT q/|q|; q/742=(0.483827,0.025606,0.010782,0.010782,0.469003).",
+   "W-01 prose says orthonormal representation of C5 uses nonadjacent-orthogonal vectors; that convention gives lambda(C5,sigma_*P) (e.g. 0.789830 for P2, 0.604266 for p*), while the reported numbers 0.141752247105 / 0.759996 are the standard theta-body convention (edges zero; H22).",
+   "Vrana's log is base 2; all numbers here use natural log (record lambda=0.1417522471 is natural log).",
+   "theta_w(q)=exp(lambda(C5,p*)+sum p*_i log q_i)=367.5885577, not exp(lambda) alone (exp(lambda)=1.1523)."
+  ]
+ },
+ "calibration": {
+  "C5_uniform": {
+   "alpha_C5": 2,
+   "theta_C5": 2.23606797749979,
+   "lambda_C5_U_exact": 0.8047189562170501,
+   "F_pin_C5_U_exact": 0.8047189562170501,
+   "f_pin_C5_exact": 2.23606797749979,
+   "reason": "F_pin=min(F_theta,F_Hf)<=F_theta<=lambda, max_P lambda=log sqrt5; at U F_theta=log sqrt5 and F_Hf>=C(C5,U)=log sqrt5, so min=log sqrt5.",
+   "alpha_C5_powers": {
+    "m=1": 2,
+    "m=2": 5,
+    "m=3": 10
+   },
+   "theta_C5_powers": {
+    "m=1": 2.23606797749979,
+    "m=2": 5.0,
+    "m=3": 11.18033988749895
+   }
+  },
+  "G27": {
+   "alpha_milp": {
+    "alpha": 6,
+    "status": 0
+   },
+   "theta": 9.000000000009234,
+   "theta_status": "optimal",
+   "theta_prime": 9.000000000729447,
+   "theta_prime_status": "optimal_inaccurate",
+   "haemers_rank_I_minus_A": 7,
+   "H_f_F2_upper_bound": 7.0,
+   "H_f_record_calibration": 7.0,
+   "vartheta_record": 9.0,
+   "passes_le_7": true,
+   "note": "Eigenvalues of G27: 10^1,1^20,(-5)^6, so rank(I-A)=7; I-A is a fitting matrix of rank 7 over Q/F2 (diagonal 1, zero on nonedges)."
+  },
+  "W32_window_rows": [
+   {
+    "x": 3.2588407547461085,
+    "y_min": 2.1480030866207085,
+    "y_max_G1_tight": 2.23606797749979,
+    "window_nonempty": true,
+    "excess_above_theta_C7bar": 0.038086822445966284
+   },
+   {
+    "x": 3.26,
+    "y_min": 2.147239263803681,
+    "y_max_G1_tight": 2.23606797749979,
+    "window_nonempty": true,
+    "excess_above_theta_C7bar": 0.03732299962893881
+   },
+   {
+    "x": 3.265544,
+    "y_min": 2.1435938391888154,
+    "y_max_G1_tight": 2.23606797749979,
+    "window_nonempty": true,
+    "excess_above_theta_C7bar": 0.0336775750140732
+   },
+   {
+    "x": 3.27,
+    "y_min": 2.140672782874618,
+    "y_max_G1_tight": 2.23606797749979,
+    "window_nonempty": true,
+    "excess_above_theta_C7bar": 0.030756518699875723
+   },
+   {
+    "x": 3.28,
+    "y_min": 2.1341463414634148,
+    "y_max_G1_tight": 2.23606797749979,
+    "window_nonempty": true,
+    "excess_above_theta_C7bar": 0.024230077288672547
+   },
+   {
+    "x": 3.3,
+    "y_min": 2.121212121212121,
+    "y_max_G1_tight": 2.23606797749979,
+    "window_nonempty": true,
+    "excess_above_theta_C7bar": 0.011295857037378898
+   },
+   {
+    "x": 3.31,
+    "y_min": 2.1148036253776437,
+    "y_max_G1_tight": 2.23606797749979,
+    "window_nonempty": true,
+    "excess_above_theta_C7bar": 0.004887361202901452
+   },
+   {
+    "x": 3.317667207394096,
+    "y_min": 2.109916264174742,
+    "y_max_G1_tight": 2.23606797749979,
+    "window_nonempty": true,
+    "excess_above_theta_C7bar": 0.0
+   }
+  ],
+  "finite_weighted_rows": [
+   {
+    "m": 1,
+    "alpha_w": 367,
+    "theta_w_pow_m": 367.58855773887,
+    "alpha_over_theta_pow_m": 0.9983988681734536,
+    "rate_per_block": 367.0,
+    "rate_over_theta_w": 0.9983988681734536,
+    "rate_over_theta_w_at_C23_threshold": null
+   },
+   {
+    "m": 2,
+    "alpha_w": 134753,
+    "theta_w_pow_m": 135121.34778054256,
+    "alpha_over_theta_pow_m": 0.997273948294678,
+    "rate_per_block": 367.0871831050493,
+    "rate_over_theta_w": 0.9986360439592984,
+    "rate_over_theta_w_at_C23_threshold": null
+   },
+   {
+    "m": 3,
+    "alpha_w": 49475407,
+    "theta_w_pow_m": 49669061.35038191,
+    "alpha_over_theta_pow_m": 0.9961011071053707,
+    "rate_per_block": 367.11020604653714,
+    "rate_over_theta_w": 0.9986986763263924,
+    "rate_over_theta_w_at_C23_threshold": null
+   }
+  ],
+  "finite_uniform_C5": {
+   "m=1": {
+    "vertices": 5,
+    "edges": 5,
+    "alpha": 2,
+    "status": 0,
+    "theta_pow_m": 2.23606797749979,
+    "root": 2.0
+   },
+   "m=2": {
+    "vertices": 25,
+    "edges": 100,
+    "alpha": 5,
+    "status": 0,
+    "theta_pow_m": 5.000000000000001,
+    "root": 2.23606797749979
+   },
+   "m=3": {
+    "vertices": 125,
+    "edges": 1625,
+    "alpha": 10,
+    "status": 0,
+    "theta_pow_m": 11.18033988749895,
+    "root": 2.154434690031884
+   }
+  },
+  "type_class_tightness": {
+   "types_checked": 120,
+   "max_theta_minus_alpha": 7.035616533812572e-11,
+   "all_theta_equal_alpha_within_1e6": true,
+   "note": "theta(H_n(P)) == alpha(H_n(P)) on every exact type n<=4; so any R<=theta is alpha-tight there."
+  },
+  "special_n6_type": {
+   "counts": [
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "N": 360,
+   "edges": 4320,
+   "alpha_exact": 45,
+   "milp_status": 0,
+   "theta_SDP_TrackW_SCS": 45.00031,
+   "theta_minus_alpha_TrackW": 0.00030999999999892225,
+   "theta_recomputed_here": false,
+   "note": "alpha=45 exact (HiGHS gap 0); Track W SCS theta=45.00031, hence theta is alpha-tight at this n=6 type as well (up to solver tolerance)."
+  }
+ },
+ "outputs_files": [
+  "01_lambda_c5.json",
+  "02_weighted_theta.json",
+  "03_exact_weighted_alpha.json",
+  "04_lambda_dual_cert.json",
+  "05_calibration.json",
+  "06_type_class_calibration.json",
+  "summary.json"
+ ]
+}

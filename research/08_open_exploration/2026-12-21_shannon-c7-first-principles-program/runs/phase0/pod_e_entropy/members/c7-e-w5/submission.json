@@ -1,0 +1,134 @@
+{
+  "member": "c7-e-w5",
+  "role": "Pod E exact small-calibration & adversarial verification harness (Task A) + Vrana convex-corner / CKLMS entropy-functor obstruction analysis (Task B); ready to re-check candidate inequalities",
+  "status": "obstruction",
+  "status_detail": "Task A complete/PASS (26/26 checks). Task B: exact obstruction for the VP<=C<=TH sandwich, monotonicity obstruction for restrictions of the theta corner, four parametric corner families refuted; no strict-gap candidate appears. Missing object: a new corner functor C_f with the calibrated radii below (equivalently a new spectral point in the W32.3 window), or a proof that none exists.",
+  "candidate_name": "none (no strict-gap corner candidate; natural corner families VP, TH, C_theta, QSTAB/FRAC, F1-F4 obstructed)",
+  "definition": "Convex corner C(G) subset R_+^{V(G)} (compact, convex, nonempty interior, downward closed); CKLMS entropy H_C(P)=min_{a in C} -sum_v P_v log a_v (natural log); Vrana correspondence log f(G,P)=H_{C_f(G)}(P), f(G)=max_P exp H_C(P). Radius lemma (Sion minimax, exact): f_C(G)=max_P exp H_C(P)=1/m(C) with m(C)=max_{a in C} min_v a_v. For Aut(G)-invariant C and vertex-transitive G, m(C)=max{t: t*1 in C} and H_C(U)=-log m(C). Two theta corners: TH(G) standard theta body (VP(G) subset TH(G), max sum theta(G), f_TH(G)=n/theta(G)) and C_theta(G)=TH(Gbar) (max sum theta(Gbar), f=theta(G) on vertex-transitive G). Target: f(C5)=sqrt5, f(C7) in W32.3 window [Theta_lo, vartheta(C7)) = [3.2588407547, 3.3176672073940954), f(G27)<=7, f(G27)>=alpha(G27)=6, multiplicativity/additivity/monotonicity.",
+  "laws": [
+    "(C1) C_f(K1)=[0,1]",
+    "(C2) C_f(G) tensor C_f(H) subset C_f(G strong_product H) subset (C_f(G)^* tensor C_f(H)^*)^*",
+    "(C3) C_f(G disjoint_union H)=C_f(G) direct_sum C_f(H)",
+    "(C4) Vrana homomorphism pullback condition (convention caveat: literal plain-homomorphism reading fails even for the theta corner at phi:C7->C5; complements/overline lost in extracted text)",
+    "H_C(P)=min_{a in C} -sum_v P_v log a_v (CKLMS entropy, natural log)",
+    "f_C(G)=max_P exp H_C(P)=1/m(C), m(C)=max_{a in C} min_v a_v (Sion minimax; exact)",
+    "f(G strong_product H)=f(G)f(H) (multiplicative); f(G disjoint_union H)=f(G)+f(H) (additive); f(K1)=1",
+    "f monotone decreasing under graph homomorphisms; alpha(G)<=Theta(G)<=f(G)<=chi_bar_f(G)=VP(Gbar) corner value",
+    "G1-tight target: f(C5)=sqrt5; f(C7^2)=f(C7)^2>=alpha(C7^2)=10; W32.3: f(C7)f(C7bar)>=7 and f(C7bar)<=sqrt5"
+  ],
+  "calibration": [
+    {
+      "test": "C5: theta(C5)=5cos(pi/5)/(1+cos(pi/5))=sqrt5 exact in Q(sqrt5); numeric and CLARABEL SDP; alpha(C5)=2; alpha(C5^2)=5; lambda(C5,U)=log sqrt5",
+      "result": "PASS: exact sqrt5; SDP 2.2360679775; alpha 2,5 (exact B&B + HiGHS MILP); lambda=0.8047189562=log sqrt5",
+      "artifact": "outputs/calibration_report.json#C5.theta_formula_exact,C5.alpha_exact,C5.square.alpha_exact,C5.uniform_type_lambda"
+    },
+    {
+      "test": "Weighted C5 blow-up q=(359,19,8,8,348): alpha_w, alpha_w^2, theta_w, p*, lambda(C5,p*), identity exp(lambda+sum p log q)=theta_w",
+      "result": "PASS: alpha_w=367 exact; alpha_w^2=134753 exact (two exact solvers + diagonal code); theta_w=367.5885577388696 (record 367.5885577389, inside rational bracket); p* matches record to 9.5e-9; lambda=0.14175224707 with recorded p* (record 0.141752247105, diff 3.4e-11); identity error 1.1e-13",
+      "artifact": "outputs/calibration_report.json#C5blowup.alpha_w,C5blowup.alpha_w2,C5blowup.theta_w_sdp,C5blowup.pstar_lambda_identity,C5blowup.G1_tight_ratio"
+    },
+    {
+      "test": "G27 positive control: 27-line graph SRG(27,10,1,5); alpha(G27); vartheta(G27); Haemers rank bound; Theta(G27) bracket",
+      "result": "PASS: alpha(G27)=6 exact (72 maximum independent sets, B&B + MILP; prompt's alpha=7 is a typo, record ROUND4_FOLLOWUP agrees alpha=6); vartheta(G27)=9 exact via rational primal (I+J-A)/54 and dual 9I+(9/5)A-J + SDP 9.000000000009; rank(I-A)=7 exact => Theta(G27)<=7<9=vartheta(G27); exact bracket 6<=Theta(G27)<=7",
+      "artifact": "outputs/calibration_report.json#G27.srg_27_10_1_5,G27.alpha_exact,G27.vartheta_exact_9,G27.haemers_rank_7"
+    },
+    {
+      "test": "C7: vartheta formula/high precision; u1=1/(2cos(pi/7)); m_1(u1)=1/vartheta; alpha(C7)=3; alpha(C7^2)=10; W32.3 window endpoints",
+      "result": "PASS: vartheta=3.317667207394095392733... (brief's 3.3176672073940954); u1=0.55495813208737119...; m_1(u1)=0.3014166091678203=1/vartheta exactly at uniform with W PSD (eigen min ~0); alpha(C7)=3; alpha(C7^2)=10 exact (49 vertices, B&B + MILP, 980 max sets, explicit size-10 witness); window (7/vartheta, sqrt5]=(2.109916264174742,2.23606797749979], theta(C7bar) SDP=2.10991626417508",
+      "artifact": "outputs/calibration_report.json#C7.vartheta_formula,C7.u1_value,C7.m1_u1_equals_inv_vartheta,C7.alpha_exact_3,C7.square.alpha_exact_10,C7.W32_3_window"
+    },
+    {
+      "test": "Known corners table f_C(G)=exp(H_C(U))=1/m(C) on C5,C7,G27; FRAC/QSTAB trap; VP uniform entropy",
+      "result": "PASS: VP (2.5, 7/3, 4.5); QSTAB=FRAC on C5,C7 (2, 2, 3); VP(Gbar)=chi_bar_f (2.5, 3.5, 9); TH (sqrt5, 7/theta7=2.109916, 3); C_theta=theta point (sqrt5, theta7=3.317667, 9). QSTAB(C7) uniform entropy log2 => f(C7)=2<alpha(C7)=3 confirmed by direct SLSQP over 30 random P; H_VP(C7)(U)=log(7/3) => f=7/3<3 confirmed over 15 random P",
+      "artifact": "outputs/corner_obstruction.json#corner_table.definition_identities,known_points.calibration,trap.FRAC_QSTAB_C7,trap.VP_uniform_max"
+    },
+    {
+      "test": "Exact obstructions: VP<=C<=TH sandwich; VP containment ceiling; VP(C7) not subset C_theta(C7); restrictions of C_theta",
+      "result": "PASS/refuted subclass: m_VP(C7)=3/7, m_TH(C7)=theta7/7 => any VP<=C<=TH has f(C7) in [7/theta7,7/3]=[2.109916,2.333333] < alpha(C7)=3 < sqrt(alpha(C7^2))=sqrt10 <= Theta(C7). Any corner containing VP(C7) has f(C7)<=7/3. VP(C7) not subset C_theta(C7) since max sum C_theta(C7)=theta(C7bar)=2.109916<3. Any C subset C_theta(C7) has f(C7)>=theta7.",
+      "artifact": "outputs/corner_obstruction.json#obstruction.VP_sandwich_C7,obstruction.VP_not_subset_Ctheta"
+    },
+    {
+      "test": "Parametric families F1 blend C_theta<->TH, F2 mass cap on TH, F3 vertex cap on C_theta, F4 blend QSTAB/FRAC",
+      "result": "All refuted: F1 window lambda in (0,0.031535328] conflicts with G27 lambda>=1/7=0.142857 (at lambda=1/7 f(C7)=3.066877<Theta_lo); C3 fails for all lambda>0, literal C4 fails for lambda<0.845024. F2 C7 window beta in (2.109916,2.148003] conflicts with G27 beta>=27/7=3.857143; TH fails C3. F3 shrinking C_theta gives f(C7)>=theta7 always; G27 9>7. F4 any s>0 gives f(C5)<sqrt5=Theta(C5); QSTAB fails C3, FRAC fails C1 at K1.",
+      "artifact": "outputs/corner_obstruction.json#family_F1.blend_Ctheta_TH,family_F2.mass_cap_TH,family_F3.vertex_cap_Ctheta,family_F4.blend_QSTAB"
+    },
+    {
+      "test": "Literal axiom diagnostics (C1-C4) with exact finite witnesses",
+      "result": "PASS: VP fails C2 upper at C5xC5 with pairing <chi_I,a x a>=5/4>1, a=(1/2,...) in QSTAB(C5)=VP(C5)^*, I={(i,2i)} independent size5; VP,TH,QSTAB fail C3 at E2=K1 disjoint_union K1 (cube [0,1]^2 vs simplex; witness (1,1)); FRAC fails C1 at K1 (R_+ unbounded); literal C4 fails for C_theta at phi:C7->C5 folding and b=(1/sqrt5)1 in TH(C5): x=(1/sqrt5)1 in phi^*(C_theta(C5)) but sum x=7/sqrt5=3.13>theta(C7bar)=2.109916 so x not in C_theta(C7). Convention warning: Vrana overlines lost; main obstruction does not use C4.",
+      "artifact": "outputs/corner_obstruction.json#axiom.C2_VP_upper_failure,axiom.C3_direct_sum_failures,axiom.C4_literal_Ctheta_failure"
+    }
+  ],
+  "blocker": "Single missing object: an admissible convex-corner functor C_f satisfying (C1)-(C4) with radii m(C5)=1/sqrt5, m(C7) in (1/theta7,1/sqrt(10)] = (0.3014166092,0.3162277660] (tighter with certified Theta_lo: <=0.3068575838), m(G27) in [1/7,1/6], equivalently a new spectral point f with f(C5)=sqrt5, f(C7)<vartheta(C7) in the W32.3 window, f(G27)<=7; or a proof that no such functor exists (which forces Theta(C7)=vartheta(C7)). No strict-gap corner candidate appears. Note two corrections to the prompt: alpha(G27)=6 (not 7; record+two exact solvers agree), and the literal plain-homomorphism C4 wording in the brief is inconsistent with the theta corner (convention/overline issue; see README section 2.6).",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/calibration_harness.py",
+    "scripts/corner_obstruction.py",
+    "outputs/calibration_report.json",
+    "outputs/calibration_report.txt",
+    "outputs/corner_obstruction.json",
+    "outputs/corner_obstruction.txt"
+  ],
+  "claims": [
+    {
+      "text": "C5: theta(C5)=5cos(pi/5)/(1+cos(pi/5))=sqrt5, alpha(C5)=2, alpha(C5^2)=5, lambda(C5,U)=log sqrt5",
+      "status": "exact",
+      "evidence": "outputs/calibration_report.json C5 checks; scripts/calibration_harness.py exact Q(sqrt5) arithmetic + exact MIS/MILP"
+    },
+    {
+      "text": "C5 blow-up: alpha_w=367, alpha_w^2=134753 exact; theta_w=367.5885577389 and lambda(C5,p*)=0.141752247... numerical SDP; exp(lambda+sum p log q)=theta_w",
+      "status": "exact",
+      "evidence": "alpha_w and alpha_w^2 exact by enumeration/weighted MIS + MILP; theta_w/lambda numerical (CLARABEL SDP, residual ~1e-15; lambda record-p* agreement 3.4e-11); outputs/calibration_report.json C5blowup.*"
+    },
+    {
+      "text": "G27 = 27-line collinearity graph = SRG(27,10,1,5): alpha(G27)=6 (72 max sets), vartheta(G27)=9 exact, Haemers rank(I-A)=7, Theta(G27)<=7<9, bracket 6<=Theta(G27)<=7",
+      "status": "exact",
+      "evidence": "outputs/calibration_report.json G27.*; exact B&B + MILP; exact rational primal/dual theta certificate; exact SRG relation A^2=5I-4A+5J. Prompt alpha=7 corrected to 6 (ROUND4_FOLLOWUP agrees)."
+    },
+    {
+      "text": "C7: vartheta(C7)=7cos(pi/7)/(1+cos(pi/7))=3.3176672073940954, u1=1/(2cos(pi/7)), m_1(u1)=1/vartheta, alpha(C7)=3, alpha(C7^2)=10 exact, W32.3 window (7/vartheta,sqrt5]=(2.109916264174742,2.23606797749979]",
+      "status": "exact",
+      "evidence": "outputs/calibration_report.json C7.*; high-precision Decimal formula, exact B&B+MILP on 49 vertices with explicit witness, exact analytic m1 identity with PSD W; SDP num for vartheta product"
+    },
+    {
+      "text": "Radius identity f_C(G)=max_P exp H_C(P)=1/m(C) with m(C)=max_{a in C} min_v a_v; for Aut-invariant C on vertex-transitive G, H_C(U)=-log m(C) and f=exp(H_C(U))",
+      "status": "proof-sketch",
+      "evidence": "Sion minimax proof in README section 2.1; numerically verified identity on all corners in outputs/corner_obstruction.json#corner_table.definition_identities"
+    },
+    {
+      "text": "Any convex corner containing VP(C7) has f(C7)<=7/3<alpha(C7)=3<sqrt10<=Theta(C7); in particular the literal VP(C7)<=C(C7)<=TH(C7) sandwich gives f(C7) in [2.109916,2.333333], so cannot be a spectral point",
+      "status": "exact",
+      "evidence": "m_VP(C7)=3/7 via average of max independent sets and max sum=alpha=3; m_TH=theta7/7; exact rational/algebraic interval; outputs/corner_obstruction.json#obstruction.VP_sandwich_C7"
+    },
+    {
+      "text": "VP(C7) is not contained in the Lovasz theta corner C_theta(C7)=TH(C7bar) (max sum theta(C7bar)=2.109916<3), so no corner exists between VP and C_theta; any C subset C_theta(C7) has f(C7)>=theta7 (restricting the theta corner cannot beat theta)",
+      "status": "exact",
+      "evidence": "max-sum bound and Monotonicity of radius under inclusion; outputs/corner_obstruction.json#obstruction.VP_not_subset_Ctheta"
+    },
+    {
+      "text": "Known corners f-values: VP (2.5,7/3,4.5); QSTAB (2,2,3); VP(Gbar)=chi_bar_f (2.5,3.5,9); TH (sqrt5,7/theta7,3); C_theta=theta point (sqrt5,theta7,9) on (C5,C7,G27). FRAC/QSTAB trap: QSTAB(C7)=FRAC(C7) gives H(U)=log2, f(C7)=2<alpha(C7)=3; VP(C7) gives f=7/3<3",
+      "status": "numeric",
+      "evidence": "exact radius formulas; SLSQP entropy maxima over random P confirm uniform maximum; outputs/corner_obstruction.json#corner_table.*,trap.*"
+    },
+    {
+      "text": "Parametric family F1 Minkowski blend C_lambda=(1-lambda)C_theta+lambda TH: no lambda satisfies calibration and C1-C4; window lambda<=0.031535328 vs G27 lambda>=1/7 disjoint; at lambda=1/7 f(C7)=3.066877<Theta_lo; C3 fails for all lambda>0; literal C4 fails for lambda<0.845024",
+      "status": "refuted",
+      "evidence": "exact radius formulas and threshold algebra; outputs/corner_obstruction.json#family_F1.blend_Ctheta_TH"
+    },
+    {
+      "text": "Parametric family F2 mass cap on TH: C7 window beta in (2.109916,2.148003] disjoint from G27 f<=7 requirement beta>=27/7=3.857143; TH fails C3; F3 vertex cap on C_theta: f(C7)>=theta7 for all beta, G27=9>7; F4 blend C_theta with QSTAB: any s>0 gives f(C5)<sqrt5=Theta(C5)",
+      "status": "refuted",
+      "evidence": "outputs/corner_obstruction.json#family_F2.mass_cap_TH,family_F3.vertex_cap_Ctheta,family_F4.blend_QSTAB"
+    },
+    {
+      "text": "Exact axiom failures: VP fails C2 upper at C5xC5 (pairing 5/4>1) and C3 at E2; TH and QSTAB fail C3 at E2 (cube vs simplex, witness (1,1)); FRAC fails C1 at K1 (unbounded R_+); literal C4 fails for C_theta at phi:C7->C5 with x=(1/sqrt5)1 in phi^*(C_theta(C5)) but sum x=3.130495>theta(C7bar)=2.109916 so x not in C_theta(C7)",
+      "status": "exact",
+      "evidence": "outputs/corner_obstruction.json#axiom.C2_VP_upper_failure,axiom.C3_direct_sum_failures,axiom.C4_literal_Ctheta_failure"
+    },
+    {
+      "text": "No strict-gap corner candidate appears in the tested families; the missing all-n object is a new convex-corner functor C_f satisfying C1-C4 with m(C5)=1/sqrt5, m(C7) in (1/theta7,1/sqrt10], m(G27) in [1/7,1/6] (equivalently a new spectral point in the W32.3 window), or a proof none exists (=> Theta(C7)=vartheta(C7))",
+      "status": "proof-sketch",
+      "evidence": "outputs/corner_obstruction.json overall; README section 3 BLOCKER"
+    }
+  ]
+}

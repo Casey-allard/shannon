@@ -1,0 +1,251 @@
+{
+  "agent": "c7-a-w4",
+  "role": "Pod A direct worker: finite-field / minrank / Haemers / orthogonal-representation / matrix-rank algebraic invariants and hybrids",
+  "objects": [
+    {
+      "name": "O1: Schatten-p fitting functional F_p",
+      "definition": "For graph G on n vertices and p>0: F_p(G) = inf over complex n x n matrices M with M_vv=1 and M_uv=0 for every ordered non-edge u!=v, of ||M||_p^p = sum_i sigma_i(M)^p.",
+      "laws": {
+        "normalization": "F_p(G) >= alpha(G) for all p>0 (submatrix log-majorization applied to M_II=I_alpha).",
+        "monotonicity": "Induced-subgraph monotone (and monotone for complement-preserving homomorphisms); F_p(G) <= F_p(H) if G is an induced subgraph of H.",
+        "submultiplicativity": "F_p(G boxtimes H) <= F_p(G) F_p(H) for all p>0, since M tensor N is fitting and Schatten norms multiply on tensor products."
+      },
+      "calibration": {
+        "C5": "all numerical upper bounds >= sqrt5=2.2360679775 (p=0.1..0.75 values 3.80..4.37); exact limit p->0 is minrank_C(C5)=3; p>=1 gives 5.",
+        "C7": "numerical upper bounds 5.76..6.16 for p=0.1..0.75 (best 5.7609 at p=0.2, analytic-gradient L-BFGS-B, 6 starts x 7 p); p>=1 gives 7; exact p->0 limit minrank_C(C7)=4.",
+        "G27": "exact p->0 limit minrank(G27)=7 < vartheta(G27)=9; p>=1 gives 27.",
+        "lower_bounds": "F_p(C7) >= max(7^p, sqrt(10), 33^(1/3), 3.2588407547461085) for 0<p<1."
+      }
+    },
+    {
+      "name": "O2: fractional Schatten-p fitting functional G_p",
+      "definition": "For p>0: G_p(G) = inf over d>=1 and d-representations M (block matrix indexed by V x [d], M_vv=I_d, M_uv=0_d for ordered non-edges) of ||M||_p^p / d.",
+      "laws": {
+        "normalization": "G_p(G) >= alpha(G) for all p>0 (M_II=I_{alpha d}); submatrix log-majorization.",
+        "monotonicity": "Induced-subgraph monotone (and complement-preserving homomorphism monotone).",
+        "submultiplicativity": "G_p(G boxtimes H) <= G_p(G) G_p(H) for all p>0, since M tensor N is a d1*d2-representation and ||M tensor N||_p^p = ||M||_p^p ||N||_p^p."
+      },
+      "calibration": {
+        "C5": "p>=1 gives 5; p->0 limit H_f(C5)=5/2; explicit d=2 clique-partition representation gives G_p(C5)<=2.5*2^p (2.5349 at p=0.02, 2.6790 at p=0.1, 3.5355 at p=0.5), all >= sqrt5; random-start optimizations were worse (4.0..4.6).",
+        "C7": "p>=1 gives 7; p->0 limit H_f(C7)=7/2=3.5 (Bukh-Cox, all fields); explicit d=2 clique-partition representation gives G_p(C7)<=3.5*2^p (3.5489 at p=0.02, 3.7512 at p=0.1, 4.0204 at p=0.2, 4.9497 at p=0.5, 5.8863 at p=0.75), all > theta(C7); local L-BFGS-B from this seed does not improve it; random-start optimizations were much worse (5.57..6.55).",
+        "G27": "p->0 limit H_f(G27) <= minrank(G27)=7 < 9; p>=1 gives 27."
+      }
+    },
+    {
+      "name": "O3: anisotropic orthogonal representation rank xi_F (collapsed variant)",
+      "definition": "Minimum dimension m of a nondegenerate symmetric bilinear space over a field F admitting vectors v_v with v_v.v_v != 0 and v_u.v_v=0 for non-adjacent u!=v.",
+      "laws": {
+        "normalization": "alpha(G) <= xi_F(G) (anisotropic orthogonal vectors of an independent set are linearly independent).",
+        "monotonicity": "Induced-subgraph monotone.",
+        "submultiplicativity": "xi_F(G boxtimes H) <= xi_F(G) xi_F(H) via tensor product and product form."
+      },
+      "calibration": {
+        "collapse": "Gram matrix M=(v_u.v_v) is a symmetric fitting matrix over F with rank(M) <= m; hence xi_F(G) >= minrank_F(G) pointwise. The asymptotic closure satisfies xi_f(G)=inf_n xi_F(G^n)^(1/n) >= H_a(G):=inf_n minrank_F(G^n)^(1/n) >= H_f(G) (Bukh-Cox Cor. 10: H_f(G)<=minrank_F(G^n)^(1/n) for all n). For C7: xi_f(C7) >= H_f(C7)=7/2 > theta(C7). Single level n=2 gives only an upper statement xi_f(C7)<=sqrt(xi(C7^2)) with xi(C7^2)>=minrank(C7^2)>=12."
+      }
+    },
+    {
+      "name": "O4: noncommutative-rank / affine-matrix-space Haemers variants (collapsed)",
+      "definition": "Replace field rank of fitting matrices by commutative generic rank / Garg-Gurvits-Oliveira noncommutative rank of the symbolic fitting matrix space.",
+      "laws": {
+        "normalization": "Would inherit alpha-bound if rank were replaced pointwise; not a new sub-Haemers bound.",
+        "monotonicity": "Not applicable (no new invariant).",
+        "submultiplicativity": "nc-rank is >= generic commutative rank and tensor-compatible, so replacing rank cannot decrease the minimized value."
+      },
+      "calibration": {
+        "collapse": "The symbolic fitting space contains I and has generic rank n; nc-rank >= generic rank. No improvement over minrank; nc-rank direction is closed."
+      }
+    },
+    {
+      "name": "O5: tensor-multiplicative singular-value surrogates (stable rank, effective rank) (refuted normalization)",
+      "definition": "srank(M)=||M||_F^2/sigma_1(M)^2 = sum sigma_i^2/sigma_1^2; erank(M)=exp(-sum p_i log p_i), p_i=sigma_i^2/||M||_F^2; both multiply under tensor products.",
+      "laws": {
+        "normalization": "FAILS: explicit C7 fitting matrix in outputs/stablerank_counterexample.json has srank=1+2e-11<3=alpha(C7) and erank=1+5e-10.",
+        "monotonicity": "Compression monotonicity fails (same witness).",
+        "submultiplicativity": "Holds formally under tensor products (singular values multiply), but normalization failure makes it unusable as an upper bound."
+      },
+      "calibration": {
+        "C7": "srank infimum = 1 (explicit near-rank-1 fitting matrix with sigma_1~8.59e5, tail norm~3.7); erank likewise ->1.",
+        "C5": "not needed; refuted on C7."
+      }
+    },
+    {
+      "name": "O6: simultaneous / field-adaptive minrank (collapsed)",
+      "definition": "min or max over several fields of minrank_F or fractional Haemers over F, or allowing the field to vary across tensor powers.",
+      "laws": {
+        "normalization": "Each field's minrank is a valid alpha-bound; min over fields normalizes.",
+        "monotonicity": "Inherited per field.",
+        "submultiplicativity": "min_i r_i(G boxtimes H) <= min_i r_i(G) r_i(H) does not imply submultiplicativity of min_i r_i; different fields may minimize the two factors. For C7 the values coincide anyway."
+      },
+      "calibration": {
+        "collapse": "Prior record: minrank_F(C7)=4 for all F; minrank_D(C7^2)>=12 for every field/division ring; H_f(C7)=7/2 for every characteristic. No simultaneous/field-adaptive gain on C7."
+      }
+    },
+    {
+      "name": "O7: rank of polynomial-matrix evaluations (collapsed)",
+      "definition": "F_poly(G)=inf{rank_{F(x)} M(x) : M(x) a polynomial fitting matrix over F[x] with nonzero diagonal polynomials and identically zero non-edge entries}.",
+      "laws": {
+        "normalization": "F_poly(G) >= alpha(G) and F_poly(G) >= minrank_F(G); in fact F_poly(G)=minrank_F(G).",
+        "monotonicity": "Equals minrank_F, so inherits its monotonicity.",
+        "submultiplicativity": "F_poly = minrank_F over the same field, submultiplicative; no new bound."
+      },
+      "calibration": {
+        "collapse": "Constant fitting matrices give F_poly<=minrank_F; generic specialization of a rank-r polynomial fitting matrix gives a rank-r fitting matrix over F, so minrank_F<=F_poly. For C7 over C: F_poly=4>theta(C7). Degree-weighted/valuation (tropical) variants already recorded as collapsing."
+      }
+    },
+    {
+      "name": "O8: PSD / Hermitian / symplectic ranks (collapsed)",
+      "definition": "msr(G)=inf{rank X : X PSD fitting}; Hermitian/complex-PSD analog; symplectic Gram matrix M_uv=omega(v_u,v_v) (skew-symmetric, zero diagonal).",
+      "laws": {
+        "normalization": "PSD/Hermitian fitting matrices are fitting, so msr(G)>=minrank(G)>=alpha(G). Symplectic Gram matrix has M_II=0 on independent sets, no normalization.",
+        "monotonicity": "msr inherits fitting-matrix monotonicity where applicable.",
+        "submultiplicativity": "msr is submultiplicative via Kronecker product of PSD Gram matrices. Symplectic rank has no independent-set bound."
+      },
+      "calibration": {
+        "collapse": "msr asymptotic closure on C7: msr^*(C7)>=H_a(C7)>=H_f(C7)=7/2>theta (same argument as O3; single-level n=2 only upper-bounds the closure). Symplectic/alternating Gram matrices give no alpha bound; adding a diagonal to make a fitting matrix restricts to a subclass and cannot lower minrank. Isotropic vectors in symmetric forms destroy normalization (C5 has a 2-dim isotropic orthogonal rep in C^2, 2<Theta(C5))."
+      }
+    },
+    {
+      "name": "O9: Hermitian (spectral) Schatten-p fitting functional H_p",
+      "definition": "H_p(G)=inf over Hermitian fitting matrices M (M=M*, M_vv=1, M_uv=0 nonedges) of sum_i |lambda_i(M)|^p.",
+      "laws": {
+        "normalization": "alpha(G)<=H_p(G) for all p>0: on an independent set I, M_II=I_|I| and Cauchy interlacing gives at least |I| eigenvalues of M of modulus>=1.",
+        "monotonicity": "Induced-subgraph monotone (Hermitian fitting restriction).",
+        "submultiplicativity": "H_p(G boxtimes H)<=H_p(G)H_p(H): tensor of Hermitian fitting matrices is Hermitian fitting and eigenvalues multiply pairwise."
+      },
+      "calibration": {
+        "C5": "numerical upper bounds 4.003..4.412 for p=0.05..0.75 (>= sqrt5); p>=1 gives 5.",
+        "C7": "numerical upper bounds 5.876..6.396 for p=0.05..0.75; p>=1 gives 7; limit p->0 is Hermitian minrank >= minrank(C7)=4.",
+        "relation": "H_p>=F_p since Hermitian matrices are a subset of all matrices; probe gives no improvement over F_p."
+      }
+    },
+    {
+      "name": "O10: asymptotic strong-power minrank H_a (collapsed)",
+      "definition": "H_a(G)=lim_n minrank_F(G^boxtimes n)^(1/n)=inf_n minrank_F(G^boxtimes n)^(1/n).",
+      "laws": {
+        "normalization": "Theta(G)<=H_a(G)<=minrank_F(G).",
+        "monotonicity": "Inherited from the powers' minrank.",
+        "submultiplicativity": "H_a is multiplicative by Fekete's lemma (minrank submultiplicative)."
+      },
+      "calibration": {
+        "collapse": "H_f(G)<=minrank_F(G^boxtimes n)^(1/n) for every n (Bukh-Cox Cor. 10), hence H_f(G)<=H_a(G). For C7: 3.5=H_f(C7)<=H_a(C7)<=4, both above theta(C7). Every rank closure that is pointwise >=minrank (orthogonal, PSD, Hermitian Gram closures, polynomial?) has asymptotic value >=H_a>=7/2."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "W4-C1",
+      "statement": "For every graph G and p>0, F_p(G) >= alpha(G) and F_p(G boxtimes H) <= F_p(G) F_p(H); F_p(G) is induced-subgraph monotone.",
+      "status": "proved",
+      "evidence": "README.md Lemma 2.1, Theorems 2.2, 2.3; scripts/logmajorization_check.py, scripts/compression_check.py (0 violations / ratios<1 on 20000 random submatrix tests)."
+    },
+    {
+      "id": "W4-C2",
+      "statement": "For every graph G and p>0, G_p(G) >= alpha(G) and G_p(G boxtimes H) <= G_p(G) G_p(H), where G_p is the d-representation fractional Schatten-p functional.",
+      "status": "proved",
+      "evidence": "README.md Theorems 2.2, 2.3 (block version of Bukh-Cox tensor argument)."
+    },
+    {
+      "id": "W4-C3",
+      "statement": "For all graphs G and all p>=1, F_p(G)=G_p(G)=|V(G)|; hence the Schatten-p families are nontrivial only for 0<p<1.",
+      "status": "proved",
+      "evidence": "README.md Theorem 2.4 (trace=n, nuclear>=n, power mean; identity attains)."
+    },
+    {
+      "id": "W4-C4",
+      "statement": "lim_{p->0+} F_p(G) = minrank_C(G) and lim_{p->0+} G_p(G) = H_f(G).",
+      "status": "proved",
+      "evidence": "README.md Theorem 2.5; F_p limit proof given; G_p upper limit from fixed representations, equality H_f quoted from Bukh-Cox for C5/C7."
+    },
+    {
+      "id": "W4-C5",
+      "statement": "For C5, the new families do not overkill: F_p(C5), G_p(C5) >= max(5^p, sqrt(5)); computed numerical upper bounds lie in [3.80,4.48] for p in [0.05,0.75] (d=1..3 focused runs), all >= sqrt5.",
+      "status": "computer_assisted",
+      "evidence": "outputs/schatten_grad_opt.json, outputs/gp_focus.json; exact lower bounds by Theorem 2.2/Cor 2.6."
+    },
+    {
+      "id": "W4-C6",
+      "statement": "For C7, analytic-gradient searches over fitting matrices (d=1) find upper bounds on F_p(C7) of 5.57..6.16 for p in [0.1,0.75]; for G_p the explicit clique-partition d=2 representation gives the rigorous upper bound G_p(C7)<=3.5*2^p for every p>0 (3.5489 at p=0.02, 4.0204 at p=0.2, 4.9497 at p=0.5). No searched value is below vartheta(C7)=3.3176672073940954; exact limits are 4 (F_p) and 3.5 (G_p).",
+      "status": "numerical",
+      "evidence": "outputs/schatten_grad_opt.json; outputs/gp_focus.json; outputs/gp_from_clique.json; exact limits from Theorem 2.5. Values are upper bounds on the infima, not proofs of lower bounds."
+    },
+    {
+      "id": "W4-C7",
+      "statement": "Anisotropic orthogonal rank over any field/bilinear form satisfies xi_F(G)>=minrank_F(G); its asymptotic closure xi_f(G)=inf_n xi_F(G^n)^{1/n} satisfies xi_f(C7)>=H_a(C7)>=H_f(C7)=7/2 > vartheta(C7). PSD/Hermitian Gram-rank closures collapse the same way. (Single-level n=2 lower bound 12 only gives an upper bound on the closure, not a lower bound.)",
+      "status": "proved",
+      "evidence": "README.md O3, O8, O10; Gram-matrix argument + Bukh-Cox Cor. 10 (H_f(G)<=minrank_F(G^n)^{1/n}) + H_f(C7)=7/2."
+    },
+    {
+      "id": "W4-C8",
+      "statement": "Stable rank and effective (entropy) rank fail the normalization alpha(G)<=F(G): an explicit C7 fitting matrix has srank=1+2e-11<3 and erank=1+5e-10; in fact inf srank=1 along a family with sigma_1->infinity.",
+      "status": "computer_assisted",
+      "evidence": "outputs/stablerank_counterexample.json; scripts/stablerank_probe.py (diag_ok=True, nonedge_ok=True)."
+    },
+    {
+      "id": "W4-C9",
+      "statement": "Simultaneous/field-adaptive minrank and noncommutative-rank Haemers variants collapse on C7 (all-field values equal; nc-rank >= generic rank).",
+      "status": "proved",
+      "evidence": "README.md O4, O6; prior all-field minrank/fractional-Haemers records."
+    },
+    {
+      "id": "W4-C10",
+      "statement": "Conjecture: F_p(G) >= minrank(G) for all G and p>0. Would imply F_p(C7)>=4>vartheta(C7) and close the single-matrix family.",
+      "status": "conjecture",
+      "evidence": "Holds on all numerically calibrated examples (C5, C7, G27 limit) and on small-graph test outputs/domination_test.json (K3,P3,K4,C4,P4,K4-e,diamond,C5,K23,W5: F_0.2,F_0.5 estimates >= numerical minrank for every graph, no counterexample); not proved."
+    },
+    {
+      "id": "W4-C11",
+      "statement": "The Hermitian spectral Schatten-p functional H_p(G)=inf_{M=M* fitting} sum |lambda_i(M)|^p satisfies alpha<=H_p, strong-product submultiplicativity, H_p=n for p>=1, H_p>=F_p. Numerical C5/C7 values are in the same range as F_p and give no improvement.",
+      "status": "proved",
+      "evidence": "README.md O9; scripts/hermitian_p_probe.py; outputs/hermitian_p_probe.json (C5 4.00..4.41, C7 5.88..6.40 for p=0.05..0.75)."
+    },
+    {
+      "id": "W4-C12",
+      "statement": "The asymptotic strong-power minrank H_a(G)=inf_n minrank_F(G^n)^{1/n} satisfies H_f(G)<=H_a(G)<=minrank_F(G); hence H_a(C7) in [7/2,4], above vartheta(C7). This closes all rank closures pointwise >=minrank.",
+      "status": "proved",
+      "evidence": "README.md O10; Bukh-Cox Cor. 10; Fekete submultiplicativity of minrank."
+    },
+    {
+      "id": "W4-C13",
+      "statement": "Explicit d=2 clique-partition representation N=sum_i 1_{P_i}1_{P_i}^T of C_q (q odd, P_i={(i,0),(i+1,1)}) is valid (N_vv=I_2, zero non-edges), has rank q and singular values 2 (q times); it proves H_f(C_q)<=q/2 (C7:7/2, C5:5/2) and G_p(C_q)<=(q/2)2^p for all p>0. Local searches from it do not improve the profile.",
+      "status": "proved",
+      "evidence": "README.md section 3.3; scripts/gp_from_clique.py; outputs/gp_from_clique.json (valid=True, sigma=2 x q, local best = 3.5*2^p numerically)."
+    }
+  ],
+  "blockers": [
+    "Missing lemma: decide infra_{0<p<1} F_p(C7) < vartheta(C7) or infra_{0<p<1} G_p(C7) < vartheta(C7), i.e. find an explicit fitting matrix / d-representation with sum sigma_i(M)^p < d*theta(C7), or prove a lower bound F_p(C7)>=vartheta(C7) (e.g. Schatten-minrank dominance F_p(G)>=minrank(G)).",
+    "The G_p p->0 lower liminf and whether the infimum over representations dips below H_f(G)=7/2 for some p>0 are not settled; numerical L-BFGS-B is trapped in basins and upper bounds only.",
+    "No rigorous computational certificate of the infima F_p(C7), G_p(C7) exists; the optimization is nonconvex and unbounded in matrix entries."
+  ],
+  "artifacts": [
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/README.md",
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/submission.json",
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/scripts/schatten_grad_opt.py",
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/scripts/schatten_minrank_explore.py",
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/scripts/lowrank_fitting_probe.py",
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/scripts/block_representation_probe.py",
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/scripts/path_probe.py",
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/scripts/compression_check.py",
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/scripts/logmajorization_check.py",
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/scripts/stablerank_probe.py",
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/scripts/hermitian_p_probe.py",
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/scripts/gp_focus.py",
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/scripts/product_logmajor_check.py",
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/scripts/logmajor_search.py",
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/scripts/domination_test.py",
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/scripts/gp_from_clique.py",
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/scripts/validate_deliverables.py",
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/scripts/check_grad.py",
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/scripts/txt_probe.py",
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/outputs/schatten_grad_opt.json",
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/outputs/schatten_probe_v1.json",
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/outputs/lowrank_fitting_probe.json",
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/outputs/block_representation_probe.json",
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/outputs/path_probe.json",
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/outputs/stablerank_counterexample.json",
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/outputs/hermitian_p_probe.json",
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/outputs/gp_focus.json",
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/outputs/domination_test.json",
+    "runs/phase0/pod_a_algebraic/agents/c7-a-w4/outputs/gp_from_clique.json"
+  ],
+  "verdict": "No strict Theta(C7) bound below vartheta(C7) obtained. New classical Schatten-p fitting families F_p (single matrix), G_p (d-block fractional), and Hermitian spectral H_p are rigorously defined with normalization, monotonicity and submultiplicativity proved; F_p and G_p interpolate Haemers minrank (C7:4) / fractional Haemers (C7:7/2) at p->0 with the trivial identity n at p>=1. C5 gate passes, G27 positive control recovered in the limit. Explicit d=2 clique-partition representation gives the rigorous bound G_p(C7)<=3.5*2^p for all p>0 (3.5489 at p=0.02, 4.0204 at p=0.2, 4.9497 at p=0.5), still above theta(C7) everywhere; F_p(C7) numerical upper bounds are 5.57..6.16; exact limits 4 and 3.5 are above theta. Several nearby rank variants are proved to collapse or fail normalization: anisotropic orthogonal rank and PSD/Hermitian Gram closures satisfy xi>=minrank and their asymptotic closures >=H_a>=H_f=7/2>theta (not sqrt12, which was corrected), nc-rank >= generic rank, simultaneous fields collapse to all-field record, polynomial-matrix rank equals minrank, stable/effective rank normalization fails on an explicit C7 witness (srank=1+2e-11<3). Live missing lemma: decide whether inf_{0<p<1} F_p(C7) or G_p(C7) dips below vartheta(C7) (for G_p the current window is [Theta(C7) lower=3.25884, 3.5*2^p upper]); a proof of Schatten-minrank dominance F_p>=minrank would close F_p (F_p(C7)>=4>theta)."
+}
