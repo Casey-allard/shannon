@@ -946,6 +946,63 @@ def checkIndepWords {V : Type u} [DecidableEq V] (G : SimpleGraph V) [DecidableR
   | [] => true
   | w :: ws => ws.all (fun w' => decide (w = w') || !wordClose G w w') && checkIndepWords G ws
 
+theorem wordClose_iff_getElem {V : Type u} [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] :
+    ∀ {xs ys : List V}, xs.length = ys.length →
+      (wordClose G xs ys = true ↔
+        ∀ (i : Nat) (h1 : i < xs.length) (h2 : i < ys.length),
+          xs[i]'h1 = ys[i]'h2 ∨ G.Adj (xs[i]'h1) (ys[i]'h2))
+  | [], [], _ => by
+    simp only [wordClose, true_iff]
+    intro i h1; cases h1
+  | x :: xs, y :: ys, hlen => by
+    have hlen' : xs.length = ys.length := Nat.succ.inj hlen
+    simp only [wordClose, Bool.and_eq_true, decide_eq_true_eq, wordClose_iff_getElem G hlen']
+    constructor
+    · rintro ⟨h0, htail⟩ i h1 h2
+      cases i with
+      | zero => exact h0
+      | succ j => exact htail j (Nat.lt_of_succ_lt_succ h1) (Nat.lt_of_succ_lt_succ h2)
+    · intro hall
+      refine ⟨hall 0 (Nat.zero_lt_succ _) (Nat.zero_lt_succ _), fun j hj1 hj2 => ?_⟩
+      exact hall (j + 1) (Nat.succ_lt_succ hj1) (Nat.succ_lt_succ hj2)
+
+theorem wordClose_symm {V : Type u} [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] :
+    ∀ {xs ys : List V}, wordClose G xs ys = wordClose G ys xs
+  | [], [] => rfl
+  | [], _ :: _ => rfl
+  | _ :: _, [] => rfl
+  | x :: xs, y :: ys => by
+    simp only [wordClose, wordClose_symm G (xs := xs) (ys := ys)]
+    have h0 : decide (x = y ∨ G.Adj x y) = decide (y = x ∨ G.Adj y x) := by
+      apply Bool.eq_iff_iff.mpr
+      simp only [decide_eq_true_eq]
+      exact ⟨fun h => h.imp Eq.symm G.symm, fun h => h.imp Eq.symm G.symm⟩
+    rw [h0]
+
+theorem checkIndepWords_sound {V : Type u} [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] :
+    ∀ {ws : List (List V)}, checkIndepWords G ws = true →
+      ∀ w₁ ∈ ws, ∀ w₂ ∈ ws, w₁ ≠ w₂ → wordClose G w₁ w₂ = false
+  | [], _, _, h1, _, _, _ => nomatch h1
+  | w :: ws, h, w₁, h1, w₂, h2, hne => by
+    simp only [checkIndepWords, Bool.and_eq_true] at h
+    cases h1 with
+    | head =>
+      cases h2 with
+      | head => exact False.elim (hne rfl)
+      | tail _ hm2 =>
+        have hp := List.all_eq_true.mp h.1 w₂ hm2
+        simp only [Bool.or_eq_true, decide_eq_true_eq, Bool.not_eq_true'] at hp
+        exact hp.resolve_left hne
+    | tail _ hm1 =>
+      cases h2 with
+      | head =>
+        have hp := List.all_eq_true.mp h.1 w₁ hm1
+        simp only [Bool.or_eq_true, decide_eq_true_eq, Bool.not_eq_true'] at hp
+        rw [wordClose_symm]
+        exact hp.resolve_left hne.symm
+      | tail _ hm2 =>
+        exact checkIndepWords_sound G h.2 w₁ hm1 w₂ hm2 hne
+
 /-! ## Kernel-Verified Sanity Theorems (`decide`, Zero `native_decide`) -/
 
 theorem checkNodup_complete {V : Type u} [DecidableEq V] :
@@ -1019,5 +1076,33 @@ theorem c7_prod_c7bar_diag_indep :
 theorem c7_prod_c7bar_diag_length :
     ((List.finRange 7).map fun i => (i, i)).length = 7 := by
   decide
+
+theorem c5_indep_0_2_sound :
+    ([⟨0, by decide⟩, ⟨2, by decide⟩] : List (Fin 5)).Nodup ∧
+      C5.IsIndepSet (fun v => v ∈ [⟨0, by decide⟩, ⟨2, by decide⟩]) :=
+  checkIndepNodupList_sound C5 c5_indep_0_2
+
+theorem c7_indep_0_2_4_sound :
+    ([⟨0, by decide⟩, ⟨2, by decide⟩, ⟨4, by decide⟩] : List (Fin 7)).Nodup ∧
+      C7.IsIndepSet (fun v => v ∈ [⟨0, by decide⟩, ⟨2, by decide⟩, ⟨4, by decide⟩]) :=
+  checkIndepNodupList_sound C7 c7_indep_0_2_4
+
+theorem c7_mask_0_2_4_sound : C7.IsIndepSet (maskMem 0b0010101) :=
+  checkIndepMask_sound C7 c7_mask_0_2_4_indep
+
+theorem c7bar_clique_0_2_4_sound :
+    ([⟨0, by decide⟩, ⟨2, by decide⟩, ⟨4, by decide⟩] : List (Fin 7)).Nodup ∧
+      C7bar.IsClique (fun v => v ∈ [⟨0, by decide⟩, ⟨2, by decide⟩, ⟨4, by decide⟩]) :=
+  checkCliqueNodupList_sound C7bar c7bar_clique_0_2_4
+
+theorem c7bar_indep_0_1_sound :
+    ([⟨0, by decide⟩, ⟨1, by decide⟩] : List (Fin 7)).Nodup ∧
+      C7bar.IsIndepSet (fun v => v ∈ [⟨0, by decide⟩, ⟨1, by decide⟩]) :=
+  checkIndepNodupList_sound C7bar c7bar_indep_0_1
+
+theorem c7_prod_c7bar_diag_sound :
+    ((List.finRange 7).map fun i => (i, i)).Nodup ∧
+      (C7 ⊠ C7bar).IsIndepSet (fun p => p ∈ (List.finRange 7).map fun i => (i, i)) :=
+  checkIndepNodupList_sound (C7 ⊠ C7bar) c7_prod_c7bar_diag_indep
 
 end ShannonC7
