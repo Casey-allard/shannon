@@ -1,0 +1,49 @@
+{
+  "name": "c7-l-w2",
+  "role": "direct worker, Pod L, Phase 3",
+  "direction": "Upper bounds for alpha(Q_H^2) via theta(G'), G'=Q^2[Nbar(0)] (1672 vertices), symmetry reduction under order-72 stabilizer; fractional Haemers presentations for Theta(Q_H).",
+  "status": "Phase 3 converged; theta(G') and a strict fractional-Haemers bound < theta(Q) were NOT obtained. Structural/symmetry-reduction data and exact bounds delivered.",
+  "claims": [
+    {
+      "id": "P3-Gprime-structure",
+      "statement": "G'=Q^2[Nbar(0)] has 1672 vertices, 444588 edges, degrees 215..648, adjacency spectrum min/max -117.3358835..543.4068203. G0=Stab_{Aut(Q^2)}(0) has order 72 = (C6 x C6) semidirect S2; it has 45 vertex orbits (sizes 4,8,12,24,36,72) and 42816 ordered-pair orbits. omega(G')=64, hence fractional clique cover >=1672/64=26.125>26.",
+      "status": "exact structural computation (spectrum numerical)",
+      "evidence": "README.md section 1; outputs/gprime_structure.json; scripts/gprime_structure.py"
+    },
+    {
+      "id": "P3-Gprime-irreps",
+      "statement": "The permutation representation on G' decomposes into 27 irreps of G0: 12 one-dimensional (eta_k x eta_k times swap sign eps; multiplicities 45/40,18/15,18/15,40/35,18/15,18/15) and 15 two-dimensional induced from unordered pairs of distinct C6 characters (multiplicities 53,53,80,53,53,33,50,33,33,50,33,33,50,50,33). Sum d*m=1672 and sum m^2=42816=ordered-pair orbits. Exact symmetry reduction: 12 PSD blocks of size m and 15 of size 2m (total PSD side 1672), 42816 real variables, 6759 edge-orbit equality constraints.",
+      "status": "proved/exact character computation; SDP itself not solved",
+      "evidence": "README.md section 2; outputs/gprime_structure.json; scripts/gprime_basis.py (partial basis attempt)"
+    },
+    {
+      "id": "P3-theta-Gprime-bounds",
+      "statement": "theta(G') was not computed. Rigorous bounds: 20 <= alpha(G') <= theta(G') <= theta(Q^2)=27.214530150240957. Lower 20 uses the verified 21-set in Q^2 (w1 Phase 3, translated to contain 0); upper is induced-subgraph monotonicity theta(G')<=theta(Q^2). Concurrent pods: alpha(Q^2) in [21,24] (w1 verified 21-set; w3 row-fibre alpha<=24), hence alpha(G')<=23 and Theta(Q)>=sqrt(21)=4.58257569495584. No theta(G')<26 certificate was produced, so this route gives no new alpha(Q^2) bound beyond concurrent results.",
+      "status": "bounds proved from cited/concurrent exact results; theta(G') value open",
+      "evidence": "README.md section 2; outputs/gprime_structure.json bounds_context"
+    },
+    {
+      "id": "P3-fractional-Haemers",
+      "statement": "Using Bukh-Cox's (n,d)-representation definition, H_f(G;F)=inf{n/d} is multiplicative and satisfies Theta(G)<=H_f(G;F)<=H(G;F)<=chi_f(complement G). For Q: sqrt(21) <= Theta(Q) <= H_f(Q;F) <= chi_f(complement Q)=49/omega(Q)=49/8=6.125. A refutation of theta-tightness needs a presentation with n/d<5.21675475274; none was found. d=1 is Haemers rank<=5 (no such matrix found in Phase 2 probes; only symmetric F2 M=BB^T rank<=5 ruled out by exact CSP). General d>=2 fractional Haemers remains open; no cube-frame/Cayley presentation obtained.",
+      "status": "definition/inequalities proved; no strict presentation found; fractional Haemers value open",
+      "evidence": "README.md section 3; Phase-2 outputs haemers_probe.json, haemers_f2_r5_csp.json"
+    }
+  ],
+  "evidence": {
+    "report": "README.md",
+    "summary": "outputs/gprime_structure.json",
+    "scripts": ["scripts/gprime_structure.py", "scripts/gprime_basis.py"],
+    "other_outputs": ["outputs/gprime_basis_stdout.txt"]
+  },
+  "blockers": [
+    "Exact theta(G') (symmetry-reduced SDP with 42816 real variables, 6759 edge-orbit constraints, 27 PSD blocks total side 1672) was not solved; no theta(G')<26 certificate.",
+    "Fractional clique cover lower bound 26.125 shows clique-cover/subgraph methods cannot reach theta(G')<26; a genuine block-SDP solve is needed.",
+    "Fractional Haemers: no (n,d)-representation with n/d<5.21675475274 found; general non-symmetric minrank and d>=2 representations untested/open.",
+    "Any strict upper bound on Q_H/G' refutes only the finite theta-tightness candidate, not Theta(C7)<theta."
+  ],
+  "next_steps": [
+    "Solve the reduced theta(G') SDP numerically (e.g. implement isotypic blocks and use CLARABEL/SCS or a matrix-free dual log-det barrier); target theta(G')<26.",
+    "Search fractional Haemers presentations (n,d) for d=2..5 over F2,F3,F5,F7 (equivariant/circulant ansatz first); need n/d<5.21675475 to refute theta-tightness.",
+    "Combine theta(G') bounds with w1/w3 alpha(Q^2) in [21,24]; if theta(G')<=23 and alpha(Q^2)>=24 then equality would settle alpha(Q^2)."
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "name": "c7-l-w3",
+  "role": "direct worker, Pod L phase3 (c7-pod-l), upper/lower bounds for alpha(Q_H^2), G'=Q^2[Nbar(0)], theta-tightness of Q_(1,2,3)",
+  "task": "task-64",
+  "direction": "Row/column fibre and fractional clique-cover upper bounds for alpha(Q^2); symmetry/spectral structure of the 1672-vertex reduced graph G'; umbrella/Fourier-defect equality analysis; association-scheme/all-n search.",
+  "status": "phase3 completed; phase-3 reported alpha(Q^2) in [20,24]; later verified bounds supersede to current [21,23] (w1 21-set, Pod V integer row-fibre relaxation); Theta(Q)=theta(Q) remains open",
+  "claims": [
+    {
+      "id": "B1",
+      "status": "proved (computer-assisted exact certificate, row-fibre argument elementary)",
+      "statement": "alpha(Q^2) <= 24. For every independent S in Q^2 and every clique C of Q, the union of row fibres over C is independent in Q, so sum_{x in C}|S_x|<=alpha(Q)=4. Averaging all 294 automorphic images of the explicit 8-clique C=[(0,4),(0,5),(1,0),(1,1),(2,0),(2,1),(6,4),(6,5)] with weight 1/48 gives a fractional clique cover of Q of total weight 49/8=6.125 covering every vertex exactly once; hence |S|<=4*(49/8)=24.5, integer => <=24. Combined with verified 20-set: 20 <= alpha(Q^2) <= 24. Later verified bounds supersede this: alpha(Q^2)>=21 (w1 verified 21-set) and Pod V integer row-fibre relaxation gives alpha(Q^2)<=23, current interval [21,23]; the <=24 certificate here is a valid earlier bound.",
+      "evidence": "scripts/fiber_bound_and_20set.py; outputs/fiber_bound_and_20set.json"
+    },
+    {
+      "id": "B2",
+      "status": "proved/computed exact",
+      "statement": "G'=Q^2[Nbar(0)] has 1672 vertices, 444588 edges, is not regular (degrees 215..648), has 45 orbits under its order-72 stabilizer K=(H x H) semidirect S2, adjacency spectrum [-117.335884,543.406799] with inertia (557,1115,0), inertia bound 557 (weak), 42816 K-orbits on ordered pairs. omega(G')=64 exactly (C_out x C, verified; C_out 8-clique outside S0), hence chi(G')>=64.",
+      "evidence": "scripts/gprime_structure.py; outputs/gprime_structure.json"
+    },
+    {
+      "id": "B3",
+      "status": "proved bounds",
+      "statement": "alpha(Q^2)=1+alpha(G'), translated 20-set gives alpha(G')>=19, fibre bound gives alpha(G')<=23; independence ratio alpha(G')/1672 in [0.0113636,0.0137560]. theta(G') in [19,27.214530150240957] (induced-subgraph upper; lower alpha>=19); exact theta(G') not computed (orbit SDP 42816 variables). The strict finite bound is alpha(Q^2)<=24<theta(Q^2)=27.214530150240957. With later bounds alpha(G') in [20,22].",
+      "evidence": "scripts/gprime_structure.py; scripts/fiber_bound_and_20set.py; outputs/gprime_structure.json"
+    },
+    {
+      "id": "E1",
+      "status": "proved from product-dual identity + new uniform bound",
+      "statement": "For every independent S in Q^2, delta_2=1-|S|/theta(Q)^2 >= 1-24/theta(Q)^2 = 0.1181181571937775 >0, and phi_2(S)>=theta(Q)^2 delta_2/mu_max2 >=0.00259599226 with mu_max2=49*25.270744108=1238.266.... For the verified 20-set (translated to contain 0): delta_2=0.2650984643, phi_2=0.04218104731 inside bounds [0.0058263148,1.4540079265], weighted defect error 4.3e-13. At N=1, alpha(Q)=4 gives delta_1>=0.2332397842. This is a strict level-2 gap; no asymptotic Theta(Q)<theta(Q) claim. With later alpha(Q^2)<=23, delta_2>=1-23/theta(Q)^2=0.1548622... and phi_2>=0.0034035....",
+      "evidence": "scripts/fiber_bound_and_20set.py; outputs/fiber_bound_and_20set.json; phase2 q_theta_defect.json"
+    },
+    {
+      "id": "A1",
+      "status": "negative search / association-scheme analysis",
+      "statement": "No new all-n construction; alpha(Q^2)<=24 rules out any 25/26/27-set (including a theta^2-scale 27-set) in Q^2. Delsarte LP and Schrijver theta' equal theta on Q and all powers (phase2), so scheme LP/SDP gives no gap. Best all-n rate remains sqrt(20)=4.472135955 from the verified 20-set product family; One-way conditional: Theta(Q)=theta(Q) implies Theta(C7)=theta(C7); converse NOT established.",
+      "evidence": "README.md Section 3; phase2 results"
+    }
+  ],
+  "evidence": {
+    "scripts": [
+      "scripts/fiber_bound_and_20set.py",
+      "scripts/gprime_structure.py"
+    ],
+    "outputs": [
+      "outputs/fiber_bound_and_20set.json",
+      "outputs/gprime_structure.json"
+    ],
+    "readme": "README.md",
+    "reproduction": "Run each script from this member dir with CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/<name>.py; both exited 0."
+  },
+  "blockers": [
+    "Current alpha(Q^2) in [21,23] (after lead/Pod V updates; phase-3 bound was [20,24]); exact value remains open.",
+    "Theta(Q)=theta(Q) remains open; the level-2 obstruction delta_2>=0.118 is finite-level only and does not extend to N->infinity (alpha is not submultiplicative).",
+    "Exact theta(G') not computed: full K-orbit SDP has42816 ordered-pair variables; naive bounds theta(G') in[19,27.2145] only.",
+    "No association-scheme/Delsarte-design all-n construction beating sqrt(20) found; Delsarte/Schrijver theta equals theta on all powers."
+  ],
+  "next_steps": [
+    "Close or narrow alpha(Q^2) in [21,23] (phase-3 interval was [20,24]) via symmetry-reduced MILP/SAT on G' (order72,45 orbits) or improved fibre/clique-cover LP with nonuniform row weights; try to find21-24 independent sets.",
+    "Search for a stronger all-n vertex/edge inequality generalising the row-fibre bound to Q^{2k} (maybe a weighted/cross-fibre induction).",
+    "Explore the rank-11 association scheme for Delsarte designs or linear constructions; compare with coset lift thresholds.",
+    "Attempt to compute theta(G') via block diagonalisation of K of order72 or a smaller certificate; if theta(G')<23 gives stronger finite window."
+  ],
+  "corrections": [
+    "Only Theta(Q)=theta(Q) => Theta(C7)=theta(C7) is established (contrapositive Theta(C7)<theta => Theta(Q)<theta(Q)); converse NOT established. All prior iff wording corrected to one-way implication.",
+    "Later verified: alpha(Q^2)>=21 (w1 21-set) and Pod V row-fibre integer relaxation alpha(Q^2)<=23, superseding phase-3 [20,24]; current alpha(Q^2) in [21,23], alpha(G') in [20,22], delta_2>=0.1548622, phi_2>=0.0034035."
+  ]
+}

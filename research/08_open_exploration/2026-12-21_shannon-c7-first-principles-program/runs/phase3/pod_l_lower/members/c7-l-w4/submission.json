@@ -1,0 +1,64 @@
+{
+  "name": "c7-l-w4",
+  "role": "direct worker, Pod L phase 3 — independent exact certification engine for Q^2 / G' and audit",
+  "direction": "Independent reconstruction of Q, Q^2, G'; exact alpha(Q)=4; audit of w1 21-set and w3 row-fibre/fractional-clique-cover upper bound; G' stabilizer/orbit data; B&B attempt and theta bounds.",
+  "status": "phase3 complete; certified 21 <= alpha(Q^2) <= 24 (alpha(G') in [20,23]); exact alpha(Q^2) remains open; no capacity claim",
+  "claims": [
+    {
+      "id": "P3-W4-1",
+      "statement": "Q/Q^2/G' independently reconstructed: Q has 49 vertices, 26-regular, alpha(Q)=4 exact (counts of independent k-sets k=0..5 = 1,49,539,1372,735,0); Q^2 has 2401 vertices degree728; G'=Q^2[Nbar(0)] has 1672 vertices, 444588 conflict edges, complement 952368 edges, degrees 215..648, not regular.",
+      "status": "exact integer verification",
+      "evidence": ["scripts/01_audit_phase3.py", "outputs/phase3_audit.json"]
+    },
+    {
+      "id": "P3-W4-2",
+      "statement": "Stabilizer K of 0 in Aut(Q^2) has order 72 (GL linear stabilizer of S size6; affine Aut Q size294), 45 orbits on G' with sizes [4^4,8^3,12^3,24^17,36^3,72^15], and 42816 orbits on ordered pairs by Burnside (fixed-point histogram 0:27,4:24,22:12,40:4,262:4,1672:1). Matches w3 gprime_structure.json.",
+      "status": "exact group/orbit computation",
+      "evidence": ["outputs/phase3_audit.json", "outputs/phase3_audit.txt"]
+    },
+    {
+      "id": "P3-W4-3",
+      "statement": "Independently verified w3 row-fibre/fractional-clique-cover certificate: explicit 8-clique C in Q, all 294 affine Aut(Q)-images are cliques (49 distinct), each vertex covered exactly 48 times. For any independent T in Q^2, union of row fibres over C is independent in Q so sum_{x in C}|T_x|<=alpha(Q)=4; averaging gives |T|<=294*4/48=49/2=24.5 hence integer |T|<=24. Thus alpha(Q^2)<=24 rigorously; alpha(Q^2)<=26 is certified (stronger <=24).",
+      "status": "exact certificate independently audited",
+      "evidence": ["outputs/phase3_audit.json", "scripts/01_audit_phase3.py"]
+    },
+    {
+      "id": "P3-W4-4",
+      "statement": "w1 phase3 21-set audited exactly: decode set_Gprime via w1 allowed list (matches our Gp ordering) plus origin -> 21 Q^2 vertices, 210 pairs, 0 conflicts. Therefore alpha(Q^2)>=21 and alpha(G')>=20. w5 phase3 20-set decoded and verified (190 pairs,0 conflicts). Combined: 21<=alpha(Q^2)<=24 and 20<=alpha(G')<=23.",
+      "status": "exact verification of sibling witnesses",
+      "evidence": ["outputs/phase3_audit.json", "outputs/phase3_audit.txt"]
+    },
+    {
+      "id": "P3-W4-5",
+      "statement": "Independent B&B attempt (scripts/max_clique_bnb.cpp, Tomita-style greedy-colouring bitset max clique on G' complement, 1672 vertices) with G'-size-19 seed timed out at 30s (no improvement, timed_out=true). w1 q2_bb_result.json empty (pending); w5 MILP timed out with no incumbent/bound. No upper bound claimed from B&B/MILP; rigorous upper is the fibre certificate. theta(G') upper via induced-subgraph monotonicity is theta(Q^2)=27.214530150240957, lower >=20; full K-invariant theta SDP has 42816 ordered-pair variables and was not solved (no residuals claimed).",
+      "status": "honest timeouts/no exact theta(G'); rigorous alpha upper from fibre certificate",
+      "evidence": ["scripts/max_clique_bnb.cpp", "outputs/test_bnb_seed30.json", "outputs/test_bnb_seed30.err", "outputs/test_bnb_25s.json", "outputs/phase3_audit.json"]
+    },
+    {
+      "id": "P3-W4-6",
+      "statement": "Phase-3 sibling audits: w1 meta allowed order/edge counts match ours (1672,444588,952368), 21-set verified; w3 G' structure/orbits/fibre certificate match, no error; w5 20-set verified and MILP timeout honestly reported; w2 irrep multiplicities dimension sum=1672 (consistency only; no theta(G') SDP value present). Lead Delsarte integer outputs not used (M26 output reports negative min Fourier).",
+      "status": "independent audit; no sibling false bound found in w1/w2/w3/w5 phase3 outputs",
+      "evidence": ["outputs/phase3_audit.json", "outputs/phase3_audit.txt"]
+    }
+  ],
+  "evidence": [
+    "README.md",
+    "scripts/01_audit_phase3.py",
+    "scripts/max_clique_bnb.cpp",
+    "outputs/phase3_audit.json",
+    "outputs/phase3_audit.txt",
+    "outputs/test_bnb_seed30.json",
+    "outputs/test_bnb_25s.json",
+    "outputs/SHA256SUMS.txt"
+  ],
+  "blockers": [
+    "Exact alpha(Q^2) remains open in {21,22,23,24}; no B&B/MILP proof closed it in the budgeted runs, and the fibre certificate only gives upper 24.",
+    "Exact theta(G') not computed: full symmetry-reduced K-invariant SDP has 42816 ordered-pair variables (45 vertex orbits); only induced upper theta(Q^2)=27.214530150240957 and alpha lower 20 recorded.",
+    "The C++ B&B binary was compiled only in scratch and deleted; source in scripts/max_clique_bnb.cpp. Our logged B&B run used a size-19 G' seed and timed out; seed-20 from w1's 21-set was not re-run after the update."
+  ],
+  "next_steps": [
+    "Lead: cite 21 <= alpha(Q^2) <= 24 with w3 fibre certificate independently verified here and w1 21-set verified here; flag w1 q2_bb_result.json as empty/pending and w5 MILP as timeout.",
+    "If pursuing exact alpha(Q^2), use the valid clique/row-fibre inequalities in an ILP or an improved MaxClique solver seeded with the verified 21-set; the row-fibre LP relaxation has bound 24.5.",
+    "For theta(G')/alpha<=23, use the K=72 irrep/block-diagonal symmetry reduction (45 vertex orbits, 42816 pair orbits; w2 multiplicity data) or stronger clique-cover/SDP bounds."
+  ]
+}

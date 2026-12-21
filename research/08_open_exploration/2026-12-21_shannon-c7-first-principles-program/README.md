@@ -48,6 +48,11 @@ Dated entries, newest last. Record negative results too.
   Closure: reflexive hom-density monomial hypothesis exact-falsified.
   Schatten: rank-7 d=2 G_p stratum classified. Pod V: 71 entries, 0 solution
   claims. See `PHASE2_SYNTHESIS.md`.
+- **2026-12-21 14:28 EST (Phase 3)** — Focused Q_H round. Rigorous
+  `21 ≤ alpha(Q_H²) ≤ 23` (21-set and 1029-word C7^6 lift; 23 via all 1,379
+  maximal cliques); invalid alpha=24 exact claim retracted. Theta-tightness
+  still open; implication `Theta(Q_H)=theta ⇒ Theta(C7)=theta` is one-way.
+  Pod V: 52 entries, 0 solution claims. See `PHASE3_SYNTHESIS.md`.
 
 ## Claims
 
