@@ -1,0 +1,98 @@
+{
+  "agent": "c7-a-w4",
+  "role": "Pod A direct worker, Phase 4: block-identity Schatten lemma, G_p lower bounds, Q_H G_p probe",
+  "phase": "phase4",
+  "objects": [
+    {
+      "name": "G_p: fractional (block d-representation) Schatten-p fitting functional",
+      "definition": "For graph G on n vertices and p>0: G_p(G)=inf over d>=1 and d-representations M in C^{nd x nd} (M_vv=I_d, M_uv=0_d for every ordered non-edge u!=v) of ||M||_p^p/d, ||M||_p^p=sum_i sigma_i(M)^p (0^p:=0).",
+      "laws": {
+        "normalization": "alpha(G)<=G_p(G); NEW Phase 4: G_p(G)>=n^p for all 0<p<=1 (proved via pinching/Rotfel'd, Theorem 4.4).",
+        "monotonicity": "Induced-subgraph monotone (and complement-homomorphism monotone where applicable); G_p(G)=n for p>=1; G_p -> H_f as p->0+.",
+        "submultiplicativity": "G_p(G boxtimes H)<=G_p(G)G_p(H) (M tensor N is a d1*d2-representation; Schatten norms multiply)."
+      },
+      "calibration": {
+        "C7_upper": "clique d=2 witness N_7 gives G_p(C7)<=3.5*2^p for all p>0.",
+        "C7_lower": "NEW: G_p(C7)>=7^p for 0<p<=1 (Corollary 4.4); also >=3.2588407547461085. Combined G_p(C7)>=max(7^p,3.2588407547461085).",
+        "C7_threshold": "G_p(C7)>=theta(C7)=3.3176672073940954 for all p>=log_7(theta)=0.6162986961 (proved).",
+        "C5": "G_p(C5)>=5^p (new) and >=sqrt(5).",
+        "limits": "G_p(G)=n for p>=1; G_p -> H_f as p->0+ (H_f(C7)=7/2).",
+        "open": "For C7, p<0.6162986961 remains open: window [max(7^p,3.2588407547461085), 3.5*2^p]."
+      }
+    },
+    {
+      "name": "N_7: exact d=2 clique-partition witness (best known representation)",
+      "definition": "Vertices (i,a) in Z_7 x {0,1}; P_i={(i,0),(i+1,1)}; N_7=sum_i 1_{P_i}1_{P_i}^T; integer-verified N_7^2=2N_7, trace 14, diagonal blocks I_2, zero nonedge blocks, rank 7, singular values 2 (x7).",
+      "laws": {
+        "normalization": "Value ||N_7||_p^p/2=3.5*2^p is an upper bound on G_p(C7).",
+        "monotonicity": "Single witness; tensor powers give no better normalized bound.",
+        "submultiplicativity": "Consistent with G_p multiplicativity."
+      },
+      "calibration": {
+        "status": "Still best representation found through Phase 4; no improvement."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "P4-W4-C1",
+      "statement": "Theorem 4.1 (Rotfel'd-Thompson): for A,B in M_m(C) and concave f with f(0)=0, sum_i f(sigma_i(A+B)) <= sum_i f(sigma_i(A)) + sum_i f(sigma_i(B)); for f(x)=x^p, 0<p<=1: ||A+B||_p^p <= ||A||_p^p + ||B||_p^p.",
+      "status": "proved",
+      "evidence": "Classical Rotfel'd (1969) / Thompson, Pacific J. Math. 66 (1976) 285-290 eq.(1). Numerical sanity: scripts/subadditivity_test.py -> outputs/subadditivity_test.txt, 0 violations over 30000 random/structured pairs for each p in {.1,.3,.5,.7,.9,1.0}, max ratio <=1.000000."
+    },
+    {
+      "id": "P4-W4-C2",
+      "statement": "Theorem 4.2 (pinching inequality): P_1,...,P_n mutually orthogonal projections summing to I on C^{nd}, rank d each, E(M)=sum_i P_i M P_i; for M in M_{nd}(C) and 0<p<=1, ||E(M)||_p^p <= n^{1-p} ||M||_p^p.",
+      "status": "proved",
+      "evidence": "Proof in README section 1: Z=sum_i omega^i P_i unitary, E(M)=1/n sum_{k=0}^{n-1} Z^k M Z^{-k}, then Rotfel'd subadditivity; scripts/pinching_test.py -> outputs/pinching_test.txt (0 violations for n=2,3,4, d=1,2,3, p=.1,.5,.9)."
+    },
+    {
+      "id": "P4-W4-C3",
+      "statement": "Corollary 4.3 (block-identity Schatten lemma, PROVED): if M in C^{nd x nd} has all d x d diagonal blocks equal I_d, then sum_i sigma_i(M)^p >= d*n^p for all 0<p<=1. This resolves the Phase-2/3 open conjecture in the affirmative and refutes any counterexample search.",
+      "status": "proved",
+      "evidence": "E(M)=I_{nd}, ||E(M)||_p^p=nd <= n^{1-p}||M||_p^p gives ||M||_p^p >= nd/n^{1-p}=d n^p. README Corollary 4.3."
+    },
+    {
+      "id": "P4-W4-C4",
+      "statement": "Corollary 4.4: G_p(G) >= n^p for every graph G on n vertices and 0<p<=1; in particular G_p(C7) >= 7^p. Hence G_p(C7) >= theta(C7)=3.3176672073940954 for all p >= log_7(theta)=0.6162986961. The exact clique upper bound 3.5*2^p remains; at p=1 both equal 7.",
+      "status": "proved",
+      "evidence": "README Corollary 4.4; scripts/phase4_bounds.py -> outputs/phase4_bounds.json (table p, 7^p, 3.5*2^p, above_theta flags; pstar=0.6162986961)."
+    },
+    {
+      "id": "P4-W4-C5",
+      "statement": "Remaining open lower bounds for C7: G_p(C7)>=theta(C7) for 0<p<0.6162986961; G_p>=H_f (H_f(C7)=7/2); rank>=8 d=2 lower bound sum sigma_i(M)^p/2 >= theta. The new theorem rules out any strict G_p(C7)<theta certificate for p>=0.6162986961; for p<0.6163 the rigorous window is [max(7^p,3.2588407547461085), 3.5*2^p].",
+      "status": "conjecture",
+      "evidence": "README section 1 remaining gaps; Phase 2 rank-7 d=2 classification and spectral relaxation results; no proof or counterexample obtained for the open parts."
+    },
+    {
+      "id": "P4-W4-C6",
+      "statement": "Q_H probe: block-circulant Z7^2-Fourier d=1,2 G_p upper bounds for Q_H (49 vertices, theta(Q_H)=5.216754752740535). A max clique containing 0 has size 8; clique-indicator seed values: d=1/d=2-diag 49.302575 at p=.02, 49.799705 at p=.05. Partial optimization reached 47.276807 (d=1,p=.02) and 47.379891 (d=2,p=.02). All values are far above theta(Q_H); no refutation of theta-tightness.",
+      "status": "numerical",
+      "evidence": "scripts/qh_gp_fast.py (analytic gradient checked in scripts/check_fast_grad.py, err 1.8e-8); outputs/qh_gp_partial.json. Search stopped when Phase-4 close-out was requested; full p grid not completed."
+    }
+  ],
+  "blockers": [
+    "G_p(C7)>=theta(C7) for 0<p<0.6162986961 is still open; only G_p(C7)>=max(7^p,3.2588407547461085) is proved there.",
+    "G_p>=H_f remains open (H_f(C7)=7/2); the new n^p theorem gives only 7^p.",
+    "Rank>=8 d=2 lower bound Sigma sigma^p/2 >= theta is not proved; simple spectral constraints (trace/Frobenius/rank/top-products) are insufficient (Phase 2).",
+    "Q_H: only block-circulant Fourier d=1,2 partial probe done (values ~47-49 >> theta_Q=5.2168); a general non-circulant/symmetry-reduced G_p search would be needed to test theta-tightness.",
+    "No d-representation with G_p(C7)<theta(C7) found anywhere; a hypothetical counterexample must have p<0.6163 and rank>=8 at d=2 or d>=3."
+  ],
+  "artifacts": [
+    "runs/phase4/pod_a_algebraic/agents/c7-a-w4/README.md",
+    "runs/phase4/pod_a_algebraic/agents/c7-a-w4/submission.json",
+    "runs/phase4/pod_a_algebraic/agents/c7-a-w4/scripts/subadditivity_test.py",
+    "runs/phase4/pod_a_algebraic/agents/c7-a-w4/scripts/pinching_test.py",
+    "runs/phase4/pod_a_algebraic/agents/c7-a-w4/scripts/phase4_bounds.py",
+    "runs/phase4/pod_a_algebraic/agents/c7-a-w4/scripts/qh_gp_fast.py",
+    "runs/phase4/pod_a_algebraic/agents/c7-a-w4/scripts/qh_gp_blockcirculant.py",
+    "runs/phase4/pod_a_algebraic/agents/c7-a-w4/scripts/check_fast_grad.py",
+    "runs/phase4/pod_a_algebraic/agents/c7-a-w4/scripts/check_qh_grad.py",
+    "runs/phase4/pod_a_algebraic/agents/c7-a-w4/scripts/validate_deliverables.py",
+    "runs/phase4/pod_a_algebraic/agents/c7-a-w4/outputs/subadditivity_test.txt",
+    "runs/phase4/pod_a_algebraic/agents/c7-a-w4/outputs/pinching_test.txt",
+    "runs/phase4/pod_a_algebraic/agents/c7-a-w4/outputs/phase4_bounds.json",
+    "runs/phase4/pod_a_algebraic/agents/c7-a-w4/outputs/qh_gp_partial.json"
+  ],
+  "verdict": "PROVED the block-identity Schatten lemma: Sigma sigma_i(M)^p >= d n^p for every nd x nd matrix with diagonal blocks I_d and every 0<p<=1 (via Rotfel'd-Thompson singular-value subadditivity + phase-averaging pinching ||E(M)||_p^p <= n^{1-p}||M||_p^p). Consequently G_p(G)>=n^p for all graphs on n vertices; for C7, G_p(C7)>=7^p, which rigorously proves G_p(C7)>=theta(C7)=3.3176672073940954 for all p>=log_7(theta)=0.6162986961. The exact clique upper bound G_p(C7)<=3.5*2^p remains; at p=1 both equal 7. For p<0.6162986961 the rigorous window is [max(7^p,3.2588407547461085), 3.5*2^p]; G_p>=H_f and rank>=8 d=2 lower bounds remain open, and no d-representation with G_p(C7)<theta was found. Q_H partial block-circulant d=1,2 probe gives G_p upper values 47.28-49.80 >> theta(Q_H)=5.21675475, no refutation. No strict Theta(C7) upper bound below theta and no finite-level Theta claim."
+}

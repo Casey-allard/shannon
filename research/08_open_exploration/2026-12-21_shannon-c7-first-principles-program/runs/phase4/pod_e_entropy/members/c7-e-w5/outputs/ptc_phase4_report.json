@@ -1,0 +1,2732 @@
+{
+  "harness": "c7-e-w5 phase-4 PTC harness (TRMI/RENYI(3/2) exact verification, K1 rational certificate reconstruction, sharp/threshold audit)",
+  "member": "c7-e-w5",
+  "phase": 4,
+  "status": "PASS",
+  "python": "3.15.0",
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1"
+  },
+  "definitions": {
+    "u1": 0.5549581320873712,
+    "vartheta": 3.317667207394095,
+    "s_A": 0.6180339887498949,
+    "TRMI(1/8)": "Delta_n >= (1/8) I_q/n for all n>=1, s in [u1,3/5], all global minimizers",
+    "RENYI(alpha)": "8 n Delta_n >= D_alpha, D_alpha=(ln(p^T W_{s^alpha}^{otimes n}p)-alpha ln m_n(s))/(alpha-1)=D_alpha(q||p x p)",
+    "RENYI(3/2)": "alpha=3/2 candidate; D_{3/2}=2 ln(E_t/m^{3/2}), t=s^{3/2}; implies TRMI since I_q<=D_{3/2}<=-ln m",
+    "alpha=2/S8": "8 n Delta >= ln(1+chi^2)=D_2; holds window candidates, fails S62",
+    "certificate_method": "exact Fraction p,m,c_a,q; outward-rounded interval arithmetic with rational atanh log bounds, rational Taylor exp bounds (geometric tail), rational LDLT for K1",
+    "log": "natural"
+  },
+  "checks": [
+    {
+      "id": "core.constants_inputs",
+      "pass": true,
+      "detail": {
+        "u1": 0.5549581320873712,
+        "vartheta": 3.317667207394095,
+        "s_A": 0.6180339887498949,
+        "pstar_support": 87,
+        "S62": 62,
+        "S65": 65,
+        "available_phase4_dirs": {
+          "w1": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase4/pod_e_entropy/members/c7-e-w1",
+          "w2": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase4/pod_e_entropy/members/c7-e-w2",
+          "w3": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase4/pod_e_entropy/members/c7-e-w3",
+          "w4": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase4/pod_e_entropy/members/c7-e-w4"
+        }
+      }
+    },
+    {
+      "id": "k1.n2_rational_certificate_reconstructed",
+      "pass": true,
+      "detail": {
+        "cert_path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase2/pod_e_entropy/members/c7-e-w2/outputs/04_k1_n2_rational_cert.json",
+        "k1lib_path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase2/pod_e_entropy/members/c7-e-w2/scripts/k1_lib.py",
+        "Kh": 181,
+        "n_monomials_expanded": 20825,
+        "H0_symmetric_exact": true,
+        "H0_point_group_invariant_exact": true,
+        "H0_PSD_by_exact_rational_LDLT": true,
+        "min_LDLT_pivot_float": 4.6446683517150975e-09,
+        "n_ldlt_pivots": 49,
+        "ldlt_seconds": 0.2761859893798828,
+        "expansion_seconds": 0.25740599632263184,
+        "min_monomial_bound_exact": "92765173/1000000000",
+        "min_monomial_bound_float": 0.092765173,
+        "argmin_triple": [
+          0,
+          0,
+          10
+        ],
+        "claimed_m_K1_certificate": "92765173/1000000000",
+        "claimed_m_K1_float": 0.092765173,
+        "matches_claimed_exactly": true,
+        "candidate_m2": "143104/1534511",
+        "gap_candidate_minus_cert": "754821614597/1534511000000000",
+        "gap_matches_json": false,
+        "relative_gap": 0.005274636729909716,
+        "interpretation": "If H0 is PSD and every degree-3 monomial coefficient Wsum-Hsum-kperm*m >=0, then normalized y^T W y >= m; all 20825 unordered monomials verified over Q with minimum bound equal to claimed m_K1. This certifies K1 optimum >= m_K1 >= 92765173/1000000000 = 0.092765173 exactly (finite rational certificate). It is still 4.91897e-4 (0.5275%) below candidate m2=143104/1534511, hence no global certification of m2.",
+        "gap_exact_fraction": "754821614597/1534511000000000",
+        "phase4_source_copy_matches_phase2": true,
+        "verdict": "PASS: exact rational H0 from 181 h_orbit_rationals is symmetric, point-group invariant, positive definite by exact LDLT; all 20825 unordered degree-3 monomial K1 coefficients verified exact with minimum bound 92765173/1000000000 = claimed m_cert. This is a fully reconstructible finite rational certificate for K1_opt >= 0.092765173. It remains 0.000491897 (0.52746%) below candidate m2=143104/1534511 -> no global optimality of m2 from K1."
+      }
+    },
+    {
+      "id": "k1.phase4_claims_audit",
+      "pass": true,
+      "detail": {
+        "w2_01_replay": {
+          "present": true,
+          "replay_ok": true,
+          "note": "phase4 replay confirms our independent reconstruction; all_inequalities_at_m_saved_gt_0=false is expected because minimum monomial equals m_saved exactly."
+        },
+        "w2_02_dedup_clarabel": {
+          "present": true,
+          "rows": {
+            "14/25": {
+              "m_K1_dedup": 0.09108035671529834,
+              "candidate_exact_m": 0.0911629981345412,
+              "gap": 8.264141924287094e-05,
+              "rel_gap": 0.0009065237095527085,
+              "consistent_with_prior_numeric_within_1e-7": true
+            },
+            "29/50": {
+              "m_K1_dedup": 0.09195462242631117,
+              "candidate_exact_m": 0.09226538771089599,
+              "gap": 0.00031076528458481856,
+              "rel_gap": 0.0033681675468439946,
+              "consistent_with_prior_numeric_within_1e-7": true
+            },
+            "3/5": {
+              "m_K1_dedup": 0.0927651605116036,
+              "candidate_exact_m": 0.09325707016762995,
+              "gap": 0.0004919096560263431,
+              "rel_gap": 0.005274770643578374,
+              "consistent_with_prior_numeric_within_1e-7": true
+            }
+          },
+          "note": "dedup K1 numeric values differ from prior numeric K1 by <=1e-8; they are scalar SDP outputs only, no PSD/monomial matrix saved -> not accepted as independently certified except the exact rational certificate verified above at m=0.092765173. Dedup values are slightly LOWER (.092765161 at s=.6) than the rational cert .092765173, hence consistent (numeric solver tolerance)."
+        },
+        "w2_kkt_milp_n2": {
+          "present": true,
+          "cases": {
+            "A": {
+              "status_code": 1,
+              "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+              "time_s": 30.091468811035156,
+              "fun": 0.09410906437343274,
+              "mip_dual_bound": 0.0617584455906888,
+              "mip_gap": 0.3437566720924346,
+              "mip_node_count": 950,
+              "optimal_claimed": false
+            },
+            "B2": {
+              "status_code": 1,
+              "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+              "time_s": 30.097095012664795,
+              "fun": null,
+              "mip_dual_bound": null,
+              "mip_gap": null,
+              "mip_node_count": null,
+              "optimal_claimed": false
+            },
+            "B1a": {
+              "status_code": 1,
+              "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+              "time_s": 30.097909927368164,
+              "fun": null,
+              "mip_dual_bound": null,
+              "mip_gap": null,
+              "mip_node_count": null,
+              "optimal_claimed": false
+            },
+            "B1b": {
+              "status_code": 1,
+              "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+              "time_s": 30.03726100921631,
+              "fun": 0.09877551020408164,
+              "mip_dual_bound": 0.06076904022562862,
+              "mip_gap": 0.3847762456496276,
+              "mip_node_count": 1127,
+              "optimal_claimed": false
+            }
+          },
+          "any_case_optimal": false,
+          "verdict": "INCOMPLETE (HiGHS time limit 30s, dual bounds far below candidate, gaps ~34-38%); case A/B1b feasible upper solutions above candidate; no global certificate."
+        },
+        "w2_n3_outputs_present": [
+          "03_k1_n3_status.json"
+        ],
+        "w2_n3_claim_status": "No K1 n=3 certificate output present at harness run; brief records K1 n=3 constructed (N=343,Kh=1536,564 constraints) but SCS incomplete. Not accepted as a global claim.",
+        "w4_n3_k1_milp_files": [
+          "milp_tight_0.6_B1a.log",
+          "milp_tight_0.6_B1b.log",
+          "milp_tight_0.6_B2.log",
+          "n3_trmi_boundary.json",
+          "n3_trmi_boundary.log"
+        ],
+        "w4_global_status": "w4 roots/calibration outputs are numeric local-branch data; no completed new certified-global point found in w4 outputs. Only Stage-30 certified-global crystals s=.70-.95 remain."
+      }
+    },
+    {
+      "id": "renyi32.point_certificates",
+      "pass": true,
+      "detail": {
+        "rows": {
+          "n1_14/25": {
+            "label": "n1_14/25",
+            "n": 1,
+            "s": "14/25",
+            "nDelta": [
+              0.3288120239084199,
+              0.32881202859963093
+            ],
+            "D_3/2": [
+              1.0758651664582677,
+              1.075865176076342
+            ],
+            "ratio_8nDelta_over_D": [
+              2.4450054242490906,
+              2.4450054809903383
+            ],
+            "G_R": [
+              1.554631015191017,
+              1.5546310623387798
+            ],
+            "G_R_sign": "positive",
+            "RENYI32_holds_certified": true,
+            "RENYI32_fails_certified": false,
+            "matches_w1_w4": null,
+            "D_matches_w1_w4": null,
+            "TRMI_G_sign_from_phase2_style": "positive"
+          },
+          "n1_29/50": {
+            "label": "n1_29/50",
+            "n": 1,
+            "s": "29/50",
+            "nDelta": [
+              0.3300641589678734,
+              0.33006416371067493
+            ],
+            "D_3/2": [
+              1.0750792236557065,
+              1.075079233277281
+            ],
+            "ratio_8nDelta_over_D": [
+              2.456110387039682,
+              2.4561104443136577
+            ],
+            "G_R": [
+              1.565434038465706,
+              1.5654340860296931
+            ],
+            "G_R_sign": "positive",
+            "RENYI32_holds_certified": true,
+            "RENYI32_fails_certified": false,
+            "matches_w1_w4": null,
+            "D_matches_w1_w4": null,
+            "TRMI_G_sign_from_phase2_style": "positive"
+          },
+          "n1_3/5": {
+            "label": "n1_3/5",
+            "n": 1,
+            "s": "3/5",
+            "nDelta": [
+              0.33053080138106883,
+              0.33053080619636055
+            ],
+            "D_3/2": [
+              1.0746831838801816,
+              1.0746831935036405
+            ],
+            "ratio_8nDelta_over_D": [
+              2.460489218620681,
+              2.460489276498902
+            ],
+            "G_R": [
+              1.5695632175449101,
+              1.5695632656907028
+            ],
+            "G_R_sign": "positive",
+            "RENYI32_holds_certified": true,
+            "RENYI32_fails_certified": false,
+            "matches_w1_w4": null,
+            "D_matches_w1_w4": null,
+            "TRMI_G_sign_from_phase2_style": "positive"
+          },
+          "n1_5/8": {
+            "label": "n1_5/8",
+            "n": 1,
+            "s": "5/8",
+            "nDelta": [
+              0.1849553561856165,
+              0.18495536017678696
+            ],
+            "D_3/2": [
+              1.110387319515958,
+              1.1103873289525847
+            ],
+            "ratio_8nDelta_over_D": [
+              1.3325465906393779,
+              1.3325466307191842
+            ],
+            "G_R": [
+              0.3692555205323474,
+              0.36925556189833797
+            ],
+            "G_R_sign": "positive",
+            "RENYI32_holds_certified": true,
+            "RENYI32_fails_certified": false,
+            "matches_w1_w4": null,
+            "D_matches_w1_w4": null,
+            "TRMI_G_sign_from_phase2_style": "positive"
+          },
+          "n1_13/20": {
+            "label": "n1_13/20",
+            "n": 1,
+            "s": "13/20",
+            "nDelta": [
+              0.18897180455565193,
+              0.1889718085435131
+            ],
+            "D_3/2": [
+              1.1084739193954976,
+              1.1084739288427943
+            ],
+            "ratio_8nDelta_over_D": [
+              1.3638340037671899,
+              1.3638340441717796
+            ],
+            "G_R": [
+              0.40330050760242114,
+              0.4033005489526071
+            ],
+            "G_R_sign": "positive",
+            "RENYI32_holds_certified": true,
+            "RENYI32_fails_certified": false,
+            "matches_w1_w4": null,
+            "D_matches_w1_w4": null,
+            "TRMI_G_sign_from_phase2_style": "positive"
+          },
+          "n1_7/10": {
+            "label": "n1_7/10",
+            "n": 1,
+            "s": "7/10",
+            "nDelta": [
+              0.19652897967816818,
+              0.19652898365962226
+            ],
+            "D_3/2": [
+              1.1053192045286178,
+              1.1053192139962766
+            ],
+            "ratio_8nDelta_over_D": [
+              1.4224233303074034,
+              1.422423371307914
+            ],
+            "G_R": [
+              0.4669126234290688,
+              0.46691266474836035
+            ],
+            "G_R_sign": "positive",
+            "RENYI32_holds_certified": true,
+            "RENYI32_fails_certified": false,
+            "matches_w1_w4": null,
+            "D_matches_w1_w4": null,
+            "TRMI_G_sign_from_phase2_style": "positive"
+          },
+          "n1_4/5": {
+            "label": "n1_4/5",
+            "n": 1,
+            "s": "4/5",
+            "nDelta": [
+              0.2099238067102855,
+              0.20992381067966176
+            ],
+            "D_3/2": [
+              1.1011807558008118,
+              1.1011807653062267
+            ],
+            "ratio_8nDelta_over_D": [
+              1.5250815366496735,
+              1.5250815786514456
+            ],
+            "G_R": [
+              0.578209688376057,
+              0.5782097296364822
+            ],
+            "G_R_sign": "positive",
+            "RENYI32_holds_certified": true,
+            "RENYI32_fails_certified": false,
+            "matches_w1_w4": null,
+            "D_matches_w1_w4": null,
+            "TRMI_G_sign_from_phase2_style": "positive"
+          },
+          "n1_9/10": {
+            "label": "n1_9/10",
+            "n": 1,
+            "s": "9/10",
+            "nDelta": [
+              0.2213289240954737,
+              0.2213289280536255
+            ],
+            "D_3/2": [
+              1.0991692952046035,
+              1.0991693047727875
+            ],
+            "ratio_8nDelta_over_D": [
+              1.6108814038705364,
+              1.6108814467014494
+            ],
+            "G_R": [
+              0.6714620879910019,
+              0.6714621292244006
+            ],
+            "G_R_sign": "positive",
+            "RENYI32_holds_certified": true,
+            "RENYI32_fails_certified": false,
+            "matches_w1_w4": null,
+            "D_matches_w1_w4": null,
+            "TRMI_G_sign_from_phase2_style": "positive"
+          },
+          "n2_14/25": {
+            "label": "n2_14/25",
+            "n": 2,
+            "s": "14/25",
+            "nDelta": [
+              0.4313511008297103,
+              0.4313511085528321
+            ],
+            "D_3/2": [
+              2.211683105255953,
+              2.2116831242150576
+            ],
+            "ratio_8nDelta_over_D": [
+              1.560263660221398,
+              1.5602637015320975
+            ],
+            "G_R": [
+              1.2391256824226249,
+              1.2391257631667036
+            ],
+            "G_R_sign": "positive",
+            "RENYI32_holds_certified": true,
+            "RENYI32_fails_certified": false,
+            "matches_w1_w4": null,
+            "D_matches_w1_w4": null,
+            "TRMI_G_sign_from_phase2_style": "positive"
+          },
+          "n2_57/100": {
+            "label": "n2_57/100",
+            "n": 2,
+            "s": "57/100",
+            "nDelta": [
+              0.40620283526147993,
+              0.4062028429451489
+            ],
+            "D_3/2": [
+              2.2225849559716346,
+              2.222584974887187
+            ],
+            "ratio_8nDelta_over_D": [
+              1.4620915370206635,
+              1.462091577120647
+            ],
+            "G_R": [
+              1.0270377072046528,
+              1.0270377875895567
+            ],
+            "G_R_sign": "positive",
+            "RENYI32_holds_certified": true,
+            "RENYI32_fails_certified": false,
+            "matches_w1_w4": null,
+            "D_matches_w1_w4": null,
+            "TRMI_G_sign_from_phase2_style": "positive"
+          },
+          "n2_23/40": {
+            "label": "n2_23/40",
+            "n": 2,
+            "s": "23/40",
+            "nDelta": [
+              0.4007362441584209,
+              0.40073625183151756
+            ],
+            "D_3/2": [
+              2.224696725086247,
+              2.224696743992654
+            ],
+            "ratio_8nDelta_over_D": [
+              1.4410458243013249,
+              1.4410458641403605
+            ],
+            "G_R": [
+              0.9811932092747135,
+              0.9811932895658937
+            ],
+            "G_R_sign": "positive",
+            "RENYI32_holds_certified": true,
+            "RENYI32_fails_certified": false,
+            "matches_w1_w4": null,
+            "D_matches_w1_w4": null,
+            "TRMI_G_sign_from_phase2_style": "positive"
+          },
+          "n2_29/50": {
+            "label": "n2_29/50",
+            "n": 2,
+            "s": "29/50",
+            "nDelta": [
+              0.39468088044324995,
+              0.39468088810558954
+            ],
+            "D_3/2": [
+              2.2270001918637705,
+              2.2270002107600577
+            ],
+            "ratio_8nDelta_over_D": [
+              1.417802759196142,
+              1.4178027987515607
+            ],
+            "G_R": [
+              0.930446832785942,
+              0.9304469129809461
+            ],
+            "G_R_sign": "positive",
+            "RENYI32_holds_certified": true,
+            "RENYI32_fails_certified": false,
+            "matches_w1_w4": null,
+            "D_matches_w1_w4": null,
+            "TRMI_G_sign_from_phase2_style": "positive"
+          },
+          "n2_3/5": {
+            "label": "n2_3/5",
+            "n": 2,
+            "s": "3/5",
+            "nDelta": [
+              0.36307035209683897,
+              0.3630703598495833
+            ],
+            "D_3/2": [
+              2.238235728387646,
+              2.238235747232608
+            ],
+            "ratio_8nDelta_over_D": [
+              1.2977019156118657,
+              1.2977019542481438
+            ],
+            "G_R": [
+              0.6663270695421033,
+              0.66632715040902
+            ],
+            "G_R_sign": "positive",
+            "RENYI32_holds_certified": true,
+            "RENYI32_fails_certified": false,
+            "matches_w1_w4": null,
+            "D_matches_w1_w4": null,
+            "TRMI_G_sign_from_phase2_style": "positive"
+          },
+          "n2_5/8": {
+            "label": "n2_5/8",
+            "n": 2,
+            "s": "5/8",
+            "nDelta": [
+              0.312199739230955,
+              0.3121997468902638
+            ],
+            "D_3/2": [
+              2.2529579419291994,
+              2.2529579607025294
+            ],
+            "ratio_8nDelta_over_D": [
+              1.1085861154146106,
+              1.1085861518495221
+            ],
+            "G_R": [
+              0.24463995314511064,
+              0.24464003319291114
+            ],
+            "G_R_sign": "positive",
+            "RENYI32_holds_certified": true,
+            "RENYI32_fails_certified": false,
+            "matches_w1_w4": null,
+            "D_matches_w1_w4": null,
+            "TRMI_G_sign_from_phase2_style": "positive"
+          },
+          "n2_13/20": {
+            "label": "n2_13/20",
+            "n": 2,
+            "s": "13/20",
+            "nDelta": [
+              0.2933837512579045,
+              0.2933837588801013
+            ],
+            "D_3/2": [
+              2.261343440497203,
+              2.2613434592255204
+            ],
+            "ratio_8nDelta_over_D": [
+              1.0379095667612896,
+              1.037909602322396
+            ],
+            "G_R": [
+              0.08572655083771535,
+              0.08572663054360756
+            ],
+            "G_R_sign": "positive",
+            "RENYI32_holds_certified": true,
+            "RENYI32_fails_certified": false,
+            "matches_w1_w4": null,
+            "D_matches_w1_w4": null,
+            "TRMI_G_sign_from_phase2_style": "positive"
+          },
+          "n2_7/10": {
+            "label": "n2_7/10",
+            "n": 2,
+            "s": "7/10",
+            "nDelta": [
+              0.1414537119320342,
+              0.14145371934231357
+            ],
+            "D_3/2": [
+              2.3053175290855417,
+              2.305317547545625
+            ],
+            "ratio_8nDelta_over_D": [
+              0.4908780122985974,
+              0.49087804194478846
+            ],
+            "G_R": [
+              -1.1736878520893512,
+              -1.173687774347033
+            ],
+            "G_R_sign": "negative",
+            "RENYI32_holds_certified": false,
+            "RENYI32_fails_certified": true,
+            "matches_w1_w4": null,
+            "D_matches_w1_w4": null,
+            "TRMI_G_sign_from_phase2_style": "negative"
+          },
+          "n2_4/5": {
+            "label": "n2_4/5",
+            "n": 2,
+            "s": "4/5",
+            "nDelta": [
+              0.1418061878896172,
+              0.14180619544669024
+            ],
+            "D_3/2": [
+              2.303539101465364,
+              2.3035391199418167
+            ],
+            "ratio_8nDelta_over_D": [
+              0.4924811101734586,
+              0.49248114036868645
+            ],
+            "G_R": [
+              -1.169089616824879,
+              -1.1690895378918422
+            ],
+            "G_R_sign": "negative",
+            "RENYI32_holds_certified": false,
+            "RENYI32_fails_certified": true,
+            "matches_w1_w4": null,
+            "D_matches_w1_w4": null,
+            "TRMI_G_sign_from_phase2_style": "negative"
+          },
+          "n2_9/10": {
+            "label": "n2_9/10",
+            "n": 2,
+            "s": "9/10",
+            "nDelta": [
+              0.1407188530633238,
+              0.1407188605568586
+            ],
+            "D_3/2": [
+              2.3027737539796247,
+              2.3027737724885946
+            ],
+            "ratio_8nDelta_over_D": [
+              0.4888673120894536,
+              0.48886734205188853
+            ],
+            "G_R": [
+              -1.1770229479820045,
+              -1.177022869524756
+            ],
+            "G_R_sign": "negative",
+            "RENYI32_holds_certified": false,
+            "RENYI32_fails_certified": true,
+            "matches_w1_w4": null,
+            "D_matches_w1_w4": null,
+            "TRMI_G_sign_from_phase2_style": "negative"
+          },
+          "n2_1": {
+            "label": "n2_1",
+            "n": 2,
+            "s": "1",
+            "nDelta": [
+              -3.645767799e-09,
+              3.645767799e-09
+            ],
+            "D_3/2": [
+              2.3025850816557822,
+              2.302585099884621
+            ],
+            "ratio_8nDelta_over_D": [
+              -1.2666694762e-08,
+              1.2666694762e-08
+            ],
+            "G_R": [
+              -2.3025851290507635,
+              -2.30258505248964
+            ],
+            "G_R_sign": "negative",
+            "RENYI32_holds_certified": false,
+            "RENYI32_fails_certified": true,
+            "matches_w1_w4": null,
+            "D_matches_w1_w4": null,
+            "TRMI_G_sign_from_phase2_style": "negative"
+          },
+          "n3_pstar": {
+            "label": "n3_pstar",
+            "n": 3,
+            "s": "3/5",
+            "nDelta": [
+              0.48837060273483157,
+              0.48837061413409893
+            ],
+            "D_3/2": [
+              3.3879250563182426,
+              3.3879250847231197
+            ],
+            "ratio_8nDelta_over_D": [
+              1.15320283777702,
+              1.1532028743630487
+            ],
+            "G_R": [
+              0.5190397371555326,
+              0.5190398567545488
+            ],
+            "G_R_sign": "positive",
+            "RENYI32_holds_certified": true,
+            "RENYI32_fails_certified": false,
+            "matches_w1_w4": true,
+            "D_matches_w1_w4": true,
+            "TRMI_G_sign_from_phase2_style": "positive"
+          },
+          "n3_S62": {
+            "label": "n3_S62",
+            "n": 3,
+            "s": "3/5",
+            "nDelta": [
+              0.4190363036993862,
+              0.41903631498696736
+            ],
+            "D_3/2": [
+              3.337639493356333,
+              3.3376395219712838
+            ],
+            "ratio_8nDelta_over_D": [
+              1.004389601551444,
+              1.004389637217731
+            ],
+            "G_R": [
+              0.014650907623805946,
+              0.014651026539406158
+            ],
+            "G_R_sign": "positive",
+            "RENYI32_holds_certified": true,
+            "RENYI32_fails_certified": false,
+            "matches_w1_w4": true,
+            "D_matches_w1_w4": true,
+            "TRMI_G_sign_from_phase2_style": "positive"
+          },
+          "n3_S65": {
+            "label": "n3_S65",
+            "n": 3,
+            "s": "3/5",
+            "nDelta": [
+              0.44999535704809174,
+              0.4499953683852843
+            ],
+            "D_3/2": [
+              3.32717238354741,
+              3.3271724122153676
+            ],
+            "ratio_8nDelta_over_D": [
+              1.081988670971136,
+              1.0819887075535344
+            ],
+            "G_R": [
+              0.2727904441693664,
+              0.2727905635348645
+            ],
+            "G_R_sign": "positive",
+            "RENYI32_holds_certified": true,
+            "RENYI32_fails_certified": false,
+            "matches_w1_w4": true,
+            "D_matches_w1_w4": true,
+            "TRMI_G_sign_from_phase2_style": "positive"
+          },
+          "crystal_7/10": {
+            "label": "crystal_7/10",
+            "n": 2,
+            "s": "7/10",
+            "nDelta": [
+              0.1414537119320342,
+              0.14145371934231357
+            ],
+            "D_3/2": [
+              2.3053175290855417,
+              2.305317547545625
+            ],
+            "ratio_8nDelta_over_D": [
+              0.4908780122985974,
+              0.49087804194478846
+            ],
+            "G_R": [
+              -1.1736878520893512,
+              -1.173687774347033
+            ],
+            "G_R_sign": "negative",
+            "RENYI32_holds_certified": false,
+            "RENYI32_fails_certified": true,
+            "matches_w1_w4": null,
+            "D_matches_w1_w4": true,
+            "TRMI_G_sign_from_phase2_style": "negative"
+          },
+          "crystal_3/4": {
+            "label": "crystal_3/4",
+            "n": 2,
+            "s": "3/4",
+            "nDelta": [
+              0.1418432058424934,
+              0.1418432132470772
+            ],
+            "D_3/2": [
+              2.304265237726555,
+              2.304265256194933
+            ],
+            "ratio_8nDelta_over_D": [
+              0.4924544358290457,
+              0.4924544654834032
+            ],
+            "G_R": [
+              -1.1695196094549858,
+              -1.1695195317499374
+            ],
+            "G_R_sign": "negative",
+            "RENYI32_holds_certified": false,
+            "RENYI32_fails_certified": true,
+            "matches_w1_w4": null,
+            "D_matches_w1_w4": true,
+            "TRMI_G_sign_from_phase2_style": "negative"
+          },
+          "crystal_4/5": {
+            "label": "crystal_4/5",
+            "n": 2,
+            "s": "4/5",
+            "nDelta": [
+              0.1418061878896172,
+              0.14180619544669024
+            ],
+            "D_3/2": [
+              2.303539101465364,
+              2.3035391199418167
+            ],
+            "ratio_8nDelta_over_D": [
+              0.4924811101734586,
+              0.49248114036868645
+            ],
+            "G_R": [
+              -1.169089616824879,
+              -1.1690895378918422
+            ],
+            "G_R_sign": "negative",
+            "RENYI32_holds_certified": false,
+            "RENYI32_fails_certified": true,
+            "matches_w1_w4": null,
+            "D_matches_w1_w4": true,
+            "TRMI_G_sign_from_phase2_style": "negative"
+          },
+          "crystal_17/20": {
+            "label": "crystal_17/20",
+            "n": 2,
+            "s": "17/20",
+            "nDelta": [
+              0.14141182322573204,
+              0.1414118307385083
+            ],
+            "D_3/2": [
+              2.3030620198278857,
+              2.3030620383145677
+            ],
+            "ratio_8nDelta_over_D": [
+              0.49121324870334926,
+              0.49121327874297155
+            ],
+            "G_R": [
+              -1.1717674525087116,
+              -1.1717673739198193
+            ],
+            "G_R_sign": "negative",
+            "RENYI32_holds_certified": false,
+            "RENYI32_fails_certified": true,
+            "matches_w1_w4": null,
+            "D_matches_w1_w4": true,
+            "TRMI_G_sign_from_phase2_style": "negative"
+          },
+          "crystal_9/10": {
+            "label": "crystal_9/10",
+            "n": 2,
+            "s": "9/10",
+            "nDelta": [
+              0.1407188530633238,
+              0.1407188605568586
+            ],
+            "D_3/2": [
+              2.3027737539796247,
+              2.3027737724885946
+            ],
+            "ratio_8nDelta_over_D": [
+              0.4888673120894536,
+              0.48886734205188853
+            ],
+            "G_R": [
+              -1.1770229479820045,
+              -1.177022869524756
+            ],
+            "G_R_sign": "negative",
+            "RENYI32_holds_certified": false,
+            "RENYI32_fails_certified": true,
+            "matches_w1_w4": null,
+            "D_matches_w1_w4": true,
+            "TRMI_G_sign_from_phase2_style": "negative"
+          },
+          "crystal_19/20": {
+            "label": "crystal_19/20",
+            "n": 2,
+            "s": "19/20",
+            "nDelta": [
+              0.13977722109160928,
+              0.13977722857391164
+            ],
+            "D_3/2": [
+              2.3026271173937274,
+              2.3026271359696318
+            ],
+            "ratio_8nDelta_over_D": [
+              0.48562693944888086,
+              0.48562696936226885
+            ],
+            "G_R": [
+              -1.1844093672367575,
+              -1.1844092888024342
+            ],
+            "G_R_sign": "negative",
+            "RENYI32_holds_certified": false,
+            "RENYI32_fails_certified": true,
+            "matches_w1_w4": null,
+            "D_matches_w1_w4": true,
+            "TRMI_G_sign_from_phase2_style": "negative"
+          }
+        },
+        "window_min_ratio": {
+          "ratio": 1.1532028560700343,
+          "at": "n3_pstar"
+        },
+        "conclusion": "Exact rational interval certificates: RENYI(3/2) holds at S62 (ratio ~1.004390, narrow margin), S65 (~1.081989), p* (~1.153203), n1/n2 window rows; FAILS at n2 crystals s=.70-.95 (ratios ~.486-.492), n2 s=1 code, n2/s>~.65865 branch, n1 s=1. Values match w1/w4 to <2e-5 (interval midpoints); certified bounds are rigorous."
+      }
+    },
+    {
+      "id": "renyi32.alpha_threshold",
+      "pass": true,
+      "detail": {
+        "S62_target_8nDelta": 3.352290474745414,
+        "S62_alpha_root_float": 1.693414964837263,
+        "S62_exact_rational_alpha_bracket": {
+          "digits": 5,
+          "left": "169341/100000",
+          "right": "84671/50000",
+          "left_ratio": [
+            1.0000000904081934,
+            1.0000001239570184
+          ],
+          "right_ratio": [
+            0.9999998761943091,
+            0.9999999097430539
+          ],
+          "left_GR": [
+            3.03074493834e-07,
+            4.15539886061e-07
+          ],
+          "right_GR": [
+            -4.15032684048e-07,
+            -3.02567532375e-07
+          ],
+          "left_sign": "positive",
+          "right_sign": "negative",
+          "width": 1e-05
+        },
+        "S62_at_alpha_1.5": {
+          "D_3/2": [
+            3.337639493356333,
+            3.3376395219712838
+          ],
+          "ratio_8nDelta_over_D": [
+            1.004389601551444,
+            1.004389637217731
+          ],
+          "G_R": [
+            0.014650907623805946,
+            0.014651026539406158
+          ],
+          "G_R_sign": "positive"
+        },
+        "S62_at_alpha_2": {
+          "D_2": [
+            3.3725670954315032,
+            3.3725671124803402
+          ],
+          "ratio": [
+            0.9939877600032878,
+            0.9939877918030954
+          ],
+          "sign": "negative"
+        },
+        "S65_at_alpha_2": {
+          "D_2": [
+            3.3630968017780813,
+            3.363096818856907
+          ],
+          "ratio": [
+            1.07043093026633,
+            1.0704309626707627
+          ],
+          "sign": "positive"
+        },
+        "conclusion": "S62 alpha threshold alpha*=1.69341498485... exact rational bracket with rigorous interval signs: RENYI(alpha) holds for alpha<alpha*, fails for alpha>alpha*; alpha=3/2 holds with narrow margin; alpha=2/S8 fails at S62. S65 has no threshold in [1,2] (alpha=2 still holds)."
+      }
+    },
+    {
+      "id": "candidates.conditional_renyi_bound",
+      "pass": true,
+      "detail": {
+        "bound": "H(Y|X) >= -sum_x p_x ln sum_y K_xy^2 (Renyi H2 per row); sufficient for TRMI when >= -7H-8lnm",
+        "rows": {
+          "n1_3/5": {
+            "B": [
+              0.37913819185767633,
+              0.3791381926694952
+            ],
+            "B_req": [
+              -1.1325823330418185,
+              -1.1325822975127708
+            ],
+            "G_B_minus_Breq": [
+              1.511720489370447,
+              1.5117205257113138
+            ],
+            "sign": "positive",
+            "sufficient": true
+          },
+          "n2_3/5": {
+            "B": [
+              0.42293055737354374,
+              0.42293055870254803
+            ],
+            "B_req": [
+              -0.16909711915354017,
+              -0.16909706124019408
+            ],
+            "G_B_minus_Breq": [
+              0.5920276186137378,
+              0.5920276778560881
+            ],
+            "sign": "positive",
+            "sufficient": true
+          },
+          "pstar": {
+            "B": [
+              0.553888551696474,
+              0.5538885530875802
+            ],
+            "B_req": [
+              0.14143502244063197,
+              0.14143510779093008
+            ],
+            "G_B_minus_Breq": [
+              0.41245344390554395,
+              0.4124535306469483
+            ],
+            "sign": "positive",
+            "sufficient": true
+          },
+          "S62": {
+            "B": [
+              0.5518777265403949,
+              0.5518777278049005
+            ],
+            "B_req": [
+              0.6163428721078287,
+              0.6163429567047973
+            ],
+            "G_B_minus_Breq": [
+              -0.06446523016440237,
+              -0.06446514430292817
+            ],
+            "sign": "negative",
+            "sufficient": false
+          },
+          "S65": {
+            "B": [
+              0.5881968633395208,
+              0.5881968646173873
+            ],
+            "B_req": [
+              0.3986118966770376,
+              0.39861198162447414
+            ],
+            "G_B_minus_Breq": [
+              0.18958488171504667,
+              0.18958496794034968
+            ],
+            "sign": "positive",
+            "sufficient": true
+          }
+        },
+        "w1_comparison": {
+          "n1": {
+            "w1_B": 0.37913819275919375,
+            "our_B_mid": 0.3791381922635858,
+            "abs_diff": 4.956079435736171e-10
+          },
+          "n2": {
+            "w1_B": 0.4229305587110308,
+            "our_B_mid": 0.4229305580380459,
+            "abs_diff": 6.729848900377533e-10
+          },
+          "p*": {
+            "w1_B": 0.5538885531159019,
+            "our_B_mid": 0.5538885523920272,
+            "abs_diff": 7.238747379290089e-10
+          },
+          "S62": {
+            "w1_B": 0.5518777278774123,
+            "our_B_mid": 0.5518777271726477,
+            "abs_diff": 7.047645800284386e-10
+          },
+          "S65": {
+            "w1_B": 0.588196864717209,
+            "our_B_mid": 0.588196863978454,
+            "abs_diff": 7.387549461057574e-10
+          }
+        },
+        "conclusion": "Independently certified with exact rational p,m and interval logs: sufficient at n1,n2,p*,S65, FAILS at S62 (negative margin ~ -0.06447), matching w1. Cannot close TRMI at KKT level."
+      }
+    },
+    {
+      "id": "candidates.cap_collision_bound",
+      "pass": true,
+      "detail": {
+        "rows": {
+          "n1_global": {
+            "H": 1.5116641150324228,
+            "H_req": 1.3140913908035676,
+            "m": 0.3069306930693069,
+            "C=sum p^2": 0.23634937751200863,
+            "minH_cap_collision": 1.4783412985892692,
+            "margin_minH_minus_Hreq": 0.1642499077857016,
+            "sufficient": true,
+            "minH_le_H": true,
+            "matches_w1": true
+          },
+          "n2_candidate": {
+            "H": 2.735465757588822,
+            "H_req": 2.6498010798269576,
+            "m": 0.09325707016762995,
+            "C=sum p^2": 0.07025084282467586,
+            "minH_cap_collision": 2.666305005287122,
+            "margin_minH_minus_Hreq": 0.01650392546016466,
+            "sufficient": true,
+            "minH_le_H": true,
+            "matches_w1": true
+          },
+          "n3_pstar": {
+            "H": 4.048399932591503,
+            "H_req": 3.980202965806094,
+            "m": 0.028437990688425785,
+            "C=sum p^2": 0.020066031719127155,
+            "minH_cap_collision": 3.9100972652693318,
+            "margin_minH_minus_Hreq": -0.07010570053676224,
+            "sufficient": false,
+            "minH_le_H": true,
+            "matches_w1": true
+          },
+          "S62_local_KKT": {
+            "H": 3.9686333891517274,
+            "H_req": 3.9610694046228954,
+            "m": 0.02873621562958997,
+            "C=sum p^2": 0.02014670070056645,
+            "minH_cap_collision": 3.907289183587542,
+            "margin_minH_minus_Hreq": -0.05378022103535329,
+            "sufficient": false,
+            "minH_le_H": true,
+            "matches_w1": true
+          },
+          "S65_local_KKT": {
+            "H": 3.9985748408842596,
+            "H_req": 3.95859097143746,
+            "m": 0.02876547253323669,
+            "C=sum p^2": 0.01969483564927011,
+            "minH_cap_collision": 3.929152007415895,
+            "margin_minH_minus_Hreq": -0.02943896402156465,
+            "sufficient": false,
+            "minH_le_H": true,
+            "matches_w1": true
+          },
+          "n2_crystal_s=7/10": {
+            "H": 2.4817278707405395,
+            "H_req": 2.627914519582853,
+            "m": 0.09630123292235922,
+            "C=sum p^2": 0.08790683012360313,
+            "minH_cap_collision": 2.4458099683766377,
+            "margin_minH_minus_Hreq": -0.18210455120621516,
+            "sufficient": false,
+            "minH_le_H": true,
+            "matches_w1": true
+          }
+        },
+        "method": "independent enumeration of extreme distributions with k atoms at cap m, l atoms at r, one at t, fixing sum=1 and sum p^2=C (same distributional constraints as w1, reproduced independently). Numeric float lab evidence; minH<=H sanity holds.",
+        "conclusion": "cap+collision bound sufficient at n1,n2, FAILS at p*, S62, S65 and crystal .7; matches w1 values <2e-6. Cannot prove TRMI at KKT/global candidate level."
+      }
+    },
+    {
+      "id": "candidates.w3_renyi_probe_and_scan",
+      "pass": true,
+      "detail": {
+        "w3_probe_artifact": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase4/pod_e_entropy/members/c7-e-w3/outputs/01_renyi_probe.json",
+        "w3_local_scan_artifact": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase4/pod_e_entropy/members/c7-e-w3/outputs/03_local_kkt_renyi_scan.json",
+        "comparisons": {
+          "n3_pstar": {
+            "w3_D15": 3.387925073226437,
+            "our_D_mid": 3.387925070520681,
+            "abs_diff": 2.7057560636478684e-09,
+            "w3_Wt_PSD": true,
+            "w3_entrywise_E15_le_m": true,
+            "w3_D15_le_L": true
+          },
+          "n3_S62_localKKT": {
+            "w3_D15": 3.3376395102382053,
+            "our_D_mid": 3.337639507663808,
+            "abs_diff": 2.574397139909479e-09,
+            "w3_Wt_PSD": true,
+            "w3_entrywise_E15_le_m": true,
+            "w3_D15_le_L": true
+          },
+          "n3_S65_localKKT": {
+            "w3_D15": 3.327172400422129,
+            "our_D_mid": 3.3271723978813887,
+            "abs_diff": 2.5407400627841525e-09,
+            "w3_Wt_PSD": true,
+            "w3_entrywise_E15_le_m": true,
+            "w3_D15_le_L": true
+          },
+          "n1_s0.600": {
+            "w3_D15": 1.0746831894908468,
+            "our_D_mid": 1.074683188691911,
+            "abs_diff": 7.989358064008911e-10,
+            "w3_Wt_PSD": true,
+            "w3_entrywise_E15_le_m": true,
+            "w3_D15_le_L": true
+          },
+          "n2_n2_s_3over5": {
+            "w3_D15": 2.2382357396534505,
+            "our_D_mid": 2.238235737810127,
+            "abs_diff": 1.8433232717995907e-09,
+            "w3_Wt_PSD": true,
+            "w3_entrywise_E15_le_m": true,
+            "w3_D15_le_L": true
+          },
+          "local_n2_s0.6": {
+            "n_distinct_local_KKT": 248,
+            "min_RENYI15_ratio": 1.19926902365246,
+            "min_TRMI_ratio": 0.152142637008741,
+            "n_RENYI15_violations": 0,
+            "n_TRMI_violations": 0,
+            "all_saved_rows_RENYI_ge1": true
+          },
+          "local_n3_s0.6": {
+            "n_distinct_local_KKT": 70,
+            "min_RENYI15_ratio": 1.1722931679820738,
+            "min_TRMI_ratio": 0.1484455293373818,
+            "n_RENYI15_violations": 0,
+            "n_TRMI_violations": 0,
+            "all_saved_rows_RENYI_ge1": true
+          }
+        },
+        "structural_facts": {
+          "W_t_P_PSD_condition": "W_t (t=s^{3/2}) eigenvalues 1+2t cos(2\u03c0k/7), min=1-s7*t; PSD iff t<=u1=0.554958. On window s<=3/5, t<=0.6^{3/2}=0.464758<u1 -> W_t PSD; at s=.7, t=.585662>u1 -> indefinite. Verified numerically/exact bound at s=3/5: t in [0.464758002,0.464758002].",
+          "entrywise_E15_le_m": "For s in (0,1), t=s^{3/2}<=s so W_t<=W_s entrywise; E15=p^T W_t p <= p^T W_s p=m, hence D_{3/2}=2 ln(E15/m^{3/2}) <= -ln m=L for all p>=0. Verified at all tested points. This gives only D15<=L, insufficient to prove RENYI(3/2) where H<(9/8)L (S62)."
+        },
+        "correction": "w3 rows n2_crystal_s0.70/0.80/0.90 still use uniform max-code p (m=.1, Delta=0), not the true Stage-30 crystal global minimizers; true crystals are covered by our exact certificates and fail RENYI(3/2).",
+        "verdict": "W_t PSD/entrywise facts confirmed; no new all-n proof of RENYI(3/2); local scans 0 violations (evidence only, weights not saved)."
+      }
+    },
+    {
+      "id": "sharp.brackets_reverified",
+      "pass": true,
+      "detail": {
+        "TRMI_n2_S16_exact_bracket": {
+          "left": "2060933/3125000",
+          "right": "65949857/100000000",
+          "left_G_sign": "positive",
+          "right_G_sign": "negative",
+          "recheck_pass": true
+        },
+        "TRMI_n3_cont_exact_bracket": {
+          "left": "1538681/2500000",
+          "right": "246189/400000",
+          "left_G_sign": "positive",
+          "right_G_sign": "negative",
+          "support_size": 87,
+          "recheck_pass": true
+        },
+        "RENYI32_n2_S16_root_float": 0.6586512840491024,
+        "RENYI32_n2_exact_rational_bracket": {
+          "digits": 8,
+          "left": "8233141/12500000",
+          "right": "65865129/100000000",
+          "left_ratio": [
+            1.0000000024666977,
+            1.0000000375890477
+          ],
+          "right_ratio": [
+            0.999999953434417,
+            0.9999999885567665
+          ],
+          "left_sign": "positive",
+          "right_sign": "negative",
+          "width": 1e-08
+        },
+        "RENYI32_n3_cont_root_float": 0.6150034981548654,
+        "RENYI32_n3_exact_rational_bracket": {
+          "digits": 6,
+          "left": "615003/1000000",
+          "right": "153751/250000",
+          "left_ratio": [
+            1.0000065987034843,
+            1.0000066337715996
+          ],
+          "right_ratio": [
+            0.9999933175760577,
+            0.9999933526440076
+          ],
+          "left_GR": [
+            2.2471920044472e-05,
+            2.2591344510362e-05
+          ],
+          "right_GR": [
+            -2.2757038996878e-05,
+            -2.2637614672394e-05
+          ],
+          "left_sign": "positive",
+          "right_sign": "negative",
+          "width": 1e-06,
+          "support_size": 87
+        },
+        "w4_roots_sharpened_n2_TRMI": 0.6594985657972381,
+        "w4_roots_sharpened_n2_RENYI32": 0.658651284049103,
+        "note": "Phase-2 TRMI brackets re-verified exactly. RENYI(3/2) thresholds independently refined to exact rational KKT brackets: n2 S16 root ~0.65865128; n3 continuation support87 root ~0.61500 (global OPEN at interior points). w4 n2 TRMI/RENYI roots match."
+      }
+    },
+    {
+      "id": "certified_global.points_reverified",
+      "pass": true,
+      "detail": {
+        "crystals": {
+          "7/10": {
+            "m": "289/3001",
+            "TRMI_G_sign": "negative",
+            "RENYI_ratio": [
+              0.4908780122985974,
+              0.49087804194478846
+            ],
+            "RENYI_GR_sign": "negative",
+            "stage30_status": "CERTIFIED NUMERIC",
+            "stage30_match": true
+          },
+          "3/4": {
+            "m": "49/505",
+            "TRMI_G_sign": "negative",
+            "RENYI_ratio": [
+              0.4924544358290457,
+              0.4924544654834032
+            ],
+            "RENYI_GR_sign": "negative",
+            "stage30_status": "CERTIFIED NUMERIC",
+            "stage30_match": true
+          },
+          "4/5": {
+            "m": "81/829",
+            "TRMI_G_sign": "negative",
+            "RENYI_ratio": [
+              0.4924811101734586,
+              0.49248114036868645
+            ],
+            "RENYI_GR_sign": "negative",
+            "stage30_status": "CERTIFIED NUMERIC",
+            "stage30_match": true
+          },
+          "17/20": {
+            "m": "1369/13921",
+            "TRMI_G_sign": "negative",
+            "RENYI_ratio": [
+              0.49121324870334926,
+              0.49121327874297155
+            ],
+            "RENYI_GR_sign": "negative",
+            "stage30_status": "CERTIFIED NUMERIC",
+            "stage30_match": true
+          },
+          "9/10": {
+            "m": "361/3649",
+            "TRMI_G_sign": "negative",
+            "RENYI_ratio": [
+              0.4888673120894536,
+              0.48886734205188853
+            ],
+            "RENYI_GR_sign": "negative",
+            "stage30_status": "CERTIFIED NUMERIC",
+            "stage30_match": true
+          },
+          "19/20": {
+            "m": "1521/15289",
+            "TRMI_G_sign": "negative",
+            "RENYI_ratio": [
+              0.48562693944888086,
+              0.48562696936226885
+            ],
+            "RENYI_GR_sign": "negative",
+            "stage30_status": "CERTIFIED NUMERIC",
+            "stage30_match": true
+          }
+        },
+        "global_source": "Stage-30 s30_1_receipts.json Parrilo-K1 SDP + exhaustive KKT-MILP (cited; global solver not re-run here); exact rational KKT/weights and receipt values independently re-verified.",
+        "conclusion": "Only certified-global TRMI/RENYI failures: n=2 Stage-30 crystals s=.70-.95 (TRMI ratios .0607-.0616, RENYI32 ratios .486-.492), both fail rigorously. No new phase-4 certified-global point; KKT-MILP incomplete (time limit), K1 n=3 no output."
+      }
+    },
+    {
+      "id": "k1.phase4_new_artifacts_audit",
+      "pass": true,
+      "detail": {
+        "w2_k1_n3_status": {
+          "n": 3,
+          "s": "3/5",
+          "status": "incomplete_no_valid_bound",
+          "orbit_counts": {
+            "N": 343,
+            "point_group_order": 48,
+            "Kh_H_orbit_variables": 1536,
+            "Kd_nonzero": 19,
+            "Ktr_triple_orbits": 2867,
+            "raw_constraints": 2887,
+            "deduplicated_constraints": 564
+          },
+          "attempts": [
+            {
+              "script": "scripts/03_k1_n3_clarabel.py",
+              "solver": "CLARABEL",
+              "constraints": 564,
+              "tol": 1e-07,
+              "max_iter": 200,
+              "result": "did not return a value within the available wall-clock window; stopped at wrap; no bound claimed"
+            },
+            {
+              "script": "phase2 scripts/02b_k1_n3_solve.py",
+              "solver": "SCS",
+              "eps": 1e-05,
+              "max_iters": 20000,
+              "constraints": 564,
+              "result": "phase-2 attempt also incomplete; no bound claimed"
+            }
+          ],
+          "related_result": {
+            "translation_invariant_H0_ansatz_n3": 0.027384293,
+            "interpretation": "The translation-invariant H0 subspace of K1 gives exactly the DNN bound vartheta^{-3}=0.0273842934; full K1 requires the 1536 non-translation-invariant H0 orbits. Artifact outputs/06_k1_translation_ansatz.json."
+          },
+          "prior_bounds_n3": {
+            "DNN": 0.0273842934215,
+            "Lasserre2_record": 0.02751686,
+            "candidate_m3": 0.028437990688425785,
+            "candidate_exact": "2218112/77998197"
+          },
+          "note": "No K1 n=3 lower bound is claimed. The deterministic orbit/constraint builder scripts/k1_n3_lib.py and scripts/03_k1_n3_clarabel.py are ready for a longer/block-reduced run."
+        },
+        "w2_04b_kkt_milp_lb": {
+          "cases": {
+            "A": {
+              "status_code": 1,
+              "time_s": 30.04494595527649,
+              "fun": null,
+              "dual_bound": null
+            },
+            "B2": {
+              "status_code": 1,
+              "time_s": 30.014464855194092,
+              "fun": null,
+              "dual_bound": null
+            },
+            "B1a": {
+              "status_code": 1,
+              "time_s": 30.06730008125305,
+              "fun": null,
+              "dual_bound": null
+            },
+            "B1b": {
+              "status_code": 1,
+              "time_s": 30.1148521900177,
+              "fun": null,
+              "dual_bound": null
+            }
+          },
+          "any_optimal": false,
+          "verdict": "all four cases hit 30s time limit with no primal/dual values; no global certificate."
+        },
+        "w2_k1_translation_ansatz": {
+          "artifact": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase4/pod_e_entropy/members/c7-e-w2/outputs/06_k1_translation_ansatz.json",
+          "matches_DNN_theta^-n": true,
+          "note": "translation-invariant H0 subspace yields exactly DNN bound theta^{-2}=.090851972 and theta^{-3}=.027384293; full K1 needs all 181/1536 non-translation orbits."
+        },
+        "caseA_H40_probe_arithmetic": {
+          "consistent": true,
+          "detail": {
+            "w2": {
+              "DNN_dual": 0.10110184786044527,
+              "mH_threshold": 0.1028484117156231,
+              "threshold_formula_check": 0.0
+            },
+            "w4": {
+              "DNN_lower": 0.10110185861377899,
+              "mH_threshold": 0.1028484117156231,
+              "FISTA_upper": 0.1038667311207524,
+              "implied_m2_at_FISTA": 0.09409354244719091
+            }
+          },
+          "verdict": "case A reduces to H40 with threshold m_H*=m2/(1-m2)=.102848412; DNN lower .101101859 below threshold, FISTA upper .103866731 above; case A not ruled out, no global cert."
+        },
+        "w4_tight_milp_logs": "logs contain only WARM CHECK, no results -> incomplete"
+      }
+    },
+    {
+      "id": "audit.w4_exact_brackets",
+      "pass": true,
+      "detail": {
+        "artifact": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase4/pod_e_entropy/members/c7-e-w4/outputs/exact_brackets.json",
+        "detail": {
+          "n2_brackets_match_ours": true,
+          "n3_support_matches_independent_FISTA_support": true,
+          "w4_n3_TRMI_bracket_reverified_exact_KKT": {
+            "lo": "12309449/20000000",
+            "hi": "30773623/50000000",
+            "lo_sign": "positive",
+            "hi_sign": "undetermined",
+            "lo_G": [
+              4.5150723349e-08,
+              5.8788229178e-08
+            ],
+            "hi_G": [
+              -1.3564445184e-08,
+              7.3060568e-11
+            ],
+            "our_interval_certifies_both_signs": false,
+            "note": "w4 labelled this float-KKT with 70-digit Decimal; our exact rational KKT at both endpoints is fine, but the width-2.5e-8 bracket is at the boundary of our 18-digit rational-log interval precision: low endpoint G>0 certified, high endpoint G interval overlaps 0 slightly ([-1.36e-8, +7.3e-11]) so not certified rigorous here. Our wider exact bracket [1538681/2500000,246189/400000] remains rigorously verified; w4's RENYI32 width-5e-8 bracket IS rigorously certified by us."
+          },
+          "w4_n3_RENYI32_bracket_reverified_exact_KKT": {
+            "lo": "61500349/100000000",
+            "hi": "1230007/2000000",
+            "lo_sign": "positive",
+            "hi_sign": "negative",
+            "lo_ratio": [
+              1.000000091052834,
+              1.0000001261208682
+            ],
+            "hi_ratio": [
+              0.9999999582416006,
+              0.9999999933096332
+            ],
+            "ok": true,
+            "note": "Upgraded w4 width-5e-8 bracket to exact rational KKT + rigorous interval signs; it is finer than our phase-2 width-1e-6 bracket."
+          }
+        },
+        "w4_roots_float": {
+          "TRMI": 0.6154724588237208,
+          "RENYI32": 0.6150034981548655
+        }
+      }
+    },
+    {
+      "id": "candidates.w4_renyi_convexity_bound",
+      "pass": true,
+      "detail": {
+        "artifact": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase4/pod_e_entropy/members/c7-e-w4/outputs/renyi_convexity_bound.json",
+        "rows": {
+          "n3 p* s=3/5": {
+            "our_Dconv_interval": [
+              3.391108129662325,
+              3.391108137271842
+            ],
+            "our_ratio_interval": [
+              1.1521203877095525,
+              1.1521204171870019
+            ],
+            "w4_Dconv": 3.391108135775564,
+            "abs_diff": 2.30848051785415e-09,
+            "our_D32_interval": [
+              3.3879250563182426,
+              3.3879250847231197
+            ],
+            "Dconv_is_upper_bound_of_D32": true,
+            "ratio_sign": "positive",
+            "w4_ratio": 1.1521204022790206
+          },
+          "n2 s=3/5": {
+            "our_Dconv_interval": [
+              2.2382357354115934,
+              2.238235741241542
+            ],
+            "our_ratio_interval": [
+              1.2977019190854133,
+              1.2977019501757445
+            ],
+            "w4_Dconv": 2.2382357396534505,
+            "abs_diff": 1.3268830478807558e-09,
+            "our_D32_interval": [
+              2.238235728387646,
+              2.238235747232608
+            ],
+            "Dconv_is_upper_bound_of_D32": true,
+            "ratio_sign": "positive",
+            "w4_ratio": 1.2977019347816283
+          },
+          "S62": {
+            "our_Dconv_interval": [
+              3.340525248326423,
+              3.3405252558679206
+            ],
+            "our_ratio_interval": [
+              1.0035219532337025,
+              1.0035219825311035
+            ],
+            "w4_Dconv": 3.340525254331556,
+            "abs_diff": 2.2343837891014573e-09,
+            "our_D32_interval": [
+              3.337639493356333,
+              3.3376395219712838
+            ],
+            "Dconv_is_upper_bound_of_D32": true,
+            "ratio_sign": "positive",
+            "w4_ratio": 1.003521967641428
+          },
+          "S65": {
+            "our_Dconv_interval": [
+              3.3297293993931136,
+              3.329729406920796
+            ],
+            "our_ratio_interval": [
+              1.0811577808401673,
+              1.0811578105231057
+            ],
+            "w4_Dconv": 3.329729405379434,
+            "abs_diff": 2.2224790896530067e-09,
+            "our_D32_interval": [
+              3.32717238354741,
+              3.3271724122153676
+            ],
+            "Dconv_is_upper_bound_of_D32": true,
+            "ratio_sign": "positive",
+            "w4_ratio": 1.081157795466334
+          },
+          "crystal s=0.70": {
+            "our_Dconv_interval": [
+              2.305317535202381,
+              2.3053175418876823
+            ],
+            "our_ratio_interval": [
+              0.49087801350335974,
+              0.49087804064231183
+            ],
+            "w4_Dconv": 2.305317540394459,
+            "abs_diff": 1.8494272779889798e-09,
+            "our_D32_interval": [
+              2.3053175290855417,
+              2.305317547545625
+            ],
+            "Dconv_is_upper_bound_of_D32": true,
+            "ratio_sign": "negative",
+            "w4_ratio": 0.49087802693641125
+          },
+          "crystal s=0.75": {
+            "our_Dconv_interval": [
+              2.304265243735906,
+              2.304265250516896
+            ],
+            "our_ratio_interval": [
+              0.49245443704252334,
+              0.49245446419911876
+            ],
+            "w4_Dconv": 2.304265249034902,
+            "abs_diff": 1.908500912861655e-09,
+            "our_D32_interval": [
+              2.304265237726555,
+              2.304265256194933
+            ],
+            "Dconv_is_upper_bound_of_D32": true,
+            "ratio_sign": "negative",
+            "w4_ratio": 0.4924544504578139
+          },
+          "crystal s=0.80": {
+            "our_Dconv_interval": [
+              2.303539107364426,
+              2.3035391142440726
+            ],
+            "our_ratio_interval": [
+              0.49248111139159784,
+              0.49248113910750674
+            ],
+            "w4_Dconv": 2.303539112773743,
+            "abs_diff": 1.969493901299302e-09,
+            "our_D32_interval": [
+              2.303539101465364,
+              2.3035391199418167
+            ],
+            "Dconv_is_upper_bound_of_D32": true,
+            "ratio_sign": "negative",
+            "w4_ratio": 0.49248112519515197
+          },
+          "crystal s=0.85": {
+            "our_Dconv_interval": [
+              2.3030620256171392,
+              2.3030620325976585
+            ],
+            "our_ratio_interval": [
+              0.49121324992269183,
+              0.4912132775081989
+            ],
+            "w4_Dconv": 2.303062031139339,
+            "abs_diff": 2.031939949631578e-09,
+            "our_D32_interval": [
+              2.3030620198278857,
+              2.3030620383145677
+            ],
+            "Dconv_is_upper_bound_of_D32": true,
+            "ratio_sign": "negative",
+            "w4_ratio": 0.4912132636989281
+          },
+          "crystal s=0.90": {
+            "our_Dconv_interval": [
+              2.302773759671044,
+              2.30277376675396
+            ],
+            "our_ratio_interval": [
+              0.48886731330688776,
+              0.4888673408436287
+            ],
+            "w4_Dconv": 2.302773765307911,
+            "abs_diff": 2.0954087354141393e-09,
+            "our_D32_interval": [
+              2.3027737539796247,
+              2.3027737724885946
+            ],
+            "Dconv_is_upper_bound_of_D32": true,
+            "ratio_sign": "negative",
+            "w4_ratio": 0.48886732704731367
+          },
+          "crystal s=0.95": {
+            "our_Dconv_interval": [
+              2.302627123036182,
+              2.302627130222379
+            ],
+            "our_ratio_interval": [
+              0.48562694066098366,
+              0.4856269681722681
+            ],
+            "w4_Dconv": 2.302627128788779,
+            "abs_diff": 2.1594983579120708e-09,
+            "our_D32_interval": [
+              2.3026271173937274,
+              2.3026271359696318
+            ],
+            "Dconv_is_upper_bound_of_D32": true,
+            "ratio_sign": "negative",
+            "w4_ratio": 0.4856269543643173
+          }
+        },
+        "derivation_check": "For g(a)=s^{a/2} convex on [0,n], fixed q_x=Pr(a=0) and E_q[a]=n Lambda, maximum E_q[g] is q_x at 0 and remaining mass on endpoints {1,n}: w_n=(n Lambda-(1-q_x))/(n-1), U=q_x+w_1 sqrt(s)+w_n s^{n/2}; D_conv=2 ln(U/sqrt m) >= D_{3/2}. Independently recomputed with exact rational q_x,Lambda and rigorous sqrt/log intervals; matches w4 <2e-5, dominates actual D_{3/2}, ratio>1 at window points, <1 at crystals. D_conv is a proved upper bound on D_{3/2}; the sufficient sublemma D_conv<=8nDelta remains unproved.",
+        "conclusion": "New convexity bound independently verified as valid upper bound on D_{3/2}; it is slightly weaker than D_{3/2} (ratio p* 1.15212 vs 1.15320; S62 1.00352 vs 1.00439) and cannot by itself prove TRMI."
+      }
+    },
+    {
+      "id": "audit.w1_w4_renyi_calibration_consistency",
+      "pass": true,
+      "detail": {
+        "compared_rows": 21,
+        "mismatches_or_diffs": {},
+        "note": "w4 renyi32_calibration rows matching our exact rational rows agree in ratio to <3e-5 and pass/fail signs; w4 also lists numeric n3 refined .56-.59 and n4 product rows not re-certified here (lab/numeric).",
+        "w4_roots_sharpened": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase4/pod_e_entropy/members/c7-e-w4/outputs/roots_sharpened.json"
+      }
+    }
+  ],
+  "renyi32_rows": {
+    "n1_14/25": {
+      "label": "n1_14/25",
+      "n": 1,
+      "s": "14/25",
+      "support_size": 5,
+      "m": "779/2579",
+      "m_float": 0.3020550601008143,
+      "nDelta": [
+        0.3288120239084199,
+        0.32881202859963093
+      ],
+      "D_3/2": [
+        1.0758651664582677,
+        1.075865176076342
+      ],
+      "ratio_8nDelta_over_D": [
+        2.4450054242490906,
+        2.4450054809903383
+      ],
+      "G_R": [
+        1.554631015191017,
+        1.5546310623387798
+      ],
+      "G_R_sign": "positive",
+      "RENYI32_holds_certified": true,
+      "RENYI32_fails_certified": false,
+      "TRMI_G_sign_from_phase2_style": "positive",
+      "matches_w1_w4": null
+    },
+    "n1_29/50": {
+      "label": "n1_29/50",
+      "n": 1,
+      "s": "29/50",
+      "support_size": 5,
+      "m": "3109/10209",
+      "m_float": 0.3045352140268391,
+      "nDelta": [
+        0.3300641589678734,
+        0.33006416371067493
+      ],
+      "D_3/2": [
+        1.0750792236557065,
+        1.075079233277281
+      ],
+      "ratio_8nDelta_over_D": [
+        2.456110387039682,
+        2.4561104443136577
+      ],
+      "G_R": [
+        1.565434038465706,
+        1.5654340860296931
+      ],
+      "G_R_sign": "positive",
+      "RENYI32_holds_certified": true,
+      "RENYI32_fails_certified": false,
+      "TRMI_G_sign_from_phase2_style": "positive",
+      "matches_w1_w4": null
+    },
+    "n1_3/5": {
+      "label": "n1_3/5",
+      "n": 1,
+      "s": "3/5",
+      "support_size": 5,
+      "m": "31/101",
+      "m_float": 0.3069306930693069,
+      "nDelta": [
+        0.33053080138106883,
+        0.33053080619636055
+      ],
+      "D_3/2": [
+        1.0746831838801816,
+        1.0746831935036405
+      ],
+      "ratio_8nDelta_over_D": [
+        2.460489218620681,
+        2.460489276498902
+      ],
+      "G_R": [
+        1.5695632175449101,
+        1.5695632656907028
+      ],
+      "G_R_sign": "positive",
+      "RENYI32_holds_certified": true,
+      "RENYI32_fails_certified": false,
+      "TRMI_G_sign_from_phase2_style": "positive",
+      "matches_w1_w4": null
+    },
+    "n1_5/8": {
+      "label": "n1_5/8",
+      "n": 1,
+      "s": "5/8",
+      "support_size": 4,
+      "m": "13/42",
+      "m_float": 0.30952380952380953,
+      "nDelta": [
+        0.1849553561856165,
+        0.18495536017678696
+      ],
+      "D_3/2": [
+        1.110387319515958,
+        1.1103873289525847
+      ],
+      "ratio_8nDelta_over_D": [
+        1.3325465906393779,
+        1.3325466307191842
+      ],
+      "G_R": [
+        0.3692555205323474,
+        0.36925556189833797
+      ],
+      "G_R_sign": "positive",
+      "RENYI32_holds_certified": true,
+      "RENYI32_fails_certified": false,
+      "TRMI_G_sign_from_phase2_style": "positive",
+      "matches_w1_w4": null
+    },
+    "n1_13/20": {
+      "label": "n1_13/20",
+      "n": 1,
+      "s": "13/20",
+      "support_size": 4,
+      "m": "33/106",
+      "m_float": 0.3113207547169811,
+      "nDelta": [
+        0.18897180455565193,
+        0.1889718085435131
+      ],
+      "D_3/2": [
+        1.1084739193954976,
+        1.1084739288427943
+      ],
+      "ratio_8nDelta_over_D": [
+        1.3638340037671899,
+        1.3638340441717796
+      ],
+      "G_R": [
+        0.40330050760242114,
+        0.4033005489526071
+      ],
+      "G_R_sign": "positive",
+      "RENYI32_holds_certified": true,
+      "RENYI32_fails_certified": false,
+      "TRMI_G_sign_from_phase2_style": "positive",
+      "matches_w1_w4": null
+    },
+    "n1_7/10": {
+      "label": "n1_7/10",
+      "n": 1,
+      "s": "7/10",
+      "support_size": 4,
+      "m": "17/54",
+      "m_float": 0.3148148148148148,
+      "nDelta": [
+        0.19652897967816818,
+        0.19652898365962226
+      ],
+      "D_3/2": [
+        1.1053192045286178,
+        1.1053192139962766
+      ],
+      "ratio_8nDelta_over_D": [
+        1.4224233303074034,
+        1.422423371307914
+      ],
+      "G_R": [
+        0.4669126234290688,
+        0.46691266474836035
+      ],
+      "G_R_sign": "positive",
+      "RENYI32_holds_certified": true,
+      "RENYI32_fails_certified": false,
+      "TRMI_G_sign_from_phase2_style": "positive",
+      "matches_w1_w4": null
+    },
+    "n1_4/5": {
+      "label": "n1_4/5",
+      "n": 1,
+      "s": "4/5",
+      "support_size": 4,
+      "m": "9/28",
+      "m_float": 0.32142857142857145,
+      "nDelta": [
+        0.2099238067102855,
+        0.20992381067966176
+      ],
+      "D_3/2": [
+        1.1011807558008118,
+        1.1011807653062267
+      ],
+      "ratio_8nDelta_over_D": [
+        1.5250815366496735,
+        1.5250815786514456
+      ],
+      "G_R": [
+        0.578209688376057,
+        0.5782097296364822
+      ],
+      "G_R_sign": "positive",
+      "RENYI32_holds_certified": true,
+      "RENYI32_fails_certified": false,
+      "TRMI_G_sign_from_phase2_style": "positive",
+      "matches_w1_w4": null
+    },
+    "n1_9/10": {
+      "label": "n1_9/10",
+      "n": 1,
+      "s": "9/10",
+      "support_size": 4,
+      "m": "19/58",
+      "m_float": 0.3275862068965517,
+      "nDelta": [
+        0.2213289240954737,
+        0.2213289280536255
+      ],
+      "D_3/2": [
+        1.0991692952046035,
+        1.0991693047727875
+      ],
+      "ratio_8nDelta_over_D": [
+        1.6108814038705364,
+        1.6108814467014494
+      ],
+      "G_R": [
+        0.6714620879910019,
+        0.6714621292244006
+      ],
+      "G_R_sign": "positive",
+      "RENYI32_holds_certified": true,
+      "RENYI32_fails_certified": false,
+      "TRMI_G_sign_from_phase2_style": "positive",
+      "matches_w1_w4": null
+    },
+    "n2_14/25": {
+      "label": "n2_14/25",
+      "n": 2,
+      "s": "14/25",
+      "support_size": 21,
+      "m": "13190812676266797/144694809804295625",
+      "m_float": 0.0911629981345412,
+      "nDelta": [
+        0.4313511008297103,
+        0.4313511085528321
+      ],
+      "D_3/2": [
+        2.211683105255953,
+        2.2116831242150576
+      ],
+      "ratio_8nDelta_over_D": [
+        1.560263660221398,
+        1.5602637015320975
+      ],
+      "G_R": [
+        1.2391256824226249,
+        1.2391257631667036
+      ],
+      "G_R_sign": "positive",
+      "RENYI32_holds_certified": true,
+      "RENYI32_fails_certified": false,
+      "TRMI_G_sign_from_phase2_style": "positive",
+      "matches_w1_w4": null
+    },
+    "n2_57/100": {
+      "label": "n2_57/100",
+      "n": 2,
+      "s": "57/100",
+      "support_size": 20,
+      "m": "15880849165539901/173128706060368004",
+      "m_float": 0.09172857307673997,
+      "nDelta": [
+        0.40620283526147993,
+        0.4062028429451489
+      ],
+      "D_3/2": [
+        2.2225849559716346,
+        2.222584974887187
+      ],
+      "ratio_8nDelta_over_D": [
+        1.4620915370206635,
+        1.462091577120647
+      ],
+      "G_R": [
+        1.0270377072046528,
+        1.0270377875895567
+      ],
+      "G_R_sign": "positive",
+      "RENYI32_holds_certified": true,
+      "RENYI32_fails_certified": false,
+      "TRMI_G_sign_from_phase2_style": "positive",
+      "matches_w1_w4": null
+    },
+    "n2_23/40": {
+      "label": "n2_23/40",
+      "n": 2,
+      "s": "23/40",
+      "support_size": 20,
+      "m": "10283018594121/111771763352324",
+      "m_float": 0.09200014642076586,
+      "nDelta": [
+        0.4007362441584209,
+        0.40073625183151756
+      ],
+      "D_3/2": [
+        2.224696725086247,
+        2.224696743992654
+      ],
+      "ratio_8nDelta_over_D": [
+        1.4410458243013249,
+        1.4410458641403605
+      ],
+      "G_R": [
+        0.9811932092747135,
+        0.9811932895658937
+      ],
+      "G_R_sign": "positive",
+      "RENYI32_holds_certified": true,
+      "RENYI32_fails_certified": false,
+      "TRMI_G_sign_from_phase2_style": "positive",
+      "matches_w1_w4": null
+    },
+    "n2_29/50": {
+      "label": "n2_29/50",
+      "n": 2,
+      "s": "29/50",
+      "support_size": 20,
+      "m": "60526034141811/655999347571844",
+      "m_float": 0.09226538771089599,
+      "nDelta": [
+        0.39468088044324995,
+        0.39468088810558954
+      ],
+      "D_3/2": [
+        2.2270001918637705,
+        2.2270002107600577
+      ],
+      "ratio_8nDelta_over_D": [
+        1.417802759196142,
+        1.4178027987515607
+      ],
+      "G_R": [
+        0.930446832785942,
+        0.9304469129809461
+      ],
+      "G_R_sign": "positive",
+      "RENYI32_holds_certified": true,
+      "RENYI32_fails_certified": false,
+      "TRMI_G_sign_from_phase2_style": "positive",
+      "matches_w1_w4": null
+    },
+    "n2_3/5": {
+      "label": "n2_3/5",
+      "n": 2,
+      "s": "3/5",
+      "support_size": 20,
+      "m": "143104/1534511",
+      "m_float": 0.09325707016762995,
+      "nDelta": [
+        0.36307035209683897,
+        0.3630703598495833
+      ],
+      "D_3/2": [
+        2.238235728387646,
+        2.238235747232608
+      ],
+      "ratio_8nDelta_over_D": [
+        1.2977019156118657,
+        1.2977019542481438
+      ],
+      "G_R": [
+        0.6663270695421033,
+        0.66632715040902
+      ],
+      "G_R_sign": "positive",
+      "RENYI32_holds_certified": true,
+      "RENYI32_fails_certified": false,
+      "TRMI_G_sign_from_phase2_style": "positive",
+      "matches_w1_w4": null
+    },
+    "n2_5/8": {
+      "label": "n2_5/8",
+      "n": 2,
+      "s": "5/8",
+      "support_size": 16,
+      "m": "3431/36376",
+      "m_float": 0.09432043105344183,
+      "nDelta": [
+        0.312199739230955,
+        0.3121997468902638
+      ],
+      "D_3/2": [
+        2.2529579419291994,
+        2.2529579607025294
+      ],
+      "ratio_8nDelta_over_D": [
+        1.1085861154146106,
+        1.1085861518495221
+      ],
+      "G_R": [
+        0.24463995314511064,
+        0.24464003319291114
+      ],
+      "G_R_sign": "positive",
+      "RENYI32_holds_certified": true,
+      "RENYI32_fails_certified": false,
+      "TRMI_G_sign_from_phase2_style": "positive",
+      "matches_w1_w4": null
+    },
+    "n2_13/20": {
+      "label": "n2_13/20",
+      "n": 2,
+      "s": "13/20",
+      "support_size": 16,
+      "m": "123899/1300872",
+      "m_float": 0.09524303697827304,
+      "nDelta": [
+        0.2933837512579045,
+        0.2933837588801013
+      ],
+      "D_3/2": [
+        2.261343440497203,
+        2.2613434592255204
+      ],
+      "ratio_8nDelta_over_D": [
+        1.0379095667612896,
+        1.037909602322396
+      ],
+      "G_R": [
+        0.08572655083771535,
+        0.08572663054360756
+      ],
+      "G_R_sign": "positive",
+      "RENYI32_holds_certified": true,
+      "RENYI32_fails_certified": false,
+      "TRMI_G_sign_from_phase2_style": "positive",
+      "matches_w1_w4": null
+    },
+    "n2_7/10": {
+      "label": "n2_7/10",
+      "n": 2,
+      "s": "7/10",
+      "support_size": 13,
+      "m": "289/3001",
+      "m_float": 0.09630123292235922,
+      "nDelta": [
+        0.1414537119320342,
+        0.14145371934231357
+      ],
+      "D_3/2": [
+        2.3053175290855417,
+        2.305317547545625
+      ],
+      "ratio_8nDelta_over_D": [
+        0.4908780122985974,
+        0.49087804194478846
+      ],
+      "G_R": [
+        -1.1736878520893512,
+        -1.173687774347033
+      ],
+      "G_R_sign": "negative",
+      "RENYI32_holds_certified": false,
+      "RENYI32_fails_certified": true,
+      "TRMI_G_sign_from_phase2_style": "negative",
+      "matches_w1_w4": null
+    },
+    "n2_4/5": {
+      "label": "n2_4/5",
+      "n": 2,
+      "s": "4/5",
+      "support_size": 13,
+      "m": "81/829",
+      "m_float": 0.097708082026538,
+      "nDelta": [
+        0.1418061878896172,
+        0.14180619544669024
+      ],
+      "D_3/2": [
+        2.303539101465364,
+        2.3035391199418167
+      ],
+      "ratio_8nDelta_over_D": [
+        0.4924811101734586,
+        0.49248114036868645
+      ],
+      "G_R": [
+        -1.169089616824879,
+        -1.1690895378918422
+      ],
+      "G_R_sign": "negative",
+      "RENYI32_holds_certified": false,
+      "RENYI32_fails_certified": true,
+      "TRMI_G_sign_from_phase2_style": "negative",
+      "matches_w1_w4": null
+    },
+    "n2_9/10": {
+      "label": "n2_9/10",
+      "n": 2,
+      "s": "9/10",
+      "support_size": 13,
+      "m": "361/3649",
+      "m_float": 0.09893121403124143,
+      "nDelta": [
+        0.1407188530633238,
+        0.1407188605568586
+      ],
+      "D_3/2": [
+        2.3027737539796247,
+        2.3027737724885946
+      ],
+      "ratio_8nDelta_over_D": [
+        0.4888673120894536,
+        0.48886734205188853
+      ],
+      "G_R": [
+        -1.1770229479820045,
+        -1.177022869524756
+      ],
+      "G_R_sign": "negative",
+      "RENYI32_holds_certified": false,
+      "RENYI32_fails_certified": true,
+      "TRMI_G_sign_from_phase2_style": "negative",
+      "matches_w1_w4": null
+    },
+    "n2_1": {
+      "label": "n2_1",
+      "n": 2,
+      "s": "1",
+      "support_size": 10,
+      "m": "1/10",
+      "m_float": 0.1,
+      "nDelta": [
+        -3.645767799e-09,
+        3.645767799e-09
+      ],
+      "D_3/2": [
+        2.3025850816557822,
+        2.302585099884621
+      ],
+      "ratio_8nDelta_over_D": [
+        -1.2666694762e-08,
+        1.2666694762e-08
+      ],
+      "G_R": [
+        -2.3025851290507635,
+        -2.30258505248964
+      ],
+      "G_R_sign": "negative",
+      "RENYI32_holds_certified": false,
+      "RENYI32_fails_certified": true,
+      "TRMI_G_sign_from_phase2_style": "negative",
+      "matches_w1_w4": null
+    },
+    "n3_pstar": {
+      "label": "n3_pstar",
+      "n": 3,
+      "s": "3/5",
+      "support_size": 87,
+      "m": "2218112/77998197",
+      "m_float": 0.028437990688425785,
+      "nDelta": [
+        0.48837060273483157,
+        0.48837061413409893
+      ],
+      "D_3/2": [
+        3.3879250563182426,
+        3.3879250847231197
+      ],
+      "ratio_8nDelta_over_D": [
+        1.15320283777702,
+        1.1532028743630487
+      ],
+      "G_R": [
+        0.5190397371555326,
+        0.5190398567545488
+      ],
+      "G_R_sign": "positive",
+      "RENYI32_holds_certified": true,
+      "RENYI32_fails_certified": false,
+      "TRMI_G_sign_from_phase2_style": "positive",
+      "matches_w1_w4": true,
+      "D_matches_w1_w4": true
+    },
+    "n3_S62": {
+      "label": "n3_S62",
+      "n": 3,
+      "s": "3/5",
+      "support_size": 62,
+      "m": "178469892648246075945699197378528098799720972446982165321647961542824187147805397760796/6210626164165953662086063391527966998878804193945626784201420589095812695946121292975939",
+      "m_float": 0.02873621562958997,
+      "nDelta": [
+        0.4190363036993862,
+        0.41903631498696736
+      ],
+      "D_3/2": [
+        3.337639493356333,
+        3.3376395219712838
+      ],
+      "ratio_8nDelta_over_D": [
+        1.004389601551444,
+        1.004389637217731
+      ],
+      "G_R": [
+        0.014650907623805946,
+        0.014651026539406158
+      ],
+      "G_R_sign": "positive",
+      "RENYI32_holds_certified": true,
+      "RENYI32_fails_certified": false,
+      "TRMI_G_sign_from_phase2_style": "positive",
+      "matches_w1_w4": true,
+      "D_matches_w1_w4": true
+    },
+    "n3_S65": {
+      "label": "n3_S65",
+      "n": 3,
+      "s": "3/5",
+      "support_size": 65,
+      "m": "214160603791101634685987741844536210971792242310766045663113439878942726160702345200/7445057735229363773345682376029905174369129840787473262520999710424682034324713054783",
+      "m_float": 0.02876547253323669,
+      "nDelta": [
+        0.44999535704809174,
+        0.4499953683852843
+      ],
+      "D_3/2": [
+        3.32717238354741,
+        3.3271724122153676
+      ],
+      "ratio_8nDelta_over_D": [
+        1.081988670971136,
+        1.0819887075535344
+      ],
+      "G_R": [
+        0.2727904441693664,
+        0.2727905635348645
+      ],
+      "G_R_sign": "positive",
+      "RENYI32_holds_certified": true,
+      "RENYI32_fails_certified": false,
+      "TRMI_G_sign_from_phase2_style": "positive",
+      "matches_w1_w4": true,
+      "D_matches_w1_w4": true
+    },
+    "crystal_7/10": {
+      "label": "crystal_7/10",
+      "n": 2,
+      "s": "7/10",
+      "support_size": 13,
+      "m": "289/3001",
+      "m_float": 0.09630123292235922,
+      "nDelta": [
+        0.1414537119320342,
+        0.14145371934231357
+      ],
+      "D_3/2": [
+        2.3053175290855417,
+        2.305317547545625
+      ],
+      "ratio_8nDelta_over_D": [
+        0.4908780122985974,
+        0.49087804194478846
+      ],
+      "G_R": [
+        -1.1736878520893512,
+        -1.173687774347033
+      ],
+      "G_R_sign": "negative",
+      "RENYI32_holds_certified": false,
+      "RENYI32_fails_certified": true,
+      "TRMI_G_sign_from_phase2_style": "negative",
+      "matches_w1_w4": null,
+      "D_matches_w1_w4": true
+    },
+    "crystal_3/4": {
+      "label": "crystal_3/4",
+      "n": 2,
+      "s": "3/4",
+      "support_size": 13,
+      "m": "49/505",
+      "m_float": 0.09702970297029703,
+      "nDelta": [
+        0.1418432058424934,
+        0.1418432132470772
+      ],
+      "D_3/2": [
+        2.304265237726555,
+        2.304265256194933
+      ],
+      "ratio_8nDelta_over_D": [
+        0.4924544358290457,
+        0.4924544654834032
+      ],
+      "G_R": [
+        -1.1695196094549858,
+        -1.1695195317499374
+      ],
+      "G_R_sign": "negative",
+      "RENYI32_holds_certified": false,
+      "RENYI32_fails_certified": true,
+      "TRMI_G_sign_from_phase2_style": "negative",
+      "matches_w1_w4": null,
+      "D_matches_w1_w4": true
+    },
+    "crystal_4/5": {
+      "label": "crystal_4/5",
+      "n": 2,
+      "s": "4/5",
+      "support_size": 13,
+      "m": "81/829",
+      "m_float": 0.097708082026538,
+      "nDelta": [
+        0.1418061878896172,
+        0.14180619544669024
+      ],
+      "D_3/2": [
+        2.303539101465364,
+        2.3035391199418167
+      ],
+      "ratio_8nDelta_over_D": [
+        0.4924811101734586,
+        0.49248114036868645
+      ],
+      "G_R": [
+        -1.169089616824879,
+        -1.1690895378918422
+      ],
+      "G_R_sign": "negative",
+      "RENYI32_holds_certified": false,
+      "RENYI32_fails_certified": true,
+      "TRMI_G_sign_from_phase2_style": "negative",
+      "matches_w1_w4": null,
+      "D_matches_w1_w4": true
+    },
+    "crystal_17/20": {
+      "label": "crystal_17/20",
+      "n": 2,
+      "s": "17/20",
+      "support_size": 13,
+      "m": "1369/13921",
+      "m_float": 0.098340636448531,
+      "nDelta": [
+        0.14141182322573204,
+        0.1414118307385083
+      ],
+      "D_3/2": [
+        2.3030620198278857,
+        2.3030620383145677
+      ],
+      "ratio_8nDelta_over_D": [
+        0.49121324870334926,
+        0.49121327874297155
+      ],
+      "G_R": [
+        -1.1717674525087116,
+        -1.1717673739198193
+      ],
+      "G_R_sign": "negative",
+      "RENYI32_holds_certified": false,
+      "RENYI32_fails_certified": true,
+      "TRMI_G_sign_from_phase2_style": "negative",
+      "matches_w1_w4": null,
+      "D_matches_w1_w4": true
+    },
+    "crystal_9/10": {
+      "label": "crystal_9/10",
+      "n": 2,
+      "s": "9/10",
+      "support_size": 13,
+      "m": "361/3649",
+      "m_float": 0.09893121403124143,
+      "nDelta": [
+        0.1407188530633238,
+        0.1407188605568586
+      ],
+      "D_3/2": [
+        2.3027737539796247,
+        2.3027737724885946
+      ],
+      "ratio_8nDelta_over_D": [
+        0.4888673120894536,
+        0.48886734205188853
+      ],
+      "G_R": [
+        -1.1770229479820045,
+        -1.177022869524756
+      ],
+      "G_R_sign": "negative",
+      "RENYI32_holds_certified": false,
+      "RENYI32_fails_certified": true,
+      "TRMI_G_sign_from_phase2_style": "negative",
+      "matches_w1_w4": null,
+      "D_matches_w1_w4": true
+    },
+    "crystal_19/20": {
+      "label": "crystal_19/20",
+      "n": 2,
+      "s": "19/20",
+      "support_size": 13,
+      "m": "1521/15289",
+      "m_float": 0.09948328863889071,
+      "nDelta": [
+        0.13977722109160928,
+        0.13977722857391164
+      ],
+      "D_3/2": [
+        2.3026271173937274,
+        2.3026271359696318
+      ],
+      "ratio_8nDelta_over_D": [
+        0.48562693944888086,
+        0.48562696936226885
+      ],
+      "G_R": [
+        -1.1844093672367575,
+        -1.1844092888024342
+      ],
+      "G_R_sign": "negative",
+      "RENYI32_holds_certified": false,
+      "RENYI32_fails_certified": true,
+      "TRMI_G_sign_from_phase2_style": "negative",
+      "matches_w1_w4": null,
+      "D_matches_w1_w4": true
+    }
+  },
+  "alpha_threshold": {
+    "S62_root_float": 1.693414964837263,
+    "exact_bracket": {
+      "digits": 5,
+      "left": "169341/100000",
+      "right": "84671/50000",
+      "left_ratio": [
+        1.0000000904081934,
+        1.0000001239570184
+      ],
+      "right_ratio": [
+        0.9999998761943091,
+        0.9999999097430539
+      ],
+      "left_GR": [
+        3.03074493834e-07,
+        4.15539886061e-07
+      ],
+      "right_GR": [
+        -4.15032684048e-07,
+        -3.02567532375e-07
+      ],
+      "left_sign": "positive",
+      "right_sign": "negative",
+      "width": 1e-05
+    }
+  },
+  "sharp_brackets": {
+    "TRMI_n3_cont_exact_endpoints": [
+      "1538681/2500000",
+      "246189/400000"
+    ],
+    "RENYI32_n2_root_float": 0.6586512840491024,
+    "RENYI32_n2_bracket": {
+      "digits": 8,
+      "left": "8233141/12500000",
+      "right": "65865129/100000000",
+      "left_ratio": [
+        1.0000000024666977,
+        1.0000000375890477
+      ],
+      "right_ratio": [
+        0.999999953434417,
+        0.9999999885567665
+      ],
+      "left_sign": "positive",
+      "right_sign": "negative",
+      "width": 1e-08
+    },
+    "RENYI32_n3_root_float": 0.6150034981548654,
+    "RENYI32_n3_bracket": {
+      "digits": 8,
+      "left": "61500349/100000000",
+      "right": "1230007/2000000",
+      "left_ratio": [
+        1.000000091052834,
+        1.0000001261208682
+      ],
+      "right_ratio": [
+        0.9999999582416006,
+        0.9999999933096332
+      ],
+      "left_GR": [
+        3.100809704e-07,
+        4.29505366976e-07
+      ],
+      "right_GR": [
+        -1.4220847922e-07,
+        -2.2784084e-08
+      ],
+      "left_sign": "positive",
+      "right_sign": "negative",
+      "width": 1e-08,
+      "support_size": 87,
+      "source": "w4 exact_brackets endpoints independently re-certified with exact rational KKT"
+    }
+  },
+  "k1_certificate": {
+    "cert_path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase2/pod_e_entropy/members/c7-e-w2/outputs/04_k1_n2_rational_cert.json",
+    "k1lib_path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase2/pod_e_entropy/members/c7-e-w2/scripts/k1_lib.py",
+    "Kh": 181,
+    "n_monomials_expanded": 20825,
+    "H0_symmetric_exact": true,
+    "H0_point_group_invariant_exact": true,
+    "H0_PSD_by_exact_rational_LDLT": true,
+    "min_LDLT_pivot_float": 4.6446683517150975e-09,
+    "n_ldlt_pivots": 49,
+    "ldlt_seconds": 0.2761859893798828,
+    "expansion_seconds": 0.25740599632263184,
+    "min_monomial_bound_exact": "92765173/1000000000",
+    "min_monomial_bound_float": 0.092765173,
+    "argmin_triple": [
+      0,
+      0,
+      10
+    ],
+    "claimed_m_K1_certificate": "92765173/1000000000",
+    "claimed_m_K1_float": 0.092765173,
+    "matches_claimed_exactly": true,
+    "candidate_m2": "143104/1534511",
+    "gap_candidate_minus_cert": "754821614597/1534511000000000",
+    "gap_matches_json": false,
+    "relative_gap": 0.005274636729909716,
+    "interpretation": "If H0 is PSD and every degree-3 monomial coefficient Wsum-Hsum-kperm*m >=0, then normalized y^T W y >= m; all 20825 unordered monomials verified over Q with minimum bound equal to claimed m_K1. This certifies K1 optimum >= m_K1 >= 92765173/1000000000 = 0.092765173 exactly (finite rational certificate). It is still 4.91897e-4 (0.5275%) below candidate m2=143104/1534511, hence no global certification of m2."
+  },
+  "positive_steps": [
+    "Independently reconstructed w2's rational K1 n=2 certificate: H0 (49x49) from 181 h_orbit_rationals + k1_lib orbit map; exact symmetry and point-group invariance; exact rational LDLT positive definite (49 pivots, min pivot 4.644668e-9); expanded K1 polynomial inequality over all 20825 unordered degree-3 monomials in exact rational arithmetic; minimum bound exactly 92765173/1000000000 = claimed m_K1, argmin monomial (0,0,10). Finite rational certificate K1_opt >= 0.092765173 verified; gap to candidate m2=143104/1534511 is 754821614597/1534511000000000 = 0.000491897 (0.52746%) -> K1 does not prove global optimality.",
+    "Rigorous rational-interval RENYI(3/2) certificates (exact rational p,m,c_a; rational Taylor exp bounds + atanh log bounds) at S62 (ratio 1.004390, D=3.3376395, holds narrowly), S65 (1.081989, D=3.3271724, holds), p* (1.153203, D=3.3879251, holds, window min), n1/n2 window rows (all hold), n2 crystals s=.70-.95 (ratios .486-.492, FAIL), n2 s=1 code and s>=7/10 (FAIL). Values match w1/w4 to <3e-5.",
+    "S62 alpha threshold independently located at alpha*=1.69341498485... with an exact rational alpha bracket certified by rigorous interval signs (RENYI(alpha) holds below, fails above); alpha=3/2 margin to target 0.01465 >0; alpha=2/S8 fails at S62 (ratio .993988). S65 has no threshold in [1,2] (alpha=2 ratio 1.07043 holds).",
+    "Re-verified exact sharp TRMI brackets from phase 2: n=2 S16 exact KKT endpoints [2060933/3125000,65949857/100000000] with rigorous opposite G signs; n=3 continuation support87 endpoints [1538681/2500000,246189/400000] with rigorous opposite G signs (support independently relocated by FISTA+polish). Refined RENYI(3/2) roots to exact rational KKT brackets: n=2 S16 root ~0.65865128; n=3 continuation support87 root ~0.61500 (global OPEN interior).",
+    "Audited new phase-4 candidates: conditional Renyi bound B=-\u03a3p ln\u03a3K\u00b2 exact-interval certified sufficient at n1,n2,p*,S65 and failing at S62 (margin -0.06447), matches w1; cap+collision bound independently enumerated and matches w1 (<2e-6), sufficient n1,n2 but fails p*,S62,S65,crystal.7; w3 W_t PSD iff t=s^{3/2}<=u1 (holds on window: .6^{1.5}=.464758<u1) and entrywise E15<=m => D15<=L verified, but only yields H>=(9/8)L which fails S62; w3 local RENYI scans 0 violations (evidence only).",
+    "Certified-global crystals re-verified exactly: six Stage-30 points exact rational KKT m=1/(9+4/(1+s)^2), match exact_inv_m2/Lambda2 to <1e-10, both TRMI G<0 and RENYI G_R<0; no new certified-global point in phase-4 w2/w4 outputs.",
+    "Audited newer phase-4 artifacts: w2 K1 n=3 status honestly incomplete/no bound (N=343,Kh=1536,564 constraints; translation-invariant H0 ansatz reproduces only DNN theta^{-3}); w2 04b KKT-MILP all cases time-limited with no dual values; w4 exact_brackets n2 matches our exact brackets, n3 RENYI32 width-5e-8 bracket independently re-certified with exact rational KKT + rigorous G_R signs, n3 TRMI width-2.5e-8 endpoints exact rational KKT (low endpoint G>0 rigorous; high endpoint at boundary of our interval precision, wider exact bracket remains rigorous); w4 D_conv convexity upper bound independently recomputed with rigorous intervals, matches <2e-5, dominates actual D_{3/2}, ratio>1 on window and <1 at crystals; caseA H40 threshold arithmetic consistent and DNN lower below threshold -> not ruled out."
+  ],
+  "negative_steps": [
+    "No all-n proof of RENYI(3/2) or TRMI(1/8); no certified-global counterexample inside the stated window. RENYI(3/2) is a sufficient unproved sublemma; alpha=3/2 survives S62/S65 at global-candidate and local-KKT level but W_t PSD + entrywise D15<=L gives only H>=(9/8)L, which fails S62; no new proof idea from w3 closes it.",
+    "K1 n=2 real SDP numeric values (w2 dedup .09276516, w2/w4 prior .09276517, Stage30 .092765171) are scalar only; only the rationalized H0 certificate is independently reconstructible/verified (m>=.092765173). Gap to candidate m2 .527% remains; DNN gap 2.58%. K1 n=3 status file reports incomplete_no_valid_bound (N=343,Kh=1536,564 constraints, CLARABEL/SCS incomplete, no bound claimed); not accepted.",
+    "w2 phase-4 KKT-MILP n=2 s=.6 hit 30s time limits in all cases: case A fun .094109 dual bound .061758 gap .344; B1b fun .098776 gap .385; B2/B1a no feasible point; 04b another run also all time-limited with no primal/dual; w4 tight MILP logs contain only WARM CHECK (no results); no case solved to optimality and no global certificate. CaseA H40 probe: DNN LB .101101859 < threshold m_H*=.102848412 < FISTA upper .103866731 -> not ruled out.",
+    "K1 n=3: w2 status incomplete_no_valid_bound; no lower bound claimed; translation-invariant H0 ansatz gives only DNN (theta^{-3}=.027384293), full K1 needs 1536 orbits. K1 n=2 only exact rational cert m>=.092765173 (gap .527%); K2/copositivity no reconstructible certificate provided. w4 provides RENYI32/roots/n3-boundary numeric local data and D_conv upper bound, no new certified-global points.",
+    "Alpha threshold at S62 is small: alpha=3/2 margin in ratio only 0.00439; alpha=7/4 fails; S8 alpha=2 fails S62. RENYI(3/2) fails outside window at crystals (ratio~.49) and on n2 branch for s>~.65865128 and n3 continuation for s>~.61500 (local).",
+    "w3 n2_crystal_s0.70/0.80/0.90 rows again use uniform max-code distribution m=.1 (non-minimizer), not true crystals; true crystals are covered by our exact certificates. No finite-only Theta claim; EOH out of scope."
+  ],
+  "remaining_gaps": [
+    "All-n RENYI(3/2): 8 n Delta_n(s;p) >= D_{3/2}(q||p\u2297p) for all n>=1, s in [u1,3/5], all global minimizers (or TRMI(1/8) directly). No proof.",
+    "Global optimality of n=2 s<1 candidates: K1 rational certificate lower bound 0.092765173 vs candidate .093257070 (gap 0.000491897, 0.5275%); K1 n=3 incomplete/no certificate; KKT-MILP n=2 time-limited; n=3 p*/continuation and n=4 global open.",
+    "S62 KKT/SOSC obstruction: RENYI(3/2) survives narrowly (ratio 1.00439) but any alpha>1.693414985 fails at S62; S8/alpha2, stronger-H, waterfill, conditional-R\u00e9nyi, cap+collision all fail at S62; R\u00e9nyi-2/linear fail at p*. Any proof must genuinely use global minimality or a new structure beyond these.",
+    "No certified-global counterexample inside [u1,3/5]; certified-global failures only n=2 crystals s>=.70 and s=1. Exact sharp brackets/roots recorded; finite data never a Theta bound."
+  ]
+}

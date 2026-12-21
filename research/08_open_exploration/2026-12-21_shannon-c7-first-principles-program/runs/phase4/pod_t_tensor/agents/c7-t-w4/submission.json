@@ -1,0 +1,64 @@
+{
+  "agent": "c7-t-w4",
+  "phase": 4,
+  "pod": "c7-pod-t",
+  "task": "task-69",
+  "status": "no Q(T)=3 or Q~(T)<theta certificate and no new valid H found; new coordinate-blocking hard candidates, 420-candidate D4-failure screen negative, new functional counterexamples, rank-count erratum documented",
+  "winning_pair_found": false,
+  "theta_C7": 3.3176672073940954,
+  "claims": [
+    {
+      "id": "P4-W4-C0",
+      "status": "correction of Phase-2 documentation slip (data unchanged, verified from raw JSON)",
+      "claim": "Rank-count erratum: of the 60 P3 maximal random-greedy escape supports (all-ones), exactly 12 drop one mode flattening rank from 7 to 6: 10 of type (7,6,7) and 2 of type (7,7,6); remaining 48 are (7,7,7). Phase-2 README wording that could be read as 12 type-(7,6,7) plus 2 type-(7,7,6) is superseded by this corrected 10+2=12 statement. Four sampled (7,7,7) supports had neither coordinate nor block certificate.",
+      "evidence": ["outputs/phase4_summary.json: rank_count_erratum", "phase2/.../c7-t-w4/outputs/escape_search_p3.json"]
+    },
+    {
+      "id": "P4-W4-C1",
+      "status": "computer-assisted-exact (+ numerical diagnostic labelled)",
+      "claim": "New coordinate-blocking escape supports: 30 distinct size-7 P3 supports and 30 distinct size-7 F357 supports found by MILP; each blocks all 35 coordinate 4-subsets W and contains no monomial-degeneration hyperedge E_D. All-ones exact flattening ranks are (7,7,7) for all 60. Exact A=B block-partition certificates exist for 29/30 P3 and 30/30 F357 supports. The exceptional P3 support coordblock_p3_23_ones O=[(0,6,0),(1,1,0),(2,1,2),(3,2,3),(3,4,3),(4,5,4),(5,6,5)] (14 nnz) has no coordinate cert, no A=B block cert over all 350 unordered (equiv. ordered) 4-block partitions, exact ranks (7,7,7), Koszul border lower bound 7, and numerical D4 RMS 3.44e-16 (diagnostic only).",
+      "evidence": ["scripts/coord_blocking_search.py", "outputs/coord_blocking_p3.json", "outputs/coord_blocking_77.json", "scripts/coord_blocking_exact.py", "outputs/coord_blocking_exact.json", "outputs/phase4_summary.json: special_hard_candidate", "scripts/koszul_phase4.py", "outputs/koszul_phase4.json"]
+    },
+    {
+      "id": "P4-W4-C2",
+      "status": "numerical diagnostic screen (no exact claim of infeasibility)",
+      "claim": "420-candidate D4-restriction failure screen (analytic-Jacobian least squares, 2 starts each): zero candidates exceed RMS 1e-11; max RMS 4.54e-12, median 4.20e-15, min 2.61e-17. Candidate groups: 3 baselines, 180 coordinate-blocking tensors (all-ones + random coefficients), 16 Phase-2 P3 rank-drop records, 31 Phase-2 77 escape supports, 112 single-off-diagonal P3 tensors, 36 orbit tensors, 42 random subsupports/coefficients of O20/O34. No numerical indication of D4 restriction failure in this catalogue.",
+      "evidence": ["scripts/hard_screen.py", "scripts/d4_fail_lib.py", "outputs/hard_screen.json", "outputs/hard_screen.log", "outputs/phase4_summary.json: hard_screen"]
+    },
+    {
+      "id": "P4-W4-C3",
+      "status": "numerical diagnostic counterexamples (strict gaps)",
+      "claim": "Renyi flattening-entropy candidates H_alpha=2^{(1/(1-alpha))log2 sum p_i^alpha} (alpha=2,3,5,infinity) all violate restriction monotonicity (M1) on the explicit Phase-2 restriction X=(A x B x C)T: H_alpha(T) < H_alpha(X) with e.g. alpha=2: 1.20050<1.99726; alpha=inf: 1.09846<1.92855. Together with Phase-2 exact failures (analytic rank fails M3; Koszul-ratio candidate fails M2), no new valid monotone multiplicative H was found.",
+      "evidence": ["scripts/renyi_probe.py", "outputs/renyi_probe.json", "phase2/.../c7-t-w4/outputs/functionals_probe.json"]
+    },
+    {
+      "id": "P4-W4-C4",
+      "status": "computer-assisted-exact",
+      "claim": "Exact invariants for hard candidates: coordblock_p3_23_ones exact flattening ranks (7,7,7) over Q and exact Koszul border-rank lower bound 7 (Koszul matrices ranks mod 2,3,5 for p=0..5, normalized by C(6,p)). No D4 certificate/Q=3 status certified for the new hard candidates.",
+      "evidence": ["outputs/koszul_phase4.json", "outputs/coord_blocking_exact.json"]
+    }
+  ],
+  "calibration": {
+    "theta_C7": 3.3176672073940954,
+    "Theta_C7_lower": 3.2588407547461085,
+    "C5_theta": 2.23606797749979,
+    "H_f_C7": 3.5,
+    "alpha_C7": 3,
+    "G27_positive_control": "Haemers rank 7 < theta 9 (prior work)",
+    "d4_solver_calibration": "lead O20 all-ones analytic-Jacobian LS RMS 4.37e-17 with 3 starts (0.23 s)"
+  },
+  "deliverables": {
+    "readme": "README.md",
+    "submission": "submission.json",
+    "scripts_dir": "scripts/",
+    "outputs_dir": "outputs/",
+    "key_outputs": ["outputs/phase4_summary.json", "outputs/coord_blocking_p3.json", "outputs/coord_blocking_77.json", "outputs/coord_blocking_exact.json", "outputs/hard_screen.json", "outputs/renyi_probe.json", "outputs/koszul_phase4.json"]
+  },
+  "limitations": [
+    "D4 least-squares RMS values are numerical diagnostics only; small residual is not an exact Q>=4 certificate and failure to converge would not by itself prove Q(T)=3.",
+    "No candidate in the 420-candidate screen failed numerically; the new hard candidate coordblock_p3_23_ones still has numerical D4 RMS 3.44e-16 and needs an exact rational certificate or exact infeasibility proof.",
+    "Exact certificate tests cover coordinate-projection W and A=B 0/1 block-partition ansaetze only, not all general A,B,C maps or non-monomial degenerations.",
+    "Renyi entropy counterexamples are floating-point diagnostics with large strict gaps, not interval-certified exact inequalities.",
+    "No Q(T)=3 witness, no Q~(T)<theta proof, no new valid spectral point H<theta, and no universal Q(T)>=4 theorem for all sparse sound tensors were obtained."
+  ]
+}

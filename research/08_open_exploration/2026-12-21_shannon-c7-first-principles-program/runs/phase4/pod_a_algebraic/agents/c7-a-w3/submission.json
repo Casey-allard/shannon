@@ -1,0 +1,53 @@
+{
+  "agent": "c7-a-w3",
+  "phase": "phase4",
+  "pod": "pod_a_algebraic",
+  "parent": "c7-pod-a",
+  "timeline": "tree-6be26c8968d658d3",
+  "task": "task-67",
+  "target": "other nonconic upper bounds for the 49-vertex quotient Q_H on Z7^2 (26-regular, 637 edges, alpha=4, omega=8, theta(Q_H)=5.216754752740535)",
+  "graph_data": {"vertices": 49, "degree": 26, "edges": 637, "nonedges": 539, "alpha": 4, "omega": 8, "theta_Q": 5.216754752740535, "theta_complement_sdp": 9.392812655923045},
+  "objects": [
+    {
+      "name": "box_secant_r_plus_QH",
+      "definition": "r_+(G)=min{rank X: X PSD, X_uu>0, X_uv<0 on every non-edge uv}; Phi_box=1+r_+.",
+      "laws": {"normalization": "alpha(G)<=1+r_+(G), so r_+(Q_H)>=alpha-1=3", "submultiplicativity": "FALSE: 1+r_+ is not submultiplicative under strong product (Phase0/1 C7 counterexample r_+(C7)=2 but r_+(C7^2)>=9); only finite-level for single graph"},
+      "calibration": {"r_plus_lower_proved": 3, "r_plus_upper_numerical_witness": 5, "rank5_max_nonedge_dot": -0.059099729210700225, "rank3_best_max_nonedge_dot": 0.2170, "rank4_best_max_nonedge_dot": 0.0022544599945004003, "rank3_4_strict_fit_found": false, "Phi_box_if_rank5": 6, "Phi_box_vs_theta": "6 > 5.2167547527; no finite-level beat found; a rank<=4 fit would give finite-level 5<theta but rank-4 search best margin +0.00225 (no strict fit)"}
+    },
+    {
+      "name": "haemers_field_ring_ranks_QH",
+      "definition": "fitting matrix M over field/ring: M_ii!=0, M_ij=0 on non-edges; minrank/H_f probes.",
+      "laws": {"normalization": "alpha(Q_H)=4<=minrank_F(Q_H); one-shot ranks finite-level only; all-n needs fractional Haemers H_f or multiplicative closure"},
+      "calibration": {"I_plus_cA_min_rank_by_Fp": {"2": 49, "3": 30, "5": 43, "7": 35, "11": 43, "13": 37, "17": 43}, "random_symmetric_fittings_60_each_min": {"2": 46, "3": 47, "5": 47, "7": 48}, "fourier_circulant_rank_C": 49, "ring_Z4_Z8_Z6_Zi": "no rank drop; Z/8 Smith exponents all 0 for natural matrices (rank mod2 full 49); Z[i] rank = rank over C; ring ranks not generally valid multiplicative bounds", "fitting_rank_le_5_found": false, "fractional_H_f_QH": "unknown; >=Theta(Q_H)>=sqrt21"}
+    },
+    {
+      "name": "theta_variants_QH",
+      "definition": "Lovasz theta, Schrijver theta', fractional clique cover, weighted theta, quantum/projective/analytic/slice/partition rank checks",
+      "laws": {"normalization": "all valid upper bounds >=Theta(Q_H)>=sqrt21; theta is multiplicative spectral point"},
+      "calibration": {"lovasz_theta_sdp": 5.216754757053237, "schrijver_theta_prime_sdp": 5.216754757697569, "theta_complement_sdp": 9.392812655923045, "fractional_clique_cover": 6.125, "omega_milp": 8, "no_below_theta_multiplicative_bound": true}
+    }
+  ],
+  "claims": [
+    {"id": "W3P4-C1", "statement": "Q_H has 49 vertices, 26-regular, 637 edges, 539 non-edges, alpha=4, omega=8, theta=5.216754752740535 (SDP 5.21675475705, theta' 5.21675475770).", "status": "computer_assisted", "evidence": "outputs/qh_theta_variants.json, outputs/qh_lower_bounds.json, qh_common_copy.py"},
+    {"id": "W3P4-C2", "statement": "r_+(Q_H)>=3 (proved via alpha=4). No strict PSD sign fit found at rank 3 (best max nonedge dot +0.2170) or rank 4 (best +0.00225 after intensive multi-start); rank 5 strict fit found (max nonedge dot -0.05910, explicit witness outputs/qh_box_witness_rank5.npy, verified rank5, diagonal 1, all 539 nonedges negative). Hence numerically r_+(Q_H)=5 in [3,5]; Phi_box=6 > theta(Q_H).", "status": "computer_assisted", "evidence": "outputs/qh_box_secant.json, outputs/qh_box_rank4_hunt.json, outputs/qh_lower_bounds.json"},
+    {"id": "W3P4-C3", "statement": "Even a rank<=4 box-secant fit would not refute theta-tightness of Q_H because Phi_box=1+r_+ is not submultiplicative under strong product; it would be a finite-level bound only.", "status": "proved", "evidence": "Phase0/1 non-submultiplicativity r_+(C7)=2, r_+(C7^2)>=9; README section 1"},
+    {"id": "W3P4-C4", "statement": "Field Haemers probes: I+cA ranks over F_p are 49,30,43,35,43,37,43 for p=2,3,5,7,11,13,17; random symmetric fittings (60/field) rank>=46; circulant Fourier support over C =49; no fitting rank<=5 found. Fractional Haemers H_f(Q_H)<theta not found.", "status": "computer_assisted", "evidence": "outputs/qh_algebra_screen.json"},
+    {"id": "W3P4-C5", "statement": "Ring ranks over Z/4,Z/8,Z/6,Z[i],F_p[Z7^2]: no rank drop (Z/8 Smith invariants all units for natural matrices; Z[i] rank = rank over C); ring ranks with zero divisors are not valid multiplicative bounds in general.", "status": "computer_assisted", "evidence": "outputs/qh_algebra_screen.json"},
+    {"id": "W3P4-C6", "statement": "Theta variants: theta' equals theta (no gap); fractional clique cover=49/8=6.125>theta; theta(complement)=9.3928; weighted/quantum/projective variants give no bound below theta; no <theta all-n multiplicative bound found.", "status": "computer_assisted", "evidence": "outputs/qh_theta_variants.json"},
+    {"id": "W3P4-C7", "statement": "Lower bounds: alpha(Q_H)=4, alpha(Q_H^2) in [21,23], alpha(Q_H^3)>=84, so Theta(Q_H)>=sqrt(21)=4.58257569495584; any universal upper bound must be >=sqrt(21), and theta-tightness refutation requires F(Q_H) in [4.5825757,5.2167547). None certified.", "status": "proved", "evidence": "Phase3 certified alpha(Q^2)>=21 and outputs/qh_lower_bounds.json"}
+  ],
+  "blockers": [
+    "No all-n multiplicative upper bound below theta(Q_H)=5.216754752740535 found; to refute theta-tightness need such a bound in [sqrt21, theta(Q)).",
+    "r_+(Q_H)=4 feasibility open: best rank-4 max nonedge dot +0.00225 (numerical non-finding), while rank-5 witness exists; box secant is non-submultiplicative so not an all-n bound.",
+    "Fractional Haemers H_f(Q_H)<theta not found; analytical/slice/partition rank on fitting tensors not computed."
+  ],
+  "artifacts": [
+    "README.md", "submission.json",
+    "scripts/qh_common_copy.py", "scripts/qh_box_secant.py", "scripts/qh_box_rank4_hunt.py",
+    "scripts/qh_algebra_screen.py", "scripts/qh_theta_variants.py", "scripts/qh_lower_bounds.py",
+    "outputs/qh_box_secant.json", "outputs/qh_box_rank4_hunt.json", "outputs/qh_box_witness_rank5.npy",
+    "outputs/qh_algebra_screen.json", "outputs/qh_theta_variants.json", "outputs/qh_lower_bounds.json",
+    "outputs/*.run.log"
+  ],
+  "verdict": "Phase 4: no certified all-n multiplicative bound below theta(Q_H)=5.216754752740535. Box secant r_+(Q_H) in [3,5] (proved lower 3 via alpha=4; rank-3,4 no strict fit found numerically; explicit rank-5 witness with max nonedge dot -0.0591); Phi_box=6>theta (and 1+r_+ non-submultiplicative, so finite-level only anyway). Field/ring Haemers probes find no rank<=5. Lovasz theta SDP 5.21675475705, Schrijver theta' 5.21675475770 (equal), fractional clique cover 6.125>theta. Theta(Q_H) bracket [sqrt21=4.582575695, theta=5.216754753]; theta-tightness remains OPEN for Q_H."
+}

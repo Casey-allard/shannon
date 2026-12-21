@@ -1,0 +1,189 @@
+{
+  "agent": "c7-a-w2",
+  "role": "Phase 4 direct worker, Pod A (lead c7-pod-a), task-67, tree tree-6be26c8968d658d3; target G_p/Schatten-p upper bounds for Q_H",
+  "objects": [
+    {
+      "name": "Q_H and G_p target",
+      "definition": "Q_H=Cay(Z7^2, S0\\{0}) with B=(1,2,3), |S0|=27, 26-regular, 637 edges, alpha=4, theta(Q_H)=5.216754752740535. G_p(G)=inf over d>=1 and d-representations M (blocks M_vv=I_d, M_uv=0 for ordered non-edges) of ||M||_p^p/d, ||M||_p^p=sum sigma_i(M)^p. Any representation with ||M||_p^p/d < theta(Q_H) refutes theta-tightness of Q_H.",
+      "laws": {
+        "normalization": "alpha(Q_H)=4 <= G_p(Q_H) <= 7*7^p; G_p(Q_H)>=Theta(Q_H)>=sqrt21=4.58257569495584; G_p(Q_H)=49 for p>=1; G_p->H_f.",
+        "monotonicity": "induced-subgraph monotone; submultiplicative G_p(G box H)<=G_p(G)G_p(H) hence G_p(Q_H)>=Theta(Q_H).",
+        "submultiplicativity": "G_p(G box H)<=G_p(G)G_p(H) (Kronecker product of d-representations; Schatten norms multiply)."
+      },
+      "calibration": {
+        "S0_size": 27,
+        "degree": 26,
+        "edges": 637,
+        "alpha": 4,
+        "theta_Q": 5.216754752740535,
+        "Theta_Q_lower": 4.58257569495584,
+        "fractional_clique_cover": 6.125,
+        "Delsarte": "theta_Q"
+      }
+    },
+    {
+      "name": "Block-circulant (translation-symmetric) Fourier G_p representations of Q_H",
+      "definition": "Z7^2-translation-invariant d-representation: M_{(u,a),(v,b)}=B_{v-u}[a,b], B_0=I_d, B_s=0 for s notin S0\\{0}, 26 free dxd blocks B_s. Dual Fourier: M ~= (+)_{chi in Z7^2} S_chi, S_chi=I_d+sum_{s in S0\\{0}} chi(s) B_s (49 symbols). Objective (1/d) sum_chi ||S_chi||_p^p.",
+      "laws": {
+        "normalization": "gives valid G_p upper bounds; never below theta in computed cases.",
+        "monotonicity": "none",
+        "submultiplicativity": "none (finite-level upper bound search)."
+      },
+      "calibration": {
+        "witness_seed": "clique-orbit PSD seed b_s=|C cap (C+s)|/8 (values .125/.25/.5), d=1/2 values 47.6065/45.7345/43.1263/39.4618/37.3841/36.6244/39.2992/44.9859 at p=.02/.05/.1/.2/.3/.5/.7/.9",
+        "bc_d2_random_best": {
+          "p0.02": 45.2308,
+          "p0.05": 46.7946,
+          "p0.1": 42.9219,
+          "p0.2": 44.1274,
+          "p0.3": 42.5891,
+          "p0.5": 37.6664,
+          "p0.7": 41.8104,
+          "p0.9": 46.1935
+        },
+        "bc_d2_seeded_best": {
+          "p0.02": 47.4863,
+          "p0.05": 45.0592,
+          "p0.1": 42.7349,
+          "p0.2": 39.0837,
+          "p0.3": 37.1393,
+          "p0.5": 35.7007,
+          "p0.7": 37.2064,
+          "p0.9": 43.7631
+        },
+        "note": "block-circulant best found ~35.70 at p=.5, far above theta=5.21675; d=1 random ~48-49"
+      }
+    },
+    {
+      "name": "Exact clique-partition d=1 representation (best upper bound found)",
+      "definition": "Enumeration of all 1379 maximal cliques of Q_H (49 size 8, 1330 size 7) + exact set-cover MILP gives a partition of the 49 vertices into 7 cliques of size 7. M=block-diag J_7 (permuted): M_vv=1, M_uv=1 inside same clique (edge), nonedges 0.",
+      "laws": {
+        "normalization": "valid d=1 representation; rank 7; singular values 7 (multiplicity 7), 0 (multiplicity 42); G_p(Q_H)<=||M||_p^p=7*7^p; at p=.05 7.715302, p=.1 8.503698, p=.2 10.330412, p=.5 18.520259; tends to 7 as p->0+ (all above theta).",
+        "monotonicity": "none",
+        "submultiplicativity": "none"
+      },
+      "calibration": {
+        "partition_valid": true,
+        "num_cliques": 7,
+        "clique_sizes": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "rank": 7,
+        "G_p_upper_formula": "7*7^p",
+        "values": {
+          "p0.05": 7.715302,
+          "p0.1": 8.503698,
+          "p0.2": 10.330412,
+          "p0.5": 18.520259
+        }
+      }
+    },
+    {
+      "name": "General non-circulant searches and similarity orbit",
+      "definition": "Full 49d x 49d matrices with 1274 forced directed edge blocks free, analytic-gradient L-BFGS-B seeded from clique partition, clique-orbit PSD, identity and perturbations; block-diagonal similarity orbit of clique-orbit PSD M1 tensor I2.",
+      "laws": {
+        "normalization": "feasible d-representations give upper bounds on G_p(Q_H).",
+        "monotonicity": "none",
+        "submultiplicativity": "none"
+      },
+      "calibration": {
+        "general_d1_best": {
+          "p0.05": 7.715302,
+          "p0.1": 8.503698,
+          "p0.2": 10.330412,
+          "p0.5": 18.520259,
+          "note": "equals clique partition exactly; no improvement"
+        },
+        "general_d2_best_p0.5": 18.520259,
+        "similarity_orbit_d2_best": "equals seed values (e.g. 36.6244 at p=.5); no decrease",
+        "best_overall_upper": "7*7^p (clique partition d=1); never below theta"
+      }
+    },
+    {
+      "name": "Rigorous lower-bound screens",
+      "definition": "G_p(Q_H)>=max(alpha=4, Theta(Q_H)>=sqrt21=4.582575695, 49^p d^{p-1} for each fixed d); G_p(Q_H)=49 for p>=1.",
+      "laws": {
+        "normalization": "lower bounds; theta(Q_H)=5.21675475 lies inside [max(4,sqrt21,49^p d^{p-1}), 7*7^p] for all p in (0,1).",
+        "monotonicity": "none",
+        "submultiplicativity": "none"
+      },
+      "calibration": {
+        "alpha": 4,
+        "Theta_lower": 4.58257569495584,
+        "trace_lower_formula": "49^p d^{p-1}",
+        "trace_p0.5": {
+          "d1": 7.0,
+          "d2": 4.949747,
+          "d3": 4.041452,
+          "d4": 3.5
+        },
+        "trace_p0.05": {
+          "d1": 1.2148,
+          "d2": 1.048
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "P4-FOURIER",
+      "statement": "Z7^2-translation-symmetric d-representations of Q_H reduce by dual Fourier to 49 symbols S_chi=I_d+sum_{s in S0\\{0}} chi(s) B_s (26 free dxd blocks B_s), objective (1/d) sum_chi ||S_chi||_p^p.",
+      "status": "proved",
+      "evidence": "README section2; scripts/gp_qh_blockcirculant.py; outputs/bc_d2.json, seeded_d2.json."
+    },
+    {
+      "id": "P4-CLIQUE",
+      "statement": "Q_H has an exact partition into 7 cliques of size 7; M=block-diag J_7 is a d=1 representation with rank7, singular values 7^7,0^42, giving G_p(Q_H)<=7*7^p for all p>0 which is strictly above theta(Q_H)=5.216754752740535 at all tested p (and tends to 7 as p->0+).",
+      "status": "computer-assisted",
+      "evidence": "outputs/clique_partition.json verified by scripts/qh_gp_summary.py (outputs/summary.json); exact integer adjacency/clique checks."
+    },
+    {
+      "id": "P4-SEARCH",
+      "statement": "No block-circulant or general (non-circulant) d=1,2 or similarity-orbit G_p representation with value < theta(Q_H) was found: block-circulant best ~35.70 at p=.5 (seeded d=2); block-circulant random ~37.67; general d=1 equals clique partition 7*7^p at p=.05,.1,.2,.5; general d=2 at p=.5 equals 18.520259; similarity orbit equals seed.",
+      "status": "numerical",
+      "evidence": "scripts/gp_qh_blockcirculant.py, gp_qh_seeded.py, gp_qh_general.py, gp_qh_similarity.py; outputs/bc_d2.json, seeded_d2.json, general_d1.json, general_d2.json, similarity_d2.json. Floating-point nonconvex L-BFGS multistart: upper bounds only."
+    },
+    {
+      "id": "P4-SCREEN",
+      "statement": "Rigorous lower bounds: G_p(Q_H)>=max(4, sqrt21=4.58257569495584, 49^p d^{p-1} for fixed d); G_p=49 for p>=1; fractional clique cover=6.125, Delsarte=theta. These do not reach theta(Q_H) and no upper bound below theta was certified; theta-tightness of Q_H is not refuted.",
+      "status": "proved",
+      "evidence": "README section5; outputs/summary.json; prior Phase3 Theta(Q_H)>=sqrt21."
+    }
+  ],
+  "blockers": [
+    "No certified d-representation of Q_H with ||M||_p^p/d < theta(Q_H)=5.216754752740535; all constructed/searched values are >=7*7^p path or much larger.",
+    "Lower-bound screens (alpha=4, Theta>=sqrt21=4.5826, trace 49^p d^{p-1}, fractional clique cover 6.125) do not reach theta(Q_H); proving G_p(Q_H)>=theta(Q_H) remains open.",
+    "General d=2/3 non-circulant searches not exhaustive at all p (finite multistart, float); no exact rational certificate of optimality in any class.",
+    "Missing lemma: prove G_p(Q_H)>=theta(Q_H) for all p in (0,1) (or G_p>=H_f(Q_H)>=theta), or exhibit a counterexample representation below theta."
+  ],
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/qh_common_min.py",
+    "scripts/gp_qh_blockcirculant.py",
+    "scripts/gp_qh_seeded.py",
+    "scripts/gp_qh_general.py",
+    "scripts/gp_qh_similarity.py",
+    "scripts/qh_gp_summary.py",
+    "outputs/clique_partition.json",
+    "outputs/summary.json",
+    "outputs/summary.log",
+    "outputs/bc_d2.json",
+    "outputs/bc_d2.log",
+    "outputs/seeded_d2.json",
+    "outputs/seeded_d2.log",
+    "outputs/general_d1.json",
+    "outputs/general_d1.log",
+    "outputs/general_d2.json",
+    "outputs/general_d2.log",
+    "outputs/similarity_d2.json",
+    "outputs/similarity_d2.log"
+  ],
+  "verdict": "No G_p block representation of Q_H with ||M||_p^p/d < theta(Q_H)=5.216754752740535 was found; theta-tightness of Q_H is not refuted. Best upper bound is the exact d=1 clique partition into 7 cliques of size 7: G_p(Q_H)<=7*7^p (7.7153 at p=.05, 18.5203 at p=.5, ->7 as p->0+), strictly above theta. Block-circulant/Fourier d=2 best ~35.70 at p=.5; general non-circulant d=1 equals clique partition; general d=2 at p=.5 equals18.5203; similarity orbit no improvement. Rigorous window max(4,sqrt21,49^p d^{p-1})<=G_p(Q_H)<=7*7^p; theta lies inside. Missing lemma: prove G_p(Q_H)>=theta(Q_H) or exhibit a representation below theta."
+}

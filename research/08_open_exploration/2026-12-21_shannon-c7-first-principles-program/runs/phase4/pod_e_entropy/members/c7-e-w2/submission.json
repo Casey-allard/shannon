@@ -1,0 +1,116 @@
+{
+  "member": "c7-e-w2",
+  "phase": 4,
+  "task": "task-70",
+  "role": "Exact global classification/copositivity: replay K1 n=2 certificate; K2/higher levels; K1 n=3; KKT-MILP n=2 s=3/5",
+  "status": "partial-negative",
+  "candidate_name": "No new candidate; exact rational K1 n=2 lower-bound certificate replayed; no global certificate/counterexample",
+  "corridor": "unchanged 3.2588407547461085 <= Theta(C7) <= vartheta(C7)=3.3176672073940954; no finite-only Theta claim",
+  "replay_k1_n2_exact": {
+    "input": "outputs/phase2_k1_n2_rational_cert_source.json (h_orbit_rationals, 181 rationals denominator 1e9)",
+    "script": "scripts/01_replay_k1_n2_cert.py",
+    "artifact": "outputs/01_k1_n2_replay.json",
+    "H0_exact_PSD_LDLT": true,
+    "min_LDL_pivot_float": 4.6446683517150975e-09,
+    "m_saved": "92765173/1000000000",
+    "m_cert_recomputed": "92765173/1000000000",
+    "all_K1_inequalities_at_m_saved_ge_0": true,
+    "min_expression_at_m_saved": 0.0,
+    "candidate_m2": "143104/1534511",
+    "gap_exact": "754821614597/1534511000000000",
+    "gap_float": 0.0004918971676299486,
+    "relative_gap_fraction": 0.005274636729909716,
+    "verdict": "REPLAY PASS; rigorous lower bound m_K1(0.60) >= 92765173/1000000000; not a global optimality proof."
+  },
+  "gap_closing_attempts": {
+    "dedup_CLARABEL_n2": {
+      "artifact": "outputs/02_k1_n2_dedup_clarabel.json",
+      "unique_constraints": 73,
+      "values": {"0.56": 0.09108035671529834, "0.58": 0.09195462242631117, "0.6": 0.0927651605116036},
+      "status": "optimal_inaccurate",
+      "note": "slightly below exact rational m_cert at s=.60 by 1.2e-8 due to solver tolerance; rational certificate authoritative."
+    },
+    "K2_prior_record": {
+      "s": "0.6", "n": 2,
+      "dual_bound_upper": 0.09312228018,
+      "primal_approx": 0.09312628407,
+      "candidate": 0.09325707016762995,
+      "gap_dual_to_candidate": 0.000134790,
+      "relative_gap_fraction": 0.001445,
+      "source": "Phase-4 record (prior campaign); not recomputed here",
+      "verdict": "K2 does not close; K3 not attempted"
+    },
+    "additional_K1_cuts": "None found that improve the K1 optimum; K1 stays at .09276517.",
+    "global_n2_certified": false
+  },
+  "k1_n3": {
+    "status": "incomplete_no_valid_bound",
+    "artifact": "outputs/03_k1_n3_status.json",
+    "N": 343, "point_group_order": 48,
+    "Kh_H_orbit_variables": 1536, "Kd_nonzero": 19, "Ktr_triple_orbits": 2867,
+    "raw_constraints": 2887, "deduplicated_constraints": 564,
+    "CLARABEL_attempt": "did not return a value within available wall-clock window; stopped at wrap",
+    "prior_DNN_n3": 0.0273842934215,
+    "prior_Lasserre2_record": 0.02751686,
+    "candidate_m3": 0.028437990688425785,
+    "candidate_exact": "2218112/77998197",
+    "translation_invariant_H0_ansatz": {
+      "artifact": "outputs/06_k1_translation_ansatz.json",
+      "n2_value": 0.090851972,
+      "n3_value": 0.027384293,
+      "equals_DNN": true,
+      "interpretation": "the fully translation-invariant H0 subspace of K1 collapses to DNN theta^{-n}; full K1 improvement uses non-translation-invariant H0 (181 orbits at n=2, 1536 at n=3)"
+    }
+  },
+  "kkt_milp_n2": {
+    "s": "3/5", "n": 2,
+    "formulation": "49 p vars + m + 49 binary z; KKT Wp-m>=0 all i, Wp-m<=M(1-z_i), p_i<=m, p_i<=z_i, p_0>=p_i; 2x2 clique, Hamming-1 edge, 1D fibre cuts; 4 cases A/B2/B1a/B1b (Stage-30 symmetry reduction); HiGHS via scipy.optimize.milp; 30 s per case.",
+    "run04_artifact": "outputs/04_kkt_milp_n2.json",
+    "run04": {
+      "A": {"status": "time_limit", "incumbent": 0.09410906437343274, "dual_bound": 0.0617584455906888, "gap": 0.3437566720924346, "nodes": 950, "support_size": 18},
+      "B2": {"status": "time_limit", "incumbent": null, "dual_bound": null, "nodes": null},
+      "B1a": {"status": "time_limit", "incumbent": null, "dual_bound": null, "nodes": null},
+      "B1b": {"status": "time_limit", "incumbent": 0.09877551020408164, "dual_bound": 0.06076904022562862, "gap": 0.3847762456496276, "nodes": 1127, "support_size": 49}
+    },
+    "run04b_tight_mlb_mub_artifact": "outputs/04b_kkt_milp_n2_lb.json",
+    "run04b": "m in [0.092765173, 0.093257070], row-tight big-M, p_i<=m_ub z_i; all four cases hit 30 s time limit with no incumbent/dual returned",
+    "prior_record_without_cuts": {"incumbent": 0.09373481, "dual": 0.06449, "gap": 0.31, "time_s": 120},
+    "prior_record_with_cuts": {"incumbent": 0.09408245, "dual": 0.07774234, "gap": 0.174, "time_s": 419},
+    "prior_Stage30_global_certs": "n=2 only s=.70-.95 (outside TRMI window) via K1 + exhaustive 4-case KKT-MILP",
+    "caseA_H40_DNN": {
+      "artifact": "outputs/05_caseA_H40_dnn.json",
+      "H40_DNN_primal": 0.10110185413066561,
+      "H40_DNN_dual": 0.10110184786044527,
+      "mH_needed": 0.1028484117156231,
+      "caseA_ruled_out": false,
+      "note": "m_A=m_H/(1+m_H); DNN on H40 is below the threshold needed to rule out Case A"
+    },
+    "verdict": "no case proved infeasible or closed; KKT-MILP weak/incomplete at s=3/5"
+  },
+  "trmi_test": {
+    "new_certified_global_points": 0,
+    "note": "Nothing was certified global; no new TRMI evaluation. Recorded window candidate ratios remain n=2 s=.60: 0.1636008; n=3 p*: 0.1452883, both >1/8. No global counterexample, no global certificate."
+  },
+  "all_n_proof": "Not advanced in this slot (copositivity/KKT assignment); no new all-n inequality; EOH not revived.",
+  "artifacts": [
+    "README.md", "submission.json", "outputs/phase2_k1_n2_rational_cert_source.json",
+    "scripts/k1_lib.py", "scripts/k1_n3_lib.py",
+    "scripts/01_replay_k1_n2_cert.py", "scripts/02_k1_n2_dedup_clarabel.py",
+    "scripts/03_k1_n3_clarabel.py", "scripts/04_kkt_milp_n2.py", "scripts/04b_kkt_milp_n2_lb.py",
+    "scripts/05_caseA_H40_dnn.py", "scripts/06_k1_translation_ansatz.py",
+    "outputs/01_k1_n2_replay.json", "outputs/02_k1_n2_dedup_clarabel.json",
+    "outputs/03_k1_n3_status.json", "outputs/04_kkt_milp_n2.json",
+    "outputs/04b_kkt_milp_n2_lb.json", "outputs/05_caseA_H40_dnn.json",
+    "outputs/06_k1_translation_ansatz.json"
+  ],
+  "claims": [
+    {"text": "Replay PASS: saved rational H0 is positive definite by exact rational LDL^T and all K1 coefficient inequalities hold at m=92765173/1000000000; recomputed exact m_cert=92765173/1000000000.", "status": "exact", "evidence": "scripts/01_replay_k1_n2_cert.py; outputs/01_k1_n2_replay.json."},
+    {"text": "Gap to n=2 candidate 143104/1534511 is exactly 754821614597/1534511000000000 = 0.000491897168 (0.5275%).", "status": "exact", "evidence": "outputs/01_k1_n2_replay.json."},
+    {"text": "CLARABEL on deduplicated (73-row) K1 n=2 SDP gives .0910803567/.0919546224/.0927651605 at s=.56/.58/.60, matching K1 within solver tolerance; rational cert is authoritative.", "status": "numeric", "evidence": "scripts/02_k1_n2_dedup_clarabel.py; outputs/02_k1_n2_dedup_clarabel.json."},
+    {"text": "K2 prior record dual bound <=.093122280 at n=2 s=.60 leaves gap 1.35e-4 to candidate; K2 does not close; K3 not attempted; no global n=2 proof.", "status": "numeric", "evidence": "prior Phase-4 record cited in README; not recomputed here."},
+    {"text": "K1 n=3 constructed (1536 H-orbits, 564 dedup constraints, 343 PSD); CLARABEL/SCS solve incomplete; no K1 n=3 bound claimed. Translation-invariant H0 ansatz gives exactly DNN .027384293 at n=3.", "status": "numeric", "evidence": "outputs/03_k1_n3_status.json; outputs/06_k1_translation_ansatz.json; scripts/03_k1_n3_clarabel.py."},
+    {"text": "KKT-MILP n=2 s=.60 4-case run (30s/case): A incumbent .094109/dual .061758; B1b incumbent .098776/dual .060769; B2/B1a no incumbent; tighter run 04b no incumbent/dual; no case closed/proved infeasible.", "status": "numeric", "evidence": "outputs/04_kkt_milp_n2.json; outputs/04b_kkt_milp_n2_lb.json."},
+    {"text": "Case A reduction m_A=m_H40/(1+m_H40); DNN on H40 dual .101101848 < .102848412 needed, so Case A not ruled out.", "status": "numeric", "evidence": "scripts/05_caseA_H40_dnn.py; outputs/05_caseA_H40_dnn.json."},
+    {"text": "No candidate certified global; no certified-global TRMI counterexample; no new TRMI test; corridor unchanged.", "status": "numeric", "evidence": "all outputs; README."}
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "name": "c7-l-w3",
+  "role": "direct worker, Pod L phase4 (c7-pod-l), exclusion of alpha(Q^2)=23 via row-fibre support classification and homomorphism obstruction",
+  "task": "task-66",
+  "direction": "Classify size-23 row-fibre integer relaxation solutions up to Aut(Q); refute 0/1 lifts via graph homomorphism Q[S0]->complement(Q); strengthen alpha(Q^2) upper bound; finite defect update.",
+  "status": "phase4 completed; proved alpha(Q^2)<=22, combined with lower21 gives alpha(Q^2) in {21,22}; Theta(Q)=theta(Q) open",
+  "claims": [
+    {
+      "id": "P4-1",
+      "status": "proved/computer-assisted exact (MILP)",
+      "statement": "Maximal-clique row-fibre ILP (1379 maximal cliques of Q=49 size8 +1330 size7) has optimum23. Adding binary z_x with 2z_x<=m_x and maximizing sum z_x at sum m=23 gives optimum 0 (4.2e-14); hence every optimal row-fibre solution is 0/1, i.e. the indicator of a 23-subset S0 with |S0 cap C|<=4 for every clique C of Q (omega(Q[S0])<=4).",
+      "evidence": "scripts/supports_and_hom.py; outputs/supports_and_hom.json"
+    },
+    {
+      "id": "P4-2",
+      "status": "proved/computer-assisted exact (Aut orbit + MILP infeasibility)",
+      "statement": "Aut(Q)=Z7^2 semidirect C6 has order294. The Aut(Q)-orbit of one optimal support has 147 distinct subsets; adding no-good cuts sum_{i in S}x_i<=22 for all 147 orbit members and re-solving the binary support ILP gives infeasible. Therefore all optimal supports form this single Aut(Q)-orbit of size147.",
+      "evidence": "scripts/supports_and_hom.py; outputs/supports_and_hom.json"
+    },
+    {
+      "id": "P4-3",
+      "status": "proved/computer-assisted exhaustive (MAC backtracking)",
+      "statement": "For the representative support S0 (23 vertices, H=Q[S0] with 128 edges, degree dist {10:5,11:10,12:8}, 204 triangles, 101 K4s), there is NO graph homomorphism f:Q[S0]->complement(Q) (edges map to distinct nonadjacent pairs in Q; non-edges unconstrained). With WLOG f(sup[0])=0 (vertex-transitivity of complement(Q)), arc-consistency backtracking exhausts the search tree in23 nodes. Since all supports are Aut translates and homomorphism existence is Aut-invariant, every support is refuted.",
+      "evidence": "scripts/supports_and_hom.py; outputs/supports_and_hom.json"
+    },
+    {
+      "id": "P4-4",
+      "status": "proved (combining P4-1..P4-3 with verified lower21)",
+      "statement": "Every independent 23-set in Q^2 would yield an optimal row-fibre m with sum23, hence a 0/1 support S0 in the unique Aut orbit, and a homomorphism Q[S0]->complement(Q), contradicted by P4-3. Therefore alpha(Q^2)<=22. With the Phase-3 verified 21-set: 21<=alpha(Q^2)<=22 (alpha(G')=alpha(Q^2)-1 in [20,21]). No 22-set was constructed.",
+      "evidence": "scripts/supports_and_hom.py; outputs/supports_and_hom.json; phase3 21-set witness"
+    },
+    {
+      "id": "P4-5",
+      "status": "proved finite inequality; no asymptotic claim",
+      "statement": "Level-2 umbrella/Fourier defect improves to delta_2=1-|S|/theta(Q)^2 >= 1-22/theta(Q)^2 = 0.19160831076096263 for every independent S in Q^2, and phi_2(S)>=0.00421115350635 with mu_max2=1238.266.... This is finite-level only. No all-n multiplicative bound below theta(Q) and no asymptotic Theta(Q)<theta(Q) proof; one-way conditional Theta(Q)=theta(Q) => Theta(C7)=theta(C7) unchanged (converse NOT established).",
+      "evidence": "phase2/3 defect identity; README.md Section 1"
+    }
+  ],
+  "evidence": {
+    "scripts": [
+      "scripts/supports_and_hom.py"
+    ],
+    "outputs": [
+      "outputs/supports_and_hom.json"
+    ],
+    "readme": "README.md",
+    "reproduction": "Run from this member dir: CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/supports_and_hom.py (exit0)."
+  },
+  "blockers": [
+    "Exact alpha(Q^2) remains in {21,22}; no 22-set constructed and no 21 exclusion proved.",
+    "The support/homomorphism exclusion is level-2 specific; no extension to Q^n or Theta(Q) yet.",
+    "Theta(Q)=theta(Q) open; finite gap alpha(Q^2)<=22<theta(Q)^2=27.21453 is not asymptotic; Delsarte/Schrijver theta equal theta on all powers."
+  ],
+  "next_steps": [
+    "Try to construct an independent 22-set in Q^2 via row-fibre sum22 solutions/lifting, or extend support classification to size22 and rule out homomorphisms/2-regular lifts.",
+    "Use the unique size-23 support structure (H data) to search for a structural inequality forbidding 22-sets or proving one exists.",
+    "Attempt to lift the homomorphism obstruction or row-fibre argument to Q^{2k} via a weighted/cross-fibre induction; otherwise attack theta-tightness via association scheme/Delsarte."
+  ]
+}

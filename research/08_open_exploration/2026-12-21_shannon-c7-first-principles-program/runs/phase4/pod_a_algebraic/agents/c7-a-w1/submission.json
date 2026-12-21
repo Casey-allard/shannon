@@ -1,0 +1,112 @@
+{
+  "agent": "c7-pod-a/c7-a-w1",
+  "role": "Phase 4 direct worker Pod A: Haemers minrank and fractional Haemers for the 49-vertex quotient Q_H",
+  "tree_task": {"tree": "tree-6be26c8968d658d3", "phase": 4, "task": "task-67"},
+  "objects": [
+    {
+      "name": "Q_H",
+      "definition": "49-vertex Cayley graph on Z7^2 with connection set S0(B)=reduce(D3\\{0},B) union {(0,0)}, B=(1,2,3); adjacency difference in S0\\{0}.",
+      "laws": {
+        "normalization": "n=49, 26-regular, 637 edges, alpha=4, theta(Q_H)=5.216754752740535 (algebraic target; CLARABEL 5.2167547571).",
+        "monotonicity": "Theta(Q_H)=theta-tightness open; Q_H is one GL(2,7) isomorphism class.",
+        "submultiplicativity": "Theta(Q_H^k)=Theta(Q_H)^k; prior alpha(Q_H^2) in [21,23] gives Theta(Q_H)>=sqrt(21)=4.5826."
+      },
+      "calibration": {
+        "S0_size": 27,
+        "degree": 26,
+        "edges": 637,
+        "alpha": 4,
+        "theta_clarabel": 5.2167547571,
+        "fourier_adjacency_rank_over_C": 47
+      }
+    },
+    {
+      "name": "Haemers minrank / fractional Haemers H_f(Q_H)",
+      "definition": "minrank_F(Q_H)=min rank_F(M) with M_vv nonzero and M_uv=0 on all nonedges; H_f(Q_H)=inf_{d>=1} minrank of d-representations (M_vv=I_d, M_uv=0_d on ordered nonedges)/d.",
+      "laws": {
+        "normalization": "Theta(Q_H)<=H_f(Q_H)<=minrank_F(Q_H); alpha(Q_H)=4 and alpha(Q_H^2)>=21 give H_f(Q_H)>=sqrt(21)=4.5826.",
+        "monotonicity": "H_f(G^k)=H_f(G)^k (Bukh-Cox multiplicativity).",
+        "submultiplicativity": "H_f is multiplicative for strong products."
+      },
+      "calibration": {
+        "F2_circulant_minrank": 7,
+        "explicit_rank7_all_fields": true,
+        "fractional_clique_cover_lp": 6.125,
+        "integer_clique_cover": 7,
+        "best_upper_Hf": 7,
+        "best_lower_Hf": 4.58257569495584,
+        "subtheta_candidate": null
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "P4-C1_qh_verified",
+      "statement": "Q_H is 26-regular with 637 edges, alpha=4, theta(Q_H)=5.216754752740535 (CLARABEL 5.2167547571), S0 size27, adjacency Fourier rank47 over C.",
+      "status": "computer-assisted",
+      "evidence": "scripts/01_qh_basic.py; outputs/01_qh_basic.json/.log."
+    },
+    {
+      "id": "P4-C2_exact_rank7_all_fields",
+      "statement": "There is an exact integer clique-partition fitting matrix M of rank 7 for Q_H over F2,F3,F5,F7,F11,F13 and Q/R/C: the 49 vertices partition into seven 7-cliques (HiGHS MILP optimum7; fractional cover6.125), M=sum 1_C1_C^T has diag1, zeros on nonedges, rank7 mod all tested primes and float rank7. Hence minrank_F(Q_H)<=7 for all listed fields.",
+      "status": "computer-assisted",
+      "evidence": "scripts/02_clique_cover.py; outputs/02_clique_cover.json/.log (1379 maximal cliques: 49 size8 +1330 size7; chosen sizes [7,7,7,7,7,7,7]; M ranks mod {2,3,5,7,11,13}=7, float7)."
+    },
+    {
+      "id": "P4-C3_f2_circulant_exact_7",
+      "statement": "The minimum F2-rank over F2 group-circulant fitting matrices of Q_H is exactly 7. F2[Z7^2]=F2 x F8^16; exhaustive subset search k<=3 shows k=0,1 infeasible and k=2 only feasible for allowed orbits (8,13), trivial=1, where the actual solution has trivial + both size-3 orbits nonzero and actual rank 7; k=2 trivial=0 infeasible.",
+      "status": "computer-assisted",
+      "evidence": "scripts/07_qh_f2_circulant.py corrected with actual Fourier values; outputs/07_qh_f2_circulant.json/.log. Lead independently built the 49x49 F2 circulant and verified rank7, diag ones, zeros outside S0, weight7. Earlier draft 'rank1' was a formula bug ignoring nonzero allowed orbits; corrected to actual rank 7."
+    },
+    {
+      "id": "P4-C4_structured_ranks",
+      "statement": "Adjacency ranks over (F2,F3,F5,F7,F11,F13): rank(A(Q)) and rank(A+I) are (42,49),(49,30),(49,49),(49,49),(49,49),(46,49); size-8 clique incidence K and KK^T ranks are 30 over F2 and 49 over F3,F5,F7,F11,F13 (KK^T diag8=0 mod2 so not a valid F2 fitting matrix).",
+      "status": "computer-assisted",
+      "evidence": "scripts/06_qh_structures.py; outputs/06_qh_structures.json/.log."
+    },
+    {
+      "id": "P4-C5_fractional_upper_and_no_subtheta",
+      "statement": "H_f(Q_H)<=7 from the explicit rank-7 d=1 clique-partition representation; prior fractional clique cover gives <=49/8=6.125. Fourier nuclear-norm relaxation for translation-invariant d=2,3 is trivial (objective49d, rank ratio49). Numerical alternating projection found no d=2 rank10 or rank11 representation (best residuals 4.959 and 4.347 vs <1e-7 needed); no explicit d=2,3,4,5 representation with rank/d<5.21675 was found.",
+      "status": "numerical",
+      "evidence": "scripts/04_qh_fourier_fractional.py (outputs/04_qh_fourier_fractional.json: d2 objective196 ranks sum98; d3 objective294 rank sum147; nonedge zero err ~1e-15); scripts/05_fractional_rank_probe.py partial log and outputs/05_fractional_rank_probe_summary.json."
+    },
+    {
+      "id": "P4-C6_fractional_lower",
+      "statement": "H_f(Q_H)>=Theta(Q_H)>=sqrt(alpha(Q_H^2))>=sqrt(21)=4.58257569495584; trivially minrank>=alpha(Q_H)=4. No theorem forcing >=ceil(theta*d)=6d is proved.",
+      "status": "proved",
+      "evidence": "General Theta<=H_f; prior Phase-3 verified alpha(Q_H^2)>=21; independent set bound gives minrank>=4. README section 5."
+    }
+  ],
+  "blockers": [
+    "Exact general minrank_F(Q_H) unresolved in [4,7]: prior no rank<=5 restricted probes; numerical rank-6 search not completed; only exact upper7 (clique partition) and lower4 (alpha) proved here.",
+    "Fractional Haemers H_f(Q_H) remains in [sqrt21,7] (and <=49/8=6.125 from fractional clique cover); no d-rep with rank/d<5.21675475274 found; theta-tightness of Q_H is still open.",
+    "No low-rank d-representation for Q_H^k; multiplicativity of H_f means powers cannot directly beat H_f(Q_H)."
+  ],
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/qh_common.py",
+    "scripts/01_qh_basic.py",
+    "scripts/02_clique_cover.py",
+    "scripts/03_minrank_rank_probe.py",
+    "scripts/04_qh_fourier_fractional.py",
+    "scripts/05_fractional_rank_probe.py",
+    "scripts/06_qh_structures.py",
+    "scripts/07_qh_f2_circulant.py",
+    "outputs/01_qh_basic.json",
+    "outputs/01_qh_basic.log",
+    "outputs/02_clique_cover.json",
+    "outputs/02_clique_cover.log",
+    "outputs/03_minrank_rank_probe.log",
+    "outputs/03_minrank_rank_probe_summary.json",
+    "outputs/04_qh_fourier_fractional.json",
+    "outputs/04_qh_fourier_fractional.log",
+    "outputs/05_fractional_rank_probe.log",
+    "outputs/05_fractional_rank_probe_summary.json",
+    "outputs/06_qh_structures.json",
+    "outputs/06_qh_structures.log",
+    "outputs/07_qh_f2_circulant.json",
+    "outputs/07_qh_f2_circulant.log"
+  ],
+  "verdict": "Q_H verified (49 vertices, 26-regular, 637 edges, alpha4, theta 5.21675475274). Exact clique partition into seven 7-cliques gives an integer fitting matrix of rank 7 over F2,F3,F5,F7,F11,F13 and Q/R/C, hence minrank<=7 and H_f<=7; fractional clique cover gives H_f<=6.125. F2 group-circulant minimum rank is exactly 7 (corrected; feasible solution has trivial + two size-3 orbits nonzero). No explicit fractional d=2/3/4/5 representation with rank/d<5.21675 was found; Fourier nuclear relaxation is trivial, alternating projection on d=2 r=10/11 did not converge (best residuals 4.959/4.347). Lower bounds: minrank>=4, H_f>=sqrt(21)=4.5826. Exact minrank in [4,7] and H_f in [4.5826,6.125] remain open; theta-tightness of Q_H unresolved."
+}

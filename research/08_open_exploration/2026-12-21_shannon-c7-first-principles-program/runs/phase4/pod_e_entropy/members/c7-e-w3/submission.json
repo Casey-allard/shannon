@@ -1,0 +1,94 @@
+{
+  "member": "c7-e-w3",
+  "role": "Phase 4: RENYI(3/2)/TRMI(1/8) route via PSD W_{s^{3/2}}, moment/interpolation/Hölder analysis; new universal moment-LP upper bound on E_{3/2}/D_{3/2}; reduced sufficient inequality RENYI-LP; PSD and spectral-gap obstructions; extended local KKT/SOSC scans",
+  "status": "partial",
+  "candidate_name": "RENYI-LP: 8 n Delta_n >= L_n + 2 ln F_n(q_x, Lambda_n, s, n), where F_n is the sharp convexity-chord/moment-LP factor bounding E_{3/2}=p^T W_{s^{3/2}}^{otimes n}p; equivalent to RENYI(3/2) for n<=2 and within 0.16% at n=3; implies TRMI(1/8); unproved all-n",
+  "definition": "W_s=I+s A(C7); W_s^{ox n}(x,y)=s^{a(x,y)} if every coordinate equal or adjacent else 0, a=#adjacent coordinates. m_n(s)=min_{p in Delta} p^T W_s^{ox n}p; p global minimiser. q=p_x p_y W/m; K_xy=p_y W_xy/m; K_xx=p_x/m; n Delta_n=H(p)+log m=E_p[-log K_xx]; Lambda_n=E_q[a]/n; q_x=||p||^2/m=Pr_q[X=Y]; eta=1-q_x=Pr_q[a>=1]; L_n=-log m_n(s); I_q=D_1(q||p x p)=L_n - n Lambda_n log(1/s). For alpha>1: D_alpha=1/(alpha-1) log(p^T W_{s^alpha}^{ox n}p / m^alpha); E_alpha=p^T W_{s^alpha}^{ox n}p. RENYI(alpha): 8 n Delta_n >= D_alpha (implies TRMI(1/8) since D_alpha>=D_1=I_q). RENYI(3/2) is the target sufficient sublemma. Natural logs. No Theta bound; EOH out of scope.",
+  "laws": [
+    "Lemma LP (proved all n>=1, all p in Delta, s in (0,1]): let Z=W_s^{ox n}(X,Y) under p x p, c=Pr[X=Y]=sum p_x^2=m q_x, eta=1-q_x, Q_a=Pr[Z=s^a, X!=Y] (1<=a<=n). Then sum_{a>=1}s^a Q_a=m eta and sum_{a>=1} a s^a Q_a=n Lambda_n m. Since mu=n Lambda_n/eta in [1,n] (from a>=1 and a<=n on the off-diagonal event) and a->s^{a/2} is convex, E_{3/2}=c+sum s^{3a/2}Q_a <= m F_n with F_n=q_x+eta[(1-theta)sqrt(s)+theta s^{n/2}], theta=(mu-1)/(n-1) in [0,1] (n>=2); for n=1 F_1=q_x+eta sqrt(s) is exact. Hence D_{3/2}<=B_LP:=L_n+2 ln F_n. Proof by chord inequality on [1,n]; exact for n<=2 and matches linprog to 5.6e-17.",
+    "RENYI-LP: 8 n Delta_n >= B_LP := L_n + 2 ln F_n is a sufficient condition for RENYI(3/2) (hence TRMI(1/8)). It holds at all computed exact non-crystal points and all extended local KKT/SOSC points; tightest margin 8nDelta-B_LP=+0.011765 at S62 (S65 +0.270233, p* +0.515857, n2 s=.6 +0.666327, n1 s=.6 +1.569563); fails at crystals.",
+    "Corollary (proved): F_n >= s^{n Lambda_n/2} from D_{3/2}>=D_1=I_q and D_{3/2}<=B_LP; verified on all 25 rows (min gap 0 at crystals).",
+    "PSD analysis: W_t with t=s^{3/2} has eigenvalues 1+2t cos(2pi k/7); positive definite iff t<u1 iff s<u1^{2/3}=0.6753156482. On [u1,3/5], t<=0.464758<u1: min eig one-coordinate 0.162535 at s=.6, n=2 0.026418, n=3 0.004294. General PSD bounds: E_{3/2}>=((1+2t)/7)^n (lower, weak); operator norm E_{3/2}<=(1+2t)^n||p||^2 (trivial, >m at all points). W_s=(W_t)^{circ(2/3)} is not PSD for s>u1, so Schur-power/Lowner transfer unavailable. PSD holds up to s=.6753 >3/5, so PSD alone cannot encode the window cutoff.",
+    "Moment log-convexity/Hölder: alpha->ln E_alpha is convex; alpha->D_alpha nondecreasing; interpolating alpha=1,2 gives only D_{3/2}<=D_2=ln(1+chi^2) (S8, fails S62 by -0.002535). PSD at alpha=1 adds no upper moment constraint beyond E_{3/2}<=m; PSD moments at alpha>=alpha0=ln u1/ln s (approx 1.153 at s=.6) give lower bounds E_alpha>=((1+2s^alpha)/7)^n only.",
+    "Negative comparison routes at exact S62 (s=.6,n=3, exact strict-local KKT, Delta=.13967877,Lambda=.16823648,q_x=.70109,nDelta=.419036,Iq=3.291779): RENYI(3/2) ratio 8nDelta/D15=1.0043896 (passes, D15=3.33763951, 8nDelta=3.35229048); D2=3.372566; S8 ratio .124248<1/8; entrywise chord bound B_chord=L+2ln(q_x+eta sqrt(s))=3.410093 (fails by -0.057802); crude E<=m gives D<=L=3.5496 (fails); H>=9/8 L fails by -0.024663; LP bound B_LP=3.340525 (passes by +0.011765). alpha threshold at S62: alpha*=1.6934149849 (RENYI(alpha) fails for alpha>alpha*).",
+    "Exact RENYI(3/2) ratios on points: n=1 s=.6 2.460489; n=2 s=.6 1.297702; n=3 p* 1.153203; S62 1.004390; S65 1.081989; n=2 crystals s=.7-.9 and s=1 ratio 0 (D_15=ln10=2.302585, nDelta=0). All computed window rows pass.",
+    "KKT/SOSC scans: extended n=2 s=3/5 248 local KKT/SOSC points, min RENYI(3/2) ratio 1.199269, 0 RENYI violations, min TRMI ratio .152143, min LP margin +.437236; n=3 70 local KKT/SOSC points, min RENYI ratio 1.172293, 0 RENYI violations, min TRMI .148446, min LP margin +.569430. Smallest observed RENYI ratio remains S62 1.004390. No local KKT/SOSC counterexample to RENYI(3/2) or TRMI(1/8); RENYI(3/2) may be a KKT/SOSC-level inequality but with only 0.44% slack at S62.",
+    "Missing all-n lemma: prove RENYI-LP (or RENYI(3/2), or TRMI) for all n, s in [u1,3/5], all global minimisers, plus non-crystallinity on the window. RENYI-LP is an inequality on (nDelta,L_n,q_x,Lambda_n); phase-1 universal bounds give at S62 nDelta>=ln(1/q_x)=.3553, >=-ln(1-Lambda)=.1841, Schur-Horn .2684, vs required B_LP/8=.417566 (actual .419036). The missing content is a stronger global-minimizer entropy lower bound. Crystals (n=2 s=.7-.9,s=1) violate RENYI-LP/RENYI/TRMI."
+  ],
+  "calibration": [
+    {
+      "test": "RENYI(alpha) probe on exact n=1/n=2 weights, n=3 p*, S62/S65, n=2 crystals",
+      "result": "RENYI(3/2) ratios: n1 s=.6 2.460489; n2 s=.6 1.297702; p* 1.153203; S62 1.004390; S65 1.081989; crystals 0. S62 alpha*=1.693414985; W_t PSD on window with min eig .162535 (n1), .026418 (n2), .004294 (n3) at s=.6.",
+      "artifact": "scripts/01_renyi_probe.py; outputs/01_renyi_probe.json"
+    },
+    {
+      "test": "Lemma LP closed form vs independent scipy.optimize.linprog and actual E_{3/2}",
+      "result": "max |m F_n - linprog E15| = 5.55e-17; mF_n equals actual E15 for all n=1,2 rows (rel diff <=1.9e-16) and is within 0.13-0.16% at n=3 (p* actual .02609318 vs bound .02613474; S62 .02584661 vs .02588393).",
+      "artifact": "scripts/02_renyi_lp_bound.py; outputs/02_renyi_lp_bound.json"
+    },
+    {
+      "test": "RENYI-LP criterion margins 8nDelta - B_LP",
+      "result": "min among non-crystal exact points +0.011765 at S62 (B_LP=3.340525, 8nDelta=3.352290); S65 +0.270233; p* +0.515857; n2 s=.6 +0.666327; n1 s=.6 +1.569563; 0 non-crystal violations; crystals negative. Corollary F_n>=s^{nLambda/2} holds all rows.",
+      "artifact": "scripts/02_renyi_lp_bound.py; outputs/02_renyi_lp_bound.json"
+    },
+    {
+      "test": "Extended local KKT/SOSC scan at s=3/5 for RENYI(3/2), TRMI(1/8), RENYI-LP",
+      "result": "n=2: 248 points, min RENYI ratio 1.199269, 0 violations, min TRMI .152143, min LP margin .437236; n=3: 70 points, min RENYI ratio 1.172293, 0 violations, min TRMI .148446, min LP margin .569430.",
+      "artifact": "scripts/03_local_kkt_renyi_scan.py; outputs/03_local_kkt_renyi_scan.json; outputs/03_run.log"
+    }
+  ],
+  "blocker": "No all-n proof of RENYI(3/2), RENYI-LP, or TRMI(1/8); no certified-global counterexample. Primary missing lemma: RENYI-LP 8nDelta >= L_n + 2 ln F_n(q_x,Lambda_n,s,n) for all n, s in [u1,3/5], all global minimisers, with no crystal minimisers (or the original RENYI(3/2)/TRMI). Lemma LP (E_{3/2}<=m F_n, D_{3/2}<=B_LP) is proved all-n/all-p; it is exact for n<=2 and tight to 0.16% at n=3, so RENYI-LP is essentially equivalent to RENYI(3/2) at n<=3. Phase-1 universal bounds do not imply RENYI-LP at S62 (nDelta lower bounds .3553/.1841/.2684 vs required .417566; actual .419036). PSD W_{s^{3/2}} is confirmed positive definite on a larger interval s<=u1^{2/3}=.675316 than the window but gives only lower bounds on E_{3/2} and the trivial operator-norm upper; Hölder/log-convex moments give only D_{3/2}<=D_2 (S8, fails S62); entrywise bounds fail S62 (chord B=3.410093>3.352290; E<=m gives L=3.5496>3.352290); H>=9/8L fails S62; spectral gap/LSI/SDPI degenerate (K reducible, eigenvalue 1 mult>=2, gap0) and W_s not MTP2 in any of 5040 vertex orders. Least falsifiers: certified-global window minimiser with 8nDelta<D_{3/2} (or <B_LP for RENYI-LP), or exact crystal global minimiser at s in (u1,3/5]. No Theta(C7) bound claimed; corridor unchanged.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_renyi_probe.py",
+    "outputs/01_renyi_probe.json",
+    "scripts/02_renyi_lp_bound.py",
+    "outputs/02_renyi_lp_bound.json",
+    "scripts/03_local_kkt_renyi_scan.py",
+    "outputs/03_local_kkt_renyi_scan.json",
+    "outputs/03_run.log"
+  ],
+  "claims": [
+    {
+      "text": "RENYI(3/2) holds at all computed non-crystal exact points incl. S62 (.1.004390) and S65 (1.081989); fails crystals; S62 alpha*=1.693414985",
+      "status": "numeric",
+      "evidence": "outputs/01_renyi_probe.json; exact rational weights for n=1,n=2,p*; S62/S65 exact supports with KKT weights"
+    },
+    {
+      "text": "W_t, t=s^{3/2}, is positive definite on s<=u1^{2/3}=.675316 (hence on [u1,3/5]); PSD gives E>=((1+2t)/7)^n lower bound and trivial operator-norm upper; W_s=(W_t)^{circ(2/3)} not PSD for s>u1",
+      "status": "exact",
+      "evidence": "README Sec 5; outputs/01_renyi_probe.json (Wt_PSD, Wt_min_eig)"
+    },
+    {
+      "text": "Lemma LP: E_{3/2}<=m F_n, D_{3/2}<=B_LP=L_n+2 ln F_n, F_n=q_x+(1-q_x)[(1-theta)sqrt(s)+theta s^{n/2}], theta=(nLambda/(1-q_x)-1)/(n-1) in [0,1]",
+      "status": "exact",
+      "evidence": "proved all n/all p in README Sec 3 by convexity chord; exact n<=2 and matches linprog to 5.6e-17 in outputs/02_renyi_lp_bound.json"
+    },
+    {
+      "text": "Corollary F_n >= s^{n Lambda_n/2}",
+      "status": "exact",
+      "evidence": "from D_{3/2}>=D_1=I_q and Lemma LP; verified on all rows in outputs/02_renyi_lp_bound.json"
+    },
+    {
+      "text": "RENYI-LP criterion 8nDelta>=B_LP holds at all computed exact non-crystal points and 248+70 local KKT/SOSC points; tightest margin +0.011765 at S62",
+      "status": "numeric",
+      "evidence": "outputs/02_renyi_lp_bound.json; outputs/03_local_kkt_renyi_scan.json"
+    },
+    {
+      "text": "RENYI-LP not implied by phase-1 universal bounds at S62 (lower nDelta .3553/.1841/.2684 vs required .417566)",
+      "status": "numeric",
+      "evidence": "outputs/02_renyi_lp_bound.json; README Sec 4"
+    },
+    {
+      "text": "Negative routes at S62: chord bound fails by -.057802, S8 fails by -.002535, H>=9/8L fails by -.024663, crude D<=L insufficient; PSD/Hölder/log-Sobolev/HGR give nothing stronger",
+      "status": "numeric",
+      "evidence": "outputs/01_renyi_probe.json; outputs/02_renyi_lp_bound.json; README Sec 5; phase-2 spectral-gap/MTP2 results"
+    },
+    {
+      "text": "All-n proof of RENYI(3/2), RENYI-LP or TRMI(1/8), or certified-global counterexample | OPEN | README Sec 7; blocker in submission",
+      "status": "proof-sketch",
+      "evidence": "OPEN"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "member": "c7-e-w4",
+  "phase": 4,
+  "role": "Pod E worker: TRMI(1/8)/RENYI(3/2) sharp local boundaries, PSD/proof attempts, n=2 global-certification probes (case A correction, tightened KKT-MILP)",
+  "status": "partial",
+  "target": "TRMI(1/8): Delta_n(s;p) >= I_q/(8n) for all n>=1, s in [u1,3/5], all global minimizers p; stronger sufficient candidate RENYI(3/2): 8n Delta_n >= D_{3/2}, D_{3/2}=2 ln(p^T W_{s^{3/2}}^{tensor n}p / m_n(s)^{3/2})",
+  "definition": "W_s=I+sA(C7); W_s^{tensor n}(x,y)=s^{a(x,y)} if every coordinate equal/adjacent else 0, a(x,y)=#{i:x_i~y_i}; m_n(s)=min_{p in Delta} p^T W_s^{tensor n} p; q(x,y)=p_xp_yW_s^{tensor n}(x,y)/m_n(s); Lambda_n=E_q[a]/n; Delta_n=(H(p)+ln m_n(s))/n; I_q=H(p)-H(Y|X)=n Lambda_n ln s - ln m_n(s); D_{3/2}=2 ln(p^T W_{s^{3/2}}^{tensor n}p/m_n(s)^{3/2}). TRMI: Delta_n >= I_q/(8n) <=> 8H(p)+9 ln m_n(s)-E_q[a] ln s >=0. RENYI(3/2): 8n Delta_n >= D_{3/2}; D_{3/2}>=I_q hence implies TRMI. EOH out of scope.",
+  "laws": [
+    "PROVED: RENYI(3/2) implies TRMI(1/8) (Rényi monotonicity D_{3/2}>=D_1=I_q). Neither is proved all-n.",
+    "PROVED (new convexity upper bound): with q_x=Pr_q[a=0], E_q[a]=n Lambda, a in {0} U [1,n], U := q_x + w_1 s^{1/2} + w_n s^{n/2}, w_n=(n Lambda-(1-q_x))/(n-1), w_1=1-q_x-w_n, one has D_{3/2} <= D_conv := 2 ln(U/sqrt(m)). Hence the explicit sufficient sublemma 8n Delta >= D_conv would prove RENYI(3/2) and TRMI. Holds at all tested window points; fails n=2 crystals.",
+    "PSD observation: on s<=3/5, r=s^{3/2}<=.464758<u1 so W_r is positive definite and W_r^{tensor n} PSD. It does not prove RENYI(3/2): RENYI is an upper bound f(r)=m E_q[s^{a/2}]/m^{3/2} <=...; PSD gives only lower bounds, spectral norm gives garbage upper, log-convexity gives only D_{3/2}<=D_2 which fails at S62. No all-n proof obtained.",
+    "SHARP LOCAL BOUNDARIES (numeric; n=2 KKT exact rational at rational endpoints with 70-digit Decimal): n=2 S16 branch TRMI root 0.659498565797 bracket [2060933/3125000,65949857/10^8]; RENYI(3/2) root 0.658651284049 bracket [8233141/12500000,65865129/10^8]. n=3 continuation from p* (support87 on [.60,.618], jump to57 between .618/.619): TRMI root 0.6154724588 bracket [12309449/20000000,30773623/50000000]; RENYI(3/2) root 0.6150034982 bracket [61500349/10^8,1230007/2000000]. All are local-branch roots, not global certificates.",
+    "RENYI(3/2) calibration: passes all tested window points incl new n=3 refined s=.56,.57,.58,.59 ratios 1.849799,1.517992,1.299531,1.228310; p* 1.153203; S62 1.004390 (closest to 1); S65 1.081989; n=2 s=.60 1.297702; n=4 p2 tensor p2 1.297702. Fails n=2 strict-local branch at s=.66 (0.993267), .67 (.752484), certified-global n=2 crystals s=.70-.95 (.490878.. .485627), and s=1 crystals.",
+    "CORRECTION of phase-2 over-restricted case A: true Stage-30 case A (max vertex isolated, other mass on H40=C7^2\\N[(0,0)]) reduces to 1/m2=1+1/m_H40. DNN SDP gives m_H>=0.101101859; FISTA (20 starts) gives numeric m_H~0.103866731 (support18), implied m2~0.094093542 > S20 candidate 0.093257070168. To rule out case A beating S20 requires m_H>0.102848412; DNN is below, so case A is NOT ruled out rigorously (gap ~.00175) though numerically non-competitive.",
+    "GLOBAL CERTIFICATION: n=2 K1 lower bound m>=0.092765173 (reproduced; exact rational cert in w2) leaves gap .000491897 (0.527%) to candidate 143104/1534511; not global. Tightened KKT-MILP (K1 LB m>=.09276517, incumbent UB m<=.09325708, Stage-30 cuts, warm start B1a, highspy threads=4) runs for B1a/B2/B1b were incomplete at write time (logs only WARM CHECK); corrected case A formulation included but untested. n=3 p* global open; n=4 no global cert. No certified-global TRMI counterexample inside [u1,3/5]."
+  ],
+  "calibration": [
+    {"test": "RENYI(3/2) ratio 8nDelta/D_{3/2} on all exact/lab points (40 rows)", "result": "all window points pass; min window ratio 1.004390 at S62; global-candidate min 1.153203 at p*; new n=3 s=.56-.59 1.849799,1.517992,1.299531,1.228310; fails n=2 .66+, crystals .49, s=1", "artifact": "outputs/renyi32_calibration.json"},
+    {"test": "D_conv convexity upper bound on D_{3/2} and sufficient ratio 8nDelta/D_conv", "result": "p* 1.152120; n=2 s=.60 1.297702; S62 1.003522; S65 1.081158; crystals .4856-.4925 fail; D_conv within ~0.1% of actual D", "artifact": "outputs/renyi_convexity_bound.json"},
+    {"test": "Sharp local TRMI/RENYI(3/2) boundary roots with rational brackets", "result": "n=2 S16 TRMI 0.659498565797, RENYI 0.658651284049 (70-digit Decimal, exact rational KKT); n=3 supp87 TRMI 0.6154724588, RENYI 0.6150034982 (float KKT at rational endpoints); support jump 87->57 between .618 and .619", "artifact": "outputs/exact_brackets.json; outputs/roots_sharpened.json; outputs/n3_trmi_boundary.json"},
+    {"test": "Case A H40 probe: DNN SDP lower bound and FISTA numeric upper", "result": "DNN m_H>=0.101101859; FISTA m_H~0.103866731 support18; threshold .102848412; implied m2 .094093542 > .093257070; not ruled out by DNN", "artifact": "outputs/caseA_H40_probe.json"},
+    {"test": "Tightened KKT-MILP n=2 s=3/5 B1a/B2/B1b", "result": "incomplete at write time (logs only WARM CHECK; no result); no global certification", "artifact": "outputs/milp_tight_0.6_B1a.log; outputs/milp_tight_0.6_B2.log; outputs/milp_tight_0.6_B1b.log"}
+  ],
+  "blocker": "No all-n proof of TRMI(1/8) or RENYI(3/2); RENYI(3/2) is unproved and the best surviving sublemma tested. PSD W_{s^{3/2}} is true on window but insufficient as it yields lower bounds / weak spectral upper; the proved convexity upper bound D_conv<=8nDelta is an explicit sufficient sublemma that holds at all window points (min ratio 1.003522 at S62) yet requires a new lower bound on H+ln m. Sharp local roots: n=2 S16 TRMI s=0.659498565797 (bracket [2060933/3125000,65949857/10^8]), RENYI(3/2) s=0.658651284049; n=3 supp87 TRMI s=0.6154724588 (bracket [12309449/20000000,30773623/50000000]), RENYI(3/2) s=0.6150034982. Certified-global n=2 crystals s=.70-.95 fail TRMI/RENYI. No certified-global TRMI counterexample inside window at n=3/n=4. No n=2 s=3/5 global certificate: K1 gap .000491897; tightened KKT-MILP incomplete. Case A corrected: H40 DNN LB .101101859, FISTA .103866731, threshold .102848412, numeric caseA m2 .09409354 > candidate, not rigorously ruled out.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_n3_trmi_boundary.py",
+    "scripts/02_renyi32_calibration.py",
+    "scripts/03_sharpen_roots.py",
+    "scripts/04_exact_brackets.py",
+    "scripts/05_milp_tight_n2.py",
+    "scripts/06_caseA_H40_probe.py",
+    "scripts/07_renyi_bound.py",
+    "outputs/n3_trmi_boundary.json",
+    "outputs/n3_trmi_boundary.log",
+    "outputs/renyi32_calibration.json",
+    "outputs/roots_sharpened.json",
+    "outputs/exact_brackets.json",
+    "outputs/renyi_convexity_bound.json",
+    "outputs/caseA_H40_probe.json",
+    "outputs/milp_tight_0.6_B1a.log",
+    "outputs/milp_tight_0.6_B2.log",
+    "outputs/milp_tight_0.6_B1b.log"
+  ],
+  "claims": [
+    {"text": "RENYI(3/2) holds at all tested window points incl new n=3 refined s=.56-.59 (ratios 1.85,1.52,1.30,1.23); p* 1.153203; S62 1.004390; S65 1.081989; n=4 p2xp2 1.297702; fails n=2 .66+ and crystals", "status": "numeric", "evidence": "outputs/renyi32_calibration.json (exact weights for n=1/n=2/p*/S62/S65; float KKT for refined n=3)"},
+    {"text": "D_conv:=2ln(U/sqrt(m)) is a proved upper bound on D_{3/2}; the sufficient sublemma 8nDelta>=D_conv holds at p*, n=2 s=.6, S62, S65 and fails crystals", "status": "proof-sketch", "evidence": "outputs/renyi_convexity_bound.json, README §0.4/§3"},
+    {"text": "Sharp local boundary roots: n=2 S16 TRMI 0.659498565797 / RENYI(3/2) 0.658651284049; n=3 supp87 TRMI 0.6154724588 / RENYI(3/2) 0.6150034982; rational brackets in exact_brackets.json", "status": "exact", "evidence": "outputs/exact_brackets.json (n=2 exact rational KKT + 70-digit Decimal; n=3 float KKT at rational endpoints), outputs/roots_sharpened.json"},
+    {"text": "PSD W_{s^{3/2}} on window does not yield an all-n proof; log-convexity only gives D_{3/2}<=D_2 which fails at S62", "status": "refuted", "evidence": "README §3, phase-2 RENYI(2) ratio .993988 at S62"},
+    {"text": "Case A correction: true case A reduces to H40; DNN LB .101101859 < threshold .102848412 < FISTA UB .103866731; numeric implied m2 .094093542 > S20 .093257070; not ruled out rigorously", "status": "numeric", "evidence": "outputs/caseA_H40_probe.json"},
+    {"text": "Phase-2 claim 'case A infeasible' is withdrawn (that run forced support singleton, not the true 40-vertex H40 case A)", "status": "refuted", "evidence": "README header correction, scripts/05_milp_tight_n2.py corrected build"},
+    {"text": "Tightened KKT-MILP B1a/B2/B1b incomplete at write time; no n=2 s=3/5 global certificate", "status": "numeric", "evidence": "outputs/milp_tight_0.6_*.log (only WARM CHECK)"},
+    {"text": "No all-n proof of TRMI(1/8) or RENYI(3/2); no certified-global counterexample inside [u1,3/5] at n=3/n=4; p* and n=4 global open", "status": "proof-sketch", "evidence": "README §4/§5"},
+    {"text": "Corridor unchanged; no finite-only Theta claim; EOH out of scope", "status": "exact", "evidence": "README header/status"}
+  ]
+}

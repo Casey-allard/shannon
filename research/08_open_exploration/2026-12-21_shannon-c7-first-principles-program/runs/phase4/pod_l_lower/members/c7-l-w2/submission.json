@@ -1,0 +1,43 @@
+{
+  "name": "c7-l-w2",
+  "role": "direct worker, Pod L, Phase 4",
+  "direction": "Finish adapted isotypic bases and solve the symmetry-reduced theta(G') SDP for G'=Q^2[Nbar(0)] (1672 vertices); fractional Haemers/multiplicative bounds for Q.",
+  "status": "Phase 4 converged; adapted bases completed; theta(G') SDP NOT solved (barrier stalled at weak feasible y~1915); no strict multiplicative bound below theta(Q).",
+  "claims": [
+    {
+      "id": "P4-adapted-bases",
+      "statement": "Constructed the full adapted orthonormal isotypic basis of G' under G0=(C6xC6) semidirect S2: 1672 columns in C^1672, 12 one-dimensional and 15 two-dimensional irreps, sum d*m=1672, sum m^2=42816, max|B^H B-I|=6.36e-14. Basis construction uses Fourier projectors over N=C6xC6 and the swap involution. Saved with edge-orbit cache (444588 edges, 6759 edge orbits).",
+      "status": "completed exact numerical linear algebra (orthonormality verified to 6e-14)",
+      "evidence": "README.md section 1; outputs/gprime_adapted_bases.npz, gprime_adapted_bases_meta.json, gprime_edge_orbits.npz, gprime_bases_fast_stdout.txt; scripts/gprime_bases_fast.py"
+    },
+    {
+      "id": "P4-theta-Gprime",
+      "statement": "theta(G') was not solved. Rigorous bounds remain 20 <= alpha(G') <= theta(G') <= theta(Q^2)=27.214530150240957. alpha(G') in [20,22] and alpha(Q^2) in [21,23] come from Phase-3 verified 21-set and row-fibre upper bound. The matrix-free dual barrier attempt (blocks S_rho=yI-a a^H+V0^H E V0) only produced a strict feasible interior point y~1915 (block min eig ~244), no useful bound; stalled and stopped. theta(G')<26 would only give alpha(Q^2)<=25 (weaker than known <=23); theta(G')<=21 for alpha<=22 was not approached.",
+      "status": "SDP open; only bounds above; weak numerical dual point (not useful)",
+      "evidence": "README.md section 2; outputs/gprime_theta_barrier2_stdout.txt; scripts/gprime_theta_barrier2.py"
+    },
+    {
+      "id": "P4-fractional-Haemers",
+      "statement": "Using Bukh-Cox (n,d)-representations: Theta(Q)<=H_f(Q;F)<=H(Q;F) and H_f(Q)<=chi_f(complement Q)=49/omega(Q)=49/8=6.125. With alpha(Q^2)>=21 (w1 verified), Theta(Q)>=sqrt(21)=4.58257569495584. Thus 4.582575695 <= Theta(Q) <= H_f(Q;F) <= 6.125. A theta-tightness refutation needs n/d<5.21675475274; none found (d=1 rank<=5 absent in probes; only symmetric F2 M=BB^T rank<=5 excluded previously). General fractional Haemers remains open.",
+      "status": "inequalities proved/recalled; no strict presentation found; open",
+      "evidence": "README.md section 3; Phase-2/3 outputs haemers_probe.json, haemers_f2_r5_csp.json"
+    }
+  ],
+  "evidence": {
+    "report": "README.md",
+    "summary": "outputs/phase4_summary.json",
+    "scripts": ["scripts/gprime_bases_fast.py", "scripts/gprime_theta_barrier2.py"],
+    "key_outputs": ["outputs/gprime_adapted_bases.npz", "outputs/gprime_adapted_bases_meta.json", "outputs/gprime_edge_orbits.npz", "outputs/gprime_theta_barrier2_stdout.txt"]
+  },
+  "blockers": [
+    "theta(G') SDP (27 PSD blocks, 42816 real variables, 6759 edge-orbit constraints, total PSD side 1672) remains unsolved.",
+    "The log-det dual barrier is too slow/poorly conditioned: first outer L-BFGS stage took ~127s and reached only y~1915; needs Newton/warm-start/alternative SDP solver.",
+    "alpha(Q^2) already in [21,23] from Phase 3, so theta(G')<26 (giving <=25) would not improve the finite alpha bound; theta(G')<=21 is needed for <=22.",
+    "No fractional Haemers (n,d)-presentation with n/d<5.21675475274 was found; general d>=2/non-symmetric minrank open."
+  ],
+  "next_steps": [
+    "Solve the reduced theta(G') SDP with a better-conditioned interior-point/Newton method or CVXPY/CLARABEL on the block variables; warm-start near the theta(Q^2) dual restricted to G'.",
+    "If a dual feasible y<26 is found, certify block eigenvalues and report theta(G')<26; look for y<=21 to get alpha(Q^2)<=22.",
+    "Coordinate with Pod A on fractional Haemers; try equivariant/Cayley (n,d)-representations d=2..5 over F2,F3,F5,F7."
+  ]
+}

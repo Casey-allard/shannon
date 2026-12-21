@@ -1,0 +1,131 @@
+{
+  "agent": "c7-a-w5",
+  "role": "Phase-4 Pod A direct worker: independent verification of Q_H, G_p upper-bound search on Q_H, candidate rechecks, rank-7 G_p classification verification.",
+  "phase": 4,
+  "task": "task-67",
+  "tree": "tree-6be26c8968d658d3",
+  "objects": [
+    {
+      "name": "Q_H(1,2,3) reconstruction and invariants",
+      "definition": "Z7^2 Cayley graph with S0=pi_B(D3) union {0}, B=(1,2,3), D3={0,1,6}^3\\{0}, pi_B(x1,x2,x3)=(x2-2x1,x3-3x1) mod7.",
+      "laws": {
+        "regular": "n=49, 26-regular, 637 undirected edges, symmetric, no loops, connected, |S0|=27",
+        "alpha": "alpha=4: MILP witness [7,9,22,36]; brute force 735 independent 4-sets and 0 extendable to size5 -> alpha<=4",
+        "omega": "omega=8 witness [4,5,7,8,14,15,46,47]",
+        "theta": "theta(Q_H)=5.216754752740535 by CLARABEL 5.2167547527836655 (diff 4.31e-11) and exact formula -35+98y-42y^2, y=2cos(pi/7), interval width 7.34e-60; polynomial identity theta(C7)^3/7 = -35+98y-42y^2 mod (y^3-y^2-2y+1) verified"
+      },
+      "calibration": {
+        "source": "outputs/verify_qh.json; scripts/qh_core.py, verify_qh.py"
+      }
+    },
+    {
+      "name": "Q_H G_p upper-bound search and exact certificates",
+      "definition": "d-representations M of Q_H: M_vv=I_d, nonedge blocks 0; G_p=inf sum sigma_i^p/d. Integer clique-partition constructions M=sum v_j v_j^T with disjoint lifted cliques.",
+      "laws": {
+        "cliques": "1379 maximal cliques =49 size8 +1330 size7; fractional clique cover 49/8=6.125; integer cover 7",
+        "exact_certs": "d=1 cover7 minG_p 7.068439; d=2 cover13 minG_p 6.565911; d=3 cover19 minG_p 6.398402; exact Fraction/Sturm intervals at p=1/200,1/20 all above theta_Q",
+        "search_neg": "translation-averaged d2 cover 43.872; fractional cover mixtures d1 28.883; alternating projections ranks13..24 residuals 0.28-2.66 no feasible low-rank",
+        "best_upper": "G_p(Q_H)<=6.398402 > theta_Q=5.21675475; no certified bound below theta_Q"
+      },
+      "calibration": {
+        "theta_Q": 5.216754752740535,
+        "best_upper": 6.39840181144634,
+        "any_below_theta_Q": false,
+        "source": "outputs/qh_gp_search.json"
+      }
+    },
+    {
+      "name": "rank7_d2_G_p_classification_verification",
+      "definition": "Phase-2 w1 theorem: every rank7 d=2 representation M of C7 is D N7 D^{-1} block-diagonal similar, M^2=2M, product nonzero singular values >=2^7, G_p>= (7/2)2^p >theta(C7).",
+      "laws": {
+        "exact_examples": "3 random unimodular rational D: structure valid, rank7 exact, M^2=2M exact, det(K)>=16384 (2.78e7..3.49e7), G_1/200 ~3.5215>theta",
+        "numerical_receipts": "w1 10 samples max M2-2M residual 1.32e-8 min product 136.65; corrected lead 58 solutions min P151.318 max residual 3e-11",
+        "invalid_precorrection": "lead rank7_lowP_trial{4,11,26} violate 5 nonedge pairs (0,4),(0,5),(1,5),(1,6),(2,6) with error1.26-1.66 and M2-2M 2.09-3.06; not C7 reps"
+      },
+      "calibration": {
+        "source": "outputs/verify_rank7_classification.json"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim": "Q_H rebuilt independently: 49 vertices, 26-regular, 637 edges, connected, S0 identical to Phase-2 helper; alpha=4 (MILP + brute 735 independent 4-sets none extensible), omega=8.",
+      "status": "computer-assisted exact",
+      "evidence": "scripts/qh_core.py, verify_qh.py; outputs/verify_qh.json"
+    },
+    {
+      "claim": "theta(Q_H)=5.216754752740535 independently: CLARABEL SDP 5.2167547527836655 (diff4.31e-11) and exact formula -35+98y-42y^2 with rational interval width7.34e-60; exact polynomial identity theta(C7)^3/7.",
+      "status": "computer-assisted exact/numeric",
+      "evidence": "outputs/verify_qh.json"
+    },
+    {
+      "claim": "Independent G_p(Q_H) search: exact d=1/2/3 integer clique-cover representations values 7.068439/6.565911/6.398402 (exact Fraction/Sturm certificates above theta_Q); translation avg43.872, fractional mixtures28.883; alternating projections no feasible low-rank; no bound below theta_Q.",
+      "status": "computer-assisted exact + negative numerical",
+      "evidence": "scripts/qh_gp_search.py; outputs/qh_gp_search.json"
+    },
+    {
+      "claim": "Read-only Phase4 sibling rechecks all PASS: w1 basic/clique cover identical and M valid d=1 rep; w2 block-circulant best 37.67..46.79 >theta_Q; w3 box witness rank5 strict Phi_box<=6>theta_Q, rank4 hunt not strict; w4 Phase4 bounds are C7 objects; lead d1 Fourier best 36.09>theta_Q.",
+      "status": "read-only recheck",
+      "evidence": "scripts/recheck_phase4_peers.py; outputs/recheck_phase4_peers.json"
+    },
+    {
+      "claim": "Rank-7 d=2 G_p classification consequences verified: exact rational similarity examples rank7/M2=2M/detK>=128^2/Gp~3.5215>theta; w1/corrected lead receipts consistent; pre-correction lead lowP matrices invalid on five missing nonedge pairs.",
+      "status": "numeric/exact verification",
+      "evidence": "scripts/verify_rank7_classification.py; outputs/verify_rank7_classification.json"
+    },
+    {
+      "claim": "No G_p(Q_H)<theta(Q_H) candidate and no C7 Theta bound claimed; missing lemmas remain explicit rational sub-theta d-representation or lower proof G_p(Q_H)>=theta(Q_H), plus rank>=8/d>=3 G_p(C7) structure.",
+      "status": "open/blocked",
+      "evidence": "README \u00a76"
+    }
+  ],
+  "verification": {
+    "status": "PASS",
+    "receipts": [
+      "outputs/verify_qh.json",
+      "outputs/qh_gp_search.json",
+      "outputs/verify_rank7_classification.json",
+      "outputs/recheck_phase4_peers.json"
+    ],
+    "Q_H": {
+      "n": 49,
+      "degree": 26,
+      "edges": 637,
+      "alpha": 4,
+      "omega": 8,
+      "theta": 5.216754752740535
+    },
+    "Gp_QH_best_found_upper": 6.39840181144634,
+    "Gp_QH_below_theta_found": false,
+    "rank7_classification": "verified on exact rational examples and receipts; precorrection lowP matrices rejected",
+    "peer_rechecks": {
+      "c7-a-w1": "PASS",
+      "c7-a-w2": "PASS",
+      "c7-a-w3": "PASS",
+      "c7-a-w4": "PASS",
+      "lead": "PASS"
+    }
+  },
+  "blockers": [
+    "No certified G_p(Q_H)<theta(Q_H) candidate; need explicit rational d-representation with sharp certifier interval below 5.21675475, or proof G_p(Q_H)>=theta(Q_H) (e.g. G_p>=H_f; H_f(Q_H) unknown, fractional clique cover 6.125).",
+    "Low-rank d=2 search requires real feasibility method (alternating projections residual 0.28-2.66); box-secant rank4 strict Gram not found (hunt max nonedge dot +0.00225).",
+    "Rank-7 classification formal proof not independently re-derived from Bukh-Cox; consequences verified exactly/numerically. Sub-theta G_p(C7) requires rank>=8 d=2 or d>=3 (open)."
+  ],
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/qh_core.py",
+    "scripts/verify_qh.py",
+    "scripts/sharp_certifier.py",
+    "scripts/qh_gp_search.py",
+    "scripts/verify_rank7_classification.py",
+    "scripts/recheck_phase4_peers.py",
+    "outputs/verify_qh.json",
+    "outputs/qh_gp_search.json",
+    "outputs/qh_cover_d1_M.json",
+    "outputs/qh_cover_d2_M.json",
+    "outputs/verify_rank7_classification.json",
+    "outputs/recheck_phase4_peers.json"
+  ],
+  "verdict": "Phase-4 complete: Q_H rebuilt/verified (49v,26-regular,637 edges,alpha4,omega8,theta=5.216754752740535 SDP+exact formula). Independent G_p(Q_H) search found best explicit exact upper bound 6.398402 (d=3 clique cover), all exact certificates and search families above theta_Q; no certified bound below theta_Q. Read-only sibling rechecks all PASS (w1,w2,w3,w4,lead); w3 box rank5 gives Phi_box<=6>theta_Q, rank4 not strict. Rank-7 G_p(C7) classification verified on exact rational similarity examples and receipts; pre-correction lead lowP matrices identified invalid on five missing nonedge pairs. No Theta bound claimed."
+}

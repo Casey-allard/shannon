@@ -1,0 +1,348 @@
+{
+  "auditor": "c7-pod-v/c7-v-w4",
+  "phase": 4,
+  "role": "independent adversarial audit of Pod E (TRMI/RENYI/K1) and phase4 spectral-point/upper-bound claims (Pod S absent; Pod T/A audited for laws/calibration)",
+  "tree": "tree-6be26c8968d658d3",
+  "shared_task": "task-71",
+  "audit_window_EST": "2026-12-21 14:31-14:49",
+  "write_scope": "runs/phase4/pod_v_verify/c7-v-w4/",
+  "ground_truth": {
+    "theta_C7": "3.3176672073940954",
+    "certified_lower": "3.2588407547461085",
+    "corridor_unchanged": true,
+    "theta_Q": "5.216754752740535"
+  },
+  "independent_receipts": [
+    {
+      "check": "exact TRMI/EOH ratios at phase0 exact points",
+      "result": "PASS: n1 .310747/.689267; n2 .1636008/.468871; p* .1452883/.452159; crystals fail both",
+      "artifact": "outputs/verify_entropy_points.out; outputs/verify_crystal_s13.out"
+    },
+    {
+      "check": "conditional bounds",
+      "result": "PASS (conditional only): TRMI1/8 3.3093664483; TRMI1/7 3.3078383416; EOH 3.3165633946",
+      "artifact": "outputs/verify_conditional_improved.out"
+    },
+    {
+      "check": "RENYI(3/2) ratios 8nDelta/D32 at exact points/crystals",
+      "result": "PASS: n1 2.460489247795; n2 .6 1.297701934782; n3 p* 1.153202855765; S13 s=.7/.75/.8 fail .4908780269/.4924544505/.4924811252; matches Pod E w4",
+      "artifact": "outputs/audit_renyi32.out"
+    },
+    {
+      "check": "endpoint-MGF sufficient reduction U=q0+A s^.5+B s^(n/2), Dconv=2lnU-lnm <=8nDelta",
+      "result": "PASS arithmetic: n1 U=.948166592735 ratio2.4604892478; n2 U=.935120545726 ratio1.2977019348; p* U=.919007867403 Dconv3.3911081358 ratio1.1521204023; crystals fail .490878/.492454/.492481; Dconv<=8nDelta true window, false crystals; matches w4",
+      "artifact": "outputs/audit_endpoint_mgf.out"
+    }
+  ],
+  "bottom_line": "PHASE 4: NO complete proof in audited Pod E/phase4 material. TRMI(1/8)/RENYI(3/2) remain unproved all-n; no certified-global counterexample inside [u1,3/5]; no new global cert (K1 n=2 exact lower bound .092765173 gap .527%; K1 n=3/KKT-MILP/H40 incomplete). New proved all-n endpoint-MGF reduction (conditional; remaining entropy bound unproved). RENYI(3/2) survives stated window (min 1.153203 at p*; S62 1.004390, S65 1.081989) but fails slightly before TRMI outside window (n2 roots .658651 vs .659499; n3 ~.6151 vs .615472). Pod S phase4 absent; Pod T reports no new admissible H<theta (R\u00e9nyi flattening fails M1, F2 analytic rank fails M3, Koszul-ratio fails M2) and no Q(T)=3/Q~<theta; Pod A no upper <theta (box secant rank5 Phi=6>theta and non-submultiplicative; G_p best6.398>theta; no Haemers rank<=5). Compliance: EOH not revived; weighted-C5 NOT A PROOF ROUTE not revived; no finite-only Theta overclaim; corridor unchanged. Pod E root PHASE4_RESULTS/BLOCKER absent at audit cutoff (only brief+worker docs).",
+  "candidates": [
+    {
+      "id": "E4-01",
+      "pod": "E",
+      "files": [
+        "runs/phase4/pod_e_entropy/members/c7-e-w1/README.md",
+        "runs/phase4/pod_e_entropy/members/c7-e-w4/outputs/renyi32_calibration.json",
+        "runs/phase4/pod_e_entropy/members/c7-e-w4/outputs/roots_sharpened.json",
+        "runs/phase4/pod_e_entropy/members/c7-e-w3/outputs/02_renyi_lp_bound.json"
+      ],
+      "claim": "RENYI(3/2) (8 n Delta >= D_{3/2}=2 ln(p^T W_{s^{3/2}}^{tensor n}p/m^{3/2})) remains an UNPROVED sufficient condition: no all-n proof and no counterexample inside the stated window [u1,3/5] found. Exact/independently reproduced ratios: n=1 s=.6 2.4604892478; n=2 s=.6 1.2977019348; n=3 p* s=.6 1.1532028558 (window min); exact local KKT S62 1.0043896190, S65 1.0819886889 (both >1); n=2 crystals s=.70/.75/.80 fail .4908780/.4924545/.4924811 (certified global, outside window). Phase4 boundary: n=2 RENYI32 root 0.658651284049103 (bracket [8233141/12500000,65865129/100000000]) is slightly BELOW n=2 TRMI(1/8) root 0.6594985657972381; n=3 p*-branch RENYI32 crosses near s~.6151, slightly below TRMI root ~.61547246. Thus RENYI(3/2) is strictly stronger than TRMI and fails on narrow outside-window intervals where TRMI holds, but holds on the full stated window; this neither proves nor refutes it inside the window.",
+      "laws_checked": [
+        "D_alpha(q||p\u2297p)=1/(alpha-1) ln(p^T W_{s^alpha}^{\u2297n}p/m^alpha), alpha=3/2",
+        "D_1=I_q<=D_{3/2} (R\u00e9nyi monotonicity) => RENYI(3/2) implies TRMI(1/8)",
+        "W_{s^alpha} entrywise <=W_s for s<1 => D_alpha<=-ln m"
+      ],
+      "exact_checks": "I independently recomputed D_{3/2}=2 ln(E_t/m^1.5) and ratios at n=1 s=.6 (2.460489247795), n=2 s=.56/.57/.575/.58/.6, n=3 p* (1.153202855765), and S13 crystals .7/.75/.8 (.4908780269/.4924544505/.4924811252) from exact phase0 supports/weights; all match Pod E w4 to ~1e-12 (outputs/audit_renyi32.out). S62/S65 exact ratios and phase4 crossing roots read from w4 calibration/roots outputs (not independently recomputed by me). RENYI32 window pass valid; finite only.",
+      "verdict": "CONDITIONAL / UNPROVED sufficient candidate; survives stated window, fails outside-window TRMI-valid branch near n2 .65865-.65950 and n3 ~.6151-.61547",
+      "proof_gaps": "No all-n proof at global minimizers; RENYI(3/2) stronger than TRMI and its validity domain is smaller outside window; S62 margin only .00439.",
+      "prior_art": "New phase2 candidate; phase4 calibrated boundary."
+    },
+    {
+      "id": "E4-02",
+      "pod": "E",
+      "files": [
+        "runs/phase4/pod_e_entropy/members/c7-e-w1/README.md \u00a70(3)",
+        "runs/phase4/pod_e_entropy/members/c7-e-w4/outputs/renyi_convexity_bound.json",
+        "runs/phase4/pod_e_entropy/members/c7-e-w1/outputs/mgf_moment_bound.json"
+      ],
+      "claim": "New proved all-n endpoint-MGF reduction (w1/w4): for a in {1..n}, convexity of a->s^{a/2} gives M=E_q[s^{a/2}] <= U=q0+A s^{1/2}+B s^{n/2} (n>=2), A=[n(1-q0)-mu]/(n-1), B=[mu-(1-q0)]/(n-1), q0=Pr_q[a=0]=q_x, mu=n Lambda, A,B>=0; n=1 U=q0+(1-q0)s^{1/2}. Since E_t=m M and D_{3/2}=2 ln(mM)-1.5 ln m, RENYI(3/2) follows if D_conv:=2 ln U - ln m <= 8 n Delta (and 8nDelta>=D_conv implies TRMI via D_conv<=D_{3/2}<=D_2). Equivalent sufficient entropy lower bound H(p)>=(1/4)ln U-(9/8)ln m. Unproved all-n; tests: n1 .948167<=2.078313; n2 .935121<=1.304844; p* U=.919008 ratio1.152120401; S62 ratio1.0035219676; S65 ratio1.081157795; fails outside-window n2 crystals (.490878/.492454/.492481) and n3 s>=.62.",
+      "laws_checked": [
+        "convex f(a)=s^{a/2} on [1,n] lies below endpoint chord for s<1; a in {0} union {1..n}",
+        "E_q[1_{a>=1}]=1-q0; E_q[a]=mu; A=E_q[(n-a)1_{a>=1}]/(n-1)>=0, B=E_q[(a-1)1_{a>=1}]/(n-1)>=0",
+        "D_conv<=D_{3/2} because U bounds M; RENYI32=>TRMI"
+      ],
+      "exact_checks": "I independently derived the chord bound and recomputed U,D_conv,ratio from exact supports: n1 U=.948166592735 Dconv=1.07468318949; n2 s=.6 U=.935120545726 Dconv=2.23823573965 ratio1.297701934782; n3 p* U=.919007867403 Dconv=3.391108135775 ratio1.152120402279; S13 s=.7/.75/.8 ratios .4908780269/.4924544505/.4924811252; Dconv<=8nDelta true at all window points, false at crystals; exact match to w4 outputs/renyi_convexity_bound.json (outputs/audit_endpoint_mgf.out). S62/S65 ratios reported by w4 only.",
+      "verdict": "VALID PROVED ALL-N SUFFICIENT REDUCTION (RENYI32 <= endpoint entropy inequality); remaining entropy lower bound UNPROVED, no counterexample in window",
+      "proof_gaps": "The sufficient entropy bound U/T<=1 remains unproved all-n; at S62 margin only .005315/ratio .99413 in M<=T form; existing H>=-lnm/cap+collision/waterfill bounds too weak; not a TRMI proof.",
+      "prior_art": "New phase4 all-n reduction; generalizes R\u00e9nyi(3/2) analysis."
+    },
+    {
+      "id": "E4-03",
+      "pod": "E",
+      "files": [
+        "runs/phase4/pod_e_entropy/members/c7-e-w1/README.md \u00a70(2)",
+        "runs/phase4/pod_e_entropy/members/c7-e-w1/outputs/psd_bound_tests.json"
+      ],
+      "claim": "PSD check: for s in [u1,3/5], t=s^{3/2} in [.4134,.4648] < u1=.554958, so W_t=I+tA(C7) and W_t^{tensor n} are PSD (eigenvalues 1+2t cos(2\u03c0k/7)>0). At s=.6 t=.464758001545, min eigenvalue W_t: .162535 (n=1), .026418 (n=2), .004294 (n=3). However support-restricted operator-norm bound E_t<=lambda_max(W_t^{tensor n}|_supp)||p||_2^2 is too weak: p* bound .071351 vs E_t=.026093 (factor 2.73); S62 .04221 vs .025846 (factor1.63). PSD+norm alone does not close RENYI(3/2).",
+      "laws_checked": [
+        "W_t PSD iff 1+t lambda_min(A(C7))>=0; lambda_min=-2cos(pi/7)=-1.8019377; threshold u1=.554958",
+        "eigenvalues of W_t^{tensor n} products of 1+t*lambda_j",
+        "operator norm bound E_t=p^T W_t^{tensor n}p <= lambda_max ||p||_2^2"
+      ],
+      "exact_checks": "Independently checked t=s^1.5=.464758001545<u1 and W_t PSD threshold; truncated/numeric min eigen values read from w1 psd_bound_tests.json; bound-vs-actual factors consistent with w1 README. This is a valid negative diagnostic (PSD fact true, bound insufficient), not a new proof.",
+      "verdict": "VALID PROVED DIAGNOSTIC / INSUFFICIENT ROUTE (PSD holds; norm bound too weak)",
+      "proof_gaps": "No improved operator/eigenvalue lower bound giving RENYI(3/2); PSD alone not enough.",
+      "prior_art": "Suggested phase4 idea; quantitatively rejected by w1."
+    },
+    {
+      "id": "E4-04",
+      "pod": "E",
+      "files": [
+        "runs/phase4/pod_e_entropy/members/c7-e-w1/README.md \u00a70(4)",
+        "runs/phase4/pod_e_entropy/members/c7-e-w1/outputs/mgf_variance_threshold.json"
+      ],
+      "claim": "Variance/LP refinement of endpoint bound: at n=3, a in {0,1,2,3}; LP maximizing M=E_q[s^{a/2}] with fixed mean mu and variance V gives at S62 actual V=.801378: LP max .900066 <= T=e^{4H}m^{9/2}=.906057 (passes, margin .005991); with universal mean-only Vmax=n^2 Lambda(1-Lambda)=1.259397: LP max .909953 > T (fails). Sufficient variance upper bound at S62 is V*=1.078909685 (> actual .801378); unproved.",
+      "laws_checked": [
+        "a discrete {0,1,2,3}, moment constraints sum q=1, E[a]=mu, Var[a]=V",
+        "linear program for max E[e^{-ca}], c=(1/2)ln(1/s), over three moment constraints"
+      ],
+      "exact_checks": "Threshold arithmetic verified from w1 json: S62 mu=.5047094268, target .9060567803, V*1.078909685, actual V .801378198, Vmax 1.259396675; LP numbers reported by w1/w4 not independently recomputed. Valid conditional diagnostic only; universal Vmax too large, so no proof.",
+      "verdict": "CONDITIONAL / NUMERIC SUBLEMMA (variance-upper-bound route; unproved)",
+      "proof_gaps": "No universal Var_q(a)<=V* proof; actual S62 V passes but V* depends on point; mean-only bound fails.",
+      "prior_art": "Refinement of endpoint-MGF reduction phase4."
+    },
+    {
+      "id": "E4-05",
+      "pod": "E",
+      "files": [
+        "runs/phase4/pod_e_entropy/members/c7-e-w1/outputs/local_kkt_renyi_scan.json",
+        "runs/phase4/pod_e_entropy/members/c7-e-w3/outputs/03_local_kkt_renyi_scan.json",
+        "runs/phase4/pod_e_entropy/members/c7-e-w1/README.md \u00a70(5)"
+      ],
+      "claim": "Local KKT/SOSC evidence for RENYI(3/2) and TRMI(1/8): no local violation inside window. n=1 all 15 KKT at s=.56/.58/.60 pass (min RENYI ratios 2.445005/2.456110/2.310645); n=2 random local KKT (100/97/99 pts) min RENYI ratios 1.560264/1.417803/1.297702; n=3 (50/50/50 pts) min 1.758128/1.379788/1.193128; exact S62 1.004390, S65 1.081989 are closest; TRMI min ratios same pattern (S62 .127298). No local counterexample; local KKT not global.",
+      "laws_checked": [
+        "local KKT/SOSC points located by active-set/FISTA; ratios 8nDelta/D32 and TRMI evaluated"
+      ],
+      "exact_checks": "Exact S62/S65 and n1/n2/n3 p* RENYI ratios independently recomputed at key exact points (audit_renyi32.out); random-scan/min values read from Pod E outputs (not all re-run). No violation found; no proof.",
+      "verdict": "VALID FINITE LAB / HONEST NEGATIVE SEARCH (no local counterexample; global open)",
+      "proof_gaps": "Local KKT points not global; S62 margin tiny; no all-n theorem.",
+      "prior_art": "Extends phase2/3 local scans and boundary."
+    },
+    {
+      "id": "E4-06",
+      "pod": "E",
+      "files": [
+        "runs/phase4/pod_e_entropy/members/c7-e-w2/README.md",
+        "runs/phase4/pod_e_entropy/members/c7-e-w2/outputs/02_k1_n2_dedup_clarabel.json",
+        "runs/phase4/pod_e_entropy/members/c7-e-w2/outputs/04b_kkt_milp_n2_lb.json",
+        "runs/phase4/pod_e_entropy/members/c7-e-w4/outputs/k1_H40.log"
+      ],
+      "claim": "Global certification phase4: no new completed global certificate and no certified-global counterexample inside window. K1 n=2 rational lower bound m_K1>=92765173/1e9=.092765173 (gap .000491897, 0.527% to candidate 143104/1534511) unchanged; deduplicated CLARABEL K1 n=2 gives .09108036/.09195462/.09276516 at s=.56/.58/.60 (status optimal_inaccurate, 73 unique constraints), agreeing with rational cert. K1 n=3 SDP incomplete. KKT-MILP n=2,s=.6 all cases A,B2,B1a,B1b time out 30s with no dual bound. K1 H40 attempt crashed KeyError (0,0), no result. H40 case-A DNN .10110185 vs m_H needed .10284841 for case A to beat candidate; case A not ruled out below candidate. No global cert p*, n=2 s<1, n=4.",
+      "laws_checked": [
+        "K1 copositive relaxation lower bound; rational LDL^T PSD cert => m_K1>=m_cert",
+        "KKT-MILP cases valid reductions; timeouts yield no certificate",
+        "DNN value <= m_H; case A reduction m_A=m_H/(1+m_H)"
+      ],
+      "exact_checks": "Replayed phase2 w2 rational certificate irrelevant? Phase4 w2 outputs inspected: 01_k1_n2_replay.json, 02_dedup_clarabel.json; 04b all status_codes 1 time limit; K1 values consistent with phase2 exact cert .092765173. H40 crash log inspected (KeyError); no H40 value. No new global bound. No independent rerun of SDPs.",
+      "verdict": "VALID NEGATIVE GLOBAL-CERTIFICATION STATUS (no global cert/counterexample; K1 gap .527% remains)",
+      "proof_gaps": "K1 gap .0004919; K1 n=3 incomplete; KKT-MILP all timeouts; H40 attempt crashed; no n=4 B&B; p* global open.",
+      "prior_art": "Phase2/3 K1 rational bound; phase4 attempted n=3/H40/KKT-MILP, no completion."
+    },
+    {
+      "id": "E4-07",
+      "pod": "E",
+      "files": [
+        "runs/phase4/pod_e_entropy/members/c7-e-w4/outputs/roots_sharpened.json",
+        "runs/phase4/pod_e_entropy/members/c7-e-w4/outputs/exact_brackets.json",
+        "runs/phase4/pod_e_entropy/members/c7-e-w4/outputs/n3_trmi_boundary.json"
+      ],
+      "claim": "Boundary/exact brackets phase4: n=2 S16 exact strict-local TRMI(1/8) root 0.6594985657972381 with rational bracket [2060933/3125000,65949857/100000000] width 1e-8; n=2 S16 RENYI(3/2) root 0.658651284049103 with bracket [8233141/12500000,65865129/100000000]; n=3 p* support87 continuation TRMI root ~0.61547246 (bracket width 1e-7), RENYI32 crosses near ~.6151 (at s=.615 ratio1.00004645, .6152 .99737418, .6154 .99466723, .6175 .96309), slight below TRMI; n=3 at s=.62 support changes 87->57 and both betas fail. All interior branch points are strict-local KKT, NOT certified global; certified-global failures only n=2 S13 s=.70-.95 and s=1 crystals.",
+      "laws_checked": [
+        "G=H+lnm-(1/8)Iq sign; RENYI ratio 8nDelta/D32-1 sign; exact rational KKT solver + interval log bounds",
+        "brackets with opposite sign endpoints locate roots by continuity along a branch"
+      ],
+      "exact_checks": "Key exact point ratios independently recomputed at p*, S13 crystals, n1/n2 (audit_renyi32.out) and TRMI ratios (verify_entropy_points.out); brackets/roots read from w4 exact_brackets/roots_sharpened JSON (not re-run by me). They are consistent with phase2/3 roots .65949/.61547. Interior branch global status remains open.",
+      "verdict": "VALID EXACT FINITE DATA / BOUNDARY (local branch only; no global theorem)",
+      "proof_gaps": "Interior roots strict-local, global optimality open; RENYI fails slightly before TRMI outside stated window; no in-window counterexample.",
+      "prior_art": "Phase2/3 roots; phase4 sharpened RENYI32/TRMI brackets."
+    },
+    {
+      "id": "E4-08",
+      "pod": "E",
+      "files": [
+        "runs/phase4/pod_e_entropy/members/c7-e-w1/README.md",
+        "runs/phase4/pod_e_entropy/members/c7-e-w2/README.md",
+        "runs/phase4/pod_e_entropy/members/c7-e-w3/outputs/02_renyi_lp_bound.json"
+      ],
+      "claim": "Negative proof-route diagnostics phase4: local LP bound on E15 for RENYI(3/2) is tight to actual at n1/n2 candidates, insufficient at p*/S62/S65? (w3 02_renyi_lp_bound records LP_criterion_holds flags); endpoint MGF bound leaves sharp entropy lower bound unproved; variance mean-only universal fails S62; PSD operator norm too weak; RENYI(3/2) fails outside window before TRMI; no new spectral/LSI/HGR proof; EOH out of scope. All labelled numeric/unproved; no finite-only Theta claim.",
+      "laws_checked": [
+        "LP maximizing E under endpoint constraints; endpoint convexity upper bound; variance LP; PSD spectral facts"
+      ],
+      "exact_checks": "Inspected w1 psd_bound_tests.json, w4 renyi_convexity_bound.json (independently recomputed), w3 02_renyi_lp_bound.json; all consistent with no-proof status; w3 LP flags read not fully re-run. No route gives all-n proof.",
+      "verdict": "VALID NEGATIVE DIAGNOSTICS / NO ALL-N PROOF (honest)",
+      "proof_gaps": "Endpoint entropy bound unproved; LP/variance bounds insufficient at S62; PSD norm weak; no new all-n inequality.",
+      "prior_art": "Phase4 proof attempts (endpoint MGF, PSD, LP, variance)."
+    },
+    {
+      "id": "E4-09",
+      "pod": "E",
+      "files": [
+        "runs/phase4/pod_e_entropy/PHASE4_BRIEF.md",
+        "runs/phase4/pod_e_entropy/members/c7-e-w1/README.md",
+        "runs/phase4/pod_e_entropy/members/c7-e-w2/README.md",
+        "runs/phase4/pod_e_entropy/members/c7-e-w5/scripts/phase4_harness.py"
+      ],
+      "claim": "Pod E phase4 overall/root completeness: no all-n proof of RENYI(3/2) or TRMI(1/8); no certified-global counterexample inside [u1,3/5]; no certified-global equality/classification; only new proved result is the conditional endpoint-MGF sufficient reduction plus PSD/negative diagnostics, exact boundaries/local scans. At audit cutoff 14:49:04 EST root PHASE4_RESULTS.md/json, BLOCKER, LEDGER, ROSTER had not yet been written to runs/phase4/pod_e_entropy/ (only PHASE4_BRIEF.md; worker READMEs w1,w2 and outputs w1-w5 present; w5 phase4 harness script present). No root overclaim could be audited; EOH not revived; corridor unchanged.",
+      "laws_checked": [
+        "filesystem listing at cutoff",
+        "phase4 worker statuses: w1 candidate unproved; w2 partial/negative; w3 probe; w4 boundary/convexity; w5 harness script"
+      ],
+      "exact_checks": "Dir listing at 14:49:04: pod_e_entropy contains only PHASE4_BRIEF.md at root; no PHASE4_RESULTS/BLOCKER/LEDGER/ROSTER. Worker docs consistent with no proof: w1 says still unproved; w2 no global cert; my independent receipts confirm finite values only. root completeness defect noted (may be finalized after cutoff).",
+      "verdict": "PRIOR_ART / OPEN (no complete proof; root synthesis absent at audit cutoff)",
+      "proof_gaps": "RENYI(3/2) all-n and TRMI(1/8) all-n open; global certification p*/n2 s<1/n3/n4 open; endpoint entropy bound unproved.",
+      "prior_art": "Phase2/3 TRMI status; phase4 endpoint-MGF reduction."
+    },
+    {
+      "id": "E4-10",
+      "pod": "E",
+      "files": [
+        "runs/phase4/pod_e_entropy/PHASE4_BRIEF.md"
+      ],
+      "claim": "Compliance: EOH(9/20,1/2) stays out of scope, not revived; weighted-C5 remains NOT A PROOF ROUTE (PV-CORR-WC5-01), not revived in phase4 Pod E; no finite-only Theta(C7) claim; corridor unchanged 3.2588407547461085<Theta<=3.3176672073940954; all conditional Theta values labelled NOT proved (TRMI(1/8) 3.3093664483, TRMI(1/7) 3.3078383416, EOH 3.3165633946).",
+      "laws_checked": [
+        "phase4 brief explicitly: EOH stays out of scope; do not revive; TRMI only",
+        "read worker outputs: only RENYI(3/2)/TRMI; no weighted-C5 proof"
+      ],
+      "exact_checks": "Phase4 brief and w1/w2 READMEs confirm EOH out of scope and no weighted-C5 revival. Conditional bounds unchanged (verify_conditional_improved.out: 3.3093664483149583, 3.30783834159953, 3.3165633946162583; conditional only).",
+      "verdict": "COMPLIANCE CONFIRMED (EOH not revived; weighted-C5 not revived; no finite-only Theta)",
+      "proof_gaps": "N/A compliance; TRMI remains open.",
+      "prior_art": "PV-CORR-WC5-01; phase2/3 compliance."
+    },
+    {
+      "id": "S4-01",
+      "pod": "S",
+      "files": [
+        "runs/phase4/pod_s_spectral/ (absent at audit cutoff)"
+      ],
+      "claim": "Pod S = runs/phase4/pod_s_spectral/ does not exist in phase4 (phase4 pods present: pod_a_algebraic, pod_e_entropy, pod_l_lower, pod_t_tensor, pod_v_verify). Therefore no phase4 Pod S closure/new spectral point/F2/H3 material exists to audit; any such claims from phase4 are only in other pods (Pod T/A). Phase3 Pod S closure results not revived in phase4 as a pod deliverable.",
+      "laws_checked": [
+        "filesystem listing runs/phase4 at 14:31-14:49: no pod_s_spectral directory or files"
+      ],
+      "exact_checks": "find runs/phase4 -maxdepth 3 -type d: no pod_s_spectral. Pod T result list mentions no new admissible H and only negative entropy/analytic-rank/cut candidates. No Pod S claim to verify.",
+      "verdict": "PRIOR_ART / ABSENT (Pod S phase4 not present; no closure/F2/H3 claim to audit)",
+      "proof_gaps": "Closure/F2/H3 route has no phase4 Pod S deliverable; status from phase2/3 (F2/rho2 numeric theta-tight, H3 open) unchanged.",
+      "prior_art": "Phase2/3 Pod S closure results; absent in phase4."
+    },
+    {
+      "id": "T4-01",
+      "pod": "T",
+      "files": [
+        "runs/phase4/pod_t_tensor/PHASE4_RESULTS.md",
+        "runs/phase4/pod_t_tensor/agents/c7-t-w3/outputs/p4_krawczyk_general.json",
+        "runs/phase4/pod_t_tensor/agents/c7-t-w4/outputs/renyi_probe.json"
+      ],
+      "claim": "Pod T phase4 new spectral-point audit: NO new admissible spectral point H with H(T)<theta or certified Q~(T)<theta; no Q(T)=3 witness. Reported: E77_9 hard 77-escape Q(T)>=4 accepted exact-rational Krawczyk64 (w1/PodV), E77_20 Krawczyk64 pass (pending exact audit at root cutoff; w1 later audit E77_8/E77_30 accepted too); F567 O34 numeric-only; all-26-hard coordinate screen; 420-candidate D4-failure screen zero flags; all-T support<=13 coordinate-sealed. R\u00e9nyi flattening entropies alpha=2,3,5,inf fail M1 (monotonicity) on explicit phase2 restriction counterexample; F2 analytic rank fails M3; Koszul-ratio fails M2; no new H. All finite/Q>=4 results are seals at >=4>theta, not Theta bounds; no finite-level-only Theta claim.",
+      "laws_checked": [
+        "admissible H must satisfy M1 monotone under restriction, M2 submultiplicative, M3 H(<m>)>=m; R\u00e9nyi flattening fails M1 shown explicitly",
+        "Q(T)>=4 seals any admissible H at >=4>theta=3.31767 via H>=Q~>=Q",
+        "calibration C5=sqrt5, G27 rank7<9, C7 corridor retained"
+      ],
+      "exact_checks": "Pod T root PHASE4_RESULTS.md read (14:44-14:46 versions); my role does not re-run Krawczyk64 audit (Pod V c7-v-w1 and w1 did). No claimed H<theta or Q~<theta; explicit 'no new admissible spectral point'. R\u00e9nyi flattening numeric M1 violation read from renyi_probe.json (alpha2 H_T=1.20050<H_X=1.99726; alpha_inf 1.09846<1.92855). No overclaim of finite-only Theta; Q>=4 seals are robust.",
+      "verdict": "VALID NEGATIVE / NO NEW SPECTRAL POINT (E77_9 Q>=4 accepted; E77_20 pending; no H<theta); no finite-only overclaim",
+      "proof_gaps": "No Q(T)=3 tensor; no Q~<theta; no new admissible H; F567/hard P3/77 numeric-only; Krawczyk64 real certificates not independently rechecked by me.",
+      "prior_art": "Pod T sparse tensor route phase2/3; phase4 hard candidates."
+    },
+    {
+      "id": "A4-01",
+      "pod": "A",
+      "files": [
+        "runs/phase4/pod_a_algebraic/agents/c7-a-w3/README.md",
+        "runs/phase4/pod_a_algebraic/agents/c7-a-w3/outputs/qh_box_secant.json",
+        "runs/phase4/pod_a_algebraic/agents/c7-a-w3/outputs/qh_theta_variants.json",
+        "runs/phase4/pod_a_algebraic/agents/c7-a-w3/outputs/qh_lower_bounds.json"
+      ],
+      "claim": "Pod A upper-bound audit: no certified all-n multiplicative upper bound below theta(Q_H)=5.216754752740535. Box secant r_+(Q)>=alpha-1=3 proved; numerical r=3,4 no strict fit (best max nonedge dot +.2170,+.00225), r=5 strict fit max nonedge dot -.05910 explicit witness -> r_+ in [3,5], Phi_box=1+r_+=6>theta at finite level; even rank4 would be finite-level only because 1+r_+ not submultiplicative. Haemers natural I+cA min ranks over F2/F3/F5/F7/F11/F13/F17: 49,30,43,35,43,37,43; random symmetric >=46; circulant Fourier full rank49; no fitting rank<=5. Theta/theta' SDP =5.216754757/5.216754758 equal theta; complement theta9.3928; fractional clique cover49/8=6.125. No bound in [sqrt21,theta).",
+      "laws_checked": [
+        "r_+(G)>=alpha-1: independent set principal matrix positive diag/strict negative offdiag PSD M-matrix rank>=>=|I|-1",
+        "Phi_box=1+r_+ is NOT submultiplicative (r_+(C7)=2, r_+(C7^2)>=9) => finite-level only",
+        "Haemers minrank >=alpha; one-shot minrank finite-level; fractional Haemers multiplicative but not found <theta",
+        "theta/theta' equal; fractional clique cover n/omega"
+      ],
+      "exact_checks": "Read w3 README/outputs (box secant, theta variants, lower bounds). Values consistent with phase2/3 theta and alpha=4, omega=8. No <theta bound claimed. My role did not re-run box/Haemers numerical searches; explicit 'finite-level only' and non-submultiplicativity caveats are correct. No overclaim.",
+      "verdict": "VALID NEGATIVE / CONDITIONAL (box secant finite-level Phi=6>theta; no strict Haemers/fractional bound; honest open)",
+      "proof_gaps": "rank4 box feasibility open (best +.00225); general/fractional Haemers H_f(Q)<theta open; theta(G') SDP open; no all-n bound below theta.",
+      "prior_art": "Phase2/3 screens; phase4 box-secant/fractional Haemers/algebraic probes."
+    },
+    {
+      "id": "A4-02",
+      "pod": "A",
+      "files": [
+        "runs/phase4/pod_a_algebraic/agents/c7-a-w5/outputs/qh_gp_search.log",
+        "runs/phase4/pod_a_algebraic/agents/c7-a-w5/outputs/qh_gp_search.json",
+        "runs/phase4/pod_a_algebraic/agents/c7-a-w2/outputs/bc_d2.log",
+        "runs/phase4/pod_a_algebraic/agents/c7-a-w1/outputs/07_qh_f2_circulant.json"
+      ],
+      "claim": "Pod A G_p/fractional/Q_H law audit: tested G_p-type bounds and field/ring ranks; best feasible G_p upper 6.398401811446 > theta(Q), d1 clique cover minGp7.068439, d2 6.565911, d3 6.398402; translation-averaged d2 minGp43.87, fractional cover mixture28.88; block-circulant d=2 p=.02 best46.6808>theta; all no below theta. F2 group-circulant fitting search: k=0,1 no feasible; k=2 one feasible with allowed_orbits [8,13] (reported trivial1, rank1, eq_rank26) \u2014 diagnostic algebraic-rank probe only, not a Haemers bound <theta (alpha=4 requires any valid Haemers/minrank >=4; no rank<=3 possible); no claimed strict bound. All finite-level multipliers clearly not submultiplicative where applicable; no finite-only Theta claim.",
+      "laws_checked": [
+        "G_p-type upper bounds must be >=Theta(Q)>=sqrt21=4.58258; no value below theta found",
+        "one-shot rank/clique-cover bounds finite-level only unless multiplicative closure/fractional Haemers",
+        "alpha=4 lower-bounds any valid Haemers minrank; rank1 fitting value cannot be a valid rank-1 fit of alpha^2 independent set unless matrix not valid/other meaning"
+      ],
+      "exact_checks": "Read w5 qh_gp_search.log: best_feasible_Gp_upper 6.39840181144634, any_below_theta_Q false; w2 bc_d2 log best46.6808>theta; w1 07_qh_f2_circulant.log k0/k1 0 feasible, k2 one feasible (allowed_orbits[8,13], trivial1, rank1, eq_rank26). The k=2 'rank1' needs semantic clarification; it is not cited by Pod A as <theta bound; no overclaim observed. Gp values >theta so no refutation.",
+      "verdict": "VALID NEGATIVE (no G_p/Haemers upper below theta); F2 k=2 probe diagnostic only, no strict bound claimed",
+      "proof_gaps": "Fractional Haemers d>=2/general per-field minrank no <theta; H_f(Q) open; F2 probe interpretation/validity needs clarification if ever cited as bound.",
+      "prior_art": "Phase2/3 G_p/Haemers; phase4 extended probes."
+    },
+    {
+      "id": "A4-03",
+      "pod": "A",
+      "files": [
+        "runs/phase4/pod_a_algebraic/agents/c7-a-w5/outputs/recheck_phase4_peers.json",
+        "runs/phase4/pod_a_algebraic/agents/lead/outputs/qh_gp_d1_fourier_search.json",
+        "runs/phase4/pod_a_algebraic/agents/c7-a-w4/outputs/subadditivity_test.txt"
+      ],
+      "claim": "Other Pod A law checks: lead G_p d1 Fourier search best values p=.005..0.8: 48.626,47.807,46.999,45.298,43.269,36.089,41.923 all >theta (below_theta_Q false). w4 subadditivity test of sum(A+B)^p/(sumA+sumB): no violations for p=.1,.3,.5,.7,.9,1; max ratio <=1; any proposed subadditive functional not refuted. w5 recheck peers output read; no Q_H strict bound below theta. No new spectral point with |H|<theta claimed in Pod A; all box/rank/G_p values labelled finite-level/numeric; no finite-only Theta overclaim.",
+      "laws_checked": [
+        "any universal upper bound F must satisfy F(Q)>=Theta(Q)>=sqrt21; values 36-48 >theta are weak not refutations",
+        "subadditivity test p in (0,1], ratio sum(A+B)^p/(sumA+sumB)<=1"
+      ],
+      "exact_checks": "Read lead qh_gp_d1_fourier_search.json values; w4 subadditivity max ratios .9835,.99998,.99997,1,0.99999,1 no violations. No claim <theta. No independent rerun of G_p searches.",
+      "verdict": "VALID NEGATIVE / LAW CHECK (no subadditivity violation observed; no strict bound; no finite-only Theta claim)",
+      "proof_gaps": "G_p values far above theta; subadditivity test only necessary-law probe; no new upper bound.",
+      "prior_art": "Pod A phase4 G_p/subadditivity probes."
+    },
+    {
+      "id": "A4-04",
+      "pod": "A",
+      "files": [
+        "runs/phase4/pod_t_tensor/PHASE4_RESULTS.md \u00a70(7)",
+        "runs/phase4/pod_a_algebraic/agents/c7-a-w3/README.md"
+      ],
+      "claim": "Spectral-point laws audit across phase4: no new admissible spectral point H(T)<theta found by any phase4 pod. Pod T explicitly records R\u00e9nyi flattening entropies alpha=2,3,5,inf fail monotonicity M1 on a restriction (H_T<H_X), F2 analytic rank fails M3, Koszul-ratio fails M2; integer/cut/Koszul border ranks not valid subrank lower bounds; Pod T keeps coordinate/seals Q>=4 separate from Theta bounds. Pod A box secant not submultiplicative (finite-level only), G_p/theta variants >=theta. Calibration retained: C5=sqrt5, G27 rank7<9, C7 corridor 3.2588407547461085<Theta<=3.3176672073940954. No finite-only overclaim found in audited Q_H/tensor docs.",
+      "laws_checked": [
+        "M1 restriction-monotone, M2 submultiplicative, M3 H(<m>)>=m for admissible spectral/entropy upper functionals",
+        "calibration C5=sqrt5, G27 rank7<9, C7 corridor",
+        "finite-level ranks/box bounds not promoted to Theta"
+      ],
+      "exact_checks": "Read Pod T PHASE4_RESULTS and renyi_probe.json; Pod A w3 README/outputs. No positive H<theta claim; no finite-only Theta claim. Calibration values ground truth unchanged. Cross-pod statements consistent with Pod E/V phase2-3 ledger.",
+      "verdict": "VALID LAW/CALIBRATION AUDIT (no new admissible spectral point; negative entropies fail M1/M2/M3; no finite-only overclaim)",
+      "proof_gaps": "No new spectral point; Q(T)>=4 seals on some hard tensors but F567 etc. numeric-only; theta-tightness/Theta(C7) open.",
+      "prior_art": "Phase0-3 calibration and spectral functional laws."
+    },
+    {
+      "id": "ALL4-01",
+      "pod": "ALL",
+      "files": [
+        "runs/phase4/pod_v_verify/c7-v-w4/submission.md",
+        "runs/phase4/pod_v_verify/c7-v-w4/outputs/"
+      ],
+      "claim": "FINAL ANSWER phase4: NO complete proof exists in audited Pod E or other phase4 material; no all-n proof of RENYI(3/2)/TRMI(1/8); no certified-global counterexample inside the TRMI window; no Theta(C7) bound; no new admissible spectral point H<theta; no Q(T)=3 or certified Q~(T)<theta; no multiplicative upper bound <theta(Q_H). Corridor unchanged 3.2588407547461085<Theta(C7)<=3.3176672073940954. New proved fragment: all-n endpoint-MGF sufficient reduction of RENYI(3/2) (remaining entropy bound unproved). All finite numbers are finite-level/lab unless marked exact.",
+      "laws_checked": [
+        "all candidates above audited; finite-level vs asymptotic separation; calibration C5/G27/C7; no finite-only Theta"
+      ],
+      "exact_checks": "Independent receipts in outputs/: verify_entropy_points.out (n1/n2/n3 TRMI/EOH exact values), verify_conditional_improved.out (3.3093664483/3.3078383416/3.3165633946 conditional), verify_crystal_s13.out (crystal fails), audit_renyi32.out (RENYI32 ratios exact points/crystals), audit_endpoint_mgf.out (endpoint U/Dconv/ratios). No complete proof; all rates/bounds below corridor/theta.",
+      "verdict": "OPEN / EXPLICIT NO COMPLETE PROOF (honest negative phase4; only conditional endpoint-MGF reduction new)",
+      "proof_gaps": "RENYI(3/2) all-n; TRMI(1/8) all-n; endpoint entropy bound; global certification p*, n2 s<1,n3 n4; Pod E root synthesis absent at cutoff; no new spectral point; no Theta upper/lower improvement.",
+      "prior_art": "Phase2/3 open status; phase4 conditional endpoint-MGF, boundaries, PSD/negative diagnostics."
+    }
+  ]
+}

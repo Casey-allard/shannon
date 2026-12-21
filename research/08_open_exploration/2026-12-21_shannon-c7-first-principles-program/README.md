@@ -53,6 +53,12 @@ Dated entries, newest last. Record negative results too.
   maximal cliques); invalid alpha=24 exact claim retracted. Theta-tightness
   still open; implication `Theta(Q_H)=theta ⇒ Theta(C7)=theta` is one-way.
   Pod V: 52 entries, 0 solution claims. See `PHASE3_SYNTHESIS.md`.
+- **2026-12-21 14:52 EST (Phase 4)** — Multi-front Q_H attack. Rigorous
+  `21 ≤ alpha(Q_H²) ≤ 22` (23 excluded by 147-orbit fibre/homomorphism proof);
+  block-identity Schatten lemma proved (`G_p(G)≥n^p`, closing p≥0.6163 for
+  C7); finite-only `rho2(Q_H)=4` and `VSC(Q_H)=5.0786<theta(Q_H)`; four new
+  exact Krawczyk64 tensor seals. Pod V: 46 entries, 0 solution claims.
+  See `PHASE4_SYNTHESIS.md`.
 
 ## Claims
 

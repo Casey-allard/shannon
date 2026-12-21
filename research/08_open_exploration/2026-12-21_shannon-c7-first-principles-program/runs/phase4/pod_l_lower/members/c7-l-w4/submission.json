@@ -1,0 +1,63 @@
+{
+  "name": "c7-l-w4",
+  "role": "direct worker, Pod L phase 4 — independent exact certification/audit of alpha(Q^2)",
+  "direction": "Independent verification of the upper-22 proof chain (row-fibre ILP max23; no m_x>=2 at sum23; unique Aut(Q)-orbit of 147 supports complete; exhaustive AC-3/MAC homomorphism infeasibility), lower-21 audit, and phase-4 sibling audit.",
+  "status": "phase4 complete; independently certified 21 <= alpha(Q^2) <= 22; exact alpha open in {21,22}; no capacity claim",
+  "claims": [
+    {
+      "id": "P4-W4-1",
+      "statement": "Q maximal cliques independently enumerated: 1379 = 49 of size 8 + 1330 of size 7; Aut(Q) order 294 (linear stabilizer6). Row-fibre ILP max sum m_x with m_x in 0..4 and sum_{x in C} m_x<=4 for all 1379 maximal cliques has optimum 23 (Highs kOptimal).",
+      "status": "exact/computer-assisted MILP",
+      "evidence": ["scripts/01_phase4_certify.py", "outputs/phase4_certify.json"]
+    },
+    {
+      "id": "P4-W4-2",
+      "statement": "No optimal row-fibre solution has m_x>=2: maximizing sum with m_0>=2 gives optimum 22 < 23; by vertex-transitivity of Q (translations) this covers every x. Hence all size-23 solutions are 0/1 supports.",
+      "status": "computer-assisted exact",
+      "evidence": ["outputs/phase4_certify.json"]
+    },
+    {
+      "id": "P4-W4-3",
+      "statement": "Optimal 0/1 supports form one Aut(Q)-orbit of size147: our witness orbit has147 distinct supports, all satisfy clique constraints; adding no-good cuts sum_{i in S0} m_i<=22 for all147 and re-maximizing gives optimum22<23, so these147 are ALL optimal supports. w3 representative is inside this orbit.",
+      "status": "computer-assisted exhaustive exact",
+      "evidence": ["outputs/phase4_certify.json", "outputs/phase4_certify.txt"]
+    },
+    {
+      "id": "P4-W4-4",
+      "statement": "No support is realizable: lift of a 0/1 support S0 to independent 23-set in Q^2 is equivalent to graph homomorphism Q[S0]->complement(Q); exhaustive AC-3 arc-consistency + backtracking (MAC) returns no homomorphism (search tree 23 nodes), after fixing one image to0 by vertex-transitivity. Since all supports are Aut(Q)-translates, no 23-set exists: alpha(Q^2)<=22. Support graph has128 edges, degree distribution{10:5,11:10,12:8},204 triangles,101 K4s.",
+      "status": "exhaustive finite CSP refutation",
+      "evidence": ["outputs/phase4_certify.json", "scripts/01_phase4_certify.py"]
+    },
+    {
+      "id": "P4-W4-5",
+      "statement": "Lower bound21 independently re-verified: Phase-3 w1 q2_ils_cpp set decoded through matching G' ordering plus origin gives21 vertices,210 pairs,0 conflicts. Hence 21<=alpha(Q^2)<=22 and alpha(G') in[20,21].",
+      "status": "exact pairwise verification",
+      "evidence": ["outputs/phase4_certify.json", "outputs/phase4_certify.txt"]
+    },
+    {
+      "id": "P4-W4-6",
+      "statement": "Phase-4 audits: w3 supports_and_hom chain matches ours exactly (no error); w1 qh_rowlp LP24.5/ILP23 agrees, but w1 enumerate_supports TOTAL SOLUTIONS78/orbit78 is a time-limited incomplete run (true exhaustive count147 in one orbit), csp_realize_partial no result; w5 partial supports all in orbit147 and heuristic no-hom/MILP timeout honest, its [21,23] interval outdated; w2 adapted bases claim recorded (orthonormality6.36e-14), theta(G') NOT solved (weak barrier y~1915), H_f(Q)<=49/8=6.125 and Theta(Q)>=sqrt21=4.5826 valid but no strict improvement. Lead CSP INFEASIBLE/orbit147 consistent.",
+      "status": "independent audit; one incomplete sibling enumeration flagged",
+      "evidence": ["README.md", "outputs/phase4_certify.json"]
+    }
+  ],
+  "evidence": [
+    "README.md",
+    "scripts/01_phase4_certify.py",
+    "outputs/phase4_certify.json",
+    "outputs/phase4_certify.txt",
+    "outputs/01_run.log",
+    "outputs/SHA256SUMS.txt"
+  ],
+  "blockers": [
+    "Exact alpha(Q^2) remains open in {21,22}; only size-23 row-fibre supports were exhaustively refuted. Size-22 row-fibre supports exist with m_x=2 (max with m_0>=2 is22), and exhaustive size-22 realizability was not completed.",
+    "theta(G') remains unsolved (symmetry-reduced SDP 27 PSD blocks, 42816 ordered-pair variables); only bounds alpha(G') in[20,21] and theta(G')<=theta(Q^2)=27.214530150240957.",
+    "w1 phase4 enumerate_supports output (78/78) is a time-limited partial artifact and must not be cited as complete; true complete count from our orbit cuts is147.",
+    "No all-n capacity consequence; finite level only."
+  ],
+  "next_steps": [
+    "Lead: cite 21<=alpha(Q^2)<=22 with the independently verified chain (row-fibre max23, no m_x>=2, unique orbit147, MAC) and verified 21-set; flag w1 78/78 as incomplete.",
+    "To decide alpha(Q^2)=21 vs22, exhaustively enumerate size-22 row-fibre supports (including m_x=2 cases) and run the same homomorphism/CSP test; size-22 support search is larger than size-23.",
+    "No further action from this worker unless size-22 certificate or theta(G') SDP is supplied."
+  ]
+}

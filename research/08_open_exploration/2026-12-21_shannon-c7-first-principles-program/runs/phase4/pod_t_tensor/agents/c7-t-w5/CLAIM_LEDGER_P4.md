@@ -1,0 +1,15 @@
+# Phase-4 claim ledger — c7-t-w5
+
+| # | Claim | Status | Evidence |
+|---|---|---|---|
+| 1 | Minimum coordinate-blocking set of 35 four-subsets W = 7 in both P3 (56 offdiag) and F357 (70 offdiag); by mode perm all 77 families | exact-check MILP | `OBSTRUCTION_P4.md` §1; scripts outputs |
+| 2 | Every sound P3/77 fitting tensor with ≤6 nonzero off-diagonal triples (support ≤13) is coordinate-sealed; Q(T)>=4 for ALL T in that support stratum with nonzero diagonal | proved + exact-check | §1 |
+| 3 | E77_9: support index9, 33 offdiag, nnz40, ranks (7,7,7), escape-free; exact-rational Fraction Krawczyk64 inclusion all 64 eq, exact margin 9.5567914e-11 → Q(T)>=4 computer-assisted exact; maps-only rank64 ⇒ generic Q>=4 on 40-dim support stratum | computer-assisted exact + generic theorem | outputs/exact_audit_E77_9.json, audit_krawczyk64_E77_9.json |
+| 4 | E77_20: support index20, 34 offdiag, nnz41, ranks (7,7,6), escape-free; exact-rational Krawczyk64 inclusion all 64 eq, exact margin 9.9893508e-11 → Q(T)>=4; maps-only rank64 ⇒ generic Q>=4 on 41-dim support stratum | computer-assisted exact + generic theorem | outputs/exact_audit_E77_20.json, E77_20_xstar.json |
+| 5 | w3 p4_screen_all: 9 exact P3 (rec0/1 coord, rec2/3/4 block, rec5/7/12/14 coord); 25 numeric-only at screen time (stale for E77_9/E77_20 after Krawczyk64) | exact-check/audit note | §2; w3 p4_screen_all.json |
+| 6 | O34 F357/F367 accepted via PodV-audited repaired 40×40 Krawczyk; F567 numeric-only (general maps max numeric rank 59; symmetric 37–39) | accepted prior + numeric | §2; PodV ledger; our/w1 numeric logs |
+| 7 | w2 coordinate screen 26 hard: only P3rec0 W=[1,3,4,6], P3rec1 W=[1,3,5,6] have coordinate certs (2/26); other 24 none; block partial rec0,1,2,3,6 none | exact-check | w2 outputs/coord_screen_phase4.json; §3 |
+| 8 | w4 420-candidate D4-failure screen: 0 flagged >1e-11 (rms min 2.61e-17 median 4.20e-15 max 4.54e-12); 30+30 new coordinate-blocking supports all (7,7,7), escape-free; block certs 29/30 P3, 30/30 77; new hard coordblock_p3_23_ones; Rényi fail M1; rank-count erratum 10+2=12 | exact/numeric as labelled | §3; w4 outputs |
+| 9 | Errata reconciled: 36×36 O34 Krawczyk withdrawn; repaired 40×40 F357/F367 only; containment tangent-only retracted; combined-rank64 wording invalid; hard-screen "exact per log" unverified (Phase4 maps persisted for E77_9/E77_20, w2 rec0/1); border-rank LBs not subrank; F567 O34 numeric-only | corrected | §4 |
+| 10 | Rigorous lower bounds now: Phase1 generic full-77 Q>=4; 11 coordinate-sealed Phase2 strata; support≤13 all-T Q>=4; exact points 16+O34 F357/F367+E77_9+E77_20+O7+P3rec0..5,7,12,14; T_Q4 Q=Q~=4; generic Q>=4 on E77_9 (40d) and E77_20 (41d) strata | proven/computer-assisted exact | §5 |
+| 11 | ML-P4: exact D4<=T / certified full-rank real solution / structural Q>=4 for remaining sparse candidates (O34 F567, hard P3 rec6,8,9,10,11,13,15, E77 0,2,6,7,8,10,11,13,16,17,24,28,30, coordblock_p3_23_ones, ...); or sound T with Q(T)=3 and H(T)<theta | open | §5 |

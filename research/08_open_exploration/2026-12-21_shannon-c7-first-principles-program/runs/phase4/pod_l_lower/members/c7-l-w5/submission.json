@@ -1,0 +1,49 @@
+{
+  "name": "c7-l-w5",
+  "role": "direct worker Pod L Phase 4",
+  "direction": "Targeted search for 22/23-sets in Q^2 via row-fibre supports/CSP/ILS, and all-n theta-tightness for the 49-vertex quotient Q (theta(Q)=5.216754752740535, alpha(Q)=4).",
+  "status": "Phase 4 completed: row-fibre ILP reproduced (optimum 23, LP 24.5, 1379 maximal cliques, 26 supports in one Aut(Q)-orbit of size 147); targeted lifting search found no 23-set or 22-set; global certified interval 21 <= alpha(Q^2) <= 23 (w1/Pod V) unchanged; product families capped below theta(Q)",
+  "claims": [
+    {
+      "id": "P4-rowfibre",
+      "status": "computer-assisted exact (HiGHS/SciPy)",
+      "statement": "Bron-Kerbosch enumerates 1379 maximal cliques of Q (49 of size 8, 1330 of size 7). The row-fibre integer program max sum_x m_x s.t. sum_{x in C} m_x <= 4 for all maximal cliques C, m integer >=0, has optimum 23 (HiGHS optimal); LP relaxation 24.5. 26 distinct optimal 0/1 supports were enumerated (first from pure objective, others via random objectives with no-good cuts). All 26 lie in one Aut(Q)-orbit of size 147 (Aut order 294 = translations49 x GL stabilizer6). Every Q[S0] has 128 edges, max degree 12, degree sequence (12^8,11^10,10^5), 204 triangles."
+    },
+    {
+      "id": "P4-lifting",
+      "status": "elementary reduction + targeted heuristic limits",
+      "statement": "Lifting a size-23 support S0 to an independent 23-set {(x,f(x))} of Q^2 is equivalent to a graph homomorphism Q[S0] -> complement(Q): labels f(x) in Z7^2 with edge difference outside T=S_H union {0} (22 allowed differences). Randomized min-conflicts (0.25 s/support) and forward-checking backtracking (0.6 s/support) over all 26 supports found no homomorphism; MILP for one support (1127 binary vars, 169367 constraints, 339815 nonzeros) timed out at 25 s solver / 70 s wall; removing one vertex from each of the first 5 supports (69 min-conflicts trials, 0.12 s each) found no 22-set; ILS seeded from w1's verified 21-set found no (1->2) swap and no 22-set in 49471 iterations/20 s. Therefore this worker found no 22- or 23-set; global certified interval remains 21 <= alpha(Q^2) <= 23 from w1/Pod V."
+    },
+    {
+      "id": "P4-theta-rate",
+      "status": "proved conditional/inequalities + open structural question",
+      "statement": "theta(Q^2)=theta(Q)^2=27.214530150240957 while the row-fibre upper bound is 23 (finite gap 4.2145). Product families are provably capped below theta(Q): even if alpha(Q^2)=23, pure Q^2-block products give rate sqrt(23)=4.795831523 < theta(Q)=5.216754753 (sqrt22=4.690416; with verified 21-set sqrt21=4.582575695; Q-only rate 4). No all-n construction approaching theta(Q) found in phases 2-4. Homomorphisms C7^3 ->> Q and C7^2 ->> Q give Theta(Q)<=Theta(C7)^3/7 and Theta(Q)<=Theta(C7)^2; Theta(Q)=theta(Q) => Theta(C7)=theta remains open. Non-tightness structural reason unknown: Q not SRG/Paley/PDS; no Schrijver/Haemers/Delsarte gap below theta(Q) known."
+    }
+  ],
+  "evidence": [
+    "README.md",
+    "scripts/rowfibre.py",
+    "scripts/support_lift.py",
+    "outputs/rowfibre.json",
+    "outputs/rowfibre.log",
+    "outputs/rowfibre_quick.log",
+    "outputs/support_lift.json",
+    "outputs/support_lift.log",
+    "outputs/support_orbit.txt",
+    "outputs/support_hom_status.txt"
+  ],
+  "blockers": [
+    "No 22/23-set found: row-fibre support lifting (hom Q[S0]->complement(Q)) resisted min-conflicts/backtracking on all 26 enumerated supports and a 25s MILP; no 22-set from support removals or ILS seeded at the verified 21-set.",
+    "Only 26 of the 147 Aut(Q)-orbit supports were explicitly tested; however all 26 are in one orbit and the induced support graphs have identical invariants, so exhaustive coverage of all 147 would not change the hom existence question structurally (up to automorphism).",
+    "The MILP for lifting one support timed out without certificate; no proof that no 23-set exists, only targeted heuristic failure.",
+    "Exact alpha(Q^2) in {21,22,23} remains open; global interval 21<=alpha(Q^2)<=23 is from w1/Pod V (verified), not improved here.",
+    "No all-n theta-rate family: product families capped at sqrt(23)=4.7958 < theta(Q)=5.21675; structural reason for non-tightness of theta on Q unknown."
+  ],
+  "next_steps": [
+    "Decide whether Q[S0] admits a homomorphism to complement(Q) using exact CSP/SAT or symmetry-reduced branch-and-bound; one representative support suffices because all 26 known supports lie in one Aut(Q)-orbit of size 147.",
+    "If a 23-set exists, verify it exactly and lift to 1127 words in C7^6 (49*23); test product rate sqrt23=4.7958 and search Q^3/Q^4 for theta-rate structure.",
+    "Search for a 22-set with stronger local search/CSP starting from non-row-fibre structures, or prove alpha(Q^2)<=22 via additional clique/flag/algebraic constraints.",
+    "Investigate structural non-tightness of theta on Q: association-scheme rank, Schrijver/Haemers/Lasserre bounds, or an exact multiplicative upper bound below theta(Q); if Theta(Q)=theta(Q) then Theta(C7)=theta.",
+    "Explore non-product all-n constructions in Q^n (higher-order algebraic/CSP/flag structures) since product families are capped at sqrt(alpha(Q^2))<=sqrt23."
+  ]
+}
