@@ -83,7 +83,7 @@ Dated entries, newest last. Record negative results too.
   a=1,2,3 orbits; only binary a=0 and a≥4 open. Pod V: 32 entries, 0 solution
   claims. See `PHASE8_SYNTHESIS.md`.
 - **2026-12-21 16:17 EST (Phase 9)** — Exact finite theorem
-  `α(Q_H²)=21` independently validated (three genuine kInfeasible runs for
+  `α(Q_H²)=21` independently validated (four genuine kInfeasible runs for
   the final binary case, plus a≤3 classification). Finite only; theta-tightness
   open and Θ(C7) corridor unchanged. Entropy-gap/weak-TRMI remains unproved,
   no certified-global counterexample. Pod V: 40 entries, 0 solution claims.

@@ -178,3 +178,7 @@ My own reruns: My independent stats audit PASSED (audit_binary_a0_stats.json). M
 Chain: binary a=0 exhausted by kInfeasible + my max-a kOptimal a3 excludes a>=4 + my fixedW reruns a1 1/1,a2 10/10,a3 198/198 kInfeasible exclude a1-3 => no size22 row-fibre pattern => alpha<=21. Carried Phase3 exact21-set with210 pairs0 conflicts => alpha>=21. Thus alpha=21 exact.
 
 Verdict: VALID computer-assisted exact finite alpha(Q_H^2)=21; Pod V w3 independent kInfeasible + w1 + my surrounding validations; no overclaim beyond finite alpha. Receipts: outputs/audit_binary_a0_stats.json; outputs/audit_binary_a0_stats.log; scripts/audit_binary_a0_stats.py; scripts/audit_binary_a0_milp.py; outputs/audit_binary_a0_milp.json; outputs/audit_binary_a0_milp_long.log; .../c7-v-w1/outputs/p9_result.json; .../c7-v-w1/outputs/p9_log.txt; .../c7-v-w3/outputs/audit_binary_a0_repro.json.
+
+### FINAL CONFIRMATION 16:20 ET — my own independent solver rerun kInfeasible
+
+My longer rerun scripts/audit_binary_a0_milp_long.py on the independently rebuilt model finished **HighsModelStatus.kInfeasible, time204.55s, nodes18038, primal/dual0, obj inf, has_x False, cuts6763, binary84, rows8143, vars49** (outputs/audit_binary_a0_milp_long.json/.log). So binary a=0 infeasibility is independently solver-reproduced by me (c7-v-w5 204.6s,18038 nodes), Pod V w3 (402.9s,17697 nodes), and w1 original (247.4s,18038 nodes). Earlier 300s kTimeLimit due contention is superseded; full chain confirmed: alpha(Q_H^2)=21 exactly, alpha(G')=20, no22-set, finite only, no Theta(C7) proof.

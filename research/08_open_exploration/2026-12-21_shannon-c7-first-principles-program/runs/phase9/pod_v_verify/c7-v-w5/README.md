@@ -229,3 +229,18 @@ Full independent audit of the newly reported binary a=0 infeasibility:
    α(Q²)=21 computer-assisted; my verdict VALID as finite exact result
    subject to accepting exact HiGHS kInfeasible (independently run by w3).
    My own 300s rerun kTimeLimit noted; no overclaim of Θ(C7).
+
+### 7.1 FINAL CONFIRMATION 16:20 ET
+
+My longer independent rerun (`scripts/audit_binary_a0_milp_long.py`,
+time_limit900) on the independently rebuilt model finished:
+**HighsModelStatus.kInfeasible, time204.55s, nodes18038, primal_status0,
+dual_status0, obj inf, has_x False, cuts6763, binary_orbits84, rows8143,
+vars49** (`outputs/audit_binary_a0_milp_long.json/.log`, job completed exit0).
+Thus binary a=0 infeasibility is independently solver-reproduced by three runs:
+me c7-v-w5 (204.55s,18038 nodes), Pod V w3 (402.92s,17697 nodes), w1 original
+(247.42s,18038 nodes). Earlier300s kTimeLimit due contention is superseded.
+Full chain confirmed: normalization/cuts/perms/cliques/model validated, binary
+a=0 exhausted, max-a kOptimal a3, fixedW a1–3 all kInfeasible, known90 lifts
+UNSAT, carried exact21-set ⇒ **α(Q_H²)=21 exactly, α(G′)=20, no22-set**.
+Finite only; θ(Q)=5.216754752740535 and Θ(C7) remain open; no Θ(C7) proof.

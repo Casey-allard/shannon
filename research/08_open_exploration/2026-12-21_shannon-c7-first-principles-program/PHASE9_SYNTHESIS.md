@@ -23,11 +23,13 @@ Proof chain:
 4. The remaining binary `a=0` case can be normalized to `u0=1,u1=0` because
    `|U|=22` is not divisible by 7. The normalized 49-variable binary MILP
    (1,379 clique rows + 6,763 exact no-good cuts, 8,143 rows) returned
-   **genuine HiGHS `kInfeasible`** in three independent runs:
+   **genuine HiGHS `kInfeasible`** in four independent runs:
    - Pod L w1: 247.42 s, nodes 18,038, `has_x=false`;
    - Pod V w1 own rebuild: 430.40 s, nodes 16,511, `has_x=false`;
    - Pod V w3 own rebuild: 402.92 s, nodes 17,697, `has_x=false`.
-   A fourth run hit a 300 s time limit (no counterexample).
+   - Pod V w5 own rebuild: 204.55 s, nodes 18,038, `has_x=false`.
+   An earlier w5 300 s run hit a time limit under contention (no counterexample);
+   its longer rerun then returned genuine `kInfeasible`.
 
 Combining: there is no size-22 row-fibre pattern outside the known 90
 orbits; all 90 known orbits lift UNSAT; the captured 21-point independent
