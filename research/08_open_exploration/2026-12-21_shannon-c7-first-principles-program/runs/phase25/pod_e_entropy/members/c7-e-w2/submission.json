@@ -1,0 +1,48 @@
+{
+  "member":"c7-e-w2","phase":25,"task":"task-144",
+  "role":"Slicing/entropy-chain decompositions of R_J/R2/R_phi and slice-face/induction tests",
+  "status":"partial-negative",
+  "candidate_name":"Slices of global minimizers are not generally face points (H/p2/S62/S65/p* have 0 face slices); entropy-chain identity residual <=6.7e-16; candidate induction R_J(p)>=sum w R_J(p_a) holds at all 10 tested points with positive surplus, but non-face slices block naive face induction",
+  "corridor":"unchanged 3.2588407547461085 <= Theta(C7) <= vartheta(C7)=3.3176672073940954; no unconditional Theta claim; EOH out of scope",
+  "results":{
+    "slice_definition":"fix first coordinate a of state; w_a=sum_z p(a,z); p_a(z)=p(a,z)/w_a; face membership max|W_{n-1}p_a-theta^{-(n-1)}1|<1e-7",
+    "slice_face_results":{
+      "p1^2":{"n":2,"n_slices":5,"n_face":5,"max_residual":1.67e-16},
+      "p1^3":{"n":3,"n_slices":5,"n_face":5,"max_residual":8.33e-17},
+      "p1_x_p2":{"n":3,"n_slices":5,"n_face":5,"max_residual":3.89e-16},
+      "uniform_n2":{"n":2,"n_slices":7,"n_face":7,"max_residual":5.55e-17},
+      "uniform_n3":{"n":3,"n_slices":7,"n_face":7,"max_residual":1.39e-17},
+      "H_n3":{"n":3,"n_slices":7,"n_face":0,"max_residual":0.05200517057491627,"note":"slices uniform on affine lines 2x2+3x3=-a size7; Lambda=0, EC=[1,1], R_J=R2=R_phi~0"},
+      "p2":{"n":2,"n_slices":7,"n_face":0,"max_residual":0.423,"note":"slice supports3 nonuniform; a=0 residual .3014166092"},
+      "S62_s0.6":{"n":3,"n_slices":7,"n_face":0,"max_residual":0.200},
+      "S65_s0.6":{"n":3,"n_slices":7,"n_face":0,"max_residual":0.167},
+      "pstar_s0.6":{"n":3,"n_slices":7,"n_face":0,"max_residual":0.237}
+    },
+    "entropy_chain_identity":"H(p)-n ln theta = H(w)-ln theta + sum_a w_a(H(p_a)-(n-1)ln theta); residual <=6.66e-16 at all 10 points",
+    "induction_table":{
+      "p1^2":{"base_RJ":0.4099998068000008,"weighted_slice_RJ":0.20499990340000035,"surplus":0.20499990340000046},
+      "p1^3":{"base_RJ":0.6149997101999995,"weighted_slice_RJ":0.4099998068000006,"surplus":0.20499990339999896},
+      "p1_x_p2":{"base_RJ":0.4396964348568096,"weighted_slice_RJ":0.23469653145681157,"surplus":0.20499990339999802},
+      "H_n3":{"base_RJ":0.08125121108865274,"weighted_slice_RJ":4.440892098500627e-16,"surplus":0.08125121108865365},
+      "uniform_n2":{"base_RJ":1.4071988215698976,"weighted_slice_RJ":0.703599410784949,"surplus":0.7035994107849486},
+      "uniform_n3":{"base_RJ":2.110798232354859,"weighted_slice_RJ":1.4071988215698974,"surplus":0.7035994107849615},
+      "p2":{"base_RJ":0.2346965314568115,"weighted_slice_RJ":0.1100835388814703,"surplus":0.1246129925753412},
+      "pstar_s0.6_u1eval":{"base_RJ":0.2251762990382977,"weighted_slice_RJ":0.15617960947712173,"surplus":0.06899668956117597},
+      "S62_s0.6_u1eval":{"base_RJ":0.17380189006568003,"weighted_slice_RJ":0.10585460927469267,"surplus":0.06794728079098736},
+      "S65_s0.6_u1eval":{"base_RJ":0.1937057224141701,"weighted_slice_RJ":0.11316614224559028,"surplus":0.08053958016857983}
+    },
+    "induction_holds_all":true,"any_induction_fail":false,
+    "min_surplus":0.06794728079098736,
+    "HxH_analytic":{"n":6,"R_J":0.1625024221773055,"weighted_slice_R_J":0.08125121108865274,"surplus":0.08125121108865274,"note":"slice = affine-line-uniform(V2 nonface) x H; line slice R_J=0; P5 membership not tested"},
+    "amortization":"observed surplus Phi(p)=R_J(p)-sum w_a R_J(p_a) positive at all tested points (min .067947 S62); no uniform proof because slices of H/p2/S62/S65/p* are non-face and H slices have R_J=0; needs potential/boundary-slack control",
+    "limitations":"Only first-coordinate slices; S62/S65/p* base evaluated at u1 for slice test (their s=.6 window values differ); no exhaustive slice/amortized proof; no counterexample to induction; no exact certificate",
+    "artifact":"outputs/01_slicing_decomp.json"
+  },
+  "artifacts":["README.md","submission.json","scripts/01_slicing_decomp.py","outputs/01_slicing_decomp.json"],
+  "claims":[
+    {"text":"Slices of global minimizers are not generally in P_{n-1}: H n3 0/7 face (line-uniform slices residual .052005), p2 0/7 (max residual .423), S62/S65/p* 0/7; p1^2,p1^3,p1xp2,uniform all slices face.", "status":"numeric","evidence":"scripts/01_slicing_decomp.py; outputs/01_slicing_decomp.json slice_face_results."},
+    {"text":"Entropy-chain identity H(p)-n ln theta = H(w)-ln theta + sum w_a(H(p_a)-(n-1)ln theta) holds; max residual 6.66e-16.", "status":"exact-numeric","evidence":"outputs/01_slicing_decomp.json entropy_chain_residual."},
+    {"text":"Candidate weighted-slice induction R_J(p)>=sum w_a R_J(p_a) holds at all 10 tested points; surplus min .067947 (S62), H .081251, p2 .124613; same for R2/R_phi; no induction failure found, but non-face slices block face induction.", "status":"numeric","evidence":"outputs/01_slicing_decomp.json induction_table."},
+    {"text":"HxH n6 analytic: R_J=.16250242, weighted slice .08125121, surplus .08125121; slice = line-uniform(V2 nonface) x H; no P5 membership test. No amortized potential proof/exact certificate; no unconditional Theta claim.", "status":"numeric","evidence":"outputs/01_slicing_decomp.json HxH_analytic; README."}
+  ]
+}

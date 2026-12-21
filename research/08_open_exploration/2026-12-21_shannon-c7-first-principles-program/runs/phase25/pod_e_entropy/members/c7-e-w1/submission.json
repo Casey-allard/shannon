@@ -1,0 +1,62 @@
+{
+  "member": "c7-e-w1",
+  "phase": 25,
+  "task": "task-144",
+  "status": "candidate",
+  "phase25_status": "Computed 90 ordinary first-coordinate slices plus 7 factored HxH slices. 34 face (p1^2->p1, p1^3->p1^2, p1^4->p1^3, p1xp2->p2, uniform n3->uniform n2, uniform n2->uniform n1); 56 ordinary nonface +7 HxH nonface. p2 all7 slices nonface (energy excess .14650-.37852, slice R_J 0-.34957); H slices exact uniform affine lines with constant KKT slack +.05200517 and slice R_J=R2=0; HxH slices energy excess .00142412, KKT slack .00142412, R_J=.08125121, nonface; S62/S65/p*/S20 all nonface. Naive slice-face induction fails at H; no proof; no unconditional Theta claim.",
+  "target": "Phase 25: compute normalized slices p_a=p(a,.)/w_a at u1 for p1,p2,p1^2,p1^3,p1xp2,H,HxH,S62/S65/p*,uniform; test P_{n-1} membership via energy vs theta^{-(n-1)}, KKT on/off support, Fourier zeros; exact H line-slice examples, p2 slices, slice R_J/R2; quantify energy mismatch/slack.",
+  "phase25_findings": [
+    "90 ordinary first-coordinate slices computed across 14 candidates + 7 HxH factored slices. Face criterion W_{u1}^{tensor(n-1)}p_a=theta^{-(n-1)}1 all states, bad Fourier frequencies (coords all in {0,1,2,5,6} excluding zero) vanish, KKT residuals zero.",
+    "FACE (34 ordinary slices): p1^2->p1 (5/5), p1^3->p1^2 (5/5), p1^4->p1^3 (5/5), p1xp2->p2 (5/5), uniform n3->uniform n2 (7/7), uniform n2->uniform n1 (7/7). Energy excess/maxbad/KKT residual <=3e-16. p1 n1 trivial n0 slices.",
+    "NONFACE 56 ordinary +7 HxH: p2(7), p2^2(7), H u1(7), H s=.6(7), S62(7), S65(7), p*(7), S20 n2(7), HxH(7 factored). All fail face membership.",
+    "p2 slices all7 nonface: masses [.1730,.1220,.1503,.1503,.1220,.1730,.1094], supports2-4, energy excess .146503-.378519, maxbad Fourier .4881-.7717, residual maxabs .2878-.4232, on-support residual min +.0900 to -.2334 (a=2,3,6 violate KKT inequality); slice R_J=0-.349567, R2=0-.363890. a=1,4 have EC=1,R_J=R2=0 (point-mass suffix) still nonface.",
+    "H exact line slices: H={x0+2x1+3x2=0}; fixing x0=a gives (x1,x2)=(3a+2t,t) mod7, t=0..6, uniform mass1/7. On slice W2 q_a-theta^-2 1=+.052005170574916 * 1 constant; energy=theta^-2+.052005170575; maxbad Fourier1; EC=[1,1], target0, slice R_J=R2=0. H2 line formula (3a+5t,t). H s=.6 uses same q_a distributions, slice R_J=0 at own s, still nonface at u1.",
+    "HxH first-coordinate slices = q_a(line n2) tensor p_H(n3): support343, mass1/7, energy theta^-5+.00142412485046, KKT residual constant +.00142412485046 (positive strict), maxbad=1/49=.0204081633, countbad2; EC=[1,1,.587847,1,1], target .4500370470, R_J=R2=.0812512111; nonface in P5 despite strict KKT inequality.",
+    "p2^2 slices nonface: energy excess .013310-.034389, maxbad .4881-.7717; slice R_J .234696-.584263, R2 .311469-.67536; a=1,4 slice=q_a(point mass) tensor p2 gives R_J=.234696=R_J(p2), still nonface.",
+    "S62 all7 nonface: energy excess .041365-.164174, maxbad .3481-.7214, on-support KKT min -.0898 to +.0248; slice R_J .053129-.238932, R2 .07970-.29914. S65: energy excess .040867-.140342, maxbad .3421-.7062, slice R_J .053465-.232247, R2 .074064-.290768. p*: energy excess .042038-.227607, maxbad .4459-.9744, slice R_J .018358-.329918,R2 .020978-.408960. S20 n2 s=.6: energy excess .151346-.476062, slice R_J 0-.440963,R2 0-.440963; nonface.",
+    "Naive slice-face induction fails at H: H slice has slice R_J=0 while parent H R_J=.08125121; HxH slice R_J=.08125121 vs parent .16250242. Need amortized potential compensating nonface slice energy/KKT slack; no proof obtained. No invalid support-E L used; no unconditional Theta claim."
+  ],
+  "proof_attempt_steps": [
+    "Implemented normalized first-coordinate slices and face tests: energy, KKT residual on/off support, bad Fourier mask.",
+    "Evaluated 90 slices plus exact H affine line slices and factored HxH slices with additive R_J/R2.",
+    "Quantified nonface defects and slice R_J/R2; identified H slice R_J=0 with positive KKT slack as obstruction to naive induction."
+  ],
+  "missing_all_n_lemma": "Need valid amortized potential/correction for nonface slices so R_J(p)>=c n or R2/Rphi; naive slice-face induction fails at H (slice R_J=0; energy excess .052005). HxH slice .081251 vs parent .162502. No proof; no counterexample to R_J positivity; no unconditional Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "H u1 slices are nonface affine-line uniforms: constant KKT residual +.05200517, energy excess .05200517, maxbad Fourier1, slice R_J=R2=0. Thus H is exact counterexample to slice-face claim and to naive slice induction without compensation.",
+    "p2 all7 slices nonface: energy excess .14650-.37852, some on-support KKT negative, slice R_J=0-.34957. p2^2 slices nonface.",
+    "HxH slices nonface: energy excess .00142412, maxbad1/49, slice R_J=.08125121 < parent .16250242.",
+    "Only product/uniform slices are face (34/90 ordinary; HxH 0/7). S62/S65/p*/S20 all nonface."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase25/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase24.md",
+    "submission.json",
+    "submission_phase24.json",
+    "scripts/slice_study.py",
+    "outputs/slice_study.json"
+  ],
+  "claims": [
+    {
+      "text": "90 ordinary slices +7 HxH slices; 34 face exactly product/uniform types; all p2/p2^2/H/HxH/S62/S65/p*/S20 nonface",
+      "status": "exact/numeric face tests (energy, KKT, Fourier)",
+      "evidence": "scripts/slice_study.py; outputs/slice_study.json; README.md section 1"
+    },
+    {
+      "text": "H u1 exact line slices (3a+2t,t): constant KKT residual/energy excess +.052005170575, maxbad1, slice R_J=R2=0; HxH slices energy excess .00142412485, KKT slack same, maxbad1/49, slice R_J=.0812512111; nonface",
+      "status": "exact affine line formula + numeric",
+      "evidence": "outputs/slice_study.json; README.md sections 0-1"
+    },
+    {
+      "text": "p2 all7 slices nonface energy excess .14650-.37852, on-support KKT negative a=2,3,6, slice R_J 0-.34957,R2 0-.36389; p2^2 slices nonface energy excess .01331-.03439,R_J .23470-.58426",
+      "status": "numeric exact slice distributions",
+      "evidence": "outputs/slice_study.json"
+    },
+    {
+      "text": "Naive slice-face induction fails at H; no amortized potential proof; no unconditional Theta claim",
+      "status": "obstruction/open",
+      "evidence": "README.md sections 0,2"
+    }
+  ]
+}

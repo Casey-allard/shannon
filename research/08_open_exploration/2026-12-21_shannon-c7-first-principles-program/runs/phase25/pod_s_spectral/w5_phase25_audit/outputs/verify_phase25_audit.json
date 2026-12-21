@@ -1,0 +1,54 @@
+{
+  "worker": "c7-s-w5",
+  "phase": 25,
+  "task": 143,
+  "tree": "tree-6be26c8968d658d3",
+  "pass": true,
+  "audit_complete": true,
+  "supersedes": "early audit before Phase25 worker outputs",
+  "discrepancies": [],
+  "checks": {
+    "corrected_P2_base_reverified": {
+      "C0": 0.40488174868787347,
+      "p2": {"Q":0.16168445631164943,"C_full":0.6129735245949445,"target":0.22851885825987991,"R_full":0.2609146756128108},
+      "p1sq": {"Q":0.38430557936233894,"C_full":0.5037270112698415,"target":0.27572099515890475,"R_full":0.4099998068000012},
+      "uniform": {"Q":0.9591810653234484,"C_full":0.13176460102148918,"target":0.6195394524387418,"R_full":1.407198821569898},
+      "w4_vertex": {"Q":0.1599966783538732,"C_full":0.5709172725607636,"target":0.3340795624991576,"R_full":0.22643139900325726},
+      "max_diff_from_expected": 1.332e-15,
+      "face":"Wp=theta^-2 1 residual<=3.9e-16,p>=0,sum1,target=E_q[a]ln(1/u1),A1 indicator; baseline w4 vertex .159996678 < p2 .161684456; all positive no Q<0"
+    },
+    "w1_degree5_orbits": {
+      "source":"w1_handelman_d5/outputs/deg5_orbits_meta.json + deg5_orbits_members.npz",
+      "degree":5,"n_orbits":7639,"raw_members":2869685,"sizes_sum":2869685,
+      "npz":"codes len2869685 uint32, lengths len7639 int64; metadata consistent",
+      "assembly_solver":"Only orbits/members generated; no assembled degree5 LP matrix, no solver status/objective/dual/certificate in outputs at audit time (pending/timeout)."
+    },
+    "w2_level2_module": {
+      "source":"w2_higher_sos/outputs/01_module_level2.json",
+      "ansatz":"L=sigma0+sum p_i sigma_i+sum c_ij p_i p_j; G_i PSD25x25; c_ij>=0; level2 truncated degree3",
+      "gram_blocks":50,"block_size":25,"gram_variables":16250,"p_i_p_j_variables":1176,"total_variables":17426,
+      "A_shape":[2925,16250],"A_nnz":391950,"C_shape":[2925,1176],"C_nnz":372120,"Aaug_shape":[2925,17426],"Aaug_nnz":764070,
+      "solver_attempt":{"solver":"SCS","eps":1e-7,"max_iters":100000,"external_timeout_seconds":150,"observed_elapsed_seconds":120,"result":"no return; process killed at wrap; no status/objective/Gram/eigs/residual"},
+      "primal_dual_objective":null,"gap":null,"min_eig_blocks":null,"residual":null,"gram_saved":false,"certificate":false,"Farkas":null,
+      "audit":"No feasibility/infeasibility claim; SCS timeout ~120s, no cert/Gram/objective/gap."
+    },
+    "w3_alt_check": {
+      "source":"w3_alt_cert/outputs/01_alt_check.json",
+      "A_check":"Aw1=Aw4 shape2925x16250 nnz391950 diff0.0; Lw1/Lw4 maxdiff2.062e-11; L constants .959181065323",
+      "poly_identity":"10 random P2 points max abs error vs direct1.793e-13",
+      "hessian_tangent":"known uniform/p2/p1sq/w4 all eigenvalues negative (num_pos0); 100 random vertices min eig -66.280, max eig -3.765, 0 vertices with positive eig; total 104 sampled points all strictly negative tangent Hessian",
+      "interpretation":"concavity evidence only: if Hessian affine in p? (note in JSON says if all<=0 at all vertices and Hessian affine, L concave on sampled convex hull); NOT a proof of global concavity or positivity/negativity; no certificate"
+    },
+    "w4_degree_field": {
+      "source":"w4_degree_theory/outputs/01_degree_field_summary.json",
+      "orbit_counts_degree":{"0":1,"1":1,"2":10,"3":73,"4":808,"5":7639,"6":67224},
+      "raw_monomial_counts":{"0":1,"1":49,"2":1225,"3":20825,"4":270725,"5":2869685,"6":25827165},
+      "cumulative_orbit_cols":{"0":1,"1":2,"2":12,"3":85,"4":893,"5":8532,"6":75756},
+      "d5_d6_rank":"ranks not computed; d5/d6 ambient counts only",
+      "algebraic_field":"u1 cubic minpoly u^3-2u^2-u+1 residual0, discr49; theta=7/(1+2u1); W/target/C coefficients in cubic field; ln(1/u1),lnC0 transcendental need rational intervals; no exact field/interval certificate built",
+      "audit":"No exact/rational/interval certificate; degree counts consistent with w1 d5=7639."
+    },
+    "certificate_obstruction_status": "No Phase25 certificate exists: w1 d5 only orbits generated (no matrix/solver); w2 level2 SCS timeout no status/Gram/objective/gap; w1 Phase24 level1 reported CLARABEL/SCS infeasible but no dual/Farkas/polynomial cert; w3 only A/L consistency and negative tangent Hessian at 104 points (concavity evidence only, no proof); w4 theory no cert. No exact Farkas/obstruction or Q<0 candidate found.",
+    "no_finite_only_Theta_claim": true
+  }
+}

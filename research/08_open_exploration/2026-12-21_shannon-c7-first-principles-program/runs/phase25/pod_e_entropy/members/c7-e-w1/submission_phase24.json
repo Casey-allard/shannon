@@ -1,0 +1,59 @@
+{
+  "member": "c7-e-w1",
+  "phase": 24,
+  "task": "task-141",
+  "status": "candidate",
+  "phase24_status": "Exact/high-precision B1 on P2 verified: p2 B1=.1810922013516589, B2=.2261146694122318. Recomputed 1200 Phase-23-style LP vertices min B1=.1788669385; new 900 LP vertices min B1=.1725107027 (support25, index370; B2=.25454354,RJ=.28302427); 1500 mixtures min .18262228; 100 vertex-pair lines all concave-like with min endpoint .17251070; SLSQP 18 starts min .17251070. No B1<0 found. p2 remains minimum R_J=.2346965315/B2=.2261146694. No proof/SOS/interval cert over P2; no unconditional Theta claim.",
+  "target": "Phase 24: exact/high-precision B1 evaluator on P2; recompute Phase23 LP vertices/samples; new vertices/mixtures/lines/SLSQP/Powell/multistart for B1<0 or below prior min .17877708; report coverage/minima.",
+  "phase24_findings": [
+    "B1=2-EC0-EC1-target; exact Q(u) p2 high precision: EC0=.7397222877822244, EC1=.8506666526062364, target=.22851885825988036, B1=.1810922013516589, B2=.2261146694122318, R_J=.2346965314568119, R2=.311468746. Fast evaluator validated; B2>=B1 and RJ>=B2 on 1200/1200 rows.",
+    "Regenerated Phase23-style 1200 unique LP vertices (seed2301): min B1=.1788669385 at index739 support25 EC=[.64074169,.84537219], B2=.25535509,RJ=.27808799; no negative; hierarchy passes all. Lead read-only sample min .17877708 also positive; both below p2 B1 .18109220.",
+    "New 900 unique random LP vertices (seed2401): min B1=.1725107027 at index370 support25 EC=[.61120895,.88639018], B2=.25454354,RJ=.28302427. This lowers sampled B1 min but p2 remains minimum B2/RJ. No negative B1.",
+    "1500 random convex mixtures of low/high-B1 vertices and uniform: min B1=.1826222781 (EC [.73881875,.84870031],B2 .22817590,RJ .23689314), no negatives. 100 random vertex-pair lines (11 points): 100/100 concave-like (midpoint>=chord average), min at endpoint .17251070.",
+    "SLSQP B1 multistart 18 starts over p=uniform+B y, p>=0: min .1725107027 same support25 vertex, minp -1.7e-16; no below-zero. No new lower B1; no negative.",
+    "No proof over all P2; no SOS/Handelman/interval certificate; concavity only sampled 100/100. B1>=0 on P2 would imply B2,RJ>0 on P2 only, not all-n/window (B1 fails at H n3,HxH). No unconditional Theta claim."
+  ],
+  "proof_attempt_steps": [
+    "Exact Q(u) EC triples and 70-digit Decimal evaluation of p2 B1/B2.",
+    "Regenerated Phase23-style 1200 LP vertices and evaluated B1/B2/RJ; checked hierarchy.",
+    "Generated 900 new vertices, 1500 mixtures, 100 lines; SLSQP multistart 18 starts; searched B1<=0/below min.",
+    "Found new sampled B1 min .1725107027 but B2/RJ remain higher than p2; no global proof."
+  ],
+  "missing_all_n_lemma": "Prove B1>=0 on all P2 (dim24), or exact min-at-vertex/concavity/SOS/interval; not proved. Even P2 B1>=0 would not prove all-n/window positivity; missing global R_J/B2/R2/Rfull uniform lower bound. No counterexample; no unconditional Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "No B1<=0 in 1200+900 vertices, 1500 mixtures, 100 lines, 18 SLSQP starts; sampled min .1725107027 >0.",
+    "p2 remains min B2 .2261146694 / R_J .2346965315; new B1 min support25 has B2 .25454354,RJ .28302427.",
+    "B1 is below zero at H n3/HxH but those are not P2; P2-only proof would not cover them."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase24/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase23.md",
+    "submission.json",
+    "submission_phase23.json",
+    "scripts/b1_p2_search.py",
+    "outputs/b1_p2_search.json"
+  ],
+  "claims": [
+    {
+      "text": "p2 exact/high precision B1=.1810922013516589,B2=.2261146694122318; EC0=.7397222877822244,EC1=.8506666526062364,target=.22851885825988036",
+      "status": "exact Q(u) + 70-digit Decimal",
+      "evidence": "scripts/b1_p2_search.py; outputs/b1_p2_search.json"
+    },
+    {
+      "text": "1200 regenerated Phase23-style LP vertices min B1 .1788669385 support25; no negative; B2>=B1 and RJ>=B2 all rows",
+      "status": "numeric vertex scan",
+      "evidence": "outputs/b1_p2_search.json"
+    },
+    {
+      "text": "New 900 LP vertices min B1 .1725107027 support25 B2 .25454354,RJ .28302427; 1500 mixtures min .18262228; 100 lines concave-like min endpoint .17251070; SLSQP 18 starts min .17251070; no negative",
+      "status": "numeric search; sampled not exhaustive",
+      "evidence": "outputs/b1_p2_search.json; README.md sections 0-1"
+    },
+    {
+      "text": "p2 remains minimum R_J/B2; no proof over P2; no SOS/interval cert; no unconditional Theta claim",
+      "status": "open/candidate",
+      "evidence": "README.md sections 0,2; submission.json"
+    }
+  ]
+}

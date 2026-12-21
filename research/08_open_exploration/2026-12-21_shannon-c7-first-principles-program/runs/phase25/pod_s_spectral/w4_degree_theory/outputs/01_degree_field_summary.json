@@ -1,0 +1,71 @@
+{
+  "P2": {
+    "vars": 49,
+    "face_dim": 24,
+    "symmetry_group_order": 392,
+    "orbit_counts_degree": {
+      "0": 1,
+      "1": 1,
+      "2": 10,
+      "3": 73,
+      "4": 808,
+      "5": 7639,
+      "6": 67224
+    },
+    "raw_monomial_counts": {
+      "0": 1,
+      "1": 49,
+      "2": 1225,
+      "3": 20825,
+      "4": 270725,
+      "5": 2869685,
+      "6": 25827165
+    },
+    "cumulative_orbit_cols": {
+      "0": 1,
+      "1": 2,
+      "2": 12,
+      "3": 85,
+      "4": 893,
+      "5": 8532,
+      "6": 75756
+    },
+    "phase23_Handelman_ranks": {
+      "d3": 12,
+      "d4": 81
+    },
+    "columns_d3": 85,
+    "columns_d4": 893,
+    "note": "degree5=7639 cols (cum8532), degree6=67224 cols (cum75756); ranks d5/d6 not computed. LP d3/d4 infeasible; level1 SOS quadratic module infeasible (Phase24 w1)."
+  },
+  "linear_certificates": {
+    "d3": "LP infeasible, rank12, Farkas bTy=-.165119,max_t=-.200826",
+    "d4": "LP infeasible, rank81, Farkas bTy=-.00137178,max_t=-.012844; rational y/1000 on stored float A,b",
+    "level1_SOS": "CLARABEL infeasible145.6s; SCS infeasible25.3s; no Gram/dual saved"
+  },
+  "algebraic_field": {
+    "u1": 0.5549581320873712,
+    "minpoly": "u^3 - 2u^2 - u + 1",
+    "residual": 0.0,
+    "degree": 3,
+    "discriminant": 49,
+    "theta": 3.317667207394095,
+    "theta_expr": "7/(1+2u1)",
+    "log1_over_u1": 0.5888626057616796,
+    "basis": "{1,u,u^2}; u^3=2u^2+u-1",
+    "note": "W entries and polynomial coefficients for target/C lie in cubic field Q(u1); C0* rational approximation; ln(1/u1),ln C0* transcendental enclosed by rational intervals. Exact verification needs field/interval arithmetic."
+  },
+  "margin_structure": {
+    "sampled_min_L": 0.159996678354,
+    "location": "support23 P2 vertex",
+    "coefficients": "L range [-59.691066,65.948726], L_const .959181065",
+    "implication": "margin is O(.16)=16% relative to L_const; degree3/4 orbit-sum Handelman & level1 SOS fail due rank/multiplier limitations, not because L negative on samples. Higher-degree or higher-module SOS/multiplier needed."
+  },
+  "strategies": [
+    "Handelman d5/d6: columns 7639/67224 ambient; symmetry G2 order392; rank unknown; LP may be large but structured; try sparse column generation/selected multipliers rather than full.",
+    "higher quadratic module: p_i multipliers of degree2 with SOS degree2/3 (degree4/5 identities) or SOS degree3; G2-equivariant/invariant Gram averaging reduces PSD blocks.",
+    "denominator/rational: round any feasible Gram/G coefficients to denominator D; verify identity in Q(u1) interval arithmetic; use exact rational LDL PSD; residual vs margin .16 should allow coarse D.",
+    "analytic decomposition: try express L via p_x\u22650 and Wp=m; e.g. entropy/collision inequalities; no explicit decomposition found; P2 margin large."
+  ],
+  "verification_design": "If Gram/c provided: (i) convert to rationals; (ii) enforce symmetry average; (iii) exact rational LDL on PSD blocks; (iv) compute polynomial identity residual in interval extension of Q(u1) with log enclosures; (v) residual bounds vs p_i(z) ranges on compact P2 (max p_i\u2264m? sum) to conclude L>=0 rigorously."
+}

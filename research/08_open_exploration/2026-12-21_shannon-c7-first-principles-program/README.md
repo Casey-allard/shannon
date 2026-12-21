@@ -156,6 +156,10 @@ Dated entries, newest last. Record negative results too.
   wrong. Corrected n=2 level-1 SOS SDP numerically infeasible (CLARABEL,SCS),
   no certificate/dual gap. B1 positive wider samples (min .1703205), no
   proof. Pod V: 27 entries, 0 claims. See `PHASE24_SYNTHESIS.md`.
+- **2026-12-21 18:46 EST (Phase 25)** — Slice-face claim refuted; naive
+  slicing induction false at nonproducts, no amortized potential. Higher-
+  degree P2 attempts: level2 SOS timeout, d5 Handelman incomplete, no cert.
+  Pod V: 28 entries, 0 claims. See `PHASE25_SYNTHESIS.md`.
 
 ## Claims
 
