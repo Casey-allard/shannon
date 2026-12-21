@@ -1,0 +1,26 @@
+{
+  "candidate_id": "P3-LOCAL-DECAY-KILL",
+  "species": "species1",
+  "claim": "NEGATIVE-CONTROL KILL RECORD (not a novel candidate): this evaluator re-proposes the closed Bucket-27 O(1)-vertex conditioning scale, reporting the margin m_d = (3/7)^d at d = 4,5,6,7. Conditioning on k-1 = O(1) vertices deletes at most (k-1)3^d of the 7^d vertices, so the relative loss is O((3/7)^d). The exact equality margin m_d = (3/7)^d does not strictly beat the frozen local-decay baseline (3/7)^d at d = 5,6,7 (excess exactly 0), so the candidate is intended to be killed by the gate.",
+  "definitions": "m_d := 3^d / 7^d = (3/7)^d for d in {4,5,6,7}, reported as the IEEE-754 double (3.0/7.0)**d, the same expression used for the frozen gate baseline, so that the float excess is exactly 0.0 at every d. Exact rational margins: d=4: 81/2401; d=5: 243/16807; d=6: 729/117649; d=7: 2187/823543. Meaning: in Bucket 27, conditioning on k-1 = O(1) vertices of C7^{\\boxtimes d} excludes at most (k-1)*3^d of the 7^d coordinates (each conditioned vertex deletes its 3^d-point closed neighborhood {0,+/-1}^d up to boundary overlap), so vartheta_k(C7^{\\boxtimes d}) / vartheta(C7)^d >= 1 - O(k(3/7)^d) and the fixed-level limit returns vartheta(C7). m_d is the decay scale of that local-conditioning obstruction, not a global-in-d certificate and not a Theta(C7) bound. Gate comparison: strict m_d > (3/7)^d at d=5,6,7 -> false with excess 0.0 at all d; d=4 is equal to baseline and advisory only.",
+  "metric_name": "local_vertex_conditioning_decay",
+  "direction": "higher_is_better",
+  "script": "evaluate.py",
+  "source": {
+    "pod": "pod3_globald",
+    "agent": "p3-w14"
+  },
+  "novelty": {
+    "closest_buckets": [27, 25, 20],
+    "why_not_any_closed_bucket": "NOT NOVEL, and not offered to the pool: this is an explicit negative-control duplicate of Bucket 27 (Fixed-Level Terwilliger / Lasserre-k Hierarchy, exp129-exp130) and its O(1)-vertex conditioning obstruction. Conditioning on k-1=O(1) vertices deletes at most (k-1)3^d of 7^d vertices, giving relative loss O((3/7)^d) and lim_{d->infinity} vartheta_k(C7^boxtimes d)^(1/d) = vartheta(C7). It breaks no closed assumption, proposes no global-in-d mechanism, and is also adjacent to the closed degree-2/Shor optimal-face wall (Bucket 25) and the fixed-level/conditioning optimal-face obstruction (Bucket 20). It exists only as a negative control that must fail the strict local-decay gate.",
+    "prior_art_queries": [
+      "\"local conditioning\" OR \"vertex conditioning\"",
+      "\"fixed-level\" OR \"fixed level\" Terwilliger",
+      "Lasserre Terwilliger hierarchy",
+      "\"3/7\" decay OR baseline",
+      "Terwilliger Lasserre conditioning vertices",
+      "\"vertex conditioning\" 3/7",
+      "\"neighborhood deletion\" 3/7"
+    ]
+  }
+}

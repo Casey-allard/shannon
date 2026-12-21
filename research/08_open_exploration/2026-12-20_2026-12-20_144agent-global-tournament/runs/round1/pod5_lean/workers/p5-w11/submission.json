@@ -1,0 +1,52 @@
+{
+  "agent": "p5-w11",
+  "pod": "pod5_lean",
+  "subteam": "lemma_library_independence_monotonicity",
+  "claim": "For simple graphs G H on the same finite vertex type V with G.Adj ⊆ H.Adj (pointwise), Lean 4 proves α(H) ≤ α(G) (indepNum_anti_mono), edge inclusion strongPow G d ⊆ strongPow H d for all d (strongPow_anti_mono), α(H^⊠d) ≤ α(G^⊠d) for all d (strongPow_indepNum_anti_mono), and Θ(H) ≤ Θ(G) (shannonCapacity_anti_mono); a weaker finite-power-hypothesis reduction shannonCapacity_anti_mono_of_indepNum_le is also proved.",
+  "status": "proved (Lean)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": [],
+  "lean_file": "IndependenceMonotonicity.lean",
+  "outputs": ["IndependenceMonotonicity.lean.compile.log"],
+  "files": [
+    "README.md",
+    "IndependenceMonotonicity.lean",
+    "IndependenceMonotonicity.lean.compile.log",
+    "submission.json"
+  ],
+  "theorems": [
+    "ShannonC7.indepNum_anti_mono",
+    "ShannonC7.strongPow_anti_mono",
+    "ShannonC7.strongPow_indepNum_anti_mono",
+    "ShannonC7.strongPowPi_anti_mono",
+    "ShannonC7.strongPowPi_indepNum_anti_mono",
+    "ShannonC7.shannonCapacity_anti_mono_of_indepNum_le",
+    "ShannonC7.shannonCapacity_anti_mono"
+  ],
+  "compile": {
+    "toolchain": "Lean 4 / Mathlib v4.32.2 (staged cache)",
+    "cwd": "research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod5_lean/staging",
+    "command": "lake env lean ../workers/p5-w11/IndependenceMonotonicity.lean",
+    "exit_code": 0,
+    "warnings": 0,
+    "axioms": {
+      "ShannonC7.indepNum_anti_mono": ["propext", "Classical.choice", "Quot.sound"],
+      "ShannonC7.strongPow_anti_mono": ["propext", "Classical.choice", "Quot.sound"],
+      "ShannonC7.strongPow_indepNum_anti_mono": ["propext", "Classical.choice", "Quot.sound"],
+      "ShannonC7.strongPowPi_anti_mono": ["propext"],
+      "ShannonC7.strongPowPi_indepNum_anti_mono": ["propext", "Classical.choice", "Quot.sound"],
+      "ShannonC7.shannonCapacity_anti_mono_of_indepNum_le": ["propext", "Classical.choice", "Quot.sound"],
+      "ShannonC7.shannonCapacity_anti_mono": ["propext", "Classical.choice", "Quot.sound"]
+    }
+  },
+  "sha256": {
+    "IndependenceMonotonicity.lean": "94a82852fb4523b274867b3b22a2b5684248e5336c40eaa46f96591d8ffb63e4"
+  },
+  "falsifier": "Re-run `lake env lean IndependenceMonotonicity.lean` on the pinned Mathlib v4.32.2 staging tree: any kernel error, `sorryAx`, or axiom outside {propext, Classical.choice, Quot.sound} refutes the formal claim. A finite graph pair G ≤ H on a common vertex type with α(H) > α(G) would refute the mathematical statement, but is impossible since every H-independent set is G-independent.",
+  "prior_art": "grep over ShannonC7/ found existing `ShannonC7.shannonCapacity_mono_cohom` (StructuralBounds.lean:1519) for a graph homomorphism Gᶜ →g Hᶜ, and `indepNum_mul_le`, `strongPow_indepNum_eq_pi`, `shannonCapacity_le` in Defs. The new `shannonCapacity_anti_mono` is the identity-homomorphism specialization of mono_cohom to a common vertex type with G ≤ H; the submitted proof is self-contained against ShannonC7.Defs only and adds the independently useful edge-level/strong-power/Pi lemmas and the finite-power reduction. No declaration named indepNum_anti_mono, strongPow_anti_mono, or shannonCapacity_anti_mono exists in ShannonC7/.",
+  "closed_bucket_check": {
+    "closest_buckets": [],
+    "why_not_closed": "Not an upper-bound candidate or mechanism; this is a reusable monotonicity reduction formalized in Lean. No closed bucket (1-28) is invoked, revived, or claimed to be broken."
+  }
+}

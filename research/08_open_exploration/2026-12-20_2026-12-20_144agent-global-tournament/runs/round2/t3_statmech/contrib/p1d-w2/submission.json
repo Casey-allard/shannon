@@ -1,0 +1,25 @@
+{
+  "agent": "p1d-w2",
+  "pod": "pod1_transplant",
+  "subteam": "statistical_mechanics",
+  "workstream": "T-3 Round 2 (ORD-6)",
+  "claim": "No entropy-based statistical-mechanics functional tested here (positive annealed hard-core entropy, Tsallis/Renyi q-log deformation, signed Mobius/edge-inclusion-exclusion entropy, signed Shearer, Korner/graph entropy, complex Gibbs, BP/loop correction) produces a valid all-d upper bound below vartheta(C7) or a Vrana asymmetric spectral point. Three concrete candidates were evaluated exactly on all 14 current-gate (2026-12-20-v7) graphs and all fail v7: annealed phi_lambda at lambda=500 fails monotonicity (Cbar7>C5 plus v7 P3<=Kbar_2, C4<=Kbar_2, P6<=Kbar_3) and submultiplicativity on C5_sq,C7_sq; Tsallis q-log at q=2,lambda=100 fails 19 anchors/validity checks; signed IE r=2,lambda=2 fails C7<theta (12.54279>>3.31767) and monotonicity. Exact obstruction: Z(Cbar7,lambda)=1+7lambda+7lambda^2 > 1+5lambda+5lambda^2=Z(C5,lambda) for all lambda>0, so every increasing-log entropy transform reverses Gate0 monotonicity Cbar7<=C5; positive Z is supermultiplicative Z_{G box H}>=Z_G Z_H; C7<theta (lambda>463.677) and C7_sq<=C7^2 (lambda<182.685) windows are disjoint; signed r=1 truncation gives negative Z on all graphs with >=3 edges and r=2 overestimates Z (C7 true 127 vs truncated 5967); positive Shearer/Korner/complement entropy collapses to fractional clique cover 3.5>theta(C7).",
+  "status": "killed",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": ["script.py", "candidates/annealed_entropy_500/evaluate.py", "candidates/tsallis_qlog_q2_l100/evaluate.py", "candidates/signed_ie_r2_l2/evaluate.py"],
+  "outputs": ["output.json", "run_log.txt", "run_stderr.txt", "candidates/annealed_entropy_500/output.json", "candidates/annealed_entropy_500/gate_result.json", "candidates/tsallis_qlog_q2_l100/output.json", "candidates/tsallis_qlog_q2_l100/gate_result.json", "candidates/signed_ie_r2_l2/output.json", "candidates/signed_ie_r2_l2/gate_result.json"],
+  "files": ["README.md", "commands.log", "submission.json"],
+  "candidate_dirs": [
+    {"dir": "candidates/annealed_entropy_500", "candidate_id": "T3-P1D-W2-ANNEALED-ENTROPY-500", "gate_version": "2026-12-20-v7", "passed": false, "failed_checks": ["gate0.monotonicity.Cbar7_le_C5", "gate0.monotonicity.P3_le_Kbar_2", "gate0.monotonicity.C4_le_Kbar_2", "gate0.monotonicity.P6_le_Kbar_3", "gate1.submultiplicative.C5_sq", "gate1.submultiplicative.C7_sq"]},
+    {"dir": "candidates/tsallis_qlog_q2_l100", "candidate_id": "T3-P1D-W2-TSALLIS-QLOG-Q2-L100", "gate_version": "2026-12-20-v7", "passed": false, "failed_count": 19},
+    {"dir": "candidates/signed_ie_r2_l2", "candidate_id": "T3-P1D-W2-SIGNED-IE-R2-L2", "gate_version": "2026-12-20-v7", "passed": false, "failed_checks": ["gate0.monotonicity.Cbar7_le_C5", "gate0.monotonicity.P3_le_Kbar_2", "gate0.monotonicity.C4_le_Kbar_2", "gate0.monotonicity.P6_le_Kbar_3", "gate3.C7_below_vartheta"]}
+  ],
+  "falsifier": "An explicit entropy-based (signed-cancellation or positive hard-core) functional with a global definition and closure proof satisfying all v7 inequalities with C5>=sqrt(5), C7<vartheta(C7), Cbar7>1+sec(pi/7), and not collapsing to a closed Bucket 1-28 engine. For the exact computation: rerun script.py or any candidate evaluate.py and compare exact independence polynomials, spectra, and gate results; an arithmetic or polynomial mismatch would refute it.",
+  "closed_bucket_check": {
+    "closest_buckets": [7, 1, 9, 3, 28, 14],
+    "why_not_closed": "This is a negative T-3 entropy audit plus three failed gate records, not a re-proposal of a closed engine. Each route is explicitly mapped to the closed assumption it hits: Bucket 7 (entropic/tree-locality, hard-core pressure), Bucket 1 (nonnegative Shearer/fractional clique cover 3.5, signed clique LP collapses to alpha), Bucket 9 (Renyi continuum >=vartheta, Fourier saddle), Bucket 3 (positivity/PSD), Bucket 28 (Lee-Yang zeros/chiral flux, low-fugacity blindness). No closed assumption is broken by the tested candidates; all fail v7. The only unsealed direction named is map Door 7 (high-fugacity nonconvex chiral Guerra/AS2/1RSB), with no candidate claimed."
+  },
+  "exact_values_note": "Independence polynomials, adjacency spectra, candidate values and exact Z integers are in output.json (graphs, candidate_A/B/C sections) and each candidate output.json. All three gate_result.json files record gate_version 2026-12-20-v7, passed false, exit code 2; candidates were rerun after the mid-run v6->v7 gate update.",
+  "notes": "No all-d proof, no survivor, no corridor move. Only own Round-2 directory written; Round-1 frozen; no __pycache__ or binaries."
+}

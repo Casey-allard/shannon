@@ -1,0 +1,1745 @@
+                                          Probabilistic refinement of the asymptotic spectrum of graphs
+                                                                                     Péter Vrana1,2
+                                              1
+                                                  Institute of Mathematics, Budapest University of Technology and Economics,
+                                                                  Egry József u. 1., Budapest, 1111 Hungary.
+                                                      2
+                                                        MTA-BME Lendület Quantum Information Theory Research Group
+
+
+
+
+arXiv:1903.01857v1 [math.CO] 5 Mar 2019
+                                                                                     March 6, 2019
+
+
+                                                                                         Abstract
+                                                       The asymptotic spectrum of graphs, introduced by Zuiddam (arXiv:1807.00169,
+                                                   2018), is the space of graph parameters that are additive under disjoint union, multi-
+                                                   plicative under the strong product, normalized and monotone under homomorphisms
+                                                   between the complements. He used it to obtain a dual characterization of the Shan-
+                                                   non capacity of graphs as the minimum of the evaluation function over the asymptotic
+                                                   spectrum and noted that several known upper bounds, including the Lovász number
+                                                   and the fractional Haemers bounds are in fact elements of the asymptotic spectrum
+                                                   (spectral points).
+                                                       We show that every spectral point admits a probabilistic refinement and character-
+                                                   ize the functions arising in this way. This reveals that the asymptotic spectrum can be
+                                                   parameterized with a convex set and the evaluation function at every graph is logarith-
+                                                   mically convex. One consequence is that for any incomparable pair of spectral points
+                                                   f and g there exists a third one h and a graph G such that h(G) < min{f (G), g(G)},
+                                                   thus h gives a better upper bound on the Shannon capacity of G. In addition, we show
+                                                   that the (logarithmic) probabilistic refinement of a spectral point on a fixed graph is
+                                                   the entropy function associated with a convex corner.
+
+
+                                          1        Introduction
+                                          The Shannon capacity of a graph G is [Sha56]
+                                                           q
+                                               Θ(G) = lim n α(Gn ),                                                                         (1)
+                                                            n→∞
+
+                                          where α denotes the independence number and Gn is the nth strong power (see Section 2
+                                          for definitions). In the context of information theory, the optimal rate of zero-error commu-
+                                          nication over a noisy classical channel is equal to the Shannon capacity of its confusability
+                                          graph.
+                                              In [Zui18] Zuiddam introduced the asymptotic spectrum of graphs as follows. Let G
+                                          denote the set of isomorphism classes of finite undirected simple graphs. The asymptotic
+                                          spectrum of graphs ∆(G) is the set of functions f : G → R≥0 which satisfy for all G, H ∈ G
+
+                                          (S1) f (G t H) = f (G) + f (H) (additive under disjoint union)
+
+                                          (S2) f (G  H) = f (G)f (H) (multiplicative under the strong product)
+
+                                          (S3) if there is a homomorphism H → G between the complements then f (H) ≤ f (G)
+
+                                                                                             1
+(S4) f (K1 ) = 1.
+Elements of ∆(G) are also called spectral points. Using the theory of asymptotic spectra,
+developed by Strassen in [Str88], he found the following characterization of the Shannon
+capacity:
+
+      Θ(G) = min f (G).                                                                   (2)
+              f ∈∆(G)
+
+A number of well-studied graph parameters turn out to be spectral points: the Lovász
+theta number ϑ(G) [Lov79], the fractional clique cover number χf (G), the complement of
+the projective rank ξ f (G) = ξf (G) [CMR+ 14], and the fractional Haemers bound HfF (G)
+over any field F [Hae78, Bla13, BC18]. The latter gives rise to an infinite family of distinct
+points. χf (G) is also the maximum of the spectral points. In fact, both this and eq. (2)
+remains true if we allow optimization over the larger set of functions subject only to
+properties (S2) to (S4) [Fri17, 8.1. Example].
+    In [CK81] Csiszár and Körner introduced a refinement of the Shannon capacity, im-
+posing that the independent set consists of sequences with the same frequency for each
+vertex of G, in the limit approaching a prescribed probability distribution P on the vertex
+set V (G). Their definition is equivalent to
+                              q
+      Θ(G, P ) = lim lim sup n α(Gn [TBn (P ) ]),                                        (3)
+                    →0 n→∞
+
+where TBn (P ) ⊆ V (G)n is the set of those sequences whose type (empirical distribution) is
+-close to P and Gn [TBn (P ) ] is the subgraph induced by this subset. Some properties are
+more conveniently expressed in terms of C(G, P ) = log Θ(G, P ), which is also called the
+Shannon capacity.
+    In information theory, the independent sets in a type class are constant composition
+codes for zero-error communication, while similar notions in graph theory are sometimes
+called probabilistic refinements or “within a type” versions. To avoid proliferation of nota-
+tions, we adopt the convention that graph parameters and their probabilistic refinements
+(defined using strong products) are denoted with the same symbol, even if alternative
+notation is in use elsewhere.
+    The aim of this paper is to gain a better understanding of ∆(G) by studying the
+probabilistic refinements of spectral points, focusing on those properties which follow from
+properties (S1) to (S4) and thus are shared by all of them. Some of these properties were
+already known to be true for specific ones.
+
+1.1   Results
+Before stating the main results we introduce some terminology. A probabilistic graph
+(G, P ) is a nonempty graph G together with a probability measure P on V (G) (nota-
+tion: P ∈ P(V (G))). Two probabilistic graphs are isomorphic if there is an isomorphism
+between the underlying graphs that is measure preserving. Let Gprob denote the set of
+isomorphism classes of probabilistic graphs.
+Theorem 1.1. Let f ∈ ∆(G). Then for any probabilistic graph (G, P ) the limit
+                             q
+    f (G, P ) := lim lim sup n f (Gn [TBn (P ) ])                                       (4)
+                    →0 n→∞
+
+exists. Consider F (G, P ) = log f (G, P ) as a function F : Gprob → R. It satisfies the
+following properties:
+
+                                              2
+(P1) for any graph G the map P 7→ F (G, P ) is concave
+
+(P2) if G, H are graphs and P ∈ P(V (G) × V (H)) then
+
+           F (G  H, P ) ≤ F (G, PG ) + F (H, PH ) ≤ F (G  H, P ) + I(G : H)P          (5)
+
+     where PG , PH denote the marginals of P on V (G) and V (H), I(G : H)P = H(PG )+
+     H(PH ) − H(P ) is the mutual information with H(P ) the Shannon entropy
+
+(P3) if G, H are graphs, PG ∈ P(V (G)), PH ∈ P(V (H)) and p ∈ [0, 1] then
+
+           F (G t H, pPG ⊕ (1 − p)PH ) = pF (G, PG ) + (1 − p)F (H, PH ) + h(p)         (6)
+
+     where h(p) = −p log p − (1 − p) log(1 − p)
+
+(P4) if ϕ : H → G is a homomorphism and P ∈ P(V (H)) then F (H, P ) ≤ F (G, ϕ∗ (P ))
+
+and f can be recovered as f (G) = maxP ∈P(V (G)) f (G, P ).
+
+   Unsurprisingly, it turns out that the following counterpart of eq. (2) for probabilistic
+graphs is true:
+
+     Θ(G, P ) = min f (G, P ).                                                          (7)
+                 f ∈∆(G)
+
+   We prove the following converse to Theorem 1.1.
+
+Theorem 1.2. Let F : Gprob → R be a map satisfying properties (P1) to (P4). Consider
+the function f : G → R≥0
+              (
+                maxP ∈P(V (G)) 2F (G,P ) if G is nonempty
+      f (G) =                                                                    (8)
+                0                        if G is empty.
+
+Then f ∈ ∆(G) and its logarithmic probabilistic refinement is F .
+
+    Theorems 1.1 and 1.2 set up a bijection between ∆(G) and the set of functions satisfying
+properties (P1) to (P4). The inequalities defining the latter are affine, therefore it is a
+convex subset of the space of all functions on Gprob . Translating back to functions on G,
+it follows that e.g. the graph parameter
+                              q
+        f1/2 (G) = max         ϑ(G, P )HfF2 (G, P )
+                  P ∈P(V (G))
+                                       q                                                 (9)
+                 = max lim lim        2n      n    n     F2  n  n
+                                         ϑ(G [TB (P ) ])Hf (G [TB (P ) ])
+                 P ∈P(V (G)) →0 n→∞
+
+is an element of ∆(G). Moreover, the function f 7→ log f (G) is the maximum of affine
+functions for any fixed graph G, therefore it is convex. This allows us to find examples
+of graphs where a combined function like in eq. (9) gives a strictly better bound than the
+two spectral points involved.
+    In addition, we prove analogues of some of the properties that were previously known
+for specific spectral points. These include subadditivity with respect to the intersection;
+the value on the join of two graphs; and a characterization of multiplicativity under the
+lexicographic product. We introduce for each spectral point a complementary function
+and find a characterization of the Witsenhausen rate [Wit76] and of the complementary
+graph entropy [KL73].
+
+                                             3
+    The probabilistic refinement of the fractional clique cover number (also known as
+the graph entropy of the complement) is the entropy with respect to the vertex packing
+polytope [CKL+ 90]. Similarly, the probabilistic refinement of the Lovász number is also
+the entropy with respect to a convex corner [Mar93], called the theta body [GLS86]. We
+show that this property is shared by every spectral point, and give another characterization
+of the probabilistic refinements as the entropy functions associated with certain convex
+corner-valued functions on G.
+
+1.2    Organization of this paper
+In Section 2 we collect basic definitions and facts from graph theory and information
+theory, in particular those which are central to the method of types. Section 3 contains
+the proof of Theorems 1.1 and 1.2. In Section 4 we discuss a number of properties that
+have been known for specific spectral points and are true for all (or at least a large subset)
+of them. These include subadditivity under intersection of graphs with common vertex set
+and the behaviour under graph join and lexicographic product. We also put some notions
+related to graph entropy and complementary graph entropy into our more general context.
+In Section 5 we connect our results to the theory of convex corners.
+
+
+2     Preliminaries
+Every graph in this paper is assumed to be a finite simple undirected             graph. The vertex
+set of a graph G is V (G) and its edge set is E(G) ⊆ V (G)
+                                                                      
+                                                                        . The complement   G is the
+                                                            V (G)
+                                                                   2
+graph with the same vertex set and edge set E(G) = 2 \E(G). Given a graph G and a
+subset S ⊆ V (G) the induced subgraph G[S] is the graph with vertex set V (G[S]) = S and
+edge set E(G[S]) = E(G)∩ S2 . We write G ⊆ G0 when V (G) = V (G0 ) and E(G) ⊆ E(G0 ).
+This is a partial order and the complement operation is order reversing. The complete
+graph on a set S is KS , for S = [n] the notation is simplified to Kn .
+    For graphs G and H the disjoint union G t H has vertex set V (G) t V (H) and
+edge set E(G) t E(H). The strong product G  H has vertex set V (G) × V (H) and
+{(g, h), (g 0 , h0 )} ∈ E(G  H) iff ({g, g 0 } ∈ E(G) or g = g 0 ) and ({h, h0 } ∈ E(H) or h = h0 )
+but (g, h) 6= (g 0 , h0 ). The join and the costrong product are
+
+      G+H =GtH                                                                                 (10)
+       G ∗ H = G  H.                                                                          (11)
+
+We use the notation Gn = GG· · ·G (n operands), and similarly for other associative
+binary operations. The lexicographic product G ◦ H has vertex set V (G) × V (H) and
+{(g, h), (g 0 , h0 )} ∈ E(G  H) iff {g, g 0 } ∈ E(G) or (g = g 0 and {h, h0 } ∈ E(H)). The
+lexicographic product satisfies G ◦ H = G ◦ H and the three types of products are ordered
+as G  H ⊆ G ◦ H ⊆ G ∗ H.
+    A graph homomorphism ϕ : G → H is a function ϕ : V (G) → V (H) such that
+{g, g 0 } ∈ E(G) =⇒ {ϕ(g), ϕ(g 0 )} ∈ E(H) for all g, g 0 ∈ V (G). An isomorphism is
+a homomorphism which is a bijection between the vertex sets and its inverse is also a
+homomorphism. G and H are isomorphic if there is an isomorphism between them. The
+set of isomorphism classes of graphs is denoted by G. The set of isomorphisms G → G is
+Aut(G). We write H ≤ G if there is a homomorphism ϕ : H → G. In particular, G[S] ≤ G
+for any S ⊆ V (G), because the inclusion of an induced subgraph is a homomorphism and
+passing to induced subgraphs commutes with complementation.
+
+
+                                                 4
+P A probability distribution P on a finite set X −1is a function P : X → [0, 1] satisfying
+  x∈X P (x) = 1. The support of P is supp P = P      ((0, 1]). For n ∈ N>0 , P is said to be
+an n-type if nP (x) ∈ N for all x ∈ X . The set of probability distributions on X will be
+denoted by P(X ), the set of n-types by Pn (X ) and
+                   ∞
+                   [
+      PQ (X ) =         Pn (X ).                                                         (12)
+                  n=1
+The latter is a dense subset of P(X ), equipped with the subspace topology from the
+Euclidean space RX . B (P ) denotes the open -ball in P(X ) centered at P with respect
+to the total variation distance.
+    For an n-type P ∈ Pn (X ) the type class TPn ⊆ X n is the set of strings in which x occurs
+exactly nP (x) times for all x ∈ X . More generally, for a subset U ⊆ P(X ) we define
+                [
+      TUn =            TPn .                                                              (13)
+              P ∈U ∩Pn (X )
+
+The number of type classes satisfies |Pn (X )| ≤ (n + 1)|X | [CK11, Lemma 2.2].
+   The (Shannon) entropy of a probability distribution P ∈ P(X ) is
+               X
+     H(P ) = −     P (x) log P (x),                                                      (14)
+                    x∈X
+where log is to base 2 and by convention 0 log 0 = 0 (justified by continuous extension). A
+special case is the entropy of a Bernoulli distribution, h(p) = −p log p − (1 − p) log(1 − p).
+When P ∈ Pn (X ) we have the cardinality estimates [CK11, Lemma 2.3]
+           1
+                  2nH(P ) ≤ |TPn | ≤ 2nH(P ) .                                           (15)
+      (n + 1)|X |
+The relative entropy between two Bernoulli distributions is d(pkq) = p log pq +(1−p) log 1−p
+                                                                                         1−q ,
+which satisfies d(pkq) ≥ 0.
+   When X and Y are finite sets and P ≡ PXY ∈ P(X × Y), the distributions PX ∈ P(X )
+and PY ∈ P(Y) given by
+                X                                         X
+     PX (x) =       P (x, y)                    PY (x) =       P (x, y)                  (16)
+                  y∈Y                                      x∈X
+
+are called the marginals of P . The mutual information is I(X : Y )P = H(PX ) + H(PY ) −
+H(P ). PX ⊗ PY denotes the probability distribution on X × Y given by (PX ⊗ PY )(x, y) =
+PX (x)PY (y), while for p ∈ [0, 1], pPX ⊕(1−p)PY denotes the distribution on X tY defined
+as
+                                 (
+                                    pPX (x)       if x ∈ X
+      (pPX ⊕ (1 − p)PY )(x) =                                                        (17)
+                                    (1 − p)PY (y) if y ∈ Y.
+   If f : X → Y is a function between finite sets and P ∈ P(X ), then the pushforward is
+the distribution f∗ (P ) ∈ P(Y) defined as
+                     X
+      f∗ (P )(y) =         P (x).                                                  (18)
+                     x∈f −1 (y)
+
+   The probabilistic
+       q             refinement of a graph parameter Q : G → R≥0 is Q(G, P ) =
+lim lim   n
+              Q(Gn [TBn (P ) ]) whenever the limit exists, where G is a nonempty graph G
+→0 n→∞
+and P ∈ P(V (G)). In particular, existence is guaranteed if Q is -supermultiplicative
+and nonincreasing under taking induced subgraphs. Inqall the examples in this paper,
+when P ∈ Pn (V (G)), this quantity is the same as lim      kn
+                                                                Q(Gkn [TPkn ]).
+                                                     k→∞
+
+
+                                              5
+3    Probabilistic refinement of spectral points
+In this section we prove Theorems 1.1 and 1.2. We let f be an arbitrary fixed element of
+∆(G), the same symbol is used for its probabilistic refinement and F (G, P ) = log f (G, P ).
+Lemma 3.1. Let H be a vertex-transitive graph and S ⊆ V (H). Then H ≤ KN  H[S]
+with
+                           
+          |V (H)|
+     N=           ln |V (H)| + 1.                                          (19)
+            |S|
+Proof. The proof is essentially a folklore argument. Draw π1 , . . . , πN at random indepen-
+dently and uniformly from Aut(H). Define m : [N ] × S → V (H) as m(i, u) = πi−1 (u). For
+any v ∈ V (H) and i ∈ [N ],
+                                                                         |S|
+      Pr[v ∈ m({i} × S)] = Pr[v ∈ πi−1 (S)] = Pr[πi (v) ∈ S] =                 ,           (20)
+                                                                       |V (H)|
+because πi (v) is uniformly distributed on V (H) by vertex-transitivity. For fixed v and
+varying i these events are independent, therefore
+                                                             N
+                                                        |S|
+      Pr[∃v ∈ V (H) : v ∈/ m([N ] × S)] ≤ |V (H)| 1 −
+                                                      |V (H)|                        (21)
+                                                   |S|
+                                             −N |V (H)| +ln |V (H)|
+                                         ≤e                           < 1.
+Thus m is surjective for some choice of the permutations. Fix such a choice and let
+ϕ : V (H) → [N ]×S be an arbitrary right inverse of m. Suppose that u, v ∈ V (H) such that
+       / E(H) and let ϕ(u) = (i, u0 ), ϕ(v) = (j, v 0 ). If i 6= j then {i, j} is not an edge in
+{u, v} ∈
+                            / E(KN  H[S]). Otherwise {u0 , v 0 } = {πi (u), πi (v)} ∈
+KN , therefore {ϕ(u), ϕ(v)} ∈                                                           / E(H)
+since πi is an automorphism, therefore {ϕ(u), ϕ(v)} ∈     / E(KN  H[S]). This proves that
+ϕ : H → KN  H[S] is a homomorphism.
+
+Lemma 3.2. Let G be a graph, m, n ∈ N, P ∈ Pm (V (G)) and Q ∈ Pn (V (G)). Then
+                                           (m+n)
+      Gm [TPm ]  Gn [TQn ] ≤ G(m+n) [T mP +nQ ] ≤ KN  Gm [TPm ]  Gn [TQn ]         (22)
+                                            m+n
+
+for some N ∈ N satisfying
+                                                   mP +nQ
+      N ≤ (n + 1)2|V (G)| (m + 1)2|V (G)| 2(n+m)H( m+n )−mH(P )−nH(Q)                      (23)
+Proof. We start with the first inequality. Both sides can be represented as induced
+                                                          m+n
+subgraphs of G(m+n) , on the vertex sets TPm × TQn and T mP +nQ , respectively. Since
+                                                                        m+n
+              m+n
+TPm × TQn ⊆ T mP +nQ , the left hand side is an induded subgraph of the right hand side.
+               m+n
+                                                                                   (m+n)
+    For the second inequality we apply Lemma 3.1 to the graph G(m+n) [T mP +nQ ] and the
+                                                                                    m+n
+subset TPm × TQn of its vertex set. The upper bound on the resulting N follows from the
+(crude) estimate
+                                   
+           T m+n                   
+           mP +nQ                  
+                            m+n
+     N =  m m+n n ln T mP     +nQ  + 1
+                                   
+            |TP × TQ |       m+n
+
+
+                                                mP +nQ
+         j                                                                            k
+        ≤ (m + 1)|V (G)| (n + 1)|V (G)| 2(m+n)H( m+n )−mH(P )−nH(Q) (m + n) ln |V (G)| + 1
+                                                   mP +nQ
+        ≤ (m + 1)2|V (G)| (n + 1)2|V (G)| 2(m+n)H( m+n )−mH(P )−nH(Q) .
+
+                                               6
+                                                                                          (24)
+
+
+
+Proposition 3.3. For every nonempty graph G and P ∈ Pm (V (G)) we have
+             1                              1
+      lim        log f (Gkm [TPkm ]) = sup   log f (Gkm [TPkm ]).                       (25)
+      k→∞ km                           k∈N km
+
+This expression defines a uniformly continuous function F (G, ·) on PQ (V (G)), therefore
+has a unique continuous extension to P(V (G)), which we denote by the same symbol.
+Moreover,
+
+  (i) 0 ≤ F (G, P ) ≤ H(P )
+
+ (ii) P 7→ F (G, P ) is concave (property (P1))
+
+(iii) P 7→ H(P ) − F (G, P ) is concave
+
+ (iv) F satisfies the continuity estimate
+                                                                              
+                                      kP − Qk1                        kP − Qk1
+             |F (G, P ) − F (G, Q)| ≤          log(|V (G)| − 1) + h
+                                          2                              2
+                                                                                      (26)
+                                                  2 + kP − Qk1
+                                      +2 1−h                        .
+                                                        4
+
+Proof. It is enough to establish existence of the limit and verify properties (i) to (iv)
+on PQ (V (G)). Property (iv) will then imply uniform continuity, hence existence of the
+continuous extension, which is unique since PQ (V (G)) is dense in P(V (G)).
+    Let m ∈ N and P ∈ Pm (V (G)). Let ak = log f (Gkm [TPkm ]). By the first inequality of
+                                                                (k +k )m
+Lemma 3.2, Gk1 m [TPk1 m ]  Gk2 m [TPk2 m ] ≤ G(k1 +k2 )m [TP 1 2 ]. Apply f to both sides.
+Using that f is monotone, multiplicative under the strong product, and f (KN ) = N we
+get
+                                        (k +k2 )m
+      0 ≤ ak1 + ak2 ≤ ak1 +k2 ≤ log |TP 1           | ≤ (k1 + k2 )mH(P ).                 (27)
+                      ak
+By Fekete’s lemma km      converges to its supremum, which is in the interval [0, H(P )]
+(property (i)). If m, m0 ∈ N and P ∈ Pm (V (G)) ∩ Pm0 (V (G)) then also P ∈ Pmm0 (V (G))
+and
+             1                                 1                     0       0
+       lim       log f (Gkm [TPkm ]) = lim           log f (Gkmm [TPkmm ])
+      k→∞ km                           k→∞ kmm0
+                                                                                          (28)
+                                            1              0     0
+                                     = lim    0
+                                                log f (Gkm [TPkm ]),
+                                       k→∞ km
+
+because the sequence in the middle is a subsequence of the other two. Therefore the limit
+defines a function on PQ (V (G)).
+    Let P, Q ∈ PQ (V (G)) and λ ∈ [0, 1] ∩ Q. Choose m, n ∈ N such that m = λ(m + n),
+P ∈ Pm (V (G)) and Q ∈ Pn (V (G)). By Lemma 3.2 we have
+                                                    k(m+n)
+      Gkm [TPkm ]  Gkn [TQkn ] ≤ Gk(m+n) [T mP +nQ ]
+                                                     m+n                                  (29)
+                                  ≤ KN  G    km
+                                                    [TPkm ]  Gkn [TQkn ]
+
+
+                                                7
+with
+       N ≤ (km + 1)2|V (G)| (kn + 1)2|V (G)| 2k(m+n)[H(λP +(1−λ)Q)−λH(P )−(1−λ)H(Q)]       (30)
+Apply f , take the logarithm and divide by k(m + n) to get
+         1                                  1
+       λ    log f (Gkm [TPkm ]) + (1 − λ)     log f (Gkn [TQkn ])
+        km                                 kn
+              1                         k(m+n)
+       ≤             log f (Gk(m+n) [TλP +(1−λ)Q ])
+          k(m + n)
+                     1                                  1                          log N
+               ≤λ       log f (Gkm [TPkm ]) + (1 − λ)    log f (Gkn [TQkn ]) +          . (31)
+                    km                                 kn                        k(m + n)
+and take the limit k → ∞:
+λF (G, P ) + (1 − λ)F (G, Q) ≤ F (G, λP + (1 − λ)Q)
+                               ≤ λF (G, P ) + (1 − λ)F (G, Q) + H(λP + (1 − λ)Q) − λH(P ) − (1 − λ)H(Q).
+                                                                                    (32)
+This proves properties (ii) and (iii).
+   Let P, Q ∈ PQ (V (G)), δ = 12 kP − Qk1 6= 0 and define
+       P 0 = δ −1 (P − Q)−                                                                 (33)
+       Q0 = δ −1 (P − Q)+                                                                  (34)
+and λ = δ/(1 + δ). Then λP 0 + (1 − λ)P = λQ0 + (1 − λ)Q. By concavity of F and H − F
+and using H(λP + (1 − λ)Q) − λH(P ) − (1 − λ)H(Q) ≤ h(λ) we get the estimates
+       F (G, P ) − F (G, λP 0 + (1 − λ)P ) ≤ λ(F (G, P ) − F (G, P 0 ))                    (35)
+                0                                       0
+       F (G, λQ + (1 − λ)Q) − F (G, Q) ≤ λ(F (G, Q ) − F (G, Q)) + h(λ).                   (36)
+We add the two inequalities and rearrange:
+       (1 − λ)(F (G, P ) − F (G, Q)) ≤ λ(F (G, Q0 ) − F (G, P 0 )) + h(λ)
+                                      ≤ λ log | supp Q0 | + h(λ)                           (37)
+                                      ≤ λ log(|V (G)| − 1) + h(λ)
+Finally, divide by 1 − λ and use the definition of λ:
+                                                                      
+                                                                    1+δ
+       F (G, P ) − F (G, Q) ≤ δ log(|V (G)| − 1) + h(δ) + 2 1 − h          .               (38)
+                                                                     2
+The expression on the right hand side is symmetric in P and Q, therefore it is also an
+upper bound on the absolute value of the left hand side, which proves property (iv).
+
+    The probabilistic refinement of the Lovász theta number was defined and studied by
+Marton in [Mar93] via a non-asymptotic formula. The probabilistic refinement of the
+fractional clique cover number is related to the graph entropy as H(G, P ) = log χf (G, P )
+[Kör73].
+    Clearly, F (G, P ) only depends on G[supp P ] and P .
+    We remark that the upper bound in eq. (26) is close to optimal among the expressions
+depending only on |V (G)| and kP − Qk1 : if we omit the last term and specialise to
+F (KN , P ) = H(P ) then it becomes sharp, see [Pet07, Theorem 3.8] and [Aud07].
+    The route we followed is not the only way to arrive at the probabilistic refinement. We
+now state its equivalence with other common definitions.
+
+                                                8
+Proposition 3.4. Let G be a graph and P ∈ P(V (G)). Then
+                        1
+     F (G, P ) = lim        log f (Gn [TPnn ])                                         (39)
+                  n→∞ n
+                        1
+               = lim lim  log f (Gn [TBn (P ) ])                                      (40)
+                →0 n→∞ n
+                             1
+               = lim min n log f (Gn [S]),                                             (41)
+                n→∞ S⊆V (G) n
+                        P ⊗n (S)>c
+
+for any sequence (Pn )n∈N such that Pn ∈ Pn (V (G)) and Pn → P , and any c ∈ (0, 1).
+   For the proof see Appendix A.
+Proposition 3.5. For any graph G we have f (G) =          max        f (G, P ).
+                                                       P ∈P(V (G))
+
+   For the proof see Appendix A.
+Lemma 3.6. Let G, H be graphs and P ∈ Pn (V (G) × V (H)). Let PG and PH denote its
+marginals on V (G) and V (H), respectively. Then
+
+     (G  H)n [TPn ] ≤ Gn [TPnG ]  H n [TPnH ] ≤ KN  (G  H)n [TPn ]              (42)
+
+holds in G for some N ∈ N satisfying N ≤ (n + 1)2|V (G)||V (H)| 2nI(G:H)P .
+Proof. The marginal types of any sequence in TPn are PG and PH , therefore (G  H)n [TPn ]
+is an induced subgraph of Gn [TPnG ]  H n [TPnH ].
+    For the second inequality we apply Lemma 3.1 to the graph Gn [TPnG ]  H n [TPnH ],
+which comes equipped with a transitive action of Sn × Sn . The upper bound on N can be
+seen from
+            n
+             |TPG × TPnH |
+                                           
+                                n      n
+       N=                  ln |TPG × TPH | + 1
+                 |TPn |
+           j                                                  k                      (43)
+         ≤ (n + 1)|V (G)||V (H)| 2nI(G:H)P n ln |V (G)||V (H)| + 1
+         ≤ (n + 1)2|V (G)||V (H)| 2nI(G:H)P .
+
+
+
+Proposition 3.7. F satisfies property (P2).
+Proof. By continuity, it is enough to verify the inequalities for distributions with rational
+probabilities. Let G, H be graphs and P ∈ Pn (V (G) × V (H)). Lemma 3.6 implies
+
+     (G  H)kn [TPkn ] ≤ Gkn [TPkn
+                                   G
+                                     ]  H kn [TPkn
+                                                   H
+                                                     ] ≤ KN  (G  H)kn [TPkn ]        (44)
+
+where N = (kn + 1)2|V (G)||V (H)| 2knI(G:H)P . Apply f and log then divide by kn and take
+the limit k → ∞ to get
+
+     F (G  H, P ) ≤ F (G, PG ) + F (H, PH ) ≤ F (G  H, P ) + I(G : H)P .              (45)
+
+
+
+    Our next goal is to study the behaviour of the probabilistic refinement under the
+disjoint union. We prove a more general statement because another special case will be
+used later and also because we believe it is interesting in itself.
+
+                                                  9
+Definition 3.8 ([Sab61, (6.1) Definition]). Let G and (Hv )v∈V (G) be graphs. The G-join
+G ◦ (Hv )v∈V (G) is defined as
+
+      V (G ◦ (Hv )v∈V (G) ) = {(v, h)|v ∈ V (G), h ∈ V (Hv )}                                  (46)
+      E(G ◦ (Hv )v∈V (G) ) = {(v, h), (v 0 , h0 )} {v, v 0 } ∈ E(G) or (v = v 0 and {h, h0 } ∈ E(Hv )) .
+                              
+
+                                                                                               (47)
+
+    This operation simultaneously generalizes the lexicographic product (when Hv = H
+is independent of v), the join (when G = K2 ), the disjoint union (when G = K2 ) and
+substitution [Lov72, §1] (when Kv = K1 for all except one vertex v ∈ V (G)).
+
+Lemma 3.9. Let G and (Hv )v∈V (G) be graphs, P ∈ Pn (V (G ◦ (Hv )v∈V (G) )) and write it
+as P (v, h) = PG (v)Pv (h) with PG ∈ Pn (V (G)) and ∀v ∈ V (G) : Pv ∈ PnPG (v) (V (Hv )).
+Then
+                       Y               nP (v)
+      Kα(Gn [T n ])      HvnPG (v) [TPv G ] ≤ (G ◦ (Hv )v∈V (G) )n [TPn ]
+                PG
+                      v∈V (G)
+                                                                      Y                          (48)
+                                                                                         nP (v)
+                                                  ≤G  n
+                                                           [TPnG ]         HvnPG (v) [TPv G ]
+                                                                    v∈V (G)
+
+
+Proof. For the first inequality, let S be an independent set of size α(Gn [TPnG ]) in Gn [TPnG ]
+                                                                           nP (v)
+and identify the vertex set of the left hand side with S × v∈V (G) TPv G ⊆ TPn . Then
+                                                               Q
+
+the left hand side is an induced subgraph of (G ◦ (Hv )v∈V (G) )n [TPn ].
+   In the second inequality, the vertex sets of both sides are in a natural bijection and
+every edge of the graph in the right hand side is also an edge of (G◦(Hv )v∈V (G) )n [TPn ].
+
+Proposition 3.10. Let G and (Hv )v∈V (G) be graphs, P ∈ P(V (G◦(Hv )v∈V (G) )) and write
+it as P (v, h) = PG (v)Pv (h) with PG ∈ P(V (G)) and ∀v ∈ V (G) : Pv ∈ P(V (Hv )). Then
+                        X
+       log Θ(G, PG ) +        PG (v)F (Hv , Pv ) ≤ F (G ◦ (Hv )v∈V (G) , P )
+                       v∈V (G)
+                                                                    X                             (49)
+                                                 ≤ F (G, PG ) +              PG (v)F (Hv , Pv )
+                                                                   v∈V (G)
+
+where log Θ(G, PG ) is the probabilistic refinement of the Shannon capacity.
+
+Proof. Similar to the proof of Proposition 3.7.
+
+   In particular, if G is perfect then the upper and lower bounds are the same. We will
+primarily be interested in two special cases:
+
+Corollary 3.11. Let H1 , H2 be graphs, p ∈ [0, 1], P1 ∈ P(V (H1 )) and P2 ∈ P(V (H2 )).
+Then
+
+      F (H1 t H2 , pP1 ⊕ (1 − p)P2 ) = pF (H1 , P1 ) + (1 − p)F (H2 , P2 ) + h(p)                 (50)
+
+and
+
+      F (H1 + H2 , pP1 ⊕ (1 − p)P2 ) = pF (H1 , P1 ) + (1 − p)F (H2 , P2 ).                       (51)
+
+In particular, F satisfies property (P3).
+
+                                               10
+Proof. Both statements follow from Proposition 3.10, the first one with G = K2 and using
+log Θ(K2 , (p, 1 − p)) = h(p), while the second one with G = K2 and using log Θ(K2 , (p, 1 −
+p)) = 0.
+
+Proposition 3.12. Let G, H be graphs, ϕ : H → G a homomorphism and P ∈ P(V (H)).
+Then F (H, P ) ≤ F (G, ϕ∗ (P )), i.e. property (P4) is satisfied.
+
+Proof. We prove the statement for P ∈ Pn (V (H)), the general case follows by continuity.
+For any k ∈ N we have a homomorphism ϕkn : H kn → Gkn , and the image of TPkn is
+                                                           1
+Tϕkn
+   ∗ (P )
+          . Thus H kn [TPkn ] ≤ Gkn [Tϕkn
+                                          ∗ (P )
+                                                 ]. Apply kn log f to both sides and let k → ∞.
+
+   This finishes the proof of Theorem 1.1. Now we turn to the converse direction.
+
+Proof of Theorem 1.2. K1  K1 is isomorphic to K1 and there is only one probability
+distribution on its vertex set, therefore F (K1 , P ) = 2F (K1 , P ) = 0 by property (P2). It
+follows that f (K1 ) = 1, proving property (S4).
+    We prove supermultiplicativity. Let G, H be nonempty graphs, PG ∈ P(V (G)) and
+PH ∈ P(V (H)) such that log f (G) = F (G, PG ) and log f (H) = F (H, PH ). Using I(G :
+H)PG ⊗PH = 0 and property (P2) we have
+
+  log f (GH) ≥ F (GH, PG ⊗PH ) = F (G, PG )+F (H, PH ) = log f (G)+log f (H). (52)
+
+   We prove submultiplicativity. Let G, H be nonempty graphs, P ∈ P(V (G  H)) such
+that log f (G  H) = F (G  H, P ). Let PG and PH be the marginals of P . Then
+
+      log f (G  H) = F (G  H, P ) ≤ F (G, PG ) + F (H, PH ) ≤ log f (G) + log f (H). (53)
+
+This proves property (S2).
+    We prove additivity (property (S1)). Let G, H be nonempty graphs, PG ∈ P(V (G))
+and PH ∈ P(V (H)) and p ∈ [0, 1]. Then pPG ⊕ (1 − p)PH ∈ P(V (G t H)) and any
+distribution on the union arises in this way. Thus
+
+      log f (G t H) = max F (G t H, pPG ⊕ (1 − p)PH )
+                         p,PG ,PH
+
+                      = max (pF (G, PG ) + (1 − p)F (H, PH ) + h(p))
+                         p,PG ,PH
+                                                                                          (54)
+                      = max (p log f (G) + (1 − p) log f (H) + h(p))
+                         p∈[0,1]
+
+                      = log(f (G) + f (H))
+
+by property (P3).
+   We prove that f is monotone (property (S3)). Let G, H be graphs, ϕ : H → G be a
+homomorphism and P ∈ P(V (H)) such that log f (H) = F (H, P ). Then
+
+      log f (G) =     max        F (G, Q) ≥ F (G, ϕ∗ (P )) ≥ F (H, P ) = log f (H)        (55)
+                    Q∈P(V (G))
+
+by property (P4).
+   We prove that F is the logarithmic probabilistic refinement of f . Let G be a graph
+and P ∈ Pm (V (G)). Gkm [TPkm ] is vertex-transitive, F (G, ·) is concave (property (P1)),
+therefore
+
+      log f (Gkm [TPkm ]) = F (Gkm [TPkm ], U )                                         (56)
+
+
+
+                                                  11
+where U denotes the uniform distribution. U can be considered a distribution on V (G)km ,
+and then all km marginals have distribution P . From property (P2) follows by induction
+that
+
+      F (Gkm , U ) ≤ kmF (G, P ) ≤ F (Gkm , U ) + kmH(P ) − H(U ),                  (57)
+
+which in turn implies
+             1
+       lim       F (Gkm , U ) ≤ F (G, P )
+      k→∞ km
+                                        1                               1
+                              ≤ lim          F (Gkm , U ) + H(P ) −      H(U )       (58)
+                                 k→∞ km                                km
+                                      1
+                              ≤ lim     F (Gkm , U ).
+                                 k→∞ km
+
+
+
+
+4     Further properties
+4.1   Capacity within a fixed distribution
+Recall that the Shannon capacity Θ(G) can be expressed as the minimum of f (G) as
+f runs over the asymptotic spectrum ∆(G). We prove the analogous statement for the
+probabilistic refinement.
+
+Proposition 4.1. Let G be a graph and P ∈ P(V (G)). Then
+
+      Θ(G, P ) = min f (G, P ).                                                       (59)
+                   f ∈∆(G)
+
+Proof. α(H) ≤ f (H) for any graph H and spectral point f . Therefore
+                             q
+      Θ(G, P ) = lim lim sup n α(Gn [TBn (P ) ])
+                 →0 n→∞
+                             q                                                        (60)
+               ≤ lim lim sup n f (Gn [TBn (P ) ]) = f (G, P ).
+                   →0 n→∞
+
+
+    Let  > 0 and Q ∈ B (P ) ∩ Pm (V (G)) for some m ∈ N. Then (TQm )k ⊆ TQkm ⊆ TBkm (P )
+for any k ∈ N, therefore
+              q                                 q
+      lim sup n α(Gn [TBn (P ) ]) ≥ lim sup km α((Gm [TQm ])k )
+        n→∞                             k→∞
+                                       q
+                                    = m Θ(Gm [TQm ])
+                                              q
+                                    = min     m
+                                                f (Gm [TQm ])                      (61)
+                                      f ∈∆(G)
+                                                     q
+                                    ≥ min f (G, Q) m 2mH(Q) |TQm |
+                                      f ∈∆(G)
+
+                                   ≥ min f (G, Q)(m + 1)|V (G)|/m
+                                      f ∈∆(G)
+
+by eqs. (15) and (57). The functions Q 7→ f (G, Q) form an equicontinuous family by
+eq. (26), therefore as we let m → ∞ and Q → P , the limit of the right hand side is
+minf ∈∆(G) f (G, P ).
+
+                                                 12
+4.2   Subadditivity
+Graph entropy, defined in [Kör73], satisfies the following subadditivity property as shown
+by Körner in [Kör86, Lemma 1.]:
+
+      H(G ∪ H, P ) ≤ H(G, P ) + H(H, P )                                               (62)
+
+for any graphs G, H with common vertex set. The same inequality is true for µ(G, P ) =
+log ϑ(G, P ) [Mar93, Lemma 2.]. Noting that H(G, P ) = log χf (G, P ), the following can be
+seen as the analogous statement for the logarithmic probabilistic refinement of an arbitrary
+spectral point:
+
+Proposition 4.2. Let G, H be graphs on the same vertex set V (G). Then for any P ∈
+P(V (G)) we have F (G ∩ H, P ) ≤ F (G, P ) + F (H, P ). In particular, H(P ) ≤ F (G, P ) +
+F (G, P ).
+
+Proof. Let ∆ : V (G) → V (G)2 be the diagonal map v 7→ (v, v). This is a homomorphism
+from G ∩ H to G  H, therefore
+
+      F (G ∩ H, P ) ≤ F (G  H, ∆∗ P ) ≤ F (G, P ) + F (H, P ),                        (63)
+
+where we used properties (P2) and (P4) and that both marginals of ∆∗ P are equal to P .
+   The second claim follows from the first one and F (G ∩ G, P ) = F (K|V (G)| , P ) =
+H(P ).
+
+    It follows that any spectral point f satisfies |V (G)| = 2H(U ) ≤ f (G, U )f (G, U ) ≤
+f (G)f (G), where G is any nonempty graph and U is the uniform distribution on V (G).
+
+4.3   Graph join
+It is easy to see that value of the spectral points mentioned in the introduction on the
+join of two graphs is the maximum of their values on the terms. One consequence of
+Corollary 3.11 is that this is true for every spectral point.
+
+Proposition 4.3. Let G, H be graphs, f ∈ ∆(G). Then f (G + H) = max{f (G), f (H)}.
+
+Proof. Using the second equality in Corollary 3.11 we have
+
+      log f (G + H) =             max       F (G + H, P )
+                        P ∈P(V (G)tV (H))
+
+                    = max           max        F (G + H, pPG ⊕ (1 − p)PH )
+                        p∈[0,1] PG ∈P(V (G))
+                                PH ∈P(V (H))
+
+                    = max           max        pF (G, PG ) + (1 − p)F (H, PH )         (64)
+                        p∈[0,1] PG ∈P(V (G))
+                                PH ∈P(V (H))
+
+                    = max p log f (G) + (1 − p) log f (H)
+                        p∈[0,1]
+
+                    = max{log f (G), log f (H)}.
+
+
+
+
+                                                   13
+4.4   Lexicographic product
+From G  H ⊆ G ◦ H, -multiplicativity and monotonicity follows that any spectral
+point is ◦-submultiplicative. In fact, all known elements of ∆(G) are multiplicative with
+respect to the lexicographic product. For ϑ this follows from [Knu94, Section 21.], for ξf
+it is proved in [CMR+ 14, Theorem 27.], while for χf it is an immediate consequence of
+[SU97, Corollary 3.4.5] and G ◦ H = G ◦ H. Although [BC18, Theorem 3.] only states
+-multiplicativity of HfF , their proof actually shows ◦-multiplicativity as well.
+     However, it is not clear whether this property, henceforth referred to as
+ (L) f (G ◦ H) = f (G)f (H) for any pair of graphs G, H.
+is satisfied by every spectral point. In terms of the probabilistic refinement, we have the
+following characterization:
+Proposition 4.4. Let f ∈ ∆(G) be a spectral point and F the logarithm of its probabilistic
+refinement. The following are equivalent
+  (i) f satisfies property (L)
+                                              P
+ (ii) F (G ◦ (Hv )v∈V (G) , P ) = F (G, PG ) + v∈V (G) PG (v)F (Hv , Pv ) for any graphs G and
+      (Hv )v∈V (G) , and probability distribution P ∈ P(V (G ◦ (Hv )v∈V (G) )), where P (v, h) =
+      PG (v)Pv (h) with PG ∈ P(V (G)) and ∀v ∈ V (G) : Pv ∈ P(V (Hv )).
+                                      P
+(iii) F (G ◦ H, P ) = F (G, PG ) + v∈V (G) PG (v)F (H, Pv ) for any graphs G and H, and
+      probability distribution P ∈ P(V (G ◦ H)), where P (v, h) = PG (v)Pv (h) with PG ∈
+      P(V (G)) and ∀v ∈ V (G) : Pv ∈ P(V (H)).
+Proof. (i) =⇒ (ii): We use the following strengthening of the lower bound from Proposi-
+tion 3.10:
+                    Y              nP (v)
+      Gn [TPnG ] ◦    HvnPG (v) [TPv G ] ≤ (G ◦ (Hv )v∈V (G) )n [TPn ].         (65)
+                v∈V (G)
+
+Apply n1 log f and let n → ∞. Since f is assumed to be ◦-multiplicative, the obtained
+lower bound on F (G ◦ (Hv )v∈V (G) , P ) matches the upper bound from Corollary 3.11.
+   (ii) =⇒ (iii): The G-join specializes to the lexicographic product when H = Hv for all
+v ∈ V (G).
+   (iii) =⇒ (i): We can perform maximization over P by first maximizing over each Pv
+separately with fixed PG and then over PG .
+      log f (G ◦ H) =       max         F (G ◦ H, P )
+                        P ∈P(V (G◦H))
+                                                         X
+                    =       max         F (G, PG ) +             PG (v)F (H, Pv )
+                        P ∈P(V (G◦H))
+                                                       v∈V (G)
+                                                       X
+                    =      max         F (G, PG ) +             PG (v)      max         F (H, Pv )
+                        PG ∈P(V (G))                                     Pv ∈P(V (H))
+                                                      v∈V (G)                                        (66)
+                                                       X
+                    =      max         F (G, PG ) +             PG (v) log f (H)
+                        PG ∈P(V (G))
+                                                      v∈V (G)
+
+                    =      max         F (G, PG ) + log f (H)
+                        PG ∈P(V (G))
+
+                    = log f (G) + log f (H).
+
+
+
+                                                  14
+    A consequence of Proposition 4.4 is that the subset of spectral points satisfying prop-
+erty (L) is convex (with respect to the convex combination taken on the logarithmic
+probabilistic refinements).
+    We do not know if there are any spectral points for which property (L) is false. If it
+turned out that property (L) is true for every f ∈ ∆(G), then in particular Θ(G  H) =
+Θ(G ◦ H) would be true for any graphs G, H.
+
+4.5   Logarithmic convexity
+The set of functions satisfying properties (P1) to (P4) is convex which, by virtue of the
+bijection proved in Section 3, endows ∆(G) with a convex structure. For any (G, P ) the
+function f 7→ log f (G, P ) is affine, therefore the logarithmic evaluation map
+      log evG : f 7→ log f (G) =        max        log f (G, P )                             (67)
+                                     P ∈P(V (G))
+
+is a convex function on ∆(G). We have the following interesting consequence.
+Proposition 4.5. Let f0 , f1 ∈ ∆(G) be incomparable in the sense that there are graphs
+G0 , G1 such that
+      f0 (G0 ) < f1 (G0 )                                                                    (68)
+      f1 (G1 ) < f0 (G1 ).                                                                   (69)
+Then there is an f ∈ ∆(G) and a graph G such that f (G) < min{f0 (G), f1 (G)}, i.e. f
+gives a better bound on the Shannon capacity of G than either of f0 , f1 .
+Proof. Let Fi (G, P ) = log fi (G, P ) (for i = 0, 1) be the (logarithmic) probabilistic re-
+finements and for λ ∈ [0, 1] set Fλ (G, P ) = (1 − λ)F0 (G, P ) + λF1 (G, P ) and fλ (G) :=
+maxP ∈P(V (G)) 2F (G,P ) . Then fλ ∈ ∆(G) and λ 7→ log fλ (G) is convex for any G. In
+                         p
+particular, f1/2 (G) ≤ f0 (G)f1 (G) for any graph G.
+     Choose graphs G0 and G1 as in the condition. First we construct new graphs G00 and
+G1 such that f0 (G00 ) ≈ f1 (G01 ) < f0 (G01 ) ≈ f1 (G0 ). To this end, for  ∈ (0, 71 ) choose
+  0
+
+n0 , n1 ∈ N such that
+       n0 log f1 (G0 ) − log f0 (G0 )
+                                      − 1 < .                                               (70)
+       n1 log f0 (G1 ) − log f1 (G1 )
+Assume without loss of generality that f0 (G0 )n0 ≤ f1 (G1 )n1 , and choose k, m ∈ N such
+that
+                            1
+      n0 log f0 (G0 ) +       log m − n1 log f1 (G1 ) < n1 (log f0 (G1 ) − log f1 (G1 )),   (71)
+                            k
+
+and let G00 = Gkn
+               0
+                  0
+                     Km , G01 = Gkn
+                                  1
+                                     1
+                                       , G = G00 + G01 . Introducing
+      a := kn1 log f1 (G1 )                                                                  (72)
+      d := kn1 (log f0 (G1 ) − log f1 (G1 )),                                                (73)
+the choices ensure the following estimates:
+      log f0 (G00 ) = kn0 log f0 (G0 ) + log m ∈ (a − d, a + d)                            (74)
+      log f1 (G00 ) = kn0 log f1 (G0 ) + log m ∈ (a + (1 − 2)d, a + (1 + 2)d)              (75)
+      log f0 (G01 ) = kn1 log f0 (G1 ) = a + d                                               (76)
+      log f1 (G01 ) = a.                                                                     (77)
+
+
+                                                      15
+It follows that
+
+       log f0 (G) = max{log f0 (G00 ), log f0 (G01 )} = a + d                                   (78)
+        log f1 (G) = max{log f1 (G00 ), log f1 (G01 )} > a + (1 − 2)d                          (79)
+      log f1/2 (G) = max{log f1/2 (G00 ), log f1/2 (G01 )}
+                   1
+                  ≤  max{log f0 (G00 ) + log f1 (G00 ), log f0 (G01 ) + log f1 (G01 )}          (80)
+                   2
+                   1                                                                1 + 3
+                  < max{(a + d) + (a + (1 + 2)d), (a + d) + a} = a +                     d,
+                   2                                                                   2
+therefore f1/2 (G) < min{f0 (G), f1 (G)}.
+
+   We remark that f1/2 also gives some improvement over both f0 and f1 for the graph
+G0 t G01 when  is small. Using the upper bound fλ (G) ≤ f0 (G)λ f1 (G)1−λ we also get a
+ 0
+
+new proof of [HTS18, Corollary 2.].
+    To illustrate Proposition 4.5 with a concrete example, let Jnp denote the graph on p+1
+                                                                                        [n]
+                                                                                            
+
+where the subsets X and Y are adjacent iff p does not divide |X ∩ Y | [Hae78, BC18], and
+choose G0 = J12 2 , and G = C (five-cycle). Consider the Lovász number and the fractional
+                         1    5
+Haemers bound over F2 , which evaluate to ϑ(G0 ) = 260         F2
+                                                        11 , Hf (G0 ) = 12 [BC18, Lemma
+                √
+12.], ϑ(G1 ) = 5 [Lov79] and HfF2 (G1 ) = 25 [BC18, Proposition 4.]. With k = n0 = 1,
+m = 10, n1 = 6 we get G00 = J12 2 K            0    6                 0     0
+                                       10 and G1 = C5 and for G = G0 + G1 the bounds
+
+                 2600
+        ϑ(G) =         > 236                                                                    (81)
+                  11
+                 15625
+      HfF2 (G) =        > 244                                                                   (82)
+                   64√
+                 625 5
+      f1/2 (G) ≤        < 175.                                                                  (83)
+                    8
+
+4.6   Complementary function
+The complementary graph entropy
+                                  1
+      H ∗ (G, P ) = lim lim sup     log χ(Gn [TBn (P ) ])                                     (84)
+                   →0 n→∞        n
+was introduced by Körner and Longo in [KL73], and can be seen as the probabilistic
+refinement of the Witsenhausen rate [Wit76]
+                      1
+      R(G) = lim          log χ(Gn ).                                                          (85)
+               n→∞ n
+
+Complementary graph entropy is related to the Shannon capacity as H ∗ (G, P ) = H(P ) −
+C(G, P ) [Mar93]. This expression motivates the following definition.
+
+Definition 4.6. Let f ∈ ∆(G) and F its logarithmic probabilistic refinement. We define
+
+      F ∗ (G, P ) = H(P ) − F (G, P )                                                           (86)
+
+and the complementary function
+                 (                 ∗
+          ∗       maxP ∈P(V (G)) 2F (G,P )          if G is nonempty
+         f (G) =                                                                                (87)
+                  0                                 if G is empty.
+
+                                                  16
+    We choose to include the complementation in the definition to ease comparison with the
+original function: by Proposition 4.2 we have F ∗ (G, P ) ≤ F (G, P ). With this definition
+
+      H(G, P ) = max F (G, P )                                                                             (88)
+                      f ∈∆(G)
+
+     H ∗ (G, P ) = max F ∗ (G, P ).                                                                        (89)
+                      f ∈∆(G)
+
+The non-probabilistic version of eq. (88) was noted in [Zui18, Remark 1.2.], whereas
+eq. (89) follows from H ∗ (G, P ) = H(P ) − C(G, P ) and Proposition 4.1.
+Proposition 4.7.
+  (i) Let G, H be graphs, p ∈ [0, 1], PG ∈ P(V (G)) and PH ∈ P(V (H)). Then
+
+            F ∗ (G t H, pPG ⊕ (1 − p)PH ) = pF ∗ (G, PG ) + (1 − p)F ∗ (H, PH ) + h(p)                     (90)
+             ∗                                              ∗                         ∗
+           F (G + H, pPG ⊕ (1 − p)PH ) = pF (G, PG ) + (1 − p)F (H, PH ).                                  (91)
+
+ (ii) Let G, H be graphs, P ∈ P(V (G ∗ H)) and let PG , PH denote its marginals on V (G)
+      and V (H). Then
+
+           F ∗ (G ∗ H, P ) ≤ F ∗ (G, PG ) + F ∗ (H, PH ) ≤ F ∗ (G ∗ H, P ) + I(G : H)P                     (92)
+
+   The proof is a straightforward calculation (see Appendix A).
+Theorem 4.8. f ∗ (Kn ) = n and for any pair of graphs G, H we have
+
+      f ∗ (G ∗ H) = f ∗ (G)f ∗ (H)                                                                         (93)
+       ∗                 ∗            ∗
+      f (G t H) = f (G) + f (H)                                                                            (94)
+       ∗                         ∗        ∗
+     f (G + H) = max{f (G), f (H)}.                                                                        (95)
+
+    Suppose that f satisfies property (L). Then f ∗ also satisfies property (L) and in addi-
+tion, H ≤ G implies f ∗ (H) ≤ f (G) for any graphs G, H.
+Proof. The first part is identical to the proof of parts of Theorem 1.2 and Proposition 4.3.
+    Suppose that f is ◦-multiplicative and let G, H be nonempty graphs. By Proposi-
+tion 4.4,
+
+  log f ∗ (G ◦ H) =      max         F ∗ (G ◦ H, P )
+                      P ∈V (G◦H)
+
+                 =      H(P ) − F (G ◦ H, P )
+                         max
+                      P ∈V (G◦H)
+                                             X                                                                 
+                 = max H(PG ) − F (G, PG ) +   PG (v) max                                   H(Pv ) − F (H, Pv )
+                      P ∈V (G)                                                  Pv ∈V (H)
+                                                                v∈V (G)
+                                                   X
+                 = max F ∗ (G, PG ) +                       PG (v) max F ∗ (H, Pv )
+                      P ∈V (G)                                      Pv ∈V (H)
+                                                  v∈V (G)
+                                                   X
+                 = max F ∗ (G, PG ) +                       PG (v) log f ∗ (H)
+                      P ∈V (G)
+                                                  v∈V (G)
+                             ∗                ∗
+                 = log f (G) + log f (H).
+                                                                                                           (96)
+
+  Suppose again that f is ◦-multiplicative and let G, H be nonempty graphs such that
+H ≤ G. Let ϕ : H → G be a homomorphism. Define H 0 as the graph with V (H 0 ) = V (H)
+
+                                                       17
+and {u, v} ∈ E(H 0 ) iff {ϕ(u), ϕ(v)} ∈ E(G) or ϕ(u) = ϕ(v) (but u 6= v). Then H 0 ⊆ H,
+therefore
+
+ log f ∗ (H 0 ) =       max          H(P )−F (H 0 , P ) ≥       max       H(P )−F (H, P ) = log f ∗ (H). (97)
+                    P ∈P(V (H 0 ))                          P ∈P(V (H))
+
+On the other hand, H 0 is the G-join of the family of complete graphs (Kϕ−1 (v) )v∈V (G) ,
+therefore
+
+log f ∗ (H 0 ) =       max          H(P ) − F (H 0 , P )
+                   P ∈P(V (H 0 ))
+
+             =         max   H(P ) − F (G ◦ (Kϕ−1 (v) )v∈V (G) , P )
+                   P ∈P(V (H 0 ))
+                                                          X                                                                        
+             =           max   H(PG ) − F (G, PG ) +                PG (v)              max          H(Pv ) − F (Kϕ−1 (v) , Pv )
+                   PG ∈P(ϕ(V (H)))                                                  Pv ∈P(ϕ−1 (v))
+                                                                 v∈ϕ(V (H))
+
+             =           max           H(PG ) − F (G, PG )
+                   PG ∈P(ϕ(V (H)))
+
+             ≤ log f ∗ (G)
+                                                                                                             (98)
+
+by Proposition 4.4 and using F (Kϕ−1 (v) , Pv ) = H(Pv ).
+
+    For example, the Lovász theta function ϑ satisfies log ϑ(G, P ) + log ϑ(G, P ) = H(P )
+by [Mar93, Theorem 2.], which implies ϑ∗ (G) = ϑ(G) and the well-known property that
+ϑ is also multiplicative under the costrong product.
+    The complementary function for χf is the independence number α (this is a conse-
+quence of the equality χf (H)α(H) = |V (H)|, valid for vertex-transitive H). One also
+verifies that
+
+        min f ∗ (G) = α(G)                                                                                   (99)
+      f ∈∆(G)
+
+        max f ∗ (G) = 2R(G) .                                                                               (100)
+      f ∈∆(G)
+
+
+4.7    Splitting
+A graph G is called strongly splitting if H(P ) = H(G, P ) + H(G, P ) for every P ∈
+P(V (G)). In [KM88] Körner and Marton conjectured that a graph is strong splitting if
+and only if it is perfect, which was proved in [CKL+ 90, 1.2 Theorem]. This motivates the
+following definition.
+
+Definition 4.9. A graph G strongly splits F if H(P ) = F (G, P ) + F (G, P ) for all P ∈
+P(V (G)).
+
+   For example, perfect graphs strongly split F for every spectral point f , while every
+graph strongly splits log ϑ. Clearly, if G strongly splits F then G as well as any induced
+subgraph of G strongly splits F . In terms of the complementary function F ∗ we may say
+that G strongly splits F if F (G, ·) = F ∗ (G, ·).
+
+Proposition 4.10. If G and H both strongly split F then so do G t H and G ◦ H.
+
+
+
+
+                                                           18
+Proof. Let PG ∈ P(V (G)), PH ∈ P(V (H)) and p ∈ [0, 1]. Then
+      F (G t H, pPG ⊕ (1 − p)PH ) + F (G t H, pPG ⊕ (1 − p)PH )
+       = F (G t H, pPG ⊕ (1 − p)PH ) + F (G + H, pPG ⊕ (1 − p)PH )
+                                                                                      (101)
+       = pF (G, PG ) + (1 − p)F (H, PH ) + h(p) + pF (G, PG ) + (1 − p)F (H, PH )
+       = pH(PG ) + (1 − p)H(PH ) + h(p) = H(pPG ⊕ (1 − p)PH ).
+   For the lexicographic product we use the upper bound from Proposition 3.10 and
+Proposition 4.2. Let P ∈ P(V (G ◦ H)), PG its marginal on V (G) and for v ∈ V (G) let Pv
+be the conditional distribution such that P (v, h) = PG (v)Pv (h). Then
+    H(P ) ≤ F (G ◦ H, P ) + F (G ◦ H, P )
+          = F (G ◦ H, P ) + F (G ◦ H, P )
+                          X                                     X
+          ≤ F (G, PG ) +        PG (v)F (H, Pv ) + F (G, PG ) +   PG (v)F (H, Pv ) (102)
+                         v∈V (G)                              v∈V (G)
+                        X
+          = H(PG ) +             PG (v)H(Pv ) = H(P ).
+                       v∈V (G)
+
+
+
+
+    It also follows that the upper bound in Proposition 3.10 is an equality in this case.
+
+
+5    Convex corners
+The logarithm of the probabilistic refinement of the fractional clique cover number is equal
+to the graph entropy of the complement:
+                               1
+      log χf (G, P ) = lim lim   log χf (Gn [TBn (P ) ])
+                     →0 n→∞ n
+                               1          ∗n                                          (103)
+                   = lim lim log χf (G [TBn (P ) ])
+                     →0 n→∞ n
+                   = H(G, P ).
+In [CKL+ 90, 3.1 Lemma], graph entropy was expressed as a special case of a new entropy
+concept, as the entropy function with respect to the vertex packing polytope. In this
+section we show that the logarithmic probabilistic refinement of every spectral point on a
+fixed graph is the entropy function of a convex corner and provide a characterization of
+convex corner-valued graph parameters arising in this way.
+Definition 5.1 ([Ful71, GLS86]). Let X be a finite set. A convex corner on X is a
+subset A ⊆ RX≥0 which is compact, convex, has nonempty interior and for any a ∈ A and
+0 ≤ a ≤ a (componentwise) satisfies a0 ∈ A. The antiblocker of A is the set
+     0
+
+
+      A∗ = b ∈ R X
+           
+                 ≥0 ∀a ∈ A : ha, bi ≤ 1 ,                                        (104)
+where h·, ·i is the standard inner product.
+    The antiblocker operation is an involution, i.e. (A∗ )∗ = A for any convex corner A.
+Definition 5.2 ([CKL+ 90]). The entropy of P ∈ P(X ) with respect to A is
+                     X
+     HA (P ) = min −   P (x) log ax ,                                                 (105)
+                a∈A
+                       x∈X
+
+where log 0 is interpreted as −∞.
+
+                                               19
+  For example, the unit corner S = RX
+                                      P
+                                    ≥0   x∈X ax ≤ 1 is a convex corner and HS (P ) =
+H(P ) is the Shannon entropy, whereas H[0,1]X (P ) = 0. Examples of convex corners
+                                                                             V (G)
+arising in graph theory are the vertex packing polytope VP(G) ⊆ R≥0 , which is the
+convex hull of the characteristic vectors of independent sets of G, and the theta body
+                                                 V (G)
+TH(G) = (huv , ci2 )v∈V (G) (u, c) ∈ T (G) ⊆ R≥0 , where T (G) is the set of orthonormal
+          
+
+representations with handle, i.e. (u, c) ∈ T (G) if u : V (G) → Rn and c ∈ Rn for some n,
+kuv k = kck = 1 for all v ∈ V (G) and huv , uw i = 0 whenever {v, w} ∈ E(G) [GLS86].
+    The entropy with respect to A is the minimum of a set of affine functions, therefore it
+is a concave function of the distribution. The entropy and the antiblocker are related as
+H(P ) = HA (P ) + HA∗ (P ) [CKL+ 90, 2.4 Corollary].
+
+Lemma 5.3 ([CKL+ 90, 2.1 Lemma]). For two convex corners A, B ⊆ RX
+                                                                 ≥0 , we have
+HA (P ) ≥ HB (P ) for all P ∈ P(X ) if and only if A ⊆ B.
+
+    By Lemma 5.3, a convex corner can be recovered from its entropy function. This is
+true essentially because the entropy is also the minimum of a linear objective function
+on Λ(A ∩ RX >0 ) where Λ(a) = (− log ax )x∈X . However, it is not immediately clear when
+is a function on probability distributions the entropy function of a convex corner. This
+question is answered by the following proposition.
+
+Proposition 5.4. Let X be a finite set and F : P(X ) → R. The following conditions are
+equivalent:
+
+  (i) F = HA for some convex corner A on X
+
+ (ii) F and H − F are concave.
+
+Proof. We prove that (i) implies (ii). As remarked above, HA is concave. H − HA is equal
+to HA∗ , hence also concave.
+   We prove that (ii) implies (i). Define
+
+      L = l ∈ RX ∀P ∈ P(X ) : hP, li ≥ F (P ) .
+           
+                                                                                   (106)
+
+L is closed, convex and l0 ≥ l ∈ L implies l0 ∈ L. Let δx denote the probability measure
+concentrated at x. By concavity of F and H − F we get the estimates
+
+     min F (δx ) ≤ F (P ) ≤ max F (δx ) + log |X |,                                  (107)
+     x∈X                      x∈X
+
+which in particular implies [maxx∈X F (δx ) + log |X |, ∞) ⊆ L ⊆ [minx∈X F (δx ), ∞)X . By
+linear programming duality, F (P ) = minl∈L hP, li, i.e. F = HA with
+                     (                                                       )
+                                                   X
+     A = Λ−1 (L) =     a ∈ RX
+                            >0 ∀P ∈ P(X ) : −            P (x) log ax ≥ F (P ) .     (108)
+                                                   x∈X
+
+From the properties of L we see that A is compact, has nonempty interior and 0 ≤ a0 ≤
+a ∈ A implies a0 ∈ A. We need to show that A is convex.
+   Let a, b ∈ A ∩ RX
+                   >0 and λ ∈ (0, 1). Introduce
+
+                 λax
+     qx =                                                                            (109)
+            λax + (1 − λ)bx
+
+
+
+                                              20
+so that log(λax + (1 − λ)bx ) = qx log λax + (1 − qx ) log(1 − λ)bx + h(qx ). For an arbitrary
+P ∈ P(X ) let
+              X
+          q=      P (x)qx                                                                (110)
+               x∈X
+             P (x)qx
+      Q(x) =                                                                                    (111)
+                q
+             P (x)(1 − qx )
+      R(x) =                .                                                                   (112)
+                 1−q
+
+With these definitions q ∈ (0, 1), Q, R ∈ P(X ) and P = qQ + (1 − q)R and
+                                                X
+     h(q) + qH(Q) + (1 − q)H(R) = H(P ) +          P (x)h(qx ).                                 (113)
+                                                   x∈X
+
+Using this identity we can write
+
+ hP, Λ(λa + (1 − λ)b)i
+      X
+  =−      P (x) [qx log λax + (1 − qx ) log(1 − λ)bx + h(qx )]
+       x∈X
+                                                                          X
+  = −q log λ + qhQ, Λ(a)i − (1 − q) log(1 − λ) + (1 − q)hR, Λ(b)i −             P (x)h(qx )
+                                                                          x∈X
+                                                                 X
+  ≥ −q log λ + qF (Q) − (1 − q) log(1 − λ) + (1 − q)F (R) −            P (x)h(qx )
+                                                                 x∈X
+                                                                                     X
+  ≥ F (P ) − H(P ) + qH(Q) + (1 − q)H(R) − q log λ − (1 − q) log(1 − λ) −                  P (x)h(qx )
+                                                                                     x∈X
+  = F (P ) + d(qkλ) ≥ F (P ).
+                                                                                                (114)
+
+The first inequality follows from a, b ∈ A, the second one is concavity of H − F , while the
+last one is true because the omitted term is a relative entropy. Thus λa + (1 − λ)b ∈ A so
+A is convex, because it is the closure of the convex set A ∩ RX>0 .
+
+    Proposition 5.4 and (ii) and (iii) in Proposition 3.3 imply that the probabilistic refine-
+ment of any spectral point f may be encoded in a function Cf mapping graphs to convex
+corners on their vertex sets. For example, the fractional clique cover number corresponds
+to Cχf (G) = VP(G) by [CKL+ 90, 3.1 Lemma], whereas the Lovász number corresponds
+to Cϑ (G) = TH(G) [Mar93].
+    Our next goal is to translate properties (P2) to (P4) into conditions on Cf . The first
+ingredient is an extension of [CKL+ 90, 5.1 Theorem, (i)], which is about the entropy of
+product distributions with respect to the tensor product of convex corners.
+
+Definition 5.5 ([CKL+ 90, Section 5.]). Let A be a convex corner on X and B a convex
+corner on Y. Their tensor product A⊗B is the smallest convex corner on X ×Y containing
+the tensor products a ⊗ b for all a ∈ A and b ∈ B.
+
+Proposition 5.6. Let A and B be convex corners on X and Y and C a convex corner on
+X × Y. The following are equivalent
+
+  (i) A ⊗ B ⊆ C ⊆ (A∗ ⊗ B ∗ )∗
+
+
+                                              21
+ (ii) HC (P ) ≤ HA (PX ) + HB (PY ) ≤ HC (P ) + I(X : Y )P for every P ∈ P(X × Y).
+
+Proof. We prove (i) =⇒ (ii). First note that for any P ∈ P(X × Y) we have the inequality
+
+                           X
+      HA⊗B (P ) ≤ min −          P (x, y) log ax by
+                    a∈A
+                    b∈B    x∈X
+                           y∈Y
+
+                 = min −
+                           X
+                                 PX (x) log ax −
+                                                      X
+                                                            PY (y) log by             (115)
+                    a∈A
+                    b∈B    x∈X                        y∈Y
+
+                 = HA (PX ) + HB (PY ),
+
+which implies
+
+      H(A∗ ⊗B ∗ )∗ (P ) = H(P ) − HA∗ ⊗B ∗ (P )
+                      ≥ H(P ) − HA∗ (PX ) − HB ∗ (PY )
+                                                                                      (116)
+                      = H(P ) − H(PX ) + HA (PX ) − H(PY ) + HB (PY )
+                      = HA (PX ) + HB (PY ) − I(X : Y )P .
+
+Let A ⊗ B ⊆ C ⊆ (A∗ ⊗ B ∗ )∗ . Then for any P ∈ P(X × Y) we have
+
+      HA (PX ) + HB (PY ) − I(X : Y )P ≤ H(A∗ ⊗B ∗ )∗ (P )
+                                            ≤ HC (P )
+                                                                                      (117)
+                                            ≤ HA⊗B (P )
+                                            ≤ HA (PX ) + HB (PY ).
+
+   We prove (ii) =⇒ (i). We use that
+        n                                              o
+     C = c ∈ RX
+              >0
+                ×Y
+                   ∀P ∈ P(X × Y) : hP, Λ(c)i ≥ H C (P ) .                             (118)
+
+Suppose that for all P ∈ P(X × Y) the inequality HC (P ) ≤ HA (PX ) + HB (PY ) is satisfied.
+                                        Y
+Then for any a ∈ A ∩ RX >0 . b ∈ B ∩ R>0 and P ∈ P(X × Y) we have
+                        X
+     hP, Λ(a ⊗ b)i = −       P (x, y) log ax by
+                          x∈X
+                          y∈Y
+                          X                       X                                   (119)
+                    =−          PX (x) log ax −         PY (y) log by
+                          x∈X                     y∈Y
+
+                    ≥ HA (PX ) + HB (PY ) ≥ HC (P ),
+
+therefore a ⊗ b ∈ C. Suppose now that HA (PX ) + HB (PY ) ≤ HC (P ) + I(X : Y )P for all
+P . Then
+      HC ∗ (P ) = H(P ) − HC (P )
+                ≤ H(P ) − HA (PX ) − HB (PY ) + I(X : Y )P
+                                                                                      (120)
+                ≤ H(PX ) − HA (PX ) + H(PY ) − HB (PY )
+                = HA∗ (PX ) + HB ∗ (PY ).
+
+The same argument as above shows A∗ ⊗ B ∗ ⊆ C ∗ , therefore C ⊆ (A∗ ⊗ B ∗ )∗ .
+
+   We introduce two additional operations on convex corners.
+
+                                                  22
+Definition 5.7. Let A be a convex corner on X and B a convex corner on Y. Their
+direct sum A ⊕ B is the smallest convex corner on X t Y containing a ⊕ 0 and 0 ⊕ b for
+all a ∈ A and b ∈ B.
+    If f : X → Y is a function and B is a convex corner on Y then we define the pullback
+
+       f ∗ (B) := a ∈ RX
+                 
+                       ≥0 ∃b ∈ B : ∀x ∈ X : ax ≤ bf (x) .                           (121)
+
+   Note that A ⊕ B is the same as the convex hull of (A ⊕ 0) ∪ (0 ⊕ B).
+
+Proposition 5.8. Let A and B be convex corners on X and Y, PX ∈ P(X ), PY ∈ P(Y)
+and p ∈ [0, 1]. Then
+
+      HC (pPX ⊕ (1 − p)PY ) = pHA (PX ) + (1 − p)HB (PY ) + h(p).                    (122)
+                                  Y
+Proof. Let a ∈ A ∩ RX
+                    >0 , b ∈ B ∩ R>0 and λ ∈ (0, 1). Then
+
+         hpPX ⊕ (1 − p)PY , Λ(λa ⊕ (1 − λ)b)i
+              X                      X
+          =−     pPX (x) log(λax ) −    (1 − p)PY (y) log((1 − λ)by )
+              x∈X                          y∈Y                                       (123)
+         = −p log λ + phPX , Λ(a)i − (1 − p) log(1 − λ) + (1 − p)hPY , Λ(b)i
+         = phPX , Λ(a)i + (1 − p)hPY , Λ(b)i + h(p) + d(pkλ).
+
+The infimum of the last term is 0 (attained as λ → p). The minimum values of the first
+two terms in a and b are pHA (PX ) and (1 − p)HB (PY ).
+
+Proposition 5.9. Let X , Y be finite sets, B a convex corner on Y, f : X → Y a function.
+Then for any P ∈ P(X ) we have
+
+      Hf ∗ (B) (P ) = HB (f∗ (P )).                                                  (124)
+
+Proof.
+                                X
+         HB (f∗ (P )) = − min         f∗ (P )(y) log by
+                         b∈B
+                                y∈Y
+                                X       X
+                    = − min                      P (x) log by
+                         b∈B
+                                y∈Y x∈f −1 (y)
+                                                                                     (125)
+                                X
+                    = − min           P (x) log bf (x)
+                         b∈B
+                                x∈X
+                                     X
+                    = − min                P (x) log ax
+                         a∈f ∗ (B)
+                                     x∈X
+                    = Hf ∗ (B) (P )
+
+
+
+Theorem 5.10. A function F : Gprob → R is the probabilistic refinement of a logarithmic
+spectral point f if and only if F (G, P ) = HCf (G) (P ) for some function Cf mapping each
+graph G to a convex corner on V (G) which satisfies the following properties for all G, H ∈
+G:
+
+(C1) Cf (K1 ) = [0, 1]
+
+(C2) Cf (G) ⊗ Cf (H) ⊆ Cf (G  H) ⊆ (Cf (G)∗ ⊗ Cf (H)∗ )∗
+
+                                                       23
+(C3) Cf (G t H) = Cf (G) ⊕ Cf (H)
+
+(C4) if ϕ : H → G is a homomorphism then ϕ∗ (Cf (G)) ⊆ Cf (H).
+
+Proof. As noted above, HCf (G) is always concave, which is property (P1). Conversely,
+if F is a probabilistic refinement then by Proposition 3.3 and Proposition 5.4 it is the
+entropy function of some convex corner. The equivalence of properties (C2) and (P2) is
+Proposition 5.6. The equivalence of properties (C3) and (P3) follows from Proposition 5.8.
+The equivalence of properties (C4) and (P4) is a consequence of Proposition 5.9 and
+Lemma 5.3.
+
+    We finish with a characterization of perfect graphs.
+
+Proposition 5.11. Let G be a graph. The following are equivalent
+
+  (i) G is perfect
+
+ (ii) The evaluation function evG,P : ∆(G) → R, defined as evG,P (f ) = f (G, P ) is con-
+      stant for all P ∈ P(V (G))
+
+(iii) Cf (G) is the same convex corner for all f ∈ ∆(G).
+
+Proof. (i) =⇒ (ii): Gn is perfect for every n, therefore α(Gkm [TPkm ]) = f (Gkm [TPkm ]) =
+χ(Gkm [TPkm ]) for every f ∈ ∆(G) and P ∈ Pm (V (G)). Thus for any P ∈ PQ (V (G)) the
+limit
+           1
+      lim    log f (Gkm [TPkm ])                                                         (126)
+      k→∞ km
+
+is independent of f ∈ ∆(G).
+    (ii) =⇒ (iii): This follows from the fact that a convex corner is uniquely determined
+by its entropy function.
+    (iii) =⇒ (i): TH(G) = Cϑ (G) = Cχf (G) = FVP(G), therefore G is perfect [GLS86,
+(3.12) Corollary].
+
+
+Acknowledgements
+I thank Jeroen Zuiddam and Milán Mosonyi for useful discussions. This research was
+supported by the National Research, Development and Innovation Fund of Hungary within
+the Quantum Technology National Excellence Program (Project Nr. 2017-1.2.1-NKP-2017-
+00001) and via the research grants K124152, KH 129601.
+
+
+A     Proofs
+                                  q
+Proof of eq. (39). f (G, Pn ) ≥ n f (Gn [TPnn ]) by Proposition 3.3 and f (G, P ) is continuous
+in P , therefore
+                                                q
+       f (G, P ) = lim sup f (G, Pn ) ≥ lim sup n f (Gn [TPnn ]).                         (127)
+                     n→∞               n→∞
+
+   For the other direction, let  > 0 be small, choose some m ∈ N and distribution
+Q ∈ Pm (V (G)) such that kP − Qk1 < /2 and supp Q = supp P . When n is large enough,
+
+
+
+                                              24
+kPn − P k1 < /2 and therefore
+                             
+                      nPn (v)             nPn (v)
+     kn :=     min              ≥ min             −1
+             v∈supp Q mQ(v)       v∈V (G) mQ(v)
+                                                                                                             (128)
+                    n(Q(v) − )         n                
+         ≥ min                   −1=        1−                       −1
+           v∈supp Q   mQ(v)             m         minv∈supp Q Q(v)
+
+goes to ∞ as n → ∞. This choice ensures nPn − kn mQ ≥ 0, therefore we can apply
+Lemma 3.2 to get
+                                                                (n−k m)
+     Gkn m [TQkn m ] ≤ Gkn m [TQkn m ]  G(n−kn m) [T nPn −knn mQ ] ≤ Gn [TPnn ],                          (129)
+                                                                    n−kn m
+
+
+which in turn implies
+                                   kn m
+                                         n
+            q                                  q
+         kn m
+                f (Gkn m [TQkn m ])         ≤ n f (Gn [TPnn ]).                                              (130)
+
+As n → ∞, the inequality becomes
+                                                                    
+                                                            1−
+             q                                 kn m
+     lim inf n f (Gn [TPnn ]) ≥ f (G, Q)limn→∞ n = f (G, Q) minv∈supp Q Q(v) .                                (131)
+      n→∞
+
+Finally, let Q → P and then  → 0.
+
+Proposition  A.1. Let G be a graph, U ⊆ P(V (G)) be open and consider the subsets
+TUn = P ∈U ∩Pn (V (G)) TPn . Then
+     S
+
+                          q
+      sup f (G, P ) = lim n f (Gn [TUn ]).                                                                    (132)
+     P ∈U                 n→∞
+
+
+Proof. Let Q be in the closure of U such that f (G, Q) = supP ∈U f (G, P ) and choose a
+sequence Pn ∈ U ∩ Pn (V (G)) such that Pn → Q. By eq. (39) we get
+                          q                           q
+      sup f (G, P ) = lim n f (Gn [TPnn ]) ≤ lim inf n f (Gn [TUn ]).           (133)
+     P ∈U                 n→∞                           n→∞
+
+   For the other inequality, applying f to
+                     G
+     Gn [TUn ] ≤              Gn [TPn ]                                                                      (134)
+                     P ∈U ∩Pn (V (G))
+
+gives the upper bound
+            q                     s                   X
+            n     n  n
+    lim sup f (G [TU ]) ≤ lim sup n                                 f (Gn [TPn ])
+     n→∞                               n→∞
+                                                 P ∈U ∩Pn (V (G))
+                                          r
+                                ≤ lim sup n |Pn (V (G))|               max           f (Gn [TPn ])
+                                       n→∞                     P ∈U ∩Pn (V (G))                                (135)
+                                      p                      r
+                                = lim n
+                                        |Pn (V (G))| lim sup n                  max           f (Gn [TPn ])
+                                   n→∞                        n→∞          P ∈U ∩Pn (V (G))
+
+                                ≤ lim sup          max        f (G, P ) ≤ sup f (G, P ).
+                                       n→∞ P ∈U ∩Pn (V (G))                  P ∈U
+
+
+
+
+                                                      25
+Proof of eq. (40). By Proposition A.1 and continuity of f (G, ·),
+                  1
+      lim lim         log f (Gn [TBn (P ) ]) = log lim    sup     f (G, Q) = F (G, P ).     (136)
+      →0 n→∞ n                                     →0 Q∈B (P )
+
+
+
+
+Proof of eq. (41). For any  > 0 we have P ⊗n (TBn (P ) ) → 1 by the weak law of large
+numbers, thus
+                             1                      1
+      lim sup       min n      log f (Gn [S]) ≤ lim log f (Gn [TBn (P ) ]).                (137)
+       n→∞      S⊆V (G)      n                  n→∞ n
+                P ⊗n (S)>c
+
+The limit of the right hand side as  → 0 is still an upper bound and equals F (G, P ) by
+eq. (40).
+    Let Sn ⊆ V (G)n with P ⊗n (Sn ) > c > 0 minimize f (Gn [Sn ]) and let (n )n be such
+that  → 0 and P ⊗n (TBn (P ) ) → 1. Then
+                                n
+
+
+      lim inf P ⊗n (S ∩ TBnn (P ) ) ≥ lim inf P ⊗n (Sn ) + P ⊗n (TBnn (P ) ) − 1 ≥ c,       (138)
+       n→∞                                n→∞
+
+therefore for any 0 < c0 < c and large enough n we have P ⊗n (Sn ∩ TBn (P ) ) > c0 . Let
+                                                                           n
+Pn ∈ Pn (V (G)) ∩ Bn (P ) be one such that P ⊗n (Sn ∩ TPnn ) is maximal. Then
+
+      |Sn ∩ TPnn |   P ⊗n (|Sn ∩ TPnn |)        c0
+           n       =            n        ≥                                                    (139)
+        |TPn |          P ⊗n (|TPn |)      (n + 1)|V (G)|
+
+We can use Lemma 3.1 for the vertex-transitive graph Gn [TPnn ] and the subset Sn ∩ TPnn ,
+which says that Gn [TPnn ] ≤ KN  Gn [Sn ∩ TPnn ] with
+            $                         %
+                  |TPnn |          n          (n + 1)|V (G)|
+      N=                     ln |TPn |  + 1 ≤                nH(Pn ) + 1.                     (140)
+                |Sn ∩ TPnn |                     c0 log e
+
+Using that f is monotone, multiplicative and normalized, this implies
+                       1                               1
+  lim inf   min            log f (Gn [S]) = lim inf     log f (Gn [Sn ])
+  n→∞ S⊆V (G)n n                              n→∞      n
+      P ⊗n (S)>c
+                                                   1
+                                          ≥ lim inf  log f (Gn [Sn ∩ TPnn ])                  (141)
+                                              n→∞  n
+                                                   1           f (Gn [TPnn ])
+                                          ≥ lim inf log                           = F (G, P ).
+                                             n→∞ n       (n+1)|V (G)|
+                                                             0        nH(Pn ) + 1
+                                                                  c log e
+
+
+
+
+Proof of Proposition 3.5. Choose U = P(V (G)) in Proposition A.1. Then TUn = V (G)n
+and by multiplicativity of f we have
+                                q
+        max f (G, P ) = lim n f (Gn ) = f (G).                               (142)
+      P ∈P(V (G))                   n→∞
+
+
+
+
+                                                       26
+Proof of Proposition 4.7.
+
+F ∗ (G t H, pPG ⊕ (1 − p)PH ) = H(pPG ⊕ (1 − p)PH ) − F (G t H, pPG ⊕ (1 − p)PH )
+                               = pH(PG ) + (1 − p)H(PH ) + h(p) − F (G + H, pPG ⊕ (1 − p)PH )
+                               = pH(PG ) + (1 − p)H(PH ) + h(p) − pF (G, PG ) − (1 − p)F (H, PH )
+                               = pF ∗ (G, PG ) + (1 − p)F ∗ (H, PH ) + h(p).
+                                                                                       (143)
+
+
+
+F ∗ (G + H, pPG ⊕ (1 − p)PH ) = H(pPG ⊕ (1 − p)PH ) − F (G + H, pPG ⊕ (1 − p)PH )
+                                = pH(PG ) + (1 − p)H(PH ) + h(p) − F (G t H, pPG ⊕ (1 − p)PH )
+                                = pH(PG ) + (1 − p)H(PH ) + h(p) − pF (G, PG ) − (1 − p)F (H, PH ) − h(p)
+                                = pF ∗ (G, PG ) + (1 − p)F ∗ (H, PH ).
+                                                                                       (144)
+
+
+
+      F ∗ (G ∗ H, P ) = H(P ) − F (G ∗ H, P )
+                    = H(P ) − F (G  H, P )
+                    ≥ H(P ) − F (G, PG ) − F (H, PH )                                  (145)
+                    = H(P ) − H(PG ) + F ∗ (G, PG ) − H(PH ) + F ∗ (H, PH )
+                    = F ∗ (G, PG ) + F ∗ (H, PH ) − I(G : H)P .
+
+
+ F ∗ (G ∗ H, P ) = H(P ) − F (G ∗ H, P )
+                = H(P ) − F (G  H, P )
+                ≤ H(P ) − F (G, PG ) − F (H, PH ) + I(G : H)P                          (146)
+                                        ∗                         ∗
+                = H(P ) − H(PG ) + F (G, PG ) − H(PH ) + F (H, PH ) + I(G : H)P
+                = F ∗ (G, PG ) + F ∗ (H, PH ).
+
+
+
+
+References
+[Aud07]    Koenraad MR Audenaert. A sharp continuity estimate for the von Neumann
+           entropy. Journal of Physics A: Mathematical and Theoretical, 40(28):8127,
+           2007. arXiv:quant-ph/0610146, doi:10.1088/1751-8113/40/28/S18.
+
+[BC18]     Boris Bukh and Christopher Cox. On a fractional version of Haemers’ bound.
+           2018. arXiv:1802.00476.
+
+[Bla13]    Anna Blasiak. A graph-theoretic approach to network coding. PhD thesis,
+           Cornell University, 2013. URL: https://hdl.handle.net/1813/34147.
+
+[CK81]     Imre Csiszár and János Körner. On the capacity of the arbitrarily varying chan-
+           nel for maximum probability of error. Zeitschrift für Wahrscheinlichkeitsthe-
+           orie und verwandte Gebiete, 57(1):87–101, 1981. doi:10.1007/BF00533715.
+
+                                                 27
+[CK11]     Imre Csiszár and János Körner. Information theory: coding theorems for dis-
+           crete memoryless systems. Cambridge University Press, second edition, 2011.
+           doi:10.1017/CBO9780511921889.
+
+[CKL+ 90] Imre Csiszár, János Körner, László Lovász, Katalin Marton, and Gábor Si-
+          monyi. Entropy splitting for antiblocking corners and perfect graphs. Combi-
+          natorica, 10(1):27–40, 1990. doi:10.1007/BF02122693.
+
+[CMR+ 14] Toby Cubitt, Laura Mančinska, David E Roberson, Simone Severini, Dan
+          Stahlke, and Andreas Winter. Bounds on entanglement-assisted source-
+          channel coding via the Lovász ϑ number and its variants. IEEE Trans-
+          actions on Information Theory, 60(11):7330–7344, 2014. arXiv:1310.7120,
+          doi:10.1109/TIT.2014.2349502.
+
+[Fri17]    Tobias Fritz. Resource convertibility and ordered commutative monoids.
+           Mathematical Structures in Computer Science, 27(6):850–938, 2017.
+           arXiv:1504.03661, doi:10.1017/S0960129515000444.
+
+[Ful71]    Delbert Ray Fulkerson. Blocking and anti-blocking pairs of polyhedra. Math-
+           ematical programming, 1(1):168–194, 1971. doi:10.1007/BF01584085.
+
+[GLS86]    Martin Grötschel, László Lovász, and Alexander Schrijver. Relaxations of
+           vertex packing. Journal of Combinatorial Theory, Series B, 40(3):330–343,
+           1986. doi:10.1016/0095-8956(86)90087-0.
+
+[Hae78]    Willem Haemers. An upper bound for the Shannon capacity of a graph. In
+           Colloq. Math. Soc. János Bolyai, volume 25, pages 267–272, 1978.
+
+[HTS18]    Sihuang Hu, Itzhak Tamo, and Ofer Shayevitz. A bound on the Shannon capac-
+           ity via a linear programming variation. SIAM Journal on Discrete Mathemat-
+           ics, 32(3):2229–2241, 2018. arXiv:1804.05529, doi:10.1137/17M115565X.
+
+[KL73]     János Körner and Giuseppe Longo.      Two-step encoding for finite
+           sources. IEEE Transactions on Information Theory, 19(6):778–782, 1973.
+           doi:10.1109/TIT.1973.1055109.
+
+[KM88]     János Körner and Katalin Marton. Graphs that split entropies. SIAM journal
+           on discrete mathematics, 1(1):71–79, 1988. doi:10.1137/0401008.
+
+[Knu94]    Donald E Knuth. The sandwich theorem. The Electronic Journal of Combi-
+           natorics, 1(1):1, 1994. arXiv:math/9312214.
+
+[Kör73]   János Körner. Coding of an information source having ambiguous alphabet
+           and the entropy of graphs. In 6th Prague conference on information theory,
+           pages 411–425, 1973.
+
+[Kör86]   János Körner.   Fredman–Komlós bounds and information theory.
+           SIAM Journal on Algebraic Discrete Methods, 7(4):560–570, 1986.
+           doi:10.1137/0607062.
+
+[Lov72]    László Lovász. Normal hypergraphs and the perfect graph conjecture. Discrete
+           Mathematics, 2(3):253–267, 1972. doi:10.1016/0012-365X(72)90006-4.
+
+[Lov79]    László Lovász. On the Shannon capacity of a graph. IEEE Transactions on
+           Information theory, 25(1):1–7, 1979. doi:10.1109/TIT.1979.1055985.
+
+                                           28
+[Mar93]   Katalin Marton.   On the Shannon capacity of probabilistic graphs.
+          Journal of Combinatorial Theory, Series B, 57(2):183–195, 1993.
+          doi:10.1006/jctb.1993.1015.
+
+[Pet07]   Dénes Petz. Quantum information theory and quantum statistics. Springer,
+          2007. doi:10.1007/978-3-540-74636-2.
+
+[Sab61]   Gert Sabidussi. Graph derivatives. Mathematische Zeitschrift, 76(1):385–401,
+          1961. doi:10.1007/BF01210984.
+
+[Sha56]   Claude Shannon. The zero error capacity of a noisy channel. IRE Transactions
+          on Information Theory, 2(3):8–19, 1956. doi:10.1109/TIT.1956.1056798.
+
+[Str88]   Volker Strassen.    The asymptotic spectrum of tensors.               Jour-
+          nal für die reine und angewandte Mathematik, 384:102–152,            1988.
+          doi:10.1515/crll.1988.384.102.
+
+[SU97]    Edward R Scheinerman and Daniel H Ullman. Fractional graph theory: A
+          rational approach to the theory of graphs, 1997.
+
+[Wit76]   Hans Witsenhausen. The zero-error side information problem and chromatic
+          numbers (corresp.). IEEE Transactions on Information Theory, 22(5):592–
+          593, 1976. doi:10.1109/TIT.1976.1055607.
+
+[Zui18]   Jeroen Zuiddam. The asymptotic spectrum of graphs and the Shannon capac-
+          ity. 2018. arXiv:1807.00169.
+
+
+
+
+                                         29
+

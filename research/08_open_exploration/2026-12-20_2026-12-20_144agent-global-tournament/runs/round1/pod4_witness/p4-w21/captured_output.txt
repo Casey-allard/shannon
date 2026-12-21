@@ -1,0 +1,817 @@
+{
+  "agent": "p4-w21",
+  "claim_checks_bucket22": {
+    "record_d4_108": {
+      "B0_share_excluding_DC_percent": 6.9286338123352,
+      "B0_share_including_DC_percent": 11.115100929481306,
+      "M": 108,
+      "S3_abs_surplus_factor": 2.8424662319977316,
+      "S3_efficiency": 0.35180716968348424,
+      "baseline_5over7_pow_d_percent": 26.030820491461892,
+      "d": 4,
+      "suppression_factor_exclDC": 3.756991810581568
+    },
+    "record_d5_367": {
+      "B0_share_excluding_DC_percent": 5.992911788323716,
+      "B0_share_including_DC_percent": 8.045663699651447,
+      "M": 367,
+      "S3_abs_surplus_factor": 4.155277568061093,
+      "S3_efficiency": 0.24065781012713744,
+      "baseline_5over7_pow_d_percent": 18.593443208187065,
+      "d": 5,
+      "suppression_factor_exclDC": 3.102572483114733
+    },
+    "record_d6_1109": {
+      "B0_share_excluding_DC_percent": 3.868881731864768,
+      "B0_share_including_DC_percent": 4.775046766496273,
+      "M": 1109,
+      "S3_abs_surplus_factor": 9.031954635886965,
+      "S3_efficiency": 0.11071800516210153,
+      "baseline_5over7_pow_d_percent": 13.281030862990761,
+      "d": 6,
+      "suppression_factor_exclDC": 3.432782851335551
+    },
+    "record_d7_3670": {
+      "B0_share_excluding_DC_percent": 1.9250305706912187,
+      "B0_share_including_DC_percent": 2.3620874551593802,
+      "M": 3670,
+      "S3_abs_surplus_factor": 5.369443734496377,
+      "S3_efficiency": 0.18623903134982647,
+      "baseline_5over7_pow_d_percent": 9.486450616421974,
+      "d": 7,
+      "suppression_factor_exclDC": 4.927948034100925
+    },
+    "record_d7_3686": {
+      "B0_share_excluding_DC_percent": 2.046061213721682,
+      "B0_share_including_DC_percent": 2.4844818163692937,
+      "M": 3686,
+      "S3_abs_surplus_factor": 10.558114128346045,
+      "S3_efficiency": 0.09471388430204936,
+      "baseline_5over7_pow_d_percent": 9.486450616421974,
+      "d": 7,
+      "suppression_factor_exclDC": 4.636445162442916
+    }
+  },
+  "claim_checks_summary": {
+    "claimed_3686_S3_abs_10x_surplus_our_surplus": 10.558114128346045,
+    "claimed_3686_eff_0.1003_our_value": 0.09471388430204936,
+    "claimed_B0_mass_1.75_to_2.05_percent_across_d4_to_d7": {
+      "d4_percent": 6.9286338123352,
+      "d5_percent": 5.992911788323716,
+      "d6_percent": 3.868881731864768,
+      "d7_3670_percent": 1.9250305706912187,
+      "d7_3686_percent": 2.046061213721682,
+      "verdict": "Only the d=7 codes (2.046% for 3686, 1.925% for 3670) fall in the claimed 1.75-2.05% band; d=4,5,6 are 6.93%, 5.99%, 3.87%."
+    },
+    "claimed_B0_suppression_3.0_to_4.9x": {
+      "d4_factor": 3.756991810581568,
+      "d5_factor": 3.102572483114733,
+      "d6_factor": 3.432782851335551,
+      "d7_3670_factor": 4.927948034100925,
+      "d7_3686_factor": 4.636445162442916,
+      "verdict": "Confirmed: defined as (5/7)^d / B0_share_exclDC, the four d=4..7 records give 3.10x, 3.43x, 3.76x, 4.64x; the d=7 3670 code gives 4.93x."
+    },
+    "claimed_zero_phase_B0_leakage_8.8_percent_at_d7": {
+      "baseline_5over7_pow7_percent": 9.486450616421974,
+      "our_B0_share_exclDC_d7_3686_percent": 2.046061213721682,
+      "our_B0_share_inclDC_d7_3686_percent": 2.4844818163692937,
+      "verdict": "Direct Fourier B0 share of the d=7 record indicator is 2.046% exclDC (2.484% inclDC), not 8.8%; the (5/7)^7 random baseline is 9.486%. The 8.8% figure is not reproduced by this definition and likely refers to a different surrogate/leakage observable."
+    }
+  },
+  "definitions": {
+    "B0": "{0,+-1,+-2}^d",
+    "B0_share_exclDC": "sum_{k in B0,k!=0}|F(k)|^2 / (N*M-M^2)",
+    "B0_share_inclDC": "sum_{k in B0}|F(k)|^2 / (N*M)",
+    "B1": "{0,+-1}^d",
+    "Fourier_convention": "F(k)=sum_x f(x) exp(-2*pi*i*k.x/7), G(k)=|F(k)|, unnormalised; ratios are invariant under global normalisation",
+    "M": "number of distinct code vectors",
+    "N": "7^d",
+    "S3_abs": "sum_{k1+k2+k3=0} |F(k1)||F(k2)||F(k3)| computed by full d-D FFT triple convolution",
+    "S3_tot": "sum_{k1+k2+k3=0} F(k1)F(k2)F(k3) = N^2*M for every 0-1 indicator",
+    "efficiency": "S3_tot/S3_abs",
+    "group": "Z_7^d",
+    "independence": "no distinct pair has all coordinate differences in {0,+-1} mod 7",
+    "nonzero_modes_variant": "same sum restricted to k1,k2,k3 != 0"
+  },
+  "linear_search_provenance": {
+    "linear_d5_rank3_343": {
+      "M_expected": 343,
+      "generator_rows": [
+        [
+          0,
+          3,
+          5,
+          4,
+          3
+        ],
+        [
+          0,
+          4,
+          3,
+          2,
+          2
+        ],
+        [
+          5,
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "search_reproduced_hardcoded_basis": true,
+      "search_seed": 12350,
+      "search_trials_to_accept": 434,
+      "witness_file": "witnesses/linear_d5_rank3_343.txt"
+    },
+    "linear_d7_rank4_2401": {
+      "M_expected": 2401,
+      "generator_rows": [
+        [
+          0,
+          0,
+          4,
+          2,
+          4,
+          0,
+          1
+        ],
+        [
+          5,
+          6,
+          1,
+          5,
+          2,
+          6,
+          3
+        ],
+        [
+          0,
+          1,
+          0,
+          6,
+          2,
+          6,
+          3
+        ],
+        [
+          3,
+          0,
+          3,
+          2,
+          0,
+          6,
+          2
+        ]
+      ],
+      "search_reproduced_hardcoded_basis": true,
+      "search_seed": 12352,
+      "search_trials_to_accept": 72,
+      "witness_file": "witnesses/linear_d7_rank4_2401.txt"
+    }
+  },
+  "linear_subgroup_structure": {
+    "linear_d5_rank3_343": {
+      "analytic_phase_efficiency": 1.0,
+      "analytic_reason": "F(k)=M>0 on K^perp and 0 elsewhere, hence |F|=F and S3_abs = sum_{k1+k2+k3=0, ki in K^perp} M^3 = |K^perp|^2 M^3 = (N/M)^2 M^3 = N^2 M = S3_tot exactly.",
+      "code_equals_row_span_exactly": true,
+      "dual_dimension": 2,
+      "dual_support_size": 49,
+      "fourier_transform_is_M_on_orthogonal_complement": true,
+      "generator_rows": [
+        [
+          0,
+          3,
+          5,
+          4,
+          3
+        ],
+        [
+          0,
+          4,
+          3,
+          2,
+          2
+        ],
+        [
+          5,
+          0,
+          0,
+          2,
+          3
+        ]
+      ],
+      "max_abs_deviation_on_dual_support_from_M": 5.684341886080802e-14,
+      "max_abs_fourier_outside_dual_support": 5.684341886080802e-14,
+      "rank_over_F7": 3,
+      "subgroup_size": 343
+    },
+    "linear_d7_rank4_2401": {
+      "analytic_phase_efficiency": 1.0,
+      "analytic_reason": "F(k)=M>0 on K^perp and 0 elsewhere, hence |F|=F and S3_abs = sum_{k1+k2+k3=0, ki in K^perp} M^3 = |K^perp|^2 M^3 = (N/M)^2 M^3 = N^2 M = S3_tot exactly.",
+      "code_equals_row_span_exactly": true,
+      "dual_dimension": 3,
+      "dual_support_size": 343,
+      "fourier_transform_is_M_on_orthogonal_complement": true,
+      "generator_rows": [
+        [
+          0,
+          0,
+          4,
+          2,
+          4,
+          0,
+          1
+        ],
+        [
+          5,
+          6,
+          1,
+          5,
+          2,
+          6,
+          3
+        ],
+        [
+          0,
+          1,
+          0,
+          6,
+          2,
+          6,
+          3
+        ],
+        [
+          3,
+          0,
+          3,
+          2,
+          0,
+          6,
+          2
+        ]
+      ],
+      "max_abs_deviation_on_dual_support_from_M": 4.547473508864641e-13,
+      "max_abs_fourier_outside_dual_support": 4.547473508864641e-13,
+      "rank_over_F7": 4,
+      "subgroup_size": 2401
+    }
+  },
+  "numpy": "2.5.4",
+  "pod": "pod4_witness",
+  "python": "3.15.0",
+  "spectral": {
+    "linear_d5_rank3_343": {
+      "B0": {
+        "absolute_mass_excluding_DC": 705894.0,
+        "absolute_mass_including_DC": 823543.0,
+        "definition": "{0,+-1,+-2}^d",
+        "random_baseline_5over7_pow_d": 0.18593443208187066,
+        "share_excluding_DC": 0.125,
+        "share_including_DC": 0.14285714285714285,
+        "size": 3125,
+        "suppression_factor_baseline_over_share_exclDC": 1.4874754566549653,
+        "suppression_factor_baseline_over_share_inclDC": 1.3015410245730947
+      },
+      "B1": {
+        "absolute_mass_excluding_DC": 0.0,
+        "definition": "{0,+-1}^d",
+        "random_baseline_3over7_pow_d": 0.014458261438686257,
+        "share_excluding_DC": 0.0,
+        "size": 243
+      },
+      "M": 343,
+      "N_7powd": 16807,
+      "S3": {
+        "S3_abs": 96889010407.0,
+        "S3_abs_nonzero_modes": 91037737392.0,
+        "S3_abs_surplus_factor_over_S3_tot": 1.0,
+        "S3_tot_conv_check": 96889010407.0,
+        "S3_tot_conv_relative_error": 0.0,
+        "S3_tot_exact_N2M": 96889010407.0,
+        "S3_tot_imag_residual": 0.0,
+        "S3_tot_nonzero_modes": 91037737392.0,
+        "efficiency_S3_tot_over_S3_abs": 1.0,
+        "efficiency_nonzero_modes_only": 1.0
+      },
+      "d": 5,
+      "density": 0.02040816326530612,
+      "heavy_mode_counts": {
+        "count_absF_ge_0.05_M": 49,
+        "count_absF_ge_0.1_M": 49,
+        "count_absF_ge_0.25_M": 49,
+        "count_absF_ge_0.5_M": 49
+      },
+      "max_absF_nonDC": 343.0,
+      "max_absF_nonDC_over_M": 1.0,
+      "parseval": {
+        "dc_abs_error": 0.0,
+        "dc_coefficient": 343.0,
+        "exact_N_times_M": 5764801.0,
+        "nonDC_mass_computed": 5647152.0,
+        "nonDC_mass_exact_NM_minus_M2": 5647152.0,
+        "relative_error": 0.0,
+        "sum_absF_squared": 5764801.0
+      }
+    },
+    "linear_d7_rank4_2401": {
+      "B0": {
+        "absolute_mass_excluding_DC": 138355224.0,
+        "absolute_mass_including_DC": 144120025.0,
+        "definition": "{0,+-1,+-2}^d",
+        "random_baseline_5over7_pow_d": 0.09486450616421974,
+        "share_excluding_DC": 0.07017543859649122,
+        "share_including_DC": 0.0728862973760933,
+        "size": 78125,
+        "suppression_factor_baseline_over_share_exclDC": 1.3518192128401314,
+        "suppression_factor_baseline_over_share_inclDC": 1.3015410245730947
+      },
+      "B1": {
+        "absolute_mass_excluding_DC": 11529602.0,
+        "definition": "{0,+-1}^d",
+        "random_baseline_3over7_pow_d": 0.0026555990397587,
+        "share_excluding_DC": 0.005847953216374269,
+        "size": 2187
+      },
+      "M": 2401,
+      "N_7powd": 823543,
+      "S3": {
+        "S3_abs": 1628413597910448.5,
+        "S3_abs_nonzero_modes": 1614198595955021.5,
+        "S3_abs_surplus_factor_over_S3_tot": 0.9999999999999997,
+        "S3_tot_conv_check": 1628413597910448.5,
+        "S3_tot_conv_relative_error": 3.070473009078228e-16,
+        "S3_tot_exact_N2M": 1628413597910449.0,
+        "S3_tot_imag_residual": 0.0,
+        "S3_tot_nonzero_modes": 1614198595955022.0,
+        "efficiency_S3_tot_over_S3_abs": 1.0000000000000002,
+        "efficiency_nonzero_modes_only": 1.0000000000000002
+      },
+      "d": 7,
+      "density": 0.0029154518950437317,
+      "heavy_mode_counts": {
+        "count_absF_ge_0.05_M": 343,
+        "count_absF_ge_0.1_M": 343,
+        "count_absF_ge_0.25_M": 343,
+        "count_absF_ge_0.5_M": 343
+      },
+      "max_absF_nonDC": 2401.0,
+      "max_absF_nonDC_over_M": 1.0,
+      "parseval": {
+        "dc_abs_error": 0.0,
+        "dc_coefficient": 2401.0,
+        "exact_N_times_M": 1977326743.0,
+        "nonDC_mass_computed": 1971561942.0,
+        "nonDC_mass_exact_NM_minus_M2": 1971561942.0,
+        "relative_error": 0.0,
+        "sum_absF_squared": 1977326743.0
+      }
+    },
+    "record_d4_108": {
+      "B0": {
+        "absolute_mass_excluding_DC": 17158.345918219384,
+        "absolute_mass_including_DC": 28822.345918219384,
+        "definition": "{0,+-1,+-2}^d",
+        "random_baseline_5over7_pow_d": 0.2603082049146189,
+        "share_excluding_DC": 0.069286338123352,
+        "share_including_DC": 0.11115100929481306,
+        "size": 625,
+        "suppression_factor_baseline_over_share_exclDC": 3.756991810581568,
+        "suppression_factor_baseline_over_share_inclDC": 2.3419328944120203
+      },
+      "B1": {
+        "absolute_mass_excluding_DC": 489.6840339136288,
+        "definition": "{0,+-1}^d",
+        "random_baseline_3over7_pow_d": 0.033735943356934604,
+        "share_excluding_DC": 0.001977370878816482,
+        "size": 81
+      },
+      "M": 108,
+      "N_7powd": 2401,
+      "S3": {
+        "S3_abs": 1769715235.0821695,
+        "S3_abs_nonzero_modes": 1688218867.0821695,
+        "S3_abs_surplus_factor_over_S3_tot": 2.8424662319977316,
+        "S3_tot_conv_check": 622598508.0,
+        "S3_tot_conv_relative_error": 0.0,
+        "S3_tot_exact_N2M": 622598508.0,
+        "S3_tot_imag_residual": 0.0,
+        "S3_tot_nonzero_modes": 541102140.0,
+        "efficiency_S3_tot_over_S3_abs": 0.35180716968348424,
+        "efficiency_nonzero_modes_only": 0.3205165814401856
+      },
+      "d": 4,
+      "density": 0.044981257809246146,
+      "heavy_mode_counts": {
+        "count_absF_ge_0.05_M": 927,
+        "count_absF_ge_0.1_M": 301,
+        "count_absF_ge_0.25_M": 59,
+        "count_absF_ge_0.5_M": 17
+      },
+      "max_absF_nonDC": 73.93820775329334,
+      "max_absF_nonDC_over_M": 0.6846130347527161,
+      "parseval": {
+        "dc_abs_error": 0.0,
+        "dc_coefficient": 108.0,
+        "exact_N_times_M": 259308.0,
+        "nonDC_mass_computed": 247644.0,
+        "nonDC_mass_exact_NM_minus_M2": 247644.0,
+        "relative_error": 0.0,
+        "sum_absF_squared": 259308.0
+      }
+    },
+    "record_d5_367": {
+      "B0": {
+        "absolute_mass_excluding_DC": 361581.13416615373,
+        "absolute_mass_including_DC": 496270.13416615373,
+        "definition": "{0,+-1,+-2}^d",
+        "random_baseline_5over7_pow_d": 0.18593443208187066,
+        "share_excluding_DC": 0.05992911788323716,
+        "share_including_DC": 0.08045663699651448,
+        "size": 3125,
+        "suppression_factor_baseline_over_share_exclDC": 3.102572483114733,
+        "suppression_factor_baseline_over_share_inclDC": 2.3109893605163445
+      },
+      "B1": {
+        "absolute_mass_excluding_DC": 2431.51195217832,
+        "definition": "{0,+-1}^d",
+        "random_baseline_3over7_pow_d": 0.014458261438686257,
+        "share_excluding_DC": 0.00040300323398408875,
+        "size": 243
+      },
+      "M": 367,
+      "N_7powd": 16807,
+      "S3": {
+        "S3_abs": 430771045112.697,
+        "S3_abs_nonzero_modes": 424078752769.697,
+        "S3_abs_surplus_factor_over_S3_tot": 4.155277568061093,
+        "S3_tot_conv_check": 103668416383.0,
+        "S3_tot_conv_relative_error": 0.0,
+        "S3_tot_exact_N2M": 103668416383.0,
+        "S3_tot_imag_residual": 0.0,
+        "S3_tot_nonzero_modes": 96976124040.0,
+        "efficiency_S3_tot_over_S3_abs": 0.24065781012713744,
+        "efficiency_nonzero_modes_only": 0.2286748001559618
+      },
+      "d": 5,
+      "density": 0.021836139703694888,
+      "heavy_mode_counts": {
+        "count_absF_ge_0.05_M": 2191,
+        "count_absF_ge_0.1_M": 561,
+        "count_absF_ge_0.25_M": 101,
+        "count_absF_ge_0.5_M": 23
+      },
+      "max_absF_nonDC": 247.3812617255471,
+      "max_absF_nonDC_over_M": 0.6740633834483571,
+      "parseval": {
+        "dc_abs_error": 0.0,
+        "dc_coefficient": 367.0,
+        "exact_N_times_M": 6168169.0,
+        "nonDC_mass_computed": 6033480.0,
+        "nonDC_mass_exact_NM_minus_M2": 6033480.0,
+        "relative_error": 0.0,
+        "sum_absF_squared": 6168169.0
+      }
+    },
+    "record_d6_1109": {
+      "B0": {
+        "absolute_mass_excluding_DC": 5000253.400279557,
+        "absolute_mass_including_DC": 6230134.400279557,
+        "definition": "{0,+-1,+-2}^d",
+        "random_baseline_5over7_pow_d": 0.13281030862990761,
+        "share_excluding_DC": 0.03868881731864768,
+        "share_including_DC": 0.047750467664962735,
+        "size": 15625,
+        "suppression_factor_baseline_over_share_exclDC": 3.432782851335551,
+        "suppression_factor_baseline_over_share_inclDC": 2.781340479464208
+      },
+      "B1": {
+        "absolute_mass_excluding_DC": 86480.82655647025,
+        "definition": "{0,+-1}^d",
+        "random_baseline_3over7_pow_d": 0.0061963977594369675,
+        "share_excluding_DC": 0.0006691342682796578,
+        "size": 729
+      },
+      "M": 1109,
+      "N_7powd": 117649,
+      "S3": {
+        "S3_abs": 138640390814801.8,
+        "S3_abs_nonzero_modes": 138209035881552.8,
+        "S3_abs_surplus_factor_over_S3_tot": 9.031954635886965,
+        "S3_tot_conv_check": 15349987505909.0,
+        "S3_tot_conv_relative_error": 0.0,
+        "S3_tot_exact_N2M": 15349987505909.0,
+        "S3_tot_imag_residual": 0.0,
+        "S3_tot_nonzero_modes": 14918632572660.0,
+        "efficiency_S3_tot_over_S3_abs": 0.11071800516210153,
+        "efficiency_nonzero_modes_only": 0.10794252689415684
+      },
+      "d": 6,
+      "density": 0.009426344465316322,
+      "heavy_mode_counts": {
+        "count_absF_ge_0.05_M": 6099,
+        "count_absF_ge_0.1_M": 1459,
+        "count_absF_ge_0.25_M": 149,
+        "count_absF_ge_0.5_M": 5
+      },
+      "max_absF_nonDC": 753.2153922656893,
+      "max_absF_nonDC_over_M": 0.6791843032152293,
+      "parseval": {
+        "dc_abs_error": 0.0,
+        "dc_coefficient": 1109.0,
+        "exact_N_times_M": 130472741.0,
+        "nonDC_mass_computed": 129242860.0,
+        "nonDC_mass_exact_NM_minus_M2": 129242860.0,
+        "relative_error": 0.0,
+        "sum_absF_squared": 130472741.0
+      }
+    },
+    "record_d7_3670": {
+      "B0": {
+        "absolute_mass_excluding_DC": 57922897.6193946,
+        "absolute_mass_including_DC": 71391797.6193946,
+        "definition": "{0,+-1,+-2}^d",
+        "random_baseline_5over7_pow_d": 0.09486450616421974,
+        "share_excluding_DC": 0.019250305706912187,
+        "share_including_DC": 0.023620874551593802,
+        "size": 78125,
+        "suppression_factor_baseline_over_share_exclDC": 4.927948034100925,
+        "suppression_factor_baseline_over_share_inclDC": 4.016130137646357
+      },
+      "B1": {
+        "absolute_mass_excluding_DC": 517503.06096173264,
+        "definition": "{0,+-1}^d",
+        "random_baseline_3over7_pow_d": 0.0026555990397587,
+        "share_excluding_DC": 0.00017198884270666238,
+        "size": 2187
+      },
+      "M": 3670,
+      "N_7powd": 823543,
+      "S3": {
+        "S3_abs": 1.336496790879679e+16,
+        "S3_abs_nonzero_modes": 1.333179011558469e+16,
+        "S3_abs_surplus_factor_over_S3_tot": 5.369443734496377,
+        "S3_tot_conv_check": 2489078677355829.0,
+        "S3_tot_conv_relative_error": 4.0175507873552183e-16,
+        "S3_tot_exact_N2M": 2489078677355830.0,
+        "S3_tot_imag_residual": 0.0,
+        "S3_tot_nonzero_modes": 2455900884143730.0,
+        "efficiency_S3_tot_over_S3_abs": 0.18623903134982647,
+        "efficiency_nonzero_modes_only": 0.1842138874713317
+      },
+      "d": 7,
+      "density": 0.0044563550415703855,
+      "heavy_mode_counts": {
+        "count_absF_ge_0.05_M": 11219,
+        "count_absF_ge_0.1_M": 3035,
+        "count_absF_ge_0.25_M": 523,
+        "count_absF_ge_0.5_M": 49
+      },
+      "max_absF_nonDC": 2840.9245436929314,
+      "max_absF_nonDC_over_M": 0.7740938811152401,
+      "parseval": {
+        "dc_abs_error": 0.0,
+        "dc_coefficient": 3670.0,
+        "exact_N_times_M": 3022402810.0,
+        "nonDC_mass_computed": 3008933910.0,
+        "nonDC_mass_exact_NM_minus_M2": 3008933910.0,
+        "relative_error": 0.0,
+        "sum_absF_squared": 3022402810.0
+      }
+    },
+    "record_d7_3686": {
+      "B0": {
+        "absolute_mass_excluding_DC": 61831824.64924428,
+        "absolute_mass_including_DC": 75418420.64924428,
+        "definition": "{0,+-1,+-2}^d",
+        "random_baseline_5over7_pow_d": 0.09486450616421974,
+        "share_excluding_DC": 0.02046061213721682,
+        "share_including_DC": 0.024844818163692935,
+        "size": 78125,
+        "suppression_factor_baseline_over_share_exclDC": 4.636445162442916,
+        "suppression_factor_baseline_over_share_inclDC": 3.818281363107351
+      },
+      "B1": {
+        "absolute_mass_excluding_DC": 774048.229170043,
+        "definition": "{0,+-1}^d",
+        "random_baseline_3over7_pow_d": 0.0026555990397587,
+        "share_excluding_DC": 0.0002561383346260563,
+        "size": 2187
+      },
+      "M": 3686,
+      "N_7powd": 823543,
+      "S3": {
+        "S3_abs": 2.639454885567735e+16,
+        "S3_abs_nonzero_modes": 2.636108157797418e+16,
+        "S3_abs_surplus_factor_over_S3_tot": 10.558114128346045,
+        "S3_tot_conv_check": 2499930246521413.0,
+        "S3_tot_conv_relative_error": 4.000111608679775e-16,
+        "S3_tot_exact_N2M": 2499930246521414.0,
+        "S3_tot_imag_residual": 0.0,
+        "S3_tot_nonzero_modes": 2466462968818242.0,
+        "efficiency_S3_tot_over_S3_abs": 0.09471388430204936,
+        "efficiency_nonzero_modes_only": 0.09356455885630574
+      },
+      "d": 7,
+      "density": 0.004475783292432818,
+      "heavy_mode_counts": {
+        "count_absF_ge_0.05_M": 11841,
+        "count_absF_ge_0.1_M": 2737,
+        "count_absF_ge_0.25_M": 365,
+        "count_absF_ge_0.5_M": 17
+      },
+      "max_absF_nonDC": 2552.489504823637,
+      "max_absF_nonDC_over_M": 0.6924822313683227,
+      "parseval": {
+        "dc_abs_error": 0.0,
+        "dc_coefficient": 3686.0,
+        "exact_N_times_M": 3035579498.0,
+        "nonDC_mass_computed": 3021992902.0,
+        "nonDC_mass_exact_NM_minus_M2": 3021992902.0,
+        "relative_error": 0.0,
+        "sum_absF_squared": 3035579498.0
+      }
+    }
+  },
+  "subteam": "witness_fourier_diagnostics",
+  "universality": {
+    "exact_identity_for_every_01_code": "Re S3_tot = sum_{k1+k2+k3=0} F(k1)F(k2)F(k3) = N^2 * sum_x f(x)^3 = N^2*M for every 0-1 indicator, independent of independence or structure. Thus the S3 numerator is universal and '100% of S3' (if meaning that identity) carries no structural information; only S3_abs and eff do.",
+    "records_eff": {
+      "record_d4_108": 0.35180716968348424,
+      "record_d5_367": 0.24065781012713744,
+      "record_d6_1109": 0.11071800516210153,
+      "record_d7_3670": 0.18623903134982647,
+      "record_d7_3686": 0.09471388430204936
+    },
+    "structured_linear_codes": {
+      "linear_d5_rank3_343": {
+        "B0_share_excluding_DC_percent": 12.5,
+        "M": 343,
+        "S3_efficiency_analytic_exact": 1.0,
+        "S3_efficiency_computed": 1.0,
+        "d": 5,
+        "fourier_support_rank": 2,
+        "rank_deficient_vs_d": true
+      },
+      "linear_d7_rank4_2401": {
+        "B0_share_excluding_DC_percent": 7.017543859649122,
+        "M": 2401,
+        "S3_efficiency_analytic_exact": 1.0,
+        "S3_efficiency_computed": 1.0000000000000002,
+        "d": 7,
+        "fourier_support_rank": 3,
+        "rank_deficient_vs_d": true
+      }
+    },
+    "verdict": "NOT universal. Linear subgroup codes have phase efficiency exactly 1 (all Fourier phases coherent; S3_abs=S3_tot) and much larger B0 shares than the records at the same d, while record codes have eff~0.35 down to 0.095 and strong B0 suppression. Only the identity S3_tot=N^2 M is universal for all 0-1 sets. The S3/B0 diagnostics measure record-specific spectral concentration, not a universal property of large independent sets."
+  },
+  "verification": {
+    "linear_d5_rank3_343": {
+      "M": 343,
+      "bad_width_count": 0,
+      "conflicting_pair_count": 0,
+      "coordinate_widths": [
+        5
+      ],
+      "d": 5,
+      "density_M_over_7powd": 0.02040816326530612,
+      "duplicate_count": 0,
+      "file": "linear_d5_rank3_343.txt",
+      "independent": true,
+      "kind": "constructed_linear_subgroup",
+      "n_lines": 347,
+      "out_of_range_count": 0,
+      "parsed_vectors": 343,
+      "rate_M_pow_1_over_d": 3.214095849716039,
+      "sha256": "310d8ba7a9f31209d31448c69d3ca40449462c080b309bb99005e6f7de0fd69f",
+      "source_provenance": "witnesses/linear_d5_rank3_343.txt",
+      "witness_path": "witnesses/linear_d5_rank3_343.txt"
+    },
+    "linear_d7_rank4_2401": {
+      "M": 2401,
+      "bad_width_count": 0,
+      "conflicting_pair_count": 0,
+      "coordinate_widths": [
+        7
+      ],
+      "d": 7,
+      "density_M_over_7powd": 0.0029154518950437317,
+      "duplicate_count": 0,
+      "file": "linear_d7_rank4_2401.txt",
+      "independent": true,
+      "kind": "constructed_linear_subgroup",
+      "n_lines": 2406,
+      "out_of_range_count": 0,
+      "parsed_vectors": 2401,
+      "rate_M_pow_1_over_d": 3.040277081828705,
+      "sha256": "b337c9f927b6fc586612012fd87984ab9cb5b444dd6bf8f52ddc28a90d52bb61",
+      "source_provenance": "witnesses/linear_d7_rank4_2401.txt",
+      "witness_path": "witnesses/linear_d7_rank4_2401.txt"
+    },
+    "record_d4_108": {
+      "M": 108,
+      "bad_width_count": 0,
+      "conflicting_pair_count": 0,
+      "coordinate_widths": [
+        4
+      ],
+      "d": 4,
+      "density_M_over_7powd": 0.044981257809246146,
+      "duplicate_count": 0,
+      "file": "record_d4_108.txt",
+      "independent": true,
+      "kind": "staged_record",
+      "n_lines": 108,
+      "out_of_range_count": 0,
+      "parsed_vectors": 108,
+      "rate_M_pow_1_over_d": 3.2237097954706257,
+      "sha256": "fe438f33338f2401d4647edf6a8596988621ba101363ea1637e6561bb693ee20",
+      "source_provenance": "../data/seed_d4_108.txt",
+      "witness_path": "witnesses/record_d4_108.txt"
+    },
+    "record_d5_367": {
+      "M": 367,
+      "bad_width_count": 0,
+      "conflicting_pair_count": 0,
+      "coordinate_widths": [
+        5
+      ],
+      "d": 5,
+      "density_M_over_7powd": 0.021836139703694888,
+      "duplicate_count": 0,
+      "file": "record_d5_367.txt",
+      "independent": true,
+      "kind": "staged_record",
+      "n_lines": 367,
+      "out_of_range_count": 0,
+      "parsed_vectors": 367,
+      "rate_M_pow_1_over_d": 3.257865966783516,
+      "sha256": "d10f43a2b03eb020099dce3502ce8f9b07d4d8d9adaf416816be1d311a1837d0",
+      "source_provenance": "../data/seed_d5_367.txt",
+      "witness_path": "witnesses/record_d5_367.txt"
+    },
+    "record_d6_1109": {
+      "M": 1109,
+      "bad_width_count": 0,
+      "conflicting_pair_count": 0,
+      "coordinate_widths": [
+        6
+      ],
+      "d": 6,
+      "density_M_over_7powd": 0.009426344465316322,
+      "duplicate_count": 0,
+      "file": "record_d6_1109.txt",
+      "independent": true,
+      "kind": "staged_record",
+      "n_lines": 1109,
+      "out_of_range_count": 0,
+      "parsed_vectors": 1109,
+      "rate_M_pow_1_over_d": 3.217278013254208,
+      "sha256": "57cf1b4d244de1117ba5e1c46ac1ced2e839175d3ebd29dd2f623a719681e714",
+      "source_provenance": "../data/seed_d6_1109.txt",
+      "witness_path": "witnesses/record_d6_1109.txt"
+    },
+    "record_d7_3670": {
+      "M": 3670,
+      "bad_width_count": 0,
+      "conflicting_pair_count": 0,
+      "coordinate_widths": [
+        7
+      ],
+      "d": 7,
+      "density_M_over_7powd": 0.0044563550415703855,
+      "duplicate_count": 0,
+      "file": "record_d7_3670.txt",
+      "independent": true,
+      "kind": "staged_record",
+      "n_lines": 3671,
+      "out_of_range_count": 0,
+      "parsed_vectors": 3670,
+      "rate_M_pow_1_over_d": 3.2302639388852024,
+      "sha256": "49882cd1b4a7c0a50b216db112e5cd0db5a0c6546e0202c48244719bfe2cff54",
+      "source_provenance": "../data/d7_WIT_STRIKE3_3670_coords.txt",
+      "witness_path": "witnesses/record_d7_3670.txt"
+    },
+    "record_d7_3686": {
+      "M": 3686,
+      "bad_width_count": 0,
+      "conflicting_pair_count": 0,
+      "coordinate_widths": [
+        7
+      ],
+      "d": 7,
+      "density_M_over_7powd": 0.004475783292432818,
+      "duplicate_count": 0,
+      "file": "record_d7_3686.txt",
+      "independent": true,
+      "kind": "staged_record",
+      "n_lines": 3686,
+      "out_of_range_count": 0,
+      "parsed_vectors": 3686,
+      "rate_M_pow_1_over_d": 3.2322720320894334,
+      "sha256": "a03c223141d149a98af5b91ca3cd2061d6bf6688b0fcc9c0dfd68a8175f80c9a",
+      "source_provenance": "../data/seed_d7_3686.txt",
+      "witness_path": "witnesses/record_d7_3686.txt"
+    }
+  }
+}

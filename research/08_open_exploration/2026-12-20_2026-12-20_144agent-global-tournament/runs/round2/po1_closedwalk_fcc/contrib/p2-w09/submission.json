@@ -1,0 +1,71 @@
+{
+  "agent": "p2-w09",
+  "pod": "pod2_vrana",
+  "subteam": "coboundary_twist",
+  "workstream": "po1_closedwalk_fcc",
+  "claim": "P2-W04-CLOSEDWALK-FCC is refuted as a Vrana spectral point on the minimal poset with exact witnesses: for C(G)=D_w QSTAB(G)^circ cap STAB(G)^circ one has max_{b in C(G)} b_v = min(1,w_v(G)) and F(G,delta_v)=max(0,-log2 w_v(G)); P4/C4 fails for H=P6,G=C7 via phi:bar(P6)->bar(C7), phi(i)=i (F(P6,delta_0)=0.2850928485 > F(C7,delta_0)=0), equivalently e_0 in C(C7) but phi^*e_0 not in C(P6); P3/C3 fails for G=C7,H=Cbar7,p=1/2 with F(C7 disjoint-union Cbar7, mixture)=1 vs required 1.0221985233 (residual -0.0221985233 bits); P2 fails for G=C5,H=K2,P=delta_(0,0) with F(C5,delta)+F(K2,delta)=0.0294800733 > F(C5 boxtimes K2,delta)=0 (residual +0.0294800733 bits); normalization F(G,delta_v)=0 fails on Cbar7,C5,C4,Pet,P6 endpoints,P3 endpoints with exact integer sign certificates c4^300<c5^223. P1 concavity holds automatically but is insufficient. Tensor closure alone does not imply P3/P4/normalization (box-corner counterexample); all P1-P4 jointly imply closure via Vrana's corner bijection.",
+  "status": "refuted",
+  "evidence_status": "proved (written proof) plus computer-assisted (exact arithmetic / deterministic LP cross-checks)",
+  "proof_level": true,
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": [
+    "script.py"
+  ],
+  "outputs": [
+    "output.json"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "script.py",
+    "output.json",
+    "probe_weights.py",
+    "probe_corner.py",
+    "probe_p3.py",
+    "probe_exact.py"
+  ],
+  "minimal_witnesses": {
+    "P4_C4": {
+      "H": "P6",
+      "G": "C7",
+      "phi": "bar(P6)->bar(C7), phi(i)=i for i=0..5",
+      "distribution": "delta_0 on P6",
+      "F_H_bits": 0.28509284846969835,
+      "F_G_bits": 0.0,
+      "violation_bits": 0.28509284846969835,
+      "corner_vector": "e_0 in C(C7) but phi^*(e_0)=e_0 not in C(P6); max_b_0(P6)=9^3*21^-2.23=0.8206887895<1"
+    },
+    "P3_C3": {
+      "G": "C7",
+      "H": "Cbar7",
+      "p": 0.5,
+      "distribution": "half delta_0(C7) + half delta_0(Cbar7)",
+      "F_mixture_bits": 1.0,
+      "P3_rhs_bits": 1.0221985232677027,
+      "residual_bits": -0.02219852331948058,
+      "corner_vector": "b_u=b_v=1/2 lies in C(C7 disjoint-union Cbar7) but not in C(C7)(+)C(Cbar7); gauge sum 0.5+0.5/w(Cbar7)=1.015625>1"
+    },
+    "P2": {
+      "G": "C5",
+      "H": "K2",
+      "distribution": "delta_(0,0) on C5 boxtimes K2",
+      "F_middle_plus_I": 0.029480073345177653,
+      "F_product": 0.0,
+      "violation_bits": 0.029480073345177653
+    },
+    "normalization": {
+      "F_Cbar7_delta_bits": 0.04439704653540511,
+      "F_C5_delta_bits": 0.029480073345177653,
+      "F_C4_delta_bits": 0.048591994428955516,
+      "F_Pet_delta_bits": 0.08590547632588767,
+      "F_P6_endpoint_delta_bits": 0.28509284846969835,
+      "exact_integer_sign": "w_v<1 iff c4^300<c5^223"
+    }
+  },
+  "falsifier": "Re-run script.py and check: (i) max_{b in C(P6)} b_0 = 0.8206887895 < 1 = max_{b in C(C7)} b_0 gives F(P6,delta_0)-F(C7,delta_0)=+0.2850928485 bits for the co-homomorphism phi:bar(P6)->bar(C7), phi(i)=i; (ii) in C7 disjoint-union Cbar7 the mixture half delta_0+half delta_0 has F=1 while P3 requires 1+0.5*(-log2 w(Cbar7))=1.0221985233; (iii) C5 boxtimes K2 at delta_(0,0) gives 0 while P2 middle term is 0.0294800733. Exact integer checks 9^300<21^223, 93^300<451^223, 19^300<53^223 certify the sign of the logs.",
+  "closed_bucket_check": {
+    "closest_buckets": [3, 10],
+    "why_not_closed_bucket": "Not a new upper-bound engine; this is a proof-level axiom refutation of a Round-1 provisional Species-2 candidate (closed-walk weighted fractional-clique-cover corner). No bucket construction is proposed."
+  }
+}

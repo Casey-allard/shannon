@@ -1,0 +1,47 @@
+{
+  "agent": "p3-w05",
+  "pod": "pod3_globald",
+  "subteam": "global_l4_additive_energy",
+  "claim": "Finite-level numerical candidate: for d=4,5,6,7 the minimum over the staged record codes at that d of the full-grid non-principal L4 additive-energy ratio sum_{chi != 0} |xhat(chi)|^4 / M^4 is 3.4116637300753987 (d4, M108), 5.183431007024935 (d5, M367), 3.2865403012248553 (d6, M1109), and 7.349088025258195 (d7, minimum of M3670 and M3686, where M3670 gives 13.288909234401403); the d=5,6,7 finite numerical margins strictly exceed the local-conditioning decay (3/7)^d. This is a finite/numerical spectral diagnostic only; no Theta(C7) bound or corridor movement is claimed.",
+  "status": "numerical",
+  "is_candidate": true,
+  "gate_passed": true,
+  "candidate_id": "P3-L4-ENERGY",
+  "candidate_dir": "research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod3_globald/candidates_lead/P3-L4-ENERGY",
+  "metric_name": "nonprincipal_l4_additive_energy_ratio",
+  "direction": "higher_is_better",
+  "values": {
+    "d4": 3.4116637300753987,
+    "d5": 5.183431007024935,
+    "d6": 3.2865403012248553,
+    "d7": 7.349088025258195
+  },
+  "baselines_3_over_7_pow_d": {
+    "d4": 0.033735943356934604,
+    "d5": 0.014458261438686257,
+    "d6": 0.0061963977594369675,
+    "d7": 0.0026555990397587
+  },
+  "scripts": [
+    "script.py"
+  ],
+  "outputs": [
+    "output.json"
+  ],
+  "files": [
+    "README.md",
+    "script.py",
+    "output.json",
+    "manifest_worker_copy.json",
+    "gate_result.json"
+  ],
+  "falsifier": "Rerun `cd candidates_lead/P3-L4-ENERGY && CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error evaluate.py`; the finite-level claim is falsified if any recomputed ratio differs from the emitted values beyond floating tolerance, if the rounded autocorrelation sum over {0,+-1}^d for any staged code is not exactly M (code not independent), or if any d=5,6,7 minimum is <= (3/7)^d. The asymptotic reading is falsified by any stream of independent sets with ratio <= (3/7)^d or by the fact that the sequence is non-monotone (d5->d6 drops 5.183->3.287) and only finite record codes are measured.",
+  "closed_bucket_check": {
+    "closest_buckets": [
+      12,
+      18,
+      26
+    ],
+    "why_not_closed": "Closest to Bucket 12 (low-order U^2 Cauchy-Schwarz additive energy), Bucket 18 (multi-mode Bohr/full-rank heavy modes), and Bucket 26 (degree-4 frame superoperator / fixed-level 2-point cuts). The candidate breaks the local-conditioning assumption behind the (3/7)^d baseline by evaluating the exact full-grid non-principal fourth Fourier moment sum_{chi != 0} |xhat(chi)|^4 / M^4 over all 7^d frequencies simultaneously at d=4..7, rather than using the local U^2 Cauchy-Schwarz/ell_2 bound, fixed-level d<=3 moment snapshots, or an SDP/frame operator. It is a finite-level numerical diagnostic for adversarial verification, not a proposed closure of those buckets or an all-d Theta(C7) upper bound."
+  }
+}

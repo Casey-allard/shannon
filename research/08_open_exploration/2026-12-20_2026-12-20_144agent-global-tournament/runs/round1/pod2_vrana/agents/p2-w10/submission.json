@@ -1,0 +1,44 @@
+{
+  "agent": "p2-w10",
+  "pod": "pod2_vrana",
+  "subteam": "weighted_clique_cover",
+  "claim": "Every STAB-valid weighted clique + induced-odd-hole LP (arbitrary nonnegative graph-dependent clique/hole weights and multipliers) satisfies phi(C7^2) >= |V(C7^2)|/omega(C7^2) = 49/4 = 12.25, so together with submultiplicativity it forces phi(C7) >= 7/2 = 3.5 > vartheta(C7); hence no such valid LP can pass Gate 1 and Gate 3. Four quantitative weighted candidates were run through shared gate v5: P2-W10-001/002 fail submultiplicativity on C7^2 (and P2-W10-001 also on C7 x Cbar7), P2-W10-003 fails gate0 P3/C4/P6 (and validity at K2); the only v5 passer P2-W10-004 is killed by validity at K4 disjoint C5 (phi=2.855249745 < 3 = alpha).",
+  "status": "proved (written proof)",
+  "is_candidate": true,
+  "gate_passed": true,
+  "gate_version": "2026-12-20-v5",
+  "scripts": ["script.py"],
+  "outputs": ["output.json"],
+  "files": [
+    "README.md",
+    "submission.json",
+    "candidates/P2-W10-001_weighted_oh_length_multiplier/manifest.json",
+    "candidates/P2-W10-001_weighted_oh_length_multiplier/evaluate.py",
+    "candidates/P2-W10-001_weighted_oh_length_multiplier/output.json",
+    "candidates/P2-W10-001_weighted_oh_length_multiplier/gate_result.json",
+    "candidates/P2-W10-002_graphdep_alpha_hole_multiplier/manifest.json",
+    "candidates/P2-W10-002_graphdep_alpha_hole_multiplier/evaluate.py",
+    "candidates/P2-W10-002_graphdep_alpha_hole_multiplier/output.json",
+    "candidates/P2-W10-002_graphdep_alpha_hole_multiplier/gate_result.json",
+    "candidates/P2-W10-003_weighted_clique_power_cover/manifest.json",
+    "candidates/P2-W10-003_weighted_clique_power_cover/evaluate.py",
+    "candidates/P2-W10-003_weighted_clique_power_cover/output.json",
+    "candidates/P2-W10-003_weighted_clique_power_cover/gate_result.json",
+    "candidates/P2-W10-004_graphdep_omega_power_hole_lp/manifest.json",
+    "candidates/P2-W10-004_graphdep_omega_power_hole_lp/evaluate.py",
+    "candidates/P2-W10-004_graphdep_omega_power_hole_lp/output.json",
+    "candidates/P2-W10-004_graphdep_omega_power_hole_lp/gate_result.json"
+  ],
+  "formal_gate_v5_results": {
+    "P2-W10-001": {"passed": false, "failed": ["gate1.submultiplicative.C7_sq", "gate1.submultiplicative.C7_x_Cbar7"], "witness": "C7 x Cbar7 excess 0.4666666667; C7^2 excess 1.36"},
+    "P2-W10-002": {"passed": false, "failed": ["gate1.submultiplicative.C7_sq"], "witness": "C7^2: 10.9 > 3.27^2 = 10.6929, excess 0.2071"},
+    "P2-W10-003": {"passed": false, "failed": ["gate0.known_lower_bound.P3", "gate0.known_lower_bound.C4", "gate0.known_lower_bound.P6"], "witness": "P3=C4=1.8921152935 < 2; P6=2.8381729402 < 3; also phi(K2)=0.9460576467 < 1 = alpha(K2)"},
+    "P2-W10-004": {"passed": true, "failed": [], "witness": "killed by validity off-gate: phi(K4 disjoint C5)=2.8552497452 < 3 = alpha(K4 disjoint C5)"}
+  },
+  "valid_survivors": [],
+  "falsifier": "Refute the no-go theorem by exhibiting a STAB-valid weighted clique+odd-hole LP with phi(C7) < vartheta(C7) and phi(C7^2) <= phi(C7)^2 (equivalently, one whose uniform point x=1/4 is not feasible on C7^2). The formal gate passer P2-W10-004 is falsified by the 9-vertex graph K4 disjoint C5: phi=2.8552497451580017 < 3=alpha; P2-W10-003 is falsified by K2: phi=2^(-2/25)=0.9460576467255959 < 1=alpha, and by gate0 P3=1.8921152935<2, C4=1.8921152935<2, P6=2.8381729402<3.",
+  "closed_bucket_check": {
+    "closest_buckets": [1, 7, 17],
+    "why_not_closed": "The valid weighted clique+odd-hole LP family is a strict generalization of the killed unweighted phi_OH (curvature-asymmetry campaign) and is killed by the Bucket 1 nonnegative-packing/uniform-point collapse: any STAB-valid weighting has phi(C7^2)>=49/4=12.25, whereas phi(C7)<vartheta7 forces phi(C7^2)<11.006916; the Bucket 7 entropy/chain-rule route is not broken either because the dual is a min-cost nonnegative fractional cover with no signed cancellation. The only escapes found (P2-W10-003 power weights |K|^s with s<0, and P2-W10-004 graph-dependent omega-power hole multipliers) pass/partially pass the finite gate only by violating STAB validity (K2 and K4 disjoint C5 witnesses respectively)."
+  }
+}

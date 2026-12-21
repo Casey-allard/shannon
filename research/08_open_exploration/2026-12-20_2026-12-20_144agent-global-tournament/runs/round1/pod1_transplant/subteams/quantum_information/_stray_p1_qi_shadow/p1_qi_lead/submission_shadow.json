@@ -1,0 +1,17 @@
+{
+  "agent": "p1_qi_lead",
+  "pod": "pod1_transplant",
+  "subteam": "quantum_information",
+  "claim": "Synthesized and independently audited all three quantum_information workers (p1_qi_w1, p1_qi_w2, p1_qi_w3): zero viable Species 1 or Species 2 candidates pass Gates 1-3 across Buckets 1, 2, 3, 4, 10, 15, 24, 26, and 28; resolved five audit issues (including a primal-vs-dual Kronecker closure bug in w2 FW2*_GlobalLovasz, missing edge constraints in w3 DD_star_dual_LP, non-isotropic R^5 convergence stalls in w2 Petz_0.5/Sand_1.5, and an exact dual-witness proof closing w3 Max-Rains on C7 and Cbar7).",
+  "status": "killed",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": ["script.py"],
+  "outputs": ["output.json"],
+  "files": ["README.md"],
+  "falsifier": "Run `CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error script.py` and verify output.json: any_viable_candidate == false, catch2 FW2* exact optima (17, 41, 35) vs w2 (9, 25, 15), catch3 true DD* (1 on Kbar_m, 2 on graphs with edges), and catch4 Max-Rains duality gap < 1e-12 on C5/C7/Cbar7.",
+  "closed_bucket_check": {
+    "closest_buckets": [1, 2, 3, 4, 10, 15, 24, 26, 28],
+    "why_not_closed": "Every subteam family was checked for duplication against Buckets 2, 3, 10, 28 (plus 1, 4, 15, 24, 26). Families collapsing into closed buckets: alpha_NS = Diag_DNN = bar{chi}_f(C7)=3.5 (Bucket 1); SEP/PPT cuts, phi_symcut_PSD=n, PSD Renyi (Petz_0=Sand_0.5=vartheta, Petz_2=Sand_inf=BS_all>=vartheta), and STAB_p / Wigner-pos / STAB_p\\DFT_p = vartheta (Bucket 3); Petz_0.5(C5,C7,Cbar7)=(2.834576,4.331798,2.754867) = inv_purity_Xth(Gbar) (Bucket 26); MC-state PT trace norm & Max-Rains exp(R_max(rho_{X_th})) = vartheta' = vartheta (Bucket 10); Pentagon UPB bound entanglement CCNR=1.097537>1 on C5^2 (Bucket 28). Families genuinely breaking Buckets 2, 3, 10, 28 — LOC^(0) (C5=11/5, C7=29/9, Cbar7=61/29), phi_symcut (C5=2, C7=3, H4=8>4, q25=130>100), Diag_PSD (C7=3.2234, POVM 1.1113>1), Diag_DNN* & Parrilo K^(1) (=alpha=2,3,2), FW2*_Sand_1/2 & FW2*_BS_2 (Kbar_2=1<2), FW2*_GlobalLovasz=2x2-PSD (C5_sq=17, C7_sq=41, C7*Cbar7=35), DD/DD*/DD_dual, L_{d,p}, WH_dual/WH_primal, swap_PT/K_l1_over_linf (K10+Kbar2=1.2<2), LN_2 (C7=7, sqrt(Kbar_m)=sqrt(m)<m), and asym_l1_coherence (Kbar_2=1.825<2) — are all killed by Species 2 Gates 1-3, Lean lower bound 3.258840066218353, or Complement Duality."
+  }
+}

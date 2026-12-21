@@ -1,0 +1,34 @@
+{
+  "agent": "p2-w21",
+  "pod": "pod2_vrana",
+  "subteam": "entropic_channel",
+  "claim": "Six channel/entropy corner functionals with graph-dependent cost tilts were defined and gate-tested on all 14 Species-2 keys. No valid spectral point below vartheta(C7) survives. The entropy mixture F_t=(1+t)F_chi-tH at t=0.081 PASSES the full v6 gate (C7=3.308907<vartheta(C7), Cbar7=2.134666>vartheta(Cbar7), product 7.063413>=7) but is not a spectral refinement: on K2 it equals -tH(P), violating P1 concavity (midpoint -0.081<0) at the smallest witness. The clique-size Gibbs tilt s=0.081 clears all original nine-graph inequalities but FAILS v6 on P3/C4/P6 lower bounds and FAILS validity/P4 at K2 (coordinates 2^s>1). The normalized clique tilt fails P4 on triangle-with-pendant -> C7 (gap 0.584963 bits) and Gate 3 (C7=3.5). The degree-prior tilt fails P2 on K2 boxtimes K2=K4 and Gate 1/3. The STAB-theta interpolation fails P2 at C5 boxtimes C5 and Gates 2/3/duality. The s=0 baseline is the known fractional clique cover point (C7=3.5) failing Gate 3.",
+  "status": "killed",
+  "is_candidate": true,
+  "gate_passed": true,
+  "gate_note": "Only P2-W21-ENTROPY-MIXTURE-T0081 passes the full v6 Species-2 gate; it is a formal false positive because P1 fails at K2. All other five candidates fail the v6 gate. Gate version observed: 2026-12-20-v6.",
+  "scripts": ["script.py"],
+  "outputs": ["output.json"],
+  "files": ["README.md", "submission.json", "script.py", "output.json"],
+  "candidate_dirs": [
+    "candidates/P2-W21-CLIQUESIZE-TILT-S0081",
+    "candidates/P2-W21-ENTROPY-MIXTURE-T0081",
+    "candidates/P2-W21-NORMALIZED-CLIQUE-TILT",
+    "candidates/P2-W21-DEGREE-PRIOR-TILT",
+    "candidates/P2-W21-STAB-TH-KL-TILT",
+    "candidates/P2-W21-FRACTIONAL-CLIQUE-S0000"
+  ],
+  "candidate_gate_results": {
+    "P2-W21-CLIQUESIZE-TILT-S0081": {"passed": false, "failed": ["gate0.known_lower_bound.P3", "gate0.known_lower_bound.C4", "gate0.known_lower_bound.P6"], "killed_by": "v6 lower bounds; P4/validity witness K1->K2"},
+    "P2-W21-ENTROPY-MIXTURE-T0081": {"passed": true, "failed": [], "killed_by": "P1 concavity witness K2: F_t(K2,uniform)=-t=-0.081 < 0"},
+    "P2-W21-NORMALIZED-CLIQUE-TILT": {"passed": false, "failed": ["gate3.C7_below_vartheta"], "killed_by": "Gate 3 C7=3.5; P4 witness triangle-with-pendant -> C7"},
+    "P2-W21-DEGREE-PRIOR-TILT": {"passed": false, "failed": ["gate0.monotonicity.Cbar7_le_C5", "gate1.submultiplicative.C5_sq", "gate1.submultiplicative.C7_sq", "gate1.submultiplicative.C7_x_Cbar7", "gate3.C7_below_vartheta"], "killed_by": "P2 tensor witness K2 boxtimes K2=K4; Gate failures"},
+    "P2-W21-STAB-TH-KL-TILT": {"passed": false, "failed": ["gate0.known_lower_bound.C7", "gate1.submultiplicative.C5_sq", "gate1.submultiplicative.C7_sq", "gate1.submultiplicative.C7_x_Cbar7", "gate2.C5", "gate3.Cbar7_above_vartheta", "complement_duality.C7_Cbar7"], "killed_by": "P2 witness C5 boxtimes C5; Gate 2/3/duality"},
+    "P2-W21-FRACTIONAL-CLIQUE-S0000": {"passed": false, "failed": ["gate3.C7_below_vartheta"], "killed_by": "known chi_bar_f point; C7=3.5 > vartheta(C7)"}
+  },
+  "falsifier": "Run candidates/P2-W21-ENTROPY-MIXTURE-T0081/evaluate.py then check P1 at K2: with P0=delta_1, P1=delta_2, P_mid=(1/2,1/2), F_t(K2,P_mid)=-0.081 < (F_t(P0)+F_t(P1))/2=0. For CLIQUESIZE, check C_s(K2) contains (2^0.081,2^0.081) with coordinate 1.0579>1, and run script.py for all witnesses.",
+  "closed_bucket_check": {
+    "closest_buckets": [7, 16, 17, 18, 21, 22],
+    "why_not_closed": "Not a Bucket-7 classical Shannon/ZY/Ingleton channel LP (we optimize non-linear entropy over convex corners and find a new gate-passing non-concave false positive); not a fixed-level SDP or spectral tensor norm (Buckets 3/17/18/21/22). The clique-size and entropy-mixture tilts are genuinely new variational objects; all are killed by Vrana axioms or gates, and the only gate-passing one is shown non-spectral by exact P1 failure."
+  }
+}

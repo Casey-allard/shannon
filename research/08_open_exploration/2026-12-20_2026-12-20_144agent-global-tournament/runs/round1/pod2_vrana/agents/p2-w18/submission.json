@@ -1,0 +1,43 @@
+{
+  "agent": "p2-w18",
+  "pod": "pod2_vrana",
+  "subteam": "poset_stress",
+  "claim": "Exact homomorphism counting on {K2,P6,C5,C7,Cbar7,C9,Pet} plus complements yields 55 P4 co-homomorphism inequalities (7 covers); with P3 additivity, complement duality, certified bounds and exact small-strong-product hom results these do not exclude phi(C7)<vartheta(C7), phi(Cbar7)>1+sec(pi/7); an explicit finite value table passes the 14-key Species-2 gate with C7=3.29, Cbar7=2.15, C5=2.30, C9=4.35, Pet=4.30, while phi_OH, the reflection mixture F_t and rank homotopy f_a are killed by P4/P3/submultiplicativity.",
+  "status": "computer-assisted (exact arithmetic)",
+  "is_candidate": true,
+  "gate_passed": true,
+  "candidate_ids": ["P2-W18-POSET-FEAS-01"],
+  "gate_version": "2026-12-20-v6",
+  "scripts": ["script.py", "candidates/P2-W18-POSET-FEAS-01/evaluate.py"],
+  "outputs": ["output.json", "candidates/P2-W18-POSET-FEAS-01/output.json", "candidates/P2-W18-POSET-FEAS-01/gate_result.json"],
+  "files": ["README.md", "submission.json", "candidates/P2-W18-POSET-FEAS-01/manifest.json"],
+  "key_numbers": {
+    "hom_matrix_11x11_exact": true,
+    "p4_relations": 55,
+    "p4_cover_relations": 7,
+    "small_product_csp_negative_results": 30,
+    "value_table": {
+      "Kbar_2": 2.0, "Kbar_3": 3.0, "Kbar_4": 4.0,
+      "P3": 2.0, "C4": 2.0, "P6": 3.0, "C9": 4.35, "Pet": 4.3,
+      "C5": 2.3, "C7": 3.29, "Cbar7": 2.15,
+      "C5_sq": 5.29, "C7_sq": 10.8241, "C7_x_Cbar7": 7.0735
+    },
+    "margins": {
+      "C7_below_vartheta": 0.027667207394095783,
+      "Cbar7_above_varthetabar": 0.040083735825257705,
+      "C5_above_sqrt5": 0.06393202250021002,
+      "C7xCbar7_minus_7": 0.0735
+    },
+    "lp_max_balanced_log_margin": 0.0178905634245754,
+    "kills": {
+      "phi_OH": ["Gate2 C5=2<sqrt5", "P4 violation Cbar7<=C5: 7/3>2, witness hom C7->C5 (70)", "P4 violation C9bar<=C5: 9/4>2, witness hom C9->C5 (360)"],
+      "rank_homotopy_f_a_2_5": ["P4 all satisfied", "Gate1 submultiplicativity fails: C5_sq 5.681818>5.165289; C7_sq 11.238532>10.766602; C7_x_Cbar7 7.65625>7.177734"],
+      "reflection_mixture_F_t_0.01": ["P3 violation on Kbar2=K1 disjoint_union K1: 1.986185<2", "validity P6: 2.987861<3"]
+    }
+  },
+  "falsifier": "Run script.py: it recomputes the 11x11 exact hom matrix, all 55 P4 inequalities and the LP feasibility; the smallest falsifier of phi_OH is the homomorphism C7->C5 (70 maps) which forces f(Cbar7)<=f(C5), violated by 7/3>2. For the candidate feasibility table the falsifier would be any P4 relation or gate inequality failing; script.py checks all 55 with zero violations, and checks/verify_candidate.py passes all 38 v6 checks.",
+  "closed_bucket_check": {
+    "closest_buckets": [1, 2, 3, 16],
+    "why_not_closed": "Not a new upper-bound engine: this is an exact finite-poset stress test for open target (b) and a feasibility witness table. Buckets 1-3 and 16 (nonnegative packing, rank/Haemers, PSD/Lovasz, fractional Haemers) all enforce E-Ebar symmetry on C7/Cbar7; the table records that the hom-order/P3/P4/complement axioms alone permit the crossed corner with strict margins. No spectral point construction is claimed; passing the gate is provisional eligibility for adversarial verification only."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "agent": "p5-w14",
+  "pod": "pod5_lean",
+  "subteam": "target_b_antiblacking_axioms",
+  "claim": "In Lean 4 (Mathlib-only), any finite-graph anti-blocking body family satisfying validity, Kronecker closure, and co-homomorphism contravariance satisfies: for G = SimpleGraph.cycleGraph 7, if c*1 ∈ C(G) and c'*1 ∈ C(Gᶜ) then 7*c*c' ≤ 1; hence c' ≤ 1/(7*c) for c > 0, c' < 1 for c > 1/7, and c' ≤ 1000000/2109919 < 474/1000 for c ≥ 301417/1000000.",
+  "status": "proved (Lean)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": [],
+  "outputs": [
+    "AntiblockingBodyAxioms.lean.compile.log"
+  ],
+  "files": [
+    "README.md",
+    "AntiblockingBodyAxioms.lean",
+    "AntiblockingBodyAxioms.lean.compile.log"
+  ],
+  "theorems": [
+    "Pod5W14.AntiblockingBodyFamily",
+    "Pod5W14.card_mul_le_one",
+    "Pod5W14.diag_card",
+    "Pod5W14.diag_isIndepSet",
+    "Pod5W14.seven_mul_le_one",
+    "Pod5W14.complement_uniform_le_inv",
+    "Pod5W14.complement_uniform_lt_one",
+    "Pod5W14.complement_uniform_le_rational",
+    "Pod5W14.complement_uniform_lt_474"
+  ],
+  "compile": {
+    "command": "cd pod5_lean/staging && lake env lean ../workers/p5-w14/AntiblockingBodyAxioms.lean",
+    "exit_code": 0,
+    "axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "log": "AntiblockingBodyAxioms.lean.compile.log"
+  },
+  "falsifier": "A Lean-checkable model F : AntiblockingBodyFamily and reals c, c' with (fun _ : Fin 7 => c) ∈ F.C (SimpleGraph.cycleGraph 7), (fun _ : Fin 7 => c') ∈ F.C ((SimpleGraph.cycleGraph 7)ᶜ), and 7*c*c' > 1. The kernel-verified theorem Pod5W14.seven_mul_le_one rules this out; the diagonal would have to be an edge of C7 ⊠ C7ᶜ, contradicting SimpleGraph.compl_adj. For the numeric corollary, a counterexample would need c ≥ 301417/1000000 and c' ≥ 474/1000, which is incompatible with the exact Fraction check 1000000/2109919 < 474/1000 (1000000*1000 = 1000000000 < 1000101606 = 474*2109919).",
+  "closed_bucket_check": {
+    "closest_buckets": [1, 3, 16],
+    "why_not_closed": "This is not a new bound or candidate; it is target-(b) preparation formalizing the unconditional finite consequence of Vrana's anti-blocking body axioms in MASTER_OBSTRUCTION_MAP §5 Target (b). It assumes the existence of the body family as a hypothesis and proves only the diagonal consequence 7*c*c' ≤ 1 and rational corollaries. No closed mechanism (nonnegative packing, PSD/Lovasz, fractional Haemers) is proposed or claimed to be broken."
+  }
+}

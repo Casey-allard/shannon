@@ -1,0 +1,34 @@
+{
+  "agent": "p3-w07",
+  "pod": "pod3_globald",
+  "subteam": "entropy_method_full_grid_spectral_flatness",
+  "claim": "Species-1 candidate P3-SPEC-ENTROPY: full-grid non-principal spectral entropy deficit per coordinate D_d(I)=(log(7^d-1)-H(p))/d, minimized over the staged record codes, equals 0.46937543622901234 (d4), 0.4716492770112136 (d5), 0.32491677326234897 (d6), 0.391922002719816 (d7, min of M3670=0.5061928962547212 and M3686=0.391922002719816); gate passed true.",
+  "status": "numerical",
+  "is_candidate": true,
+  "gate_passed": true,
+  "candidate_id": "P3-SPEC-ENTROPY",
+  "metric_name": "spectral_entropy_flatness_deficit_per_coord",
+  "direction": "higher_is_better",
+  "values": {
+    "d4": 0.46937543622901234,
+    "d5": 0.4716492770112136,
+    "d6": 0.32491677326234897,
+    "d7": 0.391922002719816
+  },
+  "scripts": [
+    "evaluate.py"
+  ],
+  "outputs": [
+    "output.json",
+    "gate_result.json"
+  ],
+  "files": [
+    "manifest.json",
+    "README.md"
+  ],
+  "falsifier": "Recompute p(chi)=|xhat(chi)|^2/sum_{chi'!=0}|xhat(chi')|^2 from the five staged seed files and check D_d=(log(7^d-1)-H(p))/d against the reported values; any staged margin <= (3/7)^d or any mismatch in a reported per-code entropy falsifies the numerical claim.",
+  "closed_bucket_check": {
+    "closest_buckets": [18, 21, 7],
+    "why_not_closed": "Uses full-grid Shannon entropy over all 7^d-1 non-principal Fourier modes of the indicator, not weighted Parseval L2 water-filling (Bucket 21), not a classical channel / Shannon-ZY-Ingleton entropy bound (Bucket 7), and not a finite heavy-mode list / codim-1 Bohr bias / fixed-level SDP (Bucket 18)."
+  }
+}

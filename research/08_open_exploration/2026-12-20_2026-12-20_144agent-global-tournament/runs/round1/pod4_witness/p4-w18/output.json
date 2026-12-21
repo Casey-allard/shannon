@@ -1,0 +1,5527 @@
+{
+  "agent": "p4-w18",
+  "pod": "pod4_witness",
+  "status": "numerical",
+  "environment": {
+    "python": "3.15.0",
+    "numpy": "2.5.4",
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O"
+  },
+  "definitions": {
+    "grid": "Z_7^d = (Z/7Z)^d, N=7^d; x(v)=1_I(v) indicator of the record independent set.",
+    "dft": "xhat(k)=sum_{v in I} omega^{k.v}, omega=exp(2*pi*i/7); stored as conj(numpy.fft.fftn(grid)).",
+    "parseval": "sum_k |xhat(k)|^2 = N*M exactly; residual reported from float64/float128 summation.",
+    "hamming_weight": "h(k)=#{j: k_j != 0}; aggregated classes b=0,1,2,3+.",
+    "coset_support": "c_j(k)=0 if k_j=0; 1 if k_j in {+1,-1}; 2 if k_j in {+2,-2}; 3 if k_j in {+3,-3}. Derived scalars: coset_distinct (# distinct nonzero c_j), coset_sum=sum_j c_j, coset_max=max_j c_j, n_coords_label_1=#{j:c_j=1}.",
+    "B0": "B0={0,+-1,+-2}^d (size 5^d); also report smaller {0,+-1}^d (3^d).",
+    "rank": "Gaussian elimination over F_7 on mode vectors k in (F_7)^d; affine rank = rank of differences k-k0.",
+    "effective_support": "p_k=|xhat(k)|^2/sum_j|xhat(j)|^2; H=-sum p_k ln p_k; exp(H).",
+    "L4": "S4=sum_k |xhat(k)|^4; normalized_L4=N*S4/S2^2, S2=N*M (1 for flat spectrum).",
+    "coset_scan": "For nonzero a in F_7^d, C_r(a)={k: k.a=r mod 7}. Sign-cosets B0={0},B1={+-1},B2={+-2},B3={+-3}. central5 window uses {0,+-1,+-2} (3 consecutive sign-cosets). max_three_consecutive_affine_residues uses 3 consecutive residues {r,r+1,r+2}."
+  },
+  "records": {
+    "d4_M108": {
+      "d": 4,
+      "M": 108,
+      "N": 2401,
+      "file": "seed_d4_108.txt",
+      "verification": {
+        "parsed_lines": 108,
+        "parsed_rows": 108,
+        "unique_count": 108,
+        "duplicate_count": 0,
+        "conflicting_pairs_bitmask": 0,
+        "conflicting_pairs_direct_pairwise": 0,
+        "methods_agree": true,
+        "M": 108,
+        "rate_M_pow_inv_d": 3.2237097954706257,
+        "pass": true,
+        "filename": "seed_d4_108.txt",
+        "sha256": "fe438f33338f2401d4647edf6a8596988621ba101363ea1637e6561bb693ee20",
+        "bad_length_lines": 0,
+        "out_of_range_rows": 0,
+        "out_of_range_entries": 0
+      },
+      "fourier": {
+        "convention": "xhat(k) = sum_{v in I} exp(+2*pi*i*(k.v)/7), computed as conj(np.fft.fftn(grid)) where np.fft.fftn uses exp(-2*pi*i*k.v/7). Magnitudes are invariant under k -> -k. All coordinates in Z/7Z.",
+        "parseval": {
+          "lhs_sum_abs_xhat_sq_float64_longdouble": 259308.0,
+          "lhs_sum_abs_xhat_sq_fsum": 259308.0,
+          "rhs_N_times_M": 259308,
+          "residual_abs_longdouble": 0.0,
+          "residual_abs_fsum": 0.0,
+          "residual_rel": 0.0,
+          "note": "True Parseval identity sum_k |xhat(k)|^2 = N*M = 7^d*M holds exactly; reported numbers are float64/float128 roundoff.",
+          "max_direct_DFT_vs_FFT_abs_error_top8_nonzero": 3.1022738505322745e-13
+        },
+        "dc": {
+          "xhat_0_abs": 108.0,
+          "xhat_0_real": 108.0,
+          "xhat_0_imag": 0.0,
+          "expected_M": 108,
+          "abs_error": 0.0,
+          "normalized_DC_M_over_N": 0.044981257809246146,
+          "unitary_DC_M_over_sqrtN": 2.204081632653061,
+          "N": 2401
+        },
+        "max": {
+          "max_all_abs": 108.0,
+          "argmax_all": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "max_all_over_M": 1.0,
+          "max_nonzero_abs": 73.93820775329334,
+          "argmax_nonzero": [
+            0,
+            1,
+            -1,
+            3
+          ],
+          "argmax_nonzero_negative": [
+            0,
+            -1,
+            1,
+            -3
+          ],
+          "max_nonzero_over_M": 0.6846130347527161,
+          "peak_power_over_mean_power": 50.619060794158955,
+          "num_modes_within_1e-9_of_peak": 2,
+          "modes_near_peak": [
+            [
+              0,
+              1,
+              -1,
+              3
+            ],
+            [
+              0,
+              -1,
+              1,
+              -3
+            ]
+          ]
+        },
+        "thresholds_relative_to_peak_nonzero": [
+          {
+            "threshold_times_peak_nonzero": 0.99,
+            "threshold_abs": 73.1988256757604,
+            "count_total_incl_DC": 5,
+            "count_nonzero": 4,
+            "projective_directions_nonzero": 2,
+            "mass_share_total": 0.12931047568063375,
+            "mass_share_over_nonDC": 0.08830111300008796,
+            "mass_share_nonzero_modes_over_total": 0.08432921787138763
+          },
+          {
+            "threshold_times_peak_nonzero": 0.95,
+            "threshold_abs": 70.24129736562867,
+            "count_total_incl_DC": 7,
+            "count_nonzero": 6,
+            "projective_directions_nonzero": 3,
+            "mass_share_total": 0.16972041705830038,
+            "mass_share_over_nonDC": 0.13061435732969004,
+            "mass_share_nonzero_modes_over_total": 0.12473915924905425
+          },
+          {
+            "threshold_times_peak_nonzero": 0.9,
+            "threshold_abs": 66.54438697796401,
+            "count_total_incl_DC": 9,
+            "count_nonzero": 8,
+            "projective_directions_nonzero": 4,
+            "mass_share_total": 0.20764936277555335,
+            "mass_share_over_nonDC": 0.17032975142786896,
+            "mass_share_nonzero_modes_over_total": 0.16266810496630718
+          },
+          {
+            "threshold_times_peak_nonzero": 0.85,
+            "threshold_abs": 62.84747659029934,
+            "count_total_incl_DC": 9,
+            "count_nonzero": 8,
+            "projective_directions_nonzero": 4,
+            "mass_share_total": 0.20764936277555335,
+            "mass_share_over_nonDC": 0.17032975142786896,
+            "mass_share_nonzero_modes_over_total": 0.16266810496630718
+          },
+          {
+            "threshold_times_peak_nonzero": 0.8,
+            "threshold_abs": 59.15056620263468,
+            "count_total_incl_DC": 13,
+            "count_nonzero": 12,
+            "projective_directions_nonzero": 6,
+            "mass_share_total": 0.2657049689538385,
+            "mass_share_over_nonDC": 0.23111976906156392,
+            "mass_share_nonzero_modes_over_total": 0.2207237111445923
+          },
+          {
+            "threshold_times_peak_nonzero": 0.75,
+            "threshold_abs": 55.453655814970006,
+            "count_total_incl_DC": 15,
+            "count_nonzero": 14,
+            "projective_directions_nonzero": 7,
+            "mass_share_total": 0.29228268954152475,
+            "mass_share_over_nonDC": 0.2589492968116882,
+            "mass_share_nonzero_modes_over_total": 0.24730143173227864
+          },
+          {
+            "threshold_times_peak_nonzero": 0.7,
+            "threshold_abs": 51.75674542730533,
+            "count_total_incl_DC": 17,
+            "count_nonzero": 16,
+            "projective_directions_nonzero": 8,
+            "mass_share_total": 0.31568208185250607,
+            "mass_share_over_nonDC": 0.2834507974391047,
+            "mass_share_nonzero_modes_over_total": 0.2707008240432599
+          },
+          {
+            "threshold_times_peak_nonzero": 0.6,
+            "threshold_abs": 44.362924651976,
+            "count_total_incl_DC": 33,
+            "count_nonzero": 32,
+            "projective_directions_nonzero": 16,
+            "mass_share_total": 0.45496773751441477,
+            "mass_share_over_nonDC": 0.42929678925953335,
+            "mass_share_nonzero_modes_over_total": 0.40998647970516866
+          },
+          {
+            "threshold_times_peak_nonzero": 0.5,
+            "threshold_abs": 36.96910387664667,
+            "count_total_incl_DC": 39,
+            "count_nonzero": 38,
+            "projective_directions_nonzero": 19,
+            "mass_share_total": 0.49196171960020135,
+            "mass_share_over_nonDC": 0.4680331830615278,
+            "mass_share_nonzero_modes_over_total": 0.44698046179095513
+          },
+          {
+            "threshold_times_peak_nonzero": 0.4,
+            "threshold_abs": 29.57528310131734,
+            "count_total_incl_DC": 55,
+            "count_nonzero": 54,
+            "projective_directions_nonzero": 27,
+            "mass_share_total": 0.5612258044061428,
+            "mass_share_over_nonDC": 0.5405595971998033,
+            "mass_share_nonzero_modes_over_total": 0.5162445465968967
+          },
+          {
+            "threshold_times_peak_nonzero": 0.3,
+            "threshold_abs": 22.181462325988,
+            "count_total_incl_DC": 77,
+            "count_nonzero": 76,
+            "projective_directions_nonzero": 38,
+            "mass_share_total": 0.6170498286132142,
+            "mass_share_over_nonDC": 0.599012925643405,
+            "mass_share_nonzero_modes_over_total": 0.5720685708039682
+          },
+          {
+            "threshold_times_peak_nonzero": 0.25,
+            "threshold_abs": 18.484551938323335,
+            "count_total_incl_DC": 97,
+            "count_nonzero": 96,
+            "projective_directions_nonzero": 47,
+            "mass_share_total": 0.6492769998693988,
+            "mass_share_over_nonDC": 0.6327579924493794,
+            "mass_share_nonzero_modes_over_total": 0.6042957420601528
+          },
+          {
+            "threshold_times_peak_nonzero": 0.2,
+            "threshold_abs": 14.78764155065867,
+            "count_total_incl_DC": 163,
+            "count_nonzero": 162,
+            "projective_directions_nonzero": 77,
+            "mass_share_total": 0.71923019876294,
+            "mass_share_over_nonDC": 0.7060059778586214,
+            "mass_share_nonzero_modes_over_total": 0.6742489409536939
+          },
+          {
+            "threshold_times_peak_nonzero": 0.1,
+            "threshold_abs": 7.393820775329335,
+            "count_total_incl_DC": 589,
+            "count_nonzero": 588,
+            "projective_directions_nonzero": 226,
+            "mass_share_total": 0.8916894584681903,
+            "mass_share_over_nonDC": 0.8865880461326318,
+            "mass_share_nonzero_modes_over_total": 0.846708200658944
+          }
+        ],
+        "thresholds_abs_over_M": [
+          {
+            "threshold_abs_over_M": 0.001,
+            "count_total_incl_DC": 2401,
+            "count_nonzero": 2400,
+            "mass_share_total": 1.0
+          },
+          {
+            "threshold_abs_over_M": 0.002,
+            "count_total_incl_DC": 2391,
+            "count_nonzero": 2390,
+            "mass_share_total": 0.9999988025151589
+          },
+          {
+            "threshold_abs_over_M": 0.005,
+            "count_total_incl_DC": 2343,
+            "count_nonzero": 2342,
+            "mass_share_total": 0.9999620334181915
+          },
+          {
+            "threshold_abs_over_M": 0.01,
+            "count_total_incl_DC": 2197,
+            "count_nonzero": 2196,
+            "mass_share_total": 0.9995718198881642
+          },
+          {
+            "threshold_abs_over_M": 0.02,
+            "count_total_incl_DC": 1871,
+            "count_nonzero": 1870,
+            "mass_share_total": 0.9961538421190594
+          },
+          {
+            "threshold_abs_over_M": 0.05,
+            "count_total_incl_DC": 927,
+            "count_nonzero": 926,
+            "mass_share_total": 0.9443358572894756
+          },
+          {
+            "threshold_abs_over_M": 0.1,
+            "count_total_incl_DC": 301,
+            "count_nonzero": 300,
+            "mass_share_total": 0.8021306886848333
+          },
+          {
+            "threshold_abs_over_M": 0.15,
+            "count_total_incl_DC": 133,
+            "count_nonzero": 132,
+            "mass_share_total": 0.6922202862451399
+          },
+          {
+            "threshold_abs_over_M": 0.2,
+            "count_total_incl_DC": 81,
+            "count_nonzero": 80,
+            "mass_share_total": 0.6243713644738138
+          },
+          {
+            "threshold_abs_over_M": 0.3,
+            "count_total_incl_DC": 51,
+            "count_nonzero": 50,
+            "mass_share_total": 0.5464525620142943
+          },
+          {
+            "threshold_abs_over_M": 0.4,
+            "count_total_incl_DC": 33,
+            "count_nonzero": 32,
+            "mass_share_total": 0.45496773751441477
+          },
+          {
+            "threshold_abs_over_M": 0.5,
+            "count_total_incl_DC": 17,
+            "count_nonzero": 16,
+            "mass_share_total": 0.31568208185250607
+          },
+          {
+            "threshold_abs_over_M": 0.6,
+            "count_total_incl_DC": 9,
+            "count_nonzero": 8,
+            "mass_share_total": 0.20764936277555335
+          },
+          {
+            "threshold_abs_over_M": 0.65,
+            "count_total_incl_DC": 7,
+            "count_nonzero": 6,
+            "mass_share_total": 0.16972041705830038
+          }
+        ],
+        "histogram_abs_xhat_over_M": [
+          {
+            "bin_lo_over_M": 0.0,
+            "bin_hi_over_M": 0.001,
+            "count": 0,
+            "mass_share_total": 0.0
+          },
+          {
+            "bin_lo_over_M": 0.001,
+            "bin_hi_over_M": 0.002,
+            "count": 10,
+            "mass_share_total": 1.1974848410967038e-06
+          },
+          {
+            "bin_lo_over_M": 0.002,
+            "bin_hi_over_M": 0.005,
+            "count": 48,
+            "mass_share_total": 3.67690969674447e-05
+          },
+          {
+            "bin_lo_over_M": 0.005,
+            "bin_hi_over_M": 0.01,
+            "count": 146,
+            "mass_share_total": 0.0003902135300272376
+          },
+          {
+            "bin_lo_over_M": 0.01,
+            "bin_hi_over_M": 0.02,
+            "count": 326,
+            "mass_share_total": 0.0034179777691047035
+          },
+          {
+            "bin_lo_over_M": 0.02,
+            "bin_hi_over_M": 0.05,
+            "count": 944,
+            "mass_share_total": 0.05181798482958393
+          },
+          {
+            "bin_lo_over_M": 0.05,
+            "bin_hi_over_M": 0.1,
+            "count": 626,
+            "mass_share_total": 0.14220516860464238
+          },
+          {
+            "bin_lo_over_M": 0.1,
+            "bin_hi_over_M": 0.15,
+            "count": 168,
+            "mass_share_total": 0.10991040243969338
+          },
+          {
+            "bin_lo_over_M": 0.15,
+            "bin_hi_over_M": 0.2,
+            "count": 52,
+            "mass_share_total": 0.06784892177132605
+          },
+          {
+            "bin_lo_over_M": 0.2,
+            "bin_hi_over_M": 0.3,
+            "count": 30,
+            "mass_share_total": 0.07791880245951954
+          },
+          {
+            "bin_lo_over_M": 0.3,
+            "bin_hi_over_M": 0.4,
+            "count": 18,
+            "mass_share_total": 0.09148482449987949
+          },
+          {
+            "bin_lo_over_M": 0.4,
+            "bin_hi_over_M": 0.5,
+            "count": 16,
+            "mass_share_total": 0.1392856556619087
+          },
+          {
+            "bin_lo_over_M": 0.5,
+            "bin_hi_over_M": 0.6,
+            "count": 8,
+            "mass_share_total": 0.10803271907695275
+          },
+          {
+            "bin_lo_over_M": 0.6,
+            "bin_hi_over_M": 0.65,
+            "count": 2,
+            "mass_share_total": 0.037928945717252936
+          },
+          {
+            "bin_lo_over_M": 0.65,
+            "bin_hi_over_M": 0.7,
+            "count": 6,
+            "mass_share_total": 0.12473915924905425
+          },
+          {
+            "bin_lo_over_M": 0.7,
+            "bin_hi_over_M": 0.8,
+            "count": 0,
+            "mass_share_total": 0.0
+          }
+        ],
+        "top_nonzero_modes": [
+          {
+            "k_signed": [
+              0,
+              1,
+              -1,
+              3
+            ],
+            "abs_xhat": 73.93820775329334,
+            "abs_xhat_over_M": 0.6846130347527161,
+            "parseval_share_total": 0.02108249095966637,
+            "hamming_weight": 3,
+            "coset_labels": [
+              0,
+              1,
+              1,
+              3
+            ]
+          },
+          {
+            "k_signed": [
+              0,
+              -1,
+              1,
+              -3
+            ],
+            "abs_xhat": 73.93820775329334,
+            "abs_xhat_over_M": 0.6846130347527161,
+            "parseval_share_total": 0.02108249095966637,
+            "hamming_weight": 3,
+            "coset_labels": [
+              0,
+              1,
+              1,
+              3
+            ]
+          },
+          {
+            "k_signed": [
+              3,
+              -1,
+              0,
+              -1
+            ],
+            "abs_xhat": 73.93755370667685,
+            "abs_xhat_over_M": 0.6846069787655265,
+            "parseval_share_total": 0.021082117976027444,
+            "hamming_weight": 3,
+            "coset_labels": [
+              3,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "k_signed": [
+              -3,
+              1,
+              0,
+              1
+            ],
+            "abs_xhat": 73.93755370667685,
+            "abs_xhat_over_M": 0.6846069787655265,
+            "parseval_share_total": 0.021082117976027444,
+            "hamming_weight": 3,
+            "coset_labels": [
+              3,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "k_signed": [
+              1,
+              3,
+              -1,
+              -1
+            ],
+            "abs_xhat": 72.38308185881553,
+            "abs_xhat_over_M": 0.6702137209149586,
+            "parseval_share_total": 0.020204970688833316,
+            "hamming_weight": 4,
+            "coset_labels": [
+              1,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "k_signed": [
+              -1,
+              -3,
+              1,
+              1
+            ],
+            "abs_xhat": 72.38308185881553,
+            "abs_xhat_over_M": 0.6702137209149586,
+            "parseval_share_total": 0.020204970688833316,
+            "hamming_weight": 4,
+            "coset_labels": [
+              1,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "k_signed": [
+              1,
+              0,
+              3,
+              1
+            ],
+            "abs_xhat": 70.12588343846167,
+            "abs_xhat_over_M": 0.6493137355413118,
+            "parseval_share_total": 0.018964472858626468,
+            "hamming_weight": 3,
+            "coset_labels": [
+              1,
+              0,
+              3,
+              1
+            ]
+          },
+          {
+            "k_signed": [
+              -1,
+              0,
+              -3,
+              -1
+            ],
+            "abs_xhat": 70.12588343846167,
+            "abs_xhat_over_M": 0.6493137355413118,
+            "parseval_share_total": 0.018964472858626468,
+            "hamming_weight": 3,
+            "coset_labels": [
+              1,
+              0,
+              3,
+              1
+            ]
+          },
+          {
+            "k_signed": [
+              2,
+              -1,
+              -3,
+              -2
+            ],
+            "abs_xhat": 61.67642232478118,
+            "abs_xhat_over_M": 0.5710779844887146,
+            "parseval_share_total": 0.01466974050466922,
+            "hamming_weight": 4,
+            "coset_labels": [
+              2,
+              1,
+              3,
+              2
+            ]
+          },
+          {
+            "k_signed": [
+              -2,
+              1,
+              3,
+              2
+            ],
+            "abs_xhat": 61.67642232478118,
+            "abs_xhat_over_M": 0.5710779844887146,
+            "parseval_share_total": 0.01466974050466922,
+            "hamming_weight": 4,
+            "coset_labels": [
+              2,
+              1,
+              3,
+              2
+            ]
+          },
+          {
+            "k_signed": [
+              3,
+              -2,
+              1,
+              3
+            ],
+            "abs_xhat": 61.0177063863811,
+            "abs_xhat_over_M": 0.564978762836862,
+            "parseval_share_total": 0.01435806258447334,
+            "hamming_weight": 4,
+            "coset_labels": [
+              3,
+              2,
+              1,
+              3
+            ]
+          },
+          {
+            "k_signed": [
+              -3,
+              2,
+              -1,
+              -3
+            ],
+            "abs_xhat": 61.0177063863811,
+            "abs_xhat_over_M": 0.564978762836862,
+            "parseval_share_total": 0.01435806258447334,
+            "hamming_weight": 4,
+            "coset_labels": [
+              3,
+              2,
+              1,
+              3
+            ]
+          },
+          {
+            "k_signed": [
+              1,
+              2,
+              0,
+              3
+            ],
+            "abs_xhat": 58.701855039477934,
+            "abs_xhat_over_M": 0.5435356948099809,
+            "parseval_share_total": 0.013288860293843154,
+            "hamming_weight": 3,
+            "coset_labels": [
+              1,
+              2,
+              0,
+              3
+            ]
+          },
+          {
+            "k_signed": [
+              -1,
+              -2,
+              0,
+              -3
+            ],
+            "abs_xhat": 58.701855039477934,
+            "abs_xhat_over_M": 0.5435356948099809,
+            "parseval_share_total": 0.013288860293843154,
+            "hamming_weight": 3,
+            "coset_labels": [
+              1,
+              2,
+              0,
+              3
+            ]
+          },
+          {
+            "k_signed": [
+              2,
+              3,
+              2,
+              0
+            ],
+            "abs_xhat": 55.08016712654357,
+            "abs_xhat_over_M": 0.5100015474679961,
+            "parseval_share_total": 0.011699696155490656,
+            "hamming_weight": 3,
+            "coset_labels": [
+              2,
+              3,
+              2,
+              0
+            ]
+          },
+          {
+            "k_signed": [
+              -2,
+              -3,
+              -2,
+              0
+            ],
+            "abs_xhat": 55.08016712654357,
+            "abs_xhat_over_M": 0.5100015474679961,
+            "parseval_share_total": 0.011699696155490656,
+            "hamming_weight": 3,
+            "coset_labels": [
+              2,
+              3,
+              2,
+              0
+            ]
+          }
+        ],
+        "hamming_weight": {
+          "definition": "h(k)=#{j: k_j != 0}",
+          "by_weight": {
+            "0": {
+              "count": 1,
+              "parseval_mass": 11664.0,
+              "share_total": 0.044981257809246146,
+              "share_nonDC_denom": 0.0
+            },
+            "1": {
+              "count": 24,
+              "parseval_mass": 103.99999999999997,
+              "share_total": 0.00040106745646104237,
+              "share_nonDC_denom": 0.000419957681187511
+            },
+            "2": {
+              "count": 216,
+              "parseval_mass": 7222.0,
+              "share_total": 0.02785104971693893,
+              "share_nonDC_denom": 0.029162830514771206
+            },
+            "3": {
+              "count": 864,
+              "parseval_mass": 105286.0,
+              "share_total": 0.40602680981689726,
+              "share_nonDC_denom": 0.42515061943757976
+            },
+            "4": {
+              "count": 1296,
+              "parseval_mass": 135032.0,
+              "share_total": 0.5207398152004566,
+              "share_nonDC_denom": 0.5452665923664616
+            }
+          },
+          "aggregated_b0_b1_b2_b3plus": {
+            "b=0": {
+              "count": 1,
+              "parseval_mass": 11664.0,
+              "share_total": 0.044981257809246146
+            },
+            "b=1": {
+              "count": 24,
+              "parseval_mass": 103.99999999999997,
+              "share_total": 0.00040106745646104237
+            },
+            "b=2": {
+              "count": 216,
+              "parseval_mass": 7222.0,
+              "share_total": 0.02785104971693893
+            },
+            "b>=3": {
+              "count": 2160,
+              "parseval_mass": 240318.0,
+              "share_total": 0.9267666250173539,
+              "share_nonDC_denom": 0.9704172118040413
+            }
+          }
+        },
+        "coset_support": {
+          "per_coordinate_label_definition": "c_j(k)=0 if k_j=0; 1 if k_j in {+1,-1}; 2 if k_j in {+2,-2}; 3 if k_j in {+3,-3} (mod 7).",
+          "n_coords_label_1_count_and_share_by_b": {
+            "0": {
+              "count": 625,
+              "parseval_mass": 69541.31184621775,
+              "share_total": 0.26818035635698767
+            },
+            "1": {
+              "count": 1000,
+              "parseval_mass": 106500.06411798367,
+              "share_total": 0.4107087483532466
+            },
+            "2": {
+              "count": 600,
+              "parseval_mass": 69267.66523755857,
+              "share_total": 0.26712506069060177
+            },
+            "3": {
+              "count": 160,
+              "parseval_mass": 13853.125828912609,
+              "share_total": 0.05342344173304568
+            },
+            "4": {
+              "count": 16,
+              "parseval_mass": 145.83296932740365,
+              "share_total": 0.0005623928661182981
+            }
+          },
+          "coset_distinct_nonzero_labels_0_1_2_3": {
+            "0": {
+              "count": 1,
+              "parseval_mass": 11664.0,
+              "share_total": 0.044981257809246146
+            },
+            "1": {
+              "count": 240,
+              "parseval_mass": 8180.000000000001,
+              "share_total": 0.03154549801780123
+            },
+            "2": {
+              "count": 1392,
+              "parseval_mass": 132816.0,
+              "share_total": 0.512193993243556
+            },
+            "3": {
+              "count": 768,
+              "parseval_mass": 106648.0,
+              "share_total": 0.4112792509293967
+            }
+          },
+          "coset_max_label_0_1_2_3": {
+            "0": {
+              "count": 1,
+              "parseval_mass": 11664.0,
+              "share_total": 0.044981257809246146
+            },
+            "1": {
+              "count": 80,
+              "parseval_mass": 489.68403391362733,
+              "share_total": 0.0018884262495319363
+            },
+            "2": {
+              "count": 544,
+              "parseval_mass": 16668.661884305755,
+              "share_total": 0.06428132523603497
+            },
+            "3": {
+              "count": 1776,
+              "parseval_mass": 230485.65408178064,
+              "share_total": 0.8888489907051871
+            }
+          },
+          "coset_sum_bins_b0_b1_b2_b3plus": {
+            "b=0": {
+              "count": 1,
+              "mass_share_total": 0.044981257809246146
+            },
+            "b=1": {
+              "count": 8,
+              "mass_share_total": 1.4513420484550216e-05
+            },
+            "b=2": {
+              "count": 32,
+              "mass_share_total": 0.00041661866504959537
+            },
+            "b>=3": {
+              "count": 2360,
+              "mass_share_total": 0.9545876101052196
+            }
+          },
+          "single_nonzero_coset_layers": {
+            "only_label_1_all_nonzero_coords": {
+              "count": 80,
+              "mass_share_total": 0.0018884262495319363
+            },
+            "only_label_2_all_nonzero_coords": {
+              "count": 80,
+              "mass_share_total": 0.02179553322083012
+            },
+            "only_label_3_all_nonzero_coords": {
+              "count": 80,
+              "mass_share_total": 0.00786153854743917
+            }
+          }
+        },
+        "B0": {
+          "definition": "B0 = {k in Z_7^d : every k_j in {0,+1,-1,+2,-2}} = {0,+-1,+-2}^d",
+          "grid_size_5_pow_d": 625,
+          "count": 625,
+          "parseval_mass": 28822.345918219384,
+          "share_total_including_DC": 0.11115100929481306,
+          "share_of_total_excluding_DC_numerator": 0.0661697514855669,
+          "share_of_nonDC_mass": 0.069286338123352,
+          "smaller_cube_0_pm1_definition": "{0,+1,-1}^d",
+          "smaller_cube_grid_size_3_pow_d": 81,
+          "smaller_cube_count": 81,
+          "smaller_cube_parseval_mass": 12153.684033913629,
+          "smaller_cube_share_total_including_DC": 0.04686968405877809,
+          "smaller_cube_share_of_nonDC_mass": 0.001977370878816482
+        },
+        "linear_functional_bohr_scan": {
+          "definition": "For nonzero a in F_7^d, cosets are hyperplanes C_r(a)={k: k.a=r}. Sign-cosets are B_0={0}, B_1={+-1}, B_2={+-2}, B_3={+-3}; central 5-residue window = {0,+-1,+-2} = B_0 u B_1 u B_2 (3 consecutive sign-cosets). Scan covers all nonzero a up to sign (projective reps with first nonzero=1 times scalars 1,2,3); both s5 and s3 are invariant under a -> -a.",
+          "num_nonzero_functionals_up_to_sign": 1200,
+          "sanity_direct_projection_max_abs_error": 5.551115123125783e-17,
+          "central5_best": {
+            "share": 0.9263676809389334,
+            "a": [
+              1,
+              4,
+              0,
+              6
+            ],
+            "sign_coset_shares": {
+              "b0_zero": 0.38888888888888884,
+              "b1_pm1": 0.42773291229155586,
+              "b2_pm2": 0.10974587975848876,
+              "b3_pm3": 0.07363231906106685
+            },
+            "residue_distribution_r0_to_r6": [
+              0.38888888888888884,
+              0.21386645614577782,
+              0.054872939879244215,
+              0.036816159530533445,
+              0.036816159530533396,
+              0.054872939879244555,
+              0.21386645614577807
+            ]
+          },
+          "central5_uniform_5_over_7_baseline": 0.7142857142857143,
+          "central5_expected_mean_over_all_nonzero_a_including_DC": 0.7271375022312132,
+          "central5_observed_mean_over_scanned_a": 0.7270238095238103,
+          "central5_num_a_with_share_ge_0.88": 18,
+          "max_three_consecutive_affine_residues": {
+            "share": 0.8330763845887768,
+            "a": [
+              2,
+              6,
+              6,
+              0
+            ],
+            "definition": "max over a and r of mass with k.a mod 7 in {r, r+1, r+2} (3 consecutive affine hyperplane cosets)."
+          },
+          "best_single_sign_coset_b1": {
+            "share": 0.4278110603906933,
+            "a": [
+              0,
+              2,
+              0,
+              6
+            ]
+          },
+          "best_single_sign_coset_b0": {
+            "share": 0.4153439153439153,
+            "a": [
+              1,
+              3,
+              3,
+              0
+            ]
+          }
+        },
+        "rank_threshold_table": [
+          {
+            "count": 5,
+            "nonzero_count": 4,
+            "projective_directions": 2,
+            "f7_rank": 2,
+            "f7_rank_over_d": 0.5,
+            "affine_f7_rank": 2,
+            "parseval_mass": 33531.24082779378,
+            "parseval_share_total": 0.12931047568063375,
+            "parseval_share_nonDC_denom": 0.13540098216711804,
+            "threshold_times_peak_nonzero": 0.99
+          },
+          {
+            "count": 7,
+            "nonzero_count": 6,
+            "projective_directions": 3,
+            "f7_rank": 3,
+            "f7_rank_over_d": 0.75,
+            "affine_f7_rank": 3,
+            "parseval_mass": 44009.86190655376,
+            "parseval_share_total": 0.16972041705830038,
+            "parseval_share_nonDC_denom": 0.1777142264967201,
+            "threshold_times_peak_nonzero": 0.95
+          },
+          {
+            "count": 9,
+            "nonzero_count": 8,
+            "projective_directions": 4,
+            "f7_rank": 4,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 4,
+            "parseval_mass": 53845.14096260319,
+            "parseval_share_total": 0.20764936277555335,
+            "parseval_share_nonDC_denom": 0.2174296205948991,
+            "threshold_times_peak_nonzero": 0.9
+          },
+          {
+            "count": 9,
+            "nonzero_count": 8,
+            "projective_directions": 4,
+            "f7_rank": 4,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 4,
+            "parseval_mass": 53845.14096260319,
+            "parseval_share_total": 0.20764936277555335,
+            "parseval_share_nonDC_denom": 0.2174296205948991,
+            "threshold_times_peak_nonzero": 0.85
+          },
+          {
+            "count": 13,
+            "nonzero_count": 12,
+            "projective_directions": 6,
+            "f7_rank": 4,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 4,
+            "parseval_mass": 68899.42408948195,
+            "parseval_share_total": 0.2657049689538385,
+            "parseval_share_nonDC_denom": 0.2782196382285941,
+            "threshold_times_peak_nonzero": 0.8
+          },
+          {
+            "count": 15,
+            "nonzero_count": 14,
+            "projective_directions": 7,
+            "f7_rank": 4,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 4,
+            "parseval_mass": 75791.2396596337,
+            "parseval_share_total": 0.29228268954152475,
+            "parseval_share_nonDC_denom": 0.3060491659787183,
+            "threshold_times_peak_nonzero": 0.75
+          },
+          {
+            "count": 17,
+            "nonzero_count": 16,
+            "projective_directions": 8,
+            "f7_rank": 4,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 4,
+            "parseval_mass": 81858.88928100964,
+            "parseval_share_total": 0.31568208185250607,
+            "parseval_share_nonDC_denom": 0.3305506666061348,
+            "threshold_times_peak_nonzero": 0.7
+          },
+          {
+            "count": 33,
+            "nonzero_count": 32,
+            "projective_directions": 16,
+            "f7_rank": 4,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 4,
+            "parseval_mass": 117976.77407938786,
+            "parseval_share_total": 0.45496773751441477,
+            "parseval_share_nonDC_denom": 0.47639665842656337,
+            "threshold_times_peak_nonzero": 0.6
+          },
+          {
+            "count": 39,
+            "nonzero_count": 38,
+            "projective_directions": 19,
+            "f7_rank": 4,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 4,
+            "parseval_mass": 127569.609586089,
+            "parseval_share_total": 0.49196171960020135,
+            "parseval_share_nonDC_denom": 0.515133052228558,
+            "threshold_times_peak_nonzero": 0.5
+          },
+          {
+            "count": 55,
+            "nonzero_count": 54,
+            "projective_directions": 27,
+            "f7_rank": 4,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 4,
+            "parseval_mass": 145530.34088894806,
+            "parseval_share_total": 0.5612258044061428,
+            "parseval_share_nonDC_denom": 0.5876594663668333,
+            "threshold_times_peak_nonzero": 0.4
+          },
+          {
+            "count": 77,
+            "nonzero_count": 76,
+            "projective_directions": 38,
+            "f7_rank": 4,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 4,
+            "parseval_mass": 160005.95695803536,
+            "parseval_share_total": 0.6170498286132142,
+            "parseval_share_nonDC_denom": 0.6461127948104349,
+            "threshold_times_peak_nonzero": 0.3
+          },
+          {
+            "count": 97,
+            "nonzero_count": 96,
+            "projective_directions": 47,
+            "f7_rank": 4,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 4,
+            "parseval_mass": 168362.72028213408,
+            "parseval_share_total": 0.6492769998693988,
+            "parseval_share_nonDC_denom": 0.6798578616164094,
+            "threshold_times_peak_nonzero": 0.25
+          },
+          {
+            "count": 163,
+            "nonzero_count": 162,
+            "projective_directions": 77,
+            "f7_rank": 4,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 4,
+            "parseval_mass": 186502.14438082045,
+            "parseval_share_total": 0.71923019876294,
+            "parseval_share_nonDC_denom": 0.7531058470256515,
+            "threshold_times_peak_nonzero": 0.2
+          },
+          {
+            "count": 589,
+            "nonzero_count": 588,
+            "projective_directions": 226,
+            "f7_rank": 4,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 4,
+            "parseval_mass": 231222.21009646947,
+            "parseval_share_total": 0.8916894584681903,
+            "parseval_share_nonDC_denom": 0.9336879152996619,
+            "threshold_times_peak_nonzero": 0.1
+          }
+        ],
+        "rank_topN_table": {
+          "including_DC": {
+            "7": {
+              "count": 7,
+              "nonzero_count": 6,
+              "projective_directions": 3,
+              "f7_rank": 3,
+              "f7_rank_over_d": 0.75,
+              "affine_f7_rank": 3,
+              "parseval_mass": 44009.861906553764,
+              "parseval_share_total": 0.1697204170583004,
+              "parseval_share_nonDC_denom": 0.17771422649672014,
+              "top_n": 7,
+              "contains_DC": true
+            },
+            "14": {
+              "count": 14,
+              "nonzero_count": 13,
+              "projective_directions": 7,
+              "f7_rank": 4,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 4,
+              "parseval_mass": 72345.33187455781,
+              "parseval_share_total": 0.27899382924768157,
+              "parseval_share_nonDC_denom": 0.2921344021036561,
+              "top_n": 14,
+              "contains_DC": true
+            },
+            "21": {
+              "count": 21,
+              "nonzero_count": 20,
+              "projective_directions": 10,
+              "f7_rank": 4,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 4,
+              "parseval_mass": 91963.68559969246,
+              "parseval_share_total": 0.3546503987524197,
+              "parseval_share_nonDC_denom": 0.37135438613369376,
+              "top_n": 21,
+              "contains_DC": true
+            },
+            "28": {
+              "count": 28,
+              "nonzero_count": 27,
+              "projective_directions": 14,
+              "f7_rank": 4,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 4,
+              "parseval_mass": 107761.36505057273,
+              "parseval_share_total": 0.415572851784645,
+              "parseval_share_nonDC_denom": 0.4351462787330714,
+              "top_n": 28,
+              "contains_DC": true
+            },
+            "49": {
+              "count": 49,
+              "nonzero_count": 48,
+              "projective_directions": 24,
+              "f7_rank": 4,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 4,
+              "parseval_mass": 139519.32333647032,
+              "parseval_share_total": 0.5380448090165761,
+              "parseval_share_nonDC_denom": 0.5633866491272566,
+              "top_n": 49,
+              "contains_DC": true
+            },
+            "98": {
+              "count": 98,
+              "nonzero_count": 97,
+              "projective_directions": 48,
+              "f7_rank": 4,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 4,
+              "parseval_mass": 168702.5688324478,
+              "parseval_share_total": 0.6505875978853248,
+              "parseval_share_nonDC_denom": 0.681230188627416,
+              "top_n": 98,
+              "contains_DC": true
+            }
+          },
+          "nonzero_only": {
+            "6": {
+              "count": 6,
+              "nonzero_count": 6,
+              "projective_directions": 3,
+              "f7_rank": 3,
+              "f7_rank_over_d": 0.75,
+              "affine_f7_rank": 3,
+              "parseval_mass": 32345.86190655376,
+              "parseval_share_total": 0.12473915924905425,
+              "parseval_share_nonDC_denom": 0.13061435732969004,
+              "top_n": 6
+            },
+            "12": {
+              "count": 12,
+              "nonzero_count": 12,
+              "projective_directions": 6,
+              "f7_rank": 4,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 4,
+              "parseval_mass": 57235.42408948194,
+              "parseval_share_total": 0.2207237111445923,
+              "parseval_share_nonDC_denom": 0.23111976906156392,
+              "top_n": 12
+            },
+            "18": {
+              "count": 18,
+              "nonzero_count": 18,
+              "projective_directions": 9,
+              "f7_rank": 4,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 4,
+              "parseval_mass": 75531.09271315575,
+              "parseval_share_total": 0.2912794542133515,
+              "parseval_share_nonDC_denom": 0.3049986783978443,
+              "top_n": 18
+            },
+            "24": {
+              "count": 24,
+              "nonzero_count": 24,
+              "projective_directions": 12,
+              "f7_rank": 4,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 4,
+              "parseval_mass": 89582.90061367775,
+              "parseval_share_total": 0.3454690970339432,
+              "parseval_share_nonDC_denom": 0.36174064630549396,
+              "top_n": 24
+            },
+            "48": {
+              "count": 48,
+              "nonzero_count": 48,
+              "projective_directions": 24,
+              "f7_rank": 4,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 4,
+              "parseval_mass": 127855.32333647033,
+              "parseval_share_total": 0.49306355120733003,
+              "parseval_share_nonDC_denom": 0.5162867799602265,
+              "top_n": 48
+            }
+          }
+        },
+        "class_restricted_ranks_at_0.5peak": {
+          "hamming_weight_1": {
+            "count": 0,
+            "nonzero_count": 0,
+            "projective_directions": 0,
+            "f7_rank": 0,
+            "f7_rank_over_d": 0.0,
+            "affine_f7_rank": 0,
+            "parseval_mass": 0.0,
+            "parseval_share_total": 0.0,
+            "parseval_share_nonDC_denom": 0.0,
+            "class_mask": "hamming_weight_1"
+          },
+          "hamming_weight_2": {
+            "count": 0,
+            "nonzero_count": 0,
+            "projective_directions": 0,
+            "f7_rank": 0,
+            "f7_rank_over_d": 0.0,
+            "affine_f7_rank": 0,
+            "parseval_mass": 0.0,
+            "parseval_share_total": 0.0,
+            "parseval_share_nonDC_denom": 0.0,
+            "class_mask": "hamming_weight_2"
+          },
+          "hamming_weight_3": {
+            "count": 18,
+            "nonzero_count": 18,
+            "projective_directions": 9,
+            "f7_rank": 4,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 4,
+            "parseval_mass": 60203.43790080438,
+            "parseval_share_total": 0.23216961258736477,
+            "parseval_share_nonDC_denom": 0.24310477096478972,
+            "class_mask": "hamming_weight_3"
+          },
+          "hamming_weight_ge_4": {
+            "count": 20,
+            "nonzero_count": 20,
+            "projective_directions": 10,
+            "f7_rank": 4,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 4,
+            "parseval_mass": 55702.1716852846,
+            "parseval_share_total": 0.21481084920359034,
+            "parseval_share_nonDC_denom": 0.22492841209673806,
+            "class_mask": "hamming_weight_ge_4"
+          },
+          "hamming_weight_d_minus_1": {
+            "count": 18,
+            "nonzero_count": 18,
+            "projective_directions": 9,
+            "f7_rank": 4,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 4,
+            "parseval_mass": 60203.43790080438,
+            "parseval_share_total": 0.23216961258736477,
+            "parseval_share_nonDC_denom": 0.24310477096478972,
+            "class_mask": "hamming_weight_d_minus_1"
+          },
+          "hamming_weight_d": {
+            "count": 20,
+            "nonzero_count": 20,
+            "projective_directions": 10,
+            "f7_rank": 4,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 4,
+            "parseval_mass": 55702.1716852846,
+            "parseval_share_total": 0.21481084920359034,
+            "parseval_share_nonDC_denom": 0.22492841209673806,
+            "class_mask": "hamming_weight_d"
+          },
+          "coset_distinct_1": {
+            "count": 2,
+            "nonzero_count": 2,
+            "projective_directions": 1,
+            "f7_rank": 1,
+            "f7_rank_over_d": 0.25,
+            "affine_f7_rank": 1,
+            "parseval_mass": 4098.754410701898,
+            "parseval_share_total": 0.015806509674602783,
+            "parseval_share_nonDC_denom": 0.01655099421226397,
+            "class_mask": "coset_distinct_1"
+          },
+          "coset_distinct_2": {
+            "count": 12,
+            "nonzero_count": 12,
+            "projective_directions": 6,
+            "f7_rank": 4,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 4,
+            "parseval_mass": 52889.151702367046,
+            "parseval_share_total": 0.20396266872740929,
+            "parseval_share_nonDC_denom": 0.21356928373942854,
+            "class_mask": "coset_distinct_2"
+          },
+          "coset_distinct_3": {
+            "count": 24,
+            "nonzero_count": 24,
+            "projective_directions": 12,
+            "f7_rank": 4,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 4,
+            "parseval_mass": 58917.703473020054,
+            "parseval_share_total": 0.22721128338894309,
+            "parseval_share_nonDC_denom": 0.23791290510983532,
+            "class_mask": "coset_distinct_3"
+          },
+          "coset_max_1": {
+            "count": 0,
+            "nonzero_count": 0,
+            "projective_directions": 0,
+            "f7_rank": 0,
+            "f7_rank_over_d": 0.0,
+            "affine_f7_rank": 0,
+            "parseval_mass": 0.0,
+            "parseval_share_total": 0.0,
+            "parseval_share_nonDC_denom": 0.0,
+            "class_mask": "coset_max_1"
+          },
+          "coset_max_2": {
+            "count": 2,
+            "nonzero_count": 2,
+            "projective_directions": 1,
+            "f7_rank": 1,
+            "f7_rank_over_d": 0.25,
+            "affine_f7_rank": 1,
+            "parseval_mass": 4098.754410701898,
+            "parseval_share_total": 0.015806509674602783,
+            "parseval_share_nonDC_denom": 0.01655099421226397,
+            "class_mask": "coset_max_2"
+          },
+          "coset_max_3": {
+            "count": 36,
+            "nonzero_count": 36,
+            "projective_directions": 18,
+            "f7_rank": 4,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 4,
+            "parseval_mass": 111806.85517538711,
+            "parseval_share_total": 0.4311739521163524,
+            "parseval_share_nonDC_denom": 0.45148218884926394,
+            "class_mask": "coset_max_3"
+          },
+          "n_coords_label_1_eq_1": {
+            "count": 18,
+            "nonzero_count": 18,
+            "projective_directions": 9,
+            "f7_rank": 4,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 4,
+            "parseval_mass": 45973.39804439264,
+            "parseval_share_total": 0.17729263287053482,
+            "parseval_share_nonDC_denom": 0.1856430926830153,
+            "class_mask": "n_coords_label_1_eq_1"
+          },
+          "n_coords_label_1_eq_2": {
+            "count": 12,
+            "nonzero_count": 12,
+            "projective_directions": 6,
+            "f7_rank": 4,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 4,
+            "parseval_mass": 44646.82531247061,
+            "parseval_share_total": 0.1721768141070488,
+            "parseval_share_nonDC_denom": 0.18028631952508686,
+            "class_mask": "n_coords_label_1_eq_2"
+          },
+          "n_coords_label_1_eq_3": {
+            "count": 2,
+            "nonzero_count": 2,
+            "projective_directions": 1,
+            "f7_rank": 1,
+            "f7_rank_over_d": 0.25,
+            "affine_f7_rank": 1,
+            "parseval_mass": 10478.62107875998,
+            "parseval_share_total": 0.04040994137766663,
+            "parseval_share_nonDC_denom": 0.04231324432960209,
+            "class_mask": "n_coords_label_1_eq_3"
+          },
+          "in_B0_0_pm1_pm2": {
+            "count": 2,
+            "nonzero_count": 2,
+            "projective_directions": 1,
+            "f7_rank": 1,
+            "f7_rank_over_d": 0.25,
+            "affine_f7_rank": 1,
+            "parseval_mass": 4098.754410701898,
+            "parseval_share_total": 0.015806509674602783,
+            "parseval_share_nonDC_denom": 0.01655099421226397,
+            "class_mask": "in_B0_0_pm1_pm2"
+          },
+          "in_B0_0_pm1": {
+            "count": 0,
+            "nonzero_count": 0,
+            "projective_directions": 0,
+            "f7_rank": 0,
+            "f7_rank_over_d": 0.0,
+            "affine_f7_rank": 0,
+            "parseval_mass": 0.0,
+            "parseval_share_total": 0.0,
+            "parseval_share_nonDC_denom": 0.0,
+            "class_mask": "in_B0_0_pm1"
+          },
+          "dominant_a_sign_coset_b0": {
+            "count": 16,
+            "nonzero_count": 16,
+            "projective_directions": 8,
+            "f7_rank": 3,
+            "f7_rank_over_d": 0.75,
+            "affine_f7_rank": 3,
+            "parseval_mass": 58776.31054649956,
+            "parseval_share_total": 0.22666601318316273,
+            "parseval_share_nonDC_denom": 0.237341952748702,
+            "class_mask": "dominant_a_sign_coset_b0"
+          },
+          "dominant_a_sign_coset_b1": {
+            "count": 22,
+            "nonzero_count": 22,
+            "projective_directions": 11,
+            "f7_rank": 4,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 4,
+            "parseval_mass": 57129.299039589445,
+            "parseval_share_total": 0.22031444860779245,
+            "parseval_share_nonDC_denom": 0.23069123031282585,
+            "class_mask": "dominant_a_sign_coset_b1"
+          },
+          "dominant_a_sign_coset_b2": {
+            "count": 0,
+            "nonzero_count": 0,
+            "projective_directions": 0,
+            "f7_rank": 0,
+            "f7_rank_over_d": 0.0,
+            "affine_f7_rank": 0,
+            "parseval_mass": 0.0,
+            "parseval_share_total": 0.0,
+            "parseval_share_nonDC_denom": 0.0,
+            "class_mask": "dominant_a_sign_coset_b2"
+          },
+          "dominant_a_sign_coset_b3": {
+            "count": 0,
+            "nonzero_count": 0,
+            "projective_directions": 0,
+            "f7_rank": 0,
+            "f7_rank_over_d": 0.0,
+            "affine_f7_rank": 0,
+            "parseval_mass": 0.0,
+            "parseval_share_total": 0.0,
+            "parseval_share_nonDC_denom": 0.0,
+            "class_mask": "dominant_a_sign_coset_b3"
+          },
+          "dominant_a_central5_window": {
+            "count": 38,
+            "nonzero_count": 38,
+            "projective_directions": 19,
+            "f7_rank": 4,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 4,
+            "parseval_mass": 115905.60958608899,
+            "parseval_share_total": 0.44698046179095513,
+            "parseval_share_nonDC_denom": 0.4680331830615278,
+            "class_mask": "dominant_a_central5_window"
+          }
+        },
+        "dominant_a_sign_coset_heavy_ranks": {
+          "threshold_0.70_peak": {
+            "0": {
+              "count": 10,
+              "nonzero_count": 10,
+              "projective_directions": 5,
+              "f7_rank": 3,
+              "f7_rank_over_d": 0.75,
+              "affine_f7_rank": 3,
+              "parseval_mass": 44923.03559401033,
+              "parseval_share_total": 0.17324199636729423,
+              "parseval_share_nonDC_denom": 0.1814016717304289,
+              "sign_coset_b": 0
+            },
+            "1": {
+              "count": 6,
+              "nonzero_count": 6,
+              "projective_directions": 3,
+              "f7_rank": 3,
+              "f7_rank_over_d": 0.75,
+              "affine_f7_rank": 3,
+              "parseval_mass": 25271.853686999322,
+              "parseval_share_total": 0.09745882767596574,
+              "parseval_share_nonDC_denom": 0.10204912570867584,
+              "sign_coset_b": 1
+            },
+            "2": {
+              "count": 0,
+              "nonzero_count": 0,
+              "projective_directions": 0,
+              "f7_rank": 0,
+              "f7_rank_over_d": 0.0,
+              "affine_f7_rank": 0,
+              "parseval_mass": 0.0,
+              "parseval_share_total": 0.0,
+              "parseval_share_nonDC_denom": 0.0,
+              "sign_coset_b": 2
+            },
+            "3": {
+              "count": 0,
+              "nonzero_count": 0,
+              "projective_directions": 0,
+              "f7_rank": 0,
+              "f7_rank_over_d": 0.0,
+              "affine_f7_rank": 0,
+              "parseval_mass": 0.0,
+              "parseval_share_total": 0.0,
+              "parseval_share_nonDC_denom": 0.0,
+              "sign_coset_b": 3
+            }
+          },
+          "threshold_0.50_peak": {
+            "0": {
+              "count": 16,
+              "nonzero_count": 16,
+              "projective_directions": 8,
+              "f7_rank": 3,
+              "f7_rank_over_d": 0.75,
+              "affine_f7_rank": 3,
+              "parseval_mass": 58776.31054649956,
+              "parseval_share_total": 0.22666601318316273,
+              "parseval_share_nonDC_denom": 0.237341952748702,
+              "sign_coset_b": 0
+            },
+            "1": {
+              "count": 22,
+              "nonzero_count": 22,
+              "projective_directions": 11,
+              "f7_rank": 4,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 4,
+              "parseval_mass": 57129.299039589445,
+              "parseval_share_total": 0.22031444860779245,
+              "parseval_share_nonDC_denom": 0.23069123031282585,
+              "sign_coset_b": 1
+            },
+            "2": {
+              "count": 0,
+              "nonzero_count": 0,
+              "projective_directions": 0,
+              "f7_rank": 0,
+              "f7_rank_over_d": 0.0,
+              "affine_f7_rank": 0,
+              "parseval_mass": 0.0,
+              "parseval_share_total": 0.0,
+              "parseval_share_nonDC_denom": 0.0,
+              "sign_coset_b": 2
+            },
+            "3": {
+              "count": 0,
+              "nonzero_count": 0,
+              "projective_directions": 0,
+              "f7_rank": 0,
+              "f7_rank_over_d": 0.0,
+              "affine_f7_rank": 0,
+              "parseval_mass": 0.0,
+              "parseval_share_total": 0.0,
+              "parseval_share_nonDC_denom": 0.0,
+              "sign_coset_b": 3
+            }
+          }
+        },
+        "effective_support": {
+          "definition": "p_k=|xhat(k)|^2/sum_j|xhat(j)|^2; H=-sum p_k ln p_k; exp(H)=effective support",
+          "entropy_nats_all": 5.823539329767042,
+          "effective_support_expH": 338.16682194244805,
+          "effective_support_over_N": 0.14084415741043235,
+          "participation_ratio_1_over_sum_p2": 112.03001840147212,
+          "participation_ratio_over_N": 0.046659732778622294,
+          "nonDC_only_entropy_nats": 5.905722271419987,
+          "nonDC_only_expH": 367.13229921553994,
+          "nonDC_only_expH_over_N_minus_1": 0.15297179133980832
+        },
+        "L4": {
+          "definition": "S4=sum_k |xhat(k)|^4; normalized_L4 = N*S4/S2^2 with S2=N*M (equals 1 for a perfectly flat spectrum |xhat|^2=M).",
+          "S4_sum_abs_xhat_pow4": 600201980.0,
+          "S4_over_S2_squared": 0.008926179021201157,
+          "normalized_L4_N_times_S4_over_S2_squared": 21.431755829903977,
+          "participation_ratio_inverse_normalized_L4": 112.03001840147212,
+          "flat_spectrum_normalized_L4": 1.0
+        },
+        "clusters_affine": {
+          "ge_0.7_peak": {
+            "count": 16,
+            "nonzero_count": 16,
+            "projective_directions": 8,
+            "f7_rank": 4,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 4,
+            "parseval_mass": 70194.88928100964,
+            "parseval_share_total": 0.2707008240432599,
+            "parseval_share_nonDC_denom": 0.2834507974391047,
+            "contained_in_proper_affine_subspace": false,
+            "cluster_definition": "clusters = projective directions (+- pairs); span = F_7-linear/affine rank of the mode vectors"
+          },
+          "ge_0.5_peak": {
+            "count": 38,
+            "nonzero_count": 38,
+            "projective_directions": 19,
+            "f7_rank": 4,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 4,
+            "parseval_mass": 115905.60958608899,
+            "parseval_share_total": 0.44698046179095513,
+            "parseval_share_nonDC_denom": 0.4680331830615278,
+            "contained_in_proper_affine_subspace": false,
+            "cluster_definition": "clusters = projective directions (+- pairs); span = F_7-linear/affine rank of the mode vectors"
+          },
+          "ge_0.3_peak": {
+            "count": 76,
+            "nonzero_count": 76,
+            "projective_directions": 38,
+            "f7_rank": 4,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 4,
+            "parseval_mass": 148341.9569580354,
+            "parseval_share_total": 0.5720685708039682,
+            "parseval_share_nonDC_denom": 0.599012925643405,
+            "contained_in_proper_affine_subspace": false,
+            "cluster_definition": "clusters = projective directions (+- pairs); span = F_7-linear/affine rank of the mode vectors"
+          }
+        },
+        "coordinate_marginals": [
+          {
+            "coord": 0,
+            "counts_r0_to_r6": [
+              16,
+              15,
+              16,
+              15,
+              15,
+              16,
+              15
+            ]
+          },
+          {
+            "coord": 1,
+            "counts_r0_to_r6": [
+              15,
+              16,
+              15,
+              15,
+              16,
+              15,
+              16
+            ]
+          },
+          {
+            "coord": 2,
+            "counts_r0_to_r6": [
+              17,
+              14,
+              17,
+              14,
+              16,
+              15,
+              15
+            ]
+          },
+          {
+            "coord": 3,
+            "counts_r0_to_r6": [
+              15,
+              15,
+              16,
+              15,
+              16,
+              15,
+              16
+            ]
+          }
+        ]
+      }
+    },
+    "d5_M367": {
+      "d": 5,
+      "M": 367,
+      "N": 16807,
+      "file": "seed_d5_367.txt",
+      "verification": {
+        "parsed_lines": 367,
+        "parsed_rows": 367,
+        "unique_count": 367,
+        "duplicate_count": 0,
+        "conflicting_pairs_bitmask": 0,
+        "conflicting_pairs_direct_pairwise": 0,
+        "methods_agree": true,
+        "M": 367,
+        "rate_M_pow_inv_d": 3.257865966783516,
+        "pass": true,
+        "filename": "seed_d5_367.txt",
+        "sha256": "d10f43a2b03eb020099dce3502ce8f9b07d4d8d9adaf416816be1d311a1837d0",
+        "bad_length_lines": 0,
+        "out_of_range_rows": 0,
+        "out_of_range_entries": 0
+      },
+      "fourier": {
+        "convention": "xhat(k) = sum_{v in I} exp(+2*pi*i*(k.v)/7), computed as conj(np.fft.fftn(grid)) where np.fft.fftn uses exp(-2*pi*i*k.v/7). Magnitudes are invariant under k -> -k. All coordinates in Z/7Z.",
+        "parseval": {
+          "lhs_sum_abs_xhat_sq_float64_longdouble": 6168169.0,
+          "lhs_sum_abs_xhat_sq_fsum": 6168169.0,
+          "rhs_N_times_M": 6168169,
+          "residual_abs_longdouble": 0.0,
+          "residual_abs_fsum": 0.0,
+          "residual_rel": 0.0,
+          "note": "True Parseval identity sum_k |xhat(k)|^2 = N*M = 7^d*M holds exactly; reported numbers are float64/float128 roundoff.",
+          "max_direct_DFT_vs_FFT_abs_error_top8_nonzero": 1.5757757049693307e-12
+        },
+        "dc": {
+          "xhat_0_abs": 367.0,
+          "xhat_0_real": 367.0,
+          "xhat_0_imag": 0.0,
+          "expected_M": 367,
+          "abs_error": 0.0,
+          "normalized_DC_M_over_N": 0.021836139703694888,
+          "unitary_DC_M_over_sqrtN": 2.8308767672323754,
+          "N": 16807
+        },
+        "max": {
+          "max_all_abs": 367.0,
+          "argmax_all": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "max_all_over_M": 1.0,
+          "max_nonzero_abs": 247.3812617255471,
+          "argmax_nonzero": [
+            0,
+            1,
+            3,
+            -1,
+            1
+          ],
+          "argmax_nonzero_negative": [
+            0,
+            -1,
+            -3,
+            1,
+            -1
+          ],
+          "max_nonzero_over_M": 0.6740633834483571,
+          "peak_power_over_mean_power": 166.75065028044585,
+          "num_modes_within_1e-9_of_peak": 2,
+          "modes_near_peak": [
+            [
+              0,
+              1,
+              3,
+              -1,
+              1
+            ],
+            [
+              0,
+              -1,
+              -3,
+              1,
+              -1
+            ]
+          ]
+        },
+        "thresholds_relative_to_peak_nonzero": [
+          {
+            "threshold_times_peak_nonzero": 0.99,
+            "threshold_abs": 244.90744910829162,
+            "count_total_incl_DC": 3,
+            "count_nonzero": 2,
+            "projective_directions_nonzero": 1,
+            "mass_share_total": 0.04167913967756838,
+            "mass_share_over_nonDC": 0.020285967187402172,
+            "mass_share_nonzero_modes_over_total": 0.01984299997387349
+          },
+          {
+            "threshold_times_peak_nonzero": 0.95,
+            "threshold_abs": 235.0121986392697,
+            "count_total_incl_DC": 11,
+            "count_nonzero": 10,
+            "projective_directions_nonzero": 5,
+            "mass_share_total": 0.11689530667530552,
+            "mass_share_over_nonDC": 0.0971812298839331,
+            "mass_share_nonzero_modes_over_total": 0.09505916697161065
+          },
+          {
+            "threshold_times_peak_nonzero": 0.9,
+            "threshold_abs": 222.6431355529924,
+            "count_total_incl_DC": 11,
+            "count_nonzero": 10,
+            "projective_directions_nonzero": 5,
+            "mass_share_total": 0.11689530667530552,
+            "mass_share_over_nonDC": 0.0971812298839331,
+            "mass_share_nonzero_modes_over_total": 0.09505916697161065
+          },
+          {
+            "threshold_times_peak_nonzero": 0.85,
+            "threshold_abs": 210.274072466715,
+            "count_total_incl_DC": 11,
+            "count_nonzero": 10,
+            "projective_directions_nonzero": 5,
+            "mass_share_total": 0.11689530667530552,
+            "mass_share_over_nonDC": 0.0971812298839331,
+            "mass_share_nonzero_modes_over_total": 0.09505916697161065
+          },
+          {
+            "threshold_times_peak_nonzero": 0.8,
+            "threshold_abs": 197.9050093804377,
+            "count_total_incl_DC": 19,
+            "count_nonzero": 18,
+            "projective_directions_nonzero": 9,
+            "mass_share_total": 0.16974354202699102,
+            "mass_share_over_nonDC": 0.15120922815374926,
+            "mass_share_nonzero_modes_over_total": 0.1479074023232961
+          },
+          {
+            "threshold_times_peak_nonzero": 0.75,
+            "threshold_abs": 185.5359462941603,
+            "count_total_incl_DC": 23,
+            "count_nonzero": 22,
+            "projective_directions_nonzero": 11,
+            "mass_share_total": 0.19348678382081028,
+            "mass_share_over_nonDC": 0.17548250460318482,
+            "mass_share_nonzero_modes_over_total": 0.1716506441171154
+          },
+          {
+            "threshold_times_peak_nonzero": 0.7,
+            "threshold_abs": 173.16688320788296,
+            "count_total_incl_DC": 25,
+            "count_nonzero": 24,
+            "projective_directions_nonzero": 12,
+            "mass_share_total": 0.2036493454607604,
+            "mass_share_over_nonDC": 0.18587193121405107,
+            "mass_share_nonzero_modes_over_total": 0.18181320575706547
+          },
+          {
+            "threshold_times_peak_nonzero": 0.6,
+            "threshold_abs": 148.42875703532826,
+            "count_total_incl_DC": 57,
+            "count_nonzero": 56,
+            "projective_directions_nonzero": 28,
+            "mass_share_total": 0.3379476348502292,
+            "mass_share_over_nonDC": 0.3231682420272386,
+            "mass_share_nonzero_modes_over_total": 0.31611149514653436
+          },
+          {
+            "threshold_times_peak_nonzero": 0.5,
+            "threshold_abs": 123.69063086277355,
+            "count_total_incl_DC": 77,
+            "count_nonzero": 76,
+            "projective_directions_nonzero": 38,
+            "mass_share_total": 0.40176892935324404,
+            "mass_share_over_nonDC": 0.38841425764233417,
+            "mass_share_nonzero_modes_over_total": 0.37993278964954924
+          },
+          {
+            "threshold_times_peak_nonzero": 0.4,
+            "threshold_abs": 98.95250469021884,
+            "count_total_incl_DC": 97,
+            "count_nonzero": 96,
+            "projective_directions_nonzero": 48,
+            "mass_share_total": 0.4427844737059247,
+            "mass_share_over_nonDC": 0.43034541664084414,
+            "mass_share_nonzero_modes_over_total": 0.42094833400222986
+          },
+          {
+            "threshold_times_peak_nonzero": 0.3,
+            "threshold_abs": 74.21437851766413,
+            "count_total_incl_DC": 133,
+            "count_nonzero": 132,
+            "projective_directions_nonzero": 66,
+            "mass_share_total": 0.48374051917865235,
+            "mass_share_over_nonDC": 0.47221574853014664,
+            "mass_share_nonzero_modes_over_total": 0.4619043794749575
+          },
+          {
+            "threshold_times_peak_nonzero": 0.25,
+            "threshold_abs": 61.84531543138677,
+            "count_total_incl_DC": 213,
+            "count_nonzero": 212,
+            "projective_directions_nonzero": 106,
+            "mass_share_total": 0.5437829177331365,
+            "mass_share_over_nonDC": 0.533598509631437,
+            "mass_share_nonzero_modes_over_total": 0.5219467780294416
+          },
+          {
+            "threshold_times_peak_nonzero": 0.2,
+            "threshold_abs": 49.47625234510942,
+            "count_total_incl_DC": 341,
+            "count_nonzero": 340,
+            "projective_directions_nonzero": 166,
+            "mass_share_total": 0.606079056407213,
+            "mass_share_over_nonDC": 0.5972853224474471,
+            "mass_share_nonzero_modes_over_total": 0.5842429167035182
+          },
+          {
+            "threshold_times_peak_nonzero": 0.1,
+            "threshold_abs": 24.73812617255471,
+            "count_total_incl_DC": 1259,
+            "count_nonzero": 1258,
+            "projective_directions_nonzero": 580,
+            "mass_share_total": 0.7695914561470932,
+            "mass_share_over_nonDC": 0.7644479077532965,
+            "mass_share_nonzero_modes_over_total": 0.7477553164433983
+          }
+        ],
+        "thresholds_abs_over_M": [
+          {
+            "threshold_abs_over_M": 0.001,
+            "count_total_incl_DC": 16755,
+            "count_nonzero": 16754,
+            "mass_share_total": 0.9999993740077703
+          },
+          {
+            "threshold_abs_over_M": 0.002,
+            "count_total_incl_DC": 16605,
+            "count_nonzero": 16604,
+            "mass_share_total": 0.999991261841907
+          },
+          {
+            "threshold_abs_over_M": 0.005,
+            "count_total_incl_DC": 15649,
+            "count_nonzero": 15648,
+            "mass_share_total": 0.9996835152718835
+          },
+          {
+            "threshold_abs_over_M": 0.01,
+            "count_total_incl_DC": 13111,
+            "count_nonzero": 13110,
+            "mass_share_total": 0.9964042907111937
+          },
+          {
+            "threshold_abs_over_M": 0.02,
+            "count_total_incl_DC": 8181,
+            "count_nonzero": 8180,
+            "mass_share_total": 0.9722163190712463
+          },
+          {
+            "threshold_abs_over_M": 0.05,
+            "count_total_incl_DC": 2191,
+            "count_nonzero": 2190,
+            "mass_share_total": 0.8385080448946453
+          },
+          {
+            "threshold_abs_over_M": 0.1,
+            "count_total_incl_DC": 561,
+            "count_nonzero": 560,
+            "mass_share_total": 0.6702636055117567
+          },
+          {
+            "threshold_abs_over_M": 0.15,
+            "count_total_incl_DC": 267,
+            "count_nonzero": 266,
+            "mass_share_total": 0.5733319178899
+          },
+          {
+            "threshold_abs_over_M": 0.2,
+            "count_total_incl_DC": 137,
+            "count_nonzero": 136,
+            "mass_share_total": 0.48727030127570503
+          },
+          {
+            "threshold_abs_over_M": 0.3,
+            "count_total_incl_DC": 87,
+            "count_nonzero": 86,
+            "mass_share_total": 0.4252903291270417
+          },
+          {
+            "threshold_abs_over_M": 0.4,
+            "count_total_incl_DC": 61,
+            "count_nonzero": 60,
+            "mass_share_total": 0.35212954542594704
+          },
+          {
+            "threshold_abs_over_M": 0.5,
+            "count_total_incl_DC": 23,
+            "count_nonzero": 22,
+            "mass_share_total": 0.19348678382081028
+          },
+          {
+            "threshold_abs_over_M": 0.6,
+            "count_total_incl_DC": 11,
+            "count_nonzero": 10,
+            "mass_share_total": 0.11689530667530552
+          },
+          {
+            "threshold_abs_over_M": 0.65,
+            "count_total_incl_DC": 9,
+            "count_nonzero": 8,
+            "mass_share_total": 0.09896669893981895
+          }
+        ],
+        "histogram_abs_xhat_over_M": [
+          {
+            "bin_lo_over_M": 0.0,
+            "bin_hi_over_M": 0.001,
+            "count": 52,
+            "mass_share_total": 6.25992229561684e-07
+          },
+          {
+            "bin_lo_over_M": 0.001,
+            "bin_hi_over_M": 0.002,
+            "count": 150,
+            "mass_share_total": 8.112165863428125e-06
+          },
+          {
+            "bin_lo_over_M": 0.002,
+            "bin_hi_over_M": 0.005,
+            "count": 956,
+            "mass_share_total": 0.0003077465700235044
+          },
+          {
+            "bin_lo_over_M": 0.005,
+            "bin_hi_over_M": 0.01,
+            "count": 2538,
+            "mass_share_total": 0.0032792245606896187
+          },
+          {
+            "bin_lo_over_M": 0.01,
+            "bin_hi_over_M": 0.02,
+            "count": 4930,
+            "mass_share_total": 0.02418797163994756
+          },
+          {
+            "bin_lo_over_M": 0.02,
+            "bin_hi_over_M": 0.05,
+            "count": 5990,
+            "mass_share_total": 0.13370827417660092
+          },
+          {
+            "bin_lo_over_M": 0.05,
+            "bin_hi_over_M": 0.1,
+            "count": 1630,
+            "mass_share_total": 0.16824443938288872
+          },
+          {
+            "bin_lo_over_M": 0.1,
+            "bin_hi_over_M": 0.15,
+            "count": 294,
+            "mass_share_total": 0.09693168762185665
+          },
+          {
+            "bin_lo_over_M": 0.15,
+            "bin_hi_over_M": 0.2,
+            "count": 130,
+            "mass_share_total": 0.08606161661419494
+          },
+          {
+            "bin_lo_over_M": 0.2,
+            "bin_hi_over_M": 0.3,
+            "count": 50,
+            "mass_share_total": 0.06197997214866334
+          },
+          {
+            "bin_lo_over_M": 0.3,
+            "bin_hi_over_M": 0.4,
+            "count": 26,
+            "mass_share_total": 0.07316078370109456
+          },
+          {
+            "bin_lo_over_M": 0.4,
+            "bin_hi_over_M": 0.5,
+            "count": 38,
+            "mass_share_total": 0.15864276160513685
+          },
+          {
+            "bin_lo_over_M": 0.5,
+            "bin_hi_over_M": 0.6,
+            "count": 12,
+            "mass_share_total": 0.07659147714550475
+          },
+          {
+            "bin_lo_over_M": 0.6,
+            "bin_hi_over_M": 0.65,
+            "count": 2,
+            "mass_share_total": 0.017928607735486567
+          },
+          {
+            "bin_lo_over_M": 0.65,
+            "bin_hi_over_M": 0.7,
+            "count": 8,
+            "mass_share_total": 0.07713055923612408
+          },
+          {
+            "bin_lo_over_M": 0.7,
+            "bin_hi_over_M": 0.8,
+            "count": 0,
+            "mass_share_total": 0.0
+          }
+        ],
+        "top_nonzero_modes": [
+          {
+            "k_signed": [
+              0,
+              1,
+              3,
+              -1,
+              1
+            ],
+            "abs_xhat": 247.3812617255471,
+            "abs_xhat_over_M": 0.6740633834483571,
+            "parseval_share_total": 0.009921499986936744,
+            "hamming_weight": 4,
+            "coset_labels": [
+              0,
+              1,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "k_signed": [
+              0,
+              -1,
+              -3,
+              1,
+              -1
+            ],
+            "abs_xhat": 247.3812617255471,
+            "abs_xhat_over_M": 0.6740633834483571,
+            "parseval_share_total": 0.009921499986936744,
+            "hamming_weight": 4,
+            "coset_labels": [
+              0,
+              1,
+              3,
+              1,
+              1
+            ]
+          },
+          {
+            "k_signed": [
+              1,
+              3,
+              -1,
+              -1,
+              0
+            ],
+            "abs_xhat": 244.521384571912,
+            "abs_xhat_over_M": 0.6662708026482616,
+            "parseval_share_total": 0.009693428878645329,
+            "hamming_weight": 4,
+            "coset_labels": [
+              1,
+              3,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "k_signed": [
+              -1,
+              -3,
+              1,
+              1,
+              0
+            ],
+            "abs_xhat": 244.521384571912,
+            "abs_xhat_over_M": 0.6662708026482616,
+            "parseval_share_total": 0.009693428878645329,
+            "hamming_weight": 4,
+            "coset_labels": [
+              1,
+              3,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "k_signed": [
+              1,
+              1,
+              0,
+              1,
+              -3
+            ],
+            "abs_xhat": 244.01725913435703,
+            "abs_xhat_over_M": 0.6648971638538339,
+            "parseval_share_total": 0.009653500537265427,
+            "hamming_weight": 4,
+            "coset_labels": [
+              1,
+              1,
+              0,
+              1,
+              3
+            ]
+          },
+          {
+            "k_signed": [
+              -1,
+              -1,
+              0,
+              -1,
+              3
+            ],
+            "abs_xhat": 244.01725913435703,
+            "abs_xhat_over_M": 0.6648971638538339,
+            "parseval_share_total": 0.009653500537265427,
+            "hamming_weight": 4,
+            "coset_labels": [
+              1,
+              1,
+              0,
+              1,
+              3
+            ]
+          },
+          {
+            "k_signed": [
+              1,
+              0,
+              1,
+              3,
+              1
+            ],
+            "abs_xhat": 239.4672071393694,
+            "abs_xhat_over_M": 0.6524992020146305,
+            "parseval_share_total": 0.00929685021521454,
+            "hamming_weight": 4,
+            "coset_labels": [
+              1,
+              0,
+              1,
+              3,
+              1
+            ]
+          },
+          {
+            "k_signed": [
+              -1,
+              0,
+              -1,
+              -3,
+              -1
+            ],
+            "abs_xhat": 239.4672071393694,
+            "abs_xhat_over_M": 0.6524992020146305,
+            "parseval_share_total": 0.00929685021521454,
+            "hamming_weight": 4,
+            "coset_labels": [
+              1,
+              0,
+              1,
+              3,
+              1
+            ]
+          },
+          {
+            "k_signed": [
+              3,
+              -1,
+              -1,
+              0,
+              1
+            ],
+            "abs_xhat": 235.14536190108922,
+            "abs_xhat_over_M": 0.6407230569511968,
+            "parseval_share_total": 0.008964303867743283,
+            "hamming_weight": 4,
+            "coset_labels": [
+              3,
+              1,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "k_signed": [
+              -3,
+              1,
+              1,
+              0,
+              -1
+            ],
+            "abs_xhat": 235.14536190108922,
+            "abs_xhat_over_M": 0.6407230569511968,
+            "parseval_share_total": 0.008964303867743283,
+            "hamming_weight": 4,
+            "coset_labels": [
+              3,
+              1,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "k_signed": [
+              2,
+              3,
+              0,
+              2,
+              1
+            ],
+            "abs_xhat": 202.3836510333754,
+            "abs_xhat_over_M": 0.5514540900091973,
+            "parseval_share_total": 0.006640405314056581,
+            "hamming_weight": 4,
+            "coset_labels": [
+              2,
+              3,
+              0,
+              2,
+              1
+            ]
+          },
+          {
+            "k_signed": [
+              -2,
+              -3,
+              0,
+              -2,
+              -1
+            ],
+            "abs_xhat": 202.3836510333754,
+            "abs_xhat_over_M": 0.5514540900091973,
+            "parseval_share_total": 0.006640405314056581,
+            "hamming_weight": 4,
+            "coset_labels": [
+              2,
+              3,
+              0,
+              2,
+              1
+            ]
+          },
+          {
+            "k_signed": [
+              0,
+              2,
+              -1,
+              -2,
+              3
+            ],
+            "abs_xhat": 201.87121393994212,
+            "abs_xhat_over_M": 0.5500578036510685,
+            "parseval_share_total": 0.006606820762788095,
+            "hamming_weight": 4,
+            "coset_labels": [
+              0,
+              2,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "k_signed": [
+              0,
+              -2,
+              1,
+              2,
+              -3
+            ],
+            "abs_xhat": 201.87121393994212,
+            "abs_xhat_over_M": 0.5500578036510685,
+            "parseval_share_total": 0.006606820762788095,
+            "hamming_weight": 4,
+            "coset_labels": [
+              0,
+              2,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "k_signed": [
+              1,
+              2,
+              3,
+              0,
+              -2
+            ],
+            "abs_xhat": 201.6608940626653,
+            "abs_xhat_over_M": 0.5494847249663904,
+            "parseval_share_total": 0.0065930612786636545,
+            "hamming_weight": 4,
+            "coset_labels": [
+              1,
+              2,
+              3,
+              0,
+              2
+            ]
+          },
+          {
+            "k_signed": [
+              -1,
+              -2,
+              -3,
+              0,
+              2
+            ],
+            "abs_xhat": 201.6608940626653,
+            "abs_xhat_over_M": 0.5494847249663904,
+            "parseval_share_total": 0.0065930612786636545,
+            "hamming_weight": 4,
+            "coset_labels": [
+              1,
+              2,
+              3,
+              0,
+              2
+            ]
+          }
+        ],
+        "hamming_weight": {
+          "definition": "h(k)=#{j: k_j != 0}",
+          "by_weight": {
+            "0": {
+              "count": 1,
+              "parseval_mass": 134689.0,
+              "share_total": 0.021836139703694888,
+              "share_nonDC_denom": 0.0
+            },
+            "1": {
+              "count": 30,
+              "parseval_mass": 983.9999999999993,
+              "share_total": 0.00015952870292626535,
+              "share_nonDC_denom": 0.00016308995803416922
+            },
+            "2": {
+              "count": 360,
+              "parseval_mass": 14412.0,
+              "share_total": 0.0023365118562737176,
+              "share_nonDC_denom": 0.002388671214622407
+            },
+            "3": {
+              "count": 2160,
+              "parseval_mass": 312110.0,
+              "share_total": 0.050600105152760894,
+              "share_nonDC_denom": 0.05172968170939491
+            },
+            "4": {
+              "count": 6480,
+              "parseval_mass": 3161840.0,
+              "share_total": 0.5126059289231537,
+              "share_nonDC_denom": 0.5240491391369492
+            },
+            "5": {
+              "count": 7776,
+              "parseval_mass": 2544134.0,
+              "share_total": 0.4124617856611905,
+              "share_nonDC_denom": 0.4216694179809994
+            }
+          },
+          "aggregated_b0_b1_b2_b3plus": {
+            "b=0": {
+              "count": 1,
+              "parseval_mass": 134689.0,
+              "share_total": 0.021836139703694888
+            },
+            "b=1": {
+              "count": 30,
+              "parseval_mass": 983.9999999999993,
+              "share_total": 0.00015952870292626535
+            },
+            "b=2": {
+              "count": 360,
+              "parseval_mass": 14412.0,
+              "share_total": 0.0023365118562737176
+            },
+            "b>=3": {
+              "count": 16416,
+              "parseval_mass": 6018084.0,
+              "share_total": 0.9756678197371051,
+              "share_nonDC_denom": 0.9974482388273435
+            }
+          }
+        },
+        "coset_support": {
+          "per_coordinate_label_definition": "c_j(k)=0 if k_j=0; 1 if k_j in {+1,-1}; 2 if k_j in {+2,-2}; 3 if k_j in {+3,-3} (mod 7).",
+          "n_coords_label_1_count_and_share_by_b": {
+            "0": {
+              "count": 3125,
+              "parseval_mass": 1199579.6189022283,
+              "share_total": 0.19447904538643937
+            },
+            "1": {
+              "count": 6250,
+              "parseval_mass": 2136104.6446940927,
+              "share_total": 0.3463109789459551
+            },
+            "2": {
+              "count": 5000,
+              "parseval_mass": 1913899.411179117,
+              "share_total": 0.31028647418368677
+            },
+            "3": {
+              "count": 2000,
+              "parseval_mass": 871977.5866014591,
+              "share_total": 0.14136733066189644
+            },
+            "4": {
+              "count": 400,
+              "parseval_mass": 46083.832016263856,
+              "share_total": 0.007471233686409022
+            },
+            "5": {
+              "count": 32,
+              "parseval_mass": 523.9066068391174,
+              "share_total": 8.493713561335907e-05
+            }
+          },
+          "coset_distinct_nonzero_labels_0_1_2_3": {
+            "0": {
+              "count": 1,
+              "parseval_mass": 134689.0,
+              "share_total": 0.021836139703694888
+            },
+            "1": {
+              "count": 726,
+              "parseval_mass": 181547.99999999997,
+              "share_total": 0.029433045689895975
+            },
+            "2": {
+              "count": 7920,
+              "parseval_mass": 2157098.0,
+              "share_total": 0.34971447766752173
+            },
+            "3": {
+              "count": 8160,
+              "parseval_mass": 3694833.9999999995,
+              "share_total": 0.5990163369388873
+            }
+          },
+          "coset_max_label_0_1_2_3": {
+            "0": {
+              "count": 1,
+              "parseval_mass": 134689.0,
+              "share_total": 0.021836139703694888
+            },
+            "1": {
+              "count": 242,
+              "parseval_mass": 2431.5119521783613,
+              "share_total": 0.00039420319906577806
+            },
+            "2": {
+              "count": 2882,
+              "parseval_mass": 359149.6222139753,
+              "share_total": 0.0582262940937538
+            },
+            "3": {
+              "count": 13682,
+              "parseval_mass": 5671898.865833846,
+              "share_total": 0.9195433630034855
+            }
+          },
+          "coset_sum_bins_b0_b1_b2_b3plus": {
+            "b=0": {
+              "count": 1,
+              "mass_share_total": 0.021836139703694888
+            },
+            "b=1": {
+              "count": 10,
+              "mass_share_total": 2.2235624990573007e-05
+            },
+            "b=2": {
+              "count": 50,
+              "mass_share_total": 8.373542243353316e-05
+            },
+            "b>=3": {
+              "count": 16746,
+              "mass_share_total": 0.9780578892488809
+            }
+          },
+          "single_nonzero_coset_layers": {
+            "only_label_1_all_nonzero_coords": {
+              "count": 242,
+              "mass_share_total": 0.00039420319906577806
+            },
+            "only_label_2_all_nonzero_coords": {
+              "count": 242,
+              "mass_share_total": 0.01723228711170179
+            },
+            "only_label_3_all_nonzero_coords": {
+              "count": 242,
+              "mass_share_total": 0.01180655537912841
+            }
+          }
+        },
+        "B0": {
+          "definition": "B0 = {k in Z_7^d : every k_j in {0,+1,-1,+2,-2}} = {0,+-1,+-2}^d",
+          "grid_size_5_pow_d": 3125,
+          "count": 3125,
+          "parseval_mass": 496270.13416615373,
+          "share_total_including_DC": 0.08045663699651448,
+          "share_of_total_excluding_DC_numerator": 0.05862049729281959,
+          "share_of_nonDC_mass": 0.05992911788323716,
+          "smaller_cube_0_pm1_definition": "{0,+1,-1}^d",
+          "smaller_cube_grid_size_3_pow_d": 243,
+          "smaller_cube_count": 243,
+          "smaller_cube_parseval_mass": 137120.51195217832,
+          "smaller_cube_share_total_including_DC": 0.02223034290276066,
+          "smaller_cube_share_of_nonDC_mass": 0.00040300323398408875
+        },
+        "linear_functional_bohr_scan": {
+          "definition": "For nonzero a in F_7^d, cosets are hyperplanes C_r(a)={k: k.a=r}. Sign-cosets are B_0={0}, B_1={+-1}, B_2={+-2}, B_3={+-3}; central 5-residue window = {0,+-1,+-2} = B_0 u B_1 u B_2 (3 consecutive sign-cosets). Scan covers all nonzero a up to sign (projective reps with first nonzero=1 times scalars 1,2,3); both s5 and s3 are invariant under a -> -a.",
+          "num_nonzero_functionals_up_to_sign": 8403,
+          "sanity_direct_projection_max_abs_error": 8.326672684688674e-17,
+          "central5_best": {
+            "share": 0.9177379111434285,
+            "a": [
+              2,
+              6,
+              0,
+              6,
+              0
+            ],
+            "sign_coset_shares": {
+              "b0_zero": 0.38575321136629026,
+              "b1_pm1": 0.4157148545798879,
+              "b2_pm2": 0.11626984519725032,
+              "b3_pm3": 0.08226208885657171
+            },
+            "residue_distribution_r0_to_r6": [
+              0.38575321136629026,
+              0.20785742728994386,
+              0.05813492259862498,
+              0.04113104442828587,
+              0.04113104442828584,
+              0.05813492259862534,
+              0.20785742728994402
+            ]
+          },
+          "central5_uniform_5_over_7_baseline": 0.7142857142857143,
+          "central5_expected_mean_over_all_nonzero_a_including_DC": 0.7205246113439129,
+          "central5_observed_mean_over_scanned_a": 0.7205079818432134,
+          "central5_num_a_with_share_ge_0.88": 23,
+          "max_three_consecutive_affine_residues": {
+            "share": 0.809192116299626,
+            "a": [
+              1,
+              0,
+              2,
+              6,
+              0
+            ],
+            "definition": "max over a and r of mass with k.a mod 7 in {r, r+1, r+2} (3 consecutive affine hyperplane cosets)."
+          },
+          "best_single_sign_coset_b1": {
+            "share": 0.4238008303287132,
+            "a": [
+              0,
+              1,
+              6,
+              5,
+              0
+            ]
+          },
+          "best_single_sign_coset_b0": {
+            "share": 0.3873102374464771,
+            "a": [
+              1,
+              0,
+              2,
+              6,
+              0
+            ]
+          }
+        },
+        "rank_threshold_table": [
+          {
+            "count": 3,
+            "nonzero_count": 2,
+            "projective_directions": 1,
+            "f7_rank": 1,
+            "f7_rank_over_d": 0.2,
+            "affine_f7_rank": 1,
+            "parseval_mass": 257083.97730584728,
+            "parseval_share_total": 0.04167913967756838,
+            "parseval_share_nonDC_denom": 0.042609568160638184,
+            "threshold_times_peak_nonzero": 0.99
+          },
+          {
+            "count": 11,
+            "nonzero_count": 10,
+            "projective_directions": 5,
+            "f7_rank": 5,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 5,
+            "parseval_mass": 721030.0068801126,
+            "parseval_share_total": 0.11689530667530552,
+            "parseval_share_nonDC_denom": 0.11950483085716909,
+            "threshold_times_peak_nonzero": 0.95
+          },
+          {
+            "count": 11,
+            "nonzero_count": 10,
+            "projective_directions": 5,
+            "f7_rank": 5,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 5,
+            "parseval_mass": 721030.0068801126,
+            "parseval_share_total": 0.11689530667530552,
+            "parseval_share_nonDC_denom": 0.11950483085716909,
+            "threshold_times_peak_nonzero": 0.9
+          },
+          {
+            "count": 11,
+            "nonzero_count": 10,
+            "projective_directions": 5,
+            "f7_rank": 5,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 5,
+            "parseval_mass": 721030.0068801126,
+            "parseval_share_total": 0.11689530667530552,
+            "parseval_share_nonDC_denom": 0.11950483085716909,
+            "threshold_times_peak_nonzero": 0.85
+          },
+          {
+            "count": 19,
+            "nonzero_count": 18,
+            "projective_directions": 9,
+            "f7_rank": 5,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 5,
+            "parseval_mass": 1047006.8538810831,
+            "parseval_share_total": 0.16974354202699102,
+            "parseval_share_nonDC_denom": 0.17353282912698526,
+            "threshold_times_peak_nonzero": 0.8
+          },
+          {
+            "count": 23,
+            "nonzero_count": 22,
+            "projective_directions": 11,
+            "f7_rank": 5,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 5,
+            "parseval_mass": 1193459.1818732235,
+            "parseval_share_total": 0.19348678382081028,
+            "parseval_share_nonDC_denom": 0.19780610557642084,
+            "threshold_times_peak_nonzero": 0.75
+          },
+          {
+            "count": 25,
+            "nonzero_count": 24,
+            "projective_directions": 12,
+            "f7_rank": 5,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 5,
+            "parseval_mass": 1256143.579541353,
+            "parseval_share_total": 0.2036493454607604,
+            "parseval_share_nonDC_denom": 0.20819553218728712,
+            "threshold_times_peak_nonzero": 0.7
+          },
+          {
+            "count": 57,
+            "nonzero_count": 56,
+            "projective_directions": 28,
+            "f7_rank": 5,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 5,
+            "parseval_mass": 2084518.1249065034,
+            "parseval_share_total": 0.3379476348502292,
+            "parseval_share_nonDC_denom": 0.3454918430004746,
+            "threshold_times_peak_nonzero": 0.6
+          },
+          {
+            "count": 77,
+            "nonzero_count": 76,
+            "projective_directions": 38,
+            "f7_rank": 5,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 5,
+            "parseval_mass": 2478178.65519987,
+            "parseval_share_total": 0.40176892935324404,
+            "parseval_share_nonDC_denom": 0.4107378586155701,
+            "threshold_times_peak_nonzero": 0.5
+          },
+          {
+            "count": 97,
+            "nonzero_count": 96,
+            "projective_directions": 48,
+            "f7_rank": 5,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 5,
+            "parseval_mass": 2731169.4643942,
+            "parseval_share_total": 0.4427844737059247,
+            "parseval_share_nonDC_denom": 0.4526690176140801,
+            "threshold_times_peak_nonzero": 0.4
+          },
+          {
+            "count": 133,
+            "nonzero_count": 132,
+            "projective_directions": 66,
+            "f7_rank": 5,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 5,
+            "parseval_mass": 2983793.2744416688,
+            "parseval_share_total": 0.48374051917865235,
+            "parseval_share_nonDC_denom": 0.4945393495033826,
+            "threshold_times_peak_nonzero": 0.3
+          },
+          {
+            "count": 213,
+            "nonzero_count": 212,
+            "projective_directions": 106,
+            "f7_rank": 5,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 5,
+            "parseval_mass": 3354144.9358910825,
+            "parseval_share_total": 0.5437829177331365,
+            "parseval_share_nonDC_denom": 0.555922110604673,
+            "threshold_times_peak_nonzero": 0.25
+          },
+          {
+            "count": 341,
+            "nonzero_count": 340,
+            "projective_directions": 166,
+            "f7_rank": 5,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 5,
+            "parseval_mass": 3738398.047280223,
+            "parseval_share_total": 0.606079056407213,
+            "parseval_share_nonDC_denom": 0.6196089234206831,
+            "threshold_times_peak_nonzero": 0.2
+          },
+          {
+            "count": 1259,
+            "nonzero_count": 1258,
+            "projective_directions": 580,
+            "f7_rank": 5,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 5,
+            "parseval_mass": 4746970.16247136,
+            "parseval_share_total": 0.7695914561470932,
+            "parseval_share_nonDC_denom": 0.7867715087265326,
+            "threshold_times_peak_nonzero": 0.1
+          }
+        ],
+        "rank_topN_table": {
+          "including_DC": {
+            "7": {
+              "count": 7,
+              "nonzero_count": 6,
+              "projective_directions": 3,
+              "f7_rank": 3,
+              "f7_rank_over_d": 0.6,
+              "affine_f7_rank": 3,
+              "parseval_mass": 495754.237842665,
+              "parseval_share_total": 0.0803729985093899,
+              "parseval_share_nonDC_denom": 0.08216721325713601,
+              "top_n": 7,
+              "contains_DC": true
+            },
+            "14": {
+              "count": 14,
+              "nonzero_count": 13,
+              "projective_directions": 7,
+              "f7_rank": 5,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 5,
+              "parseval_mass": 843700.2783088969,
+              "parseval_share_total": 0.13678293806620684,
+              "parseval_share_nonDC_denom": 0.1398364257955437,
+              "top_n": 14,
+              "contains_DC": true
+            },
+            "21": {
+              "count": 21,
+              "nonzero_count": 20,
+              "projective_directions": 10,
+              "f7_rank": 5,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 5,
+              "parseval_mass": 1121760.1602969486,
+              "parseval_share_total": 0.18186274732371124,
+              "parseval_share_nonDC_denom": 0.18592257872686221,
+              "top_n": 21,
+              "contains_DC": true
+            },
+            "28": {
+              "count": 28,
+              "nonzero_count": 27,
+              "projective_directions": 14,
+              "f7_rank": 5,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 5,
+              "parseval_mass": 1343261.4427975493,
+              "parseval_share_total": 0.2177731256710945,
+              "parseval_share_nonDC_denom": 0.2226346060312704,
+              "top_n": 28,
+              "contains_DC": true
+            },
+            "49": {
+              "count": 49,
+              "nonzero_count": 48,
+              "projective_directions": 24,
+              "f7_rank": 5,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 5,
+              "parseval_mass": 1892418.4762494818,
+              "parseval_share_total": 0.306803927753841,
+              "parseval_share_nonDC_denom": 0.3136528962140393,
+              "top_n": 49,
+              "contains_DC": true
+            },
+            "98": {
+              "count": 98,
+              "nonzero_count": 97,
+              "projective_directions": 49,
+              "f7_rank": 5,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 5,
+              "parseval_mass": 2740291.9413362243,
+              "parseval_share_total": 0.4442634339844165,
+              "parseval_share_nonDC_denom": 0.4541809936116842,
+              "top_n": 98,
+              "contains_DC": true
+            }
+          },
+          "nonzero_only": {
+            "6": {
+              "count": 6,
+              "nonzero_count": 6,
+              "projective_directions": 3,
+              "f7_rank": 3,
+              "f7_rank_over_d": 0.6,
+              "affine_f7_rank": 3,
+              "parseval_mass": 361065.23784266494,
+              "parseval_share_total": 0.058536858805695,
+              "parseval_share_nonDC_denom": 0.05984361228389999,
+              "top_n": 6
+            },
+            "12": {
+              "count": 12,
+              "nonzero_count": 12,
+              "projective_directions": 6,
+              "f7_rank": 5,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 5,
+              "parseval_mass": 668259.2912913109,
+              "parseval_share_total": 0.10833997759972383,
+              "parseval_share_nonDC_denom": 0.11075851602910938,
+              "top_n": 12
+            },
+            "18": {
+              "count": 18,
+              "nonzero_count": 18,
+              "projective_directions": 9,
+              "f7_rank": 5,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 5,
+              "parseval_mass": 912317.8538810832,
+              "parseval_share_total": 0.14790740232329613,
+              "parseval_share_nonDC_denom": 0.1512092281537493,
+              "top_n": 18
+            },
+            "24": {
+              "count": 24,
+              "nonzero_count": 24,
+              "projective_directions": 12,
+              "f7_rank": 5,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 5,
+              "parseval_mass": 1121454.5795413528,
+              "parseval_share_total": 0.18181320575706547,
+              "parseval_share_nonDC_denom": 0.18587193121405107,
+              "top_n": 24
+            },
+            "48": {
+              "count": 48,
+              "nonzero_count": 48,
+              "projective_directions": 24,
+              "f7_rank": 5,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 5,
+              "parseval_mass": 1757729.4762494818,
+              "parseval_share_total": 0.2849677880501461,
+              "parseval_share_nonDC_denom": 0.29132929524080325,
+              "top_n": 48
+            }
+          }
+        },
+        "class_restricted_ranks_at_0.5peak": {
+          "hamming_weight_1": {
+            "count": 0,
+            "nonzero_count": 0,
+            "projective_directions": 0,
+            "f7_rank": 0,
+            "f7_rank_over_d": 0.0,
+            "affine_f7_rank": 0,
+            "parseval_mass": 0.0,
+            "parseval_share_total": 0.0,
+            "parseval_share_nonDC_denom": 0.0,
+            "class_mask": "hamming_weight_1"
+          },
+          "hamming_weight_2": {
+            "count": 0,
+            "nonzero_count": 0,
+            "projective_directions": 0,
+            "f7_rank": 0,
+            "f7_rank_over_d": 0.0,
+            "affine_f7_rank": 0,
+            "parseval_mass": 0.0,
+            "parseval_share_total": 0.0,
+            "parseval_share_nonDC_denom": 0.0,
+            "class_mask": "hamming_weight_2"
+          },
+          "hamming_weight_3": {
+            "count": 0,
+            "nonzero_count": 0,
+            "projective_directions": 0,
+            "f7_rank": 0,
+            "f7_rank_over_d": 0.0,
+            "affine_f7_rank": 0,
+            "parseval_mass": 0.0,
+            "parseval_share_total": 0.0,
+            "parseval_share_nonDC_denom": 0.0,
+            "class_mask": "hamming_weight_3"
+          },
+          "hamming_weight_ge_4": {
+            "count": 76,
+            "nonzero_count": 76,
+            "projective_directions": 38,
+            "f7_rank": 5,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 5,
+            "parseval_mass": 2343489.6551998705,
+            "parseval_share_total": 0.37993278964954924,
+            "parseval_share_nonDC_denom": 0.38841425764233417,
+            "class_mask": "hamming_weight_ge_4"
+          },
+          "hamming_weight_d_minus_1": {
+            "count": 52,
+            "nonzero_count": 52,
+            "projective_directions": 26,
+            "f7_rank": 5,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 5,
+            "parseval_mass": 1765828.5180785018,
+            "parseval_share_total": 0.2862808263000741,
+            "parseval_share_nonDC_denom": 0.29267164523268524,
+            "class_mask": "hamming_weight_d_minus_1"
+          },
+          "hamming_weight_d": {
+            "count": 24,
+            "nonzero_count": 24,
+            "projective_directions": 12,
+            "f7_rank": 5,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 5,
+            "parseval_mass": 577661.1371213683,
+            "parseval_share_total": 0.09365196334947508,
+            "parseval_share_nonDC_denom": 0.09574261240964888,
+            "class_mask": "hamming_weight_d"
+          },
+          "coset_distinct_1": {
+            "count": 2,
+            "nonzero_count": 2,
+            "projective_directions": 1,
+            "f7_rank": 1,
+            "f7_rank_over_d": 0.2,
+            "affine_f7_rank": 1,
+            "parseval_mass": 74753.30641586531,
+            "parseval_share_total": 0.012119205296720196,
+            "parseval_share_nonDC_denom": 0.012389749599876905,
+            "class_mask": "coset_distinct_1"
+          },
+          "coset_distinct_2": {
+            "count": 20,
+            "nonzero_count": 20,
+            "projective_directions": 10,
+            "f7_rank": 5,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 5,
+            "parseval_mass": 795855.1935180826,
+            "parseval_share_total": 0.12902616538523548,
+            "parseval_share_nonDC_denom": 0.13190649401640225,
+            "class_mask": "coset_distinct_2"
+          },
+          "coset_distinct_3": {
+            "count": 54,
+            "nonzero_count": 54,
+            "projective_directions": 27,
+            "f7_rank": 5,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 5,
+            "parseval_mass": 1472881.1552659222,
+            "parseval_share_total": 0.2387874189675935,
+            "parseval_share_nonDC_denom": 0.24411801402605499,
+            "class_mask": "coset_distinct_3"
+          },
+          "coset_max_1": {
+            "count": 0,
+            "nonzero_count": 0,
+            "projective_directions": 0,
+            "f7_rank": 0,
+            "f7_rank_over_d": 0.0,
+            "affine_f7_rank": 0,
+            "parseval_mass": 0.0,
+            "parseval_share_total": 0.0,
+            "parseval_share_nonDC_denom": 0.0,
+            "class_mask": "coset_max_1"
+          },
+          "coset_max_2": {
+            "count": 2,
+            "nonzero_count": 2,
+            "projective_directions": 1,
+            "f7_rank": 1,
+            "f7_rank_over_d": 0.2,
+            "affine_f7_rank": 1,
+            "parseval_mass": 74753.30641586531,
+            "parseval_share_total": 0.012119205296720196,
+            "parseval_share_nonDC_denom": 0.012389749599876905,
+            "class_mask": "coset_max_2"
+          },
+          "coset_max_3": {
+            "count": 74,
+            "nonzero_count": 74,
+            "projective_directions": 37,
+            "f7_rank": 5,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 5,
+            "parseval_mass": 2268736.348784005,
+            "parseval_share_total": 0.36781358435282896,
+            "parseval_share_nonDC_denom": 0.37602450804245724,
+            "class_mask": "coset_max_3"
+          },
+          "n_coords_label_1_eq_1": {
+            "count": 14,
+            "nonzero_count": 14,
+            "projective_directions": 7,
+            "f7_rank": 5,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 5,
+            "parseval_mass": 463448.17726627237,
+            "parseval_share_total": 0.07513545385450242,
+            "parseval_share_nonDC_denom": 0.07681274774529333,
+            "class_mask": "n_coords_label_1_eq_1"
+          },
+          "n_coords_label_1_eq_2": {
+            "count": 40,
+            "nonzero_count": 40,
+            "projective_directions": 20,
+            "f7_rank": 5,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 5,
+            "parseval_mass": 1009432.9779996497,
+            "parseval_share_total": 0.16365196511309105,
+            "parseval_share_nonDC_denom": 0.16730526628076164,
+            "class_mask": "n_coords_label_1_eq_2"
+          },
+          "n_coords_label_1_eq_3": {
+            "count": 10,
+            "nonzero_count": 10,
+            "projective_directions": 5,
+            "f7_rank": 5,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 5,
+            "parseval_mass": 586341.0068801127,
+            "parseval_share_total": 0.09505916697161065,
+            "parseval_share_nonDC_denom": 0.0971812298839331,
+            "class_mask": "n_coords_label_1_eq_3"
+          },
+          "in_B0_0_pm1_pm2": {
+            "count": 2,
+            "nonzero_count": 2,
+            "projective_directions": 1,
+            "f7_rank": 1,
+            "f7_rank_over_d": 0.2,
+            "affine_f7_rank": 1,
+            "parseval_mass": 74753.30641586531,
+            "parseval_share_total": 0.012119205296720196,
+            "parseval_share_nonDC_denom": 0.012389749599876905,
+            "class_mask": "in_B0_0_pm1_pm2"
+          },
+          "in_B0_0_pm1": {
+            "count": 0,
+            "nonzero_count": 0,
+            "projective_directions": 0,
+            "f7_rank": 0,
+            "f7_rank_over_d": 0.0,
+            "affine_f7_rank": 0,
+            "parseval_mass": 0.0,
+            "parseval_share_total": 0.0,
+            "parseval_share_nonDC_denom": 0.0,
+            "class_mask": "in_B0_0_pm1"
+          },
+          "dominant_a_sign_coset_b0": {
+            "count": 40,
+            "nonzero_count": 40,
+            "projective_directions": 20,
+            "f7_rank": 4,
+            "f7_rank_over_d": 0.8,
+            "affine_f7_rank": 4,
+            "parseval_mass": 1311162.5611772628,
+            "parseval_share_total": 0.2125691694208221,
+            "parseval_share_nonDC_denom": 0.21731447873818474,
+            "class_mask": "dominant_a_sign_coset_b0"
+          },
+          "dominant_a_sign_coset_b1": {
+            "count": 36,
+            "nonzero_count": 36,
+            "projective_directions": 18,
+            "f7_rank": 5,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 5,
+            "parseval_mass": 1032327.0940226075,
+            "parseval_share_total": 0.1673636202287271,
+            "parseval_share_nonDC_denom": 0.17109977890414943,
+            "class_mask": "dominant_a_sign_coset_b1"
+          },
+          "dominant_a_sign_coset_b2": {
+            "count": 0,
+            "nonzero_count": 0,
+            "projective_directions": 0,
+            "f7_rank": 0,
+            "f7_rank_over_d": 0.0,
+            "affine_f7_rank": 0,
+            "parseval_mass": 0.0,
+            "parseval_share_total": 0.0,
+            "parseval_share_nonDC_denom": 0.0,
+            "class_mask": "dominant_a_sign_coset_b2"
+          },
+          "dominant_a_sign_coset_b3": {
+            "count": 0,
+            "nonzero_count": 0,
+            "projective_directions": 0,
+            "f7_rank": 0,
+            "f7_rank_over_d": 0.0,
+            "affine_f7_rank": 0,
+            "parseval_mass": 0.0,
+            "parseval_share_total": 0.0,
+            "parseval_share_nonDC_denom": 0.0,
+            "class_mask": "dominant_a_sign_coset_b3"
+          },
+          "dominant_a_central5_window": {
+            "count": 76,
+            "nonzero_count": 76,
+            "projective_directions": 38,
+            "f7_rank": 5,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 5,
+            "parseval_mass": 2343489.6551998705,
+            "parseval_share_total": 0.37993278964954924,
+            "parseval_share_nonDC_denom": 0.38841425764233417,
+            "class_mask": "dominant_a_central5_window"
+          }
+        },
+        "dominant_a_sign_coset_heavy_ranks": {
+          "threshold_0.70_peak": {
+            "0": {
+              "count": 16,
+              "nonzero_count": 16,
+              "projective_directions": 8,
+              "f7_rank": 4,
+              "f7_rank_over_d": 0.8,
+              "affine_f7_rank": 4,
+              "parseval_mass": 778394.8805477549,
+              "parseval_share_total": 0.12619545290470396,
+              "parseval_share_nonDC_denom": 0.12901258983998537,
+              "sign_coset_b": 0
+            },
+            "1": {
+              "count": 8,
+              "nonzero_count": 8,
+              "projective_directions": 4,
+              "f7_rank": 4,
+              "f7_rank_over_d": 0.8,
+              "affine_f7_rank": 4,
+              "parseval_mass": 343059.69899359794,
+              "parseval_share_total": 0.05561775285236153,
+              "parseval_share_nonDC_denom": 0.0568593413740657,
+              "sign_coset_b": 1
+            },
+            "2": {
+              "count": 0,
+              "nonzero_count": 0,
+              "projective_directions": 0,
+              "f7_rank": 0,
+              "f7_rank_over_d": 0.0,
+              "affine_f7_rank": 0,
+              "parseval_mass": 0.0,
+              "parseval_share_total": 0.0,
+              "parseval_share_nonDC_denom": 0.0,
+              "sign_coset_b": 2
+            },
+            "3": {
+              "count": 0,
+              "nonzero_count": 0,
+              "projective_directions": 0,
+              "f7_rank": 0,
+              "f7_rank_over_d": 0.0,
+              "affine_f7_rank": 0,
+              "parseval_mass": 0.0,
+              "parseval_share_total": 0.0,
+              "parseval_share_nonDC_denom": 0.0,
+              "sign_coset_b": 3
+            }
+          },
+          "threshold_0.50_peak": {
+            "0": {
+              "count": 40,
+              "nonzero_count": 40,
+              "projective_directions": 20,
+              "f7_rank": 4,
+              "f7_rank_over_d": 0.8,
+              "affine_f7_rank": 4,
+              "parseval_mass": 1311162.5611772628,
+              "parseval_share_total": 0.2125691694208221,
+              "parseval_share_nonDC_denom": 0.21731447873818474,
+              "sign_coset_b": 0
+            },
+            "1": {
+              "count": 36,
+              "nonzero_count": 36,
+              "projective_directions": 18,
+              "f7_rank": 5,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 5,
+              "parseval_mass": 1032327.0940226075,
+              "parseval_share_total": 0.1673636202287271,
+              "parseval_share_nonDC_denom": 0.17109977890414943,
+              "sign_coset_b": 1
+            },
+            "2": {
+              "count": 0,
+              "nonzero_count": 0,
+              "projective_directions": 0,
+              "f7_rank": 0,
+              "f7_rank_over_d": 0.0,
+              "affine_f7_rank": 0,
+              "parseval_mass": 0.0,
+              "parseval_share_total": 0.0,
+              "parseval_share_nonDC_denom": 0.0,
+              "sign_coset_b": 2
+            },
+            "3": {
+              "count": 0,
+              "nonzero_count": 0,
+              "projective_directions": 0,
+              "f7_rank": 0,
+              "f7_rank_over_d": 0.0,
+              "affine_f7_rank": 0,
+              "parseval_mass": 0.0,
+              "parseval_share_total": 0.0,
+              "parseval_share_nonDC_denom": 0.0,
+              "sign_coset_b": 3
+            }
+          }
+        },
+        "effective_support": {
+          "definition": "p_k=|xhat(k)|^2/sum_j|xhat(j)|^2; H=-sum p_k ln p_k; exp(H)=effective support",
+          "entropy_nats_all": 7.315386826604371,
+          "effective_support_expH": 1503.253181909632,
+          "effective_support_over_N": 0.08944208852916238,
+          "participation_ratio_1_over_sum_p2": 339.1710315155207,
+          "participation_ratio_over_N": 0.020180343399507392,
+          "nonDC_only_entropy_nats": 7.371244859432096,
+          "nonDC_only_expH": 1589.611394602799,
+          "nonDC_only_expH_over_N_minus_1": 0.09458594517450905
+        },
+        "L4": {
+          "definition": "S4=sum_k |xhat(k)|^4; normalized_L4 = N*S4/S2^2 with S2=N*M (equals 1 for a perfectly flat spectrum |xhat|^2=M).",
+          "S4_sum_abs_xhat_pow4": 112174405469.0,
+          "S4_over_S2_squared": 0.0029483650049112148,
+          "normalized_L4_N_times_S4_over_S2_squared": 49.553170637542785,
+          "participation_ratio_inverse_normalized_L4": 339.1710315155207,
+          "flat_spectrum_normalized_L4": 1.0
+        },
+        "clusters_affine": {
+          "ge_0.7_peak": {
+            "count": 24,
+            "nonzero_count": 24,
+            "projective_directions": 12,
+            "f7_rank": 5,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 5,
+            "parseval_mass": 1121454.5795413528,
+            "parseval_share_total": 0.18181320575706547,
+            "parseval_share_nonDC_denom": 0.18587193121405107,
+            "contained_in_proper_affine_subspace": false,
+            "cluster_definition": "clusters = projective directions (+- pairs); span = F_7-linear/affine rank of the mode vectors"
+          },
+          "ge_0.5_peak": {
+            "count": 76,
+            "nonzero_count": 76,
+            "projective_directions": 38,
+            "f7_rank": 5,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 5,
+            "parseval_mass": 2343489.6551998705,
+            "parseval_share_total": 0.37993278964954924,
+            "parseval_share_nonDC_denom": 0.38841425764233417,
+            "contained_in_proper_affine_subspace": false,
+            "cluster_definition": "clusters = projective directions (+- pairs); span = F_7-linear/affine rank of the mode vectors"
+          },
+          "ge_0.3_peak": {
+            "count": 132,
+            "nonzero_count": 132,
+            "projective_directions": 66,
+            "f7_rank": 5,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 5,
+            "parseval_mass": 2849104.274441669,
+            "parseval_share_total": 0.4619043794749575,
+            "parseval_share_nonDC_denom": 0.47221574853014664,
+            "contained_in_proper_affine_subspace": false,
+            "cluster_definition": "clusters = projective directions (+- pairs); span = F_7-linear/affine rank of the mode vectors"
+          }
+        },
+        "coordinate_marginals": [
+          {
+            "coord": 0,
+            "counts_r0_to_r6": [
+              54,
+              52,
+              54,
+              53,
+              52,
+              52,
+              50
+            ]
+          },
+          {
+            "coord": 1,
+            "counts_r0_to_r6": [
+              54,
+              52,
+              55,
+              49,
+              55,
+              50,
+              52
+            ]
+          },
+          {
+            "coord": 2,
+            "counts_r0_to_r6": [
+              53,
+              52,
+              48,
+              56,
+              51,
+              56,
+              51
+            ]
+          },
+          {
+            "coord": 3,
+            "counts_r0_to_r6": [
+              53,
+              52,
+              50,
+              55,
+              51,
+              55,
+              51
+            ]
+          },
+          {
+            "coord": 4,
+            "counts_r0_to_r6": [
+              52,
+              52,
+              55,
+              52,
+              49,
+              54,
+              53
+            ]
+          }
+        ]
+      }
+    },
+    "d6_M1109": {
+      "d": 6,
+      "M": 1109,
+      "N": 117649,
+      "file": "seed_d6_1109.txt",
+      "verification": {
+        "parsed_lines": 1109,
+        "parsed_rows": 1109,
+        "unique_count": 1109,
+        "duplicate_count": 0,
+        "conflicting_pairs_bitmask": 0,
+        "conflicting_pairs_direct_pairwise": 0,
+        "methods_agree": true,
+        "M": 1109,
+        "rate_M_pow_inv_d": 3.217278013254208,
+        "pass": true,
+        "filename": "seed_d6_1109.txt",
+        "sha256": "57cf1b4d244de1117ba5e1c46ac1ced2e839175d3ebd29dd2f623a719681e714",
+        "bad_length_lines": 0,
+        "out_of_range_rows": 0,
+        "out_of_range_entries": 0
+      },
+      "fourier": {
+        "convention": "xhat(k) = sum_{v in I} exp(+2*pi*i*(k.v)/7), computed as conj(np.fft.fftn(grid)) where np.fft.fftn uses exp(-2*pi*i*k.v/7). Magnitudes are invariant under k -> -k. All coordinates in Z/7Z.",
+        "parseval": {
+          "lhs_sum_abs_xhat_sq_float64_longdouble": 130472741.0,
+          "lhs_sum_abs_xhat_sq_fsum": 130472741.0,
+          "rhs_N_times_M": 130472741,
+          "residual_abs_longdouble": 0.0,
+          "residual_abs_fsum": 0.0,
+          "residual_rel": 0.0,
+          "note": "True Parseval identity sum_k |xhat(k)|^2 = N*M = 7^d*M holds exactly; reported numbers are float64/float128 roundoff.",
+          "max_direct_DFT_vs_FFT_abs_error_top8_nonzero": 2.8137492336099967e-12
+        },
+        "dc": {
+          "xhat_0_abs": 1109.0,
+          "xhat_0_real": 1109.0,
+          "xhat_0_imag": 0.0,
+          "expected_M": 1109,
+          "abs_error": 0.0,
+          "normalized_DC_M_over_N": 0.009426344465316322,
+          "unitary_DC_M_over_sqrtN": 3.2332361516034984,
+          "N": 117649
+        },
+        "max": {
+          "max_all_abs": 1109.0,
+          "argmax_all": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "max_all_over_M": 1.0,
+          "max_nonzero_abs": 753.2153922656893,
+          "argmax_nonzero": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          "argmax_nonzero_negative": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            -3
+          ],
+          "max_nonzero_over_M": 0.6791843032152293,
+          "peak_power_over_mean_power": 511.5720713669578,
+          "num_modes_within_1e-9_of_peak": 2,
+          "modes_near_peak": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              -3
+            ]
+          ]
+        },
+        "thresholds_relative_to_peak_nonzero": [
+          {
+            "threshold_times_peak_nonzero": 0.99,
+            "threshold_abs": 745.6832383430324,
+            "count_total_incl_DC": 3,
+            "count_nonzero": 2,
+            "projective_directions_nonzero": 1,
+            "mass_share_total": 0.01812292618495623,
+            "mass_share_over_nonDC": 0.008779338791264078,
+            "mass_share_nonzero_modes_over_total": 0.008696581719639909
+          },
+          {
+            "threshold_times_peak_nonzero": 0.95,
+            "threshold_abs": 715.5546226524048,
+            "count_total_incl_DC": 3,
+            "count_nonzero": 2,
+            "projective_directions_nonzero": 1,
+            "mass_share_total": 0.01812292618495623,
+            "mass_share_over_nonDC": 0.008779338791264078,
+            "mass_share_nonzero_modes_over_total": 0.008696581719639909
+          },
+          {
+            "threshold_times_peak_nonzero": 0.9,
+            "threshold_abs": 677.8938530391204,
+            "count_total_incl_DC": 3,
+            "count_nonzero": 2,
+            "projective_directions_nonzero": 1,
+            "mass_share_total": 0.01812292618495623,
+            "mass_share_over_nonDC": 0.008779338791264078,
+            "mass_share_nonzero_modes_over_total": 0.008696581719639909
+          },
+          {
+            "threshold_times_peak_nonzero": 0.85,
+            "threshold_abs": 640.2330834258358,
+            "count_total_incl_DC": 3,
+            "count_nonzero": 2,
+            "projective_directions_nonzero": 1,
+            "mass_share_total": 0.01812292618495623,
+            "mass_share_over_nonDC": 0.008779338791264078,
+            "mass_share_nonzero_modes_over_total": 0.008696581719639909
+          },
+          {
+            "threshold_times_peak_nonzero": 0.8,
+            "threshold_abs": 602.5723138125514,
+            "count_total_incl_DC": 3,
+            "count_nonzero": 2,
+            "projective_directions_nonzero": 1,
+            "mass_share_total": 0.01812292618495623,
+            "mass_share_over_nonDC": 0.008779338791264078,
+            "mass_share_nonzero_modes_over_total": 0.008696581719639909
+          },
+          {
+            "threshold_times_peak_nonzero": 0.75,
+            "threshold_abs": 564.9115441992669,
+            "count_total_incl_DC": 5,
+            "count_nonzero": 4,
+            "projective_directions_nonzero": 2,
+            "mass_share_total": 0.02346988923088733,
+            "mass_share_over_nonDC": 0.014177183783462017,
+            "mass_share_nonzero_modes_over_total": 0.014043544765571007
+          },
+          {
+            "threshold_times_peak_nonzero": 0.7,
+            "threshold_abs": 527.2507745859824,
+            "count_total_incl_DC": 5,
+            "count_nonzero": 4,
+            "projective_directions_nonzero": 2,
+            "mass_share_total": 0.02346988923088733,
+            "mass_share_over_nonDC": 0.014177183783462017,
+            "mass_share_nonzero_modes_over_total": 0.014043544765571007
+          },
+          {
+            "threshold_times_peak_nonzero": 0.6,
+            "threshold_abs": 451.92923535941355,
+            "count_total_incl_DC": 15,
+            "count_nonzero": 14,
+            "projective_directions_nonzero": 7,
+            "mass_share_total": 0.041362331167899356,
+            "mass_share_over_nonDC": 0.032239891020870014,
+            "mass_share_nonzero_modes_over_total": 0.03193598670258303
+          },
+          {
+            "threshold_times_peak_nonzero": 0.5,
+            "threshold_abs": 376.60769613284464,
+            "count_total_incl_DC": 47,
+            "count_nonzero": 46,
+            "projective_directions_nonzero": 23,
+            "mass_share_total": 0.08191425189462302,
+            "mass_share_over_nonDC": 0.07317770569032525,
+            "mass_share_nonzero_modes_over_total": 0.0724879074293067
+          },
+          {
+            "threshold_times_peak_nonzero": 0.4,
+            "threshold_abs": 301.2861569062757,
+            "count_total_incl_DC": 109,
+            "count_nonzero": 108,
+            "projective_directions_nonzero": 54,
+            "mass_share_total": 0.13445431996594492,
+            "mass_share_over_nonDC": 0.1262177474658783,
+            "mass_share_nonzero_modes_over_total": 0.1250279755006286
+          },
+          {
+            "threshold_times_peak_nonzero": 0.3,
+            "threshold_abs": 225.96461767970678,
+            "count_total_incl_DC": 309,
+            "count_nonzero": 308,
+            "projective_directions_nonzero": 154,
+            "mass_share_total": 0.23769845969677128,
+            "mass_share_over_nonDC": 0.23044436317886943,
+            "mass_share_nonzero_modes_over_total": 0.22827211523145496
+          },
+          {
+            "threshold_times_peak_nonzero": 0.25,
+            "threshold_abs": 188.30384806642232,
+            "count_total_incl_DC": 465,
+            "count_nonzero": 464,
+            "projective_directions_nonzero": 231,
+            "mass_share_total": 0.28633759750754695,
+            "mass_share_over_nonDC": 0.2795463532621022,
+            "mass_share_nonzero_modes_over_total": 0.27691125304223063
+          },
+          {
+            "threshold_times_peak_nonzero": 0.2,
+            "threshold_abs": 150.64307845313786,
+            "count_total_incl_DC": 823,
+            "count_nonzero": 822,
+            "projective_directions_nonzero": 409,
+            "mass_share_total": 0.36641183991409015,
+            "mass_share_over_nonDC": 0.36038258584222405,
+            "mass_share_nonzero_modes_over_total": 0.35698549544877384
+          },
+          {
+            "threshold_times_peak_nonzero": 0.1,
+            "threshold_abs": 75.32153922656893,
+            "count_total_incl_DC": 3069,
+            "count_nonzero": 3068,
+            "projective_directions_nonzero": 1499,
+            "mass_share_total": 0.5454671420945556,
+            "mass_share_over_nonDC": 0.5411417865134921,
+            "mass_share_nonzero_modes_over_total": 0.5360407976292393
+          }
+        ],
+        "thresholds_abs_over_M": [
+          {
+            "threshold_abs_over_M": 0.001,
+            "count_total_incl_DC": 116945,
+            "count_nonzero": 116944,
+            "mass_share_total": 0.9999967556595007
+          },
+          {
+            "threshold_abs_over_M": 0.002,
+            "count_total_incl_DC": 114839,
+            "count_nonzero": 114838,
+            "mass_share_total": 0.9999473414602281
+          },
+          {
+            "threshold_abs_over_M": 0.005,
+            "count_total_incl_DC": 102191,
+            "count_nonzero": 102190,
+            "mass_share_total": 0.9982635419411936
+          },
+          {
+            "threshold_abs_over_M": 0.01,
+            "count_total_incl_DC": 74725,
+            "count_nonzero": 74724,
+            "mass_share_total": 0.9831216856602296
+          },
+          {
+            "threshold_abs_over_M": 0.02,
+            "count_total_incl_DC": 35741,
+            "count_nonzero": 35740,
+            "mass_share_total": 0.9039337822256668
+          },
+          {
+            "threshold_abs_over_M": 0.05,
+            "count_total_incl_DC": 6099,
+            "count_nonzero": 6098,
+            "mass_share_total": 0.6407293620669908
+          },
+          {
+            "threshold_abs_over_M": 0.1,
+            "count_total_incl_DC": 1459,
+            "count_nonzero": 1458,
+            "mass_share_total": 0.44728681088521466
+          },
+          {
+            "threshold_abs_over_M": 0.15,
+            "count_total_incl_DC": 685,
+            "count_nonzero": 684,
+            "mass_share_total": 0.3398994550685416
+          },
+          {
+            "threshold_abs_over_M": 0.2,
+            "count_total_incl_DC": 319,
+            "count_nonzero": 318,
+            "mass_share_total": 0.24150788711721674
+          },
+          {
+            "threshold_abs_over_M": 0.3,
+            "count_total_incl_DC": 83,
+            "count_nonzero": 82,
+            "mass_share_total": 0.11362732105832113
+          },
+          {
+            "threshold_abs_over_M": 0.4,
+            "count_total_incl_DC": 15,
+            "count_nonzero": 14,
+            "mass_share_total": 0.041362331167899356
+          },
+          {
+            "threshold_abs_over_M": 0.5,
+            "count_total_incl_DC": 5,
+            "count_nonzero": 4,
+            "mass_share_total": 0.02346988923088733
+          },
+          {
+            "threshold_abs_over_M": 0.6,
+            "count_total_incl_DC": 3,
+            "count_nonzero": 2,
+            "mass_share_total": 0.01812292618495623
+          },
+          {
+            "threshold_abs_over_M": 0.65,
+            "count_total_incl_DC": 3,
+            "count_nonzero": 2,
+            "mass_share_total": 0.01812292618495623
+          }
+        ],
+        "histogram_abs_xhat_over_M": [
+          {
+            "bin_lo_over_M": 0.0,
+            "bin_hi_over_M": 0.001,
+            "count": 704,
+            "mass_share_total": 3.244340499162166e-06
+          },
+          {
+            "bin_lo_over_M": 0.001,
+            "bin_hi_over_M": 0.002,
+            "count": 2106,
+            "mass_share_total": 4.94141992726812e-05
+          },
+          {
+            "bin_lo_over_M": 0.002,
+            "bin_hi_over_M": 0.005,
+            "count": 12648,
+            "mass_share_total": 0.0016837995190345874
+          },
+          {
+            "bin_lo_over_M": 0.005,
+            "bin_hi_over_M": 0.01,
+            "count": 27466,
+            "mass_share_total": 0.015141856280964002
+          },
+          {
+            "bin_lo_over_M": 0.01,
+            "bin_hi_over_M": 0.02,
+            "count": 38984,
+            "mass_share_total": 0.07918790343456278
+          },
+          {
+            "bin_lo_over_M": 0.02,
+            "bin_hi_over_M": 0.05,
+            "count": 29642,
+            "mass_share_total": 0.26320442015867596
+          },
+          {
+            "bin_lo_over_M": 0.05,
+            "bin_hi_over_M": 0.1,
+            "count": 4640,
+            "mass_share_total": 0.19344255118177614
+          },
+          {
+            "bin_lo_over_M": 0.1,
+            "bin_hi_over_M": 0.15,
+            "count": 774,
+            "mass_share_total": 0.10738735581667307
+          },
+          {
+            "bin_lo_over_M": 0.15,
+            "bin_hi_over_M": 0.2,
+            "count": 366,
+            "mass_share_total": 0.09839156795132484
+          },
+          {
+            "bin_lo_over_M": 0.2,
+            "bin_hi_over_M": 0.3,
+            "count": 236,
+            "mass_share_total": 0.12788056605889564
+          },
+          {
+            "bin_lo_over_M": 0.3,
+            "bin_hi_over_M": 0.4,
+            "count": 68,
+            "mass_share_total": 0.07226498989042177
+          },
+          {
+            "bin_lo_over_M": 0.4,
+            "bin_hi_over_M": 0.5,
+            "count": 10,
+            "mass_share_total": 0.01789244193701202
+          },
+          {
+            "bin_lo_over_M": 0.5,
+            "bin_hi_over_M": 0.6,
+            "count": 2,
+            "mass_share_total": 0.0053469630459311
+          },
+          {
+            "bin_lo_over_M": 0.6,
+            "bin_hi_over_M": 0.65,
+            "count": 0,
+            "mass_share_total": 0.0
+          },
+          {
+            "bin_lo_over_M": 0.65,
+            "bin_hi_over_M": 0.7,
+            "count": 2,
+            "mass_share_total": 0.008696581719639909
+          },
+          {
+            "bin_lo_over_M": 0.7,
+            "bin_hi_over_M": 0.8,
+            "count": 0,
+            "mass_share_total": 0.0
+          }
+        ],
+        "top_nonzero_modes": [
+          {
+            "k_signed": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              3
+            ],
+            "abs_xhat": 753.2153922656893,
+            "abs_xhat_over_M": 0.6791843032152293,
+            "parseval_share_total": 0.004348290859819954,
+            "hamming_weight": 1,
+            "coset_labels": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              3
+            ]
+          },
+          {
+            "k_signed": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              -3
+            ],
+            "abs_xhat": 753.2153922656893,
+            "abs_xhat_over_M": 0.6791843032152293,
+            "parseval_share_total": 0.004348290859819954,
+            "hamming_weight": 1,
+            "coset_labels": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              3
+            ]
+          },
+          {
+            "k_signed": [
+              2,
+              -2,
+              2,
+              -2,
+              2,
+              0
+            ],
+            "abs_xhat": 590.6068593524543,
+            "abs_xhat_over_M": 0.5325580336812031,
+            "parseval_share_total": 0.00267348152296555,
+            "hamming_weight": 5,
+            "coset_labels": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              0
+            ]
+          },
+          {
+            "k_signed": [
+              -2,
+              2,
+              -2,
+              2,
+              -2,
+              0
+            ],
+            "abs_xhat": 590.6068593524543,
+            "abs_xhat_over_M": 0.5325580336812031,
+            "parseval_share_total": 0.00267348152296555,
+            "hamming_weight": 5,
+            "coset_labels": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              0
+            ]
+          },
+          {
+            "k_signed": [
+              0,
+              3,
+              1,
+              -1,
+              -1,
+              0
+            ],
+            "abs_xhat": 484.4885492812828,
+            "abs_xhat_over_M": 0.43686974687221175,
+            "parseval_share_total": 0.0017990666294401066,
+            "hamming_weight": 4,
+            "coset_labels": [
+              0,
+              3,
+              1,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "k_signed": [
+              0,
+              -3,
+              -1,
+              1,
+              1,
+              0
+            ],
+            "abs_xhat": 484.4885492812828,
+            "abs_xhat_over_M": 0.43686974687221175,
+            "parseval_share_total": 0.0017990666294401066,
+            "hamming_weight": 4,
+            "coset_labels": [
+              0,
+              3,
+              1,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "k_signed": [
+              1,
+              -1,
+              -1,
+              0,
+              -3,
+              0
+            ],
+            "abs_xhat": 483.80411300797215,
+            "abs_xhat_over_M": 0.4362525816122382,
+            "parseval_share_total": 0.001793987142214102,
+            "hamming_weight": 4,
+            "coset_labels": [
+              1,
+              1,
+              1,
+              0,
+              3,
+              0
+            ]
+          },
+          {
+            "k_signed": [
+              -1,
+              1,
+              1,
+              0,
+              3,
+              0
+            ],
+            "abs_xhat": 483.80411300797215,
+            "abs_xhat_over_M": 0.4362525816122382,
+            "parseval_share_total": 0.001793987142214102,
+            "hamming_weight": 4,
+            "coset_labels": [
+              1,
+              1,
+              1,
+              0,
+              3,
+              0
+            ]
+          },
+          {
+            "k_signed": [
+              1,
+              1,
+              0,
+              3,
+              1,
+              0
+            ],
+            "abs_xhat": 482.96141957949663,
+            "abs_xhat_over_M": 0.43549271377772464,
+            "parseval_share_total": 0.0017877430259723185,
+            "hamming_weight": 4,
+            "coset_labels": [
+              1,
+              1,
+              0,
+              3,
+              1,
+              0
+            ]
+          },
+          {
+            "k_signed": [
+              -1,
+              -1,
+              0,
+              -3,
+              -1,
+              0
+            ],
+            "abs_xhat": 482.96141957949663,
+            "abs_xhat_over_M": 0.43549271377772464,
+            "parseval_share_total": 0.0017877430259723185,
+            "hamming_weight": 4,
+            "coset_labels": [
+              1,
+              1,
+              0,
+              3,
+              1,
+              0
+            ]
+          },
+          {
+            "k_signed": [
+              1,
+              0,
+              3,
+              1,
+              -1,
+              0
+            ],
+            "abs_xhat": 482.2846104426312,
+            "abs_xhat_over_M": 0.4348824260077829,
+            "parseval_share_total": 0.001782735946888711,
+            "hamming_weight": 4,
+            "coset_labels": [
+              1,
+              0,
+              3,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "k_signed": [
+              -1,
+              0,
+              -3,
+              -1,
+              1,
+              0
+            ],
+            "abs_xhat": 482.2846104426312,
+            "abs_xhat_over_M": 0.4348824260077829,
+            "parseval_share_total": 0.001782735946888711,
+            "hamming_weight": 4,
+            "coset_labels": [
+              1,
+              0,
+              3,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "k_signed": [
+              3,
+              1,
+              -1,
+              -1,
+              0,
+              0
+            ],
+            "abs_xhat": 482.2781551475229,
+            "abs_xhat_over_M": 0.4348766051826176,
+            "parseval_share_total": 0.0017826882239907736,
+            "hamming_weight": 4,
+            "coset_labels": [
+              3,
+              1,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "k_signed": [
+              -3,
+              -1,
+              1,
+              1,
+              0,
+              0
+            ],
+            "abs_xhat": 482.2781551475229,
+            "abs_xhat_over_M": 0.4348766051826176,
+            "parseval_share_total": 0.0017826882239907736,
+            "hamming_weight": 4,
+            "coset_labels": [
+              3,
+              1,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "k_signed": [
+              3,
+              -2,
+              -2,
+              0,
+              1,
+              0
+            ],
+            "abs_xhat": 440.79870202977395,
+            "abs_xhat_over_M": 0.39747403248852475,
+            "parseval_share_total": 0.0014892267474562633,
+            "hamming_weight": 4,
+            "coset_labels": [
+              3,
+              2,
+              2,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "k_signed": [
+              -3,
+              2,
+              2,
+              0,
+              -1,
+              0
+            ],
+            "abs_xhat": 440.79870202977395,
+            "abs_xhat_over_M": 0.39747403248852475,
+            "parseval_share_total": 0.0014892267474562633,
+            "hamming_weight": 4,
+            "coset_labels": [
+              3,
+              2,
+              2,
+              0,
+              1,
+              0
+            ]
+          }
+        ],
+        "hamming_weight": {
+          "definition": "h(k)=#{j: k_j != 0}",
+          "by_weight": {
+            "0": {
+              "count": 1,
+              "parseval_mass": 1229881.0,
+              "share_total": 0.009426344465316322,
+              "share_nonDC_denom": 0.0
+            },
+            "1": {
+              "count": 36,
+              "parseval_mass": 1288534.0000000002,
+              "share_total": 0.009875886642099442,
+              "share_nonDC_denom": 0.009969866033605262
+            },
+            "2": {
+              "count": 540,
+              "parseval_mass": 103181.99999999999,
+              "share_total": 0.0007908318565944743,
+              "share_nonDC_denom": 0.0007983574489143925
+            },
+            "3": {
+              "count": 4320,
+              "parseval_mass": 2017850.0,
+              "share_total": 0.015465682598022525,
+              "share_nonDC_denom": 0.015612854744935232
+            },
+            "4": {
+              "count": 19440,
+              "parseval_mass": 22847148.0,
+              "share_total": 0.17511050833215805,
+              "share_nonDC_denom": 0.17677686798326808
+            },
+            "5": {
+              "count": 46656,
+              "parseval_mass": 62355722.0,
+              "share_total": 0.47792145334020386,
+              "share_nonDC_denom": 0.4824693758711313
+            },
+            "6": {
+              "count": 46656,
+              "parseval_mass": 40630424.0,
+              "share_total": 0.31140929276560536,
+              "share_nonDC_denom": 0.3143726779181457
+            }
+          },
+          "aggregated_b0_b1_b2_b3plus": {
+            "b=0": {
+              "count": 1,
+              "parseval_mass": 1229881.0,
+              "share_total": 0.009426344465316322
+            },
+            "b=1": {
+              "count": 36,
+              "parseval_mass": 1288534.0000000002,
+              "share_total": 0.009875886642099442
+            },
+            "b=2": {
+              "count": 540,
+              "parseval_mass": 103181.99999999999,
+              "share_total": 0.0007908318565944743
+            },
+            "b>=3": {
+              "count": 117072,
+              "parseval_mass": 127851144.0,
+              "share_total": 0.9799069370359897,
+              "share_nonDC_denom": 0.9892317765174804
+            }
+          }
+        },
+        "coset_support": {
+          "per_coordinate_label_definition": "c_j(k)=0 if k_j=0; 1 if k_j in {+1,-1}; 2 if k_j in {+2,-2}; 3 if k_j in {+3,-3} (mod 7).",
+          "n_coords_label_1_count_and_share_by_b": {
+            "0": {
+              "count": 15625,
+              "parseval_mass": 20832798.138022598,
+              "share_total": 0.1596716523187215
+            },
+            "1": {
+              "count": 37500,
+              "parseval_mass": 39712813.64270222,
+              "share_total": 0.30437632672024745
+            },
+            "2": {
+              "count": 37500,
+              "parseval_mass": 40860493.0764171,
+              "share_total": 0.3131726425247485
+            },
+            "3": {
+              "count": 20000,
+              "parseval_mass": 23187167.87072605,
+              "share_total": 0.17771656894006732
+            },
+            "4": {
+              "count": 6000,
+              "parseval_mass": 5534628.577815374,
+              "share_total": 0.042419807657872184
+            },
+            "5": {
+              "count": 960,
+              "parseval_mass": 340024.1492578945,
+              "share_total": 0.0026060934004436564
+            },
+            "6": {
+              "count": 64,
+              "parseval_mass": 4815.545058751593,
+              "share_total": 3.6908437899312575e-05
+            }
+          },
+          "coset_distinct_nonzero_labels_0_1_2_3": {
+            "0": {
+              "count": 1,
+              "parseval_mass": 1229881.0,
+              "share_total": 0.009426344465316322
+            },
+            "1": {
+              "count": 2184,
+              "parseval_mass": 3681468.0,
+              "share_total": 0.02821637662996595
+            },
+            "2": {
+              "count": 42504,
+              "parseval_mass": 39019526.0,
+              "share_total": 0.2990626678104356
+            },
+            "3": {
+              "count": 72960,
+              "parseval_mass": 86541866.0,
+              "share_total": 0.6632946110942821
+            }
+          },
+          "coset_max_label_0_1_2_3": {
+            "0": {
+              "count": 1,
+              "parseval_mass": 1229881.0,
+              "share_total": 0.009426344465316322
+            },
+            "1": {
+              "count": 728,
+              "parseval_mass": 86480.82655647001,
+              "share_total": 0.0006628267781733045
+            },
+            "2": {
+              "count": 14896,
+              "parseval_mass": 4913772.573723087,
+              "share_total": 0.0376612964214731
+            },
+            "3": {
+              "count": 102024,
+              "parseval_mass": 124242606.59972045,
+              "share_total": 0.9522495323350373
+            }
+          },
+          "coset_sum_bins_b0_b1_b2_b3plus": {
+            "b=0": {
+              "count": 1,
+              "mass_share_total": 0.009426344465316322
+            },
+            "b=1": {
+              "count": 12,
+              "mass_share_total": 0.000424872564481774
+            },
+            "b=2": {
+              "count": 72,
+              "mass_share_total": 0.0007472568631408464
+            },
+            "b>=3": {
+              "count": 117564,
+              "mass_share_total": 0.9894015261070611
+            }
+          },
+          "single_nonzero_coset_layers": {
+            "only_label_1_all_nonzero_coords": {
+              "count": 728,
+              "mass_share_total": 0.0006628267781733045
+            },
+            "only_label_2_all_nonzero_coords": {
+              "count": 728,
+              "mass_share_total": 0.009105909017584568
+            },
+            "only_label_3_all_nonzero_coords": {
+              "count": 728,
+              "mass_share_total": 0.01844764083420808
+            }
+          }
+        },
+        "B0": {
+          "definition": "B0 = {k in Z_7^d : every k_j in {0,+1,-1,+2,-2}} = {0,+-1,+-2}^d",
+          "grid_size_5_pow_d": 15625,
+          "count": 15625,
+          "parseval_mass": 6230134.400279557,
+          "share_total_including_DC": 0.047750467664962735,
+          "share_of_total_excluding_DC_numerator": 0.03832412319964641,
+          "share_of_nonDC_mass": 0.03868881731864768,
+          "smaller_cube_0_pm1_definition": "{0,+1,-1}^d",
+          "smaller_cube_grid_size_3_pow_d": 729,
+          "smaller_cube_count": 729,
+          "smaller_cube_parseval_mass": 1316361.8265564702,
+          "smaller_cube_share_total_including_DC": 0.010089171243489629,
+          "smaller_cube_share_of_nonDC_mass": 0.0006691342682796578
+        },
+        "linear_functional_bohr_scan": {
+          "definition": "For nonzero a in F_7^d, cosets are hyperplanes C_r(a)={k: k.a=r}. Sign-cosets are B_0={0}, B_1={+-1}, B_2={+-2}, B_3={+-3}; central 5-residue window = {0,+-1,+-2} = B_0 u B_1 u B_2 (3 consecutive sign-cosets). Scan covers all nonzero a up to sign (projective reps with first nonzero=1 times scalars 1,2,3); both s5 and s3 are invariant under a -> -a.",
+          "num_nonzero_functionals_up_to_sign": 58824,
+          "sanity_direct_projection_max_abs_error": 2.7755575615628914e-17,
+          "central5_best": {
+            "share": 0.8892360709177307,
+            "a": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              2
+            ],
+            "sign_coset_shares": {
+              "b0_zero": 0.2538966894241916,
+              "b1_pm1": 0.4102289120469058,
+              "b2_pm2": 0.22511046944663327,
+              "b3_pm3": 0.11076392908226937
+            },
+            "residue_distribution_r0_to_r6": [
+              0.2538966894241916,
+              0.20511445602345288,
+              0.11255523472331651,
+              0.05538196454113468,
+              0.05538196454113469,
+              0.11255523472331674,
+              0.2051144560234529
+            ]
+          },
+          "central5_uniform_5_over_7_baseline": 0.7142857142857143,
+          "central5_expected_mean_over_all_nonzero_a_including_DC": 0.7169789555615189,
+          "central5_observed_mean_over_scanned_a": 0.7169765499018764,
+          "central5_num_a_with_share_ge_0.88": 6,
+          "max_three_consecutive_affine_residues": {
+            "share": 0.6641256014710973,
+            "a": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              2
+            ],
+            "definition": "max over a and r of mass with k.a mod 7 in {r, r+1, r+2} (3 consecutive affine hyperplane cosets)."
+          },
+          "best_single_sign_coset_b1": {
+            "share": 0.4102289120469058,
+            "a": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              2
+            ]
+          },
+          "best_single_sign_coset_b0": {
+            "share": 0.2806904547211129,
+            "a": [
+              1,
+              0,
+              0,
+              3,
+              4,
+              0
+            ]
+          }
+        },
+        "rank_threshold_table": [
+          {
+            "count": 3,
+            "nonzero_count": 2,
+            "projective_directions": 1,
+            "f7_rank": 1,
+            "f7_rank_over_d": 0.16666666666666666,
+            "affine_f7_rank": 1,
+            "parseval_mass": 2364547.854291912,
+            "parseval_share_total": 0.01812292618495623,
+            "parseval_share_nonDC_denom": 0.018295384784056252,
+            "threshold_times_peak_nonzero": 0.99
+          },
+          {
+            "count": 3,
+            "nonzero_count": 2,
+            "projective_directions": 1,
+            "f7_rank": 1,
+            "f7_rank_over_d": 0.16666666666666666,
+            "affine_f7_rank": 1,
+            "parseval_mass": 2364547.854291912,
+            "parseval_share_total": 0.01812292618495623,
+            "parseval_share_nonDC_denom": 0.018295384784056252,
+            "threshold_times_peak_nonzero": 0.95
+          },
+          {
+            "count": 3,
+            "nonzero_count": 2,
+            "projective_directions": 1,
+            "f7_rank": 1,
+            "f7_rank_over_d": 0.16666666666666666,
+            "affine_f7_rank": 1,
+            "parseval_mass": 2364547.854291912,
+            "parseval_share_total": 0.01812292618495623,
+            "parseval_share_nonDC_denom": 0.018295384784056252,
+            "threshold_times_peak_nonzero": 0.9
+          },
+          {
+            "count": 3,
+            "nonzero_count": 2,
+            "projective_directions": 1,
+            "f7_rank": 1,
+            "f7_rank_over_d": 0.16666666666666666,
+            "affine_f7_rank": 1,
+            "parseval_mass": 2364547.854291912,
+            "parseval_share_total": 0.01812292618495623,
+            "parseval_share_nonDC_denom": 0.018295384784056252,
+            "threshold_times_peak_nonzero": 0.85
+          },
+          {
+            "count": 3,
+            "nonzero_count": 2,
+            "projective_directions": 1,
+            "f7_rank": 1,
+            "f7_rank_over_d": 0.16666666666666666,
+            "affine_f7_rank": 1,
+            "parseval_mass": 2364547.854291912,
+            "parseval_share_total": 0.01812292618495623,
+            "parseval_share_nonDC_denom": 0.018295384784056252,
+            "threshold_times_peak_nonzero": 0.8
+          },
+          {
+            "count": 5,
+            "nonzero_count": 4,
+            "projective_directions": 2,
+            "f7_rank": 2,
+            "f7_rank_over_d": 0.3333333333333333,
+            "affine_f7_rank": 2,
+            "parseval_mass": 3062180.778920252,
+            "parseval_share_total": 0.02346988923088733,
+            "parseval_share_nonDC_denom": 0.023693229776254193,
+            "threshold_times_peak_nonzero": 0.75
+          },
+          {
+            "count": 5,
+            "nonzero_count": 4,
+            "projective_directions": 2,
+            "f7_rank": 2,
+            "f7_rank_over_d": 0.3333333333333333,
+            "affine_f7_rank": 2,
+            "parseval_mass": 3062180.778920252,
+            "parseval_share_total": 0.02346988923088733,
+            "parseval_share_nonDC_denom": 0.023693229776254193,
+            "threshold_times_peak_nonzero": 0.7
+          },
+          {
+            "count": 15,
+            "nonzero_count": 14,
+            "projective_directions": 7,
+            "f7_rank": 6,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 6,
+            "parseval_mass": 5396656.72162556,
+            "parseval_share_total": 0.041362331167899356,
+            "parseval_share_nonDC_denom": 0.04175593701366218,
+            "threshold_times_peak_nonzero": 0.6
+          },
+          {
+            "count": 47,
+            "nonzero_count": 46,
+            "projective_directions": 23,
+            "f7_rank": 6,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 6,
+            "parseval_mass": 10687576.971655909,
+            "parseval_share_total": 0.08191425189462302,
+            "parseval_share_nonDC_denom": 0.08269375168311742,
+            "threshold_times_peak_nonzero": 0.5
+          },
+          {
+            "count": 109,
+            "nonzero_count": 108,
+            "projective_directions": 54,
+            "f7_rank": 6,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 6,
+            "parseval_mass": 17542623.66524786,
+            "parseval_share_total": 0.13445431996594492,
+            "parseval_share_nonDC_denom": 0.13573379345867045,
+            "threshold_times_peak_nonzero": 0.4
+          },
+          {
+            "count": 309,
+            "nonzero_count": 308,
+            "projective_directions": 154,
+            "f7_rank": 6,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 6,
+            "parseval_mass": 31013169.56811578,
+            "parseval_share_total": 0.23769845969677128,
+            "parseval_share_nonDC_denom": 0.23996040917166161,
+            "threshold_times_peak_nonzero": 0.3
+          },
+          {
+            "count": 465,
+            "nonzero_count": 464,
+            "projective_directions": 231,
+            "f7_rank": 6,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 6,
+            "parseval_mass": 37359251.19816442,
+            "parseval_share_total": 0.28633759750754695,
+            "parseval_share_nonDC_denom": 0.28906239925489435,
+            "threshold_times_peak_nonzero": 0.25
+          },
+          {
+            "count": 823,
+            "nonzero_count": 822,
+            "projective_directions": 409,
+            "f7_rank": 6,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 6,
+            "parseval_mass": 47806757.088444546,
+            "parseval_share_total": 0.36641183991409015,
+            "parseval_share_nonDC_denom": 0.36989863183501626,
+            "threshold_times_peak_nonzero": 0.2
+          },
+          {
+            "count": 3069,
+            "nonzero_count": 3068,
+            "projective_directions": 1499,
+            "f7_rank": 6,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 6,
+            "parseval_mass": 71168593.15451315,
+            "parseval_share_total": 0.5454671420945556,
+            "parseval_share_nonDC_denom": 0.5506578325062843,
+            "threshold_times_peak_nonzero": 0.1
+          }
+        ],
+        "rank_topN_table": {
+          "including_DC": {
+            "7": {
+              "count": 7,
+              "nonzero_count": 6,
+              "projective_directions": 3,
+              "f7_rank": 3,
+              "f7_rank_over_d": 0.5,
+              "affine_f7_rank": 3,
+              "parseval_mass": 3531639.087689616,
+              "parseval_share_total": 0.027068022489767543,
+              "parseval_share_nonDC_denom": 0.027325603036714104,
+              "top_n": 7,
+              "contains_DC": true
+            },
+            "14": {
+              "count": 14,
+              "nonzero_count": 13,
+              "projective_directions": 7,
+              "f7_rank": 6,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 6,
+              "parseval_mass": 5164064.502693062,
+              "parseval_share_total": 0.03957964294390858,
+              "parseval_share_nonDC_denom": 0.03995628464654111,
+              "top_n": 14,
+              "contains_DC": true
+            },
+            "21": {
+              "count": 21,
+              "nonzero_count": 20,
+              "projective_directions": 10,
+              "f7_rank": 6,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 6,
+              "parseval_mass": 6559469.933096623,
+              "parseval_share_total": 0.050274638846566605,
+              "parseval_share_nonDC_denom": 0.05075305462210155,
+              "top_n": 21,
+              "contains_DC": true
+            },
+            "28": {
+              "count": 28,
+              "nonzero_count": 27,
+              "projective_directions": 14,
+              "f7_rank": 6,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 6,
+              "parseval_mass": 7850055.819219641,
+              "parseval_share_total": 0.06016625203895763,
+              "parseval_share_nonDC_denom": 0.06073879686057428,
+              "top_n": 28,
+              "contains_DC": true
+            },
+            "49": {
+              "count": 49,
+              "nonzero_count": 48,
+              "projective_directions": 24,
+              "f7_rank": 6,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 6,
+              "parseval_mass": 10970674.896182548,
+              "parseval_share_total": 0.08408403787717274,
+              "parseval_share_nonDC_denom": 0.0848841854488716,
+              "top_n": 49,
+              "contains_DC": true
+            },
+            "98": {
+              "count": 98,
+              "nonzero_count": 97,
+              "projective_directions": 49,
+              "f7_rank": 6,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 6,
+              "parseval_mass": 16432495.915187258,
+              "parseval_share_total": 0.1259458166452352,
+              "parseval_share_nonDC_denom": 0.12714432282903101,
+              "top_n": 98,
+              "contains_DC": true
+            }
+          },
+          "nonzero_only": {
+            "6": {
+              "count": 6,
+              "nonzero_count": 6,
+              "projective_directions": 3,
+              "f7_rank": 3,
+              "f7_rank_over_d": 0.5,
+              "affine_f7_rank": 3,
+              "parseval_mass": 2301758.087689616,
+              "parseval_share_total": 0.01764167802445122,
+              "parseval_share_nonDC_denom": 0.01780955704392193,
+              "top_n": 6
+            },
+            "12": {
+              "count": 12,
+              "nonzero_count": 12,
+              "projective_directions": 6,
+              "f7_rank": 6,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 6,
+              "parseval_mass": 3701591.283760563,
+              "parseval_share_total": 0.02837061025460148,
+              "parseval_share_nonDC_denom": 0.02864058628662785,
+              "top_n": 12
+            },
+            "18": {
+              "count": 18,
+              "nonzero_count": 18,
+              "projective_directions": 9,
+              "f7_rank": 6,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 6,
+              "parseval_mass": 4942508.969824243,
+              "parseval_share_total": 0.03788154469617714,
+              "parseval_share_nonDC_denom": 0.03824202721778397,
+              "top_n": 18
+            },
+            "24": {
+              "count": 24,
+              "nonzero_count": 24,
+              "projective_directions": 12,
+              "f7_rank": 6,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 6,
+              "parseval_mass": 6102598.034324944,
+              "parseval_share_total": 0.04677297332417462,
+              "parseval_share_nonDC_denom": 0.04721806708954711,
+              "top_n": 24
+            },
+            "48": {
+              "count": 48,
+              "nonzero_count": 48,
+              "projective_directions": 24,
+              "f7_rank": 6,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 6,
+              "parseval_mass": 9740793.896182548,
+              "parseval_share_total": 0.07465769341185641,
+              "parseval_share_nonDC_denom": 0.07536813945607941,
+              "top_n": 48
+            }
+          }
+        },
+        "class_restricted_ranks_at_0.5peak": {
+          "hamming_weight_1": {
+            "count": 2,
+            "nonzero_count": 2,
+            "projective_directions": 1,
+            "f7_rank": 1,
+            "f7_rank_over_d": 0.16666666666666666,
+            "affine_f7_rank": 1,
+            "parseval_mass": 1134666.8542919124,
+            "parseval_share_total": 0.008696581719639909,
+            "parseval_share_nonDC_denom": 0.008779338791264078,
+            "class_mask": "hamming_weight_1"
+          },
+          "hamming_weight_2": {
+            "count": 0,
+            "nonzero_count": 0,
+            "projective_directions": 0,
+            "f7_rank": 0,
+            "f7_rank_over_d": 0.0,
+            "affine_f7_rank": 0,
+            "parseval_mass": 0.0,
+            "parseval_share_total": 0.0,
+            "parseval_share_nonDC_denom": 0.0,
+            "class_mask": "hamming_weight_2"
+          },
+          "hamming_weight_3": {
+            "count": 0,
+            "nonzero_count": 0,
+            "projective_directions": 0,
+            "f7_rank": 0,
+            "f7_rank_over_d": 0.0,
+            "affine_f7_rank": 0,
+            "parseval_mass": 0.0,
+            "parseval_share_total": 0.0,
+            "parseval_share_nonDC_denom": 0.0,
+            "class_mask": "hamming_weight_3"
+          },
+          "hamming_weight_ge_4": {
+            "count": 44,
+            "nonzero_count": 44,
+            "projective_directions": 22,
+            "f7_rank": 6,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 6,
+            "parseval_mass": 8323029.117363996,
+            "parseval_share_total": 0.0637913257096668,
+            "parseval_share_nonDC_denom": 0.06439836689906116,
+            "class_mask": "hamming_weight_ge_4"
+          },
+          "hamming_weight_d_minus_1": {
+            "count": 20,
+            "nonzero_count": 20,
+            "projective_directions": 10,
+            "f7_rank": 6,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 6,
+            "parseval_mass": 3365519.054397908,
+            "parseval_share_total": 0.02579480609208561,
+            "parseval_share_nonDC_denom": 0.026040270653233052,
+            "class_mask": "hamming_weight_d_minus_1"
+          },
+          "hamming_weight_d": {
+            "count": 4,
+            "nonzero_count": 4,
+            "projective_directions": 2,
+            "f7_rank": 2,
+            "f7_rank_over_d": 0.3333333333333333,
+            "affine_f7_rank": 2,
+            "parseval_mass": 687211.8075613959,
+            "parseval_share_total": 0.005267091058977567,
+            "parseval_share_nonDC_denom": 0.005317212939743023,
+            "class_mask": "hamming_weight_d"
+          },
+          "coset_distinct_1": {
+            "count": 4,
+            "nonzero_count": 4,
+            "projective_directions": 2,
+            "f7_rank": 2,
+            "f7_rank_over_d": 0.3333333333333333,
+            "affine_f7_rank": 2,
+            "parseval_mass": 1832299.7789202519,
+            "parseval_share_total": 0.014043544765571007,
+            "parseval_share_nonDC_denom": 0.014177183783462017,
+            "class_mask": "coset_distinct_1"
+          },
+          "coset_distinct_2": {
+            "count": 32,
+            "nonzero_count": 32,
+            "projective_directions": 16,
+            "f7_rank": 6,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 6,
+            "parseval_mass": 5689573.880036272,
+            "parseval_share_total": 0.0436073760421441,
+            "parseval_share_nonDC_denom": 0.04402234583818613,
+            "class_mask": "coset_distinct_2"
+          },
+          "coset_distinct_3": {
+            "count": 10,
+            "nonzero_count": 10,
+            "projective_directions": 5,
+            "f7_rank": 5,
+            "f7_rank_over_d": 0.8333333333333334,
+            "affine_f7_rank": 5,
+            "parseval_mass": 1935822.3126993845,
+            "parseval_share_total": 0.01483698662159159,
+            "parseval_share_nonDC_denom": 0.014978176068677098,
+            "class_mask": "coset_distinct_3"
+          },
+          "coset_max_1": {
+            "count": 0,
+            "nonzero_count": 0,
+            "projective_directions": 0,
+            "f7_rank": 0,
+            "f7_rank_over_d": 0.0,
+            "affine_f7_rank": 0,
+            "parseval_mass": 0.0,
+            "parseval_share_total": 0.0,
+            "parseval_share_nonDC_denom": 0.0,
+            "class_mask": "coset_max_1"
+          },
+          "coset_max_2": {
+            "count": 2,
+            "nonzero_count": 2,
+            "projective_directions": 1,
+            "f7_rank": 1,
+            "f7_rank_over_d": 0.16666666666666666,
+            "affine_f7_rank": 1,
+            "parseval_mass": 697632.9246283395,
+            "parseval_share_total": 0.0053469630459311,
+            "parseval_share_nonDC_denom": 0.00539784499219794,
+            "class_mask": "coset_max_2"
+          },
+          "coset_max_3": {
+            "count": 44,
+            "nonzero_count": 44,
+            "projective_directions": 22,
+            "f7_rank": 6,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 6,
+            "parseval_mass": 8760063.04702757,
+            "parseval_share_total": 0.0671409443833756,
+            "parseval_share_nonDC_denom": 0.0677798606981273,
+            "class_mask": "coset_max_3"
+          },
+          "n_coords_label_1_eq_1": {
+            "count": 10,
+            "nonzero_count": 10,
+            "projective_directions": 5,
+            "f7_rank": 5,
+            "f7_rank_over_d": 0.8333333333333334,
+            "affine_f7_rank": 5,
+            "parseval_mass": 1935822.3126993845,
+            "parseval_share_total": 0.01483698662159159,
+            "parseval_share_nonDC_denom": 0.014978176068677098,
+            "class_mask": "n_coords_label_1_eq_1"
+          },
+          "n_coords_label_1_eq_2": {
+            "count": 0,
+            "nonzero_count": 0,
+            "projective_directions": 0,
+            "f7_rank": 0,
+            "f7_rank_over_d": 0.0,
+            "affine_f7_rank": 0,
+            "parseval_mass": 0.0,
+            "parseval_share_total": 0.0,
+            "parseval_share_nonDC_denom": 0.0,
+            "class_mask": "n_coords_label_1_eq_2"
+          },
+          "n_coords_label_1_eq_3": {
+            "count": 28,
+            "nonzero_count": 28,
+            "projective_directions": 14,
+            "f7_rank": 6,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 6,
+            "parseval_mass": 5002362.072474876,
+            "parseval_share_total": 0.03834028498316653,
+            "parseval_share_nonDC_denom": 0.03870513289844311,
+            "class_mask": "n_coords_label_1_eq_3"
+          },
+          "in_B0_0_pm1_pm2": {
+            "count": 2,
+            "nonzero_count": 2,
+            "projective_directions": 1,
+            "f7_rank": 1,
+            "f7_rank_over_d": 0.16666666666666666,
+            "affine_f7_rank": 1,
+            "parseval_mass": 697632.9246283395,
+            "parseval_share_total": 0.0053469630459311,
+            "parseval_share_nonDC_denom": 0.00539784499219794,
+            "class_mask": "in_B0_0_pm1_pm2"
+          },
+          "in_B0_0_pm1": {
+            "count": 0,
+            "nonzero_count": 0,
+            "projective_directions": 0,
+            "f7_rank": 0,
+            "f7_rank_over_d": 0.0,
+            "affine_f7_rank": 0,
+            "parseval_mass": 0.0,
+            "parseval_share_total": 0.0,
+            "parseval_share_nonDC_denom": 0.0,
+            "class_mask": "in_B0_0_pm1"
+          },
+          "dominant_a_sign_coset_b0": {
+            "count": 22,
+            "nonzero_count": 22,
+            "projective_directions": 11,
+            "f7_rank": 5,
+            "f7_rank_over_d": 0.8333333333333334,
+            "affine_f7_rank": 5,
+            "parseval_mass": 4967931.180033033,
+            "parseval_share_total": 0.03807639160453472,
+            "parseval_share_nonDC_denom": 0.038438728298283036,
+            "class_mask": "dominant_a_sign_coset_b0"
+          },
+          "dominant_a_sign_coset_b1": {
+            "count": 24,
+            "nonzero_count": 24,
+            "projective_directions": 12,
+            "f7_rank": 6,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 6,
+            "parseval_mass": 4489764.791622877,
+            "parseval_share_total": 0.03441151582477199,
+            "parseval_share_nonDC_denom": 0.034738977392042215,
+            "class_mask": "dominant_a_sign_coset_b1"
+          },
+          "dominant_a_sign_coset_b2": {
+            "count": 0,
+            "nonzero_count": 0,
+            "projective_directions": 0,
+            "f7_rank": 0,
+            "f7_rank_over_d": 0.0,
+            "affine_f7_rank": 0,
+            "parseval_mass": 0.0,
+            "parseval_share_total": 0.0,
+            "parseval_share_nonDC_denom": 0.0,
+            "class_mask": "dominant_a_sign_coset_b2"
+          },
+          "dominant_a_sign_coset_b3": {
+            "count": 0,
+            "nonzero_count": 0,
+            "projective_directions": 0,
+            "f7_rank": 0,
+            "f7_rank_over_d": 0.0,
+            "affine_f7_rank": 0,
+            "parseval_mass": 0.0,
+            "parseval_share_total": 0.0,
+            "parseval_share_nonDC_denom": 0.0,
+            "class_mask": "dominant_a_sign_coset_b3"
+          },
+          "dominant_a_central5_window": {
+            "count": 46,
+            "nonzero_count": 46,
+            "projective_directions": 23,
+            "f7_rank": 6,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 6,
+            "parseval_mass": 9457695.971655909,
+            "parseval_share_total": 0.0724879074293067,
+            "parseval_share_nonDC_denom": 0.07317770569032525,
+            "class_mask": "dominant_a_central5_window"
+          }
+        },
+        "dominant_a_sign_coset_heavy_ranks": {
+          "threshold_0.70_peak": {
+            "0": {
+              "count": 2,
+              "nonzero_count": 2,
+              "projective_directions": 1,
+              "f7_rank": 1,
+              "f7_rank_over_d": 0.16666666666666666,
+              "affine_f7_rank": 1,
+              "parseval_mass": 697632.9246283395,
+              "parseval_share_total": 0.0053469630459311,
+              "parseval_share_nonDC_denom": 0.00539784499219794,
+              "sign_coset_b": 0
+            },
+            "1": {
+              "count": 2,
+              "nonzero_count": 2,
+              "projective_directions": 1,
+              "f7_rank": 1,
+              "f7_rank_over_d": 0.16666666666666666,
+              "affine_f7_rank": 1,
+              "parseval_mass": 1134666.8542919124,
+              "parseval_share_total": 0.008696581719639909,
+              "parseval_share_nonDC_denom": 0.008779338791264078,
+              "sign_coset_b": 1
+            },
+            "2": {
+              "count": 0,
+              "nonzero_count": 0,
+              "projective_directions": 0,
+              "f7_rank": 0,
+              "f7_rank_over_d": 0.0,
+              "affine_f7_rank": 0,
+              "parseval_mass": 0.0,
+              "parseval_share_total": 0.0,
+              "parseval_share_nonDC_denom": 0.0,
+              "sign_coset_b": 2
+            },
+            "3": {
+              "count": 0,
+              "nonzero_count": 0,
+              "projective_directions": 0,
+              "f7_rank": 0,
+              "f7_rank_over_d": 0.0,
+              "affine_f7_rank": 0,
+              "parseval_mass": 0.0,
+              "parseval_share_total": 0.0,
+              "parseval_share_nonDC_denom": 0.0,
+              "sign_coset_b": 3
+            }
+          },
+          "threshold_0.50_peak": {
+            "0": {
+              "count": 22,
+              "nonzero_count": 22,
+              "projective_directions": 11,
+              "f7_rank": 5,
+              "f7_rank_over_d": 0.8333333333333334,
+              "affine_f7_rank": 5,
+              "parseval_mass": 4967931.180033033,
+              "parseval_share_total": 0.03807639160453472,
+              "parseval_share_nonDC_denom": 0.038438728298283036,
+              "sign_coset_b": 0
+            },
+            "1": {
+              "count": 24,
+              "nonzero_count": 24,
+              "projective_directions": 12,
+              "f7_rank": 6,
+              "f7_rank_over_d": 1.0,
+              "affine_f7_rank": 6,
+              "parseval_mass": 4489764.791622877,
+              "parseval_share_total": 0.03441151582477199,
+              "parseval_share_nonDC_denom": 0.034738977392042215,
+              "sign_coset_b": 1
+            },
+            "2": {
+              "count": 0,
+              "nonzero_count": 0,
+              "projective_directions": 0,
+              "f7_rank": 0,
+              "f7_rank_over_d": 0.0,
+              "affine_f7_rank": 0,
+              "parseval_mass": 0.0,
+              "parseval_share_total": 0.0,
+              "parseval_share_nonDC_denom": 0.0,
+              "sign_coset_b": 2
+            },
+            "3": {
+              "count": 0,
+              "nonzero_count": 0,
+              "projective_directions": 0,
+              "f7_rank": 0,
+              "f7_rank_over_d": 0.0,
+              "affine_f7_rank": 0,
+              "parseval_mass": 0.0,
+              "parseval_share_total": 0.0,
+              "parseval_share_nonDC_denom": 0.0,
+              "sign_coset_b": 3
+            }
+          }
+        },
+        "effective_support": {
+          "definition": "p_k=|xhat(k)|^2/sum_j|xhat(j)|^2; H=-sum p_k ln p_k; exp(H)=effective support",
+          "entropy_nats_all": 9.687620157604833,
+          "effective_support_expH": 16116.843070858451,
+          "effective_support_over_N": 0.13699090575235193,
+          "participation_ratio_1_over_sum_p2": 2625.466472309132,
+          "participation_ratio_over_N": 0.022316096799030436,
+          "nonDC_only_entropy_nats": 9.72595175486191,
+          "nonDC_only_expH": 16746.620485920368,
+          "nonDC_only_expH_over_N_minus_1": 0.14234513536924018
+        },
+        "L4": {
+          "definition": "S4=sum_k |xhat(k)|^4; normalized_L4 = N*S4/S2^2 with S2=N*M (equals 1 for a perfectly flat spectrum |xhat|^2=M).",
+          "S4_sum_abs_xhat_pow4": 6483852040617.0,
+          "S4_over_S2_squared": 0.0003808846963185506,
+          "normalized_L4_N_times_S4_over_S2_squared": 44.810703637181156,
+          "participation_ratio_inverse_normalized_L4": 2625.466472309132,
+          "flat_spectrum_normalized_L4": 1.0
+        },
+        "clusters_affine": {
+          "ge_0.7_peak": {
+            "count": 4,
+            "nonzero_count": 4,
+            "projective_directions": 2,
+            "f7_rank": 2,
+            "f7_rank_over_d": 0.3333333333333333,
+            "affine_f7_rank": 2,
+            "parseval_mass": 1832299.7789202519,
+            "parseval_share_total": 0.014043544765571007,
+            "parseval_share_nonDC_denom": 0.014177183783462017,
+            "contained_in_proper_affine_subspace": true,
+            "cluster_definition": "clusters = projective directions (+- pairs); span = F_7-linear/affine rank of the mode vectors"
+          },
+          "ge_0.5_peak": {
+            "count": 46,
+            "nonzero_count": 46,
+            "projective_directions": 23,
+            "f7_rank": 6,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 6,
+            "parseval_mass": 9457695.971655909,
+            "parseval_share_total": 0.0724879074293067,
+            "parseval_share_nonDC_denom": 0.07317770569032525,
+            "contained_in_proper_affine_subspace": false,
+            "cluster_definition": "clusters = projective directions (+- pairs); span = F_7-linear/affine rank of the mode vectors"
+          },
+          "ge_0.3_peak": {
+            "count": 308,
+            "nonzero_count": 308,
+            "projective_directions": 154,
+            "f7_rank": 6,
+            "f7_rank_over_d": 1.0,
+            "affine_f7_rank": 6,
+            "parseval_mass": 29783288.56811578,
+            "parseval_share_total": 0.22827211523145496,
+            "parseval_share_nonDC_denom": 0.23044436317886943,
+            "contained_in_proper_affine_subspace": false,
+            "cluster_definition": "clusters = projective directions (+- pairs); span = F_7-linear/affine rank of the mode vectors"
+          }
+        },
+        "coordinate_marginals": [
+          {
+            "coord": 0,
+            "counts_r0_to_r6": [
+              165,
+              156,
+              161,
+              156,
+              165,
+              152,
+              154
+            ]
+          },
+          {
+            "coord": 1,
+            "counts_r0_to_r6": [
+              161,
+              155,
+              165,
+              153,
+              155,
+              164,
+              156
+            ]
+          },
+          {
+            "coord": 2,
+            "counts_r0_to_r6": [
+              165,
+              156,
+              161,
+              156,
+              165,
+              153,
+              153
+            ]
+          },
+          {
+            "coord": 3,
+            "counts_r0_to_r6": [
+              161,
+              156,
+              165,
+              153,
+              154,
+              164,
+              156
+            ]
+          },
+          {
+            "coord": 4,
+            "counts_r0_to_r6": [
+              165,
+              155,
+              161,
+              156,
+              165,
+              154,
+              153
+            ]
+          },
+          {
+            "coord": 5,
+            "counts_r0_to_r6": [
+              19,
+              40,
+              327,
+              8,
+              359,
+              8,
+              348
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "map_section5_comparison": {
+    "map_claim_heavy_max_xhat_0.65_to_0.71": {
+      "range_claimed": [
+        0.65,
+        0.71
+      ],
+      "ours_max_nonzero_over_M": {
+        "d4_M108": 0.684613,
+        "d5_M367": 0.674063,
+        "d6_M1109": 0.679184
+      },
+      "reproduces_d4_d5_d6": true,
+      "note": "max over all k is the DC mode |xhat(0)|=M; the 0.65-0.71 claim can only refer to max_{k!=0}|xhat(k)|/M. d=7 not computed here (p4-w19 lane)."
+    },
+    "map_claim_88_to_93pct_mass_in_3_consecutive_cosets": {
+      "range_claimed_pct": [
+        88.0,
+        93.0
+      ],
+      "ours_central5_three_sign_coset_share_pct": {
+        "d4_M108": 92.6368,
+        "d5_M367": 91.7738,
+        "d6_M1109": 88.9236
+      },
+      "ours_max_three_consecutive_affine_residue_share_pct": {
+        "d4_M108": 83.3076,
+        "d5_M367": 80.9192,
+        "d6_M1109": 66.4126
+      },
+      "reproduces_under_central5_sign_coset_reading_d4_d5_d6": true,
+      "reproduces_under_three_affine_residue_reading_d4_d5_d6": false,
+      "note": "The 88-93% range reproduces for all d=4,5,6 only under the sign-coset reading (5 of 7 residues = {0,+-1,+-2}), via the maximizing linear functional a* per record. Under the literal 3 consecutive affine cosets {r,r+1,r+2} the maxima are lower (see values)."
+    },
+    "map_claim_b1_parseval_share_drops_63.4_to_24.2_pct": {
+      "claimed_d4_to_d7_pct": [
+        63.4,
+        24.2
+      ],
+      "ours_candidate_definitions_share_pct": {
+        "d4_M108": {
+          "hamming_weight_exactly_1": 0.0401,
+          "dominant_a_sign_coset_b1_of_total": 42.7733,
+          "dominant_a_sign_coset_b1_over_nonDC": 44.7879,
+          "per_coordinate_coset_distinct_eq_1": 3.1545,
+          "per_coordinate_coset_max_eq_1": 0.1888,
+          "per_coordinate_n_coords_label_1_eq_1": 41.0709,
+          "per_coordinate_coset_sum_eq_1": 0.0015
+        },
+        "d5_M367": {
+          "hamming_weight_exactly_1": 0.016,
+          "dominant_a_sign_coset_b1_of_total": 41.5715,
+          "dominant_a_sign_coset_b1_over_nonDC": 42.4995,
+          "per_coordinate_coset_distinct_eq_1": 2.9433,
+          "per_coordinate_coset_max_eq_1": 0.0394,
+          "per_coordinate_n_coords_label_1_eq_1": 34.6311,
+          "per_coordinate_coset_sum_eq_1": 0.0022
+        },
+        "d6_M1109": {
+          "hamming_weight_exactly_1": 0.9876,
+          "dominant_a_sign_coset_b1_of_total": 41.0229,
+          "dominant_a_sign_coset_b1_over_nonDC": 41.4133,
+          "per_coordinate_coset_distinct_eq_1": 2.8216,
+          "per_coordinate_coset_max_eq_1": 0.0663,
+          "per_coordinate_n_coords_label_1_eq_1": 30.4376,
+          "per_coordinate_coset_sum_eq_1": 0.0425
+        }
+      },
+      "reproduces": false,
+      "note": "Map does not define b. We tested several natural definitions (all in each record's fourier section); none gives 63.4% at d=4 or the stated drop. d=7 is outside p4-w18 scope. The map's b=1 convention should be recovered from exp111 before using this claim quantitatively."
+    },
+    "map_claim_full_F7_rank_d_over_d_of_heavy_b1_modes": {
+      "ours_heavy_0.5peak_sign_coset_b1_rank_over_d": {
+        "d4_M108": {
+          "count": 22,
+          "rank": 4,
+          "rank_over_d": 1.0
+        },
+        "d5_M367": {
+          "count": 36,
+          "rank": 5,
+          "rank_over_d": 1.0
+        },
+        "d6_M1109": {
+          "count": 24,
+          "rank": 6,
+          "rank_over_d": 1.0
+        }
+      },
+      "ours_heavy_0.5peak_all_nonzero_rank_over_d": {
+        "d4_M108": {
+          "count": 38,
+          "rank": 4,
+          "rank_over_d": 1.0
+        },
+        "d5_M367": {
+          "count": 76,
+          "rank": 5,
+          "rank_over_d": 1.0
+        },
+        "d6_M1109": {
+          "count": 46,
+          "rank": 6,
+          "rank_over_d": 1.0
+        }
+      },
+      "reproduces_under_sign_coset_b1_definition_d4_d5_d6": true,
+      "note": "With b(k)=sign-coset index of k.a* (a* the central-5 maximizer), modes with |xhat|>=0.5*max_{k!=0}|xhat| and b=1 have full rank d/d for d=4,5,6; b=0 modes lie in the hyperplane k.a*=0 so their rank is d-1/d."
+    }
+  }
+}

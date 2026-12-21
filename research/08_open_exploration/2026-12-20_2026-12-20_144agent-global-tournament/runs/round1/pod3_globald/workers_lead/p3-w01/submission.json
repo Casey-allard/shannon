@@ -1,0 +1,24 @@
+{
+  "agent": "p3-w01",
+  "pod": "pod3_globald",
+  "subteam": "provenance",
+  "claim": "Loaded the five stored canonical record codes -- d=4 M=108 (seed_d4_108.txt), d=5 M=367 (seed_d5_367.txt), d=6 M=1109 (seed_d6_1109.txt), d=7 M=3686 (seed_d7_3686.txt), and d=7 M=3670 (d7_seed_3670_chiral.json) -- and verified at finite level: recorded file paths/SHA-256, exact M distinct points, all coordinates in 0..6, exactly 0 adjacent unordered pairs in C7^{\\boxtimes d} by exact int64 shift autocorrelation (matching a rounded float64 FFT autocorrelation with 0 mismatches at all 3^d shifts of {0,+-1}^d mod 7), and Parseval sum_chi |xhat(chi)|^2 = 7^d M (float64 residual 0.0); M^(1/d) and M/vartheta(C7)^d are reported as finite-level float64 values only, with no Theta(C7) bound and no corridor movement.",
+  "status": "computer-assisted (exact arithmetic)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": ["script.py"],
+  "outputs": ["output.json"],
+  "files": ["README.md", "prior_art.md"],
+  "falsifier": "Re-run script.py (CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error script.py). Refuted by any SHA-256 mismatch, duplicate point, coordinate outside 0..6, any nonzero integer autocorrelation r(e) for a nonzero e in {0,+-1}^d mod 7, any FFT-rounded vs exact-integer shift mismatch, Parseval relative error >= 1e-9, or failure to exit 0 with all_checks_passed true.",
+  "closed_bucket_check": {
+    "closest_buckets": [18],
+    "why_not_closed": "Not a candidate mechanism: this is a finite-level provenance/independence audit of the Bucket 18 (exp111) record codes. It proposes no upper-bound engine, breaks no closed assumption, and claims no Theta(C7) bound or corridor movement."
+  },
+  "finite_level_only": true,
+  "prior_art_queries": [
+    "(cwd=research) rg -n -i --glob '!08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod*' -e 'seed_d4_108' -e 'seed_d5_367' -e 'seed_d6_1109' -e 'seed_d7_3686' -e 'seed_3670_chiral' -e 'd7_seed_3670' .",
+    "(cwd=research) rg -l -i --glob '!08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod*' -e 'd7_seed_3670_chiral|3670.*chiral|chiral.*3670' .",
+    "(cwd=research) rg -n --glob '!08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod*' -e 'fe438f33338f2401d4647edf6a8596988621ba101363ea1637e6561bb693ee20' -e '6c167dea3c1d0bfebbe01b0074cb7c25dfac0f5344702f63474f36fe9559d806' -e 'a03c223141d149a98af5b91ca3cd2061d6bf6688b0fcc9c0dfd68a8175f80c9a' .",
+    "(cwd=research) rg -l -i --glob '!08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod*' -e 'd7_seed_3670' -e 'seed_d7_3686' -e '3670' 04_specialized_attacks/stage25_theta_c7/primal"
+  ]
+}

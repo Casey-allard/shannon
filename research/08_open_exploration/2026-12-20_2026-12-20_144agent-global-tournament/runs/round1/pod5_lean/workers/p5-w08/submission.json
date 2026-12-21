@@ -1,0 +1,55 @@
+{
+  "agent": "p5-w08",
+  "pod": "pod5_lean",
+  "subteam": "public entrypoint / tests / audit tooling inventory + exact sandwich arithmetic",
+  "claim": "Completed the read-only inventory of ShannonC7/Main.lean (40 exported theorems, 2 open-problem defs, exact numeric constants), all 15 ShannonC7/Tests modules (56 theorem/lemma declarations), and the three audit tooling artifacts; wrote MAIN_API_MAP.md and inventory.json. Also compiled standalone Mathlib-only SandwichArithmetic.lean with 15 exact rational threshold theorems over Q and axioms exactly {propext, Classical.choice, Quot.sound}.",
+  "status": "proved (Lean)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "compile_exit_code": 0,
+  "theorem_names": [
+    "SandwichArithmetic.ten_pow_twelve_rat",
+    "SandwichArithmetic.ten_pow_fifteen_rat",
+    "SandwichArithmetic.canonical_lower_gt_decimal_325884",
+    "SandwichArithmetic.canonical_lower_gt_325884",
+    "SandwichArithmetic.canonical_lower_lt_upper_rational",
+    "SandwichArithmetic.canonical_sandwich_thresholds",
+    "SandwichArithmetic.sqrt5_lower_sq_gt_five",
+    "SandwichArithmetic.sqrt5_upper_sq_lt_five",
+    "SandwichArithmetic.sqrt5_rational_bracket",
+    "SandwichArithmetic.complement_lower_strict_improvement",
+    "SandwichArithmetic.canonical_lower_gt_sqrt5_upper_bracket",
+    "SandwichArithmetic.canonical_lower_gt_three",
+    "SandwichArithmetic.upper_rational_gt_three",
+    "SandwichArithmetic.complement_baseline_gt_two",
+    "SandwichArithmetic.complement_s20_gt_two"
+  ],
+  "axioms_observed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scripts": [
+    "verify_arithmetic.py"
+  ],
+  "outputs": [
+    "verify_arithmetic.out",
+    "SandwichArithmetic.lean.compile.log"
+  ],
+  "files": [
+    "MAIN_API_MAP.md",
+    "README.md",
+    "SandwichArithmetic.lean",
+    "SandwichArithmetic.lean.compile.log",
+    "inventory.json",
+    "submission.json",
+    "verify_arithmetic.out",
+    "verify_arithmetic.py"
+  ],
+  "falsifier": "A wrong exact rational inequality would be falsified by exact Fraction arithmetic in verify_arithmetic.py or by rebuilding SandwichArithmetic.lean with `lake env lean` from pod5_lean/staging and observing a nonzero exit_code / an unexpected #print axioms line. A wrong inventory entry would be falsified by grep/line-count comparison against the cited ShannonC7/Main.lean, ShannonC7/Tests/*.lean, and audit tooling files.",
+  "closed_bucket_check": "Not a candidate mechanism (is_candidate=false); no closed bucket from Buckets 1-28 is used or revived. Deliverables are read-only inventory plus exact arithmetic over Q; no asymptotic/spectral/rank/quantum/entropy claim is made and no corridor movement is claimed.",
+  "blockers": [
+    "scripts/archive_search.py is broken on this macOS workspace (hardcoded /home/callard paths; archive index unhealthy with 0 files/0 chunks); grep over ShannonC7/ was used for prior-art search instead."
+  ],
+  "notes": "Protected paths untouched; no git commit/push; scratch/ untouched; no __pycache__. The Lean file imports only Mathlib.Data.Rat.Defs and Mathlib.Tactic.NormNum. Inventory covers 19 entries: ShannonC7.Main, 15 ShannonC7.Tests modules, docs/LEAN_VERIFICATION.md, scripts/verify_axioms.sh, verify/e2e_audit.lean."
+}

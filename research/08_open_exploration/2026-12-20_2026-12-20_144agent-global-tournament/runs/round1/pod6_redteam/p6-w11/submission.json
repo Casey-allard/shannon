@@ -1,0 +1,31 @@
+{
+  "agent": "p6-w11",
+  "pod": "pod6_redteam",
+  "subteam": "redteam",
+  "claim": "Exact-rational baseline b_d=(3/7)^d for d=1..7 and Species-1 gate kill script: the shared verifier's binary64 baseline (3.0/7.0)**d is strictly below the exact rational at every d=1..7 (0/-1/-2 ulps from the correctly rounded float), so values strictly below the exact baseline at d=5,6,7 (e.g. the nearest-binary64 baselines) pass checks/verify_candidate.py, while audit_species1 uses Fraction.from_float to reject them and flags scaled local decay c*(3/7)^d within 1% across d=5..7.",
+  "status": "computer-assisted (exact arithmetic)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": [
+    "kill_local_decay.py",
+    "script.py"
+  ],
+  "outputs": [
+    "output.json"
+  ],
+  "files": [
+    "kill_local_decay.py",
+    "script.py",
+    "output.json",
+    "README.md",
+    "submission.json"
+  ],
+  "falsifier": "From the repository root run `CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod6_redteam/p6-w11/script.py`: any exception, any selftest failure, or any shared-verifier outcome differing from the recorded agreement matrix (especially any boundary case not in the five listed false-accept disagreements) refutes the recorded facts.",
+  "closed_bucket_check": {
+    "closest_buckets": [
+      27,
+      12
+    ],
+    "why_not_closed": "Not a mathematical upper-bound candidate and proposes no closed engine: this is an exact-arithmetic red-team audit of the shared Species-1 gate baseline (3/7)^d and its Bucket-27 fixed-level local-conditioning provenance (the same rate also appears as the vacuous Bucket-12 L^4 bound). It relies on none of the five auto-rejected closed families and kills reliance on the shared float comparison as an exact strict-inequality test plus unscaled local-decay margins."
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "agent": "p5-w17",
+  "worker": "p5-w17",
+  "pod": "pod5_lean",
+  "subteam": "lean_formalization_reusable_barrier_infrastructure",
+  "claim": "The entrywise (Hadamard) product of two 2x2 real symmetric positive-semidefinite matrices is positive semidefinite, formalized self-containedly via the principal-minor predicate PSD2 a b c := 0 <= a /\\ 0 <= c /\\ b^2 <= a*c, with equivalence to nonnegativity of the associated quadratic form, closure under nonnegative scaling and addition, all entrywise powers (including G^{circ 2}), and instantiation for 2x2 Gram matrices of vectors in any real inner-product space.",
+  "status": "proved (Lean)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "lean_module": "SchurProduct2x2.lean",
+  "imports": ["Mathlib"],
+  "theorems": [
+    "SchurProduct2x2.psd2_zero",
+    "SchurProduct2x2.psd2_one",
+    "SchurProduct2x2.psd2_smul",
+    "SchurProduct2x2.psd2_iff_quadratic_nonnegative",
+    "SchurProduct2x2.psd2_add",
+    "SchurProduct2x2.hadamard_psd2",
+    "SchurProduct2x2.psd2_entrywisePow",
+    "SchurProduct2x2.psd2_hadamardSquare",
+    "SchurProduct2x2.gram2_psd2",
+    "SchurProduct2x2.gram2_hadamard_psd2",
+    "SchurProduct2x2.gram2_entrywisePow_psd2",
+    "SchurProduct2x2.gram2_hadamardSquare_psd2"
+  ],
+  "main_theorems": [
+    "SchurProduct2x2.hadamard_psd2",
+    "SchurProduct2x2.gram2_hadamard_psd2",
+    "SchurProduct2x2.gram2_psd2",
+    "SchurProduct2x2.psd2_entrywisePow",
+    "SchurProduct2x2.psd2_iff_quadratic_nonnegative"
+  ],
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "compile": {
+    "command": "cd .../pod5_lean/staging && lake env lean .../workers/p5-w17/SchurProduct2x2.lean",
+    "exit_code": 0,
+    "log": "SchurProduct2x2.lean.compile.log"
+  },
+  "scripts": ["SchurProduct2x2.lean"],
+  "outputs": ["SchurProduct2x2.lean.compile.log"],
+  "files": [
+    "SchurProduct2x2.lean",
+    "SchurProduct2x2.lean.compile.log",
+    "README.md",
+    "submission.json"
+  ],
+  "falsifier": "A Lean elaboration/kernel error, an axiom outside {propext, Classical.choice, Quot.sound} in #print axioms, or real numbers a,b,c,a',b',c' with PSD2 a b c and PSD2 a' b' c' but not PSD2 (a*a') (b*b') (c*c'). The theorem is kernel-checked; no falsifying witness exists under the permitted axioms.",
+  "prior_art": {
+    "mathlib": "Mathlib v4.32.2 already proves the general Schur product theorem as Matrix.PosSemidef.hadamard in Mathlib/Analysis/Matrix/Order.lean.",
+    "existing_repo_usage": [
+      "ShannonC7/AsymptoticSpectrumProbe.lean:561 uses hX_ext_psd.hadamard hG_ext_psd inside projRank_ge_lovaszTheta",
+      "ShannonC7/AsymptoticSpectrumProbe.lean:449-450 describes it as the Bessel/Schur-product theorem",
+      "ShannonC7/Lovasz.lean:41-46 proves general Gram PSD posSemidef_gram_inner"
+    ],
+    "honest_novelty": "Classical Schur (1911) theorem, not new mathematics. Novelty is the standalone elementary 2x2 PSD2/QForm2 development with minor-inequality proof, quadratic-form equivalence, powers, and Gram corollaries. Not a Theta(C7) advance."
+  },
+  "closed_bucket_check": {
+    "closest_closed_buckets": [
+      "Bucket 3 (Hilbert-space / PSD / orthogonal representations)",
+      "Bucket 26 (UOR degree-4 frame superoperator; Schur product sentence for G^{circ 2})"
+    ],
+    "breaks_closed_assumption": false,
+    "explanation": "This is not an upper-bound candidate. It formalizes the classical PSD/Hadamard closure already underlying Bucket 26's observation that G^{circ 2} is an orthonormal representation and cannot beat vartheta(C7)^d. No closed engine is revived as a Theta(C7) bound."
+  },
+  "archive_search_note": "scripts/archive_search.py is broken on this macOS workspace (hardcoded /home/callard/shannon). Searched via grep over ShannonC7/ and a temporary worker-local read-only adaptation; relevant prior art is Mathlib Matrix.PosSemidef.hadamard and existing ShannonC7 usages listed above.",
+  "failed_or_killed": "None. No candidate, numerical claim, or corridor movement claimed."
+}

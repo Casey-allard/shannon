@@ -1,0 +1,47 @@
+# p1d-w2 Round 2 T-3 commands and captured status (run from workspace root)
+export CUDA_VISIBLE_DEVICES=""
+export PYTHONDONTWRITEBYTECODE=1
+R=research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament
+W=$R/runs/round2/t3_statmech/contrib/p1d-w2
+
+# 1. Mandatory reads: ROUND2_BRIEF.md, SYNC_01.md, MASTER_OBSTRUCTION_MAP_APPEND_01.md,
+#    checks/verify_candidate.py (v6 inspected, later updated mid-run to GATE_VERSION 2026-12-20-v7).
+# 2. Targeted prior art: founding_lab/seats/entropy.md L1-108; stage14 pos1_ub_corner.md L74-103;
+#    stage14 pos2_ub_corner.md L11-34; stage15 pos2_ub_class6.md L20-51;
+#    c7_new_math/cycle15/sift/cycle15_sift.md L9-33; stage38 HISTORY_CHECK_STAGE38.md Door 7.
+# 3. Archive searches (wick): "Renyi entropy","Tsallis entropy","Korner entropy","graph entropy",
+#    "Mobius entropy","belief propagation loop correction","loop calculus","signed Shearer",
+#    "negative-order entropy","complex Gibbs measure","alternating Shearer".
+#    8 diagnostic hits each; no new unsealed entropy theorem.
+
+# 4. Main exact audit:
+/usr/bin/time -p python3 -B -W error "$W/script.py" --json-out "$W/output.json" > "$W/run_log.txt" 2> "$W/run_stderr.txt"
+# exit 0; runtime_seconds=0.202 (wall 0.49s); all checks true:
+#   all_polys_exact, C5sq_archive_match, C7sq_Round1_match, C7xCbar7_exact,
+#   A_fails_monotonicity_and_submultiplicativity, B_fails, C_fails.
+# stdout key lines:
+#   A lambda=500 failed: ['gate0.monotonicity.Cbar7_le_C5','gate0.monotonicity.P3_le_Kbar_2',
+#     'gate0.monotonicity.C4_le_Kbar_2','gate0.monotonicity.P6_le_Kbar_3',
+#     'gate1.submultiplicative.C5_sq','gate1.submultiplicative.C7_sq']
+#   B q=2 lambda=100 failed: 19 checks (9 anchors, 4 monotonicities, 3 Kbar validity, gate2.C5,
+#     gate3.Cbar7_above_vartheta, complement_duality)
+#   C r=2 lambda=2 failed: 5 checks (4 monotonicities + gate3.C7_below_vartheta)
+
+# 5. Candidate outputs and shared v7 gate runs (gate exit code 2 = failed, expected):
+for c in annealed_entropy_500 tsallis_qlog_q2_l100 signed_ie_r2_l2; do
+  (cd "$W/candidates/$c" && python3 -B -W error evaluate.py > output.json)          # exit 0
+  python3 -B -W error "$R/checks/verify_candidate.py" \
+    --manifest "$W/candidates/$c/manifest.json" --json-out "$W/candidates/$c/gate_result.json" \
+    > "$W/candidates/$c/gate_stdout.txt" 2> "$W/candidates/$c/gate_stderr.txt"      # exit 2
+done
+# gate_result.json versions and results:
+#   annealed_entropy_500: gate_version 2026-12-20-v7, passed false, 42 checks, 6 failed
+#   tsallis_qlog_q2_l100: gate_version 2026-12-20-v7, passed false, 42 checks, 19 failed
+#   signed_ie_r2_l2:      gate_version 2026-12-20-v7, passed false, 42 checks, 5 failed
+# evaluator runtimes: 0.0586s, 0.1189s, 0.0671s (all well under 60s); exit_code 0.
+
+# 6. Final artifacts:
+#   script.py, output.json, run_log.txt, run_stderr.txt, README.md, submission.json, commands.log
+#   candidates/{annealed_entropy_500,tsallis_qlog_q2_l100,signed_ie_r2_l2}/
+#     manifest.json, evaluate.py, output.json, gate_result.json, gate_stdout.txt, gate_stderr.txt
+# No __pycache__, *.pyc, or binaries under $W. Only $W written.

@@ -1,0 +1,110 @@
+{
+  "agent": "p5-w16",
+  "pod": "pod5_lean",
+  "subteam": "formalization_gate_calibration",
+  "claim": "In Lean 4 (Mathlib-only, pure-kernel norm_num over Q), 48 named theorems establish exact rational arithmetic certificates around the Species 1/2 tournament gate thresholds: sqrt(5) brackets at 12/15/18 decimal digits with nesting; 13- and 15-digit brackets, exact reduced square/cube identities and square/cube comparisons for 33176672073940954/10^16; brackets and coarse bounds for 2109916264174742/10^15; the strict complement-squeeze inequality 7/(33176672073940954/10^16) > 2109916264174742/10^15 with exact reduced quotient; a rational conditional squeeze implication; and exact (3/7)^d local-conditioning baselines for d=4..7. No trigonometric identity or equality of a transcendental number to a rational is asserted.",
+  "status": "proved (Lean)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": [
+    "verify_thresholds.py"
+  ],
+  "outputs": [
+    "GateThresholdArithmetic.lean.compile.log",
+    "verify_thresholds.out"
+  ],
+  "files": [
+    "README.md",
+    "GateThresholdArithmetic.lean",
+    "GateThresholdArithmetic.lean.compile.log",
+    "verify_thresholds.py",
+    "verify_thresholds.out",
+    "submission.json"
+  ],
+  "lean_files": [
+    "GateThresholdArithmetic.lean"
+  ],
+  "lean_namespace": "GateThresholdArithmetic",
+  "theorems": [
+    "sqrt5_15dp_lower_sq_lt_five",
+    "sqrt5_15dp_upper_sq_gt_five",
+    "gate2_sqrt5_15dp_bracket",
+    "sqrt5_18dp_lower_sq_lt_five",
+    "sqrt5_18dp_upper_sq_gt_five",
+    "gate2_sqrt5_18dp_bracket",
+    "sqrt5_12dp_lower_sq_lt_five",
+    "sqrt5_12dp_upper_sq_gt_five",
+    "sqrt5_12dp_lt_15dp_lower",
+    "sqrt5_15dp_lower_lt_upper",
+    "sqrt5_15dp_lower_lt_18dp_lower",
+    "sqrt5_18dp_upper_lt_15dp_upper",
+    "sqrt5_15dp_upper_lt_12dp_upper",
+    "varthetaDec_pos",
+    "varthetaDec_gt_13dp",
+    "varthetaDec_lt_13dp",
+    "varthetaDec_gt_15dp",
+    "varthetaDec_lt_15dp",
+    "gate3_varthetaDec_15dp_bracket",
+    "varthetaDec_sq_eq",
+    "varthetaDec_cube_eq",
+    "varthetaDec_sq_gt_eleven",
+    "varthetaDec_sq_lt_eleven_01",
+    "varthetaDec_sq_gt_tight",
+    "varthetaDec_sq_lt_tight",
+    "varthetaDec_cube_gt_36",
+    "varthetaDec_cube_lt_37",
+    "varthetaDec_cube_gt_tight",
+    "varthetaDec_cube_lt_tight",
+    "gate3_varthetaDec_sq_bracket",
+    "gate3_varthetaDec_cube_bracket",
+    "secDec_pos",
+    "secDec_gt_lower",
+    "secDec_lt_upper",
+    "secDec_gt_coarse",
+    "secDec_lt_coarse",
+    "gate3_secDec_15dp_bracket",
+    "complement_squeeze_identity",
+    "complement_squeeze_strict",
+    "complement_squeeze_upper",
+    "secDec_mul_varthetaDec_lt_seven",
+    "gate3_complement_squeeze",
+    "complement_squeeze_conditional",
+    "species1_baseline_d4",
+    "species1_baseline_d5",
+    "species1_baseline_d6",
+    "species1_baseline_d7",
+    "species1_baselines_pos"
+  ],
+  "key_theorem_count": 48,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "compile": {
+    "command": "cd <pod5_lean>/staging && lake env lean <pod5_lean>/workers/p5-w16/GateThresholdArithmetic.lean",
+    "log": "GateThresholdArithmetic.lean.compile.log",
+    "exit_code": 0,
+    "axiom_audit_lines": 48,
+    "errors": 0,
+    "warnings": 0,
+    "forbidden_tokens_in_source": "none"
+  },
+  "numerical_check": {
+    "command": "python3 -B -W error verify_thresholds.py",
+    "output": "verify_thresholds.out",
+    "exit_code": 0,
+    "exact_fraction_checks": "40/40 PASS",
+    "high_precision_note": "110-digit Decimal Machin/Taylor series gives vartheta(C7)=3.317667207394095392733208298... and 1+sec(pi/7)=2.109916264174742382844389742...; V=33176672073940954/10^16 is above vartheta(C7) by 7.27e-18, S=2109916264174742/10^15 is below 1+sec(pi/7) by 3.83e-16, and S < 7/V < S+1e-15 with 7/V - S = 3.782229732340231e-16. Numerical evidence only, not Lean-proved."
+  },
+  "falsifier": "Any failed exact Fraction check in verify_thresholds.py, any failed lake env lean on GateThresholdArithmetic.lean, or any #print axioms line naming an axiom outside {propext, Classical.choice, Quot.sound}.",
+  "prior_art": {
+    "grep_over_ShannonC7": "No declaration uses 2236067977499789, 2236067977499790, 2109916264174742, 2109916264174741, or 2109916264174743; no prior sqrt(5) rational bracket. Existing ShannonC7/CubicBounds.lean proves lovaszThetaC7 < 3317667207395/10^12 via a trigonometric/cubic argument (different 12-digit constant, Mathlib+ShannonC7 proof, not pure rational arithmetic).",
+    "archive_search_status": "scripts/archive_search.py fails on this macOS workspace because REPO_ROOT is hardcoded to /home/callard/shannon (OSError Errno 45). Substituted a direct read-only FTS5 query of memory/ARCHIVE_INDEX.sqlite for 'rational', '223606', '3317667207395', '210991', 'sec pi rational'; hits were only the existing CubicBounds/MinrankLower rational upper bounds and generic Real.sqrt lemmas.",
+    "query_attempted": "gate thresholds sqrt5 vartheta rational bounds --lean"
+  },
+  "closed_bucket_check": {
+    "closest_buckets": [],
+    "why_not_closed": "Not a candidate upper-bound mechanism and not a proposed relaxation: this is a Mathlib-only exact-rational arithmetic lemma library that certifies the tournament gate's own decimal-threshold comparisons in Q. No closed engine from Buckets 1-28 (or any capacity bound) is claimed, invoked, or modified."
+  }
+}

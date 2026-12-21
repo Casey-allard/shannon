@@ -1,0 +1,30 @@
+{
+  "candidate_id": "P3-PHASE-KILL",
+  "species": "species1",
+  "claim": "Finite-level reproduction of the raw 3-point phase-coherence diagnostic (closed Bucket 22) on the five staged record codes: phase_coherence_eff = min over staged codes at d gives d4=0.351807, d5=0.240658, d6=0.110718, d7=0.094714 (M=3686; M=3670 gives 0.167129). The values numerically satisfy eff > (3/7)^d at d=5,6,7, but the mechanism is KILLED as a duplicate of closed Bucket 22: S3 = 7^{2d} M is a trivial identity for every 0/1 indicator and S3_abs outgrows S3 exponentially (10.558x surplus at d=7, M=3686), so no global-in-d phase-frustration bound exists.",
+  "definitions": "x is the 0/1 indicator on Z_7^d of a staged independent-set record code of size M; xhat is its unnormalised DFT xhat(chi) = sum_v x(v) exp(-2*pi*i*chi.v/7) (numpy fftn). S3 := sum_{a+b+c = 0 mod 7} xhat(a) xhat(b) xhat(c) = 7^{2d} M exactly for every 0/1 indicator (since x^3 = x pointwise). S3_abs := sum_{a+b+c = 0 mod 7} |xhat(a)| |xhat(b)| |xhat(c)|, computed as sum_a f(a) conv(-a) with f = |xhat| and cyclic convolution conv(a) = sum_b f(b) f(a-b) = ifftn(fftn(f)^2); direct O(7^{2d}) summation at d=4 and d=5 matches to <= 6e-16 relative residual. eff := S3 / S3_abs in [0,1]. phase_coherence_eff at dimension d := min over the staged record codes at d: d4 M=108, d5 M=367, d6 M=1109, d7 min(M=3670, M=3686). All numbers are finite-level numerical; no all-d theorem is claimed and the direction higher_is_better is only the Species-1 gate contract orientation (smaller eff means stronger phase frustration).",
+  "metric_name": "phase_coherence_eff",
+  "direction": "higher_is_better",
+  "script": "evaluate.py",
+  "source": {
+    "pod": "pod3_globald",
+    "agent": "p3-w15"
+  },
+  "status": "killed",
+  "killed_duplicate_of_bucket": 22,
+  "novelty": {
+    "closest_buckets": [22],
+    "why_not_any_closed_bucket": "KILLED AS DUPLICATE OF CLOSED BUCKET 22, not a survivor and not a novel obstruction. This candidate only re-packages Bucket 22's raw three-point S3/S3_abs phase-coherence efficiency: S3 = 7^{2d} M is an exact identity for every 0/1 indicator (independent or not), and S3_abs is an unconstrained absolute-mass normaliser that outgrows S3 exponentially (7-12x surplus at d=6,7), so raw phase-frustration bounds fail. The closed assumption it would need to break is exactly the one Bucket 22 already killed: that raw 3-point efficiency transfers to a global-in-d obstruction.",
+    "prior_art_queries": [
+      "scripts/archive_search.py \"phase coherence S3 efficiency cubic Fourier three-point\" (tool error: hardcoded REPO_ROOT=/home/callard/shannon/.agents/state does not exist on this macOS copy; fell back to read-only SQLite FTS5 on memory/ARCHIVE_INDEX.sqlite)",
+      "archive FTS5: \"phase\" AND \"coherence\" AND \"efficiency\"",
+      "archive FTS5: \"phase\" AND \"frustration\"",
+      "archive FTS5: \"cubic\" AND \"booleanity\"",
+      "archive FTS5: exp122 OR exp123",
+      "archive FTS5: \"S3\" AND \"efficiency\"",
+      "archive FTS5: \"S3_abs\" OR \"S_{3,abs}\" OR \"S3abs\"",
+      "archive FTS5: \"three-point\" AND \"Fourier\" AND \"indicator\"",
+      "direct grep: S3_abs|phase coherence|phase-coherence|phase_coherence|cubic booleanity|three-point S3"
+    ]
+  }
+}

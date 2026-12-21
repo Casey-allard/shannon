@@ -1,0 +1,46 @@
+{
+  "agent": "p1a-w1",
+  "pod": "pod1_transplant",
+  "subteam": "additive_combinatorics",
+  "round": 2,
+  "workstream": "refutation_audit",
+  "candidate_refuted": "P2-W22-MS-QUAD-47",
+  "claim": "Independent refutation audit: the verified co-homomorphism P6 <= Kbar_3 (homomorphism bar(P6)->K3 given by colour classes {0,1},{2,3},{4,5}) together with exact rational values phi(P6)=201/61 > 3=phi(Kbar_3) violates co-homomorphism monotonicity; shared gate v7 on the read-only Round-1 manifest exits 2 with passed=false and sole failed check gate0.monotonicity.P6_le_Kbar_3, so P2-W22-MS-QUAD-47 is refuted as a Vrana spectral point.",
+  "status": "refuted",
+  "status_explanation": "The Round-1 candidate P2-W22-MS-QUAD-47 is refuted by an explicit co-homomorphism and exact rational arithmetic plus the shared gate v7 failure. This submission is a refutation/stand-down audit, not a candidate.",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": [
+    "script.py"
+  ],
+  "outputs": [
+    "output.json",
+    "gate_v7_result.json",
+    "cohomomorphism_witness.json"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "script.py",
+    "output.json",
+    "gate_v7_result.json",
+    "cohomomorphism_witness.json"
+  ],
+  "falsifier": "If f=(0,0,1,1,2,2) failed to map every edge of bar(P6) to an edge of K3, or if exact q_{4/7}(P6) were not 61/201 and q_{4/7}(Kbar_3) not 1/3, or if gate v7 did not report passed=false with the sole failed check gate0.monotonicity.P6_le_Kbar_3, the refutation would fail. Rerun script.py offline to check all three.",
+  "closed_bucket_check": {
+    "closest_buckets": [1, 3, 9, 21],
+    "why_not_closed": "This is a refutation/stand-down audit of the Round-1 candidate P2-W22-MS-QUAD-47, not a candidate or new engine. The closest buckets recorded for that candidate in its Round-1 manifest are [1,3,9,21] (Motzkin-Straus/quadratic/Parseval-related families); no bucket is reopened here. The refutation is purely structural: it violates the Vrana co-homomorphism monotonicity axiom along the verified relation P6 <= Kbar_3."
+  },
+  "key_findings": [
+    "Co-homomorphism witness: f:{0,...,5}->{0,1,2}, f=(0,0,1,1,2,2) maps every one of the 10 edges of bar(P6) to an edge of K3=bar(Kbar_3); colour classes are {0,1},{2,3},{4,5}. Hence P6 <= Kbar_3.",
+    "Exact KKT support enumeration over Fraction: q_{4/7}(P6)=61/201 (63/63 nonempty supports checked, 0 singular), phi(P6)=201/61; q_{4/7}(Kbar_3)=1/3 (7/7 supports checked, 0 singular), phi(Kbar_3)=3. Exact excess 201/61-3=18/61>0.",
+    "Round-1 output.json reports P6=3.295081967213115 and Kbar_3=3.0, matching exact 201/61 and 3 to <1e-12; reported difference +0.295081967213115.",
+    "Shared gate v7 (checks/verify_candidate.py, sha256 428ac55187d00454b28110b98a46e638d3e57de164c382c2a1875ca41b5313d8): fresh rerun exit code 2, gate_version 2026-12-20-v7, passed=false, 42 checks, exactly one failed: gate0.monotonicity.P6_le_Kbar_3, observed {Kbar_3:3.0, P6:3.295081967213115}, required 'P6 <= Kbar_3 (verified co-homomorphism)'.",
+    "Round-1 gate v6 passed the candidate because v6 lacked this co-homomorphism monotonicity check; gate v7 adds it.",
+    "Saved captured gate output gate_v7_result.json has sha256 80d1468dc8a70e2b17c5c638b14f418b900340978d1b7d223a6bcd216c7f49c0; script.py reruns v7 to a temporary file and confirms identical static fields."
+  ],
+  "caveats": [
+    "Round-1 files and git were not modified. The gate v7 rerun used the Round-1 manifest read-only and wrote only under runs/round2/refutation_audit/p1a-w1/ (and a temporary file).",
+    "PO-2 search was stopped per lead; partial PO-2 artifacts (including an independent exact counterexample to submultiplicativity for the 2-blow-up of C5) are left in runs/round2/po2_msquad/contrib/p1a-w1/ but are not part of this refutation audit and no proof is claimed from them."
+  ]
+}

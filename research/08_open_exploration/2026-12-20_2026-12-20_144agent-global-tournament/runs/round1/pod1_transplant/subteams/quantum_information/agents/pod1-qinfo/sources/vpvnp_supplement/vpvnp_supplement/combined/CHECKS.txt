@@ -1,0 +1,270 @@
+CHECKS for combined/, 2026-11-27 18:01 CET, host Darwin arm64, Lake version 5.0.0-src+5045d00 (Lean version 4.34.1), toolchain leanprover/lean4:v4.34.1
+Mathlib rev: d13f23b723b8a846827a245b89c10fc7d3f11612
+
+=== 1. lake build Combined
+(full output in logs/checks_build.log; 179 progress lines, 1400 warnings, of which 1327 are deprecations (if_neg 535, if_pos 470, dif_pos 102, if_true 94, if_false 66, dif_neg 38, others 22), the rest linter notes; 0 error lines)
+Build completed successfully (9339 jobs).
+exit=0
+
+=== 2. /usr/bin/grep -rn 'sorry\|admit\|^axiom \|native_decide' Nc Ov Paper NS1 Explicit Combined Bridge
+grep exit=1 (1 = no match)
+positive control: lines starting with a theorem or lemma declaration in the same directories:
+3283
+positive control 2: the word 'theorem' anywhere: 3280
+
+=== 3. lake env lean Combined/Axioms.lean
+Combined.perm_explicit : ∀ (K : Type) [inst : Field K],
+  (∀ (d : ℕ), OAI.Hierarchy.HasSpectralFlat K d) →
+    (2 : K) ≠ (0 : K) →
+      ∀ m ≥ (2 : ℕ) ^ (43200 : ℕ),
+        ∀ (s : ℕ),
+          Nc.Computes (Nc.genPerm K m) s → (2 : ℝ) ^ (Real.logb (2 : ℝ) ↑m ^ (4 / 3 : ℝ) / (1600 : ℝ) ^ (2 : ℕ)) < ↑s
+Combined.hc_explicit : ∀ (K : Type) [inst : Field K],
+  (∀ (d : ℕ), OAI.Hierarchy.HasSpectralFlat K d) →
+    ∀ m ≥ (2 : ℕ) ^ (15901400 : ℕ),
+      ∀ (s : ℕ),
+        Nc.Computes (Nc.genHC K m) s → (2 : ℝ) ^ (Real.logb (2 : ℝ) ↑m ^ (4 / 3 : ℝ) / (1600 : ℝ) ^ (2 : ℕ)) < ↑s
+Combined.perm_approx_explicit : ∀ (K : Type) [inst : Field K],
+  (∀ (d : ℕ), OAI.Hierarchy.HasSpectralFlat K d) →
+    (2 : K) ≠ (0 : K) →
+      ∀ m ≥ (2 : ℕ) ^ (43200 : ℕ),
+        ∀ (s : ℕ),
+          Nc.Approximates (Nc.genPerm K m) s →
+            (2 : ℝ) ^ (Real.logb (2 : ℝ) ↑m ^ (4 / 3 : ℝ) / (1600 : ℝ) ^ (2 : ℕ)) < ↑s
+Combined.hc_approx_explicit : ∀ (K : Type) [inst : Field K],
+  (∀ (d : ℕ), OAI.Hierarchy.HasSpectralFlat K d) →
+    ∀ m ≥ (2 : ℕ) ^ (15901400 : ℕ),
+      ∀ (s : ℕ),
+        Nc.Approximates (Nc.genHC K m) s → (2 : ℝ) ^ (Real.logb (2 : ℝ) ↑m ^ (4 / 3 : ℝ) / (1600 : ℝ) ^ (2 : ℕ)) < ↑s
+Combined.flat_of_flats : ∀ (K : Type) [inst : Field K], (∀ (d : ℕ), OAI.Hierarchy.HasSpectralFlat K d) → Paper.Flat K
+'Combined.perm_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Combined.hc_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Combined.perm_approx_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Combined.hc_approx_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Combined.flat_of_flats' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+
+=== 4a. lake env lean Combined/DefCone.lean (definitional cone of T1-T5 inside Anthropic's files)
+CONE	Nc.Approximates	Nc.Rate.Defs	24	28
+CONE	Nc.Computes	Nc.LowDegree	29	31
+CONE	Nc.Flag.CaseOne	Nc.Flag.Cases	16	19
+CONE	Nc.IsStep	Nc.LowDegree	24	27
+CONE	Nc.Price.IsPrice	Nc.Price.Basic	73	75
+CONE	Nc.Price.Prices	Nc.Price.Basic	30	31
+CONE	Nc.Price.specCone	Nc.Price.Basic	26	28
+CONE	Nc.genHC	Nc.Rate.Defs	32	34
+CONE	Nc.genPerm	Nc.PermValiant	59	61
+CONE	Ov.Spec	Ov.Core.Tensor	98	106
+CONE	Ov.Spec.F	Ov.Core.Tensor	102	102
+CONE	Ov.Spec.e	Ov.Core.Tensor	112	113
+CONE	Ov.Spec.e._proof_1	Ov.Core.Tensor	112	113
+CONE	Ov.Spec.mk	Ov.Core.Tensor	101	101
+CONE	Ov.Ten	Ov.Core.Tensor	21	27
+CONE	Ov.Ten.Loc	Ov.Core.Tensor	35	36
+CONE	Ov.Ten.SumRestr	Ov.Core.Tensor	45	48
+CONE	Ov.Ten.app	Ov.Core.Tensor	38	40
+CONE	Ov.Ten.dec	Ov.Core.Tensor	26	26
+CONE	Ov.Ten.fin	Ov.Core.Tensor	25	25
+CONE	Ov.Ten.instMul	Ov.Core.Tensor	65	65
+CONE	Ov.Ten.instOne	Ov.Core.Tensor	58	58
+CONE	Ov.Ten.mk	Ov.Core.Tensor	23	23
+CONE	Ov.Ten.mul	Ov.Core.Tensor	60	63
+CONE	Ov.Ten.one	Ov.Core.Tensor	53	56
+CONE	Ov.Ten.push	Ov.Core.Tensor	77	81
+CONE	Ov.Ten.push._proof_1	Ov.Core.Tensor	77	81
+CONE	Ov.Ten.unit	Ov.Core.Tensor	83	86
+CONE	Ov.Ten.val	Ov.Core.Tensor	27	27
+CONE	Ov.Ten.wire	Ov.Core.Tensor	88	90
+CONE	Ov.Ten.ι	Ov.Core.Tensor	24	24
+CONE	Paper.Flat	Paper.Alternative	40	41
+TOTAL	32
+exit=0
+
+=== 4b. uv run port_diff.py ../explicit_threshold/vp-vnp --oai <openai/math lean/ at 3344da5> --cone logs/defcone.log
+    (openai clone: /private/tmp/claude-501/-Users-szeider-work-eth/8fd76555-d63c-410e-ad27-a9e55267634a/scratchpad/bridgeprobe/openai/lean)
+OpenAI: 93 vendored files, byte-identical: 93
+Anthropic and Explicit: 321 files
+Anthropic and Explicit: byte-identical files: 304, changed files: 17
+changed lines (max of the two sides per hunk, a hunk shared by two declarations counted for each): 43; by kind: proof 27, statement 14, definition 2, context 0, doc 0
+changed declarations: proof 19, statement 12, definition 2, context 0, doc 0
+
+== proof changes (19 declarations)
+  Nc/Acc/ApproxMain.lean: NS1.ordGE_sum_coeff_sub  [orig 87-87 / new 87-87]
+  Nc/CaseI/Multi.lean: Nc.CaseI.cf_add  [orig 63-63 / new 63-63]
+  Nc/End/ApproxThm.lean: Nc.Approximates.substitute_affine  [orig 70-70 / new 70-70]
+  Nc/End/Thm.lean: NS1.totalDegree_aeval_le  [orig 110-110 / new 110-110]
+  Nc/Price/BorderFew.lean: Nc.Price.pow_le_few  [orig 187-187 / new 187-187]
+  Nc/Rate/Circuit.lean: Nc.Approximates.aeval  [orig 37-38 / new 37-38, orig 41-41 / new 41-41, orig 45-46 / new 45-46, orig 48-48 / new 48-48, orig 50-50 / new 50-50]
+  Nc/Rate/Truncate.lean: Nc.Approximates.exists_laurentPolynomial  [orig 248-248 / new 248-248]
+  Nc/Rate/Truncate.lean: Nc.OrdGe.add  [orig 129-129 / new 129-129]
+  Ov/Core/Wire.lean: Ov.Spec.push_le_move  [orig 72-72 / new 72-72]
+  Paper/Approximate.lean: Paper.coeff_toLaurent_natCast  [orig 55-55 / new 55-55]
+  Paper/Approximate.lean: Paper.flat_rate_approximating  [orig 223-223 / new 223-223]
+  Paper/Approximate.lean: Paper.thm_approx  [orig 280-280 / new 280-280]
+  Paper/Crossing.lean: Paper.prop_crossing_cut  [orig 37-37 / new 37-37]
+  Paper/Extension.lean: Paper.prop_extend_lower  [orig 80-80 / new 80-80]
+  Paper/Extension.lean: Paper.prop_extend_product  [orig 38-38 / new 38-38]
+  Paper/LowDegChains.lean: Paper.lem_lowdeg_chains  [orig 85-85 / new 85-85]
+  Paper/States.lean: Paper.lem_count_sets  [orig 70-70 / new 70-70]
+  Paper/Transfer.lean: Paper.lem_transfer  [orig 27-27 / new 27-27]
+  Paper/Transfer.lean: Paper.lem_transfer_approx  [orig 47-47 / new 47-47, orig 55-55 / new 55-55, orig 66-66 / new 66-66]
+
+== doc changes (0 declarations)
+
+== statement changes (12 declarations), in full
+  Nc/Acc/ApproxMain.lean: NS1.ordGE_line_coeff  [orig 49-49 / new 49-49]
+      @@ orig 49-49 / combined 49-49
+        theorem ordGE_line_coeff {σ : Type} {u : σ → E[T;T⁻¹]} (hu : ∀ i, OrdGE 0 (u i))
+      -     {r : MvPolynomial σ E[T;T⁻¹]} (hr : ∀ d, OrdGE 1 (MvPolynomial.coeff d r)) (i : ℕ) :
+      +     {r : MvPolynomial σ E[T;T⁻¹]} (hr : ∀ d, OrdGE 1 (r.coeff d)) (i : ℕ) :
+  Nc/Acc/ApproxMain.lean: NS1.ordGE_sum_coeff_sub  [orig 81-81 / new 81-81]
+      @@ orig 81-81 / combined 81-81
+            {p : MvPolynomial (Fin N × Option Bool) E[T;T⁻¹]}
+      -     (hp : ∀ e (i : ℤ), i ≤ 0 → (MvPolynomial.coeff e p).coeff i = if i = 0 then MvPolynomial.coeff e f else 0)
+      +     (hp : ∀ e (i : ℤ), i ≤ 0 → (p.coeff e).coeff i = if i = 0 then f.coeff e else 0)
+  Nc/PermCoeff.lean: Nc.coeff_ones_congr  [orig 132-132 / new 132-132]
+      @@ orig 132-132 / combined 132-132
+            (h : Ideal.Quotient.mk (sqIdeal R C) p = Ideal.Quotient.mk (sqIdeal R C) q) :
+      -     coeff (ones C) p = coeff (ones C) q := by
+      +     p.coeff (ones C) = q.coeff (ones C) := by
+  Nc/PermCoeff.lean: Nc.coeff_ones_of_mem  [orig 122-122 / new 122-122]
+      @@ orig 122-122 / combined 122-122
+        
+      - theorem coeff_ones_of_mem {p : MvPolynomial C R} (h : p ∈ sqIdeal R C) : coeff (ones C) p = 0 := by
+      + theorem coeff_ones_of_mem {p : MvPolynomial C R} (h : p ∈ sqIdeal R C) : p.coeff (ones C) = 0 := by
+  Nc/PermCoeff.lean: Nc.coeff_ones_prod  [orig 63-63 / new 63-63]
+      @@ orig 63-63 / combined 63-63
+        theorem coeff_ones_prod (w : N → κ → R) (g : N → κ → J → C) :
+      -     coeff (ones C) (∏ i, ∑ a, MvPolynomial.C (w i a) * ∏ j, (X (g i a j) : MvPolynomial C R)) =
+      +     (∏ i, ∑ a, MvPolynomial.C (w i a) * ∏ j, (X (g i a j) : MvPolynomial C R)).coeff (ones C) =
+  Nc/PermCoeff.lean: Nc.permanent_eq_coeff  [orig 97-97 / new 97-97]
+      @@ orig 97-97 / combined 97-97
+        theorem permanent_eq_coeff [DecidableEq C] (M : Matrix C C R) :
+      -     M.permanent = coeff (ones C) (∏ i, ∑ j, MvPolynomial.C (M i j) * (X j : MvPolynomial C R)) := by
+      +     M.permanent = (∏ i, ∑ j, MvPolynomial.C (M i j) * (X j : MvPolynomial C R)).coeff (ones C) := by
+  Nc/PermGrid.lean: Nc.gridMatrix_permanent_aux  [orig 161-162 / new 161-162]
+      @@ orig 161-162 / combined 161-162
+        theorem gridMatrix_permanent_aux (h : R) (hh : h * 2 = 1) (σ ρ : Equiv.Perm N) (W : N → Bool → Bool → R) :
+      -     (gridMatrix h σ ρ W).permanent = coeff (ones (N × Option Bool))
+      -       (∏ n, ∑ a, MvPolynomial.C (wt ρ W n a) * ∏ j, (X (slot σ ρ n a j) : MvPolynomial (N × Option Bool) R)) := by
+      +     (gridMatrix h σ ρ W).permanent =
+      +       (∏ n, ∑ a, MvPolynomial.C (wt ρ W n a) * ∏ j, (X (slot σ ρ n a j) : MvPolynomial (N × Option Bool) R)).coeff (ones (N × Option Bool)) := by
+  Nc/Rate/Truncate.lean: Nc.Approximates.exists_laurentPolynomial  [orig 243-243 / new 243-243]
+      @@ orig 243-243 / combined 243-243
+            ∃ p : MvPolynomial X (LaurentPolynomial F), Computes p s ∧
+      -       ∀ (d : X →₀ ℕ) (i : ℤ), i ≤ 0 → (coeff d p).coeff i = if i = 0 then coeff d f else 0 := by
+      +       ∀ (d : X →₀ ℕ) (i : ℤ), i ≤ 0 → (p.coeff d).coeff i = if i = 0 then f.coeff d else 0 := by
+  Nc/Rate/Truncate.lean: Nc.Approximates.of_laurentPolynomial  [orig 252-252 / new 252-252]
+      @@ orig 252-252 / combined 252-252
+        theorem Approximates.of_laurentPolynomial {f : MvPolynomial X F} {p : MvPolynomial X (LaurentPolynomial F)}
+      -     (hp : Computes p s) (h : ∀ (d : X →₀ ℕ) (i : ℤ), i ≤ 0 → (coeff d p).coeff i = if i = 0 then coeff d f else 0) :
+      +     (hp : Computes p s) (h : ∀ (d : X →₀ ℕ) (i : ℤ), i ≤ 0 → (p.coeff d).coeff i = if i = 0 then f.coeff d else 0) :
+  Paper/Approximate.lean: Paper.approx_rate_closed  [orig 253-253 / new 253-253]
+      @@ orig 253-253 / combined 253-253
+            ∃ m₀ : ℕ, ∀ m ≥ m₀, ∀ s, ∀ P : MvPolynomial (Fin m × Fin m) (LaurentPolynomial K), Computes P s →
+      -       (∀ d, (∀ i : ℤ, i < 0 → (coeff d P).coeff i = 0) ∧ (coeff d P).coeff 0 = coeff d (G m)) →
+      +       (∀ d, (∀ i : ℤ, i < 0 → (P.coeff d).coeff i = 0) ∧ (P.coeff d).coeff 0 = (G m).coeff d) →
+  Paper/Approximate.lean: Paper.def_approx  [orig 30-30 / new 30-30]
+      @@ orig 30-30 / combined 30-30
+            Approximates f s ↔ ∃ p : MvPolynomial X (LaurentSeries F), Computes p s ∧
+      -       ∀ d : X →₀ ℕ, (∀ i : ℤ, i < 0 → (coeff d p).coeff i = 0) ∧ (coeff d p).coeff 0 = coeff d f := by
+      +       ∀ d : X →₀ ℕ, (∀ i : ℤ, i < 0 → (p.coeff d).coeff i = 0) ∧ (p.coeff d).coeff 0 = f.coeff d := by
+  Paper/Transfer.lean: Paper.lem_transfer_approx  [orig 44-45 / new 44-45]
+      @@ orig 44-45 / combined 44-45
+            ∃ P : MvPolynomial X (LaurentPolynomial KK), Computes P s ∧
+      -       ∀ d : X →₀ ℕ, (∀ i : ℤ, i < 0 → (coeff d P).coeff i = 0) ∧
+      -         (coeff d P).coeff 0 = coeff d (MvPolynomial.map (Int.castRingHom KK) q) := by
+      +       ∀ d : X →₀ ℕ, (∀ i : ℤ, i < 0 → (P.coeff d).coeff i = 0) ∧
+      +         (P.coeff d).coeff 0 = (MvPolynomial.map (Int.castRingHom KK) q).coeff d := by
+
+== definition changes (2 declarations), in full
+  Nc/Rate/Defs.lean: Nc.Approximates  [orig 28-28 / new 28-28]
+      @@ orig 28-28 / combined 28-28
+          ∃ p : MvPolynomial X (LaurentSeries F), Computes p s ∧
+      -     ∀ (d : X →₀ ℕ) (i : ℤ), i ≤ 0 → (coeff d p).coeff i = if i = 0 then coeff d f else 0
+      +     ∀ (d : X →₀ ℕ) (i : ℤ), i ≤ 0 → (p.coeff d).coeff i = if i = 0 then f.coeff d else 0
+  Nc/Rate/Truncate.lean: Nc.OrdGe  [orig 121-121 / new 121-121]
+      @@ orig 121-121 / combined 121-121
+        def OrdGe (n : ℤ) (u : MvPolynomial X (LaurentSeries F)) : Prop :=
+      -   ∀ (d : X →₀ ℕ) (i : ℤ), i < n → (coeff d u).coeff i = 0
+      +   ∀ (d : X →₀ ℕ) (i : ℤ), i < n → (u.coeff d).coeff i = 0
+
+== context changes (0 declarations), in full
+
+== definitional cone of the final statements: 32 Anthropic declarations
+  Nc.Approximates: Nc/Rate/Defs.lean orig 28-28 / new 28-28
+      -     ∀ (d : X →₀ ℕ) (i : ℤ), i ≤ 0 → (coeff d p).coeff i = if i = 0 then coeff d f else 0
+      +     ∀ (d : X →₀ ℕ) (i : ℤ), i ≤ 0 → (p.coeff d).coeff i = if i = 0 then f.coeff d else 0
+cone declarations textually identical to the originals: 31 of 32
+
+NOT OK
+  cone: Nc.Approximates (Nc/Rate/Defs.lean:24-28) differs from the original: lines [28] changed
+exit=1
+
+==================================================================
+CHECKS for Combined/AllSizes.lean (every m >= 2), 2026-11-27 19:40 CET, host Darwin arm64, Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
+
+=== AS1. lake build Combined (roots Combined.Main, Combined.AllSizes)
+(full output in logs/build_AllSizes.log; 1400 warning lines, none in Combined/AllSizes.lean: 0 mentions apart from the build line; 0 error lines)
+✔ [9339/9340] Built Combined.AllSizes (17s)
+Build completed successfully (9340 jobs).
+exit=0
+
+=== AS2. /usr/bin/grep -rnE 'sorry|admit|^axiom |native_decide' Combined/
+grep exit=1 (1 = no match)
+positive control: /usr/bin/grep -rc 'theorem' Combined/
+Combined/DefCone.lean:0
+Combined/Axioms.lean:1
+Combined/Main.lean:8
+Combined/AllSizes.lean:16
+
+=== AS3. lake env lean Combined/Axioms.lean (new part; the five earlier statements are printed unchanged before it)
+Combined.perm_all : ∀ (K : Type) [inst : Field K],
+  (∀ (d : ℕ), OAI.Hierarchy.HasSpectralFlat K d) →
+    (2 : K) ≠ (0 : K) →
+      ∀ m ≥ (2 : ℕ),
+        ∀ (s : ℕ),
+          Nc.Computes (Nc.genPerm K m) s → (2 : ℝ) ^ (Real.logb (2 : ℝ) ↑m ^ (4 / 3 : ℝ) / (1600 : ℝ) ^ (2 : ℕ)) < ↑s
+Combined.hc_all : ∀ (K : Type) [inst : Field K],
+  (∀ (d : ℕ), OAI.Hierarchy.HasSpectralFlat K d) →
+    ∀ m ≥ (2 : ℕ),
+      ∀ (s : ℕ),
+        Nc.Computes (Nc.genHC K m) s → (2 : ℝ) ^ (Real.logb (2 : ℝ) ↑m ^ (4 / 3 : ℝ) / (1600 : ℝ) ^ (2 : ℕ)) < ↑s
+Combined.perm_approx_all : ∀ (K : Type) [inst : Field K],
+  (∀ (d : ℕ), OAI.Hierarchy.HasSpectralFlat K d) →
+    (2 : K) ≠ (0 : K) →
+      ∀ m ≥ (2 : ℕ),
+        ∀ (s : ℕ),
+          Nc.Approximates (Nc.genPerm K m) s →
+            (2 : ℝ) ^ (Real.logb (2 : ℝ) ↑m ^ (4 / 3 : ℝ) / (1600 : ℝ) ^ (2 : ℕ)) < ↑s
+Combined.hc_approx_all : ∀ (K : Type) [inst : Field K],
+  (∀ (d : ℕ), OAI.Hierarchy.HasSpectralFlat K d) →
+    ∀ m ≥ (2 : ℕ),
+      ∀ (s : ℕ),
+        Nc.Approximates (Nc.genHC K m) s → (2 : ℝ) ^ (Real.logb (2 : ℝ) ↑m ^ (4 / 3 : ℝ) / (1600 : ℝ) ^ (2 : ℕ)) < ↑s
+@Combined.card_vars_le : ∀ {F : Type u_1} {σ : Type u_2} [inst : CommSemiring F] [Nontrivial F] {p : MvPolynomial σ F}
+  {s : ℕ}, Nc.Computes p s → p.vars.card ≤ s
+@Combined.card_vars_le_of_approximates : ∀ {K : Type u_1} {X : Type u_2} [inst : Field K] {f : MvPolynomial X K}
+  {s : ℕ}, Nc.Approximates f s → f.vars.card ≤ s
+'Combined.perm_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Combined.hc_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Combined.perm_approx_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Combined.hc_approx_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Combined.card_vars_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Combined.card_vars_le_of_approximates' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+
+=== AS4. cluster_step/Combined/Final.lean, new theorems typechecked locally: the four *_all_every_field declarations copied verbatim after 'import Combined.AllSizes' with flats_every_field as a section variable (the real one needs OAI.Hierarchy.PrimeFlats, not in this tree)
+Combined.perm_all_every_field : (∀ (K : Type) [inst : Field K] (d : ℕ), OAI.Hierarchy.HasSpectralFlat K d) →
+  ∀ (K : Type) [inst : Field K],
+    2 ≠ 0 → ∀ m ≥ 2, ∀ (s : ℕ), Nc.Computes (Nc.genPerm K m) s → 2 ^ (Real.logb 2 ↑m ^ (4 / 3) / 1600 ^ 2) < ↑s
+Combined.hc_all_every_field : (∀ (K : Type) [inst : Field K] (d : ℕ), OAI.Hierarchy.HasSpectralFlat K d) →
+  ∀ (K : Type) [inst : Field K],
+    ∀ m ≥ 2, ∀ (s : ℕ), Nc.Computes (Nc.genHC K m) s → 2 ^ (Real.logb 2 ↑m ^ (4 / 3) / 1600 ^ 2) < ↑s
+Combined.perm_approx_all_every_field : (∀ (K : Type) [inst : Field K] (d : ℕ), OAI.Hierarchy.HasSpectralFlat K d) →
+  ∀ (K : Type) [inst : Field K],
+    2 ≠ 0 → ∀ m ≥ 2, ∀ (s : ℕ), Nc.Approximates (Nc.genPerm K m) s → 2 ^ (Real.logb 2 ↑m ^ (4 / 3) / 1600 ^ 2) < ↑s
+Combined.hc_approx_all_every_field : (∀ (K : Type) [inst : Field K] (d : ℕ), OAI.Hierarchy.HasSpectralFlat K d) →
+  ∀ (K : Type) [inst : Field K],
+    ∀ m ≥ 2, ∀ (s : ℕ), Nc.Approximates (Nc.genHC K m) s → 2 ^ (Real.logb 2 ↑m ^ (4 / 3) / 1600 ^ 2) < ↑s
+exit=0

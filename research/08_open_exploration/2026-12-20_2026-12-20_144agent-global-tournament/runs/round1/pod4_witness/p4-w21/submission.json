@@ -1,0 +1,35 @@
+{
+  "agent": "p4-w21",
+  "pod": "pod4_witness",
+  "subteam": "witness_fourier_diagnostics",
+  "claim": "Reproduced direct Fourier B0 and S3 diagnostics on record codes (all 7 witness files pass an exact bitmask zero-conflict verifier): B0 share excl DC is 6.929% (d=4,108), 5.993% (d=5,367), 3.869% (d=6,1109), 2.046% (d=7,3686), 1.925% (d=7,3670), i.e. 3.10-4.93x below (5/7)^d; S3 efficiency is 0.352, 0.241, 0.111, 0.0947, 0.186 (d=7 3686 matches the claimed ~0.1003 / ~10.6x S3_abs surplus within 5.6% relative); Re S3_tot = N^2 M is an exact universal identity for every 0-1 indicator. Rank-deficient linear subgroup codes (d=5 rank3 M=343; d=7 rank4 M=2401) have exact phase efficiency 1 and higher B0 shares (12.5%, 7.02%), so the record S3/B0 profile is NOT universal for large independent sets.",
+  "status": "numerical",
+  "status_by_component": {
+    "exact_zero_conflict_verification_of_all_witness_sets": "computer-assisted (exact arithmetic)",
+    "S3_identity_and_subgroup_Fourier_support": "proved (written proof)",
+    "S3_and_B0_float_diagnostics": "numerical"
+  },
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": ["script.py"],
+  "outputs": ["output.json", "captured_output.txt"],
+  "files": [
+    "README.md",
+    "submission.json",
+    "script.py",
+    "output.json",
+    "captured_output.txt",
+    "witnesses/record_d4_108.txt",
+    "witnesses/record_d5_367.txt",
+    "witnesses/record_d6_1109.txt",
+    "witnesses/record_d7_3686.txt",
+    "witnesses/record_d7_3670.txt",
+    "witnesses/linear_d5_rank3_343.txt",
+    "witnesses/linear_d7_rank4_2401.txt"
+  ],
+  "falsifier": "Run `CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 python3 -B -W error script.py`. The main numerical claims are falsified if: (i) any listed witness has conflicting_pair_count > 0; (ii) the d=7 M=3686 full S3 efficiency is 0.1003 exactly rather than the computed 0.094714 (claimed value is only approximate/reproduced to 5.6% relative); (iii) the d=4,5,6,7 B0 excl-DC shares all lie in 1.75-2.05% (computed 6.93%, 5.99%, 3.87%, 2.05%); or (iv) either exact linear subgroup code fails to have S3 efficiency 1 and S3_abs = S3_tot.",
+  "closed_bucket_check": {
+    "closest_buckets": [22, 18],
+    "why_not_closed": "This is a diagnostic reproduction and falsification test of the Bucket 22 S3/B0 observables, not a re-proposal of any closed upper-bound engine. It provides exact verified witnesses and shows the record S3/B0 profile is not universal; no asymptotic upper bound is claimed."
+  }
+}

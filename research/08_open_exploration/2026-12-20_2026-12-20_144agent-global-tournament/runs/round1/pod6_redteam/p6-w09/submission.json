@@ -1,0 +1,30 @@
+{
+  "agent": "p6-w09",
+  "pod": "pod6_redteam",
+  "subteam": "redteam",
+  "claim": "Machine-readable bucket-signature database covering all 28 buckets (exact names and map rows 20-47) and the five auto-rejected families, with 329 case-insensitive regex patterns (9-16 per bucket), 198 negative controls, and 28 crafted positive probes; validation passes 24/24 exact checks with zero residual cross-confusion.",
+  "status": "computer-assisted (exact arithmetic)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": [
+    "script.py",
+    "validate_signatures.py",
+    "generate_bucket_signatures.py"
+  ],
+  "outputs": [
+    "output.json"
+  ],
+  "files": [
+    "bucket_signatures.json",
+    "README.md"
+  ],
+  "falsifier": "From the repository root run: CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 python3 -B -W error research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod6_redteam/p6-w09/script.py ; any failed check (name byte mismatch against checks/exclusion_buckets.json, regex compile error, bucket with <4 patterns, probe not strictly highest on its own bucket, negative-control self-match, map-line mismatch, generic-term violation, or uncovered/inconsistent auto-rejected family) exits non-zero and lists the witness under failures in stdout/output.json.",
+  "closed_bucket_check": {
+    "closest_buckets": [
+      27,
+      3,
+      16
+    ],
+    "why_not_closed": "Meta-artifact, not a mathematical candidate: it is the duplicate-detection signature database that encodes Buckets 1-28 and the five auto-rejected families (27 fixed-level Lasserre/Terwilliger, 3 l2/Hilbert, 16 field/submodular Haemers as anchors). It proposes no bound and breaks no closed assumption; it is the tool by which closed-bucket duplicates are flagged."
+  }
+}

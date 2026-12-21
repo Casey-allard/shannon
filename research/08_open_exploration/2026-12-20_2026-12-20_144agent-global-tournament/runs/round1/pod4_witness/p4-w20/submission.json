@@ -1,0 +1,82 @@
+{
+  "agent": "p4-w20",
+  "pod": "pod4_witness",
+  "subteam": "additive_energy_and_gowers_u3",
+  "claim": "Exact standalone zero-conflict verification of the record codes d4=108, d5=367, d6=1109, d7=3686 (and optional d7=3670, d8=12143), all passing with 0 conflicts; exact integer additive energies E_add=249980, 6674267, 55111833, 1871432138, 3338803234, 38051304563 with E_add/E_add(random)=3.21086, 4.99275, 3.60928, 7.45368, 13.51873, 9.36025 by the exact random-subset expectation formula; exact Fourier L4 identity sum|hat x|^4=7^d E_add verified to float relative error <=1e-15; exact integer Gowers parallelepiped counts P=1944768 (d4), 87734725 (d5), 609745453 (d6), 53205914928 (d7 3686), giving standard U3=(P/7^{4d})^(1/8)=0.1247131920, 0.0758841965, 0.0365468080, 0.0241491500; contrast on an independent rank-deficient F7-linear subgroup code d5 M=343 gives E_add=M^3=40353607, P=M^4=13841287201, U3=1/7, while a uniform random d5 M=367 set gives E_add/E_add(random)=0.999014 and U3=0.0509250, showing additive-energy/U3 ratios are not universal.",
+  "status": "computer-assisted (exact arithmetic)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": [
+    "script.py",
+    "find_linear.py"
+  ],
+  "outputs": [
+    "output.json",
+    "captured_output.txt"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "inputs/seed_d4_108.txt",
+    "inputs/seed_d5_367.txt",
+    "inputs/seed_d6_1109.txt",
+    "inputs/seed_d7_3686.txt",
+    "inputs/d7_WIT_STRIKE3_3670_coords.txt",
+    "inputs/d8_stage21_12143.txt",
+    "inputs/linear_d5_343.txt",
+    "linear_d5_343_generator.json"
+  ],
+  "falsifier": "Rerun `CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 python3 -B -W error script.py`; any nonzero conflicting pair in verify_independent, any discrepancy between the exact integer P computed by fiber decomposition and brute-force P on the included d=1 {0,2,4} (P=33) / d=2 random-8 (P=284) validations, any failure of sum_k|hat x(k)|^4 = 7^d E_add, or any integer mismatch of E_add against the explicit pair-sum formula would falsify.",
+  "closed_bucket_check": {
+    "closest_buckets": [12, 18],
+    "why_not_closed": "Diagnostic exact computation of existing record-code additive-energy/Fourier/Gowers statistics (Bucket 12 additive energy and Bucket 18 record-code Fourier structure); it is not a new upper-bound engine, not a candidate, and makes no asymptotic bound claim; no fixed-level Lasserre/Terwilliger, Hilbert/PSD, field-rank, degree-2 RLT, or scalar 3-tensor functor is proposed."
+  },
+  "key_exact_results": {
+    "verification_pass": {
+      "d4_108": true,
+      "d5_367": true,
+      "d6_1109": true,
+      "d7_3686": true,
+      "d7_3670": true,
+      "d8_12143": true
+    },
+    "E_add": {
+      "d4_108": 249980,
+      "d5_367": 6674267,
+      "d6_1109": 55111833,
+      "d7_3686": 1871432138,
+      "d7_3670": 3338803234,
+      "d8_12143": 38051304563
+    },
+    "P_parallelepiped_exact": {
+      "d4_108": 1944768,
+      "d5_367": 87734725,
+      "d6_1109": 609745453,
+      "d7_3686": 53205914928,
+      "linear_F7_subgroup_d5_343": 13841287201,
+      "random_d5_367_seed20261220": 3609189
+    },
+    "U3_standard": {
+      "d4_108": 0.12471319198122426,
+      "d5_367": 0.0758841964820663,
+      "d6_1109": 0.03654680796674932,
+      "d7_3686": 0.02414915001794516,
+      "linear_F7_subgroup_d5_343": 0.14285714285714285,
+      "random_d5_367_seed20261220": 0.050925007671717475
+    },
+    "levels_of_evidence": {
+      "exact_integer_arithmetic": [
+        "zero-conflict verifier",
+        "r(s) pair-sum counts",
+        "E_add",
+        "exact random-subset expectation (Fraction)",
+        "P by fiber decomposition"
+      ],
+      "numerical": [
+        "FFT L2/L4/L8 moments and relative residuals",
+        "roots U3 = (P/N^4)^(1/8) and decimal ratios/rates",
+        "Monte-Carlo sanity values for d=4,5,6 (exact formula is primary)"
+      ]
+    }
+  }
+}

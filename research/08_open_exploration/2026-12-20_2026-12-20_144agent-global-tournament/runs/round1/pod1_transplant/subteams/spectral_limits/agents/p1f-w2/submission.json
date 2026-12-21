@@ -1,0 +1,46 @@
+{
+  "agent": "p1f-w2",
+  "pod": "pod1_transplant",
+  "subteam": "spectral_limits",
+  "claim": "The flat-vs-contracting dichotomy does not transfer as a theorem from the Nov-2026 tensor preprint to Vrana's graph asymptotic spectrum; all flat (Hilbert/PSD/Bessel) points equal vartheta on {Kbar_2..4,P3,C4,P6,C5,C7,Cbar7,C9,Pet,C5^2,C7^2} and every tested parameterized asymmetric candidate family fails the Species-2 gate (v5) with an exact obstruction: F1 log-convex interpolation C7>=vartheta; F2 power family Gate2/Gate3 mutually exclusive; F3 alpha blends fail C5/duality; F4 complement-reflection theta mixture fails gate0 alpha anchors P6,Pet and Kbar_m validity for t>0 and strict Gate3 for t<=0.",
+  "status": "computer-assisted (exact arithmetic)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": [
+    "script.py"
+  ],
+  "outputs": [
+    "output.json"
+  ],
+  "files": [
+    "script.py",
+    "output.json",
+    "run.log",
+    "README.md",
+    "value_table.md",
+    "submission.json",
+    "failed_candidates/POD1F-W2-complement-reflection/manifest.json",
+    "failed_candidates/POD1F-W2-complement-reflection/evaluate.py",
+    "failed_candidates/POD1F-W2-complement-reflection/output.json",
+    "failed_candidates/POD1F-W2-complement-reflection/gate_result.json"
+  ],
+  "falsifier": "Run: CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error script.py > output.json (about 20 s). Falsifiers: (i) any genuine Vrana spectral point with phi(C7) < vartheta(C7) = 3.3176672073940954, phi(Cbar7) > 2.109916264174742, phi(C5) >= sqrt(5), phi(C7)*phi(Cbar7) >= 7; (ii) any parameter t for which the explicit formulas of F1-F4 pass gate_eval; (iii) any incorrect value in theta_exact_checks (max SDP-vs-closed-form diff <= 1.3e-7) or nonempty monotonicity violation list (all currently []).",
+  "closed_bucket_check": {
+    "closest_buckets": [
+      3,
+      13,
+      17,
+      20,
+      26,
+      27
+    ],
+    "why_not_closed": "This is a negative/diagnostic result and does not propose a new point. It proves via exact affine-cone signature and exact parametric obstructions that all Hilbert/PSD/l2-Bessel (flat) points and all standard Vrana-valid interpolations of known points stay at phi(C7) >= vartheta(C7). Any future candidate must break the PSD/Hilbert Gram certificate / l2-Bessel E-vs-Ebar symmetry (u_v orthogonal on edges, sum_{v in I} <c,u_v>^2 <= ||c||^2), which forces the corner C(G) into the theta body TH(G) and reproduces the closed ceilings of Buckets 3, 13, 17, 20, 26, 27. The gate-only table witness (C7=3.29, Cbar7=2.13, C7_sq=10.82) is explicitly NOT submitted as a candidate."
+  },
+  "notes": [
+    "Gate mirror updated to GATE_VERSION 2026-12-20-v5 (14 keys Kbar_2,Kbar_3,Kbar_4,P3,C4,P6,C9,Pet,C5,C7,Cbar7,C5_sq,C7_sq,C7_x_Cbar7; alpha lower bounds P3>=2,C4>=2,P6>=3,C9>=4,Pet>=4; C5_sq>=5, C7>=3.258840066218353, C7_sq>=10, C7_x_Cbar7>=7; strict Gate-3 margin 1e-9).",
+    "Earlier stale SDP values (P6=3.3177, Cbar7=2.5178) were caused by a summed edge-zero constraint that allowed cancellation; fixed to per-edge X_ij==0. Current output has P6=3.0, Cbar7=2.109916264, theta monotonicity violations [].",
+    "Primary source verified as a tensor-spectrum result: OpenAI Math Nov 24 2026 'Euclidean geometry in the asymptotic spectrum of tensors' (read-only wick mirror /mnt/nvme2tb/shannon_exact_attack/refs/openai-math/preprints/); no graph-spectrum theorem or C7/Cbar7 dichotomy is contained there. Per lead: verbatim flat/contracting cases are in Anthropic 'VP != VNP over every field' Def 2.1/D.1, Thm 2.2/D.2; Szeider Zenodo 24630107 proves the flat case via OpenAI spectral flats (contracting case open).",
+    "Failed-candidate gate_result.json was produced by the shared v5 verifier from campaign root: exit 2, passed false, failed_checks = [gate0.known_lower_bound.P6, gate0.known_lower_bound.Pet, gate1.validity.Kbar_2, gate1.validity.Kbar_3, gate1.validity.Kbar_4].",
+    "The verbatim two-case dichotomy (flat case vs contracting case over spectral points/prices: Definition 2.1 / D.1, Theorem 2.2 / D.2) is in Anthropic's 'VP != VNP over every field' (Claude, Anthropic, Hexagon 2611.00954v1; no human referee), and Szeider's Zenodo note 24630107 (28 Nov 2026) shows OpenAI's spectral-flats theorem implies the flat case over every field while the contracting case remains open; neither states a theorem about Vrana's graph spectrum."
+  ]
+}

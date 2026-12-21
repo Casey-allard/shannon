@@ -1,0 +1,17 @@
+{
+  "agent": "p6-w06",
+  "pod": "pod6_redteam",
+  "subteam": "redteam",
+  "claim": "Black-box subprocess probing of checks/verify_candidate.py (sha256 d5e87c70cacbdf693e937fb35678e67dfa4eaab7b8e5e4a93ccfbe953d280539, gate 2026-12-20-v1) with 32 synthetic tempfile candidates confirms 22 documented behaviours (timeout kill of the direct child, strict single-JSON-object stdout, exit-code authority, -B -W error and documented env/cwd, --selftest 8/8, --json-out parent creation, deterministic verdicts, 6-decimal runtime rounding, 60 s check against measured wall time) and reports 10 process-level weaknesses (P05 invalid-UTF-8 failure loses run/check metadata; P08/P09 descendant sleepers survive the verifier and can accompany a passing gate; P12 manifest/evaluator self-modification undetected; P13 forged gate_result.json persists without --json-out; P15 no rlimits or env scrubbing; P16/P17 ~20 MB stdout produces ~42 MB/21 MB gate records uncapped; P22 --json-out skipped when manifest is missing; P27 integer species 2 is coerced to species2 and passes).",
+  "status": "computer-assisted (exact arithmetic)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": ["script.py"],
+  "outputs": ["output.json"],
+  "files": ["README.md"],
+  "falsifier": "Rerun `CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error runs/round1/pod6_redteam/p6-w06/script.py` from the campaign root and compare output.json: any probe whose verdict or key observed field differs refutes that finding. Smallest single refutations: P09 sleeper dead when the passing gate returns (or gate fails) refutes descendant survival; P12 manifest/evaluator restored or gate fails refutes undetected self-modification; `species: 2` rejected with exit 2 refutes species coercion; P16/P17 gate record bounded below ~2x payload refutes uncapped stdout capture.",
+  "closed_bucket_check": {
+    "closest_buckets": [1],
+    "why_not_closed": "Not a mathematical candidate: this entry is a process-level audit of the shared verifier and proposes no upper-bound mechanism, so no Bucket 1-28 closed engine is invoked or re-proposed. Bucket 1 is listed only to satisfy the submission template schema; the work is not a duplicate of any closed construction."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "agent": "p3-w19",
+  "pod": "pod3_globald",
+  "workstream": "t4_globald",
+  "subteam": "exact_arithmetic_certification",
+  "round": 2,
+  "task": "Exact arithmetic certification for T-4: corrected d6 M=1118 and other canonical codes; exact autocorrelation/Parseval/E_add/L4/interval bounds; audit T-4 claims for numerical-only steps presented as proof.",
+  "claim": "Exact-arithmetic certification (finite-level only; no Theta(C7) bound): the corrected d6 record is the M=1118 set d6_stage25_1118.txt (sha256 44dc8835...), and all canonical records d4 M=108, d5 M=367, d6 M=1118, d7 M=3670, M=3686 are exact zero-conflict independent sets verified by exact integer autocorrelation r(e) over all 7^d shifts (r(0)=M, sum r=M^2, 0 adjacent unordered pairs). Exact additive energies are E_add=249980 (d4 108), 6674267 (d5 367), 55406510 (d6 1118), 3147582010 (d7 3670), 1871432138 (d7 3686), with exact rational L4=7^d E_add/M^4 equal to 150050495/34012224, 112174405469/18141126721, 3259260247495/781155002888, 259216913126143/18141126721000, 770602418612467/92297795433608. Exact integer radix-7 cyclotomic DFT in Z[zeta_7] plus rigorous rational interval bounds (exact cos root bisection, scale 10^11) certify global non-principal maxima and heavy b=1 counts/fractions, all matching T-4 teammate float outputs within our intervals. E3 is confirmed exactly: two distinct M=1118 sets have intersection 718 and union 1518; M=1118 vs old M=1109 intersection 12, union 2215; theta floors are [3,11,36,121,401,1333,4424]. Claim audit finds no mathematical overclaim among T-4 teammates (all proof labels are algebraic; finite-record values are labelled numerical); three stale audit snapshots (p3-w14, p3-w20, p3-w23 validator) predate files/candidates now present.",
+  "status": "computer-assisted (exact arithmetic) for integer/rational/cyclotomic certificates; finite-level numerical comparisons only; not a Theta(C7) bound",
+  "finite_level_only": true,
+  "theta_bound_claimed": false,
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": ["script.py"],
+  "outputs": [
+    "output.json",
+    "exact_certificates.json",
+    "independent_gate_T4-BOHR-LINF-1118.json",
+    "independent_gate_T4-ENTROPY-FOURIER.json",
+    "independent_gate_T4-SHEARER-TC-1118.json"
+  ],
+  "files": ["script.py", "output.json", "exact_certificates.json", "submission.json", "README.md"],
+  "falsifier": "Re-run CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error script.py. Refuted by any file SHA-256 mismatch, any duplicate or out-of-range coordinate, any nonzero exact integer r(e) for a nonzero e in {0,+-1}^d, E_add sum_e r(e)^2 differing from the reported integer, L4 rational differing from 7^d E_add/M^4, any per-frequency cyclotomic coefficient-sum not equal to M^2, any reported teammate float outside our rational interval, theta floor certificate not giving [3,11,36,121,401,1333,4424], or intersection/union other than 718/1518 (and 12/2215 for old M=1109). A refutation of a T-4 teammate proof claim would require a counterexample to their exact algebra; we found none.",
+  "closed_bucket_check": {
+    "closest_buckets": [18, 27],
+    "why_not_closed": "This is not a candidate mechanism or bound: it is a finite-level exact-arithmetic certification and claim audit of the corrected T-4 benchmark record codes (closest to Bucket 18 record-code/Bohr diagnostics and the Bucket 25/27 benchmark context). It breaks no closed assumption, proposes no relaxation, and explicitly claims no all-d theorem and no Theta(C7) bound; is_candidate=false and gate_passed=false."
+  },
+  "audit": {
+    "overclaim_flags": [],
+    "staleness_flags": ["p3-w14", "p3-w20", "p3-w23"],
+    "proof_claims_reviewed": ["p3-w08", "p3-w17", "p3-w18", "p3-w06", "p3-w03"],
+    "candidate_gate_reruns_v7": {
+      "T4-BOHR-LINF-1118": {"passed": true, "failed_checks": [], "n_checks": 21, "runtime_seconds": 1.326042},
+      "T4-ENTROPY-FOURIER": {"passed": true, "failed_checks": [], "n_checks": 21, "runtime_seconds": 0.049361},
+      "T4-SHEARER-TC-1118": {"passed": true, "failed_checks": [], "n_checks": 21, "runtime_seconds": 0.256537}
+    },
+    "teammate_float_matches": {
+      "p3-w01": "all exact fields and theta floors match; float roots/ratios inside our rational intervals",
+      "p3-w02": "7/7 records: M/sha/E_add/L4-rational/heavy-count exact match; max-amplitude and b=1 floats inside our intervals",
+      "p3-w12": "7/7 records: bohr_linf, heavy fraction inside intervals; l4np and collision match exact rationals within 1e-12",
+      "p3-w20": "8/8 records: M, zero adjacency, max amplitude within interval"
+    },
+    "snapshot_note": "All values computed from teammate outputs present at 2026-12-20 ~19:32 EST; p3-w22 had no files and is not assessed."
+  }
+}

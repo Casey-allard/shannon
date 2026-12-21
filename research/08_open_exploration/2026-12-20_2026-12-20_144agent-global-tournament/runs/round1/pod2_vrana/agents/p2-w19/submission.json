@@ -1,0 +1,33 @@
+{
+  "agent": "p2-w19",
+  "pod": "pod2_vrana",
+  "subteam": "orbit_sdp",
+  "claim": "Exact Aut-orbit/suborbit tables of the six core gate graphs, a 374-orbit census of independent sets of C7 x Cbar7 showing only its unique 14-element maximum-independent-set orbit pins theta(C7)=3.3176672073940954, orbit-reduced theta SDPs that collapse identically to theta with CLARABEL residuals <=4.2e-8, and orbit-level feasibility/sensitivity LPs showing the finite asymmetric window is feasible but any symmetric relaxation or bulge-only deformation violates diagonal validity/Gate 2.",
+  "status": "numerical",
+  "is_candidate": true,
+  "gate_passed": false,
+  "scripts": ["script.py", "make_candidates.py"],
+  "outputs": ["output.json"],
+  "files": ["README.md", "submission.json", "explore_orbits.py", "explore_indep.py"],
+  "falsifier": "Recompute Aut(G) by exhaustive isomorphism search on the six graphs and check the orbit counts/sizes; rerun script.py and compare partII CLARABEL values to the HiGHS orbit LP (agreement to 5e-8); verify the 14 maximum independent sets of C7 x Cbar7 lie in one Aut-orbit and that all other 373 orbits have QSTAB support <=3.0; rerun the shared verifier on both candidate manifests (expected: P2-W19-ORBIT-THETA fails strict Gate 3 at margin 0; P2-W19-WINDOW-POINT passes only the finite value gate and is not a constructed functional).",
+  "closed_bucket_check": {
+    "closest_buckets": [3, 15, 20, 27],
+    "why_not_closed": "The constructed-function candidate is the symmetric orbit-reduced Lovasz theta SDP: it is exactly Bucket 3/15 theta and is reported as a KILL (zero Gate-3 margin), not as a new bound. No fixed-level Lasserre/Terwilliger hierarchy (Bucket 27), no degree-2 RLT/Shor LP (Bucket 20), no elliptic/Hilbert-norm variant and no scalar 3-tensor functor is proposed. The second candidate is explicitly only a 14-value finite feasibility witness (not a realized cone family) and claims no spectral point."
+  },
+  "candidates": [
+    {
+      "candidate_id": "P2-W19-ORBIT-THETA",
+      "path": "candidates/P2-W19-ORBIT-THETA",
+      "gate_version": "2026-12-20-v6",
+      "gate_passed": false,
+      "verdict": "kill: exact collapse to theta, Gate 3 strict inequalities fail with margin exactly 0"
+    },
+    {
+      "candidate_id": "P2-W19-WINDOW-POINT",
+      "path": "candidates/P2-W19-WINDOW-POINT",
+      "gate_version": "2026-12-20-v6",
+      "gate_passed": true,
+      "verdict": "finite value-system feasibility witness only (phi(C7)=3.30, phi(Cbar7)=7/3.30); NOT a constructed cone family or spectral point"
+    }
+  ]
+}

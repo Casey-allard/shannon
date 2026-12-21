@@ -1,0 +1,58 @@
+{
+  "agent": "p3-w12",
+  "pod": "pod3_globald",
+  "subteam": "scaling_analysis",
+  "claim": "Finite-level (d=4..7) numerical scaling audit of 15 candidate margins on the staged record codes, taking the minimum over the two d=7 codes: 12/15 margins strictly beat (3/7)^d at d=5,6,7 (bohr_linf, l4np, spec_ent, sixth_moment, heavy_rank_frac, slab3, size_entropy, fourier_l1l2, ipr_per_coord, collision, s3_eff, b0_leakage), while b1_surplus fails at d=7 (negative minimum), clique_balance never beats its exact value (3/7)^d - 1/M, and mean_pair_mutual_info fails at d=5. No all-d obstruction or Theta(C7) bound is claimed.",
+  "status": "numerical",
+  "is_candidate": false,
+  "gate_passed": false,
+  "closed_bucket_check": {
+    "closest_buckets": [18, 22, 12, 21, 20, 27],
+    "why_not_closed": "Not a new bound or candidate: an audit of existing margins' finite-level scaling across d=4..7. It proposes no new mechanism; it records which margins trivially beat the exponentially decaying (3/7)^d baseline (O(1)/poly-decay quantities, slab3's structural 3/7 lower bound, heavy_rank_frac saturation) and which fail (clique_balance exact identity, b1_surplus negative at d=7, mean_pair_mutual_info non-monotone at d=5)."
+  },
+  "scripts": ["script.py"],
+  "outputs": ["output.json"],
+  "files": ["README.md"],
+  "falsifier": "Re-run: cd runs/round1/pod3_globald/workers_lead/p3-w12 && CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error script.py > output.json. The audit is refuted if any value in output.json scaling_table differs from a fresh full-7^d FFT evaluation of its stated formula by more than 1e-9 relative, if any record fails the independence audit (adjacent_pairs != 0), or if clique_balance != (3/7)^d - 1/M. Hidden negative minimum: b1_surplus at d=7 on M3670_d7 = -0.06512706236746474.",
+  "assignment": "Dimensional scaling audit across the Pod-3 margin portfolio (lead-redirected write location workers_lead/p3-w12/).",
+  "inputs": {
+    "loader": "runs/round1/pod3_globald/lib/seed_io.py (read-only import)",
+    "records": [
+      {"name": "M108_d4", "d": 4, "M": 108, "independent": true, "adjacent_pairs": 0},
+      {"name": "M367_d5", "d": 5, "M": 367, "independent": true, "adjacent_pairs": 0},
+      {"name": "M1109_d6", "d": 6, "M": 1109, "independent": true, "adjacent_pairs": 0},
+      {"name": "M3670_d7", "d": 7, "M": 3670, "independent": true, "adjacent_pairs": 0},
+      {"name": "M3686_d7", "d": 7, "M": 3686, "independent": true, "adjacent_pairs": 0}
+    ],
+    "aggregation": "per margin and d, minimum value over staged codes at that d (d=4,5,6 single code; d=7 min of M3670_d7 and M3686_d7); argmin code recorded in output.json",
+    "baseline": "(3/7)^d for every margin; beats_baseline is strict >",
+    "parameters": {"heavy_b1_threshold": 0.25, "B0": "{0,+-1,+-2}^d; outside coordinate iff +-3", "log_base": "natural", "field_for_rank": "F_7"}
+  },
+  "prior_art_queries": [
+    "Bohr bias Fourier spectrum independent set",
+    "spectral entropy Fourier independent set C7",
+    "mutual information coordinate pairs independent set",
+    "additive energy Fourier collision sixth moment",
+    "B0 leakage S3 efficiency phase coherence",
+    "slab three window Fourier mass",
+    "Bohr set dichotomy record codes",
+    "MASTER_OBSTRUCTION_MAP_2026-12-20.md buckets 18, 22, 12, 21, 20, 27 (direct grep)"
+  ],
+  "prior_art_notes": "scripts/archive_search.py was attempted with the listed queries but fails in this macOS checkout on a hardcoded Linux state path (/home/callard/shannon/.agents/state); prior-art checks were therefore done by direct grep of MASTER_OBSTRUCTION_MAP_2026-12-20.md and same-pod p3_w11 outputs. exp111/exp122/Bucket 18/22 cover Bohr bias, heavy-mode rank, S3 efficiency and B0 leakage; this work only audits their finite-level scaling and adds no theta(C7) claim.",
+  "artifacts": {
+    "script": "script.py",
+    "stdout_capture": "output.json",
+    "json_keys": ["scaling_table (60 rows = 15 margins x d=4..7)", "rate_fits", "per_code", "summary", "definitions", "inputs"],
+    "runtime_seconds": 7.6,
+    "python_flags": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error"
+  },
+  "key_results": {
+    "baseline_by_d": {"4": 0.0337359433569346, "5": 0.0144582614386863, "6": 0.00619639775943697, "7": 0.0026555990397587},
+    "strictly_beat_at_d5_d6_d7": ["bohr_linf", "l4np", "spec_ent", "sixth_moment", "heavy_rank_frac", "slab3", "size_entropy", "fourier_l1l2", "ipr_per_coord", "collision", "s3_eff", "b0_leakage"],
+    "do_not_strictly_beat_at_all_of_d5_d6_d7": ["b1_surplus", "clique_balance", "mean_pair_mutual_info"],
+    "per_dim_nonbeats": {"d4": ["clique_balance"], "d5": ["clique_balance", "mean_pair_mutual_info"], "d6": ["clique_balance"], "d7": ["b1_surplus", "clique_balance"]},
+    "fit_rate_gt_3_7": ["bohr_linf", "l4np", "spec_ent", "clique_balance", "sixth_moment", "heavy_rank_frac", "slab3", "size_entropy", "fourier_l1l2", "mean_pair_mutual_info", "ipr_per_coord", "collision", "s3_eff", "b0_leakage"],
+    "fit_rate_undefined_or_le_3_7": ["b1_surplus (negative at d=7; log-fit undefined)"],
+    "notes": "d=7 min codes: M3686_d7 for bohr_linf/l4np/spec_ent/sixth_moment/slab3/size_entropy/fourier_l1l2/mean_pair_mutual_info/ipr_per_coord/collision/s3_eff/b0_leakage; M3670_d7 for clique_balance and b1_surplus (heavy_rank_frac ties at 1.0)."
+  }
+}

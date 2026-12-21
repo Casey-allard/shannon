@@ -1,0 +1,2882 @@
+{
+  "schema": "p1a-w1.primary-text-audit.v1",
+  "auditor": "p1a-w1 (pod1_transplant / additive_combinatorics)",
+  "task": "Primary-text audit of the claimed Nov 2026 VP!=VNP flat-vs-contracting spectral-point dichotomy, and of whether it yields anything for Vrana's graph asymptotic spectrum Delta(G,<=).",
+  "scope_statement": "Literature/proof-operation audit only. Not a candidate spectral point, not a new Theta(C7) bound, no gate run (is_candidate=false).",
+  "verdict": {
+    "overall": "Primary-text audit only; no new Theta(C7) bound and no new Vrana spectral point is claimed. The retrieved primary texts verify the flat-vs-contracting dichotomy as a statement of Anthropic's preprint (Definition 2.1 and Appendix D Definition D.1; Theorem 2.2/Theorem D.2: at least one holds over every field), and verify that Anthropic states repeatedly that it does not know which holds and does not show them mutually exclusive. OpenAI's Theorem 1.2 states: 'Over every field there is a spectral flat of every positive finite dimension.' Szeider's technical note observes that this implies Anthropic's flat hypothesis over every field and states that whether the contracting hypothesis also holds remains open. The note's Lean supplement is present and internally hash-consistent; its supplied logs report successful builds with standard axioms only. This audit did not re-run the Lean kernel and did not independently verify the mathematical proofs.",
+    "a_verified_primary_text": [
+      "Szeider note (Zenodo 24630109, vpvnp_note.pdf, 4 pp., 2026-11-28) p.1: at least one of two hypotheses, flat or contracting, is true over every field in Anthropic's proof; Theorem 1.2 of OpenAI's paper is quoted as 'Over every field there is a spectral flat of every positive finite dimension'; the note says it implies Anthropic's flat hypothesis over every field and that whether the contracting hypothesis also holds remains open.",
+      "Anthropic preprint (Hexagon 2611.00954v1, PDF 70 pp., 2026-11-23): Definition A.1 (p.19) defines a spectral point; Definition A.4 (p.20) defines a price; Definition 2.1 (pp.4-5) and Definition D.1 (p.30) define the flat and contracting hypotheses; Theorem 2.2 (p.6) and Theorem D.2 (p.30) state at least one holds over every field; pp.6, 31 and 60 state the case is unknown and not shown mutually exclusive.",
+      "OpenAI preprint (pinned openai/math commit 3344da5..., PDF 86 pp., 2026-11-24): p.1 defines a spectral point; p.3 defines a spectral flat of dimension d as 'a copy of R^d with compatible spectral prices whose binary wires cost their Euclidean lengths'; Theorem 1.2 on p.3 states 'Over every field there is a spectral flat of every positive finite dimension.'; p.23 repeats the spectral-flat definition; p.84 says the proof of Theorem 1.2 over every field is completed by field transfer (Lemma 7.1).",
+      "GitHub API responses (HTTP 200) confirm both cited commits exist: anthropics/formal-math commit 11b6c7e3c927df2658f513b6b68ea7f8929c62c5 (2026-11-23) and openai/math commit 3344da59991ed94f9ba711217b29c1d760badfa6 (2026-11-25 committer date). The folders vp-vnp and lean exist in the cached directory listings; raw files FlatPrices.lean, PrimeFlats.lean, PaperBounds.lean, Anthropic Paper/Flat.lean and README.md were fetched with HTTP 200.",
+      "Lean artifacts: the Zenodo supplement zip (1,623,259 bytes) has 508 members; its MANIFEST.txt verifies 459 of 459 listed files with SHA-256 and size; the logged SHA-256 of Combined/Final.lean matches the actual member; supplied logs report build_exit=0, 0 sorry warnings, 0 error lines, 324 built modules and all ten final theorems depending only on [propext, Classical.choice, Quot.sound]. The supplement's own vpvnp_numbers.py was run offline from the extracted zip and printed 40 ok lines, 1 note line (original-clone comparison not run), and 'ALL OK' with exit code 0.",
+      "Term scan: neither principal paper contains C_7, C7, 7-cycle, odd cycle, independence number, strong product, zero-error or graph spectrum. OpenAI contains 0 occurrences of Shannon and 4 occurrences of Vrana, all in bibliographic references to Christandl-Vrana-Zuiddam. Anthropic contains 1 occurrence of Shannon, only in the bibliography title of Zuiddam's 'The asymptotic spectrum of graphs and the Shannon capacity' ([Zui19]); its 4 occurrences of Vrana are bibliography entries [CVZ19], [CVZ23], [VC17] and [Vra22] (a preordered-semirings paper, not the graph spectrum Delta(G,<=))."
+    ],
+    "b_secondary_news_or_rumor": [
+      "36kr article https://eu.36kr.com/zh/p/4084522222611072 (新智元, fetched HTTP 200, secondary) reports the 70-page Anthropic paper, ~73,000 Lean lines and an OpenAI paper ~3h47m later. It does not mention the flat/contracting dichotomy, spectral flats, Shannon capacity, C_7 or Vrana's graph spectrum.",
+      "The 36kr newsflash URL https://m.36kr.com/newsflashes/4085827197545094 returned HTTP 200 but only a Volcano Engine anti-bot security-check page; its headline/snippet ('两大AI公司同日公布 VP!=VNP 问题证明') is search-index data only and was not verified in the page body.",
+      "The jiqizhixin article URL https://www.jiqizhixin.com/articles/2026-11-24-3 returned HTTP 200 but only a data-service interstitial; its headline/snippet and the alphaxiv URL it prints were not verified in the article body.",
+      "The alphaxiv placeholder URL https://www.alphaxiv.org/pdf/2611.vp-vnp-arithmetic-lower-bounds returned HTTP 200 with text/html (100,471 bytes), title 'VP != VNP Over Every Field | alphaXiv', body 'Loading PDF...' — an HTML shell, not a PDF, and no paper content. The numeric alphaxiv URL https://www.alphaxiv.org/abs/2611.00954 returned an unrelated paper ('Spontaneous Chirality and Collective Chern Bands in a Dipole-Conserving Bose System'), not the Anthropic preprint.",
+      "A Zenodo item 'An Audit of the Lean Formalization of VP != VNP over Every Field...' (record 24568943) and other search hits surfaced only as search-index snippets; they were not retrieved or relied upon."
+    ],
+    "c_unverifiable_or_not_checked": [
+      "Mathematical correctness of Anthropic's proof, OpenAI's proof, and the bridge argument was NOT independently verified by this audit; only the statements and provenance of the primary texts were checked.",
+      "The Lean kernel acceptance was NOT independently reproduced here: no Lean recompilation and no second kernel checker were run. The Lean status rests on the supplied archive contents, MANIFEST hashes, supplied build logs and the supplied vpvnp_numbers.py script (all consistent, ALL OK).",
+      "The supplement README itself states that the fidelity of the Lean definitions to the prose statements is not formally verified, that no second kernel was run, and that the authors did not read the proofs of either development.",
+      "Whether the contracting hypothesis holds is open according to Anthropic (pp.6, 31, 60) and Szeider's note; no retrieved source resolves it, and it is not needed for the flat-case route once OpenAI's Theorem 1.2 supplies spectral flats.",
+      "The article body of the jiqizhixin piece and the 36kr newsflash could not be retrieved (interstitial/anti-bot pages); the alphaxiv mirror/placeholder does not contain the paper.",
+      "No new Theta(C7) value, no Vrana Delta(G,<=) spectral point and no implication for Theta(C7) was verified from these sources."
+    ],
+    "claimed_proof_verifiability": {
+      "primary_texts_retrieved": true,
+      "dichotomy_statements_verified_as_text": true,
+      "theorem_statements_verified_as_text": true,
+      "mathematical_correctness_independently_verified": false,
+      "lean_kernel_rerun_independently": false,
+      "lean_artifacts_and_logs_internally_consistent": true,
+      "summary": "The claimed primary-text statements and the stated Lean formalization status are verifiable from the retrieved sources. The correctness of the proofs themselves is not independently verified by this audit, and the Lean builds were not rerun here."
+    },
+    "new_theta_c7_bound_claimed": false,
+    "is_candidate": false
+  },
+  "extraction_notes": "PDF quotes are exact substrings of pypdf extract_text() output after collapsing all whitespace to single spaces; no other edits. PDF text extraction sometimes drops spaces between a symbol-heavy math font and the following word (e.g. 'pointon𝑉'); that is a property of the extractor, not an alteration. LaTeX source quotes are from the separately retrieved Hexagon source zip main.tex. All SHA-256 values are of the bytes of the cached files listed in sources/fetch_manifest.json.",
+  "pdf_sources": {
+    "szeider": {
+      "file": "sources/vpvnp_note.pdf",
+      "title": "Combining Anthropic's proof of VP != VNP with OpenAI's spectral flats: the flat case holds, and the lower bound is quantified",
+      "author": "Stefan Szeider",
+      "creator": "LaTeX with hyperref",
+      "producer": "pdfTeX-1.40.29",
+      "n_pages": 4,
+      "bytes": 291904,
+      "sha256": "c67525fb8c9ab9fc6ac57e72d35d3f01880237547ac8ffa14454e39550cd5337"
+    },
+    "anthropic": {
+      "file": "sources/anthropic_vpvnp_2611.00954v1.pdf",
+      "title": "VP ≠ VNP over every field",
+      "author": "Claude (Anthropic)",
+      "creator": "LaTeX with hyperref",
+      "producer": "pdfTeX-1.40.28",
+      "n_pages": 70,
+      "bytes": 985801,
+      "sha256": "e6de6806c7fd939ff536451951b0c44231b3ad1b6148bdb33fcc4e3143268b88"
+    },
+    "openai": {
+      "file": "sources/openai_euclidean_spectrum.pdf",
+      "title": "Euclidean geometry in the asymptotic spectrum of tensors",
+      "author": "OpenAI",
+      "creator": "LaTeX with hyperref",
+      "producer": "pdfTeX-1.40.25",
+      "n_pages": 86,
+      "bytes": 861799,
+      "sha256": "7800f8d812fefb03a080baf10662fa905cb932aaa3da94c8897eb8477fc385e5"
+    }
+  },
+  "exact_quotes": [
+    {
+      "id": "szeider_p1_two_cases",
+      "source": "Stefan Szeider, Combining Anthropic's proof of VP!=VNP with OpenAI's spectral flats (Zenodo record 24630109, Nov 28, 2026), PDF vpvnp_note.pdf",
+      "file": "sources/vpvnp_note.pdf",
+      "page": 1,
+      "locator": "Section 1, p.1",
+      "quote": "In Anthropic’s proof of VP̸=VNP [2], over every field at least one of two hypotheses, flat or contracting, is true, and the two cases are treated separately."
+    },
+    {
+      "id": "szeider_p1_quotes_anthropic_p6",
+      "source": "Stefan Szeider, Combining Anthropic's proof of VP!=VNP with OpenAI's spectral flats (Zenodo record 24630109, Nov 28, 2026), PDF vpvnp_note.pdf",
+      "file": "sources/vpvnp_note.pdf",
+      "page": 1,
+      "locator": "Section 1, p.1 (quoting Anthropic [2, p.6])",
+      "quote": "It is stated there [2, p. 6]: “We do not know which of the two hypotheses holds, even overR, nor do we show that the two are mutually exclusive.”"
+    },
+    {
+      "id": "szeider_p1_openai_thm_1_2_flat_open_contracting",
+      "source": "Stefan Szeider, Combining Anthropic's proof of VP!=VNP with OpenAI's spectral flats (Zenodo record 24630109, Nov 28, 2026), PDF vpvnp_note.pdf",
+      "file": "sources/vpvnp_note.pdf",
+      "page": 1,
+      "locator": "Section 1, p.1",
+      "quote": "Theorem 1.2 of OpenAI’s paper on the asymptotic spectrum of tensors [3] states: “Over every field there is a spectral flat of every positive finite dimension.” We observe (Section 2) that this theorem implies Anthropic’s flat hypothesis over every field. Whether the contracting hypothesis also holds remains open."
+    },
+    {
+      "id": "szeider_p2_bridge_argument",
+      "source": "Stefan Szeider, Combining Anthropic's proof of VP!=VNP with OpenAI's spectral flats (Zenodo record 24630109, Nov 28, 2026), PDF vpvnp_note.pdf",
+      "file": "sources/vpvnp_note.pdf",
+      "page": 2,
+      "locator": "Section 2, p.2",
+      "quote": "OpenAI’s spectral points are additive under direct sums and monotone under restriction, an ordinary sum is a restriction of a direct sum [3, Section 2], and Anthropic’s spectral points are required to be subadditive on covers, so OpenAI’s spectral points satisfy Anthropic’s definition."
+    },
+    {
+      "id": "szeider_p3_lean_axioms",
+      "source": "Stefan Szeider, Combining Anthropic's proof of VP!=VNP with OpenAI's spectral flats (Zenodo record 24630109, Nov 28, 2026), PDF vpvnp_note.pdf",
+      "file": "sources/vpvnp_note.pdf",
+      "page": 3,
+      "locator": "Section 4, p.3",
+      "quote": "Each theorem ofFinal.leandepends on no axioms other thanpropext,Classical.choice andQuot.sound."
+    },
+    {
+      "id": "anthropic_p4_spectral_point_def2_1",
+      "source": "Anthropic, VP!=VNP over every field, Hexagon 2611.00954v1 (Nov 23, 2026), PDF at https://hexagonmath.org/pdf/2611.00954v1",
+      "file": "sources/anthropic_vpvnp_2611.00954v1.pdf",
+      "page": 4,
+      "locator": "Section 2.1, Definition 2.1 (def_cases)",
+      "quote": "A spectral pointon𝑉(def_spectral, after Strassen [Str87, Str88]) is a function𝜑from the 𝑉-tensors to[0,∞)such that𝜑(1) = 1for the tensor1with all𝑛 𝑣 = 1and entry1, such that𝜑(𝑠𝑡) =𝜑(𝑠)𝜑(𝑡), and such that𝜑(𝑠)≤ ∑︀𝑗 𝜑(𝑡𝑗)whenever𝑠= ∑︀𝑗 𝑠𝑗 with every𝑠 𝑗 a restriction of𝑡 𝑗."
+    },
+    {
+      "id": "anthropic_p4_contracting_hypothesis_def2_1",
+      "source": "Anthropic, VP!=VNP over every field, Hexagon 2611.00954v1 (Nov 23, 2026), PDF at https://hexagonmath.org/pdf/2611.00954v1",
+      "file": "sources/anthropic_vpvnp_2611.00954v1.pdf",
+      "page": 4,
+      "locator": "Section 2.1, Definition 2.1 (def_cases)",
+      "quote": "Contracting hypothesis:There are an integer𝜇≥2and a real number𝑠with1≤𝑠and 𝑠2 < 𝜇such that, for the set𝑉= Mat 𝜇(F2)of the𝜇×𝜇matrices over the field with two elements and for every spectral point𝜑on𝑉, E𝑎, 𝑊: rk𝑊=𝜇 𝑑𝜑(𝑎, 𝑎+𝑊)2 ≤𝑠 2 E𝑎, 𝑊: rk𝑊=1 𝑑𝜑(𝑎, 𝑎+𝑊)2, where the means are over all matrices𝑎and all matrices𝑊of the rank shown."
+    },
+    {
+      "id": "anthropic_p5_flat_hypothesis_def2_1",
+      "source": "Anthropic, VP!=VNP over every field, Hexagon 2611.00954v1 (Nov 23, 2026), PDF at https://hexagonmath.org/pdf/2611.00954v1",
+      "file": "sources/anthropic_vpvnp_2611.00954v1.pdf",
+      "page": 5,
+      "locator": "Section 2.1, Definition 2.1 (def_cases; paragraph following Figure 1)",
+      "quote": "Flat hypothesis:For every finite subset𝑉of a Euclidean space and every𝜀 >0there are a spectral point𝜑on𝑉and a real number𝑐≥0such that|𝑐 𝑑 𝜑(𝑢, 𝑣)−‖𝑢−𝑣‖|≤𝜀for all𝑢, 𝑣∈𝑉."
+    },
+    {
+      "id": "anthropic_p5_flat_vs_contracting_gloss",
+      "source": "Anthropic, VP!=VNP over every field, Hexagon 2611.00954v1 (Nov 23, 2026), PDF at https://hexagonmath.org/pdf/2611.00954v1",
+      "file": "sources/anthropic_vpvnp_2611.00954v1.pdf",
+      "page": 5,
+      "locator": "Section 2.1, p.5",
+      "quote": "So the contracting hypothesis says that, for some𝜇, every price onMat𝜇(F2)falls short of a Euclidean rectangle by a fixed factor, and the flat hypothesis says that prices can be Euclidean."
+    },
+    {
+      "id": "anthropic_p5_lean_definition_of_hypotheses",
+      "source": "Anthropic, VP!=VNP over every field, Hexagon 2611.00954v1 (Nov 23, 2026), PDF at https://hexagonmath.org/pdf/2611.00954v1",
+      "file": "sources/anthropic_vpvnp_2611.00954v1.pdf",
+      "page": 5,
+      "locator": "Section 2.1, p.5",
+      "quote": "The Lean definition states both hypotheses for prices: the contracting one as 𝐷(𝜇)≤𝑠 𝐷(1)for all prices onMat 𝜇(F2), which is the same because the inequality survives scaling and limits, and the flat one as the statement that all finite subsets of Euclidean spaces, with their metrics, are prices."
+    },
+    {
+      "id": "anthropic_p6_theorem_2_2_two_cases",
+      "source": "Anthropic, VP!=VNP over every field, Hexagon 2611.00954v1 (Nov 23, 2026), PDF at https://hexagonmath.org/pdf/2611.00954v1",
+      "file": "sources/anthropic_vpvnp_2611.00954v1.pdf",
+      "page": 6,
+      "locator": "Section 2.1, Theorem 2.2 (thm_alt)",
+      "quote": "Theorem 2.2(the two cases;thm_alt).Over every fieldkat least one of the two hypotheses of Definition 2.1 holds, that is, one of the two cases occurs."
+    },
+    {
+      "id": "anthropic_p6_unknown_and_not_mutually_exclusive",
+      "source": "Anthropic, VP!=VNP over every field, Hexagon 2611.00954v1 (Nov 23, 2026), PDF at https://hexagonmath.org/pdf/2611.00954v1",
+      "file": "sources/anthropic_vpvnp_2611.00954v1.pdf",
+      "page": 6,
+      "locator": "Section 2.1, p.6 immediately after Theorem 2.2",
+      "quote": "We do not know which of the two hypotheses holds, even overR, nor do we show that the two are mutually exclusive."
+    },
+    {
+      "id": "anthropic_p11_ai_no_human_check",
+      "source": "Anthropic, VP!=VNP over every field, Hexagon 2611.00954v1 (Nov 23, 2026), PDF at https://hexagonmath.org/pdf/2611.00954v1",
+      "file": "sources/anthropic_vpvnp_2611.00954v1.pdf",
+      "page": 11,
+      "locator": "Section 3, Lean Formalization, p.11",
+      "quote": "The proofs in this paper were found and written by AI. No human mathematician has checked the proofs."
+    },
+    {
+      "id": "anthropic_p17_flat_dependency",
+      "source": "Anthropic, VP!=VNP over every field, Hexagon 2611.00954v1 (Nov 23, 2026), PDF at https://hexagonmath.org/pdf/2611.00954v1",
+      "file": "sources/anthropic_vpvnp_2611.00954v1.pdf",
+      "page": 17,
+      "locator": "p.17 (Table 1 / dependency discussion)",
+      "quote": "Section E treats the flat case completely, and nothing after it is needed for that case except Section L."
+    },
+    {
+      "id": "anthropic_p19_definition_A_1_spectral_point",
+      "source": "Anthropic, VP!=VNP over every field, Hexagon 2611.00954v1 (Nov 23, 2026), PDF at https://hexagonmath.org/pdf/2611.00954v1",
+      "file": "sources/anthropic_vpvnp_2611.00954v1.pdf",
+      "page": 19,
+      "locator": "Appendix A, Definition A.1 (def_spectral)",
+      "quote": "Definition A.1.Aspectral pointon𝐼is a function𝜑≥0on the tensors on𝐼such that 𝜑(1) = 1, such that𝜑(𝑠𝑡) =𝜑(𝑠)𝜑(𝑡)for all tensors𝑠and𝑡, and such that𝜑(𝑠)≤ ∑︀𝑟𝑗=1 𝜑(𝑡𝑗) whenever𝑠is covered by𝑡 1, . . . , 𝑡𝑟. For𝑟= 1the last condition says that𝜑is monotone under restriction, and for𝑟= 0 it says that𝜑(0) = 0."
+    },
+    {
+      "id": "anthropic_p20_definition_A_4_price",
+      "source": "Anthropic, VP!=VNP over every field, Hexagon 2611.00954v1 (Nov 23, 2026), PDF at https://hexagonmath.org/pdf/2611.00954v1",
+      "file": "sources/anthropic_vpvnp_2611.00954v1.pdf",
+      "page": 20,
+      "locator": "Appendix A.3, Definition A.4 (def_price)",
+      "quote": "Definition A.4.Apriceon a finite set𝑉is a limit of functions𝑐 𝑑 𝜑, where𝑐≥0is a real number and𝜑is a spectral point on𝑉. A function on the pairs of elements of an arbitrary set𝑌is a price if all its pull-backs to finite sets are prices. We write|𝑥𝑦|for the distance of 𝑥and𝑦in a given price."
+    },
+    {
+      "id": "anthropic_p30_definition_D_1_hypotheses",
+      "source": "Anthropic, VP!=VNP over every field, Hexagon 2611.00954v1 (Nov 23, 2026), PDF at https://hexagonmath.org/pdf/2611.00954v1",
+      "file": "sources/anthropic_vpvnp_2611.00954v1.pdf",
+      "page": 30,
+      "locator": "Appendix D, Definition D.1 (def_cases)",
+      "quote": "Definition D.1.We consider two hypotheses on the fieldk, on which the notion of a price depends. Flat hypothesis:All finite subsets of all Euclidean spaces, with their metrics, are prices. Contracting hypothesis:There are an integer𝜇≥2and a real number𝑠with1≤𝑠and 𝑠2 < 𝜇such that𝐷(𝜇)≤𝑠 𝐷(1)for all prices onMat 𝜇(F2). We say that we are in theflat caseif the flat hypothesis holds, and in thecontracting case if the contracting hypothesis holds."
+    },
+    {
+      "id": "anthropic_p30_theorem_D_2_two_cases",
+      "source": "Anthropic, VP!=VNP over every field, Hexagon 2611.00954v1 (Nov 23, 2026), PDF at https://hexagonmath.org/pdf/2611.00954v1",
+      "file": "sources/anthropic_vpvnp_2611.00954v1.pdf",
+      "page": 30,
+      "locator": "Appendix D, Theorem D.2 (thm_alt)",
+      "quote": "Theorem D.2(the two cases).At least one of the two hypotheses of Definition D.1 holds, that is, one of the two cases occurs."
+    },
+    {
+      "id": "anthropic_p31_remarks_not_effective",
+      "source": "Anthropic, VP!=VNP over every field, Hexagon 2611.00954v1 (Nov 23, 2026), PDF at https://hexagonmath.org/pdf/2611.00954v1",
+      "file": "sources/anthropic_vpvnp_2611.00954v1.pdf",
+      "page": 31,
+      "locator": "Appendix D.3, Remarks on the two cases",
+      "quote": "D.3.Remarks on the two cases.We do not show that the two cases exclude each other. Outside the contracting case not every price is Euclidean, because for𝜇≥3the price√︀ rk(𝑎−𝑎 ′)of the proof above is not. Theorem D.2 is not effective: we do not know which case occurs, and the contracting case comes without a value for𝜇."
+    },
+    {
+      "id": "anthropic_p60_remarks_open_which_case",
+      "source": "Anthropic, VP!=VNP over every field, Hexagon 2611.00954v1 (Nov 23, 2026), PDF at https://hexagonmath.org/pdf/2611.00954v1",
+      "file": "sources/anthropic_vpvnp_2611.00954v1.pdf",
+      "page": 60,
+      "locator": "Appendix L, Remarks and open questions",
+      "quote": "Remarks and open questions.The constant𝑚0 in our theorems is not effective, and we do not claim that the exponent1/3is optimal. We do not know whether we are in the flat case or in the contracting case, and we have not shown that the two cases exclude each other (see the end of Section D). To make𝑚0 effective along the lines of this proof we would have to decide which case holds, and in the contracting case we would also need values for the numbers𝜇and𝑠of Definition D.1, which the proof of Theorem D.2 does not provide."
+    },
+    {
+      "id": "anthropic_p66_ai_only_statement_reading",
+      "source": "Anthropic, VP!=VNP over every field, Hexagon 2611.00954v1 (Nov 23, 2026), PDF at https://hexagonmath.org/pdf/2611.00954v1",
+      "file": "sources/anthropic_vpvnp_2611.00954v1.pdf",
+      "page": 66,
+      "locator": "Appendix Q.1, p.66",
+      "quote": "Whether the statements say what is meant was judged only by AI readers. No human mathematician has checked the development, the statement file or the proofs."
+    },
+    {
+      "id": "openai_p1_spectral_point_definition",
+      "source": "OpenAI, Euclidean geometry in the asymptotic spectrum of tensors (Nov 24, 2026), PDF at pinned openai/math commit 3344da59991ed94f9ba711217b29c1d760badfa6",
+      "file": "sources/openai_euclidean_spectrum.pdf",
+      "page": 1,
+      "locator": "Section 1, Introduction, p.1",
+      "quote": "A spectral pointon a fixed finite set of two or more sites assigns a nonnegative numberF (T ) to each tensor. Applying a linear map at each site is arestriction and cannot increaseF. Tensor products multiply its values, and direct sums add them. Here a direct sum places the two tensors in separate blocks at every site. The normalization isF (0) = 0 andF (1) = 1."
+    },
+    {
+      "id": "openai_p2_theorem_1_1_wire_cost",
+      "source": "OpenAI, Euclidean geometry in the asymptotic spectrum of tensors (Nov 24, 2026), PDF at pinned openai/math commit 3344da59991ed94f9ba711217b29c1d760badfa6",
+      "file": "sources/openai_euclidean_spectrum.pdf",
+      "page": 2,
+      "locator": "Section 1, Theorem 1.1 (Euclidean prices), up to property 1",
+      "quote": "Theorem 1.1(Euclidean prices). Letk be any field andK any real Hilbert space. There is a compatible assignmentH(T ;x) to every tensor overk and every placementx = (x1,...,x r) of its indices inK with the following properties. 1. A binary wire betweenu and v costs∥u−v∥. More generally,H(∆S(q)) =W (S) log2q for every nonempty finiteS⊂K and every integerq≥ 1."
+    },
+    {
+      "id": "openai_p3_spectral_flat_definition",
+      "source": "OpenAI, Euclidean geometry in the asymptotic spectrum of tensors (Nov 24, 2026), PDF at pinned openai/math commit 3344da59991ed94f9ba711217b29c1d760badfa6",
+      "file": "sources/openai_euclidean_spectrum.pdf",
+      "page": 3,
+      "locator": "Section 1.3, Proof strategy, p.3",
+      "quote": "A spectral flatof dimensiond is a copy ofRd with compatible spectral prices whose binary wires cost their Euclidean lengths."
+    },
+    {
+      "id": "openai_p3_theorem_1_2",
+      "source": "OpenAI, Euclidean geometry in the asymptotic spectrum of tensors (Nov 24, 2026), PDF at pinned openai/math commit 3344da59991ed94f9ba711217b29c1d760badfa6",
+      "file": "sources/openai_euclidean_spectrum.pdf",
+      "page": 3,
+      "locator": "Section 1.3, Theorem 1.2 (Existence of spectral flats)",
+      "quote": "Theorem 1.2(Existence of spectral flats). Over every field there is a spectral flat of every positive finite dimension."
+    },
+    {
+      "id": "openai_p23_spectral_flat_definition_again",
+      "source": "OpenAI, Euclidean geometry in the asymptotic spectrum of tensors (Nov 24, 2026), PDF at pinned openai/math commit 3344da59991ed94f9ba711217b29c1d760badfa6",
+      "file": "sources/openai_euclidean_spectrum.pdf",
+      "page": 23,
+      "locator": "Section 5, opening paragraph",
+      "quote": "A spectral flatis a Euclidean space equipped with spectral prices, or an isometric copy of such a space inside a larger spectral space."
+    },
+    {
+      "id": "openai_p84_conclusion_of_thm_1_2_proof",
+      "source": "OpenAI, Euclidean geometry in the asymptotic spectrum of tensors (Nov 24, 2026), PDF at pinned openai/math commit 3344da59991ed94f9ba711217b29c1d760badfa6",
+      "file": "sources/openai_euclidean_spectrum.pdf",
+      "page": 84,
+      "locator": "Section 16, conclusion of the proof of Theorem 1.2",
+      "quote": "Spectral flats over each finite field therefore have unbounded dimension. Restricting to coordinate subspaces gives flats of every finite dimension, and the field transfer in Lemma 7.1 proves Theorem 1.2 over every field."
+    }
+  ],
+  "term_scan": {
+    "terms": [
+      "Vrana",
+      "Shannon",
+      "C_7",
+      "C7",
+      "7-cycle",
+      "odd cycle",
+      "independence number",
+      "strong product",
+      "zero-error",
+      "graph spectrum",
+      "asymptotic spectrum",
+      "Zuiddam",
+      "spectral flat",
+      "flat hypothesis",
+      "contracting hypothesis",
+      "spectral point"
+    ],
+    "anthropic_pdf": [
+      {
+        "term": "Vrana",
+        "total": 4,
+        "pages": [
+          {
+            "page": 13,
+            "count": 2
+          },
+          {
+            "page": 16,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "term": "Shannon",
+        "total": 1,
+        "pages": [
+          {
+            "page": 16,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "term": "C_7",
+        "total": 0,
+        "pages": []
+      },
+      {
+        "term": "C7",
+        "total": 0,
+        "pages": []
+      },
+      {
+        "term": "7-cycle",
+        "total": 0,
+        "pages": []
+      },
+      {
+        "term": "odd cycle",
+        "total": 0,
+        "pages": []
+      },
+      {
+        "term": "independence number",
+        "total": 0,
+        "pages": []
+      },
+      {
+        "term": "strong product",
+        "total": 0,
+        "pages": []
+      },
+      {
+        "term": "zero-error",
+        "total": 0,
+        "pages": []
+      },
+      {
+        "term": "graph spectrum",
+        "total": 0,
+        "pages": []
+      },
+      {
+        "term": "asymptotic spectrum",
+        "total": 7,
+        "pages": [
+          {
+            "page": 3,
+            "count": 2
+          },
+          {
+            "page": 13,
+            "count": 1
+          },
+          {
+            "page": 16,
+            "count": 2
+          },
+          {
+            "page": 18,
+            "count": 1
+          },
+          {
+            "page": 19,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "term": "Zuiddam",
+        "total": 8,
+        "pages": [
+          {
+            "page": 13,
+            "count": 4
+          },
+          {
+            "page": 15,
+            "count": 1
+          },
+          {
+            "page": 16,
+            "count": 2
+          },
+          {
+            "page": 20,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "term": "spectral flat",
+        "total": 0,
+        "pages": []
+      },
+      {
+        "term": "flat hypothesis",
+        "total": 7,
+        "pages": [
+          {
+            "page": 5,
+            "count": 3
+          },
+          {
+            "page": 8,
+            "count": 1
+          },
+          {
+            "page": 30,
+            "count": 2
+          },
+          {
+            "page": 31,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "term": "contracting hypothesis",
+        "total": 10,
+        "pages": [
+          {
+            "page": 4,
+            "count": 1
+          },
+          {
+            "page": 5,
+            "count": 1
+          },
+          {
+            "page": 8,
+            "count": 1
+          },
+          {
+            "page": 9,
+            "count": 1
+          },
+          {
+            "page": 30,
+            "count": 5
+          },
+          {
+            "page": 38,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "term": "spectral point",
+        "total": 57,
+        "pages": [
+          {
+            "page": 3,
+            "count": 2
+          },
+          {
+            "page": 4,
+            "count": 3
+          },
+          {
+            "page": 5,
+            "count": 1
+          },
+          {
+            "page": 6,
+            "count": 1
+          },
+          {
+            "page": 7,
+            "count": 7
+          },
+          {
+            "page": 8,
+            "count": 1
+          },
+          {
+            "page": 17,
+            "count": 1
+          },
+          {
+            "page": 18,
+            "count": 3
+          },
+          {
+            "page": 19,
+            "count": 5
+          },
+          {
+            "page": 20,
+            "count": 11
+          },
+          {
+            "page": 21,
+            "count": 5
+          },
+          {
+            "page": 22,
+            "count": 1
+          },
+          {
+            "page": 24,
+            "count": 3
+          },
+          {
+            "page": 25,
+            "count": 1
+          },
+          {
+            "page": 34,
+            "count": 3
+          },
+          {
+            "page": 35,
+            "count": 3
+          },
+          {
+            "page": 36,
+            "count": 1
+          },
+          {
+            "page": 37,
+            "count": 1
+          },
+          {
+            "page": 43,
+            "count": 2
+          },
+          {
+            "page": 65,
+            "count": 1
+          },
+          {
+            "page": 66,
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "openai_pdf": [
+      {
+        "term": "Vrana",
+        "total": 4,
+        "pages": [
+          {
+            "page": 3,
+            "count": 1
+          },
+          {
+            "page": 84,
+            "count": 3
+          }
+        ]
+      },
+      {
+        "term": "Shannon",
+        "total": 0,
+        "pages": []
+      },
+      {
+        "term": "C_7",
+        "total": 0,
+        "pages": []
+      },
+      {
+        "term": "C7",
+        "total": 0,
+        "pages": []
+      },
+      {
+        "term": "7-cycle",
+        "total": 0,
+        "pages": []
+      },
+      {
+        "term": "odd cycle",
+        "total": 0,
+        "pages": []
+      },
+      {
+        "term": "independence number",
+        "total": 0,
+        "pages": []
+      },
+      {
+        "term": "strong product",
+        "total": 0,
+        "pages": []
+      },
+      {
+        "term": "zero-error",
+        "total": 0,
+        "pages": []
+      },
+      {
+        "term": "graph spectrum",
+        "total": 0,
+        "pages": []
+      },
+      {
+        "term": "asymptotic spectrum",
+        "total": 91,
+        "pages": [
+          {
+            "page": 1,
+            "count": 2
+          },
+          {
+            "page": 2,
+            "count": 1
+          },
+          {
+            "page": 3,
+            "count": 2
+          },
+          {
+            "page": 4,
+            "count": 1
+          },
+          {
+            "page": 5,
+            "count": 1
+          },
+          {
+            "page": 6,
+            "count": 1
+          },
+          {
+            "page": 7,
+            "count": 1
+          },
+          {
+            "page": 8,
+            "count": 1
+          },
+          {
+            "page": 9,
+            "count": 1
+          },
+          {
+            "page": 10,
+            "count": 1
+          },
+          {
+            "page": 11,
+            "count": 1
+          },
+          {
+            "page": 12,
+            "count": 1
+          },
+          {
+            "page": 13,
+            "count": 1
+          },
+          {
+            "page": 14,
+            "count": 1
+          },
+          {
+            "page": 15,
+            "count": 1
+          },
+          {
+            "page": 16,
+            "count": 1
+          },
+          {
+            "page": 17,
+            "count": 1
+          },
+          {
+            "page": 18,
+            "count": 1
+          },
+          {
+            "page": 19,
+            "count": 1
+          },
+          {
+            "page": 20,
+            "count": 1
+          },
+          {
+            "page": 21,
+            "count": 1
+          },
+          {
+            "page": 22,
+            "count": 1
+          },
+          {
+            "page": 23,
+            "count": 1
+          },
+          {
+            "page": 24,
+            "count": 1
+          },
+          {
+            "page": 25,
+            "count": 1
+          },
+          {
+            "page": 26,
+            "count": 1
+          },
+          {
+            "page": 27,
+            "count": 1
+          },
+          {
+            "page": 28,
+            "count": 1
+          },
+          {
+            "page": 29,
+            "count": 1
+          },
+          {
+            "page": 30,
+            "count": 1
+          },
+          {
+            "page": 31,
+            "count": 1
+          },
+          {
+            "page": 32,
+            "count": 1
+          },
+          {
+            "page": 33,
+            "count": 1
+          },
+          {
+            "page": 34,
+            "count": 1
+          },
+          {
+            "page": 35,
+            "count": 1
+          },
+          {
+            "page": 36,
+            "count": 1
+          },
+          {
+            "page": 37,
+            "count": 1
+          },
+          {
+            "page": 38,
+            "count": 1
+          },
+          {
+            "page": 39,
+            "count": 1
+          },
+          {
+            "page": 40,
+            "count": 1
+          },
+          {
+            "page": 41,
+            "count": 1
+          },
+          {
+            "page": 42,
+            "count": 1
+          },
+          {
+            "page": 43,
+            "count": 1
+          },
+          {
+            "page": 44,
+            "count": 1
+          },
+          {
+            "page": 45,
+            "count": 1
+          },
+          {
+            "page": 46,
+            "count": 1
+          },
+          {
+            "page": 47,
+            "count": 1
+          },
+          {
+            "page": 48,
+            "count": 1
+          },
+          {
+            "page": 49,
+            "count": 1
+          },
+          {
+            "page": 50,
+            "count": 1
+          },
+          {
+            "page": 51,
+            "count": 1
+          },
+          {
+            "page": 52,
+            "count": 1
+          },
+          {
+            "page": 53,
+            "count": 1
+          },
+          {
+            "page": 54,
+            "count": 1
+          },
+          {
+            "page": 55,
+            "count": 1
+          },
+          {
+            "page": 56,
+            "count": 1
+          },
+          {
+            "page": 57,
+            "count": 1
+          },
+          {
+            "page": 58,
+            "count": 1
+          },
+          {
+            "page": 59,
+            "count": 1
+          },
+          {
+            "page": 60,
+            "count": 1
+          },
+          {
+            "page": 61,
+            "count": 1
+          },
+          {
+            "page": 62,
+            "count": 1
+          },
+          {
+            "page": 63,
+            "count": 1
+          },
+          {
+            "page": 64,
+            "count": 1
+          },
+          {
+            "page": 65,
+            "count": 1
+          },
+          {
+            "page": 66,
+            "count": 1
+          },
+          {
+            "page": 67,
+            "count": 1
+          },
+          {
+            "page": 68,
+            "count": 1
+          },
+          {
+            "page": 69,
+            "count": 1
+          },
+          {
+            "page": 70,
+            "count": 1
+          },
+          {
+            "page": 71,
+            "count": 1
+          },
+          {
+            "page": 72,
+            "count": 1
+          },
+          {
+            "page": 73,
+            "count": 1
+          },
+          {
+            "page": 74,
+            "count": 1
+          },
+          {
+            "page": 75,
+            "count": 1
+          },
+          {
+            "page": 76,
+            "count": 1
+          },
+          {
+            "page": 77,
+            "count": 1
+          },
+          {
+            "page": 78,
+            "count": 1
+          },
+          {
+            "page": 79,
+            "count": 1
+          },
+          {
+            "page": 80,
+            "count": 1
+          },
+          {
+            "page": 81,
+            "count": 1
+          },
+          {
+            "page": 82,
+            "count": 1
+          },
+          {
+            "page": 83,
+            "count": 1
+          },
+          {
+            "page": 84,
+            "count": 3
+          },
+          {
+            "page": 85,
+            "count": 1
+          },
+          {
+            "page": 86,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "term": "Zuiddam",
+        "total": 6,
+        "pages": [
+          {
+            "page": 3,
+            "count": 2
+          },
+          {
+            "page": 84,
+            "count": 3
+          },
+          {
+            "page": 86,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "term": "spectral flat",
+        "total": 14,
+        "pages": [
+          {
+            "page": 3,
+            "count": 3
+          },
+          {
+            "page": 23,
+            "count": 2
+          },
+          {
+            "page": 27,
+            "count": 2
+          },
+          {
+            "page": 30,
+            "count": 1
+          },
+          {
+            "page": 32,
+            "count": 1
+          },
+          {
+            "page": 33,
+            "count": 1
+          },
+          {
+            "page": 55,
+            "count": 1
+          },
+          {
+            "page": 74,
+            "count": 1
+          },
+          {
+            "page": 77,
+            "count": 1
+          },
+          {
+            "page": 84,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "term": "flat hypothesis",
+        "total": 1,
+        "pages": [
+          {
+            "page": 33,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "term": "contracting hypothesis",
+        "total": 0,
+        "pages": []
+      },
+      {
+        "term": "spectral point",
+        "total": 45,
+        "pages": [
+          {
+            "page": 1,
+            "count": 1
+          },
+          {
+            "page": 2,
+            "count": 4
+          },
+          {
+            "page": 3,
+            "count": 3
+          },
+          {
+            "page": 7,
+            "count": 5
+          },
+          {
+            "page": 8,
+            "count": 4
+          },
+          {
+            "page": 9,
+            "count": 5
+          },
+          {
+            "page": 10,
+            "count": 6
+          },
+          {
+            "page": 11,
+            "count": 2
+          },
+          {
+            "page": 12,
+            "count": 2
+          },
+          {
+            "page": 13,
+            "count": 2
+          },
+          {
+            "page": 19,
+            "count": 1
+          },
+          {
+            "page": 23,
+            "count": 1
+          },
+          {
+            "page": 28,
+            "count": 2
+          },
+          {
+            "page": 30,
+            "count": 1
+          },
+          {
+            "page": 36,
+            "count": 1
+          },
+          {
+            "page": 54,
+            "count": 1
+          },
+          {
+            "page": 59,
+            "count": 2
+          },
+          {
+            "page": 60,
+            "count": 1
+          },
+          {
+            "page": 84,
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "anthropic_latex_source_main_tex": {
+      "sha256": "251ce5f87977d8db1d34dc9194a3b5ab5e9948c0c687a0bd8c66f12965266fa8",
+      "bytes": 322132,
+      "line_count": 3611,
+      "scan": [
+        {
+          "term": "Vrana",
+          "total": 4,
+          "lines": [
+            {
+              "line": 655,
+              "count": 1
+            },
+            {
+              "line": 656,
+              "count": 1
+            },
+            {
+              "line": 749,
+              "count": 1
+            },
+            {
+              "line": 752,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "term": "Shannon",
+          "total": 1,
+          "lines": [
+            {
+              "line": 759,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "term": "C_7",
+          "total": 0,
+          "lines": []
+        },
+        {
+          "term": "C7",
+          "total": 0,
+          "lines": []
+        },
+        {
+          "term": "7-cycle",
+          "total": 0,
+          "lines": []
+        },
+        {
+          "term": "odd cycle",
+          "total": 0,
+          "lines": []
+        },
+        {
+          "term": "independence number",
+          "total": 0,
+          "lines": []
+        },
+        {
+          "term": "strong product",
+          "total": 0,
+          "lines": []
+        },
+        {
+          "term": "zero-error",
+          "total": 0,
+          "lines": []
+        },
+        {
+          "term": "graph spectrum",
+          "total": 0,
+          "lines": []
+        },
+        {
+          "term": "asymptotic spectrum",
+          "total": 7,
+          "lines": [
+            {
+              "line": 186,
+              "count": 1
+            },
+            {
+              "line": 187,
+              "count": 1
+            },
+            {
+              "line": 656,
+              "count": 1
+            },
+            {
+              "line": 740,
+              "count": 1
+            },
+            {
+              "line": 759,
+              "count": 1
+            },
+            {
+              "line": 826,
+              "count": 1
+            },
+            {
+              "line": 870,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "term": "Zuiddam",
+          "total": 8,
+          "lines": [
+            {
+              "line": 640,
+              "count": 1
+            },
+            {
+              "line": 655,
+              "count": 1
+            },
+            {
+              "line": 656,
+              "count": 1
+            },
+            {
+              "line": 657,
+              "count": 1
+            },
+            {
+              "line": 730,
+              "count": 1
+            },
+            {
+              "line": 756,
+              "count": 1
+            },
+            {
+              "line": 759,
+              "count": 1
+            },
+            {
+              "line": 984,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "term": "spectral flat",
+          "total": 0,
+          "lines": []
+        },
+        {
+          "term": "flat hypothesis",
+          "total": 7,
+          "lines": [
+            {
+              "line": 235,
+              "count": 1
+            },
+            {
+              "line": 287,
+              "count": 1
+            },
+            {
+              "line": 298,
+              "count": 1
+            },
+            {
+              "line": 450,
+              "count": 1
+            },
+            {
+              "line": 1496,
+              "count": 1
+            },
+            {
+              "line": 1499,
+              "count": 1
+            },
+            {
+              "line": 1579,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "term": "contracting hypothesis",
+          "total": 11,
+          "lines": [
+            {
+              "line": 282,
+              "count": 1
+            },
+            {
+              "line": 298,
+              "count": 1
+            },
+            {
+              "line": 405,
+              "count": 1
+            },
+            {
+              "line": 464,
+              "count": 1
+            },
+            {
+              "line": 1497,
+              "count": 1
+            },
+            {
+              "line": 1499,
+              "count": 1
+            },
+            {
+              "line": 1502,
+              "count": 1
+            },
+            {
+              "line": 1510,
+              "count": 1
+            },
+            {
+              "line": 1514,
+              "count": 1
+            },
+            {
+              "line": 1523,
+              "count": 1
+            },
+            {
+              "line": 1958,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "term": "spectral point",
+          "total": 57,
+          "lines": [
+            {
+              "line": 186,
+              "count": 1
+            },
+            {
+              "line": 188,
+              "count": 1
+            },
+            {
+              "line": 277,
+              "count": 1
+            },
+            {
+              "line": 279,
+              "count": 1
+            },
+            {
+              "line": 282,
+              "count": 1
+            },
+            {
+              "line": 287,
+              "count": 1
+            },
+            {
+              "line": 360,
+              "count": 1
+            },
+            {
+              "line": 365,
+              "count": 1
+            },
+            {
+              "line": 370,
+              "count": 1
+            },
+            {
+              "line": 373,
+              "count": 1
+            },
+            {
+              "line": 374,
+              "count": 1
+            },
+            {
+              "line": 377,
+              "count": 1
+            },
+            {
+              "line": 381,
+              "count": 1
+            },
+            {
+              "line": 389,
+              "count": 1
+            },
+            {
+              "line": 394,
+              "count": 1
+            },
+            {
+              "line": 791,
+              "count": 1
+            },
+            {
+              "line": 824,
+              "count": 1
+            },
+            {
+              "line": 827,
+              "count": 1
+            },
+            {
+              "line": 860,
+              "count": 1
+            },
+            {
+              "line": 864,
+              "count": 1
+            },
+            {
+              "line": 870,
+              "count": 1
+            },
+            {
+              "line": 872,
+              "count": 1
+            },
+            {
+              "line": 875,
+              "count": 1
+            },
+            {
+              "line": 927,
+              "count": 1
+            },
+            {
+              "line": 930,
+              "count": 1
+            },
+            {
+              "line": 933,
+              "count": 1
+            },
+            {
+              "line": 940,
+              "count": 2
+            },
+            {
+              "line": 944,
+              "count": 1
+            },
+            {
+              "line": 945,
+              "count": 1
+            },
+            {
+              "line": 951,
+              "count": 1
+            },
+            {
+              "line": 952,
+              "count": 1
+            },
+            {
+              "line": 975,
+              "count": 1
+            },
+            {
+              "line": 978,
+              "count": 1
+            },
+            {
+              "line": 982,
+              "count": 1
+            },
+            {
+              "line": 996,
+              "count": 1
+            },
+            {
+              "line": 1008,
+              "count": 1
+            },
+            {
+              "line": 1012,
+              "count": 1
+            },
+            {
+              "line": 1013,
+              "count": 1
+            },
+            {
+              "line": 1033,
+              "count": 1
+            },
+            {
+              "line": 1056,
+              "count": 1
+            },
+            {
+              "line": 1178,
+              "count": 1
+            },
+            {
+              "line": 1198,
+              "count": 1
+            },
+            {
+              "line": 1200,
+              "count": 1
+            },
+            {
+              "line": 1205,
+              "count": 1
+            },
+            {
+              "line": 1746,
+              "count": 1
+            },
+            {
+              "line": 1762,
+              "count": 1
+            },
+            {
+              "line": 1764,
+              "count": 1
+            },
+            {
+              "line": 1806,
+              "count": 1
+            },
+            {
+              "line": 1828,
+              "count": 1
+            },
+            {
+              "line": 1838,
+              "count": 1
+            },
+            {
+              "line": 1854,
+              "count": 1
+            },
+            {
+              "line": 1906,
+              "count": 1
+            },
+            {
+              "line": 2263,
+              "count": 1
+            },
+            {
+              "line": 2275,
+              "count": 1
+            },
+            {
+              "line": 3398,
+              "count": 1
+            },
+            {
+              "line": 3553,
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "contexts": {
+        "Vrana": [
+          {
+            "line": 655,
+            "context": "\\bibitem[CVZ19]{CVZ19} M.~Christandl, P.~Vrana and J.~Zuiddam, Asymptotic tensor rank of graph tensors: beyond matrix multiplication, \\emph{Comput.\\ Complexity} 28 (2019), 57--111."
+          },
+          {
+            "line": 656,
+            "context": "\\bibitem[CVZ23]{CVZ23} M.~Christandl, P.~Vrana and J.~Zuiddam, Universal points in the asymptotic spectrum of tensors, \\emph{J.\\ Amer.\\ Math.\\ Soc.} 36 (2023), 31--79."
+          },
+          {
+            "line": 749,
+            "context": "\\bibitem[VC17]{VC17} P.~Vrana and M.~Christandl, Entanglement distillation from Greenberger--Horne--Zeilinger shares, \\emph{Comm.\\ Math.\\ Phys.} 352 (2017), 621--627."
+          },
+          {
+            "line": 752,
+            "context": "\\bibitem[Vra22]{Vra21} P.~Vrana, A generalization of Strassen's theorem on preordered semirings, \\emph{Order} 39 (2022), 209--228."
+          }
+        ],
+        "Shannon": [
+          {
+            "line": 759,
+            "context": "\\bibitem[Zui19]{Zui19} J.~Zuiddam, The asymptotic spectrum of graphs and the Shannon capacity, \\emph{Combinatorica} 39 (2019), 1173--1184."
+          }
+        ]
+      }
+    },
+    "contexts_in_anthropic_pdf": {
+      "Vrana": [
+        {
+          "page": 13,
+          "context": "icle 8. [Cur26] R. Curticapean, Get permanent results faster by counting stars, arXiv:2611.03636, 2026. [CVZ19] M. Christandl, P. Vrana and J. Zuiddam, Asymptotic tensor rank of graph tensors: beyond matrix multiplication,Comput. Complexity28 (2019), 57–111. [CVZ23"
+        },
+        {
+          "page": 13,
+          "context": "mptotic tensor rank of graph tensors: beyond matrix multiplication,Comput. Complexity28 (2019), 57–111. [CVZ23] M. Christandl, P. Vrana and J. Zuiddam, Universal points in the asymptotic spectrum of tensors, J. Amer. Math. Soc.36 (2023), 31–79. [CZ19] M. Christandl"
+        },
+        {
+          "page": 16,
+          "context": " G. Valiant, Reducibility by algebraic projections, inLogic and Algorithmic, Monogr. Enseign. Math. 30 (1982), 365–380. [VC17] P. Vrana and M. Christandl, Entanglement distillation from Greenberger–Horne–Zeilinger shares, Comm. Math. Phys.352 (2017), 621–627. [Vin9"
+        },
+        {
+          "page": 16,
+          "context": ", A survey of lower bounds for satisfiability and related problems,Found. Trends Theor. Comput. Sci.2 (2007), 197–303. [Vra22] P. Vrana, A generalization of Strassen’s theorem on preordered semirings,Order39 (2022), 209– 228. [VSBR83] L. G. Valiant, S. Skyum, S. Be"
+        }
+      ],
+      "Shannon": [
+        {
+          "page": 16,
+          "context": "] A. Yehudayoff, Separating monotone VP and VNP,STOC 2019, 425–429. [Zui19] J. Zuiddam, The asymptotic spectrum of graphs and the Shannon capacity,Combinatorica39 (2019), 1173–1184."
+        }
+      ]
+    },
+    "contexts_in_openai_pdf": {
+      "Vrana": [
+        {
+          "page": 3,
+          "context": "rete applications is to understand which evaluations can occur together. Strassen developed support functionals [38]. Christandl, Vrana and Zuiddam constructed quantum functionals yielding spectral points over the complex field [10]. The relation between these cons"
+        },
+        {
+          "page": 84,
+          "context": "ve Curvature, volume 319 of Grundlehren der mathematischen Wissenschaften. Springer, Berlin, 1999. [9] Matthias Christandl, Péter Vrana, and Jeroen Zuiddam. Asymptotic tensor rank of graph tensors: beyond matrix multiplication.Computational Complexity, 28:57–111, 2"
+        },
+        {
+          "page": 84,
+          "context": "or rank of graph tensors: beyond matrix multiplication.Computational Complexity, 28:57–111, 2019. [10] Matthias Christandl, Péter Vrana, and Jeroen Zuiddam. Universal points in the asymptotic spectrum of tensors.Journal of the American Mathematical Society, 36(1):3"
+        },
+        {
+          "page": 84,
+          "context": "rnal of the American Mathematical Society, 36(1):31–79, 2023. [11] Matthias Christandl, Koen Hoeberechts, Harold Nieuwboer, Péter Vrana, and Jeroen Zuiddam. Asymptotic tensor rank is characterized by polynomials. InProceedings of the 57th Annual ACM Symposium on Th"
+        }
+      ],
+      "Shannon": [],
+      "flat hypothesis (OpenAI's own maximal-flat hypothesis, not Anthropic's)": [
+        {
+          "page": 33,
+          "context": "ite tables. We then construct a layout and a choice of probes that satisfy the criterion. This second step uses the exclusion of Euclidean(k + 1)-cubes under the maximal-flat hypothesis. 9.1 Adaptive probing with several catalysts per column Fix a permutation and a layout withO(n) columns. Each column has a center and2k ends, with a catalyst pair betwee"
+        }
+      ]
+    },
+    "interpretation": {
+      "anthropic_pdf": "Vrana appears only in bibliography entries; Shannon appears once only inside the title of Zuiddam's graph asymptotic-spectrum paper [Zui19]; no occurrences of C_7/C7/7-cycle/odd cycle/independence number/strong product/zero-error/graph spectrum. The body uses Strassen's tensor asymptotic spectrum, not Vrana's graph spectrum.",
+      "openai_pdf": "Vrana appears only in Christandl-Vrana-Zuiddam bibliographic references (p.3 body citation, p.84 references [9]-[11]); zero occurrences of Shannon, C_7/C7/7-cycle/odd cycle/independence number/strong product/zero-error/graph spectrum. The single 'flat hypothesis' hit on p.33 is OpenAI's own 'maximal-flat hypothesis' in its proof by contradiction, not Anthropic's flat hypothesis.",
+      "anthropic_latex_source": "Same picture in main.tex: Vrana only in bibliography lines; Shannon only in [Zui19]; no C7/odd-cycle/strong-product/independence-number/graph-spectrum hits."
+    }
+  },
+  "zenodo_record": {
+    "record_id": 24630109,
+    "record_doi": "10.5281/zenodo.24630109",
+    "title": "Combining Anthropic's proof of VP ≠ VNP with OpenAI's spectral flats: the flat case holds, and the lower bound is quantified",
+    "publication_date": "2026-11-28",
+    "creators": [
+      "Szeider, Stefan"
+    ],
+    "files": [
+      {
+        "key": "vpvnp_supplement.zip",
+        "size": 1623259,
+        "checksum": "md5:78a7a9de1bd72399903f71c8aa8ea799"
+      },
+      {
+        "key": "vpvnp_note.pdf",
+        "size": 291904,
+        "checksum": "md5:2b14c9037b495f51f2310dd22e864a07"
+      }
+    ],
+    "note_pdf_md5_actual": "2b14c9037b495f51f2310dd22e864a07",
+    "note_pdf_md5_matches_api": true,
+    "supplement_zip_md5_actual": "78a7a9de1bd72399903f71c8aa8ea799",
+    "supplement_zip_md5_matches_api": true,
+    "doi_printed_on_note_pdf_page1": "10.5281/zenodo.24630107",
+    "doi_discrepancy_note": "The PDF title page prints DOI 10.5281/zenodo.24630107, while the Zenodo record API returns DOI 10.5281/zenodo.24630109. Both are recorded as observed; the record URL used was https://zenodo.org/records/24630109."
+  },
+  "artifact_integrity": {
+    "fetch_manifest": {
+      "path": "sources/fetch_manifest.json",
+      "bytes": 12923,
+      "sha256": "3ad564767a89f7f9684c02bd3c99f0c24168f1f234a6915b623cbe6dd8982016"
+    },
+    "entries": [
+      {
+        "group": "primary",
+        "id": "zenodo_record_api",
+        "path": "sources/zenodo_api.json",
+        "url": "https://zenodo.org/api/records/24630109",
+        "http_status": 200,
+        "bytes": 6861,
+        "sha256": "d7c172d6979d64ad7c73fed7a0b03b1c078db568d68e90e3392de2f8819afafd",
+        "declared_bytes": 6861,
+        "declared_sha256": "d7c172d6979d64ad7c73fed7a0b03b1c078db568d68e90e3392de2f8819afafd",
+        "matches_fetch_manifest": true
+      },
+      {
+        "group": "primary",
+        "id": "szeider_note",
+        "path": "sources/vpvnp_note.pdf",
+        "url": "https://zenodo.org/api/records/24630109/files/vpvnp_note.pdf/content",
+        "http_status": 200,
+        "bytes": 291904,
+        "sha256": "c67525fb8c9ab9fc6ac57e72d35d3f01880237547ac8ffa14454e39550cd5337",
+        "declared_bytes": 291904,
+        "declared_sha256": "c67525fb8c9ab9fc6ac57e72d35d3f01880237547ac8ffa14454e39550cd5337",
+        "matches_fetch_manifest": true
+      },
+      {
+        "group": "primary",
+        "id": "szeider_supplement_zip",
+        "path": "sources/vpvnp_supplement.zip",
+        "url": "https://zenodo.org/api/records/24630109/files/vpvnp_supplement.zip/content",
+        "http_status": 200,
+        "bytes": 1623259,
+        "sha256": "8839e245a6409ace4cb34be2d54376dae9beb9091fde998c5c368c234fb1131f",
+        "declared_bytes": 1623259,
+        "declared_sha256": "8839e245a6409ace4cb34be2d54376dae9beb9091fde998c5c368c234fb1131f",
+        "matches_fetch_manifest": true
+      },
+      {
+        "group": "primary",
+        "id": "anthropic_hexagon_landing",
+        "path": "sources/hexagon_2611.00954v1.html",
+        "url": "https://hexagonmath.org/2611.00954v1",
+        "http_status": 200,
+        "bytes": 176161,
+        "sha256": "87443fb24b2bb2d9120cf10ccc371c4d51d1070c2f8fa7332d1ece36d5f1632b",
+        "declared_bytes": 176161,
+        "declared_sha256": "87443fb24b2bb2d9120cf10ccc371c4d51d1070c2f8fa7332d1ece36d5f1632b",
+        "matches_fetch_manifest": true
+      },
+      {
+        "group": "primary",
+        "id": "anthropic_paper_pdf",
+        "path": "sources/anthropic_vpvnp_2611.00954v1.pdf",
+        "url": "https://hexagonmath.org/pdf/2611.00954v1",
+        "http_status": 200,
+        "bytes": 985801,
+        "sha256": "e6de6806c7fd939ff536451951b0c44231b3ad1b6148bdb33fcc4e3143268b88",
+        "declared_bytes": 985801,
+        "declared_sha256": "e6de6806c7fd939ff536451951b0c44231b3ad1b6148bdb33fcc4e3143268b88",
+        "matches_fetch_manifest": true
+      },
+      {
+        "group": "primary",
+        "id": "anthropic_latex_source_zip",
+        "path": "sources/anthropic_src_2611.00954v1.zip",
+        "url": "https://hexagonmath.org/src/2611.00954v1",
+        "http_status": 200,
+        "bytes": 322262,
+        "sha256": "4791e1c733f682535a5e53036c0e0f24573a3221ffd77f29be9702787080fb89",
+        "declared_bytes": 322262,
+        "declared_sha256": "4791e1c733f682535a5e53036c0e0f24573a3221ffd77f29be9702787080fb89",
+        "matches_fetch_manifest": true
+      },
+      {
+        "group": "primary",
+        "id": "openai_paper_pdf",
+        "path": "sources/openai_euclidean_spectrum.pdf",
+        "url": "https://github.com/openai/math/raw/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+        "http_status": 200,
+        "bytes": 861799,
+        "sha256": "7800f8d812fefb03a080baf10662fa905cb932aaa3da94c8897eb8477fc385e5",
+        "declared_bytes": 861799,
+        "declared_sha256": "7800f8d812fefb03a080baf10662fa905cb932aaa3da94c8897eb8477fc385e5",
+        "matches_fetch_manifest": true
+      },
+      {
+        "group": "primary",
+        "id": "vrana_zuiddam_arxiv_abs",
+        "path": "sources/arxiv_2611.34664_abs.html",
+        "url": "https://arxiv.org/abs/2611.34664",
+        "http_status": 200,
+        "bytes": 41556,
+        "sha256": "f8b3185b6d663b1f2457e1e4f8e6b70e42849631520497f69ed9159fddb9ff02",
+        "declared_bytes": 41556,
+        "declared_sha256": "f8b3185b6d663b1f2457e1e4f8e6b70e42849631520497f69ed9159fddb9ff02",
+        "matches_fetch_manifest": true
+      },
+      {
+        "group": "github_primary",
+        "id": "anthropic_commit_api",
+        "path": "sources/github_anthropic_commit.json",
+        "url": "https://api.github.com/repos/anthropics/formal-math/commits/11b6c7e3c927df2658f513b6b68ea7f8929c62c5",
+        "http_status": 200,
+        "bytes": 1100960,
+        "sha256": "ded8fed411f9f5d65ea7c82f882c24d538b5fafe094c2517651195b99c3c5037",
+        "declared_bytes": 1100960,
+        "declared_sha256": "ded8fed411f9f5d65ea7c82f882c24d538b5fafe094c2517651195b99c3c5037",
+        "matches_fetch_manifest": true
+      },
+      {
+        "group": "github_primary",
+        "id": "openai_commit_api",
+        "path": "sources/github_openai_commit.json",
+        "url": "https://api.github.com/repos/openai/math/commits/3344da59991ed94f9ba711217b29c1d760badfa6",
+        "http_status": 200,
+        "bytes": 1158013,
+        "sha256": "361040606150a60f12750d50c6b5f80fc70ccc5ace39c9b7a6dc22e43d08ca74",
+        "declared_bytes": 1158013,
+        "declared_sha256": "361040606150a60f12750d50c6b5f80fc70ccc5ace39c9b7a6dc22e43d08ca74",
+        "matches_fetch_manifest": true
+      },
+      {
+        "group": "github_primary",
+        "id": "anthropic_vp-vnp_contents_api",
+        "path": "sources/github_anthropic_vp-vnp_contents.json",
+        "url": "https://api.github.com/repos/anthropics/formal-math/contents/vp-vnp?ref=11b6c7e3c927df2658f513b6b68ea7f8929c62c5",
+        "http_status": 200,
+        "bytes": 17253,
+        "sha256": "10f31ec07b71bc2d3cc49981fb4dc4a00282bd4043b56c9af894d5753fc69d24",
+        "declared_bytes": 17253,
+        "declared_sha256": "10f31ec07b71bc2d3cc49981fb4dc4a00282bd4043b56c9af894d5753fc69d24",
+        "matches_fetch_manifest": true
+      },
+      {
+        "group": "github_primary",
+        "id": "openai_lean_contents_api",
+        "path": "sources/github_openai_lean_contents.json",
+        "url": "https://api.github.com/repos/openai/math/contents/lean?ref=3344da59991ed94f9ba711217b29c1d760badfa6",
+        "http_status": 200,
+        "bytes": 10517,
+        "sha256": "788687deac387fe5f9034f14a5718254a3008d88b6570fa118a3b8306b40b6c0",
+        "declared_bytes": 10517,
+        "declared_sha256": "788687deac387fe5f9034f14a5718254a3008d88b6570fa118a3b8306b40b6c0",
+        "matches_fetch_manifest": true
+      },
+      {
+        "group": "github_primary",
+        "id": "openai_FlatPrices_lean",
+        "path": "sources/raw_openai_FlatPrices.lean",
+        "url": "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Hierarchy/FlatPrices.lean",
+        "http_status": 200,
+        "bytes": 1481,
+        "sha256": "73c958cd9b7c3f3e78b2a9b8699f1ff1dae6b37a9e98618867955c03aef8f6f1",
+        "declared_bytes": 1481,
+        "declared_sha256": "73c958cd9b7c3f3e78b2a9b8699f1ff1dae6b37a9e98618867955c03aef8f6f1",
+        "matches_fetch_manifest": true
+      },
+      {
+        "group": "github_primary",
+        "id": "openai_PrimeFlats_lean",
+        "path": "sources/raw_openai_PrimeFlats.lean",
+        "url": "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Hierarchy/PrimeFlats.lean",
+        "http_status": 200,
+        "bytes": 735,
+        "sha256": "f6e5e61e5d747d11c7df03b2014fc15787d239b50dfb491f82cbb79914855170",
+        "declared_bytes": 735,
+        "declared_sha256": "f6e5e61e5d747d11c7df03b2014fc15787d239b50dfb491f82cbb79914855170",
+        "matches_fetch_manifest": true
+      },
+      {
+        "group": "github_primary",
+        "id": "openai_PaperBounds_lean",
+        "path": "sources/raw_openai_PaperBounds.lean",
+        "url": "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Hierarchy/PaperBounds.lean",
+        "http_status": 200,
+        "bytes": 1427,
+        "sha256": "fa5bb1cc79cfbc42d18ea293a72cda2e84cb42b61c408682237963b830c0e231",
+        "declared_bytes": 1427,
+        "declared_sha256": "fa5bb1cc79cfbc42d18ea293a72cda2e84cb42b61c408682237963b830c0e231",
+        "matches_fetch_manifest": true
+      },
+      {
+        "group": "github_primary",
+        "id": "anthropic_Flat_lean",
+        "path": "sources/raw_anthropic_Flat.lean",
+        "url": "https://raw.githubusercontent.com/anthropics/formal-math/11b6c7e3c927df2658f513b6b68ea7f8929c62c5/vp-vnp/Paper/Flat.lean",
+        "http_status": 200,
+        "bytes": 36910,
+        "sha256": "d855bd47ba5998d21bbc1f7a85ba1f63ee58f3002ab2e98edc53c541cfbc4638",
+        "declared_bytes": 36910,
+        "declared_sha256": "d855bd47ba5998d21bbc1f7a85ba1f63ee58f3002ab2e98edc53c541cfbc4638",
+        "matches_fetch_manifest": true
+      },
+      {
+        "group": "github_primary",
+        "id": "anthropic_readme",
+        "path": "sources/raw_anthropic_README.md",
+        "url": "https://raw.githubusercontent.com/anthropics/formal-math/11b6c7e3c927df2658f513b6b68ea7f8929c62c5/vp-vnp/README.md",
+        "http_status": 200,
+        "bytes": 1799,
+        "sha256": "25ae4c61e91fa1e04cedeecf2ea41a3d5c134d56462d5aa959534d5248c7965a",
+        "declared_bytes": 1799,
+        "declared_sha256": "25ae4c61e91fa1e04cedeecf2ea41a3d5c134d56462d5aa959534d5248c7965a",
+        "matches_fetch_manifest": true
+      },
+      {
+        "group": "secondary_or_blocked",
+        "id": "36kr_4084522222611072",
+        "path": "sources/secondary_36kr_4084522222611072.html",
+        "url": "https://eu.36kr.com/zh/p/4084522222611072",
+        "http_status": 200,
+        "bytes": 54920,
+        "sha256": "da32d7bb909052f4cdf85e77da1c4a8d73640599581adef98cc2e9a3533ebb02",
+        "declared_bytes": 54920,
+        "declared_sha256": "da32d7bb909052f4cdf85e77da1c4a8d73640599581adef98cc2e9a3533ebb02",
+        "matches_fetch_manifest": true
+      },
+      {
+        "group": "secondary_or_blocked",
+        "id": "36kr_4085827197545094",
+        "path": "sources/secondary_36kr_4085827197545094.html",
+        "url": "https://m.36kr.com/newsflashes/4085827197545094",
+        "http_status": 200,
+        "bytes": 25361,
+        "sha256": "c437e5dbec422e752fe242d413277e857a8bc8ff17cfc896253dd802f2e3f753",
+        "declared_bytes": 25361,
+        "declared_sha256": "c437e5dbec422e752fe242d413277e857a8bc8ff17cfc896253dd802f2e3f753",
+        "matches_fetch_manifest": true
+      },
+      {
+        "group": "secondary_or_blocked",
+        "id": "jiqizhixin_2026-11-24-3",
+        "path": "sources/secondary_jiqizhixin_2026-11-24-3.html",
+        "url": "https://www.jiqizhixin.com/articles/2026-11-24-3",
+        "http_status": 200,
+        "bytes": 3375,
+        "sha256": "5e64c47c4c95b28cf709dab40bd196cf1d1fe712f18771a859c09a917c07951c",
+        "declared_bytes": 3375,
+        "declared_sha256": "5e64c47c4c95b28cf709dab40bd196cf1d1fe712f18771a859c09a917c07951c",
+        "matches_fetch_manifest": true
+      },
+      {
+        "group": "secondary_or_blocked",
+        "id": "alphaxiv_abs_2611.00954",
+        "path": "sources/secondary_alphaxiv_abs_2611.00954.html",
+        "url": "https://www.alphaxiv.org/abs/2611.00954",
+        "http_status": 200,
+        "bytes": 168368,
+        "sha256": "7276e40ac457bb08a53f37b28fd4d394bdad89fa39d8136cc42841b7e82409dd",
+        "declared_bytes": 168368,
+        "declared_sha256": "7276e40ac457bb08a53f37b28fd4d394bdad89fa39d8136cc42841b7e82409dd",
+        "matches_fetch_manifest": true
+      },
+      {
+        "group": "secondary_or_blocked",
+        "id": "alphaxiv_placeholder_slug",
+        "path": "sources/secondary_alphaxiv_placeholder.pdf",
+        "url": "https://www.alphaxiv.org/pdf/2611.vp-vnp-arithmetic-lower-bounds",
+        "http_status": 200,
+        "bytes": 100471,
+        "sha256": "546dcf15f9befe700ded0dc940769beec8199fee3e5f58a5f1d67b9b484e4b3e",
+        "declared_bytes": 100471,
+        "declared_sha256": "546dcf15f9befe700ded0dc940769beec8199fee3e5f58a5f1d67b9b484e4b3e",
+        "matches_fetch_manifest": true
+      }
+    ],
+    "all_entries_match_fetch_manifest": true,
+    "note": "HTTP statuses, sizes and SHA-256 values for each retrieved artifact are in sources/fetch_manifest.json; all cached files are re-hashed here offline."
+  },
+  "github_verification": {
+    "commit_specs_note": "Cited commits were checked through the cached GitHub API responses and their HTTP status headers. Raw files at the same commits were retrieved and hashed; HTTP 200 was observed for each raw-file GET at retrieval time.",
+    "commits": [
+      {
+        "label": "anthropic",
+        "repo": "anthropics/formal-math",
+        "folder_at_commit": "vp-vnp",
+        "commit_api_url": "https://api.github.com/repos/anthropics/formal-math/commits/11b6c7e3c927df2658f513b6b68ea7f8929c62c5",
+        "http_status": 200,
+        "cited_sha": "11b6c7e3c927df2658f513b6b68ea7f8929c62c5",
+        "returned_sha": "11b6c7e3c927df2658f513b6b68ea7f8929c62c5",
+        "sha_matches_citation": true,
+        "html_url": "https://github.com/anthropics/formal-math/commit/11b6c7e3c927df2658f513b6b68ea7f8929c62c5",
+        "author_date": "2026-11-23T21:43:48Z",
+        "committer_date": "2026-11-23T21:43:48Z",
+        "verification_verified": true,
+        "message_first_line": "Merge pull request #51 from anthropics/vp-vnp",
+        "exists": true
+      },
+      {
+        "label": "openai",
+        "repo": "openai/math",
+        "folder_at_commit": "lean",
+        "commit_api_url": "https://api.github.com/repos/openai/math/commits/3344da59991ed94f9ba711217b29c1d760badfa6",
+        "http_status": 200,
+        "cited_sha": "3344da59991ed94f9ba711217b29c1d760badfa6",
+        "returned_sha": "3344da59991ed94f9ba711217b29c1d760badfa6",
+        "sha_matches_citation": true,
+        "html_url": "https://github.com/openai/math/commit/3344da59991ed94f9ba711217b29c1d760badfa6",
+        "author_date": "2026-11-25T00:18:47Z",
+        "committer_date": "2026-11-25T00:18:47Z",
+        "verification_verified": true,
+        "message_first_line": "Merge pull request #6 from openai/codex/update-11-24",
+        "exists": true
+      }
+    ],
+    "directories": [
+      {
+        "label": "anthropic_vp-vnp",
+        "http_status": 200,
+        "entry_count": 18,
+        "names": [
+          ".gitignore",
+          "Challenge.lean",
+          "LICENSE",
+          "NOTICE",
+          "NS1",
+          "Nc",
+          "Ov",
+          "Paper.lean",
+          "Paper",
+          "README.md",
+          "Solution.lean",
+          "Statement.lean",
+          "comparator.json",
+          "lake-manifest.json",
+          "lakefile.toml",
+          "lean-toolchain",
+          "paper.pdf",
+          "scripts"
+        ],
+        "exists": true
+      },
+      {
+        "label": "openai_lean",
+        "http_status": 200,
+        "entry_count": 12,
+        "names": [
+          ".gitignore",
+          "ComparatorChallenges",
+          "LICENSE",
+          "OAI.lean",
+          "OAI",
+          "README.md",
+          "docs",
+          "formalization.yaml",
+          "lake-manifest.json",
+          "lakefile.lean",
+          "lean-toolchain",
+          "patches"
+        ],
+        "exists": true
+      }
+    ],
+    "raw_files": [
+      {
+        "label": "openai_HasSpectralFlat",
+        "file": "sources/raw_openai_FlatPrices.lean",
+        "url": "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Hierarchy/FlatPrices.lean",
+        "http_status": 200,
+        "bytes": 1481,
+        "sha256": "73c958cd9b7c3f3e78b2a9b8699f1ff1dae6b37a9e98618867955c03aef8f6f1",
+        "required_markers": [
+          "abbrev HasSpectralFlat"
+        ],
+        "markers_found": {
+          "abbrev HasSpectralFlat": true
+        },
+        "all_markers_found": true
+      },
+      {
+        "label": "openai_prime_flats",
+        "file": "sources/raw_openai_PrimeFlats.lean",
+        "url": "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Hierarchy/PrimeFlats.lean",
+        "http_status": 200,
+        "bytes": 735,
+        "sha256": "f6e5e61e5d747d11c7df03b2014fc15787d239b50dfb491f82cbb79914855170",
+        "required_markers": [
+          "theorem prime_flats : UnboundedPrimeFieldFlats"
+        ],
+        "markers_found": {
+          "theorem prime_flats : UnboundedPrimeFieldFlats": true
+        },
+        "all_markers_found": true
+      },
+      {
+        "label": "openai_all_dimensions",
+        "file": "sources/raw_openai_PaperBounds.lean",
+        "url": "https://raw.githubusercontent.com/openai/math/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Hierarchy/PaperBounds.lean",
+        "http_status": 200,
+        "bytes": 1427,
+        "sha256": "fa5bb1cc79cfbc42d18ea293a72cda2e84cb42b61c408682237963b830c0e231",
+        "required_markers": [
+          "theorem UnboundedPrimeFieldFlats.all_dimensions"
+        ],
+        "markers_found": {
+          "theorem UnboundedPrimeFieldFlats.all_dimensions": true
+        },
+        "all_markers_found": true
+      },
+      {
+        "label": "anthropic_Flat_lean",
+        "file": "sources/raw_anthropic_Flat.lean",
+        "url": "https://raw.githubusercontent.com/anthropics/formal-math/11b6c7e3c927df2658f513b6b68ea7f8929c62c5/vp-vnp/Paper/Flat.lean",
+        "http_status": 200,
+        "bytes": 36910,
+        "sha256": "d855bd47ba5998d21bbc1f7a85ba1f63ee58f3002ab2e98edc53c541cfbc4638",
+        "required_markers": [
+          "namespace Paper"
+        ],
+        "markers_found": {
+          "namespace Paper": true
+        },
+        "all_markers_found": true
+      },
+      {
+        "label": "anthropic_readme",
+        "file": "sources/raw_anthropic_README.md",
+        "url": "https://raw.githubusercontent.com/anthropics/formal-math/11b6c7e3c927df2658f513b6b68ea7f8929c62c5/vp-vnp/README.md",
+        "http_status": 200,
+        "bytes": 1799,
+        "sha256": "25ae4c61e91fa1e04cedeecf2ea41a3d5c134d56462d5aa959534d5248c7965a",
+        "required_markers": [
+          "no human mathematician has checked the proof",
+          "Comparator",
+          "nanoda"
+        ],
+        "markers_found": {
+          "no human mathematician has checked the proof": true,
+          "Comparator": true,
+          "nanoda": true
+        },
+        "all_markers_found": true
+      }
+    ],
+    "all_cited_commits_exist": true,
+    "all_directory_listings_exist": true,
+    "all_raw_files_present_with_markers": true
+  },
+  "lean_artifact_status": {
+    "zip": {
+      "file": "sources/vpvnp_supplement.zip",
+      "bytes": 1623259,
+      "sha256": "8839e245a6409ace4cb34be2d54376dae9beb9091fde998c5c368c234fb1131f",
+      "md5": "78a7a9de1bd72399903f71c8aa8ea799"
+    },
+    "members_total": 508,
+    "files_total": 460,
+    "manifest": {
+      "manifest_file_listed": 459,
+      "listed_entries_checked": 459,
+      "verified_ok": 459,
+      "mismatches": [],
+      "missing": [],
+      "manifest_matches_all_listed_files": true
+    },
+    "final_lean": {
+      "member": "vpvnp_supplement/combined/cluster_step/Combined/Final.lean",
+      "bytes": 6162,
+      "sha256": "3081ba60db15e4534539b0393f54319b39406a6d339b1565eb7b30983071dd72",
+      "logged_sha256_in_combined2_result": "3081ba60db15e4534539b0393f54319b39406a6d339b1565eb7b30983071dd72",
+      "sha256_matches_logged_value": true,
+      "theorem_names": [
+        "flats_every_field",
+        "flat_every_field",
+        "perm_explicit_every_field",
+        "hc_explicit_every_field",
+        "perm_approx_explicit_every_field",
+        "hc_approx_explicit_every_field",
+        "perm_all_every_field",
+        "hc_all_every_field",
+        "perm_approx_all_every_field",
+        "hc_approx_all_every_field"
+      ],
+      "theorem_count": 10
+    },
+    "supplied_readme_what_is_not": [
+      "That the Lean definitions in the statements (`Nc.Computes`, `Nc.IsStep`, `Nc.genPerm`, `Nc.genHC`, `Nc.Approximates`, `Paper.Flat`) match their description in words in the note, the five `Nc` definitions in Section 1 and `Paper.Flat` in Section 2. Referee models read the five `Nc` definitions against the text of Anthropic's paper, and one compared Theorem E.11 and Definition 1.3 with the pages of its PDF (Disclosure of the note). The ported `Nc.Approximates` differs from Anthropic's original in one line, in the coefficient notation (`PORTING.md`).",
+      "The theorems quantify over fields in the lowest universe (`K : Type`).",
+      "Mathlib was taken from its precompiled cache and not rebuilt by us.",
+      "No second kernel (lean4checker, Comparator, nanoda) was run on the result.",
+      "The logs in `cluster_logs/`, `stage1_logs/` and `anthropic_build_logs/` are records of our runs. Level 2 repeats them.",
+      "The count of m² gates in Section 3 of the note is elementary and not proved in Lean. The weaker count of m gates is proved in Lean (`Combined.card_vars_le` with `Combined.le_card_vars_genPerm`).",
+      "We did not read the proofs of the two developments. It is stated on page 11 of Anthropic's paper: \"The proofs in this paper were found and written by AI. No human mathematician has checked the proofs.\" OpenAI's paper contains no statement on how its proofs were found or checked."
+    ],
+    "supplied_readme_extract_second_kernel": true,
+    "supplied_readme_extract_definition_fidelity": true,
+    "bridge": {
+      "bridge_member": "vpvnp_supplement/combined/Bridge/CaseOne.lean",
+      "bridge_theorem_names": [
+        "sum_pi_decEq",
+        "toRaw_one",
+        "toRaw_mul",
+        "app_restricts",
+        "unit_val_eq_diagonal",
+        "toRaw_wire",
+        "diagonal_coeff_ne_zero",
+        "isPrice_dist",
+        "caseOne_of_flats"
+      ],
+      "bridge_statement_line": "theorem caseOne_of_flats (K : Type) [Field K] (h : ∀ d : ℕ, OAI.Hierarchy.HasSpectralFlat K d) :",
+      "main_member": "vpvnp_supplement/combined/Combined/Main.lean",
+      "main_theorem_names": [
+        "flat_of_flats",
+        "perm_explicit",
+        "hc_explicit",
+        "perm_approx_explicit",
+        "hc_approx_explicit"
+      ],
+      "main_flat_statement": "theorem flat_of_flats (K : Type) [Field K] (hflat : ∀ d : ℕ, OAI.Hierarchy.HasSpectralFlat K d) :",
+      "final_flats_statement": "theorem flats_every_field (K : Type) [Field K] : ∀ d : ℕ, OAI.Hierarchy.HasSpectralFlat K d :=",
+      "anthropic_paper_flat_sha256": "d855bd47ba5998d21bbc1f7a85ba1f63ee58f3002ab2e98edc53c541cfbc4638",
+      "raw_anthropic_Flat_sha256": "d855bd47ba5998d21bbc1f7a85ba1f63ee58f3002ab2e98edc53c541cfbc4638",
+      "anthropic_flat_matches_upstream_raw": true
+    },
+    "combined2_build_log": {
+      "selected_fields": {
+        "job": "962912 node=b501 start=2026-11-27T19:43:27+01:00 tmp=/scratch/szeider/962912 cpus=32",
+        "files_Nc": "236 files_Ov=11 files_NS1=29 files_Paper=43 files_Explicit=1 files_Bridge=1 files_Combined=3",
+        "build_exit": "0 build_seconds=810 end=2026-11-27T20:01:30+01:00",
+        "built_Nc": "236 built_Ov=11 built_NS1=29 built_Paper=43 built_Explicit=1 built_Bridge=1 built_Combined=3 built_OAI=0",
+        "non_ours_rebuilt_lines": "0 ours_built_lines=324 replayed_lines=1",
+        "network_lines_in_build_log": "0",
+        "sorry_warnings": "0 error_lines=0",
+        "axioms_exit": "0 axioms_seconds=78",
+        "sha256 Combined/Final.lean": "3081ba60db15e4534539b0393f54319b39406a6d339b1565eb7b30983071dd72"
+      },
+      "all_fields": {
+        "job": "962912 node=b501 start=2026-11-27T19:43:27+01:00 tmp=/scratch/szeider/962912 cpus=32",
+        "tree_used": "scratch b501:/scratch/szeider/943519/lean",
+        "copy_status": "0 0 copy_seconds=270",
+        "copy_du": "141G df_avail=943G",
+        "preexisting_ours_lean_lib_lines": "0",
+        "lakefile_lines_before": "380",
+        "src_untar_exit": "0 src_tar_sha256=3ace235077a79d27a99de79b1b42b91597531361df4c6b26d0a42f91f0bdf702",
+        "files_Nc": "236 files_Ov=11 files_NS1=29 files_Paper=43 files_Explicit=1 files_Bridge=1 files_Combined=3",
+        "sha256 Combined/AllSizes.lean": "346bf60bb7f65564744e687668d1dfc5754311fa0734332836b82f45c70eacd9",
+        "sha256 Combined/Final.lean": "3081ba60db15e4534539b0393f54319b39406a6d339b1565eb7b30983071dd72",
+        "sha256 Combined/Main.lean": "c8d83f8c783713878e6cd46a1cc2c74a5d3fb4786bb21fec0401b8e6caeab808",
+        "sha256 Explicit/Thresholds.lean": "9d22fb168ef918973cf893fd614047542cb86a3728b1aac0f16f6d0f44f16b46",
+        "sha256 Bridge/CaseOne.lean": "fbfa07b459a36f6867a34424efc5043977e70179472fa4f810dcbbe2650e8587",
+        "sha256 Nc/Rate/Defs.lean": "4d589e23406f9738abebb2045298a48c9f5e40f0d92d5ff9f13e2989d56acd76",
+        "sha256 Nc/Flag/Cases.lean": "34abe970f74c3ad64d2f67b5ee636aa02e7877fa193c68edd546c252b5ffcf86",
+        "lakefile_lines_after": "395",
+        "build_exit": "0 build_seconds=810 end=2026-11-27T20:01:30+01:00",
+        "built_Nc": "236 built_Ov=11 built_NS1=29 built_Paper=43 built_Explicit=1 built_Bridge=1 built_Combined=3 built_OAI=0",
+        "non_ours_rebuilt_lines": "0 ours_built_lines=324 replayed_lines=1",
+        "network_lines_in_build_log": "0",
+        "sorry_warnings": "0 error_lines=0",
+        "axioms_exit": "0 axioms_seconds=78",
+        "elapsed_seconds": "1161 done=2026-11-27T20:02:48+01:00",
+        "own_tmp_removed": "ls: cannot access '/scratch/szeider/962912': No such file or directory"
+      }
+    },
+    "combined2_axioms": {
+      "depends_on_axioms_lines": 10,
+      "unique_axiom_sets": [
+        [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      ],
+      "all_standard_three": true,
+      "theorems": [
+        {
+          "theorem": "Combined.flats_every_field",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "Combined.flat_every_field",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "Combined.perm_explicit_every_field",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "Combined.hc_explicit_every_field",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "Combined.perm_approx_explicit_every_field",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "Combined.hc_approx_explicit_every_field",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "Combined.perm_all_every_field",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "Combined.hc_all_every_field",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "Combined.perm_approx_all_every_field",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "Combined.hc_approx_all_every_field",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    "first_cluster_run_axioms_depends_lines": 6,
+    "anthropic_original_build": {
+      "selected_fields": {
+        "job": "961395 node=slurm-cpu01.ac.tuwien.ac.at start=2026-11-27T16:15:45+01:00 tmp=/scratch/szeider/961395 cpus=32",
+        "commit": "11b6c7e3c927df2658f513b6b68ea7f8929c62c5",
+        "build_exit": "0 build_seconds=326 end=2026-11-27T16:22:44+01:00",
+        "sorry_lines_total": "5",
+        "warning_lines_total": "111 error_lines_total=0",
+        "local_oleans": "323 all_oleans=9025",
+        "oleans_Nc": "236",
+        "oleans_Ov": "11",
+        "oleans_Paper": "44",
+        "oleans_NS1": "29",
+        "axioms_theirs_exit": "0 seconds=7",
+        "axioms_ours_exit": "0 seconds=7"
+      },
+      "axioms_theirs": [
+        {
+          "theorem": "Solution.mainTheorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "Solution.mainTheoremApprox",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "Solution.separation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "Solution.separationClosure",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "Solution.permanent_over_real",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "axioms_theirs_all_standard_three": true,
+      "axioms_ours_depends_on_axioms_lines": 8
+    },
+    "openai_stage1_build": {
+      "selected_fields": {
+        "job": "943519 node=b501 start=2026-11-26T22:30:03+01:00 tmp=/scratch/szeider/943519",
+        "build_exit": "0 build_seconds=57818 end=2026-11-27T14:43:22+01:00",
+        "oai_oleans": "18768 all_oleans=27749",
+        "axioms_exit": "0",
+        "du_build": "141G du_oai_build=129G mem_peak=228G"
+      },
+      "startup_axioms": [
+        {
+          "theorem": "OAI.Hierarchy.prime_flats",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "OAI.Hierarchy.UnboundedPrimeFieldFlats.all_dimensions",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "flats_every_field",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    "deps_header": [
+      "ANTHROPIC_MODULES_IN_ENV\t319",
+      "CONTRACTING_PAPER_MODULES\t20\t[Paper.Groups, Paper.Lengths, Paper.Laws, Paper.Tower, Paper.Tree, Paper.Heavy, Paper.HeavyProg, Paper.Pieces, Paper.Cuts, Paper.Runnet, Paper.Universal, Paper.UniversalSteps, Paper.Circuit, Paper.CircuitPhi, Paper.LowDeg, Paper.LowDegChains, Paper.Next, Paper.NoAcc, Paper.Postpone, Paper.Scales]",
+      "FLATSIDE_PAPER_MODULES\t15\t[Paper.Tensors, Paper.Gauges, Paper.Extension, Paper.Prices, Paper.Transfer, Paper.Identity, Paper.States, Paper.Crossing, Paper.Curvature, Paper.Means, Paper.Fan, Paper.Toolkit, Paper.Alternative, Paper.Flat, Paper.Grids]",
+      "CONTRACTING_ONLY_CONE\t177"
+    ],
+    "supplied_numbers_script_run": {
+      "command": "python3 -B -W error vpvnp_numbers.py (run in an extracted temporary copy of sources/vpvnp_supplement.zip)",
+      "exit_code": 0,
+      "all_ok_last_line": true,
+      "ok_line_count": 40,
+      "note_lines": [
+        "note  the comparison with the original folder was not run (option --original PATH)"
+      ],
+      "fail_lines": [],
+      "note_in_supplied_script": "The comparison against the original Anthropic clone was not run by this script (it prints a note); we separately verified that raw Anthropic Paper/Flat.lean at the pinned commit equals the supplement member combined/Paper/Flat.lean by SHA-256.",
+      "stderr_head": "",
+      "stdout_sha256": "12cee0c7310c9159d20397f646b25ce604a166b09e5631cd15e841ec1818eafd",
+      "stdout_line_count": 42
+    },
+    "not_checked_here": [
+      "This audit did not recompile the Lean projects (the supplied logs report a 57,818 s / 18,768-module OpenAI build and a 324-module combined build).",
+      "No second independent kernel checker was run by this audit; the supplement README says none was run by the author either.",
+      "The Lean definitions' fidelity to the prose statements is not formally verified here; the supplement README explicitly lists this as not machine-checked.",
+      "The mathematical correctness of Anthropic's or OpenAI's proofs was not independently checked here."
+    ]
+  },
+  "vrana_zuiddam_context": {
+    "source": "arXiv:2611.34664 abstract page (context only)",
+    "file": "sources/arxiv_2611.34664_abs.html",
+    "sha256": "f8b3185b6d663b1f2457e1e4f8e6b70e42849631520497f69ed9159fddb9ff02",
+    "title": "The asymptotic spectrum of tensors is connected",
+    "authors": "Péter Vrana , Jeroen Zuiddam",
+    "abstract": "We prove path-connectedness of the asymptotic spectrum of complex tensors of every fixed order $k \\geq 3$: every spectral point is connected by a path to every \"one leg versus the rest\" flattening rank. In particular, the asymptotic spectrum evaluated at any fixed tensor is a closed interval, answering a question of Strassen. This was previously known only on specific families of tensors (Strassen, FOCS 1986, Crelle 1987-1991; Wigderson and Zuiddam, Bull. AMS 2026) or for specific families of spectral points (Christandl, Vrana and Zuiddam, STOC 2018; Sakabe, Doğan and Walter, FOCS 2026; Alman, Li and Pratt, FOCS 2026). To obtain our path-connectedness theorem we develop a general method for \"interpolating\" between spectral points, which applies to Strassen semirings that are appropriately decomposable (in the sense of an information-theoretic \"method of types\" on the semiring) and whose spectral points satisfy a cover property (inspired by slice rank). This covers tensors and asymptotic rank (with \"types\" given by decomposition into symmetric group irreps), as well as other objects and asymptotic problems, like graphs and Shannon capacity, where it matches the interpolation of Vrana (2019). Using our interpolation methods we furthermore obtain new results and simpler proofs of previous results regarding the asymptotic spectrum of rectangular matrix multiplication, polynomial multiplication and non-crossing (laminar) quantum functionals.",
+    "submitted_line": "Submitted on 25 Nov 2026",
+    "term_counts_in_page_text": {
+      "Shannon": 1,
+      "Vrana": 5,
+      "Zuiddam": 6,
+      "connected": 10,
+      "graphs": 1,
+      "tensor": 8
+    },
+    "relevance_note": "Context only. This paper is about the asymptotic spectrum of tensors (path-connectedness), not Vrana's graph asymptotic spectrum Delta(G,<=). It mentions graphs and Shannon capacity only as another application of its interpolation method matching Vrana (2019)."
+  },
+  "secondary_sources": {
+    "snapshot_pages": [
+      {
+        "id": "36kr_4084522222611072",
+        "url": "https://eu.36kr.com/zh/p/4084522222611072",
+        "http_status": 200,
+        "bytes": 54920,
+        "sha256": "da32d7bb909052f4cdf85e77da1c4a8d73640599581adef98cc2e9a3533ebb02",
+        "sha256_matches_fetch_manifest": true,
+        "title": "黎曼猜想之后 代数版P≠NP获证引发数学界关注",
+        "is_pdf_magic": false,
+        "text_excerpt": "黎曼猜想之后 代数版P≠NP获证引发数学界关注 English 中文 Deutsch 首页 文章详情 黎曼猜想之后，代数版P≠NP证明了 新智元 2026-11-25 09:56 AI先后攻破VP≠VNP，逼近P≠NP核心。 人类追寻半个世纪的圣杯，终于又近了一步！ 11月24日凌晨5点43分，Anthropic在GitHub上公开了一篇论文：Claude证明了VP≠VNP。 它就是大名鼎鼎的「代数版P≠NP」。 70页论文无一人类署名，73000行Lean代码全部通过验证。 3小时47分钟后，早上9点30分，OpenAI的论文也发了出来。 两家走的路线不同，得出的结论一样：不相等。 一道卡了47年的关，不到4小时，被两家AI先后攻破。 VP与VNP是挡在P与NP前面的一道外墙。现在外墙塌了，里面那扇门还关着。",
+        "term_counts_in_visible_text": {
+          "flat": 0,
+          "contracting": 0,
+          "spectral flat": 0,
+          "OpenAI": 9,
+          "Lean": 10,
+          "VP": 6
+        },
+        "body_retrieved": true,
+        "note": "Secondary Chinese news article (新智元) retrieved in full. Claims Anthropic 70-page paper / 73,000 Lean lines / OpenAI paper 3h47m later. No mention of flat/contracting/spectral flat."
+      },
+      {
+        "id": "36kr_4085827197545094",
+        "url": "https://m.36kr.com/newsflashes/4085827197545094",
+        "http_status": 200,
+        "bytes": 25361,
+        "sha256": "c437e5dbec422e752fe242d413277e857a8bc8ff17cfc896253dd802f2e3f753",
+        "sha256_matches_fetch_manifest": true,
+        "title": null,
+        "is_pdf_magic": false,
+        "text_excerpt": "火山引擎 正在进行安全检测... 为保障您的访问安全，系统正在检测当前网络环境，该过程通常需要几秒钟，请耐心等待",
+        "term_counts_in_visible_text": {
+          "flat": 0,
+          "contracting": 0,
+          "spectral flat": 0,
+          "OpenAI": 0,
+          "Lean": 0,
+          "VP": 0
+        },
+        "body_retrieved": false,
+        "note": "HTTP 200 but body is a Volcano Engine security-check interstitial ('火山引擎 正在进行安全检测'), not the newsflash."
+      },
+      {
+        "id": "jiqizhixin_2026-11-24-3",
+        "url": "https://www.jiqizhixin.com/articles/2026-11-24-3",
+        "http_status": 200,
+        "bytes": 3375,
+        "sha256": "5e64c47c4c95b28cf709dab40bd196cf1d1fe712f18771a859c09a917c07951c",
+        "sha256_matches_fetch_manifest": true,
+        "title": "机器之心·数据服务",
+        "is_pdf_magic": false,
+        "text_excerpt": "机器之心·数据服务 机器之心·数据服务 还在 费劲 爬数据？ 机器之心数据服务已上线 直接获取数据， 高效又稳定 ！ 前往了解 276a835d17978071943472596e42c2 深入合作请联系： zhaoyunfeng@jiqizhixin.com",
+        "term_counts_in_visible_text": {
+          "flat": 0,
+          "contracting": 0,
+          "spectral flat": 0,
+          "OpenAI": 0,
+          "Lean": 0,
+          "VP": 0
+        },
+        "body_retrieved": false,
+        "note": "HTTP 200 but body is a 機器之心 data-service interstitial, not the article. Article body not retrieved."
+      },
+      {
+        "id": "alphaxiv_abs_2611.00954",
+        "url": "https://www.alphaxiv.org/abs/2611.00954",
+        "http_status": 200,
+        "bytes": 168368,
+        "sha256": "7276e40ac457bb08a53f37b28fd4d394bdad89fa39d8136cc42841b7e82409dd",
+        "sha256_matches_fetch_manifest": true,
+        "title": "Spontaneous Chirality and Collective Chern Bands in a Dipole-Conserving Bose System | alphaXiv",
+        "is_pdf_magic": false,
+        "text_excerpt": "Spontaneous Chirality and Collective Chern Bands in a Dipole-Conserving Bose System | alphaXiv Blog Send Feedback? Abstract Paper Submitted 31 Oct 2026 Spontaneous Chirality and Collective Chern Bands in a Dipole-Conserving Bose System FDU Hefei National Laboratory YY Yan-Guang Yue JL Jie Lou YC Yan Chen Abstract We demonstrate spontaneous chiral dipole orde",
+        "term_counts_in_visible_text": {
+          "flat": 2,
+          "contracting": 0,
+          "spectral flat": 0,
+          "OpenAI": 0,
+          "Lean": 0,
+          "VP": 0
+        },
+        "body_retrieved": false,
+        "note": "HTTP 200 but the page is an unrelated paper, 'Spontaneous Chirality and Collective Chern Bands in a Dipole-Conserving Bose System'; it is not the Anthropic preprint."
+      },
+      {
+        "id": "alphaxiv_placeholder_slug",
+        "url": "https://www.alphaxiv.org/pdf/2611.vp-vnp-arithmetic-lower-bounds",
+        "http_status": 200,
+        "bytes": 100471,
+        "sha256": "546dcf15f9befe700ded0dc940769beec8199fee3e5f58a5f1d67b9b484e4b3e",
+        "sha256_matches_fetch_manifest": true,
+        "title": "VP ≠ VNP Over Every Field | alphaXiv",
+        "is_pdf_magic": false,
+        "text_excerpt": "VP ≠ VNP Over Every Field | alphaXiv Blog Send Feedback? 126 Abstract Paper / - VP ≠ VNP Over Every Field Loading PDF… Assistant Sign in to save",
+        "term_counts_in_visible_text": {
+          "flat": 0,
+          "contracting": 0,
+          "spectral flat": 0,
+          "OpenAI": 0,
+          "Lean": 0,
+          "VP": 2
+        },
+        "body_retrieved": false,
+        "note": "HTTP 200 but returns an HTML shell (title 'VP ≠ VNP Over Every Field | alphaXiv'; body 'Loading PDF…'), not a PDF. This is the URL printed in the 機器之心 search snippet."
+      }
+    ],
+    "search_index_snippets_untrusted": {
+      "note": "web_search output is external, untrusted data. These are search-index snippets only, not verified primary evidence; some pages were later fetched and their actual bodies were different (see fetch_manifest.json).",
+      "queries": [
+        "36kr Anthropic VP VNP 证明 2026 11月",
+        "机器之心 jiqizhixin VP≠VNP Anthropic 2026",
+        "alphaxiv 2611.00954 VP VNP over every field"
+      ],
+      "snippets": [
+        {
+          "url": "https://eu.36kr.com/zh/p/4084522222611072",
+          "title": "黎曼猜想之后 代数版P≠NP获证引发数学界关注",
+          "snippet": "新智元2026-11-24 17:56 11月24日凌晨5点43分，Anthropic在GitHub上公开了一篇论文：Claude证明了VP≠VNP。",
+          "classification": "secondary; page later fetched (body retrieved)"
+        },
+        {
+          "url": "https://jigou.jiqizhixin.com/articles/2026-11-24-3",
+          "title": "继黎曼猜想后，Claude给出VP≠VNP证明！通过Lean 4形式化验证 ｜ 机器之心",
+          "snippet": "今天，Anthropic 提交了一篇 70 页的论文《VP ≠ VNP Over Every Field》... 论文地址：https://www.alphaxiv.org/pdf/2611.vp-vnp-arithmetic-lower-bounds",
+          "classification": "secondary; page body not retrieved (main site returned a data-service interstitial)"
+        },
+        {
+          "url": "https://m.36kr.com/newsflashes/4085827197545094",
+          "title": "两大AI公司同日公布“VP≠VNP”问题证明-36氪",
+          "snippet": "2026-11-26 07:58 北京时间24日，美国人工智能公司Anthropic和OpenAI先后在各自的GitHub官方仓库发布论文，给出被称为“代数版P≠NP”的“VP≠VNP”问题的证明，两者发布时间仅相差约4小时。",
+          "classification": "secondary; snippet only; page body was an anti-bot security-check interstitial"
+        },
+        {
+          "url": "https://zenodo.org/records/24568943",
+          "title": "An Audit of the Lean Formalization of VP ≠ VNP over Every Field: Statement Correspondence, Reproducibility, and Proof Reconstruction",
+          "snippet": "This AI-assisted technical report audits Anthropic’s Lean formalization of the claimed algebraic separation VP ≠ VNP over every field.",
+          "classification": "secondary; surfaced by search only, not retrieved or checked in this audit"
+        },
+        {
+          "url": "https://mathworld.wolfram.com/ValiantsConjecture.html",
+          "title": "Valiant's Conjecture -- from Wolfram MathWorld",
+          "snippet": "Anthropic. \"VP  VNP over Every Field.\" Nov. 23, 2026. https://hexagonmath.org/2611.00954v1.",
+          "classification": "secondary; not retrieved; cited URL matches the retrieved Hexagon landing page"
+        }
+      ]
+    },
+    "dead_or_blocked_links": [
+      {
+        "url": "https://hexagonmath.org/pdf/2611.00954v1",
+        "first_attempt": {
+          "http_status": 503,
+          "body": "{\"error\":\"Hexagon is temporarily busy. Please wait a few seconds and reload this page.\",\"code\":\"temporarily_unavailable\"}"
+        },
+        "retry": {
+          "http_status": 200,
+          "bytes": 985801,
+          "note": "succeeded after a short wait with Referer/Accept headers"
+        }
+      },
+      {
+        "url": "https://hexagonmath.org/src/2611.00954v1",
+        "first_attempt": {
+          "http_status": 503,
+          "note": "temporarily_unavailable JSON"
+        },
+        "retry": {
+          "http_status": 200,
+          "bytes": 322262,
+          "note": "succeeded; application/zip"
+        }
+      },
+      {
+        "url": "https://m.36kr.com/newsflashes/4085827197545094",
+        "http_status": 200,
+        "usable": false,
+        "note": "anti-bot security-check page only"
+      },
+      {
+        "url": "https://www.jiqizhixin.com/articles/2026-11-24-3",
+        "http_status": 200,
+        "usable": false,
+        "note": "data-service interstitial only; article body not retrieved"
+      },
+      {
+        "url": "https://www.alphaxiv.org/abs/2611.00954",
+        "http_status": 200,
+        "usable": false,
+        "note": "resolves to an unrelated paper"
+      },
+      {
+        "url": "https://www.alphaxiv.org/pdf/2611.vp-vnp-arithmetic-lower-bounds",
+        "http_status": 200,
+        "usable": false,
+        "note": "HTML 'Loading PDF…' placeholder shell, not a PDF"
+      }
+    ]
+  },
+  "local_prior_art_hygiene": {
+    "audit": "p1a-w1",
+    "tool": "ripgrep",
+    "roots": [
+      "research",
+      "docs",
+      "memory"
+    ],
+    "excluded_globs": [
+      "!research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/**"
+    ],
+    "searched_at_utc": "2026-12-20T22:55Z",
+    "terms": [
+      {
+        "term": "Vrana",
+        "files": 281,
+        "matches": 931
+      },
+      {
+        "term": "asymptotic spectrum",
+        "files": 202,
+        "matches": 580
+      },
+      {
+        "term": "\\bflat\\b",
+        "files": 770,
+        "matches": 2814
+      },
+      {
+        "term": "contracting",
+        "files": 70,
+        "matches": 89
+      },
+      {
+        "term": "spectral point",
+        "files": 347,
+        "matches": 1350
+      },
+      {
+        "term": "contracting hypothesis",
+        "files": 0,
+        "matches": 0
+      },
+      {
+        "term": "flat hypothesis",
+        "files": 0,
+        "matches": 0
+      },
+      {
+        "term": "spectral flat",
+        "files": 15,
+        "matches": 24
+      },
+      {
+        "term": "2611\\.00954",
+        "files": 0,
+        "matches": 0
+      },
+      {
+        "term": "24630109",
+        "files": 0,
+        "matches": 0
+      },
+      {
+        "term": "VP\\s*[≠!=]\\s*VNP",
+        "files": 4,
+        "matches": 9
+      },
+      {
+        "term": "Szeider",
+        "files": 0,
+        "matches": 0
+      }
+    ],
+    "high_signal_local_prior_hits": [
+      {
+        "path": "research/01_spectral_and_upper_atlas/c7_new_math/cycle38/option1_euclidean_spectral_flat_bound.py",
+        "lines": [
+          3,
+          275,
+          298
+        ],
+        "why": "Existing local code explicitly cites 'OpenAI Nov 2026 Euclidean Geometry in the Asymptotic Spectrum of Tensors' and a 'Euclidean spectral-flat mean-width bound'; it predates this audit and did not use the Szeider note."
+      },
+      {
+        "path": "research/07_mechanism_campaigns/c7_grand_blackboard_2026_12_17/OAI_EVIDENCE_CARDS.md",
+        "lines": [
+          83,
+          97,
+          106,
+          110
+        ],
+        "why": "Local evidence card for OpenAI F379 (Euclidean tensor geometry) records no Shannon-capacity/C7 theorem and says the arithmetic-complexity applications imply nothing about alpha(C7^n) or Theta(C7)."
+      },
+      {
+        "path": "research/01_spectral_and_upper_atlas/c7_new_math/cycle16/OPENAI_2026_INSTRUMENTS_REVIEW.md",
+        "lines": [
+          11,
+          12,
+          32
+        ],
+        "why": "Earlier local review of OpenAI 2026 instruments (Thm 1.1 Euclidean tensor prices, mean width)."
+      },
+      {
+        "path": "research/01_spectral_and_upper_atlas/c7_frontier_v2/wave4/plane4/report.md",
+        "lines": [
+          106,
+          129
+        ],
+        "why": "Local 'Euclidean spectral flat' mean-width scaling probes on C7; related terminology but not the Szeider-Anthropic flat/contracting hypotheses."
+      },
+      {
+        "path": "research/05_exact_theta_stages/stage37_first_principles_reset/phase2_explorations/P2_1A_NONFLATTENING_TENSORS_AND_OPENAI379.md",
+        "lines": [
+          18,
+          35,
+          36,
+          47
+        ],
+        "why": "Local audit of OpenAI #379 Euclidean prices and Vrana-Zuiddam spectrum hull on C7 vs Cbar7; no contracting-hypothesis or VP!=VNP dichotomy."
+      },
+      {
+        "path": "docs/notes/review_2026-12-16/EXTERNAL_FRONTIER_AUDIT.md",
+        "lines": [
+          10,
+          31
+        ],
+        "why": "Local frontier audit notes the Nov 23 VP!=VNP event 'via asymptotic spectrum' but says Anthropic copy was not separately read."
+      },
+      {
+        "path": "research/01_spectral_and_upper_atlas/c7_new_math/cycle16/OPENAI_2026_INSTRUMENTS_REVIEW.md",
+        "lines": [
+          11
+        ],
+        "why": "Representative of the 281-file Vrana and 202-file asymptotic-spectrum prior-hit counts: the repo already tracks Vrana/Strassen spectrum work."
+      }
+    ],
+    "notes": [
+      "No local prior hits for the exact phrases 'contracting hypothesis', 'flat hypothesis', '2611.00954', '24630109' or 'Szeider' outside the current tournament runs.",
+      "'spectral flat' local hits include the distinct term 'spectral flatness' (Fourier flatness) and Euclidean spectral-flat mean-width work; the exact Szeider/Anthropic flat-vs-contracting dichotomy is not present in the local prior record.",
+      "All search hits under runs/round1 outside agents/p1a-w1 were excluded per isolation rule."
+    ]
+  },
+  "implications_for_vrana_delta": {
+    "question": "Does this give an implication or a spectral point for Vrana's graph asymptotic spectrum Delta(G,<=)?",
+    "answer": "No verified implication and no new point in Delta(G,<=).",
+    "reasons": [
+      "The two principal papers are about Strassen's tensor asymptotic spectrum on tensors/parties: Anthropic's 'spectral point' is a function on V-tensors (Definition A.1, p.19), and OpenAI's spectral point is on tensors with indices placed at sites in a Hilbert space (p.1).",
+      "Vrana's graph asymptotic spectrum Delta(G,<=) is a different object: spectral points on graphs with co-homomorphism monotonicity and strong-product multiplicativity. Neither principal paper defines or uses Delta(G,<=).",
+      "Term scan: Anthropic mentions 'Shannon' once, only inside the bibliography title of Zuiddam's graph asymptotic-spectrum paper [Zui19]; OpenAI has 0 'Shannon' hits. Neither paper mentions C_7/C7, 7-cycle, odd cycle, independence number, strong product, zero-error or graph spectrum. Their Vrana mentions are bibliographic only ([CVZ19], [CVZ23], [VC17], [Vra22] in Anthropic; Christandl-Vrana-Zuiddam references [9],[10],[11] and p.3 in OpenAI).",
+      "OpenAI's spectral flats are Euclidean copies in a spectral space of tensor prices over a field; the open contracting hypothesis concerns prices on Mat_mu(F_2) in Anthropic's proof. Neither supplies the co-homomorphism/strong-product data required for a point in Delta(G,<=).",
+      "The context preprint arXiv:2611.34664 (Vrana-Zuiddam) is about path-connectedness of the tensor asymptotic spectrum; it mentions graphs and Shannon capacity only as another setting where its interpolation matches Vrana (2019)."
+    ],
+    "effect_on_obstruction_map": "No change to the MASTER_OBSTRUCTION_MAP Buckets 1-28 or to the Vrana dual-corner constraints. This is a literature/proof-operation audit, not a candidate. The closest closed engine families would be Bucket 3 (Hilbert-space/PSD/Lovasz-type spectral points) and Bucket 24 (scalar strong-product 3-tensor functors) if one tried to transplant Euclidean tensor prices; no new bound is proposed."
+  },
+  "deliverable_files": {
+    "sources_dir": "sources/",
+    "extractor": "extract_sources.py",
+    "ledger": "output.json",
+    "readme": "README.md",
+    "submission": "submission.json"
+  }
+}

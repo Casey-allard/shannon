@@ -1,0 +1,79 @@
+{
+  "agent": "p3-w06",
+  "pod": "pod3_globald",
+  "workstream": "t4_globald",
+  "round": 2,
+  "order": "ORD-8",
+  "tree": "c5f2cc0dd3e255de",
+  "claim": "All-d entropy-Shearer theorem attempt for independent sets I in C7^d. PROVED for every d and every independent I: with X uniform on I (M=|I|), V uniform on {0,1}^d independent, U=X-V mod 7, the cube map is injective so H(U)=log M+d log2, and the exact Shearer total-correlation identity holds: log M = sum_i H(U_i) - d log2 - TC(U), where TC(U)=sum_i H(U_i)-H(U)=KL(q_U||tensor_i q_{U_i})>=0 and tau_d(I)=TC(U)/d satisfies log M <= d(log(7/2)-tau_d(I)). An all-d obstruction would follow from a capacity-regime lower bound tau_d(I) >= c > c_star=log(7/(2*vartheta(C7)))=0.05350108091530977 for all independent sets; this lower bound is NOT proved. Any universal positive lower bound over all nonempty independent sets is FALSE: the product code I={0,2,4}^d is independent of size 3^d and has U a product law, TC(U)=0 exactly and tau_d=0 for every d (singleton I={0} also has TC=0). On the corrected benchmark (d4 M108, d5 M367, d6 M1118, d7 M3670/M3686), tau_d is +0.08212801571609907, +0.07153620970583, +0.08218899396220121, +0.07774447425917407 (M3670), +0.07750629892505577 (M3686); reported margins are 0.08212801571609907, 0.07153620970583, 0.08218899396220121, 0.07750629892505577 and pass frozen gate v7 (21/21 checks) only as a finite-level numerical diagnostic. No Theta(C7) bound is claimed.",
+  "status": "numerical",
+  "is_candidate": true,
+  "candidate_id": "T4-SHEARER-TC-1118",
+  "gate_passed": true,
+  "gate_version": "2026-12-20-v7",
+  "gate_checks_passed": 21,
+  "gate_checks_total": 21,
+  "failed_checks": [],
+  "scripts": [
+    "script.py",
+    "candidates/T4-SHEARER-TC-1118/evaluate.py"
+  ],
+  "outputs": [
+    "output.json",
+    "candidates/T4-SHEARER-TC-1118/output.json",
+    "candidates/T4-SHEARER-TC-1118/gate_result.json"
+  ],
+  "files": [
+    "README.md",
+    "prior_art_queries.json",
+    "candidates/T4-SHEARER-TC-1118/manifest.json",
+    "candidates/T4-SHEARER-TC-1118/README.md"
+  ],
+  "falsifier": "The exact all-d identity is falsified by any independent I in C7^d with H(U) != log(M 2^d) or TC(U)<0. The claim that any universal positive lower bound on TC(U)/d is false is itself falsified by any nonempty independent I with TC(U)>0. The finite-level candidate margin is falsified by recomputation on the corrected codes disagreeing beyond float64 tolerance. The all-d obstruction is explicitly NOT claimed; it remains open because no capacity-regime TC lower bound is proved.",
+  "all_d_proof_status": {
+    "exact_cube_injection_identity_proved": true,
+    "exact_shearer_total_correlation_identity_proved": true,
+    "desired_all_d_obstruction_proved": false,
+    "capacity_regime_TC_lower_bound_proved": false,
+    "universal_positive_TC_lower_bound_refuted": true,
+    "refuting_family": "I={0,2,4}^d in C7^d: independent, M=3^d, U uniform on product of d copies of a 6-symbol uniform law; H(U_i)=log6, H(U)=d log6, TC(U)=0, tau_d=0 for every d.",
+    "gap": "Shearer proves only TC(U)>=0. A lower bound tau_d(I)>c_star=log(7/(2*vartheta(C7))) at capacity density would give M^{1/d}<vartheta(C7), but no such lower bound follows from the 2^d-clique injection, the global Fourier weighted-Parseval identity, or Bregman chain rule. TC depends only on the d one-coordinate marginals and the bound is tight (tau_d <= log(7/(2M^{1/d}))); a capacity-regime quantitative correlation theorem is missing."
+  },
+  "key_values": {
+    "metric_name": "shearer_bregman_tc_per_coord",
+    "direction": "higher_is_better",
+    "values": {
+      "d4": 0.08212801571609907,
+      "d5": 0.07153620970583,
+      "d6": 0.08218899396220121,
+      "d7": 0.07750629892505577
+    },
+    "per_code_tau": {
+      "M108_d4": 0.08212801571609907,
+      "M367_d5": 0.07153620970583,
+      "M1118_d6": 0.08218899396220121,
+      "M3670_d7": 0.07774447425917407,
+      "M3686_d7": 0.07750629892505577
+    },
+    "c_star_log_7_over_2vartheta": 0.05350108091530977,
+    "baselines_3_over_7_pow_d": {
+      "d4": 0.033735943356934604,
+      "d5": 0.014458261438686257,
+      "d6": 0.0061963977594369675,
+      "d7": 0.0026555990397587
+    }
+  },
+  "closed_bucket_check": {
+    "closest_buckets": [7, 18],
+    "why_not_closed": "Closest Bucket 7 (Entropic/Chain-Rule/Non-Shannon) and Bucket 18 (record-code/Bohr diagnostics). This is not a re-proposal of classical-channel capacity/non-Shannon entropy bounds or of any closed SDP/Hilbert/rank/RLT/tensor-functor family: it is a finite-level numerical evaluation of a new exact Shearer total-correlation identity with the 2^d-cube injection and its explicitly identified Bregman gap. The all-d capacity-regime lower bound on TC is open; the universal positive lower bound is refuted by product codes I={0,2,4}^d. The v7 gate pass is only a finite-level filter and no Theta(C7) bound is claimed.",
+    "prior_art_queries": [
+      "Shearer entropy inequality independent sets strong product C7",
+      "entropy chain rule independent set graph power C7 strong product",
+      "Bregman divergence total correlation independent set probability",
+      "entropy bound Shannon capacity strong product odd cycle",
+      "2^d clique constraints entropy independent set Z_7^d",
+      "cube injection difference set independent set entropy bound"
+    ]
+  },
+  "notes": "Finite-level float64 entropies on the corrected benchmark (d6 M=1118 per SYNC_01 E3) plus exact integer independence checks for the product-code counterexample. The O(1) tau margins beating exponentially decaying (3/7)^d is a scaling artifact of an O(1) diagnostic, not evidence of an all-d obstruction. See README.md for the full proof attempt and exact gap."
+}

@@ -1,0 +1,41 @@
+{
+  "candidate_id": "P1D-R2-SIGNED-MULTIFUGACITY-6A",
+  "species": "species2",
+  "claim": "The signed multi-fugacity hard-core free-energy combination phi(G)=sum_j a_j log I_G(lambda_j) / sum_j a_j log(1+lambda_j), lambda=(0.1,1,10,100,500,1000), a=(-85645,41825,-44308,203198,-499933,329951)/100000, satisfies phi(Kbar_m)=m exactly. It passed every gate-v6 Species-2 check on the 14 gate graphs, but under the current gate 2026-12-20-v7 it FAILS gate0.monotonicity.P3_le_Kbar_2, C4_le_Kbar_2, P6_le_Kbar_3 (P3=2.0137462>2, C4=2.0909536>2, P6=3.2243409>3). It is also refuted off-gate by alpha(K_{1,3})=3 > phi(K_{1,3})=2.9337607. Retained as a killed gate-sensitivity / signed-cancellation record.",
+  "definitions": "For any finite graph G with independence polynomial I_G(x)=sum_k i_k x^k and positive lambda_j, phi(G)=[sum_{j=1}^6 a_j log I_G(lambda_j)]/[sum_{j=1}^6 a_j log(1+lambda_j)] with lambda=(0.1,1,10,100,500,1000) and a=(-85645,41825,-44308,203198,-499933,329951)/100000. For Kbar_m (edgeless m vertices) I=(1+x)^m, so phi(Kbar_m)=m. It is a signed-cancellation statistical-mechanics functional built from six hard-core free energies (negative coefficients cancel the supermultiplicative positive part) and is defined for all finite graphs because all I_G(lambda_j)>0.",
+  "script": "evaluate.py",
+  "source": {
+    "pod": "pod1_transplant",
+    "agent": "pod1-statmech"
+  },
+  "novelty": {
+    "closest_buckets": [
+      7,
+      18,
+      28
+    ],
+    "why_not_any_closed_bucket": "It is not a fixed-level Lasserre/Terwilliger SDP, not an l2/Hilbert/PSD bound, not a field/submodular/Haemers rank, not degree-2 RLT/Shor, and not a scalar 3-tensor functor. It is a signed finite linear combination of log hard-core partition functions beyond the positive hard-core free energy; the negative coefficients are the signed cancellation. It is a finite-gate candidate only and is refuted globally by alpha(K_{1,3})>phi(K_{1,3}).",
+    "prior_art_queries": [
+      "hard-core free energy log independence polynomial submultiplicativity",
+      "signed cumulant Mayer virial combination strong product",
+      "independence polynomial complex fugacity Lee-Yang upper bound",
+      "Shearer entropy fractional clique cover C7"
+    ]
+  },
+  "gate_history": {
+    "v6": "passed all v6 checks (prior to v7 monotonicity additions)",
+    "v7": "passed:false; failed_checks=[gate0.monotonicity.P3_le_Kbar_2, gate0.monotonicity.C4_le_Kbar_2, gate0.monotonicity.P6_le_Kbar_3]"
+  },
+  "off_gate_refutation": {
+    "graph": "star K_{1,3} (4 vertices, 3 edges)",
+    "independence_polynomial": [
+      1,
+      4,
+      3,
+      1
+    ],
+    "alpha": 3,
+    "phi": 2.9337607248312847,
+    "violation": "phi<alpha, impossible for any upper-bound spectral point"
+  }
+}

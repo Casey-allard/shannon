@@ -1,0 +1,24 @@
+{
+  "candidate_id": "P2-W10-001",
+  "species": "species2",
+  "claim": "Valid weighted odd-hole/clique LP with length-dependent multipliers d5=5/2, d7=33/10 (clique RHS 1); C5=5/2, C7=33/10, Cbar7=7/3, all gate-v5 known lower bounds hold, but C7_sq=49/4 > (33/10)^2=10.89 and C7_x_Cbar7=49/6 > (33/10)(7/3)=7.7, so shared gate v5 fails on C7^2 and C7 x Cbar7.",
+  "definitions": "phi(G)=max sum_v x_v over x>=0, sum_{v in K} x_v <= 1 for every maximal clique K of G, sum_{v in H} x_v <= d_|H| for every induced odd hole H of length 5 or 7, with d5=5/2 and d7=33/10. Dual form: phi(G)=min sum_K y_K + sum_H d_|H| z_H s.t. sum_{K ni v} y_K + sum_{H ni v} z_H >= 1, y,z>=0 (fractional clique + odd-hole cover). All inequalities are valid on STAB(G): independent sets meet a clique in <=1 vertex and an odd hole of length L in <=(L-1)/2 vertices.",
+  "script": "evaluate.py",
+  "source": {
+    "pod": "pod2_vrana",
+    "agent": "p2-w10",
+    "subteam": "weighted_clique_cover"
+  },
+  "novelty": {
+    "closest_buckets": [
+      1,
+      17
+    ],
+    "why_not_any_closed_bucket": "This is a pointwise-valid nonnegative packing LP (Bucket 1 family) generalizing the killed phi_OH by length-dependent odd-hole multipliers. It does not break the Bucket 1 nonnegative-packing wall: the uniform point 1/omega remains feasible on C7^2 and C5^2, so product-graph values cannot drop below the fractional clique cover while single-graph hole inequalities are tightened. It is not the earlier unweighted phi_OH (which used d5=2,d7=3) and not phi_rect; the weighted repair is killed by the same uniform-point mechanism, with exact falsifying witnesses on C7^2 and C7 x Cbar7.",
+    "prior_art_queries": [
+      "weighted fractional clique cover odd hole LP multiplier",
+      "odd-hole inequality clique relaxation strong product submultiplicativity",
+      "fractional clique cover C7 strong product C7 squared uniform point"
+    ]
+  }
+}

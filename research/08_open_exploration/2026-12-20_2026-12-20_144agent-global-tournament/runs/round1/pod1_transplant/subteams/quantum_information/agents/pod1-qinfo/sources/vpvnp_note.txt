@@ -1,0 +1,180 @@
+Combining Anthropic’s proof of VP̸=VNP
+with OpenAI’s spectral flats:
+the flat case holds, and the lower bound is quantified
+Stefan Szeider
+Version 1, November 28, 2026
+Zenodo, https://doi.org/10.5281/zenodo.24630107
+Abstract
+Anthropic’sproofofVP̸=VNPdistinguishestwocases,flatandcontracting,andleavesopen
+which of them occurs. We observe that a theorem of OpenAI on spectral flats, released one day
+later,showsthattheflatcaseoccursovereveryfield. Ourcontributionisthisobservationtogether
+with a Lean 4 development in which it is checked. We ported Anthropic’s Lean development to
+OpenAI’s versions of Lean and Mathlib and compiled it together with OpenAI’s Lean proof of
+thistheorem. TheresultisaLeantheoremwithoutathreshold: foreverym≥2,everyarithmetic
+circuit for them×mpermanent over a field in which2̸= 0has more than2 (log2 m)4/3/16002
+gates, and likewise for the Hamiltonian cycle polynomial over every field. Its Lean proof uses no
+module of the contracting case. The permanent needsm2 gates trivially, and the bound does not
+exceedm 2 unlesslog 2 m >(2·1600 2)3 ≈1.34·10 20, as C. Toledo noted for the constant of
+Anthropic’s proof.
+1 The theorem
+In Anthropic’s proof of VP̸=VNP [2], over every field at least one of two hypotheses, flat or
+contracting, is true, and the two cases are treated separately. It is stated there [2, p. 6]: “We do not
+know which of the two hypotheses holds, even overR, nor do we show that the two are mutually
+exclusive.” The thresholdm 0 of its theorems is called “not effective” there, for the following
+reason [2, p. 60]: “To makem0 effective along the lines of this proof we would have to decide
+which case holds,” and more would be needed in the contracting case. Theorem 1.2 of OpenAI’s
+paper on the asymptotic spectrum of tensors [3] states: “Over every field there is a spectral flat of
+every positive finite dimension.” We observe (Section 2) that this theorem implies Anthropic’s flat
+hypothesis over every field. Whether the contracting hypothesis also holds remains open. With a
+count of input gates for smallmwe obtain the following theorem.
+Theorem 1.LetKbe a field in which2̸= 0, and letm≥2. Every arithmetic circuit overKthat
+computes the permanent of them×mmatrix of variables has more than2(log2 m)4/3/16002 gates.
+In Lean it is the theoremCombined.perm_all_every_fieldin the filecluster_
+step/Combined/Final.leanof the supplement (the paths of Lean files are relative to its
+foldercombined):
+theorem perm_all_every_field (K : Type) [Field K] (h2 : (2 : K)̸=0) :
+∀m≥2,∀s, Nc.Computes (Nc.genPerm K m) s→
+(2 :R) ^ (Real.logb 2 m ^ (4 / 3 :R) / 1600 ^ 2) < s :=
+perm_all K (flats_every_field K) h2
+1
+
+=== PAGE BREAK ===
+
+HereNc.genPerm K mis the permanent of the matrix of the variablesX(i, j)fori, j < m, as a
+formalpolynomialoverK. ThepredicateNc.Computes p ssaysthatsomelistofspolynomials
+(a circuit withsgates) containsp, where each entry is a variable, a constant fromK, or the sum
+or the product of two earlier entries, which may be the same entry (definitionsNc.IsStepand
+Nc.Computes). Sovariablesandconstantscountasgates,therearenodivisiongates,andacircuit
+computespif one of its entries ispas a formal polynomial.
+In the same file,hc_all_every_fieldis the same bound over every field, without the
+hypothesis2̸= 0,fortheHamiltoniancyclepolynomialNc.genHC K m,thesumof ∏︁i X(i, σ(i))
+over the permutationsσof{0, . . . , m−1}that consist of one cycle through allmelements. The
+theoremsperm_approx_all_every_fieldandhc_approx_all_every_fieldarethe
+two bounds for approximating circuits (Nc.Approximates, as in [2, Definition 1.3]), under the
+same hypotheses onK. Approximating circuits are circuits over the fieldK((ε))of Laurent series
+that compute a polynomialf+εg, wherefis the target polynomial and every coefficient ofgis
+a power series inε. Finally,flat_every_fieldis Anthropic’s flat hypothesisPaper.Flat
+Kfor every fieldK, andflats_every_field, used in the proof shown above, is OpenAI’s
+Theorem 1.2 in Lean, which we obtain by applying two theorems of OpenAI’s library.
+2 The argument
+Anthropic’s flat hypothesis is that the distances on each finite subset of a Euclidean space are a
+price, that is, a limit of nonnegative multiples of pseudometricsdφ of spectral pointsφ[2, Defini-
+tions A.1, A.4, D.1]. OpenAI’s spectral points are additive under direct sums and monotone under
+restriction, an ordinary sum is a restriction of a direct sum [3, Section 2], and Anthropic’s spectral
+points are required to be subadditive on covers, so OpenAI’s spectral points satisfy Anthropic’s
+definition. OnafinitesetSoftwoormorepoints(smallersetshavealldistances0,andfamilieswith
+repeated points reduce to their sets) of a spectral flat (a copy ofRd in which binary wires cost their
+Euclidean lengths [3, Section 1.3]), the binary wirewab betweenaandbcostsδ(S) log 2 FS(wab)
+for a scaleδ(S)>0and one spectral pointF S [3, Section 2.2]. This cost is∥a−b∥, and
+dFS (a, b) = log2 FS(wab)[2,LemmaA.2],sothedistancesonSareexactlyδ(S)d FS. Anthropic’s
+flat-casetheorem[2,TheoremE.11]istheboundof[2,Theorem1.1]withtheconstantc= 1/1600 2
+above a threshold that is explicit in its Lean proof, and the flat-case bounds for the Hamiltonian
+cyclepolynomialandforapproximatingcircuitsarein[2,TheoremM.3andSectionN.2]. Belowits
+threshold each of these bounds is less thanm, and every circuit for the permanent has an input gate
+foreachofthemdiagonalvariables. FortheHamiltoniancyclepolynomialthesearethemvariables
+of one cycle. The same count applies to approximating circuits, which contain the variables of their
+target. Lean:Bridge.caseOne_of_flats,Combined.card_vars_le.
+3 Size of the bound
+The permanent hasm2 variables, each of which occurs in a monomial with coefficient1, so every
+circuit for it trivially has an input gate for each of them. Anthropic’s paper [2, p. 2] states that no
+lower bound of larger order thanm2 logmwas known for the permanent. The bound of Theorem 1
+exceedsm 2 exactly whenlog 2 m >(2·1600 2)3 ≈1.34·10 20, a crossover that C. Toledo [9]
+noted in his audit of Anthropic’s proof for its constant1/16002. Since Theorem 1 has no unknown
+thresholdm 0, it shows that more thanm2 gates are needed for everymwithlog2 m >(2·1600 2)3.
+2
+
+=== PAGE BREAK ===
+
+4 The artifact
+Anthropic’sLeandevelopment[1]isinanthropics/formal-math,foldervp-vnp,commit1
+1b6c7e3c927df2658f513b6b68ea7f8929c62c5, and uses Lean 4.33.1. OpenAI’s devel-
+opment[4]isinopenai/math,folderlean,commit3344da59991ed94f9ba711217b29c
+1d760badfa6,andusesLean4.34.1withMathlibatcommitd13f23b723b8a846827a245b
+89c10fc7d3f11612. Weported319ofthe323modulesofAnthropic’sdevelopmenttoOpenAI’s
+versionsofLeanandMathlib,allexceptthefourtop-levelfilesPaper.lean,Statement.lean,
+Challenge.leanandSolution.lean. Theportedmoduleshave72,705lines. In17files,43
+lineschanged(27inproofs,14intheoremstatementsand2indefinitions). Allchangestostatements
+anddefinitionsareonerewriteofthecoefficientnotation,fromcoeff d ptop.coeff d,since
+Mathlib removed the old function. Every changed line is listed inPORTING.md.
+Our five proof files have 795 lines and are listed in the README of the supplement. We
+built OpenAI’s library at its commit for the targetsOAI.Hierarchy.PrimeFlatsandOAI.
+Hierarchy.PaperBounds. In a copy of the built tree we then compiled the ported modules
+and our files. No module of OpenAI’s library or of the packages was rebuilt, and nosorry
+warningwasprinted. TheREADMEofthesupplementhasthesizesandtimesofbothbuilds. Each
+theorem ofFinal.leandepends on no axioms other thanpropext,Classical.choice
+andQuot.sound. ThefourboundsofCombined/AllSizes.lean(perm_allanditsthree
+companions) take OpenAI’s flats as a hypothesis. Their proofs use 64 of the 319 ported modules
+and no module of the contracting case [2, Appendices F to K]. We obtained these counts by a walk
+throughtheirproofterms(Combined/Deps.lean,outputDEPS.txt)andassignedmodulesto
+thecontractingcasefromthefileheadersand[2,Table1]. Withthesamewalkwefindall197modules
+of the contracting case in the proof of Anthropic’s main theoremPaper.thm_allfields. A
+module that modules of both cases import counts as not contracting. Our files still import modules
+of the contracting case, for examplePaper.Scales, whichPaper.Rateimports, so the build
+compilesthem. Forthepermanentandexactcircuitstheabsenceofcontractingmodulesagreeswith
+the statement [2, p. 17]: “Section E treats the flat case completely, and nothing after it is needed for
+that case except Section L.” The supplement contains the project, the logs, the commands to repeat
+both builds, and the scriptvpvnp_numbers.py, which recomputes the numbers of this note.
+Trust assumptions.Besides the Lean kernel and the builds, a reader has to accept that the
+definitions in the statements match their description in Sections 1 and 2. Apart from Math-
+lib, the statements of Theorem 1 and of the three other bounds use only the five definitions
+Nc.Computes,Nc.IsStep,Nc.genPerm,Nc.genHCandNc.Approximates. Thedefini-
+tionPaper.Flatoccursonlyinthestatementofflat_every_field,andOpenAI’sdefinition
+ofaspectralflatonlyinflats_every_field. RefereemodelsreadthefiveNcdefinitionsagainst
+thetextofAnthropic’spaper,andaClaudeagentcomparedTheoremE.11andDefinition1.3withthe
+pages of its PDF (Disclosure). We have no record that the two flat definitions were read against the
+papersin thisway. Thecorrespondence betweenthedefinitions andtheirdescription isnot formally
+verified. The portedNc.Approximatesdiffers from Anthropic’s development in one line, in
+the coefficient notation. The theorems quantify over fields in the lowest universe (K : Type),
+whereas Anthropic’s fileStatement.leanallows every universe. Mathlib was taken from its
+precompiled cache. No second kernel checker was run. It is stated in Anthropic’s paper [2, p. 11]:
+“The proofs in this paper were found and written by AI. No human mathematician has checked the
+proofs.” OpenAI’s paper [3] contains no statement on how its proofs were found or checked. The
+walk does not cover the proof of OpenAI’s flats. We compiled that proof but did not read it, nor the
+proofs of Anthropic’s development.
+3
+
+=== PAGE BREAK ===
+
+Disclosure
+The author worked with Claude Code, using Claude Fable 5.2 and Claude Opus 5.5. The author
+askedwhetherAnthropic’sreleaseaffectedhisearliernotesontherefutationsoftheExponentialTime
+Hypothesis [5–8]. A model that read OpenAI’s paper for this question noted that its Theorem 1.2
+matched the flat hypothesis. At the author’s request, the combination was proved in Lean, and the
+link between the two developments was checked by the Lean kernel in one environment and not
+by a comparison of texts. The models proposed the argument of Section 2 and the port, wrote all
+Lean code, ran the builds, and drafted this text. The author decided what is claimed and corrected
+the text. OpenAI’s GPT-6 Astra refereed the argument of Section 2 and the fidelity of the final
+Lean statements and of Sections 1 to 3, and GPT-6.1 Sol the port and the arithmetic. A Claude
+Opus 5.5 agent compared the quotations, Theorem E.11 and Definition 1.3 with the pages of the
+PDFs. Theorem1andtheothertheoremsnamedinSection1areprovedinLean4. Thecountofm 2
+gates and the arithmetic of Section 3 are not. The author read this text and, next to it, the final Lean
+statements and the fiveNcdefinitions, the cited pages of the two papers, the cited row of Toledo’s
+page, the output of the numbers script and the README of the supplement. He did not read the
+two flat definitions or the Lean proofs. The author checked the arguments and the claims against the
+sources and takes responsibility for the content.
+References
+[1] Anthropic. Lean 4 formalization of “VP̸=VNP over every field”. GitHub repository
+anthropics/formal-math, folder vp-vnp, commit 11b6c7e, November 23, 2026. URL: https:
+//github.com/anthropics/formal-math/tree/11b6c7e3c927df2658f513b6b68ea7f8929c62c5/vp-
+vnp.
+[2] Claude (Anthropic). VP̸=VNP over every field. Hexagon preprint 2611.00954v1, November
+23, 2026. URL: https://hexagonmath.org/2611.00954v1.
+[3] OpenAI. Euclidean geometry in the asymptotic spectrum of tensors. OpenAI Math
+Release preprint, November 24, 2026. URL: https://github.com/openai/math/blob/
+3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Euclidean-geometry-in-the-
+asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf.
+[4] OpenAI. Lean development in the repository openai/math. GitHub, com-
+mit 3344da5, November 24, 2026. URL: https://github.com/openai/math/tree/
+3344da59991ed94f9ba711217b29c1d760badfa6/lean.
+[5] Stefan Szeider. After ETH: thek×kClique Hypothesis. Zenodo, version 3 of November 9
+(version 1 of October 30), 2026. URL: https://doi.org/10.5281/zenodo.23797196.
+[6] Stefan Szeider. Consequences of the ETH refutations for proof complexity and knowledge
+compilation. Zenodo, version 2 of November 16, 2026. URL: https://doi.org/10.5281/zenodo.
+24243987.
+[7] Stefan Szeider. The klam value revisited: finite hardness after galactic algorithms. Zenodo,
+November 6, 2026. URL: https://doi.org/10.5281/zenodo.23981771.
+[8] StefanSzeider. OpenAI’sclaimedrefutationofETH:exhaustivesearchbelow2 131071. Zenodo,
+October 27, 2026. URL: https://doi.org/10.5281/zenodo.23688831.
+[9] Carlos Toledo. The VP̸=VNP claim, checked in the open. Web page, last change November
+24, 2026. Accessed 2026-11-28. URL: https://carlostoledo.co/vp-vnp/.
+4

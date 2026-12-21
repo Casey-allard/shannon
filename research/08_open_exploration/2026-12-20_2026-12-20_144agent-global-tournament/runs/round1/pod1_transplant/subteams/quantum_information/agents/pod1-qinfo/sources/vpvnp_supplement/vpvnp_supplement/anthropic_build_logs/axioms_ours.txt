@@ -1,0 +1,51 @@
+@Paper.prop_flat_rate : ∀ {K : Type} [inst : Field K],
+  Paper.Flat K →
+    ∀ {k : ℕ},
+      2 ≤ k → ∀ {ℓ s : ℕ}, 100 * √↑k ≤ ↑ℓ → Nc.Computes (Nc.CaseI.fkl K k ℓ) s → 2 ^ (↑ℓ * ↑k ^ (3 / 2) / 16) ≤ ↑s
+'Paper.prop_flat_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper.thm_flat_rate : ∀ {K : Type} [inst : Field K],
+  Paper.Flat K →
+    2 ≠ 0 → ∃ m₀, ∀ m ≥ m₀, ∀ (s : ℕ), Nc.Computes (Nc.genPerm K m) s → 2 ^ (Real.logb 2 ↑m ^ (4 / 3) / 1600 ^ 2) < ↑s
+'Paper.thm_flat_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper.rate_of_projection : ∀ (κ : ℕ),
+  ∃ m₀,
+    ∀ (P : ℕ → ℕ → Prop),
+      (∀ (k ℓ m s : ℕ),
+          2 ≤ k →
+            1 ≤ ℓ →
+              100 * √↑k ≤ ↑ℓ → κ * k ^ 3 * ℓ * 2 ^ (k * ℓ) ≤ m → P m s → 2 ^ (↑ℓ * ↑k ^ (3 / 2) / 16) ≤ ↑(5 * s)) →
+        ∀ m ≥ m₀, ∀ (s : ℕ), P m s → 2 ^ (Real.logb 2 ↑m ^ (4 / 3) / 1600 ^ 2) < ↑s
+'Paper.rate_of_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper.flat_rate_complete : ∀ (κ : ℕ),
+  ∃ m₀,
+    ∀ (K : Type) [inst : Field K],
+      Paper.Flat K →
+        ∀ (G : (S : ℕ) → MvPolynomial (Fin S × Fin S) K),
+          Nc.GridComplete K G κ →
+            ∀ m ≥ m₀, ∀ (s : ℕ), Nc.Computes (G m) s → 2 ^ (Real.logb 2 ↑m ^ (4 / 3) / 1600 ^ 2) < ↑s
+'Paper.flat_rate_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Paper.flat_rate_hc : ∀ {K : Type} [inst : Field K],
+  Paper.Flat K →
+    ∃ m₀, ∀ m ≥ m₀, ∀ (s : ℕ), Nc.Computes (Nc.genHC K m) s → 2 ^ (Real.logb 2 ↑m ^ (4 / 3) / 1600 ^ 2) < ↑s
+'Paper.flat_rate_hc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper.flat_rate_approx_complete : ∀ (κ : ℕ),
+  ∃ m₀,
+    ∀ (K : Type) [inst : Field K],
+      Paper.Flat K →
+        ∀ (G : (S : ℕ) → MvPolynomial (Fin S × Fin S) K),
+          Nc.GridComplete K G κ →
+            ∀ m ≥ m₀, ∀ (s : ℕ), Nc.Approximates (G m) s → 2 ^ (Real.logb 2 ↑m ^ (4 / 3) / 1600 ^ 2) < ↑s
+'Paper.flat_rate_approx_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper.thm_alt : ∀ (K : Type) [inst : Field K], Paper.Flat K ∨ Paper.Contracting K
+'Paper.thm_alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Paper.thm_allfields : ∃ c,
+  0 < c ∧
+    ∀ (p : ℕ),
+      p = 0 ∨ Nat.Prime p →
+        ∃ m₀,
+          ∀ (F : Type u_1) [inst : Field F] [CharP F p],
+            ∀ m ≥ m₀,
+              ∀ (s : ℕ),
+                (Nc.Computes (Nc.genHC F m) s → ↑m ^ (c * Real.logb 2 ↑m ^ (1 / 3)) < ↑s) ∧
+                  (p ≠ 2 → Nc.Computes (Nc.genPerm F m) s → ↑m ^ (c * Real.logb 2 ↑m ^ (1 / 3)) < ↑s)
+'Paper.thm_allfields' depends on axioms: [propext, Classical.choice, Quot.sound]

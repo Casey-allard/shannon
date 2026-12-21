@@ -1,0 +1,65 @@
+{
+  "agent": "p3-w09",
+  "pod": "pod3_globald",
+  "subteam": "global_l6_spectral_concentration",
+  "candidate_id": "P3-SIXTH-MOMENT",
+  "species": "species1",
+  "claim": "Finite-level global L6 spectral-concentration diagnostic: the minimum over the staged record codes at each d of the non-principal sixth Fourier moment S6(I)=sum_{chi!=0}|xhat(chi)|^6/|I|^6 (unnormalised DFT of the indicator) is about 1.1199146214 (d=4, M=108), 1.4785179483 (d=5, M=367), 0.4854340989 (d=6, M=1109), and 1.2264699764 (d=7, min of M=3670 and M=3686); all five codes are exact independent sets and all four margin values exceed the local-conditioning baseline (3/7)^d. Finite-level numerical diagnostic only; never a Theta(C7) bound.",
+  "status": "numerical",
+  "is_candidate": true,
+  "gate_passed": true,
+  "gate_exit_code": 0,
+  "metric_name": "nonprincipal_sixth_fourier_moment",
+  "direction": "higher_is_better",
+  "values": {
+    "d4": 1.1199146214055384,
+    "d5": 1.478517948332436,
+    "d6": 0.48543409892922684,
+    "d7": 1.2264699763712044
+  },
+  "record_values": {
+    "M108_d4": 1.1199146214055384,
+    "M367_d5": 1.478517948332436,
+    "M1109_d6": 0.48543409892922684,
+    "M3670_d7": 2.934606081200039,
+    "M3686_d7": 1.2264699763712044
+  },
+  "baselines_three_sevenths_power_d": {
+    "d4": 0.033735943356934604,
+    "d5": 0.014458261438686257,
+    "d6": 0.0061963977594369675,
+    "d7": 0.0026555990397587
+  },
+  "exact_independence_audit": {
+    "M108_d4": {"adjacent_pairs": 0, "independent": true},
+    "M367_d5": {"adjacent_pairs": 0, "independent": true},
+    "M1109_d6": {"adjacent_pairs": 0, "independent": true},
+    "M3670_d7": {"adjacent_pairs": 0, "independent": true},
+    "M3686_d7": {"adjacent_pairs": 0, "independent": true}
+  },
+  "scripts": ["script.py"],
+  "outputs": ["output.json"],
+  "files": [
+    "README.md",
+    "script.py",
+    "output.json",
+    "submission.json",
+    "prior_art_searches.json"
+  ],
+  "candidate_dir": "../candidates_lead/P3-SIXTH-MOMENT/",
+  "candidate_files": [
+    "manifest.json",
+    "evaluate.py",
+    "output.json",
+    "gate_result.json",
+    "submission.json",
+    "README.md"
+  ],
+  "falsifier": "Run `CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 python3 -B -W error evaluate.py` in the candidate directory and recompute S6 directly from the five stored seeds. Any S6 deviation beyond 1e-9 float64 rounding, any stored code with adjacent_pairs != 0 (exact bump count), or any of the d=5,6,7 minima not strictly exceeding (3/7)^d refutes the recorded claim/gate. The d=7 minimum uses M=3686 (1.2264699764 < 2.9346060812 for M=3670).",
+  "closed_bucket_check": {
+    "closest_buckets": [12, 21, 17],
+    "why_not_closed": "Finite-level diagnostic on actual stored independent-set codes, not a relaxation or multiplicative upper-bound functional; re-proposes no closed bucket. Bucket 12 (U^2/L^4 additive energy) truncates at the fourth moment with a vacuous (3/7)^d Cauchy-Schwarz bound; Bucket 17 (single-kernel L^{2q} Holder, codim-1 Bohr) is blind to flat B>=1 spectra; Bucket 21 (weighted g-Parseval L2 water-filling) is an SDP-free bound-only relaxation. The unweighted L6 sixth moment uses all 7^d modes and weights heavy Bohr modes as |xhat|^4 relative to L4 energy, giving a quantitative concentration diagnostic at d=4..7; it makes no all-d obstruction or Theta(C7) claim."
+  },
+  "prior_art_searches": "prior_art_searches.json",
+  "gate_result_path": "../candidates_lead/P3-SIXTH-MOMENT/gate_result.json"
+}

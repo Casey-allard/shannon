@@ -1,0 +1,59 @@
+{
+  "agent": "p3-w08",
+  "pod": "pod3_globald",
+  "subteam": "clique_fourier_balance",
+  "candidate_id": "P3-CLIQUE-BALANCE",
+  "claim": "Exact global clique-coupled Fourier balance identity (1/7^d) sum_chi |xhat(chi)|^2 k(chi) = M holds to residual <= 8.19e-12 on every canonical record code (d=4..7), and the normalized higher-is-better balance defect margin mu_d = (3/7)^d - 1/M lies strictly below the local-conditioning baseline (3/7)^d at d=5,6,7; the Species-1 gate fails at d=5, d=6 and d=7 (intended kill).",
+  "status": "killed",
+  "is_candidate": true,
+  "gate_passed": false,
+  "scripts": ["evaluate.py"],
+  "outputs": ["output.json", "gate_result.json"],
+  "files": ["manifest.json", "evaluate.py", "output.json", "gate_result.json", "submission.json", "README.md"],
+  "falsifier": "Exact d=7 comparison: the reported margin is the minimum over the two canonical d=7 record codes, mu_7 = 7202747/3022402810 = 0.0023831194757260037 (M=3670; M=3686 gives 7237739/3035579498 = 0.0023843022410609256), both strictly below (3/7)^7 = 2187/823543 = 0.002655599039758701. The frozen gate check species1.beats_local_decay.d7 requires mu_7 > baseline and FAILS (excess -0.0002724795640326977); species1.beats_local_decay.d5 and .d6 also fail (excess -0.0027247956403269754 and -0.0009017132551848512). A finite independent-set code with mu_d > (3/7)^d would falsify the closed-form kill, which is impossible because mu_d = (3/7)^d - 1/M < (3/7)^d for every M > 0.",
+  "closed_bucket_check": {
+    "closest_buckets": [12, 19, 26],
+    "why_not_closed": "Not a closed-engine construction: it is the exact global Fourier transform of the clique difference-set autocorrelation on all 7^d coordinates, not the Bucket-12 L4/Cauchy-Schwarz energy bound, not Bucket-19 2^d-cube hole/parity counting, and not a Bucket-26 degree-2/frame-SDP cut. The mechanism is killed by its own exact identity: the normalized leading term is 3^d M^2/(7^d M^2) = (3/7)^d, the same decay as local vertex conditioning."
+  },
+  "values": {
+    "d4": 0.024476684097675352,
+    "d5": 0.011733465798359287,
+    "d6": 0.005294684504252118,
+    "d7": 0.0023831194757260037
+  },
+  "baselines_(3/7)^d": {
+    "d4": 0.03373594335693461,
+    "d5": 0.014458261438686261,
+    "d6": 0.006196397759436969,
+    "d7": 0.002655599039758701
+  },
+  "excess_over_baseline": {
+    "d4": -0.009259259259259259,
+    "d5": -0.0027247956403269754,
+    "d6": -0.0009017132551848512,
+    "d7": -0.00027247956403269756
+  },
+  "gate": {
+    "passed": false,
+    "failed_checks": [
+      "species1.beats_local_decay.d5",
+      "species1.beats_local_decay.d6",
+      "species1.beats_local_decay.d7"
+    ],
+    "evaluator_exit_code": 0,
+    "evaluator_runtime_seconds": 0.5512,
+    "gate_exit_code": 2
+  },
+  "identity_summary": {
+    "max_abs_identity_residual_lhs_minus_M": 8.185452315956354e-12,
+    "max_abs_fourier_nonprincipal_absolute_residual": 7.62939453125e-06,
+    "max_abs_fourier_residual_scaled_by_7d": 9.264111930099581e-12,
+    "max_abs_fourier_residual_relative": 5.610111235637881e-16,
+    "max_abs_sum_B_r_residual": 1.318767317570746e-11,
+    "max_abs_offdiag_r_B": 3.6880305576229226e-13,
+    "all_records_independent_adjacent_pairs_zero": true
+  },
+  "evidence_label": "finite-level numerical verification of an exact elementary identity; no Theta(C7) bound is claimed",
+  "worker_directory_relative_to_pod": "workers_lead/p3-w08",
+  "candidate_directory_relative_to_pod": "candidates_lead/P3-CLIQUE-BALANCE"
+}

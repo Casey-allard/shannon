@@ -1,0 +1,24 @@
+{
+  "candidate_id": "P3-L4-ENERGY",
+  "species": "species1",
+  "claim": "Finite-level numerical candidate: for d=4,5,6,7 the minimum over the staged record codes at that d of the full-grid non-principal L4 additive-energy ratio sum_{chi != 0} |xhat(chi)|^4 / M^4 equals 3.411663730075399 (d4, M108), 5.183431007024936 (d5, M367), 3.286540301224855 (d6, M1109), and 7.349088025258194 (d7, minimum of M3670 and M3686); the d=5,6,7 finite numerical margins strictly exceed the local-conditioning decay (3/7)^d. This is a finite/numerical spectral diagnostic only; no Theta(C7) bound or corridor movement is claimed.",
+  "definitions": "For a code I subset Z_7^d of size M=|I| with indicator x = 1_I, let xhat(chi) = sum_{v in I} exp(-2*pi*i * <chi,v> / 7) be the unnormalised DFT on all 7^d frequencies (numpy fftn). The L4 spectral additive-energy functional is E_add^{L4}(I) := sum_{chi in Z_7^d} |xhat(chi)|^4 = 7^d * #{(a,b,c,d) in I^4 : a+b=c+d} (i.e. 7^d times counting additive energy). The trivial principal term is |xhat(0)|^4 = M^4. The certified margin at dimension d is R_d := min over staged record codes I at that d of [ sum_{chi != 0} |xhat(chi)|^4 / M^4 ] = E_add^{L4}(I)/M^4 - 1, computed over the entire 7^d grid (not a local O(1)-vertex restriction). Staged codes: d=4 M=108; d=5 M=367; d=6 M=1109; d=7 M=3670 and M=3686. Direction: higher_is_better. Units: dimensionless ratio. The tested statement is that this full-grid non-principal fourth Fourier moment at the staged records exceeds the local-conditioning decay baseline (3/7)^d for d=5,6,7; it is empirical/finite-level, not an all-d theorem.",
+  "metric_name": "nonprincipal_l4_additive_energy_ratio",
+  "direction": "higher_is_better",
+  "script": "evaluate.py",
+  "source": {
+    "pod": "pod3_globald",
+    "agent": "p3-w05"
+  },
+  "novelty": {
+    "closest_buckets": [12, 18, 26],
+    "why_not_any_closed_bucket": "Closest to Bucket 12 (low-order U^2 Cauchy-Schwarz additive energy), Bucket 18 (multi-mode Bohr/full-rank heavy modes), and Bucket 26 (degree-4 frame superoperator / fixed-level 2-point cuts). This candidate breaks the local-conditioning assumption behind the (3/7)^d baseline by evaluating the exact full-grid non-principal fourth Fourier moment sum_{chi != 0} |xhat(chi)|^4 / M^4 over all 7^d frequencies simultaneously at d=4..7, rather than using the local U^2 Cauchy-Schwarz/ell_2 bound, fixed-level d<=3 moment snapshots, or an SDP/frame operator. It is a finite-level numerical diagnostic for adversarial verification, not a proposed closure of those buckets or an all-d Theta(C7) upper bound.",
+    "prior_art_queries": [
+      "additive energy OR additive_energy OR E_add OR fourth Fourier moment OR U^3 (grep in research/01_spectral_and_upper_atlas)",
+      "additive energy OR additive_energy OR E_add OR fourth Fourier moment OR sum |xhat|^4 (grep in research/02_discovery_stages)",
+      "nonprincipal OR non-principal OR non-DC OR additive energy OR fourth moment (grep in research/04_specialized_attacks)",
+      "nonprincipal OR non-principal OR non-DC OR additive energy OR fourth moment (grep in research/05_exact_theta_stages)",
+      "exp100 OR exp101 OR exp111 OR nonprincipal OR non-principal (campaign search excluding runs/round1/pod*)"
+    ]
+  }
+}

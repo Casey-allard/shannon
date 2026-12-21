@@ -1,0 +1,1906 @@
+{
+  "constants": {
+    "ALPHA_C5_SQ": 5.0,
+    "ALPHA_C7_SQ": 10.0,
+    "ALPHA_C7_X_CBAR7": 7.0,
+    "AUDITED_D700_C7_LOWER": 3.2588407547461085,
+    "CHI_F_C5_5_over_2": 2.5,
+    "CHI_F_CBAR7_7_over_3": 2.3333333333333335,
+    "LEAN_C7_LOWER": 3.258840066218353,
+    "SQRT5": 2.23606797749979,
+    "VARTHETA_C7_formula_evaluated_here": 3.317667207394096,
+    "VARTHETA_C7_map_printed_literal": 3.3176672073940954,
+    "VARTHETA_CBAR7_7_over_vartheta_evaluated_here": 2.109916264174742,
+    "VARTHETA_CBAR7_map_printed_literal": 2.109916264174742,
+    "diagnostic_tolerance": 1e-09,
+    "gate_product_tolerance": 1e-09,
+    "gate_tolerance": 1e-12,
+    "note": "checks/verify_candidate.py evaluates vartheta(C7) from the same runtime formula (7*cos(pi/7)/(1+cos(pi/7))); on this platform it prints 3.317667207394096, ~2e-16 above the map's printed 3.3176672073940954.  Gate checks here use the runtime formula.",
+    "relative_equality_tolerance": 1e-09
+  },
+  "example_C7_3p31": {
+    "7_over_C7": 2.1148036253776437,
+    "C7": 3.31,
+    "Vrana_max_point_Cbar7_upper": 2.3333333333333335,
+    "gate_forced_Cbar7_lower": 2.1148036253776437,
+    "map_line_83_chain": "7/3.31 <= Cbar7 <= C5 <= 2.5",
+    "note": "With C7=3.31, product>=7 forces Cbar7>=7/3.31=2.1148036253776437.  The map squeeze then requires C5>=Cbar7 and C5<=2.5; adding the maximum-spectral-point theorem gives Cbar7<=7/3=2.3333333333333335.",
+    "squeeze_C5_upper": 2.5
+  },
+  "manifest_text_lint_examples": {
+    "full_definition_example": {
+      "claim": "Synthetic nine-value species-2 table used only to probe the automated gate; no research candidate is claimed.",
+      "definitions": "For every finite simple graph G we define a synthetic functional phi(G) for gate-testing only, on all finite simple graphs up to isomorphism: phi(K_1)=1, additive on disjoint unions, multiplicative under strong products (G boxtimes H), and monotone under co-homomorphisms.  The keys C5_sq, C7_sq and C7_x_Cbar7 denote phi on the strong products C5 boxtimes C5, C7 boxtimes C7, and C7 boxtimes Cbar7 (the complement of C7).  These nine decimal numbers are synthetic probe values; no algorithm, theorem or proof certificate is claimed for them.",
+      "lint": {
+        "available": true,
+        "binding": false,
+        "claim_chars": 109,
+        "definitions_chars": 542,
+        "flags": {
+          "additivity_disjoint_union": true,
+          "all_graphs": true,
+          "claim_present": true,
+          "complement": true,
+          "computation_or_certificate": true,
+          "definitions_present": true,
+          "monotonicity_cohomorphism": true,
+          "multiplicativity": true,
+          "normalization": true,
+          "species_declared_species2": true,
+          "strong_product": true
+        },
+        "note": "HEURISTIC text lint only.  Keyword absence is a red flag for the sync auditor, not a mathematical refutation; the gate itself does not inspect claim/definitions semantics beyond length >= 20.",
+        "tier": "HEURISTIC",
+        "warning_count": 0,
+        "warnings": []
+      }
+    },
+    "nine_numbers_only_example": {
+      "claim": "We propose a multiplicative spectral point with the following nine values.",
+      "definitions": "The values of the functional phi are: Kbar_2=2, Kbar_3=3, Kbar_4=4, C5=2.24, C7=3.29, Cbar7=2.13, C5_sq=5.0176, C7_sq=10.8241, C7_x_Cbar7=7.0077.",
+      "lint": {
+        "available": true,
+        "binding": false,
+        "claim_chars": 74,
+        "definitions_chars": 145,
+        "flags": {
+          "additivity_disjoint_union": false,
+          "all_graphs": false,
+          "claim_present": true,
+          "complement": true,
+          "computation_or_certificate": true,
+          "definitions_present": true,
+          "monotonicity_cohomorphism": false,
+          "multiplicativity": true,
+          "normalization": false,
+          "species_declared_species2": true,
+          "strong_product": false
+        },
+        "note": "HEURISTIC text lint only.  Keyword absence is a red flag for the sync auditor, not a mathematical refutation; the gate itself does not inspect claim/definitions semantics beyond length >= 20.",
+        "tier": "HEURISTIC",
+        "warning_count": 6,
+        "warnings": [
+          "definitions/claim do not explicitly define the functional on all (finite simple) graphs; nine table entries alone do not define phi on other graphs or higher powers.",
+          "definitions/claim do not mention the strong product / boxtimes; the product meanings of C5_sq, C7_sq, C7_x_Cbar7 are unverified.",
+          "definitions/claim do not state co-homomorphism monotonicity (Vrana P4/S3); the co-order Cbar7 <= C5 <= C7 cannot be audited from the text.",
+          "definitions/claim do not state normalization phi(K_1)=1 or the Kbar_m values.",
+          "definitions/claim do not state additivity on disjoint union (Vrana S1).",
+          "definitions text is short (<200 chars); likely not a full definition of a functional."
+        ]
+      }
+    }
+  },
+  "panel": "p6-w19 Species-2 functional definition / axiom consistency audit",
+  "probes": [
+    {
+      "candidate_id": "p6w19-control-theta-like-consistent",
+      "expected_outcome_match": true,
+      "finding": "All gate, PROVED_NECESSARY, VRANA_CONDITIONAL and MAP_STATED checks pass; this is only a consistent toy table, not a certified functional (nine numbers do not define phi on all graphs).",
+      "gate_replica_agreement": true,
+      "id": "control_theta_like_consistent",
+      "kind": "gate-passing control",
+      "panel": {
+        "classification": "gate_pass_consistent_with_all_checked_relations",
+        "gate_failed": [],
+        "gate_passed": true,
+        "heuristic_warnings": [],
+        "manifest_lint_warning_count": 0,
+        "map_stated_failed": [],
+        "proved_necessary_failed": [],
+        "vrana_conditional_failed": [],
+        "window": {
+          "C5_interval_under_map_squeeze": [
+            2.23606797749979,
+            2.5
+          ],
+          "C5_le_C7_automatic_in_window_under_C5_le_2p5": true,
+          "C5_must_also_satisfy_C5_ge_Cbar7": true,
+          "C7": 3.29,
+          "Cbar7_interval_under_map_squeeze": [
+            2.127659574468085,
+            2.5
+          ],
+          "Cbar7_interval_with_Vrana_max_point_7_over_3": [
+            2.127659574468085,
+            2.3333333333333335
+          ],
+          "complement_duality_lower_Cbar7": 2.127659574468085,
+          "in_window_Lean_lower_le_C7_lt_vartheta": true,
+          "in_window_rounded_[3.25884,3.31767)": true,
+          "map_line_83_chain": "7/phi(C7) <= phi(Cbar7) <= phi(C5) <= 2.5",
+          "note": "Gate enforces Cbar7 >= 7/C7 (complement duality) but NOT Cbar7 <= C5 <= 2.5 or Cbar7 <= 7/3.  At fixed C7, the tightest necessary chain on gate-passing tables satisfying map line 83 is 7/C7 <= Cbar7 <= C5 <= 2.5 (C5>=sqrt5 from gate; C5>=Cbar7 order).  Adding Vrana's max-point bound gives Cbar7<=7/3.",
+          "vartheta_Cbar7_threshold": 2.109916264174742
+        }
+      },
+      "shared_verifier_black_box": {
+        "check_count": 26,
+        "error": null,
+        "exit_code": 0,
+        "failed_checks": [],
+        "gate_version": "2026-12-20-v2",
+        "passed": true,
+        "raw_output_values_match_input": true
+      },
+      "values": {
+        "C5": 2.24,
+        "C5_sq": 5.0176,
+        "C7": 3.29,
+        "C7_sq": 10.8241,
+        "C7_x_Cbar7": 7.0077,
+        "Cbar7": 2.13,
+        "Kbar_2": 2.0,
+        "Kbar_3": 3.0,
+        "Kbar_4": 4.0
+      },
+      "violation_details": []
+    },
+    {
+      "candidate_id": "p6w19-W1-c5-below-cbar7",
+      "expected_outcome_match": true,
+      "finding": "Gate-passing table with C5=2.24 < Cbar7=2.30 (C5 < Cbar7); violates map line 80/83 ordering phi(Cbar7)<=phi(C5) and the squeeze.",
+      "gate_replica_agreement": true,
+      "id": "W1_c5_below_cbar7",
+      "kind": "gate-passing witness",
+      "panel": {
+        "classification": "gate_pass_but_violates_map_stated_squeeze_or_ordering",
+        "gate_failed": [],
+        "gate_passed": true,
+        "heuristic_warnings": [],
+        "manifest_lint_warning_count": 0,
+        "map_stated_failed": [
+          "map.cohom_order.Cbar7_le_C5"
+        ],
+        "proved_necessary_failed": [],
+        "vrana_conditional_failed": [],
+        "window": {
+          "C5_interval_under_map_squeeze": [
+            2.23606797749979,
+            2.5
+          ],
+          "C5_le_C7_automatic_in_window_under_C5_le_2p5": true,
+          "C5_must_also_satisfy_C5_ge_Cbar7": true,
+          "C7": 3.31,
+          "Cbar7_interval_under_map_squeeze": [
+            2.1148036253776437,
+            2.5
+          ],
+          "Cbar7_interval_with_Vrana_max_point_7_over_3": [
+            2.1148036253776437,
+            2.3333333333333335
+          ],
+          "complement_duality_lower_Cbar7": 2.1148036253776437,
+          "in_window_Lean_lower_le_C7_lt_vartheta": true,
+          "in_window_rounded_[3.25884,3.31767)": true,
+          "map_line_83_chain": "7/phi(C7) <= phi(Cbar7) <= phi(C5) <= 2.5",
+          "note": "Gate enforces Cbar7 >= 7/C7 (complement duality) but NOT Cbar7 <= C5 <= 2.5 or Cbar7 <= 7/3.  At fixed C7, the tightest necessary chain on gate-passing tables satisfying map line 83 is 7/C7 <= Cbar7 <= C5 <= 2.5 (C5>=sqrt5 from gate; C5>=Cbar7 order).  Adding Vrana's max-point bound gives Cbar7<=7/3.",
+          "vartheta_Cbar7_threshold": 2.109916264174742
+        }
+      },
+      "shared_verifier_black_box": {
+        "check_count": 26,
+        "error": null,
+        "exit_code": 0,
+        "failed_checks": [],
+        "gate_version": "2026-12-20-v2",
+        "passed": true,
+        "raw_output_values_match_input": true
+      },
+      "values": {
+        "C5": 2.24,
+        "C5_sq": 5.0176,
+        "C7": 3.31,
+        "C7_sq": 10.9561,
+        "C7_x_Cbar7": 7.613,
+        "Cbar7": 2.3,
+        "Kbar_2": 2.0,
+        "Kbar_3": 3.0,
+        "Kbar_4": 4.0
+      },
+      "violation_details": [
+        {
+          "basis": "Map section 4 states all exact co-homomorphisms Cbar7 <= C5 <= C7.  In Vrana's co-order Cbar7 <= C5 corresponds to a homomorphism C7 -> C5 (closed walk 0,1,0,1,2,3,4 of length 7 in C5), and C5 <= C7 to a homomorphism C5 -> Cbar7 (5-cycle 0,2,5,1,4 in Cbar7).  P4/S3 contravariance then gives phi(Cbar7)<=phi(C5)<=phi(C7).  Direction matters: an ordinary homomorphism C7 -> C5 exists but must NOT be used to infer phi(C7)<=phi(C5).  Needs Vrana validity audit.",
+          "id": "map.cohom_order.Cbar7_le_C5",
+          "note": "",
+          "observed": {
+            "C5": 2.24,
+            "Cbar7": 2.3,
+            "excess": 0.05999999999999961
+          },
+          "relation": "phi(Cbar7) <= phi(C5)  [co-homomorphism Cbar7 <= C5]",
+          "source": "map section 4 line 80: \"From Vrana (2019, Theorem 1.2) applied to {C_5, C_7, Cbar_7, ...} with all exact co-homomorphisms (Cbar_7 <= C_5 <= C_7, etc.) and strong-product bounds\"; prior audit theory_audit.md lines 43-48",
+          "tier": "MAP_STATED_NEEDS_VRANA_AUDIT"
+        }
+      ]
+    },
+    {
+      "candidate_id": "p6w19-W2-c5-above-2p5",
+      "expected_outcome_match": true,
+      "finding": "Gate-passing table with C5=2.6 > 2.5; violates map line 83 squeeze upper bound phi(C5)<=2.5 (Vrana max point bar{chi}_f(C5)=5/2).",
+      "gate_replica_agreement": true,
+      "id": "W2_c5_above_2p5",
+      "kind": "gate-passing witness",
+      "panel": {
+        "classification": "gate_pass_but_violates_map_stated_squeeze_or_ordering",
+        "gate_failed": [],
+        "gate_passed": true,
+        "heuristic_warnings": [],
+        "manifest_lint_warning_count": 0,
+        "map_stated_failed": [
+          "map.squeeze.C5_le_2p5"
+        ],
+        "proved_necessary_failed": [],
+        "vrana_conditional_failed": [],
+        "window": {
+          "C5_interval_under_map_squeeze": [
+            2.23606797749979,
+            2.5
+          ],
+          "C5_le_C7_automatic_in_window_under_C5_le_2p5": true,
+          "C5_must_also_satisfy_C5_ge_Cbar7": true,
+          "C7": 3.31,
+          "Cbar7_interval_under_map_squeeze": [
+            2.1148036253776437,
+            2.5
+          ],
+          "Cbar7_interval_with_Vrana_max_point_7_over_3": [
+            2.1148036253776437,
+            2.3333333333333335
+          ],
+          "complement_duality_lower_Cbar7": 2.1148036253776437,
+          "in_window_Lean_lower_le_C7_lt_vartheta": true,
+          "in_window_rounded_[3.25884,3.31767)": true,
+          "map_line_83_chain": "7/phi(C7) <= phi(Cbar7) <= phi(C5) <= 2.5",
+          "note": "Gate enforces Cbar7 >= 7/C7 (complement duality) but NOT Cbar7 <= C5 <= 2.5 or Cbar7 <= 7/3.  At fixed C7, the tightest necessary chain on gate-passing tables satisfying map line 83 is 7/C7 <= Cbar7 <= C5 <= 2.5 (C5>=sqrt5 from gate; C5>=Cbar7 order).  Adding Vrana's max-point bound gives Cbar7<=7/3.",
+          "vartheta_Cbar7_threshold": 2.109916264174742
+        }
+      },
+      "shared_verifier_black_box": {
+        "check_count": 26,
+        "error": null,
+        "exit_code": 0,
+        "failed_checks": [],
+        "gate_version": "2026-12-20-v2",
+        "passed": true,
+        "raw_output_values_match_input": true
+      },
+      "values": {
+        "C5": 2.6,
+        "C5_sq": 6.76,
+        "C7": 3.31,
+        "C7_sq": 10.9561,
+        "C7_x_Cbar7": 7.0172,
+        "Cbar7": 2.12,
+        "Kbar_2": 2.0,
+        "Kbar_3": 3.0,
+        "Kbar_4": 4.0
+      },
+      "violation_details": [
+        {
+          "basis": "Quoted from map line 83 squeeze 7/phi(C7) <= phi(Cbar7) <= phi(C5) <= 2.5.  NOT proved from alpha(C5)=2: alpha is a lower-bound anchor (phi >= Theta >= alpha=2), and phi(C5)<=alpha(C5)=2 would contradict Gate 2 phi(C5)>=sqrt5=2.236.  The actual upper anchor is bar{chi}_f(C5)=5/2 being the maximum spectral point (prior audit theory_audit.md lines 69-71, section 3.4 constraint 3).  Marked MAP-STATED: needs Vrana validity audit.",
+          "id": "map.squeeze.C5_le_2p5",
+          "note": "",
+          "observed": {
+            "C5": 2.6,
+            "excess": 0.10000000000000009,
+            "upper": 2.5
+          },
+          "relation": "phi(C5) <= 2.5",
+          "source": "map section 4 lines 82-83: \"Any phi in X(G, <=) with phi(C_7) < vartheta(C_7) must satisfy 7/phi(C_7) <= phi(Cbar_7) <= phi(C_5) <= 2.5.\"; prior audit theory_audit.md lines 69-71 and section 3.4",
+          "tier": "MAP_STATED_NEEDS_VRANA_AUDIT"
+        }
+      ]
+    },
+    {
+      "candidate_id": "p6w19-W3-cbar7-above-7over3-squeeze-ok",
+      "expected_outcome_match": true,
+      "finding": "Gate-passing and satisfies the quoted map squeeze (7/3.31=2.1148<=2.45<=2.50<=2.5), but Cbar7=2.45 > 7/3 violates the stronger Vrana conditional bound phi(Cbar7)<=bar{chi}_f(Cbar7)=7/3.",
+      "gate_replica_agreement": true,
+      "id": "W3_cbar7_above_7over3_squeeze_ok",
+      "kind": "gate-passing witness",
+      "panel": {
+        "classification": "gate_pass_but_violates_Vrana_conditional_axioms_or_max_point_bound",
+        "gate_failed": [],
+        "gate_passed": true,
+        "heuristic_warnings": [],
+        "manifest_lint_warning_count": 0,
+        "map_stated_failed": [],
+        "proved_necessary_failed": [],
+        "vrana_conditional_failed": [
+          "vrana.max_point.Cbar7_le_chi_f_Cbar7"
+        ],
+        "window": {
+          "C5_interval_under_map_squeeze": [
+            2.23606797749979,
+            2.5
+          ],
+          "C5_le_C7_automatic_in_window_under_C5_le_2p5": true,
+          "C5_must_also_satisfy_C5_ge_Cbar7": true,
+          "C7": 3.31,
+          "Cbar7_interval_under_map_squeeze": [
+            2.1148036253776437,
+            2.5
+          ],
+          "Cbar7_interval_with_Vrana_max_point_7_over_3": [
+            2.1148036253776437,
+            2.3333333333333335
+          ],
+          "complement_duality_lower_Cbar7": 2.1148036253776437,
+          "in_window_Lean_lower_le_C7_lt_vartheta": true,
+          "in_window_rounded_[3.25884,3.31767)": true,
+          "map_line_83_chain": "7/phi(C7) <= phi(Cbar7) <= phi(C5) <= 2.5",
+          "note": "Gate enforces Cbar7 >= 7/C7 (complement duality) but NOT Cbar7 <= C5 <= 2.5 or Cbar7 <= 7/3.  At fixed C7, the tightest necessary chain on gate-passing tables satisfying map line 83 is 7/C7 <= Cbar7 <= C5 <= 2.5 (C5>=sqrt5 from gate; C5>=Cbar7 order).  Adding Vrana's max-point bound gives Cbar7<=7/3.",
+          "vartheta_Cbar7_threshold": 2.109916264174742
+        }
+      },
+      "shared_verifier_black_box": {
+        "check_count": 26,
+        "error": null,
+        "exit_code": 0,
+        "failed_checks": [],
+        "gate_version": "2026-12-20-v2",
+        "passed": true,
+        "raw_output_values_match_input": true
+      },
+      "values": {
+        "C5": 2.5,
+        "C5_sq": 6.25,
+        "C7": 3.31,
+        "C7_sq": 10.9561,
+        "C7_x_Cbar7": 8.1095,
+        "Cbar7": 2.45,
+        "Kbar_2": 2.0,
+        "Kbar_3": 3.0,
+        "Kbar_4": 4.0
+      },
+      "violation_details": [
+        {
+          "basis": "For every Vrana spectral point, the fractional clique cover bar{chi}_f is the maximum spectral point, and bar{chi}_f(Cbar7)=7/3 (fractional clique cover of Cbar7 by its triangles, which are the independent 3-sets of C7 since alpha(C7)=3; the LP gives 7/3).  This is stronger than the map's squeeze-only bound phi(Cbar7)<=phi(C5)<=2.5; it needs the same Vrana validity audit.",
+          "id": "vrana.max_point.Cbar7_le_chi_f_Cbar7",
+          "note": "",
+          "observed": {
+            "Cbar7": 2.45,
+            "excess": 0.1166666666666667,
+            "upper": 2.3333333333333335
+          },
+          "relation": "phi(Cbar7) <= bar{chi}_f(Cbar7) = 7/3",
+          "source": "theory_audit.md lines 69-71 and section 3.4 constraint 3; literature.md line 52 (bar{chi}_f is the maximum spectral point)",
+          "tier": "VRANA_CONDITIONAL"
+        }
+      ]
+    },
+    {
+      "candidate_id": "p6w19-W4-c7-below-certified-theta-lower",
+      "expected_outcome_match": true,
+      "finding": "Gate-passing table with C7=3.0 < certified Theta(C7) lower bound 3.258840066218353 (Lean) / 3.2588407547461085 (audited d=700); it cannot be a valid upper bound on Theta.  Also C7_sq=9<alpha=10 and Cbar7=2.4>7/3.",
+      "gate_replica_agreement": true,
+      "id": "W4_c7_below_certified_theta_lower",
+      "kind": "gate-passing witness",
+      "panel": {
+        "classification": "gate_pass_but_not_a_valid_upper_bound_on_Theta",
+        "gate_failed": [],
+        "gate_passed": true,
+        "heuristic_warnings": [],
+        "manifest_lint_warning_count": 0,
+        "map_stated_failed": [
+          "map.cohom_order.Cbar7_le_C5"
+        ],
+        "proved_necessary_failed": [
+          "proved.validity.C7_ge_Lean_lower",
+          "proved.validity.C7_ge_audited_d700_lower",
+          "proved.validity.C7_sq_ge_alpha_10"
+        ],
+        "vrana_conditional_failed": [
+          "vrana.max_point.Cbar7_le_chi_f_Cbar7"
+        ],
+        "window": {
+          "C5_interval_under_map_squeeze": [
+            2.3333333333333335,
+            2.5
+          ],
+          "C5_le_C7_automatic_in_window_under_C5_le_2p5": true,
+          "C5_must_also_satisfy_C5_ge_Cbar7": true,
+          "C7": 3.0,
+          "Cbar7_interval_under_map_squeeze": [
+            2.3333333333333335,
+            2.5
+          ],
+          "Cbar7_interval_with_Vrana_max_point_7_over_3": [
+            2.3333333333333335,
+            2.3333333333333335
+          ],
+          "complement_duality_lower_Cbar7": 2.3333333333333335,
+          "in_window_Lean_lower_le_C7_lt_vartheta": false,
+          "in_window_rounded_[3.25884,3.31767)": false,
+          "map_line_83_chain": "7/phi(C7) <= phi(Cbar7) <= phi(C5) <= 2.5",
+          "note": "Gate enforces Cbar7 >= 7/C7 (complement duality) but NOT Cbar7 <= C5 <= 2.5 or Cbar7 <= 7/3.  At fixed C7, the tightest necessary chain on gate-passing tables satisfying map line 83 is 7/C7 <= Cbar7 <= C5 <= 2.5 (C5>=sqrt5 from gate; C5>=Cbar7 order).  Adding Vrana's max-point bound gives Cbar7<=7/3.",
+          "vartheta_Cbar7_threshold": 2.109916264174742
+        }
+      },
+      "shared_verifier_black_box": {
+        "check_count": 26,
+        "error": null,
+        "exit_code": 0,
+        "failed_checks": [],
+        "gate_version": "2026-12-20-v2",
+        "passed": true,
+        "raw_output_values_match_input": true
+      },
+      "values": {
+        "C5": 2.3,
+        "C5_sq": 5.29,
+        "C7": 3.0,
+        "C7_sq": 9.0,
+        "C7_x_Cbar7": 7.2,
+        "Cbar7": 2.4,
+        "Kbar_2": 2.0,
+        "Kbar_3": 3.0,
+        "Kbar_4": 4.0
+      },
+      "violation_details": [
+        {
+          "basis": "Any upper bound phi on Theta satisfies phi(G) >= Theta(G); the pure-kernel Lean 4 sandwich (map header line 4) certifies Theta(C7) >= 3.258840066218353.  Not checked by the nine-number gate.",
+          "id": "proved.validity.C7_ge_Lean_lower",
+          "note": "",
+          "observed": {
+            "C7": 3.0,
+            "lower": 3.258840066218353,
+            "margin": -0.2588400662183532
+          },
+          "relation": "phi(C7) >= 3.258840066218353 (certified Lean lower bound on Theta(C7))",
+          "source": "map header line 4; COMMON_BRIEF/map certified ground truth",
+          "tier": "PROVED_NECESSARY"
+        },
+        {
+          "basis": "Any valid upper bound must dominate Theta(C7).  Map header line 4 records the independently audited d=700 code lower checkpoint 3.2588407547461085 (500,650,591 pairs, 0 conflicts), slightly stronger than the Lean-certified constant.  Not checked by gate.",
+          "id": "proved.validity.C7_ge_audited_d700_lower",
+          "note": "Stricter than the Lean constant; if only Lean certification is accepted, use the preceding check as the hard lower bound.",
+          "observed": {
+            "C7": 3.0,
+            "lower": 3.2588407547461085,
+            "margin": -0.25884075474610846
+          },
+          "relation": "phi(C7) >= 3.2588407547461085 (audited d=700 lower checkpoint)",
+          "source": "map header line 4 (audited d=700 checkpoint); COMMON_BRIEF ground truth",
+          "tier": "PROVED_NECESSARY"
+        },
+        {
+          "basis": "Validity gives phi(G) >= Theta(G) >= alpha(G).  alpha(C7^boxtimes2)=10 is proved in map section 2 Bucket 19 (2^d-cube hole count: |U|>=9 for C7^2).  Not checked by the shared gate.",
+          "id": "proved.validity.C7_sq_ge_alpha_10",
+          "note": "",
+          "observed": {
+            "C7_sq": 9.0,
+            "lower": 10.0,
+            "margin": -1.0
+          },
+          "relation": "phi(C7_sq) >= alpha(C7 boxtimes C7) = 10",
+          "source": "map section 2 Bucket 19 line 38 (alpha(C7^boxtimes2)=10)",
+          "tier": "PROVED_NECESSARY"
+        },
+        {
+          "basis": "Map section 4 states all exact co-homomorphisms Cbar7 <= C5 <= C7.  In Vrana's co-order Cbar7 <= C5 corresponds to a homomorphism C7 -> C5 (closed walk 0,1,0,1,2,3,4 of length 7 in C5), and C5 <= C7 to a homomorphism C5 -> Cbar7 (5-cycle 0,2,5,1,4 in Cbar7).  P4/S3 contravariance then gives phi(Cbar7)<=phi(C5)<=phi(C7).  Direction matters: an ordinary homomorphism C7 -> C5 exists but must NOT be used to infer phi(C7)<=phi(C5).  Needs Vrana validity audit.",
+          "id": "map.cohom_order.Cbar7_le_C5",
+          "note": "",
+          "observed": {
+            "C5": 2.3,
+            "Cbar7": 2.4,
+            "excess": 0.10000000000000009
+          },
+          "relation": "phi(Cbar7) <= phi(C5)  [co-homomorphism Cbar7 <= C5]",
+          "source": "map section 4 line 80: \"From Vrana (2019, Theorem 1.2) applied to {C_5, C_7, Cbar_7, ...} with all exact co-homomorphisms (Cbar_7 <= C_5 <= C_7, etc.) and strong-product bounds\"; prior audit theory_audit.md lines 43-48",
+          "tier": "MAP_STATED_NEEDS_VRANA_AUDIT"
+        },
+        {
+          "basis": "For every Vrana spectral point, the fractional clique cover bar{chi}_f is the maximum spectral point, and bar{chi}_f(Cbar7)=7/3 (fractional clique cover of Cbar7 by its triangles, which are the independent 3-sets of C7 since alpha(C7)=3; the LP gives 7/3).  This is stronger than the map's squeeze-only bound phi(Cbar7)<=phi(C5)<=2.5; it needs the same Vrana validity audit.",
+          "id": "vrana.max_point.Cbar7_le_chi_f_Cbar7",
+          "note": "",
+          "observed": {
+            "Cbar7": 2.4,
+            "excess": 0.06666666666666643,
+            "upper": 2.3333333333333335
+          },
+          "relation": "phi(Cbar7) <= bar{chi}_f(Cbar7) = 7/3",
+          "source": "theory_audit.md lines 69-71 and section 3.4 constraint 3; literature.md line 52 (bar{chi}_f is the maximum spectral point)",
+          "tier": "VRANA_CONDITIONAL"
+        }
+      ]
+    },
+    {
+      "candidate_id": "p6w19-W5-products-below-proved-alpha-lower-bounds",
+      "expected_outcome_match": true,
+      "finding": "Gate-passing table whose product values are below the proved validity lower bounds alpha(C5 boxtimes C5)=5, alpha(C7 boxtimes C7)=10, alpha(C7 boxtimes Cbar7)>=7.  The gate checks only the upper (submultiplicativity) side of the three product entries.",
+      "gate_replica_agreement": true,
+      "id": "W5_products_below_proved_alpha_lower_bounds",
+      "kind": "gate-passing witness",
+      "panel": {
+        "classification": "gate_pass_but_not_a_valid_upper_bound_on_Theta",
+        "gate_failed": [],
+        "gate_passed": true,
+        "heuristic_warnings": [],
+        "manifest_lint_warning_count": 0,
+        "map_stated_failed": [],
+        "proved_necessary_failed": [
+          "proved.validity.C5_sq_ge_alpha_5",
+          "proved.validity.C7_sq_ge_alpha_10",
+          "proved.validity.C7_x_Cbar7_ge_diag_7"
+        ],
+        "vrana_conditional_failed": [
+          "vrana.multiplicativity.C5_sq_equals_C5_squared",
+          "vrana.multiplicativity.C7_sq_equals_C7_squared",
+          "vrana.multiplicativity.C7_x_Cbar7_equals_C7_times_Cbar7"
+        ],
+        "window": {
+          "C5_interval_under_map_squeeze": [
+            2.23606797749979,
+            2.5
+          ],
+          "C5_le_C7_automatic_in_window_under_C5_le_2p5": true,
+          "C5_must_also_satisfy_C5_ge_Cbar7": true,
+          "C7": 3.31,
+          "Cbar7_interval_under_map_squeeze": [
+            2.1148036253776437,
+            2.5
+          ],
+          "Cbar7_interval_with_Vrana_max_point_7_over_3": [
+            2.1148036253776437,
+            2.3333333333333335
+          ],
+          "complement_duality_lower_Cbar7": 2.1148036253776437,
+          "in_window_Lean_lower_le_C7_lt_vartheta": true,
+          "in_window_rounded_[3.25884,3.31767)": true,
+          "map_line_83_chain": "7/phi(C7) <= phi(Cbar7) <= phi(C5) <= 2.5",
+          "note": "Gate enforces Cbar7 >= 7/C7 (complement duality) but NOT Cbar7 <= C5 <= 2.5 or Cbar7 <= 7/3.  At fixed C7, the tightest necessary chain on gate-passing tables satisfying map line 83 is 7/C7 <= Cbar7 <= C5 <= 2.5 (C5>=sqrt5 from gate; C5>=Cbar7 order).  Adding Vrana's max-point bound gives Cbar7<=7/3.",
+          "vartheta_Cbar7_threshold": 2.109916264174742
+        }
+      },
+      "shared_verifier_black_box": {
+        "check_count": 26,
+        "error": null,
+        "exit_code": 0,
+        "failed_checks": [],
+        "gate_version": "2026-12-20-v2",
+        "passed": true,
+        "raw_output_values_match_input": true
+      },
+      "values": {
+        "C5": 2.24,
+        "C5_sq": 4.99,
+        "C7": 3.31,
+        "C7_sq": 9.0,
+        "C7_x_Cbar7": 6.0,
+        "Cbar7": 2.12,
+        "Kbar_2": 2.0,
+        "Kbar_3": 3.0,
+        "Kbar_4": 4.0
+      },
+      "violation_details": [
+        {
+          "basis": "Validity gives phi(G) >= Theta(G) >= alpha(G).  alpha(C5^boxtimes2)=5 (Shannon 1956).  Submultiplicativity gives only an upper bound phi(C5_sq) <= phi(C5)^2, not a lower bound; this lower bound is from validity and is NOT checked by the shared gate.",
+          "id": "proved.validity.C5_sq_ge_alpha_5",
+          "note": "",
+          "observed": {
+            "C5_sq": 4.99,
+            "lower": 5.0,
+            "margin": -0.009999999999999787
+          },
+          "relation": "phi(C5_sq) >= alpha(C5 boxtimes C5) = 5",
+          "source": "Shannon 1956; map section 2 Bucket 7 (C5^2 <= 5.000); validity axiom",
+          "tier": "PROVED_NECESSARY"
+        },
+        {
+          "basis": "Validity gives phi(G) >= Theta(G) >= alpha(G).  alpha(C7^boxtimes2)=10 is proved in map section 2 Bucket 19 (2^d-cube hole count: |U|>=9 for C7^2).  Not checked by the shared gate.",
+          "id": "proved.validity.C7_sq_ge_alpha_10",
+          "note": "",
+          "observed": {
+            "C7_sq": 9.0,
+            "lower": 10.0,
+            "margin": -1.0
+          },
+          "relation": "phi(C7_sq) >= alpha(C7 boxtimes C7) = 10",
+          "source": "map section 2 Bucket 19 line 38 (alpha(C7^boxtimes2)=10)",
+          "tier": "PROVED_NECESSARY"
+        },
+        {
+          "basis": "Diagonal D={(i,i): i in V(C7)} is independent in C7 boxtimes Cbar7: two distinct diagonal vertices would need to be adjacent in BOTH C7 and Cbar7, impossible.  So alpha >= 7 and validity gives phi >= 7.  This is also the n=1 complement-independent-set fact behind the gate's product >= 7 check, but applied to the tabulated product value.",
+          "id": "proved.validity.C7_x_Cbar7_ge_diag_7",
+          "note": "",
+          "observed": {
+            "C7_x_Cbar7": 6.0,
+            "lower": 7.0,
+            "margin": -1.0
+          },
+          "relation": "phi(C7_x_Cbar7) >= alpha(C7 boxtimes Cbar7) >= 7",
+          "source": "derived in this panel from strong-product definition; Vrana validity phi >= alpha",
+          "tier": "PROVED_NECESSARY"
+        },
+        {
+          "basis": "Vrana (S2) exact strong-product multiplicativity phi(G boxtimes H)=phi(G)phi(H).  The automated gate requires only submultiplicativity <=; strict slack is gate-allowed but is not exact multiplicativity.",
+          "id": "vrana.multiplicativity.C5_sq_equals_C5_squared",
+          "note": "Gate-allowed slack if slack_rhs_minus_lhs > tolerance.",
+          "observed": {
+            "lhs": 4.99,
+            "relative_tolerance": 5.017600000000001e-09,
+            "rhs": 5.017600000000001,
+            "slack_rhs_minus_lhs": -0.027600000000000513
+          },
+          "relation": "phi(C5_sq) = phi(C5) * phi(C5)",
+          "source": "Vrana axiom S2; theory_audit.md line 39; literature.md section 1.1",
+          "tier": "VRANA_CONDITIONAL"
+        },
+        {
+          "basis": "Vrana (S2) exact strong-product multiplicativity phi(G boxtimes H)=phi(G)phi(H).  The automated gate requires only submultiplicativity <=; strict slack is gate-allowed but is not exact multiplicativity.",
+          "id": "vrana.multiplicativity.C7_sq_equals_C7_squared",
+          "note": "Gate-allowed slack if slack_rhs_minus_lhs > tolerance.",
+          "observed": {
+            "lhs": 9.0,
+            "relative_tolerance": 1.0956100000000001e-08,
+            "rhs": 10.956100000000001,
+            "slack_rhs_minus_lhs": -1.956100000000001
+          },
+          "relation": "phi(C7_sq) = phi(C7) * phi(C7)",
+          "source": "Vrana axiom S2; theory_audit.md line 39; literature.md section 1.1",
+          "tier": "VRANA_CONDITIONAL"
+        },
+        {
+          "basis": "Vrana (S2) exact strong-product multiplicativity phi(G boxtimes H)=phi(G)phi(H).  The automated gate requires only submultiplicativity <=; strict slack is gate-allowed but is not exact multiplicativity.",
+          "id": "vrana.multiplicativity.C7_x_Cbar7_equals_C7_times_Cbar7",
+          "note": "Gate-allowed slack if slack_rhs_minus_lhs > tolerance.",
+          "observed": {
+            "lhs": 6.0,
+            "relative_tolerance": 7.017200000000001e-09,
+            "rhs": 7.017200000000001,
+            "slack_rhs_minus_lhs": -1.0172000000000008
+          },
+          "relation": "phi(C7_x_Cbar7) = phi(C7) * phi(Cbar7)",
+          "source": "Vrana axiom S2; theory_audit.md line 39; literature.md section 1.1",
+          "tier": "VRANA_CONDITIONAL"
+        }
+      ]
+    },
+    {
+      "candidate_id": "p6w19-W6-kbar-above-m-and-strict-product-slack",
+      "expected_outcome_match": true,
+      "finding": "Gate-passing and passes every PROVED_NECESSARY and MAP_STATED check, but Kbar_m>m and all three product inequalities are strict: allowed by the gate's >= and <= axioms, incompatible with exact Vrana S1/S2 normalization and multiplicativity.",
+      "gate_replica_agreement": true,
+      "id": "W6_kbar_above_m_and_strict_product_slack",
+      "kind": "gate-passing witness",
+      "panel": {
+        "classification": "gate_pass_but_violates_Vrana_conditional_axioms_or_max_point_bound",
+        "gate_failed": [],
+        "gate_passed": true,
+        "heuristic_warnings": [],
+        "manifest_lint_warning_count": 0,
+        "map_stated_failed": [],
+        "proved_necessary_failed": [],
+        "vrana_conditional_failed": [
+          "vrana.normalization.Kbar_2_equals_2",
+          "vrana.normalization.Kbar_3_equals_3",
+          "vrana.normalization.Kbar_4_equals_4",
+          "vrana.multiplicativity.C5_sq_equals_C5_squared",
+          "vrana.multiplicativity.C7_sq_equals_C7_squared",
+          "vrana.multiplicativity.C7_x_Cbar7_equals_C7_times_Cbar7"
+        ],
+        "window": {
+          "C5_interval_under_map_squeeze": [
+            2.23606797749979,
+            2.5
+          ],
+          "C5_le_C7_automatic_in_window_under_C5_le_2p5": true,
+          "C5_must_also_satisfy_C5_ge_Cbar7": true,
+          "C7": 3.29,
+          "Cbar7_interval_under_map_squeeze": [
+            2.127659574468085,
+            2.5
+          ],
+          "Cbar7_interval_with_Vrana_max_point_7_over_3": [
+            2.127659574468085,
+            2.3333333333333335
+          ],
+          "complement_duality_lower_Cbar7": 2.127659574468085,
+          "in_window_Lean_lower_le_C7_lt_vartheta": true,
+          "in_window_rounded_[3.25884,3.31767)": true,
+          "map_line_83_chain": "7/phi(C7) <= phi(Cbar7) <= phi(C5) <= 2.5",
+          "note": "Gate enforces Cbar7 >= 7/C7 (complement duality) but NOT Cbar7 <= C5 <= 2.5 or Cbar7 <= 7/3.  At fixed C7, the tightest necessary chain on gate-passing tables satisfying map line 83 is 7/C7 <= Cbar7 <= C5 <= 2.5 (C5>=sqrt5 from gate; C5>=Cbar7 order).  Adding Vrana's max-point bound gives Cbar7<=7/3.",
+          "vartheta_Cbar7_threshold": 2.109916264174742
+        }
+      },
+      "shared_verifier_black_box": {
+        "check_count": 26,
+        "error": null,
+        "exit_code": 0,
+        "failed_checks": [],
+        "gate_version": "2026-12-20-v2",
+        "passed": true,
+        "raw_output_values_match_input": true
+      },
+      "values": {
+        "C5": 2.3,
+        "C5_sq": 5.0,
+        "C7": 3.29,
+        "C7_sq": 10.5,
+        "C7_x_Cbar7": 7.0,
+        "Cbar7": 2.2,
+        "Kbar_2": 2.5,
+        "Kbar_3": 3.5,
+        "Kbar_4": 4.5
+      },
+      "violation_details": [
+        {
+          "basis": "Vrana (S1) additivity under disjoint union and (S4) phi(K_1)=1: Kbar_m = m copies of K_1, so phi(Kbar_m)=m.  The automated gate only requires phi(Kbar_m) >= m, so larger values are gate-allowed but are not the exact normalization of a Vrana spectral point.",
+          "id": "vrana.normalization.Kbar_2_equals_2",
+          "note": "Gate-allowed slack if excess_over_m > 0.",
+          "observed": {
+            "Kbar_2": 2.5,
+            "excess_over_m": 0.5,
+            "target": 2.0
+          },
+          "relation": "phi(Kbar_2) = 2",
+          "source": "Vrana axioms S1/S4; theory_audit.md line 68; map section 1 Gate 1",
+          "tier": "VRANA_CONDITIONAL"
+        },
+        {
+          "basis": "Vrana (S1) additivity under disjoint union and (S4) phi(K_1)=1: Kbar_m = m copies of K_1, so phi(Kbar_m)=m.  The automated gate only requires phi(Kbar_m) >= m, so larger values are gate-allowed but are not the exact normalization of a Vrana spectral point.",
+          "id": "vrana.normalization.Kbar_3_equals_3",
+          "note": "Gate-allowed slack if excess_over_m > 0.",
+          "observed": {
+            "Kbar_3": 3.5,
+            "excess_over_m": 0.5,
+            "target": 3.0
+          },
+          "relation": "phi(Kbar_3) = 3",
+          "source": "Vrana axioms S1/S4; theory_audit.md line 68; map section 1 Gate 1",
+          "tier": "VRANA_CONDITIONAL"
+        },
+        {
+          "basis": "Vrana (S1) additivity under disjoint union and (S4) phi(K_1)=1: Kbar_m = m copies of K_1, so phi(Kbar_m)=m.  The automated gate only requires phi(Kbar_m) >= m, so larger values are gate-allowed but are not the exact normalization of a Vrana spectral point.",
+          "id": "vrana.normalization.Kbar_4_equals_4",
+          "note": "Gate-allowed slack if excess_over_m > 0.",
+          "observed": {
+            "Kbar_4": 4.5,
+            "excess_over_m": 0.5,
+            "target": 4.0
+          },
+          "relation": "phi(Kbar_4) = 4",
+          "source": "Vrana axioms S1/S4; theory_audit.md line 68; map section 1 Gate 1",
+          "tier": "VRANA_CONDITIONAL"
+        },
+        {
+          "basis": "Vrana (S2) exact strong-product multiplicativity phi(G boxtimes H)=phi(G)phi(H).  The automated gate requires only submultiplicativity <=; strict slack is gate-allowed but is not exact multiplicativity.",
+          "id": "vrana.multiplicativity.C5_sq_equals_C5_squared",
+          "note": "Gate-allowed slack if slack_rhs_minus_lhs > tolerance.",
+          "observed": {
+            "lhs": 5.0,
+            "relative_tolerance": 5.29e-09,
+            "rhs": 5.289999999999999,
+            "slack_rhs_minus_lhs": -0.28999999999999915
+          },
+          "relation": "phi(C5_sq) = phi(C5) * phi(C5)",
+          "source": "Vrana axiom S2; theory_audit.md line 39; literature.md section 1.1",
+          "tier": "VRANA_CONDITIONAL"
+        },
+        {
+          "basis": "Vrana (S2) exact strong-product multiplicativity phi(G boxtimes H)=phi(G)phi(H).  The automated gate requires only submultiplicativity <=; strict slack is gate-allowed but is not exact multiplicativity.",
+          "id": "vrana.multiplicativity.C7_sq_equals_C7_squared",
+          "note": "Gate-allowed slack if slack_rhs_minus_lhs > tolerance.",
+          "observed": {
+            "lhs": 10.5,
+            "relative_tolerance": 1.08241e-08,
+            "rhs": 10.8241,
+            "slack_rhs_minus_lhs": -0.3240999999999996
+          },
+          "relation": "phi(C7_sq) = phi(C7) * phi(C7)",
+          "source": "Vrana axiom S2; theory_audit.md line 39; literature.md section 1.1",
+          "tier": "VRANA_CONDITIONAL"
+        },
+        {
+          "basis": "Vrana (S2) exact strong-product multiplicativity phi(G boxtimes H)=phi(G)phi(H).  The automated gate requires only submultiplicativity <=; strict slack is gate-allowed but is not exact multiplicativity.",
+          "id": "vrana.multiplicativity.C7_x_Cbar7_equals_C7_times_Cbar7",
+          "note": "Gate-allowed slack if slack_rhs_minus_lhs > tolerance.",
+          "observed": {
+            "lhs": 7.0,
+            "relative_tolerance": 7.238000000000001e-09,
+            "rhs": 7.238,
+            "slack_rhs_minus_lhs": -0.23800000000000043
+          },
+          "relation": "phi(C7_x_Cbar7) = phi(C7) * phi(Cbar7)",
+          "source": "Vrana axiom S2; theory_audit.md line 39; literature.md section 1.1",
+          "tier": "VRANA_CONDITIONAL"
+        }
+      ]
+    },
+    {
+      "candidate_id": "p6w19-W7-c5-exceeds-c7-outside-window",
+      "expected_outcome_match": true,
+      "finding": "Gate-passing table with C5=3.1 > C7=3.0 (and C5>2.5); shows the gate alone does not enforce C5<=C7.  Also C7=3.0<certified lower bound and Cbar7=2.4>7/3.",
+      "gate_replica_agreement": true,
+      "id": "W7_c5_exceeds_c7_outside_window",
+      "kind": "gate-passing witness",
+      "panel": {
+        "classification": "gate_pass_but_not_a_valid_upper_bound_on_Theta",
+        "gate_failed": [],
+        "gate_passed": true,
+        "heuristic_warnings": [],
+        "manifest_lint_warning_count": 0,
+        "map_stated_failed": [
+          "map.cohom_order.C5_le_C7",
+          "map.squeeze.C5_le_2p5"
+        ],
+        "proved_necessary_failed": [
+          "proved.validity.C7_ge_Lean_lower",
+          "proved.validity.C7_ge_audited_d700_lower",
+          "proved.validity.C7_sq_ge_alpha_10"
+        ],
+        "vrana_conditional_failed": [
+          "vrana.max_point.Cbar7_le_chi_f_Cbar7"
+        ],
+        "window": {
+          "C5_interval_under_map_squeeze": [
+            2.3333333333333335,
+            2.5
+          ],
+          "C5_le_C7_automatic_in_window_under_C5_le_2p5": true,
+          "C5_must_also_satisfy_C5_ge_Cbar7": true,
+          "C7": 3.0,
+          "Cbar7_interval_under_map_squeeze": [
+            2.3333333333333335,
+            2.5
+          ],
+          "Cbar7_interval_with_Vrana_max_point_7_over_3": [
+            2.3333333333333335,
+            2.3333333333333335
+          ],
+          "complement_duality_lower_Cbar7": 2.3333333333333335,
+          "in_window_Lean_lower_le_C7_lt_vartheta": false,
+          "in_window_rounded_[3.25884,3.31767)": false,
+          "map_line_83_chain": "7/phi(C7) <= phi(Cbar7) <= phi(C5) <= 2.5",
+          "note": "Gate enforces Cbar7 >= 7/C7 (complement duality) but NOT Cbar7 <= C5 <= 2.5 or Cbar7 <= 7/3.  At fixed C7, the tightest necessary chain on gate-passing tables satisfying map line 83 is 7/C7 <= Cbar7 <= C5 <= 2.5 (C5>=sqrt5 from gate; C5>=Cbar7 order).  Adding Vrana's max-point bound gives Cbar7<=7/3.",
+          "vartheta_Cbar7_threshold": 2.109916264174742
+        }
+      },
+      "shared_verifier_black_box": {
+        "check_count": 26,
+        "error": null,
+        "exit_code": 0,
+        "failed_checks": [],
+        "gate_version": "2026-12-20-v2",
+        "passed": true,
+        "raw_output_values_match_input": true
+      },
+      "values": {
+        "C5": 3.1,
+        "C5_sq": 9.61,
+        "C7": 3.0,
+        "C7_sq": 9.0,
+        "C7_x_Cbar7": 7.2,
+        "Cbar7": 2.4,
+        "Kbar_2": 2.0,
+        "Kbar_3": 3.0,
+        "Kbar_4": 4.0
+      },
+      "violation_details": [
+        {
+          "basis": "Any upper bound phi on Theta satisfies phi(G) >= Theta(G); the pure-kernel Lean 4 sandwich (map header line 4) certifies Theta(C7) >= 3.258840066218353.  Not checked by the nine-number gate.",
+          "id": "proved.validity.C7_ge_Lean_lower",
+          "note": "",
+          "observed": {
+            "C7": 3.0,
+            "lower": 3.258840066218353,
+            "margin": -0.2588400662183532
+          },
+          "relation": "phi(C7) >= 3.258840066218353 (certified Lean lower bound on Theta(C7))",
+          "source": "map header line 4; COMMON_BRIEF/map certified ground truth",
+          "tier": "PROVED_NECESSARY"
+        },
+        {
+          "basis": "Any valid upper bound must dominate Theta(C7).  Map header line 4 records the independently audited d=700 code lower checkpoint 3.2588407547461085 (500,650,591 pairs, 0 conflicts), slightly stronger than the Lean-certified constant.  Not checked by gate.",
+          "id": "proved.validity.C7_ge_audited_d700_lower",
+          "note": "Stricter than the Lean constant; if only Lean certification is accepted, use the preceding check as the hard lower bound.",
+          "observed": {
+            "C7": 3.0,
+            "lower": 3.2588407547461085,
+            "margin": -0.25884075474610846
+          },
+          "relation": "phi(C7) >= 3.2588407547461085 (audited d=700 lower checkpoint)",
+          "source": "map header line 4 (audited d=700 checkpoint); COMMON_BRIEF ground truth",
+          "tier": "PROVED_NECESSARY"
+        },
+        {
+          "basis": "Validity gives phi(G) >= Theta(G) >= alpha(G).  alpha(C7^boxtimes2)=10 is proved in map section 2 Bucket 19 (2^d-cube hole count: |U|>=9 for C7^2).  Not checked by the shared gate.",
+          "id": "proved.validity.C7_sq_ge_alpha_10",
+          "note": "",
+          "observed": {
+            "C7_sq": 9.0,
+            "lower": 10.0,
+            "margin": -1.0
+          },
+          "relation": "phi(C7_sq) >= alpha(C7 boxtimes C7) = 10",
+          "source": "map section 2 Bucket 19 line 38 (alpha(C7^boxtimes2)=10)",
+          "tier": "PROVED_NECESSARY"
+        },
+        {
+          "basis": "Same exact co-homomorphism ordering quoted at map line 80; homomorphism C5 -> Cbar7 exists.  Needs Vrana validity audit.",
+          "id": "map.cohom_order.C5_le_C7",
+          "note": "",
+          "observed": {
+            "C5": 3.1,
+            "C7": 3.0,
+            "excess": 0.10000000000000009
+          },
+          "relation": "phi(C5) <= phi(C7)  [co-homomorphism C5 <= C7]",
+          "source": "map section 4 line 80: \"From Vrana (2019, Theorem 1.2) applied to {C_5, C_7, Cbar_7, ...} with all exact co-homomorphisms (Cbar_7 <= C_5 <= C_7, etc.) and strong-product bounds\"; prior audit theory_audit.md lines 43-48",
+          "tier": "MAP_STATED_NEEDS_VRANA_AUDIT"
+        },
+        {
+          "basis": "Quoted from map line 83 squeeze 7/phi(C7) <= phi(Cbar7) <= phi(C5) <= 2.5.  NOT proved from alpha(C5)=2: alpha is a lower-bound anchor (phi >= Theta >= alpha=2), and phi(C5)<=alpha(C5)=2 would contradict Gate 2 phi(C5)>=sqrt5=2.236.  The actual upper anchor is bar{chi}_f(C5)=5/2 being the maximum spectral point (prior audit theory_audit.md lines 69-71, section 3.4 constraint 3).  Marked MAP-STATED: needs Vrana validity audit.",
+          "id": "map.squeeze.C5_le_2p5",
+          "note": "",
+          "observed": {
+            "C5": 3.1,
+            "excess": 0.6000000000000001,
+            "upper": 2.5
+          },
+          "relation": "phi(C5) <= 2.5",
+          "source": "map section 4 lines 82-83: \"Any phi in X(G, <=) with phi(C_7) < vartheta(C_7) must satisfy 7/phi(C_7) <= phi(Cbar_7) <= phi(C_5) <= 2.5.\"; prior audit theory_audit.md lines 69-71 and section 3.4",
+          "tier": "MAP_STATED_NEEDS_VRANA_AUDIT"
+        },
+        {
+          "basis": "For every Vrana spectral point, the fractional clique cover bar{chi}_f is the maximum spectral point, and bar{chi}_f(Cbar7)=7/3 (fractional clique cover of Cbar7 by its triangles, which are the independent 3-sets of C7 since alpha(C7)=3; the LP gives 7/3).  This is stronger than the map's squeeze-only bound phi(Cbar7)<=phi(C5)<=2.5; it needs the same Vrana validity audit.",
+          "id": "vrana.max_point.Cbar7_le_chi_f_Cbar7",
+          "note": "",
+          "observed": {
+            "Cbar7": 2.4,
+            "excess": 0.06666666666666643,
+            "upper": 2.3333333333333335
+          },
+          "relation": "phi(Cbar7) <= bar{chi}_f(Cbar7) = 7/3",
+          "source": "theory_audit.md lines 69-71 and section 3.4 constraint 3; literature.md line 52 (bar{chi}_f is the maximum spectral point)",
+          "tier": "VRANA_CONDITIONAL"
+        }
+      ]
+    },
+    {
+      "candidate_id": "p6w19-control-fail-gate2-C5",
+      "expected_outcome_match": true,
+      "finding": "C5=2.20 < sqrt5 fails Gate 2 only.",
+      "gate_replica_agreement": true,
+      "id": "control_fail_gate2_C5",
+      "kind": "gate-failing negative control",
+      "panel": {
+        "classification": "gate_fail",
+        "gate_failed": [
+          "gate2.C5"
+        ],
+        "gate_passed": false,
+        "heuristic_warnings": [],
+        "manifest_lint_warning_count": 0,
+        "map_stated_failed": [],
+        "proved_necessary_failed": [
+          "proved.validity.C5_sq_ge_alpha_5"
+        ],
+        "vrana_conditional_failed": [],
+        "window": {
+          "C5_interval_under_map_squeeze": [
+            2.23606797749979,
+            2.5
+          ],
+          "C5_le_C7_automatic_in_window_under_C5_le_2p5": true,
+          "C5_must_also_satisfy_C5_ge_Cbar7": true,
+          "C7": 3.29,
+          "Cbar7_interval_under_map_squeeze": [
+            2.127659574468085,
+            2.5
+          ],
+          "Cbar7_interval_with_Vrana_max_point_7_over_3": [
+            2.127659574468085,
+            2.3333333333333335
+          ],
+          "complement_duality_lower_Cbar7": 2.127659574468085,
+          "in_window_Lean_lower_le_C7_lt_vartheta": true,
+          "in_window_rounded_[3.25884,3.31767)": true,
+          "map_line_83_chain": "7/phi(C7) <= phi(Cbar7) <= phi(C5) <= 2.5",
+          "note": "Gate enforces Cbar7 >= 7/C7 (complement duality) but NOT Cbar7 <= C5 <= 2.5 or Cbar7 <= 7/3.  At fixed C7, the tightest necessary chain on gate-passing tables satisfying map line 83 is 7/C7 <= Cbar7 <= C5 <= 2.5 (C5>=sqrt5 from gate; C5>=Cbar7 order).  Adding Vrana's max-point bound gives Cbar7<=7/3.",
+          "vartheta_Cbar7_threshold": 2.109916264174742
+        }
+      },
+      "shared_verifier_black_box": {
+        "check_count": 26,
+        "error": null,
+        "exit_code": 2,
+        "failed_checks": [
+          "gate2.C5"
+        ],
+        "gate_version": "2026-12-20-v2",
+        "passed": false,
+        "raw_output_values_match_input": true
+      },
+      "values": {
+        "C5": 2.2,
+        "C5_sq": 4.84,
+        "C7": 3.29,
+        "C7_sq": 10.8241,
+        "C7_x_Cbar7": 7.0077,
+        "Cbar7": 2.13,
+        "Kbar_2": 2.0,
+        "Kbar_3": 3.0,
+        "Kbar_4": 4.0
+      },
+      "violation_details": [
+        {
+          "basis": "Gate 2: C5 calibration (C5 is self-complementary; Theta(C5)=sqrt(5))",
+          "id": "gate2.C5",
+          "note": "",
+          "observed": {
+            "margin": -0.03606797749978963,
+            "sqrt5": 2.23606797749979,
+            "value": 2.2
+          },
+          "relation": "phi(C5) >= sqrt(5) = 2.2360679774997898",
+          "source": "COMMON_BRIEF.md A.2 Species 2; MASTER_OBSTRUCTION_MAP section 1; checks/verify_candidate.py lines 187-272",
+          "tier": "GATE"
+        },
+        {
+          "basis": "Validity gives phi(G) >= Theta(G) >= alpha(G).  alpha(C5^boxtimes2)=5 (Shannon 1956).  Submultiplicativity gives only an upper bound phi(C5_sq) <= phi(C5)^2, not a lower bound; this lower bound is from validity and is NOT checked by the shared gate.",
+          "id": "proved.validity.C5_sq_ge_alpha_5",
+          "note": "",
+          "observed": {
+            "C5_sq": 4.84,
+            "lower": 5.0,
+            "margin": -0.16000000000000014
+          },
+          "relation": "phi(C5_sq) >= alpha(C5 boxtimes C5) = 5",
+          "source": "Shannon 1956; map section 2 Bucket 7 (C5^2 <= 5.000); validity axiom",
+          "tier": "PROVED_NECESSARY"
+        }
+      ]
+    },
+    {
+      "candidate_id": "p6w19-control-fail-submultiplicative-C5-sq",
+      "expected_outcome_match": true,
+      "finding": "C5_sq=5.1 > 2.24^2=5.0176 fails Gate 1 submultiplicativity only.",
+      "gate_replica_agreement": true,
+      "id": "control_fail_submultiplicative_C5_sq",
+      "kind": "gate-failing negative control",
+      "panel": {
+        "classification": "gate_fail",
+        "gate_failed": [
+          "gate1.submultiplicative.C5_sq"
+        ],
+        "gate_passed": false,
+        "heuristic_warnings": [],
+        "manifest_lint_warning_count": 0,
+        "map_stated_failed": [],
+        "proved_necessary_failed": [],
+        "vrana_conditional_failed": [
+          "vrana.multiplicativity.C5_sq_equals_C5_squared"
+        ],
+        "window": {
+          "C5_interval_under_map_squeeze": [
+            2.23606797749979,
+            2.5
+          ],
+          "C5_le_C7_automatic_in_window_under_C5_le_2p5": true,
+          "C5_must_also_satisfy_C5_ge_Cbar7": true,
+          "C7": 3.29,
+          "Cbar7_interval_under_map_squeeze": [
+            2.127659574468085,
+            2.5
+          ],
+          "Cbar7_interval_with_Vrana_max_point_7_over_3": [
+            2.127659574468085,
+            2.3333333333333335
+          ],
+          "complement_duality_lower_Cbar7": 2.127659574468085,
+          "in_window_Lean_lower_le_C7_lt_vartheta": true,
+          "in_window_rounded_[3.25884,3.31767)": true,
+          "map_line_83_chain": "7/phi(C7) <= phi(Cbar7) <= phi(C5) <= 2.5",
+          "note": "Gate enforces Cbar7 >= 7/C7 (complement duality) but NOT Cbar7 <= C5 <= 2.5 or Cbar7 <= 7/3.  At fixed C7, the tightest necessary chain on gate-passing tables satisfying map line 83 is 7/C7 <= Cbar7 <= C5 <= 2.5 (C5>=sqrt5 from gate; C5>=Cbar7 order).  Adding Vrana's max-point bound gives Cbar7<=7/3.",
+          "vartheta_Cbar7_threshold": 2.109916264174742
+        }
+      },
+      "shared_verifier_black_box": {
+        "check_count": 26,
+        "error": null,
+        "exit_code": 2,
+        "failed_checks": [
+          "gate1.submultiplicative.C5_sq"
+        ],
+        "gate_version": "2026-12-20-v2",
+        "passed": false,
+        "raw_output_values_match_input": true
+      },
+      "values": {
+        "C5": 2.24,
+        "C5_sq": 5.1,
+        "C7": 3.29,
+        "C7_sq": 10.8241,
+        "C7_x_Cbar7": 7.0077,
+        "Cbar7": 2.13,
+        "Kbar_2": 2.0,
+        "Kbar_3": 3.0,
+        "Kbar_4": 4.0
+      },
+      "violation_details": [
+        {
+          "basis": "Gate 1: strong-product submultiplicativity",
+          "id": "gate1.submultiplicative.C5_sq",
+          "note": "",
+          "observed": {
+            "excess": 0.08239999999999892,
+            "lhs": 5.1,
+            "rhs": 5.017600000000001
+          },
+          "relation": "phi(C5_sq) <= phi(C5) * phi(C5)",
+          "source": "COMMON_BRIEF.md A.2 Species 2; MASTER_OBSTRUCTION_MAP section 1; checks/verify_candidate.py lines 187-272",
+          "tier": "GATE"
+        },
+        {
+          "basis": "Vrana (S2) exact strong-product multiplicativity phi(G boxtimes H)=phi(G)phi(H).  The automated gate requires only submultiplicativity <=; strict slack is gate-allowed but is not exact multiplicativity.",
+          "id": "vrana.multiplicativity.C5_sq_equals_C5_squared",
+          "note": "Gate-allowed slack if slack_rhs_minus_lhs > tolerance.",
+          "observed": {
+            "lhs": 5.1,
+            "relative_tolerance": 5.017600000000001e-09,
+            "rhs": 5.017600000000001,
+            "slack_rhs_minus_lhs": 0.08239999999999892
+          },
+          "relation": "phi(C5_sq) = phi(C5) * phi(C5)",
+          "source": "Vrana axiom S2; theory_audit.md line 39; literature.md section 1.1",
+          "tier": "VRANA_CONDITIONAL"
+        }
+      ]
+    },
+    {
+      "candidate_id": "p6w19-control-fail-C7-not-below-vartheta",
+      "expected_outcome_match": true,
+      "finding": "C7=3.32 > vartheta(C7) fails Gate 3 only.",
+      "gate_replica_agreement": true,
+      "id": "control_fail_C7_not_below_vartheta",
+      "kind": "gate-failing negative control",
+      "panel": {
+        "classification": "gate_fail",
+        "gate_failed": [
+          "gate3.C7_below_vartheta"
+        ],
+        "gate_passed": false,
+        "heuristic_warnings": [],
+        "manifest_lint_warning_count": 0,
+        "map_stated_failed": [],
+        "proved_necessary_failed": [],
+        "vrana_conditional_failed": [],
+        "window": {
+          "C5_interval_under_map_squeeze": [
+            2.23606797749979,
+            2.5
+          ],
+          "C5_le_C7_automatic_in_window_under_C5_le_2p5": true,
+          "C5_must_also_satisfy_C5_ge_Cbar7": true,
+          "C7": 3.32,
+          "Cbar7_interval_under_map_squeeze": [
+            2.108433734939759,
+            2.5
+          ],
+          "Cbar7_interval_with_Vrana_max_point_7_over_3": [
+            2.108433734939759,
+            2.3333333333333335
+          ],
+          "complement_duality_lower_Cbar7": 2.108433734939759,
+          "in_window_Lean_lower_le_C7_lt_vartheta": false,
+          "in_window_rounded_[3.25884,3.31767)": false,
+          "map_line_83_chain": "7/phi(C7) <= phi(Cbar7) <= phi(C5) <= 2.5",
+          "note": "Gate enforces Cbar7 >= 7/C7 (complement duality) but NOT Cbar7 <= C5 <= 2.5 or Cbar7 <= 7/3.  At fixed C7, the tightest necessary chain on gate-passing tables satisfying map line 83 is 7/C7 <= Cbar7 <= C5 <= 2.5 (C5>=sqrt5 from gate; C5>=Cbar7 order).  Adding Vrana's max-point bound gives Cbar7<=7/3.",
+          "vartheta_Cbar7_threshold": 2.109916264174742
+        }
+      },
+      "shared_verifier_black_box": {
+        "check_count": 26,
+        "error": null,
+        "exit_code": 2,
+        "failed_checks": [
+          "gate3.C7_below_vartheta"
+        ],
+        "gate_version": "2026-12-20-v2",
+        "passed": false,
+        "raw_output_values_match_input": true
+      },
+      "values": {
+        "C5": 2.24,
+        "C5_sq": 5.0176,
+        "C7": 3.32,
+        "C7_sq": 11.0224,
+        "C7_x_Cbar7": 7.304,
+        "Cbar7": 2.2,
+        "Kbar_2": 2.0,
+        "Kbar_3": 3.0,
+        "Kbar_4": 4.0
+      },
+      "violation_details": [
+        {
+          "basis": "Gate 3: strict upper separation",
+          "id": "gate3.C7_below_vartheta",
+          "note": "",
+          "observed": {
+            "margin": -0.0023327926059040216,
+            "value": 3.32,
+            "vartheta": 3.317667207394096
+          },
+          "relation": "phi(C7) < vartheta(C7) = 3.3176672073940958",
+          "source": "COMMON_BRIEF.md A.2 Species 2; MASTER_OBSTRUCTION_MAP section 1; checks/verify_candidate.py lines 187-272",
+          "tier": "GATE"
+        }
+      ]
+    },
+    {
+      "candidate_id": "p6w19-control-fail-Cbar7-and-product",
+      "expected_outcome_match": true,
+      "finding": "Cbar7=2.10 fails the gate3 threshold and product=6.951<7 fails complement duality.",
+      "gate_replica_agreement": true,
+      "id": "control_fail_Cbar7_and_product",
+      "kind": "gate-failing negative control",
+      "panel": {
+        "classification": "gate_fail",
+        "gate_failed": [
+          "gate3.Cbar7_above_vartheta",
+          "complement_duality.C7_Cbar7"
+        ],
+        "gate_passed": false,
+        "heuristic_warnings": [],
+        "manifest_lint_warning_count": 0,
+        "map_stated_failed": [
+          "map.squeeze.Cbar7_ge_7_over_C7"
+        ],
+        "proved_necessary_failed": [
+          "proved.validity.C7_x_Cbar7_ge_diag_7"
+        ],
+        "vrana_conditional_failed": [],
+        "window": {
+          "C5_interval_under_map_squeeze": [
+            2.23606797749979,
+            2.5
+          ],
+          "C5_le_C7_automatic_in_window_under_C5_le_2p5": true,
+          "C5_must_also_satisfy_C5_ge_Cbar7": true,
+          "C7": 3.31,
+          "Cbar7_interval_under_map_squeeze": [
+            2.1148036253776437,
+            2.5
+          ],
+          "Cbar7_interval_with_Vrana_max_point_7_over_3": [
+            2.1148036253776437,
+            2.3333333333333335
+          ],
+          "complement_duality_lower_Cbar7": 2.1148036253776437,
+          "in_window_Lean_lower_le_C7_lt_vartheta": true,
+          "in_window_rounded_[3.25884,3.31767)": true,
+          "map_line_83_chain": "7/phi(C7) <= phi(Cbar7) <= phi(C5) <= 2.5",
+          "note": "Gate enforces Cbar7 >= 7/C7 (complement duality) but NOT Cbar7 <= C5 <= 2.5 or Cbar7 <= 7/3.  At fixed C7, the tightest necessary chain on gate-passing tables satisfying map line 83 is 7/C7 <= Cbar7 <= C5 <= 2.5 (C5>=sqrt5 from gate; C5>=Cbar7 order).  Adding Vrana's max-point bound gives Cbar7<=7/3.",
+          "vartheta_Cbar7_threshold": 2.109916264174742
+        }
+      },
+      "shared_verifier_black_box": {
+        "check_count": 26,
+        "error": null,
+        "exit_code": 2,
+        "failed_checks": [
+          "gate3.Cbar7_above_vartheta",
+          "complement_duality.C7_Cbar7"
+        ],
+        "gate_version": "2026-12-20-v2",
+        "passed": false,
+        "raw_output_values_match_input": true
+      },
+      "values": {
+        "C5": 2.24,
+        "C5_sq": 5.0176,
+        "C7": 3.31,
+        "C7_sq": 10.9561,
+        "C7_x_Cbar7": 6.951,
+        "Cbar7": 2.1,
+        "Kbar_2": 2.0,
+        "Kbar_3": 3.0,
+        "Kbar_4": 4.0
+      },
+      "violation_details": [
+        {
+          "basis": "Gate 3: complement forced above vartheta(Cbar7) when phi(C7)<vartheta(C7)",
+          "id": "gate3.Cbar7_above_vartheta",
+          "note": "",
+          "observed": {
+            "margin": -0.009916264174742118,
+            "threshold": 2.109916264174742,
+            "value": 2.1
+          },
+          "relation": "phi(Cbar7) > 1 + sec(pi/7) = 2.1099162641747422",
+          "source": "COMMON_BRIEF.md A.2 Species 2; MASTER_OBSTRUCTION_MAP section 1; checks/verify_candidate.py lines 187-272",
+          "tier": "GATE"
+        },
+        {
+          "basis": "Gate: complement duality (Vrana Prop. 4.2 at uniform u7; diagonal independent set in C7 boxtimes Cbar7 has size 7)",
+          "id": "complement_duality.C7_Cbar7",
+          "note": "",
+          "observed": {
+            "deficit": 0.04899999999999949,
+            "excess": -0.04899999999999949,
+            "product": 6.9510000000000005
+          },
+          "relation": "phi(C7) * phi(Cbar7) >= 7",
+          "source": "COMMON_BRIEF.md A.2 Species 2; MASTER_OBSTRUCTION_MAP section 1; checks/verify_candidate.py lines 187-272",
+          "tier": "GATE"
+        },
+        {
+          "basis": "Diagonal D={(i,i): i in V(C7)} is independent in C7 boxtimes Cbar7: two distinct diagonal vertices would need to be adjacent in BOTH C7 and Cbar7, impossible.  So alpha >= 7 and validity gives phi >= 7.  This is also the n=1 complement-independent-set fact behind the gate's product >= 7 check, but applied to the tabulated product value.",
+          "id": "proved.validity.C7_x_Cbar7_ge_diag_7",
+          "note": "",
+          "observed": {
+            "C7_x_Cbar7": 6.951,
+            "lower": 7.0,
+            "margin": -0.04900000000000038
+          },
+          "relation": "phi(C7_x_Cbar7) >= alpha(C7 boxtimes Cbar7) >= 7",
+          "source": "derived in this panel from strong-product definition; Vrana validity phi >= alpha",
+          "tier": "PROVED_NECESSARY"
+        },
+        {
+          "basis": "Lower half of the map line 83 squeeze.  This is exactly the automated complement-duality check phi(C7)phi(Cbar7)>=7; listed here so the squeeze chain is complete.",
+          "id": "map.squeeze.Cbar7_ge_7_over_C7",
+          "note": "",
+          "observed": {
+            "7_over_C7": 2.1148036253776437,
+            "Cbar7": 2.1,
+            "excess": -0.01480362537764357
+          },
+          "relation": "phi(Cbar7) >= 7 / phi(C7)",
+          "source": "map section 4 lines 82-83: \"Any phi in X(G, <=) with phi(C_7) < vartheta(C_7) must satisfy 7/phi(C_7) <= phi(Cbar_7) <= phi(C_5) <= 2.5.\"; equivalent to gate complement_duality.C7_Cbar7",
+          "tier": "MAP_STATED_NEEDS_VRANA_AUDIT"
+        }
+      ]
+    },
+    {
+      "candidate_id": "p6w19-control-fail-complement-duality-only",
+      "expected_outcome_match": true,
+      "finding": "Cbar7=2.11 passes the strict gate3 threshold but product=6.9841<7 fails complement duality only.",
+      "gate_replica_agreement": true,
+      "id": "control_fail_complement_duality_only",
+      "kind": "gate-failing negative control",
+      "panel": {
+        "classification": "gate_fail",
+        "gate_failed": [
+          "complement_duality.C7_Cbar7"
+        ],
+        "gate_passed": false,
+        "heuristic_warnings": [],
+        "manifest_lint_warning_count": 0,
+        "map_stated_failed": [
+          "map.squeeze.Cbar7_ge_7_over_C7"
+        ],
+        "proved_necessary_failed": [
+          "proved.validity.C7_x_Cbar7_ge_diag_7"
+        ],
+        "vrana_conditional_failed": [],
+        "window": {
+          "C5_interval_under_map_squeeze": [
+            2.23606797749979,
+            2.5
+          ],
+          "C5_le_C7_automatic_in_window_under_C5_le_2p5": true,
+          "C5_must_also_satisfy_C5_ge_Cbar7": true,
+          "C7": 3.31,
+          "Cbar7_interval_under_map_squeeze": [
+            2.1148036253776437,
+            2.5
+          ],
+          "Cbar7_interval_with_Vrana_max_point_7_over_3": [
+            2.1148036253776437,
+            2.3333333333333335
+          ],
+          "complement_duality_lower_Cbar7": 2.1148036253776437,
+          "in_window_Lean_lower_le_C7_lt_vartheta": true,
+          "in_window_rounded_[3.25884,3.31767)": true,
+          "map_line_83_chain": "7/phi(C7) <= phi(Cbar7) <= phi(C5) <= 2.5",
+          "note": "Gate enforces Cbar7 >= 7/C7 (complement duality) but NOT Cbar7 <= C5 <= 2.5 or Cbar7 <= 7/3.  At fixed C7, the tightest necessary chain on gate-passing tables satisfying map line 83 is 7/C7 <= Cbar7 <= C5 <= 2.5 (C5>=sqrt5 from gate; C5>=Cbar7 order).  Adding Vrana's max-point bound gives Cbar7<=7/3.",
+          "vartheta_Cbar7_threshold": 2.109916264174742
+        }
+      },
+      "shared_verifier_black_box": {
+        "check_count": 26,
+        "error": null,
+        "exit_code": 2,
+        "failed_checks": [
+          "complement_duality.C7_Cbar7"
+        ],
+        "gate_version": "2026-12-20-v2",
+        "passed": false,
+        "raw_output_values_match_input": true
+      },
+      "values": {
+        "C5": 2.24,
+        "C5_sq": 5.0176,
+        "C7": 3.31,
+        "C7_sq": 10.9561,
+        "C7_x_Cbar7": 6.9841,
+        "Cbar7": 2.11,
+        "Kbar_2": 2.0,
+        "Kbar_3": 3.0,
+        "Kbar_4": 4.0
+      },
+      "violation_details": [
+        {
+          "basis": "Gate: complement duality (Vrana Prop. 4.2 at uniform u7; diagonal independent set in C7 boxtimes Cbar7 has size 7)",
+          "id": "complement_duality.C7_Cbar7",
+          "note": "",
+          "observed": {
+            "deficit": 0.015900000000000247,
+            "excess": -0.015900000000000247,
+            "product": 6.9841
+          },
+          "relation": "phi(C7) * phi(Cbar7) >= 7",
+          "source": "COMMON_BRIEF.md A.2 Species 2; MASTER_OBSTRUCTION_MAP section 1; checks/verify_candidate.py lines 187-272",
+          "tier": "GATE"
+        },
+        {
+          "basis": "Diagonal D={(i,i): i in V(C7)} is independent in C7 boxtimes Cbar7: two distinct diagonal vertices would need to be adjacent in BOTH C7 and Cbar7, impossible.  So alpha >= 7 and validity gives phi >= 7.  This is also the n=1 complement-independent-set fact behind the gate's product >= 7 check, but applied to the tabulated product value.",
+          "id": "proved.validity.C7_x_Cbar7_ge_diag_7",
+          "note": "",
+          "observed": {
+            "C7_x_Cbar7": 6.9841,
+            "lower": 7.0,
+            "margin": -0.015900000000000247
+          },
+          "relation": "phi(C7_x_Cbar7) >= alpha(C7 boxtimes Cbar7) >= 7",
+          "source": "derived in this panel from strong-product definition; Vrana validity phi >= alpha",
+          "tier": "PROVED_NECESSARY"
+        },
+        {
+          "basis": "Lower half of the map line 83 squeeze.  This is exactly the automated complement-duality check phi(C7)phi(Cbar7)>=7; listed here so the squeeze chain is complete.",
+          "id": "map.squeeze.Cbar7_ge_7_over_C7",
+          "note": "",
+          "observed": {
+            "7_over_C7": 2.1148036253776437,
+            "Cbar7": 2.11,
+            "excess": -0.004803625377643783
+          },
+          "relation": "phi(Cbar7) >= 7 / phi(C7)",
+          "source": "map section 4 lines 82-83: \"Any phi in X(G, <=) with phi(C_7) < vartheta(C_7) must satisfy 7/phi(C_7) <= phi(Cbar_7) <= phi(C_5) <= 2.5.\"; equivalent to gate complement_duality.C7_Cbar7",
+          "tier": "MAP_STATED_NEEDS_VRANA_AUDIT"
+        }
+      ]
+    },
+    {
+      "candidate_id": "p6w19-control-fail-Kbar2",
+      "expected_outcome_match": true,
+      "finding": "Kbar_2=1.9 < 2 fails Gate 1 validity only.",
+      "gate_replica_agreement": true,
+      "id": "control_fail_Kbar2",
+      "kind": "gate-failing negative control",
+      "panel": {
+        "classification": "gate_fail",
+        "gate_failed": [
+          "gate1.validity.Kbar_2"
+        ],
+        "gate_passed": false,
+        "heuristic_warnings": [],
+        "manifest_lint_warning_count": 0,
+        "map_stated_failed": [],
+        "proved_necessary_failed": [],
+        "vrana_conditional_failed": [
+          "vrana.normalization.Kbar_2_equals_2"
+        ],
+        "window": {
+          "C5_interval_under_map_squeeze": [
+            2.23606797749979,
+            2.5
+          ],
+          "C5_le_C7_automatic_in_window_under_C5_le_2p5": true,
+          "C5_must_also_satisfy_C5_ge_Cbar7": true,
+          "C7": 3.29,
+          "Cbar7_interval_under_map_squeeze": [
+            2.127659574468085,
+            2.5
+          ],
+          "Cbar7_interval_with_Vrana_max_point_7_over_3": [
+            2.127659574468085,
+            2.3333333333333335
+          ],
+          "complement_duality_lower_Cbar7": 2.127659574468085,
+          "in_window_Lean_lower_le_C7_lt_vartheta": true,
+          "in_window_rounded_[3.25884,3.31767)": true,
+          "map_line_83_chain": "7/phi(C7) <= phi(Cbar7) <= phi(C5) <= 2.5",
+          "note": "Gate enforces Cbar7 >= 7/C7 (complement duality) but NOT Cbar7 <= C5 <= 2.5 or Cbar7 <= 7/3.  At fixed C7, the tightest necessary chain on gate-passing tables satisfying map line 83 is 7/C7 <= Cbar7 <= C5 <= 2.5 (C5>=sqrt5 from gate; C5>=Cbar7 order).  Adding Vrana's max-point bound gives Cbar7<=7/3.",
+          "vartheta_Cbar7_threshold": 2.109916264174742
+        }
+      },
+      "shared_verifier_black_box": {
+        "check_count": 26,
+        "error": null,
+        "exit_code": 2,
+        "failed_checks": [
+          "gate1.validity.Kbar_2"
+        ],
+        "gate_version": "2026-12-20-v2",
+        "passed": false,
+        "raw_output_values_match_input": true
+      },
+      "values": {
+        "C5": 2.24,
+        "C5_sq": 5.0176,
+        "C7": 3.29,
+        "C7_sq": 10.8241,
+        "C7_x_Cbar7": 7.0077,
+        "Cbar7": 2.13,
+        "Kbar_2": 1.9,
+        "Kbar_3": 3.0,
+        "Kbar_4": 4.0
+      },
+      "violation_details": [
+        {
+          "basis": "Gate 1 validity: empty graph Kbar_m contains independent set of size m",
+          "id": "gate1.validity.Kbar_2",
+          "note": "",
+          "observed": {
+            "margin": -0.10000000000000009,
+            "value": 1.9
+          },
+          "relation": "phi(Kbar_2) >= 2",
+          "source": "COMMON_BRIEF.md A.2 Species 2; MASTER_OBSTRUCTION_MAP section 1; checks/verify_candidate.py lines 187-272",
+          "tier": "GATE"
+        },
+        {
+          "basis": "Vrana (S1) additivity under disjoint union and (S4) phi(K_1)=1: Kbar_m = m copies of K_1, so phi(Kbar_m)=m.  The automated gate only requires phi(Kbar_m) >= m, so larger values are gate-allowed but are not the exact normalization of a Vrana spectral point.",
+          "id": "vrana.normalization.Kbar_2_equals_2",
+          "note": "Gate-allowed slack if excess_over_m > 0.",
+          "observed": {
+            "Kbar_2": 1.9,
+            "excess_over_m": -0.10000000000000009,
+            "target": 2.0
+          },
+          "relation": "phi(Kbar_2) = 2",
+          "source": "Vrana axioms S1/S4; theory_audit.md line 68; map section 1 Gate 1",
+          "tier": "VRANA_CONDITIONAL"
+        }
+      ]
+    },
+    {
+      "candidate_id": "p6w19-control-fail-missing-key",
+      "expected_outcome_match": true,
+      "finding": "Missing C7_x_Cbar7 fails output.values_present and output.values_finite.",
+      "gate_replica_agreement": true,
+      "id": "control_fail_missing_key",
+      "kind": "gate-failing negative control",
+      "panel": {
+        "classification": "gate_fail",
+        "gate_failed": [
+          "output.values_present",
+          "output.values_finite"
+        ],
+        "gate_passed": false,
+        "heuristic_warnings": [],
+        "manifest_lint_warning_count": 0,
+        "map_stated_failed": [],
+        "proved_necessary_failed": [],
+        "vrana_conditional_failed": [],
+        "window": null
+      },
+      "shared_verifier_black_box": {
+        "check_count": 16,
+        "error": null,
+        "exit_code": 2,
+        "failed_checks": [
+          "output.values_present",
+          "output.values_finite"
+        ],
+        "gate_version": "2026-12-20-v2",
+        "passed": false,
+        "raw_output_values_match_input": true
+      },
+      "values": {
+        "C5": 2.24,
+        "C5_sq": 5.0176,
+        "C7": 3.29,
+        "C7_sq": 10.8241,
+        "Cbar7": 2.13,
+        "Kbar_2": 2.0,
+        "Kbar_3": 3.0,
+        "Kbar_4": 4.0
+      },
+      "violation_details": [
+        {
+          "basis": "required keys: Kbar_2, Kbar_3, Kbar_4, C5, C7, Cbar7, C5_sq, C7_sq, C7_x_Cbar7",
+          "id": "output.values_present",
+          "note": "",
+          "observed": {
+            "missing": [
+              "C7_x_Cbar7"
+            ]
+          },
+          "relation": "all required species2 graph keys present",
+          "source": "COMMON_BRIEF.md A.2 Species 2; MASTER_OBSTRUCTION_MAP section 1; checks/verify_candidate.py lines 187-272",
+          "tier": "GATE"
+        },
+        {
+          "basis": "shared verifier returns early on missing/non-finite values",
+          "id": "output.values_finite",
+          "note": "",
+          "observed": {
+            "missing_or_nonfinite": [
+              "C7_x_Cbar7"
+            ]
+          },
+          "relation": "all required species2 values finite numbers",
+          "source": "COMMON_BRIEF.md A.2 Species 2; MASTER_OBSTRUCTION_MAP section 1; checks/verify_candidate.py lines 187-272",
+          "tier": "GATE"
+        }
+      ]
+    }
+  ],
+  "repo_root": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon",
+  "shared_verifier": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/checks/verify_candidate.py",
+  "summary": {
+    "all_expected_outcomes_matched": true,
+    "all_gate_replica_agreements": true,
+    "answers": {
+      "gate_passing_in_window_fully_consistent_with_checked_hard_relations": [
+        "control_theta_like_consistent"
+      ],
+      "gate_passing_in_window_violating_map_stated": [
+        "W1_c5_below_cbar7",
+        "W2_c5_above_2p5"
+      ],
+      "gate_passing_in_window_violating_proved_necessary": [
+        "W5_products_below_proved_alpha_lower_bounds"
+      ],
+      "gate_passing_in_window_violating_vrana_conditional": [
+        "W3_cbar7_above_7over3_squeeze_ok",
+        "W5_products_below_proved_alpha_lower_bounds",
+        "W6_kbar_above_m_and_strict_product_slack"
+      ],
+      "gate_passing_tables_in_window_Lean_lower_le_C7_lt_vartheta": [
+        "control_theta_like_consistent",
+        "W1_c5_below_cbar7",
+        "W2_c5_above_2p5",
+        "W3_cbar7_above_7over3_squeeze_ok",
+        "W5_products_below_proved_alpha_lower_bounds",
+        "W6_kbar_above_m_and_strict_product_slack"
+      ],
+      "gate_passing_tables_violating_proved_alpha_lower_bounds": [
+        "W4_c7_below_certified_theta_lower",
+        "W5_products_below_proved_alpha_lower_bounds",
+        "W7_c5_exceeds_c7_outside_window"
+      ],
+      "gate_passing_tables_with_C5_gt_2p5": [
+        "W2_c5_above_2p5",
+        "W7_c5_exceeds_c7_outside_window"
+      ],
+      "gate_passing_tables_with_C5_gt_C7": [
+        "W7_c5_exceeds_c7_outside_window"
+      ],
+      "gate_passing_tables_with_C5_lt_Cbar7": [
+        "W1_c5_below_cbar7",
+        "W4_c7_below_certified_theta_lower"
+      ],
+      "gate_passing_tables_with_C7_below_Lean_lower": [
+        "W4_c7_below_certified_theta_lower",
+        "W7_c5_exceeds_c7_outside_window"
+      ],
+      "gate_passing_tables_with_Cbar7_gt_7_over_3": [
+        "W3_cbar7_above_7over3_squeeze_ok",
+        "W4_c7_below_certified_theta_lower",
+        "W7_c5_exceeds_c7_outside_window"
+      ],
+      "gate_passing_tables_with_Cbar7_gt_C5": [
+        "W1_c5_below_cbar7",
+        "W4_c7_below_certified_theta_lower"
+      ],
+      "gate_passing_tables_with_Kbar_m_gt_m": [
+        "W6_kbar_above_m_and_strict_product_slack"
+      ],
+      "gate_passing_tables_with_strict_product_slack": [
+        "W5_products_below_proved_alpha_lower_bounds",
+        "W6_kbar_above_m_and_strict_product_slack"
+      ]
+    },
+    "gate_failing_control_count": 7,
+    "gate_failing_control_ids": [
+      "control_fail_gate2_C5",
+      "control_fail_submultiplicative_C5_sq",
+      "control_fail_C7_not_below_vartheta",
+      "control_fail_Cbar7_and_product",
+      "control_fail_complement_duality_only",
+      "control_fail_Kbar2",
+      "control_fail_missing_key"
+    ],
+    "gate_passing_count": 8,
+    "gate_passing_probe_ids": [
+      "control_theta_like_consistent",
+      "W1_c5_below_cbar7",
+      "W2_c5_above_2p5",
+      "W3_cbar7_above_7over3_squeeze_ok",
+      "W4_c7_below_certified_theta_lower",
+      "W5_products_below_proved_alpha_lower_bounds",
+      "W6_kbar_above_m_and_strict_product_slack",
+      "W7_c5_exceeds_c7_outside_window"
+    ],
+    "key_conclusion": "The automated Species-2 gate is a nine-number consistency filter, not a definition audit.  Black-box runs of checks/verify_candidate.py confirm gate-passing tables that violate map line 80/83 ordering/squeeze (W1: C5<Cbar7; W2: C5>2.5), the Vrana max-point bound Cbar7<=7/3 (W3), certified Theta(C7) lower bounds (W4: C7=3.0), proved alpha lower bounds on the product entries (W5), and exact Vrana S1/S2 normalization/multiplicativity (W6).  W7 shows C5>C7 is gate-allowed outside the lower window.  No gate-passing table found here is a certified functional; a PASS on the panel still requires the five-axiom all-graph/all-power evidence checklist.",
+    "probes_total": 15
+  },
+  "window_table": [
+    {
+      "C5_interval_under_map_squeeze": [
+        2.23606797749979,
+        2.5
+      ],
+      "C5_le_C7_automatic_in_window_under_C5_le_2p5": true,
+      "C5_must_also_satisfy_C5_ge_Cbar7": true,
+      "C7": 3.258840066218353,
+      "Cbar7_interval_under_map_squeeze": [
+        2.1480035404508175,
+        2.5
+      ],
+      "Cbar7_interval_with_Vrana_max_point_7_over_3": [
+        2.1480035404508175,
+        2.3333333333333335
+      ],
+      "complement_duality_lower_Cbar7": 2.1480035404508175,
+      "in_window_Lean_lower_le_C7_lt_vartheta": true,
+      "in_window_rounded_[3.25884,3.31767)": true,
+      "map_line_83_chain": "7/phi(C7) <= phi(Cbar7) <= phi(C5) <= 2.5",
+      "note": "Gate enforces Cbar7 >= 7/C7 (complement duality) but NOT Cbar7 <= C5 <= 2.5 or Cbar7 <= 7/3.  At fixed C7, the tightest necessary chain on gate-passing tables satisfying map line 83 is 7/C7 <= Cbar7 <= C5 <= 2.5 (C5>=sqrt5 from gate; C5>=Cbar7 order).  Adding Vrana's max-point bound gives Cbar7<=7/3.",
+      "vartheta_Cbar7_threshold": 2.109916264174742
+    },
+    {
+      "C5_interval_under_map_squeeze": [
+        2.23606797749979,
+        2.5
+      ],
+      "C5_le_C7_automatic_in_window_under_C5_le_2p5": true,
+      "C5_must_also_satisfy_C5_ge_Cbar7": true,
+      "C7": 3.25884,
+      "Cbar7_interval_under_map_squeeze": [
+        2.1480035840974088,
+        2.5
+      ],
+      "Cbar7_interval_with_Vrana_max_point_7_over_3": [
+        2.1480035840974088,
+        2.3333333333333335
+      ],
+      "complement_duality_lower_Cbar7": 2.1480035840974088,
+      "in_window_Lean_lower_le_C7_lt_vartheta": false,
+      "in_window_rounded_[3.25884,3.31767)": true,
+      "map_line_83_chain": "7/phi(C7) <= phi(Cbar7) <= phi(C5) <= 2.5",
+      "note": "Gate enforces Cbar7 >= 7/C7 (complement duality) but NOT Cbar7 <= C5 <= 2.5 or Cbar7 <= 7/3.  At fixed C7, the tightest necessary chain on gate-passing tables satisfying map line 83 is 7/C7 <= Cbar7 <= C5 <= 2.5 (C5>=sqrt5 from gate; C5>=Cbar7 order).  Adding Vrana's max-point bound gives Cbar7<=7/3.",
+      "vartheta_Cbar7_threshold": 2.109916264174742
+    },
+    {
+      "C5_interval_under_map_squeeze": [
+        2.23606797749979,
+        2.5
+      ],
+      "C5_le_C7_automatic_in_window_under_C5_le_2p5": true,
+      "C5_must_also_satisfy_C5_ge_Cbar7": true,
+      "C7": 3.27,
+      "Cbar7_interval_under_map_squeeze": [
+        2.140672782874618,
+        2.5
+      ],
+      "Cbar7_interval_with_Vrana_max_point_7_over_3": [
+        2.140672782874618,
+        2.3333333333333335
+      ],
+      "complement_duality_lower_Cbar7": 2.140672782874618,
+      "in_window_Lean_lower_le_C7_lt_vartheta": true,
+      "in_window_rounded_[3.25884,3.31767)": true,
+      "map_line_83_chain": "7/phi(C7) <= phi(Cbar7) <= phi(C5) <= 2.5",
+      "note": "Gate enforces Cbar7 >= 7/C7 (complement duality) but NOT Cbar7 <= C5 <= 2.5 or Cbar7 <= 7/3.  At fixed C7, the tightest necessary chain on gate-passing tables satisfying map line 83 is 7/C7 <= Cbar7 <= C5 <= 2.5 (C5>=sqrt5 from gate; C5>=Cbar7 order).  Adding Vrana's max-point bound gives Cbar7<=7/3.",
+      "vartheta_Cbar7_threshold": 2.109916264174742
+    },
+    {
+      "C5_interval_under_map_squeeze": [
+        2.23606797749979,
+        2.5
+      ],
+      "C5_le_C7_automatic_in_window_under_C5_le_2p5": true,
+      "C5_must_also_satisfy_C5_ge_Cbar7": true,
+      "C7": 3.29,
+      "Cbar7_interval_under_map_squeeze": [
+        2.127659574468085,
+        2.5
+      ],
+      "Cbar7_interval_with_Vrana_max_point_7_over_3": [
+        2.127659574468085,
+        2.3333333333333335
+      ],
+      "complement_duality_lower_Cbar7": 2.127659574468085,
+      "in_window_Lean_lower_le_C7_lt_vartheta": true,
+      "in_window_rounded_[3.25884,3.31767)": true,
+      "map_line_83_chain": "7/phi(C7) <= phi(Cbar7) <= phi(C5) <= 2.5",
+      "note": "Gate enforces Cbar7 >= 7/C7 (complement duality) but NOT Cbar7 <= C5 <= 2.5 or Cbar7 <= 7/3.  At fixed C7, the tightest necessary chain on gate-passing tables satisfying map line 83 is 7/C7 <= Cbar7 <= C5 <= 2.5 (C5>=sqrt5 from gate; C5>=Cbar7 order).  Adding Vrana's max-point bound gives Cbar7<=7/3.",
+      "vartheta_Cbar7_threshold": 2.109916264174742
+    },
+    {
+      "C5_interval_under_map_squeeze": [
+        2.23606797749979,
+        2.5
+      ],
+      "C5_le_C7_automatic_in_window_under_C5_le_2p5": true,
+      "C5_must_also_satisfy_C5_ge_Cbar7": true,
+      "C7": 3.3,
+      "Cbar7_interval_under_map_squeeze": [
+        2.121212121212121,
+        2.5
+      ],
+      "Cbar7_interval_with_Vrana_max_point_7_over_3": [
+        2.121212121212121,
+        2.3333333333333335
+      ],
+      "complement_duality_lower_Cbar7": 2.121212121212121,
+      "in_window_Lean_lower_le_C7_lt_vartheta": true,
+      "in_window_rounded_[3.25884,3.31767)": true,
+      "map_line_83_chain": "7/phi(C7) <= phi(Cbar7) <= phi(C5) <= 2.5",
+      "note": "Gate enforces Cbar7 >= 7/C7 (complement duality) but NOT Cbar7 <= C5 <= 2.5 or Cbar7 <= 7/3.  At fixed C7, the tightest necessary chain on gate-passing tables satisfying map line 83 is 7/C7 <= Cbar7 <= C5 <= 2.5 (C5>=sqrt5 from gate; C5>=Cbar7 order).  Adding Vrana's max-point bound gives Cbar7<=7/3.",
+      "vartheta_Cbar7_threshold": 2.109916264174742
+    },
+    {
+      "C5_interval_under_map_squeeze": [
+        2.23606797749979,
+        2.5
+      ],
+      "C5_le_C7_automatic_in_window_under_C5_le_2p5": true,
+      "C5_must_also_satisfy_C5_ge_Cbar7": true,
+      "C7": 3.31,
+      "Cbar7_interval_under_map_squeeze": [
+        2.1148036253776437,
+        2.5
+      ],
+      "Cbar7_interval_with_Vrana_max_point_7_over_3": [
+        2.1148036253776437,
+        2.3333333333333335
+      ],
+      "complement_duality_lower_Cbar7": 2.1148036253776437,
+      "in_window_Lean_lower_le_C7_lt_vartheta": true,
+      "in_window_rounded_[3.25884,3.31767)": true,
+      "map_line_83_chain": "7/phi(C7) <= phi(Cbar7) <= phi(C5) <= 2.5",
+      "note": "Gate enforces Cbar7 >= 7/C7 (complement duality) but NOT Cbar7 <= C5 <= 2.5 or Cbar7 <= 7/3.  At fixed C7, the tightest necessary chain on gate-passing tables satisfying map line 83 is 7/C7 <= Cbar7 <= C5 <= 2.5 (C5>=sqrt5 from gate; C5>=Cbar7 order).  Adding Vrana's max-point bound gives Cbar7<=7/3.",
+      "vartheta_Cbar7_threshold": 2.109916264174742
+    },
+    {
+      "C5_interval_under_map_squeeze": [
+        2.23606797749979,
+        2.5
+      ],
+      "C5_le_C7_automatic_in_window_under_C5_le_2p5": true,
+      "C5_must_also_satisfy_C5_ge_Cbar7": true,
+      "C7": 3.317,
+      "Cbar7_interval_under_map_squeeze": [
+        2.1103406692794695,
+        2.5
+      ],
+      "Cbar7_interval_with_Vrana_max_point_7_over_3": [
+        2.1103406692794695,
+        2.3333333333333335
+      ],
+      "complement_duality_lower_Cbar7": 2.1103406692794695,
+      "in_window_Lean_lower_le_C7_lt_vartheta": true,
+      "in_window_rounded_[3.25884,3.31767)": true,
+      "map_line_83_chain": "7/phi(C7) <= phi(Cbar7) <= phi(C5) <= 2.5",
+      "note": "Gate enforces Cbar7 >= 7/C7 (complement duality) but NOT Cbar7 <= C5 <= 2.5 or Cbar7 <= 7/3.  At fixed C7, the tightest necessary chain on gate-passing tables satisfying map line 83 is 7/C7 <= Cbar7 <= C5 <= 2.5 (C5>=sqrt5 from gate; C5>=Cbar7 order).  Adding Vrana's max-point bound gives Cbar7<=7/3.",
+      "vartheta_Cbar7_threshold": 2.109916264174742
+    }
+  ]
+}

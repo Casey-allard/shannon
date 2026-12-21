@@ -1,0 +1,404 @@
+{
+  "worker": "p5-w01",
+  "modules": [
+    {
+      "module": "ShannonC7.Defs",
+      "path": "ShannonC7/Defs.lean",
+      "lines": 345,
+      "declaration_counts": {"def": 9, "theorem": 19, "instance": 6, "structure": 0},
+      "key_definitions": [
+        {
+          "name": "ShannonC7.strongProd",
+          "kind": "def",
+          "signature": "strongProd {V : Type u} {W : Type v} (G : SimpleGraph V) (H : SimpleGraph W) : SimpleGraph (V × W)",
+          "summary": "Strong graph product G ⊠ H; Adj x y iff x ≠ y and in each coordinate equal or adjacent. Notation ⊠ at precedence 70."
+        },
+        {
+          "name": "ShannonC7.StrongPowV",
+          "kind": "def",
+          "signature": "StrongPowV (V : Type u) : ℕ → Type u",
+          "summary": "Universe-preserving nested tuple vertex type: PUnit at 0, V × StrongPowV V d at d+1."
+        },
+        {
+          "name": "ShannonC7.strongPow",
+          "kind": "def",
+          "signature": "strongPow {V : Type u} (G : SimpleGraph V) : (d : ℕ) → SimpleGraph (StrongPowV V d)",
+          "summary": "Nested iterated strong power: ⊥ at d=0 and G ⊠ strongPow G d at d+1."
+        },
+        {
+          "name": "ShannonC7.strongPowPi",
+          "kind": "def",
+          "signature": "strongPowPi {V : Type u} (G : SimpleGraph V) (d : ℕ) : SimpleGraph (Fin d → V)",
+          "summary": "Textbook d-th strong power on Fin d → V: x ≠ y and every coordinate equal or adjacent."
+        },
+        {
+          "name": "ShannonC7.strongPowEquivPi",
+          "kind": "def",
+          "signature": "strongPowEquivPi {V : Type u} (G : SimpleGraph V) : (d : ℕ) → strongPow G d ≃g strongPowPi G d",
+          "summary": "Canonical graph isomorphism between nested strong powers and function-form strong powers."
+        },
+        {
+          "name": "ShannonC7.strongProdCongr",
+          "kind": "def",
+          "signature": "strongProdCongr {V₁ V₂ W₁ W₂ : Type*} {G₁ : SimpleGraph V₁} {G₂ : SimpleGraph V₂} {H₁ : SimpleGraph W₁} {H₂ : SimpleGraph W₂} (eG : G₁ ≃g G₂) (eH : H₁ ≃g H₂) : G₁ ⊠ H₁ ≃g G₂ ⊠ H₂",
+          "summary": "Congruence of the strong product under graph isomorphisms."
+        },
+        {
+          "name": "ShannonC7.strongPowCongr",
+          "kind": "def",
+          "signature": "strongPowCongr {V : Type u} {W : Type v} {G : SimpleGraph V} {H : SimpleGraph W} (e : G ≃g H) : (d : ℕ) → strongPow G d ≃g strongPow H d",
+          "summary": "Congruence of nested strong powers under a graph isomorphism."
+        },
+        {
+          "name": "ShannonC7.shannonSet",
+          "kind": "def",
+          "signature": "shannonSet {V : Type*} [Fintype V] (G : SimpleGraph V) : Set ℝ",
+          "summary": "Set of roots α(G^⊠d)^(1/d) for d > 0, defined using the nested strong power."
+        },
+        {
+          "name": "ShannonC7.shannonCapacity",
+          "kind": "def",
+          "signature": "shannonCapacity {V : Type*} [Fintype V] (G : SimpleGraph V) : ℝ",
+          "summary": "Noncomputable definition Θ(G) := sSup (shannonSet G)."
+        },
+        {
+          "name": "ShannonC7.instDecidableRelStrongProd",
+          "kind": "instance",
+          "signature": "instDecidableRelStrongProd {V : Type u} {W : Type v} [DecidableEq V] [DecidableEq W] (G : SimpleGraph V) (H : SimpleGraph W) [DecidableRel G.Adj] [DecidableRel H.Adj] : DecidableRel (G ⊠ H).Adj",
+          "summary": "Decidability of strong-product adjacency from decidable vertex equality and coordinate adjacency."
+        },
+        {
+          "name": "ShannonC7.instFintypeStrongPowV",
+          "kind": "instance",
+          "signature": "instFintypeStrongPowV {V : Type u} [Fintype V] : ∀ d, Fintype (StrongPowV V d)",
+          "summary": "Fintype instance for nested strong-power vertex types."
+        },
+        {
+          "name": "ShannonC7.instDecidableEqStrongPowV",
+          "kind": "instance",
+          "signature": "instDecidableEqStrongPowV {V : Type u} [DecidableEq V] : ∀ d, DecidableEq (StrongPowV V d)",
+          "summary": "Decidable equality for nested strong-power vertex types."
+        },
+        {
+          "name": "ShannonC7.instNonemptyStrongPowV",
+          "kind": "instance",
+          "signature": "instNonemptyStrongPowV {V : Type u} [Nonempty V] : ∀ d, Nonempty (StrongPowV V d)",
+          "summary": "Nonemptiness of nested strong-power vertex types."
+        },
+        {
+          "name": "ShannonC7.instDecidableRelStrongPow",
+          "kind": "instance",
+          "signature": "instDecidableRelStrongPow {V : Type u} [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] : ∀ d, DecidableRel (strongPow G d).Adj",
+          "summary": "Decidability of adjacency in nested strong powers."
+        },
+        {
+          "name": "ShannonC7.instDecidableRelStrongPowPi",
+          "kind": "instance",
+          "signature": "instDecidableRelStrongPowPi {V : Type u} [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (d : ℕ) : DecidableRel (strongPowPi G d).Adj",
+          "summary": "Decidability of adjacency in the function-form strong power."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.strongProd_adj",
+          "kind": "theorem",
+          "statement": "strongProd_adj {V : Type u} {W : Type v} (G : SimpleGraph V) (H : SimpleGraph W) (x y : V × W) : (G ⊠ H).Adj x y ↔ x ≠ y ∧ (x.1 = y.1 ∨ G.Adj x.1 y.1) ∧ (x.2 = y.2 ∨ H.Adj x.2 y.2)",
+          "summary": "Simp lemma: exact adjacency characterization in the strong product."
+        },
+        {
+          "name": "ShannonC7.eq_or_strongProd_adj",
+          "kind": "theorem",
+          "statement": "eq_or_strongProd_adj {V : Type u} {W : Type v} {G : SimpleGraph V} {H : SimpleGraph W} {x y : V × W} : x = y ∨ (G ⊠ H).Adj x y ↔ (x.1 = y.1 ∨ G.Adj x.1 y.1) ∧ (x.2 = y.2 ∨ H.Adj x.2 y.2)",
+          "summary": "Equality-or-adjacency form of strong-product closure, useful when weakening non-adjacency hypotheses."
+        },
+        {
+          "name": "ShannonC7.card_strongPowV",
+          "kind": "theorem",
+          "statement": "card_strongPowV {V : Type u} [Fintype V] (d : ℕ) : Fintype.card (StrongPowV V d) = (Fintype.card V) ^ d",
+          "summary": "Cardinality of the nested strong-power vertex type."
+        },
+        {
+          "name": "ShannonC7.strongPowPi_adj",
+          "kind": "theorem",
+          "statement": "strongPowPi_adj {V : Type u} (G : SimpleGraph V) (d : ℕ) (x y : Fin d → V) : (strongPowPi G d).Adj x y ↔ x ≠ y ∧ ∀ i : Fin d, x i = y i ∨ G.Adj (x i) (y i)",
+          "summary": "Simp lemma: coordinatewise adjacency characterization in strongPowPi."
+        },
+        {
+          "name": "ShannonC7.eq_or_strongPowPi_adj",
+          "kind": "theorem",
+          "statement": "eq_or_strongPowPi_adj {V : Type u} {G : SimpleGraph V} {d : ℕ} {x y : Fin d → V} : x = y ∨ (strongPowPi G d).Adj x y ↔ ∀ i : Fin d, x i = y i ∨ G.Adj (x i) (y i)",
+          "summary": "Coordinatewise equality-or-adjacency form for strongPowPi."
+        },
+        {
+          "name": "ShannonC7.isIndepSet_map_iso",
+          "kind": "theorem",
+          "statement": "isIndepSet_map_iso {V : Type u} {W : Type v} {G : SimpleGraph V} {H : SimpleGraph W} (e : G ≃g H) {s : Finset V} (hs : G.IsIndepSet (s : Set V)) : H.IsIndepSet ((s.map e.toEquiv.toEmbedding : Finset W) : Set W)",
+          "summary": "Graph isomorphisms transport Finset independent sets."
+        },
+        {
+          "name": "ShannonC7.iso_indepNum_eq",
+          "kind": "theorem",
+          "statement": "iso_indepNum_eq {V : Type u} {W : Type v} {G : SimpleGraph V} {H : SimpleGraph W} (e : G ≃g H) : G.indepNum = H.indepNum",
+          "summary": "Independence number is invariant under graph isomorphism."
+        },
+        {
+          "name": "ShannonC7.strongPow_indepNum_eq_pi",
+          "kind": "theorem",
+          "statement": "strongPow_indepNum_eq_pi {V : Type u} (G : SimpleGraph V) (d : ℕ) : (strongPow G d).indepNum = (strongPowPi G d).indepNum",
+          "summary": "The two encodings of the d-th strong power have equal independence number."
+        },
+        {
+          "name": "ShannonC7.indepNum_le_card",
+          "kind": "theorem",
+          "statement": "indepNum_le_card {V : Type u} [Fintype V] (G : SimpleGraph V) : G.indepNum ≤ Fintype.card V",
+          "summary": "Trivial upper bound α(G) ≤ |V|."
+        },
+        {
+          "name": "ShannonC7.strongPow_indepNum_le_card_pow",
+          "kind": "theorem",
+          "statement": "strongPow_indepNum_le_card_pow {V : Type u} [Fintype V] (G : SimpleGraph V) (d : ℕ) : (strongPow G d).indepNum ≤ (Fintype.card V) ^ d",
+          "summary": "Trivial exponential upper bound α(G^⊠d) ≤ |V|^d."
+        },
+        {
+          "name": "ShannonC7.indepNum_mul_le",
+          "kind": "theorem",
+          "statement": "indepNum_mul_le {V : Type u} {W : Type v} [Fintype V] [Fintype W] (G : SimpleGraph V) (H : SimpleGraph W) : G.indepNum * H.indepNum ≤ (G ⊠ H).indepNum",
+          "summary": "Supermultiplicativity of α under strong products, via Cartesian products of maximum independent sets."
+        },
+        {
+          "name": "ShannonC7.shannonSet_eq_pi",
+          "kind": "theorem",
+          "statement": "shannonSet_eq_pi {V : Type*} [Fintype V] (G : SimpleGraph V) : shannonSet G = {x : ℝ | ∃ d : ℕ, 0 < d ∧ x = ((strongPowPi G d).indepNum : ℝ) ^ (1 / (d : ℝ))}",
+          "summary": "shannonSet is unchanged when using the function-form strong power."
+        },
+        {
+          "name": "ShannonC7.shannonSet_nonempty",
+          "kind": "theorem",
+          "statement": "shannonSet_nonempty {V : Type*} [Fintype V] (G : SimpleGraph V) : (shannonSet G).Nonempty",
+          "summary": "shannonSet is nonempty (the d=1 root belongs to it)."
+        },
+        {
+          "name": "ShannonC7.shannonSet_bddAbove",
+          "kind": "theorem",
+          "statement": "shannonSet_bddAbove {V : Type*} [Fintype V] (G : SimpleGraph V) : BddAbove (shannonSet G)",
+          "summary": "shannonSet is bounded above by |V|, making sSup well-defined."
+        },
+        {
+          "name": "ShannonC7.shannonCapacity_nonneg",
+          "kind": "theorem",
+          "statement": "shannonCapacity_nonneg {V : Type*} [Fintype V] (G : SimpleGraph V) : 0 ≤ shannonCapacity G",
+          "summary": "Θ(G) is nonnegative."
+        },
+        {
+          "name": "ShannonC7.shannonCapacity_congr",
+          "kind": "theorem",
+          "statement": "shannonCapacity_congr {V W : Type*} [Fintype V] [Fintype W] {G : SimpleGraph V} {H : SimpleGraph W} (e : G ≃g H) : shannonCapacity G = shannonCapacity H",
+          "summary": "Shannon capacity is invariant under graph isomorphism."
+        },
+        {
+          "name": "ShannonC7.le_shannonCapacity_of_indepSet",
+          "kind": "theorem",
+          "statement": "le_shannonCapacity_of_indepSet {V : Type*} [Fintype V] (G : SimpleGraph V) {d : ℕ} (hd : 0 < d) {s : Finset (StrongPowV V d)} (hs : (strongPow G d).IsIndepSet (s : Set (StrongPowV V d))) : (s.card : ℝ) ^ (1 / (d : ℝ)) ≤ shannonCapacity G",
+          "summary": "Any finite independent set of a strong power yields a certified lower bound on Θ(G)."
+        },
+        {
+          "name": "ShannonC7.le_shannonCapacity_of_indepSet_pi",
+          "kind": "theorem",
+          "statement": "le_shannonCapacity_of_indepSet_pi {V : Type*} [Fintype V] (G : SimpleGraph V) {d : ℕ} (hd : 0 < d) {s : Finset (Fin d → V)} (hs : (strongPowPi G d).IsIndepSet (s : Set (Fin d → V))) : (s.card : ℝ) ^ (1 / (d : ℝ)) ≤ shannonCapacity G",
+          "summary": "Function-form variant of the independent-set lower bound."
+        },
+        {
+          "name": "ShannonC7.shannonCapacity_le",
+          "kind": "theorem",
+          "statement": "shannonCapacity_le {V : Type*} [Fintype V] (G : SimpleGraph V) {B : ℝ} (hB : 0 ≤ B) (h : ∀ d : ℕ, 0 < d → ((strongPow G d).indepNum : ℝ) ≤ B ^ d) : shannonCapacity G ≤ B",
+          "summary": "Uniform all-d upper bounds α(G^⊠d) ≤ B^d imply Θ(G) ≤ B."
+        }
+      ],
+      "reusable_for": [
+        "Any new standalone lemma about strong products, iterated strong powers, or Shannon capacity; import ShannonC7.Defs directly for minimal dependencies.",
+        "Kernel-decidable concrete computations (adjacency, independent sets, graph isomorphisms) because all relevant DecidableRel/Fintype instances are provided.",
+        "Translating between nested StrongPowV and textbook Fin d → V powers via strongPowEquivPi and strongPow_indepNum_eq_pi.",
+        "Turning a concrete Finset independent set into a certified lower bound on Θ(G) via le_shannonCapacity_of_indepSet or le_shannonCapacity_of_indepSet_pi.",
+        "Turning a uniform all-d independence-number bound into a certified upper bound via shannonCapacity_le."
+      ],
+      "notes": "Minimal core module (only Mathlib real powers, SimpleGraph Basic/Clique/Maps, Fin tuple/Fintype, positivity). Staged build log logs/staging_build_defs_cycle.log: 'Built ShannonC7.Defs (20s)'. Counts: 9 defs (including noncomputable shannonCapacity), 19 theorems, 6 instances. No sorry/admit/native_decide/custom axioms. eq_or_strongProd_adj is closely restated in TandonLower.strongProd_close_iff, so do not add another close/iff wrapper; strongProdComm et al. live in Fekete.lean. Product-of-independent-sets lemmas already exist in Pow8Lower.lean (strongProd_isIndepSet_product) and LayeredSubstLower.lean (isIndepSet_strongProd); new worker code should target different statements such as the fixed-coordinate slice lemma proved in DefsSmoke.lean."
+    },
+    {
+      "module": "ShannonC7.Fekete",
+      "path": "ShannonC7/Fekete.lean",
+      "lines": 157,
+      "declaration_counts": {"def": 4, "theorem": 4, "instance": 0, "structure": 0},
+      "key_definitions": [
+        {
+          "name": "ShannonC7.strongProdComm",
+          "kind": "def",
+          "signature": "strongProdComm {V : Type u} {W : Type v} (G : SimpleGraph V) (H : SimpleGraph W) : G ⊠ H ≃g H ⊠ G",
+          "summary": "Commutativity graph isomorphism for the strong product, via Equiv.prodComm."
+        },
+        {
+          "name": "ShannonC7.strongProdAssoc",
+          "kind": "def",
+          "signature": "strongProdAssoc {U : Type u} {V : Type v} {W : Type w} (G : SimpleGraph U) (H : SimpleGraph V) (K : SimpleGraph W) : (G ⊠ H) ⊠ K ≃g G ⊠ (H ⊠ K)",
+          "summary": "Associativity graph isomorphism for the strong product."
+        },
+        {
+          "name": "ShannonC7.strongProdPUnitRight",
+          "kind": "def",
+          "signature": "strongProdPUnitRight {V : Type u} (G : SimpleGraph V) : G ≃g G ⊠ (⊥ : SimpleGraph PUnit.{v + 1})",
+          "summary": "Right unit isomorphism with the one-vertex edgeless graph."
+        },
+        {
+          "name": "ShannonC7.strongPowAddEquiv",
+          "kind": "def",
+          "signature": "strongPowAddEquiv {V : Type*} (G : SimpleGraph V) (m : ℕ) : (n : ℕ) → strongPow G (m + n) ≃g strongPow G m ⊠ strongPow G n",
+          "summary": "Additive splitting isomorphism for iterated strong powers."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.strongPow_indepNum_mul_le",
+          "kind": "theorem",
+          "statement": "strongPow_indepNum_mul_le {V : Type*} [Fintype V] (G : SimpleGraph V) (m n : ℕ) : (strongPow G m).indepNum * (strongPow G n).indepNum ≤ (strongPow G (m + n)).indepNum",
+          "summary": "Supermultiplicativity of α along nested strong powers."
+        },
+        {
+          "name": "ShannonC7.strongPowPi_indepNum_mul_le",
+          "kind": "theorem",
+          "statement": "strongPowPi_indepNum_mul_le {V : Type*} [Fintype V] (G : SimpleGraph V) (m n : ℕ) : (strongPowPi G m).indepNum * (strongPowPi G n).indepNum ≤ (strongPowPi G (m + n)).indepNum",
+          "summary": "Function-form variant of supermultiplicativity."
+        },
+        {
+          "name": "ShannonC7.strongPowPi_indepNum_pos",
+          "kind": "theorem",
+          "statement": "strongPowPi_indepNum_pos {V : Type*} [Fintype V] [Nonempty V] (G : SimpleGraph V) (d : ℕ) : 0 < (strongPowPi G d).indepNum",
+          "summary": "Independence number of any strong power is positive for nonempty finite graphs."
+        },
+        {
+          "name": "ShannonC7.shannonCapacity_tendsto",
+          "kind": "theorem",
+          "statement": "shannonCapacity_tendsto {V : Type*} [Fintype V] [Nonempty V] (G : SimpleGraph V) : Filter.Tendsto (fun d : ℕ => ((strongPowPi G d).indepNum : ℝ) ^ (1 / (d : ℝ))) Filter.atTop (nhds (shannonCapacity G))",
+          "summary": "Fekete limit theorem: roots α(G^⊠d)^(1/d) converge to Θ(G)."
+        }
+      ],
+      "reusable_for": [
+        "Replacing sSup/limsup reasoning about Θ(G) by limits of α(G^⊠d)^(1/d) via shannonCapacity_tendsto.",
+        "Splitting a strong power at exponent sums via strongPowAddEquiv for block constructions and product-code bounds.",
+        "Supermultiplicativity and positivity of α(G^⊠d) for Fekete-style arguments.",
+        "Algebraic manipulation of strong products via commutativity, associativity, and the PUnit unit isomorphism."
+      ],
+      "notes": "Imports ShannonC7.Defs plus Mathlib Exp, Log.Basic, Subadditive, Linarith, and Topology.Order.OrderClosed, so it is heavier than Defs (analysis/topology oleans). 4 defs + 4 theorems, no instances. No sorry/admit/native_decide. A separate strongProd_swap theorem would be redundant with strongProdComm. Build weight: moderate; prefer importing Defs directly unless Fekete limit or product algebra is needed."
+    },
+    {
+      "module": "ShannonC7.CycleC7",
+      "path": "ShannonC7/CycleC7.lean",
+      "lines": 143,
+      "declaration_counts": {"def": 4, "theorem": 4, "instance": 2, "structure": 0},
+      "key_definitions": [
+        {
+          "name": "ShannonC7.C7",
+          "kind": "def",
+          "signature": "C7 : SimpleGraph (ZMod 7)",
+          "summary": "Fast kernel-computable 7-cycle on ZMod 7: Adj u v iff u - v = 1 or v - u = 1."
+        },
+        {
+          "name": "ShannonC7.c7IsoCycleGraph",
+          "kind": "def",
+          "signature": "c7IsoCycleGraph : C7 ≃g SimpleGraph.cycleGraph 7",
+          "summary": "Graph isomorphism from computable C7 to Mathlib's cycleGraph 7 (finite case check by decide)."
+        },
+        {
+          "name": "ShannonC7.c7IsoCirculant",
+          "kind": "def",
+          "signature": "c7IsoCirculant : C7 ≃g SimpleGraph.circulantGraph ({1} : Set (ZMod 7))",
+          "summary": "Graph isomorphism from C7 to the Mathlib circulant graph with connection set {1}."
+        },
+        {
+          "name": "ShannonC7.C5",
+          "kind": "def",
+          "signature": "C5 : SimpleGraph (Fin 5)",
+          "summary": "Mathlib's 5-cycle SimpleGraph.cycleGraph 5 on Fin 5, for C5 calibration."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.c7_adj",
+          "kind": "theorem",
+          "statement": "c7_adj (u v : ZMod 7) : C7.Adj u v ↔ u - v = 1 ∨ v - u = 1",
+          "summary": "Simp lemma unfolding adjacency in the computable C7."
+        },
+        {
+          "name": "ShannonC7.c7_adj_add_one",
+          "kind": "theorem",
+          "statement": "c7_adj_add_one (i : ZMod 7) : C7.Adj i (i + 1)",
+          "summary": "Explicit witness that consecutive residues are adjacent in C7."
+        },
+        {
+          "name": "ShannonC7.shannonCapacity_c7_eq_cycleGraph",
+          "kind": "theorem",
+          "statement": "shannonCapacity_c7_eq_cycleGraph : shannonCapacity C7 = shannonCapacity (SimpleGraph.cycleGraph 7)",
+          "summary": "Transport of Θ between computable C7 and canonical cycleGraph 7."
+        },
+        {
+          "name": "ShannonC7.c7_sliceDoubleCount",
+          "kind": "theorem",
+          "statement": "c7_sliceDoubleCount {W : Type*} [Fintype W] (H : SimpleGraph W) : 2 * (C7 ⊠ H).indepNum ≤ 7 * H.indepNum",
+          "summary": "Slice double-counting inequality: α(C7 ⊠ H) ≤ (7/2) α(H) for every finite graph H."
+        }
+      ],
+      "reusable_for": [
+        "Kernel-decidable concrete C7/C5 computations: adjacency, independent sets, and finite case checks without native_decide.",
+        "Transferring results between computable C7, SimpleGraph.cycleGraph 7, and the circulant graph on ZMod 7.",
+        "Fractional-clique-cover upper bounds: iterate c7_sliceDoubleCount to get α(C7^⊠d) ≤ (7/2)^d.",
+        "C5 calibration and C7 lower-bound certificates through the DecidableRel instances."
+      ],
+      "notes": "Imports Defs plus Mathlib big-operators/order, Units.Equiv, SimpleGraph.Circulant/CycleGraph, and Data.ZMod.Basic. Staged build log: 'Built ShannonC7.CycleC7 (19s)' immediately after Defs. 4 defs + 4 theorems + 2 instances (instDecidableRelC7, instDecidableRelC5). No sorry/admit/native_decide. c7_sliceDoubleCount is the reusable universal slice bound (not specialized to C7 powers)."
+    },
+    {
+      "module": "ShannonC7.Decimal",
+      "path": "ShannonC7/Decimal.lean",
+      "lines": 63,
+      "declaration_counts": {"def": 0, "theorem": 5, "instance": 0, "structure": 0},
+      "key_definitions": [],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.le_rpow_of_nat_pow",
+          "kind": "theorem",
+          "statement": "le_rpow_of_nat_pow {d N num den : ℕ} (hd : 0 < d) (hden : 0 < den) (hpow : num ^ d ≤ den ^ d * N) : (num : ℝ) / (den : ℝ) ≤ (N : ℝ) ^ (1 / (d : ℝ))",
+          "summary": "Pure real-analysis bridge from an exact natural-number power inequality to a real root lower bound."
+        },
+        {
+          "name": "ShannonC7.le_shannonCapacity_of_nat_pow",
+          "kind": "theorem",
+          "statement": "le_shannonCapacity_of_nat_pow {V : Type*} [Fintype V] {G : SimpleGraph V} {d N num den : ℕ} (hd : 0 < d) (hden : 0 < den) (hN : N ≤ (strongPow G d).indepNum) (hpow : num ^ d ≤ den ^ d * N) : (num : ℝ) / (den : ℝ) ≤ shannonCapacity G",
+          "summary": "Certified rational lower bound num/den ≤ Θ(G) from an integer-power count at dimension d."
+        },
+        {
+          "name": "ShannonC7.le_shannonCapacity_of_nat_pow_pi",
+          "kind": "theorem",
+          "statement": "le_shannonCapacity_of_nat_pow_pi {V : Type*} [Fintype V] {G : SimpleGraph V} {d N num den : ℕ} (hd : 0 < d) (hden : 0 < den) (hN : N ≤ (strongPowPi G d).indepNum) (hpow : num ^ d ≤ den ^ d * N) : (num : ℝ) / (den : ℝ) ≤ shannonCapacity G",
+          "summary": "Function-form companion for the integer-power lower bound."
+        },
+        {
+          "name": "ShannonC7.le_shannonCapacity_cycleGraph7_of_nat_pow",
+          "kind": "theorem",
+          "statement": "le_shannonCapacity_cycleGraph7_of_nat_pow {d N num den : ℕ} (hd : 0 < d) (hden : 0 < den) (hN : N ≤ (strongPow C7 d).indepNum) (hpow : num ^ d ≤ den ^ d * N) : (num : ℝ) / (den : ℝ) ≤ shannonCapacity (SimpleGraph.cycleGraph 7)",
+          "summary": "C7-specific bridge yielding a rational lower bound for canonical cycleGraph 7."
+        },
+        {
+          "name": "ShannonC7.nat_pow_le_of_ble",
+          "kind": "theorem",
+          "statement": "nat_pow_le_of_ble {num den d N : ℕ} (h : Nat.ble (num ^ d) (den ^ d * N) = true) : num ^ d ≤ den ^ d * N",
+          "summary": "Turns a definitional Nat.ble check (rfl) into the needed power inequality without native_decide."
+        }
+      ],
+      "reusable_for": [
+        "Converting exact natural-number power inequalities num^d ≤ den^d * N into certified rational lower bounds num/den ≤ Θ(G).",
+        "Pure-kernel large-d certificates via nat_pow_le_of_ble rfl, wrapped in set_option exponentiation.threshold 4096 in when d > 256.",
+        "C7-specific rational lower bounds against SimpleGraph.cycleGraph 7 via le_shannonCapacity_cycleGraph7_of_nat_pow.",
+        "Either nested strongPow or function-form strongPowPi lower-bound pipelines."
+      ],
+      "notes": "Imports ShannonC7.CycleC7 (hence Defs and CycleC7). 5 theorems, 0 defs, 0 instances. The module is a zero-rounding integer-power bridge, not a decimal-string library. nat_pow_le_of_ble is a thin wrapper around Nat.le_of_ble_eq_true. Call sites with d > 256 must set exponentiation.threshold to avoid the elaborator warning while keeping kernel reduction; no native_decide or floating point. Build weight: light-to-moderate; pulls CycleC7."
+    }
+  ],
+  "cross_module_notes": "Dependency DAG: Defs -> Fekete; Defs -> CycleC7 -> Decimal. Defs.lean is the minimal standalone import for new strong-product lemmas and took 20s in the lead's staged build after the Mathlib v4.32.2 olean cache was ready; CycleC7 took 19s. Fekete adds analysis/topology imports and Decimal adds only CycleC7. All four modules are pure kernel with no sorry/admit/native_decide/custom axioms. Prior-art check: scripts/archive_search.py is broken on this macOS workspace because it hardcodes /home/callard/shannon (confirmed by the lead); equivalent read-only FTS queries against memory/ARCHIVE_INDEX.sqlite plus grep over ShannonC7/ were used. They found existing product-independence theorems strongProd_isIndepSet_product (Pow8Lower.lean) and isIndepSet_strongProd (LayeredSubstLower.lean), the close-iff restatement TandonLower.strongProd_close_iff, and product algebra isomorphisms in Fekete.lean, so DefsSmoke.lean avoids those statements and proves only new one-sided adjacency wrappers, a non-adjacency characterization, a clique-product lemma, and a fixed-coordinate independent-set slice lemma under ShannonC7.Pod5W01."
+}

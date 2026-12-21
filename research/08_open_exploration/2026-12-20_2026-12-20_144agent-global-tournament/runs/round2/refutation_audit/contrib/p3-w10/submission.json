@@ -1,0 +1,73 @@
+{
+  "agent": "p3-w10",
+  "pod": "pod3_globald",
+  "workstream": "refutation_audit",
+  "subteam": "cohom_refutation_audit",
+  "claim": "Logical audit of gate-v7: from the exhaustively verified complement homomorphisms P3<=Kbar_2, C4<=Kbar_2, P6<=Kbar_3, P6<=C7 and Vrana-type co-homomorphism monotonicity, any spectral point must satisfy phi(P3)<=phi(Kbar_2), phi(C4)<=phi(Kbar_2), phi(P6)<=phi(Kbar_3), phi(P6)<=phi(C7). The reported tables violate four of four for P2-W04-CLOSEDWALK-FCC (positive margins 0.4369773604518072, 0.068510089292281, 0.373720863910995, 0.095118601803837) and one of four for P2-W22-MS-QUAD-47 (phi(P6)=201/61 > 3=phi(Kbar_3), exact margin 18/61). Both candidates are therefore refuted as Vrana-type spectral points; no new Theta(C_7) bound is produced.",
+  "status": "proved (written proof)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "refuted_candidates": [
+    "P2-W04-CLOSEDWALK-FCC",
+    "P2-W22-MS-QUAD-47"
+  ],
+  "scripts": ["script.py"],
+  "outputs": [
+    "output.json",
+    "gate_v7_P2-W04-CLOSEDWALK-FCC.json",
+    "gate_v7_P2-W22-MS-QUAD-47.json"
+  ],
+  "files": [
+    "script.py",
+    "output.json",
+    "proof_note.md",
+    "README.md",
+    "submission.json",
+    "gate_v7_P2-W04-CLOSEDWALK-FCC.json",
+    "gate_v7_P2-W22-MS-QUAD-47.json"
+  ],
+  "exact_findings": {
+    "co_homomorphisms_verified": [
+      {"relation": "P3<=Kbar_2", "map": [0, 0, 1], "complement_edges_checked": 1},
+      {"relation": "C4<=Kbar_2", "map": [0, 0, 1, 1], "complement_edges_checked": 2},
+      {"relation": "P6<=Kbar_3", "map": [0, 0, 1, 1, 2, 2], "complement_edges_checked": 10},
+      {"relation": "P6<=C7", "map": [0, 0, 4, 4, 2, 2], "complement_edges_checked": 10}
+    ],
+    "P2-W04-CLOSEDWALK-FCC": {
+      "violated_count": 4,
+      "violations": [
+        {"relation": "P3<=Kbar_2", "left": 2.4369773604518072, "right": 2.0, "margin": 0.4369773604518072},
+        {"relation": "C4<=Kbar_2", "left": 2.068510089292281, "right": 2.0, "margin": 0.068510089292281},
+        {"relation": "P6<=Kbar_3", "left": 3.373720863910995, "right": 3.0, "margin": 0.373720863910995},
+        {"relation": "P6<=C7", "left": 3.373720863910995, "right": 3.278602262107158, "margin": 0.095118601803837}
+      ],
+      "gate_v7_failed_checks": [
+        "gate0.monotonicity.P3_le_Kbar_2",
+        "gate0.monotonicity.C4_le_Kbar_2",
+        "gate0.monotonicity.P6_le_Kbar_3",
+        "gate0.monotonicity.P6_le_C7"
+      ]
+    },
+    "P2-W22-MS-QUAD-47": {
+      "violated_count": 1,
+      "violations": [
+        {"relation": "P6<=Kbar_3", "left": "201/61", "right": "3", "margin_exact": "18/61", "margin_float": 0.29508196721311475}
+      ],
+      "gate_v7_failed_checks": [
+        "gate0.monotonicity.P6_le_Kbar_3"
+      ]
+    }
+  },
+  "loopholes": [
+    "Round-1 candidates were only gate-only finite numeric tables, not proved spectral points; the audit proves no Vrana-type spectral point can restrict to either reported table, and makes no claim about the existence of other spectral points or a new Theta(C_7) bound.",
+    "As raw finite value vectors both still pass the remaining gate-v7 checks; nothing survives as an all-graph certificate or spectral point.",
+    "The underlying formulas themselves violate monotonicity on concrete small graphs (P6<=Kbar_3 for both; also P3/C4<=Kbar_2 and P6<=C7 for W04).",
+    "Validity alone does not imply co-homomorphism monotonicity; a valid multiplicative upper bound violating (C) is not a Vrana spectral point.",
+    "Gate direction and normalization checked: complement-hom order gives phi(lower)<=phi(upper) on raw phi; no |V| rescaling; log transform preserves order; tolerance 1e-12 is far below all violations."
+  ],
+  "falsifier": "Exhibit a single Vrana-type spectral point (valid upper bound, strong-product multiplicative, co-homomorphism monotone) restricting to the reported P2-W04-CLOSEDWALK-FCC or P2-W22-MS-QUAD-47 table, or find an error in one of the four explicit complement homomorphisms verified in script.py/output.json.",
+  "closed_bucket_check": {
+    "closest_buckets": [17, 18],
+    "why_not_closed": "This is a logical refutation audit of two Round-1 gate-only Species-2 tables using Vrana co-homomorphism monotonicity on small graphs, not a new upper-bound engine, SDP relaxation, or Theta(C_7) candidate. No closed Bucket 1-28 mechanism is reproposed."
+  }
+}

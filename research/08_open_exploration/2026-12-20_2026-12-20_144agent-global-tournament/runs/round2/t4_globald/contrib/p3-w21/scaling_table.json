@@ -1,0 +1,2454 @@
+{
+  "agent": "p3-w21",
+  "classification_summary": {
+    "automatic_normalization_beat": [
+      "bohr_linf",
+      "l4_nonprincipal",
+      "slab3",
+      "size_entropy",
+      "fourier_l1l2",
+      "ipr",
+      "collision"
+    ],
+    "nonautomatic_excess_finite_numerical_only": [
+      "spec_entropy_deficit",
+      "sixth_moment",
+      "s3_eff",
+      "b0_leakage"
+    ],
+    "saturated_discrete_artifact": [
+      "heavy_rank"
+    ]
+  },
+  "corrected_benchmark": {
+    "codes": [
+      {
+        "M": 108,
+        "adjacent_pairs": 0,
+        "comment_lines_skipped": 0,
+        "d": 4,
+        "independent": true,
+        "n": 2401,
+        "name": "M108_d4",
+        "path_repo_relative": "research/02_discovery_stages/stage12/plan_a1_cont_md/seeds/seed_d4_108.txt",
+        "role": "d4_canonical",
+        "sha256": "fe438f33338f2401d4647edf6a8596988621ba101363ea1637e6561bb693ee20",
+        "size_bytes": 864
+      },
+      {
+        "M": 367,
+        "adjacent_pairs": 0,
+        "comment_lines_skipped": 0,
+        "d": 5,
+        "independent": true,
+        "n": 16807,
+        "name": "M367_d5",
+        "path_repo_relative": "research/02_discovery_stages/stage12/plan_a1_cont_md/seeds/seed_d5_367.txt",
+        "role": "d5_canonical",
+        "sha256": "d10f43a2b03eb020099dce3502ce8f9b07d4d8d9adaf416816be1d311a1837d0",
+        "size_bytes": 3670
+      },
+      {
+        "M": 1118,
+        "adjacent_pairs": 0,
+        "comment_lines_skipped": 1,
+        "d": 6,
+        "independent": true,
+        "n": 117649,
+        "name": "M1118_d6_chiral",
+        "path_repo_relative": "research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod4_witness/data/d6_stage25_1118.txt",
+        "role": "d6_canonical_primary",
+        "sha256": "44dc88356a469f9d3829aad93734e65957ea197ee9f90c79b7a80dadb5d8726a",
+        "size_bytes": 13553
+      },
+      {
+        "M": 1118,
+        "adjacent_pairs": 0,
+        "comment_lines_skipped": 1,
+        "d": 6,
+        "independent": true,
+        "n": 117649,
+        "name": "M1118_d6_cycle2",
+        "path_repo_relative": "research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod4_witness/data/d6_stage25_1118_cycle2.txt",
+        "role": "d6_canonical_second_distinct_1118",
+        "sha256": "e66ea0589dfadf592716546e4eef0456afe2bedc4a800e48ce3e61b84f11d1bb",
+        "size_bytes": 13524
+      },
+      {
+        "M": 3670,
+        "adjacent_pairs": 0,
+        "comment_lines_skipped": 0,
+        "d": 7,
+        "independent": true,
+        "n": 823543,
+        "name": "M3670_d7",
+        "path_repo_relative": "research/04_specialized_attacks/stage25_theta_c7/primal/d7_seed_3670_chiral.json",
+        "role": "d7_canonical",
+        "sha256": "6c167dea3c1d0bfebbe01b0074cb7c25dfac0f5344702f63474f36fe9559d806",
+        "size_bytes": 84481
+      },
+      {
+        "M": 3686,
+        "adjacent_pairs": 0,
+        "comment_lines_skipped": 0,
+        "d": 7,
+        "independent": true,
+        "n": 823543,
+        "name": "M3686_d7",
+        "path_repo_relative": "research/02_discovery_stages/stage12/plan_a1_cont_md/seeds/seed_d7_3686.txt",
+        "role": "d7_canonical",
+        "sha256": "a03c223141d149a98af5b91ca3cd2061d6bf6688b0fcc9c0dfd68a8175f80c9a",
+        "size_bytes": 51604
+      }
+    ],
+    "correction": "SYNC_01 E3: d=6 record M=1118 replaces M=1109; other four records unchanged",
+    "d6_two_distinct_sets": {
+      "both_size_1118": true,
+      "codes": [
+        "M1118_d6_chiral",
+        "M1118_d6_cycle2"
+      ],
+      "intersection": 718,
+      "matches_E3_intersection_718_union_1518": true,
+      "union": 1518
+    }
+  },
+  "definitions": {
+    "b0_leakage": "sum_{chi!=0, chi in B0^d}|xhat(chi)|^2 / sum_{chi'!=0}|xhat(chi')|^2 with B0={0,+-1,+-2}^d",
+    "bohr_linf": "max_{chi != 0} |xhat(chi)| / M  (unnormalised DFT)",
+    "collision": "sum_chi |xhat(chi)|^4 / (7^d M^3)  (= E_add/M^3)",
+    "entropy_clique_slack_per_coordinate": "new T-4 margin (p3-w18 T4-ENTROPY-FOURIER): log(7/2) - log(M)/d = size_entropy - log 2 (nats per coordinate)",
+    "fourier_l1l2": "(sum_{chi!=0}|xhat(chi)| / sqrt(sum_{chi'!=0}|xhat(chi')|^2))^{1/d}",
+    "heavy_rank": "rank_{F7}{chi : b(chi)=1 and |xhat(chi)|/M >= 0.25} / d",
+    "ipr": "Round-1 P3-IPR margin: (sum_{chi!=0} p(chi)^2)^{1/d} with p(chi)=|xhat(chi)|^2/sum_{chi'!=0}|xhat(chi')|^2 (raw IPR is auxiliary `ipr_raw`)",
+    "l4_nonprincipal": "sum_{chi != 0} |xhat(chi)|^4 / M^4  (= L4_total - 1)",
+    "s3_eff": "S3 / S3_abs with S3=7^{2d} M and S3_abs=sum_{a+b+c=0}|xhat(a)||xhat(b)||xhat(c)| (cyclic convolution)",
+    "shearer_bregman_tc_per_coord": "new T-4 margin (p3-w06 T4-SHEARER-TC-1118): tau_d(I)=TC(U)/d, U=X-V mod 7 with X uniform on I and V uniform on {0,1}^d independent; TC(U)=sum_i H(U_i)-log(M)-d log2, q_{U_i}(u)=(n_i(u)+n_i(u+1))/(2M) (nats)",
+    "sixth_moment": "sum_{chi != 0} |xhat(chi)|^6 / M^6",
+    "size_entropy": "log 7 - log(M)/d",
+    "slab3": "max over coordinate j and cyclic window W={c,c+1,c+2} mod 7 of sum_{chi!=0, chi_j in W}|xhat(chi)|^2 / sum_{chi'!=0}|xhat(chi')|^2",
+    "spec_entropy_deficit": "(log(7^d-1) - H(p))/d with p(chi)=|xhat(chi)|^2/sum_{chi'!=0}|xhat(chi')|^2 and H=-sum p log p (nats)"
+  },
+  "finite_level_only": true,
+  "per_code_metric_values": {
+    "M108_d4": {
+      "M": 108,
+      "d": 4,
+      "metrics": {
+        "b0_leakage": 0.069286338123352,
+        "b1_surplus": 0.21757337298717,
+        "bohr_linf": 0.6846130347527161,
+        "collision": 0.198442183610222,
+        "entropy_clique_slack_per_coordinate": 0.08223016171431308,
+        "fourier_l1l2": 2.3510085214950642,
+        "heavy_b1_mass_fraction": 0.4122042201072591,
+        "heavy_rank": 1.0,
+        "ipr": 0.29495204049769286,
+        "ipr_raw": 0.007568426888562119,
+        "l4_nonprincipal": 3.4116637300753987,
+        "s3_eff": 0.35180716968348413,
+        "shearer_bregman_tc_per_coord": 0.08212801571609918,
+        "sixth_moment": 1.1199146214055389,
+        "size_entropy": 0.7753773422742583,
+        "slab3": 0.4617117274179291,
+        "spec_entropy_deficit": 0.46937543622901257
+      }
+    },
+    "M1118_d6_chiral": {
+      "M": 1118,
+      "d": 6,
+      "metrics": {
+        "b0_leakage": 0.04589552849434349,
+        "b1_surplus": 0.05332049308562742,
+        "bohr_linf": 0.6438110947933214,
+        "collision": 0.03964928724195948,
+        "entropy_clique_slack_per_coordinate": 0.08288019287619397,
+        "fourier_l1l2": 2.5046618889218424,
+        "heavy_b1_mass_fraction": 0.09705393054119488,
+        "heavy_rank": 1.0,
+        "ipr": 0.2575711388010632,
+        "ipr_raw": 0.0002920002267757468,
+        "l4_nonprincipal": 3.172360460401871,
+        "s3_eff": 0.07951773557000043,
+        "shearer_bregman_tc_per_coord": 0.08218899396220121,
+        "sixth_moment": 0.7220731076578898,
+        "size_entropy": 0.7760273734361391,
+        "slab3": 0.4629402050504993,
+        "spec_entropy_deficit": 0.2483386694439679
+      }
+    },
+    "M1118_d6_cycle2": {
+      "M": 1118,
+      "d": 6,
+      "metrics": {
+        "b0_leakage": 0.04598539619832106,
+        "b1_surplus": 0.05494213148552546,
+        "bohr_linf": 0.6510902705903292,
+        "collision": 0.040222889201037296,
+        "entropy_clique_slack_per_coordinate": 0.08288019287619397,
+        "fourier_l1l2": 2.504186899554846,
+        "heavy_b1_mass_fraction": 0.09850073089386478,
+        "heavy_rank": 1.0,
+        "ipr": 0.258381546380886,
+        "ipr_raw": 0.00029755616902597576,
+        "l4_nonprincipal": 3.2327215488486916,
+        "s3_eff": 0.07985148596811034,
+        "shearer_bregman_tc_per_coord": 0.08192745474193035,
+        "sixth_moment": 0.7336413675909967,
+        "size_entropy": 0.7760273734361391,
+        "slab3": 0.4638472992053648,
+        "spec_entropy_deficit": 0.25066009979245685
+      }
+    },
+    "M3670_d7": {
+      "M": 3670,
+      "d": 7,
+      "metrics": {
+        "b0_leakage": 0.01750910457513196,
+        "b1_surplus": -0.06512706236746474,
+        "bohr_linf": 0.7405813207414514,
+        "collision": 0.06367645270526633,
+        "entropy_clique_slack_per_coordinate": 0.08019911977413718,
+        "fourier_l1l2": 2.3269749562075788,
+        "heavy_b1_mass_fraction": 0.07836539076818215,
+        "heavy_rank": 1.0,
+        "ipr": 0.3085550178750681,
+        "ipr_raw": 0.0002662737132383903,
+        "l4_nonprincipal": 13.288909234401403,
+        "s3_eff": 0.16712921723874694,
+        "shearer_bregman_tc_per_coord": 0.07774447425917419,
+        "sixth_moment": 2.934606081200039,
+        "size_entropy": 0.7733463003340824,
+        "slab3": 0.4737943090810018,
+        "spec_entropy_deficit": 0.5061928962547212
+      }
+    },
+    "M367_d5": {
+      "M": 367,
+      "d": 5,
+      "metrics": {
+        "b0_leakage": 0.05992911788323716,
+        "b1_surplus": 0.163758591882523,
+        "bohr_linf": 0.6740633834483571,
+        "collision": 0.13502226331755526,
+        "entropy_clique_slack_per_coordinate": 0.07169059888445384,
+        "fourier_l1l2": 2.369588713571517,
+        "heavy_b1_mass_fraction": 0.2906857944219929,
+        "heavy_rank": 1.0,
+        "ipr": 0.3036890722882482,
+        "ipr_raw": 0.0025831273898197287,
+        "l4_nonprincipal": 5.183431007024936,
+        "s3_eff": 0.24065781012713744,
+        "shearer_bregman_tc_per_coord": 0.0715362097058299,
+        "sixth_moment": 1.4785179483324355,
+        "size_entropy": 0.764837779444399,
+        "slab3": 0.4400663969837783,
+        "spec_entropy_deficit": 0.4716492770112136
+      }
+    },
+    "M3686_d7": {
+      "M": 3686,
+      "d": 7,
+      "metrics": {
+        "b0_leakage": 0.02046061213721682,
+        "b1_surplus": -0.02375608761202927,
+        "bohr_linf": 0.6924822313683227,
+        "collision": 0.037368708690501524,
+        "entropy_clique_slack_per_coordinate": 0.07957766303397262,
+        "fourier_l1l2": 2.4234952562061025,
+        "heavy_b1_mass_fraction": 0.05569775461061505,
+        "heavy_rank": 1.0,
+        "ipr": 0.2838729328341203,
+        "ipr_raw": 0.0001485483707523261,
+        "l4_nonprincipal": 7.349088025258193,
+        "s3_eff": 0.09471388430204936,
+        "shearer_bregman_tc_per_coord": 0.07750629892505564,
+        "sixth_moment": 1.2264699763712046,
+        "size_entropy": 0.7727248435939178,
+        "slab3": 0.45923088675594664,
+        "spec_entropy_deficit": 0.391922002719816
+      }
+    }
+  },
+  "pod": "pod3_globald",
+  "policy": {
+    "alternative_chiral_only_d6": "same min but d=6 uses only the primary chiral M=1118 code (matches p3-w12/SYNC primary convention); included for cross-check",
+    "baseline": "local-conditioning decay (3/7)^d; per-d root of baseline is 3/7=0.42857142857142855",
+    "metrics_where_policies_differ": [
+      "fourier_l1l2",
+      "shearer_bregman_tc_per_coord"
+    ],
+    "note_difference": "The policies differ only where the second distinct M=1118 set (cycle2) has a smaller metric value at d=6; for the required 12 this is only fourier_l1l2 (cycle2 2.5041869 < chiral 2.5046619, relative 1.9e-4). For T4-SHEARER-TC-1118 the cycle2 tau is also slightly smaller (0.081927 vs 0.082189); T4-ENTROPY-FOURIER depends only on M so is identical.",
+    "ols_fit": "ordinary least squares of log(value) = intercept + slope*d on d=4,5,6,7; reported rate=exp(slope), plus root-series fit",
+    "primary_margin_at_d": "minimum over all corrected verified canonical codes at d; d=6 includes BOTH distinct M=1118 sets (chiral primary + cycle2); d=7 includes M=3670 and M=3686"
+  },
+  "scaling_table": {
+    "b0_leakage": {
+      "argmin_code_chiral_only": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3670_d7"
+      },
+      "argmin_code_primary": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3670_d7"
+      },
+      "automatic_baseline_beat": false,
+      "baseline_local_decay": {
+        "d4": 0.033735943356934604,
+        "d5": 0.014458261438686257,
+        "d6": 0.0061963977594369675,
+        "d7": 0.0026555990397587
+      },
+      "beats_baseline_strict_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "classification_group": "nonautomatic_excess_finite_numerical",
+      "classification_reason": "Trivial lower bound is 0; recorded leakage fractions are positive O((0.51)^d) values above baseline. It is a B0-shell mass diagnostic (Buckets 22/18); no global inequality or inverse theorem turns it into an all-d upper bound.",
+      "closest_closed_buckets": [
+        22,
+        18
+      ],
+      "definition": "sum_{chi!=0, chi in B0^d}|xhat(chi)|^2 / sum_{chi'!=0}|xhat(chi')|^2 with B0={0,+-1,+-2}^d",
+      "ols_log_linear_fit_roots": {
+        "intercept": -0.7552746900795184,
+        "n_points": 4,
+        "r_squared": 0.4093468602384561,
+        "rate_exp_slope": 1.0323005437933055,
+        "rate_over_local_root_3_over_7": 2.408701268851046,
+        "residual_sum_squares": 0.007291015055355327,
+        "slope_log_per_dimension": 0.03178984926763295,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "ols_log_linear_fit_values": {
+        "intercept": -0.7362742840643981,
+        "n_points": 4,
+        "r_squared": 0.8398362540763188,
+        "rate_exp_slope": 0.6444632354727029,
+        "rate_over_local_root_3_over_7": 1.5037475494363068,
+        "residual_sum_squares": 0.1840501415328425,
+        "slope_log_per_dimension": -0.43933750171682107,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "per_coordinate_roots": {
+        "d4": 0.5130526110973243,
+        "d5": 0.5695443881879759,
+        "d6": 0.5983588642908858,
+        "d7": 0.5610966880505631
+      },
+      "per_d_root_gt_3over7_all_d": true,
+      "per_d_root_gt_3over7_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "ratio_value_over_baseline": {
+        "d4": 2.0537839238786195,
+        "d5": 4.144974009315091,
+        "d6": 7.406807999768201,
+        "d7": 6.593278696441658
+      },
+      "required_by_assignment": true,
+      "root_over_local_root_3over7": {
+        "d4": 1.1971227592270899,
+        "d5": 1.3289369057719438,
+        "d6": 1.3961706833454004,
+        "d7": 1.309225605451314
+      },
+      "universal_lower_bound_beats_baseline_all_d": false,
+      "universal_lower_bounds": {
+        "d4": {
+          "asymptotic_root_at_M=theta^d": null,
+          "beats_baseline_at_d": false,
+          "formula": "trivial lower bound 0 (no normalization lower bound above baseline)",
+          "lower_bound_by_d": 0.0,
+          "root_of_lower_bound_gt_3over7": false,
+          "universal_for_all_codes": false
+        },
+        "d5": {
+          "asymptotic_root_at_M=theta^d": null,
+          "beats_baseline_at_d": false,
+          "formula": "trivial lower bound 0 (no normalization lower bound above baseline)",
+          "lower_bound_by_d": 0.0,
+          "root_of_lower_bound_gt_3over7": false,
+          "universal_for_all_codes": false
+        },
+        "d6": {
+          "asymptotic_root_at_M=theta^d": null,
+          "beats_baseline_at_d": false,
+          "formula": "trivial lower bound 0 (no normalization lower bound above baseline)",
+          "lower_bound_by_d": 0.0,
+          "root_of_lower_bound_gt_3over7": false,
+          "universal_for_all_codes": false
+        },
+        "d7": {
+          "asymptotic_root_at_M=theta^d": null,
+          "beats_baseline_at_d": false,
+          "formula": "trivial lower bound 0 (no normalization lower bound above baseline)",
+          "lower_bound_by_d": 0.0,
+          "root_of_lower_bound_gt_3over7": false,
+          "universal_for_all_codes": false
+        }
+      },
+      "values_chiral_only_d6_alternative": {
+        "d4": 0.069286338123352,
+        "d5": 0.05992911788323716,
+        "d6": 0.04589552849434349,
+        "d7": 0.01750910457513196
+      },
+      "values_primary_all_corrected_codes": {
+        "d4": 0.069286338123352,
+        "d5": 0.05992911788323716,
+        "d6": 0.04589552849434349,
+        "d7": 0.01750910457513196
+      }
+    },
+    "b1_surplus": {
+      "argmin_code_chiral_only": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3670_d7"
+      },
+      "argmin_code_primary": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3670_d7"
+      },
+      "automatic_baseline_beat": null,
+      "baseline_local_decay": {
+        "d4": 0.033735943356934604,
+        "d5": 0.014458261438686257,
+        "d6": 0.0061963977594369675,
+        "d7": 0.0026555990397587
+      },
+      "beats_baseline_strict_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": false
+      },
+      "classification_group": "auxiliary",
+      "classification_reason": "",
+      "closest_closed_buckets": [],
+      "definition": "",
+      "ols_log_linear_fit_roots": null,
+      "ols_log_linear_fit_values": null,
+      "per_coordinate_roots": {
+        "d4": 0.682969699269702,
+        "d5": 0.6963712280078597,
+        "d6": 0.6135015902901831,
+        "d7": null
+      },
+      "per_d_root_gt_3over7_all_d": false,
+      "per_d_root_gt_3over7_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": false
+      },
+      "ratio_value_over_baseline": {
+        "d4": 6.449304549903645,
+        "d5": 11.326298986706028,
+        "d6": 8.60507913721671,
+        "d7": -24.524433618330605
+      },
+      "required_by_assignment": false,
+      "root_over_local_root_3over7": {
+        "d4": 1.5935959649626381,
+        "d5": 1.624866198685006,
+        "d6": 1.431503710677094,
+        "d7": null
+      },
+      "universal_lower_bound_beats_baseline_all_d": null,
+      "universal_lower_bounds": null,
+      "values_chiral_only_d6_alternative": {
+        "d4": 0.21757337298717,
+        "d5": 0.163758591882523,
+        "d6": 0.05332049308562742,
+        "d7": -0.06512706236746474
+      },
+      "values_primary_all_corrected_codes": {
+        "d4": 0.21757337298717,
+        "d5": 0.163758591882523,
+        "d6": 0.05332049308562742,
+        "d7": -0.06512706236746474
+      }
+    },
+    "bohr_linf": {
+      "argmin_code_chiral_only": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3686_d7"
+      },
+      "argmin_code_primary": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3686_d7"
+      },
+      "automatic_baseline_beat": true,
+      "baseline_local_decay": {
+        "d4": 0.033735943356934604,
+        "d5": 0.014458261438686257,
+        "d6": 0.0061963977594369675,
+        "d7": 0.0026555990397587
+      },
+      "beats_baseline_strict_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "classification_group": "automatic_normalization_beat",
+      "classification_reason": "Parseval/Cauchy-Schwarz forces max|hat|/M >= sqrt((n-M)/(M(n-1))) whose per-coordinate root tends to theta^{-1/2}=0.549 > 3/7 at record-like M; any code beats (3/7)^d. Universal heavy-peak structure is also refuted by R2 flat sets.",
+      "closest_closed_buckets": [
+        18,
+        17
+      ],
+      "definition": "max_{chi != 0} |xhat(chi)| / M  (unnormalised DFT)",
+      "ols_log_linear_fit_roots": {
+        "intercept": -0.14757516347792038,
+        "n_points": 4,
+        "r_squared": 0.9567061187599109,
+        "rate_exp_slope": 1.013305987810435,
+        "rate_over_local_root_3_over_7": 2.364380638224348,
+        "residual_sum_squares": 3.953350174535406e-05,
+        "slope_log_per_dimension": 0.013218240672513207,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "ols_log_linear_fit_values": {
+        "intercept": -0.38889102234272793,
+        "n_points": 4,
+        "r_squared": 0.0022012501328187994,
+        "rate_exp_slope": 0.9988374407322929,
+        "rate_over_local_root_3_over_7": 2.330620695042017,
+        "residual_sum_squares": 0.003066753769049609,
+        "slope_log_per_dimension": -0.0011632355639396741,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "per_coordinate_roots": {
+        "d4": 0.909622702323476,
+        "d5": 0.9241450618177466,
+        "d6": 0.92923681896947,
+        "d7": 0.9488580216052073
+      },
+      "per_d_root_gt_3over7_all_d": true,
+      "per_d_root_gt_3over7_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "ratio_value_over_baseline": {
+        "d4": 20.293282672114465,
+        "d5": 46.62133039348371,
+        "d6": 103.90086624326405,
+        "d7": 260.7630975161238
+      },
+      "required_by_assignment": true,
+      "root_over_local_root_3over7": {
+        "d4": 2.122452972088111,
+        "d5": 2.1563384775747423,
+        "d6": 2.168219244262097,
+        "d7": 2.2140020504121503
+      },
+      "universal_lower_bound_beats_baseline_all_d": true,
+      "universal_lower_bounds": {
+        "d4": {
+          "asymptotic_root_at_M=theta^d": 0.549014215815784,
+          "beats_baseline_at_d": true,
+          "formula": "sqrt((7^d - M)/(M*(7^d - 1))) from max>=sqrt(S2/(n-1)), S2=nM-M^2",
+          "lower_bound_by_d": 0.0940555719629834,
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": true
+        },
+        "d5": {
+          "asymptotic_root_at_M=theta^d": 0.549014215815784,
+          "beats_baseline_at_d": true,
+          "formula": "sqrt((7^d - M)/(M*(7^d - 1))) from max>=sqrt(S2/(n-1)), S2=nM-M^2",
+          "lower_bound_by_d": 0.05162804677720477,
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": true
+        },
+        "d6": {
+          "asymptotic_root_at_M=theta^d": 0.549014215815784,
+          "beats_baseline_at_d": true,
+          "formula": "sqrt((7^d - M)/(M*(7^d - 1))) from max>=sqrt(S2/(n-1)), S2=nM-M^2",
+          "lower_bound_by_d": 0.029765114708788936,
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": true
+        },
+        "d7": {
+          "asymptotic_root_at_M=theta^d": 0.549014215815784,
+          "beats_baseline_at_d": true,
+          "formula": "sqrt((7^d - M)/(M*(7^d - 1))) from max>=sqrt(S2/(n-1)), S2=nM-M^2",
+          "lower_bound_by_d": 0.01643419791079631,
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": true
+        }
+      },
+      "values_chiral_only_d6_alternative": {
+        "d4": 0.6846130347527161,
+        "d5": 0.6740633834483571,
+        "d6": 0.6438110947933214,
+        "d7": 0.6924822313683227
+      },
+      "values_primary_all_corrected_codes": {
+        "d4": 0.6846130347527161,
+        "d5": 0.6740633834483571,
+        "d6": 0.6438110947933214,
+        "d7": 0.6924822313683227
+      }
+    },
+    "collision": {
+      "argmin_code_chiral_only": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3686_d7"
+      },
+      "argmin_code_primary": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3686_d7"
+      },
+      "automatic_baseline_beat": true,
+      "baseline_local_decay": {
+        "d4": 0.033735943356934604,
+        "d5": 0.014458261438686257,
+        "d6": 0.0061963977594369675,
+        "d7": 0.0026555990397587
+      },
+      "beats_baseline_strict_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "classification_group": "automatic_normalization_beat",
+      "classification_reason": "The principal mode alone gives collision >= M/7^d; for record-like code sizes M^{1/d}>3 this already exceeds (3/7)^d (root -> theta/7 = 0.474 > 3/7). Bucket 12 closes the additive-energy/collision route.",
+      "closest_closed_buckets": [
+        12
+      ],
+      "definition": "sum_chi |xhat(chi)|^4 / (7^d M^3)  (= E_add/M^3)",
+      "ols_log_linear_fit_roots": {
+        "intercept": -0.26979936925576464,
+        "n_points": 4,
+        "r_squared": 0.43990081715063534,
+        "rate_exp_slope": 0.9672269175275248,
+        "rate_over_local_root_3_over_7": 2.2568628075642247,
+        "residual_sum_squares": 0.007068808185115735,
+        "slope_log_per_dimension": -0.03332214970536568,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "ols_log_linear_fit_values": {
+        "intercept": 0.8953532120740468,
+        "n_points": 4,
+        "r_squared": 0.8950673532993146,
+        "rate_exp_slope": 0.5360992851469747,
+        "rate_over_local_root_3_over_7": 1.2508983320096076,
+        "residual_sum_squares": 0.22782875188859214,
+        "slope_log_per_dimension": -0.6234359015817766,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "per_coordinate_roots": {
+        "d4": 0.6674342656846437,
+        "d5": 0.670009679199262,
+        "d6": 0.5839458335549115,
+        "d7": 0.6252771876918848
+      },
+      "per_d_root_gt_3over7_all_d": true,
+      "per_d_root_gt_3over7_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "ratio_value_over_baseline": {
+        "d4": 5.882218306767199,
+        "d5": 9.338762055877169,
+        "d6": 6.398764053126601,
+        "d7": 14.071668249246324
+      },
+      "required_by_assignment": true,
+      "root_over_local_root_3over7": {
+        "d4": 1.5573466199308355,
+        "d5": 1.5633559181316115,
+        "d6": 1.3625402782947935,
+        "d7": 1.458980104614398
+      },
+      "universal_lower_bound_beats_baseline_all_d": true,
+      "universal_lower_bounds": {
+        "d4": {
+          "asymptotic_root_at_M=theta^d": 0.47395245819915655,
+          "beats_baseline_at_d": true,
+          "formula": "collision = L4_total*M/n >= M/n from the principal mode alone",
+          "lower_bound_by_d": 0.044981257809246146,
+          "note": "requires M > 3^d to beat (3/7)^d; all record-like near-capacity codes satisfy this",
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": false
+        },
+        "d5": {
+          "asymptotic_root_at_M=theta^d": 0.47395245819915655,
+          "beats_baseline_at_d": true,
+          "formula": "collision = L4_total*M/n >= M/n from the principal mode alone",
+          "lower_bound_by_d": 0.021836139703694888,
+          "note": "requires M > 3^d to beat (3/7)^d; all record-like near-capacity codes satisfy this",
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": false
+        },
+        "d6": {
+          "asymptotic_root_at_M=theta^d": 0.47395245819915655,
+          "beats_baseline_at_d": true,
+          "formula": "collision = L4_total*M/n >= M/n from the principal mode alone",
+          "lower_bound_by_d": 0.00950284320308715,
+          "note": "requires M > 3^d to beat (3/7)^d; all record-like near-capacity codes satisfy this",
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": false
+        },
+        "d7": {
+          "asymptotic_root_at_M=theta^d": 0.47395245819915655,
+          "beats_baseline_at_d": true,
+          "formula": "collision = L4_total*M/n >= M/n from the principal mode alone",
+          "lower_bound_by_d": 0.0044563550415703855,
+          "note": "requires M > 3^d to beat (3/7)^d; all record-like near-capacity codes satisfy this",
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": false
+        }
+      },
+      "values_chiral_only_d6_alternative": {
+        "d4": 0.198442183610222,
+        "d5": 0.13502226331755526,
+        "d6": 0.03964928724195948,
+        "d7": 0.037368708690501524
+      },
+      "values_primary_all_corrected_codes": {
+        "d4": 0.198442183610222,
+        "d5": 0.13502226331755526,
+        "d6": 0.03964928724195948,
+        "d7": 0.037368708690501524
+      }
+    },
+    "entropy_clique_slack_per_coordinate": {
+      "argmin_code_chiral_only": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3686_d7"
+      },
+      "argmin_code_primary": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3686_d7"
+      },
+      "automatic_baseline_beat": true,
+      "baseline_local_decay": {
+        "d4": 0.033735943356934604,
+        "d5": 0.014458261438686257,
+        "d6": 0.0061963977594369675,
+        "d7": 0.0026555990397587
+      },
+      "beats_baseline_strict_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "classification_group": "automatic_normalization_beat",
+      "classification_reason": "Algebraic shift of size_entropy by the constant log 2, so it is a monotone function of M alone. M <= theta(C7)^d (Lovasz theta) already gives the universal lower bound log(7/(2 theta)) = 0.0535010809, and the proved clique bound gives >=0; values are O(1) ~0.08 while (3/7)^d -> 0. It cannot supply a new obstruction beyond the open theta-gap.",
+      "closest_closed_buckets": [
+        19,
+        27
+      ],
+      "definition": "new T-4 margin (p3-w18 T4-ENTROPY-FOURIER): log(7/2) - log(M)/d = size_entropy - log 2 (nats per coordinate)",
+      "ols_log_linear_fit_roots": {
+        "intercept": -0.9776017072386671,
+        "n_points": 4,
+        "r_squared": 0.9818363017043915,
+        "rate_exp_slope": 1.0942804739090692,
+        "rate_over_local_root_3_over_7": 2.5533211057878282,
+        "residual_sum_squares": 0.0007508553870608312,
+        "slope_log_per_dimension": 0.09009704582977805,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "ols_log_linear_fit_values": {
+        "intercept": -2.5644211124022704,
+        "n_points": 4,
+        "r_squared": 0.008137384678800652,
+        "rate_exp_slope": 1.0046779377707706,
+        "rate_over_local_root_3_over_7": 2.3442485214651314,
+        "residual_sum_squares": 0.013274491860095034,
+        "slope_log_per_dimension": 0.004667030223201829,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "per_coordinate_roots": {
+        "d4": 0.5354979173087655,
+        "d5": 0.5903267206915861,
+        "d6": 0.6603007524552149,
+        "d7": 0.6965786651295095
+      },
+      "per_d_root_gt_3over7_all_d": true,
+      "per_d_root_gt_3over7_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "ratio_value_over_baseline": {
+        "d4": 2.4374644231613054,
+        "d5": 4.958452244654387,
+        "d6": 13.375544323307746,
+        "d7": 29.965993300405554
+      },
+      "required_by_assignment": false,
+      "root_over_local_root_3over7": {
+        "d4": 1.2494951403871195,
+        "d5": 1.3774290149470343,
+        "d6": 1.540701755728835,
+        "d7": 1.6253502186355222
+      },
+      "universal_lower_bound_beats_baseline_all_d": true,
+      "universal_lower_bounds": {
+        "d4": {
+          "asymptotic_root_at_M=theta^d": 1.0,
+          "beats_baseline_at_d": true,
+          "formula": "log(7/(2 theta(C7))) = log(7/2) - log(theta(C7)) from M <= theta(C7)^d (Lovasz theta bound); this is the candidate's stated target constant",
+          "lower_bound_by_d": 0.05350108091530977,
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": true
+        },
+        "d5": {
+          "asymptotic_root_at_M=theta^d": 1.0,
+          "beats_baseline_at_d": true,
+          "formula": "log(7/(2 theta(C7))) = log(7/2) - log(theta(C7)) from M <= theta(C7)^d (Lovasz theta bound); this is the candidate's stated target constant",
+          "lower_bound_by_d": 0.05350108091530977,
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": true
+        },
+        "d6": {
+          "asymptotic_root_at_M=theta^d": 1.0,
+          "beats_baseline_at_d": true,
+          "formula": "log(7/(2 theta(C7))) = log(7/2) - log(theta(C7)) from M <= theta(C7)^d (Lovasz theta bound); this is the candidate's stated target constant",
+          "lower_bound_by_d": 0.05350108091530977,
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": true
+        },
+        "d7": {
+          "asymptotic_root_at_M=theta^d": 1.0,
+          "beats_baseline_at_d": true,
+          "formula": "log(7/(2 theta(C7))) = log(7/2) - log(theta(C7)) from M <= theta(C7)^d (Lovasz theta bound); this is the candidate's stated target constant",
+          "lower_bound_by_d": 0.05350108091530977,
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": true
+        }
+      },
+      "values_chiral_only_d6_alternative": {
+        "d4": 0.08223016171431308,
+        "d5": 0.07169059888445384,
+        "d6": 0.08288019287619397,
+        "d7": 0.07957766303397262
+      },
+      "values_primary_all_corrected_codes": {
+        "d4": 0.08223016171431308,
+        "d5": 0.07169059888445384,
+        "d6": 0.08288019287619397,
+        "d7": 0.07957766303397262
+      }
+    },
+    "fourier_l1l2": {
+      "argmin_code_chiral_only": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3670_d7"
+      },
+      "argmin_code_primary": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_cycle2",
+        "d7": "M3670_d7"
+      },
+      "automatic_baseline_beat": true,
+      "baseline_local_decay": {
+        "d4": 0.033735943356934604,
+        "d5": 0.014458261438686257,
+        "d6": 0.0061963977594369675,
+        "d7": 0.0026555990397587
+      },
+      "beats_baseline_strict_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "classification_group": "automatic_normalization_beat",
+      "classification_reason": "L1 >= L2 on the nonprincipal Fourier vector gives value >= 1 for every distribution, while (3/7)^d -> 0; the recorded values are O(1) (2.33-2.50).",
+      "closest_closed_buckets": [
+        17,
+        18
+      ],
+      "definition": "(sum_{chi!=0}|xhat(chi)| / sqrt(sum_{chi'!=0}|xhat(chi')|^2))^{1/d}",
+      "ols_log_linear_fit_roots": {
+        "intercept": 0.329273682533942,
+        "n_points": 4,
+        "r_squared": 0.9826712012801178,
+        "rate_exp_slope": 0.9705693348101571,
+        "rate_over_local_root_3_over_7": 2.2646617812236998,
+        "residual_sum_squares": 7.868130023683106e-05,
+        "slope_log_per_dimension": -0.029872436565185723,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "ols_log_linear_fit_values": {
+        "intercept": 0.8565914720945189,
+        "n_points": 4,
+        "r_squared": 0.009232559401045726,
+        "rate_exp_slope": 1.0024451718482692,
+        "rate_over_local_root_3_over_7": 2.3390387343126284,
+        "residual_sum_squares": 0.003200203158941544,
+        "slope_log_per_dimension": 0.0024421872797839583,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "per_coordinate_roots": {
+        "d4": 1.2382648665906377,
+        "d5": 1.1883232504911991,
+        "d6": 1.1653180046586382,
+        "d7": 1.1282330447737765
+      },
+      "per_d_root_gt_3over7_all_d": true,
+      "per_d_root_gt_3over7_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "ratio_value_over_baseline": {
+        "d4": 69.68853654456359,
+        "d5": 163.89167699175513,
+        "d6": 404.13591844407154,
+        "d7": 876.2523714495011
+      },
+      "required_by_assignment": true,
+      "root_over_local_root_3over7": {
+        "d4": 2.8892846887114882,
+        "d5": 2.7727542511461314,
+        "d6": 2.7190753442034894,
+        "d7": 2.632543771138812
+      },
+      "universal_lower_bound_beats_baseline_all_d": true,
+      "universal_lower_bounds": {
+        "d4": {
+          "asymptotic_root_at_M=theta^d": 1.0,
+          "beats_baseline_at_d": true,
+          "formula": "L1 >= L2 for the nonprincipal Fourier vector => (L1/L2)^(1/d) >= 1",
+          "lower_bound_by_d": 1.0,
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": true
+        },
+        "d5": {
+          "asymptotic_root_at_M=theta^d": 1.0,
+          "beats_baseline_at_d": true,
+          "formula": "L1 >= L2 for the nonprincipal Fourier vector => (L1/L2)^(1/d) >= 1",
+          "lower_bound_by_d": 1.0,
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": true
+        },
+        "d6": {
+          "asymptotic_root_at_M=theta^d": 1.0,
+          "beats_baseline_at_d": true,
+          "formula": "L1 >= L2 for the nonprincipal Fourier vector => (L1/L2)^(1/d) >= 1",
+          "lower_bound_by_d": 1.0,
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": true
+        },
+        "d7": {
+          "asymptotic_root_at_M=theta^d": 1.0,
+          "beats_baseline_at_d": true,
+          "formula": "L1 >= L2 for the nonprincipal Fourier vector => (L1/L2)^(1/d) >= 1",
+          "lower_bound_by_d": 1.0,
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": true
+        }
+      },
+      "values_chiral_only_d6_alternative": {
+        "d4": 2.3510085214950642,
+        "d5": 2.369588713571517,
+        "d6": 2.5046618889218424,
+        "d7": 2.3269749562075788
+      },
+      "values_primary_all_corrected_codes": {
+        "d4": 2.3510085214950642,
+        "d5": 2.369588713571517,
+        "d6": 2.504186899554846,
+        "d7": 2.3269749562075788
+      }
+    },
+    "heavy_b1_mass_fraction": {
+      "argmin_code_chiral_only": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3686_d7"
+      },
+      "argmin_code_primary": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3686_d7"
+      },
+      "automatic_baseline_beat": null,
+      "baseline_local_decay": {
+        "d4": 0.033735943356934604,
+        "d5": 0.014458261438686257,
+        "d6": 0.0061963977594369675,
+        "d7": 0.0026555990397587
+      },
+      "beats_baseline_strict_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "classification_group": "auxiliary",
+      "classification_reason": "",
+      "closest_closed_buckets": [],
+      "definition": "",
+      "ols_log_linear_fit_roots": {
+        "intercept": 0.07554326123693239,
+        "n_points": 4,
+        "r_squared": 0.9031700913553846,
+        "rate_exp_slope": 0.9310331903024784,
+        "rate_over_local_root_3_over_7": 2.1724107773724497,
+        "residual_sum_squares": 0.0027374127355030333,
+        "slope_log_per_dimension": -0.07146035217674276,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "ols_log_linear_fit_values": {
+        "intercept": 2.070429184679572,
+        "n_points": 4,
+        "r_squared": 0.9641609407361534,
+        "rate_exp_slope": 0.49155996891265014,
+        "rate_over_local_root_3_over_7": 1.1469732607961838,
+        "residual_sum_squares": 0.09373533785977858,
+        "slope_log_per_dimension": -0.7101713348079711,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "per_coordinate_roots": {
+        "d4": 0.801268571271168,
+        "d5": 0.7810606557998819,
+        "d6": 0.6779050274663785,
+        "d7": 0.6619633655797343
+      },
+      "per_d_root_gt_3over7_all_d": true,
+      "per_d_root_gt_3over7_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "ratio_value_over_baseline": {
+        "d4": 12.218547314537398,
+        "d5": 20.105169328602617,
+        "d6": 15.662960046969875,
+        "d7": 20.97370641302687
+      },
+      "required_by_assignment": false,
+      "root_over_local_root_3over7": {
+        "d4": 1.8696266662993921,
+        "d5": 1.8224748635330579,
+        "d6": 1.5817783974215498,
+        "d7": 1.5445811863527135
+      },
+      "universal_lower_bound_beats_baseline_all_d": null,
+      "universal_lower_bounds": null,
+      "values_chiral_only_d6_alternative": {
+        "d4": 0.4122042201072591,
+        "d5": 0.2906857944219929,
+        "d6": 0.09705393054119488,
+        "d7": 0.05569775461061505
+      },
+      "values_primary_all_corrected_codes": {
+        "d4": 0.4122042201072591,
+        "d5": 0.2906857944219929,
+        "d6": 0.09705393054119488,
+        "d7": 0.05569775461061505
+      }
+    },
+    "heavy_rank": {
+      "argmin_code_chiral_only": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3670_d7"
+      },
+      "argmin_code_primary": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3670_d7"
+      },
+      "automatic_baseline_beat": false,
+      "baseline_local_decay": {
+        "d4": 0.033735943356934604,
+        "d5": 0.014458261438686257,
+        "d6": 0.0061963977594369675,
+        "d7": 0.0026555990397587
+      },
+      "beats_baseline_strict_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "classification_group": "saturated_discrete_artifact",
+      "classification_reason": "Records are saturated at rank/d = 1 (full F7 rank d/d), which trivially exceeds (3/7)^d. R1 refutes universal full rank (F7-subspace codes have rank 2/5, 3/7, etc.); it is a discrete finite-record property, not an obstruction margin.",
+      "closest_closed_buckets": [
+        18
+      ],
+      "definition": "rank_{F7}{chi : b(chi)=1 and |xhat(chi)|/M >= 0.25} / d",
+      "ols_log_linear_fit_roots": {
+        "intercept": 0.0,
+        "n_points": 4,
+        "r_squared": 1.0,
+        "rate_exp_slope": 1.0,
+        "rate_over_local_root_3_over_7": 2.3333333333333335,
+        "residual_sum_squares": 0.0,
+        "slope_log_per_dimension": 0.0,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "ols_log_linear_fit_values": {
+        "intercept": 0.0,
+        "n_points": 4,
+        "r_squared": 1.0,
+        "rate_exp_slope": 1.0,
+        "rate_over_local_root_3_over_7": 2.3333333333333335,
+        "residual_sum_squares": 0.0,
+        "slope_log_per_dimension": 0.0,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "per_coordinate_roots": {
+        "d4": 1.0,
+        "d5": 1.0,
+        "d6": 1.0,
+        "d7": 1.0
+      },
+      "per_d_root_gt_3over7_all_d": true,
+      "per_d_root_gt_3over7_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "ratio_value_over_baseline": {
+        "d4": 29.64197530864198,
+        "d5": 69.16460905349797,
+        "d6": 161.38408779149523,
+        "d7": 376.562871513489
+      },
+      "required_by_assignment": true,
+      "root_over_local_root_3over7": {
+        "d4": 2.3333333333333335,
+        "d5": 2.3333333333333335,
+        "d6": 2.3333333333333335,
+        "d7": 2.3333333333333335
+      },
+      "universal_lower_bound_beats_baseline_all_d": null,
+      "universal_lower_bounds": null,
+      "values_chiral_only_d6_alternative": {
+        "d4": 1.0,
+        "d5": 1.0,
+        "d6": 1.0,
+        "d7": 1.0
+      },
+      "values_primary_all_corrected_codes": {
+        "d4": 1.0,
+        "d5": 1.0,
+        "d6": 1.0,
+        "d7": 1.0
+      }
+    },
+    "ipr": {
+      "argmin_code_chiral_only": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3686_d7"
+      },
+      "argmin_code_primary": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3686_d7"
+      },
+      "automatic_baseline_beat": true,
+      "baseline_local_decay": {
+        "d4": 0.033735943356934604,
+        "d5": 0.014458261438686257,
+        "d6": 0.0061963977594369675,
+        "d7": 0.0026555990397587
+      },
+      "beats_baseline_strict_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "classification_group": "automatic_normalization_beat",
+      "classification_reason": "Raw IPR >= 1/(7^d-1) for every distribution, so the P3-IPR margin >= (7^d-1)^(-1/d) ~ 1/7, which already exceeds (3/7)^d for d>=3; the gate beat is a normalization artifact. Raw IPR itself is BELOW (3/7)^d at d=4..7, showing the root rescaling drives the pass.",
+      "closest_closed_buckets": [
+        18,
+        21
+      ],
+      "definition": "Round-1 P3-IPR margin: (sum_{chi!=0} p(chi)^2)^{1/d} with p(chi)=|xhat(chi)|^2/sum_{chi'!=0}|xhat(chi')|^2 (raw IPR is auxiliary `ipr_raw`)",
+      "ols_log_linear_fit_roots": {
+        "intercept": -0.4509591561810625,
+        "n_points": 4,
+        "r_squared": 0.9379287362318482,
+        "rate_exp_slope": 1.039594893998271,
+        "rate_over_local_root_3_over_7": 2.4257214193292995,
+        "residual_sum_squares": 0.0004989423992842591,
+        "slope_log_per_dimension": 0.03883111226704883,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "ols_log_linear_fit_values": {
+        "intercept": -1.1033336977361745,
+        "n_points": 4,
+        "r_squared": 0.252860271876847,
+        "rate_exp_slope": 0.9724305119372901,
+        "rate_over_local_root_3_over_7": 2.269004527853677,
+        "residual_sum_squares": 0.011546803473079102,
+        "slope_log_per_dimension": -0.027956659063205703,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "per_coordinate_roots": {
+        "d4": 0.7369497082331499,
+        "d5": 0.7879267282504661,
+        "d6": 0.7976570347145941,
+        "d7": 0.8353622679694569
+      },
+      "per_d_root_gt_3over7_all_d": true,
+      "per_d_root_gt_3over7_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "ratio_value_over_baseline": {
+        "d4": 8.74296110166618,
+        "d5": 21.00453595863617,
+        "d6": 41.56788327682619,
+        "d7": 106.89600673297213
+      },
+      "required_by_assignment": true,
+      "root_over_local_root_3over7": {
+        "d4": 1.7195493192106832,
+        "d5": 1.8384956992510875,
+        "d6": 1.8611997476673865,
+        "d7": 1.9491786252620662
+      },
+      "universal_lower_bound_beats_baseline_all_d": true,
+      "universal_lower_bounds": {
+        "d4": {
+          "asymptotic_root_at_M=theta^d": 1.0,
+          "beats_baseline_at_d": true,
+          "formula": "raw IPR >= 1/(7^d-1) => (raw IPR)^(1/d) >= (7^d-1)^(-1/d)",
+          "lower_bound_by_d": 0.14287202148493997,
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": true
+        },
+        "d5": {
+          "asymptotic_root_at_M=theta^d": 1.0,
+          "beats_baseline_at_d": true,
+          "formula": "raw IPR >= 1/(7^d-1) => (raw IPR)^(1/d) >= (7^d-1)^(-1/d)",
+          "lower_bound_by_d": 0.14285884288978395,
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": true
+        },
+        "d6": {
+          "asymptotic_root_at_M=theta^d": 1.0,
+          "beats_baseline_at_d": true,
+          "formula": "raw IPR >= 1/(7^d-1) => (raw IPR)^(1/d) >= (7^d-1)^(-1/d)",
+          "lower_bound_by_d": 0.14285734523575946,
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": true
+        },
+        "d7": {
+          "asymptotic_root_at_M=theta^d": 1.0,
+          "beats_baseline_at_d": true,
+          "formula": "raw IPR >= 1/(7^d-1) => (raw IPR)^(1/d) >= (7^d-1)^(-1/d)",
+          "lower_bound_by_d": 0.14285716763809228,
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": true
+        }
+      },
+      "values_chiral_only_d6_alternative": {
+        "d4": 0.29495204049769286,
+        "d5": 0.3036890722882482,
+        "d6": 0.2575711388010632,
+        "d7": 0.2838729328341203
+      },
+      "values_primary_all_corrected_codes": {
+        "d4": 0.29495204049769286,
+        "d5": 0.3036890722882482,
+        "d6": 0.2575711388010632,
+        "d7": 0.2838729328341203
+      }
+    },
+    "ipr_raw": {
+      "argmin_code_chiral_only": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3686_d7"
+      },
+      "argmin_code_primary": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3686_d7"
+      },
+      "automatic_baseline_beat": null,
+      "baseline_local_decay": {
+        "d4": 0.033735943356934604,
+        "d5": 0.014458261438686257,
+        "d6": 0.0061963977594369675,
+        "d7": 0.0026555990397587
+      },
+      "beats_baseline_strict_by_d": {
+        "d4": false,
+        "d5": false,
+        "d6": false,
+        "d7": false
+      },
+      "classification_group": "auxiliary",
+      "classification_reason": "",
+      "closest_closed_buckets": [],
+      "definition": "",
+      "ols_log_linear_fit_roots": {
+        "intercept": -1.1033336977361745,
+        "n_points": 4,
+        "r_squared": 0.252860271876847,
+        "rate_exp_slope": 0.9724305119372901,
+        "rate_over_local_root_3_over_7": 2.269004527853677,
+        "residual_sum_squares": 0.011546803473079102,
+        "slope_log_per_dimension": -0.027956659063205703,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "ols_log_linear_fit_values": {
+        "intercept": 0.7359000496294641,
+        "n_points": 4,
+        "r_squared": 0.9625096104198672,
+        "rate_exp_slope": 0.24727625704992998,
+        "rate_over_local_root_3_over_7": 0.5769779331165034,
+        "residual_sum_squares": 0.38021791095010204,
+        "slope_log_per_dimension": -1.3972491177580735,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "per_coordinate_roots": {
+        "d4": 0.29495204049769286,
+        "d5": 0.3036890722882482,
+        "d6": 0.2575711388010632,
+        "d7": 0.2838729328341203
+      },
+      "per_d_root_gt_3over7_all_d": false,
+      "per_d_root_gt_3over7_by_d": {
+        "d4": false,
+        "d5": false,
+        "d6": false,
+        "d7": false
+      },
+      "ratio_value_over_baseline": {
+        "d4": 0.2243431229560204,
+        "d5": 0.17866099605226418,
+        "d6": 0.047124190233113636,
+        "d7": 0.0559378010491463
+      },
+      "required_by_assignment": false,
+      "root_over_local_root_3over7": {
+        "d4": 0.68822142782795,
+        "d5": 0.7086078353392459,
+        "d6": 0.6009993238691475,
+        "d7": 0.6623701766129474
+      },
+      "universal_lower_bound_beats_baseline_all_d": null,
+      "universal_lower_bounds": null,
+      "values_chiral_only_d6_alternative": {
+        "d4": 0.007568426888562119,
+        "d5": 0.0025831273898197287,
+        "d6": 0.0002920002267757468,
+        "d7": 0.0001485483707523261
+      },
+      "values_primary_all_corrected_codes": {
+        "d4": 0.007568426888562119,
+        "d5": 0.0025831273898197287,
+        "d6": 0.0002920002267757468,
+        "d7": 0.0001485483707523261
+      }
+    },
+    "l4_nonprincipal": {
+      "argmin_code_chiral_only": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3686_d7"
+      },
+      "argmin_code_primary": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3686_d7"
+      },
+      "automatic_baseline_beat": true,
+      "baseline_local_decay": {
+        "d4": 0.033735943356934604,
+        "d5": 0.014458261438686257,
+        "d6": 0.0061963977594369675,
+        "d7": 0.0026555990397587
+      },
+      "beats_baseline_strict_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "classification_group": "automatic_normalization_beat",
+      "classification_reason": "Cauchy-Schwarz on the 7^d-1 nonprincipal modes gives >= (n-M)^2/((n-1)M^2), root -> 7/theta^2 = 0.636 > 3/7 at record-like M; Bucket 12 already closes pure L4/additive-energy Cauchy-Schwarz.",
+      "closest_closed_buckets": [
+        12,
+        18
+      ],
+      "definition": "sum_{chi != 0} |xhat(chi)|^4 / M^4  (= L4_total - 1)",
+      "ols_log_linear_fit_roots": {
+        "intercept": 0.38955574183535024,
+        "n_points": 4,
+        "r_squared": 0.1891719139779776,
+        "rate_exp_slope": 0.9799769331540497,
+        "rate_over_local_root_3_over_7": 2.286612844026116,
+        "residual_sum_squares": 0.008767437233507315,
+        "slope_log_per_dimension": -0.020226245192441622,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "ols_log_linear_fit_values": {
+        "intercept": 0.5093043883632131,
+        "n_points": 4,
+        "r_squared": 0.3569682906969792,
+        "rate_exp_slope": 1.1985514725970197,
+        "rate_over_local_root_3_over_7": 2.7966201027263793,
+        "residual_sum_squares": 0.2954441962335848,
+        "slope_log_per_dimension": 0.18111372148532767,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "per_coordinate_roots": {
+        "d4": 1.359069150743458,
+        "d5": 1.3897077020240813,
+        "d6": 1.2121706231568596,
+        "d7": 1.329681528157505
+      },
+      "per_d_root_gt_3over7_all_d": true,
+      "per_d_root_gt_3over7_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "ratio_value_over_baseline": {
+        "d4": 101.12845204828437,
+        "d5": 358.5099791566589,
+        "d6": 511.9684990477638,
+        "d7": 2767.393689796621
+      },
+      "required_by_assignment": true,
+      "root_over_local_root_3over7": {
+        "d4": 3.1711613517347357,
+        "d5": 3.2426513047228567,
+        "d6": 2.8283981206993394,
+        "d7": 3.1025902323675116
+      },
+      "universal_lower_bound_beats_baseline_all_d": true,
+      "universal_lower_bounds": {
+        "d4": {
+          "asymptotic_root_at_M=theta^d": 0.6359638059755858,
+          "beats_baseline_at_d": true,
+          "formula": "(7^d - M)^2 / ((7^d - 1) M^2) from Cauchy-Schwarz on nonprincipal |xhat|^2",
+          "lower_bound_by_d": 0.18782325245770462,
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": true
+        },
+        "d5": {
+          "asymptotic_root_at_M=theta^d": 0.6359638059755858,
+          "beats_baseline_at_d": true,
+          "formula": "(7^d - M)^2 / ((7^d - 1) M^2) from Cauchy-Schwarz on nonprincipal |xhat|^2",
+          "lower_bound_by_d": 0.11940077307531546,
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": true
+        },
+        "d6": {
+          "asymptotic_root_at_M=theta^d": 0.6359638059755858,
+          "beats_baseline_at_d": true,
+          "formula": "(7^d - M)^2 / ((7^d - 1) M^2) from Cauchy-Schwarz on nonprincipal |xhat|^2",
+          "lower_bound_by_d": 0.092345298811494,
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": true
+        },
+        "d7": {
+          "asymptotic_root_at_M=theta^d": 0.6359638059755858,
+          "beats_baseline_at_d": true,
+          "formula": "(7^d - M)^2 / ((7^d - 1) M^2) from Cauchy-Schwarz on nonprincipal |xhat|^2",
+          "lower_bound_by_d": 0.060073066778969904,
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": true
+        }
+      },
+      "values_chiral_only_d6_alternative": {
+        "d4": 3.4116637300753987,
+        "d5": 5.183431007024936,
+        "d6": 3.172360460401871,
+        "d7": 7.349088025258193
+      },
+      "values_primary_all_corrected_codes": {
+        "d4": 3.4116637300753987,
+        "d5": 5.183431007024936,
+        "d6": 3.172360460401871,
+        "d7": 7.349088025258193
+      }
+    },
+    "s3_eff": {
+      "argmin_code_chiral_only": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3686_d7"
+      },
+      "argmin_code_primary": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3686_d7"
+      },
+      "automatic_baseline_beat": false,
+      "baseline_local_decay": {
+        "d4": 0.033735943356934604,
+        "d5": 0.014458261438686257,
+        "d6": 0.0061963977594369675,
+        "d7": 0.0026555990397587
+      },
+      "beats_baseline_strict_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "classification_group": "nonautomatic_excess_finite_numerical",
+      "classification_reason": "No normalization lower bound above baseline; S3_eff decays (OLS rate ~0.60) yet stays above (3/7)^d on d=4..7. Bucket 22: raw phase-frustration/3-point bounds fail because S3_abs outgrows S3_tot; values are finite record artifacts.",
+      "closest_closed_buckets": [
+        22,
+        18
+      ],
+      "definition": "S3 / S3_abs with S3=7^{2d} M and S3_abs=sum_{a+b+c=0}|xhat(a)||xhat(b)||xhat(c)| (cyclic convolution)",
+      "ols_log_linear_fit_roots": {
+        "intercept": -0.1261522136220156,
+        "n_points": 4,
+        "r_squared": 0.4345755273839029,
+        "rate_exp_slope": 0.9642853369867778,
+        "rate_over_local_root_3_over_7": 2.249999119635815,
+        "residual_sum_squares": 0.008604368929555737,
+        "slope_log_per_dimension": -0.03636803544392261,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "ols_log_linear_fit_values": {
+        "intercept": 0.934804793724743,
+        "n_points": 4,
+        "r_squared": 0.8201892314047087,
+        "rate_exp_slope": 0.603863935295597,
+        "rate_over_local_root_3_over_7": 1.4090158490230598,
+        "residual_sum_squares": 0.27888989546626564,
+        "slope_log_per_dimension": -0.5044063791144348,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "per_coordinate_roots": {
+        "d4": 0.7701515104117413,
+        "d5": 0.7521076257743903,
+        "d6": 0.655758608757728,
+        "d7": 0.7141235878257137
+      },
+      "per_d_root_gt_3over7_all_d": true,
+      "per_d_root_gt_3over7_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "ratio_value_over_baseline": {
+        "d4": 10.428259437161056,
+        "d5": 16.645003353114404,
+        "d6": 12.832897218209853,
+        "d7": 35.66573224497607
+      },
+      "required_by_assignment": true,
+      "root_over_local_root_3over7": {
+        "d4": 1.79702019096073,
+        "d5": 1.7549177934735773,
+        "d6": 1.5301034204346986,
+        "d7": 1.666288371593332
+      },
+      "universal_lower_bound_beats_baseline_all_d": false,
+      "universal_lower_bounds": {
+        "d4": {
+          "asymptotic_root_at_M=theta^d": null,
+          "beats_baseline_at_d": false,
+          "formula": "trivial lower bound 0 (no normalization lower bound above baseline)",
+          "lower_bound_by_d": 0.0,
+          "root_of_lower_bound_gt_3over7": false,
+          "universal_for_all_codes": false
+        },
+        "d5": {
+          "asymptotic_root_at_M=theta^d": null,
+          "beats_baseline_at_d": false,
+          "formula": "trivial lower bound 0 (no normalization lower bound above baseline)",
+          "lower_bound_by_d": 0.0,
+          "root_of_lower_bound_gt_3over7": false,
+          "universal_for_all_codes": false
+        },
+        "d6": {
+          "asymptotic_root_at_M=theta^d": null,
+          "beats_baseline_at_d": false,
+          "formula": "trivial lower bound 0 (no normalization lower bound above baseline)",
+          "lower_bound_by_d": 0.0,
+          "root_of_lower_bound_gt_3over7": false,
+          "universal_for_all_codes": false
+        },
+        "d7": {
+          "asymptotic_root_at_M=theta^d": null,
+          "beats_baseline_at_d": false,
+          "formula": "trivial lower bound 0 (no normalization lower bound above baseline)",
+          "lower_bound_by_d": 0.0,
+          "root_of_lower_bound_gt_3over7": false,
+          "universal_for_all_codes": false
+        }
+      },
+      "values_chiral_only_d6_alternative": {
+        "d4": 0.35180716968348413,
+        "d5": 0.24065781012713744,
+        "d6": 0.07951773557000043,
+        "d7": 0.09471388430204936
+      },
+      "values_primary_all_corrected_codes": {
+        "d4": 0.35180716968348413,
+        "d5": 0.24065781012713744,
+        "d6": 0.07951773557000043,
+        "d7": 0.09471388430204936
+      }
+    },
+    "shearer_bregman_tc_per_coord": {
+      "argmin_code_chiral_only": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3686_d7"
+      },
+      "argmin_code_primary": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_cycle2",
+        "d7": "M3686_d7"
+      },
+      "automatic_baseline_beat": false,
+      "baseline_local_decay": {
+        "d4": 0.033735943356934604,
+        "d5": 0.014458261438686257,
+        "d6": 0.0061963977594369675,
+        "d7": 0.0026555990397587
+      },
+      "beats_baseline_strict_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "classification_group": "nonautomatic_excess_finite_numerical",
+      "classification_reason": "Shearer gives only tau>=0, so the baseline beat is not forced; however universal positive TC is refuted by product codes I={0,2,4}^d (M=3^d, TC=0 exactly, tau=0), so only a capacity-regime lower bound could help. Recorded tau values track the entropy_clique slack (marginals nearly uniform) and are finite record diagnostics; no all-d proof.",
+      "closest_closed_buckets": [
+        7,
+        18
+      ],
+      "definition": "new T-4 margin (p3-w06 T4-SHEARER-TC-1118): tau_d(I)=TC(U)/d, U=X-V mod 7 with X uniform on I and V uniform on {0,1}^d independent; TC(U)=sum_i H(U_i)-log(M)-d log2, q_{U_i}(u)=(n_i(u)+n_i(u+1))/(2M) (nats)",
+      "ols_log_linear_fit_roots": {
+        "intercept": -0.9726841133672197,
+        "n_points": 4,
+        "r_squared": 0.9805999964050296,
+        "rate_exp_slope": 1.0929826798582751,
+        "rate_over_local_root_3_over_7": 2.550292919669309,
+        "residual_sum_squares": 0.0007819602750413354,
+        "slope_log_per_dimension": 0.08891036264457755,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "ols_log_linear_fit_values": {
+        "intercept": -2.528114944112115,
+        "n_points": 4,
+        "r_squared": 0.005778067474736304,
+        "rate_exp_slope": 0.9961943044298583,
+        "rate_over_local_root_3_over_7": 2.324453377003003,
+        "residual_sum_squares": 0.012508183490007277,
+        "slope_log_per_dimension": -0.00381295565516373,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "per_coordinate_roots": {
+        "d4": 0.5353315414111829,
+        "d5": 0.590072241944423,
+        "d6": 0.6590295837576997,
+        "d7": 0.6939590710553377
+      },
+      "per_d_root_gt_3over7_all_d": true,
+      "per_d_root_gt_3over7_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "ratio_value_over_baseline": {
+        "d4": 2.4344366140043725,
+        "d5": 4.947773977472772,
+        "d6": 13.221787548605441,
+        "d7": 29.185994483601796
+      },
+      "required_by_assignment": false,
+      "root_over_local_root_3over7": {
+        "d4": 1.2491069299594268,
+        "d5": 1.3768352312036538,
+        "d6": 1.5377356954346328,
+        "d7": 1.6192378324624548
+      },
+      "universal_lower_bound_beats_baseline_all_d": false,
+      "universal_lower_bounds": {
+        "d4": {
+          "asymptotic_root_at_M=theta^d": null,
+          "beats_baseline_at_d": false,
+          "formula": "Shearer gives only TC >= 0; universal positive TC lower bound is refuted by product codes I={0,2,4}^d (M=3^d, TC=0, tau=0)",
+          "lower_bound_by_d": 0.0,
+          "root_of_lower_bound_gt_3over7": false,
+          "universal_for_all_codes": false
+        },
+        "d5": {
+          "asymptotic_root_at_M=theta^d": null,
+          "beats_baseline_at_d": false,
+          "formula": "Shearer gives only TC >= 0; universal positive TC lower bound is refuted by product codes I={0,2,4}^d (M=3^d, TC=0, tau=0)",
+          "lower_bound_by_d": 0.0,
+          "root_of_lower_bound_gt_3over7": false,
+          "universal_for_all_codes": false
+        },
+        "d6": {
+          "asymptotic_root_at_M=theta^d": null,
+          "beats_baseline_at_d": false,
+          "formula": "Shearer gives only TC >= 0; universal positive TC lower bound is refuted by product codes I={0,2,4}^d (M=3^d, TC=0, tau=0)",
+          "lower_bound_by_d": 0.0,
+          "root_of_lower_bound_gt_3over7": false,
+          "universal_for_all_codes": false
+        },
+        "d7": {
+          "asymptotic_root_at_M=theta^d": null,
+          "beats_baseline_at_d": false,
+          "formula": "Shearer gives only TC >= 0; universal positive TC lower bound is refuted by product codes I={0,2,4}^d (M=3^d, TC=0, tau=0)",
+          "lower_bound_by_d": 0.0,
+          "root_of_lower_bound_gt_3over7": false,
+          "universal_for_all_codes": false
+        }
+      },
+      "values_chiral_only_d6_alternative": {
+        "d4": 0.08212801571609918,
+        "d5": 0.0715362097058299,
+        "d6": 0.08218899396220121,
+        "d7": 0.07750629892505564
+      },
+      "values_primary_all_corrected_codes": {
+        "d4": 0.08212801571609918,
+        "d5": 0.0715362097058299,
+        "d6": 0.08192745474193035,
+        "d7": 0.07750629892505564
+      }
+    },
+    "sixth_moment": {
+      "argmin_code_chiral_only": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3686_d7"
+      },
+      "argmin_code_primary": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3686_d7"
+      },
+      "automatic_baseline_beat": false,
+      "baseline_local_decay": {
+        "d4": 0.033735943356934604,
+        "d5": 0.014458261438686257,
+        "d6": 0.0061963977594369675,
+        "d7": 0.0026555990397587
+      },
+      "beats_baseline_strict_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "classification_group": "nonautomatic_excess_finite_numerical",
+      "classification_reason": "Power-mean universal lower bound has root 7/theta^3 = 0.192 < 3/7, so the recorded excess is not forced by normalization. It is a finite record statistic (non-monotone d5->d6->d7) with no coupled global inequality; Bucket 12 additive-energy/L4 route is closed.",
+      "closest_closed_buckets": [
+        12,
+        22
+      ],
+      "definition": "sum_{chi != 0} |xhat(chi)|^6 / M^6",
+      "ols_log_linear_fit_roots": {
+        "intercept": 0.09181476977784729,
+        "n_points": 4,
+        "r_squared": 0.09319794300604578,
+        "rate_exp_slope": 0.9870910206097169,
+        "rate_over_local_root_3_over_7": 2.303212381422673,
+        "residual_sum_squares": 0.00821290270232038,
+        "slope_log_per_dimension": -0.01299302433787627,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "ols_log_linear_fit_values": {
+        "intercept": 0.33990433670137377,
+        "n_points": 4,
+        "r_squared": 0.03560936711718865,
+        "rate_exp_slope": 0.9565706663944796,
+        "rate_over_local_root_3_over_7": 2.2319982215871192,
+        "residual_sum_squares": 0.2669541385082791,
+        "slope_log_per_dimension": -0.044400612648421114,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "per_coordinate_roots": {
+        "d4": 1.0287177387713002,
+        "d5": 1.0813475987804637,
+        "d6": 0.9471749312696984,
+        "d7": 1.029592272764508
+      },
+      "per_d_root_gt_3over7_all_d": true,
+      "per_d_root_gt_3over7_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "ratio_value_over_baseline": {
+        "d4": 33.19648155549012,
+        "d5": 102.26111587499281,
+        "d6": 116.53110979813869,
+        "d7": 461.84305612742173
+      },
+      "required_by_assignment": true,
+      "root_over_local_root_3over7": {
+        "d4": 2.4003413904663673,
+        "d5": 2.5231443971544154,
+        "d6": 2.2100748396292964,
+        "d7": 2.402381969783852
+      },
+      "universal_lower_bound_beats_baseline_all_d": false,
+      "universal_lower_bounds": {
+        "d4": {
+          "asymptotic_root_at_M=theta^d": 0.1916900539506226,
+          "beats_baseline_at_d": false,
+          "formula": "(7^d-M)^3/((7^d-1)^2 M^3) from power mean on nonprincipal |xhat|^2",
+          "lower_bound_by_d": 0.0016615691276447404,
+          "root_of_lower_bound_gt_3over7": false,
+          "universal_for_all_codes": true
+        },
+        "d5": {
+          "asymptotic_root_at_M=theta^d": 0.1916900539506226,
+          "beats_baseline_at_d": false,
+          "formula": "(7^d-M)^3/((7^d-1)^2 M^3) from power mean on nonprincipal |xhat|^2",
+          "lower_bound_by_d": 0.00031825741315272217,
+          "root_of_lower_bound_gt_3over7": false,
+          "universal_for_all_codes": true
+        },
+        "d6": {
+          "asymptotic_root_at_M=theta^d": 0.1916900539506226,
+          "beats_baseline_at_d": false,
+          "formula": "(7^d-M)^3/((7^d-1)^2 M^3) from power mean on nonprincipal |xhat|^2",
+          "lower_bound_by_d": 8.181443057786376e-05,
+          "root_of_lower_bound_gt_3over7": false,
+          "universal_for_all_codes": true
+        },
+        "d7": {
+          "asymptotic_root_at_M=theta^d": 0.1916900539506226,
+          "beats_baseline_at_d": false,
+          "formula": "(7^d-M)^3/((7^d-1)^2 M^3) from power mean on nonprincipal |xhat|^2",
+          "lower_bound_by_d": 1.6224705742979457e-05,
+          "root_of_lower_bound_gt_3over7": false,
+          "universal_for_all_codes": true
+        }
+      },
+      "values_chiral_only_d6_alternative": {
+        "d4": 1.1199146214055389,
+        "d5": 1.4785179483324355,
+        "d6": 0.7220731076578898,
+        "d7": 1.2264699763712046
+      },
+      "values_primary_all_corrected_codes": {
+        "d4": 1.1199146214055389,
+        "d5": 1.4785179483324355,
+        "d6": 0.7220731076578898,
+        "d7": 1.2264699763712046
+      }
+    },
+    "size_entropy": {
+      "argmin_code_chiral_only": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3686_d7"
+      },
+      "argmin_code_primary": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3686_d7"
+      },
+      "automatic_baseline_beat": true,
+      "baseline_local_decay": {
+        "d4": 0.033735943356934604,
+        "d5": 0.014458261438686257,
+        "d6": 0.0061963977594369675,
+        "d7": 0.0026555990397587
+      },
+      "beats_baseline_strict_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "classification_group": "automatic_normalization_beat",
+      "classification_reason": "Since M <= theta(C7)^d for every independent set, size_entropy >= log(7/theta) = 0.7467 is O(1), while (3/7)^d -> 0; it is a code-size diagnostic, not an obstruction. Proving a lower bound on it would only lower-bound M (wrong direction for an upper bound).",
+      "closest_closed_buckets": [
+        27,
+        18
+      ],
+      "definition": "log 7 - log(M)/d",
+      "ols_log_linear_fit_roots": {
+        "intercept": -0.09949241906916712,
+        "n_points": 4,
+        "r_squared": 0.9816479949050427,
+        "rate_exp_slope": 1.0092083005107346,
+        "rate_over_local_root_3_over_7": 2.354819367858381,
+        "residual_sum_squares": 7.853673726693904e-06,
+        "slope_log_per_dimension": 0.009166162593128382,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "ols_log_linear_fit_values": {
+        "intercept": -0.2608082194093303,
+        "n_points": 4,
+        "r_squared": 0.0067431621682759735,
+        "rate_exp_slope": 1.0004244602782273,
+        "rate_over_local_root_3_over_7": 2.334323740649197,
+        "residual_sum_squares": 0.00013263488471478723,
+        "slope_log_per_dimension": 0.00042437022044637397,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "per_coordinate_roots": {
+        "d4": 0.9383789922053195,
+        "d5": 0.9477938064481379,
+        "d6": 0.9586193110581258,
+        "d7": 0.96383691019052
+      },
+      "per_d_root_gt_3over7_all_d": true,
+      "per_d_root_gt_3over7_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "ratio_value_over_baseline": {
+        "d4": 22.983716034574005,
+        "d5": 52.89970600461736,
+        "d6": 125.23846976322135,
+        "d7": 290.9794859935373
+      },
+      "required_by_assignment": true,
+      "root_over_local_root_3over7": {
+        "d4": 2.1895509818124124,
+        "d5": 2.211518881712322,
+        "d6": 2.23677839246896,
+        "d7": 2.2489527904445468
+      },
+      "universal_lower_bound_beats_baseline_all_d": true,
+      "universal_lower_bounds": {
+        "d4": {
+          "asymptotic_root_at_M=theta^d": 1.0,
+          "beats_baseline_at_d": true,
+          "formula": "log(7/theta(C7)) for any independent set (M <= theta(C7)^d by Lovasz theta multiplicativity)",
+          "lower_bound_by_d": 0.7466482614752551,
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": true
+        },
+        "d5": {
+          "asymptotic_root_at_M=theta^d": 1.0,
+          "beats_baseline_at_d": true,
+          "formula": "log(7/theta(C7)) for any independent set (M <= theta(C7)^d by Lovasz theta multiplicativity)",
+          "lower_bound_by_d": 0.7466482614752551,
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": true
+        },
+        "d6": {
+          "asymptotic_root_at_M=theta^d": 1.0,
+          "beats_baseline_at_d": true,
+          "formula": "log(7/theta(C7)) for any independent set (M <= theta(C7)^d by Lovasz theta multiplicativity)",
+          "lower_bound_by_d": 0.7466482614752551,
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": true
+        },
+        "d7": {
+          "asymptotic_root_at_M=theta^d": 1.0,
+          "beats_baseline_at_d": true,
+          "formula": "log(7/theta(C7)) for any independent set (M <= theta(C7)^d by Lovasz theta multiplicativity)",
+          "lower_bound_by_d": 0.7466482614752551,
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": true
+        }
+      },
+      "values_chiral_only_d6_alternative": {
+        "d4": 0.7753773422742583,
+        "d5": 0.764837779444399,
+        "d6": 0.7760273734361391,
+        "d7": 0.7727248435939178
+      },
+      "values_primary_all_corrected_codes": {
+        "d4": 0.7753773422742583,
+        "d5": 0.764837779444399,
+        "d6": 0.7760273734361391,
+        "d7": 0.7727248435939178
+      }
+    },
+    "slab3": {
+      "argmin_code_chiral_only": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3686_d7"
+      },
+      "argmin_code_primary": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3686_d7"
+      },
+      "automatic_baseline_beat": true,
+      "baseline_local_decay": {
+        "d4": 0.033735943356934604,
+        "d5": 0.014458261438686257,
+        "d6": 0.0061963977594369675,
+        "d7": 0.0026555990397587
+      },
+      "beats_baseline_strict_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "classification_group": "automatic_normalization_beat",
+      "classification_reason": "Pigeonhole over the 7 cyclic length-3 windows of any coordinate gives slab3 >= 3/7 for every probability distribution; the value is O(1) bounded while (3/7)^d -> 0, so the gate beat is automatic.",
+      "closest_closed_buckets": [
+        18,
+        22
+      ],
+      "definition": "max over coordinate j and cyclic window W={c,c+1,c+2} mod 7 of sum_{chi!=0, chi_j in W}|xhat(chi)|^2 / sum_{chi'!=0}|xhat(chi')|^2",
+      "ols_log_linear_fit_roots": {
+        "intercept": -0.3042713528736044,
+        "n_points": 4,
+        "r_squared": 0.9833372222960934,
+        "rate_exp_slope": 1.0285913104026467,
+        "rate_over_local_root_3_over_7": 2.4000463909395093,
+        "residual_sum_squares": 6.733043733668151e-05,
+        "slope_log_per_dimension": 0.02819020633801151,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "ols_log_linear_fit_values": {
+        "intercept": -0.8044811148061115,
+        "n_points": 4,
+        "r_squared": 0.03507266156436406,
+        "rate_exp_slope": 1.0034569020145725,
+        "rate_over_local_root_3_over_7": 2.3413994380340024,
+        "residual_sum_squares": 0.0016382149119233036,
+        "slope_log_per_dimension": 0.0034509406633908223,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "per_coordinate_roots": {
+        "d4": 0.8243140959339521,
+        "d5": 0.8486011998959593,
+        "d6": 0.8795370730009447,
+        "d7": 0.8947850660945927
+      },
+      "per_d_root_gt_3over7_all_d": true,
+      "per_d_root_gt_3over7_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "ratio_value_over_baseline": {
+        "d4": 13.68604762383269,
+        "d5": 30.437020304964463,
+        "d6": 74.7111826940826,
+        "d7": 172.92930140450514
+      },
+      "required_by_assignment": true,
+      "root_over_local_root_3over7": {
+        "d4": 1.9233995571792217,
+        "d5": 1.9800694664239051,
+        "d6": 2.052253170335538,
+        "d7": 2.0878318208873834
+      },
+      "universal_lower_bound_beats_baseline_all_d": true,
+      "universal_lower_bounds": {
+        "d4": {
+          "asymptotic_root_at_M=theta^d": 1.0,
+          "beats_baseline_at_d": true,
+          "formula": "3/7 by averaging the 7 cyclic length-3 windows of any coordinate",
+          "lower_bound_by_d": 0.42857142857142855,
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": true
+        },
+        "d5": {
+          "asymptotic_root_at_M=theta^d": 1.0,
+          "beats_baseline_at_d": true,
+          "formula": "3/7 by averaging the 7 cyclic length-3 windows of any coordinate",
+          "lower_bound_by_d": 0.42857142857142855,
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": true
+        },
+        "d6": {
+          "asymptotic_root_at_M=theta^d": 1.0,
+          "beats_baseline_at_d": true,
+          "formula": "3/7 by averaging the 7 cyclic length-3 windows of any coordinate",
+          "lower_bound_by_d": 0.42857142857142855,
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": true
+        },
+        "d7": {
+          "asymptotic_root_at_M=theta^d": 1.0,
+          "beats_baseline_at_d": true,
+          "formula": "3/7 by averaging the 7 cyclic length-3 windows of any coordinate",
+          "lower_bound_by_d": 0.42857142857142855,
+          "root_of_lower_bound_gt_3over7": true,
+          "universal_for_all_codes": true
+        }
+      },
+      "values_chiral_only_d6_alternative": {
+        "d4": 0.4617117274179291,
+        "d5": 0.4400663969837783,
+        "d6": 0.4629402050504993,
+        "d7": 0.45923088675594664
+      },
+      "values_primary_all_corrected_codes": {
+        "d4": 0.4617117274179291,
+        "d5": 0.4400663969837783,
+        "d6": 0.4629402050504993,
+        "d7": 0.45923088675594664
+      }
+    },
+    "spec_entropy_deficit": {
+      "argmin_code_chiral_only": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3686_d7"
+      },
+      "argmin_code_primary": {
+        "d4": "M108_d4",
+        "d5": "M367_d5",
+        "d6": "M1118_d6_chiral",
+        "d7": "M3686_d7"
+      },
+      "automatic_baseline_beat": false,
+      "baseline_local_decay": {
+        "d4": 0.033735943356934604,
+        "d5": 0.014458261438686257,
+        "d6": 0.0061963977594369675,
+        "d7": 0.0026555990397587
+      },
+      "beats_baseline_strict_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "classification_group": "nonautomatic_excess_finite_numerical",
+      "classification_reason": "Only D>=0 is universal, so the baseline beat is not a normalization artifact; D is a non-flatness diagnostic. Any all-d D>c>0 theorem would be a flat-spectrum/inverse-theorem statement (Bucket 18) blocked by the missing global inverse theorem and by R1/R2/36-T3.1 flat constructions.",
+      "closest_closed_buckets": [
+        18,
+        21
+      ],
+      "definition": "(log(7^d-1) - H(p))/d with p(chi)=|xhat(chi)|^2/sum_{chi'!=0}|xhat(chi')|^2 and H=-sum p log p (nats)",
+      "ols_log_linear_fit_roots": {
+        "intercept": -0.2225239162295318,
+        "n_points": 4,
+        "r_squared": 0.06115246410084163,
+        "rate_exp_slope": 1.0084321768923128,
+        "rate_over_local_root_3_over_7": 2.35300841274873,
+        "residual_sum_squares": 0.005412292816391269,
+        "slope_log_per_dimension": 0.00839682468045723,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "ols_log_linear_fit_values": {
+        "intercept": -0.3090271600364267,
+        "n_points": 4,
+        "r_squared": 0.2561456298296343,
+        "rate_exp_slope": 0.8884772338263476,
+        "rate_over_local_root_3_over_7": 2.0731135455948113,
+        "residual_sum_squares": 0.20302324340738687,
+        "slope_log_per_dimension": -0.11824625487119919,
+        "x_values": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "per_coordinate_roots": {
+        "d4": 0.8277135970047955,
+        "d5": 0.860446425194944,
+        "d6": 0.7928190160633256,
+        "d7": 0.8747534493331832
+      },
+      "per_d_root_gt_3over7_all_d": true,
+      "per_d_root_gt_3over7_by_d": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      },
+      "ratio_value_over_baseline": {
+        "d4": 13.91321509118345,
+        "d5": 32.62143785484555,
+        "d6": 40.07790963156843,
+        "d7": 147.58327475349134
+      },
+      "required_by_assignment": true,
+      "root_over_local_root_3over7": {
+        "d4": 1.9313317263445229,
+        "d5": 2.0077083254548693,
+        "d6": 1.8499110374810932,
+        "d7": 2.0410913817774277
+      },
+      "universal_lower_bound_beats_baseline_all_d": false,
+      "universal_lower_bounds": {
+        "d4": {
+          "asymptotic_root_at_M=theta^d": null,
+          "beats_baseline_at_d": false,
+          "formula": "trivial lower bound 0 (no normalization lower bound above baseline)",
+          "lower_bound_by_d": 0.0,
+          "root_of_lower_bound_gt_3over7": false,
+          "universal_for_all_codes": false
+        },
+        "d5": {
+          "asymptotic_root_at_M=theta^d": null,
+          "beats_baseline_at_d": false,
+          "formula": "trivial lower bound 0 (no normalization lower bound above baseline)",
+          "lower_bound_by_d": 0.0,
+          "root_of_lower_bound_gt_3over7": false,
+          "universal_for_all_codes": false
+        },
+        "d6": {
+          "asymptotic_root_at_M=theta^d": null,
+          "beats_baseline_at_d": false,
+          "formula": "trivial lower bound 0 (no normalization lower bound above baseline)",
+          "lower_bound_by_d": 0.0,
+          "root_of_lower_bound_gt_3over7": false,
+          "universal_for_all_codes": false
+        },
+        "d7": {
+          "asymptotic_root_at_M=theta^d": null,
+          "beats_baseline_at_d": false,
+          "formula": "trivial lower bound 0 (no normalization lower bound above baseline)",
+          "lower_bound_by_d": 0.0,
+          "root_of_lower_bound_gt_3over7": false,
+          "universal_for_all_codes": false
+        }
+      },
+      "values_chiral_only_d6_alternative": {
+        "d4": 0.46937543622901257,
+        "d5": 0.4716492770112136,
+        "d6": 0.2483386694439679,
+        "d7": 0.391922002719816
+      },
+      "values_primary_all_corrected_codes": {
+        "d4": 0.46937543622901257,
+        "d5": 0.4716492770112136,
+        "d6": 0.2483386694439679,
+        "d7": 0.391922002719816
+      }
+    }
+  },
+  "schema": "p3-w21-t4-scaling-table-v1",
+  "status": "numerical",
+  "theta_bound_claimed": false,
+  "verdict": "All 12 required margins exceed (3/7)^d at d=4..7 after the M=1118 correction, so all 12 have per-d root > 3/7. However 7 of them (bohr_linf, l4_nonprincipal, slab3, size_entropy, fourier_l1l2, ipr, collision) are forced above the baseline by elementary normalization/Parseval/pigeonhole or principal-mode bounds at record-like M, and heavy_rank is saturated at 1; these 8 cannot support a non-tautological all-d upper-bound theorem. Only spec_entropy_deficit, sixth_moment, s3_eff, b0_leakage have non-automatic excess above baseline; all four are finite-record numerical diagnostics, not all-d theorems, and their relevant standalone routes are closed/blocked in the Bucket 1-28 map. The new T-4 margin entropy_clique_slack_per_coordinate (T4-ENTROPY-FOURIER) equals size_entropy - log 2, is an algebraic shift of code size, has universal lower bound log(7/(2 theta(C7)))=0.0535010809, and is likewise automatic/non-tautological for the baseline beat. The new T-4 margin shearer_bregman_tc_per_coord (T4-SHEARER-TC-1118) also has per-d roots > 3/7 at d=4..7 (values ~0.072-0.082, rate ~1.005); it is non-automatic (Shearer gives only TC>=0 and product codes attain TC=0), but the observed values are finite record diagnostics close to the entropy-clique slack and prove no all-d bound. No Theta(C7) bound, no all-d theorem, and no proof-verified candidate is produced.",
+  "workstream": "t4_globald"
+}

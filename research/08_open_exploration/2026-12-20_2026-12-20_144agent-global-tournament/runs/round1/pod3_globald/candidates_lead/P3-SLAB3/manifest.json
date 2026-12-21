@@ -1,0 +1,25 @@
+{
+  "candidate_id": "P3-SLAB3",
+  "species": "species1",
+  "claim": "Finite-level global Fourier structure diagnostic only (not a Theta(C7) bound): on the canonical staged independent-set record codes, the per-dimension minimum over codes of the maximum over coordinates j=1..d and cyclic length-3 residue windows W_a={a,a+1,a+2} mod 7 (a=0..6) of the non-principal Fourier mass fraction sum_{chi!=0, chi_j in W_a} |xhat(chi)|^2 / sum_{chi!=0} |xhat(chi)|^2 equals 0.4617117274179291 (d=4, M=108), 0.4400663969837783 (d=5, M=367), 0.47404936703272404 (d=6, M=1109), and 0.45923088675594653 (d=7, min over M=3670 and M=3686). Every value is computed from the full 7^d spectrum, exceeds the flat-window reference 3/7 = 0.42857142857142855 and trivially beats the local-conditioning decay (3/7)^d; the margin is a structural concentration score, not an upper-bound certificate and no all-d theorem is claimed.",
+  "definitions": "For a code I subset Z_7^d with indicator x, compute the unnormalised DFT xhat(chi) = sum_{v in I} exp(-2*pi*i*chi.v/7) over ALL 7^d frequencies (numpy fftn). Let T = sum_{chi != 0} |xhat(chi)|^2 be the non-principal Fourier mass. For coordinate j in {1,...,d} and window start a in {0,...,6}, let W_a = {a, a+1, a+2} mod 7 and define m_{j,a}(I) = (sum_{chi != 0, chi_j in W_a} |xhat(chi)|^2) / T. The per-code margin is M(I) = max_{j=1..d, a=0..6} m_{j,a}(I); the per-dimension certified margin is V_d = min over the staged record codes at dimension d of M(I), using M=108 at d=4, M=367 at d=5, M=1109 at d=6, and M in {3670, 3686} at d=7. The certified margin is V_d (higher_is_better). Flat reference: if |xhat|^2 were uniform over the 7 residues of a coordinate, every 3-residue window would hold 3/7 = 0.42857142857142855 of the mass. Gate baseline: (3/7)^d. The quantity is a finite-level numerical diagnostic of Bohr-slab concentration across all 7^d coordinates; it is not a proof of any asymptotic statement.",
+  "metric_name": "max_3_consecutive_coset_mass_fraction",
+  "direction": "higher_is_better",
+  "script": "evaluate.py",
+  "source": {
+    "pod": "pod3_globald",
+    "agent": "p3-w11"
+  },
+  "novelty": {
+    "closest_buckets": [17, 18],
+    "why_not_any_closed_bucket": "This candidate is a finite-level full-7^d-spectrum structural diagnostic (Bohr-slab Fourier mass of actual record codes), not an upper-bound engine: it is not an Lasserre/Terwilliger SDP, not an l2/PSD relaxation, not a norm or rank bound, not a degree-2 RLT/Shor LP, not a 3-tensor functor and not a multiplicative functional. It touches the territory of Bucket 17 (single-kernel L^{2q} Holder / codim-1 Bohr) and Bucket 18 (multi-mode Bohr-set dichotomy), but it breaks no closed assumption and re-proposes neither closure; it only records the 3-consecutive-coset mass fraction at d=4..7 as a numerical structure margin, claiming no Theta(C7) bound and no all-d theorem.",
+    "prior_art_queries": [
+      "\"consecutive cosets\" OR \"consecutive residues\"",
+      "\"3 consecutive\" AND \"coset\"",
+      "\"three consecutive\" AND \"Fourier\"",
+      "\"mass fraction\" AND \"coset\"",
+      "\"Bohr\" AND (\"88\" OR \"93\")",
+      "\"exp111\" OR \"3670\" OR \"3686\""
+    ]
+  }
+}

@@ -1,0 +1,471 @@
+{
+  "worker": "p5-w02",
+  "scope": "Lovasz upper-bound engine, upper-atlas constants, cubic Galois enclosure, Haemers minrank, NonPerron barrier",
+  "modules": [
+    {
+      "module": "ShannonC7.Lovasz",
+      "path": "ShannonC7/Lovasz.lean",
+      "lines": 398,
+      "declaration_counts": {"def": 6, "theorem": 10, "lemma": 1, "structure": 1},
+      "public_declaration_counts": {"def": 6, "theorem": 10, "structure": 1},
+      "key_definitions": [
+        {
+          "name": "ShannonC7.LovaszCert",
+          "kind": "structure",
+          "signature": "LovaszCert {V : Type*} [Fintype V] (G : SimpleGraph V) (β : ℝ) : Type*",
+          "summary": "Kronecker-multiplicative Lovasz SDP certificate. Fields: W : Matrix V V ℝ; hβ : 0 < β; symm : W.IsSymm; diag_le_one : ∀ i, W i i ≤ 1; nonadj_zero : ∀ i j, i ≠ j → ¬ G.Adj i j → W i j = 0; psd : (W - β • allOnes).PosSemidef. Relaxing diag to ≤ 1 (rather than = 1) gives exact strong-product closure."
+        },
+        {
+          "name": "ShannonC7.LovaszCert.withBeta",
+          "kind": "def",
+          "signature": "LovaszCert G β₁ → β₁ = β₂ → LovaszCert G β₂",
+          "summary": "Re-index the scalar certificate parameter along an equality (used to transport oddCycleLovaszCert to c7LovaszCert)."
+        },
+        {
+          "name": "ShannonC7.LovaszCert.unit",
+          "kind": "def",
+          "signature": "LovaszCert (⊥ : SimpleGraph PUnit.{u + 1}) 1",
+          "summary": "Trivial certificate on the one-vertex empty graph, the base case of LovaszCert.pow."
+        },
+        {
+          "name": "ShannonC7.LovaszCert.prod",
+          "kind": "def",
+          "signature": "LovaszCert G β₁ → LovaszCert H β₂ → LovaszCert (G ⊠ H) (β₁ * β₂)",
+          "summary": "Kronecker-product closure: W := c₁.W ⊗ₖ c₂.W; PSD decomposition uses the two-term splitting of (W1 ⊗ W2) - β1β2 J."
+        },
+        {
+          "name": "ShannonC7.LovaszCert.pow",
+          "kind": "def",
+          "signature": "LovaszCert G β → (d : ℕ) → LovaszCert (strongPow G d) (β ^ d)",
+          "summary": "Iterated Kronecker power aligned with StrongPowV; the engine behind all finite-power upper bounds from a one-shot certificate."
+        },
+        {
+          "name": "ShannonC7.LovaszCert.ofOrthonormalRep",
+          "kind": "def",
+          "signature": "(hβ : 0 < β) → (u : V → E) → (c : E) → ‖c‖ = 1 → (∀ v, ‖u v‖ = 1) → (∀ i j, i ≠ j → ¬ G.Adj i j → inner ℝ (u i) (u j) = 0) → (∀ v, β ≤ (inner ℝ c (u v)) ^ 2) → LovaszCert G β",
+          "summary": "Lovasz umbrella bridge over any real inner product space E: an orthonormal representation with unit handle c and handle margin β produces an explicit rank-Gram certificate (Delsarte/umbrella matrix W_ij = β⟨u_i,u_j⟩/(⟨c,u_i⟩⟨c,u_j⟩))."
+        },
+        {
+          "name": "ShannonC7.c5LovaszCert",
+          "kind": "def",
+          "signature": "LovaszCert (SimpleGraph.cycleGraph 5) (Real.cos (Real.pi / 5) / (1 + Real.cos (Real.pi / 5)))",
+          "summary": "Explicit rank-2 cosine-difference certificate for C5; β⁻¹ = √5."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.posSemidef_allOnes",
+          "kind": "theorem",
+          "statement": "(V : Type*) → [Fintype V] → (Matrix.of fun _ _ : V => (1 : ℝ)).PosSemidef",
+          "summary": "All-ones matrix is PSD (sum-square form)."
+        },
+        {
+          "name": "ShannonC7.posSemidef_gram_inner",
+          "kind": "theorem",
+          "statement": "{V E : Type*} → [Fintype V] → [NormedAddCommGroup E] → [InnerProductSpace ℝ E] → (w : V → E) → (Matrix.of fun i j => inner ℝ (w i) (w j)).PosSemidef",
+          "summary": "Every Gram matrix over a real inner product space is PSD."
+        },
+        {
+          "name": "ShannonC7.posSemidef_cos_sub",
+          "kind": "theorem",
+          "statement": "{V : Type*} → [Fintype V] → (θ : V → ℝ) → (Matrix.of fun i j => Real.cos (θ i - θ j)).PosSemidef",
+          "summary": "Rank-2 cosine-difference matrix is PSD (sum of squares of cos and sin projections)."
+        },
+        {
+          "name": "ShannonC7.LovaszCert.diag_nonneg",
+          "kind": "theorem",
+          "statement": "(cert : LovaszCert G β) (i : V) : 0 ≤ cert.W i i",
+          "summary": "Diagonal entries are nonnegative (needed for closure and for the independence bound)."
+        },
+        {
+          "name": "ShannonC7.LovaszCert.W_psd",
+          "kind": "theorem",
+          "statement": "(cert : LovaszCert G β) : cert.W.PosSemidef",
+          "summary": "The matrix W itself is PSD, obtained by adding β·J to the PSD certificate matrix."
+        },
+        {
+          "name": "ShannonC7.LovaszCert.card_le",
+          "kind": "theorem",
+          "statement": "(cert : LovaszCert G β) {s : Finset V} (hs : G.IsIndepSet (s : Set V)) : (s.card : ℝ) ≤ β⁻¹",
+          "summary": "Every independent set has size ≤ β⁻¹, by the quadratic form on its indicator vector and nonadj_zero."
+        },
+        {
+          "name": "ShannonC7.LovaszCert.indepNum_le",
+          "kind": "theorem",
+          "statement": "(cert : LovaszCert G β) : (G.indepNum : ℝ) ≤ β⁻¹",
+          "summary": "Independence number bound induced by the certificate."
+        },
+        {
+          "name": "ShannonC7.shannonCapacity_le_of_cert",
+          "kind": "theorem",
+          "statement": "(cert : LovaszCert G β) : shannonCapacity G ≤ β⁻¹",
+          "summary": "Master Lovasz theorem: certificates tensorize (cert.pow d), so α(G^⊠d) ≤ (β⁻¹)^d and Θ(G) ≤ β⁻¹."
+        },
+        {
+          "name": "ShannonC7.shannonCapacity_le_of_orthonormalRep",
+          "kind": "theorem",
+          "statement": "(hβ : 0 < β) → (u : V → E) → (c : E) → ‖c‖ = 1 → (∀ v, ‖u v‖ = 1) → (∀ i j, i ≠ j → ¬ G.Adj i j → inner ℝ (u i) (u j) = 0) → (∀ v, β ≤ (inner ℝ c (u v)) ^ 2) → shannonCapacity G ≤ β⁻¹",
+          "summary": "Umbrella theorem: orthonormal representation with handle margin β gives Θ(G) ≤ β⁻¹."
+        },
+        {
+          "name": "ShannonC7.c5_shannonCapacity_eq_sqrt_five",
+          "kind": "theorem",
+          "statement": "shannonCapacity (SimpleGraph.cycleGraph 5) = Real.sqrt 5",
+          "summary": "Lovasz's warm-up theorem: C5 capacity is exactly √5, combining c5LovaszCert upper bound and an explicit 5-element independent set in C5^2."
+        }
+      ],
+      "exact_rational_constants": [
+        "β_unit = 1 for the one-vertex empty graph",
+        "C5 certificate β = cos(π/5)/(1 + cos(π/5)) = 1/√5 exactly",
+        "integer constants 5 (cycle length), 2 (rank-2 cosine embedding / square power in lower bound)"
+      ],
+      "reusable_for": [
+        "Any candidate spectral upper bound expressed as a PSD matrix W with W_ij = 0 on non-edges, W_ii ≤ 1, and W ≥ βJ: build a LovaszCert and immediately obtain shannonCapacity G ≤ β⁻¹ via shannonCapacity_le_of_cert.",
+        "Automatic strong-power/tensor bounds: LovaszCert.prod and LovaszCert.pow avoid redoing Kronecker PSD and zero-pattern proofs.",
+        "Umbrella/orthonormal-representation formulations: LovaszCert.ofOrthonormalRep / shannonCapacity_le_of_orthonormalRep accept vectors in any real inner product space, including EuclideanSpace.",
+        "Subgraph/isomorphism transport and lexicographic blowups are already implemented downstream (LovaszCert.ofSpanningSubgraph in ContinuousTorusAndCatalytic, LovaszCert.lexIndepBlowup in AsymptoticSpectrumProbe).",
+        "Calibration: C5 = √5 exact theorem serves as Gate-2 benchmark and as the template for odd-cycle certificates."
+      ],
+      "notes": "Public surface is 10 theorems, 6 defs, 1 structure; one private arithmetic lemma c5_nonadj_diff (decide over Fin 5 differences). Import cost is light-to-moderate (Mathlib matrix order, trigonometric basic, simple-graph cycle graph, field_simp/linarith/norm_num/ring). This module is the main reusable upper-bound interface: downstream users include ComplementDuality, FinitePowerUpper, ConicSubmultCollapse, StructuralBounds, AsymptoticSpectrumProbe, ContinuousTorusAndCatalytic, and Tests/UpperTests. No rational decimal constant is stated here; the exact values are trigonometric (C5 and odd-cycle certificates)."
+    },
+    {
+      "module": "ShannonC7.LovaszC7",
+      "path": "ShannonC7/LovaszC7.lean",
+      "lines": 560,
+      "declaration_counts": {"def": 4, "theorem": 4, "lemma": 8},
+      "public_declaration_counts": {"def": 4, "theorem": 4},
+      "key_definitions": [
+        {
+          "name": "ShannonC7.lovaszThetaC7",
+          "kind": "def",
+          "signature": "lovaszThetaC7 : ℝ := (7 * Real.cos (Real.pi / 7)) / (1 + Real.cos (Real.pi / 7))",
+          "summary": "The Lovasz theta number of C7, approximately 3.3176672073940954."
+        },
+        {
+          "name": "ShannonC7.oddCycleLovaszCert",
+          "kind": "def",
+          "signature": "(k : ℕ) → 1 ≤ k → LovaszCert (SimpleGraph.cycleGraph (2 * k + 1)) ((1 + Real.cos (Real.pi / (2 * k + 1 : ℝ))) / ((2 * k + 1 : ℝ) * Real.cos (Real.pi / (2 * k + 1 : ℝ))))",
+          "summary": "Explicit Fourier sum-of-squares Lovasz certificate for every odd cycle C_{2k+1}: circulant W with diagonal 1, edge weight (2c)⁻¹, zero on non-edges, and a cosine-difference PSD decomposition with nonnegative eigenvalues lam m."
+        },
+        {
+          "name": "ShannonC7.c7LovaszCert",
+          "kind": "def",
+          "signature": "LovaszCert (SimpleGraph.cycleGraph 7) lovaszThetaC7⁻¹",
+          "summary": "Specialization to C7 (k = 3); because β = ϑ(C7)⁻¹, shannonCapacity_le_of_cert yields Θ(C7) ≤ ϑ(C7)."
+        },
+        {
+          "name": "ShannonC7.oddCycleComplLovaszCert",
+          "kind": "def",
+          "signature": "(k : ℕ) → 1 ≤ k → LovaszCert (SimpleGraph.cycleGraph (2 * k + 1))ᶜ (Real.cos (Real.pi / (2 * k + 1 : ℝ)) / (1 + Real.cos (Real.pi / (2 * k + 1 : ℝ))))",
+          "summary": "Explicit rank-2 cosine Lovasz certificate for the complement of every odd cycle; yields Θ(C_{2k+1}ᶜ) ≤ 1 + sec(π/(2k+1))."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.oddCycle_upper_lovasz",
+          "kind": "theorem",
+          "statement": "(k : ℕ) (hk : 1 ≤ k) : shannonCapacity (SimpleGraph.cycleGraph (2 * k + 1)) ≤ ((2 * k + 1 : ℝ) * Real.cos (Real.pi / (2 * k + 1))) / (1 + Real.cos (Real.pi / (2 * k + 1)))",
+          "summary": "Lovasz's odd-cycle upper bound for all odd cycles."
+        },
+        {
+          "name": "ShannonC7.c7_upper_lovasz",
+          "kind": "theorem",
+          "statement": "shannonCapacity (SimpleGraph.cycleGraph 7) ≤ lovaszThetaC7",
+          "summary": "Main certified upper bound Θ(C7) ≤ ϑ(C7)."
+        },
+        {
+          "name": "ShannonC7.oddCycle_compl_upper_lovasz",
+          "kind": "theorem",
+          "statement": "(k : ℕ) (hk : 1 ≤ k) : shannonCapacity (SimpleGraph.cycleGraph (2 * k + 1))ᶜ ≤ 1 + (Real.cos (Real.pi / (2 * k + 1 : ℝ)))⁻¹",
+          "summary": "Complement odd-cycle upper bound Θ(C_{2k+1}ᶜ) ≤ 1 + sec(π/(2k+1))."
+        },
+        {
+          "name": "ShannonC7.c7_compl_upper_lovasz",
+          "kind": "theorem",
+          "statement": "shannonCapacity (SimpleGraph.cycleGraph 7)ᶜ ≤ 1 + (Real.cos (Real.pi / 7))⁻¹",
+          "summary": "Complement C7 upper bound Θ(C7ᶜ) ≤ 1 + sec(π/7) ≈ 2.109916264174742; used in ComplementDuality and complement sandwiches."
+        }
+      ],
+      "exact_rational_constants": [
+        "cycle length 7 = 2·3 + 1, angle π/7",
+        "ϑ(C7) = 7 cos(π/7) / (1 + cos(π/7)) ≈ 3.3176672073940954",
+        "ϑ(C7ᶜ) = 1 + sec(π/7) ≈ 2.109916264174742",
+        "general odd-cycle formula uses n = 2k+1 and constant 2 in 2c edge weight"
+      ],
+      "reusable_for": [
+        "Any upper-bound result may cite c7_upper_lovasz as the ceiling and c7_compl_upper_lovasz for complement duality (φ(C7)φ(C7ᶜ) ≥ 7).",
+        "The Fourier certificate proof pattern (sum_cos_two_pi_mul_div, fin_sub_val_eq_one_iff_dvd, nonnegative cosine-eigenvalue decomposition) is reusable for any circulant/Cayley graph certificate on Z/n.",
+        "The complementary rank-2 cosine certificate gives a ready template for rank-2 / Delsarte certificates on complements of cycles.",
+        "Calibration gates: formulas for general C_{2k+1} and C_{2k+1}ᶜ are instantiated downstream by ComplementDuality and ConicSubmultCollapse."
+      ],
+      "notes": "8 private lemmas: fin_eq_iff_dvd, fin_sub_val_eq_one_iff_dvd, fin_sub_val_eq_one_iff_dvd_add, not_dvd_sub_one_of_dvd, not_dvd_add_one_of_dvd, not_dvd_add_one_of_dvd_sub_one, sum_cos_two_pi_mul_div, cos_pi_div_odd_pos. They supply the discrete Fourier orthogonality and modular-arithmetic bridge on Fin n. The Fourier sum-of-squares proof is the heaviest part of this module (trigonometric identities + field_simp); downstream users mostly need only lovaszThetaC7, c7_upper_lovasz, c7_compl_upper_lovasz and the two certificate defs. Depends on ShannonC7.Lovasz."
+    },
+    {
+      "module": "ShannonC7.CubicBounds",
+      "path": "ShannonC7/CubicBounds.lean",
+      "lines": 247,
+      "declaration_counts": {"def": 2, "theorem": 8, "lemma": 9},
+      "public_declaration_counts": {"theorem": 8},
+      "key_definitions": [],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.cos_pi_div_seven_cubic",
+          "kind": "theorem",
+          "statement": "8 * (Real.cos (Real.pi / 7)) ^ 3 - 4 * (Real.cos (Real.pi / 7)) ^ 2 - 4 * Real.cos (Real.pi / 7) + 1 = 0",
+          "summary": "Minimal cubic identity for cos(π/7), from cos(3x) + cos(4x) = 0 at x = π/7."
+        },
+        {
+          "name": "ShannonC7.lovaszThetaC7_cubic",
+          "kind": "theorem",
+          "statement": "lovaszThetaC7 ^ 3 + 7 * lovaszThetaC7 ^ 2 - 49 * lovaszThetaC7 + 49 = 0",
+          "summary": "Minimal cubic for ϑ(C7); the Möbius substitution t = 7c/(1+c) clears to this integer polynomial."
+        },
+        {
+          "name": "ShannonC7.lovaszThetaC7_gt_three",
+          "kind": "theorem",
+          "statement": "3 < lovaszThetaC7",
+          "summary": "Lower side of the real-root isolation; needed for the rational enclosure lemma."
+        },
+        {
+          "name": "ShannonC7.lovaszThetaC7_lt_of_cubic_pos",
+          "kind": "theorem",
+          "statement": "{q : ℝ} (hq : 3 ≤ q) (hp : 0 < q ^ 3 + 7 * q ^ 2 - 49 * q + 49) : lovaszThetaC7 < q",
+          "summary": "Zero-π rational enclosure engine: any q ≥ 3 with positive cubic value strictly upper-bounds ϑ(C7) (factorization via the cubic identity and positivity of the quadratic cofactor)."
+        },
+        {
+          "name": "ShannonC7.lovaszThetaC7_lt_rational",
+          "kind": "theorem",
+          "statement": "lovaszThetaC7 < (3317667207395 : ℝ) / 1000000000000",
+          "summary": "Certified 12-decimal zero-π upper bound on ϑ(C7), obtained by norm_num at q = 3317667207395 / 10^12."
+        },
+        {
+          "name": "ShannonC7.c7_upper_rational",
+          "kind": "theorem",
+          "statement": "shannonCapacity (SimpleGraph.cycleGraph 7) < (3317667207395 : ℝ) / 1000000000000",
+          "summary": "Rational upper bound for Θ(C7): Θ(C7) ≤ ϑ(C7) < 3317667207395/10^12."
+        },
+        {
+          "name": "ShannonC7.lovaszThetaC7_pow_ne_rat",
+          "kind": "theorem",
+          "statement": "(d : ℕ) (hd : 0 < d) (r : ℚ) : lovaszThetaC7 ^ d ≠ (r : ℝ)",
+          "summary": "No positive integer power of ϑ(C7) is rational; proved via irreducibility of the cubic over ℚ (mod-3 null-cone argument) and a distinct-modulus real conjugate ϑ(3π/7) ≈ ... < 3 < ϑ(C7)."
+        },
+        {
+          "name": "ShannonC7.c7_lovasz_unattainable",
+          "kind": "theorem",
+          "statement": "(d : ℕ) (hd : 0 < d) : ((strongPowPi (SimpleGraph.cycleGraph 7) d).indepNum : ℝ) ^ (1 / (d : ℝ)) < lovaszThetaC7",
+          "summary": "Galois unattainability: no finite strong power of C7 attains ϑ(C7) exactly, so the c7_upper_lovasz inequality is strict at every finite d."
+        }
+      ],
+      "exact_rational_constants": [
+        "cos(π/7) cubic coefficients (8, -4, -4, 1)",
+        "Lovasz cubic coefficients (1, 7, -49, 49)",
+        "rational endpoint 3317667207395 / 1000000000000 (denominator 10^12)",
+        "cleared numerator at that endpoint = 27561653810580127043154875 (positive; rechecked in UpperArithmetic.lean)",
+        "threshold 3 for q, lower bound 3/4 < cos(π/7), factor 49 in the Möbius polynomial identity",
+        "conjugate angle 3π/7 (exact root cos(3π/7)) and norm bound ϑ(C7) < 4"
+      ],
+      "reusable_for": [
+        "Rational enclosure of ϑ(C7) without π: cite lovaszThetaC7_lt_of_cubic_pos with any rational q ≥ 3 whose cubic is positive; norm_num handles exact arithmetic.",
+        "The cubic identity and conjugate-root argument are reusable for any algebraic-number / unattainability claim of the form α(G^⊠d) < ϑ(G).",
+        "Rational bound c7_upper_rational lets finite-power computations compare against a rational threshold without π.",
+        "The change-of-variables identity between the cos cubic and the ϑ cubic can be extracted cleanly (see UpperArithmetic.lovasz_cubic_change_of_variables).",
+        "Mod-3 only-trivial-zero finite-field calculation can be reused to certify rational-root-freeness of the cubic."
+      ],
+      "notes": "Public surface is 8 theorems, no public defs. Private helpers: lemmas cos_cubic_of_cos_three_add_four, lovasz_cubic_of_cos_cubic, cos_pi_div_seven_gt_three_fourths, cubicPoly_natDegree, cubicPoly_not_isRoot, cubicPoly_irreducible, eval₂_cubicPoly, lovaszThetaC7_conj_bounds, lovaszThetaC7_conj_cubic; private defs cubicPoly : ℚ[X] and lovaszThetaC7_conj : ℝ. Note a duplication with NonPerronBarrier: cubicPoly and its irreducibility proof are re-declared there as public lovaszCubicPoly / lovaszCubicPoly_irreducible. The norm_num-at-rational-endpoint check is kernel-checked arithmetic; we isolate its exact content in UpperArithmetic.lean. Depends on ShannonC7.LovaszC7 (hence Lovasz and Defs); imports Polynomial.SpecificDegree, ZMod, trigonometric basics."
+    },
+    {
+      "module": "ShannonC7.Haemers",
+      "path": "ShannonC7/Haemers.lean",
+      "lines": 185,
+      "declaration_counts": {"structure": 1, "def": 1, "theorem": 9},
+      "public_declaration_counts": {"structure": 1, "def": 1, "theorem": 9},
+      "key_definitions": [
+        {
+          "name": "ShannonC7.IsFittingMatrix",
+          "kind": "structure",
+          "signature": "IsFittingMatrix {V : Type u} {F : Type v} [Zero F] (G : SimpleGraph V) (M : Matrix V V F) : Prop",
+          "summary": "Fitting matrix over a field-like coefficient type: diag_ne_zero : ∀ i, M i i ≠ 0 and nonadj_zero : ∀ i j, i ≠ j → ¬ G.Adj i j → M i j = 0."
+        },
+        {
+          "name": "ShannonC7.kroneckerPow",
+          "kind": "def",
+          "signature": "(M : Matrix V V F) → (d : ℕ) → Matrix (StrongPowV V d) (StrongPowV V d) F",
+          "summary": "Iterated Kronecker power aligned with the nested vertex type StrongPowV (base d = 0 is the 1×1 all-ones matrix)."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.card_le_rank_of_fitting",
+          "kind": "theorem",
+          "statement": "{V : Type u} [Fintype V] {F : Type v} [Field F] {G : SimpleGraph V} {M : Matrix V V F} (hM : IsFittingMatrix G M) {s : Finset V} (hs : G.IsIndepSet (s : Set V)) : s.card ≤ M.rank",
+          "summary": "An independent set sees a diagonal submatrix with nonzero diagonal, so its size is at most rank M."
+        },
+        {
+          "name": "ShannonC7.indepNum_le_rank_of_fitting",
+          "kind": "theorem",
+          "statement": "{V : Type u} [Fintype V] {F : Type v} [Field F] {G : SimpleGraph V} {M : Matrix V V F} (hM : IsFittingMatrix G M) : G.indepNum ≤ M.rank",
+          "summary": "Independence number bounded by the rank of any fitting matrix."
+        },
+        {
+          "name": "ShannonC7.exists_mul_eq_of_rank",
+          "kind": "theorem",
+          "statement": "{m n F : Type*} [Fintype n] [Field F] (A : Matrix m n F) : ∃ (L : Matrix m (Fin A.rank) F) (R : Matrix (Fin A.rank) n F), L * R = A",
+          "summary": "Rank factorization through Fin A.rank, used to prove Kronecker rank submultiplicativity."
+        },
+        {
+          "name": "ShannonC7.rank_kronecker_le",
+          "kind": "theorem",
+          "statement": "{l m n p F : Type*} [Fintype m] [Fintype p] [Field F] (M : Matrix l m F) (N : Matrix n p F) : (M ⊗ₖ N).rank ≤ M.rank * N.rank",
+          "summary": "rank(M ⊗ N) ≤ rank(M) rank(N) over any field."
+        },
+        {
+          "name": "ShannonC7.IsFittingMatrix.kronecker",
+          "kind": "theorem",
+          "statement": "{V W F : Type*} [MulZeroClass F] [NoZeroDivisors F] {G : SimpleGraph V} {H : SimpleGraph W} {M : Matrix V V F} {N : Matrix W W F} (hM : IsFittingMatrix G M) (hN : IsFittingMatrix H N) : IsFittingMatrix (G ⊠ H) (M ⊗ₖ N)",
+          "summary": "Fitting matrices are closed under Kronecker products with respect to the strong graph product."
+        },
+        {
+          "name": "ShannonC7.kroneckerPow_isFittingMatrix",
+          "kind": "theorem",
+          "statement": "{V : Type u} {F : Type v} [Field F] {G : SimpleGraph V} {M : Matrix V V F} (hM : IsFittingMatrix G M) : ∀ d : ℕ, IsFittingMatrix (strongPow G d) (kroneckerPow M d)",
+          "summary": "Iterated Kronecker powers are fitting matrices for the nested strong power."
+        },
+        {
+          "name": "ShannonC7.rank_kroneckerPow_le",
+          "kind": "theorem",
+          "statement": "{V : Type u} [Fintype V] {F : Type v} [Field F] (M : Matrix V V F) : ∀ d : ℕ, (kroneckerPow M d).rank ≤ M.rank ^ d",
+          "summary": "Rank of the d-th Kronecker power is at most (rank M)^d."
+        },
+        {
+          "name": "ShannonC7.shannonCapacity_le_haemers_rank",
+          "kind": "theorem",
+          "statement": "{V : Type u} [Fintype V] {F : Type v} [Field F] {G : SimpleGraph V} {M : Matrix V V F} (hM : IsFittingMatrix G M) : shannonCapacity G ≤ (M.rank : ℝ)",
+          "summary": "Haemers minrank upper bound over an arbitrary field F."
+        },
+        {
+          "name": "ShannonC7.haemers_minrank_c7_ge_four",
+          "kind": "theorem",
+          "statement": "{F : Type v} [Field F] (M : Matrix (Fin 7) (Fin 7) F) (hM : IsFittingMatrix (SimpleGraph.cycleGraph 7) M) : 4 ≤ M.rank",
+          "summary": "Haemers obstruction for C7: every fitting matrix over any field has rank ≥ 4 (from the explicit 10-element independent set in C7 ⊠ C7 and rank(M⊗M) ≤ rank(M)^2)."
+        }
+      ],
+      "exact_rational_constants": [
+        "minrank lower bound 4 for every field F",
+        "explicit 10-element independent set in C7 ⊠ C7: {(0,1),(0,3),(1,5),(2,0),(2,2),(3,4),(4,1),(4,6),(5,3),(6,5)}",
+        "arithmetic threshold 10 ≤ r^2 forcing r ≥ 4 because 3^2 = 9 < 10",
+        "cycle length 7, square power 2"
+      ],
+      "reusable_for": [
+        "Any matrix-rank / minrank upper-bound candidate over an arbitrary field may import IsFittingMatrix and shannonCapacity_le_haemers_rank directly.",
+        "Kronecker closure and rank submultiplicativity lemmas (rank_kronecker_le, rank_kroneckerPow_le, exists_mul_eq_of_rank) are independent matrix utilities reusable outside minrank.",
+        "haemers_minrank_c7_ge_four is a reusable obstruction: plain minrank over any field cannot certify anything below 4 for C7, hence cannot beat ϑ(C7) ≈ 3.3177.",
+        "Downstream uses already exist in MinrankLower, HigherOrderPartitionRank, Stage21Records, Stage21C2Records, StructuralBounds, and Tests."
+      ],
+      "notes": "Public surface is 9 theorems, 1 def, 1 structure; no private declarations. Light module depending only on Defs plus Mathlib SimpleGraph.CycleGraph, Matrix.Kronecker, Matrix.Rank. The hard-coded 10-point set is checked by decide, and the arithmetic endgame 10 ≤ r^2 ⇒ 4 ≤ r is extracted in UpperArithmetic.haemers_rank_square_threshold. The theorem is a negative/barrier result for rank-based approaches (Bucket 2/16/28 context), not a route to ϑ(C7)."
+    },
+    {
+      "module": "ShannonC7.NonPerronBarrier",
+      "path": "ShannonC7/NonPerronBarrier.lean",
+      "lines": 197,
+      "declaration_counts": {"def": 2, "theorem": 11},
+      "public_declaration_counts": {"def": 2, "theorem": 11},
+      "key_definitions": [
+        {
+          "name": "ShannonC7.lovaszCubicPoly",
+          "kind": "def",
+          "signature": "lovaszCubicPoly : ℚ[X] := X ^ 3 + C 7 * X ^ 2 - C 49 * X + C 49",
+          "summary": "Public minimal cubic polynomial of ϑ(C7) over ℚ (the same polynomial as private cubicPoly in CubicBounds)."
+        },
+        {
+          "name": "ShannonC7.IsPerronNumber",
+          "kind": "def",
+          "signature": "IsPerronNumber (α : ℝ) : Prop := 0 < α ∧ ∃ p : ℤ[X], p.Monic ∧ p.eval₂ (Int.castRingHom ℝ) α = 0 ∧ ∀ β : ℝ, β ≠ α → p.eval₂ (Int.castRingHom ℝ) β = 0 → |β| < α",
+          "summary": "Real Perron-number predicate: positive algebraic integer that strictly dominates the modulus of all its other real roots."
+        }
+      ],
+      "key_theorems": [
+        {
+          "name": "ShannonC7.lovaszCubicPoly_natDegree",
+          "kind": "theorem",
+          "statement": "lovaszCubicPoly.natDegree = 3",
+          "summary": "Degree computation for the cubic."
+        },
+        {
+          "name": "ShannonC7.lovaszCubicPoly_not_isRoot",
+          "kind": "theorem",
+          "statement": "(r : ℚ) : ¬ lovaszCubicPoly.IsRoot r",
+          "summary": "No rational roots, by clearing denominators and reducing the homogeneous cubic modulo 3 to the only-trivial-zero fact."
+        },
+        {
+          "name": "ShannonC7.lovaszCubicPoly_irreducible",
+          "kind": "theorem",
+          "statement": "Irreducible lovaszCubicPoly",
+          "summary": "Irreducibility over ℚ from degree 3 and absence of rational roots."
+        },
+        {
+          "name": "ShannonC7.eval₂_lovaszCubicPoly",
+          "kind": "theorem",
+          "statement": "(x : ℝ) : lovaszCubicPoly.eval₂ (Rat.castHom ℝ) x = x ^ 3 + 7 * x ^ 2 - 49 * x + 49",
+          "summary": "Evaluation formula for the rational polynomial cast to ℝ."
+        },
+        {
+          "name": "ShannonC7.lovaszThetaC7_isRoot_lovaszCubicPoly",
+          "kind": "theorem",
+          "statement": "lovaszCubicPoly.eval₂ (Rat.castHom ℝ) lovaszThetaC7 = 0",
+          "summary": "ϑ(C7) is a root of the minimal cubic."
+        },
+        {
+          "name": "ShannonC7.exists_lovaszCubic_root_lt_neg_eleven",
+          "kind": "theorem",
+          "statement": "∃ β : ℝ, β ^ 3 + 7 * β ^ 2 - 49 * β + 49 = 0 ∧ β < -11",
+          "summary": "There is a real conjugate root β < -11, found by IVT on [-12,-11] using f(-12) = -83 < 0 and f(-11) = 104 > 0."
+        },
+        {
+          "name": "ShannonC7.lovaszCubic_eval₂_int_conj",
+          "kind": "theorem",
+          "statement": "(p : ℤ[X]) (d : ℕ) (_hd : 0 < d) (hp : p.eval₂ (Int.castRingHom ℝ) (lovaszThetaC7 ^ d) = 0) {β : ℝ} (hβ : β ^ 3 + 7 * β ^ 2 - 49 * β + 49 = 0) : p.eval₂ (Int.castRingHom ℝ) (β ^ d) = 0",
+          "summary": "Galois conjugate propagation: any integer polynomial vanishing at ϑ(C7)^d (d > 0) also vanishes at β^d for every real root β of the cubic."
+        },
+        {
+          "name": "ShannonC7.exists_larger_abs_root_of_int_poly",
+          "kind": "theorem",
+          "statement": "(p : ℤ[X]) (d : ℕ) (hd : 0 < d) (hp : p.eval₂ (Int.castRingHom ℝ) (lovaszThetaC7 ^ d) = 0) : ∃ μ : ℝ, μ ≠ lovaszThetaC7 ^ d ∧ p.eval₂ (Int.castRingHom ℝ) μ = 0 ∧ lovaszThetaC7 ^ d < |μ|",
+          "summary": "Every integer polynomial vanishing at ϑ(C7)^d has a strictly larger-modulus real root μ (take μ = β^d with β < -11 and ϑ(C7) < 4)."
+        },
+        {
+          "name": "ShannonC7.lovaszThetaC7_pow_not_perron",
+          "kind": "theorem",
+          "statement": "(d : ℕ) (hd : 0 < d) : ¬ IsPerronNumber (lovaszThetaC7 ^ d)",
+          "summary": "No positive integer power of ϑ(C7) is a Perron number."
+        },
+        {
+          "name": "ShannonC7.lovaszThetaC7_not_perron",
+          "kind": "theorem",
+          "statement": "¬ IsPerronNumber lovaszThetaC7",
+          "summary": "ϑ(C7) itself is not a Perron number."
+        },
+        {
+          "name": "ShannonC7.no_int_matrix_dominant_eigenvalue_lovaszThetaC7_pow",
+          "kind": "theorem",
+          "statement": "{n : ℕ} (M : Matrix (Fin n) (Fin n) ℤ) (d : ℕ) (hd : 0 < d) (hroot : M.charpoly.eval₂ (Int.castRingHom ℝ) (lovaszThetaC7 ^ d) = 0) : ∃ μ : ℝ, μ ≠ lovaszThetaC7 ^ d ∧ M.charpoly.eval₂ (Int.castRingHom ℝ) μ = 0 ∧ lovaszThetaC7 ^ d < |μ|",
+          "summary": "No integer matrix can have ϑ(C7)^d as its dominant real eigenvalue: its characteristic polynomial then has another real root of strictly larger modulus."
+        }
+      ],
+      "exact_rational_constants": [
+        "cubic coefficients (1, 7, -49, 49) in ℚ[X] and ℤ[X]",
+        "IVT bracket endpoints -12 and -11; exact values f(-12) = -83, f(-11) = 104",
+        "threshold 4 > ϑ(C7) and conjugate magnitude threshold 11 < -β",
+        "discriminant 153664 = 392^2 (not stated in module; extracted in UpperArithmetic.lean)"
+      ],
+      "reusable_for": [
+        "Any claim that an algebraic value (or its power) is or is not the dominant eigenvalue of an integer matrix can cite these theorems: no_int_matrix_dominant_eigenvalue_lovaszThetaC7_pow is the formal non-Perron obstruction.",
+        "The Galois-conjugate propagation pattern (integer polynomial vanishing at α^d also vanishes at β^d via irreducibility of the minimal polynomial) is reusable for other algebraic numbers with known minimal polynomials.",
+        "exists_lovaszCubic_root_lt_neg_eleven provides an explicit real conjugate usable for lower-bounding modulus gaps.",
+        "The IVT sign-bracket and mod-3 arithmetic are reusable templates."
+      ],
+      "notes": "Public surface is 11 theorems, 2 defs. Depends on ShannonC7.CubicBounds (hence LovaszC7, Lovasz, Defs) and Mathlib Polynomial.SpecificDegree/ZMod/Matrix.Charpoly/Topology.Order.IntermediateValue. Duplicates CubicBounds' private cubicPoly and irreducibility proof; future cleanup could expose the CubicBounds version instead. The analytic conclusion is a barrier (no integral dominant-eigenvalue certificate for ϑ(C7)^d), not a bound improvement; exact arithmetic components are isolated in UpperArithmetic.lean."
+    }
+  ],
+  "cross_module_notes": "Dependency DAG for these five modules: Defs -> Lovasz -> LovaszC7 -> CubicBounds -> NonPerronBarrier, with Haemers depending only on Defs. LovaszCert (Lovasz.lean) is the reusable Kronecker-multiplicative certificate interface; LovaszC7 instantiates it for all odd cycles, C7 and complements, giving c7_upper_lovasz and c7_compl_upper_lovasz. CubicBounds combines the c7 Lovasz upper bound with the minimal cubic and Galois unattainability, yielding the zero-pi rational bound c7_upper_rational (< 3317667207395/10^12). NonPerronBarrier strengthens the cubic algebra into the non-Perron/non-dominant-eigenvalue obstruction for integral matrices. Haemers.lean supplies the independent field-agnostic fitting-matrix/minrank engine and the barrier rank >= 4 for C7, reused by MinrankLower, HigherOrderPartitionRank, Stage21Records, Stage21C2Records and StructuralBounds. Other downstream consumers of LovaszCert/certificates: ComplementDuality, FinitePowerUpper, ConicSubmultCollapse, AsymptoticSpectrumProbe, ContinuousTorusAndCatalytic, Tests. Duplication worth noting: CubicBounds has private cubicPoly/cubicPoly_irreducible and NonPerronBarrier re-proves them publicly as lovaszCubicPoly/lovaszCubicPoly_irreducible. No module here declares sorry, axiom, native_decide, partial or unsafe; the only kernel axioms in the source formalization are {propext, Classical.choice, Quot.sound}. The standalone extracted arithmetic module UpperArithmetic.lean compiles Mathlib-only with the same allowed axiom set and kernel-checks the rational endpoint positivity, cleared numerator, Möbius change of variables, cubic discriminant, IVT values, mod-3 fact, and the Haemers rank threshold."
+}

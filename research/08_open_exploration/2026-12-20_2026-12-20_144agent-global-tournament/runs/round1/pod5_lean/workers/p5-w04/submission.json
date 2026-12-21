@@ -1,0 +1,58 @@
+{
+  "agent": "p5-w04",
+  "pod": "pod5_lean",
+  "subteam": "finite-power exact & record certificates inventory",
+  "claim": "Standalone Mathlib-only FinitePowerArithmetic.lean compiles (exit 0, axioms propext/Classical.choice/Quot.sound only) and proves 46 exact integer/rational arithmetic theorems (47 Python pre-checks all PASS) certifying the finite-power values and hierarchy relations named in ShannonC7/Main.lean. inventory.json documents role, public entry theorems, declaration counts, data/table definitions and compile weight for the nine present finite-power modules, and records that ShannonC7/Pow10Lower.lean is absent (both d=10 and d=20 bounds live in ShannonC7/Pow20Lower.lean).",
+  "status": "proved (Lean)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": ["check_arithmetic.py"],
+  "outputs": [
+    "FinitePowerArithmetic.lean.compile.log",
+    "check_arithmetic.output.txt",
+    "inventory.json"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "inventory.json",
+    "FinitePowerArithmetic.lean",
+    "FinitePowerArithmetic.lean.compile.log",
+    "check_arithmetic.py",
+    "check_arithmetic.output.txt"
+  ],
+  "lean_module": "FinitePowerArithmetic.lean",
+  "lean_namespace": "FinitePowerArithmetic",
+  "main_theorems": [
+    "FinitePowerArithmetic.pow4_lower_le_upper",
+    "FinitePowerArithmetic.pow5_lower_le_upper",
+    "FinitePowerArithmetic.pow4_upper_lt_baseline",
+    "FinitePowerArithmetic.pow5_upper_lt_baseline",
+    "FinitePowerArithmetic.pow20_w26_strict_improvement",
+    "FinitePowerArithmetic.pow1_sq_lt_pow2",
+    "FinitePowerArithmetic.pow5_polak_schrijver_rational_cert",
+    "FinitePowerArithmetic.finite_power_integer_summary",
+    "FinitePowerArithmetic.finite_power_rational_summary"
+  ],
+  "compile": {
+    "command": "cd pod5_lean/staging && lake env lean pod5_lean/workers/p5-w04/FinitePowerArithmetic.lean",
+    "exit_code": 0,
+    "axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "forbidden_constructs": "none (no sorry/admit/custom axiom/native_decide/partial)"
+  },
+  "python_precheck": {
+    "command": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error check_arithmetic.py",
+    "exit_code": 0,
+    "num_checks": 47,
+    "all_pass": true
+  },
+  "inventory": {
+    "file": "inventory.json",
+    "modules_present": 9,
+    "modules_absent": ["ShannonC7.Pow10Lower"],
+    "note": "Pow10Lower.lean does not exist; the d=10 lower bound alpha_c7_pow10_ge_134753 is in ShannonC7/Pow20Lower.lean and is exposed as c7_pow10_lower in Main.lean."
+  },
+  "falsifier": "Recompile FinitePowerArithmetic.lean with lake env lean (any error or unexpected axiom falsifies); or exhibit an integer/rational counterexample to any stated inequality (all were checked exactly by check_arithmetic.py); or locate ShannonC7/Pow10Lower.lean / show a declaration count differs from the inventory parser.",
+  "closed_bucket_check": "Not a Θ(C7) upper-bound candidate; no candidate manifest or gate was required. Proposes no mechanism from Buckets 1-28; content is finite-power exact arithmetic bookkeeping and read-only module inventory. No closed assumption is relied on or re-proposed.",
+  "blockers": "scripts/archive_search.py fails in this macOS workspace due to hardcoded /home/callard paths (FileNotFoundError); prior-art search used grep over read-only ShannonC7/ instead. No Lean blockers."
+}

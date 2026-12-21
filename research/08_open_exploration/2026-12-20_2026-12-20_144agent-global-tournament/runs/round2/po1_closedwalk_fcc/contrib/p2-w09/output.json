@@ -1,0 +1,795 @@
+{
+  "P1_concavity": {
+    "insufficiency": "P1 alone does not imply the normalisation/range part of the probabilistic-refinement axioms; F(Cbar7,delta_v)=0.044397047>0=H(delta_v) (see normalization section) contradicts the consequence 0<=F<=H of P1-P4 (Vrana Prop. 3.3(i)).",
+    "proof": "For fixed G, each b in C(G) gives an affine function P -> -sum_v P_v log2 b_v; F(G,P)=H_{C(G)}(P) is a pointwise infimum of affine functions, hence concave.",
+    "verdict": "HOLDS for F(G,.) (automatic for every convex corner)"
+  },
+  "P2_strong_product_violation": {
+    "F_G_delta_bits": 0.029480073345177653,
+    "F_H_delta_bits": 0.0,
+    "F_product_delta_bits": 0.0,
+    "F_product_delta_cvxpy_bits": 1.2108904133530997e-10,
+    "G": "C5",
+    "H": "K2",
+    "P2_middle_plus_I_minus_product": 0.029480073345177653,
+    "distribution": "P = delta_(0,0) on C5 boxtimes K2",
+    "exact_sign_certificates": {
+      "w_C5_lt_1": true,
+      "w_product_gt_1": true
+    },
+    "explanation": "w(C5)=0.979773<1 gives F(C5,delta_0)=0.029480073>0; w(C5 boxtimes K2)=1.035638>1 gives max_b=1 and F(C5 boxtimes K2,delta_(0,0))=0; P2's second inequality requires F(G,P_G)+F(H,P_H)<=F(GxH,P)+I, i.e. 0.029480073<=0, which fails.",
+    "marginals": "P_G=delta_0 on C5, P_H=delta_0 on K2; mutual information I=0",
+    "max_b_at_product_vertex_LP": 1.0,
+    "verdict": "VIOLATED (second P2 inequality / probabilistic strong-product subadditivity)",
+    "violation_bits": 0.029480073345177653,
+    "w_product_vertex": {
+      "c4": 152,
+      "c5": 848,
+      "equals_wG_times_wH": 0.0,
+      "w": 1.035638085747417,
+      "w_gt_1_exact_c4p300_gt_c5p223": true
+    }
+  },
+  "P3_disjoint_union_violation": {
+    "verdict": "VIOLATED (also violates corner axiom C3: C(G disjoint-union H) != C(G) (+) C(H))",
+    "witness_1": {
+      "F_G_delta_bits": 0.0,
+      "F_H_delta_bits": 0.04439704653540511,
+      "F_mixture_cvxpy_bits": 0.9999999999482221,
+      "G": "C7",
+      "H": "Cbar7",
+      "P3_rhs_bits": 1.0221985232677027,
+      "P_G": "delta_0 on C7",
+      "P_H": "delta_0 on Cbar7",
+      "corner_set_witness": "The vector b with b_u=b_v=1/2 and all other coordinates 0 lies in C(C7 disjoint-union Cbar7) but NOT in C(C7) (+) C(Cbar7): its gauge in C(C7) is 1/2 and in C(Cbar7) is 1/(2 w(Cbar7)), sum = 0.5+0.5/0.969695=1.015625 > 1. Here C(G)(+)C(H) denotes the join/direct-sum corner { (t x,(1-t)y): x in C(G), y in C(H), t in [0,1] }.",
+      "exact_bounds_certified": {
+        "gauge_sum_numeric": 0.9839977979154504,
+        "gauge_sum_upper_bound": 0.9925314465408805,
+        "w_C7_gt_1.06": true,
+        "w_Cbar7_gt_0.96": true,
+        "w_Cbar7_lt_1_certificate_93p300_lt_451p223": true
+      },
+      "exact_residual": "0.5*log2(w(Cbar7)) < 0",
+      "h_p_bits": 1.0,
+      "p": 0.5,
+      "proof_F_mixture_equals_1": "Selected vertices u in C7 and v in Cbar7 are nonadjacent in the disjoint union, so STAB(G\u2294H)^circ forces b_u+b_v<=1, giving H_C(P)>=1 by AM-GM; b with b_u=b_v=1/2 is feasible because 1/(2w(C7))+1/(2w(Cbar7))=0.46837+0.51563=0.983996<1 (certified by w(C7)>53/50=1.06 and w(Cbar7)>24/25=0.96 via exact integer powers), so H_C(P)=1 exactly.",
+      "residual_LHS_minus_RHS_bits": -0.02219852331948058
+    },
+    "witness_2": {
+      "F_mixture_cvxpy_bits": 1.0000000000316256,
+      "G": "C5",
+      "H": "C7",
+      "P3_rhs_bits": 1.0147400366725887,
+      "P_G": "delta_0 on C5",
+      "P_H": "delta_0 on C7",
+      "exact_residual": "0.5*log2(w(C5)) < 0",
+      "p": 0.5,
+      "residual_LHS_minus_RHS_bits": -0.014740036640963128
+    }
+  },
+  "P4_cohomomorphism_violation": {
+    "F_C7_delta_0_bits": 0.0,
+    "F_P6_delta_0_bits": 0.28509284846969835,
+    "G": "C7",
+    "H": "P6",
+    "corner_vector_witness": {
+      "e0_in_C_C7": true,
+      "exact_sign_certificate": "9^300 < 21^223 (w_0(P6)<1)",
+      "pullback": "phi^*(e_0)=e_0 on P6",
+      "pullback_in_C_P6": false,
+      "reason": "max_{b in C(P6)} b_0 = w_0(P6) = 9^3 * 21^(-2.23) = 0.8206887895 < 1, so e_0 is not in C(P6).",
+      "vector": "e_0 on C7: b_0=1, all other coordinates 0"
+    },
+    "distribution": "P = delta_0 on P6",
+    "exact_formula": "F(P6,delta_0) = -log2(w_0(P6)) = 2.23*log2(21) - 3*log2(9) = 0.285092848...",
+    "phi": "bar(P6) -> bar(C7), phi(i)=i for i=0..5 (identity inclusion of vertices 0..5)",
+    "phi_is_homomorphism": true,
+    "verdict": "VIOLATED (also violates corner axiom C4: phi^*(C(C7)) not subset C(P6))",
+    "violation_bits": 0.28509284846969835
+  },
+  "agent": "p2-w09",
+  "closure_vs_other_axioms": {
+    "P1_P2_P3_P4_map": "P1 <-> convexity/concavity of H_C; P2 <-> both tensor inclusions (C2); P3 <-> C(G disjoint-union H)=C(G)(+)C(H) (C3); P4 <-> phi^*(C(G)) subset C(H) (C4); normalisation F(G,delta_v)=0 is a consequence of P1-P4 (Prop. 3.3(i)) and holds for every valid spectral corner.",
+    "all_P1_to_P4_imply_closure": "By Vrana's bijection (Theorem 1.2 and Theorem 5.10/Prop. 5.4), P1-P4 are equivalent to the full corner system C1-C4, which includes both tensor-closure inclusions C(G) tensor C(H) subset C(G boxtimes H) subset (C(G)^* tensor C(H)^*)^*. So closure follows from the whole axiom set (through P2), not from P3/P4 alone; conversely the present object shows a tensor-closed QSTAB^circ factor plus validity intersection does not give P1-P4.",
+    "closure_does_not_imply_P3_P4_or_normalisation": "Counterexample: the box corner C_box(G)=[0,1]^{V(G)} is tensor-closed with equality C_box(G) tensor C_box(H)=C_box(G boxtimes H), satisfies C_box(K1)=[0,1], is co-hom pullback invariant (C4), satisfies P1 (F=0), P2 (0<=0<=0+I) and P4 (0<=0), but fails C3/P3: C_box(K1 disjoint-union K1)=[0,1]^2 is strictly larger than C_box(K1)(+)C_box(K1)=simplex, and F=0 while P3 requires h(1/2)=1 on Kbar2. Hence tensor closure alone implies neither P3/P4 nor normalisation/splitting.",
+    "status": "proved (written proof / standard Vrana theorem)"
+  },
+  "corner_axioms": {
+    "C1_normalization": "FAILS: C(G) is not contained in the unit box for vertices with w_v<1 (max_{b in C(G)} b_v=w_v<1); F(G,delta_v)=0 fails. C(K1)=[0,1] holds.",
+    "C2_tensor_closure": "The QSTAB^circ factor is tensor-closed (products of clique indicators are clique indicators in G boxtimes H; w is tensor-multiplicative since N(G boxtimes H)=N(G) tensor N(H)); the intersection with STAB^circ is not proved tensor-closed. In any case P2 already fails as above.",
+    "C3_disjoint_union": "FAILS: explicit point b=(1/2 on the two selected vertices) in C(C7 disjoint-union Cbar7) but not in C(C7)(+)C(Cbar7).",
+    "C4_co_hom_contravariance": "FAILS: e_0 in C(C7) but phi^*(e_0)=e_0 not in C(P6) for phi: bar(P6)->bar(C7), i=0..5.",
+    "validity_inclusion": "C(G) subset STAB(G)^circ holds by construction."
+  },
+  "definitions": {
+    "C(G)": "D_{w(G)} QSTAB(G)^circ cap STAB(G)^circ",
+    "F(G,P)": "H_{C(G)}(P)=min_{b in C(G)} -sum_v P_v log2 b_v",
+    "N(G)": "I + A_G",
+    "QSTAB(G)^circ": "downward closure of conv{1_C : C clique of G}",
+    "STAB(G)^circ": "={b>=0 : sum_{v in I} b_v <= 1 for every independent set I of G}",
+    "c_j(v,G)": "((N(G))^j)_{vv} closed walks of length j at v",
+    "phi(G)": "max_P 2^{F(G,P)} = 1 / max_{b in C(G)} min_v b_v",
+    "w_v(G)": "c4(v,G)^3 * c5(v,G)^(-2.23)"
+  },
+  "key_lemma": {
+    "proof": [
+      "Upper bound: b in C(G) => b in STAB(G)^circ, so b_v <= 1 from the independent set {v}; and b in D_w QSTAB(G)^circ, so b_v = w_v q_v with q in QSTAB(G)^circ. QSTAB(G)^circ is the downward closure of conv{1_C}; pulling back by alpha gives q_v <= sum_{C contains v} alpha_C <= sum_C alpha_C <= 1, hence b_v <= w_v.",
+      "Lower bound / achievability: let b = min(1,w_v) e_v. STAB(G)^circ: every independent set I containing v has sum b_v <= 1, others have sum 0. QSTAB: q_v = min(1,w_v)/w_v <= 1; choose alpha on any maximal clique C containing v with alpha_C = q_v (sum alpha <= 1), all other alpha = 0; then q_v <= alpha_C and all other q_u = 0. Hence b in C(G).",
+      "Consequence: F(G,delta_v) = min_{b in C(G)} -log2 b_v = max(0, -log2 w_v(G)); F(G,delta_v)=0 iff w_v(G) >= 1. Also the exact range inequality F(G,P) <= H(P) of Vrana Prop. 3.3(i) fails whenever w_v<1, since H(delta_v)=0."
+    ],
+    "statement": "For every finite graph G and vertex v, max_{b in C(G)} b_v = min(1, w_v(G)).",
+    "status": "proved (written proof)"
+  },
+  "normalization_and_point_mass_values": {
+    "C4": {
+      "F_delta_bits": [
+        0.048591994428955516,
+        0.048591994428955516,
+        0.048591994428955516,
+        0.048591994428955516
+      ],
+      "c4": [
+        21,
+        21,
+        21,
+        21
+      ],
+      "c5": [
+        61,
+        61,
+        61,
+        61
+      ],
+      "max_b_coord_LP": [
+        0.9668794995746329,
+        0.9668794995746329,
+        0.9668794995746329,
+        0.9668794995746329
+      ],
+      "max_b_coord_formula_min1w": [
+        0.9668794995746329,
+        0.9668794995746329,
+        0.9668794995746329,
+        0.9668794995746329
+      ],
+      "max_formula_minus_LP": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normalization_F_delta_zero": false,
+      "w": [
+        0.9668794995746329,
+        0.9668794995746329,
+        0.9668794995746329,
+        0.9668794995746329
+      ],
+      "w_below_one_exact_c4p300_lt_c5p223": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "C5": {
+      "F_delta_bits": [
+        0.029480073345177653,
+        0.029480073345177653,
+        0.029480073345177653,
+        0.029480073345177653,
+        0.029480073345177653
+      ],
+      "c4": [
+        19,
+        19,
+        19,
+        19,
+        19
+      ],
+      "c5": [
+        53,
+        53,
+        53,
+        53,
+        53
+      ],
+      "max_b_coord_LP": [
+        0.9797733302616022,
+        0.9797733302616022,
+        0.9797733302616022,
+        0.9797733302616022,
+        0.9797733302616022
+      ],
+      "max_b_coord_formula_min1w": [
+        0.9797733302616022,
+        0.9797733302616022,
+        0.9797733302616022,
+        0.9797733302616022,
+        0.9797733302616022
+      ],
+      "max_formula_minus_LP": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normalization_F_delta_zero": false,
+      "w": [
+        0.9797733302616022,
+        0.9797733302616022,
+        0.9797733302616022,
+        0.9797733302616022,
+        0.9797733302616022
+      ],
+      "w_below_one_exact_c4p300_lt_c5p223": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "C7": {
+      "F_delta_bits": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "c4": [
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19
+      ],
+      "c5": [
+        51,
+        51,
+        51,
+        51,
+        51,
+        51,
+        51
+      ],
+      "max_b_coord_LP": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_b_coord_formula_min1w": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_formula_minus_LP": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normalization_F_delta_zero": true,
+      "w": [
+        1.067528086725149,
+        1.067528086725149,
+        1.067528086725149,
+        1.067528086725149,
+        1.067528086725149,
+        1.067528086725149,
+        1.067528086725149
+      ],
+      "w_below_one_exact_c4p300_lt_c5p223": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "C9": {
+      "F_delta_bits": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "c4": [
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19
+      ],
+      "c5": [
+        51,
+        51,
+        51,
+        51,
+        51,
+        51,
+        51,
+        51,
+        51
+      ],
+      "max_b_coord_LP": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_b_coord_formula_min1w": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_formula_minus_LP": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normalization_F_delta_zero": true,
+      "w": [
+        1.067528086725149,
+        1.067528086725149,
+        1.067528086725149,
+        1.067528086725149,
+        1.067528086725149,
+        1.067528086725149,
+        1.067528086725149,
+        1.067528086725149,
+        1.067528086725149
+      ],
+      "w_below_one_exact_c4p300_lt_c5p223": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "Cbar7": {
+      "F_delta_bits": [
+        0.04439704653540511,
+        0.04439704653540511,
+        0.04439704653540511,
+        0.04439704653540511,
+        0.04439704653540511,
+        0.04439704653540511,
+        0.04439704653540511
+      ],
+      "c4": [
+        93,
+        93,
+        93,
+        93,
+        93,
+        93,
+        93
+      ],
+      "c5": [
+        451,
+        451,
+        451,
+        451,
+        451,
+        451,
+        451
+      ],
+      "max_b_coord_LP": [
+        0.9696950022182859,
+        0.9696950022182859,
+        0.9696950022182859,
+        0.9696950022182859,
+        0.9696950022182859,
+        0.9696950022182859,
+        0.9696950022182859
+      ],
+      "max_b_coord_formula_min1w": [
+        0.9696950022182859,
+        0.9696950022182859,
+        0.9696950022182859,
+        0.9696950022182859,
+        0.9696950022182859,
+        0.9696950022182859,
+        0.9696950022182859
+      ],
+      "max_formula_minus_LP": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normalization_F_delta_zero": false,
+      "w": [
+        0.9696950022182859,
+        0.9696950022182859,
+        0.9696950022182859,
+        0.9696950022182859,
+        0.9696950022182859,
+        0.9696950022182859,
+        0.9696950022182859
+      ],
+      "w_below_one_exact_c4p300_lt_c5p223": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "K1": {
+      "F_delta_bits": [
+        0.0
+      ],
+      "c4": [
+        1
+      ],
+      "c5": [
+        1
+      ],
+      "max_b_coord_LP": [
+        1.0
+      ],
+      "max_b_coord_formula_min1w": [
+        1.0
+      ],
+      "max_formula_minus_LP": [
+        0.0
+      ],
+      "normalization_F_delta_zero": true,
+      "w": [
+        1.0
+      ],
+      "w_below_one_exact_c4p300_lt_c5p223": [
+        false
+      ]
+    },
+    "K2": {
+      "F_delta_bits": [
+        0.0,
+        0.0
+      ],
+      "c4": [
+        8,
+        8
+      ],
+      "c5": [
+        16,
+        16
+      ],
+      "max_b_coord_LP": [
+        1.0,
+        1.0
+      ],
+      "max_b_coord_formula_min1w": [
+        1.0,
+        1.0
+      ],
+      "max_formula_minus_LP": [
+        0.0,
+        0.0
+      ],
+      "normalization_F_delta_zero": true,
+      "w": [
+        1.0570180405613805,
+        1.0570180405613805
+      ],
+      "w_below_one_exact_c4p300_lt_c5p223": [
+        false,
+        false
+      ]
+    },
+    "Kbar2": {
+      "F_delta_bits": [
+        0.0,
+        0.0
+      ],
+      "c4": [
+        1,
+        1
+      ],
+      "c5": [
+        1,
+        1
+      ],
+      "max_b_coord_LP": [
+        1.0,
+        1.0
+      ],
+      "max_b_coord_formula_min1w": [
+        1.0,
+        1.0
+      ],
+      "max_formula_minus_LP": [
+        0.0,
+        0.0
+      ],
+      "normalization_F_delta_zero": true,
+      "w": [
+        1.0,
+        1.0
+      ],
+      "w_below_one_exact_c4p300_lt_c5p223": [
+        false,
+        false
+      ]
+    },
+    "P3": {
+      "F_delta_bits": [
+        0.28509284846969835,
+        0.0,
+        0.28509284846969835
+      ],
+      "c4": [
+        9,
+        17,
+        9
+      ],
+      "c5": [
+        21,
+        41,
+        21
+      ],
+      "max_b_coord_LP": [
+        0.8206887895048836,
+        1.0,
+        0.8206887895048836
+      ],
+      "max_b_coord_formula_min1w": [
+        0.8206887895048836,
+        1.0,
+        0.8206887895048836
+      ],
+      "max_formula_minus_LP": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normalization_F_delta_zero": false,
+      "w": [
+        0.8206887895048836,
+        1.2440526585161973,
+        0.8206887895048836
+      ],
+      "w_below_one_exact_c4p300_lt_c5p223": [
+        true,
+        false,
+        true
+      ]
+    },
+    "P6": {
+      "F_delta_bits": [
+        0.28509284846969835,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.28509284846969835
+      ],
+      "c4": [
+        9,
+        18,
+        19,
+        19,
+        18,
+        9
+      ],
+      "c5": [
+        21,
+        46,
+        51,
+        51,
+        46,
+        21
+      ],
+      "max_b_coord_LP": [
+        0.8206887895048836,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.8206887895048836
+      ],
+      "max_b_coord_formula_min1w": [
+        0.8206887895048836,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.8206887895048836
+      ],
+      "max_formula_minus_LP": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normalization_F_delta_zero": false,
+      "w": [
+        0.8206887895048836,
+        1.142529837612955,
+        1.067528086725149,
+        1.067528086725149,
+        1.142529837612955,
+        0.8206887895048836
+      ],
+      "w_below_one_exact_c4p300_lt_c5p223": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    "Pet": {
+      "F_delta_bits": [
+        0.08590547632588767,
+        0.08590547632588767,
+        0.08590547632588767,
+        0.08590547632588767,
+        0.08590547632588767,
+        0.08590547632588767,
+        0.08590547632588767,
+        0.08590547632588767,
+        0.08590547632588767,
+        0.08590547632588767
+      ],
+      "c4": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "c5": [
+        118,
+        118,
+        118,
+        118,
+        118,
+        118,
+        118,
+        118,
+        118,
+        118
+      ],
+      "max_b_coord_LP": [
+        0.9421930032546659,
+        0.9421930032546659,
+        0.9421930032546659,
+        0.9421930032546659,
+        0.9421930032546659,
+        0.9421930032546659,
+        0.9421930032546659,
+        0.9421930032546659,
+        0.9421930032546659,
+        0.9421930032546659
+      ],
+      "max_b_coord_formula_min1w": [
+        0.9421930032546659,
+        0.9421930032546659,
+        0.9421930032546659,
+        0.9421930032546659,
+        0.9421930032546659,
+        0.9421930032546659,
+        0.9421930032546659,
+        0.9421930032546659,
+        0.9421930032546659,
+        0.9421930032546659
+      ],
+      "max_formula_minus_LP": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normalization_F_delta_zero": false,
+      "w": [
+        0.9421930032546659,
+        0.9421930032546659,
+        0.9421930032546659,
+        0.9421930032546659,
+        0.9421930032546659,
+        0.9421930032546659,
+        0.9421930032546659,
+        0.9421930032546659,
+        0.9421930032546659,
+        0.9421930032546659
+      ],
+      "w_below_one_exact_c4p300_lt_c5p223": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "object": "P2-W04-CLOSEDWALK-FCC",
+  "subteam": "coboundary_twist",
+  "summary": {
+    "C4_cohom_corner": "e_0 in C(C7), phi^*e_0=e_0 not in C(P6)",
+    "P1": "holds (concavity automatic)",
+    "P1_normalization_consequence": "fails: F(G,delta_v)=max(0,-log2 w_v)>0 for C4,C5,Cbar7,Pet,P6 endpoints,P3 endpoints",
+    "P2": "violated (C5 boxtimes K2, delta_(0,0), +0.029480073 bits)",
+    "P3": "violated (C7 disjoint-union Cbar7, p=1/2, -0.022198523 bits; C5 disjoint-union C7 -0.014740037 bits)",
+    "P4": "violated (P6<=C7 via phi(i)=i, delta_0, +0.285092848 bits)",
+    "verdict": "P2-W04-CLOSEDWALK-FCC is refuted as a Vrana spectral point; all finite-gate agreement is irrelevant to the axiom failure."
+  },
+  "verdict": "REFUTED as a Vrana spectral point: P2, P3, P4 and normalisation fail on the minimal poset with exact witnesses; P1 concavity alone holds.",
+  "workstream": "po1_closedwalk_fcc"
+}

@@ -1,0 +1,70 @@
+{
+  "agent": "p3-w12",
+  "pod": "pod3_globald",
+  "workstream": "t4_globald",
+  "subteam": "scaling_analysis",
+  "claim": "Corrected finite-level (d=4..7) numerical scaling audit with d=6 M=1118 replacing M=1109 on canonical codes d4 108, d5 367, d6 1118, d7 3670/3686: 15 of 16 reported d=6 values change (only heavy_rank_frac stays 1.0) but no strict beat of (3/7)^d flips at d=6 and the all-d5/d6/d7 beat set is unchanged (12/15 margins: bohr_linf, l4np, spec_ent, sixth_moment, heavy_rank_frac, slab3, size_entropy, fourier_l1l2, ipr_per_coord, collision, s3_eff, b0_leakage; nonbeats b1_surplus, clique_balance, mean_pair_mutual_info). All 13 Pod-3 gate-v6 metrics still clear gate v6. Apparent gains over (3/7)^d are rescaling artifacts; no Theta(C7) bound or all-d obstruction is claimed.",
+  "status": "numerical",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": ["script.py"],
+  "outputs": ["output.json"],
+  "files": ["README.md"],
+  "falsifier": "Re-run: cd runs/round2/t4_globald/contrib/p3-w12 && CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error script.py > output.json. Refuted if any scaling_table value differs from a fresh full-7^d FFT evaluation by >1e-9 relative, if the M=1118 primary/cycle2 sets do not verify as independent zero-conflict sets with intersection 718 and union 1518, or if any reported d6 beat flip is nonempty under the exact inequality value > (3/7)^6. Key correction witness: d6 M=1118 bohr_linf = 0.643811095 vs M=1109 0.679184303 (rel -5.208%); mean_pair_mutual_info 0.0208873516 vs 0.00734623472 (rel +184.33%).",
+  "assignment": "T-4 ORD-8: corrected scaling/regression audit at d=4..7 with d=6 M=1118 replacing M=1109; report which d=6 values change and whether any strict beat of (3/7)^d at d=5,6,7 flips; audit rescaling/size artifacts.",
+  "closed_bucket_check": {
+    "closest_buckets": [18, 22, 12, 21, 20, 27],
+    "why_not_closed": "Not a new candidate or mechanism: a finite-level correction and scaling audit of existing margins under SYNC_01 E3. It proposes no all-d obstruction or Theta(C7) bound; it records that the M=1109->1118 correction changes 15/16 d=6 values but flips no beat/gate-v6 status, and that the baseline beats are rescaling artifacts of O(1)/saturated/subexponentially decaying margins vs exponentially decaying (3/7)^d."
+  },
+  "inputs": {
+    "canonical_codes": [
+      {"name": "M108_d4", "d": 4, "M": 108, "path": "research/02_discovery_stages/stage12/plan_a1_cont_md/seeds/seed_d4_108.txt"},
+      {"name": "M367_d5", "d": 5, "M": 367, "path": "research/02_discovery_stages/stage12/plan_a1_cont_md/seeds/seed_d5_367.txt"},
+      {"name": "M1118_d6", "d": 6, "M": 1118, "path": "runs/round1/pod4_witness/data/d6_stage25_1118.txt", "provenance_json": "research/04_specialized_attacks/stage25_theta_c7/primal/d6_chiral_1118_champion.json", "file_sha256": "44dc88356a469f9d3829aad93734e65957ea197ee9f90c79b7a80dadb5d8726a", "json_sha256": "0bbc6ad02148589e198b0d58ecbaa5912d73daea84aa07d16ff46ed20020d8f8", "vertices_equal_json": true},
+      {"name": "M3670_d7", "d": 7, "M": 3670, "path": "research/04_specialized_attacks/stage25_theta_c7/primal/d7_seed_3670_chiral.json"},
+      {"name": "M3686_d7", "d": 7, "M": 3686, "path": "research/02_discovery_stages/stage12/plan_a1_cont_md/seeds/seed_d7_3686.txt"}
+    ],
+    "sensitivity_codes": [
+      {"name": "M1109_d6_round1", "d": 6, "M": 1109, "path": "research/02_discovery_stages/stage12/plan_a1_cont_md/seeds/seed_d6_1109.txt"},
+      {"name": "M1118_d6_cycle2", "d": 6, "M": 1118, "path": "runs/round1/pod4_witness/data/d6_stage25_1118_cycle2.txt", "provenance_json": "research/04_specialized_attacks/stage25_theta_c7/primal/d6_cycle2_champion.json", "json_sha256": "5122a7ccf92bd873cd13ceb0fb5fdcf7339000a77d865259f623650f94e4a885", "vertices_equal_json": true}
+    ],
+    "e3_pair_check": {"both_size": 1118, "distinct_sets": true, "intersection": 718, "union": 1518, "matches_E3": true},
+    "all_codes_exact_verification": {"independent": true, "adjacent_pairs": 0, "parseval_check": 1.0},
+    "round1_reproduction_check": {"max_relative_difference": 0.0, "codes_compared": ["M108_d4", "M367_d5", "M1109_d6", "M3670_d7", "M3686_d7"], "margins_compared": 15, "reproduced_within_1e-12": true},
+    "sync01_d6_reference_max_abs_diff": 2.0302151071405206e-08
+  },
+  "key_results": {
+    "baseline_by_d": {"4": 0.0337359433569346, "5": 0.0144582614386863, "6": 0.00619639775943697, "7": 0.0026555990397587},
+    "strictly_beat_at_d5_d6_d7_corrected": ["bohr_linf", "l4np", "spec_ent", "sixth_moment", "heavy_rank_frac", "slab3", "size_entropy", "fourier_l1l2", "ipr_per_coord", "collision", "s3_eff", "b0_leakage"],
+    "do_not_strictly_beat_at_all_of_d5_d6_d7_corrected": ["b1_surplus", "clique_balance", "mean_pair_mutual_info"],
+    "d6_values_corrected": {
+      "bohr_linf": {"M1109": 0.679184303, "M1118": 0.643811095, "rel_delta": -0.0520819, "beats_old": true, "beats_new": true},
+      "l4np": {"M1109": 3.2865403, "M1118": 3.17236046, "rel_delta": -0.0347417, "beats_old": true, "beats_new": true},
+      "b1_surplus": {"M1109": 0.0346156261, "M1118": 0.0533204931, "rel_delta": 0.540359, "beats_old": true, "beats_new": true},
+      "spec_ent": {"M1109": 0.324916773, "M1118": 0.248338669, "rel_delta": -0.235685, "beats_old": true, "beats_new": true},
+      "clique_balance": {"M1109": 0.0052946845, "M1118": 0.00530194338, "rel_delta": 0.00137097, "beats_old": false, "beats_new": false},
+      "sixth_moment": {"M1109": 0.485434099, "M1118": 0.722073108, "rel_delta": 0.487479, "beats_old": true, "beats_new": true},
+      "heavy_rank_frac": {"M1109": 1, "M1118": 1, "rel_delta": 0.0, "beats_old": true, "beats_new": true},
+      "slab3": {"M1109": 0.474049367, "M1118": 0.462940205, "rel_delta": -0.0234346, "beats_old": true, "beats_new": true},
+      "size_entropy": {"M1109": 0.777374484, "M1118": 0.776027373, "rel_delta": -0.0017329, "beats_old": true, "beats_new": true},
+      "fourier_l1l2": {"M1109": 2.45460218, "M1118": 2.50466189, "rel_delta": 0.0203942, "beats_old": true, "beats_new": true},
+      "mean_pair_mutual_info": {"M1109": 0.00734623472, "M1118": 0.0208873516, "rel_delta": 1.843273, "beats_old": true, "beats_new": true},
+      "ipr_per_coord": {"M1109": 0.258389783, "M1118": 0.257571139, "rel_delta": -0.00316825, "beats_old": true, "beats_new": true},
+      "collision": {"M1109": 0.0404064054, "M1118": 0.0396492872, "rel_delta": -0.0187376, "beats_old": true, "beats_new": true},
+      "s3_eff": {"M1109": 0.110718005, "M1118": 0.0795177356, "rel_delta": -0.281799, "beats_old": true, "beats_new": true},
+      "b0_leakage": {"M1109": 0.0386888173, "M1118": 0.0458955285, "rel_delta": 0.186274, "beats_old": true, "beats_new": true},
+      "heavy_b1_mass_fraction_supplementary": {"M1109": 0.0792004444, "M1118": 0.0970539305, "rel_delta": 0.225422, "beats_old": true, "beats_new": true}
+    },
+    "d6_beat_flips": [],
+    "d6_v6_relative_margin_flips": [],
+    "strict_beat_all567_set_changed": false,
+    "cycle2_variant_beat_flips": [],
+    "gate_v6_metrics_all_still_pass_d5_d6_d7": true,
+    "all_567_membership_old_equals_new": true,
+    "d6_min_codes_after_correction": {"M1118_d6": ["bohr_linf", "l4np", "spec_ent", "sixth_moment", "slab3", "size_entropy", "fourier_l1l2", "mean_pair_mutual_info", "ipr_per_coord", "collision", "s3_eff", "b0_leakage", "heavy_b1_mass_fraction"], "clique_balance_and_b1_surplus": "d6 single canonical code is M1118; heavy_rank_frac ties at 1.0 (min_code first = M1118_d6)"},
+    "resizing_audit": {"M_relative_change": 0.00811496844, "M_root_relative_change": 0.00134792366, "d6_loglog_elasticities": {"bohr_linf": -6.6175, "l4np": -4.3747, "b1_surplus": 53.4496, "spec_ent": -33.2533, "clique_balance": 0.1695, "sixth_moment": 49.1277, "heavy_rank_frac": 0.0, "slab3": -2.9339, "size_entropy": -0.2146, "fourier_l1l2": 2.4978, "mean_pair_mutual_info": 129.2836, "ipr_per_coord": -0.3926, "collision": -2.3402, "s3_eff": -40.9526, "b0_leakage": 21.1338, "heavy_b1_mass_fraction": 25.1507}, "conclusion": "Margins are O(1)/structure-sensitive finite-level diagnostics; beating exponentially decaying (3/7)^d is a rescaling artifact, not an all-d obstruction. M1118 correction changes numbers but no qualitative status."}
+  },
+  "artifacts": {"script": "script.py", "stdout_capture": "output.json", "json_keys": ["scaling_table (60 rows = 15 margins x d=4..7)", "supplementary_scaling_table", "rate_fits", "d6_comparison", "d6_variant_sensitivity", "gate_v6_margin_check", "scaling_artifact_audit", "round1_reproduction_check", "e3_pair_check", "per_code_canonical", "per_code_sensitivity", "summary"], "runtime_seconds": 7.92},
+  "prior_art_queries": ["SYNC_01.md sections 1 and 3 (E3 benchmark correction M=1118)", "ROUND2_BRIEF.md T-4", "runs/round1/pod3_globald/workers_lead/p3-w12 frozen Round-1 output", "MASTER_OBSTRUCTION_MAP_2026-12-20.md buckets 18, 22, 12, 21, 20, 27"],
+  "prior_art_notes": "scripts/archive_search.py is unusable in this macOS checkout (hardcoded /home/callard/shannon/.agents/state path); prior-art checks done by direct reading of SYNC_01.md, ROUND2_BRIEF.md, master map, and the frozen Round-1 p3-w12 artifacts."
+}

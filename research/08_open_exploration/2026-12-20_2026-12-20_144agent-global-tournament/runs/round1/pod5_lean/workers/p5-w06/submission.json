@@ -1,0 +1,61 @@
+{
+  "agent": "p5-w06",
+  "pod": "pod5_lean",
+  "subteam": "universal_barrier_rank_inventory_and_schur2x2",
+  "claim": "Inventoried the six universal barrier / rank modules (ConicSubmultCollapse, HigherOrderPartitionRank, SheafAndSFTBarriers, SlicePotentialBarrier, UniversalSOSAndTensorBarriers, MinrankLower; roles, key definitions/theorems, exact declaration counts, reusable proof structures, cross-module dependencies) in inventory.json; and proved in Lean 4 (Mathlib-only, no ShannonC7 imports) the exact 2x2 Schur-product determinant identity det(A hadamard B) = det A * det B + (B 0 1)^2 * det A + (A 0 1)^2 * det B for real symmetric A,B, its corollaries det A * det B <= det(A hadamard B) for 2x2 PSD A,B with a strict form, and the 2x2 correlation/Schur-square model corr2 r = !![1,r;r,1] with corr2 r hadamard corr2 r = corr2 (r^2) and determinant 1-r^2 -> 1-r^4. The 2x2 PSD statement itself is explicitly labelled a specialization of Mathlib's Matrix.PosSemidef.hadamard and is not claimed as new.",
+  "status": "proved (Lean)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": [],
+  "outputs": [
+    "SchurProduct2x2.lean.compile.log",
+    "inventory.json"
+  ],
+  "files": [
+    "README.md",
+    "inventory.json",
+    "SchurProduct2x2.lean",
+    "SchurProduct2x2.lean.compile.log",
+    "submission.json"
+  ],
+  "lean_module": "SchurProduct2x2.lean",
+  "compile_command": "cd pod5_lean/staging && lake env lean <worker>/SchurProduct2x2.lean",
+  "compile_exit_code": 0,
+  "theorems": [
+    "ShannonC7.Schur2x2.det_hadamard_two",
+    "ShannonC7.Schur2x2.det_mul_le_det_hadamard_two",
+    "ShannonC7.Schur2x2.det_mul_lt_det_hadamard_two",
+    "ShannonC7.Schur2x2.hadamard_posSemidef_two",
+    "ShannonC7.Schur2x2.corr2_posSemidef",
+    "ShannonC7.Schur2x2.corr2_hadamard_self",
+    "ShannonC7.Schur2x2.corr2_det",
+    "ShannonC7.Schur2x2.corr2_hadamard_self_det",
+    "ShannonC7.Schur2x2.corr2_det_le_hadamard_self_det",
+    "ShannonC7.Schur2x2.corr2_det_lt_hadamard_self_det"
+  ],
+  "axioms_evidence": "All ten #print axioms lines in SchurProduct2x2.lean.compile.log report exactly [propext, Classical.choice, Quot.sound]; no sorryAx, no custom axiom, no native_decide, no partial. exit_code=0.",
+  "falsifier": "Re-run the compile command and look for exit_code!=0 or any #print axioms line containing sorryAx or an axiom outside {propext, Classical.choice, Quot.sound}; or exhibit real symmetric 2x2 PSD A,B with det(A hadamard B) < det A * det B (impossible by det_hadamard_two + det_nonneg), or a 2x2 counterexample to the stated correlation determinants. For the inventory, falsify by finding a listed theorem name/line/signature that does not match ShannonC7/<module>.lean or a declaration-count discrepancy versus the stated grep.",
+  "closed_bucket_check": {
+    "closest_buckets": [26, 3, 24],
+    "why_not_closed": "No Theta(C7) upper-bound candidate or new spectral point is proposed (is_candidate=false, gate not run). The Lean lemma is a 2x2 determinant refinement of the Schur-product PSD step used inside Bucket 26's Schur-square argument (and Mathlib's Schur product theorem already underlies Buckets 3/26); it only quantifies that Schur squaring strictly weakens a non-diagonal 2x2 representation and does not reopen any closed engine. The inventory is documentation of existing proved barriers and does not propose a mechanism."
+  },
+  "inventory": {
+    "file": "inventory.json",
+    "modules": [
+      "ShannonC7.ConicSubmultCollapse",
+      "ShannonC7.HigherOrderPartitionRank",
+      "ShannonC7.SheafAndSFTBarriers",
+      "ShannonC7.SlicePotentialBarrier",
+      "ShannonC7.UniversalSOSAndTensorBarriers",
+      "ShannonC7.MinrankLower"
+    ],
+    "module_count": 6,
+    "total_lines": 8044,
+    "total_top_level_declarations": 308
+  },
+  "prior_art_check": {
+    "archive_search": "broken on this macOS workspace (hardcoded /home/callard paths; FileNotFoundError .agents/state); attempt recorded in README.md; lead confirmed the breakage.",
+    "fallback": "grep over ShannonC7/ and staged Mathlib v4.32.2 sources; see inventory.json prior_art_check and README.md."
+  },
+  "blockers": []
+}

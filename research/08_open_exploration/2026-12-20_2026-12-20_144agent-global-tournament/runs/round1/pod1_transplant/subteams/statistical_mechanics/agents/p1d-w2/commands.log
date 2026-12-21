@@ -1,0 +1,29 @@
+# p1d-w2 commands and captured status (run from workspace root)
+# Environment used for all local compute:
+export CUDA_VISIBLE_DEVICES=""
+export PYTHONDONTWRITEBYTECODE=1
+
+# 0. Tool availability (mpmath/sympy missing; numpy present)
+python3 -B -W error -c "import sys; print(sys.version); ..."   # Python 3.15.0, numpy 2.5.4, scipy 1.18.1; mpmath MISSING, sympy MISSING, gmpy2 MISSING
+
+# 1. Archive searches (prior art; diagnostic only), run on wick per instruction:
+# for q in "cluster expansion" "Mayer" "polymer" "Dobrushin" "Lee-Yang" "hard-core pressure" \
+#          "Shearer" "Kotecky" "Pirogov-Sinai" "Ursell" "LY-Blindness" "Heilmann" \
+#          "reflection positivity" "Dobrushin-Shlosman" "Mayer cumulant" "polymer gas"; do
+#   ssh -o BatchMode=yes wick "cd /home/callard/shannon && export PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES='' && python3 -B scripts/archive_search.py '$q'"
+# done
+# Result: 8 diagnostic hits per query except "Dobrushin-Shlosman": 0 hits.
+
+# 2. Final exact computation (exit 0):
+cd "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon"
+W=research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod1_transplant/subteams/statistical_mechanics/agents/p1d-w2
+/usr/bin/time -p python3 -B -W error "$W/script.py" --json-out "$W/output.json" > "$W/run_log.txt" 2> "$W/run_stderr.txt"
+# exit=0; runtime_seconds=4.161 (wall 4.46 s)
+# stdout (run_log.txt): theta(C7)=3.317667207394096; C7 deg 3 real_negative True R_min 0.2630237709004218 R_max 1.327985277605682;
+# C7_sq deg 10 real_negative True R_min 0.07315032478883782 R_max 78.33274132024478;
+# C7_cube deg 33 real_negative True R_min 0.02120832303831836 R_max 4632.702210759747;
+# all 8 CHECK lines True (transfer-matrix match, cube sum match, all real negative, numpy no complex, Mayer m1-m3, Mayer m4, Newton all A, archive roots 33/33).
+# stderr: only /usr/bin/time -p real/user/sys lines (no warnings).
+
+# 3. Hygiene check: no __pycache__, *.pyc, *.so under $W; files written only in $W.
+# 4. Final artifacts: script.py, output.json, run_log.txt, run_stderr.txt, README.md, submission.json, commands.log.

@@ -1,0 +1,53 @@
+{
+  "agent": "p5-w23",
+  "pod": "pod5_lean",
+  "subteam": "complement_api_infrastructure",
+  "claim": "GraphComplementBasics.lean kernel-checks a reusable SimpleGraph.compl API in namespace ShannonC7: adjacency characterization, double-complement involution, clique/independent-set transfer, cliqueNum/indepNum transfer, finite bound transfer, complement congruence for graph isomorphisms, and compatibility with induced subgraphs.",
+  "status": "proved (Lean)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": [
+    "GraphComplementBasics.lean"
+  ],
+  "outputs": [
+    "GraphComplementBasics.lean.compile.log"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "GraphComplementBasics.lean",
+    "GraphComplementBasics.lean.compile.log"
+  ],
+  "theorems": [
+    "ShannonC7.compl_adj_iff",
+    "ShannonC7.compl_compl_eq",
+    "ShannonC7.isIndepSet_compl_iff_isClique",
+    "ShannonC7.isClique_compl_iff_isIndepSet",
+    "ShannonC7.cliqueNum_compl_eq_indepNum",
+    "ShannonC7.indepNum_compl_eq_cliqueNum",
+    "ShannonC7.indepNum_le_iff_cliqueNum_compl_le",
+    "ShannonC7.cliqueNum_le_iff_indepNum_compl_le",
+    "ShannonC7.cliqueNum_le_card",
+    "ShannonC7.compl_induce",
+    "ShannonC7.iso_cliqueNum_eq"
+  ],
+  "definitions": [
+    "ShannonC7.complIso"
+  ],
+  "compile": {
+    "command": "cd pod5_lean/staging && lake env lean ../workers/p5-w23/GraphComplementBasics.lean",
+    "exit_code": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_shortcuts": "none"
+  },
+  "falsifier": "Any non-zero exit when compiling GraphComplementBasics.lean with lake env lean, or any #print axioms line outside {propext, Classical.choice, Quot.sound}, or a finite graph where the stated complement/cliqueNum/indepNum transfers fail.",
+  "closed_bucket_check": {
+    "closest_buckets": [],
+    "why_not_closed": "No closed engine or Theta(C7) bound is proposed. This is Lean API infrastructure for complement-duality/clique-independent-set reductions; it does not claim to move the corridor and explicitly omits the diagonal independent-set bottleneck theorem assigned elsewhere."
+  },
+  "notes": "Mathlib v4.32.2 already supplies SimpleGraph.compl_adj, isIndepSet_compl, isClique_compl, cliqueNum_compl and indepNum_compl as simp lemmas; these are re-exported under stable ShannonC7 names. Additional packaged API: bound transfers, cliqueNum_le_card, compl_induce, complIso and iso_cliqueNum_eq. archive_search.py --lean is broken on this macOS workspace (hardcoded /home/callard/shannon path); grep over ShannonC7/ and staged Mathlib was used instead."
+}

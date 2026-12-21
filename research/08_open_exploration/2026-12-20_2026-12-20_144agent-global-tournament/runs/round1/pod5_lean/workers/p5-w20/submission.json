@@ -1,0 +1,40 @@
+{
+  "agent": "p5-w20",
+  "pod": "pod5_lean",
+  "subteam": "formalization_rank_bound_infrastructure",
+  "claim": "For a finite simple graph G, a field K and a matrix M : Matrix V V K with all diagonal entries nonzero and all off-diagonal entries between distinct non-adjacent vertices equal to zero, every independent set s of G has s.card <= M.rank (equivalently G.indepNum <= M.rank); moreover rank(M tensor N) <= rank(M)*rank(N), fitting matrices are closed under Kronecker products for the strong graph product, and (G strongProd H).indepNum <= rank(M)*rank(N).",
+  "status": "proved (Lean)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": ["HaemersFiniteBound.lean"],
+  "outputs": ["HaemersFiniteBound.lean.compile.log"],
+  "files": ["README.md", "HaemersFiniteBound.lean", "HaemersFiniteBound.lean.compile.log", "submission.json"],
+  "falsifier": "Lean kernel typecheck: recompile HaemersFiniteBound.lean from pod5_lean/staging with lake env lean and check exit_code=0 plus #print axioms output containing only propext, Classical.choice, Quot.sound (no sorryAx, no custom axioms).",
+  "closed_bucket_check": {
+    "closest_buckets": [2, 16, 28],
+    "why_not_closed": "Not a new mechanism or candidate upper-bound engine. This is a compiled formalization of the classical finite Haemers rank bound (already present in read-only ShannonC7/Haemers.lean); it makes no claim to break any closed-bucket obstruction and does not alter the Theta(C7) corridor."
+  },
+  "theorem_names": [
+    "HaemersFiniteBound.principal_submatrix_eq_diagonal",
+    "HaemersFiniteBound.rank_principal_submatrix_eq_card",
+    "HaemersFiniteBound.card_le_rank_of_fitting",
+    "HaemersFiniteBound.indepNum_le_rank_of_fitting",
+    "HaemersFiniteBound.rank_kronecker_le",
+    "HaemersFiniteBound.IsFittingMatrix.kronecker",
+    "HaemersFiniteBound.indepNum_strongProd_le_rank_mul"
+  ],
+  "compile_exit_code": 0,
+  "axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "prior_art": {
+    "existing_module": "ShannonC7/Haemers.lean",
+    "existing_declarations": [
+      "ShannonC7.IsFittingMatrix",
+      "ShannonC7.card_le_rank_of_fitting",
+      "ShannonC7.indepNum_le_rank_of_fitting",
+      "ShannonC7.rank_kronecker_le",
+      "ShannonC7.shannonCapacity_le_haemers_rank",
+      "ShannonC7.haemers_minrank_c7_ge_four"
+    ],
+    "note": "Self-contained Mathlib-only reproof/finite packaging; no novelty over repository claimed."
+  }
+}

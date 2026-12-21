@@ -1,0 +1,95 @@
+{
+  "agent": "p3-w11",
+  "pod": "pod3_globald",
+  "workstream": "refutation_audit",
+  "task": "Gate v7 regression and over-kill audit",
+  "claim": "Gate v7 (checks/verify_candidate.py, sha256 428ac55187d00454b28110b98a46e638d3e57de164c382c2a1875ca41b5313d8) passes its bundled selftest 17/17 and adds exactly four Species-2 co-homomorphism monotonicity checks (P3<=Kbar_2, C4<=Kbar_2, P6<=Kbar_3, P6<=C7) to the 38 v6 checks (42 total, none removed). All four are verified necessary conditions for every Vrana spectral point (complement-homomorphism maps independently checked edge-preserving), each can be triggered in isolation on a synthetic table, and they do not over-kill the Lovasz-theta calibration table (theta passes all new co-hom checks and all known lower-bound checks; it fails only the two intentional strict Gate-3 separations), do not over-kill independent-set/alpha values (new checks pass with equalities), leave the C5=sqrt(5) gate2 calibration unaffected, and leave the G27 positive control unaffected (no G27 identifier/check in the gate; extra key ignored). v7 rejects the two Round-1 provisional tables: P2-W04-CLOSEDWALK-FCC on all four new checks, P2-W22-MS-QUAD-47 on P6<=Kbar_3 only.",
+  "status": "computer-assisted (exact arithmetic)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": ["script.py"],
+  "outputs": ["output.json"],
+  "files": ["README.md", "submission.json", "script.py", "output.json"],
+  "falsifier": "Re-run `CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error checks/verify_candidate.py --selftest`; if it does not print 17/17 PASS, or if any of the four new check ids is absent from a 42-check Species-2 run, or if one of the isolated failing tables fails to trigger its expected check, or if the theta table fails any new/v6 check other than the two gate3 strict margins, or if the alpha table fails any new co-hom check, the audit conclusions are refuted.",
+  "gate_version": "2026-12-20-v7",
+  "gate_source": "checks/verify_candidate.py",
+  "gate_source_sha256": "428ac55187d00454b28110b98a46e638d3e57de164c382c2a1875ca41b5313d8",
+  "selftest": {"passed": 17, "total": 17, "exit_code": 0},
+  "v6_to_v7": {
+    "v6_check_count": 38,
+    "v7_check_count": 42,
+    "added_checks": [
+      "gate0.monotonicity.P3_le_Kbar_2",
+      "gate0.monotonicity.C4_le_Kbar_2",
+      "gate0.monotonicity.P6_le_Kbar_3",
+      "gate0.monotonicity.P6_le_C7"
+    ],
+    "removed_checks": [],
+    "version_bump": "2026-12-20-v6 -> 2026-12-20-v7",
+    "other_changes": "Only the four Species-2 monotonicity checks were added to verify_candidate.py; constants, metadata/runtime checks, Species-1 rational-margin logic and all prior checks are byte-for-byte logically unchanged. Selftest grew 16->17 (adds P3<=Kbar2 and P6<=Kbar3 rejection; C4<=Kbar2 and P6<=C7 are not individually isolated in the bundled selftest and are isolated in this audit)."
+  },
+  "cohom_maps": {
+    "P3_le_Kbar_2": [0, 0, 1],
+    "C4_le_Kbar_2": [0, 0, 1, 1],
+    "P6_le_Kbar_3": [0, 0, 2, 2, 1, 1],
+    "P6_le_C7": [0, 0, 4, 4, 2, 2]
+  },
+  "calibration_controls": {
+    "lovasz_theta": {
+      "values": {
+        "Kbar_2": 2.0, "Kbar_3": 3.0, "Kbar_4": 4.0,
+        "P3": 2.0, "C4": 2.0, "P6": 3.0,
+        "C9": 4.360089581434065, "Pet": 4.0,
+        "C5": 2.23606797749979, "C7": 3.317667207394096,
+        "Cbar7": 2.109916264174742,
+        "C5_sq": 5.0, "C7_sq": 11.006915699018139, "C7_x_Cbar7": 7.0
+      },
+      "failed_checks": ["gate3.C7_below_vartheta", "gate3.Cbar7_above_vartheta"],
+      "all_four_new_coh_checks_pass": true,
+      "all_known_lower_bound_checks_pass": true,
+      "fails_only_intentional_gate3_strict_margins": true
+    },
+    "alpha": {
+      "values": {
+        "Kbar_2": 2.0, "Kbar_3": 3.0, "Kbar_4": 4.0,
+        "P3": 2.0, "C4": 2.0, "P6": 3.0, "C9": 4.0, "Pet": 4.0,
+        "C5": 2.0, "C7": 3.0, "Cbar7": 2.0,
+        "C5_sq": 5.0, "C7_sq": 10.0, "C7_x_Cbar7": 7.0
+      },
+      "all_four_new_coh_checks_pass": true,
+      "failed_checks": [
+        "gate0.known_lower_bound.C7",
+        "gate1.submultiplicative.C5_sq",
+        "gate1.submultiplicative.C7_sq",
+        "gate1.submultiplicative.C7_x_Cbar7",
+        "gate2.C5",
+        "gate3.Cbar7_above_vartheta",
+        "complement_duality.C7_Cbar7"
+      ],
+      "note": "alpha is a lower-bound family, not an upper-bound spectral point; all failures are expected for lower bounds. New v7 monotonicity checks pass with equalities P3=Kbar2=2, C4=Kbar2=2, P6=Kbar3=C7=3."
+    },
+    "C5_sqrt5": {"gate2_C5_pass": true, "theta_C5_minus_sqrt5": 0.0, "affected_by_v7": false},
+    "G27": {"present_in_gate_source": false, "extra_key_ignored_and_result_unchanged": true, "affected_by_v7": false}
+  },
+  "round1_provisional_rerun": {
+    "P2-W04-CLOSEDWALK-FCC": {
+      "passed": false,
+      "failed_checks": [
+        "gate0.monotonicity.P3_le_Kbar_2",
+        "gate0.monotonicity.C4_le_Kbar_2",
+        "gate0.monotonicity.P6_le_Kbar_3",
+        "gate0.monotonicity.P6_le_C7"
+      ],
+      "evaluator_seconds": 0.885508
+    },
+    "P2-W22-MS-QUAD-47": {
+      "passed": false,
+      "failed_checks": ["gate0.monotonicity.P6_le_Kbar_3"],
+      "evaluator_seconds": 2.51985
+    }
+  },
+  "closed_bucket_check": {
+    "closest_buckets": [1, 3, 10],
+    "why_not_closed": "Not a mathematical upper-bound candidate; this is a read-only regression/over-kill audit of the shared gate v7 verifier plus standard calibration controls (alpha lower bounds, Lovasz theta, C5=sqrt5, G27)."
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "agent": "p3-w11",
+  "pod": "pod3_globald",
+  "subteam": "global_fourier_slab_structure",
+  "claim": "Finite-level numerical diagnostic only (not a Theta(C7) bound): the per-dimension minimum over staged record codes of the max over coordinates j=1..d and cyclic 3-windows W_a={a,a+1,a+2} mod 7 of the non-principal Fourier mass fraction equals 0.4617117274179291 (d=4, M=108), 0.4400663969837783 (d=5, M=367), 0.47404936703272404 (d=6, M=1109), and 0.45923088675594653 (d=7, min over M=3670 and M=3686); each value comes from the full 7^d FFT, exceeds flat reference 3/7, and trivially beats local decay (3/7)^d at d=5,6,7.",
+  "status": "numerical",
+  "is_candidate": true,
+  "gate_passed": true,
+  "scripts": ["script.py"],
+  "outputs": ["output.json"],
+  "files": ["README.md", "submission.json", "script.py", "output.json"],
+  "candidate": {
+    "dir": "runs/round1/pod3_globald/candidates_lead/P3-SLAB3",
+    "manifest": "runs/round1/pod3_globald/candidates_lead/P3-SLAB3/manifest.json",
+    "evaluate": "runs/round1/pod3_globald/candidates_lead/P3-SLAB3/evaluate.py",
+    "output": "runs/round1/pod3_globald/candidates_lead/P3-SLAB3/output.json",
+    "gate_result": "runs/round1/pod3_globald/candidates_lead/P3-SLAB3/gate_result.json",
+    "gate_passed": true,
+    "gate_evaluator_seconds": 2.523772,
+    "values": {
+      "d4": 0.4617117274179291,
+      "d5": 0.4400663969837783,
+      "d6": 0.47404936703272404,
+      "d7": 0.45923088675594653
+    }
+  },
+  "per_code_best": {
+    "M108_d4": {"d": 4, "M": 108, "j": 3, "a": 2, "window": [2, 3, 4], "value": 0.4617117274179291, "maximizing_a": [2, 3], "tie_note": "conjugate windows W_2={2,3,4} and W_3={3,4,5} tie; smallest a reported"},
+    "M367_d5": {"d": 5, "M": 367, "j": 1, "a": 2, "window": [2, 3, 4], "value": 0.4400663969837783, "maximizing_a": [2, 3], "tie_note": "conjugate windows W_2 and W_3 tie; smallest a reported"},
+    "M1109_d6": {"d": 6, "M": 1109, "j": 6, "a": 6, "window": [6, 0, 1], "value": 0.47404936703272404, "maximizing_a": [6], "tie_note": "W_6={6,0,1} self-conjugate"},
+    "M3670_d7": {"d": 7, "M": 3670, "j": 2, "a": 6, "window": [6, 0, 1], "value": 0.4737943090810018, "maximizing_a": [6], "tie_note": "W_6={6,0,1} self-conjugate"},
+    "M3686_d7": {"d": 7, "M": 3686, "j": 6, "a": 6, "window": [6, 0, 1], "value": 0.45923088675594653, "maximizing_a": [6], "tie_note": "W_6={6,0,1} self-conjugate"}
+  },
+  "conjugate_window_symmetry": "For real x, |xhat(chi)|^2 = |xhat(-chi)|^2, so W_a={a,a+1,a+2} and W_{(5-a) mod 7} are mathematically tied; canonical smallest a is reported.",
+  "independent_recompute_max_abs_diff": 5.6e-16,
+  "flat_reference_3_over_7": 0.42857142857142855,
+  "local_decay_baseline": {
+    "d4": 0.033735943356934604,
+    "d5": 0.014458261438686257,
+    "d6": 0.0061963977594369675,
+    "d7": 0.0026555990397587
+  },
+  "independence_audit": {
+    "M108_d4": {"independent": true, "adjacent_pairs": 0},
+    "M367_d5": {"independent": true, "adjacent_pairs": 0},
+    "M1109_d6": {"independent": true, "adjacent_pairs": 0},
+    "M3670_d7": {"independent": true, "adjacent_pairs": 0},
+    "M3686_d7": {"independent": true, "adjacent_pairs": 0}
+  },
+  "falsifier": "Recompute V_d independently from the stored seeds with a separate FFT implementation; any value conflicting with the listed numbers, any nonzero adjacency count, or evaluator stdout other than the single Species-1 JSON object refutes the submission.",
+  "closed_bucket_check": {
+    "closest_buckets": [17, 18],
+    "why_not_closed": "Finite-level full-7^d Fourier structure diagnostic only; not an SDP/RLT/Lasserre/PSD/norm/rank/multiplicative-functional upper-bound candidate, re-proposes no closed mechanism, claims no Theta(C7) bound and no all-d theorem."
+  },
+  "prior_art_queries": [
+    "\"consecutive cosets\" OR \"consecutive residues\"",
+    "\"3 consecutive\" AND \"coset\"",
+    "\"three consecutive\" AND \"Fourier\"",
+    "\"mass fraction\" AND \"coset\"",
+    "\"Bohr\" AND (\"88\" OR \"93\")",
+    "\"exp111\" OR \"3670\" OR \"3686\""
+  ],
+  "prior_art_method": "Read-only SQLite FTS5 query of memory/ARCHIVE_INDEX.sqlite (scripts/archive_search.py failed on macOS due to hardcoded /home/callard path)."
+}

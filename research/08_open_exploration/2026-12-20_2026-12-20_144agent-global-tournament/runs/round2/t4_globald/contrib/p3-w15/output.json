@@ -1,0 +1,983 @@
+{
+  "agent": "p3-w15",
+  "pod": "pod3_globald",
+  "workstream": "t4_globald",
+  "round": 2,
+  "assignment": "T-4 all-d phase/3-point correlation route (S3 / bispectrum) on all 7^d coordinates",
+  "status": "killed",
+  "finite_level_only": false,
+  "all_d_proof_status": "No all-d obstruction proved or possible from this route. Exact all-d theorems obtained: S3=7^{2d}M identity; 1/sqrt(M)<=eff<=1; eff multiplicative and =1 on explicit F7-linear subgroup code families (d=5m, M=7^{3m}, rate 3.214096, eff=1), refuting any exponential-decay phase bound; linear/PSD triple-correlation inequalities collapse to Bucket-27 fixed-level kill. No Theta(C7) bound and no corridor movement.",
+  "definitions": {
+    "x": "0/1 indicator of I subset Z_7^d (all 7^d coordinates)",
+    "xhat": "unnormalised DFT xhat(chi)=sum_v x(v) exp(-2*pi*i chi.v/7) (numpy fftn)",
+    "S3": "sum_{a+b+c=0 mod 7} xhat(a)xhat(b)xhat(c); exactly 7^{2d}M for every 0/1 indicator",
+    "S3_abs": "sum_{a+b+c=0 mod 7}|xhat(a)||xhat(b)||xhat(c)| = sum_a f(a) conv(-a), f=|xhat|, conv=ifftn(fftn(f)^2)",
+    "eff": "S3/S3_abs in [0,1] (phase-coherence efficiency)",
+    "bispectrum": "B(a,b)=xhat(a)xhat(b)conj(xhat(a+b)); inverse/forward DFT of C(e,f)=# {v in I: v+e,v+f in I}",
+    "B0": "{0,+-1,+-2}^d and B>=1 its complement"
+  },
+  "theorems_and_all_d_route": {
+    "theorem_1_exact_cubic_identity": {
+      "statement": "For every d>=1 and every subset I of Z_7^d with 0/1 indicator x and M=|I|: S3 := sum_{a+b+c=0 mod 7} xhat(a)xhat(b)xhat(c) = 7^{2d} M.",
+      "status": "proved (written proof, character orthogonality; verified numerically)",
+      "proof": "xhat(a)=sum_u x(u) w^{a.u}; expanding, the sum over a,b with c=-a-b gives 7^{2d} iff u=v=w mod 7, else 0; hence S3=7^{2d} sum_w x(w)^3 = 7^{2d} M (0/1: x^3=x).",
+      "max_relative_residual_over_benchmark_codes": 6.000167413019662e-16,
+      "max_relative_residual_over_linear_codes": 5.373327765886899e-16
+    },
+    "theorem_2_efficiency_two_sided_bound": {
+      "statement": "For every subset I of Z_7^d with M>=1: 1/sqrt(M) <= eff := S3/S3_abs <= 1, where S3_abs = sum_{a+b+c=0}|xhat(a)||xhat(b)||xhat(c)|.",
+      "status": "proved (written proof: triangle inequality for upper; Cauchy-Schwarz + Young + Parseval for lower)",
+      "proof_upper": "S3_abs >= |S3| = S3 by the triangle inequality.",
+      "proof_lower": "With f=|xhat|: S3_abs = sum_a f(a)(f*f)(-a) <= ||f||_2 ||f*f||_2 <= ||f||_1 ||f||_2^2 <= (7^{d/2}||f||_2)||f||_2^2 = 7^{d/2}(7^d M)^{3/2} = 7^{2d} M^{3/2}; divide S3=7^{2d}M.",
+      "all_benchmark_codes_lower_bound_holds": true,
+      "min_over_benchmark_eff_minus_inv_sqrt_M": 0.04961030534227143,
+      "benchmark_eff_over_inv_sqrt_M": {
+        "M108_d4": 3.6560873541527976,
+        "M367_d5": 4.610340403711474,
+        "M1118_d6_stage25": 2.658795321581149,
+        "M1118_d6_cycle2": 2.669954769102002,
+        "M1109_d6_old": 3.687092434939262,
+        "M3670_d7": 10.124775710367564,
+        "M3686_d7": 5.750310728659728
+      }
+    },
+    "theorem_3_multiplicativity_and_all_d_counterexample_family": {
+      "statement": "For independent sets I in Z_7^d1, J in Z_7^d2, the Cartesian/strong-product set I x J is independent in C7^{boxtimes(d1+d2)} with S3_abs(I x J)=S3_abs(I)S3_abs(J), hence eff(I x J)=eff(I)eff(J). For an F7-linear subgroup code H <= Z_7^d (independent iff H cap {0,+-1}^d={0}) of size M=7^k, xhat = M 1_{H^perp} and eff(H)=1 exactly. Therefore H^{tensor m} is an all-d family: d=5m, M=343^m=7^{3m}, rate 343^{1/5}=3.214096..., eff=1 for every m>=1.",
+      "status": "proved (written proof, plus explicit verified subgroup witnesses)",
+      "multiplicativity_numeric_checks": {
+        "d1_M3_eff": 0.8450036031545995,
+        "d4_M108_eff": 0.3518071696834841,
+        "d5_M324_product_eff": 0.2972783259981656,
+        "d5_product_eff_vs_product_of_effs": {
+          "eff_product": 0.2972783259981656,
+          "eff_A_times_eff_B": 0.29727832599816567,
+          "rel_difference": 1.8673124266583885e-16,
+          "d5_M324_unique_points": 324
+        },
+        "d2_M9_C7xC7_eff": 0.7140310893442562,
+        "d2_eff_vs_eff_d1_squared": {
+          "eff_product": 0.7140310893442562,
+          "eff_d1_squared": 0.714031089344256,
+          "rel_difference": 3.109733010770584e-16
+        }
+      },
+      "verified_linear_subgroups": {
+        "linear_d4_k2_M49": {
+          "d": 4,
+          "M": 49,
+          "eff": 1.0,
+          "rate_M_per_dim_root": 2.6457513110645907,
+          "is_F7_row_span": true,
+          "independent_zero_pairs": true
+        },
+        "linear_d5_k3_M343": {
+          "d": 5,
+          "M": 343,
+          "eff": 1.0,
+          "rate_M_per_dim_root": 3.214095849716039,
+          "is_F7_row_span": true,
+          "independent_zero_pairs": true
+        },
+        "linear_d6_k3_M343": {
+          "d": 6,
+          "M": 343,
+          "eff": 1.0,
+          "rate_M_per_dim_root": 2.6457513110645903,
+          "is_F7_row_span": true,
+          "independent_zero_pairs": true
+        },
+        "linear_d7_k3_M343": {
+          "d": 7,
+          "M": 343,
+          "eff": 1.0,
+          "rate_M_per_dim_root": 2.3024217239402236,
+          "is_F7_row_span": true,
+          "independent_zero_pairs": true
+        },
+        "linear_d7_k4_M2401": {
+          "d": 7,
+          "M": 2401,
+          "eff": 1.0,
+          "rate_M_per_dim_root": 3.040277081828705,
+          "is_F7_row_span": true,
+          "independent_zero_pairs": true
+        },
+        "linear_d8_k4_M2401": {
+          "d": 8,
+          "M": 2401,
+          "eff": 1.0,
+          "rate_M_per_dim_root": 2.6457513110645907,
+          "is_F7_row_span": true,
+          "independent_zero_pairs": true
+        }
+      },
+      "max_verified_linear_subgroup_rate": 3.214095849716039,
+      "explicit_all_d_family": {
+        "base": "linear_d5_k3_M343 (d=5, M=7^3=343, eff=1)",
+        "tensor_power_m": {
+          "d": "5*m",
+          "M": "7^{3m}",
+          "rate_M_per_dim_root": 3.214095849716039,
+          "eff": 1.0
+        },
+        "consequence": "Any claimed all-d upper bound eff <= rho^d with rho<1 (for independent sets of size M with M^{1/d} >= c for any c <= 343^{1/5}=3.214096) is false for all large d; in particular raw Bucket-22 type bounds eff <= (3/7)^d are false for every m>=1 since 1 > (3/7)^{5m}."
+      },
+      "record_code_tensor_power_family": {
+        "base": "M1118_d6_stage25 (d=6, M=1118)",
+        "eff_per_dim_root": 0.6557586087577278,
+        "M_per_dim_root": 3.2216149645731527,
+        "consequence": "eff <= rho^d with rho < 0.6559... is false for all d multiples of 6 via tensor powers (eff(I^m)=eff(I)^m)."
+      },
+      "raw_phase_bound_eff_le_3_over_7_pow_d_refuted_at": {
+        "d4": true,
+        "d5": true,
+        "d6": true,
+        "d7": true
+      }
+    },
+    "theorem_4_bispectrum_structure_and_linear_collapse": {
+      "statement": "Let C(e,f)=# {v in I : v+e in I and v+f in I} and B(a,b)=xhat(a)xhat(b)conj(xhat(a+b)). Then B is the 2D DFT of C; sum_{a,b}B(a,b)=S3=7^{2d}M; B(a,0)=M|xhat(a)|^2; for independent I, C(e,f)=0 whenever e,f,f-e in {0,+-1}^d\\{0}. Any linear/PSD inequality in the translation-averaged triple correlations C(e,f) is contained in the 3-point Terwilliger/Lasserre-2 moment hierarchy, whose fixed-level optimum satisfies theta_3(C7^d)/theta(C7)^d -> 1 (Bucket 27, exp129-130), so it cannot give an all-d obstruction below theta(C7).",
+      "status": "proved identities + cited Bucket-27 fixed-level kill; finite-level numeric verification on corrected benchmark",
+      "benchmark_bispectrum_diagnostics": {
+        "M108_d4": {
+          "bispectrum_phase_coherence_eff": 0.3518071696834841,
+          "bispectrum_l1_over_l2": 246.6305598768095,
+          "bispectrum_effective_support": 60826.633065148526,
+          "signed_shares_k": {
+            "k0": 0.010809819206263128,
+            "k1": 0.007849659413790922,
+            "k2": 0.28532425143806783,
+            "k3": 0.6960162699418777
+          },
+          "abs_shares_k": {
+            "k0": 0.005410945169555658,
+            "k1": 0.04531099894483937,
+            "k2": 0.3289930854294248,
+            "k3": 0.62028497045618
+          },
+          "nonprincipal_only_eff": 0.3205165814401854
+        },
+        "M367_d5": {
+          "bispectrum_phase_coherence_eff": 0.24065781012713727,
+          "bispectrum_l1_over_l2": 1038.4741675922817,
+          "bispectrum_effective_support": 1078428.5967564825,
+          "signed_shares_k": {
+            "k0": 0.004218476185613154,
+            "k1": 0.007828353552231623,
+            "k2": 0.21305777532824066,
+            "k3": 0.7748953949339141
+          },
+          "abs_shares_k": {
+            "k0": 0.0017401120407868652,
+            "k1": 0.02561618224944166,
+            "k2": 0.25867632422761344,
+            "k3": 0.7139673814821583
+          },
+          "nonprincipal_only_eff": 0.2286748001559617
+        },
+        "M1118_d6_stage25": {
+          "bispectrum_phase_coherence_eff": 0.07951773557000043,
+          "bispectrum_l1_over_l2": 21420.405599700192,
+          "bispectrum_effective_support": 458833776.0556674,
+          "signed_shares_k": {
+            "k0": 0.0013997397189235618,
+            "k1": 0.005994906176291681,
+            "k2": 0.14869766954992406,
+            "k3": 0.8439076845548603
+          },
+          "abs_shares_k": {
+            "k0": 0.0005572451940951866,
+            "k1": 0.01591465747705005,
+            "k2": 0.20122541125814378,
+            "k3": 0.7823026860707104
+          },
+          "nonprincipal_only_eff": 0.07743960168684637
+        },
+        "M1118_d6_cycle2": {
+          "bispectrum_phase_coherence_eff": 0.0798514859681103,
+          "bispectrum_l1_over_l2": 21090.45336755936,
+          "bispectrum_effective_support": 444807223.24919593,
+          "signed_shares_k": {
+            "k0": 0.0014038162042630464,
+            "k1": 0.00596010233857468,
+            "k2": 0.14902208888517263,
+            "k3": 0.8436139925719892
+          },
+          "abs_shares_k": {
+            "k0": 0.0005648358171443254,
+            "k1": 0.016107578522492384,
+            "k2": 0.2026244444639629,
+            "k3": 0.7807031411964005
+          },
+          "nonprincipal_only_eff": 0.07776536666816057
+        },
+        "M1109_d6_old": {
+          "bispectrum_phase_coherence_eff": 0.11071800516210156,
+          "bispectrum_l1_over_l2": 13529.800432772994,
+          "bispectrum_effective_support": 183055499.7506643,
+          "signed_shares_k": {
+            "k0": 0.001304204213831509,
+            "k1": 0.004160845756508219,
+            "k2": 0.13101709884037718,
+            "k3": 0.8635178511892827
+          },
+          "abs_shares_k": {
+            "k0": 0.0005090690419239422,
+            "k1": 0.012798392828163455,
+            "k2": 0.18374728084123249,
+            "k3": 0.80294525728868
+          },
+          "nonprincipal_only_eff": 0.10794252689415687
+        },
+        "M3670_d7": {
+          "bispectrum_phase_coherence_eff": 0.16712921723874688,
+          "bispectrum_l1_over_l2": 13700.064130137187,
+          "bispectrum_effective_support": 187691757.1698716,
+          "signed_shares_k": {
+            "k0": 0.0003449124127739669,
+            "k1": 0.0006248978194046002,
+            "k2": 0.06337776561363559,
+            "k3": 0.9356524241541853
+          },
+          "abs_shares_k": {
+            "k0": 0.00011337406220546137,
+            "k1": 0.002647347258591263,
+            "k2": 0.09475225996465834,
+            "k3": 0.9024870187145446
+          },
+          "nonprincipal_only_eff": 0.16526966901638573
+        },
+        "M3686_d7": {
+          "bispectrum_phase_coherence_eff": 0.09471388430204929,
+          "bispectrum_l1_over_l2": 35827.40692882726,
+          "bispectrum_effective_support": 1283603087.2437794,
+          "signed_shares_k": {
+            "k0": 0.00035937727710728354,
+            "k1": 0.001075227524522015,
+            "k2": 0.07130586761071289,
+            "k3": 0.9272595275876573
+          },
+          "abs_shares_k": {
+            "k0": 0.00013595056505101528,
+            "k1": 0.004847335858666663,
+            "k2": 0.11916752987137229,
+            "k3": 0.8758491837049102
+          },
+          "nonprincipal_only_eff": 0.09356455885630569
+        }
+      },
+      "claim_being_killed": "that a bispectrum decay / phase-frustration inequality (or the B_0-leakage of the 3-point convolution) yields an all-d obstruction below theta(C7)"
+    },
+    "status": "killed: route collapses to exact all-d identities (no independent-set information) + explicit all-d subgroup counterexample family eff=1 + Bucket-27 fixed-level kill for linear triple-correlation inequalities; corrected-benchmark values remain finite diagnostics only"
+  },
+  "corrected_benchmark_summary": {
+    "codes": {
+      "d4": "M=108 (unchanged)",
+      "d5": "M=367 (unchanged)",
+      "d6": "two distinct M=1118 sets (stage25 canonical + cycle2); old M=1109 kept as reference",
+      "d7": "M=3670 and M=3686"
+    },
+    "per_code_eff": {
+      "M108_d4": 0.3518071696834841,
+      "M367_d5": 0.24065781012713738,
+      "M1118_d6_stage25": 0.07951773557000039,
+      "M1118_d6_cycle2": 0.0798514859681103,
+      "M1109_d6_old_reference": 0.11071800516210155,
+      "M3670_d7": 0.16712921723874685,
+      "M3686_d7": 0.0947138843020493
+    },
+    "phase_coherence_eff_min_over_codes_at_d": {
+      "d4": 0.3518071696834841,
+      "d5": 0.24065781012713738,
+      "d6": 0.07951773557000039,
+      "d7": 0.0947138843020493
+    },
+    "baseline_3_over_7_pow_d": {
+      "d4": 0.033735943356934604,
+      "d5": 0.014458261438686257,
+      "d6": 0.0061963977594369675,
+      "d7": 0.0026555990397587
+    },
+    "ratio_to_baseline": {
+      "d4": 10.428259437161055,
+      "d5": 16.6450033531144,
+      "d6": 12.832897218209846,
+      "d7": 35.66573224497605
+    },
+    "beats_local_decay": {
+      "d4": true,
+      "d5": true,
+      "d6": true,
+      "d7": true
+    },
+    "formal_species1_gate_inequalities_d5_d6_d7_pass": true,
+    "d6_correction_M1109_to_M1118_effect": {
+      "old_1109_eff": 0.11071800516210155,
+      "new_stage25_1118_eff": 0.07951773557000039,
+      "new_cycle2_1118_eff": 0.0798514859681103,
+      "relative_change_stage25_vs_old": -0.2817994195833012,
+      "old_1109_surplus": 9.031954635886962,
+      "new_stage25_surplus": 12.575810828009406
+    },
+    "packaged_as_candidate": false,
+    "packaging_reason": "phase_coherence_eff is the Round-1 killed Bucket-22 raw 3-point phase-frustration diagnostic; it passes the weak Species-1 numeric inequality on corrected codes only vacuously and is NOT packaged as a candidate or survivor; see T-4 all-d kill."
+  },
+  "corrected_benchmark_records": {
+    "M108_d4": {
+      "name": "M108_d4",
+      "d": 4,
+      "M": 108,
+      "path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/02_discovery_stages/stage12/plan_a1_cont_md/seeds/seed_d4_108.txt",
+      "sha256": "fe438f33338f2401d4647edf6a8596988621ba101363ea1637e6561bb693ee20",
+      "independence_audit": {
+        "adjacent_pairs": 0,
+        "independent": true,
+        "max_autocorrelation_rounding_residual": 2.842170943040401e-14,
+        "parseval_rel_residual": 0.0
+      },
+      "S3_exact_7_2d_M": 622598508,
+      "S3_spectral_real": 622598507.9999999,
+      "S3_spectral_imag": 2.0679515313825692e-25,
+      "S3_rel_residual": 1.9147056733836768e-16,
+      "S3_abs": 1769715235.08217,
+      "S3_abs_sign_check_rel_residual": 0.0,
+      "S3_abs_over_S3": 2.8424662319977325,
+      "eff": 0.3518071696834841,
+      "eff_lower_bound_inv_sqrt_M": 0.09622504486493763,
+      "eff_ge_inv_sqrt_M": true,
+      "eff_le_1_plus_tol": true,
+      "eff_per_dim_root": 0.7701515104117413,
+      "M_per_dim_root": 3.2237097954706257,
+      "bispectrum": {
+        "bispectrum_l2_squared": 51488827433987.99,
+        "bispectrum_l2": 7175571.575420873,
+        "bispectrum_l1": 1769715235.08217,
+        "bispectrum_l1_over_l2": 246.6305598768095,
+        "bispectrum_effective_support_or_participation": 60826.633065148526,
+        "bispectrum_phase_coherence_eff": 0.3518071696834841,
+        "bispectrum_decomposition_rel_residual_signed": 3.8294114310518224e-16,
+        "bispectrum_decomposition_rel_residual_abs": 2.694428734920084e-16,
+        "B0_slice_sum_share_of_S3": 0.044981257809246146,
+        "signed_shares_by_number_of_Bge1_modes": {
+          "k0": 0.010809819206263128,
+          "k1": 0.007849659413790922,
+          "k2": 0.28532425143806783,
+          "k3": 0.6960162699418777
+        },
+        "abs_shares_by_number_of_Bge1_modes": {
+          "k0": 0.005410945169555658,
+          "k1": 0.04531099894483937,
+          "k2": 0.3289930854294248,
+          "k3": 0.62028497045618
+        },
+        "nonprincipal_only_signed_cubic_formula": 541102140,
+        "nonprincipal_only_signed_cubic_spectral_real": 541102139.9999999,
+        "nonprincipal_only_signed_cubic_rel_residual": 2.203082943837207e-16,
+        "nonprincipal_only_S3_abs": 1688218867.08217,
+        "nonprincipal_only_eff": 0.3205165814401854
+      },
+      "spectral_b0_mass": {
+        "b0_nonprincipal_mass_fraction_of_total": 0.0661697514855669,
+        "nonprincipal_mass_fraction_of_total": 0.9550187421907539
+      },
+      "seconds": 0.008
+    },
+    "M367_d5": {
+      "name": "M367_d5",
+      "d": 5,
+      "M": 367,
+      "path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/02_discovery_stages/stage12/plan_a1_cont_md/seeds/seed_d5_367.txt",
+      "sha256": "d10f43a2b03eb020099dce3502ce8f9b07d4d8d9adaf416816be1d311a1837d0",
+      "independence_audit": {
+        "adjacent_pairs": 0,
+        "independent": true,
+        "max_autocorrelation_rounding_residual": 1.7053025658242404e-13,
+        "parseval_rel_residual": 0.0
+      },
+      "S3_exact_7_2d_M": 103668416383,
+      "S3_spectral_real": 103668416382.99997,
+      "S3_spectral_imag": 7.940933880509066e-23,
+      "S3_rel_residual": 2.943768139782678e-16,
+      "S3_abs": 430771045112.697,
+      "S3_abs_sign_check_rel_residual": 0.0,
+      "S3_abs_over_S3": 4.155277568061093,
+      "eff": 0.24065781012713738,
+      "eff_lower_bound_inv_sqrt_M": 0.052199575097188054,
+      "eff_ge_inv_sqrt_M": true,
+      "eff_le_1_plus_tol": true,
+      "eff_per_dim_root": 0.7521076257743903,
+      "M_per_dim_root": 3.257865966783516,
+      "bispectrum": {
+        "bispectrum_l2_squared": 1.7206859486626445e+17,
+        "bispectrum_l2": 414811517.2777444,
+        "bispectrum_l1": 430771045112.697,
+        "bispectrum_l1_over_l2": 1038.4741675922817,
+        "bispectrum_effective_support_or_participation": 1078428.5967564825,
+        "bispectrum_phase_coherence_eff": 0.24065781012713727,
+        "bispectrum_decomposition_rel_residual_signed": 4.415652210545547e-16,
+        "bispectrum_decomposition_rel_residual_abs": 2.833763176168545e-16,
+        "B0_slice_sum_share_of_S3": 0.021836139703694888,
+        "signed_shares_by_number_of_Bge1_modes": {
+          "k0": 0.004218476185613154,
+          "k1": 0.007828353552231623,
+          "k2": 0.21305777532824066,
+          "k3": 0.7748953949339141
+        },
+        "abs_shares_by_number_of_Bge1_modes": {
+          "k0": 0.0017401120407868652,
+          "k1": 0.02561618224944166,
+          "k2": 0.25867632422761344,
+          "k3": 0.7139673814821583
+        },
+        "nonprincipal_only_signed_cubic_formula": 96976124040,
+        "nonprincipal_only_signed_cubic_spectral_real": 96976124039.99997,
+        "nonprincipal_only_signed_cubic_rel_residual": 3.146916669139337e-16,
+        "nonprincipal_only_S3_abs": 424078752769.6971,
+        "nonprincipal_only_eff": 0.2286748001559617
+      },
+      "spectral_b0_mass": {
+        "b0_nonprincipal_mass_fraction_of_total": 0.05862049729281959,
+        "nonprincipal_mass_fraction_of_total": 0.9781638602963051
+      },
+      "seconds": 0.155
+    },
+    "M1118_d6_stage25": {
+      "name": "M1118_d6_stage25",
+      "d": 6,
+      "M": 1118,
+      "path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod4_witness/data/d6_stage25_1118.txt",
+      "sha256": "44dc88356a469f9d3829aad93734e65957ea197ee9f90c79b7a80dadb5d8726a",
+      "independence_audit": {
+        "adjacent_pairs": 0,
+        "independent": true,
+        "max_autocorrelation_rounding_residual": 6.821210263296962e-13,
+        "parseval_rel_residual": 1.1102230246251565e-16
+      },
+      "S3_exact_7_2d_M": 15474559090718,
+      "S3_spectral_real": 15474559090717.994,
+      "S3_spectral_imag": 3.3881317890172014e-21,
+      "S3_rel_residual": 3.786456832566292e-16,
+      "S3_abs": 194605127771722.8,
+      "S3_abs_sign_check_rel_residual": 0.0,
+      "S3_abs_over_S3": 12.575810828009406,
+      "eff": 0.07951773557000039,
+      "eff_lower_bound_inv_sqrt_M": 0.02990743022772896,
+      "eff_ge_inv_sqrt_M": true,
+      "eff_le_1_plus_tol": true,
+      "eff_per_dim_root": 0.6557586087577278,
+      "M_per_dim_root": 3.2216149645731527,
+      "bispectrum": {
+        "bispectrum_l2_squared": 8.253785516969853e+19,
+        "bispectrum_l2": 9085034681.81044,
+        "bispectrum_l1": 194605127771722.8,
+        "bispectrum_l1_over_l2": 21420.405599700192,
+        "bispectrum_effective_support_or_participation": 458833776.0556674,
+        "bispectrum_phase_coherence_eff": 0.07951773557000043,
+        "bispectrum_decomposition_rel_residual_signed": 5.048609111180717e-16,
+        "bispectrum_decomposition_rel_residual_abs": 6.423263427396859e-16,
+        "B0_slice_sum_share_of_S3": 0.00950284320308715,
+        "signed_shares_by_number_of_Bge1_modes": {
+          "k0": 0.0013997397189235618,
+          "k1": 0.005994906176291681,
+          "k2": 0.14869766954992406,
+          "k3": 0.8439076845548603
+        },
+        "abs_shares_by_number_of_Bge1_modes": {
+          "k0": 0.0005572451940951866,
+          "k1": 0.01591465747705005,
+          "k2": 0.20122541125814378,
+          "k3": 0.7823026860707104
+        },
+        "nonprincipal_only_signed_cubic_formula": 15036196994754,
+        "nonprincipal_only_signed_cubic_spectral_real": 15036196994753.992,
+        "nonprincipal_only_signed_cubic_rel_residual": 5.195795188587722e-16,
+        "nonprincipal_only_S3_abs": 194166765675758.78,
+        "nonprincipal_only_eff": 0.07743960168684637
+      },
+      "spectral_b0_mass": {
+        "b0_nonprincipal_mass_fraction_of_total": 0.04545939048333893,
+        "nonprincipal_mass_fraction_of_total": 0.9904971567969129
+      },
+      "seconds": 0.715
+    },
+    "M1118_d6_cycle2": {
+      "name": "M1118_d6_cycle2",
+      "d": 6,
+      "M": 1118,
+      "path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod4_witness/data/d6_stage25_1118_cycle2.txt",
+      "sha256": "e66ea0589dfadf592716546e4eef0456afe2bedc4a800e48ce3e61b84f11d1bb",
+      "independence_audit": {
+        "adjacent_pairs": 0,
+        "independent": true,
+        "max_autocorrelation_rounding_residual": 2.2737367544323206e-13,
+        "parseval_rel_residual": 0.0
+      },
+      "S3_exact_7_2d_M": 15474559090718,
+      "S3_spectral_real": 15474559090717.992,
+      "S3_spectral_imag": 0.0,
+      "S3_rel_residual": 5.048609110088389e-16,
+      "S3_abs": 193791748558041.28,
+      "S3_abs_sign_check_rel_residual": 0.0,
+      "S3_abs_over_S3": 12.523248476545097,
+      "eff": 0.0798514859681103,
+      "eff_lower_bound_inv_sqrt_M": 0.02990743022772896,
+      "eff_ge_inv_sqrt_M": true,
+      "eff_le_1_plus_tol": true,
+      "eff_per_dim_root": 0.6562165316066534,
+      "M_per_dim_root": 3.2216149645731527,
+      "bispectrum": {
+        "bispectrum_l2_squared": 8.44303775798699e+19,
+        "bispectrum_l2": 9188600414.637144,
+        "bispectrum_l1": 193791748558041.28,
+        "bispectrum_l1_over_l2": 21090.45336755936,
+        "bispectrum_effective_support_or_participation": 444807223.24919593,
+        "bispectrum_phase_coherence_eff": 0.0798514859681103,
+        "bispectrum_decomposition_rel_residual_signed": 3.786457112215288e-16,
+        "bispectrum_decomposition_rel_residual_abs": 1.6125557580507881e-16,
+        "B0_slice_sum_share_of_S3": 0.00950284320308715,
+        "signed_shares_by_number_of_Bge1_modes": {
+          "k0": 0.0014038162042630464,
+          "k1": 0.00596010233857468,
+          "k2": 0.14902208888517263,
+          "k3": 0.8436139925719892
+        },
+        "abs_shares_by_number_of_Bge1_modes": {
+          "k0": 0.0005648358171443254,
+          "k1": 0.016107578522492384,
+          "k2": 0.2026244444639629,
+          "k3": 0.7807031411964005
+        },
+        "nonprincipal_only_signed_cubic_formula": 15036196994754,
+        "nonprincipal_only_signed_cubic_spectral_real": 15036196994753.996,
+        "nonprincipal_only_signed_cubic_rel_residual": 2.597897594293861e-16,
+        "nonprincipal_only_S3_abs": 193353386462077.3,
+        "nonprincipal_only_eff": 0.07776536666816057
+      },
+      "spectral_b0_mass": {
+        "b0_nonprincipal_mass_fraction_of_total": 0.04554840418861657,
+        "nonprincipal_mass_fraction_of_total": 0.9904971567969129
+      },
+      "seconds": 0.477
+    },
+    "M1109_d6_old": {
+      "name": "M1109_d6_old",
+      "d": 6,
+      "M": 1109,
+      "path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/02_discovery_stages/stage12/plan_a1_cont_md/seeds/seed_d6_1109.txt",
+      "sha256": "57cf1b4d244de1117ba5e1c46ac1ced2e839175d3ebd29dd2f623a719681e714",
+      "independence_audit": {
+        "adjacent_pairs": 0,
+        "independent": true,
+        "max_autocorrelation_rounding_residual": 2.2737367544323206e-13,
+        "parseval_rel_residual": 0.0
+      },
+      "S3_exact_7_2d_M": 15349987505909,
+      "S3_spectral_real": 15349987505908.994,
+      "S3_spectral_imag": -6.776263578034403e-21,
+      "S3_rel_residual": 3.8171855174112846e-16,
+      "S3_abs": 138640390814801.73,
+      "S3_abs_sign_check_rel_residual": 0.0,
+      "S3_abs_over_S3": 9.031954635886962,
+      "eff": 0.11071800516210155,
+      "eff_lower_bound_inv_sqrt_M": 0.03002854067691021,
+      "eff_ge_inv_sqrt_M": true,
+      "eff_le_1_plus_tol": true,
+      "eff_per_dim_root": 0.6929518236814249,
+      "M_per_dim_root": 3.217278013254208,
+      "bispectrum": {
+        "bispectrum_l2_squared": 1.0500180541672695e+20,
+        "bispectrum_l2": 10247038860.89669,
+        "bispectrum_l1": 138640390814801.73,
+        "bispectrum_l1_over_l2": 13529.800432772994,
+        "bispectrum_effective_support_or_participation": 183055499.7506643,
+        "bispectrum_phase_coherence_eff": 0.11071800516210156,
+        "bispectrum_decomposition_rel_residual_signed": 3.8171855286717066e-16,
+        "bispectrum_decomposition_rel_residual_abs": 1.127016442190512e-16,
+        "B0_slice_sum_share_of_S3": 0.009426344465316322,
+        "signed_shares_by_number_of_Bge1_modes": {
+          "k0": 0.001304204213831509,
+          "k1": 0.004160845756508219,
+          "k2": 0.13101709884037718,
+          "k3": 0.8635178511892827
+        },
+        "abs_shares_by_number_of_Bge1_modes": {
+          "k0": 0.0005090690419239422,
+          "k1": 0.012798392828163455,
+          "k2": 0.18374728084123249,
+          "k3": 0.80294525728868
+        },
+        "nonprincipal_only_signed_cubic_formula": 14918632572660,
+        "nonprincipal_only_signed_cubic_spectral_real": 14918632572659.996,
+        "nonprincipal_only_signed_cubic_rel_residual": 2.618370002059454e-16,
+        "nonprincipal_only_S3_abs": 138209035881552.72,
+        "nonprincipal_only_eff": 0.10794252689415687
+      },
+      "spectral_b0_mass": {
+        "b0_nonprincipal_mass_fraction_of_total": 0.03832412319964641,
+        "nonprincipal_mass_fraction_of_total": 0.9905736555346837
+      },
+      "seconds": 0.52
+    },
+    "M3670_d7": {
+      "name": "M3670_d7",
+      "d": 7,
+      "M": 3670,
+      "path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/04_specialized_attacks/stage25_theta_c7/primal/d7_seed_3670_chiral.json",
+      "sha256": "6c167dea3c1d0bfebbe01b0074cb7c25dfac0f5344702f63474f36fe9559d806",
+      "independence_audit": {
+        "adjacent_pairs": 0,
+        "independent": true,
+        "max_autocorrelation_rounding_residual": 1.3642420526593924e-12,
+        "parseval_rel_residual": 0.0
+      },
+      "S3_exact_7_2d_M": 2489078677355830,
+      "S3_spectral_real": 2489078677355829.0,
+      "S3_spectral_imag": 5.421010862427522e-19,
+      "S3_rel_residual": 4.0175507873552183e-16,
+      "S3_abs": 1.4893139084114412e+16,
+      "S3_abs_sign_check_rel_residual": 0.0,
+      "S3_abs_over_S3": 5.983394265357463,
+      "eff": 0.16712921723874685,
+      "eff_lower_bound_inv_sqrt_M": 0.016506955020011944,
+      "eff_ge_inv_sqrt_M": true,
+      "eff_le_1_plus_tol": true,
+      "eff_per_dim_root": 0.7744751416084554,
+      "M_per_dim_root": 3.2302639388852024,
+      "bispectrum": {
+        "bispectrum_l2_squared": 1.1817545699571118e+24,
+        "bispectrum_l2": 1087085355414.7034,
+        "bispectrum_l1": 1.4893139084114412e+16,
+        "bispectrum_l1_over_l2": 13700.064130137187,
+        "bispectrum_effective_support_or_participation": 187691757.1698716,
+        "bispectrum_phase_coherence_eff": 0.16712921723874688,
+        "bispectrum_decomposition_rel_residual_signed": 6.026326191230064e-16,
+        "bispectrum_decomposition_rel_residual_abs": 2.6858004732303563e-16,
+        "B0_slice_sum_share_of_S3": 0.0044563550415703855,
+        "signed_shares_by_number_of_Bge1_modes": {
+          "k0": 0.0003449124127739669,
+          "k1": 0.0006248978194046002,
+          "k2": 0.06337776561363559,
+          "k3": 0.9356524241541853
+        },
+        "abs_shares_by_number_of_Bge1_modes": {
+          "k0": 0.00011337406220546137,
+          "k1": 0.002647347258591263,
+          "k2": 0.09475225996465834,
+          "k3": 0.9024870187145446
+        },
+        "nonprincipal_only_signed_cubic_formula": 2455900884143730,
+        "nonprincipal_only_signed_cubic_spectral_real": 2455900884143729.0,
+        "nonprincipal_only_signed_cubic_rel_residual": 4.0718255628979027e-16,
+        "nonprincipal_only_S3_abs": 1.4859961290902312e+16,
+        "nonprincipal_only_eff": 0.16526966901638573
+      },
+      "spectral_b0_mass": {
+        "b0_nonprincipal_mass_fraction_of_total": 0.017431077788685193,
+        "nonprincipal_mass_fraction_of_total": 0.9955436449584296
+      },
+      "seconds": 2.643
+    },
+    "M3686_d7": {
+      "name": "M3686_d7",
+      "d": 7,
+      "M": 3686,
+      "path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/02_discovery_stages/stage12/plan_a1_cont_md/seeds/seed_d7_3686.txt",
+      "sha256": "a03c223141d149a98af5b91ca3cd2061d6bf6688b0fcc9c0dfd68a8175f80c9a",
+      "independence_audit": {
+        "adjacent_pairs": 0,
+        "independent": true,
+        "max_autocorrelation_rounding_residual": 2.2737367544323206e-12,
+        "parseval_rel_residual": 0.0
+      },
+      "S3_exact_7_2d_M": 2499930246521414,
+      "S3_spectral_real": 2499930246521412.5,
+      "S3_spectral_imag": -8.673617379884035e-19,
+      "S3_rel_residual": 6.000167413019662e-16,
+      "S3_abs": 2.639454885567735e+16,
+      "S3_abs_sign_check_rel_residual": 0.0,
+      "S3_abs_over_S3": 10.558114128346045,
+      "eff": 0.0947138843020493,
+      "eff_lower_bound_inv_sqrt_M": 0.01647108978476456,
+      "eff_ge_inv_sqrt_M": true,
+      "eff_le_1_plus_tol": true,
+      "eff_per_dim_root": 0.7141235878257136,
+      "M_per_dim_root": 3.2322720320894334,
+      "bispectrum": {
+        "bispectrum_l2_squared": 5.427473774550278e+23,
+        "bispectrum_l2": 736713904752.0603,
+        "bispectrum_l1": 2.639454885567735e+16,
+        "bispectrum_l1_over_l2": 35827.40692882726,
+        "bispectrum_effective_support_or_participation": 1283603087.2437794,
+        "bispectrum_phase_coherence_eff": 0.09471388430204929,
+        "bispectrum_decomposition_rel_residual_signed": 6.000167413469041e-16,
+        "bispectrum_decomposition_rel_residual_abs": 1.515464432399123e-16,
+        "B0_slice_sum_share_of_S3": 0.004475783292432818,
+        "signed_shares_by_number_of_Bge1_modes": {
+          "k0": 0.00035937727710728354,
+          "k1": 0.001075227524522015,
+          "k2": 0.07130586761071289,
+          "k3": 0.9272595275876573
+        },
+        "abs_shares_by_number_of_Bge1_modes": {
+          "k0": 0.00013595056505101528,
+          "k1": 0.004847335858666663,
+          "k2": 0.11916752987137229,
+          "k3": 0.8758491837049102
+        },
+        "nonprincipal_only_signed_cubic_formula": 2466462968818242,
+        "nonprincipal_only_signed_cubic_spectral_real": 2466462968818240.5,
+        "nonprincipal_only_signed_cubic_rel_residual": 6.081583299499915e-16,
+        "nonprincipal_only_S3_abs": 2.6361081577974176e+16,
+        "nonprincipal_only_eff": 0.09356455885630569
+      },
+      "spectral_b0_mass": {
+        "b0_nonprincipal_mass_fraction_of_total": 0.020369034871260117,
+        "nonprincipal_mass_fraction_of_total": 0.9955242167075672
+      },
+      "seconds": 2.055
+    }
+  },
+  "linear_subgroup_witnesses": {
+    "linear_d4_k2_M49": {
+      "name": "linear_d4_k2_M49",
+      "d": 4,
+      "M": 49,
+      "path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod4_witness/p4-w10/witnesses/d4_k2_49.txt",
+      "sha256": "5d93c102abfc645029c0548fe70805ce25b6a8460efbd819cb285528e77204ca",
+      "independence_audit": {
+        "adjacent_pairs": 0,
+        "independent": true,
+        "max_autocorrelation_rounding_residual": 3.162153633326081e-15,
+        "parseval_rel_residual": 0.0
+      },
+      "S3_exact_7_2d_M": 282475249,
+      "S3_spectral_real": 282475248.9999999,
+      "S3_spectral_imag": 0.0,
+      "S3_rel_residual": 4.220167606641573e-16,
+      "S3_abs": 282475248.9999999,
+      "S3_abs_sign_check_rel_residual": 0.0,
+      "S3_abs_over_S3": 0.9999999999999996,
+      "eff": 1.0,
+      "eff_lower_bound_inv_sqrt_M": 0.14285714285714285,
+      "eff_ge_inv_sqrt_M": true,
+      "eff_le_1_plus_tol": true,
+      "eff_per_dim_root": 1.0,
+      "M_per_dim_root": 2.6457513110645907,
+      "seconds": 0.001,
+      "subgroup_verification": {
+        "name": "linear_d4_k2_M49",
+        "d": 4,
+        "M": 49,
+        "k_F7_dimension": 2,
+        "set_equals_F7_row_span_of_generator": true,
+        "additive_closure_sample_verified": true,
+        "rate_M_per_dim_root": 2.6457513110645907,
+        "M_is_power_of_7": true
+      },
+      "eff_deviation_from_1": 0.0
+    },
+    "linear_d5_k3_M343": {
+      "name": "linear_d5_k3_M343",
+      "d": 5,
+      "M": 343,
+      "path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod4_witness/p4-w10/witnesses/d5_k3_343.txt",
+      "sha256": "a15ec08886b1d75b1d04e766bbe3a9e60d3f98f7a9977965bf2d71ec8fae2172",
+      "independence_audit": {
+        "adjacent_pairs": 0,
+        "independent": true,
+        "max_autocorrelation_rounding_residual": 5.684341886080802e-14,
+        "parseval_rel_residual": 0.0
+      },
+      "S3_exact_7_2d_M": 96889010407,
+      "S3_spectral_real": 96889010406.99997,
+      "S3_spectral_imag": 0.0,
+      "S3_rel_residual": 3.149746085423448e-16,
+      "S3_abs": 96889010406.99997,
+      "S3_abs_sign_check_rel_residual": 0.0,
+      "S3_abs_over_S3": 0.9999999999999997,
+      "eff": 1.0,
+      "eff_lower_bound_inv_sqrt_M": 0.05399492471560388,
+      "eff_ge_inv_sqrt_M": true,
+      "eff_le_1_plus_tol": true,
+      "eff_per_dim_root": 1.0,
+      "M_per_dim_root": 3.214095849716039,
+      "seconds": 0.005,
+      "subgroup_verification": {
+        "name": "linear_d5_k3_M343",
+        "d": 5,
+        "M": 343,
+        "k_F7_dimension": 3,
+        "set_equals_F7_row_span_of_generator": true,
+        "additive_closure_sample_verified": true,
+        "rate_M_per_dim_root": 3.214095849716039,
+        "M_is_power_of_7": true
+      },
+      "eff_deviation_from_1": 0.0
+    },
+    "linear_d6_k3_M343": {
+      "name": "linear_d6_k3_M343",
+      "d": 6,
+      "M": 343,
+      "path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod4_witness/p4-w10/witnesses/d6_k3_343.txt",
+      "sha256": "b0a98c9c709931deec3e7f9bfb016fae87b25877d851c032725452c0fe324ddb",
+      "independence_audit": {
+        "adjacent_pairs": 0,
+        "independent": true,
+        "max_autocorrelation_rounding_residual": 6.338371863761879e-14,
+        "parseval_rel_residual": 0.0
+      },
+      "S3_exact_7_2d_M": 4747561509943,
+      "S3_spectral_real": 4747561509942.998,
+      "S3_spectral_imag": 0.0,
+      "S3_rel_residual": 4.1139540707571573e-16,
+      "S3_abs": 4747561509942.998,
+      "S3_abs_sign_check_rel_residual": 0.0,
+      "S3_abs_over_S3": 0.9999999999999996,
+      "eff": 1.0,
+      "eff_lower_bound_inv_sqrt_M": 0.05399492471560388,
+      "eff_ge_inv_sqrt_M": true,
+      "eff_le_1_plus_tol": true,
+      "eff_per_dim_root": 1.0,
+      "M_per_dim_root": 2.6457513110645903,
+      "seconds": 0.068,
+      "subgroup_verification": {
+        "name": "linear_d6_k3_M343",
+        "d": 6,
+        "M": 343,
+        "k_F7_dimension": 3,
+        "set_equals_F7_row_span_of_generator": true,
+        "additive_closure_sample_verified": true,
+        "rate_M_per_dim_root": 2.6457513110645903,
+        "M_is_power_of_7": true
+      },
+      "eff_deviation_from_1": 0.0
+    },
+    "linear_d7_k3_M343": {
+      "name": "linear_d7_k3_M343",
+      "d": 7,
+      "M": 343,
+      "path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod4_witness/p4-w10/witnesses/d7_k3_343.txt",
+      "sha256": "dbe24af0d10a64d80f5814651eb4ef17c8aa1487602040b2bff6effcaf06695f",
+      "independence_audit": {
+        "adjacent_pairs": 0,
+        "independent": true,
+        "max_autocorrelation_rounding_residual": 6.338371863761879e-14,
+        "parseval_rel_residual": 0.0
+      },
+      "S3_exact_7_2d_M": 232630513987207,
+      "S3_spectral_real": 232630513987206.88,
+      "S3_spectral_imag": 0.0,
+      "S3_rel_residual": 5.373327765886899e-16,
+      "S3_abs": 232630513987206.88,
+      "S3_abs_sign_check_rel_residual": 0.0,
+      "S3_abs_over_S3": 0.9999999999999994,
+      "eff": 1.0,
+      "eff_lower_bound_inv_sqrt_M": 0.05399492471560388,
+      "eff_ge_inv_sqrt_M": true,
+      "eff_le_1_plus_tol": true,
+      "eff_per_dim_root": 1.0,
+      "M_per_dim_root": 2.3024217239402236,
+      "seconds": 0.35,
+      "subgroup_verification": {
+        "name": "linear_d7_k3_M343",
+        "d": 7,
+        "M": 343,
+        "k_F7_dimension": 3,
+        "set_equals_F7_row_span_of_generator": true,
+        "additive_closure_sample_verified": true,
+        "rate_M_per_dim_root": 2.3024217239402236,
+        "M_is_power_of_7": true
+      },
+      "eff_deviation_from_1": 0.0
+    },
+    "linear_d7_k4_M2401": {
+      "name": "linear_d7_k4_M2401",
+      "d": 7,
+      "M": 2401,
+      "path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod4_witness/p4-w10/witnesses/d7_k4_2401.txt",
+      "sha256": "93bb480dfcb40d3ba8deee040f626d5aedeeacd425992579f910e6f652521ec7",
+      "independence_audit": {
+        "adjacent_pairs": 0,
+        "independent": true,
+        "max_autocorrelation_rounding_residual": 4.547473508864641e-13,
+        "parseval_rel_residual": 0.0
+      },
+      "S3_exact_7_2d_M": 1628413597910449,
+      "S3_spectral_real": 1628413597910448.5,
+      "S3_spectral_imag": 0.0,
+      "S3_rel_residual": 3.070473009078228e-16,
+      "S3_abs": 1628413597910448.5,
+      "S3_abs_sign_check_rel_residual": 0.0,
+      "S3_abs_over_S3": 0.9999999999999997,
+      "eff": 1.0,
+      "eff_lower_bound_inv_sqrt_M": 0.02040816326530612,
+      "eff_ge_inv_sqrt_M": true,
+      "eff_le_1_plus_tol": true,
+      "eff_per_dim_root": 1.0,
+      "M_per_dim_root": 3.040277081828705,
+      "seconds": 0.487,
+      "subgroup_verification": {
+        "name": "linear_d7_k4_M2401",
+        "d": 7,
+        "M": 2401,
+        "k_F7_dimension": 4,
+        "set_equals_F7_row_span_of_generator": true,
+        "additive_closure_sample_verified": true,
+        "rate_M_per_dim_root": 3.040277081828705,
+        "M_is_power_of_7": true
+      },
+      "eff_deviation_from_1": 0.0
+    },
+    "linear_d8_k4_M2401": {
+      "name": "linear_d8_k4_M2401",
+      "d": 8,
+      "M": 2401,
+      "path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod4_witness/p4-w10/witnesses/d8_k4_2401.txt",
+      "sha256": "5b8e11bbba2491776718cc58dfc5efeeb2076ee488de8ea6e3d712b0e3cc4fc9",
+      "independence_audit": {
+        "adjacent_pairs": 0,
+        "independent": true,
+        "max_autocorrelation_rounding_residual": 4.547473508864641e-13,
+        "parseval_rel_residual": 0.0
+      },
+      "S3_exact_7_2d_M": 79792266297612001,
+      "S3_spectral_real": 7.979226629761197e+16,
+      "S3_spectral_imag": 0.0,
+      "S3_rel_residual": 4.010413726142992e-16,
+      "S3_abs": 7.979226629761197e+16,
+      "S3_abs_sign_check_rel_residual": 0.0,
+      "S3_abs_over_S3": 0.9999999999999996,
+      "eff": 1.0,
+      "eff_lower_bound_inv_sqrt_M": 0.02040816326530612,
+      "eff_ge_inv_sqrt_M": true,
+      "eff_le_1_plus_tol": true,
+      "eff_per_dim_root": 1.0,
+      "M_per_dim_root": 2.6457513110645907,
+      "seconds": 4.198,
+      "subgroup_verification": {
+        "name": "linear_d8_k4_M2401",
+        "d": 8,
+        "M": 2401,
+        "k_F7_dimension": 4,
+        "set_equals_F7_row_span_of_generator": true,
+        "additive_closure_sample_verified": true,
+        "rate_M_per_dim_root": 2.6457513110645907,
+        "M_is_power_of_7": true
+      },
+      "eff_deviation_from_1": 0.0
+    }
+  },
+  "prior_art_and_bucket_links": {
+    "closest_buckets": [
+      22,
+      27,
+      12,
+      18
+    ],
+    "bucket_22": "Naive 3-point S3 efficiency closed: S3_abs outgrows S3; here additionally exact identity and subgroup eff=1 all-d family.",
+    "bucket_27": "Fixed-level Terwilliger/Lasserre-k hierarchy asymptotically tight at theta(C7)^d -> linear triple-correlation inequalities cannot obstruct below theta.",
+    "bucket_12": "U^2 additive energy (4-point |xhat|^4) closed; bispectrum L2 is a 3-point/4-point spectral invariant of the same family.",
+    "bucket_18": "Bohr/heavy-mode diagnostics are finite record diagnostics, no all-d obstruction."
+  },
+  "seconds": 11.786
+}

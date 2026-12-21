@@ -1,0 +1,20 @@
+{
+  "candidate_id": "P2-W21-DEGREE-PRIOR-TILT",
+  "species": "species2",
+  "claim": "The degree-dependent prior tilt C(G)=down conv{prod_{v in K}(deg_G(v)+1)^(-lambda) 1_K} at lambda=0.1 gives very large uniform values (C7=4.360, Cbar7=3.782, C5=3.114) and fails the gate at Gate 3; it also violates the strong-product tensor inclusion/P2 at K2 boxtimes K2 = K4.",
+  "definitions": "For a graph G and lambda=0.1, attach to each clique K the weight w_G(K)=prod_{v in K}(deg_G(v)+1)^(-lambda) and let C(G) be the downward convex hull of {w_G(K) 1_K}. F(G,P)=min_{b in C(G)} sum_v P_v log2(1/b_v), phi(G)=2^{max_P F}. On a d-regular vertex-transitive graph phi(G)=n/max_{1<=k<=omega} k(d+1)^(-lambda k).",
+  "script": "evaluate.py",
+  "source": {
+    "pod": "pod2_vrana",
+    "agent": "p2-w21"
+  },
+  "novelty": {
+    "closest_buckets": [7, 16],
+    "why_not_any_closed_bucket": "This is a graph-dependent degree-prior tilt of the entropy corner (not a classical channel LP of Bucket 7 or a rank invariant of Bucket 16). The degree factor is not multiplicative under the strong product: deg_{G boxtimes H}+1=(deg_G+1)(deg_H+1) leads to exponent |K||L| instead of |K|+|L|, so the tensor inclusion fails on K2 boxtimes K2 and the candidate is killed independently of its gate failure.",
+    "prior_art_queries": [
+      "rg -i 'degree.*prior|degree.*weight|weighted graph entropy' research/",
+      "rg -i 'Vrana|convex corner' research/08_open_exploration/",
+      "rg -i 'graph entropy.*degree|clique.*weight' research/01_spectral_and_upper_atlas/"
+    ]
+  }
+}

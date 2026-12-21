@@ -1,0 +1,1052 @@
+{
+  "adjacency_method": "enumerate 3**d-1 nonzero offsets in {0,1,6}^d and membership-lookup target IDs in a Boolean table of size 7**d",
+  "adjacency_predicate": "u != v and for every coordinate j, (u_j - v_j) mod 7 in {0,1,6}",
+  "agent": "p6-w17",
+  "arithmetic": "exact integer",
+  "base7_encoding": "big-endian: id = sum_j coord_j * 7**(d-1-j); matches existing repository witnesses",
+  "cli_tests": [
+    {
+      "cli_d": 1,
+      "description": "The d=1 exact maximum set from exhaustive search must be accepted.",
+      "expected_exit_code": 0,
+      "expected_valid": true,
+      "name": "valid_d1_coordinate_tuple",
+      "observed_exit_code": 0,
+      "passed": true,
+      "stderr": "",
+      "verdict": {
+        "actual_vertices": 3,
+        "adjacency_checked": true,
+        "adjacent_pairs": 0,
+        "claimed_size": 3,
+        "d": 1,
+        "declared_d": 1,
+        "duplicate_vertices": 0,
+        "error_codes": [],
+        "errors": [],
+        "first_adjacent_pair": null,
+        "invalid_type_vertices": 0,
+        "neighbor_offsets_enumerated": 2,
+        "ordered_adjacency_hits": 0,
+        "out_of_range_vertices": 0,
+        "representation": "coordinate_tuple",
+        "unique_vertices": 3,
+        "unordered_pairs": 3,
+        "valid": true,
+        "verdict": "accept"
+      }
+    },
+    {
+      "cli_d": 2,
+      "description": "The d=2 exact maximum set encoded as big-endian base-7 IDs must be accepted.",
+      "expected_exit_code": 0,
+      "expected_valid": true,
+      "name": "valid_d2_big_endian_base7",
+      "observed_exit_code": 0,
+      "passed": true,
+      "stderr": "",
+      "verdict": {
+        "actual_vertices": 10,
+        "adjacency_checked": true,
+        "adjacent_pairs": 0,
+        "claimed_size": 10,
+        "d": 2,
+        "declared_d": 2,
+        "duplicate_vertices": 0,
+        "error_codes": [],
+        "errors": [],
+        "first_adjacent_pair": null,
+        "invalid_type_vertices": 0,
+        "neighbor_offsets_enumerated": 8,
+        "ordered_adjacency_hits": 0,
+        "out_of_range_vertices": 0,
+        "representation": "base7_int",
+        "unique_vertices": 10,
+        "unordered_pairs": 45,
+        "valid": true,
+        "verdict": "accept"
+      }
+    },
+    {
+      "cli_d": 2,
+      "description": "Appending a duplicate of vertex 0 must be rejected.",
+      "expected_exit_code": 1,
+      "expected_valid": false,
+      "name": "reject_d2_duplicate_vertex",
+      "observed_exit_code": 1,
+      "passed": true,
+      "stderr": "",
+      "verdict": {
+        "actual_vertices": 11,
+        "adjacency_checked": false,
+        "adjacent_pairs": 0,
+        "claimed_size": 11,
+        "d": 2,
+        "declared_d": 2,
+        "duplicate_vertices": 1,
+        "error_codes": [
+          "claimed_size_mismatch_unique",
+          "duplicate_vertices"
+        ],
+        "errors": [
+          {
+            "code": "duplicate_vertices",
+            "detail": "1 duplicate occurrence(s) among 11 vertices; examples=[[0, 0], [0, 0]]"
+          },
+          {
+            "code": "claimed_size_mismatch_unique",
+            "detail": "claimed size 11 != number of distinct vertices 10"
+          }
+        ],
+        "first_adjacent_pair": null,
+        "invalid_type_vertices": 0,
+        "neighbor_offsets_enumerated": 0,
+        "ordered_adjacency_hits": 0,
+        "out_of_range_vertices": 0,
+        "representation": "coordinate_tuple",
+        "unique_vertices": 10,
+        "unordered_pairs": 0,
+        "valid": false,
+        "verdict": "reject"
+      }
+    },
+    {
+      "cli_d": 1,
+      "description": "Set [[0],[2],[1]] contains the adjacent pairs {0,1} and {1,2}.",
+      "expected_exit_code": 1,
+      "expected_valid": false,
+      "name": "reject_d1_adjacent_pair",
+      "observed_exit_code": 1,
+      "pairwise_oracle_adjacent_pairs": 2,
+      "passed": true,
+      "stderr": "",
+      "validator_matches_pairwise_oracle": true,
+      "verdict": {
+        "actual_vertices": 3,
+        "adjacency_checked": true,
+        "adjacent_pairs": 2,
+        "claimed_size": 3,
+        "d": 1,
+        "declared_d": 1,
+        "duplicate_vertices": 0,
+        "error_codes": [
+          "adjacent_pair"
+        ],
+        "errors": [
+          {
+            "code": "adjacent_pair",
+            "detail": "2 unordered adjacent pair(s) found; first=[[0], [1]]"
+          }
+        ],
+        "first_adjacent_pair": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "invalid_type_vertices": 0,
+        "neighbor_offsets_enumerated": 2,
+        "ordered_adjacency_hits": 4,
+        "out_of_range_vertices": 0,
+        "representation": "coordinate_tuple",
+        "unique_vertices": 3,
+        "unordered_pairs": 3,
+        "valid": false,
+        "verdict": "reject"
+      }
+    },
+    {
+      "cli_d": 1,
+      "description": "For d=1 the base-7 ID 7 is outside [0,6].",
+      "expected_exit_code": 1,
+      "expected_valid": false,
+      "name": "reject_d1_out_of_range_base7",
+      "observed_exit_code": 1,
+      "passed": true,
+      "stderr": "",
+      "verdict": {
+        "actual_vertices": 3,
+        "adjacency_checked": false,
+        "adjacent_pairs": 0,
+        "claimed_size": 3,
+        "d": 1,
+        "declared_d": 1,
+        "duplicate_vertices": 0,
+        "error_codes": [
+          "out_of_range"
+        ],
+        "errors": [
+          {
+            "code": "out_of_range",
+            "detail": "1 base-7 vertex/vertices outside [0,6]; examples=[7]"
+          }
+        ],
+        "first_adjacent_pair": null,
+        "invalid_type_vertices": 0,
+        "neighbor_offsets_enumerated": 0,
+        "ordered_adjacency_hits": 0,
+        "out_of_range_vertices": 1,
+        "representation": "base7_int",
+        "unique_vertices": 0,
+        "unordered_pairs": 0,
+        "valid": false,
+        "verdict": "reject"
+      }
+    },
+    {
+      "cli_d": 1,
+      "description": "Integral-valued float 0.0 must still be rejected as a non-integer type.",
+      "expected_exit_code": 1,
+      "expected_valid": false,
+      "name": "reject_d1_float_vertex",
+      "observed_exit_code": 1,
+      "passed": true,
+      "stderr": "",
+      "verdict": {
+        "actual_vertices": 3,
+        "adjacency_checked": false,
+        "adjacent_pairs": 0,
+        "claimed_size": 3,
+        "d": 1,
+        "declared_d": 1,
+        "duplicate_vertices": 0,
+        "error_codes": [
+          "invalid_vertex_type"
+        ],
+        "errors": [
+          {
+            "code": "invalid_vertex_type",
+            "detail": "1 coordinate row(s) are not length-1 exact-integer tuples (floats, booleans, wrong lengths are rejected); examples=[[0.0]]"
+          }
+        ],
+        "first_adjacent_pair": null,
+        "invalid_type_vertices": 1,
+        "neighbor_offsets_enumerated": 0,
+        "ordered_adjacency_hits": 0,
+        "out_of_range_vertices": 0,
+        "representation": "coordinate_tuple",
+        "unique_vertices": 0,
+        "unordered_pairs": 0,
+        "valid": false,
+        "verdict": "reject"
+      }
+    },
+    {
+      "cli_d": 1,
+      "description": "Claiming M=4 for three distinct vertices must be rejected.",
+      "expected_exit_code": 1,
+      "expected_valid": false,
+      "name": "reject_d1_claimed_size_mismatch",
+      "observed_exit_code": 1,
+      "passed": true,
+      "stderr": "",
+      "verdict": {
+        "actual_vertices": 3,
+        "adjacency_checked": true,
+        "adjacent_pairs": 0,
+        "claimed_size": 4,
+        "d": 1,
+        "declared_d": 1,
+        "duplicate_vertices": 0,
+        "error_codes": [
+          "claimed_size_mismatch_raw_length",
+          "claimed_size_mismatch_unique"
+        ],
+        "errors": [
+          {
+            "code": "claimed_size_mismatch_raw_length",
+            "detail": "claimed size 4 != len(vertices) 3"
+          },
+          {
+            "code": "claimed_size_mismatch_unique",
+            "detail": "claimed size 4 != number of distinct vertices 3"
+          }
+        ],
+        "first_adjacent_pair": null,
+        "invalid_type_vertices": 0,
+        "neighbor_offsets_enumerated": 2,
+        "ordered_adjacency_hits": 0,
+        "out_of_range_vertices": 0,
+        "representation": "coordinate_tuple",
+        "unique_vertices": 3,
+        "unordered_pairs": 3,
+        "valid": false,
+        "verdict": "reject"
+      }
+    },
+    {
+      "cli_d": 2,
+      "description": "A witness declared d=1 must not be accepted under --d 2.",
+      "expected_exit_code": 1,
+      "expected_valid": false,
+      "name": "reject_dimension_mismatch",
+      "observed_exit_code": 1,
+      "passed": true,
+      "stderr": "",
+      "verdict": {
+        "actual_vertices": 3,
+        "adjacency_checked": false,
+        "adjacent_pairs": 0,
+        "claimed_size": 3,
+        "d": 2,
+        "declared_d": 1,
+        "duplicate_vertices": 0,
+        "error_codes": [
+          "dimension_mismatch",
+          "invalid_vertex_type"
+        ],
+        "errors": [
+          {
+            "code": "dimension_mismatch",
+            "detail": "CLI/requested d=2 != witness.declared_d=1"
+          },
+          {
+            "code": "invalid_vertex_type",
+            "detail": "3 coordinate row(s) are not length-2 exact-integer tuples (floats, booleans, wrong lengths are rejected); examples=[[0], [3], [5]]"
+          }
+        ],
+        "first_adjacent_pair": null,
+        "invalid_type_vertices": 3,
+        "neighbor_offsets_enumerated": 0,
+        "ordered_adjacency_hits": 0,
+        "out_of_range_vertices": 0,
+        "representation": "coordinate_tuple",
+        "unique_vertices": 0,
+        "unordered_pairs": 0,
+        "valid": false,
+        "verdict": "reject"
+      }
+    },
+    {
+      "cli_d": 4,
+      "description": "A deterministic random 50-vertex set in C7^{boxtimes 4} must be rejected.",
+      "expected_exit_code": 1,
+      "expected_valid": false,
+      "name": "reject_random_d4_50_vertices",
+      "observed_exit_code": 1,
+      "pairwise_oracle_adjacent_pairs": 42,
+      "pairwise_oracle_first_pair": [
+        [
+          1,
+          0,
+          3,
+          3
+        ],
+        [
+          1,
+          6,
+          4,
+          3
+        ]
+      ],
+      "passed": true,
+      "stderr": "",
+      "validator_matches_pairwise_oracle": true,
+      "verdict": {
+        "actual_vertices": 50,
+        "adjacency_checked": true,
+        "adjacent_pairs": 42,
+        "claimed_size": 50,
+        "d": 4,
+        "declared_d": 4,
+        "duplicate_vertices": 0,
+        "error_codes": [
+          "adjacent_pair"
+        ],
+        "errors": [
+          {
+            "code": "adjacent_pair",
+            "detail": "42 unordered adjacent pair(s) found; first=[[6, 4, 0, 2], [6, 4, 0, 3]]"
+          }
+        ],
+        "first_adjacent_pair": [
+          [
+            6,
+            4,
+            0,
+            2
+          ],
+          [
+            6,
+            4,
+            0,
+            3
+          ]
+        ],
+        "invalid_type_vertices": 0,
+        "neighbor_offsets_enumerated": 80,
+        "ordered_adjacency_hits": 84,
+        "out_of_range_vertices": 0,
+        "representation": "coordinate_tuple",
+        "unique_vertices": 50,
+        "unordered_pairs": 1225,
+        "valid": false,
+        "verdict": "reject"
+      }
+    }
+  ],
+  "graph": "C7^{boxtimes d}, d=1..7, vertices in Z7^d",
+  "notes": [
+    "Every validation result is exact integer arithmetic; there are no floating-point tolerances.",
+    "The external proof bundle contains k=2,3,4,5,7 witnesses but no k=6 witness; d=6 M=1109 was found and validated in two stage12 files.",
+    "M=3670 record witnesses were found in stage5 (big-endian integer IDs), stage22 (coordinate tuples), and stage25 (canonical JSON); all three were validated.",
+    "The offset scan is complete: every adjacent pair differs by one of the enumerated offsets and is encountered from both endpoints.",
+    "No candidate evaluator was imported and no file outside the p6-w17 directory was modified."
+  ],
+  "pod": "pod6_redteam",
+  "record_witnesses": [
+    {
+      "actual_vertices": 10,
+      "adjacency_checked": true,
+      "adjacent_pairs": 0,
+      "bytes": 463,
+      "d": 2,
+      "duplicate_vertices": 0,
+      "error_codes": [],
+      "expected_size": 10,
+      "first_adjacent_pair": null,
+      "found": true,
+      "invalid_type_vertices": 0,
+      "label": "external_bundle_k2_10",
+      "neighbor_offsets_enumerated": 8,
+      "ordered_adjacency_hits": 0,
+      "out_of_range_vertices": 0,
+      "path": "external/c7_proof_bundle/certificates/witness_k2_10.json",
+      "representation": "coordinate_tuple",
+      "sha256": "fdce1ce025497a83c7e6adf372dbec03874c9221e8ba342c6391e0fe090e0f97",
+      "source_declared_d": 2,
+      "source_declared_pairs_verified": 45,
+      "source_declared_size": 10,
+      "source_format": "bundle_words",
+      "unique_vertices": 10,
+      "unordered_pairs": 45,
+      "valid": true,
+      "verdict": "accept"
+    },
+    {
+      "actual_vertices": 33,
+      "adjacency_checked": true,
+      "adjacent_pairs": 0,
+      "bytes": 1450,
+      "d": 3,
+      "duplicate_vertices": 0,
+      "error_codes": [],
+      "expected_size": 33,
+      "first_adjacent_pair": null,
+      "found": true,
+      "invalid_type_vertices": 0,
+      "label": "external_bundle_k3_33",
+      "neighbor_offsets_enumerated": 26,
+      "ordered_adjacency_hits": 0,
+      "out_of_range_vertices": 0,
+      "path": "external/c7_proof_bundle/certificates/witness_k3_33.json",
+      "representation": "coordinate_tuple",
+      "sha256": "554ef429a5e5cd877f8920d5dc18f609a4594b3fa8510edc1407b2897e2b7a70",
+      "source_declared_d": 3,
+      "source_declared_pairs_verified": 528,
+      "source_declared_size": 33,
+      "source_format": "bundle_words",
+      "unique_vertices": 33,
+      "unordered_pairs": 528,
+      "valid": true,
+      "verdict": "accept"
+    },
+    {
+      "actual_vertices": 108,
+      "adjacency_checked": true,
+      "adjacent_pairs": 0,
+      "bytes": 5348,
+      "d": 4,
+      "duplicate_vertices": 0,
+      "error_codes": [],
+      "expected_size": 108,
+      "first_adjacent_pair": null,
+      "found": true,
+      "invalid_type_vertices": 0,
+      "label": "external_bundle_k4_108",
+      "neighbor_offsets_enumerated": 80,
+      "ordered_adjacency_hits": 0,
+      "out_of_range_vertices": 0,
+      "path": "external/c7_proof_bundle/certificates/witness_k4_108.json",
+      "representation": "coordinate_tuple",
+      "sha256": "6aa5e87401efd697d02b895f816ac033dc7c5f4db19923618cf0d648436a3932",
+      "source_declared_d": 4,
+      "source_declared_pairs_verified": 5778,
+      "source_declared_size": 108,
+      "source_format": "bundle_words",
+      "unique_vertices": 108,
+      "unordered_pairs": 5778,
+      "valid": true,
+      "verdict": "accept"
+    },
+    {
+      "actual_vertices": 367,
+      "adjacency_checked": true,
+      "adjacent_pairs": 0,
+      "bytes": 21084,
+      "d": 5,
+      "duplicate_vertices": 0,
+      "error_codes": [],
+      "expected_size": 367,
+      "first_adjacent_pair": null,
+      "found": true,
+      "invalid_type_vertices": 0,
+      "label": "external_bundle_k5_367",
+      "neighbor_offsets_enumerated": 242,
+      "ordered_adjacency_hits": 0,
+      "out_of_range_vertices": 0,
+      "path": "external/c7_proof_bundle/certificates/witness_k5_367.json",
+      "representation": "coordinate_tuple",
+      "sha256": "942f3cbea98a100596b1b5a23ad547b44b45bc07ac5ce3802cc0b716029497ce",
+      "source_declared_d": 5,
+      "source_declared_pairs_verified": 67161,
+      "source_declared_size": 367,
+      "source_format": "bundle_words",
+      "unique_vertices": 367,
+      "unordered_pairs": 67161,
+      "valid": true,
+      "verdict": "accept"
+    },
+    {
+      "actual_vertices": 3686,
+      "adjacency_checked": true,
+      "adjacent_pairs": 0,
+      "bytes": 276641,
+      "d": 7,
+      "duplicate_vertices": 0,
+      "error_codes": [],
+      "expected_size": 3686,
+      "first_adjacent_pair": null,
+      "found": true,
+      "invalid_type_vertices": 0,
+      "label": "external_bundle_k7_3686",
+      "neighbor_offsets_enumerated": 2186,
+      "ordered_adjacency_hits": 0,
+      "out_of_range_vertices": 0,
+      "path": "external/c7_proof_bundle/certificates/witness_k7_3686.json",
+      "representation": "coordinate_tuple",
+      "sha256": "8e4d1fac25620b75dd124ece31f3a55f3dbaf157132baebb9cab96f0f1568b4d",
+      "source_declared_d": 7,
+      "source_declared_pairs_verified": 6791455,
+      "source_declared_size": 3686,
+      "source_format": "bundle_words",
+      "unique_vertices": 3686,
+      "unordered_pairs": 6791455,
+      "valid": true,
+      "verdict": "accept"
+    },
+    {
+      "actual_vertices": 108,
+      "adjacency_checked": true,
+      "adjacent_pairs": 0,
+      "bytes": 864,
+      "d": 4,
+      "duplicate_vertices": 0,
+      "error_codes": [],
+      "expected_size": 108,
+      "first_adjacent_pair": null,
+      "found": true,
+      "invalid_type_vertices": 0,
+      "label": "stage12_seed_d4_108",
+      "neighbor_offsets_enumerated": 80,
+      "ordered_adjacency_hits": 0,
+      "out_of_range_vertices": 0,
+      "path": "research/02_discovery_stages/stage12/plan_a1_cont_md/seeds/seed_d4_108.txt",
+      "representation": "coordinate_tuple",
+      "sha256": "fe438f33338f2401d4647edf6a8596988621ba101363ea1637e6561bb693ee20",
+      "source_declared_d": 4,
+      "source_declared_pairs_verified": null,
+      "source_declared_size": 108,
+      "source_format": "coord_txt",
+      "unique_vertices": 108,
+      "unordered_pairs": 5778,
+      "valid": true,
+      "verdict": "accept"
+    },
+    {
+      "actual_vertices": 367,
+      "adjacency_checked": true,
+      "adjacent_pairs": 0,
+      "bytes": 3670,
+      "d": 5,
+      "duplicate_vertices": 0,
+      "error_codes": [],
+      "expected_size": 367,
+      "first_adjacent_pair": null,
+      "found": true,
+      "invalid_type_vertices": 0,
+      "label": "stage12_seed_d5_367",
+      "neighbor_offsets_enumerated": 242,
+      "ordered_adjacency_hits": 0,
+      "out_of_range_vertices": 0,
+      "path": "research/02_discovery_stages/stage12/plan_a1_cont_md/seeds/seed_d5_367.txt",
+      "representation": "coordinate_tuple",
+      "sha256": "d10f43a2b03eb020099dce3502ce8f9b07d4d8d9adaf416816be1d311a1837d0",
+      "source_declared_d": 5,
+      "source_declared_pairs_verified": null,
+      "source_declared_size": 367,
+      "source_format": "coord_txt",
+      "unique_vertices": 367,
+      "unordered_pairs": 67161,
+      "valid": true,
+      "verdict": "accept"
+    },
+    {
+      "actual_vertices": 1109,
+      "adjacency_checked": true,
+      "adjacent_pairs": 0,
+      "bytes": 13308,
+      "d": 6,
+      "duplicate_vertices": 0,
+      "error_codes": [],
+      "expected_size": 1109,
+      "first_adjacent_pair": null,
+      "found": true,
+      "invalid_type_vertices": 0,
+      "label": "stage12_seed_d6_1109",
+      "neighbor_offsets_enumerated": 728,
+      "ordered_adjacency_hits": 0,
+      "out_of_range_vertices": 0,
+      "path": "research/02_discovery_stages/stage12/plan_a1_cont_md/seeds/seed_d6_1109.txt",
+      "representation": "coordinate_tuple",
+      "sha256": "57cf1b4d244de1117ba5e1c46ac1ced2e839175d3ebd29dd2f623a719681e714",
+      "source_declared_d": 6,
+      "source_declared_pairs_verified": null,
+      "source_declared_size": 1109,
+      "source_format": "coord_txt",
+      "unique_vertices": 1109,
+      "unordered_pairs": 614386,
+      "valid": true,
+      "verdict": "accept"
+    },
+    {
+      "actual_vertices": 3686,
+      "adjacency_checked": true,
+      "adjacent_pairs": 0,
+      "bytes": 51604,
+      "d": 7,
+      "duplicate_vertices": 0,
+      "error_codes": [],
+      "expected_size": 3686,
+      "first_adjacent_pair": null,
+      "found": true,
+      "invalid_type_vertices": 0,
+      "label": "stage12_seed_d7_3686",
+      "neighbor_offsets_enumerated": 2186,
+      "ordered_adjacency_hits": 0,
+      "out_of_range_vertices": 0,
+      "path": "research/02_discovery_stages/stage12/plan_a1_cont_md/seeds/seed_d7_3686.txt",
+      "representation": "coordinate_tuple",
+      "sha256": "a03c223141d149a98af5b91ca3cd2061d6bf6688b0fcc9c0dfd68a8175f80c9a",
+      "source_declared_d": 7,
+      "source_declared_pairs_verified": null,
+      "source_declared_size": 3686,
+      "source_format": "coord_txt",
+      "unique_vertices": 3686,
+      "unordered_pairs": 6791455,
+      "valid": true,
+      "verdict": "accept"
+    },
+    {
+      "actual_vertices": 1109,
+      "adjacency_checked": true,
+      "adjacent_pairs": 0,
+      "bytes": 22406,
+      "d": 6,
+      "duplicate_vertices": 0,
+      "error_codes": [],
+      "expected_size": 1109,
+      "first_adjacent_pair": null,
+      "found": true,
+      "invalid_type_vertices": 0,
+      "label": "stage12_decoded_core_d6_1109",
+      "neighbor_offsets_enumerated": 728,
+      "ordered_adjacency_hits": 0,
+      "out_of_range_vertices": 0,
+      "path": "research/02_discovery_stages/stage12/plan_a2_orbits/results/decoded_r2b_batch_core_M1109.json",
+      "representation": "coordinate_tuple",
+      "sha256": "62ee512a83a97322c9d8ae1a9d0deb61a39a412b8769483cf8e5c7e6f8bd5e44",
+      "source_declared_d": 6,
+      "source_declared_pairs_verified": null,
+      "source_declared_size": 1109,
+      "source_format": "decoded_json",
+      "unique_vertices": 1109,
+      "unordered_pairs": 614386,
+      "valid": true,
+      "verdict": "accept"
+    },
+    {
+      "actual_vertices": 3686,
+      "adjacency_checked": true,
+      "adjacent_pairs": 0,
+      "bytes": 95987,
+      "d": 7,
+      "duplicate_vertices": 0,
+      "error_codes": [],
+      "expected_size": 3686,
+      "first_adjacent_pair": null,
+      "found": true,
+      "invalid_type_vertices": 0,
+      "label": "stage20_c3_c7_d7_3686",
+      "neighbor_offsets_enumerated": 2186,
+      "ordered_adjacency_hits": 0,
+      "out_of_range_vertices": 0,
+      "path": "research/02_discovery_stages/stage20/engines/witness_c3_c7_d7.json",
+      "representation": "coordinate_tuple",
+      "sha256": "5854abbfbf62f2f41c11e84349b0d4ec13d2ce472e65636c3e42fe097f5c6018",
+      "source_declared_d": 7,
+      "source_declared_pairs_verified": null,
+      "source_declared_size": 3686,
+      "source_format": "stage20_wrapped_json",
+      "unique_vertices": 3686,
+      "unordered_pairs": 6791455,
+      "valid": true,
+      "verdict": "accept"
+    },
+    {
+      "actual_vertices": 108,
+      "adjacency_checked": true,
+      "adjacent_pairs": 0,
+      "bytes": 487,
+      "d": 4,
+      "duplicate_vertices": 0,
+      "error_codes": [],
+      "expected_size": 108,
+      "first_adjacent_pair": null,
+      "found": true,
+      "invalid_type_vertices": 0,
+      "label": "stage5_WIT_CAL4_d4_108",
+      "neighbor_offsets_enumerated": 80,
+      "ordered_adjacency_hits": 0,
+      "out_of_range_vertices": 0,
+      "path": "research/01_spectral_and_upper_atlas/c7_frontier_v2/stage5/track1d_gpu_e8/WIT_CAL4_d4_sz108.txt",
+      "representation": "base7_int",
+      "sha256": "42af5c953e850d230e31980048527f7f0c91f6204c55c765e63dca6d42eb3f62",
+      "source_declared_d": null,
+      "source_declared_pairs_verified": null,
+      "source_declared_size": 108,
+      "source_format": "int_txt",
+      "unique_vertices": 108,
+      "unordered_pairs": 5778,
+      "valid": true,
+      "verdict": "accept"
+    },
+    {
+      "actual_vertices": 367,
+      "adjacency_checked": true,
+      "adjacent_pairs": 0,
+      "bytes": 1955,
+      "d": 5,
+      "duplicate_vertices": 0,
+      "error_codes": [],
+      "expected_size": 367,
+      "first_adjacent_pair": null,
+      "found": true,
+      "invalid_type_vertices": 0,
+      "label": "stage5_WIT_CAL5_d5_367",
+      "neighbor_offsets_enumerated": 242,
+      "ordered_adjacency_hits": 0,
+      "out_of_range_vertices": 0,
+      "path": "research/01_spectral_and_upper_atlas/c7_frontier_v2/stage5/track1d_gpu_e8/WIT_CAL5_d5_sz367.txt",
+      "representation": "base7_int",
+      "sha256": "03c60a0ff02fdabdd5928ab70ace35641212c69214617411d7fb028e5cbc3bb5",
+      "source_declared_d": null,
+      "source_declared_pairs_verified": null,
+      "source_declared_size": 367,
+      "source_format": "int_txt",
+      "unique_vertices": 367,
+      "unordered_pairs": 67161,
+      "valid": true,
+      "verdict": "accept"
+    },
+    {
+      "actual_vertices": 367,
+      "adjacency_checked": true,
+      "adjacent_pairs": 0,
+      "bytes": 1958,
+      "d": 5,
+      "duplicate_vertices": 0,
+      "error_codes": [],
+      "expected_size": 367,
+      "first_adjacent_pair": null,
+      "found": true,
+      "invalid_type_vertices": 0,
+      "label": "stage5_WIT_STRIKE2_d5_367",
+      "neighbor_offsets_enumerated": 242,
+      "ordered_adjacency_hits": 0,
+      "out_of_range_vertices": 0,
+      "path": "research/01_spectral_and_upper_atlas/c7_frontier_v2/stage5/track1d_gpu_e8/WIT_STRIKE2_D5_FINAL_d5_sz367.txt",
+      "representation": "base7_int",
+      "sha256": "7bc2025f386ebd972325bd6ba98da82c2ae685df5e237861e8e6ead1909b7598",
+      "source_declared_d": null,
+      "source_declared_pairs_verified": null,
+      "source_declared_size": 367,
+      "source_format": "int_txt",
+      "unique_vertices": 367,
+      "unordered_pairs": 67161,
+      "valid": true,
+      "verdict": "accept"
+    },
+    {
+      "actual_vertices": 3670,
+      "adjacency_checked": true,
+      "adjacent_pairs": 0,
+      "bytes": 25210,
+      "d": 7,
+      "duplicate_vertices": 0,
+      "error_codes": [],
+      "expected_size": 3670,
+      "first_adjacent_pair": null,
+      "found": true,
+      "invalid_type_vertices": 0,
+      "label": "stage5_WIT_STRIKE3_d7_3670",
+      "neighbor_offsets_enumerated": 2186,
+      "ordered_adjacency_hits": 0,
+      "out_of_range_vertices": 0,
+      "path": "research/01_spectral_and_upper_atlas/c7_frontier_v2/stage5/track1d_gpu_e8/WIT_STRIKE3_D7_FINAL_d7_sz3670.txt",
+      "representation": "base7_int",
+      "sha256": "d234f992f51a258f58b84408f372f3cb17beede88c3c9e2afe14439f0f8a3f91",
+      "source_declared_d": null,
+      "source_declared_pairs_verified": null,
+      "source_declared_size": 3670,
+      "source_format": "int_txt",
+      "unique_vertices": 3670,
+      "unordered_pairs": 6732615,
+      "valid": true,
+      "verdict": "accept"
+    },
+    {
+      "actual_vertices": 3670,
+      "adjacency_checked": true,
+      "adjacent_pairs": 0,
+      "bytes": 51380,
+      "d": 7,
+      "duplicate_vertices": 0,
+      "error_codes": [],
+      "expected_size": 3670,
+      "first_adjacent_pair": null,
+      "found": true,
+      "invalid_type_vertices": 0,
+      "label": "stage22_wa_c2_d7_3670",
+      "neighbor_offsets_enumerated": 2186,
+      "ordered_adjacency_hits": 0,
+      "out_of_range_vertices": 0,
+      "path": "research/02_discovery_stages/stage22/cycle2/witness_wa_c2_d7_func_from3670.txt",
+      "representation": "coordinate_tuple",
+      "sha256": "205476ce9aa28ec57c817c341e90015fd62c1760786dccc429df4b86d723c5c2",
+      "source_declared_d": 7,
+      "source_declared_pairs_verified": null,
+      "source_declared_size": 3670,
+      "source_format": "coord_txt",
+      "unique_vertices": 3670,
+      "unordered_pairs": 6732615,
+      "valid": true,
+      "verdict": "accept"
+    },
+    {
+      "actual_vertices": 3670,
+      "adjacency_checked": true,
+      "adjacent_pairs": 0,
+      "bytes": 84481,
+      "d": 7,
+      "duplicate_vertices": 0,
+      "error_codes": [],
+      "expected_size": 3670,
+      "first_adjacent_pair": null,
+      "found": true,
+      "invalid_type_vertices": 0,
+      "label": "stage25_d7_seed_3670_chiral",
+      "neighbor_offsets_enumerated": 2186,
+      "ordered_adjacency_hits": 0,
+      "out_of_range_vertices": 0,
+      "path": "research/04_specialized_attacks/stage25_theta_c7/primal/d7_seed_3670_chiral.json",
+      "representation": "coordinate_tuple",
+      "sha256": "6c167dea3c1d0bfebbe01b0074cb7c25dfac0f5344702f63474f36fe9559d806",
+      "source_declared_d": 7,
+      "source_declared_pairs_verified": null,
+      "source_declared_size": 3670,
+      "source_format": "canonical_json",
+      "unique_vertices": 3670,
+      "unordered_pairs": 6732615,
+      "valid": true,
+      "verdict": "accept"
+    }
+  ],
+  "search_scope": {
+    "excluded": [
+      "runs/round1/pod1_*",
+      "runs/round1/pod2_*",
+      "runs/round1/pod3_*",
+      "runs/round1/pod4_*",
+      "runs/round1/pod5_*",
+      "other pod6 worker directories"
+    ],
+    "permitted_paths": [
+      "external/",
+      "search/",
+      "docs/",
+      "research/ (non-pod existing files)"
+    ],
+    "required_sizes": [
+      108,
+      367,
+      1109,
+      3670,
+      3686
+    ]
+  },
+  "summary": {
+    "all_cli_tests_passed": true,
+    "all_ok": true,
+    "all_record_files_accepted": true,
+    "cli_tests_passed": 9,
+    "cli_tests_total": 9,
+    "corruption_rejections": {
+      "adjacent": true,
+      "dimension_mismatch": true,
+      "duplicate": true,
+      "float": true,
+      "out_of_range": true,
+      "size_mismatch": true
+    },
+    "importable_api_loaded": true,
+    "random_d4_50_adjacent_pairs": 42,
+    "random_d4_50_pairwise_oracle_pairs": 42,
+    "random_d4_50_rejected": true,
+    "record_files_accepted": 17,
+    "record_files_checked": 17,
+    "record_files_rejected": 0,
+    "required_size_summary": {
+      "108": {
+        "all_valid": true,
+        "files_checked": 3,
+        "found": true,
+        "labels": [
+          "external_bundle_k4_108",
+          "stage12_seed_d4_108",
+          "stage5_WIT_CAL4_d4_108"
+        ]
+      },
+      "1109": {
+        "all_valid": true,
+        "files_checked": 2,
+        "found": true,
+        "labels": [
+          "stage12_seed_d6_1109",
+          "stage12_decoded_core_d6_1109"
+        ]
+      },
+      "367": {
+        "all_valid": true,
+        "files_checked": 4,
+        "found": true,
+        "labels": [
+          "external_bundle_k5_367",
+          "stage12_seed_d5_367",
+          "stage5_WIT_CAL5_d5_367",
+          "stage5_WIT_STRIKE2_d5_367"
+        ]
+      },
+      "3670": {
+        "all_valid": true,
+        "files_checked": 3,
+        "found": true,
+        "labels": [
+          "stage5_WIT_STRIKE3_d7_3670",
+          "stage22_wa_c2_d7_3670",
+          "stage25_d7_seed_3670_chiral"
+        ]
+      },
+      "3686": {
+        "all_valid": true,
+        "files_checked": 3,
+        "found": true,
+        "labels": [
+          "external_bundle_k7_3686",
+          "stage12_seed_d7_3686",
+          "stage20_c3_c7_d7_3686"
+        ]
+      }
+    },
+    "required_sizes_all_valid": true,
+    "synthetic_exact_d1_size": 3,
+    "synthetic_exact_d2_size": 10,
+    "synthetic_exact_ok": true
+  },
+  "synthetic_exact_sets": {
+    "1": {
+      "d": 1,
+      "exact_maximum_size": 3,
+      "exact_search_nodes": 3,
+      "exhaustive_branch_and_bound": true,
+      "pairwise_oracle_adjacent_pairs": 0,
+      "validator_adjacent_pairs": 0,
+      "validator_valid": true,
+      "vertices": [
+        [
+          0
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ]
+      ]
+    },
+    "2": {
+      "d": 2,
+      "exact_maximum_size": 10,
+      "exact_search_nodes": 56,
+      "exhaustive_branch_and_bound": true,
+      "pairwise_oracle_adjacent_pairs": 0,
+      "validator_adjacent_pairs": 0,
+      "validator_valid": true,
+      "vertices": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          5
+        ]
+      ]
+    }
+  },
+  "tool": "witness_check.py"
+}

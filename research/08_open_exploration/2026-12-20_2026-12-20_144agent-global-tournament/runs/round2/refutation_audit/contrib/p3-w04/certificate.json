@@ -1,0 +1,583 @@
+{
+  "certificate_type": "cohomomorphism_exhaustive_verification",
+  "certificate_id": "P3-W04-COHOM-CERT-I",
+  "workstream": "refutation_audit",
+  "agent": "p3-w04",
+  "pod": "pod3_globald",
+  "scope": "Co-hom certificate verification I: P3 <= Kbar_2 and C4 <= Kbar_2 (gate v7)",
+  "order_definition": {
+    "name": "Vrana co-homomorphism order",
+    "definition": "G <= H iff there exists a graph homomorphism bar(G) -> bar(H), where bar(G) denotes the complement graph of G",
+    "equivalent_definition": "there is a map f: V(G) -> V(H) sending every independent set of G to an independent set of H",
+    "source": {
+      "used_by": "gate v7 monotonicity checks",
+      "gate_file": "research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/checks/verify_candidate.py",
+      "gate_sha256": "428ac55187d00454b28110b98a46e638d3e57de164c382c2a1875ca41b5313d8",
+      "gate_version": "2026-12-20-v7",
+      "pair_lines": {
+        "P3_le_Kbar_2": {
+          "line": 297,
+          "text": "(\"P3\", \"Kbar_2\"),"
+        },
+        "C4_le_Kbar_2": {
+          "line": 298,
+          "text": "(\"C4\", \"Kbar_2\"),"
+        }
+      },
+      "inequality_line": {
+        "line": 305,
+        "text": "v[lower_key] <= v[upper_key] + 1e-12,"
+      },
+      "check_id_line": {
+        "line": 304,
+        "text": "f\"gate0.monotonicity.{lower_key}_le_{upper_key}\","
+      },
+      "note": "The gate source hard-codes the pair list (P3,Kbar_2),(C4,Kbar_2),(P6,Kbar_3),(P6,C7) and the inequality v[lower_key] <= v[upper_key] + 1e-12; it stores no maps. This certificate independently supplies exhaustive map existence checks for the first two pairs."
+    },
+    "direction_meaning": "The verified existence of hom(bar(G)->bar(H)) yields the gate direction v[G] <= v[H] for any co-homomorphism-monotone spectral point."
+  },
+  "relations": [
+    {
+      "relation": "P3 <= Kbar_2",
+      "lower_graph": "P3",
+      "upper_graph": "Kbar_2",
+      "order_definition": "P3 <= Kbar_2 iff there exists a graph homomorphism bar(P3) -> bar(Kbar_2)",
+      "source_graph": {
+        "name": "P3",
+        "n_vertices": 3,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "complement_edges": [
+          [
+            0,
+            2
+          ]
+        ],
+        "description": "path on 3 vertices 0-1-2"
+      },
+      "target_graph": {
+        "name": "Kbar_2",
+        "n_vertices": 2,
+        "edges": [],
+        "complement_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "description": "empty graph on 2 vertices (no edges)"
+      },
+      "exhaustive_search": {
+        "domain": "all maps V(P3) -> V(Kbar_2)",
+        "total_maps_formula": "|V(Kbar_2)|^|V(P3)| = 2^3 = 8",
+        "total_maps_enumerated": 8,
+        "valid_homomorphism_count": 4,
+        "valid_homomorphisms_barG_to_barH": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "invalid_map_count": 4,
+        "existence_verified": true,
+        "enumeration_is_exhaustive": true
+      },
+      "witness_map_barG_to_barH": [
+        0,
+        0,
+        1
+      ],
+      "witness_edge_by_edge_check": {
+        "num_complement_edges_of_source_checked": 1,
+        "all_pass": true,
+        "checks": [
+          {
+            "source_edge_bar_G": [
+              0,
+              2
+            ],
+            "images": [
+              0,
+              1
+            ],
+            "target_pair": [
+              0,
+              1
+            ],
+            "target_pair_is_edge_in_bar_H": true,
+            "pass": true
+          }
+        ]
+      },
+      "independent_set_formulation_check": {
+        "formulation": "f: V(P3) -> V(Kbar_2) sends every independent set of P3 to an independent set of Kbar_2",
+        "independent_sets_of_source": [
+          [],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "maps_preserving_all_independent_sets": 4,
+        "valid_maps_for_independent_set_formulation": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "sets_of_valid_maps_agree_with_hom_formulation": true,
+        "witness_all_pass": true,
+        "witness_failures": []
+      },
+      "canonical_map_check": {
+        "map": [
+          0,
+          0,
+          1
+        ],
+        "pass": true,
+        "edge_checks": [
+          {
+            "source_edge_bar_G": [
+              0,
+              2
+            ],
+            "images": [
+              0,
+              1
+            ],
+            "target_pair": [
+              0,
+              1
+            ],
+            "target_pair_is_edge_in_bar_H": true,
+            "pass": true
+          }
+        ]
+      },
+      "canonical_map_valid": true
+    },
+    {
+      "relation": "C4 <= Kbar_2",
+      "lower_graph": "C4",
+      "upper_graph": "Kbar_2",
+      "order_definition": "C4 <= Kbar_2 iff there exists a graph homomorphism bar(C4) -> bar(Kbar_2)",
+      "source_graph": {
+        "name": "C4",
+        "n_vertices": 4,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "complement_edges": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "description": "cycle on 4 vertices 0-1-2-3-0"
+      },
+      "target_graph": {
+        "name": "Kbar_2",
+        "n_vertices": 2,
+        "edges": [],
+        "complement_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "description": "empty graph on 2 vertices (no edges)"
+      },
+      "exhaustive_search": {
+        "domain": "all maps V(C4) -> V(Kbar_2)",
+        "total_maps_formula": "|V(Kbar_2)|^|V(C4)| = 2^4 = 16",
+        "total_maps_enumerated": 16,
+        "valid_homomorphism_count": 4,
+        "valid_homomorphisms_barG_to_barH": [
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "invalid_map_count": 12,
+        "existence_verified": true,
+        "enumeration_is_exhaustive": true
+      },
+      "witness_map_barG_to_barH": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "witness_edge_by_edge_check": {
+        "num_complement_edges_of_source_checked": 2,
+        "all_pass": true,
+        "checks": [
+          {
+            "source_edge_bar_G": [
+              0,
+              2
+            ],
+            "images": [
+              0,
+              1
+            ],
+            "target_pair": [
+              0,
+              1
+            ],
+            "target_pair_is_edge_in_bar_H": true,
+            "pass": true
+          },
+          {
+            "source_edge_bar_G": [
+              1,
+              3
+            ],
+            "images": [
+              0,
+              1
+            ],
+            "target_pair": [
+              0,
+              1
+            ],
+            "target_pair_is_edge_in_bar_H": true,
+            "pass": true
+          }
+        ]
+      },
+      "independent_set_formulation_check": {
+        "formulation": "f: V(C4) -> V(Kbar_2) sends every independent set of C4 to an independent set of Kbar_2",
+        "independent_sets_of_source": [
+          [],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "maps_preserving_all_independent_sets": 4,
+        "valid_maps_for_independent_set_formulation": [
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "sets_of_valid_maps_agree_with_hom_formulation": true,
+        "witness_all_pass": true,
+        "witness_failures": []
+      },
+      "canonical_map_check": {
+        "map": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pass": true,
+        "edge_checks": [
+          {
+            "source_edge_bar_G": [
+              0,
+              2
+            ],
+            "images": [
+              0,
+              1
+            ],
+            "target_pair": [
+              0,
+              1
+            ],
+            "target_pair_is_edge_in_bar_H": true,
+            "pass": true
+          },
+          {
+            "source_edge_bar_G": [
+              1,
+              3
+            ],
+            "images": [
+              0,
+              1
+            ],
+            "target_pair": [
+              0,
+              1
+            ],
+            "target_pair_is_edge_in_bar_H": true,
+            "pass": true
+          }
+        ]
+      },
+      "canonical_map_valid": true
+    }
+  ],
+  "gate_monotonicity_direction_confirmation": {
+    "gate_version": "2026-12-20-v7",
+    "gate_check_ids": [
+      "gate0.monotonicity.P3_le_Kbar_2",
+      "gate0.monotonicity.C4_le_Kbar_2"
+    ],
+    "gate_inequality_template": "v[lower_key] <= v[upper_key] + 1e-12",
+    "meaning": "lower relation key G is the <= side; upper key H is the >= side",
+    "directions": [
+      {
+        "lower_key": "P3",
+        "upper_key": "Kbar_2",
+        "relation": "P3 <= Kbar_2",
+        "required_by_gate": "v[P3] <= v[Kbar_2] + 1e-12",
+        "gate_check_id": "gate0.monotonicity.P3_le_Kbar_2",
+        "order_verified_by_certificate": true,
+        "gate_pair_source_line": {
+          "line": 297,
+          "text": "(\"P3\", \"Kbar_2\"),"
+        },
+        "frozen_round1_value_checks": {
+          "P2-W04-CLOSEDWALK-FCC": {
+            "lower_value": 2.4369773604518072,
+            "upper_value": 2.0,
+            "lhs_minus_rhs": 0.43697736045180724,
+            "passes_gate_inequality": false,
+            "violated": true
+          },
+          "P2-W22-MS-QUAD-47": {
+            "lower_value": 2.0,
+            "upper_value": 2.0,
+            "lhs_minus_rhs": 0.0,
+            "passes_gate_inequality": true,
+            "violated": false
+          }
+        }
+      },
+      {
+        "lower_key": "C4",
+        "upper_key": "Kbar_2",
+        "relation": "C4 <= Kbar_2",
+        "required_by_gate": "v[C4] <= v[Kbar_2] + 1e-12",
+        "gate_check_id": "gate0.monotonicity.C4_le_Kbar_2",
+        "order_verified_by_certificate": true,
+        "gate_pair_source_line": {
+          "line": 298,
+          "text": "(\"C4\", \"Kbar_2\"),"
+        },
+        "frozen_round1_value_checks": {
+          "P2-W04-CLOSEDWALK-FCC": {
+            "lower_value": 2.068510089292281,
+            "upper_value": 2.0,
+            "lhs_minus_rhs": 0.06851008929228097,
+            "passes_gate_inequality": false,
+            "violated": true
+          },
+          "P2-W22-MS-QUAD-47": {
+            "lower_value": 2.0,
+            "upper_value": 2.0,
+            "lhs_minus_rhs": 0.0,
+            "passes_gate_inequality": true,
+            "violated": false
+          }
+        }
+      }
+    ],
+    "frozen_round1_outputs": {
+      "P2-W04-CLOSEDWALK-FCC": {
+        "path": "research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod2_vrana/candidates/P2-W04-CLOSEDWALK-FCC/output.json",
+        "sha256": "3fd5f7de174f0da993be7637e99cda724f0608d90e6e676b270bb94963e43477",
+        "values": {
+          "Kbar_2": 2.0,
+          "Kbar_3": 3.0,
+          "Kbar_4": 4.0,
+          "P3": 2.4369773604518072,
+          "C4": 2.068510089292281,
+          "P6": 3.373720863910995,
+          "C9": 4.2153457655663455,
+          "Pet": 5.306768340168354,
+          "C5": 2.5516105845956156,
+          "C7": 3.278602262107158,
+          "Cbar7": 2.4062548822006633,
+          "C5_sq": 6.510716575420379,
+          "C7_sq": 10.749232793094174,
+          "C7_x_Cbar7": 7.889152699989488
+        }
+      },
+      "P2-W22-MS-QUAD-47": {
+        "path": "research/08_open_exploration/2026-12-20_2026-12-20_144agent-global-tournament/runs/round1/pod2_vrana/candidates/P2-W22-MS-QUAD-47/output.json",
+        "sha256": "fc662a0541db79025c7479ad12bd5483950dafe4e4b59e1b97e87f59e0e87beb",
+        "values": {
+          "Kbar_2": 2.0,
+          "Kbar_3": 3.0,
+          "Kbar_4": 4.0,
+          "P3": 2.0,
+          "C4": 2.0,
+          "P6": 3.295081967213115,
+          "C9": 4.2950819672131155,
+          "Pet": 4.000000000000001,
+          "C5": 2.333333333333334,
+          "C7": 3.295081967213115,
+          "Cbar7": 2.295081967213115,
+          "C5_sq": 5.090909090909093,
+          "C7_sq": 10.703427719821162,
+          "C7_x_Cbar7": 7.385991058122205
+        }
+      }
+    }
+  },
+  "summary": {
+    "relations_requested": [
+      "P3 <= Kbar_2",
+      "C4 <= Kbar_2"
+    ],
+    "relations_verified": [
+      "P3 <= Kbar_2",
+      "C4 <= Kbar_2"
+    ],
+    "all_relations_verified": true,
+    "all_witness_edge_checks_pass": true,
+    "total_maps_enumerated": 24,
+    "valid_homomorphism_counts": {
+      "P3 <= Kbar_2": 4,
+      "C4 <= Kbar_2": 4
+    },
+    "gate_directions_confirmed": [
+      "v[P3] <= v[Kbar_2]",
+      "v[C4] <= v[Kbar_2]"
+    ],
+    "p2_w04_violations_on_these_two_directions": {
+      "P3 <= Kbar_2": true,
+      "C4 <= Kbar_2": true
+    },
+    "p2_w22_violations_on_these_two_directions": {
+      "P3 <= Kbar_2": false,
+      "C4 <= Kbar_2": false
+    },
+    "note": "P2-W22-MS-QUAD-47 has P3=C4=Kbar_2=2 and satisfies these two directions; it is refuted by the other gate-v7 pairs P6<=Kbar_3 and P6<=C7, which are outside this certificate's scope. P2-W04-CLOSEDWALK-FCC violates both P3<=Kbar_2 and C4<=Kbar_2."
+  },
+  "status": "computer-assisted (exact arithmetic)",
+  "falsifier": "A single map in the exhaustive list that fails an edge check, or a missing homomorphism in the full enumeration of all 8 (P3->Kbar_2) or 16 (C4->Kbar_2) vertex maps, or an error in the order definition G<=H iff hom(bar(G)->bar(H)), or a mismatch with the gate-v7 inequality v[lower]<=v[upper]+1e-12 would refute this certificate. Directly: check that bar(P3) has the single edge {0,2} and bar(C4) has edges {0,2},{1,3}, that bar(Kbar_2)=K2 has edge {0,1}, and that maps [0,0,1] and [0,0,1,1] preserve those edges.",
+  "finite_exact_only": true,
+  "not_a_theta_bound": true
+}

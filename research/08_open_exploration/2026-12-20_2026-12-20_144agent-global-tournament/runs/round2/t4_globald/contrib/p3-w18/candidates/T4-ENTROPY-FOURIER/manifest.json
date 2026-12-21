@@ -1,0 +1,37 @@
+{
+  "candidate_id": "T4-ENTROPY-FOURIER",
+  "species": "species1",
+  "claim": "T-4 all-d theorem attempt (entropy + global Fourier/clique constraints), reported as NUMERICAL ONLY: the all-d quantity m_d(I)=log(7/2)-(1/d)log|I| = (1/d)(log(7^d)-H(X)-d log2) (X uniform on the independent set I subset Z_7^d) satisfies the proved elementary lower bound m_d(I)>=0 for every independent set (equivalent to the 2^d-clique bound |I|<=(7/2)^d via the clique Parseval identity with W>=0). The open target m_d(I)>log(7/(2 vartheta(C7)))=0.053501080915309696 for all d,I would give |I|<=rho^d with rho<vartheta(C7)=3.3176672073940954, but it is NOT proved: the exact Fourier window identity + clique Parseval second-moment LP has optimum rate tending to 3.5=7/2, and the single-coordinate Shearer shortcut H(X)<=(1/2)sum_i H(X_i) is falsified by the d=5 M=367 record. Finite-level numerical values on the corrected benchmark: d4=0.082230161714, d5=0.071690598884, d6=0.082880192876 (M=1118), d7=0.079577663034 (min over M=3670/3686); these formally pass Species-1 gate v6 but are not an all-d proof and not a Theta(C7) bound.",
+  "definitions": "For a finite independent set I subset Z_7^d of C7^{\\boxtimes d} with M=|I|>=1, let X be uniform on I; its Shannon entropy in nats is H(X)=log M. Define the all-d per-coordinate entropy-clique slack m_d(I) := log(7/2) - (1/d) log M = (1/d)(log(7^d) - H(X) - d log 2) = delta_d(I)-log 2, where delta_d(I)=log 7 - (1/d)log M is the volume/Shannon entropy deficit per coordinate. Direction: higher_is_better; units nats per coordinate. Proved all-d: m_d(I)>=0 for every independent I (2^d-cliques a+{0,1}^d are hit at most once so 2^d M=sum_a y(a)<=7^d; equivalently clique Parseval (1/7^d)sum_chi |xhat|^2 W(chi)=2^d M with W>=0 and principal term (4/7)^d M^2). Margin: M_d = min over the corrected-benchmark staged records at dimension d (d4 M=108; d5 M=367; d6 M=1118; d7 M=3670 and M=3686). Open target: uniform m_d > log(7/(2 vartheta))=0.053501080915309696, equivalent to M <= rho^d with rho=(7/2)e^{-m}<vartheta(C7). The finite-level values only evaluate m_d on five fixed records; they are not a proof of any all-d inequality below vartheta.",
+  "metric_name": "entropy_clique_slack_per_coordinate",
+  "direction": "higher_is_better",
+  "script": "evaluate.py",
+  "source": {
+    "pod": "pod3_globald",
+    "agent": "p3-w18"
+  },
+  "novelty": {
+    "closest_buckets": [7, 19, 21],
+    "why_not_any_closed_bucket": "Bucket 7 closes entropic channel-capacity / multi-letter induced-subgraph-cover bounds via Shannon-Zhang-Yeung-Ingleton LPs at rate >=3.5; Bucket 19 closes 2^d-cube hole-counting because (2 theta/7)^d -> 0; Bucket 21 closes pure g-Parseval water-filling that blows up for d>=2. This candidate is none of those: it is the elementary 2^d-clique packing bound expressed as the entropy-clique slack m_d>=0 via the clique Parseval identity, paired with an explicit failed attempt to strengthen it using the exact global Fourier window identity sum_{e in {0,+-1}^d} r(e)=M and entropy/Shearer; the exact gap (second-moment LP rate -> 7/2) and falsifier (d=5 M=367) are reported, no new bound is claimed.",
+    "prior_art_queries": [
+      "Shearer",
+      "mutual information",
+      "entropy AND clique AND Fourier",
+      "clique AND packing AND independent set",
+      "fractional clique cover",
+      "Parseval AND autocorrelation",
+      "Bregman",
+      "strong product AND entropy",
+      "window identity Fourier independent set",
+      "local-conditioning decay (3/7)^d"
+    ]
+  },
+  "proof_status": "numerical only (all-d target inequality NOT proved; only m_d>=0 proved)",
+  "expected_gate_passed": true,
+  "corrected_benchmark": {
+    "d4": 108,
+    "d5": 367,
+    "d6": 1118,
+    "d7": [3670, 3686]
+  }
+}

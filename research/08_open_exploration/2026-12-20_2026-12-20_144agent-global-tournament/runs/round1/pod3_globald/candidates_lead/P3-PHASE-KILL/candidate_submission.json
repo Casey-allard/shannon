@@ -1,0 +1,79 @@
+{
+  "agent": "p3-w15",
+  "pod": "pod3_globald",
+  "subteam": "global_in_d_phase_coherence_diagnostic",
+  "claim": "Reproduced the raw 3-point phase-coherence diagnostic S3/S3_abs (closed Bucket 22) on all five staged record codes: eff = 0.351807 (d4, M108), 0.240658 (d5, M367), 0.110718 (d6, M1109), 0.167129 (d7, M3670) and 0.094714 (d7, M3686), with S3 = 7^{2d}M exact to <= 6.1e-16 relative residual and all five codes verified independent (0 adjacent pairs); the resulting Species-1 metric passes the weak gate inequality eff > (3/7)^d but is KILLED as a duplicate of closed Bucket 22 because S3 is a trivial identity for every 0/1 indicator and S3_abs outgrows it exponentially (10.56x surplus at d=7, M=3686).",
+  "status": "killed",
+  "is_candidate": true,
+  "gate_passed": true,
+  "gate_passed_note": "gate_result.json reports passed=true with 0 failed checks (evaluator 3.17s, exit 0); this numeric gate pass is recorded separately and does NOT make the candidate a survivor. Status is killed as duplicate of Bucket 22.",
+  "killed_duplicate_of_bucket": 22,
+  "scripts": [
+    "evaluate.py"
+  ],
+  "outputs": [
+    "output.json",
+    "gate_result.json"
+  ],
+  "files": [
+    "manifest.json",
+    "evaluate.py",
+    "output.json",
+    "gate_result.json",
+    "README.md",
+    "submission.json"
+  ],
+  "falsifier": "Independently recompute S3 and S3_abs by direct O(7^{2d}) summation: at d=4 (M=108) direct sums agree with the FFT evaluator to 1.9e-16 (S3) and 1.3e-16 (S3_abs); at d=5 (M=367) direct sums agree to 1.03e-15 and 5.7e-16. The identity S3 = 7^{2d}M is additionally verified from the convolution for every code to <= 6.1e-16 relative residual. Any nonzero residual above 1e-6 would refute the computation.",
+  "closed_bucket_check": {
+    "closest_buckets": [
+      22
+    ],
+    "why_not_closed": "KILLED AS DUPLICATE OF CLOSED BUCKET 22, not a survivor and not a novel obstruction. This is literally Bucket 22's raw three-point S3/S3_abs phase-coherence efficiency; S3 = 7^{2d}M for every 0/1 indicator and S3_abs outgrows S3 exponentially, so the raw phase-frustration bound is vacuous and no global-in-d theorem is produced."
+  },
+  "metric_name": "phase_coherence_eff",
+  "direction": "higher_is_better",
+  "values": {
+    "d4": 0.3518071696834841,
+    "d5": 0.24065781012713738,
+    "d6": 0.11071800516210155,
+    "d7": 0.0947138843020493
+  },
+  "baseline_3_over_7_pow_d": {
+    "d4": 0.033735943356934604,
+    "d5": 0.014458261438686257,
+    "d6": 0.0061963977594369675,
+    "d7": 0.0026555990397587
+  },
+  "per_code_eff": {
+    "M108_d4": 0.3518071696834841,
+    "M367_d5": 0.24065781012713738,
+    "M1109_d6": 0.11071800516210155,
+    "M3670_d7": 0.16712921723874685,
+    "M3686_d7": 0.0947138843020493
+  },
+  "S3_abs_over_S3_surplus": {
+    "M108_d4": 2.8424662319977325,
+    "M367_d5": 4.155277568061093,
+    "M1109_d6": 9.031954635886962,
+    "M3670_d7": 5.983394265357463,
+    "M3686_d7": 10.558114128346045
+  },
+  "residuals": {
+    "S3_identity_max_rel_residual_across_codes": 6.000167413019662e-16,
+    "S3_imag_max_rel_residual_across_codes": 7.65993554987038e-34,
+    "d4_direct_vs_spectral_S3_rel_residual": 1.9148057982690863e-16,
+    "d4_direct_vs_conv_S3_abs_rel_residual": 1.3472143674600417e-16,
+    "S3_abs_sign_check_rel_residual_all_codes": 0.0,
+    "max_autocorrelation_rounding_residual_all_codes": 2.2737367544323206e-12
+  },
+  "map_reported_vs_reproduced": {
+    "map_bucket22_quoted_eff_d7_3686": 0.1003,
+    "reproduced_eff_d7_3686": 0.0947138843020493,
+    "relative_difference": 0.05569358252642962,
+    "note": "Qualitative kill confirmed (~10x S3_abs surplus, eff ~0.09). The 4-digit map value 0.1003 is not reproduced from the stored seed_d7_3686.txt under the stated definition; direct O(N^2) checks at d=4,5 and the exact S3 identity validate the evaluator."
+  },
+  "candidate_dir": ".",
+  "write_scope_note": "Written to redirected paths per pod-lead roster update (workers_lead/p3-w15 and candidates_lead/P3-PHASE-KILL).",
+  "note": "Candidate-dir copy. Files here: manifest.json, evaluate.py, output.json, gate_result.json, README.md, submission.json.",
+  "worker_dir": "../workers_lead/p3-w15/"
+}

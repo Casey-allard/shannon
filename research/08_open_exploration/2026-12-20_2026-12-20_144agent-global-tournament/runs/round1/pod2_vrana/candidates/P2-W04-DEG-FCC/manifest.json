@@ -1,0 +1,21 @@
+{
+  "candidate_id": "P2-W04-DEG-FCC",
+  "species": "species2",
+  "claim": "KILL record under gate v5: the degree-scaled fractional-clique-cover corner with w_v=(deg(v)+1)^(1/20) gives phi(C7)=3.31292788 < vartheta(C7), phi(Cbar7)=2.15292195 > vartheta(Cbar7), phi(C5)=2.36637706 >= sqrt(5) and satisfies all product equalities, but fails the v5 gate0.C4 lower bound: phi(C4)=2/3^0.05=1.893102 < 2 = alpha(C4). Retained as a kill; demonstrates that degree-only weighting cannot distinguish C4 from C7 (both 2-regular).",
+  "definitions": "Let QSTAB(G)={x>=0: sum_{v in C} x_v <= 1 for every clique C of G}, D_w diagonal scaling by w_v(G)=(deg_G(v)+1)^gamma (gamma=1/20), and C_gamma(G)=D_{w(G)} QSTAB(G)^circ cap STAB(G)^circ. The scalar functional is phi_gamma(G)=1/max_{b in C_gamma(G)} min_v b_v. On regular vertex-transitive G the maximizing point is uniform and phi_gamma(G)=chi_bar_f(G)/(d_G+1)^gamma when this is >= alpha(G); otherwise the STAB^circ intersection caps the value. P3 and P6 are non-regular and are evaluated by the exact LP over cliques, maximal independent sets and the uniform-radius variable. The evaluator computes chi_bar_f by HiGHS LP, cross-checks the exact rational gate values, and emits phi_gamma on all 14 gate-v5 graphs.",
+  "script": "evaluate.py",
+  "source": {
+    "pod": "pod2_vrana",
+    "agent": "p2-w04"
+  },
+  "novelty": {
+    "closest_buckets": [1, 3, 10, 16, 24],
+    "why_not_any_closed_bucket": "It is not a fixed-level Lasserre/Terwilliger SDP, not an l2/Hilbert PSD relaxation, not a field/submodular/fractional Haemers rank, not a degree-2 RLT/Shor LP, and not a scalar 3-tensor functor. It is a vertex-weighted anti-blocking corner: a diagonal scaling of the fractional-clique-cover corner by the tensor-multiplicative weight (deg+1)^(1/20), with the Bucket-1/16 value chi_bar_f(C7)=7/2 shifted because complementary degrees differ (C7 has d=2, Cbar7 has d=4). It is a kill under gate v5 because the same degree-2 weight also lowers perfect C4 below its independence number.",
+    "prior_art_queries": [
+      "rg vertex-weighted theta body anti-blocking cone degree normalization",
+      "rg weighted fractional clique cover chi_bar_f strong product multiplicative",
+      "rg orbit weighting vertex-transitive uniform reduction Theta(C7)",
+      "rg pinned vertex theta deletion recurrence Theta(C7)"
+    ]
+  }
+}

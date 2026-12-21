@@ -1,0 +1,38 @@
+{
+  "agent": "p2-w18",
+  "pod": "pod2_vrana",
+  "subteam": "poset_stress / refutation_audit",
+  "round": 2,
+  "claim": "All five/six co-homomorphisms are verified by explicit edge-preserving maps (P3<=Kbar2 [0,0,1], C4<=Kbar2 [0,0,1,1], P6<=Kbar3 [0,0,1,1,2,2], P6<=C7 [0,0,4,4,2,2], Cbar7<=C5 [0,1,0,1,2,3,4], C5<=C7 [0,2,0,2,4], Cbar7<=C7 composition). W04 fails all four v7 co-hom checks: phi(P3)=2.4369773605>2, phi(C4)=2.0685100893>2, phi(P6)=3.3737208639>3, phi(P6)=3.3737208639>phi(C7)=3.2786022621. MS-QUAD exact rational values reproduce 201/61>3 and fail only P6<=Kbar3, with exact margins 18/61=0.2950819672; P3=2, C4=2, P6=C7=201/61, Cbar7=140/61<C5=7/3<C7=201/61 all pass.",
+  "status": "computer-assisted (exact arithmetic)",
+  "is_candidate": false,
+  "gate_passed": false,
+  "scripts": ["script.py"],
+  "outputs": ["output.json"],
+  "files": ["README.md", "submission.json"],
+  "key_numbers": {
+    "cohom_maps_verified": true,
+    "W04": {
+      "P3": 2.4369773604518072, "C4": 2.068510089292281,
+      "P6": 3.373720863910995, "C7": 3.2786022621071576,
+      "Cbar7": 2.4062548822006633, "C5": 2.5516105845956156,
+      "Kbar2": 2.0, "Kbar3": 3.0,
+      "failed_checks": ["P3 <= Kbar2", "C4 <= Kbar2", "P6 <= Kbar3", "P6 <= C7"],
+      "margins": {"P3_vs_Kbar2": 0.4369773604518072, "C4_vs_Kbar2": 0.068510089292281,
+                   "P6_vs_Kbar3": 0.373720863910995, "P6_vs_C7": 0.0951186018038374}
+    },
+    "MSQUAD": {
+      "q_P6": "61/201", "phi_P6": "201/61",
+      "q_Kbar3": "1/3", "phi_Kbar3": "3",
+      "failed_checks": ["P6 <= Kbar3"],
+      "P6_minus_Kbar3": "18/61 = 0.29508196721311475",
+      "q_C7": "61/201", "q_Cbar7": "61/140", "q_C5": "3/7",
+      "q_P3": "1/2", "q_C4": "1/2", "q_K2": "11/14"
+    }
+  },
+  "falsifier": "Run script.py: it verifies every listed map by checking all source edges map to target edges, recomputes W04 by independent LP and MS-QUAD by exact Fraction support enumeration, and asserts W04 fails exactly the four v7 inequalities while MS-QUAD fails only P6<=Kbar3 (201/61>3, exact).",
+  "closed_bucket_check": {
+    "closest_buckets": [1, 3, 16],
+    "why_not_closed": "Independent refutation audit of two provisional Round-1 functionals; no new candidate or bound is proposed. W04/MS-QUAD are not in any closed bucket and are now killed as Vrana spectral points by verified co-homomorphism monotonicity."
+  }
+}

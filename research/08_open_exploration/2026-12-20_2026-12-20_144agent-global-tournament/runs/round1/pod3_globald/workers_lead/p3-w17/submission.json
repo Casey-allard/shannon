@@ -1,0 +1,47 @@
+{
+  "agent": "p3-w17",
+  "pod": "pod3_globald",
+  "subteam": "global-in-d spectral concentration / L1-L2 uncertainty",
+  "candidate_id": "P3-FOURIER-L1L2",
+  "candidate_dir": "runs/round1/pod3_globald/candidates_lead/P3-FOURIER-L1L2",
+  "claim": "Finite-level numerical margin (not a Theta(C7) bound): for each d=4,5,6,7 the minimum over the staged d-dimensional record independent-set codes of the per-coordinate non-principal Fourier L1/L2 concentration ratio (sum_{chi != 0}|xhat(chi)| / sqrt(sum_{chi != 0}|xhat(chi)|^2))^(1/d) is 2.3510085214950642 (d4), 2.369588713571517 (d5), 2.454602179697849 (d6), 2.3269749562075788 (d7), each far above the local-conditioning baseline (3/7)^d at d=5,6,7.",
+  "status": "numerical",
+  "is_candidate": true,
+  "gate_passed": true,
+  "values": {
+    "d4": 2.3510085214950642,
+    "d5": 2.369588713571517,
+    "d6": 2.454602179697849,
+    "d7": 2.3269749562075788
+  },
+  "per_record_values": {
+    "M108_d4": 2.3510085214950642,
+    "M367_d5": 2.369588713571517,
+    "M1109_d6": 2.454602179697849,
+    "M3670_d7": 2.3269749562075788,
+    "M3686_d7": 2.4234952562061025
+  },
+  "scripts": ["script.py"],
+  "outputs": ["output.json"],
+  "files": ["README.md", "script.py", "output.json"],
+  "candidate_files": [
+    "candidates_lead/P3-FOURIER-L1L2/manifest.json",
+    "candidates_lead/P3-FOURIER-L1L2/evaluate.py",
+    "candidates_lead/P3-FOURIER-L1L2/output.json",
+    "candidates_lead/P3-FOURIER-L1L2/gate_result.json",
+    "candidates_lead/P3-FOURIER-L1L2/README.md"
+  ],
+  "gate": {
+    "passed": true,
+    "checks_passed": 20,
+    "checks_total": 20,
+    "failed_checks": [],
+    "evaluator_runtime_seconds_in_gate": 1.526237,
+    "harness": "runs/round1/pod3_globald/lib/gate_harness.py"
+  },
+  "falsifier": "Recompute the full 7^d FFT on the five staged record codes (CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 python3 -B -W error evaluate.py in candidates_lead/P3-FOURIER-L1L2). The claim is refuted if any staged code has a duplicate point or adjacent pair, if Parseval sum_chi |xhat|^2 = 7^d M fails, or if any per-dimension minimum falls below the reported values, most directly if M3670_d7 drops below 2.3269749562075788 or M108_d4 drops below 2.3510085214950642.",
+  "closed_bucket_check": {
+    "closest_buckets": [17, 21, 12],
+    "why_not_closed": "Global unweighted L1/L2 uncertainty ratio over all 7^d characters from the full FFT: not an O(1)-vertex conditioning statement, not weighted Parseval water-filling (Bucket 21 fixes product weights 4cos^2 and uses only second moments), not a single-kernel L^{2q} Holder or codim-1 Bohr bias bound (Bucket 17), and not a local additive-energy / U^2 Cauchy-Schwarz inequality (Bucket 12). Finite-level numerical only."
+  }
+}
