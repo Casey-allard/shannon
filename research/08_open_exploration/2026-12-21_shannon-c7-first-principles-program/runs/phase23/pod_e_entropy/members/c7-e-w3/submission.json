@@ -1,0 +1,57 @@
+{
+  "member": "c7-e-w3",
+  "role": "Phase 23: P2 u1 face structure, vertex sampling, concavity tests, exact R_J/B2 values and analytic/SOS obstruction",
+  "status": "partial",
+  "candidate_name": "P2 affine dim24 Fourier support {(0,0)} union ({3,4}xZ7) union (Z7x{3,4}); p2 R_J=.234696531,B2=.226114669 remains best sampled P2 point. 100 random LP vertices min R_J=.278395976,min B2=.253438450, all above p2; random/targeted segments show R_J,B2 concave-like (mid>avg 199/199) but concavity unproved. B1 appears positive on tested P2 points (p2 .181092,p1^2 .304804,uniform .654473) though fails n3 H (-.037884). No proof/certificate; no below-p2 or negative point found.",
+  "definition": "P2=ker R∩Delta for W=W_{u1}^{⊗2}, R=W−J49/theta^2, Wp=theta^{-2}1, affine dim24 (49 variables). q sequential conditionals; C_i=sum q_i^2; EC_i mean; z_i=1−EC_i; target=2 Lambda ln(1/s)=E[a]ln(1/s). R_J=sum -ln(EC_i)-target; B2=sum(z_i+z_i^2/2)-target<=R_J; R1=B1=sum z_i-target. u1=.5549581320873712, theta=7/(1+2u1)=3.3176672073940954. Natural logs. No Theta claim; EOH out of scope.",
+  "laws": [
+    "P2 structure: single W_{u1} eigenvalues 1+2u1 cos(2pi k/7) vanish for k=3,4; nonzero S={0,1,2,5,6} (5 modes). W^{⊗2} rank25; R=W^{⊗2}−J49/theta^2 kernel dim25 (constant plus all Fourier modes with at least one of k,l in {3,4}); P2 affine dim24 with Fourier support {(0,0)} union ({3,4}xZ7) union (Z7x{3,4}). Each coordinate marginal is n1 face point. Numerically kernel basis25, sum constraint reduces to24.",
+    "Verified values: p2 support21 R_J=.234696531,B2=.226114669,EC=[.7397222878,.8506666526],Var=[.042144,.036924],target=.228518858,R2=.311468746,Rphi=.65591386; B1=.181092>0. p1^2 support25 R_J=.409999807,B2=.389056883,EC=[.7097372833,.7097372833],target=.275720995,B1=.304804>0. uniform support49 R_J=1.407198822,B2=1.060249386,EC=.3629939408 both,target=.619539452,B1=.654473>0. B2(p1^2)=2*.19452844 verified; B2(uniform)=2*.53012469 verified. B1 positive on tested P2 points but fails n3 H (-.037884)/HxH (-.075768).",
+    "100 random LP vertices over P2 (random linear objectives, p=Bz with Bz>=0,sum=1): supports18-25; min R_J=.278395976 at support25; min B2=.253438450 at support25; next R_J .298225,.303283,.303695,.304739; all above p2 by >=.0437 in R_J and >=.0273 in B2. Random vertex-vertex segment minima .298225 (RJ),.276238 (B2). No below-p2 or negative point found; sampling non-exhaustive; vertex enumeration/infinite-vertex proof open.",
+    "Convexity/concavity: along 199 random segments between sampled LP vertices, B2 midpoint minus endpoint average >0 in 199/199; R_J >0 in 199/199 (strictly concave-like, no convex-like). Targeted segments p2->uniform, p2->p1^2, p1^2->uniform also concave-like; e.g. p2->uniform midpoint R_J .96235 > endpoint avg .82097, B2 .79894>.64307; p2->p1^2 midpoint .61202>.32235,.55015>.30759; p1^2->uniform 1.04011>.90860,.85251>.72465. p2->p1^2 nonmonotone (hump) but concave-like. No concavity theorem proved; if R_J/B2 concave on P2 then min at extreme points, still requires complete vertex enumeration and exact comparison with p2.",
+    "Analytic/SOS obstruction: R_J=sum -ln EC_i-target with EC_i rational in p (m=theta^-2 constant on P2) and target quadratic-over-m; B2 is quadratic in z_i=1-EC_i but z_i rational; clearing denominators gives high-degree rational/log objectives, no low-degree polynomial/SOS/tangent certificate constructed. p2 is boundary vertex support21 (28 zero coords) and R_J/B2 observed concave-like not convex, so ordinary tangent/SOS at p2 not a straightforward global lower bound. Phase21 Handelman/SOS was for a different cubic and numerically infeasible not exact. H n3 deterministic-row obstruction specific to n3 but n2 still non-polynomial with no proved concavity/complete vertices.",
+    "Missing lemma/certificate: either prove R_J/B2 concave (or quasiconcave with minima at vertices) on P2 plus complete exact vertex enumeration showing p2 attains min .234696531/.226114669; or construct rigorous global rational/SOS/interval certificate B2>=B2(p2) or positive threshold; or find below-p2/negative point. None achieved. No uniform R_J/B2 proof; no counterexample. No invalid support-E L used; R_full/R2 not in this search. No Theta(C7) claim; corridor unchanged."
+  ],
+  "calibration": [
+    {
+      "test": "P2 exact values, 100 LP vertices, 199 segments, targeted segments",
+      "result": "p2 RJ .234696531 B2 .226114669; p1^2 .409999807/.389056883; uniform1.407198822/1.060249386; random LP vertices min .278396/.253438 all >p2; 199/199 concave-like both; targeted p2-unif midpoint .96235>.82097, etc; no below-p2/negative",
+      "artifact": "scripts/01_P2_search_structure.py; outputs/01_P2_structure.json; outputs/01_run.log"
+    }
+  ],
+  "blocker": "No proof of min R_J/B2 at p2 or of positivity on P2. p2 remains best sampled (.234696531 R_J/.226114669 B2); 100 random LP vertices min .278396/.253438 above p2; 199 random+targeted segments show concave-like behavior (mid>avg) but concavity unproved and vertex enumeration incomplete. B1 positive on tested P2 points but fails n3 H. Analytic/SOS obstruction: EC_i rational, target quadratic-over-m, R_J log-rational, B2 quadratic in rational z; p2 boundary support21; no low-degree SOS/tangent certificate; observed concave not convex. Missing: concavity/min-at-vertices theorem plus full vertex enumeration, or rigorous rational/SOS/interval certificate, or below-p2/negative point. No Theta(C7) claim; corridor unchanged.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_P2_search_structure.py",
+    "outputs/01_P2_structure.json",
+    "outputs/01_run.log"
+  ],
+  "claims": [
+    {
+      "text": "P2 Fourier support {(0,0)}∪({3,4}×Z7)∪(Z7×{3,4}), affine dim24; p2 support21, p1² support25, uniform49; values verified",
+      "status": "exact/eigen-decomposition+numeric",
+      "evidence": "README Sec1-2; outputs/01_P2_structure.json"
+    },
+    {
+      "text": "100 random LP vertices min R_J=.278396,min B2=.253438 all above p2 .234696531/.226114669; random/targeted segments concave-like 199/199, no convex-like; no below-p2/negative point",
+      "status": "numeric non-exhaustive",
+      "evidence": "outputs/01_P2_structure.json"
+    },
+    {
+      "text": "B1 positive on tested P2 points (p2 .181092, p1² .304804, uniform .654473) but fails n3 H -0.037884; no proof on all P2",
+      "status": "numeric observation",
+      "evidence": "README Sec2; moment values"
+    },
+    {
+      "text": "No SOS/tangent certificate; rational/log objective, boundary p2, observed concave-like; concavity/vertex enumeration open",
+      "status": "obstruction",
+      "evidence": "README Sec3-4"
+    },
+    {
+      "text": "Exact proof min at p2 / global certificate | OPEN | proof-sketch",
+      "status": "proof-sketch",
+      "evidence": "blocker"
+    }
+  ]
+}

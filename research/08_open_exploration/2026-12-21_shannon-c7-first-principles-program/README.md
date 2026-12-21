@@ -148,6 +148,10 @@ Dated entries, newest last. Record negative results too.
   or below-H point. New valid mean-Taylor bound B2 positive all tested
   (min +.04705 H), still unproved uniformly. Variance correction K2 valid
   only for R2. Pod V: 29 entries, 0 claims. See `PHASE22_SYNTHESIS.md`.
+- **2026-12-21 18:32 EST (Phase 23)** — n=2 P2 certificate attempt: Handelman
+  d3/d4 numerically infeasible, SOS SDP mis-scaled/unsolved; no exact proof.
+  p2 remains best sampled R_J/B2; a lower positive Q vertex found.
+  Pod V: 31 entries, 0 solution claims. See `PHASE23_SYNTHESIS.md`.
 
 ## Claims
 

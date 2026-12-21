@@ -1,0 +1,179 @@
+{
+  "worker": "c7-s-w5",
+  "phase": 23,
+  "task": 137,
+  "tree": "tree-6be26c8968d658d3",
+  "pass": true,
+  "audit_complete": true,
+  "discrepancies": [
+    "Lead assumption baseline p2 false: w4 vertex Q=.159996678 (C0 w4)/.159996700 (w3) < p2 .161684456/.161684483; baseline corrected to w4 vertex; no Q<0.",
+    "w1 d3/d4 infeasibility is numeric-only; matrices not saved (only farkas_y), so Farkas sign claims not independently verifiable. w2 SDP pending: no solver result/Gram/PSD certificate; w4 no lift. No actual P2 certificate exists."
+  ],
+  "checks": {
+    "known_P2_points": {
+      "C0star_w3": 0.4048817698891116,
+      "p2_n2": {
+        "support": 21,
+        "min_p": 0.0,
+        "sum_p": 1.0,
+        "W2p_residual": 3.886e-16,
+        "C_full": 0.6129735245949444,
+        "target": 0.22851885825987966,
+        "R_full": 0.2609146756128112,
+        "Q_C0star": 0.16168448322450052
+      },
+      "p1sq_n2": {
+        "support": 25,
+        "min_p": 0.0,
+        "sum_p": 1.0,
+        "W2p_residual": 2.776e-17,
+        "C_full": 0.5037270112698415,
+        "target": 0.2757209951589046,
+        "R_full": 0.40999980680000137,
+        "Q_C0star": 0.3843055921461582
+      },
+      "uniform_n2": {
+        "support": 49,
+        "min_p": 0.0204081632653,
+        "sum_p": 1.0,
+        "W2p_residual": 2.776e-17,
+        "C_full": 0.1317646010214893,
+        "target": 0.6195394524387448,
+        "R_full": 1.407198821569894,
+        "Q_C0star": 0.9591810300007539
+      },
+      "target_identity_residual": "0.0 all three; p>=0,sum1,W^tensor2 p=theta^-2 1 verified"
+    },
+    "low_candidate": {
+      "source": "w4_p2_lift_theory/01_P2_geometry.json min_L_vertex; reconstructed deterministically from w4 rng seed20261221 (300 LPs)",
+      "saved_vector": "outputs/w4_min_vertex_p.npy",
+      "support": 23,
+      "min_p": 0.0,
+      "sum_p": 1.0,
+      "W2p_residual": 1.249000902703301e-16,
+      "C_full": 0.5709172725607634,
+      "target": 0.3340795624991575,
+      "R_full": 0.2264313990032577,
+      "Q_C0w4": 0.15999667835387377,
+      "Q_C0w3": 0.15999669982752018,
+      "p2_Q_C0w4": 0.16168445631165038,
+      "p2_Q_C0w3": 0.161684483224501,
+      "below_p2": true,
+      "Q_positive": true,
+      "R_full_positive": true,
+      "note": "Genuine feasible P2 vertex below previous p2 baseline; not a Q<0/R_full<=0 counterexample. w3's 300 LP vertices missed it (Q_min .18145); w4 found it."
+    },
+    "w1_p2_handelman_d3": {
+      "source": "w1_p2_handelman/outputs/01_n2_handelman_d3.json",
+      "dmax": 3,
+      "orbit_meta": {
+        "2": {
+          "n_orbits": 10,
+          "raw_members": 1225
+        },
+        "3": {
+          "n_orbits": 73,
+          "raw_members": 20825
+        }
+      },
+      "n_cols": 85,
+      "M_train": 300,
+      "M_test": 120,
+      "rank_train": 12,
+      "sv_max": 24.6845,
+      "sv_min": 3.0858e-18,
+      "LP": "infeasible HiGHS status2",
+      "farkas_reported": {
+        "min_bTy": -0.1651191082893042,
+        "min_ATy": -3.642919299551295e-17,
+        "y_norm2": 17.15336857282194
+      },
+      "independent_matrix_check": "w1 did not save A/q; signs are reported only. No SOS/Handelman certificate; no exact/rational reconstruction or interval proof. Floating-only; held-out M_test not used to establish certificate.",
+      "max_t": -0.20082636383289096
+    },
+    "w2_sos_sdp": "Artifacts A_sos.npz shape(2925,16250) csr nnz391950 and Lcoeff.npy shape2925 finite; no result JSON, no Gram matrices, no solver status. Script builds SDP; no output => SDP pending/unverified; no SOS certificate or Gram/PSD evidence at audit time.",
+    "w3_global_search": {
+      "source": "w3_p2_global/outputs/01_p2_search.json + 02_p2_cone.json",
+      "known": "matches our p2/p1sq/uniform values",
+      "lp_vertices": {
+        "count": 300,
+        "Q_min": 0.18145164175483153,
+        "Q_max": 0.44119204695276737,
+        "support_range": [
+          23,
+          25
+        ]
+      },
+      "mixtures": {
+        "count": 300,
+        "Q_min": 0.19556261624532645,
+        "all_above_p2": true
+      },
+      "slsqp": "random vertex min Q=.20833; p2 first-order KKT minp0; no Q below w4 vertex found",
+      "hessian_p2": {
+        "tangent_dim": 24,
+        "min_eig": -59.90636,
+        "max_eig": -5.94039,
+        "num_negative": 24
+      },
+      "cone": "min_grad_dot_d_feasible=1.697155891>0, LP success, first_order_local_min true at p2",
+      "audit": "No Q<0/R_full<=0; w3 300-vertex scan min .18145 missed lower w4 vertex .159996678; p2 tangent cone min grad.d=+1.6971559 first-order local min only; Hessian 24 negative eigenvalues; does not rule lower nonconvex vertices. Lead note w3 min p2 .161684 is not below w4 vertex."
+    },
+    "w4_geometry": {
+      "source": "w4_p2_lift_theory/outputs/01_P2_geometry.json",
+      "N": 49,
+      "rank_W2": 25,
+      "face_affine_dim": 24,
+      "symmetry_group_order": 392,
+      "orbit_counts_degree_0_1_2_3": {
+        "0": 1,
+        "1": 1,
+        "2": 10,
+        "3": 73
+      },
+      "known_points": "p2/p1sq/uniform match our C_full,T,R_full to ~1e-12; L_C0star uses C0 w4",
+      "sample_vertices": {
+        "count": 300,
+        "support_min": 23,
+        "support_max": 25,
+        "min_L": 0.15999667835387377,
+        "max_L": 0.4821869464680017
+      },
+      "no_lift": "w4 reports no P2 lift/new code; only geometry/vertex scan; no lift certificate."
+    },
+    "certificate_status": "No actual P2 Handelman/SOS certificate exists. w1 d3/d4 report numerical LP infeasibility only (no matrix saved; Farkas vectors alone without A verify nothing independently). w2 SDP pending: only sparse A,Lcoeff artifacts, no solution/Gram/status. w4 no lift. No exact/rational/interval certificate; low w4 vertex .159996678 is valid numeric P2 point below p2 but positive Q and R_full=.226431>0; no Q<0 counterexample.",
+    "no_finite_only_Theta_claim": true,
+    "w1_p2_handelman_d4": {
+      "source": "w1_p2_handelman/outputs/01_n2_handelman_d4.json",
+      "dmax": 4,
+      "orbit_meta": {
+        "2": {
+          "n_orbits": 10,
+          "raw_members": 1225
+        },
+        "3": {
+          "n_orbits": 73,
+          "raw_members": 20825
+        },
+        "4": {
+          "n_orbits": 808,
+          "raw_members": 270725
+        }
+      },
+      "n_cols": 893,
+      "M_train": 300,
+      "M_test": 120,
+      "rank_train": 81,
+      "sv_max": 24.684535916134692,
+      "sv_min": 4.766726769896051e-19,
+      "LP": "infeasible HiGHS status2",
+      "farkas_reported": {
+        "min_bTy": -0.0013717752474791123,
+        "min_ATy": -1.0842021724855044e-18,
+        "y_norm2": 15.92012425330134
+      },
+      "max_t": -0.012844378270070109,
+      "independent_matrix_check": "w1 saved only farkas_y (length300), not A/q; signs not independently verifiable; floating-only; no certificate."
+    }
+  }
+}
