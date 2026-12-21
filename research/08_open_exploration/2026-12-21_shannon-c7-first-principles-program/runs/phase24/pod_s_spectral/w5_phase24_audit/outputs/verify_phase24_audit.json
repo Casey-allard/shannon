@@ -1,0 +1,59 @@
+{
+  "worker": "c7-s-w5",
+  "phase": 24,
+  "task": 140,
+  "tree": "tree-6be26c8968d658d3",
+  "pass": true,
+  "audit_complete": true,
+  "supersedes": "early audit before w1 corrected SDP outputs",
+  "discrepancies": [],
+  "corrections": [
+    "Prior w5 Phase24 wording 'old w2 wrong face' is retracted: the P2 face Wp=theta^-2 1,p>=0,sum1 was valid and unchanged; uniform is a valid interior point. Old w2 values were wrong only because target scaling used A1_old=M7-I=U1*A1_indicator, giving T_old=U1*T_true (missing 1/U1) and L_old=L_true+(1-U1)*T_true. Lead/w4 correction accepted; confirmed by independent recomputation.",
+    "w2 SDP fast SCS solve had no output/Gram/status at audit time; pending."
+  ],
+  "checks": {
+    "corrected_P2_face_values": {
+      "face": "Wp=theta^-2 1 residual <=3.9e-16, p>=0,sum1; uniform valid; target=E_q[a] ln(1/u1)=p@(W*A_ind)p/m*ln(1/u1), A1 0/1 indicator",
+      "p2": {"Q":0.161684456312,"C_full":0.6129735245949445,"target":0.22851885825987991,"R_full":0.2609146756128108},
+      "p1sq": {"Q":0.38430557936233894,"C_full":0.5037270112698415,"target":0.27572099515890475,"R_full":0.4099998068000012},
+      "uniform": {"Q":0.9591810653234484,"C_full":0.13176460102148918,"target":0.6195394524387418,"R_full":1.407198821569898},
+      "w4_vertex": {"Q":0.1599966783538732,"C_full":0.5709172725607636,"target":0.3340795624991576,"R_full":0.22643139900325726},
+      "match": "all corrected values match w1/w2/w3/w4 within1e-12; baseline w4 vertex .159996678 < p2 .161684456; all positive no Q<0"
+    },
+    "old_w2_target_scaling_diagnosis": {
+      "A1_old": "M7-I = U1*A1_indicator; on W-support Aold=U1*Aind (maxdiff0.0 verified)",
+      "effect": "T_old=U1*T_true; L_old=L_true+(1-U1)*T_true; face unchanged and valid",
+      "old_Q": {"p2":0.26338491584488766,"p1sq":0.5070129660705868,"uniform":1.2349020604823533,"w4_vertex":0.30867607087993215},
+      "old_L_const": "Phase23 Lcoeff[0]=1.23490206 equals old uniform L, not corrected .959181065",
+      "conclusion": "old Phase23 w2 artifacts invalid for corrected target, but not a wrong face; no use as certificate"
+    },
+    "w1_corrected_sdp": {
+      "source":"w1_corrected_sdp/outputs/01_corrected_sos_p2.json + summary.json + A_sos_trueP2.npz + Lcoeff_trueP2.npy",
+      "setup":{"blocks":50,"block_size":25,"gram_variables":16250,"poly_constraints":2925,"A_nnz":391950,"L_const":0.9591810653232388,"L_coeff_range":[-59.691065620508134,65.94872600886364]},
+      "solver_CLARABEL":{"status":"infeasible","value":"Infinity","seconds":145.6},
+      "solver_SCS":{"status":"infeasible","value":"Infinity","seconds":25.3},
+      "no_gram_or_dual":"No Gram matrices, PSD eigenvectors, dual/Farkas files present; no exact certificate",
+      "independent_artifact_check":"A_sos_trueP2 shape[2925,16250],nnz391950, entries finite; Lcoeff len2925 finite, L[0]=.9591810653232388; independent polynomial evaluation at5 random z: max |L_poly-Q_direct|=1.77e-13 (matches corrected true Q)",
+      "infeasibility_status":"Both CLARABEL and SCS report infeasible according to w1 JSON; w5 did not rerun SDP. Plausible numerical infeasibility report, not independently verified solver proof; no dual/exact certificate."
+    },
+    "w2_independent_sos": {
+      "source":"w2_independent_sos/outputs/01_corrected_values.json + A_sos_corrected.npz + Lcoeff_corrected.npy",
+      "corrected_values":"p1sq .38430557936233767, n2min .16168445631165107, uniform .9591810653234492; matches ours",
+      "artifact_check":"A_sos_corrected shape[2925,16250],nnz391950 finite; Lcoeff len2925 finite, L[0]=.95918106532345; independent polynomial evaluation at5 random z: max error2.887e-15",
+      "solver_result":"No solve output/Gram/status file present at audit time; 02_solve_sdp_fast.py present; SCS pending under timeout120 per lead. No certificate."
+    },
+    "w3_validation": {
+      "source":"w3_corrected_validation/outputs/01_true_p2_validation.json",
+      "true_values": "p2 .16168445631165418,p1sq .38430557936233933,uniform .9591810653234493,w4 .15999667835387377; B orthonormal/null residuals <=6.2e-16; face residual <=7.5e-16",
+      "old_wrong_values": "target_old p2 .1268183987266419,uniform .3438184572798369; L_old p2 .26338491584489254,uniform1.234902060482354; agrees with our diagnosis"
+    },
+    "w4_poly": {
+      "source":"w4_cert_theory/outputs/01_corrected_P2_poly.json + A_sos_corrected.npz + Lcoeff_corrected.npy",
+      "bugs":"A1_old=M7-I=u1*adj_ind; effect target_old=u1*T_true; face basis B same, uniform valid",
+      "poly_identity_errors":[0.0,1.8041124150158794e-16,1.2351231148954867e-15,1.5543122344752192e-15,3.0531133177191805e-16],
+      "independent_eval":"A/L shapes/nnz/finite match; 5 random point polynomial error max3.553e-15"
+    },
+    "actual_certificate_exists": false,
+    "summary":"Corrected P2 and target validated. w1 reports both CLARABEL/SCS numerical infeasible, no Gram/dual; w2 SCS still pending at audit time. A,L polynomial identities independently evaluated and correct. No SOS/Handelman certificate, no PSD Gram, no exact or rational/interval infeasibility/dual certificate exists in outputs. Numerical infeasibility is plausible only; cannot conclude rigor-exact impossibility. No finite-only Theta claim."
+  }
+}

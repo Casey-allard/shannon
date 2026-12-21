@@ -152,6 +152,10 @@ Dated entries, newest last. Record negative results too.
   d3/d4 numerically infeasible, SOS SDP mis-scaled/unsolved; no exact proof.
   p2 remains best sampled R_J/B2; a lower positive Q vertex found.
   Pod V: 31 entries, 0 solution claims. See `PHASE23_SYNTHESIS.md`.
+- **2026-12-21 18:40 EST (Phase 24)** — Face valid; only target scaling was
+  wrong. Corrected n=2 level-1 SOS SDP numerically infeasible (CLARABEL,SCS),
+  no certificate/dual gap. B1 positive wider samples (min .1703205), no
+  proof. Pod V: 26 entries, 0 claims. See `PHASE24_SYNTHESIS.md`.
 
 ## Claims
 

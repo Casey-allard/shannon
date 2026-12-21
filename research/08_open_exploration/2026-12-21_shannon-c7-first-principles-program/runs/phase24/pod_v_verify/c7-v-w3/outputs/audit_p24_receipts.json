@@ -1,0 +1,141 @@
+{
+ "u1": 0.5549581320873712,
+ "theta": 3.317667207394095,
+ "m2_theta_inv2": 0.09085197228222658,
+ "W2_uniform_minmax": [
+  0.09085197228222655,
+  0.09085197228222655
+ ],
+ "W2u_over_m_resid": 3.3306690738754696e-16,
+ "rank_W2": 25,
+ "old_bug": {
+  "ratio_Told_Ttrue": 1.801937735804838,
+  "ratio_expected_Told_over_Ttrue": 1.8019377358048383,
+  "1_minus_u": 0.4450418679126288,
+  "explanation": "A1_old=M7-I=u*Aind so T_old=u*T_true; L_old=L_true+(1-u)T_true"
+ },
+ "corrected_true_values": {
+  "uniform": {
+   "C_full": 0.13176460102148901,
+   "T_true": 0.6195394524387414,
+   "L_true": 0.9591810653234492,
+   "T_old": 0.3438184572798369,
+   "T_old_ratio": 0.5549581320873715,
+   "L_old": 1.234902060482354,
+   "L_old_minus_Ltrue": 0.2757209951589048,
+   "(1-u)*T_true": 0.27572099515890475,
+   "checks": true
+  },
+  "p1sq": {
+   "C_full": 0.5037270112698411,
+   "T_true": 0.2757209951589045,
+   "L_true": 0.3843055793623403,
+   "T_old": 0.15301360845065692,
+   "T_old_ratio": 0.5549581320873718,
+   "L_old": 0.507012966070588,
+   "L_old_minus_Ltrue": 0.12270738670824771,
+   "(1-u)*T_true": 0.12270738670824775,
+   "checks": true
+  },
+  "p2": {
+   "C_full": 0.6129735245949441,
+   "T_true": 0.22851885825987986,
+   "L_true": 0.16168445631165038,
+   "T_old": 0.1268183987266417,
+   "T_old_ratio": 0.5549581320873713,
+   "L_old": 0.26338491584488766,
+   "L_old_minus_Ltrue": 0.10170045953323728,
+   "(1-u)*T_true": 0.1017004595332382,
+   "checks": true
+  },
+  "w4vertex": {
+   "C_full": 0.5709172725607634,
+   "T_true": 0.3340795624991575,
+   "L_true": 0.15999667835387377,
+   "T_old": 0.18540016997309866,
+   "T_old_ratio": 0.5549581320873713,
+   "L_old": 0.30867607087993215,
+   "L_old_minus_Ltrue": 0.14867939252605838,
+   "(1-u)*T_true": 0.14867939252605886,
+   "checks": true
+  }
+ },
+ "arrays": {
+  "w1_A": {
+   "shape": [
+    2925,
+    16250
+   ],
+   "nnz": 391950
+  },
+  "w2_A": {
+   "shape": [
+    2925,
+    16250
+   ],
+   "nnz": 391950
+  },
+  "w4_A": {
+   "shape": [
+    2925,
+    16250
+   ],
+   "nnz": 391950
+  },
+  "w1_L": {
+   "len": 2925,
+   "const": 0.9591810653232388,
+   "min": -59.691065620508134,
+   "max": 65.94872600886364,
+   "hash": "-3128220459555463413"
+  },
+  "w2_L": {
+   "len": 2925,
+   "const": 0.95918106532345,
+   "min": -59.691065620526786,
+   "max": 65.94872600888426,
+   "hash": "1958264431406191568"
+  },
+  "w4_L": {
+   "len": 2925,
+   "const": 0.9591810653234493,
+   "min": -59.691065620526786,
+   "max": 65.94872600888426,
+   "hash": "-1533360740064174729"
+  }
+ },
+ "w5": {
+  "pass": true,
+  "discrepancies": []
+ },
+ "solver_outputs": {
+  "w1_json_exists": true,
+  "w2_result_exists": false,
+  "w1_files": [
+   "01_corrected_sos_p2.json",
+   "A_sos_trueP2.npz",
+   "Lcoeff_trueP2.npy",
+   "summary.json"
+  ],
+  "w2_files": [
+   "01_corrected_values.json",
+   "A_sos_corrected.npz",
+   "Lcoeff_corrected.npy"
+  ],
+  "w1_solver_CLARABEL": {
+   "solver": "CLARABEL",
+   "status": "infeasible",
+   "value": "inf",
+   "seconds": 145.6
+  },
+  "w1_solver_SCS": {
+   "solver": "SCS",
+   "status": "infeasible",
+   "value": "inf",
+   "seconds": 25.3
+  },
+  "grams": [],
+  "note": "w1 corrected SDP actually solved: CLARABEL status infeasible value inf 145.6s; SCS status infeasible value inf 25.3s; no Gram/min_eig/residual/Farkas dual produced. w2 original SCS timeout; fast script still running/no output at audit."
+ },
+ "conclusion": "Corrected P2 target scaling independently verified: uniform W2u=theta^-2 1=.0908519723; old bug T_old=u*T_true,L_old=L_true+(1-u)T_true; all four values match. Corrected A/L w1/w2/w4 consistent. w1 corrected SDP actually solved: CLARABEL status infeasible value inf 145.6s, SCS status infeasible value inf 25.3s; no Gram/min_eig/residual/Farkas dual produced, no SOS certificate. Infeasibility is a numerical statement about level-1 SOS ansatz, not Q<0. w2 original timeout/fast still running. True Q/RJ known positive; no B1 Pod S; Pod S root absent; no Theta(C7) proof; alpha(C7^4)=108 never upper."
+}

@@ -1,0 +1,329 @@
+{
+  "script": "scripts/audit_n2_sos_b1_phase24.py",
+  "phase": 24,
+  "corrected_target_scaling": {
+    "old_A1": "M7-I = u1 * adjacency indicator",
+    "old_T": "T_old=u1*T_true",
+    "old_L": "L_old=L_true+(1-u1)*T_true",
+    "u1": 0.5549581320873712,
+    "one_minus_u1": 0.4450418679126288,
+    "saved_true_vs_old": {
+      "uniform": {
+        "L_true": 0.9591810653234493,
+        "L_old_wrong": 1.234902060482354,
+        "diff": 0.2757209951589047,
+        "one_minus_u_times_Ttrue": 0.2757209951589047,
+        "check": true
+      },
+      "p2": {
+        "L_true": 0.16168445631165418,
+        "L_old_wrong": 0.26338491584489254,
+        "diff": 0.10170045953323836,
+        "one_minus_u_times_Ttrue": 0.10170045953323838,
+        "check": true
+      },
+      "p1sq": {
+        "L_true": 0.38430557936233933,
+        "L_old_wrong": 0.507012966070587,
+        "diff": 0.12270738670824766,
+        "one_minus_u_times_Ttrue": 0.12270738670824767,
+        "check": true
+      },
+      "w4_support23_vertex": {
+        "L_true": 0.15999667835387377,
+        "L_old_wrong": 0.30867607087993265,
+        "diff": 0.14867939252605888,
+        "one_minus_u_times_Ttrue": 0.14867939252605886,
+        "check": true
+      }
+    },
+    "w4_poly_identity_errors": [
+      0.0,
+      1.8041124150158794e-16,
+      1.2351231148954867e-15,
+      1.5543122344752192e-15,
+      3.0531133177191805e-16
+    ],
+    "w3_validation_verdict": "True P2 face p=u+Bz with B=null(W) verified (Wp0=M1 residual 1e-17); corrected C0 values match w4/expected. w2 old L values reproduced by using weighted adjacency M7-I in target (extra U1 per adjacent coordinate; target scaled by U1); face parametrization itself is correct. No L<0 and no value below w4 vertex .159996678 in sampled vertices/mixtures.",
+    "correct_true_values": {
+      "uniform": {
+        "C_full": 0.13176460102148901,
+        "T_true": 0.6195394524387414,
+        "R_full": 1.4071988215698996,
+        "L_true": 0.9591810653234492,
+        "L_old_wrong_target": 1.234902060482354,
+        "difference_old_minus_true": 0.27572099515890475
+      },
+      "p1sq": {
+        "C_full": 0.5037270112698411,
+        "T_true": 0.2757209951589045,
+        "R_full": 0.4099998068000023,
+        "L_true": 0.3843055793623403,
+        "L_old_wrong_target": 0.507012966070588,
+        "difference_old_minus_true": 0.12270738670824775
+      },
+      "p2": {
+        "C_full": 0.6129735245949441,
+        "T_true": 0.22851885825987986,
+        "R_full": 0.26091467561281134,
+        "L_true": 0.16168445631165038,
+        "L_old_wrong_target": 0.26338491584488855,
+        "difference_old_minus_true": 0.1017004595332382
+      },
+      "w4_support23_vertex": {
+        "C_full": 0.5709172725607634,
+        "T_true": 0.3340795624991575,
+        "R_full": 0.2264313990032577,
+        "L_true": 0.15999667835387377,
+        "L_old_wrong_target": 0.30867607087993265,
+        "difference_old_minus_true": 0.14867939252605886
+      }
+    },
+    "note": "Bug confined to adjacency/target scaling, not face subspace: uniform p0 valid Wp=m1; old L values reproduced by old target; corrected values match own/w3/w4."
+  },
+  "corrected_SOS_SDP": {
+    "setup": {
+      "P2_face_dim": 24,
+      "p_vars": 49,
+      "sos_blocks": 50,
+      "block_size": 25,
+      "gram_variables": 16250,
+      "poly_constraints": 2925,
+      "A_nnz": 391950,
+      "face_residual": 2.7755575615628914e-17,
+      "L_coeff_range": [
+        -59.691065620508134,
+        65.94872600886364
+      ],
+      "L_const": 0.9591810653232388,
+      "poly_direct_check_max": 9.298117831235686e-16
+    },
+    "ansatz": "L=sigma0+sum_i p_i sigma_i; sigma_i=m^T G_i m, G_i PSD 25x25, m=[1,z]; degree<=3 identity",
+    "solver_CLARABEL": {
+      "solver": "CLARABEL",
+      "status": "infeasible",
+      "value": Infinity,
+      "seconds": 145.6
+    },
+    "solver_SCS": {
+      "solver": "SCS",
+      "status": "infeasible",
+      "value": Infinity,
+      "seconds": 25.3
+    },
+    "summary_verdict": "Corrected true-P2 SOS SDP assembled and actually solved. Both CLARABEL (145.6s) and SCS (25.3s) returned status infeasible. No Gram/PSD certificate, no Farkas dual extracted. Quadratic-module level1 with multipliers p_i and quadratic SOS m=[1,z] is numerically infeasible on true P2. No finite-only Theta claim.",
+    "artifact_check_own": {
+      "A_shape": [
+        2925,
+        16250
+      ],
+      "A_nnz": 391950,
+      "A_finite": true,
+      "L_len": 2925,
+      "L_finite": true,
+      "L0": 0.95918106532345,
+      "expected_L0_uniform": 0.9591810653234492,
+      "L0_match": true
+    },
+    "w2_fast_SDP_output": [
+      {
+        "script": "scripts/01_sos_p2_corrected.py",
+        "solver": "SCS",
+        "eps": 1e-05,
+        "max_iters": 30000,
+        "result": "did not return before lead wrap; process killed after >~95s CPU; no status/value/Gram/eig"
+      },
+      {
+        "script": "scripts/02_solve_sdp_fast.py",
+        "solver": "SCS",
+        "eps": 0.0001,
+        "max_iters": 3000,
+        "cvxpy_constraint_build_seconds": 19.5,
+        "result": "solver did not return before external timeout 120s wall (~100s solver); process killed; no status/value/Gram/eig"
+      }
+    ],
+    "w2_fast_certificate": false,
+    "w2_fast_Farkas": null,
+    "w2_fast_note": "Corrected values and SDP matrices are saved; bounded-time SCS attempts failed to return within the wrap budget. No feasibility/infeasibility claim.",
+    "w5_final": {
+      "pass": true,
+      "audit_complete": true,
+      "discrepancies": [],
+      "w1_check": {
+        "source": "w1_corrected_sdp/outputs/01_corrected_sos_p2.json + summary.json + A_sos_trueP2.npz + Lcoeff_trueP2.npy",
+        "setup": {
+          "blocks": 50,
+          "block_size": 25,
+          "gram_variables": 16250,
+          "poly_constraints": 2925,
+          "A_nnz": 391950,
+          "L_const": 0.9591810653232388,
+          "L_coeff_range": [
+            -59.691065620508134,
+            65.94872600886364
+          ]
+        },
+        "solver_CLARABEL": {
+          "status": "infeasible",
+          "value": "Infinity",
+          "seconds": 145.6
+        },
+        "solver_SCS": {
+          "status": "infeasible",
+          "value": "Infinity",
+          "seconds": 25.3
+        },
+        "no_gram_or_dual": "No Gram matrices, PSD eigenvectors, dual/Farkas files present; no exact certificate",
+        "independent_artifact_check": "A_sos_trueP2 shape[2925,16250],nnz391950, entries finite; Lcoeff len2925 finite, L[0]=.9591810653232388; independent polynomial evaluation at5 random z: max |L_poly-Q_direct|=1.77e-13 (matches corrected true Q)",
+        "infeasibility_status": "Both CLARABEL and SCS report infeasible according to w1 JSON; w5 did not rerun SDP. Plausible numerical infeasibility report, not independently verified solver proof; no dual/exact certificate."
+      },
+      "actual_certificate_exists": false
+    },
+    "status": "w1 corrected true-P2 quadratic-module SOS SDP actually invoked CLARABEL(145.6s) and SCS(25.3s): BOTH status infeasible,value inf. No Gram/PSD matrices, no Farkas/dual extracted. w2 independent fast SCS attempts at eps1e-5/max30000 and eps1e-4/max3000 were killed after ~95s/>120s wall, returned no status/value/Gram/eig/certificate/Farkas. w5 pass true but explicitly notes w5 did not rerun solver; plausible numerical infeasibility, no exact rational/interval/dual/exact certificate; no proof L<0 or L>=0; level1 ansatz only."
+  },
+  "B1_claims": {
+    "p2_own": {
+      "B1": 0.1810922013516589,
+      "B2": 0.22611466941223177,
+      "R_J": 0.23469653145681216,
+      "source": {
+        "EC0": "0.73972228778222435446625332435412415720285114941688482",
+        "EC1": "0.85066665260623638114280289701899239711876523593220674",
+        "target": "0.22851885825988035329748220253199677458468651820709447",
+        "B1": "0.18109220135165891109346157609488667109369709644381395",
+        "B2": "0.22611466941223177357432374770803693463785504602013383",
+        "B1_float": 0.1810922013516589,
+        "B2_float": 0.22611466941223177
+      },
+      "own_verification": {
+        "EC": [
+          0.6112089514695971,
+          0.8863901829284507
+        ],
+        "target": 0.32989016288969253,
+        "B1": 0.17251070271225966,
+        "B2": 0.25454353768846016,
+        "R_J": 0.2830242708848749,
+        "wp_res": 1.3877787807814457e-16,
+        "sum": 1.0,
+        "minp": 0.0
+      }
+    },
+    "reported_minima": {
+      "w1_phase23_vertices_min": 0.17886693851811852,
+      "w1_new_vertices_min": 0.172510702712257,
+      "w1_slsqp_min": 0.17251070271225777,
+      "w2_min_B1": {
+        "B1": 0.1703205175864156,
+        "B2": 0.23917635205372162,
+        "R_J": 0.2576833623320332,
+        "EC": "[0.6639766  0.84252001]",
+        "target": 0.32318286571617877,
+        "Lambda": 0.2744127938792696,
+        "support": 25,
+        "min_p": 0.0,
+        "kind": "LP_1",
+        "tag": "gauss_1"
+      },
+      "w4_min_vertex_B1": 0.17158264156624753,
+      "own_verified_saved_w1_slsqp_best_p_B1": 0.17251070271225966
+    },
+    "w2_coverage": {
+      "count": 1488,
+      "LP_count": 290,
+      "edge_points": 575,
+      "ray_points": 400,
+      "any_B1_le_0": false,
+      "counts_below_p2": 25,
+      "counts_below_prior_min": 22,
+      "min_slope_B1": 0.8105175188968805,
+      "max_slope_B1": 1.1238122162093855
+    },
+    "w4_coverage": {
+      "n_vertices": 800,
+      "negative_B1": [],
+      "n_vertices_B1_le_p2": 5,
+      "min_vertex": {
+        "E_C": [
+          0.6009835386078992,
+          0.8964565580479874
+        ],
+        "z": [
+          0.3990164613921008,
+          0.1035434419520126
+        ],
+        "target": 0.33097726177786585,
+        "B1": 0.17158264156624753,
+        "B2": 0.25655033198281935,
+        "R_J": 0.287515917439263,
+        "support_size": 25,
+        "B1_le_B2": true,
+        "B2_le_RJ": true,
+        "label": "V125"
+      },
+      "min_mix": {
+        "E_C": [
+          0.5808998255051375,
+          0.7966135861094473
+        ],
+        "z": [
+          0.4191001744948625,
+          0.20338641389055268
+        ],
+        "target": 0.37390486065800405,
+        "B1": 0.2485817277274111,
+        "B2": 0.35708722253585284,
+        "R_J": 0.39665764697174094,
+        "support_size": 46,
+        "B1_le_B2": true,
+        "B2_le_RJ": true,
+        "label": "M213"
+      },
+      "min_ray": {
+        "E_C": [
+          0.7355931347924106,
+          0.8454820070258019
+        ],
+        "z": [
+          0.2644068652075894,
+          0.1545179929741981
+        ],
+        "target": 0.23268378534793258,
+        "B1": 0.1862410728338549,
+        "B2": 0.23313447309469423,
+        "R_J": 0.24224272548576872,
+        "support_size": 33,
+        "B1_le_B2": true,
+        "B2_le_RJ": true,
+        "label": "rayV19_t0.01"
+      }
+    },
+    "w3_concavity": {
+      "random_vertices": 250,
+      "segments": {
+        "n": 198,
+        "B1_concave_like": 198,
+        "B1_convex_like": 0,
+        "min_mid_minus_avg": 0.05196860947143078,
+        "median_mid_minus_avg": 0.17721128950036158,
+        "mean_second_diff": [
+          -0.09288818944343126,
+          -0.08231269912955816,
+          -0.0937756973928039
+        ],
+        "median_abs_curvature": 0.2723317782733644
+      },
+      "min_random_vertex_B1": 0.1800689974095397
+    },
+    "w1_lines": {
+      "n_lines": 100,
+      "concave_like": 100,
+      "min_B1": 0.172510702712257,
+      "at_t": 1.0,
+      "line_id": 3
+    },
+    "w5_PTC_status": "PASS",
+    "verdict": "B1 positive on all wider samples; no B1<=0 counterexample. New sampled minima: w2 .1703205175864 at LP_1 support25 (below prior .17877708 and p2 .18109220); w4 .171582641566; w1 .172510702712 (own-verified on saved vertex: EC .61120895,.88639018,target .32989016,B1 .172510702712,B2 .254543537688,R_J .283024270885, Wp residual1.39e-16,minp0). B1 differs from B2/R_J: p2 remains sampled min B2/R_J .226114669/.234696531; vertex t65 R_J/B2 above p2. B1<=B2<=R_J holds. 198/198 w3 segments and100/100 w1 lines B1 concave-like numerically only; no concavity proof, no vertex enumeration/exhaustion, no SOS/interval certificate. No global proof B1>=0 on P2; no counterexample; H n3 B1 negative remains outside P2."
+  },
+  "carried": "Corrected P2 polynomial/SOS level1 numerically infeasible no exact cert; Phase23 found Q vertex .159996678<p2 .161684 but R_J/B2 p2 min sampled; Phase21 Handelman numeric only; K2 correction; R_full corrected mixture .40320162; Bellman harmonic only; support bound refuted; m4 Q_H^2 best225/225<=alpha<=299; alpha(Q_H^2)=21; alpha(C7^4)=108 never upper. No complete proof."
+}

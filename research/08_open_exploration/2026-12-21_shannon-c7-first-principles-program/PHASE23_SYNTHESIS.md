@@ -32,10 +32,10 @@ strictly first-order optimal on the feasible tangent cone
   rounded Farkas `b·y<0`, `min Aᵀy>0` on the floating data.
 - This is only a numerical sampled obstruction: no exact/interval
   certificate, and d5+ not attempted.
-- The SDP was **not solved**.  Its target scaling was wrong:
-  `Tcoef` missed `1/u1`, so the reported L was the true L plus ≈.27574
-  (e.g. uniform 1.234902 vs true .959181).  It is not a certificate for
-  the true P2 and must not be quoted as one.
+- The SDP target scaling was wrong (`Tcoef` missed `1/u1`; e.g. uniform
+  1.234902 vs true .959181); the **face was valid**.  In Phase 24 the
+  corrected level-1 SDP was run and returned numerical infeasibility from
+  CLARABEL and SCS, with no certificate or dual gap.
 - A P2 proof would lift only to product subsets `P2⊗P1`; it does not cover
   the active nonproduct P3/P6 points (H, p1⊗p2, p1³, p_outer).
 

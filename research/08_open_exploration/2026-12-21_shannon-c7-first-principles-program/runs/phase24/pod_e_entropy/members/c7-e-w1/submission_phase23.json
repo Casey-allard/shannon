@@ -1,0 +1,60 @@
+{
+  "member": "c7-e-w1",
+  "phase": 23,
+  "task": "task-138",
+  "status": "candidate",
+  "phase23_status": "Exact p2 in Q(u1) verified: W_{u1}^{tensor 2}p2=theta^-2 1 on all 49 states; exact EC0=-77739/49+174760/49 u-62372/49 u^2, EC1=2799/7-6276/7 u+320u^2; 70-digit R_J=.23469653145681188, B2=.22611466941223177 (matches lead). Known p1^2/uniform/S20 B2 verified. 1200 random P2 LP vertices: p2 orbit minimum .2346965315/.2261146694, next distinct support24 .2710527/.2521384; no vertex below p2, no negative. Sampling not exhaustive; no proof over all P2; no unconditional Theta claim.",
+  "target": "Phase 23: exact/high-precision R_J,B2,R2 evaluator on P2; verify p2,p1^2,uniform,S20; enumerate P2 LP vertices/compute R_J/B2; seek below-p2 or negative; exact algebraic p2 in Q(u1) membership/KKT cert.",
+  "phase23_findings": [
+    "Exact Q(u) verification of p2 support21 weights from exact_p2_weights.json: W_{u1}^{tensor2}p2=theta^-2 1 for ALL 49 states exactly in Q(u), with u^3-2u^2-u+1=0; weights nonnegative sum1; p2 in P2=kerR2 cap Delta=Argmin2(u1), global at u1, support21 vertex.",
+    "Exact Q(u) EC values: EC0=(-77739/49)+(174760/49)u+(-62372/49)u^2; EC1=(2799/7)+(-6276/7)u+320u^2. 70-digit Decimal evaluation: EC0=.7397222877822244, EC1=.8506666526062364, Ea target=.22851885825988036; R_J=.23469653145681188; B2=.22611466941223177. Lead .2346965315/.226114669 confirmed.",
+    "Known values verified: p2 R_J .2346965315,B2 .2261146694,R2 .311468746; p1^2 R_J .4099998068,B2 .3890568830 (expected .3890569),R2 .52792605; uniform n2 R_J 1.4071988216,B2 1.0602493856 (=2*.5301246928),R2 same; S20 s=.6 R_J .1933887094,B2 .1897704214. p1 B2 .19452844.",
+    "P2 LP vertex scan: build_face(2) parameterization p=uniform+B y (dim24); 1200 random Gaussian objectives solved with HiGHS =>1200 unique LP vertices. Support histogram 21:2,22:2,23:52,24:167,25:977. Minimum p2 orbit support21 R_J .234696531456815, B2 .226114669412235 (matches exact p2 to 3e-15). Next distinct vertex support24 R_J .271052725, B2 .252138412. No vertex strictly below p2; zero negative R_J/B2. Full top20 in JSON.",
+    "No analytic/SOS/interval proof over all P2 obtained. B2 depends on two mean collisions EC_i rational in p; p2 is boundary vertex with zeros; no convexity/majorization known. Phase18/22 multistart n2 min p2; Phase23 vertices min p2 orbit. Sampling not exhaustive; exact min over P2 open.",
+    "No unconditional Theta claim; n2 face min statement alone does not prove all-n/window R_J positivity."
+  ],
+  "proof_attempt_steps": [
+    "Imported exact_p2_weights.json; implemented Q(u) field arithmetic to verify Wp2=theta^-2 1 all49 states and compute exact EC0,EC1,Ea.",
+    "Used 70-digit Decimal root u1 and logs for R_J,B2; verified known p1^2/uniform/S20 values using fast evaluator.",
+    "Sampled 1200 P2 LP vertices via random objectives; evaluated R_J/B2 and searched below-p2/negative.",
+    "Identified p2 orbit as vertex minimum and next distinct vertex; no proof over continuous face."
+  ],
+  "missing_all_n_lemma": "Prove R_J>=R_J(p2)=.2346965315 or B2>=.226114669 over the entire n=2 u1 face P2 (not proved; only p2 and 1200 sampled LP vertices). Even that n=2 face bound would not prove all-n/window positivity; missing global lemma remains R_J>=c n>0 or R2/Rphi/Rfull>=c n. No unconditional Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "Exact high-precision p2 values match lead; exact Q(u) EC triples and Wp=theta^-2 1 all49.",
+    "1200 unique P2 LP vertices: minimum p2 orbit .2346965315/.2261146694; next distinct .2710527/.2521384; no below-p2 and no negative.",
+    "No SOS/interval certificate over P2 found; sampling non-exhaustive."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase23/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase22.md",
+    "submission.json",
+    "submission_phase22.json",
+    "scripts/p2_exact_search.py",
+    "outputs/p2_exact_search.json",
+    "outputs/exact_p2_weights.json"
+  ],
+  "claims": [
+    {
+      "text": "p2 exact in Q(u1): W_{u1}^{tensor2}p2=theta^-2 1 all49 states; EC0=-77739/49+174760/49u-62372/49u^2, EC1=2799/7-6276/7u+320u^2; 70-digit R_J=.23469653145681188,B2=.22611466941223177; support21 vertex/global",
+      "status": "exact algebraic + high-precision numeric",
+      "evidence": "scripts/p2_exact_search.py; outputs/p2_exact_search.json; outputs/exact_p2_weights.json"
+    },
+    {
+      "text": "Known p1^2 B2 .3890568830; uniform n2 B2 1.0602493856; S20 B2 .1897704214; p2 R2 .311468746; all verified",
+      "status": "high-precision/numeric",
+      "evidence": "outputs/p2_exact_search.json"
+    },
+    {
+      "text": "1200 unique P2 LP vertices: p2 orbit min .2346965315/.2261146694; next distinct support24 .2710527/.2521384; no below-p2/negative",
+      "status": "sampled LP vertices; not exhaustive",
+      "evidence": "outputs/p2_exact_search.json"
+    },
+    {
+      "text": "Analytic/SOS/interval proof over all P2 not obtained; n2 min statement alone not all-n proof; no unconditional Theta claim",
+      "status": "open/candidate",
+      "evidence": "README.md sections 0,3; submission.json"
+    }
+  ]
+}

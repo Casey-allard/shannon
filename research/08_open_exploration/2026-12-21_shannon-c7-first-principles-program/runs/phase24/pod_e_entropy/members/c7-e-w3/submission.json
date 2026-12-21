@@ -1,0 +1,57 @@
+{
+  "member": "c7-e-w3",
+  "role": "Phase 24: rational B1 formula, P2 vertex/concavity tests, SOS/Handelman obstruction",
+  "status": "partial",
+  "candidate_name": "B1=2-EC1-EC2-Ea ln(1/u) on P2. Explicit rational formula derived (EC1=m^-2 sum P_ab w(a,y1)^2 r_b(y1)^2; EC2=m^-1 sum P_ab w(a,y1)[sum_y2 w(b,y2)^2 P_y1y2^2]/r_b(y1), r_b=(P W1)_{y1,b}; m=theta^-2 constant on P2). B1 positive on all sampled points: p2 .181092201, p1^2 .304804438, uniform .654472666; 250 new random LP vertices mean .237160,min .180068997 support22; lead wider sample min .17877708; no negative. 198/198 vertex segments B1 concave-like (mid>avg, second differences negative, non-linear); target convex-like; concavity unproved; complete vertex enumeration missing. No low-degree SOS/Handelman certificate: B1 rational with r_b denominators and mixed degrees, observed concave not convex. No proof, no counterexample.",
+  "definition": "P2=ker(W1⊗W1-theta^-2 J)∩Delta, affine dim24; W1 diag1, adju1; m=p^T(W⊗W)p=theta^-2 constant; W1 P W1=mJ. P=(p_ab), w(a,y)=1_{a=y}+u1 1_{y=a+-1}, r_b(y1)=sum_y2 P_{y1,y2}w(b,y2). EC1=m^-2 sum P_ab w(a,y1)^2 r_b(y1)^2; EC2=m^-1 sum P_ab w(a,y1)[sum_y2 w(b,y2)^2 P_y1y2^2]/r_b(y1). Ea=p^T(AW)p/m. target=Ea ln1/u1. B1=2-EC1-EC2-target<=B2=sum(z_i+z_i^2/2)-target<=R_J. u1=.5549581320873712, theta=3.3176672073940954. Natural logs. No Theta claim; EOH out of scope.",
+  "laws": [
+    "Explicit rational B1 formula verified at p2 to 1e-15: EC1=m^-2 sum_{a,b,y1} P_ab w(a,y1)^2 r_b(y1)^2 (cubic/m^2); EC2=m^-1 sum_{a,b,y1}P_ab w(a,y1)[sum_y2 w(b,y2)^2 P_{y1,y2}^2]/r_b(y1) (quartic/(m*linear r)); E[a]=m^-1 sum P_abP_y1y2 w(a,y1)w(b,y2)(adj(a,y1)+adj(b,y2)); B1=2-EC1-EC2-E[a]ln(1/u). On P2 m=theta^-2=.090851972, W1 P W1=mJ. Sequential EC2 conditional on y1 is NOT marginal y2 collision; formula uses r_b denominator.",
+    "Fixed values: p2 B1=.181092201,B2=.226114669,RJ=.234696531,EC=[.7397222878,.8506666526],target=.228518858; p1^2 B1=.304804438,B2=.389056883,RJ=.409999807; uniform B1=.654472666,B2=1.060249386,RJ=1.407198822. All match phase22/23. B1 positive all tested (including n3 H fails -0.037884; P2-only positivity distinct).",
+    "250 new random LP vertices over P2 (HiGHS random objectives, verified Wp=theta^-2 1): B1 mean .237160; min .180068997 at support22 (it110), slightly below p2 .181092201; next .182290,.184573,.189650,.190821,.191644; supports mostly24-25; no negative. Lead wider sample min .17877708 at LPvertex83 remains lowest known. Sampling non-exhaustive; complete vertex enumeration open.",
+    "Concavity tests: 198 random segments between sampled LP vertices; B1(mid)-(B1(0)+B1(1))/2 >0 in 198/198, min .051969, median .177211, no convex-like; second differences mean [-.092888,-.082313,-.093776] all negative/nonlinear. Targeted p2->uniform midpoint .524566 > avg .417782; p2->p1sq .391382 > .242948; p1sq->uniform .555790 > .479638; p2->p1sq nonmonotone hump. Target E[a]ln1/u is convex-like (midpoints .521784 vs .424029, .403160 vs .252120, .533585 vs .447630). No concavity theorem proved.",
+    "Vertex structure: P2 Fourier support {(0,0)}∪({3,4}×Z7)∪(Z7×{3,4}), affine dim24; W1 P W1=mJ; vertices sparse support<=25; p2 support21 exact algebraic, p1^2 support25; random vertices support22-25; lead histogram 21:2,22:2,23:52,24:167,25:977. No product/block decomposition of all vertices; if B1 concave, min at vertices but enumeration incomplete.",
+    "SOS/Handelman obstruction: B1 rational not polynomial (EC1 cubic/m^2, EC2 quartic/(m*r), target quadratic/m, r_b linear in P); clearing denominators multiplies by prod r_b(y1), high degree; m constant on P2 only partially helps. No low-degree SOS/Handelman certificate constructed; B1 observed concave-like not convex, ordinary tangent/SOS at p2 not direct global lower bound; phase23 Handelman was different objective and numerically infeasible not exact. Local KKT at p2/other vertices no global inequality. Missing: prove B1 concavity/quasiconcavity+min at vertices and complete vertex enumeration with B1>=0, or rigorous rational/SOS/Handelman/interval lower bound, or find B1<0. B1>=0 on P2 implies B2>0,R_J>0 on P2 but does not cover n3 H/p1xp2/nonproducts; no Theta claim."
+  ],
+  "calibration": [
+    {
+      "test": "B1 fixed values, 250 LP vertices, 198 segments, targeted segments",
+      "result": "p2 .181092201, p1^2 .304804438, uniform .654472666; 250 vertices min .180068997 support22,mean .237160; no negative; 198/198 concave-like, second diffs negative; targeted concave-like; target convex-like; formula matches EC at p2",
+      "artifact": "scripts/01_B1_structure.py; outputs/01_B1_structure.json; outputs/01_run.log"
+    }
+  ],
+  "blocker": "No proof B1>=0 on P2 and no negative counterexample. B1 positive all sampled; p2 .181092201; 250 new LP vertices min .180068997 support22 below p2; lead sample min .17877708; no negative. 198/198 random segments B1 concave-like (mid>avg, negative second diffs, nonlinear); target convex-like; concavity unproved; complete vertex enumeration not done. Formula: EC1=m^-2ΣP w²r², EC2=m^-1ΣP w[Σw²P²]/r, target quadratic/m, m=theta^-2 on P2; B1 rational with r_b denominators, mixed degrees, no low-degree SOS/Handelman certificate, observed concave not convex. Missing concavity/min-at-vertices theorem + vertex enumeration or rigorous rational/SOS/interval certificate, or B1<0. No Theta(C7) claim; corridor unchanged.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_B1_structure.py",
+    "outputs/01_B1_structure.json",
+    "outputs/01_run.log"
+  ],
+  "claims": [
+    {
+      "text": "Explicit rational B1 formula EC1=m^-2 sum P w²r², EC2=m^-1 sum P w[sum w²P²]/r, target quadratic/m; m=theta^-2, W1PW1=mJ; verified p2 EC1 .739722,EC2 .850667",
+      "status": "exact formula+numeric",
+      "evidence": "README Sec1-2; outputs/01_B1_structure.json"
+    },
+    {
+      "text": "p2 B1 .181092201,p1² .304804438,uniform .654472666; 250 random LP vertices min .180068997 mean .237160, no negative; lead known min .17877708",
+      "status": "numeric non-exhaustive",
+      "evidence": "outputs/01_B1_structure.json"
+    },
+    {
+      "text": "198/198 vertex segments B1 concave-like (mid>avg), negative second differences, nonlinear; target convex-like; concavity unproved; complete vertex enumeration missing",
+      "status": "numeric observation/open",
+      "evidence": "README Sec2-3"
+    },
+    {
+      "text": "No SOS/Handelman certificate: B1 rational with r_b denominators, mixed degrees, observed concave not convex; exact obstruction",
+      "status": "obstruction",
+      "evidence": "README Sec3"
+    },
+    {
+      "text": "Proof B1>=0 on P2 or B1<0 counterexample | OPEN | proof-sketch",
+      "status": "proof-sketch",
+      "evidence": "blocker"
+    }
+  ]
+}
