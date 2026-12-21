@@ -1,0 +1,54 @@
+{
+  "agent": "lq-p6-w03",
+  "pod": "pod6_verifier",
+  "round": 1,
+  "task": "w03 — CLARABEL-only degree-4 NPA manifest schema and independent residual/dual-eigenvalue verification prototype",
+  "claim": "Machine-readable manifest schema npa-degree4-manifest/1.0 for Pod-4 degree-4 NPA artifacts plus an independent numpy-only verifier that recomputes primal blocks, primal/dual objectives, equality/stationarity residuals, duality gap, primal/dual block eigenvalues, cross-checks the producer receipt, rejects SCS-only/non-CLARABEL and degree!=4 manifests, enforces certificate-direction vs claim-direction consistency, and applies fixed acceptance inequalities with a conservative error budget. Validated on 29 synthetic fixtures including a genuine CLARABEL-solved moment/localizer toy SDP and 26 intentionally bad mutations.",
+  "status": "numerical",
+  "status_note": "Verification prototype and deterministic self-tests using float64 tolerances with an explicit conservative error budget; not an exact-arithmetic/Lean theorem and no claim about alpha*(C7 strong C7) or Theta(C7).",
+  "scripts": [
+    "runs/round1/pod6_verifier/agents/lq-p6-w03/verify_npa_manifest.py",
+    "runs/round1/pod6_verifier/agents/lq-p6-w03/make_fixtures.py",
+    "runs/round1/pod6_verifier/agents/lq-p6-w03/tests.py"
+  ],
+  "outputs": [
+    "runs/round1/pod6_verifier/agents/lq-p6-w03/results/toy_clarabel_solve.json",
+    "runs/round1/pod6_verifier/agents/lq-p6-w03/results/test_results.json",
+    "runs/round1/pod6_verifier/agents/lq-p6-w03/results/report_good_upper.json",
+    "runs/round1/pod6_verifier/agents/lq-p6-w03/results/report_good_relaxation_upper.json",
+    "runs/round1/pod6_verifier/agents/lq-p6-w03/results/report_good_lower.json",
+    "runs/round1/pod6_verifier/agents/lq-p6-w03/results/report_bad_solver_scs.json",
+    "runs/round1/pod6_verifier/agents/lq-p6-w03/results/report_bad_nonpsd_dual.json"
+  ],
+  "files": [
+    "runs/round1/pod6_verifier/agents/lq-p6-w03/README.md",
+    "runs/round1/pod6_verifier/agents/lq-p6-w03/NPA_DEGREE4_MANIFEST_SCHEMA.md",
+    "runs/round1/pod6_verifier/agents/lq-p6-w03/npa_degree4_manifest.schema.json",
+    "runs/round1/pod6_verifier/agents/lq-p6-w03/verify_npa_manifest.py",
+    "runs/round1/pod6_verifier/agents/lq-p6-w03/make_fixtures.py",
+    "runs/round1/pod6_verifier/agents/lq-p6-w03/tests.py",
+    "runs/round1/pod6_verifier/agents/lq-p6-w03/submission.json",
+    "runs/round1/pod6_verifier/agents/lq-p6-w03/fixtures/",
+    "runs/round1/pod6_verifier/agents/lq-p6-w03/results/"
+  ],
+  "commands": [
+    "cd research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod6_verifier/agents/lq-p6-w03",
+    "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error make_fixtures.py",
+    "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error tests.py",
+    "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error verify_npa_manifest.py fixtures/toy_good_relaxation_upper/manifest.json"
+  ],
+  "pass_fail_evidence": {
+    "test_suite": "fixtures 29/29 pass; CLI 6/6 pass; all_pass=True (tests.py exit 0; results/test_results.json)",
+    "toy_clarabel": "CLARABEL optimal, 9 iterations, P=1.000000000016609, D=1.000000000042784, ||Ex-d||inf=4.44e-16, ||r||inf=6.66e-11, dual_min_eig=1.38e-11, err_budget=2.04e-7, U=1.000000204406427 <= claim 1.001 (PASS)",
+    "scs_only_rejected": "solver.name='SCS' -> FAIL exit 1, codes solver_scs_only_rejected + solver_not_clarabel",
+    "nonpsd_dual_rejected": "Y_M perturbed by -1e-4 e1e1^T -> FAIL exit 1, codes dual_psd_violation + duality_gap_violation",
+    "direction_mismatch_rejected": "upper claim with certificate.direction='primal' -> FAIL, code certificate_direction_mismatch; relaxation_upper + lower claim -> claim_direction_inconsistent_with_model"
+  },
+  "falsifier": "Any manifest accepted by verify_npa_manifest.py with solver.name != CLARABEL/SCS, degree != 4, missing moment/localizer basis, dual or primal min eigenvalue < -1e-8, primal equality residual > 1e-8*max(1,||d||), stationarity residual > 1e-8*s_stat, |P-D| > 1e-7*s_obj, receipt disagreement > 1e-7, wrong certificate direction, or a claim not implied by U+L with the error budget would refute the acceptance logic; similarly a legitimate CLARABEL solution computed from the documented block structure that fails the thresholds would refute calibration.",
+  "closed_buckets_avoided": "Verification infrastructure only; proposes no upper-bound engine and touches none of Buckets 1-37, POD1C, T4-SHEARER-TC-1118, or single-vertex P^box d floors. Does not modify checks/verify_lower_and_quantum.py, other pods' files, protected paths, or the 2026-12-20 tournament.",
+  "blockers": [
+    "None for the assigned deliverable. Integration into checks/verify_lower_and_quantum.py is left to the lead/root (I must not edit it).",
+    "Numerical (float64 tolerance) certification only; exact rational/interval upgrade not implemented in this prototype.",
+    "Dense Acoef arrays assumed; no sparse/compressed storage loader in this prototype."
+  ]
+}

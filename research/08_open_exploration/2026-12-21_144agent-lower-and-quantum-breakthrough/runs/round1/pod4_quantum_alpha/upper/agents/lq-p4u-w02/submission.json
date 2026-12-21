@@ -1,0 +1,66 @@
+{
+  "agent": "lq-p4u-w02",
+  "pod": "pod4_upper",
+  "seat": 2,
+  "tree": "tree-cf3b9aaf4be9b9c1",
+  "shared_task": "task-25",
+  "claim": "Exact symmetry-reduced degree-4 NPA formulation for alpha*(C7 box C7): cyclic+reversal moment orbit counts k=1..4 are 1,17,371,33784 real parameters; full Aut(C7^2) character table has 20 irreps (sum dim^2=392); the full degree-4 moment matrix M_2 on words of length<=2 reduces to 80 complex Hermitian PSD blocks with max block size 148 and sum(block_size^2)=226483 at m=10,11 (dimension check 291061 at m=11, 240591 at m=10); the degree-4 message-sum identities have rank 2340 leaving 31444 free variables, so the full degree-4 symmetric SDP was not tractable here. A tractable degree-4 clique-localizer lift (degree-3 baseline blocks plus K_i(Q0)=[[L_H2,L_HA],[L_AH,L_A2]]>=0, 4957 real parameters, 12 old + 10 doubled blocks of orders 42,20,12,6,24,12,24,12,48,24) is fully specified and its runnable CLARABEL driver is on disk, but it was NOT executed before the root Round-1 wrap-up stop order. No CLARABEL certificate, no primal/dual objective/residuals/min-eigenvalues and no m=11 exclusion or feasibility claim are made by this seat. m=11 remains UNDECIDED from w02.",
+  "status": "computer-assisted (exact arithmetic)",
+  "status_note": "Status refers only to the exact combinatorial/representation-theoretic reduction counts verified by scripts. The m=11 decision is numerically undecided; no SDP certificate was obtained.",
+  "scripts": [
+    "scripts/save_structure.py",
+    "scripts/run_clique_lift.py",
+    "work/count_orbits.py",
+    "work/blocks_estimate.py"
+  ],
+  "outputs": [
+    "outputs/orbit_counts.json",
+    "outputs/block_structure.json"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "scripts/save_structure.py",
+    "scripts/run_clique_lift.py",
+    "work/count_orbits.py",
+    "work/blocks_estimate.py",
+    "outputs/orbit_counts.json",
+    "outputs/block_structure.json"
+  ],
+  "falsifier": "A valid CLARABEL run of scripts/run_clique_lift.py (m=10 max-p calibration feasible, m=11 decision) or of the full 33784-variable/80-block degree-4 NPA SDP would supersede this formulation-only report: a dual certificate with explicit PSD margin and primal/dual residuals could exclude m=11, or a primal feasible moment vector would be numerical evidence for feasibility. No such run was performed by w02. Any assertion that w02 excluded m=11 would be false.",
+  "closed_bucket_check": "Work is inside the only allowed live quantum route (Pod 4 Upper): symmetry-reduced degree-4 NPA / tracial localizing SDP for alpha*(C7 box C7). It does not re-propose or revive any closed upper-bound Bucket 1-37 from MASTER_OBSTRUCTION_MAP_2026-12-20, nor POD1C, T4-SHEARER-TC-1118, or P3^box-d local-field variance floors. It touches only the quantum decision 10 <= alpha*(C7 box C7) <= 11. No invalid operator inequality is used: tau(H)=1/d is kept distinct from 1; sum_i A_i(Q)<=H and R_Q>=0 are NOT used; only baseline-valid normalization p>=0, 49p<=1, S<=p, 0<=a_d,b_d<=S, zero products, sum rules, and valid PSD localizers by nonnegative operators (squared H, A_i(Q), H-A_i(Q)).",
+  "evidence": {
+    "orbit_counts": {
+      "k=1": {"real_params": 1, "self_reciprocal": 1, "pairs": 0},
+      "k=2": {"real_params": 17, "self_reciprocal": 17, "pairs": 0},
+      "k=3": {"real_params": 371, "self_reciprocal": 83, "pairs": 144},
+      "k=4": {"real_params": 33784, "self_reciprocal": 2326, "pairs": 15729}
+    },
+    "k3_baseline_crosscheck": "371 matches old degree-3 baseline 109 same + 208 two-equal + 54 all-distinct; independently reproduced by lq-p4u-w03.",
+    "aut_irreps": {"count": 20, "sum_dim_squared": 392, "orthogonality_max_error": "<1e-9", "multiplicities_P_V": "1 for A1_p, E_k_p, A1xE_k, E_kxE_l; 0 otherwise", "multiplicities_P_V_x_P_V": [10, 6, 6, 3, 28, 21, 28, 21, 28, 21, 12, 28, 28, 28, 21, 21, 21, 49, 49, 49]},
+    "full_M2_degree4_blocks": {
+      "m=10": {"num_blocks": 80, "max_block": 148, "sum_block_squares": 226483, "dimension_check": 240591},
+      "m=11": {"num_blocks": 80, "max_block": 148, "sum_block_squares": 226483, "dimension_check": 291061}
+    },
+    "full_degree4_sum_rule_rank": {"m=4_all_patterns_active": {"distinct_rows": 7502, "rank_mod_1e9p7": 2340, "quotient_dim_of_33784": 31444}, "source": "lq-p4u-w01/explore_k4.py observed run"},
+    "tractable_clique_lift": {
+      "formulation_source": "lq-p4u-w06/clique_localizers.py (read-only import)",
+      "m": [10, 11],
+      "n_real_parameters": 4957,
+      "breakdown": {"old_degree_le_3_slots": 392, "X_real": 20, "E_real": 1463, "T_real": 3082},
+      "old_blocks": ["M2_triv 50", "M2_std 49", "site localizers 21,10,6,3,12,6,12,6,24,12"],
+      "new_doubled_K_blocks": [42, 20, 12, 6, 24, 12, 24, 12, 48, 24],
+      "included": ["baseline M2 degree-2 blocks", "baseline site localizers L_{A_a}", "doubled K_i(Q0) blocks for L_H2, L_{H A_0(Q0)}, L_{A_0(Q0) H}, L_{A_0(Q0)^2}", "baseline sum/level-2 equalities and scalar normalization inequalities"],
+      "excluded": ["full M2 PSD on length<=2 words (80 blocks)", "full degree-4 sum-rule identities", "separate site A_a^2 localizers", "invalid R_Q>=0 / sum_i A_i(Q)<=H constraints"],
+      "run_completed": false,
+      "reason_not_run": "Root Round-1 wrap-up stop order arrived before starting the CLARABEL runs; no long computation was started."
+    },
+    "clarabel_results": null,
+    "m11_verdict": "undecided by w02; no certificate, no primal witness, no residual/eigenvalue receipt."
+  },
+  "verified_by": {
+    "self_checked": ["work/count_orbits.py", "scripts/save_structure.py"],
+    "independent_orbit_counts": "lq-p4u-w03 message: ordered counts 1111/132466 vs corrected cyclic counts 371/33784; breakdown (4,)3850,(3,1)9856,(2,2)6858,(2,1,1)11485,(1,1,1,1)1735.",
+    "pending": "No SDP artifacts exist to verify; w03 offered to verify actual SDP artifacts once written. Outputs should be rerun by w03/w11 for orbit/block counts only."
+  }
+}

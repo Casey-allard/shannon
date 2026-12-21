@@ -1,0 +1,36 @@
+{
+  "agent": "lq-p2-w02",
+  "pod": "pod2_torus_highd",
+  "claim": "Heuristic d=6 continuous-torus lattice searches (cyclic rank-1 SA, balanced HNF sampling, F_11-scaled M=1331 subspaces, HNF simulated annealing) found no valid lattice packing with M in [1198,1838]; all stored candidates fail the exact condition 7*rmin >= 2M, and the best exact rmin values are recorded in outputs/results_summary.json. Exact integer checks pass for all stored matrices and exact Fraction verify_torus confirms the mapped d=6 seed (1118 points, min_sep=1, does not beat baseline).",
+  "status": "numerical",
+  "scripts": [
+    "torus_lattice.py",
+    "explore_d2.py",
+    "cyclic_search.py",
+    "scan_balanced.py",
+    "scan_d4_random.py",
+    "scan_d3_random.py",
+    "search_f11.py",
+    "hnf_sa.py",
+    "summarize.py"
+  ],
+  "outputs": [
+    "outputs/results_summary.json",
+    "outputs/summarize_stdout.txt",
+    "cyclic_d6_probe.json",
+    "search_f11_seed100.json",
+    "hnf_sa_d4_M120.json",
+    "scan_d4_random_112_150.json"
+  ],
+  "files": [
+    "README.md",
+    "submission.json"
+  ],
+  "witness": null,
+  "witness_note": "No candidate with M >= 1198 and all stored candidates fail exact verification; therefore no witness JSON is emitted. The mapped d=6 seed check is a sanity check only (1118 < 1198).",
+  "falsifier": "Run: CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error summarize.py and tools/pod2_exact.py verify on any new continuous_torus witness; a valid d=6 lattice witness with M>=1198 would need 7*rmin >= 2M exactly on an explicit B (det=M) or explicit Fraction points.",
+  "closed_bucket_check": {
+    "closest_buckets": [1],
+    "why_not_closed": "Constructive exact lower-bound witness search (explicit rational torus lattice packings / subgroups R <= (Z/M)^6), not an upper-bound proposal; avoids all closed buckets 1-37. Negative search is not a closed-bucket claim and does not claim any bound improvement."
+  }
+}

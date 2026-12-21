@@ -1,0 +1,102 @@
+{
+  "agent": "lq-p5-w14",
+  "pod": "pod5_lean",
+  "task": "z7_checker",
+  "claim": "The total computable Bool verifier p5CheckZ7 accepts only canonical discrete Z_7^d packings: p5CheckZ7 d pts = true implies there is S : List (Z7Point d) with p5Z7Packing d S and S.length = pts.length (witness S = pts.map (p5RowToPoint d)); conversely every packing's canonical encoding is accepted.",
+  "status": "proved (Lean)",
+  "theorems": [
+    {
+      "name": "Pod5.p5CheckZ7_sound",
+      "statement": "p5CheckZ7 d pts = true → ∃ S : List (Z7Point d), p5Z7Packing d S ∧ S.length = pts.length",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5CheckZ7_spec",
+      "statement": "p5CheckZ7 d pts = true → (∀ row ∈ pts, row.length = d) ∧ (∀ row ∈ pts, ∀ v ∈ row, v < 7) ∧ (pts.map (p5RowToPoint d)).Nodup ∧ (∀ x ∈ pts.map (p5RowToPoint d), ∀ y ∈ pts.map (p5RowToPoint d), x ≠ y → ∃ i : Fin d, 2 ≤ p5Cyc 7 (x i).val (y i).val)",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5CheckZ7_complete",
+      "statement": "p5Z7Packing d S → p5CheckZ7 d (p5EncodeList d S) = true",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5CheckZ7_rows_valid",
+      "statement": "p5CheckZ7 d pts = true → pts.all (p5RowValid d) = true",
+      "axioms": ["propext"]
+    },
+    {
+      "name": "Pod5.p5AllDistinctB_sound",
+      "statement": "p5AllDistinctB d S = true → S.Nodup",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5AllDistinctB_complete",
+      "statement": "S.Nodup → p5AllDistinctB d S = true",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Z7ConflictB_true_iff",
+      "statement": "p5Z7ConflictB d x y = true ↔ p5Z7Conflict d x y",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Z7ConflictB_false_sound",
+      "statement": "p5Z7ConflictB d x y = false → ¬ p5Z7Conflict d x y",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5PointEqB_true_iff",
+      "statement": "p5PointEqB d x y = true ↔ x = y",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5RowValid_length",
+      "statement": "p5RowValid d row = true → row.length = d",
+      "axioms": ["propext"]
+    },
+    {
+      "name": "Pod5.p5RowValid_bound",
+      "statement": "p5RowValid d row = true → row.all (fun x => decide (x < 7)) = true",
+      "axioms": ["propext"]
+    },
+    {
+      "name": "Pod5.p5RowToPoint_val_of_valid",
+      "statement": "row.length = d → row.all (fun x => decide (x < 7)) = true → (p5RowToPoint d row i).val = row.get ⟨i.val, _⟩",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5RowToPoint_encodePoint",
+      "statement": "p5RowToPoint d (p5EncodePoint d x) = x",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5RowValid_encodePoint",
+      "statement": "p5RowValid d (p5EncodePoint d x) = true",
+      "axioms": ["propext", "Quot.sound"]
+    }
+  ],
+  "files": ["lq-p5-w14.lean", "compile.log", "axioms.log", "README.md", "submission.json", "exit_code.txt"],
+  "scripts": [],
+  "outputs": ["compile.log", "axioms.log", "exit_code.txt"],
+  "compile": {
+    "lean": "/opt/homebrew/bin/lean",
+    "lean_version": "4.32.2",
+    "command": "/opt/homebrew/bin/lean lq-p5-w14.lean > compile.log 2>&1",
+    "exit_code": 0,
+    "source_sha256": "2d667412db10f2f8ae499900ef05cf5671ffaddd81c4e469ff80f31beb3a8e60"
+  },
+  "eval_examples": {
+    "p5CheckZ7 1 [[0],[2],[4]]": true,
+    "p5CheckZ7 1 [[0],[1]]": false,
+    "p5CheckZ7 2 [[0,0],[2,0],[0,2]]": true,
+    "p5CheckZ7 2 [[0,0],[2,0],[0,1]]": false,
+    "p5CheckZ7 2 [[0,0],[0,0],[2,2]]": false,
+    "p5CheckZ7 1 [[7]]": false,
+    "p5CheckZ7 2 [[0]]": false,
+    "p5CheckZ7 0 []": true
+  },
+  "falsifier": "Soundness would be refuted by a pts accepted by p5CheckZ7 for which no list S : List (Z7Point d) with p5Z7Packing d S and S.length = pts.length exists; completeness would be refuted by a p5Z7Packing S whose canonical encoding p5EncodeList d S is rejected. Both are kernel-checked here, so no such counterexample exists in Lean. Scope limits: the checker covers discrete Z_7^d integer witnesses only (rows of Nat, entries < 7); it does not formalize the continuous-torus packing or the ThetaGe/ThetaGeRat lifting.",
+  "closed_buckets_avoided": "N/A — lower-bound formalization, no upper-bound bucket used",
+  "blockers": []
+}

@@ -1,0 +1,75 @@
+{
+  "agent": "lq-p4u-w08",
+  "pod": "pod4_upper_r2",
+  "seat": 8,
+  "task": "R2-5 / task-32",
+  "claim": "No exact strip-local operator configuration with Tr V_P > 3 was found. Multi-message PSD-effect gradient searches (d=2,3,4, m=11, real) reached only infeasible points: classical-start T=3.22/3.25/3.45 with sum<=I violation 0.035-0.151 and orthogonality violation 0.016-0.027; random-start T=8.2-11.0 with orth violation 0.073-0.206. Commuting/diagonal strip-local effects are rigorously bounded by T<=3 (support/independent-set argument). For cyclic projections P_0..P_6 with P_bP_{b+1}=0, exact small-d classification gives max sum ranks = 3d for d=1,2,3 (proofs included, dihedral-unique d=3 excess pattern (2,1,2,1,2,1,1) impossible by dimension forcing); d=4 explicit equality ranks [1,2,2,2,1,2,2] with sum_b P_b=3I (eigs 3,3,3,3 to 5e-9); d=5..9 numerical only. Operator-level conjecture sum_b P_b<=3I observed, not proved. Rank-16 GNS polish not attempted.",
+  "status": "numerical + partial rigorous proofs",
+  "scripts": [
+    "scripts/strip_search_r2.py",
+    "scripts/strip_penalty_r2.py"
+  ],
+  "outputs": [
+    "outputs/strip_multimessage_search.json",
+    "outputs/strip_multimessage_refined.json",
+    "outputs/strip_matrices_d4_from_round1.npz"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "scripts/strip_search_r2.py",
+    "scripts/strip_penalty_r2.py",
+    "outputs/strip_multimessage_search.json",
+    "outputs/strip_multimessage_refined.json",
+    "outputs/strip_matrices_d4_from_round1.npz"
+  ],
+  "falsifier": "A strip-local counterexample would be PSD X_i^b (i=1..11, b in Z7) with X_i^b X_j^{b'}=0 for i!=j and |b-b'|<=1, sum_b X_i^b <= I_d, and T=(1/d)sum Tr X_i^b > 3; none found (all optimizer outputs violate constraints by >=3e-4, most >=1e-2). For the projection-family claim a counterexample would be orthogonal projections P_0..P_6 on C^d with P_bP_{b+1}=0 and sum ranks > 3d; none found for d<=9 and d<=3 excluded by proof.",
+  "closed_bucket_check": {
+    "closest_buckets": [27, 28, 37],
+    "why_not_closed": "This is not an upper-bound proposal and does not revive any closed bucket. It analyzes the open Pod-4 Gap Lemma / strip-local relaxation and the cyclic projection packing subproblem, reporting honest negative numerical results and restricted-class proofs. It makes no claim of alpha*(C7^2)<=10 and no SCS/CLARABEL certificate claim."
+  },
+  "evidence": {
+    "strip_multimessage_weak_penalty": {
+      "lam": 4.0,
+      "d2_T": [12.0582, 12.048],
+      "d3_T": [12.0532, 12.0515],
+      "d4_T": [12.0332, 12.0512],
+      "sum_le_I_violation_range": [0.0964, 0.0976],
+      "orthogonality_max_range": [0.0245, 0.138],
+      "feasible": false
+    },
+    "strip_multimessage_strong_penalty": {
+      "lam": 200.0,
+      "iters": 600,
+      "classical_starts": {
+        "d2": {"T": 3.221866, "sum_viol": 0.0348, "orth_max": 0.01604},
+        "d3": {"T": 3.2463, "sum_viol": 0.0658, "orth_max": 0.0201},
+        "d4": {"T": 3.4477, "sum_viol": 0.151, "orth_max": 0.0266}
+      },
+      "random_starts": {
+        "d2": {"T": 10.947, "sum_viol": 0.0033, "orth_max": 0.0727},
+        "d3": {"T": 10.984, "sum_viol": 0.0019, "orth_max": 0.206},
+        "d4": {"T": 8.197, "sum_viol": 0.00044, "orth_max": 0.120}
+      },
+      "feasible": false
+    },
+    "commuting_strip_local": {
+      "result": "T <= 3 rigorously",
+      "argument": "simultaneous diagonalization: per-coordinate weights w_i^b>=0, sum_b w_i^b<=1, cross-message products force adjacent-column positive supports to be different-message-free; choosing one positive column per active message gives an independent set in C7, size <=3; total weight per coordinate <=3; summing coordinates gives T<=3"
+    },
+    "projection_family_exact": {
+      "d1_max_sum_ranks": 3,
+      "d2_max_sum_ranks": 6,
+      "d3_max_sum_ranks": 9,
+      "d3_unique_excess_pattern": [2, 1, 2, 1, 2, 1, 1],
+      "d3_impossibility": "R1=R0^perp, R2=R0, R3=R1, R4=R0, R5=R1, then R6 subset R5^perp cap R0^perp = R0 cap R0^perp = 0, contradicts r6=1",
+      "d4_equality_pattern": [1, 2, 2, 2, 1, 2, 2],
+      "d4_sumP_eigs": [3.0, 3.0, 3.0, 3.0],
+      "d4_adjacent_residual": 4.2e-9,
+      "d5_to_d9_numerical": "max found 3d; excess patterns loss floor ~0.3466 (Round-1)",
+      "conjecture": "sum_b P_b <= 3 I (stronger than trace); observed on equality solutions, not proved"
+    },
+    "gns_polish": "not attempted in Round 2; Round-1 rank-16 candidate: min eig +1.63e-6, H0 min eig +8.0e-5, max orth product 4.895e-6 (not exact)"
+  },
+  "verified_by": "self-verified; outputs captured by the two scripts (both completed exit 0); d<=3 projection proofs are analytic and d=4 matrices are the Round-1 saved explicit matrices. Not independently audited in Round 2."
+}

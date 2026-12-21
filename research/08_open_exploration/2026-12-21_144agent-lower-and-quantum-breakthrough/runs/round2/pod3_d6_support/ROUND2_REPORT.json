@@ -1,0 +1,840 @@
+{
+ "pod": "pod3_d6_support",
+ "round": 2,
+ "tree": "tree-cf3b9aaf4be9b9c1",
+ "tasks": "lq-pod3,lq-reallocate",
+ "shared_task": "task-31",
+ "headcount": 24,
+ "baseline": {
+  "B": "3.2588407547461085",
+  "d6_threshold_M": 1198,
+  "exact_rule": "M*10^(16d) > 32588407547461085^d"
+ },
+ "members_total": 23,
+ "members_complete": 23,
+ "missing_members": [],
+ "members": [
+  {
+   "agent": "lq-p3-w01",
+   "dir": "agents/lq-p3-w01",
+   "task": "Exact audit/census of base d6 M1120/M1119 + comparator CLI",
+   "has_readme": true,
+   "has_submission": true,
+   "files_count": 10,
+   "status": "computer-assisted (exact arithmetic)",
+   "claim": "Exact d=6 baseline threshold audit: 1197*10^96 < 32588407547461085^6 < 1198*10^96, so the least d=6 integer that beats B=3.2588407547461085 is M=1198; base M=1120 remains intermediate (78 short).",
+   "scripts": [
+    "exact_threshold.py"
+   ],
+   "outputs": [
+    "d6_threshold_check.json",
+    "selftest_exact_threshold.json"
+   ],
+   "witnesses": []
+  },
+  {
+   "agent": "lq-p3-w02",
+   "dir": "agents/lq-p3-w02",
+   "task": "Exhaustive exact single 2D-slice release around M1120 (all 15 pairs x49 slices)",
+   "has_readme": true,
+   "has_submission": true,
+   "files_count": 13,
+   "status": "computer-assisted (exact arithmetic)",
+   "claim": "Exhaustive exact single 2D-coordinate-slice release around the verified d6 Z7^6 M=1120 witness: all 15 coordinate pairs x 49 fixed-value cells = 735 slices (other 35 cells frozen per pair) were solved exactly by independent Python bitset branch-and-bound and HiGHS MILP; both solvers agree status optimal on all 735 slices and every slice satisfies exact optimum == current slice size, so max gain=0, improved slices=0, and no M>1120 witness was produced by this family. Input M=1120 remains an intermediate record below the certified-baseline threshold M>=1198; no global optimality claim.",
+   "scripts": [
+    "slice_release_exact.py",
+    "verify_round2.py"
+   ],
+   "outputs": [
+    "slice_release_results.json",
+    "slice_release_kill_record.json",
+    "round2_verification_report.json",
+    "slice_release_stdout.txt",
+    "verify_round2_stdout.txt",
+    "shared_verifier_base_M1120_stdout.txt"
+   ],
+   "witnesses": []
+  },
+  {
+   "agent": "lq-p3-w03",
+   "dir": "agents/lq-p3-w03",
+   "task": "Exact single 5D-layer releases + single-point star release around M1120",
+   "has_readme": true,
+   "has_submission": true,
+   "files_count": 10,
+   "status": "computer-assisted (exact arithmetic)",
+   "claim": "Exact single 5D-layer releases around verified d6 M=1120: all 42 layers (6 coordinates x 7 values) solved to proven HiGHS MILP optimum with opt=current layer size for every layer (sum opt=sum cur=1120 per coordinate); exact blocker-count census over all 117649 Z7^6 vertices gives 0 zero-blocker vertices, 1358 one-blocker vertices (1120 in S + 238 unique non-S), histogram 1..19; all 234 single-point star releases over unique-blocker vertices have exact MIS size 1 (max gain 0); no witness >1120 found, exact best M remains 1120 (intermediate only, below d6 threshold 1198).",
+   "scripts": [
+    "exact_utils.py",
+    "layer_release.py",
+    "blocker_star_census.py"
+   ],
+   "outputs": [
+    "layer_results.json",
+    "layer_release.log",
+    "blocker_star_census.json",
+    "base_shared_verifier_report.json",
+    "base_shared_verifier_stdout.txt"
+   ],
+   "witnesses": []
+  },
+  {
+   "agent": "lq-p3-w04",
+   "dir": "agents/lq-p3-w04",
+   "task": "Exact small-blocker (1,2,3) ball-exchange search around M1120",
+   "has_readme": true,
+   "has_submission": true,
+   "files_count": 7,
+   "status": "killed",
+   "claim": "Exact small-blocker exchange search around the verified d=6 Z7^6 M=1120 record. For all 116,529 outside vertices, c(v)=|N[v]\u2229S| was computed exactly (c=0: 0; c=1: 238; c=2: 1513; c=3: 4625; full histogram in search_results.json). For every outside v with c(v) in {1,2,3} (6,376 targets, 5,774 distinct blocker sets), the unlocked free set F(B(v)) was solved exactly by bitset branch-and-bound and exhaustively cross-checked: alpha(F(B(v))) = c(v) in every single class. Therefore exact max gain = 0 and exact max total = 1120; no exchange in this family improves M=1120. No new witness; best M remains 1120 (intermediate record, below certified-baseline threshold M>=1198). Not a global optimality claim.",
+   "scripts": [
+    "exchange_search.py"
+   ],
+   "outputs": [
+    "search_results.json",
+    "run_search.log",
+    "base_shared_verifier_report.json",
+    "base_shared_verifier.log"
+   ],
+   "witnesses": []
+  },
+  {
+   "agent": "lq-p3-w05",
+   "dir": "agents/lq-p3-w05",
+   "task": "2-layer band HiGHS MILP releases around M1120",
+   "has_readme": true,
+   "has_submission": true,
+   "files_count": 15,
+   "status": "killed",
+   "claim": "2-layer band MILP releases around d6 M=1120: 7 of 42 axis x adjacent-value-band subproblems completed. Three (coord0 bands {0,1},{2,3},{5,6}) were solved to exact HiGHS optimality with band optimum equal to the current band size (no improvement; total M=1120). Four (coord0 {3,4},{6,0}; coord5 {0,1},{5,6}) hit their explicit HiGHS time limits with no incumbent/dual bound returned. The other 35 bands were not completed at Round-2 wrap-up due to severe host oversubscription (load ~350, 141 Python processes) and the stop-computation order. No solution with total M>1120 was found; the base witness remains M=1120 < certified d=6 threshold 1198.",
+   "scripts": [
+    "band_release.py",
+    "run_all_bands.py",
+    "finalize_bands.py"
+   ],
+   "outputs": [
+    "results.json",
+    "band_candidate_counts.json",
+    "output/run_all_bands.log",
+    "output/band_c0_v0_1.json",
+    "output/band_c0_v2_3.json",
+    "output/band_c0_v3_4.json",
+    "output/band_c0_v5_6.json",
+    "output/band_c0_v6_0.json",
+    "output/band_c5_v0_1.json",
+    "output/band_c5_v5_6.json"
+   ],
+   "witnesses": []
+  },
+  {
+   "agent": "lq-p3-w06",
+   "dir": "agents/lq-p3-w06",
+   "task": "3-layer/multi-slice MILP-LNS around M1120",
+   "has_readme": true,
+   "has_submission": true,
+   "files_count": 19,
+   "status": "computer-assisted (exact arithmetic)",
+   "claim": "3-layer coordinate-band and 2x2 slice-block MILP/LNS around the verified d=6 M=1120 code found NO code of size >1120. Exact local obstructions: 226/226 exactly solved consecutive 2x2 block MILPs have optimum equal to current occupancy; 190/190 restricted candidate-pool band MILPs solve to optimality with optimum equal to current band occupancy; 219 band-LNS attempts and 669 2x2-block greedy LNS attempts gave no improvement. Best M remains 1120 (intermediate only; baseline threshold M>=1198).",
+   "scripts": [
+    "d6_core.py",
+    "block_reopt.py",
+    "band_lns.py",
+    "pool_milp.py",
+    "block_lns.py",
+    "block3_reopt.py"
+   ],
+   "outputs": [
+    "results.json",
+    "output/block_reopt_results.json",
+    "output/block_reopt.log",
+    "output/band_lns_results.json",
+    "output/band_lns.log",
+    "output/pool_milp_results.json",
+    "output/pool_milp.log",
+    "output/block_lns_results.json",
+    "output/block_lns.log",
+    "output/shared_verify_base_M1120.json",
+    "output/shared_verify_base_M1120.log",
+    "logs/"
+   ],
+   "witnesses": []
+  },
+  {
+   "agent": "lq-p3-w07",
+   "dir": "agents/lq-p3-w07",
+   "task": "LNS trajectory set A from M1120",
+   "has_readme": true,
+   "has_submission": true,
+   "files_count": 28,
+   "status": "numerical",
+   "claim": "LNS trajectory set A (incremental blocker-count arrays on 7^6=117649 vertices; blocker-ball removal + randomized greedy refill + random k-removal + local moves; sideways acceptance) starting from the verified d=6 M=1120 base ran 6 independent 75 s trajectories (91,689 iterations, 29,572 accepted sideways moves) with zero strictly increasing moves and no M>=1121 witness; an extended set B (4 trajectories x 60 s, 0.5% downhill acceptance, k=8..80) also never exceeded M=1120. Best exact M remains 1120 (re-verified by two exact methods and shared verifier); no new intermediate record found.",
+   "scripts": [
+    "lns_setA.py"
+   ],
+   "outputs": [
+    "lns_summary_A1.json",
+    "lns_summary_A2.json",
+    "lns_summary_B1.json",
+    "lns_summary_B2.json",
+    "trajectory_A1_0_log.json",
+    "trajectory_A1_1_log.json",
+    "trajectory_A1_2_log.json",
+    "trajectory_A2_0_log.json",
+    "trajectory_A2_1_log.json",
+    "trajectory_A2_2_log.json",
+    "trajectory_B1_0_log.json",
+    "trajectory_B1_1_log.json",
+    "trajectory_B2_0_log.json",
+    "trajectory_B2_1_log.json",
+    "run_A1_stdout.txt",
+    "run_A2_stdout.txt",
+    "run_B1_stdout.txt",
+    "run_B2_stdout.txt",
+    "verify_best_d6_M1120.json",
+    "hashes_round2.txt"
+   ],
+   "witnesses": [
+    {
+     "path": "best_d6_M1120_base.json",
+     "sha256": "12771f82cebb2a544855e753bbcad98cd33c9d2bc59f3924425897f0da1548c9",
+     "d": 6,
+     "M": 1120,
+     "kind": "discrete_z7",
+     "beats_baseline": false,
+     "representation": "explicit_points",
+     "new_record": false
+    }
+   ]
+  },
+  {
+   "agent": "lq-p3-w08",
+   "dir": "agents/lq-p3-w08",
+   "task": "LNS trajectory set B (large-neighborhood/tabu/SA) from M1120",
+   "has_readme": true,
+   "has_submission": true,
+   "files_count": 6,
+   "status": "numerical",
+   "claim": "Bounded Round-2 LNS trajectory set B (large-neighborhood destroy 5..100, degree-ordered refill, tabu/plateau/SA) from the verified d6 M=1120 base: fixed-seed run seed 101 for 15 s executed 812 iterations and found no improvement over M=1120; base re-verified by shared verifier. No M>1120 or baseline-beating witness.",
+   "scripts": [
+    "lns_d6.py"
+   ],
+   "outputs": [
+    "lns_d6_output.json",
+    "logs/shared_verifier_base_M1120.json",
+    "logs/trajectory_seed101.jsonl"
+   ],
+   "witnesses": []
+  },
+  {
+   "agent": "lq-p3-w09",
+   "dir": "agents/lq-p3-w09",
+   "task": "Recombination/path-relinking of near-codes (M1120/M1119/others)",
+   "has_readme": true,
+   "has_submission": true,
+   "files_count": 20,
+   "status": "computer-assisted (exact arithmetic)",
+   "claim": "Recombination/path-relinking of d=6 near-codes M1120/M1119/M1118 with exact pair-union MIS, exact triple-union MILP, exact low-blocker MILP neighbourhoods, exact ball scans, and 8x300s parallel LNS found NO code larger than M=1120. Best verified M remains 1120 (intermediate only; below baseline threshold M>=1198).",
+   "scripts": [
+    "d6_lns.py",
+    "run_lns_parallel.sh",
+    "recombine.py",
+    "plateau_recombine.py",
+    "verify_best.py"
+   ],
+   "outputs": [
+    "round2_summary.json",
+    "best_verification.json",
+    "shared_verifier_M1120.json",
+    "shared_verifier_M1120.log",
+    "lns_s101.log",
+    "lns_s102.log",
+    "lns_s103.log",
+    "lns_s104.log",
+    "lns_s105.log",
+    "lns_s106.log",
+    "lns_s107.log",
+    "lns_s108.log"
+   ],
+   "witnesses": [
+    {
+     "path": "witness_d6_M1120_basecopy.json",
+     "sha256": "ed86c4fe3ea3b2ee437cb751a7b29ff1e4a81c7c68de8c4c1891deaff4ffa0d7",
+     "d": 6,
+     "M": 1120,
+     "kind": "discrete_z7",
+     "beats_baseline": false,
+     "representation": "materialized"
+    }
+   ]
+  },
+  {
+   "agent": "lq-p3-w10",
+   "dir": "agents/lq-p3-w10",
+   "task": "Translation/automorphism-orbit augmentation of M1120",
+   "has_readme": true,
+   "has_submission": true,
+   "files_count": 6,
+   "status": "computer-assisted (exact arithmetic)",
+   "claim": "No automorphism/translation-orbit augmentation of base d6 M=1120 found a larger independent set: exhaustive exact union-MIS for all 117,649 translations gives max deficiency 0 (union MIS=1120 for every translation), exhaustive all 720 coordinate permutations and all 64 sign flips give deficiency 0, 2,000 sampled full affine monomial elements give deficiency 0, and exact single-codeword private-blocker release cannot add more than one vertex (net gain 0). Best verified M remains 1120; no new witness >1120.",
+   "scripts": [
+    "orbit_augment.py"
+   ],
+   "outputs": [
+    "orbit_augment_report.json",
+    "orbit_augment_output.txt",
+    "base_shared_verifier.json"
+   ],
+   "witnesses": []
+  },
+  {
+   "agent": "lq-p3-w11",
+   "dir": "agents/lq-p3-w11",
+   "task": "Private-pair/blocker-graph decomposition and local exchanges around M1120",
+   "has_readme": true,
+   "has_submission": true,
+   "files_count": 9,
+   "status": "computer-assisted (exact arithmetic)",
+   "claim": "Exact private-pair/blocker/fiber structure of the verified d=6 M=1120 code in Z7^6: addable=0, 238 private neighbours on 234 centres (230 degree1, 4 degree2), all private sets per centre are cliques, full blocker-count histogram, 16534 small (n<=4) candidates with explicit blocker sets, co-blocker graph 84994 edges, 1D fibers 42 nonempty min84 max213 mean160, 2D fibers 735 with 4 empty and max50. Exact blocker-set repairs for |R|=1,2,3 are exhaustive and find no improvement (alpha(C_R)<=|R| everywhere); best verified M remains 1120, no new witness, r4 not evaluated before wrap-up.",
+   "scripts": [
+    "lib_r2.py",
+    "d6_structure.py",
+    "d6_exchanges.py"
+   ],
+   "outputs": [
+    "d6_structure_output.json",
+    "d6_blockers.json",
+    "d6_exchanges_output.json",
+    "d6_exchanges_r1_r3.log"
+   ],
+   "witnesses": []
+  },
+  {
+   "agent": "lq-p3-w12",
+   "dir": "agents/lq-p3-w12",
+   "task": "Fiber/coordinate-projection release and LNS around M1120",
+   "has_readme": true,
+   "has_submission": true,
+   "files_count": 22,
+   "status": "computer-assisted (exact arithmetic)",
+   "claim": "Exact exhaustive coordinate-fiber releases (k=2,3,4 free coordinates; 13204+6402+731 single-fiber LNS exchanges) and 1247 exactly solved random 2-4 coordinate-fiber union releases around the verified d6 M=1120 witness all have max exact gain 0; best exact M remains 1120 (no new witness; not above 1120). Larger k=5 floor releases (pools up to 2004 vertices) were greedy-probed only with no positive gain and remain exact blockers.",
+   "scripts": [
+    "z7d6.py",
+    "mis_exact.py",
+    "00_profile.py",
+    "01_fiber_exact.py",
+    "02_lns_fibers.py",
+    "03_k5_pools.py",
+    "04_block_lns.py",
+    "05_k5_greedy.py"
+   ],
+   "outputs": [
+    "profile.json",
+    "00_profile.log",
+    "fiber_exact_2_4.json",
+    "01_fiber_exact.log",
+    "02_lns_fibers.log",
+    "k5_pools.json",
+    "block_lns.json",
+    "04_block_lns.log",
+    "k5_greedy.json",
+    "05_k5_greedy.log",
+    "shared_verifier_base_M1120.log",
+    "blocker_ledger.json"
+   ],
+   "witnesses": []
+  },
+  {
+   "agent": "lq-p3-w13",
+   "dir": "agents/lq-p3-w13",
+   "task": "Restricted full-pool MILP exchange around M1120 (blocker<=k pools)",
+   "has_readme": true,
+   "has_submission": true,
+   "files_count": 11,
+   "status": "computer-assisted (exact arithmetic)",
+   "claim": "Restricted full-pool blocker-count exchange MILP around d=6 M=1120: pools P_k (outside vertices with <=k blockers) for k=1..4 built (sizes 238, 1751, 6376, 16534). Exact HiGHS proof: no exchange improves M=1120 using P_1 or P_2 (target>1120 model infeasible; warm-started plain objective optimum 0 with dual bound 0). k=3 (7496 vars) timed out at 60s with no incumbent or dual bound; k=4 pool constructed but MILP not run before wrap-up. No M>1120 witness found; M=1120 remains the best size.",
+   "scripts": [
+    "d6lib.py",
+    "step1_pool_stats.py",
+    "step2_exchange_milp.py",
+    "step3_highspy_warmstart.py"
+   ],
+   "outputs": [
+    "pool_stats.json",
+    "milp_summary.json",
+    "milp_dropcap_k3.json",
+    "milp_dropcap_k3_cap2.json",
+    "highspy_plain_summary.json"
+   ],
+   "witnesses": []
+  },
+  {
+   "agent": "lq-p3-w14",
+   "dir": "agents/lq-p3-w14",
+   "task": "Simulated annealing/tabu on independent sets in Z7^6 from M1120",
+   "has_readme": true,
+   "has_submission": true,
+   "files_count": 17,
+   "status": "numerical",
+   "claim": "Bounded SA/tabu search from the verified d=6 M=1120 witness using incremental conflict energy and 1-1 swaps/remove-conflicting/add-free moves found no independent set larger than M=1120; best exact verified M remains 1120 (intermediate only, below baseline threshold M>=1198).",
+   "scripts": [
+    "d6_core.py",
+    "sa_tabu_d6.py",
+    "finish_outputs.py"
+   ],
+   "outputs": [
+    "search_results.json",
+    "tabu1121_seed1_K1121.json",
+    "tabu1121_s1.log",
+    "savar_seed0_Kvar.json",
+    "savar_s0.log",
+    "smoke.log",
+    "smoke_seed0_K1121.json",
+    "smoke_seed1_K1121.json",
+    "finish_stdout.log",
+    "shared_verifier_M1120.log",
+    "shared_verifier_M1120.json"
+   ],
+   "witnesses": [
+    {
+     "path": "best_valid_d6_M1120.json",
+     "sha256": "ed86c4fe3ea3b2ee437cb751a7b29ff1e4a81c7c68de8c4c1891deaff4ffa0d7",
+     "d": 6,
+     "M": 1120,
+     "kind": "discrete_z7",
+     "beats_baseline": false,
+     "representation": "materialized",
+     "note": "Verified base intermediate record; local tracked copy of common/base witness. Shared verifier passed both exact methods."
+    }
+   ]
+  },
+  {
+   "agent": "lq-p3-w15",
+   "dir": "agents/lq-p3-w15",
+   "task": "Diversified constructive/iterated greedy search and near-code pool",
+   "has_readme": true,
+   "has_submission": true,
+   "files_count": 18,
+   "status": "numerical",
+   "claim": "Round-2 diversified constructive and iterated greedy search for d=6 Z_7^6 codes starting from exact M=1120 base: implemented fast exact box-table LNS/plateau search (ball, rand-k, local, twin moves; greedy random refill), subset-greedy from M=1120, randomized greedies from empty, and translation/dihedral/permutation-normalized restarts; retained 3500 LNS/plateau iterations (0 gains, best remains M=1120) and a 19-entry diverse near-code pool with M in [1102,1120] (max 1120, no >1120). No baseline-beating witness (threshold M>=1198) and no new record >1120 was found.",
+   "scripts": [
+    "d6_lib.py",
+    "d6_lns.py",
+    "d6_pool.py",
+    "verify_base_and_pool.py"
+   ],
+   "outputs": [
+    "testrun/summary_seed1.json",
+    "testrun/pool_lns_seed1.jsonl",
+    "testrun.log",
+    "testrun2/summary_seed9.json",
+    "testrun2/pool_lns_seed9.jsonl",
+    "testrun2.log",
+    "testrun3/summary_seed9.json",
+    "testrun3/pool_lns_seed9.jsonl",
+    "testrun3.log",
+    "pool_quick/pool_summary_seed11.json",
+    "pool_quick/pool_seed11.jsonl",
+    "pool_quick.log"
+   ],
+   "witnesses": []
+  },
+  {
+   "agent": "lq-p3-w16",
+   "dir": "agents/lq-p3-w16",
+   "task": "Structured subgroup/coset quotient d6 search",
+   "has_readme": true,
+   "has_submission": true,
+   "files_count": 12,
+   "status": "computer-assisted (exact arithmetic)",
+   "claim": "Structured/subgroup-quotient d=6 search: over 60 sampled valid order-49 subgroups H<=Z7^6, built exact quotient graphs on 2401 cosets and searched independent sets by randomized greedy + bitset tabu/local search; best found was 22 cosets lifting to M=1078 (H-invariant, verified exact by both methods and shared verifier). Order-7 quotient greedy prototypes gave 114/108 cosets (M=798/756). No structured code with M>1120 was found; M=1078 is below intermediate record 1120 and below baseline threshold 1198.",
+   "scripts": [
+    "qsearch_k2_round2.py",
+    "materialize_best.py",
+    "order7_greedy_prototype.py"
+   ],
+   "outputs": [
+    "best_order49_record.json",
+    "order49_random_search.log",
+    "order49_local_search.log",
+    "materialize_best_results.json",
+    "shared_verifier_report_1078.json",
+    "shared_verifier_1078.log"
+   ],
+   "witnesses": [
+    {
+     "path": "lq-p3-w16-d6-M1078-order49-quotient-v1.json",
+     "witness_id": "lq-p3-w16-d6-M1078-order49-quotient-v1",
+     "sha256": "8776cb722447d5753ce55e387002a8d5cf84cef488d96c5b017b95a0705385ca",
+     "d": 6,
+     "M": 1078,
+     "kind": "discrete_z7",
+     "beats_baseline": false,
+     "beats_M1120": false,
+     "representation": "materialized",
+     "H_invariant": true
+    }
+   ]
+  },
+  {
+   "agent": "lq-p3-w17",
+   "dir": "agents/lq-p3-w17",
+   "task": "Exact d6 threshold/root ledger and comparator CLI",
+   "has_readme": true,
+   "has_submission": true,
+   "files_count": 12,
+   "status": "computer-assisted (exact arithmetic)",
+   "claim": "Certified exact d=6 baseline threshold M_min(6)=1198 via pure integer inequalities 1197*10^96 <= 32588407547461085^6 < 1198*10^96; produced certified 1e-30 root intervals for M=1120..1200 with exact margins and auxiliary vartheta comparisons (all below vartheta; M=1198 first beating baseline); computed full exact d=6 slice/blocker statistics for base witness M=1120 (zero-conflict verified by two independent exact methods, 0 free vertices, unique-blocker histogram max 19, 238 b=1 non-members owned by 234 centers, all 1D..5D projection slice histograms and 42 layer / 735 2D-cell blocker breakdowns) with M=1119/M=1118 comparisons; delivered ready validator/comparator CLI for any new candidate M>1120. No new witness M>1120 was produced.",
+   "scripts": [
+    "rootcert.py",
+    "d6_root_ledger.py",
+    "d6_slice_blocker_stats.py",
+    "d6_candidate_cli.py"
+   ],
+   "outputs": [
+    "d6_root_ledger.json",
+    "d6_slice_blocker_stats.json",
+    "cli_validate_M1120_example.json",
+    "root_ledger_run.log",
+    "stats_run.log",
+    "cli_selftest.log"
+   ],
+   "witnesses": [
+    {
+     "path": "runs/round2/pod3_d6_support/common/base/witness_d6_M1120.json",
+     "sha256": "ed86c4fe3ea3b2ee437cb751a7b29ff1e4a81c7c68de8c4c1891deaff4ffa0d7",
+     "witness_id": "lq-p1-w09-d6-M1120-lns-v1",
+     "d": 6,
+     "M": 1120,
+     "kind": "discrete_z7",
+     "beats_baseline": false,
+     "representation": "materialised",
+     "note": "read-only Round-2 base input; verified by our two exact methods and shared verifier accepted_as_certificate=1"
+    },
+    {
+     "path": "runs/round2/pod3_d6_support/common/base/witness_d6_M1119.json",
+     "sha256": "53f0c2b0ac8a0e126a6e3b1ab6e0b7a3319489ec2f59c83da63e55f90317e63e",
+     "witness_id": "lq-p1-w09-d6-M1119-lns-v1",
+     "d": 6,
+     "M": 1119,
+     "kind": "discrete_z7",
+     "beats_baseline": false,
+     "representation": "materialised",
+     "note": "read-only comparison input; our two exact methods pass"
+    },
+    {
+     "path": "seeds/d6_M1118.txt",
+     "sha256": "44dc88356a469f9d3829aad93734e65957ea197ee9f90c79b7a80dadb5d8726a",
+     "witness_id": "seed-d6-M1118",
+     "d": 6,
+     "M": 1118,
+     "kind": "discrete_z7",
+     "beats_baseline": false,
+     "representation": "materialised",
+     "note": "read-only Round-1 seed comparison; stats match Pod1 w09 published blocker histogram (b=1 count 1337, 219 unique non-members, max 18)"
+    }
+   ]
+  },
+  {
+   "agent": "lq-p3-w18",
+   "dir": "agents/lq-p3-w18",
+   "task": "Canonical d6 witness registry/hasher/integration tooling",
+   "has_readme": true,
+   "has_submission": true,
+   "files_count": 13,
+   "status": "computer-assisted (exact arithmetic)",
+   "claim": "Delivered canonical d=6 witness registry / streaming hasher / exact three-method verifier / shared-verifier runner / dedup-merge CLI. Final runtime snapshot: 87 JSON files scanned under Pod-3 Round-2, 3 d6 discrete_z7 witnesses all exact independent and accepted by shared verifier; dedup shows lq-p3-w07 best_d6_M1120_base.json is the identical point set to base witness_d6_M1120 (sorted-set sha 2d96358c\u20263025); unique sets are M=1120 and M=1119; their union (1532) is invalid at explicit conflict pair (0,0,0,1,4,5) vs (1,0,0,1,4,5); no merged witness valid; best verified M=1120, no new >1120 candidate at scan time, no baseline beat.",
+   "scripts": [
+    "scripts/d6gw.py",
+    "scripts/run_shared_verifier.py",
+    "scripts/selftest_d6gw.py",
+    "scripts/make_manifest.py"
+   ],
+   "outputs": [
+    "registry.json",
+    "verification_report.json",
+    "shared_verifier_report.json",
+    "best_candidate_report.json",
+    "selftest_output.json",
+    "all_run.log"
+   ],
+   "witnesses": [
+    {
+     "M": 1120,
+     "beats_baseline": false,
+     "bytes": 16023,
+     "canonical_sorted_set_sha256": "2d96358c610117ffc18e68d2165ad3b21c0c50797d9c788b984a421de713b025",
+     "canonical_stream_sha256": "2d96358c610117ffc18e68d2165ad3b21c0c50797d9c788b984a421de713b025",
+     "d": 6,
+     "exact_independent": true,
+     "kind": "discrete_z7",
+     "path": "runs/round2/pod3_d6_support/agents/lq-p3-w07/best_d6_M1120_base.json",
+     "representation": "explicit_points_list",
+     "role": "pod3_round2_agent_candidate",
+     "sha256": "12771f82cebb2a544855e753bbcad98cd33c9d2bc59f3924425897f0da1548c9",
+     "shared_verifier_accepted": true,
+     "witness_id": "lq-p3-w07-d6-M1120-lns-setA-base-v1"
+    },
+    {
+     "M": 1120,
+     "beats_baseline": false,
+     "bytes": 50463,
+     "canonical_sorted_set_sha256": "2d96358c610117ffc18e68d2165ad3b21c0c50797d9c788b984a421de713b025",
+     "canonical_stream_sha256": "1056e3118763acd971c290a5fec1e216a58ec022ed719402e37a70cd7b164f7a",
+     "d": 6,
+     "exact_independent": true,
+     "kind": "discrete_z7",
+     "path": "runs/round2/pod3_d6_support/common/base/witness_d6_M1120.json",
+     "representation": "explicit_points_list",
+     "role": "round2_base_reference",
+     "sha256": "ed86c4fe3ea3b2ee437cb751a7b29ff1e4a81c7c68de8c4c1891deaff4ffa0d7",
+     "shared_verifier_accepted": true,
+     "witness_id": "lq-p1-w09-d6-M1120-lns-v1"
+    },
+    {
+     "M": 1119,
+     "beats_baseline": false,
+     "bytes": 50402,
+     "canonical_sorted_set_sha256": "379e811ca41031c6e45554d7aa15ac5d17d23d75c91d68218ee35d249d318e66",
+     "canonical_stream_sha256": "25ba49d3cd35e88776163efef82d7beab61e325e1288263ed4422a686f41c250",
+     "d": 6,
+     "exact_independent": true,
+     "kind": "discrete_z7",
+     "path": "runs/round2/pod3_d6_support/common/base/witness_d6_M1119.json",
+     "representation": "explicit_points_list",
+     "role": "round2_base_reference",
+     "sha256": "53f0c2b0ac8a0e126a6e3b1ab6e0b7a3319489ec2f59c83da63e55f90317e63e",
+     "shared_verifier_accepted": true,
+     "witness_id": "lq-p1-w09-d6-M1119-lns-v1"
+    }
+   ]
+  },
+  {
+   "agent": "lq-p3-w19",
+   "dir": "agents/lq-p3-w19",
+   "task": "Ported exact exchange/fiber/tabu machinery on d6 M1120",
+   "has_readme": true,
+   "has_submission": true,
+   "files_count": 13,
+   "status": "computer-assisted (exact arithmetic)",
+   "claim": "From the verified Round-2 base witness d=6 M=1120 (sha256 ed86c4fe3ea3b2ee437cb751a7b29ff1e4a81c7c68de8c4c1891deaff4ffa0d7), verified by two methods, the exact boundary profile gives 0 addable vertices and 238 private vertices. Exhaustive exchange census for removal sets |R|<=3 is complete: r=1 (1,120 R), r=2 (626,640 pairs), r=3 (233,527,840 triples covered via signatures; 51,318 candidates with pool>=4 solved exactly) all have max gain 0. r=4 was only partially screened (A+B produced 301,333 candidates with pool>=5; exact alpha and Case C not completed) and is NOT claimed. No M>1120 set was found; best exactly verified size remains 1120. Fiber releases and tabu walk were not performed before Round-2 wrap-up. No global optimality claim.",
+   "scripts": [
+    "d6lib.py",
+    "01_profile_d6.py",
+    "02_exchange_r123_d6.py",
+    "03_exchange_r4_d6.py"
+   ],
+   "outputs": [
+    "results_profile_d6.json",
+    "results_exchange_r123_d6.json",
+    "results_exchange_r4_d6_partial.json",
+    "log_01_profile_d6.txt",
+    "log_02_exchange_r123_d6.txt",
+    "log_03_exchange_r4_d6.txt"
+   ],
+   "witnesses": []
+  },
+  {
+   "agent": "lq-p3-w20",
+   "dir": "agents/lq-p3-w20",
+   "task": "Ported MILP/MIS-bitset/LNS blocks on d6 M1120",
+   "has_readme": true,
+   "has_submission": true,
+   "files_count": 27,
+   "status": "computer-assisted (exact arithmetic)",
+   "claim": "Starting from the exactly verified d=6 M=1120 base witness, exhaustive exact releases of every nonempty 1D coordinate line, 2D coordinate fiber and 3D coordinate fiber (6307 + 13204 + 6402 blocks), plus a 10-step fixed-RNG exact-repair plateau LNS benchmark, found no independent set larger than 1120; best verified M=1120 and no size >1120 or >=1198 was found.",
+   "scripts": [
+    "d6lib.py",
+    "analyze_seed.py",
+    "mis_bitset.py",
+    "pool_mis.py",
+    "block_release.py",
+    "d6_lns_walk.py"
+   ],
+   "outputs": [
+    "d6_seed_census.json",
+    "analyze_seed.stdout.log",
+    "analyze_seed.stderr.log",
+    "block_k1.json",
+    "block_k2.json",
+    "block_k3.json",
+    "block_k1.stdout.log",
+    "block_k1.stderr.log",
+    "block_k2.stdout.log",
+    "block_k2.stderr.log",
+    "block_k3.stdout.log",
+    "block_k3.stderr.log",
+    "d6_lns_bench10.json",
+    "d6_lns_bench10.stdout.log",
+    "d6_lns_bench10.stderr.log",
+    "d6_lns_prof.json",
+    "mis_bitset_selftest.log"
+   ],
+   "witnesses": []
+  },
+  {
+   "agent": "lq-p3-w21",
+   "dir": "agents/lq-p3-w21",
+   "task": "Ported HiGHS slab/slice MILP/LNS assault on d6 M1120",
+   "has_readme": true,
+   "has_submission": true,
+   "files_count": 25,
+   "status": "computer-assisted (exact arithmetic)",
+   "claim": "Ported destroy-reoptimize slab/slice LNS and small-exchange MILP search to d=6 from the verified M=1120 base witness. Re-verified M=1120 exactly by both methods. Exact HiGHS MILPs solved to optimality for all 214 C7^3 slices and all 233 C7^4 slabs with F>r, with no gain (max gains 0 and -4); exhaustive small removals k<=2 on 234 single-blocker and 28581 pair-removal candidates give max gain 0. No independent set of size >1120 was found. Fix-1 C7^5 layers were only probed (3 time-limited) and bands only scanned, so no global optimality is claimed.",
+   "scripts": [
+    "R01_seed_structure.py",
+    "R02_lns_scan.py",
+    "R03_lns_milp.py",
+    "R04_exchange_smallR.py",
+    "R05_summarize.py"
+   ],
+   "outputs": [
+    "results/seed_structure.json",
+    "results/seed_structure.stdout.txt",
+    "results/lns_scan.json",
+    "results/lns_scan.stdout.txt",
+    "results/lns_milp_fix3.json",
+    "results/lns_milp_fix3.stdout.txt",
+    "results/lns_milp_fix2.json",
+    "results/lns_milp_fix2.stdout.txt",
+    "results/lns_milp_fix2_top40.json",
+    "results/lns_milp_fix2_top40.stdout.txt",
+    "results/lns_milp_fix1_probe.json",
+    "results/lns_milp_fix1_probe.stdout.txt",
+    "results/exchange_smallR_k1.json",
+    "results/exchange_smallR_k2.json",
+    "results/exchange_smallR_summary.json",
+    "results/exchange_smallR_k12.stdout.txt",
+    "results/attempt_ledger.json",
+    "results/file_hashes.json"
+   ],
+   "witnesses": []
+  },
+  {
+   "agent": "lq-p3-w22",
+   "dir": "agents/lq-p3-w22",
+   "task": "Round-2 exact discrete verifier/red-team for d6 candidates",
+   "has_readme": true,
+   "has_submission": true,
+   "files_count": 13,
+   "status": "computer-assisted (exact arithmetic)",
+   "claim": "Round-2 fast exact d=6 discrete verifier/red-team: both independent exact methods (center-bitset closed-box marking N[x]\u2229S={x}; literal direct pairwise cyclic Chebyshev histogram) pass 28/28 selftests, confirm common/base M1119 and M1120 valid with expected sha256 and shared verifier acceptance, and scan all pod3 Round-2 agent JSON at run time. Snapshot found no new discrete_z7 candidates and no baseline-beating witness; exact baseline threshold is M>=1198.",
+   "scripts": [
+    "d6_verify_r2.py"
+   ],
+   "outputs": [
+    "selftest_output.txt",
+    "base_verification.json",
+    "verification_report.json",
+    "candidate_verdicts.json",
+    "shared_verifier/base_M1119.json",
+    "shared_verifier/base_M1119.log",
+    "shared_verifier/base_M1120.json",
+    "shared_verifier/base_M1120.log",
+    "shared_verifier/scan_lq-p3-w07__best_d6_M1120_base.json",
+    "shared_verifier/scan_lq-p3-w07__best_d6_M1120_base.log"
+   ],
+   "witnesses": []
+  },
+  {
+   "agent": "lq-p3-w23",
+   "dir": "agents/lq-p3-w23",
+   "task": "Structural kill memo and d6 feasibility arithmetic",
+   "has_readme": true,
+   "has_submission": true,
+   "files_count": 5,
+   "status": "proved (written proof)",
+   "claim": "R2-4 structural kill memo with exact arithmetic: no product/twist/torus/ independent-base lift of sub-baseline factors can beat B=3.2588407547461085; exact least baseline-beating thresholds are d6 M>=1198 and d10 M>=135093 and d12 M>=1434689; d6 base M1120 has root 3.2225747786<B and is 78 codewords below threshold; 368^2=135424 beats d10 threshold, 1198^2=1435204 beats d12 threshold, while 367^2 and 1120^2 are sub-baseline. Observed Round-2 candidates at script time are only M1119/M1120 copies (all below B).",
+   "scripts": [
+    "round2_kill_checks.py"
+   ],
+   "outputs": [
+    "round2_kill_results.json"
+   ],
+   "witnesses": []
+  }
+ ],
+ "d6_candidates": [
+  {
+   "agent": "lq-p3-w07",
+   "path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round2/pod3_d6_support/agents/lq-p3-w07/best_d6_M1120_base.json",
+   "exists": true,
+   "sha256": "12771f82cebb2a544855e753bbcad98cd33c9d2bc59f3924425897f0da1548c9",
+   "d": 6,
+   "M": 1120,
+   "sha256_actual": "12771f82cebb2a544855e753bbcad98cd33c9d2bc59f3924425897f0da1548c9",
+   "sha256_match": true,
+   "beats_baseline": false
+  },
+  {
+   "agent": "lq-p3-w09",
+   "path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round2/pod3_d6_support/agents/lq-p3-w09/witness_d6_M1120_basecopy.json",
+   "exists": true,
+   "sha256": "ed86c4fe3ea3b2ee437cb751a7b29ff1e4a81c7c68de8c4c1891deaff4ffa0d7",
+   "d": 6,
+   "M": 1120,
+   "sha256_actual": "ed86c4fe3ea3b2ee437cb751a7b29ff1e4a81c7c68de8c4c1891deaff4ffa0d7",
+   "sha256_match": true,
+   "beats_baseline": false
+  },
+  {
+   "agent": "lq-p3-w14",
+   "path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round2/pod3_d6_support/agents/lq-p3-w14/best_valid_d6_M1120.json",
+   "exists": true,
+   "sha256": "ed86c4fe3ea3b2ee437cb751a7b29ff1e4a81c7c68de8c4c1891deaff4ffa0d7",
+   "d": 6,
+   "M": 1120,
+   "sha256_actual": "ed86c4fe3ea3b2ee437cb751a7b29ff1e4a81c7c68de8c4c1891deaff4ffa0d7",
+   "sha256_match": true,
+   "beats_baseline": false
+  },
+  {
+   "agent": "lq-p3-w16",
+   "path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round2/pod3_d6_support/agents/lq-p3-w16/lq-p3-w16-d6-M1078-order49-quotient-v1.json",
+   "exists": true,
+   "sha256": "8776cb722447d5753ce55e387002a8d5cf84cef488d96c5b017b95a0705385ca",
+   "d": 6,
+   "M": 1078,
+   "sha256_actual": "8776cb722447d5753ce55e387002a8d5cf84cef488d96c5b017b95a0705385ca",
+   "sha256_match": true,
+   "beats_baseline": false
+  }
+ ],
+ "best_d6_candidate": {
+  "agent": "lq-p3-w07",
+  "path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round2/pod3_d6_support/agents/lq-p3-w07/best_d6_M1120_base.json",
+  "exists": true,
+  "sha256": "12771f82cebb2a544855e753bbcad98cd33c9d2bc59f3924425897f0da1548c9",
+  "d": 6,
+  "M": 1120,
+  "sha256_actual": "12771f82cebb2a544855e753bbcad98cd33c9d2bc59f3924425897f0da1548c9",
+  "sha256_match": true,
+  "beats_baseline": false
+ },
+ "candidates_above_1120": [],
+ "baseline_beating_candidates": [],
+ "headcount_total_including_lead": 24,
+ "lead": {
+  "name": "lq-pod3",
+  "dir": ".",
+  "artifacts": [
+   "ROUND2_PROTOCOL.md",
+   "ROSTER.json",
+   "ROUND2_REPORT.md",
+   "ROUND2_REPORT.json",
+   "common/base/",
+   "common/build_round2_report.py",
+   "common/lead_lns_d6.py",
+   "common/lead_subgroup_quotient.py"
+  ]
+ },
+ "round2_outcome": {
+  "best_verified_M": 1120,
+  "new_intermediate_M_gt_1120": 0,
+  "baseline_beating_witnesses": 0,
+  "corridor_movement": false,
+  "d6_threshold_M": 1198,
+  "base_sha256": "ed86c4fe3ea3b2ee437cb751a7b29ff1e4a81c7c68de8c4c1891deaff4ffa0d7",
+  "workers_complete": 23,
+  "all_workers_count": 23
+ }
+}

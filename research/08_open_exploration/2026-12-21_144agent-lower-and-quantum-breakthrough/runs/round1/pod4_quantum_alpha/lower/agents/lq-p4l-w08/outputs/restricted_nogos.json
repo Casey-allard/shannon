@@ -1,0 +1,123 @@
+{
+ "agent": "lq-p4l-w08",
+ "script": "02_restricted_nogos.py",
+ "domination_audit": {
+  "count": 980,
+  "dominate_all_49": 980,
+  "fail_to_dominate": 0
+ },
+ "subgraph_theta_deleted_closed_neighborhood": {
+  "num_vertices": 40,
+  "num_edges": 144,
+  "theta_clarabel": 9.747682464431984,
+  "status": "optimal",
+  "theta_lt_10": true,
+  "margin_below_10": 0.2523175355680163,
+  "num_positive_eigs": 7,
+  "top_eigs": [
+   0.10133544811811077,
+   0.12910992926632736,
+   0.12910992926637332,
+   0.17943605705758658,
+   0.32321324673595286
+  ]
+ },
+ "exact_m10_baseline": {
+  "hermitian_exact": true,
+  "sum_exact": true,
+  "cross_zero_exact": true,
+  "n_cross_entries_checked": 44100,
+  "violations": [],
+  "r": 2,
+  "m": 10,
+  "rho": [
+   [
+    "1",
+    "0"
+   ],
+   [
+    "0",
+    "1"
+   ]
+  ],
+  "message_support_sites": [
+   [
+    3,
+    5
+   ],
+   [
+    5,
+    8
+   ],
+   [
+    8,
+    18
+   ],
+   [
+    18,
+    20
+   ],
+   [
+    20,
+    23
+   ],
+   [
+    23,
+    28
+   ],
+   [
+    28,
+    32
+   ],
+   [
+    32,
+    37
+   ],
+   [
+    37,
+    42
+   ],
+   [
+    42,
+    3
+   ]
+  ],
+  "note": "exact integer entries; PSD diagonal; cross-products are 0/1 matrices"
+ },
+ "numeric_trace_inequality_sanity": {
+  "trials": 200,
+  "satisfied": 200,
+  "max_tot_over_trho": 0.7180226458597563,
+  "max_violation": 0.0,
+  "claim": "sum_i Tr beta_i^u <= Tr rho for orthogonal-range PSD beta_i <= rho"
+ },
+ "theorems": {
+  "A_commuting": {
+   "statement": "If all beta_i^u (i<=m, u in V) commute pairwise, then m <= alpha(C7^2)=10, for every finite rank r and every PSD rho.",
+   "proof_sketch": "Simultaneously diagonalise. For each basis coordinate a with rho_aa>0 and each message i pick u_i(a) with (beta_i^{u_i(a)})_aa>0. If i!=j and u_i(a) ~ u_j(a) (including equality) then 0=(beta_i^{u_i} beta_j^{u_j})_aa=(beta_i^{u_i})_aa(beta_j^{u_j})_aa>0 contradiction. Hence {u_i(a)} is an independent set, m<=alpha.",
+   "status": "proved (written)",
+   "verified_here": "analytic; numeric sanity in numeric_trace_inequality_sanity"
+  },
+  "B_classical_support_saturation": {
+   "statement": "Let I be any maximum independent set (|I|=10). If messages 1..10 have beta_i^v=0 for v not in I and rho=sum_u beta_i^u is positive definite on its support, then for every u in I, span_i range(beta_i^u)=supp(rho)=C^r; in particular every 3x3 neighbourhood span is C^r and NO 11th PSD message (any rank) can be added. Equivalently the classical m=10 frame is operator-saturating.",
+   "proof_sketch": "At u in I the beta_i^u are PSD, pairwise orthogonal ranges, and beta_i^u<=rho. For T_u=span range(beta_i^u): Tr(P_{T_u} rho P_{T_u})=Tr rho - Tr(P_{T_u^perp} rho P_{T_u^perp}) equals the sum of Tr beta_i^u contributions only if T_u full; formally sum_i Tr beta_i^u <= Tr(P_{T_u} rho P_{T_u}) <= Tr rho. Summing u in I gives 10 Tr rho <= sum_u Tr(P_{T_u}rhoP_{T_u}) <= 10 Tr rho, so equality and T_u=supp(rho). Then for any site w, N[w] cap I is nonempty (I dominating, alpha=10) and contains a site u with T_u=C^r, so any beta_11^w has range in the orthocomplement of T_u = 0. Summing beta_11^w=rho gives contradiction.",
+   "status": "proved (written)",
+   "verified_here": "availability subspaces all trivial for cyclic classical frames r=2..10 (script 04 output)"
+  },
+  "C_all_sites_active_rigidity": {
+   "statement": "Let m=r and suppose rank-one vectors w_i^u in C^r exist for all i<=m and all u in V (every message active at every site), with rho=sum_u w_i^u w_i^{u*} independent of i and w_i^{u*} w_j^v=0 for i!=j, u~v. Then each message is collinear, so rank(rho)=1; hence for r=m=11 this is impossible.",
+   "proof_sketch": "At each u the m=r vectors are pairwise orthogonal and nonzero, hence an orthonormal basis: w_i^u=c_i^u phi_i^u. For u~v, phi_i^u^* phi_j^v=0 for i!=j, i.e. U_u^*U_v diagonal. C7^2 connected => all U_u=U D_u for diagonal unitaries D_u. Then all w_i^u are proportional to the fixed vector U e_i; message i's frame sum is rank 1, contradicting rank(rho)=r>1.",
+   "status": "proved (written)"
+  },
+  "D_leakage": {
+   "statement": "In ANY feasible m=11 PSD ensemble (beta_i^u PSD, sum_u beta_i^u=rho fixed, beta_i^u beta_j^v=0 for i!=j and u~v) and for EVERY maximum independent set I (|I|=10): sum_{u in I} sum_{i=1}^{11} Tr beta_i^u <= 10 Tr(rho). Hence the total trace outside I is >= Tr(rho), i.e. at least 1/11 of the total trace 11 Tr(rho) lies off every classical 10-code.",
+   "proof_sketch": "At any fixed site u, the beta_i^u have pairwise orthogonal ranges and beta_i^u<=rho; choosing orthonormal bases of the ranges yields sum_i Tr beta_i^u <= Tr(P_{T_u}rhoP_{T_u}) <= Tr rho. Summing over u in I (10 sites) gives the bound. For m=11, sum_u sum_i Tr beta_i^u=11 Tr(rho), so the complement of I carries >= Tr(rho).",
+   "status": "proved (written)"
+  },
+  "E_localised_extra_message": {
+   "statement": "No 11-message ensemble can have one message beta_11 supported only on a single vertex u with the other 10 supported on V\\N[u]: theta(C7^2[V\\N[u]])=9.747682... <10 and alpha*(H)<=theta(H). More generally no 10-message alpha* code exists on the 40-vertex induced subgraph outside a 3x3 closed neighbourhood.",
+   "status": "numerical theta upper bound (CLARABEL), below 10 by margin 0.2523"
+  }
+ },
+ "all_theorem_checks_pass": true
+}

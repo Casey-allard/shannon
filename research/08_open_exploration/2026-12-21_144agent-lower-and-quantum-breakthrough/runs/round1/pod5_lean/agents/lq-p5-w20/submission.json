@@ -1,0 +1,202 @@
+{
+  "agent": "lq-p5-w20",
+  "pod": "pod5_lean",
+  "task": "headline_independent",
+  "claim": "By a self-contained Init-only Lean 4 development, any raw-numerator torus packing of M points in dimension d at resolution q>0 (coordinates x_i < 7q, pairwise cyclic separation >= 2q in some coordinate) certifies Theta(C7) >= M^(1/d), formalized as ThetaGe M d; likewise any Z_7^d packing of size M certifies ThetaGe M d.",
+  "status": "proved (Lean)",
+  "theorems": [
+    {
+      "name": "Pod5.p5Cyc_self",
+      "statement": "\u2200 (n a : Nat), p5Cyc n a a = 0",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.p5Cyc_lt_of_mod_left",
+      "statement": "\u2200 {N a b t K : Nat}, (a + N - b) % N = t \u2192 t < K \u2192 p5Cyc N a b < K",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5Cyc_lt_of_mod_right",
+      "statement": "\u2200 {N a b t K : Nat}, (a + N - b) % N = t \u2192 N - t < K \u2192 p5Cyc N a b < K",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5Cyc7_lt_two_cases",
+      "statement": "\u2200 (a b : Fin 7), p5Cyc 7 a.val b.val < 2 \u2192 a.val = b.val \u2228 a.val = b.val + 1 \u2228 b.val = a.val + 1 \u2228 (a.val = 0 \u2227 b.val = 6) \u2228 (b.val = 0 \u2227 a.val = 6)",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.p5Floor_lt_nat",
+      "statement": "\u2200 (q : Nat), 0 < q \u2192 \u2200 (u v : Nat), u < 7*q \u2192 v < 7*q \u2192 p5Cyc 7 (u/q) (v/q) < 2 \u2192 p5Cyc (7*q) u v < 2*q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.p5Floor_lt",
+      "statement": "\u2200 (q : Nat), 0 < q \u2192 \u2200 (u v : Fin (7*q)), p5Cyc 7 (u.val/q) (v.val/q) < 2 \u2192 p5Cyc (7*q) u.val v.val < 2*q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.p5ProdPoint_fst",
+      "statement": "\u2200 {m n : Nat} {x x' : Z7Point m} {y y' : Z7Point n}, p5ProdPoint x y = p5ProdPoint x' y' \u2192 x = x'",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.p5ProdPoint_snd",
+      "statement": "\u2200 {m n : Nat} {x x' : Z7Point m} {y y' : Z7Point n}, p5ProdPoint x y = p5ProdPoint x' y' \u2192 y = y'",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.p5List_sum_map_const",
+      "statement": "\u2200 {\u03b1 : Type} (l : List \u03b1) (c : Nat), (l.map (fun _ => c)).sum = l.length * c",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.p5TensorList_length",
+      "statement": "\u2200 {m n : Nat} (S : List (Z7Point m)) (T : List (Z7Point n)), (p5TensorList S T).length = S.length * T.length",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.p5TensorList_mem",
+      "statement": "\u2200 {m n : Nat} {S : List (Z7Point m)} {T : List (Z7Point n)} {z : Z7Point (m+n)}, z \u2208 p5TensorList S T \u2194 \u2203 x, x \u2208 S \u2227 \u2203 y, y \u2208 T \u2227 z = p5ProdPoint x y",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.p5TensorList_nodup",
+      "statement": "\u2200 {m n : Nat} {S : List (Z7Point m)} {T : List (Z7Point n)}, S.Nodup \u2192 T.Nodup \u2192 (p5TensorList S T).Nodup",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.p5TensorList_conflict_eq",
+      "statement": "\u2200 {m n : Nat} {S : List (Z7Point m)} {T : List (Z7Point n)}, p5Z7Packing m S \u2192 p5Z7Packing n T \u2192 \u2200 {z z' : Z7Point (m+n)}, z \u2208 p5TensorList S T \u2192 z' \u2208 p5TensorList S T \u2192 p5Z7Conflict (m+n) z z' \u2192 z = z'",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.p5TensorPacking",
+      "statement": "\u2200 {m n : Nat} {S : List (Z7Point m)} {T : List (Z7Point n)}, p5Z7Packing m S \u2192 p5Z7Packing n T \u2192 p5Z7Packing (m+n) (p5TensorList S T)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.p5ZeroPacking",
+      "statement": "p5Z7Packing 0 [p5ZeroZ7Point]",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5PowList_length",
+      "statement": "\u2200 {d : Nat} (S0 : List (Z7Point d)) (k : Nat), (p5PowList S0 k).length = S0.length ^ k",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.p5PowList_packing",
+      "statement": "\u2200 {d : Nat} {S0 : List (Z7Point d)}, p5Z7Packing d S0 \u2192 \u2200 k : Nat, p5Z7Packing (d*k) (p5PowList S0 k)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.p5DiscreteCertificate_thetaGe",
+      "statement": "\u2200 (d : Nat) (pts : List (Z7Point d)), p5Z7Packing d pts \u2192 ThetaGe pts.length d",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.p5DiscreteCertificate_thetaGe_of_sep",
+      "statement": "\u2200 (d : Nat) (pts : List (Z7Point d)), pts.Nodup \u2192 (\u2200 x \u2208 pts, \u2200 y \u2208 pts, x \u2260 y \u2192 \u2203 i : Fin d, 2 \u2264 p5Cyc 7 (x i).val (y i).val) \u2192 ThetaGe pts.length d",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.p5FloorPoint_val",
+      "statement": "\u2200 {q d : Nat}, 0 < q \u2192 \u2200 {x : Fin d \u2192 Nat}, (\u2200 i, x i < 7*q) \u2192 \u2200 i : Fin d, (p5FloorPoint q d x i).val = x i / q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.p5TorusCertificate_thetaGe",
+      "statement": "\u2200 (q d : Nat), 0 < q \u2192 \u2200 (pts : List (Fin d \u2192 Nat)), (\u2200 x \u2208 pts, \u2200 i, x i < 7*q) \u2192 pts.Nodup \u2192 (\u2200 x \u2208 pts, \u2200 y \u2208 pts, x \u2260 y \u2192 \u2203 i, 2*q \u2264 p5Cyc (7*q) (x i) (y i)) \u2192 ThetaGe pts.length d",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "files": [
+    "lq-p5-w20.lean",
+    "compile.log",
+    "axioms.log",
+    "README.md",
+    "submission.json"
+  ],
+  "scripts": [],
+  "outputs": [
+    "compile.log",
+    "axioms.log"
+  ],
+  "falsifier": "A counterexample to the floor-reduction lemma (u/q and v/q adjacent mod 7 while scaled cyclic distance >= 2q) or to the conflict implication for tensor products would refute the chain; the result is conditional on its hrange/hnodup/hsep (resp. p5Z7Packing) hypotheses and makes no claim that a specific record-beating witness exists. No specific witness data is included.",
+  "closed_buckets_avoided": "N/A \u2014 lower-bound formalization, no upper-bound bucket used",
+  "blockers": [],
+  "compile_exit_code": 0,
+  "lean_version": "4.32.2",
+  "imports": [
+    "Init",
+    "Init.Omega"
+  ],
+  "forbidden_constructs": "none (no sorry, admit, axiom declaration, unsafe, partial, native_decide)"
+}

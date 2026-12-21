@@ -1,0 +1,51 @@
+{
+  "agent": "lq-p6-w14",
+  "pod": "pod6_verifier",
+  "claim": "Exact benchmark of two independent discrete Z_7^d zero-conflict verification algorithms: (A) big-integer bitmask over 7^d cells using exact masked cyclic digit shifts to build the nonzero shifted union S, conflict iff (S & B) != 0; (B) independent direct cyclic-coordinate/Chebyshev check (pure-Python pairwise reference and exact-integer numpy bucketed neighbour search). Both methods agree on all 30 benchmark cases (seeds d=4..8, synthetic sparse/structured/dense sets to d=10 incl. dense d=10 M=134,689, and 5 negative/adversarial fixtures) and on 660 randomized differential tests. At d=10 M=134,689 bitmask takes 12.99 s / 622 MiB RSS delta (673 MiB peak) and direct bucketed takes 32.26 s / 72 MiB delta (123 MiB peak). Concrete defect found in the published shared verifier: its conflict_bigint_bitmask is an O(d M^2/word) point-index bitset intersection (108.84 s on dense_d10, ~8.4x slower than the 7^d shifted-union bitmask) and its conflict_direct_cyclic is an O(M^2 d) pairwise loop (122.85 s on dense_d9; dense_d10 too slow to run). No correctness counterexample to the shared bigint logic was found; the defect is scalability/architecture, with recommended replacement algorithms provided.",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "discrete_verify.py",
+    "benchmark.py",
+    "test_discrete_verify.py",
+    "shared_verifier_probe.py"
+  ],
+  "outputs": [
+    "benchmark_results.json",
+    "benchmark_progress.txt",
+    "benchmark_stdout.txt",
+    "test_results.json",
+    "test_output.txt",
+    "shared_verifier_probe_seeds.json",
+    "shared_verifier_probe_seeds.log",
+    "shared_verifier_probe_results.json",
+    "README.md"
+  ],
+  "files": [
+    "README.md",
+    "discrete_verify.py",
+    "benchmark.py",
+    "test_discrete_verify.py",
+    "shared_verifier_probe.py",
+    "submission.json",
+    "benchmark_results.json",
+    "benchmark_progress.txt",
+    "benchmark_stdout.txt",
+    "test_results.json",
+    "test_output.txt",
+    "shared_verifier_probe_seeds.json",
+    "shared_verifier_probe_seeds.log",
+    "shared_verifier_probe_results.json"
+  ],
+  "commands": [
+    "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error test_discrete_verify.py",
+    "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error benchmark.py --out benchmark_results.json",
+    "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error shared_verifier_probe.py --cases seed_d4,seed_d5,seed_d6,seed_d7,seed_d8 --out shared_verifier_probe_seeds.json"
+  ],
+  "pass_fail_evidence": {
+    "unit_tests": "13/13 PASS, exit 0 (test_results.json); includes seeds, wrap-boundary regressions, duplicates, 600 random differential trials, malformed inputs, witness-dict contract, k-variant agreement.",
+    "benchmark": "30/30 cases PASS, all_pass=true, exit 0 (benchmark_results.json); bitmask and direct_bucketed decisions agree with expected labels on every case (27 accepts, 3 rejects; translated_wrap_d4 accepts).",
+    "shared_verifier_probe": "seeds d=4..8 both shared methods conflict=False; dense_d9 both conflict=False (bigint 9.536 s, direct 122.847 s); dense_d10 shared bigint conflict=False 108.837 s (shared direct not run, quadratic extrapolation >25 min). No correctness mismatch found."
+  },
+  "falsifier": "Any valid Z_7^d point set on which verify_bitmask and verify_direct_bucketed disagree, or a conflict-free set rejected / conflicting set accepted by either method, or a case where the masked cyclic-shift invariant S.bit_length() <= 7^d fails. Also any input where the unmasked shift demonstration in test_wrap_boundary_examples no longer shows the [(6,0),(0,0)] false negative. None found.",
+  "closed_bucket_check": "Not an upper-bound or spectral proposal; verification algorithm benchmark only. No Buckets 1-37 claimed, revived, or modified. Does not touch protected paths or Pods 1-5 Round-1 outputs; read-only inspection of prior alpha-star NPA scripts and of shared checks/verify_lower_and_quantum.py only."
+}

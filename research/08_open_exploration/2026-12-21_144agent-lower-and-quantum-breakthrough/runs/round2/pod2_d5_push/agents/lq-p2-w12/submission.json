@@ -1,0 +1,76 @@
+{
+ "agent": "lq-p2-w12",
+ "pod": "pod2_d5_push",
+ "round": 2,
+ "tree": "tree-cf3b9aaf4be9b9c1",
+ "shared_task": "task-30",
+ "task": "lq-pod2",
+ "claim": "Exact single-exchange solution-space traversal around the Z7^5 M=367 seed: classified every outside vertex by its conflict set C(v) vs the 367 seed cells (7 vertices with |C|=1, 231 with |C|=2, 1504 with |C|=3), enumerated all exchange pools P_R={v outside: C(v) subset R} for |R|=1,2,3 reachable in one exchange from the seed, and solved exact maximum independent sets on every pool. Exhaustive result: NO pool has MIS(P_R) > |R|, so no M=368 code is reachable from the seed by a single r<=3 exchange (r=1: 7 pools MIS=1; r=2: 55 nonempty pools, max MIS=2; r=3: 413 pools with >=3 vertices, max MIS=3). Found 7+25+38=70 alternative optimum pools (95 incl. redundant singleton triples) giving diverse M=367 codes for BFS expansion; the BFS traversal script is written but was NOT run before the Round-2 hard stop.",
+ "status": "numerical",
+ "scripts": [
+  "exchange.py",
+  "traverse.py"
+ ],
+ "outputs": [
+  "outputs_summary.json"
+ ],
+ "files": [
+  "submission.json",
+  "README.md",
+  "exchange.py",
+  "traverse.py",
+  "outputs_summary.json"
+ ],
+ "best_exact_verified": {
+  "discrete_z7_d5_seed": {
+   "M": 367,
+   "d": 5,
+   "verify_discrete_ok": true,
+   "methods": [
+    "kdtree",
+    "bitset"
+   ],
+   "check_bound": {
+    "beats_certified_baseline": false,
+    "root_float": 3.257865966783516,
+    "threshold_d": 368,
+    "meets_threshold": false
+   },
+   "seed_sha256": "d10f43a2b03eb020099dce3502ce8f9b07d4d8d9adaf416816be1d311a1837d0"
+  },
+  "M368_found": false,
+  "improvements_found": 0
+ },
+ "r1_r2_r3_exact": {
+  "r1": {
+   "pools": 7,
+   "MIS_hist": {
+    "1": 7
+   },
+   "improving_pools": 0,
+   "alt_367_pools": 7
+  },
+  "r2": {
+   "candidates": 2738,
+   "MIS_hist_among_pool_size_ge_2": {
+    "1": 30,
+    "2": 25
+   },
+   "improving_pools": 0,
+   "alt_367_pools": 25
+  },
+  "r3": {
+   "candidates": 83628,
+   "MIS_hist_among_pool_size_ge_3": {
+    "1": 121,
+    "2": 254,
+    "3": 38
+   },
+   "improving_pools": 0,
+   "alt_367_pools": 38
+  }
+ },
+ "falsifier": "An M=368 Z7^5 zero-conflict code obtained from the seed by removing <=3 seed vertices and adding >r non-conflicting outside vertices would falsify the single-exchange negative result; none exists (exhaustive exact MIS on all such pools). M=368 might still be reachable by multi-step BFS through alternative 367-codes or r>=4 exchanges, which were not completed before hard stop.",
+ "blockers": "Round-2 hard stop arrived before running traverse.py BFS over the alternative 367-code library. Single-exchange r<=3 from seed is exhaustively closed with no improvement.",
+ "closed_buckets_avoided": "Constructive direct discrete lower-bound search only; no upper-bound claim."
+}

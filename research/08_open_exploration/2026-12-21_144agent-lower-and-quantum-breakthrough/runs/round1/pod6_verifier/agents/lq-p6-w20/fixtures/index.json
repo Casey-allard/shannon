@@ -1,0 +1,59 @@
+{
+  "schema": "lq-p6-w20/fixture-index/v0.1",
+  "description": "Expected independent-checker outcomes for the synthetic CLARABEL receipt fixtures. expected_reason_codes must all be present in the checker's reason_codes; additional secondary codes are allowed.",
+  "fixtures": [
+    {
+      "id": "good_clarabel_d4style",
+      "file": "good_manifest.json",
+      "expected_accepted": true,
+      "expected_reason_codes": [],
+      "purpose": "positive control: valid CLARABEL multi-block receipt"
+    },
+    {
+      "id": "bad_scs_only",
+      "file": "bad_scs_only.json",
+      "expected_accepted": false,
+      "expected_reason_codes": [
+        "solver_not_clarabel"
+      ],
+      "purpose": "SCS-only label must be rejected (CLARABEL required)"
+    },
+    {
+      "id": "bad_sign_flipped_dual",
+      "file": "bad_sign_flipped_dual.json",
+      "expected_accepted": false,
+      "expected_reason_codes": [
+        "dual_not_psd",
+        "dual_consistency_residual_too_large"
+      ],
+      "purpose": "wrong-sign dual slack must be rejected"
+    },
+    {
+      "id": "bad_non_psd_certificate",
+      "file": "bad_non_psd_certificate.json",
+      "expected_accepted": false,
+      "expected_reason_codes": [
+        "dual_not_psd"
+      ],
+      "purpose": "internally consistent dual with min eig -1/2 must be rejected"
+    },
+    {
+      "id": "bad_objective_mismatch",
+      "file": "bad_objective_mismatch.json",
+      "expected_accepted": false,
+      "expected_reason_codes": [
+        "reported_dual_objective_mismatch"
+      ],
+      "purpose": "reported dual objective off by +0.25 must be rejected"
+    },
+    {
+      "id": "bad_residual_too_large",
+      "file": "bad_residual_too_large.json",
+      "expected_accepted": false,
+      "expected_reason_codes": [
+        "primal_affine_residual_too_large"
+      ],
+      "purpose": "primal equality residual 1e-3 > 1e-6 must be rejected"
+    }
+  ]
+}

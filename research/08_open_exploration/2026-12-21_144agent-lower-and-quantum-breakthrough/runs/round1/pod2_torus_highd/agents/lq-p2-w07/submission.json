@@ -1,0 +1,41 @@
+{
+  "agent": "lq-p2-w07",
+  "pod": "pod2_torus_highd",
+  "tree": "tree-cf3b9aaf4be9b9c1",
+  "claim": "Exact search of structured Bragg lattices (circulant, reverse-circulant, negacyclic, banded Toeplitz with diag in {2,3,4}, wider integer bands) in d=5,6,7 and half-window sublattice seeds for two-coset packings: no integer lattice with r_min >= 2 (zero-conflict in the side-7/2 torus) was found. Best exact r_min: d=5 378/191 = 1.9790575916 at M=382; d=6 35/18 = 1.9444444444 at M=1296; d=7 21/11 = 1.9090909091 at M=3993 (circulant-family best d=7: 9338/5127 at M=5127). Half-window two-coset sublattice seeds: d=5 best 392/197 = 1.9898477157 at M0=197; d=6 best 427/216 = 1.9768518519 at M0=648; none valid (all < 2), so no two-coset witness constructed. Random scans are not a proof of global optimality; exact r_min values are certified per candidate by exact integer arithmetic.",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "bragg_core.py",
+    "families.py",
+    "search_circ.py",
+    "search_toeplitz.py"
+  ],
+  "outputs": [
+    "scan_circ5_circ.json", "scan_circ5_rev.json", "scan_circ5_neg.json",
+    "scan_circ5_circ_rand.json", "scan_circ5_rev_rand.json", "scan_circ5_neg_rand.json",
+    "scan_circ6_circ.json", "scan_circ6_rev.json", "scan_circ6_neg.json",
+    "scan_circ6_circ_rand.json", "scan_circ6_rev_rand.json", "scan_circ6_neg_rand.json",
+    "scan_circ7_circ.json", "scan_circ7_rev.json", "scan_circ7_neg.json",
+    "scan_circ7_circ_rand.json", "scan_circ7_rev_rand.json", "scan_circ7_neg_rand.json",
+    "scan_circ_rand.log",
+    "scan_toep5_d3.json", "scan_toep5_d234.json", "scan_toep5_d4.json",
+    "scan_toep6_d3.json", "scan_toep6_d234.json", "scan_toep6_d4.json",
+    "scan_toep7_d3.json", "scan_toep7_d234.json", "scan_toep7_d4.json",
+    "half5_d3.json", "half5_d234.json", "half5_d4.json",
+    "half6_d3.json", "half6_d234.json", "half6_d4.json"
+  ],
+  "files": ["README.md", "submission.json"],
+  "witness": null,
+  "witness_sha256": null,
+  "results": {
+    "d5": {"best_r_min": "378/191", "best_r_min_float": 1.9790575916230366, "best_M": 382, "rho": 108, "valid": false, "window": [368, 525]},
+    "d6": {"best_r_min": "35/18", "best_r_min_float": 1.9444444444444444, "best_M": 1296, "rho": 360, "valid": false, "window": [1198, 1838]},
+    "d7": {"best_r_min": "21/11", "best_r_min_float": 1.9090909090909092, "best_M": 3993, "rho": 1089, "valid": false, "window": [3904, 6433], "note": "from banded Toeplitz diag-3 random scan; circulant/reverse/negacyclic families max 9338/5127=1.8213380144 at M=5127"},
+    "half_window_two_coset_seeds": {
+      "d5": {"best_r_min": "392/197", "best_r_min_float": 1.9898477157360406, "best_M0": 197, "rho": 56, "M0_window": [184, 200], "valid": false},
+      "d6": {"best_r_min": "427/216", "best_r_min_float": 1.9768518518518519, "best_M0": 648, "rho": 183, "M0_window": [599, 666], "valid": false}
+    }
+  },
+  "falsifier": "A valid lattice packing needs r_min >= 2, i.e. rho >= ceil(2M/7) for every nonzero subgroup element. Every exact candidate found has r_min < 2 (best values above), so all fail the cyclic L-infinity >= 1 condition; no torus witness is emitted. The search spaces are explicit exhaustive structured subspaces plus random samples, not all integer matrices; the exact non-existence within these samples is the only negative claim.",
+  "avoids_closed_buckets": "Lower-bound construction search only; no upper-bound bucket claimed or revisited. Uses exact Fraction/integer certification (no float-only claims)."
+}

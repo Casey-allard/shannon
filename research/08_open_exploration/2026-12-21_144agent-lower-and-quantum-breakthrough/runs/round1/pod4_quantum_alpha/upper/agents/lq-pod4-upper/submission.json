@@ -1,0 +1,57 @@
+{
+  "agent": "lq-pod4-upper",
+  "pod": "pod4_upper",
+  "seat": 12,
+  "role": "lead",
+  "tree": "tree-cf3b9aaf4be9b9c1",
+  "tasks": "lq-pod4",
+  "shared_task": "task-25",
+  "status": "computer-assisted (exact arithmetic)",
+  "status_scope": "Exact integer/Fraction arithmetic for the strip-defect reduction and the delivered orbit/block counts; projection-family obstruction is numerical only; the global Gap Lemma and alpha*(C7^2)<=10 remain open.",
+  "claim": "Lead synthesis of the 12-seat Upper half. Exact strip-defect reduction: for row-pair P_a={rows a,a+1}, S_a:=sum_{b in Z7} d(Q_{a,b})=7-2 Tr V_{P_a}; D=sum_Q d(Q)=sum_a S_a=49-4m == 1 (mod 4); hence S_a>=1 for every row-pair (equivalently Tr V_{P_a}<=3) would imply D>=7 and therefore D>=9, i.e. alpha*(C7^2)<=10. Combined with all seats: alpha*(C7^2) remains in {10,11}; no degree-4 CLARABEL exclusion certificate or dual/Farkas receipt was obtained, no m=11 protocol was constructed, and the Gap Lemma remains unproved. Certified upper bound stays floor(theta(C7)^2)=11. New exact/partial results: degree-4 reduction counts (31,809 independent moment parameters at m=10,11; 20 blocks max 1592), explicit degree-4 2x2 clique localizers and minimal lift (4,957 parameters, doubled blocks), new local operator lemmas L3/L4, exact strip-local attainment of 3, and a numerical projection-family cost floor ~0.3466 for sum ranks > 3d.",
+  "scripts": [
+    "scripts/strip_defect_arithmetic.py",
+    "scripts/strip_projection_probe.py",
+    "scripts/strip_projection_probe2.py",
+    "scripts/assemble_report.py"
+  ],
+  "outputs": [
+    "outputs/strip_defect_arithmetic.json",
+    "outputs/strip_projection_probe.json",
+    "outputs/strip_projection_probe2.json",
+    "outputs/strip_projection_probe3.json",
+    "outputs/verifier_schema.json"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "../ROSTER.json",
+    "../ROSTER.md",
+    "../ROUPER_REPORT.md",
+    "../ROUPER_REPORT.json",
+    "../COORDINATION.md"
+  ],
+  "falsifier": "A global protocol on C7^2 with m=11 (D=5) would refute the Gap Lemma target; none was constructed. A strip-local configuration with Tr V_{P_a}>3 would refute the strip route; none found (exact attainment 3). A degree-4 CLARABEL primal/dual certificate with dual objective <11 and positive margin >=1e-6 would decide the NPA route; none obtained.",
+  "closed_bucket_check": "Strictly Pod-4 quantum decision only; no closed classical upper-bound bucket 1-37, POD1C, T4-SHEARER-TC-1118 or P3^d local-field variance floor is proposed or revived. No protected or out-of-scope path was written by the lead; no git operations; CUDA_VISIBLE_DEVICES='' and /opt/homebrew/opt/python@3.15/bin/python3 -B -W error used; no SCS-only claims.",
+  "evidence": {
+    "strip_defect_reduction": {
+      "identity": "S_a = sum_{b in Z7} d(Q_{a,b}) = 7 - 2 Tr V_{P_a}",
+      "D_identity": "D = sum_Q d(Q) = sum_a S_a = 49 - 4m == 1 (mod 4)",
+      "sufficient_target": "S_a>=1 for all a <=> Tr V_{P_a}<=3 for all a => D>=7 => D>=9 => m<=10",
+      "artifact": "outputs/strip_defect_arithmetic.json"
+    },
+    "projection_probe": {
+      "explicit_feasible_family": "d=4, ranks [1,2,2,2,1,2,2], sum ranks=12=3d, penalty 0",
+      "excess_patterns": "all tested sum ranks>3d patterns d=4..9 give positive orthogonality defect (multiples of approx 0.346609); no feasible >3d pattern found",
+      "status": "numerical observation only, not a proof"
+    },
+    "seat_coverage": {
+      "total_members": 12,
+      "worker_count": 11,
+      "worker_submissions_present": 11,
+      "worker_readmes_present": 11,
+      "certified_exclusion_certificates": 0
+    }
+  },
+  "verified_by": "Lead assembled and checked all 11 worker submission.json/README.md/scripts/outputs; Pod 6 shared verifier checks --schema; no npa_degree4 manifest submitted because no CLARABEL degree-4 certificate exists."
+}

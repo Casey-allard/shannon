@@ -1,0 +1,104 @@
+{
+  "agent": "lq-p3-w14",
+  "pod": "pod3_blowup",
+  "claim": "Validated Zhu/Bohman-Holzman good boxes, skeletons and expansions exactly for Cbar_7 (including (3;4,4) and (3;4,6), the k<=3 n<=4 box table, and a Cbar_7^4 M=17 good-box lift); proved the direct C7 analogue fails: all 34 searched C7 boxes k<=3 n_i<=4 have boundary independent skeleton r_max<3^k (genuine n_i<=3 exact maxima 2,8,26 vs 3,9,27), all 18 genuine small C7 expansions exist iff r_max(b,c)>=2*alpha(C7[B(a)]) and at most double size per added dimension, so no expansion lifts above trivial product/seed sets or the baseline; homomorphism pullback C7->Cbar7 yields only a valid tiny C7^4 M=17 set.",
+  "status": "killed",
+  "scripts": [
+    "goodbox_lib.py",
+    "run_complement_checks.py",
+    "run_c7_checks.py"
+  ],
+  "outputs": [
+    "complement_check_log.json",
+    "box_results.json",
+    "c7_kill_record.json",
+    "complement_stdout.log",
+    "c7_stdout.log"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "goodbox_lib.py",
+    "run_complement_checks.py",
+    "run_c7_checks.py",
+    "complement_check_log.json",
+    "box_results.json",
+    "c7_kill_record.json",
+    "witness_cbar7_d4_M17.json",
+    "witness_c7_d2_M4_expansion.json",
+    "witness_c7_d3_M8_expansion.json",
+    "witness_c7_d4_M17_hom_pullback.json",
+    "complement_stdout.log",
+    "complement_stderr.log",
+    "c7_stdout.log",
+    "c7_stderr.log"
+  ],
+  "falsifier": "Re-run `CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error run_c7_checks.py` (and `run_complement_checks.py`). Any C7 boundary skeleton in a searched box with size >=3^k, or an expansion-derived skeleton exceeding trivial product/seed, or a verified C7 witness beating baseline 368 at d=5, would refute the kill. Current exact checks: all r_max<3^k; no such witness.",
+  "closed_bucket_check": {
+    "closest_buckets": [16, 26],
+    "why_not_closed": "This is a forward lower-bound lift test of the published Zhu good-box machinery, not a classical upper-bound proposal and not a dressing of fractional Haemers or LLL/alpha cuts. The obstruction found is structural and exact for the transfer: the C7 base box B(1) is not 2-good (boundary pair {1,2} is adjacent in C7), and every valid expansion only doubles a skeleton per added dimension (rate <=2 < 3 <= Theta(C7))."
+  },
+  "witnesses": [
+    {
+      "path": "witness_cbar7_d4_M17.json",
+      "sha256": "030894698519bd0564750246a675e4cb0176d27a4be6d316e1f7bbb5f272b88f",
+      "d": 4,
+      "M": 17,
+      "kind": "discrete_z7_complement",
+      "beats_baseline": false,
+      "representation": "materialized",
+      "note": "Independent in Cbar_7^{boxtimes 4} only; certifies Theta(Cbar_7)>=17^(1/4); validation of good-box lift, not a C7 witness."
+    },
+    {
+      "path": "witness_c7_d2_M4_expansion.json",
+      "sha256": "13a80911944282acea8a3911dc9d9d636579d050475295fcc300bc4be146908f",
+      "d": 2,
+      "M": 4,
+      "kind": "discrete_z7",
+      "beats_baseline": false,
+      "representation": "materialized",
+      "note": "Expansion-derived skeleton from B(2) via (2;2,2); below trivial product 9 and seed alpha 10."
+    },
+    {
+      "path": "witness_c7_d3_M8_expansion.json",
+      "sha256": "f0aa2d0f97b98bd5cc9e0d6a4cf243ec2b565e388c12cd4d2aef109edd12571a",
+      "d": 3,
+      "M": 8,
+      "kind": "discrete_z7",
+      "beats_baseline": false,
+      "representation": "materialized",
+      "note": "Two (2;2,2) expansion steps; below trivial product 27 and seed alpha(C7^3)=33."
+    },
+    {
+      "path": "witness_c7_d4_M17_hom_pullback.json",
+      "sha256": "9da409007c93c20982c8ae400a0fe5ea379bcff93f29045405a47f483ae15846",
+      "d": 4,
+      "M": 17,
+      "kind": "discrete_z7",
+      "beats_baseline": false,
+      "representation": "materialized",
+      "note": "Pullback of Cbar_7^4 M=17 along bijective homomorphism C7->Cbar7 (i->2i); below seed d4 M=108 and threshold 113."
+    }
+  ],
+  "kill_records": [
+    {
+      "path": "c7_kill_record.json",
+      "record_id": "lq-p3-w14-c7-goodbox-kill-v1",
+      "summary": "C7 analogue of good boxes/expansions killed: r_max<3^k for all k<=3 n_i<=4 boxes (genuine maxima 2,8,26); B(1) fails (1,2 adjacent in C7); all genuine small expansions exist iff r_max(b,c)>=2*alpha(C7[B(a)]) and only double size; no expansion lift beats trivial product/seed or baseline; hom C7->Cbar7 pullback gives only M=17 at d=4."
+    }
+  ],
+  "verification_commands": [
+    "CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error run_complement_checks.py",
+    "CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error run_c7_checks.py"
+  ],
+  "scripts_sha256": {
+    "goodbox_lib.py": "8cb2cdf128a46977ff847a2fca0b4809e2f521fecf6fea64292d9ea720163fbc",
+    "run_complement_checks.py": "be8a191c4ff05b56b5b3b60db82c2f93bfc8b6df589bc4b78d603a7edfc3a5d3",
+    "run_c7_checks.py": "f79b67688edd274e6267e7a3e23e526fed15818e5bb977d4e3d0fb0a5df167cf"
+  },
+  "outputs_sha256": {
+    "complement_check_log.json": "357f3817603803f36637c9df100e0d11fbbc7798f6cb1e208d6ca74d1438de56",
+    "box_results.json": "89abcc7ddf46d88e16ff27067b579ed59b261fcab99bd077801f988a9e856465",
+    "c7_kill_record.json": "39a0e676b1dbac8308a017611c8dccc28dfa7223db40bc3337f1633e4d90678f"
+  }
+}

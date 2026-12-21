@@ -1,0 +1,199 @@
+{
+  "agent": "lq-p4u-w07",
+  "pod": "pod4_upper",
+  "seat": 7,
+  "claim": "Gap Lemma operator-inequality attack valid for indefinite R_Q. Proved new local operator lemmas L3 (reverse Powers-Stormer: psi >= ||R||_1^2/(1+sqrt(t))^2 >= (1-sqrt(t))^2) and L4 (u=Tr(B^2) <= s=Tr(HB) <= (rho+u)/2 <= rho <= 1; t<=F<=sqrt(t); F>=sum_i||A_i||_2>=sqrt(u), hence F^2>=u), plus exact global sum-rule identities Sigma_Q V_Q=4mH, Sigma_Q R_Q=DH and trace identities. Refuted 8 natural candidate inequalities with explicit local matrices. Verified lead's strip-defect reduction S_a=7-2Tr V_{P_a}, S_a>=1 <=> Tr V_{P_a}<=3; constructed exact strip-local configuration attaining Tr V_P=3 in d=3; found no strip-local config >3. Global W1 sum_Q d(Q)>=9 and W2 sum_Q psi(Q)>=9 remain OPEN; no m=11 global protocol constructed. D>=5 from theta is the sharpest proved global bound; D=5 is the only remaining value below 9.",
+  "status": "proved (written proof)",
+  "status_scope": "proved (written proof) applies to local lemmas L0-L4, exact global sum-rule identities, and the exact strip-local attainment; global Gap Lemma W1/W2 are open/unproved and are recorded as such, not claimed.",
+  "scripts": [
+    "gap_operator.py",
+    "strip_search.py",
+    "strip_opt.py",
+    "explore_local.py",
+    "explore2.py",
+    "check_more.py"
+  ],
+  "outputs": [
+    "outputs/gap_operator.json",
+    "outputs/gap_operator.log",
+    "outputs/strip_search.log",
+    "outputs/strip_opt_c5.log",
+    "outputs/explore2.log",
+    "outputs/strip_opt_c5.npz"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "gap_operator.py",
+    "strip_search.py",
+    "strip_opt.py",
+    "explore_local.py",
+    "explore2.py",
+    "check_more.py",
+    "outputs/gap_operator.json",
+    "outputs/gap_operator.log",
+    "outputs/strip_search.log",
+    "outputs/strip_opt_c5.log",
+    "outputs/explore2.log",
+    "outputs/strip_opt_c5.npz"
+  ],
+  "run_command": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error gap_operator.py",
+  "falsifier": {
+    "proved_local_lemmas_L0_to_L4": "A finite-dimensional 0<=A_i<=H PSD pairwise-orthogonal local configuration (or SDP/analytic counterexample) violating any inequality in L0-L4; none found in 5000 random valid local samples (0 violations; 3011 with indefinite R).",
+    "strip_inequality_Tr_VP_le_3": "A strip-local operator configuration (H, A_i^u on a 2x7 strip with B_i<=H, zero products for adjacent columns/different messages, column trace<=1) with Tr V_P>3; none found. Subspace rank-pattern search d=3,4,5,6 and C5 rank-1 nonconvex optimization found none (finite/inconclusive search, not proof).",
+    "global_W1_W2": "An actual global m=11 protocol on C7^2 (D=5), which would refute W1 and automatically refute W2 because psi<=d implies sum psi<=D=5; also any global protocol with sum_Q psi(Q)<9 would refute W2 while possibly leaving W1 true. Neither found; W1/W2 remain unproved.",
+    "refuted_candidates": "Explicit local counterexample matrices for all 8 refuted candidates are stored under local_audit.false_candidates.*.worst_sample in outputs/gap_operator.json."
+  },
+  "closed_bucket_check": "No closed bucket 1-37, POD1C, T4-SHEARER-TC-1118, or P3^d local-field variance floor is proposed or revived. Work is exclusively the Pod 4 quantum decision (Gap Lemma for alpha*(C7^2)) and does not touch classical upper-bound engines. No files outside agents/lq-p4u-w07 modified; no git operations; no GPU; no package installation; no __pycache__/.pyc.",
+  "evidence": {
+    "primary_artifact": "outputs/gap_operator.json",
+    "proved_local_lemmas": [
+      "L0: d(Q)=Tr R_Q>=0, sum_Q d(Q)=n^2-4m",
+      "L1: psi(Q)=||H^{1/2}-V_Q^{1/2}||_2^2 <= d(Q)",
+      "L2: Tr(R_+)<=1, Tr(R_-)<=1-d, ||R||_1<=2-d",
+      "L3 (new): psi >= ||R||_1^2/(1+sqrt(t))^2 = (p+q)^2/(1+sqrt(1-d))^2 >= (1-sqrt(1-d))^2",
+      "L4 (new): u=Tr(B^2)<=s=Tr(HB)<=(rho+u)/2<=rho<=1; t<=F<=sqrt(t); F>=sum_i||A_i||_2>=sqrt(u); F^2>=u"
+    ],
+    "proved_local_numeric_audit": {
+      "samples_valid": 5000,
+      "samples_with_indefinite_R": 3011,
+      "proved_candidate_violations_total": 0,
+      "max_proved_candidate_violation": 2.245e-15
+    },
+    "refuted_candidates_summary": {
+      "||R||_1 <= 2 d": {
+        "violated_count": 44,
+        "max_violation": 0.121141,
+        "worst_ratio": 3.43
+      },
+      "F^2 >= Tr(HB)": {
+        "violated_count": 685,
+        "max_violation": 0.0224732
+      },
+      "psi <= 2 d - ||R||_1": {
+        "violated_count": 67,
+        "max_violation": 0.143749
+      },
+      "p >= 2 q": {
+        "violated_count": 18,
+        "max_violation": 0.0409664,
+        "min_p_over_q_observed": 1.37581
+      },
+      "F <= Tr(HB)": {
+        "violated_count": 5000,
+        "max_violation": 0.654279
+      },
+      "Tr(HB) >= (Tr B)^2": {
+        "violated_count": 1310,
+        "max_violation": 0.641912
+      },
+      "Tr(B^2) >= (Tr B)^2": {
+        "violated_count": 4422,
+        "max_violation": 0.641912
+      },
+      "psi >= d/2": {
+        "violated_count": 1619,
+        "max_violation": 0.166494,
+        "min_psi_over_d_observed": 0.0022403
+      }
+    },
+    "global_identities": "Verified on 6 explicit global protocols (classical Hales n=5,7,9; fractional rank-1 n=7 m=1; direct sum of two Hales protocols n=7; noncommuting random POVM n=7 m=1 dim=3): residuals of Sigma_Q V_Q=4mH, Sigma_Q R_Q=DH and trace identities <= 2.2e-14.",
+    "global_protocol_results": {
+      "classical_hales_n5": {
+        "D": 5,
+        "sum_psi": 5,
+        "W1": false,
+        "W2": false
+      },
+      "classical_hales_n7": {
+        "D": 9,
+        "sum_psi": 9,
+        "W1": true,
+        "W2": true
+      },
+      "classical_hales_n9": {
+        "D": 9,
+        "sum_psi": 9,
+        "W1": true,
+        "W2": true
+      },
+      "fractional_uniform_n7_m1": {
+        "D": 45,
+        "sum_psi": 25,
+        "W1": true,
+        "W2": true
+      },
+      "direct_sum_hales_n7": {
+        "D": 9,
+        "sum_psi": 9,
+        "W1": true,
+        "W2": true
+      },
+      "noncommuting_povm_n7_m1": {
+        "D": 45,
+        "sum_psi": 25.822108,
+        "W1": true,
+        "W2": true
+      }
+    },
+    "strip_reduction": {
+      "identity": "S_a = sum_b d(Q_{a,b}) = 7 - 2 Tr V_{P_a}; D = sum_a S_a = 49 - 4m == 1 mod 4",
+      "sufficient_target": "S_a >= 1 for every row-pair a  <=>  Tr V_{P_a} <= 3; implies D >= 7 hence D >= 9",
+      "exact_strip_local_attainment": {
+        "d": 3,
+        "H": "I_3/3",
+        "subspace_dims": [
+          2,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "sum_dims": 9,
+        "Tr_VP": 3.0,
+        "B_b_le_H": true,
+        "adjacent_columns_orthogonal": true,
+        "column_traces": [
+          0.666666666666667,
+          0.333333333333333,
+          0.666666666666667,
+          0.333333333333333,
+          0.333333333333333,
+          0.333333333333333,
+          0.333333333333333
+        ],
+        "max_adjacent_column_trace_sum": 1.0
+      },
+      "search_gt_3": {
+        "subspace_rank_patterns": {
+          "d3": {
+            "candidates_gt_3d": 7,
+            "tested": 7,
+            "feasible": []
+          },
+          "d4": {
+            "candidates_gt_3d": 29,
+            "tested": 29,
+            "feasible": []
+          },
+          "d5": {
+            "candidates_gt_3d": 91,
+            "tested_top": 40,
+            "feasible": []
+          },
+          "d6": {
+            "candidates_gt_3d": 239,
+            "tested_top": 40,
+            "feasible": []
+          }
+        },
+        "c5_rank1_nonconvex": "5 restarts converged to total_trace ~1.0025 with frame penalty 1.87e-5 (not an exactly feasible config); no >2 found; inconclusive.",
+        "status": "numerical non-finding only; strip inequality Tr V_P<=3 is NOT proved."
+      }
+    },
+    "sharpest_proved_global_bound": "D = 49 - 4m >= 5 from theta(C7)^2=11.006916; D == 1 mod 4, so D=5 (m=11) is the only remaining value below 9."
+  },
+  "verified_by": "Self-verified by runnable gap_operator.py (exit 0) with captured outputs/gap_operator.json and outputs/gap_operator.log; local sampling seed 20261221, 5000 valid configurations. Independent lead/Pod-6 rerun pending."
+}

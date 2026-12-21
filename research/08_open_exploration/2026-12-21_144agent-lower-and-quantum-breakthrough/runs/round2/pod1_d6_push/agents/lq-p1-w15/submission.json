@@ -1,0 +1,41 @@
+{
+  "agent": "lq-p1-w15",
+  "pod": "pod1_d6_push",
+  "claim": "The d=6 M=1120 start witness is exactly verified 0-conflict (two methods, all 626,640 pairs; shared Pod-6 verifier accepted=true) and decomposes as 772 distinct 5D prefixes (coords 1..5) with 1D-tail sets (coord 0) of size 1-2 across 16 exact tail patterns over the 7 tail values; per-tail 5D cells S_t and all 16 exact-pattern prefix groups are independent in Z7^5, adjacent-tail unions are independent (sizes 342..353). In this 5D-prefix/1D-tail representation the start is coordinate-wise maximal (0 of 16,035 inactive prefixes have any allowed tail; 0 of 772 active prefixes can be enlarged). A 40.1 s compressed LNS run (1318 iterations) found no improvement; no d6 M>1120 witness was found, so best verified M remains 1120 (not a new record; M=1198 is the least integer beating the certified baseline).",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "verify_d6_witness.py",
+    "analyze_d6.py",
+    "tail_analysis_d6.py",
+    "d6_lift_lib.py",
+    "collapse_analyze_d6.py",
+    "d6_lns.py"
+  ],
+  "outputs": [
+    "verify_start_d6_output.json",
+    "verify_start_d6_output.txt",
+    "START_d6_M1120.sha256",
+    "start_analysis.json",
+    "start_analysis_output.txt",
+    "tail_analysis_d6.json",
+    "tail_analysis_d6_output.txt",
+    "collapse_analysis_d6.json",
+    "collapse_analysis_d6_output.txt",
+    "d6_lns_log_40s.json",
+    "d6_lns_40s_output.txt",
+    "shared_verifier_start_d6.json",
+    "shared_verifier_start_d6_output.txt",
+    "hashes.sha256"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "d6_sa.py (implemented, NOT executed; no output or claim)",
+    "witness_*.json: none (no M>1120 witness found)"
+  ],
+  "falsifier": "Run `CUDA_VISIBLE_DEVICES=\"\" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error verify_d6_witness.py --start` (currently ok=true, M=1120, 626,640 pairs) or the shared verifier `checks/verify_lower_and_quantum.py --witness ../START_d6_M1120.json` (currently accepted=true, ok=true); any conflicting pair, duplicate, coordinate-range error, or claimed_M mismatch refutes the verified part. Re-running collapse_analyze_d6.py and finding an inactive prefix with a nonzero allowed tail or an enlargeable active prefix refutes the coordinate-wise maximality statement. Any improved witness must pass both verifiers on its explicit points.",
+  "closed_bucket_check": {
+    "closest_buckets": [18, 19, 22, 34],
+    "why_not_closed": "Constructive discrete Z7^6 independent-set analysis/search (explicit points, exact two-method verification, compressed prefix/tail structure), not an upper-bound engine or spectral certificate; no closed bucket is revived. The negative result is coordinate-wise maximality plus a short LNS log, not a claim that no larger d6 code exists."
+  }
+}

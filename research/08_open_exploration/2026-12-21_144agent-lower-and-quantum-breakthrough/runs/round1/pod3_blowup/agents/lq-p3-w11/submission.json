@@ -1,0 +1,77 @@
+{
+  "agent": "lq-p3-w11",
+  "pod": "pod3_blowup",
+  "claim": "Exact private-pair census for all five seeds (d=4..8): all maximal, addable=0; the d=5 367-code has exactly 7 private neighbours (the '8 private pairs' claim is refuted), and same-centre private neighbours form cliques. Exact d->d+1 extensions: for c in {2,3,4,5} the valid sets are exactly independent subsets of the private confusability graph G_P, with max size M+alpha(G_P) = 112,372,1279,4355,13208 in dimensions 5,6,7,8,9 respectively; for c in {1,6} the max is M; allowing arbitrary new levels and centre deletion gives universal bound 3M, attained by the product embedding, so no private-neighbour one-extension beats simple product.",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "lib_w11.py",
+    "census.py",
+    "extensions.py",
+    "expansion_blowup.py"
+  ],
+  "outputs": [
+    "census_output.json",
+    "census_private_neighbours.json",
+    "extensions_output.json"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "lib_w11.py",
+    "census.py",
+    "extensions.py",
+    "expansion_blowup.py",
+    "census_output.json",
+    "census_private_neighbours.json",
+    "extensions_output.json",
+    "lq-p3-w11-expand1-d5-M112-v1.json",
+    "lq-p3-w11-expand1-d6-M372-v1.json"
+  ],
+  "falsifier": "Run census.py or reconcile counts against a direct cyclic-Chebyshev neighbour enumeration for the seeds; the d=5 private count is exactly 7 (census_output.json['5']['private_neighbour_count']), not 8. For the d->d+1 condition, test any proposed larger valid expansion by the exact conditions stated in README/extensions_output.json.",
+  "closed_bucket_check": {
+    "closest_buckets": [],
+    "why_not_closed": "Constructive lower-bound finite-code census and non-baseline-beating lift tests; no upper-bound engine, no closed Bucket 1-37 construction, no old tournament data used as evidence."
+  },
+  "witnesses": [
+    {
+      "path": "lq-p3-w11-expand1-d5-M112-v1.json",
+      "sha256": "f7d3c5c694d60d2f6c9b708da9b77c97688146300715450de6d1dc374a2ca108",
+      "d": 5,
+      "M": 112,
+      "kind": "discrete_z7",
+      "beats_baseline": false,
+      "representation": "materialised",
+      "two_method_verification": "passed: exact integer box convolution self-count==1 and direct cyclic Chebyshev loop conflicts==0"
+    },
+    {
+      "path": "lq-p3-w11-expand1-d6-M372-v1.json",
+      "sha256": "453f2f805372121a54cc927810f2e57db847033758e0d628f968f86d3edb1799",
+      "d": 6,
+      "M": 372,
+      "kind": "discrete_z7",
+      "beats_baseline": false,
+      "representation": "materialised",
+      "two_method_verification": "passed: exact integer box convolution self-count==1 and direct cyclic Chebyshev loop conflicts==0"
+    }
+  ],
+  "kill_records": [
+    {
+      "id": "lq-p3-w11-d5-eight-private-claim-refuted",
+      "what": "Known claim that the d=5 M=367 code has 8 private pairs.",
+      "result": "refuted for seeds/d5_M367.txt: exact private-neighbour count is 7 (7 centres, each degree 1; max endpoint-disjoint private pairs = 7).",
+      "evidence": "census_output.json['5'] and census_private_neighbours.json['5']; two independent exact integer methods agree."
+    },
+    {
+      "id": "lq-p3-w11-private-neighbour-extensions-le-product",
+      "what": "Whether adding private neighbours at arbitrary new coordinate levels can beat simple product embedding in d+1.",
+      "result": "refuted: universal exact upper bound 3|I|, attained by I x {0,2,4}; best fixed-level c in {2,3,4,5} is M+alpha(G_P) <= 3M; c in {1,6} gives at most M.",
+      "evidence": "extensions_output.json -> universal_mixed_level_theorem and fixed_level_c_tests."
+    },
+    {
+      "id": "lq-p3-w11-coordinate-blowup-milp-incomplete",
+      "what": "Exact weighted optimum of the one-coordinate-to-two blow-up MILP (343 binaries) for all seeds/coordinates.",
+      "result": "killed at Round-1 hard sync: MILP for d=4 i=0 did not finish in ~10 minutes; no expansion_blowup_output.json and no optimum size claimed. Exact constraint graphs G_i were computed (14-edge far graph for most coordinates; d=7 i=5 missing edges (0,4),(1,5)).",
+      "evidence": "expansion_blowup.py retained for Round 2; no false claim of lift size."
+    }
+  ]
+}

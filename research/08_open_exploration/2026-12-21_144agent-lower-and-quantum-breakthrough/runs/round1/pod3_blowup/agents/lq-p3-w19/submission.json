@@ -1,0 +1,107 @@
+{
+  "agent": "lq-p3-w19",
+  "pod": "pod3_blowup",
+  "timeline_tree": "tree-cf3b9aaf4be9b9c1",
+  "tasks": "lq-pod3",
+  "shared_task": "task-24",
+  "claim": "Exact census around the verified d=5 M=367 seed in C7^{boxtimes 5}: 0 addable vertices, 7 (not 8) single-neighbour vertices with distinct unique neighbours, no net-gaining exchange for any removal set with |R|<=4 (exhaustive), and gain 0 on every coordinate 2D, 3D, and 4D fiber release (exhaustive; 4D cross-checked 35/35 by HiGHS MILP). No independent set of size >=368 was found; best exactly verified size is 367 (the seed). Global optimality of 367 is NOT claimed.",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "01_verify_and_profile.py",
+    "02_exact_exchange_123.py",
+    "03_exact_exchange_4.py",
+    "04_fiber_release.py",
+    "05_extract_witness.py",
+    "06_fiber4D.py",
+    "07_tabu_search.py"
+  ],
+  "outputs": [
+    "results_profile.json",
+    "results_exchange_123.json",
+    "results_exchange_4.json",
+    "results_fiber_release.json",
+    "results_fiber2D.json",
+    "results_fiber4D.json",
+    "results_tabu.json",
+    "results_census_summary.json",
+    "log_02_exchange_123.txt",
+    "log_03_exchange_4.txt",
+    "log_04_fiber_release.txt",
+    "log_05_witness.txt",
+    "log_06_fiber4D.txt",
+    "log_07_tabu_smoke.txt",
+    "witness_verification_log.txt"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "results_census_summary.json"
+  ],
+  "falsifier": "Produce any explicit 368-point independent set in Z7^5 (distinct integer points, for every p in S: S & N[p] == {p} using the 3^5 closed conflict box, equivalently every pair has some coordinate with cyclic distance >=2); a runnable two-method checker is verify_two_methods in 05_extract_witness.py / 07_tabu_search.py. Any such set passing both methods refutes the negative census; a counterexample to the exhaustive enumeration of |R|<=4 or the fiber count tables would refute a specific kill record.",
+  "closed_bucket_check": {
+    "closest_buckets": [],
+    "why_not_closed": "Pure constructive lower-bound finite independent-set search in Z7^5. No classical upper-bound engine or spectral/entropy/tensor certificate (Buckets 1-37) is proposed or revived. The master obstruction map was read in full; nothing here claims an upper bound or a corridor movement."
+  },
+  "witnesses": [],
+  "kill_records": [
+    {
+      "family": "1-additions and 1-swaps from seed",
+      "exhaustive": true,
+      "result": "0 addable vertices; 7 single-neighbour vertices, all with distinct unique seed neighbours; private pairs with same unique neighbour: 0. Max gain 0.",
+      "evidence": "results_profile.json; 01_verify_and_profile.py"
+    },
+    {
+      "family": "exchanges removing |R|<=2 seed vertices",
+      "exhaustive": true,
+      "num_R_checked": 67528,
+      "result": "max gain 0, no pool with pool_size>|R| in r=2 (hist 0:64423, 1:2683, 2:55)",
+      "evidence": "results_exchange_123.json"
+    },
+    {
+      "family": "exchanges removing |R|=3 seed vertices",
+      "exhaustive": true,
+      "num_R_checked": 8171255,
+      "result": "max gain 0; only 30 triples have pool>3, max pool 5",
+      "evidence": "results_exchange_123.json"
+    },
+    {
+      "family": "exchanges removing |R|=4 seed vertices",
+      "exhaustive": true,
+      "candidates_with_pool_ge_5": 2012,
+      "result": "exact alpha<=4 for all candidates; gain hist {-3:790,-2:1089,-1:128,0:5}; max gain 0",
+      "evidence": "results_exchange_4.json"
+    },
+    {
+      "family": "coordinate 2D fiber release",
+      "exhaustive": true,
+      "num_fibers": 3430,
+      "result": "alpha equals removed seed count in every fiber; max gain 0",
+      "evidence": "results_exchange_123.json/results_fiber_release.json; 04,05"
+    },
+    {
+      "family": "coordinate 3D fiber release",
+      "exhaustive": true,
+      "num_fibers": 490,
+      "result": "alpha equals removed seed count in every fiber; max gain 0",
+      "evidence": "results_fiber_release.json; 04"
+    },
+    {
+      "family": "coordinate 4D fiber release (fix one coordinate)",
+      "exhaustive": true,
+      "num_fibers": 35,
+      "result": "alpha_bnb = alpha_milp(HiGHS) = removed seed count on 35/35; max gain 0",
+      "evidence": "results_fiber4D.json; 06"
+    },
+    {
+      "family": "fixed-size-368 tabu swap search and 367 plateau walk",
+      "exhaustive": false,
+      "result": "smoke test only: 2 restarts x 30 iterations, RNG master 20261221, run seeds 12345/12346, best conflict energy E=1 (never 0); 6 plateau steps found no addable vertex. Not evidence of global non-existence.",
+      "evidence": "results_tabu.json; log_07_tabu_smoke.txt"
+    }
+  ],
+  "best_verified_size": 367,
+  "best_set": "seeds/d5_M367.txt (sha256 d10f43a2b03eb020099dce3502ce8f9b07d4d8d9adaf416816be1d311a1837d0)",
+  "baseline_beating_witness_found": false,
+  "global_optimality_claimed": false,
+  "notes": "No witness JSON exists because no M>=368 candidate was found. The prompt's known claim of 8 single-neighbour vertices is not reproduced; exact count is 7, verified two ways. Exact verifier subtlety: independence means S & N[p] == {p} (3^d closed boxes may overlap), not box disjointness. An early fiber bug using vertex-encoded instead of seed-ordinal masks produced a spurious gain=1 candidate that the two-method verifier rejected; corrected runs are reported here."
+}

@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:shannon:campaign:2026-12-21:selftest_report:1.0.0",
+  "title": "verify_lower_and_quantum.py --selftest JSON summary report (v1.0.0)",
+  "description": "Closed deterministic report format for checks/verify_lower_and_quantum.py --selftest. No floating-point JSON numbers are permitted anywhere; measured real values are fixed decimal strings. The companion checker check_selftest_report.py enforces the semantic rules (matrix order, case status, counts, matrix hash) that JSON Schema cannot express.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "report_kind",
+    "campaign",
+    "verifier",
+    "matrix",
+    "environment",
+    "tolerances",
+    "overall_status",
+    "exit_code",
+    "summary",
+    "areas",
+    "cases"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "report_kind": { "const": "verify_lower_and_quantum_selftest" },
+    "campaign": { "const": "2026-12-21_144agent-lower-and-quantum-breakthrough" },
+    "verifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "version"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^(.*/)?verify_lower_and_quantum\\.py$"
+        },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "version": { "$ref": "#/$defs/nonempty" }
+      }
+    },
+    "matrix": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["matrix_id", "matrix_version", "sha256"],
+      "properties": {
+        "matrix_id": { "const": "lq-p6-w13-selftest-matrix-v1" },
+        "matrix_version": { "const": "1.0.0" },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "python_version",
+        "clarabel_version",
+        "cvxpy_version",
+        "numpy_version",
+        "scipy_version"
+      ],
+      "properties": {
+        "python_version": { "$ref": "#/$defs/nonempty" },
+        "clarabel_version": { "$ref": "#/$defs/nonempty" },
+        "cvxpy_version": { "$ref": "#/$defs/nonempty" },
+        "numpy_version": { "$ref": "#/$defs/nonempty" },
+        "scipy_version": { "$ref": "#/$defs/nonempty" }
+      }
+    },
+    "tolerances": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "npa_residual_tol",
+        "npa_gap_tol",
+        "npa_psd_tol",
+        "npa_dual_margin_min",
+        "povm_residual_tol",
+        "povm_psd_tol",
+        "povm_rank_tol"
+      ],
+      "properties": {
+        "npa_residual_tol": { "const": "0.0000001" },
+        "npa_gap_tol": { "const": "0.000001" },
+        "npa_psd_tol": { "const": "0.00000001" },
+        "npa_dual_margin_min": { "const": "0.000001" },
+        "povm_residual_tol": { "const": "0.000000000001" },
+        "povm_psd_tol": { "const": "0.0000000001" },
+        "povm_rank_tol": { "const": "0.00000001" }
+      }
+    },
+    "overall_status": { "type": "string", "enum": ["pass", "fail"] },
+    "exit_code": { "type": "integer", "enum": [0, 1] },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "passed",
+        "failed",
+        "positive_total",
+        "positive_passed",
+        "negative_total",
+        "negative_passed",
+        "areas_total",
+        "areas_passed"
+      ],
+      "properties": {
+        "total": { "$ref": "#/$defs/nonneg_int" },
+        "passed": { "$ref": "#/$defs/nonneg_int" },
+        "failed": { "$ref": "#/$defs/nonneg_int" },
+        "positive_total": { "$ref": "#/$defs/nonneg_int" },
+        "positive_passed": { "$ref": "#/$defs/nonneg_int" },
+        "negative_total": { "$ref": "#/$defs/nonneg_int" },
+        "negative_passed": { "$ref": "#/$defs/nonneg_int" },
+        "areas_total": { "$ref": "#/$defs/nonneg_int" },
+        "areas_passed": { "$ref": "#/$defs/nonneg_int" }
+      }
+    },
+    "areas": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["area_id", "total", "passed", "failed", "status"],
+        "properties": {
+          "area_id": { "$ref": "#/$defs/area_id" },
+          "total": { "$ref": "#/$defs/nonneg_int" },
+          "passed": { "$ref": "#/$defs/nonneg_int" },
+          "failed": { "$ref": "#/$defs/nonneg_int" },
+          "status": { "type": "string", "enum": ["pass", "fail"] }
+        }
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 71,
+      "maxItems": 71,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "case_id",
+          "area_id",
+          "fixture_kind",
+          "expected_verdict",
+          "observed_verdict",
+          "expected_primary_code",
+          "observed_codes",
+          "status",
+          "methods"
+        ],
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "pattern": "^(DISC|TORUS|NPA|POVM|LEAN)-(POS|NEG)-[A-Za-z0-9-]+$"
+          },
+          "area_id": { "$ref": "#/$defs/area_id" },
+          "fixture_kind": { "type": "string", "enum": ["positive", "negative"] },
+          "expected_verdict": { "type": "string", "enum": ["accept", "reject"] },
+          "observed_verdict": { "type": "string", "enum": ["accept", "reject"] },
+          "expected_primary_code": {
+            "oneOf": [
+              { "type": "null" },
+              { "$ref": "#/$defs/failure_code" }
+            ]
+          },
+          "observed_codes": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "$ref": "#/$defs/failure_code" }
+          },
+          "status": { "type": "string", "enum": ["pass", "fail"] },
+          "methods": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["method", "verdict", "codes"],
+              "properties": {
+                "method": { "$ref": "#/$defs/method" },
+                "verdict": { "type": "string", "enum": ["accept", "reject"] },
+                "codes": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": { "$ref": "#/$defs/failure_code" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "nonempty": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nonneg_int": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "area_id": {
+      "type": "string",
+      "enum": [
+        "discrete",
+        "torus",
+        "npa_clarabel",
+        "povm_gram_orthogonality",
+        "lean_static_axioms"
+      ]
+    },
+    "failure_code": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]*$"
+    },
+    "method": {
+      "type": "string",
+      "enum": [
+        "bigint_bitmask",
+        "direct_cyclic_chebyshev",
+        "fraction_cyclic_linf",
+        "npa_clarabel_receipt",
+        "povm_gram_check",
+        "povm_frame_consistency",
+        "povm_orthogonality_check",
+        "lean_static_scan",
+        "lean_axiom_log"
+      ]
+    }
+  }
+}

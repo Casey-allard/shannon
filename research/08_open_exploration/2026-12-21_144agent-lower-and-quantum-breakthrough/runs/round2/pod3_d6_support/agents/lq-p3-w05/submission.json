@@ -1,0 +1,91 @@
+{
+ "agent": "lq-p3-w05",
+ "pod": "pod3_d6_support",
+ "timeline_tree": "tree-cf3b9aaf4be9b9c1",
+ "tasks": "lq-pod3,lq-reallocate",
+ "shared_task": "task-31",
+ "orders": ["R2-1", "R2-4"],
+ "claim": "2-layer band MILP releases around d6 M=1120: 7 of 42 axis x adjacent-value-band subproblems completed. Three (coord0 bands {0,1},{2,3},{5,6}) were solved to exact HiGHS optimality with band optimum equal to the current band size (no improvement; total M=1120). Four (coord0 {3,4},{6,0}; coord5 {0,1},{5,6}) hit their explicit HiGHS time limits with no incumbent/dual bound returned. The other 35 bands were not completed at Round-2 wrap-up due to severe host oversubscription (load ~350, 141 Python processes) and the stop-computation order. No solution with total M>1120 was found; the base witness remains M=1120 < certified d=6 threshold 1198.",
+ "status": "killed",
+ "exact_best_M": 1120,
+ "no_global_optimality_claim": true,
+ "falsifier": "Run band_release.py <coord> <c> <limit> for any missing band and pass the resulting explicit WITNESS_FORMAT discrete_z7 JSON with M>1120 through checks/verify_lower_and_quantum.py --witness PATH; or inspect output/band_*.json for a status-0 band recording incumbent > cur_band_size.",
+ "closed_bucket_check": {
+  "closest_buckets": [],
+  "why_not_closed": "Constructive discrete lower-bound search only (exact/near-exact 2-layer band re-optimisation around a verified d=6 independent set). No upper-bound engine or closed Bucket 1-37 assumption is used or revived; certified lower bound unchanged."
+ },
+ "scripts": [
+  "band_release.py",
+  "run_all_bands.py",
+  "finalize_bands.py"
+ ],
+ "outputs": [
+  "results.json",
+  "band_candidate_counts.json",
+  "output/run_all_bands.log",
+  "output/band_c0_v0_1.json",
+  "output/band_c0_v2_3.json",
+  "output/band_c0_v3_4.json",
+  "output/band_c0_v5_6.json",
+  "output/band_c0_v6_0.json",
+  "output/band_c5_v0_1.json",
+  "output/band_c5_v5_6.json"
+ ],
+ "files": [
+  "README.md",
+  "submission.json",
+  "results.json",
+  "band_candidate_counts.json",
+  "band_release.py",
+  "run_all_bands.py",
+  "finalize_bands.py"
+ ],
+ "witnesses": [],
+ "witness_note": "No M>1120 witness was found; the verified base witness M=1120 is an input at runs/round2/pod3_d6_support/common/base/witness_d6_M1120.json (sha256 ed86c4fe3ea3b2ee437cb751a7b29ff1e4a81c7c68de8c4c1891deaff4ffa0d7), not produced by this worker.",
+ "completed_bands": [
+  {"coord": 0, "band": [0, 1], "cur": 342, "candidates": 3106, "edges": 96793,
+   "milp_status": 0, "optimum": 342, "dual_bound": -341.99999999997823, "nodes": 1,
+   "solve_time_s": 29.053, "proved_no_improvement": true, "total_M": 1120},
+  {"coord": 0, "band": [2, 3], "cur": 292, "candidates": 3197, "edges": 109198,
+   "milp_status": 0, "optimum": 292, "dual_bound": -292.00000000000017, "nodes": 1,
+   "solve_time_s": 28.497, "proved_no_improvement": true, "total_M": 1120},
+  {"coord": 0, "band": [5, 6], "cur": 273, "candidates": 2105, "edges": 66616,
+   "milp_status": 0, "optimum": 273, "dual_bound": -273.0, "nodes": 1,
+   "solve_time_s": 9.202, "proved_no_improvement": true, "total_M": 1120},
+  {"coord": 0, "band": [3, 4], "cur": 297, "candidates": 4437, "edges": 214121,
+   "milp_status": 1, "incumbent": null, "dual_bound": null, "nodes": null,
+   "solve_time_s": 205.227, "proved_no_improvement": false, "note": "explicit HiGHS time limit 120 s; not an obstruction"},
+  {"coord": 0, "band": [6, 0], "cur": 348, "candidates": 5413, "edges": 265424,
+   "milp_status": 1, "incumbent": null, "dual_bound": null, "nodes": null,
+   "solve_time_s": 206.218, "proved_no_improvement": false, "note": "explicit HiGHS time limit 120 s; not an obstruction"},
+  {"coord": 5, "band": [0, 1], "cur": 319, "candidates": 3775, "edges": 141097,
+   "milp_status": 1, "incumbent": null, "dual_bound": null, "nodes": null,
+   "solve_time_s": 212.132, "proved_no_improvement": false, "note": "explicit HiGHS time limit 45 s; not an obstruction"},
+  {"coord": 5, "band": [5, 6], "cur": 318, "candidates": 3860, "edges": 146426,
+   "milp_status": 1, "incumbent": null, "dual_bound": null, "nodes": null,
+   "solve_time_s": 200.488, "proved_no_improvement": false, "note": "explicit HiGHS time limit 45 s; not an obstruction"}
+ ],
+ "summary": {
+  "n_planned": 42,
+  "n_completed": 7,
+  "n_missing": 35,
+  "n_optimal_no_gain": 3,
+  "n_time_limit": 4,
+  "n_improvements": 0,
+  "best_M_found": 1120,
+  "threshold_for_baseline_M": 1198,
+  "all42_candidate_and_cur_sizes_file": "band_candidate_counts.json"
+ },
+ "blocker_ledger": [
+  {"issue": "host oversubscription", "detail": "141 Python processes, load average ~350 on 8 cores; HiGHS time_limit acted as CPU/solver time so wall times 3-5x limits; 35 bands not completed before wrap-up order to stop computation."},
+  {"issue": "time-limited without incumbent", "bands": ["c0_v3_4", "c0_v6_0", "c5_v0_1", "c5_v5_6"], "detail": "HiGHS res.x and mip_dual_bound were None; these are not negative proofs."}
+ ],
+ "kill_records": [
+  {
+   "family": "2-layer band MILP releases (completed subset only)",
+   "result": "No band improved over M=1120. Three bands proved exact optimum = current band size; four unresolved (time limits); 35 unrun.",
+   "status": "killed for the 3 exactly solved bands; partial/blocked for the rest",
+   "best_M": 1120
+  }
+ ]
+}

@@ -1,0 +1,351 @@
+{
+ "agent": "lq-p4u-w05",
+ "pod": "pod4_upper",
+ "seat": 5,
+ "scope": "CLARABEL numerical conditioning, phase-I and fix-p/max-p bisection for m=11 degree-4 NPA, with degree-3 method validation",
+ "solver": "CLARABEL 0.11.1 direct Python API (clarabel.DefaultSolver); SCS never used. No CVXPY canonicalisation in the direct experiments.",
+ "normalization": "tau=Tr/d, tau(1)=1, tau(H)=1/d, Tr(H)=1; tau(HX)=tau(X) is NOT used. p=tau(A_a), M2=tau(A_a A_b), T3=tau(A_a A_b A_c). Valid boundedness consequences only: p>=0, Np<=1, S_a=S_b, S<=p, a_d,b_d<=S, a_d,b_d>=0. Clique operators B_i(Q)=sum_{u in Q} A_i^u, H-B_i(Q)>=0; sum_i B_i(Q)<=H (R_Q>=0) is FALSE for non-uniform H and is NOT imposed.",
+ "solver_convention_checks": {
+  "psd_triangle": "CLARABEL PSDTriangleConeT uses column-major upper triangle with sqrt(2) scaling of off-diagonals; verified on tiny analytic SDPs (e.g. min x s.t. [[1,x],[x,1]]>=0 gives x=sqrt(2), dual [[.707,.707],[.707,.707]]).",
+  "selftest_results": {
+   "bounded_hermitian_sdp": {
+    "status": "Solved",
+    "x": 1.9,
+    "min_block_eig": 0.10000000003452814,
+    "dual_min_eig": 1.0176988250289607e-11,
+    "stationarity_inf": 1.1102230246251565e-16,
+    "b_dot_z_upper_bound": 1.9000000000814143
+   },
+   "infeasible_linear_problem": {
+    "status": "PrimalInfeasible",
+    "b_dot_z": -0.9999999991427275,
+    "farkas_margin_normalized": 0.13788128453153178
+   },
+   "phase1_same_infeasible_problem": {
+    "status": "Solved",
+    "phase1_t": 0.49999999997629924,
+    "b_dot_z": -0.499999999895757
+   }
+  }
+ },
+ "problem_sizes": {
+  "degree3_m10": {
+   "formulation": "old_degree3_npa2_reduced (read-only reuse of 2026-12-20_alpha-star-c7-sq-close/checks/npa2_sdp.py)",
+   "n_variables": 392,
+   "block_names_original": [
+    "A1_triv",
+    "A1_std",
+    "A2_triv",
+    "A2_std",
+    "B1_triv",
+    "B1_std",
+    "B2_triv",
+    "B2_std",
+    "E_triv",
+    "E_std",
+    "M2_triv",
+    "M2_std"
+   ],
+   "block_sizes_realified": [
+    42,
+    20,
+    12,
+    6,
+    24,
+    12,
+    24,
+    12,
+    48,
+    24,
+    50,
+    49
+   ],
+   "n_equality_rows": 53,
+   "n_inequality_rows": 44,
+   "conic_nnz": 142839,
+   "conic_rows": 6041
+  },
+  "degree3_m11": {
+   "n_variables": 392,
+   "block_sizes_realified": [
+    42,
+    20,
+    12,
+    6,
+    24,
+    12,
+    24,
+    12,
+    48,
+    24,
+    50,
+    49
+   ],
+   "n_equality_rows": 53,
+   "n_inequality_rows": 44
+  },
+  "degree4_clique_mode_X_m11": {
+   "formulation": "w06 clique-localizer lift: old degree-3 SDP + L_{H^2} (10 Hermitian blocks, real symmetric); constructed by clique_data.py reusing lq-p4u-w06/clique_localizers.py",
+   "n_variables": 412,
+   "n_old_vars": 392,
+   "nX": 20,
+   "nE": 0,
+   "nT": 0,
+   "n_blocks": 22,
+   "old_block_sizes_realified": [
+    42,
+    20,
+    12,
+    6,
+    24,
+    12,
+    24,
+    12,
+    48,
+    24,
+    50,
+    49
+   ],
+   "X_block_sizes_real": [
+    21,
+    10,
+    6,
+    3,
+    12,
+    6,
+    12,
+    6,
+    24,
+    12
+   ],
+   "coefficient_nnz_in_svec": 154666,
+   "build_time_s": "83.6 s in standalone test; 116.3 s in the background run (outputs/deg4_X_m11.log)",
+   "note": "Build-only measurement. Solver run was started in background and stopped at root round-1 wrap-up before any solve completed; no status/objective was captured."
+  },
+  "degree4_clique_full_K": {
+   "reference": "lq-p4u-w06/clique_localizers.py (read-only; not rerun here)",
+   "m11_parameter_layout": {
+    "n_old": 392,
+    "nX": 20,
+    "nE_real": 1463,
+    "nT_real": 3082,
+    "total_real_parameters": 4957
+   },
+   "m11_block_sizes": {
+    "plain_L_B2_and_L_H_B2": [
+     21,
+     10,
+     6,
+     3,
+     12,
+     6,
+     12,
+     6,
+     24,
+     12
+    ],
+    "doubled_K_complex": [
+     42,
+     20,
+     12,
+     6,
+     24,
+     12,
+     24,
+     12,
+     48,
+     24
+    ]
+   },
+   "note": "Full 2x2 master localizer K=[[L_H2,L_HB],[L_BH,L_B2]]; coefficient arrays are dense in the new T/E columns (expected ~1e7 svec nonzeros), so not attempted after the wrap-up order."
+  }
+ },
+ "runs": {
+  "deg3_m10_maxp_tight_none": {
+   "run_meta": {
+    "problem": "old degree-3 NPA-2 reduced SDP (direct CLARABEL API)",
+    "m": 10,
+    "mode": "degree3_old",
+    "n_variables": 392,
+    "n_blocks": 12,
+    "objective": "max_p",
+    "expected": "feasible positive control; p=1/49=0.0204081632653...",
+    "scaling": "none",
+    "scaling_description": "x = y (unscaled reduced variables)",
+    "settings": {
+     "tol_gap_abs": 1e-09,
+     "tol_gap_rel": 1e-09,
+     "tol_feas": 1e-09,
+     "max_iter": 300,
+     "presolve_enable": true,
+     "equilibrate_enable": true,
+     "iterative_refinement_enable": true
+    },
+    "provenance": "Captured by a direct solve() call of direct_sdp.py in this session (before the harness restart); reproduced by d4_conditioning.py --stage deg3 --which m10. Raw x vector was not retained across the restart; sha256 absent."
+   },
+   "solver": "CLARABEL",
+   "status": "AlmostSolved",
+   "raw_status": "AlmostSolved",
+   "exception": null,
+   "iterations": 16,
+   "wall_time_s": 92.14759529102594,
+   "solver_obj_primal": -0.02040816340791271,
+   "solver_obj_dual": -0.020408171415539248,
+   "conic": {
+    "n_total": 392,
+    "rows": 6041,
+    "nnz": 142839,
+    "block_sizes": [
+     42,
+     20,
+     12,
+     6,
+     24,
+     12,
+     24,
+     12,
+     48,
+     24,
+     50,
+     49
+    ],
+    "A_max_abs": 16.87,
+    "b_max_abs": 1.0
+   },
+   "primal": {
+    "p": 0.02040816340791271,
+    "max_abs_eq_residual": 4.291098726350029e-13,
+    "max_ineq_violation": 6.987722844797872e-09,
+    "min_block_eig": -1.2169709719999526e-12,
+    "blocks": [
+     {
+      "name": "A1_triv",
+      "size": 42,
+      "min_eig": -6.002604585970948e-19
+     },
+     {
+      "name": "A1_std",
+      "size": 20,
+      "min_eig": -3.700394588754868e-13
+     },
+     {
+      "name": "A2_triv",
+      "size": 12,
+      "min_eig": 8.90103721455647e-06
+     },
+     {
+      "name": "A2_std",
+      "size": 6,
+      "min_eig": 0.00032389496826035663
+     },
+     {
+      "name": "B1_triv",
+      "size": 24,
+      "min_eig": 0.0
+     },
+     {
+      "name": "B1_std",
+      "size": 12,
+      "min_eig": 0.0
+     },
+     {
+      "name": "B2_triv",
+      "size": 24,
+      "min_eig": -1.7871635316343897e-22
+     },
+     {
+      "name": "B2_std",
+      "size": 12,
+      "min_eig": -4.4764470047702755e-21
+     },
+     {
+      "name": "E_triv",
+      "size": 48,
+      "min_eig": -1.6815979502322246e-19
+     },
+     {
+      "name": "E_std",
+      "size": 24,
+      "min_eig": -7.000701395277269e-21
+     },
+     {
+      "name": "M2_triv",
+      "size": 50,
+      "min_eig": 4.73115283790293e-08
+     },
+     {
+      "name": "M2_std",
+      "size": 49,
+      "min_eig": -1.2169709719999526e-12
+     }
+    ]
+   },
+   "dual": {
+    "min_dual_block_eig": -1.1989011066880754e-06,
+    "stationarity_inf": 0.00010022245389748346,
+    "b_dot_z": 0.020408171415539248,
+    "obj_dual": -0.020408171415539248,
+    "comment": "Dual upper bound b^T z = 0.0204081714155 exceeds primal p by 8.3e-9; dual PSD min eig -1.2e-6 and stationarity 1.0e-4 show this AlmostSolved point is NOT a certified exact dual receipt. Numerical evidence only."
+   }
+  }
+ },
+ "reproduction_checks": {
+  "old_cvxpy_m10": {
+   "status": "optimal_inaccurate",
+   "iterations": 18,
+   "wall_time_s": 77.7762,
+   "note": "Rerun of old checks/npa2_sdp.py assemble_sdp + cp.CLARABEL in this session; confirms the ~1/49 positive control and that CPU contention makes everything ~8x slower than the historical 10.7 s."
+  },
+  "direct_dense_vs_sparse": {
+   "dense_A_wall_time_s": 129.0187,
+   "sparse_A_wall_time_s": 92.1476,
+   "identical_p": 0.02040816340791271,
+   "identical_min_eig": -1.2169709719999526e-12,
+   "note": "Same AlmostSolved point before/after switching the conic A assembly to sparse (nnz 142839 of 6041x392)."
+  }
+ },
+ "aborted_runs": {
+  "deg4_modeX_m11": {
+   "status": "aborted_by_root_wrapup",
+   "stage_started": "build + max_p + phase1 sequence launched in background",
+   "captured": "Build-only problem size row above; solver output empty at cancellation; no status, p, residual, dual margin or time captured.",
+   "honest_claim": "None about m=11 feasibility/infeasibility at degree 4."
+  },
+  "deg3_m11": {
+   "status": "not_completed",
+   "captured": "Problem size only. No CLARABEL m=11 status/objective captured in this seat's direct runs before the wrap-up order; the old campaign's CLARABEL NumericalError is prior art, not a new certificate.",
+   "honest_claim": "No m=11 exclusion; no dual infeasibility direction; no SCS-only conclusion."
+  }
+ },
+ "code_capabilities_implemented": {
+  "direct_clarabel_api": "direct_sdp.py: sparse conic assembly (ZeroCone, NonnegativeCone, PSDTriangleConeT with sqrt2-scaled upper-triangle svec), realification of complex Hermitian blocks, exact dual stationarity/b^T z/Farkas margin extraction.",
+  "variable_scaling": [
+   "none",
+   "column_norm (blocks + equality + inequality rows, x_i=y_i/norm_i)",
+   "column_norm_blocks_only",
+   "column_max",
+   "block Frobenius scalar block scaling",
+   "diagonal block congruence D M D",
+   "equality/inequality row scaling"
+  ],
+  "phase1": "min t>=0 s.t. M_k(x)+t*alpha_k*I >=0, Gx<=h+t; equality rows kept hard; dual z gives Farkas direction with ||A_orig^T z||, min eig PSD dual blocks, z_nonneg>=0 and b^T z < 0 margin.",
+  "settings_exposed": [
+   "tol_gap_abs",
+   "tol_gap_rel",
+   "tol_feas",
+   "max_iter",
+   "presolve_enable",
+   "equilibrate_enable",
+   "equilibrate_max_iter/min/max_scaling",
+   "iterative_refinement_enable",
+   "static_regularization_enable",
+   "dynamic_regularization_enable"
+  ],
+  "bisection": "fixed-p feasibility grid and max-p in d4_conditioning.py --stage deg4 --tasks maxp,phase1,fixedp --p-grid ...; not completed at m=11 before wrap-up."
+ },
+ "summary_lines": [
+  "deg3_m10_maxp_tight_none: status=AlmostSolved p=0.02040816340791271 min_eig=-1.2169709719999526e-12 eq=4.291098726350029e-13 ineq=6.987722844797872e-09 dual_obj=-0.020408171415539248 dual_min_eig=-1.1989011066880754e-06 b.z=0.020408171415539248 iters=16 time=92.1476s",
+  "degree4_modeX_m11: BUILT ONLY (412 vars, 22 PSD blocks, 154666 svec nnz, build 83.6/116.3 s); solve aborted by root wrap-up; no result."
+ ],
+ "honest_verdict": "Degree-3 m=10 positive control reproduced numerically with direct CLARABEL (AlmostSolved, p=0.020408163408, residuals ~1e-12/7e-9, dual objective 0.0204081714). The degree-4 clique-localizer reduced instance was constructed exactly (mode X: 412 vars/22 blocks; full w06 K: 4957 vars/10 doubled blocks) and direct-CLARABEL scaling/phase-I/Farkas-receipt machinery is implemented and self-tested. No degree-4 or m=11 solver outcome, dual certificate, infeasibility direction, or bisection bracket was obtained before the root round-1 wrap-up. No SCS was used. No claim about alpha*(C7^2) or about m=11 feasibility is made by this seat."
+}

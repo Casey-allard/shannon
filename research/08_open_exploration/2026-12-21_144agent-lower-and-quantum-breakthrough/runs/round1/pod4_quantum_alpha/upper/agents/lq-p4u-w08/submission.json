@@ -1,0 +1,87 @@
+{
+  "agent": "lq-p4u-w08",
+  "pod": "pod4_upper",
+  "seat": 8,
+  "claim": "No exact m=11 operator/POVM tuple was constructed. The baseline degree-3 SCS p=0.0005 pseudo-moment is obstructed by exact identities (d=1/(49p)=40.816 non-integer, purity gives d>=36, moment rank 530 gives d>=24); a rank-16 GNS extraction from it yields a near-feasible PSD 16x16 candidate with orthogonality residual 4.90e-6 (not exact). Strip-local one-message-per-column projections satisfy sum ranks <= 3d in all tested patterns d=1..9 (max 3d attained) with excess patterns having loss floor ~0.3466; no >3d local falsifier found. Commuting/diagonal protocols are rigorously excluded for m=11 (alpha(C7^2)=10 via exact MILP); covariant ansatze require d>=11 and irreducible Aut(C7^2) reps have dim<=8; explicit D=5 local operator models exist for positivity/trace constraints, but adding per-square cross-message products implies global orthogonality.",
+  "status": "numerical",
+  "scripts": [
+    "falsifier.py"
+  ],
+  "outputs": [
+    "outputs/falsifier.json",
+    "outputs/baseline_m11_x_p0.0005.json",
+    "outputs/strip_matrices.npz"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "falsifier.py",
+    "outputs/falsifier.json",
+    "outputs/baseline_m11_x_p0.0005.json",
+    "outputs/strip_matrices.npz"
+  ],
+  "falsifier": "Run `CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error falsifier.py`; any m=11 witness would need orthogonality residual <1e-12, which none of the recorded extractions reaches (best 4.90e-6). A strip-local counterexample would be 7 orthogonal projections P_0..P_6 on C^d with P_b P_{b+1}=0 and sum ranks > 3d; none found, excess patterns have objective loss >=0.3466. The MILP cross-check alpha(C7^2)=10 is exact and would be falsified by any 11-point zero-conflict code.",
+  "closed_bucket_check": {
+    "closest_buckets": [27, 28, 31, 37],
+    "why_not_closed": "This seat is not an upper-bound proposal and does not revive any closed bucket: it is a constructive/falsifier search inside the open Pod-4 quantum problem alpha*(C7^2) in {10,11}. It uses the read-only baseline NPA-2 pseudo-moment and the Gap-Lemma strip-local relaxation only as diagnostics, reporting numerical obstructions and restricted-family no-gos rather than a new classical spectral bound. The local D=5 models explicitly avoid claiming a global protocol; the per-square product implication delimits why local positivity constraints cannot prove the Gap Lemma."
+  },
+  "evidence": {
+    "baseline_p0.0005": {
+      "p": 0.0005,
+      "d_from_p": 40.81632653061118,
+      "S": 1.4095086035451329e-05,
+      "S_over_p_TrH2": 0.028190172070901923,
+      "S_over_49p2": 1.1506192682000485,
+      "rank_M2_at_1e-12": 530,
+      "M_min_eig": -1.6619323781374184e-12,
+      "L0_min_eig": -1.920352989609279e-09,
+      "implied_dimension_bounds": "d=1/(49p)=40.816 (non-integer); d>=ceil(p/S)=36; d>=ceil(sqrt(530))=24"
+    },
+    "gns_extraction": {
+      "d4_r16": {
+        "min_eig_all_G": 1.6318720554530783e-06,
+        "H0_min_eig": 7.996173071726408e-05,
+        "H0_trace": 0.4622379965256032,
+        "max_i_diff_Hi_H0": 8.673617379884035e-17,
+        "orth_confusable_pair01_max_fro": 4.894567772035296e-06,
+        "orth_after_TrH1_rescale": 2.2905e-05,
+        "exact_threshold_1e-12_met": false
+      },
+      "d5_r25": {
+        "min_eig_all_G": -1.995975866612218e-06,
+        "orth_confusable_pair01_max_fro": 8.730401575193552e-06
+      },
+      "d6_r36": {
+        "min_eig_all_G": -1.999058993789858e-06,
+        "orth_confusable_pair01_max_fro": 8.818462608960429e-06
+      }
+    },
+    "strip_local": {
+      "max_ratio_sum_ranks_over_d_found": 3.0,
+      "equality_examples": {
+        "d1": [1, 0, 1, 0, 1, 0, 0],
+        "d2": [1, 1, 1, 1, 1, 1, 0],
+        "d4": [1, 2, 2, 2, 1, 2, 2],
+        "d5_exploratory": [2, 2, 3, 2, 2, 3, 1],
+        "d6_exploratory": [3, 2, 3, 2, 3, 3, 2]
+      },
+      "excess_loss_floor": 0.3466,
+      "explicit_d4_max_adjacent_product_residual": "<1e-15",
+      "explicit_matrices": "outputs/strip_matrices.npz",
+      "trivial_upper_bound": "3.5d from P_b+P_{b+1}<=I"
+    },
+    "restricted_families": {
+      "commuting_m11": "excluded (proof via independent set; exact MILP alpha(C7^2)=10, HiGHS optimal, 196 edges)",
+      "covariant": "d>=m=11 necessary; translation-covariant d=7 impossible; irreducible Aut(C7^2) irrep dims {1,2,4,8}<11",
+      "uniform_H": "S>=49p^2 equality iff H=I/d; baseline S/(49p^2)=1.1506 violates equality",
+      "direct_gradient_search": "d=2: orth=0.108/povm=0.056; d=3: 0.161/0.426; d=4: 0.254/1.14; no feasible tuple"
+    },
+    "local_D5_models": {
+      "proportional_uniform": "d=16, H=I/16, A_i^u=H/49: d(Q)=5/49, D=5, psi=(1-sqrt(44/49))^2=0.002745<=d(Q); fails global orthogonality",
+      "nonuniform_diagonal_indefinite": "d=16 exact Fractions, sum_u A_i^u=H exactly, min d(Q)=1/12, sum d(Q)=5, R_Q indefinite for 9 squares (Q0 eigs -5/8, 1/16 x15); fails global orthogonality",
+      "single_clique_indefinite": "R eigs [-0.12,0.48], d=0.36, psi=0.1221067<=d, ||R||_1=0.60",
+      "per_square_products_imply_global": true
+    }
+  },
+  "verified_by": "self-verified in falsifier.py run (exit 0, 81.8 s); outputs/falsifier.json captured; not yet independently audited by another seat"
+}

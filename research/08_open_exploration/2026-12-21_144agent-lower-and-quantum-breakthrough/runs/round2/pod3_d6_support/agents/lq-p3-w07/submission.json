@@ -1,0 +1,97 @@
+{
+  "agent": "lq-p3-w07",
+  "pod": "pod3_d6_support",
+  "claim": "LNS trajectory set A (incremental blocker-count arrays on 7^6=117649 vertices; blocker-ball removal + randomized greedy refill + random k-removal + local moves; sideways acceptance) starting from the verified d=6 M=1120 base ran 6 independent 75 s trajectories (91,689 iterations, 29,572 accepted sideways moves) with zero strictly increasing moves and no M>=1121 witness; an extended set B (4 trajectories x 60 s, 0.5% downhill acceptance, k=8..80) also never exceeded M=1120. Best exact M remains 1120 (re-verified by two exact methods and shared verifier); no new intermediate record found.",
+  "status": "numerical",
+  "scripts": ["lns_setA.py"],
+  "outputs": [
+    "lns_summary_A1.json",
+    "lns_summary_A2.json",
+    "lns_summary_B1.json",
+    "lns_summary_B2.json",
+    "trajectory_A1_0_log.json",
+    "trajectory_A1_1_log.json",
+    "trajectory_A1_2_log.json",
+    "trajectory_A2_0_log.json",
+    "trajectory_A2_1_log.json",
+    "trajectory_A2_2_log.json",
+    "trajectory_B1_0_log.json",
+    "trajectory_B1_1_log.json",
+    "trajectory_B2_0_log.json",
+    "trajectory_B2_1_log.json",
+    "run_A1_stdout.txt",
+    "run_A2_stdout.txt",
+    "run_B1_stdout.txt",
+    "run_B2_stdout.txt",
+    "verify_best_d6_M1120.json",
+    "hashes_round2.txt"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "lns_setA.py",
+    "best_d6_M1120_base.json",
+    "verify_best_d6_M1120.json",
+    "hashes_round2.txt"
+  ],
+  "witnesses": [
+    {
+      "path": "best_d6_M1120_base.json",
+      "sha256": "12771f82cebb2a544855e753bbcad98cd33c9d2bc59f3924425897f0da1548c9",
+      "d": 6,
+      "M": 1120,
+      "kind": "discrete_z7",
+      "beats_baseline": false,
+      "representation": "explicit_points",
+      "new_record": false
+    }
+  ],
+  "best_exact_result": {
+    "d": 6,
+    "M": 1120,
+    "M_ge_1121": false,
+    "baseline_threshold_d6": 1198,
+    "beats_certified_baseline": false,
+    "two_exact_verifications_for_best": true,
+    "shared_verifier_report": "verify_best_d6_M1120.json",
+    "shared_verifier_accepted": true
+  },
+  "lns_setA": {
+    "base_witness": "runs/round2/pod3_d6_support/common/base/witness_d6_M1120.json",
+    "base_sha256": "ed86c4fe3ea3b2ee437cb751a7b29ff1e4a81c7c68de8c4c1891deaff4ffa0d7",
+    "trajectories": 6,
+    "seeds": [20261221, 20262221, 20263221, 20262221, 20263221, 20264221],
+    "seconds_per_trajectory": 75,
+    "total_iterations": 91689,
+    "accepted_moves": 29572,
+    "strictly_increasing_moves": 0,
+    "best_M": 1120,
+    "move_counts_total": {"swap1": 14380, "ball": 44141, "krem": 18767, "local": 18389}
+  },
+  "lns_extended_B": {
+    "trajectories": 4,
+    "seeds": [30261221, 30262221, 30262221, 30263221],
+    "seconds_per_trajectory": 60,
+    "p_down": 0.005,
+    "kmin": 8,
+    "kmax": 80,
+    "total_iterations": 33393,
+    "accepted_moves": 8831,
+    "strictly_increasing_moves": 9,
+    "note": "all 9 strict increases are recoveries from drifted M=1119 to 1120; best remains 1120",
+    "best_M": 1120
+  },
+  "falsifier": "Re-run lns_setA.py or inspect the exact per-iteration trajectory logs: a single accepted entry with after_or_restored>1120, or any failure of the two-method verifier/base check or shared verifier on best_d6_M1120_base.json refutes the claims. Shared verifier report verify_best_d6_M1120.json has ok=true, accepted_as_certificate=1.",
+  "closed_bucket_check": {
+    "closest_buckets": [],
+    "why_not_closed": "Constructive discrete lower-bound LNS search, not an upper-bound proposal; no closed bucket revived and no corridor move claimed (M=1120 < threshold 1198)."
+  },
+  "kill_records": [
+    {
+      "kind": "no_improvement_lns_trajectory_set",
+      "statement": "10 independent LNS trajectories totalling 125,082 iterations from M=1120 did not produce any accepted move above M=1120. Pure sideways set A: 0 strict increases. Downhill-allowed B: only 9 recoveries 1119->1120.",
+      "evidence": "lns_summary_A1.json, lns_summary_A2.json, lns_summary_B1.json, lns_summary_B2.json and trajectory_*_log.json"
+    }
+  ],
+  "notes": "No explicit >=1121 witness exists to save. Best set saved is the exact base M=1120 re-verified by both exact methods and shared verifier. LNS is heuristic; this is not an optimality proof."
+}

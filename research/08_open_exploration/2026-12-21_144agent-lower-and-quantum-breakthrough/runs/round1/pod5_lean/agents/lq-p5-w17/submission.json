@@ -1,0 +1,61 @@
+{
+  "agent": "lq-p5-w17",
+  "pod": "pod5_lean",
+  "task": "seed_d4",
+  "claim": "The 108-point Z_7^4 seed witness from seeds/d4_M108.txt (sha256 fe438f33338f2401d4647edf6a8596988621ba101363ea1637e6561bb693ee20) is accepted by a computable Bool packing checker verified sound in Lean 4.32.2 (Init only), and kernel reduction proves the canonical Prop p5Z7Packing 4 p5D4List with p5D4List.length = 108; hence there exists a Z_7^4 packing of size 108. Stretch: the product/power lemma yields ThetaGe 108 4.",
+  "status": "proved (Lean)",
+  "theorems": [
+    {
+      "name": "Pod5.p5D4Check_true",
+      "statement": "p5Z7PackingCheck 4 p5D4List = true",
+      "axioms": ["propext"]
+    },
+    {
+      "name": "Pod5.p5D4List_length",
+      "statement": "p5D4List.length = 108",
+      "axioms": ["propext"]
+    },
+    {
+      "name": "Pod5.p5D4List_packing",
+      "statement": "p5Z7Packing 4 p5D4List",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5D4List_packing_and_length",
+      "statement": "p5Z7Packing 4 p5D4List ∧ p5D4List.length = 108",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5SeedD4_packing",
+      "statement": "∃ S : List (Z7Point 4), p5Z7Packing 4 S ∧ S.length = 108",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Z7PackingCheck_sound",
+      "statement": "∀ (d : Nat) (S : List (Z7Point d)), p5Z7PackingCheck d S = true → p5Z7Packing d S",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5D4_thetaGe",
+      "statement": "ThetaGe 108 4",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    }
+  ],
+  "files": [
+    "lq-p5-w17.lean",
+    "compile.log",
+    "axioms.log",
+    "exitcode.txt",
+    "time.log",
+    "gen_data.py",
+    "d4_literal.txt",
+    "verify_seed.log",
+    "README.md",
+    "submission.json"
+  ],
+  "scripts": ["gen_data.py"],
+  "outputs": ["compile.log", "axioms.log", "verify_seed.log", "time.log", "exitcode.txt"],
+  "falsifier": "A kernel-checking error in lq-p5-w17.lean, a conflict or duplicate among the 108 rows of seeds/d4_M108.txt, or an exported axiom outside {propext, Classical.choice, Quot.sound}. Independent Python exact check reports 108 distinct points and 0 conflicts over 5778 pairs. Scope note: ThetaGe 108 4 is a finite-power validation bound (108^(1/4) ≈ 3.2237), below the certified record baseline 3.2588407547461085, not a new record.",
+  "closed_buckets_avoided": "N/A — lower-bound formalization, no upper-bound bucket used",
+  "blockers": []
+}

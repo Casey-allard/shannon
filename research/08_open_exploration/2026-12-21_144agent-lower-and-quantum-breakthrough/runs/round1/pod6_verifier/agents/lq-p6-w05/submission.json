@@ -1,0 +1,45 @@
+{
+  "agent": "lq-p6-w05",
+  "pod": "pod6_verifier",
+  "claim": "Implemented and self-tested a stdlib-only static Lean scanner rejecting sorry/admit/axiom/native_decide in code (comment/string/identifier-aware), a strict parser/verifier for real Lean 4.32.2 kernel #print axioms output (including multi-line wrapped lists; allowed axioms exactly {propext, Classical.choice, Quot.sound}), and a fresh capture + v1 manifest format (path, sha256, declarations, command, stdout/stderr, axioms) for Pod-5 files/logs; 30/30 tests pass and passing/adverse fixtures give the expected PASS/FAIL verdicts.",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "lean_axiom_audit.py",
+    "test_lean_axiom_audit.py",
+    "make_evidence.sh"
+  ],
+  "outputs": [
+    "selftest.log",
+    "evidence/probe_lean.json",
+    "evidence/static_scan.json",
+    "evidence/passing_manifest.json",
+    "evidence/adverse_manifest.json",
+    "evidence/parse_bad_axiom_token.json",
+    "evidence/passing_manifest_check.json",
+    "evidence/passing_manifest_check.txt"
+  ],
+  "files": [
+    "README.md",
+    "lean_axiom_audit.py",
+    "test_lean_axiom_audit.py",
+    "manifest.schema.json",
+    "make_evidence.sh",
+    "selftest.log",
+    "submission.json",
+    "fixtures/good_init.lean",
+    "fixtures/clean_syntax.lean",
+    "fixtures/sorry.lean",
+    "fixtures/admit.lean",
+    "fixtures/axiom.lean",
+    "fixtures/native_decide.lean",
+    "fixtures/bad_axiom_token.lean",
+    "fixtures/bad_axiom_token.log",
+    "evidence/passing_spec.json",
+    "evidence/adverse_spec.json"
+  ],
+  "falsifier": "Run `CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error test_lean_axiom_audit.py -v`; any failing assertion falsifies the implementation. A Pod-5 file containing one of the four tokens in code that passes `scan_lean_file`, or a declaration whose real Lean 4.32.2 `#print axioms` output contains a token outside {propext, Classical.choice, Quot.sound} while `audit_one(...)[\"verdict\"][\"ok\"]` is true, would falsify the gate.",
+  "closed_bucket_check": {
+    "closest_buckets": [],
+    "why_not_closed": "Not an upper-bound proposal and not a mathematical bound claim; this is independent verification infrastructure for Pod-5 Lean modules. No closed bucket, engine, or assumption is used."
+  }
+}

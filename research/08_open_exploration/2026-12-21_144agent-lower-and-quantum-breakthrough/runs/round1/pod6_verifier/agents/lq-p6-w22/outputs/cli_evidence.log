@@ -1,0 +1,228 @@
+== scan clean_lexical_source.lean (expect rc 0) ==
+{
+  "ok": true,
+  "results": [
+    {
+      "errors": [],
+      "hits": [],
+      "ident_tokens": 69,
+      "ok": true,
+      "path": "fixtures/clean_lexical_source.lean"
+    }
+  ]
+}
+rc=0
+
+== scan real_kernel_bad_probe.lean (expect rc 1, forbidden tokens) ==
+{
+  "ok": false,
+  "results": [
+    {
+      "errors": [],
+      "hits": [
+        {
+          "col": 1,
+          "end": 73,
+          "form": "ident",
+          "line": 2,
+          "start": 68,
+          "token": "axiom"
+        },
+        {
+          "col": 33,
+          "end": 160,
+          "form": "ident",
+          "line": 6,
+          "start": 155,
+          "token": "sorry"
+        },
+        {
+          "col": 33,
+          "end": 199,
+          "form": "ident",
+          "line": 8,
+          "start": 194,
+          "token": "admit"
+        },
+        {
+          "col": 39,
+          "end": 252,
+          "form": "ident",
+          "line": 10,
+          "start": 239,
+          "token": "native_decide"
+        }
+      ],
+      "ident_tokens": 33,
+      "ok": false,
+      "path": "fixtures/real_kernel_bad_probe.lean"
+    }
+  ]
+}
+rc=1
+
+== scan real_interp_probe.lean (expect rc 1, sorry in interpolation) ==
+{
+  "ok": false,
+  "results": [
+    {
+      "errors": [],
+      "hits": [
+        {
+          "col": 34,
+          "end": 125,
+          "form": "ident",
+          "line": 2,
+          "start": 120,
+          "token": "sorry"
+        }
+      ],
+      "ident_tokens": 8,
+      "ok": false,
+      "path": "fixtures/real_interp_probe.lean"
+    }
+  ]
+}
+rc=1
+
+== scan raw_string_backslash_then_sorry.lean (expect rc 1, sorry after raw string) ==
+{
+  "ok": false,
+  "results": [
+    {
+      "errors": [],
+      "hits": [
+        {
+          "col": 35,
+          "end": 165,
+          "form": "ident",
+          "line": 3,
+          "start": 160,
+          "token": "sorry"
+        }
+      ],
+      "ident_tokens": 10,
+      "ok": false,
+      "path": "fixtures/raw_string_backslash_then_sorry.lean"
+    }
+  ]
+}
+rc=1
+
+== print-axioms outputs/real_axiom_probe.out (expect rc 0) ==
+rc=0
+{
+  "errors": [],
+  "missing": [],
+  "none_reported": [
+    "a:b;c",
+    "foo'",
+    "t_propext",
+    "t_quot",
+    "t_trivial"
+  ],
+  "ok": true,
+  "parsed": {
+    "Classical.choice": [
+      "Classical.choice"
+    ],
+    "Classical.em": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Quot.sound": [
+      "Quot.sound"
+    ],
+    "a:b;c": [],
+    "foo'": [],
+
+== print-axioms outputs/real_axiom_wrap_probe.out (expect rc 0) ==
+rc=0
+
+== print-axioms outputs/real_kernel_bad_probe.out (expect rc 1) ==
+rc=1
+  "parsed": {
+    "uses_admit": [
+      "sorryAx"
+    ],
+    "uses_myAx": [
+      "myAx"
+    ],
+    "uses_native": [
+      "uses_native._native.native_decide.ax_1_1"
+    ],
+    "uses_sorry": [
+      "sorryAx"
+    ]
+  },
+  "report_count": 4,
+  "unexpected": [],
+  "violations": [
+    {
+      "axioms": [
+        "sorryAx"
+      ],
+      "decl": "uses_admit",
+      "disallowed": [
+        "sorryAx"
+      ]
+    },
+    {
+      "axioms": [
+        "myAx"
+      ],
+      "decl": "uses_myAx",
+      "disallowed": [
+        "myAx"
+      ]
+    },
+    {
+      "axioms": [
+        "uses_native._native.native_decide.ax_1_1"
+      ],
+      "decl": "uses_native",
+      "disallowed": [
+        "uses_native._native.native_decide.ax_1_1"
+      ]
+    },
+    {
+      "axioms": [
+        "sorryAx"
+      ],
+      "decl": "uses_sorry",
+      "disallowed": [
+        "sorryAx"
+      ]
+    }
+  ]
+}
+
+== print-axioms outputs/real_interp_probe.out (expect rc 1) ==
+rc=1
+{
+  "errors": [],
+  "missing": [],
+  "none_reported": [],
+  "ok": false,
+  "parsed": {
+    "msgWithSorry": [
+      "propext",
+      "sorryAx"
+    ]
+  },
+  "report_count": 1,
+  "unexpected": [],
+  "violations": [
+    {
+      "axioms": [
+        "propext",
+        "sorryAx"
+      ],
+      "decl": "msgWithSorry",
+      "disallowed": [
+        "sorryAx"
+      ]
+    }
+  ]
+}

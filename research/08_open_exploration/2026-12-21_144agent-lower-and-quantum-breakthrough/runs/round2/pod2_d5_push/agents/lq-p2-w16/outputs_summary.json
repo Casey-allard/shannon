@@ -1,0 +1,48 @@
+{
+  "agent": "lq-p2-w16", "round": 2, "pod": "pod2_d5_push", "task": "task-30", "tree": "tree-cf3b9aaf4be9b9c1",
+  "assignment": "from-scratch randomized maximum independent set search in C7^{boxtimes 5}, target M>=368 from seed 367",
+  "result": "NO M>=368 witness found. Best from-scratch sets 326-331 (exact verified 331); seed-basin local search from M=367 stayed at 367 (no 368).",
+  "graph": {"d": 5, "N_vertices": 16807, "degree": 242, "connection": "{-1,0,1}^5\\{0}"},
+  "from_scratch_ARW_seedruns": [
+    {"run": "s1", "seconds": 45, "greedy": 244, "best": 328, "swaps": 1594808},
+    {"run": "s2", "seconds": 45, "greedy": 238, "best": 331, "swaps": 1659475},
+    {"run": "s3", "seconds": 45, "greedy": 238, "best": 329, "swaps": 1645605},
+    {"run": "s4", "seconds": 45, "greedy": 242, "best": 326, "swaps": 1525430},
+    {"run": "s5", "seconds": 45, "greedy": 248, "best": 329, "swaps": 1600716},
+    {"run": "s6", "seconds": 45, "greedy": 242, "best": 330, "swaps": 1588710}
+  ],
+  "from_scratch_other_tests": [
+    {"test": "first buggy decode test (discarded, not a valid graph)", "note": "greedy 1442/2986 from inconsistent digit order; fixed before all reported results"},
+    {"seconds": 8, "greedy": 238, "best": 326},
+    {"seconds": 30, "greedy": 241, "best": 326}
+  ],
+  "seed_basin": [
+    {"run": "seed_test", "seconds": 25, "loaded": 367, "l0": 0, "l1": 7, "best": 367, "swaps": 773575},
+    {"run": "seed_test2", "seconds": 25, "loaded": 367, "l0": 0, "l1": 7, "best": 367, "swaps": 750281}
+  ],
+  "seed_exact_analysis": {
+    "n": 367,
+    "tight_distribution_nonS": {"1": 7, "2": 231, "3": 1504, "4": 3122, "5": 3681, "6": 3887, "7": 2787, "8": 948, "9": 205, "10": 68},
+    "coordinate_slice_counts": [[54,52,54,53,52,52,50],[54,52,55,49,55,50,52],[53,52,48,56,51,56,51],[53,52,50,55,51,55,51],[52,52,55,52,49,54,53]],
+    "single_vertex_free_check": "l0=0: seed 367 is maximal; no single vertex can be added",
+    "r1_one_removal": "max free vertices after removing 1 S vertex = 1 (need >=2 to augment)",
+    "r2_two_removal_exhaustive_over_367_choose_2": "max free vertices = 2 (need >=3); pairs with >=3 free = 0; pair-free distribution capped5: 0:64423, 1:2683, 2:55",
+    "r3_random_triples": "200000 random triples: max free vertices = 4 (need >=4, and the 4 free must be mutually non-adjacent). Follow-up MILP/independent-set check crashed on a script bug (triple_aug.py) before confirming any augmentation; NOT a witness.",
+    "conclusion": "No augmenting set of size <=3 found around seed 367; no r>=4 exhaustive search completed before hard stop."
+  },
+  "exact_verified": {
+    "fromscratch_best_M331": "runs/s2_order0.txt verified 0-conflict by tools/pod2_exact.py verify_discrete (kdtree+pair+bitset, see verification_r2.json); root ~3.19; below threshold 368",
+    "seed_control_M367": "seed_d5_M367.txt verified 0-conflict by verify_discrete; root 3.2578659668; this is the existing seed, NOT new",
+    "witness_ge_368": null
+  },
+  "library_of_distinct_large_codes": {
+    "saved_from_scratch_sets": "6 sets of sizes [328,331,329,326,329,330] (not >=360)",
+    "sets_ge_360_found": "only the existing seed 367 (and 2 identical-size 367 outputs from seed-basin runs); no new >=360 codes found from scratch"
+  },
+  "honest_limits": [
+    "From-scratch ARW local search only reached 326-331 in 45s runs (greedy 238-248); seed 367 is far outside this from-scratch basin.",
+    "Orderings implemented in d5_ils.cpp (random/lex/reverse/linear-form/weighted-linear-form) but only order=0 (random) was run before hard stop; no ordering comparison data.",
+    "No exact maximum-alpha proof; 368 was not found, not disproved.",
+    "Compiled binary d5_ils_tmp was deleted at hard stop; source d5_ils.cpp remains."
+  ]
+}

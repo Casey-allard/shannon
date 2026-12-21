@@ -47,7 +47,10 @@ upper-bound bucket.
 5. **Round-1 isolation.** Pods 1–5 must not read another pod's Round-1 outputs
    before the root announces the hard sync. Pod 6 may read prior repository
    sources and the shared protocol, but not Pods 1–5 outputs before the sync
-   signal. After the sync signal, Round 2 may read everything.
+   signal. The Pod-6 `checks/verify_lower_and_quantum.py` script is shared
+   verification infrastructure: once it exists, all pods may invoke it, but
+   must not read Pod-6 audit reports before the sync. After the sync signal,
+   Round 2 may read everything.
 6. **Exactness.** A claimed lower-bound record is only a candidate until an
    exact deterministic verifier passes:
    - discrete `Z7^d`: integer coordinates only, zero conflicts by two methods;

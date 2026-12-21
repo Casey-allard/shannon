@@ -1,0 +1,72 @@
+{
+  "agent": "lq-p2-w10",
+  "pod": "pod2_torus_highd",
+  "tree": "tree-cf3b9aaf4be9b9c1",
+  "task": "task-23",
+  "assignment": "continuous-torus non-lattice packing search in d=6 via soft-cube relaxation (FIRE/L-BFGS/Langevin) + exact rational snapping; target exact zero-conflict M >= 1198 in (R/(7/2)Z)^6",
+  "status": "numerical",
+  "claim": "Negative result: no exact continuous-torus packing with M>1118 was found. Gradual soft-cube compression in d=6 reaches only exact-float min-sep 0.70000 at M=1198 (jam at mu=0.725; best feasible stage mu=0.700, exact min-sep 0.69343) and 0.76856 at M=1118 from random init; the M=1118 seed already has min-sep 1.0 and cannot be locally expanded to 1.01. Structurally, the half-grid rounding lemma R(x)=floor(2x+1/2) mod 7 gives M_torus(d) <= alpha(C7^{boxtimes d}) for all d, so continuous packings cannot beat discrete Z7^d codes; d=6 target M>=1198 is therefore impossible unless a discrete code >1118 exists (not found in this track).",
+  "exact_verified_M": null,
+  "root_float": null,
+  "best_exact_verified_M": null,
+  "known_baseline_M": 1118,
+  "best_numerical": {
+    "M": 1198,
+    "d": 6,
+    "minsep_exact_float": 0.70000,
+    "max_feasible_compression_mu": 0.700,
+    "minsep_at_feasible_stage": 0.6934347040413922,
+    "energy_at_jam_mu_0.725": 0.006249999121407104,
+    "note": "float relaxation only; not a certified packing and not a proof of infeasibility"
+  },
+  "structural_obstruction": {
+    "name": "half-grid rounding lemma (w13 / lead, re-derived and checked)",
+    "statement": "R(x)_k = floor(2*x_k + 1/2) mod 7 maps every valid continuous-torus packing in (R/(7/2)Z)^d with cyclic L_inf >= 1 to a zero-conflict code in Z_7^d of the same cardinality; conversely x=s/2 embeds every Z_7^d code. Hence M_torus(d) = alpha(C7^{boxtimes d}).",
+    "consequence": "d=6 M>=1198 continuous packing exists only if a discrete Z_7^6 code of size >=1198 exists; current discrete record is 1118.",
+    "check_script": "rounding_lemma_check.py",
+    "check_output": "rounding_lemma_check.out",
+    "check_result": "1d fine-grid rounding inequality: 0 violations in 105350 pairs; seed M=1118 round-trip identical and verify_discrete ok; rounded relaxed M=1198/M=1118 configs have conflicts (3658/2824) as expected when minsep<1"
+  },
+  "scripts": [
+    "torus_pack.py",
+    "compress_run.py",
+    "rounding_lemma_check.py"
+  ],
+  "outputs": [
+    "rounding_lemma_check.out",
+    "rounding_lemma_check.json",
+    "exp_seed1118/log.jsonl",
+    "exp_sobol1118_s11/log.jsonl",
+    "exp_sobol1198_s12/log.jsonl",
+    "exp_d3_M33/log.jsonl",
+    "exp_d3_M34/log.jsonl",
+    "exp_d3_M35/log.jsonl"
+  ],
+  "files": [
+    "submission.json",
+    "README.md",
+    "torus_pack.py",
+    "compress_run.py",
+    "rounding_lemma_check.py",
+    "rounding_lemma_check.out",
+    "rounding_lemma_check.json",
+    "exp_seed1118/",
+    "exp_sobol1118_s11/",
+    "exp_sobol1198_s12/",
+    "exp_d3_M33/",
+    "exp_d3_M34/",
+    "exp_d3_M35/"
+  ],
+  "witness": null,
+  "sha256": {
+    "torus_pack.py": "b153f5b13e4119ffcdfd3b11cd45f340ecf530027a553fee0a161a6245c5654e",
+    "compress_run.py": "26c177fd1951fc13695089250d17c204d42b56bfb55d3e42c76e2ed7140ec4fa",
+    "rounding_lemma_check.py": "cec80dc864de2f99553021e51cbbcf881c05f759f365d9f4ed06aa7faf071373",
+    "exp_sobol1198_s12/log.jsonl": "f58c5255cccc597c1e9f4f8df97624d91c3af25e92aa55a3b0b3e245d1875769",
+    "exp_sobol1198_s12/best_X.npy": "73e55d0ff484757784dc59861b329e4d920e22ba79e1ad3922d7dccddecc341f",
+    "exp_seed1118/log.jsonl": "d0ecad6f3dcbe9962c5a083d1f7ce4780a2516ba152612b913e9238a995ef54b"
+  },
+  "falsifier": "A valid exact rational torus packing at M>=1198 (would contradict the rounding-lemma obstruction because it would round to a discrete Z7^6 code >1118). None found; random-init compression in d=3 stalls at min-sep ~0.867 even at M=33 where a discrete code exists, so the float margins are weak local-optimizer evidence only.",
+  "closed_buckets_avoided": "Constructive lower-bound packing witness only; no classical upper-bound bucket 1-37 revived or proposed; no entanglement claim.",
+  "notes": "Finalized at lead hard-stop; no new searches launched after wrap-up notice. No other pods' Round-1 outputs were read. Only same-pod lattice-candidate directory names/status were inspected; no lattice candidate improved on the 1118 seed."
+}

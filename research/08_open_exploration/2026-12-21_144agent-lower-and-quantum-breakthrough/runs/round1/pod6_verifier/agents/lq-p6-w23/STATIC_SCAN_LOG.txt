@@ -1,0 +1,208 @@
+lines=3265 sha=da0a578ab9c4e7b9 functions=65
+== float_use: 121 hits
+      9: Chebyshev/L_infinity pairwise check (exact int64 numpy or pure Python).
+     21: residual < 1e-12 on every confusable pair of distinct messages).
+     43: No network, no GPU, no OR-Tools, no package installation.  numpy is imported
+     74: NPA_GAP_TOL = 1e-6
+     75: NPA_RESIDUAL_TOL = 1e-6
+     76: NPA_PSD_TOL = 1e-7
+     77: NPA_EIG_MATCH_TOL = 1e-6
+     78: NPA_MIN_MARGIN = 1e-6
+     80: POVM_TRACE_TOL = 1e-9
+     81: POVM_HERM_TOL = 1e-9
+     82: POVM_PSD_TOL = 1e-9
+     83: POVM_COMPLETE_TOL = 1e-9
+     84: POVM_GRAM_TOL = 1e-12
+     85: POVM_ORTHO_TOL = 1e-12
+     86: POVM_RANK_TOL = 1e-9
+    148: value = float(token)
+    479: base-7 bucketing of the first k coordinates (numpy int64 arithmetic).
+    485: Falls back to pairwise direct check if numpy is unavailable.
+    491: import numpy as np  # type: ignore
+    496: best_k, best_score = 1, float("inf")
+    503: arr = np.array(points, dtype=np.int64)
+    504: pow7_k = 7 ** np.arange(k, dtype=np.int64)
+    506: order = np.argsort(keys, kind="stable").astype(np.int64)
+    508: offsets = np.asarray(list(itertools.product((-1, 0, 1), repeat=k)), dtype=np.int64)
+    513: q_idx = np.arange(start, stop, dtype=np.int64)
+    517: left = np.searchsorted(sorted_keys, nkeys, side="left")
+    518: right = np.searchsorted(sorted_keys, nkeys, side="right")
+    520: sel = np.flatnonzero(counts > 0)
+    525: pair_row = np.repeat(q_idx[rows_local], cnt)
+    527: cum = np.cumsum(cnt)
+    529: within = np.arange(int(cnt.sum()), dtype=np.int64) - np.repeat(prior, cnt)
+    530: cand_pos = np.repeat(starts, cnt) + within
+    535: ad = np.abs(qrem - crem)
+    538: conflict = np.ones(pair_row.size, dtype=bool)
+    541: pos = int(np.flatnonzero(conflict)[0])
+    551: Uses exact int64 numpy vectorisation where available (coordinates in 0..6,
+    558: import numpy as np  # type: ignore
+    562: arr = np.array(points, dtype=np.int64)
+    565: np.abs(diff, out=diff)
+    567: np.minimum(diff, alt, out=diff)
+    568: bad = np.all(diff <= 1, axis=1)
+    570: j = i + 1 + int(np.argmax(bad))
+    716: integers (numpy int64 if safely sized, else Python big ints) are used.
+    730: import numpy as np  # type: ignore
+    736: arr = np.array(A, dtype=np.int64)
+    739: np.abs(diff, out=diff)
+    741: np.minimum(diff, alt, out=diff)
+    742: bad = np.all(diff < D, axis=1)
+    744: j = i + 1 + int(np.argmax(bad))
+    886: import numpy as np  # type: ignore
+    888: raise InputError(f"numpy is required for quantum manifest verification: {exc}") from exc
+    917: arr = np.load(target, allow_pickle=False)
+    919: with np.load(target, allow_pickle=False) as z:
+    932: arr = np.asarray(arr)
+    933: if not isinstance(arr, np.ndarray) or arr.ndim != 2:
+    951: work = arr.astype(np.complex128 if arr.dtype.kind == "c" else np.float64, copy=False)
+    952: finite = bool(np.isfinite(work).all())
+    956: herm_err = float(np.max(np.abs(work - work.conj().T)))
+    957: chk.add(f"{label}.hermitian", herm_err <= 1e-9, {"max_abs_deviation": herm_err})
+    958: if herm_err > 1e-9:
+== fraction_use: 22 hits
+== int_check: 0 hits
+== json_parse: 5 hits
+    162: return json.loads(
+    165: parse_constant=_reject_constant,
+    166: parse_float=_finite_float,
+   1789: msg = json.loads(s)
+   1930: obj = json.loads(line)
+== io_write: 19 hits
+     58: import tempfile
+   1972: with tempfile.TemporaryDirectory(prefix="lq_verify_replay_") as td:
+   1974: (td_path / basename).write_text(augmented, encoding="utf-8")
+   2047: with tempfile.TemporaryDirectory(prefix="lq_verify_baseline_") as td:
+   2049: (td_path / "Baseline.lean").write_text(text, encoding="utf-8")
+   2665: with tempfile.TemporaryDirectory(prefix="lq_verify_selftest_") as td:
+   2670: p.parent.mkdir(parents=True, exist_ok=True)
+   2671: p.write_text(json.dumps(obj, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+   2962: lean_good.write_text("theorem foo : 1 = 1 := rfl\ntheorem bar : True := by trivial\n", encoding="utf-8")
+   2964: lean_log.write_text("'foo' does not depend on any axioms\n"
+   2986: p5_log.write_text(
+   3009: p5_bad.write_text(
+   3031: lean_comm.write_text("-- sorry in a comment\n/- block admit /- nested axiom -/ native_decide -/\n"
+   3044: lb.write_text(f"theorem foo : 1 = 1 := by\n  {bad_tok}\n", encoding="utf-8")
+   3054: lean_badaxiom.write_text("'foo' depends on axioms: [propext, sorryAx]\n", encoding="utf-8")
+   3064: lean_other.write_text("'foo' does not depend on any axioms\n"
+   3252: out.parent.mkdir(parents=True, exist_ok=True)
+   3255: tmp.write_text(text, encoding="utf-8")
+   3259: tmp.unlink()
+== symlink_path: 16 hits
+== subprocess: 6 hits
+== nondeterminism: 27 hits
+    228: return {str(k): json_safe(v) for k, v in value.items()}
+    622: unique = set(points)
+    826: unique = set(parsed)
+   1302: seen = set()
+   1671: declarations = set()
+   1755: return True, m.group("name"), tuple(sorted(set(axioms))), None
+   1774: tup = tuple(sorted(set(axioms)))
+   1891: "HOME": os.environ.get("HOME", ""),
+   2006: for decl, line in line_map.items():
+   2022: replay_parsed[decl] = tuple(sorted(set(infos[0][1])))
+   2029: for name, ax in all_report["parsed"].items():
+   2031: bad = sorted(set(ax) - ALLOWED_AXIOMS_SET)
+   2069: for decl, line in decl_lines.items():
+   2114: extracted_names = set()
+   2161: declared = sorted(set(declared))
+   2233: details["parsed_axioms_capture"] = {k: list(v) for k, v in sorted(parsed.items())}
+   2271: "parsed_axioms": {k: list(v) for k, v in sorted(replay_parsed.items())},
+   2274: details["parsed_axioms"] = {k: list(v) for k, v in sorted(effective_parsed.items())}
+   2279: axioms = set(effective_parsed[name])
+   2286: claimed_ok and set(claimed) == axioms,
+   2364: declared = sorted(set(declared))
+   2420: env = dict(os.environ)
+   2436: details["parsed_axioms"] = {k: list(v) for k, v in sorted(parsed.items())}
+   2442: axioms = set(parsed[name])
+   2449: claimed_ok and set(claimed) == axioms,
+   2537: seen_paths = set()
+   2627: for wid, group in sorted(ids.items()):
+== exceptions: 55 hits
+== warnings: 0 hits
+== selftest_markers: 207 hits
+== todos: 4 hits
+    235: pass
+   3097: pass
+   3102: pass
+   3107: pass
+== functions
+  class InputError L125-126
+  def _reject_duplicate_keys L133-139
+  def _reject_constant L142-143
+  def _finite_float L146-153
+  def loads_strict L156-171
+  def load_json_file L174-176
+  def is_int L179-181
+  def is_finite_number L184-189
+  def is_nonempty_str L192-193
+  def sha256_bytes L196-197
+  def sha256_file L200-208
+  def safe_read_bytes L211-216
+  def json_safe L219-236
+  def frac_to_str L239-240
+  class Checks L243-260
+  def _resolve L263-267
+  def _resolve_existing L270-292
+  def exact_bound_certificate L299-322
+  def _discrete_structural L329-356
+  def _build_coordinate_value_masks L359-369
+  def conflict_bigint_bitmask L372-398
+  def _repeat_block_bits L401-418
+  def _coord_zero_six_masks L421-428
+  def conflict_bigint_grid L431-474
+  def conflict_direct_bucketed L477-545
+  def conflict_direct_cyclic L548-585
+  def verify_discrete L588-659
+  def parse_rational_coord L669-683
+  def _torus_fraction_pairwise L686-707
+  def _torus_integer_pairwise L710-763
+  def verify_torus L766-877
+  def _require_numpy L884-889
+  def _matrix_dtype_kind_ok L892-894
+  def _load_declared_matrix L897-971
+  def _is_c7_square L974-979
+  def _collect_numeric L986-997
+  def _extract_solver_names L1000-1023
+  def verify_npa L1026-1292
+  def _c7_square_sites_ok L1299-1310
+  def _c7_square_confusable L1313-1316
+  def verify_povm L1319-1538
+  def strip_lean_comments_and_strings L1545-1628
+  def _is_lean_ident_char L1631-1632
+  def lean_static_scan L1635-1649
+  def lean_declarations_and_imports L1660-1718
+  def _parse_axiom_message L1732-1758
+  def parse_print_axioms_report L1761-1826
+  def parse_print_axioms L1829-1831
+  def _normalize_pod5_lean L1834-1882
+  def _lean_env_sanitized L1889-1896
+  def _find_pinned_lean L1899-1919
+  def _parse_lean_json_messages L1922-1938
+  def _augment_source_with_prints L1941-1950
+  def _replay_lean_module L1953-2036
+  def _baseline_init_check L2039-2085
+  def verify_lean L2088-2300
+  def _verify_lean_legacy L2303-2463
+  def classify_object L2470-2482
+  def verify_loaded_object L2485-2513
+  def _display_path L2516-2520
+  def _is_other_pod_path L2526-2531
+  def verify_paths L2534-2635
+  def run_selftest L2642-3113
+  def schema_document L3120-3191
+  def main L3198-3261
+== argparse
+  {'line': 3203, 'args': ['--selftest'], 'kwargs': {'action': 'store_true', 'help': 'run deterministic self-tests'}}
+  {'line': 3204, 'args': ['--witness'], 'kwargs': {'action': 'append', 'default': [], 'metavar': 'PATH', 'help': 'witness JSON path (repeatable)'}}
+  {'line': 3205, 'args': ['--manifest'], 'kwargs': {'action': 'append', 'default': [], 'metavar': 'PATH', 'help': 'quantum/Lean manifest JSON path (repeatable)'}}
+  {'line': 3206, 'args': ['--scan-dir'], 'kwargs': {'action': 'append', 'default': [], 'metavar': 'DIR', 'help': 'recursively discover witness/manifest JSON files (repeatable)'}}
+  {'line': 3207, 'args': ['--json-out'], 'kwargs': {'default': None, 'metavar': 'PATH', 'help': 'write JSON report to PATH'}}
+  {'line': 3208, 'args': ['--authorize-pod-scan'], 'kwargs': {'action': 'store_true', 'help': 'allow --scan-dir on Pod-1..5 directories (root hard-sync only)'}}
+  {'line': 3210, 'args': ['--rerun-lean'], 'kwargs': {'action': 'store_true', 'help': 're-execute lean.command from lean manifests'}}
+  {'line': 3211, 'args': ['--schema'], 'kwargs': {'action': 'store_true', 'help': 'print interface/schema documentation as JSON and exit'}}
+== float literals/calls in exact-ish functions: 4
+   {'func': 'conflict_direct_bucketed', 'line': 496, 'value': 'float() call'}
+   {'func': 'conflict_direct_bucketed', 'line': 497, 'value': 1.0}
+   {'func': 'conflict_direct_bucketed', 'line': 499, 'value': 3.0}
+   {'func': 'conflict_direct_bucketed', 'line': 499, 'value': 7.0}

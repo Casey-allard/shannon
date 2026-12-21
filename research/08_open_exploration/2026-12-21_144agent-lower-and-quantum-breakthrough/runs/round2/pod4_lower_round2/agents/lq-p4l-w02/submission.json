@@ -1,0 +1,149 @@
+{
+  "agent": "lq-p4l-w02",
+  "pod": "pod4_lower",
+  "tree": "tree-cf3b9aaf4be9b9c1",
+  "round": 2,
+  "task": "R2-6 (task-33) \u2014 PGD / alternating-projection continuation and polish on the general PSD beta ensemble r=3..8, warm starts from round-1 PGD, W05 r=5 candidates and GNS r=16+",
+  "claim": "Numerical near-candidates only: no 11-message zero-error code on C7^2 reached all residuals <1e-12, so no m=11 povm_code manifest was created. Adaptive backtracking PGD continuation improved the round-1 r=3 PGD candidate cross_product_fro_max from 7.13995e-4 to 1.95445e-4 (best@33; final 1.99514e-4; Fo 5.37765e-4 -> 3.43140e-4) in 80 iterations with eta0=1.0/grow1.5/eta_max100/inner_a20, sumres ~2e-16, min_eig_beta +8.18e-4. Starting from the W05 r=5 complex candidate (4.86170e-5) reached cross_product_fro_max 4.50226e-5 (Fo 9.82109e-5, sumres 1.56e-16, min_eig_beta +1.403e-3). GNS regeneration gave r=16/25/36 crossmax 2.2908e-5/1.6726e-5/8.6006e-6 (PSD-clipped, not polished). Honest caveat: raw cross residual decreased partly by mass redistribution; scale-invariant rms_align worsened slightly (r3 0.3077->0.4428, r5 0.4801->0.4905) and worst-pair alignment remains >=0.49. 10 <= alpha*(C7^2) <= 11 unchanged.",
+  "status": "numerical",
+  "witness_found": false,
+  "candidate_manifest_created": false,
+  "no_manifest_reason": "No run reached all residuals < 1e-12; manifest/candidate save is gated on common.verify_ensemble feasible_numeric_1e-12.",
+  "headline": {
+    "best_polished_overall": {
+      "tag": "pilot_r5_w05_eta_big",
+      "r": 5,
+      "init_crossmax": 4.86169659627599e-05,
+      "best_crossmax": 4.5022592816804994e-05,
+      "best_Fo": 9.8210854e-05,
+      "sum_residual": 1.56e-16,
+      "min_eig_beta": 0.001403,
+      "rms_align": 0.4905,
+      "worst_align": 0.4922,
+      "best_npz": "outputs/pilot/pilot_r5_w05_eta_big_best.npz",
+      "final_npz": "outputs/pilot/pilot_r5_w05_eta_big_final.npz",
+      "json": "outputs/pilot/pilot_r5_w05_eta_big.json"
+    },
+    "best_polished_r3": {
+      "tag": "pilot_r3_pgd_eta_big",
+      "r": 3,
+      "init_crossmax": 0.00071399469633222,
+      "best_crossmax": 0.00019544503695688832,
+      "best_iter": 33,
+      "final_crossmax": 0.00019951448,
+      "best_Fo": 0.00034342735,
+      "final_Fo": 0.00034313986,
+      "sum_residual": 1.97e-16,
+      "min_eig_beta": 0.0008179,
+      "rms_align": 0.4428,
+      "worst_align": 0.709,
+      "best_npz": "outputs/pilot/pilot_r3_pgd_eta_big_best.npz",
+      "final_npz": "outputs/pilot/pilot_r3_pgd_eta_big_final.npz",
+      "json": "outputs/pilot/pilot_r3_pgd_eta_big.json"
+    },
+    "standard_backtracking_pilots": {
+      "pilot_r3_pgd_cont": {
+        "iters": 20,
+        "best_crossmax": 0.000646650792181868,
+        "Fo": 0.00052244998
+      },
+      "pilot_r5_w05_cont": {
+        "iters": 20,
+        "best_crossmax": 4.84685156130686e-05,
+        "Fo": 0.00010070035
+      }
+    },
+    "random_smoke_r3": {
+      "tag": "pilot_random_smoke",
+      "iters": 2,
+      "rho_mode": "uniform",
+      "init_crossmax": 0.00074717422,
+      "best_crossmax": 0.0006291130294205692,
+      "Fo": 0.0010196231,
+      "note": "smoke test only"
+    },
+    "gns_extraction": {
+      "r16": {
+        "raw_min_eig_G": 1.632e-06,
+        "crossmax": 2.2907783079561718e-05,
+        "sumres": 3.33e-16,
+        "min_eig_beta": 3.53e-06,
+        "rms_align": 0.4734714497119287,
+        "worst_align": 0.4734714497119295
+      },
+      "r25": {
+        "raw_min_eig_G": -1.996e-06,
+        "crossmax": 1.6726210800455175e-05,
+        "sumres": 3.44e-16,
+        "min_eig_beta": -6.98e-19,
+        "rms_align": 0.44184088903310104,
+        "worst_align": 0.4418408890331017
+      },
+      "r36": {
+        "raw_min_eig_G": -1.999e-06,
+        "crossmax": 8.600605425766605e-06,
+        "sumres": 2.46e-16,
+        "min_eig_beta": -6.414e-19,
+        "rms_align": 0.376915119025962,
+        "worst_align": 0.376915119025963
+      },
+      "note": "regenerated from Upper-W08 pseudo-moment, not codes, not polished"
+    }
+  },
+  "unfinished_followups": [
+    "No multi-seed r=3..8 PGD sweep before wrap-up.",
+    "No r=6/7/8 PGD continuation; W01 warm frames r3..8 evaluated read-only only (crossmax 3.70e-2..2.13e-3).",
+    "No free-rho continuation beyond round 1 (round1 pgd_r3_free_s0_final crossmax 7.75233e-4).",
+    "No GNS r=16 polishing; only extraction/regeneration."
+  ],
+  "scripts": [
+    "scripts/w02lib.py",
+    "scripts/ap_dr_general.py",
+    "scripts/pgd_polish.py",
+    "scripts/gen_gns.py",
+    "scripts/summarize_r2.py"
+  ],
+  "outputs": [
+    "outputs/SUMMARY_R2.json",
+    "outputs/SUMMARY_R2.md",
+    "outputs/SUMMARY_R2.stdout.txt",
+    "outputs/pilot/",
+    "outputs/gns/",
+    "outputs/runs/logs/"
+  ],
+  "files": [
+    "README.md",
+    "outputs/SUMMARY_R2.json",
+    "outputs/SUMMARY_R2.md",
+    "outputs/SUMMARY_R2.stdout.txt",
+    "outputs/gns/gns_extraction.json",
+    "outputs/gns/gns_r16.npz",
+    "outputs/gns/gns_r25.npz",
+    "outputs/gns/gns_r36.npz",
+    "outputs/pilot/pilot_r3_pgd_cont.json",
+    "outputs/pilot/pilot_r3_pgd_cont_best.npz",
+    "outputs/pilot/pilot_r3_pgd_cont_final.npz",
+    "outputs/pilot/pilot_r3_pgd_eta_big.json",
+    "outputs/pilot/pilot_r3_pgd_eta_big_best.npz",
+    "outputs/pilot/pilot_r3_pgd_eta_big_final.npz",
+    "outputs/pilot/pilot_r5_w05_cont.json",
+    "outputs/pilot/pilot_r5_w05_cont_best.npz",
+    "outputs/pilot/pilot_r5_w05_cont_final.npz",
+    "outputs/pilot/pilot_r5_w05_eta_big.json",
+    "outputs/pilot/pilot_r5_w05_eta_big_best.npz",
+    "outputs/pilot/pilot_r5_w05_eta_big_final.npz",
+    "outputs/pilot/pilot_random_smoke.json",
+    "outputs/pilot/pilot_random_smoke_best.npz",
+    "outputs/pilot/pilot_random_smoke_final.npz",
+    "outputs/runs/logs/pilot_r3_pgd_eta_big.log",
+    "outputs/runs/logs/pilot_r5_w05_eta_big.log",
+    "scripts/ap_dr_general.py",
+    "scripts/gen_gns.py",
+    "scripts/pgd_polish.py",
+    "scripts/summarize_r2.py",
+    "scripts/w02lib.py",
+    "submission.json"
+  ],
+  "falsifier": "Any explicit general-PSD rho, beta_i^u (r>=1) with sum_u beta_i^u = rho and beta_i^u beta_j^v = 0 on confusable pairs, all residuals < 1e-12 (and exact rationalisation), would falsify these numerical negative results. pgd_polish.py checks common.verify_ensemble and only calls common.save_candidate / creates CANDIDATE_<tag> if feasible_numeric_1e-12 is true; none exists. The listed near-candidates are explicit evidence that raw cross residual polishing alone did not approach exact feasibility (alignment residuals ~0.44-0.49 rms, worst ~0.49-0.95).",
+  "closed_bucket_avoidance": "Quantum lower-bound feasibility search only; no classical upper-bound bucket 1-37 revived or relabelled. General PSD beta (not rank-one-per-site) via r x r PSD blocks. Writes confined to runs/round2/pod4_lower_round2/agents/lq-p4l-w02/; round1 and other pods read-only; common/ read-only. CPU only, CUDA_VISIBLE_DEVICES='' and exact /opt/homebrew/opt/python@3.15/bin/python3 -B -W error every invocation; no git, no installs."
+}

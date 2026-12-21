@@ -1,0 +1,70 @@
+{
+  "agent": "lq-p3-w12",
+  "pod": "pod3_blowup",
+  "claim": "Seed-aware vertex-blow-up fiber lifts were formalised and exactly evaluated on all five campaign seeds: realisable families e=1 (weights 1), e=2 (weights 3), e=3 (weights 10) give exact Z7^{d*e} lifts W=3^d|A| and W=10^d|A|, all strictly below the certified baseline B=32588407547461085/10^16 (best constructed exact root 367^(1/5)=3.25786596678...); the all-pairs fiber variant is exactly killed for e<=3 via W<=alpha(C7^{⊠e})^d and alpha_e^(1/e)<B.",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": ["blowup_engine.py", "verify_lifts.py", "e2_weight_relaxation.py"],
+  "outputs": ["blowup_engine.log", "exact_output.json", "fiber_families.json", "lifted_codes.json", "verification_output.json", "verify_lifts.log", "kill_records.json", "e2_relaxation.json"],
+  "files": ["README.md", "blowup_engine.py", "verify_lifts.py", "verify_lifts.log", "blowup_engine.log", "exact_output.json", "fiber_families.json", "lifted_codes.json", "verification_output.json", "kill_records.json", "e2_weight_relaxation.py", "e2_relaxation.json", "lq-p3-w12-discrete_z7-d8-M8748-v1.json"],
+  "falsifier": "Run: CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error verify_lifts.py. A single conflict in either exact method would refute the materialised witness; any W*10^(16D) > 32588407547461085^D for a verified lift would refute the 'no baseline improvement' conclusion. For the all-pairs kill, exhibit seven pairwise cross-separated fibers in Z7^e (e<=3) with total weight > alpha(C7^{⊠e}).",
+  "closed_bucket_check": {
+    "closest_buckets": [],
+    "why_not_closed": "This is a constructive discrete lower-bound lift engine (exact Z7^D independent-set witnesses and exact kills), not an upper-bound proposal, so none of the closed upper-bound buckets 1-37 is revived. No spectral/analytic upper bound is claimed."
+  },
+  "witnesses": [
+    {
+      "path": "lq-p3-w12-discrete_z7-d8-M8748-v1.json",
+      "sha256": "9a3d408685dcb722081b925c7e2e99687c7e9d8c9a4648e75823ef19f7ec1221",
+      "d": 8,
+      "M": 8748,
+      "kind": "discrete_z7",
+      "beats_baseline": false,
+      "representation": "materialised_explicit_points",
+      "witness_id": "lq-p3-w12-discrete_z7-d8-M8748-v1",
+      "verified_by": ["exact cyclic box-count (integer numpy)", "direct pairwise cyclic L_inf Chebyshev (38259378 pairs)"]
+    }
+  ],
+  "compact_generators": {
+    "file": "lifted_codes.json",
+    "entries": 15,
+    "description": "All 15 (explicit family x seed) replacement lifts in Z7^{d*e} with exact D, W, root and beats_baseline=false; e2-uniform3 and e3-uniform10 fibers explicitly listed in fiber_families.json and machine-checked by check_family().",
+    "all_below_baseline": true
+  },
+  "kill_records": [
+    {
+      "id": "all-pairs-fiber-variant-e1-e2-e3",
+      "status": "killed",
+      "statement": "If all distinct symbols' fibers are mutually strongly cross-separated, their union is independent in C7^{⊠e}, so W(A)<=alpha(C7^{⊠e})^d and root<=alpha_e^(1/e) < B for e=1,2,3 (3, sqrt(10), 33^(1/3) = 3.16227766, 3.20753433).",
+      "detail_file": "kill_records.json"
+    },
+    {
+      "id": "e1-seed-aware-exhaustive",
+      "status": "killed (no improvement)",
+      "statement": "Exhaustive enumeration of all 29^7 constrained assignments yielded 492 realisable weight vectors with max total weight 7; maximum W per seed over all 492 equals the seed size |A| (all-ones), root<B in D=d.",
+      "detail_file": "fiber_families.json"
+    },
+    {
+      "id": "e2-weight-gt3-not-realised",
+      "status": "unresolved / negative computational",
+      "statement": "e=2 triple-sum relaxation allows W>B only at d=5,7,8 with weights containing 4s (e.g. (3,3,4,4,3,3,3)); bounded MILP search did not materialise any weight>3 family. No impossibility proof claimed.",
+      "detail_file": "e2_relaxation.json"
+    }
+  ],
+  "best_exact_constructed": {
+    "kind": "seed itself (e=1 singleton lift)",
+    "seed": "d5_M367",
+    "D": 5,
+    "W": 367,
+    "root": "3.2578659667835159504124796686",
+    "baseline": "3.2588407547461085",
+    "beats_baseline": false
+  },
+  "best_exact_nontrivial_lift": {
+    "family": "e3-uniform10",
+    "seed": "d5_M367",
+    "D": 15,
+    "W": 36700000,
+    "root": "3.193824668294324027",
+    "beats_baseline": false
+  }
+}

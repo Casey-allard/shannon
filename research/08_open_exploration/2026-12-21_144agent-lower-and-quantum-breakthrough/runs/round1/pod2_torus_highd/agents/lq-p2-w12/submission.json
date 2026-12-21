@@ -1,0 +1,43 @@
+{
+  "agent": "lq-p2-w12",
+  "pod": "pod2_torus_highd",
+  "tree": "tree-cf3b9aaf4be9b9c1",
+  "shared_task": "task-23",
+  "task": "lq-pod2",
+  "claim": "Continuous-torus (R/(7/2)Z)^8 non-lattice packing search via soft-cube relaxation (squared hinge on cyclic L_inf, FIRE/L-BFGS) and soft-min maximin, with exact rational snapping/verification. No exact packing with M>12143 in d=8 (target M>=12721) was found. The d8 discrete record seed mapped x->x/2 is exactly verified as a baseline reproduction (M=12143, min cyclic L_inf = 1, root 3.239968212767). Consistent with lead's half-grid rounding lemma (w13, independently checked by lead) that every valid continuous-torus packing rounds to a zero-conflict Z7^d code of the same M, so M_torus(d)=alpha(C7^d) and continuous relaxation cannot beat the discrete d8 record.",
+  "status": "numerical",
+  "scripts": [
+    "torus_opt.py",
+    "pack_search.py",
+    "maximin.py",
+    "finalize.py"
+  ],
+  "outputs": [
+    "finalize_output.txt",
+    "verification_d8_baseline.json",
+    "check_verifier_output.txt",
+    "numerical_log.json",
+    "witness_d8_baseline_M12143.json"
+  ],
+  "files": [
+    "witness_d8_baseline_M12143.json",
+    "verification_d8_baseline.json",
+    "check_verifier_output.txt",
+    "numerical_log.json",
+    "finalize_output.txt",
+    "README.md",
+    "submission.json"
+  ],
+  "best_exact_verified_M": 12143,
+  "best_exact_verified_d": 8,
+  "best_exact_verified_root": 3.2399682127669966,
+  "beats_certified_baseline": false,
+  "baseline_witness_sha256": "54f700c387be6c73290fe7f7a2293f2b65feeaada3c2401da92be8237e4dee74",
+  "verification": {
+    "pod2_exact_verify_torus": {"ok": true, "min_sep": "1", "L": 2, "n": 12143, "d": 8, "runtime_s": 17.8},
+    "campaign_verify_lower_and_quantum": {"ok": true, "status": "verified", "pairs_checked": 73720153, "method": "exact_integer_lcm_pairwise", "accepted_as_certificate": 1},
+    "check_bound": {"M": 12143, "d": 8, "beats_certified_baseline": false, "threshold_d": 12721, "meets_threshold": false}
+  },
+  "falsifier": "A continuous-torus packing with exact rational coordinates in [0,7/2)^8, M>=12721, pairwise cyclic L_inf>=1 would falsify the negative numerical conclusion; the lead's rounding lemma implies none exists because it would round to a Z7^8 zero-conflict code of size 12721, exceeding the discrete alpha(C7^8)=12143 record. Numerical jammed diagnostics: d8 seed has sampled covering radius ~0.75 (<1); d4 pressure continuation stalled at R=1.0; d2 M=11 maximin collapsed to dmin<=0.875; d4 M=109 insertion maximin dmin<=0.954.",
+  "closed_buckets_avoided": "Constructive lower-bound witness search only; no upper-bound claim, no closed bucket revived. The structural rounding obstruction (M_torus(d)=alpha(C7^d)) is a negative result on the continuous-relaxation lower-bound route, not an upper-bound proposal."
+}

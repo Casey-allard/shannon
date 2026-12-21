@@ -1,0 +1,81 @@
+{
+  "agent": "lq-p5-w04",
+  "pod": "pod5_lean",
+  "task": "floor_transfer",
+  "claim": "For every q > 0 and d, the coordinatewise floor map p5FloorMap q d hq : TorusPoint q d -> Z7Point d sends any resolution-q torus packing to a Z_7^d packing of equal length, and in particular maps distinct members of a torus packing injectively; any resolution-q torus packing S yields a Z_7^d packing T with T.length = S.length.",
+  "status": "proved (Lean)",
+  "theorems": [
+    {
+      "name": "Pod5.p5Cyc_eq_of_le",
+      "statement": "{n a b : Nat} -> 0 < n -> a <= b -> b < n -> p5Cyc n a b = min (b - a) (n - (b - a))",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Cyc_eq_of_ge",
+      "statement": "{n a b : Nat} -> b <= a -> a < n -> p5Cyc n a b = min (a - b) (n - (a - b))",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Cyc_symm",
+      "statement": "{n a b : Nat} -> 0 < n -> a < n -> b < n -> p5Cyc n a b = p5Cyc n b a",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Cyc_self",
+      "statement": "(n a : Nat) -> 0 < n -> p5Cyc n a a = 0",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Cyc_self_lt_two",
+      "statement": "(a : Nat) -> p5Cyc 7 a a < 2",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Cyc_floor_aux",
+      "statement": "(q u v : Nat) -> 0 < q -> u < 7*q -> v < 7*q -> u/q <= v/q -> p5Cyc 7 (u/q) (v/q) < 2 -> p5Cyc (7*q) u v < 2*q",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Cyc_floor_lt",
+      "statement": "(q u v : Nat) -> 0 < q -> u < 7*q -> v < 7*q -> p5Cyc 7 (u/q) (v/q) < 2 -> p5Cyc (7*q) u v < 2*q",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5_floor_conflict_imp",
+      "statement": "(q d : Nat) -> 0 < q -> (u v : TorusPoint q d) -> p5Z7Conflict d (p5FloorMap q d hq u) (p5FloorMap q d hq v) -> p5TorusConflict q d u v",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5FloorMap_conflict",
+      "statement": "(q d : Nat) -> 0 < q -> (x y : TorusPoint q d) -> p5Z7Conflict d (p5FloorMap q d hq x) (p5FloorMap q d hq y) -> p5TorusConflict q d x y",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5FloorMap_injOn",
+      "statement": "(q d : Nat) -> 0 < q -> (S : List (TorusPoint q d)) -> p5TorusPacking q d S -> forall x in S, forall y in S, p5FloorMap q d hq x = p5FloorMap q d hq y -> x = y",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5List_nodup_map",
+      "statement": "{alpha beta : Type} -> (f : alpha -> beta) -> forall (l : List alpha), l.Nodup -> (forall a in l, forall b in l, f a = f b -> a = b) -> (l.map f).Nodup",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5TorusPacking_floor_map",
+      "statement": "(q d : Nat) -> 0 < q -> (S : List (TorusPoint q d)) -> p5TorusPacking q d S -> p5Z7Packing d (S.map (p5FloorMap q d hq)) /\\ (S.map (p5FloorMap q d hq)).length = S.length",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5TorusPacking_exists_z7_packing",
+      "statement": "(q d : Nat) -> 0 < q -> (S : List (TorusPoint q d)) -> p5TorusPacking q d S -> exists T : List (Z7Point d), p5Z7Packing d T /\\ T.length = S.length",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    }
+  ],
+  "files": ["lq-p5-w04.lean", "compile.log", "axioms.log", "README.md"],
+  "scripts": [],
+  "outputs": ["compile.log", "axioms.log"],
+  "compile_exit_code": 0,
+  "falsifier": "A counterexample would be q > 0, d, and resolution-q torus numerators u,v in [0,7q)^d whose floored points are equal/cyclically adjacent in every coordinate (Z_7-conflict) but whose original cyclic L_inf distance is >= 2q in some coordinate (or two distinct members of a torus packing with equal floor images). Kernel-checked over all q,d; no counterexample exists. Scope limit: proves only the reduction; it does not construct a packing witness or prove any ThetaGe bound.",
+  "closed_buckets_avoided": "N/A — lower-bound formalization, no upper-bound bucket used",
+  "blockers": []
+}

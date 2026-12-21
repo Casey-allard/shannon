@@ -1,0 +1,63 @@
+{
+  "agent": "lq-p2-w05",
+  "pod": "pod2_d5_push",
+  "round": 2,
+  "task": "task-30",
+  "claim": "Exhaustive classification of d=5 linear/coset quotient families: (a) all 140,050 3-dimensional subspaces H<=F7^5 enumerated via dual k=2 RREF; exactly 1920 are valid (H cap B={0}); for every one of the 1920, F=pi(B\\{0}) is all 48 nonzero elements of F7^2, quotient Cayley graph is complete, alpha=1, so every k=3 coset-union code has size exactly 343 < 368. (b) explicit BMRST K5 generator G_K5=[[1,0,0,4,3],[0,1,0,2,6],[0,0,1,2,1]] generates 343 distinct codewords, all nonzero outside B={0,+-1}^5, min cyclic L_inf=2; exact witness verified by tools/pod2_exact.py (kdtree/pair/bitset) and shared verifier. (c) all 140,050 k=2 subspaces H<=F7^5 enumerated: exactly 97,240 valid; quotient support |F| ranges 122..228 with exact histogram in k2_quotients.json. No alpha>=8 candidate was found/completed before the round-2 hard stop; exact alpha for k=2 quotients is NOT certified here. Theta upper bound: theta(C7)^5 < 402 (floor 401) implies for every valid H of dim k, coset code size M=7^k*alpha <= 401, so k=3 alpha<=1 (verified exhaustively), k=2 alpha<=8 (M<=392), k=1 alpha<=57 (M<=399), k>=4 impossible (7^4=2401>401). Thus no k=3 coset code exceeds 343; no k>=2 linear/coset-union code exceeds 392. No witness M>=368 was found; no new certified lower-bound record.",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "k3_enumeration.py",
+    "verify_bmrst_k3.py",
+    "k2_enumerate_quotients.py",
+    "k2_alpha_search.py"
+  ],
+  "outputs": [
+    "k3_enumeration.json",
+    "k3_enumeration.log",
+    "verify_k3_and_bmrst.json",
+    "verify_k3_and_bmrst.log",
+    "k2_quotients.json",
+    "k2_enumerate_quotients.log",
+    "witness_d5_M343_bmrst_K5.json",
+    "verify_pod2_bmrst.json",
+    "verify_shared_bmrst.json",
+    "verify_shared_bmrst.stdout"
+  ],
+  "witnesses": {
+    "bmrst_K5_d5_M343": {
+      "witness_id": "pod2-r2-w05-d5-M343-bmrst-K5-v1",
+      "d": 5,
+      "M": 343,
+      "threshold_d5": 368,
+      "meets_threshold": false,
+      "sha256": "17d9743a468f9c62a85499feca979f9ebb77bdbf8d6fa84fccf4c0e7b3e5d105",
+      "verified_pod2_exact": true,
+      "verified_shared_verifier": true
+    }
+  },
+  "exact_counts": {
+    "k3_total_subspaces": 140050,
+    "k3_valid_H": 1920,
+    "k3_valid_all_F_size_48_alpha_1": true,
+    "k3_max_coset_code_M": 343,
+    "k2_total_subspaces": 140050,
+    "k2_valid_H": 97240,
+    "k2_F_size_min": 122,
+    "k2_F_size_max": 228,
+    "bmrst_K5_codewords": 343,
+    "bmrst_K5_bad_nonzero_in_B": 0
+  },
+  "theta_coset_upper_bounds": {
+    "theta_C7_pow_5_float": 401.9,
+    "floor_theta_C7_pow_5": 401,
+    "k1_max_M": 399,
+    "k2_max_M": 392,
+    "k3_max_M": 343,
+    "k_ge_4": "impossible (7^k >= 2401 > 401)",
+    "note": "k=1 (M<=399) is NOT excluded by theta or by any computation here; alpha=8 for k=2 is NOT excluded (would give M=392 >= 368). k=0 is the unrestricted d5 independent-set problem."
+  },
+  "thresholds_beaten": [],
+  "falsifier": "No zero-conflict M>=368 discrete Z7^5 witness found. All k=2 quotient exact-alpha search was stopped at hard sync; only the theta upper bounds and exhaustive k=3 classification are certified. k=3 coset route is killed (max M=343); BMRST K5 is exactly 343, rate 3.2140958 < baseline 3.2588407547461085.",
+  "avoids_closed_buckets": "Pure lower-bound exact discrete constructions and exact finite classification; no closed upper-bound bucket (1-37) or restricted upper-bound engine is revived; theta(C7)^5 used only as a standard validity upper bound on code size.",
+  "notes": "Round-2 hard stop arrived while k2_alpha_search.py had been written but not executed; k2_quotients.json contains all 97,240 valid k=2 parity-check maps for anyone continuing exact-alpha/MILP search. No compiled binaries/ELF/temp files in this directory. No git operations. All writes only under runs/round2/pod2_d5_push/agents/lq-p2-w05/."
+}

@@ -1,0 +1,79 @@
+{
+  "agent": "lq-p1-w02",
+  "pod": "pod1_d6_push",
+  "round": "Round 2 (R2-1, task-29, tree-cf3b9aaf4be9b9c1)",
+  "claim": "d=6 cover-set destroy LNS from the verified Round-2 START witness M=1120 found NO independent set larger than 1120: best verified M=1120 (the read-only START witness only; no new witness; 1120^(1/6)=3.222574778605177 does NOT beat certified baseline 3.2588407547461085; baseline^6=1197.7848991700071, minimal M to beat = 1198). Exact negative evidence for this start: the M=1120 seed is maximal (0 free vertices, max coverage 19) with 112,904 distinct cover sets of sizes 1..19; for every cover set R=cover(v) with |R|<=4 (16,102 candidates), the freed pool F_R={u:cover(u) subset R} has exact MIS(F_R)=|R| (15,216 non-trivial bitset B&B solves, 0 node-budget aborts, 0 improving moves; 886 trivial singletons), so no 1-for-k/k-for-(k+1) improvement of single-cover-set form with |R|<=4 exists from this seed. Larger cover sets c=5..19, unions of 2-3 cover sets, plateau walks, and randomized/tabu larger windows were NOT completed before the Round-2 wrap-up stop order; this is incomplete bounded negative evidence, not a proof that alpha(C7^6)=1120.",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "verify_witness.py",
+    "d6lib.py",
+    "build_balls.py",
+    "analyze_seed6.py",
+    "exact_small6.py",
+    "summarize_results6.py"
+  ],
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/summarize_results6.log",
+    "outputs/verification_seed_d6_M1120.json",
+    "outputs/verification_seed_d6_M1120.log",
+    "outputs/shared_verifier_start_d6_M1120.json",
+    "outputs/shared_verifier_start_d6_M1120.log",
+    "outputs/seed6_analysis.json",
+    "outputs/analyze_seed6.log",
+    "outputs/exact_small6_c4.json",
+    "outputs/exact_small6_c4.log",
+    "outputs/checksums.sha256"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "verify_witness.py",
+    "d6lib.py",
+    "build_balls.py",
+    "analyze_seed6.py",
+    "exact_small6.py",
+    "summarize_results6.py",
+    "outputs/summary.json",
+    "outputs/verification_seed_d6_M1120.json",
+    "outputs/shared_verifier_start_d6_M1120.json",
+    "outputs/seed6_analysis.json",
+    "outputs/exact_small6_c4.json",
+    "outputs/checksums.sha256"
+  ],
+  "falsifier": "For the negative-search result: any discrete Z_7^6 witness JSON with M>1120 and 0 conflicts, or any cover set R of the M=1120 seed with |R|<=4 and MIS(F_R)>|R| (which would refute the exact local claim). Runnable witness check: CUDA_VISIBLE_DEVICES=\"\" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 TMPDIR=/tmp /opt/homebrew/opt/python@3.15/bin/python3 -B -W error verify_witness.py --witness <witness.json> --d 6 --out <result.json> ; any duplicate point, out-of-range coordinate, or pair whose cyclic coordinate distances are all <=1 makes it fail (both exact methods must report 0 conflicts). Shared verifier: ../../../../../checks/verify_lower_and_quantum.py --witness <witness.json>.",
+  "closed_bucket_check": {
+    "closest_buckets": [],
+    "why_not_closed": "Direct constructive lower-bound search: explicit integer independent sets in C7^{strong 6} (Z_7^6 packing). No upper-bound spectral/entropic/tensor proposal is made, so no Bucket 1-37, POD1C, T4-SHEARER-TC-1118, or single-vertex P3^{strong d} variance-floor closure is revived or assumed. This is a finite-d=6 local search and claims no Theta(C7) improvement."
+  },
+  "best_verified_M": 1120,
+  "improvement_found": false,
+  "new_witness_above_1120": null,
+  "certified_baseline": "3.2588407547461085",
+  "minimal_M_to_beat_certified_baseline": 1198,
+  "start_witness": {
+    "path": "runs/round2/pod1_d6_push/START_d6_M1120.json",
+    "sha256": "ed86c4fe3ea3b2ee437cb751a7b29ff1e4a81c7c68de8c4c1891deaff4ffa0d7",
+    "witness_id": "lq-p1-w09-d6-M1120-lns-v1",
+    "own_two_method_verified_zero_conflict": true,
+    "shared_pod6_verifier_status": "verified (checked=1, passed=1, failed=0, accepted_as_certificate=1)",
+    "beats_certified_baseline": false
+  },
+  "exact_local_negative_evidence": {
+    "cover_sets_exact_solved_|R|<=4": 16102,
+    "non_trivial_solved": 15216,
+    "trivial_skipped": 886,
+    "aborted": 0,
+    "improving_moves": 0,
+    "MIS_minus_|R|_by_c": {"1": {"0": 1120}, "2": {"0": 1364}, "3": {"0": 4176}, "4": {"0": 9442}},
+    "distinct_cover_sets_total": 112904,
+    "free_vertices_cnt0": 0,
+    "max_coverage_count": 19
+  },
+  "work_not_completed": [
+    "exact single-cover-set destroy moves for c=5..12 (95,050 cover sets) and c=13..19 (1,776 cover sets)",
+    "unions of 2-3 cover sets as destroy moves",
+    "plateau equal-size move enumeration / plateau walk from M=1120",
+    "randomized larger LNS windows and tabu / simulated-annealing restarts"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "agent": "lq-p2-w11",
+  "pod": "pod2_torus_highd",
+  "task": "task-23",
+  "claim": "Continuous-torus non-lattice packing search in d=7 (soft-cube relaxation + exact rational lattice and snapping); no new record found. Best exact verified object is a control torus witness of size M=3686 (old d=7 discrete seed mapped x->x/2), which does not beat the record. Best numerical near-feasible objects are exact rational lattices of size M=3969 with only one +/- bad difference pair (min L_inf distance 1/2), not valid witnesses.",
+  "status": "numerical",
+  "record_improvement": false,
+  "best_exact_verified_M": 3686,
+  "best_exact_verified_M_root_float": 3.2322720320894334,
+  "best_exact_verified_is_new_record": false,
+  "best_exact_witness": {
+    "file": "witness_d7_M3686_control.json",
+    "kind": "continuous_torus",
+    "sha256": "c1a44b0b3e0c1c162471e163c921c09279caf873741e1af8503b881bee58a76e",
+    "pod2_exact_verify_torus": {"ok": true, "L": 2, "min_sep": "1", "n": 3686, "d": 7},
+    "campaign_verifier": {"status": "verified", "pairs_checked": 6791455, "accepted_as_certificate": 1},
+    "check_bound": {"M": 3686, "d": 7, "beats_certified_baseline": false, "root_float": 3.2322720320894334, "threshold_d": 3904, "meets_threshold": false},
+    "note": "Control only: equal to old d=7 discrete record, NOT a new record; does not beat certified baseline 3.2588407547461085."
+  },
+  "best_numerical_margin": {
+    "M": 3969,
+    "min_Linf_distance": "1/2",
+    "status": "NOT a witness: 3969 conflicting unordered pairs",
+    "near_miss_objects": ["c0_M3969_q12", "e63_M3969_q18"],
+    "near_miss_summary": "near_miss_summary.json",
+    "note": "Exact rational lattices (Z_42^7/12 and Z_63^7/18). Each has exactly one +/- bad difference vector of order 21; bad edges form 21-cycles. No float configuration with M>3686 and exact/float min separation >=1 was found."
+  },
+  "target": {"M_min_to_beat_baseline": 3904, "d": 7, "torus_side": "7/2", "volume_bound": 6433.93, "vartheta_bound_M_max": 4424},
+  "structural_note": "Lead-relayed lemma from w13 (not independently reproved here): half-grid rounding R(2x)=floor(2x+1/2) mod 7 maps any valid continuous-torus packing to a zero-conflict Z_7^d code of the same M, so M_torus(d)=alpha(C7^d) for all d. Therefore a valid M>=3904 torus packing implies a discrete d=7 code of size >=3904.",
+  "method": [
+    "Soft-cube energy with cyclic L_inf distance: E=sum_{s<target}(target-s)^2, smooth p-norm or direct max, analytic subgradient, cKDTree(p=inf, boxsize=3.5) neighbor pairs, L-BFGS-B/FIRE with target continuation.",
+    "Exact-integer finite-grid lattice search: subgroup H <= Z_n^7 (n=7q/2) with cyclic Lee distance >= q; product of F_p row spaces over squarefree/composite n; simulated annealing on generator matrices; exact bad-element counts over all |H| elements.",
+    "Exact rational snapping/verification via Fraction: tools/pod2_exact.py verify_torus + campaign checks/verify_lower_and_quantum.py --witness."
+  ],
+  "calibration": {
+    "d2_M10_reached_minsep_1.02_in_3_of_4_trials": true,
+    "d2_M11_jammed_max_minsep_0.9545": true,
+    "d3_M33_not_reached_jammed_minsep_max_0.875": true,
+    "d7_seed_pairs_at_exact_distance_1_float": 684636
+  },
+  "scripts": ["torus_opt.py", "fast_relax.py", "lattice_search.py", "lattice_local.py", "lattice_fast.py", "lattice_add.py"],
+  "outputs": ["verify_control_campaign.json", "verify_control_campaign.txt", "near_miss_summary.json", "calibration_outputs.txt", "lat_local_c0_1.json", "lat_local_c0_2.json", "lat_local_c0_3.json", "latfast_c0_20.json", "latadd_e63_0.json", "add_e63_0.log", "ann_c0_20.log"],
+  "files": ["README.md", "submission.json", "witness_d7_M3686_control.json", "c0_lattice_3969_int.npy", "e63_lattice_3969_int.npy", "c0_lattice_3969_float.npy", "e63_lattice_3969_float.npy"],
+  "falsifier": "No valid rational torus packing with M>=3687 (hence none >=3904) was found. All lattice candidates have >=2 bad nonzero difference elements (exact integer check); the d=7 relaxation from the dense seed was too expensive (~685k contact pairs, ~3s/eval) and d=3 calibration shows the float continuation jams before reaching known optima at high density.",
+  "avoided_closed_buckets": "Constructive lower-bound witness search only; no upper-bound/spectral proposal; no closed bucket relied upon.",
+  "blockers": ["No zero-conflict lattice subgroup found in target size range (best bad-element count 2).", "Float high-d relaxation did not reach a feasible M>3686 configuration within the focused session; wrap-up ordered by lead."]
+}

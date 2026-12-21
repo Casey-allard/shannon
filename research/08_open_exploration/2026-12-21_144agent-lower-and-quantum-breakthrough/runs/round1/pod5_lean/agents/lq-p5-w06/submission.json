@@ -1,0 +1,53 @@
+{
+  "agent": "lq-p5-w06",
+  "pod": "pod5_lean",
+  "task": "scale_grid",
+  "claim": "For every positive integer r, scaling every integer numerator of a resolution-q rational torus point by r defines an injection into resolution q*r that preserves and reflects cyclic L-infinity conflicts, hence maps every resolution-q packing to a packing of the same cardinality at resolution q*r.",
+  "status": "proved (Lean)",
+  "theorems": [
+    {
+      "name": "Pod5.p5Cyc_mul",
+      "statement": "For n r : Nat with 0 < n and 0 < r and a b : Fin n, p5Cyc (n*r) (a.val*r) (b.val*r) = r * p5Cyc n a.val b.val.",
+      "axioms": ["propext"]
+    },
+    {
+      "name": "Pod5.p5ScaleTorus_val",
+      "statement": "For q d r : Nat, hr : 0 < r, x : TorusPoint q d and i : Fin d, ((p5ScaleTorus q d r hr x) i).val = (x i).val * r.",
+      "axioms": ["propext"]
+    },
+    {
+      "name": "Pod5.p5ScaleTorus_inj",
+      "statement": "For q d r : Nat and hr : 0 < r, Function.Injective (p5ScaleTorus q d r hr).",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5TorusConflict_scale_iff",
+      "statement": "For q d r : Nat with 0 < r and x y : TorusPoint q d, p5TorusConflict (q*r) d (p5ScaleTorus q d r hr x) (p5ScaleTorus q d r hr y) iff p5TorusConflict q d x y.",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5TorusPacking_scale_grid",
+      "statement": "For q d r : Nat, S : List (TorusPoint q d), hr : 0 < r and h : p5TorusPacking q d S, p5TorusPacking (q*r) d (S.map (p5ScaleTorus q d r hr)) and its length equals S.length.",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5TorusPacking_scale_grid_exists",
+      "statement": "For q d : Nat and S : List (TorusPoint q d) with h : p5TorusPacking q d S, for every r : Nat with 0 < r there exists T : List (TorusPoint (q*r) d) such that p5TorusPacking (q*r) d T and T.length = S.length.",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    }
+  ],
+  "files": [
+    "lq-p5-w06.lean",
+    "compile.log",
+    "axioms.log",
+    "README.md"
+  ],
+  "scripts": [],
+  "outputs": [
+    "compile.log",
+    "axioms.log"
+  ],
+  "falsifier": "A resolution-q packing S and r > 0 for which scaling fails to preserve distinctness, torus separation, or cardinality would refute the theorem. Scope limit: r = 0 is excluded by the explicit positivity proof in p5ScaleTorus because TorusPoint (q*0) d is not inhabited in positive dimension; no numerical packing or lower-bound improvement is claimed.",
+  "closed_buckets_avoided": "N/A — lower-bound formalization, no upper-bound bucket used",
+  "blockers": []
+}

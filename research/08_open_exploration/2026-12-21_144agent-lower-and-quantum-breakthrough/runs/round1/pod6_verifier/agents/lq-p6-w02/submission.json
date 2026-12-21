@@ -1,0 +1,50 @@
+{
+  "agent": "lq-p6-w02",
+  "pod": "pod6_verifier",
+  "claim": "Implemented and self-tested an exact fractions.Fraction-only reference verifier for WITNESS_FORMAT.md continuous_torus witnesses: strict rational parsing, [0,7/2) range, exact claimed_M distinct vectors, exact cyclic L-infinity >= 1 pairwise checks, and exact Fraction(M) > Fraction('3.2588407547461085')**d improvement certification. Includes brute-force oracle, exact k-d tree with proved Fraction bounding-box pruning, exact low-d cell-hash strategy, deterministic boundary tests and synthetic rational packing benchmarks. No new lower-bound record is claimed. Read-only audit of the shared verifier found one concrete torus parsing defect (trailing LF accepted in coordinate strings via regex '$' + Fraction whitespace stripping); reported in README.md.",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "runs/round1/pod6_verifier/agents/lq-p6-w02/torus_verifier.py",
+    "runs/round1/pod6_verifier/agents/lq-p6-w02/test_torus_verifier.py",
+    "runs/round1/pod6_verifier/agents/lq-p6-w02/benchmark_torus_verifier.py"
+  ],
+  "outputs": [
+    "runs/round1/pod6_verifier/agents/lq-p6-w02/selftest_output.json",
+    "runs/round1/pod6_verifier/agents/lq-p6-w02/test_output.txt",
+    "runs/round1/pod6_verifier/agents/lq-p6-w02/benchmark_output.json"
+  ],
+  "files": [
+    "runs/round1/pod6_verifier/agents/lq-p6-w02/torus_verifier.py",
+    "runs/round1/pod6_verifier/agents/lq-p6-w02/test_torus_verifier.py",
+    "runs/round1/pod6_verifier/agents/lq-p6-w02/benchmark_torus_verifier.py",
+    "runs/round1/pod6_verifier/agents/lq-p6-w02/README.md",
+    "runs/round1/pod6_verifier/agents/lq-p6-w02/submission.json",
+    "runs/round1/pod6_verifier/agents/lq-p6-w02/selftest_output.json",
+    "runs/round1/pod6_verifier/agents/lq-p6-w02/test_output.txt",
+    "runs/round1/pod6_verifier/agents/lq-p6-w02/benchmark_output.json"
+  ],
+  "commands": [
+    "CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error torus_verifier.py selftest --json-out selftest_output.json",
+    "CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error test_torus_verifier.py -v",
+    "CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error benchmark_torus_verifier.py --json-out benchmark_output.json",
+    "CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error torus_verifier.py check witness.json [--require-improvement] [--method auto|brute|kdtree|cellhash]"
+  ],
+  "pass_fail_evidence": {
+    "selftest": "PASS, 101 cases (selftest_output.json)",
+    "unit_tests": "Ran 26 tests in 6.916s, OK, exit 0 (test_output.txt)",
+    "benchmark": "PASS; all synthetic valid packings accepted and injected d=5 conflict rejected (benchmark_output.json)",
+    "exact_boundaries": [
+      "distance exactly 1 direct (0 -> 1) and wrap (0 -> 5/2) passes",
+      "distance exactly 1 - 1/10^9 direct and wrap fails with exact reported distance",
+      "coordinate '7/2' rejected; negative nonzero coordinate rejected",
+      "duplicates '1/2' == '2/4', JSON 0 == '0/5', '-0/7' == '0' detected canonically",
+      "floats, bools, zero/signed denominators, decimal/exponent/underscore/whitespace-bad strings rejected"
+    ],
+    "thresholds": "Exact Fraction thresholds for d=1..16 match TARGETS.md; d=5 367 fails/368 passes, d=6 1197 fails/1198 passes, d=8 12720 fails/12721 passes, d=10 135092 fails/135093 passes",
+    "synthetic_packings": "3^d valid rational grids d=1..8; perturbed valid grids with many distinct denominators d=1..6; {0,1}^d unit-cube exact-distance-1 packings; injected near-conflicts detected exactly",
+    "shared_torus_audit": "Shared _torus_fraction_pairwise and _torus_integer_pairwise agree with reference brute oracle on 200 random trials and direct/wrap boundary tests; exact_bound_certificate matches. DEFECT: parse_rational_coord accepts '1/2\\n' and '1\\n' because regex uses '$' with match and Fraction strips trailing LF; full witness with coordinate '1/2\\n' is accepted by verify_torus (ok=True, accepted=True). Fix with fullmatch or \\Z; no selftest currently covers trailing LF."
+  },
+  "falsifier": "Any mathematically invalid continuous_torus witness that torus_verifier.py accepts, or any valid packing it rejects, or any exact baseline inequality disagreement. Tests include intentional invalid fixtures (near-conflicts just below 1 on both direct and wrap sides, out-of-range 7/2/negative, equivalent duplicates, malformed types/strings, claimed_M mismatch). No falsifier or blocker found in the reference implementation; shared verifier has the concrete trailing-LF parsing defect above.",
+  "closed_bucket_check": "Verification infrastructure only; no upper-bound proposal or corridor claim, so it does not revive or dress any of Buckets 1-37, POD1C, T4-SHEARER-TC-1118, or single-vertex P3 local-field variance floors. Keeps all work on exact lower-bound witness validation.",
+  "written_scope": "Only under research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod6_verifier/agents/lq-p6-w02/; checks/verify_lower_and_quantum.py inspected read-only, never edited."
+}

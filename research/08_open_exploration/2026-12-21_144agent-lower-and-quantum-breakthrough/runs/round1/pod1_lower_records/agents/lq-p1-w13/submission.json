@@ -1,0 +1,51 @@
+{
+  "agent": "lq-p1-w13",
+  "pod": "pod1_lower_records",
+  "claim": "d=7 Z7^7 SA/PT track: NO zero-conflict set of size >3686 was found; best verified M for d=7 remains the read-only seed M=3686. The seed is exactly verified zero-conflict by two independent methods (Python big-integer bitmask + mod-7 torus-translation test; direct cyclic-coordinate pairwise Chebyshev test), is maximal (819857 unoccupied vertices, min hit 1), and admits NO exhaustive 1->2 free-release augmenting move (1261 hit=1 vertices in 1257 release groups: 1253 singletons and 4 size-2 groups whose pairs conflict, so no independent pair exists). Short parallel tempering at fixed M=3687 (R=24, 30000 sweeps, 712616 proposals; R=16, 20000 sweeps, 312238 proposals) never reached energy 0; best energy was 1 conflicting pair, NOT an independent set. M=3687 would be an intermediate record only (root 3.232397 < baseline 3.2588407547461085); M>=3904 (root 3.258913474021) is required to beat the certified baseline, and no such witness was found.",
+  "status": "numerical",
+  "scripts": [
+    "common.py",
+    "analyze_seed.py",
+    "structure.py",
+    "free_moves.py",
+    "final_summary.py",
+    "pt_engine.c"
+  ],
+  "outputs": [
+    "output.json",
+    "output_verification.json",
+    "output_verification_stdout.txt",
+    "output_analyze_seed.txt",
+    "output_structure.txt",
+    "output_free_moves.txt",
+    "output_pt_final_a_stdout.txt",
+    "output_pt_final_a_stderr.txt",
+    "output_pt_final_b_stdout.txt",
+    "output_pt_final_b_stderr.txt",
+    "round1final_a_best_E1_step0.txt",
+    "round1final_a_final_best_E1_step30000.txt",
+    "round1final_b_best_E1_step0.txt",
+    "round1final_b_final_best_E1_step20000.txt"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "output.json",
+    "common.py",
+    "analyze_seed.py",
+    "structure.py",
+    "free_moves.py",
+    "final_summary.py",
+    "pt_engine.c"
+  ],
+  "witness_files": [],
+  "best_verified_M": 3686,
+  "best_verified_M_is_new": false,
+  "improvement_found": false,
+  "falsifier": "Any explicit list of >=3687 integer points in [0,6]^7 passing both common.verify_method_a_bitmask (big-int bitmask) and common.verify_method_b_fast (direct cyclic pairwise) — or checks/verify_lower_and_quantum.py — falsifies 'no improvement found'; in particular >=3904 points falsifies the certified-baseline barrier. The local-rigidity claim is falsified by an independent set of size 3687 obtained by deleting one seed point and adding two. The seed 0-conflict claim is falsified by any failing pair reported by verify_method_b_fast. PT logs are falsified against E=0 by any witness file emitted by the engine (FOUND_E0), or by rerunning the documented short commands and observing bestE=0.",
+  "closed_bucket_check": {
+    "closest_buckets": [19, 34],
+    "why_not_closed": "This is a direct constructive lower-bound witness search in Z_7^7 (discrete independent sets of C_7^{boxtimes 7}); no upper-bound engine or spectral point is proposed or claimed, and no closed bucket 1-37 is revived. Buckets 19 (2^d-cube parity) and 34 (hard-core/high-fugacity) are listed only as the nearest closed diagnostics; the seed's fiber structure was used solely to design proposal moves, not as an upper-bound argument. Every record claim is an explicit integer point set subject to exact zero-conflict verification."
+  },
+  "notes": "No witness_d7_M*.json written: no zero-conflict candidate >3686 was found. Saved round1final_* states have M=3687 with 1, 6 or 34 conflicting pairs and are NOT witnesses. Temporary /tmp/lq-p1-w13/pt_engine binary and temporary debug file deleted; no __pycache__/.pyc in agent dir."
+}

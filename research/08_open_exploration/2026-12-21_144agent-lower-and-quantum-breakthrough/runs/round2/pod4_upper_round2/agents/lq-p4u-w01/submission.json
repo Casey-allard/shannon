@@ -1,0 +1,18 @@
+{
+  "agent": "lq-p4u-w01",
+  "pod": "pod4_upper_r2",
+  "seat": 1,
+  "task": "R2-5 / task-32: equality/rank elimination and exact structural validation of the minimal 4,957-var degree-4 clique-localizer lift K (w06/w05 formulation, m=11)",
+  "claim": "As-built w06/w05 K lift at m=11 has 4,957 real variables (old 392 + X 20 + E 1463 + T 3082), 53 equality rows (E_sum 50 + 3 closed-orbit b=0) of exact rank 27 over Q (E_sum rank 24 + 3), leaving nullspace dimension 4,930 with exact sparse RREF parameterization saved; 44 inequality rows (251 nonzeros); 22 realified Svec blocks with sizes/nnz measured (total 1,523,393 nnz, build 165.1 s). Structural validation proves the as-built lift omits exact zero-product identities: 3 zero X orbits (columns 392,393,396), 177 additional zero E orbits (177 real cols), 186 additional zero T orbits (372 real cols), i.e. 552 valid scalar zero rows not in the built equality system. Sum-rule identities among X/E/T (e.g. sum_{c:msg=j} X[b,c]=tau(A_b H^3) independent of j) were derived but their rows/rank were NOT computed before wrap-up; no CLARABEL solve or bound claim is made.",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": ["scripts/analyze_k_lift.py", "scripts/build_save_k.py"],
+  "outputs": ["outputs/reduction_r2.json", "outputs/K_m11_nullspace_basis.npz"],
+  "files": ["README.md", "submission.json", "scripts/analyze_k_lift.py", "scripts/build_save_k.py", "outputs/reduction_r2.json", "outputs/K_m11_nullspace_basis.npz"],
+  "falsifier": "Rerun `CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/analyze_k_lift.py` and diff outputs/reduction_r2.json: any rank != 27 for the 53 equality rows over Q, any mismatch in pivot/nullspace counts (27/4930), any zero orbit not actually forced to zero by A_c A_b=0, or any inequality/block count differing from 44/22 and the listed orders/nnz. A direct counterexample moment with a nonzero X/E/T entry on a claimed zero orbit (confusable different-message pair) would falsify the structural finding.",
+  "closed_bucket_check": {
+    "closest_buckets": [20, 25, 26, 27],
+    "why_not_closed": "This is exact structural/rank analysis of the noncommutative tracial NPA degree-4 clique-localizer relaxation for alpha*(C7 strong-square), not a classical Theta(C7) upper-bound engine; no classical bucket 1-37 is re-proposed and no corridor/bound claim is made. The only target is the still-open quantum benchmark alpha*(C7^2) in {10,11}."
+  },
+  "evidence": "Exact Fraction RREF of the integer 53x4957 equality matrix (only 392 nonzero columns): rank 27 = E_sum rank 24 + closed-b 3; nullspace 4930; pivot columns and exact numerator/denominator RREF saved in outputs/K_m11_nullspace_basis.npz; nonzero entries 955, 36 distinct rows. Completed build of w05 build_clique_data(11,'K'): nsel=4957, 22 blocks, sizes and nnz listed in outputs/reduction_r2.json, total svec nnz 1,523,393, 165.1 s. Missing-identity counts derived from w06 orb arrays: orbX_key same_msg=0 confusable orbits [0,1,4]; generic-confusable-different-message E orbits 177 beyond e_zero(162); T orbits 186 beyond t_zero(84). Sum-rule row generator not run (honest open item).",
+  "verified_by": ["self: analyze_k_lift.py internal asserts (n=4957 offsets, eq shape 53x4957, exact rank 27, E_sum rank 24, closed adds 3); Round-1 w06/w05 read-only formulas", "pending independent w03/w09 review"]
+}

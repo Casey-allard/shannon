@@ -1,0 +1,111 @@
+{
+  "agent": "lq-p4l-w07",
+  "prong": "frame_exact_rank_one_per_site",
+  "graph": "C7 strong-product C7 (49 vertices, closed-neighborhood mask M with 441 ones)",
+  "parametrisation": "W_i = Q_i diag(lam), Q_i^* Q_i = I_r, lam>0, ||lam||=1; beta_i^u = w_i^u (w_i^u)^*; rho=diag(lam^2)",
+  "objective": "Fo = 2 sum_{i<j} || M o (W_i W_j^*) ||_F^2; Fo=0 iff feasible inside the ansatz",
+  "optimizer": "Adam (beta1=0.9,beta2=0.999,eps=1e-12) with qr retraction on Stiefel and sphere normalisation; exponential lr decay to 0.1*lr",
+  "ranks": [
+    12
+  ],
+  "inits": [
+    "warm_m10_random"
+  ],
+  "steps": 50,
+  "seeds": 1,
+  "lr": 0.01,
+  "m": 11,
+  "retraction": "qr",
+  "best_by_r": {
+    "12": {
+      "best_Fo": 0.16636495802213133,
+      "init": "warm_m10_random",
+      "seed": 2026134100,
+      "Fo_diagonal": 0.053839763972129036,
+      "Fo_distinct_edges": 0.11252519405000226,
+      "best_lam": [
+        0.1067870215392382,
+        0.10691848616905748,
+        0.2887885157272006,
+        0.31898823036207685,
+        0.3141028507859337,
+        0.29082676555409803,
+        0.322445039967982,
+        0.31680046826623304,
+        0.32280630969420326,
+        0.31452880520287607,
+        0.3113327800696276,
+        0.3230760586392277
+      ],
+      "npz": "outputs/pilot_best/best_frame_r12.npz",
+      "Q_hash": {
+        "shape": [
+          11,
+          49,
+          12
+        ],
+        "dtype": "complex128",
+        "sha256": "9954eac12667fff549e6301e409227b4053e5d5a02ebdb249ac23d6ef8a44c16"
+      },
+      "lam_hash": {
+        "shape": [
+          12
+        ],
+        "dtype": "float64",
+        "sha256": "7a21c522d301b121a5dee1a51c68e88c8c24f561496805295cf1e9b0e6d4a776"
+      }
+    }
+  },
+  "witness_found": false,
+  "min_Fo_by_r": {
+    "12": 0.16636495802213133
+  },
+  "overall_min_Fo": 0.16636495802213133,
+  "runtime_sec": 0.6556298732757568,
+  "n_runs": 1,
+  "tag": "",
+  "runs": [
+    {
+      "idx": 0,
+      "r": 12,
+      "m": 11,
+      "init": "warm_m10_random",
+      "seed": 2026134100,
+      "steps": 50,
+      "lr": 0.01,
+      "retraction": "qr",
+      "initial_Fo": 0.41331908166438036,
+      "initial_diag": 0.021354035057899796,
+      "initial_edge": 0.39196504660648046,
+      "best_Fo": 0.16636495802213133,
+      "Fo_recomputed": 0.16636495802213133,
+      "Fo_diagonal": 0.053839763972129036,
+      "Fo_distinct_edges": 0.11252519405000226,
+      "best_lam": [
+        0.1067870215392382,
+        0.10691848616905748,
+        0.2887885157272006,
+        0.31898823036207685,
+        0.3141028507859337,
+        0.29082676555409803,
+        0.322445039967982,
+        0.31680046826623304,
+        0.32280630969420326,
+        0.31452880520287607,
+        0.3113327800696276,
+        0.3230760586392277
+      ],
+      "stiefel_orthogonality_error": 1.3322676295501878e-15,
+      "frame_operator_consistency_error": 1.3877787807814457e-16,
+      "final_tangent_grad_norm": 0.0326836832557247,
+      "runtime_sec": 0.6331310272216797,
+      "wall_sec": 0.6555168628692627,
+      "history": []
+    }
+  ],
+  "notes": [
+    "Rank-one-per-site is a strict restriction of general PSD beta (a site may need several orthogonal vectors).",
+    "For r<11 the same-vertex diagonal constraint gives at most r nonzero messages per vertex; stated residuals not excluded.",
+    "Nonzero Fo is local nonconvex numerical evidence only, not an exclusion proof."
+  ]
+}

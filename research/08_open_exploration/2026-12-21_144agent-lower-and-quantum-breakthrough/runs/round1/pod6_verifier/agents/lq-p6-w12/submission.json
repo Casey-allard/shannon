@@ -1,0 +1,54 @@
+{
+  "agent": "lq-pod6/lq-p6-w12",
+  "pod": "pod6_verifier",
+  "task": "w12 torus rational parity/typing red-team",
+  "claim": "A deterministic 150-fixture adversarial torus suite with hand-specified expected verdicts (16 strict-accept / 134 strict-reject) separates a recommended strict canonical parser from Python 3.15 fractions.Fraction permissiveness. Under strict canonical rules, both reference parsers match all 150 expected verdicts; Fraction(s) alone accepts unreduced, integer-like, leading-zero, plus-sign, whitespace (including internal '1 / 2'), decimal, exponent, underscore, Unicode-digit, and negative-zero spellings, while Fraction(0.5), Fraction(True), and Fraction(False) succeed and json.loads accepts NaN/Infinity and duplicate keys last-wins.",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "torus_redteam.py",
+    "probe_fraction.py",
+    "strict_cli.py",
+    "naive_fraction_cli.py"
+  ],
+  "outputs": [
+    "expected_verdicts.json",
+    "redteam_results.json",
+    "redteam_results.txt",
+    "torus_redteam_run.txt",
+    "fraction_semantics.json",
+    "fraction_semantics.txt",
+    "candidate_report_strict_ref.json",
+    "candidate_strict_ref_run.txt",
+    "candidate_report_naive_demo.json",
+    "candidate_naive_demo_run.txt"
+  ],
+  "files": [
+    "README.md",
+    "fixtures/ (150 JSON fixtures)",
+    "expected_verdicts.json",
+    "redteam_results.json",
+    "redteam_results.txt",
+    "fraction_semantics.json",
+    "fraction_semantics.txt",
+    "probe_fraction.py",
+    "torus_redteam.py",
+    "strict_cli.py",
+    "naive_fraction_cli.py",
+    "candidate_report_strict_ref.json",
+    "candidate_report_naive_demo.json"
+  ],
+  "evidence": {
+    "command": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error torus_redteam.py",
+    "fixtures": 150,
+    "strict_expected_accept": 16,
+    "strict_expected_reject": 134,
+    "strict_reference_matches": "150/150",
+    "permissive_reference_matches": "150/150",
+    "reference_mismatches": 0,
+    "strict_cli_candidate_agreement": "150/150 (0 false accepts, 0 false rejects)",
+    "naive_fraction_demo_candidate": "103/150 (47 false accepts, 0 false rejects; 42 from unguarded Fraction(), 2 duplicate-JSON-key last-wins, 3 missing witness_id checks)"
+  },
+  "falsifier": "Any candidate torus verifier that exits 0 on a reject-expected fixture (especially canon_* encodings, type_float_*, type_bool_*, duplicate_json_key_*, syntax_zero_denominator, range exact_7_over_2, geometry near_conflict_below_float_precision) or exits nonzero on an accept-expected fixture fails the harness; see candidate_report.json false_accepts/false_rejects. If the shared verifier intentionally adopts a tolerant policy, only the 35 canon_* fixtures (+ duplicate-key pair if plain json.loads is accepted) should change expected verdict, and that must be an explicit documented decision.",
+  "closed_buckets_avoided": "All Buckets 1-37: this is verification/typing infrastructure and proposes no spectral upper/lower bound.",
+  "blockers": "Shared checks/verify_lower_and_quantum.py was not present during this work (only checks/README.md existed), so the harness could not be run against the actual integration; it is ready via --candidate-cmd once that script exposes a per-fixture CLI."
+}

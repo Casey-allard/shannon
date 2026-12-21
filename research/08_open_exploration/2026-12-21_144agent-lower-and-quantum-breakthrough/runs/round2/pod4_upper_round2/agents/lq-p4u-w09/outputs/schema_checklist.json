@@ -1,0 +1,40 @@
+{
+ "schema_source": "checks/verify_lower_and_quantum.py --schema and verify_npa() lines 1026-1292 (read-only)",
+ "manifest_kind": "npa_degree4",
+ "constants": {"NPA_LEVEL": 4, "NPA_GAP_TOL": 1e-06, "NPA_RESIDUAL_TOL": 1e-06, "NPA_PSD_TOL": 1e-07, "NPA_EIG_MATCH_TOL": 1e-06, "NPA_MIN_MARGIN": 1e-06},
+ "required_top_level": ["manifest_kind", "claim_id", "claim_type", "level", "definition", "solver", "objectives", "residuals", "psd_min_eigenvalues"],
+ "conditional_required": {"claim_type=upper": ["dual_receipt", "dual_receipt data: matrices list or non-empty eigenvalues list", "dual_receipt.threshold finite default 11.0", "margin=threshold-objectives.dual >= 1e-6 in particular dual <= threshold-1e-6"]},
+ "field_rules": {
+  "manifest_kind": "exactly 'npa_degree4' (kind alias is read from manifest_kind or kind)",
+  "claim_id": "non-empty string (fallback witness_id/id)",
+  "claim_type": "one of upper/lower/diagnostic; only upper yields accepted=true. A claim string fallback sets upper if it contains <= or upper or exclude",
+  "level": "must be JSON int 4. Every present alias among level, npa_level, degree, moment_degree, definition.{moment_degree,degree,npa_degree,level} must also be int 4",
+  "definition": "non-empty string, non-empty object/dict, or non-empty list; or fallback moment_basis+localizers keys",
+  "solver": "all names extracted from solver/solver_name/solvers/solver_names/solvers_used/backend must normalize to exactly ['CLARABEL']; no truthy scs_only, only_scs, scs_only_claim (top-level or in solver dict). solver.status or solver_status must be one of optimal, optimal_inaccurate, solved (case-insensitive). The verifier does NOT reject statuses like infeasible directly but solver_name CLARABEL is mandatory.",
+  "objectives": "dict with finite numeric primal and dual (aliases primal_objective/dual_objective or top-level primal/dual); |primal-dual| <= 1e-6*max(1,|primal|,|dual|). If objectives.primal_dual_gap or objectives.gap present it must match computed |p-d| within 1e-6*max(1,gap)",
+  "residuals": "non-empty dict (or top-level residual keys); every leaf must be finite JSON number in [0,1e-6]; at least one key name split on non-alphanumerics contains token 'primal' and at least one contains 'dual' or 'duality'",
+  "psd_min_eigenvalues": "non-empty dict name->finite numeric with every value >= -1e-7 (or scalar; aliases psd or psd_min_eigenvalue/min_eigenvalue); all leaves must be numeric",
+  "dual_receipt": "dict. threshold finite number default 11.0; objectives.dual finite; margin=threshold-dual must be >= 1e-6. Optional claimed_dual_objective/dual_objective must match objectives.dual within 1e-6*max(1,|dual|). Optional margin must match within 1e-6*max(1,|margin|). Optional claimed_min_eigenvalue must match computed min of receipt data within 1e-6*max(1,|min|). Optional claimed_bound/claimed_upper_bound must be >= objectives.dual - 1e-6*max(1,|dual|)",
+  "dual_receipt.matrices": "list of {path, sha256, shape:[r,c] JSON ints matching actual 2-D array, optional dtype string matching actual, optional key for npz, optional name, optional min_eigenvalue finite matching actual within 1e-6*max(1,|eig|)}. path resolves relative to manifest directory; file must exist; sha256 must match; suffix .npy or .npz; npz needs key if >1 array; finite numeric dtype; Hermitian max|M-M^H| <= 1e-9; min eigenvalue >= -1e-7",
+  "dual_receipt.eigenvalues": "non-empty list of finite JSON numbers (alias dual_eigenvalues); min >= -1e-7; at least one verified matrix or non-empty eigenvalues list required",
+  "top_level_matrices": "optional list of the same matrix entries; all loaded and required PSD/Hermitian/hash/shape-valid",
+  "strict_json": "duplicate keys rejected; NaN/Infinity rejected; booleans are not numbers; level/shape/claimed_M must be JSON int type",
+  "additional_schema_caveats": [
+   "The verifier checks format/hashes/PSD of declared matrices and arithmetic consistency of claimed objectives/margins; it does NOT bind declared matrices to the SDP affine data or check dual stationarity/A^T y + S = C.",
+   "The threshold is a free numeric; margin=threshold-dual>=1e-6 can pass for e.g. threshold=11, dual=10.5 even though that would not prove alpha*<=10. For an honest alpha*<=10 upper claim, supply claimed_bound<=10 and ensure claimed_bound >= dual; this then forces dual <=10.",
+   "The SDP objective in the R2 K-lift is max p (p=tau(A_a)~1/49 at m=10), not an alpha* variable. A manifest must document the mapping (e.g. at m=11 max p=0/infeasible for p>0 -> alpha*<=10) and/or transform to an objective that is an alpha* upper bound; raw p-sized primal/dual values must not be presented as an alpha* bound without explanation.",
+   "No Round-2 npa_degree4 manifest was present in the inspected R2 snapshot; only 3 w11 selftest fixtures (one deliberately SCS-only) exist."
+  ]
+ },
+ "k_lift_to_manifest_field_mapping": {
+  "manifest_kind": "npa_degree4",
+  "claim_type": "upper only if a genuine CLARABEL dual exclusion at m=11 is obtained; otherwise diagnostic/lower",
+  "level": 4,
+  "definition": "must describe the object exactly: degree-4 tracial clique-localizer lift for C7 strong C7 with tau=Tr/d, tau(1)=1, tau(H)=1/d; K_i(Q0)=[[L_{H^2},L_{H B_i}],[L_{B_i H},L_{B_i^2}]]>=0 on W={1} union {A_j^u}, dim 1+49m; representative (message 0,Q0); 4,957 variables = 392 old +20 X +1463 E +3082 T; 22 realified PSD blocks; 53 equalities rank27; 44 inequalities rank21; NOT full degree-4 NPA and NOT imposing tau(HX)=tau(X) or R_Q>=0",
+  "solver": "{'name':'CLARABEL','version':'0.11.1','status': actual CLARABEL status}",
+  "objectives": "actual primal/dual objective (must agree to 1e-6); if max p at m=11 is used, dual must be <=0 or document rescaling to alpha* bound; for claimed_bound=10 require objectives.dual <=10",
+  "residuals": "e.g. {'primal_residual': <=1e-6, 'dual_residual': <=1e-6, optionally equality_max, psd_min_eig}; all leaves finite nonnegative <=1e-6, keys must contain primal and dual tokens",
+  "psd_min_eigenvalues": "name-> actual minimum eigenvalue of each of the 22 primal blocks (>= -1e-7); plus dual block min eigenvalues can go in dual_receipt",
+  "dual_receipt": "required for upper: threshold e.g. 11.0, margin=11.0-dual>=1e-6, claimed_dual_objective=objectives.dual, claimed_min_eigenvalue=matching min of declared dual matrices/eigenvalues, matrices pointing to saved .npy/.npz dual slack/PSD block matrices with sha256+shape+dtype+min_eigenvalue; alternatively non-empty eigenvalues list"
+ }
+}

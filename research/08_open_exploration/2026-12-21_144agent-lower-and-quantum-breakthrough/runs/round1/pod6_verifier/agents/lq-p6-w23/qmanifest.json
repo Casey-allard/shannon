@@ -1,0 +1,461 @@
+{
+ "cases": [
+  {
+   "name": "npa_good_matrix",
+   "file": "qcases/npa_good_matrix.json",
+   "expected_ok": true,
+   "expected_accepted": true,
+   "why": "valid upper manifest with matrix-backed PSD receipt",
+   "category": "npa_valid"
+  },
+  {
+   "name": "npa_good_eig_only",
+   "file": "qcases/npa_good_eig_only.json",
+   "expected_ok": true,
+   "expected_accepted": true,
+   "why": "ALLOWED BY SCHEMA: receipt is only a self-asserted eigenvalue list, no matrix bound by sha256; note strength limit",
+   "category": "npa_note"
+  },
+  {
+   "name": "npa_crash_shape_nested",
+   "file": "qcases/npa_crash_shape_nested.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "shape entries are lists -> [int(x) for x in shape_decl] raises TypeError uncaught",
+   "category": "npa_crash"
+  },
+  {
+   "name": "npa_crash_shape_null",
+   "file": "qcases/npa_crash_shape_null.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "shape [None,2] -> int(None) raises TypeError uncaught",
+   "category": "npa_crash"
+  },
+  {
+   "name": "npa_lax_shape_strings",
+   "file": "qcases/npa_lax_shape_strings.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "declared shape ['2','2'] is not an integer list but int() coercion accepts it",
+   "category": "npa_lax"
+  },
+  {
+   "name": "npa_lax_shape_f18",
+   "file": "qcases/npa_lax_shape_f18.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "declared shape [2.9,2.1] truncated by int() to [2,2] and accepted",
+   "category": "npa_lax"
+  },
+  {
+   "name": "npa_solver_backend_scs",
+   "file": "qcases/npa_solver_backend_scs.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "only the 'name' field is inspected; a declared SCS backend next to name CLARABEL passes CLARABEL-only",
+   "category": "npa_lax"
+  },
+  {
+   "name": "npa_solvers_two",
+   "file": "qcases/npa_solvers_two.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "multiple solvers including SCS must reject",
+   "category": "npa_invalid"
+  },
+  {
+   "name": "npa_level_bool",
+   "file": "qcases/npa_level_bool.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "bool level rejected by is_int",
+   "category": "npa_invalid"
+  },
+  {
+   "name": "npa_residual_negative",
+   "file": "qcases/npa_residual_negative.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "negative residual must reject",
+   "category": "npa_invalid"
+  },
+  {
+   "name": "npa_missing_psd",
+   "file": "qcases/npa_missing_psd.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "missing PSD eigenvalues",
+   "category": "npa_invalid"
+  },
+  {
+   "name": "npa_missing_residuals",
+   "file": "qcases/npa_missing_residuals.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "missing residuals",
+   "category": "npa_invalid"
+  },
+  {
+   "name": "npa_missing_definition",
+   "file": "qcases/npa_missing_definition.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "missing definition",
+   "category": "npa_invalid"
+  },
+  {
+   "name": "npa_missing_objectives",
+   "file": "qcases/npa_missing_objectives.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "missing objectives",
+   "category": "npa_invalid"
+  },
+  {
+   "name": "npa_missing_dual_receipt",
+   "file": "qcases/npa_missing_dual_receipt.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "upper claim with no dual receipt",
+   "category": "npa_invalid"
+  },
+  {
+   "name": "npa_gap_inconsistent",
+   "file": "qcases/npa_gap_inconsistent.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "primal/dual disagree",
+   "category": "npa_invalid"
+  },
+  {
+   "name": "npa_nonhermitian_matrix",
+   "file": "qcases/npa_nonhermitian_matrix.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "non-Hermitian receipt matrix must reject",
+   "category": "npa_invalid"
+  },
+  {
+   "name": "npa_nan_matrix",
+   "file": "qcases/npa_nan_matrix.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "NaN matrix must reject cleanly",
+   "category": "npa_invalid"
+  },
+  {
+   "name": "npa_empty_matrix_no_eigs",
+   "file": "qcases/npa_empty_matrix_no_eigs.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "empty matrix silently skipped by _load_declared_matrix (returns None without a failing check); no receipt data left",
+   "category": "npa_invalid"
+  },
+  {
+   "name": "npa_str_matrix",
+   "file": "qcases/npa_str_matrix.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "unicode matrix must reject on numeric_dtype",
+   "category": "npa_invalid"
+  },
+  {
+   "name": "npa_eig_below_tol",
+   "file": "qcases/npa_eig_below_tol.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "eigenvalue -1e-5 below PSD tolerance",
+   "category": "npa_invalid"
+  },
+  {
+   "name": "npa_claimed_min_mismatch",
+   "file": "qcases/npa_claimed_min_mismatch.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "claimed min eigenvalue does not match computed",
+   "category": "npa_invalid"
+  },
+  {
+   "name": "povm_good_m10_control",
+   "file": "qcases/povm_good_m10_control.json",
+   "expected_ok": true,
+   "expected_accepted": false,
+   "why": "valid classical m=10 rank-1 control",
+   "category": "povm_valid"
+  },
+  {
+   "name": "povm_good_m2_rank2",
+   "file": "qcases/povm_good_m2_rank2.json",
+   "expected_ok": true,
+   "expected_accepted": false,
+   "why": "valid rank-2 m=2 control",
+   "category": "povm_valid"
+  },
+  {
+   "name": "povm_good_vectors_only",
+   "file": "qcases/povm_good_vectors_only.json",
+   "expected_ok": true,
+   "expected_accepted": false,
+   "why": "effects derived from rank-1 vectors; matches rho",
+   "category": "povm_valid"
+  },
+  {
+   "name": "povm_crash_vectors_unicode",
+   "file": "qcases/povm_crash_vectors_unicode.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "vectors dtype <U1 and no effects: effects derivation calls ndarray.conj() on unicode -> TypeError uncaught",
+   "category": "povm_crash"
+  },
+  {
+   "name": "povm_crash_rho_empty",
+   "file": "qcases/povm_crash_rho_empty.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "rho shape (0,0): np.max(np.abs(...)) on empty array -> ValueError uncaught",
+   "category": "povm_crash"
+  },
+  {
+   "name": "povm_rho_nan",
+   "file": "qcases/povm_rho_nan.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "NaN rho must reject cleanly",
+   "category": "povm_invalid"
+  },
+  {
+   "name": "povm_effects_nan",
+   "file": "qcases/povm_effects_nan.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "NaN effect matrix must reject cleanly",
+   "category": "povm_invalid"
+  },
+  {
+   "name": "povm_missing_rho",
+   "file": "qcases/povm_missing_rho.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "npz lacks rho",
+   "category": "povm_invalid"
+  },
+  {
+   "name": "povm_bad_data_path",
+   "file": "qcases/povm_bad_data_path.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "data.path missing",
+   "category": "povm_invalid"
+  },
+  {
+   "name": "povm_wrong_sha",
+   "file": "qcases/povm_wrong_sha.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "data.sha256 mismatch",
+   "category": "povm_invalid"
+  },
+  {
+   "name": "povm_bad_graph",
+   "file": "qcases/povm_bad_graph.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "graph is not C7\u22a0\u00b2",
+   "category": "povm_invalid"
+  },
+  {
+   "name": "povm_sites_dup",
+   "file": "qcases/povm_sites_dup.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "sites not a permutation of all 49 vertices",
+   "category": "povm_invalid"
+  },
+  {
+   "name": "povm_rank_bool",
+   "file": "qcases/povm_rank_bool.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "bool rank must reject",
+   "category": "povm_invalid"
+  },
+  {
+   "name": "povm_localdim_lt_rank",
+   "file": "qcases/povm_localdim_lt_rank.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "local_dimension < rho dimension",
+   "category": "povm_invalid"
+  },
+  {
+   "name": "povm_trace_two",
+   "file": "qcases/povm_trace_two.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "rho trace 2 != 1",
+   "category": "povm_invalid"
+  },
+  {
+   "name": "povm_negative_effect",
+   "file": "qcases/povm_negative_effect.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "negative effect must reject",
+   "category": "povm_invalid"
+  },
+  {
+   "name": "povm_m11_claim_with_m10_data",
+   "file": "qcases/povm_m11_claim_with_m10_data.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "m=11 claim with m=10 data must reject",
+   "category": "povm_invalid"
+  },
+  {
+   "name": "povm_nonhermitian_effect",
+   "file": "qcases/povm_nonhermitian_effect.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "non-Hermitian effect must reject",
+   "category": "povm_invalid"
+  },
+  {
+   "name": "lean_good",
+   "file": "qcases/lean_good.json",
+   "expected_ok": true,
+   "expected_accepted": true,
+   "why": "valid clean Lean module",
+   "category": "lean_valid"
+  },
+  {
+   "name": "lean_bad_sorry_control",
+   "file": "qcases/lean_bad_sorry_control.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "plain sorry must be rejected statically",
+   "category": "lean_invalid"
+  },
+  {
+   "name": "lean_char_literal_bypass",
+   "file": "qcases/lean_char_literal_bypass.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "char literal '\"' opens a phantom string in strip_lean_comments_and_strings and hides the real sorry",
+   "category": "lean_finding"
+  },
+  {
+   "name": "lean_rawstring_bypass",
+   "file": "qcases/lean_rawstring_bypass.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "raw string r#\"a\\\"# is misparsed as an escaped normal string; rest of file (incl. sorry) is blanked",
+   "category": "lean_finding"
+  },
+  {
+   "name": "lean_sorryax_identifier",
+   "file": "qcases/lean_sorryax_identifier.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "token sorryAx is not in LEAN_FORBIDDEN_TOKENS (only 'sorry'); direct use of the sorry axiom bypasses static scan",
+   "category": "lean_finding"
+  },
+  {
+   "name": "lean_axiom_override",
+   "file": "qcases/lean_axiom_override.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "capture contains a real disallowed sorryAx line, but the later 'does not depend' line overwrites it in parse_print_axioms",
+   "category": "lean_finding"
+  },
+  {
+   "name": "lean_axiom_override_reverse",
+   "file": "qcases/lean_axiom_override_reverse.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "same override regardless of line order (NONE regex is applied after DEPENDS regex)",
+   "category": "lean_finding"
+  },
+  {
+   "name": "lean_axioms_key_missing",
+   "file": "qcases/lean_axioms_key_missing.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "schema_document lists axioms as required, but a manifest with no 'axioms' key passes (only parsed axioms are checked)",
+   "category": "lean_finding"
+  },
+  {
+   "name": "lean_axioms_wrong_type",
+   "file": "qcases/lean_axioms_wrong_type.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "axioms as a list (not object) silently skips claimed-matches checks and passes",
+   "category": "lean_finding"
+  },
+  {
+   "name": "lean_version_4_32_20",
+   "file": "qcases/lean_version_4_32_20.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "version check is substring: '4.32.20' contains '4.32.2' and is accepted though it is not Lean 4.32.2",
+   "category": "lean_finding"
+  },
+  {
+   "name": "lean_version_14_32_2",
+   "file": "qcases/lean_version_14_32_2.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "version check is substring: '14.32.2' contains '4.32.2'",
+   "category": "lean_finding"
+  },
+  {
+   "name": "lean_claimed_mismatch",
+   "file": "qcases/lean_claimed_mismatch.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "claimed axioms do not match parsed axioms",
+   "category": "lean_invalid"
+  },
+  {
+   "name": "lean_exit_nonzero",
+   "file": "qcases/lean_exit_nonzero.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "nonzero lean exit_code",
+   "category": "lean_invalid"
+  },
+  {
+   "name": "lean_missing_file",
+   "file": "qcases/lean_missing_file.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "referenced Lean file missing",
+   "category": "lean_invalid"
+  },
+  {
+   "name": "lean_bad_axiom_control",
+   "file": "qcases/lean_bad_axiom_control.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "capture explicitly lists sorryAx",
+   "category": "lean_invalid"
+  },
+  {
+   "name": "lean_truncated_capture",
+   "file": "qcases/lean_truncated_capture.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "no #print axioms line parsed",
+   "category": "lean_invalid"
+  },
+  {
+   "name": "lean_unreadable_file",
+   "file": "qcases/lean_unreadable_file.json",
+   "expected_ok": false,
+   "expected_accepted": null,
+   "why": "unreadable file: target.read_bytes() raises PermissionError uncaught",
+   "category": "lean_crash"
+  }
+ ],
+ "note": "expected_ok is the red-team contract; expected_accepted None means don't care"
+}

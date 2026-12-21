@@ -1,0 +1,65 @@
+{
+  "agent": "lq-p2-w04",
+  "pod": "pod2_d5_push",
+  "round": 2,
+  "tree": "tree-cf3b9aaf4be9b9c1",
+  "task": "task-30",
+  "assignment": "k=1 coset-quotient deep MIS in F7^5: all 2801 projective order-7 lines, valid H cap B={0}, F=pi(B)\\{0} on G=F7^4 (N=2401), target independent set |I|>=53 -> M=7*53=371",
+  "claim": "Exact census of all 2801 projective order-7 lines in F7^5: 2680 valid (H cap B={0}), degrees |F| in {188,206,218,224,226,230,234,236,238,240,242} (distribution in results_summary.json). Bounded heuristics on sampled lines found best independent set 39 (greedy+1-2 swaps, line [1,6,1,0,3] deg236); fixed-size SA at k=53 stalled at 10-22 internal conflict edges for k=53, k=40 reached energy 1; one HiGHS MILP on a deg242 line (290521 edge constraints) hit its 45s time limit after 228.84s wall with no primal incumbent. No |I|>=53 independent set and no M>=368 zero-conflict witness was found. Numerical negative for k=1 cosets; not an optimality proof.",
+  "status": "numerical",
+  "scripts": [
+    "coset_lines.py",
+    "mis_tools.py",
+    "mis_sa.py",
+    "milp_alpha.py"
+  ],
+  "outputs": [
+    "line_stats.json",
+    "results_summary.json",
+    "milp_line_-1.json"
+  ],
+  "files": [
+    "submission.json",
+    "README.md",
+    "coset_lines.py",
+    "mis_tools.py",
+    "mis_sa.py",
+    "milp_alpha.py",
+    "line_stats.json",
+    "results_summary.json",
+    "milp_line_-1.json"
+  ],
+  "witness": null,
+  "target_reached": false,
+  "best_exact_facts": {
+    "n_projective_lines": 2801,
+    "n_valid_lines": 2680,
+    "degree_distribution": {
+      "188": 40,
+      "206": 120,
+      "218": 160,
+      "224": 120,
+      "226": 80,
+      "230": 240,
+      "234": 160,
+      "236": 160,
+      "238": 160,
+      "240": 80,
+      "242": 1360
+    },
+    "best_independent_set_found": 39,
+    "best_independent_set_line_v": [
+      1,
+      6,
+      1,
+      0,
+      3
+    ],
+    "best_independent_set_degree": 236,
+    "sa_best_energy_k53": 10,
+    "milp_status": "time limit reached, primal_status None, n_edges 290521, wall 228.84s"
+  },
+  "falsifier": "A 53-subset I of G=F7^4 with (I-I) cap F = {0} for some valid line v would give a 371-point zero-conflict witness via union of cosets pi^{-1}(I). None was found. Any claimed alpha>=53 for a sampled line would need an explicit independent set or an exact MILP/B&B proof; our heuristics and one timed-out MILP give none.",
+  "blockers": "Round-2 hard stop ended deep MIS search. Bounded heuristics are far from |I|=53 (best 39; SA k=53 energy floor ~10); HiGHS MILP on one line did not find a primal solution within its limit. Remaining work: tabu/ILS on top ~50 lines and bitset B&B / better MILP formulations; not launched.",
+  "avoids_closed_buckets": "Constructive discrete lower-bound search only; no upper-bound proposal, no closed bucket revival. No protected paths, no git operations, no new agents."
+}

@@ -1,0 +1,90 @@
+{
+  "agent": "lq-p3-w07",
+  "pod": "pod3_blowup",
+  "claim": "Exact private-pair census of all five seed codes (d=4..8); campaign d=5 M=367 seed has exactly 7 private pairs, not the literature t=8; extracted an exactly verified Gao gadget with profile (367,4,367,349,9,9) and built its Gao binary product giving an explicit zero-conflict d=10 code of size 134705 = 367^2 + 16, which beats the pure Cartesian product but not the certified baseline (threshold 135093 at d=10).",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "census.py",
+    "gadget_gao.py",
+    "gao_product.py"
+  ],
+  "outputs": [
+    "census_results.json",
+    "census_log.txt",
+    "census_stdout.txt",
+    "gadget.json",
+    "gadget_stdout.txt",
+    "results.json",
+    "gao_product_stdout.txt",
+    "hashes.txt"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "census.py",
+    "gadget_gao.py",
+    "gao_product.py",
+    "gadget.json",
+    "census_results.json",
+    "results.json",
+    "lq-p3-w07-discrete-d10-M134705-v1.json",
+    "lq-p3-w07-compact-gao-d10-M134705-v1.json"
+  ],
+  "witnesses": [
+    {
+      "path": "lq-p3-w07-discrete-d10-M134705-v1.json",
+      "sha256": "c44357cbb4a71cdf5e30f682dcff8019fe9c1ce9e474cad2d481fe3575c1027b",
+      "d": 10,
+      "M": 134705,
+      "kind": "discrete_z7",
+      "representation": "materialized_product_blocks",
+      "beats_baseline": false,
+      "beats_pure_cartesian_367_sq": true
+    },
+    {
+      "path": "lq-p3-w07-compact-gao-d10-M134705-v1.json",
+      "sha256": "36b263c5ced38e7920af2a4f5ffae217116e276f43304adc7e9f550f7436eb80",
+      "d": 10,
+      "M": 134705,
+      "kind": "gao_product_compact_generator",
+      "representation": "compact_generator",
+      "beats_baseline": false,
+      "beats_pure_cartesian_367_sq": true
+    }
+  ],
+  "best_exact_finite_lift": {
+    "D": 10,
+    "M": 134705,
+    "exact_baseline_inequality_holds": false,
+    "minimal_M_to_beat_baseline_at_D10": 135093,
+    "pure_cartesian_367_sq": 134689,
+    "improvement_over_pure": 16,
+    "root30": "3.257904665615056271977961116196",
+    "profile_result": [134705, 2792, 134689, 122125, 6282, 6282]
+  },
+  "private_pair_census": {
+    "d4_M108": {"private_pairs": 6, "distinct_centers": 6},
+    "d5_M367": {"private_pairs": 7, "distinct_centers": 7, "literature_ps_claim": 8},
+    "d6_M1118": {"private_pairs": 219, "distinct_centers": 214},
+    "d7_M3686": {"private_pairs": 1261, "distinct_centers": 1257},
+    "d8_M12143": {"private_pairs": 2194, "distinct_centers": 1866}
+  },
+  "falsifier": "Re-run census.py, gadget_gao.py, gao_product.py under the pinned Python; each asserts every exact condition. A single confusable pair among the 134705 materialized d=10 points, a factor independence or cross-block separation failure, or a mismatch between the block-union set and the stored points falsifies the witness. Baseline claim falsifier: exact integer M*10^(16D) > 32588407547461085^D; it is False for the reported lifts (e.g. at D=10 lhs has 135093-threshold shortfall 388...).",
+  "closed_bucket_check": {
+    "closest_buckets": [],
+    "why_not_closed": "This is a constructive lower-bound witness (Gao product of an extracted gadget), not an upper-bound proposal; it does not revive any closed bucket. The reported lift is honestly below the certified baseline and is not claimed as a corridor move."
+  },
+  "kill_records": [
+    {
+      "kind": "seed_private_pair_discrepancy",
+      "statement": "The campaign d5_M367 seed has exactly 7 private neighbors outside I (7 centers, one each); the literature PS code's t=8 is not present in this seed. Exact census by int32 box sums and direct enumeration of all 3^5 neighborhoods.",
+      "evidence": "census_results.json d5 private_neighbors_outside_I=7, pairs listed; census_log.txt"
+    },
+    {
+      "kind": "baseline_blocker",
+      "statement": "All finite lifts computed from the extracted gadget (t=4, s=367, o=349; and other t=1..7 partial gadgets checked in the search) are below the certified baseline 3.2588407547461085. Doubling d=10..1280 and the paper-style d=200 tree all return exact beats_baseline=False; the d=10 M=134705 is 388 below the exact threshold 135093.",
+      "evidence": "results.json doubling_sequence and paper_style_tree_sequence"
+    }
+  ],
+  "notes": "Hard-sync wrap-up: census and gadget/product computations completed; materialized d=10 witness and exact block-separation certificate are on disk. No baseline-beating packet was found."
+}

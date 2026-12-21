@@ -1,0 +1,62 @@
+{
+  "agent": "lq-p4u-w07",
+  "pod": "pod4_upper_r2",
+  "seat": 7,
+  "task": "R2-5 (task-32), Gap Lemma strip inequality Tr V_{P_a} <= 3 / S_a >= 1",
+  "claim": "Round-2 attack on the Gap Lemma strip inequality. Proved (written proof) two conditional/special results: (R2-A) strip inequality Tr V_{P_a} <= 3 holds for every commuting/diagonal protocol; (R2-B) for uniform H=I_d/d, Tr V_{P_a} <= (1/d) sum_i dim V_i, so the subspace dimension bound sum_i dim V_i <= 3d for C7-cyclic cross-orthogonal ranges is a concrete sufficient lemma. Confirmed exact reduction S_a = 7 - 2 Tr V_{P_a}, D=sum_a S_a=49-4m == 1 mod 4; Hales n=7 strip masses [3,3,3,3,3,2,3], S_a [1,1,1,1,1,3,1], D=9. General noncommuting strip inequality remains OPEN: no proof and no counterexample. Round-2 subspace search found no feasible sum dim V_i > 3d. Round-1 local operator inequalities L3/L4 for indefinite R_Q remain the strongest local results.",
+  "status": "proved (written proof)",
+  "status_scope": "proved (written proof) applies only to the commuting-protocol theorem R2-A and the range-subspace reduction R2-B (plus exact arithmetic identities). The general strip inequality and the subspace dimension bound are OPEN/unproved; no global alpha*(C7^2)<=10 claim is made.",
+  "scripts": [
+    "gap_strip_r2.py",
+    "subspace_search.py"
+  ],
+  "outputs": [
+    "outputs/subspace_search_d3m4.log"
+  ],
+  "read_only_round1_evidence": [
+    "../../../round1/pod4_quantum_alpha/upper/agents/lq-p4u-w07/outputs/gap_operator.json",
+    "../../../round1/pod4_quantum_alpha/upper/agents/lq-p4u-w07/README.md",
+    "../../../round1/pod4_quantum_alpha/upper/agents/lq-p4u-w07/outputs/strip_search.log",
+    "../../../round1/pod4_quantum_alpha/upper/agents/lq-p4u-w08/README.md",
+    "../../../round1/pod4_quantum_alpha/upper/agents/lq-p4u-w10/README.md"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "gap_strip_r2.py",
+    "subspace_search.py",
+    "outputs/subspace_search_d3m4.log"
+  ],
+  "falsifier": {
+    "strip_inequality": "Explicit strip-local operator configuration (H, A_i^u on C7[K2] strip, B_i<=H, adjacent/same-column cross-message zero products) with Tr V_P>3; or explicit C7-cyclic subspace family with sum_i dim V_i > 3d for uniform H. None found.",
+    "global_gap": "An actual global m=11 protocol on C7^2 (D=5); would refute W1 and automatically W2 because psi<=d gives sum psi<=D=5. None constructed.",
+    "proved_R2_lemmas": "A noncommuting/diagonal counterexample violating R2-A or R2-B; R2-B follows from B_i<=I_d/d and rank<=dim; R2-A is a complete scalar support proof."
+  },
+  "closed_bucket_check": "Purely Pod-4 quantum Gap Lemma / strip inequality; no closed classical upper-bound bucket 1-37, POD1C, T4-SHEARER-TC-1118 or P3^d variance floor revived. No files outside runs/round2/pod4_upper_round2/agents/lq-p4u-w07 modified; Round-1 read-only; no git; no GPU; no package install; no SCS-only claims; no CLARABEL/SDP certificate claimed.",
+  "evidence": {
+    "proved_R2_A": "Commuting/diagonal protocols: simultaneously diagonalize H=sum_s lambda_s |e_s><e_s| and effects a_i^u(s). For each block s and row-pair strip, positive-mass messages have columns at cyclic distance >=2 (different messages and same/adjacent columns conflict), hence at most alpha(C7)=3 active messages, each strip mass <= lambda_s; total <=3 sum_s lambda_s=3.",
+    "proved_R2_B": "Uniform H=I_d/d: define S_i^b=A_i^(a,b)+A_i^(a+1,b), R_i^b=ran S_i^b, V_i=sum_b R_i^b. Cross-message orthogonality gives R_i^b orthogonal R_j^b' for i!=j, |b-b'|<=1. B_i=sum_b S_i^b<=I_d/d gives Tr B_i <= rank(B_i)/d <= dim(V_i)/d. Summing gives Tr V_{P_a} <= (1/d) sum_i dim V_i.",
+    "exact_reduction": {
+      "S_a": "7 - 2 Tr V_{P_a}",
+      "D": "sum_a S_a = 49 - 4m == 1 (mod 4)",
+      "average_strip_mass": "sum_a Tr V_{P_a} = 2m; at m=11 average = 22/7 = 3.142857 > 3",
+      "Hales_n7_strip_masses": [3, 3, 3, 3, 3, 2, 3],
+      "Hales_n7_S_a": [1, 1, 1, 1, 1, 3, 1],
+      "Hales_n7_D": 9
+    },
+    "exact_attainment": "Round-1 d=3 strip-local configuration with H=I_3/3, dims [2,1,2,1,1,1,1], effects P_{W_b}/3: Tr V_P=3 exactly, adjacent orthogonal, B_b<=H. So strip-local bound is >=3.",
+    "round2_search": {
+      "script": "subspace_search.py",
+      "log": "outputs/subspace_search_d3m4.log",
+      "settings": "n=7, d=3, m=4, 12 random rank patterns, Riemannian gradient descent on Stiefel frames",
+      "result": "feasible_patterns: none; best_ratio: 0.0; found: []; loss floor ~14 (over-constrained random dense patterns). Numerical non-finding only; does not prove subspace dimension bound."
+    },
+    "round1_local_inequalities_not_improved_in_R2": [
+      "L3: psi >= ||R||_1^2/(1+sqrt(t))^2 >= (1-sqrt(1-d))^2",
+      "L4: u<=s<=(rho+u)/2<=rho<=1; t<=F<=sqrt(t); F>=sum_i||A_i||_2>=sqrt(u); F^2>=u"
+    ],
+    "theta_context": "theta(strip)=theta(C7)=3.317667>3 (Round-1 w10); pairwise-trace LP gives 7/2. Theta/trace relaxations cannot prove Tr V_P<=3; a proof needs noncommutative operator structure.",
+    "honest_gap": "General strip inequality Tr V_{P_a}<=3 is open; subspace dimension lemma sum_i dim V_i<=3d is open/unproved; no exact counterexample found."
+  },
+  "verified_by": "Self-written proofs for R2-A/R2-B; exact arithmetic for Hales n=7 strip masses checked by hand and consistent with Round-1 captured gap_operator.json; Round-2 numerical search captured in outputs/subspace_search_d3m4.log; independent lead/Pod-6 rerun pending. Note: gap_strip_r2.py was written for reproduction but not executed after the lead's final round-2 freeze; no R2 JSON from it is claimed."
+}

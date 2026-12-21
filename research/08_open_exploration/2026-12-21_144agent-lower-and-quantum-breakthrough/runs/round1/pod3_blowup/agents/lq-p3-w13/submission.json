@@ -1,0 +1,85 @@
+{
+  "agent": "lq-p3-w13",
+  "pod": "pod3_blowup",
+  "claim": "Exact small C5-power codes alpha(C5)=2, alpha(C5^2)=5 (Shannon words), alpha(C5^3)=10; re-derived the Stage21C1 C5-catalyst lift (Paley5 self-complement tau(h)=2h mod 5) from public Lean sources and exactly reproduced/verified seed d=8 M=12143; exact weighted-IS MILP gives optimum 1109 for D=6; heuristic baseR5-catalyst lifts give candidate M at D=7..12 (max root 3.255303 at D=10 M=133633) — none beats certified baseline 3.2588407547461085 and none beats d=8 M=12143.",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "parse_baseR5.py",
+    "c5lib.py",
+    "step1_c5_codes.py",
+    "step2_lift_and_seed.py",
+    "step3_weighted_milp.py",
+    "step4_weighted_search.py",
+    "finalize_results.py"
+  ],
+  "outputs": [
+    "results_step1_c5codes.json",
+    "results_step2_lift_seed.json",
+    "baseR5_fibers.json",
+    "search_d2.json",
+    "search_d3.json",
+    "U_greedy_d4.json",
+    "U_greedy_d5.json",
+    "U_greedy_d6.json",
+    "U_greedy_d7.json"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "parse_baseR5.py",
+    "c5lib.py",
+    "step1_c5_codes.py",
+    "step2_lift_and_seed.py",
+    "step3_weighted_milp.py",
+    "step4_weighted_search.py",
+    "finalize_results.py",
+    "results_step1_c5codes.json",
+    "results_step2_lift_seed.json",
+    "baseR5_fibers.json",
+    "search_d2.json",
+    "search_d3.json",
+    "U_greedy_d4.json",
+    "U_greedy_d5.json",
+    "U_greedy_d6.json",
+    "U_greedy_d7.json"
+  ],
+  "falsifier": "tau multipliers c in {1,4} (automorphisms) are invalid: U_0=U_2={(0)} in C5xC7 and V_0={(0)},V_2={(1)} in C5xC7 are both independent but the tau=id product contains the conflict pair (0,0),(0,1) in C7^2. For the exact findings, step1_c5_codes.py re-solves the C5 codes; parse_baseR5.py/step2_lift_and_seed.py re-verify catalyst and seed. D>=9 lift rows are heuristic candidates pending post-hoc witness verification in finalize_results.py (not run before hard sync).",
+  "closed_bucket_check": {
+    "closest_buckets": [16, 26, 28],
+    "why_not_closed": "This is a constructive lower-bound / exact-witness effort using the public Stage21C1 C5-catalyst fibre lift (an explicit finite-D independent-set construction), not a classical upper bound. It does not claim any spectral point; all outputs are explicit Z7^D independent sets or exact MILP/heuristic bounds on weighted independent sets in C5 x C7^d. No closed upper-bound bucket is revived."
+  },
+  "witnesses": [],
+  "witness_note": "Seed d=8 M=12143 verification is recorded in results_step2_lift_seed.json (both exact methods pass; lift set equals seeds/d8_M12143.txt). No new certified witness files were materialised before the hard sync; finalize_results.py builds them from the on-disk U_greedy_d*.json/search_d*.json.",
+  "kill_records": [
+    {
+      "id": "tau-multiplier-automorphism-kill",
+      "what": "Affine tau(x)=c*x+b mod 5 with c in {1,4} (and c=0 non-bijection)",
+      "why": "tau must be an anti-automorphism of C5; c in {2,3} are the only anti-automorphisms. Explicit conflict for tau=id: S={(0,0),(0,1)} in C7^2 from independent U_0=U_2={(0)}, V_0={(0)}, V_2={(1)} over C5xC7.",
+      "file": "README.md section 3"
+    }
+  ],
+  "exact_results": {
+    "alpha_C5": 2,
+    "alpha_C5_sq": 5,
+    "alpha_C5_cube": 10,
+    "baseR5_fiber_sizes": [359, 8, 341, 26, 8],
+    "baseR5_catalyst_vertices": 742,
+    "seed_d8_M": 12143,
+    "seed_d8_lift_equals_seed": true,
+    "seed_d8_sha256": "79e5decb5fe82755",
+    "tau_valid_multipliers_mod5": [2, 3],
+    "weighted_milp_d1_exact_optimum": 1109,
+    "candidate_lifts": [
+      {"D": 6, "d": 1, "M": 1109, "source": "exact MILP optimum", "root": 3.2172780133, "beats_baseline": false},
+      {"D": 7, "d": 2, "M": 3662, "source": "search_d2.json heuristic", "root": 3.2292570768, "beats_baseline": false},
+      {"D": 8, "d": 3, "M": 11002, "source": "search_d3.json heuristic", "root": 3.2002503598, "beats_baseline": false},
+      {"D": 9, "d": 4, "M": 39412, "source": "U_greedy_d4.json heuristic", "root": 3.2405996892, "beats_baseline": false},
+      {"D": 10, "d": 5, "M": 133633, "source": "U_greedy_d5.json heuristic", "root": 3.2553026506, "beats_baseline": false},
+      {"D": 11, "d": 6, "M": 406938, "source": "U_greedy_d6.json heuristic", "root": 3.2356170354, "beats_baseline": false},
+      {"D": 12, "d": 7, "M": 1339674, "source": "U_greedy_d7.json heuristic", "root": 3.2402853759, "beats_baseline": false}
+    ],
+    "baseline": "32588407547461085 / 10^16 = 3.2588407547461085",
+    "any_lift_beats_baseline": false
+  },
+  "blockers": "Hard sync interrupted remaining computation: finalize_results.py (materialise + re-verify lifts D=6..12, write WITNESS_FORMAT witness JSONs) was not run; exact MILP for weighted IS d=2,3 did not finish (HiGHS symmetry). D=9..12 lifts are exact-by-construction heuristic candidate U sets, not yet independently re-verified/materialised."
+}

@@ -1,0 +1,61 @@
+{
+  "agent": "lq-p6-w17",
+  "pod": "pod6_verifier",
+  "task": "w17",
+  "campaign": "2026-12-21_144agent-lower-and-quantum-breakthrough",
+  "claim": "Stdlib-only verifier-input hygiene prototype complete: strict JSON loader rejects duplicate keys (including escape-equivalent keys), NaN/Infinity tokens, float64-overflow literals, invalid UTF-8 (truncated/overlong/CESU-8/UTF-16/32/BOM) and unpaired surrogates; exact rational parser accepts only JSON integers and 'p'/'p/q' strings and rejects non-finite and all floating-point coordinates for rational witnesses; safe declarative schema helper (no jsonschema) validates WITNESS_FORMAT.md discrete/torus envelopes; canonical compact sorted-key UTF-8 JSON serialization, atomic writer, and SHA-256 canonical/raw/file hashing; path-hardened file reader with root containment, symlink and non-regular-file refusal, no default size cap. 69/69 deterministic stdlib self-tests pass under the locked Python 3.15 command.",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "strict_json.py",
+    "test_strict_json.py"
+  ],
+  "outputs": [
+    "selftest_output.txt",
+    "selftest_summary.json"
+  ],
+  "files": [
+    "strict_json.py",
+    "test_strict_json.py",
+    "README.md",
+    "submission.json",
+    "selftest_output.txt",
+    "selftest_summary.json",
+    "MANIFEST.sha256"
+  ],
+  "falsifier": "Re-run: cd runs/round1/pod6_verifier/agents/lq-p6-w17 && CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error test_strict_json.py. Any nonzero exit, tests_run != 69, or any accepted duplicate-key / NaN / Infinity / overflow / invalid-UTF-8 / lone-surrogate input, any float accepted as an exact rational or torus coordinate, or any path escaping the supplied root / symlink target accepted with allow_symlinks=False falsifies the corresponding claim. Note the schema is structural only: duplicate points, conflicts, cyclic L_inf < 1, and non-improving bounds are deliberately left to the exact verifier, not claimed as rejected here.",
+  "avoids_closed_buckets": "No closed bucket or constraint is revived or dressed: this is verifier input hygiene only. Buckets 1-37, POD1C, T4-SHEARER-TC-1118, and single-vertex P3^d local-field variance floors are untouched; no mathematical upper or lower bound is proposed.",
+  "closed_buckets_or_constraints_avoided": [
+    "Buckets 1-37 (not applicable: no bound/candidate proposed)",
+    "POD1C",
+    "T4-SHEARER-TC-1118",
+    "single-vertex P3^d local-field variance floors"
+  ],
+  "verification": {
+    "command": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error test_strict_json.py --summary-out selftest_summary.json",
+    "python": "3.15.0",
+    "tests_run": 69,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": true,
+    "exit_code": 0,
+    "dev_mode_run": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -X dev -W error test_strict_json.py -> exit 0, 69 tests OK, no resource/deprecation warnings",
+    "stdlib_only_audit": "AST import audit in test suite: imports only stdlib (__future__, dataclasses, errno, fractions, hashlib, json, math, os, pathlib, re, stat, typing); numpy/scipy/cvxpy/clarabel/scs/jsonschema not imported"
+  },
+  "blockers": [],
+  "integration": {
+    "integrated_into_checks_verifier": false,
+    "reason": "Hard scope: checks/verify_lower_and_quantum.py belongs to the lead; this agent wrote only under its own directory. README.md contains suggested integration points.",
+    "recommended_calls": [
+      "load_witness_file -> validate_discrete_witness / validate_torus_witness before exact checks",
+      "load_path_strict for non-witness JSON receipts/manifests",
+      "write_canonical_json + canonical_sha256 + sha256_file for receipts"
+    ]
+  },
+  "notes": [
+    "Structural schema only; does not certify mathematical validity of any witness.",
+    "No arbitrary size caps: max_bytes defaults to None; huge input memory cost and interpreter int/recursion limits are documented in README.md.",
+    "Canonical JSON is deterministic for this repository; it is not claimed byte-identical to RFC 8785/JCS for every float exponent format.",
+    "No git commands run; no writes outside this agent directory; no Pods 1-5 Round-1 outputs read."
+  ]
+}

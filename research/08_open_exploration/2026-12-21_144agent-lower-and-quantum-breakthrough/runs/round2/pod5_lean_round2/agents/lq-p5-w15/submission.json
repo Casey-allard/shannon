@@ -1,0 +1,36 @@
+{
+  "round": 2,
+  "agent": "lq-p5-w15",
+  "pod": "pod5_lean_round2",
+  "task": "torus_checker (R2-7 clean copy)",
+  "claim": "The executable p5CheckTorus (q d pts : Bool) is a sound verifier for integer-scaled exact rational torus packings: p5CheckTorus q d pts = true implies there exists S : List (TorusPoint q d) with p5TorusPacking q d S and S.length = pts.length; it is also complete on well-formed rows. Round-2 source is the Round-1 proof unchanged, with #eval receipts moved to non-proof diagnostics.",
+  "status": "proved (Lean)",
+  "theorems": [
+    {
+      "name": "Pod5.p5CheckTorus_sound",
+      "statement": "∀ (q d : Nat) (pts : List (List Nat)), p5CheckTorus q d pts = true → ∃ S : List (TorusPoint q d), p5TorusPacking q d S ∧ S.length = pts.length",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "name": "Pod5.p5CheckTorus_complete",
+      "statement": "∀ (q d : Nat) (pts : List (List Nat)), 0 < q → (∀ l ∈ pts, p5RowOk q d l = true) → pts.Nodup → (∀ a ∈ pts, ∀ b ∈ pts, a ≠ b → ¬ p5TorusConflict q d (rowToPoint q d hq a) (rowToPoint q d hq b)) → p5CheckTorus q d pts = true",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    }
+  ],
+  "files": ["lq-p5-w15.lean", "compile.log", "exit_code.txt", "axioms.log", "lean_manifest.json", "verifier_result.json", "README.md"],
+  "diagnostics": ["diagnostics/eval_receipts.lean"],
+  "scripts": [],
+  "outputs": ["compile.log", "exit_code.txt", "axioms.log", "verifier_result.json"],
+  "falsifier": "A list pts with p5CheckTorus q d pts = true but no S : List (TorusPoint q d) satisfying p5TorusPacking q d S ∧ S.length = pts.length would refute soundness; the kernel-checked theorem rules this out. Incompleteness for ill-formed rows (bad length/out-of-range entries) or q=0 is expected and not claimed; diagnostics/eval_receipts.lean outputs are runtime sanity checks only, not proofs and not in lean_manifest.json.",
+  "closed_buckets_avoided": "N/A — lower-bound formalization, no upper-bound bucket used",
+  "strict_verifier": {
+    "tool": "checks/verify_lower_and_quantum.py",
+    "version": "1.1.0",
+    "ok": true,
+    "accepted": true,
+    "static_hits": 0,
+    "rerun_lean": true,
+    "result_file": "verifier_result.json"
+  },
+  "blockers": []
+}

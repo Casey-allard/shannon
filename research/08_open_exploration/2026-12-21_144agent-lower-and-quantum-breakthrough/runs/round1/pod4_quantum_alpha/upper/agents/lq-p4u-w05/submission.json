@@ -1,0 +1,74 @@
+{
+  "agent": "lq-p4u-w05",
+  "pod": "pod4_upper",
+  "seat": 5,
+  "claim": "Direct-CLARABEL (no CVXPY canonicalisation, no SCS) conditioning/phase-I/bisection pipeline implemented and self-tested; degree-3 m=10 positive control reproduced numerically (AlmostSolved, p=0.02040816340791271 vs 1/49, eq residual 4.29e-13, ineq violation 6.99e-9, min primal eig -1.22e-12, dual objective 0.020408171415539248, min dual eig -1.20e-6, dual stationarity 1.00e-4). The degree-4 2x2 clique-localizer reduced instance was constructed from the w06 formulation: mode X (old degree-3 + L_{H^2}) at m=11 has 412 variables, 22 PSD blocks, 154,666 svec nonzeros; full w06 master K has 4,957 variables and 10 doubled blocks. NO m=11 solver outcome, no infeasibility direction, no dual certificate, and no bisection bracket was obtained before the root round-1 wrap-up.",
+  "status": "numerical",
+  "scripts": [
+    "direct_sdp.py",
+    "npa3_data.py",
+    "clique_data.py",
+    "d4_conditioning.py"
+  ],
+  "outputs": [
+    "outputs/conditioning.json",
+    "outputs/deg4_X_m11.log (empty: aborted build/solve before output)"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "direct_sdp.py",
+    "npa3_data.py",
+    "clique_data.py",
+    "d4_conditioning.py",
+    "outputs/conditioning.json",
+    "outputs/deg4_X_m11.log"
+  ],
+  "falsifier": "None constructed. A valid falsifier of any m=11 exclusion claim would be an explicit feasible degree-4 moment point; none was produced. Conversely no falsifier of m=11 feasibility (dual certificate) was produced either. This seat makes no claim about m=11 feasibility/infeasibility.",
+  "closed_bucket_check": "Does not re-propose or dress any closed classical upper-bound bucket 1-37, POD1C, T4-Shearer-TC-1118 or P3^d local-field variance floors. Work is confined to the Pod-4 quantum NPA relaxation, valid PSD clique localizers L_{H^2}, L_{B_i(Q)^2}, L_{(H-B_i(Q))^2} and the w06 master K; explicitly avoids the invalid R_Q>=0 / sum_i A_i(Q)<=H assumption and the invalid tau(HX)=tau(X) identity.",
+  "evidence": {
+    "direct_clarabel_selftest": {
+      "bounded_hermitian_sdp": "Solved x=1.9, dual min eig 1.02e-11, stationarity 1.11e-16, b^T z=1.9000000000814",
+      "infeasible_linear": "PrimalInfeasible, b^T z=-0.9999999991, Farkas margin 0.13788",
+      "phase1_same_linear": "Solved t=0.49999999998, b^T z=-0.49999999990"
+    },
+    "degree3_m10_positive_control": {
+      "formulation": "old degree-3 NPA-2 symmetry-reduced SDP (392 vars, 12 realified PSD blocks, 53 eq rows, 44 ineq rows)",
+      "solver": "CLARABEL 0.11.1 direct API",
+      "status": "AlmostSolved",
+      "iterations": 16,
+      "wall_time_s": 92.14759529102594,
+      "p": 0.02040816340791271,
+      "one_over_49": 0.0204081632653061,
+      "p_error": 1.426e-10,
+      "primal_min_block_eig": -1.2169709719999526e-12,
+      "max_abs_eq_residual": 4.291098726350029e-13,
+      "max_ineq_violation": 6.987722844797872e-09,
+      "dual_obj": -0.020408171415539248,
+      "dual_b_dot_z_upper_bound": 0.020408171415539248,
+      "dual_min_block_eig": -1.1989011066880754e-06,
+      "dual_stationarity_inf": 0.00010022245389748346,
+      "receipt_quality": "numerical only: dual min eig -1.2e-6 and stationarity 1e-4 mean NOT a certified exact dual receipt",
+      "settings": "tol_gap_abs=tol_gap_rel=tol_feas=1e-9, max_iter=300, no scaling"
+    },
+    "degree4_built_only": {
+      "mode_X_m11": {"n_variables": 412, "n_blocks": 22, "svec_nnz": 154666, "build_time_s": 83.6},
+      "full_w06_K_m11": {"n_variables": 4957, "n_old": 392, "nX": 20, "nE_real": 1463, "nT_real": 3082, "n_blocks": 10, "doubled_complex_sizes": [42, 20, 12, 6, 24, 12, 24, 12, 48, 24]},
+      "solver_outcome": "none captured: background run cancelled at root wrap-up before first solve completed"
+    },
+    "reproduction_checks": {
+      "old_cvxpy_m10": "optimal_inaccurate, 18 iters, 77.78 s (CPU contention vs historical 10.7 s)",
+      "dense_vs_sparse_direct_A": "identical p and min eig; 129.02 s vs 92.15 s; nnz 142839"
+    }
+  },
+  "verified_by": "Self only (direct_sdp.py selftest + repeated direct runs). Not yet independently verified by lq-p4u-w11 or the lead; w11 receipt checker pending. No certificate claimed.",
+  "honest_gaps": [
+    "No m=11 CLARABEL status/objective/residual captured in my direct runs (root wrap-up stopped long computations).",
+    "No degree-4 solve completed; no phase-I optimum t, no Farkas direction, no dual margin for m=11.",
+    "No fixed-p bisection bracket; no certificate and no falsifier.",
+    "SCS never used; no SCS-only claims."
+  ],
+  "tree": "tree-cf3b9aaf4be9b9c1",
+  "tasks": "lq-pod4",
+  "shared_task": "task-25"
+}

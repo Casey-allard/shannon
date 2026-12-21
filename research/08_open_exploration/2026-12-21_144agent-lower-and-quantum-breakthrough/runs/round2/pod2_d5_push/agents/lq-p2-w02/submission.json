@@ -1,0 +1,42 @@
+{
+  "agent": "lq-p2-w02",
+  "pod": "pod2_d5_push",
+  "claim": "Exhaustively enumerated all 22,401 two-dimensional F7-subspaces H<=F7^5 with pivot pairs other than (0,1); 13,072 pass H cap B={0}; after exact construction of F=pi(B)\\{0} on the 343-element quotient group, 12-order greedy MIS found max |I|=7 (90 H reach 7: 82 in pivot pair (0,2), 8 in (1,2)) and no H with |I|>=8, so no M=49*8=392 (or M>=368) discrete witness was found; min |F|=122, max |F|=226. Exact MILP alpha=7 on one promising (0,2) H (F=122).",
+  "status": "numerical",
+  "scripts": [
+    "quotient_lib.py",
+    "pilot_small.py",
+    "sample_pairs.py",
+    "full_scan.py",
+    "exact_mis.py",
+    "test_promising.py"
+  ],
+  "outputs": [
+    "full_scan_results.json",
+    "pilot_small_results.json",
+    "sample_pairs_results.json",
+    "outputs/final_summary.json"
+  ],
+  "files": [
+    "README.md",
+    "submission.json"
+  ],
+  "witness": null,
+  "witness_note": "No H reached |I|>=8 (valid8=0); best greedy |I|=7 -> M=49*7=343 < 368. No discrete_z7 witness JSON emitted, so pod2_exact.py and checks/verify_lower_and_quantum.py --witness were not run on a new candidate.",
+  "best_exact": {
+    "d": 5,
+    "best_greedy_I": 7,
+    "best_greedy_M": 343,
+    "alpha_milp_example": 7,
+    "H_pivots": [0, 2],
+    "H_vals": [0, 1, 5, 3, 4],
+    "F_size": 122,
+    "threshold_M": 368,
+    "seed_M": 367
+  },
+  "falsifier": "Re-run full_scan.py: CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error full_scan.py --nord 12 --nproc 8 --chunks 48 --seed 777 --out full_scan_results.json; a single H with greedy best >=8 or an exact MILP alpha>=8 on any listed H would refute the negative max-|I| result. Any emitted witness must pass tools/pod2_exact.py verify_discrete and campaign checks/verify_lower_and_quantum.py --witness.",
+  "closed_bucket_check": {
+    "closest_buckets": [1],
+    "why_not_closed": "Constructive exact discrete lower-bound witness search in Z7^5 (linear quotient cosets H<=F7^5), not an upper-bound proposal; avoids all closed buckets 1-37."
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "agent": "lq-p5-w22",
+  "pod": "pod5_lean",
+  "task": "graph_equiv",
+  "claim": "For Fin 7, cyclic distance 1 is exactly C7 adjacency, the Z7^d conflict predicate is the coordinatewise equality-or-adjacency relation, Z7^d packings are Nodup lists with no strong-power adjacency, and at resolution q=1 the torus conflict predicate is definitionally the Z7^d conflict predicate and equals strong-product adjacency on distinct points.",
+  "status": "proved (Lean)",
+  "theorems": [
+    {
+      "name": "Pod5.fin7_cases",
+      "statement": "∀ a : Fin 7, a.val = 0 ∨ a.val = 1 ∨ a.val = 2 ∨ a.val = 3 ∨ a.val = 4 ∨ a.val = 5 ∨ a.val = 6",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Cyc_self",
+      "statement": "∀ (n a : Nat), p5Cyc n a a = 0",
+      "axioms": ["propext"]
+    },
+    {
+      "name": "Pod5.p5Adj7_iff_cyc_eq_one",
+      "statement": "∀ a b : Fin 7, p5Adj7 a b ↔ p5Cyc 7 a.val b.val = 1",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Adj7_symm",
+      "statement": "∀ a b : Fin 7, p5Adj7 a b ↔ p5Adj7 b a",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.p5Adj7_irrefl",
+      "statement": "∀ a : Fin 7, ¬ p5Adj7 a a",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Adj7_not_self",
+      "statement": "∀ a : Fin 7, ¬ p5Adj7 a a",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Cyc7_lt_two_iff",
+      "statement": "∀ a b : Fin 7, p5Cyc 7 a.val b.val < 2 ↔ a = b ∨ p5Adj7 a b",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Z7Conflict_iff_strong",
+      "statement": "∀ (d : Nat) (x y : Z7Point d), p5Z7Conflict d x y ↔ ∀ i : Fin d, x i = y i ∨ p5Adj7 (x i) (y i)",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5PowAdj_symm",
+      "statement": "∀ (d : Nat) (x y : Z7Point d), p5PowAdj d x y ↔ p5PowAdj d y x",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.p5PowAdj_irrefl",
+      "statement": "∀ (d : Nat) (x : Z7Point d), ¬ p5PowAdj d x x",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.p5PowAdj_iff_conflict",
+      "statement": "∀ (d : Nat) (x y : Z7Point d), p5PowAdj d x y ↔ x ≠ y ∧ p5Z7Conflict d x y",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Z7Packing_iff_indepSet",
+      "statement": "∀ (d : Nat) (S : List (Z7Point d)), p5Z7Packing d S ↔ S.Nodup ∧ ∀ x ∈ S, ∀ y ∈ S, x ≠ y → ¬ p5PowAdj d x y",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.pairwise_of_nodup_forall_mem",
+      "statement": "∀ {α : Type} {R : α → α → Prop} (l : List α), l.Nodup → (∀ x ∈ l, ∀ y ∈ l, x ≠ y → R x y) → l.Pairwise R",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.forall_mem_of_pairwise",
+      "statement": "∀ {α : Type} {R : α → α → Prop}, (∀ {x y : α}, R x y → R y x) → ∀ (l : List α), l.Pairwise R → ∀ x ∈ l, ∀ y ∈ l, x ≠ y → R x y",
+      "axioms": ["propext"]
+    },
+    {
+      "name": "Pod5.p5Z7Packing_iff_pairwise",
+      "statement": "∀ (d : Nat) (S : List (Z7Point d)), p5Z7Packing d S ↔ S.Nodup ∧ S.Pairwise (fun x y => ¬ p5PowAdj d x y)",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5TorusConflict_one_iff_z7Conflict",
+      "statement": "∀ (d : Nat) (x y : TorusPoint 1 d), p5TorusConflict 1 d x y ↔ p5Z7Conflict d x y",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.p5TorusConflict_one_self",
+      "statement": "∀ (d : Nat) (x : TorusPoint 1 d), p5TorusConflict 1 d x x",
+      "axioms": ["propext"]
+    },
+    {
+      "name": "Pod5.p5TorusConflict_one_iff_powAdj",
+      "statement": "∀ (d : Nat) (x y : TorusPoint 1 d), x ≠ y → (p5TorusConflict 1 d x y ↔ p5PowAdj d x y)",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5TorusConflict_one_iff_eq_or_powAdj",
+      "statement": "∀ (d : Nat) (x y : TorusPoint 1 d), p5TorusConflict 1 d x y ↔ x = y ∨ p5PowAdj d x y",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.not_p5TorusConflict_one_iff_powAdj_literal",
+      "statement": "¬ (∀ (d : Nat) (x y : TorusPoint 1 d), p5TorusConflict 1 d x y ↔ p5PowAdj d x y)",
+      "axioms": ["propext"]
+    }
+  ],
+  "files": ["lq-p5-w22.lean", "compile.log", "axioms.log", "README.md"],
+  "scripts": [],
+  "outputs": ["compile.log", "axioms.log"],
+  "falsifier": "The literal item-4 statement without x ≠ y is false: x = y has p5TorusConflict 1 d x x true (distance 0 < 2) and p5PowAdj d x x false (irreflexive); formalized as Pod5.not_p5TorusConflict_one_iff_powAdj_literal. The proved p5TorusConflict_one_iff_powAdj assumes x ≠ y and is paired with p5TorusConflict_one_iff_eq_or_powAdj. S.Nodup cannot be dropped from the List.Pairwise characterization because p5PowAdj is irreflexive. No numeric lower-bound claim is made.",
+  "closed_buckets_avoided": "N/A — lower-bound formalization, no upper-bound bucket used",
+  "blockers": []
+}

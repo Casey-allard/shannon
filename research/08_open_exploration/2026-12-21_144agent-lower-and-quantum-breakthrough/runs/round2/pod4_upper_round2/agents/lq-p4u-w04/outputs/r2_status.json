@@ -1,0 +1,47 @@
+{
+ "agent": "lq-p4u-w04",
+ "pod": "pod4_upper_r2",
+ "seat": 4,
+ "task": "R2-5 / task-32: exact/interval dual certificate from Round-2 CLARABEL dual; rational rounding/PSD shift, exact LDL^T, interval eigenvalues, stationarity control, threshold statement",
+ "r2_status": "PARTIAL / pipeline implemented; NO exact certificate; NO new CLARABEL run executed by this seat in Round 2 before the stop order",
+ "what_ran_in_r2": [
+  "copied Round-1 modules (explicit_sdp.py, exact_rational.py, npa2_explicit.py, dual_receipt.py) into this Round-2 directory",
+  "read-only inspection of Round-2 sibling artifacts: w02 outputs/run_X_m11.json + run_X_m11_arrays.npz; lead K maxp log; w05/w06 scripts",
+  "read shared verifier checks/verify_lower_and_quantum.py --schema and npa_degree4 verification logic"
+ ],
+ "what_did_not_run_in_r2": [
+  "no CLARABEL solve by this seat in Round 2",
+  "exact_certificate.check_conic_dual was NOT executed on w02's saved mode-X m=11 dual z (shape 6930) before the stop order",
+  "no exact rational stationarity correction solve was executed",
+  "exact_certificate.synthetic_exact_fixture was NOT executed; its certificates are hand-verified algebra stated below"
+ ],
+ "round2_read_only_evidence_w02_modeX_m11": {
+  "source": "../lq-p4u-w02/outputs/run_X_m11.json and run_X_m11_arrays.npz",
+  "mode": "X (old degree-3 + L_{H^2}; a relaxation of the full K master lift, not the K lift)",
+  "m": 11, "n_variables": 412, "n_blocks": 22, "nnz": 154666,
+  "solver": "CLARABEL", "status": "NumericalError", "iterations": 12,
+  "raw_obj_primal": -2.806664070012618e-05,
+  "raw_obj_dual": -0.015168027118196419,
+  "b_dot_z_upper_bound_on_p": 0.015168027118196417,
+  "p_at_stop": 2.8066640700126185e-05,
+  "min_primal_block_eig": -35.369409179721806,
+  "min_dual_block_eig_reported_by_w02": 0.0031119567401487343,
+  "r_prim_clarabel": 7.133840432154216e-05,
+  "r_dual_clarabel": 0.00010056783160674905,
+  "saved_arrays": {"maxp_default_x": [412], "maxp_default_z": [6930], "maxp_default_s": [6930]},
+  "assessment": "NOT a certificate: status NumericalError (not decisive), primal block min eig -35.37 (unusable primal), float dual stationarity residual ~1.0e-4 (not exact), and mode X is only a relaxation. Its saved z is the intended first test input for exact_certificate.check_conic_dual (needs rebuild of the mode-X conic data via w02 scripts, ~72 s build, plus exact LDL^T in Q(sqrt(2)) and stationarity residual)."
+ },
+ "exact_certificate_pipeline_implemented_not_executed": {
+  "file": "exact_certificate.py",
+  "components": [
+   "Q2 exact arithmetic in Q(sqrt(2)) and exact LDL^T PSD verdict over Q(sqrt(2)) for svec-scaled CLARABEL dual blocks",
+   "check_conic_dual: rational rounding of A,b,q,z; lambda>=0; exact PSD of every dual block with optional PSD-restoring diagonal shift; exact stationarity residual r=A^T z+q; exact dual objective D=b^T z; exact_certificate = lambda>=0 & all blocks PSD & stationarity==0",
+   "interval/perturbation accounting: shift s_k>=0 gives lambda_min(Z_k+s_k I)>=0 exactly and D increases by sum s_k Tr(M_k0); rounding perturbation bounded by Frobenius norm of triangle rounding",
+   "synthetic_exact_fixture: hand-verified exact rational dual certificate for the 3x3 correlation SDP: Z=(1/20)[[13,-10,-3],[-10,12,-2],[-3,-2,5]], principal minors 13,12,5,56,56,56,0 => PSD; Tr(Z)=3/2; stationarity -2Z_ij = (1,3/10,1/5); D=3/2=primal",
+   "threshold semantics: manifest margin 11-D vs exclusion margin 0-D documented"
+  ]
+ },
+ "threshold_semantics_warning": "IMPORTANT: The w05/w06/w02 SDP maximizes p=tau(A_a) (tau=Tr/d, tau(1)=1, tau(H)=1/d). D=b^T z is an upper bound on p. The shared npa_degree4 schema computes margin=threshold(11)-D, which is trivially positive for any p-scale dual (e.g. w02 X m=11 b.z=0.015168 gives 10.9848). That is a schema bookkeeping check, NOT a mathematical exclusion of m=11: every protocol has p=1/(49 d)>0 while x=0 (p=0) is always SDP-feasible, so a dual certificate excludes protocols only if it proves p<=0, i.e. D<=0 exactly. Any D>0 (including 0.015168) leaves a positive-p pseudo-moment region and excludes nothing. Both margins are reported by check_conic_dual: dual_objective_D_over_threshold11 and exclusion_margin_minusD.",
+ "degree3_m10_round1_reference": "Round-1 direct CLARABEL receipt stands (read-only): status AlmostSolved, p*=0.02040816326585, D=0.02040816329158, gap 2.57e-11, primal PSD -1.19e-12, dual PSD -3.93e-9, stationarity 3.22e-7, lambda_min 5.97e-11; NOT an exact certificate. Hales exact rational primal witness: equality/inequality exact 0; exact PSD 9/12 blocks on 2^-44-rationalized data (3 fail from float basis rounding).",
+ "conclusion": "No positive-margin exclusion certificate for m=11; no exact/interval dual certificate; alpha*(C7^2) <= 10 NOT claimed. Round-2 target remains open."
+}

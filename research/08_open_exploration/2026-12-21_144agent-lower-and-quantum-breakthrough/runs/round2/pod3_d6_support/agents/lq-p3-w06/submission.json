@@ -1,0 +1,53 @@
+{
+  "agent": "lq-p3-w06",
+  "pod": "pod3_d6_support",
+  "task": "task-31",
+  "claim": "3-layer coordinate-band and 2x2 slice-block MILP/LNS around the verified d=6 M=1120 code found NO code of size >1120. Exact local obstructions: 226/226 exactly solved consecutive 2x2 block MILPs have optimum equal to current occupancy; 190/190 restricted candidate-pool band MILPs solve to optimality with optimum equal to current band occupancy; 219 band-LNS attempts and 669 2x2-block greedy LNS attempts gave no improvement. Best M remains 1120 (intermediate only; baseline threshold M>=1198).",
+  "status": "computer-assisted (exact arithmetic)",
+  "best_M": 1120,
+  "best_d": 6,
+  "beats_baseline": false,
+  "baseline_threshold_d6": 1198,
+  "scripts": ["d6_core.py", "block_reopt.py", "band_lns.py", "pool_milp.py", "block_lns.py", "block3_reopt.py"],
+  "outputs": ["results.json", "output/block_reopt_results.json", "output/block_reopt.log", "output/band_lns_results.json", "output/band_lns.log", "output/pool_milp_results.json", "output/pool_milp.log", "output/block_lns_results.json", "output/block_lns.log", "output/shared_verify_base_M1120.json", "output/shared_verify_base_M1120.log", "logs/"],
+  "files": ["README.md", "submission.json", "results.json", "d6_core.py", "block_reopt.py", "band_lns.py", "pool_milp.py", "block_lns.py", "block3_reopt.py", "output/block_reopt_results.json", "output/band_lns_results.json", "output/pool_milp_results.json", "output/block_lns_results.json", "output/shared_verify_base_M1120.json"],
+  "witnesses": [],
+  "witness_note": "No new witness M>1120 was found, so no new witness JSON was produced. Base witness read-only used: runs/round2/pod3_d6_support/common/base/witness_d6_M1120.json (sha256 ed86c4fe3ea3b2ee437cb751a7b29ff1e4a81c7c68de8c4c1891deaff4ffa0d7); it passes local two-method verification and shared checks/verify_lower_and_quantum.py (output/shared_verify_base_M1120.json, sha256 b50337a280f91bd6de1f3de7a5d7d8c98a8e8ba3db165bcda7f9d6e7a4f4c22e).",
+  "falsifier": "Any explicit zero-conflict d=6 Z7^6 witness of size >1120 (would also falsify the negative-search statement); or a 2x2 consecutive block whose exact MILP optimum exceeds current occupancy (would refute the 226-block exact local-obstruction report); or a restricted band pool of the sampled (coord,values,pool) records with optimum > current (would refute the pool report).",
+  "kill_records": [
+    {
+      "id": "exact_2x2_consecutive_blocks_226",
+      "path": "output/block_reopt_results.json",
+      "sha256": "6a40b43006fe7246dd8c12d8a2fc2a27a2b7f375571047cba3d88b7c66c6cd5e",
+      "result": "226/226 blocks status 0 (HiGHS optimal, mip_rel_gap=0), opt==cur, 0 gains; pairs (0,1),(0,2),(0,3),(0,4) all 49 blocks; pair (0,5) first 30 blocks; elapsed 150.6 s."
+    },
+    {
+      "id": "restricted_band_pool_milp_190",
+      "path": "output/pool_milp_results.json",
+      "sha256": "116e72d82b1416412895f31e0044e88e8f24fdd0ca7c93baf95d4996a83d21e7",
+      "result": "190/190 restricted pools (current band + sample of free candidates, pool up to 690, candidates up to 25342) solved to optimality status 0 with opt==cur; 0 improvements; all 42 consecutive 3-layer bands covered; elapsed 150.4 s."
+    },
+    {
+      "id": "band_lns_3layer_219",
+      "path": "output/band_lns_results.json",
+      "sha256": "dc6d7b0d150f8376640090cbb22a6ebf9ae9692ef03768d0932c598713873658",
+      "result": "219 attempts in 180.2 s, improvements 0, sideways accepted 37, best M=1120."
+    },
+    {
+      "id": "block_lns_2x2_greedy_669",
+      "path": "output/block_lns_results.json",
+      "sha256": "5555fd3666af9287017d1e4f1f34f38c30e5538c8c0142a16690d624a58ecb21",
+      "result": "669 attempts in 120.1 s, improvements 0, sideways 0, best M=1120."
+    }
+  ],
+  "closed_bucket_check": {
+    "closest_buckets": [1, 19, 25, 26],
+    "why_not_closed": "Constructive lower-bound discrete d=6 search on explicit Z7^6 witnesses, not an upper-bound proposal; no closed upper-bound bucket is invoked. Only exact local subproblem optima are claimed, no global optimality claim."
+  },
+  "limitations": [
+    "No new record >1120 found; only exact local obstructions for explicitly solved subproblems, not a proof that alpha(C7^6)<=1120 or that no improvement exists anywhere.",
+    "block_reopt.py ran 226 of 735 consecutive 2x2 blocks (time cap); remaining blocks unsolved. block3_reopt.py was written but not executed before wrap-up.",
+    "HiGHS MILP solutions used mip_rel_gap=0.0 and status 0 for all reported subproblems; exact verification of any promoted full witness was not needed because no improvement occurred.",
+    "Greedy LNS blocks often refilled below current occupancy; no exhaustive optimality claim for LNS."
+  ]
+}

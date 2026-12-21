@@ -1,0 +1,145 @@
+{
+  "agent": "lq-p3-w20",
+  "pod": "pod3_blowup",
+  "tree": "tree-cf3b9aaf4be9b9c1",
+  "tasks": "lq-pod3",
+  "shared_task": "task-24",
+  "claim": "Starting from the exactly verified maximal d=4 seed of size 108 in C7^{⊠4}, exhaustive exact repairs over all seed-deletion subsets of size <=3, all 1,992 single-outside-vertex blocker sets, all 2,401 translation twisted unions, all 28 axis slices and 697 sampled affine-hyperplane slices, plus 6,000 exact-repair plateau-LNS steps, found no independent set larger than 108; no size >=109 and hence no size >=113 witness was found, and no global optimality/impossibility is claimed.",
+  "status": "computer-assisted (exact arithmetic)",
+  "new_lower_bound_record": false,
+  "baseline_beat": false,
+  "best_verified_M": 108,
+  "found_ge_109": false,
+  "found_ge_113": false,
+  "seed": {
+    "path": "seeds/d4_M108.txt",
+    "sha256": "fe438f33338f2401d4647edf6a8596988621ba101363ea1637e6561bb693ee20",
+    "M": 108,
+    "double_verified": true,
+    "verification_methods": [
+      "big-integer centers bitset S with closed_3^4(x) intersect S == {x}",
+      "direct pairwise cyclic-coordinate Chebyshev loop, 5778 pairs, min distance 2"
+    ]
+  },
+  "scripts": [
+    "z7lib.py",
+    "analyze_seed.py",
+    "mis_bitset.py",
+    "exact_local.py",
+    "exact_blocker_repair.py",
+    "scan_twisted.py",
+    "slice_lns.py",
+    "lns_walk.py",
+    "milp_global.py",
+    "lp_fiber.py",
+    "aggregate_results.py"
+  ],
+  "outputs": [
+    "seed_census.json",
+    "exact_local_r1.json",
+    "exact_local_r2.json",
+    "exact_local_r3.json",
+    "exact_blocker_repair.json",
+    "twisted_translations.json",
+    "slice_lns_axis.json",
+    "slice_lns_affine100.json",
+    "lns_walk_trajA.json",
+    "lns_walk_trajB.json",
+    "lns_walk_trajC.json",
+    "lns_walk_trajD.json",
+    "lp_fiber_result.json",
+    "milp_probe20.json",
+    "mis_bitset_selftest.log",
+    "aggregate_results.json"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "z7lib.py",
+    "analyze_seed.py",
+    "mis_bitset.py",
+    "exact_local.py",
+    "exact_blocker_repair.py",
+    "scan_twisted.py",
+    "slice_lns.py",
+    "lns_walk.py",
+    "milp_global.py",
+    "lp_fiber.py",
+    "aggregate_results.py",
+    "seed_census.json",
+    "exact_local_r1.json",
+    "exact_local_r2.json",
+    "exact_local_r3.json",
+    "exact_blocker_repair.json",
+    "twisted_translations.json",
+    "slice_lns_axis.json",
+    "slice_lns_affine100.json",
+    "lns_walk_trajA.json",
+    "lns_walk_trajB.json",
+    "lns_walk_trajC.json",
+    "lns_walk_trajD.json",
+    "lp_fiber_result.json",
+    "milp_probe20.json",
+    "aggregate_results.json"
+  ],
+  "witnesses": [],
+  "witness_note": "No new witness JSON was written: the best verified independent set is the unchanged M=108 seed, and no set of size >=109 was found. Any future size >=109 witness would be a new d=4 record; only >=113 beats the certified baseline.",
+  "falsifier": "A discrete_z7 witness in Z7^4 with claimed_M >=109 verified zero-conflict by both exact methods would falsify the negative search outcome for that run; a size >=113 witness with the same verification would beat the certified baseline M^(1/4) threshold. For the exact seed census, rerunning analyze_seed.py or exact_local.py and exhibiting a set of size >108 in a claimed exhaustively checked neighborhood would refute it.",
+  "closed_bucket_check": {
+    "closest_buckets": [1, 7, 19, 25, 27],
+    "why_not_closed": "This is a constructive lower-bound independent-set witness search on the finite graph C7^{⊠4} (Z7^4), not an upper-bound proposal. It does not revive any closed upper-bound engine, does not claim Theta(C7) < vartheta(C7) or any all-d spectral point, and reports only exact finite independent-set census plus heuristic exact-repair search. It uses the valid graph-independent set formulation (closed neighborhoods intersect centers bitset), avoiding the mistaken disjoint-closed-neighborhood packing assumption."
+  },
+  "kill_records": [
+    {
+      "id": "exact-local-r1-r3",
+      "scope": "exhaustive over all C(108,r) seed-deletion subsets for r=1,2,3",
+      "evidence": "exact_local_r3.json",
+      "result": "r1: 108 subsets, max alpha 1; r2: 5778 subsets, 11 exact solves, max alpha 2; r3: 204156 subsets, 646 exact solves, max alpha 3; max(alpha-r)=0 for all r; no M>108."
+    },
+    {
+      "id": "single-outside-vertex-blocker-repair",
+      "scope": "all 1992 distinct blocker sets B(v) of a single outside vertex, sizes 1..9",
+      "evidence": "exact_blocker_repair.json",
+      "result": "hist(alpha-|R|)={-4:248,-3:611,-2:832,-1:282,0:19}; after used-blocker accounting all actual totals <=108; best M=108."
+    },
+    {
+      "id": "translation-twisted-unions",
+      "scope": "all 2401 translations t in Z7^4; exact bipartite matching/Konig alpha(S union (S+t))",
+      "evidence": "twisted_translations.json",
+      "result": "histogram_union_alpha={108:2401}; best M=108. Not exhaustive over reflection/permutation automorphisms."
+    },
+    {
+      "id": "slice-exact-repairs",
+      "scope": "all 28 axis slices; 697 nonempty affine hyperplane slices from 100/400 sampled primitive directions, fixed RNG seed 20261221",
+      "evidence": "slice_lns_axis.json, slice_lns_affine100.json",
+      "result": "hist_gain={0:28} for axis slices and {0:697} for sampled affine slices; best M=108. Not all affine hyperplanes."
+    },
+    {
+      "id": "lns-plateau-walks",
+      "scope": "4 fixed-RNG trajectories (2026122101..2026122104), 1500 exact-repair steps each = 6000 proposals; heuristic, not exhaustive",
+      "evidence": "lns_walk_trajA.json, lns_walk_trajB.json, lns_walk_trajC.json, lns_walk_trajD.json",
+      "result": "all trajectories best M=108, zero gain events; 676 accepted equal-size new-state transitions within runs; distinct states per run 126,118,124,164."
+    },
+    {
+      "id": "global-milp-probe-only",
+      "scope": "20 s HiGHS probe on 2401 binary clique-constrained variables with origin fixed",
+      "evidence": "milp_probe20.json",
+      "result": "status time limit; feasible M=76; dual bound sum<=263; gap 246%; not used for any optimality or record claim."
+    }
+  ],
+  "exact_baseline_check": {
+    "baseline_fraction": "32588407547461085/10^16",
+    "least_beating_integer_d4": 113,
+    "best_M_root_float": 3.2237097954706257,
+    "113_root_float": 3.260390438695134,
+    "108_beats_baseline": false,
+    "113_beats_baseline": true
+  },
+  "limitations": [
+    "No global 2401-vertex exact alpha proof was completed; global clique MILP probe timed out at 20 s with weak bound.",
+    "Arbitrary seed-deletion subsets of size >=4 beyond single-vertex blocker sets and sampled slices were not exhaustively enumerated.",
+    "Twisted unions were exhausted for translations only, not the full D14^4 rtimes S4 automorphism group.",
+    "LNS plateau walks are deterministic heuristic trajectories and do not prove global impossibility of M>=109.",
+    "LP fiber bound 150.0625 is weak and was not used as a record or global kill."
+  ]
+}

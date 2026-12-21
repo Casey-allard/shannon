@@ -1,0 +1,68 @@
+{
+  "agent": "lq-p2-w21",
+  "pod": "pod2_d5_push",
+  "round": 2,
+  "status": "numerical",
+  "claim": "Full-graph maximal-clique MILP/LP attack on alpha(C7^strong 5) targeting M=368. Exact compressed clique formulation with 16807 binary variables and 16807 clique rows of size 32 (537824 clique nonzeros). LP relaxation optimum is the exact rational uniform-clique bound 16807/32 = 525.21875 (HiGHS IPM optimal in 13.1s). Time-limited HiGHS MILP runs produced no feasible incumbent: presolve-on run stalled in presolve past its time limit; presolve-off 60s run ended status=Time limit reached with primal=inf, trivial dual bound max sum <=16565, 0 nodes. No M=368 witness found; no record claimed.",
+  "record_claimed": false,
+  "witness_found": false,
+  "model": {
+    "graph": "C7^strong 5 on Z_7^5",
+    "nvars": 16807,
+    "edges": 2033647,
+    "maximal_cliques": 16807,
+    "clique_size": 32,
+    "clique_nnz": 537824,
+    "total_rows": 16808,
+    "total_nnz": 554631,
+    "cardinality_row": "sum x_v >= 368",
+    "symmetry": "x_0 = 1; 242 neighbors of origin fixed to 0"
+  },
+  "lp_bound": {
+    "exact_rational": "16807/32 = 525.21875",
+    "solver": "scipy.optimize.linprog method=highs-ipm, HiGHS 1.12.0",
+    "status": "optimal",
+    "max_sum": 525.21875,
+    "elapsed_sec": 13.136
+  },
+  "milp_negative": {
+    "presolve_on": "HiGHS presolve remained running past ~260s wall after 180s time limit request; terminated; no incumbent/dual bound",
+    "presolve_off_60s": {
+      "status": "Time limit reached (status=1)",
+      "primal_bound": "inf / no incumbent",
+      "dual_bound_minimization": -16565,
+      "implied_trivial_max_sum_bound": 16565,
+      "nodes": 0,
+      "lp_iterations": 2474,
+      "elapsed_sec": 61.831
+    }
+  },
+  "scripts": [
+    "milp_clique_d5.py",
+    "solve_lp_ipm.py"
+  ],
+  "outputs": [
+    "milp_clique_lp_only.json",
+    "milp_clique_result.json",
+    "lp_ipm_result.json",
+    "captured_milp_lp.txt",
+    "captured_milp_run.txt",
+    "captured_milp_run_nopresolve.txt",
+    "captured_lp_ipm.txt"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "milp_clique_d5.py",
+    "solve_lp_ipm.py",
+    "milp_clique_lp_only.json",
+    "milp_clique_result.json",
+    "lp_ipm_result.json",
+    "captured_milp_lp.txt",
+    "captured_milp_run.txt",
+    "captured_milp_run_nopresolve.txt",
+    "captured_lp_ipm.txt"
+  ],
+  "falsifier": "No feasibility conclusion is claimed from time-limited MILP. A valid M>=368 witness would falsify the negative search narrative, but none was found; any such witness must pass tools/pod2_exact.py and campaign-root checks/verify_lower_and_quantum.py --witness.",
+  "avoided_closed_buckets": "Round-2 direct discrete Z_7^5 lower-bound search only; torus/lattice/Bragg and upper-bound buckets not pursued."
+}

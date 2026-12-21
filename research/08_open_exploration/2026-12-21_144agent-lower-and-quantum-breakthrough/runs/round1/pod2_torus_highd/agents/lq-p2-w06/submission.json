@@ -1,0 +1,148 @@
+{
+ "agent": "lq-p2-w06",
+ "pod": "pod2_torus_highd",
+ "tree": "tree-cf3b9aaf4be9b9c1",
+ "shared_task": "task-23",
+ "assignment": "continuous-torus packings in d=11,12,13,14 via direct products / block-structured lattices",
+ "claim": "Best exact direct-product continuous-torus packings obtainable from all currently verified lower-d blocks: d11 M=410306 (5+6: 367*1118), d12 M=1352762 (5+7: 367*3686), d13 M=4456481 (5+8: 367*12143), d14 M=14546412 (4+5+5: 108*367^2). All rates are BELOW the certified baseline 3.2588407547461085; none meets its threshold.",
+ "status": "computer-assisted (exact arithmetic)",
+ "exact_verified_M": {
+  "11": 410306,
+  "12": 1352762,
+  "13": 4456481,
+  "14": 14546412
+ },
+ "rate_float": {
+  "11": 3.238042416299781,
+  "12": 3.242911645231405,
+  "13": 3.2468402986188125,
+  "14": 3.24807029932235
+ },
+ "thresholds": {
+  "11": 440246,
+  "12": 1434689,
+  "13": 4675422,
+  "14": 15236456
+ },
+ "threshold_gap": {
+  "11": 29940,
+  "12": 81927,
+  "13": 218941,
+  "14": 690044
+ },
+ "meets_threshold": {
+  "11": false,
+  "12": false,
+  "13": false,
+  "14": false
+ },
+ "beats_certified_baseline": {
+  "11": false,
+  "12": false,
+  "13": false,
+  "14": false
+ },
+ "blocks_used": {
+  "d4": {
+   "M": 108,
+   "source": "seeds/d4_M108.txt",
+   "rate_float": 3.2237097954706257
+  },
+  "d5": {
+   "M": 367,
+   "source": "seeds/d5_M367.txt",
+   "rate_float": 3.257865966783516
+  },
+  "d6": {
+   "M": 1118,
+   "source": "seeds/d6_M1118.txt",
+   "rate_float": 3.2216149645731527
+  },
+  "d7": {
+   "M": 3686,
+   "source": "seeds/d7_M3686.txt",
+   "rate_float": 3.2322720320894334
+  },
+  "d8": {
+   "M": 12143,
+   "source": "seeds/d8_M12143.txt",
+   "rate_float": 3.2399682127669966
+  },
+  "lattice_only_blocks": {
+   "d1": 3,
+   "d2": 10,
+   "d3": 31,
+   "d4_cyclic": 105
+  }
+ },
+ "scripts": [
+  "w06_core.py",
+  "lattice_check.py",
+  "make_and_verify.py",
+  "verify_product_spec.py"
+ ],
+ "outputs": [
+  "outputs/best_products.json",
+  "outputs/verify_product_specs.json",
+  "outputs/verify_product_specs.log",
+  "outputs/verify_seeds.json",
+  "outputs/verify_blocks.json",
+  "outputs/verify_small_product_d7.json",
+  "outputs/verify_small_product_pod2exact.json",
+  "outputs/campaign_verifier_d7_product.json",
+  "outputs/campaign_verifier_d7_product.log",
+  "outputs/campaign_verifier_w14_blocks.json",
+  "outputs/campaign_verifier_w14_blocks.log",
+  "outputs/verify_w14_blocks_pod2exact.json",
+  "outputs/gap_sensitivity.json",
+  "outputs/run_make_and_verify.log",
+  "outputs/test_expander.log",
+  "outputs/test_expanded_d4_pod2exact.json",
+  "outputs/sha256_manifest.json"
+ ],
+ "files": [
+  "README.md",
+  "submission.json",
+  "w06_core.py",
+  "lattice_check.py",
+  "make_and_verify.py",
+  "verify_product_spec.py",
+  "outputs/product_spec_d11.json",
+  "outputs/product_spec_d12.json",
+  "outputs/product_spec_d13.json",
+  "outputs/product_spec_d14.json",
+  "outputs/witness_product_d7_M3670.json",
+  "work/blocks/d3_M31.json",
+  "work/blocks/d4_M105.json"
+ ],
+ "witnesses": {
+  "compact_product_specs": [
+   "outputs/product_spec_d11.json",
+   "outputs/product_spec_d12.json",
+   "outputs/product_spec_d13.json",
+   "outputs/product_spec_d14.json"
+  ],
+  "explicit_pipeline_validation": {
+   "file": "outputs/witness_product_d7_M3670.json",
+   "d": 7,
+   "M": 3670,
+   "kind": "continuous_torus",
+   "sha256": "aa4f178c6563795acd24dc27f4916be3a05aae46ef5ab2fd1d3ea280b126ea4d",
+   "tools_pod2_exact_ok": true,
+   "tools_min_sep": "1",
+   "campaign_verifier_status": "verified",
+   "campaign_verifier_pairs_checked": 6732615
+  }
+ },
+ "verification_evidence": {
+  "seeds_discrete": "tools/pod2_exact.py verify_discrete kdtree+pair+bitset for d4..d7; kdtree+bitset for d8; all ok=True (outputs/verify_seeds.json)",
+  "compact_specs": "verify_product_spec.py ok=True for all 4; factor sha256 + exact zero-conflict; exact d=sum, M=prod; exact Fraction(M) > baseline**d verdict False (outputs/verify_product_specs.json/.log)",
+  "harvested_w14_blocks": "d3 M31 min_sep 63/62, d4 M105 min_sep 1: tools/pod2_exact.py ok and checks/verify_lower_and_quantum.py --witness status verified (2/2)",
+  "no_float_certification": true
+ },
+ "falsifier": "Any exact witness beating the four thresholds, or an error in the product/embedding verification that would make the listed M's invalid; also any verified block with rate > baseline that changes the DP optimum. Currently none exists in this pod's exact artifacts as of finalization.",
+ "blockers": "All available exact blocks have rate below baseline (closest d5: 367 < 367.549, needs 368); geometric means stay below baseline. To cross thresholds need stronger blocks: d11 M5>=394 or M6>=1200; d12 M5>=390 or M7>=3910; d13 M5>=386 or M8>=12740; d14 M4>=114 or both M5>=376, at the fixed companion factors. Even d5=368 alone leaves all four best products below baseline.",
+ "closed_buckets_avoided": "Constructive lower-bound continuous-torus packing witnesses only; no upper-bound proposal; no closed Bucket 1-37 engine revived.",
+ "notes": "Large-M products delivered as compact generator spec + deterministic expander + exact algebraic verifier, as instructed; explicit JSON for M up to 200k supported by --write-json. No threshold beaten; results are honest best-product benchmarks. Structural context (lead/w13 lemma, independently checked by lead): half-grid rounding maps every valid continuous-torus packing in (R/(7/2)Z)^d to a zero-conflict Z_7^d code of the same M, so M_torus(d)=alpha(C7^{\\boxtimes d}); no continuous-torus product can beat the same-d discrete record. Finalized.",
+ "finalized": true
+}

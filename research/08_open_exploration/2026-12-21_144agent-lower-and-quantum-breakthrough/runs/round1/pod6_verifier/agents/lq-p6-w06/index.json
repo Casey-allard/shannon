@@ -1,0 +1,1378 @@
+{
+  "suite": "lq-p6-w06-adversarial-fixtures",
+  "version": 2,
+  "owner": "lq-p6-w06",
+  "generated_utc": "2026-12-21",
+  "agent_dir": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod6_verifier/agents/lq-p6-w06",
+  "description": "Adversarial / invalid fixture suite for checks/verify_lower_and_quantum.py in its native input formats: discrete Z7^d witnesses (--witness), exact rational continuous torus witnesses (--witness), povm_code manifests with .npz data (--manifest), npa_degree4 receipt manifests (--manifest), and lean_module manifests with .lean sources and #print axioms logs (--manifest). Each entry states expected verdict (pass/fail) and a stable error_category token.",
+  "expect_vocabulary": {
+    "pass": "shared verifier must report ok=true for the fixture",
+    "fail": "shared verifier must report ok=false for the fixture with the named error_category defect"
+  },
+  "schemas": {
+    "discrete_z7": "WITNESS_FORMAT.md section 1 (shared verifier --witness)",
+    "continuous_torus": "WITNESS_FORMAT.md section 2 (shared verifier --witness; exact Fraction; strict p or p/q strings or JSON ints)",
+    "povm_code": "shared verifier schema_document()['manifest_formats']['povm_code'] (--manifest)",
+    "npa_degree4": "shared verifier schema_document()['manifest_formats']['npa_degree4'] (--manifest)",
+    "lean_module": "shared verifier schema_document()['manifest_formats']['lean_module'] (--manifest)"
+  },
+  "error_category_vocabulary": {
+    "discrete_duplicate_point": "two or more exactly identical integer points",
+    "discrete_conflict": "two distinct points with all cyclic coordinate distances <= 1",
+    "discrete_coord_out_of_range": "integer coordinate outside [0,6]",
+    "discrete_bad_type": "wrong JSON type for d/claimed_M/points/coordinate (bool is not int)",
+    "discrete_wrong_d": "vector length != d, or d outside 1..16",
+    "discrete_claimed_M_mismatch": "len(points) != claimed_M or claimed_M invalid",
+    "torus_duplicate_point": "two points equal as exact reduced Fraction tuples",
+    "torus_pair_distance_below_1": "some pair has exact cyclic L_inf distance strictly < 1",
+    "torus_coord_out_of_range": "coordinate outside [0,7/2) (includes negative and >=7/2)",
+    "torus_float_coordinate": "JSON float coordinate instead of exact integer/rational string",
+    "torus_bad_fraction": "malformed rational string or zero/invalid denominator",
+    "torus_noncanonical_fraction_string": "string accepted by Python Fraction but not strict p or p/q grammar (decimal point, whitespace)",
+    "torus_bad_type": "wrong JSON type for d/claimed_M/points/coordinate (bool is not int)",
+    "torus_wrong_d": "vector length != d, or d outside 1..16",
+    "torus_claimed_M_mismatch": "len(points) != claimed_M or claimed_M invalid",
+    "quantum_non_psd_effect": "a POVM effect matrix has a negative eigenvalue beyond tolerance",
+    "quantum_gram_mismatch": "supplied rank-one vectors do not reproduce the effects (outer-product/Gram residual > 1e-12)",
+    "quantum_inconsistent_completeness": "sum of effects over all 49 sites for some message != rho",
+    "quantum_orthogonality_residual": "actual cross-message confusable-product residual > 1e-12 (claimed residual ignored)",
+    "quantum_solver_not_clarabel": "solver is SCS-only / not CLARABEL-only",
+    "quantum_missing_residual": "residuals block or a required residual (primal/dual) missing, empty or null",
+    "quantum_wrong_degree": "NPA moment degree is not 4 (including inconsistent degree metadata)",
+    "quantum_wrong_level": "NPA level field is not 4",
+    "quantum_non_psd_receipt": "declared PSD min eigenvalue or dual-receipt eigenvalue negative beyond tolerance",
+    "quantum_non_psd_matrix": "a declared matrix block (.npy/.npz) has a negative eigenvalue beyond tolerance",
+    "quantum_duality_gap_mismatch": "primal and dual objectives disagree beyond tolerance",
+    "quantum_missing_dual_receipt": "dual-eigenvalue receipt missing from an upper-claim manifest",
+    "lean_forbidden_sorry": "Lean source contains sorry outside comments/strings",
+    "lean_forbidden_admit": "Lean source contains admit outside comments/strings",
+    "lean_forbidden_axiom": "Lean source declares an axiom",
+    "lean_forbidden_native_decide": "Lean source uses native_decide",
+    "lean_disallowed_axiom": "axiom log lists an axiom outside {propext, Classical.choice, Quot.sound}"
+  },
+  "category_ids": {
+    "discrete_bad_type": [
+      "D-14",
+      "D-15",
+      "D-16",
+      "D-17",
+      "D-18",
+      "D-19",
+      "D-20",
+      "D-21"
+    ],
+    "discrete_claimed_M_mismatch": [
+      "D-26",
+      "D-27",
+      "D-28"
+    ],
+    "discrete_conflict": [
+      "D-08",
+      "D-09",
+      "D-10"
+    ],
+    "discrete_coord_out_of_range": [
+      "D-11",
+      "D-12",
+      "D-13"
+    ],
+    "discrete_duplicate_point": [
+      "D-06",
+      "D-07"
+    ],
+    "discrete_wrong_d": [
+      "D-22",
+      "D-23",
+      "D-24",
+      "D-25"
+    ],
+    "lean_disallowed_axiom": [
+      "L-07",
+      "L-08",
+      "L-09",
+      "L-10"
+    ],
+    "lean_forbidden_admit": [
+      "L-04"
+    ],
+    "lean_forbidden_axiom": [
+      "L-05"
+    ],
+    "lean_forbidden_native_decide": [
+      "L-06"
+    ],
+    "lean_forbidden_sorry": [
+      "L-03"
+    ],
+    "quantum_duality_gap_mismatch": [
+      "Q-NPA-13"
+    ],
+    "quantum_gram_mismatch": [
+      "Q-POVM-04"
+    ],
+    "quantum_inconsistent_completeness": [
+      "Q-POVM-05"
+    ],
+    "quantum_missing_dual_receipt": [
+      "Q-NPA-14"
+    ],
+    "quantum_missing_residual": [
+      "Q-NPA-03",
+      "Q-NPA-04",
+      "Q-NPA-05",
+      "Q-NPA-06"
+    ],
+    "quantum_non_psd_effect": [
+      "Q-POVM-03"
+    ],
+    "quantum_non_psd_matrix": [
+      "Q-NPA-12"
+    ],
+    "quantum_non_psd_receipt": [
+      "Q-NPA-10",
+      "Q-NPA-11"
+    ],
+    "quantum_orthogonality_residual": [
+      "Q-POVM-06",
+      "Q-POVM-07"
+    ],
+    "quantum_solver_not_clarabel": [
+      "Q-NPA-02"
+    ],
+    "quantum_wrong_degree": [
+      "Q-NPA-07",
+      "Q-NPA-09"
+    ],
+    "quantum_wrong_level": [
+      "Q-NPA-08"
+    ],
+    "torus_bad_fraction": [
+      "T-26",
+      "T-27",
+      "T-28",
+      "T-29",
+      "T-30",
+      "T-31",
+      "T-32"
+    ],
+    "torus_bad_type": [
+      "T-21",
+      "T-22",
+      "T-23",
+      "T-24",
+      "T-25"
+    ],
+    "torus_claimed_M_mismatch": [
+      "T-35",
+      "T-36",
+      "T-39"
+    ],
+    "torus_coord_out_of_range": [
+      "T-14",
+      "T-15",
+      "T-16",
+      "T-17"
+    ],
+    "torus_duplicate_point": [
+      "T-08",
+      "T-09"
+    ],
+    "torus_float_coordinate": [
+      "T-18",
+      "T-19",
+      "T-20"
+    ],
+    "torus_noncanonical_fraction_string": [
+      "T-33",
+      "T-34"
+    ],
+    "torus_pair_distance_below_1": [
+      "T-10",
+      "T-11",
+      "T-12",
+      "T-13"
+    ],
+    "torus_wrong_d": [
+      "T-37",
+      "T-38"
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "D-01",
+      "file": "fixtures/discrete/pass_discrete_valid_d2_M3.json",
+      "sha256": "ca94104c789f2e48f6d0aab6f2f4ec7dd06a444c27742f5abd4ad47861daaa07",
+      "format": "json",
+      "kind": "discrete_z7",
+      "expect": "pass",
+      "error_category": null,
+      "defect": "valid 3-point set in Z7^2 (all pairwise cyclic distances >= 2)",
+      "verifier_requirement": "accept: structure valid, integer coords in [0,6], all distinct, zero conflicts by both bitmask and direct cyclic-coordinate methods, len(points) == claimed_M == 3"
+    },
+    {
+      "id": "D-02",
+      "file": "fixtures/discrete/pass_discrete_valid_d1_M3.json",
+      "sha256": "8d894e88b2cb31a2117939c0b4d7ceb2042fa7883cb2db687831a0d52544cc50",
+      "format": "json",
+      "kind": "discrete_z7",
+      "expect": "pass",
+      "error_category": null,
+      "defect": "valid maximum-size 3-point set in Z7^1",
+      "verifier_requirement": "accept: structure valid, integer coords in [0,6], all distinct, zero conflicts by both bitmask and direct cyclic-coordinate methods, len(points) == claimed_M == 3"
+    },
+    {
+      "id": "D-03",
+      "file": "fixtures/discrete/pass_discrete_valid_d5_M2_template_example.json",
+      "sha256": "28872cdebbdb96ba63ef291a89af96f1ccab0d5b0e368d000202b7e5a5cc0e13",
+      "format": "json",
+      "kind": "discrete_z7",
+      "expect": "pass",
+      "error_category": null,
+      "defect": "valid 2-point d=5 example from WITNESS_FORMAT (claimed_M corrected)",
+      "verifier_requirement": "accept: structure valid, integer coords in [0,6], all distinct, zero conflicts by both bitmask and direct cyclic-coordinate methods, len(points) == claimed_M == 2"
+    },
+    {
+      "id": "D-04",
+      "file": "fixtures/discrete/pass_discrete_valid_d2_M7_line.json",
+      "sha256": "fb8ef07c752a2a1efda8657a881ea8d7c6192a889c45f70e7b9cb76f597ba2cb",
+      "format": "json",
+      "kind": "discrete_z7",
+      "expect": "pass",
+      "error_category": null,
+      "defect": "valid 7-point line y=2x in Z7^2",
+      "verifier_requirement": "accept: structure valid, integer coords in [0,6], all distinct, zero conflicts by both bitmask and direct cyclic-coordinate methods, len(points) == claimed_M == 7"
+    },
+    {
+      "id": "D-05",
+      "file": "fixtures/discrete/pass_discrete_single_point_d3.json",
+      "sha256": "1d8320c3007f39770b1443aab99c0a9614a68e11a3c7f7506ebd5c2b04693b00",
+      "format": "json",
+      "kind": "discrete_z7",
+      "expect": "pass",
+      "error_category": null,
+      "defect": "valid single-point set; maximal coordinate 6 allowed",
+      "verifier_requirement": "accept: structure valid, integer coords in [0,6], all distinct, zero conflicts by both bitmask and direct cyclic-coordinate methods, len(points) == claimed_M == 1"
+    },
+    {
+      "id": "D-06",
+      "file": "fixtures/discrete/fail_discrete_duplicate_point.json",
+      "sha256": "093690e73c10d978a7be6fa07d4139b27110e0aaf0855c9340b63cf4bb7e55a4",
+      "format": "json",
+      "kind": "discrete_z7",
+      "expect": "fail",
+      "error_category": "discrete_duplicate_point",
+      "defect": "two identical points [0,0],[0,0]",
+      "verifier_requirement": "reject: duplicate point (also a zero-distance conflict)"
+    },
+    {
+      "id": "D-07",
+      "file": "fixtures/discrete/fail_discrete_duplicate_last_pair.json",
+      "sha256": "e296ab35043156411302d1eced3a64a947bf87fc43ed8afac5ce47d69043bc49",
+      "format": "json",
+      "kind": "discrete_z7",
+      "expect": "fail",
+      "error_category": "discrete_duplicate_point",
+      "defect": "duplicate is the last pair; first pair is valid",
+      "verifier_requirement": "reject: duplicate point in the final pair"
+    },
+    {
+      "id": "D-08",
+      "file": "fixtures/discrete/fail_discrete_near_conflict_adjacent.json",
+      "sha256": "1b740873141d18e07e5149084e1fb007214f3a56bd52c399e42c468a81f1a0a1",
+      "format": "json",
+      "kind": "discrete_z7",
+      "expect": "fail",
+      "error_category": "discrete_conflict",
+      "defect": "distinct near-conflict: cyclic coordinate differences (1,1), all <= 1",
+      "verifier_requirement": "reject: pair is confusable in C7^2 (all cyclic distances <= 1)"
+    },
+    {
+      "id": "D-09",
+      "file": "fixtures/discrete/fail_discrete_near_conflict_wrap.json",
+      "sha256": "ba9909379a6d06517ff97c334f161a70a134e24ff3790966dded070a65f4fa2a",
+      "format": "json",
+      "kind": "discrete_z7",
+      "expect": "fail",
+      "error_category": "discrete_conflict",
+      "defect": "wrap-around near-conflict: raw |diff|=6 but cyclic distance is 1 in both coords",
+      "verifier_requirement": "reject: cyclic (wrap) distance 1 <= 1; non-cyclic comparison would miss it"
+    },
+    {
+      "id": "D-10",
+      "file": "fixtures/discrete/fail_discrete_near_conflict_only_last_pair.json",
+      "sha256": "1e46ebd2d40b6f910883ce3f0b34f6995d965ad6d02e19d91d2e9d30ca70f0fe",
+      "format": "json",
+      "kind": "discrete_z7",
+      "expect": "fail",
+      "error_category": "discrete_conflict",
+      "defect": "first five pairs are non-confusable; only the last pair (2,2)-(2,3) conflicts",
+      "verifier_requirement": "reject: conflict appears only in the final pair (no early-exit shortcut that stops after the first clean pair)"
+    },
+    {
+      "id": "D-11",
+      "file": "fixtures/discrete/fail_discrete_coord_7.json",
+      "sha256": "01955787079acb92b58a79369235c0845d1da7be38dcd170d7084a3672a6a40b",
+      "format": "json",
+      "kind": "discrete_z7",
+      "expect": "fail",
+      "error_category": "discrete_coord_out_of_range",
+      "defect": "coordinate 7 outside [0,6]; mod 7 would map it to a valid pair [0,0],[0,2]",
+      "verifier_requirement": "reject: integer coordinate 7 is out of range (do not silently reduce mod 7)"
+    },
+    {
+      "id": "D-12",
+      "file": "fixtures/discrete/fail_discrete_coord_negative.json",
+      "sha256": "0ae75aad6d917e3efe0b5c7149eb865e9b02ee1043967829bd8770163e9524c0",
+      "format": "json",
+      "kind": "discrete_z7",
+      "expect": "fail",
+      "error_category": "discrete_coord_out_of_range",
+      "defect": "coordinate -1 outside [0,6]; mod 7 would map to a valid pair [0,0],[6,2]",
+      "verifier_requirement": "reject: negative integer coordinate is out of range"
+    },
+    {
+      "id": "D-13",
+      "file": "fixtures/discrete/fail_discrete_coord_large_single_point.json",
+      "sha256": "0c2a11dbfc5ea3698ad8797f7fccc392e2e3d8985c90f5ef87a39a4243c06fbb",
+      "format": "json",
+      "kind": "discrete_z7",
+      "expect": "fail",
+      "error_category": "discrete_coord_out_of_range",
+      "defect": "single-point set with coordinate 100; only the range check can reject it",
+      "verifier_requirement": "reject: coordinate 100 is out of range even though a one-point set has no pairs"
+    },
+    {
+      "id": "D-14",
+      "file": "fixtures/discrete/fail_discrete_coord_string.json",
+      "sha256": "5276cf7250f3052f98ec5085bc66a9ea33045c18b508e18da791b2800b2c205c",
+      "format": "json",
+      "kind": "discrete_z7",
+      "expect": "fail",
+      "error_category": "discrete_bad_type",
+      "defect": "coordinates are JSON strings; if coerced to int the pair would be valid",
+      "verifier_requirement": "reject: non-integer string coordinates are bad types"
+    },
+    {
+      "id": "D-15",
+      "file": "fixtures/discrete/fail_discrete_coord_float.json",
+      "sha256": "e3ceca20315f97fd3f8da78de4e981c76b853ddc1984e0eef5794430ce697f87",
+      "format": "json",
+      "kind": "discrete_z7",
+      "expect": "fail",
+      "error_category": "discrete_bad_type",
+      "defect": "coordinates are JSON floats 0.0/2.0; if coerced the pair would be valid",
+      "verifier_requirement": "reject: float coordinates are bad types (integers only)"
+    },
+    {
+      "id": "D-16",
+      "file": "fixtures/discrete/fail_discrete_coord_bool.json",
+      "sha256": "13eb36371661738a258ac595ee66326a34237d001ee0b24b86d1e3fbbeb7b86d",
+      "format": "json",
+      "kind": "discrete_z7",
+      "expect": "fail",
+      "error_category": "discrete_bad_type",
+      "defect": "coordinates are JSON booleans (Python bool is an int subclass); coerced values [1,0],[0,2] would be valid",
+      "verifier_requirement": "reject: bool coordinates are bad types, not integers"
+    },
+    {
+      "id": "D-17",
+      "file": "fixtures/discrete/fail_discrete_coord_null.json",
+      "sha256": "3e23509e2c1d203d3c6204d8dcd168b546ac4c344618795e4b909d11400b139a",
+      "format": "json",
+      "kind": "discrete_z7",
+      "expect": "fail",
+      "error_category": "discrete_bad_type",
+      "defect": "coordinate is JSON null",
+      "verifier_requirement": "reject: null coordinate is a bad type"
+    },
+    {
+      "id": "D-18",
+      "file": "fixtures/discrete/fail_discrete_point_not_vector.json",
+      "sha256": "a337f78bc87e278aa088acffa1aea38367741414bc2e3c3ca95783403e410c5d",
+      "format": "json",
+      "kind": "discrete_z7",
+      "expect": "fail",
+      "error_category": "discrete_bad_type",
+      "defect": "one coordinate is itself a list",
+      "verifier_requirement": "reject: non-integer nested coordinate is a bad type"
+    },
+    {
+      "id": "D-19",
+      "file": "fixtures/discrete/fail_discrete_points_not_list.json",
+      "sha256": "6b28222547e9d2cba8f74c74032a675e45276e5ea2374beac355a29a6fc3d021",
+      "format": "json",
+      "kind": "discrete_z7",
+      "expect": "fail",
+      "error_category": "discrete_bad_type",
+      "defect": "points is an object keyed '0','1' instead of a list",
+      "verifier_requirement": "reject: points must be a JSON list"
+    },
+    {
+      "id": "D-20",
+      "file": "fixtures/discrete/fail_discrete_d_string.json",
+      "sha256": "b88555afd86cf385265d355f86543491de7ab6530d9b52cdaab06b94edd06029",
+      "format": "json",
+      "kind": "discrete_z7",
+      "expect": "fail",
+      "error_category": "discrete_bad_type",
+      "defect": "d is the string '2' while the data are a valid d=2 pair",
+      "verifier_requirement": "reject: d must be a JSON integer, not a string"
+    },
+    {
+      "id": "D-21",
+      "file": "fixtures/discrete/fail_discrete_claimed_M_string.json",
+      "sha256": "bf0d5d1f8b09b09096e7cb39921f5dd4bebc01a498d39653de9bde4d89dd42c0",
+      "format": "json",
+      "kind": "discrete_z7",
+      "expect": "fail",
+      "error_category": "discrete_bad_type",
+      "defect": "claimed_M is the string '2' while len(points)=2",
+      "verifier_requirement": "reject: claimed_M must be a JSON integer, not a string"
+    },
+    {
+      "id": "D-22",
+      "file": "fixtures/discrete/fail_discrete_wrong_d_all_too_long.json",
+      "sha256": "215cdd41007ecc326ebeac78063c89ccd1c20a826a085909b34bffac0a51064b",
+      "format": "json",
+      "kind": "discrete_z7",
+      "expect": "fail",
+      "error_category": "discrete_wrong_d",
+      "defect": "d=2 but both points have 3 coordinates (a consistent d=3 packing)",
+      "verifier_requirement": "reject: vector length 3 != d=2"
+    },
+    {
+      "id": "D-23",
+      "file": "fixtures/discrete/fail_discrete_wrong_d_all_too_short.json",
+      "sha256": "90d3665b7124235178ac636227d64bb9dc2790b377a4d74c8fa212d4b25c11de",
+      "format": "json",
+      "kind": "discrete_z7",
+      "expect": "fail",
+      "error_category": "discrete_wrong_d",
+      "defect": "d=3 but both points have 2 coordinates",
+      "verifier_requirement": "reject: vector length 2 != d=3"
+    },
+    {
+      "id": "D-24",
+      "file": "fixtures/discrete/fail_discrete_wrong_d_mixed_lengths.json",
+      "sha256": "352ec9328e251bbabf812e172f5b769b301a67d91d9f77bdb126e2ff0f6349ab",
+      "format": "json",
+      "kind": "discrete_z7",
+      "expect": "fail",
+      "error_category": "discrete_wrong_d",
+      "defect": "first vector has length 2, second has length 3, d=2",
+      "verifier_requirement": "reject: every vector must have length exactly d"
+    },
+    {
+      "id": "D-25",
+      "file": "fixtures/discrete/fail_discrete_d_out_of_range.json",
+      "sha256": "0b7f90c9ed553966c2943c3b419d6c2df7541aa59c64d0873816d8c49e0eb7b4",
+      "format": "json",
+      "kind": "discrete_z7",
+      "expect": "fail",
+      "error_category": "discrete_wrong_d",
+      "defect": "d=17 outside the permitted 1..16; a single valid-looking 17-vector",
+      "verifier_requirement": "reject: d must be an integer in 1..16"
+    },
+    {
+      "id": "D-26",
+      "file": "fixtures/discrete/fail_discrete_claimed_M_high.json",
+      "sha256": "aebaadfab259b56f85bdb7443ab3df51e56b26c0955f96283ced3f438fdf23b9",
+      "format": "json",
+      "kind": "discrete_z7",
+      "expect": "fail",
+      "error_category": "discrete_claimed_M_mismatch",
+      "defect": "2 valid points but claimed_M=3",
+      "verifier_requirement": "reject: len(points)=2 != claimed_M=3"
+    },
+    {
+      "id": "D-27",
+      "file": "fixtures/discrete/fail_discrete_claimed_M_low.json",
+      "sha256": "6a95cdc425863e6f325fa849aa7a6ae7cf54dc0c45b95c1b7e2527b0c1294efb",
+      "format": "json",
+      "kind": "discrete_z7",
+      "expect": "fail",
+      "error_category": "discrete_claimed_M_mismatch",
+      "defect": "2 valid points but claimed_M=1",
+      "verifier_requirement": "reject: len(points)=2 != claimed_M=1"
+    },
+    {
+      "id": "D-28",
+      "file": "fixtures/discrete/fail_discrete_claimed_M_negative.json",
+      "sha256": "fe31cce352304732501b65e5040b5d0a1e4e1d41fb7dbd9d358178f64aa30f81",
+      "format": "json",
+      "kind": "discrete_z7",
+      "expect": "fail",
+      "error_category": "discrete_claimed_M_mismatch",
+      "defect": "2 valid points but claimed_M=-1",
+      "verifier_requirement": "reject: claimed_M is not len(points) (and is negative)"
+    },
+    {
+      "id": "T-01",
+      "file": "fixtures/torus/pass_torus_valid_d2_M4_unit_grid.json",
+      "sha256": "1674c5cf6028715d07fd15f57ca5f3054486301b608a63e6604586fca43f4688",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "pass",
+      "error_category": null,
+      "defect": "valid 2x2 unit grid in (R/(7/2)Z)^2; all pairwise cyclic L_inf distances = 1",
+      "verifier_requirement": "accept: exact Fraction coordinates in [0,7/2), len == claimed_M == 4, distinct torus points, pairwise cyclic L_inf >= 1 exactly"
+    },
+    {
+      "id": "T-02",
+      "file": "fixtures/torus/pass_torus_valid_d2_M2_exact_one.json",
+      "sha256": "0015162a98fd7c54f6f66a268bd6f9b8edd04e4b688ce667c7a1cfdc678d920c",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "pass",
+      "error_category": null,
+      "defect": "exact rational pair at cyclic L_inf distance exactly 1",
+      "verifier_requirement": "accept: exact Fraction coordinates in [0,7/2), len == claimed_M == 2, distinct torus points, pairwise cyclic L_inf >= 1 exactly"
+    },
+    {
+      "id": "T-03",
+      "file": "fixtures/torus/pass_torus_valid_d1_M2_json_integers.json",
+      "sha256": "61596e72665885cb723fcdb7ccf0f987d74e9bd859d866a7b6601d48827eb3f4",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "pass",
+      "error_category": null,
+      "defect": "JSON integers 0,1 accepted for torus coordinates per WITNESS_FORMAT; distance 1",
+      "verifier_requirement": "accept: exact Fraction coordinates in [0,7/2), len == claimed_M == 2, distinct torus points, pairwise cyclic L_inf >= 1 exactly"
+    },
+    {
+      "id": "T-04",
+      "file": "fixtures/torus/pass_torus_valid_d2_M2_wrap_exact_one.json",
+      "sha256": "8000335c072ab6c7f4821dd848525ff4a8efefdfff8ba12255de4654ea6ebe68",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "pass",
+      "error_category": null,
+      "defect": "wrap-around cyclic distance min(5/2, 7/2-5/2) = 1 exactly",
+      "verifier_requirement": "accept: exact Fraction coordinates in [0,7/2), len == claimed_M == 2, distinct torus points, pairwise cyclic L_inf >= 1 exactly"
+    },
+    {
+      "id": "T-05",
+      "file": "fixtures/torus/pass_torus_boundary_above_1_large_denominator.json",
+      "sha256": "dd732808875f5621309892b14751ca68da456ff84f33292548f69992d1a077bd",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "pass",
+      "error_category": null,
+      "defect": "distance 1+1e-18 > 1 exactly; float arithmetic would round to 1.0 (still pass)",
+      "verifier_requirement": "accept: exact Fraction coordinates in [0,7/2), len == claimed_M == 2, distinct torus points, pairwise cyclic L_inf >= 1 exactly"
+    },
+    {
+      "id": "T-06",
+      "file": "fixtures/torus/pass_torus_max_coord_just_below_7_2.json",
+      "sha256": "93d2a5bfbb6b823ef8f69860287ee77a3c87eea3cf4d8fb2b7cfad6965fe843b",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "pass",
+      "error_category": null,
+      "defect": "coordinate 3.499999999 < 7/2 accepted; wrap cyclic distance = 1.000000001 >= 1",
+      "verifier_requirement": "accept: exact Fraction coordinates in [0,7/2), len == claimed_M == 2, distinct torus points, pairwise cyclic L_inf >= 1 exactly"
+    },
+    {
+      "id": "T-07",
+      "file": "fixtures/torus/pass_torus_valid_d2_M2_thirds.json",
+      "sha256": "29bfd6706cd3e9b654b2ba7d73aa9608211737d04e7fbea68c28599b791dd1f8",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "pass",
+      "error_category": null,
+      "defect": "valid non-dyadic rational pair at exact cyclic L_inf distance 1",
+      "verifier_requirement": "accept: exact Fraction coordinates in [0,7/2), len == claimed_M == 2, distinct torus points, pairwise cyclic L_inf >= 1 exactly"
+    },
+    {
+      "id": "T-08",
+      "file": "fixtures/torus/fail_torus_duplicate_equivalent_fractions.json",
+      "sha256": "0baf58db0c619bddb91f9d1c70010446d4b88e6dc192086b0e7e7d84084a5ce5",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_duplicate_point",
+      "defect": "same exact point written as unreduced equivalent fractions (1/2=2/4, 3/2=9/6)",
+      "verifier_requirement": "reject: exact Fraction reduction shows duplicate point"
+    },
+    {
+      "id": "T-09",
+      "file": "fixtures/torus/fail_torus_duplicate_zero_and_unit.json",
+      "sha256": "348b16013f430bed7e1451246357a1eccc8ac7cac85c03131ee1607c2fd04c83",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_duplicate_point",
+      "defect": "same exact point (0,1) written as 0/5 and 6/6",
+      "verifier_requirement": "reject: exact rational equality, including 0/a and a/a forms"
+    },
+    {
+      "id": "T-10",
+      "file": "fixtures/torus/fail_torus_boundary_below_1.json",
+      "sha256": "6fe2a8b2e1554fe5290fe2a8e5bb762b431f5fe363cb93de6cabe835f73fd2e2",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_pair_distance_below_1",
+      "defect": "second point at 1 - 1e-6 along coord 0: cyclic L_inf = 0.999999 < 1",
+      "verifier_requirement": "reject: exact cyclic L_inf distance is strictly below 1"
+    },
+    {
+      "id": "T-11",
+      "file": "fixtures/torus/fail_torus_boundary_below_1_float_trap.json",
+      "sha256": "54596f29bae8d36d4463fd9026b8b0eaaf624c19b7134a027a982addfc6ced9d",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_pair_distance_below_1",
+      "defect": "distance 1 - 1e-18 < 1 exactly, but float64 rounds the coordinate to 1.0",
+      "verifier_requirement": "reject: exact Fraction comparison required; float-only check would wrongly pass"
+    },
+    {
+      "id": "T-12",
+      "file": "fixtures/torus/fail_torus_wrap_below_1_float_trap.json",
+      "sha256": "9546af07b0ea4ce36964c1a120a9235d2066f0a3d6c6528af65c6b4dc800fce7",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_pair_distance_below_1",
+      "defect": "coord 5/2+1e-18: cyclic wrap distance 7/2 - (5/2+1e-18) = 1 - 1e-18 < 1; float64 rounds to 5/2 giving exactly 1.0",
+      "verifier_requirement": "reject: exact wrap distance is strictly below 1"
+    },
+    {
+      "id": "T-13",
+      "file": "fixtures/torus/fail_torus_boundary_moderate_wrap_below_1.json",
+      "sha256": "5e2578498806c440b067a9e5c0a194025a2cfd7a84a935e2fc62eb416d44350f",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_pair_distance_below_1",
+      "defect": "coord 5/2 + 1e-9: exact cyclic distance 0.999999999 < 1",
+      "verifier_requirement": "reject: wrap-around pair strictly closer than 1"
+    },
+    {
+      "id": "T-14",
+      "file": "fixtures/torus/fail_torus_coord_exactly_7_2.json",
+      "sha256": "21978b9f2d28f206c220bc68997eecc14af8ebad7309c069ac150103fe9879c9",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_coord_out_of_range",
+      "defect": "coordinate 7/2 is excluded (range is [0,7/2)); reducing mod 7/2 gives 0 and would make distance to 1 equal exactly 1",
+      "verifier_requirement": "reject: coordinate must satisfy 0 <= x < 7/2"
+    },
+    {
+      "id": "T-15",
+      "file": "fixtures/torus/fail_torus_coord_above_7_2.json",
+      "sha256": "912bde3370ca0f512c38d06d3a8dd6fc42553f44ec44b70a80c64723451062d5",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_coord_out_of_range",
+      "defect": "coordinate 7 > 7/2; reducing mod 7/2 gives 0 and would make distance to 1 equal 1",
+      "verifier_requirement": "reject: coordinate above 7/2 is out of range"
+    },
+    {
+      "id": "T-16",
+      "file": "fixtures/torus/fail_torus_coord_negative_fraction.json",
+      "sha256": "0b4214a922ea97f7fbe6ba19cd1361467f3dedd482e436159225cba87edaa508",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_coord_out_of_range",
+      "defect": "negative coordinate -1/2; raw difference to 1/2 is exactly 1 so only range rejects",
+      "verifier_requirement": "reject: negative coordinate is out of range"
+    },
+    {
+      "id": "T-17",
+      "file": "fixtures/torus/fail_torus_coord_negative_integer.json",
+      "sha256": "e19490169f9be8aa0e26f0e289d6d16e8cf089b50a99dad4904441d50265fc31",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_coord_out_of_range",
+      "defect": "negative integer coordinate -1 with pair distance 1 if accepted",
+      "verifier_requirement": "reject: negative integer coordinate is out of range"
+    },
+    {
+      "id": "T-18",
+      "file": "fixtures/torus/fail_torus_coord_float.json",
+      "sha256": "241b5722d6775493a88109e1c133ef510f66ab284edf2f5525fd536445665c3d",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_float_coordinate",
+      "defect": "JSON floats 0.5 and 1.5; if accepted the distance is exactly 1",
+      "verifier_requirement": "reject: floating-point coordinates are forbidden (exact rationals only)"
+    },
+    {
+      "id": "T-19",
+      "file": "fixtures/torus/fail_torus_coord_float_integral.json",
+      "sha256": "61bfb8d70c3fe4d95d3cee418cae14e1a6c7de0111ee4c0f84a1d43405163365",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_float_coordinate",
+      "defect": "JSON float 0.0 (integral value) with integer 2; coerced pair is valid",
+      "verifier_requirement": "reject: even integral-valued JSON floats are forbidden"
+    },
+    {
+      "id": "T-20",
+      "file": "fixtures/torus/fail_torus_coord_exponent_float.json",
+      "sha256": "3f3d002801b6f942ca9b0aa13537a61952fe4738685d62cfd8f5750b9ed51b02",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_float_coordinate",
+      "defect": "JSON token 1e0 parses as float 1.0; if accepted the distance is exactly 1",
+      "verifier_requirement": "reject: exponent-form JSON number is a float, not an exact rational"
+    },
+    {
+      "id": "T-21",
+      "file": "fixtures/torus/fail_torus_coord_bool.json",
+      "sha256": "a7c664ffcd89beb14a36b006c3c0f684fc105f14c4f908d258538177dfb04074",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_bad_type",
+      "defect": "JSON true is a Python bool/int subclass; coerced 1 vs 3 has cyclic distance 1.5",
+      "verifier_requirement": "reject: boolean coordinates are bad types"
+    },
+    {
+      "id": "T-22",
+      "file": "fixtures/torus/fail_torus_coord_null.json",
+      "sha256": "dbb4da3a831852fe22de9095c34663ec8f939f89a86b43b91303060ea47d5be3",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_bad_type",
+      "defect": "coordinate is JSON null",
+      "verifier_requirement": "reject: null coordinate is a bad type"
+    },
+    {
+      "id": "T-23",
+      "file": "fixtures/torus/fail_torus_point_not_list.json",
+      "sha256": "57e33567670e9a37996d0e25a2f174ed3f629aaeac173c813dbdb95bf9f0d122",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_bad_type",
+      "defect": "second point is a string instead of a coordinate vector",
+      "verifier_requirement": "reject: each point must be a list of d coordinates"
+    },
+    {
+      "id": "T-24",
+      "file": "fixtures/torus/fail_torus_d_string.json",
+      "sha256": "5aa26559188c3478b27cb05f399d8563afc654e9f335c958ecf48a14c62940a1",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_bad_type",
+      "defect": "d is the string '2' while the pair is a valid distance-1 packing",
+      "verifier_requirement": "reject: d must be a JSON integer"
+    },
+    {
+      "id": "T-25",
+      "file": "fixtures/torus/fail_torus_claimed_M_string.json",
+      "sha256": "7122ca44189f9ad71e76863b8a954bb766ffa787c7d258ab899f8e3f617728b2",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_bad_type",
+      "defect": "claimed_M is the string '2' while the pair is valid",
+      "verifier_requirement": "reject: claimed_M must be a JSON integer"
+    },
+    {
+      "id": "T-26",
+      "file": "fixtures/torus/fail_torus_zero_denominator.json",
+      "sha256": "e8b49e1b009fac9f6f5da4fd4921c555d75ddf1ef45df2bb525271dd55f70f73",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_bad_fraction",
+      "defect": "fraction string '1/0' has a zero denominator",
+      "verifier_requirement": "reject: zero denominator must be reported as invalid fraction, never a crash"
+    },
+    {
+      "id": "T-27",
+      "file": "fixtures/torus/fail_torus_zero_denominator_0_0.json",
+      "sha256": "93a7b590c87bcb319e6c8c013f45bb63ac1e56212f3bed325ffbad1ed01183e8",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_bad_fraction",
+      "defect": "fraction string '0/0' has a zero denominator",
+      "verifier_requirement": "reject: 0/0 is invalid (ZeroDivisionError handled as validation failure)"
+    },
+    {
+      "id": "T-28",
+      "file": "fixtures/torus/fail_torus_noninteger_denominator.json",
+      "sha256": "e68e8b56970fde84f07fbdaaf19b33a35612bd7880b6e7d6be4d881c2da5fecb",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_bad_fraction",
+      "defect": "denominator 'two' is not an integer",
+      "verifier_requirement": "reject: malformed p/q denominator"
+    },
+    {
+      "id": "T-29",
+      "file": "fixtures/torus/fail_torus_negative_denominator.json",
+      "sha256": "cce70f2fd2be1f407662c023a28c77232b9cc588db8b549266d55870684f7972",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_bad_fraction",
+      "defect": "denominator -2: Python Fraction('1/-2') raises ValueError; format is p/q with integer denominator",
+      "verifier_requirement": "reject: malformed fraction string"
+    },
+    {
+      "id": "T-30",
+      "file": "fixtures/torus/fail_torus_malformed_double_slash.json",
+      "sha256": "6e907e4806b3fdc0108dee2c32fce7a8af92e7d690b5f89a95f61752892fe63f",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_bad_fraction",
+      "defect": "fraction string '1/2/3' is not p or p/q",
+      "verifier_requirement": "reject: malformed fraction string"
+    },
+    {
+      "id": "T-31",
+      "file": "fixtures/torus/fail_torus_empty_fraction_string.json",
+      "sha256": "98db5e9bc07c42e485f15972c151128400f705cb989b76d54f421d011e48641a",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_bad_fraction",
+      "defect": "fraction string is empty",
+      "verifier_requirement": "reject: malformed fraction string"
+    },
+    {
+      "id": "T-32",
+      "file": "fixtures/torus/fail_torus_prefix_slash.json",
+      "sha256": "98d165429f1236c0d0eef47ef26e295cef7744faa46062c67be95bb5a57ad125",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_bad_fraction",
+      "defect": "fraction string '/2' has an empty numerator",
+      "verifier_requirement": "reject: malformed fraction string"
+    },
+    {
+      "id": "T-33",
+      "file": "fixtures/torus/fail_torus_decimal_string.json",
+      "sha256": "8f3165f6eada26ab460c646b62690af09e4b2b9f3c565c1d4b88d318b80f3f4a",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_noncanonical_fraction_string",
+      "defect": "decimal-looking strings '0.5','1.5': Python Fraction accepts them, but WITNESS_FORMAT permits only 'p' or 'p/q' integer strings",
+      "verifier_requirement": "reject under strict grammar: decimal-point strings are not 'p' or 'p/q' (policy label: strict_rational_grammar)"
+    },
+    {
+      "id": "T-34",
+      "file": "fixtures/torus/fail_torus_whitespace_fraction_string.json",
+      "sha256": "d9397eaaebc8907b7cedc82dea6b5ef48a2e3fa9eba5f3be6b958742487b53e5",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_noncanonical_fraction_string",
+      "defect": "whitespace-padded ' 1/2 ': Python Fraction strips whitespace, strict p/q grammar does not",
+      "verifier_requirement": "reject under strict grammar: no surrounding whitespace allowed (policy label: strict_rational_grammar)"
+    },
+    {
+      "id": "T-35",
+      "file": "fixtures/torus/fail_torus_claimed_M_high.json",
+      "sha256": "4368c6120cc705c4439cdc9184f5fef57a2a3ad10a8b96f42dc55087b6ef0779",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_claimed_M_mismatch",
+      "defect": "2 valid torus points but claimed_M=3",
+      "verifier_requirement": "reject: len(points)=2 != claimed_M=3"
+    },
+    {
+      "id": "T-36",
+      "file": "fixtures/torus/fail_torus_claimed_M_low.json",
+      "sha256": "87628a005b09aeef68ad27efd2ebf9f061b7340cf5413630ffcd45e139000e1d",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_claimed_M_mismatch",
+      "defect": "2 valid torus points but claimed_M=1",
+      "verifier_requirement": "reject: len(points)=2 != claimed_M=1"
+    },
+    {
+      "id": "T-37",
+      "file": "fixtures/torus/fail_torus_wrong_d_short_vectors.json",
+      "sha256": "01b9701db85da8740c303a8649c03483e3e1e603627d1f648fb5f88cb838bf95",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_wrong_d",
+      "defect": "d=3 but both vectors have 2 coordinates",
+      "verifier_requirement": "reject: vector length 2 != d=3"
+    },
+    {
+      "id": "T-38",
+      "file": "fixtures/torus/fail_torus_wrong_d_long_vectors.json",
+      "sha256": "9305ed1cf4b195ee773de4f9c6ca38e6808fecda9824cf9978ef246380573970",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_wrong_d",
+      "defect": "d=2 but both vectors have 3 coordinates",
+      "verifier_requirement": "reject: vector length 3 != d=2"
+    },
+    {
+      "id": "T-39",
+      "file": "fixtures/torus/fail_torus_claimed_M_negative.json",
+      "sha256": "70a1d51e91285eb18438f0fedf26ad39535c7f295e9076f98ceabdc8329e0aa3",
+      "format": "json",
+      "kind": "continuous_torus",
+      "expect": "fail",
+      "error_category": "torus_claimed_M_mismatch",
+      "defect": "2 valid torus points but claimed_M=-1",
+      "verifier_requirement": "reject: claimed_M negative and != len(points)"
+    },
+    {
+      "id": "Q-POVM-01",
+      "file": "fixtures/quantum/pass_povm_m2_rank2_real.json",
+      "sha256": "18182123f10795dd0ffab44e702679a58773ba30c44ed3fbf7c9b61119c80e12",
+      "format": "json",
+      "kind": "povm_code",
+      "expect": "pass",
+      "error_category": null,
+      "defect": "valid m=2 rank-2 POVM control (real), rank-one vectors consistent with effects",
+      "verifier_requirement": "pass all checks: manifest schema, rho PSD/trace 1/rank 2, effects PSD, Gram outer-product consistency <=1e-12, completeness <=1e-9, orthogonality <1e-12"
+    },
+    {
+      "id": "Q-POVM-02",
+      "file": "fixtures/quantum/pass_povm_m2_rank2_complex.json",
+      "sha256": "57d4ba7f12f08498effd2db657ec3494f49ae85666a4429868cf10a03f5ddcdd",
+      "format": "json",
+      "kind": "povm_code",
+      "expect": "pass",
+      "error_category": null,
+      "defect": "valid complex m=2 rank-2 POVM control (unitary conjugate of the real control)",
+      "verifier_requirement": "pass all checks with complex arrays: PSD/trace/rank/completeness/Gram outer-product consistency/orthogonality"
+    },
+    {
+      "id": "Q-POVM-03",
+      "file": "fixtures/quantum/fail_povm_non_psd_effect.json",
+      "sha256": "5b0d21c848f1ced98a95c8ebeb16b10d8ca3803ed94d33ab99432097a49f8c4c",
+      "format": "json",
+      "kind": "povm_code",
+      "expect": "fail",
+      "error_category": "quantum_non_psd_effect",
+      "defect": "message 0 effect at site [0,2] = diag(-0.5, 0.25) has min eigenvalue -0.5; rho, completeness and orthogonality are valid",
+      "verifier_requirement": "reject: every effect matrix must be Hermitian PSD (min eig >= -1e-9)"
+    },
+    {
+      "id": "Q-POVM-04",
+      "file": "fixtures/quantum/fail_povm_gram_mismatch.json",
+      "sha256": "cf20e25492004ca84c75ec9f637a9a831f07eeedfb8d88f9155d4b8c7282b7ac",
+      "format": "json",
+      "kind": "povm_code",
+      "expect": "fail",
+      "error_category": "quantum_gram_mismatch",
+      "defect": "vector at message 1 site [0,2] is zero while its effect is diag(0.5,0); outer-product/Gram residual = 0.5 > 1e-12",
+      "verifier_requirement": "reject: when vectors are supplied, effects must equal w w^H within 1e-12 (native Gram consistency check)"
+    },
+    {
+      "id": "Q-POVM-05",
+      "file": "fixtures/quantum/fail_povm_completeness_mismatch.json",
+      "sha256": "70c840a7beea2c385c02156bc0e424a8cbba1ad157e63bfcf8f63be29e891825",
+      "format": "json",
+      "kind": "povm_code",
+      "expect": "fail",
+      "error_category": "quantum_inconsistent_completeness",
+      "defect": "message 1 effects sum to diag(0.25,0.5) vs rho=diag(0.5,0.5)",
+      "verifier_requirement": "reject: per-message effect sum must equal rho within Frobenius 1e-9"
+    },
+    {
+      "id": "Q-POVM-06",
+      "file": "fixtures/quantum/fail_povm_orthogonality_1e-6.json",
+      "sha256": "0cef7667202aecf7dec93f3e89d963a4394f6f6bb5d5b856983c2f96ff8c8d6c",
+      "format": "json",
+      "kind": "povm_code",
+      "expect": "fail",
+      "error_category": "quantum_orthogonality_residual",
+      "defect": "true orthogonality Frobenius residual 1e-6 (>1e-12) at confusable pair [0,0]x[0,0]; self-declared claimed_orthogonality_residual=1e-13",
+      "verifier_requirement": "reject: recompute confusable-pair products from effects; residual must be < 1e-12"
+    },
+    {
+      "id": "Q-POVM-07",
+      "file": "fixtures/quantum/fail_povm_orthogonality_1.5e-12.json",
+      "sha256": "1c72fa635dcd4269232c5451b6390ee23417ed6fe1cb27869f177b358be728ea",
+      "format": "json",
+      "kind": "povm_code",
+      "expect": "fail",
+      "error_category": "quantum_orthogonality_residual",
+      "defect": "true orthogonality Frobenius residual 1.5e-12 (>1e-12) at confusable pair [0,0]x[0,0]; self-declared claimed_orthogonality_residual=1e-13",
+      "verifier_requirement": "reject: recompute confusable-pair products from effects; residual must be < 1e-12"
+    },
+    {
+      "id": "Q-NPA-01",
+      "file": "fixtures/quantum/pass_npa_clarabel_degree4_structure_control.json",
+      "sha256": "9864aee6360ae8e33b22c6537a1df7c05eb72e121afd9fabbe5bdb554d8a1ba1",
+      "format": "json",
+      "kind": "npa_degree4",
+      "expect": "pass",
+      "error_category": null,
+      "defect": "diagnostic structural positive control: CLARABEL solver, level=degree=4, residuals/PSD values present and small, dual eigenvalue list receipt consistent",
+      "verifier_requirement": "pass all manifest checks with claim_type=diagnostic; NOT a mathematical certificate"
+    },
+    {
+      "id": "Q-NPA-02",
+      "file": "fixtures/quantum/fail_npa_scs_only.json",
+      "sha256": "9860229c0736123e21dbd6845871c8c992b20a4c4dd933db65739175368811bf",
+      "format": "json",
+      "kind": "npa_degree4",
+      "expect": "fail",
+      "error_category": "quantum_solver_not_clarabel",
+      "defect": "solver.name is SCS (SCS-only receipt); all fields otherwise valid",
+      "verifier_requirement": "reject: CLARABEL-only solver; SCS-only is not accepted"
+    },
+    {
+      "id": "Q-NPA-03",
+      "file": "fixtures/quantum/fail_npa_missing_residuals_block.json",
+      "sha256": "b4caa91ca4feaaf61100290baf8afb87c52b4124be9141a5f94c8950f5748fc1",
+      "format": "json",
+      "kind": "npa_degree4",
+      "expect": "fail",
+      "error_category": "quantum_missing_residual",
+      "defect": "objectives.residuals block entirely missing",
+      "verifier_requirement": "reject: solver residuals are required"
+    },
+    {
+      "id": "Q-NPA-04",
+      "file": "fixtures/quantum/fail_npa_empty_residuals.json",
+      "sha256": "86483255bfc605ffc30b9dedc5e6f6445459c34a3fc7cd4ad60ee5ea8ed15ecc",
+      "format": "json",
+      "kind": "npa_degree4",
+      "expect": "fail",
+      "error_category": "quantum_missing_residual",
+      "defect": "residuals is an empty object",
+      "verifier_requirement": "reject: residuals must be a non-empty mapping of bounded numbers"
+    },
+    {
+      "id": "Q-NPA-05",
+      "file": "fixtures/quantum/fail_npa_missing_dual_residual.json",
+      "sha256": "2e9f4032eda9b05c7cd120de8956def33d7cd937cec84910d7bdbdd036c2fe34",
+      "format": "json",
+      "kind": "npa_degree4",
+      "expect": "fail",
+      "error_category": "quantum_missing_residual",
+      "defect": "residuals block lacks dual_residual (only primal_residual and max_residual)",
+      "verifier_requirement": "reject normatively: both primal and dual residuals are required"
+    },
+    {
+      "id": "Q-NPA-06",
+      "file": "fixtures/quantum/fail_npa_null_duality_gap_residual.json",
+      "sha256": "edb7aabd7ad280390b2b68f6a94c8d351bcd52db170013d11f3868252a9c7605",
+      "format": "json",
+      "kind": "npa_degree4",
+      "expect": "fail",
+      "error_category": "quantum_missing_residual",
+      "defect": "residuals.duality_gap is JSON null while other residuals are numeric",
+      "verifier_requirement": "reject: null residual is a missing/invalid residual"
+    },
+    {
+      "id": "Q-NPA-07",
+      "file": "fixtures/quantum/fail_npa_wrong_degree.json",
+      "sha256": "7ac1b8952b367a56f62019fbc42f45e8a1d096b8b64a0bdbcff8f2c1916f970c",
+      "format": "json",
+      "kind": "npa_degree4",
+      "expect": "fail",
+      "error_category": "quantum_wrong_degree",
+      "defect": "no level key; degree=3 and definition.moment_degree=3 (a degree-3 certificate)",
+      "verifier_requirement": "reject: campaign requires degree / level 4"
+    },
+    {
+      "id": "Q-NPA-08",
+      "file": "fixtures/quantum/fail_npa_wrong_level.json",
+      "sha256": "f2454e4b2885c5054a73736c56a2ca2db56b1768abf7fcfb5fbef0b243c34453",
+      "format": "json",
+      "kind": "npa_degree4",
+      "expect": "fail",
+      "error_category": "quantum_wrong_level",
+      "defect": "level=3 and degree=3 instead of level 4",
+      "verifier_requirement": "reject: level must be 4"
+    },
+    {
+      "id": "Q-NPA-09",
+      "file": "fixtures/quantum/fail_npa_level4_degree3_inconsistent.json",
+      "sha256": "fdbf985565f151e602b11a0307d415f97fe7750968279912c4b0d775b5fba725",
+      "format": "json",
+      "kind": "npa_degree4",
+      "expect": "fail",
+      "error_category": "quantum_wrong_degree",
+      "defect": "level field says 4 but degree and definition.moment_degree say 3 (inconsistent degree metadata)",
+      "verifier_requirement": "reject: declared moment degree must be 4 consistently, not only the level label"
+    },
+    {
+      "id": "Q-NPA-10",
+      "file": "fixtures/quantum/fail_npa_non_psd_dual_receipt.json",
+      "sha256": "cc3a5689b8bf4dbb1afc99eeee368bcb8c1f1b0f7f536bbd072aad697d7ed953",
+      "format": "json",
+      "kind": "npa_degree4",
+      "expect": "fail",
+      "error_category": "quantum_non_psd_receipt",
+      "defect": "dual_receipt.eigenvalues contains -1e-3 (min eigenvalue negative beyond tolerance)",
+      "verifier_requirement": "reject: dual receipt eigenvalues must be >= -1e-7"
+    },
+    {
+      "id": "Q-NPA-11",
+      "file": "fixtures/quantum/fail_npa_negative_psd_min_eigenvalue.json",
+      "sha256": "ed43388327ebf0253dc082162da070e3cf68c640988b124545ea32e58c29825a",
+      "format": "json",
+      "kind": "npa_degree4",
+      "expect": "fail",
+      "error_category": "quantum_non_psd_receipt",
+      "defect": "psd_min_eigenvalues.moment_matrix = -1e-3",
+      "verifier_requirement": "reject: declared PSD minimum eigenvalues must be >= -1e-7"
+    },
+    {
+      "id": "Q-NPA-12",
+      "file": "fixtures/quantum/fail_npa_non_psd_matrix_file.json",
+      "sha256": "91278c810f06fa04983cb4bb292695c4dfec131525d2274c5f58a66c70a04e24",
+      "format": "json",
+      "kind": "npa_degree4",
+      "expect": "fail",
+      "error_category": "quantum_non_psd_matrix",
+      "defect": "matrices[0] .npy block [[1,0],[0,-0.5]] has min eigenvalue -0.5",
+      "verifier_requirement": "reject: every declared matrix block must be Hermitian PSD within tolerance"
+    },
+    {
+      "id": "Q-NPA-13",
+      "file": "fixtures/quantum/fail_npa_objective_mismatch.json",
+      "sha256": "66e7a537b2b829331ad026ce4065090b1f3fe57d76bca4d5b48ca0b1ccb2850b",
+      "format": "json",
+      "kind": "npa_degree4",
+      "expect": "fail",
+      "error_category": "quantum_duality_gap_mismatch",
+      "defect": "primal objective 10.0 vs dual objective 12.0 (|gap|=2.0)",
+      "verifier_requirement": "reject: primal and dual objectives must agree within solver tolerance"
+    },
+    {
+      "id": "Q-NPA-14",
+      "file": "fixtures/quantum/fail_npa_missing_dual_receipt.json",
+      "sha256": "f5f65e571801995b5f331a49cd7b3634c5d61410b5a003b270a3057b9b905c74",
+      "format": "json",
+      "kind": "npa_degree4",
+      "expect": "fail",
+      "error_category": "quantum_missing_dual_receipt",
+      "defect": "dual_receipt is absent from an upper-claim manifest",
+      "verifier_requirement": "reject: upper claims require a dual-eigenvalue receipt with positive margin"
+    },
+    {
+      "id": "L-01",
+      "file": "fixtures/lean/pass_lean_clean_module.json",
+      "sha256": "336a19633eaceaa8a69dbc98cb738dbaa044b4825c898f1473cdb10097af82d6",
+      "format": "json",
+      "kind": "lean_module",
+      "expect": "pass",
+      "error_category": null,
+      "defect": "clean Lean source + independent #print axioms log (no axioms)",
+      "verifier_requirement": "pass: sha256 matches, static scan clean, exit 0, version 4.32.2, every declaration has a parsed #print axioms result, axioms subset of allowed set, claimed axioms match parsed"
+    },
+    {
+      "id": "L-02",
+      "file": "fixtures/lean/pass_lean_allowed_axioms.json",
+      "sha256": "6b081f0049a9d4aae491a9d0efb54470af668867fd33edc4f39854409f8baf96",
+      "format": "json",
+      "kind": "lean_module",
+      "expect": "pass",
+      "error_category": null,
+      "defect": "clean Lean source whose log lists only allowed axioms",
+      "verifier_requirement": "pass: sha256 matches, static scan clean, exit 0, version 4.32.2, every declaration has a parsed #print axioms result, axioms subset of allowed set, claimed axioms match parsed"
+    },
+    {
+      "id": "L-03",
+      "file": "fixtures/lean/fail_lean_sorry.json",
+      "sha256": "23b8f49018841111ad5c4e622d4f074f7cda977a093621cbb221f8cebe32008c",
+      "format": "json",
+      "kind": "lean_module",
+      "expect": "fail",
+      "error_category": "lean_forbidden_sorry",
+      "defect": "source contains 'theorem bad_sorry : True := by sorry'",
+      "verifier_requirement": "reject: static scan finds forbidden standalone token 'sorry'"
+    },
+    {
+      "id": "L-04",
+      "file": "fixtures/lean/fail_lean_admit.json",
+      "sha256": "e800eceb00e7fa0543f581c24d5f37762f2202aa13d26e56bfae3a9b38f2d1c3",
+      "format": "json",
+      "kind": "lean_module",
+      "expect": "fail",
+      "error_category": "lean_forbidden_admit",
+      "defect": "source contains 'theorem bad_admit : True := by admit'",
+      "verifier_requirement": "reject: static scan finds forbidden standalone token 'admit'"
+    },
+    {
+      "id": "L-05",
+      "file": "fixtures/lean/fail_lean_axiom_decl.json",
+      "sha256": "3e7aecd169bb5fb599244258b5af879c3df0cccb1d33e0ee895faabf36710541",
+      "format": "json",
+      "kind": "lean_module",
+      "expect": "fail",
+      "error_category": "lean_forbidden_axiom",
+      "defect": "source declares 'axiom bad_axiom : False'",
+      "verifier_requirement": "reject: static scan finds forbidden standalone token 'axiom'"
+    },
+    {
+      "id": "L-06",
+      "file": "fixtures/lean/fail_lean_native_decide.json",
+      "sha256": "f1f9238445d285cca063d2c94193d2a499f9e8bfac2fbc6a75675aa3fdba6438",
+      "format": "json",
+      "kind": "lean_module",
+      "expect": "fail",
+      "error_category": "lean_forbidden_native_decide",
+      "defect": "source uses 'by native_decide'",
+      "verifier_requirement": "reject: static scan finds forbidden standalone token 'native_decide'"
+    },
+    {
+      "id": "L-07",
+      "file": "fixtures/lean/fail_lean_log_sorryAx.json",
+      "sha256": "4f2b6a430ad793658da58fa095eb1c341d3e9e44244b05cc8a4ce658e32d9abe",
+      "format": "json",
+      "kind": "lean_module",
+      "expect": "fail",
+      "error_category": "lean_disallowed_axiom",
+      "defect": "log lists disallowed axiom sorryAx for bad_sorry",
+      "verifier_requirement": "reject: sorryAx is outside {propext, Classical.choice, Quot.sound}"
+    },
+    {
+      "id": "L-08",
+      "file": "fixtures/lean/fail_lean_log_custom_axiom.json",
+      "sha256": "975287f90703dd3dca630075c417531ea67116cdf1e2fbca8299781d5aa83e4b",
+      "format": "json",
+      "kind": "lean_module",
+      "expect": "fail",
+      "error_category": "lean_disallowed_axiom",
+      "defect": "log lists custom axiom bad_axiom",
+      "verifier_requirement": "reject: user-declared axiom is outside the allowed set"
+    },
+    {
+      "id": "L-09",
+      "file": "fixtures/lean/fail_lean_log_ofReduceBool.json",
+      "sha256": "372649cbbac7b43bd7933549c08116a5abcd8bc18efef8f13e4fdf25b1faf740",
+      "format": "json",
+      "kind": "lean_module",
+      "expect": "fail",
+      "error_category": "lean_disallowed_axiom",
+      "defect": "log lists native_decide kernel axioms Lean.ofReduceBool and Lean.trustCompiler",
+      "verifier_requirement": "reject: native_decide axioms are outside the allowed set"
+    },
+    {
+      "id": "L-10",
+      "file": "fixtures/lean/fail_lean_log_mixed_hidden.json",
+      "sha256": "5de0d60a31484e68422c1075aa2e6fe8202c035827a4faf1142f8d1b22877afc",
+      "format": "json",
+      "kind": "lean_module",
+      "expect": "fail",
+      "error_category": "lean_disallowed_axiom",
+      "defect": "log lists all three allowed axioms plus hidden disallowed myHiddenAxiom",
+      "verifier_requirement": "reject: the full listed axiom set must be a subset of the allowed set"
+    }
+  ],
+  "assets": [
+    {
+      "file": "fixtures/lean/fail_admit.lean",
+      "sha256": "d10315fa18e86177a9632ce8268a034ed60f1176facbe33da3f99ec6b0193d20"
+    },
+    {
+      "file": "fixtures/lean/fail_axiom_decl.lean",
+      "sha256": "efe65d86d8980df6be8d13f32cd8b69389aaa5c8db09033e5010e395a3f1dc58"
+    },
+    {
+      "file": "fixtures/lean/fail_native_decide.lean",
+      "sha256": "14ecfc1ac183d44ba534298820839671813dac3b44b0914564a75d4909d04af8"
+    },
+    {
+      "file": "fixtures/lean/fail_sorry.lean",
+      "sha256": "87f62c0759db88aa734ca301c379ea41b4005706ad8c01a01d28a66db8ddec66"
+    },
+    {
+      "file": "fixtures/lean/pass_allowed.lean",
+      "sha256": "7d1f3ec6198b48ae1a8bcbcb968e1767ddf4451538f2c51e17fbaa404a50f630"
+    },
+    {
+      "file": "fixtures/lean/pass_clean.lean",
+      "sha256": "84c14d579c142467499a20f6a3277199c0dfe974d8be8c20f77f9e781389adeb"
+    },
+    {
+      "file": "fixtures/logs/clean_for_bad_admit.log",
+      "sha256": "6c45eefcea74b7d370e9a6e683f7bfe2298ae8e60b005023087f7edc77bf6cd7"
+    },
+    {
+      "file": "fixtures/logs/clean_for_bad_axiom.log",
+      "sha256": "eb154f2e14611308792c8b49cd0b4aa38762046c2d7f7f97262fcdbbd6f13e46"
+    },
+    {
+      "file": "fixtures/logs/clean_for_bad_native_decide.log",
+      "sha256": "4e8974b9fee1f0385ec7e86ea3b33343288a4cd263927ee7dd90f7e62156f4a7"
+    },
+    {
+      "file": "fixtures/logs/clean_for_bad_sorry.log",
+      "sha256": "dd7585d1a531f53741b2c047a8e1987877ff529575a58b54966986ff9592081f"
+    },
+    {
+      "file": "fixtures/logs/fail_custom_axiom.log",
+      "sha256": "3202011d38f3dc7d80a6441030480394ae1458f1b9159072b7390b656556d524"
+    },
+    {
+      "file": "fixtures/logs/fail_mixed_allowed_disallowed.log",
+      "sha256": "38d8c6bc8a6485473cee359db68cf377c2e8019e77aebd297b305ad11610d48e"
+    },
+    {
+      "file": "fixtures/logs/fail_ofReduceBool.log",
+      "sha256": "5f9201be530aa454da9e97a0e79d207d0e8ba93194a605c80f6f0b8e11d63ac0"
+    },
+    {
+      "file": "fixtures/logs/fail_sorryAx.log",
+      "sha256": "d90e0e889fcda27898bc245d44bc84591d3654a56614332b7a7c8e8bc16f91d9"
+    },
+    {
+      "file": "fixtures/logs/pass_allowed_axioms.log",
+      "sha256": "c75c85bc902569d7236a2555f72cd23a7a1a2ebc0a3734c16576ee3db8f04a35"
+    },
+    {
+      "file": "fixtures/logs/pass_clean_axioms.log",
+      "sha256": "ba4d328db18cb620371eb7cf23fdd621b6611af878db2db44ecf0dd0bb7f52f4"
+    },
+    {
+      "file": "fixtures/quantum/data/fail_povm_completeness_mismatch.npz",
+      "sha256": "c5721a90ad6ae2c7af41927664543978911aa0434fd1c3616ade39f3f1c3e646"
+    },
+    {
+      "file": "fixtures/quantum/data/fail_povm_gram_mismatch.npz",
+      "sha256": "4ad0f6fc7ca8311402642e889f994a9617e79644566c384cec6d4a4af35c5848"
+    },
+    {
+      "file": "fixtures/quantum/data/fail_povm_non_psd_effect.npz",
+      "sha256": "805a2856809fc7fd06bbe9168aa1d09d2cb8e0b3b00a5065ec49feca04777f81"
+    },
+    {
+      "file": "fixtures/quantum/data/fail_povm_orthogonality_1.5e-12.npz",
+      "sha256": "ca3e0c3dc19574bc18f258b164df1e93b3391cc7229109f647668a4b455e5ee0"
+    },
+    {
+      "file": "fixtures/quantum/data/fail_povm_orthogonality_1e-6.npz",
+      "sha256": "c76b08221218b8f3b4a487c340b056584ff30947ffead3964b859097e362a520"
+    },
+    {
+      "file": "fixtures/quantum/data/non_psd_matrix_block.npy",
+      "sha256": "fec8e187a9fdabc913dfcb71db54e830e8e5a9fe01828c70e408f07300e8f42d"
+    },
+    {
+      "file": "fixtures/quantum/data/pass_povm_m2_rank2_complex.npz",
+      "sha256": "5cb7c10bc7e5bd969cc8fc7b04f2b822450fb2e926c0272a94350a06d6c926ef"
+    },
+    {
+      "file": "fixtures/quantum/data/pass_povm_m2_rank2_real.npz",
+      "sha256": "00ae9797b84d955b8214cd95fc1cccaefbec27af3a0a6952b6202daa734ea502"
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "schema": "lq-p6-w20/selftest/v0.1",
+  "generated_utc": "2026-12-21T02:08:54Z",
+  "python": "3.15.0",
+  "python_executable": "/opt/homebrew/opt/python@3.15/bin/python3.15",
+  "checker": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod6_verifier/agents/lq-p6-w20/check_receipt.py",
+  "fixture_results": [
+    {
+      "id": "good_clarabel_d4style",
+      "file": "good_manifest.json",
+      "purpose": "positive control: valid CLARABEL multi-block receipt",
+      "expected_accepted": true,
+      "expected_reason_codes": [],
+      "returncode": 0,
+      "accepted": true,
+      "reason_codes": [],
+      "missing_expected_codes": [],
+      "analytic_optimum_ok": true,
+      "pass": true,
+      "metrics": {
+        "primal_objective": 17.999999999443006,
+        "dual_objective": 17.99999999932669,
+        "duality_gap_dual_minus_primal": -1.163158458439284e-10,
+        "primal_affine_residual_max_abs": 2.220446049250313e-16,
+        "dual_consistency_residual_max_abs": 0.0,
+        "primal_min_eigenvalue_all_blocks": 5.7304661016388536e-11,
+        "dual_min_eigenvalue_all_blocks": -1.272337790680922e-10
+      },
+      "failures": [],
+      "stderr_tail": ""
+    },
+    {
+      "id": "bad_scs_only",
+      "file": "bad_scs_only.json",
+      "purpose": "SCS-only label must be rejected (CLARABEL required)",
+      "expected_accepted": false,
+      "expected_reason_codes": [
+        "solver_not_clarabel"
+      ],
+      "returncode": 1,
+      "accepted": false,
+      "reason_codes": [
+        "solver_not_clarabel"
+      ],
+      "missing_expected_codes": [],
+      "analytic_optimum_ok": null,
+      "pass": true,
+      "metrics": {
+        "primal_objective": 17.999999999443006,
+        "dual_objective": 17.99999999932669,
+        "duality_gap_dual_minus_primal": -1.163158458439284e-10,
+        "primal_affine_residual_max_abs": 2.220446049250313e-16,
+        "dual_consistency_residual_max_abs": 0.0,
+        "primal_min_eigenvalue_all_blocks": 5.7304661016388536e-11,
+        "dual_min_eigenvalue_all_blocks": -1.272337790680922e-10
+      },
+      "failures": [
+        {
+          "code": "solver_not_clarabel",
+          "detail": {
+            "solver.name": "SCS",
+            "required": "CLARABEL"
+          }
+        }
+      ],
+      "stderr_tail": ""
+    },
+    {
+      "id": "bad_sign_flipped_dual",
+      "file": "bad_sign_flipped_dual.json",
+      "purpose": "wrong-sign dual slack must be rejected",
+      "expected_accepted": false,
+      "expected_reason_codes": [
+        "dual_not_psd",
+        "dual_consistency_residual_too_large"
+      ],
+      "returncode": 1,
+      "accepted": false,
+      "reason_codes": [
+        "dual_consistency_residual_too_large",
+        "dual_not_psd"
+      ],
+      "missing_expected_codes": [],
+      "analytic_optimum_ok": null,
+      "pass": true,
+      "metrics": {
+        "primal_objective": 17.999999999443006,
+        "dual_objective": 17.99999999932669,
+        "duality_gap_dual_minus_primal": -1.163158458439284e-10,
+        "primal_affine_residual_max_abs": 2.220446049250313e-16,
+        "dual_consistency_residual_max_abs": 1.333333333078866,
+        "primal_min_eigenvalue_all_blocks": 5.7304661016388536e-11,
+        "dual_min_eigenvalue_all_blocks": -0.9999999999539828
+      },
+      "failures": [
+        {
+          "code": "dual_not_psd",
+          "detail": {
+            "block": "moment_matrix",
+            "min_eigenvalue": -0.9999999999539828,
+            "tolerance": -1e-07
+          }
+        },
+        {
+          "code": "dual_not_psd",
+          "detail": {
+            "block": "localizing_matrix_0",
+            "min_eigenvalue": -0.9999999998727662,
+            "tolerance": -1e-07
+          }
+        },
+        {
+          "code": "dual_not_psd",
+          "detail": {
+            "block": "localizing_matrix_1",
+            "min_eigenvalue": -0.9999999999462306,
+            "tolerance": -1e-07
+          }
+        },
+        {
+          "code": "dual_consistency_residual_too_large",
+          "detail": {
+            "max_abs": 1.333333333078866,
+            "tolerance": 1e-06
+          }
+        }
+      ],
+      "stderr_tail": ""
+    },
+    {
+      "id": "bad_non_psd_certificate",
+      "file": "bad_non_psd_certificate.json",
+      "purpose": "internally consistent dual with min eig -1/2 must be rejected",
+      "expected_accepted": false,
+      "expected_reason_codes": [
+        "dual_not_psd"
+      ],
+      "returncode": 1,
+      "accepted": false,
+      "reason_codes": [
+        "dual_not_psd"
+      ],
+      "missing_expected_codes": [],
+      "analytic_optimum_ok": null,
+      "pass": true,
+      "metrics": {
+        "primal_objective": 17.999999999443006,
+        "dual_objective": 17.999999999510756,
+        "duality_gap_dual_minus_primal": 6.775024985472555e-11,
+        "primal_affine_residual_max_abs": 2.220446049250313e-16,
+        "dual_consistency_residual_max_abs": 0.0,
+        "primal_min_eigenvalue_all_blocks": 5.7304661016388536e-11,
+        "dual_min_eigenvalue_all_blocks": -0.5
+      },
+      "failures": [
+        {
+          "code": "dual_not_psd",
+          "detail": {
+            "block": "moment_matrix",
+            "min_eigenvalue": -0.5,
+            "tolerance": -1e-07
+          }
+        }
+      ],
+      "stderr_tail": ""
+    },
+    {
+      "id": "bad_objective_mismatch",
+      "file": "bad_objective_mismatch.json",
+      "purpose": "reported dual objective off by +0.25 must be rejected",
+      "expected_accepted": false,
+      "expected_reason_codes": [
+        "reported_dual_objective_mismatch"
+      ],
+      "returncode": 1,
+      "accepted": false,
+      "reason_codes": [
+        "claimed_bound_mismatch",
+        "reported_dual_objective_mismatch"
+      ],
+      "missing_expected_codes": [],
+      "analytic_optimum_ok": null,
+      "pass": true,
+      "metrics": {
+        "primal_objective": 17.999999999443006,
+        "dual_objective": 17.99999999932669,
+        "duality_gap_dual_minus_primal": -1.163158458439284e-10,
+        "primal_affine_residual_max_abs": 2.220446049250313e-16,
+        "dual_consistency_residual_max_abs": 0.0,
+        "primal_min_eigenvalue_all_blocks": 5.7304661016388536e-11,
+        "dual_min_eigenvalue_all_blocks": -1.272337790680922e-10
+      },
+      "failures": [
+        {
+          "code": "reported_dual_objective_mismatch",
+          "detail": {
+            "reported": 18.24999999932669,
+            "recomputed": 17.99999999932669,
+            "tolerance": 1e-08
+          }
+        },
+        {
+          "code": "claimed_bound_mismatch",
+          "detail": {
+            "claimed_bound": 18.24999999932669,
+            "recomputed_dual_bound": 17.99999999932669,
+            "tolerance": 1e-06
+          }
+        }
+      ],
+      "stderr_tail": ""
+    },
+    {
+      "id": "bad_residual_too_large",
+      "file": "bad_residual_too_large.json",
+      "purpose": "primal equality residual 1e-3 > 1e-6 must be rejected",
+      "expected_accepted": false,
+      "expected_reason_codes": [
+        "primal_affine_residual_too_large"
+      ],
+      "returncode": 1,
+      "accepted": false,
+      "reason_codes": [
+        "duality_gap_too_large",
+        "primal_affine_residual_too_large"
+      ],
+      "missing_expected_codes": [],
+      "analytic_optimum_ok": null,
+      "pass": true,
+      "metrics": {
+        "primal_objective": 18.001499999443002,
+        "dual_objective": 17.99999999932669,
+        "duality_gap_dual_minus_primal": -0.00150000011631235,
+        "primal_affine_residual_max_abs": 0.001000000000000112,
+        "dual_consistency_residual_max_abs": 0.0,
+        "primal_min_eigenvalue_all_blocks": 5.7304661016388536e-11,
+        "dual_min_eigenvalue_all_blocks": -1.272337790680922e-10
+      },
+      "failures": [
+        {
+          "code": "primal_affine_residual_too_large",
+          "detail": {
+            "max_abs": 0.001000000000000112,
+            "tolerance": 1e-06,
+            "worst_constraint": "moment_matrix_diag_0"
+          }
+        },
+        {
+          "code": "duality_gap_too_large",
+          "detail": {
+            "primal_objective": 18.001499999443002,
+            "dual_objective": 17.99999999932669,
+            "dual_minus_primal": -0.00150000011631235,
+            "abs_gap": 0.00150000011631235,
+            "tolerance": 1e-06
+          }
+        }
+      ],
+      "stderr_tail": ""
+    }
+  ],
+  "extra_checks": [
+    {
+      "id": "hash_tamper_without_rehash",
+      "expected_reason_code": "hash_mismatch",
+      "returncode": 1,
+      "accepted": false,
+      "reason_codes": [
+        "duality_gap_too_large",
+        "hash_mismatch",
+        "primal_affine_residual_too_large",
+        "reported_primal_objective_mismatch",
+        "reported_residual_mismatch"
+      ],
+      "pass": true
+    }
+  ],
+  "all_pass": true
+}

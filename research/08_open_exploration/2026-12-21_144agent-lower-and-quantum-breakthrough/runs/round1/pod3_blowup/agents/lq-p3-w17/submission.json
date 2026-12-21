@@ -1,0 +1,112 @@
+{
+  "agent": "lq-p3-w17",
+  "pod": "pod3_blowup",
+  "claim": "Implemented a pure-integer certified root-interval/threshold engine and lift ledger: exact thresholds M_min(d)=floor(B^d)+1 for d=1..24 are certified; seed-only single witnesses and all finite products/weighted geometric means cannot exceed the best factor 367^(1/5)=3.257865966783515950412479668655... < B=3.2588407547461085 (exact, 3002 exhaustive product checks + 120 random checks, all pass); all listed public recursive literature numbers (Itty 134753 d10, Gao d200 3.25878915..., BPZ base d200 3.25880536..., BPZ multi d500 3.25882798..., Tandon d500 3.25883262...) are exactly below B; no new witness beating B was produced.",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "rootcert.py",
+    "lift_ledger.py",
+    "recursive_rate.py"
+  ],
+  "outputs": [
+    "root_ledger.json",
+    "thresholds.json",
+    "recursive_rates.json",
+    "rootcert_selftest.log",
+    "ledger_run.log",
+    "recursive_run.log"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "rootcert.py",
+    "lift_ledger.py",
+    "recursive_rate.py",
+    "root_ledger.json",
+    "thresholds.json",
+    "recursive_rates.json",
+    "ledger_run.log"
+  ],
+  "falsifier": "Run: cd runs/round1/pod3_blowup/agents/lq-p3-w17 && CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error rootcert.py (must print PASS), lift_ledger.py --max-product-copies 10 --verify-seeds, recursive_rate.py. A counterexample would be any witness (d,M) with M*10^(16d) > 32588407547461085^d, or any multiplicity vector k with N^(d*) > M*^D for N=prod M_i^k_i, D=sum k_i d_i; compare_to_baseline and verify_product_bound test these exactly with integers.",
+  "closed_bucket_check": {
+    "closest_buckets": [],
+    "why_not_closed": "This is exact lower-bound bookkeeping/lifting arithmetic and an audit of public recursive constructions; it revives no closed upper-bound bucket 1-37 and makes no all-d upper-bound proposal."
+  },
+  "witnesses": [
+    {
+      "path": "seeds/d4_M108.txt",
+      "sha256": "fe438f33338f2401d4647edf6a8596988621ba101363ea1637e6561bb693ee20",
+      "d": 4,
+      "M": 108,
+      "kind": "discrete_z7",
+      "beats_baseline": false,
+      "representation": "materialised",
+      "note": "read-only campaign seed input; exact zero-conflict recheck passed (5778 pairs)"
+    },
+    {
+      "path": "seeds/d5_M367.txt",
+      "sha256": "d10f43a2b03eb020099dce3502ce8f9b07d4d8d9adaf416816be1d311a1837d0",
+      "d": 5,
+      "M": 367,
+      "kind": "discrete_z7",
+      "beats_baseline": false,
+      "representation": "materialised",
+      "note": "read-only campaign seed input; best seed rate 3.257865966783515950412479668655...; exact zero-conflict recheck passed (67161 pairs)"
+    },
+    {
+      "path": "seeds/d6_M1118.txt",
+      "sha256": "44dc88356a469f9d3829aad93734e65957ea197ee9f90c79b7a80dadb5d8726a",
+      "d": 6,
+      "M": 1118,
+      "kind": "discrete_z7",
+      "beats_baseline": false,
+      "representation": "materialised",
+      "note": "read-only campaign seed input; exact zero-conflict recheck passed (624403 pairs)"
+    },
+    {
+      "path": "seeds/d7_M3686.txt",
+      "sha256": "a03c223141d149a98af5b91ca3cd2061d6bf6688b0fcc9c0dfd68a8175f80c9a",
+      "d": 7,
+      "M": 3686,
+      "kind": "discrete_z7",
+      "beats_baseline": false,
+      "representation": "materialised",
+      "note": "read-only campaign seed input; exact zero-conflict recheck passed (6791455 pairs)"
+    },
+    {
+      "path": "seeds/d8_M12143.txt",
+      "sha256": "79e5decb5fe82755544db83093f5d57a28025e575aaaf2beea0f4b660542aa59",
+      "d": 8,
+      "M": 12143,
+      "kind": "discrete_z7",
+      "beats_baseline": false,
+      "representation": "materialised",
+      "note": "read-only campaign seed input; exact zero-conflict recheck passed (73720153 pairs)"
+    }
+  ],
+  "kill_records": [
+    {
+      "target": "any finite product / weighted geometric mean of seed witnesses beats B",
+      "result": "killed",
+      "evidence": "Weighted-geometric-mean proof plus exact integer verification: 3002 multiplicity vectors with total copies 1..10 (10 equalities = pure powers of best factor seed-d5-M367, 2992 strict) and 120 random products with total copies up to 34 all satisfy N^(d*) <= M*^D; best factor rate 3.257865966783515950412479668655... < B by exact integer comparison. See root_ledger.json product_optimizer."
+    },
+    {
+      "target": "public recursive numbers 3.25878915 / 3.25880536 / 3.25882798 / 3.25883262 beat B",
+      "result": "killed (all strictly below B by exact root comparison)",
+      "evidence": "recursive_rate.py reproduces exact integers for Gao d200, BPZ base d200, BPZ multi-gadget d500 and checks the paper's explicit M_star d500; root intervals vs B: all compare_to_baseline false. Required size factors to B are 1.003171866..., 1.002173994..., 1.001961029..., 1.001248830... respectively. See recursive_rates.json literature_required_gains."
+    },
+    {
+      "target": "homogeneous repeated squaring of Gao/BPZ base profile eventually beats B",
+      "result": "killed at finite depths k=0..7 (exact), numerical limit below B",
+      "evidence": "All exact finite-depth rate intervals k=0..7 (d=5..640) are below B; numerical tail to d=40960 gives limit estimates 3.25861632 (Gao base) and 3.25862754 (BPZ base), below B. See recursive_rates.json squaring_fixed_point."
+    }
+  ],
+  "key_results": {
+    "baseline_exact": "32588407547461085/10^16",
+    "thresholds_d1_to_d24_M_min": [4, 11, 35, 113, 368, 1198, 3904, 12721, 41455, 135093, 440246, 1434689, 4675422, 15236456, 49653182, 161811813, 527318930, 1718448418, 5600149739, 18249996200, 59473831388, 193815745568, 631614650567, 2058331564561],
+    "best_seed": "seed-d5-M367 d=5 M=367 rate 3.257865966783515950412479668655... beats_baseline=false",
+    "literature_all_below_baseline": true,
+    "rule_checks_admissible": {"S_2a_20": true, "S_3a_58": true, "S_3b_45": true, "K_4a_49": true},
+    "vartheta_auxiliary_minpoly": "t^3+7t^2-49t+49 (unique root >7/3)"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "round": 2,
+  "agent": "lq-p5-w18",
+  "pod": "pod5_lean_round2",
+  "task": "R2-7 clean copy + honest d5 seed state",
+  "status": "proved (Lean)",
+  "claim": "Round-2 clean copy of the Round-1 d=5 M=367 seed module: checker soundness and the 100-point subset packing p5SeedD5Sub_packing remain kernel-certified; actual #eval lines were moved out of the primary into non-proof diagnostics. The full 367-point decide packing is NOT proved and NOT claimed.",
+  "theorems": [
+    {"name": "Pod5.p5Cyc7_symm", "axioms": []},
+    {"name": "Pod5.p5Cyc7_self", "axioms": []},
+    {"name": "Pod5.p5ConfNat_iff_fin", "axioms": []},
+    {"name": "Pod5.p5Z7ConflictB_iff", "axioms": ["propext", "Quot.sound"]},
+    {"name": "Pod5.p5Z7Conflict_symm", "axioms": []},
+    {"name": "Pod5.p5Z7ConflictB_self", "axioms": ["propext", "Quot.sound"]},
+    {"name": "Pod5.p5CheckList_sound", "axioms": ["propext", "Quot.sound"]},
+    {"name": "Pod5.p5SeedD5Sub_check", "axioms": ["propext"]},
+    {"name": "Pod5.p5SeedD5Sub_length", "axioms": []},
+    {"name": "Pod5.p5SeedD5Sub_packing", "axioms": ["propext", "Quot.sound"]}
+  ],
+  "files": [
+    "lq-p5-w18.lean",
+    "compile.log",
+    "axioms.log",
+    "exit_code.txt",
+    "compile.time",
+    "lean_manifest.json",
+    "verifier_result.json",
+    "verifier_stdout.txt",
+    "diagnostics/eval_receipts.lean",
+    "README.md",
+    "submission.json"
+  ],
+  "scripts": [],
+  "outputs": ["compile.log", "axioms.log", "exit_code.txt", "verifier_result.json"],
+  "verifier": {
+    "script": "checks/verify_lower_and_quantum.py",
+    "version": "1.1.0",
+    "command": [
+      "CUDA_VISIBLE_DEVICES=''",
+      "/opt/homebrew/opt/python@3.15/bin/python3",
+      "-B", "-W", "error",
+      "checks/verify_lower_and_quantum.py",
+      "--manifest", "runs/round2/pod5_lean_round2/agents/lq-p5-w18/lean_manifest.json",
+      "--rerun-lean",
+      "--json-out", "runs/round2/pod5_lean_round2/agents/lq-p5-w18/verifier_result.json"
+    ],
+    "ok": true,
+    "status": "verified",
+    "summary": {"checked": 1, "passed": 1, "failed": 0, "accepted_as_certificate": 1},
+    "static_hits": 0
+  },
+  "compile": {"lean": "4.32.2", "exit_code": 0, "real_seconds": 10.52, "user_seconds": 7.89, "sys_seconds": 0.38},
+  "falsifier": "A conflicting or duplicate pair among the first 100 rows of seeds/d5_M367.txt would refute p5SeedD5Sub_packing; none exists. The full 367-point seed is not claimed as a kernel theorem.",
+  "closed_buckets_avoided": "N/A — lower-bound formalization, no upper-bound bucket used",
+  "blockers": [
+    "Full 367-point seed kernel theorem Pod5.p5SeedD5_packing is NOT proved/claimed (same Round-1 blocker: kernel decide reduction cost for 67,161 pairs).",
+    "#eval receipts are non-proof diagnostics only and were moved verbatim to diagnostics/eval_receipts.lean, which is not in lean_manifest.json.",
+    "Part B witness_d6 prefix-pruned Lean prototype was not launched due the lead's wrap-up order; only the prefix-pair-count plan/measurement is recorded under runs/round2/pod5_lean_round2/witness_d6/."
+  ]
+}

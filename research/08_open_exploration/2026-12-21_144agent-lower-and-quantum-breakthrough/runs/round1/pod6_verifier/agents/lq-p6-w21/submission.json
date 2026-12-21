@@ -1,0 +1,139 @@
+{
+  "agent": "lq-pod6/lq-p6-w21",
+  "pod": "pod6_verifier",
+  "task": "w21",
+  "claim": "Synthetic toy POVM/Gram fixtures exercise verifier Hermiticity, positivity, completeness, rho-weighted orthogonality and Gram PSD/residual logic on the toy graph K_{1,6} and trivial rank-one classical coding fixtures: 4 positive controls (including one tolerance-boundary control) pass all checks and 8 targeted bad variants fail exactly their declared check sets under the 1e-12 orthogonality/completeness threshold and -1e-10 PSD floor.",
+  "status": "numerical",
+  "scope": "synthetic_toy_only",
+  "synthetic_label": "SYNTHETIC_TOY_FIXTURE_NOT_ALPHA_STAR_CLAIM",
+  "not_a_claim_about": [
+    "alpha*(C7^2) in {10,11}",
+    "any real m=11 POVM code on C7 strong-square",
+    "Theta(C7) lower or upper bounds",
+    "any closed obstruction bucket 1-37"
+  ],
+  "deliverables": {
+    "generator": "build_fixtures.py",
+    "independent_checker": "check_povm_fixtures.py",
+    "fixtures_manifest": "fixtures/manifest.json",
+    "fixture_directories": 12,
+    "fixture_matrix_files": "fixtures/<fixture_id>/matrices.npz (npz arrays rho, effects, gram, frames with shape/dtype per-array sha256 metadata in metadata.json)",
+    "readme": "README.md",
+    "results": ["results/check_report.json", "results/check_report.txt"]
+  },
+  "scripts": [
+    {
+      "path": "build_fixtures.py",
+      "role": "deterministic generator of 12 synthetic toy fixtures + manifest; does not import checker",
+      "sha256": "e382ab094a530e06e05e0bc8612cdf37707c589787e16ece3cda193d2587da85"
+    },
+    {
+      "path": "check_povm_fixtures.py",
+      "role": "independent checker; does not import builder; recomputes confusability from toy graph edges; owns tolerance constants",
+      "sha256": "3bc8a814497aa79c0dedcdd92f2e3f37fef2217f3eb99c24a6704791e688f1dc"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "fixtures/manifest.json",
+      "role": "index of 12 fixtures with expected verdicts, expected failing-check sets, npz sha256 and metadata sha256",
+      "sha256": "d04f70b939f8dce631ddd09cb204b561a71b99fba9ac7fcafeade79cfc57f526"
+    },
+    {
+      "path": "results/check_report.json",
+      "role": "full per-fixture checker evidence (checks, residuals, argmax locations, hashes, selftest comparison)",
+      "sha256": "895558bee1d8009fe875f30fca15807328c8ad639b76c3317ba3562f7bc0088d"
+    },
+    {
+      "path": "results/check_report.txt",
+      "role": "human-readable captured checker output",
+      "sha256": "8082f0c8b04020bc39fc0b98cc1113825395ef2aec287336758a752b8443bfff"
+    },
+    {
+      "path": "README.md",
+      "role": "contract, fixture catalog, observed results, reproduce commands, non-claim scope",
+      "sha256": "9c9fb2c3e766406407cf53bb0a178ea65a11e143ac29d0cd62a830751b74228c"
+    }
+  ],
+  "commands": [
+    {
+      "argv": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error build_fixtures.py",
+      "cwd": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod6_verifier/agents/lq-p6-w21",
+      "exit_code": 0,
+      "stdout_summary": "wrote 12 fixtures under .../fixtures; listed all expected verdicts and failing checks"
+    },
+    {
+      "argv": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error check_povm_fixtures.py --selftest",
+      "cwd": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod6_verifier/agents/lq-p6-w21",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout_summary": "total=12 computed_pass=4 computed_fail=8 fixtures_expected_match=12; tolerance_contract_matches=True; all_expected_match=True; SELFTEST_PASS=True"
+    },
+    {
+      "argv": "for each fixture: /usr/bin/shasum -a 256 fixtures/<id>/matrices.npz compared to metadata.json npz_sha256",
+      "exit_code": 0,
+      "result": "12/12 match, 0 mismatches (independent shell hash cross-check)"
+    }
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "build_fixtures.py",
+    "check_povm_fixtures.py",
+    "fixtures/manifest.json",
+    "fixtures/good_real_diag_m3_r2/{matrices.npz,metadata.json}",
+    "fixtures/good_complex_rotated_m3_r2/{matrices.npz,metadata.json}",
+    "fixtures/good_trivial_r1_m2/{matrices.npz,metadata.json}",
+    "fixtures/boundary_good_below_tol/{matrices.npz,metadata.json}",
+    "fixtures/bad_nonpsd_effect/{matrices.npz,metadata.json}",
+    "fixtures/bad_nonpsd_gram/{matrices.npz,metadata.json}",
+    "fixtures/bad_confusable_overlap_same_vertex/{matrices.npz,metadata.json}",
+    "fixtures/bad_confusable_overlap_adjacent/{matrices.npz,metadata.json}",
+    "fixtures/bad_unequal_completeness/{matrices.npz,metadata.json}",
+    "fixtures/bad_wrong_dimension/{matrices.npz,metadata.json}",
+    "fixtures/bad_gram_residual_above_tol/{matrices.npz,metadata.json}",
+    "fixtures/bad_hash_metadata_mismatch/{matrices.npz,metadata.json}",
+    "results/check_report.json",
+    "results/check_report.txt"
+  ],
+  "evidence": {
+    "toy_graph": "toy_claw_K1_6 (7 vertices: centre 0, leaves 1..6; confusable iff equal or centre-leaf edge)",
+    "tolerances": {
+      "effect_orthogonality_frobenius": 1e-12,
+      "gram_residual_max_abs": 1e-12,
+      "completeness_frobenius": 1e-12,
+      "frames_completeness_frobenius": 1e-12,
+      "hermitian_frobenius": 1e-12,
+      "gram_consistency_frobenius": 1e-12,
+      "psd_min_eigenvalue_floor": -1e-10
+    },
+    "positive_fixtures": {
+      "good_real_diag_m3_r2": {"dtype": "float64", "m": 3, "n": 7, "r": 2, "verdict": "pass", "completeness_residual": 2.220446049250313e-16, "orthogonality_residual": 0.0, "gram_residual": 0.0},
+      "good_complex_rotated_m3_r2": {"dtype": "complex128", "m": 3, "n": 7, "r": 2, "verdict": "pass", "completeness_residual": 4.705323511035169e-16, "orthogonality_residual": 0.0, "gram_residual": 0.0},
+      "good_trivial_r1_m2": {"dtype": "float64", "m": 2, "n": 7, "r": 1, "verdict": "pass", "completeness_residual": 0.0, "orthogonality_residual": 0.0, "gram_residual": 0.0},
+      "boundary_good_below_tol": {"dtype": "float64", "m": 3, "n": 7, "r": 2, "verdict": "pass", "completeness_residual": 2.220446049250313e-16, "orthogonality_residual": 5.773502691896257e-13, "gram_residual": 5.773502691896257e-13, "note": "nonzero but below 1e-12 tolerance"}
+    },
+    "negative_fixtures": {
+      "bad_nonpsd_effect": {"verdict": "fail", "failing_checks": ["effects_psd"], "min_eigenvalue": -0.2, "argmin": [0, 1], "count_below_floor": 2},
+      "bad_nonpsd_gram": {"verdict": "fail", "failing_checks": ["gram_consistency", "gram_psd"], "gram_min_eigenvalue": -0.5, "gram_consistency_residual": 0.5},
+      "bad_confusable_overlap_same_vertex": {"verdict": "fail", "failing_checks": ["effect_orthogonality", "gram_residual"], "residual": 0.3333333333333333, "argmax": [0, 1, 1, 1], "max_same_vertex_residual": 0.3333333333333333, "max_adjacent_residual": 0.0},
+      "bad_confusable_overlap_adjacent": {"verdict": "fail", "failing_checks": ["effect_orthogonality", "gram_residual"], "residual": 0.3333333333333333, "argmax": [0, 2, 1, 0], "max_same_vertex_residual": 0.0, "max_adjacent_residual": 0.3333333333333333},
+      "bad_unequal_completeness": {"verdict": "fail", "failing_checks": ["completeness", "frames_completeness"], "effect_completeness_residual": 1.0, "argmax_message": 2, "frames_completeness_residual": 0.6666666666666666},
+      "bad_wrong_dimension": {"verdict": "fail", "failing_checks": ["dimensions"], "detail": "rho shape [3, 3] != (2,2); metadata integrity passed; numeric checks skipped without exception"},
+      "bad_gram_residual_above_tol": {"verdict": "fail", "failing_checks": ["effect_orthogonality", "gram_residual"], "residual": 5.7735026918962574e-11, "argmax": [0, 1, 1, 1], "completeness_residual": 2.220446049250313e-16, "frames_completeness_residual": 1.827827719505167e-26},
+      "bad_hash_metadata_mismatch": {"verdict": "fail", "failing_checks": ["metadata_integrity"], "detail": "recorded effects sha256 differs from actual array digest; all numeric checks on the arrays pass"}
+    },
+    "selftest_report_summary": {
+      "total": 12,
+      "computed_pass": 4,
+      "computed_fail": 8,
+      "fixtures_expected_match": 12,
+      "tolerance_contract_matches": true,
+      "all_expected_match": true,
+      "selftest_pass": true
+    }
+  },
+  "falsifier": "Re-run the two commands: any mismatch between computed verdict / exact failed-check set and fixtures/manifest.json, any hash/shape/dtype mismatch, or any nonzero exit from check_povm_fixtures.py --selftest falsifies this deliverable.",
+  "closed_buckets_constraints_avoided": "No upper-bound proposal and no closed bucket 1-37 touched; no Theta(C7) or alpha*(C7^2) claim; synthetic toy-graph verifier fixtures only. Avoids the old SCS pseudo-moment trap by not making any quantum-claim assertion.",
+  "blockers": []
+}

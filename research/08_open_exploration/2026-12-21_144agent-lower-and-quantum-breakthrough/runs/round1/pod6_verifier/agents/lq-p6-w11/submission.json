@@ -1,0 +1,95 @@
+{
+  "agent": "lq-p6-w11",
+  "pod": "pod6_verifier",
+  "claim": "Strict discrete Z7^d JSON witness format prototype validated on 144 format checks and 9 exact-method suites; exact conflict checking scales to d=12 M~200k with O(7dM)-bit cached point-index window bitsets (~65 MB peak; 177 s wall on a loadavg~145 host for a valid 200k set), whereas full-universe 7^d bitmasks are infeasible at d=12 (1.73 GB/int) and the quadratic O(M^2 d) direct pairwise check is order-of-hours at M=200k. Read-only audit of the shared verifier found 8 false accepts out of 79 strict cases (missing/typed source.method and non-string notes), plus a measured 1.56x big-int optimization.",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "exact_methods.py",
+    "discrete_format.py",
+    "test_formats.py",
+    "test_exact_methods.py",
+    "bench_discrete.py",
+    "audit_shared_verifier.py"
+  ],
+  "outputs": [
+    "results/format_tests.json",
+    "results/format_tests.log",
+    "results/exact_tests.json",
+    "results/exact_tests.log",
+    "results/benchmark.json",
+    "results/benchmark.csv",
+    "results/benchmark.log",
+    "results/shared_verifier_audit.json",
+    "results/shared_verifier_audit.log",
+    "results/shared_selftest.log",
+    "results/probe_shared_seed_d8.log",
+    "results/probe_d12_M200000.json"
+  ],
+  "files": [
+    "README.md",
+    "rules_for_integration.md",
+    "submission.json",
+    "exact_methods.py",
+    "discrete_format.py",
+    "test_formats.py",
+    "test_exact_methods.py",
+    "bench_discrete.py",
+    "audit_shared_verifier.py",
+    "results/format_tests.json",
+    "results/format_tests.log",
+    "results/exact_tests.json",
+    "results/exact_tests.log",
+    "results/benchmark.json",
+    "results/benchmark.csv",
+    "results/benchmark.log",
+    "results/shared_verifier_audit.json",
+    "results/shared_verifier_audit.log",
+    "results/shared_selftest.log",
+    "results/probe_shared_seed_d8.log",
+    "results/probe_d12_M200000.json"
+  ],
+  "commands": [
+    "CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error test_formats.py",
+    "CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error test_exact_methods.py",
+    "CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error audit_shared_verifier.py",
+    "CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error bench_discrete.py",
+    "CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error checks/verify_lower_and_quantum.py --selftest"
+  ],
+  "evidence": {
+    "test_formats": "144 passed, 0 failed, exit 0 (142 format cases + collection unique-id test + d4 seed file smoke test)",
+    "test_exact_methods": "9/9 suites passed, exit 0 (600 random cross-method sets, 441 dense conflict sets, product/wrap edge cases, seeds d4..d8, planted conflict, duplicates, guards, determinism)",
+    "audit_shared_verifier": "79 cases, prototype mismatches 0, shared verifier mismatches 8 (all SHARED_FALSE_ACCEPT: source.method missing/empty/whitespace/null/int; notes null/int/list). End-to-end CLI accepted a missing-method witness with exit 0, status verified.",
+    "shared_selftest": "60/60 passed, exit 0",
+    "benchmark_seed_d8_M12143": {
+      "ours_point_bitsets_valid": true,
+      "ours_point_bitsets_wall_s": 1.43,
+      "shared_bigint_valid": true,
+      "shared_bigint_wall_s": 1.09,
+      "ours_direct_numpy_wall_s": 27.98,
+      "shared_direct_wall_s": 16.33,
+      "trie_wall_s": 2.11,
+      "universe_bitmask_wall_s": 8.03,
+      "note": "curated matrix at loadavg ~230-260; earlier loadavg ~140 probe gave 0.57 s ours / 1.63 s shared; absolute times noisy"
+    },
+    "probe_d12_M200000_valid_product_subset": {
+      "ours_cached_point_bitsets_valid": true,
+      "ours_cached_point_bitsets_wall_s": 177.222,
+      "shared_bigint_valid": true,
+      "shared_bigint_wall_s": 275.692,
+      "peak_rss_mb": 64.93,
+      "host_loadavg": [144.56, 135.18, 131.62],
+      "speedup_cached_vs_shared": 1.5557,
+      "shared_direct_not_run": true
+    },
+    "universe_bitmask_refused_d12": "7^12 = 13,841,287,201 bits = 1.61 GiB per integer exceeds 1 GiB cap",
+    "scaling_direct_d12_valid": {
+      "n1000_wall_s_ours_shared": [0.3004, 0.3558],
+      "n2000_wall_s_ours_shared": [1.5255, 1.4511],
+      "n4000_wall_s_ours_shared": [4.4145, 3.5018],
+      "extrapolated_200k_order_of_hours": "~1.5-3 h"
+    }
+  },
+  "falsifier": "For the prototype: any valid discrete witness rejected or invalid (bool/float/string/null, out-of-range, non-square, duplicate, conflict, missing mandatory field, malformed JSON) accepted contradicts the strict rules; any cross-method disagreement in tests/exact_tests.json contradicts exactness. For the shared-verifier finding: witness JSON with kind=discrete_z7, valid points, source={\"pod\":\"p\",\"agent\":\"a\"} (no source.method) is accepted with status=verified/exit 0 by checks/verify_lower_and_quantum.py, contradicting WITNESS_FORMAT.md provenance (see results/shared_verifier_audit.json).",
+  "closed_bucket_check": "No spectral/upper-bound/closed-bucket proposal: pure exact verification infrastructure. Avoids all Buckets 1-37 and all closed lines; no corridor move claimed beyond verifying explicit witnesses.",
+  "blockers": "None for deliverable. Host loadavg ~145-260 during benchmarks makes absolute wall times noisy (relative/asymptotic evidence reported). Independent second exact method at d=12 M=200k valid set was not run to completion (trie measured to d=12 M=4000 and d=9 M=19683; shared direct is quadratic); documented as recommendation/limitation."
+}

@@ -1,0 +1,71 @@
+{
+  "agent": "lq-p1-w17",
+  "pod": "pod1_lower_records",
+  "claim": "Exact re-verification of the d=8 starting seed S (M=12143 points in Z_7^8, seeds/d8_M12143.txt): 0 conflicts by two independent exact methods (row-level big-integer bitmasks; direct cyclic Chebyshev pairwise test), and an exhaustive exact gain scan over every R=C(p) that occurs as the exact conflict set of a non-occupied candidate p with forb(p)<=5 (358,880 distinct R-sets: 1866/32793/70961/121162/132098 for r=1..5) proves MIS(F_R)=|R| for all of them, i.e. no improving star exchange of order r<=5 exists from this seed. No set of size >12143 was found; best exactly verified M at d=8 remains 12143, which equals the starting seed and is NOT a new integer record and NOT a certified lower-bound improvement (12143 < 12721; 12143^(1/8)=3.239968212767 < 3.2588407547461085). The assigned LNS/tabu search was not completed (session interrupted).",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "z7lib.py",
+    "analyze_seed.py",
+    "bench_neighborhoods.py",
+    "small_exchange_scan.py",
+    "star_gain_exact.py",
+    "star_gain_scan.py",
+    "make_witness.py",
+    "verify_witness.py"
+  ],
+  "outputs": [
+    "work/analyze_seed.out",
+    "work/seed_diagnostics.json",
+    "work/bench_neighborhoods.out",
+    "work/star_gain_exact_T5.out",
+    "work/star_gain_exact_T5.json",
+    "work/small_exchange_scan_T5.out",
+    "work/small_exchange_scan_T5.json",
+    "work/star_gain_scan_T6_r6.out",
+    "work/make_witness.out",
+    "work/verify_baseline_witness.out",
+    "work/verify_baseline_witness_v1_buggy.out"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "witness_d8_M12143_baseline_reverified.json",
+    "witness_d8_M12143_baseline_reverified.sha256",
+    "z7lib.py",
+    "analyze_seed.py",
+    "bench_neighborhoods.py",
+    "small_exchange_scan.py",
+    "star_gain_exact.py",
+    "star_gain_scan.py",
+    "make_witness.py",
+    "verify_witness.py"
+  ],
+  "best_verified_M": 12143,
+  "best_verified_M_d": 8,
+  "new_record": false,
+  "beats_certified_baseline": false,
+  "baseline_threshold_d8": 12721,
+  "witness": {
+    "path": "witness_d8_M12143_baseline_reverified.json",
+    "sha256": "e6f3080976cdf6458d7372b34f629974af54ef7639588fccb2cf50921aef11bc",
+    "label": "baseline seed re-verification only; NOT a new record",
+    "check_output": "work/verify_baseline_witness.out"
+  },
+  "exact_negative": {
+    "statement": "No improving star exchange R=C(p), |R|<=5, from the d=8 M=12143 seed: for all 358,880 distinct conflict sets of non-occupied candidates with forb(p)<=5, max_{X' independent subset of X_R} (|X'| - |N_R(X')|) = 0.",
+    "scope_limit": "Only R exactly equal to one candidate conflict set C(p) with |R|<=5. Does not cover |R|>=6 or R not equal to a single C(p). r=6 scan was interrupted with no result.",
+    "output": "work/star_gain_exact_T5.out"
+  },
+  "falsifier": "Any explicit 12144+ point 0-conflict Z_7^8 witness passing an independent two-method exact check refutes the 'no improvement found' statement (the seed r<=5 star-exchange negative itself is falsified by any R=C(p), |R|<=5, with an independent X' subset X_R satisfying |X'|>|N_R(X')|). Re-run: CUDA_VISIBLE_DEVICES=\"\" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error verify_witness.py witness_d8_M12143_baseline_reverified.json ; and star_gain_exact.py 5.",
+  "closed_bucket_check": {
+    "closest_buckets": [
+      19
+    ],
+    "why_not_closed": "This is a constructive finite lower-bound (explicit 0-conflict integer set) exercise. It proposes/revives no classical upper-bound engine from Buckets 1-37, no POD1C, no T4-SHEARER-TC-1118, no single-vertex P3^d variance floor. Bucket 19 (cube hole-counting / parity defect) is the closest topic only by being a discrete packing-counting argument; it is not used."
+  },
+  "blockers": [
+    "Harness restart interrupted the session before the assigned LNS/tabu loop was completed; no LNS/tabu result is claimed.",
+    "r=6 star-exchange scan (star_gain_scan.py 6 6) was killed before producing any r=6 output; only 3 setup log lines remain in work/star_gain_scan_T6_r6.out. Not a negative result.",
+    "small_exchange_scan_T5.json is a weaker superseded diagnostic (MIS over extras only); the corrected exact negative is star_gain_exact_T5.json."
+  ]
+}

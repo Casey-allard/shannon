@@ -1,0 +1,75 @@
+{
+  "agent": "lq-p5-w09",
+  "pod": "pod5_lean",
+  "task": "z7_power",
+  "claim": "Any Z_7^d packing of size M yields Z_7^(d*k) packings of size M^k for every k, hence ThetaGe M d, and more generally ThetaGe M d whenever M is at most the packing size.",
+  "status": "proved (Lean)",
+  "theorems": [
+    {
+      "name": "Pod5.p5Left_join",
+      "statement": "{d e : Nat} (x : Z7Point d) (y : Z7Point e) : p5Left (p5Join x y) = x",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Right_join",
+      "statement": "{d e : Nat} (x : Z7Point d) (y : Z7Point e) : p5Right (p5Join x y) = y",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Join_inj",
+      "statement": "{d e : Nat} {x₁ x₂ : Z7Point d} {y₁ y₂ : Z7Point e} (h : p5Join x₁ y₁ = p5Join x₂ y₂) : x₁ = x₂ ∧ y₁ = y₂",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.mem_p5Prod",
+      "statement": "{d e : Nat} {A : List (Z7Point d)} {B : List (Z7Point e)} {z : Z7Point (d + e)} : z ∈ p5Prod A B ↔ ∃ x ∈ A, ∃ y ∈ B, p5Join x y = z",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.nodup_map_of_inj",
+      "statement": "{α β : Type} {f : α → β} (hf : ∀ a b : α, f a = f b → a = b) {l : List α} (h : l.Nodup) : (l.map f).Nodup",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Prod_nodup",
+      "statement": "{d e : Nat} {A : List (Z7Point d)} {B : List (Z7Point e)} (hA : A.Nodup) (hB : B.Nodup) : (p5Prod A B).Nodup",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Prod_length",
+      "statement": "{d e : Nat} (A : List (Z7Point d)) (B : List (Z7Point e)) : (p5Prod A B).length = A.length * B.length",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Z7Conflict_join",
+      "statement": "{d e : Nat} {x₁ x₂ : Z7Point d} {y₁ y₂ : Z7Point e} (h : p5Z7Conflict (d + e) (p5Join x₁ y₁) (p5Join x₂ y₂)) : p5Z7Conflict d x₁ x₂ ∧ p5Z7Conflict e y₁ y₂",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Prod_packing",
+      "statement": "{d e : Nat} {A : List (Z7Point d)} {B : List (Z7Point e)} (hA : p5Z7Packing d A) (hB : p5Z7Packing e B) : p5Z7Packing (d + e) (p5Prod A B)",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Z7Packing_pow",
+      "statement": "{d : Nat} {S : List (Z7Point d)} (hS : p5Z7Packing d S) : ∀ k : Nat, ∃ T : List (Z7Point (d * k)), p5Z7Packing (d * k) T ∧ T.length = S.length ^ k",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5ThetaGe_of_z7Packing",
+      "statement": "{d : Nat} {S : List (Z7Point d)} (hS : p5Z7Packing d S) : ThetaGe S.length d",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5ThetaGe_of_z7PackingAtLeast",
+      "statement": "{d M : Nat} {S : List (Z7Point d)} (hS : p5Z7Packing d S) (hM : M ≤ S.length) : ThetaGe M d",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    }
+  ],
+  "files": ["lq-p5-w09.lean", "compile.log", "axioms.log", "README.md"],
+  "scripts": [],
+  "outputs": ["compile.log", "axioms.log"],
+  "falsifier": "A Lean 4.32.2 kernel rejection of lq-p5-w09.lean, or any exported theorem depending on an axiom outside {propext, Classical.choice, Quot.sound}. Scope limit: only the finite-to-asymptotic transfer Z_7^d packing of size M -> Z_7^(d*k) packing of size M^k (and ThetaGe M d) is formalized; no numerical record improvement is claimed.",
+  "closed_buckets_avoided": "N/A — lower-bound formalization, no upper-bound bucket used",
+  "blockers": []
+}

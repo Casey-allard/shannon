@@ -1,0 +1,52 @@
+{
+  "agent": "lq-p4u-w10",
+  "pod": "pod4_upper_r2",
+  "seat": 10,
+  "task": "R2-5 seat 10: analytic/operator route for the Gap strip inequality (projection-rank theorem) and restricted dual ansatz for the degree-4 K-lift SDP",
+  "status": "numerical",
+  "claim": "Partial exact results + numerical evidence only. Projection-rank question: for orthogonal projections P_0..P_6 on C^d with P_b P_{b+1}=0 (indices mod 7), sum rank P_b = 3d is ATTAINED for every d>=1 (explicit construction V_0=C^d, V_1=V_6=0, V_2=V_4=X, V_3=V_5=X^perp, checked d=1..8). Trivial upper bound is 7d/2. The theorem 'sum rank P_b <= 3d' is PROVED for d<=3: d=1 classical alpha(C7)=3; d=2 only >3d rank pattern (1^7) is impossible by C^2 alternation; d=3 all 7 rank patterns with sum 10 (>9) are killed exactly by saturated-edge closure (r_i+r_{i+1}=d implies V_{i+1}=V_i^perp; parity propagation forces adjacent positive-dimensional subspaces equal -> V_i perp V_i). For d>=4 no proof: d=4 29 patterns >12 (28 sum13, 1 sum14), saturation closure kills 8 leaving 21; d=5 91 patterns, 14 killed, 77 survive; d=6 239 patterns, 15 killed, 224 survive. Nonconvex projected-gradient search over all >3d patterns at d=3 (7) and d=4 (29) found minimum orthogonality penalty 0.346608962341533 (all-2 d=4 pattern: 0.693217924683066) vs ~1e-14 for known feasible sum-3d patterns; 0 realizations found. This is numerical evidence, NOT a proof; no exact counterexample. Scope: if proved the theorem covers only the orthogonal-projection subfamily with P_bP_{b+1}=0; it does not cover general positive strip operators C_{i,b} with cross-message orthogonality and non-equal totals, does not prove Tr V_{P_a}<=3, and does not prove alpha*(C7^2)<=10. Restricted dual ansatz for the degree-4 K-lift SDP: NOT obtained and NOT tested numerically in this seat; no SDP certificate or npa_degree4 manifest claimed. Round-1 structure only recalled: 4957 vars, doubled realified blocks [42,20,12,6,24,12,24,12,48,24], underlying S10xD4 localizer blocks [21,10,6,3,12,6,12,6,24,12]; smallest natural restricted ansatz would be 10 block scalars per localizer type.",
+  "scripts": [
+    "projection_rank.py",
+    "search_rank_patterns_recorded.py"
+  ],
+  "outputs": [
+    "outputs/projection_rank.json"
+  ],
+  "files": [
+    "projection_rank.py",
+    "search_rank_patterns_recorded.py",
+    "outputs/projection_rank.json",
+    "README.md",
+    "submission.json"
+  ],
+  "falsifier": "For (a): an explicit orthogonal-projection tuple in C^d (d>=1) with P_b P_{b+1}=0 and sum rank P_b > 3d would refute the theorem. None found (d<=3 exactly impossible for all dimension patterns; d=3,4 numerical search finds none). For the scope note: a projection tuple would not settle the general strip/POVM inequality, which needs positive non-projection operators. For (b): a verified restricted-ansatz dual certificate with positive PSD margin would be needed; none attempted/produced.",
+  "closed_bucket_check": "No closed classical upper-bound bucket (1-37) is re-proposed. This is an operator-theoretic attempt at the Gap Lemma strip inequality within Pod 4 quantum alpha* track plus a restricted dual ansatz for the degree-4 NPA/K-lift SDP. No theta/Delsarte/Haemers/trace-only bound is claimed as new; no alpha*<=10 claim is made. All Round-1 artifacts were read-only; no SDP solved in R2 at this seat (so no SCS-only issue and no CLARABEL receipt claimed).",
+  "evidence": {
+    "run_command": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error projection_rank.py",
+    "run_exit_code": 0,
+    "runtime_seconds": 0.75,
+    "attainability": "sum rank = 3d attained d=1..8, orthogonality_ok all true",
+    "d2_exact": "single >3d pattern (1,1,1,1,1,1,1) impossible by alternation in C^2",
+    "d3_exact": "all 7 >3d patterns (sum 10) killed by saturated-edge parity closure",
+    "saturation_audit": {
+      "d4": {"above_3d": 29, "killed": 8, "survivors": 21},
+      "d5": {"above_3d": 91, "killed": 14, "survivors": 77},
+      "d6": {"above_3d": 239, "killed": 15, "survivors": 224}
+    },
+    "numeric_subspace_search": {
+      "method": "projected gradient descent on orthonormal frames, penalty sum_b ||U_b^H U_{b+1}||_F^2",
+      "known_feasible_sum3d_penalty": "~1e-14",
+      "d3_above_3d": {"patterns": 7, "min_penalty_found": 0.346608962341533, "realized": 0},
+      "d4_above_3d": {"patterns": 29, "min_penalty_found": 0.346608962341533, "all2_pattern_penalty": 0.693217924683066, "realized": 0},
+      "caveat": "nonconvex local search; not a proof"
+    },
+    "general_theorem_status": "open at this seat: no proof for general d; no counterexample",
+    "restricted_dual_ansatz": {
+      "status": "not obtained, not tested; no certificate claimed",
+      "recalled_structure": "K-lift 4957 variables; doubled realified blocks [42,20,12,6,24,12,24,12,48,24]; base S10xD4 blocks [21,10,6,3,12,6,12,6,24,12]",
+      "smallest_natural_ansatz": "10 block scalars per localizer type (not tried)"
+    },
+    "scope_precision": "projection subfamily only; sums Sum_i C_{i,b} need not be projections; does not establish Tr V_{P_a}<=3 or alpha*(C7^2)<=10"
+  },
+  "verified_by": "self-run only (projection_rank.py exit 0 under the locked environment); independent verification by w03/w11/lead pending. No certificate generated."
+}

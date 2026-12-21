@@ -1,0 +1,44 @@
+{
+  "agent": "lq-p6-w07",
+  "agent_path": "lq-pod6/lq-p6-w07",
+  "pod": "pod6_verifier",
+  "task": "w07",
+  "tree_ref": "tree-cf3b9aaf4be9b9c1",
+  "claim": "Exact Fraction arithmetic confirms TARGETS.md: the baseline 3.2588407547461085 has least beating integers M_min(d)=floor(B^d)+1 for d=1..16 equal to [4,11,35,113,368,1198,3904,12721,41455,135093,440246,1434689,4675422,15236456,49653182,161811813], matching all 12 table rows (d=5..16) and all 12 printed 12-decimal roots by exact integer nth-root rounding; the baseline is a safe 16-decimal truncation of the audited d=700 C23 checkpoint root M_C23^(1/700) with B^700 < M_C23; and seeds d4..d8 have exactly the claimed counts, matching README sha256 prefixes, and zero conflicts under two independent exact methods.",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "runs/round1/pod6_verifier/agents/lq-p6-w07/audit_w07.py"
+  ],
+  "outputs": [
+    "runs/round1/pod6_verifier/agents/lq-p6-w07/evidence_w07.json",
+    "runs/round1/pod6_verifier/agents/lq-p6-w07/run_output_w07.txt"
+  ],
+  "files": [
+    "runs/round1/pod6_verifier/agents/lq-p6-w07/audit_w07.py",
+    "runs/round1/pod6_verifier/agents/lq-p6-w07/evidence_w07.json",
+    "runs/round1/pod6_verifier/agents/lq-p6-w07/run_output_w07.txt",
+    "runs/round1/pod6_verifier/agents/lq-p6-w07/README.md",
+    "runs/round1/pod6_verifier/agents/lq-p6-w07/submission.json"
+  ],
+  "reproduce_command": "cd research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod6_verifier/agents/lq-p6-w07 && CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error audit_w07.py",
+  "result": {
+    "overall_pass": true,
+    "exit_code": 0,
+    "threshold_table_M_matches": "12/12 (d=5..16)",
+    "threshold_table_root_matches": "12/12 (exact integer rounding)",
+    "discrepancies": [],
+    "baseline_fraction": "6517681509492217/2000000000000000",
+    "exact_B_pow700_lt_M_C23": true,
+    "C23_30digit_bracket_exact": true,
+    "C23_pair_sum": 500650591,
+    "seeds_passed": "5/5",
+    "seed_method_A_bigint_conflict_hits_total": 0,
+    "seed_method_B_direct_cyclic_conflict_pairs_total": 0,
+    "sha256_prefix_matches": "5/5",
+    "selftests_passed": true,
+    "d13_d14_root_uptick": "exact rounding behavior, not an error (relative excess 2.33497e-8 at d=13 vs 3.91515e-8 at d=14)",
+    "clarification_pairs_not_points": "500,650,591 is the verified pair count; M_C23 is a 360-digit integer; 500650591^(1/700)=1.0290296932..., not the baseline."
+  },
+  "falsifier": "Any d in 1..16 whose least integer strictly above B^d differs from the computed M_min, any TARGETS.md root string not equal to exact integer-nth-root rounding of M^(1/d), any seed with a nonzero conflicting offset/pair under either exact method or a count/SHA-256 discrepancy, or the exact inequality B^700 < M_C23 failing. None occurred: audit exit code 0, overall_pass=true.",
+  "closed_buckets_avoided": "Not an upper-bound proposal and re-proposes no closed engine: avoids all closed Buckets 1-37 of MASTER_OBSTRUCTION_MAP_2026-12-20.md, POD1C, T4-SHEARER-TC-1118, and single-vertex P3^d local-field variance floors. It is a pure exact-arithmetic audit of given lower-bound thresholds and read-only seeds."
+}

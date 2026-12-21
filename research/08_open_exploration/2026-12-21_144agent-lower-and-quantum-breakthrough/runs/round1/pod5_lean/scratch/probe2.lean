@@ -1,0 +1,23 @@
+import Init.Omega
+example (a b : Nat) (h : a < b) : a + 1 ≤ b := by omega
+#check Nat.mod_lt
+#check Fin.isLt
+#check Fin.val_mk
+#check List.mem_append
+#check List.nodup_append
+#check List.Nodup
+#check List.Pairwise
+#check List.pairwise_iff_getElem
+#check Nat.add_sub_assoc
+#check Nat.sub_add_cancel
+#check Nat.div_add_mod
+#check Nat.mod_eq_of_lt
+#check Fin.ext
+#check Fin.eq_of_val_eq
+#check List.Nodup.map
+#check List.nodup_map_iff_inj_on
+#check List.length_map
+#check List.map_inj_left
+#check decide_eq_true_eq
+#check of_decide_eq_true
+#check Nat.lt_of_lt_of_le

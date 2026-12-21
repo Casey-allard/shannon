@@ -1,0 +1,43 @@
+{
+  "agent": "lq-p1-w16",
+  "pod": "pod1_lower_records",
+  "claim": "Exact reconstruction on Z_7^8 of the d=8 field Phi_I=(1_I*K_1^{otimes 8}) for the read-only M=12143 seed (SHA-256 79e5decb5fe82755544db83093f5d57a28025e575aaaf2beea0f4b660542aa59; 0 conflicts by exact sparse integer convolution and independent direct cyclic-Chebyshev pairwise check): with the literal indicator K_1=1_{-1,0,1} the exact integer field has min=1, max=55, mean=13.820116774195675, std=6.304223540793028, so there are 0 insertable points (Phi=0) and 0 deep voids Phi<0.7, and the seed is maximal; with the c1-consistent Lovasz-weighted kernel K_1(0)=1, K_1(+-1)=c1=1/(2cos(pi/7))=0.5549581320873712 (satisfying hat K_1(+-3)=0 and sum K_1=7/theta(C7)), the float64-FFT field has mean 0.8273007803091935=M/theta(C7)^8, std 0.16005289274622175, min 0.13448841843394843, max 1.7486152010862641, with 1,153,426 (20.008%) deep voids Phi<0.7 and 0 points with Phi=0; an exhaustive exact 1-for-2 swap search over all 2,194 non-seed Phi_count=1 satellites (1,866 seed groups: 1,540 singletons, 324 pairs, 2 triples) finds NO mutually non-conflicting pair; no 0-conflict set of size >12143 was constructed, so the best verified d=8 packing is M=12143 (rate 3.2399682127669966, below certified baseline 3.2588407547461085; intermediate M=12144 rate 3.2400015637869877 also below baseline; certified improvement requires M>=12721, rate 3.2588558948146451).",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "analyze_seed.py",
+    "search1.py",
+    "verify_witness.py"
+  ],
+  "outputs": [
+    "output.txt",
+    "stderr.txt",
+    "search1_output.txt",
+    "search1_stderr.txt",
+    "verify_seed_output.txt",
+    "verify_bad_control_output.txt",
+    "verify_good_control_output.txt"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "analyze_seed.py",
+    "search1.py",
+    "verify_witness.py",
+    "output.txt",
+    "stderr.txt",
+    "search1_output.txt",
+    "search1_stderr.txt",
+    "counts.npy",
+    "verify_seed_input.json",
+    "verify_seed_output.txt",
+    "verify_bad_control_input.json",
+    "verify_bad_control_output.txt",
+    "verify_good_control_input.json",
+    "verify_good_control_output.txt"
+  ],
+  "falsifier": "Run `CUDA_VISIBLE_DEVICES=\"\" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error verify_witness.py witness.json` on any claimed new d=8 witness: it must exit 0 with both exact conflict counts 0, claimed_M==len(points)>12143, distinct coordinates in [0,6]^8. For the field/negative claims: any grid point with counts.npy[enc(x)]==0 would refute maximality; any mutually non-conflicting pair inside a Phi_count=1 satellite group would make search1.py report one_for_two_found=true and refute the 1-for-2 negative; rerunning analyze_seed.py reproduces all exact integer statistics and the FFT-vs-sparse equality check.",
+  "closed_bucket_check": {
+    "closest_buckets": [27, 19, 21],
+    "why_not_closed": "This is direct constructive lower-bound search on finite discrete Z_7^8 packings with exact integer verification, not a classical upper-bound engine or spectral certificate; no upper-bound proposal or closed-bucket construction is revived."
+  }
+}

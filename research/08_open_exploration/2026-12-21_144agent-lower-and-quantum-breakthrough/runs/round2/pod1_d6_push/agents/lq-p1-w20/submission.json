@@ -1,0 +1,37 @@
+{
+  "agent": "lq-p1-w20",
+  "pod": "pod1_d6_push",
+  "claim": "Round 2 (R2-1, task-29): exact two-method verification of the read-only d=6 START witness M=1120 (sha256 ed86c4fe3ea3b2ee437cb751a7b29ff1e4a81c7c68de8c4c1891deaff4ffa0d7; 0 conflicts), exact coord-0 7-fiber decomposition (slices [197,145,208,84,213,122,151], adjacent sums [342,353,292,297,335,273,348], all within Z7^5), exact single-slice optimality alpha(A_a)=|T_a| for all 7 slices, zero single-point extension candidates at k=1 and k=2, exact pair-slice MILP optimality (alpha(B)=current) for pairs (0,1),(2,3),(5,6), and a negative LNS search (6 seeds x 180s ~96k iterations, gains=0) found NO verified d=6 witness with M>1120; best verified M remains 1120 (START seed only); d6 baseline threshold is M>=1198, so no new record and no baseline beat.",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "d6_tools.py",
+    "finalize_verify.py",
+    "analyze_m1120.py",
+    "analyze_structure.py",
+    "slice_regions.py",
+    "slice_max_ind.py",
+    "pair_opt.py",
+    "lns_d6.py",
+    "run_batch.sh"
+  ],
+  "outputs": [
+    "output.json",
+    "output.txt",
+    "output/pair_opt.json",
+    "output/lns_r2s101.txt",
+    "output/lns_r2s102.txt",
+    "output/lns_r2s103.txt",
+    "output/lns_r2s104.txt",
+    "output/lns_r2s105.txt",
+    "output/lns_r2s106.txt"
+  ],
+  "files": [
+    "README.md",
+    "submission.json"
+  ],
+  "falsifier": "Re-run CUDA_VISIBLE_DEVICES=\"\" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 TMPDIR=\"$PWD/tmp\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error finalize_verify.py: any non-self conflict from bitmask (intersection>1120) or direct test (conflicts>0) refutes the START verification; any explicit 0-conflict Z7^6 witness with M>=1121 refutes the 'no improvement found in this seat's search' statement (M>=1198 beats the certified baseline 3.2588407547461085).",
+  "closed_bucket_check": {
+    "closest_buckets": [19, 35],
+    "why_not_closed": "Direct constructive discrete independent-set / coordinate-0 7-fiber ring and tail-lift search in Z7^6 for the Pod 1 lower-bound mission; no closed upper-bound bucket (1-37), POD1C, T4-SHEARER-TC-1118, or single-vertex P3 local-field variance floor is revived."
+  }
+}

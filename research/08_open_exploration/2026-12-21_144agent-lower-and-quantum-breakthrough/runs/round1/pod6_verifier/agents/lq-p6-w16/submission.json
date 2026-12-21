@@ -1,0 +1,37 @@
+{
+  "agent": "lq-p6-w16",
+  "pod": "pod6_verifier",
+  "claim": "Capturing Lean 4.32.2 kernel #print axioms for Pod-5 standalone Init-only modules is solved and reproduced: the pinned standalone binary is /Users/casey.allard/.elan/toolchains/leanprover--lean4---v4.32.2/bin/lean (Lean 4.32.2, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release, sha256 1b370cfcbf44e80d1b004ab1b1ab9a4c73951f9f7c242140bcff9bc577576554), whereas bare /opt/homebrew/bin/lean is an elan 4.2.4 shim defaulting to 4.37.1 outside the repo. #print axioms writes to stdout (stderr empty even on errors), in plain form \"'name' does not depend on any axioms\" or \"'name' depends on axioms: [a, b, c]\" with long lists wrapped across lines, and in --json form as one JSON object per line with data/severity/pos/kind. sorry and native_decide exit 0 (yielding sorryAx and generated *_native.native_decide.ax_* axioms), so exit status alone is insufficient. Allowed kernel axioms are exactly {propext, Classical.choice, Quot.sound}; every other axiom name or missing/malformed/ambiguous declaration result fails closed. A safe manifest schema (pod5-lean-evidence/1) plus an emitter/independent verifier/selftest were built; selftest passes 35/35 and 10/10 persisted fixtures match expectations. Concrete defects in the published shared verifier's Lean capture parsing were reproduced: primed names misparsed (foo' -> foo''), --json wrapped axiom lists corrupt tokens with literal \\n, conflicting duplicate lines silently resolve to empty regardless of order, unanchored regex matches quoted text inside error messages, fabricated captures for undeclared names are accepted, Init constants such as Classical.choice are accepted as source theorems, --rerun-lean executes arbitrary manifest-supplied argv (/usr/bin/printf accepted), and the static scan blocks only 4 tokens (misses #eval, skipKernelTC, unsafe, partial, initialize, run_cmd, implemented_by).",
+  "status": "computer-assisted (exact arithmetic)",
+  "agent_dir": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod6_verifier/agents/lq-p6-w16",
+  "lean_binary": "/Users/casey.allard/.elan/toolchains/leanprover--lean4---v4.32.2/bin/lean",
+  "lean_binary_sha256": "1b370cfcbf44e80d1b004ab1b1ab9a4c73951f9f7c242140bcff9bc577576554",
+  "lean_version": "Lean (version 4.32.2, arm64-apple-darwin24.6.0, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+  "scripts": [
+    "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod6_verifier/agents/lq-p6-w16/scripts/pod5_evidence.py",
+    "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod6_verifier/agents/lq-p6-w16/scripts/build_fixtures.py",
+    "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod6_verifier/agents/lq-p6-w16/scripts/check_fixtures.py",
+    "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod6_verifier/agents/lq-p6-w16/scripts/probe_shared_verifier.py"
+  ],
+  "outputs": [
+    "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod6_verifier/agents/lq-p6-w16/logs/selftest_report.json",
+    "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod6_verifier/agents/lq-p6-w16/logs/fixture_verification.json",
+    "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod6_verifier/agents/lq-p6-w16/logs/shared_verifier_defect_probe.json",
+    "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod6_verifier/agents/lq-p6-w16/logs/probes/01_tiny/stdout.txt",
+    "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod6_verifier/agents/lq-p6-w16/logs/probes/02_matrix/allowed.out",
+    "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod6_verifier/agents/lq-p6-w16/logs/probes/03_json_wrapping/many.out",
+    "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod6_verifier/agents/lq-p6-w16/logs/probes/03_json_wrapping/many_json.out",
+    "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod6_verifier/agents/lq-p6-w16/logs/probes/05_tactics/tactics.jsonl"
+  ],
+  "files": [
+    "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod6_verifier/agents/lq-p6-w16/README.md",
+    "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod6_verifier/agents/lq-p6-w16/findings/FINDINGS.md",
+    "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod6_verifier/agents/lq-p6-w16/submission.json",
+    "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod6_verifier/agents/lq-p6-w16/schemas/pod5_manifest.schema.json",
+    "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod6_verifier/agents/lq-p6-w16/fixtures/generated/EXPECTED.json",
+    "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod6_verifier/agents/lq-p6-w16/fixtures/generated/good/manifest.json",
+    "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod6_verifier/agents/lq-p6-w16/fixtures/generated/good/good.stdout.jsonl"
+  ],
+  "falsifier": "Any of: (1) the pinned binary path reports a version/commit/sha256 different from Lean 4.32.2 / f3b06c705e6c85f5314019d5d3baab0fec5b580c / 1b370cfcbf44e80d1b004ab1b1ab9a4c73951f9f7c242140bcff9bc577576554; (2) a fresh replay by scripts/pod5_evidence.py verify marks a manifest PASS while the real kernel output lists an axiom outside {propext, Classical.choice, Quot.sound}, or while any declared name resolves under `import Init` alone; (3) scripts/probe_shared_verifier.py fails to reproduce defects D1-D8 or the shared verifier rejects the documented defect claims; (4) selftest/fixture checks exit nonzero.",
+  "closed_bucket_check": "Not an upper-bound or spectral proposal; no Buckets 1-37 engine is revived or dressed up. Work is limited to Lean toolchain/verification infrastructure for Pod-5 lower-bound formalization; master obstruction map was read (Buckets 1-37) only as required background. No protected paths touched."
+}

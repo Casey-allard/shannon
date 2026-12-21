@@ -1,0 +1,30 @@
+{
+  "probe": "d=12 M=200000 valid subset of {0,2,4}^12 (deterministic random.Random(20261221) sampling)",
+  "captured_from": "inline background probe job bash-341cf67ca75d4b50, completed 2026-12-20 ~21:38 EST",
+  "loadavg_during_probe": [144.56, 135.18, 131.62],
+  "python": "3.15.0",
+  "numpy": "2.5.4",
+  "host": "macOS arm64, 8 logical CPUs, 16 GiB RAM, heavily shared by concurrent agents",
+  "generated_M": 200000,
+  "generation_maxrss_mb": 60.145664,
+  "results": [
+    {
+      "method": "lq-p6-w11 exact_methods.conflicts_point_bitsets (precomputed coordinate-value window bitsets; stop_first=False)",
+      "valid": true,
+      "conflict_free": true,
+      "elapsed_s": 177.222,
+      "maxrss_mb": 64.929792,
+      "note": "peak RSS includes the 200k-point Python tuple list and all bitmasks"
+    },
+    {
+      "method": "shared checks/verify_lower_and_quantum.py conflict_bigint_bitmask (on-the-fly window OR per point per coordinate)",
+      "valid": true,
+      "conflict_free": true,
+      "elapsed_s": 275.692,
+      "maxrss_mb": 64.929792,
+      "note": "same process as above; did not raise peak RSS; 1.56x slower than cached-window bitmask"
+    }
+  ],
+  "shared_direct_cyclic_not_run": "O(M^2 d) pairwise at d=12 M=200k is not time-safe; extrapolated from measured d=8 seed and d=12 scale rows in results/benchmark.json",
+  "cached_vs_shared_speedup": 1.5557
+}

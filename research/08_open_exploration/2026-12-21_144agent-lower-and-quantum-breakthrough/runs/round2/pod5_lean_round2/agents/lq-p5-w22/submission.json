@@ -1,0 +1,189 @@
+{
+  "agent": "lq-p5-w22",
+  "pod": "pod5_lean_round2",
+  "task": "graph_equiv",
+  "claim": "For Fin 7, cyclic distance 1 is exactly C7 adjacency, the Z7^d conflict predicate is the coordinatewise equality-or-adjacency relation, Z7^d packings are Nodup lists with no strong-power adjacency, and at resolution q=1 the torus conflict predicate is definitionally the Z7^d conflict predicate and equals strong-product adjacency on distinct points.",
+  "status": "proved (Lean)",
+  "theorems": [
+    {
+      "name": "Pod5.fin7_cases",
+      "statement": "\u2200 a : Fin 7, a.val = 0 \u2228 a.val = 1 \u2228 a.val = 2 \u2228 a.val = 3 \u2228 a.val = 4 \u2228 a.val = 5 \u2228 a.val = 6",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.p5Cyc_self",
+      "statement": "\u2200 (n a : Nat), p5Cyc n a a = 0",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5Adj7_iff_cyc_eq_one",
+      "statement": "\u2200 a b : Fin 7, p5Adj7 a b \u2194 p5Cyc 7 a.val b.val = 1",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.p5Adj7_symm",
+      "statement": "\u2200 a b : Fin 7, p5Adj7 a b \u2194 p5Adj7 b a",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.p5Adj7_irrefl",
+      "statement": "\u2200 a : Fin 7, \u00ac p5Adj7 a a",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.p5Adj7_not_self",
+      "statement": "\u2200 a : Fin 7, \u00ac p5Adj7 a a",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.p5Cyc7_lt_two_iff",
+      "statement": "\u2200 a b : Fin 7, p5Cyc 7 a.val b.val < 2 \u2194 a = b \u2228 p5Adj7 a b",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.p5Z7Conflict_iff_strong",
+      "statement": "\u2200 (d : Nat) (x y : Z7Point d), p5Z7Conflict d x y \u2194 \u2200 i : Fin d, x i = y i \u2228 p5Adj7 (x i) (y i)",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.p5PowAdj_symm",
+      "statement": "\u2200 (d : Nat) (x y : Z7Point d), p5PowAdj d x y \u2194 p5PowAdj d y x",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.p5PowAdj_irrefl",
+      "statement": "\u2200 (d : Nat) (x : Z7Point d), \u00ac p5PowAdj d x x",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.p5PowAdj_iff_conflict",
+      "statement": "\u2200 (d : Nat) (x y : Z7Point d), p5PowAdj d x y \u2194 x \u2260 y \u2227 p5Z7Conflict d x y",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.p5Z7Packing_iff_indepSet",
+      "statement": "\u2200 (d : Nat) (S : List (Z7Point d)), p5Z7Packing d S \u2194 S.Nodup \u2227 \u2200 x \u2208 S, \u2200 y \u2208 S, x \u2260 y \u2192 \u00ac p5PowAdj d x y",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.pairwise_of_nodup_forall_mem",
+      "statement": "\u2200 {\u03b1 : Type} {R : \u03b1 \u2192 \u03b1 \u2192 Prop} (l : List \u03b1), l.Nodup \u2192 (\u2200 x \u2208 l, \u2200 y \u2208 l, x \u2260 y \u2192 R x y) \u2192 l.Pairwise R",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.forall_mem_of_pairwise",
+      "statement": "\u2200 {\u03b1 : Type} {R : \u03b1 \u2192 \u03b1 \u2192 Prop}, (\u2200 {x y : \u03b1}, R x y \u2192 R y x) \u2192 \u2200 (l : List \u03b1), l.Pairwise R \u2192 \u2200 x \u2208 l, \u2200 y \u2208 l, x \u2260 y \u2192 R x y",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5Z7Packing_iff_pairwise",
+      "statement": "\u2200 (d : Nat) (S : List (Z7Point d)), p5Z7Packing d S \u2194 S.Nodup \u2227 S.Pairwise (fun x y => \u00ac p5PowAdj d x y)",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.p5TorusConflict_one_iff_z7Conflict",
+      "statement": "\u2200 (d : Nat) (x y : TorusPoint 1 d), p5TorusConflict 1 d x y \u2194 p5Z7Conflict d x y",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.p5TorusConflict_one_self",
+      "statement": "\u2200 (d : Nat) (x : TorusPoint 1 d), p5TorusConflict 1 d x x",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5TorusConflict_one_iff_powAdj",
+      "statement": "\u2200 (d : Nat) (x y : TorusPoint 1 d), x \u2260 y \u2192 (p5TorusConflict 1 d x y \u2194 p5PowAdj d x y)",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.p5TorusConflict_one_iff_eq_or_powAdj",
+      "statement": "\u2200 (d : Nat) (x y : TorusPoint 1 d), p5TorusConflict 1 d x y \u2194 x = y \u2228 p5PowAdj d x y",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.not_p5TorusConflict_one_iff_powAdj_literal",
+      "statement": "\u00ac (\u2200 (d : Nat) (x y : TorusPoint 1 d), p5TorusConflict 1 d x y \u2194 p5PowAdj d x y)",
+      "axioms": [
+        "propext"
+      ]
+    }
+  ],
+  "files": [
+    "lq-p5-w22.lean",
+    "compile.log",
+    "axioms.log",
+    "exit_code.txt",
+    "lean_manifest.json",
+    "verifier_result.json",
+    "README.md",
+    "submission.json"
+  ],
+  "scripts": [],
+  "outputs": [
+    "compile.log",
+    "axioms.log",
+    "verifier_result.json"
+  ],
+  "falsifier": "The literal item-4 statement without x \u2260 y is false: x = y has p5TorusConflict 1 d x x true (distance 0 < 2) and p5PowAdj d x x false (irreflexive); formalized as Pod5.not_p5TorusConflict_one_iff_powAdj_literal. The proved p5TorusConflict_one_iff_powAdj assumes x \u2260 y and is paired with p5TorusConflict_one_iff_eq_or_powAdj. S.Nodup cannot be dropped from the List.Pairwise characterization because p5PowAdj is irreflexive. No numeric lower-bound claim is made.",
+  "closed_buckets_avoided": "N/A \u2014 lower-bound formalization, no upper-bound bucket used",
+  "blockers": [],
+  "round": 2,
+  "strict_verifier": {
+    "tool": "checks/verify_lower_and_quantum.py",
+    "version": "1.1.0",
+    "ok": true,
+    "status": "verified",
+    "checked": 1,
+    "passed": 1,
+    "failed": 0,
+    "declarations": 20,
+    "axiom_union": [
+      "Quot.sound",
+      "propext"
+    ],
+    "manifest": "lean_manifest.json",
+    "receipt": "verifier_result.json"
+  }
+}

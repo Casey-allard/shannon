@@ -1,0 +1,47 @@
+{
+  "agent": "lq-p2-w16", "pod": "pod2_torus_highd", "d": 9, "assignment": "subgroup-quotient discrete codes Z_7^9/H, target M>=41455",
+  "best_exact_verified": {
+    "M": 28126, "d": 9, "root_float": 3.121370562663971, "beats_certified_baseline": false,
+    "k": 3, "|H|": 343, "m": 6, "N_G": 117649, "n_cosets": 82, "|F|": 3969, "degree": 3968,
+    "H_rref": [[1,0,0,4,6,0,0,0,0],[0,1,0,2,5,0,0,0,0],[0,0,1,4,4,0,0,0,0]],
+    "H_original_rows": [[2,1,1,0,0,0,0,0,0],[0,2,1,1,0,0,0,0,0],[0,0,2,1,1,0,0,0,0]],
+    "construction": "H span of 3 chained support rows; C = union of 82 cosets; I found by randomized greedy (6 restarts, best 82)",
+    "verified_by": ["tools/pod2_exact.py verify_witness_file: kdtree ok, 0 conflicting pairs", "bitset ok, 0 extra hits"],
+    "witness_sha256": "1c10913fd7b1352c6cc7b6ebe16327607e51c278bc5660b51f6928edfd73acfd"
+  },
+  "explored_H_stats": {
+    "random_H_d9": {
+      "k=1": {"trials": 40, "valid": 40, "|F|_min": 19575, "|F|_max": 19683, "|F|_mean": 19678.2},
+      "k=2": {"trials": 40, "valid": 40, "|F|_min": 17955, "|F|_max": 19683, "|F|_mean": 19466.45},
+      "k=3": {"trials": 40, "valid": 40, "|F|_min": 15811, "|F|_max": 19305, "|F|_mean": 18276.4},
+      "k=4": {"trials": 80, "valid": 53, "|F|_min": 9709, "|F|_max": 13303, "|F|_mean": 11803.125}
+    },
+    "structured_H": {
+      "k1 (2,1,0^7)": {"|F|": 15309, "note": "F = F_7 x B_7 -> alpha = alpha(C7^7) = 3686 blow-up"},
+      "k1 (2,1,1,0^6)": {"|F|": 16767},
+      "k1 (2,1,1,1,0^5)": {"|F|": 17739},
+      "k2 disjoint blocks (211)+(211)": {"|F|": 14283},
+      "k2 overlap chain (211)+(0211)": {"|F|": 9963},
+      "k3 blocks (211)^3": {"|F|": 12167},
+      "k3 blocks (211)^3 shifted": {"|F|": 11661},
+      "k3 overlap1 chain": {"|F|": 10935},
+      "k3 overlap2 chain (USED)": {"|F|": 3969},
+      "k3 (21110)+(021110)+(0021110)": {"|F|": 7641}
+    }
+  },
+  "greedy_and_local_search": {
+    "b=3 k=1 exact alpha via scipy.optimize.milp (HiGHS)": {"h=(1,1,2) F=23": 4, "h=(1,1,3) F=25": 4, "h=(1,2,3) F=27": 4, "h=(0,1,2) F=21": 3},
+    "b=4 k=1 greedy alpha": {"candidates": 400, "valid": 322, "greedy_alpha_max": 14, "ARW_lb_max": 15},
+    "b=4 k=2 exhaustive 14406 RREF candidates": {"valid": 6000, "greedy_alpha_max": 2, "|F|_min": 41},
+    "b=5 k=1 greedy/ARW": {"greedy_max": 39, "ARW_lb_max": 47, "|F|_min_tested": 207},
+    "b=6 k=1 ARW_lb": {"max": 148, "|F|_min_tested": 621},
+    "chain k=3 H (|F|=3969, N=117649) random greedy 6 restarts": {"sizes": [81, 82, 80, 81, 81, 79], "best": 82, "target_cosets": 121}
+  },
+  "conclusion": "No witness reaching M>=41455 found. Best exact verified lower-bound witness in this track: d=9 M=28126 (82 cosets of a k=3 subspace), root 3.12137 < certified baseline 3.2588407547. Structured chains of sparse generators dramatically shrink |F| (min observed 3969 vs random ~18000 at k=3); greedy reaches only 82/121 needed cosets; full ILS/local search not completed before hard stop.",
+  "obstructions_notes": [
+    "H cap intersection B {0} implies all 2^9 subset sums of parity-check columns distinct in G=Z_7^{9-k}; hence 2^9 <= 7^{9-k}, so k <= 5.",
+    "k=5: G=F_7^4=2401, F=image of 3^9=19683 cube vectors expected to cover nearly all of G; alpha likely 1 (single coset M=16807<41455).",
+    "Block-diagonal H with a complete factor (|F_block|=|G_block|, e.g. b=2,k=1 or b=4,k=2 saturation) collapses to a blow-up whose alpha equals remaining factor's alpha.",
+    "Random H at k=1..4 yields |F| near maximal (see stats) and random-graph second-moment estimates for max independent set fall below the target coset counts; structured H with chained sparse generators give much smaller |F|."
+  ]
+}

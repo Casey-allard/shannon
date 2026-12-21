@@ -1,0 +1,79 @@
+{
+  "agent": "lq-p4u-w10",
+  "pod": "pod4_upper",
+  "seat": 10,
+  "tree": "tree-cf3b9aaf4be9b9c1",
+  "task": "alternative upper-bound certificates beyond theta + structure of a degree-4 dual certificate",
+  "status": "numerical",
+  "claim": "No alternative route to alpha*(C7 strong-square) <= 10 was found. The best upper bound certified here is alpha* <= floor(theta') = 11 via CLARABEL (theta' = 11.006915829155902; exact closed form theta(C7)^2 = 11.006915699018139; LP 11.006915699018135). Exact strip-defect identity: S_a = sum_b d(Q_{a,b}) = 7 - 2 Tr V_{P_a} = D/7, D = sum_Q d(Q) = 49 - 4m == 1 (mod 4), so Tr V_{P_a} <= 3 for every row-pair is equivalent to D >= 9 and m <= 10. Every non-degree-4 relaxation tested fails to reach the target: theta(C7[K2]) = 3.317667208018 > 3 (CLARABEL optimal, theta' same), pairwise-trace strip LP = 7/2 = 3.5 > 3, scalar trace/fractional clique LP allows m <= 49/4 = 12.25 (m=12 feasible, m=13 infeasible), Delsarte LP = theta = 11.006916, clique traces d(Q)=5/49>0 slack at m=11. A degree-4 NPA dual certificate must contain: PSD moment-matrix dual X on words of length <=2 (dim 242551, 174277 real S_m x Aut invariant parameters at m=11), PSD site-localizer dual Y on words of length <=1 (dim 540, 1666 real invariant parameters in ten blocks of orders [21,10,6,3,12,6,12,6,24,12]), free affine multipliers (row sums/traciality/tau(1)=1 plus nonnegative multipliers for scalar inequalities), and in the minimal lift PSD duals for L_{A_i(Q)^2}, L_{B_i(Q)^2}, L_{H^2} and the 2x2 cross block K_i(Q) (13,322 invariant parameters). It must satisfy the SOS/Farkas identity D-9 = <X,M^(2)> + <Y,L_{a0}> + sum nu_e(E_e x-b_e) + sum mu_j g_j(x) with X,Y>=0, mu>=0; at m=11 the constant is D-9=5-9=-4<0 (contradiction), at m=10 it is 0. Required margin: exact PSD; numerically eps*T_block + delta*||nu|| < 4. Raw invariant dual is NOT low-dimensional (175,943 parameters before multipliers); a low-dimensional analytic ansatz is plausible only in a strongly restricted subfamily of the ten small localizer blocks (max order 24).",
+  "scripts": [
+    "alt_bounds.py"
+  ],
+  "outputs": [
+    "outputs/alt_bounds.json"
+  ],
+  "files": [
+    "alt_bounds.py",
+    "outputs/alt_bounds.json",
+    "README.md",
+    "submission.json"
+  ],
+  "falsifier": "Any exact protocol with m=11 would falsify the target; none constructed. Falsifiers of alternative routes: scalar trace LP m=12 feasible (D=1); theta(strip)=3.317667>3; pairwise-trace strip LP=3.5>3. No counterexample to alpha*<=10 was found; no exact degree-4 dual certificate was produced in this seat.",
+  "closed_bucket_check": "Re-derives/records closed theta, Delsarte, Schrijver theta', trace/fractional-clique and strip-theta obstructions (CAUTION: closed classical upper-bound buckets 1-37 are not reopened; calibration only). Acknowledges prior closures: theta=theta'=theta+ on C7^2 (Bucket 10), degree-2/Shor collapse (Buckets 20,25,26), fixed-level Terwilliger asymptotic (Bucket 27), trace-only and Haar constraints. New content is limited to exact degree-4 dual parameter/orbit accounting, the strip-defect relaxation audit, and explicit numeric insufficiency evidence for all non-degree-4 routes. No Walsh/Haemers/theta-like bucket is claimed as a proof.",
+  "evidence": {
+    "run_command": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error alt_bounds.py",
+    "runtime_seconds": 13.18,
+    "theta": {
+      "exact_closed_form": 11.006915699018139,
+      "fourier_lp_highs": 11.006915699018135,
+      "clarabel_theta_prime": 11.006915829155902,
+      "clarabel_theta_prime_status": "optimal",
+      "clarabel_theta_prime_dual_obj": 11.006915826864224,
+      "duality_gap": 2.291677958510263e-09,
+      "min_eig_primal_X": -3.1913802642020634e-10,
+      "min_eig_dual_PSD": 2.7251279882898e-09,
+      "max_abs_edge_entry": 1.580992611871512e-14,
+      "kkt_residual": 7.048192943058991e-07,
+      "theta_prime_equals_theta": "LP margin -1.78e-15",
+      "plain_theta_status": "optimal_inaccurate at 11.007172503 (min eig -9.65e-7); diagnostic only, exact value from LP/closed form"
+    },
+    "strip": {
+      "identity_checks_all_true": "D=49-4m; S_a=D/7; Tr V_P=2m/7 after Aut averaging; D==1 mod4; S_a>=1 iff m<=10 for m=0..12",
+      "m11": "D=5, S_a=5/7, Tr V_P=22/7",
+      "m10": "D=9, S_a=9/7, Tr V_P=20/7",
+      "alpha_C7_K2_exact": 3,
+      "num_max_independent_sets": 56,
+      "theta_strip_clarabel": 3.317667208017922,
+      "theta_strip_status": "optimal",
+      "theta_strip_dual_obj": 3.317667207457605,
+      "theta_strip_duality_gap": 5.603171260304407e-10,
+      "theta_strip_min_eig_X": -2.0652928994643823e-11,
+      "theta_strip_min_eig_dual": 4.643105032433141e-10,
+      "theta_prime_strip": 3.317667213671773,
+      "pairwise_trace_LP": 3.5,
+      "alpha_star_strip_upper": "floor(theta(strip))=3"
+    },
+    "scalar_trace_lp": {
+      "bound": "49/4 = 12.25",
+      "m11": {"clique_mass": "44/49", "d_Q": "5/49", "D": 5, "feasible": true},
+      "m12": {"clique_mass": "48/49", "d_Q": "1/49", "D": 1, "feasible": true, "full_lp_status": 0},
+      "m13": {"clique_mass": "52/49", "D": -3, "feasible": false, "full_lp_status": 2}
+    },
+    "degree4_dual": {
+      "word_dims_m11": {"W1": 540, "W2": 242551, "sites": 539, "len2_same": 26411, "len2_distinct": 215600},
+      "X_invariant_real_params": 174277,
+      "Y_invariant_real_params": 1666,
+      "Y_block_orders": [21, 10, 6, 3, 12, 6, 12, 6, 24, 12],
+      "S10xD4_invariant_on_W2": 28758969,
+      "minimal_clique_lift_params": 13322,
+      "total_raw_invariant_before_multipliers": 175943,
+      "primal_moment_orbits_deg1to4": [1, 17, 371, 33784],
+      "primal_slots_degree_le_4": 34174,
+      "identity": "D-9 = <X,M^(2)(x)> + <Y,L_{a0}(x)> + sum_e nu_e(E_e x-b_e) + sum_j mu_j g_j(x); X,Y>=0, mu_j>=0",
+      "margin_rule": "exact PSD; numeric certified bound requires eps*T_block + delta*||nu|| < 4 (sign gap D-9=-4 at m=11)",
+      "ansatz_verdict": "raw invariant dual not low-dimensional; analytic ansatz plausible only in a strongly restricted subfamily of the ten small localizer blocks"
+    },
+    "reproducibility": "Deterministic; reads no other seat files; writes outputs/alt_bounds.json. Orbit counts 371 and 33784 cross-checked against upper seat w02 outputs/orbit_counts.json (labelled in JSON); independent Burnside non-cyclic counts 1,17,1259,150483 recorded."
+  },
+  "verified_by": "self-checked: alt_bounds.py rerun exit 0 under CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error; independent verification by seat w11 / lead pending."
+}

@@ -1,0 +1,54 @@
+{
+  "agent": "lq-p1-w03",
+  "pod": "pod1_lower_records",
+  "claim": "At d=5 in Z_7^5 the read-only M=367 seed is independently exact-verified (two methods) as a 0-conflict baseline witness (rate 367^(1/5)=3.257865966783516, SHA-256 56a691427905dd52fe56e4e41c7edc269d114e179a68ad03f0ce7083f706b29f); heuristic simulated-annealing / parallel-tempering / zero-energy-plateau searches (fixed M=368 swap PT, size-367 plateau walk with T1/T2 extension tests, exhaustive 2-move extension check from the seed) found NO d=5 0-conflict set of size 368 or larger, so best verified M remains 367, no new d=5 record >367 was found and the certified baseline 3.2588407547461085 is NOT beaten.",
+  "status": "numerical",
+  "scripts": [
+    "common.py",
+    "verify_witness.py",
+    "analyze_seed.py",
+    "plateau_walk.py",
+    "pt_bits.py",
+    "test_bits.py",
+    "pt_engine.py",
+    "test_engine.py",
+    "greedy_probe.py",
+    "bench_ops.py"
+  ],
+  "outputs": [
+    "verify_seed_output.txt",
+    "analyze_seed_output.txt",
+    "analyze_seed_output.json",
+    "plateau_walk_output.txt",
+    "pt_bits_short_output.txt",
+    "pt_engine_short_output.txt",
+    "final_summary.json"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "final_summary.json",
+    "witness_d5_M367_seed.json",
+    "verify_witness.py",
+    "verify_seed_output.txt",
+    "analyze_seed.py",
+    "analyze_seed_output.txt",
+    "analyze_seed_output.json",
+    "plateau_walk.py",
+    "plateau_walk_output.txt",
+    "pt_bits.py",
+    "test_bits.py",
+    "pt_bits_short_output.txt",
+    "pt_engine.py",
+    "test_engine.py",
+    "pt_engine_short_output.txt",
+    "common.py",
+    "greedy_probe.py",
+    "bench_ops.py"
+  ],
+  "falsifier": "Exhibit any WITNESS_FORMAT.md-compliant witness_d5_M368_*.json: 368 distinct integer points in [0,6]^5 such that every pair has some coordinate with cyclic distance >= 2; running `CUDA_VISIBLE_DEVICES=\"\" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error verify_witness.py witness_d5_M368_*.json` must return PASS under both methods (big-int closed-neighbourhood bitmask membership and direct pairwise cyclic Chebyshev), and Fraction(368) > Fraction(\"3.2588407547461085\")**5 is True. The baseline witness claim is falsified if verify_witness.py witness_d5_M367_seed.json fails either method or its SHA-256 differs from 56a691427905dd52fe56e4e41c7edc269d114e179a68ad03f0ce7083f706b29f.",
+  "closed_bucket_check": {
+    "closest_buckets": [],
+    "why_not_closed": "Constructive lower-bound discrete witness search only (0-conflict independent sets in Z_7^5); no upper-bound/spectral engine is proposed, tested or revived, so no Bucket 1-37 is dressed up. The reported negative search is heuristic and non-exhaustive and makes no impossibility or upper-bound claim; it merely reports that no 368-point witness was found by the executed SA/PT/plateau heuristics."
+  }
+}

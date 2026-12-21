@@ -1,0 +1,37 @@
+{
+  "agent": "lq-p3-w06",
+  "pod": "pod3_blowup",
+  "claim": "Formalized fiber substitution / row-dependent lift over Z7^d. Proved: under coordinatewise cross-separation of all distinct-symbol fibers (each fiber independent), the lift is independent with W(A)=sum_{a in A} prod_i |F_{i,a_i}| <= prod_i alpha(C7^{e_i}). Since alpha(C7)=3 and alpha(C7^2)=10 (exact), every strong lift from every seed with e_i in {1,2} has rate <= sqrt(10)=3.162278 and cannot beat the baseline (exact integer check 10*10^32 < 32588407547461085^2). Gave a weaker row-dependent condition C (written proof + scripted brute-force checks) and recorded explicit kills for dropped hypotheses. No baseline-beating lift was found; d4 e=1 row-dependent ILP search hit time limits at W=108 (no improvement, optimality not proved).",
+  "status": "proved (written proof)",
+  "scripts": ["engine.py", "solve_labeling.py", "run_experiments.py"],
+  "outputs": ["results.json", "kills/kill_records.json"],
+  "files": ["README.md", "submission.json", "engine.py", "solve_labeling.py", "run_experiments.py", "results.json", "witnesses/lq-p3-w06-discrete_z7-d2-M10-v1.json", "kills/kill_records.json"],
+  "falsifier": "Any independent base code A and fibers F_{i,b} subset Z7^{e_i}, e_i in {1,2}, satisfying each F independent and all distinct-symbol pairs cross-separated, whose lift has W(A) * 10^(16 D) > 32588407547461085^D; or any row-dependent assignment satisfying condition C whose explicit lift has a conflicting pair; or an explicit d4 row-dependent e=1 labeling of the conflict graph with W>108 (to refute the no-improvement observation; note optimality was not proved).",
+  "closed_bucket_check": {
+    "closest_buckets": [1, 16, 19],
+    "why_not_closed": "This is a lower-bound constructive lift engine on explicit Z7^d witnesses, not an upper-bound proposal. It avoids all closed upper-bound buckets; the negative part is a precise finite-level obstruction for strong fiber substitution (W <= product alpha), and the witness is an exact independent set."
+  },
+  "witnesses": [
+    {
+      "path": "witnesses/lq-p3-w06-discrete_z7-d2-M10-v1.json",
+      "sha256": "e86805bf60a1a7ddaa2ce7a157a354e91871b92f53435401ba0f8dac53f79bd9",
+      "d": 2,
+      "M": 10,
+      "kind": "discrete_z7",
+      "beats_baseline": false,
+      "representation": "explicit_points"
+    }
+  ],
+  "kill_records": [
+    {
+      "path": "kills/kill_records.json",
+      "sha256": "2326b92214e5d56572cd479b084c30db3a5ba956ff6df674c4d5a646bb1a473b",
+      "ids": ["K1_no_internal_fiber_independence", "K2_only_confusable_symbol_pairs", "K3_row_dependent_drop_external_separation"]
+    }
+  ],
+  "limitations": [
+    "Hard sync froze computation before run_experiments.py was executed; brute-force lemma checks are coded but their captured output is not on disk. Results already observed from engine/solve_labeling runs are recorded in results.json.",
+    "d8 seed box-neighborhood check was not completed before freeze (seed is a read-only trusted campaign input; parsed support and dimensions checked).",
+    "Row-dependent ILP on d4 hit 90 s time limits; W=108 best incumbent found for coords 0,2,3, coord 1 had no incumbent. Optimality/global no-go for row-dependent lifts is NOT proved."
+  ]
+}

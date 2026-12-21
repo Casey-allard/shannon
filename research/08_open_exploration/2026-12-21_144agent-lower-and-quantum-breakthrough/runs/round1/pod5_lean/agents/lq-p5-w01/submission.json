@@ -1,0 +1,71 @@
+{
+  "agent": "lq-p5-w01",
+  "pod": "pod5_lean",
+  "task": "cycdist: pure-Init cyclic distance on Fin n and finite C7 adjacency facts",
+  "claim": "For the canonical p5Cyc (n a b : Nat) = min ((a+n-b)%n) (n-((a+n-b)%n)): on Fin n it is symmetric, vanishes iff a=b (n>0), is < n and at most n/2; on Fin 7, distance <2 iff equal or distance 1, and distance 1 iff cyclically adjacent (and its general-n version for n>=2).",
+  "status": "proved (Lean)",
+  "theorems": [
+    {
+      "name": "Pod5.p5Cyc_eq_of_le",
+      "statement": "forall {n a b : Nat} (hn : 0 < n) (hb : b <= a) (ha : a < n), p5Cyc n a b = min (a - b) (n - (a - b))",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Cyc_eq_of_ge",
+      "statement": "forall {n a b : Nat} (hn : 0 < n) (ha : a <= b) (hb : b < n), p5Cyc n a b = min (b - a) (n - (b - a))",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Cyc_symm",
+      "statement": "forall {n : Nat} (a b : Fin n), p5Cyc n a.val b.val = p5Cyc n b.val a.val",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Cyc_lt",
+      "statement": "forall {n : Nat} (hn : 0 < n) (a b : Fin n), p5Cyc n a.val b.val < n",
+      "axioms": ["propext"]
+    },
+    {
+      "name": "Pod5.p5Cyc_le_half",
+      "statement": "forall {n : Nat} (hn : 0 < n) (a b : Fin n), 2 * p5Cyc n a.val b.val <= n",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Cyc_zero_iff",
+      "statement": "forall {n : Nat} (hn : 0 < n) (a b : Fin n), p5Cyc n a.val b.val = 0 <-> a = b",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Cyc7_lt_two_iff",
+      "statement": "forall (a b : Fin 7), p5Cyc 7 a.val b.val < 2 <-> a = b \\/ p5Cyc 7 a.val b.val = 1",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Cyc7_eq_one_iff_adj",
+      "statement": "forall (a b : Fin 7), p5Cyc 7 a.val b.val = 1 <-> (a.val + 1) % 7 = b.val \\/ (b.val + 1) % 7 = a.val",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.p5Cyc_eq_one_iff_adj_of_le",
+      "statement": "forall {n : Nat} (hn : 1 < n) (a b : Fin n) (hba : b.val <= a.val), p5Cyc n a.val b.val = 1 <-> (a.val + 1) % n = b.val \\/ (b.val + 1) % n = a.val",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Cyc_eq_one_iff_adj",
+      "statement": "forall {n : Nat} (hn : 1 < n) (a b : Fin n), p5Cyc n a.val b.val = 1 <-> (a.val + 1) % n = b.val \\/ (b.val + 1) % n = a.val",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    }
+  ],
+  "files": ["lq-p5-w01.lean", "compile.log", "axioms.log", "compile.exit", "README.md", "submission.json"],
+  "scripts": [],
+  "outputs": ["compile.log", "axioms.log", "compile.exit"],
+  "falsifier": "All statements are pure finite-arithmetic theorems checked by the Lean kernel, so no counterexample exists in Lean 4.32.2. Scope limits: symmetry/zero/lt/le_half are stated for elements of Fin n (hence inside the range [0,n)); the general-n adjacency theorem requires 1 < n (it fails for n=1, where Fin 1 has the trivial self-adjacency but p5Cyc 1 0 0 = 0). The C7 facts are exactly the n=7 specializations.",
+  "closed_buckets_avoided": "N/A — lower-bound formalization, no upper-bound bucket used",
+  "compile": {
+    "command": "/opt/homebrew/bin/lean lq-p5-w01.lean",
+    "exit_code": 0,
+    "lean_version": "4.32.2",
+    "imports": ["Init", "Init.Omega"]
+  },
+  "blockers": []
+}

@@ -1,0 +1,10 @@
+import Init
+#check Nat.lt_of_le_of_lt
+#check Nat.le_of_lt
+#check Nat.lt_of_lt_of_le
+#check le_of_lt
+#check Nat.min_le_left
+#check Nat.min_le_right
+#check Nat.min_def
+#check if_pos
+#check if_neg

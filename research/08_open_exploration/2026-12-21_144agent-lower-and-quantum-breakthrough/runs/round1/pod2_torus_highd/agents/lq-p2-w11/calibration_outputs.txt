@@ -1,0 +1,31 @@
+# Captured calibration/benchmark outputs (float discovery; not certificates)
+
+## d=2 continuation (targets 0.5..1.02, p=20, maxiter=300, jitter=0.01)
+M 10 trial 0 E 0.0 minsep 1.02
+M 10 trial 1 E 0.0 minsep 1.02
+M 10 trial 2 E 0.1682 minsep 0.875
+M 10 trial 3 E 0.0 minsep 1.02
+M 11 trial 0 E 0.1682 minsep 0.875
+M 11 trial 1 E 0.512 minsep 0.7
+M 11 trial 2 E 0.09784 minsep 0.8667
+M 11 trial 3 E 0.09423 minsep 0.9545
+# => M=10 reaches strict margin; M=11 not (consistent with alpha(C7^2)=10).
+
+## d=3 continuation (3 trials each)
+M 33: minsep 0.7901 / 0.8747 / 0.8547   (all jams, E>0)
+M 34: minsep 0.8208 / 0.8634 / 0.8749
+M 35: minsep 0.7776 / 0.7785 / 0.8267
+M 36: minsep 0.7814 / 0.8246 / 0.8266
+# => random-start continuation fails to reach even M=33 in d=3; optimizer limitation.
+
+## d=7 discrete seed mapped x->x/2 (float check of exact witness)
+M=3686, min cyclic Linf = 1.0 exactly (float), 684636 pairs at distance exactly 1.
+smooth_dist_grad(seed,d=7,p=100,r=1.2,target=1.02): E=86.2391, pairs=684636, time~3.6s
+# Exact Fraction verification (pod2_exact.verify_torus): ok=true, L=2, min_sep="1", n=3686.
+# Campaign verifier: status="verified", pairs_checked=6791455.
+
+## Near-feasible exact integer lattices (NOT witnesses)
+c0_M3969_q12  (Z_42^7/12): bad diff elements=2 (+-x), conflicting unordered pairs=3969, pairs at dist 1=138915, min Linf=1/2
+e63_M3969_q18 (Z_63^7/18): bad diff elements=2 (+-x), conflicting unordered pairs=3969, pairs at dist 1=115101, min Linf=1/2
+# Both bad elements have order 21 => bad-edge graph is union of 21-cycles; no valid witness.
+# Annealing minimum bad counts: c0=2, e63=2, d35(M=4375)=8, d70a(M=4000)=4, d70b(M=3920)=4, c1(M=4032)=24, c2(M=4116)=10.

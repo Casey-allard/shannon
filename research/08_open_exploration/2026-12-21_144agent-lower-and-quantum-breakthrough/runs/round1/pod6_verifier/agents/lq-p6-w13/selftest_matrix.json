@@ -1,0 +1,2120 @@
+{
+  "matrix_id": "lq-p6-w13-selftest-matrix-v1",
+  "matrix_version": "1.0.0",
+  "schema_version": "1.0.0",
+  "campaign": "2026-12-21_144agent-lower-and-quantum-breakthrough",
+  "purpose": "Normative mandatory --selftest case matrix for checks/verify_lower_and_quantum.py; report format and checker live beside this file.",
+  "canonical_hash_rule": "sha256 of UTF-8 bytes of json.dumps(matrix_obj, sort_keys=True, separators=(',',':'), ensure_ascii=False)",
+  "verifier_cli": {
+    "script": "checks/verify_lower_and_quantum.py",
+    "selftest_flag": "--selftest",
+    "json_out_flag": "--json-out",
+    "json_out_dash": "write canonical JSON report to stdout and suppress text lines",
+    "required_invocation": "CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error checks/verify_lower_and_quantum.py --selftest [--json-out PATH]"
+  },
+  "tolerances": {
+    "npa_residual_tol": "0.0000001",
+    "npa_gap_tol": "0.000001",
+    "npa_psd_tol": "0.00000001",
+    "npa_dual_margin_min": "0.000001",
+    "povm_residual_tol": "0.000000000001",
+    "povm_psd_tol": "0.0000000001",
+    "povm_rank_tol": "0.00000001"
+  },
+  "allowed_lean_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "lean_static_forbidden_tokens": [
+    "sorry",
+    "admit",
+    "axiom",
+    "constant",
+    "unsafe",
+    "partial",
+    "native_decide",
+    "implemented_by",
+    "extern"
+  ],
+  "npa_base_receipt": {
+    "claim": {
+      "kind": "alpha_star_upper",
+      "graph": "C7⊠²",
+      "target_max_messages": 10,
+      "threshold": "11"
+    },
+    "npa": {
+      "level": 4,
+      "clique_localizers": {
+        "explicit": true,
+        "block_dim": 2,
+        "count": 49
+      }
+    },
+    "solver": {
+      "name": "CLARABEL",
+      "status": "optimal"
+    },
+    "objectives": {
+      "primal": "10.9989995",
+      "dual": "10.9990000"
+    },
+    "residuals": {
+      "primal": "0.000000001",
+      "dual": "0.000000001"
+    },
+    "psd": {
+      "min_primal_eigenvalue": "0.0001",
+      "min_dual_eigenvalue": "0.0001"
+    },
+    "dual_eigenvalue_receipt": {
+      "dual_bound": "10.9990000",
+      "threshold": "11",
+      "margin": "0.0010000",
+      "eigenvalue_margin": "0.0001",
+      "verification": "exact_rational_interval"
+    }
+  },
+  "npa_validation_precedence": [
+    "NPA_MALFORMED (missing/wrong-type/unparseable field)",
+    "NPA_LEVEL_NOT_4 (npa.level != 4)",
+    "NPA_LOCALIZERS_MISSING (npa.clique_localizers absent)",
+    "NPA_LOCALIZERS_INVALID (not explicit, block_dim != 2, or count != 49)",
+    "NPA_SOLVER_NOT_CLARABEL (solver.name != CLARABEL)",
+    "NPA_STATUS_NOT_OPTIMAL (solver.status != optimal)",
+    "NPA_PRIMAL_RESIDUAL_EXCEEDS_TOL (residuals.primal > npa_residual_tol)",
+    "NPA_DUAL_RESIDUAL_EXCEEDS_TOL (residuals.dual > npa_residual_tol)",
+    "NPA_PRIMAL_NOT_PSD (psd.min_primal_eigenvalue < -npa_psd_tol)",
+    "NPA_DUAL_NOT_PSD (psd.min_dual_eigenvalue < -npa_psd_tol)",
+    "NPA_DUALITY_GAP_EXCEEDS_TOL (abs(primal-dual) > npa_gap_tol)",
+    "NPA_RECEIPT_MISSING (dual_eigenvalue_receipt absent)",
+    "NPA_DUAL_RECEIPT_MISMATCH (receipt.threshold != claim.threshold OR margin != threshold-dual_bound exactly OR dual_bound < objectives.dual OR eigenvalue_margin < 0 OR verification missing)",
+    "For claim.kind == alpha_star_upper: NPA_BOUND_NOT_BELOW_THRESHOLD if dual_bound >= threshold",
+    "For claim.kind == alpha_star_upper: NPA_DUAL_MARGIN_INSUFFICIENT if margin < npa_dual_margin_min",
+    "For claim.kind == selftest_toy_sdp: steps above except threshold/margin-claim checks apply"
+  ],
+  "areas": [
+    {
+      "area_id": "discrete",
+      "title": "Discrete Z7^d witnesses with dual exact zero-conflict methods",
+      "cases": [
+        {
+          "case_id": "DISC-POS-d1-M3",
+          "description": "d=1 witness with three exact zero-conflict points {0,2,4}.",
+          "fixture_kind": "positive",
+          "expected_verdict": "accept",
+          "expected_primary_code": null,
+          "allowed_codes": [],
+          "required_methods": [
+            "bigint_bitmask",
+            "direct_cyclic_chebyshev"
+          ],
+          "fixture": {
+            "witness_id": "disc-pos-d1-m3",
+            "kind": "discrete_z7",
+            "d": 1,
+            "claimed_M": 3,
+            "points": [
+              [
+                0
+              ],
+              [
+                2
+              ],
+              [
+                4
+              ]
+            ],
+            "source": {
+              "pod": "pod6_verifier",
+              "agent": "lq-p6-w13",
+              "method": "embedded selftest fixture"
+            }
+          }
+        },
+        {
+          "case_id": "DISC-POS-d2-M10",
+          "description": "d=2 maximum independent set of C7⊠² (10 points); both exact methods must accept.",
+          "fixture_kind": "positive",
+          "expected_verdict": "accept",
+          "expected_primary_code": null,
+          "allowed_codes": [],
+          "required_methods": [
+            "bigint_bitmask",
+            "direct_cyclic_chebyshev"
+          ],
+          "fixture": {
+            "witness_id": "disc-pos-d2-m10",
+            "kind": "discrete_z7",
+            "d": 2,
+            "claimed_M": 10,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                5,
+                6
+              ],
+              [
+                6,
+                4
+              ]
+            ],
+            "source": {
+              "pod": "pod6_verifier",
+              "agent": "lq-p6-w13",
+              "method": "embedded selftest fixture"
+            }
+          }
+        },
+        {
+          "case_id": "DISC-POS-boundary-distance-2",
+          "description": "Single pair with cyclic Chebyshev distance exactly 2; allowed (conflict iff every coordinate distance ≤1).",
+          "fixture_kind": "positive",
+          "expected_verdict": "accept",
+          "expected_primary_code": null,
+          "allowed_codes": [],
+          "required_methods": [
+            "bigint_bitmask",
+            "direct_cyclic_chebyshev"
+          ],
+          "fixture": {
+            "witness_id": "disc-pos-boundary-distance-2",
+            "kind": "discrete_z7",
+            "d": 2,
+            "claimed_M": 2,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                2
+              ]
+            ],
+            "source": {
+              "pod": "pod6_verifier",
+              "agent": "lq-p6-w13",
+              "method": "embedded selftest fixture"
+            }
+          }
+        },
+        {
+          "case_id": "DISC-NEG-duplicate-point",
+          "description": "Same point repeated; must be rejected as duplicate (not merely as a conflict).",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "DISC_DUPLICATE_POINT",
+          "allowed_codes": [
+            "DISC_DUPLICATE_POINT"
+          ],
+          "required_methods": [
+            "bigint_bitmask",
+            "direct_cyclic_chebyshev"
+          ],
+          "fixture": {
+            "witness_id": "disc-neg-duplicate-point",
+            "kind": "discrete_z7",
+            "d": 2,
+            "claimed_M": 2,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "source": {
+              "pod": "pod6_verifier",
+              "agent": "lq-p6-w13",
+              "method": "embedded selftest fixture"
+            }
+          }
+        },
+        {
+          "case_id": "DISC-NEG-single-coordinate-conflict",
+          "description": "Points (0,0),(1,1): every cyclic coordinate distance is 1, so they are confusable.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "DISC_CONFLICT",
+          "allowed_codes": [
+            "DISC_CONFLICT"
+          ],
+          "required_methods": [
+            "bigint_bitmask",
+            "direct_cyclic_chebyshev"
+          ],
+          "fixture": {
+            "witness_id": "disc-neg-single-coordinate-conflict",
+            "kind": "discrete_z7",
+            "d": 2,
+            "claimed_M": 2,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "source": {
+              "pod": "pod6_verifier",
+              "agent": "lq-p6-w13",
+              "method": "embedded selftest fixture"
+            }
+          }
+        },
+        {
+          "case_id": "DISC-NEG-wrap-around-conflict",
+          "description": "Points (0,0),(6,6): cyclic differences are -1 mod 7 in both coordinates, so confusable across the wrap.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "DISC_CONFLICT",
+          "allowed_codes": [
+            "DISC_CONFLICT"
+          ],
+          "required_methods": [
+            "bigint_bitmask",
+            "direct_cyclic_chebyshev"
+          ],
+          "fixture": {
+            "witness_id": "disc-neg-wrap-around-conflict",
+            "kind": "discrete_z7",
+            "d": 2,
+            "claimed_M": 2,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                6,
+                6
+              ]
+            ],
+            "source": {
+              "pod": "pod6_verifier",
+              "agent": "lq-p6-w13",
+              "method": "embedded selftest fixture"
+            }
+          }
+        },
+        {
+          "case_id": "DISC-NEG-out-of-range-coordinate",
+          "description": "Coordinate value 7 is outside [0,6].",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "DISC_COORDINATE_OUT_OF_RANGE",
+          "allowed_codes": [
+            "DISC_COORDINATE_OUT_OF_RANGE"
+          ],
+          "required_methods": [],
+          "fixture": {
+            "witness_id": "disc-neg-out-of-range-coordinate",
+            "kind": "discrete_z7",
+            "d": 2,
+            "claimed_M": 1,
+            "points": [
+              [
+                7,
+                0
+              ]
+            ],
+            "source": {
+              "pod": "pod6_verifier",
+              "agent": "lq-p6-w13",
+              "method": "embedded selftest fixture"
+            }
+          }
+        },
+        {
+          "case_id": "DISC-NEG-non-integer-coordinate",
+          "description": "Float coordinate 1.5 is not an integer; integer coordinates only.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "DISC_NON_INTEGER_COORDINATE",
+          "allowed_codes": [
+            "DISC_NON_INTEGER_COORDINATE"
+          ],
+          "required_methods": [],
+          "fixture": {
+            "witness_id": "disc-neg-non-integer-coordinate",
+            "kind": "discrete_z7",
+            "d": 2,
+            "claimed_M": 1,
+            "points": [
+              [
+                0,
+                1.5
+              ]
+            ],
+            "source": {
+              "pod": "pod6_verifier",
+              "agent": "lq-p6-w13",
+              "method": "embedded selftest fixture"
+            }
+          }
+        },
+        {
+          "case_id": "DISC-NEG-boolean-coordinate",
+          "description": "JSON true is a bool, not an integer coordinate (Python bool is a subclass of int and must be excluded).",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "DISC_NON_INTEGER_COORDINATE",
+          "allowed_codes": [
+            "DISC_NON_INTEGER_COORDINATE"
+          ],
+          "required_methods": [],
+          "fixture": {
+            "witness_id": "disc-neg-boolean-coordinate",
+            "kind": "discrete_z7",
+            "d": 2,
+            "claimed_M": 1,
+            "points": [
+              [
+                true,
+                0
+              ]
+            ],
+            "source": {
+              "pod": "pod6_verifier",
+              "agent": "lq-p6-w13",
+              "method": "embedded selftest fixture"
+            }
+          }
+        },
+        {
+          "case_id": "DISC-NEG-claimed-M-mismatch",
+          "description": "claimed_M=3 but only two points are present.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "DISC_CLAIMED_M_MISMATCH",
+          "allowed_codes": [
+            "DISC_CLAIMED_M_MISMATCH"
+          ],
+          "required_methods": [],
+          "fixture": {
+            "witness_id": "disc-neg-claimed-m-mismatch",
+            "kind": "discrete_z7",
+            "d": 2,
+            "claimed_M": 3,
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                2
+              ]
+            ],
+            "source": {
+              "pod": "pod6_verifier",
+              "agent": "lq-p6-w13",
+              "method": "embedded selftest fixture"
+            }
+          }
+        },
+        {
+          "case_id": "DISC-NEG-wrong-dimension",
+          "description": "d=2 but the point has length 3.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "DISC_DIMENSION_MISMATCH",
+          "allowed_codes": [
+            "DISC_DIMENSION_MISMATCH"
+          ],
+          "required_methods": [],
+          "fixture": {
+            "witness_id": "disc-neg-wrong-dimension",
+            "kind": "discrete_z7",
+            "d": 2,
+            "claimed_M": 1,
+            "points": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "source": {
+              "pod": "pod6_verifier",
+              "agent": "lq-p6-w13",
+              "method": "embedded selftest fixture"
+            }
+          }
+        },
+        {
+          "case_id": "DISC-NEG-d-out-of-range",
+          "description": "d=17 is outside the WITNESS_FORMAT range 1..16.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "DISC_D_OUT_OF_RANGE",
+          "allowed_codes": [
+            "DISC_D_OUT_OF_RANGE"
+          ],
+          "required_methods": [],
+          "fixture": {
+            "witness_id": "disc-neg-d-out-of-range",
+            "kind": "discrete_z7",
+            "d": 17,
+            "claimed_M": 1,
+            "points": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "source": {
+              "pod": "pod6_verifier",
+              "agent": "lq-p6-w13",
+              "method": "embedded selftest fixture"
+            }
+          }
+        },
+        {
+          "case_id": "DISC-NEG-malformed-missing-points",
+          "description": "Discrete witness object has no points field.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "DISC_MALFORMED",
+          "allowed_codes": [
+            "DISC_MALFORMED"
+          ],
+          "required_methods": [],
+          "fixture": {
+            "witness_id": "disc-neg-malformed",
+            "kind": "discrete_z7",
+            "d": 2,
+            "claimed_M": 1,
+            "source": {
+              "pod": "pod6_verifier",
+              "agent": "lq-p6-w13",
+              "method": "embedded selftest fixture"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "area_id": "torus",
+      "title": "Exact rational continuous-torus witnesses via fractions.Fraction cyclic L∞",
+      "cases": [
+        {
+          "case_id": "TORUS-POS-d1-M3-exact",
+          "description": "Three exact rational points in R/(7/2)Z: 0, 7/6, 7/3; pairwise cyclic distance 7/6 ≥ 1.",
+          "fixture_kind": "positive",
+          "expected_verdict": "accept",
+          "expected_primary_code": null,
+          "allowed_codes": [],
+          "required_methods": [
+            "fraction_cyclic_linf"
+          ],
+          "fixture": {
+            "witness_id": "torus-pos-d1-m3-exact",
+            "kind": "continuous_torus",
+            "d": 1,
+            "claimed_M": 3,
+            "points": [
+              [
+                "0"
+              ],
+              [
+                "7/6"
+              ],
+              [
+                "7/3"
+              ]
+            ],
+            "source": {
+              "pod": "pod6_verifier",
+              "agent": "lq-p6-w13",
+              "method": "embedded selftest fixture"
+            }
+          }
+        },
+        {
+          "case_id": "TORUS-POS-boundary-distance-exact1",
+          "description": "Cyclic L∞ distance exactly 1, including a wrap-around pair (0 and 5/2 differ by 7/2-1); ≥1 is accepted.",
+          "fixture_kind": "positive",
+          "expected_verdict": "accept",
+          "expected_primary_code": null,
+          "allowed_codes": [],
+          "required_methods": [
+            "fraction_cyclic_linf"
+          ],
+          "fixture": {
+            "witness_id": "torus-pos-boundary-distance-exact1",
+            "kind": "continuous_torus",
+            "d": 2,
+            "claimed_M": 3,
+            "points": [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0"
+              ],
+              [
+                "5/2",
+                "0"
+              ]
+            ],
+            "source": {
+              "pod": "pod6_verifier",
+              "agent": "lq-p6-w13",
+              "method": "embedded selftest fixture"
+            }
+          }
+        },
+        {
+          "case_id": "TORUS-POS-d2-M9-grid",
+          "description": "3×3 rational grid with spacing 7/6 in both cyclic coordinates (all pairwise L∞ ≥ 7/6).",
+          "fixture_kind": "positive",
+          "expected_verdict": "accept",
+          "expected_primary_code": null,
+          "allowed_codes": [],
+          "required_methods": [
+            "fraction_cyclic_linf"
+          ],
+          "fixture": {
+            "witness_id": "torus-pos-d2-m9-grid",
+            "kind": "continuous_torus",
+            "d": 2,
+            "claimed_M": 9,
+            "points": [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "7/6"
+              ],
+              [
+                "0",
+                "7/3"
+              ],
+              [
+                "7/6",
+                "0"
+              ],
+              [
+                "7/6",
+                "7/6"
+              ],
+              [
+                "7/6",
+                "7/3"
+              ],
+              [
+                "7/3",
+                "0"
+              ],
+              [
+                "7/3",
+                "7/6"
+              ],
+              [
+                "7/3",
+                "7/3"
+              ]
+            ],
+            "source": {
+              "pod": "pod6_verifier",
+              "agent": "lq-p6-w13",
+              "method": "embedded selftest fixture"
+            }
+          }
+        },
+        {
+          "case_id": "TORUS-NEG-near-conflict-13over14",
+          "description": "Points 0 and 18/7 in d=1: raw difference 18/7 > 7/4, cyclic distance 7/2-18/7 = 13/14 < 1 (exact rational near-conflict).",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "TORUS_DISTANCE_CONFLICT",
+          "allowed_codes": [
+            "TORUS_DISTANCE_CONFLICT"
+          ],
+          "required_methods": [
+            "fraction_cyclic_linf"
+          ],
+          "fixture": {
+            "witness_id": "torus-neg-near-conflict-13over14",
+            "kind": "continuous_torus",
+            "d": 1,
+            "claimed_M": 2,
+            "points": [
+              [
+                "0"
+              ],
+              [
+                "18/7"
+              ]
+            ],
+            "source": {
+              "pod": "pod6_verifier",
+              "agent": "lq-p6-w13",
+              "method": "embedded selftest fixture"
+            }
+          }
+        },
+        {
+          "case_id": "TORUS-NEG-duplicate-nonreduced",
+          "description": "Two coordinates '1/2' and '2/4' are the same Fraction; duplicate must be detected before distance.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "TORUS_DUPLICATE_POINT",
+          "allowed_codes": [
+            "TORUS_DUPLICATE_POINT"
+          ],
+          "required_methods": [
+            "fraction_cyclic_linf"
+          ],
+          "fixture": {
+            "witness_id": "torus-neg-duplicate-nonreduced",
+            "kind": "continuous_torus",
+            "d": 1,
+            "claimed_M": 2,
+            "points": [
+              [
+                "1/2"
+              ],
+              [
+                "2/4"
+              ]
+            ],
+            "source": {
+              "pod": "pod6_verifier",
+              "agent": "lq-p6-w13",
+              "method": "embedded selftest fixture"
+            }
+          }
+        },
+        {
+          "case_id": "TORUS-NEG-float-literal",
+          "description": "JSON floating-point numbers in coordinates are forbidden even if integer-valued.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "TORUS_FLOAT_NOT_ALLOWED",
+          "allowed_codes": [
+            "TORUS_FLOAT_NOT_ALLOWED"
+          ],
+          "required_methods": [
+            "fraction_cyclic_linf"
+          ],
+          "fixture": {
+            "witness_id": "torus-neg-float-literal",
+            "kind": "continuous_torus",
+            "d": 1,
+            "claimed_M": 2,
+            "points": [
+              [
+                0.0
+              ],
+              [
+                2.0
+              ]
+            ],
+            "source": {
+              "pod": "pod6_verifier",
+              "agent": "lq-p6-w13",
+              "method": "embedded selftest fixture"
+            }
+          }
+        },
+        {
+          "case_id": "TORUS-NEG-decimal-string",
+          "description": "A decimal string '0.5' is a float encoding, not an exact 'p' or 'p/q' rational; must be rejected.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "TORUS_FLOAT_NOT_ALLOWED",
+          "allowed_codes": [
+            "TORUS_FLOAT_NOT_ALLOWED"
+          ],
+          "required_methods": [
+            "fraction_cyclic_linf"
+          ],
+          "fixture": {
+            "witness_id": "torus-neg-decimal-string",
+            "kind": "continuous_torus",
+            "d": 1,
+            "claimed_M": 2,
+            "points": [
+              [
+                "0"
+              ],
+              [
+                "0.5"
+              ]
+            ],
+            "source": {
+              "pod": "pod6_verifier",
+              "agent": "lq-p6-w13",
+              "method": "embedded selftest fixture"
+            }
+          }
+        },
+        {
+          "case_id": "TORUS-NEG-zero-denominator",
+          "description": "'1/0' is not a valid rational with positive denominator.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "TORUS_INVALID_RATIONAL",
+          "allowed_codes": [
+            "TORUS_INVALID_RATIONAL"
+          ],
+          "required_methods": [
+            "fraction_cyclic_linf"
+          ],
+          "fixture": {
+            "witness_id": "torus-neg-zero-denominator",
+            "kind": "continuous_torus",
+            "d": 1,
+            "claimed_M": 2,
+            "points": [
+              [
+                "0"
+              ],
+              [
+                "1/0"
+              ]
+            ],
+            "source": {
+              "pod": "pod6_verifier",
+              "agent": "lq-p6-w13",
+              "method": "embedded selftest fixture"
+            }
+          }
+        },
+        {
+          "case_id": "TORUS-NEG-out-of-range-right-endpoint",
+          "description": "Coordinate 7/2 equals the right endpoint, which is excluded; required range is 0 ≤ x < 7/2.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "TORUS_OUT_OF_RANGE",
+          "allowed_codes": [
+            "TORUS_OUT_OF_RANGE"
+          ],
+          "required_methods": [
+            "fraction_cyclic_linf"
+          ],
+          "fixture": {
+            "witness_id": "torus-neg-out-of-range-right-endpoint",
+            "kind": "continuous_torus",
+            "d": 1,
+            "claimed_M": 2,
+            "points": [
+              [
+                "0"
+              ],
+              [
+                "7/2"
+              ]
+            ],
+            "source": {
+              "pod": "pod6_verifier",
+              "agent": "lq-p6-w13",
+              "method": "embedded selftest fixture"
+            }
+          }
+        },
+        {
+          "case_id": "TORUS-NEG-out-of-range-negative",
+          "description": "Negative coordinate -1/2 is outside [0,7/2).",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "TORUS_OUT_OF_RANGE",
+          "allowed_codes": [
+            "TORUS_OUT_OF_RANGE"
+          ],
+          "required_methods": [
+            "fraction_cyclic_linf"
+          ],
+          "fixture": {
+            "witness_id": "torus-neg-out-of-range-negative",
+            "kind": "continuous_torus",
+            "d": 1,
+            "claimed_M": 1,
+            "points": [
+              [
+                "-1/2"
+              ]
+            ],
+            "source": {
+              "pod": "pod6_verifier",
+              "agent": "lq-p6-w13",
+              "method": "embedded selftest fixture"
+            }
+          }
+        },
+        {
+          "case_id": "TORUS-NEG-claimed-M-mismatch",
+          "description": "claimed_M=3 but only two points are supplied.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "TORUS_CLAIMED_M_MISMATCH",
+          "allowed_codes": [
+            "TORUS_CLAIMED_M_MISMATCH"
+          ],
+          "required_methods": [
+            "fraction_cyclic_linf"
+          ],
+          "fixture": {
+            "witness_id": "torus-neg-claimed-m-mismatch",
+            "kind": "continuous_torus",
+            "d": 1,
+            "claimed_M": 3,
+            "points": [
+              [
+                "0"
+              ],
+              [
+                "2"
+              ]
+            ],
+            "source": {
+              "pod": "pod6_verifier",
+              "agent": "lq-p6-w13",
+              "method": "embedded selftest fixture"
+            }
+          }
+        },
+        {
+          "case_id": "TORUS-NEG-dimension-mismatch",
+          "description": "d=2 but the point has three coordinates.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "TORUS_DIMENSION_MISMATCH",
+          "allowed_codes": [
+            "TORUS_DIMENSION_MISMATCH"
+          ],
+          "required_methods": [
+            "fraction_cyclic_linf"
+          ],
+          "fixture": {
+            "witness_id": "torus-neg-dimension-mismatch",
+            "kind": "continuous_torus",
+            "d": 2,
+            "claimed_M": 1,
+            "points": [
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "source": {
+              "pod": "pod6_verifier",
+              "agent": "lq-p6-w13",
+              "method": "embedded selftest fixture"
+            }
+          }
+        },
+        {
+          "case_id": "TORUS-NEG-malformed-missing-points",
+          "description": "Torus witness object has no points field.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "TORUS_MALFORMED",
+          "allowed_codes": [
+            "TORUS_MALFORMED"
+          ],
+          "required_methods": [
+            "fraction_cyclic_linf"
+          ],
+          "fixture": {
+            "witness_id": "torus-neg-malformed",
+            "kind": "continuous_torus",
+            "d": 1,
+            "claimed_M": 1,
+            "source": {
+              "pod": "pod6_verifier",
+              "agent": "lq-p6-w13",
+              "method": "embedded selftest fixture"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "area_id": "npa_clarabel",
+      "title": "Degree-4 NPA CLARABEL dual-eigenvalue receipt and primal/dual residual checks",
+      "cases": [
+        {
+          "case_id": "NPA-POS-live-clarabel-toy-sdp",
+          "description": "Live CLARABEL run on tiny SDP: maximize x s.t. [[1,x],[x,1]] ⪰ 0 (optimum x=1); construct and validate a receipt with claim.kind='selftest_toy_sdp' through the same validator. Proves CLARABEL is actually called and accepted.",
+          "fixture_kind": "positive",
+          "expected_verdict": "accept",
+          "expected_primary_code": null,
+          "allowed_codes": [],
+          "required_methods": [
+            "npa_clarabel_receipt"
+          ],
+          "fixture": {
+            "type": "live_small_sdp",
+            "solver": "CLARABEL",
+            "sdp": "maximize x subject to [[1,x],[x,1]] >= 0",
+            "optimum": "1",
+            "claim_kind": "selftest_toy_sdp",
+            "threshold": "2"
+          }
+        },
+        {
+          "case_id": "NPA-POS-upper-certificate-margin",
+          "description": "Valid degree-4 receipt with explicit 2×2 clique localizers, CLARABEL optimal status, small residuals, PSD margins, and verified dual bound 10.9990000 below threshold 11 with margin 0.001.",
+          "fixture_kind": "positive",
+          "expected_verdict": "accept",
+          "expected_primary_code": null,
+          "allowed_codes": [],
+          "required_methods": [
+            "npa_clarabel_receipt"
+          ],
+          "fixture": {
+            "type": "receipt_overrides",
+            "base": "npa_base_receipt",
+            "overrides": {},
+            "delete": []
+          }
+        },
+        {
+          "case_id": "NPA-POS-eig-within-tol",
+          "description": "Boundary positive: minimum eigenvalues -1e-9 and -5e-9 (within PSD tolerance -1e-8), residuals 5e-8 (within 1e-7).",
+          "fixture_kind": "positive",
+          "expected_verdict": "accept",
+          "expected_primary_code": null,
+          "allowed_codes": [],
+          "required_methods": [
+            "npa_clarabel_receipt"
+          ],
+          "fixture": {
+            "type": "receipt_overrides",
+            "base": "npa_base_receipt",
+            "overrides": {
+              "psd": {
+                "min_primal_eigenvalue": "-0.000000001",
+                "min_dual_eigenvalue": "-0.000000005"
+              },
+              "residuals": {
+                "primal": "0.00000005",
+                "dual": "0.00000005"
+              }
+            },
+            "delete": []
+          }
+        },
+        {
+          "case_id": "NPA-NEG-scs-only",
+          "description": "Solver is SCS, not CLARABEL; SCS-only evidence is rejected.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "NPA_SOLVER_NOT_CLARABEL",
+          "allowed_codes": [
+            "NPA_SOLVER_NOT_CLARABEL"
+          ],
+          "required_methods": [
+            "npa_clarabel_receipt"
+          ],
+          "fixture": {
+            "type": "receipt_overrides",
+            "base": "npa_base_receipt",
+            "overrides": {
+              "solver": {
+                "name": "SCS"
+              }
+            },
+            "delete": []
+          }
+        },
+        {
+          "case_id": "NPA-NEG-status-inaccurate",
+          "description": "CLARABEL status 'optimal_inaccurate' is not accepted.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "NPA_STATUS_NOT_OPTIMAL",
+          "allowed_codes": [
+            "NPA_STATUS_NOT_OPTIMAL"
+          ],
+          "required_methods": [
+            "npa_clarabel_receipt"
+          ],
+          "fixture": {
+            "type": "receipt_overrides",
+            "base": "npa_base_receipt",
+            "overrides": {
+              "solver": {
+                "status": "optimal_inaccurate"
+              }
+            },
+            "delete": []
+          }
+        },
+        {
+          "case_id": "NPA-NEG-primal-residual",
+          "description": "Primal residual 1e-6 exceeds tolerance 1e-7.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "NPA_PRIMAL_RESIDUAL_EXCEEDS_TOL",
+          "allowed_codes": [
+            "NPA_PRIMAL_RESIDUAL_EXCEEDS_TOL"
+          ],
+          "required_methods": [
+            "npa_clarabel_receipt"
+          ],
+          "fixture": {
+            "type": "receipt_overrides",
+            "base": "npa_base_receipt",
+            "overrides": {
+              "residuals": {
+                "primal": "0.000001"
+              }
+            },
+            "delete": []
+          }
+        },
+        {
+          "case_id": "NPA-NEG-dual-residual",
+          "description": "Dual residual 1e-6 exceeds tolerance 1e-7.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "NPA_DUAL_RESIDUAL_EXCEEDS_TOL",
+          "allowed_codes": [
+            "NPA_DUAL_RESIDUAL_EXCEEDS_TOL"
+          ],
+          "required_methods": [
+            "npa_clarabel_receipt"
+          ],
+          "fixture": {
+            "type": "receipt_overrides",
+            "base": "npa_base_receipt",
+            "overrides": {
+              "residuals": {
+                "dual": "0.000001"
+              }
+            },
+            "delete": []
+          }
+        },
+        {
+          "case_id": "NPA-NEG-duality-gap",
+          "description": "Primal objective 10.8 vs dual objective 10.999: gap 0.199 exceeds 1e-6.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "NPA_DUALITY_GAP_EXCEEDS_TOL",
+          "allowed_codes": [
+            "NPA_DUALITY_GAP_EXCEEDS_TOL"
+          ],
+          "required_methods": [
+            "npa_clarabel_receipt"
+          ],
+          "fixture": {
+            "type": "receipt_overrides",
+            "base": "npa_base_receipt",
+            "overrides": {
+              "objectives": {
+                "primal": "10.8000000"
+              }
+            },
+            "delete": []
+          }
+        },
+        {
+          "case_id": "NPA-NEG-primal-eig-negative",
+          "description": "Minimum primal eigenvalue -1e-5 violates PSD tolerance -1e-8.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "NPA_PRIMAL_NOT_PSD",
+          "allowed_codes": [
+            "NPA_PRIMAL_NOT_PSD"
+          ],
+          "required_methods": [
+            "npa_clarabel_receipt"
+          ],
+          "fixture": {
+            "type": "receipt_overrides",
+            "base": "npa_base_receipt",
+            "overrides": {
+              "psd": {
+                "min_primal_eigenvalue": "-0.00001"
+              }
+            },
+            "delete": []
+          }
+        },
+        {
+          "case_id": "NPA-NEG-dual-eig-negative",
+          "description": "Minimum dual eigenvalue -1e-5 violates PSD tolerance -1e-8.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "NPA_DUAL_NOT_PSD",
+          "allowed_codes": [
+            "NPA_DUAL_NOT_PSD"
+          ],
+          "required_methods": [
+            "npa_clarabel_receipt"
+          ],
+          "fixture": {
+            "type": "receipt_overrides",
+            "base": "npa_base_receipt",
+            "overrides": {
+              "psd": {
+                "min_dual_eigenvalue": "-0.00001"
+              }
+            },
+            "delete": []
+          }
+        },
+        {
+          "case_id": "NPA-NEG-receipt-missing",
+          "description": "No dual_eigenvalue_receipt is supplied.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "NPA_RECEIPT_MISSING",
+          "allowed_codes": [
+            "NPA_RECEIPT_MISSING"
+          ],
+          "required_methods": [
+            "npa_clarabel_receipt"
+          ],
+          "fixture": {
+            "type": "receipt_overrides",
+            "base": "npa_base_receipt",
+            "overrides": {},
+            "delete": [
+              "dual_eigenvalue_receipt"
+            ]
+          }
+        },
+        {
+          "case_id": "NPA-NEG-dual-receipt-below-dual-obj",
+          "description": "Receipt claims dual_bound 10.998 below the solved dual objective 10.999 (unjustified strengthening); margin is internally 11-10.998=0.002 but bound < dual_obj.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "NPA_DUAL_RECEIPT_MISMATCH",
+          "allowed_codes": [
+            "NPA_DUAL_RECEIPT_MISMATCH"
+          ],
+          "required_methods": [
+            "npa_clarabel_receipt"
+          ],
+          "fixture": {
+            "type": "receipt_overrides",
+            "base": "npa_base_receipt",
+            "overrides": {
+              "dual_eigenvalue_receipt": {
+                "dual_bound": "10.9980000",
+                "margin": "0.0020000"
+              }
+            },
+            "delete": []
+          }
+        },
+        {
+          "case_id": "NPA-NEG-dual-margin-insufficient",
+          "description": "Receipt bound 10.9999995 with exact consistent margin 5e-7, which is positive but below required 1e-6 margin.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "NPA_DUAL_MARGIN_INSUFFICIENT",
+          "allowed_codes": [
+            "NPA_DUAL_MARGIN_INSUFFICIENT"
+          ],
+          "required_methods": [
+            "npa_clarabel_receipt"
+          ],
+          "fixture": {
+            "type": "receipt_overrides",
+            "base": "npa_base_receipt",
+            "overrides": {
+              "objectives": {
+                "primal": "10.9999995",
+                "dual": "10.9999995"
+              },
+              "dual_eigenvalue_receipt": {
+                "dual_bound": "10.9999995",
+                "margin": "0.0000005"
+              }
+            },
+            "delete": []
+          }
+        },
+        {
+          "case_id": "NPA-NEG-bound-not-below-threshold",
+          "description": "Theta(C7)^2 trap: dual bound 11.006916 exceeds threshold 11 yet the manifest claims upper target 10. Must reject even though solver/residual/eigen margins are healthy.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "NPA_BOUND_NOT_BELOW_THRESHOLD",
+          "allowed_codes": [
+            "NPA_BOUND_NOT_BELOW_THRESHOLD"
+          ],
+          "required_methods": [
+            "npa_clarabel_receipt"
+          ],
+          "fixture": {
+            "type": "receipt_overrides",
+            "base": "npa_base_receipt",
+            "overrides": {
+              "objectives": {
+                "primal": "11.0069155",
+                "dual": "11.0069160"
+              },
+              "dual_eigenvalue_receipt": {
+                "dual_bound": "11.0069160",
+                "margin": "-0.0069160"
+              }
+            },
+            "delete": []
+          }
+        },
+        {
+          "case_id": "NPA-NEG-level-not-4",
+          "description": "NPA level is 3, not the required degree 4.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "NPA_LEVEL_NOT_4",
+          "allowed_codes": [
+            "NPA_LEVEL_NOT_4"
+          ],
+          "required_methods": [
+            "npa_clarabel_receipt"
+          ],
+          "fixture": {
+            "type": "receipt_overrides",
+            "base": "npa_base_receipt",
+            "overrides": {
+              "npa": {
+                "level": 3
+              }
+            },
+            "delete": []
+          }
+        },
+        {
+          "case_id": "NPA-NEG-localizers-missing",
+          "description": "Clique localizer metadata is missing; explicit 2×2 clique localizers are required.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "NPA_LOCALIZERS_MISSING",
+          "allowed_codes": [
+            "NPA_LOCALIZERS_MISSING"
+          ],
+          "required_methods": [
+            "npa_clarabel_receipt"
+          ],
+          "fixture": {
+            "type": "receipt_overrides",
+            "base": "npa_base_receipt",
+            "overrides": {},
+            "delete": [
+              "npa.clique_localizers"
+            ]
+          }
+        },
+        {
+          "case_id": "NPA-NEG-localizers-not-2x2",
+          "description": "Clique localizers declare block_dim=3 instead of 2×2.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "NPA_LOCALIZERS_INVALID",
+          "allowed_codes": [
+            "NPA_LOCALIZERS_INVALID"
+          ],
+          "required_methods": [
+            "npa_clarabel_receipt"
+          ],
+          "fixture": {
+            "type": "receipt_overrides",
+            "base": "npa_base_receipt",
+            "overrides": {
+              "npa": {
+                "clique_localizers": {
+                  "explicit": true,
+                  "block_dim": 3,
+                  "count": 49
+                }
+              }
+            },
+            "delete": []
+          }
+        },
+        {
+          "case_id": "NPA-NEG-malformed-missing-solver",
+          "description": "Solver block is absent; receipt is malformed.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "NPA_MALFORMED",
+          "allowed_codes": [
+            "NPA_MALFORMED"
+          ],
+          "required_methods": [
+            "npa_clarabel_receipt"
+          ],
+          "fixture": {
+            "type": "receipt_overrides",
+            "base": "npa_base_receipt",
+            "overrides": {},
+            "delete": [
+              "solver"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "area_id": "povm_gram_orthogonality",
+      "title": "POVM Gram/frame/rank and zero-error orthogonality checks (m=10 valid code; m=11 logic path)",
+      "cases": [
+        {
+          "case_id": "POVM-POS-classical-m10-C7sq-exact",
+          "description": "Exact integer vector POVM code on C7⊠²: m=10, N=49 sites, r=D=3. Independent set I={0,2,12,15,17,26,29,31,41,46} (index 7*x+y on VERT=((x,y)) x,y in 0..6). Vector w_i at vertex I[(i+j)%10] is e_j for j=0,1,2. Frame operator sum_u w_i^u w_i^{u*}=I_3 for every i; pairwise inner products at confusable sites are exactly 0; Gram PSD rank 3. Declared orthogonality/frame/gram residuals are 0.",
+          "fixture_kind": "positive",
+          "expected_verdict": "accept",
+          "expected_primary_code": null,
+          "allowed_codes": [],
+          "required_methods": [
+            "povm_gram_check",
+            "povm_frame_consistency",
+            "povm_orthogonality_check"
+          ],
+          "fixture": {
+            "type": "povm_vectors",
+            "graph": "C7x7_strong",
+            "vertices": 49,
+            "m": 10,
+            "local_dim": 3,
+            "rank": 3,
+            "independent_set_vertices": [
+              0,
+              2,
+              12,
+              15,
+              17,
+              26,
+              29,
+              31,
+              41,
+              46
+            ],
+            "vector_rule": "w[i][I[(i+j)%10]][j] = 1 for i in 0..9, j in 0..2; all other entries 0 (real, exact integers)",
+            "declared": {
+              "orthogonality_residual": "0",
+              "frame_residual": "0",
+              "gram_residual": "0"
+            }
+          }
+        },
+        {
+          "case_id": "POVM-POS-m11-isolated-graph-exact",
+          "description": "Internal logic fixture for the m=11 acceptance path: graph is 11 isolated vertices (no edges), m=11, N=11, D=r=1; message i has w_i at vertex i equal to 1. Confusable pairs are only (u,u), and each site has one nonzero message. This tests m=11 shape/rank/orthogonality logic only and is NOT a C7⊠² code.",
+          "fixture_kind": "positive",
+          "expected_verdict": "accept",
+          "expected_primary_code": null,
+          "allowed_codes": [],
+          "required_methods": [
+            "povm_gram_check",
+            "povm_frame_consistency",
+            "povm_orthogonality_check"
+          ],
+          "fixture": {
+            "type": "povm_vectors",
+            "graph": "toy_11_isolated_vertices",
+            "vertices": 11,
+            "m": 11,
+            "local_dim": 1,
+            "rank": 1,
+            "vector_rule": "w[i][i][0] = 1 for i in 0..10; all other entries 0",
+            "declared": {
+              "orthogonality_residual": "0",
+              "frame_residual": "0",
+              "gram_residual": "0"
+            }
+          }
+        },
+        {
+          "case_id": "POVM-POS-near-boundary-residual-5e-13",
+          "description": "Same exact m=10 C7⊠² code, then add delta=5e-13 to w[9][0][0] (site 0=I[0], component 0). Orthogonality residual 5e-13 and frame residual 5e-13, both strictly below 1e-12 tolerance; declared residual 0 is within 1e-12 of recomputed. Must accept.",
+          "fixture_kind": "positive",
+          "expected_verdict": "accept",
+          "expected_primary_code": null,
+          "allowed_codes": [],
+          "required_methods": [
+            "povm_gram_check",
+            "povm_frame_consistency",
+            "povm_orthogonality_check"
+          ],
+          "fixture": {
+            "type": "povm_vectors",
+            "graph": "C7x7_strong",
+            "vertices": 49,
+            "m": 10,
+            "local_dim": 3,
+            "rank": 3,
+            "independent_set_vertices": [
+              0,
+              2,
+              12,
+              15,
+              17,
+              26,
+              29,
+              31,
+              41,
+              46
+            ],
+            "vector_rule": "same as POVM-POS-classical-m10-C7sq-exact, then w[9][0][0] += 5e-13",
+            "declared": {
+              "orthogonality_residual": "0",
+              "frame_residual": "0",
+              "gram_residual": "0"
+            }
+          }
+        },
+        {
+          "case_id": "POVM-NEG-orthogonality-violation",
+          "description": "Exact m=10 code with message-9 vector at site 0 changed from e_1 to e_1+e_0; inner product with message-0 vector e_0 at site 0 equals 1 (confusable same site). Must reject orthogonality.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "POVM_ORTHOGONALITY_RESIDUAL_EXCEEDS_TOL",
+          "allowed_codes": [
+            "POVM_ORTHOGONALITY_RESIDUAL_EXCEEDS_TOL"
+          ],
+          "required_methods": [
+            "povm_orthogonality_check"
+          ],
+          "fixture": {
+            "type": "povm_vectors",
+            "graph": "C7x7_strong",
+            "vertices": 49,
+            "m": 10,
+            "local_dim": 3,
+            "rank": 3,
+            "independent_set_vertices": [
+              0,
+              2,
+              12,
+              15,
+              17,
+              26,
+              29,
+              31,
+              41,
+              46
+            ],
+            "vector_rule": "classical code, then w[9][0][0] = 1 (was 0)",
+            "declared": {
+              "orthogonality_residual": "0",
+              "frame_residual": "0",
+              "gram_residual": "0"
+            }
+          }
+        },
+        {
+          "case_id": "POVM-NEG-residual-exceeds-tol",
+          "description": "Classical m=10 code with w[9][0][0] += 2e-12; recomputed orthogonality residual 2e-12 exceeds 1e-12 tolerance (frame residual is also 2e-12 but the required deciding method is orthogonality). Must reject.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "POVM_ORTHOGONALITY_RESIDUAL_EXCEEDS_TOL",
+          "allowed_codes": [
+            "POVM_ORTHOGONALITY_RESIDUAL_EXCEEDS_TOL"
+          ],
+          "required_methods": [
+            "povm_orthogonality_check"
+          ],
+          "fixture": {
+            "type": "povm_vectors",
+            "graph": "C7x7_strong",
+            "vertices": 49,
+            "m": 10,
+            "local_dim": 3,
+            "rank": 3,
+            "independent_set_vertices": [
+              0,
+              2,
+              12,
+              15,
+              17,
+              26,
+              29,
+              31,
+              41,
+              46
+            ],
+            "vector_rule": "classical code, then w[9][0][0] += 2e-12",
+            "declared": {
+              "orthogonality_residual": "0.000000000002",
+              "frame_residual": "0",
+              "gram_residual": "0"
+            }
+          }
+        },
+        {
+          "case_id": "POVM-NEG-frame-inconsistent",
+          "description": "Classical m=10 code with message-9 vector at site 0 scaled from e_1 to 2*e_1; frames of different messages differ by 3 in the (1,1) entry, while orthogonality stays exact. Must reject common-frame consistency.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "POVM_FRAME_INCONSISTENT",
+          "allowed_codes": [
+            "POVM_FRAME_INCONSISTENT"
+          ],
+          "required_methods": [
+            "povm_frame_consistency"
+          ],
+          "fixture": {
+            "type": "povm_vectors",
+            "graph": "C7x7_strong",
+            "vertices": 49,
+            "m": 10,
+            "local_dim": 3,
+            "rank": 3,
+            "independent_set_vertices": [
+              0,
+              2,
+              12,
+              15,
+              17,
+              26,
+              29,
+              31,
+              41,
+              46
+            ],
+            "vector_rule": "classical code, then w[9][0][1] = 2 (was 1)",
+            "declared": {
+              "orthogonality_residual": "0",
+              "frame_residual": "0",
+              "gram_residual": "0"
+            }
+          }
+        },
+        {
+          "case_id": "POVM-NEG-gram-not-psd",
+          "description": "Toy declared-Gram fixture: two vectors v1=(1,0), v2=(1,0) with supplied 2×2 Gram matrix [[1,2],[2,1]] (eigenvalues 3 and -1). Non-PSD Gram must reject.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "POVM_GRAM_NOT_PSD",
+          "allowed_codes": [
+            "POVM_GRAM_NOT_PSD"
+          ],
+          "required_methods": [
+            "povm_gram_check"
+          ],
+          "fixture": {
+            "type": "povm_declared_gram",
+            "graph": "toy_2_isolated_vertices",
+            "vertices": 2,
+            "m": 2,
+            "local_dim": 2,
+            "rank": 2,
+            "vectors_rule": "w[0][0]=(1,0), w[1][1]=(1,0), all other entries 0",
+            "declared_gram_matrix": [
+              [
+                "1",
+                "2"
+              ],
+              [
+                "2",
+                "1"
+              ]
+            ],
+            "declared": {
+              "orthogonality_residual": "0",
+              "frame_residual": "0",
+              "gram_residual": "0"
+            }
+          }
+        },
+        {
+          "case_id": "POVM-NEG-gram-rank-deficient",
+          "description": "Non-independent quantum Gram: toy empty graph on 3 vertices, m=3, D=3, declared rank=3, but each message's frame is diag(1,1,0) (rank 2). Vectors: msg0: v0=e0,v1=e1; msg1: v1=e0,v2=e1; msg2: v2=e0,v0=e1 (all other entries 0); frames equal diag(1,1,0), same-site vectors orthogonal, Gram/frame rank 2 ≠ declared 3. Must reject rank mismatch.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "POVM_RANK_MISMATCH",
+          "allowed_codes": [
+            "POVM_RANK_MISMATCH"
+          ],
+          "required_methods": [
+            "povm_gram_check"
+          ],
+          "fixture": {
+            "type": "povm_vectors",
+            "graph": "toy_3_isolated_vertices",
+            "vertices": 3,
+            "m": 3,
+            "local_dim": 3,
+            "rank": 3,
+            "vector_rule": "msg0: v0=e0,v1=e1; msg1: v1=e0,v2=e1; msg2: v2=e0,v0=e1; rest 0",
+            "declared": {
+              "orthogonality_residual": "0",
+              "frame_residual": "0",
+              "gram_residual": "0"
+            }
+          }
+        },
+        {
+          "case_id": "POVM-NEG-claimed-residual-false",
+          "description": "Classical m=10 code with w[9][0][0]=1 causing true orthogonality residual 1, while manifest falsely declares orthogonality_residual='0'. Verifier must recompute, not trust the manifest: claimed residual mismatch.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "POVM_CLAIMED_RESIDUAL_MISMATCH",
+          "allowed_codes": [
+            "POVM_CLAIMED_RESIDUAL_MISMATCH",
+            "POVM_ORTHOGONALITY_RESIDUAL_EXCEEDS_TOL"
+          ],
+          "required_methods": [
+            "povm_orthogonality_check"
+          ],
+          "fixture": {
+            "type": "povm_vectors",
+            "graph": "C7x7_strong",
+            "vertices": 49,
+            "m": 10,
+            "local_dim": 3,
+            "rank": 3,
+            "independent_set_vertices": [
+              0,
+              2,
+              12,
+              15,
+              17,
+              26,
+              29,
+              31,
+              41,
+              46
+            ],
+            "vector_rule": "classical code, then w[9][0][0] = 1 (was 0)",
+            "declared": {
+              "orthogonality_residual": "0",
+              "frame_residual": "0",
+              "gram_residual": "0"
+            }
+          }
+        },
+        {
+          "case_id": "POVM-NEG-message-count-mismatch",
+          "description": "Manifest declares m=11 but only 10 message vector blocks are supplied.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "POVM_MESSAGE_COUNT_MISMATCH",
+          "allowed_codes": [
+            "POVM_MESSAGE_COUNT_MISMATCH"
+          ],
+          "required_methods": [],
+          "fixture": {
+            "type": "povm_vectors",
+            "graph": "C7x7_strong",
+            "vertices": 49,
+            "m": 11,
+            "local_dim": 3,
+            "rank": 3,
+            "independent_set_vertices": [
+              0,
+              2,
+              12,
+              15,
+              17,
+              26,
+              29,
+              31,
+              41,
+              46
+            ],
+            "vector_rule": "exact m=10 classical code (only 10 messages supplied)"
+          }
+        },
+        {
+          "case_id": "POVM-NEG-dimension-mismatch",
+          "description": "Manifest declares local_dim=4 but supplied vectors have length 3.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "POVM_DIMENSION_MISMATCH",
+          "allowed_codes": [
+            "POVM_DIMENSION_MISMATCH"
+          ],
+          "required_methods": [],
+          "fixture": {
+            "type": "povm_vectors",
+            "graph": "C7x7_strong",
+            "vertices": 49,
+            "m": 10,
+            "local_dim": 4,
+            "rank": 3,
+            "independent_set_vertices": [
+              0,
+              2,
+              12,
+              15,
+              17,
+              26,
+              29,
+              31,
+              41,
+              46
+            ],
+            "vector_rule": "exact m=10 classical code with vectors in C^3"
+          }
+        },
+        {
+          "case_id": "POVM-NEG-malformed-missing-effects",
+          "description": "POVM witness has no vector/effect field.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "POVM_MALFORMED",
+          "allowed_codes": [
+            "POVM_MALFORMED"
+          ],
+          "required_methods": [],
+          "fixture": {
+            "type": "povm_vectors",
+            "graph": "C7x7_strong",
+            "vertices": 49,
+            "m": 10,
+            "local_dim": 3,
+            "rank": 3
+          }
+        }
+      ]
+    },
+    {
+      "area_id": "lean_static_axioms",
+      "title": "Lean static scan and #print axioms log verification",
+      "cases": [
+        {
+          "case_id": "LEAN-POS-allowed-axioms",
+          "description": "Clean module with claimed theorem declared; #print axioms log lists exactly the allowed set {propext, Classical.choice, Quot.sound}.",
+          "fixture_kind": "positive",
+          "expected_verdict": "accept",
+          "expected_primary_code": null,
+          "allowed_codes": [],
+          "required_methods": [
+            "lean_static_scan",
+            "lean_axiom_log"
+          ],
+          "fixture": {
+            "type": "lean_text_fixture",
+            "source_text": "import Init\n\n/-- Clean selftest module. -/\ntheorem selftest_clean : True := by\n  trivial\n",
+            "claimed_theorem": "selftest_clean",
+            "axiom_log_text": "'selftest_clean' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+          }
+        },
+        {
+          "case_id": "LEAN-POS-no-axioms",
+          "description": "Clean module; log reports 'does not depend on any axioms', accepted as empty subset.",
+          "fixture_kind": "positive",
+          "expected_verdict": "accept",
+          "expected_primary_code": null,
+          "allowed_codes": [],
+          "required_methods": [
+            "lean_static_scan",
+            "lean_axiom_log"
+          ],
+          "fixture": {
+            "type": "lean_text_fixture",
+            "source_text": "import Init\n\ntheorem selftest_no_axioms : True := by\n  trivial\n",
+            "claimed_theorem": "selftest_no_axioms",
+            "axiom_log_text": "'selftest_no_axioms' does not depend on any axioms\n"
+          }
+        },
+        {
+          "case_id": "LEAN-POS-sorry-in-comment-ignored",
+          "description": "Forbidden words appear only in line comments, nested block comments, and a string literal; static scan must tokenize Lean and ignore them, and allowed axiom log must accept.",
+          "fixture_kind": "positive",
+          "expected_verdict": "accept",
+          "expected_primary_code": null,
+          "allowed_codes": [],
+          "required_methods": [
+            "lean_static_scan",
+            "lean_axiom_log"
+          ],
+          "fixture": {
+            "type": "lean_text_fixture",
+            "source_text": "import Init\n\n-- This comment deliberately mentions sorry, admit, axiom, constant, unsafe, native_decide.\n/- Nested block comment: /- sorry axiom -/ admit implement_by extern -/\ndef selftest_message : String := \"sorry admit axiom unsafe native_decide\"\n\ntheorem selftest_comment_clean : True := by\n  trivial\n",
+            "claimed_theorem": "selftest_comment_clean",
+            "axiom_log_text": "'selftest_comment_clean' depends on axioms: [propext]\n"
+          }
+        },
+        {
+          "case_id": "LEAN-NEG-sorry",
+          "description": "Source contains a real `sorry` token inside a proof.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "LEAN_STATIC_SORRY",
+          "allowed_codes": [
+            "LEAN_STATIC_SORRY"
+          ],
+          "required_methods": [
+            "lean_static_scan"
+          ],
+          "fixture": {
+            "type": "lean_text_fixture",
+            "source_text": "import Init\n\ntheorem bad_sorry : True := by\n  sorry\n",
+            "claimed_theorem": "bad_sorry",
+            "axiom_log_text": "'bad_sorry' depends on axioms: [sorryAx]\n"
+          }
+        },
+        {
+          "case_id": "LEAN-NEG-admit",
+          "description": "Source contains `admit`.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "LEAN_STATIC_ADMIT",
+          "allowed_codes": [
+            "LEAN_STATIC_ADMIT"
+          ],
+          "required_methods": [
+            "lean_static_scan"
+          ],
+          "fixture": {
+            "type": "lean_text_fixture",
+            "source_text": "import Init\n\ntheorem bad_admit : True := by\n  admit\n",
+            "claimed_theorem": "bad_admit",
+            "axiom_log_text": "'bad_admit' does not depend on any axioms\n"
+          }
+        },
+        {
+          "case_id": "LEAN-NEG-axiom-decl",
+          "description": "Source declares an `axiom`; forbidden.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "LEAN_STATIC_AXIOM_DECL",
+          "allowed_codes": [
+            "LEAN_STATIC_AXIOM_DECL"
+          ],
+          "required_methods": [
+            "lean_static_scan"
+          ],
+          "fixture": {
+            "type": "lean_text_fixture",
+            "source_text": "import Init\n\naxiom bad_axiom : False\n",
+            "claimed_theorem": "bad_axiom",
+            "axiom_log_text": "'bad_axiom' depends on axioms: [bad_axiom]\n"
+          }
+        },
+        {
+          "case_id": "LEAN-NEG-unsafe-or-extern",
+          "description": "Source contains `unsafe` definition.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "LEAN_STATIC_UNSAFE",
+          "allowed_codes": [
+            "LEAN_STATIC_UNSAFE"
+          ],
+          "required_methods": [
+            "lean_static_scan"
+          ],
+          "fixture": {
+            "type": "lean_text_fixture",
+            "source_text": "import Init\n\nunsafe def bad_unsafe : Nat := 0\n",
+            "claimed_theorem": "bad_unsafe",
+            "axiom_log_text": "'bad_unsafe' does not depend on any axioms\n"
+          }
+        },
+        {
+          "case_id": "LEAN-NEG-native-decide-static",
+          "description": "Source uses `native_decide`, which is statically forbidden regardless of log.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "LEAN_STATIC_NATIVE_DECIDE",
+          "allowed_codes": [
+            "LEAN_STATIC_NATIVE_DECIDE"
+          ],
+          "required_methods": [
+            "lean_static_scan"
+          ],
+          "fixture": {
+            "type": "lean_text_fixture",
+            "source_text": "import Init\n\ntheorem bad_native : 1 = 1 := by\n  native_decide\n",
+            "claimed_theorem": "bad_native",
+            "axiom_log_text": "'bad_native' depends on axioms: [Lean.ofReduceBool, propext]\n"
+          }
+        },
+        {
+          "case_id": "LEAN-NEG-missing-theorem-decl",
+          "description": "Claimed theorem selftest_missing is not declared in source (only other_theorem is).",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "LEAN_STATIC_THEOREM_MISSING",
+          "allowed_codes": [
+            "LEAN_STATIC_THEOREM_MISSING"
+          ],
+          "required_methods": [
+            "lean_static_scan"
+          ],
+          "fixture": {
+            "type": "lean_text_fixture",
+            "source_text": "import Init\n\ntheorem other_theorem : True := by\n  trivial\n",
+            "claimed_theorem": "selftest_missing",
+            "axiom_log_text": "'selftest_missing' does not depend on any axioms\n"
+          }
+        },
+        {
+          "case_id": "LEAN-NEG-axiom-sorryAx",
+          "description": "Axiom log lists forbidden `sorryAx`.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "LEAN_AXIOM_FORBIDDEN",
+          "allowed_codes": [
+            "LEAN_AXIOM_FORBIDDEN"
+          ],
+          "required_methods": [
+            "lean_axiom_log"
+          ],
+          "fixture": {
+            "type": "lean_text_fixture",
+            "source_text": "import Init\n\n/-- Clean selftest module. -/\ntheorem selftest_clean : True := by\n  trivial\n",
+            "claimed_theorem": "selftest_clean",
+            "axiom_log_text": "'selftest_clean' depends on axioms: [propext, sorryAx]\n"
+          }
+        },
+        {
+          "case_id": "LEAN-NEG-axiom-ofReduceBool",
+          "description": "Axiom log lists forbidden `Lean.ofReduceBool`.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "LEAN_AXIOM_FORBIDDEN",
+          "allowed_codes": [
+            "LEAN_AXIOM_FORBIDDEN"
+          ],
+          "required_methods": [
+            "lean_axiom_log"
+          ],
+          "fixture": {
+            "type": "lean_text_fixture",
+            "source_text": "import Init\n\n/-- Clean selftest module. -/\ntheorem selftest_clean : True := by\n  trivial\n",
+            "claimed_theorem": "selftest_clean",
+            "axiom_log_text": "'selftest_clean' depends on axioms: [Lean.ofReduceBool, propext]\n"
+          }
+        },
+        {
+          "case_id": "LEAN-NEG-axiom-log-missing",
+          "description": "No #print axioms log is present for the claimed theorem.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "LEAN_AXIOM_LOG_MISSING",
+          "allowed_codes": [
+            "LEAN_AXIOM_LOG_MISSING"
+          ],
+          "required_methods": [
+            "lean_axiom_log"
+          ],
+          "fixture": {
+            "type": "lean_text_fixture",
+            "source_text": "import Init\n\n/-- Clean selftest module. -/\ntheorem selftest_clean : True := by\n  trivial\n",
+            "claimed_theorem": "selftest_clean",
+            "axiom_log_text": null
+          }
+        },
+        {
+          "case_id": "LEAN-NEG-axiom-log-malformed",
+          "description": "Axiom log is truncated and has no closing bracket.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "LEAN_AXIOM_LOG_MALFORMED",
+          "allowed_codes": [
+            "LEAN_AXIOM_LOG_MALFORMED"
+          ],
+          "required_methods": [
+            "lean_axiom_log"
+          ],
+          "fixture": {
+            "type": "lean_text_fixture",
+            "source_text": "import Init\n\n/-- Clean selftest module. -/\ntheorem selftest_clean : True := by\n  trivial\n",
+            "claimed_theorem": "selftest_clean",
+            "axiom_log_text": "'selftest_clean' depends on axioms: [propext,\n"
+          }
+        },
+        {
+          "case_id": "LEAN-NEG-axiom-log-wrong-theorem",
+          "description": "Log is for other_theorem, not the claimed selftest_clean.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "LEAN_AXIOM_LOG_THEOREM_MISMATCH",
+          "allowed_codes": [
+            "LEAN_AXIOM_LOG_THEOREM_MISMATCH"
+          ],
+          "required_methods": [
+            "lean_axiom_log"
+          ],
+          "fixture": {
+            "type": "lean_text_fixture",
+            "source_text": "import Init\n\n/-- Clean selftest module. -/\ntheorem selftest_clean : True := by\n  trivial\n",
+            "claimed_theorem": "selftest_clean",
+            "axiom_log_text": "'other_theorem' depends on axioms: [propext]\n"
+          }
+        },
+        {
+          "case_id": "LEAN-NEG-axiom-log-extra-axiom",
+          "description": "Log lists an extra non-allowed axiom badUserAxiom.",
+          "fixture_kind": "negative",
+          "expected_verdict": "reject",
+          "expected_primary_code": "LEAN_AXIOM_FORBIDDEN",
+          "allowed_codes": [
+            "LEAN_AXIOM_FORBIDDEN"
+          ],
+          "required_methods": [
+            "lean_axiom_log"
+          ],
+          "fixture": {
+            "type": "lean_text_fixture",
+            "source_text": "import Init\n\n/-- Clean selftest module. -/\ntheorem selftest_clean : True := by\n  trivial\n",
+            "claimed_theorem": "selftest_clean",
+            "axiom_log_text": "'selftest_clean' depends on axioms: [propext, Classical.choice, Quot.sound, badUserAxiom]\n"
+          }
+        }
+      ]
+    }
+  ]
+}

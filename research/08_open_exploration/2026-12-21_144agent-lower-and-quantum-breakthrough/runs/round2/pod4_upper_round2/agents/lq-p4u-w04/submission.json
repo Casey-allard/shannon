@@ -1,0 +1,43 @@
+{
+ "agent": "lq-p4u-w04",
+ "pod": "pod4_upper_r2",
+ "seat": 4,
+ "task": "R2-5 / task-32: exact/interval dual certificate from Round-2 CLARABEL dual (K lift or own run)",
+ "claim": "Round-2 exact/interval dual-certificate pipeline implemented (Q(sqrt2) exact LDL^T for svec CLARABEL dual blocks, rational rounding, PSD-restoring shift, exact stationarity residual r=A^Tz+q, exact D=b^Tz, interval perturbation accounting, hand-verified exact 3x3 correlation-SDP fixture). NOT executed on any Round-2 CLARABEL dual before the stop order; NO exact or interval certificate obtained. Round-2 read-only evidence: w02 mode-X m=11 CLARABEL run ended NumericalError (b^Tz=0.015168, min dual block eig 0.00311, float r_dual=1.006e-4, primal min eig -35.37, saved z length 6930) and is not a certificate. Threshold semantics correction: the SDP maximizes p=tau(A_a); schema margin 11-D is bookkeeping only; genuine m=11 exclusion requires D<=0 exactly, not D<11. alpha*(C7^2)<=10 NOT claimed.",
+ "status": "numerical",
+ "scripts": [
+  "exact_certificate.py",
+  "explicit_sdp.py",
+  "exact_rational.py",
+  "npa2_explicit.py",
+  "dual_receipt.py"
+ ],
+ "outputs": [
+  "outputs/r2_status.json"
+ ],
+ "files": [
+  "README.md",
+  "submission.json",
+  "exact_certificate.py",
+  "explicit_sdp.py",
+  "exact_rational.py",
+  "npa2_explicit.py",
+  "dual_receipt.py",
+  "outputs/r2_status.json"
+ ],
+ "falsifier": "No certificate claimed. The w02 mode-X m=11 dual z is NOT a certificate: CLARABEL status NumericalError, primal min block eig -35.37, float dual stationarity residual 1.006e-4, and mode X is a relaxation of the K lift. A genuine exact certificate would require check_conic_dual to return lambda_all_nonneg=True, all_dual_blocks_psd_exact=True, stationarity_exact=True (r==0 exactly), plus D<=0 exactly for any m=11 exclusion; none obtained. The hand fixture's exact identity is falsified if its principal minors/Tr/stationarity arithmetic is wrong (minors 13,12,5,56,56,56,0; D=Tr(Z)=3/2; -2Z_ij=1,3/10,1/5).",
+ "closed_bucket_check": "No closed classical upper-bound bucket (1-37) re-proposed; only exact dual-receipt/certificate tooling for the open Pod-4 NPA quantum relaxation. No SCS-only claim. No corridor movement. No claim of alpha*(C7^2)<=10 without a verified receipt.",
+ "evidence": {
+  "r2_executed": ["copied Round-1 modules into R2 dir", "read-only inspection of w02 run_X_m11.json/arrays.npz, lead K log, w05/w06 scripts, verifier schema"],
+  "r2_not_executed": ["no CLARABEL solve", "exact_certificate.check_conic_dual not run on w02 z", "synthetic_exact_fixture not executed (pure algebra stated)", "no rational stationarity correction solve"],
+  "w02_modeX_m11_readonly": {"status": "NumericalError", "iterations": 12, "n_variables": 412, "n_blocks": 22, "nnz": 154666,
+    "raw_obj_primal": -2.806664070012618e-05, "raw_obj_dual": -0.015168027118196419, "b_dot_z": 0.015168027118196417,
+    "min_primal_block_eig": -35.369409179721806, "min_dual_block_eig": 0.0031119567401487343,
+    "r_prim_clarabel": 7.133840432154216e-05, "r_dual_clarabel": 0.00010056783160674905,
+    "saved_arrays": {"x": [412], "z": [6930], "s": [6930]}, "is_certificate": false},
+  "threshold_semantics": "SDP objective max p=tau(A_a), tau=Tr/d, tau(1)=1, tau(H)=1/d. D=b^Tz upper bound on p. npa_degree4 schema margin=11-D trivial for p-scale bound (w02 gives 10.9848). Every protocol has p=1/(49d)>0; x=0 (p=0) always feasible; exclusion requires exact D<=0. Not achieved.",
+  "exact_fixture": {"Z": "(1/20)[[13,-10,-3],[-10,12,-2],[-3,-2,5]]", "principal_minors": "13,12,5,56,56,56,0", "D": "3/2", "stationarity": "-2Z_ij = 1, 3/10, 1/5", "exact_strong_duality": true},
+  "round1_reference_m10": {"status": "AlmostSolved", "p": 0.02040816326584976, "D": 0.020408163291576718, "gap": 2.5726958757799068e-11, "primal_min_eig": -1.1883715162632053e-12, "dual_min_eig": -3.933737011582866e-09, "stationarity": 3.220428456707813e-07, "lambda_min": 5.970483824154187e-11, "certificate": false}
+ },
+ "verified_by": "Not independently verified in Round 2. Evidence is (a) read-only sibling files (w02 run_X_m11.json/arrays.npz) inspected by this seat, (b) hand-verified pure-rational fixture algebra (Z minors/Tr/stationarity), (c) Round-1 artifacts unchanged/read-only. Pipeline execution by lead/verification seat via exact_certificate.py is recommended."
+}

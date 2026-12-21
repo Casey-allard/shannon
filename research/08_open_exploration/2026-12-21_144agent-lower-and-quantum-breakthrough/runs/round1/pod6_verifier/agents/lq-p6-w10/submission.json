@@ -1,0 +1,52 @@
+{
+  "agent": "lq-p6-w10",
+  "pod": "pod6_verifier",
+  "task": "w10 — review existing alpha-star NPA structures and specify verifier requirements for degree-4 NPA / alpha*(C7^2) in {10,11}",
+  "claim": "Audit specification (no new bound proved): existing degree-2/3 alpha-star NPA structures are as summarized; a proof-grade degree-4 upper claim alpha*<=10 requires an exact/interval dual certificate with h=0 for p_max(m=11)=0 plus a checked relaxation-validity derivation; a lower claim alpha*=11 requires an exact explicit 11-message POVM/frame witness. Numerical solver statuses, SCS-only near-feasible points, and float residuals are necessary checks only and non-probative.",
+  "status": "computer-assisted (exact arithmetic)",
+  "status_note": "This is a specification/review deliverable, not a new bound. Structural counts were independently reproduced with exact integer/group enumeration (21/21 PASS), and the CLARABEL/CVXPY dual-sign convention was tested on a tiny exact SDP; no degree-4/SDP certificate or POVM code is claimed.",
+  "scripts": ["audit_probe.py"],
+  "outputs": ["probe_output.json", "probe_run.log"],
+  "files": [
+    "NPA_AUDIT_SPEC.md",
+    "NPA_AUDIT_SPEC.json",
+    "audit_probe.py",
+    "probe_output.json",
+    "probe_run.log",
+    "submission.json"
+  ],
+  "commands": [
+    "CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error audit_probe.py"
+  ],
+  "pass_fail_evidence": {
+    "audit_probe": {"n_checks": 21, "n_pass": 21, "n_fail": 0},
+    "key_structural_values": {
+      "degree3_npar": 392,
+      "degree3_level1_plus_third": [21, 371],
+      "degree3_blocks": [21, 10, 6, 3, 12, 6, 12, 6, 24, 12],
+      "degree3_block_sum": 112,
+      "d4_multiplicities": [10, 3, 6, 6, 12],
+      "vertex_triple_orbits": 325,
+      "cyclic_orbits": 109,
+      "zero_kills": [117, 55],
+      "third_nonzero_counts": [109, 208, 54],
+      "level1_dim_m11": 540,
+      "level1_threshold": 11.006915699018135
+    },
+    "toy_clarabel_dual_sign": {
+      "primal_p": 0.9999999999712443,
+      "trace_YC": 1.000000000011005,
+      "trace_YA": -0.9999999999859436,
+      "Y_min_eig": 1.2530643189768765e-11,
+      "conclusion": "for plus-convention blocks C+sum x_i A_i >=0, valid upper dual uses stationarity -c_i and h=sum<Y_k,C_k>"
+    }
+  },
+  "falsifier": "A claimed alpha*<=10 upper bound without an independently verified exact/interval dual certificate (h=0, PSD blocks, stationarity, validity of the relaxation) is rejected; a claimed alpha*=11 lower bound without an exact explicit 11-message POVM/frame witness is rejected. Any verified true protocol whose moments violate the declared degree-4 constraints falsifies that relaxation's validity. Structural summary would be falsified by a reproducible mismatch of the exact counts above.",
+  "closed_buckets_avoided": "No classical upper-bound engine or bucket 1-37 is re-proposed; this is a read-only audit/specification of the quantum alpha* NPA hierarchy, explicitly separating projective alpha_q / NPA-(1+AB) and tracial-projective parameters from unrestricted alpha*, and rejecting SCS-only/float-only claims.",
+  "blockers": [
+    "No Pod-4 degree-4 manifest exists yet; its exact moment basis/block sizes must be declared and independently reconstructed.",
+    "Prior campaign scripts/results contain no dual certificate and never extract CVXPY dual values.",
+    "Exact rational/interval PSD verification for boundary dual certificates (h=0) is specified but not implemented by this task; checks/verify_lower_and_quantum.py untouched (lead owns it).",
+    "No exact 11-message POVM/frame witness exists in the read-only prior artifacts."
+  ]
+}

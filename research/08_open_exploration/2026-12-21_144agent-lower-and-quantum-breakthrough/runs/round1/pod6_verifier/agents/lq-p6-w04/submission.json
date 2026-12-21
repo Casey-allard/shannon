@@ -1,0 +1,63 @@
+{
+  "agent": "lq-p6-w04",
+  "pod": "pod6_verifier",
+  "task": "w04 - Exact Gram/orthogonality verification for m=11 POVM codes on C7 strong-square",
+  "claim": "Implemented and tested an independent verifier prototype for finite-dimensional CLMW zero-error POVM/Gram witnesses on C7 strong-square (manifest schema w04-povm-witness-v1; frame_rank1, psd_operators, povm_effects representations; exact-rational and float64/complex128 paths; .npy/.npz shape/dtype/file+array sha256 integrity): 29/29 synthetic fixtures meet expectations (13 passing toy/m=10 baselines, 16 intentional bad fixtures rejected), 24/24 unit tests pass, 8/8 CLI exit-code checks pass. No m=11 witness was constructed or claimed. Derived the exact CLMW condition for C7 strong-square (441 ordered confusable pairs; 24,255 constrained operator/Gram zeros for m=11), including the support-compression subtlety for rank-deficient states.",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "verify_povm_code.py",
+    "make_fixtures.py",
+    "selftest.py",
+    "probe_shared_povm.py"
+  ],
+  "outputs": [
+    "results/selftest_report.json",
+    "results/selftest_stdout.txt",
+    "results/selftest_stderr.txt",
+    "results/example_report.json",
+    "results/example_bad_report.json",
+    "results/shared_povm_probe.json",
+    "results/shared_povm_probe_stdout.txt",
+    "results/shared_povm_probe_stderr.txt",
+    "results/shared_selftest_check.txt",
+    "results/shared_schema.json",
+    "fixtures/index.json"
+  ],
+  "files": [
+    "README.md",
+    "CLMW_C7SQ_DERIVATION.md",
+    "povm_manifest.schema.json",
+    "verify_povm_code.py",
+    "make_fixtures.py",
+    "selftest.py",
+    "probe_shared_povm.py",
+    "submission.json",
+    "fixtures/",
+    "shared_probe/",
+    "results/"
+  ],
+  "falsifier": "From runs/round1/pod6_verifier/agents/lq-p6-w04 run: CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error selftest.py . It exits 0 only if all 29 fixture verdicts, 24 unit tests and 8 CLI exit-code checks match; any mismatch falsifies the test claims. The verifier prototype itself is falsified if verify_povm_code.py passes a manifest with nonzero confusable Gram residual >= 1e-12 (float) or any nonzero exact-rational Gram entry, or fails a passing fixture. The shared-verifier finding is falsified if checks/verify_lower_and_quantum.py accepts the standard Alice-POVM/state form in shared_probe/C_alice_povm_toy_form or E_alice_povm_m10_form, or rejects the beta-converted forms D/F.",
+  "closed_bucket_check": {
+    "closest_buckets": [3, 28],
+    "why_not_closed": "This is independent verification infrastructure and a manifest schema for explicit finite-dimensional CLMW witnesses, not an upper-bound proposal. It does not revive any classical upper-bound engine: bucket 3 (Hilbert-space/PSD/theta) and bucket 28 (C7^2 rank-11/catalytic Haemers) are closed for upper-bound claims, and no theta/vartheta or Haemers value is used or claimed as a new bound. The only mathematical inputs are the CLMW definition and the exact C7 strong-square confusability mask."
+  },
+  "shared_verifier_probe": {
+    "shared_verifier": "checks/verify_lower_and_quantum.py",
+    "shared_verifier_edited": false,
+    "shared_selftest": "60/60 matched, schema OK, exit 0 (checks/test_verify_lower_and_quantum.py)",
+    "concrete_finding": "verify_povm's 'effects' arrays are CLMW beta operators (checked sum_u effects[i,u] = rho and effects[i,u] effects[j,v] = 0), not Alice POVM effects. A valid standard state+POVM witness (sum_u A_i^u = I_D, A_i^u rho A_j^v = 0 on supp(rho)) is rejected with completeness.equal_sum_to_rho failure when A is submitted as 'effects' (demonstrated by probe manifests C_alice_povm_toy_form and E_alice_povm_m10_form, both valid and rejected; beta-converted versions D/F pass). Also local_dimension is only checked as >= rho dimension (probe G with local_dimension=999 and 1x1 arrays passes). The beta acceptance conditions themselves match the CLMW condition; no soundness defect found there."
+  },
+  "evidence_key_numbers": {
+    "fixtures_total": 29,
+    "fixtures_passed_expectations": 29,
+    "fixtures_expected_pass": 13,
+    "fixtures_expected_fail": 16,
+    "unit_tests_passed": "24/24",
+    "cli_exit_code_checks": "8/8",
+    "exact_bad_frame_overlap_gram_residual": 0.25,
+    "exact_bad_povm_overlap_gram_residual": 0.0625,
+    "float_near_conflict_gram_residual": 2.5e-10,
+    "threshold_gram_residual": 1e-12,
+    "m11_constrained_zeros_on_C7_box_C7": 24255
+  }
+}

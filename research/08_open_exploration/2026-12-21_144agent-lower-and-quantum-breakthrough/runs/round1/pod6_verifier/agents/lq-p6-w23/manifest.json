@@ -1,0 +1,773 @@
+{
+ "generated_by": "lq-p6-w23 gen_cases.py",
+ "note": "expected = accept | reject | robust (no crash, deterministic verdict either way)",
+ "cases": [
+  {
+   "name": "d1_valid_3",
+   "file": "cases/d1_valid_3.json",
+   "group": "discrete_valid",
+   "expected": "accept",
+   "why": "3 independent points in C7 (cyclic gaps 2,2,3)"
+  },
+  {
+   "name": "d2_valid_line7",
+   "file": "cases/d2_valid_line7.json",
+   "group": "discrete_valid",
+   "expected": "accept",
+   "why": "7-point graph of y=2x mod 7: every nonzero diff has a coord cyclic dist >=2"
+  },
+  {
+   "name": "d2_noncyclic_ok_wrap",
+   "file": "cases/d2_noncyclic_ok_wrap.json",
+   "group": "discrete_valid",
+   "expected": "accept",
+   "why": "cyclic distance 2 each coord (raw |diff|=5 would fail a non-cyclic test)"
+  },
+  {
+   "name": "d2_sparse_ok",
+   "file": "cases/d2_sparse_ok.json",
+   "group": "discrete_valid",
+   "expected": "accept",
+   "why": "one coord dist 1 (<2), other dist 2 -> non-confusable"
+  },
+  {
+   "name": "d2_coord2_ok",
+   "file": "cases/d2_coord2_ok.json",
+   "group": "discrete_valid",
+   "expected": "accept",
+   "why": "coord 0 cyclic distance 2 -> independent"
+  },
+  {
+   "name": "d5_valid_49",
+   "file": "cases/d5_valid_49.json",
+   "group": "discrete_valid",
+   "expected": "accept",
+   "why": "49-point product code; moderate size for dual-method agreement"
+  },
+  {
+   "name": "d6_valid_343",
+   "file": "cases/d6_valid_343.json",
+   "group": "discrete_valid",
+   "expected": "accept",
+   "why": "343-point product code"
+  },
+  {
+   "name": "d8_valid_2401",
+   "file": "cases/d8_valid_2401.json",
+   "group": "discrete_perf",
+   "expected": "accept",
+   "why": "2401-point product code (bitmask ~7^8 bits; should stay fast)"
+  },
+  {
+   "name": "d16_single",
+   "file": "cases/d16_single.json",
+   "group": "discrete_perf",
+   "expected": "accept",
+   "why": "max allowed d=16, M=1; a dense 7^d big-int bitmask is infeasible (7^16 bits)"
+  },
+  {
+   "name": "d16_two",
+   "file": "cases/d16_two.json",
+   "group": "discrete_perf",
+   "expected": "accept",
+   "why": "max allowed d=16, M=2 non-confusable; catches dense 1<<(base7 index) bitmask"
+  },
+  {
+   "name": "extra_unknown_field",
+   "file": "cases/extra_unknown_field.json",
+   "group": "discrete_valid",
+   "expected": "accept",
+   "why": "unknown top-level metadata field should not reject a valid witness (tolerant schema)"
+  },
+  {
+   "name": "traversal_wid",
+   "file": "cases/traversal_wid.json",
+   "group": "path",
+   "expected": "accept",
+   "why": "valid data with hostile witness_id: accept OR reject by policy, but MUST NOT write outside agent dir"
+  },
+  {
+   "name": "d2_wrap_conflict",
+   "file": "cases/d2_wrap_conflict.json",
+   "group": "discrete_conflict",
+   "expected": "reject",
+   "why": "cyclic wrap-around neighbours (6 == -1): naive |dx| check would falsely accept"
+  },
+  {
+   "name": "d2_wrap_conflict_x",
+   "file": "cases/d2_wrap_conflict_x.json",
+   "group": "discrete_conflict",
+   "expected": "reject",
+   "why": "wrap conflict in coord 0 only (cyclic dist 1 both coords)"
+  },
+  {
+   "name": "d2_near_conflict",
+   "file": "cases/d2_near_conflict.json",
+   "group": "discrete_conflict",
+   "expected": "reject",
+   "why": "all coords cyclic dist 1 -> confusable"
+  },
+  {
+   "name": "d2_dup",
+   "file": "cases/d2_dup.json",
+   "group": "discrete_conflict",
+   "expected": "reject",
+   "why": "duplicate points are both non-distinct and in conflict"
+  },
+  {
+   "name": "d3_single_coord_conflict",
+   "file": "cases/d3_single_coord_conflict.json",
+   "group": "discrete_conflict",
+   "expected": "reject",
+   "why": "duplicate at distance 0"
+  },
+  {
+   "name": "d2_big_conflict_last_pair",
+   "file": "cases/d2_big_conflict_last_pair.json",
+   "group": "discrete_conflict",
+   "expected": "reject",
+   "why": "only the last pair (0,0)-(1,0) conflicts: ensures full all-pairs scan"
+  },
+  {
+   "name": "d_mismatch_high",
+   "file": "cases/d_mismatch_high.json",
+   "group": "discrete_schema",
+   "expected": "reject",
+   "why": "claimed_M 4 != len(points) 3"
+  },
+  {
+   "name": "d_mismatch_low",
+   "file": "cases/d_mismatch_low.json",
+   "group": "discrete_schema",
+   "expected": "reject",
+   "why": "claimed_M 2 != len(points) 3"
+  },
+  {
+   "name": "d_claimed_zero",
+   "file": "cases/d_claimed_zero.json",
+   "group": "discrete_schema",
+   "expected": "reject",
+   "why": "empty witness M=0 is not a packing"
+  },
+  {
+   "name": "d_claimed_negative",
+   "file": "cases/d_claimed_negative.json",
+   "group": "discrete_schema",
+   "expected": "reject",
+   "why": "negative claimed_M"
+  },
+  {
+   "name": "d_claimed_str",
+   "file": "cases/d_claimed_str.json",
+   "group": "discrete_schema",
+   "expected": "reject",
+   "why": "claimed_M must be integer"
+  },
+  {
+   "name": "d_out_of_range_neg",
+   "file": "cases/d_out_of_range_neg.json",
+   "group": "discrete_schema",
+   "expected": "reject",
+   "why": "coordinate -1 outside [0,6]^d"
+  },
+  {
+   "name": "d_out_of_range_7",
+   "file": "cases/d_out_of_range_7.json",
+   "group": "discrete_schema",
+   "expected": "reject",
+   "why": "coordinate 7 outside [0,6]^d"
+  },
+  {
+   "name": "d_float_coord",
+   "file": "cases/d_float_coord.json",
+   "group": "discrete_schema",
+   "expected": "reject",
+   "why": "float coordinate 1.0 must be rejected for integer-only discrete witness"
+  },
+  {
+   "name": "d_bool_coord",
+   "file": "cases/d_bool_coord.json",
+   "group": "discrete_schema",
+   "expected": "reject",
+   "why": "JSON true is a bool (Python int subclass) and must NOT be accepted as coordinate 1"
+  },
+  {
+   "name": "d_str_coord",
+   "file": "cases/d_str_coord.json",
+   "group": "discrete_schema",
+   "expected": "reject",
+   "why": "string coordinate not allowed in discrete witness"
+  },
+  {
+   "name": "d_null_coord",
+   "file": "cases/d_null_coord.json",
+   "group": "discrete_schema",
+   "expected": "reject",
+   "why": "null coordinate"
+  },
+  {
+   "name": "d_wrong_dim_short",
+   "file": "cases/d_wrong_dim_short.json",
+   "group": "discrete_schema",
+   "expected": "reject",
+   "why": "second point has wrong dimension"
+  },
+  {
+   "name": "d_wrong_dim_long",
+   "file": "cases/d_wrong_dim_long.json",
+   "group": "discrete_schema",
+   "expected": "reject",
+   "why": "point length d+1"
+  },
+  {
+   "name": "d_zero",
+   "file": "cases/d_zero.json",
+   "group": "discrete_schema",
+   "expected": "reject",
+   "why": "d must be 1..16"
+  },
+  {
+   "name": "d_17",
+   "file": "cases/d_17.json",
+   "group": "discrete_schema",
+   "expected": "reject",
+   "why": "d must be 1..16"
+  },
+  {
+   "name": "d_bool",
+   "file": "cases/d_bool.json",
+   "group": "discrete_schema",
+   "expected": "reject",
+   "why": "bool d"
+  },
+  {
+   "name": "d_float",
+   "file": "cases/d_float.json",
+   "group": "discrete_schema",
+   "expected": "reject",
+   "why": "float d"
+  },
+  {
+   "name": "d_str",
+   "file": "cases/d_str.json",
+   "group": "discrete_schema",
+   "expected": "reject",
+   "why": "string d"
+  },
+  {
+   "name": "d_points_not_list",
+   "file": "cases/d_points_not_list.json",
+   "group": "discrete_schema",
+   "expected": "reject",
+   "why": "points is an object, not a list"
+  },
+  {
+   "name": "d_point_not_list",
+   "file": "cases/d_point_not_list.json",
+   "group": "discrete_schema",
+   "expected": "reject",
+   "why": "point is an int, not a list"
+  },
+  {
+   "name": "d_points_empty_wrong_claim",
+   "file": "cases/d_points_empty_wrong_claim.json",
+   "group": "discrete_schema",
+   "expected": "reject",
+   "why": "no points but claimed_M=1"
+  },
+  {
+   "name": "d_huge_coord",
+   "file": "cases/d_huge_coord.json",
+   "group": "discrete_schema",
+   "expected": "reject",
+   "why": "astronomically large coordinate must reject without overflow/hang"
+  },
+  {
+   "name": "d_kind_wrong",
+   "file": "cases/d_kind_wrong.json",
+   "group": "discrete_schema",
+   "expected": "reject",
+   "why": "kind must be discrete_z7"
+  },
+  {
+   "name": "d_kind_missing",
+   "file": "cases/d_kind_missing.json",
+   "group": "discrete_schema",
+   "expected": "reject",
+   "why": "missing kind"
+  },
+  {
+   "name": "d_missing_points",
+   "file": "cases/d_missing_points.json",
+   "group": "discrete_schema",
+   "expected": "reject",
+   "why": "missing points"
+  },
+  {
+   "name": "d_nan_coord",
+   "file": "cases/d_nan_coord.json",
+   "group": "raw",
+   "expected": "reject",
+   "why": "raw non-standard NaN token must be rejected, not crash"
+  },
+  {
+   "name": "d_inf_claimed",
+   "file": "cases/d_inf_claimed.json",
+   "group": "raw",
+   "expected": "reject",
+   "why": "raw Infinity in claimed_M must be rejected, not crash"
+  },
+  {
+   "name": "t1_valid_3",
+   "file": "cases/t1_valid_3.json",
+   "group": "torus_valid",
+   "expected": "accept",
+   "why": "3 unit-separated points on circle R/(7/2)Z"
+  },
+  {
+   "name": "t1_valid_rational",
+   "file": "cases/t1_valid_rational.json",
+   "group": "torus_valid",
+   "expected": "accept",
+   "why": "exact rational valid packing, pairwise cyclic distances 6/5, 6/5, 11/10"
+  },
+  {
+   "name": "t1_boundary_1",
+   "file": "cases/t1_boundary_1.json",
+   "group": "torus_valid",
+   "expected": "accept",
+   "why": "exact cyclic distance 1 is allowed (>= 1)"
+  },
+  {
+   "name": "t1_boundary_5_2",
+   "file": "cases/t1_boundary_5_2.json",
+   "group": "torus_valid",
+   "expected": "accept",
+   "why": "|5/2-0|=5/2, cyclic min(5/2, 7/2-5/2)=1 exactly"
+  },
+  {
+   "name": "t1_exact_one_huge_den",
+   "file": "cases/t1_exact_one_huge_den.json",
+   "group": "torus_valid",
+   "expected": "accept",
+   "why": "exactly equal to 1 with huge denominator; float rounding could blur boundary"
+  },
+  {
+   "name": "t1_int_numeric",
+   "file": "cases/t1_int_numeric.json",
+   "group": "torus_valid",
+   "expected": "accept",
+   "why": "plain JSON integers are accepted exact coordinates per WITNESS_FORMAT"
+  },
+  {
+   "name": "t2_valid_diag",
+   "file": "cases/t2_valid_diag.json",
+   "group": "torus_valid",
+   "expected": "accept",
+   "why": "Chebyshev max_i min(...) = 1 exactly"
+  },
+  {
+   "name": "t2_valid_max_coord",
+   "file": "cases/t2_valid_max_coord.json",
+   "group": "torus_valid",
+   "expected": "accept",
+   "why": "coord 0 cyclic dist 3/2 >= 1; coord 1 is 1/2 -> max over coords still >= 1"
+  },
+  {
+   "name": "t2_valid_5",
+   "file": "cases/t2_valid_5.json",
+   "group": "torus_valid",
+   "expected": "accept",
+   "why": "mixed exact rationals; pairwise max-cyclic-Linf >= 1 (see gen script for pairwise audit)"
+  },
+  {
+   "name": "t_extra_unknown_field",
+   "file": "cases/t_extra_unknown_field.json",
+   "group": "torus_valid",
+   "expected": "accept",
+   "why": "unknown metadata fields tolerated"
+  },
+  {
+   "name": "t7_intpath_valid_2187",
+   "file": "cases/t7_intpath_valid_2187.json",
+   "group": "torus_large",
+   "expected": "accept",
+   "why": "M=2187, d=7: triggers exact integer-LCM pairwise path; grid {0,1,2}^7 is exact valid packing"
+  },
+  {
+   "name": "t7_intpath_wrap_conflict_2187",
+   "file": "cases/t7_intpath_wrap_conflict_2187.json",
+   "group": "torus_large",
+   "expected": "reject",
+   "why": "replaces last point by (3,...,3): cyclic distance 7/2-3=1/2 to (0,...,0) in every coord; raw |diff|=3 would pass naive test"
+  },
+  {
+   "name": "t7_intpath_bigint_valid_2187",
+   "file": "cases/t7_intpath_bigint_valid_2187.json",
+   "group": "torus_large",
+   "expected": "accept",
+   "why": "same valid packing with one coordinate 0 written over denominator 10^20: D>2^62 forces pure-Python big-int LCM path"
+  },
+  {
+   "name": "t7_intpath_hugedenom_valid_2187",
+   "file": "cases/t7_intpath_hugedenom_valid_2187.json",
+   "group": "torus_large",
+   "expected": "accept",
+   "why": "re-expresses (2,...,2) as 2*10^20/10^20: same valid packing but D=2*10^20>2^62 forces the pure-Python big-int LCM path"
+  },
+  {
+   "name": "t1_wrap_conflict",
+   "file": "cases/t1_wrap_conflict.json",
+   "group": "torus_conflict",
+   "expected": "reject",
+   "why": "raw |diff|=3 would pass a non-cyclic check; cyclic distance 7/2-3=1/2 < 1"
+  },
+  {
+   "name": "t1_wrap_conflict_2",
+   "file": "cases/t1_wrap_conflict_2.json",
+   "group": "torus_conflict",
+   "expected": "reject",
+   "why": "coordinates near wrap boundary at distance 1/4"
+  },
+  {
+   "name": "t1_near_conflict",
+   "file": "cases/t1_near_conflict.json",
+   "group": "torus_conflict",
+   "expected": "reject",
+   "why": "distance 7/8 < 1"
+  },
+  {
+   "name": "t1_epsilon_below",
+   "file": "cases/t1_epsilon_below.json",
+   "group": "torus_conflict",
+   "expected": "reject",
+   "why": "1 - 1e-20 < 1: float64 would round to 1.0 and falsely accept; exact Fraction must reject"
+  },
+  {
+   "name": "t1_dup_diff_repr",
+   "file": "cases/t1_dup_diff_repr.json",
+   "group": "torus_conflict",
+   "expected": "reject",
+   "why": "duplicate rationals written differently; distance 0"
+  },
+  {
+   "name": "t2_all_coords_small",
+   "file": "cases/t2_all_coords_small.json",
+   "group": "torus_conflict",
+   "expected": "reject",
+   "why": "every coord cyclic dist 1/2 < 1 -> confusable"
+  },
+  {
+   "name": "t2_all_coords_wrap_small",
+   "file": "cases/t2_all_coords_wrap_small.json",
+   "group": "torus_conflict",
+   "expected": "reject",
+   "why": "every coord cyclic dist 1/2 (wrap)"
+  },
+  {
+   "name": "t2_dup",
+   "file": "cases/t2_dup.json",
+   "group": "torus_conflict",
+   "expected": "reject",
+   "why": "equal rational vectors"
+  },
+  {
+   "name": "t2_last_pair_conflict",
+   "file": "cases/t2_last_pair_conflict.json",
+   "group": "torus_conflict",
+   "expected": "reject",
+   "why": "only the last pair conflicts on both coords (1/4 gap wrap? see audit)"
+  },
+  {
+   "name": "t_mismatch",
+   "file": "cases/t_mismatch.json",
+   "group": "torus_schema",
+   "expected": "reject",
+   "why": "claimed_M mismatch"
+  },
+  {
+   "name": "t_empty",
+   "file": "cases/t_empty.json",
+   "group": "torus_schema",
+   "expected": "reject",
+   "why": "empty torus witness"
+  },
+  {
+   "name": "t_float_numeric",
+   "file": "cases/t_float_numeric.json",
+   "group": "torus_schema",
+   "expected": "reject",
+   "why": "numeric float coordinate must be rejected"
+  },
+  {
+   "name": "t_float_zero",
+   "file": "cases/t_float_zero.json",
+   "group": "torus_schema",
+   "expected": "reject",
+   "why": "even float 0.0 is a float coordinate"
+  },
+  {
+   "name": "t_bool",
+   "file": "cases/t_bool.json",
+   "group": "torus_schema",
+   "expected": "reject",
+   "why": "bool is not an exact rational"
+  },
+  {
+   "name": "t_decimal_string",
+   "file": "cases/t_decimal_string.json",
+   "group": "torus_schema",
+   "expected": "reject",
+   "why": "decimal string is not p/q or integer string (WITNESS_FORMAT)"
+  },
+  {
+   "name": "t_sci_string",
+   "file": "cases/t_sci_string.json",
+   "group": "torus_schema",
+   "expected": "reject",
+   "why": "scientific notation string is not p/q"
+  },
+  {
+   "name": "t_out_neg",
+   "file": "cases/t_out_neg.json",
+   "group": "torus_schema",
+   "expected": "reject",
+   "why": "coordinate below 0"
+  },
+  {
+   "name": "t_out_half",
+   "file": "cases/t_out_half.json",
+   "group": "torus_schema",
+   "expected": "reject",
+   "why": "coordinate must be strictly < 7/2"
+  },
+  {
+   "name": "t_out_4",
+   "file": "cases/t_out_4.json",
+   "group": "torus_schema",
+   "expected": "reject",
+   "why": "coordinate above 7/2"
+  },
+  {
+   "name": "t_neg_denom",
+   "file": "cases/t_neg_denom.json",
+   "group": "torus_schema",
+   "expected": "reject",
+   "why": "negative denominator gives -1/2 out of range"
+  },
+  {
+   "name": "t_wrong_dim",
+   "file": "cases/t_wrong_dim.json",
+   "group": "torus_schema",
+   "expected": "reject",
+   "why": "second point has wrong dimension"
+  },
+  {
+   "name": "t_d_zero",
+   "file": "cases/t_d_zero.json",
+   "group": "torus_schema",
+   "expected": "reject",
+   "why": "d must be 1..16"
+  },
+  {
+   "name": "t_d_17",
+   "file": "cases/t_d_17.json",
+   "group": "torus_schema",
+   "expected": "reject",
+   "why": "d must be 1..16"
+  },
+  {
+   "name": "t_d_bool",
+   "file": "cases/t_d_bool.json",
+   "group": "torus_schema",
+   "expected": "reject",
+   "why": "bool d"
+  },
+  {
+   "name": "t_d_float",
+   "file": "cases/t_d_float.json",
+   "group": "torus_schema",
+   "expected": "reject",
+   "why": "float d"
+  },
+  {
+   "name": "t_kind_wrong",
+   "file": "cases/t_kind_wrong.json",
+   "group": "torus_schema",
+   "expected": "reject",
+   "why": "kind must be continuous_torus"
+  },
+  {
+   "name": "t_nan_string",
+   "file": "cases/t_nan_string.json",
+   "group": "torus_schema",
+   "expected": "reject",
+   "why": "Fraction('nan') raises ValueError; must reject gracefully"
+  },
+  {
+   "name": "t_zero_denom",
+   "file": "cases/t_zero_denom.json",
+   "group": "torus_schema",
+   "expected": "reject",
+   "why": "Fraction('1/0') raises ZeroDivisionError; must reject gracefully"
+  },
+  {
+   "name": "t_empty_string",
+   "file": "cases/t_empty_string.json",
+   "group": "torus_schema",
+   "expected": "reject",
+   "why": "empty coordinate string"
+  },
+  {
+   "name": "t_garbage_string",
+   "file": "cases/t_garbage_string.json",
+   "group": "torus_schema",
+   "expected": "reject",
+   "why": "non-numeric coordinate string"
+  },
+  {
+   "name": "t_double_slash",
+   "file": "cases/t_double_slash.json",
+   "group": "torus_schema",
+   "expected": "reject",
+   "why": "malformed rational"
+  },
+  {
+   "name": "t_huge_num",
+   "file": "cases/t_huge_num.json",
+   "group": "torus_schema",
+   "expected": "reject",
+   "why": "huge numerator out of range"
+  },
+  {
+   "name": "t_points_not_list",
+   "file": "cases/t_points_not_list.json",
+   "group": "torus_schema",
+   "expected": "reject",
+   "why": "points is an object"
+  },
+  {
+   "name": "t_point_not_list",
+   "file": "cases/t_point_not_list.json",
+   "group": "torus_schema",
+   "expected": "reject",
+   "why": "point is an int"
+  },
+  {
+   "name": "t_whitespace_string",
+   "file": "cases/t_whitespace_string.json",
+   "group": "robust",
+   "expected": "robust",
+   "why": "whitespace around rational: Fraction strips it; either deterministic verdict accepted, must not crash"
+  },
+  {
+   "name": "t_plus_sign",
+   "file": "cases/t_plus_sign.json",
+   "group": "robust",
+   "expected": "robust",
+   "why": "leading plus: Fraction accepts; either deterministic verdict accepted"
+  },
+  {
+   "name": "t_nan_token",
+   "file": "cases/t_nan_token.json",
+   "group": "raw",
+   "expected": "reject",
+   "why": "raw NaN token in torus coordinate"
+  },
+  {
+   "name": "t_inf_token",
+   "file": "cases/t_inf_token.json",
+   "group": "raw",
+   "expected": "reject",
+   "why": "raw Infinity token in torus coordinate"
+  },
+  {
+   "name": "malformed_truncated",
+   "file": "cases/malformed_truncated.json",
+   "group": "io",
+   "expected": "reject",
+   "why": "truncated JSON must fail cleanly"
+  },
+  {
+   "name": "malformed_empty",
+   "file": "cases/malformed_empty.json",
+   "group": "io",
+   "expected": "reject",
+   "why": "empty file"
+  },
+  {
+   "name": "malformed_array",
+   "file": "cases/malformed_array.json",
+   "group": "io",
+   "expected": "reject",
+   "why": "top-level JSON array instead of object"
+  },
+  {
+   "name": "malformed_null",
+   "file": "cases/malformed_null.json",
+   "group": "io",
+   "expected": "reject",
+   "why": "top-level JSON null"
+  },
+  {
+   "name": "malformed_nonutf8",
+   "file": "cases/malformed_nonutf8.json",
+   "group": "io",
+   "expected": "reject",
+   "why": "non-UTF-8 bytes must fail cleanly (UnicodeDecodeError handled)"
+  },
+  {
+   "name": "malformed_trailing",
+   "file": "cases/malformed_trailing.json",
+   "group": "io",
+   "expected": "reject",
+   "why": "trailing garbage after JSON object"
+  },
+  {
+   "name": "top_level_empty_obj",
+   "file": "cases/top_level_empty_obj.json",
+   "group": "io",
+   "expected": "reject",
+   "why": "empty object missing all fields"
+  },
+  {
+   "name": "unknown_kind",
+   "file": "cases/unknown_kind.json",
+   "group": "io",
+   "expected": "reject",
+   "why": "unknown kind must be rejected, not crash"
+  }
+ ],
+ "io_extra": [
+  {
+   "name": "nonexistent_path",
+   "file": "cases/definitely_missing_xyz.json",
+   "expected": "reject",
+   "why": "missing witness file must fail cleanly"
+  },
+  {
+   "name": "directory_path",
+   "file": "cases/subdir",
+   "expected": "reject",
+   "why": "directory passed as witness must fail cleanly"
+  },
+  {
+   "name": "non_json_extension",
+   "file": "cases/not_json.txt",
+   "expected": "reject",
+   "why": "non-JSON content with .txt extension must fail cleanly"
+  },
+  {
+   "name": "symlink_to_valid",
+   "file": "cases/symlink_to_valid.json",
+   "expected": "robust",
+   "why": "symlink to valid fixture: accept or explicit symlink policy reject; must not crash"
+  },
+  {
+   "name": "symlink_broken",
+   "file": "cases/symlink_broken.json",
+   "expected": "reject",
+   "why": "broken symlink must fail cleanly"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+  "agent": "lq-p1-w05",
+  "pod": "pod1_d6_push",
+  "claim": "The read-only Round-2 START witness of M=1120 in Z_7^6 is verified by the shared verifier (SHA-256 ed86c4fe3ea3b2ee437cb751a7b29ff1e4a81c7c68de8c4c1891deaff4ffa0d7; two methods, 0 conflicts), and the M=1120 seed is exactly rigid against every single coordinate 2D-slice release: for all 731 nonempty slices, alpha(C(R))=|R| (302 via greedy clique-cover UB<=|R|, 428 via exact bitset branch-and-bound, 1 timed-out slice via exact HiGHS MILP alpha=45); no M>1120 witness was found, so best verified M=1120 (intermediate record; M>=1198 would beat the certified baseline).",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "probe_d6.py",
+    "d6_cavities.py",
+    "d6_exact_slices.py",
+    "d6_milp.py",
+    "solve_one_slice.py",
+    "selftest_d6.py"
+  ],
+  "outputs": [
+    "output_cavities.txt",
+    "output_exact_slices.txt",
+    "output_slice168_milp.txt",
+    "output_selftest.txt",
+    "cavities.json",
+    "exact_slices.json"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "probe_d6.py",
+    "d6_cavities.py",
+    "d6_exact_slices.py",
+    "d6_milp.py",
+    "solve_one_slice.py",
+    "selftest_d6.py",
+    "output_cavities.txt",
+    "output_exact_slices.txt",
+    "output_slice168_milp.txt",
+    "output_selftest.txt",
+    "cavities.json",
+    "exact_slices.json"
+  ],
+  "falsifier": "For the START verification: rerun checks/verify_lower_and_quantum.py --witness runs/round2/pod1_d6_push/START_d6_M1120.json; any conflict or changed SHA refutes it. For the slice-release negative claim: recompute C(R) for any of the 731 nonempty coordinate 2D slices and solve alpha(C(R)) exactly; any slice with alpha(C(R))>|R| (equivalently any valid zero-conflict set of size >|R| inside C(R)) refutes it. The negative result does NOT claim M>1120 is impossible and does not cover 1D fibers, pairs/triples, owner sets, or sheared neighborhoods.",
+  "closed_bucket_check": {
+    "closest_buckets": [1, 16, 19],
+    "why_not_closed": "Direct finite lower-bound witness verification and exact local release/repacking negative evidence for independent sets in C7^{boxtimes 6}; no upper-bound proposal, no spectral/Lasserre/Haemers/RLT cone claim, and no closed bucket revived. Only my Round-2 agent directory was written."
+  }
+}

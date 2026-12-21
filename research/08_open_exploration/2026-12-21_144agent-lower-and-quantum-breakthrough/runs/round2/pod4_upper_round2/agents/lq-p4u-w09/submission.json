@@ -1,0 +1,53 @@
+{
+ "agent": "lq-p4u-w09",
+ "pod": "pod4_upper_r2",
+ "seat": 9,
+ "task": "R2-5 round-2 audit + prior-art/schema alignment (verify minimal K-lift validity/counts vs npa_degree4 schema; ledger R2 outputs; prior-art check)",
+ "status": "numerical",
+ "status_detail": "Read-only audit/static verification and schema alignment; no new solver run by this seat (Round-2 wrap-up ordered stop). K-lift validity follows from algebra; counts matched to R2 stored outputs/w03/w06; no certificate exists.",
+ "claim": "The minimal K-lift SDP is a VALID degree-4 tracial clique-localizer relaxation of the alpha*(C7 strong-square) protocol and matches the intended 4,957-variable/doubled-block structure: 392 old + 20 X + 1,463 E + 3,082 T real variables; 22 realified PSD blocks = old [42,20,12,6,24,12,24,12,48,24,50,49] + K master realified [84,40,24,12,48,24,48,24,96,48] (complex K sizes [42,20,12,6,24,12,24,12,48,24]); 53 equality rows rank 27; 44 inequality rows rank 21; 19,496 svec rows; w06 export nnz 749,500. It is valid but NOT tight/minimal: 3 of the 20 X orbits (different-message closed pairs) are identically zero yet left free (tighter lift 4,954 vars / 17 X); it is a partial degree-4 clique-localizer subcone, not full degree-4 NPA; 23 inequalities are rank-redundant. Round-2 outputs contain NO official npa_degree4 manifest and NO CLARABEL exclusion certificate: all solves are NumericalError/AlmostSolved/MaxTime with failed residuals/duals; w11 recheck confirms not certificates; no SCS-only claim, no alpha*<=10 claim, no Gap/strip-inequality proof or exact counterexample. npa_degree4 manifest requirements are listed in outputs/schema_checklist.json (verifier validates format/hashes/PSD/claimed-number consistency only, not SDP binding or alpha* bound semantics).",
+ "scripts": ["outputs/schema_checklist.json", "outputs/evidence_ledger.json"],
+ "outputs": [
+  "outputs/schema_checklist.json",
+  "outputs/evidence_ledger.json"
+ ],
+ "files": [
+  "README.md",
+  "submission.json",
+  "prior_art_r2.md",
+  "outputs/schema_checklist.json",
+  "outputs/evidence_ledger.json"
+ ],
+ "falsifier": [
+  "An official CLARABEL npa_degree4 manifest with verified positive margin/dual certificate at m=11 would falsify our 'no Round-2 certificate' verdict (and would prove alpha*<=10 if the dual bounds alpha* correctly).",
+  "An exactly feasible degree-4 moment/protocol witness at m=11 satisfying all K-lift constraints with PSD margins would falsify the reading that the degree-4 lift may exclude m=11 (it would show this lift cannot exclude).",
+  "A true protocol violating any K-lift constraint (e.g. K_i(Q0) not PSD or a nonzero zero-orbit) would falsify the validity verdict; conversely a valid proof that the 3 X orbits are not zero would falsify the looseness finding.",
+  "A feasible strip/operator configuration achieving Tr V_{P_a}>3 for m=11 would change the Gap/strip status; none in R2 outputs (w08 runs infeasible)."
+ ],
+ "closed_bucket_check": "No closed classical upper-bound bucket 1-37 revived or proposed (Pod-4 quantum alpha*(C7 strong-square) only). No new classical spectral candidate; no protected-path writes; Gap Lemma/strip inequality treated as open, not claimed proved. R2 artifacts were read-only; only runs/round2/pod4_upper_round2/agents/lq-p4u-w09/* written.",
+ "evidence": {
+  "k_lift": {
+   "variables": 4957,
+   "variable_breakdown": {"old_degree3": 392, "X_real": 20, "E_real": 1463, "T_real": 3082},
+   "orbit_counts": {"X_real_orbits": 20, "E_full": 1625, "T_full": 1625, "E_zero": 162, "T_zero": 84, "E_active": 1463, "T_active": 1541},
+   "old_realified_blocks": [42, 20, 12, 6, 24, 12, 24, 12, 48, 24, 50, 49],
+   "K_complex_doubled_blocks": [42, 20, 12, 6, 24, 12, 24, 12, 48, 24],
+   "K_realified_blocks": [84, 40, 24, 12, 48, 24, 48, 24, 96, 48],
+   "n_psd_blocks": 22,
+   "psd_svec_rows": 19496,
+   "equality_rows": 53,
+   "equality_rank": 27,
+   "inequality_rows": 44,
+   "inequality_rank": 21,
+   "nnz_A_export": 749500,
+   "shape_A": [19593, 4957],
+   "coef_nnz_w05_m10": 1528868,
+   "build_k_m11_lead_nnz": 1523393
+  },
+  "validity": "K_i(Q0)=[[L_H2,L_HB],[L_BH,L_B2]]=L_{(cH+dB)^2}>=0 for all real c,d; H,B Hermitian; PSD squares valid; zero E/T orbits follow from B_0 A_c=0 / A_b B_0=0; tau(HX)=tau(X) not used; R_Q>=0 not used; L_{R_Q} not imposed.",
+  "looseness": "3/20 X orbits identically zero but free (distinct-message closed pairs (0,0),(0,1),(1,1)); tighter 4954 vars/17 X; partial clique-localizer subcone not full degree-4 NPA; 23/44 ineq rows rank-redundant; objective is max p not alpha*.",
+  "r2_ledger_summary": {"official_npa_degree4_manifests": 0, "clarabel_certificates": 0, "scs_only_claims": 0, "overclaims_found": 0, "scope_violations_found": 0, "no_certificate_solver_statuses": {"w02": "NumericalError / AlmostSolved", "w05": "build only / solve log stops", "w06": "MaxTime (iterations 1, r_prim ~0.475, r_dual ~7.86-7.91, dual stationarity ~203)", "lead": "build log only"}, "selftest_fixtures_only": "w11 3 synthetic npa_degree4 fixtures (incl. rejected SCS), none official"},
+  "schema_fields_summary": "required: manifest_kind=npa_degree4, claim_id, claim_type (only upper accepted), level=4 (all present aliases consistent), definition nonempty, solver CLARABEL-only with status optimal/optimal_inaccurate/solved and no scs_only flags, objectives{primal,dual} finite agreeing <=1e-6 rel, residuals nonempty numeric leaves in [0,1e-6] with primal and dual tokens, psd_min_eigenvalues nonempty leaves >= -1e-7, dual_receipt dict with threshold, margin=threshold-dual >=1e-6, and matrices list (path/sha256/shape/dtype/key/min_eigenvalue PSD-verified) or nonempty eigenvalues list; optional consistency checks on claimed_dual_objective, claimed_margin, claimed_min_eigenvalue, claimed_bound."
+ },
+ "verified_by": "self read-only audit by lq-p4u-w09; cross-checked w03 structure_r2/verify_r2, w06 structure_checks/exports, w11 recheck/selftests, w02/w05/lead status outputs; awaits Pod-6/lead independent recheck."
+}

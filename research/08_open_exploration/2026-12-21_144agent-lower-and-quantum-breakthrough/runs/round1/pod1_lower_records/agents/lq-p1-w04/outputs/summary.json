@@ -1,0 +1,459 @@
+{
+  "agent": "lq-p1-w04",
+  "auxiliary_milp_runs": {
+    "d2_first_principles_no_global_cut": {
+      "d": 2,
+      "incumbent_cardinality": 10,
+      "independent_reverification": {
+        "M": 10,
+        "method_bitmask_pass": true,
+        "method_pairs_pass": true,
+        "points_sha256_canonical": "70b6e6e8ff9dac2d7bb30215745eb707a33ae9538144c57e57d058360d9060ce"
+      },
+      "independent_reverification_pass": true,
+      "mip_dual_bound_on_neg_sum_x": -10.0,
+      "mip_gap": 0.0,
+      "mip_node_count": 1,
+      "model": {
+        "cuts": [
+          1
+        ],
+        "fix_origin": true,
+        "model_sha256": "9531c503442245a965ea5432a8030d4b88c2ace09f8e33f1acb35904361b37c6",
+        "n_forced_zero_besides_origin": 8,
+        "n_nonzeros": 294,
+        "n_rows": 63,
+        "n_vars": 49
+      },
+      "objective_fun": -10.0,
+      "recovered_points_M": 10,
+      "result_path": "outputs/d2_cuts1_result.json",
+      "seed_report": null,
+      "solution_path": "outputs/d2_cuts1_solution.json",
+      "solution_recovered": true,
+      "solve_seconds": 0.3516460419923533,
+      "solver_fields": {
+        "fun": -10.0,
+        "maxcv": null,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "mip_dual_bound": -10.0,
+        "mip_gap": 0.0,
+        "mip_node_count": 1,
+        "nfev": null,
+        "nit": null,
+        "njev": null,
+        "status": 0,
+        "success": true
+      },
+      "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "solver_status_scipy": 0,
+      "solver_success": true,
+      "stored_points_sha256_matches_recomputed": true,
+      "tag": "d2_cuts1",
+      "time_limit_requested_seconds": 30.0,
+      "valid_upper_bound_on_M": 10.0
+    },
+    "d3_no_global_cut": {
+      "d": 3,
+      "incumbent_cardinality": 32,
+      "independent_reverification": {
+        "M": 32,
+        "method_bitmask_pass": true,
+        "method_pairs_pass": true,
+        "points_sha256_canonical": "775c1507c9f4d4bc38339e110c85d8eaee80a669ae1e902f6e40d2ec54cd0071"
+      },
+      "independent_reverification_pass": true,
+      "mip_dual_bound_on_neg_sum_x": -36.0,
+      "mip_gap": 0.1250000000000015,
+      "mip_node_count": 637,
+      "model": {
+        "cuts": [
+          1,
+          2
+        ],
+        "fix_origin": true,
+        "model_sha256": "a278911fb312994cb660a9a8083f37bfe09646ecb6dcf8bb05456bcc7e73d3a0",
+        "n_forced_zero_besides_origin": 26,
+        "n_nonzeros": 4802,
+        "n_rows": 511,
+        "n_vars": 343
+      },
+      "objective_fun": -31.999999999999957,
+      "recovered_points_M": 32,
+      "result_path": "outputs/d3_cuts12_result.json",
+      "seed_report": null,
+      "solution_path": "outputs/d3_cuts12_solution.json",
+      "solution_recovered": true,
+      "solve_seconds": 120.04181687501841,
+      "solver_fields": {
+        "fun": -31.999999999999957,
+        "maxcv": null,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "mip_dual_bound": -36.0,
+        "mip_gap": 0.1250000000000015,
+        "mip_node_count": 637,
+        "nfev": null,
+        "nit": null,
+        "njev": null,
+        "status": 1,
+        "success": false
+      },
+      "solver_message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+      "solver_status_scipy": 1,
+      "solver_success": false,
+      "stored_points_sha256_matches_recomputed": true,
+      "tag": "d3_cuts12",
+      "time_limit_requested_seconds": 120.0,
+      "valid_upper_bound_on_M": 36.0
+    }
+  },
+  "best_verified_M": {
+    "2": {
+      "M_root_d_float": 3.1622776601683795,
+      "baseline_power_d": "10.620043064794186089968",
+      "beats_baseline": false,
+      "beats_current_record": false,
+      "best_verified_M": 10,
+      "caveat": "Clean from-scratch solve d2_cuts1 uses only clique inequalities, 1-D line cuts (<=3) and the WLOG origin fix; it confirms alpha(C7^2)=10.",
+      "highs_optimal_gap0_runs": [
+        "d2_allcuts",
+        "d2_cuts1"
+      ],
+      "min_M_to_beat_baseline": 11,
+      "optimality_proof_note": "HiGHS returned Optimal (gap 0) for run(s) d2_allcuts, d2_cuts1; recovered points independently re-verified by bitmask and pairwise methods",
+      "optimality_proof_runs": [
+        "d2_allcuts",
+        "d2_cuts1"
+      ],
+      "proven_optimal_from_scratch_by_our_milp": true,
+      "source": "MILP recovered solution outputs/d2_allcuts_solution.json (solver status: Optimization terminated successfully. (HiGHS Status 7: Optimal))"
+    },
+    "3": {
+      "M_root_d_float": 3.207534329995826,
+      "baseline_power_d": "34.609029156710060653257",
+      "beats_baseline": false,
+      "beats_current_record": false,
+      "best_verified_M": 33,
+      "caveat": "Optimal-33 run d3_allcuts_v2 includes the classical bound alpha(C7^3)<=33 as the global row sum x <= 33. The auxiliary run d3_cuts12 without that row was time-limited at 120 s (incumbent 32, valid upper bound 36, gap 12.5%, 637 nodes). So d3 proves the bound is attained/consistent, not alpha(C7^3)<=33 from scratch.",
+      "highs_optimal_gap0_runs": [
+        "d3_allcuts_v2"
+      ],
+      "min_M_to_beat_baseline": 35,
+      "optimality_proof_note": "HiGHS returned Optimal (gap 0) for run(s) d3_allcuts_v2; recovered points independently re-verified by bitmask and pairwise methods",
+      "optimality_proof_runs": [
+        "d3_allcuts_v2"
+      ],
+      "proven_optimal_from_scratch_by_our_milp": false,
+      "source": "MILP recovered solution outputs/d3_allcuts_v2_solution.json (solver status: Optimization terminated successfully. (HiGHS Status 7: Optimal))"
+    },
+    "4": {
+      "M_root_d_float": 3.2237097954706257,
+      "baseline_power_d": "112.78531469808308904921",
+      "beats_baseline": false,
+      "beats_current_record": false,
+      "best_verified_M": 108,
+      "caveat": "NOT solved: 240 s time limit, HiGHS incumbent 91, dual bound 121, gap 32.97%, 15 nodes. Best verified M=108 is the campaign seed, not produced by this MILP. MILP proves no new d4 record.",
+      "highs_optimal_gap0_runs": [],
+      "min_M_to_beat_baseline": 113,
+      "optimality_proof_runs": [],
+      "proven_optimal_from_scratch_by_our_milp": false,
+      "seed_verified": true,
+      "source": "campaign seed d4_M108.txt (read-only), independently exact-verified in outputs/seed_checks_d4_d5.json"
+    },
+    "5": {
+      "M_root_d_float": 3.257865966783516,
+      "baseline_power_d": "367.54938007497845824321",
+      "beats_baseline": false,
+      "beats_current_record": false,
+      "best_verified_M": 367,
+      "caveat": "NOT solved: time limit reached during presolve (requested 60 s, wall 153.82 s), 0 nodes, 0 LP iterations, no incumbent, no dual bound, no solution recovered. Best verified M=367 is the campaign seed; no M>=368 witness.",
+      "highs_optimal_gap0_runs": [],
+      "min_M_to_beat_baseline": 368,
+      "optimality_proof_runs": [],
+      "proven_optimal_from_scratch_by_our_milp": false,
+      "seed_verified": true,
+      "source": "campaign seed d5_M367.txt (read-only), independently exact-verified in outputs/seed_checks_d4_d5.json"
+    }
+  },
+  "certified_baseline_to_beat": "3.2588407547461085",
+  "generated_utc": "2026-12-21T02:43:39.500285+00:00",
+  "honest_notes": [
+    "No new lower-bound record was obtained. No d5 solution of size >= 368 was found or returned; no witness_*.json was created.",
+    "d2: HiGHS returned Optimal (gap 0) with objective 10 using only cliques + 1-D line cuts (run d2_cuts1, no global alpha_2 cut); exact recovered points independently re-verified. This reproduces alpha(C7^2)=10.",
+    "d3: HiGHS returned Optimal (gap 0) with objective 33 for run d3_allcuts_v2. That model includes the valid global row sum x <= 33 (classical alpha(C7^3)=33); the independent-run d3_cuts12 without that row reached only primal 32 / dual bound 36 in 120 s (gap 12.5%, 637 nodes), so it does not by itself close alpha(C7^3).",
+    "d4: time limit 240 s; HiGHS status Time limit reached, incumbent M=91, dual bound 121 (floor 121), gap 32.97%, 15 nodes. The campaign seed of size 108 is feasible for every model constraint (0 violated rows, max clique occupancy 1.0) but was NOT passed as a warm start because scipy.optimize.milp exposes no MIP start. The MILP therefore did not reproduce the seed and proves nothing about alpha(C7^4).",
+    "d5: requested time_limit 60 s; wall/solve_seconds 153.82 s; HiGHS log reports 'Presolve: Time limit reached' at 153.24 s with 0 nodes and 0 LP iterations. No incumbent, no dual bound, no solution file. The d5 campaign seed (367) was checked in-model: translated by its first point, 0 constraints violated, max clique occupancy 1.0.",
+    "The d4/d5 MILP results are time-limited solver evidence, not optimality proofs. Only the d2 (10) and d3 (33, subject to the classical alpha_3=33 row) HiGHS statuses are Optimal."
+  ],
+  "milp_no_record_statement": "Best exact-verified sizes on disk remain the campaign seeds d4=108 and d5=367 (d2=10 and d3=33 reproduced/proven by the MILP). No MILP run produced M >= 368 in d=5 or M >= 113 in d=4; no witness_*.json record was created.",
+  "milp_runs": {
+    "d2": {
+      "d": 2,
+      "incumbent_cardinality": 10,
+      "independent_reverification": {
+        "M": 10,
+        "method_bitmask_pass": true,
+        "method_pairs_pass": true,
+        "points_sha256_canonical": "9718a2f2cd15ea3cf237472b49c0f9a9e44228c0d07cf73f3a0ddb29d9425fb6"
+      },
+      "independent_reverification_pass": true,
+      "mip_dual_bound_on_neg_sum_x": -10.000000000000002,
+      "mip_gap": 0.0,
+      "mip_node_count": 1,
+      "model": {
+        "cuts": [
+          1,
+          2
+        ],
+        "fix_origin": true,
+        "model_sha256": "241c0e7cb2b62c149fe00f47d9a2b77ed472df771c40bc81e5f5e979b9ffe405",
+        "n_forced_zero_besides_origin": 8,
+        "n_nonzeros": 343,
+        "n_rows": 64,
+        "n_vars": 49
+      },
+      "objective_fun": -10.000000000000002,
+      "recovered_points_M": 10,
+      "result_path": "outputs/d2_allcuts_result.json",
+      "seed_report": null,
+      "solution_path": "outputs/d2_allcuts_solution.json",
+      "solution_recovered": true,
+      "solve_seconds": 0.09332395801902749,
+      "solver_fields": {
+        "fun": -10.000000000000002,
+        "maxcv": null,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "mip_dual_bound": -10.000000000000002,
+        "mip_gap": 0.0,
+        "mip_node_count": 1,
+        "nfev": null,
+        "nit": null,
+        "njev": null,
+        "status": 0,
+        "success": true
+      },
+      "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "solver_status_scipy": 0,
+      "solver_success": true,
+      "stored_points_sha256_matches_recomputed": true,
+      "tag": "d2_allcuts",
+      "time_limit_requested_seconds": 30.0,
+      "valid_upper_bound_on_M": 10.000000000000002
+    },
+    "d3": {
+      "d": 3,
+      "incumbent_cardinality": 33,
+      "independent_reverification": {
+        "M": 33,
+        "method_bitmask_pass": true,
+        "method_pairs_pass": true,
+        "points_sha256_canonical": "433ba92725b702c46a299f221a3352e1b2f4297acace558e065f40e6dec91322"
+      },
+      "independent_reverification_pass": true,
+      "mip_dual_bound_on_neg_sum_x": -33.000000000000014,
+      "mip_gap": 0.0,
+      "mip_node_count": 220,
+      "model": {
+        "cuts": [
+          1,
+          2,
+          3
+        ],
+        "fix_origin": true,
+        "model_sha256": "2bd608c1551fcbcf8387694dc6252b6790dc126091e9885cf540ceca63a4b552",
+        "n_forced_zero_besides_origin": 26,
+        "n_nonzeros": 5145,
+        "n_rows": 512,
+        "n_vars": 343
+      },
+      "objective_fun": -33.000000000000014,
+      "recovered_points_M": 33,
+      "result_path": "outputs/d3_allcuts_v2_result.json",
+      "seed_report": null,
+      "solution_path": "outputs/d3_allcuts_v2_solution.json",
+      "solution_recovered": true,
+      "solve_seconds": 23.51222550001694,
+      "solver_fields": {
+        "fun": -33.000000000000014,
+        "maxcv": null,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "mip_dual_bound": -33.000000000000014,
+        "mip_gap": 0.0,
+        "mip_node_count": 220,
+        "nfev": null,
+        "nit": null,
+        "njev": null,
+        "status": 0,
+        "success": true
+      },
+      "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "solver_status_scipy": 0,
+      "solver_success": true,
+      "stored_points_sha256_matches_recomputed": true,
+      "tag": "d3_allcuts_v2",
+      "time_limit_requested_seconds": 180.0,
+      "valid_upper_bound_on_M": 33.000000000000014
+    },
+    "d4": {
+      "d": 4,
+      "incumbent_cardinality": 91,
+      "independent_reverification": {
+        "M": 91,
+        "method_bitmask_pass": true,
+        "method_pairs_pass": true,
+        "points_sha256_canonical": "c7d47dc8261ab4a65e3c41e176fb4948f5c416fb6a8340d269dc686668fbb153"
+      },
+      "independent_reverification_pass": true,
+      "mip_dual_bound_on_neg_sum_x": -121.0,
+      "mip_gap": 0.32967032967032966,
+      "mip_node_count": 15,
+      "model": {
+        "cuts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "fix_origin": true,
+        "model_sha256": "1b9036087185bc04d0bf37a458dd545df2a2771c7245808bc503b6c3e87b7b43",
+        "n_forced_zero_besides_origin": 80,
+        "n_nonzeros": 74431,
+        "n_rows": 4096,
+        "n_vars": 2401
+      },
+      "objective_fun": -91.0,
+      "recovered_points_M": 91,
+      "result_path": "outputs/d4_allcuts_v2_result.json",
+      "seed_report": {
+        "constraint_rows_violated": 0,
+        "first_violated_rows": [],
+        "max_clique_row_occupancy": 1.0,
+        "origin_included_after_translation": true,
+        "origin_x": 1.0,
+        "seed_M": 108,
+        "seed_exact_verification": true,
+        "seed_path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/seeds/d4_M108.txt",
+        "translated_M": 108,
+        "translated_by_first_point_for_origin_fix": [
+          0,
+          0,
+          0,
+          5
+        ]
+      },
+      "solution_path": "outputs/d4_allcuts_v2_solution.json",
+      "solution_recovered": true,
+      "solve_seconds": 240.1734564169892,
+      "solver_fields": {
+        "fun": -91.0,
+        "maxcv": null,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "mip_dual_bound": -121.0,
+        "mip_gap": 0.32967032967032966,
+        "mip_node_count": 15,
+        "nfev": null,
+        "nit": null,
+        "njev": null,
+        "status": 1,
+        "success": false
+      },
+      "solver_message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+      "solver_status_scipy": 1,
+      "solver_success": false,
+      "stored_points_sha256_matches_recomputed": true,
+      "tag": "d4_allcuts_v2",
+      "time_limit_requested_seconds": 240.0,
+      "valid_upper_bound_on_M": 121.0
+    },
+    "d5": {
+      "d": 5,
+      "incumbent_cardinality": null,
+      "independent_reverification_pass": null,
+      "mip_dual_bound_on_neg_sum_x": null,
+      "mip_gap": null,
+      "mip_node_count": null,
+      "model": {
+        "cuts": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "fix_origin": true,
+        "model_sha256": "bf9cba32dac479439a7a29bf3e7cd78de623efa922c50d00f25df86b3b78e0db",
+        "n_forced_zero_besides_origin": 242,
+        "n_nonzeros": 1058841,
+        "n_rows": 32768,
+        "n_vars": 16807
+      },
+      "objective_fun": null,
+      "recovered_points_M": null,
+      "result_path": "outputs/d5_allcuts_t60_result.json",
+      "seed_report": {
+        "constraint_rows_violated": 0,
+        "first_violated_rows": [],
+        "max_clique_row_occupancy": 1.0,
+        "origin_included_after_translation": true,
+        "origin_x": 1.0,
+        "seed_M": 367,
+        "seed_exact_verification": true,
+        "seed_path": "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/seeds/d5_M367.txt",
+        "translated_M": 367,
+        "translated_by_first_point_for_origin_fix": [
+          0,
+          0,
+          1,
+          0,
+          4
+        ]
+      },
+      "solution_path": null,
+      "solution_recovered": false,
+      "solve_seconds": 153.8229069999943,
+      "solver_fields": {
+        "fun": null,
+        "maxcv": null,
+        "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+        "mip_dual_bound": null,
+        "mip_gap": null,
+        "mip_node_count": null,
+        "nfev": null,
+        "nit": null,
+        "njev": null,
+        "status": 1,
+        "success": false
+      },
+      "solver_message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+      "solver_status_scipy": 1,
+      "solver_success": false,
+      "tag": "d5_allcuts_t60",
+      "time_limit_requested_seconds": 60.0,
+      "valid_upper_bound_on_M": null
+    }
+  },
+  "new_records_claimed": [],
+  "pod": "pod1_lower_records",
+  "seed_exact_checks": {
+    "d4_M108.txt": {
+      "d": 4,
+      "file_sha256": "fe438f33338f2401d4647edf6a8596988621ba101363ea1637e6561bb693ee20",
+      "method_bitmask_pass": true,
+      "method_pairs_pass": true,
+      "parsed_M": 108,
+      "pass": true
+    },
+    "d5_M367.txt": {
+      "d": 5,
+      "file_sha256": "d10f43a2b03eb020099dce3502ce8f9b07d4d8d9adaf416816be1d311a1837d0",
+      "method_bitmask_pass": true,
+      "method_pairs_pass": true,
+      "parsed_M": 367,
+      "pass": true
+    }
+  },
+  "target_M_to_beat_baseline": {
+    "d4_validation": 113,
+    "d5": 368
+  }
+}

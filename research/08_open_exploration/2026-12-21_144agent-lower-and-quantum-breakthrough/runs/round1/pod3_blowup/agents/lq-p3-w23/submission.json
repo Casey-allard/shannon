@@ -1,0 +1,91 @@
+{
+  "agent": "lq-p3-w23",
+  "pod": "pod3_blowup",
+  "tree": "tree-cf3b9aaf4be9b9c1",
+  "tasks": "lq-pod3 / task-24",
+  "claim": "Exact lift theory for C7 with machine-checked small instances: pure strong products of seeds and weighted/uniform blow-ups (small exact cases) cannot beat B=3.2588407547461085; automorphism twists are size-neutral while non-automorphism affine twists fail on the d5 seed; rational torus packings are exactly equivalent to discrete Z7^d independent sets via floor(2x)/reverse x/2; the Polak-Schrijver 382-in-C_{108,382}^5 set does not lift to C7^5 (ratio 382/108>7/2); Bohman-Holzman/Zhu good boxes are complement-specific and their C7 analogue is vacuous.",
+  "status": "proved (written proof)",
+  "scripts": ["lift_theory_checks.py"],
+  "outputs": ["lift_theory_results.json"],
+  "files": ["README.md", "LIFT_THEORY.md", "lift_theory_checks.py", "lift_theory_results.json"],
+  "falsifier": "Run: CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error lift_theory_checks.py. Any assertion failure or mismatch in the exact checks would refute the finite claims; the written lemmas are falsified by any counterexample to their stated hypotheses (e.g. a non-isometric affine map preserving a seed, or a torus packing whose floor(2x) image is not independent).",
+  "closed_bucket_check": {
+    "closest_buckets": [1, 16],
+    "why_not_closed": "Constructive lower-bound lift analysis and exact falsifiers only; no upper-bound certificate or spectral point is proposed. Bucket 1/16 ceilings (fractional clique cover, 7/2) appear only as internal upper bounds for blow-up failure, never as a revived upper-bound engine. Work avoids all closed Buckets 1-37."
+  },
+  "witnesses": [],
+  "derived_nonrecord_lifts": [
+    {
+      "name": "reverse torus lift of seeds d=4..8 via z -> z/2",
+      "kind": "continuous_torus",
+      "d": [4, 5, 6, 7, 8],
+      "M": [108, 367, 1118, 3686, 12143],
+      "beats_baseline": false,
+      "representation": "compact deterministic formula verified by lift_theory_checks.py / results section4"
+    },
+    {
+      "name": "explicit d=2 torus packing from exact alpha(C7^2)=10",
+      "kind": "continuous_torus",
+      "d": 2,
+      "M": 10,
+      "beats_baseline": false,
+      "representation": "points recorded in lift_theory_results.json section4"
+    },
+    {
+      "name": "explicit non-product d=1,e=1 weighted lift of size 10 in C7^2",
+      "kind": "discrete_z7",
+      "d": 2,
+      "M": 10,
+      "beats_baseline": false,
+      "representation": "fibers recorded in lift_theory_results.json section3"
+    }
+  ],
+  "kill_records": [
+    {
+      "family": "pure strong products of seeds",
+      "threshold_or_falsifier": "every seed M_i*10^(16 d_i) < B_NUM^(d_i); all 107 multisets with D<=24 checked by direct exact integer inequality: none beats B",
+      "verdict": "killed for seed multiset range D<=24; rate <= best factor 367^(1/5)=3.2578659668<B"
+    },
+    {
+      "family": "automorphism twists x->+-x+b and coordinate permutations",
+      "threshold_or_falsifier": "isometry; 392 wreath maps verified on {0,2,4}^2",
+      "verdict": "valid but size-neutral; no gain"
+    },
+    {
+      "family": "non-automorphism affine twists x->a x+b, a in {2,3,4,5}",
+      "threshold_or_falsifier": "explicit d5 seed pair [0,0,1,0,4],[0,0,5,4,1] -> all transformed distances <=1 for a=2 (and falsifiers for 3,4,5); tiny {0,2,4} falsifier; a=6=-1 is an automorphism and does NOT fail",
+      "verdict": "killed; prompt correction a=6 is auto"
+    },
+    {
+      "family": "shear / coupled linear twists",
+      "threshold_or_falsifier": "x0->x0+x1 on d5 seed yields explicit conflict",
+      "verdict": "killed"
+    },
+    {
+      "family": "Polak-Schrijver 382 in C_{108,382}^5",
+      "threshold_or_falsifier": "382/108=191/54 > 7/2; no Cbar_{108,382}->Cbar_{2,7}; map i->floor(i/54) lands in C_{2,8}^5; mod7 reduction conflicts at t=0,6",
+      "verdict": "killed; 382^(1/5)=3.28407>B but does not lift to C7^5"
+    },
+    {
+      "family": "weighted vertex blow-up on independent base",
+      "threshold_or_falsifier": "W<=|A| alpha_e<=alpha_d alpha_e; d=1,e=1 max W=9<alpha_2=10",
+      "verdict": "no gain over pure products"
+    },
+    {
+      "family": "uniform weighted blow-up, general base",
+      "threshold_or_falsifier": "clique constraint 2^d w^d<=alpha_e; e=1,d=1 exact profiles max sum10 uniform w<=1; kills (5,1,w>=1): 32>3; (1,2,w=5): W<=35>alpha_3=33; (1,1,w=2): 4>3; (2,2,w=2): 16>10. Crude uniform ceiling ((7/2)^d alpha_e)^(1/(d+e)) -> 3.5 > B is NOT a universal kill.",
+      "verdict": "killed in explicit small cases; honest asymptotic ceiling 3.5 not below B"
+    },
+    {
+      "family": "continuous torus packings (R/(7/2)Z)^d",
+      "threshold_or_falsifier": "floor(2x) injects any packing into an independent Z7^d set; d=1 grid 539 pairs no violation, boundaries verified; reverse x/2 lifts seeds and alpha_2=10 exactly with Fraction",
+      "verdict": "exactly equivalent to discrete alpha(C7^d); cannot exceed"
+    },
+    {
+      "family": "Bohman-Holzman / Zhu good boxes",
+      "threshold_or_falsifier": "defined for complements Cbar_{2n+1}; B(2,3),B(3,3) not good (max skeleton 3<4); alpha(Cbar7)=2, alpha(Cbar7^2)=4; Theta(Cbar7)>=17^(1/4)=2.0305 << B; C7-analogue (2^k+1)^(1/k)->2 vacuous",
+      "verdict": "does not apply to C7; vacuous"
+    }
+  ],
+  "limitations": "No new record witness; alpha_3=33 is cited from Baumert et al./Polak-Schrijver Table 1, and B(3,3,3,3) good-box goodness is cited from Zhu/BH (not recomputed). No closed upper-bound bucket is proposed."
+}

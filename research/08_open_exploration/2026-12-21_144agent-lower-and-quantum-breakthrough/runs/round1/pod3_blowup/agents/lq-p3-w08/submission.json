@@ -1,0 +1,122 @@
+{
+ "agent": "lq-p3-w08",
+ "pod": "pod3_blowup",
+ "timeline_tree": "tree-cf3b9aaf4be9b9c1",
+ "tasks": "lq-pod3",
+ "shared_task": "task-24",
+ "claim": "Extracted all BPZ combining rules S2a/S2b/S3a..S3h and terminal codes K3a/K4a/K4b from Tandon arXiv:2608.30273v1 Appendix A into exact JSON; verified exhaustive admissibility (1,682 condition-(i) and 4,403 condition-(ii) tuple pairs, 0 violations; 2,943 terminal-code word pairs, 0 violations); verified an explicit base seven-family representation in C7^{\\boxtimes 5} with w=(359,322,19,26,8,8,8) from raw coordinates (7 independent families, 11 exact separations, 8 exact private pairs); reproduced the exact BPZ recursion K4a(S3b(S3a(...))) giving D=500, M (257 digits), rate 3.258827985920007034526478965794221... (matching the paper to 33 digits), and proved by exact integer arithmetic that this M is BELOW the campaign baseline B=32588407547461085/10^16; stored the witness as a labeled compact generator plus recursive verifier and materialized/checked the d=10 intermediate independent set of 134,753 points.",
+ "status": "computer-assisted (exact arithmetic)",
+ "scripts": [
+  "extract_rules.py",
+  "verify_rules.py",
+  "build_base_gadget.py",
+  "verify_base_gadget.py",
+  "bpz_recursion.py",
+  "bpz_generator.py",
+  "explore_better_base.py"
+ ],
+ "outputs": [
+  "bpz_rules.json",
+  "verify_rules_output.json",
+  "base_gadget.json",
+  "verify_base_output.json",
+  "bpz_recursion_output.json",
+  "generator_check_output.json",
+  "generator_witness.json",
+  "explore_better_base_output.json"
+ ],
+ "files": [
+  "README.md",
+  "extract_rules.py",
+  "bpz_rules.json",
+  "verify_rules.py",
+  "verify_rules_output.json",
+  "build_base_gadget.py",
+  "base_gadget.json",
+  "verify_base_gadget.py",
+  "verify_base_output.json",
+  "bpz_recursion.py",
+  "bpz_recursion_output.json",
+  "bpz_generator.py",
+  "generator_witness.json",
+  "generator_check_output.json",
+  "explore_better_base.py",
+  "explore_better_base_output.json",
+  "submission.json"
+ ],
+ "falsifier": "Run verify_rules.py: any nonzero condition-(i)/condition-(ii) or terminal-code separation violation refutes admissibility. Run verify_base_gadget.py: any confusable pair inside a family, violated separation, non-private pair, or wrong X0/XH/XV classification refutes the base certificate. Run bpz_recursion.py and compare bpz_recursion_output.json final.size_M / rate_decimal_100: any mismatch with the statement refutes the size/rate; the exact integer inequality M*10^(16*500) > 32588407547461085^500 is stored as false. Run bpz_generator.py: any stage-vector, materialized q2 size/hash, or block-separation check failure refutes the generator verification.",
+ "closed_bucket_check": {
+  "closest_buckets": [1],
+  "why_not_closed": "This is an explicit finite independent-set construction and exact integer verification, not a volume/fractional-clique-cover upper-bound engine; no upper-bound or corridor-move claim is made. The reproduced BPZ rate 3.2588279859 is below the certified baseline 3.2588407547."
+ },
+ "witnesses": [
+  {
+   "path": "generator_witness.json",
+   "sha256": "48f0178a57e2acd66b413852dea000365edddd044bcfe2b8bf2875659d12c95a",
+   "witness_id": "lq-p3-w08-bpz-compact-d500-v1",
+   "d": 500,
+   "M": 33940530657597882925191574865912775290145601934564455387323703442021579944400980807795193611076112075323881909090940058499574128346740787309714999247400230617883682426438549034212777014725965605971521485006367332005696041071231504616529306366222412425335489,
+   "M_decimal_string": "33940530657597882925191574865912775290145601934564455387323703442021579944400980807795193611076112075323881909090940058499574128346740787309714999247400230617883682426438549034212777014725965605971521485006367332005696041071231504616529306366222412425335489",
+   "kind": "discrete_z7",
+   "beats_baseline": false,
+   "representation": "compact_generator",
+   "rate": "3.258827985920007034526478965794221344845662870648729452759338326545677834065211479944214150981740913",
+   "note": "Not materialized as a point list; see bpz_generator.py for family_iter/terminal_iter streaming and generator_check_output.json for the materialized d=10 (M=134,753) check."
+  }
+ ],
+ "certificates": [
+  {
+   "path": "base_gadget.json",
+   "sha256": "40983dad6d7ba330408ce8923604eec8de8412c229cd313fde4ba231d46895ff",
+   "kind": "bpz_seven_family_base",
+   "d": 5,
+   "cardinality_BNADOHV": [359, 322, 19, 26, 8, 8, 8],
+   "verified": true
+  },
+  {
+   "path": "bpz_rules.json",
+   "sha256": "42ef3f4f1f815143df597a24e036b78a80f83e1ade13beda479c03387960b0d9",
+   "kind": "bpz_rule_tables",
+   "source": "Tandon arXiv:2608.30273v1 Appendix A",
+   "combining_rules": {"S2a": 20, "S2b": 17, "S3a": 58, "S3b": 45, "S3c": 48, "S3d": 46, "S3e": 53, "S3f": 47, "S3g": 47, "S3h": 45},
+   "terminal_codes": {"K3a": 19, "K4a": 49, "K4b": 57}
+  }
+ ],
+ "kill_records": [
+  {
+   "id": "lq-p3-w08-better-base-d8-degenerate-one-step",
+   "path": "explore_better_base_output.json",
+   "sha256": "91a72412964dbc157745df12e065f65f3f696811daca8beb24692ff2317f5f82",
+   "what_failed": "The bare d8 seed (M=12143, rate 3.23996821277) is not a BPZ seven-family representation. Treating it as degenerate v8=(12143,0,0,0,0,0,0), all 423 one-step binary/ternary rule and terminal-code applications over {w,sigma_w,v8} stay below the baseline; best using v8 is K4a(w,w,w,v8), d=23, size 587433738761, rate 3.24858223198. No one-step baseline beat.",
+   "kind": "negative_exploration_not_a_record_claim"
+  }
+ ],
+ "exact_result": {
+  "D": 500,
+  "M": 33940530657597882925191574865912775290145601934564455387323703442021579944400980807795193611076112075323881909090940058499574128346740787309714999247400230617883682426438549034212777014725965605971521485006367332005696041071231504616529306366222412425335489,
+  "rate": "3.258827985920007034526478965794221344845662870648729452759338326545677834065211479944214150981740913",
+  "paper_rate_prefix_matches_to_33_digits": true,
+  "baseline": "32588407547461085/10^16 = 3.2588407547461085",
+  "exact_inequality_M_10_16D_gt_C_D": false,
+  "rate_over_baseline": "0.99999608178887450415661043767887314388",
+  "beats_baseline": false,
+  "honest_status": "Exact reproduction of the BPZ 500-dimensional bound; strictly below the campaign certified baseline. Not a new lower-bound record."
+ },
+ "verification_status": {
+  "verify_rules": "PASS (10/10 combining rules admissible; 3/3 terminal codes pairwise separated; 0 violations)",
+  "verify_base_gadget": "PASS (7 independent families; 11/11 separations; 8/8 exact private pairs; X0/XH/XV=322/26/19)",
+  "bpz_generator": "PASS (q2 materialized 279,746 points; I10 size 134,753 sha256 f921e6420c491aefd532535d8567a7bfefc1dfc70569a2e1d5cafbc8a4b14958; 21 block pairs 0 failures; final M matches recursion output)",
+  "explore_better_base": "PASS as negative audit (423 one-step candidates, none beats baseline)"
+ },
+ "file_hashes_sha256": {
+  "README.md": "46b03c9abf77441dc730b330ff196c5a16b97ac68d366b21e40938d9da5a5124",
+  "bpz_rules.json": "42ef3f4f1f815143df597a24e036b78a80f83e1ade13beda479c03387960b0d9",
+  "verify_rules_output.json": "d0bb8c1a5cf8bbc6d09b2fba31580509a8fcb2621ea95322b072add81c80d16b",
+  "base_gadget.json": "40983dad6d7ba330408ce8923604eec8de8412c229cd313fde4ba231d46895ff",
+  "verify_base_output.json": "2635bb3d620229c32e9dc14229e55b361c7b5e63709c451a668e4c53d1e09275",
+  "bpz_recursion_output.json": "3a07d166b3be292dfee171cbb91279606e90b63493d8091f20b10ce65cfd324f",
+  "generator_witness.json": "48f0178a57e2acd66b413852dea000365edddd044bcfe2b8bf2875659d12c95a",
+  "generator_check_output.json": "3867a7e3c8a341b15f230c6c3f5e9e88aa75d8fc046212e99a14b65dbced06a3",
+  "explore_better_base_output.json": "91a72412964dbc157745df12e065f65f3f696811daca8beb24692ff2317f5f82"
+ }
+}

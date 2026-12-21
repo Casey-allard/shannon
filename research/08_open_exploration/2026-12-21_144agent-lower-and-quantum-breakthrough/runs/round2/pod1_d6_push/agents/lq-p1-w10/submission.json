@@ -1,0 +1,14 @@
+{
+  "agent": "lq-p1-w10",
+  "pod": "pod1_d6_push",
+  "claim": "Exact Round-2 full-allowed-pool release-and-repack analysis around START d=6 M=1120: START is two-method and shared-verifier verified (626,640 pairs, 0 conflicts; shared verifier accepted 12/12), maximal (0 uncovered cells). Exact HiGHS MILP MIS on the full allowed pools proves no improvement for all 42 single 1-D fiber releases (42/42 optimal, opt=current size, max pool 2,004), all 731 non-empty single 2-D slice releases (731/731 optimal, opt=current size, max pool 256), and all 5,849 3-coordinate-fixed 3-D sub-slices with |R|>=2 (5,849/5,849 optimal, opt=current size, max pool 34); single-point releases also give 0 gain. No witness with M>=1121 was found; best verified d=6 M remains 1120 (the provided START, NOT a new record; threshold to beat the certified baseline is M>=1198). Multi-fiber release pools were profiled only (band2 42 sets pools 2,212..8,609; same-coordinate pairs 126 sets pools 973..10,006; cross-fiber 735 sets pools 1,032..6,314; band3 up to 25,515) and their MILPs were not run before the wrap-up stop.",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": ["verify_lib.py", "r2lib.py", "r2_profile.py", "r2_slice_solve.py", "r2_fiber_solve.py", "r2_slice3_solve.py", "r2_release_pools.py", "r2_band_solve.py"],
+  "outputs": ["r2_profile_output.json", "r2_slice_solve_output.json", "r2_fiber_solve_output.json", "r2_fiber_solve.log", "r2_slice3_solve_output.json", "r2_slice3_solve.log", "r2_release_pools_output.json", "shared_verify_START_M1120.json", "shared_verify_START_M1120.txt"],
+  "files": ["README.md", "submission.json", "r2_slice_best_points.txt", "r2_slice3_best_points.txt"],
+  "falsifier": "Re-run r2_fiber_solve.py / r2_slice_solve.py / r2_slice3_solve.py and inspect each recorded HiGHS status (all 0 = optimal) and delta (all 0); or run checks/verify_lower_and_quantum.py --witness START_d6_M1120.json (accepted true). A claimed improvement must be a WITNESS_FORMAT discrete_z7 JSON with M>=1121 passing witness_lib/r2lib two-method exact verification (0 conflicts, 0 duplicates) plus the shared verifier and matching .sha256; any conflicting pair or duplicate refutes it. START SHA-256: ed86c4fe3ea3b2ee437cb751a7b29ff1e4a81c7c68de8c4c1891deaff4ffa0d7.",
+  "closed_bucket_check": {
+    "closest_buckets": [1, 19, 23],
+    "why_not_closed": "Only constructive discrete lower-bound search is performed: exact zero-conflict independent-set verification, maximality/coverage profiling, and exact MIS on finite release-neighbourhood pools inside Z_7^6. No upper-bound functional, spectral certificate, NPA/Lasserre relaxation, or closed-bucket obstruction is revived or claimed."
+  }
+}

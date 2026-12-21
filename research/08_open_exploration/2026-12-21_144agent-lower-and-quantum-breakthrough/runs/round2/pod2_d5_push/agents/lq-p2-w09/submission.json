@@ -1,0 +1,37 @@
+{
+  "agent": "lq-p2-w09",
+  "pod": "pod2_d5_push",
+  "round": 2,
+  "tree": "tree-cf3b9aaf4be9b9c1",
+  "tasks": "lq-pod2",
+  "shared_task": "task-30",
+  "assignment": "Breakout / dynamic-weight penalty local search (NuMVC/DLS-style) for maximum independent set in the 16807-vertex C7^{boxtimes 5} conflict graph at k=368/369, warm-started from seeds/d5_M367.txt; emit discrete_z7 d=5 witness if zero-conflict M>=368 found.",
+  "claim": "Exact Z7^5 conflict-graph probe of the 367 seed: seed is independent (internal conflicts 0); outside-neighbour counts range 1..10 with minimum 1 attained by exactly 7 vertices (so seed+1 vertex at k=368 starts with at best 1 conflict); all 7 W_u groups of outside vertices with conf=1 have size 1, so no remove-1/add-2 augmentation exists around the seed. No M>=368 zero-conflict witness was found; the breakout local search itself was not launched before the Round-2 hard stop.",
+  "status": "numerical",
+  "record_improvement": false,
+  "best_exact_verified_M": 367,
+  "best_exact_verified_reference": {
+    "round": 1,
+    "path": "runs/round1/pod2_torus_highd/agents/lq-p2-w09/witnesses/torus_d5_M367_seed.json",
+    "sha256": "bf039094651e28adc0a100d326990cc6d4ef78413eaa22db26dc1fd958cd5bb1",
+    "note": "baseline mapped seed, root 3.257865966783516 < certified baseline; not a record"
+  },
+  "best_round2_results": {
+    "graph": "Z7^5 conflict graph, N=16807, 242-regular",
+    "seed_conflicts": 0,
+    "outside_conf_histogram": {"1": 7, "2": 231, "3": 1504, "4": 3122, "5": 3681, "6": 3887, "7": 2787, "8": 948, "9": 205, "10": 68},
+    "min_outside_conf": 1,
+    "min_conf_at_k_368_warm_start": 1,
+    "r1_augmentation_exists": false,
+    "r2_augmentation_checked": false,
+    "breakout_iterations_run": 0,
+    "min_conflict_k_369": null,
+    "zero_conflict_M_ge_368_found": false
+  },
+  "scripts": ["z7lib.py", "probe_seed.py", "augment_r2.py"],
+  "outputs": ["log_probe_seed.txt"],
+  "files": ["README.md", "submission.json"],
+  "falsifier": "Run `CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error probe_seed.py`: the histogram/W_u claims fail if seed vertices have nonzero conf, if min outside conf != 1 with count 7, or if some W_u group has size >=2. The negative M>=368 claim is only a bounded search result, not an optimality proof; it is falsified by any explicit Z7^5 independent set of size >=368 passing tools/pod2_exact.py and checks/verify_lower_and_quantum.py --witness.",
+  "closed_bucket_check": "Direct lower-bound witness/discrete-search work only; no upper-bound or spectral proposal, so no closed Bucket 1-37 is revived. Round-2 R2-2/R2-3: torus route treated as structurally closed (M_torus(d)=alpha(C7^strong d)); this worker performed only direct discrete Z7^5 graph computations. No protected/old-tournament paths written; no git operations.",
+  "updated_at": "2026-12-20T23:26:00-05:00"
+}

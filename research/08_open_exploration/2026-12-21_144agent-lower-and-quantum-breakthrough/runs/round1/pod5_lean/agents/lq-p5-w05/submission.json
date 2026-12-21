@@ -1,0 +1,65 @@
+{
+  "agent": "lq-p5-w05",
+  "pod": "pod5_lean",
+  "task": "discrete_embed",
+  "claim": "For every q > 0, the embedding p5ScaleZ7 q hq : Z7Point d -> TorusPoint q d, x |-> fun i => (x i).val * q, is injective, satisfies the exact cyclic-distance scaling p5Cyc (7*q) (a.val*q) (b.val*q) = q * p5Cyc 7 a.val b.val, maps every discrete Z7^d packing to a resolution-q torus packing of the same length, and hence every discrete Z7^d packing of length M yields a torus packing of the same length M.",
+  "status": "proved (Lean)",
+  "theorems": [
+    {
+      "name": "Pod5.p5ScaleZ7_val",
+      "statement": "(q : Nat) (hq : 0 < q) {d : Nat} (x : Z7Point d) (i : Fin d) : ((p5ScaleZ7 q hq x) i).val = (x i).val * q",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.p5Cyc_mul_right",
+      "statement": "(q : Nat) (a b : Fin 7) : p5Cyc (7 * q) (a.val * q) (b.val * q) = q * p5Cyc 7 a.val b.val",
+      "axioms": ["propext"]
+    },
+    {
+      "name": "Pod5.p5Cyc_scale_lt",
+      "statement": "{q : Nat} (hq : 0 < q) (a b : Fin 7) (h : p5Cyc 7 a.val b.val < 2) : p5Cyc (7 * q) (a.val * q) (b.val * q) < 2 * q",
+      "axioms": ["propext"]
+    },
+    {
+      "name": "Pod5.p5Cyc_scale_lt_iff",
+      "statement": "{q : Nat} (hq : 0 < q) (a b : Fin 7) : (p5Cyc (7 * q) (a.val * q) (b.val * q) < 2 * q) ↔ (p5Cyc 7 a.val b.val < 2)",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5ScaleZ7_inj",
+      "statement": "(q : Nat) (hq : 0 < q) (d : Nat) : Function.Injective (p5ScaleZ7 (d := d) q hq)",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Z7Conflict_imp_torusConflict",
+      "statement": "(q : Nat) (hq : 0 < q) {d : Nat} {x y : Z7Point d} (h : p5Z7Conflict d x y) : p5TorusConflict q d (p5ScaleZ7 q hq x) (p5ScaleZ7 q hq y)",
+      "axioms": ["propext"]
+    },
+    {
+      "name": "Pod5.torusConflict_scale_imp_p5Z7Conflict",
+      "statement": "(q : Nat) (hq : 0 < q) {d : Nat} {x y : Z7Point d} (h : p5TorusConflict q d (p5ScaleZ7 q hq x) (p5ScaleZ7 q hq y)) : p5Z7Conflict d x y",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Z7Conflict_scale_iff",
+      "statement": "(q : Nat) (hq : 0 < q) {d : Nat} (x y : Z7Point d) : p5TorusConflict q d (p5ScaleZ7 q hq x) (p5ScaleZ7 q hq y) ↔ p5Z7Conflict d x y",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Z7Packing_scale_torus",
+      "statement": "(q : Nat) (hq : 0 < q) {d : Nat} {S : List (Z7Point d)} (h : p5Z7Packing d S) : p5TorusPacking q d (S.map (p5ScaleZ7 q hq)) ∧ (S.map (p5ScaleZ7 q hq)).length = S.length",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Z7Packing_exists_torus_packing",
+      "statement": "(q d : Nat) (hq : 0 < q) {S : List (Z7Point d)} (h : p5Z7Packing d S) : ∃ T : List (TorusPoint q d), p5TorusPacking q d T ∧ T.length = S.length",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    }
+  ],
+  "files": ["lq-p5-w05.lean", "compile.log", "axioms.log", "README.md"],
+  "scripts": [],
+  "outputs": ["compile.log", "axioms.log"],
+  "falsifier": "Scope limit: every theorem assumes q > 0, which is forced at the definition of p5ScaleZ7 because TorusPoint 0 d = Fin d -> Fin 0 is empty for d > 0, so the literal unparameterized signature (q : Nat) (x : Z7Point d) : TorusPoint q d is uninhabitable at q = 0. No counterexample exists for q > 0; the theorems are kernel-checked.",
+  "closed_buckets_avoided": "N/A — lower-bound formalization, no upper-bound bucket used",
+  "blockers": []
+}

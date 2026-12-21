@@ -1,0 +1,190 @@
+{
+  "agent": "lq-p5-w14",
+  "pod": "pod5_lean_round2",
+  "task": "z7_checker",
+  "claim": "The total computable Bool verifier p5CheckZ7 accepts only canonical discrete Z_7^d packings: p5CheckZ7 d pts = true implies there is S : List (Z7Point d) with p5Z7Packing d S and S.length = pts.length (witness S = pts.map (p5RowToPoint d)); conversely every packing's canonical encoding is accepted.",
+  "status": "proved (Lean)",
+  "theorems": [
+    {
+      "name": "Pod5.p5CheckZ7_sound",
+      "statement": "p5CheckZ7 d pts = true → ∃ S : List (Z7Point d), p5Z7Packing d S ∧ S.length = pts.length",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5CheckZ7_spec",
+      "statement": "p5CheckZ7 d pts = true → (∀ row ∈ pts, row.length = d) ∧ (∀ row ∈ pts, ∀ v ∈ row, v < 7) ∧ (pts.map (p5RowToPoint d)).Nodup ∧ (∀ x ∈ pts.map (p5RowToPoint d), ∀ y ∈ pts.map (p5RowToPoint d), x ≠ y → ∃ i : Fin d, 2 ≤ p5Cyc 7 (x i).val (y i).val)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5CheckZ7_complete",
+      "statement": "p5Z7Packing d S → p5CheckZ7 d (p5EncodeList d S) = true",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5CheckZ7_rows_valid",
+      "statement": "p5CheckZ7 d pts = true → pts.all (p5RowValid d) = true",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5AllDistinctB_sound",
+      "statement": "p5AllDistinctB d S = true → S.Nodup",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5AllDistinctB_complete",
+      "statement": "S.Nodup → p5AllDistinctB d S = true",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5Z7ConflictB_true_iff",
+      "statement": "p5Z7ConflictB d x y = true ↔ p5Z7Conflict d x y",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5Z7ConflictB_false_sound",
+      "statement": "p5Z7ConflictB d x y = false → ¬ p5Z7Conflict d x y",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5PointEqB_true_iff",
+      "statement": "p5PointEqB d x y = true ↔ x = y",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5RowValid_length",
+      "statement": "p5RowValid d row = true → row.length = d",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5RowValid_bound",
+      "statement": "p5RowValid d row = true → row.all (fun x => decide (x < 7)) = true",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5RowToPoint_val_of_valid",
+      "statement": "row.length = d → row.all (fun x => decide (x < 7)) = true → (p5RowToPoint d row i).val = row.get ⟨i.val, _⟩",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5RowToPoint_encodePoint",
+      "statement": "p5RowToPoint d (p5EncodePoint d x) = x",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5RowValid_encodePoint",
+      "statement": "p5RowValid d (p5EncodePoint d x) = true",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "files": [
+    "lq-p5-w14.lean",
+    "compile.log",
+    "axioms.log",
+    "README.md",
+    "submission.json",
+    "exit_code.txt",
+    "lean_manifest.json",
+    "diagnostics/eval_receipts.lean",
+    "verifier_result.json",
+    "verifier_stdout.txt"
+  ],
+  "scripts": [],
+  "outputs": [
+    "compile.log",
+    "axioms.log",
+    "exit_code.txt",
+    "lean_manifest.json",
+    "verifier_result.json"
+  ],
+  "compile": {
+    "lean": "/opt/homebrew/bin/lean",
+    "lean_version": "4.32.2",
+    "command": "/opt/homebrew/bin/lean lq-p5-w14.lean > compile.log 2>&1",
+    "exit_code": 0,
+    "source_sha256": "aab7ab7cce0573e45b76430ffe0e184d1d5d0a49ac2a69b094e631e92130caec",
+    "note": "Clean Round-2 primary: all #eval lines removed; compile.log contains only the 14 #print axioms lines."
+  },
+  "eval_examples": {
+    "p5CheckZ7 1 [[0],[2],[4]]": true,
+    "p5CheckZ7 1 [[0],[1]]": false,
+    "p5CheckZ7 2 [[0,0],[2,0],[0,2]]": true,
+    "p5CheckZ7 2 [[0,0],[2,0],[0,1]]": false,
+    "p5CheckZ7 2 [[0,0],[0,0],[2,2]]": false,
+    "p5CheckZ7 1 [[7]]": false,
+    "p5CheckZ7 2 [[0]]": false,
+    "p5CheckZ7 0 []": true
+  },
+  "falsifier": "Soundness would be refuted by a pts accepted by p5CheckZ7 for which no list S : List (Z7Point d) with p5Z7Packing d S and S.length = pts.length exists; completeness would be refuted by a p5Z7Packing S whose canonical encoding p5EncodeList d S is rejected. Both are kernel-checked here, so no such counterexample exists in Lean. Scope limits: the checker covers discrete Z_7^d integer witnesses only (rows of Nat, entries < 7); it does not formalize the continuous-torus packing or the ThetaGe/ThetaGeRat lifting.",
+  "closed_buckets_avoided": "N/A — lower-bound formalization, no upper-bound bucket used",
+  "blockers": [],
+  "round": 2,
+  "round2_note": "Clean Round-2 copy; #eval diagnostics removed from primary; strict v1.1.0 manifest regenerated.",
+  "round2_cleanup": {
+    "primary_eval_commands_removed": 8,
+    "diagnostics_file": "diagnostics/eval_receipts.lean",
+    "diagnostics_note": "NON-PROOF diagnostics; not manifest-listed; not part of the kernel-checked proof set.",
+    "theorem_statements_changed": false
+  },
+  "verification": {
+    "tool": "checks/verify_lower_and_quantum.py",
+    "version": "1.1.0",
+    "command": "CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error checks/verify_lower_and_quantum.py --manifest runs/round2/pod5_lean_round2/agents/lq-p5-w14/lean_manifest.json --rerun-lean --json-out runs/round2/pod5_lean_round2/agents/lq-p5-w14/verifier_result.json",
+    "ok": true,
+    "checks_total": 76,
+    "checks_failed": 0,
+    "summary": {
+      "checked": 1,
+      "passed": 1,
+      "failed": 0,
+      "accepted_as_certificate": 1
+    },
+    "static_scan_hits": 0,
+    "imports": [
+      "Init",
+      "Init.Omega"
+    ],
+    "lean_version": "4.32.2"
+  },
+  "eval_examples_note": "Round-1 #eval receipt outputs, moved verbatim to diagnostics/eval_receipts.lean; non-proof diagnostics only, not in manifest and not in Round-2 compile.log."
+}

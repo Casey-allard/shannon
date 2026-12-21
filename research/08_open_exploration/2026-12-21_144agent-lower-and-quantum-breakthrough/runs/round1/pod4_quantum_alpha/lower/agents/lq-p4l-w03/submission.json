@@ -1,0 +1,87 @@
+{
+  "agent": "lq-p4l-w03",
+  "pod": "pod4_lower",
+  "role": "W03 — SDP-guided candidate extraction / noncommutative Gram relaxation and rounding",
+  "campaign_tree": "tree-cf3b9aaf4be9b9c1",
+  "status": "numerical",
+  "witness_found": false,
+  "m11_residual_below_1e-12": false,
+  "claim": "Formulated and solved two reduced SDP relaxations of the m-message entanglement-assisted zero-error problem on C7^2 and validated an efficient exact general block-frame engine (K rows per site, K=r = general PSD beta ensemble, MK=M kron ones(r,r)). (i) The noncommutative Hilbert-Schmidt Gram relaxation (Aut x S_m reduced, 20 variables, two 49x49 PSD blocks, Tr(P)=1) is feasible at m=9,10,11 and infeasible at m=12 under CLARABEL (statuses 'optimal' / 'infeasible', 12.99/14.94/18.86/20.62 s), i.e. it reproduces the Lovasz-theta floor 11 and cannot exclude m=11; the m=11 solution is near-boundary (min eig(P-Q)=3.8e-15, min eig(P+(m-1)Q)=4.26e-6, P essentially diagonal). (ii) The twirled-Shor / row-Gram relaxation for K=1 at m=11 is feasible for four linear objectives (CLARABEL 'optimal'; min eig(Z) in [-6.9e-10, +1.48e-3], ranks 529-539); its feasibility is trivial (B=0) for every m,K so it is only an init generator, not a certificate. (iii) The block-frame objective/gradient engine matches the dense formulation to 1.1e-15, finite differences to 3.5e-10, common/c7sq.py residual conventions exactly, and the exact m=10 classical control gives Fo=0. (iv) No m=11 candidate with residual <1e-12 was found; limited dev-time SDP-guided rounding at r=4,K=4 (60 Adam steps) gave best Fo ~1.224 (dense 1.220) versus random-init ~1.213 and did not beat the published baseline Fo=0.312592; no complete best-Fo-per-rank sweep was completed before the wrap-up directive. No exact/rational dual certificate or witness is claimed.",
+  "headline_numbers": {
+    "R2_hs_gram_normalized": {
+      "m9": {"CLARABEL_status": "optimal", "min_eig_P_minus_Q": -1.0749863279552633e-16, "min_eig_P_plus_m1_Q": 0.0022488152303242344, "time_sec": 12.99},
+      "m10": {"CLARABEL_status": "optimal", "min_eig_P_minus_Q": -1.9142391015153577e-16, "min_eig_P_plus_m1_Q": 0.0007959273598866088, "time_sec": 14.94},
+      "m11": {"CLARABEL_status": "optimal", "min_eig_P_minus_Q": 3.804955842028736e-15, "min_eig_P_plus_m1_Q": 4.259324895556747e-06, "time_sec": 18.86, "P_orbit_diag": 0.020403819472385162},
+      "m12": {"CLARABEL_status": "infeasible", "time_sec": 20.62},
+      "interpretation": "threshold m<=11 equals floor(theta(C7)^2)=11; cannot exclude m=11"
+    },
+    "R1_twirled_shor_K1_m11": [
+      {"objective": "feas", "CLARABEL_status": "optimal", "value": 0.0, "min_eig_Y": 0.0014805130837513554, "rank_Y": 539, "time_sec": 4.62},
+      {"objective": "max_sumB", "CLARABEL_status": "optimal", "value": 0.09090909554217305, "min_eig_Y": -9.455425372303187e-11, "rank_Y": 529, "time_sec": 4.05},
+      {"objective": "min_sumB", "CLARABEL_status": "optimal", "value": -0.009090912466378772, "min_eig_Y": -6.88871238361533e-10, "rank_Y": 538, "time_sec": 4.59},
+      {"objective": "max_abs_off", "CLARABEL_status": "optimal", "value": 0.09090909090908861, "min_eig_Y": 0.0014805132687790708, "rank_Y": 539, "time_sec": 3.88}
+    ],
+    "block_frame_validation": {"checks_total": 18, "checks_passed": 18, "objective_block_vs_dense_max_absdiff": 1.1102230246251565e-15, "finite_difference_rel_err": 3.47e-10, "m10_classical_control_Fo": 0.0, "m10_control_sum_residual": 0.0, "m10_control_cross_product_fro_max": 0.0},
+    "dev_time_rounding_transcript_only": {
+      "note": "transcript-only dev-time checks, not saved to JSON; wrap-up stopped further runs",
+      "r4_K4_60steps_sdp_lift_max_sumB": 1.2242,
+      "r4_K4_60steps_random_init": 1.2134,
+      "r3_K3_60steps_random_init": 1.4126,
+      "prior_baseline_Fo": 0.312592,
+      "beat_baseline": false
+    },
+    "best_Fo_per_rank_complete": false
+  },
+  "scripts": [
+    "scripts/block_frame.py",
+    "scripts/validate_block_frame.py",
+    "scripts/explore_sdp.py",
+    "scripts/probe_sdp_solution.py",
+    "scripts/probe_hsgram_norm.py",
+    "scripts/sdp_guide.py"
+  ],
+  "outputs": [
+    "outputs/validate_block_frame.json",
+    "outputs/validate_block_frame.log",
+    "outputs/probe_sdp_solution.json",
+    "outputs/probe_sdp_solution.log",
+    "outputs/probe_hsgram_norm.json",
+    "outputs/probe_hsgram_norm.log"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "scripts/block_frame.py",
+    "scripts/validate_block_frame.py",
+    "scripts/explore_sdp.py",
+    "scripts/probe_sdp_solution.py",
+    "scripts/probe_hsgram_norm.py",
+    "scripts/sdp_guide.py",
+    "outputs/validate_block_frame.json",
+    "outputs/validate_block_frame.log",
+    "outputs/probe_sdp_solution.json",
+    "outputs/probe_sdp_solution.log",
+    "outputs/probe_hsgram_norm.json",
+    "outputs/probe_hsgram_norm.log"
+  ],
+  "solver_discipline": {
+    "solver_used_for_all_sdp_claims": "CLARABEL (cvxpy front end in probes; no SCS used for any claim)",
+    "no_scs_only_claims": true,
+    "m12_infeasibility": "reported exactly as CLARABEL status 'infeasible'; exact rational/interval dual certification not attempted",
+    "min_eigenvalue_residuals": "small negative eigenvalues (~1e-10..1e-16) reported as solver-tolerance residuals, not exact feasibility"
+  },
+  "falsifier": [
+    "Any m=11 PSD beta ensemble / frame-exact W with all residuals (sum residual, cross-product Frobenius max, PSD min eig) < 1e-12: save via common.save_candidate, verify with common.verify_ensemble and checks/verify_lower_and_quantum.py (povm_code, m=11, all 49 sites), message lead immediately. None found here.",
+    "A strengthened HS-Gram or higher-moment SDP that returns CLARABEL 'infeasible' at m=11 with a dual-eigenvalue receipt would refute the claim that first-order pairwise Gram data cannot exclude 11; here m=11 is feasible and m=12 is the first infeasible integer.",
+    "Any SDP-guided rounding run that reaches residual below 1e-12 or Fo below 0.312592 would show the relaxation-based seed is useful; dev-time 60-step runs did not (Fo ~1.22 vs baseline 0.312592).",
+    "The K>=2 reduced twirled-Shor SDP solve was not completed (K=2 CVXPY run 91 s, UserWarning 'Solution may be inaccurate' recorded); a clean CLARABEL-only K=r solve could change the rounding assessment."
+  ],
+  "closed_bucket_avoidance": "Targets only the quantum alpha*(C7 strong-square) decision via entanglement-assisted POVM/beta ensembles and SDP relaxations of that exact operator problem. Does not propose, dress, or retry any closed classical upper-bound bucket 1-37 or the POD1C / T4-SHEARER-TC-1118 / P3^d variance-floor lines; uses no SCS-only claims; no classical upper-bound claim. All writes confined to runs/round1/pod4_quantum_alpha/lower/agents/lq-p4l-w03/; protected paths and other pods' outputs untouched.",
+  "honest_limitations": [
+    "No complete best-Fo-per-rank table for r=3..12 was obtained before the wrap-up directive; only r=3,4 dev-time checks exist.",
+    "No candidate .npz arrays / candidate manifests were produced because no feasible or near-feasible candidate was found.",
+    "sdp_guide.py general-K reduced SDP (solve_twirled_shor) was not swept for K>=2; K=2 smoke hit a 91 s CVXPY run and UserWarning, recorded transparently.",
+    "explore_sdp.py printed exploratory results but wrote no JSON; superseded by probe scripts.",
+    "probe_hsgram_norm.py m=13 tail was interrupted by a harness restart; captured results cover m=9..12 and the script now loops m=9..12 only."
+  ]
+}

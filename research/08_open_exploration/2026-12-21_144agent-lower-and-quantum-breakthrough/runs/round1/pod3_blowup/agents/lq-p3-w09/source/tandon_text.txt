@@ -1,0 +1,3800 @@
+
+
+Strengthening Recursive Constructions for Zero-Error Shannon Capacity
+
+ // Restore the saved color scheme preference, or
+ // enact the browser preference if "automatic", 
+ // without expecting DOM load to have completed.
+ //
+ // Also restore any saved readingmode and ToC display preferences.
+ function initializeReadingPreferences() {
+ let saved_theme = localStorage.getItem("ar5iv_theme") || "automatic";
+ if (saved_theme === "automatic") {
+ if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+ saved_theme = "dark";
+ }
+ }
+ if (saved_theme == "dark") {
+ document.documentElement.setAttribute("data-theme", "dark");
+ } else {
+ document.documentElement.setAttribute("data-theme", "light");
+ }
+
+ const tocDisplay = localStorage.getItem('arxiv_html_paper_toc_display');
+ if (tocDisplay) {
+ document.documentElement.setAttribute("data-toc-display", tocDisplay);
+ }
+ const readingMode = localStorage.getItem('arxiv_html_paper_reading_mode');
+ if (readingMode) {
+ document.documentElement.setAttribute("data-reading-mode", readingMode);
+ }
+ }
+ // Run as soon as JS starts, to minimize repainting
+ initializeReadingPreferences();
+
+ /* Reading mode hides the chrome and the empty .arxiv-html-header marker: the pinned JS reads
+ the marker's display to know which way to toggle. The marker draws no box. */
+ .arxiv-html-header { display: contents; }
+ html[data-reading-mode="enabled"] :is(.arxiv-html-site-chrome, .arxiv-html-header, .ds-site-footer) { display: none; }
+ /* The paper controls' icons are blocks, so they sit centred (the pinned JS shows the theme
+ icon by making its span a block). */
+ .arxiv-html-site-chrome .ds-site-header-tools svg { display: block; width: 18px; height: 18px; flex-shrink: 0; fill: currentColor; }
+ /* ar5iv dims every image in dark mode and puts it on a white wash, for paper figures;
+ arXiv's own render as they are (the logo on the bar, the funder logos on their white
+ chips). Important: ar5iv's dark rules are unlayered, as specific as
+ :root:not([data-theme]) img:not(.ltx_no_dark_filter). */
+ :is(.ds-site-header, .ds-site-footer) img { filter: none !important; }
+ .ds-site-header img { background-color: transparent !important; }
+
+ /* Wide (the theme's 1280px): the theme lays the body out as a grid whose full-width top rows
+ were the band's and its sticky reader bar's. The band takes the first and scrolls away; the
+ header, the paper's bar (no site navigation, the paper's controls), takes the second and
+ stays in view, the one sticky bar, with the anchor clearance that requires (DESIGN-POLICIES).
+ The controls show their names. */
+ @media (min-width: 1280px) {
+ html { scroll-padding-top: 80px; }
+ .arxiv-html-site-chrome { display: contents; }
+ .arxiv-html-site-chrome > #ds-announcement { grid-area: announce; }
+ .arxiv-html-site-chrome > .ds-site-header { grid-area: header; position: sticky; top: 0; z-index: 3; }
+ .arxiv-html-site-chrome .tool-icon { display: none; }
+ }
+ /* Narrow: the header scrolls away, and the controls show icons (names kept for screen
+ readers; Why HTML? goes). The theme's contents panel is fixed below where its old sticky
+ bar was, and hidden only once the reader has closed it, so until then it is an invisible box
+ over the header and the paper: it shows only while open, under the chrome, in its place in
+ the page. The paper's footer (build logs, reporting instructions) keeps the text's side
+ inset; the theme gives it none, so it met the screen edges. */
+ @media (max-width: 1279px) {
+ .arxiv-html-site-chrome .tool-wide { display: none; }
+ .arxiv-html-site-chrome .tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+ html:not([data-toc-display="block"]) .ltx_page_navbar { display: none; }
+ .ltx_page_navbar { position: absolute; top: auto; }
+ .arxiv-html-footer { padding-inline: 1rem; }
+ }
+
+Skip to main content
+
+ Report GitHub Issue
+
+ ×
+
+ Title:
+
+ Content selection saved. Describe the issue below:
+
+ Description:
+
+ Submit without GitHub
+ Submit in GitHub
+
+ Why HTML?
+
+ Report Issue
+
+ Back to Abstract
+
+ Download PDF
+
+ Contents
+
+ Reading mode
+
+ Colour theme
+
+Abstract
+
+1 Introduction
+
+The first unresolved odd cycle: $C_{7}$ .
+
+Overview of progress on lower bounds for $C_{7}$ .
+
+2 Problem Statement and Background
+
+2.1 Zero-error communication and Shannon capacity
+
+2.2 The seven-cycle $C_{7}$ : the first open odd cycle graph
+
+2.3 Progress before LLM-assisted search (1971-2019)
+
+2.4 Overview of Recent LLM-assisted Progress
+
+2.4.1 Gao’s Product Construction
+
+Stronger base gadget and Lean verification by BPZ.
+
+3 Heterogeneous Refinement of Recursive Gadgets
+
+Motivation for Improving Gadget Structure.
+
+Overview of Heterogeneous Gadget Construction.
+
+3.1 Warmup: Improving Gao’s Recursion for $C_{7}$ via Heterogeneity
+
+4 Heterogeneity in the BPZ Multi-Gadget Recursion
+
+4.1 The BPZ Multi-Gadget Recursion
+
+The BPZ multi-gadget recursion for $C_{7}$ .
+
+4.2 Improving the BPZ Recursion via Heterogeneity
+
+5 Concluding Remarks and Open Problems
+
+References
+
+A BPZ Combining Rules and Terminal Codes
+
+A.1 Binary combining rules
+
+A.1.1 The rule $S_{2a}$ (20 words)
+
+A.1.2 The rule $S_{2b}$ (17 words)
+
+A.2 Ternary combining rules
+
+A.2.1 The rule $S_{3a}$ (58 words)
+
+A.2.2 The rule $S_{3b}$ (45 words)
+
+A.2.3 The rule $S_{3c}$ (48 words)
+
+A.2.4 The rule $S_{3d}$ (46 words)
+
+A.2.5 The rule $S_{3e}$ (53 words)
+
+A.2.6 The rule $S_{3f}$ (47 words)
+
+A.2.7 The rule $S_{3g}$ (47 words)
+
+A.2.8 The rule $S_{3h}$ (45 words)
+
+A.3 Terminal codes
+
+A.3.1 The terminal code $K_{3a}$ (19 words)
+
+A.3.2 The terminal code $K_{4a}$ (49 words)
+
+A.3.3 The terminal code $K_{4b}$ (57 words)
+
+B Finite Certificates and Exact Arithmetic for Improved $C_{7}$ Bounds
+
+B.1 The eight exchanges defining $J^{+}$ 
+
+B.2 Certificate ledger
+
+Additional certificate for the “Warmup” in Section .
+
+B.3 Component verification of $q_{30}^{++}$ 
+
+B.4 Exact final arithmetic
+
+B.5 Input parameters for the heterogeneous products
+
+ License: CC BY 4.0
+
+arXiv:2608.30273v1 [cs.IT] 31 Aug 2026
+
+Strengthening Recursive Constructions for 
+Zero-Error Shannon Capacity
+
+Ravi Tandon
+
+Affiliation: School of Electrical, Computing and Software Engineering,
+
+Affiliation: University of Arizona, Tucson, AZ 85721, USA.
+
+Affiliation: Email: tandonr@arizona.edu
+
+Abstract
+
+The exact Shannon capacity remains unknown for every odd cycle beyond the
+five-cycle $C_{5}$ , making odd cycles central examples in zero-error
+information theory. Improving the known lower bounds requires constructing
+large independent sets in strong powers of these graphs. Recent AI-assisted
+work has accelerated this effort and produced a rapid sequence of
+improvements. In particular, building on the construction of Itty et al.,
+Gao developed a recursive product construction for combining structured
+independent sets, and Buys, Polak, and Zuiddam (BPZ) subsequently strengthened
+this through a richer
+recursion framework.
+
+We continue this line of AI-assisted exploration and introduce a
+heterogeneous refinement of these recursive constructions. The
+central observation is that the usefulness of an intermediate construction
+depends not only on the size of its current main independent set, but also
+on the auxiliary structure that it carries into subsequent recursion.
+Consequently, different parts of the auxiliary structure need not always
+use the same independent set, and different occurrences in a recursive
+construction need not always use the same intermediate representation. We
+first formalize this principle for Gao’s binary product and derive explicit
+propagation rules showing how heterogeneous choices can strengthen the
+resulting gadget while leaving its current code size unchanged. We then
+extend this principle to the more general BPZ recursive framework, showing
+how different heterogeneous constructions can be tailored to the distinct
+roles they play within the recursion.
+
+Applying these refinements to the seven-cycle $C_{7}$ , we obtain an independent set in $C_{7}^{\boxtimes 500}$ yielding
+ $\Theta(C_{7})\geq 3.25883262\ldots$ , thereby improving the best known lower bound. Beyond the numerical improvement, the results illustrate a general principle for recursive zero-error code constructions: intermediate structures having the same dimension and current code size can have different downstream value depending on where and how they are used in the recursion.
+
+1 Introduction
+
+In classical information theory, reliable communication usually means that
+the probability of decoding error can be made arbitrarily small by using long
+codes. Shannon’s theory of zero-error communication asks for something
+strictly stronger: which communication rates are possible when confusion is
+not allowed at all? [1] The problem is naturally represented by
+a graph $G$ , called the confusability graph. Each possible channel input is represented by a vertex, and two
+vertices are connected when the corresponding inputs can produce a common
+output and hence may be confused by the receiver. A collection of inputs that
+are pairwise nonconfusable is therefore an independent set in this graph.
+
+When the channel is used $d$ times, a channel input is a word
+ $\mathbf{x}=(x_{1},\ldots,x_{d})$ .
+Two words are confusable if, in every coordinate, the corresponding symbols are either equal or adjacent in the confusability graph $G$ .
+Graph-theoretically, the relevant graph is the
+ $d$ -fold strong power $G^{\boxtimes d}$ . If $\alpha(H)$ denotes the independence
+number (size of the largest independent set) of a graph $H$ , then the largest zero-error code of blocklength $d$ has
+size $\alpha(G^{\boxtimes d})$ . The Shannon capacity of $G$ is
+ $\Theta(G)=\sup_{d\geq 1}\alpha\!\left(G^{\boxtimes d}\right)^{1/d}$ .
+Thus, an independent set of size $M$ in $G^{\boxtimes d}$ immediately gives the
+lower bound $\Theta(G)\geq M^{1/d}$ . The normalization by the $d$ th root is
+important: it converts a blocklength- $d$ code into the effective number of
+zero-error symbols transmitted per channel use.
+
+The first unresolved odd cycle: $C_{7}$ .
+
+Cycle graphs are among the oldest and most natural examples in zero-error
+information theory. The classical nontrivial example is the pentagon $C_{5}$ .
+Shannon exhibited five pairwise nonconfusable two-letter words, proving
+ $\Theta(C_{5})\geq\sqrt{5}$  [1]. Lovász later introduced
+the theta function $\vartheta(G)$ , proved the general upper bound
+ $\Theta(G)\leq\vartheta(G)$ , and established
+ $\Theta(C_{5})=\vartheta(C_{5})=\sqrt{5}$  [2].
+The situation changes immediately at the next odd cycle. For every odd cycle
+ $C_{2m+1}$ with $m\geq 3$ , the exact Shannon capacity remains unknown. In
+particular, $C_{7}$ is the smallest cycle whose Shannon capacity has not been
+determined. Lovász’s theta function gives the explicit upper bound
+ $\Theta(C_{7})\leq\vartheta(C_{7})=\frac{7\cos(\pi/7)}{1+\cos(\pi/7)}=3.31766720\ldots$ ,
+which remains the best known upper bound for $C_{7}$ to date.
+The challenge is therefore to construct increasingly large independent sets in strong powers of $C_{7}$ , thereby improving the best known lower bounds and narrowing the gap to the Lovász upper bound.
+
+Overview of progress on lower bounds for $C_{7}$ .
+
+The history of lower bounds for $C_{7}$ (and, more generally, for larger odd cycles) illustrates both the difficulty of the problem and the importance of finding structure at the right blocklength. It can be divided into two periods. From 1971 through 2019, progress came through increasingly strong finite-dimensional constructions [3, 4, 5], culminating in the $367$ -word independent set in $C_{7}^{\boxtimes 5}$ of Polak and Schrijver [6]. Beginning in July 2026, AI-assisted exploration and structured product constructions produced a rapid sequence of improvements: Itty et al. [7] improved on the direct product in dimension $10$ , Gao [8] converted that improvement into a binary recursive mechanism, and BPZ [9, 10] subsequently introduced a stronger base structure and a richer recursion. Table 1 summarizes this progression. These developments are reviewed in detail in Sections 2.3, 2.4, and 4.1.
+
+A striking feature of the recent improvements is the role of large language models (LLMs) in mathematical exploration. Earlier LLM-based program search had already rediscovered the $367$ -word lower bound and found new constructions for related odd cycles [11]. Itty et al. [7] report that their $134753$ -word construction was discovered through iterative interactions with an LLM and was not reached by the conventional search heuristics they tested. Gao [8] likewise reports using an LLM to implement the computational search and expand the proofs underlying his recursive construction. BPZ [9] state that, building on these approaches and using ChatGPT 5.6 Sol Pro and Claude Opus 5, they obtained their further improved bounds.
+
+Zero-error Shannon capacity as a benchmark for AI-assisted mathematical discovery. Taken together, these developments suggest that zero-error Shannon capacity provides a particularly clean benchmark for AI-assisted mathematical discovery, with odd cycles offering a compelling test case.
+The objective is unambiguous, progress is measured by an exact and independently verifiable quantity, and every claimed improvement must be supported by an explicit construction. At the same time, the value of the benchmark is not limited to the final numerical gain: even a small improvement may require new structural ideas, more effective search strategies, and new methods of proof and verification. The process may therefore reveal substantially more about the capabilities of AI-assisted mathematical reasoning than the magnitude of improvement alone.
+
+Table 1: Progression of lower bounds on the zero-error Shannon capacity of $C_{7}$ .
+
+(All displayed decimal values are truncated.)
+
+Year
+
+Authors
+
+Construction / main idea
+
+ $\boldsymbol{\Theta(C_{7})\geq}$ 
+
+Finite-dimensional constructions
+
+1971
+
+Baumert, McEliece, Rodemich, Rumsey, Stanley, and Taylor
+[3]
+
+ $343$ words in $C_{7}^{\boxtimes 5}$ 
+
+ $3.21409584\ldots$ 
+
+2002
+
+Vesel and Žerovnik
+[4]
+
+ $108$ words in $C_{7}^{\boxtimes 4}$ via simulated annealing
+
+ $3.22370979\ldots$ 
+
+2017
+
+Mathew and Östergård
+[5]
+
+ $350$ words in $C_{7}^{\boxtimes 5}$ using symmetry-constrained stochastic search
+
+ $3.22710880\ldots$ 
+
+2019
+
+Polak and Schrijver
+[6]
+
+ $367$ words in $C_{7}^{\boxtimes 5}$ using a circular-graph construction and computation
+
+ $3.25786596\ldots$ 
+
+AI-assisted exploration and recursive constructions
+
+2026
+
+Itty, Rosin, Carstensen, and Reichman
+[7]
+
+ $134753$ words in $C_{7}^{\boxtimes 10}$ ; improvement beyond the direct product
+
+ $3.25802073\ldots$ 
+
+2026
+
+Gao
+[8]
+
+Binary recursive propagation of structured independent sets
+
+ $3.25878915\ldots$ 
+
+2026
+
+Buys, Polak, and Zuiddam (BPZ)
+[9]
+
+Stronger base structure followed by recursive propagation
+
+ $3.25880536\ldots$ 
+
+2026
+
+BPZ, subsequent update
+[10]
+
+More general combining rules, including combinations of more than two inputs
+
+ $3.25882798\ldots$ 
+
+2026
+
+This work (Theorem 2)
+
+Heterogeneous recursive constructions
+
+ $\boldsymbol{3.25883262\ldots}$ 
+
+Our contribution and organization of the paper.
+This paper further develops the recursive-construction viewpoint underlying the recent advances in lower bounds on zero-error Shannon capacity [7, 8, 9, 10]. Our emphasis is both structural and expository. Rather than presenting our numerical improvement in isolation, we use the recent sequence of constructions to identify and formalize additional flexibility in the recursive framework, and to explain how it can be exploited. The central principle is that the value of an intermediate construction is determined not only by the size of its main independent set at that stage, but also by the auxiliary structure that it carries into later stages of the recursion.
+
+We first give a self-contained account of Gao’s binary product construction and the gadget structure that it propagates. We then introduce a heterogeneous refinement (Theorem 1) in which different classes of the right-hand auxiliary set may be paired with different left-hand independent sets, derive the corresponding propagation rules, and show that this already improves the bounds obtained from Gao’s recursion [8] and the first BPZ refinement [9]. We next describe the BPZ multi-gadget framework [10], including admissible combining rules, and show how Gao’s binary product arises as a special case. Finally, we construct role-specific heterogeneous Gao gadgets, convert them into BPZ seven-family representations, and use them in different branches of the BPZ recursion for $C_{7}$ . This yields an independent set in
+ $C_{7}^{\boxtimes 500}$ and, as presented in Theorem 2, the improved
+lower bound
+
+ $\displaystyle\Theta(C_{7})\geq 3.25883262\ldots.$ 
+
+(1)
+
+Throughout, we provide explicit constructions and propagation rules, together with finite certificates and exact arithmetic, so that the constructions and resulting bounds can be reproduced and independently verified.
+
+2 Problem Statement and Background
+
+2.1 Zero-error communication and Shannon capacity
+
+The notion of zero-error communication was introduced by Shannon in his
+seminal 1956 paper [1]. Consider a communication channel with
+a finite input alphabet. Two input symbols are said to be confusable
+if they can produce a common output at the receiver. These relations can be
+represented by a graph $G$ , called the confusability graph: the
+vertices of $G$ are the input symbols, and two distinct vertices are joined
+by an edge whenever the corresponding symbols are confusable.
+
+Suppose first that the channel is used only once. A collection of symbols can
+be transmitted with zero error precisely when no two symbols in the
+collection are confusable. In graph-theoretic language, such a collection is
+an independent set in $G$ . The largest number of messages that can be
+transmitted with zero error in one channel use is therefore the independence
+number $\alpha(G)$ .
+
+The problem becomes more interesting when the channel is used repeatedly.
+After $d$ uses, a transmitted message is a word
+ $\mathbf{x}=(x_{1},\ldots,x_{d})$ , where each coordinate is an input symbol. Two such
+words are confusable if, in every coordinate, the corresponding symbols are
+either equal or confusable. The resulting
+confusability graph is the $d$ -fold strong power $G^{\boxtimes d}$ .
+Consequently, the largest zero-error code of blocklength $d$ has size
+ $\alpha(G^{\boxtimes d})$ . To compare codes of different blocklengths, their sizes must be normalized.
+The Shannon capacity of $G$ is defined as
+
+ $\displaystyle\Theta(G)$ 
+ $\displaystyle=\sup_{d\geq 1}\alpha\!\left(G^{\boxtimes d}\right)^{1/d}.$ 
+
+(2)
+
+Thus, an independent set of size $M$ in $G^{\boxtimes d}$ gives the
+lower bound $\Theta(G)\geq M^{1/d}$ . The subtlety is that repeated channel uses can perform better than simply
+taking independent copies of a one-use code. The pentagon provides the
+simplest and most celebrated example of this phenomenon.
+
+Figure 1: One- and two-use zero-error codes for $C_{5}$ and $C_{7}$ . The five-word code in $C_{5}^{\boxtimes 2}$ achieves $\Theta(C_{5})=\sqrt{5}$ , whereas the ten-word code in $C_{7}^{\boxtimes 2}$ gives the lower bound $\Theta(C_{7})\geq\sqrt{10}$ . The exact Shannon capacity of $C_{7}$ remains unknown.
+
+The pentagon $C_{5}$ : a completely solved example.
+Let $C_{5}$ denote the cycle on the five symbols
+ $\{0,1,2,3,4\}$ , where each symbol is confusable with its two neighbors.
+With one channel use, the largest zero-error code has size
+ $\alpha(C_{5})=2$ . Repeating such a code independently over two uses would
+therefore produce only $2^{2}=4$ codewords. As illustrated in
+Fig. 1, however, joint coding permits five pairwise
+nonconfusable codewords in $C_{5}^{\boxtimes 2}$ , yielding
+ $\Theta(C_{5})\geq\sqrt{5}$ . Lovász proved the matching upper bound
+ $\Theta(C_{5})\leq\vartheta(C_{5})=\sqrt{5}$ , and hence
+ $\Theta(C_{5})=\sqrt{5}$  [2]. Thus, the pentagon is the
+simplest example in which joint coding improves upon independent repetition,
+and the gain already achieved at blocklength two is exactly optimal.
+
+2.2 The seven-cycle $C_{7}$ : the first open odd cycle graph
+
+We now consider the seven-cycle $C_{7}$ . Its vertices are identified with
+ $\mathbb{Z}_{7}=\{0,1,\ldots,6\}$ , with arithmetic understood modulo $7$ .
+Two distinct symbols are adjacent, and hence confusable, when they differ by
+ $1$ or $-1$ modulo $7$ . For convenience, we include equality in the confusability relation. For
+ $a,b\in\mathbb{Z}_{7}$ , write $a\simeq b$ when
+ $a-b\in\{-1,0,1\}\pmod{7}$ . For two words
+ $x,y\in\mathbb{Z}_{7}^{d}$ , we similarly write $x\simeq y$ when
+ $x_{i}\simeq y_{i}$ in every coordinate. Thus, two distinct words are
+confusable precisely when $x\simeq y$ .
+
+With one use of the channel, three symbols can be selected without
+confusion. For example, $\{0,2,4\}$ is an independent set. Four symbols
+cannot be selected without including two adjacent vertices, so
+ $\alpha(C_{7})=3$ . Using this three-symbol code independently over two channel uses would give
+ $3^{2}=9$ codewords. As with the pentagon, joint coding performs better:
+there exists a ten-word independent set in $C_{7}^{\boxtimes 2}$ (Fig. 1). Moreover,
+ten is optimal (by optimal we mean that the size of the largest independent set in $C_{7}^{\boxtimes 2}$ is $10$ ). Hence
+ $\alpha(C_{7})=3,~~\alpha\!\left(C_{7}^{\boxtimes 2}\right)=10$ .
+It follows that
+ $\Theta(C_{7})\geq\sqrt{10}=3.1622776601\ldots$ , which exceeds the
+one-use value $3$ . The two-use behavior of $C_{5}$ and $C_{7}$ therefore looks superficially
+similar. In both cases, joint coding beats the direct product of an optimal
+one-use code. The essential difference is that the two-use construction
+settles the pentagon completely, whereas for $C_{7}$ still better normalized
+code sizes arise at larger blocklengths.
+
+Lovász’s theta function gives the general upper bound
+ $\Theta(G)\leq\vartheta(G)$ . For the seven-cycle, this becomes
+
+ $\displaystyle\Theta(C_{7})$ 
+ $\displaystyle\leq\vartheta(C_{7})=\frac{7\cos(\pi/7)}{1+\cos(\pi/7)}=3.317667207394095\ldots.$ 
+
+(3)
+
+As the higher-dimensional constructions reviewed below show,
+the Shannon capacity of $C_{7}$ is strictly larger than $\sqrt{10}$ . Determining how far the lower
+bound can be pushed requires the construction of increasingly large
+independent sets in higher strong powers of $C_{7}$ . The next section reviews the sequence of constructions that progressively
+improved this lower bound.
+
+2.3 Progress before LLM-assisted search (1971-2019)
+
+The size- $10$ independent set in $C_{7}^{\boxtimes 2}$ described above gives $\Theta(C_{7})\geq 10^{1/2}\approx 3.16228$ . A natural way to improve this bound is to search for larger independent sets in higher strong powers of $C_{7}$ . If $I\subseteq V(C_{7}^{\boxtimes d})$ is an independent set, then
+ $\Theta(C_{7})\geq|I|^{1/d}$ .
+Thus, when comparing constructions across different dimensions, the relevant quantity is the normalized size $|I|^{1/d}$ rather than simply $|I|$ .
+
+[1971: $\Theta(C_{7})\geq 343^{1/5}\approx 3.21410$ ]: In 1971, Baumert, McEliece, Rodemich, Rumsey, Stanley, and Taylor [3] found the independence number for $C_{7}^{\boxtimes 3}$ 
+and showed that
+ $\alpha(C_{7}^{\boxtimes 3})=33$ . Their approach viewed a vertex $(x_{1},x_{2},x_{3})\in\mathbb{Z}_{7}^{3}$ as the
+corner of a $2\times 2\times 2$ cube in the discrete $7^{3}$ -torus, so that
+an independent set in $C_{7}^{\boxtimes 3}$ becomes a packing of disjoint
+cubes. By slicing the torus into seven two-dimensional layers and using
+ $\alpha(C_{7}^{\boxtimes 2})=10$ , they first obtained the upper bound
+ $\alpha(C_{7}^{\boxtimes 3})\leq 35$ . They then used a symmetry-reduced
+exhaustive computer search over compatible layer packings to rule out
+packings of sizes $35$ and $34$ , while finding several packings of size
+ $33$ . Thus, their construction led to the following lower bound on $\Theta(C_{7})$ : $\Theta(C_{7})\geq 33^{1/3}\approx 3.20753$ . The same paper went on to give a stronger lower bound on the Shannon capacity
+through an explicit construction in the fifth strong power $(d=5)$ . Baumert et
+al. [3] showed that the $343=7^{3}$ vectors
+
+ $\left(x_{1},x_{2},x_{3},\,2x_{1}+2x_{2}+2x_{3},\,2x_{1}+4x_{2}+6x_{3}\right),\qquad x_{1},x_{2},x_{3}\in\mathbb{Z}_{7},$ 
+
+form an independent set in $C_{7}^{\boxtimes 5}$ . To see this, consider
+the difference $(a,b,c)$ between the first three coordinates of two
+codewords. If the two words were confusable, then
+ $a,b,c\in\{0,\pm 1\}$ and also
+ $2(a+b+c)\in\{0,\pm 1\}$ modulo $7$ . This forces
+ $a+b+c\in\{0,\pm 3\}$ . The cases $a+b+c=\pm 3$ are separated by the
+fifth coordinate, while if $a+b+c=0$ , any nonzero possibility is a
+permutation of $(1,-1,0)$ and again gives a fifth-coordinate difference
+outside $\{0,\pm 1\}$ . Hence distinct codewords are nonconfusable. This
+construction yields $\Theta(C_{7})\geq 343^{1/5}\approx 3.21410$ , which was stronger than the bound obtained from the exact three-dimensional result.
+
+[2002: $\Theta(C_{7})\geq 108^{1/4}\approx 3.22371$ ]: Vesel and Žerovnik [4] subsequently used simulated annealing to construct an independent set of size $108$ in $C_{7}^{\boxtimes 4}$ , yielding $\Theta(C_{7})\geq 108^{1/4}\approx 3.22371$ .
+
+[2017: $\Theta(C_{7})\geq 350^{1/5}\approx 3.22711$ ]:
+The next improvements came from the fifth strong power. Mathew and Östergård [5] used stochastic search with prescribed symmetries to obtain an independent set of size $350$ in $C_{7}^{\boxtimes 5}$ , giving $\Theta(C_{7})\geq 350^{1/5}\approx 3.22711$ .
+
+[2019: $\Theta(C_{7})\geq 367^{1/5}\approx 3.257866$ ]:
+A substantially larger improvement was obtained by Polak and Schrijver [6]. Using an auxiliary circular graph and computer search, they constructed an independent set
+ $I\subseteq V(C_{7}^{\boxtimes 5})$ , with $|I|=367$ ,
+and hence established $\Theta(C_{7})\geq 367^{1/5}\approx 3.257866$ .
+
+These advances increasingly relied on computational search, but the underlying paradigm remained the same: choose a dimension $d$ , search for a large independent set in $C_{7}^{\boxtimes d}$ , and use its cardinality to lower-bound $\Theta(C_{7})$ . The $367$ -word construction remained the benchmark for subsequent progress. The developments described next introduced a different possibility: exploiting the internal structure of a known independent set to construct larger independent sets in higher dimensions.
+
+2.4 Overview of Recent LLM-assisted Progress
+
+The recent progress on $C_{7}$ began with the work of Itty, Rosin, Carstensen, and Reichman [7]. Starting from the $367$ -word independent set $I_{0}\subseteq C_{7}^{\boxtimes 5}$ of Polak and Schrijver [6], the direct Cartesian product $I_{0}\times I_{0}$ gives an independent set of size $367^{2}=134689$ in $C_{7}^{\boxtimes 10}$ . Itty et al. improved upon this by modifying the product construction locally: they remove eight carefully chosen words from $I_{0}$ , leaving a set $B$ of size $359$ , retain the large core $B\times B$ , and replace the remaining part of the Cartesian product by two specially constructed families, each of size $8\cdot 367$ . The resulting independent set has size $359^{2}+2\cdot 8\cdot 367=134753$ , and therefore yields $\Theta(C_{7})\geq 134753^{1/10}>3.258020$ . The authors report that this construction was discovered through iterative interactions with an LLM, which generated and executed search procedures that successively improved the size of the ten-dimensional code. This construction is important not only for the numerical improvement, but also because it revealed that the $367$ -word code could be exploited in a more structured manner than by taking a simple Cartesian product, an observation that Gao subsequently developed into a general recursive construction as we describe next.
+
+2.4.1 Gao’s Product Construction
+
+Gao [8] observed that the construction of Itty et al. [7] contains additional structure that can be preserved under further products. His key contribution was to isolate this structure, encode it through a small collection of parameters, and prove a product lemma showing that two such structured independent sets can be combined to produce another object of the same type. This converts the ten-dimensional improvement of Itty et al. from a one-time construction into a recursive mechanism that can be iterated to increasingly large dimensions. We next give a self-contained description of Gao’s construction and product lemma. Alongside the general development, we use a simple running example based on $C_{7}$ to illustrate each of the constituent objects and to show how the product construction recovers an optimal $10$ -word independent set in $C_{7}^{\boxtimes 2}$ .
+
+For vertices $u,v$ of a graph $G$ , write $u\simeq v$ when $u=v$ or $u$ and $v$ are adjacent, so that $u\simeq v$ means that the two vertices are confusable. For $S\subseteq V(G)$ , let
+
+ $\displaystyle N(S)=\{u\in V(G):u\simeq v\text{ for some }v\in S\}$ 
+
+(4)
+
+denote the closed neighborhood of $S$ . For a singleton, we write $N(v)=N(\{v\})$ .
+
+Definition 1 (Private pair).
+
+Let $I\subseteq V(G)$ be an independent set. A pair $(r,q)$ of vertices of $G$ is called a private pair for $I$ if
+
+ $\displaystyle r\in I,\qquad q\notin I,\qquad N(q)\cap I=\{r\}.$ 
+
+(5)
+
+The vertex $r$ is called the center of the private pair, and $q$ is called its private neighbor.
+Equivalently, $q$ is confusable with exactly one vertex of $I$ , namely $r$ .
+
+Example $1$ : To illustrate these definitions throughout this subsection, we use the following simple example. Consider the independent set $I=\{0,2,4\}\subseteq V(C_{7})$ . Take $r=0$ and $q=6$ . The closed neighborhood of $6$ is $N(6)=\{5,6,0\}$ , and hence $N(6)\cap I=\{0\}$ . Therefore, $(0,6)$ is a private pair for $I$ : the vertex $0$ is its center and $6$ is its private neighbor. We will continue to use this example as the remaining components of Gao’s gadget and the subsequent product construction are introduced.
+
+Definition 2 (Gao gadget and profile).
+
+Let $G$ be a graph. A Gao gadget in $G$ consists of an independent set $I\subseteq V(G)$ together with a selected collection of $t$ pairwise endpoint-disjoint private pairs
+
+ $\displaystyle\{(r_{i},q_{i})\}_{i=1}^{t},$ 
+
+(6)
+
+two independent sets $P^{\mathrm{H}}$ and $P^{\mathrm{V}}$ forming complementary transversals of these private pairs, and an auxiliary independent set $X\subseteq V(G)$ satisfying
+
+ $\displaystyle X\cap N(P^{\mathrm{H}})\cap N(P^{\mathrm{V}})=\varnothing.$ 
+
+(7)
+
+Here, complementary transversals means that, for every $i$ , one endpoint of the pair $\{r_{i},q_{i}\}$ belongs to $P^{\mathrm{H}}$ and the other belongs to $P^{\mathrm{V}}$ . Thus each private pair contributes exactly one endpoint to each transversal. The final condition requires that no vertex of $X$ is simultaneously
+confusable with a vertex of $P^{\mathrm{H}}$ and a vertex of
+ $P^{\mathrm{V}}$ .
+Associated with the selected private pairs, define
+
+ $\displaystyle R$ 
+ $\displaystyle=\{r_{1},\ldots,r_{t}\},\quad Q=\{q_{1},\ldots,q_{t}\},\quad B=I\setminus R.$ 
+
+(8)
+
+Thus, $R$ is the set of centers, $Q$ is the set of private neighbors, and $B$ is the part of $I$ remaining after the selected centers are removed. The auxiliary set $X$ is then partitioned according to its interaction with the two transversals. Define
+
+ $\displaystyle X^{0}$ 
+ $\displaystyle=X\setminus\left(N(P^{\mathrm{H}})\cup N(P^{\mathrm{V}})\right),$ 
+
+ $\displaystyle X^{\mathrm{H}}$ 
+ $\displaystyle=X\cap N(P^{\mathrm{H}}),$ 
+
+ $\displaystyle X^{\mathrm{V}}$ 
+ $\displaystyle=X\cap N(P^{\mathrm{V}}).$ 
+
+(9)
+
+Since no point of $X$ is confusable with both transversals, these three sets are pairwise disjoint and
+
+ $\displaystyle X=X^{0}\mathbin{\dot{\cup}}X^{\mathrm{H}}\mathbin{\dot{\cup}}X^{\mathrm{V}}.$ 
+
+(10)
+
+Figure 2: Schematic description of a Gao gadget and Gao’s product construction. (a) A Gao gadget $\mathcal{G}$ with six-parameter profile $\pi(\mathcal{G})=(a,t,s,o,h,v)$ , consisting of a main independent set $I=B\mathbin{\dot{\cup}}R$ , two independent complementary transversals $P^{\mathrm{H}}$ and $P^{\mathrm{V}}$ , and an auxiliary independent set $X=X^{0}\mathbin{\dot{\cup}}X^{\mathrm{H}}\mathbin{\dot{\cup}}X^{\mathrm{V}}$ satisfying $X\cap N(P^{\mathrm{H}})\cap N(P^{\mathrm{V}})=\emptyset$ . (b) Gao’s product applied to gadgets $\mathcal{G}_{1}$ and $\mathcal{G}_{2}$ . Each pink $\times$ denotes a Cartesian-product block. The three blocks $R_{1}\times X_{2}^{0}$ , $P_{1}^{\mathrm{H}}\times X_{2}^{\mathrm{H}}$ , and $P_{1}^{\mathrm{V}}\times X_{2}^{\mathrm{V}}$ form $A_{\mathrm{H}}$ , while the three blocks $X_{1}^{0}\times R_{2}$ , $X_{1}^{\mathrm{H}}\times P_{2}^{\mathrm{V}}$ , and $X_{1}^{\mathrm{V}}\times P_{2}^{\mathrm{H}}$ form $A_{\mathrm{V}}$ . Together with $B_{1}\times B_{2}$ , these blocks form the independent set
+ $I_{12}=(B_{1}\times B_{2})\mathbin{\dot{\cup}}A_{\mathrm{H}}\mathbin{\dot{\cup}}A_{\mathrm{V}}$ 
+in dimension $d_{1}+d_{2}$ , of size
+ $a_{12}=(a_{1}-t_{1})(a_{2}-t_{2})+t_{1}s_{2}+t_{2}s_{1}$ .
+
+Thus, the vertices in $X^{0}$ are confusable with neither transversal, those in $X^{\mathrm{H}}$ are confusable with $P^{\mathrm{H}}$ but not with $P^{\mathrm{V}}$ , and those in $X^{\mathrm{V}}$ are confusable with $P^{\mathrm{V}}$ but not with $P^{\mathrm{H}}$ . The profile of the Gao gadget is the six-tuple (see Fig. 2 for an illustration):
+
+ $\displaystyle\pi(\mathcal{G})\triangleq(a,t,s,o,h,v),$ 
+
+(11)
+
+where
+ $a=|I|,s=|X|,o=|X^{0}|,h=|X^{\mathrm{H}}|,v=|X^{\mathrm{V}}|$ ,
+and $s=o+h+v$ .
+
+Example $1$ (continued): Continuing the example above, the independent set $I=\{0,2,4\}$ together with the private pair $(0,6)$ gives $t=1$ . We choose the complementary transversals $P^{\mathrm{H}}=\{0\}$ and $P^{\mathrm{V}}=\{6\}$ , and take $X=\{1,3,5\}$ . Relative to these transversals, $1$ is confusable with $P^{\mathrm{H}}$ but not with $P^{\mathrm{V}}$ , $5$ is confusable with $P^{\mathrm{V}}$ but not with $P^{\mathrm{H}}$ , and $3$ is confusable with neither. Hence $R=\{0\}$ , $Q=\{6\}$ , $B=\{2,4\}$ , $X^{\mathrm{H}}=\{1\}$ , $X^{0}=\{3\}$ , and $X^{\mathrm{V}}=\{5\}$ . The resulting Gao gadget therefore has profile $\pi(\mathcal{G})=(3,1,3,1,1,1)$ .
+
+Lemma 1 (Gao’s product lemma [8]).
+
+Let $\mathcal{G}_{1}$ and $\mathcal{G}_{2}$ be Gao gadgets in graphs $G_{1}$ and $G_{2}$ , respectively, with profiles
+
+ $\displaystyle\pi(\mathcal{G}_{i})=(a_{i},t_{i},s_{i},o_{i},h_{i},v_{i}),\qquad i\in\{1,2\}.$ 
+
+(12)
+
+For $x\in X_{2}$ , define
+
+ $\displaystyle L_{1}(x)=\begin{cases}R_{1},&x\in X_{2}^{0},\\
+P_{1}^{\mathrm{H}},&x\in X_{2}^{\mathrm{H}},\\
+P_{1}^{\mathrm{V}},&x\in X_{2}^{\mathrm{V}},\end{cases}$ 
+
+(13)
+
+and for $y\in X_{1}$ , define
+
+ $\displaystyle K_{2}(y)=\begin{cases}R_{2},&y\in X_{1}^{0},\\
+P_{2}^{\mathrm{V}},&y\in X_{1}^{\mathrm{H}},\\
+P_{2}^{\mathrm{H}},&y\in X_{1}^{\mathrm{V}}.\end{cases}$ 
+
+(14)
+
+Define the two routed families
+
+ $\displaystyle A_{\mathrm{H}}$ 
+ $\displaystyle=\{(p,x):x\in X_{2},\ p\in L_{1}(x)\},$ 
+
+ $\displaystyle A_{\mathrm{V}}$ 
+ $\displaystyle=\{(y,q):y\in X_{1},\ q\in K_{2}(y)\},$ 
+
+(15)
+
+and let
+
+ $\displaystyle I_{12}=(B_{1}\times B_{2})\cup A_{\mathrm{H}}\cup A_{\mathrm{V}}.$ 
+
+(16)
+
+Then $I_{12}$ is an independent set in $G_{1}\boxtimes G_{2}$ .
+
+Moreover, $I_{12}$ carries the following selected collection of pairwise endpoint-disjoint private pairs:
+
+ $\displaystyle\{((r_{i},x),(q_{i},x)):1\leq i\leq t_{1},\ x\in X_{2}^{0}\}\cup\{((y,r_{j}),(y,q_{j})):y\in X_{1}^{0},\ 1\leq j\leq t_{2}\}.$ 
+
+(17)
+
+Complementary transversals for these private pairs are
+
+ $\displaystyle P_{12}^{\mathrm{H}}$ 
+ $\displaystyle=(P_{1}^{\mathrm{H}}\times X_{2}^{0})\cup(X_{1}^{0}\times P_{2}^{\mathrm{V}}),$ 
+
+ $\displaystyle P_{12}^{\mathrm{V}}$ 
+ $\displaystyle=(P_{1}^{\mathrm{V}}\times X_{2}^{0})\cup(X_{1}^{0}\times P_{2}^{\mathrm{H}}).$ 
+
+(18)
+
+Taking
+
+ $\displaystyle X_{12}=X_{1}\times X_{2}$ 
+
+(19)
+
+as the auxiliary independent set, its decomposition relative to the two propagated transversals is
+
+ $\displaystyle X_{12}^{0}$ 
+ $\displaystyle=(X_{1}^{0}\times X_{2}^{0})\mathbin{\dot{\cup}}\left((X_{1}^{\mathrm{H}}\cup X_{1}^{\mathrm{V}})\times(X_{2}^{\mathrm{H}}\cup X_{2}^{\mathrm{V}})\right),$ 
+
+ $\displaystyle X_{12}^{\mathrm{H}}$ 
+ $\displaystyle=(X_{1}^{\mathrm{H}}\times X_{2}^{0})\mathbin{\dot{\cup}}(X_{1}^{0}\times X_{2}^{\mathrm{V}}),$ 
+
+ $\displaystyle X_{12}^{\mathrm{V}}$ 
+ $\displaystyle=(X_{1}^{\mathrm{V}}\times X_{2}^{0})\mathbin{\dot{\cup}}(X_{1}^{0}\times X_{2}^{\mathrm{H}}).$ 
+
+(20)
+
+Consequently, these objects form a new Gao gadget $\mathcal{G}_{12}$ in $G_{1}\boxtimes G_{2}$ , whose profile is
+
+ $\displaystyle\pi(\mathcal{G}_{12})=(a_{12},t_{12},s_{12},o_{12},h_{12},v_{12}),$ 
+
+(21)
+
+where
+
+ $\displaystyle a_{12}$ 
+ $\displaystyle=(a_{1}-t_{1})(a_{2}-t_{2})+t_{1}s_{2}+s_{1}t_{2},$ 
+
+ $\displaystyle t_{12}$ 
+ $\displaystyle=t_{1}o_{2}+o_{1}t_{2},$ 
+
+ $\displaystyle s_{12}$ 
+ $\displaystyle=s_{1}s_{2},$ 
+
+ $\displaystyle o_{12}$ 
+ $\displaystyle=o_{1}o_{2}+(h_{1}+v_{1})(h_{2}+v_{2}),$ 
+
+ $\displaystyle h_{12}$ 
+ $\displaystyle=h_{1}o_{2}+o_{1}v_{2},$ 
+
+ $\displaystyle v_{12}$ 
+ $\displaystyle=v_{1}o_{2}+o_{1}h_{2}.$ 
+
+(22)
+
+Figure 3: Illustration of Gao’s product construction on two one-dimensional gadgets in $C_{7}$ . The Cartesian-product core $B_{1}\times B_{2}$ is augmented by the routed families $A_{H}$ and $A_{V}$ , producing an optimal $10$ -word independent set in $C_{7}^{\boxtimes 2}$ .
+
+Example $1$ (continued).
+We now apply Gao’s product lemma to two copies of the gadget in our example, each with profile $\pi(\mathcal{G})=(3,1,3,1,1,1)$ . Recall that $B=\{2,4\}$ , $R=\{0\}$ , $P^{\mathrm{H}}=\{0\}$ , $P^{\mathrm{V}}=\{6\}$ , and $X^{\mathrm{H}}=\{1\}$ , $X^{0}=\{3\}$ , $X^{\mathrm{V}}=\{5\}$ . The first routing map therefore gives $A_{\mathrm{H}}=\{(0,1),(0,3),(6,5)\}$ , while the reversed routing in the second coordinate gives $A_{\mathrm{V}}=\{(1,6),(3,0),(5,0)\}$ . Together with the Cartesian-product core $B_{1}\times B_{2}=\{(2,2),(2,4),(4,2),(4,4)\}$ , this produces the $10$ -word independent set $I_{12}=\{(2,2),(2,4),(4,2),(4,4),(0,1),(0,3),(6,5),(1,6),(3,0),(5,0)\}$ in $C_{7}^{\boxtimes 2}$ . Thus, Gao’s product construction recovers an optimal $10$ -word code.
+More importantly, the resulting code again carries the structure of a Gao gadget. Since $X_{1}^{0}=X_{2}^{0}=\{3\}$ , the construction propagates the two private pairs $((0,3),(6,3))$ and $((3,0),(3,6))$ . Taking $X_{12}=X_{1}\times X_{2}$ as the new auxiliary set, its three classes have sizes $|X_{12}^{0}|=5$ , $|X_{12}^{\mathrm{H}}|=2$ , and $|X_{12}^{\mathrm{V}}|=2$ . Hence the resulting gadget has profile $\pi(\mathcal{G}_{12})=(10,2,9,5,2,2)$ . This illustrates the central feature of Gao’s lemma: the product does not merely produce a larger independent set, but produces another gadget of the same type, so that the construction can be applied recursively.
+
+Gao’s Construction for Improving $C_{7}$ . For $C_{7}$ , Gao constructs the five-dimensional base gadget from the $367$ -word independent set $I_{0}\subseteq C_{7}^{\boxtimes 5}$ of Polak and Schrijver [6]. Gao uses the same eight pairs $(r_{j},q_{j})$ that appear in the construction of Itty et al. [7], and verifies that each is a private pair for $I_{0}$ .
+The two complementary transversals are
+
+ $\displaystyle P^{\mathrm{H}}$ 
+ $\displaystyle=\{r_{0},r_{5},r_{6}\}\cup\{q_{1},q_{2},q_{3},q_{4},q_{7}\},$ 
+
+(23)
+
+ $\displaystyle P^{\mathrm{V}}$ 
+ $\displaystyle=\{q_{0},q_{5},q_{6}\}\cup\{r_{1},r_{2},r_{3},r_{4},r_{7}\}.$ 
+
+For $w=(w_{0},\ldots,w_{4})\in\mathbb{Z}_{7}^{5}$ , Gao defines the automorphism $T(w)=(2-w_{1},w_{3},w_{0},2-w_{2},w_{4})$ , takes $T(I_{0})$ , and replaces the single word $(2,4,6,3,5)$ by $(1,5,6,3,5)$ to obtain the auxiliary set $X$ . A finite computer verification establishes that $I_{0}$ and $X$ are independent sets of size $367$ , that the eight pairs are private, that the two transversals are independent, and that the points of $X$ split into $321$ points confusable with neither transversal, $26$ confusable only with $P^{\mathrm{H}}$ , and $20$ confusable only with $P^{\mathrm{V}}$ . Thus Gao’s five-dimensional base gadget has profile
+
+ $\displaystyle\text{Profile of gadget~}\mathcal{G}_{5}:\pi(\mathcal{G}_{5})=(367,8,367,321,26,20).$ 
+
+(24)
+
+Applying the product lemma to two copies of this gadget gives $(367-8)^{2}+2\cdot 8\cdot 367=134753$ , reproducing the ten-dimensional construction of Itty et al. [7], but now with the additional gadget structure needed for further recursion.
+
+Gao then iterates the product, using the output gadget from one stage as an input to subsequent stages. Let $\mathcal{G}_{5}$ denote the five-dimensional base gadget described above. Since the product of gadgets in dimensions $d_{1}$ and $d_{2}$ produces a new gadget in dimension $d_{1}+d_{2}$ , Gao recursively constructs
+
+ $\displaystyle\mathcal{G}_{10}$ 
+ $\displaystyle=\operatorname{Gao}(\mathcal{G}_{5},\mathcal{G}_{5})\rightarrow\mathcal{G}_{15}=\operatorname{Gao}(\mathcal{G}_{5},\mathcal{G}_{10})\rightarrow\mathcal{G}_{25}=\operatorname{Gao}(\mathcal{G}_{10},\mathcal{G}_{15}),$ 
+
+ $\displaystyle\mathcal{G}_{50}$ 
+ $\displaystyle=\operatorname{Gao}(\mathcal{G}_{25},\mathcal{G}_{25})\rightarrow\mathcal{G}_{100}=\operatorname{Gao}(\mathcal{G}_{50},\mathcal{G}_{50})\rightarrow\mathcal{G}_{200}=\operatorname{Gao}(\mathcal{G}_{100},\mathcal{G}_{100}),$ 
+
+(25)
+
+where $\operatorname{Gao}(\mathcal{G}_{1},\mathcal{G}_{2})$ denotes the product operation of Gao’s Lemma 1. Thus the final $200$ -dimensional gadget is obtained from forty copies of the original five-dimensional gadget. Gao selects this product tree by optimizing over the possible binary splits at each stage using exact integer computations. The resulting code in $C_{7}^{\boxtimes 200}$ yields
+
+ $\displaystyle\Theta(C_{7})\geq 3.258789153908691016\ldots.$ 
+
+(26)
+
+The important point for our purposes is the recursive nature of the construction: the product lemma does not merely produce a larger independent set, but produces another gadget of the same form, which can itself be combined again.
+
+Stronger base gadget and Lean verification by BPZ.
+
+Buys, Polak, and Zuiddam [9] subsequently found a stronger five-dimensional base gadget. Specifically, Gao’s base gadget has profile $(367,8,367,321,26,20)$ , whereas their new gadget has profile $(367,8,367,322,26,19)$ . Thus, the code size, number of private pairs, and auxiliary-set size remain unchanged, while the number of auxiliary words confusable with neither transversal increases from $321$ to $322$ . They then apply the same recursive product construction, combining gadgets according to the sequence $1+1=2$ , $1+2=3$ , $2+3=5$ , followed by repeated squaring $5+5=10$ , $10+10=20$ , and $20+20=40$ . Starting from five-dimensional gadgets, this produces a gadget in $C_{7}^{\boxtimes 200}$ and improves Gao’s bound to $\Theta(C_{7})\geq 3.258805369885\ldots$ . A further contribution of Buys, Polak, and Zuiddam is that the resulting bounds, including the validity of the base gadgets and the recursive product calculations, are fully formalized in Lean; Gao’s original construction was instead verified by an accompanying Python program using exact finite checks and integer arithmetic.
+
+3 Heterogeneous Refinement of Recursive Gadgets
+
+Motivation for Improving Gadget Structure.
+
+Gao’s recursion highlights an important feature of structured product constructions: the usefulness of a gadget is not determined solely by the size of its current code. The other parameters of the gadget describe additional structure—private pairs, the auxiliary independent set, and its interaction with the two transversals—that is propagated into subsequent product steps. These parameters directly influence the size and structure of later descendants. Consequently, two gadgets with the same code size may behave very differently under further recursion, and a gadget that offers no immediate improvement in code size may nevertheless become more valuable at a later stage if it carries more favorable auxiliary structure.
+
+This suggests that, when constructing the output of Gao’s product lemma, one should ask not only how large the new independent set is, but also whether the accompanying gadget structure can be chosen more effectively for subsequent products. Our main observation is that Gao’s construction imposes a certain uniformity on the auxiliary set of the product gadget that is not always necessary. By allowing different parts of this auxiliary structure to be built from different independent sets whenever the required separation conditions permit, we obtain a more flexible way of completing the same product code into a gadget. We refer to this additional freedom as heterogeneity. Importantly, heterogeneity may leave the current code size unchanged while producing more favorable auxiliary structure, whose advantage becomes visible only in later recursive steps.
+
+Overview of Heterogeneous Gadget Construction.
+
+Consider two Gao gadgets $\mathcal{G}_{L}$ and $\mathcal{G}_{R}$ in graphs $G_{L}$ and $G_{R}$ , respectively, where the subscripts $L$ and $R$ denote the left and right gadgets. Gao’s product lemma first constructs the product code $I_{LR}$ , together with its propagated private pairs and complementary transversals. The auxiliary set is then chosen to be the Cartesian product $X_{L}\times X_{R}$ . Using the decomposition $X_{R}=X_{R}^{0}\mathbin{\dot{\cup}}X_{R}^{\mathrm{H}}\mathbin{\dot{\cup}}X_{R}^{\mathrm{V}}$ , Gao’s choice can equivalently be written as
+
+ $\displaystyle X_{L}\times X_{R}=(X_{L}\times X_{R}^{0})\mathbin{\dot{\cup}}(X_{L}\times X_{R}^{\mathrm{H}})\mathbin{\dot{\cup}}(X_{L}\times X_{R}^{\mathrm{V}}).$ 
+
+(27)
+
+Thus, the same left-hand auxiliary set $X_{L}$ is used over all three classes of the right-hand auxiliary set. The first key observation is that these three classes play different roles with respect to the propagated transversals. Recall that Gao’s product construction gives
+
+ $\displaystyle P_{LR}^{\mathrm{H}}$ 
+ $\displaystyle=(P_{L}^{\mathrm{H}}\times X_{R}^{0})\cup(X_{L}^{0}\times P_{R}^{\mathrm{V}}),$ 
+
+ $\displaystyle P_{LR}^{\mathrm{V}}$ 
+ $\displaystyle=(P_{L}^{\mathrm{V}}\times X_{R}^{0})\cup(X_{L}^{0}\times P_{R}^{\mathrm{H}}).$ 
+
+(28)
+
+Consider first a point whose right coordinate lies in $X_{R}^{\mathrm{H}}$ . Such a point is confusable with $P_{R}^{\mathrm{H}}$ but not with $P_{R}^{\mathrm{V}}$ . Moreover, since $X_{R}$ is independent, a point of $X_{R}^{\mathrm{H}}$ is nonconfusable with every point of $X_{R}^{0}$ . Consequently, its right coordinate already separates it from both product components involving $X_{R}^{0}$ , as well as from the component $X_{L}^{0}\times P_{R}^{\mathrm{V}}$ of $P_{LR}^{\mathrm{H}}$ . The only possible interaction that remains is with $X_{L}^{0}\times P_{R}^{\mathrm{H}}$ , which belongs to $P_{LR}^{\mathrm{V}}$ . Thus, regardless of the choice of its left coordinate, such a product point can be confusable with at most one of the two propagated transversals. The situation for a right coordinate in $X_{R}^{\mathrm{V}}$ is symmetric. Such a point is nonconfusable with $P_{R}^{\mathrm{H}}$ and with every point of $X_{R}^{0}$ , so the only possible interaction is with $X_{L}^{0}\times P_{R}^{\mathrm{V}}$ , which belongs to $P_{LR}^{\mathrm{H}}$ . Again, the right coordinate itself guarantees that the product point cannot be confusable with both propagated transversals. The class $X_{R}^{0}$ imposes a different requirement. If $x\in X_{R}^{0}$ , then $x$ is nonconfusable with both $P_{R}^{\mathrm{H}}$ and $P_{R}^{\mathrm{V}}$ , so the two components involving $P_{R}^{\mathrm{H}}$ and $P_{R}^{\mathrm{V}}$ create no restriction. A product point $(u,x)$ can therefore be confusable with both propagated transversals only if $u$ is confusable with both $P_{L}^{\mathrm{H}}$ and $P_{L}^{\mathrm{V}}$ . Hence the left-hand codebook over $X_{R}^{0}$ need not equal $X_{L}$ ; it need only be an independent set satisfying the same auxiliary-set separation condition as $X_{L}$ .
+
+We may therefore choose three independent sets $J_{0},J_{\mathrm{H}},J_{\mathrm{V}}\subseteq V(G_{L})$ , where $J_{0}$ additionally satisfies
+
+ $\displaystyle J_{0}\cap N(P_{L}^{\mathrm{H}})\cap N(P_{L}^{\mathrm{V}})=\varnothing,$ 
+
+(29)
+
+and define the heterogeneous auxiliary set
+
+ $\displaystyle X_{LR}^{\mathrm{het}}=(J_{0}\times X_{R}^{0})\mathbin{\dot{\cup}}(J_{\mathrm{H}}\times X_{R}^{\mathrm{H}})\mathbin{\dot{\cup}}(J_{\mathrm{V}}\times X_{R}^{\mathrm{V}}).$ 
+
+(30)
+
+Thus, the auxiliary set of the output gadget is no longer forced to inherit the same left-hand codebook over all three parts of $X_{R}$ . The three pieces above remain mutually separated because their right-hand coordinates belong to distinct subsets of the independent set $X_{R}$ , while independence within each piece follows from the independence of $J_{0}$ , $J_{\mathrm{H}}$ , and $J_{\mathrm{V}}$ . Hence this additional freedom affects only the auxiliary structure of the output gadget: Gao’s product code $I_{LR}$ , its propagated private pairs, and its transversals are left unchanged.
+
+The potential gain now comes from three possibly distinct choices. The set $J_{0}$ may have a more favorable size and interaction with $P_{L}^{\mathrm{H}}$ and $P_{L}^{\mathrm{V}}$ than the original auxiliary set $X_{L}$ , while $J_{\mathrm{H}}$ and $J_{\mathrm{V}}$ may have more favorable size and interaction with $X_{L}^{0}$ . These quantities determine how the new auxiliary set is distributed among its three classes and therefore determine the profile of the resulting gadget. Gao’s construction is recovered by taking $J_{0}=J_{\mathrm{H}}=J_{\mathrm{V}}=X_{L}$ . Our first main result formalizes this heterogeneous refinement of Gao’s recursive gadget construction.
+
+Theorem 1 (Heterogeneous refinement of Gao’s product).
+
+Let $\mathcal{G}_{L}$ and $\mathcal{G}_{R}$ be Gao gadgets in graphs $G_{L}$ and $G_{R}$ , with profiles
+
+ $\displaystyle\pi(\mathcal{G}_{L})$ 
+ $\displaystyle=(a_{L},t_{L},s_{L},o_{L},h_{L},v_{L}),\quad\pi(\mathcal{G}_{R})=(a_{R},t_{R},s_{R},o_{R},h_{R},v_{R}).$ 
+
+(31)
+
+Apply Gao’s product lemma to $\mathcal{G}_{L}$ and $\mathcal{G}_{R}$ , and let $I_{LR}$ denote the resulting product code. Retain Gao’s selected propagated private pairs and the complementary transversals
+
+ $\displaystyle P_{LR}^{\mathrm{H}}$ 
+ $\displaystyle=(P_{L}^{\mathrm{H}}\times X_{R}^{0})\cup(X_{L}^{0}\times P_{R}^{\mathrm{V}}),$ 
+
+ $\displaystyle P_{LR}^{\mathrm{V}}$ 
+ $\displaystyle=(P_{L}^{\mathrm{V}}\times X_{R}^{0})\cup(X_{L}^{0}\times P_{R}^{\mathrm{H}}).$ 
+
+(32)
+
+Let $J_{0},J_{\mathrm{H}},J_{\mathrm{V}}\subseteq V(G_{L})$ be independent sets, with $J_{0}$ additionally satisfying
+
+ $\displaystyle J_{0}\cap N_{G_{L}}(P_{L}^{\mathrm{H}})\cap N_{G_{L}}(P_{L}^{\mathrm{V}})=\varnothing.$ 
+
+(33)
+
+Define the decomposition of $J_{0}$ relative to the two left-hand transversals by
+
+ $\displaystyle J_{0}^{0}$ 
+ $\displaystyle=J_{0}\setminus\left(N_{G_{L}}(P_{L}^{\mathrm{H}})\cup N_{G_{L}}(P_{L}^{\mathrm{V}})\right),$ 
+
+ $\displaystyle J_{0}^{\mathrm{H}}$ 
+ $\displaystyle=J_{0}\cap N_{G_{L}}(P_{L}^{\mathrm{H}}),$ 
+
+ $\displaystyle J_{0}^{\mathrm{V}}$ 
+ $\displaystyle=J_{0}\cap N_{G_{L}}(P_{L}^{\mathrm{V}}),$ 
+
+(34)
+
+so that
+ $J_{0}=J_{0}^{0}\mathbin{\dot{\cup}}J_{0}^{\mathrm{H}}\mathbin{\dot{\cup}}J_{0}^{\mathrm{V}}$ .
+Write
+
+ $\displaystyle j_{0}$ 
+ $\displaystyle=|J_{0}|,\qquad o_{0}=|J_{0}^{0}|,\qquad h_{0}=|J_{0}^{\mathrm{H}}|,\qquad v_{0}=|J_{0}^{\mathrm{V}}|,$ 
+
+ $\displaystyle j_{\mathrm{H}}$ 
+ $\displaystyle=|J_{\mathrm{H}}|,\qquad j_{\mathrm{V}}=|J_{\mathrm{V}}|,$ 
+
+ $\displaystyle q_{\mathrm{H}}$ 
+ $\displaystyle=\left|J_{\mathrm{H}}\setminus N_{G_{L}}(X_{L}^{0})\right|,\qquad q_{\mathrm{V}}=\left|J_{\mathrm{V}}\setminus N_{G_{L}}(X_{L}^{0})\right|.$ 
+
+(35)
+
+Define the heterogeneous auxiliary set
+
+ $\displaystyle X_{LR}^{\mathrm{het}}=(J_{0}\times X_{R}^{0})\mathbin{\dot{\cup}}(J_{\mathrm{H}}\times X_{R}^{\mathrm{H}})\mathbin{\dot{\cup}}(J_{\mathrm{V}}\times X_{R}^{\mathrm{V}}).$ 
+
+(36)
+
+Then $X_{LR}^{\mathrm{het}}$ is an independent set and satisfies
+
+ $\displaystyle X_{LR}^{\mathrm{het}}\cap N(P_{LR}^{\mathrm{H}})\cap N(P_{LR}^{\mathrm{V}})=\varnothing.$ 
+
+(37)
+
+Consequently, the unchanged code $I_{LR}$ , together with Gao’s selected propagated private pairs and transversals and the auxiliary set $X_{LR}^{\mathrm{het}}$ , forms a Gao gadget $\mathcal{G}_{LR}^{\mathrm{het}}$ in $G_{L}\boxtimes G_{R}$ .
+The code size and the selected private-pair count are unchanged from Gao’s product:
+
+ $\displaystyle a_{LR}$ 
+ $\displaystyle=(a_{L}-t_{L})(a_{R}-t_{R})+t_{L}s_{R}+s_{L}t_{R},$ 
+
+ $\displaystyle t_{LR}$ 
+ $\displaystyle=t_{L}o_{R}+o_{L}t_{R}.$ 
+
+(38)
+
+The parameters of the heterogeneous auxiliary set are
+
+ $\displaystyle s_{LR}^{\mathrm{het}}$ 
+ $\displaystyle=j_{0}o_{R}+j_{\mathrm{H}}h_{R}+j_{\mathrm{V}}v_{R},$ 
+
+ $\displaystyle o_{LR}^{\mathrm{het}}$ 
+ $\displaystyle=o_{0}o_{R}+q_{\mathrm{H}}h_{R}+q_{\mathrm{V}}v_{R},$ 
+
+ $\displaystyle h_{LR}^{\mathrm{het}}$ 
+ $\displaystyle=h_{0}o_{R}+(j_{\mathrm{V}}-q_{\mathrm{V}})v_{R},$ 
+
+ $\displaystyle v_{LR}^{\mathrm{het}}$ 
+ $\displaystyle=v_{0}o_{R}+(j_{\mathrm{H}}-q_{\mathrm{H}})h_{R}.$ 
+
+(39)
+
+Hence $\pi(\mathcal{G}_{LR}^{\mathrm{het}})=\left(a_{LR},t_{LR},s_{LR}^{\mathrm{het}},o_{LR}^{\mathrm{het}},h_{LR}^{\mathrm{het}},v_{LR}^{\mathrm{het}}\right)$ .
+
+Proof.
+
+By Gao’s product lemma, $I_{LR}$ is an independent set, and the selected
+propagated private pairs and the transversals $P_{LR}^{\mathrm{H}}$ and
+ $P_{LR}^{\mathrm{V}}$ are valid. Since these objects are unchanged, it
+remains only to verify that $X_{LR}^{\mathrm{het}}$ is a valid auxiliary
+independent set and to determine its decomposition relative to the two
+propagated transversals.
+
+We first show that $X_{LR}^{\mathrm{het}}$ is independent. Each of the
+three pieces $J_{0}\times X_{R}^{0}$ , $J_{\mathrm{H}}\times X_{R}^{\mathrm{H}}$ ,
+and $J_{\mathrm{V}}\times X_{R}^{\mathrm{V}}$ is independent, since both
+factors in each Cartesian product are independent. Moreover, the three
+right-hand classes $X_{R}^{0}$ , $X_{R}^{\mathrm{H}}$ , and $X_{R}^{\mathrm{V}}$ 
+are disjoint subsets of the independent set $X_{R}$ . Hence points belonging
+to different pieces are already nonconfusable in the right coordinate.
+Therefore $X_{LR}^{\mathrm{het}}$ is independent.
+
+We next determine how points of $X_{LR}^{\mathrm{het}}$ interact with the
+propagated transversals. Consider first a point
+ $(u,x)\in J_{0}\times X_{R}^{0}$ . Since $x\in X_{R}^{0}$ , it is nonconfusable
+with every point of both $P_{R}^{\mathrm{H}}$ and $P_{R}^{\mathrm{V}}$ .
+Consequently, the components $X_{L}^{0}\times P_{R}^{\mathrm{V}}$ and
+ $X_{L}^{0}\times P_{R}^{\mathrm{H}}$ create no interaction. On the other hand,
+because $x\in X_{R}^{0}$ , the point $(u,x)$ is confusable with some point of
+ $P_{L}^{\mathrm{H}}\times X_{R}^{0}$ if and only if
+ $u\in N_{G_{L}}(P_{L}^{\mathrm{H}})$ , and similarly it is confusable with
+some point of $P_{L}^{\mathrm{V}}\times X_{R}^{0}$ if and only if
+ $u\in N_{G_{L}}(P_{L}^{\mathrm{V}})$ . Since $J_{0}$ satisfies
+
+ $\displaystyle J_{0}\cap N_{G_{L}}(P_{L}^{\mathrm{H}})\cap N_{G_{L}}(P_{L}^{\mathrm{V}})=\varnothing,$ 
+
+(40)
+
+no point in $J_{0}\times X_{R}^{0}$ is confusable with both propagated
+transversals. More precisely, points in
+ $J_{0}^{0}\times X_{R}^{0}$ , $J_{0}^{\mathrm{H}}\times X_{R}^{0}$ , and
+ $J_{0}^{\mathrm{V}}\times X_{R}^{0}$ belong respectively to the new classes
+ $X_{LR}^{0}$ , $X_{LR}^{\mathrm{H}}$ , and $X_{LR}^{\mathrm{V}}$ .
+
+Now consider a point
+ $(u,x)\in J_{\mathrm{H}}\times X_{R}^{\mathrm{H}}$ . Since
+ $x\in X_{R}^{\mathrm{H}}\subseteq X_{R}$ and $X_{R}$ is independent,
+ $x$ is nonconfusable with every point of $X_{R}^{0}$ . Thus $(u,x)$ cannot
+be confusable with any point of either
+ $P_{L}^{\mathrm{H}}\times X_{R}^{0}$ or
+ $P_{L}^{\mathrm{V}}\times X_{R}^{0}$ . Furthermore,
+ $x\in X_{R}^{\mathrm{H}}$ means that $x$ is confusable with at least one
+point of $P_{R}^{\mathrm{H}}$ and with no point of
+ $P_{R}^{\mathrm{V}}$ . Hence $(u,x)$ cannot be confusable with any point of
+ $X_{L}^{0}\times P_{R}^{\mathrm{V}}\subseteq P_{LR}^{\mathrm{H}}$ .
+Its only possible interaction is with
+ $X_{L}^{0}\times P_{R}^{\mathrm{H}}\subseteq P_{LR}^{\mathrm{V}}$ , and such an
+interaction occurs if and only if
+ $u\in N_{G_{L}}(X_{L}^{0})$ . Therefore the $q_{\mathrm{H}}$ vertices of
+ $J_{\mathrm{H}}\setminus N_{G_{L}}(X_{L}^{0})$ give points confusable with
+neither propagated transversal, while the remaining
+ $j_{\mathrm{H}}-q_{\mathrm{H}}$ vertices give points confusable only with
+ $P_{LR}^{\mathrm{V}}$ .
+
+The case
+ $(u,x)\in J_{\mathrm{V}}\times X_{R}^{\mathrm{V}}$ is symmetric. Since
+ $x\in X_{R}^{\mathrm{V}}$ , it is nonconfusable with every point of
+ $X_{R}^{0}$ , is confusable with at least one point of
+ $P_{R}^{\mathrm{V}}$ , and is nonconfusable with every point of
+ $P_{R}^{\mathrm{H}}$ . Hence its only possible interaction is with
+ $X_{L}^{0}\times P_{R}^{\mathrm{V}}\subseteq P_{LR}^{\mathrm{H}}$ , and such an
+interaction occurs if and only if
+ $u\in N_{G_{L}}(X_{L}^{0})$ . Thus the $q_{\mathrm{V}}$ vertices of
+ $J_{\mathrm{V}}\setminus N_{G_{L}}(X_{L}^{0})$ contribute to the new class
+ $X_{LR}^{0}$ , while the remaining $j_{\mathrm{V}}-q_{\mathrm{V}}$ vertices
+contribute to $X_{LR}^{\mathrm{H}}$ .
+
+It follows that no point of $X_{LR}^{\mathrm{het}}$ is confusable with
+both propagated transversals, and hence
+
+ $\displaystyle X_{LR}^{\mathrm{het}}\cap N_{G_{L}\boxtimes G_{R}}(P_{LR}^{\mathrm{H}})\cap N_{G_{L}\boxtimes G_{R}}(P_{LR}^{\mathrm{V}})=\varnothing.$ 
+
+(41)
+
+Thus $X_{LR}^{\mathrm{het}}$ is a valid auxiliary set, and together with
+Gao’s unchanged product code, selected private pairs, and transversals it
+defines a Gao gadget.
+
+More explicitly, the three auxiliary classes are
+
+ $\displaystyle X_{LR}^{0}$ 
+ $\displaystyle=(J_{0}^{0}\times X_{R}^{0})\mathbin{\dot{\cup}}\left((J_{\mathrm{H}}\setminus N_{G_{L}}(X_{L}^{0}))\times X_{R}^{\mathrm{H}}\right)\mathbin{\dot{\cup}}\left((J_{\mathrm{V}}\setminus N_{G_{L}}(X_{L}^{0}))\times X_{R}^{\mathrm{V}}\right),$ 
+
+ $\displaystyle X_{LR}^{\mathrm{H}}$ 
+ $\displaystyle=(J_{0}^{\mathrm{H}}\times X_{R}^{0})\mathbin{\dot{\cup}}\left((J_{\mathrm{V}}\cap N_{G_{L}}(X_{L}^{0}))\times X_{R}^{\mathrm{V}}\right),$ 
+
+ $\displaystyle X_{LR}^{\mathrm{V}}$ 
+ $\displaystyle=(J_{0}^{\mathrm{V}}\times X_{R}^{0})\mathbin{\dot{\cup}}\left((J_{\mathrm{H}}\cap N_{G_{L}}(X_{L}^{0}))\times X_{R}^{\mathrm{H}}\right).$ 
+
+(42)
+
+Taking cardinalities gives
+
+ $\displaystyle s_{LR}^{\mathrm{het}}$ 
+ $\displaystyle=j_{0}o_{R}+j_{\mathrm{H}}h_{R}+j_{\mathrm{V}}v_{R},$ 
+
+ $\displaystyle o_{LR}^{\mathrm{het}}$ 
+ $\displaystyle=o_{0}o_{R}+q_{\mathrm{H}}h_{R}+q_{\mathrm{V}}v_{R},$ 
+
+ $\displaystyle h_{LR}^{\mathrm{het}}$ 
+ $\displaystyle=h_{0}o_{R}+(j_{\mathrm{V}}-q_{\mathrm{V}})v_{R},$ 
+
+ $\displaystyle v_{LR}^{\mathrm{het}}$ 
+ $\displaystyle=v_{0}o_{R}+(j_{\mathrm{H}}-q_{\mathrm{H}})h_{R}.$ 
+
+(43)
+
+Finally, since neither the product code nor the selected propagated private
+pairs have been changed, their parameters remain
+
+ $\displaystyle a_{LR}$ 
+ $\displaystyle=(a_{L}-t_{L})(a_{R}-t_{R})+t_{L}s_{R}+s_{L}t_{R},$ 
+
+ $\displaystyle t_{LR}$ 
+ $\displaystyle=t_{L}o_{R}+o_{L}t_{R}.$ 
+
+(44)
+
+These are precisely the claimed parameters of
+ $\mathcal{G}_{LR}^{\mathrm{het}}$ . Taking $J_{0}=J_{\mathrm{H}}=J_{\mathrm{V}}=X_{L}$ recovers Gao’s original auxiliary set $X_{L}\times X_{R}$ and the propagation formulas in Lemma 1.
+∎
+
+Remark 1 (Compact notation for product constructions).
+
+For the remainder of the paper, we write
+
+ $\displaystyle{\color[rgb]{1,0,0}\operatorname{Gao}}(\mathcal{G}_{L},\mathcal{G}_{R})[X_{L};X_{R}],$ 
+
+(45)
+
+for Gao’s product of the gadgets $\mathcal{G}_{L}$ and $\mathcal{G}_{R}$ using the left and right auxiliary sets $X_{L}$ and $X_{R}$ , respectively. Its output auxiliary set is $X_{L}\times X_{R}$ .
+For the heterogeneous refinement presented in Theorem 1, we write
+
+ $\displaystyle{\color[rgb]{0,0,1}\operatorname{HetGao}}(\mathcal{G}_{L},\mathcal{G}_{R})\bigl[(J_{0},J_{\mathrm{H}},J_{\mathrm{V}});X_{R}\bigr],$ 
+
+(46)
+
+where $X_{R}=X_{R}^{0}\mathbin{\dot{\cup}}X_{R}^{\mathrm{H}}\mathbin{\dot{\cup}}X_{R}^{\mathrm{V}}$ is the fixed right-hand auxiliary set, and $J_{0},J_{\mathrm{H}},J_{\mathrm{V}}\subseteq V(G_{L})$ are the three left-hand codebooks used over $X_{R}^{0},X_{R}^{\mathrm{H}},X_{R}^{\mathrm{V}}$ , respectively. The output auxiliary set is $(J_{0}\times X_{R}^{0})\mathbin{\dot{\cup}}(J_{\mathrm{H}}\times X_{R}^{\mathrm{H}})\mathbin{\dot{\cup}}(J_{\mathrm{V}}\times X_{R}^{\mathrm{V}})$ . The main product code, propagated private pairs, and propagated transversals are exactly those of the ordinary Gao product formed using $X_{L}$ and $X_{R}$ ; the sets $J_{0},J_{\mathrm{H}},J_{\mathrm{V}}$ enter only in the choice of the output auxiliary set, and hence in the parameters $s,o,h,v$ of the resulting gadget. Gao’s ordinary product is recovered by taking $J_{0}=J_{\mathrm{H}}=J_{\mathrm{V}}=X_{L}$ .
+
+Remark 2 (Two orientations of heterogeneity).
+
+The heterogeneous refinement can be applied in two orientations. In the formulation of Theorem 1, the right-hand auxiliary set $X_{R}$ is decomposed into $X_{R}^{0}$ , $X_{R}^{\mathrm{H}}$ , and $X_{R}^{\mathrm{V}}$ , and three possibly different left-hand codebooks $J_{0}$ , $J_{\mathrm{H}}$ , and $J_{\mathrm{V}}$ are used over these classes. Alternatively, one may exchange the roles of the two input gadgets: decompose $X_{L}$ into $X_{L}^{0}$ , $X_{L}^{\mathrm{H}}$ , and $X_{L}^{\mathrm{V}}$ and choose three corresponding right-hand codebooks, with the codebook used over $X_{L}^{0}$ satisfying the auxiliary-set condition with respect to $P_{R}^{\mathrm{H}}$ and $P_{R}^{\mathrm{V}}$ . Equivalently, this second orientation is obtained by applying Theorem 1 to $(\mathcal{G}_{R},\mathcal{G}_{L})$ and then swapping the two coordinate blocks. The two orientations need not yield the same propagated profile, and both can therefore be useful in recursive optimization.
+
+Remark 3 (On two-sided heterogeneity).
+
+Theorem 1 varies the left-hand codebook while retaining the fixed right-hand auxiliary set $X_{R}$ . This fixed side guarantees that the three product blocks are mutually separated, since $X_{R}^{0}$ , $X_{R}^{\mathrm{H}}$ , and $X_{R}^{\mathrm{V}}$ are disjoint subsets of the same independent set $X_{R}$ . If unrelated codebooks were allowed on both sides, this automatic separation would no longer hold, and additional compatibility conditions would be needed to ensure that every pair of product blocks is separated in at least one coordinate. Thus, a genuinely two-sided heterogeneous construction would require additional coordination beyond the hypotheses of Theorem 1. We leave the development of such a two-sided extension, including the necessary compatibility conditions, for future work.
+
+3.1 Warmup: Improving Gao’s Recursion for $C_{7}$ via Heterogeneity
+
+The profile of a Gao gadget should be viewed as recording the information that the gadget carries forward to later stages of the recursion. The parameter $a$ records the size of the current main independent set, while $t$ records private-pair structure that can create additional main-code words in subsequent products. The auxiliary set is further divided into the three parts counted by
+ $o$ , $h$ , and $v$ because these parts behave differently under later product constructions. In particular, the $\mathrm{H}$ - and $\mathrm{V}$ -parts already satisfy one of the two relevant avoidance conditions, and hence admit greater freedom in Theorem 1. Thus, changing the auxiliary profile matters not because any one of $o$ , $h$ , or $v$ is intrinsically preferable, but because it changes the choices available at subsequent stages of the recursion. Leveraging this distinction, we next show how Theorem 1 can be inserted into Gao’s recursive framework to obtain a stronger sequence of gadgets. As shown in Fig. 4, the heterogeneous construction not only replaces selected Gao products by more flexible ones, but also makes a different recursion tree advantageous. We will see that these changes propagate through the recursion and ultimately yield a larger main independent set in dimension $d=200$ , improving the lower bounds obtained by Gao [8] and by the first refinement of Buys, Polak, and Zuiddam (BPZ) [9]. The purpose of this subsection is to give a transparent first application of Theorem 1 within Gao’s binary recursion. We do not attempt to optimize over all admissible codebook choices or all binary product trees; the construction below is chosen to make the heterogeneous mechanism and its recursive effect explicit.
+
+We begin with the strengthened five-dimensional ( $d=5$ ) Gao gadget used by BPZ [9]. In the notation of Definition 2, its profile is
+
+ $\displaystyle\pi(\mathcal{G}_{5})=(a_{5},t_{5},s_{5},o_{5},h_{5},v_{5})=(367,8,367,322,26,19),$ 
+
+(47)
+
+where $a_{5}$ is the size of the main independent set, $t_{5}$ is the number of selected private pairs, $s_{5}$ is the size of the auxiliary independent set, and $o_{5}$ , $h_{5}$ , and $v_{5}$ are the sizes of its neutral, $\mathrm{H}$ -side, and $\mathrm{V}$ -side parts, respectively.
+
+Step $1$ . Applying Gao’s product (Lemma 1), to two copies of $\mathcal{G}_{5}$ ,
+
+ $\displaystyle\mathcal{G}_{10}={\color[rgb]{1,0,0}\operatorname{Gao}}(\mathcal{G}_{5},\mathcal{G}_{5})[X_{5};X_{5}],$ 
+
+(48)
+
+gives the ten-dimensional gadget with profile
+
+ $\displaystyle\pi(\mathcal{G}_{10})=(a_{10},t_{10},s_{10},o_{10},h_{10},v_{10})=(134753,5152,134689,105709,14490,14490).$ 
+
+(49)
+
+Let $I_{10}$ denote its $a_{10}=134753$ -word main code, and let $X_{10}=X_{5}\times X_{5}$ denote its $s_{10}=134689$ -word auxiliary set.
+
+Gao/BPZ recursion
+
+ $\displaystyle\mathcal{G}_{10}$ 
+ $\displaystyle={\color[rgb]{1,0,0}\operatorname{Gao}}(\mathcal{G}_{5},\mathcal{G}_{5}),$ 
+
+ $\displaystyle\mathcal{G}_{15}$ 
+ $\displaystyle={\color[rgb]{1,0,0}\operatorname{Gao}}(\mathcal{G}_{5},\mathcal{G}_{10}),$ 
+
+ $\displaystyle\mathcal{G}_{25}$ 
+ $\displaystyle={\color[rgb]{1,0,0}\operatorname{Gao}}(\mathcal{G}_{10},\mathcal{G}_{15}),$ 
+
+ $\displaystyle\mathcal{G}_{50}$ 
+ $\displaystyle={\color[rgb]{1,0,0}\operatorname{Gao}}(\mathcal{G}_{25},\mathcal{G}_{25}),$ 
+
+ $\displaystyle\mathcal{G}_{100}$ 
+ $\displaystyle={\color[rgb]{1,0,0}\operatorname{Gao}}(\mathcal{G}_{50},\mathcal{G}_{50}),$ 
+
+ $\displaystyle\mathcal{G}_{200}$ 
+ $\displaystyle={\color[rgb]{1,0,0}\operatorname{Gao}}(\mathcal{G}_{100},\mathcal{G}_{100}).$ 
+
+Heterogeneous recursion
+
+ $\displaystyle(\text{Step $1$})~~\mathcal{G}_{10}$ 
+ $\displaystyle={\color[rgb]{1,0,0}\operatorname{Gao}}(\mathcal{G}_{5},\mathcal{G}_{5}),$ 
+
+ $\displaystyle(\text{Step $2$})~~\mathcal{G}_{15}^{\mathrm{het}}$ 
+ $\displaystyle={\color[rgb]{0,0,1}\operatorname{HetGao}}(\mathcal{G}_{10},\mathcal{G}_{5}),$ 
+
+ $\displaystyle(\text{Step $3$})~~\mathcal{G}_{25}^{\mathrm{het}}$ 
+ $\displaystyle={\color[rgb]{0,0,1}\operatorname{HetGao}}(\mathcal{G}_{15}^{\mathrm{het}},\mathcal{G}_{10}),$ 
+
+ $\displaystyle(\text{Step $4$})~~\mathcal{G}_{40}^{\mathrm{het}}$ 
+ $\displaystyle={\color[rgb]{0,0,1}\operatorname{HetGao}}(\mathcal{G}_{15}^{\mathrm{het}},\mathcal{G}_{25}^{\mathrm{het}}),$ 
+
+ $\displaystyle(\text{Step $5$})~~\mathcal{G}_{30}^{\mathrm{het}}$ 
+ $\displaystyle={\color[rgb]{0,0,1}\operatorname{HetGao}}(\mathcal{G}_{15}^{\mathrm{het}},\mathcal{G}_{15}^{\mathrm{het}}),$ 
+
+ $\displaystyle(\text{Step $6$})~~\mathcal{G}_{60}^{\mathrm{het}}$ 
+ $\displaystyle={\color[rgb]{1,0,0}\operatorname{Gao}}(\mathcal{G}_{30}^{\mathrm{het}},\mathcal{G}_{30}^{\mathrm{het}}),$ 
+
+ $\displaystyle(\text{Step $7$})~~\mathcal{G}_{100}^{\mathrm{het}}$ 
+ $\displaystyle={\color[rgb]{0,0,1}\operatorname{HetGao}}(\mathcal{G}_{60}^{\mathrm{het}},\mathcal{G}_{40}^{\mathrm{het}}),$ 
+
+ $\displaystyle(\text{Step $8$})~~\mathcal{G}_{200}^{\mathrm{het}}$ 
+ $\displaystyle={\color[rgb]{1,0,0}\operatorname{Gao}}(\mathcal{G}_{100}^{\mathrm{het}},\mathcal{G}_{100}^{\mathrm{het}}).$ 
+
+Figure 4: Comparison of Gao/BPZ [8, 9] recursion (described in Section 2.4.1) and the heterogeneous recursion presented in Section 3.1. The heterogeneous construction changes both selected product rules and the recursion tree: the improved fifteen-dimensional gadget is reused to create two branches, which are combined at dimension $100$ before the final Gao product. For readability, the bracketed auxiliary data are suppressed in the schematic and specified in the text below.
+
+Step $2$ . The first opportunity to exploit Theorem 1 occurs in the next step, when $\mathcal{G}_{10}$ is combined with $\mathcal{G}_{5}$ . In Gao’s product, the same left-hand auxiliary set $X_{10}$ is used throughout the auxiliary set of $\mathcal{G}_{5}$ . Theorem 1 allows us instead to use the decomposition
+ $X_{5}=X_{5}^{0}~\dot{\cup}~X_{5}^{\mathrm{H}}~\dot{\cup}~X_{5}^{\mathrm{V}}$ ,
+and make different choices on its three parts. We retain $X_{10}$ on the neutral part $X_{5}^{0}$ , while on the $\mathrm{H}$ - and $\mathrm{V}$ -parts we may use a full $a_{10}$ -word independent set. The independent set $J^{+}\subseteq V(C_{7}^{\boxtimes 10})$ is obtained from the automorphic image $(T\times T)(I_{10})$ , followed by eight exchanges along selected private pairs, where
+
+ $\displaystyle T(w_{0},w_{1},w_{2},w_{3},w_{4})=(2-w_{1},w_{3},w_{0},2-w_{2},w_{4})\pmod{7}.$ 
+
+(50)
+
+The eight exchanges are chosen so that the resulting set remains independent, and it satisfies
+
+ $\displaystyle|J^{+}|=134753,\qquad q_{10}:=\left|J^{+}\setminus N(X_{10}^{0})\right|=27488.$ 
+
+(51)
+
+The immediate effect on the auxiliary-set size is easy to see. The $o_{5}=322$ neutral points still use the $s_{10}=134689$ words of $X_{10}$ , whereas the $h_{5}+v_{5}=45$ one-sided points may use all $a_{10}=134753$ words of $J^{+}$ . Hence
+
+ $\displaystyle s_{15}=s_{10}o_{5}+a_{10}(h_{5}+v_{5})=134689\cdot 322+134753\cdot 45=49433743.$ 
+
+(52)
+
+Compared with using $X_{10}$ on all three parts, the increase is
+
+ $\displaystyle(a_{10}-s_{10})(h_{5}+v_{5})=64\cdot 45=2880.$ 
+
+(53)
+
+More importantly for what follows, the value $q_{10}$ controls how these choices are distributed among the neutral, $\mathrm{H}$ -side, and $\mathrm{V}$ -side parts of the resulting gadget, and hence affects the information available to the next stages of the recursion.
+
+Denote the gadget obtained from this application of Theorem 1 by
+
+ $\displaystyle\mathcal{G}_{15}^{\mathrm{het}}={\color[rgb]{0,0,1}\operatorname{HetGao}}(\mathcal{G}_{10},\mathcal{G}_{5})\bigl[(X_{10},J^{+},J^{+});X_{5}\bigr].$ 
+
+(54)
+
+Its profile is
+
+ $\displaystyle\pi(\mathcal{G}_{15}^{\mathrm{het}})=(49495055,2504616,49433743,35275258,6703815,7454670).$ 
+
+(55)
+
+Let $X_{15}$ denote the auxiliary set of $\mathcal{G}_{15}^{\mathrm{het}}$ . Notice that the size $a_{15}=49495055$ of the main independent set is the same as in the corresponding ordinary Gao product. The gain at this stage lies instead in the auxiliary structure carried forward by $\mathcal{G}_{15}^{\mathrm{het}}$ . Since the output of Theorem 1 is itself again a Gao gadget, this modified structure can be exploited in subsequent applications of the theorem.
+
+Let $I_{15}$ denote the main code of $\mathcal{G}_{15}^{\mathrm{het}}$ and let $X_{15}^{0}$ denote the neutral part of its auxiliary set. To use $\mathcal{G}_{15}^{\mathrm{het}}$ as the left gadget in later heterogeneous steps, define
+
+ $\displaystyle J_{15}=(T\times T\times T)(I_{15}),$ 
+
+(56)
+
+where $T$ is applied independently to the three five-coordinate blocks. Since $T\times T\times T$ is an automorphism of $C_{7}^{\boxtimes 15}$ , $J_{15}$ is an independent set with
+
+ $\displaystyle|J_{15}|=|I_{15}|=49495055.$ 
+
+(57)
+
+For this placement we obtain the certified count
+
+ $\displaystyle q_{15}:=\left|J_{15}\setminus N(X_{15}^{0})\right|=12872271.$ 
+
+(58)
+
+No exchanges are used in constructing $J_{15}$ ; it is a pure automorphic image of the main code. Thus $J_{15}$ is immediately admissible for the $\mathrm{H}$ - and $\mathrm{V}$ -parts in Theorem 1, while the certified value of $q_{15}$ determines the auxiliary profiles produced in the subsequent heterogeneous products.
+
+The availability of this fifteen-dimensional choice changes the recursive possibilities. Rather than continuing along a single chain, we reuse $\mathcal{G}_{15}^{\mathrm{het}}$ to construct two different branches, as shown in Fig. 4. In each such application, the left-hand codebook triple is $(X_{15},J_{15},J_{15})$ . The choice $J_{0}=X_{15}$ satisfies the stronger neutral-set condition in Theorem 1, while $J_{15}$ is independent and therefore admissible for the $\mathrm{H}$ - and $\mathrm{V}$ -parts.
+
+Steps $3$ and $4$ .
+For the first branch, we combine $\mathcal{G}_{15}^{\mathrm{het}}$ with $\mathcal{G}_{10}$ to obtain
+
+ $\displaystyle\mathcal{G}_{25}^{\mathrm{het}}={\color[rgb]{0,0,1}\operatorname{HetGao}}(\mathcal{G}_{15}^{\mathrm{het}},\mathcal{G}_{10})\bigl[(X_{15},J_{15},J_{15});X_{10}\bigr],$ 
+
+(59)
+
+with profile
+
+ $\displaystyle\pi(\mathcal{G}_{25}^{\mathrm{het}})=($ 
+ $\displaystyle 6682034753199,\,446498581960,\,6659958232687,$ 
+
+ $\displaystyle 4101950661502,\,1239317719995,\,1318689851190).$ 
+
+(60)
+
+Let $X_{25}$ denote the auxiliary set of $\mathcal{G}_{25}^{\mathrm{het}}$ . We then reuse $\mathcal{G}_{15}^{\mathrm{het}}$ on the left once more:
+
+ $\displaystyle\mathcal{G}_{40}^{\mathrm{het}}={\color[rgb]{0,0,1}\operatorname{HetGao}}(\mathcal{G}_{15}^{\mathrm{het}},\mathcal{G}_{25}^{\mathrm{het}})\bigl[(X_{15},J_{15},J_{15});X_{25}\bigr],$ 
+
+(61)
+
+which gives
+
+ $\displaystyle\pi(\mathcal{G}_{40}^{\mathrm{het}})=($ 
+ $\displaystyle 331763316186294443393,\,26024163933281638912,\,329383500225587852161,$ 
+
+ $\displaystyle 177624734564098828651,\,75792811956960543090,\,75965953704528480420).$ 
+
+(62)
+
+Let $X_{40}$ denote the auxiliary set of $\mathcal{G}_{40}^{\mathrm{het}}$ .
+
+Steps $5$ and $6$ .
+For the second branch, we instead combine two copies of the fifteen-dimensional heterogeneous gadget:
+
+ $\displaystyle\mathcal{G}_{30}^{\mathrm{het}}={\color[rgb]{0,0,1}\operatorname{HetGao}}(\mathcal{G}_{15}^{\mathrm{het}},\mathcal{G}_{15}^{\mathrm{het}})\bigl[(X_{15},J_{15},J_{15});X_{15}\bigr],$ 
+
+(63)
+
+giving
+
+ $\displaystyle\pi(\mathcal{G}_{30}^{\mathrm{het}})=($ 
+ $\displaystyle 2455726444728097,\,176701951181856,\,2444563032022369,$ 
+
+ $\displaystyle 1426595682835999,\,509489572910550,\,508477776275820).$ 
+
+(64)
+
+Let $X_{30}$ denote the auxiliary set of $\mathcal{G}_{30}^{\mathrm{het}}$ . We then apply Gao’s product lemma to two copies of this gadget:
+
+ $\displaystyle\mathcal{G}_{60}^{\mathrm{het}}={\color[rgb]{1,0,0}\operatorname{Gao}}(\mathcal{G}_{30}^{\mathrm{het}},\mathcal{G}_{30}^{\mathrm{het}})[X_{30};X_{30}],$ 
+
+(65)
+
+with profile
+
+ $\displaystyle\pi(\mathcal{G}_{60}^{\mathrm{het}})=($ 
+ $\displaystyle 6057870757274473350846763103809,\,504164481409466441663744868288,$ 
+
+ $\displaystyle 5975888417530397884926116372161,\,3071432766295835202512524104901,$ 
+
+ $\displaystyle 1452227825617281341206796133630,\,1452227825617281341206796133630).$ 
+
+(66)
+
+The same fifteen-dimensional gadget therefore contributes differently to the two branches: the first builds the $25$ - and $40$ -dimensional states, while the second first produces a $30$ -dimensional state that is then amplified by an ordinary Gao squaring. This illustrates why a heterogeneous profile should be viewed as a recursive resource rather than only through its immediate main-code size.
+
+Step $7$ .
+The two branches are now combined at dimension $100$ . At this stage we again apply Theorem 1, but in the simpler form appropriate for the penultimate step. Let $I_{60}$ and $X_{60}$ denote the main code and auxiliary set of $\mathcal{G}_{60}^{\mathrm{het}}$ , respectively. We use $\mathcal{G}_{60}^{\mathrm{het}}$ as the left gadget and $\mathcal{G}_{40}^{\mathrm{het}}$ as the right gadget, with left-hand codebook triple $(X_{60},I_{60},I_{60})$ . These choices require no additional construction: $X_{60}$ is an independent auxiliary set satisfying the neutral-set condition by the gadget axioms, while $I_{60}$ is independent. Hence
+
+ $\displaystyle\mathcal{G}_{100}^{\mathrm{het}}={\color[rgb]{0,0,1}\operatorname{HetGao}}(\mathcal{G}_{60}^{\mathrm{het}},\mathcal{G}_{40}^{\mathrm{het}})\bigl[(X_{60},I_{60},I_{60});X_{40}\bigr].$ 
+
+(67)
+
+Since the resulting $100$ -dimensional gadget will be used only in the final ordinary Gao product, no additional overlap count is required. Such a count would affect only the subdivision of its auxiliary set into the neutral, $\mathrm{H}$ -side, and $\mathrm{V}$ -side parts, whereas the final Gao product depends only on $a_{100}$ , $t_{100}$ , and $s_{100}$ . Theorem 1 gives
+
+ $\displaystyle a_{100}$ 
+ $\displaystyle=2019566410046082519473049091812626784766961954468801,$ 
+
+(68)
+
+ $\displaystyle t_{100}$ 
+ $\displaystyle=169483552007138542660886975007057178898284167227200,$ 
+
+(69)
+
+ $\displaystyle s_{100}$ 
+ $\displaystyle=1980800582609313371231331570113696358456445857134401.$ 
+
+(70)
+
+Let $X_{100}$ denote the auxiliary set of $\mathcal{G}_{100}^{\mathrm{het}}$ .
+
+Step $8$ .
+For the final step, we return to Gao’s product lemma and combine two copies of $\mathcal{G}_{100}^{\mathrm{het}}$ :
+
+ $\displaystyle\mathcal{G}_{200}^{\mathrm{het}}={\color[rgb]{1,0,0}\operatorname{Gao}}(\mathcal{G}_{100}^{\mathrm{het}},\mathcal{G}_{100}^{\mathrm{het}})[X_{100};X_{100}].$ 
+
+(71)
+
+By Lemma 1, the resulting main independent set has size
+
+ $\displaystyle a_{200}$ 
+ $\displaystyle=(a_{100}-t_{100})^{2}+2t_{100}s_{100}$ 
+
+ $\displaystyle=4094232818726419107644671962602278993363036698767319$ 
+
+ $\displaystyle\qquad 682486929900807041313140911658278692029232150857601.$ 
+
+(72)
+
+Consequently,
+
+ $\displaystyle\Theta(C_{7})$ 
+ $\displaystyle\geq a_{200}^{1/200}=3.2588236744275819433344360437765093813959865800495343\ldots.$ 
+
+(73)
+
+This improves upon both Gao’s bound and the first BPZ refinement:
+
+ $\displaystyle\underbrace{3.25878915\ldots}_{\text{Gao~}\cite[cite]{[\@@bibref{}{Gao2026}{}{}]}}
+
+(74)
+
+Our heterogeneous recursion uses the same five-dimensional base gadget
+as the first BPZ refinement. The improvement comes from using the additional choices of Theorem 1 to produce new intermediate gadgets and then reorganizing the recursion to exploit their different profiles. This construction remains below the stronger BPZ multi-gadget bound [10]
+ $\Theta(C_{7})\geq 3.2588279859\ldots$ ,
+which we discuss in the next section. The purpose of the present example is to show that heterogeneity can improve not only the gadgets propagated through Gao’s binary framework, but also the recursion tree through which those gadgets are most effectively combined.
+
+4 Heterogeneity in the BPZ Multi-Gadget Recursion
+
+The preceding section showed that heterogeneity can strengthen Gao’s binary
+product framework and can also make a different recursion tree advantageous.
+We now turn to the more general and recently introduced multi-gadget recursion of Buys, Polak, and Zuiddam (BPZ) presented in their Lean formalization [10], which allows several gadgets to be combined through more flexible combining rules and yields a stronger lower bound for $C_{7}$ and other odd cycle graphs. We first describe the specific BPZ recursion underlying this improvement and the additional flexibility it introduces beyond Gao’s construction. We then show that the heterogeneous ideas developed in Section 3 can be incorporated into this BPZ recursion as well, leading to the main improvement of the paper which is presented in Theorem 2.
+
+4.1 The BPZ Multi-Gadget Recursion
+
+The key generalization introduced by BPZ [10] is to retain more of the internal
+structure of a Gao gadget throughout the recursion. Rather than combining
+gadgets only through Gao’s fixed binary product, BPZ keep track of seven
+constituent sets and the separation relations among them. An
+admissible combining rule then specifies which Cartesian products of these constituent sets may be assembled while preserving the required independence
+and separation properties. Gao’s binary product (Lemma 1) appears as one particular
+rule within this more general framework.
+
+Definition 3 (Set separation).
+
+Let $Y,Z\subseteq V(G)$ . We say that $Y$ and $Z$ are separated, and write $Y\perp_{G}Z$ , if no vertex of $Y$ is confusable with a vertex of $Z$ ; that is,
+
+ $\displaystyle y\not\simeq z\qquad\text{for every }y\in Y,\ z\in Z.$ 
+
+(75)
+
+Definition 4 (BPZ set labels $(\mathcal{L})$ and label separation).
+
+BPZ represent the structure propagated by a gadget using seven labels for
+its constituent sets, together with prescribed separation relations among
+these labels. Specifically, let
+ $\mathcal{L}=\{B,N,A,D,O,H,V\}$ 
+denote the set of seven labels. We define a symmetric relation $\perp$ on $\mathcal{L}$ by specifying, for
+each $\lambda\in\mathcal{L}$ , exactly those labels $\mu\in\mathcal{L}$ for
+which $\lambda\perp\mu$ :
+
+ $\lambda$ 
+ $\{\,\mu\in\mathcal{L}:\lambda\perp\mu\,\}$ 
+
+ $B$ 
+ $\{O,H,V\}$ 
+
+ $N$ 
+ $\{A,D,O,H,V\}$ 
+
+ $A$ 
+ $\{N,D,H\}$ 
+
+ $D$ 
+ $\{N,A,V\}$ 
+
+ $O$ 
+ $\{B,N\}$ 
+
+ $H$ 
+ $\{B,N,A\}$ 
+
+ $V$ 
+ $\{B,N,D\}$ 
+
+Definition 5 (BPZ seven-family representation).
+
+A seven-family representation in a graph $G$ is a collection
+
+ $\displaystyle\mathcal{F}=\{F_{\lambda}:\lambda\in\mathcal{L}\}$ 
+
+(76)
+
+such that every $F_{\lambda}\subseteq V(G)$ is an independent set and
+ $F_{\lambda}\perp_{G}F_{\mu}$ 
+whenever
+ $\lambda\perp\mu$ .
+
+Converting a Gao gadget to a BPZ seven-family representation.
+Every Gao gadget naturally gives a BPZ seven-family representation as we describe next. Let
+ $\mathcal{G}$ be a Gao gadget as in Definition 2, with main
+independent set $I=B\dot{\cup}R$ , auxiliary-set decomposition
+ $X=X^{0}~\dot{\cup}~X^{\mathrm{H}}~\dot{\cup}~X^{\mathrm{V}}$ , and complementary
+transversals $P^{\mathrm{H}}$ and $P^{\mathrm{V}}$ . The correspondence between
+the Gao-gadget sets and the seven BPZ families is given in
+Table 2(2(a)), while
+Table 2(2(b)) records
+how the defining properties of a Gao gadget imply all eleven separation
+requirements.
+
+(a) Family correspondence.
+
+Family
+Gao set
+Size
+
+ $F_{B}$ 
+ $B$ 
+ $a-t$ 
+
+ $F_{N}$ 
+ $X^{0}$ 
+ $o$ 
+
+ $F_{A}$ 
+ $X^{\mathrm{V}}$ 
+ $v$ 
+
+ $F_{D}$ 
+ $X^{\mathrm{H}}$ 
+ $h$ 
+
+ $F_{O}$ 
+ $R$ 
+ $t$ 
+
+ $F_{H}$ 
+ $P^{\mathrm{H}}$ 
+ $t$ 
+
+ $F_{V}$ 
+ $P^{\mathrm{V}}$ 
+ $t$ 
+
+(b) Separation justifications.
+
+Required separation
+
+Gao-gadget property
+
+ $B\perp O$ 
+
+ $B$ and $R$ are disjoint subsets of the independent set $I$ .
+
+ $B\perp H,\ B\perp V$ 
+
+The private-pair property and the independence of $I$ imply that $B$ is
+separated from every private-pair endpoint; both transversals consist of
+such endpoints.
+
+ $\begin{gathered}N\perp A,\ N\perp D,\\
+A\perp D\end{gathered}$ 
+
+The sets $X^{0}$ , $X^{\mathrm{V}}$ , and $X^{\mathrm{H}}$ are disjoint subsets
+of the independent set $X$ .
+
+ $N\perp H,\ N\perp V$ 
+
+By definition, $X^{0}$ is separated from both $P^{\mathrm{H}}$ and
+ $P^{\mathrm{V}}$ .
+
+ $N\perp O$ 
+
+Every center in $R$ belongs to one of the two transversals, while $X^{0}$ is
+separated from both transversals.
+
+ $A\perp H,\ D\perp V$ 
+
+The condition
+ $X\cap N(P^{\mathrm{H}})\cap N(P^{\mathrm{V}})=\emptyset$ 
+implies that $X^{\mathrm{V}}$ is separated from $P^{\mathrm{H}}$ and that
+ $X^{\mathrm{H}}$ is separated from $P^{\mathrm{V}}$ .
+
+Table 2: Conversion of a Gao gadget into a BPZ seven-family representation.
+Part (2(a)) identifies the seven constituent sets and
+their cardinalities, while Part (2(b)) shows how
+the defining properties of a Gao gadget imply the eleven separation
+requirements of Definition 5.
+
+Each of the seven sets in
+Table 2(2(a)) is
+independent: $B$ and $R$ are subsets of the independent set $I$ ;
+ $X^{0}$ , $X^{\mathrm{H}}$ , and $X^{\mathrm{V}}$ are subsets of the independent
+set $X$ ; and the independence of $P^{\mathrm{H}}$ and $P^{\mathrm{V}}$ is
+part of the Gao-gadget definition. Together with the separation properties
+in Table 2(2(b)), this
+shows that the seven sets form a BPZ seven-family representation. For a
+seven-family representation $\mathcal{F}$ , we refer to
+ $(|F_{B}|,|F_{N}|,|F_{A}|,|F_{D}|,|F_{O}|,|F_{H}|,|F_{V}|)$ as its cardinality vector, always
+recorded in the order $(B,N,A,D,O,H,V)$ . We denote the resulting Gao-to-BPZ
+cardinality map by
+
+ $\displaystyle\Phi(a,t,s,o,h,v):=(a-t,o,v,h,t,t,t),$ 
+
+(77)
+
+where the seven entries on the right are recorded in the fixed order
+ $(B,N,A,D,O,H,V)$ .
+Thus the $A$ - and $D$ -coordinates of the seven-family cardinality vector are
+ $v$ and $h$ , respectively; equivalently,
+
+ $\displaystyle|F_{A}|=v,\qquad|F_{D}|=h.$ 
+
+(78)
+
+The BPZ labels $H$ and $V$ refer to the transversals
+ $P^{\mathrm{H}}$ and $P^{\mathrm{V}}$ , respectively, and should not be
+confused with the auxiliary sets $X^{\mathrm{H}}$ and $X^{\mathrm{V}}$ .
+
+Reversing the orientation.
+Given a Gao gadget $\mathcal{G}$ , let $\sigma\mathcal{G}$ denote the same
+gadget with its two complementary transversals interchanged:
+ $P^{\mathrm{H}}\longleftrightarrow P^{\mathrm{V}}$ .
+The main independent set, the private pairs, and the auxiliary set are left
+unchanged. Since the neutral part depends only on the union of the two
+transversal neighborhoods, $X^{0}$ is unchanged, while the two one-sided
+parts are exchanged:
+ $X^{\mathrm{H}}\longleftrightarrow X^{\mathrm{V}}$ .
+Consequently,
+
+ $\displaystyle\text{if~~}\pi(\mathcal{G})=(a,t,s,o,h,v),\text{~~then~~}\pi(\sigma\mathcal{G})=(a,t,s,o,v,h).$ 
+
+(79)
+
+Under the seven-family correspondence, reversing the orientation exchanges
+
+ $\displaystyle F_{A}$ 
+ $\displaystyle\longleftrightarrow F_{D},$ 
+ $\displaystyle F_{H}$ 
+ $\displaystyle\longleftrightarrow F_{V},$ 
+
+(80)
+
+while leaving $F_{B}$ , $F_{N}$ , and $F_{O}$ unchanged. Hence, for a seven-family
+cardinality vector recorded in the order $(B,N,A,D,O,H,V)$ ,
+
+ $\displaystyle\sigma(B,N,A,D,O,H,V)=(B,N,D,A,O,V,H).$ 
+
+(81)
+
+This is compatible with the conversion in (77). Although
+ $|F_{H}|=|F_{V}|=t$ for every representation arising from a Gao gadget, the
+underlying sets $F_{H}$ and $F_{V}$ are still interchanged by $\sigma$ .
+
+Definition 6 (Admissible combining rule).
+
+Let $m\geq 2$ . An $m$ -ary combining rule is a collection
+
+ $\displaystyle\mathcal{T}=\{T_{\lambda}:\lambda\in\mathcal{L}\},\qquad T_{\lambda}\subseteq\mathcal{L}^{m},$ 
+
+(82)
+
+where each $T_{\lambda}$ is a set of ordered $m$ -tuples of labels. The rule is
+called admissible if the following two conditions hold.
+
+(i) 
+
+For every $\lambda\in\mathcal{L}$ and every two distinct tuples
+ $(\lambda_{1},\ldots,\lambda_{m}),(\mu_{1},\ldots,\mu_{m})\in T_{\lambda}$ , there
+exists an index $i\in\{1,\ldots,m\}$ such that
+ $\lambda_{i}\perp\mu_{i}$ .
+
+(ii) 
+
+Whenever $\lambda\perp\mu$ , for every
+ $(\lambda_{1},\ldots,\lambda_{m})\in T_{\lambda}$ and
+ $(\mu_{1},\ldots,\mu_{m})\in T_{\mu}$ , there exists an index
+ $i\in\{1,\ldots,m\}$ such that $\lambda_{i}\perp\mu_{i}$ .
+
+Condition (i) ensures that each output family is independent, while
+Condition (ii) ensures that the prescribed separation relations between
+different output families are preserved.
+
+Now let
+ $\mathcal{F}^{(1)},\ldots,\mathcal{F}^{(m)}$ be seven-family representations
+in graphs $G_{1},\ldots,G_{m}$ , respectively, and let $\mathcal{T}$ be an
+admissible combining rule. The $i$ th coordinate of each tuple in
+ $T_{\lambda}$ is paired with the $i$ th input representation
+ $\mathcal{F}^{(i)}$ . For each $\lambda\in\mathcal{L}$ , define
+
+ $\displaystyle F_{\lambda}^{\mathrm{out}}=\bigcup_{(\lambda_{1},\ldots,\lambda_{m})\in T_{\lambda}}F_{\lambda_{1}}^{(1)}\times\cdots\times F_{\lambda_{m}}^{(m)}.$ 
+
+(83)
+
+Proposition 1 (BPZ generalized combining rule).
+
+The collection
+
+ $\displaystyle\mathcal{F}^{\mathrm{out}}=\{F_{\lambda}^{\mathrm{out}}:\lambda\in\mathcal{L}\}$ 
+
+(84)
+
+is a seven-family representation in
+ $G_{1}\boxtimes\cdots\boxtimes G_{m}$ . Moreover, for every
+ $\lambda\in\mathcal{L}$ ,
+
+ $\displaystyle|F_{\lambda}^{\mathrm{out}}|=\sum_{(\lambda_{1},\ldots,\lambda_{m})\in T_{\lambda}}\prod_{i=1}^{m}|F_{\lambda_{i}}^{(i)}|.$ 
+
+(85)
+
+Proof.
+
+Fix $\lambda\in\mathcal{L}$ . For every tuple
+ $(\lambda_{1},\ldots,\lambda_{m})\in T_{\lambda}$ , the Cartesian product
+
+ $\displaystyle F_{\lambda_{1}}^{(1)}\times\cdots\times F_{\lambda_{m}}^{(m)}$ 
+
+(86)
+
+is independent because each of its factors is independent. For two distinct
+tuples in $T_{\lambda}$ , Condition (i) gives a coordinate in which the
+corresponding constituent sets are separated. The two Cartesian products are
+therefore separated, and their union is independent. Hence
+ $F_{\lambda}^{\mathrm{out}}$ is independent.
+
+Now suppose that $\lambda\perp\mu$ . By Condition (ii), every Cartesian
+product contributing to $F_{\lambda}^{\mathrm{out}}$ is separated from every
+Cartesian product contributing to $F_{\mu}^{\mathrm{out}}$ . It follows that
+
+ $\displaystyle F_{\lambda}^{\mathrm{out}}\perp_{G_{1}\boxtimes\cdots\boxtimes G_{m}}F_{\mu}^{\mathrm{out}}.$ 
+
+(87)
+
+Thus all the separation relations required in
+Definition 5 are preserved, and
+ $\mathcal{F}^{\mathrm{out}}$ is a seven-family representation. Finally, the Cartesian products indexed by distinct tuples in $T_{\lambda}$ 
+are disjoint, since they are separated in at least one coordinate.
+Consequently, their cardinalities add, while the cardinality of each
+Cartesian product is the product of the cardinalities of its factors. This
+gives
+
+ $\displaystyle|F_{\lambda}^{\mathrm{out}}|=\sum_{(\lambda_{1},\ldots,\lambda_{m})\in T_{\lambda}}\prod_{i=1}^{m}|F_{\lambda_{i}}^{(i)}|.$ 
+
+(88)
+
+∎
+
+In particular, if $\mathcal{F}^{(i)}$ is a seven-family representation in
+ $G^{\boxtimes d_{i}}$ for each $i\in\{1,\ldots,m\}$ , then the resulting
+seven-family representation is in
+ $G^{\boxtimes(d_{1}+\cdots+d_{m})}$ .
+The framework is quite general, but its additional flexibility becomes more
+transparent through a few examples.
+
+To distinguish the components $T_{\lambda}$ of a generic combining rule from
+the particular rules in the BPZ repository, we denote the named admissible
+combining rules by $S_{m\alpha}$ , where $m$ records the arity. By
+Proposition 1, each such rule also induces
+a map on seven-family cardinality vectors; we use the same symbol for the
+set-level rule and its induced cardinality map. The repository also contains
+terminal codes $K_{m\alpha}$ . A terminal code differs from a combining rule in
+that it produces a single independent set rather than a new seven-family
+representation. We begin by showing that Gao’s binary product is itself a
+particular admissible combining rule.
+
+Example $2$ : Recovering Gao’s binary product as a
+special case of BPZ.
+Consider the following admissible binary combining rule, denoted by
+ $S_{2a}$ :
+
+ $\displaystyle T_{B}$ 
+ $\displaystyle=\{(B,B),(H,D),(V,A),(D,V),(A,H)\},$ 
+
+ $\displaystyle T_{N}$ 
+ $\displaystyle=\{(N,N),(A,A),(A,D),(D,A),(D,D)\},$ 
+
+ $\displaystyle T_{A}$ 
+ $\displaystyle=\{(A,N),(N,D)\},\qquad T_{D}=\{(D,N),(N,A)\},$ 
+
+ $\displaystyle T_{O}$ 
+ $\displaystyle=\{(O,N),(N,O)\},$ 
+
+ $\displaystyle T_{H}$ 
+ $\displaystyle=\{(H,N),(N,V)\},\qquad T_{V}=\{(V,N),(N,H)\}.$ 
+
+(89)
+
+Under the correspondence established above,
+
+ $\displaystyle|F_{B}^{(i)}|$ 
+ $\displaystyle=a_{i}-t_{i},$ 
+ $\displaystyle|F_{N}^{(i)}|$ 
+ $\displaystyle=o_{i},$ 
+ $\displaystyle|F_{A}^{(i)}|$ 
+ $\displaystyle=v_{i},$ 
+ $\displaystyle|F_{D}^{(i)}|$ 
+ $\displaystyle=h_{i},$ 
+
+ $\displaystyle|F_{O}^{(i)}|$ 
+ $\displaystyle=|F_{H}^{(i)}|=|F_{V}^{(i)}|=t_{i},$ 
+
+(90)
+
+the resulting cardinalities reproduce Gao’s product formulas exactly. For
+example,
+
+ $\displaystyle|F_{O}^{\mathrm{out}}|$ 
+ $\displaystyle=t_{1}o_{2}+o_{1}t_{2}=t_{12},$ 
+
+(91)
+
+ $\displaystyle|F_{N}^{\mathrm{out}}|$ 
+ $\displaystyle=o_{1}o_{2}+(h_{1}+v_{1})(h_{2}+v_{2})=o_{12},$ 
+
+(92)
+
+ $\displaystyle|F_{D}^{\mathrm{out}}|$ 
+ $\displaystyle=h_{1}o_{2}+o_{1}v_{2}=h_{12},$ 
+
+(93)
+
+ $\displaystyle|F_{A}^{\mathrm{out}}|$ 
+ $\displaystyle=v_{1}o_{2}+o_{1}h_{2}=v_{12}.$ 
+
+(94)
+
+Moreover, the main independent set of a Gao gadget satisfies
+
+ $\displaystyle I=B\dot{\cup}R=F_{B}\dot{\cup}F_{O}.$ 
+
+(95)
+
+Consequently,
+
+ $\displaystyle|F_{B}^{\mathrm{out}}|+|F_{O}^{\mathrm{out}}|$ 
+ $\displaystyle=(a_{1}-t_{1})(a_{2}-t_{2})+t_{1}s_{2}+s_{1}t_{2}$ 
+
+ $\displaystyle=a_{12}.$ 
+
+(96)
+
+Thus the ordinary product
+ $\operatorname{Gao}(\mathcal{G}_{1},\mathcal{G}_{2})[X_{1};X_{2}]$ is recovered as the
+particular admissible binary combining rule $S_{2a}$ .
+
+Object type
+
+Arity
+
+Lean-verified rules or codes
+
+Admissible combining rules
+
+ $2$ 
+
+ $S_{2a}\ (20),\qquad S_{2b}\ (17)$ 
+
+Admissible combining rules
+
+ $3$ 
+
+ $S_{3a}\ (58),\quad S_{3b}\ (45),\quad S_{3c}\ (48),\quad S_{3d}\ (46),$ 
+
+ $S_{3e}\ (53),\quad S_{3f}\ (47),\quad S_{3g}\ (47),\quad S_{3h}\ (45)$ 
+
+Terminal codes
+
+ $3$ 
+
+ $K_{3a}\ (19)$ 
+
+Terminal codes
+
+ $4$ 
+
+ $K_{4a}\ (49),\qquad K_{4b}\ (57)$ 
+
+Table 3: The admissible combining rules and terminal codes verified in the
+BPZ Lean repository [10]. The arity $(m)$ is the
+number of input seven-family representations that are combined, and the number in parentheses
+is the number of ordered words in the corresponding rule or terminal code.
+
+Example $3$ : Combining three inputs in one step.
+The BPZ framework also permits several seven-family representations
+to be combined simultaneously. Consider the admissible ternary rule
+ $S_{3a}$ , which contains $58$ ordered triples in total. Rather than reproduce
+the complete rule, consider its $O$ component:
+
+ $\displaystyle T_{O}=\{(O,A,A),(O,A,D),(O,D,A),(O,D,D)\}.$ 
+
+(97)
+
+For three seven-family representations
+ $\mathcal{F}^{(1)},\mathcal{F}^{(2)},\mathcal{F}^{(3)}$ , this component gives
+
+ $\displaystyle F_{O}^{\mathrm{out}}={}$ 
+ $\displaystyle(F_{O}^{(1)}\times F_{A}^{(2)}\times F_{A}^{(3)})\,\dot{\cup}\,(F_{O}^{(1)}\times F_{A}^{(2)}\times F_{D}^{(3)})$ 
+
+ $\displaystyle\,\dot{\cup}\,(F_{O}^{(1)}\times F_{D}^{(2)}\times F_{A}^{(3)})\,\dot{\cup}\,(F_{O}^{(1)}\times F_{D}^{(2)}\times F_{D}^{(3)}),$ 
+
+(98)
+
+and hence
+
+ $\displaystyle|F_{O}^{\mathrm{out}}|=|F_{O}^{(1)}|\bigl(|F_{A}^{(2)}|+|F_{D}^{(2)}|\bigr)\bigl(|F_{A}^{(3)}|+|F_{D}^{(3)}|\bigr).$ 
+
+(99)
+
+The remaining six output families are obtained from the corresponding
+components of $S_{3a}$ in the same manner. This illustrates the additional
+freedom of the BPZ construction: several representations may be combined in
+one step, with a separate collection of allowed tuples specified for each of
+the seven output families.
+
+The version of the BPZ Lean repository [10] used here contains the admissible
+combining rules and terminal codes summarized in
+Table 3. The number in parentheses is the total
+number of ordered words in the corresponding rule or code. All BPZ combining rules are presented in Appendix A. The specific BPZ construction for $C_{7}$ described below uses the combining
+rules $S_{2a},S_{3a},S_{3b}$ ,
+followed by the terminal code $K_{4a}$ . The remaining verified rules and
+terminal codes illustrate the substantially larger design space made
+available by the multi-gadget framework.
+
+The BPZ multi-gadget recursion for $C_{7}$ .
+
+We now specialize the preceding framework to the BPZ construction for
+ $C_{7}$  [10]. The five-dimensional base
+representation is induced by the Gao gadget
+
+ $\displaystyle\pi(\mathcal{G}_{5})=(367,8,367,322,26,19).$ 
+
+(100)
+
+Applying the map $\Phi$ in (77) gives the cardinality
+vectors associated with the two orientations of the five-dimensional base
+gadget:
+
+ $\displaystyle\mathbf{w}$ 
+ $\displaystyle:=\Phi\bigl(\pi(\mathcal{G}_{5})\bigr)=(359,322,19,26,8,8,8),$ 
+
+(101)
+
+ $\displaystyle\sigma\mathbf{w}$ 
+ $\displaystyle:=\Phi\bigl(\pi(\sigma\mathcal{G}_{5})\bigr)=(359,322,26,19,8,8,8).$ 
+
+(102)
+
+Figure 5: The BPZ multi-gadget recursion for $C_{7}$ . Starting from two
+oriented five-dimensional base representations with cardinality vectors
+ $\mathbf{w}$ and $\sigma\mathbf{w}$ , Stages $1$ – $3$ use the combining rules
+ $S_{2a}$ and $S_{3a}$ to construct intermediate representations with
+cardinality vectors $\mathbf{q}_{2}$ , $\mathbf{n}_{3}$ , $\mathbf{n}_{4}$ ,
+ $\mathbf{n}_{5}$ , $\mathbf{n}_{6}$ , $\mathbf{n}_{8}$ , and $\mathbf{n}_{11}$ . Stage $4$ 
+applies $S_{3b}$ to obtain a $125$ -dimensional representation with cardinality
+vector $\mathbf{n}_{25}$ . In Stage $5$ , the terminal code $K_{4a}$ is applied
+to four copies of this representation to produce an independent set in
+ $C_{7}^{\boxtimes 500}$ .
+
+Starting from representations with cardinality vectors $\mathbf{w}$ and
+ $\sigma\mathbf{w}$ , BPZ repeatedly apply the combining rules $S_{2a}$ and
+ $S_{3a}$ , followed by the ternary rule $S_{3b}$ . We write $\mathbf{n}_{r}$ for
+the cardinality vector of a seven-family representation constructed from $r$ 
+copies of the five-dimensional base block. The symbol $\mathbf{q}_{2}$ denotes a
+second two-block cardinality vector and is unrelated to the overlap quantities
+denoted by $q$ in Theorem 1. The ordered recursion is
+
+ $\displaystyle\mathbf{q}_{2}$ 
+ $\displaystyle=S_{2a}(\mathbf{w},\sigma\mathbf{w}),$ 
+ $\displaystyle\mathbf{n}_{3}$ 
+ $\displaystyle=S_{3a}(\mathbf{w},\mathbf{w},\mathbf{w}),$ 
+
+ $\displaystyle\mathbf{n}_{4}$ 
+ $\displaystyle=S_{3a}(\mathbf{q}_{2},\mathbf{w},\mathbf{w}),$ 
+ $\displaystyle\mathbf{n}_{5}$ 
+ $\displaystyle=S_{3a}(\mathbf{n}_{3},\mathbf{w},\mathbf{w}),$ 
+
+ $\displaystyle\mathbf{n}_{6}$ 
+ $\displaystyle=S_{3a}(\mathbf{n}_{3},\mathbf{w},\mathbf{q}_{2}),$ 
+ $\displaystyle\mathbf{n}_{8}$ 
+ $\displaystyle=S_{3a}(\mathbf{n}_{4},\mathbf{q}_{2},\mathbf{q}_{2}),$ 
+
+ $\displaystyle\mathbf{n}_{11}$ 
+ $\displaystyle=S_{3a}(\mathbf{n}_{5},\mathbf{n}_{3},\mathbf{n}_{3}),$ 
+ $\displaystyle\mathbf{n}_{25}$ 
+ $\displaystyle=S_{3b}(\mathbf{n}_{6},\mathbf{n}_{11},\mathbf{n}_{8}).$ 
+
+(103)
+
+The order of the inputs in each application is part of the construction. The
+subscript records the number of five-dimensional base blocks used:
+ $\mathbf{n}_{r}$ is the cardinality vector of a representation in
+ $C_{7}^{\boxtimes 5r}$ , while $\mathbf{q}_{2}$ is the cardinality vector of a
+representation in $C_{7}^{\boxtimes 10}$ . In particular, $\mathbf{n}_{6}$ ,
+ $\mathbf{n}_{8}$ , $\mathbf{n}_{11}$ , and $\mathbf{n}_{25}$ are realized by
+seven-family representations in $C_{7}^{\boxtimes 30}$ , $C_{7}^{\boxtimes 40}$ ,
+ $C_{7}^{\boxtimes 55}$ , and $C_{7}^{\boxtimes 125}$ , respectively. The complete
+dependency structure is shown in Fig. 5.
+
+To obtain the final independent set, BPZ apply the terminal code $K_{4a}$ to
+four copies of a seven-family representation with cardinality vector
+ $\mathbf{n}_{25}$ . The code $K_{4a}$ consists of $49$ ordered $4$ -tuples of
+labels whose corresponding Cartesian products are pairwise separated in at
+least one coordinate. Their union is therefore an independent set. Since each
+copy of the representation uses $25$ five-dimensional base blocks, the
+resulting construction uses $4\cdot 25=100$ base blocks and lies in
+ $C_{7}^{\boxtimes 500}$ . It gives the Lean-verified bound obtained by
+BPZ [10]
+
+ $\displaystyle\Theta(C_{7})\geq 3.258827985920007034526478965794221\ldots.$ 
+
+(104)
+
+The improvement by BPZ [10] over Gao’s binary
+recursion comes from the substantially larger recursive design space made
+available by the BPZ multi-gadget framework: the construction uses combining
+rules of different arities, reuses previously constructed representations of
+different dimensions, and incorporates both orientations of the
+five-dimensional base representation.
+
+4.2 Improving the BPZ Recursion via Heterogeneity
+
+Overview of our construction.
+The preceding subsection described the BPZ multi-gadget recursion for $C_{7}$ ,
+whose final $125$ -dimensional seven-family cardinality vector is
+
+ $\displaystyle\mathbf{n}_{25}=S_{3b}(\mathbf{n}_{6},\mathbf{n}_{11},\mathbf{n}_{8}),$ 
+
+(105)
+
+followed by an application of the terminal code $K_{4a}$ to four copies of a
+representation with cardinality vector $\mathbf{n}_{25}$ . As shown in Fig. 6, we retain this
+top-level architecture: the ordered block split $25=6+11+8$ , the combining
+rule $S_{3b}$ , and the terminal code $K_{4a}$ are unchanged. We instead
+construct new cardinality vectors $\widetilde{\mathbf{n}}_{6}$ ,
+ $\widetilde{\mathbf{n}}_{11}$ , and $\widetilde{\mathbf{n}}_{8}$ by applying
+Theorem 1 with explicit heterogeneous auxiliary choices.
+The finite counts used in these choices, together with the exact final
+arithmetic, are recorded in Appendix B.
+
+Theorem 2.
+
+There exists an independent set in $C_{7}^{\boxtimes 500}$ of cardinality
+
+ $\displaystyle M_{\star}={}$ 
+ $\displaystyle 339646729181174569434085175737183332253173907546511006059711$ 
+
+ $\displaystyle 525903249092770468764004403539584283592629896215203947372766$ 
+
+ $\displaystyle 811966557767583863304708327733085591599903170761021314133740$ 
+
+ $\displaystyle 610665958348235292745609889506981587295019498664860797917849$ 
+
+ $\displaystyle 96498585401881281.$ 
+
+(106)
+
+Consequently,
+
+ $\displaystyle\Theta(C_{7})$ 
+ $\displaystyle\geq M_{\star}^{1/500}$ 
+
+ $\displaystyle=3.2588326203532663091215390518104754376053875943219\ldots.$ 
+
+(107)
+
+Proof.
+
+Step $1$ : Ten- and fifteen-dimensional ingredients.
+We begin with the three oriented ten-dimensional Gao products
+
+ $\displaystyle\mathcal{G}_{10}$ 
+ $\displaystyle={\color[rgb]{1,0,0}\operatorname{Gao}}(\mathcal{G}_{5},\mathcal{G}_{5})[X_{5};X_{5}],$ 
+
+ $\displaystyle\mathcal{G}_{10}^{A}$ 
+ $\displaystyle={\color[rgb]{1,0,0}\operatorname{Gao}}(\sigma\mathcal{G}_{5},\mathcal{G}_{5})[X_{5};X_{5}],$ 
+
+ $\displaystyle\mathcal{G}_{10}^{D}$ 
+ $\displaystyle={\color[rgb]{1,0,0}\operatorname{Gao}}(\mathcal{G}_{5},\sigma\mathcal{G}_{5})[X_{5};X_{5}],$ 
+
+(108)
+
+with profiles
+
+ $\displaystyle\pi(\mathcal{G}_{10})$ 
+ $\displaystyle=(134753,5152,134689,105709,14490,14490),$ 
+
+ $\displaystyle\pi(\mathcal{G}_{10}^{A})$ 
+ $\displaystyle=(134753,5152,134689,105709,12236,16744),$ 
+
+ $\displaystyle\pi(\mathcal{G}_{10}^{D})$ 
+ $\displaystyle=(134753,5152,134689,105709,16744,12236).$ 
+
+(109)
+
+Figure 6: Schematic of the heterogeneous refinement underlying
+Theorem 2. Step 1 constructs the oriented ten- and
+fifteen-dimensional ingredients; Steps 2–4 produce the role-specific
+cardinality vectors $\widetilde{\mathbf{n}}_{6}$ ,
+ $\widetilde{\mathbf{n}}_{8}$ , and $\widetilde{\mathbf{n}}_{11}$ ; and
+Step 5 applies the unchanged BPZ rule $S_{3b}$ and terminal code $K_{4a}$ 
+to obtain an independent set in $C_{7}^{\boxtimes 500}$ . The labels $(L)$ and $(R)$ identify the first and second ordered
+inputs, respectively, of each binary product, independently of
+their vertical placement in the diagram.
+The ordered product
+arguments, auxiliary codebooks, and finite certificates are specified
+in the proof and Appendix B.
+
+The superscripts $A$ and $D$ indicate the orientations relevant to the
+corresponding BPZ coordinates. All three gadgets have the same physical
+auxiliary set $X_{10}=X_{5}\times X_{5}$ and the same neutral part $X_{10}^{0}$ .
+Let $J^{+}$ be the independent set constructed in
+Section 3.1; recall that
+
+ $\displaystyle|J^{+}|$ 
+ $\displaystyle=134753,$ 
+ $\displaystyle\left|J^{+}\setminus N(X_{10}^{0})\right|$ 
+ $\displaystyle=27488.$ 
+
+(110)
+
+We next form three ordinary and three heterogeneous fifteen-dimensional
+gadgets:
+
+ $\displaystyle\mathcal{G}_{15}^{X}$ 
+ $\displaystyle={\color[rgb]{1,0,0}\operatorname{Gao}}(\mathcal{G}_{10},\mathcal{G}_{5})[X_{10};X_{5}],$ 
+
+ $\displaystyle\mathcal{G}_{15}^{\mathrm{het}}$ 
+ $\displaystyle={\color[rgb]{0,0,1}\operatorname{HetGao}}(\mathcal{G}_{10},\mathcal{G}_{5})\bigl[(X_{10},J^{+},J^{+});X_{5}\bigr],$ 
+
+ $\displaystyle\mathcal{G}_{15}^{A,X}$ 
+ $\displaystyle={\color[rgb]{1,0,0}\operatorname{Gao}}(\mathcal{G}_{10}^{A},\mathcal{G}_{5})[X_{10};X_{5}],$ 
+
+ $\displaystyle\mathcal{G}_{15}^{A,\mathrm{het}}$ 
+ $\displaystyle={\color[rgb]{0,0,1}\operatorname{HetGao}}(\mathcal{G}_{10}^{A},\mathcal{G}_{5})\bigl[(X_{10},J^{+},X_{10});X_{5}\bigr],$ 
+
+ $\displaystyle\mathcal{G}_{15}^{D,X}$ 
+ $\displaystyle={\color[rgb]{1,0,0}\operatorname{Gao}}(\mathcal{G}_{10}^{D},\sigma\mathcal{G}_{5})[X_{10};X_{5}],$ 
+
+ $\displaystyle\mathcal{G}_{15}^{D,\mathrm{het}}$ 
+ $\displaystyle={\color[rgb]{0,0,1}\operatorname{HetGao}}(\mathcal{G}_{10}^{D},\sigma\mathcal{G}_{5})\bigl[(X_{10},X_{10},J^{+});X_{5}\bigr].$ 
+
+(111)
+
+Their profiles are
+
+ $\displaystyle\pi(\mathcal{G}_{15}^{X})$ 
+ $\displaystyle=(49495055,2504616,49430863,35342398,6674251,7414214),$ 
+
+ $\displaystyle\pi(\mathcal{G}_{15}^{\mathrm{het}})$ 
+ $\displaystyle=(49495055,2504616,49433743,35275258,6703815,7454670),$ 
+
+ $\displaystyle\pi(\mathcal{G}_{15}^{A,X})$ 
+ $\displaystyle=(49495055,2504616,49430863,35342398,5948463,8140002),$ 
+
+ $\displaystyle\pi(\mathcal{G}_{15}^{A,\mathrm{het}})$ 
+ $\displaystyle=(49495055,2504616,49432527,35303606,5948463,8180458),$ 
+
+ $\displaystyle\pi(\mathcal{G}_{15}^{D,X})$ 
+ $\displaystyle=(49495055,2504616,49430863,35342398,8140002,5948463),$ 
+
+ $\displaystyle\pi(\mathcal{G}_{15}^{D,\mathrm{het}})$ 
+ $\displaystyle=(49495055,2504616,49432527,35303606,8180458,5948463).$ 
+
+(112)
+
+The gadget $\mathcal{G}_{15}^{\mathrm{het}}$ is exactly the one constructed
+in Section 3.1; let $X_{15}$ denote its auxiliary
+set. Let $X_{15}^{X}$ denote the common physical auxiliary set of the three
+ordinary constructions, and let $X_{15}^{0,X}$ denote its neutral part. Let
+ $X_{15}^{A,\mathrm{het}}$ and $X_{15}^{D,\mathrm{het}}$ denote the auxiliary
+sets of the two oriented heterogeneous constructions. These last two are the
+same physical set, with their $\mathrm{H}$ - and $\mathrm{V}$ -parts
+interchanged.
+
+Let $J_{15}$ be the independent set defined in
+Section 3.1. Since it is an automorphic image of
+a fifteen-dimensional main code,
+
+ $\displaystyle|J_{15}|=49495055.$ 
+
+(113)
+
+The two finite counts needed below are
+
+ $\displaystyle\left|J_{15}\setminus N(X_{15}^{0,X})\right|$ 
+ $\displaystyle=12839823,$ 
+
+ $\displaystyle\left|X_{15}\setminus N(X_{15}^{0,X})\right|$ 
+ $\displaystyle=14045805.$ 
+
+(114)
+
+Their verification is included in Appendix B.
+
+Step $2$ : Construction of $\widetilde{\mathbf{n}}_{6}$ .
+Define
+
+ $\displaystyle\mathcal{G}_{30}^{(6)}={\color[rgb]{0,0,1}\operatorname{HetGao}}(\mathcal{G}_{15}^{X},\mathcal{G}_{15}^{\mathrm{het}})\bigl[(X_{15},J_{15},J_{15});X_{15}\bigr].$ 
+
+(115)
+
+The two input gadgets have the same product code, private pairs, and
+transversals, so $X_{15}$ is admissible in the $J_{0}$ position relative to
+ $\mathcal{G}_{15}^{X}$ , with
+
+ $\displaystyle(j_{0},o_{0},h_{0},v_{0})=(49433743,35275258,6703815,7454670).$ 
+
+(116)
+
+The one-sided parameters are
+
+ $\displaystyle(j_{\mathrm{H}},q_{\mathrm{H}})=(j_{\mathrm{V}},q_{\mathrm{V}})=(49495055,12839823).$ 
+
+(117)
+
+Theorem 1 gives
+
+ $\displaystyle\pi(\mathcal{G}_{30}^{(6)})=($ 
+ $\displaystyle 2455719231434017,176870111100096,2444563032022369,$ 
+
+ $\displaystyle 1426136268314719,509731462042710,508695301664940).$ 
+
+(118)
+
+Applying the map $\Phi$ from (77) gives
+
+ $\displaystyle\widetilde{\mathbf{n}}_{6}=($ 
+ $\displaystyle 2278849120333921,1426136268314719,508695301664940,$ 
+
+ $\displaystyle 509731462042710,176870111100096,$ 
+
+ $\displaystyle 176870111100096,176870111100096).$ 
+
+(119)
+
+Step $3$ : Construction of $\widetilde{\mathbf{n}}_{8}$ .
+First define
+
+ $\displaystyle\mathcal{G}_{25}^{(8)}={\color[rgb]{0,0,1}\operatorname{HetGao}}(\mathcal{G}_{15}^{A,X},\mathcal{G}_{10}^{D})\bigl[(X_{15}^{A,\mathrm{het}},J_{15},J_{15});X_{10}\bigr].$ 
+
+(120)
+
+The set $X_{15}^{A,\mathrm{het}}$ is admissible in the $J_{0}$ position
+because it is the auxiliary set of a gadget with the same product code,
+private pairs, and transversals as $\mathcal{G}_{15}^{A,X}$ , and its
+decomposition is
+
+ $\displaystyle(j_{0},o_{0},h_{0},v_{0})=(49432527,35303606,5948463,8180458).$ 
+
+(121)
+
+The resulting profile is
+
+ $\displaystyle\pi(\mathcal{G}_{25}^{(8)})=($ 
+ $\displaystyle 6682019915439,446844487240,6659829690543,$ 
+
+ $\displaystyle 4104006957194,1077319494019,1478503239330).$ 
+
+(122)
+
+Let $X_{25}^{(8)}$ denote its auxiliary set. Next define
+
+ $\displaystyle\mathcal{G}_{40}^{(8)}={\color[rgb]{0,0,1}\operatorname{HetGao}}(\mathcal{G}_{15}^{D,X},\mathcal{G}_{25}^{(8)})\bigl[(X_{15}^{D,\mathrm{het}},X_{15},J_{15});X_{25}^{(8)}\bigr].$ 
+
+(123)
+
+Relative to $\mathcal{G}_{15}^{D,X}$ , the decomposition of
+ $X_{15}^{D,\mathrm{het}}$ is
+
+ $\displaystyle(j_{0},o_{0},h_{0},v_{0})=(49432527,35303606,8180458,5948463).$ 
+
+(124)
+
+The one-sided parameters are
+
+ $\displaystyle(j_{\mathrm{H}},q_{\mathrm{H}})$ 
+ $\displaystyle=(49433743,14045805),$ 
+
+ $\displaystyle(j_{\mathrm{V}},q_{\mathrm{V}})$ 
+ $\displaystyle=(49495055,12839823).$ 
+
+(125)
+
+The resulting profile is
+
+ $\displaystyle\pi(\mathcal{G}_{40}^{(8)})=($ 
+ $\displaystyle 331761855244358723969,26071517201241409024,$ 
+
+ $\displaystyle 329305968864222045505,179001784071649220449,$ 
+
+ $\displaystyle 87767535795425989412,62536648997146835644).$ 
+
+(126)
+
+Therefore,
+
+ $\displaystyle\widetilde{\mathbf{n}}_{8}=($ 
+ $\displaystyle 305690338043117314945,179001784071649220449,$ 
+
+ $\displaystyle 62536648997146835644,87767535795425989412,$ 
+
+ $\displaystyle 26071517201241409024,26071517201241409024,26071517201241409024).$ 
+
+(127)
+
+Step $4$ : Construction of $\widetilde{\mathbf{n}}_{11}$ .
+We first construct the thirty-dimensional left gadget using the ordinary Gao
+product
+
+ $\displaystyle\mathcal{G}_{30}^{L}={\color[rgb]{1,0,0}\operatorname{Gao}}(\mathcal{G}_{15}^{A,X},\sigma\mathcal{G}_{15}^{A,\mathrm{het}})[X_{15}^{X};X_{15}^{D,\mathrm{het}}].$ 
+
+(128)
+
+Its profile is
+
+ $\displaystyle\pi(\mathcal{G}_{30}^{L})=($ 
+ $\displaystyle 2455716185820961,176941111954464,2443492469880801,$ 
+
+ $\displaystyle 1446768903083453,420235140891852,576488425905496).$ 
+
+(129)
+
+Let $X_{30}^{0,L}$ denote its neutral part.
+
+Using the same ordered pair of input gadgets, define the “sibling gadget”
+
+ $\displaystyle\widehat{\mathcal{G}}_{30}={\color[rgb]{0,0,1}\operatorname{HetGao}}(\mathcal{G}_{15}^{A,X},\sigma\mathcal{G}_{15}^{A,\mathrm{het}})\bigl[(X_{15}^{A,\mathrm{het}},J_{15},X_{15}^{X});X_{15}^{D,\mathrm{het}}\bigr].$ 
+
+(130)
+
+Its profile is
+
+ $\displaystyle\pi(\widehat{\mathcal{G}}_{30})=($ 
+ $\displaystyle 2455716185820961,176941111954464,2444076335041121,$ 
+
+ $\displaystyle 1435184942161465,420235140891852,588656251987804).$ 
+
+(131)
+
+Let $\widehat{X}_{30}$ denote its auxiliary set. Because
+ $\widehat{\mathcal{G}}_{30}$ and $\mathcal{G}_{30}^{L}$ have the same ordered
+pair of input gadgets, their product code, propagated private pairs, and
+transversals coincide. Hence $\widehat{X}_{30}$ is admissible in the $J_{0}$ 
+position relative to $\mathcal{G}_{30}^{L}$ , with
+
+ $\displaystyle(j_{0},o_{0},h_{0},v_{0})={}$ 
+ $\displaystyle(2444076335041121,1435184942161465,$ 
+
+ $\displaystyle 420235140891852,588656251987804).$ 
+
+(132)
+
+We next construct the twenty-five-dimensional right gadget:
+
+ $\displaystyle\widehat{\mathcal{G}}_{25}={\color[rgb]{0,0,1}\operatorname{HetGao}}(\mathcal{G}_{15}^{A,X},\mathcal{G}_{10}^{D})\bigl[(X_{15}^{A,\mathrm{het}},J_{15},X_{15});X_{10}\bigr].$ 
+
+(133)
+
+Its profile is
+
+ $\displaystyle\pi(\widehat{\mathcal{G}}_{25})=($ 
+ $\displaystyle 6682019915439,446844487240,6659079476911,$ 
+
+ $\displaystyle 4118763352946,1061812884635,1478503239330).$ 
+
+(134)
+
+Reverse its orientation and write
+
+ $\displaystyle\mathcal{G}_{25}^{R}$ 
+ $\displaystyle=\sigma\widehat{\mathcal{G}}_{25},$ 
+
+ $\displaystyle\pi(\mathcal{G}_{25}^{R})$ 
+ $\displaystyle=(6682019915439,446844487240,6659079476911,$ 
+
+ $\displaystyle~~~~~4118763352946,1478503239330,1061812884635).$ 
+
+(135)
+
+Let $X_{25}^{R}$ denote the auxiliary set of $\mathcal{G}_{25}^{R}$ .
+
+It remains to specify the independent set used on the two one-sided parts in
+the final heterogeneous product. Let $\mathcal{G}_{30}^{++}$ be the ordinary
+Gao product
+
+ $\displaystyle\mathcal{G}_{30}^{++}={\color[rgb]{1,0,0}\operatorname{Gao}}(\mathcal{G}_{15}^{\mathrm{het}},\mathcal{G}_{15}^{\mathrm{het}})[X_{15};X_{15}],$ 
+
+(136)
+
+and let $I_{30}^{++}$ denote its main independent set. Its size is
+
+ $\displaystyle|I_{30}^{++}|$ 
+ $\displaystyle=(49495055-2504616)^{2}+2(2504616)(49433743)$ 
+
+ $\displaystyle=2455726444728097.$ 
+
+(137)
+
+Recall the automorphism $T$ from
+Section 3.1. Apply $T$ independently to the six
+five-coordinate blocks and set
+
+ $\displaystyle J_{30}^{++}=T^{\times 6}(I_{30}^{++}).$ 
+
+(138)
+
+Then $J_{30}^{++}$ is independent and
+
+ $\displaystyle\left|J_{30}^{++}\setminus N(X_{30}^{0,L})\right|=841760069965664.$ 
+
+(139)
+
+The seven-component verification of this count is given in
+Appendix B.
+
+Finally, define
+
+ $\displaystyle\mathcal{G}_{55}={\color[rgb]{0,0,1}\operatorname{HetGao}}(\mathcal{G}_{30}^{L},\mathcal{G}_{25}^{R})\bigl[(\widehat{X}_{30},J_{30}^{++},J_{30}^{++});X_{25}^{R}\bigr].$ 
+
+(140)
+
+Its profile is
+
+ $\displaystyle\pi(\mathcal{G}_{55})=($ 
+ $\displaystyle 16478688413981213775272008847,$ 
+
+ $\displaystyle 1375259276200664518625890664,$ 
+
+ $\displaystyle 16304893524159967980117037071,$ 
+
+ $\displaystyle 8049523822718249447032963650,$ 
+
+ $\displaystyle 3444579390015851502852512947,$ 
+
+ $\displaystyle 4810790311425867030231560474).$ 
+
+(141)
+
+Reversing the orientation and applying $\Phi$ gives
+
+ $\displaystyle\widetilde{\mathbf{n}}_{11}=($ 
+ $\displaystyle 15103429137780549256646118183,$ 
+
+ $\displaystyle 8049523822718249447032963650,$ 
+
+ $\displaystyle 3444579390015851502852512947,$ 
+
+ $\displaystyle 4810790311425867030231560474,$ 
+
+ $\displaystyle 1375259276200664518625890664,$ 
+
+ $\displaystyle 1375259276200664518625890664,$ 
+
+ $\displaystyle 1375259276200664518625890664).$ 
+
+(142)
+
+Step $5$ : Final combinations.
+We retain the ordered top-level BPZ rule and replace only its three inputs:
+
+ $\displaystyle\widetilde{\mathbf{n}}_{25}=S_{3b}(\widetilde{\mathbf{n}}_{6},\widetilde{\mathbf{n}}_{11},\widetilde{\mathbf{n}}_{8}).$ 
+
+(143)
+
+By Proposition 1,
+ $\widetilde{\mathbf{n}}_{25}$ is the cardinality vector of a seven-family
+representation in $C_{7}^{\boxtimes 125}$ . Its exact entries are recorded in
+Appendix B.4. Finally, apply the unchanged BPZ
+terminal code $K_{4a}$ to four copies of this representation. The resulting
+independent set lies in $C_{7}^{\boxtimes 500}$ , and the exact terminal-code
+cardinality formula gives $M_{\star}$ as stated in
+Theorem 2. This proves the theorem.
+∎
+
+The new bound strictly improves the BPZ [10] value:
+
+ $\displaystyle\underbrace{3.258827985920007034526478965794221\ldots}_{\text{BPZ}~~\cite[cite]{[\@@bibref{}{BuysPolakZuiddamGitHub2026}{}{}]}~\text{lower bound}}
+
+(144)
+
+The gain in the normalized lower bound is
+ $4.634433259274595060086\ldots\times 10^{-6}$ .
+
+Remark 4 (Intuition behind the construction).
+
+The improvement leaves the top-level BPZ split, the rule $S_{3b}$ ,
+and the terminal code $K_{4a}$ unchanged. Rather than replacing
+every ordinary gadget by a heterogeneous one, the construction
+uses them for complementary purposes. For example, Step 2 uses
+ $\mathcal{G}_{15}^{X}$ as the left gadget but takes $J_{0}=X_{15}$ 
+from $\mathcal{G}_{15}^{\mathrm{het}}$ , which shares its transversals.
+The ordinary gadget has a smaller auxiliary set but a larger
+neutral part, trading some main-code words for more private pairs
+in the next product. Theorem 1 then allows the
+heterogeneous choice of $J_{0}$ to modify the output auxiliary
+structure without changing that product code or its private pairs.
+
+Since $S_{3b}$ uses the constituent families differently in its
+three ordered input positions, the branches can benefit from
+different auxiliary distributions and orientations. The guiding
+principle is therefore to choose intermediate profiles that work
+better together in the final composition, rather than maximize
+any single intermediate parameter.
+
+5 Concluding Remarks and Open Problems
+
+This paper developed a heterogeneous refinement of recent recursive
+constructions for lower-bounding zero-error Shannon capacity. Starting from
+Gao’s binary product construction, we showed that the auxiliary structure
+propagated by a gadget need not be chosen uniformly across all parts of the
+product. Allowing different independent sets to be used whenever the required
+separation conditions permit leads to a strictly richer class of recursive
+constructions. Even when such a heterogeneous choice does not improve the
+size of the independent set immediately, it can produce a more useful
+intermediate structure and thereby lead to a larger independent set at a
+later stage of the recursion.
+We then used this principle within the more general BPZ framework to construct
+role-specific intermediate representations for different positions in the
+recursion. Retaining the top-level BPZ split, combining rule, and terminal
+code, we obtained an independent set in $C_{7}^{\boxtimes 500}$ and the improved
+lower bound
+ $\Theta(C_{7})\geq 3.25883262\ldots$ .
+More broadly, these results suggest that recursive zero-error constructions
+should not be optimized solely according to the size of the independent set
+produced at each intermediate stage. Intermediate structures with the same
+dimension and current main-code size can have different downstream value
+because of the additional structure they carry. Recursive construction should
+therefore be viewed as a structured, multi-objective optimization problem
+rather than as a sequence of locally optimal choices.
+
+Several directions appear particularly natural. First, the space of
+heterogeneous codebooks, orientations, and recursive product trees has so far
+been explored only sparsely. A systematic search should retain multiple
+intermediate profiles, rather than only the construction with the largest
+current code, and evaluate them according to their possible downstream roles.
+More generally, one may jointly optimize the heterogeneous constructions,
+BPZ combining rules, and terminal codes rather than keeping the top-level
+architecture fixed. Second, a genuinely two-sided extension of
+Theorem 1 would allow both coordinates to vary (see Remark 3), but would
+require additional compatibility conditions ensuring that every pair of
+product blocks is separated in at least one coordinate. Third, it is natural
+to investigate whether the same principles improve lower bounds for other
+odd cycles and, more broadly, for other graphs whose Shannon capacities
+remain unknown.
+
+Finally, the recent progress on this problem reinforces the value of
+zero-error Shannon capacity as a benchmark for AI-assisted mathematical
+discovery. The target is precise, and every claimed improvement must come with a construction that can be checked independently. The real value, however, may lie less in the extra digits than in the ideas, search methods, and verification tools developed along the way.
+
+Code and Reproducibility
+
+Code and machine-readable certificates for reproducing the constructions
+and numerical bounds in this paper are available in the
+accompanying repository [12]. These materials include
+the finite neighborhood checks, recursive propagation routines, and
+exact-arithmetic computations supporting the reported bounds. The
+certificate data and final arithmetic for Theorem 2 are
+recorded in Appendix B.
+
+Disclosure of AI Use
+
+The author used large language models, including ChatGPT and Claude,
+to explore mathematical ideas and candidate constructions, develop and
+check proofs, implement computational searches and verification scripts,
+and refine the manuscript. The mathematical claims are supported by the
+proofs and finite computations presented in the paper. The author takes
+full responsibility for the results and their presentation.
+
+References
+
+[1]
+C. E. Shannon (1956)
+
+The zero error capacity of a noisy channel.
+
+IRE Transactions on Information Theory 2 (3), pp. 8–19.
+
+External Links: Document
+
+Cited by: §1,
+§1,
+§2.1.
+
+[2]
+L. Lovász (1979)
+
+On the Shannon capacity of a graph.
+
+IEEE Transactions on Information Theory 25 (1), pp. 1–7.
+
+External Links: Document
+
+Cited by: §1,
+§2.1.
+
+[3]
+L. D. Baumert, R. J. McEliece, E. Rodemich, H. C. Rumsey, R. P. Stanley, and H. Taylor (1971)
+
+A combinatorial packing problem.
+
+In Computers in Algebra and Number Theory,
+
+SIAM–AMS Proceedings, Vol. 4, pp. 97–108.
+
+Cited by: §1,
+Table 1,
+§2.3.
+
+[4]
+A. Vesel and J. Žerovnik (2002)
+
+Improved lower bound on the Shannon capacity of $C_{7}$ .
+
+Information Processing Letters 81 (5), pp. 277–282.
+
+External Links: Document
+
+Cited by: §1,
+Table 1,
+§2.3.
+
+[5]
+K. A. Mathew and P. R. J. Östergård (2017)
+
+New lower bounds for the Shannon capacity of odd cycles.
+
+Designs, Codes and Cryptography 84 (1–2), pp. 13–22.
+
+External Links: Document
+
+Cited by: §1,
+Table 1,
+§2.3.
+
+[6]
+S. C. Polak and A. Schrijver (2019)
+
+New lower bound on the Shannon capacity of $C_{7}$ from circular graphs.
+
+Information Processing Letters 143, pp. 37–40.
+
+External Links: Document
+
+Cited by: §1,
+Table 1,
+§2.3,
+§2.4.1,
+§2.4.
+
+[7]
+N. Itty, C. D. Rosin, C. Carstensen, and D. Reichman (2026)
+
+Improved lower bounds for the Shannon capacity of odd cycles.
+
+External Links: 2607.21517,
+Link
+
+Cited by: §1,
+§1,
+§1,
+Table 1,
+§2.4.1,
+§2.4.1,
+§2.4.1,
+§2.4.
+
+[8]
+Y. Gao (2026)
+
+A recursive construction improving the lower bound on the Shannon capacity of $C_{7}$ .
+
+External Links: 2607.27869,
+Link
+
+Cited by: §1,
+§1,
+§1,
+§1,
+Table 1,
+§2.4.1,
+Figure 4,
+Figure 4,
+§3.1,
+Lemma 1.
+
+[9]
+P. Buys, S. Polak, and J. Zuiddam (2026)
+
+Lean-verified lower bounds for the Shannon capacity of odd cycles.
+
+External Links: 2607.29681,
+Link
+
+Cited by: §1,
+§1,
+§1,
+§1,
+Table 1,
+§2.4.1,
+Figure 4,
+Figure 4,
+§3.1,
+§3.1.
+
+[10]
+P. Buys, S. Polak, and J. Zuiddam (2026)
+
+Lean-verified lower bounds for the Shannon capacity of odd cycles.
+
+Note: GitHub repositoryLean 4 formalization with updated bounds beyond the
+first arXiv version; commit
+aa21eeb12b75b0413d3fa9fb4208b5d0bf2c4d65.
+
+[Online]: 
+https://github.com/spectra-research/shannon-capacity-lean
+
+Cited by: Appendix A,
+§B.5,
+§1,
+§1,
+§1,
+Table 1,
+§3.1,
+§4.1,
+§4.1,
+§4.1,
+§4.1,
+§4.1,
+§4.2,
+Table 3,
+Table 3,
+§4.
+
+[11]
+B. Romera-Paredes, M. Barekatain, A. Novikov, M. Balog, M. P. Kumar, E. Dupont, F. J. R. Ruiz, J. S. Ellenberg, P. Wang, O. Fawzi, P. Kohli, and A. Fawzi (2024)
+
+Mathematical discoveries from program search with large language models.
+
+Nature 625 (7995), pp. 468–475.
+
+External Links: Document
+
+Cited by: §1.
+
+[12]
+R. Tandon (2026)
+
+Code and certificates for Strengthening Recursive Constructions for Zero-Error Shannon Capacity.
+
+Note: GitHub repository
+[Online]: 
+https://github.com/tandonravi/C7-Shannon-Capacity-Heterogeneous-Recursion
+
+Cited by: §B.5,
+Code and Reproducibility.
+
+Appendix A BPZ Combining Rules and Terminal Codes
+
+This appendix records the complete finite rule library used in the BPZ
+multi-gadget framework. The label set is
+
+ $\displaystyle\mathcal{L}=\{B,N,A,D,O,H,V\},$ 
+
+(145)
+
+and tuple coordinates are ordered according to the input representations.
+For a named combining rule $S_{m\alpha}$ , we write
+ $T_{\lambda}^{(m\alpha)}\subseteq\mathcal{L}^{m}$ for its component associated
+with the output label $\lambda\in\mathcal{L}$ . For a terminal code
+ $K_{m\alpha}$ , the displayed set is the corresponding subset of
+ $\mathcal{L}^{m}$ .
+
+The lists below are transcribed from the files
+
+ShannonBounds/Substitutions.lean,
+  ShannonBounds/TerminalCodes.lean,
+
+at commit
+
+aa21eeb12b75b0413d3fa9fb4208b5d0bf2c4d65
+
+of the BPZ Lean repository [10]. Their total
+word counts are, respectively,
+
+ $\displaystyle 20,17,58,45,48,46,53,47,47,45$ 
+
+(146)
+
+for $S_{2a},S_{2b},S_{3a},\ldots,S_{3h}$ , and
+
+ $\displaystyle 19,49,57$ 
+
+(147)
+
+for $K_{3a},K_{4a},K_{4b}$ . Admissibility of the combining rules and
+pairwise separation of the terminal codes are verified in the cited Lean
+source.
+
+A.1 Binary combining rules
+
+A.1.1 The rule $S_{2a}$ (20 words)
+
+Output
+
+Ordered input words
+
+ $T_{B}^{(2a)}$ 
+
+ $(B,B),\allowbreak\;(H,D),\allowbreak\;(V,A),\allowbreak\;(D,V),\allowbreak\;(A,H)$ 
+
+ $T_{N}^{(2a)}$ 
+
+ $(N,N),\allowbreak\;(A,A),\allowbreak\;(A,D),\allowbreak\;(D,A),\allowbreak\;(D,D)$ 
+
+ $T_{A}^{(2a)}$ 
+
+ $(A,N),\allowbreak\;(N,D)$ 
+
+ $T_{D}^{(2a)}$ 
+
+ $(D,N),\allowbreak\;(N,A)$ 
+
+ $T_{O}^{(2a)}$ 
+
+ $(O,N),\allowbreak\;(N,O)$ 
+
+ $T_{H}^{(2a)}$ 
+
+ $(H,N),\allowbreak\;(N,V)$ 
+
+ $T_{V}^{(2a)}$ 
+
+ $(V,N),\allowbreak\;(N,H)$ 
+
+A.1.2 The rule $S_{2b}$ (17 words)
+
+Output
+
+Ordered input words
+
+ $T_{B}^{(2b)}$ 
+
+ $(A,V),\allowbreak\;(B,B),\allowbreak\;(D,H)$ 
+
+ $T_{N}^{(2b)}$ 
+
+ $(A,A),\allowbreak\;(N,N)$ 
+
+ $T_{A}^{(2b)}$ 
+
+ $(A,N),\allowbreak\;(B,D),\allowbreak\;(D,V),\allowbreak\;(V,H)$ 
+
+ $T_{D}^{(2b)}$ 
+
+ $(D,N),\allowbreak\;(N,A)$ 
+
+ $T_{O}^{(2b)}$ 
+
+ $\varnothing$ 
+
+ $T_{H}^{(2b)}$ 
+
+ $(H,B),\allowbreak\;(N,V)$ 
+
+ $T_{V}^{(2b)}$ 
+
+ $(H,A),\allowbreak\;(N,H),\allowbreak\;(V,D),\allowbreak\;(V,N)$ 
+
+A.2 Ternary combining rules
+
+A.2.1 The rule $S_{3a}$ (58 words)
+
+Output
+
+Ordered input words
+
+ $T_{B}^{(3a)}$ 
+
+ $(A,H,N),\allowbreak\;(A,N,V),\allowbreak\;(B,A,H),\allowbreak\;(B,B,B),\allowbreak\;(B,D,V),\allowbreak\;(B,H,D),\allowbreak\;(B,V,A),\allowbreak\;(D,N,H),\allowbreak\;(D,V,N),\allowbreak\;(H,D,N),\allowbreak\;(H,N,A),\allowbreak\;(V,A,N),\allowbreak\;(V,N,D)$ 
+
+ $T_{N}^{(3a)}$ 
+
+ $(A,A,N),\allowbreak\;(A,D,N),\allowbreak\;(A,N,A),\allowbreak\;(A,N,D),\allowbreak\;(D,A,N),\allowbreak\;(D,D,N),\allowbreak\;(D,N,A),\allowbreak\;(D,N,D),\allowbreak\;(N,A,A),\allowbreak\;(N,A,D),\allowbreak\;(N,D,A),\allowbreak\;(N,D,D),\allowbreak\;(N,N,N)$ 
+
+ $T_{A}^{(3a)}$ 
+
+ $(A,A,A),\allowbreak\;(A,A,D),\allowbreak\;(A,D,A),\allowbreak\;(A,D,D),\allowbreak\;(A,N,N),\allowbreak\;(N,A,N),\allowbreak\;(N,N,A)$ 
+
+ $T_{D}^{(3a)}$ 
+
+ $(D,A,A),\allowbreak\;(D,A,D),\allowbreak\;(D,D,A),\allowbreak\;(D,D,D),\allowbreak\;(D,N,N),\allowbreak\;(N,D,N),\allowbreak\;(N,N,D)$ 
+
+ $T_{O}^{(3a)}$ 
+
+ $(O,A,A),\allowbreak\;(O,A,D),\allowbreak\;(O,D,A),\allowbreak\;(O,D,D)$ 
+
+ $T_{H}^{(3a)}$ 
+
+ $(H,A,A),\allowbreak\;(H,A,D),\allowbreak\;(H,D,A),\allowbreak\;(H,D,D),\allowbreak\;(H,N,N),\allowbreak\;(N,H,N),\allowbreak\;(N,N,H)$ 
+
+ $T_{V}^{(3a)}$ 
+
+ $(N,N,V),\allowbreak\;(N,V,N),\allowbreak\;(V,A,A),\allowbreak\;(V,A,D),\allowbreak\;(V,D,A),\allowbreak\;(V,D,D),\allowbreak\;(V,N,N)$ 
+
+A.2.2 The rule $S_{3b}$ (45 words)
+
+Output
+
+Ordered input words
+
+ $T_{B}^{(3b)}$ 
+
+ $(B,B,B),\allowbreak\;(B,H,A),\allowbreak\;(N,A,V),\allowbreak\;(N,D,H),\allowbreak\;(N,V,D),\allowbreak\;(A,B,H),\allowbreak\;(A,H,N),\allowbreak\;(A,H,D),\allowbreak\;(D,B,V),\allowbreak\;(D,V,N),\allowbreak\;(D,V,D),\allowbreak\;(H,N,D),\allowbreak\;(H,D,N),\allowbreak\;(H,D,D),\allowbreak\;(V,N,A),\allowbreak\;(V,A,B),\allowbreak\;(V,D,A)$ 
+
+ $T_{N}^{(3b)}$ 
+
+ $(B,V,D),\allowbreak\;(N,N,N),\allowbreak\;(N,V,A),\allowbreak\;(A,N,H),\allowbreak\;(A,D,H),\allowbreak\;(A,H,N),\allowbreak\;(D,N,V),\allowbreak\;(D,D,H),\allowbreak\;(D,H,N),\allowbreak\;(H,V,D)$ 
+
+ $T_{A}^{(3b)}$ 
+
+ $(N,B,A),\allowbreak\;(N,A,N),\allowbreak\;(A,B,B),\allowbreak\;(A,A,V),\allowbreak\;(A,H,A)$ 
+
+ $T_{D}^{(3b)}$ 
+
+ $(N,B,D),\allowbreak\;(N,D,N),\allowbreak\;(D,B,B),\allowbreak\;(D,A,V),\allowbreak\;(D,H,A)$ 
+
+ $T_{O}^{(3b)}$ 
+
+ $\varnothing$ 
+
+ $T_{H}^{(3b)}$ 
+
+ $(N,N,H),\allowbreak\;(N,H,N),\allowbreak\;(H,N,N),\allowbreak\;(H,V,V)$ 
+
+ $T_{V}^{(3b)}$ 
+
+ $(N,N,V),\allowbreak\;(N,V,N),\allowbreak\;(V,N,N),\allowbreak\;(V,V,V)$ 
+
+A.2.3 The rule $S_{3c}$ (48 words)
+
+Output
+
+Ordered input words
+
+ $T_{B}^{(3c)}$ 
+
+ $(A,B,V),\allowbreak\;(A,H,H),\allowbreak\;(A,V,A),\allowbreak\;(B,B,B),\allowbreak\;(D,A,H),\allowbreak\;(D,H,A),\allowbreak\;(D,N,H),\allowbreak\;(H,A,A),\allowbreak\;(H,A,N),\allowbreak\;(H,H,H),\allowbreak\;(N,H,D),\allowbreak\;(N,V,A),\allowbreak\;(V,A,D),\allowbreak\;(V,D,B)$ 
+
+ $T_{N}^{(3c)}$ 
+
+ $(A,A,D),\allowbreak\;(A,D,A),\allowbreak\;(B,H,D),\allowbreak\;(D,A,B),\allowbreak\;(D,B,H),\allowbreak\;(H,H,A),\allowbreak\;(H,V,H),\allowbreak\;(N,N,N),\allowbreak\;(V,A,A),\allowbreak\;(V,D,H)$ 
+
+ $T_{A}^{(3c)}$ 
+
+ $(A,B,N),\allowbreak\;(A,N,D),\allowbreak\;(B,N,A),\allowbreak\;(B,V,V),\allowbreak\;(H,D,N),\allowbreak\;(N,A,B),\allowbreak\;(N,D,A),\allowbreak\;(V,N,V),\allowbreak\;(V,V,N)$ 
+
+ $T_{D}^{(3c)}$ 
+
+ $(D,N,N),\allowbreak\;(N,D,N),\allowbreak\;(N,N,D)$ 
+
+ $T_{O}^{(3c)}$ 
+
+ $\varnothing$ 
+
+ $T_{H}^{(3c)}$ 
+
+ $(B,H,N),\allowbreak\;(H,N,B),\allowbreak\;(N,B,H)$ 
+
+ $T_{V}^{(3c)}$ 
+
+ $(A,V,N),\allowbreak\;(D,H,N),\allowbreak\;(H,N,A),\allowbreak\;(N,A,H),\allowbreak\;(N,D,V),\allowbreak\;(N,N,V),\allowbreak\;(N,V,N),\allowbreak\;(V,N,D),\allowbreak\;(V,N,N)$ 
+
+A.2.4 The rule $S_{3d}$ (46 words)
+
+Output
+
+Ordered input words
+
+ $T_{B}^{(3d)}$ 
+
+ $(A,B,V),\allowbreak\;(B,B,B),\allowbreak\;(B,H,D),\allowbreak\;(B,V,A),\allowbreak\;(D,A,H),\allowbreak\;(D,D,V),\allowbreak\;(D,N,H),\allowbreak\;(H,A,A),\allowbreak\;(H,A,N),\allowbreak\;(V,A,D),\allowbreak\;(V,D,N),\allowbreak\;(V,H,A),\allowbreak\;(V,H,H)$ 
+
+ $T_{N}^{(3d)}$ 
+
+ $(A,A,D),\allowbreak\;(B,H,D),\allowbreak\;(D,A,B),\allowbreak\;(D,B,H),\allowbreak\;(H,V,H),\allowbreak\;(N,N,N),\allowbreak\;(V,A,A),\allowbreak\;(V,D,H),\allowbreak\;(V,H,A)$ 
+
+ $T_{A}^{(3d)}$ 
+
+ $(A,B,N),\allowbreak\;(A,N,D),\allowbreak\;(B,D,A),\allowbreak\;(B,N,A),\allowbreak\;(B,V,V),\allowbreak\;(H,D,N),\allowbreak\;(N,A,B),\allowbreak\;(V,N,V),\allowbreak\;(V,V,N)$ 
+
+ $T_{D}^{(3d)}$ 
+
+ $(D,N,N),\allowbreak\;(N,D,N),\allowbreak\;(N,N,D)$ 
+
+ $T_{O}^{(3d)}$ 
+
+ $\varnothing$ 
+
+ $T_{H}^{(3d)}$ 
+
+ $(B,H,N),\allowbreak\;(H,N,B),\allowbreak\;(N,B,H)$ 
+
+ $T_{V}^{(3d)}$ 
+
+ $(A,V,N),\allowbreak\;(D,H,N),\allowbreak\;(H,N,A),\allowbreak\;(N,A,H),\allowbreak\;(N,D,V),\allowbreak\;(N,N,V),\allowbreak\;(N,V,N),\allowbreak\;(V,N,D),\allowbreak\;(V,N,N)$ 
+
+A.2.5 The rule $S_{3e}$ (53 words)
+
+Output
+
+Ordered input words
+
+ $T_{B}^{(3e)}$ 
+
+ $(A,H,N),\allowbreak\;(B,A,H),\allowbreak\;(B,B,B),\allowbreak\;(B,D,V),\allowbreak\;(B,H,D),\allowbreak\;(B,V,A),\allowbreak\;(D,V,N),\allowbreak\;(H,D,N),\allowbreak\;(H,N,A),\allowbreak\;(V,A,N),\allowbreak\;(V,N,D)$ 
+
+ $T_{N}^{(3e)}$ 
+
+ $(A,A,N),\allowbreak\;(A,H,N),\allowbreak\;(D,A,N),\allowbreak\;(D,D,N),\allowbreak\;(H,N,A),\allowbreak\;(N,A,A),\allowbreak\;(N,A,D),\allowbreak\;(N,D,A),\allowbreak\;(N,D,D),\allowbreak\;(N,N,N)$ 
+
+ $T_{A}^{(3e)}$ 
+
+ $(A,A,A),\allowbreak\;(A,A,D),\allowbreak\;(A,D,A),\allowbreak\;(A,D,D),\allowbreak\;(A,N,N),\allowbreak\;(B,N,A),\allowbreak\;(H,N,D),\allowbreak\;(N,A,N)$ 
+
+ $T_{D}^{(3e)}$ 
+
+ $(A,N,D),\allowbreak\;(D,A,A),\allowbreak\;(D,A,D),\allowbreak\;(D,D,A),\allowbreak\;(D,D,D),\allowbreak\;(D,N,N),\allowbreak\;(N,D,N),\allowbreak\;(N,N,D)$ 
+
+ $T_{O}^{(3e)}$ 
+
+ $\varnothing$ 
+
+ $T_{H}^{(3e)}$ 
+
+ $(B,N,H),\allowbreak\;(H,A,A),\allowbreak\;(H,A,D),\allowbreak\;(H,D,D),\allowbreak\;(H,H,A),\allowbreak\;(H,N,N),\allowbreak\;(N,H,N)$ 
+
+ $T_{V}^{(3e)}$ 
+
+ $(A,N,V),\allowbreak\;(D,N,H),\allowbreak\;(N,N,V),\allowbreak\;(N,V,N),\allowbreak\;(V,A,A),\allowbreak\;(V,A,D),\allowbreak\;(V,D,A),\allowbreak\;(V,D,D),\allowbreak\;(V,N,N)$ 
+
+A.2.6 The rule $S_{3f}$ (47 words)
+
+Output
+
+Ordered input words
+
+ $T_{B}^{(3f)}$ 
+
+ $(A,H,D),\allowbreak\;(A,H,N),\allowbreak\;(B,A,H),\allowbreak\;(B,B,B),\allowbreak\;(B,D,V),\allowbreak\;(B,V,A),\allowbreak\;(H,D,B),\allowbreak\;(H,H,H),\allowbreak\;(H,N,A),\allowbreak\;(N,H,D),\allowbreak\;(V,N,D)$ 
+
+ $T_{N}^{(3f)}$ 
+
+ $(A,H,B),\allowbreak\;(B,H,H),\allowbreak\;(D,H,A),\allowbreak\;(H,D,D),\allowbreak\;(H,N,A),\allowbreak\;(N,A,A),\allowbreak\;(N,A,H),\allowbreak\;(N,H,A),\allowbreak\;(N,N,N),\allowbreak\;(V,H,V)$ 
+
+ $T_{A}^{(3f)}$ 
+
+ $(A,A,A),\allowbreak\;(A,A,H),\allowbreak\;(A,B,N),\allowbreak\;(B,N,A),\allowbreak\;(H,H,N),\allowbreak\;(H,N,H),\allowbreak\;(N,A,N)$ 
+
+ $T_{D}^{(3f)}$ 
+
+ $(A,N,D),\allowbreak\;(D,A,A),\allowbreak\;(D,A,D),\allowbreak\;(D,B,N),\allowbreak\;(N,D,N),\allowbreak\;(N,N,D)$ 
+
+ $T_{O}^{(3f)}$ 
+
+ $\varnothing$ 
+
+ $T_{H}^{(3f)}$ 
+
+ $(B,N,H),\allowbreak\;(H,A,B),\allowbreak\;(H,A,V),\allowbreak\;(H,N,N),\allowbreak\;(N,H,N)$ 
+
+ $T_{V}^{(3f)}$ 
+
+ $(A,N,V),\allowbreak\;(D,N,H),\allowbreak\;(D,V,N),\allowbreak\;(N,N,V),\allowbreak\;(N,V,N),\allowbreak\;(V,A,B),\allowbreak\;(V,A,V),\allowbreak\;(V,N,N)$ 
+
+A.2.7 The rule $S_{3g}$ (47 words)
+
+Output
+
+Ordered input words
+
+ $T_{B}^{(3g)}$ 
+
+ $(A,H,N),\allowbreak\;(B,A,H),\allowbreak\;(B,B,B),\allowbreak\;(B,D,V),\allowbreak\;(B,H,D),\allowbreak\;(B,V,A),\allowbreak\;(H,D,N),\allowbreak\;(H,N,A),\allowbreak\;(V,H,A),\allowbreak\;(V,H,H),\allowbreak\;(V,N,D)$ 
+
+ $T_{N}^{(3g)}$ 
+
+ $(A,H,B),\allowbreak\;(B,H,H),\allowbreak\;(D,H,A),\allowbreak\;(H,D,D),\allowbreak\;(H,N,A),\allowbreak\;(N,A,A),\allowbreak\;(N,A,H),\allowbreak\;(N,H,A),\allowbreak\;(N,N,N),\allowbreak\;(V,H,V)$ 
+
+ $T_{A}^{(3g)}$ 
+
+ $(A,A,A),\allowbreak\;(A,A,H),\allowbreak\;(A,B,N),\allowbreak\;(B,N,A),\allowbreak\;(H,H,N),\allowbreak\;(H,N,H),\allowbreak\;(N,A,N)$ 
+
+ $T_{D}^{(3g)}$ 
+
+ $(A,N,D),\allowbreak\;(D,A,A),\allowbreak\;(D,A,H),\allowbreak\;(D,B,N),\allowbreak\;(N,D,N),\allowbreak\;(N,N,D)$ 
+
+ $T_{O}^{(3g)}$ 
+
+ $\varnothing$ 
+
+ $T_{H}^{(3g)}$ 
+
+ $(B,N,H),\allowbreak\;(H,A,B),\allowbreak\;(H,A,V),\allowbreak\;(H,N,N),\allowbreak\;(N,H,N)$ 
+
+ $T_{V}^{(3g)}$ 
+
+ $(A,N,V),\allowbreak\;(D,N,H),\allowbreak\;(D,V,N),\allowbreak\;(N,N,V),\allowbreak\;(N,V,N),\allowbreak\;(V,A,B),\allowbreak\;(V,A,V),\allowbreak\;(V,N,N)$ 
+
+A.2.8 The rule $S_{3h}$ (45 words)
+
+Output
+
+Ordered input words
+
+ $T_{B}^{(3h)}$ 
+
+ $(B,B,B),\allowbreak\;(B,H,A),\allowbreak\;(N,A,V),\allowbreak\;(N,D,H),\allowbreak\;(N,V,D),\allowbreak\;(A,B,H),\allowbreak\;(A,H,N),\allowbreak\;(A,H,D),\allowbreak\;(D,B,V),\allowbreak\;(D,V,N),\allowbreak\;(D,V,D),\allowbreak\;(H,N,D),\allowbreak\;(H,D,N),\allowbreak\;(H,D,D),\allowbreak\;(V,N,A),\allowbreak\;(V,A,B),\allowbreak\;(V,D,A)$ 
+
+ $T_{N}^{(3h)}$ 
+
+ $(B,V,D),\allowbreak\;(N,N,N),\allowbreak\;(N,V,A),\allowbreak\;(A,N,H),\allowbreak\;(A,D,H),\allowbreak\;(A,H,N),\allowbreak\;(D,N,V),\allowbreak\;(D,D,H),\allowbreak\;(D,H,N),\allowbreak\;(H,V,D)$ 
+
+ $T_{A}^{(3h)}$ 
+
+ $(N,B,D),\allowbreak\;(N,D,N),\allowbreak\;(D,B,B),\allowbreak\;(D,A,V),\allowbreak\;(D,H,A)$ 
+
+ $T_{D}^{(3h)}$ 
+
+ $(N,B,A),\allowbreak\;(N,A,N),\allowbreak\;(A,B,B),\allowbreak\;(A,A,V),\allowbreak\;(A,H,A)$ 
+
+ $T_{O}^{(3h)}$ 
+
+ $\varnothing$ 
+
+ $T_{H}^{(3h)}$ 
+
+ $(N,N,V),\allowbreak\;(N,V,N),\allowbreak\;(V,N,N),\allowbreak\;(V,V,V)$ 
+
+ $T_{V}^{(3h)}$ 
+
+ $(N,N,H),\allowbreak\;(N,H,N),\allowbreak\;(H,N,N),\allowbreak\;(H,V,V)$ 
+
+A.3 Terminal codes
+
+A.3.1 The terminal code $K_{3a}$ (19 words)
+
+ $(A,B,V)$ 
+ $(A,H,N)$ 
+ $(A,V,H)$ 
+
+ $(B,A,B)$ 
+ $(B,D,D)$ 
+ $(B,H,A)$ 
+
+ $(B,N,B)$ 
+ $(D,A,H)$ 
+ $(D,D,N)$ 
+
+ $(D,N,H)$ 
+ $(H,B,A)$ 
+ $(H,H,H)$ 
+
+ $(H,V,N)$ 
+ $(N,B,V)$ 
+ $(N,H,N)$ 
+
+ $(N,V,H)$ 
+ $(V,B,D)$ 
+ $(V,B,N)$ 
+
+ $(V,V,A)$ 
+
+A.3.2 The terminal code $K_{4a}$ (49 words)
+
+ $(B,B,B,B)$ 
+ $(B,N,V,B)$ 
+ $(B,A,H,B)$ 
+
+ $(B,D,V,B)$ 
+ $(B,H,N,B)$ 
+ $(B,H,D,B)$ 
+
+ $(B,V,A,B)$ 
+ $(N,B,B,V)$ 
+ $(N,N,V,H)$ 
+
+ $(N,A,V,H)$ 
+ $(N,D,H,H)$ 
+ $(N,H,N,H)$ 
+
+ $(N,H,A,H)$ 
+ $(N,V,D,V)$ 
+ $(A,B,B,V)$ 
+
+ $(A,N,H,H)$ 
+ $(A,A,V,H)$ 
+ $(A,D,H,H)$ 
+
+ $(A,H,A,H)$ 
+ $(A,V,N,H)$ 
+ $(A,V,D,H)$ 
+
+ $(D,B,B,H)$ 
+ $(D,N,V,V)$ 
+ $(D,A,V,V)$ 
+
+ $(D,D,H,V)$ 
+ $(D,H,N,V)$ 
+ $(D,H,A,V)$ 
+
+ $(D,V,D,V)$ 
+ $(H,B,B,A)$ 
+ $(H,N,V,D)$ 
+
+ $(H,A,H,D)$ 
+ $(H,A,V,N)$ 
+ $(H,D,H,N)$ 
+
+ $(H,D,V,D)$ 
+ $(H,H,N,N)$ 
+ $(H,H,N,D)$ 
+
+ $(H,H,A,N)$ 
+ $(H,H,D,D)$ 
+ $(H,V,A,D)$ 
+
+ $(H,V,D,N)$ 
+ $(V,B,B,N)$ 
+ $(V,B,B,D)$ 
+
+ $(V,N,V,N)$ 
+ $(V,N,V,A)$ 
+ $(V,A,H,A)$ 
+
+ $(V,D,V,A)$ 
+ $(V,H,D,A)$ 
+ $(V,V,N,A)$ 
+
+ $(V,V,A,A)$ 
+
+A.3.3 The terminal code $K_{4b}$ (57 words)
+
+ $(A,A,A,V)$ 
+ $(A,A,N,V)$ 
+ $(A,B,H,A)$ 
+
+ $(A,H,A,A)$ 
+ $(A,H,A,N)$ 
+ $(A,H,N,A)$ 
+
+ $(A,H,N,N)$ 
+ $(A,N,A,V)$ 
+ $(A,N,D,H)$ 
+
+ $(A,N,H,N)$ 
+ $(A,N,N,H)$ 
+ $(A,V,D,B)$ 
+
+ $(B,A,D,H)$ 
+ $(B,A,V,N)$ 
+ $(B,B,B,B)$ 
+
+ $(B,B,V,D)$ 
+ $(B,D,B,H)$ 
+ $(B,D,H,N)$ 
+
+ $(B,H,H,H)$ 
+ $(B,V,A,D)$ 
+ $(B,V,N,D)$ 
+
+ $(D,A,V,A)$ 
+ $(D,H,H,A)$ 
+ $(D,N,B,V)$ 
+
+ $(D,N,V,A)$ 
+ $(D,N,V,N)$ 
+ $(D,V,B,A)$ 
+
+ $(D,V,B,N)$ 
+ $(H,A,B,H)$ 
+ $(H,B,D,B)$ 
+
+ $(H,B,V,H)$ 
+ $(H,D,A,B)$ 
+ $(H,D,N,B)$ 
+
+ $(H,N,N,D)$ 
+ $(H,V,H,D)$ 
+ $(H,V,H,N)$ 
+
+ $(N,A,A,V)$ 
+ $(N,A,N,V)$ 
+ $(N,B,H,A)$ 
+
+ $(N,H,A,N)$ 
+ $(N,H,B,A)$ 
+ $(N,N,A,V)$ 
+
+ $(N,N,D,H)$ 
+ $(N,N,N,V)$ 
+ $(N,N,V,N)$ 
+
+ $(N,V,D,N)$ 
+ $(N,V,H,A)$ 
+ $(N,V,N,N)$ 
+
+ $(V,A,A,B)$ 
+ $(V,A,N,B)$ 
+ $(V,D,D,H)$ 
+
+ $(V,H,A,H)$ 
+ $(V,H,N,H)$ 
+ $(V,N,A,B)$ 
+
+ $(V,N,N,A)$ 
+ $(V,N,N,N)$ 
+ $(V,V,H,V)$ 
+
+Appendix B Finite Certificates and Exact Arithmetic for Improved $C_{7}$ Bounds
+
+This appendix records the finite certificate data supporting both improved
+lower bounds, together with the final exact arithmetic for Theorem 2.
+Throughout, $N(S)$ denotes the closed confusability neighborhood of a set $S$ .
+
+B.1 The eight exchanges defining $J^{+}$ 
+
+For a word $u=(u_{0},u_{1},u_{2},u_{3},u_{4})\in\mathbb{Z}_{7}^{5}$ , use the base- $7$ 
+encoding
+
+ $\displaystyle\operatorname{enc}(u)=\sum_{k=0}^{4}u_{k}7^{k}.$ 
+
+(148)
+
+A word of $\mathbb{Z}_{7}^{10}$ is written as an ordered pair of such
+five-dimensional encodings. Let
+
+ $\displaystyle T(w_{0},w_{1},w_{2},w_{3},w_{4})=(2-w_{1},w_{3},w_{0},2-w_{2},w_{4})\pmod{7}$ 
+
+(149)
+
+and set
+
+ $\displaystyle J=(T\times T)(I_{10}).$ 
+
+(150)
+
+Direct enumeration gives
+
+ $\displaystyle\left|J\setminus N(X_{10}^{0})\right|=27{,}480.$ 
+
+(151)
+
+The following eight simultaneous exchanges define $J^{+}$ . In each line,
+the word on the left is removed and the word on the right is inserted:
+
+ $\displaystyle(3660,6494)$ 
+ $\displaystyle\longrightarrow(6110,4092),$ 
+ $\displaystyle(16388,6494)$ 
+ $\displaystyle\longrightarrow(16046,4092),$ 
+
+ $\displaystyle(6494,3660)$ 
+ $\displaystyle\longrightarrow(6494,6110),$ 
+ $\displaystyle(15643,3660)$ 
+ $\displaystyle\longrightarrow(15643,6110),$ 
+
+ $\displaystyle(3660,15643)$ 
+ $\displaystyle\longrightarrow(6110,15685),$ 
+ $\displaystyle(16388,15643)$ 
+ $\displaystyle\longrightarrow(16046,15685),$ 
+
+ $\displaystyle(6494,16388)$ 
+ $\displaystyle\longrightarrow(6494,16046),$ 
+ $\displaystyle(15643,16388)$ 
+ $\displaystyle\longrightarrow(15643,16046).$ 
+
+(152)
+
+Each inserted word has exactly one confusable neighbor in $J$ , namely the
+word removed on the same line, and the eight inserted words are pairwise
+nonconfusable. The exchanges therefore preserve independence and
+cardinality. Moreover, in each exchange the removed word belongs to
+ $N(X_{10}^{0})$ , whereas the inserted word does not. Consequently,
+
+ $\displaystyle|J^{+}|=134{,}753,\qquad q_{10}:=\left|J^{+}\setminus N(X_{10}^{0})\right|=27{,}488.$ 
+
+(153)
+
+B.2 Certificate ledger
+
+Using the notation of Section 4.2, let
+ $X_{15}^{0,X}$ denote the neutral part of the common auxiliary set
+ $X_{15}^{X}$ of the three ordinary fifteen-dimensional constructions, and
+let $X_{30}^{0,L}$ denote the neutral part of the thirty-dimensional left
+reference gadget $\mathcal{G}_{30}^{L}$ .
+
+Let
+
+ $\displaystyle J_{15}$ 
+ $\displaystyle=(T\times T\times T)(I_{15}),$ 
+
+(154)
+
+where $I_{15}$ is the common main code of $\mathcal{G}_{15}^{X}$ and
+ $\mathcal{G}_{15}^{\mathrm{het}}$ . The two fifteen-dimensional auxiliary
+sets used in the certificates are
+
+ $\displaystyle X_{15}^{X}$ 
+ $\displaystyle=(X_{10}\times X_{5}^{0})\mathbin{\dot{\cup}}(X_{10}\times X_{5}^{\mathrm{H}})\mathbin{\dot{\cup}}(X_{10}\times X_{5}^{\mathrm{V}}),$ 
+
+(155)
+
+ $\displaystyle X_{15}$ 
+ $\displaystyle=(X_{10}\times X_{5}^{0})\mathbin{\dot{\cup}}(J^{+}\times X_{5}^{\mathrm{H}})\mathbin{\dot{\cup}}(J^{+}\times X_{5}^{\mathrm{V}}).$ 
+
+(156)
+
+Thus $X_{15}$ is independent because it is the auxiliary set of
+ $\mathcal{G}_{15}^{\mathrm{het}}$ . The sets $J_{15}$ and $J_{30}^{++}$ are
+independent because they are automorphic images of main independent sets.
+Specifically, let $I_{30}^{++}$ denote the main independent set of
+
+ $\displaystyle\mathcal{G}_{30}^{++}=\operatorname{Gao}(\mathcal{G}_{15}^{\mathrm{het}},\mathcal{G}_{15}^{\mathrm{het}})[X_{15};X_{15}].$ 
+
+(157)
+
+Then
+
+ $\displaystyle J_{30}^{++}=T^{\times 6}(I_{30}^{++}),$ 
+
+(158)
+
+and
+
+ $\displaystyle|J_{30}^{++}|=|I_{30}^{++}|=2{,}455{,}726{,}444{,}728{,}097.$ 
+
+(159)
+
+The final construction depends on the following four nontrivial neighborhood
+counts.
+
+Certificate
+
+Definition
+
+Value
+
+ $C_{1}$ 
+
+ $q_{10}=|J^{+}\setminus N(X_{10}^{0})|$ 
+
+ $27{,}488$ 
+
+ $C_{2}$ 
+
+ $|J_{15}\setminus N(X_{15}^{0,X})|$ 
+
+ $12{,}839{,}823$ 
+
+ $C_{3}$ 
+
+ $|X_{15}\setminus N(X_{15}^{0,X})|$ 
+
+ $14{,}045{,}805$ 
+
+ $C_{4}$ 
+
+ $q_{30}^{++}:=|J_{30}^{++}\setminus N(X_{30}^{0,L})|$ 
+
+ $841{,}760{,}069{,}965{,}664$ 
+
+Table 4: The four nontrivial finite certificates in the final dependency
+chain. Each value is recorded together with the neutral reference against
+which it is evaluated.
+
+Additional certificate for the “Warmup” in Section 3.1.
+
+The construction in Section 3.1 uses the additional count
+
+ $q_{15}=\bigl|J_{15}\setminus N(X_{15}^{0})\bigr|=12{,}872{,}271,$ 
+
+where $X_{15}^{0}$ is the neutral part of the auxiliary set
+of $\mathcal{G}_{15}^{\mathrm{het}}$ .
+This reference set differs from $X_{15}^{0,X}$ used in
+certificate $C_{2}$ .
+
+B.3 Component verification of $q_{30}^{++}$ 
+
+Write the main code and auxiliary decomposition of
+ $\mathcal{G}_{15}^{\mathrm{het}}$ as
+ $I_{15}=B_{15}\mathbin{\dot{\cup}}R_{15}$ and
+ $X_{15}=X_{15}^{0}\mathbin{\dot{\cup}}X_{15}^{\mathrm{H}}\mathbin{\dot{\cup}}X_{15}^{\mathrm{V}}$ , with complementary transversals
+ $P_{15}^{\mathrm{H}}$ and $P_{15}^{\mathrm{V}}$ . The main independent set
+ $I_{30}^{++}$ is the disjoint union of the seven Gao-product components
+shown in Table 5. The second numerical
+column gives the contribution of the corresponding component, after applying
+ $T^{\times 6}$ , to $J_{30}^{++}\setminus N(X_{30}^{0,L})$ . The first total agrees with (159), while the second
+is certificate $C_{4}$ in Table 4.
+
+Gao component
+Component size
+Contribution to $q_{30}^{++}$ 
+
+ $B_{15}\times B_{15}$ 
+ $2{,}208{,}101{,}357{,}412{,}721$ 
+ $827{,}599{,}599{,}610{,}592$ 
+
+ $R_{15}\times X_{15}^{0}$ 
+ $88{,}350{,}975{,}590{,}928$ 
+ $6{,}686{,}131{,}598{,}464$ 
+
+ $P_{15}^{\mathrm{H}}\times X_{15}^{\mathrm{H}}$ 
+ $16{,}790{,}482{,}310{,}040$ 
+ $194{,}829{,}147{,}616$ 
+
+ $P_{15}^{\mathrm{V}}\times X_{15}^{\mathrm{V}}$ 
+ $18{,}671{,}085{,}756{,}720$ 
+ $194{,}829{,}147{,}616$ 
+
+ $X_{15}^{0}\times R_{15}$ 
+ $88{,}350{,}975{,}590{,}928$ 
+ $6{,}694{,}533{,}241{,}984$ 
+
+ $X_{15}^{\mathrm{H}}\times P_{15}^{\mathrm{V}}$ 
+ $16{,}790{,}482{,}310{,}040$ 
+ $195{,}073{,}609{,}696$ 
+
+ $X_{15}^{\mathrm{V}}\times P_{15}^{\mathrm{H}}$ 
+ $18{,}671{,}085{,}756{,}720$ 
+ $195{,}073{,}609{,}696$ 
+
+Total
+ $2{,}455{,}726{,}444{,}728{,}097$ 
+ $841{,}760{,}069{,}965{,}664$ 
+
+Table 5: Seven-component verification of the dimension- $30$ certificate
+ $q_{30}^{++}$ .
+
+To evaluate these contributions, we use the product structure of the
+neutral reference set. Let $U_{0}$ and $V_{0}$ be the neutral auxiliary
+parts of the two ordered inputs defining $\mathcal{G}_{30}^{\mathrm{L}}$ ,
+and let $U_{1}$ and $V_{1}$ be their respective nonneutral auxiliary parts.
+By Lemma 1,
+
+ $X_{30}^{0,\mathrm{L}}=(U_{0}\times V_{0})\mathbin{\dot{\cup}}(U_{1}\times V_{1}).$ 
+
+Since closed neighborhoods distribute over unions and satisfy
+ $N(A\times B)=N(A)\times N(B)$ , a point $(u,v)$ belongs to
+ $N(X_{30}^{0,\mathrm{L}})$ precisely when
+
+ $\bigl(u\in N(U_{0})\ \text{and}\ v\in N(V_{0})\bigr)\quad\text{or}\quad\bigl(u\in N(U_{1})\ \text{and}\ v\in N(V_{1})\bigr).$ 
+
+For each transformed factor appearing in Table 5, the verification
+therefore records the joint frequencies of the two corresponding
+neighborhood-membership indicators. The contribution of each product
+component is then obtained by exact products and sums of these
+frequencies. Joint frequencies are used so that overlaps between the
+two neighborhood conditions are counted correctly.
+
+B.4 Exact final arithmetic
+
+The three seven-family cardinality vectors entering the final BPZ rule,
+recorded in the order $(B,N,A,D,O,H,V)$ , are
+
+ $\displaystyle\widetilde{\mathbf{n}}_{6}={}$ 
+ $\displaystyle(2278849120333921,1426136268314719,508695301664940,$ 
+
+ $\displaystyle 509731462042710,176870111100096,176870111100096,176870111100096),$ 
+
+(160)
+
+ $\displaystyle\widetilde{\mathbf{n}}_{11}={}$ 
+ $\displaystyle(15103429137780549256646118183,$ 
+
+ $\displaystyle 8049523822718249447032963650,$ 
+
+ $\displaystyle 3444579390015851502852512947,$ 
+
+ $\displaystyle 4810790311425867030231560474,$ 
+
+ $\displaystyle 1375259276200664518625890664,$ 
+
+ $\displaystyle 1375259276200664518625890664,$ 
+
+ $\displaystyle 1375259276200664518625890664),$ 
+
+(161)
+
+ $\displaystyle\widetilde{\mathbf{n}}_{8}={}$ 
+ $\displaystyle(305690338043117314945,179001784071649220449,$ 
+
+ $\displaystyle 62536648997146835644,87767535795425989412,$ 
+
+ $\displaystyle 26071517201241409024,26071517201241409024,26071517201241409024).$ 
+
+(162)
+
+Applying the ternary rule $S_{3b}$ in the ordered split $25=6+11+8$ gives
+
+ $\displaystyle\widetilde{\mathbf{n}}_{25}={}$ 
+ $\displaystyle(12651555102711866584006925012965893561076969596025225905818339799,$ 
+
+ $\displaystyle 3066132745665704601020173586804414424611769880543231510544034510,$ 
+
+ $\displaystyle 4664412231532807578550047842170656906931895714626194718133859805,$ 
+
+ $\displaystyle 5561607824514622663538712910059154540700557990699908637174352708,$ 
+
+ $\displaystyle 0,$ 
+
+ $\displaystyle 911561283323995002333709184151818987697897558779375600768623640,$ 
+
+ $\displaystyle 911561283323995002333709184151818987697897558779375600768623640).$ 
+
+(163)
+
+The zero $O$ -coordinate is consistent with
+ $T_{O}^{(3b)}=\varnothing$ . Applying the terminal code $K_{4a}$ to four
+copies of (163) produces an independent set in
+ $C_{7}^{\boxtimes 500}$ of cardinality
+
+ $\displaystyle\begin{split}M_{\star}={}&3396467291811745694340851757371833322531739075465110\\
+&0605971152590324909277046876400440353958428359262989\\
+&6215203947372766811966557767583863304708327733085591\\
+&5999031707610213141337406106659583482352927456098895\\
+&0698158729501949866486079791784996498585401881281.\end{split}$ 
+
+(164)
+
+Consequently,
+
+ $\displaystyle\Theta(C_{7})\geq M_{\star}^{1/500}=3.2588326203532663091215390518104754376053875943219555178734747247104368\ldots.$ 
+
+(165)
+
+B.5 Input parameters for the heterogeneous products
+
+Table 6 collects the input parameters
+for the nine applications of Theorem 1 in
+Section 4.2.
+For each ordered pair $(\mathcal{G}_{L},\mathcal{G}_{R})$ , the parameters
+ $(j_{0},o_{0},h_{0},v_{0})$ describe the decomposition of $J_{0}$ relative to
+the transversals of $\mathcal{G}_{L}$ , while
+ $q_{\mathrm{H}}=|J_{\mathrm{H}}\setminus N(X_{L}^{0})|,q_{\mathrm{V}}=|J_{\mathrm{V}}\setminus N(X_{L}^{0})|$ 
+are evaluated against the neutral auxiliary part of that same left gadget.
+
+Some of these counts follow directly from independence.
+For any independent set $X$ and subset $S\subseteq X$ ,
+ $X\cap N(S)=S$ ,
+because the neighborhood is closed and no point of $X\setminus S$ 
+is confusable with a point of $S$ .
+Consequently, when a one-sided codebook equals the left auxiliary
+set $X_{L}$ , its corresponding $q$ -value is $s_{L}-o_{L}$ .
+The two such counts used below are
+
+ $\displaystyle|X_{10}\setminus N(X_{10}^{0})|$ 
+ $\displaystyle=134689-105709=28980,$ 
+
+ $\displaystyle|X_{15}^{X}\setminus N(X_{15}^{0,X})|$ 
+ $\displaystyle=49430863-35342398=14088465.$ 
+
+The remaining $q$ -values in
+Table 6 are the certificates
+ $C_{1},C_{2},C_{3},C_{4}$ in Table 4.
+
+(a) Ordered gadget inputs and $J_{0}$ parameters.
+
+Output gadget
+ $(\mathcal{G}_{L},\mathcal{G}_{R})$ 
+ $J_{0}$ 
+
+ $(j_{0},o_{0},h_{0},v_{0})$ 
+
+ $\mathcal{G}_{15}^{\mathrm{het}}$ 
+ $(\mathcal{G}_{10},\mathcal{G}_{5})$ 
+ $X_{10}$ 
+
+ $(134689,105709,14490,14490)$ 
+
+ $\mathcal{G}_{15}^{A,\mathrm{het}}$ 
+ $(\mathcal{G}_{10}^{A},\mathcal{G}_{5})$ 
+ $X_{10}$ 
+
+ $(134689,105709,12236,16744)$ 
+
+ $\mathcal{G}_{15}^{D,\mathrm{het}}$ 
+ $(\mathcal{G}_{10}^{D},\sigma\mathcal{G}_{5})$ 
+ $X_{10}$ 
+
+ $(134689,105709,16744,12236)$ 
+
+ $\mathcal{G}_{30}^{(6)}$ 
+ $(\mathcal{G}_{15}^{X},\mathcal{G}_{15}^{\mathrm{het}})$ 
+ $X_{15}$ 
+
+ $(49433743,35275258,6703815,7454670)$ 
+
+ $\mathcal{G}_{25}^{(8)}$ 
+ $(\mathcal{G}_{15}^{A,X},\mathcal{G}_{10}^{D})$ 
+ $X_{15}^{A,\mathrm{het}}$ 
+
+ $(49432527,35303606,5948463,8180458)$ 
+
+ $\mathcal{G}_{40}^{(8)}$ 
+ $(\mathcal{G}_{15}^{D,X},\mathcal{G}_{25}^{(8)})$ 
+ $X_{15}^{D,\mathrm{het}}$ 
+
+ $(49432527,35303606,8180458,5948463)$ 
+
+ $\widehat{\mathcal{G}}_{30}$ 
+ $(\mathcal{G}_{15}^{A,X},\sigma\mathcal{G}_{15}^{A,\mathrm{het}})$ 
+ $X_{15}^{A,\mathrm{het}}$ 
+
+ $(49432527,35303606,5948463,8180458)$ 
+
+ $\widehat{\mathcal{G}}_{25}$ 
+ $(\mathcal{G}_{15}^{A,X},\mathcal{G}_{10}^{D})$ 
+ $X_{15}^{A,\mathrm{het}}$ 
+
+ $(49432527,35303606,5948463,8180458)$ 
+
+ $\mathcal{G}_{55}$ 
+ $(\mathcal{G}_{30}^{L},\mathcal{G}_{25}^{R})$ 
+ $\widehat{X}_{30}$ 
+
+ $\begin{aligned} &(2444076335041121,1435184942161465,\\
+&\phantom{(}420235140891852,588656251987804)\end{aligned}$ 
+
+(b) One-sided codebooks and neighborhood counts.
+
+Output gadget
+ $J_{\mathrm{H}}$ 
+
+ $(j_{\mathrm{H}},q_{\mathrm{H}})$ 
+
+ $J_{\mathrm{V}}$ 
+
+ $(j_{\mathrm{V}},q_{\mathrm{V}})$ 
+
+ $\mathcal{G}_{15}^{\mathrm{het}}$ 
+ $J^{+}$ 
+
+ $(134753,27488)$ 
+
+ $J^{+}$ 
+
+ $(134753,27488)$ 
+
+ $\mathcal{G}_{15}^{A,\mathrm{het}}$ 
+ $J^{+}$ 
+
+ $(134753,27488)$ 
+
+ $X_{10}$ 
+
+ $(134689,28980)$ 
+
+ $\mathcal{G}_{15}^{D,\mathrm{het}}$ 
+ $X_{10}$ 
+
+ $(134689,28980)$ 
+
+ $J^{+}$ 
+
+ $(134753,27488)$ 
+
+ $\mathcal{G}_{30}^{(6)}$ 
+ $J_{15}$ 
+
+ $(49495055,12839823)$ 
+
+ $J_{15}$ 
+
+ $(49495055,12839823)$ 
+
+ $\mathcal{G}_{25}^{(8)}$ 
+ $J_{15}$ 
+
+ $(49495055,12839823)$ 
+
+ $J_{15}$ 
+
+ $(49495055,12839823)$ 
+
+ $\mathcal{G}_{40}^{(8)}$ 
+ $X_{15}$ 
+
+ $(49433743,14045805)$ 
+
+ $J_{15}$ 
+
+ $(49495055,12839823)$ 
+
+ $\widehat{\mathcal{G}}_{30}$ 
+ $J_{15}$ 
+
+ $(49495055,12839823)$ 
+
+ $X_{15}^{X}$ 
+
+ $(49430863,14088465)$ 
+
+ $\widehat{\mathcal{G}}_{25}$ 
+ $J_{15}$ 
+
+ $(49495055,12839823)$ 
+
+ $X_{15}$ 
+
+ $(49433743,14045805)$ 
+
+ $\mathcal{G}_{55}$ 
+ $J_{30}^{++}$ 
+
+ $(2455726444728097,841760069965664)$ 
+
+ $J_{30}^{++}$ 
+
+ $(2455726444728097,841760069965664)$ 
+
+Table 6: Complete input parameters for the heterogeneous products in
+Section 4.2.
+Part (a) records the ordered input gadgets, the codebook $J_{0}$ ,
+and its decomposition parameters.
+Part (b) records the two one-sided codebooks and their parameters.
+All decompositions and neighborhood counts are relative to the
+indicated left gadget.
+The first row also specifies the fifteen-dimensional heterogeneous
+construction used in the warmup.
+
+Reproducibility.
+The BPZ base data, combining rules, and terminal codes are anchored to commit
+aa21eeb12b75b0413d3fa9fb4208b5d0bf2c4d65 of the BPZ Lean
+repository [10]. The relevant source files are
+ShannonBounds/BaseC7Data.lean,
+ShannonBounds/Substitutions.lean, and
+ShannonBounds/TerminalCodes.lean.
+Machine-readable certificate files and exact-arithmetic verification
+scripts are available in the repository
+[12].
+
+ Experimental support, please
+ view the build logs
+ for errors. Generated by
+
+ L
+ A
+ T
+ E
+
+ xml
+
+ .
+
+ Instructions for reporting errors
+
+ We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+ support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+ methods listed below:
+
+ Click the "Report Issue" (
+
+ ) button, located in the page header.
+
+ Tip: You can select the relevant text first, to include it in your report.
+
+ Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we
+ may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+ should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+ all.
+
+ Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.
+
+ We gratefully acknowledge support from our major funders,
+ member institutions, ,
+ and all contributors.
+
+ About ·
+ Help ·
+ Contact ·
+ Subscribe ·
+ Copyright ·
+ Privacy ·
+ Accessibility ·
+ Operational Status (opens in new tab)
+

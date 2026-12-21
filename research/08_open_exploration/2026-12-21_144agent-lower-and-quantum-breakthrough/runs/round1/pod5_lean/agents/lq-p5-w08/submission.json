@@ -1,0 +1,71 @@
+{
+  "agent": "lq-p5-w08",
+  "pod": "pod5_lean",
+  "task": "z7_product",
+  "claim": "The Cartesian product list p5ProductList S T of a d1-dimensional discrete Z_7 packing S and a d2-dimensional discrete Z_7 packing T is a (d1+d2)-dimensional Z_7 packing of size S.length * T.length.",
+  "status": "proved (Lean)",
+  "compile_exit_code": 0,
+  "theorems": [
+    {
+      "name": "Pod5.p5Z7Packing_product",
+      "statement": "∀ {d1 d2 : Nat} {S : List (Z7Point d1)} {T : List (Z7Point d2)}, p5Z7Packing d1 S → p5Z7Packing d2 T → p5Z7Packing (d1 + d2) (p5ProductList S T) ∧ (p5ProductList S T).length = S.length * T.length",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Cat_injective",
+      "statement": "∀ {d1 d2 : Nat} {x x' : Z7Point d1} {y y' : Z7Point d2}, p5Cat x y = p5Cat x' y' → x = x' ∧ y = y'",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Z7Conflict_p5Cat",
+      "statement": "∀ {d1 d2 : Nat} (x x' : Z7Point d1) (y y' : Z7Point d2), p5Z7Conflict (d1 + d2) (p5Cat x y) (p5Cat x' y') ↔ p5Z7Conflict d1 x x' ∧ p5Z7Conflict d2 y y'",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5ProductList_nodup",
+      "statement": "∀ {d1 d2 : Nat} {S : List (Z7Point d1)} {T : List (Z7Point d2)}, S.Nodup → T.Nodup → (p5ProductList S T).Nodup",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5ProductList_noConflict",
+      "statement": "∀ {d1 d2 : Nat} {S : List (Z7Point d1)} {T : List (Z7Point d2)}, p5Z7Packing d1 S → p5Z7Packing d2 T → ∀ u ∈ p5ProductList S T, ∀ v ∈ p5ProductList S T, u ≠ v → ¬ p5Z7Conflict (d1 + d2) u v",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5ProductList_length",
+      "statement": "∀ {d1 d2 : Nat} (S : List (Z7Point d1)) (T : List (Z7Point d2)), (p5ProductList S T).length = S.length * T.length",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5ProductList_mem",
+      "statement": "∀ {d1 d2 : Nat} {S : List (Z7Point d1)} {T : List (Z7Point d2)} {u : Z7Point (d1 + d2)}, u ∈ p5ProductList S T ↔ ∃ x ∈ S, ∃ y ∈ T, p5Cat x y = u",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Row_nodup",
+      "statement": "∀ {d1 d2 : Nat} (x : Z7Point d1) {T : List (Z7Point d2)}, T.Nodup → (T.map fun y => p5Cat x y).Nodup",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Row_disjoint_product",
+      "statement": "∀ {d1 d2 : Nat} {x : Z7Point d1} {xs : List (Z7Point d1)} {T : List (Z7Point d2)}, x ∉ xs → ∀ a ∈ (T.map fun y => p5Cat x y), ∀ b ∈ p5ProductList xs T, a ≠ b",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Cat_castAdd",
+      "statement": "∀ {d1 d2 : Nat} (x : Z7Point d1) (y : Z7Point d2) (i : Fin d1), p5Cat x y (Fin.castAdd d2 i) = x i",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Cat_natAdd",
+      "statement": "∀ {d1 d2 : Nat} (x : Z7Point d1) (y : Z7Point d2) (j : Fin d2), p5Cat x y (Fin.natAdd d1 j) = y j",
+      "axioms": ["propext", "Quot.sound"]
+    }
+  ],
+  "files": ["lq-p5-w08.lean", "compile.log", "axioms.log", "README.md", "submission.json"],
+  "scripts": [],
+  "outputs": ["compile.log", "axioms.log"],
+  "falsifier": "A `sorry`/new axiom, a failed compile, or a concrete packing pair S, T where p5ProductList S T is not a packing or has the wrong length would refute the claim; all are excluded by the kernel-checked Lean proof. Scope is discrete Z_7 packings; no claim is made here about the torus packing or asymptotic rate.",
+  "closed_buckets_avoided": "N/A — lower-bound formalization, no upper-bound bucket used",
+  "blockers": []
+}

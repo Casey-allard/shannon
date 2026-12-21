@@ -1,0 +1,40 @@
+{
+  "agent": "lq-p3-w12",
+  "task": "task-31 R2-1/R2-4 fiber/coordinate-projection release around d6 M=1120",
+  "base": {
+    "path": "runs/round2/pod3_d6_support/common/base/witness_d6_M1120.json",
+    "sha256": "ed86c4fe3ea3b2ee437cb751a7b29ff1e4a81c7c68de8c4c1891deaff4ffa0d7",
+    "d": 6,
+    "M": 1120,
+    "verified_round2": true,
+    "shared_verifier_report": "shared_verifier_base_M1120.log"
+  },
+  "best_M": 1120,
+  "new_witness_for_M_gt_1120": null,
+  "best_exact_gain": 0,
+  "exact_subproblem_results": [
+    {"id": "coordinate-fiber-restricted-k2-k3-k4", "script": "01_fiber_exact.py", "output": "fiber_exact_2_4.json",
+     "method": "exhaustive exact MIS for every coordinate k-fiber (k=2,3,4 free coordinates) containing seed points, vertices restricted to the fiber, rest frozen",
+     "fibers_with_seed": {"k2": 13204, "k3": 6402, "k4": 731},
+     "max_gain": 0, "num_gain_gt0": 0, "exact": true},
+    {"id": "full-candidate-LNS-single-coordinate-fibers-k2-k3-k4", "script": "02_lns_fibers.py", "output": "02_lns_fibers.log",
+     "method": "exact LNS exchange for every coordinate k-fiber of seed points (k=2,3,4), pool={v: blockers(v) subset removed}, exact bitset MIS; k=5 attempt aborted (hard pools)",
+     "k2": {"fibers": 13204, "max_gain": 0}, "k3": {"fibers": 6402, "max_gain": 0}, "k4": {"fibers": 731, "max_gain": 0},
+     "exact": true, "note": "k=5 exact not completed; see k5 pools/greedy record"},
+    {"id": "random-unions-2-to-4-coordinate-fibers", "script": "04_block_lns.py", "output": "block_lns.json",
+     "method": "exact LNS over 1430 random union blocks of 2-4 coordinate fibers (same/mixed free subsets); exact MIS for pools<=320 with 1s exact-solver alarm; skipped/timeout counted",
+     "solved_exact": 1247, "skipped_or_timeout": 183, "max_gain_solved": 0, "num_gain_gt0": 0,
+     "solved_by_k": {"k2": 374, "k3": 376, "k4": 497}, "max_pool_solved": 281, "max_removed_r": 103,
+     "exact": "exact for each solved subproblem; skipped/timeout are NOT solved and not claimed"},
+    {"id": "k5-hyperplane-fiber-pools", "script": "03_k5_pools.py + 05_k5_greedy.py", "output": "k5_pools.json, k5_greedy.json, 05_k5_greedy.log",
+     "method": "all 42 single-coordinate (5D-free) floor(6*7) fiber pools around seed points; block sets B(v) subset removed; greedy randomized MIS probe only (5 trials), NOT exact",
+     "num_pools": 42, "removed_range": [84, 213], "pool_range": [383, 2004],
+     "greedy_max_gain": 0, "greedy_positive_gains": 0, "exact": false,
+     "status": "unsolved exactly; greedy no gain; pools too large for exact Round-2 time budget"}
+  ],
+  "blockers": [
+    "No exact gain >0 was found from any solved coordinate-fiber or random-fiber-block release around M=1120.",
+    "The k=5 single-coordinate-floor release pools are large (up to 2004 vertices) and exact MIS did not complete; greedy probes gave no positive gain but are not optimality certificates.",
+    "Sub-baseline factor lift cannot move the certified corridor (R2-4); no baseline-beating witness produced."
+  ]
+}

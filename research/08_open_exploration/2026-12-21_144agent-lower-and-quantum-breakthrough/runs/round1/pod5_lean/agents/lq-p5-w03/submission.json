@@ -1,0 +1,87 @@
+{
+  "agent": "lq-p5-w03",
+  "pod": "pod5_lean",
+  "task": "floor_coord",
+  "claim": "For every q > 0 and u, v : Fin (7*q), if p5Cyc 7 (u.val/q) (v.val/q) < 2 then p5Cyc (7*q) u.val v.val < 2*q; equivalently, if 2*q <= p5Cyc (7*q) u.val v.val then 2 <= p5Cyc 7 (u.val/q) (v.val/q), so in particular u.val/q != v.val/q.",
+  "status": "proved (Lean)",
+  "theorems": [
+    {
+      "name": "Pod5.p5_floor_conflict_imp",
+      "statement": "{q : Nat} (hq : 0 < q) (u v : Fin (7 * q)) (h : p5Cyc 7 (u.val / q) (v.val / q) < 2) : p5Cyc (7 * q) u.val v.val < 2 * q",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5_floor_nonconflict",
+      "statement": "{q : Nat} (hq : 0 < q) (u v : Fin (7 * q)) (h : 2 * q <= p5Cyc (7 * q) u.val v.val) : 2 <= p5Cyc 7 (u.val / q) (v.val / q)",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5_floor_labels_ne",
+      "statement": "{q : Nat} (hq : 0 < q) (u v : Fin (7 * q)) (h : 2 * q <= p5Cyc (7 * q) u.val v.val) : u.val / q != v.val / q",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.cyc7_case",
+      "statement": "{ku kv : Nat} (hku : ku < 7) (hkv : kv < 7) (h : p5Cyc 7 ku kv < 2) : ku = kv \\/ kv = ku + 1 \\/ ku = kv + 1 \\/ (ku = 0 /\\ kv = 6) \\/ (ku = 6 /\\ kv = 0)",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.div_lt_seven",
+      "statement": "{q u : Nat} (hq : 0 < q) (hu : u < 7 * q) : u / q < 7",
+      "axioms": ["propext"]
+    },
+    {
+      "name": "Pod5.cyc_mod_of_le",
+      "statement": "{n a b : Nat} (hb : b <= a) (ha : a < n) : (a + n - b) % n = a - b",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.cyc_mod_of_lt",
+      "statement": "{n a b : Nat} (hab : a < b) (hb : b < n) : (a + n - b) % n = a + n - b",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.cyc_le_of_ge",
+      "statement": "{n a b : Nat} (hb : b <= a) (ha : a < n) : p5Cyc n a b <= a - b",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.cyc_le_of_ge_compl",
+      "statement": "{n a b : Nat} (hb : b <= a) (ha : a < n) : p5Cyc n a b <= n - (a - b)",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.cyc_le_of_lt",
+      "statement": "{n a b : Nat} (hab : a < b) (hb : b < n) : p5Cyc n a b <= b - a",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.cyc_le_of_lt_mod",
+      "statement": "{n a b : Nat} (hab : a < b) (hb : b < n) : p5Cyc n a b <= a + n - b",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.min7_lt_two",
+      "statement": "{x : Nat} (hx : x < 7) (h : min x (7 - x) < 2) : x = 0 \\/ x = 1 \\/ x = 6",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Cyc_self",
+      "statement": "(n a : Nat) : p5Cyc n a a = 0",
+      "axioms": ["propext", "Quot.sound"]
+    }
+  ],
+  "files": [
+    "lq-p5-w03.lean",
+    "compile.log",
+    "axioms.log",
+    "README.md",
+    "compile.sh",
+    "submission.json"
+  ],
+  "scripts": ["compile.sh"],
+  "outputs": ["compile.log", "axioms.log"],
+  "falsifier": "None for the proved statement: the Lean kernel has checked the universal claim for all q > 0 and all u, v : Fin (7*q), with zero sorry/admit/axiom/native_decide and only allowed axioms. A concrete counterexample would have to exhibit q > 0 and u, v : Fin (7*q) with p5Cyc 7 (u.val/q) (v.val/q) < 2 but p5Cyc (7*q) u.val v.val >= 2*q. Scope limit: this is the per-coordinate floor-conflict lemma only, not the global torus-to-Z7 packing transfer theorem (which needs a separate coordinatewise combination and blow-up/Cartesian-product engine).",
+  "closed_buckets_avoided": "N/A — lower-bound formalization, no upper-bound bucket used",
+  "blockers": []
+}

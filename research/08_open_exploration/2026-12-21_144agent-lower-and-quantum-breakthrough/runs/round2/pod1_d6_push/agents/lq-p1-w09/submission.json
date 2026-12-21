@@ -1,0 +1,52 @@
+{
+  "agent": "lq-p1-w09",
+  "pod": "pod1_d6_push",
+  "round": 2,
+  "claim": "No new d=6 integer record found in the Round-2 window before the wrap-up stop order: best verified M remains the starting intermediate record M=1120 (from Round-1 LNS, 0 conflicts, canonical points SHA-256 19df6ed70adddaea52c4ec6375d16634f441a573ed0b442565efdc17519274a5). M=1120 is the starting intermediate only and does NOT beat the certified baseline 3.2588407547461085 (d6 needs M>=1198). Exact negative evidence: M=1120 is locally optimal under every single-ball exchange for all 87,577 non-member vertices with blocker count 1..8 (alpha(free)-|R| <= 0 for all). Upgraded LNS2 engine implemented and benchmarked; planned long multi-restart batch was not launched due to the stop order.",
+  "status": "computer-assisted (exact arithmetic)",
+  "best_verified_M": 1120,
+  "beats_certified_baseline": false,
+  "certified_baseline": "3.2588407547461085",
+  "threshold_for_baseline_improvement_d6": 1198,
+  "start": {
+    "file": "../../START_d6_M1120.json",
+    "sha256": "ed86c4fe3ea3b2ee437cb751a7b29ff1e4a81c7c68de8c4c1891deaff4ffa0d7",
+    "M": 1120,
+    "canonical_points_sha256": "19df6ed70adddaea52c4ec6375d16634f441a573ed0b442565efdc17519274a5"
+  },
+  "scripts": [
+    "common.py",
+    "util_round2.py",
+    "ball_exact2.py",
+    "lns2.py",
+    "run_lns2.sh"
+  ],
+  "outputs": [
+    "output/start_M1120.txt",
+    "output/start_verification.txt",
+    "output/ball_exact2_c1_8.log",
+    "output/ball_exact2_1_8.txt",
+    "output/development_benchmarks.txt"
+  ],
+  "files": [
+    "README.md",
+    "submission.json"
+  ],
+  "exact_negative_evidence": {
+    "ball_exchange": {
+      "script": "ball_exact2.py",
+      "start_M": 1120,
+      "blocker_count_range": [1, 8],
+      "targets_tested": 87577,
+      "max_gain": 0,
+      "time_sec": 94.5,
+      "meaning": "For every non-member vertex v of the seed whose blocker set R has size 1..8, alpha(free(R)) <= |R| exactly (bitset branch-and-bound). No single-ball exchange at blocker count <= 8 can improve M=1120."
+    },
+    "lns2_status": "implemented and short-benchmarked only (~109 it/s greedy ball, ~94 it/s ball with exact_limit 32, ~62 it/s greedy mixed); all benchmark runs ended at best_M=1120; long batch not launched because of wrap-up stop order."
+  },
+  "falsifier": "Any claimed new record is falsified by a conflicting pair, duplicate or out-of-range coordinate in its explicit points; none is claimed (no M>1120 witness exists here). The ball-exchange negative result is falsified by one of the 87,577 target vertices v together with a verified independent set of size |B(v)|+1 in its unlocked free set; rerun: CUDA_VISIBLE_DEVICES=\"\" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error ball_exact2.py 8 1 . Any d=6 baseline-improvement claim with M<1198 is falsified by the exact integer inequality M < 3.2588407547461085^6.",
+  "closed_bucket_check": {
+    "closest_buckets": [],
+    "why_not_closed": "Constructive discrete lower-bound witness search only; no closed classical upper-bound engine (Buckets 1-37), no POD1C / T4-SHEARER-TC-1118 / single-vertex P3^d variance floor. The ball-exchange result is a finite local obstruction for the M=1120 code, not a global upper bound."
+  }
+}

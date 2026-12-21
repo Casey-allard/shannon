@@ -1,0 +1,30 @@
+{
+  "agent": "lq-p2-w13",
+  "pod": "pod2_d5_push",
+  "round": 2,
+  "tree": "tree-cf3b9aaf4be9b9c1",
+  "shared_task": "task-30",
+  "assignment": "Exact maximum-independent-set branch-and-bound engine with bitsets and strong coloring/clique-cover bounds specialized to C7^5 and exchange pools; validate known pools/windows; apply to K=3 pool (2109 vars), LNS windows, full-graph lower-bound heuristics; emit exact discrete_z7 d=5 witness only if M>=368.",
+  "claim": "Implemented and validated an exact bitset maximum-independent-set branch-and-bound engine (greedy clique-cover / complement-coloring Tomita-style bounds) for C7^5 exchange pools. Exact solved pools: K=1 (n=374) optimum 367 in 0 nodes; K=2 (n=605) optimum 367 in 109 nodes (0.48 s). Both match Round-1 HiGHS exact results. K=3 pool (n=2109, 1742 outside vertices, 24935 edges) has verified seed incumbent 367 and root clique-cover upper bound 446; an 8 s time-box explored 768 nodes without proof of optimality. No zero-conflict M>=368 witness was found.",
+  "status": "computer-assisted (exact arithmetic)",
+  "status_detail": "K=1 and K=2 pool optima are exact B&B completions; K=3 run was time-boxed/incomplete (numerical evidence only, not an optimality proof).",
+  "scripts": ["mis_exact.py", "run_pools.py"],
+  "outputs": ["output_pools.txt", "results_pools.json"],
+  "files": ["README.md", "mis_exact.py", "run_pools.py", "output_pools.txt", "results_pools.json", "submission.json"],
+  "key_results": {
+    "seed_verify": {"M": 367, "bitmask_ok": true, "pair_ok": true, "ok": true},
+    "K1": {"pool_n": 374, "outside": 7, "edges": 9, "root_ub": 367, "best": 367, "nodes": 0, "complete": true, "elapsed_s": 0.0},
+    "K2": {"pool_n": 605, "outside": 238, "edges": 1152, "root_ub": 372, "best": 367, "nodes": 109, "complete": true, "elapsed_s": 0.48},
+    "K3": {"pool_n": 2109, "outside": 1742, "edges": 24935, "distinct_conflict_sets": 1706, "max_conflict_set_multiplicity": 2, "degree_mean": 23.646277856804172, "degree_max": 59, "root_ub_orig_labels": 446, "root_ub_degree_relabel": 503, "best": 367, "nodes": 768, "time_limit_s": 8.0, "elapsed_s": 8.116, "complete": false, "timed_out": true}
+  },
+  "witnesses": [],
+  "record_witnesses": [],
+  "failed_or_pending": [
+    "No M>=368 witness found; no record/sha256/check_bound emitted.",
+    "K=3 exact optimality not proved (8 s time-box, root UB 446 vs incumbent 367).",
+    "Small-R |R|<=4 exchange-neighborhood validation and coordinate-slice validation not executed before hard stop.",
+    "Full-graph 16807-vertex lower-bound heuristics not run before hard stop; full_adjacency() is implemented."
+  ],
+  "falsifier": "Any claimed witness must pass exact bitmask + pairwise verification; time-boxed or incomplete B&B results are not optimality claims.",
+  "closed_buckets_avoided": "Constructive lower-bound discrete Z7^5 search only; no upper-bound/spectral proposal; avoids closed Buckets 1-37 and closed POD1C/T4-SHEARER-TC-1118/P3 lines."
+}

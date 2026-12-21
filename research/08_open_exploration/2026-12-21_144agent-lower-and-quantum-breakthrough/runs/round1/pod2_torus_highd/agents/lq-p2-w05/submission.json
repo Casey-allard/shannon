@@ -1,0 +1,87 @@
+{
+  "agent": "lq-p2-w05",
+  "pod": "pod2_torus_highd",
+  "claim": "Exhaustive exact enumeration of rational-subgroup (continuous-torus lattice) packings: d=3 max M=31 (0 packings for M=32..42, 31030 HNF sublattices checked), d=4 max M=105 (0 packings for M=106..147, 185796695 HNF sublattices checked; Minkowski exact exclusion for M=148..150), d=2 max M=10, d=1 max M=3. Best blocks give exact direct-product witnesses: d5 M=315, d6 M=1050 (also d6 M=961), d7 M=3255, d8 M=11025, d9 M=33075; none meets the certified-baseline thresholds (d5 368, d6 1198, d7 3904, d8 12721, d9 41455; d12 implied product 105^3=1157625 < 1434689). No new certified lower-bound record. Best block rates: d3 31^(1/3)=3.141381, d4 105^(1/4)=3.201086, below 3.2588407547461085.",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "lattice_d3_enum.py",
+    "d4_lattice.c",
+    "hnf_count.py",
+    "build_witnesses.py",
+    "obstruction_and_products.py"
+  ],
+  "outputs": [
+    "d3_enum_results.json",
+    "d3_enum.log",
+    "d4_enum_scan.txt",
+    "obstruction_analysis.json",
+    "obstruction_and_products.log",
+    "build_witnesses.log",
+    "witness_manifest.json",
+    "verify_pod2_small.json",
+    "verify_d8_M11025_pod2.json",
+    "verify_d9_M33075_pod2.json",
+    "verify_shared_blocks.json",
+    "verify_shared_products_small.json",
+    "verify_shared_d8.json"
+  ],
+  "files": [
+    "witnesses/block_d1_M3.json",
+    "witnesses/block_d2_M10.json",
+    "witnesses/block_d3_M31.json",
+    "witnesses/block_d4_M105.json",
+    "witnesses/d5_M315.json",
+    "witnesses/d5_M310.json",
+    "witnesses/d6_M1050.json",
+    "witnesses/d6_M961.json",
+    "witnesses/d7_M3255.json",
+    "witnesses/d8_M11025.json",
+    "witnesses/d9_M33075.json",
+    "README.md",
+    "submission.json"
+  ],
+  "witnesses": {
+    "block_d3_M31": {
+      "witness_id": "pod2-w05-d3-M31-lattice-v1",
+      "d": 3,
+      "M": 31,
+      "sha256": "25af52080fdc38cb8e9c94ec4c7e013a1b6b122680f360add08cc6d56d113cb0",
+      "verified_pod2_exact": true,
+      "verified_shared": true
+    },
+    "block_d4_M105": {
+      "witness_id": "pod2-w05-d4-M105-lattice-v1",
+      "d": 4,
+      "M": 105,
+      "sha256": "699cf3a4f328dfadfabcd55b2ea0abfe0dbe4eb4314698e54de0702ef7dd402c",
+      "verified_pod2_exact": true,
+      "verified_shared": true
+    },
+    "d8_M11025": {
+      "witness_id": "pod2-w05-d8-M11025-product-v1",
+      "d": 8,
+      "M": 11025,
+      "sha256": "9b97e97eb370a0bb0eadaa95b49e82b4af9e9a053cdf07e55f122cfa9f1fd7d5",
+      "verified_pod2_exact": true,
+      "verified_shared": true
+    },
+    "d9_M33075": {
+      "witness_id": "pod2-w05-d9-M33075-product-v1",
+      "d": 9,
+      "M": 33075,
+      "sha256": "77b6e750ab1fddbab3d7c324a3b764d41cda41c60c05a95cac28b2f62165773a",
+      "verified_pod2_exact": true,
+      "verified_shared": false
+    }
+  },
+  "best_block_sizes_exact": {
+    "d1": 3,
+    "d2": 10,
+    "d3": 31,
+    "d4": 105
+  },
+  "thresholds_beaten": [],
+  "falsifier": "Attempted lattice/direct-product route to beat 3.2588407547461085 is refuted: exhaustive d=3 HNF max M=31 (<35 needed) and exhaustive d=4 HNF max M=105 (<113 needed); all direct products of best blocks stay below the TARGETS thresholds. In particular 31^2=961<1198, 105^2=11025<12721, 105^3=1157625<1434689, 105^(1/4)=3.201086<3.25884075. Minkowski bound excludes d=4 lattice M=148..150 (t=43, t^4=3418801 > M^3); exhaustive scan excludes 106..147. Rational-subgroup lattice packings in d=3/d=4 therefore cannot supply the required building blocks.",
+  "avoids_closed_buckets": "Lower-bound exact construction / exact structural upper bound only for the restricted rational-subgroup lattice family; no closed upper-bound bucket (Buckets 1-37), POD1C, T4-SHEARER-TC-1118, or P3^d variance floor is revived or used as an upper bound on Theta(C7).",
+  "notes": "Harness restarted mid-session; work resumed and finalized. Compiled C binary was created in /tmp and deleted immediately after runs; no binaries/__pycache__/.pyc remain in this directory. Lead-provided structural lemma (w13): half-grid rounding maps torus packings to Z7^d codes with same M and M_torus(d)=alpha(C7^boxtimes d), so these lattice maxima are sharp negative results for the rational-subgroup family. Large d=12 product (105^3 points) not materialized as JSON (~87MB; below threshold and O(M^2) verification impractical); exact direct-product construction is in build_witnesses.py --include-d12."
+}

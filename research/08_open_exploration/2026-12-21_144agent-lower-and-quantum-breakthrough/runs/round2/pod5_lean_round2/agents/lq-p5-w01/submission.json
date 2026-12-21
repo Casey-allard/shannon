@@ -1,0 +1,136 @@
+{
+  "round": 2,
+  "agent": "lq-p5-w01",
+  "pod": "pod5_lean_round2",
+  "task": "R2-7 Part A: clean Round-2 copy and strict v1.1.0 manifest for cycdist",
+  "claim": "For the canonical p5Cyc (n a b : Nat) = min ((a+n-b)%n) (n-((a+n-b)%n)): on Fin n it is symmetric, vanishes iff a=b (n>0), is < n and at most n/2; on Fin 7, distance <2 iff equal or distance 1, and distance 1 iff cyclically adjacent (plus general-n adjacency for n>=2).",
+  "status": "proved (Lean)",
+  "source_round1": "runs/round1/pod5_lean/agents/lq-p5-w01/lq-p5-w01.lean",
+  "cleanup": "none needed: no #eval commands and no forbidden tokens in primary; source copied byte-identical",
+  "theorems": [
+    {
+      "name": "Pod5.p5Cyc7_eq_one_iff_adj",
+      "statement": "forall (a b : Fin 7), p5Cyc 7 a.val b.val = 1 <-> (a.val + 1) % 7 = b.val \\/ (b.val + 1) % 7 = a.val",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.p5Cyc7_lt_two_iff",
+      "statement": "forall (a b : Fin 7), p5Cyc 7 a.val b.val < 2 <-> a = b \\/ p5Cyc 7 a.val b.val = 1",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5Cyc_eq_of_ge",
+      "statement": "forall {n a b : Nat} (hn : 0 < n) (ha : a <= b) (hb : b < n), p5Cyc n a b = min (b - a) (n - (b - a))",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5Cyc_eq_of_le",
+      "statement": "forall {n a b : Nat} (hn : 0 < n) (hb : b <= a) (ha : a < n), p5Cyc n a b = min (a - b) (n - (a - b))",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5Cyc_eq_one_iff_adj",
+      "statement": "forall {n : Nat} (hn : 1 < n) (a b : Fin n), p5Cyc n a.val b.val = 1 <-> (a.val + 1) % n = b.val \\/ (b.val + 1) % n = a.val",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5Cyc_eq_one_iff_adj_of_le",
+      "statement": "forall {n : Nat} (hn : 1 < n) (a b : Fin n) (hba : b.val <= a.val), p5Cyc n a.val b.val = 1 <-> (a.val + 1) % n = b.val \\/ (b.val + 1) % n = a.val",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5Cyc_le_half",
+      "statement": "forall {n : Nat} (hn : 0 < n) (a b : Fin n), 2 * p5Cyc n a.val b.val <= n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5Cyc_lt",
+      "statement": "forall {n : Nat} (hn : 0 < n) (a b : Fin n), p5Cyc n a.val b.val < n",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5Cyc_symm",
+      "statement": "forall {n : Nat} (a b : Fin n), p5Cyc n a.val b.val = p5Cyc n b.val a.val",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5Cyc_zero_iff",
+      "statement": "forall {n : Nat} (hn : 0 < n) (a b : Fin n), p5Cyc n a.val b.val = 0 <-> a = b",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "files": [
+    "lq-p5-w01.lean",
+    "compile.log",
+    "axioms.log",
+    "exit_code.txt",
+    "lean_manifest.json",
+    "verifier_result.json",
+    "verifier_stdout.txt",
+    "make_manifest.py",
+    "README.md",
+    "submission.json"
+  ],
+  "scripts": [
+    "make_manifest.py"
+  ],
+  "outputs": [
+    "compile.log",
+    "axioms.log",
+    "exit_code.txt",
+    "lean_manifest.json",
+    "verifier_result.json",
+    "verifier_stdout.txt"
+  ],
+  "verifier": {
+    "tool": "checks/verify_lower_and_quantum.py",
+    "version": "1.1.0",
+    "manifest": "runs/round2/pod5_lean_round2/agents/lq-p5-w01/lean_manifest.json",
+    "args": [
+      "--manifest",
+      "runs/round2/pod5_lean_round2/agents/lq-p5-w01/lean_manifest.json",
+      "--rerun-lean",
+      "--json-out",
+      "runs/round2/pod5_lean_round2/agents/lq-p5-w01/verifier_result.json"
+    ],
+    "ok": true,
+    "status": "verified",
+    "summary": {
+      "checked": 1,
+      "passed": 1,
+      "failed": 0,
+      "accepted_as_certificate": 1
+    }
+  },
+  "falsifier": "All 10 statements are pure finite-arithmetic theorems checked by the Lean 4.32.2 kernel and replayed by the strict v1.1.0 verifier; no counterexample exists. Scope limit: general-n adjacency requires 1 < n (fails at n = 1).",
+  "closed_buckets_avoided": "N/A — lower-bound Lean arithmetic cleanup, no upper-bound bucket used",
+  "blockers": []
+}

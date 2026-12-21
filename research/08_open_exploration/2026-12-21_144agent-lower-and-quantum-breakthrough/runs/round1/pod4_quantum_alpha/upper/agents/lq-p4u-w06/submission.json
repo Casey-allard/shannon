@@ -1,0 +1,80 @@
+{
+  "agent": "lq-p4u-w06",
+  "pod": "pod4_upper",
+  "seat": 6,
+  "tree": "tree-cf3b9aaf4be9b9c1",
+  "task": "lq-pod4",
+  "shared_task": "task-25",
+  "claim": "Exact degree-4 clique-localizer audit and minimal-lift formulation for representatives (message 0, Q0={(0,0),(0,1),(1,0),(1,1)}): B_i(Q):=A_i(Q)=sum_{u in Q} A_i^u, K_0(Q0)=[[L_{H^2},L_{H B_0(Q0)}],[L_{B_0(Q0) H},L_{B_0(Q0)^2}]]>=0 (equivalently L_{(cH+dB_0)^2}>=0 for all real c,d), with compressed blocks L_{B_0^2}, L_{(H-B_0)^2}, L_{H^2}; new degree-4 functionals X[b,c]=tau(A_b H^2 A_c), T[b,c]=tau(A_b H B_0(Q0) A_c), E[b,c]=tau(A_b B_0(Q0)^2 A_c); exact orbit counts 20/1463/3082 real parameters (new 4565, total 4957 at m=10,11) and reduced blocks plain [21,10,6,3,12,6,12,6,24,12], doubled K [42,20,12,6,24,12,24,12,48,24]; full-vs-reduced spectrum check at m=3 passes to 7.73e-12. Two corrections: tau(HX)=tau(X) is false under tau=Tr/d,tau(1)=1; sum_i B_i(Q)<=H is false (explicit full protocol counterexample; only Tr V_Q<=Tr H and R_Q^2>=0 valid). No CLARABEL m=10/m=11 status or certificate was obtained before wrap-up; m=11 undecided by this seat.",
+  "status": "numerical",
+  "status_note": "Exact reduction/orbit accounting and m=3 full-vs-reduced validation completed; CLARABEL m=3 CVXPY attempt was killed after ~6m26s with no status; m=10/m=11 not solved before root Round-1 wrap-up. No upper bound, no certificate, no code.",
+  "scripts": [
+    "clique_localizers.py"
+  ],
+  "outputs": [
+    "outputs/clique.json",
+    "outputs/attempt_m3_cvxpy_clarabel.log"
+  ],
+  "files": [
+    "clique_localizers.py",
+    "notes/DEFINITIONS.md",
+    "outputs/clique.json",
+    "outputs/attempt_m3_cvxpy_clarabel.log",
+    "README.md",
+    "submission.json"
+  ],
+  "falsifier": {
+    "invalid_fact_sum_i_B_i_le_H": "Explicit full protocol counterexample in outputs/clique.json and notes/DEFINITIONS.md: H=[[1,1/2],[1/2,1]], msg1 effects diag(3/4,0) at (0,0) and H-diag(3/4,0) at (3,3), msg2 effects diag(0,3/4) at (0,1) and H-diag(0,3/4) at (3,5); all PSD, each message sums to H, zero cross-message product at the only confusable pair; V_Q0=diag(3/4,3/4), H-V_Q0 has eigenvalue -1/4.",
+    "invalid_fact_tau_HX_equals_tau_X": "False under campaign normalization tau=Tr/d, tau(1)=1, tau(H)=1/d; H is trace-1 density matrix, not identity. Hence T[b,c]=tau(A_b H B_0(Q0) A_c) is a new homogeneous degree-4 functional.",
+    "upper_bound_claim": "none claimed; no m=11 exclusion or operator tuple produced"
+  },
+  "closed_bucket_check": "Pod 4 quantum upper arm only; no classical upper-bound bucket 1-37 re-proposed; no Theta(C7) corridor claim; explicitly removes the invalid V_Q<=H assumption that would otherwise over-constrain R_Q.",
+  "evidence": {
+    "definitions": "notes/DEFINITIONS.md",
+    "exact_counts_and_status": "outputs/clique.json",
+    "reduction_validation": {
+      "m": 3,
+      "full_K_dim": 296,
+      "spectrum_max_abs_err": 7.73070496506989e-12,
+      "earlier_run_spectrum_err": 2.5011104298755527e-12,
+      "K_hermiticity_err": 0.0,
+      "old_functionals_category_independence_err": 0.0
+    },
+    "block_sizes": {
+      "plain_L": [21, 10, 6, 3, 12, 6, 12, 6, 24, 12],
+      "doubled_K": [42, 20, 12, 6, 24, 12, 24, 12, 48, 24],
+      "m10_full_K_dim": 982,
+      "m11_full_K_dim": 1080
+    },
+    "parameter_counts_m10_m11": {
+      "old": 392,
+      "X_real": 20,
+      "E_real": 1463,
+      "T_real": 3082,
+      "new_total": 4565,
+      "all_total": 4957,
+      "E_full_orbits": 1625,
+      "E_active_orbits": 1463,
+      "E_zero_orbits": 162,
+      "T_full_orbits": 1625,
+      "T_active_orbits": 1541,
+      "T_zero_orbits": 84
+    },
+    "clarabel": {
+      "m3_cvxpy_attempt": "no status returned; killed after ~6m26s (outputs/attempt_m3_cvxpy_clarabel.log)",
+      "m10": "not solved before wrap-up; primal/dual/residuals/min-eigenvalues unavailable",
+      "m11": "not solved before wrap-up; no exclusion/certificate"
+    },
+    "direct_clarabel_code": "assemble_direct_model and solve_direct_clarabel implemented in clique_localizers.py (sparse svec real-symmetric modes K / separate / B2only); not executed before wrap-up"
+  },
+  "verified_by": [
+    "self: reduction and full-vs-reduced spectrum check at m=3 (7.73e-12), explicit counterexample checked numerically in-session",
+    "lq-p4u-w03: definitions note sent for independent check; no completed independent check yet",
+    "no CLARABEL result to verify"
+  ],
+  "remaining_work": [
+    "run sparse direct Clarabel (assemble_direct_model + solve_direct_clarabel) at m=10 control and m=11, extract primal/dual/residuals/min eigenvalues",
+    "independently verify reduced blocks and the site-vs-clique random-point separation test",
+    "if m=11 is feasible in this lift, include full degree-4 M2 or additional valid blocks (R_Q^2, sum block, K_all over all messages)"
+  ]
+}

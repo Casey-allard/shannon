@@ -1,0 +1,87 @@
+{
+  "agent": "lq-pod6/lq-p6-w09",
+  "pod": "pod6_verifier",
+  "tree": "tree-cf3b9aaf4be9b9c1",
+  "claim": "For m=11 entanglement-assisted zero-error codes on C7 strong-square, the necessary-and-sufficient acceptance data are message-indexed PSD Bob residual effects beta_i^u with one common PSD H (Tr H=1), equal operator completeness sum_u beta_i^u = H for ALL 11 messages, and beta_i^u beta_j^v = 0 for ALL distinct message pairs and ALL closed-neighbourhood confusable vertex pairs of C7 boxtimes C7 (49 vertices, degree 8, closed neighbourhood 9, 196 edges, 441 ordered closed pairs, alpha=10). Rank-one vector/frame data are equivalent only with arbitrary multiplicity per (message,vertex); the prior single-vector-per-vertex frame ansatz is a strict sufficient subset. Exact verification is possible over Q(i) via exact LDL PSD and exact matrix sums/products; floating-point residual gates (including any positive tolerance below 1e-12) can only certify numerical candidates and can be passed by explicit non-codes. Proposed tolerances and 11 weak-predicate counterexamples are supplied and all pass/fail assertions succeed.",
+  "status": "proved (written proof)",
+  "status_detail": "The equivalence and counterexample constructions are written proofs; all 11 counterexamples and 4 positive controls are additionally checked in exact rational/Q(i) arithmetic by the supplied script. No m=11 witness and no corridor move is claimed.",
+  "scripts": [
+    "redteam_povm_acceptance.py"
+  ],
+  "outputs": [
+    "results.json",
+    "run_log.txt"
+  ],
+  "files": [
+    "AUDIT_NOTE.md",
+    "ACCEPTANCE_CRITERIA.json",
+    "redteam_povm_acceptance.py",
+    "results.json",
+    "run_log.txt",
+    "submission.json"
+  ],
+  "hashes_sha256": {
+    "AUDIT_NOTE.md": "087184e854db2c4e13ee353ba7747b50f01de42e8d2d7df885d3089a64f28dbe",
+    "ACCEPTANCE_CRITERIA.json": "8e6768fecca5a6146e5edb105785199667e7801e18a52e69fa13f9a77843991b",
+    "redteam_povm_acceptance.py": "e6c71fff868e9c74b076e828d2863b157266e05c548e2e3a7585aa3fe03b00e8",
+    "results.json": "69284436f3dcec8aeb63802a46f37feb439f6a81ad8ad1b04468f2fd4232dac9",
+    "run_log.txt": "6c4749c5839050b1ca421e0c8b78daa9c3f5aa1f0aa7c74885ca899b2b15f776"
+  },
+  "commands": [
+    "cd research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod6_verifier/agents/lq-p6-w09 && CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error redteam_povm_acceptance.py --out results.json"
+  ],
+  "evidence": {
+    "exit_status": 0,
+    "all_assertions_pass": true,
+    "graph_invariants": {
+      "vertices": 49,
+      "degree_strong": 8,
+      "closed_neighborhood_size": 9,
+      "unordered_edges": 196,
+      "ordered_closed_confusable_pairs": 441,
+      "alpha_C7_sq": 10,
+      "cartesian_wrong_graph_degree": 4,
+      "cartesian_wrong_graph_closed_neighborhood_size": 5,
+      "cartesian_wrong_graph_edges": 98
+    },
+    "positive_controls": {
+      "P1_classical_m10_exact": "exact=True numeric=True",
+      "P2_within_message_adjacent_overlap": "exact=True numeric=True",
+      "P3_rank2_effects_general_PSD": "exact=True numeric=True",
+      "P4_rank_one_frame_multiplicity": "exact=True numeric=True"
+    },
+    "counterexamples": {
+      "CE1_only_one_message_pairwise": "weak=True strict_numeric=False exact=False",
+      "CE2_open_neighborhood_missing_self": "weak=True strict_numeric=False exact=False",
+      "CE3_wrong_cartesian_confusability": "weak=True strict_numeric=False exact=False",
+      "CE4_trace_not_normalized": "weak=True strict_numeric=False exact=False",
+      "CE5_trace_only_completeness": "weak=True strict_numeric=False exact=False",
+      "CE6_loose_orthogonality_tolerance": "weak=True strict_numeric=False exact=False (residual_F=5e-13)",
+      "CE7_loose_PSD_tolerance": "weak=True strict_numeric=False exact=False (min_eig=-5e-13)",
+      "CE8_missing_m11_message": "weak=True strict_numeric=False exact=False",
+      "CE9_only_same_vertex_check": "weak=True strict_numeric=False exact=False",
+      "CE10_loose_completeness_tolerance": "weak=True strict_numeric=False exact=False (residual=5e-13)",
+      "CE11_rank_deficient_support_projection": "weak=True strict_numeric=False exact=False"
+    },
+    "boundary_tests": {
+      "B1_residual_exactly_1e-12_fails_strict_gate": true,
+      "B2_residual_5e-13_passes_literal_1e-12_fails_internal_1e-13_margin": true
+    }
+  },
+  "falsifier": "A claimed m=11 POVM code that fails any exact condition (wrong count/shape, non-PSD, trace != 1, sum_u beta_i^u != H as operators for some message, nonzero beta_i^u beta_j^v for some i != j and closed-neighbourhood confusable u,v) is not a code; conversely any acceptance predicate that accepts any of CE1-CE11 is unsound. A residual-based gate accepting residual > 0 as an exact code is unsound (CE6/CE10/CE7).",
+  "closed_buckets_or_constraints_avoided": "No upper-bound engine and no lower-bound witness is proposed; this is verification/red-team infrastructure. It does not touch Buckets 1-37, POD1C, T4-SHEARER-TC-1118, or single-vertex P3^d variance floors; no corridor movement is claimed.",
+  "blockers": "None for this audit deliverable. Mathematical open item remains 10 <= alpha*(C7 strong-square) <= 11: no m=11 witness or impossibility proof is produced here. No positive m=11 fixture can exist without settling that question; the m=11 path is exercised via the message-count rejection CE8 and the general predicate on m=10/m=2 controls.",
+  "read_only_sources_consulted": [
+    "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/COMMON_BRIEF.md",
+    "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/TARGETS.md",
+    "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/WITNESS_FORMAT.md",
+    "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/checks/README.md",
+    "research/01_spectral_and_upper_atlas/MASTER_OBSTRUCTION_MAP_2026-12-20.md (all Buckets 1-37, lines 1-287)",
+    "research/08_open_exploration/2026-12-20_alpha-star-c7-sq/checks/povm_search.py",
+    "research/08_open_exploration/2026-12-20_alpha-star-c7-sq/notes/povm_search.md",
+    "research/08_open_exploration/2026-12-20_alpha-star-c7-sq/README.md",
+    "research/08_open_exploration/2026-12-20_alpha-star-c7-sq/notes/operator_lemmas.md",
+    "research/08_open_exploration/2026-12-20_alpha-star-c7-sq/notes/proof_reconstruction.md",
+    "research/08_open_exploration/2026-12-20_alpha-star-c7-sq/notes/independent_audit.md"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "agent": "lq-p4l-w10",
+  "pod": "pod4_lower",
+  "tree": "tree-cf3b9aaf4be9b9c1",
+  "task": "R2-6 / task-33",
+  "status": "numerical",
+  "claim": "Round-2 SDP/GNS-guided search on C7 strong-square at m=11, ranks r=3..16. Reproduced upper-W08 GNS multiplication-operator extraction from the round-1 degree-3 m=11 SCS p=0.0005 pseudo-moment for d=2..6 (r=4,9,16,25,36), normalized to Tr rho=1 and verified with shared common.verify_ensemble. Best PSD GNS near-candidate is r=16 (d=4): min_eig_beta +3.53e-6, sum residual 1.1e-16, cross_product_fro_max 2.2908e-5 (PSD); r=9: cross 5.118e-5; r=4: cross 1.298e-4. d=5,6 have negative normalized beta eigenvalues (~-2.8e-6, -2.0e-6) and cross 1.67e-5/8.60e-6. Implemented complete general-PSD block-frame K=r parametrization with fast identities beta_i^u=(A_i^u)^H A_i^u, S_i^u=sum_{v~u} beta_i^v, S_tot^u=sum_j S_j^u, Fo=sum_{i,u} tr(beta_i^u(S_tot^u-S_i^u)), grad Fo=2 A_i^u(S_tot^u-S_i^u). Warm-starting r=16 (K=16) at the GNS candidate and running 250 Stiefel-Adam steps (lr 0.01) reduced Fo 2.34704 -> 0.711222 with Q Stiefel error 3.55e-15, sum residual 7.2e-16, min_eig_beta -8.1e-17, but the validation cross_product_fro_max worsened to 8.08e-2 (trace-product surrogate misaligned with Frobenius residual; six lam components collapsed toward 0). No m=11 beta ensemble reached residual <1e-12; no povm_code manifest is claimed. Round-1 thresholds used as context: theta(C7^2)=theta'=11.0069156990... (CLARABEL optimal 11.0069157246978, theta' 11.0069157012986), m<=11 from HS-Gram, m=12 infeasible, twirled Shor trivial; no new CLARABEL SDP solve in round-2 wrap-up.",
+  "scripts": [
+    "scripts/r2_01_gns_extract.py",
+    "scripts/r2_02_blockframe_polish.py"
+  ],
+  "outputs": [
+    "outputs/gns_extract.json",
+    "outputs/gns_extract.log",
+    "outputs/polish/r16_gns_warm_lr01_s250.json",
+    "outputs/polish_r16_gns_s250.log",
+    "outputs/arrays/gns_r4_raw.npz",
+    "outputs/arrays/gns_r9_raw.npz",
+    "outputs/arrays/gns_r16_raw.npz",
+    "outputs/arrays/polished_r16_gns_warm_lr01_s250.npz",
+    "outputs/ROUND2_SUMMARY.md"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "outputs/ROUND2_SUMMARY.md",
+    "scripts/r2_01_gns_extract.py",
+    "scripts/r2_02_blockframe_polish.py",
+    "outputs/gns_extract.json",
+    "outputs/gns_extract.log",
+    "outputs/polish/r16_gns_warm_lr01_s250.json",
+    "outputs/polish_r16_gns_s250.log",
+    "outputs/arrays/gns_r4_raw.npz",
+    "outputs/arrays/gns_r9_raw.npz",
+    "outputs/arrays/gns_r16_raw.npz",
+    "outputs/arrays/polished_r16_gns_warm_lr01_s250.npz"
+  ],
+  "headline_numbers": {
+    "best_rank": 16,
+    "best_method": "GNS multiplication-operator extraction from degree-3 SCS p=0.0005 pseudo-moment",
+    "best_cross_product_fro_max": 2.290778307956164e-05,
+    "best_sum_residual": 1.1102230246251565e-16,
+    "best_min_eig_beta": 3.5303719463108672e-06,
+    "r9_cross_product_fro_max": 5.118401800778681e-05,
+    "r4_cross_product_fro_max": 0.00012975745203096784,
+    "polished_r16_initial_Fo": 2.3470402658188836,
+    "polished_r16_best_Fo": 0.7112223022019162,
+    "polished_r16_validation_cross_product_fro_max": 0.08079774295955289,
+    "manifest_threshold_1e-12_reached": false
+  },
+  "falsifier": "An explicit r in [3,16] general PSD beta ensemble whose common.verify_ensemble residuals are <1e-12 would be a valid m=11 candidate code and must be stored with common.save_candidate plus a povm_code manifest. Nonzero residuals from the GNS/block-frame polish are negative numerical evidence only, not an exclusion of m=11. The r=16 trace-product surrogate result (Fo down, Frobenius residual up) falsifies Fo as a proxy for the common.verify_ensemble residual.",
+  "closed_bucket_avoidance": "Only the allowed Pod-4 finite-graph quantum decision alpha*(C7 strong-square) in {10,11}; no closed classical upper-bound bucket 1-37, no protected path, no other pod's round-2 output modified; round-1 sources read-only; writes confined to runs/round2/pod4_lower_round2/agents/lq-p4l-w10/; no git, no installs, CPU only."
+}

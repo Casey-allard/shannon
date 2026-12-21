@@ -1,0 +1,241 @@
+{
+  "agent": "lq-p3-w22",
+  "pod": "pod3_blowup",
+  "claim": "Deterministic pure-stdlib exact verifier for discrete Z7^d witnesses (two independent zero-conflict methods: center-bitset offset-box marking and pairwise cyclic-Chebyshev point-index bitsets), exact Fraction continuous-torus witnesses, and compact product generators (factor sha256/certificates, exact size/dimension, block lemma, optional stream). Selftests 41/41 pass; all 5 seeds valid; product-lift/torus/generator crosschecks 4/4 valid. No baseline-beating witness found among verified inputs.",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "pod3_verify.py"
+  ],
+  "outputs": [
+    "selftest_output.txt",
+    "seed_verification.json",
+    "crosscheck.json"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "pod3_verify.py",
+    "selftest_output.txt",
+    "seed_verification.json",
+    "crosscheck.json",
+    "crosscheck/witness-product-d4xd4-d8-M11664.json",
+    "crosscheck/witness-product-d4xd5-d9-M39636.json",
+    "crosscheck/witness-torus-grid-d5-M243.json",
+    "crosscheck/factor-d4-M108.json",
+    "crosscheck/generator-product-d4xd4-d8-M11664.json"
+  ],
+  "falsifier": "Run `CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error pod3_verify.py --selftest`; it must report 41/41. A discrete witness is refuted by any pair at cyclic Chebyshev distance <= 1 (selftest invalid_near_conflict_6mod7_one_coord); a torus witness by any pair with exact cyclic L_infinity < 1 (selftest invalid_torus_99_over_100_conflict, invalid_torus_conflict_exact_7_over_8). Any baseline claim is refuted if M*10^(16d) <= 32588407547461085^d (exact integer check in exact_baseline_beat).",
+  "closed_bucket_check": {
+    "closest_buckets": [],
+    "why_not_closed": "This is a lower-bound exact witness verifier/red-team harness, not an upper-bound proposal; it does not revive any closed bucket 1-37, POD1C, T4-SHEARER-TC-1118, or local-field variance floors. Seeds/crosschecks are all below the certified baseline and no new record is claimed."
+  },
+  "verifier": {
+    "path": "pod3_verify.py",
+    "sha256": "ac5663e42b716eb63dfefd3f3d6655d6c6672efb5c2c8f5c8a078f6e8a1cc98a",
+    "selftest": {
+      "path": "selftest_output.txt",
+      "sha256": "a2a2d781c6de76c34a66f6b654510ec218a34b1258791506922c9ab92794e24f",
+      "total_cases": 41,
+      "passed": 41,
+      "failed": 0,
+      "all_passed": true
+    },
+    "discrete_methods": [
+      "big-integer ambient center-bitset offset-box marking (A = union_{delta in {-1,0,1}^d minus 0} (S+delta); conflict iff A & S != 0; fallback set marking for d>10)",
+      "point-index bitset all-pairs cyclic Chebyshev (exact distance histogram 0..3; conflicts = pairs at distance <=1; run summary cross-checked against literal pairwise loop in selftests)"
+    ],
+    "torus_method": "strict 'p'/'p/q' string parsing with Fraction; exact cyclic L_infinity >= 1 on R/(7/2)Z; literal Fraction pairwise for M<=300; exact common-denominator scaled-integer bitset candidate superset + exact integer distance check for larger M (no numpy/float).",
+    "generator_method": "factor sha256/seed_sha256 validated against bytes under pod3 agents/ or read-only seeds/; each factor fully re-verified (shared cache); total d=sum, M=product checked; block lemma for product/concat types; twisted types rejected unsupported; optional full deterministic stream+sha256 when total M <= threshold."
+  },
+  "seed_verification": {
+    "path": "seed_verification.json",
+    "sha256": "cfa669a31a43ee3994417ea8439dca34c38c4319b08497b5a57d2d0b3715eee5",
+    "verifier_sha256": "ac5663e42b716eb63dfefd3f3d6655d6c6672efb5c2c8f5c8a078f6e8a1cc98a",
+    "total": 5,
+    "valid": 5,
+    "invalid": 0,
+    "seeds": [
+      {
+        "file": "d4_M108.txt",
+        "d": 4,
+        "M": 108,
+        "seed_sha256": "fe438f33338f2401d4647edf6a8596988621ba101363ea1637e6561bb693ee20",
+        "valid": true,
+        "beats_baseline": false,
+        "pairs_at_distance": {
+          "0": 0,
+          "1": 0,
+          "2": 1512,
+          "3": 4266
+        }
+      },
+      {
+        "file": "d5_M367.txt",
+        "d": 5,
+        "M": 367,
+        "seed_sha256": "d10f43a2b03eb020099dce3502ce8f9b07d4d8d9adaf416816be1d311a1837d0",
+        "valid": true,
+        "beats_baseline": false,
+        "pairs_at_distance": {
+          "0": 0,
+          "1": 0,
+          "2": 12546,
+          "3": 54615
+        }
+      },
+      {
+        "file": "d6_M1118.txt",
+        "d": 6,
+        "M": 1118,
+        "seed_sha256": "44dc88356a469f9d3829aad93734e65957ea197ee9f90c79b7a80dadb5d8726a",
+        "valid": true,
+        "beats_baseline": false,
+        "pairs_at_distance": {
+          "0": 0,
+          "1": 0,
+          "2": 84496,
+          "3": 539907
+        }
+      },
+      {
+        "file": "d7_M3686.txt",
+        "d": 7,
+        "M": 3686,
+        "seed_sha256": "a03c223141d149a98af5b91ca3cd2061d6bf6688b0fcc9c0dfd68a8175f80c9a",
+        "valid": true,
+        "beats_baseline": false,
+        "pairs_at_distance": {
+          "0": 0,
+          "1": 0,
+          "2": 684636,
+          "3": 6106819
+        }
+      },
+      {
+        "file": "d8_M12143.txt",
+        "d": 8,
+        "M": 12143,
+        "seed_sha256": "79e5decb5fe82755544db83093f5d57a28025e575aaaf2beea0f4b660542aa59",
+        "valid": true,
+        "beats_baseline": false,
+        "pairs_at_distance": {
+          "0": 0,
+          "1": 0,
+          "2": 5235741,
+          "3": 68484412
+        }
+      }
+    ],
+    "note": "Full seed SHA-256 values are recorded here and in seed_verification.json."
+  },
+  "crosscheck": {
+    "path": "crosscheck.json",
+    "sha256": "fcd6c00977d9a814414bc51ecfe4b1b16ccf09f5fa7935a92661d219e80b74d4",
+    "verifier_sha256_at_run": "5912cf845f9e07dfd1d516ae1461807b5cd59d7944116a596ca41c3f6139b6d8",
+    "note": "Produced by verifier revision 5912... before final ac566... patch; rerun --crosscheck under final verifier for regenerated timings/hashes.",
+    "entries_total": 4,
+    "entries_valid": 4,
+    "entries_invalid": 0,
+    "beats_baseline": [],
+    "entries": [
+      {
+        "witness_id": "lq-p3-w22-product-d4xd4-d8-M11664-v1",
+        "d": 8,
+        "M": 11664,
+        "valid": true,
+        "min_cyclic_chebyshev_distance": 2,
+        "file_sha256_prefix": "c4ceccee898b9d4e",
+        "timings_seconds": {
+          "method_a": 13.917885,
+          "method_b": 4.473595
+        }
+      },
+      {
+        "witness_id": "lq-p3-w22-product-d4xd5-d9-M39636-v1",
+        "d": 9,
+        "M": 39636,
+        "valid": true,
+        "min_cyclic_chebyshev_distance": 2,
+        "file_sha256_prefix": "d8b4f04dc9a0212b",
+        "timings_seconds": {
+          "method_a": 301.095808,
+          "method_b": 49.843689
+        }
+      },
+      {
+        "witness_id": "lq-p3-w22-torus-grid-d5-M243-v1",
+        "d": 5,
+        "M": 243,
+        "valid": true,
+        "min_pairwise_cyclic_linf": "1",
+        "file_sha256_prefix": "d65fdf21811b10a8",
+        "timings_seconds": {
+          "torus_exact_pairwise": 3.980093
+        }
+      },
+      {
+        "witness_id": "lq-p3-w22-compact-product-d4xd4-d8-M11664-v1",
+        "d": 8,
+        "M": 11664,
+        "valid": true,
+        "streamed": true,
+        "stream_count": 11664,
+        "timings_seconds": {
+          "total": 0.129857
+        }
+      }
+    ]
+  },
+  "witnesses": [
+    {
+      "path": "crosscheck/witness-product-d4xd4-d8-M11664.json",
+      "sha256": "c4ceccee898b9d4e...",
+      "d": 8,
+      "M": 11664,
+      "kind": "discrete_z7",
+      "beats_baseline": false,
+      "representation": "materialised_points"
+    },
+    {
+      "path": "crosscheck/witness-product-d4xd5-d9-M39636.json",
+      "sha256": "d8b4f04dc9a0212b...",
+      "d": 9,
+      "M": 39636,
+      "kind": "discrete_z7",
+      "beats_baseline": false,
+      "representation": "materialised_points"
+    },
+    {
+      "path": "crosscheck/witness-torus-grid-d5-M243.json",
+      "sha256": "d65fdf21811b10a8...",
+      "d": 5,
+      "M": 243,
+      "kind": "continuous_torus",
+      "beats_baseline": false,
+      "representation": "materialised_points"
+    },
+    {
+      "path": "crosscheck/generator-product-d4xd4-d8-M11664.json",
+      "sha256": "d6826185befe8a3b...",
+      "d": 8,
+      "M": 11664,
+      "kind": "compact_generator",
+      "beats_baseline": false,
+      "representation": "compact_generator"
+    }
+  ],
+  "witnesses_note": "Full sha256 values are in crosscheck.json entries[].file_sha256; the entries above are self-constructed verification fixtures, not new records.",
+  "scan": {
+    "verification_report": null,
+    "status": "interrupted_by_hard_sync",
+    "note": "Full pod3 agents/** scan started but stopped at hard-sync wrap-up before writing verification_report.json. Rerun `pod3_verify.py --scan` on frozen tree; verifier supports materialised discrete/torus witnesses and w02/w18 compact generators. No baseline-beating witness found in verified inputs so far.",
+    "command": "CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error pod3_verify.py --scan"
+  },
+  "issues_discovered": [
+    "Lead pitfall confirmed and handled: zero-conflict is pairwise cyclic Chebyshev >= 2; radius-1 closed neighborhoods of valid codewords may overlap (distance exactly 2), so method A checks center bitset offset boxes, not neighborhood disjointness.",
+    "Crosscheck.json and its timings were generated by verifier revision 5912... before final patch ac566... (generator_id alias, shared cache, seed-file factors, fast exact scaled torus path). Rerun --crosscheck to regenerate under final verifier hash.",
+    "Authoritative scan report pending hard-sync rerun; other workers were adding JSON files during wrap-up (inventory grew ~120 -> ~272).",
+    "Compact generators with d>16 exist (w02 d17-20, w18 d11-26); verified mathematically and flagged schema_d_1_16=false rather than silently rejected. Materialised witnesses enforce WITNESS_FORMAT d 1..16.",
+    "Twisted/glued compact generator types are reported unsupported (not certified) because the product block lemma does not apply."
+  ]
+}

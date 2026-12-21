@@ -1,0 +1,888 @@
+{
+  "pod": "pod5_lean",
+  "title": "LQ Pod 5 \u2014 pure Lean 4.32.2 lower-bound and continuous-torus blow-up formalizer",
+  "mission": "Formalize the exact rational continuous-torus (R/(7/2)Z)^d packing -> Theta(C7) >= M^(1/d) blow-up theorem in pure Lean 4.32.2 Init only, so any Pod-2 rational witness yields a Lean-certified lower bound; formalize new discrete record witnesses when available.",
+  "timeline": {
+    "tree": "tree-cf3b9aaf4be9b9c1",
+    "tasks": "lq-pod5",
+    "shared_task": "task-27"
+  },
+  "generated_utc": "2026-12-21T03:07:19Z",
+  "headcount": 24,
+  "lead": "lq-pod5",
+  "workers": [
+    "lq-p5-w01",
+    "lq-p5-w02",
+    "lq-p5-w03",
+    "lq-p5-w04",
+    "lq-p5-w05",
+    "lq-p5-w06",
+    "lq-p5-w07",
+    "lq-p5-w08",
+    "lq-p5-w09",
+    "lq-p5-w10",
+    "lq-p5-w11",
+    "lq-p5-w12",
+    "lq-p5-w13",
+    "lq-p5-w14",
+    "lq-p5-w15",
+    "lq-p5-w16",
+    "lq-p5-w17",
+    "lq-p5-w18",
+    "lq-p5-w19",
+    "lq-p5-w20",
+    "lq-p5-w21",
+    "lq-p5-w22",
+    "lq-p5-w23"
+  ],
+  "deliverables": {
+    "roster": "ROSTER.json",
+    "lean_inventory": [
+      "LEAN_INVENTORY.json",
+      "LEAN_INVENTORY.md"
+    ],
+    "pod_report": [
+      "POD_REPORT.json",
+      "POD_REPORT.md"
+    ],
+    "lead_agent_dir": "agents/lq-pod5/",
+    "worker_agent_dirs": "agents/lq-p5-w01/ ... agents/lq-p5-w23/",
+    "per_agent_required_files": [
+      "submission.json",
+      "README.md",
+      "<agent>.lean",
+      "compile.log",
+      "axioms.log",
+      "lean_manifest.json"
+    ],
+    "verifier_results": "tools/verify_final.json"
+  },
+  "summary": {
+    "agent_dirs": 24,
+    "complete_agents": 24,
+    "primary_lean_modules": 24,
+    "declarations_printed": 391,
+    "axiom_free_declarations": 68,
+    "axiom_union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_static_hits": 0,
+    "shared_verifier_summary": {
+      "accepted_as_certificate": 24,
+      "checked": 24,
+      "failed": 0,
+      "passed": 24
+    },
+    "lean_version": "4.32.2",
+    "imports": "Init (+ Init.Omega for the omega tactic); no Mathlib, no Std"
+  },
+  "scientific_results": {
+    "torus_blowup_master": {
+      "statement": "For q > 0 and any resolution-q rational torus packing S (integers in [0,7q) representing coordinates u/(2q) on (R/(7/2)Z)^d, pairwise cyclic Linf >= 1), ThetaGe S.length d holds: for every k there is a Z7^(d*k) packing of size S.length^k. Hence Theta(C7) >= M^(1/d).",
+      "lead": {
+        "agent": "lq-pod5",
+        "file": "agents/lq-pod5/Pod5Master.lean",
+        "theorem": "Pod5.p5Master_torus_to_thetaGe",
+        "present": true
+      },
+      "independent_w11": {
+        "agent": "lq-p5-w11",
+        "file": "agents/lq-p5-w11/lq-p5-w11.lean",
+        "theorem": "Pod5.p5Master_torus_to_thetaGe",
+        "present": true
+      },
+      "independent_w20_raw_list": {
+        "agent": "lq-p5-w20",
+        "file": "agents/lq-p5-w20/lq-p5-w20.lean",
+        "theorem": "Pod5.p5TorusCertificate_thetaGe",
+        "present": true
+      }
+    },
+    "rational_decimal_form": {
+      "statement": "a^d <= M*b^d and ThetaGe M d imply ThetaGeRat a b d (a^(d*k) <= b^(d*k) * |S| for all k).",
+      "theorems": [
+        "Pod5.p5ThetaGeRat_of_ineq",
+        "Pod5.p5Master_torus_to_thetaGeRat",
+        "Pod5.p5Master_z7_to_thetaGeRat",
+        "Pod5.p5ThetaGeRat_of_bound"
+      ]
+    },
+    "d5_size_368_conditional_bound": {
+      "statement": "Any size-368 resolution-q torus packing in dimension 5 certifies Theta(C7) >= 32588407547461085/10^16 = 3.2588407547461085.",
+      "lead_theorem": "Pod5.p5TorusD5_368_baseline",
+      "lead_side_inequality": "Pod5.p5BaselineD5Ineq",
+      "worker_theorems": [
+        "Pod5.p5ThetaGe368_baseline",
+        "Pod5.p5ThetaGe368_implies_baseline",
+        "Pod5.p5D5_368_decimal",
+        "Pod5.p5D5_368_beats_baseline"
+      ]
+    },
+    "floor_transfer": {
+      "statement": "Coordinatewise floor division by q maps a resolution-q torus packing injectively to a Z7^d packing of equal size; the per-coordinate lemma: if p5Cyc 7 (u/q) (v/q) < 2 then p5Cyc (7q) u v < 2q.",
+      "theorems": [
+        "Pod5.p5FloorLemma",
+        "Pod5.p5TorusPacking_exists_z7_packing",
+        "Pod5.p5FloorPoint_map_packing",
+        "Pod5.p5_floor_conflict_imp",
+        "Pod5.p5FloorLemma_indep",
+        "Pod5.p5FloorLemma_indep'",
+        "Pod5.torus_to_z7_packing"
+      ]
+    },
+    "discrete_product_and_powers": {
+      "statement": "Cartesian product of Z7 packings adds dimensions and multiplies sizes; hence one M-point d-dimensional packing gives M^k in dimension d*k.",
+      "theorems": [
+        "Pod5.p5Z7Packing_product",
+        "Pod5.p5Z7Packing_pow",
+        "Pod5.p5ThetaGe_of_z7Packing",
+        "Pod5.p5Z7Packing_product",
+        "Pod5.p5Z7Packing_pow"
+      ]
+    },
+    "torus_product_and_embedding": {
+      "statement": "Torus packing numbers are supermultiplicative; discrete packings embed into every resolution q; grid refinement preserves packings.",
+      "theorems": [
+        "Pod5.p5TorusPacking_product",
+        "Pod5.p5Z7Packing_exists_torus_packing",
+        "Pod5.p5TorusPacking_scale_grid"
+      ]
+    },
+    "exact_rational_checkers": {
+      "statement": "Computable Bool checkers for raw Z7 and rational-torus witness rows with kernel-proved soundness (and completeness for Z7 / well-formed torus rows).",
+      "theorems": [
+        "Pod5.p5CheckZ7_sound",
+        "Pod5.p5CheckZ7_complete",
+        "Pod5.p5CheckTorus_sound",
+        "Pod5.p5CheckTorus_complete"
+      ]
+    },
+    "kernel_certified_witnesses": {
+      "d4_M108": {
+        "agent": "lq-p5-w17",
+        "theorems": [
+          "Pod5.p5D4List_packing_and_length",
+          "Pod5.p5SeedD4_packing",
+          "Pod5.p5D4_thetaGe"
+        ],
+        "note": "Full 108-point d=4 seed kernel-certified by decide (~59 s); ThetaGe 108 4 is a validation bound (3.2237), not a new record."
+      },
+      "small": {
+        "agent": "lq-p5-w16",
+        "theorems": [
+          "Pod5.p5Small_d1_M3",
+          "Pod5.p5Small_d2_M7",
+          "Pod5.p5Small_d2_M10",
+          "Pod5.p5Small_d3_M33",
+          "Pod5.p5Small_thetaGe_d2_M10"
+        ],
+        "note": "d=2 M=10 certifies Theta(C7) >= sqrt(10); d=3 M=33 validation."
+      },
+      "seed_decimal_implications": {
+        "agent": "lq-p5-w21",
+        "theorems": [
+          "Pod5.p5SeedD4_decimal",
+          "Pod5.p5SeedD5_decimal",
+          "Pod5.p5SeedD6_decimal",
+          "Pod5.p5SeedD7_decimal",
+          "Pod5.p5SeedD8_decimal"
+        ]
+      }
+    },
+    "exact_threshold_arithmetic": {
+      "agent": "lq-p5-w13",
+      "theorems": [
+        "Pod5.p5Threshold_table"
+      ],
+      "note": "Kernel decide certificates of (M_d - 1)*10^(16d) < 32588407547461085^d < M_d*10^(16d) for d=5..16 with M_d the TARGETS minimal thresholds. Erratum: the literal displayed assignment form with an extra ^d on M_d was false and is refuted inside the Lean file; the corrected threshold statement is proved."
+    }
+  },
+  "errata_and_scope_adjustments": [
+    {
+      "agent": "lq-p5-w13",
+      "issue": "Assignment's displayed threshold inequalities carried an extra ^d on M_d. Correct statement: (M_d-1)*10^(16d) < 32588407547461085^d < M_d*10^(16d). Corrected forms kernel-proved for d=5..16; literal false forms kernel-refuted as p5Threshold_literal_d5_lower_refuted / p5Threshold_literal_d4_refuted."
+    },
+    {
+      "agent": "lq-p5-w22",
+      "issue": "Hypothesis-free p5TorusConflict 1 d x y <-> p5PowAdj d x y is false at x=y; proved the correct envelope p5TorusConflict_one_iff_eq_or_powAdj and the distinct-point equivalence with hne : x != y."
+    },
+    {
+      "agent": "lq-p5-w05, lq-p5-w06",
+      "issue": "Positivity side conditions hq : 0 < q (resp. hr : 0 < r) are required for the embeddings/scaling because TorusPoint 0 d = Fin d -> Fin 0 is empty for d > 0."
+    },
+    {
+      "agent": "lq-p5-w16",
+      "issue": "Kernel decide on 108 points ~59 s; larger seed d=5 M=367 is being assessed row-wise (see blockers if not fully kernel-certified)."
+    }
+  ],
+  "members": [
+    {
+      "agent": "lq-p5-w01",
+      "role": "worker",
+      "task": "cycdist",
+      "status": "proved (Lean)",
+      "claim": "For the canonical p5Cyc (n a b : Nat) = min ((a+n-b)%n) (n-((a+n-b)%n)): on Fin n it is symmetric, vanishes iff a=b (n>0), is < n and at most n/2; on Fin 7, distance <2 iff equal or distance 1, and distance 1 iff cyclically adjacent (and its general-n version for n>=2).",
+      "primary_file": "agents/lq-p5-w01/lq-p5-w01.lean",
+      "declarations": 10,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "files": [
+        "README.md",
+        "axioms.log",
+        "compile.exit",
+        "compile.log",
+        "lean_manifest.json",
+        "lq-p5-w01.lean",
+        "submission.json"
+      ],
+      "blockers": [],
+      "errors": []
+    },
+    {
+      "agent": "lq-p5-w02",
+      "role": "worker",
+      "task": "torus_defs",
+      "status": "proved (Lean)",
+      "claim": "The canonical torus/Z7 packing definitions are copied into pure Init Lean 4.32.2 and the foundational structural lemmas hold: resolution q=1 equals the discrete Z7 packing notion, Z7 packings are exactly Nodup pairwise-nonconflicting lists, packings are closed under sublists/take/drop and include the empty list and singletons, and ThetaGe M 0 holds iff M <= 1.",
+      "primary_file": "agents/lq-p5-w02/lq-p5-w02.lean",
+      "declarations": 17,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "files": [
+        "README.md",
+        "axioms.log",
+        "compile.log",
+        "lean_manifest.json",
+        "lq-p5-w02.lean",
+        "submission.json"
+      ],
+      "blockers": [],
+      "errors": []
+    },
+    {
+      "agent": "lq-p5-w03",
+      "role": "worker",
+      "task": "floor_coord",
+      "status": "proved (Lean)",
+      "claim": "For every q > 0 and u, v : Fin (7*q), if p5Cyc 7 (u.val/q) (v.val/q) < 2 then p5Cyc (7*q) u.val v.val < 2*q; equivalently, if 2*q <= p5Cyc (7*q) u.val v.val then 2 <= p5Cyc 7 (u.val/q) (v.val/q), so in particular u.val/q != v.val/q.",
+      "primary_file": "agents/lq-p5-w03/lq-p5-w03.lean",
+      "declarations": 13,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "files": [
+        "README.md",
+        "axioms.log",
+        "compile.log",
+        "compile.sh",
+        "lean_manifest.json",
+        "lq-p5-w03.lean",
+        "submission.json"
+      ],
+      "blockers": [],
+      "errors": []
+    },
+    {
+      "agent": "lq-p5-w04",
+      "role": "worker",
+      "task": "floor_transfer",
+      "status": "proved (Lean)",
+      "claim": "For every q > 0 and d, the coordinatewise floor map p5FloorMap q d hq : TorusPoint q d -> Z7Point d sends any resolution-q torus packing to a Z_7^d packing of equal length, and in particular maps distinct members of a torus packing injectively; any resolution-q torus packing S yields a Z_7^d packing T with T.length = S.length.",
+      "primary_file": "agents/lq-p5-w04/lq-p5-w04.lean",
+      "declarations": 13,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "files": [
+        "README.md",
+        "axioms.log",
+        "compile.log",
+        "lean_manifest.json",
+        "lq-p5-w04.lean",
+        "submission.json"
+      ],
+      "blockers": [],
+      "errors": []
+    },
+    {
+      "agent": "lq-p5-w05",
+      "role": "worker",
+      "task": "discrete_embed",
+      "status": "proved (Lean)",
+      "claim": "For every q > 0, the embedding p5ScaleZ7 q hq : Z7Point d -> TorusPoint q d, x |-> fun i => (x i).val * q, is injective, satisfies the exact cyclic-distance scaling p5Cyc (7*q) (a.val*q) (b.val*q) = q * p5Cyc 7 a.val b.val, maps every discrete Z7^d packing to a resolution-q torus packing of the same length, and hence every discrete Z7^d packing of length M yields a torus packing of the same length M.",
+      "primary_file": "agents/lq-p5-w05/lq-p5-w05.lean",
+      "declarations": 10,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "files": [
+        "README.md",
+        "axioms.log",
+        "compile.log",
+        "lean_manifest.json",
+        "lq-p5-w05.lean",
+        "submission.json"
+      ],
+      "blockers": [],
+      "errors": []
+    },
+    {
+      "agent": "lq-p5-w06",
+      "role": "worker",
+      "task": "scale_grid",
+      "status": "proved (Lean)",
+      "claim": "For every positive integer r, scaling every integer numerator of a resolution-q rational torus point by r defines an injection into resolution q*r that preserves and reflects cyclic L-infinity conflicts, hence maps every resolution-q packing to a packing of the same cardinality at resolution q*r.",
+      "primary_file": "agents/lq-p5-w06/lq-p5-w06.lean",
+      "declarations": 6,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "files": [
+        "README.md",
+        "axioms.log",
+        "compile.log",
+        "lean_manifest.json",
+        "lq-p5-w06.lean",
+        "submission.json"
+      ],
+      "blockers": [],
+      "errors": []
+    },
+    {
+      "agent": "lq-p5-w07",
+      "role": "worker",
+      "task": "prod_append",
+      "status": "proved (Lean)",
+      "claim": "For any type alpha and dimensions d1,d2, the coordinate concatenation p5Cat is injective with left/right block restrictions (p5Cat_left, p5Cat_right, p5Cat_inj, p5Cat_eq_iff), and both the discrete Z7 conflict predicate and the resolution-q torus conflict predicate split across the concatenation as a conjunction over the two blocks (p5Z7Conflict_cat_iff, p5TorusConflict_cat_iff).",
+      "primary_file": "agents/lq-p5-w07/lq-p5-w07.lean",
+      "declarations": 6,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "files": [
+        "README.md",
+        "axioms.log",
+        "compile.log",
+        "lean_manifest.json",
+        "lq-p5-w07.lean",
+        "submission.json"
+      ],
+      "blockers": [],
+      "errors": []
+    },
+    {
+      "agent": "lq-p5-w08",
+      "role": "worker",
+      "task": "z7_product",
+      "status": "proved (Lean)",
+      "claim": "The Cartesian product list p5ProductList S T of a d1-dimensional discrete Z_7 packing S and a d2-dimensional discrete Z_7 packing T is a (d1+d2)-dimensional Z_7 packing of size S.length * T.length.",
+      "primary_file": "agents/lq-p5-w08/lq-p5-w08.lean",
+      "declarations": 11,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "files": [
+        "README.md",
+        "axioms.log",
+        "compile.log",
+        "lean_manifest.json",
+        "lq-p5-w08.lean",
+        "submission.json"
+      ],
+      "blockers": [],
+      "errors": []
+    },
+    {
+      "agent": "lq-p5-w09",
+      "role": "worker",
+      "task": "z7_power",
+      "status": "proved (Lean)",
+      "claim": "Any Z_7^d packing of size M yields Z_7^(d*k) packings of size M^k for every k, hence ThetaGe M d, and more generally ThetaGe M d whenever M is at most the packing size.",
+      "primary_file": "agents/lq-p5-w09/lq-p5-w09.lean",
+      "declarations": 12,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "files": [
+        "README.md",
+        "axioms.log",
+        "compile.log",
+        "lean_manifest.json",
+        "lq-p5-w09.lean",
+        "submission.json"
+      ],
+      "blockers": [],
+      "errors": []
+    },
+    {
+      "agent": "lq-p5-w10",
+      "role": "worker",
+      "task": "theta_def",
+      "status": "proved (Lean)",
+      "claim": "In core Lean 4.32.2 Init, the pure-integer lower-bound predicates ThetaGe and ThetaGeRat satisfy monotonicity in the packing size, rational transfer (a^d <= M*b^d, b>0), the denominator-1 specialization, index doubling (ThetaGe M d -> ThetaGe (M^a) (d*a)), and the exact d=5 baseline corollary from ThetaGe 368 5; all twelve exported theorems compile with axioms inside {propext, Classical.choice, Quot.sound}.",
+      "primary_file": "agents/lq-p5-w10/lq-p5-w10.lean",
+      "declarations": 12,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "files": [
+        "README.md",
+        "axioms.log",
+        "compile.log",
+        "lean_manifest.json",
+        "lq-p5-w10.lean",
+        "submission.json"
+      ],
+      "blockers": [],
+      "errors": []
+    },
+    {
+      "agent": "lq-p5-w11",
+      "role": "worker",
+      "task": "master_blowup",
+      "status": "proved (Lean)",
+      "claim": "A resolution-q rational torus packing of M points in dimension d (q>0), or a discrete Z7^d packing of M points, yields Z7 packings of size M^k in every dimension d*k (ThetaGe M d), and under the exact inequality a^d <= M*b^d yields ThetaGeRat a b d; hence any verified packing witness certifies Theta(C7) >= M^(1/d).",
+      "primary_file": "agents/lq-p5-w11/lq-p5-w11.lean",
+      "declarations": 19,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "files": [
+        "README.md",
+        "axioms.log",
+        "compile.log",
+        "exit_code.txt",
+        "lean_manifest.json",
+        "lq-p5-w11.lean",
+        "submission.json"
+      ],
+      "blockers": [],
+      "errors": []
+    },
+    {
+      "agent": "lq-p5-w12",
+      "role": "worker",
+      "task": "rat_torus",
+      "status": "proved (Lean)",
+      "claim": "The exact even-denominator rational torus packing predicate is equivalent to the canonical integer-scaled torus packing predicate; it descends by coordinatewise floor division to a Z_7^d packing of the same size, and scaling all numerators by k>0 (in particular doubling the denominator) preserves packing; compiled with exit 0.",
+      "primary_file": "agents/lq-p5-w12/lq-p5-w12.lean",
+      "declarations": 36,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "files": [
+        "README.md",
+        "axioms.log",
+        "compile.log",
+        "lean_manifest.json",
+        "lq-p5-w12.lean",
+        "submission.json"
+      ],
+      "blockers": [],
+      "errors": []
+    },
+    {
+      "agent": "lq-p5-w13",
+      "role": "worker",
+      "task": "thresholds",
+      "status": "proved (Lean)",
+      "claim": "The exact integer threshold table M_d = [368,1198,3904,12721,41455,135093,440246,1434689,4675422,15236456,49653182,161811813] for d=5..16 is kernel-certified against the certified baseline 32588407547461085/10^16: for every d, (M_d - 1)*10^(16d) < 32588407547461085^d < M_d*10^(16d); at d=4, 112*10^64 < B^4 (112 fails) while B^4 < 113*10^64 (113 would be needed), and the 108 seed fails.",
+      "primary_file": "agents/lq-p5-w13/lq-p5-w13.lean",
+      "declarations": 32,
+      "axioms": [],
+      "files": [
+        "README.md",
+        "axioms.log",
+        "compile.log",
+        "gen_lean.py",
+        "lean_manifest.json",
+        "lq-p5-w13.lean",
+        "submission.json",
+        "time.log",
+        "verify_thresholds.log",
+        "verify_thresholds.py"
+      ],
+      "blockers": [],
+      "errors": []
+    },
+    {
+      "agent": "lq-p5-w14",
+      "role": "worker",
+      "task": "z7_checker",
+      "status": "proved (Lean)",
+      "claim": "The total computable Bool verifier p5CheckZ7 accepts only canonical discrete Z_7^d packings: p5CheckZ7 d pts = true implies there is S : List (Z7Point d) with p5Z7Packing d S and S.length = pts.length (witness S = pts.map (p5RowToPoint d)); conversely every packing's canonical encoding is accepted.",
+      "primary_file": "agents/lq-p5-w14/lq-p5-w14.lean",
+      "declarations": 14,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "files": [
+        "README.md",
+        "axioms.log",
+        "compile.log",
+        "exit_code.txt",
+        "lean_manifest.json",
+        "lq-p5-w14.lean",
+        "submission.json"
+      ],
+      "blockers": [],
+      "errors": []
+    },
+    {
+      "agent": "lq-p5-w15",
+      "role": "worker",
+      "task": "torus_checker",
+      "status": "proved (Lean)",
+      "claim": "The executable p5CheckTorus (q d pts : Bool) is a sound verifier for integer-scaled exact rational torus packings: p5CheckTorus q d pts = true implies there exists S : List (TorusPoint q d) with p5TorusPacking q d S and S.length = pts.length; it is also complete on well-formed rows.",
+      "primary_file": "agents/lq-p5-w15/lq-p5-w15.lean",
+      "declarations": 2,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "files": [
+        "README.md",
+        "axioms.log",
+        "compile.log",
+        "lean_manifest.json",
+        "lq-p5-w15.lean",
+        "submission.json"
+      ],
+      "blockers": [],
+      "errors": []
+    },
+    {
+      "agent": "lq-p5-w16",
+      "role": "worker",
+      "task": "small_witnesses",
+      "status": "proved (Lean)",
+      "claim": "Kernel-certified explicit zero-conflict packings in Z_7^d of sizes 3 (d=1), 7 (d=2), 10 (d=2), and 33 (d=3), and via a self-contained Cartesian-product/power lemma the corollaries ThetaGe 3 1, ThetaGe 7 2, ThetaGe 10 2, and ThetaGe 33 3.",
+      "primary_file": "agents/lq-p5-w16/lq-p5-w16.lean",
+      "declarations": 17,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "files": [
+        "README.md",
+        "SHA256SUMS",
+        "axioms.log",
+        "build_witnesses.py",
+        "compile.log",
+        "compile_exit.txt",
+        "compile_time.txt",
+        "emit_witness_format.py",
+        "lean_manifest.json",
+        "lq-p5-w16.lean",
+        "submission.json",
+        "verify_witnesses.out",
+        "verify_witnesses.py",
+        "witness_d1_M3.json",
+        "witness_d2_M10.json",
+        "witness_d2_M7.json",
+        "witness_d3_M33.json",
+        "witnesses_raw.json"
+      ],
+      "blockers": [],
+      "errors": []
+    },
+    {
+      "agent": "lq-p5-w17",
+      "role": "worker",
+      "task": "seed_d4",
+      "status": "proved (Lean)",
+      "claim": "The 108-point Z_7^4 seed witness from seeds/d4_M108.txt (sha256 fe438f33338f2401d4647edf6a8596988621ba101363ea1637e6561bb693ee20) is accepted by a computable Bool packing checker verified sound in Lean 4.32.2 (Init only), and kernel reduction proves the canonical Prop p5Z7Packing 4 p5D4List with p5D4List.length = 108; hence there exists a Z_7^4 packing of size 108. Stretch: the product/power lemma yields ThetaGe 108 4.",
+      "primary_file": "agents/lq-p5-w17/lq-p5-w17.lean",
+      "declarations": 24,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "files": [
+        "README.md",
+        "axioms.log",
+        "compile.log",
+        "d4_literal.txt",
+        "exitcode.txt",
+        "gen_data.py",
+        "lean_manifest.json",
+        "lq-p5-w17.lean",
+        "submission.json",
+        "time.log",
+        "verify_seed.log"
+      ],
+      "blockers": [],
+      "errors": []
+    },
+    {
+      "agent": "lq-p5-w18",
+      "role": "worker",
+      "task": "seed_d5",
+      "status": "proved (Lean)",
+      "claim": "The computable Bool checker p5CheckList is sound for p5Z7Packing 5, and the first 100 points of the d=5 M=367 seed are kernel-certified as a Z_7^5 packing of size 100 (4,950 pairs). The full 367-point seed is only #eval-checked (result true, length 367), not kernel-certified.",
+      "primary_file": "agents/lq-p5-w18/lq-p5-w18.lean",
+      "declarations": 10,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "files": [
+        "Bench100.lean",
+        "Bench50.lean",
+        "Opt100.lean",
+        "Opt8.lean",
+        "README.md",
+        "RowBench.lean",
+        "RowBench2.lean",
+        "RowBench3.lean",
+        "RowBench4.lean",
+        "Test.lean",
+        "attempt_full.lean",
+        "attempt_full.log",
+        "attempt_full.time",
+        "axioms.log",
+        "bench100.log",
+        "bench50.log",
+        "compile.log",
+        "eval_full.lean",
+        "eval_full.log",
+        "eval_full.time",
+        "eval_receipt.txt",
+        "fallback.exit",
+        "fallback.time",
+        "gen_deliverable.py",
+        "gen_final.py",
+        "gen_lean.py",
+        "gen_test.py",
+        "helper_axioms.lean",
+        "helper_axioms.log",
+        "lean_manifest.json",
+        "lq-p5-w18.lean",
+        "mk_rowbench.py",
+        "mk_rowbench2.py",
+        "mk_rowbench3.py",
+        "mk_rowbench4.py",
+        "opt100.log",
+        "opt100.time",
+        "opt8.log",
+        "rowbench.log",
+        "rowbench2.log",
+        "rowbench3.log",
+        "rowbench4.log",
+        "submission.json",
+        "test_compile.log"
+      ],
+      "blockers": [
+        "Full 367-point kernel decide (67,161 pairs) not completed within the timebox. Default-option full attempt hit 'maximum recursion depth has been reached' after 9.16 s at p5SeedD5_check and at the 367-element list rfl; lq-p5-w18.lean now sets maxRecDepth 1000000 and maxHeartbeats 0, so that syntactic limit is lifted, but the rerun was cancelled for timebox.",
+        "Observed cost: 100-point kernel certificate (4,950 pairs) compiled in exit 0 with real 102.94 s / user 8.84 s / sys 1.11 s under shared-machine load average ~91-145. Quadratic extrapolation to 67,161 pairs is ~120 s CPU / ~23 min wall at that contention.",
+        "Fallback delivered: kernel-certified 100-point subset theorem Pod5.p5SeedD5Sub_packing, plus #eval receipt true and length 367 on the exact full 367-point data (compile.log lines 1-3; eval-only run in 7.34 s real).",
+        "Full kernel theorem Pod5.p5SeedD5_packing (\u2203 S : List (Z7Point 5), p5Z7Packing 5 S \u2227 S.length = 367) remains unproved as of this submission."
+      ],
+      "errors": []
+    },
+    {
+      "agent": "lq-p5-w19",
+      "role": "worker",
+      "task": "torus_product",
+      "status": "proved (Lean)",
+      "claim": "For q1,q2 > 0, a resolution-q1 rational torus packing S in dimension d1 and a resolution-q2 rational torus packing T in dimension d2 produce an explicit resolution-(q1*q2) torus packing U in dimension d1+d2 of size S.length * T.length; hence rational torus packing numbers are supermultiplicative at the packing level.",
+      "primary_file": "agents/lq-p5-w19/lq-p5-w19.lean",
+      "declarations": 16,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "files": [
+        "README.md",
+        "axioms.log",
+        "compile.log",
+        "lean_manifest.json",
+        "lq-p5-w19.lean",
+        "submission.json"
+      ],
+      "blockers": [],
+      "errors": []
+    },
+    {
+      "agent": "lq-p5-w20",
+      "role": "worker",
+      "task": "headline_independent",
+      "status": "proved (Lean)",
+      "claim": "By a self-contained Init-only Lean 4 development, any raw-numerator torus packing of M points in dimension d at resolution q>0 (coordinates x_i < 7q, pairwise cyclic separation >= 2q in some coordinate) certifies Theta(C7) >= M^(1/d), formalized as ThetaGe M d; likewise any Z_7^d packing of size M certifies ThetaGe M d.",
+      "primary_file": "agents/lq-p5-w20/lq-p5-w20.lean",
+      "declarations": 21,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "files": [
+        "README.md",
+        "axioms.log",
+        "compile.log",
+        "lean_manifest.json",
+        "lq-p5-w20.lean",
+        "submission.json"
+      ],
+      "blockers": [],
+      "errors": []
+    },
+    {
+      "agent": "lq-p5-w21",
+      "role": "worker",
+      "task": "rational_bound_implications",
+      "status": "proved (Lean)",
+      "claim": "For all a b d M : Nat with 0 < b, a^d <= M * b^d and ThetaGe M d imply ThetaGeRat a b d; hence the seed records (d,M) = (4,108),(5,367),(6,1118),(7,3686),(8,12143) yield exact decimal rational bounds ThetaGeRat A_d 1000 d with A_d = floor(1000*M^(1/d)) = 3223,3257,3221,3232,3239, the d=5 M=368 improvement yields ThetaGeRat 3259 1000 5, and the 16-digit baseline yields ThetaGeRat 32588407547461085 (10^16) 5; all side inequalities are kernel-checked by decide.",
+      "primary_file": "agents/lq-p5-w21/lq-p5-w21.lean",
+      "declarations": 25,
+      "axioms": [
+        "propext"
+      ],
+      "files": [
+        "README.md",
+        "axioms.log",
+        "compile.log",
+        "constants_check.log",
+        "lean_manifest.json",
+        "lq-p5-w21.lean",
+        "submission.json",
+        "verify_constants.py"
+      ],
+      "blockers": [],
+      "errors": []
+    },
+    {
+      "agent": "lq-p5-w22",
+      "role": "worker",
+      "task": "graph_equiv",
+      "status": "proved (Lean)",
+      "claim": "For Fin 7, cyclic distance 1 is exactly C7 adjacency, the Z7^d conflict predicate is the coordinatewise equality-or-adjacency relation, Z7^d packings are Nodup lists with no strong-power adjacency, and at resolution q=1 the torus conflict predicate is definitionally the Z7^d conflict predicate and equals strong-product adjacency on distinct points.",
+      "primary_file": "agents/lq-p5-w22/lq-p5-w22.lean",
+      "declarations": 20,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "files": [
+        "README.md",
+        "axioms.log",
+        "compile.log",
+        "lean_manifest.json",
+        "lq-p5-w22.lean",
+        "submission.json"
+      ],
+      "blockers": [],
+      "errors": []
+    },
+    {
+      "agent": "lq-p5-w23",
+      "role": "worker",
+      "task": "independent_floor_verification",
+      "status": "proved (Lean)",
+      "claim": "For q > 0 and u,v : Fin (7*q), if p5Cyc 7 (u.val/q) (v.val/q) < 2 then p5Cyc (7*q) u.val v.val < 2*q; equivalently, 2*q <= p5Cyc (7*q) u.val v.val implies 2 <= p5Cyc 7 (u.val/q) (v.val/q); moreover the threshold is sharp because u=0 and v=2*q-1 attain p5Cyc (7*q) u v = 2*q-1 with adjacent floors.",
+      "primary_file": "agents/lq-p5-w23/lq-p5-w23.lean",
+      "declarations": 13,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "files": [
+        "README.md",
+        "axioms.log",
+        "compile.log",
+        "lean_manifest.json",
+        "lq-p5-w23.lean",
+        "submission.json"
+      ],
+      "blockers": [],
+      "errors": []
+    },
+    {
+      "agent": "lq-pod5",
+      "role": "lead",
+      "task": "lead_integrated_master",
+      "status": "proved (Lean)",
+      "claim": "Pure-Lean 4.32.2 Init-only formalization of the exact rational continuous-torus (R/(7/2)Z)^d packing -> Theta(C7) >= M^(1/d) blow-up theorem: any resolution-q torus packing S of size M yields ThetaGe M d (packings of size M^k in dimension d*k for all k), and any decimal bound a^d <= M*b^d yields ThetaGeRat a b d. Independent self-contained master file Pod5Master.lean.",
+      "primary_file": "agents/lq-pod5/Pod5Master.lean",
+      "declarations": 32,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "files": [
+        "Pod5Master.lean",
+        "README.md",
+        "axioms.log",
+        "compile.log",
+        "dev.lean",
+        "exit_code.txt",
+        "lean_manifest.json",
+        "submission.json",
+        "time.log"
+      ],
+      "blockers": [],
+      "errors": []
+    }
+  ],
+  "blocked_items": [
+    {
+      "agent": "lq-p5-w18",
+      "blocker": "Full 367-point kernel decide (67,161 pairs) not completed within the timebox. Default-option full attempt hit 'maximum recursion depth has been reached' after 9.16 s at p5SeedD5_check and at the 367-element list rfl; lq-p5-w18.lean now sets maxRecDepth 1000000 and maxHeartbeats 0, so that syntactic limit is lifted, but the rerun was cancelled for timebox."
+    },
+    {
+      "agent": "lq-p5-w18",
+      "blocker": "Observed cost: 100-point kernel certificate (4,950 pairs) compiled in exit 0 with real 102.94 s / user 8.84 s / sys 1.11 s under shared-machine load average ~91-145. Quadratic extrapolation to 67,161 pairs is ~120 s CPU / ~23 min wall at that contention."
+    },
+    {
+      "agent": "lq-p5-w18",
+      "blocker": "Fallback delivered: kernel-certified 100-point subset theorem Pod5.p5SeedD5Sub_packing, plus #eval receipt true and length 367 on the exact full 367-point data (compile.log lines 1-3; eval-only run in 7.34 s real)."
+    },
+    {
+      "agent": "lq-p5-w18",
+      "blocker": "Full kernel theorem Pod5.p5SeedD5_packing (\u2203 S : List (Z7Point 5), p5Z7Packing 5 S \u2227 S.length = 367) remains unproved as of this submission."
+    }
+  ],
+  "round2_plan": [
+    "After the Round-1 hard sync, receive verified Pod-1/2/3 witnesses and exact rational torus data.",
+    "Discrete record witness: parse explicit Z7 coordinates, run checks/verify_lower_and_quantum.py and the Lean Bool checker (lq-p5-w14 p5CheckZ7_sound / lq-p5-w17 p5Z7PackingCheck_sound), prove the checker evaluates true (kernel decide where feasible; split/structured certificates for large M), instantiate Pod5.p5Master_z7_to_thetaGe / p5Master_z7_to_thetaGeRat (or w11/w20 independent versions).",
+    "Continuous rational witness: clear exact Fractions to common even denominator 2q, verify p5TorusPacking (lq-p5-w15 p5CheckTorus_sound; lq-p5-w12 rational bridge), instantiate Pod5.p5Master_torus_to_thetaGeRat with the exact decimal numerator a and denominator b, or p5TorusD5_368_baseline for d=5 size 368.",
+    "Record the new lower bound in pure-integer ThetaGe/ThetaGeRat form, compile freshly, #print axioms, and package a lean_module manifest for Pod 6's verifier.",
+    "For large witnesses where kernel decide is too slow, split the data into kernel-checked row/block certificates (w18 benchmarks quantify the cost) or formalize algebraic/structured witness families; do not use native_decide (forbidden axiom Lean.ofReduceBool)."
+  ]
+}

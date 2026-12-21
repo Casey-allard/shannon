@@ -1,0 +1,53 @@
+{
+  "agent": "lq-p5-w18",
+  "pod": "pod5_lean",
+  "task": "seed_d5",
+  "claim": "The computable Bool checker p5CheckList is sound for p5Z7Packing 5, and the first 100 points of the d=5 M=367 seed are kernel-certified as a Z_7^5 packing of size 100 (4,950 pairs). The full 367-point seed is only #eval-checked (result true, length 367), not kernel-certified.",
+  "status": "proved (Lean)",
+  "theorems": [
+    {"name": "Pod5.p5Cyc7_symm", "statement": "∀ a b : Fin 7, p5Cyc 7 a.val b.val = p5Cyc 7 b.val a.val", "axioms": []},
+    {"name": "Pod5.p5Cyc7_self", "statement": "∀ a : Fin 7, p5Cyc 7 a.val a.val < 2", "axioms": []},
+    {"name": "Pod5.p5ConfNat_iff_fin", "statement": "∀ a b : Fin 7, p5ConfNat a.val b.val = true ↔ p5Cyc 7 a.val b.val < 2", "axioms": []},
+    {"name": "Pod5.p5Idx5_eq_finRange", "statement": "p5Idx5 = List.finRange 5", "axioms": ["propext"]},
+    {"name": "Pod5.p5MemIdx5", "statement": "∀ i : Fin 5, i ∈ p5Idx5", "axioms": ["propext"]},
+    {"name": "Pod5.p5Z7ConflictB_iff", "statement": "∀ x y : Z7Point 5, p5Z7ConflictB x y = true ↔ p5Z7Conflict 5 x y", "axioms": ["propext", "Quot.sound"]},
+    {"name": "Pod5.p5Z7Conflict_symm", "statement": "∀ x y : Z7Point 5, p5Z7Conflict 5 x y ↔ p5Z7Conflict 5 y x", "axioms": []},
+    {"name": "Pod5.p5Z7ConflictB_self", "statement": "∀ x : Z7Point 5, p5Z7ConflictB x x = true", "axioms": ["propext", "Quot.sound"]},
+    {"name": "Pod5.p5And_left", "statement": "∀ a b : Bool, (a && b) = true → a = true", "axioms": ["propext"]},
+    {"name": "Pod5.p5And_right", "statement": "∀ a b : Bool, (a && b) = true → b = true", "axioms": ["propext"]},
+    {"name": "Pod5.p5Not_true", "statement": "∀ b : Bool, (!b) = true → b = false", "axioms": ["propext"]},
+    {"name": "Pod5.p5OkWith_spec", "statement": "∀ {x y : Z7Point 5} {ys : List (Z7Point 5)}, p5OkWith x ys = true → y ∈ ys → p5Z7ConflictB x y = false", "axioms": ["propext", "Quot.sound"]},
+    {"name": "Pod5.p5CheckList_sound", "statement": "∀ S : List (Z7Point 5), p5CheckList S = true → p5Z7Packing 5 S", "axioms": ["propext", "Quot.sound"]},
+    {"name": "Pod5.p5SeedD5Sub_check", "statement": "p5CheckList p5SeedD5Sub = true", "axioms": ["propext"]},
+    {"name": "Pod5.p5SeedD5Sub_length", "statement": "p5SeedD5Sub.length = 100", "axioms": []},
+    {"name": "Pod5.p5SeedD5Sub_packing", "statement": "∃ S : List (Z7Point 5), p5Z7Packing 5 S ∧ S.length = 100", "axioms": ["propext", "Quot.sound"]}
+  ],
+  "files": [
+    "lq-p5-w18.lean",
+    "compile.log",
+    "axioms.log",
+    "README.md",
+    "submission.json",
+    "eval_full.lean",
+    "eval_full.log",
+    "eval_full.time",
+    "helper_axioms.lean",
+    "helper_axioms.log",
+    "eval_receipt.txt",
+    "gen_final.py",
+    "gen_deliverable.py",
+    "fallback.time",
+    "fallback.exit",
+    "attempt_full.lean"
+  ],
+  "scripts": ["gen_final.py", "gen_deliverable.py", "helper_axioms.lean", "eval_full.lean"],
+  "outputs": ["compile.log", "axioms.log", "eval_receipt.txt", "helper_axioms.log", "fallback.time", "fallback.exit"],
+  "falsifier": "A conflicting or duplicate pair among the first 100 rows of seeds/d5_M367.txt would refute p5SeedD5Sub_packing; none exists. A rerun of #eval p5CheckList p5SeedD5Full returning false (or length != 367) would refute the full-data executable receipt. The full 367-point kernel theorem p5SeedD5_packing is NOT claimed; its absence is the known limitation.",
+  "closed_buckets_avoided": "N/A — lower-bound formalization, no upper-bound bucket used",
+  "blockers": [
+    "Full 367-point kernel decide (67,161 pairs) not completed within the timebox. Default-option full attempt hit 'maximum recursion depth has been reached' after 9.16 s at p5SeedD5_check and at the 367-element list rfl; lq-p5-w18.lean now sets maxRecDepth 1000000 and maxHeartbeats 0, so that syntactic limit is lifted, but the rerun was cancelled for timebox.",
+    "Observed cost: 100-point kernel certificate (4,950 pairs) compiled in exit 0 with real 102.94 s / user 8.84 s / sys 1.11 s under shared-machine load average ~91-145. Quadratic extrapolation to 67,161 pairs is ~120 s CPU / ~23 min wall at that contention.",
+    "Fallback delivered: kernel-certified 100-point subset theorem Pod5.p5SeedD5Sub_packing, plus #eval receipt true and length 367 on the exact full 367-point data (compile.log lines 1-3; eval-only run in 7.34 s real).",
+    "Full kernel theorem Pod5.p5SeedD5_packing (∃ S : List (Z7Point 5), p5Z7Packing 5 S ∧ S.length = 367) remains unproved as of this submission."
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "agent": "lq-p1-w04",
+  "pod": "pod1_lower_records",
+  "claim": "Full dense 0-1 MILPs over Z_7^d (SciPy 1.18.1/HiGHS 1.12.0; clique inequalities + WLOG origin fix + valid fiber-alpha cuts): d=2 returns HiGHS Optimal M=10 with gap 0 (d2_cuts1, cliques + 1-D line cuts <=3 only; d2_allcuts also Optimal 10); d=3 returns HiGHS Optimal M=33 with gap 0 when the classical alpha(C7^3)<=33 row is supplied (d3_allcuts_v2; auxiliary d3_cuts12 without that row was time-limited at incumbent 32, dual bound 36, gap 12.5%, 637 nodes); d=4 is time-limited at 240 s with incumbent M=91, dual bound 121, gap 32.97%, 15 nodes (campaign seed d4=108 is feasible for all model constraints, 0 violated rows, but was not used as a warm start); d=5 is time-limited during presolve with requested 60 s / wall 153.82 s and no incumbent, no dual bound, no nodes (campaign seed d5=367 is feasible in-model, 0 violated rows). No d5 solution of size >=368 was found or returned; best exact-verified M remain d2=10, d3=33, d4=108 (seed), d5=367 (seed); no witness_*.json was created; no new lower-bound record is claimed and no optimality is claimed for d4/d5.",
+  "status": "numerical",
+  "scripts": [
+    "scripts/c7common.py",
+    "scripts/milp_c7d.py",
+    "scripts/check_seeds.py",
+    "scripts/verify_witness.py",
+    "scripts/collect_summary.py",
+    "scripts/selftest_verifier.py"
+  ],
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/seed_checks_d4_d5.json",
+    "outputs/verifier_selftest.json",
+    "outputs/d2_cuts1_result.json",
+    "outputs/d2_cuts1_solution.json",
+    "outputs/d2_allcuts_result.json",
+    "outputs/d2_allcuts_solution.json",
+    "outputs/d3_cuts12_result.json",
+    "outputs/d3_cuts12_solution.json",
+    "outputs/d3_allcuts_v2_result.json",
+    "outputs/d3_allcuts_v2_solution.json",
+    "outputs/d4_allcuts_v2_result.json",
+    "outputs/d4_allcuts_v2_solution.json",
+    "outputs/d5_allcuts_t60_result.json",
+    "logs/check_seeds.log",
+    "logs/verifier_selftest.log",
+    "logs/d2_cuts1.log",
+    "logs/d2_allcuts.log",
+    "logs/d3_cuts12.log",
+    "logs/d3_allcuts_v2.log",
+    "logs/d4_allcuts_v2.log",
+    "logs/d5_allcuts_t60.log",
+    "logs/collect_summary.log",
+    "outputs/SHA256SUMS.txt"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "outputs/superseded/NOTE.md",
+    "outputs/superseded/d3_allcuts_result.json",
+    "outputs/superseded/d3_allcuts_solution.json",
+    "outputs/superseded/d4_seedcheck_result.json",
+    "outputs/superseded/d4_seedcheck_solution.json",
+    "outputs/superseded/d4_seedcheck_v2_result.json",
+    "outputs/superseded/d4_seedcheck_v2_solution.json",
+    "logs/superseded/d3_allcuts.log",
+    "logs/superseded/d4_seedcheck.log",
+    "logs/superseded/d4_seedcheck_v2.log"
+  ],
+  "falsifier": "Run scripts/verify_witness.py on any candidate witness (exit 0 iff both exact methods pass); or compare the recorded statuses/objectives/dual bounds against the captured *_result.json files and raw logs/*.log. A valid zero-conflict set of size >10 in d=2 or >33 in d=3 would falsify those Optimal claims (d3 claim is conditional on the classical alpha(C7^3)<=33 cut, with d3_cuts12 giving only valid UB 36); an error in the MILP encoding would show as a recovered set failing exact re-verification (all recovered sets listed here pass both methods). Any claimed d4/d5 optimality would be unsupported: both runs hit time limits and report no optimality proof; d4 incumbent 91 < seed 108, and d5 returned no incumbent or dual bound.",
+  "closed_bucket_check": {
+    "closest_buckets": [1, 18, 27, 35],
+    "why_not_closed": "Constructive finite-d discrete lower-bound search by exact 0-1 MILP; it proposes no upper-bound/spectral/entropy/PPT functional and makes no all-d asymptotic claim. It avoids all closed Buckets 1-37 by not reviving any upper-bound engine, and avoids POD1C/T4/finite-poset/P3 local-field variance lines."
+  }
+}

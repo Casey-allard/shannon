@@ -1,0 +1,50 @@
+{
+  "agent": "lq-p1-w15",
+  "pod": "pod1_lower_records",
+  "claim": "The d=7 M=3686 seed is exactly verified 0-conflict and has a 5D-prefix/2D-tail decomposition into 710 prefixes over 21 occupied tail cells (8 exact tail-pattern groups), hiding four 367-element d=5 independent sets; in this compressed representation the seed is coordinate-wise maximal (no inactive prefix has any allowed tail and no active prefix can be enlarged), and no 0-conflict Z7^7 witness with M>3686 was found. Best verified M remains 3686 (the read-only seed, not a new record; M=3904 is needed to beat the certified baseline).",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "verify_witness.py",
+    "analyze_seed.py",
+    "analyze_tail.py",
+    "analyze_groups.py",
+    "analyze_compat.py",
+    "extract_367_sets.py",
+    "enum_mis.py",
+    "lift_lib.py",
+    "collapse_analyze.py",
+    "lns_lift.py"
+  ],
+  "outputs": [
+    "verify_seed_d7_output.json",
+    "verify_seed_d7_output.txt",
+    "seed_analysis.json",
+    "seed_analysis_output.txt",
+    "tail_analysis.json",
+    "tail_analysis_output.txt",
+    "group_analysis.json",
+    "group_analysis_output.txt",
+    "compat_analysis.json",
+    "compat_analysis_output.txt",
+    "extract_367_sets.json",
+    "extract_367_sets_output.txt",
+    "mis_c7sq_summary.json",
+    "mis_c7sq.json",
+    "enum_mis_output.txt",
+    "collapse_analysis.json",
+    "collapse_analysis_output.txt",
+    "lns_smoke_log.json",
+    "lns_smoke_output.txt",
+    "hashes.sha256"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "witness_*.json: none (no M>3686 witness found)"
+  ],
+  "falsifier": "Run `CUDA_VISIBLE_DEVICES=\"\" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error verify_witness.py --seed-d7`; any conflicting pair, duplicate, out-of-range coordinate, or claimed_M mismatch makes it exit non-zero (currently ok=true, M=3686, 6,791,455 pairs checked). The structural/maximality claims are falsified by re-running analyze_seed.py / collapse_analyze.py and finding a conflict, a non-independent tail pattern, or an inactive prefix with a nonzero allowed tail mask. Any claimed improved witness must pass verify_witness.py on its explicit points.",
+  "closed_bucket_check": {
+    "closest_buckets": [18, 19, 22, 34],
+    "why_not_closed": "This is constructive discrete lower-bound search in Z7^7 (explicit integer points and exact structural decomposition), not an upper-bound engine or spectral certificate; no closed bucket is revived. The negative result is an exact coordinate-wise maximality check, not a claim that no larger code exists."
+  }
+}

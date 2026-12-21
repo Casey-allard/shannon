@@ -1,0 +1,45 @@
+{
+  "agent": "lq-p4l-w09",
+  "pod": "pod4_lower",
+  "round": 2,
+  "task": "R2-6 / task-33",
+  "claim": "Structural/KKT/rank diagnostics of round-1 m=11 near-candidates (W05 r=5, W02 r=3, W07 s=2 r=9..12, GNS r=16) and one-step targeted-move smoke tests. No candidate is a code: best independent residual is 2.29078e-5 (GNS d4 r16, upper-W08 Gu convention; corrected-conjugation Gc is 3.26358e-5). All candidates massively violate the per-vertex rank budget Sum_i rank(beta_i^u) <= r at their numerical rank patterns (W05 46-55 vs 5; W02 29-33 vs 3; W07 s=2 rank sum 22 vs r=9..12; GNS r16 176 vs 16). GNS Gu r16 is a projected-gradient stationary point (projected/raw ratio 5.6e-16, projected gradient 4.2e-19); Gc is non-stationary (ratio 0.692). One-step PGD reduces residual only in the 6th-8th significant digit (W05 4.8616966e-5 -> 4.8616964e-5; W02-uniform 7.13994696e-4 -> 7.13994402e-4; W07-r12 2.86158804e-4 -> 2.86158740e-4).",
+  "status": "numerical (diagnostics/KKT/rank/targeted-move smoke); no m=11 code, no residual <1e-12, no povm_code manifest",
+  "scripts": [
+    "scripts/reconstruct_gns.py",
+    "scripts/diagnostics.py"
+  ],
+  "prepared_unexecuted_scripts": [
+    "scripts/targeted_moves.py (full PGD/GNS symmetry-break/rank-truncate suite prepared; only one-step PGD smoke executed, see outputs/targeted_moves_quick.json)"
+  ],
+  "outputs": [
+    "outputs/summary.json",
+    "outputs/diagnostics.json",
+    "outputs/gns_reconstruction.json",
+    "outputs/gns_correct_diagnostics.json",
+    "outputs/targeted_moves_quick.json",
+    "outputs/candidates/GNS_d4_r16_trace1.npz",
+    "outputs/candidates/GNS_d4_r16.manifest.json",
+    "outputs/candidates/GNS_d5_r25_trace1.npz",
+    "outputs/candidates/GNS_d6_r36_trace1.npz"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "outputs/summary.json",
+    "outputs/diagnostics.json",
+    "outputs/diagnostics.log",
+    "outputs/gns_reconstruction.json",
+    "outputs/reconstruct_gns.log",
+    "outputs/gns_correct_diagnostics.json",
+    "outputs/gns_correct_diagnostics.log",
+    "outputs/targeted_moves_quick.json",
+    "outputs/targeted_moves_quick.log",
+    "scripts/reconstruct_gns.py",
+    "scripts/diagnostics.py",
+    "scripts/targeted_moves.py",
+    "outputs/candidates/"
+  ],
+  "falsifier": "Any candidate with common.verify_ensemble residual_metric < 1e-12 (then it would be a code and must be manifested); a projected-gradient step that reduces GNS Gu r16 cross residual by a non-negligible amount would refute the stationarity finding; a rank-feasible candidate with Sum_i rank(beta_i^u)<=r at every vertex would refute the rank-budget violation diagnostics (as would a proof that the observed near-kernel eigenvalues are exact zeros while residual stays 2e-5). For the GNS note: recomputing Gc should give residual 3.26358e-5, Gu 2.29078e-5; a different convention would falsify these numbers.",
+  "closed_bucket_avoidance": "Purely finite-dimensional lower-bound/negative diagnostics for the entanglement-assisted alpha*(C7\u22a0\u00b2) problem; no classical upper-bound bucket 1-37, POD1C, T4-SHEARER-TC-1118, or P3^d variance floor is proposed, revived, or used. All upper statements are only the prior known Beigi theta bracket; no corridor movement claimed."
+}

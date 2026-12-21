@@ -1,0 +1,404 @@
+{
+  "agent": "lq-p4u-w06",
+  "pod": "pod4_upper",
+  "seat": 6,
+  "campaign": "2026-12-21_144agent-lower-and-quantum-breakthrough",
+  "tree": "tree-cf3b9aaf4be9b9c1",
+  "task": "lq-pod4",
+  "shared_task": "task-25",
+  "script": "clique_localizers.py",
+  "status_summary": "exact reduction/orbit counts and m=3 full-vs-reduced validation completed; no CLARABEL status/primal/dual obtained before root Round-1 wrap-up; m=11 undecided by this seat",
+  "protocol": {
+    "graph": "C7 strong C7, vertices Z7^2, |V|=49",
+    "operators": "H>=0, Tr H=1; A_i^u>=0; sum_u A_i^u=H for all i; A_i^u A_j^v=0 when i!=j and u~=v (equal or adjacent in C7 box C7)",
+    "normalization": "tau(X)=Tr(X)/d, tau(1)=1, tau(H)=1/d<=1; tau=Tr/d is tracial, tau(X*)=conj(tau(X))",
+    "clique_Q0": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "definitions": {
+      "B_i(Q)": "A_i(Q)=sum_{u in Q} A_i^u (per lead note)",
+      "C_i(Q)": "H-B_i(Q)",
+      "V_Q": "sum_i B_i(Q)",
+      "R_Q": "H-V_Q"
+    }
+  },
+  "valid_operator_facts": [
+    "0 <= B_i(Q) <= H",
+    "H - B_i(Q) >= 0",
+    "B_i(Q) B_j(Q) = 0 for i != j (every pair of vertices of a 2x2 clique is confusable)",
+    "B_i(Q)^2 >= 0, (H-B_i(Q))^2 >= 0, H^2 >= 0, (cH+dB_i(Q))^2 >= 0 for all real c,d",
+    "V_Q^2 = sum_i B_i(Q)^2 (cross terms vanish)",
+    "R_Q^2=(H-V_Q)^2 >= 0 (square of a Hermitian operator is PSD even though R_Q is not PSD in general)"
+  ],
+  "invalid_or_false_operator_claims": {
+    "sum_i B_i(Q) <= H (equivalently R_Q >= 0)": {
+      "truth": false,
+      "reason": "false for non-uniform H; only trace bound Tr V_Q <= Tr H holds",
+      "explicit_full_protocol_counterexample": {
+        "m": 2,
+        "H": [
+          [
+            1.0,
+            0.5
+          ],
+          [
+            0.5,
+            1.0
+          ]
+        ],
+        "message_1_effects": {
+          "(0,0)": [
+            [
+              0.75,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "(3,3)": [
+            [
+              0.25,
+              0.5
+            ],
+            [
+              0.5,
+              1.0
+            ]
+          ]
+        },
+        "message_2_effects": {
+          "(0,1)": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.75
+            ]
+          ],
+          "(3,5)": [
+            [
+              1.0,
+              0.5
+            ],
+            [
+              0.5,
+              0.25
+            ]
+          ]
+        },
+        "checks": {
+          "each_message_sums_to_H_residual": 0.0,
+          "max_zero_product_violation": 0.0,
+          "confusable_cross_message_pair": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "eigenvalues_H_minus_A1": [
+            -0.25,
+            0.75
+          ],
+          "V_Q0": [
+            [
+              0.75,
+              0.0
+            ],
+            [
+              0.0,
+              0.75
+            ]
+          ],
+          "eigenvalues_H_minus_V_Q0": [
+            -0.25,
+            0.75
+          ],
+          "note": "scale H by 1/2 to enforce Tr H=1"
+        }
+      }
+    },
+    "tau(HX)=tau(X)": {
+      "truth": false,
+      "reason": "tau(H)=1/d, not 1, under the campaign normalization tau=Tr/d, tau(1)=1; H is the trace-1 density matrix, not the identity",
+      "consequence": "tau(w^dagger H B_i(Q) w') for two site words w,w' is a genuinely new homogeneous degree-4 functional T[b,c]"
+    }
+  },
+  "degree4_localizer_matrices": {
+    "word_space": "W = span{1} U {A_{j,x}: j in [m], x in Z_7^2}, dim W = 1+49m (540 at m=11)",
+    "definition": "L_P[w,w'] = tau(w^dagger P w') for w,w' in W; Hermitian PSD Gram matrix",
+    "requested": {
+      "L_B2": "L_{B_0(Q0)^2}, entries tau(w^dagger B_0(Q0)^2 w'), degree <=4",
+      "L_HminusB_B2": "L_{(H-B_0(Q0))^2}, entries tau(w^dagger (H-B_0(Q0))^2 w'), degree <=4"
+    },
+    "master_single_message_clique_localizer": "K_0(Q0) = [[L_{H^2}, L_{H B_0(Q0)}],[L_{B_0(Q0) H}, L_{B_0(Q0)^2}]] >= 0, equivalently L_{(cH+d B_0(Q0))^2}>=0 for all real c,d; L_B2, L_{(H-B)^2}, L_{H^2} are principal/compressed blocks",
+    "additional_valid_derived_not_assembled": [
+      "L_{(H-V_Q)^2}, L_{V_Q^2}, and the Gram block for {H w, V_Q w} (V_Q=sum_i B_i(Q))",
+      "degree-4 zero-product matrices tau(w^dagger B_i(Q) B_j(Q) w')=0 for i!=j, w,w' in W (sum of site zero products; redundant with site relations)",
+      "degree-4 sum-rule identities obtained by replacing any sum_u A_i^u by H in a degree-4 word; general moment space not expanded in the minimal lift"
+    ],
+    "new_degree4_moment_functionals": {
+      "X[b,c]": "tau(A_b H^2 A_c)",
+      "T[b,c]": "tau(A_b H B_0(Q0) A_c)",
+      "E[b,c]": "tau(A_b B_0(Q0)^2 A_c)",
+      "relations": [
+        "H conjugate order tau(A_b B_0(Q0) H A_c)=conj(T[c,b])",
+        "E[b,c]=conj(E[c,b])",
+        "X[b,c]=conj(X[c,b]) and X[b,c] is real (pair and reversed pair in same full group orbit)",
+        "T is complex with no internal reversal identification in the T set"
+      ],
+      "zero_orbits": {
+        "T[b,c]=0": "msg(c)!=0 and vertex(c) in Q0",
+        "E[b,c]=0": "(msg(b)!=0 and vertex(b) in Q0) or (msg(c)!=0 and vertex(c) in Q0)",
+        "X": "none"
+      }
+    }
+  },
+  "redundancy_novelty_audit": {
+    "degree3_implied_by_site_localizers": {
+      "L_{B_i(Q)}": "sum_{u in Q} L_{A_i^u} (sum of PSD site localizers)",
+      "L_{H-B_i(Q)}": "sum_{u not in Q} L_{A_i^u} (sum of PSD site localizers)",
+      "B_i(Q)B_j(Q)=0": "sum_{u,v in Q} A_i^u A_j^v = 0, sum of already imposed site zero products",
+      "verdict": "structurally redundant at degree 3 (re-confirmed algebraically; matches old campaign)"
+    },
+    "degree4_vs_degree3_site_system": {
+      "verdict": "genuinely new constraints on degree-4 moments; not implied by the degree-3 site-localizer system because the required degree-4 moments are absent there",
+      "new_content": "L_{B_i(Q)^2} contains cross-site same-message moments tau(A_a A_i^u A_i^v A_b) with u!=v in Q; L_{(H-B_i(Q))^2} additionally contains the H-B cross moments T[b,c]; L_{H^2} contains X[b,c]",
+      "not_a_sum_of_diagonal_site_squares": "L_{B_i(Q)^2}=sum_{u,v in Q} L_{A_i^u A_i^v}; the u!=v terms are not site-diagonal squared localizers L_{(A_i^u)^2}"
+    },
+    "implied_by_full_degree4_moment_matrix": {
+      "verdict": "yes: L_P for any PSD degree-2 operator P is a compression/principal submatrix of the full degree-4 moment matrix M_2 indexed by words of degree <=2; L_{A(U)^2} is M_2 restricted to the span of words A_i(Q) w, w in W",
+      "consequence": "clique localizers cannot be stronger than the full degree-4 NPA SDP; the clique-localizer-only lift is the minimal lift using only these blocks"
+    },
+    "random_moment_point_tests_executed": {
+      "full_vs_reduced_reconstruction_m3": "2 random parameter points (in full 4957-param space): worst spectrum error 7.73e-12, K hermiticity error 0.0, union dimension 296 = full 2*(1+3*49)",
+      "site_vs_clique_separation_random_point": "not executed before wrap-up; separation above is algebraic (operator identity/degree grading), not a numerical counterexample"
+    }
+  },
+  "symmetry_reduction": {
+    "full_group": "S_m x Aut(C7^2), Aut order 392 = (D14 x D14):S2",
+    "representative": "message 0, clique Q0",
+    "stabilizer": "H0 = S_{m-1} x D4(Q0), D4(Q0)=stabilizer of Q0 in Aut, order 8 (conjugate to vertex stabilizer D4)",
+    "D4Q0_irrep_multiplicities_on_49_vertices": {
+      "A1": 10,
+      "A2": 3,
+      "B1": 6,
+      "B2": 6,
+      "E": 12
+    },
+    "plain_L_block_sizes": [
+      21,
+      10,
+      6,
+      3,
+      12,
+      6,
+      12,
+      6,
+      24,
+      12
+    ],
+    "doubled_K_block_sizes": [
+      42,
+      20,
+      12,
+      6,
+      24,
+      12,
+      24,
+      12,
+      48,
+      24
+    ],
+    "plain_block_sum": 112,
+    "doubled_block_sum": 224,
+    "copies_rule": "trivial sector: dimrho (1 for A1,A2,B1,B2; 2 for E); standard sector: dimrho*(m-2)",
+    "m10": {
+      "copies": [
+        1,
+        8,
+        1,
+        8,
+        1,
+        8,
+        1,
+        8,
+        2,
+        16
+      ],
+      "weighted_doubled_dims": [
+        42,
+        160,
+        12,
+        48,
+        24,
+        96,
+        24,
+        96,
+        96,
+        384
+      ],
+      "full_K_dimension": 982,
+      "full_plain_L_dimension": 491
+    },
+    "m11": {
+      "copies": [
+        1,
+        9,
+        1,
+        9,
+        1,
+        9,
+        1,
+        9,
+        2,
+        18
+      ],
+      "weighted_doubled_dims": [
+        42,
+        180,
+        12,
+        54,
+        24,
+        108,
+        24,
+        108,
+        96,
+        432
+      ],
+      "full_K_dimension": 1080,
+      "full_plain_L_dimension": 540
+    }
+  },
+  "orbit_and_parameter_counts": {
+    "comment": "orbit counts are m-independent for m>=3 because all five message-pair categories relative to message 0 exist; old parameter slots = 392 for m=10,11",
+    "m10": {
+      "X_real_orbits": 20,
+      "E_full_H0_orbits": 1625,
+      "E_active_orbits": 1463,
+      "E_zero_orbits": 162,
+      "E_real_parameters": 1463,
+      "T_full_H0_orbits": 1625,
+      "T_active_orbits": 1541,
+      "T_zero_orbits": 84,
+      "T_complex_orbits": 1541,
+      "T_real_parameters": 3082,
+      "old_real_parameters": 392,
+      "new_real_parameters": 4565,
+      "total_real_parameters": 4957,
+      "offsets": {
+        "old": 0,
+        "X": 392,
+        "E": 412,
+        "T": 1875
+      }
+    },
+    "m11": {
+      "X_real_orbits": 20,
+      "E_full_H0_orbits": 1625,
+      "E_active_orbits": 1463,
+      "E_zero_orbits": 162,
+      "E_real_parameters": 1463,
+      "T_full_H0_orbits": 1625,
+      "T_active_orbits": 1541,
+      "T_zero_orbits": 84,
+      "T_complex_orbits": 1541,
+      "T_real_parameters": 3082,
+      "old_real_parameters": 392,
+      "new_real_parameters": 4565,
+      "total_real_parameters": 4957,
+      "offsets": {
+        "old": 0,
+        "X": 392,
+        "E": 412,
+        "T": 1875
+      }
+    }
+  },
+  "sdp_formulation": {
+    "minimal_lift": "old exact degree-3 NPA-2 system (392 slots, ten site-localizing blocks + two M2 blocks, sum/zero-product/scalar constraints) plus the ten doubled Hermitian PSD blocks of K_0(Q0) and the new degree-4 linear moment variables; no full degree-4 M_2 and no site degree-4 blocks included",
+    "base_degree3_constraints": "p>=0, Np<=1, S_a=S_b=:S, S<=p, a_d,b_d>=0, a_d,b_d<=S, a0<=S, b_d=0 on closed orbits (0,0),(0,1),(1,1), 50 sum-identity rows rank 24, M2 PSD blocks (50,49), ten site localizing blocks sizes [21,10,6,3,12,6,12,6,24,12]",
+    "new_constraints": "K_0(Q0)>=0 reduced to 10 Hermitian PSD blocks of doubled sizes; symmetry-reduced moment parametrization with Hermiticity and zero-product orbits built in",
+    "direct_clarabel_assembly": "assemble_direct_model(...) implements sparse svec upper-triangle real-symmetric cone formulation with modes K / separate / B2only; solve_direct_clarabel(...) is implemented but was not executed before wrap-up",
+    "cvxpy_assembly": "assemble_clique_sdp(...) implemented; m=3 attempt reached solver call"
+  },
+  "clarabel_attempts": {
+    "cvxpy_m3": {
+      "status": "no status returned; process killed after ~6 min 26 s with no CLARABEL status (log: outputs/attempt_m3_cvxpy_clarabel.log); not a certificate or infeasibility result"
+    },
+    "m10": {
+      "status": "not run to completion before wrap-up",
+      "primal": null,
+      "dual": null,
+      "residuals": null,
+      "min_eigenvalues": null
+    },
+    "m11": {
+      "status": "not run to completion before wrap-up",
+      "primal": null,
+      "dual": null,
+      "residuals": null,
+      "min_eigenvalues": null
+    },
+    "verdict": "no upper bound/certificate and no m=11 exclusion obtained from CLARABEL by this seat; no SCS-only claim; alpha*(C7^2) remains open in {10,11} from this work"
+  },
+  "exact_verification_performed": {
+    "D4Q0_bases_intertwine_and_multiplicities": "built and asserted multiplicities {A1:10,A2:3,B1:6,B2:6,E:12}",
+    "reduced_vs_full_K_m3": {
+      "dim": 296,
+      "spectrum_max_abs_err_latest": 7.73070496506989e-12,
+      "K_hermiticity_err": 0.0
+    },
+    "reduced_vs_full_K_m3_earlier_run": {
+      "dim": 296,
+      "spectrum_max_abs_err": 2.5011104298755527e-12,
+      "K_hermiticity_err": 0.0
+    },
+    "message_category_independence_err": 0.0,
+    "old_functionals_build_time_m3_s": 0.53
+  },
+  "falsifier": {
+    "for_invalid_fact_sum_i_B_i_le_H": "explicit full protocol counterexample above",
+    "for_any_upper_bound_claim": "none claimed; a falsifier of an m=11 exclusion would be a feasible positive-p pseudo-moment/operator tuple; not produced",
+    "for_clique_localizer_reduction": "full-vs-reduced spectrum test at m=3 passed; no discrepancy found"
+  },
+  "closed_bucket_check": "Pod 4 quantum upper arm only; does not re-propose any classical upper-bound bucket 1-37; explicitly corrects invalid assumption V_Q<=H; no corridor/Theta(C7) bound claimed",
+  "files": [
+    "clique_localizers.py",
+    "notes/DEFINITIONS.md",
+    "outputs/clique.json",
+    "outputs/attempt_m3_cvxpy_clarabel.log",
+    "README.md",
+    "submission.json"
+  ],
+  "verified_by": [
+    "self-check in clique_localizers.py: reduction validation m=3 spectrum error 7.73e-12; explicit counterexample checked with numpy eigvalsh and zero-product loop",
+    "not independently verified yet; definitions note sent to w03 for independent check; CLARABEL results not obtained/verified"
+  ],
+  "reproduce_commands": [
+    "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error clique_localizers.py --m 3 --stage validate",
+    "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error clique_localizers.py --m 11 --stage solve --out outputs/clique.json"
+  ]
+}

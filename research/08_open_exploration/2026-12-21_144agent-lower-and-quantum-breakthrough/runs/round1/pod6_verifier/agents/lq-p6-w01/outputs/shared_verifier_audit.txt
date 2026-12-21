@@ -1,0 +1,44 @@
+Read-only audit of checks/verify_lower_and_quantum.py discrete checks (lq-p6-w01)
+===============================================================================
+
+Command run:
+  CUDA_VISIBLE_DEVICES="" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error \
+    checks/verify_lower_and_quantum.py --selftest
+Result: exit 0, "ok": true, selftest passed 60, failed 0.
+
+Differential probe (no files written):
+- 500 randomized mixed discrete cases d=1..10: zero disagreement between
+  conflict_bigint_bitmask, conflict_direct_cyclic, and independent oracle;
+  returned conflict pair (when any) is in the oracle pair list.
+- All five full seeds: ok=true, accepted=true, no failed checks,
+  details.beats_certified_baseline=false each; wall times approx
+  d4 0.001s, d5 0.004s, d6 0.139s, d7 1.300s, d8 8.892s.
+- Fixture probe results (reference vs shared):
+    good_d1                       ref_ok=True  shared_ok=True  accepted=True
+    d1_4_point                    ref_ok=False shared_ok=False
+    duplicate / near / wrap       both reject
+    range7 / float / bool / str   both reject
+    bool_d / bool_M / mismatch    both reject
+    missing_points / not-list / length_mismatch / d17 / empty_wid / badkind
+                                  both reject
+    no_method (source lacks method) ref_ok=False shared_ok=True accepted=True
+    notes_int (notes=5)             ref_ok=False shared_ok=True accepted=True
+    M0_d3 (claimed_M=0, points=[])  ref_ok=True  shared_ok=False
+                                    (shared schema.claimed_M requires >= 1)
+
+Concrete shared discrete gaps found (not soundness defects):
+1. schema.source only requires non-empty source.pod and source.agent; missing
+   or empty source.method is accepted (WITNESS_FORMAT template includes
+   method; recommended to require it).
+2. notes is not type-checked; non-string notes accepted.
+3. claimed_M=0 empty witness rejected (policy difference vs literal vacuous
+   format validity; document if intentional).
+4. accepted=true / status="verified" does not imply improvement over the
+   certified baseline; non-improving zero-conflict witnesses (d=1 M=3; all
+   five seeds) are accepted=true with beats_certified_baseline=false.
+   Consumers claiming a lower-bound record must require
+   details.beats_certified_baseline is true / exact_bound_certificate.
+
+No concrete defect was found in the shared big-integer bitmask predicate, the
+direct cyclic Chebyshev predicate, duplicate/range/type checks, or
+claimed_M-matches logic.

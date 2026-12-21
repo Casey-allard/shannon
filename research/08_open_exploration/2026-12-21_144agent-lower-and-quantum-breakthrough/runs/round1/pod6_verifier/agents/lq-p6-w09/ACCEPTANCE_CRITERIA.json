@@ -1,0 +1,101 @@
+{
+  "schema": "povm_code_acceptance_v1",
+  "agent": "lq-pod6/lq-p6-w09",
+  "target": {
+    "problem": "m=11 entanglement-assisted zero-error code on C7 strong-square",
+    "graph": "C7_boxtimes_C7",
+    "m_expected": 11,
+    "vertices": 49,
+    "vertex_coordinates": "Z7 x Z7, vertex id = 7*a + b",
+    "confusability": "closed neighborhood: |a-c|_7 <= 1 and |b-d|_7 <= 1",
+    "degree": 8,
+    "closed_neighborhood_size": 9,
+    "unordered_edges": 196,
+    "ordered_closed_confusable_pairs": 441,
+    "alpha": 10,
+    "wrong_graphs": {
+      "C7_cartesian_C7": {"degree": 4, "closed_neighborhood_size": 5, "edges": 98, "ordered_closed_pairs": 245},
+      "C7_direct_C7": {"degree": 4, "closed_neighborhood_size": 5, "edges": 98}
+    }
+  },
+  "required_data": {
+    "message_indexed": true,
+    "minimal_sufficient": "H (r x r Hermitian PSD, trace 1) and beta_i^u (r x r Hermitian PSD) for i=0..10, u=0..48; missing vertex entries allowed only as explicit zero padding and must be counted",
+    "equivalent_rank_one_frame": "for each (i,u) a finite list of vectors w in C^r (possibly empty); beta_i^u = sum_a w w^*; multiplicity per vertex must be allowed",
+    "not_sufficient": [
+      "a single vertex-indexed POVM E_g with no message index",
+      "single vector per (i,u) as a claimed WLOG reduction",
+      "rank-one effects only as a claimed WLOG reduction"
+    ],
+    "reject_schema": [
+      "len(messages) != 11 or claimed_m != 11",
+      "missing/duplicate/unknown vertex keys; effects not r x r; non-finite entries",
+      "H not supplied and not derivable as a common sum; non-Hermitian H or effects",
+      "non-PSD (beyond exact or justified numeric tolerance)",
+      "trace(H) != 1 (never silently renormalize)",
+      "sum_u beta_i^u != H for any message (operator equality, not trace only)",
+      "beta_i^u beta_j^v != 0 for any i != j and any u=v or strong-adjacent (u,v)"
+    ]
+  },
+  "exact_rules": {
+    "field": "Q(i) rational real+imaginary; or algebraic number field / rigorous interval enclosure",
+    "hermiticity": "X_ij == conj(X_ji) exactly",
+    "equality": "sum_u beta_i^u == H exactly for every i=0..10",
+    "trace": "Tr(H) == 1 exactly",
+    "orthogonality": "beta_i^u beta_j^v == zero matrix exactly for all i != j, u confusable v (closed, including u=v)",
+    "psd": "exact symmetric LDL with symmetric pivoting on realification [[Re X, -Im X],[Im X, Re X]] of size 2r x 2r; rank-deficient/zero allowed"
+  },
+  "residual_definitions": {
+    "d_Herm": "max_{i,u} ||beta_i^u - (beta_i^u)^*||_F and ||H - H^*||_F",
+    "min_eigenvalue": "min over all beta_i^u and H of smallest Hermitian eigenvalue",
+    "d_trace": "|Tr(H) - 1|",
+    "d_eq": "max_i ||sum_u beta_i^u - H||_F",
+    "R_F": "max_{i<j, u confusable v} ||beta_i^u beta_j^v||_F (ordered closed vertex pairs)",
+    "R_op": "max_{i<j, u confusable v} ||beta_i^u beta_j^v||_2",
+    "Fo": "2 * sum_{i<j} sum_{u confusable v} Tr(beta_i^u beta_j^v); equals prior povm_search frame objective for rank-one frames; nonnegative for PSD effects",
+    "R_agg": "sqrt(max(0, Fo))",
+    "R_rel": "max over pairs with both Frobenius norms >= 1e-12 of ||beta_i^u beta_j^v||_F / (||beta_i^u||_F ||beta_j^v||_F)"
+  },
+  "numerical_gate_float64_r_le_16": {
+    "status": "NUMERICAL_CANDIDATE only; never a certified exact code",
+    "strict_comparison": true,
+    "d_Herm_lt": 1e-13,
+    "min_eigenvalue_ge": -1e-13,
+    "d_trace_lt": 5e-14,
+    "d_eq_lt": 5e-14,
+    "R_F_lt_internal_safety_margin": 1e-13,
+    "R_F_hard_requirement_lt": 1e-12,
+    "Fo_lt_internal_safety_margin": 1e-13,
+    "Fo_hard_requirement_lt": 1e-12,
+    "R_rel_flag_gt": 1e-8,
+    "boundary": "residual exactly 1e-12 must FAIL strict '< 1e-12'; 5e-13 passes literal 1e-12 but fails internal 1e-13 margin; any positive tolerance can be passed by a non-code, so exact arithmetic is required for CERTIFIED_EXACT_CODE",
+    "scaling": "for r > 16 multiply thresholds by max(1, r/16) conservatively and recheck finalists in high precision or exact rational arithmetic"
+  },
+  "verdicts": ["CERTIFIED_EXACT_CODE", "NUMERICAL_CANDIDATE", "REJECT"],
+  "weak_conditions_covered": [
+    "only message 0 pairs checked (CE1)",
+    "open neighborhood omits u=v (CE2)",
+    "wrong Cartesian C7 box C7 confusability (CE3)",
+    "trace normalization skipped (CE4)",
+    "trace-only completeness per message (CE5)",
+    "loose orthogonality tolerance <1e-12 accepts non-code (CE6, B2)",
+    "loose PSD tolerance accepts negative eigenvalue (CE7)",
+    "missing 11th message / m count not enforced (CE8)",
+    "only same-vertex pairs checked, adjacent distinct omitted (CE9)",
+    "loose equal-completeness tolerance accepts non-code (CE10)",
+    "support projection before PSD hides nullspace negative eigenvalue (CE11)"
+  ],
+  "over_strong_rules_to_avoid": [
+    "do not impose beta_i^u beta_i^v = 0 within one message (P2 valid code overlaps adjacent vertices within one message)",
+    "do not reject rank-deficient H; classical codes have rank H=1",
+    "do not require rank-one effects or one vector per vertex (P3 rank-2 effects; P4 multiplicity-2 frame)",
+    "do not silently renormalize trace(H) != 1"
+  ],
+  "selftests": {
+    "script": "redteam_povm_acceptance.py",
+    "positive_controls": ["P1_classical_m10_exact", "P2_within_message_adjacent_overlap", "P3_rank2_effects_general_PSD", "P4_rank_one_frame_multiplicity"],
+    "counterexamples": ["CE1_only_one_message_pairwise", "CE2_open_neighborhood_missing_self", "CE3_wrong_cartesian_confusability", "CE4_trace_not_normalized", "CE5_trace_only_completeness", "CE6_loose_orthogonality_tolerance", "CE7_loose_PSD_tolerance", "CE8_missing_m11_message", "CE9_only_same_vertex_check", "CE10_loose_completeness_tolerance", "CE11_rank_deficient_support_projection"],
+    "boundary_tests": ["B1_residual_exactly_1e-12", "B2_residual_5e-13"],
+    "no_positive_m11_fixture": "constructing one would settle alpha*(C7 strong-square)=11; m=11 count path tested by rejecting CE8"
+  }
+}

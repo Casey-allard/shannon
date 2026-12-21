@@ -1,0 +1,124 @@
+{
+  "agent": "lq-p3-w21",
+  "pod": "pod3_blowup",
+  "timeline_tree": "tree-cf3b9aaf4be9b9c1",
+  "task_group": "lq-pod3",
+  "shared_task": "task-24",
+  "claim": "Exact verification of the read-only d=5 M=367 seed and exact MILP/LNS no-improvement certificates around it: no independent set of size >=368 was found; optimal MILP values are 367 on the K<=2 conflict-exchange pools and no positive gain exists in any of 3430 fixed-3-coordinate C7^2 slices, 490 fixed-2-coordinate C7^3 slabs, 35 fixed-1-coordinate C7^4 layers, or any seed exchange removing <=3 seed vertices. Global alpha(C7^5) is not decided; K=3 full-pool exchange timed out.",
+  "status": "computer-assisted (exact arithmetic)",
+  "best_exact_size": 367,
+  "baseline_beating_witness_found": false,
+  "seed": {
+    "path": "seeds/d5_M367.txt",
+    "sha256": "d10f43a2b03eb020099dce3502ce8f9b07d4d8d9adaf416816be1d311a1837d0",
+    "M": 367,
+    "exact_checks": [
+      "big-int bitmask closed 3^5 neighborhoods: N[p] & S == {p} for every codeword p (PASS)",
+      "direct pairwise cyclic coordinate Chebyshev check: all 67161 pairs min separation 2 (PASS)"
+    ]
+  },
+  "scripts": [
+    "01_seed_structure.py",
+    "02_exchange_milp.py",
+    "03_lns_scan.py",
+    "04_lns_milp.py",
+    "05_exchange_smallR.py",
+    "06_summarize.py"
+  ],
+  "outputs": [
+    "results/seed_structure.json",
+    "results/seed_structure.stdout.txt",
+    "results/exchange_K1.json",
+    "results/exchange_K2.json",
+    "results/exchange_K3.json",
+    "results/lns_scan.json",
+    "results/lns_scan.stdout.txt",
+    "results/lns_milp_slabs.json",
+    "results/lns_milp_slabs.stdout.txt",
+    "results/lns_milp_layers.json",
+    "results/lns_milp_layers.stdout.txt",
+    "results/lns_milp_slices.json",
+    "results/lns_milp_slices.stdout.txt",
+    "results/exchange_smallR_k1.json",
+    "results/exchange_smallR_k2.json",
+    "results/exchange_smallR_k3.json",
+    "results/exchange_smallR_summary.json",
+    "results/exchange_smallR.stdout.txt",
+    "results/attempt_ledger.json",
+    "results/file_hashes.json"
+  ],
+  "files": [
+    "README.md",
+    "submission.json"
+  ],
+  "witnesses": [],
+  "falsifier": "Run 02_exchange_milp.py 3 with a longer time limit and find objective >367, or run 05_exchange_smallR.py 4 to test exchanges removing 4 seed vertices, or solve a width-2/3 coordinate-band LNS MILP with positive gain. Any 0-conflict 368-set in Z7^5 refutes the negative search claim; the exact per-region JSON statuses and solver outputs are the evidence for the claims actually made.",
+  "kill_records": [
+    {
+      "kind": "exchange_milp",
+      "K": 1,
+      "pool_outside": 7,
+      "status": "optimal",
+      "objective_max_size": 367,
+      "solve_seconds": 0.029,
+      "proof": "HiGHS optimal, mip_gap 0, dual bound -367"
+    },
+    {
+      "kind": "exchange_milp",
+      "K": 2,
+      "pool_outside": 238,
+      "status": "optimal",
+      "objective_max_size": 367,
+      "solve_seconds": 0.08,
+      "proof": "HiGHS optimal, mip_gap 0; alternative optimum replaces seed ids [240,287] with 2 outside vertices"
+    },
+    {
+      "kind": "exchange_milp",
+      "K": 3,
+      "pool_outside": 1742,
+      "status": "time_limit",
+      "time_limit_seconds": 240,
+      "solve_seconds": 276.057,
+      "mip_dual_bound": -373.0,
+      "mip_gap": 4.920634920634921,
+      "incumbent_total": 63,
+      "proof": "NOT a certificate; HiGHS time limit reached"
+    },
+    {
+      "kind": "lns_milp_slices",
+      "regions": 3430,
+      "status_hist": {"empty": 3240, "optimal(no-edges)": 184, "optimal": 6},
+      "max_F": 4,
+      "max_alpha_minus_r": 0,
+      "positive_gain_regions": 0
+    },
+    {
+      "kind": "lns_milp_slabs",
+      "regions": 490,
+      "status_hist": {"empty": 147, "optimal(no-edges)": 192, "optimal": 151},
+      "max_F": 13,
+      "max_alpha_minus_r": -3,
+      "positive_gain_regions": 0
+    },
+    {
+      "kind": "lns_milp_layers",
+      "regions": 35,
+      "status_hist": {"optimal": 35},
+      "max_F": 113,
+      "max_alpha_minus_r": -7,
+      "positive_gain_regions": 0
+    },
+    {
+      "kind": "exhaustive_small_removal",
+      "k_max": 3,
+      "candidate_R_by_k": {"1": 7, "2": 248, "3": 3422},
+      "max_gain_by_k": {"1": null, "2": null, "3": -1},
+      "positive_gain": 0,
+      "note": "exact MIS by bitset branch-and-bound on P(R)={v outside: C(v) subset R}"
+    }
+  ],
+  "closed_bucket_check": {
+    "closest_buckets": [18, 26],
+    "why_not_closed": "Constructive finite-dimensional discrete lower-bound search only; no classical upper-bound engine or spectral point is proposed. The closest map entries are finite-record structural diagnostics (Bucket 18) and finite subcube-alpha diagnostics (Bucket 26); nothing here is claimed as a new upper bound."
+  }
+}

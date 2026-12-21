@@ -1,0 +1,113 @@
+{
+  "agent": "lq-p4u-w11",
+  "pod": "pod4_upper_r2",
+  "seat": 11,
+  "task": "R2-5 receipt check + npa_degree4 manifest builder / final red-team audit",
+  "tree": "tree-cf3b9aaf4be9b9c1",
+  "task_ref": "lq-pod4",
+  "shared_task": "task-32",
+  "status": "numerical",
+  "claim": "Round-2 receipt red-team audit at the 2026-12-20 23:25 EST cutoff: NO valid degree-4 CLARABEL certificate exists in the upper-half Round-2 artifacts and alpha*(C7^2) <= 10 is NOT proved. Saved w02 CLARABEL arrays (mode X m=11/m=10, mode E m=11) were independently rechecked from a rebuilt mode-X m=11 model: all x/z/s SHA-256 digests match and all primal/dual block eigenvalues, residuals, dual objective and stationarity reproduce w02's JSON; every saved point is infeasible/non-optimal (mode-X m=11 best primal min block eig -35.3694 and -26.2397 for NumericalError runs; -0.1761 for the AlmostSolved phase1 run). w06 full 4,957-var K-lift CLARABEL m=10/m=11 both end MaxTime after 1 iteration (primal min PSD eig -1.9462/-1.9542, dual min PSD eig -15.6313/-16.5156, stationarity 203.7/203.5). w05 and lead K solves had no captured result at cutoff. A complete npa_degree4 manifest built from the best saved CLARABEL point (w02 mode-X m=11 maxp_default) and submitted to Pod 6's shared verifier is REJECTED (accepted false; failed solver.status_decisive, objectives.primal_dual_agreement, residuals.bounded, psd.min_eigenvalues_bounded). No SCS-only claims; no overclaim found.",
+  "scripts": [
+    "receipt_checker.py",
+    "selftest_receipt_checker.py",
+    "scripts/monitor_r2.py",
+    "scripts/recheck_w02.py",
+    "scripts/build_rejected_manifest.py"
+  ],
+  "outputs": [
+    "outputs/monitor_r2.json",
+    "outputs/monitor_r2.log",
+    "outputs/w02_X_m11_independent_recheck.json",
+    "outputs/w02_recheck.log",
+    "outputs/rejected_npa_degree4_w02_X_m11.json",
+    "outputs/pod6_verifier_on_rejected_w02_manifest.json",
+    "outputs/selftest_receipt_checker.json",
+    "outputs/selftest_run.txt"
+  ],
+  "files": [
+    "AUDIT_R2.md",
+    "README.md",
+    "submission.json",
+    "receipt_checker.py",
+    "selftest_receipt_checker.py",
+    "scripts/monitor_r2.py",
+    "scripts/recheck_w02.py",
+    "scripts/build_rejected_manifest.py",
+    "outputs/monitor_r2.json",
+    "outputs/monitor_r2.log",
+    "outputs/w02_X_m11_independent_recheck.json",
+    "outputs/w02_recheck.log",
+    "outputs/rejected_npa_degree4_w02_X_m11.json",
+    "outputs/pod6_verifier_on_rejected_w02_manifest.json",
+    "outputs/selftest_receipt_checker.json",
+    "outputs/selftest_run.txt"
+  ],
+  "falsifier": "This failure verdict would be superseded by a valid CLARABEL degree-4 certificate: an accepted npa_degree4 manifest (claim_type upper, level 4, solver name exactly CLARABEL, decisive optimal status, primal/dual objectives agreeing to <=1e-6, residuals <=1e-6, all PSD block minima >=-1e-7, dual_receipt threshold=11 with margin >=1e-6 and SHA-256-pinned PSD matrices/eigenvalues) supported by raw primal/dual vectors and the affine SDP description from which residuals can be recomputed. As of the final refresh no such point or manifest exists; the only submitted manifest (w11 rejected fixture) is rejected by Pod 6.",
+  "closed_bucket_check": "No closed classical upper-bound bucket (Buckets 1-37 of MASTER_OBSTRUCTION_MAP_2026-12-20) is revived or re-proposed. Work is confined to red-team verification of the Pod-4 Upper quantum degree-4 NPA lift (the only allowed live quantum route) and the Gap Lemma; no new upper bound on Theta(C7) is claimed. No SCS-only evidence, no invalid triangle/R_Q>=0 or tau(HX)=tau(X) assumption is used in the saved SDP runs audited (normalization tau=Tr/d, tau(1)=1, tau(H)=1/d per coordination).",
+  "evidence": {
+    "final_refresh_iso": "2026-12-20T23:25:00-0500",
+    "certificate_obtained": false,
+    "accepted_npa_degree4_manifests": 0,
+    "scs_used_in_r2_solver_runs": false,
+    "overclaim_found": false,
+    "w02_modeX_m11_recheck": {
+      "model": "412 variables, 22 realified PSD blocks, 53 equality rows, 44 inequality rows, nnz 154666",
+      "all_x_z_s_sha256_match_json": true,
+      "maxp_default": {
+        "status": "NumericalError",
+        "raw_obj_primal": -2.806664070012618e-05,
+        "raw_obj_dual": -0.015168027118196419,
+        "p": 2.8066640700126185e-05,
+        "max_abs_eq_residual": 3.5537574598613484e-08,
+        "max_ineq_violation": 1.3794359743115778e-05,
+        "primal_min_block_eig": -35.369409179721806,
+        "dual_min_block_eig": 0.0031119567401487343,
+        "dual_stationarity_linf": 0.40750685825062366
+      },
+      "maxp_tight_none": {
+        "status": "NumericalError",
+        "p": 9.74955057732936e-06,
+        "max_abs_eq_residual": 1.3810357429178003e-12,
+        "max_ineq_violation": 9.145406312810249e-06,
+        "primal_min_block_eig": -26.239674833667696,
+        "dual_min_block_eig": 5.899913879098728e-06,
+        "dual_stationarity_linf": 0.7660138942813502
+      },
+      "phase1_colnorm_blockscale": {
+        "status": "AlmostSolved",
+        "p": 2.9784323017303083e-09,
+        "phase1_t": 2.6977109550003953e-10,
+        "max_abs_eq_residual": 3.776769871531867e-15,
+        "max_ineq_violation": 3.06168238074353e-10,
+        "primal_min_block_eig": -0.17612392301110066,
+        "dual_min_block_eig": 8.472697053563234e-12,
+        "dual_stationarity_linf": 5.216236060645585e-06
+      }
+    },
+    "w02_modeE_m11": {
+      "maxp_default": {"status": "NumericalError", "p": 2.1262854023088956e-06, "primal_min_block_eig": -0.1775866839354402, "max_ineq_violation": 2.38389796213403e-06, "dual_min_block_eig": 3.986565508501152e-05, "stationarity_linf": 0.0369397514676051},
+      "maxp_tight_none": {"status": "NumericalError", "p": 4.5535247847806677e-07, "primal_min_block_eig": -0.043906198856165715, "max_ineq_violation": 3.234230099935428e-06, "dual_min_block_eig": 3.256544371022498e-06, "stationarity_linf": 0.1320783670731514}
+    },
+    "w02_modeX_m10": {
+      "maxp_default": {"status": "NumericalError", "primal_min_block_eig": -59.36424272870081},
+      "maxp_tight_none": {"status": "AlmostSolved", "primal_min_block_eig": -173.29951747737158}
+    },
+    "w06_full_K_clarabel": {
+      "structure": {"n_vars": 4957, "n_psd_blocks": 22, "psd_dims": [42, 20, 12, 6, 24, 12, 24, 12, 48, 24, 50, 49, 84, 40, 24, 12, 48, 24, 48, 24, 96, 48], "A_shape": [19593, 4957], "nnz_A": 749500, "neq": 53, "rank_Aeq": 27, "nineq": 44, "rank_Aineq": 21},
+      "m10_maxp": {"status": "MaxTime", "iterations": 1, "wall_time_s": 577.15, "obj_val_primal": -0.017532219051615734, "obj_val_dual": -0.5158269342834967, "r_prim": 0.475591559565622, "r_dual": 7.8603408389217595, "primal_eq_max_abs": 1.5020802442443143e-14, "primal_ineq_max_violation": 0.0016520333422305952, "min_psd_primal_eig": -1.9461965029046802, "min_psd_dual_eig": -15.63126773059396, "dual_stationarity_linf": 203.70671211498038},
+      "m11_maxp": {"status": "MaxTime", "iterations": 1, "wall_time_s": 589.23, "obj_val_primal": -0.016892194851244376, "obj_val_dual": -0.5113152647603648, "r_prim": 0.475345447309066, "r_dual": 7.90722055625765, "primal_eq_max_abs": 5.3248854978149573e-14, "primal_ineq_max_violation": 0.0023711975446639682, "min_psd_primal_eig": -1.954159857746391, "min_psd_dual_eig": -16.515589017933916, "dual_stationarity_linf": 203.52746237579788}
+    },
+    "w05_status": "m=10 K model built (4957 vars, 22 blocks, 53 eq/44 ineq, 187.2 s); m10 maxp colnorm_blockscaled solve still running with no captured solution at cutoff; no m=11 output",
+    "rejected_manifest_verifier": {"path": "outputs/rejected_npa_degree4_w02_X_m11.json", "pod6_returncode": 1, "ok": false, "accepted": false, "status": "rejected", "failed_checks": ["solver.status_decisive", "objectives.primal_dual_agreement", "residuals.bounded", "psd.min_eigenvalues_bounded"], "pod6_report": "outputs/pod6_verifier_on_rejected_w02_manifest.json"},
+    "selftest": "7/7 PASS under locked interpreter",
+    "blockers": ["Full K-lift CLARABEL stalls at iteration 1 and hits MaxTime (~580-590 s) with primal/dual PSD eigenvalues O(-1 to -16) and stationarity >200; no dual-feasible point to round to an exact/interval certificate", "Mode X/E lifts are ill-conditioned: NumericalError with primal block min eig -26 to -59 (mode X) and -0.18 to -0.04 (mode E); AlmostSolved phase1 point still has primal min eig -0.176", "w05 and lead K solves had no captured result at cutoff", "Gap Lemma/strip inequality remains unproved", "No accepted npa_degree4 manifest exists; only the w11 rejection fixture was submitted"]
+  },
+  "verified_by": [
+    "receipt_checker.py selftest: 7/7 PASS under CUDA_VISIBLE_DEVICES='' and exact /opt/homebrew/opt/python@3.15/bin/python3 -B -W error with PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1",
+    "w02 mode-X m=11 arrays independently recomputed by scripts/recheck_w02.py from the model rebuilt from w02's scripts: array x/z/s sha256 match JSON, all 22 primal and 22 dual block min eigenvalues and residuals/dual objective/stationarity reproduce; outputs/w02_X_m11_independent_recheck.json",
+    "w06 full-K results cross-checked from its own JSON/log/exported model structure; w05 status from its captured build JSON/log; lead K only build log/no solver result",
+    "Pod 6 checks/verify_lower_and_quantum.py invoked read-only on the w11 rejected manifest: returncode 1, accepted false, status rejected; raw report saved",
+    "Independent lead/Pod-6 rerun of receipt_checker and recheck_w02 recommended before final reporting"
+  ]
+}

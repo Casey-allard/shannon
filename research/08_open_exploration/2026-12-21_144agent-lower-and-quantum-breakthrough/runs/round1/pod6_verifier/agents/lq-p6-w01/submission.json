@@ -1,0 +1,41 @@
+{
+  "agent": "lq-p6-w01",
+  "pod": "pod6_verifier",
+  "claim": "Self-contained exact discrete Z7^d verifier reference with two independent conflict methods (big-integer point-index bitmasks and direct cyclic-coordinate Chebyshev pair checks), strict WITNESS_FORMAT validation rules, 40/40 deterministic tests passing, and exact pair-list agreement on all five full read-only seed records (d4 M=108, d5 M=367, d6 M=1118, d7 M=3686, d8 M=12143; 17,422 points, 0 conflicts both methods) plus 10 seed-derived conflict mutations.",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "discrete_z7_verifier.py",
+    "test_discrete_z7_verifier.py",
+    "measure_seeds.py"
+  ],
+  "outputs": [
+    "outputs/test_results.json",
+    "outputs/selftest_output.txt",
+    "outputs/module_selftest_output.txt",
+    "outputs/seed_agreement.json",
+    "outputs/seed_agreement_output.txt",
+    "outputs/shared_verifier_audit.txt"
+  ],
+  "files": [
+    "discrete_z7_verifier.py",
+    "test_discrete_z7_verifier.py",
+    "measure_seeds.py",
+    "README.md",
+    "outputs/README.md",
+    "outputs/shared_verifier_audit.txt",
+    "submission.json"
+  ],
+  "falsifier": "Run `CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error test_discrete_z7_verifier.py`; any failed check, any accepted invalid fixture (duplicate point, d=1 4-point set, bool/float/string coordinate, out-of-range coordinate, claimed_M mismatch, wrong length, wrong d), or any complete conflict-pair list differing between conflict_pairs_bitmask and conflict_pairs_direct on a seed or randomized case refutes the claim.",
+  "closed_bucket_check": {
+    "closest_buckets": [],
+    "why_not_closed": "Verification infrastructure only: this work proposes no upper-bound engine, spectral point, or new bound. It exactly validates/verifies lower-bound witnesses in the prescribed WITNESS_FORMAT.md discrete format and computes exact Fraction baseline thresholds; it does not touch or re-propose any closed Bucket 1-37 construction."
+  },
+  "evidence_summary": {
+    "reference_tests": "40/40 passed, exit 0, stderr empty",
+    "module_selftest": "5/5 passed, exit 0",
+    "seed_agreement_checks": "21/21 passed, exit 0; 5 seeds / 17,422 points all zero-conflict under both methods; 10 mutations all pair-list agree (66 conflict pairs)",
+    "d1_exhaustive": "128 subsets; alpha(C7)=3; counts {0:1,1:7,2:14,3:7}; all 35 size-4 subsets rejected",
+    "exact_thresholds_d1_to_d16": [4, 11, 35, 113, 368, 1198, 3904, 12721, 41455, 135093, 440246, 1434689, 4675422, 15236456, 49653182, 161811813],
+    "shared_verifier_audit": "selftest 60/60; 500-case fuzz zero disagreement; no soundness defect found; minor gaps: source.method not required, notes type unchecked, M=0 policy, accepted != baseline improvement"
+  }
+}

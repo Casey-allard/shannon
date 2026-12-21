@@ -1,0 +1,121 @@
+{
+ "agent": "lq-p4u-w04",
+ "pod": "pod4_upper",
+ "seat": 4,
+ "task": "CLARABEL dual extraction and exact dual-eigenvalue / primal-dual residual receipt",
+ "generated_local": "2026-12-20T22:15:00",
+ "files": {
+  "explicit_sdp.py": "explicit-form SDP + CLARABEL conic realization + receipt computation",
+  "npa2_explicit.py": "adapter: baseline degree-3 NPA-2 SDP (old campaign builder, read-only) -> explicit form; exact Hales primal witness",
+  "exact_rational.py": "exact Fraction LDL^T PSD, exact primal/dual feasibility checks",
+  "dual_receipt.py": "driver: --selftest / --npa M [--p-fixed P --scaled --tag T] / --assemble",
+  "outputs/hales_exact_primal.json": "captured exact rational checks of the m=10 Hales primal witness",
+  "outputs/parts/*": "created by --npa runs (raw x,z,s and Z_j matrices); none persisted before the hard wrap-up"
+ },
+ "conventions": {
+  "primal": "maximize c^T x (NPA: c = e_p) s.t. M_j(x)>=0 Hermitian, E x=e, G x<=h",
+  "clarabel_min_form": "min q^T x, q=-c, A x+s=b, s in ZeroCone x NonnegativeCone x PSDTriangleCones",
+  "svec": "column-major upper triangle of symmetric real block, off-diagonals * sqrt(2); complex Hermitian blocks realified [[Re,-Im],[Im,Re]]",
+  "dual": "y=z_eq free, lam=z_ineq>=0, Z_j from PSD dual triangles; D = e^T y + h^T lam + sum_j Tr_real(Z_j M_j0)",
+  "stationarity": "c_k = (E^T y)_k + (G^T lam)_k - sum_j Tr_real(Z_j M_jk)",
+  "weak_duality": "if Z_j>=0, lam>=0 and stationarity holds then c^T x <= D for every primal feasible x",
+  "gap": "D - c^T x = z^T s = y^T(e-Ex) + lam^T(h-Gx) + sum_j Tr(Z_j M_j(x))",
+  "normalization": "tau=Tr/d, tau(1)=1, tau(H)=1/d; tau(HX)=tau(X) is NOT valid in general",
+  "conventions_checked_on": "T1 2x2 analytic fixture: primal 0.9999999999456, dual 1.0000000000703, gap 1.25e-10, stationarity 1.33e-15, complementarity identity holds"
+ },
+ "selftests": {
+  "executed_before_wrapup": ["T1_2x2_PSD"],
+  "T1_2x2_PSD": {"status": "Solved", "primal_objective": 0.9999999999455776, "dual_objective": 1.0000000000702993,
+                  "gap": 1.2472167743027285e-10, "min_primal_eig": 5.4422355511007936e-11,
+                  "min_dual_eig": 3.514899482643542e-11, "dual_stationarity_residual_max_abs": 1.3322676295501878e-15,
+                  "z_dot_s_minus_gap": 0.0, "passed": true},
+  "not_executed_before_wrapup": ["T2_3x3_correlation (expected opt 1.5)", "T3_complex_Hermitian (expected opt 1.0)",
+                                  "T4_equality_inequality (expected opt 0.5)",
+                                  "T5_primal_infeasible_farkas (expect PrimalInfeasible; verify A^T z=0, z in K*, b^T z<0)",
+                                  "T6_dual_infeasible_unbounded (expect DualInfeasible; verify A x + s=0, q^T x<0)"],
+  "implementation": "dual_receipt.py --selftest-only (quick; all fixtures rational, clarabel direct API)"
+ },
+ "degree3_m10": {
+  "status": "NUMERICAL dual receipt obtained (not exact)",
+  "provenance": "direct clarabel.DefaultSolver run of the explicit-form degree-3 NPA-2 SDP rebuilt from the old campaign builder; run completed before the hard wrap-up; summary printed to stdout; raw vectors were NOT persisted to disk. Values transcribed from that run; block eigenvalues printed rounded at 1e-12/1e-14 relative.",
+  "info": {"npar": 392, "n_equality_rows": 54, "n_inequality_rows": 44, "equality_rank": 24,
+            "note": "54 rows = 3 closed-orbit b zeros + 50 E_sum rows + 1 duplicate S_a=S_b; plus p-fixed row absent; rank 27 total with the 3 b zeros separate from E_sum rank 24",
+            "block_names": ["A1_triv","A1_std","A2_triv","A2_std","B1_triv","B1_std","B2_triv","B2_std","E_triv","E_std","M2_triv","M2_std"],
+            "block_sizes": [21,10,6,3,12,6,12,6,24,12,50,49],
+            "block_complex": [true,true,true,true,true,true,true,true,true,true,false,false]},
+  "solver": {"solver": "CLARABEL", "clarabel_version": "0.11.1", "status": "AlmostSolved", "exception": null,
+              "iterations": 18, "solve_time_s": 247.023966498, "wall_time_s": 253.90428791599697,
+              "obj_val": -0.02040816326584976, "obj_val_dual": -0.020408163291576718,
+              "r_prim_solver": 1.858805411055243e-10, "r_dual_solver": 3.6278576275530197e-09},
+  "receipt": {
+   "primal_objective": 0.02040816326584976,
+   "dual_objective": 0.020408163291576718,
+   "gap": 2.5726958757799068e-11,
+   "relative_gap": 2.5726958757799068e-11,
+   "max_equality_residual": 1.7615824180898564e-12,
+   "max_inequality_violation": 2.6638247163646156e-11,
+   "min_eigenvalue_over_primal_blocks": -1.1883715162632053e-12,
+   "min_eigenvalue_over_dual_blocks": -3.933737011582866e-09,
+   "dual_stationarity_residual_max_abs": 3.220428456707813e-07,
+   "dual_stationarity_residual_l2": 7.666782586785939e-07,
+   "lambda_min": 5.970483824154187e-11,
+   "z_dot_s": 5.498410368502682e-10,
+   "complementarity_terms": {"eq_term": 0.0, "ineq_term": 5.3892355217807276e-11,
+                               "psd_term": 4.959486818076862e-10, "sum": 5.498410370254935e-10},
+   "primal_block_min_eigs_printed_rounded": {
+     "A1_triv": -1.1883715162632053e-12, "A1_std": -0.0, "A2_triv": 8.863304e-06,
+     "A2_std": 0.000323745575, "B1_triv": 0.0, "B1_std": 0.0, "B2_triv": 0.0,
+     "B2_std": 0.0, "E_triv": -0.0, "E_std": 0.0, "M2_triv": 1.65e-10, "M2_std": -0.0},
+   "dual_block_min_eigs_printed_rounded": {
+     "A1_triv": 4.4e-11, "A1_std": 1.593e-09, "A2_triv": 5.31e-10,
+     "A2_std": 1.433e-09, "B1_triv": 7.05e-10, "B1_std": 1.336e-09,
+     "B2_triv": 1.255e-09, "B2_std": 1.359e-09, "E_triv": -3.934e-09,
+     "E_std": -2.363e-09, "M2_triv": 1e-12, "M2_std": 5.6e-11},
+   "flags": {
+     "1e-06": {"primal_feasible_numeric": true, "dual_feasible_numeric": true, "duality_gap_zero_numeric": true, "numeric_primal_dual_receipt": true},
+     "1e-08": {"primal_feasible_numeric": true, "dual_feasible_numeric": false, "duality_gap_zero_numeric": true, "numeric_primal_dual_receipt": false},
+     "1e-09": {"primal_feasible_numeric": true, "dual_feasible_numeric": false, "duality_gap_zero_numeric": true, "numeric_primal_dual_receipt": false}}
+  },
+  "assessment": "NUMERICAL receipt only: p* ~ 0.0204081632658 (1/49 = 0.020408163265306...); D ~ 0.0204081632916; gap 2.57e-11; primal blocks PSD to 1.2e-12; dual blocks min eig -3.93e-9 (E_triv) and -2.36e-9 (E_std): dual PSD only to ~4e-9; float dual stationarity residual 3.2e-7. At tolerance 1e-6 all numeric receipt flags pass; at 1e-8/1e-9 dual PSD fails on those two blocks. Not an exact certificate.",
+  "runnable": "python dual_receipt.py --npa 10 (rebuilds and saves outputs/parts/m10_degree3.json + _vectors.npz)"
+ },
+ "degree3_m11": {
+  "status": "no dual certificate; CLARABEL NumericalError (old baseline); direct-clarabel dual pipeline NOT rerun before wrap-up",
+  "provenance": "read-only old campaign 2026-12-20_alpha-star-c7-sq-close/results/npa2_sdp.json (CVXPY + CLARABEL/SCS)",
+  "CLARABEL_unscaled_max_p": {"status_reported_by_cvxpy": "SolverError (NumericalError inside CLARABEL at iteration ~15)", "solve_time_s": 9.549840625026263, "dual_variables_available": false},
+  "CLARABEL_scaled_fixed_p_0.001": {"status": "optimal_inaccurate", "solve_time_s": 8.682153999980073, "recorded_residuals": "min block eig -1.09e-06, S=3.69e-4", "dual_variables_available": false},
+  "SCS_diagnostic_only": {
+    "fixed_p_0.0005": {"status": "optimal", "p": 0.0005, "worst_block_min_eig": -1.9203529896092504e-09, "max_abs_sum_residual": 3.823800034474887e-13, "note": "SCS diagnostic only; pseudo-moment, not a code, not a certificate"},
+    "fixed_p_0.001": {"status": "optimal", "p": 0.001, "E_triv_min_eig": -1.5273637837772818e-08, "max_abs_sum_residual": 1.6532206308680734e-12}
+  },
+  "assessment": "m=11: CLARABEL ends in a solver NumericalError; no primal/dual vector returned, hence no dual receipt and no Farkas certificate. A NumericalError is NOT an infeasibility certificate. SCS gives only a positive-p near-feasible pseudo-moment (min eig -1.92e-9); zero SCS-only claims. The explicit SDP is always primal feasible (x=0: p=0, all a=b=T=0 satisfies every constraint), so primal infeasibility cannot arise; excluding m=11 would need a dual bound forcing p=0 (or contradicting a required positive p); none is in hand."
+ },
+ "degree4": {
+  "status": "no degree-4 SDP artifact available at wrap-up",
+  "evidence": "w02 outputs at wrap-up: outputs/orbit_counts.json and outputs/block_structure.json only (structure counts); scripts/run_clique_lift.py and save_structure.py; no solved explicit blocks or primal/dual vectors. Therefore no degree-4 dual receipt was produced. The pipeline is generic: any explicit-form instance (M_j(x)=M_j0+sum_k x_k M_jk, E x=e, G x<=h) can be passed to explicit_sdp.solve_clarabel + compute_receipt; npa2_explicit.py is the degree-3 adapter."
+ },
+ "exact_arithmetic": {
+  "hales_primal_witness": {
+    "witness": "symmetry-averaged classical Hales independent set of size 10 in C7 strong-square",
+    "S": [[0,0],[0,2],[1,5],[2,1],[2,3],[3,5],[4,1],[4,3],[5,6],[6,4]],
+    "p_exact": "1/49", "a_(0,0)_exact": "1/49",
+    "E_x_minus_e_exact": "0 over all 54 rows (exact Fractions; E integral exactly)",
+    "max_Gx_minus_h_exact": "0 over all 44 rows (max slack 1/49)",
+    "x_common_denominator": 282240, "x_nonzero_entries": 35,
+    "Qbits_used_for_block_PSD": 44,
+    "exact_PSD_blocks_pass": ["A2_triv","A2_std","B1_triv","B1_std","B2_triv","B2_std","E_triv","E_std","M2_std"],
+    "exact_PSD_blocks_fail": ["A1_triv","A1_std","M2_triv"],
+    "failure_cause": "tiny negative pivots from float64 representation/rounding of the D4-adapted symmetry-basis block coefficients at the singular boundary; not a violation of the true moment functional",
+    "exact_primal_feasible_on_rounded_data": false,
+    "interpretation": "x_H is an exact rational degree-3 moment vector of a genuine rank-one classical protocol averaged over S_m x Aut; the true moment/localizing matrices are Gram matrices and PSD. Exact equalities and inequalities pass exactly; the exact PSD check fails on 3/12 blocks only because the stored reduced block coefficients are floating-point approximations (irrational D4 eigenvectors), not exact algebraic data. Exact PSD certification would require rebuilding the reduced blocks in a rational basis.",
+    "captured_file": "outputs/hales_exact_primal.json"
+  },
+  "dual_exact_reconstruction": {
+    "status": "not completed (raw CLARABEL m=10 dual matrices were not persisted before the hard wrap-up)",
+    "implementation": "exact_rational.exact_dual_check(sdp, y, lam, Z_list, Qbits, z_round_bits): exact lambda>=0, exact Hermitian PSD via LDL^T on the realification, exact stationarity residual, exact dual objective D; exact_certificate=True only if all hold with zero stationarity residual.",
+    "observed_obstruction": "printed m=10 dual block eigenvalues include E_triv -3.934e-9 and E_std -2.363e-9, so the raw CLARABEL dual is not exactly PSD; a PSD-restoring shift (+eps I) is needed before rational rounding. Float dual stationarity residual is 3.22e-7; exact stationarity would require a rational correction of the dual in a 392-dimensional stationarity system (392x392 rational solve), not performed.",
+    "verdict": "no exact dual certificate; numerically verified dual receipt only"
+  }
+ },
+ "summary_for_lead": "Numerically verified dual receipt at degree-3 m=10: p*=0.0204081632658, D=0.0204081632916, gap 2.57e-11, primal PSD residual 1.19e-12, dual PSD margin -3.93e-9, float stationarity residual 3.22e-7, lambda_min 5.97e-11, max eq residual 1.76e-12, max ineq violation 2.66e-11. No exact dual certificate (dual blocks not exactly PSD, stationarity not exact, raw dual vectors not persisted). m=11: CLARABEL NumericalError in old baseline, no dual/Farkas certificate; SCS only diagnostic. No degree-4 artifacts available from w02 (structure counts only). Exact rational primal witness at m=10 (Hales-averaged, p=1/49): exact equality/inequality residuals 0; exact PSD check passes 9/12 blocks on 2^44-rationalized data, fails 3 blocks only from float rounding at the singular boundary."
+}

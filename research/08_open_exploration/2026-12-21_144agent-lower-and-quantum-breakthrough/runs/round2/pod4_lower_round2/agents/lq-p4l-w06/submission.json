@@ -1,0 +1,64 @@
+{
+  "agent": "lq-p4l-w06",
+  "pod": "pod4_lower",
+  "claim": "Reconstructed upper-W08 GNS multiplication-operator extractions for d=4,5,6 (r=16,25,36) from the degree-3 SCS m=11 p=0.0005 pseudo-moment (upper-W08 formula G_a=diag(1/sqrt(lam)) E[newidx]^T (L0 E)[newidx] diag(1/sqrt(lam)); orientation confirmed against common.verify_ensemble: normalized cross residuals 2.29078e-5, 1.6732e-5, 8.6044e-6). Polished the general PSD beta ensembles with rho-free projected gradient (PSD+equal-sum alternating projections, analytic Hermitian gradient): best verified cross_product_fro_max values 7.1692e-6 (d=4, 3.20x), 4.0337e-6 (d=5, 4.15x), 2.5093e-6 (d=6, 3.43x). All remain near-candidates, not exact witnesses (residual metric >> 1e-12); no m=11 povm_code manifest. Lead also reconstructed the mathematically correct conjugation variant Gc=E[newidx]^T L0 E[newidx] (3.26358e-5); this seat polished the upper-W08 formula variant only and records that scope.",
+  "status": "numerical",
+  "status_detail": {
+    "numerical": "Polished near-candidates only; all common.verify_ensemble residual_metric values are 7.17e-6, 4.03e-6, 2.51e-6, far above the 1e-12 witness threshold. PSD min eigenvalues ~0 to 2.5e-15, sum residuals <=7e-17, rho PSD trace 1.",
+    "exact": false,
+    "m11_manifested": false
+  },
+  "scripts": [
+    "scripts/r2lib.py",
+    "scripts/gns_extract.py",
+    "scripts/polish_ops.py",
+    "scripts/polish_pgd.py",
+    "scripts/finalize_r2.py"
+  ],
+  "outputs": [
+    "outputs/gns_extract.json",
+    "outputs/gns_extract.log",
+    "outputs/polish_d4.json",
+    "outputs/polish_d4.log",
+    "outputs/polish_d56.json",
+    "outputs/polish_d56.log",
+    "outputs/verify_polished.json",
+    "outputs/SUMMARY_R2.json",
+    "outputs/MANIFEST.json",
+    "outputs/arrays/gns_raw_d4.npz",
+    "outputs/arrays/gns_raw_d5.npz",
+    "outputs/arrays/gns_raw_d6.npz",
+    "outputs/arrays/gns_norm_d4.npz",
+    "outputs/arrays/gns_norm_d5.npz",
+    "outputs/arrays/gns_norm_d6.npz",
+    "outputs/arrays/start_projected_d4.npz",
+    "outputs/arrays/start_projected_d5.npz",
+    "outputs/arrays/start_projected_d6.npz",
+    "outputs/arrays/polished_d4.npz",
+    "outputs/arrays/polished_d5.npz",
+    "outputs/arrays/polished_d6.npz"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "scripts/r2lib.py",
+    "scripts/gns_extract.py",
+    "scripts/polish_ops.py",
+    "scripts/polish_pgd.py",
+    "scripts/finalize_r2.py",
+    "outputs/SUMMARY_R2.json",
+    "outputs/MANIFEST.json",
+    "outputs/gns_extract.json",
+    "outputs/verify_polished.json",
+    "outputs/arrays/polished_d4.npz",
+    "outputs/arrays/polished_d5.npz",
+    "outputs/arrays/polished_d6.npz"
+  ],
+  "headline_residuals": {
+    "d4_r16": {"before_cross_fro_max": 2.2907783079561654e-05, "after_cross_fro_max": 7.169204213415029e-06, "improvement_factor": 3.1955, "min_eig_betas": 2.45e-15, "sum_residual": 6.94e-17},
+    "d5_r25": {"before_cross_fro_max": 1.6732e-05, "after_cross_fro_max": 4.0337180148961045e-06, "improvement_factor": 4.148, "min_eig_betas": 3.16e-19, "sum_residual": 2.78e-17},
+    "d6_r36": {"before_cross_fro_max": 8.6044e-06, "after_cross_fro_max": 2.5093447466420672e-06, "improvement_factor": 3.428, "min_eig_betas": -8.19e-19, "sum_residual": 2.78e-17}
+  },
+  "falsifier": "Any explicit rho,betas (r=16,25,36 or any rank) with common.verify_ensemble residual_metric < 1e-12 (and PSD/completeness tolerances) would be an m=11 witness; none was found. The saved polished arrays produce verified residuals 7.1692e-6, 4.0337e-6, 2.5093e-6 and can be independently re-verified by loading outputs/arrays/polished_d{4,5,6}.npz and calling common/c7sq.py::verify_ensemble. The polish is a local nonconvex PGD, so its residual is an upper bound on the best achievable, not a proof of global non-feasibility.",
+  "closed_bucket_avoidance": "Quantum lower-bound / entanglement-assisted construction side only (alpha*(C7^2) in {10,11}); not a classical upper-bound proposal. Avoids all closed upper-bound Buckets 1-37, POD1C, T4-SHEARER-TC-1118, and single-vertex P3^d local-field variance floors; does not revive the old SCS pseudo-moment as a certificate; no writes outside runs/round2/pod4_lower_round2/agents/lq-p4l-w06/, round1 and other pods read-only."
+}

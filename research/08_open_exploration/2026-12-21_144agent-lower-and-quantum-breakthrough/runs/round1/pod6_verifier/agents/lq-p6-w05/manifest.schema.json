@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lq-p6-lean-axiom-manifest-v1",
+  "title": "LQ-Pod6 Lean 4.32.2 static + kernel #print axioms manifest (v1)",
+  "type": "object",
+  "required": [
+    "schema",
+    "created_utc",
+    "allowed_axioms",
+    "forbidden_tokens",
+    "entries",
+    "verdict"
+  ],
+  "properties": {
+    "schema": { "const": "lq-p6-lean-axiom-manifest/v1" },
+    "created_utc": { "type": "string" },
+    "lean_binary": { "type": ["string", "null"] },
+    "lean_version": { "type": ["string", "null"] },
+    "lean_version_number": { "const": "4.32.2" },
+    "lean_commit": { "type": ["string", "null"] },
+    "allowed_axioms": {
+      "type": "array",
+      "const": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    "forbidden_tokens": {
+      "type": "array",
+      "const": ["sorry", "admit", "axiom", "native_decide"]
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256",
+          "declarations",
+          "command",
+          "stdout",
+          "stderr",
+          "axioms",
+          "verdict"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path exactly as supplied to capture; if relative, resolve against --base / campaign root."
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "SHA-256 of the raw original .lean file bytes."
+          },
+          "declarations": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string" },
+            "description": "Fully-qualified Lean names as printed by #print axioms."
+          },
+          "command": {
+            "type": ["array", "null"],
+            "items": { "type": "string" },
+            "description": "argv of the capture run: [lean_4322_binary, 'Pod5Capture.lean']."
+          },
+          "compile_command": {
+            "type": ["array", "null"],
+            "items": { "type": "string" }
+          },
+          "exit_code": { "type": ["integer", "null"] },
+          "compile_exit_code": { "type": ["integer", "null"] },
+          "stdout": {
+            "type": "string",
+            "description": "Full captured stdout of the #print axioms capture run."
+          },
+          "stderr": {
+            "type": "string",
+            "description": "Full captured stderr of the #print axioms capture run."
+          },
+          "compile_stdout": { "type": "string" },
+          "compile_stderr": { "type": "string" },
+          "capture_source": { "type": ["string", "null"] },
+          "axioms": {
+            "type": "object",
+            "description": "Map: declaration -> sorted list of kernel axiom tokens printed by Lean.",
+            "additionalProperties": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          },
+          "static_scan": { "type": "object" },
+          "kernel": { "type": "object" },
+          "lean_binary": { "type": ["string", "null"] },
+          "lean_version": { "type": ["string", "null"] },
+          "verdict": {
+            "type": "object",
+            "required": ["ok", "errors"],
+            "properties": {
+              "ok": { "type": "boolean" },
+              "errors": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "required": ["ok", "entries", "failed_entries", "errors"],
+      "properties": {
+        "ok": { "type": "boolean" },
+        "entries": { "type": "integer", "minimum": 0 },
+        "failed_entries": { "type": "array", "items": { "type": "string" } },
+        "errors": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "agent": "lq-p5-w10",
+  "pod": "pod5_lean",
+  "task": "theta_def",
+  "claim": "In core Lean 4.32.2 Init, the pure-integer lower-bound predicates ThetaGe and ThetaGeRat satisfy monotonicity in the packing size, rational transfer (a^d <= M*b^d, b>0), the denominator-1 specialization, index doubling (ThetaGe M d -> ThetaGe (M^a) (d*a)), and the exact d=5 baseline corollary from ThetaGe 368 5; all twelve exported theorems compile with axioms inside {propext, Classical.choice, Quot.sound}.",
+  "status": "proved (Lean)",
+  "theorems": [
+    {
+      "name": "Pod5.p5ThetaGe_mono",
+      "statement": "{M N d : Nat} (h : ThetaGe M d) (hNM : N \u2264 M) : ThetaGe N d",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5ThetaGeRat_of_bound",
+      "statement": "(a b M d : Nat) (_hb : 0 < b) (hbound : a ^ d \u2264 M * b ^ d) (h : ThetaGe M d) : ThetaGeRat a b d",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5ThetaGeRat_of_ThetaGe",
+      "statement": "{a M d : Nat} (h : ThetaGe M d) (ha : a ^ d \u2264 M) : ThetaGeRat a 1 d",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5ExistsPacking_congr",
+      "statement": "{n n' L L' : Nat} (hn : n = n') (hL : L = L') (h : \u2203 S : List (Z7Point n), p5Z7Packing n S \u2227 S.length = L) : \u2203 S : List (Z7Point n'), p5Z7Packing n' S \u2227 S.length = L'",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.p5ThetaGe_double_index",
+      "statement": "{M d a : Nat} (h : ThetaGe M d) : ThetaGe (M ^ a) (d * a)",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5BaselineSideInequality",
+      "statement": "32588407547461085 ^ 5 \u2264 368 * (10 ^ 16) ^ 5",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.p5ThetaGe368_implies_baseline",
+      "statement": "(h : ThetaGe 368 5) : ThetaGeRat 32588407547461085 (10 ^ 16) 5",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5ThetaGeRat_one",
+      "statement": "(d : Nat) : ThetaGeRat 1 1 d",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Pod5.p5ThetaGeRat_mono_num",
+      "statement": "{a a' b d : Nat} (h : ThetaGeRat a b d) (ha : a' \u2264 a) : ThetaGeRat a' b d",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.p5ThetaGeRat_mono_den",
+      "statement": "{a b b' d : Nat} (h : ThetaGeRat a b d) (hb : b \u2264 b') : ThetaGeRat a b' d",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.p5ThetaGeRat_scale",
+      "statement": "{a b c d : Nat} (h : ThetaGeRat a b d) : ThetaGeRat (a * c) (b * c) d",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Pod5.p5ThetaGeRat_of_le_ratio",
+      "statement": "{a b c e d : Nat} (hb : 0 < b) (h : ThetaGeRat a b d) (hce : c * b \u2264 a * e) : ThetaGeRat c e d",
+      "axioms": [
+        "propext"
+      ]
+    }
+  ],
+  "files": [
+    "lq-p5-w10.lean",
+    "compile.log",
+    "axioms.log",
+    "README.md",
+    "submission.json"
+  ],
+  "scripts": [],
+  "outputs": [
+    "compile.log",
+    "axioms.log"
+  ],
+  "falsifier": "A kernel rejection of any theorem, or an error in the exact arithmetic side inequality, would refute the corresponding claim. The d=5 corollary is conditional on ThetaGe 368 5 (no 368-point packing is constructed here). The formal implication p5ThetaGeRat_of_le_ratio is valid even at e=0; its rational reading c/e \u2264 a/b assumes e>0. The b>0 hypothesis of p5ThetaGeRat_of_bound is not used by the proof.",
+  "closed_buckets_avoided": "N/A \u2014 lower-bound formalization, no upper-bound bucket used",
+  "blockers": []
+}

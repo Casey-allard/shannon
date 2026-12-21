@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://campaign.invalid/w04/povm_manifest.schema.json",
+  "title": "w04 POVM/Gram witness manifest for C7 strong-square (manifest_version w04-povm-witness-v1)",
+  "description": "Manifest schema for explicit finite-dimensional entanglement-assisted zero-error code witnesses on C7 (toy) or C7 strong-square (target). The authoritative content checks are implemented in verify_povm_code.py; this JSON Schema documents and structurally validates the manifest.",
+  "type": "object",
+  "required": [
+    "manifest_version", "witness_id", "graph", "representation", "m", "rank",
+    "local_dimension", "layout", "arithmetic", "files", "arrays"
+  ],
+  "properties": {
+    "manifest_version": {"const": "w04-povm-witness-v1"},
+    "witness_id": {"type": "string", "minLength": 1},
+    "kind": {"type": "string", "description": "Free-form; e.g. entanglement_assisted_zero_error_code_witness"},
+    "description": {"type": "string"},
+    "graph": {
+      "type": "object",
+      "required": ["name", "num_vertices"],
+      "properties": {
+        "name": {"enum": ["C7", "C7_box_C7"]},
+        "num_vertices": {"enum": [7, 49]},
+        "confusable_mask_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$",
+          "description": "Optional commitment to the canonical ordered confusable-pair list hash; verifier recomputes and compares."}
+      },
+      "additionalProperties": true
+    },
+    "representation": {
+      "enum": ["frame_rank1", "psd_operators", "povm_effects"],
+      "description": "frame_rank1: beta_i^u=w_i^u(w_i^u)^*, sum_u w w^*=rho. psd_operators: beta_i^u as D x D PSD matrices, sum_u beta=rho. povm_effects: state rho and POVM effects A_i^u (sum_u A_i^u=I_D), with beta_i^u=rho^(1/2)(A_i^u)^T rho^(1/2)."
+    },
+    "m": {"type": "integer", "minimum": 1, "description": "number of messages"},
+    "rank": {"type": "integer", "minimum": 1, "description": "Schmidt/frame rank r = rank(rho); for frame_rank1 vectors live in C^rank; must equal local_dimension for frame_rank1"},
+    "local_dimension": {"type": "integer", "minimum": 1, "description": "ambient local dimension D; D >= rank; for frame_rank1 D == rank; for psd_operators equal to matrix dimension of operators; for povm_effects equal to rho/effects matrix dimension"},
+    "layout": {"enum": ["dense", "sparse"], "description": "dense arrays are (m, V, ...); sparse arrays have rows indexed by messages/vertices plus messages, vertices int64 arrays"},
+    "arithmetic": {
+      "enum": ["float64", "complex128", "exact_rational"],
+      "description": "exact_rational uses int64 numerator/denominator pairs <role>_num, <role>_den (positive denominators); exact mode is real-rational only. float64/complex128 use one numeric array per role."
+    },
+    "effects_rank": {
+      "enum": ["one", "general"],
+      "description": "For psd_operators/povm_effects: 'one' enforces every nonzero beta/effect (compressed to supp(rho) for povm_effects) has rank <= 1; 'general' enforces rank <= rank(rho). Optional for frame_rank1 (must be absent or 'one')."
+    },
+    "tolerances": {
+      "type": "object",
+      "description": "Optional declared float tolerances. The verifier uses min(declared, 1e-12) for every key (hard cap). Ignored in exact_rational mode.",
+      "properties": {
+        "psd_min_eig": {"type": "number", "exclusiveMinimum": 0},
+        "hermitian_max": {"type": "number", "exclusiveMinimum": 0},
+        "completeness_max": {"type": "number", "exclusiveMinimum": 0},
+        "trace_error_max": {"type": "number", "exclusiveMinimum": 0},
+        "gram_residual_max": {"type": "number", "exclusiveMinimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "files": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "Map from manifest-relative file path to raw-byte sha256 and format.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["format", "sha256"],
+        "properties": {
+          "format": {"enum": ["npz", "npy"]},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "nbytes": {"type": "integer", "minimum": 0}
+        },
+        "additionalProperties": false
+      }
+    },
+    "arrays": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "Map from logical array role to file/key/shape/dtype/sha256. sha256 is over the C-contiguous raw bytes of the loaded array. Required roles by (representation, layout, arithmetic): frame_rank1 dense: vectors (or vectors_num+vectors_den); frame_rank1 sparse: messages, vertices, vectors (or vectors_num+vectors_den); psd_operators dense: operators (or operators_num+operators_den); psd_operators sparse: messages, vertices, operators[rows k,D,D] (or operators_num+operators_den); povm_effects dense: rho, effects (or rho_num/rho_den, effects_num/effects_den); povm_effects sparse: messages, vertices, rho, effects[k,D,D] (or rho_num/rho_den, effects_num/effects_den). Index arrays messages+vertices are (k,) int64.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["file", "shape", "dtype", "sha256"],
+        "properties": {
+          "file": {"type": "string", "minLength": 1},
+          "key": {"type": ["string", "null"]},
+          "shape": {"type": "array", "items": {"type": "integer", "minimum": 0}, "minItems": 1},
+          "dtype": {"enum": ["int64", "float64", "complex128"]},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "provenance": {"type": "object"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"representation": {"const": "frame_rank1"}}, "required": ["representation"]},
+      "then": {
+        "properties": {
+          "effects_rank": {"enum": ["one"]}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"arithmetic": {"const": "exact_rational"}}, "required": ["arithmetic"]},
+      "then": {
+        "description": "Exact mode requires int64 numerator/denominator array pairs for every numeric role; see arrays.description."
+      }
+    }
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,83 @@
+{
+  "agent": "lq-p4u-w02",
+  "pod": "pod4_upper_r2",
+  "seat": 2,
+  "task": "R2-5 / task-32",
+  "tree": "tree-cf3b9aaf4be9b9c1",
+  "claim": "Direct CLARABEL (clarabel 0.11.1, no SCS) was run on the smaller valid degree-4 clique-localizer lifts mode X (old degree-3 + L_{H^2}; 412 vars, 22 realified blocks, 154666 svec nnz) at m=11 and m=10, and mode E (old + L_{B_0(Q0)^2}; 1855 vars, 22 blocks, 493971 nnz) at m=11. Every attempt returned NumericalError or AlmostSolved with grossly PSD-infeasible primal points and/or large dual stationarity residuals, so none is a primal witness, dual bound or infeasibility certificate. No positive-margin exclusion, no objective bound and no m=11 decision were obtained; alpha*(C7 box C7) remains in {10,11}. Mode HE and HmB were not run. m=10 calibration ALSO failed numerically for mode X (NumericalError / AlmostSolved with primal min block eig -59.36 / -173.30), indicating the direct formulation/scaling is too ill-conditioned here, not infeasibility.",
+  "status": "numerical",
+  "status_note": "Honest negative numerical report only. No certificate; m=11 undecided by w02.",
+  "scripts": [
+    "scripts/run_one.py",
+    "scripts/direct_sdp.py",
+    "scripts/clique_data.py",
+    "scripts/npa3_data.py",
+    "scripts/d4_conditioning.py"
+  ],
+  "outputs": [
+    "outputs/run_X_m11.json",
+    "outputs/run_X_m11_arrays.npz",
+    "outputs/run_X_m10.json",
+    "outputs/run_X_m10_arrays.npz",
+    "outputs/run_E_m11.json",
+    "outputs/run_E_m11_arrays.npz",
+    "outputs/log_X_m11.txt",
+    "outputs/log_X_m10.txt",
+    "outputs/log_E_m11.txt"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "scripts/run_one.py",
+    "scripts/direct_sdp.py",
+    "scripts/clique_data.py",
+    "scripts/npa3_data.py",
+    "scripts/d4_conditioning.py",
+    "outputs/run_X_m11.json",
+    "outputs/run_X_m11_arrays.npz",
+    "outputs/run_X_m10.json",
+    "outputs/run_X_m10_arrays.npz",
+    "outputs/run_E_m11.json",
+    "outputs/run_E_m11_arrays.npz",
+    "outputs/log_X_m11.txt",
+    "outputs/log_X_m10.txt",
+    "outputs/log_E_m11.txt"
+  ],
+  "falsifier": "A valid CLARABEL run with small primal/dual stationarity and all primal/dual block minimum eigenvalues within solver tolerance would supersede this negative numerical report: a valid max-p dual with b^T z <= 0 (positive margin) or a phase-I Farkas vector with b^T z < 0 and A_orig^T z approx 0 would exclude m=11; a valid positive-p primal feasible point would be numerical feasibility evidence. Any w02 claim of m=11 exclusion or alpha*<=10 would be false. The R2-5 phrase 'dual objective < 11' does not correspond to the max-p normalization used here (objective max p=tau(A_a); dual bound is b^T z on p).",
+  "closed_bucket_check": "Inside the only allowed live quantum route: Pod 4 Upper R2-5, symmetry-reduced degree-4 NPA clique-localizer lifts for alpha*(C7 box C7). Uses only valid operator facts: tau=Tr/d, tau(1)=1, tau(H)=1/d (not 1), tau(HX)=tau(X) NOT used, sum_i A_i(Q)<=H / R_Q>=0 NOT used, valid squares H^2, B_i(Q)^2, (H-B_i(Q))^2 and master K_i(Q). No closed Bucket 1-37 (MASTER_OBSTRUCTION_MAP_2026-12-20), POD1C, T4-SHEARER-TC-1118 or P3^box-d local-field floor is re-proposed. No SCS-only claim; no SCS was used. No git; writes only inside runs/round2/pod4_upper_round2/agents/lq-p4u-w02/.",
+  "evidence": {
+    "solver": "CLARABEL 0.11.1 direct Python API via w05 direct_sdp.py; no SCS, no CVXPY in these runs",
+    "environment": "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error",
+    "cpu_note": "campaign load average ~300-380 during all runs; wall times inflated",
+    "runs": {
+      "X_m11_maxp_default_colnorm": {"status": "NumericalError", "iterations": 12, "p": 2.8066640700126185e-05, "primal_min_block_eig": -35.369409179721806, "max_abs_eq_residual": 3.5537574598613484e-08, "max_ineq_violation": 1.3794359743115778e-05, "dual_obj": -0.015168027118196417, "b_dot_z": 0.015168027118196417, "dual_min_block_eig": 0.0031119567401487343, "dual_stationarity_inf": 0.40750685825062366, "wall_s": 76.4},
+      "X_m11_maxp_tight_none": {"status": "NumericalError", "iterations": 14, "p": 9.74955057732936e-06, "primal_min_block_eig": -26.239674833667696, "max_abs_eq_residual": 1.3810357429178003e-12, "max_ineq_violation": 9.145406312810249e-06, "dual_obj": -6.526623162983288e-05, "b_dot_z": 6.526623162983288e-05, "dual_min_block_eig": 5.899913879098728e-06, "dual_stationarity_inf": 0.7660138942813502, "wall_s": 77.7},
+      "X_m11_phase1_colnorm_blockscale": {"status": "AlmostSolved", "iterations": 22, "p": 2.9784323017303083e-09, "phase1_t": 2.6977109550003953e-10, "primal_min_block_eig_unshifted": -0.17612392301110066, "max_abs_eq_residual": 3.776769871531867e-15, "max_ineq_violation": 3.06168238074353e-10, "dual_obj": -1.195940646233548e-12, "b_dot_z": 1.195940646233548e-12, "dual_min_block_eig": 8.472697053563234e-12, "dual_stationarity_inf": 5.216236060645585e-06, "farkas_margin_b_dot_z_over_norm": -7.640111422387942e-12, "wall_s": 152.9},
+      "X_m10_maxp_default_colnorm": {"status": "NumericalError", "iterations": 14, "p": 1.2494656596958337e-05, "primal_min_block_eig": -59.36424272870081, "max_abs_eq_residual": 1.0145467233257489e-07, "max_ineq_violation": 6.01103366685175e-06, "dual_obj": -0.005996325124120403, "b_dot_z": 0.005996325124120403, "dual_min_block_eig": 2.8660528129250632e-05, "dual_stationarity_inf": 0.18463891142582287, "wall_s": 140.0},
+      "X_m10_maxp_tight_none": {"status": "AlmostSolved", "iterations": 22, "p": 4.872162995240928e-08, "primal_min_block_eig": -173.29951747737158, "max_abs_eq_residual": 1.2118045926598916e-09, "max_ineq_violation": 3.760565201027277e-08, "dual_obj": -2.4727122189378705e-07, "b_dot_z": 2.4727122189378705e-07, "dual_min_block_eig": 2.996862580746093e-08, "dual_stationarity_inf": 0.0024011222090712044, "wall_s": 199.6},
+      "E_m11_maxp_default_colnorm": {"status": "NumericalError", "iterations": 18, "p": 2.1262854023088956e-06, "primal_min_block_eig": -0.1775866839354402, "max_abs_eq_residual": 6.502641654643399e-14, "max_ineq_violation": 2.38389796213403e-06, "dual_obj": -7.89805584888464e-05, "b_dot_z": 7.89805584888464e-05, "dual_min_block_eig": 3.986565508501152e-05, "dual_stationarity_inf": 0.0369397514676051, "wall_s": 357.0},
+      "E_m11_maxp_tight_none": {"status": "NumericalError", "iterations": 18, "p": 4.5535247847806677e-07, "primal_min_block_eig": -0.043906198856165715, "dual_min_block_eig": 3.256544371022498e-06, "dual_stationarity_inf": 0.1320783670731514, "b_dot_z": 6.500622299857517e-06, "wall_s": 379.3}
+    },
+    "problem_sizes": {
+      "X": {"m": [10, 11], "vars": 412, "blocks": 22, "svec_nnz": 154666, "block_sizes": [42, 20, 12, 6, 24, 12, 24, 12, 48, 24, 50, 49, 21, 10, 6, 3, 12, 6, 12, 6, 24, 12]},
+      "E": {"m": [11], "vars": 1855, "blocks": 22, "svec_nnz": 493971}
+    },
+    "not_run": ["HE", "HmB", "K"],
+    "valid_dual_certificate": false,
+    "valid_primal_witness": false,
+    "m11_verdict": "undecided by w02",
+    "file_sha256": {
+      "outputs/run_E_m11.json": "0cd41b70715a135ba1581aa145f681a70d4ccfede043237d5cfbebfe0c49387e",
+      "outputs/run_X_m10.json": "5b274286691bfb7ee201125093010d7662bdfd735703d44045afe2a9e15d3b29",
+      "outputs/run_X_m11.json": "6db9945da97a97256429122fec110765010ff2d05ea875d49002ce161f424076",
+      "outputs/run_E_m11_arrays.npz": "76cd071bf921a04ddbeeac9f7008f189f8c572fc992f978325378e806ca1f29a",
+      "outputs/run_X_m10_arrays.npz": "ce46a1e4548c8d6b459f1f6e0096458e20d1c659a7c66f25ad772a2ad8ecc611",
+      "outputs/run_X_m11_arrays.npz": "d93166dd8573a60bc912285b6b13e833a72f5adba66d60c991cafd74132d0bcd"
+    },
+    "vector_hashes": "x_sha256, z_sha256, s_sha256 and shapes/l2/linf norms are embedded in outputs/run_*.json for every run"
+  },
+  "verified_by": {
+    "self": "run_one.py wrote compact receipts and npz vectors; numbers in README/submission transcribed from outputs/run_*.json and logs.",
+    "independent": "pending w03/w11 receipt check of the saved failed-run arrays; no valid certificate exists for them to certify."
+  }
+}

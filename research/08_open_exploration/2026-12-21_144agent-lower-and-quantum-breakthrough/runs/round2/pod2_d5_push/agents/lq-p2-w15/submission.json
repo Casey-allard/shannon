@@ -1,0 +1,47 @@
+{
+ "agent": "lq-p2-w15",
+ "pod": "pod2_d5_push",
+ "tree": "tree-cf3b9aaf4be9b9c1",
+ "shared_task": "task-30",
+ "claim": "Slice-based/meet-in-the-middle search for discrete Z7^5 M>=368 from seeds/d5_M367.txt found no M>=368 witness. Exact HiGHS MILP proves the M=367 seed is locally optimal for all 7 single-slice moves and all 7 cyclic two-slice window moves (gains 0; one alternative plateau optimum [53,52]->[52,53]); only 30 maximum slices (23 alternatives beyond seed) exist compatible with fixed seed neighbours per-position counts [2,1,1,2,18,5,1]. A full 3-slice MILP probe was time-limited and gave no conclusion. Control M=367 witness passes pod2_exact and campaign verifier.",
+ "status": "computer-assisted (exact arithmetic)",
+ "scripts": [
+  "scripts/analyze_seed.py",
+  "scripts/slice_mis.py",
+  "scripts/slab_reopt.py",
+  "scripts/enum_slices.py"
+ ],
+ "outputs": [
+  "outputs/round2_summary.json",
+  "outputs/witness_d5_M367_control.json",
+  "outputs/verify_control_pod2exact.json",
+  "outputs/verify_control_campaign.json",
+  "outputs/slab_final_M367.json",
+  "logs/seed_structure.json",
+  "logs/slice_mis_results.json",
+  "logs/slab_window2_history.json",
+  "logs/alt_slices.json",
+  "logs/slab_w2_run2.log",
+  "logs/enum_slices.log"
+ ],
+ "files": [
+  "README.md",
+  "submission.json"
+ ],
+ "witnesses": [
+  {
+   "witness_id": "pod2-w15-r2-d5-M367-control-v1",
+   "d": 5,
+   "M": 367,
+   "sha256": "428dcefeadbc0b1f1fd5b181ba8bb635dc78465e38e725cc21a4c005f98902cc",
+   "kind": "discrete_z7",
+   "note": "control baseline only; threshold is 368"
+  }
+ ],
+ "falsifier": "Run scripts/slice_mis.py or scripts/slab_reopt.py --window 2 and check for gain>0 (none expected); verify outputs/witness_d5_M367_control.json with tools/pod2_exact.py and checks/verify_lower_and_quantum.py --witness; any valid M>=368 witness produced or any solver optimal status contradicted refutes the negative local-optimality claims.",
+ "closed_bucket_check": {
+  "closest_buckets": [],
+  "why_not_closed": "Constructive discrete lower-bound search only; no upper-bound or closed spectral proposal."
+ },
+ "blockers": "Exact 1-slice and 2-slice local optimality of seed d5 M367; unique maximum slices at positions 1,2,6 under fixed neighbours; full 3-slice MILP too large for bounded time; hard stop before deeper nonlocal/meet-in-the-middle recombination."
+}

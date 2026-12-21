@@ -1,0 +1,94 @@
+{
+ "agent": "lq-p2-w11",
+ "pod": "pod2_d5_push",
+ "round": 2,
+ "task": "task-30",
+ "claim": "Round-2 K=3/K=4 exchange MILP pools around d=5 seed M=367. Exact pool rebuild (K=3: 1742 outside + 367 seed = 2109 vars, 24935 conflict constraints; K=4: 4864 outside + 367 seed = 5231 vars, 172247 conflict rows). Improved covering formulation with all maximal-clique cuts reduces LP relaxation gain bound from 690 to 5.95414; subcube alpha cuts (k=1..3) do not reduce it further. No zero-conflict M>=368 witness found; K=3 pool remains undecided (HiGHS 120s time limit, root LP not finished, nodes 0). Best exact size remains the read-only 367 seed.",
+ "status": "numerical",
+ "record_improvement": false,
+ "witness_found_M_ge_368": false,
+ "best_exact_M": 367,
+ "best_exact_witness": null,
+ "target": {
+  "d": 5,
+  "M_target": 368,
+  "baseline_M": 368,
+  "seed_M": 367
+ },
+ "pools": {
+  "K1": {
+   "outside": 7,
+   "vars": 374,
+   "sum_c": 7,
+   "edges_outside": 2
+  },
+  "K2": {
+   "outside": 238,
+   "vars": 605,
+   "sum_c": 469,
+   "edges_outside": 683
+  },
+  "K3": {
+   "outside": 1742,
+   "vars": 2109,
+   "sum_c": 4981,
+   "edges_outside": 19954,
+   "conflict_rows": 24935
+  },
+  "K4": {
+   "outside": 4864,
+   "vars": 5231,
+   "sum_c": 17469,
+   "edges_outside": 154778,
+   "conflict_rows": 172247
+  }
+ },
+ "formulation": {
+  "covering": "max sum_a y_a - sum_i z_i; y_a<=z_i for i in C(a); y_a+y_b<=1 for outside conflict edges; z_i<=sum_{a:i in C(a)} y_a; y binary (1742), z continuous [0,1] (362 active seeds)",
+  "valid_inequalities": [
+   "all 16807 maximal cliques of C7^5 king graph restricted to pool -> 11558 deduplicated rows",
+   "k=1,2,3 subcube alpha cuts (alpha=3,10,33) -> 840 nontrivial rows"
+  ],
+  "lp_gain_bound_no_cliques": 690.0,
+  "lp_gain_bound_cliques": 5.954143679902855,
+  "lp_gain_bound_cliques_plus_subcubes": 5.954143679902777,
+  "milp_highs_120s": {
+   "status": "Time limit reached",
+   "objective_gain": 0.0,
+   "dual_bound_gain": -5.0,
+   "nodes": 0,
+   "wall_s": 120.59,
+   "warm_start": "seed y=0,z=0 accepted feasible; objective gain 0"
+  }
+ },
+ "scripts": [
+  "pool_build.py",
+  "solve_cover.py",
+  "model.py",
+  "model2.py",
+  "solve_highs.py"
+ ],
+ "outputs": [
+  "pool_K1.npz",
+  "pool_K2.npz",
+  "pool_K3.npz",
+  "pool_K4.npz",
+  "pool_K1_info.json",
+  "pool_K2_info.json",
+  "pool_K3_info.json",
+  "pool_K4_info.json",
+  "results_summary.json",
+  "milp_v1.log",
+  "model2_lp.log",
+  "lp_solution_model2.npy",
+  "milp_K3_v1.json"
+ ],
+ "falsifier": "No M>=368 zero-conflict set found. K=3 pool not proved <=367: LP gain bound 5.954>1 and MILP timed out at root (120s, nodes 0). Not a certificate of optimality.",
+ "blockers": [
+  "Hard stop ordered by lead while K=3 MILP/root-LP was running; no time for longer solve or branch-and-bound.",
+  "HiGHS MIP simplex root LP on 36855-row clique model is slow (~120s+, no nodes); IPM LP solves in ~25-33s."
+ ],
+ "avoided_closed_buckets": "Constructive lower-bound witness search only; no upper-bound/spectral proposal.",
+ "finalized": true,
+ "final_note": "Finalized at SYNC_02 hard stop; README.md present; status numerical; no M>=368 witness found; K=3 pool undecided."
+}

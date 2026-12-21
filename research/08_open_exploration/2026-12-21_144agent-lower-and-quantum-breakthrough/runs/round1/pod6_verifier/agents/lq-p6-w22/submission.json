@@ -1,0 +1,131 @@
+{
+  "agent": "lq-p6-w22",
+  "pod": "pod6_verifier",
+  "parent": "lq-pod6",
+  "claim": "A comment/string-aware Lean 4 static scanner for exact forbidden tokens (sorry, admit, axiom, native_decide) and a fail-closed #print axioms parser/whitelist auditor were prototyped and pass 49 deterministic tests plus real Lean 4.32.2 fixtures. A read-only probe found concrete false positives and false negatives in the shared verifier's tokenizer and #print axioms parser.",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "lean_static_scan.py",
+    "test_lean_static_scan.py",
+    "probe_shared_verifier.py"
+  ],
+  "outputs": [
+    "outputs/unittest.log",
+    "outputs/lean_runs.log",
+    "outputs/cli_evidence.log",
+    "outputs/shared_verifier_probe.json",
+    "outputs/shared_verifier_probe.log"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "lean_static_scan.py",
+    "test_lean_static_scan.py",
+    "probe_shared_verifier.py",
+    "fixtures/clean_lexical_source.lean",
+    "fixtures/real_axiom_probe.lean",
+    "fixtures/real_axiom_wrap_probe.lean",
+    "fixtures/real_kernel_bad_probe.lean",
+    "fixtures/real_lexical_probe.lean",
+    "fixtures/real_interp_probe.lean",
+    "fixtures/real_french_sorry_probe.lean",
+    "fixtures/raw_string_embedded_quote.lean",
+    "fixtures/raw_string_backslash_then_sorry.lean",
+    "fixtures/char_quote_then_sorry.lean",
+    "outputs/cli_evidence.log",
+    "outputs/lean_runs.log",
+    "outputs/shared_verifier_probe.json",
+    "outputs/shared_verifier_probe.log",
+    "outputs/unittest.log",
+    "outputs/real_clean_lexical.out",
+    "outputs/real_clean_lexical.err",
+    "outputs/real_axiom_probe.out",
+    "outputs/real_axiom_probe.err",
+    "outputs/real_axiom_wrap_probe.out",
+    "outputs/real_axiom_wrap_probe.err",
+    "outputs/real_kernel_bad_probe.out",
+    "outputs/real_kernel_bad_probe.err",
+    "outputs/real_lexical_probe.out",
+    "outputs/real_lexical_probe.err",
+    "outputs/real_interp_probe.out",
+    "outputs/real_interp_probe.err",
+    "outputs/real_french_sorry_probe.out",
+    "outputs/real_french_sorry_probe.err",
+    "outputs/real_char_quote_then_sorry.out",
+    "outputs/real_char_quote_then_sorry.err",
+    "outputs/real_raw_string_embedded_quote.out",
+    "outputs/real_raw_string_embedded_quote.err",
+    "outputs/real_raw_string_backslash_then_sorry.out",
+    "outputs/real_raw_string_backslash_then_sorry.err"
+  ],
+  "evidence": {
+    "unittest": "Ran 49 tests in 0.008s; OK (outputs/unittest.log, rc=0)",
+    "real_lean_probes": "outputs/lean_runs.log: clean_lexical_source rc=0 no warnings; real_axiom_probe rc=0 (10 #print axioms reports incl. primed name foo'' and French-quoted name); real_axiom_wrap_probe rc=0 (real three-line wrapped list); real_kernel_bad_probe rc=0 (#print reports [myAx], [sorryAx], [sorryAx], [uses_native._native.native_decide.ax_1_1]); real_interp_probe rc=0 (#print [propext, sorryAx]); raw_string_embedded_quote rc=0 clean; raw_string_backslash_then_sorry rc=0 (sorryAx); char_quote_then_sorry rc=0 (sorryAx)",
+    "cli_clean_scan_rc": 0,
+    "cli_bad_scan_rc": 1,
+    "cli_clean_print_axioms_rc": 0,
+    "cli_bad_print_axioms_rc": 1
+  },
+  "shared_scanner_findings": [
+    {
+      "id": "F1",
+      "kind": "false positive and false negative",
+      "location": "strip_lean_comments_and_strings: no char-literal handling for '\"'",
+      "evidence": "Shared lean_static_scan on fixtures/clean_lexical_source.lean reports 4 false positives at line 29 (sorry col 31, admit col 37, axiom col 43, native_decide col 49) while real Lean rc=0; on fixtures/char_quote_then_sorry.lean reports 0 hits, hiding live sorry line 3 (real Lean warning + [sorryAx]).",
+      "fix": "Recognize Lean char literals before treating \" as a string opener; better, use the full identifier-aware scanner in lean_static_scan.py."
+    },
+    {
+      "id": "F2",
+      "kind": "false positive",
+      "location": "strip_lean_comments_and_strings: no raw-string handling",
+      "evidence": "fixtures/raw_string_embedded_quote.lean (r#\"a \" sorry b\"#) gets shared hit sorry line 2 col 28; real Lean rc=0 clean; prototype 0 hits.",
+      "fix": "Raw strings r#*\"...\"#* have no escapes/interpolation and close at the first quote followed by the matching # run."
+    },
+    {
+      "id": "F3",
+      "kind": "false negative",
+      "location": "strip_lean_comments_and_strings: backslash escape applied inside raw strings",
+      "evidence": "fixtures/raw_string_backslash_then_sorry.lean (r\"abc\\\" then live sorry line 3) gets shared 0 hits; real Lean warning + [sorryAx]; prototype hits sorry line 3.",
+      "fix": "Same raw-string support as F2."
+    },
+    {
+      "id": "F4",
+      "kind": "false negative",
+      "location": "strip_lean_comments_and_strings: interpolated string bodies blanked",
+      "evidence": "fixtures/real_interp_probe.lean (s!\"value = {(sorry : Nat)}\") gets shared 0 hits; real Lean warning + [propext, sorryAx]; prototype hits sorry line 2.",
+      "fix": "For ident!\"...\" strings, skip literal text but recursively scan {...} bodies as code with brace-depth tracking."
+    },
+    {
+      "id": "F5",
+      "kind": "false negative (duplicate masking)",
+      "location": "parse_print_axioms: two separate passes with assignment overwrite",
+      "evidence": "Both 'A' depends on axioms: [sorryAx] followed by 'A' does not depend on any axioms and the reverse order parse to {'A': []} in shared; prototype returns {'A': ['sorryAx']} and rejects both. Duplicate capture sources can thus mask a bad report.",
+      "fix": "Process depends/none reports in output order and merge axioms by set union; a none report must never clear an existing set."
+    },
+    {
+      "id": "F6",
+      "kind": "false negative (wrong key for primed names)",
+      "location": "parse_print_axioms: unquoted-name alternative consumes the closing quote as part of the name",
+      "evidence": "outputs/real_axiom_probe.out shared keys include foo'' for actual name foo' (and foo'bar' for foo'bar); manifest declaring foo' is reported missing.",
+      "fix": "Use quoted-name regex that allows primes only when followed by a non-space or matches the real Lean printed form 'foo'' -> foo'; or disallow ' in the unquoted alternative."
+    },
+    {
+      "id": "F7",
+      "kind": "false negative (French-quoted name key)",
+      "location": "parse_print_axioms: French quotes retained in key",
+      "evidence": "outputs/real_axiom_probe.out shared key is «a:b;c» for '«a:b;c»' does not depend on any axioms; manifest declaring a:b;c is reported missing. Prototype canonical key is a:b;c and accepts both raw and canonical required forms.",
+      "fix": "Strip outer single quotes and French quotes per dot-separated segment when canonicalizing declaration names."
+    },
+    {
+      "id": "F8",
+      "kind": "fail-open malformed lists",
+      "location": "parse_print_axioms: regex ignores or partially accepts malformed output",
+      "evidence": "Shared: [propext, sorryAx (unclosed) -> {}; [propext] trailing -> {'A':['propext']}; [propext,, Quot.sound] -> {'A':['Quot.sound','propext']} (empty item dropped).",
+      "fix": "Line-oriented parser that requires the complete bracket + line end, rejects empty/whitespace/bracket-containing axiom items and leftover keyword lines, and sets ok=False on any parse error."
+    }
+  ],
+  "recommendation": "Integrate the exact regexes/logic in lean_static_scan.py (or equivalent fixes F1-F8): single-pass lexical scanner with comments, nested block comments, char literals, raw strings and interpolated-string code bodies; line-oriented #print axioms parser with canonical names, duplicate-union merging, strict malformed-line rejection, and exact ALLOWED_AXIOMS = {propext, Classical.choice, Quot.sound} subset check. Keep kernel #print axioms as the authoritative proof-dependency check.",
+  "falsifier": "Any Lean-valid fixture where lean_static_scan.py misses a live forbidden token or flags a comment/string/benign identifier, or any shared-verifier finding F1-F8 that does not reproduce from probe_shared_verifier.py against the current shared verifier.",
+  "closed_bucket_check": "Verifier tooling only; makes no upper-bound proposals and revives no closed bucket 1-37. All writes are under runs/round1/pod6_verifier/agents/lq-p6-w22/; shared checks/verify_lower_and_quantum.py was read-only and unmodified.",
+  "blockers": []
+}

@@ -1,0 +1,102 @@
+{
+  "agent": "lq-p3-w21",
+  "pod": "pod3_d6_support",
+  "round": 2,
+  "timeline_tree": "tree-cf3b9aaf4be9b9c1",
+  "task_group": "lq-pod3",
+  "shared_task": "task-31",
+  "claim": "Ported destroy-reoptimize slab/slice LNS and small-exchange MILP search to d=6 from the verified M=1120 base witness. Re-verified M=1120 exactly by both methods. Exact HiGHS MILPs solved to optimality for all 214 C7^3 slices and all 233 C7^4 slabs with F>r, with no gain (max gains 0 and -4); exhaustive small removals k<=2 on 234 single-blocker and 28581 pair-removal candidates give max gain 0. No independent set of size >1120 was found. Fix-1 C7^5 layers were only probed (3 time-limited) and bands only scanned, so no global optimality is claimed.",
+  "status": "computer-assisted (exact arithmetic)",
+  "best_exact_M": 1120,
+  "improvement_witness_found": false,
+  "base_threshold_note": "M=1120 remains an intermediate integer record only; certified-baseline threshold for d=6 is M>=1198.",
+  "base_witness": {
+    "path": "runs/round2/pod3_d6_support/common/base/witness_d6_M1120.json",
+    "sha256": "ed86c4fe3ea3b2ee437cb751a7b29ff1e4a81c7c68de8c4c1891deaff4ffa0d7",
+    "d": 6,
+    "M": 1120,
+    "exact_checks": [
+      "big-int bitmask closed 3^6 neighborhoods: N[p] & S == {p} for all 1120 p (PASS)",
+      "direct cyclic pairwise: 626640 pairs, min Chebyshev separation 2 (PASS)"
+    ]
+  },
+  "scripts": [
+    "R01_seed_structure.py",
+    "R02_lns_scan.py",
+    "R03_lns_milp.py",
+    "R04_exchange_smallR.py",
+    "R05_summarize.py"
+  ],
+  "outputs": [
+    "results/seed_structure.json",
+    "results/seed_structure.stdout.txt",
+    "results/lns_scan.json",
+    "results/lns_scan.stdout.txt",
+    "results/lns_milp_fix3.json",
+    "results/lns_milp_fix3.stdout.txt",
+    "results/lns_milp_fix2.json",
+    "results/lns_milp_fix2.stdout.txt",
+    "results/lns_milp_fix2_top40.json",
+    "results/lns_milp_fix2_top40.stdout.txt",
+    "results/lns_milp_fix1_probe.json",
+    "results/lns_milp_fix1_probe.stdout.txt",
+    "results/exchange_smallR_k1.json",
+    "results/exchange_smallR_k2.json",
+    "results/exchange_smallR_summary.json",
+    "results/exchange_smallR_k12.stdout.txt",
+    "results/attempt_ledger.json",
+    "results/file_hashes.json"
+  ],
+  "files": [
+    "README.md",
+    "submission.json"
+  ],
+  "witnesses": [],
+  "falsifier": "Produce any 0-conflict independent set of size >=1121 in Z7^6 (for example by solving a fix-1 C7^5 layer or a width-2/3 band MILP to a positive gain, or by exhaustively testing small exchanges k>=3). A verified M>=1121 witness falsifies the negative search result; only the per-region optimal statuses listed in results are certified.",
+  "kill_records": [
+    {
+      "kind": "lns_milp_fix3_C7^3_slices",
+      "regions_in_family": 6860,
+      "regions_with_F_gt_r": 214,
+      "status_hist": {"optimal": 214},
+      "max_alpha_minus_r": 0,
+      "positive_gain_regions": 0,
+      "note": "all other 6646 slices have F<=r so alpha(F)<=F<=r"
+    },
+    {
+      "kind": "lns_milp_fix2_C7^4_slabs",
+      "regions_in_family": 735,
+      "regions_with_F_gt_r": 233,
+      "status_hist": {"optimal": 233},
+      "max_alpha_minus_r": -4,
+      "positive_gain_regions": 0,
+      "note": "all other 502 slabs have F<=r so alpha(F)<=F<=r"
+    },
+    {
+      "kind": "lns_milp_fix1_C7^5_layers_probe",
+      "regions_in_family": 42,
+      "regions_solved": 3,
+      "status_hist": {"time_limit": 3},
+      "time_limit_seconds": 20,
+      "incumbent_gains": [-206, -206, -190],
+      "note": "NOT a certificate; cold-start HiGHS incumbents tiny under host load ~270; remaining 39 regions not run"
+    },
+    {
+      "kind": "coordinate_bands_width_2_3",
+      "regions": 84,
+      "status": "scanned_only_not_milp_solved",
+      "max_F": 24792
+    },
+    {
+      "kind": "exhaustive_small_removal_k_le_2",
+      "k1": {"n_R": 234, "with_P_ge_2": 4, "max_gain": 0},
+      "k2": {"n_R": 28581, "with_P_ge_3": 1025, "max_gain": 0, "hist_gain": {"0": 969, "-1": 56}},
+      "positive_gain": 0,
+      "note": "MIS on P(R) exact by bitset branch-and-bound; k=3 not run"
+    }
+  ],
+  "closed_bucket_check": {
+    "closest_buckets": [18, 26],
+    "why_not_closed": "Finite-dimensional constructive lower-bound search (d=6 discrete independent set); no classical upper-bound engine or spectral bound is proposed. Closest map entries are finite-record structural diagnostics (Bucket 18) and finite subcube-alpha diagnostics (Bucket 26); no corridor improvement claimed."
+  }
+}

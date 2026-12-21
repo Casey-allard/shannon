@@ -1,0 +1,80 @@
+{
+  "agent": "lq-p5-w23",
+  "pod": "pod5_lean",
+  "task": "independent_floor_verification",
+  "claim": "For q > 0 and u,v : Fin (7*q), if p5Cyc 7 (u.val/q) (v.val/q) < 2 then p5Cyc (7*q) u.val v.val < 2*q; equivalently, 2*q <= p5Cyc (7*q) u.val v.val implies 2 <= p5Cyc 7 (u.val/q) (v.val/q); moreover the threshold is sharp because u=0 and v=2*q-1 attain p5Cyc (7*q) u v = 2*q-1 with adjacent floors.",
+  "status": "proved (Lean)",
+  "theorems": [
+    {
+      "name": "Pod5.p5Cyc_eq_min_dist",
+      "statement": "∀ {n a b : Nat}, a < n → b < n → p5Cyc n a b = if a ≤ b then min (b - a) (n - (b - a)) else min (a - b) (n - (a - b))",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Cyc_self",
+      "statement": "∀ {n a : Nat}, a < n → p5Cyc n a a = 0",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Cyc_lt_of_le_diff",
+      "statement": "∀ {n a b k : Nat}, a < n → b < n → a ≤ b → b - a < k → p5Cyc n a b < k",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Cyc_lt_of_le_compl",
+      "statement": "∀ {n a b k : Nat}, a < n → b < n → a ≤ b → n - (b - a) < k → p5Cyc n a b < k",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Cyc_lt_of_ge_diff",
+      "statement": "∀ {n a b k : Nat}, a < n → b < n → b ≤ a → a - b < k → p5Cyc n a b < k",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5Cyc_lt_of_ge_compl",
+      "statement": "∀ {n a b k : Nat}, a < n → b < n → b ≤ a → n - (a - b) < k → p5Cyc n a b < k",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.cases7",
+      "statement": "∀ (a b : Fin 7), p5Cyc 7 a.val b.val < 2 → a.val = b.val ∨ a.val + 1 = b.val ∨ b.val + 1 = a.val ∨ (a.val = 0 ∧ b.val = 6) ∨ (b.val = 0 ∧ a.val = 6)",
+      "axioms": []
+    },
+    {
+      "name": "Pod5.qmul_add_lt_seven",
+      "statement": "∀ {q A r : Nat}, A < 7 → r < q → q * A + r < 7 * q",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5FloorLemma_core",
+      "statement": "∀ {q A B r s : Nat}, 0 < q → A < 7 → B < 7 → r < q → s < q → p5Cyc 7 A B < 2 → p5Cyc (7*q) (q*A + r) (q*B + s) < 2*q",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5FloorLemma_indep",
+      "statement": "∀ {q : Nat}, 0 < q → ∀ (u v : Fin (7*q)), p5Cyc 7 (u.val / q) (v.val / q) < 2 → p5Cyc (7*q) u.val v.val < 2*q",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5FloorLemma_indep'",
+      "statement": "∀ {q : Nat}, 0 < q → ∀ (u v : Fin (7*q)), 2*q ≤ p5Cyc (7*q) u.val v.val → 2 ≤ p5Cyc 7 (u.val / q) (v.val / q)",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.sharp_div",
+      "statement": "∀ (q : Nat), 0 < q → (2*q - 1) / q = 1",
+      "axioms": ["propext", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5FloorSharp",
+      "statement": "∀ (q : Nat), 0 < q → ∃ u v : Fin (7*q), u.val / q + 1 = v.val / q ∧ p5Cyc (7*q) u.val v.val = 2*q - 1",
+      "axioms": ["propext", "Quot.sound"]
+    }
+  ],
+  "files": ["lq-p5-w23.lean", "compile.log", "axioms.log", "README.md", "submission.json"],
+  "scripts": [],
+  "outputs": ["compile.log", "axioms.log"],
+  "falsifier": "No counterexample found; the lemma is kernel-proved. Scope limit: this certifies only the arithmetic floor-map lemma, not the full torus-packing lower-bound engine. The sharpness witness u=0, v=2*q-1 shows that the conclusion cannot be strengthened from < 2*q to < 2*q-1 while keeping adjacent floors (p5Cyc (7*q) 0 (2*q-1) = 2*q-1).",
+  "closed_buckets_avoided": "N/A — lower-bound formalization, no upper-bound bucket used",
+  "blockers": []
+}

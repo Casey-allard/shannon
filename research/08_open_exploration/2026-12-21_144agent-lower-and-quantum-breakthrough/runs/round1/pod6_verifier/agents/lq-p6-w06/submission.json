@@ -1,0 +1,49 @@
+{
+  "agent": "lq-p6-w06",
+  "pod": "pod6_verifier",
+  "claim": "Built a 98-fixture adversarial/invalid suite in the published shared verifier's native formats (discrete_z7, continuous_torus, povm_code + npz, npa_degree4, lean_module): 17 pass controls and 81 intentional failures over 32 error categories, covering duplicates, cyclic near-conflicts, out-of-range coordinates/types/wrong d/claimed_M mismatch, exact-rational torus duplicate-equivalent fractions, boundary distance just below 1 including float64-rounding traps, 7/2 and negative coordinates, float coordinates, zero/invalid denominators, non-PSD effects/receipts/matrices, Gram outer-product mismatch, inconsistent completeness/sum, orthogonality residual >1e-12 with a false self-declared residual, SCS-only solver, missing/null residuals, wrong degree/level, Lean sorry/admit/axiom/native_decide, and disallowed axioms in #print axioms logs. Independent oracle matches all 98/98 expected verdict+category; the published shared verifier passes its 60/60 selftest and agrees on 95/98 fixtures with 0 unexpected rejections, exposing 3 concrete gaps on missing named/null residuals and inconsistent level-vs-degree metadata.",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "gen_fixtures.py",
+    "oracle_check_fixtures.py",
+    "run_against_verifier.py"
+  ],
+  "outputs": [
+    "index.json",
+    "reports/oracle_report.json",
+    "reports/oracle_stdout.txt",
+    "reports/runner_report.json",
+    "reports/runner_stdout.txt",
+    "reports/verifier_report.json",
+    "reports/verifier_selftest.json"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "index.json",
+    "gen_fixtures.py",
+    "oracle_check_fixtures.py",
+    "run_against_verifier.py",
+    "fixtures/discrete/",
+    "fixtures/torus/",
+    "fixtures/quantum/",
+    "fixtures/quantum/data/",
+    "fixtures/lean/",
+    "fixtures/logs/",
+    "reports/"
+  ],
+  "falsifier": "Run `CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error oracle_check_fixtures.py`; it must print `98/98 fixtures matched ... all_ok=True`. Run `... run_against_verifier.py`; it reports per-fixture shared-verifier agreement, unexpected rejections and gaps in reports/runner_report.json. Any mismatch between a fixture's manifest expect/error_category and the oracle verdict falsifies that fixture's labelling; any pass control that violates a fail-category invariant falsifies the pass controls.",
+  "findings": [
+    "Oracle: 98/98 fixtures matched expected verdict and error_category; all sha256 hashes, 24 asset hashes and file inventory clean; 0 unused categories.",
+    "Shared verifier --selftest: exit 0, ok=True, 60/60.",
+    "Shared verifier on suite: checked=98, passed=20, failed=78, accepted_as_certificate=17; 95/98 expected verdict+category evidence agreement, 0 unexpected rejections (all 17 pass controls pass).",
+    "GAP Q-NPA-05 fail_npa_missing_dual_residual.json: accepted (ok=true, no failed checks) although residuals lacks dual_residual; shared check residuals.bounded only requires a non-empty numeric mapping. Suggest requiring explicit primal_residual and dual_residual.",
+    "GAP Q-NPA-06 fail_npa_null_duality_gap_residual.json: accepted because _collect_numeric drops the null duality_gap and only validates remaining numeric residuals. Suggest rejecting null/non-numeric residual entries.",
+    "GAP Q-NPA-09 fail_npa_level4_degree3_inconsistent.json: accepted because level=4 passes degree.level_4 while degree=3 and definition.moment_degree=3 are ignored. Suggest verifying all present degree-bearing fields equal 4 consistently.",
+    "Caution: all three gap manifests have claim_type=upper and are included in the shared verifier's accepted_as_certificate=17 count; they are synthetic structural receipts, not Pod-4 certificates and not corridor evidence."
+  ],
+  "closed_bucket_check": {
+    "closest_buckets": [],
+    "why_not_closed": "Verification/red-team infrastructure only: no classical upper-bound proposal, no new spectral point, no corridor or record claim. It does not touch any closed Buckets 1-37 line."
+  }
+}

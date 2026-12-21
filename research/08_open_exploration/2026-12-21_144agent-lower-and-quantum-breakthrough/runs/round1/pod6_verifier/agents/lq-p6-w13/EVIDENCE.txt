@@ -1,0 +1,34 @@
+EVIDENCE for lq-p6-w13 -- captured 2026-12-21T02:22:22Z
+Python: CUDA_VISIBLE_DEVICES="" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error
+
+=== 1. checker built-in selfcheck ===
+SELFCHECK PASS synthetic_report_valid=1 invalid_mutants_rejected=19/19 consistent_failing_report_gated=1
+exit=0
+
+=== 2. validate synthetic conforming passing report ===
+REPORT-OK cases=71 areas=5 overall=pass exit_code=0 verifier_sha256=0000000000000000000000000000000000000000000000000000000000000000 matrix_sha256=f1cf2690b68bf9ee93eda522b38afab73eb05cd1a79d1fe18b6e552f241a32b6
+exit=0
+
+=== 3. determinism comparison ignoring environment ===
+COMPARE-OK deterministic=yes cases=71 matrix_sha256=f1cf2690b68bf9ee93eda522b38afab73eb05cd1a79d1fe18b6e552f241a32b6
+exit=0
+
+=== 4. conforming failing report gated (default) ===
+REPORT-GATE-FAIL passed=70 failed=1 overall_status=fail exit_code=1 failed_cases=DISC-NEG-duplicate-point
+exit=1
+
+=== 5. conforming failing report accepted structurally with --allow-fail ===
+REPORT-OK-WITH-FAILURES cases=71 passed=70 failed=1 overall_status=fail matrix_sha256=f1cf2690b68bf9ee93eda522b38afab73eb05cd1a79d1fe18b6e552f241a32b6
+exit=0
+
+=== 6. invalid report with extra timestamp field ===
+REPORT-INVALID report: key mismatch (missing=[], extra=['timestamp'])
+exit=3
+
+=== 7. invalid report with JSON float ===
+REPORT-INVALID $.summary.total: floating-point JSON number 71.0 is forbidden; use fixed decimal strings for real measurements
+exit=3
+
+=== 8. invalid report with wrong matrix sha256 ===
+REPORT-INVALID report.matrix.sha256 does not equal canonical SHA-256 of selftest_matrix.json
+exit=3

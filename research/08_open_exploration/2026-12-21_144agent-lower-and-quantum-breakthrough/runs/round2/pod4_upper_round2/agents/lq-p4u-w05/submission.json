@@ -1,0 +1,66 @@
+{
+  "agent": "lq-p4u-w05",
+  "pod": "pod4_upper_r2",
+  "seat": 5,
+  "task": "task-32 (R2-5)",
+  "claim": "Round-2 primary direct-CLARABEL solver for the full w06 mode-K minimal 2x2 clique-localizer lift. The m=10 K-lift model was built and validated structurally: 4,957 variables, 22 PSD blocks (old 12 realified sizes [42,20,12,6,24,12,24,12,48,24,50,49] + doubled K sizes [84,40,24,12,48,24,48,24,96,48]), 1,528,868 coefficient svec nonzeros, 53 equality rows, 44 inequality rows, build time 187.2 s. The scaled direct-CLARABEL max_p solve at m=10 was still actively running when the Round-2 finalize order arrived (RSS ~2.37 GB, ~54% of one core, ~16 min, no return), so NO CLARABEL status/objective/residuals/dual margin and NO raw primal/dual vectors were captured. m=11 was not attempted. No certificate, no calibration number, no decision.",
+  "status": "numerical",
+  "scripts": [
+    "direct_sdp.py",
+    "npa3_data.py",
+    "clique_data.py",
+    "d4_conditioning.py",
+    "r2_solve.py"
+  ],
+  "outputs": [
+    "outputs/build_m10.json",
+    "outputs/r2_solve.log"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "direct_sdp.py",
+    "npa3_data.py",
+    "clique_data.py",
+    "d4_conditioning.py",
+    "r2_solve.py",
+    "outputs/build_m10.json",
+    "outputs/r2_solve.log"
+  ],
+  "falsifier": "None. No claim of m=11 exclusion/feasibility, no npa_degree4 manifest, no dual certificate and no strong-corridor claim is made. A completed CLARABEL receipt would be needed before any certificate claim; none exists.",
+  "closed_bucket_check": "Pod-4 quantum upper arm only; does not re-propose closed classical Buckets 1-37, POD1C, T4-Shearer-TC-1118 or P3^d local-field variance floors. Uses only valid operator facts: tau=Tr/d, tau(1)=1, tau(H)=1/d; tau(HX)=tau(X) NOT used; sum_i A_i(Q)<=H (R_Q>=0) NOT used; only PSD squares L_{H^2}, L_{B_i(Q)^2}, L_{(H-B_i(Q))^2} and master K>=0. CLARABEL only, no SCS.",
+  "evidence": {
+    "m10_K_build": {
+      "mode": "K",
+      "m": 10,
+      "n_variables": 4957,
+      "n_blocks": 22,
+      "block_names": ["old:A1_triv", "old:A1_std", "old:A2_triv", "old:A2_std", "old:B1_triv", "old:B1_std", "old:B2_triv", "old:B2_std", "old:E_triv", "old:E_std", "old:M2_triv", "old:M2_std", "K:A1_triv", "K:A1_std", "K:A2_triv", "K:A2_std", "K:B1_triv", "K:B1_std", "K:B2_triv", "K:B2_std", "K:E_triv", "K:E_std"],
+      "block_sizes": [42, 20, 12, 6, 24, 12, 24, 12, 48, 24, 50, 49, 84, 40, 24, 12, 48, 24, 48, 24, 96, 48],
+      "coef_nnz_svec": 1528868,
+      "n_equality_rows": 53,
+      "n_inequality_rows": 44,
+      "build_time_s": 187.16330112499418,
+      "new_params": {"nX": 20, "nE": 1463, "nT": 3082}
+    },
+    "solver_attempt": {
+      "key": "m10_maxp_colnorm_blockscaled",
+      "solver": "CLARABEL 0.11.1 direct Python API",
+      "task": "max_p",
+      "settings": {"tol_gap_abs": 1e-8, "tol_gap_rel": 1e-8, "tol_feas": 1e-8, "max_iter": 200},
+      "scaling": "x = diag(column_norm) y; block weights w_k = 1/max|coeff block k|",
+      "state_at_finalize": "actively running in background (pid 72226), no status/objective returned",
+      "observed_process": {"elapsed_s_approx": 960, "rss_bytes_approx": 2370000000, "cpu_percent": 54.0},
+      "captured_solver_fields": null
+    },
+    "m11": {"state": "not attempted (driver runs m=10 calibration first)"},
+    "raw_vectors": {"r2_runs.json": "not created (no solve returned)", "raw_npz": "none", "hashes": "none for solver output; build summary is in outputs/build_m10.json"},
+    "m10_K_builder_correctness": "Memory-lean svec builder _svec_block_K_build verified against dense svec_block_hermitian reference on random Hermitian blocks: max abs diff 0.0, identical nnz."
+  },
+  "caveat_for_team": "While adapting w06 reduced blocks, noticed lq-p4u-w06/clique_localizers.py::build_reduced_blocks uses Mo = Qs[ws, :].T @ Qs[wt, :] (1-D inner product -> scalar broadcast) where full_K_matrices uses pointwise pair values; this must be audited by w03/w06 before using the K-lift model. The Round-2 build used the w06 blocks exactly as returned by the current file.",
+  "verified_by": "Self only (builder unit test, structural build log). No independent verification (w03/w11) and no solver receipt to verify. Lead/w11 receipt checker pending; no certificate claimed.",
+  "honest_outcome": "FAIL/INCOMPLETE: full K lift built at m=10 (4,957 vars, 22 blocks, 1,528,868 svec nnz, 187.2 s build) but the direct-CLARABEL max-p solve did not return before Round-2 finalize under CPU load ~270; m=11 not attempted; no status/objective/residuals/dual margin/raw vectors; no SCS used; no claim about alpha*(C7^2)<=10.",
+  "tree": "tree-cf3b9aaf4be9b9c1",
+  "tasks": "lq-pod4, lq-reallocate",
+  "shared_task": "task-32"
+}

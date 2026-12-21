@@ -1,0 +1,55 @@
+{
+  "agent": "lq-p2-w04",
+  "pod": "pod2_torus_highd",
+  "tree": "tree-cf3b9aaf4be9b9c1",
+  "task": "task-23",
+  "assignment": "continuous-torus LATTICE packings in d=8, target M >= 12721",
+  "claim": "Exact verified d=8 lattice packing B8=blockdiag([[10,0],[3,1]] x4): M=10000, min_cyc=3000, 7*3000=21000 >= 2*10000, root=3.1622776601683795. No lattice packing with M >= 12721 was found in bounded search (cyclic greedy/local search for 8 M values in [12721,14009] always left >=4 uncovered residues; d=4 canonical-HNF random scan over M in [100,121], 23040 evaluations, found no valid packing so no 4+4 block product reached the target). Consistent with the lead-verified half-grid rounding lemma: M_torus(d)=alpha(C7^{boxtimes d}), so at d=8 M <= 12143 < 12721 and the target is impossible for any continuous-torus packing.",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "lattice_lib.py",
+    "search_tools.py",
+    "cyclic_search.py",
+    "cyclic_batch.py",
+    "small_d_search.py",
+    "d4_exhaust.py (written, NOT run due to hard stop)",
+    "make_best_lattice.py"
+  ],
+  "outputs": [
+    "best_lattice_result.json",
+    "cyclic_batch_results.json",
+    "cyclic_batch_log.txt",
+    "d4a_best.json"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "lattice_lib.py",
+    "search_tools.py",
+    "cyclic_search.py",
+    "cyclic_batch.py",
+    "small_d_search.py",
+    "d4_exhaust.py",
+    "make_best_lattice.py",
+    "best_lattice_result.json",
+    "cyclic_batch_results.json",
+    "cyclic_batch_log.txt",
+    "d4a_best.json"
+  ],
+  "witness": null,
+  "exact_best": {
+    "d": 8,
+    "kind": "lattice continuous-torus (integer B, R = adj(B) Z^8 mod M)",
+    "M": 10000,
+    "min_cyc": 3000,
+    "lhs_7min": 21000,
+    "rhs_2M": 20000,
+    "ok": true,
+    "root_float": 3.1622776601683795,
+    "beats_certified_baseline": false,
+    "meets_threshold_12721": false
+  },
+  "falsifier": "A claimed d=8 continuous-torus packing with M >= 12721 would contradict the lead-verified half-grid rounding lemma M_torus(d)=alpha(C7^{boxtimes d}) and the discrete d=8 record 12143; none was found. For the exact best lattice, any claimed zero-conflict point would need to violate the verified exact check 7*min_cyc >= 2*M on the enumerated subgroup R (len 10000).",
+  "avoids_closed_buckets": "Constructive lower-bound lattice packing only; no upper-bound proposal. Buckets 1-37 of the master obstruction map are upper-bound closures and are not revived. No protected paths touched, no git operations, no agents spawned.",
+  "blockers": "Target M >= 12721 unreachable: half-grid rounding lemma gives M_torus(8) <= alpha(C7^{boxtimes 8}) = 12143 < 12721. Search was stopped per lead hard-stop; d4_exhaust.py not launched."
+}

@@ -1,0 +1,95 @@
+{
+  "agent": "lq-p5-w19",
+  "pod": "pod5_lean",
+  "task": "torus_product",
+  "claim": "For q1,q2 > 0, a resolution-q1 rational torus packing S in dimension d1 and a resolution-q2 rational torus packing T in dimension d2 produce an explicit resolution-(q1*q2) torus packing U in dimension d1+d2 of size S.length * T.length; hence rational torus packing numbers are supermultiplicative at the packing level.",
+  "status": "proved (Lean)",
+  "theorems": [
+    {
+      "name": "Pod5.p5Cyc_mul",
+      "statement": "forall (n m a b : Nat), p5Cyc (n * m) (a * m) (b * m) = m * p5Cyc n a b",
+      "axioms": ["propext"]
+    },
+    {
+      "name": "Pod5.p5Cyc_scale_lt",
+      "statement": "forall (base m a b k : Nat), p5Cyc (base * m) (a * m) (b * m) < k * m -> p5Cyc base a b < k",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5RefinePoint_val",
+      "statement": "forall {q m d : Nat} (hm : 0 < m) (x : TorusPoint q d) (i : Fin d), (p5RefinePoint hm x i).val = (x i).val * m",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5RefinePoint_injective",
+      "statement": "forall {q m d : Nat} (hm : 0 < m) (x y : TorusPoint q d), p5RefinePoint hm x = p5RefinePoint hm y -> x = y",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5TorusConflict_refine_iff",
+      "statement": "forall {q m d : Nat} (hm : 0 < m) (x y : TorusPoint q d), p5TorusConflict (q * m) d (p5RefinePoint hm x) (p5RefinePoint hm y) <-> p5TorusConflict q d x y",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5TorusPacking_refine",
+      "statement": "forall {q m d : Nat} (hm : 0 < m) {S : List (TorusPoint q d)}, p5TorusPacking q d S -> p5TorusPacking (q * m) d (S.map (p5RefinePoint hm))",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5ProdPoint_castAdd",
+      "statement": "forall {q1 q2 d1 d2 : Nat} (hq1 : 0 < q1) (hq2 : 0 < q2) (x : TorusPoint q1 d1) (y : TorusPoint q2 d2) (i : Fin d1), (p5ProdPoint hq1 hq2 x y (Fin.castAdd d2 i)).val = (x i).val * q2",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5ProdPoint_natAdd",
+      "statement": "forall {q1 q2 d1 d2 : Nat} (hq1 : 0 < q1) (hq2 : 0 < q2) (x : TorusPoint q1 d1) (y : TorusPoint q2 d2) (j : Fin d2), (p5ProdPoint hq1 hq2 x y (Fin.natAdd d1 j)).val = (y j).val * q1",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5ProdPoint_injective",
+      "statement": "forall {q1 q2 d1 d2 : Nat} (hq1 : 0 < q1) (hq2 : 0 < q2) (x x' : TorusPoint q1 d1) (y y' : TorusPoint q2 d2), p5ProdPoint hq1 hq2 x y = p5ProdPoint hq1 hq2 x' y' -> x = x' /\\ y = y'",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5TorusConflict_prod_iff",
+      "statement": "forall {q1 q2 d1 d2 : Nat} (hq1 : 0 < q1) (hq2 : 0 < q2) (x x' : TorusPoint q1 d1) (y y' : TorusPoint q2 d2), p5TorusConflict (q1 * q2) (d1 + d2) (p5ProdPoint hq1 hq2 x y) (p5ProdPoint hq1 hq2 x' y') <-> p5TorusConflict q1 d1 x x' /\\ p5TorusConflict q2 d2 y y'",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5ProdList_nodup",
+      "statement": "forall {q1 q2 d1 d2 : Nat} (hq1 : 0 < q1) (hq2 : 0 < q2) {S : List (TorusPoint q1 d1)} {T : List (TorusPoint q2 d2)}, p5TorusPacking q1 d1 S -> p5TorusPacking q2 d2 T -> (p5ProdList hq1 hq2 S T).Nodup",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5ProdList_conflict_free",
+      "statement": "forall {q1 q2 d1 d2 : Nat} (hq1 : 0 < q1) (hq2 : 0 < q2) {S : List (TorusPoint q1 d1)} {T : List (TorusPoint q2 d2)}, p5TorusPacking q1 d1 S -> p5TorusPacking q2 d2 T -> forall u in p5ProdList hq1 hq2 S T, forall v in p5ProdList hq1 hq2 S T, u != v -> not (p5TorusConflict (q1*q2) (d1+d2) u v)",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5ProdList_packing",
+      "statement": "forall {q1 q2 d1 d2 : Nat} (hq1 : 0 < q1) (hq2 : 0 < q2) {S : List (TorusPoint q1 d1)} {T : List (TorusPoint q2 d2)}, p5TorusPacking q1 d1 S -> p5TorusPacking q2 d2 T -> p5TorusPacking (q1 * q2) (d1 + d2) (p5ProdList hq1 hq2 S T)",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5ProdList_length",
+      "statement": "forall {q1 q2 d1 d2 : Nat} (hq1 : 0 < q1) (hq2 : 0 < q2) (S : List (TorusPoint q1 d1)) (T : List (TorusPoint q2 d2)), (p5ProdList hq1 hq2 S T).length = S.length * T.length",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5TorusPacking_product",
+      "statement": "forall {q1 q2 d1 d2 : Nat} (hq1 : 0 < q1) (hq2 : 0 < q2) {S : List (TorusPoint q1 d1)} {T : List (TorusPoint q2 d2)}, p5TorusPacking q1 d1 S -> p5TorusPacking q2 d2 T -> exists U : List (TorusPoint (q1*q2) (d1+d2)), p5TorusPacking (q1*q2) (d1+d2) U /\\ U.length = S.length * T.length",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5TorusPacking_product_same",
+      "statement": "forall {q d1 d2 : Nat} (hq : 0 < q) {S : List (TorusPoint q d1)} {T : List (TorusPoint q d2)}, p5TorusPacking q d1 S -> p5TorusPacking q d2 T -> exists U : List (TorusPoint (q*q) (d1+d2)), p5TorusPacking (q*q) (d1+d2) U /\\ U.length = S.length * T.length",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    }
+  ],
+  "files": ["lq-p5-w19.lean", "compile.log", "axioms.log", "README.md", "submission.json"],
+  "scripts": [],
+  "outputs": ["compile.log", "axioms.log"],
+  "falsifier": "A kernel-check failure of lq-p5-w19.lean under /opt/homebrew/bin/lean 4.32.2 from a clean subprocess, or a counterexample to p5Cyc_mul (the scaling identity). The theorem is conditional on hq1 : 0 < q1 and hq2 : 0 < q2 as in the assigned statement; the zero-resolution case is excluded. No numerical witness or lower-bound record is claimed by this file.",
+  "closed_buckets_avoided": "N/A - lower-bound formalization, no upper-bound bucket used",
+  "blockers": []
+}

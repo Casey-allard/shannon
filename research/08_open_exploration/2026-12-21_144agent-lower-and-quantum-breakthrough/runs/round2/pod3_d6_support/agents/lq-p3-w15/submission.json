@@ -1,0 +1,112 @@
+{
+  "agent": "lq-p3-w15",
+  "pod": "pod3_d6_support",
+  "task": "task-31",
+  "tree": "tree-cf3b9aaf4be9b9c1",
+  "claim": "Round-2 diversified constructive and iterated greedy search for d=6 Z_7^6 codes starting from exact M=1120 base: implemented fast exact box-table LNS/plateau search (ball, rand-k, local, twin moves; greedy random refill), subset-greedy from M=1120, randomized greedies from empty, and translation/dihedral/permutation-normalized restarts; retained 3500 LNS/plateau iterations (0 gains, best remains M=1120) and a 19-entry diverse near-code pool with M in [1102,1120] (max 1120, no >1120). No baseline-beating witness (threshold M>=1198) and no new record >1120 was found.",
+  "status": "numerical",
+  "best_M": 1120,
+  "best_M_relation_to_input": "unchanged from the exact input record common/base/witness_d6_M1120.json",
+  "input_witness": {
+    "path": "../../common/base/witness_d6_M1120.json",
+    "d": 6,
+    "M": 1120,
+    "sha256": "ed86c4fe3ea3b2ee437cb751a7b29ff1e4a81c7c68de8c4c1891deaff4ffa0d7",
+    "provenance": "Round-1 accepted intermediate record lq-p1-w09-d6-M1120-lns-v1; exact 0-conflict in SYNC_01"
+  },
+  "baseline_comparison": {
+    "certified_baseline": "32588407547461085/10^16 = 3.2588407547461085",
+    "d6_threshold_min_M": 1198,
+    "M_1120_beats_baseline": false,
+    "note": "1120^(1/6) is below baseline; M=1120 is intermediate only. No M>1120 found, so no baseline/corridor movement."
+  },
+  "witnesses": [],
+  "new_witnesses_gt1120": [],
+  "scripts": [
+    "d6_lib.py",
+    "d6_lns.py",
+    "d6_pool.py",
+    "verify_base_and_pool.py"
+  ],
+  "outputs": [
+    "testrun/summary_seed1.json",
+    "testrun/pool_lns_seed1.jsonl",
+    "testrun.log",
+    "testrun2/summary_seed9.json",
+    "testrun2/pool_lns_seed9.jsonl",
+    "testrun2.log",
+    "testrun3/summary_seed9.json",
+    "testrun3/pool_lns_seed9.jsonl",
+    "testrun3.log",
+    "pool_quick/pool_summary_seed11.json",
+    "pool_quick/pool_seed11.jsonl",
+    "pool_quick.log"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "d6_lib.py",
+    "d6_lns.py",
+    "d6_pool.py",
+    "verify_base_and_pool.py",
+    "testrun/summary_seed1.json",
+    "testrun/pool_lns_seed1.jsonl",
+    "testrun.log",
+    "testrun2/summary_seed9.json",
+    "testrun2/pool_lns_seed9.jsonl",
+    "testrun2.log",
+    "testrun3/summary_seed9.json",
+    "testrun3/pool_lns_seed9.jsonl",
+    "testrun3.log",
+    "pool_quick/pool_summary_seed11.json",
+    "pool_quick/pool_seed11.jsonl",
+    "pool_quick.log"
+  ],
+  "results": {
+    "lns_retained": {
+      "total_iterations": 3500,
+      "runs": [
+        {"seed": 1, "iters": 2000, "final_M": 1120, "best_M": 1120, "accepted": 1326, "plateau": 1326, "gains": 0, "elapsed_seconds": 81.61},
+        {"seed": 9, "iters": 1000, "final_M": 1120, "best_M": 1120, "accepted": 643, "plateau": 643, "gains": 0, "elapsed_seconds": 13.55},
+        {"seed": 9, "iters": 500, "final_M": 1120, "best_M": 1120, "accepted": 328, "plateau": 328, "gains": 0, "elapsed_seconds": 16.18}
+      ],
+      "strict_gains": 0,
+      "configurations_above_1120": 0
+    },
+    "pool_quick_seed11": {
+      "empty_random_greedy_sizes": [692, 700, 694],
+      "subset_trials": 13,
+      "subset_M_histogram": {"1103": 1, "1102": 1, "1111": 1, "1113": 1, "1115": 1, "1118": 1, "1120": 6, "1119": 1},
+      "normalized_trials": 5,
+      "normalized_M_histogram": {"1108": 1, "1114": 2, "1113": 1, "1117": 1},
+      "pool_entries_ge1100": 19,
+      "min_M": 1102,
+      "max_M": 1120,
+      "witnesses_gt1120": [],
+      "elapsed_seconds": 3.36
+    }
+  },
+  "methods": {
+    "LNS_moves": ["ball(v) low-coverage blocker removal", "rand(k) k in [2,60]", "local(v,k) ball plus extra random removals", "twin two low-coverage balls", "greedy random-order refill with 2 trials", "plateau acceptance added>=removed"],
+    "constructive": ["randomized greedy from empty", "greedy extension of random subsets of M1120 (k 940..1115)", "translation/dihedral/permutation-normalized restarts canonicalized so lexicographically smallest point is 0^6"],
+    "exactness": "All search state operations use exact integer base-7 indices and exact 729-point closed boxes. No floating-point optimization or relaxation. No new >1120 witness to run through checks/verify_lower_and_quantum.py; verify_base_and_pool.py was written but not executed before wrap-up."
+  },
+  "kill_blocker_ledger": [
+    {"family": "plain randomized greedy from empty in Z_7^6", "result": "weak", "exact_basis": "3 trials produced M=692,700,694, far below 1100/1120"},
+    {"family": "short iterated LNS/plateau from M1120 (3500 iters, 3 runs)", "result": "no strict gain", "exact_basis": "all runs ended at best M=1120; 0 gains, 0 >1120 configurations; plateau accepted states only"},
+    {"family": "quick subset-greedy + normalized restart pool (seed 11, 18 non-base trials)", "result": "near-codes pool built, no >1120", "exact_basis": "19 pool entries >=1100 with M in [1102,1120]; max 1120; witnesses_gt1120 empty"},
+    {"family": "baseline-beating d6 M>=1198", "result": "not reached / blocked", "exact_basis": "best M=1120 < 1198; short LNS budget truncated by hard Round-2 wrap-up and severe host contention"}
+  ],
+  "falsifier": "Run `CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error verify_base_and_pool.py` after generating the box table, or inspect testrun*/summary*.json and pool_quick/pool_summary_seed11.json. Any code in pool_quick with box_ok=false or any LNS summary claiming best_M>1120 would refute this report; none exists.",
+  "closed_bucket_check": {
+    "closest_buckets": [1],
+    "why_not_closed": "Constructive lower-bound search only; no upper-bound bucket or spectral bound proposed."
+  },
+  "limitations": [
+    "No witness >1120 found; best M=1120 is the unchanged Round-1 input record.",
+    "Retained LNS budget only 3500 iterations across 3 short runs due hard wrap-up; not evidence that 1121 is unreachable.",
+    "Pool quick build has 19 entries >=1100 (seed 11); recombination pass not executed.",
+    "verify_base_and_pool.py and shared verifier run on base/new witness were not executed before final stop; only existing pool/box assertions in d6_pool.py ran.",
+    "Host load average was ~400+, making iteration times variable (13-81s per 500-2000 iters)."
+  ]
+}

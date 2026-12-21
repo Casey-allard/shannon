@@ -1,0 +1,200 @@
+{
+  "agent": "lq-pod6/lq-p6-w20",
+  "pod": "pod6_verifier",
+  "task": "w20",
+  "claim": "Synthetic CLARABEL degree-4-style multi-block SDP receipt fixtures plus an independent receipt checker: one CLARABEL optimal-value fixture (toy 3-block correlation SDP, analytic optimum 18) is accepted; five deliberately bad variants (SCS-only solver label, sign-flipped dual slack, non-PSD dual certificate, reported objective mismatch, primal residual too large) are rejected with the intended reason codes; one hash-tamper variant is rejected for hash_mismatch. Exact dual-eigenvalue receipt acceptance requirements are documented.",
+  "status": "numerical",
+  "status_note": "The toy SDP is solved by CVXPY+CLARABEL in float64; acceptance checks use fixed floating-point tolerances and are not an exact arithmetic proof. The fixtures are synthetic verifier self-tests only, not quantum/NPA evidence.",
+  "scripts": [
+    "build_fixtures.py",
+    "check_receipt.py",
+    "selftest.py"
+  ],
+  "outputs": [
+    "fixtures/good_manifest.json",
+    "fixtures/bad_scs_only.json",
+    "fixtures/bad_sign_flipped_dual.json",
+    "fixtures/bad_non_psd_certificate.json",
+    "fixtures/bad_objective_mismatch.json",
+    "fixtures/bad_residual_too_large.json",
+    "fixtures/index.json",
+    "results/build_report.json",
+    "results/selftest_report.json"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 7301,
+      "sha256": "f1a094e0681ae79314367589503bbc0fe7cfcb7f187df0eaf2897e5cbcb592c9"
+    },
+    "RECEIPT_REQUIREMENTS.md": {
+      "bytes": 13424,
+      "sha256": "0c747d219e29ddadfd249151e40ec87ede7caff02c4ec4ffa90f36afa60530fc"
+    },
+    "build_fixtures.py": {
+      "bytes": 32705,
+      "sha256": "d73238ffdeb334064c76b299120eacdb27c636317aeb5e2a07d94691acaf12a9"
+    },
+    "check_receipt.py": {
+      "bytes": 27593,
+      "sha256": "a73d1697142716c64e096d7715ac128502373bf46651991ad094a6c00aecebe6"
+    },
+    "selftest.py": {
+      "bytes": 7274,
+      "sha256": "ca1b20cf1006772c48a7908e4d999d4a1914d26c42c0f26f68245fa29ddb98ad"
+    },
+    "fixtures/good_manifest.json": {
+      "bytes": 12630,
+      "sha256": "2c53a4901e774d827f7b3e95ab3e4e1b06dc47eb87722555253bd6da6ee9ab51"
+    },
+    "fixtures/bad_scs_only.json": {
+      "bytes": 12887,
+      "sha256": "fb43f52fb56b0e093f20551a7ece33d2c6f1387d0563624c50c505ed87a5d0b9"
+    },
+    "fixtures/bad_sign_flipped_dual.json": {
+      "bytes": 12999,
+      "sha256": "57d824c12b5b07a25a736624ec48a88651c4e45c030b78bd5c08c88fcdc49dc6"
+    },
+    "fixtures/bad_non_psd_certificate.json": {
+      "bytes": 12792,
+      "sha256": "7ce2f45425aa57653cb58d6c0680f1b944778320ff185d10fec8826a891d4642"
+    },
+    "fixtures/bad_objective_mismatch.json": {
+      "bytes": 12904,
+      "sha256": "a0c828dcc38a6c41353aab6e81b5b1303c5fd8bfeb5dd37e69b81361f22e08e4"
+    },
+    "fixtures/bad_residual_too_large.json": {
+      "bytes": 12970,
+      "sha256": "3e0ad58589ed2470a3f787bdf304637731af9560c8237a56ba2cd3ceccaab443"
+    },
+    "fixtures/index.json": {
+      "bytes": 1914,
+      "sha256": "6e865be744578b70ea5bfe2bb087d5edbaad3c54999a9ead58efc710ae519319"
+    },
+    "results/build_report.json": {
+      "bytes": 6993,
+      "sha256": "1b74d893c9b725f37736e5cb7339faa41ad4918e2acd7c5d4278b63509bf0339"
+    },
+    "results/selftest_report.json": {
+      "bytes": 8921,
+      "sha256": "ef7fbd4f1d5dd3bcc4762be11ce58ada780c24a854bcbcd9d17a63b50fbea8e9"
+    }
+  },
+  "commands": [
+    "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error build_fixtures.py",
+    "CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error selftest.py",
+    "CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error check_receipt.py fixtures/good_manifest.json --json",
+    "CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error check_receipt.py fixtures/bad_non_psd_certificate.json --json"
+  ],
+  "environment": {
+    "python": "3.15.0",
+    "numpy": "2.5.4",
+    "cvxpy": "1.9.4",
+    "clarabel": "0.11.1",
+    "cuda_visible_devices": "",
+    "network_or_installs": "none",
+    "gpu": "not used"
+  },
+  "good_fixture_evidence": {
+    "receipt_id": "lq-p6-w20-good-clarabel-d4style-v1",
+    "synthetic": true,
+    "claim_scope": "verifier self-test only; not NPA, not alpha*(C7^2) or Theta(C7) evidence",
+    "toy_analytic_optimum": 18.0,
+    "solver": "CLARABEL 0.11.1 via CVXPY 1.9.4, status optimal, 6 iterations",
+    "primal_objective": 17.999999999443006,
+    "dual_objective": 17.99999999932669,
+    "absolute_duality_gap": 1.163158458439284e-10,
+    "primal_affine_residual_max_abs": 2.220446049250313e-16,
+    "dual_consistency_residual_max_abs": 0.0,
+    "primal_min_eigenvalues": {
+      "moment_matrix": 6.763778426233102e-11,
+      "localizing_matrix_0": 1.8220961776430994e-10,
+      "localizing_matrix_1": 5.7304661016388536e-11
+    },
+    "dual_min_eigenvalues": {
+      "moment_matrix": -4.601719005741947e-11,
+      "localizing_matrix_0": -1.272337790680922e-10,
+      "localizing_matrix_1": -5.376943334878031e-11
+    },
+    "dual_multipliers_y": [
+      1.9999999999539828,
+      1.9999999999539828,
+      1.9999999999539828,
+      1.9999999999539828,
+      1.9999999998727658,
+      1.9999999998727662,
+      1.9999999998727658,
+      1.9999999999462308,
+      1.9999999999462303
+    ],
+    "checker_verdict": "ACCEPT (exit code 0, reason_codes=[])"
+  },
+  "pass_fail_evidence": {
+    "selftest_all_pass": true,
+    "results_file": "results/selftest_report.json",
+    "fixtures": [
+      {
+        "id": "good_clarabel_d4style",
+        "expected_accepted": true,
+        "accepted": true,
+        "returncode": 0,
+        "reason_codes": [],
+        "pass": true
+      },
+      {
+        "id": "bad_scs_only",
+        "expected_accepted": false,
+        "accepted": false,
+        "returncode": 1,
+        "reason_codes": ["solver_not_clarabel"],
+        "pass": true
+      },
+      {
+        "id": "bad_sign_flipped_dual",
+        "expected_accepted": false,
+        "accepted": false,
+        "returncode": 1,
+        "reason_codes": ["dual_consistency_residual_too_large", "dual_not_psd"],
+        "pass": true
+      },
+      {
+        "id": "bad_non_psd_certificate",
+        "expected_accepted": false,
+        "accepted": false,
+        "returncode": 1,
+        "reason_codes": ["dual_not_psd"],
+        "pass": true
+      },
+      {
+        "id": "bad_objective_mismatch",
+        "expected_accepted": false,
+        "accepted": false,
+        "returncode": 1,
+        "reason_codes": ["claimed_bound_mismatch", "reported_dual_objective_mismatch"],
+        "pass": true
+      },
+      {
+        "id": "bad_residual_too_large",
+        "expected_accepted": false,
+        "accepted": false,
+        "returncode": 1,
+        "reason_codes": ["duality_gap_too_large", "primal_affine_residual_too_large"],
+        "pass": true
+      },
+      {
+        "id": "hash_tamper_without_rehash",
+        "expected_accepted": false,
+        "accepted": false,
+        "returncode": 1,
+        "reason_codes": ["duality_gap_too_large", "hash_mismatch", "primal_affine_residual_too_large", "reported_primal_objective_mismatch", "reported_residual_mismatch"],
+        "pass": true
+      }
+    ]
+  },
+  "falsifier": "Any negative fixture is ACCEPTed (exit 0) by check_receipt.py, or the good fixture is REJECTed, or the good fixture's recomputed primal/dual objectives differ from the analytic optimum 18 by more than 1e-6, or a hash-tampered manifest is accepted without hash_mismatch. The documented requirements are falsified if a receipt violating any listed requirement is accepted by the reference checker.",
+  "closed_buckets_avoided": "No classical upper-bound proposal or theta(C7) bound is made. This is verifier/test tooling for the Pod-4 quantum decision (alpha*(C7^2) in {10,11}); it avoids reviving any of Buckets 1-37 of MASTER_OBSTRUCTION_MAP_2026-12-20.md and makes no corridor claim.",
+  "blockers": [
+    "None for the assigned w20 deliverable.",
+    "Not implemented here: a synthetic passing/failing Farkas/infeasibility receipt for alpha*(C7^2) <= 10 (the toy fixture is an optimal-value receipt). RECEIPT_REQUIREMENTS.md section 7 documents what the final verifier must add; the lead/final verifier must cover that branch.",
+    "Not implemented here: .npy/.npz array references and general non-diagonal A_i matrices; the toy uses inline JSON diagonal-entry constraints, documented as schema assumptions."
+  ]
+}

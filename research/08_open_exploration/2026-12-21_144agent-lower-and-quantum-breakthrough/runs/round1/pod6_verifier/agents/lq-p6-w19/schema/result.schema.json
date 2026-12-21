@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lq-breakthrough.verifier.result.v1",
+  "title": "LQ-breakthrough verifier result document (w19 contract draft)",
+  "description": "One canonical-JSON document per CLI invocation. stdout is exactly this document plus a newline; --json-out writes the identical bytes. No timestamps, durations, host paths, PIDs, or unordered data are part of the document.",
+  "type": "object",
+  "required": [
+    "schema",
+    "contract_version",
+    "verifier",
+    "mode",
+    "sync_attested",
+    "status",
+    "exit_code",
+    "ok",
+    "certified_baseline",
+    "summary",
+    "counts_by_kind",
+    "items",
+    "errors"
+  ],
+  "properties": {
+    "schema": {
+      "const": "lq-breakthrough.verifier.result.v1"
+    },
+    "contract_version": {
+      "type": "string"
+    },
+    "verifier": {
+      "type": "object",
+      "required": ["name", "kind"],
+      "properties": {
+        "name": {"type": "string"},
+        "kind": {"enum": ["mock_contract_prototype", "production"]}
+      }
+    },
+    "mode": {
+      "enum": ["selftest", "discrete", "torus", "pod4_manifest", "pod5_lean", "walk", "unknown"]
+    },
+    "sync_attested": {
+      "type": "boolean",
+      "description": "True only in walk mode invoked with --sync. Always false before sync."
+    },
+    "status": {
+      "enum": ["pass", "fail", "usage_error", "input_error", "nothing_found", "internal_error"]
+    },
+    "exit_code": {
+      "enum": [0, 1, 2, 3, 4, 5],
+      "description": "0=PASS, 1=VERIFY_FAILED, 2=USAGE, 3=INPUT_ERROR, 4=NOTHING_FOUND, 5=INTERNAL_ERROR"
+    },
+    "ok": {
+      "type": "boolean",
+      "description": "exit_code == 0"
+    },
+    "certified_baseline": {
+      "type": "object",
+      "required": ["decimal", "fraction", "claim_rule"],
+      "properties": {
+        "decimal": {"const": "3.2588407547461085"},
+        "fraction": {"const": "6517681509492217/2000000000000000"},
+        "claim_rule": {"const": "M > baseline^d, exact Fraction comparison"}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["total", "passed", "failed", "error_count", "truncated", "max_report"],
+      "properties": {
+        "total": {"type": "integer", "minimum": 0, "description": "Exact number of evaluated candidate items (or selftest cases); NOT capped by --max-report."},
+        "passed": {"type": "integer", "minimum": 0},
+        "failed": {"type": "integer", "minimum": 0},
+        "error_count": {"type": "integer", "minimum": 0},
+        "truncated": {"type": "boolean"},
+        "max_report": {"type": "integer", "minimum": 0, "description": "0 means unlimited"}
+      }
+    },
+    "counts_by_kind": {
+      "type": "object",
+      "description": "Exact counts over all evaluated items, independent of --max-report.",
+      "required": [
+        "discrete_z7",
+        "continuous_torus",
+        "pod4_upper",
+        "pod4_lower",
+        "pod4_manifest_unclassified",
+        "pod5_lean",
+        "unparseable_json"
+      ],
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    },
+    "items": {
+      "type": "array",
+      "description": "Evaluated items in canonical sorted order (path, kind), capped to --max-report entries.",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "kind",
+          "status",
+          "witness_id",
+          "d",
+          "claimed_M",
+          "beats_certified_baseline",
+          "failures",
+          "checks",
+          "sha256",
+          "bytes"
+        ],
+        "properties": {
+          "path": {"type": "string", "description": "POSIX path relative to campaign root when inside root; otherwise the normalized input path."},
+          "kind": {
+            "enum": [
+              "discrete_z7",
+              "continuous_torus",
+              "pod4_upper",
+              "pod4_lower",
+              "pod4_manifest_unclassified",
+              "pod5_lean",
+              "unparseable_json"
+            ]
+          },
+          "status": {"enum": ["pass", "fail"]},
+          "witness_id": {"type": ["string", "null"]},
+          "d": {"type": ["integer", "null"]},
+          "claimed_M": {"type": ["integer", "null"]},
+          "beats_certified_baseline": {
+            "type": ["boolean", "null"],
+            "description": "Exact Fraction(M) > Fraction('3.2588407547461085')**d; informational, not a gate on witness validity."
+          },
+          "failures": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Check ids whose passed flag is false, in check order."
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "passed", "detail"],
+              "properties": {
+                "id": {"type": "string"},
+                "passed": {"type": "boolean"},
+                "detail": {"type": "string"}
+              }
+            }
+          },
+          "sha256": {"type": ["string", "null"]},
+          "bytes": {"type": ["integer", "null"]}
+        }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "description": "Top-level usage/input/internal error records, capped to --max-report entries.",
+      "items": {
+        "type": "object",
+        "required": ["code", "message"],
+        "properties": {
+          "code": {"type": "string"},
+          "message": {"type": "string"},
+          "path": {"type": "string"}
+        }
+      }
+    },
+    "discovery": {
+      "type": "object",
+      "description": "Present only in walk mode. Sync-gated, restricted to the five canonical Round-1 pod subtrees.",
+      "required": [
+        "enabled",
+        "sync_attested",
+        "pod_dirs",
+        "files_scanned",
+        "json_files",
+        "ignored_json",
+        "skipped_symlinks",
+        "skipped_dirs",
+        "skipped_other",
+        "unreadable_dirs"
+      ],
+      "properties": {
+        "enabled": {"const": true},
+        "sync_attested": {"const": true},
+        "pod_dirs": {"type": "array", "items": {"type": "string"}},
+        "files_scanned": {"type": "integer", "minimum": 0},
+        "json_files": {"type": "integer", "minimum": 0},
+        "ignored_json": {"type": "integer", "minimum": 0},
+        "skipped_symlinks": {"type": "integer", "minimum": 0},
+        "skipped_dirs": {"type": "integer", "minimum": 0},
+        "skipped_other": {"type": "integer", "minimum": 0},
+        "unreadable_dirs": {"type": "integer", "minimum": 0}
+      }
+    },
+    "selftest": {
+      "type": "object",
+      "description": "Present only in --selftest mode.",
+      "required": ["total", "passed", "failed", "cases"],
+      "properties": {
+        "total": {"type": "integer", "minimum": 0},
+        "passed": {"type": "integer", "minimum": 0},
+        "failed": {"type": "integer", "minimum": 0},
+        "cases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "passed", "detail"],
+            "properties": {
+              "name": {"type": "string"},
+              "passed": {"type": "boolean"},
+              "detail": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

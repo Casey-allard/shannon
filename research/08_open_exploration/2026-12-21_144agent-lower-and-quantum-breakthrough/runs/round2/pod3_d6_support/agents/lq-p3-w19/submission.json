@@ -1,0 +1,83 @@
+{
+  "agent": "lq-p3-w19",
+  "pod": "pod3_d6_support",
+  "timeline_tree": "tree-cf3b9aaf4be9b9c1",
+  "tasks": "lq-pod3,lq-reallocate",
+  "shared_task": "task-31",
+  "claim": "From the verified Round-2 base witness d=6 M=1120 (sha256 ed86c4fe3ea3b2ee437cb751a7b29ff1e4a81c7c68de8c4c1891deaff4ffa0d7), verified by two methods, the exact boundary profile gives 0 addable vertices and 238 private vertices. Exhaustive exchange census for removal sets |R|<=3 is complete: r=1 (1,120 R), r=2 (626,640 pairs), r=3 (233,527,840 triples covered via signatures; 51,318 candidates with pool>=4 solved exactly) all have max gain 0. r=4 was only partially screened (A+B produced 301,333 candidates with pool>=5; exact alpha and Case C not completed) and is NOT claimed. No M>1120 set was found; best exactly verified size remains 1120. Fiber releases and tabu walk were not performed before Round-2 wrap-up. No global optimality claim.",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "d6lib.py",
+    "01_profile_d6.py",
+    "02_exchange_r123_d6.py",
+    "03_exchange_r4_d6.py"
+  ],
+  "outputs": [
+    "results_profile_d6.json",
+    "results_exchange_r123_d6.json",
+    "results_exchange_r4_d6_partial.json",
+    "log_01_profile_d6.txt",
+    "log_02_exchange_r123_d6.txt",
+    "log_03_exchange_r4_d6.txt"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "d6lib.py",
+    "groups_le5.json"
+  ],
+  "falsifier": "Any explicit independent set of size >1120 in Z7^6, verified by box/bitset (N[p] intersect S = {p} for every selected p) and direct pairwise cyclic Chebyshev >=2. A runnable two-method checker is verify_two_methods in d6lib.py. A counterexample to the r<=3 enumeration or count tables would refute a specific kill record; no claim is made for r=4.",
+  "closed_bucket_check": {
+    "closest_buckets": [],
+    "why_not_closed": "Pure constructive lower-bound finite independent-set census in Z7^6 from the Round-1 intermediate witness. No classical upper-bound engine or closed spectral/entropy/tensor certificate (Buckets 1-37) is proposed or revived."
+  },
+  "witnesses": [],
+  "best_verified_M": 1120,
+  "best_set": {
+    "path": "runs/round2/pod3_d6_support/common/base/witness_d6_M1120.json",
+    "sha256": "ed86c4fe3ea3b2ee437cb751a7b29ff1e4a81c7c68de8c4c1891deaff4ffa0d7",
+    "d": 6,
+    "M": 1120,
+    "verified_method_i_box_bitset": true,
+    "verified_method_ii_direct_pairwise": true,
+    "min_pairwise_cyclic_chebyshev": 2
+  },
+  "baseline_beating_witness_found": false,
+  "new_witness_M_gt_1120_found": false,
+  "global_optimality_claimed": false,
+  "kill_records": [
+    {
+      "family": "1-additions and 1-swaps from d6 M1120",
+      "exhaustive": true,
+      "result": "0 addable vertices; 238 private vertices on 234 distinct unique seed neighbours (4 groups of size 2, all 4 pairs conflict); max gain 0.",
+      "evidence": "results_profile_d6.json; results_exchange_r123_d6.json"
+    },
+    {
+      "family": "exchanges removing |R|=2 seed vertices",
+      "exhaustive": true,
+      "num_R_checked": 626640,
+      "result": "1,025 pairs have pool>2; exact alpha <=2 for all pairs; max gain 0.",
+      "evidence": "results_exchange_r123_d6.json"
+    },
+    {
+      "family": "exchanges removing |R|=3 seed vertices",
+      "exhaustive": true,
+      "num_R_total": 233527840,
+      "candidates_pool_ge_4": 51318,
+      "result": "exact alpha <=3 for all candidates (pool hist 4:41531,5:8882,6:860,7:43,9:2); max gain 0.",
+      "evidence": "results_exchange_r123_d6.json; 02_exchange_r123_d6.py"
+    },
+    {
+      "family": "exchanges removing |R|=4 seed vertices",
+      "exhaustive": false,
+      "result": "PARTIAL: Case A (9442 four-signatures; 1605 candidates pool>=5) and Case B (4,664,592 S3+x screened) yielded 301,333 candidates with pool>=5 after dedup. Exact alpha on these and Case C screening were NOT completed; stopped at Round-2 wrap-up. No gain/no-gain claim for r=4.",
+      "evidence": "results_exchange_r4_d6_partial.json; log_03_exchange_r4_d6.txt"
+    },
+    {
+      "family": "coordinate 2D/3D/4D fiber releases and tabu/plateau walk",
+      "exhaustive": false,
+      "result": "NOT RUN before Round-2 wrap-up. No result claimed.",
+      "evidence": "README.md status section"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "agent": "lq-p3-w06",
+  "pod": "pod3_blowup",
+  "note": "Hard-sync wrap-up: values below are exact results already produced/observed from engine.py, solve_labeling.py and the recorded tool runs; the consolidated run_experiments.py was written but not executed before the hard-sync freeze. No numbers are fabricated.",
+  "baseline": {
+    "B_num": "32588407547461085",
+    "B_den": "10000000000000000",
+    "formula": "M * 10^(16 D) > 32588407547461085^D",
+    "thresholds_observed_exact": {"4": 113, "5": 368, "6": 1198, "7": 3904, "8": 12721, "9": 41455, "10": 135093, "12": 1434689, "16": 161811813}
+  },
+  "seed_inputs": {
+    "d4_M108": {"d": 4, "M": 108, "box_neighborhood_check": true, "direct_chebyshev_check": true, "full_support_7_every_coordinate": true},
+    "d5_M367": {"d": 5, "M": 367, "box_neighborhood_check": true, "direct_chebyshev_check": true, "full_support_7_every_coordinate": true},
+    "d6_M1118": {"d": 6, "M": 1118, "box_neighborhood_check": true, "direct_chebyshev_check": true, "full_support_7_every_coordinate": true},
+    "d7_M3686": {"d": 7, "M": 3686, "box_neighborhood_check": true, "direct_chebyshev_check": true, "full_support_7_every_coordinate": true},
+    "d8_M12143": {"d": 8, "M": 12143, "box_neighborhood_check": "not completed before freeze (box+direct run stopped during slow Python pairwise direct check)", "full_support_7_every_coordinate": true}
+  },
+  "fiber_alphabet": {
+    "e1": {"alpha": 3, "independent_subsets_count": 28, "sizes": {"1": 7, "2": 14, "3": 7}},
+    "e2": {"alpha": 10, "independent_set_witness": [[0,0],[0,2],[1,4],[2,0],[2,2],[3,4],[4,1],[4,6],[5,3],[6,5]], "method": "exact branch-and-bound in C7^2; found size-10 set and proved none larger"},
+    "structural_lemma": "For pairwise cross-separated nonempty fibers {F_b} in Z7^e (including internal independence), their union is independent, hence sum_b |F_b| <= alpha(C7^e). Conversely any disjoint assignment of parts of one independent set of size alpha is realizable. Thus the single-coordinate weight vectors are exactly {w in Z>=0^7 : sum_b w_b <= alpha}."
+  },
+  "strong_coordinatewise_substitution_theorem": {
+    "statement": "If each F_{i,b} is independent and for every coordinate i and every distinct symbols b != b' used in the base code A the fibers F_{i,b}, F_{i,b'} are externally separated (all cross pairs cyclic Chebyshev distance >= 2), then L = union_{a in A} prod_i F_{i,a_i} is independent with |L| = W(A) = sum_{a in A} prod_i |F_{i,a_i}|. Moreover W(A) <= prod_i sum_b |F_{i,b}| <= prod_i alpha(C7^{e_i}).",
+    "sharpness": "For every nonempty A the bound is attained by concentrating a maximum independent set of size alpha(C7^{e_i}) on one symbol at each coordinate (empty fibers elsewhere): max W(A) = prod_i alpha_i.",
+    "best_e_i_in_{1,2}": "e_i=2 everywhere: W=10^d in D=2d, rate <= sqrt(10)=3.1622776601683795.",
+    "exact_rate_comparison": {"lhs": "10 * 10^32", "rhs": "32588407547461085^2", "lhs_lt_rhs": true},
+    "verdict": "NO strong fiber-substitution lift from any base code (any seed, any pattern e_i in {1,2}) beats the certified baseline. All patterns beat_baseline=false.",
+    "per_seed_max_W_all_patterns": {
+      "d4_M108": "best D=8, W=10000 (threshold 12721), beats_baseline=false",
+      "d5_M367": "best D=10, W=100000 (threshold 135093), beats_baseline=false",
+      "d6_M1118": "best D=12, W=1000000 (threshold 1434689), beats_baseline=false",
+      "d7_M3686": "best D=14, W=10000000 (threshold 15236456), beats_baseline=false",
+      "d8_M12143": "best D=16, W=100000000 (threshold 161811813), beats_baseline=false"
+    },
+    "other_patterns": "For any pattern with k coordinates e=1 and d-k coordinates e=2: D=2d-k, W_max=3^k * 10^(d-k); exact baseline comparison was scripted in run_experiments.py (every pattern strictly below baseline; all-e=2 is the optimal pattern)."
+  },
+  "weaker_row_dependent_variant": {
+    "condition_C": "(i) every F_{i,a} is independent; (ii) for every distinct rows a != a' there exists a coordinate i where F_{i,a} and F_{i,a'} are externally separated (every cross pair has cyclic Chebyshev distance >= 2).",
+    "proof": "Same-row words differ in a block i where both lie in the independent fiber F_{i,a}, giving distance >= 2. Distinct-row words are separated by the externally separated block guaranteed in (ii).",
+    "bruteforce": "run_experiments.py contains exhaustive d=1 (14 base pairs x 28x28 fibers) and d=2 (independent base pairs in {0,1,2}^2 x 7^4 catalog assignments) checks that condition C implies independence; not executed before hard sync.",
+    "strictly_weaker_than_strong": {"example_base": [[0,0],[2,2]], "row0_fibers": {"coord0": [[0]], "coord1": [[0]]}, "row1_fibers": {"coord0": [[0]], "coord1": [[2]]}, "lift_points": [[0,0],[0,2]], "note": "coord0 symbols 0 and 2 share fiber {0} (strong symbol condition fails), yet lift is independent via coord1 distance 2"},
+    "search_on_seeds": {
+      "e1_single_coordinate_replacement_ILP_on_d4_M108": {
+        "script": "solve_labeling.py",
+        "runs": [{"coord": 0, "status": "time_limit", "best_W_found": 108, "limit_s": 90}, {"coord": 1, "status": "time_limit_no_incumbent", "best_W_found": null, "limit_s": 90}, {"coord": 2, "status": "time_limit", "best_W_found": 108, "limit_s": 90}, {"coord": 3, "status": "time_limit", "best_W_found": 108, "limit_s": 90}],
+        "interpretation": "No row-dependent e=1 single-coordinate lift improving on 108 was found; optimality NOT proved (HiGHS time limit). No beating lift found.",
+        "extra_observation": "Every row is non-isolated in the conflict graph for d4,d5,d6 (isolated counts 0), so size-3 e=1 labels are unusable on those seeds for single-coordinate replacement."
+      },
+      "local_single_row_expansion_fixed_neighbors_d4": "histogram {1:108} for each of the 4 coordinates: no single row can be expanded while all other rows keep original singleton colors."
+    }
+  },
+  "kill_records": [
+    {"id": "K1_no_internal_fiber_independence", "data": "d=1, base [(0)], e=[1], fiber {0,1}", "conflict": "[(0),(1)] cyclic distance 1", "verdict": "refuted: lift not independent"},
+    {"id": "K2_only_confusable_symbol_pairs", "data": "base [(0,0),(2,2)], fibers coord0 {0}->{0},2->{0}; coord1 0->{0},2->{1}", "conflict": "[(0,0),(0,1)] coordinate distances [0,1]", "verdict": "refuted: requiring cross-separation only for confusable base symbol pairs (dist<=1) does not ensure independence"},
+    {"id": "K3_row_dependent_drop_external_separation", "data": "base [(0,0),(2,2)], row0 fibers {0}x{0}, row1 fibers {0}x{1}", "conflict": "[(0,0),(0,1)] coordinate distances [0,1]", "verdict": "refuted: row-dependent fibers without external separation condition conflict"}
+  ]
+}

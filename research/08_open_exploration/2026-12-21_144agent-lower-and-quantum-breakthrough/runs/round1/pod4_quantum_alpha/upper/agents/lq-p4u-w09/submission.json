@@ -1,0 +1,73 @@
+{
+ "agent": "lq-p4u-w09",
+ "pod": "pod4_upper",
+ "seat": 9,
+ "task": "prior art + independent baseline audit (baseline_audit.py, outputs/baseline_audit.json, prior_art.md)",
+ "claim": "Independent from-scratch re-derivation confirms the old degree-3 alpha*(C7 strong-square) NPA reduction: 392 real parameter slots (21 level-1 + 371 third-moment), ten localizing blocks of orders [21,10,6,3,12,6,12,6,24,12] (sum 112), M2 blocks [50,49], exact sum-equality rank 24 on 50 rows and total rank 27 with 3 b_closed rows (nullity 365); full-vs-reduced block diagonalization holds to <=1.21e-13 at m=3,10,11. m=10 is feasible (old CLARABEL optimal_inaccurate p~1/49; own diagnostic SCS p=1/49 to 2.6e-15, min eig -1.21e-13). m=11 is NOT certified excluded: own SCS fixed p=0.0005 gives near-feasible pseudo-moment min block eig -1.7098e-9 (old -1.9204e-9), equality residual 4.99e-13, all blocks within 1e-8; not exact feasibility, not a code, not a certificate. CLARABEL failed (SolverError/NumericalError) at m=11 and, in our differently ordered/based independent reduction, even at m=10 (conditioning fragility). Old campaign audit: 52/52 consistency checks pass, no substantive numeric discrepancy; only wording/provenance fragilities. Prior art: strongest established upper bound remains alpha*(C7^2) <= floor(vartheta(C7)^2) = 11 (Beigi arXiv:1002.2488; also DSW/CLMW), bracket 10<=alpha*<=11; projective alpha_q(C7^2)=10 is not an alpha* upper bound; Mergen's alpha*(C7^2)=10 claim is an unreviewed author-site preview (4/25 pages, no public proof/Lean/code located), unverified/not refuted. No published degree-4 NPA calculation for alpha*(C7^2) located. Degree-3 clique-sum localizers are structurally redundant; degree 4 (fourth moments, squared clique localizers L_{A_i(Q)^2}, etc.) is the minimal next level but no exclusion guarantee.",
+ "status": "computer-assisted (exact arithmetic)",
+ "status_detail": "Exact integer/Fraction re-derivation of all structural counts and equality ranks; numerical (SCS/CLARABEL, not a certificate) SDP reproduction; literature/provenance audit. No proof of alpha*(C7^2)<=10 or >=11.",
+ "scripts": [
+  "baseline_audit.py"
+ ],
+ "outputs": [
+  "outputs/baseline_audit.json",
+  "outputs/baseline_audit.log"
+ ],
+ "files": [
+  "baseline_audit.py",
+  "outputs/baseline_audit.json",
+  "outputs/baseline_audit.log",
+  "prior_art.md",
+  "README.md",
+  "submission.json"
+ ],
+ "falsifier": [
+  "A valid degree-3 SDP dual certificate with positive margin at m=11 (or an exactly feasible m=11 degree-3 point with certified PSD margin) would falsify the 'degree-3 does not exclude m=11' reading of our numerical results.",
+  "An explicit valid m=11 unrestricted protocol/POVM tuple on C7 strong-square would refute the claimed alpha*(C7^2)=10 (and would prove alpha*=11); none found/verified.",
+  "Any counterexample to our re-derived counts/ranks/blocks or to the old JSON values (52 checks) would falsify the structural audit.",
+  "A public machine-checkable proof artifact for the Mergen odd-cycle preprint would change its status from unverified-claim to established."
+ ],
+ "closed_bucket_check": "No closed classical upper-bound bucket 1-37 (or POD1C / T4-SHEARER-TC-1118 / P3^d variance floor) is revived or proposed; this seat only audits Pod-4 quantum alpha*(C7 strong-square) prior art and the degree-3 vs degree-4 NPA/localizing hierarchy. The Gap Lemma (sum_Q d(Q)>=9) is treated as open, not claimed proved; scalar relaxation permits m=12,D=1; the refuted local inequality ||R_Q||_1<=2d(Q) is recorded only as refuted.",
+ "evidence": {
+  "structural": {
+   "graph": "49 vertices, 196 edges, closed neighbourhood 9, 49 maximal 4-cliques = 2x2 squares, every vertex in 4",
+   "aut_order": 392,
+   "stabilizer_order": 8,
+   "D4_multiplicities": {"A1": 10, "A2": 3, "B1": 6, "B2": 6, "E": 12},
+   "pair_orbits": 10,
+   "relative_pair_counts": [1, 4, 4, 4, 4, 8, 8, 4, 8, 4],
+   "ordered_triple_orbits_Aut": 325,
+   "cyclic_triple_orbits_Aut_x_C3": 109,
+   "reversal_fixed_each_family": 37,
+   "zero_orbits": {"two": 117, "dist": 55},
+   "third_moment_real_params": 371,
+   "level1_slots": 21,
+   "total_slots": 392,
+   "free_after_b_closed_zero": 389,
+   "exact_equality_rank_50_rows": 24,
+   "exact_equality_rank_with_3_b_closed": 27,
+   "rank_breakdown": {"b_closed": 3, "level2": 1, "third_sum": 23},
+   "nullity": 365,
+   "block_sizes": [21, 10, 6, 3, 12, 6, 12, 6, 24, 12],
+   "block_order_sum": 112,
+   "M2_block_sizes": [50, 49],
+   "full_dim_m11": 540,
+   "full_blockdiag_residual_m3_m10_m11": [7.32e-15, 9.96e-14, 1.208e-13],
+   "M2_blockdiag_residual_max": 3.55e-15,
+   "old_vs_independent_block_spectrum_max_diff_m10": 1.42e-13
+  },
+  "sdp": {
+   "old_json_m10": {"solver": "CLARABEL", "status": "optimal_inaccurate", "p": 0.02040816326787014, "p_minus_1over49": 2.56e-12, "S_minus_p": 7.55e-11, "equality_residual": 6.34e-13, "all_blocks_psd_within_1e-8": true},
+   "own_scs_m10_diagnostic": {"status": "optimal", "p": 0.0204081632653038, "p_minus_1over49": -2.3e-15, "min_block_eig": -1.2115e-13, "equality_residual": 4.8455e-12},
+   "own_clarabel_m10": {"status": "SolverError/NumericalError", "note": "conditioning/basis/ordering fragility; old script temp-copy rerun under mandated env reproduced CLARABEL optimal_inaccurate p=0.02040816326787014"},
+   "old_json_m11_scs_p0.0005": {"status": "optimal", "min_block_eig": -1.9203529896092504e-09, "full_L_min_eig": -1.920352989609279e-09, "full_M_min_eig": -1.6619323781374184e-12, "equality_residual": 3.8238e-13, "all_blocks_psd_within_1e-8": true, "min_a": 1.2250e-10, "min_b": -1.4888e-13},
+   "own_scs_m11_p0.0005": {"status": "optimal", "min_block_eig": -1.7098492435250273e-09, "full_L_min_eig": -1.7098492435250436e-09, "full_M_min_eig": -2.170365273218896e-12, "equality_residual": 4.9936e-13, "all_blocks_psd_within_1e-8": true, "min_a": -2.3419e-12, "min_b": -1.9442e-13},
+   "own_scs_m11_p0.001": {"status": "optimal", "min_block_eig": -2.0175597631165835e-08, "passes_1e-8": false},
+   "verdict": "m=11 only tolerance-level near-feasible; no dual certificate, no exact feasible point, no code; CLARABEL required for certificates and SCS-only is not accepted."
+  },
+  "old_campaign_consistency": {"n_checks": 52, "n_pass": 52, "n_fail": 0, "gap_probe_174_of_15000_and_ratio_16.967_reproduced": true, "verifier_38_of_38": true},
+  "prior_art": "Strongest established: alpha*(C7^2) <= vartheta(C7)^2 = 11.0069156990181 -> 11 (Beigi arXiv:1002.2488v2, Phys. Rev. A 82 010303(R)(2010); Duan-Severini-Winter; CLMW Schrijver variant collapses on odd-cycle strong powers). Lower bound 10 classical (Hales 1973). Projective alpha_q(C7^2)=10 (Roberson/Mancinska-Roberson + Hales) is NOT an upper bound on alpha*. Mergen author-site Note Preprint (Dec 17/19 2026, 4/25-page preview) claims alpha*(C7^2)=10 but no proof/Lean/code located; unverified, not refuted. No published degree-4 NPA computation for alpha*(C7^2) located.",
+  "clique_localizer_audit": "Degree-3 L_{A_i(Q)} and L_{H-A_i(Q)} are sums of site localizers; A_i(Q)A_j(Q)=0 is a sum of site zero products: redundant. Degree 4 squared clique localizers L_{A_i(Q)^2}, L_{(H-A_i(Q))^2}, L_{H^2}, L_{A_i(Q)H} use new fourth moments and cross-site terms; V_Q <= H is false in general, so L_{R_Q} invalid; 33,784 nonzero cyclic fourth-moment orbits at m=11; degree 4 is the minimal next level but no guaranteed exclusion."
+ },
+ "verified_by": "self-verified in baseline_audit.py (independent construction vs old JSON/checks; 52/52 old-campaign checks; full-vs-reduced residuals; spectra cross-check vs old blocks <=1.42e-13). Awaits Pod-6 / lead red-team rerun. No files outside this seat directory were written; old campaign sources read-only."
+}

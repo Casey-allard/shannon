@@ -1,0 +1,25 @@
+{
+  "agent": "lq-p5-w15",
+  "pod": "pod5_lean",
+  "task": "torus_checker",
+  "claim": "The executable p5CheckTorus (q d pts : Bool) is a sound verifier for integer-scaled exact rational torus packings: p5CheckTorus q d pts = true implies there exists S : List (TorusPoint q d) with p5TorusPacking q d S and S.length = pts.length; it is also complete on well-formed rows.",
+  "status": "proved (Lean)",
+  "theorems": [
+    {
+      "name": "Pod5.p5CheckTorus_sound",
+      "statement": "∀ (q d : Nat) (pts : List (List Nat)), p5CheckTorus q d pts = true → ∃ S : List (TorusPoint q d), p5TorusPacking q d S ∧ S.length = pts.length",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "Pod5.p5CheckTorus_complete",
+      "statement": "∀ (q d : Nat) (pts : List (List Nat)), 0 < q → (∀ l ∈ pts, p5RowOk q d l = true) → pts.Nodup → (∀ a ∈ pts, ∀ b ∈ pts, a ≠ b → ¬ p5TorusConflict q d (rowToPoint q d hq a) (rowToPoint q d hq b)) → p5CheckTorus q d pts = true",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    }
+  ],
+  "files": ["lq-p5-w15.lean", "compile.log", "axioms.log", "README.md"],
+  "scripts": [],
+  "outputs": ["compile.log", "axioms.log"],
+  "falsifier": "A list pts with p5CheckTorus q d pts = true but no S : List (TorusPoint q d) satisfying p5TorusPacking q d S ∧ S.length = pts.length would refute soundness; the kernel-checked theorem rules this out. Incompleteness for ill-formed rows (bad length/out-of-range entries) or q=0 is expected and not claimed; #eval outputs are runtime sanity checks, not proofs.",
+  "closed_buckets_avoided": "N/A — lower-bound formalization, no upper-bound bucket used",
+  "blockers": []
+}

@@ -1,0 +1,68 @@
+{
+  "agent": "lq-p3-w13",
+  "pod": "pod3_d6_support",
+  "claim": "Restricted full-pool blocker-count exchange MILP around d=6 M=1120: pools P_k (outside vertices with <=k blockers) for k=1..4 built (sizes 238, 1751, 6376, 16534). Exact HiGHS proof: no exchange improves M=1120 using P_1 or P_2 (target>1120 model infeasible; warm-started plain objective optimum 0 with dual bound 0). k=3 (7496 vars) timed out at 60s with no incumbent or dual bound; k=4 pool constructed but MILP not run before wrap-up. No M>1120 witness found; M=1120 remains the best size.",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "d6lib.py",
+    "step1_pool_stats.py",
+    "step2_exchange_milp.py",
+    "step3_highspy_warmstart.py"
+  ],
+  "outputs": [
+    "pool_stats.json",
+    "milp_summary.json",
+    "milp_dropcap_k3.json",
+    "milp_dropcap_k3_cap2.json",
+    "highspy_plain_summary.json"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "d6lib.py",
+    "step1_pool_stats.py",
+    "step2_exchange_milp.py",
+    "step3_highspy_warmstart.py",
+    "pool_stats.json",
+    "milp_summary.json",
+    "milp_dropcap_k3.json",
+    "milp_dropcap_k3_cap2.json",
+    "highspy_plain_summary.json"
+  ],
+  "falsifier": "Any claimed exchange >1120 inside P_k is refuted/confirmed by step2_exchange_milp.py: reconstruct S' = (S minus dropped) union added and run d6lib.verify_two_methods (packed 7^6 bitset closed-neighbourhood count + direct cyclic Chebyshev pairwise). P_1 and P_2 are certified infeasible for target >1120; k=3,k=4 are open.",
+  "closed_bucket_check": {
+    "closest_buckets": [16, 26],
+    "why_not_closed": "Constructive discrete lower-bound witness search (exact integer independent set exchange in Z7^6). No classical upper-bound bucket is revived; only exact finite MILP subproblem bounds and honest time-limited statuses are reported."
+  },
+  "witnesses": [],
+  "witness_note": "No M>1120 independent set was found. Base common/base/witness_d6_M1120.json re-verified by both exact methods (0 violations / 0 conflicts). The shared verifier hook checks/verify_lower_and_quantum.py --witness PATH is wired in step2_exchange_milp.py but was not triggered because no improving incumbent exists.",
+  "exact_results": {
+    "base_M": 1120,
+    "base_reverified_two_methods": true,
+    "blocker_count_outside_sum": 816480,
+    "blocker_count_outside_histogram": {"0": 0, "1": 238, "2": 1513, "3": 4625, "4": 10158, "5": 15156, "6": 19122, "7": 19910, "8": 16855, "9": 12353, "10": 7992, "11": 4506, ">=12": 4101},
+    "pools": {
+      "k1": {"pool_size": 238, "S_pool_edges": 238, "pool_pool_edges": 106, "vars": 1358, "target_status": "infeasible (HiGHS Status 8)", "solve_seconds": 0.09, "dual_bound": null, "plain_warmstart_status": "Optimal", "plain_incumbent_objective": 0.0, "plain_dual_bound": 0.0, "plain_gap": 0.0, "plain_nodes": 0, "plain_solve_seconds": 0.1},
+      "k2": {"pool_size": 1751, "S_pool_edges": 3264, "pool_pool_edges": 5410, "vars": 2871, "target_status": "infeasible (HiGHS Status 8)", "solve_seconds": 5.33, "dual_bound": null, "plain_warmstart_status": "Optimal", "plain_incumbent_objective": 0.0, "plain_dual_bound": 0.0, "plain_gap": 0.0, "plain_nodes": 1, "plain_solve_seconds": 2.81},
+      "k3": {"pool_size": 6376, "S_pool_edges": 17139, "pool_pool_edges": 95407, "vars": 7496, "time_limit": 60.0, "target_status": "time limit reached (HiGHS Status 13), primal none", "solve_seconds": 71.75, "incumbent": null, "dual_bound": null},
+      "k4": {"pool_size": 16534, "S_pool_edges": 57771, "pool_pool_edges": 689553, "vars": 17654, "status": "not run before wrap-up; pool stats only"}
+    },
+    "drop_capped": {
+      "k3_cap2": {"pool_used": 1751, "time_limit": 20.0, "first_run_status": "infeasible in 17.0s (captured job log)", "repeat_run_file_status": "time limit reached in 21.66s, primal none", "note": "logically implied by exact k=2 infeasibility"},
+      "k3_cap3": {"pool_used": 6376, "time_limit": 20.0, "status": "time limit reached", "measured_solve_seconds": 610.9, "note": "HiGHS overran requested 20s time limit during presolve/root; no incumbent or dual bound"}
+    },
+    "best_M": 1120,
+    "threshold_d6_for_certified_baseline": 1198,
+    "beats_certified_baseline": false,
+    "any_M_gt_1120_witness": false
+  },
+  "kill_records": [
+    {
+      "id": "pool-k1-k2-no-improvement",
+      "what": "Exchange maintaining S minus dropped plus added with additions restricted to outside vertices of blocker count <=2",
+      "result": "exactly infeasible for new M >= 1121 (HiGHS status Infeasible; warm-started plain optimum 0, dual bound 0)",
+      "files": ["milp_summary.json", "highspy_plain_summary.json"]
+    }
+  ],
+  "blockers": "Hard wrap-up stopped MILP runs: k=3 target-constrained model (7496 vars, 17,139 blocker rows, 95,407 pool edges) reached 60s time limit with no incumbent/dual bound; k=4 model built (16,534 vars, 689,553 pool edges) but not solved. One k=3 drop-cap run overran requested 20s limit to 610.9s (recorded). No M>1120 witness exists."
+}

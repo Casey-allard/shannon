@@ -1,0 +1,317 @@
+{
+  "meta": {
+    "spec_id": "npa-audit-spec-w10-v1",
+    "task": "w10",
+    "agent": "lq-p6-w10",
+    "pod": "pod6_verifier",
+    "campaign": "2026-12-21_144agent-lower-and-quantum-breakthrough",
+    "date": "2026-12-20",
+    "scope": "specification only; no upper/lower bound proved here; no checks/verify_lower_and_quantum.py edit",
+    "companion_markdown": "NPA_AUDIT_SPEC.md",
+    "sources_read": [
+      "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/COMMON_BRIEF.md",
+      "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/TARGETS.md",
+      "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/WITNESS_FORMAT.md",
+      "research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/checks/README.md",
+      "research/01_spectral_and_upper_atlas/MASTER_OBSTRUCTION_MAP_2026-12-20.md (Buckets 1-37)",
+      "research/08_open_exploration/2026-12-20_alpha-star-c7-sq-close/checks/npa2_sdp.py",
+      "research/08_open_exploration/2026-12-20_alpha-star-c7-sq-close/checks/npa2_verify.py",
+      "research/08_open_exploration/2026-12-20_alpha-star-c7-sq-close/notes/npa2_sdp.md",
+      "research/08_open_exploration/2026-12-20_alpha-star-c7-sq-close/notes/npa2_verify.md",
+      "research/08_open_exploration/2026-12-20_alpha-star-c7-sq-close/README.md",
+      "research/08_open_exploration/2026-12-20_alpha-star-c7-sq/checks/npa_probe.py",
+      "research/08_open_exploration/2026-12-20_alpha-star-c7-sq/checks/povm_search.py",
+      "research/08_open_exploration/2026-12-20_alpha-star-c7-sq/notes/npa_audit.md",
+      "research/08_open_exploration/2026-12-20_alpha-star-c7-sq/notes/povm_search.md",
+      "research/08_open_exploration/2026-12-20_alpha-star-c7-sq/README.md",
+      "research/08_open_exploration/2026-12-20_alpha-star-c7-sq/results/npa_probe.json",
+      "research/08_open_exploration/2026-12-20_alpha-star-c7-sq-close/results/npa2_sdp.json",
+      "research/08_open_exploration/2026-12-20_alpha-star-c7-sq-close/results/npa2_verify.json"
+    ]
+  },
+  "definitions": {
+    "alpha_star_clmw": "max m such that there exist finite d, H>=0, A_{i,u}>=0 (i=1..m, u in V), Tr H=1, sum_u A_{i,u}=H for all i, and A_{i,u} A_{j,v}=0 for i!=j and u confusable v (u=v or u~v).",
+    "confusability": "C7 strong C7 on V=Z7^2; u,v confusable iff cyclic Chebyshev distance <=1; closed neighbourhood size 9; ordered confusable pairs=49*9=441; unordered edges=196.",
+    "trace_normalization": "tau(X)=Tr(X)/d, tau(1)=1; p=tau(A_a); N*p=tau(H)=1/d<=1; a real protocol has p=1/(49*d) for an integer d>=1, so p>0 but can be arbitrarily small as d grows.",
+    "graph": {
+      "N": 49,
+      "vertices": "Z7^2",
+      "closed_neighbourhood_size": 9,
+      "ordered_confusable_pairs": 441,
+      "edges": 196,
+      "aut_order": 392,
+      "point_stabilizer": "D4 order 8",
+      "d4_multiplicities": {"A1": 10, "A2": 3, "B1": 6, "B2": 6, "E": 12},
+      "d4_dim_check": "10+3+6+6+2*12=49",
+      "pair_orbit_reps": ["(0,0)", "(0,1)", "(0,2)", "(0,3)", "(1,1)", "(1,2)", "(1,3)", "(2,2)", "(2,3)", "(3,3)"],
+      "pair_orbit_counts": [1, 4, 4, 4, 4, 8, 8, 4, 8, 4],
+      "closed_pair_orbits": ["(0,0)", "(0,1)", "(1,1)"]
+    }
+  },
+  "existing_structure": {
+    "degree2_level1": {
+      "monomial_basis": "{1} union {A_a}",
+      "full_moment_dim_m11": 540,
+      "symmetry_group": "S_m x Aut(G) (Aut order 392)",
+      "reduced_variables": 21,
+      "variables": ["p", "a_0..a_9", "b_0..b_9"],
+      "psd_blocks": {"trivial": 50, "standard_copies": "m-1 copies of 49"},
+      "homogeneous_normalization_S_eq_1_allowed": true,
+      "threshold_m_rel": 11.006915699018135,
+      "threshold_matches_theta_C7_sq": true,
+      "explicit_m11_feasible": true,
+      "conclusion": "degree-2 relaxation does not exclude m=11; bound is theta(C7)^2 > 11",
+      "dual_certificate_present": false
+    },
+    "degree3_npa2": {
+      "monomial_basis": "{1} union {A_a}",
+      "localizing_matrix": "L_{a0}[b,c]=tau(A_b A_{a0} A_c), a0=(message 0, vertex 0), full size 540x540 complex Hermitian at m=11",
+      "third_moment_real_params": 371,
+      "third_moment_family_counts": {"same": 109, "two_equal": 208, "all_distinct": 54},
+      "level1_params": 21,
+      "parameter_slots": 392,
+      "fixed_b_closed_slots": 3,
+      "free_slots_after_b_closed": 389,
+      "linear_equality_rank_total": 27,
+      "equality_rank_split": "3 (b closed) + 1 (S_a=S_b) + 23 (third-moment sum identities)",
+      "sum_identity_rows_in_script": 50,
+      "sum_identity_rank_in_script": 24,
+      "vertex_triple_orbits_Aut": 325,
+      "cyclic_orbits_Aut_x_C3": 109,
+      "reversal_fixed_per_family": 37,
+      "zero_product_killed_orbits": {"two_equal": 117, "all_distinct": 55},
+      "d4_multiplicities": [10, 3, 6, 6, 12],
+      "localizing_block_orders_trivial_std_pairs": {"A1": [21, 10], "A2": [6, 3], "B1": [12, 6], "B2": [12, 6], "E": [24, 12]},
+      "localizing_block_sizes_reported_order": [21, 10, 6, 3, 12, 6, 12, 6, 24, 12],
+      "localizing_block_total_order": 112,
+      "m2_blocks": [50, 49],
+      "normalization_rules": [
+        "M_00=1; p and S remain free; NO partial rescaling S=1 or p=1/49 WLOG at degree>=3",
+        "p>=0; N*p<=1",
+        "a_r>=0; b_r>=0; b_r=0 on the three closed pair orbits",
+        "S_a=sum_r n_r a_r = S_b=sum_r n_r b_r = S",
+        "S<=p from N*S=tau(H^2)<=tau(H)=N*p using 0<=H<=I",
+        "a_0<=S; a_r<=S; b_r<=S from tau(A_a A_b)<=tau(H A_b)=S"
+      ],
+      "solver_results": {
+        "m10": {"solver": "CLARABEL", "status": "optimal_inaccurate", "p": 0.02040816326787014, "interpretation": "calibration feasible near 1/49; necessary numerical check"},
+        "m11_unscaled_CLARABEL_max_p": {"status": "SolverError / NumericalError", "interpretation": "NOT an infeasibility certificate"},
+        "m11_SCS_fixed_p_0.0005": {"status": "optimal", "min_block_eig": -1.9203529896092504e-09, "sum_residual": 3.82380001753e-13, "interpretation": "near-feasible pseudo-moment only; negative eigenvalue means not exact feasible; not a code"},
+        "m11_SCS_fixed_p_0.001": {"min_block_eig": -1.5273637837772818e-08, "sum_residual": 1.6532206308680734e-12},
+        "m11_CLARABEL_scaled_fixed_p_0.001": {"status": "optimal_inaccurate", "min_block_eig": -1.09e-06}
+      },
+      "existing_verifier": {"checks_total": 38, "pass": 38, "fail": 0, "scope": "structural reduction + primal witness audit", "probative_for_exclusion": false},
+      "dual_certificate_present": false,
+      "dual_extraction_in_scripts": "none: dual_value never extracted or verified; only primal values and residuals stored",
+      "clique_localizer_redundancy": "For clique Q and B=A_i(Q)=sum_{u in Q}A_i^u, L_B=sum_{u in Q}L_{A_i^u} is a sum of site localizers; L_{H-B} is the complementary sum; A_i(Q)A_j(Q)=0 is a sum of imposed zero products. No new independent PSD constraint at degree 3. A genuinely new clique constraint needs degree-4 moments / quadratic PSD localizers."
+    }
+  },
+  "degree4_claim_contract": {
+    "declaration_required": true,
+    "note": "The exact degree-4 truncation is not fixed by the prior repository; the producer manifest must state it explicitly and the verifier must reconstruct from that declaration. No 'degree-4' claim may reuse degree-3 constraints under a new name.",
+    "required_manifest_fields": [
+      {"key": "hierarchy.degree", "type": "integer == 4", "why": "must actually include fourth-moment coordinates / new PSD blocks"},
+      {"key": "hierarchy.monomial_basis", "type": "list of words/exponents with site/message labels", "why": "verifier reconstructs moment matrix and localizer bases"},
+      {"key": "hierarchy.psd_blocks", "type": "list: name, size, formula, localizer polynomial P (with coefficients), monomial basis, C_k and A_{k,i} exact", "why": "every conic constraint must be checkable"},
+      {"key": "hierarchy.linear_equalties", "type": "rows E, rhs, exact derivation tag", "why": "sum identities, zero products, b_closed=0, cyclic/Hermiticity relations"},
+      {"key": "hierarchy.linear_inequalities", "type": "rows G, rhs, exact derivation tag", "why": "p>=0, 1-Np>=0, S-p>=0, S-a_r>=0, S-b_r>=0, any valid degree-4 bounds"},
+      {"key": "m", "type": "11 for exclusion; 10 plus true protocol moment data for calibration", "why": "exclude 11 and validate relaxation on known codes"},
+      {"key": "graph", "type": "explicit vertices, confusability mask, message count", "why": "avoid convention errors (confusable vs nonconfusable, transpose)"},
+      {"key": "symmetry", "type": "group, action on sites/words, orbit counts, block bases/multiplicities, reconstruction residuals", "why": "reduction soundness"},
+      {"key": "normalization", "type": "tau, M_00=1, p/S free status, any scaling", "why": "avoid invalid partial scaling"},
+      {"key": "validity_proof", "type": "written derivation (and/or Lean) that every CLMW protocol yields a feasible point", "why": "NPA upper bound is only valid for a sound relaxation"},
+      {"key": "calibration_protocols", "type": "exact moments of known valid protocols accepted by the constraints", "why": "detect over-strengthening/invalid constraints"},
+      {"key": "solver_report", "type": "CLARABEL required: status, settings, iterations, primal/dual objectives, raw residuals, per-block min eigs, raw log, scaled and unscaled", "why": "CLARABEL is required; SCS-only rejected; statuses non-probative"},
+      {"key": "dual_certificate", "type": "explicit Y_k >= 0, multipliers, exact rational/algebraic or interval entries, PSD proof, stationarity rows, objective h", "why": "only route to a proof-grade upper claim"},
+      {"key": "clique_localizers", "type": "for each declared '2x2 clique localizer': Q vertices, localizer polynomial, monomial basis, degree of entries, non-redundancy proof", "why": "linear clique sums are redundant; quadratic localizers must be PSD and degree 4"},
+      {"key": "scripts_and_hashes", "type": "runnable scripts, output JSON, array shape/dtype/SHA-256, exact interpreter/environment", "why": "reproducibility and provenance"}
+    ],
+    "validity_obligations": [
+      "Every PSD block is a moment/localizing Gram matrix tau(m_b^dagger P m_c) for a polynomial P that is PSD for every CLMW tuple (e.g. sums of A_{i,u}, H-A_{i,u}, sums of squares S^dagger S of degree-1 operators such as clique sums).",
+      "Every equality follows from sum_u A_{i,u}=H, zero products (multiplied by arbitrary monomials), traciality tau(XY)=tau(YX), Hermiticity, and PSD-site facts; zero-product trace kills only cyclic-adjacent positions.",
+      "Every inequality follows from 0<=A_{i,u}<=H<=I and tau(1)=1; do not add scalar-H, projectivity, commutation, or partial scalings without proof.",
+      "Symmetry reduction only averages over a finite group (S_m x Aut(G) at minimum); any extra restriction needs a proof or is flagged invalid.",
+      "Known true protocols satisfy all declared constraints (exact moment check) and the m=10 SDP is feasible; otherwise reject the relaxation."
+    ],
+    "forbidden_constraints_without_separate_proof": [
+      "S=1 or p=1/49 WLOG rescaling at degree >=3",
+      "H=I/d (scalar H), S=N*p^2",
+      "A_{i,u}^2=A_{i,u} projectivity, commutation, A_{i,u}A_{i,v}=0 for non-confusable pairs",
+      "T_{abc}=0 for a merely non-adjacent zero pair; forcing all moments real/nonnegative",
+      "Projective NPA-(1+AB) / alpha_q constraints as alpha* constraints",
+      "Any 'clique localizer' that is only a sum of site localizers presented as a new constraint"
+    ],
+    "required_psd_proof_forms": [
+      "Exact rational/algebraic Gram factor Y=L^* L (or Y=L L^T for real symmetric) verified in exact arithmetic",
+      "Exact symmetric/Hermitian congruence or LDL^T with all pivots nonnegative (with exact pivot/sign rules)",
+      "Exact characteristic polynomial plus Sturm/isolating rational intervals proving all eigenvalues >=0",
+      "Rigorous interval enclosure of the block entries and a certified eigenvalue lower bound with margin > interval error (boundary optimum requires exact rationalization)"
+    ]
+  },
+  "dual_convention": {
+    "plus_block_convention": "B_k(x) = C_k + sum_i x_i A_{k,i} >= 0 (same convention as existing npa2_sdp.py)",
+    "primal": "max c^T x s.t. B_k(x)>=0, E x=0, G x>=0; for exclusion c=e_p",
+    "dual_variables": "Y_k >= 0, lambda free, mu >= 0",
+    "dual_stationarity": "sum_k <Y_k, A_{k,i}> + (lambda^T E)_i + (mu^T G)_i = -c_i for all i",
+    "dual_upper_bound": "h = sum_k <Y_k, C_k>; for every primal-feasible x, c^T x <= h",
+    "alternative_minus_block_convention": "if blocks are written C_k - sum_i x_i A_{k,i} >=0, stationarity sign flips to +c_i",
+    "clarabel_cvxpy_empirical": "CVXPY dual_value on expr>>0 with expr=C+xA returned Y>=0 with <Y,A>=-c (not +c) and <Y,C>=1 >= p*=1 in toy max-p SDP",
+    "exclusion_condition": "For max p at m=11, exact dual-feasible (Y,lambda,mu) with h=0 exactly proves p<=0; since p>=0, p_max=0; no true code (which has p=1/(49d)>0) can exist. h<0 is impossible because x=0 is feasible.",
+    "farkas_slice_warning": "A Farkas certificate for a slice p>=epsilon only proves p_max<epsilon; true codes have p=1/(49d) with unbounded integer d, so no fixed epsilon>0 excludes all protocols. Only exact p_max=0 (or an independent bound on d) proves alpha*<=10.",
+    "gap_sign": "For max, primal objective p* and dual upper bound h must satisfy h-p* >=0 within rigorous error bounds; a negative gap is a bug, not a stronger bound."
+  },
+  "upper_claim_requirements": {
+    "claim": "alpha*(C7 strong C7) <= 10 (hence =10 with known classical 10-code lower bound)",
+    "logic": "exclude m=11 at the degree-4 NPA level; m>=11 would restrict to an 11-message protocol",
+    "required_check_ids": ["U1", "U2", "U3", "U4", "U5", "U6", "U7"],
+    "minimum_acceptable_proof_status": "computer-assisted (exact arithmetic) only if exact/interval dual certificate and relaxation validity are independently verified; otherwise numerical"
+  },
+  "lower_claim_requirements": {
+    "claim": "alpha*(C7 strong C7) >= 11 (hence =11 with theta upper bound)",
+    "required_check_ids": ["L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8"],
+    "accepted_forms": [
+      "CLMW operator: H>=0, Tr H=1, A_{i,u}=rho_i^u>=0, sum_u A_{i,u}=H, A_{i,u}A_{j,v}=0 for i!=j and u confusable v",
+      "Frame/rank-one: vectors w_i^u in C^r, rho=sum_u w_i^u(w_i^u)^dagger independent of i, Tr rho=1, (w_i^u)^dagger w_j^v=0 for i!=j and u confusable v, beta_i^u=w_i^u(w_i^u)^dagger",
+      "Schmidt/POVM: rho=diag(lambda)>0, sum lambda=1, A_i^u>=0, sum_u A_i^u=I_r, A_i^u rho A_j^v=0 (equivalent beta_i^u beta_j^v=0) for i!=j and u confusable v"
+    ]
+  },
+  "checks": [
+    {"id": "A1", "category": "existing_baseline", "title": "graph/confusability definition", "kind": "structural", "probative": false, "required": true, "criterion": "V=Z7^2, N=49, closed neighbourhood 9, ordered confusable pairs 441, edges 196; verify with explicit mask"},
+    {"id": "A2", "category": "existing_baseline", "title": "Aut(G)=392 and D4 multiplicities", "kind": "structural", "probative": false, "required": true, "criterion": "Aut order 392; D4 order 8; multiplicities (10,3,6,6,12); sum check 10+3+6+6+2*12=49"},
+    {"id": "A3", "category": "existing_baseline", "title": "level-1 counts and blocks", "kind": "structural", "probative": false, "required": true, "criterion": "full dim 540 at m=11; 21 vars; blocks 50 and m-1 copies 49; 10 pair orbits with counts [1,4,4,4,4,8,8,4,8,4]"},
+    {"id": "A4", "category": "existing_baseline", "title": "level-1 threshold theta^2 > 11", "kind": "numerical", "probative": false, "required": true, "criterion": "m_rel=11.006915699...>11; explicit full 540x540 moment matrix feasible at m=11; level 1 cannot exclude m=11"},
+    {"id": "A5", "category": "existing_baseline", "title": "degree-3 orbit/parameter counts", "kind": "structural", "probative": false, "required": true, "criterion": "325 triple orbits; 109 cyclic; 37 reversal-fixed per family; zero kills 117 and 55; 109+208+54=371; 371+21=392 slots; 389 free after b_closed"},
+    {"id": "A6", "category": "existing_baseline", "title": "degree-3 ten localizing blocks and reconstruction", "kind": "structural", "probative": false, "required": true, "criterion": "orders 21,10,6,3,12,6,12,6,24,12 total 112; M2 blocks 50,49; full-m vs reduced spectrum match at m=2,3,11; B1/B2 label swaps handled"},
+    {"id": "A7", "category": "existing_baseline", "title": "degree-3 m=10 calibration", "kind": "numerical", "probative": false, "required": true, "criterion": "CLARABEL optimal_inaccurate p~1/49; known classical 10-code exists; calibration only"},
+    {"id": "A8", "category": "existing_baseline", "title": "degree-3 m=11 is NOT a certificate", "kind": "numerical", "probative": false, "required": true, "criterion": "CLARABEL SolverError/NumericalError; SCS p=0.0005 near-feasible min eig -1.92e-9; not exact PSD and not a code; no dual certificate stored"},
+    {"id": "A9", "category": "existing_baseline", "title": "clique localizer redundancy at degree 3", "kind": "structural", "probative": false, "required": true, "criterion": "L_{A_i(Q)}=sum_{u in Q}L_{A_i^u}; L_{H-B} complementary sum; A_i(Q)A_j(Q)=0 sum of zero products; no new degree-3 PSD constraint"},
+    {"id": "B1", "category": "degree4_manifest", "title": "hierarchy declared with degree 4", "kind": "structural", "probative": false, "required": true, "criterion": "manifest fixes moment basis, PSD blocks, localizers, equalities, inequalities, normalization; truly includes fourth-moment coordinates"},
+    {"id": "B2", "category": "degree4_manifest", "title": "graph and messages explicit", "kind": "structural", "probative": false, "required": true, "criterion": "m=11 exclusion case; vertices/mask/order listed; calibration m=10 and true protocols supplied"},
+    {"id": "B3", "category": "degree4_manifest", "title": "all PSD blocks as exact affine data", "kind": "structural", "probative": false, "required": true, "criterion": "each block name,size,C_k,A_{k,i},Hermitian coefficients and basis ordering provided; reduced blocks plus full reconstruction at small m"},
+    {"id": "B4", "category": "degree4_manifest", "title": "validity derivation from CLMW axioms", "kind": "logic", "probative": true, "required": true, "criterion": "written derivation (or Lean) that every true protocol satisfies every equality, inequality, PSD block; no invalid strengthening"},
+    {"id": "B5", "category": "degree4_manifest", "title": "no forbidden/projective/scalar-H constraints", "kind": "structural", "probative": true, "required": true, "criterion": "no S=1 or p=1/49 WLOG; no H=I/d, S=Np^2, projectivity, commutation, or non-confusable zero products unless separately proved"},
+    {"id": "B6", "category": "degree4_manifest", "title": "calibration on true protocols", "kind": "numerical", "probative": false, "required": true, "criterion": "declared constraints accept exact moments of at least classical 10-code and a projective quantum state; any failure is an invalidity witness"},
+    {"id": "B7", "category": "degree4_manifest", "title": "symmetry reduction completeness", "kind": "structural", "probative": false, "required": true, "criterion": "group, action on words, orbit counts, multiplicities, block bases, reconstruction residuals; m=2,3 full-spectrum match; m=11 block/full match and off-block leakage"},
+    {"id": "B8", "category": "degree4_manifest", "title": "normalization and scaling disclosed", "kind": "structural", "probative": false, "required": true, "criterion": "tau=Tr/d, M_00=1, p,S free at degree>=3; list all scalar bounds; report scaled and unscaled residuals"},
+    {"id": "B9", "category": "degree4_manifest", "title": "clique localizer non-redundancy", "kind": "structural", "probative": false, "required": true, "criterion": "if declared: Q is a clique; localizer polynomial is genuinely PSD degree-2 (e.g. sum of squares/square of clique sum) or basis extended; involves fourth moments; not merely sum of site localizers"},
+    {"id": "B10", "category": "degree4_manifest", "title": "CLARABEL run recorded", "kind": "numerical", "probative": false, "required": true, "criterion": "CLARABEL status, settings, iterations, primal/dual objectives, residuals, per-block min eigs, raw log; SCS-only rejected; solver failure is not certificate"},
+    {"id": "B11", "category": "degree4_manifest", "title": "reproducibility/provenance", "kind": "structural", "probative": false, "required": true, "criterion": "runnable script under mandated interpreter/env; deterministic; hashes for arrays; outputs/hashes; no __pycache__/binaries; all artifacts in producer's dir; no shared producer/verifier code"},
+    {"id": "B12", "category": "degree4_manifest", "title": "m=10 feasibility sanity", "kind": "numerical", "probative": false, "required": true, "criterion": "degree-4 SDP at m=10 feasible numerically or explicitly; failure suggests over-strengthening"},
+    {"id": "U1", "category": "upper_claim", "title": "relaxation validity proof", "kind": "logic", "probative": true, "required": true, "criterion": "every true CLMW protocol maps to a feasible point of the declared degree-4 SDP; independently audited"},
+    {"id": "U2", "category": "upper_claim", "title": "m=11 exclusion certificate", "kind": "exact", "probative": true, "required": true, "criterion": "exact rational/algebraic or rigorous interval dual-feasible certificate with h=0 proving p_max=0; independent reconstruction; not merely CLARABEL status"},
+    {"id": "U3", "category": "upper_claim", "title": "dual PSD/stationarity/sign receipts", "kind": "exact", "probative": true, "required": true, "criterion": "per-block Y_k>=0 exact/interval; multipliers sign; stationarity = -c for plus convention; objective h=0; gap h-p*>=0; raw residual norms and exact objective identity"},
+    {"id": "U4", "category": "upper_claim", "title": "reduction soundness for dual", "kind": "structural", "probative": true, "required": true, "criterion": "symmetric reduction complete; full-vs-reduced match at m=2,3 and m=11 random feasible point; no unjustified quotient or invalid constraint"},
+    {"id": "U5", "category": "upper_claim", "title": "calibration", "kind": "numerical", "probative": false, "required": true, "criterion": "m=10 feasible and true-protocol moments accepted; classical/quantum sanity tests pass"},
+    {"id": "U6", "category": "upper_claim", "title": "negative controls/self-tests", "kind": "structural", "probative": false, "required": true, "criterion": "verifier rejects wrong dual sign, negative dual eigenvalue, perturbed stationarity, SCS-only, invalid over-constraining constraint"},
+    {"id": "U7", "category": "upper_claim", "title": "combine with classical 10-code lower bound", "kind": "logic", "probative": true, "required": true, "criterion": "alpha*>=10 via explicit classical independent set; alpha*<=10 from U1-U4 gives alpha*=10; status downgraded to numerical if exact receipts absent"},
+    {"id": "L1", "category": "lower_claim", "title": "explicit m=11, graph mask, messages", "kind": "structural", "probative": true, "required": true, "criterion": "m=11; 49 vertices in Z7^2; confusability mask 441 ordered pairs/196 edges; message labels; no graph orientation error"},
+    {"id": "L2", "category": "lower_claim", "title": "explicit data storage exact", "kind": "structural", "probative": true, "required": true, "criterion": "entries rational/integer strings or .npy/.npz with dtype/shape/SHA-256; exact reconstruction; no float-only coordinates for proof claim"},
+    {"id": "L3", "category": "lower_claim", "title": "dimensions, PSD, normalization and sums", "kind": "exact", "probative": true, "required": true, "criterion": "finite d or r; rho>=0; Tr rho=1; beta_i^u>=0; sum_u beta_i^u=rho exactly for every message i"},
+    {"id": "L4", "category": "lower_claim", "title": "PSD of every effect", "kind": "exact", "probative": true, "required": true, "criterion": "exact Gram/LDL or rigorous interval; rank-one frame form automatic; floats not proof"},
+    {"id": "L5", "category": "lower_claim", "title": "zero products for all confusable pairs", "kind": "exact", "probative": true, "required": true, "criterion": "beta_i^u beta_j^v=0 (equivalently inner products (w_i^u)^dagger w_j^v=0) for every i!=j and every u=v or u~v; 441 confusable ordered pairs per ordered message pair; no orthogonality required same-message/nonconfusable"},
+    {"id": "L6", "category": "lower_claim", "title": "exact vs numerical residual", "kind": "exact", "probative": true, "required": true, "criterion": "exact arithmetic gives proof-grade computer-assisted claim; float residual <1e-12 is numerical only"},
+    {"id": "L7", "category": "lower_claim", "title": "independent verifier and run log", "kind": "structural", "probative": false, "required": true, "criterion": "separate script reconstructs from raw arrays; deterministic run; no reliance on producer residual claims"},
+    {"id": "L8", "category": "lower_claim", "title": "upper alpha*<=11 reference", "kind": "exact", "probative": true, "required": true, "criterion": "Beigi alpha*<=theta and rigorous theta(C7)^2=11.006915699...<12 (exact/algebraic/interval); conclude alpha*=11 from explicit 11-code"}
+  ],
+  "evidence_classification": {
+    "necessary_but_non_probative": [
+      "CLARABEL status optimal/optimal_inaccurate/infeasible, iteration counts, gap estimates",
+      "unscaled and column-scaled primal residuals, equality max residuals, per-block min eigenvalues",
+      "SCS fixed-p near-feasible point (min eig -1.92e-9) and any SCS confirmation",
+      "floating dual objective ~0 and floating dual min eigenvalues >= -tol",
+      "m=10 numerical feasibility calibration",
+      "m=11 numerical feasibility/near-feasibility of the relaxation",
+      "numerical POVM/frame search orthogonality residual <1e-12 without exact arithmetic",
+      "float bisection thresholds for m_rel or SDP bound",
+      "written prose claims without runnable checked certificate"
+    ],
+    "probative_if_verified": [
+      "exact rational/algebraic dual certificate: Y_k>=0 by exact Gram/LDL/eigen proof, stationarity exact, multipliers cone signs, objective h=0 for p_max=0",
+      "rigorous interval enclosure with certified error bound strictly below margins and exact rationalization at boundary h=0",
+      "written derivation or Lean proof that every CLMW tuple yields a feasible point of the declared degree-4 SDP, independently audited",
+      "exact rational/algebraic 11-message POVM/frame witness: rho>=0 Tr=1, sums equal rho, exact zero products for every i!=j and confusable u,v",
+      "exact check that the declared relaxation accepts true protocols and rejects none (validity)",
+      "Beigi theta bound plus rigorous exact/algebraic interval proof theta(C7)^2<12 for alpha*<=11"
+    ]
+  },
+  "traps": [
+    {"id": "T1", "title": "SCS-only / residual overshoot", "detail": "SCS status optimal is not exact feasibility; degree-3 p=0.0005 has min block eig -1.92e-9 passing a chosen 1e-8 tolerance. Map p6_w03: SCS reported optimal on 12 infeasible fixed-t duals; CLARABEL and SCS both returned optimal on infeasible LMIs under 1e-3..1e-6 scale disparity. Tolerance is not proof."},
+    {"id": "T2", "title": "solver failure != infeasibility", "detail": "CLARABEL NumericalError/SolverError at degree-3 m=11 and optimal_inaccurate at m=10 are not certificates."},
+    {"id": "T3", "title": "dual sign / objective direction", "detail": "For plus-convention blocks C+sum x_i A_i >=0, upper-bound dual stationarity uses -c_i and h=sum<Y_k,C_k>. Toy CLARABEL check returned <Y,A>=-1, <Y,C>=1 for max p*=1. Using +c_i reverses direction; negative dual objective contradicts the feasible p=0 point."},
+    {"id": "T4", "title": "normalization / partial rescaling", "detail": "At degree>=3 the localizing/moment system mixes degrees; S=1 or p=1/49 is NOT WLOG. Keep p,S free; use M_00=1, Np<=1, S_a=S_b, S<=p, a_r,b_r<=S; true p=1/(49d) for integer d>=1 unbounded, so excluding p>=eps alone excludes no large-d code."},
+    {"id": "T5", "title": "residual tolerance / conditioning", "detail": "Record raw absolute and relative residuals and scales; compare reduced blocks with full unreduced matrices at m=2,3,11; check Hermiticity/imaginary part/off-block leakage; solver tolerance can falsely certify infeasible LMIs under poor scaling."},
+    {"id": "T6", "title": "symmetry block label swap / multiplicity", "detail": "D4 B1/B2 labels can be interchanged across implementations; E is 2-dimensional; multiplicities must sum to 10+3+6+6+2*12=49; degree-3 blocks [21,10,6,3,12,6,12,6,24,12] sum 112. Verify by spectra/reconstruction, not names."},
+    {"id": "T7", "title": "clique localizer redundancy", "detail": "Linear clique sum L_{sum_{u in Q}A_i^u} = sum L_{A_i^u} is already covered at any level. Degree-4 new constraints require genuinely quadratic PSD localizers (squares/sums of squares of degree-1 sums such as B_Q^2 or (H-B_Q)^2, B_Q=sum_{u in Q}A_i^u) or extended monomial basis; verify fourth-moment content and non-redundancy. At degree 3 clique localizers add nothing."},
+    {"id": "T8", "title": "complex moment reality and zero-product placement", "detail": "Third/fourth moments are complex in general; only reversal-fixed orbits are real; impose trace cyclic rotation and conjugate-transpose Hermiticity. A zero product kills trace moments only when the pair is cyclically adjacent; a non-adjacent zero pair does not force zero. Do not assume all 4th moments nonnegative."},
+    {"id": "T9", "title": "state-weighted vs single-POVM orthogonality / transpose", "detail": "In the lower witness the exact condition is beta_i^u beta_j^v=0 (or A_i^u rho A_j^v=0 in the correctly transposed convention) for different messages and confusable vertices; do not impose orthogonality same-message or on nonconfusable pairs, and do not use the single-vertex POVM condition Tr(rho E_h E_g)=0 as the multi-message definition."},
+    {"id": "T10", "title": "projective / alpha_q confusion", "detail": "alpha_q <= alpha*: projective NPA-(1+AB) or alpha_q=10 does not upper-bound alpha*. Tracial projective numbers are not alpha*. The degree-3 SCS pseudo-moment is not an operator tuple or a code."},
+    {"id": "T11", "title": "level confusion degree 2 vs 3 vs 4", "detail": "Degree-2 threshold theta(C7)^2=11.0069>11 cannot exclude m=11; degree-3 is numerically near-feasible at m=11 (no exclusion); a 'degree-4' claim must include actual fourth-moment variables and new PSD blocks not present at degree 3."},
+    {"id": "T12", "title": "status inflation / provenance", "detail": "A manifest 'proved' without exact certificate is downgraded to numerical; prose-only claims discarded at sync; require runnable scripts/outputs, hashes, exact interpreter/env, no __pycache__/binaries, no Round-1 cross-pod copying, no edit to checks/verify_lower_and_quantum.py."},
+    {"id": "T13", "title": "numeric vs exact PSD boundary", "detail": "At p_max=0 the dual optimum lies on the PSD boundary; zero exact eigenvalues are possible. A negative float min eig -1.9e-9 cannot be rounded to PSD without an exact/interval proof. 'Exact dual-eigenvalue receipt' must mean exact characteristic polynomial + isolating intervals or exact rational Gram/LDL, not numpy eigvalsh on CLARABEL floats."}
+  ],
+  "verifier_interface_recommendation": {
+    "mandatory_environment": "CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error",
+    "suggested_cli": [
+      "checks/verify_lower_and_quantum.py --selftest",
+      "checks/verify_lower_and_quantum.py --quantum <pod4_manifest_dir> --json <out.json>"
+    ],
+    "per_check_output_fields": ["id", "name", "pass", "probative", "kind", "detail", "tolerances", "residuals", "hashes"],
+    "acceptance_upper": "Only if U1-U4 probative checks pass in exact/interval arithmetic and B1-B9 validity checks pass; otherwise status numerical only.",
+    "acceptance_lower": "Only if L1-L8 exact witness checks pass; numeric residual <1e-12 is numerical_witness only.",
+    "selftest_bad_cases": [
+      "wrong dual sign",
+      "one negative eigenvalue in a dual block",
+      "perturbed stationarity row",
+      "SCS-only manifest",
+      "float POVM witness with residual >1e-12 / wrong graph mask / missing zero product",
+      "invalid extra constraint rejecting a known valid protocol",
+      "degree-4 label on a degree-3-only moment basis"
+    ]
+  },
+  "probe_evidence": {
+    "script": "audit_probe.py",
+    "command": "CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error audit_probe.py",
+    "outputs": ["probe_output.json", "probe_run.log"],
+    "summary": {"n_checks": 21, "n_pass": 21, "n_fail": 0},
+    "key_values": {
+      "prior_verifier": {"n_checks": 38, "n_pass": 38, "n_fail": 0},
+      "degree3_npar": 392,
+      "degree3_n_level1": 21,
+      "degree3_n_third_real": 371,
+      "degree3_block_sizes": [21, 10, 6, 3, 12, 6, 12, 6, 24, 12],
+      "degree3_block_sum": 112,
+      "degree3_m10_p": 0.02040816326787014,
+      "degree3_m11_SCS_p0005_min_eig": -1.9203529896092504e-09,
+      "level1_m_star": 11.006915699018135,
+      "graph_N": 49,
+      "graph_closed_nbh": 9,
+      "graph_ordered_confusable": 441,
+      "graph_edges": 196,
+      "d4_fix_counts": [49, 1, 1, 1, 7, 7, 7, 7],
+      "d4_multiplicities": {"A1": 10, "A2": 3, "B1": 6, "B2": 6, "E": 12},
+      "pair_orbits": 10,
+      "pair_orbit_counts": [1, 4, 4, 4, 4, 8, 8, 4, 8, 4],
+      "vertex_triple_orbits": 325,
+      "cyclic_orbits": 109,
+      "reversal_fixed": 37,
+      "zero_two": 117,
+      "zero_dist": 55,
+      "third_nonzero_counts": {"same": 109, "two_equal": 208, "all_distinct": 54},
+      "toy_clarabel": {
+        "primal_p": 0.9999999999712443,
+        "dual_Y": [[0.5000000000055025, -0.4999999999929718], [-0.4999999999929718, 0.5000000000055024]],
+        "trace_YC": 1.000000000011005,
+        "trace_YA": -0.9999999999859436,
+        "Y_min_eig": 1.2530643189768765e-11
+      }
+    }
+  },
+  "blockers": [
+    "No Pod-4 degree-4 manifest exists yet; exact degree-4 moment basis/block sizes must be declared by Pod 4 and independently reconstructed by the verifier.",
+    "Existing prior scripts/results contain no dual certificate and never extract CVXPY dual values; exact rational/interval PSD verification machinery is specified here but not implemented by this task.",
+    "CLARABEL dual outputs are floating point; a proof-grade upper claim needs exact rational/algebraic or rigorous interval certificate with h=0 for p_max=0, which is a nontrivial requirement because the optimum lies on the PSD boundary.",
+    "A fixed-slice Farkas certificate for p>=epsilon cannot exclude protocols with d > 1 (p=1/(49d)); exact p_max=0 or a dimension bound is required.",
+    "No exact 11-message POVM/frame witness was found in prior searches (numerical negative evidence only); an exact rational/algebraic lift remains the lower-claim blocker.",
+    "checks/verify_lower_and_quantum.py is owned by the lead; this agent did not edit it."
+  ]
+}

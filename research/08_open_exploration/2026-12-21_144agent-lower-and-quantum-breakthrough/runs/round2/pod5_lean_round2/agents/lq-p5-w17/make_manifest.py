@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+import hashlib, importlib.util, json, pathlib, sys
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parents[4]  # .../2026-12-21_144agent-lower-and-quantum-breakthrough
+VER = ROOT / "checks" / "verify_lower_and_quantum.py"
+spec = importlib.util.spec_from_file_location("verifier_v110", VER)
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+src = HERE / "lq-p5-w17.lean"
+text = src.read_text(encoding="utf-8")
+log_text = (HERE / "compile.log").read_text(encoding="utf-8")
+report = mod.parse_print_axioms_report(log_text)
+if report["problems"]:
+    raise SystemExit(f"axiom parse problems: {report['problems']}")
+parsed = report["parsed"]
+hits = mod.lean_static_scan(text)
+if hits:
+    raise SystemExit(f"static scan hits: {hits}")
+imports, issues, src_decls = mod.lean_declarations_and_imports(text)
+if issues:
+    raise SystemExit(f"import issues: {issues}")
+missing = [n for n in parsed if n not in src_decls]
+if missing:
+    raise SystemExit(f"parsed declarations absent from source: {missing}")
+decls = sorted(parsed.keys())
+manifest = {
+  "manifest_kind": "lean_module",
+  "schema": "lean_module/v1.1.0",
+  "claim_id": "pod5r2-lq-p5-w17",
+  "round": 2,
+  "agent": "lq-p5-w17",
+  "files": [{
+     "path": "lq-p5-w17.lean",
+     "sha256": hashlib.sha256(src.read_bytes()).hexdigest(),
+     "declarations": decls,
+  }],
+  "lean": {
+     "version": "4.32.2",
+     "exit_code": 0,
+     "log_path": "compile.log",
+     "command": ["/opt/homebrew/bin/lean", "lq-p5-w17.lean"],
+  },
+  "axioms": {name: list(parsed[name]) for name in decls},
+}
+(HERE / "lean_manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+print("declarations:", len(decls))
+print("imports:", imports)
+print("static hits:", hits)
+print("axiom problems:", report["problems"])
+print("sha256:", manifest["files"][0]["sha256"])

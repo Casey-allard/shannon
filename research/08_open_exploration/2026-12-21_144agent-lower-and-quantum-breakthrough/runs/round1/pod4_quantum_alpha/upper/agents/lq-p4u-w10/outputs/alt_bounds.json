@@ -1,0 +1,789 @@
+{
+  "agent": "lq-p4u-w10",
+  "campaign": "2026-12-21_144agent-lower-and-quantum-breakthrough",
+  "environment": {
+    "cuda_visible_devices": "",
+    "cvxpy": "1.9.4",
+    "numpy": "2.5.4",
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "python": "3.15.0"
+  },
+  "generated_unix": 1797822084.9529228,
+  "output_path": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_144agent-lower-and-quantum-breakthrough/runs/round1/pod4_quantum_alpha/upper/agents/lq-p4u-w10/outputs/alt_bounds.json",
+  "pod": "pod4_upper",
+  "runtime_seconds": 13.183143138885498,
+  "seat": 10,
+  "sections": {
+    "alternative_routes_assessment": {
+      "Delsarte_LP": {
+        "reaches_10": false,
+        "value": "equals theta = 11.006916 on C7^2 (invariant PSD matrices diagonalised by Fourier; LP optimum matches SDP)"
+      },
+      "SOS_moment_cone": {
+        "status": "only remaining systematic route; requires exact/interval PSD certificate at m=11 with a <1 gap (D-9=-4); seat 2/4 run the full SDP",
+        "what_it_is": "the degree-4 NPA dual certificate (section degree4_dual_structure); primal/dual explicit block structure"
+      },
+      "bottom_line": "No alternative route to alpha*(C7^2)<=10 was found beyond the degree-4 (or higher) noncommutative moment SDP. The exact best theta-level bound certified here is theta' = 11.006915829... (CLARABEL, floor 11; closed form 11.006915699...). All scalar/trace/LP/theta/strip relaxations are proved insufficient with explicit numbers. A valid alpha*<=10 proof requires degree-4 moments (squared clique localizers) or a new global operator inequality beyond L0-L2; a low-dimensional dual ansatz must be heavily restricted beyond raw S_m x Aut symmetry.",
+      "clique_trace_constraints": {
+        "d_Q_at_m_11": "d(Q)=Tr R_Q = D/49 = 5/49 > 0 (after Aut averaging; uniform trace)",
+        "reaches_10": false,
+        "reason": "all 49 clique-trace constraints are strictly slack at m=11; they are implied by the degree-1 trace constraints and cannot exclude m=11"
+      },
+      "degree_2_moment_SDP": {
+        "reaches_10": false,
+        "reason": "for fixed m the degree-2/trace moment relaxation threshold is theta(C7)^2 = 11.0069, so m=11 remains feasible",
+        "value": "same theta bound 11.006916 (old campaign level-1 note); only PSD block is the degree-2 moment matrix"
+      },
+      "operator_inequality_local_lemmas": {
+        "global_lift": "sum_Q psi(Q) >= (7-2 sqrt(m))^2; at m=11 this is 0.1345, no contradiction with D=5",
+        "proved_old": "d(Q)>=0; psi(Q)=||H^{1/2}-V_Q^{1/2}||_2^2 <= d(Q); Tr(R_Q)_+<=1; Tr(R_Q)_-<=1-d(Q); ||R_Q||_1<=2-d(Q)",
+        "reaches_10": false,
+        "refuted_old": "||R_Q||_1 <= 2 d(Q) (ratio 16.967); p_Q>=2 n_Q"
+      },
+      "scalar_fractional_clique_LP": {
+        "reaches_10": false,
+        "reason": "ignores noncommutativity; trace-only constraints allow D=1 (m=12)",
+        "value": "49/4 = 12.25, feasible at m=12, infeasible at m=13"
+      },
+      "strip_projection_relaxation": {
+        "pairwise_trace_LP": "3.5 > 3",
+        "reaches_3": false,
+        "reason": "target Tr V_P <= 3 is exactly equivalent to the full Gap Lemma (D>=9); both relaxations fail by a strict margin",
+        "theta_strip": "3.317667207... > 3"
+      },
+      "theta_Delsarte_Schrijver_theta_plus": {
+        "closed_bucket": "not a new proof; Buckets 3,10,27,37 already record theta-level collapse",
+        "gives": "alpha* <= 11",
+        "reaches_10": false,
+        "value_on_C7_sq": "theta = theta' = 11.006915699018... (theta+ coincides on C7^2 per master map bucket 10)"
+      }
+    },
+    "degree4_dual_structure": {
+      "convention": "degree-4 NPA = moments up to 4 operator factors: moment matrix on word space W2 (words of length <=2), site localizers on W1 (words of length <=1); minimal clique-localizer lift adds squared localizers on W1",
+      "dual_variables": {
+        "X_moment_matrix_parallel": {
+          "matrix_size_W2": 242551,
+          "real_invariant_parameters": 174277,
+          "required": "X >= 0 (PSD), min eigenvalue margin >= 0",
+          "role": "dual variable of M^{(2)}(x) >= 0; cancels the degree-2,3,4 moment coefficients subject to affine multipliers",
+          "space": "Herm(W2) restricted to S_m x Aut(C7^2)-invariant matrices"
+        },
+        "Y_site_localizer": {
+          "block_orders": [
+            21,
+            6,
+            12,
+            12,
+            24,
+            10,
+            3,
+            6,
+            6,
+            12
+          ],
+          "matrix_size_W1": 540,
+          "num_blocks": 10,
+          "real_invariant_parameters": 1666,
+          "required": "Y >= 0 (PSD), blockwise min eigenvalue >= 0",
+          "role": "dual variable of L_{a0}(x) >= 0; by S_m x Aut symmetry this single orbit covers all sites",
+          "space": "Herm(W1) restricted to stabilizer S_{m-1} x D4(C7^2) of a representative site"
+        },
+        "clique_localizer_lift_duals": {
+          "localizer_types": [
+            "L_{A_i(Q)^2} on W1: 10 Hermitian blocks of orders [21,10,6,3,12,6,12,6,24,12], 1666 real invariant parameters",
+            "L_{B_i(Q)^2} on W1: same block/parameter count",
+            "L_{H^2} on W1: same block/parameter count",
+            "K_i(Q) = 2x2 block localizer [[L_{H^2},L_{HA}],[L_{AH},L_{A^2}]] on W1 + W1: 2x2 matrix of invariant blocks, at most 4*1666 = 6664 real invariant parameters"
+          ],
+          "note": "If one uses the minimal degree-4 clique lift instead of the full M^{(2)} (w06), the moment-matrix dual X is replaced by independent PSD duals for each squared localizer",
+          "total_if_all_four_used": 11662,
+          "validity_note": "L_{R_Q} is not a valid localizer because R_Q may be indefinite and V_Q <= H is false; L_{R_Q^2} is valid because R_Q^2 >= 0. All squared clique localizers are compressions of the full M^{(2)}."
+        },
+        "nu_affine_multipliers": {
+          "role": "vanishing coefficient conditions for the 34173 free moment orbit variables (m=11)",
+          "space": "dual of the affine moment constraints: tau(1)=1, row-sum identities sum_u A_i^u = H, traciality/cyclic reductions, and scalar inequalities p>=0, Np<=1, a_d,b_d>=0, a_d,b_d<=S"
+        }
+      },
+      "gap_lemma_relation": {
+        "D": "D = sum_Q d(Q) = 49 - 4m, d(Q)=Tr(H - V_Q)",
+        "clique_defect_sum": "sum_Q d(Q) = D; 49 clique defects of average 5/49 at m=11",
+        "dual_interpretation": "the dual PSD block Y on L_{a0} (and the squared clique localizers) are the only place a local lower bound on the 49 clique defects can enter; degree-3 site localizers are sums over sites and carry no clique coupling. The degree-4 squared localizers L_{A_i(Q)^2}, L_{B_i(Q)^2}, L_{R_Q^2} encode R_Q^2 >= 0, which is the PSD-only object that survives indefinite R_Q.",
+        "level_1_gives": "D >= 5 only (theta floor); target D >= 9 excludes D=5 at m=11",
+        "strip_reformulation": "row-pair strip defect S_a = D/7; proving Tr V_{P_a} <= 3 is equivalent to D >= 7 and (D == 1 mod 4) gives D >= 9."
+      },
+      "low_dimensional_analytic_ansatz_verdict": {
+        "minimal_clique_lift_invariant_dimension": 11662,
+        "primal_orbit_counts_for_comparison": {
+          "1": 1,
+          "2": 17,
+          "3": 371,
+          "4": 33784
+        },
+        "raw_invariant_dual_dimension_at_m_11": {
+          "X": 174277,
+          "Y_site_localizer": 1666,
+          "total_before_multipliers": 175943
+        },
+        "verdict": "An unrestricted S_m x Aut-invariant degree-4 dual is NOT low-dimensional: X alone has 174277 real invariant parameters on a 242551-dimensional word space. Symmetry reduces the localizer blocks to ten small Hermitian blocks (orders <= 24, 1666 real parameters) and the clique-squared lift to four such structured localizer forms (~13k parameters), so an analytic ansatz is plausible only inside a strongly restricted subfamily (e.g. each of the ten blocks set to a scalar multiple of a few fixed matrices, or supported on the low-rank face forced by complementary slackness at the m=10 Hales point). A ten-scalar-per-localizer ansatz is a reasonable first trial; a full orbit parametrisation is not realistically 'low-dimensional'."
+      },
+      "required_semidefinite_margin_and_identity": {
+        "at_m_10": "D = 49 - 4*10 = 9, constant term D-9 = 0 (Hales classical code attains it; complementary slackness forces X M^{(2)} = 0 and Y L_{a0} = 0 on that point)",
+        "at_m_11": "D = 49 - 4*11 = 5, so constant term D-9 = -4 < 0",
+        "nonnegativity_inequality_multipliers": "mu for p>=0 etc. must be >= 0 (dual cone of nonnegative reals)",
+        "psd_margin_requirement": "Exact arithmetic: X,Y >= 0 exactly and all coefficient residuals exactly zero. Floating point: a dual point with min block eigenvalues eps and equality/stationarity residuals delta is a certified bound only after interval/rational verification with eps*T_block + delta*||nu|| < 4 where T_block bounds block traces of any true moment sequence; the sign gap is 4 in D. With raw CLARABEL min eigenvalues ~ -1e-9..+1e-9 this is far inside tolerance but is numerical only, not a proof.",
+        "sign_convention": "X,Y PSD; mu_j >= 0 are multipliers of valid nonnegative scalar constraints g_j(x)>=0; E_e x=b_e are row-sum/tracial/normalisation identities",
+        "sos_certificate_identity": "D - 9 = <X, M^{(2)}(x)> + <Y, L_{a0}(x)> + sum_e nu_e (E_e x - b_e) + sum_j mu_j g_j(x)",
+        "why_degree_3_is_weak": "level-1/theta bound gives D >= 5 (since theta^2 = 11.0069 < 12 -> m <= 11), i.e. it only rules out D=1; the degree-4 dual must supply the extra 4 units from D=5 to D=9. Old degree-3 SDP was numerically feasible at m=11 with p~5e-4, so degree-4 moments are the first new noncommutative information."
+      },
+      "word_dimensions": {
+        "W0_dim": 1,
+        "W1_dim": 540,
+        "W2_dim_moment_matrix_size": 242551,
+        "formula_W2": "1 + 49m + 49m(40m+9)",
+        "length2_distinct_message_nonconfusable_count": 215600,
+        "length2_same_message_count": 26411,
+        "length2_total": 242011,
+        "sites_dim_mN": 539
+      }
+    },
+    "scalar_trace_lp": {
+      "bound": "m <= 49/4 = 12.25",
+      "clique_mass": "4m/49",
+      "feasible_m": {
+        "10": {
+          "D_total": 9,
+          "clique_mass_float": 0.8163265306122449,
+          "clique_mass_uniform": "40/49",
+          "d_Q_uniform": "9/49",
+          "satisfies_clique_le_1": true
+        },
+        "11": {
+          "D_total": 5,
+          "clique_mass_float": 0.8979591836734694,
+          "clique_mass_uniform": "44/49",
+          "d_Q_uniform": "5/49",
+          "satisfies_clique_le_1": true
+        },
+        "12": {
+          "D_total": 1,
+          "clique_mass_float": 0.9795918367346939,
+          "clique_mass_uniform": "48/49",
+          "d_Q_uniform": "1/49",
+          "satisfies_clique_le_1": true
+        },
+        "12_full_lp": {
+          "feasible": true,
+          "status": 0
+        },
+        "13": {
+          "D_total": -3,
+          "clique_mass_float": 1.0612244897959184,
+          "clique_mass_uniform": "52/49",
+          "d_Q_uniform": "-3/49",
+          "satisfies_clique_le_1": false
+        },
+        "13_full_lp": {
+          "feasible": false,
+          "status": 2
+        }
+      },
+      "inequality_certificate": "summing sum_{u in Q} sum_i p_i^u <= 49 over all Q, every (i,u) appears in exactly 4 squares, and sum_{i,u} p_i^u = m, giving 4m <= 49",
+      "uniform_p": "p_i^u = 1/49 for all i,u"
+    },
+    "strip_defect": {
+      "alpha_of_strip_exact": {
+        "alpha_strip_exact_bruteforce": 3,
+        "attained": "one vertex in each of any 3 pairwise non-adjacent columns",
+        "number_of_maximum_independent_sets": 56,
+        "upper_proof": "at most one vertex per column; chosen columns independent in C7; alpha(C7)=3"
+      },
+      "alpha_star_strip_upper": "alpha*(strip) <= floor(theta(strip)) = floor(3.317667) = 3 (valid bound for the standalone strip graph)",
+      "expectation_relaxation_pairwise_trace": {
+        "comparison": "7/2 = 3.5 > 3; the target Tr V_P<=3 is strictly stronger",
+        "description": "pairwise trace relaxation: x_b=Tr P_b, constraints x_b+x_{b+1}<=1 derived from P_b P_{b+1}=0 via the old L0 support-projection argument",
+        "dual_marginals": [
+          -0.5,
+          -0.5,
+          -0.5,
+          -0.5,
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        "optimal_value": 3.5,
+        "status": 0,
+        "sum_all_constraints_dual_certificate": "weights y_b=1/2 give sum_b (x_b+x_{b+1}) <= 7/2, i.e. sum_b x_b <= 7/2",
+        "x_optimal": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "strip_identity": {
+        "checks": {
+          "D_congruent_1_mod_4": true,
+          "D_ge_7_iff_D_ge_9_for_D_1_mod_4": true,
+          "S_ge_1_iff_m_le_10_for_integer_m": true,
+          "identity_D_equals_49_minus_4m": true,
+          "identity_S_a_equals_D_over_7": true
+        },
+        "derivation": {
+          "D": "sum_Q d(Q) = 49 - 4m (each vertex lies in 4 of the 49 2x2 squares)",
+          "D_mod4": "49 - 4m == 1 (mod 4)",
+          "S_a": "sum_{b=0..6} d(Q_{a,b}) = 7 - 2 Tr V_{P_a} (each strip vertex lies in 2 of its 7 squares; Tr H=1)",
+          "implication": "S_a >= 1 for every row-pair a => D >= 7 => D >= 9 => m <= 10",
+          "sum_a_S_a": "D = sum_a S_a",
+          "symmetry_note": "after averaging over Aut(C7^2) all d(Q) are equal so S_a = D/7 and Tr V_{P_a} = 2m/7; the per-strip inequality is then exactly equivalent to m <= 10",
+          "warning_VQ_le_H": "sum_i A_i(Q) <= H is false for non-uniform H (explicit m=2 counterexample in w06 definitions); only Tr V_Q <= Tr H is valid",
+          "warning_tauHX": "tau(H X) = tau(X) is invalid in general; only Tr-normalisation Tr H=1 and tau(1)=1 are used"
+        },
+        "rows": [
+          {
+            "D": 49,
+            "D_mod4": 1,
+            "S_a_uniform_D_over_7": "7",
+            "S_ge_1": true,
+            "Tr_V_P_a_uniform_2m_over_7": "0",
+            "Tr_V_P_le_3": true,
+            "alpha_le_10_equivalent": true,
+            "m": 0
+          },
+          {
+            "D": 45,
+            "D_mod4": 1,
+            "S_a_uniform_D_over_7": "45/7",
+            "S_ge_1": true,
+            "Tr_V_P_a_uniform_2m_over_7": "2/7",
+            "Tr_V_P_le_3": true,
+            "alpha_le_10_equivalent": true,
+            "m": 1
+          },
+          {
+            "D": 41,
+            "D_mod4": 1,
+            "S_a_uniform_D_over_7": "41/7",
+            "S_ge_1": true,
+            "Tr_V_P_a_uniform_2m_over_7": "4/7",
+            "Tr_V_P_le_3": true,
+            "alpha_le_10_equivalent": true,
+            "m": 2
+          },
+          {
+            "D": 37,
+            "D_mod4": 1,
+            "S_a_uniform_D_over_7": "37/7",
+            "S_ge_1": true,
+            "Tr_V_P_a_uniform_2m_over_7": "6/7",
+            "Tr_V_P_le_3": true,
+            "alpha_le_10_equivalent": true,
+            "m": 3
+          },
+          {
+            "D": 33,
+            "D_mod4": 1,
+            "S_a_uniform_D_over_7": "33/7",
+            "S_ge_1": true,
+            "Tr_V_P_a_uniform_2m_over_7": "8/7",
+            "Tr_V_P_le_3": true,
+            "alpha_le_10_equivalent": true,
+            "m": 4
+          },
+          {
+            "D": 29,
+            "D_mod4": 1,
+            "S_a_uniform_D_over_7": "29/7",
+            "S_ge_1": true,
+            "Tr_V_P_a_uniform_2m_over_7": "10/7",
+            "Tr_V_P_le_3": true,
+            "alpha_le_10_equivalent": true,
+            "m": 5
+          },
+          {
+            "D": 25,
+            "D_mod4": 1,
+            "S_a_uniform_D_over_7": "25/7",
+            "S_ge_1": true,
+            "Tr_V_P_a_uniform_2m_over_7": "12/7",
+            "Tr_V_P_le_3": true,
+            "alpha_le_10_equivalent": true,
+            "m": 6
+          },
+          {
+            "D": 21,
+            "D_mod4": 1,
+            "S_a_uniform_D_over_7": "3",
+            "S_ge_1": true,
+            "Tr_V_P_a_uniform_2m_over_7": "2",
+            "Tr_V_P_le_3": true,
+            "alpha_le_10_equivalent": true,
+            "m": 7
+          },
+          {
+            "D": 17,
+            "D_mod4": 1,
+            "S_a_uniform_D_over_7": "17/7",
+            "S_ge_1": true,
+            "Tr_V_P_a_uniform_2m_over_7": "16/7",
+            "Tr_V_P_le_3": true,
+            "alpha_le_10_equivalent": true,
+            "m": 8
+          },
+          {
+            "D": 13,
+            "D_mod4": 1,
+            "S_a_uniform_D_over_7": "13/7",
+            "S_ge_1": true,
+            "Tr_V_P_a_uniform_2m_over_7": "18/7",
+            "Tr_V_P_le_3": true,
+            "alpha_le_10_equivalent": true,
+            "m": 9
+          },
+          {
+            "D": 9,
+            "D_mod4": 1,
+            "S_a_uniform_D_over_7": "9/7",
+            "S_ge_1": true,
+            "Tr_V_P_a_uniform_2m_over_7": "20/7",
+            "Tr_V_P_le_3": true,
+            "alpha_le_10_equivalent": true,
+            "m": 10
+          },
+          {
+            "D": 5,
+            "D_mod4": 1,
+            "S_a_uniform_D_over_7": "5/7",
+            "S_ge_1": false,
+            "Tr_V_P_a_uniform_2m_over_7": "22/7",
+            "Tr_V_P_le_3": false,
+            "alpha_le_10_equivalent": false,
+            "m": 11
+          },
+          {
+            "D": 1,
+            "D_mod4": 1,
+            "S_a_uniform_D_over_7": "1/7",
+            "S_ge_1": false,
+            "Tr_V_P_a_uniform_2m_over_7": "24/7",
+            "Tr_V_P_le_3": false,
+            "alpha_le_10_equivalent": false,
+            "m": 12
+          }
+        ]
+      },
+      "strip_theta_gt_3": true,
+      "theta_C7_for_comparison": 3.317667207394096,
+      "theta_of_strip_graph_C7_K2": {
+        "degree": 5.0,
+        "dual_psd_min_eig": 4.643105032433141e-10,
+        "dual_trace_multiplier": 3.317667207457605,
+        "duality_gap": 5.603171260304407e-10,
+        "graph": "C7[K2] = 2x7 row-pair strip of C7 strong C7",
+        "max_abs_edge_entry": 3.523639663987286e-16,
+        "max_eig_primal_X": 0.23697622914413727,
+        "min_eig_primal_X": -2.0652928994643823e-11,
+        "n_edges": 35,
+        "n_vertices": 14,
+        "primal_objective": 3.317667208017922,
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "theta_prime": {
+          "status": "optimal",
+          "value": 3.317667213671773,
+          "warnings": []
+        },
+        "warnings": []
+      },
+      "theta_strip_minus_theta_C7": 6.238263239310982e-10,
+      "verdict": "strip-defect identity is exact; the standalone strip has alpha=3 and alpha*<=3 by integrality of floor(theta), but every theta-level or pairwise-trace relaxation tested gives a constant strictly above 3 (theta strip = 3.3177, pairwise LP = 3.5), so none proves Tr V_{P_a} <= 3. A proof needs degree>=4 noncommutative info or a genuinely new operator inequality.",
+      "why_theta_does_not_prove_strip_inequality": "theta(C7[K2]) = 3.317667207... > 3; a theta-level inequality on the strip gives only Tr V_P <= 3.3177 (=> D >= 7 - 2*3.3177 = 0.3646, i.e. D>=1 by integrality), not Tr V_P <= 3"
+    },
+    "theta_delsarte": {
+      "certified_numeric_bound": {
+        "best_bound_on_alpha_star": 11.006915829155902,
+        "conclusion": "alpha*(C7^2) <= floor(theta') = 11 from theta-like bounds; theta-level methods cannot prove <=10.",
+        "floor": 11,
+        "status": "numerical CLARABEL SDP + exact closed form for theta; theta prime equals theta to solver precision"
+      },
+      "closed_form": {
+        "floor": 11,
+        "formula": "theta(C7) = 7 cos(pi/7)/(1+cos(pi/7)), theta(C7^2)=theta(C7)^2 (theta multiplicative under strong product)",
+        "theta_C7": 3.317667207394096,
+        "theta_C7_squared": 11.006915699018139
+      },
+      "closed_neighbourhood_orbits": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "edge_orbits": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "fourier_lp_highs": {
+        "Fourier_orbit_matrix": [
+          [
+            1.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            8.0,
+            8.0,
+            4.0,
+            8.0,
+            4.0
+          ],
+          [
+            1.0,
+            3.2469796037174667,
+            1.554958132087371,
+            0.19806226419516193,
+            2.493959207434934,
+            1.603875471609676,
+            -1.1099162641747422,
+            -0.8900837358252578,
+            -4.493959207434934,
+            -3.603875471609676
+          ],
+          [
+            1.0,
+            1.5549581320873709,
+            0.19806226419516193,
+            3.246979603717467,
+            -0.8900837358252582,
+            -4.493959207434934,
+            1.6038754716096761,
+            -3.603875471609676,
+            -1.1099162641747418,
+            2.4939592074349344
+          ],
+          [
+            1.0,
+            0.19806226419516149,
+            3.2469796037174685,
+            1.554958132087371,
+            -3.603875471609677,
+            -1.1099162641747393,
+            -4.493959207434935,
+            2.4939592074349375,
+            1.6038754716096795,
+            -0.8900837358252578
+          ],
+          [
+            1.0,
+            2.493959207434934,
+            -0.8900837358252578,
+            -3.603875471609676,
+            1.5549581320873709,
+            -1.109916264174744,
+            -4.4939592074349335,
+            0.19806226419516204,
+            1.6038754716096768,
+            3.246979603717467
+          ],
+          [
+            1.0,
+            0.8019377358048378,
+            -2.246979603717467,
+            -0.554958132087371,
+            -0.5549581320873701,
+            -2.048917339522306,
+            2.356895867892211,
+            0.8019377358048398,
+            2.692021471630098,
+            -2.2469796037174676
+          ],
+          [
+            1.0,
+            -0.5549581320873715,
+            0.8019377358048398,
+            -2.246979603717467,
+            -2.246979603717467,
+            2.3568958678922094,
+            2.692021471630102,
+            -0.5549581320873731,
+            -2.048917339522307,
+            0.8019377358048412
+          ],
+          [
+            1.0,
+            -0.8900837358252582,
+            -3.603875471609676,
+            2.4939592074349344,
+            0.19806226419516215,
+            1.6038754716096832,
+            -1.1099162641747435,
+            3.2469796037174667,
+            -4.493959207434934,
+            1.5549581320873713
+          ],
+          [
+            1.0,
+            -2.2469796037174676,
+            -0.5549581320873693,
+            0.8019377358048382,
+            0.8019377358048438,
+            2.692021471630099,
+            -2.048917339522303,
+            -2.2469796037174676,
+            2.356895867892214,
+            -0.5549581320873707
+          ],
+          [
+            1.0,
+            -3.603875471609677,
+            2.4939592074349375,
+            -0.8900837358252578,
+            3.2469796037174676,
+            -4.493959207434935,
+            1.6038754716096872,
+            1.5549581320873753,
+            -1.10991626417474,
+            0.1980622641951617
+          ]
+        ],
+        "dual_eq_marginals": [
+          -11.006915699018135,
+          -24.43350950548107,
+          -13.559574795500803
+        ],
+        "g_optimal": [
+          0.02040816326530612,
+          -1.2744907170441849e-18,
+          0.009082487100257733,
+          0.009082487100257735,
+          0.0,
+          0.006562287062324397,
+          -0.001620751058133143,
+          0.004042087024391056,
+          0.008583330574519927,
+          0.0017988979596003972
+        ],
+        "h_optimal": [
+          0.22463093263302317,
+          0.0,
+          0.0,
+          0.08626792451566809,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.05378717116303808,
+          0.0
+        ],
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "status": 0,
+        "theta": 11.006915699018135,
+        "theta_prime_lp": {
+          "margin_vs_theta": -1.7763568394002505e-15,
+          "status": 0,
+          "theta_prime": 11.006915699018133
+        }
+      },
+      "fourier_lp_minus_closed_form": -3.552713678800501e-15,
+      "graph": "G = C7 (strong) C7 on Z7^2, 49 vertices, degree 8",
+      "lower_benchmark": "alpha(C7^2)=10 (classical Hales code); alpha*(C7^2)>=10.",
+      "orbit_sizes": [
+        1,
+        4,
+        4,
+        4,
+        4,
+        8,
+        8,
+        4,
+        8,
+        4
+      ],
+      "sdp_theta_clarabel": {
+        "X_full": null,
+        "X_rank_estimate_1e-8": 29,
+        "dual_objective": 11.007153791297476,
+        "dual_psd_max_eig": 39.29574971672757,
+        "dual_psd_min_eig": 2.301626238586345e-05,
+        "dual_trace_multiplier": 539.3505357735763,
+        "duality_gap": 1.871181272861122e-05,
+        "edge_multipliers": {
+          "(0, 1)": 1197.216874729682,
+          "(1, 1)": 664.432193132119
+        },
+        "g_optimal": [
+          0.02040816327437852,
+          1.2946986991780003e-11,
+          0.009385435211413594,
+          0.003195837912523147,
+          4.704325480970424e-13,
+          0.00628947191074422,
+          0.0036832499117043205,
+          0.004420469399937761,
+          0.004845355844574783,
+          0.004419104693282139
+        ],
+        "kkt_max_abs_residual": 0.002441632049681175,
+        "max_abs_edge_X_entry": 1.2946986991780003e-11,
+        "max_abs_edge_residual": 1.2946986991780003e-11,
+        "max_eig_primal_X": 0.22463617353286136,
+        "min_eig_primal_X": -9.653153448808421e-07,
+        "nonneg_X_min_entry": 4.704325480970424e-13,
+        "num_iters": 5,
+        "primal_objective": 11.007172503110205,
+        "solve_time_s": 5.702366126,
+        "solver": "CLARABEL",
+        "status": "optimal_inaccurate",
+        "trace_residual": 4.445475099146279e-10,
+        "warnings": [
+          "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+        ]
+      },
+      "sdp_theta_prime_clarabel": {
+        "X_full": null,
+        "X_rank_estimate_1e-8": 25,
+        "dual_objective": 11.006915826864224,
+        "dual_psd_max_eig": 39.29494961588579,
+        "dual_psd_min_eig": 2.7251279882898e-09,
+        "dual_trace_multiplier": 539.338875516347,
+        "duality_gap": 2.291677958510263e-09,
+        "edge_multipliers": {
+          "(0, 1)": 1210.0782066517493,
+          "(1, 1)": 677.2555003563501
+        },
+        "g_optimal": [
+          0.02040816326530612,
+          7.667754699255822e-15,
+          0.009743546521535095,
+          0.003588654915161779,
+          -1.580992611871512e-14,
+          0.005966693273796301,
+          0.0033290208020677254,
+          0.004866414617799259,
+          0.005010882702438438,
+          0.004243883394804541
+        ],
+        "kkt_max_abs_residual": 7.048192943058991e-07,
+        "max_abs_edge_X_entry": 1.580992611871512e-14,
+        "max_abs_edge_residual": 1.580992611871512e-14,
+        "max_eig_primal_X": 0.22463093528889594,
+        "min_eig_primal_X": -3.1913802642020634e-10,
+        "nonneg_X_min_entry": -1.580992611871512e-14,
+        "nonneg_multiplier_min": 1.1705527374052578e-07,
+        "nonneg_multipliers": [
+          1.1705527374052578e-07,
+          12.836231109979382,
+          9.166352162336071e-07,
+          4.9213542542793086e-06,
+          12.836328409585098,
+          2.366790019807956e-06,
+          5.346787676033785e-06,
+          3.0033942770246493e-06,
+          3.0122766538025754e-06,
+          3.9165350020262676e-06
+        ],
+        "num_iters": 6,
+        "primal_objective": 11.006915829155902,
+        "solve_time_s": 6.18917529,
+        "solver": "CLARABEL",
+        "status": "optimal",
+        "trace_residual": 1.1102230246251565e-16,
+        "warnings": []
+      },
+      "theta_prime_minus_theta_sdp": -0.0002566739543023999,
+      "vertex_difference_orbits": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    }
+  },
+  "summary": {
+    "D_at_m_10": 9,
+    "D_at_m_11": 5,
+    "D_mod4": 1,
+    "alpha_strip_exact": 3,
+    "best_proven_upper_bound_from_this_seat": "alpha*(C7^2) <= 11 (via theta' = 11.0069 < 12, numerical SDP + exact theta closed form; classical Hales 10 is the matching lower benchmark)",
+    "degree4_invariant_dual_dim_X_m11": 174277,
+    "degree4_localizer_invariant_dim_Y_m11": 1666,
+    "degree4_word_space_dim_m11": 242551,
+    "exact_arithmetic_identity": "S_a = D/7 = 7 - 2 Tr V_{P_a}; Tr V_{P_a} = 2m/7 under Aut-averaging; S_a>=1 iff m<=10",
+    "localizer_block_orders": [
+      21,
+      10,
+      6,
+      3,
+      12,
+      6,
+      12,
+      6,
+      24,
+      12
+    ],
+    "pairwise_trace_strip_LP": 3.5,
+    "primal_moment_slot_count_degree_le_4": 34174,
+    "proved_new_theorem_here": false,
+    "required_gap_D": "D>=9 (exclude D=5)",
+    "scalar_trace_fractional_m_max": 12.25,
+    "theta_C7_squared_exact_formula": 11.006915699018139,
+    "theta_fourier_lp_value": 11.006915699018135,
+    "theta_prime_floor": 11,
+    "theta_prime_sdp_clarabel_status": "optimal",
+    "theta_prime_sdp_value": 11.006915829155902,
+    "theta_sdp_clarabel_status": "optimal_inaccurate",
+    "theta_strip_floor": 3,
+    "theta_strip_value": 3.317667208017922
+  }
+}

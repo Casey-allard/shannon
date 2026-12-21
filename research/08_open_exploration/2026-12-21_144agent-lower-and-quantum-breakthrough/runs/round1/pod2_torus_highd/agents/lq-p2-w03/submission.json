@@ -1,0 +1,47 @@
+{
+  "agent": "lq-p2-w03",
+  "pod": "pod2_torus_highd",
+  "claim": "Exhaustive-formulation search for d=7 continuous-torus lattice packings with M>=3904 (integer B, |det B|=M, exact criterion 7*max_i min(r_i,M-r_i)>=2M for all nonzero r in R=image(adj(B) mod M)) found NO valid packing. Best exact lattice found: M=4037, mincyc=1089, r_min7=7*mincyc/M=1.888283378746594 < 2 (required t=ceil(2M/7)=1154; exact tools/pod2_exact.py verify_torus fails at pair 0,3). Prior best det4029/r_min7=1.8868205510052123 reproduced exactly. Cyclic covering search (prime M=3907 etc.) + greedy + coordinate descent + randomized greedy + exact 2-coordinate bitmask replacement + SA stalled at 4 uncovered residues. Combined with the lead/w13 half-grid rounding lemma (continuous torus -> zero-conflict Z7^d code same M, M_torus(d)=alpha(C7^{boxtimes d})), a torus lattice M>=3904 would require a d=7 discrete improvement over the 3686 record; structurally blocked in this search.",
+  "status": "killed",
+  "scripts": [
+    "cyc.py",
+    "greedy_cover.py",
+    "local_cover.py",
+    "rand_greedy.py",
+    "pair_cover.py",
+    "sa_cover.py",
+    "genB.py",
+    "local_B.py",
+    "finalize.py"
+  ],
+  "outputs": [
+    "best_lattice.json",
+    "final_verify_best.json",
+    "hill_B_result.json",
+    "sa_M3907_s1.json",
+    "log_cover.txt"
+  ],
+  "files": [
+    "README.md",
+    "submission.json",
+    "best_lattice.json",
+    "hill_B_result.json",
+    "final_verify_best.json",
+    "hill_B.npy"
+  ],
+  "best_exact_lattice": {
+    "M": 4037,
+    "det": 4037,
+    "mincyc": 1089,
+    "t_required": 1154,
+    "r_min7": 1.888283378746594,
+    "valid_packing": false,
+    "B_sha256": "bdd1fe2438b048767f0c6a07cd65665ccb51472e639b517bc9112ab502b3a7d1"
+  },
+  "valid_torus_witness_M_ge_3904": null,
+  "falsifier": "Run: CUDA_VISIBLE_DEVICES=\"\" PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error finalize.py  (reproduces best_lattice.json and the exact verify_torus conflict). A genuine witness would pass tools/pod2_exact.py verify_torus and check_bound(M,7); none exists in this directory.",
+  "closed_bucket_check": {
+    "closest_buckets": [1],
+    "why_not_closed": "Constructive lower-bound lattice witness search (explicit rational torus points), not a nonnegative upper-bound packing relaxation. No closed-bucket claim is made. The negative outcome is a computational non-finding plus reliance on the lead/w13 structural reduction (torus <= same-d discrete)."
+  }
+}

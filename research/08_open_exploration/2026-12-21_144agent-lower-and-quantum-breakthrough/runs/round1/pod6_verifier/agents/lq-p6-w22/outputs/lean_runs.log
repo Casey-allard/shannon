@@ -1,0 +1,89 @@
+== lean fixtures/clean_lexical_source.lean rc=0 ==
+--- stdout ---
+αsorry : Nat
+sorryα : Nat
+sorry_free : Nat
+my_axiom : Nat
+SubmodHaemersAxioms : Nat
+native_decide_helper : Nat
+sorry' : Nat
+sorry_free_quoted : Nat
+admissible : Nat
+axiom_free : Nat
+plainString : String
+rawString : String
+rawString2 : String
+charLit : Char
+doubleQuoteChar : Char
+backslashChar : Char
+msgPlain : String
+--- stderr ---
+== lean fixtures/real_axiom_probe.lean rc=0 ==
+--- stdout ---
+'t_trivial' does not depend on any axioms
+'foo'' does not depend on any axioms
+'«a:b;c»' does not depend on any axioms
+'t_propext' does not depend on any axioms
+'t_classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'t_quot' does not depend on any axioms
+'propext' depends on axioms: [propext]
+'Classical.choice' depends on axioms: [Classical.choice]
+'Quot.sound' depends on axioms: [Quot.sound]
+'Classical.em' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- stderr ---
+== lean fixtures/real_axiom_wrap_probe.lean rc=0 ==
+--- stdout ---
+'t_classical_with_a_very_long_name_that_pushes_the_axiom_list_past_the_default_pretty_printer_width_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'t_classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- stderr ---
+== lean fixtures/real_kernel_bad_probe.lean rc=0 ==
+--- stdout ---
+fixtures/real_kernel_bad_probe.lean:6:8: warning: declaration uses `sorry`
+fixtures/real_kernel_bad_probe.lean:8:8: warning: declaration uses `sorry`
+'uses_myAx' depends on axioms: [myAx]
+'uses_sorry' depends on axioms: [sorryAx]
+'uses_admit' depends on axioms: [sorryAx]
+'uses_native' depends on axioms: [uses_native._native.native_decide.ax_1_1]
+--- stderr ---
+== lean fixtures/real_lexical_probe.lean rc=0 ==
+--- stdout ---
+αsorry : Nat
+sorryα : Nat
+sorry_free : Nat
+my_axiom : Nat
+SubmodHaemersAxioms : Nat
+native_decide_helper : Nat
+sorry' : Nat
+«sorry» : Nat
+plainString : String
+rawString : String
+rawString2 : String
+charLit : Char
+msgPlain : String
+--- stderr ---
+== lean fixtures/real_interp_probe.lean rc=0 ==
+--- stdout ---
+fixtures/real_interp_probe.lean:2:4: warning: declaration uses `sorry`
+'msgWithSorry' depends on axioms: [propext, sorryAx]
+--- stderr ---
+== lean fixtures/raw_string_embedded_quote.lean rc=0 ==
+--- stdout ---
+rawWithQuote : String
+--- stderr ---
+== lean fixtures/raw_string_backslash_then_sorry.lean rc=0 ==
+--- stdout ---
+fixtures/raw_string_backslash_then_sorry.lean:3:8: warning: declaration uses `sorry`
+'rawThenSorry' depends on axioms: [sorryAx]
+--- stderr ---
+== lean fixtures/char_quote_then_sorry.lean rc=0 ==
+--- stdout ---
+fixtures/char_quote_then_sorry.lean:3:8: warning: declaration uses `sorry`
+'charThenSorry' depends on axioms: [sorryAx]
+--- stderr ---
+== lean fixtures/real_french_sorry_probe.lean rc=1 ==
+--- stdout ---
+fixtures/real_french_sorry_probe.lean:2:37: error(lean.unknownIdentifier): Unknown identifier `«sorry»`
+'uses_french_sorry' depends on axioms: [sorryAx]
+--- stderr ---

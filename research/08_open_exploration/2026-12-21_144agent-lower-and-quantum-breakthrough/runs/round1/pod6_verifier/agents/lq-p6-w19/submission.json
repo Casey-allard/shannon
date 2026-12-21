@@ -1,0 +1,37 @@
+{
+  "agent": "lq-p6-w19",
+  "pod": "pod6_verifier",
+  "claim": "Proposed and prototyped the Pod-6 verifier CLI contract (argparse surface, stable exit codes 0-5, deterministic canonical JSON result schema, sync-gated Pod-1..5 Round-1 discovery, single-file discrete/torus modes, Pod-4 upper/lower and Pod-5 Lean manifest envelopes). Mock passes 15/15 selftests and 13/13 subprocess tests; published shared verifier selftest passes 60/60 but review found major discovery gaps: --scan-dir has no sync gate or Pod-1..5 allow-list, and empty/missing --scan-dir reports ok=true with exit 0.",
+  "status": "computer-assisted (exact arithmetic)",
+  "scripts": [
+    "mock_verifier_cli.py",
+    "test_mock_verifier_cli.py"
+  ],
+  "outputs": [
+    "evidence/mock_selftest_stdout.json",
+    "evidence/mock_selftest_run2.stdout",
+    "evidence/mock_tests_output.txt",
+    "evidence/shared_selftest_stdout.json",
+    "evidence/shared_selftest_run2.stdout",
+    "evidence/shared_schema.stdout",
+    "evidence/shared_witness_good.stdout",
+    "evidence/shared_witness_bad.stdout",
+    "evidence/shared_scan_empty.stdout",
+    "evidence/shared_scan_missing_dir.stdout",
+    "evidence/shared_scan_pre_sync_pod6.stdout"
+  ],
+  "files": [
+    "README.md",
+    "CLI_CONTRACT.md",
+    "MANIFEST_SCHEMAS.md",
+    "schema/result.schema.json",
+    "evidence/shared_selftest_stderr.txt",
+    "evidence/mock_tests_stderr.txt",
+    "evidence/mock_selftest_stderr.txt"
+  ],
+  "falsifier": "Run `CUDA_VISIBLE_DEVICES=\"\" /opt/homebrew/opt/python@3.15/bin/python3 -B -W error mock_verifier_cli.py --selftest` (must exit 0 with 15/15) and `... test_mock_verifier_cli.py` (must exit 0 with 13/13). Any failing case falsifies the prototype; any acceptance of --walk without --sync or of pod6_verifier by the mock is a contract bug. For the shared verifier, `--scan-dir <empty-temp-dir>` returns exit 0 ok=true, refuting guaranteed discovery gating.",
+  "closed_bucket_check": {
+    "closest_buckets": [],
+    "why_not_closed": "No mathematical upper/lower bound candidate is proposed; this is deterministic verification infrastructure (CLI/schema/tests) for exact witness and manifest checking, so no closed Bucket 1-37 construction is revived or dressed up."
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "agent": "lq-p1-w18",
+  "pod": "pod1_d6_push",
+  "round": "R2-1 task-29 d=6 push",
+  "start_input": {
+    "file": "runs/round2/pod1_d6_push/START_d6_M1120.json",
+    "sha256": "ed86c4fe3ea3b2ee437cb751a7b29ff1e4a81c7c68de8c4c1891deaff4ffa0d7",
+    "M": 1120,
+    "d": 6,
+    "verified_zero_conflict_two_methods": true,
+    "shared_verifier_pass_on_copy": true
+  },
+  "best_verified_M_d6": 1120,
+  "new_record_found": false,
+  "improvement_over_1120": 0,
+  "claim": "No d=6 M>1120 zero-conflict witness found; best verified M remains 1120 (the START witness, re-verified exactly by big-int bitmask dilation and direct cyclic Chebyshev, and PASS by checks/verify_lower_and_quantum.py v1.1.0). Exact negative evidence: all 721 single-pair-fiber MILPs (15 coordinate pairs x 49 fibers, allowed pools <=229) and all 3960 single-triple-fiber MILPs (20 coordinate triples, allowed pools <=32) give no strict gain (MIS == current slice size), so the state is saturated under every single 2-coordinate and 3-coordinate fiber re-optimization. 2,000,000 plateau-walk swap proposals (2 seeds x 1,000,000) found no addable point (M stayed 1120; stale counts 777756 and 469691 rejections). Fixed-target M=1121 simulated annealing from adding the minimum-conflict point (all old conf=1 -> E=1) with 4 independent seeds/temperature schedules (250,000 proposals each) never reached E=0; best energy remained E=1 (energy after cooling E=89/578/14/305). Attempt 1 of each anneal probe was interrupted at the round-2 wrap-up; no witness file with M>1120 was produced.",
+  "status": "computer-assisted (exact arithmetic)",
+  "evidence": {
+    "seed_analysis": {
+      "occupied_conf_min_max": [1, 1],
+      "energy_conflicting_pairs": 0,
+      "empty_conf0_count": 0,
+      "empty_conf1_count": 238,
+      "empty_conf2_count": 1513,
+      "is_maximal": true
+    },
+    "single_pair_fiber_milp_exact": {
+      "coord_pairs": 15,
+      "fibers_per_pair": 49,
+      "milps_solved": 721,
+      "gain": 0,
+      "solver": "scipy.optimize.milp (HiGHS), mip_rel_gap=0.0",
+      "allowed_pool_range": [8, 229],
+      "log": "fiber_lns_log_pairs_s0.txt"
+    },
+    "single_triple_fiber_milp_exact": {
+      "coord_triples": 20,
+      "milps_solved": 3960,
+      "gain": 0,
+      "solver": "scipy.optimize.milp (HiGHS), mip_rel_gap=0.0",
+      "allowed_pool_max": 32,
+      "log": "fiber_lns_log_triples_s0.txt"
+    },
+    "plateau_walk": {
+      "seeds": [1, 2],
+      "moves_each": 1000000,
+      "final_M_each": 1120,
+      "addable_points_found": 0,
+      "logs": ["run_plateau_s1/anneal_log_plateau_s1.txt", "run_plateau_s2/anneal_log_plateau_s2.txt"]
+    },
+    "anneal_M1121": {
+      "seeds": [2, 3, 4, 5],
+      "moves_per_attempt": 250000,
+      "attempts_completed": 1,
+      "best_energy_reached": 1,
+      "success_E0_count": 0,
+      "attempt0_summary": [
+        {"seed": 2, "T0": 0.55, "T1": 0.15, "q_added": 107233, "old_conf": 1, "E_end": 89, "bestE": 1},
+        {"seed": 3, "T0": 0.9, "T1": 0.25, "q_added": 22596, "old_conf": 1, "E_end": 578, "bestE": 1},
+        {"seed": 4, "T0": 0.35, "T1": 0.1, "q_added": 22596, "old_conf": 1, "E_end": 14, "bestE": 1},
+        {"seed": 5, "T0": 0.7, "T1": 0.2, "q_added": 67827, "old_conf": 1, "E_end": 305, "bestE": 1}
+      ],
+      "logs": ["run_anneal_s2/anneal_log_s2.txt", "run_anneal_s3/anneal_log_s3.txt", "run_anneal_s4/anneal_log_s4.txt", "run_anneal_s5/anneal_log_s5.txt"],
+      "note": "attempt 1 started but all four probes were stopped at the round-2 wrap-up"
+    },
+    "smoke_test": {
+      "moves": 3000,
+      "note": "anneal engine smoke test: plateau 3000 moves in 0.7s, anneal 3000 proposals in 0.2s, bestE=1",
+      "log": "anneal_log_smoke.txt"
+    },
+    "shared_verifier_on_M1120_copy": {
+      "command": "CUDA_VISIBLE_DEVICES=\"\" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error checks/verify_lower_and_quantum.py --witness runs/round2/pod1_d6_push/agents/lq-p1-w18/witness_d6_M1120.json",
+      "ok": true,
+      "passed": 1,
+      "failed": 0,
+      "log": "shared_verifier_M1120.txt"
+    }
+  },
+  "no_new_witness_note": "witness_d6_M1120.json in this dir is the START point set (verified identical set of 1120 points; JSON re-serialized, file sha256 f54ff93749b5884028edea14ae9497ef6084ab133882c82d8762bc92b0495074). It is NOT a new record and no witness_d6_M1121+ file exists.",
+  "blockers": "Single 1/2/3-coordinate fiber moves and 2M plateau swaps are exhausted/saturated; fixed-M=1121 annealing did not find E=0 within the executed budget; remaining running probes were stopped by the round-2 wrap-up order; machine was heavily oversubscribed (load average 270-450 during runs)."
+}
