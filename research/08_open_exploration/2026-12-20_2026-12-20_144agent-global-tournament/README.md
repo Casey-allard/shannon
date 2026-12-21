@@ -53,6 +53,12 @@ Dated entries, newest last. Record negative results too.
   published; map §7 integrates the verified refutations/no-gos. Residual:
   PO-1b finite-poset globalization unresolved; T-4 three finite gate-only
   diagnostics; p1b-w1 partition-rank floor has a proof gap and is not certified.
+- **2026-12-20 19:48 EST** — Late targeted audit closed. An unrostered backup
+  worker's candidate `P3-W23-EDGE-SHELL-GIBBS-KL` passes gate v7 but is excluded
+  from official counts: it assumes `|I|=vartheta(C7)^d` (non-integer for
+  d=4..7), is positive on the tight C5 control, and is a Bucket-25-dual
+  necessary-condition diagnostic, not a Θ bound. `SYNC_02_ADDENDUM.md` records
+  the independent audit; official verdicts unchanged.
 
 ## Claims
 
