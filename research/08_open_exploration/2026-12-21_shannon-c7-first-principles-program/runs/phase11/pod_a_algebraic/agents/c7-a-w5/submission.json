@@ -1,0 +1,90 @@
+{
+  "agent": "c7-a-w5",
+  "role": "Phase-11 Pod A direct worker: independent verification/certification of n=2 rational KKT candidates, support search, DNN lower bounds, exact rational PSD+nonnegative certificate, peer read-only check.",
+  "phase": 11,
+  "task": "task-102",
+  "tree": "tree-6be26c8968d658d3",
+  "objects": [
+    {
+      "name": "n2_exact_KKT_candidates",
+      "definition": "For C7 n=2, W2(s)=W_s tensor W_s (49x49), m2(s)=min_{p in Delta_49} p^T W2 p. Phase-10 rational candidates at s=14/25,29/50,3/5 with support sizes 21,20,20.",
+      "laws": {
+        "14/25": "m=13190812676266797/144694809804295625=0.0911629981345412; support21; min_off_support_slack=0.00037983906061012947 exact; min_p=0.00332355885; floors H17 margin lower .2784213468, H2 margin lower .1969875961; qx=.707030309",
+        "29/50": "m=60526034141811/655999347571844=0.0922653877108960; support20; slack=0.0032741909018825497; min_p=.00465612399; H17 margin lower .2423645499, H2 margin lower .1638506160; qx=.731400925",
+        "3/5": "m=143104/1534511=0.0932570701676300; support20; slack=.0066937284907048564; min_p=.00227678394; H17 margin lower .2101638405, H2 margin lower .1350128542; qx=.753303130",
+        "verification": "all exact Fraction solves; on-support residual exact0; primal weights positive sum1; dual feasibility exact; stored float m agrees within 2.8e-17"
+      },
+      "calibration": {"source": "outputs/n2_certification.json"}
+    },
+    {
+      "name": "n2_support_local_search",
+      "definition": "Exact KKT solves for single removal, single addition and all single swaps around candidate supports at s=3/5 and s=14/25.",
+      "laws": {
+        "result": "s=3/5: 580 swaps+20 removals+29 additions -> 0 other valid KKT candidates; base best. s=14/25: 588 swaps+21 removals+28 additions -> 0 other valid candidates; base best. any_lower_than_base=false for both."
+      },
+      "calibration": {"source": "outputs/n2_certification.json support_search"}
+    },
+    {
+      "name": "n2_DNN_bounds_reproduction",
+      "definition": "DNN relaxation max m s.t. W2(s)-mJ=P+N, P PSD, N>=0 entrywise. cvxpy SCS/CLARABEL at s=.56,.58,.6 and rational s0 below u1.",
+      "laws": {
+        "SCS": ".56 .0908520739738136, .58 .0908522058871105, .6 .09085115203402716 (matches Phase-10 w2)",
+        "CLARABEL": ".56 .09085197223520822, .58 .09085197139731754, .6 .09085197175716517, s0 .0908519720640523",
+        "rigor": "floating solver values only; solvers differ ~1e-6; no exact primal/dual/residual certificate; not rigorous lower bounds as stated. w4 labels K1 not certified and DNN_theta_minus2."
+      },
+      "calibration": {"source": "outputs/n2_certification.json dnn_numeric"}
+    },
+    {
+      "name": "n2_exact_rational_PSD_nonnegative_certificate",
+      "definition": "At rational s0=55495813208737/10^14 < u1: Wint integer 24x49 (scale 1e8), P=Wint Wint^T/1e16 exact PSD; m_rat=908519569864053/1e16=0.0908519569864053; N=W2(s0)-m_rat J-P >=0 exact.",
+      "laws": {
+        "exact_verification": "N entrywise >=0 exact (min exactly0); P PSD by Gram factor; identity W2(s0)=m_rat J+P+N exact",
+        "window_lower_bound": "W2(s) entrywise nondecreasing for s>=0, s0<u1, so for all s in [u1,3/5], p>=0: p^T W2(s)p >= p^T W2(s0)p = m_rat + p^T Pp + p^T Np >= m_rat. Thus m2(s)>=0.0908519569864053 rigorously all window; loss vs theta^-2 only 1.53e-8",
+        "u1_bracket": "at u1 product p1 tensor p1 gives m2(u1)<=theta^-2=.0908519722822265, so m2(u1) in [.0908519569864053,.0908519722822265]"
+      },
+      "calibration": {"source": "outputs/n2_dnn_rational_certificate.json; outputs/n2_certification.json"}
+    },
+    {
+      "name": "phase11_peer_readonly",
+      "definition": "Read-only check of w1..w4 Phase-11 outputs.",
+      "laws": {
+        "w1": "exact rational m values/supports agree; second-order local minima + multistart no lower; global not certified",
+        "w2": "exact rational numerator/denominator/support/min slack agree; DNN numerical only",
+        "w3": "CE obstruction/no proof, no counterexample",
+        "w4": "DNN theta^-2 and K1 numerical not certified; no rigorous global lower bound",
+        "lead": "no Phase-11 outputs present at read time"
+      },
+      "calibration": {"source": "outputs/peers_readonly.json"}
+    }
+  ],
+  "claims": [
+    {"claim": "Exact rational n=2 KKT candidates at s=14/25,29/50,3/5 independently solved: m values as listed; positive weights sum1, exact zero on-support residual, exact positive off-support dual slack; entropy floors H≥17/16L and H2≥17/16L pass with rigorous interval margins.", "status": "exact rational KKT + rigorous rational log intervals", "evidence": "outputs/n2_certification.json candidates_exact"},
+    {"claim": "Single removal/addition/swap support neighborhood around candidates at s=3/5 and s=14/25 yields no other valid KKT candidates and no lower minimum.", "status": "exact exhaustive local support search", "evidence": "outputs/n2_certification.json support_search"},
+    {"claim": "DNN lower bounds reproduced: SCS matches Phase-10 w2 values, CLARABEL differs; solver floats are not rigorous certificates; several sibling DNN/K1 values are numerical only.", "status": "numerical reproduction + rigor audit", "evidence": "outputs/n2_certification.json dnn_numeric; outputs/peers_readonly.json"},
+    {"claim": "Exact rational PSD+nonnegative certificate proves rigorously m2(s)≥0.0908519569864053 for all s∈[u1,3/5]; at u1 m2(u1)∈[.0908519569864053,.0908519722822265]. Gap to candidates remains, so global optimality not proved.", "status": "exact rational certificate", "evidence": "outputs/n2_dnn_rational_certificate.json; outputs/n2_certification.json"},
+    {"claim": "No sibling proof of global n=2 optimality or entropy-gap; all peer exact KKT data consistent; no counterexample found.", "status": "read-only verification", "evidence": "outputs/peers_readonly.json"},
+    {"claim": "Global n=2 optimality and entropy-gap for all global minimizers remain open; no Theta/unconditional bound claimed.", "status": "open/blocked", "evidence": "README §3"}
+  ],
+  "verification": {
+    "status": "PASS",
+    "receipts": ["outputs/n2_certification.json", "outputs/n2_dnn_rational_certificate.json", "outputs/peers_readonly.json"],
+    "exact_candidates_match_stored": true,
+    "exact_dual_feasible": true,
+    "support_local_search_any_lower": false,
+    "dnn_numeric_reproduced": true,
+    "dnn_floats_rigorous": false,
+    "rational_lower_bound_m_rat": 0.0908519569864053,
+    "rational_lower_bound_all_window": true,
+    "theta_minus2": 0.0908519722822265,
+    "candidate_m_s056": 0.0911629981345412,
+    "peer_exact_KKT_consistent": true,
+    "peer_rigorous_global_proof": false
+  },
+  "blockers": [
+    "Global optimality of n=2 candidates for s in [u1,3/5] not certified; rigorous rational lower bound .0908519569864 is below candidate .091163-.093257. Need stronger exact copositive/SOS hierarchy certificate or exhaustive minimizer classification.",
+    "DNN floating solver bounds are not rigorous; our rational PSD+nonnegative witness gives rigorous but weaker window lower bound.",
+    "Entropy-gap H>=(17/16)L_n for all global minimizers n>=2 remains unproved; only candidate points certified."
+  ],
+  "artifacts": ["README.md", "submission.json", "scripts/entropy_cert.py", "scripts/n2_certify.py", "scripts/peers_readonly.py", "outputs/n2_certification.json", "outputs/n2_dnn_rational_certificate.json", "outputs/peers_readonly.json"],
+  "verdict": "Phase-11 complete. Independently reproduced exact rational n=2 KKT candidates (m=.0911629981345412/.0922653877108960/.0932570701676300, supports21/20/20; exact positive primal and dual slack; entropy floors pass). Exhaustive single add/remove/swap support neighborhood found no better valid KKT. Reproduced DNN numeric bounds (SCS matches Phase10; CLARABEL differs) and confirmed they are not rigorous as floats. Built exact rational PSD+nonnegative certificate at rational s0<u1 proving rigorously m2(s)>=0.0908519569864053 for all s in window (1.53e-8 below theta^-2; at u1 bracket [.0908519569864,.0908519722822]) — still below candidates so global optimality open. Peer w1/w2 exact KKT agree; w3/w4 give no rigorous global proof; no counterexample."
+}

@@ -1,0 +1,79 @@
+{
+  "agent": "c7-pod-a/c7-a-w1",
+  "role": "Phase 11 direct worker Pod A: exact n=2 KKT/support classification for m_2(s)",
+  "tree_task": {"tree": "tree-6be26c8968d658d3", "phase": 11, "task": "task-102"},
+  "scope": "m_2(s)=min_{p in Delta_49} p^T(W_s otimes W_s)p, s in [u1,3/5], u1=0.5549581320873712; exact KKT/support/classification and candidates.",
+  "objects": [
+    {
+      "name": "n=2 StQP m_2(s)",
+      "definition": "W_s=I+s A(C7); M=W_s otimes W_s (49x49); m_2(s)=min_{p in Delta_49} p^T M p. At rational s=p/q, M is rational.",
+      "laws": {
+        "normalization": "p>=0, sum p=1; u1=1/(2cos(pi/7))=0.5549581320873712; theta=3.3176672073940954; at u1 product minimizer p1⊗p1 gives m2=theta^{-2}=0.0908519722822266 and the non-product p2 ties it.",
+        "monotonicity": "N/A (StQP); M indefinite for s>u1 (small negative eigenvalues from ±3 modes of W_s).",
+        "submultiplicativity": "N/A."
+      },
+      "calibration": {
+        "s56": {"support": 21, "m_exact": "13190812676266797/144694809804295625", "m_decimal": 0.0911629981345412},
+        "s58": {"support": 20, "m_exact": "60526034141811/655999347571844", "m_decimal": 0.0922653877108960},
+        "s60": {"support": 20, "m_exact": "143104/1534511", "m_decimal": 0.09325707016762995}
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "P11-C1_exact_kkt_all_candidates",
+      "statement": "At s=14/25,29/50,3/5 the Phase-10 candidates are exact rational KKT points: solving M_SS p=m1, sum p=1 over Q gives exact rational p>0 and m; all off-support dual slacks (Mp)_j-m are >=0 exactly.",
+      "status": "proved",
+      "evidence": "scripts/01_exact_kkt_candidates.py exact Fraction Gaussian elimination; outputs/01_exact_kkt_candidates.json/.log. Exact m values: .56 13190812676266797/144694809804295625; .58 60526034141811/655999347571844; .6 143104/1534511. min p_i .003324,.004656,.002277; dual feasible true all."
+    },
+    {
+      "id": "P11-C2_strict_local_minima_tangent",
+      "statement": "All three exact KKT points are strict second-order local minima on the simplex tangent space: minimum tangent Hessian eigenvalues are 0.124271482 (.56), 0.109743941 (.58), 0.096264535 (.60).",
+      "status": "proved",
+      "evidence": "scripts/03_support_orbits_classification.py; outputs/03_support_orbits_classification.json/.log (eigenvalues of QHQ on sum-zero tangent, filtered)."
+    },
+    {
+      "id": "P11-C3_symmetry_orbits",
+      "statement": "Under (D7 x D7) ⋊ S2 of order 392, each candidate support has orbit size 98 and stabilizer size 4; the .58 and .60 supports lie in the same orbit, while .56 is a distinct orbit.",
+      "status": "computer-assisted",
+      "evidence": "scripts/03; outputs/03_support_orbits_classification.json (orbit equality {0.56_vs_0.58:false, 0.56_vs_0.6:false, 0.58_vs_0.6:true})."
+    },
+    {
+      "id": "P11-C4_multistart_no_lower",
+      "statement": "260-start projected-gradient search at each rational s found no lower local minimum: .56 best 0.09118998096 > exact0.09116299813; .58 and .60 best match exact candidates. Grid points .555/.565/.575/.59 gave 0.09085718/0.09154525/0.09200015/0.09277571.",
+      "status": "numerical",
+      "evidence": "scripts/02_multistart_search.py; outputs/02_multistart_search.json/.log (260 starts x300 iters, top20 local minima stored)."
+    },
+    {
+      "id": "P11-C5_gap_rigorous_upper_numeric_lower",
+      "statement": "Exact rational StQP value gives rigorous upper m2 <= m_exact; numerical DNN SDP lower bounds from Phase10 w2 are 0.090852073974/.090852205887/.090851152034 at .56/.58/.60, leaving DNN gaps 3.10924e-4,1.41318e-3,2.40592e-3 to exact upper. Global optimality not certified; lower bounds are floating SDP not interval-certified.",
+      "status": "numerical",
+      "evidence": "outputs/01 exact m values; Phase10 w2 outputs/entropy_gap_analysis.json DNN lower values; README section 4."
+    },
+    {
+      "id": "P11-C6_u1_tie",
+      "statement": "At s=u1 the product minimizer p1⊗p1 has m2=theta^{-2}=0.0908519722822266 and the non-product p2 vertex ties it; at s>.56 product m1^2 is strictly above candidate.",
+      "status": "computer-assisted",
+      "evidence": "Phase10 w2 exact/KKT data; README section 3; m2(u1)=theta^{-2} exact algebraic."
+    }
+  ],
+  "blockers": [
+    "Rigorous global lower bound for m_2(s) closing DNN–candidate gap at s=.56,.58,.60 (or explicit lower point); current DNN values are floating.",
+    "Complete support/KKT branch classification as a function of s (3 known branches verified; full subset enumeration infeasible directly; symmetry orbits computed).",
+    "Entropy-gap/weak-TRMI remains open; no Theta(C7) bound claimed."
+  ],
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_exact_kkt_candidates.py",
+    "scripts/02_multistart_search.py",
+    "scripts/03_support_orbits_classification.py",
+    "outputs/01_exact_kkt_candidates.json",
+    "outputs/01_exact_kkt_candidates.log",
+    "outputs/02_multistart_search.json",
+    "outputs/02_multistart_search.log",
+    "outputs/03_support_orbits_classification.json",
+    "outputs/03_support_orbits_classification.log"
+  ],
+  "verdict": "Exact rational KKT verification of all three Phase-10 n=2 candidates: m(.56)=13190812676266797/144694809804295625 =0.0911629981345412 support21; m(.58)=60526034141811/655999347571844=0.092265387710896 support20; m(.60)=143104/1534511=0.09325707016762995 support20. Positivity and off-support dual slacks exact; tangent Hessian positive definite (min eig .12427,.10974,.09626) so strict local minima. Symmetry orbit size98 stabilizer4; .58/.60 same orbit, .56 distinct. 260-start projected gradient found no lower minimum (.56 best .09118998>candidate; .58/.60 match). Rational exact upper vs numerical DNN lower leaves gaps3.11e-4/1.41e-3/2.41e-3; global optimality not certified. No Theta bound."
+}

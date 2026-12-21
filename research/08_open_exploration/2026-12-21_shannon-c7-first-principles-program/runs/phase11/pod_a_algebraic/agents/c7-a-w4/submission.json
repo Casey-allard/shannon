@@ -1,0 +1,63 @@
+{
+  "agent": "c7-a-w4",
+  "role": "Pod A direct worker, Phase 11: global optimization / B&B and exact KKT data for n=2 m_2(s)",
+  "phase": "phase11",
+  "objects": [
+    {
+      "name": "n=2 minimizer m_2(s) and its KKT/local/global certificates",
+      "definition": "m_2(s)=min_{p in Delta_49} p^T (W_s tensor W_s) p, s in [u1,3/5]. Candidate support KKT: W_SS p = m 1, sum p=1, p>0 on S, (Wp)_z >= m off S.",
+      "laws": {
+        "normalization": "p probability on Z7^2; exact rational KKT solved over Q on support S (residual 0, weights>0, off-support slacks>0).",
+        "monotonicity": "Not a graph functional; f(P)=f(P^T) identically; translation averaging is not WLOG (uniform energy higher at s=.56).",
+        "submultiplicativity": "Not applicable; n=2 energy."
+      },
+      "calibration": {
+        "s=0.56": "support21, exact m=13190812676266797/144694809804295625=0.0911629981345412, min weight .003323559, min off-support slack 3.79839e-4, tangent lambda_min .124271>0 (strict local min); K1 lower .09108036308336534 (gap 8.2635e-5); DNN lower theta^-2=.09085197228222654 (gap 3.11026e-4).",
+        "s=0.58": "support20, exact m=60526034141811/655999347571844=.0922653877108960; K1 lower .09195459605406239 (gap3.10792e-4); DNN gap1.41342e-3.",
+        "s=0.60": "support20, exact m=143104/1534511=.0932570701676300; K1 lower .092765172912 (exact rational .092765173 certified Phase6/7; gap4.91897e-4); DNN gap2.40510e-3."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "P11-W4-C1",
+      "statement": "At s=.56=14/25 the support-21 KKT candidate is an exact rational strict local minimizer: m=13190812676266797/144694809804295625=0.0911629981345412, all weights positive (min .00332356), off-support slacks positive (min 3.79839e-4), tangent Hessian positive (lambda_min .124271>0, K_T lambda_min .010006>0). Same exact KKT/SOSC at .58 and .60; matches Phase-10 candidates and no better minimizer found.",
+      "status": "computer_assisted",
+      "evidence": "Phase-9 exact rational KKT table n2_minimizers.json; scripts/phase11_summary.py -> outputs/phase11_summary.json."
+    },
+    {
+      "id": "P11-W4-C2",
+      "statement": "Certified global lower bounds and gaps at s=.56/.58/.60: DNN theta^-2=.09085197228222654; K1 copositive SDP lower bounds .09108036308336534, .09195459605406239, .092765172912 (exact rational .092765173 only at .60). Gaps candidate-minus-K1: 8.2635e-5, 3.10792e-4, 4.91897e-4; no bound within 1e-6 was obtained.",
+      "status": "computer_assisted",
+      "evidence": "outputs/phase11_summary.json; prior c7-e-w2 01_k1_n2.json; exact .60 rational certificate verified Phase6/7."
+    },
+    {
+      "id": "P11-W4-C3",
+      "statement": "Structure of the n=2 minimizer: reshape P in R^{7x7}; rank(P)=6 at s=.56,.58,.60; at .56 there are 6 distinct weight values with multiplicities 1,4,4,4,4,4 (at .58/.60: 5 values each multiplicity 4); P is not symmetric (max asymmetry .0851 at .56) though f(P^T)=f(P) identically; translation averaging gives uniform p (energy .091722449 at .56) which is strictly worse than the minimizer .091162998, so translation-invariant reduction is not valid.",
+      "status": "numerical",
+      "evidence": "scripts/inspect_structure.py, scripts/check_avg.py, scripts/phase11_summary.py; outputs/phase11_summary.json."
+    },
+    {
+      "id": "P11-W4-C4",
+      "statement": "B&B/global optimization status: coordinatewise monotonicity (W_s entries nonnegative, so f is coordinatewise nondecreasing; box lower bound f(p)>=f(l)+2(Ml)(p-l)) gives valid Dirichlet/box bounds but no adaptive B&B in 49 dimensions certified a competitive bound in this round; support enumeration is 2^49/group order392; K1 SDP remains the strongest global lower bound and leaves gap 8.26e-5 at s=.56. No better local/global minimizer was found.",
+      "status": "proved",
+      "evidence": "README sections 3-4; prior Phase-10 estimates; outputs/phase11_summary.json."
+    }
+  ],
+  "blockers": [
+    "Close the K1-to-candidate gap at s=.56: 8.2635e-5 (candidate .09116299813 vs K1 .09108036308); need K2/higher copositive level or rigorous B&B/exact certificate.",
+    "K1 lower bound at s=.56/.58 is numeric SDP (optimal_inaccurate), not an exact rational certificate; only s=.60 has exact rational K1 .092765173.",
+    "Global optimality of the support-21 KKT minimizer at .56 (and support-20 at .58/.60) remains uncertified beyond K1/DNN lower bounds; no better minimizer found."
+  ],
+  "artifacts": [
+    "runs/phase11/pod_a_algebraic/agents/c7-a-w4/README.md",
+    "runs/phase11/pod_a_algebraic/agents/c7-a-w4/submission.json",
+    "runs/phase11/pod_a_algebraic/agents/c7-a-w4/scripts/phase11_summary.py",
+    "runs/phase11/pod_a_algebraic/agents/c7-a-w4/scripts/inspect_n2.py",
+    "runs/phase11/pod_a_algebraic/agents/c7-a-w4/scripts/inspect_structure.py",
+    "runs/phase11/pod_a_algebraic/agents/c7-a-w4/scripts/check_avg.py",
+    "runs/phase11/pod_a_algebraic/agents/c7-a-w4/scripts/validate_deliverables.py",
+    "runs/phase11/pod_a_algebraic/agents/c7-a-w4/outputs/phase11_summary.json"
+  ],
+  "verdict": "No better local/global minimizer than the Phase-10 n=2 candidates was found. Exact rational KKT local certificates: at s=.56 (14/25) support21 m=13190812676266797/144694809804295625=0.0911629981345412, all weights>0, off-support slack3.79839e-4, tangent Hessian positive (lambda_min .124271); at .58 support20 m=60526034141811/655999347571844=.0922653877108960; at .60 support20 m=143104/1534511=.0932570701676300. Certified global lower bounds: DNN theta^-2=.09085197228222654; K1 copositive SDP .09108036308336534 (.56), .09195459605406239 (.58), .092765172912 (.60; exact rational .092765173 only at .60). Gaps to candidate: 8.2635e-5, 3.10792e-4, 4.91897e-4; no certificate within 1e-6 at .56. Structure: rank6; distinct weight multiplicities 1,4,4,4,4,4 (.56) / 4x5 (.58,.60); P non-symmetric though f(P^T)=f(P); translation average uniform is strictly worse (.091722449 vs .091162998 at .56), so translation invariance is not WLOG. B&B: monotone box bounds valid but not competitive in 49 dims; K1 remains strongest known global lower bound. Exact vs numerical clearly separated. Corridor unchanged; no Theta claim."
+}

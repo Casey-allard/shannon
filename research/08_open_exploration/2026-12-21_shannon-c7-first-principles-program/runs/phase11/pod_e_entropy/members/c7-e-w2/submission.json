@@ -1,0 +1,50 @@
+{
+  "member": "c7-e-w2",
+  "phase": 11,
+  "task": "task-100",
+  "role": "Compute/test Gibbs-coupling entropy bound M(p)=sum p h_bin(p_x/m)-n Lambda ln(1/s)",
+  "status": "refutation",
+  "candidate_name": "The stated sufficient inequality M_bin>=c n is REFUTED: uniform global minimizers at s=u1 have M_bin<0 for all n>=2 (n2 -0.086832451, n3 -0.590250355, n4 -1.039214211, c_p->-0.3095); p1^4 also M=-0.022906638. True entropy gap H-L remains positive.",
+  "corridor": "unchanged 3.2588407547461085 <= Theta(C7) <= vartheta(C7)=3.3176672073940954; no finite-only Theta claim; EOH out of scope",
+  "results": {
+    "formula": "M(p)=sum_x p_x h_bin(p_x/m_n) - n Lambda_n ln(1/s); c_p=M/n; binary h_bin(t)=-t ln t-(1-t)ln(1-t); h1(t)=-t ln t documented separately",
+    "uniform_refutation": {
+      "description": "uniform p=1/7^n is a global minimizer at s=u1 with m=theta^{-n}, r=theta^n/7^n, Lambda=2u1/(1+2u1)=0.5260475418",
+      "rows": [
+        {"n":1,"r":0.47395246,"M_bin":0.382019891,"c_bin":0.382019891},
+        {"n":2,"r":0.22463093,"M_bin":-0.086832451,"c_bin":-0.043416226},
+        {"n":3,"r":0.10646438,"M_bin":-0.590250355,"c_bin":-0.196750118},
+        {"n":4,"r":0.05045906,"M_bin":-1.039214211,"c_bin":-0.259803553},
+        {"n":5,"r":0.02391519,"M_bin":-1.435940525,"c_bin":-0.287188105},
+        {"n":6,"r":0.01133466,"M_bin":-1.796570127,"c_bin":-0.299428355},
+        {"n":7,"r":0.00537209,"M_bin":-2.134953004,"c_bin":-0.304993286},
+        {"n":8,"r":0.00254612,"M_bin":-2.460406511,"c_bin":-0.307550814}
+      ],
+      "negative_ns": [2,3,4,5,6,7,8],
+      "asymptotic_c": -0.3095,
+      "consequence": "No c>0 (indeed not c=0) can make M_bin>=c n hold for all global minimizers; uniform n>=2 are exact rational global minimizers at u1."
+    },
+    "tested_points": {
+      "n3_hyperplane": {"M_bin": 0.11745586174404932, "c_bin": 0.03915195391468311, "H_minus_L": 0.2940346353798899},
+      "Hdef_s0_6": {"M_bin": 0.149966215185174, "c_bin": 0.049988738395058},
+      "n2_p2_known": {"M_bin": 0.2637330293345541, "c_bin": 0.13186651466727705},
+      "n1_min_vertex": {"M_bin": 0.24294038107542937, "c_bin": 0.24294038107542937},
+      "n2_LP_min": {"M_bin": 0.14844548706045896, "c_bin": 0.07422274353022948},
+      "n3_min": {"M_bin": -0.5902503552514562, "c_bin": -0.19675011841715206, "point": "uniform n3"},
+      "products": {"p1^2": 0.2483253989907167, "p1^3": 0.13999686637979886, "p1^4": -0.022906637922206263, "p1_x_p2": 0.19773549924190337, "p2^2": 0.1254086726915345},
+      "tightest_positive_M": {"value": 0.11745586174404932, "point": "n3 hyperplane"},
+      "h1_version": {"hyperplane_M_h1": -0.23090753535726932, "note": "h1 fails at hyperplane; binary h is main target"},
+      "any_M_bin_le_0": true,
+      "any_M_h1_le_0": true
+    },
+    "not_refuted": "True entropy gap H-L remains positive at tested points (uniform n3 H-L=2.239944784); only the coupling lower bound M_bin (Σp h_bin(r_x)) is too weak at high-entropy/large-support points.",
+    "artifacts": ["outputs/01_gibbs_entropy.json", "outputs/02_uniform_refutation.json"]
+  },
+  "artifacts": ["README.md", "submission.json", "scripts/01_gibbs_entropy.py", "scripts/02_uniform_refutation.py", "outputs/01_gibbs_entropy.json", "outputs/02_uniform_refutation.json"],
+  "claims": [
+    {"text": "The target M_bin(p)>=c n is false for every c>0 (and c=0) for all global minimizers: uniform p=1/7^n at s=u1 is a global minimizer and has M_bin<0 for all n>=2 (n2 -.086832451, n3 -.590250355, n4 -1.039214211, ..., c_p->-.3095); p1^4 also has M=-.022906638.", "status": "exact", "evidence": "exact formula M_bin=h_bin(theta^n/7^n)-n*Lambda*ln(1/u1), Lambda=2u1/(1+2u1); scripts/02_uniform_refutation.py outputs/02_uniform_refutation.json; outputs/01_gibbs_entropy.json."},
+    {"text": "At non-uniform tested points M_bin positive: n3 hyperplane +.117455862 (tightest positive, c=.039151954), Hdef .149966215, p2 .263733029, n1 min .242940381, p1^3 .139996866, p1^2 .248325399, p1x p2 .197735499, p2^2 .125408673.", "status": "numeric", "evidence": "outputs/01_gibbs_entropy.json."},
+    {"text": "h1(t)=-t ln t version fails at n3 hyperplane M_h1=-.230907535 and other points; binary h is main target. True entropy gap H-L remains positive at tested points (uniform n3 H-L=2.239944784); only the coupling lower bound is refuted.", "status": "exact", "evidence": "outputs/01_gibbs_entropy.json; README section 0/1."},
+    {"text": "No new counterexample to TRMI/entropy floors; the target must be dropped or restricted; no finite-only Theta claim.", "status": "numeric", "evidence": "README handoff; all outputs."}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "agent": "c7-a-w3",
+  "phase": "phase11",
+  "pod": "pod_a_algebraic",
+  "parent": "c7-pod-a",
+  "timeline": "tree-6be26c8968d658d3",
+  "task": "task-102",
+  "scope": "attack uniform positivity of CE H-L_n >= sum p_x h(p_x/m_n)-n Lambda_n ln(1/s) and/or prove H>=L_n+c n for all window global minimizers",
+  "claims": [
+    {"id": "W3P11-C1", "statement": "CE is NOT uniformly positive: at s=u1 the uniform distribution p_x=7^{-n} is a global minimizer (Fourier support {0} subset B^n, so in P_n; M p=m_n 1 with m_n=theta^{-n}). CE RHS = -0.0868324511 at n=2 and -0.5902503553 at n=3 (actual gaps +1.4932965, +2.2399448). At n=1 CE RHS=+0.3820199; at u1 hyperplane n=3 CE RHS=+0.1174559. Hence CE cannot certify a uniform c>0.", "status": "proved", "evidence": "outputs/phase11_obstruction.json uniform_n1/n2/n3/hyperplane_n3; rowsum_dev ~1e-17; exact Fourier/KKT proof in README section 1"},
+    {"id": "W3P11-C2", "statement": "H2 bound: H(p)>=H2(p)=L_n+ln(1/q_x), q_x=||p||^2/m. Therefore any exponential collision decay q_x<=e^{-c n} (c>0) proves the entropy gap H>=L_n+c n. At uniform n2/n3 and hyperplane n3 the H2 bound equals the actual gap (H=H2 for these uniform-on-support distributions).", "status": "proved", "evidence": "README section 2; outputs/phase11_obstruction.json H2_gap_lower and qx"},
+    {"id": "W3P11-C3", "statement": "Conditional Renyi-2 row bound H(Y|X)>=-ln(B/m^2) with B=sum p_x p_y^2 M_xy^2=sum p_y^2(M_{s^2}^{tensor n} p)_y. Since M_{s^2}<=M_s entrywise and (M_s p)_y=m on supp(p), B<=m||p||^2, so the R2 gap bound <= H2 gap - n Lambda ln(1/s) <= H2 gap; R2 is dominated by H2 and gives no improvement (numerically uniform n3 2.1108 vs H2 2.2399; hyperplane .08125 vs .29403).", "status": "proved", "evidence": "README section 2; outputs/phase11_obstruction.json R2_gap_lower"},
+    {"id": "W3P11-C4", "statement": "No proof of any c>0 in H>=L_n+c n, no proof of H>=(17/16)L_n, and no counterexample to H>=L_n+c n found. Max-atom p_x<=m implies only q_x<=1; need global minimizer structure beyond atom bounds. Missing lemma: prove q_x=||p||^2/m_n(s)<=e^{-c n} for some c>0 on all window global minimizers (sufficient via H2), or directly H>=L_n+c n.", "status": "conjecture", "evidence": "README sections 3-4; outputs/phase11_obstruction.json verdict"},
+    {"id": "W3P11-C5", "statement": "Renyi-alpha bounds remain <=L_n; alpha->inf yields only max p_x<=m; CE binary-atom bound fails at uniform minimizers because p_x/m is small; need full compatible-y conditional entropy or collision control.", "status": "proved", "evidence": "README sections 1 and 3; Phase10 Renyi obstruction"}
+  ],
+  "blockers": [
+    "Prove exponential collision decay q_x=||p||^2/m_n(s)<=e^{-c n} (c>0) for all window global minimizers, which by H>=H2 gives H>=L_n+c n; or prove H>=L_n+c n directly.",
+    "CE bound is rigorously refuted as a uniform certificate by uniform minimizers at u1 n=2,3; improved conditional-entropy lower bound must use the full row distribution, not only the diagonal atom.",
+    "No proof of H>=(17/16)L_n / q_x<=m_n^{1/16}; no counterexample to any positive c found."
+  ],
+  "artifacts": ["README.md", "submission.json", "scripts/phase11_ce_obstruction.py", "outputs/phase11_obstruction.json", "outputs/phase11_ce_obstruction.run.log"],
+  "verdict": "Phase 11: rigorous obstruction to uniform positivity of the Phase-10 CE bound: uniform distribution at u1 is a global minimizer for every n, and CE RHS is negative at n=2 (-.0868325) and n=3 (-.5902504), while actual gaps are positive. Positive linear entropy gap reduces via H>=H2 to exponential collision decay q_x<=e^{-c n} (open). Conditional Renyi-2 row bound is dominated by H2. No proof of any c>0 or of H>=(17/16)L_n, no counterexample; missing lemma is q_x<=e^{-c n} for some c>0 on all window global minimizers."
+}

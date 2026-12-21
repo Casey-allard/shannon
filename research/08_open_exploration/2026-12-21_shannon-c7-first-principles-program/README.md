@@ -94,6 +94,11 @@ Dated entries, newest last. Record negative results too.
   LSI relaxations shown insufficient; n=1 global solved; n=2 nonproduct KKT
   beats product. α(Q_H²)=21 remains exact finite. Pod V: 38 entries, 0
   solution claims. See `PHASE10_SYNTHESIS.md`.
+- **2026-12-21 16:33 EST (Phase 11)** — Gibbs-coupling diagonal-entropy target
+  refuted at exact uniform global minimizers for n≥2; true entropy gap and
+  weak TRMI remain open/no counterexample. n=2 global optimality reduced
+  (K1 gap) but not certified. α(Q_H²)=21 carried. Pod V: 37 entries, 0
+  solution claims. See `PHASE11_SYNTHESIS.md`.
 
 ## Claims
 

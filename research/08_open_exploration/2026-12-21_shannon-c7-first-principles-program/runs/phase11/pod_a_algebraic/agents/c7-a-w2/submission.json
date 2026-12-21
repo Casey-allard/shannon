@@ -1,0 +1,100 @@
+{
+  "agent": "c7-a-w2",
+  "role": "Phase 11 direct worker, Pod A (lead c7-pod-a), task-102, tree tree-6be26c8968d658d3; n=2 global certification / SOS-copositive",
+  "objects": [
+    {
+      "name": "Exact rational n=2 KKT certificates",
+      "definition": "For s=14/25,29/50,3/5, solve 2 W_2[S,S] p = lambda 1, sum p=1 over Q on Phase-9 n=2 supports; check p>0 and off-support slacks (W_2p)_i - lambda >0.",
+      "laws": {
+        "normalization": "exact rational first-order KKT + strict complementarity; strict local min with numeric positive tangent Hessian; not global proof.",
+        "monotonicity": "not applicable",
+        "submultiplicativity": "not applicable"
+      },
+      "calibration": {
+        "s14_25": {
+          "support": 21,
+          "m_num": 13190812676266797,
+          "m_den": 144694809804295625,
+          "m": 0.0911629981345412,
+          "min_p": 0.0033235588512,
+          "min_slack": 0.0003798390606
+        },
+        "s29_50": {
+          "support": 20,
+          "m_num": 60526034141811,
+          "m_den": 655999347571844,
+          "m": 0.09226538771089599,
+          "min_p": 0.004656123994,
+          "min_slack": 0.003274190902
+        },
+        "s3_5": {
+          "support": 20,
+          "m_num": 143104,
+          "m_den": 1534511,
+          "m": 0.09325707016762995,
+          "min_p": 0.00227678394,
+          "min_slack": 0.00669372849
+        }
+      }
+    },
+    {
+      "name": "DNN copositive lower bounds and Parrilo K1 SOS attempt",
+      "definition": "DNN: max m s.t. A-mJ=P+N, P PSD,N>=0 (49x49), SCS/CLARABEL. K1: G-invariant Gram Q (2164 orbit vars, 808 quartic orbit constraints, Q>>0) maximizing m for (x^T(A-mJ)x)(sum x)^2 SOS.",
+      "laws": {
+        "normalization": "DNN gives rigorous (numerical tolerance) lower bound on m_2(s); K1 SOS would be stronger; not closed.",
+        "monotonicity": "not applicable",
+        "submultiplicativity": "not applicable"
+      },
+      "calibration": {
+        "DNN_lower": {
+          "s0.56": 0.090852074,
+          "s0.58": 0.090852206,
+          "s0.60": 0.090851152
+        },
+        "candidate_gap": {
+          "s0.56": 0.0003109,
+          "s0.58": 0.0014132,
+          "s0.60": 0.0024059
+        },
+        "K1_status": "constructed (2164 vars,808 constraints, Bmat nnz1500625); SCS dense 1225 PSD solve did not return within minutes; no value/certificate"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "P11-KKT",
+      "statement": "Exact rational KKT certificates (strictly positive rational weights, exact on-support equality, strictly positive rational off-support slacks) exist for the n=2 candidates at s=14/25,29/50,3/5 with exact m values; they are strict local minima (numeric positive tangent Hessian) but not global certificates.",
+      "status": "computer-assisted",
+      "evidence": "scripts/n2_certificates.py; outputs/n2_certificates.json."
+    },
+    {
+      "id": "P11-DNN",
+      "statement": "DNN PSD+nonnegative lower bounds are 0.090852074 (.56), 0.090852206 (.58), 0.090851152 (.60), leaving gaps 3.1e-4,1.4e-3,2.4e-3 to the KKT candidates; DNN does not close the gap.",
+      "status": "numerical",
+      "evidence": "Phase-10 outputs and recheck; README section2."
+    },
+    {
+      "id": "P11-K1",
+      "statement": "Parrilo K1 SOS relaxation with full D7 wr S2 symmetry reduction was constructed (2164 Gram orbit variables, 808 quartic monomial orbits, sparse 1225x1225 PSD Gram); SCS returned status 'infeasible' in ~62s (outputs/sos_k1_s056.json), likely due to a symmetry-orbit/quotient formulation bug (feasible m should exist for low m); no K1 bound or exact rational SOS/copositive certificate obtained.",
+      "status": "open",
+      "evidence": "scripts/sos_k1_attempt.py; outputs/sos_k1_s056.log (construction reached SCS call)."
+    }
+  ],
+  "blockers": [
+    "n=2 global optimality not certified: DNN gap remains; K1 SOS SDP solve not completed (dense 1225 PSD, 2164 variables/808 constraints); symmetry block diagonalization or sparse/interval methods needed.",
+    "No exact rational SOS/copositive certificate for entropy-gap inequalities obtained.",
+    "No proof and no counterexample of H>=(17/16)L_n or c>0; Phase-10 candidates remain."
+  ],
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/n2_certificates.py",
+    "scripts/sos_k1_attempt.py",
+    "outputs/n2_certificates.json",
+    "outputs/n2_certificates.log",
+    "outputs/sos_k1_s056.log",
+    "outputs/sos_k1_s056.json if completed",
+    "outputs/sos_k1_s056.json"
+  ],
+  "verdict": "Exact rational KKT certificates (p>0, exact zero on-support residual, rational positive off-support slacks) for n=2 candidates at s=14/25,29/50,3/5 with exact m 0.0911629981/0.0922653877/0.0932570702; DNN lower bounds 0.09085207/0.09085221/0.09085115 leave gaps 3.1e-4/1.4e-3/2.4e-3. Symmetry-reduced Parrilo K1 SOS SDP constructed (2164 Gram orbit variables,808 quartic orbit constraints) but SCS returned infeasible (~62s; likely formulation gap); no exact rational SOS/copositive gap closure and no entropy-gap proof/counterexample."
+}
