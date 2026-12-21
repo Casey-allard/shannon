@@ -1,0 +1,71 @@
+{
+  "member": "c7-e-w1",
+  "phase": 15,
+  "task": "task-115",
+  "status": "candidate",
+  "phase15_status": "a-distribution and support bound Sgap=E[log C(n,a)+a ln2]-mu ln(1/s) computed for 27 candidate rows; all Sgap>0, Sgap>=kappa*mu holds everywhere, no negative/zero Sgap found. Minimum Sgap (absolute and per n) .0244143935 at p1 n1 u1; minimum Lambda .129620369 at p* s=.6. Proof of uniform Sgap>=c n>0 or Lambda>=Lambda0>0 remains open. No unconditional Theta claim.",
+  "target": "Phase 15: compute exact a-distribution and support bound Sgap for all known candidates (p1,p2,p1^2,p1^3,p1xp2,H u1/s=.6,uniform n1-3,S62,S65,p*,S20,BranchA,products); report E L,mu,Lambda,Sgap,gap vs Rphi/R2; find min Sgap; verify Sgap>=kappa mu and equality cases. Natural logs; a=#{adjacent coords}; L(a)=log C(n,a)+a ln2; mu=E_q[a]=nLambda; Sgap=E L(a)-mu ln(1/s); kappa=ln2-ln(1/u1)=.104284574798.",
+  "phase15_findings": [
+    "Support bound proved: given X=x and a=a(x,Y), support of Y is at most C(n,a)*2^a states (choose a adjacent coords and signs); H(Y|X)=H(Y,a|X)>=H(Y|X,a)>=E[log C(n,a)+a ln2]=E L(a); H-L=H(Y|X)-mu ln(1/s)>=Sgap.",
+    "Crude bound proved: L(a)>=a ln2 (log C(n,a)>=0), so E L>=mu ln2, Sgap>=mu[ln2-ln(1/s)]>=mu[ln2-ln(1/u1)]=kappa mu since s>=u1; kappa=.1042845747982657. Equality in L>=a ln2 iff a in {0,n} a.s.; Sgap=kappa mu additionally requires s=u1 (or mu=0). Verified Sgap-kappa mu>=0 all rows (max violation0). H s=.6 has a in {0,3} but Sgap>kappa mu by .070626 because s>u1.",
+    "Lead values reproduced: p1 Sgap=.0244143935 (E L=.162275,target=.137860,mu=.234113,Lambda=.234113; kappa mu=.02441439); H u1 .079699 (E L=.529736,target=.450037); p* .383228; S62 .343612; S65 .358724; uniform n1 .054859,n2 .455350,n3 .986299; p2 .193827; p1xp2 .556974; n2 S20 .188844.",
+    "All 27 rows Sgap>0; minimum Sgap absolute .0244143935 at p1 (also minimum per n .0244143935); minimum Lambda .129620369 at p* s=.6 (mu=.388861, EL=.581868,target=.198640,Sgap=.383228); next min Lambda n2 S20 .149904, S62 .168236, S65 .175198, p2 .194034, p1xp2 .207394, p1 .234113.",
+    "a-distributions: p1 [.765887,.234113]; p2 [.695342,.221249,.083410]; p1^3 [.449256,.411980,.125932,.012832]; p1xp2 [.532553,.332240,.115680,.019527]; H u1 [.745251,0,0,.254749]; H s=.6 [.698324,0,0,.301676]; S62 [.701091,.163008,.066001,.069900]; S65 [.684669,.181098,.058202,.076032]; p* [.705607,.210024,.074272,.010098]; uniform n3 [.106464,.354500,.393465,.145571]; H^2 n6 [.555399,0,0,.379704,0,0,.064897] (a=3 becomes interior).",
+    "Sgap vs R2/Rphi: Sgap is smaller at most rows (p1 .0244 vs R2 .263963/Rphi .327957; p2 .193827 vs .311469/.431685; H u1 .079699 vs .081251/.152491; H s=.6 .165006 vs .166621/.197298; uniform n3 .986299 vs2.110798/2.219799), but at S62 .343612 vs R2 .287901/Rphi .407481; S65 .358724 vs .315645/.439650; p* .383228 vs .343801/.483097 it lies between R2 and Rphi. No uniform ordering; all positive. R2 values updated in sequential_chain.json (min .08125121 at H u1).",
+    "Products: qa convolution. H^2 n6 Sgap=1.296891 (E L=2.196965,target=.900074,mu=1.528496, Lambda=.254749; a=3 interior => E L exceeds mu ln2); H^3 2.762698; p1^5 1.529097; p1^6 1.998546; p2^3 1.644424; p1^2xp2^2 1.768457; Hxp1 .616463; Hxp2 1.027261. All positive.",
+    "No uniform proof: Sgap>=kappa Lambda n; uniform positive Sgap>=c n follows from any uniform Lambda>=Lambda0>0. Known Lambda min .129620 at p*, but no lower bound on Lambda for all global minimizers proved; codes at s=1 have Lambda=0 (outside window); within [u1,.6] no proof rules out small Lambda. Interior-a log C(n,a) extras can compensate at p*/S62/products but tightest Sgap p1 n1 has no interior-a. No counterexample with Sgap<=0 or mu=0 on window."
+  ],
+  "proof_attempt_steps": [
+    "Proved support-size bound via partition by X and a; derived H-L>=Sgap.",
+    "Proved L(a)>=a ln2, Sgap>=mu ln(2s)?? equivalently kappa mu; checked equality cases a in {0,n} and s=u1; verified all rows.",
+    "Computed q_a by summing q over compatible pairs for each a; verified products via convolution; computed E L, mu, Lambda, target, Sgap, kappa mu; compared to Rphi/R2.",
+    "Found min Sgap at p1 .0244143935; min Lambda at p* .129620369; no negative values or kappa failures.",
+    "Analytic reduction: uniform Sgap>=c n follows from Lambda>=Lambda0>0; no lower bound proved. Interior-a entropy could strengthen but not proved uniformly."
+  ],
+  "missing_all_n_lemma": "Prove Sgap=E[L(a)]-mu ln(1/s)>=c n>0 uniformly for all window global minimizers (or any weak entropy gap H-L>=c n). Sufficient route: uniform Lambda_n>=Lambda0>0 gives Sgap>=kappa Lambda0 n (kappa=.104284574798). Or prove a positive lower bound on mu plus interior log C(n,a) extras. No proof/counterexample; if proved gives TRMI(c/ln theta) and conditional Theta<theta via Phase-7 integration. No unconditional Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "All 27 computed candidates have Sgap>0; minimum .0244143935 at p1; no negative or zero Sgap in window; minimum Lambda .129620369 at p*.",
+    "Sgap>=kappa*mu holds on every row; equality at p1/uniform n1/H u1 (s=u1, a in {0,n}); H s=.6 has strict margin .070626 because s>u1; n1 branch s=.58,.60 strict.",
+    "Codes at s=1 have mu=0 (outside window); no window candidate with mu=0 or Sgap<=0 found."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase15/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase14.md",
+    "submission.json",
+    "submission_phase14.json",
+    "scripts/support_bound.py",
+    "scripts/sequential_chain.py",
+    "scripts/product_scaling.py",
+    "outputs/support_bound.json",
+    "outputs/sequential_chain.json",
+    "outputs/product_scaling.json"
+  ],
+  "claims": [
+    {
+      "text": "Support bound H(Y|X)>=E[log C(n,a)+a ln2]=E L(a) and H-L>=Sgap proved",
+      "status": "proved algebra",
+      "evidence": "README.md section 0; submission.json"
+    },
+    {
+      "text": "Sgap>=kappa mu with kappa=.104284574798; equality iff a in {0,n} a.s. and s=u1; verified all 27 rows",
+      "status": "proved inequality + numeric verification",
+      "evidence": "outputs/support_bound.json; scripts/support_bound.py"
+    },
+    {
+      "text": "All computed candidates Sgap>0; min .0244143935 at p1 (also per n); min Lambda .129620369 at p*; lead values p1 .024414, H u1 .079699, p* .383228, S62 .343612, S65 .358724 matched",
+      "status": "numeric table; no counterexample",
+      "evidence": "outputs/support_bound.json"
+    },
+    {
+      "text": "Sgap vs R2 and Rphi compared; Sgap generally smaller; all positive; R2 min .081251 at H u1",
+      "status": "numeric comparison",
+      "evidence": "outputs/support_bound.json; outputs/sequential_chain.json; README.md section 2"
+    },
+    {
+      "text": "Uniform proof Sgap>=c n>0 or Lambda>=Lambda0>0 remains open; products positive including H^2 n6 Sgap=1.296891; no unconditional Theta claim",
+      "status": "open/candidate",
+      "evidence": "README.md sections 0,3; submission.json"
+    }
+  ]
+}

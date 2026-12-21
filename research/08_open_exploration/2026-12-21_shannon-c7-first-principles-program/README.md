@@ -115,6 +115,10 @@ Dated entries, newest last. Record negative results too.
   bound R_phi positive at all tested exact minimizers (min +.15249 at n3 H);
   no uniform proof. m=4 Q_H²: no code≥226, best product225, θ ceiling299.
   Pod V: 37 entries, 0 solution claims. See `PHASE14_SYNTHESIS.md`.
+- **2026-12-21 17:35 EST (Phase 15)** — Support-size `H(Y|X)≥E L(a)` route
+  refuted (direction error; global H×H n6 counterexample). R_phi/R2 remain
+  valid and positive at all tests, still unproved uniformly. Pod V: 19
+  entries, 0 solution claims. See `PHASE15_SYNTHESIS.md`.
 
 ## Claims
 

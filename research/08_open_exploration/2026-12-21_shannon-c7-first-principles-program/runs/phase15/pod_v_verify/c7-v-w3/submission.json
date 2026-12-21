@@ -1,0 +1,116 @@
+{
+ "auditor": "c7-pod-v/c7-v-w3",
+ "phase": 15,
+ "timeline_tree": "tree-6be26c8968d658d3",
+ "shared_task": "task-116",
+ "generated_utc": "2026-12-21T22:35:52Z",
+ "audit_target": "Phase15 Pod S/L absent; only Pod E (sequential entropy support-size/simple-bound and Lambda lower bound) and Pod V. Audit support bound, Sgap/Lambda diagnostics, R_phi/R2 validity, m4 Q_H\u00b2 updates.",
+ "status": "final_audit_at_lead_close",
+ "overall_verdict": {
+  "complete_Theta_C7_proof_exists": "NO",
+  "corridor": "unchanged 3.2588407547461085 <= Theta(C7) <= 3.3176672073940954",
+  "pods": "phase15 dirs only pod_e_entropy and pod_v_verify; pod_s_spectral and pod_l_lower ABSENT. No Pod S/L files; no phase15 m4 Q_H\u00b2 code updates. Pod E support-size/simple-bound work audited.",
+  "support_bound": "REFUTED/INVALID LOGIC: claim H(Y|X)>=E[L(a)], L(a)=log C(n,a)+a ln2 is FALSE; support size gives UPPER H(Y|X,a)<=E L(a), not lower. Explicit global counterexample H\u00d7H n6 at u1 (tensor of two global H minimizers): q_a distribution {0:.5553985745,3:.3797042089,6:.0648972166}; E L=2.1969647949 > H(Y|X)=1.48814336 (excess .70882143); actual gap H-L=.58806927; Sgap=1.29689070 exceeds gap, so Sgap is only an empirical diagnostic, NOT a lower bound. Root initial PHASE15_RESULTS claimed bound; corrected17:35 + BLOCKER retract; w5 harness explicitly refutes; w2/w4 READMEs still repeat stale invalid step.",
+  "sgap_lambda": "Diagnostics only: Sgap>0 all tested (min .0244143935 p1 n1 u1; H u1 .07969927; Hdef .16500610; p* .38322823; S62 .34361177; S65 .35872441; uniform n1 .05485864; uniform n2/n3 .45535031/.98629901); algebra Sgap>=kappa*mu with kappa=ln(2u1)=.1042845748 valid for heuristic; equality iff s=u1 and a\u2208{0,n} a.s. (p1 n1,uniform n1,H u1); but this does not bound H-L. Lambda=mu/n positive all candidates, min known p* n3 s=.6 .129620369; no uniform lower bound Lambda>=Lambda0 proved; no \u039b\u21920 face point found; s=1 codes \u039b=0 global there.",
+  "sequential_bounds": "VALID BUT UNPROVED: R_phi=\u03a3E\u03c6(C_i)-n\u039bln(1/s) min +.15249066 at H u1; R2=\u03a3E[-ln C_i]-n\u039bln(1/s) min +.08125121 at H u1; both positive all tested; simple phi(C)>=1-C fails at H (R_simple\u2248-.037884), so that simple bound cannot prove gap; per-coordinate bounds impossible (C_i=1 deterministic rows at H levels2,3); no uniform proof and no certified-global counterexample to Rphi/R2 target. Support bound dead as proof route.",
+  "m4_QH2": "No phase15 Pod S/L updates; carried phase14: G=Q_(1,1,2,3) \u03b1(G)=15 exact; product225 verified zero conflicts; lift to C7^8 size49*225=11025; no code\u2265226 found; theta(G\u00b2)=299.548039152\u21d2\u03b1(G\u00b2)\u2264299; \u03b8'=\u03b8 tight no Schrijver improvement; row-fibre LP321.5625/MILP dual320 weak>299; exact \u03b1(G\u00b2)\u2208[225,299] OPEN; targets226/248/260/290 open,\u2265300 impossible. \u03b1(C7^4)=108 never upper; authority108\u2264\u03b1\u2264112 (Lean114).",
+  "summary": "Phase15 only Pod E sequential support-size work (Pod S/L absent). Proposed support-size bound H(Y|X)>=E L(a) is invalid direction; explicit H\u00d7H n6 global counterexample E L=2.19696>H(Y|X)=1.48814, Sgap1.29689>actual gap.58807; Sgap/Sgap>=\u03ba\u03bc/Lambda tables are empirical diagnostics only; \u039b lower bound unproved; simple1\u2212C fails at H; Rphi/R2 remain valid candidate-level bounds positive but unproved uniformly. No certified counterexample to Rphi/R2; no Theta(C7) proof; corridor unchanged. m4 Q_H\u00b2 phase14 bounds carried225\u2013299; no new code."
+ },
+ "receipts_scripts": [
+  "scripts/audit_p15_support.py",
+  "scripts/build_submission.py",
+  "inherited phase14 audit_qh2_codes.py"
+ ],
+ "receipts_outputs": [
+  "outputs/audit_p15_support.{json,out}",
+  "outputs/phase15_pods_poll.log",
+  "inherited phase14 receipts"
+ ],
+ "candidates": [
+  {
+   "id": "P15-E1",
+   "source": "Pod E PHASE15_BRIEF/PHASE15_RESULTS initial, BLOCKER correction, w2/w4 tables, w5 harness",
+   "claim": "Support-size bound H(Y|X)>=E[L(a)], L(a)=log C(n,a)+a ln2; Sgap=E L-\u03bcln(1/s)<=gap; Sgap>=\u03ba\u03bc; uniform Lambda lower bound would prove gap.",
+   "checks": [
+    "Logic: H(Y|X)=H(Y|X,a)+H(a|X)>=H(Y|X,a) valid; but H(Y|X,a)<=E L(a) (entropy on at most C(n,a)2^a points is at most log count); uniform-on-support maximizes entropy. Claimed lower direction is reversed.",
+    "Independent scripts/audit_p15_support.py -> outputs/audit_p15_support.{json,out}: use H n3 u1 exact known q_a {0:.74525067896,3:.25474932104}; H(Y|X)=.74407168238 per block; H\u00d7H n6 global u1 a-distribution convolution {0:.55539857449,3:.37970420894,6:.06489721657}; E L=L(3)p3+L(6)p6=2.19696479487; H(Y|X)=2*.74407168238=1.48814336475; EL-HY=.70882143012>0; actual gap H-L=2*.29403463537=.58806927074; Sgap=EL-target(.90007409401)=1.29689070086>gap by3.5? difference .70882143. Thus claimed H(Y|X)>=EL is FALSE at genuine global minimizer H\u00d7H u1.",
+    "Pod E w5 ptc_phase15_report: support_bound_violations_among_candidates ['HxH_n6_u1']; negative steps explicitly H(Y|X,a)<=EL upper, Sgap not lower; also notes p1^4 violation?; general counterexample X constant,a uniform{0,1,2},Y deterministic: H=ln3=1.0986<EL=1.4256. Root PHASE15_RESULTS at17:35 corrected + BLOCKER retract all Sgap bound wording; w2/w4 README still stale invalid step. w5 status PASS means harness executed, negative conclusions explicit.",
+    "Sgap>=\u03ba\u03bc algebra true for heuristic (L(a)>=a ln2,\u03ba=ln2-ln1/u1=ln2u1=.1042845748); equality iff s=u1 and a\u2208{0,n} a.s. (p1 n1,uniform n1,H u1); but no relation gap>=Sgap since EL can exceed HY."
+   ],
+   "outcome": "REFUTED/OVERCLAIM: support-size bound H(Y|X)>=E L(a) false; explicit global H\u00d7H n6 counterexample; Sgap only empirical diagnostic, not lower bound. Root corrected/BLOCKER retract; w2/w4 README stale.",
+   "verdict": "REFUTED support bound / OVERCLAIM corrected in root BLOCKER"
+  },
+  {
+   "id": "P15-E2",
+   "source": "Pod E w2/w4/w1/w5 diagnostic tables",
+   "claim": "Sgap and Lambda empirical values positive across tested candidates; min Sgap p1 .024414; min Lambda p* .129620; no negative/tiny; no uniform Lambda0 proof.",
+   "checks": [
+    "w4 sgap_table.json 23 rows/w2 80 points: all Sgap>0, Sgap>=\u03ba\u03bc True; min Sgap p1 n1 u1 .024414393495; next BranchA s=.6 .04192639, uniform n1 .05485864, H u1 .07969927, Hdef s=.6 .16500610, n2 S20 .18884449, p2 .19382736, S62 .34361177, S65-original .35872441, p* .38322823; uniform n2/n3 .45535031/.98629901. Values are arithmetic diagnostics only per E1; not lower bounds.",
+    "Min known Lambda=mu/n p* n3 s=.6 .129620369; next n2 S20 .14990438,S62 .16823648,S65 .17519844,p2\u00b2 .19403411,p1 .234113,H u1 .254749,Hdef .301676,uniform n1 .526048. No Lambda\u22640 found; no face point with \u039b\u21920; s=1 codes \u039b=0 global there; no lower bound \u039b>=\u039b0 proved.",
+    "\u03ba=ln2-ln(1/u1)=ln(2u1)=.1042845748 verified; Sgap>=\u03ba\u03bc equality cases p1 n1,uniform n1,H u1; H\u00d7H strict. Even uniform Lambda bound would not repair invalid Sgap->H(Y|X) step (E1). no proof/counterexample to target."
+   ],
+   "outcome": "VALID EMPIRICAL DIAGNOSTICS ONLY: Sgap positive all tested/min .024414; Lambda positive/min .129620; no lower bound \u039b proved; no negative/tiny found; cannot prove entropy gap.",
+   "verdict": "VALID DIAGNOSTIC / NOT A BOUND (Lambda lower bound OPEN)"
+  },
+  {
+   "id": "P15-E3",
+   "source": "Phase14 sequential bounds carried; Pod E Phase15 BLOCKER",
+   "claim": "R_phi and R2 valid candidate-level lower bounds; R_phi min+.15249066,R2 min+.08125121 at H u1; simple1\u2212C fails at H; no uniform proof/counterexample.",
+   "checks": [
+    "Valid: chain rule H(Y|X)=\u03a3 E H(q_i); H(q_i)>=\u03c6(C_i) where \u03c6(C)=min entropy of 7-symbol law with collision C; hence H-L>=R_phi:=\u03a3E\u03c6(C_i)-n\u039bln(1/s); R2:=\u03a3E[-ln C_i]-n\u039bln(1/s) valid via \u03c6>=-lnC. Values phase14: R_phi min+.15249066 H u1; R2 min+.08125121 H u1; all pilot/tested candidates positive; products additive Rphi(p\u2297r)=sum; no certified-global counterexample found.",
+    "Simple bound \u03c6(C)>=1-C fails at H u1: EC_i~[.587847,1,1], sum(1-EC)=.412153<target .450037 => R_simple~-.037884<0 (my audit_p15_support). So simple1\u2212C cannot prove; must use -ln C/Rphi/full conditional distribution.",
+    "Per-coordinate proof impossible: H levels2,3 deterministic C=1 \u03c6=0; positive cost carried by other positions/global structure. Support-size heuristic dead by E1; no new valid lower bound from Phase15. Uniform Rphi/R2>=c n unproved; no conditional/unconditional Theta bound; corridor unchanged."
+   ],
+   "outcome": "VALID R_phi/R2 BOUNDS POSITIVE AT TESTED POINTS; UNIFORM PROOF OPEN; simple1\u2212C and support-size heuristics fail; no certified counterexample to Rphi/R2 target.",
+   "verdict": "VALID CANDIDATE-LEVEL / UNIFORM PROOF OPEN"
+  },
+  {
+   "id": "P15-E4",
+   "source": "Pod S/L absent; m4 Q_H\u00b2 carried phase14",
+   "claim": "Any phase15 Pod S/L or m4 Q_H\u00b2 code update/theta inference.",
+   "checks": [
+    "runs/phase15 dirs only pod_e_entropy,pod_v_verify; pod_s_spectral and pod_l_lower absent. No phase15 Pod S/L files; no new Q_H\u00b2 code/lift/theta claims. Pod V scripts audit_qh2_codes_phase14/audit_m4square_codes present but no new result claims beyond phase14.",
+    "Carried phase14: G=Q_(1,1,2,3) 343v deg80 edges13720 \u03b1=15 exact; product225 verified zero conflicts; lift C7^8 size49*225=11025; no code\u2265226 found (ILS/single-removal/46 maxset analysis non-exhaustive); \u03b8(G\u00b2)=\u03b8\u00b2=299.548039152\u21d2\u03b1(G\u00b2)\u2264299; \u03b8'=\u03b8 tight\u21d2no Schrijver improvement; row-fibre LP321.5625/MILP dual320 weak; exact \u03b1(G\u00b2)\u2208[225,299] open; targets226/248/260/290 open,\u2265300 impossible. \u03b1(C7^4)=108 NEVER upper; authority108\u2264\u03b1\u2264112 (Lean114).",
+    "No \u0398(Q_H)=\u03b8(Q_H) proof; finite gaps only; one-way lift; no finite-only \u0398(C7) bound; corridor unchanged; exact \u03b1(Q\u00b2)=21 old Q_H finite carried."
+   ],
+   "outcome": "Pod S/L ABSENT; no phase15 m4 Q_H\u00b2 updates; phase14 bounds225\u2264\u03b1(G\u00b2)\u2264299 carried/open; no Theta proof.",
+   "verdict": "ABSENT/NONE; CARRIED OPEN [225,299]"
+  }
+ ],
+ "errata_and_scope_notes": [
+  {
+   "file": "Pod E PHASE15_RESULTS initial17:34 / w2,w4 READMEs",
+   "issue": "Initial support-size derivation H(Y|X)>=E[L(a)] is INVALID (direction reversed: support size gives UPPER bound H(Y|X,a)<=E[L(a)]); initial root wording claiming Sgap lower bound/positive gap was overclaim. Root PHASE15_RESULTS corrected17:35 and BLOCKER retract all such wording; w5 harness explicitly refutes with HxH n6 global counterexample; w2/w4 READMEs still repeat stale step\u2014do not cite them as proof.",
+   "severity": "REFUTED/retracted overclaim; root corrected"
+  },
+  {
+   "file": "support-size counterexample",
+   "issue": "H\u00d7H n6 at u1 global tensor: q_a {0:.5553985745,3:.3797042089,6:.0648972166}; E L=2.1969647949 > H(Y|X)=1.48814336 (excess .70882143); actual gap .58806927; Sgap1.29689070 > gap. Sgap is empirical diagnostic, not bound. My independent audit_p15_support.py matches w5.",
+   "severity": "decisive global counterexample"
+  },
+  {
+   "file": "Sgap/Lambda tables",
+   "issue": "Sgap positive all tested min .0244143935 p1; Lambda positive min .129620369 p* s=.6; Sgap>=\u03ba\u03bc (.1042845748) algebra valid for heuristic/equality cases; no \u039b lower bound proved; no negative/tiny found; no uniform proof; cannot claim entropy gap from Sgap.",
+   "severity": "diagnostic only"
+  },
+  {
+   "file": "simple 1\u2212C bound",
+   "issue": "\u03c6(C)>=1\u2212C fails at H u1: R_simple\u2248\u2212.037884<0 despite true gap positive; cannot prove sequential bound. R_phi min+.15249066/R2 min+.08125121 valid candidate-level, positive all tested; no uniform proof/counterexample.",
+   "severity": "simple relaxation refuted; valid Rphi/R2 open"
+  },
+  {
+   "file": "Pod S/L/m4 Q_H\u00b2",
+   "issue": "Pod S/L phase15 absent; only Pod E/Pod V. No new Q_H\u00b2 code update; phase14 225\u2264\u03b1(G\u00b2)\u2264299 open; lifts/targets unchanged; \u03b1(C7^4)=108 never upper (108\u2264\u03b1\u2264112,Lean114); targets226/248/260/290 open;\u2265300 impossible.",
+   "severity": "absent/carried"
+  },
+  {
+   "file": "Theta",
+   "issue": "No complete proof of \u0398(C7)/theta-tightness; no unconditional \u0398 bound; corridor unchanged; exact \u03b1(Q\u00b2)=21 old Q_H finite carried; finite \u03b1(G\u00b2)[225,299] not asymptotic.",
+   "severity": "open/no Theta proof"
+  }
+ ],
+ "prior_art_notes": {
+  "no_duplication": "Phase15 extends phase14 sequential entropy: support-size bound attempt direction wrong and refuted by HxH n6 global; Sgap/Lambda diagnostics only; simple1\u2212C fails at H; Rphi/R2 valid but unproved uniformly. Pod S/L absent; no new Q_H\u00b2 code. No Theta proof.",
+  "open_frontier": "Uniform Rphi>=cn or R2>=cn or any H\u2212L>=cn; Lambda lower bound; entropy gap/collision; m4 Q_H\u00b2 exact \u03b1\u2208[225,299]/targets; \u0398(C7)=theta; corridor unchanged."
+ }
+}

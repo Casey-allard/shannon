@@ -1,0 +1,60 @@
+{
+  "member": "c7-e-w3",
+  "role": "Phase 15: support-size bound and uniform Lambda lower-bound attempt; correction of invalid support step, diagnostic Sgap values, obstructions",
+  "status": "support_step_invalid_no_lambda_proof",
+  "candidate_name": "Support-size implication H(Y|X)>=E[L(a)] is INVALID (support bound gives H(Y|X,a)<=E L). Sgap=E L - mu ln(1/s) is only a diagnostic of the a-distribution, not a lower bound for H-L_n. Sgap>=kappa(s)mu>=kappa(u1)mu is valid algebra with equality iff a in {0,n} and s=u1. No uniform Lambda_n>=Lambda0>0 proof; known min Lambda=.129620 at p* n3 s=.6. No counterexample to true entropy gap/TRMI.",
+  "definition": "C7, W_s=I+sA(C7); a=a(x,Y)=#adjacent coords; q(x,y)=p_xp_yW_xy/m_n; mu=E_q[a]=n Lambda_n; L(a)=ln C(n,a)+a ln2; Sgap=E[L(a)]-mu ln(1/s); kappa(s)=ln2-ln(1/s); kappa(u1)=.10428457480. H(Y|X)=sum_i E H(q_i); H(p)-L_n=H(Y|X)-mu ln(1/s). Claimed support reduction H(Y|X)>=E[L(a)] is invalid; conditional on X,a, Y lies in a set of size C(n,a)2^a, so H(Y|X,a)<=E L, not >=. u1=.5549581320873712, theta=7/(1+2u1)=3.3176672073940954. Natural logs. No Theta claim; EOH out of scope.",
+  "laws": [
+    "Support-size correction: for a distribution supported on N points, H<=ln N. Thus H(Y|X,a)<=E[L(a)], not >=; H(Y|X)>=H(Y|X,a) does not yield H(Y|X)>=E L. Sgap is NOT a valid lower bound for H-L_n. Pod V counterexample: X constant, a uniform on {0,1,2}, Y deterministic given a => H(Y|X)=0 while E L>0. Independent nonstationary n=2 example: H(Y|X)=.4265532653 < E L=.4339398422 (difference -.00738658), m=.3509815053, a-distribution w=(.686978571,.312412387,.0006090419659), p has 20 nonzero entries (largest 18:.35316953,11:.27875074,16:.16092068,2:.08435532,36:.06613570). On known face/global candidates and random face samples the inequality happened to hold, but it is empirical for the constrained class only.",
+    "Valid diagnostic algebra: L(a)=ln C(n,a)+a ln2 >= a ln2, with equality iff a in {0,n} (C(n,a)=1). Hence Sgap=E L(a)-mu ln(1/s) >= mu(ln2-ln(1/s)) = kappa(s) mu >= kappa(u1) mu, where kappa(u1)=ln2-ln(1/u1)=.10428457480>0 on window s<=.6<1? ln1/s<=.58886<ln2. Equality in kappa iff s=u1; equality in first step iff a in {0,n} a.s. p1 n1, H n3, uniform n1 and H^{ox m} saturate.",
+    "Diagnostic Sgap values: p1 n1 .024414 (smallest known; Sgap/n=.024414); p2 n2 .193827; H n3 u1 .079699 (Sgap/n=.026566); H n3 s=.6 .165006; HxH n6 .159398=2*.079699; S62 .343612; S65 .358724; p* .383228; uniform n1 .054899. mu values: p1 .234113, p2 .388068, H .764248, H_s.6 .905028, S62 .504709, S65 .525595, p* .388861, uniform n1 .526048. These are not entropy lower bounds.",
+    "Lambda values/no proof: known Lambda_n=E[a]/n: p1 .234113, p2/S20 .194034, H .254749, H_s.6 .301676, p* .129620 (minimum known), S62 .168236, S65 .175198, uniform u1 .526048. All window candidates positive, but no uniform Lambda0>0 is proved. If a valid Lambda0 existed and the support step were valid, diagnostic Sgap>=kappa(u1)Lambda0 n with Lambda0=.12962 would give only c~.01352; neither is proved.",
+    "Codes/crystals obstruction: at s=1 and outside-window n=2 crystals s=.70-.95, uniform code p has a=0 under q, Lambda=0, mu=0, Sgap=0 and TRMI fails. Thus uniform Lambda0>0 must use the window/global optimality; KKT/coverage alone gives no lambda lower bound.",
+    "Other failed routes: eta=1-qx=Pr[a>=1]<=mu; even PZ qx<=m^{1/16} would give only eta>=1-m^{1/16} constant, hence mu>=constant and Lambda>=const/n, not linear mu. Reverse envelope mu=s m_n'(s)/m_n(s); log m_n numerically concave in log s but unproved, and second-derivative formula false; comparing m_p(u1)>=theta^{-n} to m_p(s)=m_n(s) gives only an UPPER bound on mu via 1-r^a>=a(1-r), r=u1/s, not a lower bound. Interior-a extras: Sgap=sum w_a[ln C(n,a)+a kappa(s)]; for a in{0,1} tail extras give w_1 ln n (log, not linear), needing w_1>=c n/ln n; equality points a in{0,n} have no extras. PZ alone gives only constant mu lower bound.",
+    "Exact missing lemma: either prove uniform Lambda_n>=Lambda0>0 for all window global minimizers (mu>=Lambda0 n), together with a valid entropy-to-a lower bound on the KKT/global class (support step is false), or prove H(Y|X)>=E[L(a)] (or weaker with interior-a extras) from stationarity/global minimality, or prove R_phi>=c n / R2>=c n by global cross-coordinate argument. No proof; no counterexample to true entropy gap H-L_n>=c n or TRMI."
+  ],
+  "calibration": [
+    {
+      "test": "Diagnostic Sgap/E L/mu table and equality checks",
+      "result": "Sgap .024414 p1, .193827 p2, .079699 H u1, .165006 H_s.6, .159398 HxH, .343612 S62, .358724 S65, .383228 p*; kappa(u1)=.10428457480; equality Sgap=kappa mu at p1/H/uniform n1/HxH; min diagnostic per coordinate .024414 at p1",
+      "artifact": "README.md Phase 15 (in-session computation; no new long run)"
+    },
+    {
+      "test": "Support-size inequality counterexamples",
+      "result": "Pod V: H(Y|X)=0<E L with X const, a uniform0..2, Y deterministic. Independent n2 nonstationary random p: H(Y|X)=.4265532653<E L=.4339398422 (diff -.00738658); 60 random n2 face LP vertices and 1000 random face points happened to satisfy it (min vertex diff .31538), so empirical only on constrained class",
+      "artifact": "README.md Phase 15"
+    }
+  ],
+  "blocker": "Support-size step H(Y|X)>=E[L(a)] is invalid (support gives only H(Y|X,a)<=E L); Sgap is diagnostic only, not a lower bound. No uniform Lambda_n>=Lambda0>0 proved; known min Lambda=.129620 at p* n3 s=.6. No proof of any positive entropy gap; no counterexample. Obstructions: crystals/codes at s=1 (and outside-window s>=.7) have Lambda=0,Sgap=0 and TRMI fails; eta>=? PZ gives only constant eta hence mu>=const not linear; reverse-envelope comparison gives only upper mu and concavity of log m_n in log s unproved; interior-a extras only log n for a in{0,1} and absent for equality a in{0,n}; support inequality empirically holds on known face candidates but counterexample exists for general distributions (Pod V; nonstationary n2). Missing lemma: uniform Lambda0>0 plus valid H(Y|X)>=E L-type bound, or direct global cross-coordinate Rphi/R2 proof. No Theta(C7) claim; corridor unchanged.",
+  "artifacts": [
+    "README.md",
+    "submission.json"
+  ],
+  "claims": [
+    {
+      "text": "Support-size step H(Y|X)>=E[L(a)] is INVALID; valid only H(Y|X,a)<=E L. Pod V counterexample H=0<E L; independent nonstationary n2 counterexample H(Y|X)=.426553<E L=.433940",
+      "status": "refuted",
+      "evidence": "README Sec0; Pod V reported by lead; independent in-session computation"
+    },
+    {
+      "text": "Sgap=E L-mu ln(1/s) is diagnostic only, not lower bound; valid algebra Sgap>=kappa(s)mu>=kappa(u1)mu with kappa(u1)=.10428457480, equality iff a in{0,n} and s=u1",
+      "status": "exact algebra (diagnostic)",
+      "evidence": "README Sec1"
+    },
+    {
+      "text": "Known diagnostic Sgap min .024414 at p1 n1; values p2 .193827,H .079699,H_s.6 .165006,HxH .159398,S62 .343612,S65 .358724,p* .383228; min known Lambda .129620 at p* n3 s=.6",
+      "status": "numeric",
+      "evidence": "README tables"
+    },
+    {
+      "text": "No uniform Lambda_n>=Lambda0 proof; crystals/codes Lambda=0 outside window; PZ only constant eta; reverse envelope upper-only/unproved; interior-a extras log n only for a in{0,1} and absent for equality family",
+      "status": "open/obstruction",
+      "evidence": "README Sec2"
+    },
+    {
+      "text": "True entropy gap H-L_n>=c n, weak TRMI, Rphi/R2 proofs | OPEN, no counterexample | proof-sketch",
+      "status": "proof-sketch",
+      "evidence": "README Sec2-3"
+    }
+  ]
+}

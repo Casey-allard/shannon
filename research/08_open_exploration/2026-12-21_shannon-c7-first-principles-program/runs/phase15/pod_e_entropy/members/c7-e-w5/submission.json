@@ -1,0 +1,88 @@
+{
+  "member": "c7-e-w5",
+  "phase": 15,
+  "task": "task-115",
+  "role": "Pod E phase-15 PTC harness: support-size bound H(Y|X)>=E[L(a)], Sgap, mu/Lambda audit",
+  "status": "partial",
+  "harness_status": "PASS",
+  "harness_checks": 6,
+  "mission_result": "Verified support count N_a=C(n,a)2^a by enumeration n=1,2,3; L(a)=lnC(n,a)+a ln2; algebra Sgap=E[L(a)]-mu ln(1/s)=E logC(n,a)+mu(ln2-ln(1/s))>=kappa mu with kappa=ln2-ln(1/u1)=.1042845747982657 for s<=u1; equality Sgap=kappa mu at p1 n1 (.02441439=kappa*.23411318), uniform n1 (.05485864=kappa*.52604754), H u1 (.07969927=kappa*.76424796); strict at H s=.6 (.16500610) and all interior-a rows. Lead Sgap values verified: p1 .02441439,H u1 .07969927,S62 .34361177,S65 .35872441,p* .38322823,p2 .19382736,uniform n1 .05485864. Minimum known Lambda=.129620369 at p* s=.6 (mu=.38886111); all Lambda positive. CRITICAL REFUTATION: support-size bound H(Y|X)>=E[L(a)] is FALSE at the global minimizer HxH n6 at u1: a in {0,3,6} with q a-distribution {0:.55539857,3:.37970421,6:.06489722}, E L=.37970421*ln160+.06489722*6ln2=2.19696479, while H(Y|X)=2*.74407168=1.48814336; E L exceeds HY by .70882143. Hence Sgap=1.29689070 is NOT a lower bound on actual gap H-L=.58806927. Entropy on at most N points is upper bound <=lnN not lower; q(Y|X,a) proportional to p_y on shell need not be uniform; generic count C(6,3)2^3=160 overcounts product q support. Sgap>=kappa mu remains valid for Sgap but does not imply gap. No uniform Lambda lower bound or entropy-gap proof; no unconditional Theta; EOH out of scope.",
+  "status_detail": "6/6 checks PASS: core.constants; support_count.enumeration; support_bound.counterexamples; sgap.lead_values; lambda.bounds_candidates; audit.phase15_inventory.",
+  "candidate_name": "Support-size bound H(Y|X)>=E[L(a)] (L(a)=lnC(n,a)+a ln2); REFUTED at global HxH n6 u1 (EL=2.19696479>HY=1.48814336); Sgap=E[L]-mu ln(1/s)>=kappa mu valid but not a lower bound on H-L when EL>HY",
+  "definition": "q(x,y)=p_x p_y W_xy/m; a=a(x,y)=#coordinates with y_i adjacent (nonzero +-1) to x_i; mu=E_q[a]=n Lambda; L(a)=ln C(n,a)+a ln2; target=mu ln(1/s); Sgap=E[L]-target; gap=H(p)-L=H(Y|X)-target; kappa=ln2-ln(1/u1)=.1042845747982657. Support-size claim: H(Y|X)>=E[L(a)]; actual valid direction H(Y|X,a)<=E[L(a)] and H(Y|X)=H(Y|X,a)+H(a|X)>=H(Y|X,a). u1=.5549581320873712, theta=3.3176672073940954. EOH out of scope.",
+  "laws": [
+    "Support count: for fixed x and a adjacent nonzero coordinates, compatible Y count N_a=C(n,a)2^a (verified enumeration n=1,2,3); L(a)=ln C(n,a)+a ln2; L(a)>=a ln2 with equality iff C(n,a)=1 iff a in {0,n} (n=1 all a in {0,1})",
+    "Sgap=EL-mu ln(1/s)=E logC(n,a)+mu(ln2-ln(1/s))>=E logC+kappa mu>=kappa mu for s<=u1; kappa=ln2-ln(1/u1)=.1042845747982657. Equality Sgap=kappa mu iff a in {0,n} a.s. and (s=u1 or mu=0)",
+    "Sgap values: p1 .02441439, p2 .19382736, p1^2 .29739719, p1^3 .66420057, p1xp2 .55697400, H u1 .07969927, H s=.6 .16500610, uniform n1 .05485864,n2 .45535031,n3 .98629901, S62 .34361177, S65 .35872441, p* .38322823, n2 S20 .18884449, n1 BranchA .04192639, p1^4 1.08100667, p2^2 .85419592, HxH n6 1.29689070",
+    "Lambda=mu/n values: p* s=.6 .129620369 is minimum known; S62 .168236476,S65 .175198441,p1 .234113181,p2 .194034106,H u1 .254749321,H s=.6 .301675978,uniform .526047542,n2 S20 .149904377,BranchA .229958480,p1xp2 .207393797,p1^4 .234113181,p2^2 .194034106,HxH n6 .254749321; all positive, no uniform lower bound proved",
+    "REFUTATION at HxH n6 global u1: a1,a2 in {0,3}; total a distribution {0:.55539857,3:.37970421,6:.06489722}; L(3)=ln160=5.07517382,L(6)=6ln2=4.15888308; EL=2.19696479 > HY=2*.74407168=1.48814336 (excess .70882143). Sgap=1.29689070 > actual gap .58806927. HxH n6 is product of global H minimizers at u1, hence global at u1",
+    "Correct entropy direction: entropy of a distribution on at most N_a points is <=ln N_a, not >=; q(Y|X,a) weights proportional p_y restricted to shell can be nonuniform; H(Y|X)=H(Y|X,a)+H(a|X)>=H(Y|X,a) but no EL lower bound. For HxH total a=3 generic count C(6,3)2^3=160 overcounts the product q support",
+    "p1^4 n4 EL=1.63244866<=HY=1.86494558; p2^2 EL=1.31123364<=HY=1.35305869; pilot rows pass EL<=HY numerically, but HxH n6 is a window global counterexample, so support bound cannot be used universally"
+  ],
+  "calibration": [
+    {
+      "test": "Core constants and support count enumeration",
+      "result": "PASS: u1=.5549581320873712, theta=3.3176672073940954, ln2=.69314718056, ln(1/u1)=.58886260576, kappa=.1042845747982657; enumeration n=1,2,3 all counts equal C(n,a)2^a; L(0)=0, L(a)>=a ln2 equality iff a in {0,n}.",
+      "artifact": "outputs/ptc_phase15_report.json#core.constants,support_count.enumeration"
+    },
+    {
+      "test": "Sgap values and Sgap>=kappa mu / equality cases",
+      "result": "PASS: Sgap p1 .02441439=kappa*.23411318 equality; uniform n1 .05485864=kappa*.52604754 equality; H u1 .07969927=kappa*.76424796 equality; H s=.6 .16500610>kappa*mu=.09438049 strict (a in{0,3},s>u1); p2 .19382736,S62 .34361177,S65 .35872441,p* .38322823 all strict; p1^2 .29739719,p1^3 .66420057,p1xp2 .55697400,uniform n2 .45535031,n3 .98629901,n2S20 .18884449,BranchA .04192639 positive. All rows Sgap-kappa*mu>=-1e-15; equality only p1 n1,uniform n1,H u1.",
+      "artifact": "outputs/ptc_phase15_report.json#sgap.lead_values,rows"
+    },
+    {
+      "test": "Lambda=mu/n candidate table and minimum",
+      "result": "PASS: all Lambda>0; min known p* s=.6 Lambda=.129620369 (mu=.38886111). Others S62 .168236476,S65 .175198441,p1 .234113181,p2 .194034106,H u1 .254749321,H s=.6 .301675978,uniform .526047542,n2 S20 .149904377,BranchA .229958480,p1xp2 .207393797,HxH .254749321. No uniform lower bound Lambda>=Lambda0 proved.",
+      "artifact": "outputs/ptc_phase15_report.json#lambda.bounds_candidates"
+    },
+    {
+      "test": "Support-size bound H(Y|X)>=E[L(a)] counterexample audit",
+      "result": "FAIL/REFUTED bound: at HxH n6 u1 (global) q a-dist {0:.55539857,3:.37970421,6:.06489722}; L(3)=ln160=5.07517382,L(6)=4.15888308; EL=2.19696479>HY=1.48814336 (excess .70882143); Sgap=1.29689070>gap=.58806927. Entropy on <=N points is <=lnN not >=; shell weights nonuniform; generic C(6,3)2^3=160 overcounts product support. p1^4,p2^2,pilot rows numerically satisfy EL<=HY but not all global minimizers. Therefore H-L>=EL is false at HxH n6; Sgap>=kappa mu does not imply entropy gap.",
+      "artifact": "outputs/ptc_phase15_report.json#support_bound.counterexamples,rows; README section3"
+    },
+    {
+      "test": "Phase-15 w1-w4 inventory/audit",
+      "result": "PASS inventory recorded; no uniform Lambda lower bound or entropy-gap proof accepted. Independent HxH counterexample uses verified q factorization and exact L(3),L(6); any w1-w4 argument relying on H(Y|X)>=E L(a) is invalidated at HxH n6.",
+      "artifact": "outputs/ptc_phase15_report.json#audit.phase15_inventory"
+    }
+  ],
+  "blocker": "Support-size bound H(Y|X)>=E[L(a)] is FALSE at the global minimizer HxH n6 u1: E L=2.19696479>H(Y|X)=1.48814336; hence Sgap=1.29689070 is not a lower bound on actual gap H-L=.58806927 (EL>HY by .70882143). The proof direction is invalid (entropy on at most N points <=lnN, not >=; shell weights nonuniform; C(6,3)2^3=160 overcounts product support at total a=3). Sgap>=kappa mu is valid algebra for Sgap only (kappa=.1042845748) and equality occurs only at a in{0,n},s=u1 (p1 n1,uniform n1,H u1), but it cannot yield entropy gap because EL<=HY fails. Known Lambda all positive min p* .129620369; no uniform Lambda>=Lambda0>0 proof. No unconditional Theta claim; corridor unchanged; EOH out of scope.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/ptc_core.py",
+    "scripts/exact_cert.py",
+    "scripts/renyi_cert.py",
+    "scripts/phase15_harness.py",
+    "outputs/ptc_phase15_report.json",
+    "outputs/ptc_phase15_report.txt"
+  ],
+  "claims": [
+    {
+      "text": "Support count N_a=C(n,a)2^a verified by enumeration n=1,2,3; L(a)=lnC(n,a)+a ln2; Sgap=EL-mu ln(1/s)=ElogC+mu(ln2-ln1/s)>=ElogC+kappa mu>=kappa mu for s<=u1; kappa=ln2-ln(1/u1)=.1042845747982657; equality Sgap=kappa mu iff a in {0,n} a.s. and (s=u1 or mu=0): p1 n1 .02441439, uniform n1 .05485864, H u1 .07969927; H s=.6 strict .16500610; interior-a rows strict.",
+      "status": "exact",
+      "evidence": "outputs/ptc_phase15_report.json#support_count.enumeration,sgap.lead_values"
+    },
+    {
+      "text": "Lead Sgap values verified: p1 .02441439,H u1 .07969927,S62 .34361177,S65 .35872441,p* .38322823,p2 .19382736,uniform n1 .05485864; all Sgap>=kappa mu. Lambda min known p* s=.6 .129620369 (mu .38886111); S62 .16823648,S65 .17519844,p1 .23411318,p2 .19403411,H u1 .25474932,H s=.6 .30167598,uniform .52604754; all positive.",
+      "status": "exact",
+      "evidence": "outputs/ptc_phase15_report.json#rows,lambda.bounds_candidates"
+    },
+    {
+      "text": "SUPPORT-SIZE BOUND REFUTED at global HxH n6 u1: a in {0,3,6}, q weights {0:.55539857,3:.37970421,6:.06489722}; E L=2.19696479>H(Y|X)=1.48814336 (excess .70882143); Sgap=1.29689070>actual gap .58806927. Entropy on at most N points is <=lnN not >=; q(Y|X,a) proportional p_y on shell need not be uniform; generic count C(6,3)2^3=160 overcounts product q support. Sgap is not a lower bound on gap; p1^4/p2^2/pilot rows happen to satisfy EL<=HY but not all global minimizers.",
+      "status": "refuted",
+      "evidence": "outputs/ptc_phase15_report.json#support_bound.counterexamples,rows; README section3"
+    },
+    {
+      "text": "No uniform Lambda>=Lambda0>0 proof; all known Lambda positive min .129620369 p*; Sgap positivity does not give entropy gap because EL<=HY fails at HxH n6; no unconditional Theta; corridor unchanged; EOH out of scope.",
+      "status": "proof-sketch",
+      "evidence": "outputs/ptc_phase15_report.json#lambda.bounds_candidates,support_bound.counterexamples; README section4"
+    },
+    {
+      "text": "Pod V correction recorded: support-size step H(Y|X)>=E[L(a)] invalid (at most N support gives upper bound <=lnN; counterexample X constant,a uniform {0,1,2},Y deterministic). Sgap values empirical diagnostics only, not lower bounds on H-L; all bound claims retracted. HxH n6 global counterexample EL=2.19696479>HY=1.48814336.",
+      "status": "refuted",
+      "evidence": "README sections3,7; outputs/ptc_phase15_report.json#support_bound.counterexamples"
+    }
+  ],
+  "retraction": "Pod V correction: support-size step H(Y|X)>=E[L(a)] is INVALID (support gives upper bound <=lnN, not lower bound; simple counterexample X constant, a uniform on {0,1,2}, Y deterministic). Sgap is empirical only, not a bound; all bound claims retracted. Our HxH n6 global counterexample EL=2.19696479>HY=1.48814336 confirms failure."
+}
