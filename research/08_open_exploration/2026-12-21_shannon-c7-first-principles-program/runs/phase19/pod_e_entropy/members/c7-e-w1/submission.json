@@ -1,0 +1,62 @@
+{
+  "member": "c7-e-w1",
+  "phase": 19,
+  "task": "task-126",
+  "status": "candidate",
+  "phase19_status": "Exact prefix tree for sequential q and two-step/three-step multipliers M(u)=E[prod C|u]/D and path analogue N(u)=E[prod q(Y)|u]/D implemented on all requested candidates. V=1 contraction holds only at H u1 (all49 ratio1), HxH n6 (24010 ratio1), Hdef (.918), uniform n3 (.131). Every other candidate has prefixes with M>1 (max p1^3/p1^4 1.6402, S65 1.4187, S62 1.4036, p* 1.3230, S20 1.1740, p2 1.1521, p1 1.1793). No negative prefix ratio or cycle counterexample; weighted mean M<=1 everywhere. No uniform V/contraction proof; no unconditional Theta claim.",
+  "target": "Phase 19: exact prefix tree; M(u)=E[prod_{j=1}^k C_{i+j}|u]/D with D=exp(-k Lambda ln(1/s)-k c), c=.02708373702955 (H margin/3; brief .02708374 rounded), k=min(3,n); path analogue N(u)=E[prod q_{i+j}(Y_{i+j})|u]/D; all prefixes u=(x,y_1..y_i), i<=n-3; report max/mean/min, count>1, prefixes/weights; test V=1.",
+  "phase19_findings": [
+    "Exact prefix-tree recursion implemented: for each x support, compatible y pairs under K_x; q_i at prefix from grouped row weights; prefix weight under q=p_x*den(prefix); M(u)=E[prod_{j=1}^k C_{i+j}|u], N(u)=E[prod q_{i+j}(Y_{i+j})|u]. For k>=2 M and N are not equal in general; at k=1 both=C(u). M weighted mean=E[prod C]/D; N weighted mean=E[prod q]/D (C_full route).",
+    "c chosen=.0812512110886527/3=.02708373702955 (exact H R_full/3). Brief rounded .02708374 gives H ratio 1.000000009 by rounding; with exact c H and HxH ratio exactly1. k=3 for n>=3, maxd=n-3; n1 k=1, n2 k=2 depth0; n4 products depths i=0,1.",
+    "V=1 HOLDS: H u1 n3 all 49 prefixes M=N=1 exactly (D=.587847182779=C1=[.587847,1,1]); HxH n6 all 24010 positive prefixes at depths0-3 M=N=1; H s=.6 all49 .918173<1; uniform n3 all343 .131395<1. No prefix >1 for these.",
+    "V=1 FAILS elsewhere (prefix max M/N): p1 n1 1.179327/1.179327 (1 prefix>1 weight .301417, x=5; D=.847941); p1^2 n2 1.390813 (1 prefix weight .090852; D=.719004); p2 n2 1.152098/1.149343 (4 prefixes, weight .337719; top x=18,22 weight .084430 M=.868401,N=.866325; D=.753756); p1^3 n3 1.640224 (7 prefixes, weight .159147; top x=285 weight .027384 M=1; D=.609673); p1xp2 n3 1.358701/1.355452 (4, weight .101794; top x=263,267 weight .025449); S62 1.403641 (8/9 prefixes, weight M .214142/N .238558; top x=34 weight .028736 M=1); S65 1.418697 (10, weight .259819; top x=34,142 weight .028765 M=1); p* 1.322986 (13, weight .361696; top x=100 weight .028438 M=1); n2 S20 1.174041/1.173734 (4, weight .364285; x=34,23 weight .091071 M=.954215); p1^4 n4 1.640224 (112, weight .318295; top x=285 prefix[0]/[1] weight .005308/.001311); p2^2 1.327009/1.323836 (168/172, weight .406741/.423960); p1^2xp2 1.505307 (70, weight .249546; top x=1978 weight .007671).",
+    "Weighted mean ratio M (=E M/D) <=1 everywhere: H/HxH=1; p1 .837013; p1^2 .700590; p2 .819230; p1^3 .586403; p1xp2 .685706; Hdef .918173; uniform .131395; S62 .859173; S65 .843443; p* .863316; S20 .861070; p1^4 .586403; p2^2 .750350; p1^2xp2 .641882. Weighted mean N similar <=1. This follows from R_rep/R_full positivity, not contradiction with pointwise >1.",
+    "Path analogue N: maxN equals maxM at H,Hdef,uniform,p1 powers; slightly lower for p1xp2 (1.355452 vs1.358701), p2 (1.149343 vs1.152098), S20 (1.173734 vs1.174041), p2^2 (1.323836 vs1.327009), S62 max same1.403641 but countN9 vsM8; reproduces E[Z] vs C_full distinction; no negative.",
+    "No cycle/path counterexample: prefix DAG acyclic; single-prefix M>1 deviations do not violate weighted mean or R_full/R_rep positivity. V=1 contraction not uniform; arbitrary nonnegative V feasible trivially on finite DAG unless normalized (V/root/boundedness unspecified), so no meaningful potential proof obtained. H/HxH saturate V=1; Hdef/uniform pass; all other candidates need x/prefix-dependent V.",
+    "No unconditional Theta claim; no counterexample to R_full/R_rep positivity; missing lemma remains uniform contraction/potential or direct uniform lower bound on R_full/R2/Rphi."
+  ],
+  "proof_attempt_steps": [
+    "Implemented exact prefix tree with prefix weights and recursive M/N multipliers for k=min(3,n); enumerated all positive-probability prefixes to depth n-k.",
+    "Computed max/mean/min, counts>1, weights and top prefix examples for 16 candidates including HxH n6 (24010 prefixes).",
+    "Verified H/HxH exact saturation M=1; Hdef/uniform V=1 pass; all other candidates have pointwise M>1 but weighted mean<=1 and no negative.",
+    "Compared M vs N to expose E[Z]/C_full distinction; both positive; no cycle.",
+    "Analyzed V=1 failure vs arbitrary V feasibility; isolated normalization/potential proof missing."
+  ],
+  "missing_all_n_lemma": "A valid normalized potential V and contraction constant rho^3<=exp(-3Lambda ln(1/s)-3c) satisfying E[prod_{j=1}^3 C_{i+j} V(prefix i+3)|u]<=rho^3 V(u) for all prefixes, or direct uniform R_full>=c n / R2/Rphi/R_rep. V=1 works only H/HxH/Hdef/uniform; all other tested candidates have prefixes M>1 so nonconstant V (or larger c) needed. No proof; no counterexample. No unconditional Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "V=1 fails pointwise at p1,p2,p1^3,p1xp2,S62,S65,p*,S20,p1^4,p2^2,p1^2xp2 (max M 1.15-1.64); not a counterexample to R_full but kills uniform V=1 contraction.",
+    "H/HxH saturate V=1 at ratio exactly1; Hdef .918, uniform .131; no prefix >1 there.",
+    "No negative prefix M/N and weighted means<=1; no cycle/path violating positivity."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase19/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase18.md",
+    "submission.json",
+    "submission_phase18.json",
+    "scripts/prefix_bellman.py",
+    "outputs/prefix_bellman.json"
+  ],
+  "claims": [
+    {
+      "text": "Exact prefix tree + M/N multipliers computed for 16 candidates; H u1 49 prefixes M=1, HxH n6 24010 prefixes M=1, Hdef .918, uniform n3 .131; V=1 holds only these.",
+      "status": "exact recursion + complete prefix enumeration",
+      "evidence": "scripts/prefix_bellman.py; outputs/prefix_bellman.json"
+    },
+    {
+      "text": "Other candidates have prefixes M>1: p1 1.1793,p1^2 1.3908,p2 1.1521,p1^3 1.6402,p1xp2 1.3587,S62 1.4036,S65 1.4187,p* 1.3230,S20 1.1740,p1^4 1.6402,p2^2 1.3270,p1^2xp2 1.5053; no negative; weighted mean<=1",
+      "status": "exact prefix enumeration; V=1 fails; not R_full counterexample",
+      "evidence": "outputs/prefix_bellman.json; README.md sections 0-1"
+    },
+    {
+      "text": "Path analogue N differs from M at p2,S62,S65,p*,p1xp2,p2^2 etc, reproducing E Z vs C_full distinction; maxN slightly lower/same; no negative",
+      "status": "exact recursion/numeric",
+      "evidence": "outputs/prefix_bellman.json"
+    },
+    {
+      "text": "No cycle/path violation; finite DAG; arbitrary V LP trivially feasible without normalization; uniform V/contraction proof missing",
+      "status": "negative/definitional obstruction",
+      "evidence": "README.md sections 0-2"
+    }
+  ]
+}

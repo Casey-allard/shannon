@@ -1,0 +1,57 @@
+{
+  "member": "c7-e-w3",
+  "role": "Phase 19: three-step Bellman multiplier formalization; A (C_j, R_rep) vs B (path q_j(Y_j), R_full); V=1 tests and intermediate-prefix failure; canonical potentials/Bellman circularity",
+  "status": "partial",
+  "candidate_name": "Bellman contraction tested. At n=3 root all A/B ratios <=1 (H saturates both=1 at rho^3=.58784718; HxH all-prefix equality). V=1 FAILS at intermediate prefixes of p1^4/p1^6: future x=5 triple has C=1 each, M_A=M_B=1>rho^3=.609673 (ratio1.64022), positive probability theta^-3=.0273843; root p1^3 ratio .5864 passes. A-operator with C_j bounds E_q[prod C_j]=E[Z] (R_rep), NOT C_full; B-operator with path conditional probabilities q_j(Y_j) bounds C_full (R_full). Natural potentials W_A=remaining product (A-harmonic) and Csuf=W_B (B-harmonic) satisfy T W=W; scaled by rho they give exact contraction equality with root E[Z]/rho^n or C_full/rho^n; a normalized super-solution root<=1 terminal>=1 is equivalent to the target. No independent proof; no counterexample to R_rep/R_full; R_full valid H-L lower bound.",
+  "definition": "Prefix pi length i includes x,y1..yi; q_i(y_i|pi)=Pr_q[Y_i=y_i|X=x,Y_<i=prefix]; C_i(pi)=sum q_i^2. T_A V(pi)=E[C_{i+1}C_{i+2}C_{i+3}V(pi_{i+3})|pi]; T_B V(pi)=E[q_{i+1}(Y)...q_{i+3}(Y)V(pi_{i+3})|pi]. Block target rho^3=exp(-3 Lambda ln(1/s)-3c), c=.02708373702955269 (H R_full/3) or any c>0. u1=.5549581320873712, theta=7/(1+2u1)=3.3176672073940954. Natural logs. No Theta claim; EOH out of scope.",
+  "laws": [
+    "A vs B distinction: iterating A-multipliers C_j gives E_q[prod_j C_j]=E[Z] and hence R_rep=-ln E[Z]-target; iterating B-multipliers q_j(Y_j) gives E_q[prod q_j(Y_j)]=C_full (pathwise prod q=K_x(Y)) and hence R_full=-ln C_full-target. At n=3 root M_A=E[Z], M_B=C_full; they coincide at H/uniform/p1^k/HxH but differ at p2 (E Z .61749950 vs C_full .61297352), p1xp2, S62, S65, p*, S20. Thus C_j Bellman cannot be quoted as a C_full/R_full proof.",
+    "Root ratios to rho^3 (c=.027083737): H n3 u1 rho3 .58784718 M_A=M_B=.58784718 ratio1; H .6 ratio .918173 both; p1^3 .586403 both; p1xp2 A .685706 B .680680; uniform n3 .131395 both; S62 A .859173 B .851871; S65 A .843443 B .836747; p* A .863316 B .854621; p2 n2 diagnostic A .943605 B .936689; uniform n1 .997195. All root ratios <=1 at applicable n=3 root; H saturates exactly.",
+    "V=1 intermediate-prefix failure: for product p1^m, q_i(Y_i|pi)=K_{x_i}(Y_i), A and B 3-step multipliers at prefix with future x fixed equal C(x_{i+1})C(x_{i+2})C(x_{i+3}). p1 per-x C: x0 .68233279 (p=.241717), x1,x2 .36466559 (p=.107574), x3 .68233279, x5 1.0 (p=.301417), x4,x6 zero. rho3(p1)=.60967326. At p1^4 prefix i=1, future x2=x3=x4=5 => C=1 each, M_A=M_B=1>rho3, ratio1.640223, event probability p1[5]^3=.02738429=theta^-3>0; same at p1^6 prefix i=3 for x4=x5=x6=5. Root p1^3 EC1^3=.35751384<rho3 ratio .586403. V=1 fails pointwise at positive-probability intermediate prefixes; repeat x=5 has geometric-mean multiplier1>rho3 (path obstruction to V=1 only, not to R_rep/R_full, since rarity p1[5]^m decays).",
+    "H/HxH: H C-sequence [.58784718,1,1]; HxH [.58784718,1,1,.58784718,1,1]; every three consecutive C product .58784718=rho3; V=1 satisfies contraction with equality at all prefixes i=0,1,2,3 of HxH (and root H n3). H boundary ordinary Hessian unusable.",
+    "Natural potentials: W_A(pi)=E[prod_{j>i}C_j|pi] satisfies T_A W_A=W_A; W_B(pi)=Csuf(pi)=E[prod_{j>i}q_j(Y_j)|pi]=sum_suffix K(suffix|pi)^2 satisfies T_B W_B=W_B (eigenvalue1). Scaled V_rho(pi)=W(pi)/rho^{n-i} satisfies T V_rho=rho^3 V_rho exactly for every rho. Root W_A=E[Z], W_B(root|x)=C_x averaging C_full. Thus V=Csuf is exact harmonic B potential (unscaled contraction only rho=1), not an independent strict contraction; root/rho^n<=1 is exactly target. General normalized super-solution V>=0, T V<=rho^3 V, V(terminal)>=1, V(root)<=1 implies E[Z] or C_full <=rho^n; existence is equivalent to the desired bound (canonical solution has root E[Z]/rho^n or C_full/rho^n). Bellman LP/SOS with arbitrary V cannot prove root normalization without encoding the theorem.",
+    "R_full validity: H(Y|X)=E_x H(K_x)>=E_x[-ln C_x]>=-ln E_x C_x=-ln C_full, so R_full<=H-L unconditionally. R_full vs R2 not ordered in general; earlier phase-17 sign issue retracted; all tested structured q have R_full<=R2 empirical only. No proof of uniform contraction with admissible potential; no counterexample to R_rep/R_full. Missing lemma: normalized potential V(root)<=1 / direct bound E[Z]<=rho^n or C_full<=rho^n, equivalent to original uniform entropy/collision gap. No Theta claim; corridor unchanged."
+  ],
+  "calibration": [
+    {
+      "test": "Root M_A/M_B ratios and p1 V=1 intermediate failures, HxH all-prefix equality",
+      "result": "H n3 ratio A=B=1.000000 at rho3=.58784718; H .6 .918173; p1^3 .586403; p1xp2 .685706/.680680; uniform .131395; S62 .859173/.851871; S65 .843443/.836747; p* .863316/.854621; p1^4 i=1 future x=5 triple M=1 ratio1.640223 prob .02738429; root p1^3 .357514 ratio .586403; HxH block root=.587847 ratio1 all prefixes",
+      "artifact": "scripts/01_bellman_multipliers.py; outputs/01_bellman_multipliers.json; outputs/01_run.log"
+    }
+  ],
+  "blocker": "No proof of uniform Bellman contraction with an admissible normalized potential; V=1 fails at positive-probability intermediate prefixes of p1^4/p1^6 (future x=5 triple C=1 each: M=1>rho^3=.609673, ratio1.64022, prob theta^-3=.0273843), though root p1^3 passes. H/HxH saturate V=1 all prefixes. Canonical potentials W_A=remaining product (A) and Csuf=W_B (B path-prob) are harmonic eigenvalue1; scaled by rho give exact contraction equality with root E[Z]/rho^n or C_full/rho^n, so normalized super-solution existence is equivalent to the desired bound—Bellman LP is circular, not a shortcut. A-operator (C_j) bounds E[Z]/R_rep only; B-operator (q_j(Y_j) path probs) bounds C_full/R_full. No counterexample to R_rep/R_full; R_full valid H-L lower bound; no uniform proof. Missing lemma: admissible potential V(root)<=1 or direct E[Z]<=rho^n / C_full<=rho^n. No Theta(C7) claim; corridor unchanged.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_bellman_multipliers.py",
+    "outputs/01_bellman_multipliers.json",
+    "outputs/01_run.log"
+  ],
+  "claims": [
+    {
+      "text": "A-operator with C_j bounds E[Z]/R_rep; B-operator with path conditional probabilities q_j(Y_j) bounds C_full/R_full; at n3 root A=EZ,B=C_full; differ p2/p1xp2/S62/S65/p*/S20",
+      "status": "exact/definition",
+      "evidence": "README Sec1; outputs/01_bellman_multipliers.json"
+    },
+    {
+      "text": "Root A/B ratios <=1 all n3 candidates; H ratio1 saturation both; HxH all-prefix equality .58784718; V=1 fails at p1^4 i=1 and p1^6 i=3 future x=5 triple M=1>rho3=.609673 ratio1.640223 probability .02738429",
+      "status": "numeric/exact obstruction",
+      "evidence": "outputs/01_bellman_multipliers.json"
+    },
+    {
+      "text": "Csuf=W_B harmonic for B; W_A remaining product harmonic for A; scaled exact contraction; normalized super-solution existence equivalent to target (Bellman LP circular)",
+      "status": "proof",
+      "evidence": "README Sec4"
+    },
+    {
+      "text": "R_full valid H-L lower bound; R_full vs R2 not ordered; previous sign issue retracted",
+      "status": "proof/correction",
+      "evidence": "README Sec5"
+    },
+    {
+      "text": "Uniform Bellman contraction with admissible normalized potential / uniform R_rep/R_full proof | OPEN | proof-sketch",
+      "status": "proof-sketch",
+      "evidence": "README Sec4-5; blocker"
+    }
+  ]
+}

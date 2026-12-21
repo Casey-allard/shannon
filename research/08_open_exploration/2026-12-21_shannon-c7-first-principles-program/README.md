@@ -131,6 +131,11 @@ Dated entries, newest last. Record negative results too.
   no point below H, no R≤0; both valid but unproved uniformly. Abstract
   non-ordering witness invalid (unnormalized); corrected. Pod V: 26 entries,
   0 solution claims. See `PHASE18_SYNTHESIS.md`.
+- **2026-12-21 18:07 EST (Phase 19)** — V=1 Bellman contraction fails at
+  positive-probability prefixes; arbitrary-V route equivalent to target.
+  Tangent cubic reduction correct; C0*≈.40488 positive on all known
+  benchmarks; no SOS/B&B certificate yet. Pod V: 29 entries, 0 claims.
+  See `PHASE19_SYNTHESIS.md`.
 
 ## Claims
 

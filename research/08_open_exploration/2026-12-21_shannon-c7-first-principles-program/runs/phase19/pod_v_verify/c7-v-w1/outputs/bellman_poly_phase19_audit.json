@@ -1,0 +1,120 @@
+{
+  "script": "scripts/audit_bellman_poly_phase19.py",
+  "phase": 19,
+  "bellman": {
+    "definitions": {
+      "rho3": "exp(-3 Lambda ln(1/s)-3c), c=.027083737029551063",
+      "A_operator": "T_A V(pi)=E[C_{i+1}C_{i+2}C_{i+3}V(pi_{i+3})|pi]; iterating gives E_q[prod C_i]=E[Z], controls R_rep, NOT C_full/R_full",
+      "B_operator": "T_B V= E[q_{i+1}(Y)q_{i+2}(Y)q_{i+3}(Y)V(pi_{i+3})|pi]; path prob product over all steps =K_x(Y); root=E[prod q_j(Y_j)]=C_full, controls R_full"
+    },
+    "own_checks": {
+      "H_n3_u1": {
+        "Lambda": 0.2547493210370667,
+        "target": 0.4500370470057173,
+        "rho3_with_c": 0.5878471827791362,
+        "M0_C_at_root": 0.5878471827791362,
+        "ratio": 1.0,
+        "V1_holds_at_H_saturates": true
+      },
+      "p1_n1_u1": {
+        "Lambda": 0.23411318061389402,
+        "rho3_with_c": 0.6096728947070797,
+        "own_max_C_over_positive_prefix": 1.0,
+        "max_ratio": 1.6402238129357134,
+        "V1_fails_positive_prefix": true,
+        "note": "p1 row C=1 at positive-prob prefix x=5 (own Phase14 C_max=1); p1^3/p1^4/p1^6 product paths with all deterministic rows give three-step multiplier1>rho3 .609673, ratio1.640223813. H C=[.587847,1,1] ratio1 saturation."
+      }
+    },
+    "reported_pod_e_w2_summary": {
+      "count": 12,
+      "max_M_ratio_overall": 1.640223812935713,
+      "max_C_path_ratio_overall": 1.7476778675026925,
+      "max_K_path_ratio_overall": 2.5464753506615807,
+      "V1_C_expect_fail_points": [
+        "p1^3",
+        "p1_x_p2",
+        "p2_n2",
+        "pstar_s0.6",
+        "n2_S20_s0.6",
+        "S62_s0.6",
+        "S65_s0.6",
+        "nonproduct_mix_H_H2_lambda0.8"
+      ],
+      "V1_path_C_fail_points": [
+        "p1^3",
+        "p1_x_p2",
+        "p2_n2",
+        "pstar_s0.6",
+        "n2_S20_s0.6",
+        "S62_s0.6",
+        "S65_s0.6",
+        "nonproduct_mix_H_H2_lambda0.8"
+      ],
+      "V1_path_K_fail_points": [
+        "H_u1",
+        "p1^3",
+        "p1_x_p2",
+        "p2_n2",
+        "Hdef_s0.6",
+        "pstar_s0.6",
+        "n2_S20_s0.6",
+        "S62_s0.6",
+        "S65_s0.6",
+        "HxH_n6",
+        "nonproduct_mix_H_H2_lambda0.8"
+      ]
+    },
+    "reported_pod_e_w3_theory": {
+      "A_operator": "T_A V(pi)=E[C_{i+1}C_{i+2}C_{i+3}V(pi_{i+3})|pi]; iterating bounds E_q[prod C_j]=E[Z] (R_rep), not C_full.",
+      "B_operator": "T_B V(pi)=E[q_{i+1}(Y)...q_{i+3}(Y) V(pi_{i+3})|pi]; q_j(Y_j) are conditional path probabilities, product over all steps =K_x(Y); iterating B at root gives C_full=E_q[prod q_j(Y_j)], hence R_full.",
+      "root_coincide": "n=3 root: M_A=E[Z] and M_B=C_full (phase16 values); differ at p2/p1xp2/S62/S65/p*/S20.",
+      "canonical_potential": "W_A(pi)=E[prod_{j>i}C_j|pi] satisfies T_A W_A=W_A (eigenvalue 1); scaled V=W_A/rho^{n-i} gives T_A V=rho^3 V exactly. Similarly W_B(pi)=E[prod_{j>i}q_j(Y_j)|pi] satisfies T_B W_B=W_B and scaled V=W_B/rho^{n-i}. Root W_A=E[Z], W_B=C_full; root/rho^n<=1 is equivalent to target. Thus Bellman LP with arbitrary V is not an independent shortcut: a super-solution with terminal>=1 and root<=1 is equivalent to the desired bound.",
+      "V1_failure": "At p1^4 prefix i=1 and p1^6 prefix i=3 (x future all 5 => C=1 each) M_A=M_B=1>rho3_p1=.6097... positive probability; V=1 fails pointwise at intermediate prefixes while root passes. A state-dependent potential (e.g. canonical remaining-product scaled) is needed; existence of a normalized super-solution with root<=1 is equivalent to the target."
+    },
+    "verdict": "V=1 uniform contraction FALSE: p1^3 root max M=1 > rho3=.6096728947 ratio1.640223813; p1^4 prefix i=1 and p1^6 prefix i=3 positive-prob triple M_A=M_B=1>rho3; other points exceed threshold too. H root saturates ratio1; H/HxH all prefixes ratio1. No state-dependent potential/V/rho with proof; canonical W_A=E[remaining product of C], W_B=E[remaining path probability] are eigenvalue1 fixed points; scaled V gives contraction with equality; root values E[Z] and C_full; super-solution terminal>=1 root<=1 equivalent to desired bound. So Bellman LP/SOS not independent shortcut. A controls R_rep; B controls R_full; lead statement C_full<=rho^n via C_j is misattributed (iterating C gives E[Z], not C_full). No counterexample to R_rep/R_full; no proof."
+  },
+  "polynomial_SOS": {
+    "definition": "Q_C0(p)=1-ln C0-C_full/C0-target; from ln C<=ln C0+C/C0-1 => R_full=-ln C-target >= Q_C0; equality C0=C_full; cubic in p on P3 (m constant). M^2-scaled Q_correct=m^2(1-lnC0)-(m^2/C0)B-m ln(1/s) S_a; assignment displayed formula had normalization typo flagged by Pod S w4/w3.",
+    "own_H_checks": {
+      "C_full": 0.5878471827791362,
+      "target": 0.4500370470057173,
+      "R_full": 0.08125121108865324,
+      "Q_C0_at_1": -0.03788422978485345,
+      "Q_C0_at_Cfull": 0.08125121108865324,
+      "Q_at_Cfull_equals_Rfull": true,
+      "Q_at_1_matches_R1_minus_0.037884": true
+    },
+    "pod_s_w2": {
+      "status": "NO SOS/moment SDP certificate obtained; no explicit PSD matrices/objective/gap; numeric tangent check only, no proof; no negative candidate found.",
+      "best_minimax_tangent_LB": {
+        "value": 0.08125117731055409,
+        "C0": 0.5880000000000001
+      },
+      "min_tangent_LB": 0.08125117731055409,
+      "n_points": 39
+    },
+    "pod_s_w3": {
+      "status": "no Q<0 at best common C0, no R_full<=0; dual interval intersection nonempty; sample-only, no B&B bound/proof",
+      "C0_H": 0.5878471827791362,
+      "known_keys": [
+        "H",
+        "p1",
+        "p2",
+        "p1cub",
+        "p1xp2",
+        "uniform3",
+        "HxH",
+        "p_outer"
+      ],
+      "known_interval_intersection": [
+        0.4029088456759895,
+        0.40582436630532454
+      ],
+      "C0_star_best": 0.4048817698891116,
+      "min_Q_over_samples_at_C0star": 0.002224761133483577,
+      "min_Q_at_CH_over_scan": 0.3324948628422296,
+      "note": "Q=1-lnC0-C_full/C0-target (normalized tangent; m=theta^-n constant on P_n; equivalently m^2 Q matches task normalization)."
+    },
+    "verdict": "Tangent polynomial Q_C0<=R_full is valid for any C0>0; negative Q at C0=1 (H -0.037884) does NOT refute R_full (only weaker tangent/1-C bound); at C0=C_full equality; no SOS/moment certificate exists in audited materials (w2 explicitly none obtained); w1/w3 only numerical sampled Q_C0>=0 no proof. No counterexample to R_full/R_J/R2; no SOS or global polynomial positivity proof."
+  }
+}
