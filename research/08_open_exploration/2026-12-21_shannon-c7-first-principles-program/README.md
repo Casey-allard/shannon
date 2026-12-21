@@ -119,6 +119,10 @@ Dated entries, newest last. Record negative results too.
   refuted (direction error; global H×H n6 counterexample). R_phi/R2 remain
   valid and positive at all tests, still unproved uniformly. Pod V: 25
   entries, 0 solution claims. See `PHASE15_SYNTHESIS.md`.
+- **2026-12-21 17:45 EST (Phase 16)** — Two-replica E[Z] closed form false;
+  correct R_rep positive at all tested (min .08125 H u1); R_phi face
+  optimization finds no point below H, still unproved. Pod V: 30 entries,
+  0 solution claims. See `PHASE16_SYNTHESIS.md`.
 
 ## Claims
 

@@ -1,0 +1,127 @@
+{
+ "auditor": "c7-pod-v/c7-v-w3",
+ "phase": 16,
+ "timeline_tree": "tree-6be26c8968d658d3",
+ "shared_task": "task-119",
+ "generated_utc": "2026-12-21T22:43:56Z",
+ "audit_target": "Phase16 R_rep identity/tests and R_phi optimization claims from Pod E (sequential R_rep/Jensen) and Pod S (R_phi/R2 optimization/mixtures); Pod L absent. Verify identities, counterexamples, lower bounds, tensor scaling, root docs.",
+ "status": "final_audit_at_lead_close",
+ "overall_verdict": {
+  "complete_Theta_C7_proof_exists": "NO",
+  "corridor": "unchanged 3.2588407547461085 <= Theta(C7) <= 3.3176672073940954",
+  "pods": "phase16 dirs pod_e_entropy,pod_s_spectral,pod_v_verify; pod_l_lower ABSENT. Pod E PHASE16_RESULTS present; Pod S root docs/phases not present at close\u2014worker READMEs/outputs only (w1,w2,w3,w4 partial,w5 audit).",
+  "R_rep_identity": "REFUTED: proposed E_q[Z]=m^-2 sum p_x p_y^2 W_xy^2 is FALSE generally. p2 n2 actual E[Z]=.6174995000400596 vs candidate .6129735245949441 diff .004525975445115 (~.74%); fails 43/51 points w2 and 11/22 w4; equality only n1/H/uniform/p1 powers/product-symmetric. Candidate equals expected full-row collision sum_x p_x sum_y K_x(y)^2 (or E_q[prod_i q_i(Y_i)]), not product of sequential collisions Z=prod_i C_i. Actual>candidate at observed failures so -ln(candidate)-target OVERestimates R_rep and is not valid substitute. w3 n2 covariance: E[Z]=C1 E[c2(X1)], full-row=E[q1 c2], difference=-Cov_{q1}(c2,q1). w5 independently confirms identity failure at p2 and actual pilot values.",
+  "R_rep_values": "VALID EMPIRICAL/UNPROVED: actual R_rep=-ln E_q[Z]-target using sequential enumeration; min observed H n3 u1 .08125121108865 (EZ=.5878471827791362=R2); next HxH n6 .16250242217731 (2H; EZ=.34556431), Hdef s=.6 .16662106, n2 S20 .20374654, p1 .2049999034, p2 .25355816187218, S62 .23303594, S65 .25151389, p* .22822529, uniform n1/2/3 .70359941/1.40719882/2.11079823; all 51+22+29 tested R_rep,R2 positive; no R_rep<=0. Jensen R_rep<=R2 verified everywhere; Jensen gap 0 at H/Hdef/HxH/uniform/p1 powers, positive at p2 .05791058, p1 .05896312, p* .11557578, p2^2 .11582117, p1^2\u2297p2 .17583683, max p1^4 .23585249. Hierarchy R_rep<=R2<=Rphi<=H-L valid (Rphi>=R2 via phi>=-lnC). No uniform proof R_rep>=cn; no certified counterexample; if uniform then R2>=cn,H-L>=cn,TRMI conditional Theta<theta; negative R_rep would only kill stronger Jensen relaxation.",
+  "tensor_scaling": "VALID: q_{p\u2297r}=q_p\u2297q_r; sequential collision sequence concatenates; Z_{p\u2297r}=Z_pZ_r independent => E Z multiplicative; R_rep,R2,Rphi,Jensen gap additive. Verified HxH R_rep=.1625024221773=2*.0812512110887; H^3 .24375363,H^4 .32500484,p1^4 .81999961,p1^5 1.02499952,p1^6 1.22999942,p2^2 .50711632,p2^3 .76067449,p1^2\u2297p2 .66355797,p1^2\u2297p2^2 .91711613,H\u2297p1 .28625111,H\u2297p2 .33480937,S20^2 .40749308,uniform linear.",
+  "R_phi_optimization": "VALID NEGATIVE/EMPIRICAL, NO GLOBAL PROOF: Pod S w1/w2/w3 sampled u1-face random vertices (25/n3;80/w2;12 n3), mixtures, hyperplane directions and products; H remains lowest observed Rphi=.15249066295365,R2=.08125121108865. w2 best_Rphi/best_R2=H over80 random vertices+mixtures; all8 hyperplane dirs same H values; uniform/dirichlet mixes Rphi1.23-1.68/>; w1 mixture_min_Rphi .316116 (positive higher); w3 random n3 vertices >=.81; local feasible mixtures to uniform/sparse increase both (w5: t=.001 \u0394Rphi+.007835 uniform mix, +.006392 sparse mix; all positive). No counterexample Rphi<=0 or below H observed. w4 raw tangent Hessian eigenvalues negative/zero modes not a feasible counterexample; w5 notes raw d nonzero outside H support makes p negative (invalid), tested feasible directions increase; local min along tested directions, not global certification. All positive tested but no uniform proof Rphi>=cn/R2>=cn; no certified-global minimizer.",
+  "summary": "Phase16 Pod E: actual sequential R_rep positive all tested, min H u1 .08125121=R2; identity E Z=m^-2 sum p p^2 W^2 FALSE at p2 (diff .00452598; candidate overestimates R_rep); Jensen R_rep<=R2 verified; tensor additive; no uniform proof. Pod S: Rphi/R2 searches random/mixtures/hyperplanes remain >H min .15249066/.08125121; no counterexample/global proof; local feasible increases; raw Hessian not counterexample. Pod L absent. No Theta(C7) proof; corridor unchanged; alpha(C7^4)=108 never upper."
+ },
+ "receipts_scripts": [
+  "scripts/audit_p16_receipts.py",
+  "scripts/build_submission.py",
+  "inherited phase14/15 receipts"
+ ],
+ "receipts_outputs": [
+  "outputs/audit_p16_receipts.{json,out}",
+  "outputs/phase16_pods_poll.log",
+  "inherited receipts"
+ ],
+ "candidates": [
+  {
+   "id": "P16-R1",
+   "source": "Pod E PHASE16_RESULTS, w2 51-point table, w4 corrected 22-point table, w5 harness",
+   "claim": "Actual sequential R_rep=-ln E_q[Z]-target with Z=prod C_i; Jensen R_rep<=R2<=Rphi<=H-L; positive all tested; min H .08125121; uniform proof open.",
+   "checks": [
+    "Definition/Jensen valid: E[-ln Z]>=-ln E Z \u21d2 R2>=R_rep; H(q_i)>=-ln C_i and H(q_i)>=phi(C_i) \u21d2 R2<=Rphi? Rphi=\u03a3Ephi-target>=\u03a3E[-lnC]-target=R2; hierarchy R_rep<=R2<=Rphi<=H-L valid.",
+    "w2 51 pts, w4 corrected22, w1 29: all R_rep>0,R2>0; any_R_rep_le_0 False; min observed H n3 u1 R_rep=.08125121108865=E Z .5878471827791362,R2 same; next HxH .16250242217731=2H; Hdef .16662106; n2 S20 .20374654; p1 .2049999034; p2 .25355816187218; S62 .23303594; S65 .25151389; p* .22822529; uniform n1/2/3 .70359941/1.40719882/2.11079823. My independent audit_p16_receipts recomputes -ln(EZ)-target and checks EZ<=1,Jensen positive.",
+    "Jensen gap R2-R_rep: 0 at H/Hdef/HxH/uniform/p1 powers; p2 .05791058,p1 .05896312,p* .11557578,p2^2 .11582117,p1^2\u2297p2 .17583683,max p1^4 .23585249. w5 PASS verifies all pilot Rrep/identity rows. No R_rep<=0 found; no uniform proof; no certified counterexample.",
+    "If uniform R_rep>=cn>0 then R2>=cn and H-L>=R2>=cn \u21d2 TRMI(beta=c/ln\u03b8)>0 \u21d2 conditional \u0398<\u03b8 via Phase7; negative R_rep would kill only stronger Jensen relaxation, not R2/Rphi/TRMI."
+   ],
+   "outcome": "VALID DEFINITION/JENSEN + positive empirical values; uniform proof open; no counterexample; no Theta proof.",
+   "verdict": "VALID EMPIRICAL / UNIFORM OPEN"
+  },
+  {
+   "id": "P16-R2",
+   "source": "Pod E PHASE16_BRIEF pilot; w2,w3 theory,w4,w5; identity tests",
+   "claim": "Identity E_q[Z]=m^-2 \u03a3 p_x p_y\u00b2 W_xy\u00b2 (=\u03a3_x p_x \u03a3_y K_x(y)\u00b2 full-row collision); actual E Z vs candidate.",
+   "checks": [
+    "REFUTED at p2 n2 u1: actual E[Z]=.6174995000400596, candidate=.6129735245949441, diff=.004525975445115 (actual>candidate ~.74%). w2: identity fails43/51 points (holds8: p1,p1^2,p1^3,uniform n1-3,H u1,Hdef s=.6); w4 corrected: fails11/22 including p2,p1\u2297p2,S62,S65,p*,S20,p2^2,p1^2\u2297p2,S20^2,Kperp; all observed failures actual>candidate. w5 independently confirms pilot identity failure p2.",
+    "Theory w3: candidate=\u03a3_x p_x \u03a3_y K_x(y)^2=E_q[\u220f_i q_i(Y_i)] expected full-row collision; actual Z=\u220f_i C_i product of sums of squares. n=2: E[Z]=C1 E[c2(X1)], full-row=E[q1(X1)c2(X1)], difference=-Cov_{q1}(c2,q1). Equality only n1, product-symmetric p1 powers, H (C2=C3=1,C1 constant), uniform stationary C_i constant, H\u00d7H.",
+    "Consequence: candidate-based -ln(candidate)-target overestimates true R_rep at failures (not a valid lower bound/substitute). Must compute actual E Z by sequential path/prefix DP; no closed-form two-replica full-row expression."
+   ],
+   "outcome": "REFUTED identity; actual>candidate at failures; candidate overestimates R_rep; equality special cases only.",
+   "verdict": "REFUTED IDENTITY (p2 counterexample)"
+  },
+  {
+   "id": "P16-R3",
+   "source": "Pod E w3 theory + root results tensor table; Pod S HxH audit",
+   "claim": "Tensor/product scaling: q_{p\u2297r}=q_p\u2297q_r; Z multiplicative independent; E Z multiplicative; R_rep,R2,Rphi,Jensen gap additive.",
+   "checks": [
+    "Mathematically valid: q product factorizes; sequential conditional rows concatenate blockwise with identical marginal blocks; C_i sequences concatenate, so Z_{p\u2297r}=Z_pZ_r and (p\u2297r) product q gives independent copies under q? States independent blocks; E Z multiplicative; -ln E Z additive; target additive; so R_rep,R2,Rphi and Jensen gap additive.",
+    "Verified numerically Pod E: HxH n6 R_rep=.16250242217731=2H=.16250242217731; H^3 .24375363,H^4 .32500484,p1^4 .81999961,p1^5 1.02499952,p1^6 1.22999942,p2^2 .50711632,p2^3 .76067449,p1^2\u2297p2 .66355797,p1^2\u2297p2^2 .91711613,H\u2297p1 .28625111,H\u2297p2 .33480937,S20^2 .40749308, uniform linear. w5 HxH additivity Rphi .3049813259073=2H,R2 .1625024221773=2H,target .9000740940114=2*.4500370470057."
+   ],
+   "outcome": "VALID tensor additivity/multiplicativity; finite identities verified; does not give uniform positivity proof.",
+   "verdict": "VALID TENSOR IDENTITY"
+  },
+  {
+   "id": "P16-R4",
+   "source": "Pod S w1_n3_optim,w2_n6_optim,w3_mixtures_global,w4_theory_deriv,w5_phase16_audit",
+   "claim": "R_phi/R2 optimization/search: H remains lowest observed; random vertices/mixtures/hyperplanes/products no lower/counterexample; local perturbations increase; no global proof.",
+   "checks": [
+    "w2 02_p3_search: 80 random vertices + mixtures + known; best_Rphi=best_R2=H at Rphi .15249066295379543,R2 .08125121108865241,target .4500370470057179; product_n6_from_best Rphi .3049813259076,R2 .1625024221773. w2 03_all_hyperplane_dirs all8 same H values; 04_mix8_hyperplanes uniform/Dirichlet mixtures Rphi1.23-1.68>H.",
+    "w1 01_face_points: face_rank125,nullity218; known H Rphi.152490663,R2.081251211,target.450037047; random vertices Rphi in[.77717,.88824]; mixture_min_Rphi .316116 positive; all>H. w3 02_experiments: known H .15249/R2.08125; random n3 vertices Rphi>=.8116; mixtures higher; H line search/coset lines; n2 local no lower.",
+    "w5 independent Rphi audit: H EH .7440716823762,target .4500370470057,Rphi .1524906629537,R2 .0812512110887,H-L .2940346353705, chainres -1.7e-16, Rphi<=H-L true; p1/p2/uniform match; local feasible mixes increase both: uniform t.001/.01/.1 \u0394Rphi+.007835/+.058615/+.388695; sparse t.001/.01/.05 \u0394Rphi+.006392/+.045941/+.166651; no discrepancy/pass true.",
+    "w4 raw tangent Hessian outputs negative eigenvalues/huge values along raw zero-mode directions; w5 notes raw d nonzero outside H support makes p negative (invalid perturbation); feasible tested mixtures increase; H local min along tested directions only, NOT global certification. No Rphi<=0/below H counterexample found; no uniform proof Rphi>=cn/R2>=cn; Pod S root PHASE16_RESULTS absent at close (worker outputs only)."
+   ],
+   "outcome": "VALID NEGATIVE EMPIRICAL SEARCH: H remains lowest observed Rphi .15249066/R2 .08125121; no counterexample; local feasible directions increase; no global min proof/root synthesis; all positive but uniform proof open.",
+   "verdict": "VALID EMPIRICAL/NO COUNTEREXAMPLE; GLOBAL PROOF OPEN"
+  },
+  {
+   "id": "P16-R5",
+   "source": "Pod L/phase16 dirs and Theta status",
+   "claim": "Pod L audit; any complete Theta(C7) proof after Phase16.",
+   "checks": [
+    "phase16 dirs only pod_e_entropy,pod_s_spectral,pod_v_verify; pod_l_lower ABSENT. No Pod L files; no new m4 Q_H\u00b2 claims in phase16 (focus R_rep/R_phi).",
+    "No uniform proof R_rep/R2/Rphi>=cn; all candidate positivity empirical; no certified-global counterexample; no theta-tightness proof; no finite-only \u0398(C7) bound; corridor unchanged3.2588407547461085..3.3176672073940954; exact \u03b1(Q\u00b2)=21 old Q_H finite carried; \u03b1(C7^4)=108 never upper (authority108\u2264\u03b1\u2264112,Lean114)."
+   ],
+   "outcome": "Pod L absent; no Theta(C7) proof; corridor unchanged.",
+   "verdict": "ABSENT / NO Theta PROOF"
+  }
+ ],
+ "errata_and_scope_notes": [
+  {
+   "file": "Pod E w4 rrep_table.json transient draft",
+   "issue": "A transient w4 output between~17:41 showed impossible E[Z]>1 (p1 EZ3.094,R_rep-1.267; HxH EZ829.7,R_rep-7.62) and many false identity failures; since overwritten corrected: EZ .709737 p1, .6174995 p2, min H Rrep+.081251, all positive. Current w4 README/JSON matches w2/w5. Ignore transient draft.",
+   "severity": "transient bug corrected"
+  },
+  {
+   "file": "Pod E identity E Z = m^-2 \u03a3 p p^2 W^2",
+   "issue": "REFUTED at p2: actual .617499500040 vs candidate .612973524595 diff .004525975445; fails43/51 w2 and11/22 w4; candidate is full-row collision E\u03a3K_x(y)^2 not product sequential collisions; actual>candidate at failures so candidate-based R_rep overestimates. Equality n1,H,uniform,p1 powers only.",
+   "severity": "REFUTED identity"
+  },
+  {
+   "file": "Pod E R_rep positivity",
+   "issue": "Actual sequential R_rep positive all tested; min H u1 .081251211=R2; all R2/Rphi positive; Jensen R_rep<=R2 verified; hierarchy R_rep<=R2<=Rphi<=H-L; gap0 H/Hdef/HxH/uniform/p1 powers, positive elsewhere max .23585 p1^4; no uniform proof/no counterexample.",
+   "severity": "empirical only/open"
+  },
+  {
+   "file": "Pod S R_phi optimization",
+   "issue": "Searches random vertices/mixtures/hyperplanes all>=H min Rphi .152490663,R2 .081251211; local feasible mixtures increase; w5 pass; no lower/counterexample/global proof. w4 raw tangent Hessian negative eigenvalues not feasible counterexample (raw zero-mode direction invalid p<0); H local min along tested directions only. Pod S root PHASE16_RESULTS absent at close; worker outputs/READMEs.",
+   "severity": "empirical/open, no global cert"
+  },
+  {
+   "file": "Tensor scaling",
+   "issue": "E Z multiplicative,R_rep/R2/Rphi/Jensen gap additive; HxH .162502422=2H; products verified; valid finite identity no uniform proof.",
+   "severity": "valid"
+  },
+  {
+   "file": "Scope/Theta",
+   "issue": "Pod L absent; no complete \u0398(C7)/theta-tightness proof; no finite-only \u0398 bound; corridor unchanged; exact \u03b1(Q\u00b2)=21 old Q_H finite; \u03b1(C7^4)=108 never upper (108\u2264\u03b1\u2264112,Lean114).",
+   "severity": "no Theta proof"
+  }
+ ],
+ "prior_art_notes": {
+  "no_duplication": "Phase16 extends phase14/15 entropy gap: R_rep Jensen relaxation actual sequential positive all tested min H .081251; closed-form two-replica identity false at p2; candidate overestimates; tensor additive; Pod S Rphi/R2 searches no lower than H; no uniform proof.",
+  "open_frontier": "Uniform R_rep>=cn or R2>=cn or Rphi>=cn (H min values; R_rep stronger smaller relaxation); prove/refute \u039b/entropy gap; no Theta proof; corridor unchanged."
+ }
+}

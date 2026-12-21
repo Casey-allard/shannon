@@ -1,0 +1,125 @@
+{
+ "worker": "c7-s-w1",
+ "phase": 16,
+ "n": 3,
+ "target": "minimize R_phi and R2 over P3 at u1",
+ "face": {
+  "rank": 125,
+  "dim": 218
+ },
+ "known_values": {
+  "H": {
+   "Rphi": 0.1524906629536505,
+   "R2": 0.08125121108865324,
+   "target": 0.4500370470057172
+  },
+  "p1^3": {
+   "Rphi": 0.983870796589027,
+   "R2": 0.7918890786229711,
+   "target": 0.4135814927383574
+  },
+  "p1xp2": {
+   "Rphi": 0.7596422831421525,
+   "R2": 0.5754317722759204,
+   "target": 0.3663793558393324
+  },
+  "uniform": {
+   "Rphi": 2.219798673242832,
+   "R2": 2.1107982323548464,
+   "target": 0.929309178658112
+  }
+ },
+ "random_vertices": {
+  "Rphi_min": [
+   0.777173025576536,
+   0.6042097412988562,
+   12
+  ],
+  "Rphi_max": [
+   0.888235273170165,
+   0.7260584227368796,
+   5
+  ]
+ },
+ "mixtures": [
+  0.3161164085255225,
+  0.17109257649985554,
+  13,
+  0.05
+ ],
+ "n_random_vertices": 25,
+ "slopes_from_H_toward_vertices": {
+  "note": "all 25 sampled random LP vertices: one-sided FD eps=1e-4 along H+t(q-H); min slope Rphi=7.976757, min slope R2=1.785427, all positive",
+  "min_Rphi_slope": 7.976757,
+  "min_R2_slope": 1.785427
+ },
+ "H_to_uniform_slope": {
+  "note": "along H+t(uniform-H), feasible for t>=0; FD to eps1e-5: Rphi slope ->12.65, R2 slope2.5607; both positive"
+ },
+ "gradient_validation": "analytic gradient of Rphi,R2 matches central finite differences at interior uniform point along 3 random directions to ~1e-10 relative. At boundary H, algebraic gradient misses some one-sided R2 boundary term; not used for SLSQP near boundary except interior starts.",
+ "slsqp": [
+  {
+   "kind": "R2",
+   "success": true,
+   "status": 0,
+   "message": "Optimization terminated successfully",
+   "nit": 6,
+   "nfev": 2,
+   "fun": 0.08125121110220196,
+   "Rphi": 0.15249066308336284,
+   "R2": 0.08125121110220196,
+   "p_min": -4.487002332360681e-14,
+   "p_max": 0.02040816326523145,
+   "p_sum": 1.0,
+   "seconds": 0.47,
+   "name": "H_eps1e-2"
+  },
+  {
+   "kind": "R2",
+   "success": true,
+   "status": 0,
+   "message": "Optimization terminated successfully",
+   "nit": 8,
+   "nfev": 14,
+   "fun": 0.08125121108751626,
+   "Rphi": 0.15249066301476616,
+   "R2": 0.08125121108751626,
+   "p_min": -1.1954975878455777e-13,
+   "p_max": 0.02040816326540555,
+   "p_sum": 0.9999999999999998,
+   "seconds": 1.67,
+   "name": "H_eps1e-3"
+  },
+  {
+   "kind": "Rphi",
+   "success": true,
+   "status": 0,
+   "message": "Optimization terminated successfully",
+   "nit": 3,
+   "nfev": 13,
+   "fun": 0.15249066295587715,
+   "Rphi": 0.15249066295587715,
+   "R2": 0.08125121107778549,
+   "p_min": -4.617064536785171e-13,
+   "p_max": 0.020408163266337567,
+   "p_sum": 1.0,
+   "seconds": 1.65,
+   "name": "H_eps1e-2"
+  }
+ ],
+ "slsqp_starts": [
+  "H_eps1e-2 (0.99 H + 0.01 uniform)",
+  "H_eps1e-3",
+  "Rphi from H_eps1e-2"
+ ],
+ "best_points": {
+  "H_Rphi": 0.1524906629536505,
+  "H_R2": 0.08125121108865324,
+  "uniform_Rphi": 2.219798673242832,
+  "uniform_R2": 2.1107982323548464,
+  "p1^3_Rphi": 0.983870796589027,
+  "p1xp2_Rphi": 0.7596422831421525
+ },
+ "Hessian": "not computed/certified; local evidence only: SLSQP from interior near H returns H (nit6/8; p_min ~ -1e-13), Rphi SLSQP returns H nit3; all 25 sampled feasible rays from H positive slope; all tested mixtures/vertices/uniform have higher Rphi/R2.",
+ "result": "No p in P3 with Rphi<=0 or R2<=0 found. Best minimum remains H n3: Rphi=0.15249066295365, R2=0.08125121108865. H is a strong local minimum in tested directions/optimizer; no global proof/Hessian certificate; no negative candidate."
+}

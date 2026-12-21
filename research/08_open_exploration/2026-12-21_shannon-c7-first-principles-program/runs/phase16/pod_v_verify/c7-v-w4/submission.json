@@ -1,0 +1,174 @@
+{
+  "auditor": "c7-pod-v/c7-v-w4",
+  "phase": 16,
+  "role": "independent adversarial audit of Phase16 non-Pod-E pods (Pod S present; Pod A/L absent) and R_rep/R_phi claims: derive/verify Rrep identity/tests, Rphi optimization/lower bounds/counterexamples, Q_H\u00b2 updates, roots",
+  "tree": "tree-6be26c8968d658d3",
+  "shared_task": "task-119",
+  "audit_window_EST": "2026-12-21 17:40-17:45",
+  "write_scope": "runs/phase16/pod_v_verify/c7-v-w4/",
+  "ground_truth": {
+    "corridor_low": 3.2588407547461085,
+    "theta_C7": 3.3176672073940954,
+    "Rrep_min_tested": 0.0812512110886538,
+    "Rphi_min_tested": 0.1524906629536505,
+    "alpha_C7_4_only_interval": [
+      108,
+      112
+    ],
+    "never_use_108_as_upper": true
+  },
+  "independent_receipts": [
+    {
+      "check": "R_rep actual E[Z] vs candidate identity and pilot Rrep/R2",
+      "result": "PASS: p2 actual EZ=.6174995000400595 vs candidate .6129735245949444 diff .004525975445115; p1/H/uniform identity holds \u22646e-15; Rrep p1 .2049999034,p2 .2535581619,H u1 .0812512111,H s=.6 .1666210574,uniform n1/2/3 .7035994108/1.4071988216/2.1107982324; all Rrep\u2264R2; min .0812512111; all positive",
+      "artifact": "outputs/audit_rrep.out"
+    }
+  ],
+  "bottom_line": "PHASE 16: NO complete proof of Theta(C7) in audited phase16 material; no Q_H\u00b2 updates. R_rep Jensen collapse valid (Z=prod C_i; Rrep=-lnEZ-target; Rrep<=R2<=Rphi<=H-L; uniform Rrep>=cn conditional TRMI/Theta only; unproved no counterexample). Identity EZ=m^-2\u03a3p_xp_y\u00b2W\u00b2 REFUTED at p2: actual .617499500040 vs candidate .612973524595 diff .004525975445; candidate=full-row collision E[\u03a3_yK_x\u00b2], not product sequential collisions; fails43/51 w2,11/22 w4; actual>candidate all failures, candidate overestimates Rrep. Actual Rrep positive all tested min .0812512111 H u1 c=.02708374; next HxH .16250242,Hdef .16662106,S20 .20374654,p1 .20499990,p2 .25355816; uniform .703599/.1.407199/2.110798; product additivity exact; no negative/no uniform proof. Pod S Rphi/R2 optimization: H sampled min Rphi .15249066/R2 .08125121 among P3 vertices/mixtures/SLSQP/local lines; slopes positive; H boundary nonsmooth; interior-mixture Hessian all Rphi negative huge (-54638..-3261) not counterexample/no convexity proof; n6 nonproduct mixtures untested; no Rphi<=0/no lower point. Pod E root present honest; Pod S root absent cutoff; w5 audit pass; no Pod A/L; alpha(C7^4)=108 never upper; corridor unchanged3.2588407547461085<Theta(C7)<=3.3176672073940954; no finite-only Theta; H3/closure unchanged. No complete proof.",
+  "candidates": [
+    {
+      "id": "E16-01",
+      "pod": "E",
+      "files": [
+        "runs/phase16/pod_e_entropy/PHASE16_RESULTS.md \u00a70-\u00a72",
+        "runs/phase16/pod_e_entropy/PHASE16_BRIEF.md",
+        "runs/phase16/pod_v_verify/c7-v-w4/outputs/audit_rrep.out"
+      ],
+      "claim": "R_rep definition/Jensen verified independently: Z=\u220f_i C_i random over (x,Y_<i) under q, C_i=\u03a3q_i\u00b2 sequential conditional collisions; R_rep:=\u2212ln E_q[Z]\u2212n\u039bln(1/s). Jensen E[\u2212lnZ]\u2265\u2212lnEZ gives R_rep\u2264R2=\u03a3E[\u2212lnC_i]\u2212target; hierarchy R_rep\u2264R2\u2264Rphi\u2264H\u2212L. If uniform R_rep\u2265c n>0 then R2\u2265c n and H\u2212L\u2265c n, TRMI(c/ln\u03b8)>0 conditional \u0398<\u03b8 via phase7; no unconditional claim. My independent sequential enumeration at p1,p2,H u1,H s=.6,uniform n1-3: E Z actual and candidate; Rrep p1 .2049999034,R2 .2639630262; p2 Rrep .2535581619,R2 .3114687461; H u1 Rrep=R2 .0812512111; H s=.6 .1666210574; uniform n1/2/3 Rrep .7035994108/1.4071988216/2.1107982324; Rrep\u2264R2 all; all positive. Valid identity/Jensen/ordering; uniform proof open.",
+      "laws_checked": [
+        "sequential conditional rows q_i; Z=prod C_i; E Z actual via full path enumeration",
+        "Jensen E[-lnZ]>=-ln EZ => R_rep<=R2; H(q_i)>=-lnC_i=>R2 lower bound; phi>= -lnC=>Rphi>=R2",
+        "conditional only if uniform c>0"
+      ],
+      "exact_checks": "audit_rrep.out independently computes actual EZ by enumerating x,y paths and C_i(prefix); matches pilot to1e-15. Rrep min .0812512111 H; all Rrep<=R2; no negative. Valid.",
+      "verdict": "VALID DEFINITIONS/JENSEN/ORDERING + independent pilot values; uniform Rrep>=cn UNPROVED; no counterexample",
+      "proof_gaps": "No uniform proof Rrep>=cn>0; positivity only tests; conditional Theta only.",
+      "prior_art": "Phase14 R2/Rphi; phase16 Pod E Jensen collapse."
+    },
+    {
+      "id": "E16-02",
+      "pod": "E",
+      "files": [
+        "runs/phase16/pod_e_entropy/PHASE16_RESULTS.md \u00a70,\u00a72",
+        "runs/phase16/pod_v_verify/c7-v-w4/outputs/audit_rrep.out",
+        "runs/phase16/pod_e_entropy/members/c7-e-w1/README.md"
+      ],
+      "claim": "Proposed closed-form identity E_q[Z]=m^{-2}\u03a3_{x,y}p_x p_y\u00b2 W_xy\u00b2 is FALSE in general. Z=\u220f_i C_i (product of sequential conditional collisions); candidate =\u03a3_x p_x \u03a3_y K_x(y)\u00b2 =E_q[\u03a3_y K_x(y)\u00b2] =E_q[\u220f_i q_i(Y_i)] expected FULL-ROW collision, not product of sums of squares. At p2 n2 actual E Z=.6174995000400595 vs candidate .6129735245949444, diff=.004525975445115 (actual>candidate). Holds in special cases n=1,p1 powers,H u1/Hdef (C2=C3=1,C1 const),uniform stationary (C_i=.362994 constant),H\u00d7H; w2 fails43/51, w4 fails11/22; all observed failures actual>candidate, so \u2212ln(candidate)\u2212target overestimates Rrep and is not valid substitute/lower bound. w3 covariance expression E Z=C1 E[c2(X1)] vs full-row E[q1(X1)c2(X1)] difference \u2212Cov_{q1}(c2,q1). Actual E Z must be sequential enumeration/DP. My independent check reproduces p2 failure .004525975445; candidate formula valid only special cases. Root correct/final retracted identity.",
+      "laws_checked": [
+        "candidate =m^{-2}\u03a3p_xp_y\u00b2W\u00b2=\u03a3_xp_x\u03a3_yK_x(y)\u00b2=E_q[full-row collision]",
+        "actual Z=\u220f\u03a3q_i\u00b2 \u2260 \u03a3_y\u220fq_i(y_i)\u00b2 generally; p2 counterexample; covariance formula",
+        "special equality n=1/product q/constant C_i/H"
+      ],
+      "exact_checks": "audit_rrep.out p2 actual .6174995000400595 vs candidate .6129735245949444 diff .004525975445115; p1/H/uniform diff\u22646e-15 identity holds; matches root/w1/w5. Valid refutation of identity; actual Rrep values remain positive.",
+      "verdict": "REFUTED proposed identity E Z=m^-2\u03a3p_xp_y\u00b2W\u00b2 in general (p2 diff .004526); candidate=full-row collision; actual>candidate all failures; use sequential actual for Rrep",
+      "proof_gaps": "Identity false; no closed-form found; Rrep uniform proof open; no counterexample to Rrep positivity.",
+      "prior_art": "Phase16 lead pilot; w1/w2/w3/w4/w5."
+    },
+    {
+      "id": "E16-03",
+      "pod": "E",
+      "files": [
+        "runs/phase16/pod_e_entropy/PHASE16_RESULTS.md \u00a70,\u00a71,\u00a73",
+        "runs/phase16/pod_e_entropy/members/c7-e-w1/outputs/rep_scaling.json",
+        "runs/phase16/pod_e_entropy/members/c7-e-w4/outputs/rrep_table.json"
+      ],
+      "claim": "Actual Rrep positive all tested (w2 51, w4 22, w1 29+pilot/w5): no Rrep\u22640 found; minimum Rrep=.0812512111 at H n3 u1 (E Z=.5878471828,R2=.08125121,Jensen gap0,c=Rrep/n=.02708374); next H\u00d7H .16250242, Hdef s=.6 .16662106, n2 S20 s=.6 .20374654, p1 .20499990, p2 .25355816, S62 .23303594, S65 .25151389, p* .22822529, uniform n1/2/3 .70359941/1.40719882/2.11079823. Min per n: n1 p1 .20499990; n2 S20 .20374654; n3 H .08125121. Tensor/product scaling exact: q_{p\u2297r}=q_p\u2297q_r; Z_{p\u2297r}=Z_pZ_r independent \u21d2 E Z multiplicative, Rrep/R2/Rphi/Jensen gap additive; H\u00d7H .16250242=2H,H\u00b3 .24375363,H\u2074 .32500484,p1\u2074 .81999961,p2\u00b2 .50711632,p1\u00b2\u2297p2 .66355797 etc. Jensen gap zero constant Z (H/uniform), max .23585 p1\u2074. All positive tests finite; uniform proof Rrep\u2265cn OPEN; no counterexample; if negative would kill only Jensen relaxation not TRMI. Root honest.",
+      "laws_checked": [
+        "Rrep=-ln E Z-target; actual>candidate means candidate estimate overestimates Rrep; use actual values",
+        "product q factorizes, Z multiplicative independent => additivity",
+        "all tested positive min H; no uniform proof"
+      ],
+      "exact_checks": "Read root/w1 rep_scaling/w4 rrep table; audit_rrep.out reproduces p1/p2/H/Hs.6/uniform Rrep values and Jensen gaps; no negative. H\u00d7H additivity .30498132 Rphi/.16250242 R2; Rrep HxH .16250242. Valid finite positive; no proof.",
+      "verdict": "VALID FINITE POSITIVE TESTS + exact product scaling; min Rrep .08125121 at H; UNPROVED uniform; no counterexample",
+      "proof_gaps": "No uniform Rrep>=cn>0; finite tests; Jensen gap can be large; conditional Theta only.",
+      "prior_art": "Phase14 R2; phase16 Pod E w1/w2/w4/w5."
+    },
+    {
+      "id": "S16-01",
+      "pod": "S",
+      "files": [
+        "runs/phase16/pod_s_spectral/w1_n3_optim/outputs/01_face_points.json",
+        "runs/phase16/pod_s_spectral/w1_n3_optim/outputs/02_slsqp.json",
+        "runs/phase16/pod_s_spectral/w2_n6_optim/outputs/05_summary.json",
+        "runs/phase16/pod_s_spectral/w3_mixtures_global/README.md"
+      ],
+      "claim": "Pod S Rphi/R2 u1-face optimization finite negative: H n3 u1 remains sampled minimum Rphi .15249066295 / R2 .08125121109 among all tested. w1 25 random LP vertices P3 Rphi range .77717-.88824, R2 .60421-.72606; mixtures min Rphi .316116 (R2 .171093); SLSQP from H_eps (H plus small positive uniform directions) converges back to H Rphi .15249066296,R2 .08125121109; w3 12 random vertices Rphi .811632-.914588,R2 .629399-.751601; 60 mixtures min Rphi .88695961,R2 .70334848; H\u219212 random vertices lines all above H initial slopes dRphi/dt\u22658.88687,dR2/dt\u22651.99741; coset translates equal H at endpoints positive barrier; n2 random vertices best Rphi .479511,R2 .367963 >H (per-coordinate c .2398>H .05083); w2 120 P2 samples best Rphi .47951; 80 P3 random vertices min Rphi .79845; 134 P3 mixtures min .43222; all 8 hyperplane directions equal H; mixtures of 8 hyperplanes min1.17779; products additive H\u00d7H .304981/.162502 best product; sparse6 evaluator validated HxH to1e-13; n6 nonproduct mixtures NOT evaluated. No Rphi\u22640 or point below H found; H local min along sampled directions; no global proof; H is boundary vertex, not exhaustive.",
+      "laws_checked": [
+        "Rphi=\u03a3E\u03c6(C_i)-target; R2=\u03a3E[-lnC_i]-target; finite LP/SLSQP/lines only",
+        "H boundary vertex; nonsmooth \u03c6 near1; no full global optimization"
+      ],
+      "exact_checks": "Read w1/w2/w3 outputs/README; w5 independent audit matches H,p1,p2,uniform,HxH and local perturbations. Values consistent; no negative; n6 nonproduct gap explicitly. Valid finite evidence; no proof.",
+      "verdict": "VALID FINITE OPTIMIZATION EVIDENCE: H sampled min Rphi .152491/R2 .081251, no Rphi\u22640 or lower point; local min along sampled directions; NOT global proof; n6 nonproduct mixtures untested",
+      "proof_gaps": "No global proof over P_n; n6 nonproduct space unexplored; H boundary non-smooth; no Rphi\u22640 counterexample.",
+      "prior_art": "Phase14/15 Rphi; phase16 Pod S w1/w2/w3/w5."
+    },
+    {
+      "id": "S16-02",
+      "pod": "S",
+      "files": [
+        "runs/phase16/pod_s_spectral/w4_theory_deriv/README.md",
+        "runs/phase16/pod_s_spectral/w4_theory_deriv/outputs/02_tangent_hessian.json",
+        "runs/phase16/pod_s_spectral/w5_phase16_audit/README.md"
+      ],
+      "claim": "Derivative/Hessian audit: H n3 u1 is boundary vertex of P3 (support49; tangent cone z\u2208ker W^3,z_x\u22650 outside H). C_i=1 at levels2,3; \u03c6(C) not C\u00b2 at C=1 (derivative diverges), so ordinary Hessian at H does not exist; finite-diff Hessian at H meaningless. w4 computed Hessian at interior mixture p\u03b4=.99H+.01uniform (Rphi=.211105846>H,R2=.106893914>H): Rphi all218 eigenvalues negative (min\u221254638.9,max\u22123261.3), R2 217 negative one positive+98.61 (trivial block); reflects strong nonconvexity/singular boundary curvature near C_i\u21921, NOT counterexample and NOT Hessian at H; no convexity/second-order proof. Along feasible uniform ray Rphi,R2 increase from H (t=.001 Rphi.160325,R2.083812; t=.01 .211106/.106894; t=1 2.219799/2.110798), slopes at0 ~9.808/2.561; coset translates barrier. H sampled local min; global proof absent. w5 local perturbations increase Rphi/R2; no negative descent found; zero-mode invalid perturbation flagged. Valid interpretation/no overclaim.",
+      "laws_checked": [
+        "\u03c6 not C2 at C=1; Hessian at H nonexistent; interior mixture Hessian negative not disproof of local min at H",
+        "feasible ray/perturbation slopes positive; sampled local only"
+      ],
+      "exact_checks": "Read w4 README/json; values Rphi at p\u03b4 .211105846, R2 .106893914 match t=.01 uniform mix; eigs negative. w5 audit consistent; no proof/counterexample claimed. Valid finite/numerical obstruction; no overclaim.",
+      "verdict": "VALID DERIVATIVE/HESSIAN INTERPRETATION: H boundary nonsmooth; interior-mixture Hessian nonconvex not counterexample; no convexity proof; no proof Rphi>0",
+      "proof_gaps": "Hessian at H undefined; no global lower bound; nonconvex; n6 nonproduct unverified.",
+      "prior_art": "Phase16 Pod S w4/w5."
+    },
+    {
+      "id": "S16-03",
+      "pod": "S",
+      "files": [
+        "runs/phase16/pod_s_spectral/w2_n6_optim/outputs/05_summary.json",
+        "runs/phase16/pod_s_spectral/w2_n6_optim/README.md"
+      ],
+      "claim": "Q_H\u00b2 code updates: no new Q_H\u00b2 code or theta-tightness claim in phase16 audited outputs; Pod S phase16 focuses Rphi/R2 optimization (n3/n6), no code search. Phase14/15 carried status unchanged: G=(1,1,2,3) alpha15 exact, product225 verified best, lift11025, no code\u2265226 found, alpha(G\u00b2)\u2208[225,299] open, theta' no improvement over299, no theta-tightness; alpha(C7^4)=108 never upper. No new Q_H\u00b2 claim to audit; no Theta(C7) bound.",
+      "laws_checked": [
+        "no phase16 Q_H\u00b2 outputs; carried status only",
+        "alpha(C7^4) only interval108-112 never upper"
+      ],
+      "exact_checks": "Phase16 Pod S outputs are Rphi/R2 optimization/theory; no Q_H\u00b2 code files; root absent cutoff. Carried phase14 verification remains.",
+      "verdict": "PRIOR_ART/NO UPDATE: Q_H\u00b2 product225/alpha open unchanged; no new code claim; no theta-tightness/Theta",
+      "proof_gaps": "Exact alpha(G\u00b2), code\u2265226, theta-tightness; no Theta.",
+      "prior_art": "Phase14 Pod S Q_H\u00b2; phase16 none."
+    },
+    {
+      "id": "S16-04",
+      "pod": "S/E",
+      "files": [
+        "runs/phase16/pod_s_spectral/w5_phase16_audit/README.md",
+        "runs/phase16/pod_e_entropy/PHASE16_RESULTS.md"
+      ],
+      "claim": "Root/docs audit: Pod E PHASE16_RESULTS.md/json present17:42:51 honest: identity false at p2, actual Rrep positive tested min .081251 H, no uniform proof/no counterexample, Jensen/order/product additivity; no overclaim. Pod S root PHASE16_RESULTS absent at cutoff17:43:54; worker w1-w5 outputs/READMEs present; w5 independent audit PASS H/p1/p2/uniform/HxH and local perturbations; w4 corrected interpretation boundary Hessian; w2/w3 explicitly finite/non-exhaustive/n6 nonproduct not evaluated; no Rphi\u22640/no lower point. No Pod A/L phase16 dirs; only Pod E/S/V. No material overclaim; root Pod S pending; values consistent.",
+      "laws_checked": [
+        "root vs workers; exact/numeric finite labels; Pod S root absent cutoff"
+      ],
+      "exact_checks": "Read Pod E root, w5 Pod S audit, w1-w4; my independent R_rep/sequential receipts match; no overclaim; Pod S root absent; no Pod A/L.",
+      "verdict": "VALID DOC/OVERCLAIM AUDIT: Pod E root honest; Pod S root absent but worker docs honest finite/no proof; no material overclaim; w5 pass; no Q_H\u00b2/Theta claim",
+      "proof_gaps": "Rrep/Rphi uniform proof absent; n6 nonproduct unverified; no Theta.",
+      "prior_art": "Phase16 Pod E/S."
+    },
+    {
+      "id": "ALL16-01",
+      "pod": "ALL",
+      "files": [
+        "runs/phase16/pod_v_verify/c7-v-w4/submission.md",
+        "runs/phase16/pod_v_verify/c7-v-w4/outputs/"
+      ],
+      "claim": "FINAL ANSWER phase16: NO complete proof of Theta(C7) exists in audited phase16 material; no Q_H\u00b2 updates. R_rep Jensen collapse valid: Z=\u220fC_i, Rrep=-lnEZ-target, Rrep\u2264R2\u2264Rphi\u2264H-L; if uniform Rrep\u2265cn>0 then conditional TRMI/Theta<theta; no uniform proof/no counterexample. Proposed identity EZ=m^-2\u03a3p_xp_y\u00b2W\u00b2 REFUTED at p2: actual .617499500040 vs candidate .612973524595 diff .004525975445; candidate full-row collision not sequential product; fails43/51 w2,11/22 w4; actual>candidate all failures, so candidate overestimates Rrep. Actual Rrep positive all tested; min .0812512111 H u1 c=.02708374; next HxH .16250242,Hdef .16662106,S20 .20374654,p1 .20499990,p2 .25355816; uniform .703599/.1.407199/2.110798; product additivity exact H^m=m*.08125121; no negative/no uniform proof. Pod S Rphi/R2 optimization: H remains sampled min Rphi .15249066/R2 .08125121 among P3 vertices/mixtures/SLSQP/local lines; slopes positive; H boundary non-smooth, interior-mixture Hessian negative huge not counterexample/no convexity proof; n6 nonproduct mixtures untested; no Rphi\u22640/no lower point. No Pod A/L; only E/S/V; Pod E root present honest; Pod S root absent cutoff; w5 audit pass. alpha(C7^4)=108 never upper; corridor unchanged3.2588407547461085<Theta(C7)<=3.3176672073940954; no finite-only Theta; H3/closure unchanged. No complete proof.",
+      "laws_checked": [
+        "Rrep Jensen/order/conditional only; identity refuted; actual Rrep positive tests/unproved",
+        "Pod S H sampled min finite; Hessian interpretation; no Q_H\u00b2 update; no108 upper; no Theta"
+      ],
+      "exact_checks": "Independent audit_rrep.out: actual EZ p2 .617499500040 vs candidate .612973524595; Rrep p1 .2049999034,p2 .2535581619,H .0812512111,Hs.6 .1666210574,uniform n1/2/3 .7035994108/1.4071988216/2.1107982324; all Rrep\u2264R2; min .0812512111. Read roots/worker audits; no complete proof; no Theta bound.",
+      "verdict": "OPEN / EXPLICIT NO COMPLETE PROOF OF THETA(C7); R_rep identity REFUTED at p2; actual Rrep positive tests unproved; H sampled Rphi min; no Q_H\u00b2 update; no Theta bound",
+      "proof_gaps": "Uniform Rrep/R2/Rphi positivity; identity no closed form; global Rphi minimization; n6 nonproduct; Q_H\u00b2 alpha/code; theta-tightness; all-n; no Theta.",
+      "prior_art": "Phase14/15; phase16 Pod E/Pod S."
+    }
+  ]
+}

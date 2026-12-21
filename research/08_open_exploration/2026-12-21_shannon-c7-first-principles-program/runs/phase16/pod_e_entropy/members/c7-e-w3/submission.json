@@ -1,0 +1,53 @@
+{
+  "member": "c7-e-w3",
+  "role": "Phase 16: replica-collision E[Z], R_rep, candidate full-row identity check, tensor scaling and proof obstructions",
+  "status": "identity_refuted_R_rep_positive_open_proof",
+  "candidate_name": "Candidate m^{-2} sum p_x p_y^2 W_xy^2 is NOT E[Z]=E_q[prod_i C_i]; it equals E_q[C_full(X)]=E_q[sum_y K_x(y)^2] (full row collision). Identity fails at p2 actual EZ=.617499500040 vs candidate .612973524595 (diff +.004525975445); holds at n=1, uniform, H, p1^k, HxH. R_rep=-ln EZ-target positive on all tested points; min +.08125121 at H n3, c_rep=.02708374; HxH R_rep=.16250242. Tensor: E Z multiplicative, R_rep and R2 additive. No uniform proof; Jensen gap large .05791 p2, .05896 p1, .11558 p*.",
+  "definition": "q(x,y)=p_x K_x(y), K_x(y)=p_y W_xy/m; q_i(y_i|x,y_<i) sequential 7-symbol conditional; C_i=sum q_i^2; Z=prod_i C_i(x,Y_<i); E_q[Z] exact by prefix DP; R2=E_q[-ln Z]-nLambda ln(1/s); R_rep=-ln E_q[Z]-nLambda ln(1/s); Jensen gap J=R2-R_rep>=0. Candidate C_full(x)=sum_y K_x(y)^2; E_q[C_full]=m^{-2} sum_{x,y} p_x p_y^2 W_xy^2. u1=.5549581320873712, theta=7/(1+2u1)=3.3176672073940954. Natural logs. No Theta claim; EOH out of scope.",
+  "laws": [
+    "Correct exact expression for E[Z]: for fixed x let P_i(prefix)=sum over suffix of K_x(prefix,suffix), C_i(prefix)=sum_a [P_{i+1}(prefix,a)/P_i(prefix)]^2. With terminal G_n=1, recurse G_i(prefix)=C_i(prefix)*sum_a [P_{i+1}(prefix,a)/P_i(prefix)]G_{i+1}(prefix,a); E_q[Z]=sum_x p_x G_0(empty). Implemented exactly in scripts/01_replica_collision.py.",
+    "Candidate formula m^{-2}sum p_xp_y^2W_xy^2 = sum_x p_x sum_y K_x(y)^2 = E_q[C_full(X)], full row collision. It is not E_q[Z] because product of sequential conditional collisions differs from full row collision. For n=2, with q1(y1)=sum_{y2}K_x(y1,y2), c2(y1)=sum_{y2}[K_x(y1,y2)/q1(y1)]^2: E_{K_x}[Z]=C1 E_{q1}[c2], C_full(x)=E_{q1}[q1 c2], so E[Z]-E[C_full]=E_x[C1 E c2 - E q1c2] = -Cov_{q1}(c2,q1) per x. Equality iff covariance zero (n=1, product K_x, c2 constant/degenerate q1).",
+    "Identity check: p2 n2 actual EZ=.617499500040 vs candidate .612973524595, diff +.004525975445 (~.74%); p1xp2 +.003212; S62 +.00520225; S65 +.00472015; p* +.00657239; S20 +.00456097. Holds: p1 n1, p1^2, p1^3, H u1 and s=.6, uniform n1-3, HxH. All tested failures have EZ>candidate (diff positive); covariance sign not universal for arbitrary distributions; no general E Z>=C_full proof.",
+    "R_rep and R2 values: p1 Rrep +.20499990,R2 +.26396303,gap .05896312; p2 +.25355816,+.31146875,gap .05791058; p1^2 +.40999981,+.52792605,.11792625; p1^3 +.61499971,+.79188908,.17688937; p1xp2 +.45855807,+.57543177,.11687371; H u1 +.08125121 both gap0 (min Rrep, c_rep=.02708374); H s=.6 +.16662106 both gap0; uniform n1 .70359941 gap0, n2 1.40719882, n3 2.11079823 (Rrep=R2=n*.70359941); S62 +.23303594,+.28790137,.05486544; S65 +.25151389,+.31564481,.06413093; p* +.22822529,+.34380106,.11557578; S20 +.20374654,+.26209752,.05835098; HxH n6 Rrep=R2=+.16250242 (2*.08125121), c_rep=.02708374. All R_rep positive; min per-coordinate .02708374 at H/HxH/direct sums.",
+    "Tensor scaling: q_{p tensor r}=q_p tensor q_r; sequential conditionals concatenate p-block then r-block; Z_{p tensor r}=Z_p Z_r with independent Z_p,Z_r under product q. Hence E[Z] multiplicative: E_q[Z_{p tensor r}]=E_q[Z_p] E_q[Z_r]; R_rep additive, R2 additive, Jensen gap additive. Verified p1^2 Rrep=2*.20499990=.40999981, p1^3=3*.20499990=.61499971, p1xp2=.20499990+.25355816=.45855806, HxH=2*.08125121=.16250242, uniform n=n*.70359941; gaps additive .117926,.116874,0.",
+    "Jensen/proof attempt: R_rep<=R2 since -ln EZ <= E[-ln Z]; equality when Z deterministic (H,HxH,uniform) or C_i constant. To prove R_rep>=c n one needs UPPER bound E[Z]<=e^{-target-cn} (or directly true E[Z]); Jensen only gives R_rep<=R2 so R2 positivity/lower proof does not imply R_rep. J is large: .05791 p2, .05896 p1, .11687 p1xp2, .05487 S62, .06413 S65, .11558 p*, .05835 S20. Since R2 itself unproved, R_rep is strictly weaker target; no proof.",
+    "Bounds tried: C_i in [1/3,1] (support<=3) so Z>=3^{-n}, EZ>=3^{-n}, R_rep<=n ln3-target (upper only); Z<=1 gives R_rep>=-target<0 (useless). Candidate C_full>=sum_x p_x(p_x/m)^2=sum p_x^3/m^2 (diagonal lower bound) but no sufficient exp(-target-cn); E[Z] is not C_full, and for R_rep one needs upper on EZ, so candidate direction unhelpful. No connection from q_x/PZ/KKT/support/global to E[Z] or upper bound; no negative R_rep found. Exact missing lemma: prove E_q[prod_i C_i]<=e^{-nLambda ln(1/s)-c n} for some c>0, or true expression/upper bound from prefix structure/KKT/global; or stronger R2/Rphi proof. No Theta claim; corridor unchanged."
+  ],
+  "calibration": [
+    {
+      "test": "Exact prefix DP actual E[Z] vs candidate C_full and R_rep/R2 on all candidates",
+      "result": "p2 actual .617499500040 vs candidate .612973524595 diff +.004525975445; Rrep .25355816, R2 .31146875, gap .05791058; p1 Rrep .20499990, R2 .26396303 gap .05896312; H Rrep=R2=.08125121 gap0; HxH Rrep=2*.08125121=.16250242; S62 .23303594/.28790137; S65 .25151389/.31564481; p* .22822529/.34380106; uniform n Rrep=n*.70359941; identity failures .0032-.0066 positive; min Rrep c=.02708374 at H/HxH",
+      "artifact": "scripts/01_replica_collision.py; outputs/01_replica_collision.json; outputs/01_run.log"
+    }
+  ],
+  "blocker": "Candidate identity E[Z]=m^{-2}sum p_xp_y^2W^2 is refuted at p2 (actual .6174995000 vs .6129735246); candidate equals E_q[C_full]=full row collision, not E_q[prod C_i]. Exact E[Z] via prefix DP; n=2 difference -Cov_{q1}(c2,q1). R_rep positive all tested (min +.08125121 at H n3, c=.02708374; HxH Rrep=.16250242), tensor E Z multiplicative/R_rep additive. No uniform proof: Jensen only gives R_rep<=R2 (gap .05791 p2, .05896 p1, .11558 p*); R2 itself unproved; need upper bound E[Z]<=exp(-target-cn), no qx/PZ/KKT/global connection found; C_i>=1/3 gives only lower EZ and upper Rrep. No negative R_rep candidate. No Theta(C7) claim; corridor unchanged.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_replica_collision.py",
+    "outputs/01_replica_collision.json",
+    "outputs/01_run.log"
+  ],
+  "claims": [
+    {
+      "text": "Candidate m^{-2}sum p_xp_y^2W^2 is NOT E[Z]; it equals E_q[C_full]=E_q[sum_yK_x(y)^2]. p2 actual EZ=.617499500040 vs candidate .612973524595 diff +.004525975445; fails p1xp2/S62/S65/p*/S20 by +.0032..+.0066; holds n=1/uniform/H/p1^k/HxH",
+      "status": "refuted/numeric",
+      "evidence": "outputs/01_replica_collision.json"
+    },
+    {
+      "text": "Correct exact E[Z] prefix DP; n=2 difference E[Z]-C_full=-Cov_{q1}(c2,q1); equality iff covariance zero",
+      "status": "exact",
+      "evidence": "README Sec1; script DP"
+    },
+    {
+      "text": "R_rep positive all tested: min +.08125121 at H n3, c_rep=.02708374; HxH .16250242; Jensen gaps p2 .05791058,p1 .05896312,p* .11557578,S62 .05486544,S65 .06413093; tensor E Z multiplicative and R_rep/R2 additive",
+      "status": "numeric + proof tensor",
+      "evidence": "outputs/01_replica_collision.json; README Sec2-3"
+    },
+    {
+      "text": "Uniform proof R_rep>=c n / E[Z] upper bound; no connection via Jensen/PZ/qx/KKT found; C_i>=1/3 gives only upper Rrep | OPEN | proof-sketch",
+      "status": "proof-sketch",
+      "evidence": "README Sec4; blocker"
+    }
+  ]
+}

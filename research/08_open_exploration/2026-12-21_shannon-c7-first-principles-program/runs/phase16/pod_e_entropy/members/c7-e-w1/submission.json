@@ -1,0 +1,81 @@
+{
+  "member": "c7-e-w1",
+  "phase": 16,
+  "task": "task-117",
+  "status": "candidate",
+  "phase16_status": "Actual E_q[Z], Z=prod_i C_i, independently implemented by x,y-path enumeration. Candidate identity m^{-2}sum p_x p_y^2 W^2 FAILS at p2 (actual .617499500040 vs candidate .612973524595), p1xp2, S62,S65,p*,S20,p2^2 etc.; holds at p1^n,H,uniform. Actual R_rep=-ln EZ-target is positive at every candidate; minimum .08125121 at H u1 (per n .02708374); no negative. R_rep<=R2<=Rphi<=H-L verified; product scaling additive. No uniform proof; no unconditional Theta claim.",
+  "target": "Phase 16: implement actual E_q[Z]=E_q[prod_i C_i] and candidate m^{-2} sum p_x p_y^2 W_xy^2; verify identity failure at p2; compute R_rep=-ln EZ-target, Jensen gap, compare R2/Rphi at all known candidates including products/BranchA. C_i=sequential conditional collision; target=nLambda ln(1/s).",
+  "identity_check": {
+    "actual_p2_n2": 0.617499500040,
+    "candidate_p2_n2": 0.612973524595,
+    "difference_p2": -0.004525975445,
+    "difference_percent": 0.74,
+    "holds_at": ["p1 n1", "p1^2", "p1^3", "p1^4", "H u1", "H s=.6", "uniform n1", "uniform n2", "uniform n3"],
+    "fails_at": {"p2_n2": -0.004525975445, "p1xp2_n3": -0.003212253517, "S62": -0.005202248433, "S65": -0.004720148242, "pstar": -0.006572393392, "n2S20_s6": -0.004560967266, "p2^2_n4": -0.005569090696, "p1^2xp2_n4": -0.002279856084, "p1xp2xp1_n4": -0.002279856084},
+    "reason": "Candidate = sum_x p_x sum_y K_x(y)^2 = E_q[full-row collision]; actual E[Z]=E_q[prod_i C_i] (product of sequential conditional collisions). They coincide only for n=1 or when C_i equal full-row collision (H, uniform, p1-products). At all failures actual>candidate, so candidate-based gap overestimates R_rep and is not a valid lower bound."
+  },
+  "phase16_findings": [
+    "Implemented actual E_q[Z] exactly: for each x enumerate compatible y under K_x; C_i(x,y_<i) from prefix groups; E[Z|X=x]=sum_y K_x(y) prod_i C_i(x,y_<i); E[Z]=sum_x p_x E[Z|X=x]. Candidate computed same loop as sum_x p_x sum_y K_x(y)^2.",
+    "Identity failure confirmed at p2: actual EZ .617499500040, candidate .612973524595, diff -.004525975445 (~.74%). Other failures: p1xp2 .438262417582 vs .435050164065 (diff-.00321225); S62 .612103163514 vs .606900915081 (diff-.00520225); S65 .594519689670 vs .589799541428 (diff-.00472015); p* .652551312742 vs .645978919350 (diff-.00657239); n2 S20 .699844903360 vs .695283936094 (diff-.00456097); p2^2 .381305632550 vs .375736541854 (diff-.00556909); p1^2xp2 .311051177616 vs .308771321532 (diff-.00227986). Holds at p1 .709737283274, p1^2 .503727011270, p1^3 .357513840491, p1^4 .253740901883, H u1 .587847182779, H s=.6 .533160637933, uniform n1 .362993940750,n2 .131764601021,n3 .047829751776.",
+    "Pilot R_rep verified: p1 .20499990 (EZ .7097372833, R2 .26396303, Jensen gap .05896312); p2 .25355816 (EZ .6174995000, R2 .31146875, gap .05791058); H u1 .08125121 (EZ .5878471828, R2=.08125121, gap0); H s=.6 .16662106 (EZ .5331606379, R2 .16662106, gap0); HxH n6 .16250242=2*.08125121; uniform n1 .70359941,n2 1.40719882,n3 2.11079823 (Rrep=R2, gap0).",
+    "All direct candidates positive: p1^2 Rrep .40999981; p1^3 .61499971; p1xp2 .45855807; p2^2 .50711632; S62 .23303594; S65 .25151389; p* .22822529; n2 S20 .20374654; p1^4 .81999961; p1^2xp2 .66355797; p1xp2xp1 .66355797; uniform values above. Min Rrep .08125121 at H u1 (also per n .02708374 there and H^m). No negative or zero Rrep in window.",
+    "Hierarchy verified R_rep<=R2<=Rphi<=H-L. Jensen gaps R2-Rrep: p1 .05896312, p2 .05791058, H u1 0, H s=.6 0, uniform 0, S62 .05486544, S65 .06413093, p* .11557578, S20 .05835098, p1^4 .23585249, p2^2 .11582117. Zero exactly when Z deterministic/constant (H/uniform).",
+    "Tensor scaling verified <=2.6e-14: E[Z] multiplicative, R_rep/R2/Rphi/target/gap additive; candidate multiplicative too. H^2 n6 EZ .34556431,Rrep .16250242,R2 .16250242,Rphi .30498133; H^3 .24375363; H^4 .32500484; p1^5 n5 EZ .18008938,Rrep 1.02499952,R2 1.31981513,Rphi1.63978466; p1^6 1.22999942; p2^3 n6 .76067449; p1^2xp2^2 n6 .91711613; Hxp1 .28625111; Hxp2 .33480937. All positive linear.",
+    "BranchA n1 exact rational grid: s=.56 Rrep .20559500/R2 .26399268; s=.58 .20745468/.26339370; s=.60 .20850467/.26166951; s=.625 .12999149/.17542542 (outside primary window but positive).",
+    "No uniform proof of R_rep>=c n>0; no negative counterexample. If R_rep>=c n then R2>=c n and H-L>=c n => TRMI(c/ln theta) and conditional Theta<theta. If R_rep<=0 ever found only this stronger relaxation dies; R2/Rphi may survive."
+  ],
+  "proof_attempt_steps": [
+    "Implemented prefix conditional collisions C_i and full y-path enumeration to compute actual E[Z]; verified chain/identity and compared candidate full-row-collision formula.",
+    "Verified identity failure at p2 and other non-product points; confirmed candidate overestimates R_rep (actual>candidate so -ln actual < -ln candidate).",
+    "Computed R_rep,R2,Jensen gap and Rphi on direct candidates and BranchA; checked hierarchy and positivity.",
+    "Verified E[Z] multiplicative and R_rep additive on products; scaled to HxH,H^3,H^4,p1^5,p1^6,p2^3,mixed products; all positive.",
+    "Searched all computed rows for R_rep<=0: none; min H u1 .08125121."
+  ],
+  "missing_all_n_lemma": "Prove R_rep(p)=-ln E_q[prod_i C_i]-nLambda ln(1/s)>=c n>0 uniformly for all window global minimizers (or R2/Rphi/entropy gap). No proof; no counterexample; actual E[Z] must be used (candidate identity fails). If proved, R2>=R_rep>=c n => H-L>=c n => TRMI(c/ln theta) and conditional Theta<theta via Phase-7. No unconditional Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "Identity fails at p2 actual .617499500040 vs candidate .612973524595; actual>candidate at all failures, so candidate formula cannot replace EZ for lower bounding R_rep.",
+    "All tested R_rep>0; min .08125121 at H u1; no negative among direct, BranchA, product or scaled rows.",
+    "Jensen gaps nonnegative; R_rep<=R2<=Rphi<=H-L; no failure of hierarchy."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase16/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase15.md",
+    "README_phase14.md",
+    "submission.json",
+    "submission_phase15.json",
+    "scripts/sequential_chain.py",
+    "scripts/rep_scaling.py",
+    "scripts/brancha_rep.py",
+    "outputs/sequential_chain.json",
+    "outputs/rep_scaling.json",
+    "outputs/brancha_rep.json"
+  ],
+  "claims": [
+    {
+      "text": "Actual E_q[Z] implemented exactly by x,y-path enumeration; candidate identity m^{-2}sum p_x p_y^2 W^2 FAILS at p2 (.617499500040 vs .612973524595), p1xp2,S62,S65,p*,S20,p2^2; holds at p1^n,H,uniform",
+      "status": "exact numeric implementation; identity failure verified",
+      "evidence": "outputs/sequential_chain.json; scripts/sequential_chain.py; README.md section 0-1"
+    },
+    {
+      "text": "Actual R_rep>0 at all candidates; min .08125121 at H u1 and per n .02708374; no negative; pilot p1 .20499990,p2 .25355816,H u1 .08125121,H s=.6 .16662106,HxH .16250242; uniform Rrep=R2",
+      "status": "numeric table; no counterexample",
+      "evidence": "outputs/sequential_chain.json; outputs/rep_scaling.json; outputs/brancha_rep.json"
+    },
+    {
+      "text": "Hierarchy R_rep<=R2<=Rphi<=H-L and Jensen gaps nonnegative; gaps zero for H/uniform, positive otherwise",
+      "status": "proved Jensen/phi inequalities + numeric verification",
+      "evidence": "README.md sections 0-1; outputs/sequential_chain.json"
+    },
+    {
+      "text": "E[Z] multiplicative, R_rep additive on tensor products verified <=2.6e-14; H^2 Rrep/.16250242; p1^5 1.02499952; p2^3 .76067449; products all positive",
+      "status": "proved product identity + numeric checks",
+      "evidence": "outputs/rep_scaling.json; scripts/rep_scaling.py"
+    },
+    {
+      "text": "Uniform proof R_rep>=c n>0 remains open; identity failure means only actual E[Z] valid; no unconditional Theta claim",
+      "status": "open/candidate",
+      "evidence": "README.md sections 0,3; submission.json"
+    }
+  ]
+}
