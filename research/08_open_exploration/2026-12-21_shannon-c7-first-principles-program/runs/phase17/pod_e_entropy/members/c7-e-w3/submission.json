@@ -1,0 +1,66 @@
+{
+  "member": "c7-e-w3",
+  "role": "Phase 17: coordinate-chain/inductive proof attempt for R_J, R2, R_phi; R_full candidate check; exact per-level and prefix-potential obstructions",
+  "status": "partial",
+  "candidate_name": "R_J=sum_i -ln(E C_i)-target is valid Jensen lower bound <=R2 and positive on all tested candidates (min +.08125121 at H n3, c_J=.02708374). R_full=-ln E_q[C_full]-target is a candidate only: R_full<=R2 holds on all tested q and random p V2, but per-x Jensen fails at p2 (11/21 x) and the inequality is false for arbitrary joint distributions (explicit counterexample); no proof. No uniform proof of R_J/R2/Rphi>=c n; coordinatewise delta_i is negative at deterministic H levels and S62/S65 level3; induction/potential shift requires global cross-coordinate/KKT inequality not found.",
+  "definition": "q_i(y_i)=Pr_q[Y_i=y_i|X=x,Y_<i=prefix]; C_i=sum q_i^2 in [1/3,1] support<=3; p_i=E_q[1_{Y_i~X_i}], sum p_i=mu=nLambda; target=mu ln(1/s). R_phi=sum E phi(C_i)-target, R2=sum E[-ln C_i]-target, R_J=sum -ln(E C_i)-target <=R2 by levelwise Jensen. R_rep=-ln E_q[prod C_i]-target <=R2. C_full(X)=sum_y K_X(y)^2; E_q[C_full]=m^{-2}sum_{x,y}p_x p_y^2 W_xy^2; R_full=-ln E_q[C_full]-target. delta_i=-ln(E C_i)-p_i ln(1/s), R_J=sum delta_i. u1=.5549581320873712, theta=7/(1+2u1)=3.3176672073940954. Natural logs. No Theta claim; EOH out of scope.",
+  "laws": [
+    "R_J valid: -ln is convex, so -ln(E C_i)<=E[-ln C_i] per level; hence R_J<=R2 (verified all rows). R_J uses only mean conditional collisions. Verified R_J values: p1 .20499990; p2 .23469653; p1^2 .40999981; p1^3 .61499971; p1xp2 .43969643; H u1 .08125121 (min, c_J=.02708374); H .6 .16662106; uniform n1/n2/n3 .70359941/1.40719882/2.11079823; S62 .21074461; S65 .23244166; p* .25273391; S20 .19338871. All positive; HxH R_J=2*.08125121, c_J=.02708374 unchanged.",
+    "Per-level margins: delta_i=-ln(E C_i)-p_i ln(1/s). H n3: E C=[.58784718,1,1], p_i=.254749 each, energy terms .150012 each, delta=[+.381276,-.150012,-.150012], sum .081251. H .6 delta=[+.47483,-.15410,-.15410]. S62 delta=[+.17993,+.03920,-.00838]; S65=[+.18942,+.05580,-.01279]; p* all positive [+.11786,+.08566,+.04921]; p2/P1/uniform positive. Coordinatewise positivity delta_i>=0 false at H and S62/S65; any proof must allocate target globally.",
+    "Prefix potential: cumulative S_L=sum_{i<=L}delta_i is positive on tested negative-delta cases: H S=(.38128,.23126,.08125); S62=(.17993,.21913,.21074); S65=(.18942,.24522,.23244); p2/p*/uniform/p1 all positive. A viable lemma would be S_L>=phi(L) or expected drift; no potential/KKT proof found. Slicing induction fails because last delta can be negative (H,S62,S65) and marginal q^{(L)} of a global minimizer need not be a global minimizer in dimension L.",
+    "Bounds on E C_i: q_i supported on <=3 symbols; C_i in[1/3,1], conditional collision range [(1-p)^2+p^2/2, (1-p)^2+p^2] <=1. C_i=1 (deterministic) attained at H i1,i2 despite p_i=.254749. Unconditional bounds: E C_i>=1/3 gives -ln E C_i<=ln3 (wrong direction); E C_i<=1 gives -ln>=0 no target. No lower bound on -ln E C_i from p_i alone; need distribution of p(prefix)/variance.",
+    "R_J vs R_rep: products of means vs mean of products sign varies. p2 R_J=.234697<R_rep=.253558; S62 .210745<.233036; S65 .232442<.251514; p* R_J=.252734>R_rep=.228225; p1/H/uniform equal. Difference R_rep-R_J=ln(prod E C_i / E[prod C_i]); no fixed order. Jensen gap R2-R_J large: p2 .076772, S62 .077157, S65 .083203, p* .091067; zero at H/uniform. R_J only <=R2; proof for R_rep does not transfer.",
+    "R_full candidate: R_full=-ln E_q[C_full]-target with C_full(X)=sum_yK_X(y)^2=old candidate formula average. Values: p1 .20499990; p2 .26091468; p1^2 .40999981; p1^3 .61499971; p1xp2 .46591458; H .08125121; H .6 .16662106; uniform n*n? .70359941n; S62 .24157123; S65 .25948500; p* .23834819; S20 .21028498; HxH .16250242. R_full<=R2 held all tested candidates (R2-Rfull .0463-.1769 or 0). Per-x Jensen E_Kx[-ln Z_x]>=-ln C_full(x) FAILS: p2 11/21 x rows fail (aggregate E_q[-lnZ]=.5399876 > -ln E_q[Cfull]=.4894335 diff .0505541); S20 6/20 x fail (aggregate diff .0617962). So aggregate inequality not row-wise Jensen.",
+    "R_full universality: NOT a universal entropy inequality for arbitrary joint distributions. Explicit 4-state counterexample q1=(.9,.05,.05), c2=(.9,.5,.5): C1=.815, E ln Z=-.3687063479, ln C(P)=-.3126580585, difference -.0560482894 (fails). For structured q(x,y)=p_xp_yW_xy/m it held on all tested candidates and 3000 random p on V2 (worst margin >=5.4e-12, no negative), but no theorem found. R_full is not comparable to R_rep: p2 Rfull .260915>Rrep .253558; p* Rfull .238348>Rrep .228225; H/uniform equal; all <=R2. Treat as candidate only.",
+    "Missing lemma: prove for all window global minimizers R_J>=c n (equiv prod_i E C_i <= e^{-target-cn}), or R2/Rphi/Rrep>=c n, via global cross-coordinate/potential/slicing argument paying deterministic rows C_i=1 from earlier branching; or prove R_full<=R2 for structured q and bound R_full. No proof; no negative candidate found. Best known caps: c_J<=.02708374 (H/HxH), c_phi<=.05083022, c_Rrep<=.02708374. Conditional on any positive c, TRMI(c/ln theta)>0 and conditional Theta<theta via Phase 7. No Theta claim; corridor unchanged."
+  ],
+  "calibration": [
+    {
+      "test": "R_J values, per-level delta_i, comparisons R2/Rrep",
+      "result": "R_J min .08125121 at H n3, c_J=.02708374; p2 .23469653; S62 .21074461; S65 .23244166; p* .25273391; S20 .19338871; uniform n*.70359941; all positive and <=R2; H delta (.381276,-.150012,-.150012), S62/S65 level3 negative; R_J vs R_rep order flips p2 vs p*",
+      "artifact": "scripts/01_RJ_analysis.py; outputs/01_RJ_analysis.json; outputs/01_run.log"
+    },
+    {
+      "test": "R_full values, per-x failures, arbitrary joint counterexample",
+      "result": "R_full<=R2 all candidates (p2 .26091468<=.31146875; p* .23834819<=.34380106; H equality); per-x p2 11/21 fail, S20 6/20; aggregate R2-Rfull p2 .0505541; universal joint counterexample E lnZ -lnCP=-.056048; random p V2 3000 no fail",
+      "artifact": "scripts/02_Rfull_check.py; outputs/02_Rfull_check.json"
+    }
+  ],
+  "blocker": "No uniform proof of R_J/R2/Rphi/Rrep>=c n, and no counterexample. R_J valid via per-level Jensen <=R2; positive all tested (min .08125121 at H n3, c_J=.02708374). Coordinatewise delta_i=-ln(E C_i)-p_i ln1/s negative at deterministic H levels i1,i2 (-.150012 each) and S62/S65 level3 (-.00838/-.01279); pointwise proof impossible. Cumulative prefix surplus positive on tested candidates but no potential/KKT drift proof; slicing induction fails because last delta negative and marginal not guaranteed global minimizer. q_i support<=3, C_i in[1/3,1], C_i=1 deterministic attained; only upper bounds on -ln E C_i. R_J vs R_rep order flips; both <=R2; Jensen gap R2-RJ .0768-.0911 at p2/S62/S65/p*. R_full candidate: R_full<=R2 empirical for q (all candidates, 3000 random p V2) but per-x Jensen fails p2 11/21 rows (aggregate diff .0505541) and inequality false for arbitrary joint P (explicit q1=(.9,.05,.05),c2=(.9,.5,.5): E lnZ-lnCP=-.056048); no proof, candidate only. Missing global cross-coordinate/potential inequality paying deterministic rows. No Theta(C7) claim; corridor unchanged.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_RJ_analysis.py",
+    "outputs/01_RJ_analysis.json",
+    "outputs/01_run.log",
+    "scripts/02_Rfull_check.py",
+    "outputs/02_Rfull_check.json"
+  ],
+  "claims": [
+    {
+      "text": "R_J=sum -ln(E C_i)-target <=R2 valid by levelwise Jensen; positive all tested; min .08125121 at H n3, c_J=.02708374; values p2 .23469653,S62 .21074461,S65 .23244166,p* .25273391,S20 .19338871,uniform n*.70359941",
+      "status": "exact Jensen + numeric",
+      "evidence": "outputs/01_RJ_analysis.json"
+    },
+    {
+      "text": "Per-level delta_i negative at H i1,i2 (-.150012 each), S62 level3 -.00838, S65 level3 -.01279; C_i=1 deterministic attained; coordinatewise positivity false; prefix cumulative surplus positive on tested candidates but no potential proof",
+      "status": "numeric + obstruction",
+      "evidence": "outputs/01_RJ_analysis.json; README Sec3"
+    },
+    {
+      "text": "R_J vs R_rep not comparable (p2 RJ<Rrep, p* RJ>Rrep); Jensen gap R2-RJ large .0768-.0911 at p2/S62/S65/p*, zero H/uniform",
+      "status": "numeric",
+      "evidence": "outputs/01_RJ_analysis.json"
+    },
+    {
+      "text": "R_full=-ln E_q[C_full]-target <=R2 holds on all tested q candidates and random p V2 (3000), but per-x Jensen fails p2 11/21 x (aggregate diff .0505541), S20 6/20; false for arbitrary joint P (explicit counterexample diff -.056048); candidate only",
+      "status": "candidate/refuted universal",
+      "evidence": "outputs/02_Rfull_check.json"
+    },
+    {
+      "text": "Uniform proof R_J/R2/Rphi/Rrep>=c n or R_full<=R2 for structured q | OPEN | proof-sketch",
+      "status": "proof-sketch",
+      "evidence": "README Sec3-4; blocker"
+    }
+  ]
+}

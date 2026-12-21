@@ -123,6 +123,10 @@ Dated entries, newest last. Record negative results too.
   correct R_rep positive at all tested (min .08125 H u1); R_phi face
   optimization finds no point below H, still unproved. Pod V: 30 entries,
   0 solution claims. See `PHASE16_SYNTHESIS.md`.
+- **2026-12-21 17:53 EST (Phase 17)** — Two new valid entropy bounds
+  `R_J` and `R_full`; all four intermediate bounds positive at tests, still
+  unproved uniformly. n=6 non-product face: H×H remains best, no lower point.
+  Pod V: 32 entries, 0 solution claims. See `PHASE17_SYNTHESIS.md`.
 
 ## Claims
 
