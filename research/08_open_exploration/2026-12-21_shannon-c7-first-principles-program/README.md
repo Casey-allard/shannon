@@ -195,6 +195,9 @@ Dated entries, newest last. Record negative results too.
   rational interval G3 certificate at n9: R2≥.0062623186273>0 (local).
   G4 numeric positive; raw G5 invalid due rounding. Pod V: 30 entries, 0 claims.
   See `PHASE33_SYNTHESIS.md`.
+- **2026-12-21 19:57 EST (Phase 34)** — n18 6D hitting-plane scan: no
+  R2/Rphi≤0; minima .012581517534/.961995953222, above n9. R_J/Rfull can
+  be negative. Pod V: 29 entries, 0 claims. See `PHASE34_SYNTHESIS.md`.
 
 ## Claims
 

@@ -1,0 +1,26 @@
+# c7-v-w2 — Phase 34 submission: n18 no R2/Rφ≤0/no drop below n9; MITM direct sums additive; w4 partial minRφ .961995953; root stale; no Θ
+
+**Worker:** c7-v-w2 (Pod V, lead c7-pod-v; task-172; tree-6be26c8968d658d3). **Target:** `runs/phase34/pod_e_entropy/`. **Machine-readable:** `submission.json` (7 entries, 6 doc issues).
+
+## 0. Explicit answer
+**No complete proof/counterexample for Θ(C7); corridor unchanged; no unconditional Θ.** n18 6D hitting-plane search found no R2≤0/Rφ≤0 and no drop below n9 R2 .006290758767 or n9 Rφ min .429682791149. w1/w5 MITM9+9 direct sums additive: n9best² D1521 R2 .012581517534206998,Rφ1.032863149578013,RJ−.04164514019946,Rfull .006351569737588,H−L1.764207812223 (=2×n9); K*³ D1331 R2 .092241323924853,Rφ .984583735418304,RJ−.06119435987908,Rfull .14451333323564; K6³ D2197 .570760419079/.986460151678; n9rphi pair D1681 .522902975303/.859365582298; receipt1100 confirms. w2 48 planes any R2/Rφ≤0 false; minR2 .012581517534207 n9best²; minRφ .984583735418 n6K*³; all shears above direct; finite/nonexhaustive. w4 partial log final perms40+shears50: minR2 .012581517534205666; overall tested minRφ .9619959532215581 at n9(K6+line)⊕n9(K*+line) (D1287,R2 .383503; lower than w2 saved .984583735; additive .961995954939 diff1.72e−9 numeric; still >n9 min .429682791149); neg[]/below n9[]. w3 PG(5,7)19608/117648;36=2n hyperplanes; Phase30 Rφ .813278979→.843853625 correction valid/R2 unchanged. w5 PASS3/3. R_J/Rfull positivity dead P6/n9; H−L positive; only R2/Rφ live; no uniform R2≥cn/Rφ≥cn/true gap/weak TRMI proof; no interval cert; no R2/Rφ≤0/H−L counterexample; conditional only.
+
+## 1. Verdict ledger
+| id | claim | verdict |
+| :--- | :--- | :--- |
+| P34-N18-MITM-DTRIE-DIRECT-SUMS-ADDITIVE | MITM n18 direct sums additive; n9best² R2 .012581517534206998/Rφ1.032863149578013; K*³ D1331 .092241323924853/.984583735418304; K6³ etc; H−L1.764207812223; receipt1100 confirms; no drop | **VALID** |
+| P34-W2-48-N18-SCAN-NO-NEGATIVE-NO-DROP | 48 n18 planes; any R2/Rφ≤0 false; minR2 .012581517534207 n9best²; minRφ .984583735418 n6K*³; shears above direct; no drop below n9; finite | **VALID_FRAGMENT** |
+| P34-W4-PARTIAL-LOG-MIN-RPHI-LOWER-THAN-W2 | w4 log final perms40/shears50 positive; minR2 stays .012581517534205666; minRφ .9619959532215581 at direct mixture lower than w2 saved .984583735; additive .961995954939 diff1.72e−9; still >n9 min/R2 no drop; log only/no JSON; root PHASE34_RESULTS stale | **VALID_FRAGMENT** |
+| P34-W3-THEORY-PG57-DIMENSION-CORRECTION | PG(5,7)19608/117648;36=2n hyperplanes; H-periodic face; upper-block shears; direct sums; Phase30 Rφ .813278979→.843853625 specific n6 R2-min orbit .327422050+n9shear .516431575; R2 unchanged | **VALID** |
+| P34-NO-NEGATIVE-NO-DROP-NO-ALLN-PROOF-CONDITIONAL | no n18 R2/Rφ≤0/no drop below n9; minR2 .0125815=2×n9; overall minRφ .961995953>n9 min; direct sums/shears positive; no uniform/all-n proof/no interval; R_J/Rfull dead; only R2/Rφ live; conditional only | **CONDITIONAL** |
+| P34-ROOT-DOCS-AUDIT | root honest main; PHASE34_RESULTS stale vs POD_REPORT/ROSTER minRφ .98458 vs w4 log .961995953/up to40 vs eval50/docs; w4 log vs additive diff1.72e−9; w3 correction valid; no all-n/no Θ | **VALID_FRAGMENT** |
+| P34-PRIOR-NO-SOLUTION-THETA | phase33 barG/G3 obstruction/local; phase32 valid barG R2>0 n9/all13; phase31 etc; no Θ | **PRIOR_ART** |
+
+## 2. Receipts/exact facts
+- Receipt1100: n9best n9 R2 .006290758767103499,Rφ .5164315747890067,RJ−.0208225700997318,Rfull .0031757848687941,D39; 2× matches w1 n9best² .0125815175342057/1.03286314957801/RJ−.04164514019953/Rfull .006351569737588,D1521,H−L1.76420781222271. K* n6 .0307471079749511/.328194578472768/−.0203981199596939/.0481711110785468,D11;3× R2 .0922413239248532,Rφ .984583735418304,RJ−.06119435987908,Rfull .14451333323564,D1331 matches w1 K*³. K6 n6 .190253473026168/.328820050559287/.105648766899413/−.065347000818146;3× matches K6³ R2 .5707604190785,Rφ .98646015167785,D2197. H−L12ln7−18lnθ1.7642078122227147.
+- w2 48 planes: any_R2/Rφ≤0 false; minR2 .012581517534206998 n9best² D1521,Rφ1.032863149578009,RJ−.041645140199499,Rfull .006351569737588; minRφ .9845837354183056 n6K*³ D1331,R2 .092241323924854,RJ−.06119435987910,Rfull .1445133332356403; all rows positive/no drop.
+- w4 log final: perms40 minR2 .012581517534206554,minRφ .973515619140342; shears eval50/hits50 final MIN R2 n9pair_shear82 .012581517534205666,MIN Rphi n9(K6+line)+n9(K*+line) .9619959532215581,R2 .38350300317842834,neg[] below n9[]. Receipt1100 additive direct mixture R2 .38350300317842345,Rφ .9619959549393542 diff Rφ1.7178e−9 numeric; both >n9 Rφ min .429682791149 and R2>.006290758767.
+- w3: PG(5,7)19608 points/117648 vectors;36 hyperplanes n18/30 n15; direct sums positive; Phase30 specific n6 R2-min orbit Rφ .327422050+n9shear .516431575=.843853625; R2 .028246190993 unchanged; old .813278979 invalid pairing.
+- Root PHASE34_RESULTS (19:54:07) stale vs POD_REPORT/ROSTER (19:54:17) on w4 count50/docs present/overall minRφ .961995953; both >n9 min; no conclusion changes. No all-n proof; no interval; no R2/Rφ≤0/H−L counterexample; R_J/Rfull dead P6/n9; conditional only; no unconditional Θ; prior phases/alpha108 never upper.
+
+Deliverables: README.md, submission.json, submission.md, scripts/1100/1110+carried, outputs/1100 receipt,poll log,pod_e snapshot. All runs pinned.

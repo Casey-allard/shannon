@@ -1,0 +1,54 @@
+{
+  "member": "c7-e-w1",
+  "phase": 34,
+  "task": "task-170",
+  "status": "candidate",
+  "phase34_status": "Implemented n18 D-trie via MITM split9+9 (39366 half-offsets vs3^18), syndromes in F7^6 sum0. Verified n6/n9/n12/n15 baselines and n18 direct sums additive <=1.3e-13. n9best+n9best D=1521: R2=.012581517534206,Rphi=1.03286314957801,RJ=-.041645140200,Rfull=.006351569738,HL=1.764207812223 (matches target). n9Rphi-best pair D=1681 R2=.522902975303,Rphi=.859365582298. Other n18 direct sums all positive R2/Rphi. D sizes1331-2197; D-build .09-.27s, total .68-1.62s per n18 candidate. No R2/Rphi<=0 and no further drop below n9 R2 .006290759 in these direct sums; no general indecomposable 6D search in w1; no unconditional Theta claim.",
+  "target": "Phase 34 w1: n18 D-trie via MITM split9+9 (3^9=19683 each), syndromes Kd in F7^6 sum0 (or direct product box); verify n9/n12/n15 and n18 direct sums additive (n9best+n9best D1521,R2 .012581517534,Rphi1.032863149578; n9 Rphi-best pair if known), timing; report.",
+  "phase34_findings": [
+    "MITM n18 evaluator implemented: split18 coords into9+9; enumerate 3^9=19683 signed halves each (39366 total vs3^18=387420489); compute 6D mod7 syndromes; bucket right halves by syndrome, match left s_L+s_R=0; combine signed halves to D with weights W=u^wt; ternary D-trie DP with leaf weights W/Z computes EC,E[-lnC],EH,Ephi,Cfull,Ea,target,RJ,R2,Rphi,Rfull,H-L.",
+    "Baselines reproduced: K6 RJ .105648767,R2 .190253473,Rphi .328820051,Rfull -.065347001; K* RJ -.020398120,R2 .030747108,Rphi .328194578,Rfull .048171111; L3 n3 R2 .081251211,Rphi .152490663; n9best RJ -.020822570,R2 .006290759,Rphi .516431575,Rfull .003175785; n9rphibest RJ .202629573,R2 .261451488,Rphi .429682791,Rfull -.047144443,D41; n12 K*+K* D121; n15 K6+shear D507 R2 .196544232,Rphi .845251625.",
+    "n18 n9best+n9best: D1521, Ea5.602487911, RJ -.041645140200, R2 .012581517534206, Rphi 1.03286314957801, Rfull .006351569738, H-L1.764207812223. Additivity residuals <=6e-14; matches target exactly.",
+    "n18 n9rphi+n9rphi: D1681, Ea5.802575717, RJ .405259146275, R2 .522902975303, Rphi .859365582298, Rfull -.094288885041, H-L1.764207812223. Additivity <=9e-14.",
+    "n18 n9best+n9rphi: D1599, Ea5.702531814, RJ .181807003038, R2 .267742246419, Rphi .946114365938, Rfull -.043968657652; additivity <=9e-14.",
+    "n18 K6+(K*+K*): D1573, R2 .251747688976,Rphi .985209207505,RJ .064852526980,Rfull .030995221339; K6^3 D2197 R2 .570760419079,Rphi .986460151678,RJ .316946300698,Rfull -.196041002454; K*^3 D1331 R2 .092241323925,Rphi .984583735418,RJ -.061194359879,Rfull .144513333236; n15best+line D1521 R2 .277795442882,Rphi .997742288302,RJ .166077407888,Rfull .019079995139. All additive <=1.3e-13.",
+    "All n18 direct sums hit {3,4} (117648 nonzero words each); H-L=12ln7-18lnθ=1.76420781222271 for all; D sizes1521/1681/1599/1573/2197/1331/1521; D-build .09-.27s, full trie .68-1.62s/candidate; no 3^18 or |Kperp|=7^12 dense arrays.",
+    "All n18 direct sums R2 (.01258-.57076)>0 and Rphi (.85937-1.03286)>0; R2 min among n18 tested=.012581518 > n9best .006290759, no further drop; no R2/Rphi<=0. RJ negative at n9best pair,K*^3; Rfull negative at n9rphi pair,mixed,K6^3 while R2/Rphi positive. No indecomposable 6D search in w1; no proof; no unconditional Theta claim."
+  ],
+  "proof_attempt_steps": [
+    "Implemented MITM 9+9 D construction for n18 and generalized D-trie DP.",
+    "Verified baselines n6/n9/n12/n15 and seven n18 direct sums against tensor additivity; checked hitting and reported D sizes/timings."
+  ],
+  "missing_all_n_lemma": "Global uniform positivity proof for R2/Rphi remains open. No genuinely indecomposable 6D hitting search in this w1 deliverable; all direct sums positive; n9best remains lowest tested R2 .006290759; no R2/Rphi<=0; no unconditional Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "n9best+n9best R2=.012581517534>0,Rphi=1.032863150>0; D1521; additivity verified.",
+    "n9Rphi pair R2=.522902975>0,Rphi=.859365582>0; all other n18 direct sums positive R2/Rphi.",
+    "No further drop below n9best .006290759; no R2/Rphi<=0; R_J/R_full can be negative but those relaxations already refuted."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase34/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase33.md",
+    "submission.json",
+    "submission_phase33.json",
+    "scripts/trie18.py",
+    "outputs/trie18.json"
+  ],
+  "claims": [
+    {
+      "text": "MITM n18 D-trie implemented: split9+9,39366 half offsets, 6 syndromes sum0; D sizes1331-2197; D-build .09-.27s,total .68-1.62s; computes EC/EH/Ephi/Cfull/R2/Rphi/RJ/Rfull/H-L",
+      "status": "exact formula + implementation + timings",
+      "evidence": "scripts/trie18.py; outputs/trie18.json; README.md sections 0-1"
+    },
+    {
+      "text": "n18 direct sums verified additive <=1.3e-13: n9best+n9best D1521 R2 .012581517534,Rphi1.032863149578,RJ-.041645140200,Rfull.006351569738; n9rphi pair D1681 R2.522902975,Rphi.859365582; mixed,K6+K*+K*,K6^3,K*^3,n15+line",
+      "status": "numeric exact trie; matches additive components",
+      "evidence": "outputs/trie18.json"
+    },
+    {
+      "text": "All n18 direct sums R2/Rphi positive; R2 min n9best pair .01258 > n9 best .006290759; no further drop/R2/Rphi<=0; no indecomposable 6D search in w1; no unconditional Theta claim",
+      "status": "numeric/scope-open",
+      "evidence": "README.md sections 0,2,4; outputs/trie18.json"
+    }
+  ]
+}
