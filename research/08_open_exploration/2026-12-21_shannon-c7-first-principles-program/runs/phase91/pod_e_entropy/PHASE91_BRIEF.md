@@ -1,0 +1,28 @@
+# Pod E — Phase 91 brief (goal round90; timeline solve-phase91, team board full): direct fresh random-gauge structural/order search on CURRENT n27=n18 D2069⊕n9 Kopt D47 record, Rphi1.2391139908767391443, rank9,D97243,piv[0,1,2,3,5,9,18,20,22],hit40353606 bad0. Seek lower Rphi or ≤0. If lower propagate to n48,n51?,n57,n60 and check. Deliver PHASE91_RESULTS.
+
+Write ONLY under `runs/phase91/pod_e_entropy/` (workers members/<name>/). Pinned Python `CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error`. Corridor unchanged; no unconditional Theta; EOH out of scope.
+
+## CURRENT n27 record (Phase90 w5 discovery/audit; new record)
+
+K27 = blockdiag(K18_D2069, KORDER_n9_D47), rank9,n=27,D=2069*47=97243,piv[0,1,2,3,5,9,18,20,22], hitting bad0/40,353,606=7^9−1 nonzero.
+Rows 1–6 = K18 rows each plus 9 zeros:
+K18=[[1,0,0,0,0,0,1,0,4,0,0,0,3,5,2,1,0,0],[0,1,0,0,0,0,3,0,0,0,0,3,2,0,0,6,0,0],[0,0,1,0,2,0,0,0,0,0,0,2,0,3,0,0,0,0],[0,0,0,1,0,0,0,5,0,0,3,0,0,0,0,0,0,5],[0,0,0,0,0,1,0,0,0,0,0,0,0,0,5,0,5,3],[0,0,0,0,0,0,0,0,0,1,0,3,0,0,0,5,0,0]]
+Rows 7–9 = 18 zeros then KORDER rows:
+`[0^18,1,4,0,5,0,6,1,6,4]`, `[0^18,0,0,1,0,0,1,0,3,5]`, `[0^18,0,0,0,0,1,4,2,4,6]`.
+Factors: n18 D2069 rank6 Rphi .8201487036600281658…, R2 .5210083565049718908…, RJ .3715502260715797? (use exact from factor outputs), Rfull −.3661345472349429…; n9 KORDER D47 rank3 Rphi .4189652872167109784…, R2 .14275656579235101056…, RJ .08720945371309407825…, Rfull−.12452324283567854874…. Natural block order additive.
+
+Decimal180 Rphi **1.239113990876739144262741841359932888204363689366666142068295646474993591692664289029043718730903476340323221**; R2 .66376492229732290138057619914217757984469497476335338874899238…>0; RJ .45875967978467033685…; Rfull −.49065779007062331961…; Ea9.402983011123714768…;target5.537065077863116234…;Cfull .00643240175084749058…;Z14.101930717569079968…;HminusL2.646311718334069720…. D weight hist maybe derive convolution; D digest via w5 audit if needed. Strictly beats old n27=n21 D7721⊕n6 D11=1.2437452145094772325 by .00463122363273808828. Phase90 w5 full factor audit: n18 hit0/117648, n9 hit0/342,n21 hit0/823542; direct-sum hitting theorem+full40,353,606 tuple brute check reported; full97243-row Cartesian D verified. w9/other n27 old Phase81 order decomposition for old n21⊕n6; for current n18⊕n9 interleavings likely additive-neutral but VERIFY directly; arbitrary coordinate permutations/gauges can change Rphi.
+
+## Additive propagation if n27 lower by Δ=Rphi_old−Rphi_new (check all, report which improve/thresholds)
+
+- n48 = n21 D7721 ⊕ n27 (same as n21⊕n18⊕n9), rank16,D750813203,piv[0,1,2,3,4,7,11,21,22,23,24,26,30,39,41,43], current Rphi 2.186011801044858352746821745216580275096763376144946169389915870227455997213561652787947586233317348573947903…; any lower n27 by Δ → n48 candidate Rphi current−Δ, beats current n48 automatically (strict if Δ>0). n48 R2 1.26734392949401440398653….
+- n51 = n21²⊕n9 currently 2.312760907552949395373133759499846783842755328143679149265087484449738062087036121247326058540619914024065327…; factor n9 not n27. Potential n27⊕n24 = n27 +1.0993884731217695325…; beats current n51 iff n27_new < 1.2133724344311798629… (large drop .02574); check and report conditional threshold, else n51 unchanged.
+- n57 likely n30 D7721⊕n9 ⊕ n27 (n30 current1.3658630973848301868890538556431993969503…, rank10,D362887): if current n57=n30⊕n27, any lower n27 by Δ improves n57 by Δ; verify current record/construct candidate n30⊕n27 and report exact. Also check other decompositions if lower.
+- n60: check current record/composition; likely independent of n27 (candidate n18⊕n21² or n30² etc). Any lower n27 check n27⊕n33 (n33=1.505986090457734414…) candidate2.74510…,n27⊕n24 candidate2.33850…,n27⊕n30 candidate n57=2.604977088261569…,n27⊕n21=n48; report affected/not affected and thresholds; do not claim n60 new record unless beats known current record (verify from lead/pod V ledger).
+- Other additive candidates: n27⊕n9=1.658079… (n36 current1.63438 no); n27⊕n18=2.05926… (n45 current2.04629 no);n27⊕n15=1.92660 (n42?1.8938 no); any lower n27 check relevant thresholds/report. Always check actual current records; uncertain n57/n60 definitions ask/report explicitly.
+
+## Task / deliverables
+
+Direct fresh random-gauge structural/order search on CURRENT n27 K27 rank9,D97243 (allow D change): reuse/generalize phase90 w1/w2 frameworks for larger n; build/verify exact n27 evaluator (D97243 trie; hitting all7^9−1=40,353,606 via factor-aware or vectorized mask/chunk methods; direct checks for accepted candidates). Moves: random gauge GL(9,7)/row mixing restarts, coordinate permutations/order SA/DP/interleaving swaps, column swaps/shears/scalings, random column replacements/constructive columns/row additions/replacements, block-factor perturbations/mixing, ILS/SA/beam/evolution; fresh seeds new91xxxx distinct prior; full budget deep; checkpoint/archive. Seek Rphi<1.239113990876739144262741841359932888204363689366666142068295646474993591692664289029043718730903476340323221 or≤0. Report fresh seeds, proposals/evals/time, best rows/exact metrics; validate any new best rank9,hitting bad0/40353606,D,Rphi/R2/Decimal; if lower propagate n48,n51?,n57,n60 per above. Note hitting40M and D97k expensive; prioritize exact valid candidates and honest incompleteness. No global proof; corridor unchanged.
+
+Members: w1 deep direct structural/order; w2 independent deep fresh; w3 baseline verification/order/interleaving analysis/feasibility/propagation baseline n48,n57,n60 checks; w5 PTC audit. Root PHASE91_RESULTS.md/json,BRIEF,BLOCKER,LEDGER,ROSTER,POD_REPORT; members README.md,submission.json,scripts/,outputs/.

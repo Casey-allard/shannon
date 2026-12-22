@@ -1,0 +1,24 @@
+# w1_factor_audit — Phase 91 (fallback docs from real output)
+
+Real `outputs/01_factor_audit.json` (21.19s) and scripts present; no separate
+README/submission saved before wrap. **Full-kernel factors verified:** n21
+D7721,r7,hit823542bad0,Rphi≈.9468978101681351(w1 own;canonical.1191),R2
+.6035790071966884,RJ.4161688672899029,Rfull−.4681753191386666,Ea
+7.495250506851114,target4.4136727443008965,Cfull.01934159298139173;
+n15final D563,r5,hit16806bad0,Rphi≈.6874849560509926(w1 own;canonical
+.9868),R2.4250354480634222,RJ.3079638415747916,Rfull−.27497497505775037,
+Ea5.228641366336081,target3.0789513795739736,Cfull.06056873733902422;
+n18new D2069,r6,hit117648bad0,Rphi.8201487036600725,R2.5210083565050341,
+RJ.37155022607158417,Rfull−.36613454723494376,Ea6.359843424194516,target
+3.7450739710074656,Cfull.03408358381113028; n12current D153,r4,hit2400bad0;
+n6 D11,r2; n9 Kopt D47,r3,hit342bad0,n9 B tie same record; n27new D97243,r9,
+hit theorem bad0,Rphi≈1.2391139908766657(w1 own;canonical1.239113990876739144),
+R2.6637649222972835,RJ.4587596797908402,Rfull−.49065779007062194,Ea
+9.402983011123716,target5.537065077863116,Cfull.006432401750847485; n27old
+M+F D84931,r9,Rphi1.243745214509493; n30 M+C D362887,r10,Rphi
+1.3658630973848458; n57 candidate n30+n27 D35288220541,r19,Rphi2.6049770882615118
+(worse than n21²+n15 2.58128); n60 candidate N+M² D123341037029,r20,Rphi
+2.7139443239963428 (own sum;matches); n60 candidate n30² D131686974769,r20,
+Rphi2.7317261947696916 worse; n60 candidate n15⁴ worse. w1 raw Z field is
+un-normalised;use canonical Z products w2/w4. Factor rows/digests in JSON.
+No exact cert;no global proof;no finite-only Θ.

@@ -73,6 +73,8 @@ Positivity history:
 | 45 | 2.046286283290 | 1.288409225482 | .045473029 |
 | 48 | 2.186011801045 | 1.267343929494 | .045541913 |
 | 51 | 2.312760907553 | 1.349914580186 | .045348253 |
+| 57 | 2.581280576387 | 1.632193462457 | .045285624 |
+| 60 | 2.713944323996 | 1.728166370898 | .045232405 |
 
 These are finite candidates, not global lower bounds.  n21 and n42 share the
 lowest tested per-coordinate value (.04509037).  R_phi can be lowered
