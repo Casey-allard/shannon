@@ -15,3 +15,6 @@ W5 UPDATE: w5 independently audited w2 structural-improved new best PASS on firs
 
 
 W1 FINAL: docs present;420s main9 workers deep search found NO candidate below starting ordered baseline .9677050396321487/no≤0; best within w1 remains .9677050396321487,D7317, globally superseded by w2 .9606797317418057. Totals proposals9950,feasible evals8577,order evals146763,queue exact evals10325,merged distinct8661,rankfail0,repairs163/163 failed,peer imports420; baseline35/35,selftest17/17,candidate validation19/19 PASS. Ordered record=perm[0,2,3,1,5,4,6..20]+one column shear col11+=5col8 distinct code same D7317/histogram.
+
+
+W5 FINAL PASS: all docs/report complete;81 JSON files1863 distinct RREF n21 scanned,15 distinct below-baseline RREF all fully audited PASS (new best primary witness6badb91edf54ee9d+6 equivalents; intermediates .960993 six variants,.964476,.966841 D7719 PASS). Decimal70 best Rphi .960679731741804039641112140823818700841429684718438040180020447470052,R2 .619839300116530914625225895026310399491834704606592080650891575723037,RJ .436234254541010287314636003548777005794297743677654063981290767097744,Rfull−.494143490134384035591327990878578611209298636785359522033832416097700; improvement ordered baseline .007025307890345774,R2 worsens+.0087901684336779. w3 99 checks pass no new best; w1 final no improvement; ALL w1/w2/w3/w5 docs present.

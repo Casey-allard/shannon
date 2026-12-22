@@ -121,6 +121,7 @@ def main():
     coll = load_json(OUT / "ptc_phase74_peer_candidates.json", {})
     poll = load_json(OUT / "ptc_phase74_peer_poll.json", {})
     onb = load_json(OUT / "ptc_phase74_order_neighborhood_audit.json", {})
+    pc = load_json(OUT / "ptc_phase74_decimal_precision_check.json", {})
     base_rref = al.rref_mod7(al.K21_ORDERED)[0]
     peer_scan = {who: scan_peer(who, base_rref) for who in PEERS}
 
@@ -270,6 +271,13 @@ def main():
                                         "best_neighbor", "top20",
                                         "baseline_is_strict_wide_local_optimum")}
                                       if onb else None),
+        "decimal_precision_check": ({
+            "brief_decimal70_exact_match": pc.get("brief_decimal70_exact_match"),
+            "brief_K_Decimal100_R_phi": pc.get("brief_K_Decimal", {}).get("100", {}).get("values", {}).get("R_phi"),
+            "brief_K_Decimal80_R_phi": pc.get("brief_K_Decimal", {}).get("80", {}).get("values", {}).get("R_phi"),
+            "brief_K_R_phi_prec70_vs_prec100_diff": pc.get("brief_K_R_phi_prec70_vs_prec100_diff"),
+            "variant_K_minus_brief_K": pc.get("variant_K_minus_brief_K"),
+        } if pc else None),
         "overall_pass": bool(baseline_pass and all_cands_valid and not unverified_claims),
     }
     (OUT / "ptc_phase74_report.json").write_text(json.dumps(report, indent=1))
@@ -352,6 +360,11 @@ def main():
     for w in ("c7-e-w1", "c7-e-w2", "c7-e-w3"):
         if peer_final[w]["any_reported_R_phi_below_baseline"] or worker_audited_better[w]:
             checks["%s_new_best_audited_PASS" % w.replace("-", "_")] = bool(worker_audited_better[w])
+    if pc:
+        checks["baseline_brief_decimal70_exact_and_prec100_converged"] = bool(
+            all(pc.get("brief_decimal70_exact_match", {}).values()) and
+            pc.get("variant_K_minus_brief_K", {}).get("prec100_R_phi_diff", "").strip("0.")
+            .strip("0") == "")
     if onb:
         checks["baseline_order_wide_local_optimum_761_moves"] = bool(
             onb.get("baseline_is_strict_wide_local_optimum") and
@@ -409,6 +422,13 @@ def main():
                                       "n_better_than_baseline_gt_1e-12",
                                       "best_neighbor", "top20",
                                       "baseline_is_strict_wide_local_optimum")} if onb else None,
+        "decimal_precision_check": ({
+            "brief_decimal70_exact_match": pc.get("brief_decimal70_exact_match"),
+            "brief_K_Decimal100_R_phi": pc.get("brief_K_Decimal", {}).get("100", {}).get("values", {}).get("R_phi"),
+            "brief_K_Decimal80_R_phi": pc.get("brief_K_Decimal", {}).get("80", {}).get("values", {}).get("R_phi"),
+            "brief_K_R_phi_prec70_vs_prec100_diff": pc.get("brief_K_R_phi_prec70_vs_prec100_diff"),
+            "variant_K_minus_brief_K": pc.get("variant_K_minus_brief_K"),
+        } if pc else None),
         "honest_scope": ("Exact finite-code evaluation only: n21 ordered D7317 over F7, exhaustive hitting, "
                          "exact D by six MITM splits + independent nullspace enumeration over 3^14 "
                          "free assignments + independent full-syndrome DP weight histogram + float/Decimal70 "
@@ -416,10 +436,12 @@ def main():
                          "Theta(C7) corridor unchanged (3.2588407547461085 <= Theta(C7) <= 3.3176672073940954); "
                          "EOH out of scope."),
         "artifacts": ["README.md", "submission.json", "scripts/audit_lib.py", "scripts/crosscheck.py",
-                      "scripts/01_audit_baseline.py", "scripts/02_order_neighborhood_audit.py", "scripts/03_peer_poll.py",
+                      "scripts/01_audit_baseline.py", "scripts/02_order_neighborhood_audit.py",
+                      "scripts/02b_decimal_precision_check.py", "scripts/03_peer_poll.py",
                       "scripts/04_collect_peer_candidates.py", "scripts/05_audit_candidates.py",
                       "scripts/06_final_report.py", "outputs/ptc_phase74_baseline_audit.json",
                       "outputs/ptc_phase74_order_neighborhood_audit.json",
+                      "outputs/ptc_phase74_decimal_precision_check.json",
                       "outputs/ptc_phase74_peer_poll.json", "outputs/ptc_phase74_peer_candidates.json",
                       "outputs/ptc_phase74_candidate_audits.json", "outputs/ptc_phase74_report.json",
                       "outputs/ptc_phase74_report.txt"],
