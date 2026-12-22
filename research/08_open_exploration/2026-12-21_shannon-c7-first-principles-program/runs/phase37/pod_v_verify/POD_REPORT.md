@@ -1,7 +1,7 @@
 # POD_REPORT — Pod V: Phase-37 mixed-crystal n9 construction / R2,Rphi audit
 
 - Campaign: `2026-12-21_shannon-c7-first-principles-program`; **phase 37**; pod `pod_v_verify`; lead `c7-pod-v`; same 6-member roster; tree-6be26c8968d658d3; **shared task-181**.
-- Generated (UTC): 2026-12-22T01:19:18+00:00. Companions: `POD_REPORT.json`, `PHASE37_VERIFICATION.md`, `CLAIM_LEDGER.md/json`, `ROSTER.json`.
+- Generated (UTC): 2026-12-22T01:19:30+00:00. Companions: `POD_REPORT.json`, `PHASE37_VERIFICATION.md`, `CLAIM_LEDGER.md/json`, `ROSTER.json`.
 
 ## 0. Answer: mixture validity / any counterexample or proof?
 
