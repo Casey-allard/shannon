@@ -1,0 +1,142 @@
+{
+  "worker": "c7-s-w5",
+  "phase": 37,
+  "task": 180,
+  "tree": "tree-6be26c8968d658d3",
+  "pass": true,
+  "audit_complete": true,
+  "audit_type": "semi-audit: single-crystal values independently recomputed; w1 pair curves and w2/w4/w3 summaries numerically/structurally audited; full distinct-K mixture supports not independently re-evaluated (too costly per lead fallback).",
+  "discrepancies": [
+    "No full independent re-evaluation of distinct-K mixture witnesses: w1 curves audited from outputs (endpoints match independently verified single crystals and known values; interior minima arithmetic checked). Full support/weights trie recomputation not performed.",
+    "w2 best C1 Rphi .429682791139 vs independently verified C1 .429682791149 differs by ~1e-11 (floating noise/tolerance), not a real improvement below baseline; all nonvertex values >= vertex within tolerance.",
+    "w4 evaluates same-K coset mixtures/single-coset/random q only; no distinct-K mixture evaluator; cannot support claims about distinct-K mixtures beyond w1/w2."
+  ],
+  "checks": {
+    "single_crystal_endpoints": {
+      "C0_n9bestR2": {
+        "rows": [
+          [
+            4,
+            5,
+            0,
+            2,
+            5,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            5,
+            3,
+            4,
+            5,
+            5,
+            6,
+            6,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "D": 39,
+        "R2": 0.006290758767102833,
+        "R_phi": 0.5164315747890063,
+        "R_J": -0.02082257009973043,
+        "R_full": 0.003175784868794329
+      },
+      "C1_n9bestRphi": {
+        "D": 41,
+        "R2": 0.26145148765147974,
+        "R_phi": 0.429682791149129,
+        "R_J": 0.20262957313767238,
+        "R_full": -0.04714444252055805
+      },
+      "C2_known": {
+        "R2": 0.2715046841148201,
+        "R_phi": 0.4813107135129353
+      },
+      "C3_known": {
+        "R2": 0.1119983190636038,
+        "R_phi": 0.48068524142641844
+      },
+      "C4_known": {
+        "R2": 0.1252861638805245,
+        "R_phi": 0.483797849566902
+      },
+      "P9": "all K343,0 hitting bad; uniform Kperp size117649,p>=0,sum1,Wp=theta^-9 1 exact by Fourier support K; single values match earlier independent audits."
+    },
+    "w1_pair_curves_semi_audit": {
+      "source": "w1_mixture_eval/outputs/01_mixture_curves.json",
+      "coverage": "10 distinct-K pairs \u00d711 t grid; 2-5 crystals; endpoints match singles.",
+      "minima_check": "For all10 pairs, interior R2 minimum exceeds min endpoint R2; interior Rphi minimum exceeds min endpoint Rphi; no interior dip below endpoint minima. Reported endpoint minima: R2 C0 .006290758767; Rphi C1 .429682791149.",
+      "examples": {
+        "C0_C1": "t0(C1) R2 .261451488,Rphi .429682791; t.5 R2 .939978156,Rphi1.256519526; t1(C0) R2 .006290759,Rphi .516431575; interior minima R2 .037803145,Rphi .485687693 > endpoint minima",
+        "C0_C3": "t.5 R2 .838251? (reported .83825),Rphi1.206353; endpoints C3 R2 .111998319,Rphi.480685241 and C0; no interior below endpoints",
+        "C0_C4": "t.5 R2 .655404?,Rphi1.066712; endpoints C4 .125286164/.483797850 and C0; no interior below endpoints"
+      },
+      "audit": "Arithmetic minima over saved curves checked; endpoints match independent single crystals/known earlier values; full mixture support/weights not independently re-run. w1 README absent/pending but outputs readable."
+    },
+    "w2_same_K_cosets": {
+      "source": "w2_mixtures_opt/outputs/03_summary.json",
+      "keys": [
+        "C0",
+        "C1"
+      ],
+      "evals": "1422+1403=2825 unique q evals: all342 pair midpoints,12 pair t-grids,random sparse support3-8,coordinate descent; not exhaustive dense q.",
+      "result": "C0 vertex R2=.006290758767102167 is best; C1 vertex Rphi .429682791139 (vs baseline .429682791149 difference1e-11 floating); no interior mixture improved over vertex; all nonvertex R2/Rphi >= vertex within tolerance; no R2/Rphi<=0; P9 automatic.",
+      "audit": "Summary and paths consistent; no full independent re-eval; best Rphi tiny difference is numerical noise not improvement."
+    },
+    "w4_other_P9": {
+      "source": "w4_other_P9/outputs/02_single_coset_scan.json+03_random_q.json",
+      "tested": "3078 single-coset points +2652 random q points=5730; all no lower counts0.",
+      "best_R2_single_coset": {
+        "support": [
+          0,
+          154
+        ],
+        "weights": [
+          0.99999,
+          1e-05
+        ],
+        "R2": 0.006311023178,
+        "R_phi": 0.516542618228
+      },
+      "best_Rphi_single_coset": {
+        "support": [
+          0,
+          193
+        ],
+        "weights": [
+          0.99999,
+          1e-05
+        ],
+        "R2": 0.006325159338,
+        "R_phi": 0.51648709677
+      },
+      "random_q": "K0 and K1 each tested300 random q; lower_R2_count0,lower_Rphi_count0; no distinct-K evaluations.",
+      "audit": "w4 single-coset/random same-K coset scans all above baseline vertices; no drop below .006290758767 or\u22640; no distinct-K mixture evaluated."
+    },
+    "w3_theory": {
+      "source": "w3_mixture_theory/outputs/01_mixture_theory.json",
+      "assessment": "P9 convex; mixture formulas include cross terms c_ab in m,target and row laws; no convexity/concavity theorem for R2/Rphi along mixtures; cross transitions can raise/lower C_i; support types remain s1,s2_d1,s2_d2,s3; no all-n proof; no overclaim.",
+      "audit": "qualitative statements mathematically sensible; no proof that mixtures cannot beat vertices; no all-n claim."
+    },
+    "conclusion": "Endpoints C0/C1 independently verified; w1 10 pair curves have endpoints as minima over 11-point grids, all R2/Rphi positive; w2 same-K coset2825 evals and w4 5730 same-K points no interior lower than vertex; no drop below .006290758767 or\u22640 among tested. Semi-audit only for full distinct-K mixtures: w1 outputs not fully re-evaluated independently. No finite-only Theta claim.",
+    "w1_coset_tests_semi_audit": {
+      "source": "w1_mixture_eval/outputs/02_coset_tests.json + summary.json + README/submission now present",
+      "tests": "same-support identical; disjoint/shifted cosets humps only: C0+shiftC0 R2max.908760,Rphi1.294458; C0shift+C1shift R2max.969858,Rphi1.283187; C0+C4shift max.976452,Rphi1.281864; endpoints vertices; no negatives",
+      "audit": "w1 docs now present; coset tests read from JSON and consistent with pair-curve semi-audit; no full independent re-eval; minima at endpoints, interior above."
+    }
+  }
+}
