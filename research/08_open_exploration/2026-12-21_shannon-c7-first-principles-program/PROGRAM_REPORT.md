@@ -70,19 +70,19 @@ Positivity history:
 | 36 | 1.634095866649 | 1.041754607579 | .045391552 |
 | 39 | 1.766750718927 | 1.138134926909 | .045301300 |
 | 42 | 1.893499825435 | 1.220705577600 | .045083329 |
-| 45 | 2.045990488389 | 1.301956788689 | .045466455 |
+| 45 | 2.045838826881 | 1.308902966116 | .045463085 |
 | 48 | 2.185716006144 | 1.280891492701 | .045535750 |
 | 51 | 2.312227294867 | 1.374354323970 | .045337790 |
-| 54 | 2.451119129056 | 1.553142271729 | .045391095 |
-| 57 | 2.580984781486 | 1.645741025664 | .045280435 |
-| 60 | 2.713648529095 | 1.741713934105 | .045227475 |
+| 54 | 2.450731391891 | 1.567310741255 | .045383915 |
+| 57 | 2.580683479524 | 1.659540815161 | .045275149 |
+| 60 | 2.713337323671 | 1.755967307430 | .045222289 |
 
 These are finite candidates, not global lower bounds.  n42 has the lowest
 tested per-coordinate value (.045083329), just below n21 (.045090372).  R_phi can be lowered
 appreciably by non-product coupling/order but every tested value remains
 positive.
 
-Phase 95 F2 coset mixing (n12/n21 nonzero cosets) lowers eight base records n24,n33,n36,n39,n42,n45,n48,n51, and its min-plus propagation lowers every multiple of 3 from n24 to n300 except n27,n30 (91 lengths). These supersede the earlier periodic-family values in overlapping lengths; see `PHASE95_SYNTHESIS.md`. n3,n6,n9,n12,n15,n18,n21,n27,n30 and non-multiples of 3 are unchanged.
+Phase 96 nested/recursive F2 mixing further lowers every multiple of 3 from n45 to n300 except n48,n51 (84 improved lengths), including n45 2.045838826881, n54 2.450731391891, n57 2.580683479524, n60 2.713337323671 and n66 2.992425431625. Phase 95 records at n24,n27,n30,n33,n36,n39,n42,n48,n51 remain current; nonmultiples of 3 are unchanged. See `PHASE96_SYNTHESIS.md` and the full recursive closure receipt.
 
 ## Other exact finite results worth retaining
 
