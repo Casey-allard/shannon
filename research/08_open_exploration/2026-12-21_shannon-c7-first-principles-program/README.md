@@ -191,9 +191,9 @@ Dated entries, newest last. Record negative results too.
   Crystal-specific, no all-n proof. Pod V: 31 entries, 0 claims.
   See `PHASE32_SYNTHESIS.md`.
 - **2026-12-21 19:48 EST (Phase 33)** — Distribution-free barG worst-case
-  equals failing G2; G3 local positive at 7 crystals only. No rigorous
-  interval/rational certificate completed; u1 bracket only. G4 numeric
-  positive; raw G5 invalid due rounding. Pod V: 29 entries, 0 claims.
+  equals failing G2; G3 local positive at 7 crystals only. Late rigorous
+  rational interval G3 certificate at n9: R2≥.0062623186273>0 (local).
+  G4 numeric positive; raw G5 invalid due rounding. Pod V: 30 entries, 0 claims.
   See `PHASE33_SYNTHESIS.md`.
 
 ## Claims

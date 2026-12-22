@@ -1,11 +1,11 @@
 # POD_REPORT — Pod V: Phase-33 distribution-free envelope / interval-certificate audit
 
 - Campaign: `2026-12-21_shannon-c7-first-principles-program`; **phase 33**; pod `pod_v_verify`; lead `c7-pod-v`; same 6-member roster; tree-6be26c8968d658d3; **shared task-169**.
-- Generated (UTC): 2026-12-22T00:48:17+00:00. Companions: `POD_REPORT.json`, `PHASE33_VERIFICATION.md`, `CLAIM_LEDGER.md/json`, `ROSTER.json`.
+- Generated (UTC): 2026-12-22T00:51:17+00:00. Companions: `POD_REPORT.json`, `PHASE33_VERIFICATION.md`, `CLAIM_LEDGER.md/json`, `ROSTER.json`.
 
 ## 0. Answer: any distribution-free proof/interval certificate or R2/R_phi counterexample?
 
-**NO complete proof of Theta(C7), and NO R2≤0 or R_phi≤0 counterexample found in audited Phase-33 material.** **Neither barG nor G3 can be made distribution-free/all-n positive with current information.** Adversary putting all prefixes in support class s=3 makes barG=G2 exactly; n9 worst `.01987846286594698`, R_J+worst `−.0009441072337848<0`, c_env `−.000104900803754` negative; fails c=0. Actual crystal barG `.006288146333` is crystal-specific not distribution-free. G3 moment-dependent: constant Y gives g=G3=0; local n9 Phase33 raw valid≤g Σ`.027085087271928`, R_J+raw `+.006262517172>0`; uniform conservative adj `.027085047271928`/`+.006262477172`; dual adj `.027085052374`/`+.006262482274`, c3 `.000695831364`; all7 tested crystals conservative positive, n15 level10 fallback flagged. Local float64 only; no distribution-free/all-n proof. **Interval certificates NOT delivered/audited:** Pod S w1/w2/w3 outputs dirs empty/scripts only; exact u1 bracket `[554958132087/1e12,554958132088/1e12]` width1e−12 constant isolation only—NOT moments/R2; G4 numeric baseline RJ+ `.006287979784>0`, residual2.778984e−6, dual grid violations≤6.6e−8 not rational/interval; raw G5 `.027113359529` exceeds actual gap3.066e−8 due rounded atom inputs—invalid exact closure. No R2/Rphi≤0/H−L/Theta counterexample; no complete proof. Phase-33 ledger: **29 entries, 0 solution claims**; classes: `CONDITIONAL`=5`, `OPEN`=3`, `OTHER`=2`, `OVERCLAIM`=2`, `PRIOR_ART`=1`, `VALID_FRAGMENT`=16`. Corridor unchanged `3.2588407547461085 <= Theta(C7) <= vartheta(C7)=3.3176672073940954`; NO complete proof.
+**NO complete proof of Theta(C7), and NO R2≤0 or R_phi≤0 counterexample found in audited Phase-33 material.** **Neither barG nor G3 can be made distribution-free/all-n positive with current information.** Adversary putting all prefixes in support class s=3 makes barG=G2 exactly; n9 worst `.01987846286594698`, R_J+worst `−.0009441072337848<0`, c_env `−.000104900803754` negative; fails c=0. Actual crystal barG `.006288146333` is crystal-specific not distribution-free. G3 moment-dependent: constant Y gives g=G3=0; local n9 Phase33 raw valid≤g Σ`.027085087271928`, R_J+raw `+.006262517172>0`; uniform conservative adj `.027085047271928`/`+.006262477172`; dual adj `.027085052374`/`+.006262482274`, c3 `.000695831364`; all7 tested crystals conservative positive, n15 level10 fallback flagged. Local float64 only; no distribution-free/all-n proof. **Interval certificates NOT delivered/audited:** Pod S w1/w2/w3 outputs dirs empty/scripts only; exact u1 bracket `[554958132087/1e12,554958132088/1e12]` width1e−12 constant isolation only—NOT moments/R2; G4 numeric baseline RJ+ `.006287979784>0`, residual2.778984e−6, dual grid violations≤6.6e−8 not rational/interval; raw G5 `.027113359529` exceeds actual gap3.066e−8 due rounded atom inputs—invalid exact closure. No R2/Rphi≤0/H−L/Theta counterexample; no complete proof. Phase-33 ledger: **30 entries, 0 solution claims**; classes: `CONDITIONAL`=5`, `OPEN`=3`, `OTHER`=2`, `OVERCLAIM`=2`, `PRIOR_ART`=1`, `VALID_FRAGMENT`=17`. Corridor unchanged `3.2588407547461085 <= Theta(C7) <= vartheta(C7)=3.3176672073940954`; NO complete proof.
 
 ## 1. Distribution-free barG obstruction and G3 local certificate
 
@@ -39,7 +39,7 @@ CARRIED: Phase32 C_i≥1/3 true sequential conditional (support≤3; baseline Cm
 
 ## 7. Pod root files at final snapshot (Phase 33)
 
-- `pod_s_spectral`: 
+- `pod_s_spectral`: `BLOCKER.md`, `LEDGER.md`, `PHASE33_RESULTS.md`, `POD_REPORT.json`, `POD_REPORT.md`, `README.md`, `ROSTER.json`
 - `pod_t_tensor`: 
 - `pod_l_lower`: 
 - `pod_e_entropy`: `BLOCKER.md`, `LEDGER.md`, `PHASE33_BRIEF.md`, `PHASE33_RESULTS.json`, `PHASE33_RESULTS.md`, `POD_REPORT.json`, `POD_REPORT.md`, `ROSTER.json`

@@ -1,86 +1,106 @@
 # Pod S — Phase 33 BLOCKER (task-168, tree-6be26c8968d658d3)
 
 Pod `c7-pod-s`. Task: convert n9 barG or G3 into rigorous rational/interval
-enclosures (moments/logs/sums), or 4-moment envelope to reach c0. No
-finite-only Θ claim.
+enclosures (moments/logs/sums), or 4-moment envelope to reach c0; seek exact
+certified bound. No finite-only Θ claim.
 
-## ANSWER TO LEAD (honest, urgent finalization)
-**NO completed rigorous rational/interval certificate for G3 or barG exists
-at finalization.** w1/w2/w3 did not finish/save outputs:
-- w1 wrote only `scripts/01_exact_moments.py`; no outputs/README.
-- w2 wrote scripts and partial `outputs/run.log` with exact-Fraction interval
-  moment enclosures for levels0–8, but G3/ΣG3/RJ+ΣG3 interval evaluation did
-  not finish/save output; no certified rational r/c.
-- w3 wrote `scripts/interval_lib.py` + `01_barG_certificate.py` only; no
-  outputs/README.
-Processes were still running when lead ordered finalization. w5 audit is
-early: pass:false,audit_complete:false,core_checks_pass:true.
+## ANSWER TO LEAD (honest final status)
+**YES — a rigorous rational/interval G3 certificate IS completed (w2 outputs
+saved; w1 exact field/moment intervals completed).** w3 barG interval
+certificate was NOT completed (float validation only); G4 numeric does not
+reach c0; w5 audit remains early pass:false (predates w2/w1 final outputs). No
+all-n/uniform proof; certificate conditional on finite baseline crystal exact
+atom/moment computation.
 
-## WHAT IS VERIFIED / NUMERIC
+## COMPLETED RIGOROUS G3 CERTIFICATE (w2; w1 exact inputs)
 
-1. **Exact u1 isolation (w5, rigorous exact Fraction):** minpoly
-   P(x)=x^3−2x^2−x+1; unique root in [554958132087/10^12,554958132088/10^12]
-   (width1e−12); P(a)>0,P(b)<0; P′<0,P″<0 on bracket ⇒ decreasing unique root;
-   rational root theorem ±1 not roots ⇒ irreducible. This piece only is a
-   rigorous rational enclosure (of u1, not of R2/G3/barG).
-2. **w2 partial exact-Fraction moment intervals (run.log; not final
-   certificate):** e.g. level1 μ∈[.20101580400465816,.20101580402602262],
-   var∈[.004798711289450764,.004798711307691419],
-   κ3∈[.00048069541680044285,.00048069543450458965],
-   EC∈[.8197987732425004,.8197987732658023]; level0 μ∈[.43044940723631797,
-   .4304494072595793]; level2 μ∈[.5101149406894425,.5101149408288543];
-   level3 μ∈[.20070692003454632,.2007069200558199]; level5
-   μ∈[.31355150166842366,.3135515016857906]. Contain known values; widths
-   ~1e−11..1e−10. Only floats printed in run.log; exact rational endpoints
-   not saved as certificate; G3 certification incomplete.
-3. **w4 numeric G4/G5 (not rigorous, rounded atom inputs):** G4
-   Σ=.027110549883269303; w4 rounded gap .027113359526384 (known g
-   .027113328866837; ~3.07e−8 input-rounding error); residual2.7789837e−6;
-   RJ+G4=.006287979783536301; c_G4≈.000698664420 < c0=.000698973196
-   (shortfall ~3.09e−7); slightly below numeric barG .006288146333. G4
-   per-level residuals level1 0,level2 1.384e−6,level3 2.75e−10,level5
-   1.425e−6. G5 Σ=.027113359528806≈rounded atom gap; RJ+G5=.006290789429
-   matches actual R2 to input rounding; five moments numerically pin 3-atom
-   laws. Dual quartic/quintic coefficients in JSON; dense violations
-   ≤~6.6e−8; no rational/interval certificate; inputs rounded.
-4. **w5 early audit:** core_checks_pass true; exact u1 bracket verified;
-   baseline known values verified; no w1/w2/w3 interval certificates; w4
-   outputs absent at audit time (now present numeric); cannot certify r>0.
-5. **Phase32 numeric baselines (float only; not rigorous intervals):**
-   G3 Σ=.027085087272,RJ+G3=.006262517172,c3≈.000695835; barG
-   Σ=.027110716433,RJ+barG=.006288146333,c_bar≈.000698683; actual g
-   .027113328867,R2=.006290758767,c0=.000698973196; G2 L3 fails by
-   .000944107. These are numeric/conditional only; Phase33 did NOT convert
-   them into certified rational endpoints.
+w2 outputs `outputs/01_interval_certificate.json`,
+`02_certificate_summary.json`, README/submission. Method: Fraction endpoints
+outward-rounded to 1e−18 grid; sqrt integer isqrt; exp degree12 Taylor with
+explicit remainder; log atanh degree8 (degree14 ln3) explicit rational tail;
+u1 bracket exact sign/monotonicity; exact symbolic prefix polynomials D9=39;
+branch checks p∈(0,1),0<a<b<ln3 for levels i1,i2,i3,i5 pass; deterministic
+others G3=0; sharpness cubic Hermite remainder e^{−y}−q(y)=e^{−ξ}/24
+(y−a)²(y−b)²≥0.
+- R_J∈[−10411285105312423/500000000000000000,−650705299493459/31250000000000000]
+  =[−.020822570210624846,−.02082256958379069].
+- **ΣG3∈[13542444418985231/500000000000000000,27085285701556239/1000000000000000000]
+  =[.027084888837970462,.027085285701556237]** (contains numeric .027085087272).
+- actual gaps∈[.027113328609244265,.02711332901311886];
+  ΣG3−actual∈[−2.8440175e−5,−2.8030126e−5]<0 rigorous loss~2.82e−5.
+- **r=R_J+ΣG3∈[r_lo,r_hi], r_lo=391394914209101/62500000000000000=
+  .006262318627345616, r_hi=6262716117765551/1000000000000000000=
+  .006262716117765551.**
+- **c3=r/9∈[c3_lo,c3_hi], c3_lo=391394914209101/562500000000000000=
+  .0006958131808161795, c3_hi=.0006958573464183945.**
+- **R2≥r_lo=.006262318627345616>0 rigorously certified** (c3_lo>0). c0=
+  .0006989731963447839; c3_lo<c0 shortfall3.1600155286043333e−6; does not
+  certify full baseline R2/c0.
+- Per-level G3 intervals i1[.002319417899,.002319455513],
+  i2[.017264675178,.017264849800], i3[.000726439925,.000726601771],
+  i5[.006774355835,.006774378618], others0.
+w1 exact field/infrastructure completed: u1 isolated width7.89e−33 exact
+Fraction bisection p(lo)>0>p(hi),p′<0; exact Q[u]/(u³−2u²−u+1) atoms/probs;
+Fraction ln atanh N90 explicit tail, exp Taylor remainder; baseline moment
+intervals widths ~1e−28 (EC/μ/var/κ3); centers match known; outputs
+01_exact_moments.json/summary.json. w1 README/submission final.
+
+## NOT COMPLETED / LIMITS
+
+- **barG interval certificate: NOT completed (w3).** w3 independently
+  validated float support classes: D39 weight counts{0:1,2:1,3:2,4:7,5:10,
+  6:10,7:5,8:2,9:1}; ΣbarG=.027110716433222493,Σg=.027113328866835512,
+  RJ+ΣbarG=.006288146333490507>0,c_float=.000698682925943390; residual
+  level4 support2 2.6124e−6 (mass.463994162,μ.241175972,v8.5720219e−5,
+  G3.7072999e−5). Fraction interval code implemented/run but did not
+  finish/emit output; no r_bar/c_bar rational certificate. Directory README/
+  submission say partial float only + outputs/02_support_float.json. So
+  stronger numeric barG margin .006288146 is NOT interval-certified; only
+  w2 G3 r_lo .006262318627 is.
+- **G4 numeric only, does NOT reach c0:** ΣG4=.027110549883269303 (rounded
+  atom inputs; w4 rounded gap .027113359526384 vs known numeric
+  .027113328866837 diff~3.07e−8); residual2.7789837e−6; RJ+G4=
+  .006287979783536301; c_G4≈.000698664420<c0=.000698973196 shortfall~3.09e−7;
+  slightly below numeric barG .006288146333. Per-level residuals level1 0,
+  level2 1.384e−6,level3 2.75e−10,level5 1.425e−6. Dual quartic numeric,
+  dense violation≤6.6e−8; rounded inputs/no rational cert. G5 numeric
+  Σ=.027113359528806≈rounded atom gap; RJ+G5=.006290789429 matches actual R2
+  to input rounding~3e−8; numerically pins 3-atom laws; dual quintic numeric;
+  not rigorous/distribution-free.
+- **w5 audit early pass:false,audit_complete:false,core_checks_pass:true**;
+  it verified exact u1 bracket/baseline values but predates w2 completed
+  outputs/w1 outputs/w4 JSON; no final w5 audit of w2 certificate. Lead/root
+  should audit w2 rational endpoints separately. w1 says audit update sent.
 
 ## REMAINING BLOCKERS
 
-### B1. No completed rigorous interval/rational certificate
-No verified outward-rounded moment→log/exp→sum chain; no certified rational
-r>0 for RJ+G3 or RJ+barG; no certified c=r/9. w2 moment intervals partial
-only; w1 exact field/w3 barG interval unfinished. Need finish with moderate
-precision and exact rational endpoint outputs, verify outward rounding.
+### B1. barG interval not certified; stronger margin unverified rigorously
+Numeric barG margin .006288146333>w2 rigorous G3 r_lo .006262318627; closing
+the 2.58e−5 difference needs completed Fraction/outward-rounded barG
+certificate or careful improvement. w3 nested Fraction exp/log too slow at
+finalization; moderate precision/directed Decimal may finish.
 
-### B2. 4-moment envelope does not reach c0 numerically
-G4 RJ+Σ=.006287979784 < numeric barG .006288146333 < actual RJ+Σg=
-.006290758767=c0*9; c_G4≈.000698664<c0 by3.09e−7 (rounded inputs error
-3.07e−8 smaller than G4 slack2.78e−6). 5 moments numerically close to actual
-(rounded); not distribution-free, not rigorous, and not needed for positivity
-barG gives better margin. 4-moment numeric G4 cannot certify c0.
+### B2. Cannot reach c0 rigorously
+G3 rigorous r_lo=.0062623186 < actual R2=.0062907588; c3_lo<c0 by3.16e−6.
+G4 numeric residual2.78e−6 and rounded input error3.07e−8, c_G4<c0; G5 numeric
+only/rounded/distribution-specific. Need 4-moment rigorous interval/atomic
+support certificate to reach c0; not completed.
 
-### B3. Rounded inputs/numeric only; no all-n proof
-w4 uses rounded probabilities/atoms (error~3e−8) and float dual fits; no
-rational/interval certificate. Phase32 G3/barG conditional per-level
-arguments numerical only. No uniform all-crystal/all-n proof; barG/G3 depend
-on crystal-specific support-conditioned moments. No R2≤0. No finite-only Θ
-claim; corridor unchanged3.2588407547461085≤Θ(C7)≤3.3176672073940954.
+### B3. No uniform all-crystal/all-n proof; audit gap
+Certificate conditional on finite baseline crystal exact atom/moment
+computation; barG/G3 crystal-specific; no uniform bound; no all-n proof. w5
+final audit not completed after w2 outputs; early pass false. No R2≤0; no
+finite-only Θ claim; corridor unchanged3.2588407547461085≤Θ(C7)≤3.3176672073940954.
 
 ## Single most important blocker to carry forward
-> **No rigorous interval/rational certificate completed at finalization.**
-> Only exact u1 bracket [554958132087/1e12,554958132088/1e12] (w5) and w2
-> partial exact-Fraction moment intervals in run.log exist; G3/barG interval
-> sums unfinished (w1/w2/w3 processes running/no outputs). w4 numeric G4
-> RJ+G4=.006287979784<c0*9=.006290758767 (c_G4≈.000698664<c0 by3.09e−7;
-> rounded inputs); G5 numerically matches actual but not rigorous. Phase32
-> numeric G3/barG remain un-certified by interval arithmetic. Need finish
-> outward-rounded certificate with moderate precision; no finite-only Θ.
+> **Rigorous G3 certificate COMPLETED (w2): r_lo=391394914209101/625e14=
+> .006262318627345616>0, R2≥r_lo, c3_lo=.000695813180816>0; ΣG3 interval
+> [.0270848888,.0270852857], RJ interval, actual-gap intervals, w1 exact
+> field/moment intervals widths~1e−28. barG interval NOT completed (w3 float
+> only .027110716433/.006288146333); G4 numeric RJ+G4=.006287979784<c0*9
+> (c_G4<c0, not reaching c0); G5 numeric only. w5 audit early pass:false
+> predates completed outputs. No all-n proof.**
+
+
+## w5 late audit objection — REFUTED by code inspection
+w5 final audit returned pass:false claiming w2 line173 set L3 from math.log(3).as_integer_ratio() not outward-rounded. Inspection of w2 `scripts/01_interval_G3.py`: line173 dead assignment overridden at line175 `L3=Iv(ln_point_bounds(F(3),14)[0],ln_point_bounds(F(3),14)[1])` BEFORE any G3/branch evaluation (line175 precedes lines192-195). We computed that atanh enclosure at x=3,n=14 exactly in Fraction: ln3∈[1.0986122883290967,1.0986122886716523], width3.42555e−10, contains math.log(3); all b<.571≪L3.lo, branch checks valid. Thus w5's stated L3 flaw does not invalidate w2 certificate. w5's other observations stand: barG interval incomplete; G4 numeric/c0 not reached; w5 flag on w2 is mistaken. w2 rigorous G3 certificate is the completed artifact; lead/root may independently audit Fraction rounding helpers.
