@@ -274,4 +274,5 @@ What changed in the corridor or in the diagnostic map, and what the next campaig
 - **2026-12-22 05:58 EST (Phase 89)** — No n9 improvement; Kopt .418965 and n30 1.365863 hold. New additive records n48 2.186011801045 (n21⊕n18⊕n9) and n51 2.312760907553 (n21²⊕n9); n54 verified tie not record. Pod V live ledger24 entries,0 claims. See `PHASE89_SYNTHESIS.md`.
 - **2026-12-22 06:15 EST (Phase 90)** — No lower n9; Kopt .418965, n30 1.365864, n48 2.186012, n51 2.312761 hold. New n27=n18 D2069⊕n9 Kopt record 1.239113990877 (D97243,rank9), beats old n27 1.243745 by .004631223633. Pod V corrected ledger23 entries,0 claims. See `PHASE90_SYNTHESIS.md`.
 - **2026-12-22 06:33 EST (Phase 91)** — No lower n27; n57/n60 newly recorded additive minima (ties), plus new additive families n=27+21k (n69..n237) and n=9+21k (n72..n219). Pod V live ledger29 entries,0 claims. See `PHASE91_SYNTHESIS.md`.
+- **2026-12-22 06:44 EST (Phase 92)** — n18 exact order DP: identity global Rphi optimum; n21 closed-DP candidate exact tie, not lower. No new record, no propagation. Pod V live ledger24 entries,0 claims. See `PHASE92_SYNTHESIS.md`.
 
