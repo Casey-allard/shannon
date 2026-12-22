@@ -1,4 +1,4 @@
-# BLOCKER (Phase 66) - w1/w2/w5 outputs present README/submission pending; w3 entirely missing; n21/n24 additive combos all above current records; no global/all-n proof/no unconditional Theta; corridor unchanged
+# BLOCKER (Phase 66) - w1/w2 docs present; w5 audits outputs present docs pending README/submission pending; w3 outputs/submission present README pending; n21/n24 additive combos all above current records; no global/all-n proof/no unconditional Theta; corridor unchanged
 
 **Lead:** c7-pod-e.
 

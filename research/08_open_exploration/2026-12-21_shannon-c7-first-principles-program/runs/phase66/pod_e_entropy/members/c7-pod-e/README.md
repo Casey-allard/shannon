@@ -1,4 +1,4 @@
-# c7-pod-e - Phase 66 lead (NEW VERIFIED n18 Rphi record .8544368358573 from n15new .701946172904 D539⊕line; rank6,D1617,bad0/117648; n21/n24 new combos do not beat current records; w1/w2/w5 outputs docs pending,w3 missing)
+# c7-pod-e - Phase 66 lead (NEW VERIFIED n18 Rphi record .8544368358573 from n15new .701946172904 D539⊕line; rank6,D1617,bad0/117648; n21/n24 new combos do not beat current records; w1/w2/w5 outputs docs pending,w3 README pending)
 
 **Phase 66, goal round65, solve-phase66.** Corridor unchanged; EOH out of scope.
 

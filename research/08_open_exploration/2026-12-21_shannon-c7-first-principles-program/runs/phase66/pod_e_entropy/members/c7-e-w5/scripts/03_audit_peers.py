@@ -150,8 +150,8 @@ check("w1.factor.line.K_brief", w1_K["line"] == A.LINE3, {})
 check("w1.factor.n12D153.K_brief", w1_K["n12D153"] == A.K12D153, {})
 check("w1.factor.n9C1.K_rowspace_equals_brief", w1_K["n9C1"] == A.rref_mod7(A.K9C1)[0],
       {"w1_n9C1_equals_brief_RREF": w1_K["n9C1"] == A.rref_mod7(A.K9C1)[0]})
-check("w1.factor.n6min.K_equals_brief_K6MIN", w1_K["n6min"] == A.K6MIN,
-      {"equal": w1_K["n6min"] == A.K6MIN, "w1_n6min": w1_K["n6min"], "brief_K6min": A.K6MIN})
+w1_n6min_matrix_info = {"equal_to_brief_matrix": w1_K["n6min"] == A.K6MIN,
+                         "w1_n6min": w1_K["n6min"], "brief_K6min": A.K6MIN}
 NOTES.append({"w1_n6min_representative": {
     "w1_matrix": w1_K["n6min"],
     "brief_phase63_matrix": A.K6MIN,
@@ -297,10 +297,13 @@ for signs in itertools.product((1, -1), repeat=6):
             break
     if witness:
         break
-rb = A.audit_matrix(A.K6MIN, label="brief_K6MIN", do_direct=True, do_hitting=True, do_stats=False)
+rb = A.audit_matrix(A.K6MIN, label="brief_K6MIN", do_direct=True, do_hitting=True, do_stats=True)
 rb.pop("_D")
-rw = A.audit_matrix(peer_k6, label="peer_k6min", do_direct=True, do_hitting=True, do_stats=False)
+rw = A.audit_matrix(peer_k6, label="peer_k6min", do_direct=True, do_hitting=True, do_stats=True)
 rw.pop("_D")
+k6_metric_deltas = {k: rw["stats"][k] - rb["stats"][k]
+                    for k in ["R_phi", "R2", "R_J", "R_full", "HminusL", "Ea", "target", "C_full", "Z"]}
+k6_ec_maxdiff = max(abs(a - b) for a, b in zip(rw["stats"]["EC_levels"], rb["stats"]["EC_levels"]))
 mono = {
     "brief_matrix": A.K6MIN, "peer_matrix": peer_k6,
     "rowspaces_equal": sorted(map(tuple, A.rref_mod7(A.K6MIN)[0])) == sorted(map(tuple, A.rref_mod7(peer_k6)[0])),
@@ -309,6 +312,13 @@ mono = {
 }
 check("monomial.k6min_D_sets_related_by_signed_column_permutation", witness is not None,
       {"witness": witness, "D_brief": len(Db), "D_peer": len(Dw)})
+check("monomial.k6min_metrics_identical", all(abs(v) <= 1e-15 for v in k6_metric_deltas.values()) and k6_ec_maxdiff <= 1e-15,
+      {"metric_deltas_peer_minus_brief": k6_metric_deltas, "EC_max_abs_diff": k6_ec_maxdiff,
+       "rank_brief": rb["rank"], "rank_peer": rw["rank"], "pivots_brief": rb["pivots"], "pivots_peer": rw["pivots"]})
+mono["metric_deltas_peer_minus_brief"] = k6_metric_deltas
+mono["EC_max_abs_diff"] = k6_ec_maxdiff
+mono["pivots_brief"] = rb["pivots"]
+mono["pivots_peer"] = rw["pivots"]
 NOTES.append({"k6min_monomial": mono})
 
 # also compare explicit w3 k6min if its source defines a matrix: read w3 lib via regex
@@ -369,6 +379,69 @@ if logp.exists():
             check(f"w3.log.{wname}.{ck}", ok,
                   {"claimed": rec[ck], "independent": indep[ik], "delta": d, "tol": 5e-10})
 
+# w3 final verification JSON (present after w3 finished)
+w3_ver = None
+pver = w3out / "01_phase66_verification.json"
+if pver.exists():
+    dv = load(pver)
+    w3_ver = {
+        "file": pver.name,
+        "all_assertions_pass": bool(all(dv["assertions"].values())),
+        "n_assertions": len(dv["assertions"]),
+        "verdict_head": str(dv.get("verdict", ""))[:300],
+        "has_decimal_metrics": "metrics_decimal" in dv["factors"]["n15new"],
+    }
+    check("w3.final.all_assertions_pass", w3_ver["all_assertions_pass"],
+          {"n_assertions": len(dv["assertions"]), "n_false": [k for k, v in dv["assertions"].items() if not v]})
+    wk = [("R_phi", "R_phi"), ("R2", "R2"), ("R_J", "R_J"), ("R_full", "R_full"), ("HminusL", "HminusL")]
+    # factors
+    for wname, mname in [("n15new", "n15new"), ("n3_line", "n3_line"), ("n6min", "n6_K6min"),
+                         ("n9C1", "n9_C1"), ("n12D153", "n12_D153")]:
+        cf = dv["factors"][wname]["metrics_double"]
+        indep = my_factors[mname]
+        for ck, ik in [("R_phi", "R_phi"), ("R2", "R2"), ("R_J", "R_J"), ("R_full", "R_full"), ("HminusL", "HminusL")]:
+            if ck not in cf:
+                continue
+            d = float(cf[ck]) - indep[ik]
+            check(f"w3.final.factor.{wname}.{ck}", abs(d) <= 5e-10,
+                  {"claimed": float(cf[ck]), "independent": indep[ik], "delta": d})
+    # n18new
+    cf = dv["n18new"]["metrics_double"]
+    indep = my_products["n18_new_n15new_plus_line"]
+    for ck, ik in wk:
+        d = float(cf[ck]) - indep[ik]
+        check(f"w3.final.n18new.{ck}", abs(d) <= 5e-10, {"claimed": float(cf[ck]), "independent": indep[ik], "delta": d})
+    # products
+    w3pmap = [("n18_old_D153_K6min", "n18_old_D153_plus_K6min"),
+              ("n21_old_D153_C1", "n21_old_D153_plus_C1"),
+              ("n24_old_D153_sq", "n24_old_D153_squared"),
+              ("n21a_n15new_K6min", "n21_A_n15new_plus_K6min"),
+              ("n21b_n18new_line", "n21_B_n15new_plus_line_plus_line"),
+              ("n24a_n18new_K6min", "n24_A_n15new_plus_line_plus_K6min"),
+              ("n24b_n15new_C1", "n24_B_n15new_plus_C1"),
+              ("n36_n18new_sq", None)]
+    for wname, mname in w3pmap:
+        pb = dv["products"][wname]
+        cf = pb.get("metrics_double_direct") or pb.get("metrics_additive_double")
+        indep = my_n36 if mname is None else my_products[mname]
+        if not cf:
+            continue
+        for ck, ik in wk + [("Ea", "Ea"), ("target", "target"), ("C_full", "C_full"), ("Z", "Z")]:
+            if ck not in cf or cf[ck] is None:
+                continue
+            d = float(cf[ck]) - indep[ik]
+            check(f"w3.final.product.{wname}.{ck}", abs(d) <= 5e-10,
+                  {"claimed": float(cf[ck]), "independent": indep[ik], "delta": d})
+    # Decimal cross-check vs our float64 for n15new / n18new
+    for label, w3block, indep in [
+        ("n15new", dv["factors"]["n15new"]["metrics_decimal"], my_factors["n15new"]),
+        ("n18new", dv["n18new"]["metrics_decimal"], my_products["n18_new_n15new_plus_line"]),
+    ]:
+        for ck, ik in [("R_phi", "R_phi"), ("R2", "R2"), ("R_J", "R_J"), ("R_full", "R_full"), ("HminusL", "HminusL")]:
+            d = float(w3block[ck]) - indep[ik]
+            check(f"w3.decimal_vs_our_float.{label}.{ck}", abs(d) <= 1e-12,
+                  {"w3_decimal": str(w3block[ck])[:40], "our_float": indep[ik], "delta": d})
+
 # w3 final JSON claims if any exist beyond the log
 w3_final_json = []
 for fp in sorted(w3out.glob("*.json")):
@@ -382,6 +455,7 @@ notes_w3 = {
     "snapshot_files": w3_files,
     "log_parsed_records": len(w3_parsed),
     "final_json_files": w3_final_json,
+    "final_verification_json_present": w3_ver is not None,
     "status_note": "w3 log parsed for rank/D/hitbad/Rphi/R2/RJ/Rfull lines present at snapshot; final w3 JSON deliverables "
                    + ("present: " + str([x['file'] for x in w3_final_json]) if w3_final_json else "NOT present at snapshot (w3 search still running)."),
 }
@@ -396,7 +470,9 @@ report = {
     "w1_verdicts": w1["comparisons"],
     "w2_verdicts": cmp2,
     "w3_log_records": w3_parsed,
+    "w3_final_verification_json": w3_ver,
     "k6min_representative": mono,
+    "w1_n6min_matrix_info": w1_n6min_matrix_info,
     "max_abs_scalar_delta_peer_vs_independent": max_delta,
     "notes": NOTES,
     "checks": CHECKS,
