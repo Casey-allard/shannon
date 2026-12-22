@@ -1,0 +1,57 @@
+{
+  "member": "c7-e-w1",
+  "phase": 52,
+  "task": "task-224",
+  "status": "candidate",
+  "phase52_status": "FULL exact16807 F7^5 shear scan completed wall101.71s,total112.67s. Verified K15 rows D423,Rphi=.721743971162774; s=0 K15+L3 product D1269,R2=.504091657858472,Rphi=.874234634116429,RJ=.430845652690393,Rfull=.115200572838033 (matches .874234634117,D1269). All shears rank6/hitting117648 by structural proof plus brute hits_34 baseline+8 samples pass. Full rows16807 saved. D range1209-2463, Rphi range .866100712550482-1.28800550394957, R2 range .459848604920512-.931682926029269. Best Rphi=.866100712550482 at s=(0,0,0,0,5) (also ...2),D1551,R2=.513544025630727,RJ=.4142342499631866,Rfull=.000869261739274485; improves product baseline by .008133922 but remains ABOVE current n18 record .859365582298 by .006735130. Best R2=.459848604920512 at s=(2,2,0,0,0),D1287,Rphi=.924333534345. Zero rows below n18 record/n9, zero Rphi<=0/R2<=0. No order/local search; no proof; no unconditional Theta claim.",
+  "target": "Phase 52 w1: locate/verify K15 D141+line record and F7^5 shear construction to n18; efficient exact full16807 scan (rank6/hitting117648/D-trie/Rphi/R2/RJ/Rfull); verify s=0 product Rphi .874234634117,D1269; seek below n18 .859365582298 or n9 .429682791149 or<=0; report best s/D/values/hist/coverage/timing.",
+  "phase52_findings": [
+    "K15 rows from Phase51 brief verified with trie21: D423,rank5,Rphi=.721743971162774,R2=.422840446769818,RJ=.349594441602,Rfull=.033949361749380. First12 rows K12p verified D141,Rphi=.569253308209119. K15=K12p⊕L3.",
+    "F7^5 shear construction: K18(s) rows i=0..4 [K15_row_i | s_i*w], row6 [0^15|L], L=(1,2,3),v=(1,1,6),w=3^{-1}v=(5,5,2),s in F7^5=16807. D18 from d15 syndrome0 d3'=0, syndrome -s d3'=v, syndrome +s d3'=-v. Built D15 syndrome groups efficiently via K15=K12p⊕L3 and D12 box531441 offsets grouped into2401 syndromes (kernel141), avoiding3^15 enumeration; reproduces D sizes/values exactly.",
+    "s=0 product K15⊕L3 verified both trie21 and optimized prefix DP: D1269,R2=.504091657858472,Rphi=.874234634116429,RJ=.430845652690393,Rfull=.115200572838033; matches target Rphi .874234634117,D1269. K18 product rows saved.",
+    "Rank6/hitting117648 for all16807 shears structural proof: for coefficient (a in F7^5,t in F7): t=0,a!=0 first15 word a.K15 hits because K15 hitting; a=0,t!=0 last3 t.L hits (all nonzero multiples of L=(1,2,3) hit{3,4}); a!=0 any t first15 hits. Rank6: top5 rows independent on first15, last row [0|L] independent. Brute trie21 hits_34 on baseline+8 random shears (117648 words each) all true.",
+    "Optimized exact prefix DP (int64 prefix codes, cached phi values, D built per s from grouped arrays) full scan: 16807/16807 evaluated, total scan wall101.71s, script wall112.67s. Full rows columns s0..s4,D,R2,R_phi,R_J,R_full saved in outputs/n18_shear_scan.json.",
+    "Results: D range1209-2463 (baseline1269); Rphi range .866100712550482-1.28800550394957; R2 range .45984860492051194-.9316829260292692. Best Rphi s=(0,0,0,0,5) (also s=(0,0,0,0,2) same),D1551,R2=.5135440256307273,RJ=.4142342499631866,Rfull=.000869261739274485. Improves product baseline .874234634116 by .008133921566 but ABOVE current n18 record .859365582298 by .006735130252. Second s=(0,0,0,0,0) product .874234634116,D1269; s=(0,0,0,0,3/4) .896763019855,D1551.",
+    "Best R2 s=(2,2,0,0,0),D1287,R2=.45984860492051194,Rphi=.9243335343449175,RJ=.38510202530710425,Rfull=.048114763230082236. Histogram Rphi: [.85,.87):2,[.87,.90):3,[.90,1.00):438,[1.00,1.10):5902,[1.10,1.20):7828,[1.20,1.30):2634; none below.85 or>=1.30. Counts below n18 record .859365582298:0; below n9 .429682791149:0; Rphi<=0:0; R2<=0:0. No shear beats n18 record; no below-n9/no nonpositive; no proof/unconditional Theta claim."
+  ],
+  "proof_attempt_steps": [
+    "Verified K15 and s=0 product values with trie21 and independent optimized prefix DP.",
+    "Proved rank6 and hitting117648 for all shears from K15 hitting + line hitting; brute checked baseline+8 random samples.",
+    "Scanned all16807 shears exactly with optimized D grouping/prefix DP; collected D,R2,Rphi,RJ,Rfull and histogram; found best shear .866100713 above n18 record .859365582."
+  ],
+  "missing_all_n_lemma": "No shear in F7^5 family below n18 record .859365582298 or n9 .429682791149; best .866100713 intermediate between product baseline .874235 and record. Order variants/local search, other lines/twists and proof remain open. No Rphi<=0/R2<=0; no unconditional Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "s=0 product K15⊕L3 D1269,Rphi=.874234634116429,R2=.504091657858472 matches target .874234634117,D1269.",
+    "Full16807 rows: best Rphi=.866100712550482 at s=(0,0,0,0,5),D1551,R2=.513544025630727,RJ=.414234249963,Rfull=.000869261739; best R2=.459848604920512 at s=(2,2,0,0,0),D1287.",
+    "Zero rows Rphi<.859365582298, zero Rphi<.429682791149, zero Rphi<=0/R2<=0; D range1209-2463; scan101.71s."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase52/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase51.md",
+    "submission.json",
+    "submission_phase51.json",
+    "scripts/n18_shear_scan.py",
+    "scripts/trie21.py",
+    "scripts/phi_collision.py",
+    "scripts/entropy_lib.py",
+    "outputs/n18_shear_scan.json"
+  ],
+  "claims": [
+    {
+      "text": "K15 D423,Rphi=.721743971162774 verified; s=0 K15⊕L3 product D1269,R2=.504091657858472,Rphi=.874234634116429,RJ=.430845652690393,Rfull=.115200572838033; rank6/hitting structural proof all shears + brute samples pass",
+      "status": "exact trie21 + optimized independent verification",
+      "evidence": "outputs/n18_shear_scan.json; scripts/n18_shear_scan.py; README.md section0"
+    },
+    {
+      "text": "Full exact16807 F7^5 shears scanned in101.71s (total112.67s): D1209-2463,Rphi .866100712550482-1.28800550394957,R2 .459848604920512-.931682926029269; best Rphi .866100712550482 s(0,0,0,0,5),D1551; best R2 .459848604920512 s(2,2,0,0,0),D1287",
+      "status": "exhaustive full scan exact",
+      "evidence": "outputs/n18_shear_scan.json; README.md section1"
+    },
+    {
+      "text": "No shear below n18 record .859365582298 or n9 .429682791149; zero Rphi<=0/R2<=0; best shear improves product baseline but remains .006735 above record; no order/local search; no proof/no unconditional Theta claim",
+      "status": "numeric exhaustive family; open broader/proof",
+      "evidence": "outputs/n18_shear_scan.json; README.md sections1-3"
+    }
+  ]
+}
