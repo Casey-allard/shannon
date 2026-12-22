@@ -1,0 +1,50 @@
+{
+  "worker": "c7-s-w5",
+  "phase": 39,
+  "task": 186,
+  "tree": "tree-6be26c8968d658d3",
+  "pass": true,
+  "audit_complete": true,
+  "audit_type": "semi-audit: general greedy G rank7,D9533,GDt=0 and all R2/Rphi/RJ/Rfull independently recomputed from saved D; hitting all823542 nonzero audited from w1/lead exact enumeration and not independently re-enumerated by w5; w2/w4 candidates audited from JSON.",
+  "supersedes": "early audit before worker outputs",
+  "discrepancies": [
+    "w1 outputs/02_verify_hitting_eval.json initially had trailing comma / invalid JSON; w1 reports canonical rewritten and validated. At audit time current summary.json/01_explore_greedy.json parsed and G/D/stats independently verified; w5 did not re-check every rewritten field of 02_verify separately.",
+    "Hitting all823542 nonzero for general G is reported by w1 and independently by lead; w5 verified rank7, D=Kperp∩box saved D9533 with G D^T≡0, but did not itself rerun full823542 coefficient enumeration.",
+    "w2/w4 new-key/shear values are numerical JSON claims not independently mixture-trie re-evaluated by w5; formulas/counts audited for consistency."
+  ],
+  "checks": {
+    "known_baselines": {
+      "n9bestR2":"D39,R2=.006290758767102833,Rphi=.5164315747890063,RJ=-.02082257009973043,Rfull=.003175784868794329 (independently verified earlier)",
+      "n21_direct_best":"C/D D4719,R2=.050201623217962066; Rphi1.1712756751789977; Rfull.09951800702588809 (additive; matches independent AB product and Phase36 w1; direct C/D D sets not rebuilt by w5 here)",
+      "n21_AB_direct":"independently Phase36: R2=.09383272862285219,Rphi1.1853538125316718,D4563",
+      "n21_shear":"Phase36 w2 n6bestR2_n9bestR2_line best R2=.12126817400090761,D4563,Rphi1.1578441193088391 (w2 JSON; not independently re-eval now)"
+    },
+    "w1_general_greedy_G": {
+      "source":"w1_general_covers/outputs/summary.json + n21_greedy_D.npz (w1 README/submission now present)",
+      "G_shape":[7,21],"rank_independent":7,
+      "D_loaded":"npz D shape (9533,21), int8; independent check max(G D^T mod7)=0; D_size=9533,Z independent=7.832192218161073",
+      "independent_stats_recomputed_from_D":{"D":9533,"Ea":8.334282935660704,"target":4.907747566648263,"C_full":0.018688330382716525,"R_J":0.7866850631931532,"R2":1.0823178600285033,"R_phi":1.5945807386725068,"R_full":-0.9278915730253501},
+      "w1_reported":{"Ea":8.334282935661,"target":4.907747566648,"C_full":0.018688330383,"R_J":0.786685063193,"R2":1.082317860029,"R_phi":1.594580738673,"R_full":-0.927891573025},
+      "match":"all independent values match w1 to ~1e-12",
+      "hitting":"w1 full enumeration all823543 coeffs: zero1,nonzero823542,hitting_bad0; lead independently enumerated all823542 bad0. w5 verified rank7,saved D9533∩box with GDt0 but did not rerun823542 enumeration.",
+      "conclusion":"Genuine general systematic 7x21 greedy hitting candidate; R2=1.082318,Rphi=1.594581 huge positive; RJ=.786685 positive; Rfull=-.927892 negative (allowed failure of Rfull relaxation) while H−L21=2.058242447593 positive. No drop below .006290759/R2 or Rphi≤0."
+    },
+    "w2_newkeys": {
+      "source":"w2_shears_local/outputs/02_newkeys.json+03_witnesses.json",
+      "direct_n21":"perm search211 evals on n12bestR2⊕n9bestR2: best R2 .050201623218 unchanged; best Rphi1.123714700256 at perm [0,1,2,3,17,...]; baseline R2.0502016/Rphi1.1712757.",
+      "newkeys":{"n12best_n6bestR2":{"baseline_D":3993,"baseline_R2":0.147117507765,"baseline_Rphi":1.134756813509,"best_R2":0.077637068596,"D_best":4719,"best_Rphi":1.143765981936,"RJ":-0.014846196659,"Rfull":0.079237544359},"n6bestR2_cubed":{"best_R2":0.077637068596025,"D":4719,"best_Rphi":1.143765981936,"RJ":-0.043338791258,"Rfull":0.079237544359}},
+      "audit":"w2 best R2 .07763707 above n21 direct .05020162 and n9 .00629076; all Rphi>1.13; no drop/negative; numerical non-independent re-eval."
+    },
+    "w4_random_greedy": {
+      "source":"w4_random_greedy/outputs/02_summary.json",
+      "new_hitting_from_random_greedy":false,"greedy_best_residual_bad":222,
+      "audit":"w4 random greedy did not find new hitting 7x21 G (residual222 bad); consistent with difficulty; no candidate/drop claimed."
+    },
+    "w3_theory": {
+      "source":"w3_general_theory/outputs/01_cover_theory.json",
+      "assessment":"set-cover view U=F7^7\\0 size823542; each nonzero column covers2/7 U=235298; systematic [I7|C14] reduces to covering D7\\0 78124 bad; set-cover/greedy route; GL7 rows/column perms/sign flips preserve hitting; general column scaling/rewrites require checking; direct-sum seven lines [I|2I,3I] covers; no impossibility proof; qualitative.",
+      "audit":"w3 qualitative consistent; no all-n proof."
+    },
+    "conclusion":"Semi-audit pass: w1 general greedy G verified rank7,D9533,GDt0 and R2=1.082317860029/Rphi1.594580738673/RJ.786685063193/Rfull−.927891573025; hitting all823542 reported by w1/lead (not rerun by w5). w2 best new-key R2 .077637>direct .050202; w4 random greedy failed residual222. No drop below .006290758767 or R2/Rphi≤0; Rfull negative allowed. No finite-only Theta claim."
+  }
+}

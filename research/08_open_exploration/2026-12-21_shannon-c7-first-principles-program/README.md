@@ -221,4 +221,5 @@ Status is one of: proved (Lean), proved (written proof, independently reviewed),
 
 What changed in the corridor or in the diagnostic map, and what the next campaign should try.
 - **2026-12-21 20:26 EST (Phase 38)** — M≥3 n9 crystal mixtures partial: completed triple/grid/multifamily weights far above n9; no R2/Rphi≤0 or drop. Full continuous optimization incomplete. Pod V: 31 entries, 0 claims. See `PHASE38_SYNTHESIS.md`.
+- **2026-12-21 20:32 EST (Phase 39)** — General non-block n21 7D hitting plane constructed (Pod S w1, verified all 823542 codewords): R2 1.0823, Rphi 1.5946, far above n9. No drop. Pod V: 29 entries, 0 claims. See `PHASE39_SYNTHESIS.md`.
 
