@@ -1,0 +1,52 @@
+{
+  "member": "c7-e-w3",
+  "role": "Phase 33: distribution-free obstruction for support-conditioned barG and 3-moment G3; moment/Hankel checks; n9 G3_adj relation",
+  "status": "partial",
+  "candidate_name": "Neither barG nor G3 can be made distribution-free/all-n as a positive certificate with current information. barG: any Y in(0,ln3) is realizable with support3 via q=(1-2t,t,t), C=1-4t+6t^2; adversary puts all mass in s=3, then barG_i=G(mu_i,v_i;ln3)=G2_i exactly. At n9 moments sumG2=.019878462866, RJ+G2=-.000944107234<0, so distribution-free barG cannot certify n9; actual sumbarG=.027110716433/margin .006288146 relies on crystal-specific support classes. G3 is moment-dependent, not distribution-free positive (constant Y gives g=G3=0); n9 local G3_adj gives R2>=.006262482274>0 (c3=.000695831364, capture99.55%, residual2.8276e-5) but no all-crystal/all-n proof. Moment range/Hankel PSD checks pass; no counterexample to R2/Rphi.",
+  "definition": "Support<=3 conditional q -> C=sum q^2 in[1/3,1], Y=-lnC in[0,ln3]; g=E Y+ln E[e^-Y]; R2=RJ+sum g. G2(mu,v;L)=min gap=ln[(d^2 e^{v/d}+v e^-d)/(d^2+v)], d=L-mu. barG=mu+ln sum_s a_s exp(G(mu_s,v_s;ln s)-mu_s)<=g (valid crystal-specific). G3_adj conservative 3-moment envelope (phase32). Realizability: q=(1-2t,t,t), t in(0,1/3), gives C=1-4t+6t^2 covering(1/3,1), support3; Y=0 endpoint support1/limit. Hankel: 2x2 [[1,mu],[mu,m2]] PSD; range v<=mu(L-mu), m3 inequalities. u1=.5549581320873712,theta=3.3176672073940954. Natural logs. No Theta claim; EOH out of scope.",
+  "laws": [
+    "Realizability: for any C in(1/3,1), q=(1-2t,t,t) with t in(0,1/3) has C=1-4t+6t^2 spanning (1/3,1), all three probabilities positive; hence any Y=-lnC in(0,ln3) realizable with support exactly3. Y=0 is support1/limit. Therefore support-class subdivision is not an intrinsic restriction on the Y marginal; adversary may place all prefixes in support class s=3.",
+    "barG worst case: barG_i=mu_i+ln sum_s a_{i,s} exp(G(mu_s,v_s;ln s)-mu_s). If a_3=1 (all s3), mu_3=mu_i,v_3=v_i, so barG_i=mu_i+ln exp(G2(mu_i,v_i;ln3)-mu_i)=G2_i exactly. Thus distribution-free worst-case barG<=G2; random abstract tests found barG>=G2 for fixed moments, so G2 is the adversarial value. At n9 moments sumG2=.019878462866, RJ+G2=-.000944107234<0; distribution-free barG fails to certify n9. Actual sumbarG=.027110716433/margin+.006288146 uses crystal-specific mixed support classes (mass s1/s2/s3 and conditional moments).",
+    "n9 per-level moments/values from phase32: level1 mu.430449407,v0,m3.079757,G2=0,actual barG=0,adv=0; level2 mu.20101580,v.00479871,m3.011497,G2.001819287,barG.002319437,adv.001819287; level3 mu.51011494,v.02992228,m3.165605,G2.012555849,barG.017281464,adv.012555849; level4 mu.20070692,v.00145749,m3.008975,G2.000552130,barG.000723916,adv.000552130; level5 zero; level6 mu.31355150,v.01261325,m3.039946,G2.004951196,barG.006785900,adv.004951196; levels7-9 zero. sumG2=.019878462866,sumbar=.027110716433,RJ=-.020822570100,R2=.006290758767,gap=.027113328867.",
+    "Moment realizability checks: all n9 levels satisfy 0<=mu<=L, v>=0, v<=mu(L-mu) (Bhatia-Davis), 2x2 Hankel PSD, and basic m3 range inequalities 0<=m3<=min(L^2 mu,L m2); no moment-cone obstruction. Since any Y distribution on[0,L] is realizable with support<=3, the marginal truncated moment problem is the only constraint for moment envelopes.",
+    "G3: phase32 conservative adjusted envelope n9 gives R2>=RJ+G3_adj=.006262482274>0, c3=.000695831364, residual R2-G3_adj=.000028276493, captures99.5505% of R2 .006290758767; raw G3 slightly exceeded actual gaps and was corrected downward. G3 is not distribution-free positive: Y=constant has g=0 and G3=0 for all moment families; no universal c>0 from moments alone. n9 local positivity uses special moments; no all-crystal/all-n proof. Higher moments alone cannot prevent degenerate Y; need quantitative KKT/crystal moment relations.",
+    "Obstruction quantified: distribution-free barG shortfall at n9 .000944107234 (RJ+G2); actual crystal barG margin .006288146333; G3_adj margin .006262482274, residual .000028276493. Gap between distribution-free and crystal-specific arises from support-class/moment structure; no KKT/moment-realizability inequality closing it known. Both envelopes valid lower bounds; failure of distribution-free version does not refute R2/Rphi. No counterexample to R2/Rphi; no invalid support-E L; no Theta(C7) claim; corridor unchanged."
+  ],
+  "calibration": [
+    {
+      "test": "n9 levels G2/barG/adversarial and moment/Hankel checks; G3 relation",
+      "result": "sumG2 .019878462866 (RJ+G2 -.000944107234), sumbarG .027110716433 (RJ+sumbar +.006288146333), all range/Hankel/m3 checks pass; G3_adj R2 lower .006262482274, capture .995505, residual .000028276493; adversarial all-s3 barG=G2 per level",
+      "artifact": "scripts/01_distribution_free.py; outputs/01_distribution_free.json; outputs/01_run.log"
+    }
+  ],
+  "blocker": "Neither barG nor G3 is distribution-free/all-n positive. barG adversarial all-s3 class gives barG=G2 exactly (any Y in(0,ln3) realizable by q=(1-2t,t,t)); n9 sumG2=.019878462866 gives RJ+G2=-.000944107234<0. Actual crystal barG margin .006288146 relies on mixed support-class masses/moments. G3 moment-only can be0 for constant Y; n9 local G3_adj gives R2>=.006262482274>0 (residual2.8276e-5,capture99.55%) but no all-crystal/all-n verification. No KKT/moment-realizability inequality known to close gap; Hankel/range checks pass; no counterexample to R2/Rphi. No Theta(C7) claim; corridor unchanged.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_distribution_free.py",
+    "outputs/01_distribution_free.json",
+    "outputs/01_run.log"
+  ],
+  "claims": [
+    {
+      "text": "Any Y in(0,ln3) realizable with support3 via q=(1-2t,t,t); all-s3 adversary makes barG=G2 exactly; distribution-free barG cannot exceed G2",
+      "status": "proof/construction",
+      "evidence": "README Sec1"
+    },
+    {
+      "text": "n9 sumG2 .019878462866 (RJ+G2 -.000944107234<0) vs actual sumbarG .027110716433 (RJ+sumbar .006288146333>0); actual gain crystal-specific; all-s3 adversarial barG=G2 per level",
+      "status": "exact numeric computation",
+      "evidence": "outputs/01_distribution_free.json"
+    },
+    {
+      "text": "n9 moments satisfy range constraints, 2x2 Hankel PSD, m3 inequalities; no moment-realizability obstruction; G3_adj n9 R2>=.006262482274>0 c3 .000695831364 residual2.8276e-5 capture99.55%; G3 not distribution-free positive",
+      "status": "numeric checks + Phase32 evidence",
+      "evidence": "README Sec2; outputs/01_distribution_free.json"
+    },
+    {
+      "text": "Uniform/all-n distribution-free theorem from barG/G3 or KKT moment relation | OPEN, no counterexample",
+      "status": "proof-sketch",
+      "evidence": "README Sec3; blocker"
+    }
+  ]
+}

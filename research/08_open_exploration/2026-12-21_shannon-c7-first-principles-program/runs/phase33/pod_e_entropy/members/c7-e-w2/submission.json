@@ -1,0 +1,29 @@
+{
+  "member":"c7-e-w2","phase":33,"task":"task-167",
+  "role":"Verify robust 3-moment Gaussian/Hermite G3 envelope and evaluate all crystals",
+  "status":"positive-G3-tested-crystals",
+  "candidate_name":"G3 two-point Hermite formula verified; n9 raw sumG3=.0270850872719, w5 adj sum=.0270850523742, RJ+adj=.006262482274>0, c3=.000695831364>0; all7 tested crystals pass conservative RJ+sumG3_adj>0; no universal moment-only proof, no failure",
+  "corridor":"unchanged 3.2588407547461085 <= Theta(C7) <= vartheta(C7)=3.3176672073940954; no unconditional Theta claim; EOH out of scope",
+  "results":{
+    "formula":"G3(mu,v,gamma)=mu+ln[(1-p)e^{-a}+p e^{-b}], p=(1-gamma/sqrt(gamma^2+4))/2, d=sqrt(v/(p(1-p))), a=mu-p*d, b=mu+(1-p)*d; valid 0<=a<b<=L3=ln3; cubic Hermite q<=e^{-y} since f^(4)=e^{-y}>0. v=0 =>G3=0; nodes outside -> valid G2(L3) fallback",
+    "n9_baseline":{"raw_sumG3":0.027085087271923214,"w5_dual_adjusted_sumG3":0.02708505237420658,"w5_adjusted_levels":[0.0,0.002319426185,0.017264753809,0.000726511930,0.0,0.006774360450,0.0,0.0,0.0],"R_J":-0.02082257009973376,"R_J_plus_raw":0.006262517171820414,"R_J_plus_w5_adj":0.00626248227448,"c3_raw":0.0006958352413,"c3_w5_adj":0.0006958313638,"our_uniform_adj":{"sum":0.027085047271923207,"R_J_plus":0.0062624771718204075,"c3":0.000695830796},"pass":true,"actual_gap":0.02711332886683246,"G3_capture_fraction":0.998958},
+    "crystals":{
+      "H_n3":{"n":3,"D":3,"sumG3_raw":0.0,"sumG3_adj":0.0,"R_J":0.08125121108888461,"R_J_plus_adj":0.08125121108888461,"pass":true,"outside_levels":[]},
+      "n6_leadK":{"n":6,"D":13,"sumG3_raw":0.08457685762235047,"sumG3_adj":0.08457682762235047,"R_J":0.10564876689903024,"R_J_plus_adj":0.19022559452138071,"pass":true,"outside_levels":[]},
+      "n6_Kstar":{"n":6,"D":11,"sumG3_raw":0.0511452279346315,"sumG3_adj":0.051145197934631494,"R_J":-0.020398119960499894,"R_J_plus_adj":0.0307470779741316,"pass":true,"outside_levels":[]},
+      "n9_bestR2_shear":{"n":9,"D":39,"sumG3_raw":0.027085087271923214,"sumG3_adj":0.027085047271923207,"R_J":-0.0208225701001028,"R_J_plus_adj":0.0062624771718204075,"pass":true,"outside_levels":[]},
+      "n12_Kstar_Kstar":{"n":12,"D":121,"sumG3_raw":0.10229045586926303,"sumG3_adj":0.10229039586926301,"R_J":-0.040796239921003785,"R_J_plus_adj":0.06149415594825923,"pass":true,"outside_levels":[]},
+      "n15_direct_kstar_n9n6":{"n":15,"D":429,"sumG3_raw":0.07823031520655471,"sumG3_adj":0.0782302352065547,"R_J":-0.04122069006060469,"R_J_plus_adj":0.03700954514595001,"pass":true,"outside_levels":[10],"fallback":"level10 G2(L3)"},
+      "n15_direct_lead_n9n6":{"n":15,"D":507,"sumG3_raw":0.11166194489427377,"sumG3_adj":0.11166187489427376,"R_J":0.08482619679893011,"R_J_plus_adj":0.19648807169320387,"pass":true,"outside_levels":[]}
+    },
+    "validity_notes":"All tested crystals pass conservative RJ+sumG3_adj>0; n9 baseline matches w3 raw and w5 dual-adjusted values; one n15 level has Gaussian nodes outside [0,L3] and uses valid G2 fallback; G3 not jointly convex; no universal distribution-free/moment-only proof; no R2/Rphi counterexample; no exact rational/interval certificate",
+    "artifact":"outputs/01_g3_crystals.json"
+  },
+  "artifacts":["README.md","submission.json","scripts/01_g3_crystals.py","outputs/01_g3_crystals.json"],
+  "claims":[
+    {"text":"G3 Hermite/Gaussian two-point formula verified: G3=mu+ln[(1-p)e^{-a}+p e^{-b}], p=(1-gamma/sqrt(gamma^2+4))/2, d=sqrt(v/(p(1-p))), a=mu-p d,b=mu+(1-p)d; valid nodes in[0,ln3]; cubic Hermite q<=e^{-y} since f^(4)>0.", "status":"proof-sketch","evidence":"README section0; pod_s w3 derivation; outputs/01_g3_crystals.json formula"},
+    {"text":"n9 baseline: raw sumG3=.0270850872719; w5 dual-adjusted sumG3=.0270850523742; R_J+sumG3_adj=.006262482274>0; c3=.000695831364>0; our uniform 1e-8 adj sum=.0270850472719/RJ+=.006262477172, also positive.", "status":"numeric","evidence":"outputs/01_g3_crystals.json n9_baseline; w5 README values"},
+    {"text":"All 7 tested crystals pass conservative RJ+sumG3_adj>0: H .081251; n6lead .190226; n6K* .030747; n9 .00626248; n12 .0614942; n15K*n9 .0370095 (level10 G2 fallback); n15lead*n9 .196488. No failure.", "status":"numeric","evidence":"outputs/01_g3_crystals.json crystals"},
+    {"text":"No universal moment-only/all-n positive proof found; G3 not jointly convex and node feasibility may fail (observed one n15 level); no R2/Rphi counterexample; no exact certificate; no unconditional Theta claim.", "status":"numeric","evidence":"README section2/4"}
+  ]
+}

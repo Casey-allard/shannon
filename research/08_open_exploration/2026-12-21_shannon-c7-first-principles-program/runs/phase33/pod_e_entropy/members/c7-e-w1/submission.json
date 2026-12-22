@@ -1,0 +1,54 @@
+{
+  "member": "c7-e-w1",
+  "phase": 33,
+  "task": "task-167",
+  "status": "candidate",
+  "phase33_status": "Computed actual support-conditioned barG at n9 levels from Phase32 atoms: Sigma barG_actual=.027110716433 vs actual gap .027113328867 (residual 2.612e-6); R_J+Sigma barG_actual=.006288146333>0. Distribution-free worst-case barG with global moments collapses exactly to base G2=.019878462866: adversary tags all prefixes support class s=3; barG uses only class conditional mu,v=global so equals G2 independent of m3. R_J+Sigma barG_worst=-.000944107234, short .000944107234 from -RJ=.020822570100. Explicit positive Gauss two-point moment-matched adversaries (m1,m2,m3 residuals <=1e-16) constructed for levels1,2,3,5. barG gain is crystal-specific; cannot be made distribution-free positive by these moments. No proof; no unconditional Theta claim.",
+  "target": "Phase 33 w1: worst-case barG over admissible support<=3 Y distributions given global mu,v,m3 at n9 levels; compare -RJ .02082257/base G2 .01987846; can barG collapse? quantify obstruction/explicit worst-case.",
+  "phase33_findings": [
+    "Computed actual support-conditioned barG from exact Phase32 atoms: partition each level by support size s=1,2,3, class mass w_s and conditional mu_s,v_s, G_s=G(mu_s,v_s;ln s), barG=mu+ln sum_s w_s exp(G_s-mu_s). Sum barG_actual=.02711071643322 vs actual sum g=.02711332886684 (residual2.6124e-6); RJ+barG_actual=.00628814633349>0, confirming Phase32 synthesis.",
+    "Per-level actual barG: i0 0; i1 .002319437 (G2 .001819287); i2 .017281464 (G2 .012555849); i3 .000723916 (G2 .000552130); i4 0; i5 .006785900 (G2 .004951196); i6,i7,i8 0. G2sum=.019878462866; barG_actual sum=.027110716433; actual g sum=.027113328867.",
+    "Worst-case over admissible support<=3 distributions with global mu,v,m3 is exactly base G2: any Y in (0,ln3] is achievable by 3-symbol q with C=sum q^2=e^-Y; adversary assigns all prefixes to support class s=3. Then conditional mu3,v3=global mu,v, G3=G(mu,v;ln3)=G2, and barG=mu+ln exp(G2-mu)=G2. barG formula uses only class conditional mu,v, not m3, so m3 cannot raise it.",
+    "Explicit positive Gauss two-point adversaries matching global m1,m2,m3 with all mass support class s=3 and nodes in (0,ln3]: level1 rows (.79296 at Y.165619,.20704 at .336584); level2 (.10971 at .017353,.89029 at .570839); level3 (.55499 at .166521,.44501 at .243341); level5 (.15208 at .048367,.84792 at .361116). Moment residuals <=1e-16; all feasible3. Levels4,6,7,8 mu=v=0 deterministic s1 contribute0; level0 v=0,mu=.430449>0 already support3 and barG=G2=0.",
+    "Distribution-free worst-case sum barG=.01987846286595; RJ+barG_worst=-.00094410723378<0, shortfall from -RJ=.02082257009973 is .00094410723378. Equals base G2; no improvement distribution-free; barG cannot certify R2>=0 with only global moments.",
+    "Obstruction: barG actual gain comes entirely from crystal-specific support-class masses and conditional moments (.0271107 vs G2 .0198785). Adversary all-class3 removes that gain; no contradiction because barG is valid lower bound and G2 remains sharp mean+variance envelope. m3 alone does not enter barG; global moments realizable by positive two-point quadrature so m3 constraint does not block adversary.",
+    "No new R2/Rphi counterexample; actual R2=.006290758767>0 remains. No proof/distribution-free barG positive; no unconditional Theta claim."
+  ],
+  "proof_attempt_steps": [
+    "Reconstructed actual support-class masses/moments and barG from Phase32 atoms; verified sum .027110716433 and residual.",
+    "Derived all-s=3 adversarial tagging yielding barG=G2; constructed Gauss two-point distributions matching first three moments with positive nodes.",
+    "Computed sums/shortfalls: worst-case barG equals G2 .019878462866, RJ+worst=-.000944107234."
+  ],
+  "missing_all_n_lemma": "barG is valid but crystal-specific; distribution-free worst-case collapses to base G2=.019878462866, which misses -RJ=.020822570100 by .000944107234. A distribution-free G3/three-moment or structural lower bound remains open. No R2/Rphi counterexample; no unconditional Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "Actual barG=.027110716433> -RJ? RJ+barG_actual=.006288146333>0; but adversary all-class3 barG=G2=.019878462866 gives RJ+=-.000944107234<0.",
+    "Worst-case barG independent of m3; explicit Gauss2 positive moment-matched adversaries for levels1,2,3,5; no distribution-free positive margin.",
+    "R2=.006290758767>0 remains actual; no R2/Rphi counterexample."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase33/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase32.md",
+    "submission.json",
+    "submission_phase32.json",
+    "scripts/barG_worstcase.py",
+    "outputs/barG_worstcase.json"
+  ],
+  "claims": [
+    {
+      "text": "Actual barG sum .027110716433 vs actual gap .027113328867 (residual2.612e-6); RJ+barG_actual=.006288146333>0; per-level class masses/G values computed",
+      "status": "exact atoms/numeric",
+      "evidence": "scripts/barG_worstcase.py; outputs/barG_worstcase.json; README.md sections 0-1"
+    },
+    {
+      "text": "Distribution-free worst-case barG=G2=.019878462866 exactly by all-s=3 adversary; independent of m3; explicit Gauss2 moment-matched positive adversaries residuals<=1e-16",
+      "status": "analytic obstruction + numeric construction",
+      "evidence": "outputs/barG_worstcase.json; README.md sections 0,2"
+    },
+    {
+      "text": "RJ+barG_worst=-.000944107234<0 short .000944107234; barG gain crystal-specific; cannot certify R2>=0 distribution-free; no proof; no unconditional Theta claim",
+      "status": "obstruction/open",
+      "evidence": "outputs/barG_worstcase.json; README.md sections 0,2,4"
+    }
+  ]
+}
