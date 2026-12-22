@@ -180,6 +180,11 @@ Dated entries, newest last. Record negative results too.
   no R2/Rphi≤0; n15 minima .02824619/.72638981; n9 .00629076/.42968279
   holds. No permutation lowers n9 R2. Pod V: 31 entries, 0 claims.
   See `PHASE30_SYNTHESIS.md`.
+- **2026-12-21 19:32 EST (Phase 31)** — n9 coset simplex: all vertices
+  equal baseline, all 342 pairwise mixtures higher; dense samples higher;
+  full simplex unproven. Mean+variance Jensen envelope fails
+  (ΣG=.01562<.02082). Pod V: 30 entries, 0 claims.
+  See `PHASE31_SYNTHESIS.md`.
 
 ## Claims
 
