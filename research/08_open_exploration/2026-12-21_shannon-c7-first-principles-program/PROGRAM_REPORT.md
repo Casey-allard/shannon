@@ -61,13 +61,21 @@ Positivity history:
 | 9 | .429682791149 | .261451487651 | .047742532 |
 | 12 | .559088280290 | .334066366979 | .046590690 |
 | 15 | .687484956051 | .425035448063 | .045832330 |
-| 18 | .839975619005 | .506286659152 | .046665312 |
+| 18 | .820148703660 | .521008356505 | .045563817 |
 | 21 | .946897810168 | .603579007197 | .045090372 |
 | 24 | 1.099388473121 | .684830218285 | .045807853 |
+| 27 | 1.243745214509 | .775533797146 | .046064638 |
+| 33 | 1.505986090458 | .937645374176 | .045635942 |
+| 36 | 1.634382766219 | 1.028614455260 | .045399521 |
+| 39 | 1.767046513828 | 1.124587363702 | .045308885 |
+| 42 | 1.893795620336 | 1.207158014393 | .045090372 |
+| 45 | 2.046286283290 | 1.288409225482 | .045473029 |
+| 48 | 2.190643024678 | 1.379112804343 | .045638396 |
 
-These are finite candidates, not global lower bounds.  n12 has the lowest
-tested per-coordinate value.  R_phi can be lowered appreciably by
-non-product coupling/order but every tested value remains positive.
+These are finite candidates, not global lower bounds.  n21 and n42 share the
+lowest tested per-coordinate value (.04509037).  R_phi can be lowered
+appreciably by non-product coupling/order but every tested value remains
+positive.
 
 ## Other exact finite results worth retaining
 

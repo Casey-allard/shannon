@@ -1,0 +1,34 @@
+# c7-v-w4 — Phase-79 additive lattice audit from CURRENT n21 D7721 `.9468978101681396` own independent (brief range .1209–.3643 rounding). Factors fully evaluated (rank/brute bad0/D/Z/metrics): n21 rank7 D7721, n6 rank2 D11, n12 rank4 D153, n15 rank5 D563, n18 rank6 D2069, line rank1 D3. All product D exact Cartesian weight-hist convolution sums match D; hitting direct-sum factor theorem; additive Rphi/R2/RJ/Rfull/HminusL/Ea/target, multiplicative Cfull/Z. **NEW Rφ records vs pre-Phase79 old lattice:** n27 `1.2437452145094976` (old `1.2465732363406032`, **−.0028280218311**); n33 `1.5059860904577556` (old `1.5076336597110167`, **−.0016475692533**); n36 `1.6343827662191286` (old `1.6402974073200598`, **−.0059146411009**); n39 `1.7670465138281695` (old `1.7808284354017636`, **−.0137819215736**); n42 `1.8937956203362791` (old `1.9213594634834674`, **−.0275638431472**); n45 `2.0462862832899296` (old `2.0624548681529604`, **−.0161685848630**; includes line term; lead corrected `.9127`, NOT missing-line `1.8938`); n48b `n21+n21+n6` `2.1906430246776374` (old `2.1951186157620035`, **−.00447559108437**; primary lower n48, beats n48a by `.008133921565943`). **n48a `n24+n24` `2.19877694624358` is WORSE old `2.1951186157620035` by `+.00365833048` → no new record** (lead corrected not3.78759/four n21; it is two n21+two line). **n24 additive `1.09938847312179` within current range `1.0993884731214152–121775`, delta `+3.75e−13` rounding tie/held, no change/new.** All records positive not≤0 above n9 `.429682791149`; finite additive lattice no global proof/Θ; corridor unchanged; α(C7⁴)=108 never upper
+
+**Auditor:** c7-pod-v/c7-v-w4 · tree `tree-6be26c8968d658d3` · timeline solve-phase79 · window03:13–03:18 EST · **9 candidates** `S79-01..08`, `ALL79-01`.
+
+## Exact product table
+| candidate | composition | n | rank | D | Z | Rφ new | Rφ old | Δ new−old | status |
+|---|---|---|---:|---:|---:|---:|---:|---:|---|
+| S79-01 | n21+n6 | 27 | 9 | 84,931 | 14.101930717569086 | 1.2437452145094976 | 1.2465732363406032 | −0.0028280218311 | **NEW n27 record** |
+| S79-02 | n21+n12 | 33 | 11 | 1,181,313 | 25.39064982368501 | 1.5059860904577556 | 1.5076336597110167 | −0.0016475692533 | **NEW n33 record** |
+| S79-03 | n21+n15 | 36 | 12 | 4,346,923 | 34.06994524180484 | 1.6343827662191286 | 1.6402974073200598 | −0.0059146411009 | **NEW n36 record** |
+| S79-04 | n21+n18 | 39 | 13 | 15,974,749 | 45.71608749047432 | 1.7670465138281695 | 1.7808284354017636 | −0.0137819215736 | **NEW n39 record** |
+| S79-05 | n21+n21 | 42 | 14 | 59,613,841 | 61.34323494222287 | 1.8937956203362791 | 1.9213594634834674 | −0.0275638431472 | **NEW n42 record** |
+| S79-06 | n21+n24=n21+n21+line | 45 | 15 | 178,841,523 | 82.31221610906299 | 2.0462862832899296 | 2.0624548681529604 | −0.0161685848630 | **NEW n45 record** |
+| S79-07 | n21+line | 24 | 8 | 23,163 | 10.509473441956604 | 1.09938847312179 | 1.0993884731214152 current | +3.75e−13 | **held/tie, no new** |
+| S79-08a | n24+n24=2n21+2line | 48 | 16 | 536,524,569 | 110.4490320271912 | 2.19877694624358 | 2.1951186157620035 | +0.00365833048 | **WORSE/no record** |
+| S79-08b | n21+n21+n6 | 48 | 16 | 655,752,251 | 110.4490320271912 | 2.1906430246776374 | 2.1951186157620035 | −0.00447559108437 | **NEW primary n48 record** |
+
+Additional additive metrics in clean JSON: n27 R2 `.775533797146247`, RJ `.5620598867401678`, Rfull `−.42000420806011984`, Ea9.265642064456992,target5.456190130131173,Cfull.006498486846214762,HminusL3.8094519343258195; n33 R2`.9376453741756499`,RJ`.6679634347427306`,Rfull`−.6125799994288701`,Ea11.524287390302002,target6.786221902199703,Cfull.002083633774017888,HminusL4.738065488102299; n36 R2`1.0286144552600986`,RJ`.724132708864877`,Rfull`−.7431502941964174`,Ea12.723891873187196,target7.4926241238748705,Cfull.0011714958650082305,HminusL5.231267749312325; n39 R2`1.1245873637016586`,RJ`.7877190933614497`,Rfull`−.8343098663736108`,Ea13.85509393104563,target8.158746715308363,Cfull.0006592308054220345,HminusL5.696347215737267; n42 R2`1.207158014393368`,RJ`.8323377345802072`,Rfull`−.9363506382773332`,Ea14.990501013702227,target8.827345488601793,Cfull.00037409721905782195,HminusL6.163155525100434; n45 R2`1.288409225482021`,RJ`.9135889456688602`,Rfull`−.8550994271886803`,Ea15.754748976813428,target9.27738253560751,Cfull.00021991199630865,HminusL6.477366441205918; n48a R2`1.369660436570674`,RJ`.9948401567575132`,Rfull`−.7738482161000272`,Ea16.518996939924627,target9.727419582613228,Cfull.0001292746474893757,HminusL6.791577357311398; n48b R2`1.379112804342931`,RJ`.9782287540302714`,Rfull`−.8881795271987865`,Ea16.760892571308105,target9.86986287443207,Cfull.00012569108757441393,HminusL6.891029696876036. Hist convolution sums match D for every product.
+
+## Verification
+- Independent factors: full signed MITM/hist/EC + direct brute all nonzero coefficients: n21 823542 bad0; n6 48 bad0; n12 2400 bad0; n15 16806 bad0; n18 117648 bad0; line 6 bad0.
+- Product D exact Cartesian hist convolution sums=D; rank additive block diag; hitting all nonzero product by direct-sum theorem (nonzero factor coefficient hits its block); additive Rphi/R2/RJ/Rfull/HminusL/Ea/target and multiplicative Cfull/Z.
+- Additional n48 compositions per lead correction: n48a=n24+n24=2 n21+2 line, Rφ `2.19877694624358`, worse old pre-Phase79 `2.1951186157620035` by `+.00365833048`; n48b=n21+n27=n21+n21+n6, Rφ `2.1906430246776374`, beats old by `−.00447559108437` and beats n48a by `.008133921565943`, primary n48 record. (Earlier lead arithmetic 3.78759 treated n24 as n21 without line; corrected; earlier n45 1.8938 omitted line; corrected `2.0462862832899296`.)
+- All records remain finite additive tensor constructions, positive, above n9; no Rφ≤0/negative R2 at records; not global optima/all-n proof; no Θ; corridor unchanged `3.2588407547461085<Θ(C7)≤3.3176672073940954`; `α(C7⁴)=108` never upper.
+
+## Verdicts
+- **S79-01..06 VALID NEW Rφ records** n27,n33,n36,n39,n42,n45 with exact old deltas above; factor brute+hist/analytic additivity PASS.
+- **S79-07 VALID current n24 held/tie**: additive `1.09938847312179` in current range, no change/new.
+- **S79-08a REFUTED as improvement/WORSE**: n48a `2.19877694624358` higher than old `2.1951186157620035`; no record.
+- **S79-08b VALID NEW primary n48 record**: `2.1906430246776374`, improves old by `.00447559108437`, beats n48a by `.008133921565943`.
+- **ALL79-01 OPEN global Θ / no complete proof/counterexample; no Rφ≤0.** All new lattice Rφ records valid finite; n48a worse; n24 held; factors/D/hitting/additivity independently verified; no global proof/Θ; α(C7⁴)=108 never upper.
+
+## Coverage
+Polled phase79 dirs03:13–03:18 EST; independent factor/product audit complete; PodE/PodS roots absent at poll; worker outputs present later (S w1/w2/w3/w4/w5). Own independent receipt supersedes absent roots. Later files not audited.

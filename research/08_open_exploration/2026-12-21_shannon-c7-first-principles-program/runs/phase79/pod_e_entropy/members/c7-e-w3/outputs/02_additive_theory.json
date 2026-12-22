@@ -1,0 +1,1371 @@
+{
+ "worker": "c7-pod-e/p79-w3",
+ "phase": 79,
+ "script": "02_additive_theory.py",
+ "theorem": {
+  "statement": "For contiguous block-diagonal K=blockdiag(K_A,K_B): rowspace(C)=C_A x C_B; D(K)=D(K_A) x D(K_B); |D|,rank,n additive; Z,C_full multiplicative; Ea,target,R_phi,R2,R_J,R_full,HminusL additive under ANY coordinate ordering of the factors (contiguous, reversed block, or interleaved); C_full,Z multiplicative. This is order-independent for products; individual factor metrics can still depend on their own internal coordinate order.",
+  "proof_sketch": [
+   "C=rowspace(K)={(c_A,0)}x{(0,c_B)}: a word (c_A,c_B) hits iff c_A hits or c_A=0, and c_B hits or c_B=0; if each factor has bad=0 among nonzero words, only (0,0) is bad.",
+   "K d=0 iff K_A d_A=0 and K_B d_B=0; the ternary cube is a Cartesian product -> D(K)=D_A x D_B exactly; weights add -> W=W_A W_B, Z=Z_A Z_B, p=p_A p_B, C_full=C_full_A C_full_B.",
+   "Ea and target=Ea*ln(1/u) are expectations/additive under a product measure.",
+   "Any coordinate ordering of the product: at a step that adds a coordinate of factor A, the prefix is (prefix_A,prefix_B). Since p=p_A p_B, the conditional distribution of the new A coordinate depends only on prefix_A; its collision C_L and conditional entropy are exactly factor A's value at that depth, and summing over all prefix_B masses gives 1. Hence sum_L E[-ln C_L], sum_L E[phi(C_L)] and sum_L -ln E[C_L] split into the two factor sums (each factor depth counted once); subtract additive target -> R2,R_phi,R_J additive. R_full=-ln C_full - target additive too.",
+   "The interleaving cancels: each factor's conditional-collision sequence is unchanged. A single factor's own metrics do depend on its internal coordinate ordering, so reordering coordinates inside a factor can change its R_phi/R2/RJ; the product then changes by the same additive amount."
+  ],
+  "scope_note": "Exact structural identities; numerical checks below are on actual factor D sets for n<=27. No claim of global optimality or Theta(C7)."
+ },
+ "pairs": {
+  "linexn6": {
+   "pair": [
+    "line",
+    "n6"
+   ],
+   "nA": 3,
+   "nB": 6,
+   "n": 9,
+   "rank": 3,
+   "pivots": [
+    0,
+    3,
+    4
+   ],
+   "is_canonical_rref_and_pivots_concat": true,
+   "D_expected_product": 33,
+   "D_cartesian": 33,
+   "D_product_equals_cartesian_by_construction": true,
+   "weight_hist_matches_convolution": true,
+   "D_mitm_on_product": 33,
+   "D_mitm_equals_cartesian": true,
+   "hitting_brute": {
+    "nonzero": 342,
+    "bad": 0
+   },
+   "direct_float": {
+    "R_phi": 0.44933806729500847,
+    "R2": 0.25320600103821667,
+    "R_J": 0.22714223053871918,
+    "R_full": 0.12942232216720018,
+    "HminusL": 0.8821039061113567,
+    "Ea": 2.5346395207170787,
+    "target": 1.4925544328359936,
+    "Z": 2.4159773526158603,
+    "C_full": 0.1975078882359845
+   },
+   "sum_float": {
+    "R_phi": 0.4493380672950083,
+    "R2": 0.25320600103821606,
+    "R_J": 0.22714223053871613,
+    "R_full": 0.12942232216719934,
+    "HminusL": 0.8821039061113565,
+    "Ea": 2.534639520717079,
+    "target": 1.4925544328359939
+   },
+   "prod_float": {
+    "Z": 2.4159773526158594,
+    "C_full": 0.1975078882359846
+   },
+   "max_abs_diff_additive": 3.0531133177191805e-15,
+   "max_rel_diff_multiplicative": 5.551115123125783e-16,
+   "decimal80_direct": {
+    "R_phi": "0.449338067295008348093444506859782794474793016278061175327149",
+    "R2": "0.253206001038216045414058360562878750929356169118960280208491",
+    "R_J": "0.227142230538717124838864870602808908615322263190634609862894",
+    "R_full": "0.129422322167199636578973176399861122774956198424177856607054",
+    "HminusL": "0.882103906111356573198942658114172963500414408632462322147334",
+    "Ea": "2.53463952071707880483638474732489451897441901955834033747538",
+    "target": "1.49255443283599404344148318850634333648608960094427084531623",
+    "Z": "2.41597735261585996610915302475978177278699040324138041123675",
+    "C_full": "0.197507888235984540831715885318535636917394285556223131244100"
+   },
+   "decimal80_max_abs_diff_additive": {
+    "R_phi": 2.7e-79,
+    "R2": 1.4e-79,
+    "R_J": 1.68e-78,
+    "R_full": 1.4e-79,
+    "HminusL": 4e-80,
+    "Ea": 5e-79,
+    "target": 3e-79
+   },
+   "decimal80_max_abs_diff_multiplicative": {
+    "Z": 1e-79,
+    "C_full": 3e-80
+   },
+   "time_s": 0.021
+  },
+  "n6xn6": {
+   "pair": [
+    "n6",
+    "n6"
+   ],
+   "nA": 6,
+   "nB": 6,
+   "n": 12,
+   "rank": 4,
+   "pivots": [
+    0,
+    1,
+    6,
+    7
+   ],
+   "is_canonical_rref_and_pivots_concat": true,
+   "D_expected_product": 121,
+   "D_cartesian": 121,
+   "D_product_equals_cartesian_by_construction": true,
+   "weight_hist_matches_convolution": true,
+   "D_mitm_on_product": 121,
+   "D_mitm_equals_cartesian": true,
+   "hitting_brute": {
+    "nonzero": 2400,
+    "bad": 0
+   },
+   "direct_float": {
+    "R_phi": 0.5936948086827165,
+    "R2": 0.34390957989912696,
+    "R_J": 0.2917820389001293,
+    "R_full": 0.09634222215709398,
+    "HminusL": 1.176138541481809,
+    "Ea": 3.540783115211757,
+    "target": 2.0850347716605526,
+    "Z": 3.241831803464918,
+    "C_full": 0.11288598027214683
+   },
+   "sum_float": {
+    "R_phi": 0.5936948086827165,
+    "R2": 0.34390957989912696,
+    "R_J": 0.291782038900128,
+    "R_full": 0.09634222215709354,
+    "HminusL": 1.1761385414818086,
+    "Ea": 3.540783115211757,
+    "target": 2.0850347716605526
+   },
+   "prod_float": {
+    "Z": 3.2418318034649176,
+    "C_full": 0.11288598027214683
+   },
+   "max_abs_diff_additive": 1.3322676295501878e-15,
+   "max_rel_diff_multiplicative": 2.220446049250313e-16,
+   "decimal80_direct": {
+    "R_phi": "0.593694808682716048118648651734119265149093044967495378786556",
+    "R2": "0.343909579899126126349893537994977466662392143247368655852585",
+    "R_J": "0.291782038900128285199506558074837782034324331390717315161391",
+    "R_full": "0.0963422221570933086797231696689422103535922018578038086497102",
+    "HminusL": "1.17613854148180876426525687748556395133388587817661642952978",
+    "Ea": "3.54078311521175661953760752359529126829947665272773029762969",
+    "target": "2.08503477166055286328319686074737856253827670254405451339302",
+    "Z": "3.24183180346491760785482259435318373235097865833182730598059",
+    "C_full": "0.112885980272146853590918308642443175550483100975621815275847"
+   },
+   "decimal80_max_abs_diff_additive": {
+    "R_phi": 0.0,
+    "R2": 2e-79,
+    "R_J": 5e-78,
+    "R_full": 1e-79,
+    "HminusL": 5e-79,
+    "Ea": 6e-79,
+    "target": 4e-79
+   },
+   "decimal80_max_abs_diff_multiplicative": {
+    "Z": 8e-79,
+    "C_full": 3e-80
+   },
+   "time_s": 0.029
+  },
+  "linexn12": {
+   "pair": [
+    "line",
+    "n12"
+   ],
+   "nA": 3,
+   "nB": 12,
+   "n": 15,
+   "rank": 5,
+   "pivots": [
+    0,
+    3,
+    4,
+    5,
+    6
+   ],
+   "is_canonical_rref_and_pivots_concat": true,
+   "D_expected_product": 459,
+   "D_cartesian": 459,
+   "D_product_equals_cartesian_by_construction": true,
+   "weight_hist_matches_convolution": true,
+   "D_mitm_on_product": 459,
+   "D_mitm_equals_cartesian": true,
+   "hitting_brute": {
+    "nonzero": 16806,
+    "bad": 0
+   },
+   "direct_float": {
+    "R_phi": 0.7115789432432669,
+    "R2": 0.4153175780676195,
+    "R_J": 0.33304577854129924,
+    "R_full": -0.06315346920154896,
+    "HminusL": 1.4701731768522621,
+    "Ea": 4.793284846562088,
+    "target": 2.8225862049045234,
+    "Z": 4.349988393135243,
+    "C_full": 0.06332768170534311
+   },
+   "sum_float": {
+    "R_phi": 0.711578943243266,
+    "R2": 0.415317578067618,
+    "R_J": 0.33304577854129863,
+    "R_full": -0.06315346920155135,
+    "HminusL": 1.4701731768522621,
+    "Ea": 4.793284846562089,
+    "target": 2.8225862049045243
+   },
+   "prod_float": {
+    "Z": 4.349988393135242,
+    "C_full": 0.06332768170534321
+   },
+   "max_abs_diff_additive": 2.3869795029440866e-15,
+   "max_rel_diff_multiplicative": 1.5543122344752192e-15,
+   "decimal80_direct": {
+    "R_phi": "0.711578943243265529697192771181664066192963875946136231350154",
+    "R2": "0.415317578067618067067206656911405932007681459770262334768006",
+    "R_J": "0.333045778541300552280745909669253911608976103019994575651834",
+    "R_full": "-0.0631534692015508999461845056566868021025158681333438465055249",
+    "HminusL": "1.47017317685226095533157109685695493916735734772077053691222",
+    "Ea": "4.79328484656208812889828603819967903204548956624678288381215",
+    "target": "2.82258620490452442635525154550047866528808056808989769788985",
+    "Z": "4.34998839313524180696937357932033202379782053539197250499464",
+    "C_full": "0.0633276817053431754220386677232521133564740711385441591157004"
+   },
+   "decimal80_max_abs_diff_additive": {
+    "R_phi": 1.33e-78,
+    "R2": 1.26e-78,
+    "R_J": 4.92e-78,
+    "R_full": 2.6e-79,
+    "HminusL": 1.5e-78,
+    "Ea": 1.9e-78,
+    "target": 1.1e-78
+   },
+   "decimal80_max_abs_diff_multiplicative": {
+    "Z": 1e-79,
+    "C_full": 5.2e-80
+   },
+   "time_s": 0.169
+  },
+  "n6xn12": {
+   "pair": [
+    "n6",
+    "n12"
+   ],
+   "nA": 6,
+   "nB": 12,
+   "n": 18,
+   "rank": 6,
+   "pivots": [
+    0,
+    1,
+    6,
+    7,
+    8,
+    9
+   ],
+   "is_canonical_rref_and_pivots_concat": true,
+   "D_expected_product": 1683,
+   "D_cartesian": 1683,
+   "D_product_equals_cartesian_by_construction": true,
+   "weight_hist_matches_convolution": true,
+   "D_mitm_on_product": 1683,
+   "D_mitm_equals_cartesian": true,
+   "hitting_brute": {
+    "nonzero": 117648,
+    "bad": 0
+   },
+   "direct_float": {
+    "R_phi": 0.855935684630972,
+    "R2": 0.5060211569285249,
+    "R_J": 0.3976855869026963,
+    "R_full": -0.09623356921165716,
+    "HminusL": 1.764207812222712,
+    "Ea": 5.799428441056772,
+    "target": 3.415066543729086,
+    "Z": 5.83694656835274,
+    "C_full": 0.03619504765869742
+   },
+   "sum_float": {
+    "R_phi": 0.8559356846309742,
+    "R2": 0.5060211569285289,
+    "R_J": 0.3976855869027105,
+    "R_full": -0.09623356921165716,
+    "HminusL": 1.7642078122227143,
+    "Ea": 5.799428441056767,
+    "target": 3.415066543729083
+   },
+   "prod_float": {
+    "Z": 5.83694656835274,
+    "C_full": 0.03619504765869753
+   },
+   "max_abs_diff_additive": 1.4210854715202004e-14,
+   "max_rel_diff_multiplicative": 3.1086244689504383e-15,
+   "decimal80_direct": {
+    "R_phi": "0.855935684630973229722396916056000536867263904635570434809562",
+    "R2": "0.506021156928528148003041834343504647740717433898670710412100",
+    "R_J": "0.397685586902711712641387597141282785027978171220077280950331",
+    "R_full": "-0.0962335692116572278454345123876057145238798646997178944628686",
+    "HminusL": "1.76420781222271314639788531622834592700082881726492464429467",
+    "Ea": "5.79942844105676594359950881447007578137054719941617284396645",
+    "target": "3.41506654372908324619696521774151389134026766968968136596664",
+    "Z": "5.83694656835273936462568603329982311927818457327128572823083",
+    "C_full": "0.0361950476586975261110849650595942617074962535589176332485943"
+   },
+   "decimal80_max_abs_diff_additive": {
+    "R_phi": 3e-79,
+    "R2": 2e-79,
+    "R_J": 2.5e-78,
+    "R_full": 5.4e-78,
+    "HminusL": 6e-79,
+    "Ea": 1e-79,
+    "target": 0.0
+   },
+   "decimal80_max_abs_diff_multiplicative": {
+    "Z": 3e-79,
+    "C_full": 1.96e-79
+   },
+   "time_s": 0.34
+  },
+  "linexn15": {
+   "pair": [
+    "line",
+    "n15"
+   ],
+   "nA": 3,
+   "nB": 15,
+   "n": 18,
+   "rank": 6,
+   "pivots": [
+    0,
+    3,
+    4,
+    5,
+    8,
+    12
+   ],
+   "is_canonical_rref_and_pivots_concat": true,
+   "D_expected_product": 1689,
+   "D_cartesian": 1689,
+   "D_product_equals_cartesian_by_construction": true,
+   "weight_hist_matches_convolution": true,
+   "D_mitm_on_product": 1689,
+   "D_mitm_equals_cartesian": true,
+   "hitting_brute": {
+    "nonzero": 117648,
+    "bad": 0
+   },
+   "direct_float": {
+    "R_phi": 0.8399756190046359,
+    "R2": 0.5062866591520665,
+    "R_J": 0.38921505266342926,
+    "R_full": -0.1937237639690994,
+    "HminusL": 1.7642078122227138,
+    "Ea": 5.992889329447285,
+    "target": 3.5289884265796934,
+    "Z": 5.836946568352741,
+    "C_full": 0.035605161609234846
+   },
+   "sum_float": {
+    "R_phi": 0.8399756190046368,
+    "R2": 0.5062866591520667,
+    "R_J": 0.3892150526634402,
+    "R_full": -0.19372376396909868,
+    "HminusL": 1.7642078122227134,
+    "Ea": 5.992889329447284,
+    "target": 3.528988426579692
+   },
+   "prod_float": {
+    "Z": 5.836946568352739,
+    "C_full": 0.035605161609234874
+   },
+   "max_abs_diff_additive": 1.0935696792557792e-14,
+   "max_rel_diff_multiplicative": 7.771561172376096e-16,
+   "decimal80_direct": {
+    "R_phi": "0.839975619004636643425494162141596622596040592326133229646758",
+    "R2": "0.506286659152067319499440228893405139312737734640160536543580",
+    "R_J": "0.389215052663445465547701837768152475573734298587366189134600",
+    "R_full": "-0.193723763969098375619458246724312750076064041647984428328955",
+    "HminusL": "1.76420781222271314639788531622834592700082881726492464429467",
+    "Ea": "5.99288932944728151740945442536160976260733195632010858480998",
+    "target": "3.52898842657969174187338435545076663311726157210697151207064",
+    "Z": "5.83694656835273936462568603329982311927818457327128572823083",
+    "C_full": "0.0356051616092348736233540650810375701294442687694530232620747"
+   },
+   "decimal80_max_abs_diff_additive": {
+    "R_phi": 8.3e-79,
+    "R2": 3.4e-79,
+    "R_J": 2.68e-78,
+    "R_full": 4.94e-78,
+    "HminusL": 2e-79,
+    "Ea": 5e-79,
+    "target": 3e-79
+   },
+   "decimal80_max_abs_diff_multiplicative": {
+    "Z": 2e-79,
+    "C_full": 1.63e-79
+   },
+   "time_s": 0.493
+  },
+  "linexn18": {
+   "pair": [
+    "line",
+    "n18"
+   ],
+   "nA": 3,
+   "nB": 18,
+   "n": 21,
+   "rank": 7,
+   "pivots": [
+    0,
+    3,
+    4,
+    5,
+    6,
+    8,
+    12
+   ],
+   "is_canonical_rref_and_pivots_concat": true,
+   "D_expected_product": 6207,
+   "D_cartesian": 6207,
+   "D_product_equals_cartesian_by_construction": true,
+   "weight_hist_matches_convolution": true,
+   "D_mitm_on_product": 6207,
+   "D_mitm_equals_cartesian": true,
+   "hitting_brute": {
+    "nonzero": 823542,
+    "bad": 0
+   },
+   "direct_float": {
+    "R_phi": 0.9726393666137003,
+    "R2": 0.6022595675936504,
+    "R_J": 0.4528014371601454,
+    "R_full": -0.28488333614628303,
+    "HminusL": 2.0582424475931926,
+    "Ea": 7.124091387305698,
+    "target": 4.195111018013172,
+    "Z": 7.832192218161072,
+    "C_full": 0.020035938722389575
+   },
+   "sum_float": {
+    "R_phi": 0.9726393666136759,
+    "R2": 0.6022595675936204,
+    "R_J": 0.45280143716020743,
+    "R_full": -0.2848833361462921,
+    "HminusL": 2.0582424475931633,
+    "Ea": 7.124091387305723,
+    "target": 4.195111018013187
+   },
+   "prod_float": {
+    "Z": 7.8321922181610715,
+    "C_full": 0.02003593872238945
+   },
+   "max_abs_diff_additive": 6.200595592531499e-14,
+   "max_rel_diff_multiplicative": 6.217248937900877e-15,
+   "decimal80_direct": {
+    "R_phi": "0.972639366613678489891888070566104040046654228573860533380319",
+    "R2": "0.602259567593624873056207582478115411071384964887474165478093",
+    "R_J": "0.452801437160229240846580921144384995760173104738643165296772",
+    "R_full": "-0.284883336146291788626280169379802754860416113044931386272217",
+    "HminusL": "2.05824244759316533746419953559973691483430028680907875167711",
+    "Ea": "7.12409138730571514763092292051163224951933401639043245490060",
+    "target": "4.19511101801318337066470726888329636572132850980643163895951",
+    "Z": "7.83219221816107049173674727921210151187119907629916824495647",
+    "C_full": "0.0200359387223895227265544060926748106423485448038293561393427"
+   },
+   "decimal80_max_abs_diff_additive": {
+    "R_phi": 4.83e-78,
+    "R2": 3.04e-78,
+    "R_J": 1.0758e-76,
+    "R_full": 1.004e-77,
+    "HminusL": 1.4e-77,
+    "Ea": 1.62e-77,
+    "target": 9.5e-78
+   },
+   "decimal80_max_abs_diff_multiplicative": {
+    "Z": 3.94e-77,
+    "C_full": 1.1e-80
+   },
+   "time_s": 2.222
+  },
+  "n6xn18": {
+   "pair": [
+    "n6",
+    "n18"
+   ],
+   "nA": 6,
+   "nB": 18,
+   "n": 24,
+   "rank": 8,
+   "pivots": [
+    0,
+    1,
+    6,
+    7,
+    8,
+    9,
+    11,
+    15
+   ],
+   "is_canonical_rref_and_pivots_concat": true,
+   "D_expected_product": 22759,
+   "D_cartesian": 22759,
+   "D_product_equals_cartesian_by_construction": true,
+   "weight_hist_matches_convolution": true,
+   "D_mitm_on_product": 22759,
+   "D_mitm_equals_cartesian": true,
+   "hitting_structural": {
+    "bad_incl_zero_product": 1,
+    "nonzero_bad_expected": 0
+   },
+   "direct_float": {
+    "R_phi": 1.1169961080014543,
+    "R2": 0.6929631464546384,
+    "R_J": 0.5174412455216961,
+    "R_full": -0.3179634361563082,
+    "HminusL": 2.352277082963691,
+    "Ea": 8.130234981800246,
+    "target": 4.7875913568376545,
+    "Z": 10.509473441956601,
+    "C_full": 0.011451575952486553
+   },
+   "sum_float": {
+    "R_phi": 1.1169961080013842,
+    "R2": 0.6929631464545314,
+    "R_J": 0.5174412455216193,
+    "R_full": -0.3179634361563979,
+    "HminusL": 2.3522770829636155,
+    "Ea": 8.1302349818004,
+    "target": 4.787591356837746
+   },
+   "prod_float": {
+    "Z": 10.509473441956603,
+    "C_full": 0.01145157595248653
+   },
+   "max_abs_diff_additive": 1.545430450278218e-13,
+   "max_rel_diff_multiplicative": 2.220446049250313e-15,
+   "decimal80_direct": null,
+   "time_s": 0.715
+  },
+  "n12xn12": {
+   "pair": [
+    "n12",
+    "n12"
+   ],
+   "nA": 12,
+   "nB": 12,
+   "n": 24,
+   "rank": 8,
+   "pivots": [
+    0,
+    1,
+    2,
+    3,
+    12,
+    13,
+    14,
+    15
+   ],
+   "is_canonical_rref_and_pivots_concat": true,
+   "D_expected_product": 23409,
+   "D_cartesian": 23409,
+   "D_product_equals_cartesian_by_construction": true,
+   "weight_hist_matches_convolution": true,
+   "D_mitm_on_product": 23409,
+   "D_mitm_equals_cartesian": true,
+   "hitting_structural": {
+    "bad_incl_zero_product": 1,
+    "nonzero_bad_expected": 0
+   },
+   "direct_float": {
+    "R_phi": 1.1181765605792906,
+    "R2": 0.6681327339580303,
+    "R_J": 0.5035891349054316,
+    "R_full": -0.2888093605803199,
+    "HminusL": 2.352277082963689,
+    "Ea": 8.058073766901636,
+    "target": 4.74509831579753,
+    "Z": 10.509473441956603,
+    "C_full": 0.011605351451588761
+   },
+   "sum_float": {
+    "R_phi": 1.118176560579232,
+    "R2": 0.6681327339579308,
+    "R_J": 0.503589134905293,
+    "R_full": -0.28880936058040785,
+    "HminusL": 2.35227708296362,
+    "Ea": 8.058073766901776,
+    "target": 4.745098315797613
+   },
+   "prod_float": {
+    "Z": 10.509473441956603,
+    "C_full": 0.011605351451588811
+   },
+   "max_abs_diff_additive": 1.4033219031261979e-13,
+   "max_rel_diff_multiplicative": 4.3298697960381105e-15,
+   "decimal80_direct": null,
+   "time_s": 0.761
+  },
+  "n12xn15": {
+   "pair": [
+    "n12",
+    "n15"
+   ],
+   "nA": 12,
+   "nB": 15,
+   "n": 27,
+   "rank": 9,
+   "pivots": [
+    0,
+    1,
+    2,
+    3,
+    12,
+    13,
+    14,
+    17,
+    21
+   ],
+   "is_canonical_rref_and_pivots_concat": true,
+   "D_expected_product": 86139,
+   "D_cartesian": 86139,
+   "D_product_equals_cartesian_by_construction": true,
+   "weight_hist_matches_convolution": true,
+   "D_mitm_on_product": null,
+   "D_mitm_equals_cartesian": null,
+   "hitting_structural": {
+    "bad_incl_zero_product": 1,
+    "nonzero_bad_expected": 0
+   },
+   "direct_float": {
+    "R_phi": 1.246573236340618,
+    "R2": 0.7591018150425128,
+    "R_J": 0.5597584090280794,
+    "R_full": -0.41937965534771404,
+    "HminusL": 2.6463117183340916,
+    "Ea": 9.257678249786647,
+    "target": 5.45150053747259,
+    "Z": 14.101930717569083,
+    "C_full": 0.006524957219946731
+   },
+   "sum_float": {
+    "R_phi": 1.2465732363406028,
+    "R2": 0.7591018150423796,
+    "R_J": 0.5597584090274346,
+    "R_full": -0.4193796553479552,
+    "HminusL": 2.646311718334071,
+    "Ea": 9.25767824978697,
+    "target": 5.451500537472781
+   },
+   "prod_float": {
+    "Z": 14.101930717569084,
+    "C_full": 0.006524957219947055
+   },
+   "max_abs_diff_additive": 6.448175327022909e-13,
+   "max_rel_diff_multiplicative": 4.973799150320701e-14,
+   "decimal80_direct": null,
+   "old_n27_record_reproduced_Rphi": 1.246573236340618,
+   "old_n27_record_value": 1.2465732363406032,
+   "time_s": 0.175
+  }
+ },
+ "order_sensitivity_demo": {
+  "n6xn6": {
+   "sum_metrics": {
+    "R_phi": 0.5936948086827165,
+    "R2": 0.34390957989912696,
+    "R_J": 0.291782038900128,
+    "R_full": 0.09634222215709354,
+    "HminusL": 1.1761385414818086,
+    "Ea": 3.540783115211757,
+    "target": 2.0850347716605526
+   },
+   "interleaved_order": [
+    0,
+    6,
+    1,
+    7,
+    2,
+    8,
+    3,
+    9,
+    4,
+    10,
+    5,
+    11
+   ],
+   "reversed_contiguous": {
+    "R_phi": 0.593694808682717,
+    "R2": 0.34390957989912696,
+    "R_J": 0.2917820389001293,
+    "R_full": 0.09634222215709398,
+    "HminusL": 1.176138541481809,
+    "Ea": 3.540783115211757,
+    "target": 2.0850347716605526,
+    "Z": 3.241831803464918,
+    "C_full": 0.11288598027214683
+   },
+   "interleaved": {
+    "R_phi": 0.5936948086827165,
+    "R2": 0.34390957989912696,
+    "R_J": 0.29178203890013155,
+    "R_full": 0.09634222215709398,
+    "HminusL": 1.1761385414818095,
+    "Ea": 3.540783115211757,
+    "target": 2.0850347716605526,
+    "Z": 3.241831803464918,
+    "C_full": 0.11288598027214683
+   },
+   "reversed_minus_sum": {
+    "R_phi": 4.440892098500626e-16,
+    "R2": 0.0,
+    "R_J": 1.3322676295501878e-15,
+    "R_full": 4.440892098500626e-16,
+    "HminusL": 4.440892098500626e-16,
+    "Ea": 0.0,
+    "target": 0.0
+   },
+   "interleaved_minus_sum": {
+    "R_phi": 0.0,
+    "R2": 0.0,
+    "R_J": 3.552713678800501e-15,
+    "R_full": 4.440892098500626e-16,
+    "HminusL": 8.881784197001252e-16,
+    "Ea": 0.0,
+    "target": 0.0
+   }
+  },
+  "n6xn12_interleaved": {
+   "order": [
+    0,
+    6,
+    1,
+    7,
+    2,
+    8,
+    3,
+    9,
+    4,
+    10,
+    5,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "minus_sum": {
+    "R_phi": -2.220446049250313e-15,
+    "R2": -3.9968028886505635e-15,
+    "R_J": -1.687538997430238e-14,
+    "R_full": 0.0,
+    "HminusL": -3.1086244689504383e-15,
+    "Ea": 5.329070518200751e-15,
+    "target": 3.1086244689504383e-15
+   }
+  },
+  "n21_factor_order": {
+   "identity": {
+    "R_phi": 0.9468978101681422,
+    "R2": 0.6035790071966955,
+    "R_J": 0.41616886729181246,
+    "R_full": -0.4681753191386564,
+    "HminusL": 2.0582424475931846,
+    "Ea": 7.495250506851095,
+    "target": 4.413672744300885,
+    "Z": 7.832192218161072,
+    "C_full": 0.01934159298139176
+   },
+   "reversed": {
+    "R_phi": 1.586714952196533,
+    "R2": 1.0948529439277017,
+    "R_J": 0.7976287885896598,
+    "R_full": -0.4681753191386564,
+    "HminusL": 2.0582424475931704,
+    "Ea": 7.495250506851095,
+    "target": 4.413672744300885,
+    "Z": 7.832192218161072,
+    "C_full": 0.01934159298139176
+   },
+   "reversed_minus_identity": {
+    "R_phi": 0.6398171420283907,
+    "R2": 0.49127393673100617,
+    "R_J": 0.38145992129784734,
+    "R_full": 0.0
+   }
+  },
+  "n6rev_x_n6": {
+   "sum": {
+    "R_phi": 0.7731009288350086,
+    "R2": 0.48243717890219817,
+    "R_J": 0.3740972555773283,
+    "R_full": 0.09634222215709354,
+    "HminusL": 1.1761385414818089,
+    "Ea": 3.540783115211757,
+    "target": 2.0850347716605526
+   },
+   "direct": {
+    "R_phi": 0.7731009288350088,
+    "R2": 0.48243717890219884,
+    "R_J": 0.3740972555773294,
+    "R_full": 0.09634222215709398,
+    "HminusL": 1.176138541481809,
+    "Ea": 3.540783115211757,
+    "target": 2.0850347716605526
+   },
+   "minus_sum": {
+    "R_phi": 2.220446049250313e-16,
+    "R2": 6.661338147750939e-16,
+    "R_J": 1.1102230246251565e-15,
+    "R_full": 4.440892098500626e-16,
+    "HminusL": 2.220446049250313e-16,
+    "Ea": 0.0,
+    "target": 0.0
+   }
+  },
+  "note": "Order sensitivity is a property of an individual factor's internal coordinate order, not of interleaving factors in a product; additive identities hold for any interleaving and any fixed internal factor orders."
+ },
+ "checks": [
+  {
+   "check": "linexn6: block-diag is canonical RREF with concatenated pivots",
+   "ok": true,
+   "detail": [
+    0,
+    3,
+    4
+   ]
+  },
+  {
+   "check": "linexn6: |D| multiplicative",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "linexn6: weight histogram convolution",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "linexn6: product MITM D == Cartesian D",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "linexn6: product hitting brute bad==0",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "linexn6: float additive diffs <= 2e-12",
+   "ok": true,
+   "detail": 3.0531133177191805e-15
+  },
+  {
+   "check": "linexn6: float multiplicative rel diffs <= 2e-12",
+   "ok": true,
+   "detail": 5.551115123125783e-16
+  },
+  {
+   "check": "linexn6: Decimal80 additive identity <= 1e-60",
+   "ok": true,
+   "detail": {
+    "R_phi": "2.7E-79",
+    "R2": "1.4E-79",
+    "R_J": "1.68E-78",
+    "R_full": "1.4E-79",
+    "HminusL": "4E-80",
+    "Ea": "5E-79",
+    "target": "3E-79"
+   }
+  },
+  {
+   "check": "linexn6: Decimal80 multiplicative identity <= 1e-60",
+   "ok": true,
+   "detail": {
+    "Z": "1E-79",
+    "C_full": "3E-80"
+   }
+  },
+  {
+   "check": "n6xn6: block-diag is canonical RREF with concatenated pivots",
+   "ok": true,
+   "detail": [
+    0,
+    1,
+    6,
+    7
+   ]
+  },
+  {
+   "check": "n6xn6: |D| multiplicative",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "n6xn6: weight histogram convolution",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "n6xn6: product MITM D == Cartesian D",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "n6xn6: product hitting brute bad==0",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "n6xn6: float additive diffs <= 2e-12",
+   "ok": true,
+   "detail": 1.3322676295501878e-15
+  },
+  {
+   "check": "n6xn6: float multiplicative rel diffs <= 2e-12",
+   "ok": true,
+   "detail": 2.220446049250313e-16
+  },
+  {
+   "check": "n6xn6: Decimal80 additive identity <= 1e-60",
+   "ok": true,
+   "detail": {
+    "R_phi": "0E-79",
+    "R2": "2E-79",
+    "R_J": "5.0E-78",
+    "R_full": "1E-79",
+    "HminusL": "5E-79",
+    "Ea": "6E-79",
+    "target": "4E-79"
+   }
+  },
+  {
+   "check": "n6xn6: Decimal80 multiplicative identity <= 1e-60",
+   "ok": true,
+   "detail": {
+    "Z": "8E-79",
+    "C_full": "3E-80"
+   }
+  },
+  {
+   "check": "linexn12: block-diag is canonical RREF with concatenated pivots",
+   "ok": true,
+   "detail": [
+    0,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "check": "linexn12: |D| multiplicative",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "linexn12: weight histogram convolution",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "linexn12: product MITM D == Cartesian D",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "linexn12: product hitting brute bad==0",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "linexn12: float additive diffs <= 2e-12",
+   "ok": true,
+   "detail": 2.3869795029440866e-15
+  },
+  {
+   "check": "linexn12: float multiplicative rel diffs <= 2e-12",
+   "ok": true,
+   "detail": 1.5543122344752192e-15
+  },
+  {
+   "check": "linexn12: Decimal80 additive identity <= 1e-60",
+   "ok": true,
+   "detail": {
+    "R_phi": "1.33E-78",
+    "R2": "1.26E-78",
+    "R_J": "4.92E-78",
+    "R_full": "2.6E-79",
+    "HminusL": "1.5E-78",
+    "Ea": "1.9E-78",
+    "target": "1.1E-78"
+   }
+  },
+  {
+   "check": "linexn12: Decimal80 multiplicative identity <= 1e-60",
+   "ok": true,
+   "detail": {
+    "Z": "1E-79",
+    "C_full": "5.2E-80"
+   }
+  },
+  {
+   "check": "n6xn12: block-diag is canonical RREF with concatenated pivots",
+   "ok": true,
+   "detail": [
+    0,
+    1,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "check": "n6xn12: |D| multiplicative",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "n6xn12: weight histogram convolution",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "n6xn12: product MITM D == Cartesian D",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "n6xn12: product hitting brute bad==0",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "n6xn12: float additive diffs <= 2e-12",
+   "ok": true,
+   "detail": 1.4210854715202004e-14
+  },
+  {
+   "check": "n6xn12: float multiplicative rel diffs <= 2e-12",
+   "ok": true,
+   "detail": 3.1086244689504383e-15
+  },
+  {
+   "check": "n6xn12: Decimal80 additive identity <= 1e-60",
+   "ok": true,
+   "detail": {
+    "R_phi": "3E-79",
+    "R2": "2E-79",
+    "R_J": "2.5E-78",
+    "R_full": "5.4E-78",
+    "HminusL": "6E-79",
+    "Ea": "1E-79",
+    "target": "0E-79"
+   }
+  },
+  {
+   "check": "n6xn12: Decimal80 multiplicative identity <= 1e-60",
+   "ok": true,
+   "detail": {
+    "Z": "3E-79",
+    "C_full": "1.96E-79"
+   }
+  },
+  {
+   "check": "linexn15: block-diag is canonical RREF with concatenated pivots",
+   "ok": true,
+   "detail": [
+    0,
+    3,
+    4,
+    5,
+    8,
+    12
+   ]
+  },
+  {
+   "check": "linexn15: |D| multiplicative",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "linexn15: weight histogram convolution",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "linexn15: product MITM D == Cartesian D",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "linexn15: product hitting brute bad==0",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "linexn15: float additive diffs <= 2e-12",
+   "ok": true,
+   "detail": 1.0935696792557792e-14
+  },
+  {
+   "check": "linexn15: float multiplicative rel diffs <= 2e-12",
+   "ok": true,
+   "detail": 7.771561172376096e-16
+  },
+  {
+   "check": "linexn15: Decimal80 additive identity <= 1e-60",
+   "ok": true,
+   "detail": {
+    "R_phi": "8.3E-79",
+    "R2": "3.4E-79",
+    "R_J": "2.68E-78",
+    "R_full": "4.94E-78",
+    "HminusL": "2E-79",
+    "Ea": "5E-79",
+    "target": "3E-79"
+   }
+  },
+  {
+   "check": "linexn15: Decimal80 multiplicative identity <= 1e-60",
+   "ok": true,
+   "detail": {
+    "Z": "2E-79",
+    "C_full": "1.63E-79"
+   }
+  },
+  {
+   "check": "linexn18: block-diag is canonical RREF with concatenated pivots",
+   "ok": true,
+   "detail": [
+    0,
+    3,
+    4,
+    5,
+    6,
+    8,
+    12
+   ]
+  },
+  {
+   "check": "linexn18: |D| multiplicative",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "linexn18: weight histogram convolution",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "linexn18: product MITM D == Cartesian D",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "linexn18: product hitting brute bad==0",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "linexn18: float additive diffs <= 2e-12",
+   "ok": true,
+   "detail": 6.200595592531499e-14
+  },
+  {
+   "check": "linexn18: float multiplicative rel diffs <= 2e-12",
+   "ok": true,
+   "detail": 6.217248937900877e-15
+  },
+  {
+   "check": "linexn18: Decimal80 additive identity <= 1e-60",
+   "ok": true,
+   "detail": {
+    "R_phi": "4.83E-78",
+    "R2": "3.04E-78",
+    "R_J": "1.0758E-76",
+    "R_full": "1.004E-77",
+    "HminusL": "1.40E-77",
+    "Ea": "1.62E-77",
+    "target": "9.5E-78"
+   }
+  },
+  {
+   "check": "linexn18: Decimal80 multiplicative identity <= 1e-60",
+   "ok": true,
+   "detail": {
+    "Z": "3.94E-77",
+    "C_full": "1.1E-80"
+   }
+  },
+  {
+   "check": "n6xn18: block-diag is canonical RREF with concatenated pivots",
+   "ok": true,
+   "detail": [
+    0,
+    1,
+    6,
+    7,
+    8,
+    9,
+    11,
+    15
+   ]
+  },
+  {
+   "check": "n6xn18: |D| multiplicative",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "n6xn18: weight histogram convolution",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "n6xn18: product MITM D == Cartesian D",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "n6xn18: structural product bad count == 0",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "n6xn18: float additive diffs <= 2e-12",
+   "ok": true,
+   "detail": 1.545430450278218e-13
+  },
+  {
+   "check": "n6xn18: float multiplicative rel diffs <= 2e-12",
+   "ok": true,
+   "detail": 2.220446049250313e-15
+  },
+  {
+   "check": "n12xn12: block-diag is canonical RREF with concatenated pivots",
+   "ok": true,
+   "detail": [
+    0,
+    1,
+    2,
+    3,
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "check": "n12xn12: |D| multiplicative",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "n12xn12: weight histogram convolution",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "n12xn12: product MITM D == Cartesian D",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "n12xn12: structural product bad count == 0",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "n12xn12: float additive diffs <= 2e-12",
+   "ok": true,
+   "detail": 1.4033219031261979e-13
+  },
+  {
+   "check": "n12xn12: float multiplicative rel diffs <= 2e-12",
+   "ok": true,
+   "detail": 4.3298697960381105e-15
+  },
+  {
+   "check": "n12xn15: block-diag is canonical RREF with concatenated pivots",
+   "ok": true,
+   "detail": [
+    0,
+    1,
+    2,
+    3,
+    12,
+    13,
+    14,
+    17,
+    21
+   ]
+  },
+  {
+   "check": "n12xn15: |D| multiplicative",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "n12xn15: weight histogram convolution",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "n12xn15: structural product bad count == 0",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "n12xn15: float additive diffs <= 2e-12",
+   "ok": true,
+   "detail": 6.448175327022909e-13
+  },
+  {
+   "check": "n12xn15: float multiplicative rel diffs <= 2e-12",
+   "ok": true,
+   "detail": 4.973799150320701e-14
+  },
+  {
+   "check": "n12xn15 direct product reproduces old reported n27 Rphi (1e-12)",
+   "ok": true,
+   "detail": 1.246573236340618
+  },
+  {
+   "check": "n6 x n6 reversed contiguous order: additive/multiplicative (<=2e-12)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "n6 x n6 interleaved order: additive/multiplicative (<=2e-12)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "n6 x n12 interleaved order: additive (<=2e-12)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "n21 single-factor metrics change under internal coordinate reversal (Rphi > 1e-6)",
+   "ok": true,
+   "detail": 0.6398171420283907
+  },
+  {
+   "check": "n6(reversed internal order) x n6: still additive (<=2e-12)",
+   "ok": true,
+   "detail": null
+  }
+ ],
+ "timings": {
+  "total_s": 5.094
+ },
+ "all_checks_ok": true,
+ "n_checks": 80,
+ "n_checks_failed": 0,
+ "failed_checks": []
+}
