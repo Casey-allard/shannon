@@ -52,7 +52,8 @@ def reclassify(raw):
         claims = dict(r["claim_checks"])
         if r.get("stats_float_direct"):
             for k in p79.NUM_KEYS:
-                claims[f"direct_float_{k}_agrees_additive"] = bool(
+                kk = {"R_phi": "Rphi"}.get(k, k)
+                claims[f"direct_float_{kk}_agrees_additive"] = bool(
                     abs(r["stats_float_direct"][k] - float(Decimal(r["stats_decimal100_additive"][k]))) <= TOL_FINAL)
         raw_cs["claim_checks"] = bool(all(claims.values()))
         r["final_claim_checks"] = claims
@@ -161,7 +162,8 @@ def peer_audit(products):
             chk["improvement_label_expected"] = expected_improves
             chk["improvement_label_agrees"] = bool(pr.get("peer_improves") == expected_improves)
             pr["checks"] = chk
-            pr["verdict"] = "PASS" if all(v for k, v in chk.items() if isinstance(v, bool)) else "FAIL"
+            pr["verdict"] = "PASS" if all(v for k, v in chk.items()
+                                           if isinstance(v, bool) and k != "improvement_label_expected") else "FAIL"
         rec["all_product_claims_agree"] = bool(all(p.get("verdict") == "PASS" for p in rec["product_checks"].values()))
         rec["status"] = "PASS" if rec["all_product_claims_agree"] else "PARTIAL/FAIL"
         out["peers"][peer] = rec
