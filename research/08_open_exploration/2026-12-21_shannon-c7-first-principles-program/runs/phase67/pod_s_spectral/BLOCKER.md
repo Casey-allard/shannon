@@ -1,0 +1,107 @@
+# Pod S — Phase 67 BLOCKER/HEADLINE (timeline solve-phase67, tree-6be26c8968d658d3)
+
+**LATE ADDENDUM (supersedes statements below that n18 propagation was unverified / old n18 best):** w4 completed after first wrap and independently constructed n18=n15new(D451)⊕L3: rank6,hitting all117648 nonzero bad0,D1353,Z5.83694656835274, identity Rphi .8524979341702843,R2 .5069913582508887,RJ .4119616584106236,Rfull−.08102807569930182. **w4 then found a genuine further n18 ordered record by perm [1,2,0,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17] on K18 identity: Rphi .8524971950493065 (w5 independent .8524971950492914 diff1.5e−14), R2 .5069829058406499 (w5 .5069829058406268 diff2.3e−14), RJ .41193354391894355, Rfull−.08102807569930359,D1353,rank6,hitting117648 bad0.** Ordered K18 rows: [[0,0,1,0,0,2,0,0,0,0,0,4,2,0,0,0,0,0],[1,0,0,0,0,0,3,5,6,2,0,0,0,1,0,0,0,0],[0,1,0,0,0,0,0,0,2,0,0,0,0,3,0,0,0,0],[0,0,0,1,0,0,0,5,0,0,4,0,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,2,5,0,0,3,2,2,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,3]]. **NEW n18 RECORD .8524971950493065 (w5 .8524971950492914) beats identity n18 .8524979341702665 by ~.000000739120975 and Phase66 n18 .8544368358573374 by .001939640808; still above n9 .429682791149; Rphi positive/no≤0. w5 independently verified ordered record rank6,hitting117648 bad0,D1353,Z5.83694656835274.** w4 also independently validated w1 n15 D451: Rphi .700007271216625,R2 .4257401471622262,RJ .3307104473219753,Rfull−.1622792867879559; local K15 single-entry450 tried217 hitting no improvement. w4 docs now present; w5 pass:true,audit_complete:true. **Best verified n15=.7000072712166161(w1)/.625(w4),D451; best verified n18=.8524971950493065(w4)/.8524971950492914(w5),D1353.** w2/w3 guidance remain on old D539/D1617 not updated for these latest records. No n18 further edits/DP beyond w4 order search300 random+700 swaps; no global proof.
+
+
+**NEW n15 Rphi RECORD .7000072712166161 (w1 raw .7000072712166232), D451,
+found by w1 deep anneal, independently verified by w5. Beats old n15 D539
+.7019461729036869 by .00193890168707; beats Phase63 product .7115789432432673
+by .011571672027. Still above n9 .429682791149; Rphi positive/no Rphi≤0.
+PREDICTED n18=n15new(D451)⊕L3 additive .8524979341702665,D1353 would beat
+Phase66 n18 .8544368358573374 by .00193890168707, but is NOT independently
+product-verified in Phase67—prediction only. Best verified n18 remains
+.8544368358573374. w2/w4 old-record searches no lower.**
+
+NEW n15 record K15 rows RREF identity (w1 state b):
+[[1,0,0,0,0,2,0,0,0,0,0,4,2,0,0],
+ [0,1,0,0,0,0,3,5,6,2,0,0,0,1,0],
+ [0,0,1,0,0,0,0,0,2,0,0,0,0,3,0],
+ [0,0,0,1,0,0,0,5,0,0,4,0,0,0,0],
+ [0,0,0,0,1,0,0,0,2,5,0,0,3,2,2]]
+**rank5; hitting all16806 nonzero bad0; D451,Z4.349988393135243. Rphi
+.7000072712166161 (w1 validation/w5;w1 raw state b .7000072712166232=+7.1e−15),
+R2 .4257401471622124(w5 .4257401471622133),RJ .33071044732193844,Rfull
+−.16227928678795545,Ea5.028424058018903,target2.9610508936797304,Cfull
+.060884807185510065.** EC [.539259186198878,.530346503864527,.5910128291583714,
+.5924499963069113,.5427975433034474,.7499290835176246,.9123096576439594,
+1,1,1,1,1,1,1,1]. Variant c same score region .7000072712166241,D451,chain2
+step153 alternate K state_c/log. Beats D539 .7019461729036869 by .00193890168707;
+beats old D141⊗H3 .721743971 by .021736700. R2 decreases .0034313155965 vs D539;
+target rises+.001010555; gap Rphi−R2 .2742671240544. Still above n12 .559088/
+n9 .429682791149; no≤0.
+
+PREDICTED n18=n15new(D451)⊕L3 additive: Rphi .8524979341702665,D1353,rank6,Z
+5.83694656835274,R2 .5069913582508654,RJ .4119616584105908,Rfull
+−.08102807569930287,Ea5.7926720211301035,target3.411087940685448,Cfull
+.035790962378053015. If valid product, beats Phase66 n18 .8544368358573374 by
+.00193890168707; needs independent construction/product check.
+
+w1 DEEP ANNEAL: continuation multi-chain SA/evolution from D539 and seeds; partial
+runs frozen at urgent checkpoint: main2/30 proposals4253,valid536,unique536,best
+.701946172904D539,50.65s; **b2/20 proposals4073,valid509,unique512,best
+.700007271217D451,47.45s(chain2 step18 raw .7000072712166232); c2/20
+proposals4073,valid531,unique529,best .700007271217D451,47.82s(chain2 step153 raw
+.7000072712166241). Total proposals12399,valid1576,per-run unique sum1577. States
+complete=false (stochastic partial,not global proof).** Validated K15 above
+rank5,hitting16806bad0,D451,Z4.349988393135243,Rphi .7000072712166161,R2
+.4257401471622124,RJ .33071044732193844,Rfull−.16227928678795545,Ea
+5.028424058018903,target2.9610508936797304,Cfull.060884807185510065. Local order
+hillclimb oldD539 all105 swaps+iterations identity local optimum. n18 propagation
+predicted above not verified. docs present.
+
+w2 ORDERS/EDITS old D539 and D1617: no lower. D539 baseRphi .7019461728973959,
+R2.42917146275873774,RJ.3182126942523338,Rfull−.1876798872364409,Ea
+5.026707944855289,target2.9600403388104226,Cfull.06251426854509566. D1617 base
+.854436835850136,R2.5104226738474202,RJ.3994639053409945,Rfull−.1064286761477891,
+Ea5.790955907966492,target3.4100773858161415,Cfull.03674883664773286. **Orders
+n15 2359 unique evals(105 swaps+500 random+1800 anneal+8 assumed12+3 block perms):
+bestRphi identity .7019461728973959; assumed12+3 block perms all worse(n15new
+not block product);bestR2 .24686381990151673 perm[0,3,4,7,10,6,14,13,8,9,1,12,11,
+5,2],Rphi.79267109273 tradeoff. n18 903 unique evals(153 swaps+150 random full18+
+600 anneal+8 interleavings):bestRphi identity .854436835850136;bestR2
+.27637850165527533 perm[0,1,4,12,7,17,3,8,6,10,15,14,13,16,2,11,5,9],Rphi
+.97300308517;product interleaving invariant8.88e−16.** Edits n15 single450
+rank5,199hitting MITM best tied base([0,3,4,4]) no improve; n18 single-entry
+sample36 tried36rank6,18hitting MITM D18 best tied base([2,2,6]),not exhaustive648.
+n18 upper twists20 random Φ best .9803093166766299(D2111) worse;lower-left shear
+5 random t∈F7^15 best .9098158562947383(D2065) worse. No≤0. w2 did not validate
+w1 D451 candidate (K not provided before wrap);w5 did. docs present.
+
+w3 STRUCTURE/GUIDANCE on old D539/D1617: n15 D539 rank5,pivots[0,1,2,4,5]=I5,free
+cols[3]+6..14,50 open degrees;rankA9=5,rankB6=4,MI4ln7;gap.272774710;b* margin
+.571280044;Iq15.028887974890,ratio21.410314. n18 D1617 rank6,first15=5,last3=1,
+MI0 product;gap.344014162;b* margin.723765170;Iq~18.176636591,ratio~21.273;per-
+symbol.047468713. GL5 row invariance;RREF;sign flips2^15=32768 preserve hitting/D/
+Rphi fixed order;sign orbit16384,stabilizer2;column scaling±1. Local single-entry
+probe oldD539:60 random free edits,33/60 valid;2 tie baseline;31 worseRphi .713473–
+1.00065;none lower;minR2 .371227735 at Rphi.758796070 tradeoff. Guidance multi-
+entry/anneal/uphill,pivot/orbit,nonproduct twists;immediate single-entry low chance.
+**w3 computed on old D539;not updated for new D451.** Rphi≥R2 strict;no≤0/all-n.
+docs present.
+
+w4 INDEPENDENT old record: n15 evolution from oldD539: **840 evals,840 valid,819
+unique,wall42.94s**;best baselineD539 .7019461729036891(delta+2.22e−15 rounding);
+bestR2 .08314507244968006 atD513,Rphi.777380054884(not lowerRphi);below_baseline
+false,Rphi≤0 false. n18 order **2500 evals,42.17s**,best identity
+.8544368358573604(delta+2.3e−14 rounding),genuine_below false,rank6,hittingbad0.
+w4 did not validate newD451;w5 did. No README/submission from w4;fallback docs.
+No lower/no≤0.
+
+w5 SEMI-AUDIT final **pass:true,audit_complete:true**:w1 improved n15 candidate
+independently verified MITM from K rows:rank5,hitting16806 nonzero bad0,D451,Z
+4.349988393135242,Rphi .7000072712166161(w1 raw .7000072712166232 diff~1e−14),R2
+.4257401471622133,RJ.33071044732192956,Rfull−.1622792867879559,Ea
+5.028424058018903,target2.9610508936797304,Cfull.060884807185510106;beats D539 by
+.00193890168707;above n9 .429682791149;positive/no≤0. w5 notes predicted n18
+propagation .8524979341702737,R2.506991358250876,D1353,rank6 if additive;NOT
+independently product-verified at urgent step(prediction only). w2/w4/w3 outputs
+present but not fully audited urgent;no other lower candidate reported. Search
+stochastic partial,not global proof. w1/w2/w3 docs present;w4 fallback.
+
+**Open:** NEW n15 record .7000072712166161,D451 verified w1,w5; predicted n18
+.8524979341702665,D1353 NOT independent product verified; old n18 .8544368358573374
+holds as best verified n18;w2/w4 old-record searches no lower;w1 states incomplete/
+stochastic;w3 guidance pre-new record;no n18 local edits verified;no better additive
+independently verified;global min not proven;Rphi positivity/all-n proof absent;
+float64 only;no exact/interval cert;no finite-only Θ claim;corridor unchanged
+3.2588407547461085≤Θ(C7)≤3.3176672073940954.

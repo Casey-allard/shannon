@@ -90,7 +90,7 @@ All exact Decimal-70 values; "bad" is brute for rank≤7, structural for rank 8/
 ### Comparisons
 
 - **n21:** Existing record `D153⊕C1` exact Rphi `0.9887710714387452451` (brief recorded `.9887710714387481`). New combos are **above (worse)**: n21a is `+.0100225058062959323`; n21b is `+.0181564273722385564`. **None of the new n21 additive combos beats the current n21 record**; the old record remains lowest. Among the two new combos n21a is lower than n21b.
-- **n24:** `D153²` exact `1.1181765605792304113` (brief recorded `.1181765605792`) remains **lowest/best**. n24b is `+.0134524034735827816` worse; n24a is `+.0331076796194610902` worse. **No new n24 additive combo beats D153².**
+- **n24:** `D153²` exact `1.1181765605792304113` (brief recorded `1.1181765605792`) remains **lowest/best**. n24b is `+.0134524034735827816` worse; n24a is `+.0331076796194610902` worse. **No new n24 additive combo beats D153².**
 - **Length correction (important):** `n18new²` is `n18new ⊕ n18new` of length **36**, rank **12**, D **1617²=2,614,689**, exact Rphi `1.7088736717146669549` (matches the brief's numeric estimate `~1.708873671715`). It is **not** length 24 and cannot be entered as an n24 candidate; it is reported separately as an n36 product. R2 `1.020845347694769505`, RJ `0.798927810681988893`, Rfull `−0.212857352295578360`, H−L `3.528415624445426293`.
 
 ### Obstructions / no-overclaim notes
