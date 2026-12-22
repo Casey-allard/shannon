@@ -68,7 +68,7 @@ def main():
     n24new = RC.f2(atoms[3], 21, 1)        # y=B=n3 first, x=A=n21 last
     n24old = RC.additive(atoms[21], atoms[3])  # Phase95 blockdiag n21 then n3
     n27old = RC.additive(atoms[18], atoms[9])  # Phase95 blockdiag n18 then n9
-    n30new = RC.f2(atoms[9], 21, 1)        # Phase95 n30new (j=4 or 5 tie)
+    n30new = RC.f2(atoms[9], 21, 1, j=5)   # Phase95 n30new uses coordinate j=5 (tie with 4 but different unweighted count)
     out["building_blocks"] = dict(n24new=n24new.brief(), n24old=n24old.brief(),
                                   n27old=n27old.brief(), n30new=n30new.brief())
     ck("n24new_D", n24new.D == 22755, n24new.D)
@@ -143,19 +143,33 @@ def main():
     out["nested_pairs"] = pair_out
     print("16 nested pairs exact: max |dR| =", md, flush=True)
 
-    # ---------- nine Phase96 nested candidates ----------
-    cand_nodes = {
-        "n45": RC.f2(n24new, 21, 1),
-        "n54_best": RC.f2(p95[42], 12, 1),
-        "n54_alt": RC.f2(p95[33], 21, 1),
-        "n57": RC.f2(p95[36], 21, 1),
-        "n60": RC.f2(p95[39], 21, 1),
-        "n63": RC.f2(p95[42], 21, 1),
-        "n66": RC.f2(RC.f2(n24new, 21, 1), 21, 1),
-        "n69": RC.f2(p95[48], 21, 1),
-        "n72": RC.f2(p95[51], 21, 1),
+    # ---------- Phase96 first-level nested candidates (from Phase95 records) ----------
+    # These are the eight nested candidates of Phase96 05_nested_verify:
+    # B' in the eight PHASE95 records, A' in {n21,n12}, best coordinate.
+    first_nodes = {
+        45: RC.f2(p95[24], 21, 1),
+        54: RC.f2(p95[42], 12, 1),
+        57: RC.f2(p95[36], 21, 1),
+        60: RC.f2(p95[39], 21, 1),
+        63: RC.f2(p95[42], 21, 1),
+        66: RC.f2(p95[45], 21, 1),
+        69: RC.f2(p95[48], 21, 1),
+        72: RC.f2(p95[51], 21, 1),
     }
-    # expected tokens from Phase96 05_nested_verify nested_candidates (best 8)
+    # closure-improved candidates: n66 and n69 etc can themselves be built on
+    # the improved n45 (second-level tower), as in Phase96 w1 05_nested_closure.
+    n45new = first_nodes[45]
+    closure_nodes = {
+        45: n45new,
+        54: first_nodes[54],
+        57: first_nodes[57],
+        60: first_nodes[60],
+        63: first_nodes[63],
+        66: RC.f2(n45new, 21, 1),
+        69: first_nodes[69],
+        72: first_nodes[72],
+    }
+    # expected tokens from Phase96 05_nested_verify nested_candidates (8 first-level)
     NC = {int(c["n"]): c for c in V["nested_candidates"]}
     # Phase96 closure pmax for best states
     P96C = HERE.parents[4] / "phase96/pod_e_entropy/members/c7-e-w1/outputs/05_nested_closure.json"
@@ -164,43 +178,67 @@ def main():
         cj = json.loads(P96C.read_text())
         for r in cj["improved"]:
             pmax96[int(r["n"])] = r["pmax"]
-    cand_out = {}
-    for name, r in cand_nodes.items():
-        n = r.n
+    first_out = {}
+    for n, r in first_nodes.items():
+        c = NC[n]
+        dR = abs(r.R - Decimal(c["R_phi"]))
+        ck(f"first_nested_n{n}_R", dR < Decimal(10) ** (-100), dR)
+        ck(f"first_nested_n{n}_D", r.D == int(c["D"]), f"{r.D} vs {c['D']}")
+        ck(f"first_nested_n{n}_rank", r.rank == int(c["rank"]),
+           f"{r.rank} vs {c['rank']}")
         rec = dict(n=n, R=str(r.R), R_float=float(r.R), pmax=str(r.pmax),
-                   pmax_float=float(r.pmax), argmax=r.argmax,
-                   rank=r.rank, D=r.D, op=r.op[0])
-        if name in ("n45", "n57", "n60", "n63", "n66", "n69", "n72") or name == "n54_best":
-            c = NC[n]
-            dR = abs(r.R - Decimal(c["R_phi"]))
-            ck(f"nested_n{n}_R", dR < Decimal(10) ** (-100), dR)
-            ck(f"nested_n{n}_D", r.D == int(c["D"]), f"{r.D} vs {c['D']}")
-            ck(f"nested_n{n}_rank", r.rank == int(c["rank"]), f"{r.rank} vs {c['rank']}")
-            rec["diff_vs_token"] = str(dR)
-            rec["D_token"] = int(c["D"])
-            rec["pmax_vs_pnz_of_B"] = float(r.pmax) - float(Decimal(c["pnz"]))
-            if n in pmax96:
-                rec["pmax_vs_phase96_closure"] = float(r.pmax) - pmax96[n]
-                ck(f"nested_n{n}_pmax_closure",
-                   abs(float(r.pmax) - pmax96[n]) < 2e-14,
-                   f"{float(r.pmax)} vs {pmax96[n]}")
-            print("nested %s n%d R=%.16f pmax=%.16f rank=%d D=%d diff=%.2e" %
-                  (name, n, float(r.R), float(r.pmax), r.rank, r.D, float(dR)),
-                  flush=True)
-        else:
-            # alternative n54 (B=n33, A=n21)
-            rec["alt_note"] = "dominated by n54_best; expected phase96 alt value"
-            print("nested %s n%d R=%.16f pmax=%.16f rank=%d D=%d" %
-                  (name, n, float(r.R), float(r.pmax), r.rank, r.D), flush=True)
-        cand_out[name] = rec
-    out["nested_candidates"] = cand_out
-    ck("n54_best_beats_alt",
-       cand_nodes["n54_best"].R < cand_nodes["n54_alt"].R,
-       f"{float(cand_nodes['n54_best'].R)} vs {float(cand_nodes['n54_alt'].R)}")
+                   pmax_float=float(r.pmax), argmax=r.argmax, rank=r.rank,
+                   D=r.D, diff_vs_token=str(dR), D_token=int(c["D"]),
+                   pmax_expected_of_B=float(Decimal(c["pnz"])))
+        first_out[str(n)] = rec
+        print("first-nested n%d R=%.16f diff=%.2e pmax=%.16f rank=%d D=%d" %
+              (n, float(r.R), float(dR), float(r.pmax), r.rank, r.D), flush=True)
+    out["phase96_first_level_nested"] = first_out
+
+    # closure tokens from Phase96 w1 05_nested_closure.json (exact 260-digit)
+    P96C = HERE.parents[4] / "phase96/pod_e_entropy/members/c7-e-w1/outputs/05_nested_closure.json"
+    closure_exact = {}
+    if P96C.exists():
+        cj = json.loads(P96C.read_text())
+        for k, v in cj.get("exact", {}).items():
+            if "Rphi" in v:
+                closure_exact[int(k)] = v
+        for r in cj.get("improved", []):
+            pmax96[int(r["n"])] = r["pmax"]
+    closure_out = {}
+    for n, r in closure_nodes.items():
+        rec = dict(n=n, R=str(r.R), R_float=float(r.R), pmax=str(r.pmax),
+                   pmax_float=float(r.pmax), argmax=r.argmax, rank=r.rank,
+                   D=r.D)
+        if n in closure_exact:
+            v = closure_exact[n]
+            dR = abs(r.R - Decimal(v["Rphi"]))
+            ck(f"closure_n{n}_R", dR < Decimal(10) ** (-100), dR)
+            rec["diff_vs_closure_token"] = str(dR)
+            if "pmax" in v:
+                dpm = abs(r.pmax - Decimal(v["pmax"]))
+                ck(f"closure_n{n}_pmax", dpm < Decimal(10) ** (-100), dpm)
+                rec["diff_pmax_vs_closure"] = str(dpm)
+        rec["expected_first_level_note"] = (
+            "Phase96 first-level token" if n != 66 else
+            "second-level tower from improved n45; NC n66 is first-level from Phase95 n45")
+        closure_out[str(n)] = rec
+        print("closure n%d R=%.16f pmax=%.16f rank=%d D=%d" %
+              (n, float(r.R), float(r.pmax), r.rank, r.D), flush=True)
+    out["phase96_closure_candidates"] = closure_out
+
+    n54_alt = RC.f2(p95[33], 21, 1)
+    out["n54_alt_B33_A21"] = dict(n=n54_alt.n, R=str(n54_alt.R),
+                                   R_float=float(n54_alt.R),
+                                   rank=n54_alt.rank, D=n54_alt.D)
+    ck("n54_best_beats_alt", closure_nodes[54].R < n54_alt.R,
+       f"{float(closure_nodes[54].R)} vs {float(n54_alt.R)}")
+    print("n54 alt (B33,A21) R=%.16f D=%d (best %.16f)" %
+          (float(n54_alt.R), n54_alt.D, float(closure_nodes[54].R)), flush=True)
 
     # ---------- Phase97 w1 extension recipes, exact replay ----------
-    W1 = HERE.parent / "c7-e-w1" / "outputs" / "02_extend_closure.json"
-    w5 = HERE.parent / "c7-e-w5" / "outputs" / "ptc_phase97_recurrence_audit.json"
+    W1 = HERE.parents[1] / "c7-e-w1" / "outputs" / "02_extend_closure.json"
+    w5 = HERE.parents[1] / "c7-e-w5" / "outputs" / "ptc_phase97_recurrence_audit.json"
     ext_out = {}
     if W1.exists():
         w1 = json.loads(W1.read_text())

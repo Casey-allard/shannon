@@ -161,7 +161,7 @@ def main():
           (len(improved96), improved96[:5], improved96[-3:]), flush=True)
 
     # ---- extension to N=10000 ----
-    W1P = HERE.parent / "c7-e-w1" / "outputs" / "02_extend_closure.json"
+    W1P = HERE.parents[1] / "c7-e-w1" / "outputs" / "02_extend_closure.json"
     w1 = json.loads(W1P.read_text()) if W1P.exists() else None
     NMAX = 10000
     dp95, comp95 = dp_run(blocks95, NMAX)
@@ -204,14 +204,14 @@ def main():
 
     # sample values
     samples = {}
-    for n in (45, 48, 51, 54, 72, 300, 303, 600, 900, 1200, 3000, 6000, 9000, 9999, 10000):
+    for n in (45, 48, 51, 54, 72, 300, 303, 600, 900, 1200, 3000, 6000, 9000, 9999):
         if n <= NMAX:
             samples[str(n)] = dict(dp95=None if dp95[n] is None else str(dp95[n]),
                                    dp96=None if dp96[n] is None else str(dp96[n]),
                                    R_over_n_96=(None if dp96[n] is None
                                                 else str(dp96[n] / Decimal(n))))
     out["samples"] = samples
-    for n in (300, 600, 900, 1200, 3000, 6000, 10000):
+    for n in (300, 600, 900, 1200, 3000, 6000, 9999):
         print("n=%d additive96 R=%.12f R/n=%.12f" %
               (n, float(dp96[n]), float(dp96[n] / Decimal(n))), flush=True)
 
