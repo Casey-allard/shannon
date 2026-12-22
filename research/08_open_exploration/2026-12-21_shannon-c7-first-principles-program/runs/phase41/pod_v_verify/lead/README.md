@@ -1,0 +1,8 @@
+# c7-pod-v — Pod V lead (Phase 41)
+
+Same 6 roster; shared task-193; tree-6be26c8968d658d3. Write scope runs/phase41/pod_v_verify/.
+- Receipts outputs/pod_v_harness_p41.json, check_pod_l_constants_p41.json, check_msquad47_p41.json; weighted_c5 carried.
+- scripts/build_ledger.py and scripts/build_report_p41.py generate ../CLAIM_LEDGER.*, ../POD_REPORT.*, ../ROSTER.json; corrections scripts/corr_p41.json.
+- CLAIM_ENTRIES.json: 6 lead-curated (P41-CAL-01,P41-STATE,P41-RESULT-P6,P41-RESULT-NO-LP,P41-W1-REPRO,P41-CORR-REGISTER); all five submissions integrated.
+
+Verdict: NO complete proof and NO P6 LP vertex R2/Rphi≤0/no drop below n6/n9 minima. P6 verified: full W1^⊗6 square117649×117649 rank15625;reduced A=R^⊗6 shape15625×117649 nnz11,390,625 full row rank15625;bθ^−6=.000749899526195769;affine dim102024;support≤15625;sum p=1 implied;known crystals support2401 feasible and conditional vertices via Fourier all7 orbit reps. Known positives K*.030747108/.328194578;orbit5_R2min.021955432225/.327422050195;Rphimin_scan different orbit.171954789950/.296847404341;leadK.190253473026/.328820050559;lead .030747/.296847 invalid mixed-orbit pairing flagged. NO P6 LP vertex sampled:PodS w2 one random Gaussian HiGHS LP time_limit25s status1/incomplete nit2284 wall27.77s,0 vertices;PodE w4 full LP not run;w1/w2 scripts only;w5 baseline-only PASS. PodS w4 same-K coset336/random56 best baseline/no improvement. Honest failure not negative evidence;no vertex values/no drop/no R2/Rphi≤0/no counterexample;no convexity/vertex-min/all-n/Θ;corridor unchanged;NO complete proof. See ../PHASE41_VERIFICATION.md.
