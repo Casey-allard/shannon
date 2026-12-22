@@ -123,7 +123,7 @@ def run_dfs(name,cD,node_cap=2_000_000,verbose=True):
     def dfs(p,basis,M,S_count):
         stats["nodes"]+=1
         if stats["nodes"]>node_cap:
-            raise RuntimeError("node cap reached")
+            raise RuntimeError("node cap reached at %d"%stats["nodes"])
         # force zeros greedily until stable
         while True:
             b=cD-M
@@ -164,6 +164,6 @@ if __name__=="__main__":
              "n21_c12":("n21",c12),"n24_c12":("n24new",c12),"n30_c12":("n30new",c12)}
     name,cc=mapping[mode]
     print("running",mode,"c=",str(cc)[:20],flush=True)
-    r=run_dfs(name,cc)
+    r=run_dfs(name,cc,node_cap=int(sys.argv[2]) if len(sys.argv)>2 else 2_000_000)
     print(json.dumps(r,indent=1))
     (OUT/("03_dfs_"+mode+".json")).write_text(json.dumps(r,indent=1))

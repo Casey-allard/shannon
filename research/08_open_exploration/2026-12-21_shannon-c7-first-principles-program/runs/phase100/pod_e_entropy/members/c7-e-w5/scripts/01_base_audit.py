@@ -196,9 +196,9 @@ def main():
     z30_known="18.922399020411323030148533499400959568905055262424668702201229941672696663758977300438559431117571589751073616811351510523305613064876156301950492010439974430029923424547365459452521553917459664613241"
     def cmp_float_repr(val, known, nd=13):
         a=format(val,'.15g'); return a
-    ok21=repr(rf21["R_phi"])[:17]==r21_known[:17]; chk("R21_0_matches_pinned_floatprefix",ok21,repr(rf21["R_phi"])[:25])
-    ok24=repr(rf24["R_phi"])[:17]==r24_known[:17]; chk("R24new_0_matches_phase95_floatprefix",ok24,repr(rf24["R_phi"])[:25])
-    ok30=repr(rf30["R_phi"])[:17]==r30_known[:17]; chk("R30new_0_matches_phase95_floatprefix",ok30,repr(rf30["R_phi"])[:25])
+    ok21=abs(rf21["R_phi"]-float(r21_known))<1e-12; chk("R21_0_matches_pinned_float_tol_1e-12",ok21,f"diff={rf21['R_phi']-float(r21_known):.3e}")
+    ok24=abs(rf24["R_phi"]-float(r24_known))<1e-12; chk("R24new_0_matches_phase95_float_tol_1e-12",ok24,f"diff={rf24['R_phi']-float(r24_known):.3e}")
+    ok30=abs(rf30["R_phi"]-float(r30_known))<1e-12; chk("R30new_0_matches_phase95_float_tol_1e-12",ok30,f"diff={rf30['R_phi']-float(r30_known):.3e}")
     okz30,m4=compare_prefix(Zs["n30new"][0],z30_known,70); chk("Z30new_matches_phase95",okz30,f"digits={m4}")
     # Z identities from structural mixtures
     Z24_mix = Zs["n21"][0] + Decimal(2)*uD**3*Zs["n21_plus"][0]

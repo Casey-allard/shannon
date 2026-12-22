@@ -17,10 +17,12 @@ The correct domain is **W=span(D_B)**.
 
 ## Rigorous restricted certificate
 
-For every nonzero functional ℓ on W, its outside mass is
-`O>Bmax=δ21(1−p*)/(δ21+μ21)=.004995645777792601` for all three B
-(certified by exact branch enumeration; independent w1/w2/w4/w5
-agree, residual observed minimum outside `.090918980026475056…`).
+For every nonzero functional ℓ on W, its outside mass is at least
+`c21=.010540394276585707` for all three B (w3 exhaustive DFS proof;
+w1/w2/w4/w5 branch checks agree; residual observed minimum outside
+`.090918980026475056…`).  This is stronger than
+`Bmax=δ21(1−p*)/(δ21+μ21)=.004995645777792601` and gives
+`H_W≤.9894596057234143` (the stronger H≤.9318247 is not needed).
 
 Consequently, if **U(W) is not contained in span(t*)**, choose β with
 β(t*)=0 and a=β∘U nonzero on W.  Then the bad mass is >Bmax and the
