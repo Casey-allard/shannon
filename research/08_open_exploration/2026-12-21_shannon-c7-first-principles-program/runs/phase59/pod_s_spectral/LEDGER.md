@@ -1,0 +1,13 @@
+# Pod S — Phase 59 LEDGER (task-237, tree-6be26c8968d658d3)
+
+| # | Item | Status | Evidence |
+| --- | --- | --- | --- |
+| BQ1 | w1 partial all117649 n21 scan | PARTIAL3063/117649 | scripts fast_stats_m3 phi m≤3 + full_scan low-D-first8fork checkpoint; rows3063 D4723–6193 no bad/dup; complete false; best s0 D5043 Rphi1.011856245252067,R2.604154186391844,RJ.486510357364016,Rfull−.013037673952462;bestR2.539781145691350 s[0,0,0,1,4,5],D5945,Rphi1.098 higher; union Phase533354=6038 unique(overlap379)5.1%; no lower/no≤0;docs present. |
+| BQ2 | w2 other bases partial | PARTIAL171 D141 family | primary D141⊕K6min n21 s0 D4653,Rphi1.0185913755017753,R2.5947952367195848,Rfull.08212047282792811;171 evals support≤2 subset of577; no Rphi improve; bestR2 .5441249472285095 s[0,0,0,0,4,6,0],Rphi not logged≥best; other families not run; no below/no≤0;docs present. |
+| BQ3 | w3 D structure/probes | COMPLETE structural | c distribution39–64 over343; complete D distribution268 values minD4723(4),maxD9873(1936),s0D5043(9),sum117649;Z2×Z2 orbits29584,global sign58825;probes s0 Rphi1.011856245252,minD4723 Rphi1.188393036420,R2.746643468636> s0,D4879 Rphi1.159846>s0;D alone insufficient;other8D5043 untested;docs present. |
+| BQ4 | w4 independent crosscheck | COMPLETED2138 samples | independent evaluator D formula validated s0;2138 shears124s8way(block-diag1029,low-c225,random1000,local72); overlap Phase531071 maxdiff Rphi0.0,R2 0.0; bestR2.5397811456913502 s[0,0,0,1,4,5],D5945,Rphi1.098 higher;minD s[3,6,0,3,6,0]D4723 Rphi1.188393036421;no lower/no≤0;other n18 bases not scanned;docs present. |
+| BQ5 | w5 semi-audit | pass:true | pass true,audit_complete true;coverage incomplete flagged;no complete unique-s/holes/completeness proof;no lower/no Rphi≤0;semi-audit only no full recompute. |
+| BQ6 | Open | OPEN | Full117649 not completed (union6038=5.1%);w2 other families not run;w4 no output;s0 min unproven;other8D5043 untested;D141×n9bestRphi .998936099359 best known n21 not sheared here;no lower/no≤0;float64;no exact cert;no all-n proof;no finite-only Θ;corridor unchanged. |
+
+## One-line outcome
+FULL117649 n21 scan NOT completed; partial cross-check only. w1 low-D-first3063/117649∪Phase533354=6038 unique (overlap379,5.1%), best s0 D5043 Rphi1.011856245252067,R2.604154186391844; bestR2.539781145691350 s[0,0,0,1,4,5],Rphi1.098 higher; w2 D141 family171 evals best s0 1.0185913755017753;w3 complete D counts minD4723 Rphi1.188393>s0,orbits29584;w4 independent2138 samples overlap1071 maxdiff0.0; no lower than s0/no Rphi≤0;global n21 best .998936099358,D5781 remains;n18 .859365582278,n12 .569253308209 lower;w5 pass true;float64;no all-n;corridor unchanged.
