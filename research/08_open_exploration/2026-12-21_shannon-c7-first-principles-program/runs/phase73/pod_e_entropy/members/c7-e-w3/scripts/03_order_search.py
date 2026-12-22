@@ -182,19 +182,24 @@ def main():
     Kp = K[:, best_order]
     Rp, pivp = L.rref_gf7(Kp)
     chk("permuted_code_rank_7", len(pivp) == 7, len(pivp))
-    chk("permuted_code_canonical_RREF",
-        bool(np.array_equal(Rp, Kp)), None)
+    # Raw K[:, best_order] need not be in canonical RREF; its RREF Rp is.
+    _Rp2, _pivp2 = L.rref_gf7(Rp)
+    chk("permuted_code_RREF_is_canonical",
+        bool(np.array_equal(_Rp2, Rp)) and [int(p) for p in _pivp2] == [int(p) for p in pivp],
+        {"pivots": [int(p) for p in pivp]})
     chk("permuted_code_pivots",
-        [int(p) for p in pivp] == [int(p) for p in B.PIVOTS] or len(pivp) == 7,
-        [int(p) for p in pivp])
+        len(pivp) == 7, [int(p) for p in pivp])
     # hitting direct brute on Kp
-    t_h = time.time()
+    t_v0 = time.time()
+    t_h0 = time.time()
     hitp = H.scan_hitting(Kp, chunk=300000, collect=False)
+    t_h = time.time() - t_h0
     chk("permuted_code_hitting_bad0", hitp["bad"] == 0, hitp["bad"])
     chk("permuted_code_hitting_nonzero", hitp["nonzero"] == 823542, hitp["nonzero"])
     # D' by direct MITM equals D[:, best_order] set
-    t_d = time.time()
+    t_d0 = time.time()
     Dp = L.mitm_D(Kp)
+    t_d = time.time() - t_d0
     Drelabel = D[:, best_order]
     chk("permuted_code_D_size_7317", Dp.shape[0] == 7317, int(Dp.shape[0]))
     # compare sets via sorted base-3 row keys
@@ -206,7 +211,7 @@ def main():
     chk("permuted_code_D_decimal80_matches_order_trie",
         abs(td_rel["R_phi"] - best_dec["R_phi"]) < Decimal("1e-70"),
         dstr(td_rel["R_phi"] - best_dec["R_phi"], 12))
-    t_v = time.time() - t_h - t_d
+    t_v = time.time() - t_v0
 
     # trace of best order
     best_trace = wide_trace if rphi(wide_order) <= min(rphi(s["order_after_wide"])

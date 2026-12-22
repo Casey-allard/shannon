@@ -1,0 +1,18 @@
+# LEDGER (Phase 74) - Pod E, solve-phase74
+
+| ID | Item | Results | Status |
+| :--- | :--- | :--- | :--- |
+| N1 | NEW BEST peer D7633 | K rows in root/w2 peer_best_D7633_candidate; rank7,piv[0,1,2,3,4,5,12],bad0/823542,D7633,Rphi .9644766238689861 (published .9644766238689924),R2 .6224871091423445,RJ .4363896940504093,Rfull−.49414585866084293,Z7.832192218161074,Ea7.539488305285829,target4.439722729560323,Cfull .01934005643531456; beats baseline .9694505041325705 by .004973880263584, prior ordered .967705039632162 by .003228; R2 worse baseline+.0115186 => Rphi-only. | w2 validation11/11 PASS; w5 peer audit in progress |
+| G1 | w5 order audit | Old ordered baseline D7317:761 unique neighbor orders,0 better >1e−12, best noise8.88e−16 => strict wide order local optimum for that order; baseline six MITM splits/3^14 enum/F7^7 DP PASS. | strict local order optimum; global not |
+| S1 | own searches | w1 baseline35/35 verified only NO search output/docs; w2 baseline16/16+peer validation outputs docs pending; w3 baseline57 checks+guidance outputs docs pending; own deep searches incomplete/no lower candidate. | partial |
+
+Verdict: NEW BEST n21 peer D7633 Rphi .9644766238689861(D7633,rank7,bad0/823542) validated w2 11/11, beats baseline and prior ordered record; R2 worsens so Rphi-only; w5 peer force-audit/docs pending; own searches incomplete; finite/incomplete not global proof; no all-n proof/no unconditional Theta; corridor unchanged; EOH out of scope.
+
+
+CRITICAL UPDATE: w2 own adjacent+wide order descent on peer D7633 found BETTER n21 Rphi .9609930033974079 at D7633,rank7,piv[0,1,2,3,4,5,13],bad0/823542, K rows/order in PHASE74_RESULTS.json new_best_w2; R2 .6198498927507634,RJ .4362430760965976,Rfull−.49414585866084426; w2 validation13/13 all PASS (D MITM=enum7633 symdiff0,weights,hitting brute,stats); beats peer D7633 .964476 by .003483620472 and baseline .96945 by .008457500735; R2 .61985 still worse original baseline+.008881 but better than peer D7633−.002637; w5 interim independently audited peer D7633 .964476 PASS (Decimal70 .9644766238689846602…) and is auditing .960993 in progress at final; w5 final audit/docs pending.
+
+
+LATEST/FINAL BEST: w2 COMPLETE FINAL docs confirm new best n21 Rphi .9606797317418057 (Decimal80 .9606797317418040396411121408238187008414296847184380401800204474696411),D7633,rank7,piv[0,1,2,3,4,5,13],bad0/823542; K rows in PHASE74_RESULTS.json final_best_w2; R2 .6198393001165323,RJ .43623425454101294,Rfull−.4941434901343822,Ea7.539485984017253,target4.43972136265206,Cfull .01934003706397179; via own single-entry edit(i=3,j=5,+3) on order-improved .9609930033974079; w2 validation13/13 PASS + w3-lib zero-shared-code8/8 PASS + PodV lead independent .9606797317420659 diff2.6e−13; beats original baseline .9694505041325705 by .0087707724, ordered baseline .9677050396321487 by .0070253079; R2 still worse baseline+.00879017 so Rphi/RJ/Rfull record not Pareto all vs baseline. w2 counts order16 workers75,006 order evals+130,610 beam expansions, structural15 workers4466 proposals1958 feasible0 rankfails. w5 final audit of .9606797 pending (w5 interim audited peer D7633 .964476 PASS).
+
+
+W5 UPDATE: w5 independently audited w2 structural-improved new best PASS on first variants sha1dfea9fae2f7e373,c9e9f9580bf75480: rank7,piv[0,1,2,3,4,5,13],bad0/823542,D7633,Decimal70 Rphi .960679731741804039641112140823818700841429684718438040180020447470064,R2 .619839300116530…,RJ .436234254541010…,Rfull−.494143490134384…; matches w2 Decimal80 .96067973174180403964… to rounding; beats ordered baseline by .007025307890343058, beats prior peer D7633 .9644766 by .0037969; R2 still worse baseline+.00879 Rphi-only. w5 auditing all15 peer variants incrementally; final docs/report pending.
