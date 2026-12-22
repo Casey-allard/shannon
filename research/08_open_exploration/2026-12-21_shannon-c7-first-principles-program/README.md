@@ -176,6 +176,10 @@ Dated entries, newest last. Record negative results too.
 - **2026-12-21 19:19 EST (Phase 29)** — n12 4D hitting-plane scan: no
   R2/Rphi≤0; minima .04391086/.57389914 (worse than n9 .00629076/.42968279).
   Pod V: 29 entries, 0 solution claims. See `PHASE29_SYNTHESIS.md`.
+- **2026-12-21 19:25 EST (Phase 30)** — n15 5D scan and n9 local search:
+  no R2/Rphi≤0; n15 minima .02824619/.72638981; n9 .00629076/.42968279
+  holds. No permutation lowers n9 R2. Pod V: 31 entries, 0 claims.
+  See `PHASE30_SYNTHESIS.md`.
 
 ## Claims
 

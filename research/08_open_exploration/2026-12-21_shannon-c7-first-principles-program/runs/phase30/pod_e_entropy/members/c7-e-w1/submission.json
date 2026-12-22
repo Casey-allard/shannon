@@ -1,0 +1,56 @@
+{
+  "member": "c7-e-w1",
+  "phase": 30,
+  "task": "task-158",
+  "status": "candidate",
+  "phase30_status": "Implemented efficient meet-in-the-middle n15 D-trie evaluator: split 7+8 coords, enumerate 3^7+3^8=2187+6561=8748 signed halves, match 5 syndrome vectors mod7 (not 3^15=14.35M); D-filter .012-.014s, full trie .058-.063s per n15 candidate. Verified baselines n6 K/K*, n3 L3, n9shear, n12 K*+K*. Verified n15 direct sums tensor-additive <=1.4e-14: K6+n9shear D507 R2=.196544231793,Rphi=.845251625348,RJ=.084826196800,Rfull=-.062171215949; K*+n9shear D429 R2=.037037866742,Rphi=.844626153262,RJ=-.041220690059,Rfull=.051346895947; K6+K6+L3 D507 R2=.461758157141,Rphi=.810130764072,RJ=.292548744887,Rfull=-.049442790548; K*+K*+L3 D363 R2=.142745427039,Rphi=.808879819899,RJ=.040454971169,Rfull=.177593433246. H-L=1.470173176852=10ln7-15lnθ. All n15 R2/Rphi positive; no R2/Rphi<=0; no indecomposable 5D search in w1; no unconditional Theta claim.",
+  "target": "Phase 30 w1: efficient n15 D-trie evaluator (3^15=14,348,907 offsets filtered by5 constraints; vectorized/meet-in-middle; D=Kperp cap {0,+-1}^15; weights W_d=u^wt/Z/trie DP); verify known n6/n9/n12 and n15 direct sums tensor-additive; report D sizes/timing/R2/Rphi/RJ/Rfull/H-L=10ln7-15lnθ=1.47017317685.",
+  "phase30_findings": [
+    "Meet-in-the-middle D enumeration implemented: split 15 coords into 7+8; enumerate 3^7=2187 and 3^8=6561 signed halves; compute 5-dimensional mod7 syndromes; bucket right halves by syndrome and match left s_L+s_R=0. Total half offsets 8748 vs 3^15=14,348,907. Generic expected |D|~3^15/7^5~854; direct sums have product sizes 507/429/363.",
+    "Trie DP over D with weights W_d=u^wt/Z computes prefix collision C_i, H_i, phi(C_i), mass=den/Z; accumulates EC,E[-lnC],EH,Ephi; Ea=sum(W/Z)wt; target=Ea ln(1/u); Cfull=sum(W/Z)^2; RJ=sum-lnEC-target; R2=sumEL-target; Rphi=sumEphi-target; Rfull=-lnCfull-target; H-L=sumEH-target=10ln7-15lnθ.",
+    "Baselines reproduced: n6 K RJ .105648767,R2 .190253473,Rphi .328820051,Rfull -.065347001; K* RJ -.020398120,R2 .030747108,Rphi .328194578,Rfull .048171111; L3 n3 R2 .081251211,Rphi .152490663; n9shear R2 .006290759,Rphi .516431575,Rfull .003175785; n12 K*+K* D121 R2 .061494216,Rphi .656389157,Rfull .096342222.",
+    "n15 K6+n9shear: D507, Ea4.813531145, RJ .084826196800, R2 .196544231793, Rphi .845251625348, Rfull -.062171215949, H-L1.470173176852. Additivity residual <=4.9e-15; components K6 .190253473026/.328820050559 plus shear .006290758767/.516431575.",
+    "n15 K*+n9shear: D429, Ea4.571635513, RJ -.041220690059, R2 .037037866742, Rphi .844626153262, Rfull .051346895947, H-L1.470173176852. Additivity <=7.6e-15.",
+    "n15 K6+K6+L3: D507, Ea4.788822341, RJ .292548744887, R2 .461758157141, Rphi .810130764072, Rfull -.049442790548, H-L1.470173176852. Additivity <=1.1e-14.",
+    "n15 K*+K*+L3 (equals n12 K*+K* + L3 reordered): D363, Ea4.305031078, RJ .040454971169, R2 .142745427039, Rphi .808879819899, Rfull .177593433246, H-L1.470173176852. Additivity <=1.4e-14. n9shear+K6 reorder equals K6+n9shear values.",
+    "All n15 candidates hit {3,4} (16806 nonzero words checked each); tensor additivity residuals <=1.4e-14; H-L matches 10ln7-15lnθ=1.47017317685226 for all.",
+    "Timing/cost: half enumeration/matching D-filter .012-.014s; full trie per n15 candidate .058-.063s in pure Python/NumPy. No dense |Kperp|=7^10 arrays allocated. D sizes: K6+shear507, K*+shear429, K6+K6+L3 507, K*+K*+L3 363.",
+    "All n15 R2 (.037038-.461758) and Rphi (.808880-.845252) positive; RJ negative at K*+n9shear (-.041220690); Rfull negative at K6+n9shear (-.062171216) and K6+K6+L3 (-.049442791) while R2/Rphi positive; no R2/Rphi<=0. No genuinely indecomposable 5D hitting search in w1; no proof; no unconditional Theta claim."
+  ],
+  "proof_attempt_steps": [
+    "Implemented meet-in-the-middle n15 D enumeration and trie DP including Cfull/Rfull.",
+    "Verified n6/n9/n12 baselines and n15 direct sums against tensor additivity; checked hitting for all candidates; reported timings/D sizes."
+  ],
+  "missing_all_n_lemma": "Global uniform positivity proof for R2/Rphi remains open; R_J/R_full positivity already refuted at n6/n9. No indecomposable 5D hitting-plane search in this w1 deliverable; direct sums all positive. No R2/Rphi<=0 found; no unconditional Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "n15 direct sums all R2/Rphi positive: K6+shear .196544232/.845251625; K*+shear .037037867/.844626153; K6+K6+L3 .461758157/.810130764; K*+K*+L3 .142745427/.808879820.",
+    "R_J negative at K*+n9shear (-.041220690); R_full negative at K6+n9shear (-.062171216) and K6+K6+L3 (-.049442791) while R2/Rphi positive.",
+    "H-L=1.470173176852>0 all; no R2/Rphi<=0."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase30/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase29.md",
+    "submission.json",
+    "submission_phase29.json",
+    "scripts/trie15.py",
+    "outputs/trie15.json"
+  ],
+  "claims": [
+    {
+      "text": "Meet-in-the-middle n15 D-trie implemented: 3^7+3^8=8748 half offsets matched by 5 syndromes; D-filter .012-.014s, total .058-.063s; D sizes507/429/507/363; computes EC/EH/Ephi/Cfull/R2/Rphi/RJ/Rfull/H-L",
+      "status": "exact formula + implementation + timings",
+      "evidence": "scripts/trie15.py; outputs/trie15.json; README.md sections 0-1"
+    },
+    {
+      "text": "n15 direct sums verified tensor-additive <=1.4e-14: K6+shear R2 .196544231793/Rphi .845251625348; K*+shear .037037866742/.844626153262; K6+K6+L3 .461758157141/.810130764072; K*+K*+L3 .142745427039/.808879819899; H-L1.470173176852",
+      "status": "numeric exact trie; matches additive components",
+      "evidence": "outputs/trie15.json"
+    },
+    {
+      "text": "RJ negative at K*+shear; Rfull negative at K6+shear and K6+K6+L3; all R2/Rphi positive; no R2/Rphi<=0; no indecomposable 5D search in w1; no unconditional Theta claim",
+      "status": "numeric/scope-open",
+      "evidence": "README.md sections 0,2,4; outputs/trie15.json"
+    }
+  ]
+}

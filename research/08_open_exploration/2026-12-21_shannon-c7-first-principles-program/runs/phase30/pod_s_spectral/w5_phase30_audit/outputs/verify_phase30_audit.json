@@ -1,0 +1,43 @@
+{
+  "worker": "c7-s-w5",
+  "phase": 30,
+  "task": 159,
+  "tree": "tree-6be26c8968d658d3",
+  "pass": true,
+  "audit_complete": true,
+  "supersedes": "early audit before w1/w2/w3/w4 outputs",
+  "discrepancies": [],
+  "checks": {
+    "baseline_K9": {
+      "rows":[[4,5,0,2,5,1,1,0,0],[5,3,4,5,5,6,6,1,1],[0,0,0,0,0,0,1,2,3]],
+      "dim":3,"rank":3,"K_size":343,"K_nonzero":342,"hitting_bad":0,"KcapD9":0,
+      "D_size":39,"Z":2.4159773526158608,"Ea":2.801243955545724,"target":1.6495478150368095,
+      "C_full":0.1915275531742883,"R_J":-0.02082257009973043,"R2":0.006290758767102833,
+      "R_phi":0.5164315747890063,"R_full":0.003175784868794329,"H_minus_L":0.8821039061113574,
+      "P9":"uniform Kperp size7^6=117649 exact P9; matches expected baseline"
+    },
+    "w1_perm_exhaust": {
+      "source":"w1_perm_exhaust/outputs/summary.json + 01_perm_exhaustive_dp.json",
+      "method_claim":"exact all-9! subset DP over512 masks",
+      "reported":"global min R2=.006290758767 at identity baseline; min Rphi=.464045191372 at perm [6,1,0,2,3,4,5,7,8]; min RJ=-.020822570100; max RJ=.437852308674; Rfull invariant positive .003175784869; all512 sign flips invariant maxdiff0",
+      "independent_minRphi_order_check":{"order":[6,1,0,2,3,4,5,7,8],"K_size":343,"bad_hitting":0,"D_size":39,"R_J":0.16936480879215687,"R2":0.261294197357929,"R_phi":0.4640451913723709,"R_full":0.003175784868793219,"expected_Rphi":0.464045191372,"matches":true},
+      "audit":"Baseline and reported min-Rphi permutation order independently verified. Exact all-permutation coverage is w1 claim from subset DP; w5 did not rerun full362880 DP. No R2 below baseline or nonpositive R2/Rphi."
+    },
+    "w2_row_edits": {
+      "source":"w2_row_edits/outputs/03_summary.json + 02_rphi_hillclimb.json",
+      "single_edits":{"total":162,"rank3":162,"hitting":41,"best_R2":0.006290758767103055,"best_R2_note":"baseline unchanged; no single edit improved R2","best_Rphi_single":0.4770951150395357},
+      "r2_hillclimb":{"steps":0,"evals":5184,"best_R2":0.006290758767103055},
+      "multiedit_trials":{"trials":300,"improvements":0,"best_R2":0.006290758767103055},
+      "rphi_hillclimb":{"rows":[[0,0,0,0,0,0,3,6,2],[4,6,3,3,3,5,4,3,5],[6,4,5,0,2,0,2,3,3]],"reported":{"R_phi":0.47284029743645073,"R2":0.21319869023206017,"R_J":0.12698155752684404,"R_full":-0.12488254410892297,"Dsize":43},"independent_values":{"K_size":343,"bad_hitting":0,"D_size":43,"Z":2.4159773526158608,"R_J":0.12698155752684626,"R2":0.21319869023205973,"R_phi":0.47284029742659595,"R_full":-0.12488254410892519},"matches":true},
+      "audit":"w2 counts/minima consistent; hill-climb Rphi .472840297>w1 perm min .464045191 and >n9 min .429682791; best R2 remains baseline; no nonpositive R2/Rphi."
+    },
+    "w4_independent_strong_search": {
+      "source":"w4_independent_opt/outputs/01_strong_search.json",
+      "tested":13909,"best_R2":0.006290758767102833,"negative_R2_count":0,"lower_than_baseline_R2_count":0,
+      "best_Rphi":{"rows":[[0,2,4,0,1,0,6,1,3],[6,3,2,4,4,2,2,2,4],[0,0,0,0,0,0,1,2,3]],"reported":{"R_phi":0.4296827911491303,"R2":0.2614514876514815,"R_J":0.20262957313767171,"R_full":-0.047144442520557606,"Dsize":41},"independent_values":{"K_size":343,"bad_hitting":0,"D_size":41,"Z":2.4159773526158608,"C_full":0.18988901942754197,"Ea":2.9012878582537085,"target":1.7084599282760013,"R_J":0.20262957313767194,"R2":0.26145148765147974,"R_phi":0.429682791149129,"R_full":-0.04714444252055805},"matches":true},
+      "audit":"best Rphi .429682791149 independently confirmed; same value as Phase28 n9 best Rphi; D41,bad0,P9 valid. counts13909/negative0/lower0 consistent; no R2 below baseline .006290758767 or nonpositive R2/Rphi."
+    },
+    "w3_analysis":"w3_near_min_theory/outputs/01_r2_analysis.json present; baseline checks match; random order200 best R2 .12357 > baseline; analysis consistent; no candidate below baseline or nonpositive R2/Rphi.",
+    "conclusion":"Baseline R2=.006290758767 is global minimum among w1 exact permutation scan, w2 edits/hillclimb, w4 13909 search. Lowest Rphi found is w4 .429682791149 (also Phase28 value); w1 perm-min .464045191372; w2 .472840297436. R_J negative at baseline/permutations (-.020822570100); R_full can be negative in w2 hill/w4 Rphi candidates while positive at baseline (invariant under permutations). R2 and Rphi all positive across tested sets; no nonpositive candidate. Best-Rphi R_full=.003175784868794329. Search/DP claims finite/numerical float64; no interval/rational exact cert; no finite-only Theta claim."
+  }
+}
