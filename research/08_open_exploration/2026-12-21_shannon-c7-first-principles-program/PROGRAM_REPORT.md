@@ -31,8 +31,11 @@ For `p≥0, Σp=1` on `F7^n`, `W_s=I+sA(C7)`,
   Known conditional constants β=1/16→3.314148, 1/32→3.316136,
   .005→3.317483 are **conditional and unproved**.
 - The valid hierarchy is
-  `H−L ≥ R_phi = ΣEφ(C_i)−target ≥ R2 = ΣE[−ln C_i]−target ≥ R_J ≥ R_full`
-  (with the relevant Jensen inequalities; `R_rep≤R2` etc.).
+  `H−L ≥ R_phi = ΣEφ(C_i)−target ≥ R2 = ΣE[−ln C_i]−target ≥ R_J`
+  (with the relevant Jensen inequalities; `R_rep≤R2` etc.).  `R_full` is a
+  separate relaxation and is **not** universally ordered below R_J/R2:
+  Phase-67 stress tests found R_J<R_full in 128/504 and R2<R_full in 67/504
+  small random codes.  Only the chain above is used as a theorem.
 
 Positivity history:
 
