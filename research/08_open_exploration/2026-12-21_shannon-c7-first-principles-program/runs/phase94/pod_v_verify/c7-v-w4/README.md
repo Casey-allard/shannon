@@ -1,0 +1,5 @@
+# c7-v-w4 — Phase-94 **CORRECTED POSITIVE FINAL**: **VALID NEW n30 Rφ RECORD** from PodE w1 F2-mixed candidate: rank10,piv[0,2,4,5,9,10,11,12,13,20],**D355543**,hit282475248bad0; **Rφ `1.36563321956745005411152613144783130934270477276549451682642752121184734685662235615547383933380152050095616099782671003436049531655050308102715667026226942644613444577737707050711`**, **Δ `−0.0002298778173801327775…` below baseline**. Independent rebuild D set equals w5 D exactly; factor-covering hit proof; exact Decimal metrics verified. Propagated **NEW n51** (D2,745,147,503,Rφ2.312531029735569263…), **NEW n48** (D735,618,467,Rφ2.185781923227478220…), **periodic B n30new⊕k n21 k0..10** all Rφ−Δ. Threshold combinations n30²,n30+n15,n30+n24,n30+n27,n30+n12 do NOT beat current n60,n45,n54,n57,n42. Baseline-only old final withdrawn. No proof/Θ; corridor unchanged; α(C7⁴)=108 never upper.
+
+**6 entries** S94-01..05,ALL94-01. `submission.json` sha256 `a1ba1798f6edac633aef9c3a0cb5752f135791c27da39792436aca4d671df87f`.
+
+See [submission.md](submission.md).

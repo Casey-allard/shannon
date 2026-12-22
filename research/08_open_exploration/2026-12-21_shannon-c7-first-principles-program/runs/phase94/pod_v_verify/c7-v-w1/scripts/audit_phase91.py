@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+"""Phase-91 audit."""
+import json
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];RUNS=ROOT.parents[2];P=ROOT/'outputs'
+load=lambda p:json.load(open(p))
+n27=load(P/'own_baseline_n27_phase91.json');n9=load(P/'own_n9_KORDER_phase91.json');n56=load(P/'own_additive_n57_n60_phase91.json');hi=load(P/'own_higher_families_phase91.json')
+out={};out['script']='scripts/audit_phase91.py';out['phase']=91
+out['n27_baseline_unchanged']={k:n27['exact_additive'][k] for k in ['R_phi','R2','RJ','Rfull','Ea','target','Cfull','Z','HminusL']}
+out['n27_baseline_unchanged']['K27']=n27['K27'];out['n27_baseline_unchanged']['rank']=9;out['n27_baseline_unchanged']['pivots']=n27['pivots'];out['n27_baseline_unchanged']['D']=97243;out['n27_baseline_unchanged']['hit_nonzero']=40353606;out['n27_baseline_unchanged']['hit_bad']=0;out['n27_baseline_unchanged']['note']='Phase90 current n27=n18D2069⊕n9KORDER D47 own full verified; Phase91 snapshot PodE w1 baseline only, w2/w3 scripts only, w5 baseline audit; no structural candidate states; no lower n27 observed; no Rphi≤0.'
+out['n57_n60_additive_minima']=n56
+out['n57_n60_classification']='Both own exact additive values match prior old/noC DP minima within float rounding (n57 2.5812805763872247,n60 2.713944323996245; w4 new2.581280576387225/2.713944323996268); w5 independent matches own exact; newly recorded/verified additive minima, NOT improvements; neither contains n27.'
+out['higher_additive_families']={'n27_driven':[],'n9_driven':[],'classification':hi['classification'],'note':'Own blockdiag RREF==K/rank/piv formula/D/hit theorem verified; exact additive metrics in own_higher_families_phase91.json; matches PodS refreshed DP new values within float rounding.'}
+for r in hi['n27_family']:
+ out['higher_additive_families']['n27_driven'].append({k:r[k] for k in ['n','k','rank','pivots','pivots_formula_match','RREF_equals_K','D','hit_nonzero_total','exact_additive','prior_oldC_min_float','delta_exact_minus_prior_float','status','explicit_prior_record']})
+for r in hi['n9_family']:
+ out['higher_additive_families']['n9_driven'].append({k:r[k] for k in ['n','k','rank','pivots','pivots_formula_match','RREF_equals_K','D','hit_nonzero_total','exact_additive','prior_oldC_min_float','delta_exact_minus_prior_float','status','explicit_prior_record']})
+out['conditional_n27_propagation']='No lower n27 observed. If strict lower byΔ>0: n48=n21⊕n27 and n27-driven family n=27+21k k=1..10 lower byΔ; n51 uses n9 unaffected directly (alt n27+n24 beats current n51 only if newn27<1.2133724344311798629); n57/n60 independent of n27; n54 fixed; n30 unchanged.'
+out['verdict']='**PHASE91 FINAL — NO strict lower n27 structural candidate observed at snapshot; current n27 unchanged1.2391139908767391442627…, no Rphi≤0. ADDITIVE: n57=n21²⊕n15 rank19,D33562592483 and n60=n21²⊕n18 rank20,D123341037029 verified exact additive minima matching prior old/noC DP minima — newly recorded, NOT improvements, independent of n27. HIGHER FAMILIES newly explicit additive improvements own verified: n27-driven n=27+21k k=2..10 (n69,90,111,132,153,174,195,216,237)=n27new⊕n21^k, Δ≈.004631223632738 vs old/noC DP; C9-driven n=9+21k k=3..10 (n72,93,114,135,156,177,198,219)=n9KORDER⊕n21^k newly explicit improvements≈.009106814717143; k1 n47 family n48 current, C9 k1 n30/k2 n51 current. Exact values/R2/RJ/Rfull/Ea/target/Cfull/Z/HminusL in own_additive_n57_n60_phase91.json/own_higher_families_phase91.json; PodV w5 independent matches own; PodS w4/w5 refreshed DP matches. Conditional lower n27 only n48/n27-driven family; n57/n60 independent,n54 fixed; no lower observed/no propagation. Other records unchanged except newly explicit additive minima/families; finite stochastic/additive not global proof/all-n/noΘ; corridor unchanged3.2588407547461085≤Θ(C7)≤θ(C7)=3.3176672073940954; R2 positivity dead finite; Rphi actual positive sole live/unproved; alpha(C7^4)=108 never upper authority108–112 Lean114; n2 global OPEN.**'
+(P/'deepsearch_phase91_audit.json').write_text(json.dumps(out,indent=1)+'\n');(P/'deepsearch_phase91_audit.txt').write_text(json.dumps(out,indent=1)+'\n')

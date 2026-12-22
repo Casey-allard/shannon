@@ -65,14 +65,14 @@ Positivity history:
 | 21 | .946897810168 | .603579007197 | .045090372 |
 | 24 | 1.099388473121 | .684830218285 | .045807853 |
 | 27 | 1.239113990877 | .663764922297 | .045893111 |
-| 30 | 1.365863097385 | .746335572989 | .045528770 |
+| 30 | 1.365633219567 | .756864098830 | .045521107 |
 | 33 | 1.505986090458 | .937645374176 | .045635942 |
 | 36 | 1.634382766219 | 1.028614455260 | .045399521 |
 | 39 | 1.767046513828 | 1.124587363702 | .045308885 |
 | 42 | 1.893795620336 | 1.207158014393 | .045090372 |
 | 45 | 2.046286283290 | 1.288409225482 | .045473029 |
-| 48 | 2.186011801045 | 1.267343929494 | .045541913 |
-| 51 | 2.312760907553 | 1.349914580186 | .045348253 |
+| 48 | 2.185781923227 | 1.277872455335 | .045537123 |
+| 51 | 2.312531029736 | 1.360443106027 | .045343746 |
 | 57 | 2.581280576387 | 1.632193462457 | .045285624 |
 | 60 | 2.713944323996 | 1.728166370898 | .045232405 |
 
@@ -80,6 +80,8 @@ These are finite candidates, not global lower bounds.  n21 and n42 share the
 lowest tested per-coordinate value (.04509037).  R_phi can be lowered
 appreciably by non-product coupling/order but every tested value remains
 positive.
+
+Phase 94 replaced n30 by the F2-mixed record `1.36563321956745` (delta `.00022987781738`), which lowers n48 and n51 and every n30-derived periodic record: the n=30+21k and n=48+21k chains are lowered by the same delta up to n300 (26 lengths). The earlier Phase-91 n=27+21k and n=9+21k families are superseded where they overlap these chains; n27, n57 and n60 remain unchanged. See `PHASE94_SYNTHESIS.md`.
 
 ## Other exact finite results worth retaining
 

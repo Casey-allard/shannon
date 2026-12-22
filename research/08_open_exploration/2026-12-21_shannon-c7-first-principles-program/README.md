@@ -276,4 +276,5 @@ What changed in the corridor or in the diagnostic map, and what the next campaig
 - **2026-12-22 06:33 EST (Phase 91)** — No lower n27; n57/n60 newly recorded additive minima (ties), plus new additive families n=27+21k (n69..n237) and n=9+21k (n72..n219). Pod V live ledger29 entries,0 claims. See `PHASE91_SYNTHESIS.md`.
 - **2026-12-22 06:44 EST (Phase 92)** — n18 exact order DP: identity global Rphi optimum; n21 closed-DP candidate exact tie, not lower. No new record, no propagation. Pod V live ledger24 entries,0 claims. See `PHASE92_SYNTHESIS.md`.
 - **2026-12-22 07:03 EST (Phase 93)** — No lower n27/n18. Pod E exhaustive n18 single-column 72,455 tie, n27 F1 complete + 357,082 SA no lower; PodS partial no lower. No new record/propagation; Pod V live ledger24 entries,0 claims. See `PHASE93_SYNTHESIS.md`.
+- **2026-12-22 07:28 EST (Phase 94)** — New n30 F2 record 1.365633219567450 (D355543,rank10) beats 1.365863097385 by Δ=.00022987781738. Propagates to new n48 2.185781923227478, n51 2.312531029735569, and n30+21k/n48+21k families up to n300 (incl. n240); n57,n60,n42,n45,n54 etc hold. Pod V live ledger31 entries,0 claims. See `PHASE94_SYNTHESIS.md`.
 

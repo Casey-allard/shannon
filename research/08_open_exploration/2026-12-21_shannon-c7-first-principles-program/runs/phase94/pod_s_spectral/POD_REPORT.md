@@ -1,0 +1,37 @@
+# Pod S — POD_REPORT Phase 94
+
+| Field | Value |
+| --- | --- |
+| Pod | `c7-pod-s` (lead + same five workers `c7-s-w1..w5`) |
+| Tree / timeline | `tree-6be26c8968d658d3` / timeline solve-phase94 |
+| Phase | 94 — independent direct structural search around current n30=n21D7721⊕n9KoptD47 Rphi1.365863097384830186889,rank10,D362887; seek lower; if lower check n51 and periodic B |
+| Write scope | `runs/phase94/pod_s_spectral/` only |
+| Corridor | **unchanged** `3.2588407547461085 ≤ Θ(C7) ≤ 3.3176672073940954`; no finite-only C7 claim |
+| Status | Phase-94 complete with **frozen partial/limited search coverage**: no genuine lower/no Rphi≤0 found; baseline holds; no n51/periodic-B/n57 propagation. w5 semi-audit pass:true,audit_complete:true with limited-coverage caveat; all w1–w5 real docs present. |
+
+## Headline: NO genuine Rphi lower than current n30 `1.365863097384830186889`; NO Rphi≤0; D362887,rank10 baseline holds; no n51/periodic-B/n57 propagation. Coverage frozen partial/limited.
+
+## 1. Current n30 baseline full-kernel verified
+Blockdiag n21 D7721 rows0–6 cols0..20 ⊕ n9 Kopt D47 rows7–9 cols21..29. **rank10,piv[0,1,2,3,4,7,11,21,23,25],free[5,6,8,9,10,12,13,14,15,16,17,18,19,20,22,24,26,27,28,29],degrees200,signstab4/orbit268435456,D362887,Z18.922399020411333; hitting282,475,248 nonzero bad0 (factors823542/342 bad0 + C++ full bitset exact TOTALBAD0). Rphi `1.365863097384830186889`** (w1/w4 safe1.3658630973940715;w2 own1.3658630973862758;w3 1.365863097384831), **R2 `.7463355729890439`, RJ `.5033783210049767`, Rfull−.5926985619743447, Ea10.538390093780314, target6.205663851156547, Cfull.00365022930825295.** w3 gap `.619527524395787`,per `.045528769912828`,b* margin `1.296692503907593`>0,Iq29.77219277624519,ratio21.797347650177343;hist/digest e4847370e4ac2a1c80e7f74c6fefd22b saved. Natural MI(21|9)=0 product;other cuts positive. Beats old n30=B²1.3749699121019736 by.009106814717143;alternatives n27new+L3 1.391604653830,n18+n12 1.379236983950,n24+n6 1.396235877463,n21+n6+L3 1.396235877463,n15+n12+L3 1.399063899294,B²1.374969912102;new n21+n9new minimum.
+
+## 2. w1 deep structural SA — FROZEN PARTIAL, no lower (real docs)
+Seed full MITM D362887,rank10,Zsame,full bitmask all7^10=282,475,249 good282,475,248,bad_all1,bad_nonzero0,Rphi safe1.3658630973940715,R2.7463355730030798,RJ.503378321009424,Rfull−.5926985619743457. **Latest states main proposals22,rank_reject0,rank10=22,fullchecks22,hit_reject16,hit_pass6,D rebuilds6,stats6,86.27s;b proposals23,rank_reject1,rank10=22,fullchecks22,hit_reject15,hit_pass7,D rebuilds7,stats7,90.10s. Totals proposals45,rank_reject1,rank10/fullchecks44,hit_reject31,hit_pass13,D rebuilds/stats13;histories empty;completefalse;best baseline;no lower/no≤0.** Block-preserving K21/K9/both edits;perturbed D changed343899,356025,382251,357623,378329,393771 etc all Rphi higher best nonbaseline main1.395945,b1.377697,range1.41–1.63. Full hit+MITM every accepted;no D slicing;cross-block joint edits requiring independent n30 MITM not attempted.
+
+## 3. w2 structural single-entry probe — CORRECTED PARTIAL, no lower (real docs)
+Correct baseline own factor MITM D21=7721,D9=47: **D362887,rank10,Zsame,Rphi1.3658630973862758,R2.7463355729893884,RJ.5033783210050415,Rfull−.5926985619743447,Ea10.538390093780314,target6.205663851156547,Cfull.00365022930825295; C++ bitset MITM full hitting TOTALBAD0 over all282,475,248 nonzero in0.15s.** Budget hit during n21-block single-entry loop(882 in block;1800 all single-entry). **262 accepted edits fully evaluated via full factor MITM D21 rebuild+additive stats;D30 range[290977,407443];lower_count0;52.1s;budgetTrue.** Best Rphi1.3658630973862749 atD362887 vs base−9e−16 rounding tie,NOT genuine;R2.7463355729893884,RJ.5033783210050433. BestR2 `.6230408115140917` atD294831,Rphi1.422988614692471>base,RJ.4177659626678556 tradeoff;bestRJ `.4137057798464274` atD366741,Rphi1.4464071799233273,R2.6546357618229288 tradeoff. Not reached rest n21-block single-entry,n9-block162,cross-block756,scales150,swaps435/insertions/random/SA,shears,gauges/signs,two-entry/block. Compiled hitmitm/temp removed.
+
+## 4. w3 gauge/structural probes — real docs, no lower
+RowGL/sign exact gauges ties baseline1.3658630973848291;30 random full coordinate perms bestRphi1.7885004799807218>base,minR2.1.0700949942446112>base. All45 n9-block non± invalid (only9 sign flips valid);n21 sample8 non± invalid. **n9-block single replacements60→7 valid/53 invalid(11.7%),D362887–393771,bestRphi1.4225463958749471>base,R2.822288>base;n9 double30→1valid/29invalid,D270235,Rphi1.547762877696,R2.875826 worse;n9 shears60→21valid/39invalid(35%),D316561–393771,bestRphi1.384122096110261>base,minvalidR2.7337390872653102<base at Rphi cost tradeoff;n21 single10 0valid;double3 0valid;n21 shears8→5valid/3invalid,D343899–391651,bestRphi1.389000346665041>base,minR2.771616>base.** No lower/no≤0.
+
+## 5. w4 independent fresh search — FROZEN PARTIAL order/gauge only, no lower (real docs)
+Correct baseline MITM D362887,rank10,Zsame,full hitting282,475,248bad0 in1.35s, safe Rphi1.3658630973940715 rounding,R2.7463355730030807,RJ.5033783210094249,Rfull−.5926985619743457,Ea10.538390093780315,target6.205663851156547,Cfull.0036502293082529536. **At wrap:30 order/gauge evaluations (29 adjacent swaps+1 random swap), structural mutation_attempts0,accepted_hitting0,wall105.6s;best identity baseline;no accepted structural mutation;no lower/no≤0.** Very limited order/gauge-only coverage;process stopped;Phase92 invalid exact_dp NOT used;binary/temp removed;no D slicing.
+
+## 6. Propagation / periodic B
+**Baseline holds Δ=0; no verified lowering; no propagation.** If future verified n30 dropΔ>0: new n30 record; **n51=n21²⊕n9=n21⊕newn30 current2.312760907553 lowersΔ**; **periodic family n=30+21k,k≥0 (n30,51,72,93,114,135,156,177,198,219) each lowersΔ** (n72 3.259658717721068→−Δ,n93 4.206556527889187→−Δ,n114 5.153454338057307→−Δ;generally additive n30+k·n21 ranks10+7k,D362887×7721^k,Z18.922399020411333×7.832192218161073^k,Cfull.00365022930825295×.019341592981391726^k). **n57 candidate n30⊕n27 current2.6049770882615118 beats current n57 record2.581280576387225 only if Δ>.0236965118743**;n30+n27 candidate not current n57 otherwise. Other records not containing n30 unchanged (n48,n60,n69,n90,n27,n18,n9 etc). No verified lower⇒unchanged;no Rphi≤0.
+
+## 7. Audit/open
+w5 semi-audit final **pass:true,audit_complete:true**:baseline D362887,rank10,piv[0,1,2,3,4,7,11,21,23,25],hitting282475248bad0,Rphi1.365863097384830186889;w1 frozen partial main22/6 pass,b23/7 pass,totals45props/44checks/13 full eval,bestbaseline;w2 corrected baseline own1.3658630973862758,TOTALBAD0,262 n21-block single-entry eval,D290977–407443,lower0,tie rounding,bestR2/RJ tradeoffs;w3 probes no lower;w4 order/gauge30 only no mutations;no Rphi≤0;no propagation;coverage limited/partial;no global proof;no finite-only Θ. All real docs present.
+
+**Open:** n30 D362887,rank10,Rphi1.365863097384830186889 holds;no genuine lower/no Rphi≤0 found;w1 partial45 proposals/44 fullchecks/13 full MITM+stats;w2 partial262 n21-block single-entry edits only;w3 small probes;w4 order/gauge30 only;full1800 single-entry/scales/shears/replacements/two-entry/deep SA/ILS/large neighborhoods not completed;global min not proven;no all-n;float64;no exact/interval cert;no finite-only Θ;corridor unchanged.
+
+Files: PHASE94_RESULTS.md, BLOCKER.md, LEDGER.md, ROSTER.json, POD_REPORT.md/json, README.md, lead/, w1_n30_structural_sa/, w2_n30_exhaustive/, w3_n30_theory/, w4_independent_n30_search/, w5_phase94_audit/.
