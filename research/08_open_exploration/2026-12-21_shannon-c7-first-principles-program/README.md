@@ -173,6 +173,9 @@ Dated entries, newest last. Record negative results too.
   +.006290758767, R_phi min +.429682791, both positive; no R2/Rphi≤0.
   R_J/R_full can be negative. Pod V: 28 entries, 0 claims.
   See `PHASE28_SYNTHESIS.md`.
+- **2026-12-21 19:19 EST (Phase 29)** — n12 4D hitting-plane scan: no
+  R2/Rphi≤0; minima .04391086/.57389914 (worse than n9 .00629076/.42968279).
+  Pod V: 29 entries, 0 solution claims. See `PHASE29_SYNTHESIS.md`.
 
 ## Claims
 

@@ -1,0 +1,56 @@
+{
+  "member": "c7-e-w1",
+  "phase": 29,
+  "task": "task-155",
+  "status": "candidate",
+  "phase29_status": "Implemented n=12 D-trie evaluator (vectorized 3^12=531441 signed offsets filtered by 4 mod7 constraints; D sizes169/121/143/117; weights W_d=u^wt/Z; trie DP for EC/EH/Ephi/Cfull). Verified baselines K6,K*,L3,n9shear and n12 direct sums to tensor additivity <=9e-16: K6+K6 R2=.380506946052,Rphi=.657640101119,RJ=.211297533798,Rfull=-.130694001638; K*+K* R2=.061494215950,Rphi=.656389156946,RJ=-.040796239919,Rfull=.09634222216; K6+K* R2=.221000581001,Rphi=.657014629032,RJ=.08525064694,Rfull=-.017175889739; n9shear+L3 R2=.087541969856,Rphi=.668922237954,RJ=.060428641,Rfull=.084426996. H-L=1.176138541482=8ln7-12lnθ. All n12 R2/Rphi positive; no R2/Rphi<=0; no indecomposable 4D search in w1; no unconditional Theta claim.",
+  "target": "Phase 29 w1: implement n12 D-trie evaluator (D=Kperp cap {0,+-1}^12 filter from 3^12=531441 by4 constraints; weights W_d=u^wt/Z; trie DP); verify n12 direct sums K6+K6, K*+K*, K6+K*, n9shear+line tensor-additive; report D sizes/timings/exact R2,Rphi,RJ,Rfull,H-L=8ln7-12lnθ.",
+  "phase29_findings": [
+    "n12 evaluator implements vectorized generation of 3^12=531441 signed offsets {0,1,6}^12, filtering by all 4 mod-7 orthogonality constraints K·d=0; D sizes 169(K6+K6),121(K*+K*),143(K6+K*),117(n9shear+L3). Weights W_d=u^wt; Z=sum W_d; trie DP computes EC,E[-lnC],EH,Ephi per level; E[a]=sum W wt/Z; Cfull=sum (W/Z)^2; target=Ea ln(1/u); RJ=sum-lnEC-target; R2=sum EL-target; Rphi=sum Ephi-target; Rfull=-lnCfull-target; H-L=sumEH-target=(n-dimK)ln7-n ln theta.",
+    "Baselines reproduced: K6 n6 RJ .105648767,R2 .190253473,Rphi .328820051,Rfull -.065347001; K* n6 RJ -.020398120,R2 .030747108,Rphi .328194578,Rfull .048171111; L3 n3 R2 .081251211,Rphi .152490663,Rfull .081251211; n9 shear R2 .006290758767,Rphi .516431575,Rfull .003175785,RJ -.020822570,Ea2.801243956,D39.",
+    "n12 K6+K6: D169, Ea4.024574378, RJ .211297533798, R2 .380506946052, Rphi .657640101119, Rfull -.130694001638, H-L1.176138541482. Additivity residuals <=9e-16 (2xK6).",
+    "n12 K*+K*: D121, Ea3.540783115, RJ -.040796239919, R2 .061494215950, Rphi .656389156946, Rfull .09634222216, H-L1.176138541482. Additivity verified.",
+    "n12 K6+K*: D143, Ea3.782678747, RJ .08525064694, R2 .221000581001, Rphi .657014629032, Rfull -.017175889739, H-L1.176138541482. Additivity verified.",
+    "n12 n9shear+L3: D117, Ea3.565491919, RJ .060428641, R2 .087541969856 (=.006290758767+.081251211089), Rphi .668922237954 (=.516431575+.152490662954), Rfull .084426996, H-L1.176138541482.",
+    "All four n12 direct sums hit {3,4} (2400 nonzero combos checked each); tensor additivity residuals <=9e-16; H-L matches 8ln7-12lnθ=1.17613854148181.",
+    "Timing/cost: vectorized 3^12 offset generation+filter ~.054-.072 s; total per n12 candidate .061-.079 s on this machine pure Python/NumPy; D nodes <=D*12; no dense |Kperp|=7^8 arrays formed.",
+    "All n12 R2 (.06149-.38051) and Rphi (.65639-.66892) positive; Rfull can be negative (K6+K6,K6+K*) while R_J/R2/Rphi survive (K*+K* has RJ<0<R2<Rphi); no R2/Rphi<=0. No genuinely indecomposable 4D hitting search in w1 deliverable; no proof; no unconditional Theta claim."
+  ],
+  "proof_attempt_steps": [
+    "Implemented vectorized n12 D construction and translation-invariant trie DP including C_full and R_full.",
+    "Verified n6 K/K*, n3 L3, n9 shear baselines against Phase27/28 values.",
+    "Verified four n12 direct sums and tensor additivity for Ea,target,RJ,R2,Rphi,Rfull,H-L; reported D sizes/timings."
+  ],
+  "missing_all_n_lemma": "Global positivity proof for R2/Rphi remains open; R_J/R_full positivity already refuted at n6/n9. No indecomposable 4D hitting-plane search in this w1 deliverable; direct sums all positive. No R2/Rphi<=0 found; no unconditional Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "n12 direct sums all R2/Rphi positive: K6+K6 .380506946/.657640101; K*+K* .061494216/.656389157; K6+K* .221000581/.657014629; n9shear+L3 .087541970/.668922238.",
+    "Rfull negative at K6+K6 (-.130694002) and K6+K* (-.017175890) while R2/Rphi positive; RJ negative at K*+K* (-.040796240) while R2=.061494216,Rphi=.656389157.",
+    "No R2/Rphi<=0; no counterexample to actual H-L=1.176138541482 >0."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase29/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase28.md",
+    "submission.json",
+    "submission_phase28.json",
+    "scripts/trie12.py",
+    "outputs/trie12.json"
+  ],
+  "claims": [
+    {
+      "text": "n12 vectorized D-trie evaluator implemented: 3^12 offsets filter by4 constraints; D sizes169/121/143/117; weights W=u^wt/Z; computes EC/EH/Ephi/Cfull/R2/Rphi/RJ/Rfull/H-L",
+      "status": "exact formula + implementation + timings",
+      "evidence": "scripts/trie12.py; outputs/trie12.json; README.md sections 0-1"
+    },
+    {
+      "text": "n12 direct sums verified tensor-additive <=9e-16: K6+K6 R2 .380506946/Rphi .657640101; K*+K* .061494216/.656389157; K6+K* .221000581/.657014629; n9shear+L3 .087541970/.668922238; H-L1.176138541482",
+      "status": "numeric exact trie; matches additive components",
+      "evidence": "outputs/trie12.json"
+    },
+    {
+      "text": "Rfull negative at K6+K6/K6+K*; RJ negative at K*+K*; R2/Rphi positive all four; no R2/Rphi<=0; no indecomposable 4D search in w1; no unconditional Theta claim",
+      "status": "numeric/scope-open",
+      "evidence": "README.md sections 0,2,4; outputs/trie12.json"
+    }
+  ]
+}
