@@ -1,0 +1,59 @@
+import numpy as np,itertools,math,json,os
+u=1/(2*math.cos(math.pi/7)); ln1u=math.log(1/u); ln7=math.log(7)
+def rref(M):
+ A=[r[:] for r in M]; rows=len(A); cols=len(A[0]); piv=[]; r=0
+ for c in range(cols):
+  f=next((i for i in range(r,rows) if A[i][c]%7),None)
+  if f is None: continue
+  A[r],A[f]=A[f],A[r]; inv=pow(A[r][c],-1,7); A[r]=[(x*inv)%7 for x in A[r]]; piv.append(c)
+  for i in range(rows):
+   if i!=r and A[i][c]%7:
+    q=A[i][c]; A[i]=[(A[i][j]-q*A[r][j])%7 for j in range(cols)]
+  r+=1
+  if r==rows: break
+ return A,piv,r
+def phi(C):
+ C=min(1.0,max(1/7.0,float(C))); best=1e9
+ for m in range(1,8):
+  if abs(C-1/m)<1e-12: best=min(best,math.log(m))
+  if m==1: continue
+  for k in range(1,m):
+   pp=k/m; var=C/m-1/(m*m)
+   if var<-1e-14: continue
+   d=math.sqrt(max(0.0,var)/(pp*(1-pp))); b=1/m+(1-pp)*d; a=1/m-pp*d
+   if a<-1e-12 or b<-1e-12: continue
+   a=max(a,0.0); b=max(b,0.0); H=0.0
+   if b>0: H-=k*b*math.log(b)
+   if a>0: H-=(m-k)*a*math.log(a)
+   best=min(best,H)
+ return best
+def ev(K):
+ K=np.array(K,dtype=np.int64); R,piv,rank=rref(K.tolist()); n=K.shape[1]
+ # brute hitting all nonzero F7^5 codewords
+ coeff=np.array([c for c in itertools.product(range(7),repeat=5) if any(c)],dtype=np.int64); V=(coeff@K)%7; bad=int(np.sum(~np.any((V==3)|(V==4),axis=1)))
+ # independent MITM D=Kperp cap{0,+-1}^15 split 7+8: solve sum_{i<7} K[:,i] d_i = - sum_{i>=7} K[:,i] d_i
+ vals=(0,1,6)
+ L={}
+ for tup in itertools.product(range(3),repeat=7):
+  v=np.array([vals[t] for t in tup],dtype=np.int64); sy=tuple((K[:,:7]@v%7).tolist()); L.setdefault(sy,[]).append(v)
+ DD=[]
+ for tup in itertools.product(range(3),repeat=8):
+  v=np.array([vals[t] for t in tup],dtype=np.int64); sr=tuple((K[:,7:]@v%7).tolist()); need=tuple((-x)%7 for x in sr)
+  for lv in L.get(need,[]): DD.append(np.concatenate([lv,v]))
+ assert len(DD)==len({tuple(x) for x in DD}); wt=[int(np.sum(d!=0)) for d in DD]; w=[u**k for k in wt]; Z=sum(w); q=[x/Z for x in w]; E=sum(p*k for p,k in zip(q,wt)); target=E*ln1u; Cfull=sum(p*p for p in q); Rfull=-math.log(Cfull)-target
+ EC=[]; El=[]; Ep=[]
+ for i in range(n):
+  g={}
+  for j,d in enumerate(DD): g.setdefault(tuple(d[:i]),{}); key=int(d[i]); g[tuple(d[:i])][key]=g[tuple(d[:i])].get(key,0.0)+q[j]
+  ec=en=ep=0.0
+  for kk,mp in g.items():
+   tot=sum(mp.values()); C=sum((v/tot)**2 for v in mp.values()); ec+=tot*C; en+=tot*(-math.log(C)); ep+=tot*phi(C)
+  EC.append(ec); El.append(en); Ep.append(ep)
+ from collections import Counter
+ hist=dict(sorted(Counter(wt).items()))
+ return dict(K=K.tolist(),rank=rank,pivots=piv,RREF=R,nonzero_checked=len(coeff),hitting_bad=bad,D=len(DD),weight_hist=hist,Z=Z,Ea=E,target=target,Cfull=Cfull,EC=EC,Elog=El,Ephi=Ep,R2=sum(El)-target,Rphi=sum(Ep)-target,RJ=-sum(math.log(x) for x in EC)-target,Rfull=Rfull,Iq=(n-rank)*ln7-math.log(Z)-target)
+R='/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase65'
+own=json.load(open(R+'/pod_v_verify/lead/outputs/own_n15_candidate_recheck.json'))['candidates']; out={}
+for nm in ['new_lowest_state_b','new_lower_state_c_chain5_step450','new_listed_chain6_step392','prior_improved_chain6_step112']:
+ K=own[nm]['input_K']; print('verifying',nm); r=ev(K); out[nm]=r; print(nm,'rank',r['rank'],'piv',r['pivots'],'hitbad',r['hitting_bad'],'D',r['D'],'Rphi',r['Rphi'],'R2',r['R2'],'RJ',r['RJ'],'Rfull',r['Rfull'],'Ea',r['Ea'],'target',r['target'],'Cfull',r['Cfull'],'Z',r['Z'])
+with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'outputs','independent_new_n15_candidates.json'),'w') as f: json.dump(out,f,indent=1)
