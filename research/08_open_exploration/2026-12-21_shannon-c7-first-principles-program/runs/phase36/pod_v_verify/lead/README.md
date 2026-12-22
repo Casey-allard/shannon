@@ -1,0 +1,8 @@
+# c7-pod-v — Pod V lead (Phase 36)
+
+Same 6 roster; shared task-178; tree-6be26c8968d658d3. Write scope runs/phase36/pod_v_verify/.
+- Receipts outputs/pod_v_harness_p36.json ALL_EXACT_SELFTESTS_PASSED, check_pod_l_constants_p36.json PASS, check_msquad47_p36.json exact L3 refutation; weighted_c5 carried.
+- scripts/build_ledger.py and scripts/build_report_p36.py generate ../CLAIM_LEDGER.*, ../POD_REPORT.*, ../ROSTER.json; corrections from scripts/corr_p36.json.
+- CLAIM_ENTRIES.json: 6 lead-curated (P36-CAL-01, P36-STATE, P36-RESULT-N21GEOM, P36-RESULT-SEARCH, P36-W1-REPRO, P36-CORR-REGISTER); all five submissions integrated.
+
+Verdict: NO complete proof and NO n21 R2/Rphi≤0 counterexample/drop below n9. n21 7D hitting K exact P21 verified Ksize7^7=823543 all823542 nonzero hit,K⊥7^14=678,223,072,849,D3993–9591,MITM10+11 236196 offsets,H−L+2.058242447593166 positive; direct sums additive R2/Rphi positive. Combined n21 tested minima R2+.050201623217949 (n9+2n6bestR2min/n12best+n9bestR2,D4719,RJ−.015467806188,Rphi1.171275675179,Rfull.099518007026),Rphi+1.01185624525192 (2n9Rphimin+line,D5043,R2.604154186392,RJ+.486510357364,Rfull−.013037673952); both positive far above n9 .006290758767/.429682791149. Pod E w2 final18 any false; w4 partial6 minR2+.067784974717/minRphi1.137074398; Pod S late w2 bestRphi1.053952245671,w4 tested363 bestRphi1.053952245685 both>Pod E min,minR2 additive matches. w3 mislabel n12K*K*+n9best actual .067784974717/1.172820732; w5/w1 17-plane snapshot minR2 .06778497 stale vs final18 .050201623218; root w1 docs status stale; Pod S w4/w2 late outputs exist. No H−L/Θ counterexample; nonexhaustive float64 no cert/no all-n proof; corridor unchanged; NO complete proof. See ../PHASE36_VERIFICATION.md.
