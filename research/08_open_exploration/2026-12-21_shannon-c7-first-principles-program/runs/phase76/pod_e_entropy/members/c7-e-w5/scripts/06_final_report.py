@@ -69,7 +69,9 @@ def scan_peer(who, base_rref):
                           "rank", "pivots", "hit_bad", "hitting_bad", "bad", "n", "complete",
                           "status", "overall_pass", "improved", "improved_vs_baseline",
                           "below_baseline", "improved_flag", "R_phi_le_0", "R_phi_le_zero",
-                          "best_Rphi", "final_Rphi", "best_R_phi", "baseline_R_phi"):
+                          "best_Rphi", "final_Rphi", "best_R_phi", "baseline_R_phi",
+                          "R_phi_float", "R_phi_decimal80", "best_R_phi_float",
+                          "best_R_phi_decimal80", "R_phi_decimal70", "best_R_phi_decimal70"):
                     if k in x and not isinstance(x[k], (list, dict)):
                         m[k] = x[k]
                 mat = None
@@ -97,16 +99,31 @@ def scan_peer(who, base_rref):
         walk(obj, "", {})
         docus.append({"file": rel,
                       "top_keys": list(obj.keys()) if isinstance(obj, dict) else type(obj).__name__})
-    cands = [m for m in matrices if isinstance(m["metrics"].get("R_phi"), (int, float))]
+    def _rphi(m):
+        met = m["metrics"]
+        for k in ("R_phi", "R_phi_float", "R_phi_decimal80", "best_R_phi",
+                  "best_R_phi_float", "best_R_phi_decimal80", "R_phi_decimal70",
+                  "best_Rphi", "final_Rphi"):
+            v = met.get(k)
+            if isinstance(v, (int, float)) and not isinstance(v, bool) and k != "R2":
+                return float(v)
+            if isinstance(v, str):
+                try:
+                    return float(v)
+                except ValueError:
+                    pass
+        return None
+    cands = [(m, _rphi(m)) for m in matrices]
+    cands = [(m, v) for m, v in cands if v is not None]
     if cands:
-        mn = min(cands, key=lambda m: m["metrics"]["R_phi"])
+        mn, mnv = min(cands, key=lambda mv: mv[1])
         best = {"n21": {
-            "min_reported_R_phi": mn["metrics"]["R_phi"],
+            "min_reported_R_phi": mnv,
             "locator": mn["locator"], "file": mn["file"],
             "reported_D": mn["metrics"].get("D", mn["metrics"].get("D_size")),
             "baseline_equiv": mn.get("baseline_equiv"),
             "all_reported_R_phi_below_baseline": bool(
-                mn["metrics"]["R_phi"] < al.PHASE76_BASELINE_INFO["n21_D7633"]["R_phi"] - 1e-9),
+                mnv < al.PHASE76_BASELINE_INFO["n21_D7633"]["R_phi"] - 1e-9),
         }}
     else:
         best = {"n21": {"min_reported_R_phi": None,

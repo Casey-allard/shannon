@@ -135,7 +135,7 @@ def main():
                 print("  ", fn, "parse_error", sm["parse_error"][:80]); continue
             keys = {k: sm[k] for k in sm if k in ("status", "verdict", "overall_pass", "all_ok",
                                                   "complete", "best_Rphi", "seconds")}
-            if "best" in sm:
+            if "best" in sm and isinstance(sm["best"], dict):
                 b = sm["best"]
                 keys["best"] = {k: b.get(k) for k in ("R_phi", "R2", "D", "rank", "source", "tag") if k in b}
             if "embedded_candidates" in sm:

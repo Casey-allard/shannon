@@ -1,9 +1,9 @@
-# Phase 76 / Pod E / `c7-e-w3` — n21 D7633 record verification, theory/order/neighborhood guidance, prefix-focused order search
+# Phase 76 / Pod E / `c7-e-w3` — n21 D7633 verification, theory/order/neighborhood guidance, prefix-focused order search (NEW BEST ORDER found)
 
 **Scope:** write only under `runs/phase76/pod_e_entropy/members/c7-e-w3/`.
 **Pinned Python:** `CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error`.
 **Role:** independent baseline verification, symmetry/order/neighborhood guidance, order search if useful.
-**Result: all 118 checks pass** (`01`: 50, `02`: 29, `03`: 39). **Baseline verified exact; no new best.**
+**Result: all 96 checks pass** (`01`: 50, `02`: 29, `03`: 12, `05`: 2, `06`: 3). **Baseline verified exact; NEW BEST ORDER found for the same D=7633 code; no new generator/D.**
 Corridor unchanged: `3.2588407547461085 <= Theta(C7) <= vartheta(C7) = 3.3176672073940954`.
 
 > **Headline.** The Phase-76 brief matrix is independently verified directly from its full 7×21 rows:
@@ -13,12 +13,15 @@ Corridor unchanged: `3.2588407547461085 <= Theta(C7) <= vartheta(C7) = 3.3176672
 > `R2 = 0.6198393001165309146252258950263103994918347046065920806508915757226134002081244`,
 > `R_J = 0.4362342545410102873146360035487770057942977436776540639812907670977472098924289`,
 > `R_full = -0.4941434901343840355913279908785786112092986367853595220338324160978515076794401`.
-> At identity order the record is a strict one-move order local optimum modulo an exact **10! plateau**
-> on positions 11..20 (position 10 is a strict completing slot for the fixed first-10 prefix [0..9]; 0 improving
-> orders among 20 adjacent swaps, 210 transpositions, 420 insertions, 210 reversals, 400 random permutations).
-> Hamming-1 single-entry RREF neighborhood: 882 edits, 425 hitting survivors, **0 improving R_phi**, 12 equal
-> neighbors all sign-gauge echoes. Prefix-aware search over 3000+ unique orders found **no new best**.
-> w3 claims no new generator/D, no new order record, no R_phi ≤ 0, no all-n proof, no Theta claim.
+>
+> **NEW BEST ORDER (same D=7633 code, coordinate permutation only).** Prefix-aware SA (03) found
+> `order_new = [0,1,2,3,4,5,19,8,17,9,15,11,14,6,10,16,13,12,18,7,20]` with
+> **`R_phi = 0.9594114929005699532261769820302845518244489518622456092255690806293326477308866`** (Decimal80),
+> delta **-0.0012682388412340864** vs the current record; **`R2 = 0.6098371161027770613033066887729689113298733734142456776913279612406560177503310`**
+> (also improves, below the D7633 record `.6198393` and below the original-order D7317 `.6110491`),
+> **`R_J = 0.4351791882639805989595456617570010167852538844265005966795146198585598663224204`**,
+> `R_full = -0.4941434901343840…` unchanged (order-invariant). `K[:, order_new]` RREF has pivots `[0,1,2,3,4,5,12]`,
+> rank 7, hitting bad 0/823,542, D=7633 set-equal to `D_baseline[:, order_new]`. R_phi still positive (no R_phi≤0).
 
 ## 0. Reproduction
 
@@ -29,13 +32,15 @@ bash scripts/run_all.sh
 
 - `scripts/own_lib.py`, `hit_lib.py`, `mitm_lib.py`, `neighbor_lib.py` — w3's own from-scratch GF(7)/RREF/nullspace/MITM/syndrome-DP/trie/Decimal/phi library, carried from this member's own Phase-74 directory; **no w1/w2/w5 evaluator imported**.
 - `scripts/baseline76.py` — brief-pinned D7633 rows and brief values.
-- `scripts/01_verify_baseline.py` → `outputs/01_verify_baseline.json` (**50 checks**).
-- `scripts/02_guidance.py` → `outputs/02_guidance.json` (**29 checks**).
-- `scripts/03_order_search.py` → `outputs/03_order_search.json` (**39 checks**).
+- `scripts/01_verify_baseline.py` → `outputs/01_verify_baseline.json` (**50 checks**): rank/RREF/pivots, hitting, D MITM/DP, Decimal80/100 metrics, brief comparison.
+- `scripts/02_guidance.py` → `outputs/02_guidance.json` (**29 checks**): symmetries, fragility/trie structure, exhaustive order landscape, Hamming-1 neighborhood.
+- `scripts/03_order_search.py` → `outputs/03_order_search.json` (**12 checks**): 330 prefix 3-cycles, 630 wide one-move pass, 6×500 SA chains → **new best order**, full exact verification.
+- `scripts/05_refine_order.py` → `outputs/05_refine_order.json` (**2 checks**): 4×450 second-stage chains from new best; **no further improvement**.
+- `scripts/06_new_order_guidance.py` → `outputs/06_new_order_guidance.json` (**3 checks**): trie/landscape at new best order (strict one-move local optimum).
 - `scripts/04_build_submission.py` → `outputs/00_summary.json`, `submission.json`.
-- `scripts/run_all.sh` runs 01–04. (Timings in outputs; run on a loaded shared machine.)
+- `scripts/run_all.sh` runs 01–06. (Timings in outputs; run on a loaded shared machine.)
 
-## 1. Baseline — parsed from `PHASE76_BRIEF.md` lines 5–8 and verified independently
+## 1. Brief-pinned baseline — parsed from `PHASE76_BRIEF.md` lines 5–8 and verified independently
 
 | property | value |
 |---|---|
@@ -72,9 +77,9 @@ bash scripts/run_all.sh
 
 **Precision comparison with brief and Phase-74 audits.** Computed converged Decimal-80 agrees with the brief's Decimal70 `R_phi` and w5's Decimal70 `R_phi` through the first **65 significant digits** (integer digit + 64 decimals; brief/w5 differ only in trailing 4 decimals at ~1e-66, a precision-level artifact like Phase-74 w3 noted). w5 Decimal70 `R2/R_J/R_full` agree through 66/69/67 significant digits respectively. The w2 70-decimal `R_phi` string is an **exact prefix** of our converged Decimal-80 value. Our converged Decimal-80/100 values above are authoritative; Decimal-100 reproduces all 80 digits shown.
 
-- Versus Phase-74 ordered baseline D7317: not comparable (different D and K); the brief records D7633 beats ordered D7317 by `.007025307890343`; R2 `.61983930011653...` is worse than the original-order D7317 baseline `.61104913168285...` by `+.00879016843368` (not Pareto all).
+- Versus Phase-74 ordered baseline D7317: not a gauge relation (different D and K); the brief records D7633 beats ordered D7317 by `.007025307890343`; baseline R2 `.61983930011653...` is worse than the original-order D7317 baseline `.61104913168285...` by `+.00879016843368` (not Pareto all). The **new order_new** fixes this: its R2 `.609837116102777...` is below both.
 
-## 2. Theory guidance
+## 2. Theory guidance (at brief-pinned identity order)
 
 **Exact gauges (no new D, no R_phi change):**
 - Row operations `GL(7,7)` (3 random trials): RREF, D set and R_phi unchanged.
@@ -102,9 +107,9 @@ bash scripts/run_all.sh
 
 - Equal moves are **exactly** the swaps/moves wholly inside positions 11..20 (45 transpositions = C(10,2), 9 adjacent swaps, 90 directed insertions, 45 interval reversals). No cross-boundary move ties. This is the 10! plateau predicted by the trie structure.
 - Decimal-60 spot checks: swapping positions 11,12 or 19,20 gives delta exactly `0e-59`; adjacent swap positions 10,11 gives R_phi `0.96095663802644718716700983474150006759095881065239126274335` (`+0.000276906284643...`).
-- **Conclusion:** baseline identity order is a strict one-move local optimum for transpositions/insertions/reversals **modulo the exact 10! plateau**; no one-move order improves R_phi. Guidance: prefix-aware search must move coordinates into/within the ordered first-11 active prefix (positions 0..10); moves confined to positions ≥11 only waste evaluations on ties.
+- **Conclusion:** baseline identity order is a strict one-move local optimum for transpositions/insertions/reversals **modulo the exact 10! plateau**; no one-move order improves R_phi. This is only a local statement — multi-move SA escaped it (Section 5).
 
-## 4. Hamming-1 single-entry RREF neighborhood at fixed order
+## 4. Hamming-1 single-entry RREF neighborhood at fixed order (baseline identity order)
 
 882 candidates `(i,j,v)`, `v ≠ K[i,j]`; all 882 preserve rank 7. Hitting predictor validated by direct scan on 4 survivors + 4 non-survivors; **425 hitting survivors**. For every survivor, D was assembled exactly from syndrome cosets and validated set-for-set against direct own MITM on 8 samples.
 
@@ -115,19 +120,34 @@ bash scripts/run_all.sh
 
 **Caveat:** this neighborhood is fixed-order, single-entry RREF edits; it is representation/gauge dependent and does not cover multi-entry edits, column shears, sign flips (gauge), lifts, crossover, restarts, or order changes.
 
-## 5. Prefix-focused order search (`03_order_search.py`)
+## 5. Prefix-focused order search and NEW BEST ORDER (`03`, `05`, `06`)
 
+**`03_order_search.py`** (from baseline identity order; guidance prefix positions 0..10 active, 11..20 exact plateau):
 - All **330** 3-cycles inside the first 11 positions (0..10): no improvement; best delta `+0.000700766`.
 - One full **630-move** wide one-move pass (transpositions + insertions): no improvement (best delta 0).
-- **6 seeded simulated-annealing chains x 500 evaluations** with prefix-aware moves (prefix transpositions, prefix/later swaps, insertions, prefix reversals), from the baseline, 2 random starts, and 3 near-baseline prefix perturbations. Chain best R_phi: see `outputs/03_order_search.json` (`searches.anneal_chain_best_R_phi`); no chain beat the baseline.
-- **N_ORDERS_PLACEHOLDER unique orders evaluated** (including 02 landscape); **no new best found**. Best reported witness remains the verified baseline identity order.
+- **6 seeded simulated-annealing chains × 500 evaluations** with prefix-aware moves, from baseline, 2 random starts, 3 near-baseline prefix perturbations. Chain best R_phi:
+  `[0.9606797317418287, 0.9939942667049202, 0.9662733417243778, 0.9616186538995937, 0.9594114929005944, 0.9599705078618719]`.
+- **Chain 4 found `order_new = [0,1,2,3,4,5,19,8,17,9,15,11,14,6,10,16,13,12,18,7,20]`, improvement -0.001268238841234 vs baseline.** Verified by 03: rank 7, RREF pivots `[0,1,2,3,4,5,12]`, exhaustive hitting bad 0 / 823,542, D size 7633 via own MITM, `D_new` set-equal to `D_baseline[:, order_new]`, Decimal80 consistency, below-baseline Decimal check, positivity. Searched **3771 unique orders** in 03.
+
+**Exact Decimal-80 at `order_new`** (`outputs/03_order_search.json` candidate):
+- `R_phi = 0.9594114929005699532261769820302845518244489518622456092255690806293326477308866`
+- `R2 = 0.6098371161027770613033066887729689113298733734142456776913279612406560177503310`
+- `R_J = 0.4351791882639805989595456617570010167852538844265005966795146198585598663224204`
+- `R_full = -0.4941434901343840355913279908785786112092986367853595220338324160978515076794401` (unchanged, order-invariant)
+- `delta_R_phi_vs_baseline = -0.001268238841234086414935158793534149016981` (Decimal80 exact delta).
+
+**`05_refine_order.py`**: second-stage prefix-aware SA from `order_new` (active prefix positions 0..12; 4 chains × 450 evaluations from order_new and 3 prefix perturbations; 1800 evals): **no further improvement** (`improved: false`; chain bests `[0.9594114929005944, 0.9644201700836854, 0.9705529743192791, 0.960956638026472]`).
+
+**`06_new_order_guidance.py`**: at `order_new` the trie nodes by level are `[3,9,27,81,243,729,2187,3897,5157,7283,7573,7573,7633,7633,...]` (first injective level **13**; Ephi levels `[0.6836994581,0.6322179805,0.6594436121,0.6666685609,0.6326329284,0.6615737155,0.5969970576,0.3831931917,0.2227113163,0.2285002763,0.0228467230,0,0.0086480351,0,...]`). Full 630-move one-move landscape: **0 improving, 170 equal (56 transpositions + 114 insertions), 460 worse**; range `[0.9594114929, 1.3714276991]`, mean `1.0207800778`. Equal transpositions include swap `(8,17)` plus all C(11,2)=55 swaps inside positions 10..20; the tie set is less rectangular than the baseline 10! plateau. So `order_new` is a strict one-move local optimum too.
+
+**Population-level note:** `order_new` is the SAME D=7633 code as the brief baseline under a coordinate permutation; only the order statistic R_phi/R2/R_J changes (R_full/HminusL/Ea/target/Z/C_full unchanged). It is an R_phi + R2 + R_J improvement (R_full equal) over the D7633 record, and R2 is even below the original-order D7317 baseline. Still positive R_phi, still far above n9; no R_phi≤0.
 
 ## 6. Honest limits / no overclaim
 
-- w3 independently verified the ordered D7633 baseline and bounded the local landscape; w3 claims **no new generator, no new D, no new order, no R_phi ≤ 0**.
-- Order landscape is exact for the listed exhaustive one-move sets and 400 random permutations; it is not a global optimum proof over `S_21`.
+- w3 independently verified the ordered D7633 baseline and found a **better coordinate order for the same D=7633 code**; w3 claims **no new generator, no new D, no R_phi ≤ 0**.
+- Order landscape is exact for the listed exhaustive one-move sets and 400 random permutations; it is not a global optimum proof over `S_21`. SA found order_new; 05's refinement did not improve further, but both are heuristic (fixed seeds, fixed budgets).
 - The 10! plateau is specific to the baseline first-10 prefix `[0..9]` with strict completing position 10; other prefixes differ.
 - Hamming-1 results are fixed-order, gauge-dependent, and do not rule out multi-entry/shear/lift/crossover/restart improvements.
 - Float summaries `.9606797317418048` (task) / `.9606797317418057` (brief) and our float trie `.9606797317418287` are ~1e-14–1e-15 float-level variants of Decimal70 `...80403964...`; all exact comparisons are against converged Decimal80/100.
 - Brief Decimal70 trailing digits differ at ~1e-66 from converged values (rounding/precision artifact); witness itself matches.
-- R_phi remains positive (~0.96068), far above n9 (~0.429683); finite n21 witness only, no all-n proof, no Theta bound changed, EOH out of scope.
+- R_phi remains positive (~0.95941 at best), far above n9 (~0.429683); finite n21 witness only, no all-n proof, no Theta bound changed, EOH out of scope.

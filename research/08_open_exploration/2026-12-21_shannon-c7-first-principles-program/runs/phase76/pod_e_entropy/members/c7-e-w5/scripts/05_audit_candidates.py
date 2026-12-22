@@ -270,6 +270,14 @@ def main():
         for k, cv in rec["comparison_reported"].items():
             if k != "_all_agree" and isinstance(cv, dict) and not cv.get("agree", True):
                 print(f"    REPORTED MISMATCH {k}: {cv}", flush=True)
+    # preserve previously cached audits that were not selected in this run
+    if not args.force_reaudit and cache:
+        have = {r["sha16"] for r in results}
+        for sha, r in cache.items():
+            if sha not in have and isinstance(r, dict) and "audit" in r:
+                results.append(r)
+                have.add(sha)
+                n_reused += 1
     out = {
         "auditor": "c7-e-w5 (p76-w5)",
         "phase": 76,

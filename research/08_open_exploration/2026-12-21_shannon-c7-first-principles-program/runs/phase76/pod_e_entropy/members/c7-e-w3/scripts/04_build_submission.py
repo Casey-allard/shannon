@@ -22,12 +22,17 @@ def main():
     r05 = None
     if os.path.exists(os.path.join(OUT, "05_refine_order.json")):
         r05 = load("05_refine_order.json")
-    all_ok = all(x["all_checks_ok"] for x in (b, g, s)) and (r05 is None or r05["all_checks_ok"])
+    g06 = None
+    if os.path.exists(os.path.join(OUT, "06_new_order_guidance.json")):
+        g06 = load("06_new_order_guidance.json")
+    all_ok = all(x["all_checks_ok"] for x in (b, g, s)) and (r05 is None or r05["all_checks_ok"]) and (g06 is None or g06["all_checks_ok"])
     n_checks = {"01_verify_baseline": b["n_checks"],
                 "02_guidance": g["n_checks"],
                 "03_order_search": s["n_checks"]}
     if r05 is not None:
         n_checks["05_refine_order"] = r05["n_checks"]
+    if g06 is not None:
+        n_checks["06_new_order_guidance"] = g06["n_checks"]
     n_checks["total"] = sum(v for k, v in n_checks.items() if k != "total")
 
     d80 = b["decimal80"]
@@ -175,6 +180,14 @@ def main():
                 "all_checks_ok": r05["all_checks_ok"],
                 "n_checks": r05["n_checks"],
             }),
+            "new_order_guidance_06": (None if g06 is None else {
+                "trie_nodes_by_level_1based": g06["trie_nodes_by_level_1based"],
+                "first_injective_level": g06["first_injective_level"],
+                "Ephi_levels": g06["Ephi_levels"],
+                "one_move_landscape": g06["one_move_landscape"],
+                "all_checks_ok": g06["all_checks_ok"],
+                "n_checks": g06["n_checks"],
+            }),
         },
         "corridor_unchanged": b["corridor_unchanged"],
     }
@@ -199,6 +212,7 @@ def main():
             "02_guidance.json": "%d checks: symmetries, fragility/trie structure, exhaustive order landscape, Hamming-1 neighborhood" % g["n_checks"],
             "03_order_search.json": "%d checks: 330 prefix 3-cycles, 630 wide one-move pass, 6x500 SA chains, %d unique orders; new best found: %s" % (s["n_checks"], s["searches"]["n_orders_evaluated_unique"], s["new_best_found"]),
             "05_refine_order.json": ("not present" if r05 is None else "%d checks: 4x450 refinement chains from new best; improved: %s" % (r05["n_checks"], r05["improved"])),
+            "06_new_order_guidance.json": ("not present" if g06 is None else "%d checks: trie/one-move landscape at new best order; strict local optimum: %s" % (g06["n_checks"], g06["all_checks_ok"])),
             "00_summary.json": "this concise summary",
             "README.md": "human-readable report in member root",
         },
