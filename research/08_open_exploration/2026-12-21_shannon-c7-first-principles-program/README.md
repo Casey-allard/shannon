@@ -285,4 +285,5 @@ What changed in the corridor or in the diagnostic map, and what the next campaig
 - **2026-12-22 10:22 EST (Phase 100)** — Restricted hyperplane certificate on W=span(D_B): U(W) not in span(t*) cannot beat γ21; literal ambient H_B bound false; effective-rank≤1 gap open. No rate/record improvement; live ledger19 entries,0 claims. See `PHASE100_SYNTHESIS.md`.
 - **2026-12-22 11:20 EST (Phase 101 corrected)** — n21 rank1 full-gain no-improvement proved; claimed global P1 BnB invalid (t0 fixed) and retracted. n24new/n30new closed by Phase102. Fourier withdrawn. Live ledger18 entries,0 claims.
 - **2026-12-22 11:20 EST (Phase 102 corrected)** — fixed BnB closes rank1 actual-gain for n24new and n30new for both outer factors (n21 already closed); no linear F2 improvement over γ21 for B n21,n24,n30. Global P1max open. Live ledger18 entries,0 claims. See `PHASE102_SYNTHESIS.md`.
+- **2026-12-22 — PROGRAM CLOSEOUT (user requested shutdown).** Objective not achieved; certified corridor unchanged. The late R_phi/F2 work is an auxiliary finite-relaxation study, not a Θ(C7) bound. All verified records and corrected ledgers are committed. See `PROGRAM_CLOSEOUT.md`.
 
