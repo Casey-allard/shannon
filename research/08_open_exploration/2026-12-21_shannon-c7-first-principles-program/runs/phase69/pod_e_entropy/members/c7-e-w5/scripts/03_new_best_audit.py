@@ -306,7 +306,8 @@ def main():
     bk = json.loads(bk_path.read_text()) if bk_path.exists() else None
     if bk is not None:
         same = [[int(v) % 7 for v in row] for row in bk["K"]] == [[int(v) % 7 for v in row] for row in best_rec["K"]]
-        print(f"best_known.json K rows equal lowest candidate: {same}; R_phi={bk.get('R_phi')}", flush=True)
+        print(f"best_known.json K rows equal lowest candidate: {same}; R_phi={bk.get('R_phi')} "
+              f"(will also check against every audited candidate)", flush=True)
         bools["best_known_json_is_lowest_candidate"] = same
 
     audited = []
@@ -334,6 +335,13 @@ def main():
         audited.append(out)
         bools[label + "_valid_new_best"] = bool(out["new_best_vs_baseline"] and out["rank"] == 6
                                                   and out["hitting"]["bad_nonzero"] == 0)
+
+    if bk is not None:
+        bk_norm = [[int(v) % 7 for v in row] for row in bk["K"]]
+        matches = [c["label"] for c in audited if c["K_rref"] == bk_norm]
+        bools["best_known_json_matches_audited_candidate"] = bool(matches)
+        bools["best_known_json_matched_label"] = matches[0] if matches else None
+        print(f"best_known.json matches audited candidate(s): {matches}", flush=True)
 
     # Aggregate: lowest candidate should be the new best; confirm its delta.
     report = {

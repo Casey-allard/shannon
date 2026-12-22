@@ -1,0 +1,14 @@
+# Pod S — Phase 71 LEDGER (timeline solve-phase71, tree-6be26c8968d658d3)
+
+| # | Item | Status | Evidence |
+| --- | --- | --- | --- |
+| CC1 | n18 D2069 record holds | VERIFIED w1,w2,w3,w4,w5 | K18 rows root;rank6,hitting117648 bad0,D2069,Z5.836946568352741;Rphi.8201487036600299,R2.5210083565049737,RJ.3715502260715797,Rfull−.3661345472349429,Ea6.359843424194515,target3.7450739710074648,Cfull.03408358381113028;MI5ln7,b* margin.767503866191,Iq ratio21.754152540646;no genuine lower/no Rphi≤0. |
+| CC2 | w1 D2069-seeded partial deep SA | PARTIAL,outputs/docs present |main complete=false chain3/24 props650 valid277 unique276 sec91.58,best raw.8201487036600725 baseline+4.26e−14 rounding;validation .8201487036600317,D2069,rank6,hitting117648 bad0;local order all153 swaps identity local optimum;accidental duplicate main stopped;b/c no state;no lower/no≤0. |
+| CC3 | w2 orders/edits | VERIFIED w5 semi |order1922 unique evals47.5s bestRphi identity .8201487036631887 rounding;bestR2 .21300250132395782,bestRJ .1268714183589923 perm[0,3,2,1,10,5,6,7,17,13,8,12,15,4,9,14,16,11],Rphi.908883715481986;432 free edits/205 hitting best tie;two-entry58/12 best.8362583 worse;row30/1 best1.045835 worse;total76.9s;docs present. |
+| CC4 | w3 structure/local probe | VERIFIED w5 semi |D2069 rank6,pivots[0,1,2,3,5,9],free12/72 degrees,MI5ln7,EC/Elog/Ephi/h,gap.299140347155,b* margin.767503866191,Iq ratio21.754152540646;sign orbit131072/stab2;local60:28 valid,2 sym ties,26 worse none lower,best distinct.826276095287,minR2.480268427 atRphi.914493117;no lower/no≤0;docs present. |
+| CC5 | w4 independent evolution/order | VERIFIED w5 semi |attempts900,tested506,valid506,unique488,wall165.41s;best baseline .8201487036600299 delta0,below false,Rphi≤0 false;order polish identity;bestR2.25564422695188815 D1689,Rphi.96471442501882 not lower;docs present. |
+| CC6 | w5 semi-audit | pass:true |final pass true;baseline verified;w2/w3 no lower;w4 complete no lower;w1 partial baseline rounding,no lower;old duplicates stopped;no genuine Rphi<.8201487036600299/no Rphi≤0;no full independent evaluator/order recompute;no finite-only Θ. |
+| CC7 | Open | OPEN |n18 D2069 .8201487036600299 holds;no genuine lower/no Rphi≤0;still>n12/n9;global min not proven;w1 partial/incomplete;w2 free-col edits only,pivot cols/two-entry/rows sampled,no twists;w4 506 tested not exhaustive;no global proof;Rphi positivity/all-n absent;float64;no exact cert;no finite-only Θ;corridor unchanged. |
+
+## One-line outcome
+NO genuine Rphi below CURRENT n18 D2069 .8201487036600299/no Rphi≤0. w1 partial D2069-seeded650 props/277 valid/276 unique91.58s baseline rounding;w4 independent506 valid/488 unique165.41s baseline delta0/order identity;w2 1922 order evals identity rounding,432 free edits/205 hitting best tie,two-entry/row worse;w3 local60 28 valid none lower,b*margin.767504,Iq ratio21.754153;w5 pass true. Float64;no all-n;corridor unchanged.
