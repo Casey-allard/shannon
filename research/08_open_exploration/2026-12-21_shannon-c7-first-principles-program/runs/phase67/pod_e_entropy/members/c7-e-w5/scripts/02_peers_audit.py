@@ -295,6 +295,49 @@ def main():
         results.append(rec)
 
     results = sorted(results, key=lambda x: (x["n"], x["float"]["R_phi"]))
+    # Post-hoc attribution disambiguation: some peer JSON dicts bundle several
+    # candidate matrices with one set of metrics for only one of them (e.g. w2
+    # lift_audit holds the w1 RREF key, the column-permuted ordered K15, and the
+    # n18 lift together). If a "failed" claim exactly matches a sibling
+    # candidate's independently computed value, record it as an attribution
+    # ambiguity rather than a disagreement.
+    KEYMAP = {"rphi": "R_phi", "r2": "R2", "rj": "R_J", "rfull": "R_full",
+              "hminusl": "HminusL", "ea": "Ea", "target": "target",
+              "cfull": "C_full", "z": "Z"}
+    for r in results:
+        for c in r.get("claim_comparison", []):
+            ok = c.get("agree", c.get("agrees_1e-11"))
+            if ok is not True and ok is not False:
+                ok = bool(ok)
+            if ok:
+                continue
+            canon = c["claim"]
+            matches = []
+            for sib in results:
+                if sib is r or sib["n"] != r["n"]:
+                    continue
+                good = False
+                if canon in KEYMAP:
+                    v = sib["float"][KEYMAP[canon]]
+                    good = abs(float(c["claimed"]) - v) <= max(1e-11, 1e-11 * abs(v))
+                elif canon == "pivots" and "claimed" in c:
+                    good = [int(x) for x in c["claimed"]] == [int(x) for x in sib["pivots"]]
+                elif canon in ("d", "rank", "bad", "nonzero"):
+                    compv = (sib["D_size"] if canon == "d" else
+                             sib["rank"] if canon == "rank" else
+                             sib["hitting"].get("bad_nonzero") if canon == "bad" else
+                             sib["hitting"].get("nonzero_words"))
+                    good = compv is not None and int(c["claimed"]) == int(compv)
+                if good:
+                    matches.append({"n": sib["n"], "pivots": sib["pivots"],
+                                    "rref_digest": sib["rref_digest"],
+                                    "R_phi_float": sib["float"]["R_phi"],
+                                    "D_size": sib["D_size"],
+                                    "files": sorted(set(o["file"] for o in sib["occurrences"]))[:4]})
+            if matches:
+                c["attribution_ambiguity"] = True
+                c["matches_sibling_matrix"] = matches
+                c["resolved"] = True
     # Deep (Decimal 60-digit) audit for the most promising candidates:
     # the 12 lowest-Rphi valid candidates per n, plus any candidate whose JSON
     # occurrence lives in a final/results/submission/best file and beats baseline.
@@ -315,10 +358,14 @@ def main():
     new_bests = [x for x in results if x.get("new_best_vs_baseline")]
     rphi_le0 = [x for x in results if x.get("rphi_le_0")]
     claim_fails = []
+    claim_ambig = []
     for r in results:
         for c in r.get("claim_comparison", []):
             if not c.get("agree", c.get("agrees_1e-11")):
-                claim_fails.append({"n": r["n"], "rref_digest": r["rref_digest"], **c})
+                if c.get("resolved"):
+                    claim_ambig.append({"n": r["n"], "rref_digest": r["rref_digest"], **c})
+                else:
+                    claim_fails.append({"n": r["n"], "rref_digest": r["rref_digest"], **c})
 
     md_files = []
     for root in PEER_ROOTS:
@@ -343,6 +390,8 @@ def main():
         "new_bests_found": int(len(new_bests)),
         "candidates_rphi_le_0": int(len(rphi_le0)),
         "claim_failures": claim_fails,
+        "claim_attribution_ambiguities_resolved": len(claim_ambig),
+        "claim_attribution_ambiguity_details": claim_ambig,
         "baseline_exact": {str(k): A.dec_to_str(v["R_phi_dec"]) for k, v in BASE.items()},
         "brief_thresholds": {str(k): str(v) for k, v in THRESH.items()},
         "candidates": results,
