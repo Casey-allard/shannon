@@ -169,6 +169,10 @@ Dated entries, newest last. Record negative results too.
   R_full positivity (K) and R_J positivity (K*); true gap positive,
   R2/R_phi still positive (min .021955/.296847). Pod V: 31 entries, 0
   solution claims. See `PHASE27_SYNTHESIS.md`.
+- **2026-12-21 19:06 EST (Phase 28)** — n9 hitting-plane scan: R2 min
+  +.006290758767, R_phi min +.429682791, both positive; no R2/Rphi≤0.
+  R_J/R_full can be negative. Pod V: 28 entries, 0 claims.
+  See `PHASE28_SYNTHESIS.md`.
 
 ## Claims
 

@@ -1,0 +1,60 @@
+{
+  "member": "c7-e-w1",
+  "phase": 27,
+  "task": "task-149",
+  "status": "candidate",
+  "phase27_status": "Verified n=6 hitting-plane crystal K=span v1=(1,1,2,4,6,4),v2=(5,3,2,1,5,6): |K|=49, every nonzero hits {3,4}, K∩D6=K∩{0,±1}^6={0}; |Kperp|=2401; p=uniform Kperp has Fourier support exactly K, W^{⊗6}p=theta^-6 1 (resid7.6e-19), energy theta^-6, KKT equality all states. Values match lead: Ea=2.012287188991, Cfull=.326405868418, Rfull=-.065347000819<0, RJ=.105648766899, R2=.190253473025, Rphi=.328820050559, H-L=.588069270740. Only R_full negative; R_J,R2,R_phi,H-L positive. No unconditional Theta claim.",
+  "target": "Phase 27 w1: enumerate K,Kperp exactly; verify K hits{3,4}, K∩D6={0}, K⊂A6; p=uniform Kperp P6 membership/KKT/energy theta^-6/Fourier support K; compute high-precision E[a],C_full,R_full,R_J,R2,R_phi,H-L; compare lead Ea2.012287189,Cfull.3264058684,Rfull-.0653470008,RJ.105648767,R2.190253473,Rphi~.32882.",
+  "phase27_findings": [
+    "K basis v1=(1,1,2,4,6,4),v2=(5,3,2,1,5,6), |K|=49. Enumerated all nonzero: every has at least one coordinate in {3,4} (hitting true). K∩D6 (D6={0,±1,±2}^6, 15625 vectors) size1={0}; K∩{0,±1}^6 size1={0}; K⊂A6.",
+    "Kperp enumerated by free y0..y3 solving v1·y=v2·y=0 mod7: size2401=7^4, all orthogonality checks pass. First and last coordinate marginals uniform with 343 points each a=0..6. p uniform Kperp.",
+    "Fourier transform of p (6D fftn) has nonzero support exactly K (49 frequencies), zero elsewhere. Wp via Fourier multipliers has only zero frequency surviving on K (each nonzero K hits coordinate3/4 where W1 eigen0); direct Wp-theta^-6 1 maxabs=7.59e-19 all states; energy p^T Wp=theta^-6=.00074989952619577; m equal; KKT equality everywhere, energy excess -4.3e-19. p exact P6 face minimizer.",
+    "Values: E[a]=2.0122871889906295; target=Ea ln(1/u1)=1.1849606776498676; C_full=.3264058684182974; R_full=-.06534700081878309 (negative); R_J=.10564876689935088; R2=.1902534730254115; R_phi=.32882005055850283; EH=1.7730299483899405; Ephi=1.5137807282083704; H-L=EH-target=.588069270740073 = ln2401-6lnθ. Lead Ea2.012287189,Cfull.3264058684,Rfull-.0653470008,RJ.105648767,R2.190253473,Rphi~.32882 matched.",
+    "Hierarchy at crystal: R_J=.10564877<R2=.19025347<R_phi=.32882005<H-L=.58806927; R_full=-.065347<0 only. Actual H-L remains positive .58806927; R_full relaxation fails, not the entropy gap. Brief printed H-L≈4.47989 is not ln2401-6lnθ; actual .58806927074.",
+    "Prefix-tree details: row supports all 13 compatible neighbours in Kperp (2401 rows); row sums equal 2401 theta^-6 to 1.3e-15. Node counts by level [2401,7203,16807,26411,31213,31213]. EC levels [.494144235971,.826584903129,.728297466966,.924794924653,1,1]. Ephi levels [.725259719345,.253585173595,.428182141758,.106753693510,0,0]. Last two levels deterministic C=1; positivity from first four levels. Slice sizes first/last coords 343 each.",
+    "No H-L counterexample; R_full fails at this valid crystal while R_J/R2/R_phi positive. n6/n9 scans not done in this w1 deliverable; corridor unchanged; no unconditional Theta claim."
+  ],
+  "proof_attempt_steps": [
+    "Enumerated K and checked hitting/A6 and explicit D6 intersection exactly.",
+    "Solved Kperp mod7, enumerated 2401 support, computed Fourier support and Wp via exact Fourier multipliers/eigenvalues.",
+    "Built sparse row pairs (all rows 13), verified row sums, accumulated E[a], C_full and full prefix-tree EC/E[-lnC]/EH/Ephi at all 6 levels.",
+    "Verified values against lead and H-L identity ln2401-6lnθ."
+  ],
+  "missing_all_n_lemma": "This crystal shows R_full relaxation can be negative while actual H-L=.588069>0; R_J/R2/R_phi positive here. No uniform proof of R_J/R2/Rphi positivity and no exhaustive n6/n9 hitting-plane scan in this deliverable. No counterexample to H-L; no unconditional Theta claim.",
+  "falsifiers": [
+    "R_full=-.065347000819<0 at exact P6 crystal while H-L=.588069270740>0; R_full alone cannot certify positivity.",
+    "R_J=.10564877,R2=.19025347,R_phi=.32882005 remain positive and ordered below H-L.",
+    "Exact membership: Fourier support exactly K, Wp-theta^-6 1 residual7.6e-19, energy theta^-6, KKT equality all states."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase27/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase26.md",
+    "submission.json",
+    "submission_phase26.json",
+    "scripts/hitting_crystal.py",
+    "outputs/hitting_crystal.json"
+  ],
+  "claims": [
+    {
+      "text": "K hitting{3,4}, K∩D6={0}, K⊂A6, Kperp2401; p uniform Kperp Fourier support exactly K, Wp=theta^-6 1 residual7.6e-19, energy theta^-6, KKT equality all states: exact P6 crystal",
+      "status": "exact enumeration/Fourier + numeric residual",
+      "evidence": "scripts/hitting_crystal.py; outputs/hitting_crystal.json; README.md sections 0-1"
+    },
+    {
+      "text": "Values Ea2.012287188991,Cfull.326405868418,Rfull-.065347000819<0,RJ.105648766899,R2.190253473025,Rphi.328820050559,H-L.588069270740=ln2401-6lnθ; lead values matched",
+      "status": "numeric exact prefix-tree evaluation",
+      "evidence": "outputs/hitting_crystal.json"
+    },
+    {
+      "text": "EC levels [.494144,.826585,.728297,.924795,1,1], Ephi levels [.725260,.253585,.428182,.106754,0,0], nodes [2401,7203,16807,26411,31213,31213], rows all13, slices343 each",
+      "status": "exact prefix tree rows",
+      "evidence": "outputs/hitting_crystal.json"
+    },
+    {
+      "text": "R_full negative only; H-L positive; no unconditional Theta claim; n6/n9 scans not in w1 deliverable",
+      "status": "verified/scope-open",
+      "evidence": "README.md sections 0,2,4"
+    }
+  ]
+}

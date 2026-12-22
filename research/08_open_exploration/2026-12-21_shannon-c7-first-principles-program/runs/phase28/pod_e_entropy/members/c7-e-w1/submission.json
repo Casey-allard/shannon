@@ -1,0 +1,61 @@
+{
+  "member": "c7-e-w1",
+  "phase": 28,
+  "task": "task-152",
+  "status": "candidate",
+  "phase28_status": "Implemented exact translation-invariant D-trie/prefix DP for uniform Kperp (D=Kperp cap {0,+-1}^n, leaf weights W_d=u^wt/Z). Verified n6 K: RJ=.105648766899,R2=.190253473026,Rphi=.328820050559,H-L=.588069270741; K*: RJ=-.020398119960<0,R2=.030747107975,Rphi=.328194578473,H-L=.588069270741. n9 direct sums: K6+L3 R2=.271504684115,Rphi=.481310713513; K*+L3 R2=.111998319064,Rphi=.480685241426; L3^3 R2=.243753633266,Rphi=.457471988861; all positive, H-L=.882103906111. Costs tiny (D sizes13/11/39/33/27; n9 wall .025-.028s). No general indecomposable n9 search; no R2/Rphi<=0 found; no unconditional Theta claim.",
+  "target": "Phase 28 w1: exact trie/prefix DP for uniform Kperp at n9 using translation-invariant D=Kperp cap {0,+-1}^9 weights W_d=u1^wt, Z=sum W, leaf weights W/Z; compute R2,Rphi,E[a],H-L,EC/phi; verify trust reproducing n6 lead K/K* and n9 direct sums tensor-additive values; report cost/formulas.",
+  "phase28_findings": [
+    "Translation invariance verified/proved: for x in Kperp, compatible d=y-x in D=Kperp cap {0,+-1}^n; K_x(x+d)=p_y W_xy/m = (1/|Kperp|) u^wt/(Z/|Kperp|)=W_d/Z independent of x. m=Z/|Kperp|; row sum=sum W_d/Z=1. Prefix distribution over d has weight sum_{matching} W_d/Z; collision over y_i=x_i+d_i invariant under symbol translation; one trie of D computes all levels.",
+    "D-trie recurrence: at prefix node d_<i, group D leaves by d_i in {0,+-1}; p_z=sum W in group / den; C_i=sum p_z^2; H_i=-sum p_z ln p_z; phi_i=phi(C_i); prefix mass=den/Z; accumulate EC_i,E[-lnC],EH,Ephi. E[a]=sum W_d wt(d)/Z; target=Ea ln(1/u); RJ=sum -ln EC_i-target; R2=sum EL-target; Rphi=sum Ephi-target; H-L=sum EH-target=(n-dimK)ln7-n ln theta.",
+    "n6 K lead verified: D size13; Ea=2.012287188989; RJ=.105648766899; R2=.190253473026; Rphi=.328820050559; H-L=.588069270741. EC=[.494144235971,.826584903129,.728297466966,.924794924653,1,1]; Ephi levels=[.725259719345,.253585173595,.428182141758,.106753693510,0,0].",
+    "n6 K* verified: D size11; Ea=1.770391557606; RJ=-.020398119960 (negative); R2=.030747107975; Rphi=.328194578473; H-L=.588069270741. Matches lead K* values.",
+    "n3 L3 line basis(1,2,3): D size3; Ea=.764247963111; RJ=R2=.081251211089; Rphi=.152490662954; H-L=.294034635370.",
+    "n9 K6+L3 direct sum: D size39; Ea=2.776535152101; RJ=.186899977988; R2=.271504684115 (=K6 .190253473026+L3 .081251211089); Rphi=.481310713513 (=.328820050559+.152490662954); H-L=.882103906111 (=.588069270741+.294034635370).",
+    "n9 K*+L3 direct sum: D size33; Ea=2.534639520717; RJ=.060853091129; R2=.111998319064; Rphi=.480685241426; H-L=.882103906111.",
+    "n9 L3^3 direct sum: D size27; Ea=2.292743889334; RJ=.243753633266; R2=.243753633266; Rphi=.457471988861 (=3*.152490662954); H-L=.882103906111. All n9 direct-sum R2/Rphi positive; no R2/Rphi<=0.",
+    "Cost: D enumeration 3^n offsets (n9 19683) times dim K mod7 dots; trie nodes <=|D|*n; measured wall n6 .001s, n9 .025-.028s per candidate pure Python. No dense n9 W arrays.",
+    "Scope: only direct-sum n9 candidates evaluated; no search of genuinely 3D indecomposable hitting K<=F7^9 in this w1 deliverable. R_J negative at K* n6; R2/Rphi survive; no proof; no unconditional Theta claim."
+  ],
+  "proof_attempt_steps": [
+    "Derived translation-invariant D-trie recurrence from uniform Kperp and m=Z/|Kperp|.",
+    "Implemented D enumeration by 3^n signed offsets orthogonal to K, leaf weights u^wt/Z, recursive prefix DP for EC/E[-lnC]/EH/Ephi/phi.",
+    "Verified n6 K/K* against Phase27 lead values and n9 direct sums against tensor additivity; reported cost."
+  ],
+  "missing_all_n_lemma": "Global uniform positivity proof for R2/Rphi (and entropy gap) remains open; R_J/R_full positivity refuted on P6 in Phase27. General 3D indecomposable hitting K n9 search not done in w1; direct sums all positive. No unconditional Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "K* n6 R_J=-.02039811996<0 while R2=.030747107975>0,Rphi=.328194578473>0: R_J positivity false, R2/Rphi survive.",
+    "n9 direct sums R2/Rphi positive and additive: K6+L3 .271504684115/.481310713513; K*+L3 .111998319064/.480685241426; L3^3 .243753633266/.457471988861."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase28/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase27.md",
+    "submission.json",
+    "submission_phase27.json",
+    "scripts/trie_dp.py",
+    "outputs/trie_dp.json"
+  ],
+  "claims": [
+    {
+      "text": "Translation-invariant D-trie DP exact: D=Kperp cap {0,+-1}^n, W_d=u^wt/Z, m=Z/|Kperp|, row K_x(x+d)=W_d/Z; EC/EH/Ephi/R2/Rphi/RJ/H-L computed once per K",
+      "status": "exact formula + implementation",
+      "evidence": "scripts/trie_dp.py; outputs/trie_dp.json; README.md sections 0-1"
+    },
+    {
+      "text": "n6 K/K* reproduced lead values: K RJ .105648766899,R2 .190253473026,Rphi .328820050559,HL .588069270741; K* RJ -.020398119960<0,R2 .030747107975,Rphi .328194578473",
+      "status": "numeric exact trie; matches lead/Phase27",
+      "evidence": "outputs/trie_dp.json"
+    },
+    {
+      "text": "n9 direct sums reproduce tensor additivity: K6+L3 .271504684115/.481310713513; K*+L3 .111998319064/.480685241426; L3^3 .243753633266/.457471988861; H-L .882103906111; all positive",
+      "status": "numeric exact trie; verified additivity to 1e-12",
+      "evidence": "outputs/trie_dp.json"
+    },
+    {
+      "text": "Cost tiny (D sizes13/11/39/33/27; n9 .025-.028s); general indecomposable n9 search not done; no unconditional Theta claim",
+      "status": "measured/scope-open",
+      "evidence": "README.md sections 0,2,4"
+    }
+  ]
+}
