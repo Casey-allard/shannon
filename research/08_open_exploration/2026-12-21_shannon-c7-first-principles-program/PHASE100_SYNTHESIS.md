@@ -4,7 +4,7 @@
 **Verdict:** no solution; no rate/record improvement; a rigorous restricted
 no-go fragment; corridor unchanged
 `3.2588407547461085 ≤ Θ(C7) ≤ ϑ(C7)=3.3176672073940954`.
-Pod V live Phase-100 ledger: **13 entries, 0 solution claims**.
+Pod V live Phase-100 ledger: **19 entries, 0 solution claims**.
 
 ## Correction to the literal hyperplane claim
 
@@ -17,12 +17,21 @@ The correct domain is **W=span(D_B)**.
 
 ## Rigorous restricted certificate
 
-For every nonzero functional ℓ on W, its outside mass is at least
-`c21=.010540394276585707` for all three B (w3 exhaustive DFS proof;
-w1/w2/w4/w5 branch checks agree; residual observed minimum outside
-`.090918980026475056…`).  This is stronger than
-`Bmax=δ21(1−p*)/(δ21+μ21)=.004995645777792601` and gives
-`H_W≤.9894596057234143` (the stronger H≤.9318247 is not needed).
+Pod V w4 disjoint spanning-basis bounds were independently recomputed and accepted by Pod S and the Pod V lead: for
+every functional a nonzero on W, `Pr(a·y≠0)≥m_B` with
+m=.0855107005873423 (n21), .0845021350799801 (n24new), .0685013413867368
+(n30new), giving **H_W≤.9144892994126577 / .9154978649200198 /
+.9314986586132632**.  These meet both thresholds Hthr21=.9894596057
+and Hthr12=.9318242671 (n30 margin .0003256).  Pod E w1 then gave an
+exhaustive branch-and-bound proof of the exact restricted maximum
+`H_W=.9090810199735249439…` (outside mass `.090918980026475056…`)
+for all three B, with the full-corrected Z; w3/w2 corrected
+certificates agree.  An earlier c21 DFS claim was invalid (wrong
+normalisation) and is superseded.  Combining the c=.09 bound with the
+rank split proves **rank(U|_W)≥2 is impossible to beat γ21 for all
+three B × both outer A=n21,n12**.  Rank 0 gives additive gain 0;
+rank 1 with image not parallel to t_A is negative; only the in-span
+effective rank1 family remains search-only/unproven.
 
 Consequently, if **U(W) is not contained in span(t*)**, choose β with
 β(t*)=0 and a=β∘U nonzero on W.  Then the bad mass is >Bmax and the

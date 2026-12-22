@@ -1,0 +1,72 @@
+{
+ "member": "c7-e-w2",
+ "phase": 100,
+ "status": "FINALIZED (partial rigorous scope: n21/n24new c12 certified; n30new not closed in this member)",
+ "scope_correction": {
+  "W_equals_span_D_strictly_smaller_than_V": true,
+  "B": {
+   "n21": {"n": 21, "rankK": 7, "dimV": 14, "D": 7721, "dimW": 13, "codim_in_V": 1},
+   "n24new": {"n": 24, "rankK": 8, "dimV": 16, "D": 22755, "dimW": 14, "codim_in_V": 2},
+   "n30new": {"n": 30, "rankK": 10, "dimV": 20, "D": 355543, "dimW": 19, "codim_in_V": 1}
+  },
+  "literal_HB_on_V_is_1": true,
+  "our_HB_definition": "max over functionals a nonzero on W=span(D_B) of P_B(a.y=0); equivalently a not in annihilator(D_B)"
+ },
+ "thresholds": {
+  "delta12": "0.003551895255437099902947135861650026429986359183788670962553324935223667159338...",
+  "loss_min12": "0.04854721834766851",
+  "c12": "0.068175732940405814250038443441660291143158074376225457539571736564112349339338...",
+  "H_thr12": "0.931824267059595949...",
+  "delta21": "0.000595336259903839194249886735766955966240627310743850445339189710004103286499",
+  "loss_min21": "0.05588606702367638",
+  "c21": "0.010540394276586788662129873793612020776337703425644686459238969641644785451705...",
+  "H_thr21": "0.9894596057234132..."
+ },
+ "counterexample_search": {
+  "method": "independent hillclimb/ILS over projectivized W functionals, numpy, seed 1000201",
+  "Hmax": {
+   "n21": 0.9090810199735249,
+   "n24new": 0.909081019973525,
+   "n30new": 0.909081019973525
+  },
+  "exact_Decimal_best": {
+   "H_float": 0.909081019973525,
+   "P_bad_float": 0.09091898002647505,
+   "residue_mass": {"0": 0.909081019973525, "pm1": 0.029235..., "pm2": 0.016224..., "pm3": 0.0},
+   "P_bad_minus_c12": 0.022743247086062...
+  },
+  "argmax_a_support": {
+   "n21": [[1, 1], [6, 1]],
+   "n24new": [[4, 1], [9, 1]],
+   "n30new": [[10, 1], [15, 1]]
+  },
+  "note": "same H and residue distribution for all three B; a is sum of two A-block coordinate functionals (physical pairs separated by 5; A-block coords 1 and 6)",
+  "counterexample_found": false
+ },
+ "rigorous_certificates": {
+  "method": "forced-zero branch-and-bound over +-pairs with pair mass q=2u^w/Z, Z=1+2 sum_pairs u^w; S-consistency pruning; leaf enumeration of projective functionals in F^perp when codim<=emax; soundness requires closed_end=0 and no counterexample",
+  "c12": {
+   "n21": {"proved": true, "emax": 3, "nodes": 3205, "closed_rank": 0, "closed_leaf": 74, "closed_end": 0, "pruned_S": 1529, "counterexample": null, "elapsed": 0.032, "output": "outputs/06_coord_n21_c12_w3order.json"},
+   "n24new": {"proved": true, "emax": 3, "nodes": 15239, "closed_rank": 0, "closed_leaf": 284, "closed_end": 0, "pruned_S": 7336, "counterexample": null, "elapsed": 0.248, "output": "outputs/06_coord_n24new_c12.json"},
+   "n30new": {"proved": false, "status": "in progress / capped; no counterexample found; not certified by this member", "nodes_seen": ">=4.0M", "closed_end_seen": 0}
+  },
+  "separate_own_order_n21": {"proved": true, "nodes": 787255, "closed_end": 0, "output": "outputs/03_dfs_n21_c12.json"}
+ },
+ "rank_ge_2_outer_theorem": {
+  "statement": "For T=U|_W of rank>=2, pick beta annihilating t_A with a=U^T beta nonzero on W; then on {a.y!=0}, target -Uy is outside span(t_A), loss>=loss_min_A; on {a.y=0}, gain<=delta_A. Expected gain <= delta_A(1-P_bad)-loss_min_A P_bad<0 iff P_bad>delta_A/(delta_A+loss_min_A)=c_A. Therefore H_B<H_thr_A for the relevant B excludes improvement over additive for rank(T)>=2.",
+  "holds_for": "outer A=n21 c21; outer A=n12 c12",
+  "certified_B": ["n21", "n24new"],
+  "not_certified_B": ["n30new"]
+ },
+ "rank_le_1_on_W_separate": {
+  "rank0": "Uy=0 on W -> exact additive R_new=R_B+R_A(0), no change",
+  "rank1": "Uy=phi(y)v, phi in W* nonzero. v not in span(t_A): all nonzero targets high -> no improvement. v in span(t_A): effective rank1 map on W (includes pure annihilator functionals); must be handled via rank-1 p-raise/fixed-point analysis, NOT by H_B bound. No new p-raise claim here; Phase98/99 best rank1 gain on n21 .0002957949<delta21, p*= .5260475418 invariant.",
+  "handled_by_H_bound": false
+ },
+ "decimal_verification": {
+  "u_computed": "Decimal cos(pi/7) 90-term series at prec 110",
+  "Z_includes_zero_row_and_pairs": true,
+  "exact_H_output": "outputs/04_exact_H.json"
+ },
+ "caveats": ["recurrence-only", "no global Theta", "n30new c12 certificate not closed by this member", "heuristic Hmax is evidence not proof where certificate missing"]
+}

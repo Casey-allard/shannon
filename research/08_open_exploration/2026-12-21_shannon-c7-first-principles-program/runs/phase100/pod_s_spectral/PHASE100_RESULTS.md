@@ -31,3 +31,8 @@ w5 final **pass:true,audit_complete:true**: all B exact rigorous outside>Bmax (w
 
 ## 5. Files
 `PHASE100_RESULTS.md`,`BLOCKER.md`,`LEDGER.md`,`ROSTER.json`,`POD_REPORT.md/json`,`README.md`,`lead/`,`w1_hyperplane_bounds/`,`w2_rank2_nogo/`,`w3_certificate_attack/` (outputs real+fallback docs),`w4_counterexample_search/`,`w5_phase100_audit/`.
+
+---
+
+## CORRECTION APPENDED AFTER POD-E RETRACTION / POD-V W4 AUDIT
+See `CORRECTION_PHASE100.md`. Key corrections: (1) Our w1/w4 Z is full correct Z=1+Σ_{w>0}count_w u^w=1+2Σ_pairs u^w (matches PodV authoritative Z); no PodE c21 DFS used; our hard bound outside>Bmax remains valid. (2) Own wording corrected: our cert proves every nonzero functional outside>Bmax=.00499564577779, with residual-compatible min outside .090918980026475; not global outside≥.09091898. (3) PodV w4 restricted disjoint-basis bounds independently audited by PodS: n21 420 bases sum .08551070058734231→H≤.9144892994126577; n24new1336 sum .08450213507998011→H≤.9154978649200198; n30new3983 sum .06850134138673679→H≤.9314986586132632; hashes/ranks/disjointness verified; all outside lower bounds >Bmax and stronger. (4) PodE corrected c21 only n21/n24new .010540394276585707, n30new unproven—we rely on none. Final no-go stands: effective-rank≥2 linear F2 outer A=n21 over these B cannot beat gamma/raise p>p*; A=n12 impossible; scalar effective-rank≤1 arbitrary functional P1 exact remains open; nonlinear outside scope. No record changes; recurrence-only not Θ.

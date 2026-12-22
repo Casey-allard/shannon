@@ -91,7 +91,7 @@ def run_dfs(name,cD,node_cap=2_000_000,verbose=True):
     Drep,wtrep,nrows=build_pairs(name)
     cw=np.bincount(wtrep.astype(int),minlength=100)
     # Z from cw
-    ZD=sum(Decimal(int(cc))*uD**w for w,cc in enumerate(cw) if cc)
+    ZD=Decimal(1)+Decimal(2)*sum(Decimal(int(cc))*uD**w for w,cc in enumerate(cw) if cc)
     # pair masses in units 1/Z: qmass(w)=2 u^w / Z for pairs; zero row w0 mass 1/Z constant (a.0=0 ignored)
     # sorted wtrep ascending (already); mass per row (pair) = 2u^w/Z
     qcache={int(w): (Decimal(2)*uD**int(w))/ZD for w in set(wtrep.tolist()) if w>0}

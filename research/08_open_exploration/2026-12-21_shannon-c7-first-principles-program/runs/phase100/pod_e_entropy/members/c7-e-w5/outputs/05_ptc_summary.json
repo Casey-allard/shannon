@@ -2,8 +2,8 @@
  "phase": 100,
  "member": "c7-e-w5",
  "role": "PTC independent audit",
- "timestamp": "2026-12-22T15:31:16Z",
- "verdict": "PASS WITH SCOPE CORRECTION + two caveats (literal H_B=1; c12 threshold bound not established; outer A=n12 excluded by ideal rate lower bound)",
+ "timestamp": "2026-12-22T15:37:30Z",
+ "verdict": "PASS AFTER w3 Z CORRECTION (old c21 all3 invalid): literal H_B=1 requires a|_W!=0; corrected c21 proved n21/n24 (03) and n30 (05_opt float-gap); c12 proved n21/n24 only, n30 pending; outer A=n12 excluded by ideal rates",
  "checks": [
   {
    "check": "exact_D_size_n21",
@@ -111,19 +111,24 @@
    "detail": "(0.909081019973525, [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0])"
   },
   {
-   "check": "w3_dfs_c21_proved_n21",
+   "check": "w3_corrected_c21_proved_n21",
    "pass": true,
-   "detail": "{'name': 'n21', 'c': '0.010540394276586788662129873793612020776337703425644686459238969641644785451705414898755595816134994364597954473128907804618800', 'd': 13, 'npairs': 3860, 'nodes': 31, 'closed_rank': 16, 'closed_end': 0, 'pruned': 0, 'proved': True, 'elapsed': 0.40707993507385254}"
+   "detail": "{'name': 'n21', 'c': '0.010540394276586788662129873793612020776337703425644686459238969641644785451705414898755595816134994364597954473128907804618800', 'd': 13, 'npairs': 3860, 'nodes': 487, 'closed_rank': 244, 'closed_end': 0, 'pruned': 0, 'proved': True, 'elapsed': 0.3073699474334717}"
   },
   {
-   "check": "w3_dfs_c21_proved_n24new",
+   "check": "w3_corrected_c21_proved_n24new",
    "pass": true,
-   "detail": "{'name': 'n24new', 'c': '0.010540394276586788662129873793612020776337703425644686459238969641644785451705414898755595816134994364597954473128907804618800', 'd': 14, 'npairs': 11377, 'nodes': 31, 'closed_rank': 16, 'closed_end': 0, 'pruned': 0, 'proved': True, 'elapsed': 0.8528358936309814}"
+   "detail": "{'name': 'n24new', 'c': '0.010540394276586788662129873793612020776337703425644686459238969641644785451705414898755595816134994364597954473128907804618800', 'd': 14, 'npairs': 11377, 'nodes': 11889, 'closed_rank': 5945, 'closed_end': 0, 'pruned': 0, 'proved': True, 'elapsed': 8.086615085601807}"
   },
   {
-   "check": "w3_dfs_c21_proved_n30new",
+   "check": "w3_corrected_c21_proved_n30new",
    "pass": true,
-   "detail": "{'name': 'n30new', 'c': '0.010540394276586788662129873793612020776337703425644686459238969641644785451705414898755595816134994364597954473128907804618800', 'd': 19, 'npairs': 177771, 'nodes': 31479, 'closed_rank': 15740, 'closed_end': 0, 'pruned': 0, 'proved': True, 'elapsed': 51.49043369293213}"
+   "detail": "{'name': 'n30new', 'c': '0.010540394276586788', 'd': 19, 'npairs': 177771, 'ok': True, 'nodes': 4509, 'closed_rank': 73, 'closed_end': 0, 'pruned_mass': 0, 'pruned_S': 2182, 'min_gap_force': 4.603746986597736e-06, 'min_gap_prune': 3.396160903787297e-05, 'proved': True, 'elapsed': 5.531913757324219}"
+  },
+  {
+   "check": "w3_old_n30_c21_rejected",
+   "pass": true,
+   "detail": "old 03_dfs_n30_c21 stale from wrong-Z run, not accepted"
   },
   {
    "check": "c21_exact_definition",
@@ -161,9 +166,24 @@
    "detail": "-0.0011849040542435694111115"
   },
   {
+   "check": "w3_opt_c12_proved_n21",
+   "pass": true,
+   "detail": "{'name': 'n21', 'c': '0.06817573294040581', 'd': 13, 'npairs': 3860, 'ok': True, 'nodes': 26847, 'closed_rank': 1527, 'closed_end': 0, 'pruned_mass': 0, 'pruned_S': 11897, 'min_gap_force': 3.717573422231551e-07, 'min_gap_prune': 1.3239515120000434e-05, 'proved': True, 'elapsed': 9.841803073883057}"
+  },
+  {
+   "check": "w3_opt_c12_proved_n24new",
+   "pass": true,
+   "detail": "{'name': 'n24new', 'c': '0.06817573294040581', 'd': 14, 'npairs': 11377, 'ok': True, 'nodes': 84599, 'closed_rank': 4315, 'closed_end': 0, 'pruned_mass': 0, 'pruned_S': 37985, 'min_gap_force': 2.3249178675332268e-07, 'min_gap_prune': 6.6030157577362525e-06, 'proved': True, 'elapsed': 62.80958795547485}"
+  },
+  {
+   "check": "w3_opt_c12_proved_n30new",
+   "pass": false,
+   "detail": "{'name': 'n30new', 'c': '0.06817573294040581', 'd': 19, 'npairs': 177771, 'ok': False, 'nodes': 11095, 'closed_rank': 1098, 'closed_end': 0, 'pruned_mass': 0, 'pruned_S': 0, 'min_gap_force': 1000000000.0, 'min_gap_prune': 0.022761288543315203, 'proved': False, 'elapsed': 83.4885802268982}"
+  },
+  {
    "check": "w3_c12_bound_proved_all",
    "pass": false,
-   "detail": "not produced/completed at audit cutoff: c12 DFS n21_n12 exceeded 90s (audit) / 150s (w3); c21 proof only gives outside>=.01054<c12"
+   "detail": "n30 c12 output exists but proved=false (node cap, ok=false, 11095 nodes); only n21,n24 c12 proved"
   },
   {
    "check": "outerA12_excluded_ideal_n21",
@@ -182,9 +202,9 @@
   }
  ],
  "counts": {
-  "total": 35,
-  "pass": 34,
-  "fail": 1
+  "total": 39,
+  "pass": 37,
+  "fail": 2
  },
  "exact_values": {
   "D": {
@@ -356,8 +376,12 @@
    }
   },
   "c12_bound_status": {
-   "proved_by_w3_dfs": false,
-   "note": "w3 c21 DFS only; c12 n21 DFS exceeded 90s audit/150s w3. c12=.068175732940405814 (not .068158). Outer A=n12 excluded by ideal rate lower bound, so not a residual rate gap."
+   "proved_by_w3_opt": {
+    "n21": true,
+    "n24": true,
+    "n30": false
+   },
+   "note": "corrected w3: c21 n21/n24 exact corrected 03, n30 optimized float-gap 05_opt; c12 n21/n24 optimized float-gap proved; n30 c12 output proved=false (node cap, 11095 nodes). c12=.068175732940405814 (not .068158)."
   }
  },
  "peer_outputs_audited": {
@@ -376,7 +400,8 @@
     "outputs/wt_n30new.npy",
     "scripts/01_build_B.py",
     "scripts/02_hw_search.py",
-    "scripts/03_pattern_count.py"
+    "scripts/03_pattern_count.py",
+    "scripts/04_lowcode_dp.py"
    ],
    "has_README": false,
    "has_submission": false
@@ -391,9 +416,21 @@
     "outputs/H_n21.npz",
     "outputs/H_n24new.npz",
     "outputs/H_n30new.npz",
+    "outputs/consts_n21.json",
+    "outputs/consts_n24new.json",
+    "outputs/consts_n30new.json",
+    "outputs/dfs",
+    "outputs/dfs_input_n21.txt",
+    "outputs/dfs_input_n24new.txt",
+    "outputs/dfs_input_n30new.txt",
+    "outputs/meta_n21.txt",
+    "outputs/meta_n24new.txt",
+    "outputs/meta_n30new.txt",
     "scripts/01_build_D.py",
     "scripts/02_H_search.py",
-    "scripts/03_forced_dfs.py"
+    "scripts/03_export_dfs_inputs.py",
+    "scripts/03_forced_dfs.py",
+    "scripts/dfs.cpp"
    ],
    "has_README": false,
    "has_submission": false
@@ -404,11 +441,16 @@
     "outputs/03_dfs_n21_c21.json",
     "outputs/03_dfs_n24_c21.json",
     "outputs/03_dfs_n30_c21.json",
+    "outputs/05_opt_n21_c12.json",
+    "outputs/05_opt_n24_c12.json",
+    "outputs/05_opt_n30_c12.json",
+    "outputs/05_opt_n30_c21.json",
     "scripts/00_explore.py",
     "scripts/01_build_B.py",
     "scripts/02_mass_table.py",
     "scripts/03_forced_dfs.py",
-    "scripts/04_milp_probe.py"
+    "scripts/04_milp_probe.py",
+    "scripts/05_dfs_opt.py"
    ],
    "has_README": false,
    "has_submission": false

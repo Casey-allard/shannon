@@ -20,7 +20,8 @@ w2b=load(MEMBERS/"c7-e-w2/outputs/01_build_D.json"); w2h=load(MEMBERS/"c7-e-w2/o
 w3s=load(MEMBERS/"c7-e-w3/outputs/01_B_stats.json")
 dfs={tag:load(MEMBERS/f"c7-e-w3/outputs/03_dfs_{tag}_c21.json") for tag in ("n21","n24","n30")}
 # c12 outputs (if any)
-c12dfs={tag:load(MEMBERS/f"c7-e-w3/outputs/03_dfs_{tag}_c12.json") for tag in ("n21","n24","n30")}
+c12dfs={tag:load(MEMBERS/f"c7-e-w3/outputs/05_opt_{tag}_c12.json") for tag in ("n21","n24","n30")}
+opt21={tag:load(MEMBERS/f"c7-e-w3/outputs/05_opt_{tag}_c21.json") for tag in ("n21","n24","n30")}
 R=span["result"]["B"]
 # exact values
 d21=Decimal("0.000595336259903839194249886735766955966240627310743850445339189710004103286499")
@@ -52,10 +53,15 @@ for t in ("n21","n24new","n30new"):
     o=w2h[t]
     chk(f"w2_search_nonzero_{t}", any(o["best_c"]) and abs(o["best_H"]-0.9090810199735)<1e-10 and abs(o["H_direct_a"]-o["best_H"])<1e-12,
         (o["best_H"],o["best_c"][:20]))
-# w3 c21 proofs
-for tag,t in (("n21","n21"),("n24","n24new"),("n30","n30new")):
-    o=dfs[tag]
-    chk(f"w3_dfs_c21_proved_{t}", bool(o and o.get("proved")) and o.get("closed_end")==0 and o.get("closed_rank",0)>0, o)
+# w3 c21 proofs after Z correction: n21/n24 exact corrected 03; n30 old 03 stale/invalid -> optimized float-gap 05_opt_n30_c21
+import os, time as _tm
+mt03=os.path.getmtime(MEMBERS/"c7-e-w3/scripts/03_forced_dfs.py")
+for tag,t in (("n21","n21"),("n24","n24new")):
+    o=dfs[tag]; valid03=os.path.getmtime(MEMBERS/f"c7-e-w3/outputs/03_dfs_{tag}_c21.json")>=mt03-0.01
+    chk(f"w3_corrected_c21_proved_{t}", valid03 and bool(o and o.get("proved")) and o.get("closed_end")==0, o)
+o30=opt21["n30"]
+chk("w3_corrected_c21_proved_n30new", bool(o30 and o30.get("proved")) and o30.get("closed_end")==0 and o30.get("min_gap_force",0)>1e-9 and o30.get("min_gap_prune",0)>1e-9, o30)
+chk("w3_old_n30_c21_rejected", os.path.getmtime(MEMBERS/"c7-e-w3/outputs/03_dfs_n30_c21.json")<mt03-0.01, "old 03_dfs_n30_c21 stale from wrong-Z run, not accepted")
 # c threshold arithmetic
 chk("c21_exact_definition", abs(c21-Decimal("0.01054039427658577"))<Decimal("1e-16"), str(c21))
 chk("c12_exact_definition", abs(c12-Decimal("0.068175732940405814"))<Decimal("1e-16"), str(c12))
@@ -64,9 +70,12 @@ chk("c21_gt_Bmax21", c21>Bmax21, (str(c21),str(Bmax21)))
 chk("c12_gt_Bmax12", c12>Bmax12, (str(c12),str(Bmax12)))
 chk("gain_at_Hstar_n21_negative", gain21<0, str(gain21))
 chk("gain_at_Hstar_n12_negative", gain12<0, str(gain12))
-# c12 proof status
-has_c12=all(c12dfs[t] and c12dfs[t].get("proved") for t in ("n21","n24","n30"))
-chk("w3_c12_bound_proved_all", False, "not produced/completed at audit cutoff: c12 DFS n21_n12 exceeded 90s (audit) / 150s (w3); c21 proof only gives outside>=.01054<c12")
+# c12 optimized float-gap DFS status
+def opt_ok(o):
+    return bool(o and o.get("proved") and o.get("closed_end")==0 and o.get("min_gap_force",0)>1e-9 and o.get("min_gap_prune",0)>1e-9)
+for tag,t in (("n21","n21"),("n24","n24new"),("n30","n30new")):
+    chk(f"w3_opt_c12_proved_{t}", opt_ok(c12dfs[tag]), c12dfs[tag])
+chk("w3_c12_bound_proved_all", all(opt_ok(c12dfs[t]) for t in ("n21","n24","n30")), "n30 c12 output exists but proved=false (node cap, ok=false, 11095 nodes); only n21,n24 c12 proved")
 # outer n12 ideal lower bounds
 R0={"n21":Decimal("0.946897810168119208484079903856647386892399686778280027321620223752462405520897363829"),
     "n24new":Decimal("1.099236811613770282729227409438451878214052738885295547012678211797675434855873073866"),
@@ -83,7 +92,7 @@ for k in R0:
     chk(f"outerA12_excluded_ideal_{k}", Decimal(ideal[k]["margin_above_gamma"])>Decimal("0.0003"), ideal[k])
 summary={
  "phase":100,"member":"c7-e-w5","role":"PTC independent audit","timestamp":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),
- "verdict":"PASS WITH SCOPE CORRECTION + two caveats (literal H_B=1; c12 threshold bound not established; outer A=n12 excluded by ideal rate lower bound)",
+ "verdict":"PASS AFTER w3 Z CORRECTION (old c21 all3 invalid): literal H_B=1 requires a|_W!=0; corrected c21 proved n21/n24 (03) and n30 (05_opt float-gap); c12 proved n21/n24 only, n30 pending; outer A=n12 excluded by ideal rates",
  "checks":CHECKS,
  "counts":{"total":len(CHECKS),"pass":sum(1 for c in CHECKS if c["pass"]),"fail":sum(1 for c in CHECKS if not c["pass"])},
  "exact_values":{
@@ -103,7 +112,7 @@ summary={
    "delta21":str(d21),"loss_min21":str(loss21),"delta12":str(d12),"loss_min12":str(loss12),
    "pstar":str(pstar),
    "outerA12_ideal":ideal,
-   "c12_bound_status":{"proved_by_w3_dfs":False,"note":"w3 c21 DFS only; c12 n21 DFS exceeded 90s audit/150s w3. c12=.068175732940405814 (not .068158). Outer A=n12 excluded by ideal rate lower bound, so not a residual rate gap."}
+   "c12_bound_status":{"proved_by_w3_opt":{t:bool(c12dfs[t] and c12dfs[t].get("proved")) for t in ("n21","n24","n30")},"note":"corrected w3: c21 n21/n24 exact corrected 03, n30 optimized float-gap 05_opt; c12 n21/n24 optimized float-gap proved; n30 c12 output proved=false (node cap, 11095 nodes). c12=.068175732940405814 (not .068158)."}
  },
  "peer_outputs_audited":{},
 }
