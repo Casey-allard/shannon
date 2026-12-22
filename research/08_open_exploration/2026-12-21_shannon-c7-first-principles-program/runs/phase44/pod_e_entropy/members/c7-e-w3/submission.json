@@ -1,0 +1,45 @@
+{
+  "member": "c7-e-w3",
+  "role": "Phase 44: tensor-factorization/flattening/MI theory, tensor additivity and semigroup, KKT/product-rigidity obstruction",
+  "status": "partial",
+  "candidate_name": "Direct sum K=K1+K2 on contiguous blocks => Kperp=K1perp x K2perp; uniform p=p1 tensor p2 literal product; flattening rank1 iff product across cut, MI=H(p1)+H(p2)-H(p)=0 iff independent across cut; need all cuts for full product. Tensor additivity R2/Rphi/RJ/Rfull/H-L for contiguous ordered product. Semigroup predictions 2a=.04391086445(n12),a+b=.028246190992(n15),2b=.012581517534(n18),2a+b=.050201623218(n21) and Rphi .65484410039/.843853625/1.032863149578/1.171275675 match known product minima. Small tests: p1xp2,p1^3 rank1/MI0; H n3 rank7/MI=ln7=1.94591 nonproduct. No KKT/block-rigidity proof optimality forces product: n9best shear is nonproduct and lowest tested R2; nonlinear KKT doesn't decouple; nonproduct equal/lower candidates not excluded. No large-n SVD/MI recomputation here (w1/w2/w4); no overclaim.",
+  "definition": "n=n1+n2 coordinate blocks; K direct sum => Kperp product; p=uniform product. Flatten density p to M shape7^n1 x7^n2; rank(M)=1 iff p=p1 tensor p2; MI=H(p1)+H(p2)-H(p). R2=sum E[-lnC_i]-target; Rphi=sum Ephi-target; RJ=sum -ln(EC_i)-target; Rfull=-ln E[C_full]-target; H-L=H(p)-n ln theta. a=.021955432225 (n6 R2-min orbit,Rphi.327422050195); b=.006290758767 (n9best,Rphi.516431574789). Natural logs. No Theta claim; EOH out of scope.",
+  "laws": [
+    "Direct sum/flattening: K=K1⊕K2 on blocks n1,n2 => Kperp=K1perp×K2perp; uniform p=p1⊗p2; flatten M shape7^n1x7^n2 rank1, singular values one positive, MI=H(p1)+H(p2)-H(p)=0, support rectangle, product residual0. Conversely rank1/MI0 across a cut factorizes across that cut; one cut does not imply full coordinate product; check all cuts/factorizations. Small numeric: p1⊗p2 n3 split1|2 rank1, MI≈-8.9e-16,support105,rectangle; p1^3 split1|2 and2|1 rank1, MI0,support125; H n3 hyperplane split1|2/2|1 rank7, MI=ln7=1.945910149,support49,not rectangle => nonproduct.",
+    "Tensor additivity (contiguous ordered product p=p1⊗p2): sequential conditional collision sequence concatenates; R2=sum E[-lnC]-target,Rphi=sum Ephi-target,RJ=sum -ln(EC)-target,Rfull=-ln C_full-target additive; C_full(p1⊗p2)=C_full(p1)C_full(p2); target=Ea ln1/u additive; H(p)=H(p1)+H(p2); H-L additive. Only H and full-row C_full order-invariant; R2/Rphi/RJ order-dependent, so prediction assumes block-contiguous order (order optimization can lower).",
+    "Semigroup arithmetic: a=.021955432225,b=.006290758767,phi_a=.327422050195,phi_b=.516431574789. Predictions vs known: n12 2a=.04391086445/Rphi .65484410039 (known .043910864451/.654844100); n15 a+b=.028246190992/.843853625 (known .028246190993/.843853625); n18 2b=.012581517534/1.032863149578 (known same); n21 2a+b=.050201623218/1.171275675 (known same). Matches rounding; n12 best R2 equals 2a (n6 R2-min orbit, not 2*K*). No new large-n flattening computed in this theory member; w1/w2/w4 verify rank1/MI0.",
+    "KKT/product rigidity: no proof optimality forces product. P_n linear face invariant under tensor decomposition but has nonproduct feasible vertices/minimizers: n9best shear rows share line/sheared dim3 indecomposable and has lowest tested R2=.00629; H n3 rank7/MI ln7 nonproduct; generic LP vertices nonproduct. KKT minimizing nonlinear R2/Rphi over P_n couples all prefix conditionals/collisions and target; no decoupling into block equations unless p assumed product. Known n12/n15/n18/n21 minima happen to be tensor additive, but nonproduct equal/lower candidate not excluded; R2/Rphi not convex, mixtures/interior could in principle equal/lower (tested mixtures raised). Missing block-factorization/KKT rigidity theorem; no obstruction theorem found; no new counterexample; no Theta(C7) claim; corridor unchanged."
+  ],
+  "calibration": [
+    {
+      "test": "Semigroup arithmetic and small flattening/MI examples",
+      "result": "2a=.04391086445,a+b=.028246190992,2b=.012581517534,2a+b=.050201623218 match known R2; Rphi predictions match; p1xp2,p1^3 rank1/MI0; H n3 rank7/MI1.94591",
+      "artifact": "scripts/01_factorization_theory.py; outputs/01_factorization_theory.json; outputs/01_run.log"
+    }
+  ],
+  "blocker": "No large-n literal flattening rank/MI or non-product equal/lower search in this theory member (w1/w2/w4); no KKT/product-rigidity proof; n9best is nonproduct lowest R2, so optimality does not force product at least locally/tested; nonproduct equal/lower candidates not excluded. Semigroup predictions match known products. No Theta(C7) claim; corridor unchanged.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_factorization_theory.py",
+    "outputs/01_factorization_theory.json",
+    "outputs/01_run.log"
+  ],
+  "claims": [
+    {
+      "text": "Direct sum uniform p=product; flattening rank1/MI0 iff product across cut; one cut insufficient for full product; small p1xp2,p1^3 rank1, H n3 rank7/MI ln7",
+      "status": "proof+small numeric",
+      "evidence": "outputs/01_factorization_theory.json"
+    },
+    {
+      "text": "Tensor additivity R2/Rphi/RJ/Rfull/H-L; semigroup 2a,a+b,2b,2a+b match n12/15/18/21 R2 and Rphi known minima",
+      "status": "identity+arithmetic",
+      "evidence": "README Sec2; outputs/01_factorization_theory.json"
+    },
+    {
+      "text": "No KKT/block-rigidity proof; n9best nonproduct lowest R2; nonproduct equal/lower candidates not excluded; large-n flattening/search open",
+      "status": "theory/open",
+      "evidence": "README Sec3; blocker"
+    }
+  ]
+}

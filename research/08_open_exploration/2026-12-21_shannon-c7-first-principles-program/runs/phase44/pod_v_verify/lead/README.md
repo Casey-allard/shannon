@@ -1,0 +1,8 @@
+# c7-pod-v — Pod V lead (Phase 44)
+
+Same 6 roster; shared task-202; tree-6be26c8968d658d3. Write scope runs/phase44/pod_v_verify/.
+- Receipts outputs/pod_v_harness_p44.json, check_pod_l_constants_p44.json, check_msquad47_p44.json; **own new output n12_nonproduct_witness_reaudit.json**; earlier weighted_c5/general reaudits carried.
+- scripts/build_ledger.py, scripts/build_report_p44.py generate ../CLAIM_LEDGER.*, ../POD_REPORT.*, ../ROSTER.json; scripts/corr_p44.json.
+- CLAIM_ENTRIES.json 7 lead-curated: P44-CAL-01,P44-STATE,P44-RESULT-THEORY,P44-RESULT-N12WITNESS,P44-RESULT-NONPRODUCT,P44-W1-REPRO,P44-CORR-REGISTER; all five submissions integrated.
+
+Verdict: NO complete proof of Theta(C7);NO Θ/asymptotic/below-n9 counterexample;corridor unchanged. **MAJOR finite counterexample to semigroup-as-lower-bound/global R2 minimum at n12:** Pod S w1 late K9bestgap shear s[4,2,2] K12 rows [[4,5,0,2,5,1,1,3,4,4,0,0],[5,3,4,5,5,6,5,3,1,2,0,0],[0,0,0,0,0,0,1,2,3,2,0,0],[0,0,0,0,0,0,0,0,0,1,2,3]], rank4,hitting all2400 bad0,D149; own independent re-audit R2 .04042893361482802,Rphi .6619989804046194,RJ−.003234735523713894,Rfull−.06503595227842807 <2a .04391086445084058 by .00348193083518. R2/Rphi positive far above n9 minima .006290758767/.429682791149 and n3H;Rphi>product .654844/prior n12 best .573899;not Θ counterexample. Known n12 R2 min updated non-product .040428933615. Literal product additivity theorem valid;semigroup not general lower bound. Other n12/n15/n18/n21 searches no R2 below their product targets;n21 lower_direct True rounding artifact4.59e−14 not drop. No KKT/product-forcing/all-n/Θ proof; earlier w1/w2/w5 no-violation snapshots stale missed n12 late witness. NO complete proof.

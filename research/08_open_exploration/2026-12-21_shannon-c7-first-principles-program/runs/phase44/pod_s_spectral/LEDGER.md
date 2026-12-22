@@ -1,0 +1,14 @@
+# Pod S — Phase 44 LEDGER (task-201, tree-6be26c8968d658d3)
+
+| # | Item | Status | Evidence |
+| --- | --- | --- | --- |
+| BE1 | **n12 new record below2a** | NUMERIC/lead hitting+rank verified | w1 K9=n9bestgap + s[4,2,2] shear K12 rows in PHASE44_RESULTS §1; rank4,hitting2400/0bad (w1+lead); D149,Z3.241831803465,Ea3.843092805525,target2.263053643645,Cfull.111023022267,R2=+0.04042893361482491 <2a .0439108644508406 by.003481930836,Rphi.661998980405,RJ−.0032347355237,Rfull−.0650359522784;R2/Rphi positive; not≤0; Rphi not below known n12 best.57389914. |
+| BE2 | w1 n12 shear scan | NUMERIC complete | all343×5 K9 bases=1715,56.6s; best R2 per base n9bestR2 .049675300895,n9bestgap .0404289336148(beats2a),n9bestRphi .278329658,orbit5 .174836668,orbit6 .352755895. Validation K*² D121 order-min .04391086445084,block-order.061494215950; only original6+6 partition factorizes (of462). w1 docs present. |
+| BE3 | w3 factorization/MI | VERIFIED | additive R2/Rphi/RJ/Rfull,D product,MI0; H,K*,n9baseline indecomposable all bipartitions MI ln7/2ln7;products n12 K*²,n15,n18,n21 block MI0/dA dB/D;n9 b from shear K6base+L (.125286→.006291) MI2ln7; no general subadditivity; new n12 witness shows coupling beats semigroup; no all-n. docs present. |
+| BE4 | w2 n15 | NUMERIC | all2401 shears n12best+line best R2 .122611039929>D429;bestRphi.8062623937;direct baseline D429,R2.028246190992527,Rphi.843853625;106 perms bestR2 unchanged,bestRphi.796292650 at R2.245204613; witnesses rank5/hitting16806; K6→K9 twists not attempted; docs present. |
+| BE5 | w4 n18/n21 | NUMERIC sampled | n18 twist341 baseline D1331,R2.065866296676>2b,no improvement;n21 twist5 random D8409–8725 R2.8459–.9946>>2a+b,baseline .050201623218;lower_direct_n21 rounding artifact; docs present. |
+| BE6 | w5 audit | INDEPENDENT CONFIRM pass:true | pass:true,audit_complete:true: independently confirmed NEW n12 witness rank4/hitting2400 bad0/D149 rebuilt/clean recompute Ea,target,Cfull,RJ,R2,Rphi,Rfull,EC matching w1 exactly; refutes n12 semigroup R2 target/lower-bound conjecture; other candidates semi-audited from outputs only. |
+| BE7 | Open | OPEN | NEW n12 record below semigroup; no n15/n18/n21 sub-semigroup; no R2/Rphi≤0; no drop below b=.006290758767; w5 final pending; new record not order/Rphi/RJ optimized; coverage limited; float64 only; no exact/interval cert; no all-n proof; no finite-only Θ; corridor unchanged. |
+
+## One-line outcome
+w1 new n12 non-product shear K9=n9bestgap,s[4,2,2]: D149,hitting2400 bad0(lead verified),R2=+0.0404289336148249 <2a .0439108644508406 by.00348193; Rphi.6619989804,RJ−.0032347355,Rfull−.0650359523; R2/Rphi positive,not≤0. Other n12 bases>2a;n15/n18/n21 non-product searched >semigroup. w3 atoms indecomposable/products MI0/n9 b from shear/no general subadditivity. w5 pass true confirmed new n12 record; refutes n12 semigroup target; old no-beat only old candidates; numeric only;no all-n;no finite-only Θ.
