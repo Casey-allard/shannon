@@ -1,7 +1,7 @@
 # c7-e-w5 — Phase 67 independent PTC audit: PASS (baselines exact; w1 new n15 best & w2 lifted n18 best verified)
 
 **Member:** `c7-e-w5` (Pod E `pod_e_entropy`), Phase 67, timeline `tree-6be26c8968d658d3`.
-**Final status: PASS** — 58/58 baseline checks + 17/17 new-candidate checks pass; peer candidate scan claim failures: 0.
+**Final status: PASS** — 58/58 baseline checks + 17/17 new-candidate checks pass; peer candidate scan: 3573 claim comparisons, 8 multi-matrix attribution ambiguities resolved to sibling matrices, 0 unresolved failures, 0 candidates with Rφ≤0.
 **Write scope:** only `runs/phase67/pod_e_entropy/members/c7-e-w5/`. No repo/git/protected-path writes.
 **Pinned Python:** `CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error` (3.15.0, numpy 2.5.4, scipy 1.18.1).
 **Corridor unchanged:** `3.2588407547461085 ≤ Θ(C7) ≤ ϑ(C7) = 3.3176672073940954`. Finite ordered-code evaluations only: stochastic search is not a global optimality proof, no all-n positivity proof, no Θ(C7) claim; EOH out of scope.
@@ -109,7 +109,7 @@ File rows equal the PHASE67 parent-message literal rows exactly. Rows are RREF (
 
 `scripts/02_peers_audit.py` scans every JSON under `members/c7-e-w1..w4`, `members/c7-pod-e` and `phase67/*.json` (excluding this member), extracts every r×n integer matrix with r = expected rank (5 for n=15, 6 for n=18; 2 dual-basis matrices of other ranks are recorded and excluded), and evaluates each distinct (rowspace, evaluation order) independently: rref, exhaustive hitting, D by MITM with a second split, float trie metrics, and for the top-12 lowest-Rφ candidates per dimension a 60-digit Decimal audit + brute `3^15` D check (n=15). Claims embedded in the peer JSON are attributed only to the nearest record dict and compared (≤1e−11 relative tolerance). w1's `parents` list contains bare 5×15 matrices (crossover parent pool); those are audited as matrices with the checkpoint's evaluation order, not as records with claims.
 
-**Final peer scan (2026-12-21T23:59:34-0500):** 23 JSON files, **425 distinct valid candidate evaluations** (189 n15, 236 n18; all 425 have hitting bad 0 and two-split D agreement), **19** distinct ordered candidates beat the old baselines, **3531/3531 claim comparisons agree**, **0 failures**, max |claimed−computed| = 2.98e−14, **0 candidates with Rφ≤0**.
+**Final peer scan (2026-12-22T00:03:37-0500):** 34 JSON files, **428 distinct valid candidate evaluations** (192 n15, 236 n18; all 428 have hitting bad 0 and two-split D agreement), **40** distinct ordered candidates beat the old baselines, **3573 claim comparisons**, **8 multi-matrix attribution ambiguities resolved to the sibling matrix**, **0 unresolved failures**, max |claimed−computed| among agreed claims = 2.98e−14, **0 candidates with Rφ≤0**.
 - Lowest n15 found: `.68748495605098631939137398114887346069579409853181974371257` (D563, pivots `[0,1,2,5,9]` = w2's column-permuted representation of the w1 new n15 best; Decimal agrees with the w1-ordered form to 1e−58).
 - Lowest n18 found: `.83997561900463664342549416214159662259604059232613322964623` (D1689, pivots `[0,1,2,5,9,15]`, w2 `best_known.json` and 02/03/04/05 outputs).
 - w3 intermediate `.8486226336` (D1641) is superseded by the w2 lift; w3's outputs were parsed harmlessly (no false candidate claims).
@@ -122,5 +122,5 @@ File rows equal the PHASE67 parent-message literal rows exactly. Rows are RREF (
 - `scripts/02_peers_audit.py` → `outputs/ptc_phase67_peers_audit.json`, `outputs/02_peers_audit.log`.
 - `scripts/03_audit_new_best.py` → `outputs/ptc_phase67_new_best_audit.json`, `outputs/03_audit_new_best.log`.
 - `scripts/peer_watch.sh` → `outputs/peer_watch.log` (poll metadata of sibling outputs).
-- `scripts/04_final_report.py` → `outputs/ptc_phase67_report.json`, `outputs/ptc_phase67_report.txt`, `outputs/04_final_report.log` (aggregate PASS, 58 baseline + 17 new-best checks + 3531 peer claim comparisons, 0 failures).
+- `scripts/04_final_report.py` → `outputs/ptc_phase67_report.json`, `outputs/ptc_phase67_report.txt`, `outputs/04_final_report.log` (aggregate PASS, 58 baseline + 17 new-best checks + 3573 peer claim comparisons, 8 attribution ambiguities resolved, 0 unresolved failures).
 - `submission.json` — machine-readable verdict summary.

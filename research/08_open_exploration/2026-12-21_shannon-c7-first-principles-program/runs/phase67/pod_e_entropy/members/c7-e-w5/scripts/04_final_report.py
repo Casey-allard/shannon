@@ -33,7 +33,10 @@ P = load("ptc_phase67_peers_audit.json")
 checks_b = B["checks"]
 checks_n = N["checks"]
 peer_comps = [c for r in P["candidates"] for c in r.get("claim_comparison", [])]
-peer_fails = [c for c in peer_comps if not c.get("agree", c.get("agrees_1e-11"))]
+peer_ambig = [c for c in peer_comps
+              if not c.get("agree", c.get("agrees_1e-11")) and c.get("resolved")]
+peer_fails = [c for c in peer_comps
+              if not c.get("agree", c.get("agrees_1e-11")) and not c.get("resolved")]
 all_fail = ([c for c in checks_b if not c["pass"]] + [c for c in checks_n if not c["pass"]]
             + peer_fails)
 status = "PASS" if not all_fail and P["claim_failures"] == [] else "FAIL"
@@ -59,6 +62,7 @@ summary = {
         "baseline_checks": len(checks_b), "baseline_failed": sum(1 for c in checks_b if not c["pass"]),
         "new_best_checks": len(checks_n), "new_best_failed": sum(1 for c in checks_n if not c["pass"]),
         "peer_claim_comparisons": len(peer_comps), "peer_claim_failures": len(peer_fails),
+        "peer_claim_attribution_ambiguities_resolved": len(peer_ambig),
         "total_failed": len(all_fail),
     },
     "baseline": {
@@ -133,9 +137,11 @@ summary = {
         "candidates_beating_old_baseline": P["new_bests_found"],
         "candidates_rphi_le_0": P["candidates_rphi_le_0"],
         "claim_comparisons": len(peer_comps),
-        "claim_failures": len(peer_fails),
-        "max_abs_stat_delta_claimed_minus_computed": max(
-            (abs(c["delta"]) for c in peer_comps if "delta" in c), default=0.0),
+        "claim_failures_unresolved": len(peer_fails),
+        "claim_attribution_ambiguities_resolved": len(peer_ambig),
+        "max_abs_stat_delta_claimed_minus_computed_agreed": max(
+            (abs(c["delta"]) for c in peer_comps
+             if "delta" in c and c.get("agree", c.get("agrees_1e-11"))), default=0.0),
         "lowest_n15_in_peer_json": {"R_phi_float": b15["float"]["R_phi"],
                                     "R_phi_decimal_60": b15["decimal_60"]["R_phi"],
                                     "D": b15["D_size"], "pivots": b15["pivots"],
@@ -175,11 +181,12 @@ lines.append("=" * 78)
 lines.append(f"STATUS: {status}")
 lines.append(f"checks: baseline {summary['checks']['baseline_checks']} (fail {summary['checks']['baseline_failed']}), "
              f"new-best {summary['checks']['new_best_checks']} (fail {summary['checks']['new_best_failed']}), "
-             f"peer claims {summary['checks']['peer_claim_comparisons']} (fail {summary['checks']['peer_claim_failures']})")
+             f"peer claims {summary['checks']['peer_claim_comparisons']} (fail {summary['checks']['peer_claim_failures']}; "
+             f"{summary['checks']['peer_claim_attribution_ambiguities_resolved']} multi-matrix attribution ambiguities resolved to sibling matrices)")
 lines.append(f"peer scan: {summary['peer_scan']['json_files_scanned']} JSON files, "
              f"{summary['peer_scan']['distinct_candidate_evaluations']} distinct valid candidate evaluations, "
              f"{summary['peer_scan']['candidates_beating_old_baseline']} beating old baseline, "
-             f"max |delta| {summary['peer_scan']['max_abs_stat_delta_claimed_minus_computed']:.3e}")
+             f"max |delta| (agreed claims) {summary['peer_scan']['max_abs_stat_delta_claimed_minus_computed_agreed']:.3e}")
 lines.append("")
 for k, v in summary["verdicts"].items():
     lines.append(f"[{k}] {v}")
