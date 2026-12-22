@@ -1,0 +1,264 @@
+{
+  "harness": "c7-e-w5 phase-43 PTC audit: P5 setup/feasibility, highspy random solve, correct-convention R2/Rphi and claims audit",
+  "member": "c7-e-w5",
+  "phase": 43,
+  "task": "task-197",
+  "status": "PASS",
+  "python": "3.15.0",
+  "checks": [
+    {
+      "id": "P5.A_rank_feasibility",
+      "pass": true,
+      "detail": {
+        "R_rank": 5,
+        "A_shape": [
+          3125,
+          16807
+        ],
+        "A_nnz": 759375,
+        "formula": 759375,
+        "affine_dim": 13682,
+        "theta^-5": 0.0024879170669000715,
+        "uniform_residual": 2.6020852139652106e-18,
+        "S1_err": 8.881784197001252e-16,
+        "conclusion": "Independent P5 reduced A=R\u22975, shape(3125,16807), full row rank3125 structural; nnz759375; RHS theta^-5 1; uniform p feasible residual<1e-14; sum p=1 implied."
+      }
+    },
+    {
+      "id": "P5.known_crystals_correct_eval",
+      "pass": true,
+      "detail": {
+        "line_k": [
+          1,
+          2,
+          3,
+          0,
+          0
+        ],
+        "line_support": 2401,
+        "line_residual": 2.6020852139652106e-18,
+        "line_eval": {
+          "support": 2401,
+          "Ea": 1.8163430467128827,
+          "target": 1.0695764994444563,
+          "EC": [
+            0.5878471827791278,
+            0.9999999999999946,
+            0.9999999999999946,
+            0.36299394075036157,
+            0.36299394075037106
+          ],
+          "EL": [
+            0.5312882580943664,
+            0.0,
+            0.0,
+            1.0133691370043596,
+            1.0133691370040463
+          ],
+          "Ephi": [
+            0.6025277099593795,
+            0.0,
+            0.0,
+            1.0497026173002404,
+            1.0497026173002482
+          ],
+          "C_full": 0.07745744950049721,
+          "R2": 1.488450032658316,
+          "R_phi": 1.6323564451154116,
+          "R_J": 1.4884500326586452,
+          "R_full": 1.4884500326585808
+        },
+        "p1pow5_eval": {
+          "support": 3125,
+          "Ea": 1.1705659030694626,
+          "target": 0.6893024878972575,
+          "EC": [
+            0.7097372832744814,
+            0.7097372832744933,
+            0.7097372832744885,
+            0.7097372832744453,
+            0.7097372832744376
+          ],
+          "EL": [
+            0.4018235237871115,
+            0.4018235237871083,
+            0.40182352378711544,
+            0.4018235237871181,
+            0.40182352378712666
+          ],
+          "Ephi": [
+            0.4658174297757938,
+            0.46581742977580226,
+            0.46581742977580975,
+            0.4658174297758004,
+            0.46581742977577606
+          ],
+          "C_full": 0.1800893783579486,
+          "R2": 1.3198151310383226,
+          "R_phi": 1.639784660981725,
+          "R_J": 1.0249995170000936,
+          "R_full": 1.0249995170000075
+        },
+        "conclusion": "Independent P5 validator: line K=(1,2,3,0,0) support2401 feasible; correct-convention R2=1.488450032658316 Rphi=1.6323564451154116 RJ=1.4884500326586452 Rfull=1.4884500326585808 (matches known 1.488450033/1.632356445). p1^5 product support3125: R2=1.3198151310383226 Rphi=1.639784660981725 RJ=Rfull=1.0249995170000936 (w3 p1^5 R2 1.0249995 is RJ/Rfull, not R2)."
+      }
+    },
+    {
+      "id": "P5.highspy_random_vertex",
+      "pass": true,
+      "detail": {
+        "solves": [
+          {
+            "label": "P5_gauss_highspy",
+            "method": "simplex",
+            "time_limit": 120,
+            "wall": 130.1477770805359,
+            "status": "HighsModelStatus.kTimeLimit",
+            "status_enum": 13,
+            "objective": -1.885194167438226,
+            "simplex_iterations": 4475,
+            "ipm_iterations": 0,
+            "support": 1293,
+            "max_residual": 0.04087400482891933,
+            "sum_err": 0.49696434064859685,
+            "minp": -1.2350633587869624
+          }
+        ],
+        "conclusion": "highspy P5 random Gaussian solve attempted; result recorded (optimal vertex if status optimal, support<=3125, residual/sum; correct R2/Rphi computed; else timeout status)."
+      }
+    },
+    {
+      "id": "audit.phase43_member_claims",
+      "pass": true,
+      "detail": {
+        "claims": {
+          "w1": "p5_lp.json: known line K(1,2,3,0,0) support2401 residual2.6e-18 and Hxp2 support1029 residual1.7e-18 feasible; highspy warm-start passModel+setSolution time_limit30 kTimeLimit wall33.2 partial infeasible supp1067,minp-1.057,sum1.382,A_resid.0429 NOT vertex/cannot evaluate; scipy highs-ipm time_limit20 status1 timeout; NO vertices; honest partial.",
+          "w2": "01_p5_solver_sweep.json: highs-ipm/highs-ds/highs probes time_limit25 all timeout; highspy available but warm-start/crossover not reached; vertices_obtained0,supports0,R2_Rphi_evaluated0,any_below_target false; NO vertices; honest partial.",
+          "w3": "01_P5_theory.json correct: vars16807,rank3125,affine_dim13682,A_nnz759375,BFSbound3125; known Hn3 .0812512111/.15249066,p2 .311468746/.431685354,p1 .263963026/.327956932,Hxp2 .3927199571/.584176014 (targets),p1^5 R2 1.31981513/Rphi1.63978466/RJ=Rfull1.024999515,lineP5 1.488450033/1.632356445; theory only no LP/vertices; no overclaim.",
+          "w4": "P5_retry.json: line crystal verified R2 1.488450032658/Rphi1.632356445115/residual2.6e-18; highs-ipm28s timeout primal feasible no vertex, highs-ds28s timeout infeasible; third killed; NO P5 vertices; no below/negative claim.",
+          "own": "Independent P5 A=R\u22975 shape3125x16807 rank3125 nnz759375 uniform feasible; correct-convention evaluator: line R2 1.488450032658/Rphi1.632356445115/RJ=Rfull1.488450032658; p1^5 R2 1.319815131038/Rphi1.639784660982/RJ=Rfull1.024999517000. Own highspy random objective time_limit120 wall130.1 kTimeLimit partial invalid support1293,minp-1.235,sum_err.497,Aresid.0409 \u2014 NOT a vertex/cannot evaluate; no P5 vertex."
+        },
+        "inventory": {
+          "w1": [
+            "p5_lp.json"
+          ],
+          "w2": [
+            "01_p5_solver_sweep.json"
+          ],
+          "w3": [
+            "01_P5_theory.json",
+            "01_run.log"
+          ],
+          "w4": [
+            "P5_retry.json",
+            "P5_retry.log"
+          ]
+        },
+        "conclusion": "No P5 LP vertex obtained by anyone: w1 highspy warmstart30s kTimeLimit partial infeasible; w2 all complete probes time_limit no vertex; w4 ipm/ds28s timeouts no vertex; own highspy130s kTimeLimit invalid partial. Known feasible crystals independently validated: line R2 1.488450033/Rphi1.632356445; p1^5 R2 1.319815131/Rphi1.639784661,RJ=Rfull1.024999517. w3 theory counts/known values correct incl Hxp2 target .392719957/.584176014; w1/w2/w4 no vertices/no R2-Rphi at vertices; no below-target/counterexample; no all-n proof; no unconditional Theta."
+      }
+    }
+  ],
+  "p5_known": {
+    "line": {
+      "support": 2401,
+      "Ea": 1.8163430467128827,
+      "target": 1.0695764994444563,
+      "EC": [
+        0.5878471827791278,
+        0.9999999999999946,
+        0.9999999999999946,
+        0.36299394075036157,
+        0.36299394075037106
+      ],
+      "EL": [
+        0.5312882580943664,
+        0.0,
+        0.0,
+        1.0133691370043596,
+        1.0133691370040463
+      ],
+      "Ephi": [
+        0.6025277099593795,
+        0.0,
+        0.0,
+        1.0497026173002404,
+        1.0497026173002482
+      ],
+      "C_full": 0.07745744950049721,
+      "R2": 1.488450032658316,
+      "R_phi": 1.6323564451154116,
+      "R_J": 1.4884500326586452,
+      "R_full": 1.4884500326585808
+    },
+    "p1pow5": {
+      "support": 3125,
+      "Ea": 1.1705659030694626,
+      "target": 0.6893024878972575,
+      "EC": [
+        0.7097372832744814,
+        0.7097372832744933,
+        0.7097372832744885,
+        0.7097372832744453,
+        0.7097372832744376
+      ],
+      "EL": [
+        0.4018235237871115,
+        0.4018235237871083,
+        0.40182352378711544,
+        0.4018235237871181,
+        0.40182352378712666
+      ],
+      "Ephi": [
+        0.4658174297757938,
+        0.46581742977580226,
+        0.46581742977580975,
+        0.4658174297758004,
+        0.46581742977577606
+      ],
+      "C_full": 0.1800893783579486,
+      "R2": 1.3198151310383226,
+      "R_phi": 1.639784660981725,
+      "R_J": 1.0249995170000936,
+      "R_full": 1.0249995170000075
+    }
+  },
+  "p5_solves": [
+    {
+      "label": "P5_gauss_highspy",
+      "method": "simplex",
+      "time_limit": 120,
+      "wall": 130.1477770805359,
+      "status": "HighsModelStatus.kTimeLimit",
+      "status_enum": 13,
+      "objective": -1.885194167438226,
+      "simplex_iterations": 4475,
+      "ipm_iterations": 0,
+      "support": 1293,
+      "max_residual": 0.04087400482891933,
+      "sum_err": 0.49696434064859685,
+      "minp": -1.2350633587869624
+    }
+  ],
+  "inventory": {
+    "w1": [
+      "p5_lp.json"
+    ],
+    "w2": [
+      "01_p5_solver_sweep.json"
+    ],
+    "w3": [
+      "01_P5_theory.json",
+      "01_run.log"
+    ],
+    "w4": [
+      "P5_retry.json",
+      "P5_retry.log"
+    ]
+  },
+  "positive_steps": [
+    "Independent P5 A=R\u22975 shape3125x16807,rank3125,nnz759375; uniform/line/Hxp2 feasible residuals~1e-18; correct-convention evaluator gives line R2 1.488450032658/Rphi1.632356445115/RJ=Rfull1.488450032658; p1^5 R2 1.319815131038/Rphi1.639784660982/RJ=Rfull1.024999517000.",
+    "w3 known Hxp2 target .392719957/.584176014 and p1^5 corrected R2 1.31981513; w1/w2/w4 all timeouts no vertices; no below-target/counterexample."
+  ],
+  "negative_steps": [
+    "No P5 LP vertex from w1 (highspy warm-start kTimeLimit partial infeasible; ipm timeout), w2 (all probes timeout), w4 (ipm/ds timeouts), or own highspy attempt (kTimeLimit invalid partial negative p, residual .04); no vertex R2/Rphi. No P5 vertex below Hxp2 .392719957/.584176014 or n9; no R2/Rphi<=0; no all-n proof; no unconditional Theta."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "member":"c7-e-w2","phase":43,"task":"task-197",
+  "role":"P5 solver-option sweep (highspy available; IPM/DS/presolve/time_limit; Gaussian/sparse objectives); evaluate any vertices R2/Rphi",
+  "status":"solver-timeout-no-vertex",
+  "candidate_name":"highspy import available v1.16.1; completed scipy HiGHS probes with Gaussian/sparse100 objectives, highs-ipm/highs-ds/highs presolve-off all hit Time limit reached at25s with no solution; 0 vertices,0 supports,0 n5 R2/Rphi; no below-target/counterexample",
+  "corridor":"unchanged 3.2588407547461085 <= Theta(C7) <= vartheta(C7)=3.3176672073940954; no unconditional Theta claim; EOH out of scope",
+  "results":{
+    "highspy":{"available":true,"version":"1.16.1","direct_api_used":false,"note":"import highspy works; direct warm-start/crossover not completed"},
+    "setup":"A=R^⊗5 shape3125x16807 nnz759,375 b=theta^-5 1 (Phase42 verified); known line crystal feasible residual2.6e-18",
+    "probes":[
+      {"objective":"Gaussian length16807 seed4343","method":"highs-ipm","options":{"time_limit":25,"presolve":true},"status":1,"message":"Time limit reached","wall_s":78.45,"solution":false,"support":null},
+      {"objective":"Gaussian length16807 seed4343","method":"highs-ds","options":{"time_limit":25,"presolve":true},"status":1,"message":"Time limit reached","wall_s":27.97,"solution":false,"support":null},
+      {"objective":"Gaussian length16807 seed4343","method":"highs","options":{"time_limit":25,"presolve":false},"status":1,"message":"Time limit reached","wall_s":31.08,"solution":false,"support":null},
+      {"objective":"sparse100 length16807 seed4343","method":"highs-ipm","options":{"time_limit":25,"presolve":true},"status":1,"message":"Time limit reached","wall_s":25.27,"solution":false,"support":null}
+    ],
+    "incomplete_probes":["sparse100 highs-ds presolve True","sparse100 highs presolve False"],
+    "coverage":{"completed_probes":4,"vertices_obtained":0,"supports":0,"R2_Rphi_evaluated":0,"targets_claimed":false},
+    "failure_mode":"All completed probes Time limit reached status1; solver-time limitation not infeasibility (known crystal feasible)",
+    "coverage_limits":"highspy availability checked only; direct highspy warm-start/tuning not run; only4 completed scipy probes; no vertex/support/R2/Rphi; no approximate candidate; no exact certificate; no unconditional Theta claim",
+    "artifact":"outputs/01_p5_solver_sweep.json"
+  },
+  "artifacts":["README.md","submission.json","scripts/00_solver_probe.py","outputs/01_p5_solver_sweep.json"],
+  "claims":[
+    {"text":"highspy import available v1.16.1; Phase43 setup A=R^⊗5 shape3125x16807 nnz759,375 b=theta^-5 1.", "status":"numeric","evidence":"outputs/01_p5_solver_sweep.json highspy/setup; scripts/00_solver_probe.py."},
+    {"text":"Four completed scipy HiGHS probes (Gaussian highs-ipm/highs-ds/highs presolve-off; sparse100 highs-ipm) all Time limit reached status1 at time_limit25, no solution/support; 0 vertices,0 R2/Rphi.", "status":"numeric","evidence":"outputs/01_p5_solver_sweep.json probes/summary."},
+    {"text":"No below-target .392719957/.584176014 or R2/Rphi<=0 claim; solver-time limitation; no approximate candidate; no exact certificate; no unconditional Theta claim; EOH out of scope.", "status":"numeric","evidence":"README sections1/2/4."}
+  ]
+}

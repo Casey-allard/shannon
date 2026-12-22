@@ -225,4 +225,5 @@ What changed in the corridor or in the diagnostic map, and what the next campaig
 - **2026-12-21 20:37 EST (Phase 40)** — General n21 cover local optimization: best R2 .840675 and Rphi 1.395717, still far above n21 direct/n9 minima. New cover R2 1.035292. No drop. Pod V: 30 entries, 0 claims. See `PHASE40_SYNTHESIS.md`.
 - **2026-12-21 20:46 EST (Phase 41)** — P6 reduced LP verified but random LP vertex sampling timed out (0 vertices). Baseline correction: n6 R2 min .021955 and Rphi min .296847 are different crystals. No drop/counterexample. Pod V: 29 entries, 0 claims. See `PHASE41_SYNTHESIS.md`.
 - **2026-12-21 20:54 EST (Phase 42)** — P4 random LP vertices obtained (all R2 .904–1.042, above known .78485 line), P5 none (timeouts). w4 P4 .412254 artifact (missing u1) corrected to ≥1.18 Rphi. No drop/counterexample. Pod V: 30 entries, 0 claims. See `PHASE42_SYNTHESIS.md`.
+- **2026-12-21 21:03 EST (Phase 43)** — P5 LP still zero vertices (timeouts); valid product vector H×p2 R2 .392719957/Rphi .584176014; invalid .073664 artifact discarded; lines/mixtures higher. No drop. Pod V: 34 entries, 0 claims. See `PHASE43_SYNTHESIS.md`.
 

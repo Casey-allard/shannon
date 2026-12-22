@@ -1,0 +1,45 @@
+{
+  "member": "c7-e-w3",
+  "role": "Phase 43: P5 LP theory; warm start/basis vs IPM interior/crossover; known product/vertex values and lowering caveats",
+  "status": "partial",
+  "candidate_name": "P5 vars16807, rank3125, affine dim13682, A=R^tensor5 nnz759375, BFS support<=3125. Known product H n3 x p2 n2 support49*21=1029 feasible: R2=.3927199571,Rphi=.584176014,RJ=.315947742,Rfull=.342165891. p1^5 nondegenerate vertex support3125: R2=1.31981513,Rphi1.63978466,RJ=Rfull1.024999515. Line n5 crystal support2401: R2=1.488450033,Rphi1.632356445. Warm-start setSolution does not force optimum/basic vertex; simplex may pivot away; IPM returns dense interior point support>>3125 not vertex unless crossover verifies support<=3125/basis; time_limit partial not vertex. Random-objective vertices normal-cone biased, generic high-support likely high R2/Rphi; nonlinear R2/Rphi not guaranteed minimized at vertices. No LP solves/evaluations in this theory member (w1/w2/w4); possible lowering open; no overclaim.",
+  "definition": "P5={p>=0: W1^{tensor5}p=theta^{-5}1}; W1 7x7 diag1 adju1, u1=.5549581320873712,theta=7/(1+2u1)=3.3176672073940954; R=W1[:5,:] rank5; A=R^{tensor5} shape3125x16807 rank3125; BFS support<=3125; sum p=1 implied. Known products tensor-additive; R2/Rphi via n5 D-trie. Natural logs. No Theta claim; EOH out of scope.",
+  "laws": [
+    "P5 structure: vars7^5=16807, rank5^5=3125, affine dim13682, A shape3125x16807 nnz15^5=759375, sum p=1 implied. BFS vertices support<=3125 (necessary not sufficient). Known product Hn3 x p2 n2 support49*21=1029<3125 feasible; R2=.0812512111+.311468746=.3927199571,Rphi=.15249066+.4316853509=.584176014,RJ=.0812512111+.234696531=.315947742,Rfull=.0812512111+.26091468=.342165891. p1^5 nondegenerate P5 vertex support3125: R2=5*.263963026=1.31981513,Rphi=5*.327956932=1.63978466,RJ=Rfull=5*.204999903=1.024999515. Line n5 crystal support7^4=2401: R2=1.488450033,Rphi=1.632356445; vertex status needs column independence.",
+    "Warm start/basic solution: Highs.setSolution(p0) supplies starting values near a known feasible crystal, not optimality for random objective or final basis; simplex may pivot away. setBasis stronger if available/build-dependent; aligned basis/degenerate pivots can keep sparse support. IPM returns interior point of P5 with many/all16807 positive, support>>3125, not a basic vertex; can evaluate as feasible face point but vertex/min claims require crossover or dual simplex. Verify Ap=b residual, p>=0, support<=3125, basis/vertex, optimal status; time_limit partial/IPM interior not claimed optimal/vertex. highspy availability/build-dependent, no installs.",
+    "Random-objective sampling: normal-cone Gaussian measure not uniform over vertices; large cones/generic directions dominate; degeneracy/tie biases; P4 random HiGHS vertices support623-625 and R2 .904-1.042,Rphi1.118-1.225, worse than known n4 product Hxp1 .345/.480 and line .785/.892. P5 generic high-support vertices (up to3125) lack shared line/block product algebra; likely high R2/Rphi vs product .39272/.58418, but no theorem monotonicity support vs R2/Rphi. Nonlinear R2/Rphi need not be minimized at polytope vertices; interior/mixtures could in principle lower (tested mixtures raised). Random vertex sampling heuristic; P5 no random vertex obtained Phase42; retry highspy/warm start/IPM crossover w1/w2/w4.",
+    "No new LP runs/evaluations in this theory member; no new values/negative/counterexample; possible lowering open; no obstruction proof; no invalid support-E L; no Theta(C7) claim; corridor unchanged."
+  ],
+  "calibration": [
+    {
+      "test": "P5 dims/nnz and known product/vertex values",
+      "result": "vars16807 rank3125 dim13682 nnz759375; Hxp2 support1029 R2 .3927199571/Rphi .584176014/RJ .315947742/Rfull .342165891; p1^5 support3125 R2 1.31981513/Rphi1.63978466; line support2401 1.488450033/1.632356445",
+      "artifact": "scripts/01_P5_theory.py; outputs/01_P5_theory.json; outputs/01_run.log"
+    }
+  ],
+  "blocker": "No LP solves/evaluations in this theory member (w1/w2/w4); no new P5 random vertices/negative. P5 dims/known product/p1^5/line values recorded; warm-start/IPM/crossover caveats; random vertices normal-cone biased and likely high; nonlinear R2/Rphi not guaranteed vertex-minimized. Possible lowering open; no obstruction proof. No Theta(C7) claim; corridor unchanged.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_P5_theory.py",
+    "outputs/01_P5_theory.json",
+    "outputs/01_run.log"
+  ],
+  "claims": [
+    {
+      "text": "P5 vars16807/rank3125/dim13682/nnz759375/support≤3125; Hxp2 support1029 R2 .3927199571/Rphi.584176014; p1^5 nondegenerate vertex R2 1.31981513/Rphi1.63978466; line support2401 1.488450033/1.632356445",
+      "status": "exact linear algebra/known values",
+      "evidence": "outputs/01_P5_theory.json"
+    },
+    {
+      "text": "Warm-start setSolution not force optimum/basis; IPM interior support>>3125 not vertex; crossover needed; time_limit partial not vertex",
+      "status": "theory/caveats",
+      "evidence": "README Sec2"
+    },
+    {
+      "text": "Random-objective vertices normal-cone biased likely high; nonlinear R2/Rphi not guaranteed min at vertices; P5 random vertices pending/possible lowering open",
+      "status": "theory/open",
+      "evidence": "README Sec3"
+    }
+  ]
+}

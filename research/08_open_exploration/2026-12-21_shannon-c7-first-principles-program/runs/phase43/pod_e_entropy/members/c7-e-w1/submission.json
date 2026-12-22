@@ -1,0 +1,54 @@
+{
+  "member": "c7-e-w1",
+  "phase": 43,
+  "task": "task-197",
+  "status": "partial",
+  "phase43_status": "P5 setup verified: A=W1[:5,:]^{tensor5} shape(3125,16807),nnz759375,b=theta^-5=.002487917066900068. Known line K=(1,2,3,0,0) support2401,Ap=b residual2.60e-18; Hxp2 product support1029 residual1.73e-18; prior values line R2 1.488450033/Rphi1.632356445, Hxp2 R2 .392719957156917/Rphi .584176013899461. highspy1.16.1 available; setSolution warm start accepted; run with time_limit30 hit kTimeLimit after33.22s returning infeasible partial point (minp -1.057,sum1.382,resid.0429) NOT a vertex. scipy highs-ipm time_limit20 hit status1(time limit) after20.32s feasible primal no vertex. No P5 random vertex/no n5 LP-level R2/Rphi; no below-target/<=0; no proof; no unconditional Theta claim.",
+  "target": "Phase 43 w1: P5 setup/warm-start experiments highspy/scipy highs-ipm/highs-ds/presolve; construct known feasible P5 line crystal and Hxp2 product; verify A=W1[:5,:]^tensor5,b=theta^-5; run random-objective solves, extract status/vertex/support; evaluate n5 R2/Rphi; seek below .392719957/.584176014 or<=0; report best/coverage/timing.",
+  "phase43_findings": [
+    "P5 matrix verified: W1 rank5, R=W1[:5,:] rank5, A=R^{tensor5} shape3125x16807,nnz759375 (243 per row), CSR small; b=theta^-5 ones=.002487917066900068; theoretical rank3125; sum p=1 implied.",
+    "Known line crystal K=span(1,2,3,0,0) in F7^5: H=Kperp support2401,sum1,A p=b residual2.6020852139652106e-18; prior values R2 1.488450033,Rphi1.632356445.",
+    "Known Hxp2 product (H n3 hyperplane support49 x exact p2 support21): support1029,sum1,A p=b residual1.734723475976807e-18; prior exact values R2=.39271995715691704,Rphi=.5841760138994612,RJ=.33480937296083096, matched rep_scaling.",
+    "highspy import YES version1.16.1; HighsLp built with3125 rows,16807 cols,CSR A,bounds p>=0, random Gaussian objective seed4301,time_limit30,presolve on; setSolution sparse line crystal2401 entries accepted. run returned kWarning/kTimeLimit after33.22s; returned solution infeasible partial (supp1067,minp=-1.05706529212231,sum1.3820493984474052,A_resid.042907259282196235), not a vertex/evaluable face point.",
+    "scipy.optimize.linprog(method='highs-ipm',time_limit20,presolve True) returned status1 Time-limit reached after20.32s,nit7,primal feasible but no optimality/vertex; no col values used.",
+    "No P5 random-objective LP vertex obtained; no n5 arbitrary-p evaluator built/evaluated vertices; no LP-level R2/Rphi or comparison to targets .392719957/.584176014; no below-target or R2/Rphi<=0 evidence. w4 also reports highs-ipm/highs-ds time limits no x; no P5 vertex values exist this phase. No proof; no unconditional Theta claim."
+  ],
+  "proof_attempt_steps": [
+    "Built/verified P5 sparse face matrix and known line/Hxp2 feasibility against b.",
+    "Checked highspy availability and attempted warm-started Highs LP with30s limit; timed out with infeasible partial iterate.",
+    "Attempted scipy highs-ipm20s limit; time limit no vertex; reported honest partial."
+  ],
+  "missing_all_n_lemma": "No P5 LP vertex sampled due solver timeouts; P5 random-vertex R2/Rphi search and dedicated n5 arbitrary-p evaluator remain open. No drop/counterexample; global R2/Rphi positivity proof open; no unconditional Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "P5 matrix and known line/Hxp2 feasible residual<=2.6e-18; known prior values far above targets? Hxp2 target equals .392719957/.584176014 exactly known point.",
+    "highspy warm start run time-limit33.22s returning infeasible partial point; scipy highs-ipm20s time-limit no vertex.",
+    "No random P5 vertex/no below-target/<=0 found."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase43/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase42.md",
+    "submission.json",
+    "submission_phase42.json",
+    "scripts/phi_collision.py",
+    "scripts/entropy_lib.py",
+    "outputs/p5_lp.json"
+  ],
+  "claims": [
+    {
+      "text": "P5 A=W1[:5,:]^{tensor5} shape3125x16807,nnz759375,b=theta^-5; known line crystal support2401 residual2.6e-18 and Hxp2 product support1029 residual1.73e-18 feasible",
+      "status": "exact matrix + numeric feasibility",
+      "evidence": "README.md sections 0-1; outputs/p5_lp.json"
+    },
+    {
+      "text": "highspy1.16.1 available; warm-start setSolution accepted; highspy time_limit30 hit kTimeLimit33.22s with infeasible partial iterate; scipy highs-ipm time_limit20 hit time-limit20.32s no vertex",
+      "status": "solver timing/timeout evidence",
+      "evidence": "outputs/p5_lp.json; README.md sections 0,2"
+    },
+    {
+      "text": "No P5 random LP vertex or n5 LP-level R2/Rphi; no below-target/<=0; no proof/unconditional Theta claim",
+      "status": "partial/timeout open",
+      "evidence": "README.md sections 0,2,3"
+    }
+  ]
+}
