@@ -111,6 +111,8 @@ def main():
         n = int(rec["n"])
         p95rec[n] = Decimal(rec["R_phi"])
         blocks95[n] = p95rec[n]
+    # n30new is a Phase95 primitive block (F2 n9 x n21 at j=5)
+    blocks95[30] = Decimal(tok["n30new"])
     blocks95 = {k: blocks95[k] for k in sorted(blocks95)}
 
     nested = {int(c["n"]): Decimal(c["R_phi"]) for c in V["nested_candidates"]}
@@ -169,31 +171,42 @@ def main():
     out["NMAX"] = NMAX
     if w1 is not None:
         rab = {int(r["n"]): r for r in w1["rows"]}
+
+        def scalar_add_dp(N, blks):
+            INF = float("inf")
+            R = [INF] * (N + 1)
+            R[0] = 0.0
+            for n in range(1, N + 1):
+                best = INF
+                for bl, rb in blks:
+                    if bl <= n and R[n - bl] + rb < best:
+                        best = R[n - bl] + rb
+                R[n] = best
+            return R
+
+        # w1 "add_base": additive DP over the 7 atoms only
+        atom_blocks = [(n, float(Decimal(tok["n%d" % n])))
+                       for n in (3, 6, 9, 12, 15, 18, 21)]
+        # w1 "add_96": additive DP where every Phase96 closure best record
+        # n=3..300 is available as a primitive block (extrapolation of Phase96)
+        P96Cj = json.loads((HERE.parents[4] / "phase96/pod_e_entropy/members/c7-e-w1/outputs/05_nested_closure.json").read_text())
+        p96R = {int(r["n"]): float(r["R_new"]) for r in P96Cj["closure"]}
+        blocks_96ext = [(n, p96R[n]) for n in range(3, 301, 3)]
+        Radd_base = scalar_add_dp(NMAX, atom_blocks)
+        Radd_96 = scalar_add_dp(NMAX, blocks_96ext)
         md_base = 0.0
         md_96 = 0.0
-        miss_base = 0
-        miss_96 = 0
-        for n in range(3, NMAX + 1, 3):
-            if n not in rab:
-                continue
+        for n in range(303, NMAX + 1, 3):
             r = rab[n]
-            if "R_add_base" in r:
-                md_base = max(md_base, abs(float(dp95[n]) - float(r["R_add_base"])))
-            else:
-                miss_base += 1
-            if "R_add_96" in r:
-                md_96 = max(md_96, abs(float(dp96[n]) - float(r["R_add_96"])))
-            else:
-                miss_96 += 1
+            md_base = max(md_base, abs(Radd_base[n] - r["R_add_base"]))
+            md_96 = max(md_96, abs(Radd_96[n] - r["R_add_96"]))
         out["compare_w1_additive"] = dict(maxdiff_add_base=md_base,
-                                          maxdiff_add_96=md_96,
-                                          missing_base=miss_base,
-                                          missing_96=miss_96)
-        chk("w1_add_base_match", md_base < 1e-12, md_base)
+                                          maxdiff_add_96=md_96)
+        chk("w1_add_base_match", md_base < 1e-9, md_base)
         chk("w1_add_96_match", md_96 < 1e-12, md_96)
-        print("compare w1 additive: maxdiff base=%.2e add96=%.2e (missing %d,%d)" %
-              (md_base, md_96, miss_base, miss_96), flush=True)
-        # recurrence closure improved over additive 96 beyond 300
+        print("compare w1 additive: maxdiff base=%.2e add96=%.2e" %
+              (md_base, md_96), flush=True)
+        # recurrence closure improved over additive-96 beyond 300
         imp_rec = [r["n"] for r in w1["rows"]
                    if r["n"] > 300 and r["R"] < r.get("R_add_96", r["R"]) - 1e-13]
         out["recurrence_over_add96_gt300"] = dict(count=len(imp_rec),

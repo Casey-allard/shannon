@@ -87,13 +87,18 @@ def get_data(verbose=True):
         wt = (rows != 0).sum(axis=1).astype(np.int64)
         u = L.dec_constants(PREC + 30)[2]
         Z = Decimal(md["Z"])
-        pmax = Decimal(-1)
-        argj = -1
+        probs = []
         for j in range(rows.shape[1]):
             nz = rows[:, j] != 0
             s = sum((u ** int(w) for w in wt[nz].tolist()), Decimal(0)) / Z
-            if s > pmax:
-                pmax, argj = s, j
+            probs.append(s)
+        pmax = max(probs)
+        # canonical tie-break: exact ties (e.g. n3 coords 0,1,2; n9 coords 4,5)
+        # choose the SMALLEST index among coordinates at the max (Decimal
+        # rounding can otherwise select either member of an exact tie).
+        cand = [j for j, s in enumerate(probs) if s >= pmax - Decimal("1e-100")]
+        argj = min(cand)
+        pmax = probs[argj]
         cnt_at_j = [int(x) for x in np.bincount(rows[:, argj].astype(np.int64) + 1, minlength=3)]
         atoms[ln] = {"name": name, "R": md["R_phi"], "R2": md["R2"],
                      "pmax": pmax, "j": int(argj), "metrics": md,

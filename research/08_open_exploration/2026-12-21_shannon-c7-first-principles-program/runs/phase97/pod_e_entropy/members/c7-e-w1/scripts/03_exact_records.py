@@ -179,30 +179,94 @@ def main():
         ncomp+=1
         checks[ns]=dict(Rphi_maxdiff=str(d),pmax_maxdiff=str(dpd),digits_match=len(str(R)))
     print("Phase96 exact compare n=",ncomp,"max Rphi diff",str(maxdiff)[:20],"max pmax diff",str(maxpdiff)[:20],"argk mismatch",len(argk_mismatch),flush=True)
+    def H_exact(A,p):
+        q0=qex[A][0]; q1=qex[A][1]
+        return max((Decimal(1)-p)*q0[k]+p*q1[k] for k in range(len(q0)))
+    def eval_chain_exact(seed,ops):
+        a=atom_ex[seed]
+        Rc=a["R"]; R2c=a["R2"]; pc=a["p"]; rkc=a["rank"]; Dc=a["Dsize"]; countsc=a["counts"]
+        q0s=qex
+        for A in ops:
+            vmax=H_exact(A,pc)
+            Rc+=R0[A]-delta[A]*pc
+            R2c+=R20[A]-dR2[A]*pc
+            rkc+=RA[A]
+            n0,np,nm=countsc
+            sz0=szex[A][0]; szt=szex[A][1]
+            Dc=n0*sz0+(np+nm)*szt
+            if vmax>pc:
+                q0=qex[A][0]; q1=qex[A][1]
+                vals=[(Decimal(1)-pc)*q0[k]+pc*q1[k] for k in range(len(q0))]
+                kbest=max(range(len(vals)),key=lambda k:vals[k])
+                cn=[0,0,0]
+                for u,ci in ((0,0),(1,1),(-1,2)):
+                    cu=[n0,np,nm][ci]
+                    if cu==0: continue
+                    cs=0 if u==0 else (1 if u==1 else 6)
+                    for vi,val in enumerate((0,1,-1)):
+                        cn[vi]+=cu*cntex[A][cs][val][kbest]
+                countsc=tuple(cn)
+            else:
+                countsc=(n0*sz0,np*szt,nm*szt)
+            if vmax>pc: pc=vmax
+        return Rc,R2c,pc,rkc,Dc,countsc
+    def replay_recipe(chains_sorted):
+        R=Decimal(0); R2=Decimal(0); rkc=0; Dtot=1; pmax=Decimal(-1); counts=(0,0,0)
+        for seed,ops in chains_sorted:
+            Rc,R2c,pc,rkc_c,Dc,cc=eval_chain_exact(seed,ops)
+            if pc>pmax:
+                counts=(cc[0]*Dtot,cc[1]*Dtot,cc[2]*Dtot); pmax=pc
+            else:
+                counts=(counts[0]*Dc,counts[1]*Dc,counts[2]*Dc)
+            Dtot*=Dc; R+=Rc; R2+=R2c; rkc+=rkc_c
+        return R,R2,pmax,rkc,Dtot,counts
     # build outputs
     rows_ex={}; new_exact_count=0
     D_milestones=[303,306,309,312,315,318,321,324,327,330,333,336,339,342,345,348,351,354,357,360,399,450,510,600,900,1200,1500,2100,3000,4500,6000,7500,9000,9996,9999]
     for n in range(3,N+1,3):
         st=min(dp[n].values(),key=lambda s:s.R)
         R,R2,p,rk,D,counts=ev(st)
-        # reconstruct compressed recipe from comp tree
+        # reconstruct compressed recipe from comp tree:
+        # an F2 op inside f2(add(c1,c2)) acts on the max-pmax chain of the child.
         chains=[]
-        def visit(s,ops):
+        def Hf(A,p):
+            q0=qf[A][0]; q1=qf[A][1]
+            return max(p,float(((1.0-p)*q0+p*q1).max()))
+        def flatten(s):
             c=s.comp
-            if c[0]=="atom": chains.append([c[1],ops])
-            elif c[0]=="f2":
-                A=c[1]; visit(c[3],ops+[A])
+            if c[0]=="atom":
+                chains.append(dict(seed=c[1],ops=[],p=float(atom_ex[c[1]]["p"])))
+            elif c[0]=="add":
+                flatten(c[1]); flatten(c[2])
             else:
-                visit(c[1],[]); visit(c[2],[])
-        visit(st,[])
+                A=c[1]; start=len(chains)
+                flatten(c[3])
+                # select max-pmax chain among those of child sm
+                idx=max(range(start,len(chains)), key=lambda i: chains[i]["p"])
+                chains[idx]["ops"].append(A)
+                chains[idx]["p"]=Hf(A,chains[idx]["p"])
+        flatten(st)
+        # exact-optimal order within each chain: delta_n12>delta_n21 and H maps
+        # contract to the same fixed point; moving an n12 op later (after n21
+        # steps) improves R by ~1e-16 at saturation (verified by swap inequality).
+        changed=False
+        for cc in chains:
+            ops=cc["ops"]
+            so=[A for A in ops if A=="n21"]+[A for A in ops if A=="n12"]
+            if so!=ops:
+                changed=True; cc["ops"]=so
+        if changed:
+            R,R2,p,rk,D,counts=replay_recipe([(cc["seed"],cc["ops"]) for cc in chains])
         comp_chains=[]
-        for seed,ops in chains:
-            # run-length encode
+        totlen=0
+        for cc in chains:
             rle=[]
-            for A in ops:
+            for A in cc["ops"]:
                 if rle and rle[-1][0]==A: rle[-1][1]+=1
                 else: rle.append([A,1])
-            comp_chains.append([seed,rle])
+            comp_chains.append([cc["seed"],rle])
+            totlen+=cc["seed"]+sum((21 if A=="n21" else 12)*k for A,k in rle)
+        assert totlen==n, (n,totlen,comp_chains)
         if n>300:
             rows_ex[str(n)]=dict(n=n,Rphi=str(R),Rphi_float=float(R),R2=str(R2),R2_float=float(R2),
                 pmax=str(p),pmax_float=float(p),rank=int(rk),D_digits=None,

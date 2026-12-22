@@ -40,10 +40,12 @@ At p* the recurrence increments per added n21 block give
 from above (n300 .0451491128252 → n600 .0451032039521 → n9999
 .0450772035238).
 
-This is a growth rate of the **R_phi recurrence only**.  It is not a
-lower bound on `−ln α` or on Shannon capacity, and no `Θ(C7)` or
-corridor bound follows from it.  No `R_phi≤0`; R_phi remains the sole
-live positive entropy relaxation.
+Pod E w2 also reports an inductive proof that, under this recurrence,
+`inf_n R(n)/n = γ21` (not attained); residue constants and an eventual
+period-21 tower through n9999 were derived.  This is a statement about
+the **R_phi recurrence only**, not a lower bound on `−ln α` or on
+Shannon capacity, and no `Θ(C7)` or corridor bound follows from it.
+No `R_phi≤0`; R_phi remains the sole live positive entropy relaxation.
 
 ## Alternatives
 

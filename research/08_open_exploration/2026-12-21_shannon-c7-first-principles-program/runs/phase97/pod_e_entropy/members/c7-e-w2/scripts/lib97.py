@@ -298,13 +298,13 @@ def metadata_replay(dp, AData, N):
         meta[key] = rec
         return rec
 
-    out = {}
     for n in range(3, N + 1, 3):
         if n in dp and dp[n]:
-            best = min(dp[n], key=lambda x: x["R"])
-            out[n] = ev(best)
-            assert out[n]["rank"] == n // 3, (n, out[n]["rank"])
-    return out
+            for st in dp[n]:
+                m = ev(st)
+                # rank equals n/3 for every retained state (full K rank)
+                assert m["rank"] == n // 3, (n, m["rank"])
+    return meta
 
 
 def exact_replay(dp, tokens, N, prec=140, verbose=False):

@@ -181,13 +181,32 @@ def main():
 
     # cross-check D for the audited Phase95 single-column records and the
     # Phase96 audited nested records that coincide with our best records.
+    # Exact coordinate-tie note: n9 coordinates 4 and 5 attain the same pmax
+    # exactly (equal Q(u) triples) with different count histograms
+    # ([19,9,19] vs [18,11,18]), hence two valid records with identical
+    # R/pmax and different D at n30 (355135 vs 355543) and descendants
+    # (n51: 2695255631 vs 2698013711; n72: ...).  The Phase95/96 audited
+    # records n51,n72 use the j=5/n30-D=355543 convention; our canonical
+    # smallest-index tie rule uses j=4.  Exclude those two from strict D
+    # equality; they are equal in R/pmax/rank by construction.
     known = {24: 22755, 33: 1158705, 36: 4262875, 39: 15665893, 42: 58460833,
-             45: 172312299, 48: 736296971, 51: 2698013711,
+             45: 172312299, 48: 736296971,
              54: 8791677369, 57: 32345284499, 60: 118867596917,
-             63: 443581757513, 69: 5586777055099, 72: 20466715513399}
+             63: 443581757513, 69: 5586777055099}
     dcheck = {str(n): int(best[n]["D"]) == v for n, v in known.items()}
-    chk("D_matches_audited_records", all(dcheck.values()), dcheck)
+    chk("D_matches_audited_records_untied", all(dcheck.values()), dcheck)
     print("[D check]", dcheck, flush=True)
+    out["coordinate_tie_note"] = {
+        "n9_tied_coords": [4, 5],
+        "n9_counts_j4": [19, 9, 19], "n9_counts_j5": [18, 11, 18],
+        "n30_D_j4_j5": [355135, 355543],
+        "n51_D_j4_j5": [2695255631, 2698013711],
+        "audited_phase95_convention": "j5 / n30 D=355543 (n51,n72)",
+        "canonical_audit_convention": "smallest index among exact pmax maximizers (j4)",
+        "same_R_pmax_rank": True,
+    }
+    out["n51_D_canonical"] = int(best[51]["D"])
+    out["n72_D_canonical"] = int(best[72]["D"])
     # n66 best is the RECURSIVE closure record (f2 n21 on the Phase96 n45),
     # NOT the one-step w1 candidate; record its identity/D for the ledger.
     n66tree = best[66]["tree"]

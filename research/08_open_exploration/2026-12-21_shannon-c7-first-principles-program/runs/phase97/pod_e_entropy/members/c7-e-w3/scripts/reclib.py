@@ -252,3 +252,106 @@ def rec_from_comp(n, comp, pick_state):
     Not used by default; scripts build explicit recipes.
     """
     raise NotImplementedError
+
+
+# ======================================================================
+# Scalar exact recurrence evaluator (R, pmax, designated-coordinate nz,
+# rank, D, n) with no full pnz arrays: enough to validate huge recipes.
+# ======================================================================
+class SState:
+    __slots__ = ("n", "R", "p", "nz", "rank", "D", "argmax", "op")
+
+    def __init__(self, n, R, p, nz, rank, D, argmax, op):
+        self.n = int(n)
+        self.R = R
+        self.p = p
+        self.nz = int(nz)
+        self.rank = int(rank)
+        self.D = int(D)
+        self.argmax = int(argmax)
+        self.op = op
+
+    def brief(self):
+        return dict(n=self.n, R=str(self.R), R_float=float(self.R),
+                    p=str(self.p), p_float=float(self.p), nz=self.nz,
+                    rank=self.rank, D=self.D, argmax=self.argmax)
+
+
+def sc_atom(n):
+    a = atom(n)
+    return SState(a.n, a.R, a.pmax, a.nz, a.rank, a.D, a.argmax, ("atom", n))
+
+
+def sc_add(a: SState, b: SState) -> SState:
+    if a.p >= b.p:
+        return SState(a.n + b.n, a.R + b.R, a.p, a.nz * b.D,
+                      a.rank + b.rank, a.D * b.D, a.argmax, ("add",))
+    return SState(a.n + b.n, a.R + b.R, b.p, b.nz * a.D,
+                  a.rank + b.rank, a.D * b.D, a.n + b.argmax, ("add",))
+
+
+def sc_f2(B: SState, A: int, c: int = 1, sat_tol: str = "0") -> SState:
+    """Scalar F2 state update (single column at the designated pmax coord).
+
+    Tie conventions for the designated pmax coordinate (all attain the same
+    pmax, so R/pmax/rank are unaffected; only the unweighted zero count nz
+    and hence future D sizes depend on it):
+      sat_tol="0"      : strict Decimal rule xmax > p -> switch to the new
+                         x-block argmax; otherwise keep the y-block
+                         coordinate (this reproduces w1's exact evaluator).
+      sat_tol="1e-16"  : float-style saturation of w2's metadata_replay.
+    """
+    _init()
+    th = _THEORY
+    tab = th["tabs"][str(A)]
+    q0 = [Decimal(x) for x in tab["0"]["q_str"]]
+    qc = [Decimal(x) for x in tab[str(c)]["q_str"]]
+    R0 = Decimal(tab["0"]["R_phi"])
+    Rc = Decimal(tab[str(c)]["R_phi"])
+    size0 = int(tab["0"]["size"])
+    sizec = int(tab[str(c)]["size"])
+    nA = int(A)
+    p = B.p
+    xb = [(Decimal(1) - p) * q0[k] + p * qc[k] for k in range(nA)]
+    kx = max(range(nA), key=lambda k: xb[k])
+    xmax = xb[kx]
+    n_y0 = B.nz
+    n_ynz = B.D - n_y0
+    Dnew = n_y0 * size0 + n_ynz * sizec
+    R = B.R + (Decimal(1) - p) * R0 + p * Rc
+    tol = Decimal(sat_tol)
+    if xmax > p + tol:
+        _, z0 = coset_zero_counts(A, 0)
+        _, zc = coset_zero_counts(A, c)
+        nz = n_y0 * z0[kx] + n_ynz * zc[kx]
+        argmax = B.n + kx
+        pnew = xmax if xmax >= p else p
+    else:
+        # xmax <= p (+tol): keep the y-block designated coordinate; its
+        # count is scaled by |A(0)| (zeros stay zeros under target 0)
+        nz = n_y0 * size0
+        argmax = B.argmax
+        pnew = p if xmax <= p else xmax
+        # w2's state p uses xmax (float); for D/metadata only nz matters
+        if tol > 0:
+            pnew = xmax if xmax >= p else p
+    return SState(B.n + nA, R, pnew, nz, B.rank + LB.RN[A], Dnew, argmax,
+                  ("f2", A, c))
+
+
+def sc_eval_chains(chains, sat_tol: str = "0"):
+    """Evaluate a w1-style recipe: list of [seed, [[A_str, count], ...]].
+
+    Each chain = seed atom then repeated single-column F2 (coset c=1); the
+    full record is the additive product of all chains.
+    """
+    total = None
+    for seed, ops in chains:
+        s = sc_atom(int(seed))
+        for op in ops:
+            A = int(str(op[0]).replace("n", ""))
+            cnt = int(op[1])
+            for _ in range(cnt):
+                s = sc_f2(s, A, 1, sat_tol=sat_tol)
+        total = s if total is None else sc_add(total, s)
+    return total

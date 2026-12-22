@@ -82,7 +82,10 @@ def main():
             bad.append(n)
     print(f"validation n<=300: max|dR|={maxdr:.3e} max|dpmax|={maxdp:.3e} bad={bad}", flush=True)
 
-    meta = L.metadata_replay(dp, AD, N)
+    meta_by_id = L.metadata_replay(dp, AD, N)
+    def meta_at(st):
+        return meta_by_id[id(st)]
+    meta = {n: meta_at(min(dp[n], key=lambda s: s["R"])) for n in dp if dp[n]}
     # full best-state table
     rows = []
     best_by_n = {}

@@ -157,8 +157,8 @@ def main():
     xchk = {}
     for A, peers in (
         (12, [("phase96_w1_02", HERE.parents[4] / "phase96/pod_e_entropy/members/c7-e-w1/outputs/02_nested_coord.json"),
-              ("phase97_w1_01", HERE.parent / "c7-e-w1/outputs/01_asymptotics.json")]),
-        (21, [("phase97_w1_01", HERE.parent / "c7-e-w1/outputs/01_asymptotics.json")]),
+              ("phase97_w1_01", HERE.parents[1] / "c7-e-w1/outputs/01_asymptotics.json")]),
+        (21, [("phase97_w1_01", HERE.parents[1] / "c7-e-w1/outputs/01_asymptotics.json")]),
     ):
         for tag, path in peers:
             if not path.exists():

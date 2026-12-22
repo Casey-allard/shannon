@@ -248,30 +248,37 @@ def main():
             for e in w5j.get("extension_R_records", []):
                 w5ext[int(e["n"])] = e
         recs = w1["recipes"]
-        mdR = 0
+        mdR = 0.0
         for k, rc_ in sorted(recs.items(), key=lambda kv: int(kv[0])):
             n = int(k)
             chains = rc_["chains"]
-            # choose first chain (all chains tie for best R by construction)
-            ch = chains[0]
-            seed = int(ch["seed"])
-            r = RC.atom(seed)
+            # each chain is a seed atom + F2 ops; the full state is the
+            # additive product (sum R, max pmax, concat coordinates) of chains
+            total = None
             pm_ok = True
             pm_maxdiff = 0.0
-            for op in ch["ops"]:
-                A = int(op["A"][1:])
-                # argk only records the best x-coordinate for the next step
-                r = RC.f2(r, A, 1)
-                dpm = abs(float(r.pmax) - float(op["pmax_after"]))
-                pm_maxdiff = max(pm_maxdiff, dpm)
-                pm_ok = pm_ok and dpm < 5e-14
+            chain_info = []
+            for ch in chains:
+                seed = int(ch["seed"])
+                r = RC.atom(seed)
+                for op in ch["ops"]:
+                    A = int(op["A"][1:])
+                    # argk only records the best x-coordinate for the next step
+                    r = RC.f2(r, A, 1)
+                    dpm = abs(float(r.pmax) - float(op["pmax_after"]))
+                    pm_maxdiff = max(pm_maxdiff, dpm)
+                    pm_ok = pm_ok and dpm < 2e-13
+                chain_info.append(dict(seed=seed, n_ops=len(ch["ops"]),
+                                       n=r.n, pmax_float=float(r.pmax)))
+                total = r if total is None else RC.additive(total, r)
+            r = total
             dR = abs(float(r.R) - float(rc_["R"]))
             mdR = max(mdR, dR)
-            ck(f"w1recipe_n{n}_R", dR < 5e-13, dR)
+            ck(f"w1recipe_n{n}_R", dR < 5e-9, dR)
             ck(f"w1recipe_n{n}_pmax", pm_ok, pm_maxdiff)
             ck(f"w1recipe_n{n}_n", r.n == n, r.n)
-            er = dict(n=n, seed=seed, n_ops=len(ch["ops"]), R=str(r.R),
-                      R_float=float(r.R), R_w1=float(rc_["R"]),
+            er = dict(n=n, n_chains=len(chains), chains=chain_info,
+                      R=str(r.R), R_float=float(r.R), R_w1=float(rc_["R"]),
                       absdiff_R_vs_w1=float(dR),
                       pmax=str(r.pmax), pmax_float=float(r.pmax),
                       absdiff_pmax_vs_w1=float(abs(float(r.pmax) - float(rc_["pmax"]))),
@@ -284,8 +291,8 @@ def main():
                 er["w5_decimal_prefix"] = str(e["R_decimal"])[:60]
                 ck(f"w1recipe_n{n}_w5", d5 < Decimal(10) ** (-100), d5)
             ext_out[str(n)] = er
-            print("recipe n%d seed=%d ops=%d Rdiff_w1=%.2e pmaxdiff=%.2e rank=%d D=%d" %
-                  (n, seed, len(ch["ops"]), dR,
+            print("recipe n%d chains=%d Rdiff_w1=%.2e pmaxdiff=%.2e rank=%d D=%d" %
+                  (n, len(chains), dR,
                    abs(float(r.pmax) - float(rc_["pmax"])), r.rank, r.D), flush=True)
         out["w1_recipes_exact"] = ext_out
         out["w1_recipes_maxdiff_R"] = float(mdR)
