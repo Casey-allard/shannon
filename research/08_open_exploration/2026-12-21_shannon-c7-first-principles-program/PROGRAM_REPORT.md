@@ -1,0 +1,102 @@
+# First-principles program on Θ(C7): state after 57 rounds
+
+**Date:** 2026-12-21. **No solution has been found.**
+The certified corridor is unchanged:
+
+`3.2588407547461085 ≤ Θ(C7) ≤ ϑ(C7) = 7/(1+2u1) = 3.3176672073940954`
+
+where `u1=1/(2cos(π/7))=.5549581320873712` and
+`u1³−2u1²−u1+1=0`.  The lower bound is the independently audited d=700
+C23 witness; the upper is Lovász theta.
+
+## What would count as a solution
+
+- A new upper bound below `ϑ(C7)`, or
+- a matching lower bound/equality proof for `ϑ(C7)`, or
+- an exact determination of `Θ(C7)` by another mechanism.
+
+None of these has been achieved.  All finite numerical checks below are
+comments on candidate relaxations, not proofs about `Θ(C7)`.
+
+## The entropy reduction (the surviving frontier)
+
+For `p≥0, Σp=1` on `F7^n`, `W_s=I+sA(C7)`,
+`m_n(s)=min pᵀW_s^{⊗n}p`, `L_n=−ln m_n`,
+`Δ_n=(H(p)+ln m_n)/n`, and q the tilt of p by W_s:
+
+- `H−L = Σ_i E H(q_i) − nΛ_n ln(1/s) ≥ 0` (chain rule).
+- A uniform β>0 with `nΔ_n ≥ β I_q` (weak TRMI) for all n,s and global
+  minimizers would give a strict upper bound
+  `Θ(C7)≤θ exp(−∫x_β ds/s)<θ`.
+  Known conditional constants β=1/16→3.314148, 1/32→3.316136,
+  .005→3.317483 are **conditional and unproved**.
+- The valid hierarchy is
+  `H−L ≥ R_phi = ΣEφ(C_i)−target ≥ R2 = ΣE[−ln C_i]−target ≥ R_J ≥ R_full`
+  (with the relevant Jensen inequalities; `R_rep≤R2` etc.).
+
+Positivity history:
+
+- `R_full` has a rigorous finite counterexample at n6 (K, Rfull=−.065347).
+- `R_J` has counterexamples at n6 K* (`−.020398`) and larger crystals.
+- **`R2` positivity is false at n12:** primary swap witness has
+  `R2=−.091654324888`, `R_phi=+.631184166760`, `H−L=+1.176138541482>0`;
+  a second witness gives `R2=−.012314902275`; the most negative tested is
+  `−.098152577055`.  This is a real refutation of the R2 relaxation, not
+  of the true gap.
+- **`R_phi` is positive on every tested crystal; no R_phi≤0 is known.**
+  It is now the sole live positive entropy relaxation.  It is unproved
+  uniformly in n, and even uniform positivity would not by itself give
+  the linear weak-TRMI estimate needed for an asymptotically strict upper
+  bound.
+
+## Current tested R_phi values
+
+| n | best tested R_phi | R2 there | per-coordinate |
+|---|---|---|---|
+| 3 | .152490662954 | .081251211089 | .050830221 |
+| 6 | .296847404346 | .171954789950 | .049474567 |
+| 9 | .429682791149 | .261451487651 | .047742532 |
+| 12 | .569253308209 | .341589235681 | .047437776 |
+| 15 | .721743971163 | .422840446770 | .048116265 |
+| 18 | .859365582298 | .522902975303 | .047742532 |
+| 21 | .998936099358 | .603040723332 | .047568386 |
+
+These are finite candidates, not global lower bounds.  n12 has the lowest
+tested per-coordinate value.  R_phi can be lowered appreciably by
+non-product coupling/order but every tested value remains positive.
+
+## Other exact finite results worth retaining
+
+- n9 best R2 `.006290758767` (now irrelevant to positivity because R2 can
+  be negative at n12).  A rigorous third-moment interval certificate at
+  that baseline gives `R2≥.006262318627`; baseline-only, not all-n.
+- `α(Q_H²)=21` exactly for a 49-vertex quotient Q_H of C7³;
+  `θ(Q_H)=5.216754752741`.  `Θ(Q_H)=θ(Q_H)` would imply
+  `Θ(C7)=θ(C7)`; θ-tightness is open.
+- P4 random LP vertices were sampled (best R2 `.904327574`); they are
+  worse than known n4 crystals.  P5 yielded no LP vertex (timeouts).
+- α(C7⁴) is not 108; the authority range 108≤α≤112 (Lean 114) must not be
+  misused.
+
+## Mechanisms closed by audit
+
+Early/classical families: H3 route, weighted-C5, SDP/SOS relaxations,
+EV/entropy restrictions, G_p below threshold, TRMI(1/8), tensor Q~
+candidates.  Later: Bellman/finite-type closure (30 probability patterns,
+not 4), abstract negative type cycles (nonrealizable type-merging
+artifacts), scalar pointwise entropy lower bounds (mathematically capped
+at R_phi), entropy budget from the P-channel (`H≥.889492n`, too weak),
+and SDPI (η=1.043697>7419 needed).  None gives an all-n proof or a true
+counterexample.
+
+## Proof status and next obligation
+
+The missing lemma is a **uniform lower bound of the right order** for
+H−L (or for R_phi).  Finite positivity at individual n does not settle
+the asymptotic capacity.  Candidate directions must either prove such a
+uniform estimate or construct a genuine all-n counterexample to the
+entropy relaxation.
+
+Full per-round audit trail: `PHASE0..PHASE56_SYNTHESIS.md` and the
+corresponding `runs/phase*/` directories; audit claims are in each
+`pod_v_verify/` ledger.  The goal remains active; no solution is claimed.
