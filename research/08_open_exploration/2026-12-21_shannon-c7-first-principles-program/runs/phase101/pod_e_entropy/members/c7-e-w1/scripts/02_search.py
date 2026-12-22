@@ -20,7 +20,7 @@ def digit_idx(a,k):
         digs[:,j]=tmp%7; tmp//=7
     return digs
 def enumerate_support(name,kmax):
-    z=pair[name]['z']; q=pair[name]['q']; d=pair[name]['d']; N=pair[name]['N']
+    z=pair[name]['z']; q=pair[name]['q']; d=pair[name]['d']; N=pair[name]['N']; qsum=float(q.sum())
     best=(-1,None); recs=[]
     t0=time.time(); evals=0
     for k in range(1,kmax+1):
@@ -47,11 +47,11 @@ def enumerate_support(name,kmax):
             # note p(a)=(1/7) sum_r ghat[r] F[-r a]; perm[r] should map a->(-r a)
             p/=7.0
             # correct sign: use perm of -r
-            p=np.zeros(M)
+            p=np.full(M,2.0*qsum/7.0)
             for r in range(1,7):
                 rn=(-r)%7
-                p+=ghat[r]*F[perm[rn]].real
-            p/=7.0
+                p+=ghat[r]*F[perm[rn]].real/7.0
+            p=np.where(np.arange(M)==0,0.0,p)
             valid=idx!=0
             i=int(np.argmax(np.where(valid,p,-1)))
             if p[i]>bk[0]: bk=(float(p[i]),dict(S=S,a=[int(x) for x in digs[i]],t=None))

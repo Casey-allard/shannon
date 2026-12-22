@@ -4,7 +4,7 @@
 **Verdict:** no solution; no rate/record improvement; n21 rank1 case
 rigorous, n24new/n30new rank1 open; corridor unchanged
 `3.2588407547461085 ≤ Θ(C7) ≤ ϑ(C7)=3.3176672073940954`.
-Pod V live Phase-101 ledger: **17 entries, 0 solution claims**.
+Pod V live Phase-101 ledger: **18 entries, 0 solution claims**.
 
 ## n21 rank1 proven no-improvement
 
@@ -21,8 +21,13 @@ cost is `.946602015266923` at coordinate e10, versus target
 `.946584634992052`, margin `+1.7380275e−5`; max p+ is
 `.4968534945908336 < p*=.5260475418008435`.  Therefore for **B=n21**,
 every rank1 linear functional has `G/δ < p*` and cannot improve γ21.
-This is a full-gain no-improvement theorem, not a global P1max proof
-for high-Pbad maps.
+Pod E w1 also completed a BnB over all projective t∈F7^13 proving the
+stronger global bound `max_ℓ P(ℓ=±1)≤.5260474842698236`, below p* by
+5.753102e−8.  Pod V independently validated the exported input and
+reran the reviewed source: 11,951,440 nodes, 10,244,089 pruned, no
+leaves, complete=true, same minimum accumulated bad mass
+`.34627434183638106` and slack 5.753102e−8.  This is now a global
+P1max≤p* proof for B=n21 (not just a full-gain argument).
 
 ## n24new / n30new open
 
