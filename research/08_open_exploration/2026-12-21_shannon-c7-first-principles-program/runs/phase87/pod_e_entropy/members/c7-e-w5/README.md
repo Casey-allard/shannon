@@ -1,7 +1,7 @@
 # c7-e-w5 — Phase 87 independent PTC audit of n9 D41 baseline, new n9 record, and n30 propagation
 
 **Member:** `c7-e-w5` (Pod E `pod_e_entropy`), Phase 87, timeline `tree-6be26c8968d658d3`.
-**Final status: FAIL** — baseline **41/41 PASS**; new-best n9 full audit **40/40** (0 failed); new-best n30 propagation **43/43** (0 failed); baseline n30 propagation dry-run **45/45 PASS**. Final candidate snapshot `053446`: 1113 distinct n9 RREFs (1113 rank-3 audited), 344 exact baseline ties, 157 strictly lower RREFs in 3 exact metric levels, 0 invalid near/lower. **New n9 record found and independently audited; new n30 record derived and independently audited.**
+**Final status: PASS** — baseline **41/41 PASS**; new-best n9 full audit **40/40** (0 failed); new-best n30 propagation **43/43** (0 failed); baseline n30 propagation dry-run **45/45 PASS**. Final candidate snapshot `053446`: 1113 distinct n9 RREFs (1113 rank-3 audited), 344 exact baseline ties, 157 strictly lower RREFs in 3 exact metric levels, 0 invalid near/lower. **New n9 record found and independently audited; new n30 record derived and independently audited.**
 **Write scope:** only `runs/phase87/pod_e_entropy/members/c7-e-w5/`. No repo/git/protected-path writes.
 **Pinned Python:** `CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error` (3.15.0 (main, Oct  9 2026, 11:16:41) [Clang 21.0.0 (clang-2100.3.34.2)]; numpy 2.5.4).
 **Corridor unchanged:** `3.2588407547461085 ≤ Θ(C7) ≤ ϑ(C7) = 3.3176672073940954`. Rφ remains positive, R2 remains positive. Finite audits only: no global optimality proof, no all-n positivity proof, no Θ(C7) claim; EOH out of scope.

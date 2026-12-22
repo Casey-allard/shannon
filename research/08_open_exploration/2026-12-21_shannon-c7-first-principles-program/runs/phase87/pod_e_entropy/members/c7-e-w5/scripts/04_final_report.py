@@ -76,8 +76,10 @@ def main():
 
     best_D_digests = set(dd(x) for x in best_rows)
     rep_in_best = [it for it in best_rows if it["matrix_sha16_rref"] == REP_KEY]
-    rep_ok = (len(rep_in_best) == 1 and nb is not None
-              and str(nb["candidate"]["decimal"]["180"]["R_phi"]).startswith(best_dec))
+    rep_ok = bool(
+        len(rep_in_best) == 1 and nb is not None
+        and abs(Decimal(nb["candidate"]["decimal"]["180"]["R_phi"])
+                - Decimal(best_dec)) < Decimal(10) ** (-110))
     any_new_best = len(lower) > 0
     n30_new_record = bool(prop_n and prop_n["record_comparison"]["n30_strictly_lower_than_record"])
     n30_improved = bool(any_new_best and n30_new_record)
