@@ -35,6 +35,8 @@ def main():
     prop_c = load("ptc_phase93_propagation_audit_candidate.json")
     nb = load("ptc_phase93_new_best_audit.json")
     fa = load("ptc_phase93_factor_candidates_audit.json")
+    hp = load("ptc_phase93_highprec_check.json")
+    cv = load("ptc_phase93_precision_convergence.json")
     if base is None:
         raise SystemExit("baseline audit missing")
     now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
@@ -91,6 +93,13 @@ def main():
     A("| hitting | **bad 0 / 40,353,606** nonzero words: full direct 7^9 brute (vectorized base-7 digits) **AND** full factor-outer enumeration (F7^6 x F7^3) both bad 0 |")
     A("| R_phi (Decimal180) | **%s** |" % dec["R_phi"])
     A("| R2 (Decimal180) | **%s** (> 0) |" % dec["R2"])
+    if hp is not None:
+        tt = hp["tail_analysis_of_phase91_180digit_tokens"]
+        A("| exact 180-sig-digit tail (supplement) | R_phi rounds to `...%s`; R2 rounds to `...%s` (pinned brief/Phase-91 tokens end `...%s`/`...%s`; last-digit working-precision artifacts; rank/D/hitting/record verdict unchanged) |" % (
+            tt["R_phi"]["correctly_rounded_same_digits"][-12:],
+            tt["R2"]["correctly_rounded_same_digits"][-12:],
+            tt["R_phi"]["phase91_token"][-12:],
+            tt["R2"]["phase91_token"][-12:]))
     A("| direct Decimal80 full-D27 trie | matches Decimal180 additive predictions; max abs residual **%s** |" % bl["direct_decimal80_max_residual"])
     A("| float64 trie | R_phi `%r`; additive-neutral under all %d tested interleavings (max diff %.3e); matches Decimal within float rounding |" % (bl["float_trie"]["R_phi"], len(inter), max_inter))
     A("| record comparison | strictly lower than archived n27 = n21 D7721 (+) n6 D11 (`%s`) by `%s` |" % (rc["archived_n27_record_n21_plus_n6"], rc["delta_vs_archive"]))
@@ -140,6 +149,32 @@ def main():
         rc["strictly_lower_than_archive"], rc["brief_delta_prefix"]))
     A("- HminusL = ln Z identity: residual < 1e-160 at Decimal180; R_full = -ln Cfull - target residual < 1e-160.")
     A("")
+    if hp is not None and cv is not None:
+        A("## High-precision Decimal supplement (independent)")
+        A("")
+        A("- Working-precision convergence of the additive n18+n9 factor tries (`scripts/07_precision_convergence.py`): prec220 vs prec260 agree through %d decimal digits; prec260 vs prec300 agree through **%d decimal digits** (first difference index %d). Converged prec300 value (trustworthy through at least 257 decimal digits):" % (
+            cv["firstdiff"]["prec220_vs_260"]["common_frac_digits"],
+            cv["firstdiff"]["prec260_vs_300"]["common_frac_digits"],
+            cv["firstdiff"]["prec260_vs_300"]["index"]))
+        A("  - R_phi = `%s`" % cv["runs"]["300"]["R_phi"])
+        A("  - R2 = `%s`" % cv["runs"]["300"]["R2"])
+        A("- Direct full-D27 Decimal200 trie over all 97,243 D27 rows, independent of additivity (`scripts/06_highprec_check.py`; %.1fs): R_phi = `%s`; |direct200 - additive240| = %s for R_phi and %s for R2; agrees with the converged additive value through 195 decimal digits (|diff| about 3.4e-196 < 1e-190 check PASS)." % (
+            hp["direct_decimal200_seconds"], hp["direct_D27_decimal200"]["R_phi"],
+            hp["direct200_vs_additive240_absdiff"]["R_phi"],
+            hp["direct200_vs_additive240_absdiff"]["R2"]))
+        tt = hp["tail_analysis_of_phase91_180digit_tokens"]
+        A("- Correctly rounded 180-significant-digit tokens: R_phi = `%s`; R2 = `%s`. The pinned brief/Phase-91 Decimal180 tokens (`...%s` / `...%s`) match through the first %d/%d decimals but have last-digit working-precision artifacts (R_phi last digit 5 vs correct 6; R2 last two digits 24 vs correct 08). All record comparisons and candidate classifications are unaffected (they use differences at the 1e-10..1e-170 scale and prefix matches)." % (
+            tt["R_phi"]["correctly_rounded_same_digits"],
+            tt["R2"]["correctly_rounded_same_digits"],
+            tt["R_phi"]["phase91_token"][-12:], tt["R2"]["phase91_token"][-12:],
+            178, 177))
+        fd = cv["firstdiff"]
+        A("- Cross-check of peer high-precision tokens against converged value: w3 fresh decimal220_additive agrees through %d decimal digits (first diff at index %d); AUTH27 240-digit token agrees through %d decimals; my own prec240 additive agrees through %d decimals. Their remaining tail digits are working-precision artifacts only." % (
+            fd["prec260_vs_w3_220"]["index"] - 2, fd["prec260_vs_w3_220"]["index"],
+            fd["prec260_vs_auth27"]["index"] - 2,
+            (fd.get("prec260_vs_my240", {}).get("index", 0) - 2) if "prec260_vs_my240" in fd else -1))
+        A("- Supplementary verdict: **%s**; no effect on baseline PASS or any candidate audit." % hp["verdict"])
+        A("")
     if inv is not None:
         A("## Peer-output poll and candidate audit")
         A("")
@@ -236,7 +271,8 @@ def main():
     A("- factor Decimal180 cache: `outputs/ptc_phase93_factor_decimals.json`")
     A("- candidate audit JSON: `outputs/ptc_phase93_candidates_audit.json`; inventory `outputs/ptc_phase93_candidate_inventory.json`; poll snapshot `outputs/ptc_phase93_poll_<tag>.json`")
     A("- propagation audit JSON: `outputs/ptc_phase93_propagation_audit_baseline.json` (and `..._candidate.json` if a lower candidate was audited)")
-    A("- scripts: `scripts/audit_lib.py` (own Phase-79/90 audit library), `scripts/p93_lib.py` (pinned Phase-93 constants), `scripts/01_audit_baseline.py`, `scripts/02_poll_candidates.py`, `scripts/03_propagate.py`, `scripts/04_final_report.py`")
+    A("- high-precision supplement JSON: `outputs/ptc_phase93_highprec_check.json` (log `outputs/06_highprec_check.log`), `outputs/ptc_phase93_precision_convergence.json` (log `outputs/07_precision_convergence.log`)")
+    A("- scripts: `scripts/audit_lib.py` (own Phase-79/90 audit library), `scripts/p93_lib.py` (pinned Phase-93 constants), `scripts/01_audit_baseline.py`, `scripts/02_poll_candidates.py`, `scripts/02b_poll_factor_candidates.py`, `scripts/03_propagate.py`, `scripts/04_final_report.py`, `scripts/06_highprec_check.py`, `scripts/07_precision_convergence.py`")
     A("")
     A("## Method")
     A("")
@@ -272,6 +308,7 @@ def main():
             "candidate_invalid_lower": (inv or {}).get("n_invalid_lower"),
             "candidate_any_new_best": lower,
             "new_best_audit_verdict": (nb or {}).get("verdict"),
+        "highprec_supplement": sub.get("highprec_supplement"),
             "propagation_candidate_verdict": (prop_c or {}).get("verdict"),
             "total_failed": base["checks_failed"] + (prop_b or {}).get("checks_failed", 0),
         },
@@ -347,6 +384,19 @@ def main():
             "propagation_candidate": prop_c if lower else None,
         } if (prop_c or prop_b) is not None else None),
         "new_best_audit": nb,
+        "highprec_supplement": ({
+            "verdict": hp.get("verdict"),
+            "prec": hp.get("prec"),
+            "prec_direct": hp.get("prec_direct"),
+            "additive_n27_decimal240": hp.get("additive_n27_decimal240"),
+            "direct_D27_decimal200": hp.get("direct_D27_decimal200"),
+            "direct_decimal200_seconds": hp.get("direct_decimal200_seconds"),
+            "direct200_vs_additive240_absdiff": hp.get("direct200_vs_additive240_absdiff"),
+            "direct200_vs_additive240_all_lt_1e190": hp.get("direct200_vs_additive240_all_lt_1e190"),
+            "tail_analysis_of_phase91_180digit_tokens": hp.get("tail_analysis_of_phase91_180digit_tokens"),
+            "convergence_firstdiff": (cv or {}).get("firstdiff"),
+            "converged_prec300": (cv or {}).get("runs", {}).get("300"),
+        } if hp is not None else None),
         "limitations": [
             "Finite-n audit only; no global optimality over codes; no all-n proof; no Theta(C7) claim; corridor unchanged.",
             "n57/n60 have no authoritative current record in available ledgers; reported as threshold/best-additive analysis.",
@@ -364,6 +414,8 @@ def main():
             "propagation_baseline_json": "outputs/ptc_phase93_propagation_audit_baseline.json",
             "propagation_candidate_json": "outputs/ptc_phase93_propagation_audit_candidate.json",
             "new_best_audit_json": "outputs/ptc_phase93_new_best_audit.json",
+            "highprec_check_json": "outputs/ptc_phase93_highprec_check.json",
+            "precision_convergence_json": "outputs/ptc_phase93_precision_convergence.json",
             "report_json": "outputs/ptc_phase93_report.json",
             "report_txt": "outputs/ptc_phase93_report.txt",
             "scripts": "scripts/",
@@ -408,6 +460,9 @@ def main():
             bl["rank"], bl["pivots"], bl["D"]["size"], 40353606, sum(hist.values())),
         "Decimal180 Rphi %s" % dec["R_phi"],
         "Decimal180 R2 %s (>0)" % dec["R2"],
+        "highprec supplement: %s; converged Rphi300 %s; exact-180-rounded Rphi %s" % (
+            (hp or {}).get("verdict"), ((cv or {}).get("runs", {}).get("300", {}) or {}).get("R_phi"),
+            ((hp or {}).get("tail_analysis_of_phase91_180digit_tokens", {}).get("R_phi", {}) or {}).get("correctly_rounded_same_digits")),
         "float Rphi %r R2 %r" % (bl["float_trie"]["R_phi"], bl["float_trie"]["R2"]),
         "direct Decimal80 full-D27 max residual vs additive180: %s" % bl["direct_decimal80_max_residual"],
         "interleavings %d additive-neutral max diff %.3e" % (len(inter), max_inter),
@@ -434,6 +489,9 @@ def main():
                 bl["rank"], bl["pivots"], bl["D"]["size"], 40353606, sum(hist.values())),
             "Decimal180 Rphi %s" % dec["R_phi"],
             "Decimal180 R2 %s (>0)" % dec["R2"],
+        "highprec supplement: %s; converged Rphi300 %s; exact-180-rounded Rphi %s" % (
+            (hp or {}).get("verdict"), ((cv or {}).get("runs", {}).get("300", {}) or {}).get("R_phi"),
+            ((hp or {}).get("tail_analysis_of_phase91_180digit_tokens", {}).get("R_phi", {}) or {}).get("correctly_rounded_same_digits")),
             "float Rphi %r R2 %r" % (bl["float_trie"]["R_phi"], bl["float_trie"]["R2"]),
             "direct Decimal80 full-D27 max residual vs additive180: %s" % bl["direct_decimal80_max_residual"],
             "interleavings %d additive-neutral max diff %.3e" % (len(inter), max_inter),

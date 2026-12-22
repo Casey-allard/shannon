@@ -259,8 +259,9 @@ def load_clib(path=None):
     if _C_LIB is not None:
         return _C_LIB
     if path is None:
-        cands = [Path(__file__).resolve().parent.parent / "outputs" / "_libfast18.dylib"]
-        path = str(cands[0])
+        cands = [Path(__file__).resolve().parent.parent / "outputs" / "_libfast18.dylib",
+                 Path(__file__).resolve().parent / "_libfast18.dylib"]
+        path = next((str(c) for c in cands if c.exists()), str(cands[0]))
     lib = ctypes.CDLL(path)
     lib.trie_stats_c.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int,
                                  ctypes.c_int, ctypes.c_void_p, ctypes.c_void_p,

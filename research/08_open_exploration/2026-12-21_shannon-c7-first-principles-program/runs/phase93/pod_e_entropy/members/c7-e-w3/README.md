@@ -34,7 +34,7 @@ Theorem (verified numerically; prior art Phase81): for `K=blockdiag(K1,K2)`, `D=
 - **12 random full 27! permutations** (seed `930031+77`): `R_phi27 = R_phi18(π|18)+R_phi9(π|9)` within max dev `1.16e-12`; reversed block order neutral.
 - **n18 heuristic order search (fresh seeds 930031..41), all 18! not exhausted:** all **306 insertion moves** (0 strictly lower, 72 ties at 1e-12), all **153 transpositions** (0 lower, 36 ties); **6 SA chains × 1,800 steps = 10,800 evals**, no lower (best = baseline `0.8201487036600259`, other bests 0.8243/0.8257/0.82016).
 - **Deeper heuristic (07, seeds 930201..10):** exhaustive neighborhoods of identity, **3,148 moves** = 306 insertions + 153 transpositions + 153 segment reversals + 1,632 3-cycles + 904 block transpositions (length 2–5): **0 strictly lower**; **10 SA/ILS chains × 2,600 steps = 26,000 evals** with a richer move set and periodic restarts: **0 strictly lower**, best = baseline. Total deeper evals 29,148.
-- **Exact 18!/27! order optimality is NOT proved.** The exact subset DP over `2^18=262,144` states was NOT run; 07 records a timing probe (`outputs/07_n18_order_deep.json`) for context only. Exact n9 and interleaving DP statements are exact at their stated scope.
+- **Exact 18!/27! order optimality is NOT proved.** The exact subset DP over `2^18=262,144` states was NOT run; 07's timing probe measured 0.01551 s per state's all-next-cost computation, extrapolating to ~4,066 s serial (before any DP bookkeeping), reported for context only (`outputs/07_n18_order_deep.json`). Exact n9 and interleaving DP statements are exact at their stated scope.
 
 ## 3. Feasibility / guidance on n27 (03, 6/6 PASS)
 
