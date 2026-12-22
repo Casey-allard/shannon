@@ -1,0 +1,181 @@
+{
+  "worker": "c7-s-w5",
+  "phase": 38,
+  "task": 183,
+  "tree": "tree-6be26c8968d658d3",
+  "pass": true,
+  "audit_complete": true,
+  "audit_type": "semi-audit: single crystals C0..C4 independently recomputed; multi-crystal witness outputs audited from JSON/formulas/monotonicity; full mixture support/weights not independently re-evaluated.",
+  "supersedes": "early audit before w1/w2/w3/w4 outputs",
+  "discrepancies": [
+    "Phase37 theory draft allowing variable m=pWp/cross c_ab was incorrect; w3 Phase38 correctly states for P9 points Wp=theta^-9 1, so m=pWp=theta^-9 CONSTANT, cross p_a^T W p_b=theta^-9. Corrected target is quadratic via cross terms in p^T(W o A)p; evaluators' numerical curves not shown inconsistent, but Phase37 variable-m theory must not be used.",
+    "w2 FamilyB m10/m20 and descent, FamilyA systematic optimization incomplete; FamilyA only random Dirichlet benchmarks k10,20,50,100. No exhaustive multi-crystal search; w4 only21 random mixtures.",
+    "Semi-audit only: no full independent mixture evaluator/witness re-evaluation; values audited from outputs and consistency/positivity checks."
+  ],
+  "checks": {
+    "single_crystals_C0_C4": {
+      "C0": {
+        "D": 39,
+        "R2": 0.006290758767102833,
+        "R_phi": 0.5164315747890063,
+        "R_J": -0.02082257009973043,
+        "R_full": 0.003175784868794329
+      },
+      "C1": {
+        "D": 41,
+        "R2": 0.26145148765147974,
+        "R_phi": 0.429682791149129,
+        "R_J": 0.20262957313767238,
+        "R_full": -0.04714444252055805
+      },
+      "C2": {
+        "D": 39,
+        "R2": 0.27150468411482076,
+        "R_phi": 0.48131071351293664,
+        "R_J": 0.1868999779880678,
+        "R_full": 0.015904210270507146
+      },
+      "C3": {
+        "D": 33,
+        "R2": 0.11199831906360314,
+        "R_phi": 0.48068524142641755,
+        "R_J": 0.06085309112895976,
+        "R_full": 0.12942232216719973
+      },
+      "C4": {
+        "D": 33,
+        "R2": 0.12528616388052471,
+        "R_phi": 0.4837978495669024,
+        "R_J": 0.10820772167894899,
+        "R_full": 0.12942232216720084
+      },
+      "P9": "all K343,0 hitting bad; convex mixtures stay P9; p>=0,sum1; row kernels stochastic with Wp=theta^-9 1 constant."
+    },
+    "w1_many_eval": {
+      "validate_pairs": "C0..C4 singles and pair curves reproduce Phase37 endpoint/pair values (endpoints minima, no interior dip).",
+      "Family_C_sameK_cosets": {
+        "k10": {
+          "equal": {
+            "R2": 2.702581576819203,
+            "R_phi": 3.024486426097955
+          },
+          "dirichlet1": {
+            "R2": 2.3620190412318807,
+            "R_phi": 2.7394392437865718
+          }
+        },
+        "k20": {
+          "equal": {
+            "R2": 3.4230002152278627,
+            "R_phi": 3.738395866494366
+          },
+          "dirichlet1": {
+            "R2": 2.7315165319786052,
+            "R_phi": 3.1227291613983104
+          }
+        },
+        "k50": {
+          "equal": {
+            "R2": 4.340794288415347,
+            "R_phi": 4.677372673713224
+          },
+          "dirichlet1": {
+            "R2": 3.6427703419007296,
+            "R_phi": 4.049386590576132
+          }
+        },
+        "audit": "all values huge positive far above baseline; no drop/negative. Random cosets increase collisions/e_a."
+      },
+      "Family_B_common_base_shears": {
+        "m5": {
+          "min_dirichlet1_R2": 1.2024950269720232,
+          "min_dirichlet1_Rphi": 1.56983599006469,
+          "maxR2": 1.790483101895544
+        },
+        "m10": {
+          "min_dirichlet1_R2": 1.8797748226033106,
+          "min_dirichlet1_Rphi": 2.263092461767268,
+          "maxR2": 2.3905885197263945
+        },
+        "m20": {
+          "equal_R2": 2.9795817651156704,
+          "equal_Rphi": 3.3319694645937434
+        },
+        "audit": "Family B 49 members all hitting bad0; m5/m10/m20 values all far above baseline, positive; no drop/negative."
+      },
+      "Family_A_m3": {
+        "C0_C4_C1": {
+          "equal_R2": 1.2042129818462204,
+          "equal_Rphi": 1.536752178639277,
+          "min_dirichlet1_R2": 0.5622975363472198,
+          "min_dirichlet1_Rphi": 1.0152320573195361
+        },
+        "C0_C4_R23": {
+          "min_dirichlet1_R2": 0.9529965995474192,
+          "min_dirichlet1_Rphi": 1.3446628440547286
+        },
+        "audit": "m3 equal/dirichlet mixtures all >> baseline; far positive; no drop/negative."
+      }
+    },
+    "w2_multiweight": {
+      "source": "w2_multiweight_opt/outputs/04_summary.json",
+      "familyB": "49 singles validated; C0 s=(1,6) matches baseline, C4 s=(0,0) matches; s=(1,0) not C0. m5 equal +20 random Dirichlet evaluated; best random R2=.790997840842989,Rphi=1.0958023555300023; all >vertices; m10/m20/descent not completed due wrap.",
+      "familyA": "Not systematically optimized; one random Dirichlet q per k=10,20,50,100 gave R2 2.35/2.91/3.84/4.40; all >= vertex; Phase37 same-K sparse/pair no improvement.",
+      "flags": "no drop below n9 R2 true; no R2/Rphi nonpositive true; n9 R2 .006290758767; n9 Rphi vertex C1 .429682791138923.",
+      "audit": "Summary consistent with w1 large positive mixtures; no drop/negative; incomplete coverage flagged."
+    },
+    "w4_random_many": {
+      "source": "w4_random_many/outputs/02_multi_search.json",
+      "tested": 21,
+      "pure_all49": "49 pure values; min R2 at s=(1,6)=.006290758767 (C0 baseline); min Rphi at s=(1,2)=.477095115039 > C1 baseline .429682791149.",
+      "best_R2_mixture": {
+        "m": 3,
+        "crystals": [
+          [
+            1,
+            6
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "weights": [
+          0.00021825109423357242,
+          0.9993083096439036,
+          0.0004734392618628536
+        ],
+        "R2": 0.30865138049377205,
+        "R_phi": 0.5556189994020639,
+        "R_J": 0.2452454071814647,
+        "R_full": -0.04629888884831468,
+        "E": 2.9025359108052884
+      },
+      "best_Rphi_mixture": "same as best_R2",
+      "flags": {
+        "no_lower_R2": true,
+        "no_lower_Rphi": true
+      },
+      "audit": "21 random m=3 mixtures; best R2 .308651,Rphi .555619, far above baselines; no lower/negative. Not exhaustive."
+    },
+    "w3_theory": {
+      "source": "w3_many_theory/outputs/01_many_theory.json",
+      "correction": "For P9 points Wp=theta^-9 1 => m=pWp=theta^-9 constant and cross p_a^T Wp_b=theta^-9; Phase37 variable-m/cross theory draft wrong. target quadratic via cross terms p_a^T(W o A)p_b.",
+      "qualitative": "P9 convex; row kernel mixture linear; support types remain four; common stabilizer quotient may be large; no convexity/concavity theorem for R2/Rphi; multi-component interior minima not ruled out by pair curves; no all-n proof.",
+      "audit": "qualitatively sound, clearly corrects Phase37; no overclaim/all-n."
+    },
+    "conclusion": "Semi-audit: C0..C4 verified; all audited multi-crystal mixtures (w1 families A/B/C, w2, w4) give R2/Rphi far above vertex minima; no drop below .006290758767 or<=0. Best multi-crystal w1 Family A dirichlet1 R2 .562298/Rphi1.015232; w4 best among21 random .308651/.555619. No full independent mixture re-evaluation; Phase37 variable-m formula corrected; no finite-only Theta claim.",
+    "w1_docs_summary": {
+      "source": "w1_many_eval/README.md+submission.md+summary.json present",
+      "equal_familyA": "C0+C4+C1 equal R2=1.204212982,Rphi=1.536752179; C0+C4+R23 equal1.209456655,1.553870562",
+      "equal_familyB": "m5/m10/m20 equal R2=1.790483102/2.390588520/2.979581765,Rphi=2.143669242/2.739829636/3.331969465",
+      "equal_familyC": "k10/20/50 equal R2=2.702581577/3.423000215/4.340794288,Rphi=3.024486426/3.738395866/4.677372674",
+      "validation": "pairs C0+C1 midpoint R2=.939978155608,Rphi=1.256519525908; C0+C4 .655403565604/1.066711650522; matches our Phase37 semi-audit values",
+      "audit": "w1 docs now present; equal values match our extracted outputs; all positive humps; full all-five Hdim0 infeasible (killed); semi-audit maintained."
+    }
+  }
+}

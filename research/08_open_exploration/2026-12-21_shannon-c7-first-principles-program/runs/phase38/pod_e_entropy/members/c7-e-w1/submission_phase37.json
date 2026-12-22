@@ -1,0 +1,54 @@
+{
+  "member": "c7-e-w1",
+  "phase": 37,
+  "task": "task-179",
+  "status": "candidate",
+  "phase37_status": "Implemented exact 2-crystal mixture evaluator via combined-syndrome classes for 3 n9 crystals. All pairs rank5, mult2401, 97 support classes; Z0=2.415977352616 constant; endpoints verified exactly: n9best R2=.0062907587671055,Rphi=.516431574789; n9Rphimin .261451487651/.429682791149; n9localRphi .136762120178/.464076115061. Pair grid scans (21/11/11 points): all minima at endpoints; interiors higher; no pair below n9 minima and no negative. Primary pair n9best/n9Rphimin R2 range .006290759-.954053671, Rphi .429682791-1.256931243. M>=3 general mixture search not in w1; no proof; no unconditional Theta claim.",
+  "target": "Phase 37 w1: exact mixture evaluator for M small (2-5 distinct n9 hitting crystals): p=sum lambda_j uniform H_j; verify endpoints n9best/n9Rphimin and m/W_ij formula; scan 2-way mixtures lambda=(1-t,t) dense grid +1D optimize R2/Rphi; seek below .006290758767/.429682791149 or<=0; report timing/coverage.",
+  "phase37_findings": [
+    "Exact 2-crystal mixture evaluator for p=(1-t)uniform H1+t uniform H2: classes by combined syndrome T=(K1x,K2x) in F7^6; image rank R=5 for all three crystal pairs, multiplicity 7^(9-R)=2401, only97 support classes (T1=0 or T2=0:49+49-1). Conditional row weights over D9 offsets: w_d=W_d[(1-t)1(K1d=-T1)+t1(K2d=-T2)]; Z_T=Z0=N theta^-9=2.41597735261586 constant; m=theta^-9 constant since each uniform H_j is face with Wp=theta^-9 1. Trie DP per class gives EC,E[-lnC],EH,Ephi,Cfull; global weighted sums.",
+    "Crystal set: n9best RREF, n9Rphimin RREF, n9localRphi (Phase35 hillclimb final). Endpoints exact: n9best R2 .0062907587671055,Rphi .516431574789,Ea2.801243956,Cfull .191527553,RJ -.020822570,Rfull .003175785; n9Rphimin R2 .261451487651,Rphi .429682791149,Ea2.901287858,Cfull .189889019,RJ .202629573,Rfull -.047144443; n9localRphi R2 .136762120178,Rphi .464076115061,Ea2.870476484,Cfull .190044436,RJ .086256899,Rfull -.029818900. All HL .882103906111.",
+    "Primary pair n9best<->n9Rphimin: 21-point dense grid t=0,.05,...,1. R2 min at t=0 endpoint .0062907587671055, interior max .954053671; Rphi min at t=1 endpoint .429682791149, interior max1.256931243. Mid t=.5 R2 .939978156,Rphi1.256519526. No negative, no drop below endpoint minima.",
+    "Pair n9best<->n9localRphi: 11-point grid; R2 min t=0 .006290758767, Rphi min t=1 .464076115; ranges R2 .006290759-.892412265, Rphi .464076115-1.228821174; interiors higher.",
+    "Pair n9Rphimin<->n9localRphi: 11-point grid; R2 min t=1 .136762120178, Rphi min t=0 .429682791149; ranges R2 .136762120-1.006450260, Rphi .429682791-1.273856527; interiors higher.",
+    "Cost/coverage: 3 crystals, 3 unordered pairs, 43 grid evaluations total plus endpoints; class build .06-.08s/pair; one lambda eval .15-.24s; total script wall21.28s. Exact class reduction, no Monte Carlo. Scalar bounded 1D optimizer got stuck near t~7e-5 on primary pair (.006499326/.516886674 above endpoint minima) due non-unimodal interior bump; grid/endpoint comparison used, not scalar result for minima.",
+    "No 2-way mixture lowers global n9 minima .006290758767/.429682791149 or becomes negative in these scans. M>=3 general mixture search and broader crystal set (w2 12 crystals) not evaluated in this w1 deliverable; no proof; no unconditional Theta claim."
+  ],
+  "proof_attempt_steps": [
+    "Derived combined-syndrome support classes and exact conditional row weights for 2-crystal mixtures; implemented class-reduced trie evaluator.",
+    "Verified all three crystal endpoints exactly and constant Z0/m; scanned 3 pairs on dense/11-point grids and bounded 1D optimizer.",
+    "Found all pair minima at endpoints, interiors above; no negative/below-min mixture."
+  ],
+  "missing_all_n_lemma": "No drop below n9 minima found in 3-crystal pair scans; general M>=3 convex simplex/mixture search and all-n proof remain open. R2/Rphi remain positive but unproved uniformly; no unconditional Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "All pair grid minima occur at endpoints: n9best R2 .0062907587671; n9Rphimin Rphi .429682791149; n9localRphi intermediate R2 .136762/Rphi .464076.",
+    "Interior mixtures much higher: mid n9best/n9Rphimin R2 .939978,Rphi1.25652; R2 max .954053671, Rphi max1.256931243.",
+    "No negative R2/Rphi; no pair below global n9 minima."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase37/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase36.md",
+    "submission.json",
+    "submission_phase36.json",
+    "scripts/mixture_n9.py",
+    "outputs/mixture_n9.json"
+  ],
+  "claims": [
+    {
+      "text": "Exact 2-crystal mixture evaluator via 97 combined-syndrome classes (rank5,mult2401); Z0=2.415977352616 constant; endpoints n9best/n9Rphimin/n9localRphi reproduced exactly",
+      "status": "exact class reduction + numeric validation",
+      "evidence": "scripts/mixture_n9.py; outputs/mixture_n9.json; README.md sections 0-1"
+    },
+    {
+      "text": "Three pair scans (21/11/11 points) all minima at endpoints; primary pair R2 range .006290759-.954053671, Rphi .429682791-1.256931243; no lower than global minima/no negative",
+      "status": "exact grid evaluation",
+      "evidence": "outputs/mixture_n9.json"
+    },
+    {
+      "text": "Class build .06-.08s, lambda eval .15-.24s, total wall21.28s; scalar 1D optimizer non-unimodal/local near endpoint not used for minima; M>=3 not in w1; no proof; no unconditional Theta claim",
+      "status": "timing/scope-open",
+      "evidence": "README.md sections 0,2,4; outputs/mixture_n9.json"
+    }
+  ]
+}
