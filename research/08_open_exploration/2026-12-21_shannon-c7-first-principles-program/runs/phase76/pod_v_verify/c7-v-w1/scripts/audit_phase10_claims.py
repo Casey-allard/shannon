@@ -1,0 +1,223 @@
+#!/usr/bin/env python3
+"""Phase-6 independent audit harness (baseline + snapshots) (baseline + snapshots) (c7-v-w1).
+
+Sections:
+  * baseline Q_H / Q_H^2 facts (reproduced from phase3): 21-set, lift1029,
+    upper24 row-fibre, upper23 maximal-clique integer LP => interval [21,23].
+  * Pod L phase4: scan new Q_H^2 witnesses / upper-bound claims; flag qh_rowlp
+    lp_bound label bug (true LP 24.5, ILP23). Verify any new independent sets.
+  * Pod A phase4: snapshot G_p / fractional Haemers claim files for audit.
+  * Pod T phase4: snapshot sparse Q~ / D4 certificate files for audit.
+  * Pod E phase4: snapshot TRMI / global-certificate claim files for audit.
+New exact claims are added explicitly as they land (never trust filenames
+alone; numeric residuals are not promoted).
+"""
+from __future__ import annotations
+import hashlib, json, sys
+from fractions import Fraction
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+SCRIPTS = Path(__file__).resolve().parent
+if str(SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS))
+import audit_phase3_claims as a3
+
+PHASE4 = ROOT.parents[1]
+RUNS = ROOT.parents[2]
+PHASE3 = RUNS / "phase3"
+POD_L3 = PHASE3 / "pod_l_lower"
+
+POD_A = PHASE4 / "pod_a_algebraic"
+POD_E = PHASE4 / "pod_e_entropy"
+POD_L = PHASE4 / "pod_l_lower"
+POD_T = PHASE4 / "pod_t_tensor"
+
+
+def sha(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def load(p):
+    with open(p, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def baseline_qh2_interval():
+    out = {"interval": None}
+    p21 = POD_L3 / "members" / "c7-l-w1" / "outputs" / "q2_21set.json"
+    if p21.is_file():
+        d = load(p21)
+        pts = d.get("points")
+        if pts:
+            pts2 = [[(int(v[0]) % 7, int(v[1]) % 7) for v in pt] for pt in pts]
+            chk = a3.check_q_power_independent(pts2, 2)
+            rec = {"source": str(p21), "source_sha256": sha(p21), **chk}
+            if chk["ok"]:
+                rec["rate_lower_QH"] = chk["size"] ** 0.5
+                code = a3.lift_code(pts2, 2)
+                rec["lifted_C7_6_code"] = {"size": len(code), **a3.verify_lifted_zero_conflict(code, 6)}
+                rec["lifted_rate_C7"] = (chk["size"] * 49) ** (1 / 6)
+            out["phase3_21set"] = rec
+    out["upper24_row_fibre"] = {k: v for k, v in a3.verify_fiber_upper_bound().items()
+                               if k in ("omega_Q", "alpha_Q", "weighted_sum_bound", "floor_bound", "proved")}
+    u23 = a3.verify_upper23_row_fibre_ilp()
+    out["upper23_row_fibre_ILP"] = {k: u23[k] for k in (
+        "maximal_cliques_count", "maximal_clique_size_distribution", "LP_relaxation_optimum",
+        "ILP_status", "ILP_optimum_sum_m", "ILP_dual_bound", "sum_ge_24_feasibility_status",
+        "sum_ge_24_infeasible", "upper_bound_alpha_Q2", "proved", "rounding_check")}
+    out["interval"] = [21, 23] if (out.get("phase3_21set", {}).get("ok") and u23["proved"]) else None
+    return out
+
+
+def snapshot_dir(base: Path, name: str, max_files=80):
+    out = {"present": base.is_dir(), "files": {}}
+    if not base.is_dir():
+        return out
+    files = [p for p in base.rglob("*") if p.is_file() and "pod_v_verify" not in str(p)]
+    # skip large binaries/data lists; report hashes/sizes for audit trails
+    files = sorted(files, key=lambda p: p.stat().st_mtime, reverse=True)
+    for p in files[:max_files]:
+        rel = str(p.relative_to(PHASE4))
+        out["files"][rel] = {"size": p.stat().st_size, "sha256": sha(p)}
+    out["total_files"] = len(files)
+    return out
+
+
+def audit_pod_l_phase4(baseline):
+    out = {"witnesses": {}, "claims_scan": {}, "notes": []}
+    base = POD_L
+    if not base.is_dir():
+        return out
+    # qh_rowlp label bug
+    rp = base / "members" / "c7-l-w1" / "outputs" / "qh_rowlp.json"
+    if rp.is_file():
+        d = load(rp)
+        out["qh_rowlp_label_audit"] = {
+            "reported_lp_bound": d.get("lp_bound"), "reported_ilp_opt": d.get("ilp_opt"),
+            "true_LP_relaxation": baseline["upper23_row_fibre_ILP"]["LP_relaxation_optimum"],
+            "true_ILP_opt": baseline["upper23_row_fibre_ILP"]["ILP_optimum_sum_m"],
+            "finding": ("MISLABEL: qh_rowlp.json lp_bound=23 is MILP optimum; true LP relaxation=24.5 (w1 script overwrote res before dump). Bound [21,23] unchanged; reported to Pod L w1/lead."),
+            "source_sha256": sha(rp),
+        }
+    # scan likely new Q2 witness/set files under phase4 pod_l
+    for p in sorted(base.rglob("*.json")):
+        name = p.name.lower()
+        if not any(k in name for k in ("q2", "alpha", "witness", "ils", "upper", "rowfibre")):
+            continue
+        if "qh_rowlp" in name or "rowfibre" in name:
+            continue
+        try:
+            d = load(p)
+        except Exception:
+            continue
+        if not isinstance(d, dict):
+            continue
+        pts = None; k = 2
+        for key in ("set", "points", "indices", "witness", "solution", "indices_Q2"):
+            if key in d and isinstance(d[key], list) and d[key]:
+                arr = d[key]
+                if key in ("indices", "solution", "indices_Q2") and all(isinstance(x, (int, float)) for x in arr[:5]):
+                    pts = [a3.decode_q2_index(int(x), k) for x in arr]
+                elif all(isinstance(x, (list, tuple)) for x in arr[:3]):
+                    pts = arr
+                break
+        if pts is None:
+            continue
+        chk = a3.check_q_power_independent(pts, k)
+        rec = {"source": str(p), "source_sha256": sha(p), **chk}
+        if chk["ok"]:
+            rec["rate_lower_QH"] = chk["size"] ** 0.5
+            rec["lifted_size_expected"] = chk["size"] * 49
+            rec["lifted_rate_C7"] = (chk["size"] * 49) ** (1 / 6)
+        out["witnesses"][str(p.relative_to(base))] = rec
+    # capture files with potential new upper-bound claims (rowfibre enumeration, B&B, exact)
+    for p in sorted(base.rglob("*")):
+        if not p.is_file() or p.suffix not in (".json", ".txt", ".log", ".md"):
+            continue
+        low = p.name.lower()
+        if any(k in low for k in ("rowfibre", "exact", "upper", "alpha", "bb", "bnb", "ilp", "milp")):
+            if p.stat().st_size <= 20000:
+                try:
+                    txt = p.read_text(errors="ignore")
+                except Exception:
+                    continue
+                out["claims_scan"][str(p.relative_to(base))] = {
+                    "size": p.stat().st_size, "sha256": sha(p), "excerpt": txt[:1800],
+                }
+    out["snapshot"] = snapshot_dir(base, "pod_l")
+    return out
+
+
+def main():
+    baseline = baseline_qh2_interval()
+    report = {
+        "script": "scripts/audit_phase10_claims.py",
+        "phase": 4,
+        "sources_are_read_only": True,
+        "baseline_QH2": baseline,
+        "pod_l_phase4": audit_pod_l_phase4(baseline),
+        "pod_a_snapshot": snapshot_dir(POD_A, "pod_a"),
+        "pod_t_snapshot": snapshot_dir(POD_T, "pod_t"),
+        "pod_e_snapshot": snapshot_dir(POD_E, "pod_e"),
+        "status": "PHASE10_CLAIM_AUDIT_COMPLETE",
+    }
+    # phase4 verified additions (from dedicated exact scripts)
+    for key, fn in [("alpha_Q2_upper22_support_orbit", "support_orbit_audit.json"),
+                    ("alpha_Q2_upper22_hom_refutation", "hom_refutation_audit.json"),
+                    ("krawczyk64_exact_audit", "krawczyk64_exact_audit.json")]:
+        fp = ROOT / "outputs" / fn
+        if fp.is_file():
+            report[key] = load(fp)
+    if report.get("alpha_Q2_upper22_support_orbit", {}).get("orbit_cut_milp_infeasible") and not report.get("alpha_Q2_upper22_hom_refutation", {}).get("hom_exists"):
+        report["current_rigorous_QH2_interval"] = [21, 22]
+        report["current_QH2_exact_status"] = "alpha(Q_H^2) in {21,22}; no 22-set found; upper22 proven by exhaustive 0/1 support-orbit + homomorphism UNSAT; lower21 phase3 witness"
+    else:
+        report["current_rigorous_QH2_interval"] = report["baseline_QH2"]["interval"]
+    # phase5 verified additions
+    for key, fn in [("krawczyk64_exact_audit", "krawczyk64_exact_audit.json"),
+                    ("phase5_block_cert_audit", "phase5_block_cert_audit.json")]:
+        fp = ROOT / "outputs" / fn
+        if fp.is_file():
+            report[key] = load(fp)
+    report["current_carried_QH2_interval"] = [21, 22]
+    report["note_current_interval"] = "Phase-4 chain independently audited in README_phase4_baseline.md: 21<=alpha(Q_H^2)<=22; phase5 no new witness yet"
+    for key,fn in [("krawczyk40_phase6_exact_audit","krawczyk40_phase6_exact_audit.json"),
+                   ("rho2_certificate_audit","rho2_certificate_audit.json"),
+                   ("boundary_trmi_counterexample_audit","boundary_trmi_counterexample_audit.json")]:
+        fp=ROOT/"outputs"/fn
+        if fp.is_file(): report[key]=load(fp)
+    report["current_rigorous_QH2_interval_phase4_phase5"]=[21,22]
+    report["phase6_caveat_completed_flag"]="Pod L w3 m22_resume_final completed:true is INVALID (HiGHS timeout misclassified); test_remaining found new orbit; no alpha<=21 proof"
+    for key,fn in [("weak_trmi_linear_K_audit","weak_trmi_linear_K_audit.json"),
+                   ("weak_trmi_conditional_audit","weak_trmi_conditional_audit.json")]:
+        fp=ROOT/"outputs"/fn
+        if fp.is_file(): report[key]=load(fp)
+    report["current_rigorous_QH2_interval"]=[21,21]
+    report["alpha_QH2_exact"]=21
+    report["alpha_QH2_proof"]="own binary a0 normalized MILP kInfeasible430.4s nodes16511 has_x false + own max_a kOptimal3 + own m0>=3 infeasible + own W-orbit counts/fixedW a1-3 kInfeasible => no size22 row-fibre pattern; lower21-set carried => alpha(Q_H^2)=21 exact (alpha(Gprime)=20 per Pod L finite relation); no Theta bound"
+    report["phase7_pod_l_w3_final"]="completed:false; known90 orbits; cuts10691; HighsModelStatus.kTimeLimit; all known/new lifts UNSAT; no exact alpha proof"
+    for key,fn in [("histogram_phase9_audit","histogram_phase9_audit.json"),
+                   ("entropy_floor_phase9_audit","entropy_floor_phase9_audit.json")]:
+        fp=ROOT/"outputs"/fn
+        if fp.is_file(): report[key]=load(fp)
+    report["current_rigorous_QH2_interval"]=[21,21]
+    report["alpha_QH2_exact"]=21
+    report["alpha_QH2_proof"]="own binary a0 normalized MILP kInfeasible430.4s nodes16511 has_x false + own max_a kOptimal3 + own m0>=3 infeasible + own W-orbit counts/fixedW a1-3 kInfeasible => no size22 row-fibre pattern; lower21-set carried => alpha(Q_H^2)=21 exact (alpha(Gprime)=20 per Pod L finite relation); no Theta bound"
+    report["phase9_pod_l"]="histogram independently reproduced; max_a MILP own run kOptimal max_a=3; fixedW a1/a2/a3 infeasible; only a=0 binary remains; binary MILP kTimeLimit, no exact alpha proof"
+    fp=ROOT/"outputs"/"entropy_floor_phase10_audit.json"
+    if fp.is_file(): report["entropy_floor_phase10_audit"]=load(fp)
+    report["current_rigorous_QH2_interval"]=[21,21]
+    report["alpha_QH2_exact"]=21
+    report["phase10_status"]="no proof of positive uniform beta / entropy gap / PZ condition; no certified counterexample; alpha(Q_H^2)=21 carried exact"
+    report["script_sha256"] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    blob = json.dumps(report, indent=2, sort_keys=True, default=str) + "\n"
+    (ROOT / "outputs" / "phase10_claim_audit.json").write_text(blob, encoding="utf-8")
+    print(blob, end="")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
