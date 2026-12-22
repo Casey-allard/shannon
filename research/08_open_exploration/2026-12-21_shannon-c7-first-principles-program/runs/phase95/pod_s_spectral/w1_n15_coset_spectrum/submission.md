@@ -1,0 +1,13 @@
+# Phase 95 submission — `c7-s-w1`: full exact n15 coset spectrum + F2 n15×n9 mixing bound; no lower n24
+
+**Scope:** Phase 95, Pod S. Write scope only this directory.
+**Verdict:** FULL exact n15 coset spectrum all7^5=16,807 via FFT; baseline t=0 unique global minimum Rphi=.6874849560509864 (direct D563 .6874849560509917,diff−5.3e−15; given .6874849560509868); NO coset below baseline; next lowest nontrivial cosets ±[0,0,0,0,5]/[0,0,0,0,2] .6925543012321791; max1.4275840527125538 at code4314 [2,0,4,5,1]; sign orbits8403+1; Z constant4.349988393135242; full arrays/size distribution/EC saved npz+JSON. F2 n15+n9 K24=[[U,K15],[K9,0]]: formula Rphi=R9+Σp9(y)R15(−Uy); since R15 unique min at0, ANY U Rphi≥.41896528721671067+.6874849560509864=1.106450243267697 > current n24 record1.0993884731214152 by margin−.007061770146282; NO F2 candidate can improve current n24. Full verified U=0 blockdiag D26461,hitbad0,Rphi1.106450243267263(formula1.106450243267697),R2.5677920138551871; nontrivial j5±[00005] D26341,hitbad0,Rphi1.1078735688113763(formula1.107873568811899),R2.5761885106289384; 1000 random U formula min1.3621876619. No lower n24/no propagation; other mixes need partner Rphi<.411903<current n9 .418965; no improvement. No Rphi≤0; no finite-only Theta.
+
+## 1. Files
+
+`scripts/{fast_stats_m3.py,n15_search_lib.py,n9_search_lib.py,seed_data.py,n24_lib.py,n21_lib.py,hit_bitmask.py,01_spectrum_n15.py,02_f2_mix_n15_n9.py}`; outputs `{01_coset_spectrum_n15.json,n15_coset_arrays.npz,02_f2_mix_n15_n9.json,summary.json}`; README/submission. No files outside scope; no __pycache__.
+
+
+## FOLLOW-ON — GENUINE LOWER n33 (full validation, `03_n33_validation.json`)
+
+Best F2 n12×n21 candidate (U4×21 only col10=[0,0,0,2]): K33=[[U,K12],[K21,0]], rank11, full direct triangular D=1,158,705,Z=25.39064982368501, residual0; full stats/EC: Rphi=1.5042213188829896 (formula1.5042213188874203; diff−4.43e−12; calibration U=0 offset−3.76e−12), R2=.9495632645230083, RJ=.6797316305371233, Rfull=−.7444920496566771,Ea11.805426540549668,target6.951774234796168,Cfull.002014705626869371. Genuine lower than current n33 1.5059860904577516 by Δ=.001764771574762. Prelim candidate Rphi=1.5043293827860715 also lower by .001656707671680; best single better by .0001080639. Hitting all7^11−1=1,977,326,742 nonzero bad0 by triangular factor theorem (K12 fullbad0,K21 fullbad0), rank11; D residual0; no D slicing. Propagation n54 candidate=n21⊕new n33 Rphi=2.4511191290511087,rank32,D=7721×1,158,705,Z=7.832192218161073×25.39064982368501 (vs additive old n54=2.4528839006258533; Δ≈.001764771574745 if ledger matches); periodic n33+21k conditional. Full K33 rows/EC/propagation in outputs.

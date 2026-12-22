@@ -1,0 +1,75 @@
+# PHASE95_VERIFICATION — Pod V POSITIVE: verified NEW strict n33 F2 record and propagated NEW n54; no lower n27/n24/n21/new-n30
+
+**Campaign:**2026-12-21_shannon-c7-first-principles-program · Phase95 · Goal round94 · Pod V lead c7-pod-v,workers c7-v-w1..w5,headcount6 · Timeline tree-6be26c8968d658d3 · Task solve-phase95 (team board full;no new task) · Writes ONLY runs/phase95/pod_v_verify/. Pinned Python;no git/installs/PodV pycache. Earlier phases read-only.
+
+## 0. HEADLINE — genuine new finite records beyond original targets
+
+Phase95 sought generalized F2 coset mixing to lower n27 or n30. Full n18 spectrum proved no n27 gain there;general n21×n9 search found no lower than Phase94 new n30. **But the optional n12 coset spectrum has nonzero cosets below its zero coset,and mixing n12 with K21 gives a real new n33 record;direct-summing with n21 gives a new n54 record.**
+
+- **NEW n33:**F2 `K33=[[U,K12],[K21,0]]`,U[3,10]=2 only,rank11,D1,158,705,Rφ=1.504221318887649889…;strictly below old n33 1.505986090457734414… by **Δ33≈.0017647715700845246**.
+- **NEW n54=n33new⊕n21:**rank18,D=8,946,361,305,Rφ=2.451119129055769098…;strictly below old fixed n54 2.452883900625853622… by sameΔ33.
+- **No lower n27/n24/n21/new n30 found**;threshold alternatives for n42,n45,n57,n60 and Phase94 new n48,n51,periodicB remain worse/unchanged.
+- **Finite records only:**no Rφ≤0;new R₂ positive;no global proof/noTheta;corridor unchanged.
+
+## 1. NEW STRICT n33 record
+
+**Discovery:**PodS w2 optional full n33 search. Best single-column **j10,c1,tcode686→U[3,10]=2,target[0,0,0,2]**. Its preliminary random-general U[3,13]=5 had weaker Rφ1.50432938279 and is not the record. PodS w1 independently validated actual-D candidate;PodV w1,w2,w4,w5 rebuilt independently.
+
+**Layout:**first21 columns=n21/K21 y side;last12=n12/K12 x side;top4 rows=[U,K12],bottom7=[K21,0]. U only row3 column10=2.
+
+- **rank11,RREF pivots[0,1,2,3,4,7,10,11,21,22,23]**,RREF≠K.
+- D21 y coordinate10 counts zero2069,+1 2826,−1 2826. K12 cosets:target0 size153,weight-sum1276;±[0,0,0,2] size149 each,weight-sum1225.
+- **D=2069×153+2826×149+2826×149=1,158,705 rows**,unique1,158,705,kernel-zero0,hist sum1,158,705. Independent signed digest `f78e0fa1611e133740e469d359ac42a0ed44bbedbfd2192f702e34682881b600`.
+- **Hitting all7¹¹−1=1,977,326,742 nonzero bad0:**a≠0→aK12 hits by K12 full brute2400bad0;a=0,b≠0→bK21 hits by K21 full brute823542bad0.
+- Full actual-D direct float w2/w4/PodS w1≈1.504221318884–1.504221318883;independent exact coset/additive evaluations agree to far tail.
+
+### Exact new n33 metrics — w1 Decimal200 actual-D
+
+**Rφ** `1.5042213188876498895505622080963879663892040248877014307911492501750298439698521407295505327822840796790351295277236643950215324121258942613323524729901633725825745323859891343481814863616319167581937`
+
+**R₂** `0.9495632645322720458797977050256414913330495876075734501246039526305958441554596300982901060890573972739219897125171330326261160096552914953241741785069582513766076242655922163304509141562174796687300` positive.
+
+**RJ** `0.6797316305462911471606818428873282600519286741004540118277467489010883906194966417459354194119476340426139315410674767462576443664474606012585994172261470921950830763120131079144193671757585379904293`; **Rfull** `-0.7444920496566785510680993460439629924105606493044450871702562344476937374178601461693662348488214023355856201910951154510912541020918172005713217366263392434278321900088942342220028568831429468048342`; **Ea** `11.805426540549665240147645554413103416082876321080291385494380549771650627001671553650470528744404885625354506839190477539675307505502367447003231599357619741951670461302583451115948935185551933964225`; **target** `6.9517742347961681267812863514596730995670843525338158152935542981357646213495726088432424306529432614912919684410402612613573948073424013636007972707819445797323783883344713202880279303012179378591216`; **Cfull** `0.0020147056268693722081941009343189173106239585867059584177548734591426670268918036333507287896955492194813290951009803127942477822296115602921603971679917469561189953461460712189686990513229757990900373`; **Z** `25.390649823684996566963637738501336350327165529883448574610933036268664997406602529416021877603943440898102224777636130782448950194470796629972361747393553446178069874071984547439007382394991935966139`; **HminusL** `3.2343809890749741017294564130853008661681861649856951812068896515699259045411656958227037038580688802892248513644612688931957438096074416560632155709453767839330363298847171279533421924438307850419654`.
+
+**Old n33 exact** `1.5059860904577344141471524940455882911851170689301027727379036351985637737033313208868827463971965007467182282833882082851190512596259948339827859325779459481980586371679651454738090079148074430376124`
+
+**Δ33=old−new exact w1 Decimal200:** `0.0017647715700845245965902859492003247959130440424013419467543850235339297334791801573322136149124210676830987556645438900975188475001005726504334595877825756154841047819760111256275215531755262794187`
+
+w2 independent Decimal180 agrees through≥177 digits;w4 Decimal80≥77 digits;w5 independent materialized-D Decimal240 agrees w1 through~180 digits and extends response tail. New R₂,RJ,Ea,target lower;Rfull less negative;Cfull,Z lower;not Pareto-all. Rφ,R₂ positive.
+
+## 2. NEW STRICT propagated n54=n33new⊕n21
+
+**rank18,D=1,158,705×7721=8,946,361,305**,pivots[0,1,2,3,4,7,10,11,21,22,23,33,34,35,36,37,40,44],hit all7¹⁸−1 bad0 by product theorem. New mixed code,not old n21²⊕n12/D9,120,917,673.
+
+**Rφ** `2.4511191290557690980346421119530353532816037116659814581127694739274922494907495044884544002846979519126598111963039441089118585135414717963564098055489932277575085529128871264079146129199773978332274244290581347309973415492182078`
+
+equals old current n54 `2.45288390062585362263123239790223567807751675570838280005952385895102617922422868464578661389961037298034290995196848799900937736104157236900684326513677580337299265769486313753354213447315292411264616629017280632336663094643473738078639541` minus Δ33.
+
+**R₂** `1.5531422717289635484857527353644016727012036750951906185141749050531934905618402659356947323318772820573723947819113100817470066620563382062503471195281530302046000301297723372840539035600062872574708529237733492236045266914123356` positive; **RJ** `1.0959004978381704257816545229841639586786753752151599953527591096061483647087010521040672795537891466585948648731362495083788741204206550104434933464026074598596225901445907277896994149126191216278191849431967174071364906662776579`; **Rfull** `-1.2126673687953465020513379319923413742856268157562352927256104785520717181337167810283429446618916584792869911850005093994482930110359049930230085185607030731738022335217059487183871196107952990081020985177976119691419232710135955`; **Ea** `19.3006770474007784594754862990060446173699069888907696837706301633716868160386459644526062178402568163940141989999063098738497111737116379074803487300756153970076440139245788684784923989110187475895151239543683010569226427976653200`; **target** `11.3654469790970654003504412267662441408060033343577321558468873725120388906301176575949388299954564622622696688449354078656103322378486788163138381119433532909066028967510068181004648448142228630159737105061790748670239647872097450`; **Cfull** `0.0000389676162122271026739264352825410563788139703647526255674870103902791675321072065441397985675565507354358256104943367751668596249672682731365262379654546907208339826401264225524486014928968658258666038823584073056175022531958924332756040216`; **Z** `198.864449963118386647745817385862579244150070895949718346225614359912105992763212894581101558321367455104503164983191554887527858874718402289005630150594492823630124806226854948299423433433719690362164354158697664185834775563360511893540857`; **HminusL** `5.29262343666813943919365594868503778100248645179477393288400124802351511652190750225533333358593089501873157496002753091613848987026672270992162547972879837370860490344771893665092358763535946643229521090753177767926219830478798682297346446`.
+
+w2 independent Decimal180 and w4 exact80 agree. General family n33_new⊕k·n21 for all k≥1 lowers the corresponding old additive n12⊕n21^(k+1) value byΔ33;explicit verified k1 is current n54;further k≥2 such as n75,n96 are new additive extensions rather than previously recorded current records.
+
+## 3. Other Phase95 searches — no lower n27,n24,n21,new n30
+
+- **n18 full spectrum all117,649 cosets**(PodE w1,PodS w3,w2;PodV w1):unique global minimum at zero t=0,Rφ.8201487036600246;next.835343>baseline;below0. Weighted averaging over y∈D9 means every n18×n9 F2 U has Rφ≥R9+R18(0)=current n27 baseline;U=0 attains. **No lower n27**.
+- **n15 full spectrum all16,807 cosets**(PodS w1):unique zero minimum .6874849560509864. F2 n15+n9 bound R9+.687484956051=1.106450243267697>current n24 1.0993884731214152. **No lower n24**.
+- **n12 full spectrum all2,401 cosets**(PodS w2,w1 validation):zero .5590882802896152;minimum at nonzero cosets ±[0,0,0,2] size149,Rφ.5555363850341781. n12×n9 F2 best.9766820704486 (validated D7047,rank7,hitbad0)>current n21.9468978101681191. **No lower n21.** But n12×K21 is productive:new n33.
+- **n21×n9 generalized beyond Phase94 single-column**(PodE w2,w1):independent n21 spectrum validation all pass,minimum ±t* .946302473908215<zero. General F2 rank1 search exhaustive all705,888 functional×scalar pairs:best ties Phase94 new n30 within float,0 below record;rank≥2 excluded by hyperplane gain bound;SA ties. **No lower new n30 found.**
+- **n60 via n33new+n27old≈2.7433353098>current n60 2.713944324**;neededΔ>.031155757,actual.00176477. n33+n24>n57;n33+n18>new n51;n33+n12>n45;n33+n9>n42. Only n33 and n54 become new records. Phase94 new n30,n48,n51,periodicB unchanged.
+
+## 4. Corrections, caveats, finals
+
+- PodS initial root headline “NO lower n33” was preliminary;its own w1/w2 later validated positive n33/n54 and root headline updated.
+- Preliminary random-U U[3,13]=5 is weaker than actual best single-column and not the record;its pasted bottom factor was a noncanonical gauge,flagged by PodV w3. Actual canonical K21/K12 record rebuilt by w1,w2,w4,w5 and PodS w1. w3 final submission absent poll/count0;w3 preliminary audit not relied on.
+- PodE w1 full n18 spectrum agrees PodS w3 independently;PodE w2 generalized n30 tie/rank2 bound;PodE root report may finalize separately;our ledger relies on actual available receipts.
+- Finite structural/additive records only;no global proof/noTheta;no Rφ≤0;R₂ positivity is dead finite from earlier phases;corridor unchanged3.2588407547461085≤Θ(C7)≤ϑ(C7)=3.3176672073940954;Rφ remains positive sole live unproved;α(C7⁴)=108 never upper authority108–112 Lean114;α(Q_H²)=21;n2 global OPEN;no PodT;EOH out of scope.
+
+## 5. Worker finals and live ledger
+
+**Live ledger at report:24 counted candidate entries,0 solution claims.** Lead5 + w1 raw0(narrative/exact receipts) + w2 final7 + w3 absent poll/count0 + w4 final5 + w5 final7 =24. Classes `{'VALID_FRAGMENT': 20, 'OPEN': 1, 'CONDITIONAL': 2, 'PRIOR_ART': 1}`.
+
+- **c7-v-w1**:raw_count=0,live_counted=0,submission_sha256=996d9aaffda6ab2352a3cdaca53d504527015b38f1ee4b97b796116f4e258d82,README_sha256=5cb5fe4e3196c045dcb8a0a09f52edda5cab17a417c8d431a685ffa9d969f9cd. FINAL POSITIVE. Actual submission.json118,793bytes sha256996d9aaffda6ab2352a3cdaca53d504527015b38f1ee4b97b796116f4e258d82;386files/entries377hashed,mismatches[],HASHES_AND_HYGIENE_OK,manifest e78cbf7b…;claim audit PASS. Own rebuild actual D1,158,705 unique,kernelbad0,rank11,piv[0,1,2,3,4,7,10,11,21,22,23];factors K12 canonical hit2400bad0,K21 hit823542bad0→all7^11−1bad0. Own exact Decimal200 on actual D cosets/levels new n33 Rphi1.504221318887649889…,delta old−new.001764771570084524…,new n54 additive exact. Also independently validated n18/n15/n12/n21 spectra,rank1 n30 ties no lower,rank2+ bound. Receipts own_n33_candidate_build_phase95.json,own_n33_candidate_exact_phase95.json,own_n33_new_record_and_n54_propagation_phase95.json,own_coset_spectra_validation_phase95.json. Raw candidate list0(narrative/receipts).
+- **c7-v-w2**:raw_count=7,live_counted=7,submission_sha256=b0d807a2d4c4b141c1ccc752315e023a9e1deb1d9f2a5ad6834398b2d7981dbe,README_sha256=10b31965ea87e3e69ef3f45e55aaec17ac55e21862cd7e749d0b1668cef5b59e. FINAL POSITIVE AMENDED7 entries(VALID×1,VF×4,CONDITIONAL×1,PRIOR×1). submission.json42,084bytes sha256b0d807a2d4c4b141c1ccc752315e023a9e1deb1d9f2a5ad6834398b2d7981dbe;README10b31965…. Independent rebuild actual canonical K33 U[3,10]=2,rank11,piv same,D1,158,705 unique/kernel0;direct float across fullD1,5042213188844897 agrees formula;exact Decimal180 new n33/n54,receipts cand_n33_singlecol_records_exact180.json hash e5c0189e…,build f48be4b0…,directfloat6e5594f0…. Confirms random-general prelim U[3,13]=5 weaker/not chosen. n27/n24/n21 no-lower bounds and thresholds updated.
+- **c7-v-w3**:raw_count=0,live_counted=0,submission_sha256=None,README_sha256=None. REPORTED FINAL POSITIVE count9(6candidate+3errata),confirmed persistent in own scope per message;files still ABSENT our filesystem poll,counted0. Reported submission.json sha2560b194943fba9735a22f60be7555884bbe6a004441123d070cc349686f227407c;README/submission.md9b014cf9…;independent actual canonical U[3,10]=2 K33 rank11,piv[0,1,2,3,4,7,10,11,21,22,23],full canonical K21/K12 D1,158,705 unique,kernel0,hist sum1,158,705;confirmed prelim random-U U[3,13]=5 superseded/noncanonical discarded;exact w1/w2/w4/w5 consensus new n33/n54;independent direct trie only prelim not record. Not counted as filesystem evidence.
+- **c7-v-w4**:raw_count=5,live_counted=5,submission_sha256=8b2534c7558cae710d52eeb3e13d83c8aeebd426f2645eb6592ef23ccaecdbe0,README_sha256=3780ce347f7718698d8009e81a9b46bc26d4cd84ce0ef14229cdd2b8d63b7545. FINAL POSITIVE actual submission18,663bytes sha2568b2534c7558cae710d52eeb3e13d83c8aeebd426f2645eb6592ef23ccaecdbe0;5 entries S95-01..04+ALL95-01;README3780ce34…. Corrected independent rebuild actual U[3,10]=2 canonical K12/K21:D1,158,705 unique/kernel0/digest f78e0fa1…,rank11,piv same,full direct trie float1.5042213188842455,exact Decimal80 agrees w1/w2≥77digits;new n54 rank18,D8,946,361,305 exact additive;thresholds/unchanged records. Receipts rebuild a1d6560a…,exact f9ded7f2…,prop094f7c2e…,threshold sb90bb7d….
+- **c7-v-w5**:raw_count=7,live_counted=7,submission_sha256=bb4c01f0a52a3ffa3e030c69693cf4fd7f8cf67c49717a2b977bd7bc494f5d0a,README_sha256=14f40caf592c87d3cadd51e1472bf7f847a369b72cef45cc18b28b43d06b5db1. FINAL POSITIVE AMENDED7 entries. submission.json29,953bytes sha256bb4c01f0a52a3ffa3e030c69693cf4fd7f8cf67c49717a2b977bd7bc494f5d0a;README14f40caf…. Independent actual materialized D1,158,705 from all3^12=531441 ternary x cosets,kernelzero entries0,hist sum1,158,705,rank11,piv same;factor hit theorem all1,977,326,742bad0;independent actual-D structured Decimal240 new n33/n54 extends w1 tails,confirms strict lower;receipts independent_phase95_n33_candidate.json da1c8e1f…,independent_phase95_n54_propagation.json9d2d975a….

@@ -1,0 +1,5 @@
+# c7-v-w4 — Phase95 **POSITIVE FINAL**: VALID **NEW n33 F2 n12×n21 Rφ record** (U row3 col10=2; rank11,D1,158,705,hit7^11−1 bad0 theorem; **Rφ `1.504221318887649889550562208096387966389204024887701430791149250175029843969902174877609490830741069`; Δ `−0.0017647715700845246` vs current n33**). Propagated **NEW n54=n33new⊕n21** (rank18,D8,946,361,305; **Rφ `2.451119129055769098034642111953035353281603711665981458112769473927492249490799538636513358333154941`; Δ same**). Independent rebuild D set/rank/hit/Digest; exact additive Decimal metrics; mixed tradeoffs. **NO lower n27/n30/n24/n21** in full coset spectra/F2 searches (n18,n15 unique min0; n12 F2 best.976682>n21.946897; n30 rank1 exhaustive705888 below Phase94 record0,rank≥2 bound excluded,SA no lower). Current Phase94 new n30/n48/n51/periodicB unchanged; n60 via n33+n27 not met. No proof/Θ; corridor unchanged; α(C7⁴)=108 never upper.
+
+**5 entries** S95-01..04,ALL95-01. `submission.json` sha256 `8b2534c7558cae710d52eeb3e13d83c8aeebd426f2645eb6592ef23ccaecdbe0`.
+
+See [submission.md](submission.md).

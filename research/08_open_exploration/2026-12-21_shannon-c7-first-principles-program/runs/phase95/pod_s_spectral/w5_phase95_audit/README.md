@@ -1,0 +1,37 @@
+# w5_phase95_audit — Phase 95 F2 coset-mixing audit (early: workers absent)
+
+**Worker:** `c7-s-w5` · **task-346** · **tree-6be26c8968d658d3**
+**Scope:** only `runs/phase95/pod_s_spectral/w5_phase95_audit/`.
+**Status:** **early audit; `pass:false`, `audit_complete:false`, `core_checks_pass:true`.** Current baselines recorded incl NEW Phase94 n30 record; coset spectra/F2 checks pending; no Phase95 worker outputs at audit time.
+
+## Baselines recorded
+- n15 D563 rank5 Rφ=.6874849560509868; n12 D153 rank4 Rφ=.5590882802896151; n9 Kopt D47 rank3 Rφ=.41896528721671098; n21 D7721 rank7 Rφ=.9468978101681191; n24 D23163 rank8 Rφ≈1.099388473121 (n21+line); n27 D97243 rank9 Rφ=1.2391139908767391443.
+- **NEW n30 Phase94 record:** D355543,rank10,pivots[0,2,4,5,9,10,11,12,13,20],**Rφ=1.3656332195674500541115**,R2=.756864098829003,RJ=.5064923821390979,Rfull=−.6907984143889543. Construction `K_new=[[U,K21],[K9,0]]` B-first (y=9 K9 coords first, x=21 K21 last), U(7×9) only column5 with U[:,5]=−t*,t*=(0,0,3,0,0,6,0)∈F7^7 (support coords2,5); D=11×7721+36×7517=355543 (y5=0:11 rows D21; y5=±1:36 rows cosets ±t* each7517). Source Phase94 PodE w1 exact coset spectrum + w2/w5 independent rank/D. **Supersedes old n30 baseline1.3658630973848302 (n21⊕n9Kopt) and n15² 1.3749699121.**
+
+## Pending checks
+- Verify coset spectra: n15 full7^5=16807 cosets distribution/multiplicities/weighted sum; n12 full7^4=2401; F2 formula/coset weighting B-first matching Phase94.
+- Audit w1/w2/w3/w4 outputs/mix candidates rank,D,hitting/full stats/EC/provenance; flag genuine lower n24<1.099388473121,n21<.9468978101681191,n27<1.2391139908767391443,n30<1.365633219567450054 vs rounding/ties/secondary R2/RJ; no D slicing.
+- Propagation: n21 lowerΔ→n30/n42/n48/n51/n57/n60 etc; n27 lowerΔ→n48,n69,n90,n111..; n30 lowerΔ→n51/periodic n30+21k.
+
+No Phase95 worker outputs present. Pass false; no finite-only Θ claim.
+
+## FINAL SEMI-AUDIT current — exact coset spectra/F2 results; w3 missing
+- **w1 real JSON — n15 full exact7^5=16807 cosets:** complete0.25s,Z always4.349988393135242±; baseline spec Rφ=.6874849560509864 (direct .9917); **min baseline t0=[0,0,0,0,0] unique multiplicity1**,max1.4275840527125538 code4314 t[2,0,4,5,1],mean1.2610061195442246,std.1006629406292385,argmin_count below baseline0;R2 min.4250354480634133,max1.2530;sign pairs equal;full spectrum saved. F2 n15+n9: current n24 record1.0993884731214152; margin_current_minus_bound=−.007061770146281843,bound_beats_current False;random_U1000 minformula1.3621876619111977;no lower n24.
+- **w2 real JSON — n12 full exact2401 cosets:** complete2.5s; baseline t0 size153 Rφ=.5590882802865407 (direct .28654), **min Rφ=.5555363850365973 at t[0,0,0,2]/[0,0,0,5] size149**,max1.1464277177750062 size240,mean1.0016441611245082,std.09420110441086438;597 hist signatures,1201 Rφ classes;sign symmetry2399 equal. F2 n12+n9: U0 Rφ=.9780535675045818;single_col_best=.9766820704488646 atj4,c1,tcode686,count below current0;general_search best same;genuine_lower_than_current_n21 False.
+- **w4 independent n21 mix:** baseline_sum=.9780535675063307; formula_best=.9766820704484918,U only row3 col8=5; validated **D7047,rank7,hitting823542 bad0,Rφ=.9766820704486339,R2=.48608495389469564,RJ=.3466153247276962,Rfull=−.3770850390823077,E7.290664530786364,target4.293199713333111,Cfull.019918333812978736**; genuine_below_current_n21 False.
+- **w3 missing/outputs pending** flagged; w1/w2/w4 docs being saved. **No genuine lower n24/n21/n27/n30.** Semi-audit; no finite-only Θ claim.
+
+## w1 COMPLETE docs SAVED — exact n15 spectrum and F2 no-lower proof
+README/submission/submission.json/scripts/outputs saved. FULL exact n15 coset spectrum all16807 via FFT0.11s: baseline t=0 **UNIQUE global min Rφ=.6874849560509864** (direct D563 .6874849560509917,diff−5.3e−15); **multiplicity1; zero cosets below baseline**; next lowest nontrivial ±[0,0,0,0,5]/±[0,0,0,0,2]=.6925543012321791; max1.4275840527125538 at code4314[2,0,4,5,1]; Z constant4.349988393135242; sign symmetry diff2.66e−15,orbits8403 pairs+1 fixed; arrays Rφ/R2/RJ/Rfull/Ea/target/Z/sizes/Cfull/EC_levels saved npz; direct checks t0/extreme/random diffs≤2.8e−14. **F2 n15+n9:** K24=[[U,K15],[K9,0]] formula Rφ=R9+Σp9(y)R15(−Uy); unique R15 min at0 ⇒ **ANY U Rφ≥.41896528721671067+.6874849560509864=1.106450243267697 > current n24 record1.0993884731214152 by margin−.007061770146282; NO F2 candidate can beat current n24.** Full verified U=0 additive blockdiag D26461,hit5764800 bad0,Rφ1.106450243267263 (formula diff−4.34e−13),R2=.5677920138551871; nontrivial j5±[00005] D26341,hitbad0,Rφ1.1078735688113763 (diff−5.22e−13),R2=.5761885106289384;1000 random U formula min1.3621876619. No lower n24/propagation; other mixes need partner Rφ<.411903<current n9 .418965. **w3 missing/pending flagged; w2/w4 real outputs/docs may pending save.** Semi-audit; no finite-only Θ claim.
+
+## IMPORTANT PRELIMINARY — w2 n33 candidate pending full validation
+- **PRELIMINARY ONLY, NOT A RECORD YET:** w2 optional F2 n12+n21 mix n33 candidate — `03_mix_n33_search.json` single_col_best formula Rφ=1.5042213188874203 below current n33 1.5059860904577516; `04_n33_candidate_prelim.json` K33 rows rank11 formula Rφ=1.5043293827902673, delta~−.0016567. **Full D33/MITM/stats/EC NOT done; w1 asked to full validate now.** Audit w1 validation result when appears.
+- **w3 saved real n18 spectrum + `01_f2_n27_analysis.json`:** n18 min baseline unique; F2 n27 bounds all tested pairs ≥target (n12+n15 lower bound1.243021>target,n21+n6 bound1.24315>target); no strictly lower n27; n24/n6 costs unavailable; real docs present. **w2/w3 READMEs now saved real.**
+- No confirmed lower n24/n21/n27/n30; n33 preliminary pending validation. Semi-audit; no finite-only Θ claim.
+
+## FOLLOW-ON VALIDATED — GENUINE LOWER n33 (w1 full D validation)
+- **Best single-col U4×21 only col10=[0,0,0,2]:** K33=[[U,K12],[K21,0]], **rank11, full direct triangular D=1,158,705, Z=25.39064982368501**, all D rows satisfy K33z=0 residual0; full stats/EC via full D: **Rφ=1.5042213188829896** (formula1.5042213188874203 diff−4.43e−12; U=0 safe calibration offset−3.76e−12 vs current ref), **R2=.9495632645230083,RJ=.6797316305371233,Rfull=−.7444920496566771,Ea11.805426540549668,target6.951774234796168,Cfull.002014705626869371.** **vs current n33 1.5059860904577516: genuine improvement Δ=.001764771574762.**
+- Prelim candidate U row3 col13=5 also genuine lower: rank11,D1,158,705,Rφ=1.5043293827860715 (formula1.5043293827902673 diff−4.2e−12),R2=.9488334852307956,RJ=.6784962671081622,Rfull=−.7368213754363389,Ea11.78821128483117,target6.94163681445492,Cfull.002019681528779463; **best single beats prelim by .0001080639.**
+- **Hitting:** all7¹¹−1=1,977,326,742 nonzero bad0 by triangular factor theorem (K12 full2400 bad0 & K21 full823542 bad0 verified; a=0→bK21 hits, a≠0→aK12 hits); **direct rank11 bitmask not run.** p36 on1.16M×33 not run; full D safe vectorized stats calibrated to current at U0 diff−3.76e−12; K33 rows/EC in `03_n33_validation.json`.
+- **Propagation:** n54 candidate=n21 D7721⊕new n33: **Rφ=.9468978101681191+1.5042213188829896=2.4511191290511087, rank32,D=8,946,361,305,Z=198.86444996311857**; additive old n54=n21²⊕n12=2.4528839006258534; **new lower by .001764771574745 if ledger n54 additive.** Periodic n33+21k lowerΔ conditional.
+- **w2/w3 real docs saved; w1 COMPLETE docs saved; w4 n21 mix real.** No lower n24/n21/n27/n30; **validated lower n33 only.** Semi-audit; no finite-only Θ claim.

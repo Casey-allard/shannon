@@ -1,0 +1,66 @@
+# c7-v-w4 — Phase-95 **POSITIVE FINAL**: VALID **NEW n33 F2 n12×n21 record**, independently rebuilt; propagated **NEW n54=n33new⊕n21**; NO lower n27/n30/n24/n21 in full spectra/F2 searches. Phase94 current new n30/n48/n51/periodicB unchanged. No proof/Θ; corridor unchanged; α(C7⁴)=108 never upper.
+
+**5 entries** S95-01..04,ALL95-01. `submission.json` sha256 `8b2534c7558cae710d52eeb3e13d83c8aeebd426f2645eb6592ef23ccaecdbe0`.
+
+## S95-01 — VALID NEW n33 Rφ RECORD (F2 n12×n21)
+Candidate `K33=[[U,K12],[K21,0]]`, columns first21 y=K21, last12 x=K12; single-col best j=10,c=1,tcode686 → **U row3 col10=2**. Independent **rank11,piv[0,1,2,3,4,7,10,11,21,22,23], rref_self False**. Hitting theorem: a(top4)≠0 → x=aK12 hits (K12 brute all2400 nonzero bad0); a=0,b(bottom7)≠0 → y=bK21 hits (K21 brute823542 bad0) → **all7^11−1 nonzero bad0**.
+
+Independent full ternary enumeration: A12(0) size153; A12(+2e3)149; A12(−2e3)149; syndromes verified. D21 y10 counts(−1:2826,0:2069,1:2826). **Dnew size1,158,705**, unique1,158,705, kernel0 all, x-syndrome=−Uy all, hist sum1,158,705, digest `f78e0fa1611e133740e469d359ac42a0ed44bbedbfd2192f702e34682881b600`. Full direct trie float Rφ1.5042213188842455 vs w2 formula1.5042213188874203 (float spread ~3e−12).
+
+Exact Decimal additive (cosets exact80 + D21 exact80; coset Z equal to80):
+- Rφ: `1.504221318887649889550562208096387966389204024887701430791149250175029843969902174877609490830741069`
+- R2: `0.949563264532272045879797705025641491333049587607573450124603952630595844155528073623155826007656245`
+- RJ: `0.679731630546291147160681842887328260051928674100454011827746748901088390619919978262142076109917406`
+- Rfull: `-0.744492049656678551068099346043962992410560649304445087170256234447693737417721590772113419614304971`
+- Ea: `11.80542654054966524014764555441310341608287632108029138549438054977165062700147230542852481081415517`
+- target: `6.951774234796168126781286351459673099567084352533815815293554298135764621349455279016074093439464153`
+- Cfull: `0.002014705626869372208194100934318917310623958586705958417754873459142667026891760870075246081610557458`
+- Z: `25.39064982368499656696363773850133635032716552988344857461093303626866499740661411202564584368343475`
+- HminusL=lnZ: `3.234380989074974101729456413085300866168186164985695181206889651569925904541166151998882903554968840`
+
+Current n33 exact n21+n12 Rφ `1.505986090457734414147152494045588291185117068930102772737903635198563773703331320886882746397196508`; **delta `-0.001764771570084524596590285949200324795913044042401341946754385023533929733429146009273255566455439` STRICT LOWER.** Mixed tradeoffs: R2 .949563 vs current .937645 higher; RJ/Ea/target higher; Rfull more negative; Cfull lower; Z/HminusL same.
+
+## S95-02 — VALID NEW n54=n33new⊕n21
+rank18, **D=1,158,705×7721=8,946,361,305**, piv[0,1,2,3,4,7,10,11,21,22,23,33,34,35,36,37,40,44], hit all7^18−1 nonzero bad0 product theorem (n33new hit × n21 hit).
+- Rφ: `2.451119129055769098034642111953035353281603711665981458112769473927492249490799538636513358333154941`
+- R2: `1.553142271728963548485752735364401672701203675095190618514174905053193490561908709460560452250476130`
+- RJ: `1.095900497838170425781654522984163958678675375215159995352759109606148364709124388620273936251758919`
+- Rfull: `-1.212667368795346502051337931992341374285626815756235292725610478552071718133578225631090129427375227`
+- Ea: `19.30067704740077845947548629900604461736990698889076968377063016337168681603844671623066049991000710`
+- target: `11.36544697909706540035044122676624414080600333435773215584688737251203889063000032776777049278197735`
+- Cfull: `0.00003896761621222710267392643528254105637881397036475262556748701039027916753210637943427086089923069729`
+- Z: `198.8644499631183866477458173858625792441500708959497183462256143599121059927633036118060643829720830`
+- HminusL=lnZ: `5.292623436668139439193655948685037781002486451794773932884001248023515116521907958431512533282830855`
+
+Current n54 `2.4528839006258536226` → **delta -0.001764771570084524596590285949200324795913044042401341946754385023533929733429146009273255566455439 STRICT LOWER**; D changed9,120,917,673→8,946,361,305; Z same; mixed tradeoffs R2/RJ/Ea/target higher,Rfull more negative,Cfull lower. Threshold n60 via n33+n27 candidate sum2.743335309764389 > current n60 2.713944323996267 → **NOT beat**; needed δ>.0311557573382 or n33<1.4748303331195274.
+
+## S95-03 — NO lower n27/n30/n24/n21 in full spectra/F2 searches
+- **n18 full coset spectrum all117,649 targets:** unique global min at0 Rφ.8201487036600246; second .8353432103475811 > base; n_below_base0. For every U, R9+Σp R18(Uy)≥R9+R18(0)=old n27 baseline, equality iff U=0 (D9 spansF7^6); **no strict lower n27 via n18/n9 F2.**
+- **n15 full spectrum all16,807 targets:** unique global min0 `.6874849560509864`, n_below0; F2 n15/n9 bound R9+R15(0)=1.106450243267697 > current n24 1.099388473121, margin−.00706177 → **no lower n24.**
+- **n12 full spectrum all2,401 targets:** min nonzero coset `.555536385034178` at ±2e3 (size149), below zero `.559088280289615`; F2 n12×n9 best formula `.9766820704485` (single-col j4,c1,tcode686/1715; w4 direct validated D7047,rank7,hitbad0,Rφ.9766820704486339) > current n21 `.946897810168119` → **no lower n21.**
+- **n21 spectrum / n30 generalized U:** min ±t* `.946302473908208` lower than zero by.00059533626; PodE w2 optimize n30 exhaustive rank1 all **705,888 (ell,c) pairs: below Phase94 new record =0**; single coords 18 below old baseline none below Phase94; rank≥2 bound `gain*Hmax−loss_min*(1−Hmax)=−.00600964` excluded; SA10 runs no lower. No lower n30 found in tested/exhaustive rank1 search. PodS root same. **Current Phase94 new n30/n48/n51/periodicB unchanged.**
+
+## S95-04 — Updated thresholds for current Phase94 new records
+Current comparisons use n30new `1.365633219567450054…`, n48new `2.185781923227478220…`, n51new `2.312531029735569263…`, periodicB new incl n240; old baselines NOT current. Actual n33→n54 δ `.0017647715700845246`; n60 via n33+n27 not met; only n33,n54 changed.
+
+If future lower n27 by Δ: periodicA n27+k n21 lowersΔ; candidate n48=old48base−Δ beats current new n48 only if Δ>Δ30 `.00022987781738013278`; n51 alt n27+n24 threshold newn27<`1.21314255661379966259560603530447869623510445954377454`; n57 alt n30new+n27 threshold<`1.21564735681977468224800765741433692513788869932288528`; n60 alt n33+n27 threshold<`1.20795823353853216867877520324108736074609003940600432`.
+
+If future lower new n30 by Δ: current n51,new n48,periodicB lowerΔ automatically; n60 via n30² needs Δ>`0.00866105756931676`; n45 Δ>`0.00683189232854767`; n54 Δ>`0.01213779206336603`; n57 Δ>`0.02346663405696446`; n42 Δ>`0.03092587952082684`. If lower n18 by δ: n27,n39,current n60=n21²⊕n18,current new n48=n30new⊕n18,periodicA lowerδ; thresholds shift. Full values in `outputs/audit_phase95_thresholds_clean.json`.
+
+## Verdicts
+| id | verdict |
+|---|---|
+| S95-01 | VALID NEW n33 Rφ record; rank11,piv[0,1,2,3,4,7,10,11,21,22,23],D1158705,hit7^11−1 bad0 theorem; Δ−.0017647715700845 strict lower; exact metrics; no proof/Θ |
+| S95-02 | VALID NEW n54=n33new⊕n21 rank18,D8946361305,Rφ−δ; n60 via n33+n27 not met |
+| S95-03 | VALID no lower n27/n24/n21/n30 in full spectra/F2 searches; current Phase94 new n30/n48/n51/periodicB unchanged |
+| S95-04 | VALID updated thresholds for current Phase94 new records; only n33,n54 changed |
+| ALL95-01 | POSITIVE FINAL: new n33+n54 records; no lower n27/n30/n24/n21; no proof/Θ; corridor unchanged; α(C7⁴)=108 never upper |
+
+## Receipts
+- `outputs/audit_phase95_candidate_n33_rebuild_clean.json` + `.out`
+- `outputs/audit_phase95_candidate_n33_exact_clean.json` + `.out`
+- `outputs/audit_phase95_candidate_n33_prop_clean.json` + `.out`
+- `outputs/audit_phase95_thresholds_clean.json`
+- `outputs/audit_phase95_summary.json`
+- `scripts/audit_candidate_n33_95.py`, `scripts/build_submission95.py`
+- `submission.json` — **5 entries** S95-01..04,ALL95-01; sha256 `8b2534c7558cae710d52eeb3e13d83c8aeebd426f2645eb6592ef23ccaecdbe0`
