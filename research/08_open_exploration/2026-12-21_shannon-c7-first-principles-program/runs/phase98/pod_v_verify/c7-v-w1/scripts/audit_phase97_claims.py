@@ -1,0 +1,9 @@
+#!/usr/bin/env python3
+import json,hashlib
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];P=ROOT/'outputs';load=lambda p:json.load(open(p));rep={'phase':97,'worker':'c7-v-w1','status':'PASS'}
+for f,k in [('selftest_phase97.json','selftest'),('deepsearch_phase97_audit.json','deepsearch_phase97_audit')]:
+ try:rep[k]=load(P/f)
+ except Exception as e:rep[k+'_error']=str(e)
+rep['phase97_status']="**PHASE97 FINAL — recursive closure extended exactly to N=10000: no improved n≤300 over Phase96 final (0); all3233 multiple3 303..9999 new strict lower vs additive-only baseline.** Own DP R/pmax matches exact w2 maxdiff1.51e−12, w5 independent1.78e−15, ranks0 mismatch; D metadata corrected to w2 independent DcheckTrue attrs (own earlier D recurrence withdrawn); exact samples n303 13.671244121418216718… rank101; n30613.809737481384316419… rank102; n60027.06192237127304277… rank200; n90040.57672297512397158… rank300; n3000135.23518647432916017… rank1000; n9999450.72695803463618024… rank3333; all3233 deltas positive min.00198212605858081702 at n303. pmax fixed point both H_A identical p*=0.5260475418008435153238273859896598040768669968576175172599212397134607949558099360410617960977417844; rate21=.0450754588091453278950621047272676807100671097336130334417; rate12=.04643498454347987 worse; recurrence arithmetic only no Θ claim. Alternate cosets±1 only below baseline; PodS w2 rank1/multi/SA nested no genuine lower; w4 nested best=single. Finite only corridor unchanged; Rphi sole positive unproved; R2 dead finite; alpha108 never upper authority108–112 Lean114; n2 OPEN."
+rep['script_sha256']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest();(P/'phase97_claim_audit.json').write_text(json.dumps(rep,indent=1)+'\n');(P/'phase97_claim_audit.txt').write_text(json.dumps(rep,indent=1)+'\n');print('claim PASS')

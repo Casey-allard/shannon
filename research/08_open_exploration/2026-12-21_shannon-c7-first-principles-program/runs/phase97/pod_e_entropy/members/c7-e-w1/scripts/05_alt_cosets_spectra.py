@@ -31,7 +31,7 @@ def main():
             outs=sorted(outside,key=lambda i:R[i])
             rec["outside_span_min"]=[dict(code=int(i),loss=float(R[i]-R0),vec=L.code_to_vec(int(i),rA).tolist()) for i in outs[:10]]
             rec["loss_min_outside_span"]=float(R[outs[0]]-R0)
-            rec["delta"]=float(R[span[enc(t)]]-R0)*-1.0
+            rec["delta"]=float(R0-R[enc(t)])
         res[str(n)]=rec
         print("n",n,"R0",R0,"below",len(below),"losss_min",rec["loss_min"],
               "outside_span_min",rec.get("loss_min_outside_span"),flush=True)
