@@ -1,4 +1,4 @@
-# PHASE 65 RESULTS - Global rank5 hitting K<=F7^15 search from n12 D153⊕line: NO improvement below baseline Rphi .7115789432432673 or<=0; w1 ~2000 exact evals+6400 order evals; w5 FINAL docs present PASS/candidates no bad claims; w2 baseline only
+# PHASE 65 RESULTS - Global rank5 hitting K<=F7^15 search from n12 D153⊕line: NO improvement below baseline Rphi .7115789432432673 or<=0; w1 ~2000 exact evals+6400 order evals; w5 FINAL docs present PASS/candidates no bad claims; w2 final present
 
 **Phase 65, task-254, timeline tree-6be26c8968d658d3.** Corridor unchanged; EOH out of scope.
 
