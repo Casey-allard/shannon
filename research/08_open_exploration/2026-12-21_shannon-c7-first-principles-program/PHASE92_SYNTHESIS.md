@@ -20,14 +20,16 @@ Secondary R2-optimal and RJ-optimal orders lower R2/RJ substantially
 
 ## n21 order DP: exact tie, not lower
 
-Pod E w2 closed-lattice DP (108,506 closed states, 1,391,517 edges)
-found a candidate whose initial printed value was affected by an
-approximate target; corrected target gives:
+Pod E w2 ran both a closed-lattice DP (108,506 closed states, 1,391,517
+edges) and a full 2^21-subset DP cross-check; both give the baseline as
+global optimum, with **311,351,040 optimal coordinate permutations**.
+An initial printed candidate was affected by an approximate target;
+corrected target gives:
 opt total `5.3605705544690299` vs identity `5.3605705544690307`, a
 rounding-level difference.  Independent direct full evaluations by
 Pod V w1/w2/w4/w5 give order vs identity ±8.9e−16, and Decimal230
 strings identical through 230 digits (raw guard-digit difference
-−6e−229, sign varies with precision).  This is an **exact tie**, not a
+−6e−229, sign varies with precision).  This is an **exact tie with the baseline global optimum**, not a
 new n21 record; do not accept a sub-ulp Decimal sign as improvement.
 Pod S full n21 order DP did not complete/publish a verified result;
 heuristic search found no lower.

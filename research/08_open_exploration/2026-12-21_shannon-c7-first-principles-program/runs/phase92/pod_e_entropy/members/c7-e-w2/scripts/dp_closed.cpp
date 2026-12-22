@@ -14,6 +14,7 @@
 // Build: clang++ -O3 -std=c++17 -pthread dp_closed.cpp -o dp_closed
 #include <atomic>
 #include <chrono>
+#include <climits>
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
@@ -27,7 +28,10 @@
 #include <vector>
 using namespace std;
 
-static const int N = 21;
+#ifndef NVAL
+#define NVAL 21
+#endif
+static const int N = NVAL;
 static const double PI = 3.14159265358979323846264338327950288;
 static int M;
 static vector<uint8_t> DIG;      // M*N digits 0,1,2 (= value+1)
@@ -443,6 +447,7 @@ int main(int argc, char** argv) {
         bwd[s] = best;
     }
     double optTot = dist[fullId];
+    double minNonTightSlack = 0.0;
     const int NT = 12;
     long long stTight[NT] = {0}, edTight[NT] = {0};
     double thr[NT] = {0.0, 1e-15, 1e-14, 1e-13, 1e-12, 1e-11, 1e-10, 1e-9, 1e-8, 1e-7, 1e-6, 1e-5};
@@ -465,7 +470,8 @@ int main(int argc, char** argv) {
     for (int k = 1; k < NT; ++k) fprintf(stderr, " %lld", edTight[k]);
     fprintf(stderr, "\n[slack] dumped edges <=1e-7: %zu\n", tightEdgeIdx.size());
     {
-        ofstream tf("outputs/tight_edges.txt");
+        string tag = (N == 21) ? string("") : ("_n" + to_string(N));
+        ofstream tf("outputs/tight_edges" + tag + ".txt");
         tf.precision(17);
         tf << "# state_id mask coord target_id target_mask cost fwd bwd slack\n";
         for (uint32_t e : tightEdgeIdx) {
@@ -481,7 +487,7 @@ int main(int argc, char** argv) {
                << (dist[s] + edgeCost[e] + bwd[t] - optTot) << "\n";
         }
         tf.close();
-        ofstream sf("outputs/tight_states.txt");
+        ofstream sf("outputs/tight_states" + tag + ".txt");
         sf.precision(17);
         sf << "# state_id mask fwd bwd slack\n";
         for (int s = 0; s < NS; ++s) {
@@ -505,6 +511,58 @@ int main(int argc, char** argv) {
     }
     fprintf(stderr, "[ties] approx number of closed chains within 1e-14 of dp distance at full: %llu\n",
             ways[fullId]);
+    // minimum slack among non-tight edges
+    {
+        double minSlack = INF;
+        int bs = -1, bj = -1;
+        for (int s = 0; s < NS; ++s)
+            for (uint32_t e = off[s]; e < off[s + 1]; ++e) {
+                int t = (int)edgeTarget[e];
+                double es = dist[s] + edgeCost[e] + bwd[t] - optTot;
+                if (es > 1e-12 && es < minSlack) { minSlack = es; bs = s; bj = edgeCoord[e]; }
+            }
+        fprintf(stderr, "[slack] minimum slack among non-tight edges = %.17g (state %d mask %u coord %d)\n",
+                minSlack, bs, bs >= 0 ? masks[bs] : 0u, bj);
+        minNonTightSlack = minSlack;
+    }
+
+    // ---------- full 2^21 Boolean-lattice subset DP using the exact edge oracle ----------
+    vector<double> costTable((size_t)NS * N, INF);
+    for (int s = 0; s < NS; ++s)
+        for (uint32_t e = off[s]; e < off[s + 1]; ++e)
+            costTable[(size_t)s * N + edgeCoord[e]] = edgeCost[e];
+    vector<int32_t> cid(NM);
+    for (uint32_t S = 0; S < NM; ++S) cid[S] = id[Cl[S]];
+    vector<double> df(NM, INF);
+    vector<unsigned long long> wf(NM, 0);
+    df[0] = 0.0;
+    wf[0] = 1;
+    const double TOL = 1e-11;
+    for (uint32_t S = 0; S < NM; ++S) {
+        double ds = df[S];
+        if (ds >= INF) continue;
+        int s = cid[S];
+        uint32_t T = Cl[S];
+        uint32_t rem = FULL & ~S;
+        while (rem) {
+            int j = __builtin_ctz(rem);
+            rem &= rem - 1;
+            double c = (T & (1u << j)) ? 0.0 : costTable[(size_t)s * N + j];
+            uint32_t nv = S | (1u << j);
+            double nd = ds + c;
+            if (nd < df[nv] - TOL) {
+                df[nv] = nd;
+                wf[nv] = wf[S];
+            } else if (fabs(nd - df[nv]) <= TOL) {
+                if (wf[nv] > ULLONG_MAX - wf[S]) wf[nv] = ULLONG_MAX;
+                else wf[nv] += wf[S];
+            }
+        }
+    }
+    long long full_opt_match = 0;
+    fprintf(stderr, "[full] 2^21 subset DP opt total=%.17g Rphi=%.17g (closed diff=%.3g) ; optimal orders count=%llu\n",
+            df[FULL], df[FULL] - TARGET, df[FULL] - dist[fullId], wf[FULL]);
+    fprintf(stderr, "[full] optimal coordinate permutations counted (tol 1e-11): %llu\n", wf[FULL]);
 
     // ---------- reconstruct coordinate order ----------
     vector<pair<int, int>> path; // (source state, coord)
@@ -560,6 +618,10 @@ int main(int argc, char** argv) {
     out << "  \"dpopt_minus_identity_total\": " << (dist[fullId] - idTotal) << ",\n";
     out << "  \"tight_states_1e-11\": " << stTight[5] << ",\n";
     out << "  \"tight_edges_1e-11\": " << edTight[5] << ",\n";
+    out << "  \"min_non_tight_slack\": " << minNonTightSlack << ",\n";
+    out << "  \"full_subset_dp_opt_total\": " << df[FULL] << ",\n";
+    out << "  \"full_subset_dp_opt_Rphi\": " << (df[FULL] - TARGET) << ",\n";
+    out << "  \"full_subset_dp_optimal_permutation_count\": " << wf[FULL] << ",\n";
     out << "  \"opt_order\": [";
     for (int i = 0; i < N; ++i) out << (i ? ", " : "") << order[i];
     out << "],\n";

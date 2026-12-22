@@ -190,14 +190,28 @@ def main():
         sel = pc == k
         if sel.any():
             print("  popcount %2d: distinct %6d pairs %9d" % (k, int(sel.sum()), int(cnts[sel].sum())))
-    # save agreement masks and D for C++ use
+    # closure transform over all 2^21 subsets -> closed sets (used by 03_extra_checks)
+    full = (1 << n) - 1
+    f = np.full(1 << n, full, dtype=np.uint32)
+    u = np.unique(Agrs)
+    f[u] = u
+    idx = np.arange(1 << n, dtype=np.uint32)
+    for b in range(n):
+        step = 1 << b
+        f[idx[((idx >> b) & 1) == 0]] &= f[idx[((idx >> b) & 1) == 1]]
+    closed = (f == idx)
+    cs = np.nonzero(closed)[0].astype(np.uint32)
+    print("closed sets:", len(cs), "t", time.time()-t0)
+    # save D and closed sets for C++/checks (regenerable, no huge intermediates)
     np.save(os.path.join(OUT, "D21.npy"), D)
-    np.save(os.path.join(OUT, "agr_masks_pairs.npy"), Agrs.astype(np.uint32))
-    json.dump({"D_shape": list(D.shape), "weight_hist": hist, "Z": Z, "Ea": Ea,
-               "target": target, "R_phi": Rphi, "R2": R2, "RJ": RJ,
-               "nodes_identity": nodes.tolist(),
-               "distinct_agreement_masks": len(uniq_agr),
-               "seconds": time.time()-t0}, open(os.path.join(OUT, "01_explore.json"), "w"), indent=1)
+    np.save(os.path.join(OUT, "closed_sets.npy"), cs)
+    with open(os.path.join(OUT, "01_explore.json"), "w") as fh:
+        json.dump({"D_shape": list(D.shape), "weight_hist": hist, "Z": Z, "Ea": Ea,
+                   "target": target, "R_phi": Rphi, "R2": R2, "RJ": RJ,
+                   "nodes_identity": nodes.tolist(),
+                   "distinct_agreement_masks": len(uniq_agr),
+                   "closed_sets": int(len(cs)),
+                   "seconds": time.time()-t0}, fh, indent=1)
 
 if __name__ == "__main__":
     main()

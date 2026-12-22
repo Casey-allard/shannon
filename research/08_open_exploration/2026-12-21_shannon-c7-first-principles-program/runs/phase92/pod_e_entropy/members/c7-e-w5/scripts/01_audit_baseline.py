@@ -266,8 +266,10 @@ def main():
     s_ic = fmt(td_ic["R_phi"])
     chk("independent_decimal_dict_R_phi_matches_correct_brief_prefix_145digits",
         s_ic.startswith(P92.CLAIMS["R_phi_decimal_prefix"][:len("0.") + P92.BRIEF_DECIMAL_PREFIX_CORRECT_LEN]))
-    chk("independent_decimal_dict_R_phi_matches_w3_Decimal220_prefix155",
-        s_ic[:len("0.") + 155] == P92.W3_DECIMAL220_RPHI[:len("0.") + 155])
+    # independent dict evaluator runs at prec=120, so compare its reliable
+    # 115 fractional digits (not 155) with the w3 Decimal220 reference.
+    chk("independent_decimal_dict_R_phi_matches_w3_Decimal220_prefix115",
+        s_ic[:len("0.") + 115] == P92.W3_DECIMAL220_RPHI[:len("0.") + 115])
     print(f"[independent Decimal dict evaluator] R_phi={fmt(td_ic['R_phi'])[:95]} "
           f"({time.time()-t:.2f}s)", flush=True)
 

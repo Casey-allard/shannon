@@ -192,6 +192,12 @@ def walk_json(obj, path, who, file, found_orders, found_matrices, inherited=None
     elif isinstance(obj, list):
         for i, v in enumerate(obj):
             loc = (path + "." if path else "") + str(i)
+            if isinstance(v, list) or isinstance(v, str):
+                o = as_order(v) if isinstance(v, list) else parse_order_text(v)
+                if o is not None:
+                    found_orders.append({"who": who, "file": file, "locator": loc,
+                                         "key": str(path).split(".")[-1],
+                                         "order": o, "reported": {}})
             walk_json(v, loc, who, file, found_orders, found_matrices, inherited)
 
 
@@ -451,6 +457,8 @@ def main():
 
     order_results = []
     n_dec = 0
+    # first pass: float-evaluate every distinct order; prioritize strictly lower
+    prelim = []
     for key, g in sorted(ogroups.items(), key=lambda kv: kv[0]):
         order = g["order"]
         tf = L.trie_float(Dbase, order=np.array(order, dtype=np.int64))
@@ -466,13 +474,19 @@ def main():
                            for rep in g["reported"]
                            for kk, vv in rep.items()
                            if kk in ("improved", "new_best", "strictly_lower"))
+        must_dec = (tf["R_phi"] < base_float - 1e-10 or
+                    (min_rep is not None and min_rep < base_float - 1e-10) or
+                    marked_lower)
+        prelim.append((key, g, tf, min_rep, marked_lower, must_dec))
+    prelim.sort(key=lambda x: (not x[5], x[2]["R_phi"]))
+    for key, g, tf, min_rep, marked_lower, must_dec in prelim:
+        order = g["order"]
         interesting = (tf["R_phi"] <= base_float + args.near_band or
                        (min_rep is not None and min_rep <= base_float + args.near_band) or
                        marked_lower)
         dec = None
         dec_prec = None
-        decimals_tried = []
-        if interesting and n_dec < args.max_dec:
+        if (interesting and n_dec < args.max_dec) or (must_dec and n_dec < max(args.max_dec, 100)):
             for prec in (120,):
                 ck = order_dec_key(order, prec)
                 dec = cache.get(ck)
