@@ -17,6 +17,7 @@
 #include <cstring>
 #include <algorithm>
 #include <fstream>
+#include <iomanip>
 #include <functional>
 #include <numeric>
 #include <random>
@@ -327,6 +328,7 @@ int main(int argc, char** argv) {
         }
     }
     std::ofstream of(outpath);
+    of << std::setprecision(17);
     of << "{\n";
     of << " \"n\": " << n << ", \"m\": " << D.m << ", \"seed\": " << seed << ", \"steps_total\": " << steps << ",\n";
     of << " \"n_evals\": " << nev << ",\n";

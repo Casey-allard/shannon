@@ -173,7 +173,7 @@ def main():
     lines.append("**Member:** c7-e-w3. **Scope:** independent verification of n27 = n21(D7721) ⊕ n6(D11) identity; "
                  "D27 structure/order theory; exact factor-order DP; candidate orders for n33 = n21 ⊕ n12(D153) and "
                  "n36 = n21 ⊕ n15(D563). **Verdict:** no order R_phi improvement; no new record; corridor unchanged.\n")
-    lines.append("## 1. n27 independent verification (49/49 checks PASS)\n")
+    lines.append("\n## 1. n27 independent verification (49/49 checks PASS)\n\n")
     lines.append("| item | result |\n|---|---|\n"
                  "| K27 rank / pivots | 9 / `[0,1,2,3,4,7,11,21,22]` (block diag K21 rank7 piv `[0,1,2,3,4,7,11]`, K6 rank2 piv `[0,1]`) |\n"
                  "| hitting bad | 0, direct brute over all 7^9−1 = **40,353,606** nonzero coefficient vectors |\n"
@@ -200,7 +200,7 @@ def main():
                  "~80-digit working precision. It matches our exact value through 76 decimal places; its final "
                  "3 digits differ by `8.18e-78`. Our value agrees with the Phase79 w1/w2 109-digit record to "
                  "91 decimal places. The float `1.2437452145094772` is correct.\n")
-    lines.append("\n## 2. Order theory (D27 = D21 × D6)\n")
+    lines.append("\n## 2. Order theory (D27 = D21 × D6)\n\n")
     lines.append(theory["theorem"] + "\n")
     lines.append("\nProof sketch: for product law p(a,b)=pA(a)pB(b), conditional on a prefix the next coordinate's "
                  "law is the factor's own conditional law at its induced depth (the other factor's revealed "
@@ -215,22 +215,21 @@ def main():
                   theory["max_abs_diff_full_D27_vs_factor_sum"]["R2"],
                   theory["max_abs_diff_full_D27_vs_factor_sum"]["R_J"],
                   theory["max_abs_diff_full_D27_vs_factor_sum"]["R_full"]))
-    lines.append("\n## 3. Exact factor-order DP (all n! orders via Boolean-lattice shortest path)\n")
+    lines.append("\n## 3. Exact factor-order DP (all n! orders via Boolean-lattice shortest path)\n\n")
     lines.append("Cost of reading coordinate j after set S depends only on S; DP states 2^n. Independent of peers.\n")
     lines.append("\n| factor | D | identity exact R_phi | exact global min R_phi order | min value | ties |\n|---|---:|---|---|---|\n")
-    for name, vv in ties.items():
-        pass
     for name, nstate in (("n6", 64), ("n12", 4096), ("n15", 32768)):
         ex = ties[name]["identity"]
         dpn = dp[name]
         lines.append("| %s | %d | `%s...` | `%s` | `%s...` | identity is a global min; alternative DP order exact tie%s |\n" % (
             name, dpn["D"], ex["R_phi"][:34], dpn["opt_phi"]["order"], ex["R_phi"][:34],
             (", R_J differs" if name == "n12" else "")))
-    lines.append("\nExact tie details: n12 alternative `[0,1,8,3,4,11,10,9,7,6,5,2]` gives exactly the same R_phi "
+    lines.append("\nExact tie details (computed with Decimal80): n12 alternative `[0,1,8,3,4,11,10,9,7,6,5,2]` gives exactly the same R_phi "
                  "and R2 but R_J +0.0008256786524118736; n15 alternative `[0,1,2,3,4,5,6,14,13,12,11,10,9,8,7]` "
-                 "gives exactly the same R_phi, R2 and R_J. n6 has 96 exact R_phi ties (global min identity value "
-                 "0.2968474043413580240593…; 720 orders also exhaustively checked in float).\n")
-    lines.append("\n## 4. Fresh C++ search (independent evaluator, validated vs numpy to ≤1.9e-13)\n")
+                 "gives exactly the same R_phi, R2 and R_J. Our own exhaustive 720-order float check of n6 found the "
+                 "global min at identity (10 distinct R_phi values); peer w1 relay additionally reports 96 exact ties "
+                 "in Decimal.\n")
+    lines.append("\n## 4. Fresh C++ search (independent evaluator, validated vs numpy ≤1.7e-12 on Rphi/R2/RJ)\n\n")
     lines.append("Exhaustive single-move families from identity (adjacent swaps, all transpositions, all insertions, "
                  "all reversals, adjacent block swaps of lengths 1–2) plus 8-chain SA/ILS and greedy polish:\n")
     lines.append("\n| factor | evals | identity Rphi (C++) | best Rphi (C++) | best−identity | exact Decimal check of best |\n|---|---:|---|---|---|---|\n")
@@ -238,8 +237,8 @@ def main():
         s = searches[name]
         exnote = ""
         if name == "n21":
-            exnote = "R_phi diff exactly 0 (80-digit Decimal); R2 +%.3g, RJ +%.3g" % (
-                float(ties["n21"]["search_best_order"]["dR2"]), float(ties["n21"]["search_best_order"]["dR_J"]))
+            exnote = "R_phi diff exactly 0 (Decimal80); R2 +%s, RJ +%s" % (
+                ties["n21"]["search_best_order"]["dR2"][:18], ties["n21"]["search_best_order"]["dR_J"][:18])
         else:
             exnote = "identity; exact DP global min"
         lines.append("| %s | %d | %.15f | %.15f | %+.2e | %s |\n" % (
@@ -249,7 +248,7 @@ def main():
                  "n21 best SA order `%s` is an exact R_phi tie (0 to 45 decimals) with R2/RJ slightly worse. "
                  "The n21 positions 9↔11 swap is also an exact R_phi tie (R2 −0.0003564489868809, RJ +0.0015883446340).\n" %
                  str(ties["n21"]["search_best_order"]["order"]))
-    lines.append("\n## 5. n33 and n36 full-D candidate orders\n")
+    lines.append("\n## 5. n33 and n36 full-D candidate orders\n\n")
     lines.append("Identity exact additive R_phi: n33 `%s...`, n36 `%s...`.\n" % (
         exact["n33_Rphi_exact"][:80], exact["n36_Rphi_exact"][:80]))
     for key in ("n33", "n36"):
@@ -268,7 +267,7 @@ def main():
                  "different internal orders worsen R_phi. Since n12/n15 have exact global R_phi-optimal identity "
                  "orders and the n21 relative order is the only remaining degree of freedom (fresh 41,576-eval "
                  "search: no improvement), no order R_phi improvement was found for n33/n36 either.\n")
-    lines.append("\n## 6. Files\n")
+    lines.append("\n## 6. Files\n\n")
     lines.append("- scripts/00_lib.py — independent library (algebra, kernels, MITM, trie float64/Decimal)\n"
                  "- scripts/01_verify_n27.py → outputs/01_verify_n27.json\n"
                  "- scripts/02_order_dp.py → outputs/02_order_dp.json\n"
