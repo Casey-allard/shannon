@@ -50,7 +50,7 @@ No unconditional Theta bound; EOH out of scope. Natural logs.
 ## 1. Audit / missing
 
 w1 exact D-trie DP/values; w2 5064-plane scan and columns/minima; w3 theory;
-w4 independent 12-plane search/direct sums; w5 PTC audit (status in ROSTER).
+w4 independent 12-plane search/direct sums; w5 PTC report **PASS 3/3**; w5 docs present and independently verified n6 K/K*/H n3 and n9 direct sums R2/Rphi, H−L `.882103906111`, audited w2 5064 and w4 12 results; no R2/Rphi≤0.
 Missing: `R2≥c n` or `R_phi≥c n` or true H−L gap; or find R2/Rphi≤0 hitting
 crystal (none in 5064 n9 + n6 4228). R_J/R_full positivity already refuted
 on P6/n9; only R2/Rphi live. No invalid support-E L used; no unconditional

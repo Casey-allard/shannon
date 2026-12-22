@@ -61,8 +61,7 @@ refuted as uniform targets; R2/Rphi unrefuted.
 Missing: `R2≥c n` or `R_phi≥c n` or true H−L gap; or find R2/Rphi≤0 hitting
 crystal (none in 5064 n9 + n6 4228 + w3 24 indecomposable + w4 12). No invalid
 support-E L used; no unconditional Theta bound. w1 D-trie; w2 5064 scan; w3
-theory/PG covering/24 indecomp; w4 12 random planes; w5 outputs/scripts present
-but README/submission missing at finalization (recorded honestly). If uniform
+theory/PG covering/24 indecomp; w4 12 random planes; **w5 PTC report PASS 3/3**, docs present; w5 independently verified n6 K/K*/H n3 and n9 direct sums R2/Rphi, H−L `.882103906111`, audited w2 5064 and w4 12 results; no R2/Rphi≤0. If uniform
 R2≥c n or Rphi≥c n proved ⇒ H−L≥c n ⇒ TRMI(c/lnθ)>0 ⇒ conditional Θ<θ via
 Phase-7. Global certification unchanged: K1 n=2 `.092765173` gap `.000491897`
 (.52746%); p*, n2 s<1, n4 global OPEN. Corridor unchanged; EOH out of scope.

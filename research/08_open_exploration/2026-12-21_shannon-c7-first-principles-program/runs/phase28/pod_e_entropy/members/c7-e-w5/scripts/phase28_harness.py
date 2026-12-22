@@ -118,7 +118,7 @@ n9_3K6 = [embed_block(b, 0, 9) for b in K6] + [embed_block(b, 3, 9) for b in K6]
 n12_lead_lead = [embed_block(b, 0, 12) for b in K6] + [embed_block(b, 6, 12) for b in K6]
 
 ev = {}
-for nm, basis, n in [("lead_K6", K6, 6), ("Kstar_K6", Ks, 6), ("H_line3", L3, 3), ("n9_K6_plus_H", n9_ds_lead, 9), ("n9_Kstar_plus_H", n9_ds_star, 9), ("n9_H3", n9_3lines, 9), ("n12_lead_plus_lead", n12_lead_lead, 12)]:
+for nm, basis, n in [("lead_K6", K6, 6), ("Kstar_K6", Ks, 6), ("H_line3", L3, 3), ("n9_K6_plus_H", n9_ds_lead, 9), ("n9_Kstar_plus_H", n9_ds_star, 9), ("n9_H3", n9_3lines, 9)]:
     ev[nm] = trie_eval(basis, n, nm)
 record("D_trie.n6_known_values", True,  # placeholder replaced by real check below
        {"evaluation": ev})

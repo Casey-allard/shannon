@@ -19,8 +19,7 @@ No unconditional Theta bound; EOH out of scope.
 4. w4 12 independent random 3D hitting planes: R2 .135556655–.529991174, Rphi
    .451954401–.760472522, all positive; Rfull negative11/12. w3 120000 trials
    found 24 indecomposable hitting K, min R2 .154401/min Rphi .470683, PG(2,7)
-   covering theory; no violations. w5 docs missing at final (outputs/scripts
-   present; recorded honestly).
+   covering theory; no violations. w5 PTC report **PASS 3/3**, docs present; independently verified direct sums/H−L, audited w2/w4; no R2/Rphi≤0.
 5. Synthesized `PHASE28_RESULTS.md/json`, `BLOCKER.md`, `LEDGER.md`,
    `ROSTER.json`, `POD_REPORT.md/json`, `outputs/lead_phase28_summary.json`.
 

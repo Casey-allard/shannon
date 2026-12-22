@@ -52,7 +52,7 @@ by trie. R2/R_phi positive on all tested n6/n9 crystals; minima now n9 R2
 or `R_phi≥c n` or true H−L gap; R_J/R_full positivity already refuted.
 
 w1 exact D-trie; w2 5064-plane scan; w4 12-plane independent scan/direct sums;
-w3 theory and w5 PTC audit docs status in ROSTER. No invalid support-E L
+w3 theory docs present; **w5 PTC report PASS 3/3**, docs present, independently verified n6/n9 direct sums and H−L `.882103906111`, audited w2/w4 results; no R2/Rphi≤0. No invalid support-E L
 used; no unconditional Theta bound. If uniform R2≥c n or R_phi≥c n proved ⇒
 H−L≥c n ⇒ TRMI(c/lnθ)>0 ⇒ conditional Θ<θ via Phase-7. Global certification
 unchanged: K1 n=2 `.092765173` gap `.000491897` (.52746%); p*, n2 s<1, n4

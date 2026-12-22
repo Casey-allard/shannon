@@ -13,7 +13,7 @@ unconditional Theta bound; EOH out of scope.
 | T1 | **Theory/structure** | 3D hitting K≤F7^9 = 9 column forms ℓ_i∈(F7^3)* cover every nonzero k (some ℓ_i(k)∈{3,4}); K∩D9={0},K⊂A9; uniform K⊥ size7^6=117649 exact P9 u1 minimizer; R2/Rphi via D-trie; R_J/R_full can be negative relaxations only; H−L positive .882103906. R2/Rphi positive all tested n6/n9; n9 min R2 .016867747<n6 .021955432; Rphi n9 min .432682737 (n6 .296847). No R2/Rphi≤0; no proof | **partial/empirical** |
 | M1 | **Missing** | R2≥cn or Rphi≥cn or true H−L gap; or R2/Rphi≤0 hitting crystal (none in 5064 n9 + n6 4228); R_J/R_full positivity already refuted; no invalid support-E L | **open** |
 | C1 | **Conditional chain** | uniform R2≥cn or Rphi≥cn ⇒ H−L≥cn ⇒ TRMI(c/lnθ)>0 ⇒ conditional Θ<θ; no proof/no unconditional Theta bound | **conditional** |
-| A1 | **Audit** | w1 exact D-trie verified; w2 5064 scan columns/minima/any flags; w4 12-plane independent docs present; w3 theory docs pending; w5 PTC docs pending at final (outputs/scripts present); root records honestly | **audit in progress** |
+| A1 | **Audit** | w1 exact D-trie verified; w2 5064 scan columns/minima/any flags; w4 12-plane independent docs present; w3 theory docs present; w5 PTC report PASS3/3 docs present independently verified direct sums/H−L/audited w2/w4 | **audit in progress** |
 
 ## Verdict
 
