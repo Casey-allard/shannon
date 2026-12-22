@@ -251,4 +251,5 @@ What changed in the corridor or in the diagnostic map, and what the next campaig
 - **2026-12-21 23:45 EST (Phase 66)** — New n18 Rphi record .854436835857356 from n15new⊕line (rank6,D1617), beats .855935684631 by .001498849. No new n21/n24. n18² length36 not24. Pod V: 30 entries,0 claims. See `PHASE66_SYNTHESIS.md`.
 - **2026-12-22 00:01 EST (Phase 67)** — Final n15 Rphi .687484956051 (D563,rank5) and n18 .839975619005 (D1689,rank6) from PodE w1 330s search; both verified, still >n9 .429682791149. R2 positive. Pod V: 41 entries,0 claims. See `PHASE67_SYNTHESIS.md`.
 - **2026-12-22 00:10 EST (Phase 68)** — New additive n21 .984332360392 (D6193,rank7) and n24 1.117167747200 (D23083,rank8) from n15 D563; beat .988771071439/1.118176560579. Pod S’s D451/D4961/D18491 results retracted. Pod V: 29 entries,0 claims. See `PHASE68_SYNTHESIS.md`.
+- **2026-12-22 00:30 EST (Phase 70)** — New additive n21 .972639366614 (D6207,rank7) and n24 1.116996108001 (D22759,rank8) from n18 .820148703660; beat .984332360392/1.117167747200. Pod V: 29 entries,0 claims. See `PHASE70_SYNTHESIS.md`.
 

@@ -1,0 +1,9 @@
+# LEDGER (Phase 70) - Pod E, solve-phase70
+
+| ID | Item | Results | Status |
+| :--- | :--- | :--- | :--- |
+| N21 | NEW n21 record | n18 D2069⊕line rank7,piv[0,1,2,3,5,9,18],D6207,bad0/823542,Rphi .9726393666136968,R2 .6022595675936300,RJ .4528014371602049,Rfull−.2848833361462852,H−L2.0582424475931655,Ea7.1240913873057004,target4.1951110180131739,Cfull .0200359387223896,Z7.8321922181610724; beats .9843323603923544 by .0116929937786576; old absolute .9887710714387712 by .0161317048250744. | NEW Rphi record |
+| N24 | NEW n24 record | n18 D2069⊕K6min rank8,piv[0,1,2,3,5,9,18,19],D22759,bad0/5764800,Rphi1.1169961080014525,R2 .6929631464546269,RJ .5174412455217761,Rfull−.3179634361563171,H−L2.3522770829636181,Ea8.1302349818002639,target4.7875913568376651,Cfull .0114515759524865,Z10.5094734419566045; beats1.1171677472001766 by .0001716391987241; old absolute D153²1.1181765605792942 by .0011804525778416. | NEW Rphi record |
+| T1 | tradeoffs/verification | n21 improves Rphi,RJ,Rfull but R2 regresses+.0052693295806394; n24 only Rphi improves, R2 regresses+.0064762107396295,RJ+.0068478308091100,Rfull+.0041559814218983 vs Phase68 record (Rfull still better than older D153² absolute−.0291540755760096); H−L/Z identical; not Pareto all-metric. w1 PASS28/28 wall22.5s full product trie/direct brute bad0/additivity≤2.3e−14; w3 docs independent baseline/theory; w5 overall_pass True all verdicts true outputs docs pending; w2 partial output all_factors_ok True only docs missing. | verified; tradeoffs flagged |
+
+Verdict: NEW VERIFIED n21 Rphi .9726393666136968(D6207,rank7,bad0/823542) and n24 Rphi1.1169961080014525(D22759,rank8,bad0/5764800) from n18 D2069; positive above n9/no≤0; Rphi records with R2 tradeoffs; w1/w3 docs,w5 audit output True docs pending,w2 partial; finite products not global proof; no all-n proof/no unconditional Theta; corridor unchanged; EOH out of scope.
