@@ -32,6 +32,10 @@ def main():
               w2d/"02_n63_min.json",w2d/"03_n63_xblock.json",w2d/"04_scan_j.json",w2d/"08_exact_decimal.json",
               w3d/"02_rphi_dec.json",w3d/"03_n63_exact.json"]:
         if p.exists(): snap[str(p.relative_to(MEM))]={"bytes":p.stat().st_size,"mtime":p.stat().st_mtime}
+    for extra in [MEM/"c7-e-w1"/"README.md",MEM/"c7-e-w1"/"submission.json",MEM/"c7-e-w1"/"submission.md",
+                  MEM/"c7-e-w2"/"README.md",MEM/"c7-e-w2"/"submission.json",MEM/"c7-e-w2"/"submission.md",
+                  MEM/"c7-e-w3"/"README.md",MEM/"c7-e-w3"/"submission.json",MEM/"c7-e-w3"/"submission.md"]:
+        if extra.exists(): snap[str(extra.relative_to(MEM))]={"bytes":extra.stat().st_size,"mtime":extra.stat().st_mtime}
     res["snapshot"]=snap
     # ---- w1 ----
     chk("w1_02_corrected_R63_values_match",w1_02 is not None and close(w1_02["R63_zero"],ours["R63_0"],"1e-12") and close(w1_02["R63_min"],ours["R63_min"],"1e-12"),
@@ -117,7 +121,7 @@ def main():
     # ---- overall ----
     claims_ok=all(c["pass"] for c in CHECKS)
     res.update({"checks":CHECKS,"n_pass":sum(c["pass"] for c in CHECKS),"n_checks":len(CHECKS),
-        "peer_docs_note":"w1/w2/w3 final README/submission docs not yet present at audit time; outputs audited; lead should re-poll docs before final submission.",
+        "peer_docs_note":"At final w5 poll: w1 README/submission(.json/.md) present and consistent; w2/w3 README/submission docs still absent at snapshot; w1 final adds gain-budget + hyperplane-gap argument vs rank>=2 linear maps (hyperplane max search-based, nonlinear not linear F2 maps); lead should re-poll w2/w3 docs before root finalization.",
         "verdict":"PASS_peer_outputs: corrected x-block n63 results all agree; stale w2 02 z-block file flagged; no verified rate strictly below gamma21; tie alternatives exactly gamma21 at p*.",
         "elapsed_sec":round(time.time()-t0,2)})
     (OUT/"ptc_p99_peer_outputs_audit.json").write_text(json.dumps(res,indent=1))
