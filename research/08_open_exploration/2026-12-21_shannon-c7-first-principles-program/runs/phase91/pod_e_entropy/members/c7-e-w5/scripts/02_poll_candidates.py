@@ -55,12 +55,15 @@ def scan_claims(obj, who, file, in_check=False, suppress=False):
     if isinstance(obj, dict):
         is_check = ("check" in obj and ("ok" in obj or "detail" in obj))
         noisy = any(("diff" in str(kk).lower() or "delta" in str(kk).lower()
-                     or "residual" in str(kk).lower()) for kk in obj.keys())
+                     or "residual" in str(kk).lower()
+                     or str(kk).lower() in ("dev", "deviation", "deviations"))
+                    for kk in obj.keys())
         for k, v in obj.items():
             kl = str(k).lower()
             sub_suppress = (suppress or noisy or in_check or is_check
                             or "diff" in kl or "delta" in kl or "residual" in kl
-                            or "threshold" in kl or "thresh" in kl)
+                            or "threshold" in kl or "thresh" in kl
+                            or kl in ("dev", "deviation", "deviations"))
             if k == "detail" and is_check:
                 continue
             if (not sub_suppress and is_rphi_key(k)
