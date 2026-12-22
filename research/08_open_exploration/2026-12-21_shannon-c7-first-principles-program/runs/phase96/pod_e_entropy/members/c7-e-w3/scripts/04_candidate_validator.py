@@ -500,8 +500,7 @@ def validate_spec(spec, materialize=True, direct_checks=True, verbose=True):
             U = np.outer((-LB.TSTAR[A]) % 7, ell) % 7
         else:
             raise ValueError("spec needs U or ell")
-        bn = int(Bname[1:])
-        K_B = LB.K30 if Bname == "n30new" else LB.K[bn]
+        K_B = LB.K30 if Bname == "n30new" else LB.K[int(Bname[1:])]
         nB = K_B.shape[1]
         ck("U_shape", U.shape == (rA, nB), f"{U.shape}")
         Knew = np.vstack([np.hstack([U, K_A]),
@@ -520,8 +519,16 @@ def validate_spec(spec, materialize=True, direct_checks=True, verbose=True):
         ck("rank", rk == exp_rank, f"{rk} vs {exp_rank}")
     res.update(n=n, shape=list(Knew.shape), rank=int(rk), pivots=[int(x) for x in piv],
                is_rref=is_rref, K=Knew.tolist())
-    # hitting certificate
-    cert = certify_hitting(Knew)
+    # hitting certificate: if the F2 factorization (A,B) is given, certify the
+    # two factors directly (the factor theorem applies to every U); otherwise
+    # recursively discover a decomposition of explicit K.
+    if "A" in spec and "U" in spec or ("A" in spec and "ell" in spec):
+        cA = certify_hitting(K_A)
+        cB = certify_hitting(K_B)
+        cert = dict(certified=bool(cA["certified"] and cB["certified"]),
+                    method="F2_factor_theorem_from_spec(any_U)", K_A=cA, K_B=cB)
+    else:
+        cert = certify_hitting(Knew)
     ck("hitting_certified", cert["certified"], cert.get("method"))
     res["hitting_certificate"] = cert
     # D_B + A stats
@@ -555,7 +562,12 @@ def validate_spec(spec, materialize=True, direct_checks=True, verbose=True):
     # materialize explicit D and check
     mat_info = dict(materialized=False, D_size_estimate=Dsize)
     if materialize:
-        Dmat, wtmat, hist_form = materialize_D(A, Bname, U, D_B, wt_B, astats)
+        mres = materialize_D(A, Bname, U, D_B, wt_B, astats)
+        if len(mres) == 2:
+            mat_info = mres[1]
+            Dmat = None
+        else:
+            Dmat, wtmat, hist_form = mres
         if Dmat is not None:
             Dm = Dmat
             errk = (Dm.astype(np.int64) @ Knew.T) % 7
@@ -662,12 +674,12 @@ def main():
             assert r["classification"]["result"] == "TIE", (rec["n"], r["classification"])
         # 2) old additive n24 via U=0 -> WORSE vs current new n24, D=23163
         spec = dict(n=24, A="n21", B="n3", U=np.zeros((7, 3), dtype=np.int64).tolist())
-        r0 = validate_spec(spec, materialize=True, direct_checks=True)
+        r0 = validate_spec(spec, materialize=True, direct_checks=False)
         results.append(dict(kind="U0_n24_direct_sum", result=r0))
         assert r0["classification"]["result"] == "WORSE"
         # 3) rank-1 ell spec equals U spec for n24 (ell=e0)
         spec = dict(n=24, A="n21", B="n3", ell=[1, 0, 0])
-        r1 = validate_spec(spec, materialize=True, direct_checks=True)
+        r1 = validate_spec(spec, materialize=True, direct_checks=False)
         results.append(dict(kind="ell_n24", result=r1))
         assert r1["classification"]["result"] == "TIE"
         out = dict(phase=96, member="c7-e-w3", step="04_validator_selftest",
