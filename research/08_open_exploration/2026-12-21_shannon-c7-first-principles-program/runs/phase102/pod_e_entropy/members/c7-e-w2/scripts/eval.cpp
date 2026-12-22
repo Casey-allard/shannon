@@ -98,6 +98,25 @@ int main(int argc,char**argv){
    printf("maxP1=%.17g tau=",p); int x=bt; for(int j=0;j<6;j++){printf("%d ",x%7);x/=7;} printf("\n");
  } else if(mode=="coord"){
    // physical coordinates loaded externally? handle via args: physical m vector for x, s for y
+ } else if(mode=="qsearch"){
+   // qsearch <which 0|1> <s> <seed> <iters> <restarts> <T0>
+   int which=atoi(argv[2]); int ss=atoi(argv[3]); unsigned long long seed=strtoull(argv[4],0,10); int iters=atoi(argv[5]); int restarts=atoi(argv[6]); double T0=atof(argv[7]);
+   srand48(seed); double Z21=7.832192218161073; double gbest=-1; int gc[13];
+   for(int rr=0;rr<restarts;rr++){
+     int c[13]; for(int j=0;j<13;j++)c[j]=(int)(drand48()*7);
+     auto evalq=[&](int*cc)->double{ double Q0[7],Q1[7]; evalQV(cc,Q0,Q1); return (which==0?Q0[ss]:Q1[ss])/Z21; };
+     double cur=evalq(c); double best=cur; int bc[13]; memcpy(bc,c,sizeof c);
+     for(int it=0;it<iters;it++){
+       double T=T0*(1.0-(double)it/iters)+1e-6;
+       int nc[13]; memcpy(nc,c,sizeof c); int nm=1+(int)(drand48()*2);
+       for(int k=0;k<nm;k++){int j=(int)(drand48()*13); int delta=(int)(drand48()*6)+1; nc[j]=(nc[j]+delta)%7;}
+       double val=evalq(nc);
+       if(val>cur || drand48()<exp((val-cur)/T)){memcpy(c,nc,sizeof c);cur=val; if(cur>best){best=cur;memcpy(bc,c,sizeof c);}}
+     }
+     if(best>gbest){gbest=best;memcpy(gc,bc,sizeof gc);}
+     printf("r %d best %.10f\n",rr,best); fflush(stdout);
+   }
+   printf("QMAX which=%d s=%d val=%.12f c=",which,ss,gbest); for(int j=0;j<13;j++)printf("%d ",gc[j]); printf("\n");
  } else if(mode=="qsummary"){
    int nrand=argc>2?atoi(argv[2]):1000; unsigned long long seed=argc>3?strtoull(argv[3],0,10):42; srand48(seed);
    double maxQ0[7]={0},maxQ1[7]={0}; int argT0[7]={0},argT1[7]={0};
