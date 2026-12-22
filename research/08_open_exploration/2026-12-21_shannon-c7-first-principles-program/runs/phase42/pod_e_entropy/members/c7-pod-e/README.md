@@ -1,7 +1,8 @@
-# c7-pod-e - Phase 42 lead (P4 vertices sampled but w1/w4 R2/Rphi conflict ~.69; P5 zero vertices timeouts; w5 audit missing; unresolved; no accepted drop)
+# c7-pod-e - Phase 42 lead (RESOLVED w5 PASS5/5: w1 P4 correct; w4 invalid/corrected; w3 p1^4 R2 corrected; P5 zero vertices timeouts; no valid drop)
 
 **Phase 42, task-194, timeline tree-6be26c8968d658d3.** Roster unchanged6. Corridor unchanged. No unconditional Theta bound; EOH out of scope.
 
-P4/P5 random-objective HiGHS vertices: P4 sampled w1 30/30 + w4 6/6 successes support625 residual~1e-14; P5 ZERO vertices (w2 Gaussian timed out180s exit124; w4 two probes hit25s time limit status1). CRITICAL UNRESOLVED DISCREPANCY: w1 P4 R2 .906211-1.020791,Rphi1.119468-1.213623,RJ~.73 vs w4 P4 R2 .215189-.237355,Rphi.412254-.439215,RJ~.07; difference~.69 constant, likely target/E[a] derivative convention (w1 E=sum k u^k via W*count vs w4 derivative sum k u^(k-1) via adjacency1). w5 audit NOT delivered (script only); values disputed; w4 Rphi .412254 < n9 .429682791 but > n3H .152490662 is NOT accepted pending audit; w1 R2/Rphi far above targets. w3 p1^4 R2 .819999614 conflicts w1 p1^4 R2 1.055852104831/RJ.819999614. NO accepted R2/Rphi<=0 or below n9 R2 .006290758767 or n3H .081251211/.152490662; no P5 R2/Rphi. No all-n proof; no counterexample.
+RESOLVED via w5 PASS5/5: P4 random-objective vertices w1 30/30 (correct values R2 .906211034978-1.020791161593,Rphi1.119468084008-1.213622665533) + w4 6/6 (original metrics INVALID missing u1 factor; corrected R2 .978326663361-.999912352314,Rphi1.181012302553-1.201771638080,RJ .831719336384-.847154714399). w4 original Rphi .412254<n9 .429682791 was FALSE artifact; corrected >n9. w3 p1^4 R2 .819999614 wrong (conflated RJ/Rfull; true R2 1.055852104831,Rphi1.311827728785,RJ=Rfull .819999613600). NO valid P4/P5 vertex below n9 .006290758767/.429682791149 or n3H .081251211/.152490662; no R2/Rphi<=0. P5 ZERO vertices: w2 Gaussian timed out180s exit124; w4 two probes hit25s time limit status1. All w1-w5 docs present; w5 audit PASS5/5.
+
 
 Root: PHASE42_RESULTS.md/json, BLOCKER.md, LEDGER.md, ROSTER.json, POD_REPORT.md/json, PHASE42_BRIEF.md.

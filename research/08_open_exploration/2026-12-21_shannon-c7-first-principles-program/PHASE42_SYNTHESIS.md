@@ -35,9 +35,9 @@ artificial values R2 `.215`, R_phi `.412254`.  Pod V independently
 reproduced and corrected them: the six w4 vertices have R2
 `.9783–.9999`, R_phi `1.181–1.202`, R_J `.832–.847`.
 
-Therefore the claimed `R_phi=.412254<n9` is **false and retracted**; the
-Pod E root’s “unresolved discrepancy” wording is superseded.  No
-below-n9 counterexample exists.  P5 also has zero vertices, so the
+Therefore the claimed `R_phi=.412254<n9` is **false and retracted**.  Pod E
+later ran w5 (PASS5/5), resolved the discrepancy in favor of w1, and patched
+its root documents accordingly.  No below-n9 counterexample exists.  P5 also has zero vertices, so the
 sampling gap is not negative evidence.
 
 No R2/R_phi≤0 or below-target value; no all-n proof.

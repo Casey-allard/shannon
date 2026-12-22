@@ -83,14 +83,40 @@
       ]
     ],
     "min_R2": [
-      0.21518875216934985,
-      "sample0"
+      0.978326663361,
+      "corrected"
     ],
     "min_Rphi": [
-      0.41225443269979967,
-      "sample0"
+      1.181012302553,
+      "corrected"
     ],
-    "note": "Rphi .412254 < n9 .429682791 but > n3H .152490662; R2 .2152 > n9/n3H; NOT accepted pending w5 audit"
+    "note": "original Rphi .412254<n9 FALSE artifact; corrected min Rphi1.181012>n9; values corrected by shift targetw4-targettrue; u1*Ew4=Ea,target_true=u1*targetw4",
+    "original_reported": {
+      "R2_range": [
+        0.215188752,
+        0.237355383
+      ],
+      "Rphi_range": [
+        0.412254433,
+        0.439214669
+      ],
+      "status": "INVALID missing u1 factor"
+    },
+    "corrected": {
+      "R2_range": [
+        0.978326663361,
+        0.999912352314
+      ],
+      "Rphi_range": [
+        1.181012302553,
+        1.20177163808
+      ],
+      "RJ_range": [
+        0.831719336384,
+        0.847154714399
+      ],
+      "min_Rphi": 1.181012302553
+    }
   },
   "P5": {
     "w2": "setup verified R=W7[:5,:] rank5,A=R^tensor5 shape3125x16807 nnz759,375(~9.125MB CSR),rank3125,b=theta^-5 1; known crystal K line(1,2,3,0,0) uniform H size2401 max|Ap-b|=2.60e-18,sum1; Gaussian seed4242 TIMED OUT180s exit124; 0 vertices, no support, no n5 R2/Rphi; docs present",
@@ -99,16 +125,18 @@
   "w3_theory": {
     "P4": "vars2401,A=R^tensor4 shape625x2401 rank625,affine dim1776,nnz50625,BFS support<=625; sum p=1 implied",
     "P5": "vars16807,A shape3125x16807 rank3125,affine dim13682,nnz759375,BFS support<=3125",
-    "known_vertex": "p1 support S={0,1,2,3,5}; W1[S,S] eig [.102058879949,1.89794112005],min>0,det.170915188827 -> p1 nondegenerate P1 vertex; Kronecker principal minor positive definite support5^n=rank -> p1^4 nondegenerate P4 vertex support625,p1^5 P5 support3125. p1 n1 R2=RJ=Rfull.2049999034; w3 reports p1^4 R2.819999614,p1^5 1.024999517 (CONFLICT w1 p1^4 R2 1.055852104831/RJ.819999614); H n3 R2.0812512111,Rphi.15249066,support49. Normal-cone Gaussian measure not uniform; nonlinear R2/Rphi need not minimize at vertices; heuristic coverage not proof."
+    "known_vertex": "p1 support S={0,1,2,3,5}; W1[S,S] eig [.102058879949,1.89794112005],min>0,det.170915188827 -> p1 nondegenerate P1 vertex; Kronecker principal minor positive definite support5^n=rank -> p1^4 nondegenerate P4 vertex support625,p1^5 P5 support3125. p1 n1 R2=RJ=Rfull.2049999034; w3 reports p1^4 R2.819999614,p1^5 1.024999517 (CONFLICT w1 p1^4 R2 1.055852104831/RJ.819999614); H n3 R2.0812512111,Rphi.15249066,support49. Normal-cone Gaussian measure not uniform; nonlinear R2/Rphi need not minimize at vertices; heuristic coverage not proof.",
+    "correction": "w3 p1^4 R2 .819999614 wrong (conflated RJ/Rfull); true p1^4 R2 1.055852104831,Rphi1.311827728785,RJ=Rfull .819999613600; product C_i varies with x so R2>RJ. dims/rank/nnz/BFS correct."
   },
   "audit": {
     "w1": "docs present; P4 30 vertices high values",
     "w2": "docs present; P5 timeout180s zero vertices",
     "w3": "theory docs present; p1^4 R2 value conflicts w1",
     "w4": "docs present; P4 6 vertices low values; P5 timeout25s",
-    "w5": "NO README/submission/output at final; script only; discrepancy UNRESOLVED"
+    "w5": "w5 RESOLVED docs present PASS5/5: w1 P4 evaluator/values CORRECT; w4 P4 metrics INVALID. Independent p1^4 direct: Ea .936452722456,target .551441990318,EC .709737283274,EL .401823523787,Ephi .465817429776,Cfull .253740901883 -> R2 1.055852104831,Rphi1.311827728785,RJ=Rfull .819999613600. Matches w1 known p1^4 and refutes w3 p1^4 R2 .819999614 (conflated with RJ/Rfull; product C_i varies with x so R2>RJ). w4 bug: E=sum p^T(Adj_site\u2297Wothers)p/m omits u1 factor; Ea/target overestimated by1/u=1.802; correct Ea=u1*Ew4,target=u1*targetw4; shift metrics by targetw4-targettrue. w1 P4 30/30 success,status0,support623-625,residual3e-15,R2 .906211034978-1.020791161593,Rphi1.119468084008-1.213622665533,RJ min .73258 correct. w4 P4 6/6 success,support625,residual1e-14; reported R2 .215188752-.237355383/Rphi .412254433-.439214669 WRONG; corrected R2 .978326663361-.999912352314,Rphi1.181012302553-1.201771638080,RJ .831719336384-.847154714399 (min Rphi1.181012). w4 Rphi .412254<n9 .42968 claim FALSE artifact; corrected >n9. w3 dims/rank/nnz/BFS correct; p1^4 R2 wrong. P5: w2 timeout180s 0 vertices; w4 two timeouts no success; w1 no P5; w3 theory only; A shapes625x2401/3125x16807,nnz50625/759375,rank625/3125 verified. No valid P4/P5 vertex below n9 .006290758767/.429682791149 or n3H .081251211/.152490662; no R2/Rphi<=0.",
+    "note": "all w1-w5 docs present; w5 PASS5/5"
   },
-  "missing": "w5 independent audit of w1-vs-w4 P4 evaluator discrepancy; P5 random-objective vertices; more P4 objectives; accepted below-n9/n3H R2/Rphi or counterexample; no all-n proof; no invalid support-E L; no unconditional Theta bound.",
+  "missing": "P5 vertices timeouts; more P4 objectives; accepted below-target/counterexample; no all-n proof; no invalid support-E L; no unconditional Theta bound.",
   "conditional_chain": "uniform R2>=cn or Rphi>=cn => H-L>=cn => TRMI(c/ln theta)>0 => conditional Theta<theta; no proof/no unconditional Theta bound.",
   "artifacts": [
     "PHASE42_BRIEF.md",
@@ -126,6 +154,9 @@
     "members/c7-e-w4/",
     "members/c7-e-w5/"
   ],
-  "honesty": "P4 vertices sampled by w1/w4 but values conflict by ~.69; w3 p1^4 R2 conflicts w1; w5 audit missing so discrepancy unresolved; w4 Rphi .412<n9 .42968 NOT accepted; P5 zero vertices timeouts; no accepted drop/<=0; no all-n proof; no unconditional Theta bound; corridor unchanged; EOH out of scope",
-  "status": "P4/P5 random-objective HiGHS vertices: P4 sampled w1 30/30 + w4 6/6 successes support625 residual~1e-14; P5 ZERO vertices (w2 Gaussian timed out180s exit124; w4 two probes hit25s time limit status1). CRITICAL UNRESOLVED DISCREPANCY: w1 P4 R2 .906211-1.020791,Rphi1.119468-1.213623,RJ~.73 vs w4 P4 R2 .215189-.237355,Rphi.412254-.439215,RJ~.07; difference~.69 constant, likely target/E[a] derivative convention (w1 E=sum k u^k via W*count vs w4 derivative sum k u^(k-1) via adjacency1). w5 audit NOT delivered (script only); values disputed; w4 Rphi .412254 < n9 .429682791 but > n3H .152490662 is NOT accepted pending audit; w1 R2/Rphi far above targets. w3 p1^4 R2 .819999614 conflicts w1 p1^4 R2 1.055852104831/RJ.819999614. NO accepted R2/Rphi<=0 or below n9 R2 .006290758767 or n3H .081251211/.152490662; no P5 R2/Rphi. No all-n proof; no counterexample."
+  "honesty": "RESOLVED w5 PASS5/5; w1 correct, w4 invalid/corrected, w3 p1^4 R2 corrected; w4 Rphi<n9 false artifact; no valid below-target/\u22640; P5 zero vertices; all docs present; no all-n proof; no unconditional Theta bound; corridor unchanged; EOH out of scope.",
+  "status": "RESOLVED via w5 PASS5/5: P4 random-objective vertices w1 30/30 (correct values R2 .906211034978-1.020791161593,Rphi1.119468084008-1.213622665533) + w4 6/6 (original metrics INVALID missing u1 factor; corrected R2 .978326663361-.999912352314,Rphi1.181012302553-1.201771638080,RJ .831719336384-.847154714399). w4 original Rphi .412254<n9 .429682791 was FALSE artifact; corrected >n9. w3 p1^4 R2 .819999614 wrong (conflated RJ/Rfull; true R2 1.055852104831,Rphi1.311827728785,RJ=Rfull .819999613600). NO valid P4/P5 vertex below n9 .006290758767/.429682791149 or n3H .081251211/.152490662; no R2/Rphi<=0. P5 ZERO vertices: w2 Gaussian timed out180s exit124; w4 two probes hit25s time limit status1. All w1-w5 docs present; w5 audit PASS5/5.",
+  "headline": "RESOLVED via w5 PASS5/5: P4 random-objective vertices w1 30/30 (correct values R2 .906211034978-1.020791161593,Rphi1.119468084008-1.213622665533) + w4 6/6 (original metrics INVALID missing u1 factor; corrected R2 .978326663361-.999912352314,Rphi1.181012302553-1.201771638080,RJ .831719336384-.847154714399). w4 original Rphi .412254<n9 .429682791 was FALSE artifact; corrected >n9. w3 p1^4 R2 .819999614 wrong (conflated RJ/Rfull; true R2 1.055852104831,Rphi1.311827728785,RJ=Rfull .819999613600). NO valid P4/P5 vertex below n9 .006290758767/.429682791149 or n3H .081251211/.152490662; no R2/Rphi<=0. P5 ZERO vertices: w2 Gaussian timed out180s exit124; w4 two probes hit25s time limit status1. All w1-w5 docs present; w5 audit PASS5/5.",
+  "resolution": "w5 RESOLVED docs present PASS5/5: w1 P4 evaluator/values CORRECT; w4 P4 metrics INVALID. Independent p1^4 direct: Ea .936452722456,target .551441990318,EC .709737283274,EL .401823523787,Ephi .465817429776,Cfull .253740901883 -> R2 1.055852104831,Rphi1.311827728785,RJ=Rfull .819999613600. Matches w1 known p1^4 and refutes w3 p1^4 R2 .819999614 (conflated with RJ/Rfull; product C_i varies with x so R2>RJ). w4 bug: E=sum p^T(Adj_site\u2297Wothers)p/m omits u1 factor; Ea/target overestimated by1/u=1.802; correct Ea=u1*Ew4,target=u1*targetw4; shift metrics by targetw4-targettrue. w1 P4 30/30 success,status0,support623-625,residual3e-15,R2 .906211034978-1.020791161593,Rphi1.119468084008-1.213622665533,RJ min .73258 correct. w4 P4 6/6 success,support625,residual1e-14; reported R2 .215188752-.237355383/Rphi .412254433-.439214669 WRONG; corrected R2 .978326663361-.999912352314,Rphi1.181012302553-1.201771638080,RJ .831719336384-.847154714399 (min Rphi1.181012). w4 Rphi .412254<n9 .42968 claim FALSE artifact; corrected >n9. w3 dims/rank/nnz/BFS correct; p1^4 R2 wrong. P5: w2 timeout180s 0 vertices; w4 two timeouts no success; w1 no P5; w3 theory only; A shapes625x2401/3125x16807,nnz50625/759375,rank625/3125 verified. No valid P4/P5 vertex below n9 .006290758767/.429682791149 or n3H .081251211/.152490662; no R2/Rphi<=0.",
+  "w5_audit": "w5 RESOLVED docs present PASS5/5: w1 P4 evaluator/values CORRECT; w4 P4 metrics INVALID. Independent p1^4 direct: Ea .936452722456,target .551441990318,EC .709737283274,EL .401823523787,Ephi .465817429776,Cfull .253740901883 -> R2 1.055852104831,Rphi1.311827728785,RJ=Rfull .819999613600. Matches w1 known p1^4 and refutes w3 p1^4 R2 .819999614 (conflated with RJ/Rfull; product C_i varies with x so R2>RJ). w4 bug: E=sum p^T(Adj_site\u2297Wothers)p/m omits u1 factor; Ea/target overestimated by1/u=1.802; correct Ea=u1*Ew4,target=u1*targetw4; shift metrics by targetw4-targettrue. w1 P4 30/30 success,status0,support623-625,residual3e-15,R2 .906211034978-1.020791161593,Rphi1.119468084008-1.213622665533,RJ min .73258 correct. w4 P4 6/6 success,support625,residual1e-14; reported R2 .215188752-.237355383/Rphi .412254433-.439214669 WRONG; corrected R2 .978326663361-.999912352314,Rphi1.181012302553-1.201771638080,RJ .831719336384-.847154714399 (min Rphi1.181012). w4 Rphi .412254<n9 .42968 claim FALSE artifact; corrected >n9. w3 dims/rank/nnz/BFS correct; p1^4 R2 wrong. P5: w2 timeout180s 0 vertices; w4 two timeouts no success; w1 no P5; w3 theory only; A shapes625x2401/3125x16807,nnz50625/759375,rank625/3125 verified. No valid P4/P5 vertex below n9 .006290758767/.429682791149 or n3H .081251211/.152490662; no R2/Rphi<=0."
 }
