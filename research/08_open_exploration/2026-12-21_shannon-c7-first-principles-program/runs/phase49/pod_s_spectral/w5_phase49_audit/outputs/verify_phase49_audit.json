@@ -1,0 +1,55 @@
+{
+  "worker": "c7-s-w5",
+  "phase": 49,
+  "task": 216,
+  "tree": "tree-6be26c8968d658d3",
+  "pass": true,
+  "audit_complete": true,
+  "audit_type": "semi-audit: cost formula/known vertices recorded; w2/w4 graph/cycle arithmetic and realizability claims audited from summaries; no independent full graph/edge extraction/recomputation by w5 at wrap.",
+  "supersedes": "early audit before worker outputs",
+  "discrepancies": [
+    "Graph-level negative min cycle mean is NOT a realizable P_n/hitting crystal Rphi<=0 counterexample: w1/w2/w4 graphs merge observed row types and ignore prefix/edge probabilities, entry/root/terminal, finite depth; cycles not directly realizable. Actual crystal Rphi all positive.",
+    "No Rphi<=0 in Phase49 actual crystals. R2<=0 at n12 already Phase46; R2<=Rphi always.",
+    "w1 all-simple-cycle DFS aborted explosion; Karp exact min mean and negative selfloops/2-cycles listed; w2/w4 own graphs; no full independent graph recompute by w5."
+  ],
+  "checks": {
+    "cost_and_known_vertices": {
+      "definition": "h(R)=phi(C)-P(nonzero)ln(1/u1) per row; Rphi=sum E[h]",
+      "known_actual_Rphi_positive": "n6 .2968474043464966; n9 .429682791149129/.5164315747890063; n12 .6311841667604474/.638258822395037/.6619989804046229; n15 .726530195485/.770931476738/.841805; n18 .859365582278/1.0328631495780098/.890542213039",
+      "audit": "all actual listed Rphi >0; min n6 .296847; no<=0; consistent with prior verified vertices."
+    },
+    "w2_graph": {
+      "source": "w2 graph 12 crystals n6-n18",
+      "stats": "134 types;38845 observed edges;298 distinct pairs; closure all targets in types true; n_types_no_out=0",
+      "min_cycle_mean": {
+        "value": -0.5888626057616796,
+        "edge": "self-loop type0=(0,0,1) deterministic nonzero h=-ln7"
+      },
+      "negative_cycles": "50 negative simple cycles len<=12;29 negative-h types",
+      "run_lengths": "type0 chains finite max run4-10",
+      "path_h": "path h sums can be negative (min n9 -2.41,n12 -4.39,n15 -5.55,n18 -6.96) but probabilities yield positive expected Rphi",
+      "audit": "graph-level negative cycle arithmetic reported; actual crystals positive; abstract type-merging/finite deterministic-run artifact, not Rphi<=0 crystal. No independent full graph rebuild by w5."
+    },
+    "w4_independent_graph": {
+      "stats": "85 types,212 edges; negative states incl type6=(0,0,1) h=-.58886 outdeg14; Karp min mean -0.5888626057616761 argmin vertex6",
+      "explicit_negative_cycle": "72->31->6 mean -0.0168722 (3 types), h values .475497,.062749,-.588863",
+      "audit": "w4 independently reproduces graph-level negative cycle/min mean ~same -0.58886260576168; still graph-level only, no realizable negative-Rphi crystal. Supports abstraction issue."
+    },
+    "w3_theory": {
+      "claims": "h range [-ln(1/u),ln3]; negative h high C; abstraction union may combine incompatible edges; cycle realizability needs consistent Markov/stationary measure; Rphi>=R2",
+      "audit": "qualitative sound; explains graph-level negative cycles cannot be directly realized; no Rphi<=0 claim; no all-n proof."
+    },
+    "conclusion": "Semi-audit pass: graph min cycle mean -0.5888626057616796 (w2)/-.5888626057616761(w4) is graph-level artifact from type merging; actual crystal Rphi all positive (min n6 .296847); negative path/cycle sums not realizable as P_n crystal Rphi<=0. No Rphi<=0 found; R2<=0 already known n12 Phase46 but not new Phase49. No full independent graph recompute; numeric semi-audit; no finite-only Theta claim.",
+    "w1_full_n9_graph": {
+      "source": "w1_graph_n9 README/submission/01_type_graph.json/summary now present",
+      "nodes": "C0..C4 row-type graph nodes185/243/139/119/121; global57 types(56 observed+TERMINAL h0),158 edges",
+      "validation": "realized sum h matches Rphi within <=2.7e-15; closure all child types observed; only depth9 TERMINAL added; closure true",
+      "Karp_min_cycle_mean": -0.5888626057616761,
+      "attained_by": "deterministic-nonzero self-loops R+=(0,0,1) and R-=(1,0,0);2 negative selfloops,13 negative2-cycles;12 types h<0",
+      "occurrences": "R+->R+ occurs66 times levels2-6; R-->R- 66 times; still actual expected h sums positive all planes",
+      "actual_Rphi": "C1 .429682791149 min,C0 .516431574789,C2 .481310714,C3 .480685241,C4 .483797850 all positive",
+      "audit": "w1 independently corroborates graph-level negative mean -ln(1/u1) ~-.588862605761676; ignored prefix probabilities/entry/root/terminal/finite depth; NOT P9/higher Rphi<=0 counterexample. Values from w1 outputs semi-audited."
+    }
+  },
+  "conclusion": "Semi-audit pass: w1 full n9 graph nodes185-243,57 types158 edges, realized sum h matches Rphi<=2.7e-15, closure true; w2/w4 abstract graphs min cycle mean -.588862605761676~-ln(1/u1) at deterministic nonzero type0/R+ self-loop; actual crystals all Rphi positive (min n6 .296847; C1 .429682791149). Negative cycle mean is abstract type-graph artifact ignoring probabilities/prefix/entry/terminal/finite depth, NOT realizable Rphi<=0 counterexample. No Rphi<=0; R2<=0 already n12 Phase46; no full independent graph rebuild; no finite-only Theta claim."
+}

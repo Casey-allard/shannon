@@ -1,0 +1,57 @@
+{
+  "member": "c7-e-w1",
+  "phase": 49,
+  "task": "task-215",
+  "status": "candidate",
+  "phase49_status": "Located/verified current Rphi minimizers: n6 .296847404341 (D11,rows Phase27 random_296), n9 C1 .429682791149 (D41), n12 D141 .569253308209 (Phase29 base+order), n15 .726530195490 (D451,K6Rphi+K9C1), n18 .859365582298 (D1681,K9C1^2), n21 .604154186392/Rphi1.011856245252 (D5043,2*K9C1+L3). Extracted33277 conditional states;30 distinct exact probability patterns union; per-n patterns5/13/28/16/13/14. No explicit prior/root four-shape KKT definition found; inferred four coarse classes S1 singleton,S2 equal binary,S3 doubled ternary,S4 asymmetric. Coarse classes cover all states by construction; exact-pattern finite-state closure fails (30 patterns; class-changing transitions11922/36271; explicit counterexamples). Per-type raw Ephi: S1=0; S3 doubled ternary dominates64-78%; S4 22-35%; S2 <1%. Full per-n per-type contributions/tables and counterexamples saved. No proof; no KKT sufficiency; no Rphi<=0/below-n9; no unconditional Theta claim.",
+  "target": "Phase 49 w1: locate/verify current n6,n9,n12,n15,n18,n21 Rphi minimizers rows/orders; implement trie extraction of conditional row supports/probability patterns and prefix transitions for each; define shape classification (search prior/root for four KKT support shapes; else infer); per-type Rphi contributions; report tables/counts/values.",
+  "phase49_findings": [
+    "Current minimizers located/verified via trie21 D-trie: n6 K=[[1,0,3,4,6,2],[0,1,0,3,2,0]] D11 R2=.171954789950,Rphi=.296847404341,RJ=.145891019450,Rfull=.048171111079,HL=.588069270741; n9 C1 D41 R2=.261451487651,Rphi=.429682791149,RJ=.202629573138,Rfull=-.047144442521,HL=.882103906111; n12 D141 K phase29 base [[6,4,0,3,0,0,1,4,4,2,0,6],[6,6,4,0,0,0,2,4,1,2,0,3],[0,0,3,1,0,0,0,0,0,0,0,2],[2,2,4,2,1,2,1,2,4,0,3,6]] order[0,1,8,4,5,2,3,6,7,9,10,11] R2=.341589235681,Rphi=.569253308209,RJ=.268343230513,Rfull=-.047301849339,HL1.176138541482; n15 K6Rphi+K9C1 D451 R2=.433406277601,Rphi=.726530195490,RJ=.348520592588,Rfull=.001026668558,HL1.470173176852; n18 K9C1^2 D1681 R2=.522902975303,Rphi=.859365582298,RJ=.405259146275,Rfull=-.094288885041,HL1.764207812223; n21 2*K9C1+L3 D5043 R2=.604154186392,Rphi=1.011856245252,RJ=.486510357364,Rfull=-.013037673952,HL2.058242447593.",
+    "Trie extraction: for each minimizer D=Kperp∩{0,+-1}^n,W=u^wt,Z=sumW; enumerate all positive-mass prefixes recursively; record depth,support subset of{-1,0,1},assigned/sorted q=M_child/M_parent,C=sumq²,H,phi(C),weight=M_p/Z,EL/EH/Ephi. States counts n6 46,n9 243,n12 1090,n15 2719,n18 10206,n21 21973; total33277; distinct exact rounded patterns 5,13,28,16,13,14; union30.",
+    "Union patterns top by count: singleton[1]32094 states; [.745250679,.127374661,.127374661]1692;[.643104132,.356895868]606;[.5,.5]196;[.764538544,.235461456]196; many more in shape_classification.json. Singleton states zero Ephi.",
+    "No explicit prior/root four KKT support shape definition found. Inferred four coarse classes: S1 singleton support1; S2 equal binary support2 p=.5; S3 doubled ternary support3 with two equal probabilities; S4 asymmetric (unequal binary or all-distinct ternary). All30 patterns fit coarse classes; coarse class set closed by construction. Exact probability-pattern finite-state closure fails: union30 patterns; class-changing transitions11922 of total36271; same-class24349. Counterexamples: n6 S3[.719228915505,.140385542247,.140385542247]->S4[.676181113201,.208249264155,.115569622644] count2; n6 S4[.643104132108,.356895867892]->singleton[1] count4; n9 S3[.618828325808,.190585837096,.190585837096]->S4[.643104132108,.229521207374,.127374660519] count2; n9 S4[.643104132108,.356895867892]->singleton count12.",
+    "Per-type raw Ephi (target subtracted once globally): n6 raw1.339364790172, S3 states2/Ephi1.041929167(77.8%),S4 states4/.297435623(22.2%); n9 raw2.138142719425,S2 states2/.018604334(.87%),S3 states5/1.389306124(64.98%),S4 states18/.730232261(34.15%); n12 raw2.814163285916,S2 4/.021559328(.77%),S3 20/1.807459491(64.23%),S4 66/.985144467(35.01%); n15 raw3.477507509597,S2 22/.018604334(.54%),S3 57/2.431235292(69.91%),S4 202/1.027667884(29.55%); n18 raw4.276285438850,S2 84/.037208668(.87%),S3 210/2.778612249(64.98%),S4 756/1.460464522(34.15%); n21 raw4.878813148810,S2 84/.037208668(.76%),S3 1891/3.381139958(69.30%),S4 756/1.460464522(29.93%). S1 zero all.",
+    "Interpretation: no negative φ/type contributions; S3 doubled-ternary dominates raw Ephi64-78%,S4 asymmetric22-35%,S2<1%,S1 zero. No prior exact four-shape KKT theorem; if four shapes mean exact probability patterns, not closed and need at least30patterns; if coarse equality classes, closed trivially. No proof of KKT sufficiency/finite-state closure; no Rphi<=0 or below-n9; no unconditional Theta claim."
+  ],
+  "proof_attempt_steps": [
+    "Located/verified six current Rphi minimizers with arbitrary-K D-trie.",
+    "Extracted all conditional trie states/supports/probability patterns/transitions and per-type Ephi contributions.",
+    "Searched prior/root four-shape definition (none found), inferred four coarse classes, tested closure and provided explicit class-changing transition counterexamples."
+  ],
+  "missing_all_n_lemma": "No prior definition/theorem of four KKT support shapes found; inferred coarse four classes cover observed states but exact patterns count30 and transitions change class, so no finite closure of four exact shapes. No KKT sufficiency/proof; no Rphi<=0/below-n9; no unconditional Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "Verified minimizer Rphi values n6 .296847404341,n9 .429682791149,n12 .569253308209,n15 .726530195490,n18 .859365582298,n21 1.011856245252; D11/41/141/451/1681/5043.",
+    "Extracted33277 states,30 exact patterns union; singleton zero Ephi; S3 doubled ternary dominates64-78% raw Ephi.",
+    "Exact four-shape finite closure fails: class-changing transitions11922/36271 with explicit counterexamples; coarse four-class set closed only by construction."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase49/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase48.md",
+    "submission.json",
+    "submission_phase48.json",
+    "scripts/rphi_trie_extract.py",
+    "scripts/trie21.py",
+    "scripts/phi_collision.py",
+    "scripts/entropy_lib.py",
+    "outputs/rphi_trie_extract.json",
+    "outputs/shape_classification.json"
+  ],
+  "claims": [
+    {
+      "text": "Current minimizers n6 .296847404341(D11),n9C1 .429682791149(D41),n12D141 .569253308209(D141),n15 .726530195490(D451),n18 .859365582298(D1681),n21 1.011856245252(D5043) verified with exact rows/orders",
+      "status": "exact D-trie verification",
+      "evidence": "outputs/rphi_trie_extract.json; scripts/rphi_trie_extract.py; README.md section0"
+    },
+    {
+      "text": "Extracted33277 states;30 distinct exact probability patterns; singleton zero Ephi; S3 doubled ternary dominates raw Ephi64-78%; per-type contributions tables",
+      "status": "exact trie extraction/aggregation",
+      "evidence": "outputs/rphi_trie_extract.json; outputs/shape_classification.json; README.md sections1-4"
+    },
+    {
+      "text": "No prior four-shape definition; inferred four coarse classes; exact-pattern closure fails (30 patterns; class-changing11922/36271; explicit counterexamples); no proof/KKT sufficiency/no Rphi<=0/no unconditional Theta claim",
+      "status": "classification/closure test; open proof",
+      "evidence": "outputs/shape_classification.json; README.md sections3,5"
+    }
+  ]
+}
