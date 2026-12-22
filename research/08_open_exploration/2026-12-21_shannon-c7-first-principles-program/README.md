@@ -245,4 +245,5 @@ What changed in the corridor or in the diagnostic map, and what the next campaig
 - **2026-12-21 22:55 EST (Phase 60)** — New n12 Rphi record .565016543052 (D153, rank4, hitting2400) beats old D141 .569253308209 by .004237; still >n9 .429682791149. Heuristic search; no Rphi≤0. Pod V: 31 entries,0 claims. See `PHASE60_SYNTHESIS.md`.
 - **2026-12-21 23:01 EST (Phase 61)** — Final n12 Rphi record .559088280290 (new D153 rowspace, anneal) beats .564248133095 by .005160; still >n9 .429682791149. R2 .334066366979 positive. New D173 R2 −.091859 still positive Rphi. Pod V: 35 entries,0 claims. See `PHASE61_SYNTHESIS.md`.
 - **2026-12-21 23:12 EST (Phase 62)** — Deep searches no improvement: n12 D153 record .559088280290 holds; PodS w1 deep anneal completed194495 proposals/54589 evals best baseline. No Rphi≤0. Pod V: 32 entries,0 claims. See `PHASE62_SYNTHESIS.md`.
+- **2026-12-21 23:18 EST (Phase 63)** — New n12 record propagates additively: n15 .711578943243, n18 .855935684631, n21 .988771071439, n24 1.118176560579. All verified, positive, above n9. No Rphi≤0. Pod V: 33 entries,0 claims. See `PHASE63_SYNTHESIS.md`.
 
