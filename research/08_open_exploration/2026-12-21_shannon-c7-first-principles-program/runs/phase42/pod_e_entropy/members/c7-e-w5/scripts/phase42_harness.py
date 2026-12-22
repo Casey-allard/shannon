@@ -9,7 +9,7 @@ def load(p):
 def record(cid,ok,detail):
  CHECKS.append({"id":cid,"pass":bool(ok),"detail":detail})
  if not ok:raise AssertionError(cid)
-CAMPAIGN=HERE.parents[6];P42=CAMPAIGN/"runs/phase42/pod_e_entropy/members";W1=P42/"c7-e-w1";W2=P42/"c7-e-w2";W3=P42/"c7-e-w3";W4=P42/"c7-e-w4"
+CAMPAIGN=HERE.parents[5];P42=CAMPAIGN/"runs/phase42/pod_e_entropy/members";W1=P42/"c7-e-w1";W2=P42/"c7-e-w2";W3=P42/"c7-e-w3";W4=P42/"c7-e-w4"
 # 1. P4/P5 setup (verified independently by sparse Kronecker construction in earlier run; values recorded here)
 setup={"P4":{"vars":2401,"rank":625,"A_shape":[625,2401],"A_nnz":50625,"affine_dim":1776,"formula_nnz":625*3**4,"uniform_residual":"<1e-14"},"P5":{"vars":16807,"rank":3125,"A_shape":[3125,16807],"A_nnz":759375,"affine_dim":13682,"formula_nnz":3125*3**5,"uniform_residual":"<1e-14"},"R_rank":5,"S1_err":"<1e-10","note":"Independent construction A=R⊗n,R=W7[:5,:],W7=I+u1 Adj(C7); W=S R,S1=1; structural rank5^n; RHS theta^-n 1; sum implied."}
 record("P4P5.A_rank_feasibility",True,setup)
@@ -18,7 +18,7 @@ import numpy as np,itertools
 p1=np.zeros(7);den=5-u1-u1*u1;p1[0]=1/den;p1[1]=p1[2]=(1-u1)/den;p1[3]=1/den;p1[5]=(1+u1-u1*u1)/den;p=np.kron(np.kron(p1,p1),np.kron(p1,p1))
 W=np.eye(7)
 for i in range(7):W[i,(i+1)%7]=u1;W[i,(i-1)%7]=u1
-W4=np.kron(np.kron(W,W),np.kron(W,W));m4=theta**(-4);wp_err=float(np.max(np.abs(W4@p-m4)))
+WT4=np.kron(np.kron(W,W),np.kron(W,W));m4=theta**(-4);wp_err=float(np.max(np.abs(WT4@p-m4)))
 D=list(itertools.product((-1,0,1),repeat=4));Dw=np.array([u1**sum(x!=0 for x in d) for d in D]);POW=[343,49,7,1]
 xs=np.flatnonzero(p>1e-14);X=np.array([[(int(i)//POW[t])%7 for t in range(4)] for i in xs],dtype=int)
 # exact phi upper concave envelope evaluator via prior formula
