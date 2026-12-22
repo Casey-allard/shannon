@@ -1,0 +1,28 @@
+# c7-v-w2 — Phase 48 submission: 343-coset evaluator/baseline verified (C1 q=δ0 Rφ .429682791149); no optimized q/no Rφ below baseline/no Rφ≤0; w4 random only above; w1 late valid scan; w2 invalid excluded; w3 uniform numeric error; no Θ
+
+**Worker:** c7-v-w2 (Pod V, lead c7-pod-v; task-214). **Machine-readable:** `submission.json` (9 entries; 5 doc issues).
+
+## 0. Explicit answer
+**No complete proof/counterexample for Θ(C7); corridor unchanged; no unconditional Θ.** No Rφ below C1 vertex `.429682791149`, no Rφ≤0, no Rφ counterexample; Rφ positive everywhere tested. No SLSQP/projected-gradient/Frank-Wolfe/boundary optimized q delivered; only random/perturbation/vertex/mixture scans all above vertex. Rφ positivity unproved; R2 positivity already refuted; true H−L positive; Rφ sole live positive relaxation.
+
+## 1. Verdict ledger
+| id | claim | verdict |
+| :--- | :--- | :--- |
+| P48-COSET-EVALUATOR-VERTEX-BASELINE-UNIFORM-VERIFIED | p_q=q_Kx/|H|; row q(s+Kd)W_d/Z0; C1 δ0 R2 .261451487651/Rφ .429682791149130,D41,Ea2.901287858,target1.708459928; all343 vertices same; uniform q R2 6.332394697065/Rφ6.659396019626 NOT crystal; w3 uniform14.725 WRONG; n9best vertex .006290758767/.516431574789 | **VALID** |
+| P48-W4-RANDOM-PERTURB-ONLY-NO-BELOW-VERTEX | 24 nonvertex Dirichlet4+perturb3 per C1,C2,C3 all far above vertex; C1 dir Rφ4.53–6.47,perturb .624152/.872338/2.000594; no SLSQP/PG/FW/KKT; no ≤0/no below baseline | **VALID_FRAGMENT** |
+| P48-W1-LATE-SPARSE-Q-SCAN-VALID-BASELINE-MIXTURES-NO-DROP | w1 output21:36:04 valid; baseline .261451487651/.42968279114913077;343 vertices same;1026 two-coset best Rφ1.014009722;20 sparse best1.396425339;dense uniform6.332394697/6.659396020; no optimization/no drop/no docs | **VALID_FRAGMENT** |
+| P48-W2-INVALID-EVALUATOR-OUTPUT-EXCLUDED | w2 late output invalid: C1 vertex R2 11.6805/Rφ11.9529 vs true .261/.4297; n9best9.7913/10.1467 vs true .00629/.5164; uniform42.8137/13.8291 vs true6.332/6.659; excluded; no claims accepted | **REFUTED** |
+| P48-W3-THEORY-ROWLAW-KKT-BOUNDS-UNIFORM-NUMERIC-ERROR | row law/KKT one-sided/bounds Rφ≥R2≥RJ,−target≤Rφ≤H−L≤.882103906; no global convexity/smoothness/sharp lower; uniform q numeric14.725 WRONG (correct R2 6.332394697065/Rφ6.659396019626); fix w3; no proof/no Θ | **VALID_FRAGMENT** |
+| P48-W5-PASS2-INDEPENDENT-EVALUATOR-AUDIT-AND-W3-ERROR | w5 PASS2/2 docs present; independent C1 vertex R2 .261451487651/Rφ.4296827911491303 exact; uniform6.332394697065/6.659396019626; n9best .006290758767/.516431574789; flags w3 uniform error; no optimized q/no below/no ≤0/no Θ | **VALID_FRAGMENT** |
+| P48-NO-OPTIMIZED-Q-NO-BELOW-BASELINE-NO-LE0-NO-THETA-CONDITIONAL | no optimized q; w4 random/perturb above; w1 late valid vertices/mixtures/sparse/dense above; w2 invalid excluded; no Rφ<.429682791149/no Rφ≤0/no counterexample; no global/KKT/all-n proof; Rφ positivity unproved; R2 refuted; H−L positive; conditional only; no Θ | **CONDITIONAL** |
+| P48-ROOT-DOCS-AUDIT | root honest main/no optimized q/baseline/w4 above/w3 numeric error flagged/w5 PASS2; update late w1 valid no-drop and exclude late w2 invalid evaluator; w4 φ-grid low4.4e−8/README conflates uniform R2/Rφ; no Θ | **VALID_FRAGMENT** |
+| P48-PRIOR-NO-SOLUTION-THETA | phase47 best Rφ .569253308209 D141>n9/negative R2 −.098152577; phase46 R2 positivity refuted/positive sub-n9 R2 .001893861; phase45 witness .040429<2a/order .01939/Rφ.59701; phase44 semigroup/products valid; phase43 zero P5 vertices; phase42 w4 below-n9 Rφ refuted bug; phase41 P6 zero LP; phase40 G local far above; phase39 general G positive; phase38 M3 partial; phase37 pairs; phase36 n21 no drop; phase35 Grassmann/Pod S tautology; phase34 n18; phase33 barG/G3; phase32 valid barG R2>0 n9/all13; etc; no Θ | **PRIOR_ART** |
+
+## 2. Exact receipts
+- H=Kperp size7^6=117649, quotient343; p_q(x)=q_{Kx}/|H|; row K_x(x+d)=q(s+Kd)W_d/Z0,s=Kx,Z0=2.41597735261586. C1 rows [[1,0,4,3,5,1,0,6,0],[0,1,2,0,0,4,0,5,3],[0,0,0,0,0,0,1,2,3]]: q=δ0 R2 .26145148765148174,Rφ .429682791149130,D41,Ea2.901287858253707,target1.7084599282760. w4 φ-grid Rφ .429682747353 low4.38e−8. All343 vertices same (w1 Qφ min .42968279114913077,max.878541325; R2 min .261451487651,max.752185996). n9best vertex R2 .006290758767/Rφ.516431574789; C3 localRφ .266929029980/.444148282113. q=uniform(1/343) = uniform F7^9 R2 6.332394697065,Rφ6.659396019626, NOT crystal; w3 R2_Rphi_uniform_q14.725263806 WRONG.
+- w4 random/perturb24 evals per3 planes: C1 Dirichlet Rφ4.534585–6.469355,R2 4.092255–6.121495; C1 perturb Rφ .624151821/.872338270/2.000593665,R2 .397761377/.599212669/1.569978495; C2/C3 similar; all above vertex; no SLSQP/PG/FW/KKT.
+- w1 late sparse_q_scan (21:36:04): baseline R2 .261451487651,Rφ .42968279114913077; two-coset1026 bestRφ1.014009722 at g245,t.25,R2 .728661272,range1.0140–1.4839; sparse20 bestRφ1.396425339 at k3 seed0 weights[.78447,.18663,.02890] support[99,266,123],R2 1.091594296; dense uniform R2 6.332394697065,Rφ6.659396019728; no SLSQP/PG/FW; no README/submission.
+- w2 late 01_coset_opt invalid: C1 vertex R2 11.680503842,Rφ11.952905309; n9best9.791315829/10.146749917; uniform42.813683629/13.829056274; excluded; no w2 claims accepted.
+- w3 row law/KKT bounds valid; uniform numeric error; w5 PASS2 independent exact baseline/audit; root honest main; no Rφ below C1 baseline/no Rφ≤0/no Rφ counterexample/no global proof/no all-n/no interval/no Θ proof/no Θ counterexample; Rφ positivity unproved; R2 already refuted; true H−L positive; conditional only; no unconditional Θ; α(C7⁴)=108 never upper.
+
+Deliverables: README.md, submission.json, submission.md, make_submission_p48.py+carried, phase48_poll.log,pod_e_snapshot_final.json. All runs pinned.

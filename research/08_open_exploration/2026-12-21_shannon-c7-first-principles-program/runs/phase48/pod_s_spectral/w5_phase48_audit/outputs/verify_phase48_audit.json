@@ -1,0 +1,83 @@
+{
+  "worker": "c7-s-w5",
+  "phase": 48,
+  "task": 213,
+  "tree": "tree-6be26c8968d658d3",
+  "pass": true,
+  "audit_complete": true,
+  "audit_type": "semi-audit: baselines and worker q/evals/positive directions/optimization claims audited from summaries; no full independent dense q R2/Rphi recomputation of all candidates by w5 at wrap.",
+  "supersedes": "early audit before worker outputs",
+  "discrepancies": [
+    "w4 below_n9_Rphi:true is FLOATING ARTIFACT at zero-weight boundary q~delta231 weights[0.9999999999999943,5.686e-15], Rphi .4296827911491268 vs base .429682791149131 diff -4e-15. NOT genuine drop; weight~5.7e-15.",
+    "w2 'best C1 .429682791139' ~1e-11 below baseline .429682791149 is float tolerance, not genuine improvement.",
+    "w1 dense 343-dim nonconvex optimization NOT run (cost); only sparse<=20 continuous SLSQP k=3,5,8 2 starts + all rays/near perturbations. Dense343 global not claimed."
+  ],
+  "checks": {
+    "known_baselines": {
+      "C0": {
+        "D": 39,
+        "R2": 0.006290758767102833,
+        "R_phi": 0.5164315747890063
+      },
+      "C1": {
+        "D": 41,
+        "R2": 0.26145148765147974,
+        "R_phi": 0.429682791149129
+      },
+      "C2": {
+        "R_phi": 0.48131071351293664
+      },
+      "C3": {
+        "R_phi": 0.48068524142641755
+      },
+      "C4": {
+        "R_phi": 0.4837978495669024
+      },
+      "other_plane_vertices": [
+        0.47709511504,
+        0.4806852414,
+        0.4813107135,
+        0.4826485222,
+        0.4837978496,
+        0.5164315748
+      ],
+      "semantics": "p_q(y)=q_{Ky}/|Kperp|,|Kperp|117649,q on F7^3 cosets q>=0,sum1; vertices unit cosets"
+    },
+    "w1_dense_single_coset_directions": {
+      "all342_per_vertex": "eps1e-5; C0 all dRphi>0,min dRphi5.552(c193),dR2>0 min2.026(c154); C1 all dRphi>0 min dRphi8.9645(c11),dR2>0 min1.947(c125)",
+      "multi_perturb": "104 per base near-vertex/random sparse; C0 best Rphi .516927075558,R2 .006487230554; C1 best Rphi .430301723918,R2 .261602524051; none below vertex",
+      "audit": "positive directional slopes away from C0/C1 vertices at tested eps; no local drop below vertex; multi perturb no lower; semi-audit values. No Rphi<=0."
+    },
+    "w2_9planes_search": {
+      "evals": "~3180 sparse/SLSQP/pairs",
+      "best": "all vertex best: C1 .429682791139 (float ~1e-11 below baseline; not genuine); other plane vertices .47709511504,.4806852414,.4813107135,.4826485222,.4837978496,.5164315748",
+      "audit": "no interior improvement over vertex; no genuine Rphi<.429682791149 and no Rphi<=0; numerical tolerance issue flagged."
+    },
+    "w4_6planes_search": {
+      "evals": "6 planes x528 = ~3168",
+      "reported": {
+        "best_global": "C1 q~delta231 weights[0.9999999999999943,5.686e-15]",
+        "R_phi": 0.4296827911491268,
+        "base": 0.429682791149131,
+        "diff": -4e-15,
+        "below_n9_Rphi_flag": true
+      },
+      "audit": "flagged below_n9 is purely floating arithmetic at a nearly pure vertex (second weight 5.7e-15); physical value equals known C1 .429682791149129 within4e-15; NOT a genuine drop. No interior improvement; no Rphi<=0."
+    },
+    "w3_structural": {
+      "claims": "all vertices translation-equivalent; near-vertex slopes positive; nonconvex interior humps; Rphi>=R2; no proof global minimum; no all-n claim",
+      "audit": "qualitative consistent with positive slopes/humps and R2<=Rphi from Phase47; no global proof; no overclaim."
+    },
+    "conclusion": "Semi-audit pass: all342 single-coset directions per C0/C1 have positive dRphi/dR2 at eps1e-5; w2~3180 evals and w4~3168 evals find no genuine interior/global Rphi improvement below n9 C1 .429682791149; w4 below_n9 flag and w2 tiny deficit are float artifacts at near-vertex (weights~1e-15 or1e-11), not genuine drops. No Rphi<=0; no genuine Rphi<n9 .429682791149. No finite-only Theta claim.",
+    "w1_dense_simplex_docs": {
+      "source": "w1_dense_simplex README/submission/outputs/01_continuous_coset.json/summary now present; CosetEval Phase37 w4 validated vertices",
+      "vertices": "C0 R2 .006290758767,Rphi .516431574789; C1 .261451487652,.429682791149; Phase37 w4 sparse top records match",
+      "rays": "all342 single-coset finite-diff slopes at vertex positive for Rphi and R2: C0 min dRphi5.5522(c193),C1 min8.9645(c11) => strict first-order local min both bases",
+      "multi_sparse": "104 multi-coset near-vertex/random sparse perturbations per base: best C0 Rphi .516927075558,R2 .006487230554; C1 .430301723918,R2 .261602524051; none below vertex/<=0",
+      "SLSQP": "softmax k=3,5,8 (2 starts) sparse<=20 continuous: C0 best .516431576674 (near vertex), C1 .429689492894; all above vertex; no Rphi<=0/R2<=0",
+      "dense343": "not run (cost); sparse<=20 continuous + all rays/near perturbations only",
+      "audit": "w1 docs now present; SLSQP results no below-vertex improvement; supports first-order local min C0/C1. Values semi-audited from outputs; no independent dense eval."
+    }
+  },
+  "conclusion": "Semi-audit pass: w1 dense evaluator/rays/SLSQP: all342 single-coset slopes positive both bases (C0 min dRphi5.5522,dR2>0; C1 min8.9645,dR2>0),104 multi sparse none below vertex, SLSQP k=3,5,8 2 starts all above vertex (C0 best .516431576674,C1 .429689492894); dense343-dim nonconvex optimization NOT run. w2~3180/w4~3168 evals no genuine interior improvement; w4 below_n9 flag and w2 tiny deficit are float artifacts at near-vertex, not genuine drops. No Rphi<=0 and no genuine Rphi<n9 .429682791149. Semi-audit only; no finite-only Theta claim."
+}
