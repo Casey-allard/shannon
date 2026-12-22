@@ -16,3 +16,6 @@ LATEST/FINAL BEST: w2 COMPLETE FINAL docs confirm new best n21 Rphi .96067973174
 
 
 W5 UPDATE: w5 independently audited w2 structural-improved new best PASS on first variants sha1dfea9fae2f7e373,c9e9f9580bf75480: rank7,piv[0,1,2,3,4,5,13],bad0/823542,D7633,Decimal70 Rphi .960679731741804039641112140823818700841429684718438040180020447470064,R2 .619839300116530…,RJ .436234254541010…,Rfull−.494143490134384…; matches w2 Decimal80 .96067973174180403964… to rounding; beats ordered baseline by .007025307890343058, beats prior peer D7633 .9644766 by .0037969; R2 still worse baseline+.00879 Rphi-only. w5 auditing all15 peer variants incrementally; final docs/report pending.
+
+
+W1 FINAL: docs present;420s main9 workers deep search found NO candidate below starting ordered baseline .9677050396321487/no≤0; best within w1 remains .9677050396321487,D7317, globally superseded by w2 .9606797317418057. Totals proposals9950,feasible evals8577,order evals146763,queue exact evals10325,merged distinct8661,rankfail0,repairs163/163 failed,peer imports420; baseline35/35,selftest17/17,candidate validation19/19 PASS. Ordered record=perm[0,2,3,1,5,4,6..20]+one column shear col11+=5col8 distinct code same D7317/histogram.
