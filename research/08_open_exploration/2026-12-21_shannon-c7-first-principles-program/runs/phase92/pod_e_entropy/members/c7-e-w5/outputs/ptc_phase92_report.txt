@@ -1,0 +1,16 @@
+c7-pod-e/p92-w5 Phase 92 PTC audit report
+verdict: PASS
+baseline checks 37/37 passed
+D=7721 digest=a2c86ba19b091cc5850fce7c3ebefb3672e0c75a17382a9ea8b7b39d3e007ec2
+R_phi Decimal: 0.946897810168119208484079903856647386892399686778280027321620223752462405520897363758903867502413872233624681668580279713890326101415577535024057332558829855180
+R2 Decimal: 0.603579007196691502605955030338760181368154087487617168389570952422597646406380635837404626242819884783450405069394177049120890652401046710926172941021194778769
+poll: orders raw/unique=201/180, near=169, Decimal ties=8, lower=0, matrices lower=0, any_new_best=False
+key orders: 18 total, ties=9, higher=9, lower=0
+propagation: checks 50/50, is_strictly_lower=False
+flags:
+ - PHASE92_BRIEF pinned 149-digit Decimal R_phi is correct only through decimal digit 145; its last 4 digits '2584' are wrong (true continuation 325588...). Our Decimal160 / independent Decimal120 dict evaluator / w3 Decimal220=320 agree with each other; baseline itself is unaffected.
+ - w1 06_decimal_eval.json first version had Ephi=0/Rphi=-target corruption; it was rewritten at 06:44 and 06:49 and now agrees with exact Decimal ties. Do not use the earlier file.
+ - w1 04_cost_dp.cpp current phi_val returns ln2 (0.693147...) at C<=1/3 instead of ln3; at C=1/3 with 3 equal children this is wrong. The (1/3,1/2) branch in the current file is the correct m=3,k=2 formula (w3's alert described an earlier/one-branch variant); w1 04_cost_dp produced only 'tables built' and no DP result by final poll. w1 fast_eval.hpp and the rewritten 05_validate_prefix.py agree with full phi to 7.8e-16/2.2e-16.
+ - w1 05_validate_prefix earlier R_J accumulation was wrong (EC summed over levels then one -log); fixed in 06:49 rerun. w1 06 Rphi strings only carry ~120 digits and their last few digits differ from the exact value due to local precision; our direct Decimal confirms the key orders exactly.
+ - w3 alert/03 decomposition: prefix-set cost decomposition validated on n21 11 orders (max abs diff 2.53e-13 float), n6 all 720 orders exhaustive DP match, n12 exact DP reproduces .5590882802896152 and 25920 optimum orders; w3 small-n9 DP check used old n9 D41 R_phi .42702612995651856, not current n9 KORDER D47 .4189652872167109784 (no effect on n21 order audit).
+ - w2 exact full 2^21 Boolean-lattice DP (same edge oracle as closure-lattice DP) reports opt_total=identity_total within -8.88e-16, opt R_phi=0.94689781016813335, optimal permutation count 311,351,040, 165 canonical tight orders, min non-tight edge slack 8.0000059920593003e-5; w2 Decimal100: all 67 tight edges vs double maxdiff 4.44e-14, all 165 tight path sums equal identity Ephi within 8.94e-97. Our independent Decimal120 confirms w2 opt and 4 canonical tight orders exact ties. w2 is the basis for 'baseline optimal over all 21! orders'; w5 did not re-run the 2^21 DP itself.
