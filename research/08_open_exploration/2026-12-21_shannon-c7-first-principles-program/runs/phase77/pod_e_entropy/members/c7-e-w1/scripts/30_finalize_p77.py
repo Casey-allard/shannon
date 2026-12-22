@@ -257,7 +257,8 @@ def main():
             "counts_total": counts_total,
             "queue_lines": queue_lines,
             "queue_lines_total": int(sum(queue_lines.values())),
-            "special_workers": [s for s in special if isinstance(s, dict)],
+            "special_workers": [{k: v for k, v in s.items() if k not in ("raw", "top", "improved", "best")}
+                                for s in special if isinstance(s, dict)],
             "wide_audits": wide_audits,
             "presweeps": presweeps,
         },
