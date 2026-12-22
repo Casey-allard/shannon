@@ -11,3 +11,29 @@ scratch/*
 memory/ARCHIVE_INDEX.sqlite*
 .agents/state/
 .DS_Store
+
+# ---------------------------------------------------------------------------
+# Research-repo guardrails (added 2026-12-22, repo-organization pass)
+#
+# Goal: stop NEW agent/compute run-exhaust and huge intermediate arrays from
+# bloating the repo. Git ignore NEVER untracks files that are already tracked,
+# so nothing here removes or hides existing history; it only prevents
+# accidental new additions of the patterns below.
+#
+# Intentionally commit one blocked file (e.g. a genuine certified witness):
+#     git add -f <path>
+# or add a narrow negation exception for a curated home, e.g.:
+#     !research/**/certificates/**
+# ---------------------------------------------------------------------------
+
+# Transient stream captures produced by runs/agents (not records)
+*.stdout
+*.stderr
+*.err
+*.out
+*.log
+
+# Large intermediate numeric arrays (compute exhaust). Commit curated results
+# and certificates, not solver scratch. Use `git add -f` for a real artifact.
+*.npz
+*.npy
