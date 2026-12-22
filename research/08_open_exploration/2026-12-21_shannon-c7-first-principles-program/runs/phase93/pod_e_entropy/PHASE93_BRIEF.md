@@ -1,0 +1,28 @@
+# Pod E — Phase 93 brief (goal round92; timeline solve-phase93, team board full): deep fresh random-gauge structural SA/ILS/exhaustive single-column replacements/order search around CURRENT n27=n18 D2069⊕n9 Kopt D47 record Rphi1.2391139908767391442627…, rank9,D97243,piv[0,1,2,3,5,9,18,20,22],hit40353606 bad0. Seek lower n27 or ≤0; if lower n48=n21⊕n27 propagates. Phase91 search was partial; go deeper. Deliver PHASE93_RESULTS.
+
+Write ONLY under `runs/phase93/pod_e_entropy/` (workers members/<name>/). Pinned Python `CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error`. Corridor unchanged; no unconditional Theta; EOH out of scope.
+
+## CURRENT n27 record (Phase90/91 verified, unchanged)
+
+K27=blockdiag(K18_D2069,KORDER_n9_D47), rank9,n=27,D=97243=2069*47,piv[0,1,2,3,5,9,18,20,22], hitting bad0/40,353,606=7^9−1 nonzero.
+K18=[[1,0,0,0,0,0,1,0,4,0,0,0,3,5,2,1,0,0],[0,1,0,0,0,0,3,0,0,0,0,3,2,0,0,6,0,0],[0,0,1,0,2,0,0,0,0,0,0,2,0,3,0,0,0,0],[0,0,0,1,0,0,0,5,0,0,3,0,0,0,0,0,0,5],[0,0,0,0,0,1,0,0,0,0,0,0,0,0,5,0,5,3],[0,0,0,0,0,0,0,0,0,1,0,3,0,0,0,5,0,0]] (6×18,rank6,piv[0,1,2,3,5,9],D2069,hit bad0/117648,Rphi .820148703660028165857…,R2 .5210083565049718908…).
+KORDER=[[1,4,0,5,0,6,1,6,4],[0,0,1,0,0,1,0,3,5],[0,0,0,0,1,4,2,4,6]] (3×9,rank3,piv[0,2,4],D47,hit bad0/342,Rphi .418965287216711).
+K27 rows1–6=K18 rows padded9 zeros; rows7–9=18 zeros+KORDER rows. D digest cd1f409ff0f30279c0645c4ee0b7ae910603e57104fd7c05e97601bad36dd946 (lex convention). Exact Decimal180/220 Rphi **1.23911399087673914426274184135993288820436368936666614206829564647499359169266428902904371873090347634032322146689181108880061221287344795640826222399906062200307579236643454621345**; R2 .66376492229732290138057619914217757984469497476335338874899238088768703048239967527634930868396302576676180607230223890919692263134457803544645521194075071046535959142270629126524>0; RJ .45875967978467033685…; Rfull −.49065779007062331961…; Ea9.402983011123714768…;target5.537065077863116234…;Cfull .00643240175084749058…;Z14.101930717569079968…;HminusL2.646311718334069720…. Phase91 proof/order: Rphi27(π)=Rphi18(π|18)+Rphi9(π|9) for any coordinate permutation, interleavings neutral; exact grid DP all4,686,825 interleavings neutral; exact n9 DP identity optimum120 orders; n18 local 306 insertions+153 transpositions+SD 10,800 evals no lower order; exact18!/27! order optimality NOT proved. Phase91 searches partial: w1 only triangular shear single-entry432evals0 below; w2 F1 exhaustive W-mixing3078evals0 below, n18 sampling/order etc partial. Phase93 MUST go deeper full budget.
+
+## Task
+
+Deep FRESH random-gauge structural SA/ILS/beam/evolution/exhaustive single-column replacements/order search around CURRENT n27 K27 rank9,D97243, allow D change. Reuse phase90/91 w1/w2 scripts; fresh seeds new93xxxx distinct prior phases; full budget deep multi-worker waves (do NOT cut short absent FINALIZE). Direct n27 exact evaluations are heavy (hit40353606); exploit valid factor-aware methods but any candidate must be verified direct. Priority:
+- Exhaustive single-column replacements around n27 under structural families (F1=[K18 0;W K9] mixing W∈F7^{3×18}, F2=[K18 U;0 K9] U∈F7^{6×9}) preserving rank9+hitting by theorem with exact D rebuilt via D' formulas; also general single-column replacement feasibility/rank9/hitting where tractable; exhaustive shears/scalings/entry edits in these families.
+- Deep fresh random-gauge SA/ILS/beam/evolution on n27 direct (or on factor n18 with lower evaluation cost, since any lower n18 by Δ lowers n27=n18_new⊕KORDER by Δ; likewise new n9 lower would lower n27 but n9 heavily searched). Push n18 direct structural SA/ILS/exhaustive single-column/pair/order deeper than Phase91 partial; n18 D2069,hit117648 much cheaper. Any n18 lower exactly gives n27 lower by additive theorem (validate new n27 direct rank9/hitting/D/Rphi before claiming).
+- Direct n27 order search: exact grid interleavings neutral; heuristic n18 order deeper (exact18! infeasible maybe); mixed factor/order search; F1/F2 mixing randoms/deep.
+- Constructive multi-column/deeper gauge mixing; track D,Rphi.
+Seek Rphi<1.23911399087673914426274184135993288820436368936666614206829564647499359169266428902904371873090347634032322146689181108880061221287344795640826222399906062200307579236643454621345 or≤0. Report fresh seeds, proposals/evals/time, best rows/exact metrics; exact validate any new best rank9/hitting40353606 bad0/D/Rphi/R2/Decimal.
+
+## Propagation if lower n27 by Δ (automatic check)
+
+- n48=n21 D7721⊕n27 current2.186011801044858352746821745216580275096763376144946169389915870227455997213561652787947586233317348573947903… → lowers by Δ, beats current n48 automatically.
+- Other products: n57 current best n21²⊕n15=2.581280576387224736359533788862168234480593472088… independent of n27; n30⊕n27=2.6049770882615693 worse, needs n27_new<1.215417479002394549470479933218… to beat n57. n60 current best n21²⊕n18=2.713944323996266582825927697286675651931207108336… independent; n33⊕n27=2.7451000813344735584 needs n27_new<1.207958233538532168678775203241… to beat n60. n51=n21²⊕n9=2.312760907552949395373…; n27⊕n24 needs n27_new<1.2133724344311798628549…. n30 unchanged. Periodic/n21-derived records unchanged. Report all affected/thresholds. Also if lower n18 byΔ lowers n27,n48,n57? thresholds accordingly.
+
+## Deliverables
+
+Root PHASE93_RESULTS.md/json,BRIEF,BLOCKER,LEDGER,ROSTER,POD_REPORT; members README.md,submission.json,scripts/,outputs/. w1 direct n27 deep fresh structural/exhaustive single-col/order; w2 independent deep direct n27 + factor n18 SA/ILS/exhaustive; w3 baseline/order/feasibility/probes/propagation; w5 PTC audit.
