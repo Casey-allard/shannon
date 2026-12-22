@@ -33,7 +33,8 @@ def main():
     counts = cand.get("counts", {})
     eq = [r for r in rows if (r.get("vs_baseline") or {}).get("classification") == "equivalent_Rphi"]
     better = [r for r in rows if (r.get("vs_baseline") or {}).get("classification") == "strictly_better_Rphi"]
-    worse = [r for r in rows if (r.get("vs_baseline") or {}).get("classification") == "worse_Rphi"]
+    worse = [r for r in rows if (r.get("vs_baseline") or {}).get("classification") == "worse_Rphi"
+             or (r.get("vs_baseline") or {}).get("classification_float") == "worse_Rphi_float"]
     fast = [r for r in rows if r.get("audit_level") != "full"]
 
     lines = []

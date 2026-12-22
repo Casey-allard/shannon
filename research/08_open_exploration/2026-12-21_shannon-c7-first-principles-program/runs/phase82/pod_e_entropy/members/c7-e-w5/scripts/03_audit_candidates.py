@@ -262,7 +262,8 @@ def main():
             "equivalent_Rphi": sum(1 for r in rows if
                 (r.get("vs_baseline") or {}).get("classification") == "equivalent_Rphi"),
             "worse_Rphi": sum(1 for r in rows if
-                (r.get("vs_baseline") or {}).get("classification") == "worse_Rphi"),
+                (r.get("vs_baseline") or {}).get("classification") == "worse_Rphi"
+                or ((r.get("vs_baseline") or {}).get("classification_float") == "worse_Rphi_float")),
             "full_audited": sum(1 for r in rows if r.get("audit_level") == "full"),
             "structural_fast": sum(1 for r in rows if r.get("audit_level") != "full"),
             "structural_FAIL": sum(1 for r in rows if not r.get("structural_pass")),

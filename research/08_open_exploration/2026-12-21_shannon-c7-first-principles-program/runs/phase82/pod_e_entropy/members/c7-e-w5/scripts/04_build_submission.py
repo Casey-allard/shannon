@@ -131,7 +131,7 @@ def main():
             "scripts/ptc82.py", "scripts/p82_lib.py",
             "scripts/01_audit_baseline_n24.py", "scripts/02_poll_peers.py",
             "scripts/03_audit_candidates.py", "scripts/04_build_submission.py",
-            "scripts/05_final_report.py",
+            "scripts/05_final_report.py", "scripts/06_merge_shards.py",
             "outputs/ptc_phase82_baseline_D23163_audit.json",
             "outputs/ptc_phase82_candidate_audits.json",
             "outputs/ptc_phase82_peer_candidates.json",
