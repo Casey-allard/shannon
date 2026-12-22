@@ -1,0 +1,42 @@
+# c7-v-w1 — Phase-77 submission
+
+Worker c7-v-w1 (Pod V, lead c7-pod-v), Phase 77 (goal round 76), timeline solve-phase77, tree tree-6be26c8968d658d3; no new team task. Write scope only runs/phase77/pod_v_verify/c7-v-w1/; phase0–76 read-only. Pinned env as assigned. Baseline docs README_phase76_baseline.md, submission_phase76_baseline.md; phase76 hash baseline outputs/phase76_hashes_baseline.json.
+
+## Answer — NEWEST n21 STRUCTURAL RECORD D7721 `R_phi .9468978101681325`; NEW n24 `1.099388473121775`
+
+PodE w1 active wave (budget420s) first found valid D7015 intermediate `.9515559318615994`, then final D7721 best near end. Follow-up budget360s and wave3 budget240s found no further lower; final w1 states best `.9468978101681191` (own full `.9468978101681325`, diff1.3e−14). Final K gauge differs earlier D7721 K only row0col20 2→5 (coordinate20 sign flip); own full both same code metrics. Full receipts `outputs/own_w1_state_D7721_final.json`, `outputs/own_w1_state_D7721_latest.json`, `outputs/own_w1_state_anneal1_new.json`, `outputs/deepsearch_phase77_audit.json`.
+
+### Newest n21 D7721 own full exact
+**rank7, pivots [0,1,2,3,4,7,11], hitting bad0/823542 (full brute all nonzero), D7721, Z7.832192218161072, Ea7.495250506851114, target4.4136727443008965, Cfull.019341592981391733, R_phi `.9468978101681325`, R2 `.6035790071966822` >0, RJ `.4161688672901347`, R_full `−.4681753191386666`.** Hist `{0:1,3:2,4:6,5:12,6:20,7:44,8:64,9:140,10:258,11:372,12:546,13:698,14:958,15:1374,16:1472,17:1058,18:510,19:156,20:28,21:2}` sum7721. Own full MITM/trie/brute confirm no subset bug.
+- **Beats current ordered baseline `.9594114929005784` by `.012513682732446` (~1.304%); beats valid D7015 intermediate `.9515559318615994` by `.004658121693467`; remains POSITIVE far above n9 `.429682791149` by `.517215019019`; no R_phi≤0.**
+- **Tradeoffs vs baseline:** R2 improves lower `.603579` vs `.609837`; RJ improves lower `.416169` vs `.435162`; Ea/target lower; **but Rfull regresses less negative `−.468175` vs `−.494143`; Cfull slightly worse higher `.01934159` vs `.01934004`; D +88 (7721 vs7633).** R_phi/R2/RJ record, not Pareto all.
+- Final K exact in receipt; signed gauge row0col20 5 vs earlier2; rank/D/hit identical.
+
+### Valid intermediate D7015 (superseded as Rphi record; lower R2/RJ tradeoff remains)
+PodE w1 wave at ~217s: own full **`.9515559318615994`** (reported `.9515559318615896`), rank7,piv[0,1,2,3,4,6,11],hitbad0/823542,D7015,Z7.832192218161072,Ea7.2631872270613504,target4.2770193566622945,Cfull.019945135284306977,R2 `.5607088239707645`>0,RJ `.4084557759022207`,Rfull `−.3622493458827605`. Hist in receipt `own_w1_state_anneal1_new.json`. Beat old baseline by `.007855561038979`; superseded by D7721. It retains lower R2/RJ than D7721 but worse Rfull/Cfull.
+
+### Other evaluated alternatives (not records)
+- **D7577** own `.9491389150634113` (reported `.9491389150634024`),rank7,piv[0,1,2,3,5,7,13],hitbad0/823542,D7577,Z7.832192218161072,Ea7.671575236265931,target4.517503783924329,Cfull.019145071619860808,R2 .61383225133312>0,RJ .4219292567059991,Rfull−.561793830781705; Rphi worse than D7721 record; Rfull/Cfull better than baseline/D7721 but R2/RJ worse; not record.
+- **D7561** own `.9502767824957914`,rank7,piv[0,1,2,3,4,5,11],hitbad0/823542,D7561,Z7.832192218161072,Ea7.668856926280866,target4.515903072823256,Cfull.019145310347064647,R2 .6158215095272306,RJ .420618975898285,Rfull−.5602055889844926; same tradeoff, Rphi worse; not record.
+- D7661 order-only `.9506961412791801` worse/no K exposed; not record.
+
+### Current ordered baseline own exact D7633
+rank7,piv[0,1,2,3,4,5,13],hitbad0/823542,D7633,Z7.832192218161072,Ea7.539485984017253,target4.43972136265206,Cfull.019340037063971794,R_phi `.9594114929005784` (brief range `.5704–.8537` e−13 spread),R2 `.609837116102768`>0,RJ `.4351618202120777`,Rfull `−.4941434901343822`; hist matches structural. **Superseded old baselines:** ordered D7317 `.967705/.964476/.960993/.960679` historical only; final `.959411` was pre-Phase77 baseline, now superseded by D7721 `.9468978`.
+
+## NEW n24 from D7721 ⊕ line(1,2,3) — own full direct validation
+**rank8, pivots [0,1,2,3,4,7,11,21], FULL brute hitting bad0/5764800 nonzero, full independent MITM D=23163 (=7721·3) exact Cartesian, Z10.509473441956603, Ea8.259498469962315, target4.863709791306615, Cfull.011369900944571843, R_phi `1.099388473121775`, R2 `.6848302182853301` >0, RJ `.49742007837921154`, R_full `−.38692410805001476`.** Hist in receipt `own_n24_propagation_from_D7721_phase77.json`.
+- Additivity vs own n21 D7721 + line: sum R_phi1.099388473121783 diff−8e−15; R2 sum.6848302182853343 diff−4.2e−15; RJ sum.4974200783787868 diff+4.25e−13; Rfull sum−.3869241080500136 diff−1.2e−15; Z/Cfull products exact.
+- **Beats current official Phase76 n24 `1.1119021558537812` D22899 by `.012513682732006` (~1.1254%); beats D7015 intermediate n24 `1.104046594815241` by `.004658121693466`; positive far above n9 `.429682791149`; no R_phi≤0.**
+- **Tradeoffs vs official n24:** R2 improves lower `.684830` vs `.691088`; RJ improves lower `.497420` vs `.516413`; Ea/target lower; Z same; **but D higher23163 vs22899; Cfull slightly worse higher `.01136990` vs `.01136899`; Rfull worse less negative `−.386924` vs `−.412892`.** R_phi/R2/RJ record not Pareto all.
+- **Valid D7015 n24 intermediate** own `1.104046594815241`,D21045,rank8,piv[0,1,2,3,4,6,11,21],hitbad0/5764800,Ea8.027435190172552,target4.727056403668013,Cfull.011724691587028602,R2 .6419600350594159,RJ .4897069869912194,Rfull−.2809981347941086; beat official by.00785556 but superseded as Rphi by D7721 n24; D7015 n24 lower R2 .64196 tradeoff, worse Rfull/Cfull. Receipt `own_n24_propagation_from_w1new_phase77.json`.
+
+## Worker audit / rounding flags
+- **PodE w1 active wave:** initial wave budget420s found D7015 ~217s, D7721 near completion; final states anneal1/annealr1/order1/order2/order3/colorderg1 + annealk1/annealr1 etc best D7721 `.9468978101681191`; self `validation_newbest2.json` rank7,piv[0,1,2,3,4,7,11],D7721,hitbad0/823542 full, agrees own. Follow-up budget360s from D7721: order evo/ILS/SA best `.9468978101682843` high rounding; structural states all D7721 baseline `.1191`; no lower. Wave3 budget240s explored alternatives D7015/D7561/D7577/D7661: best D7577 `.949139`/D7561 `.950277`/D7661 `.950696`, none below D7721; completed. K final gauge sign20 verified own.
+- **PodE w2:** peer poll best baseline D7633 `.9594114929005704`; improved False; its wave best baseline/high rounding; no lower. **PodS w1:** high-rounding baseline `.9594114929008253/.900581`, below False; no lower. **PodS w2:** fast baseline `.959411492900557` slightly low rounding artifact;210 swaps local optimum,375 order evals no improve,511 edits best tie; bestR2 .4611259 at Rphi1.0467 tradeoff; no lower. **PodS w4:** `genuine_below_baseline True` only rounding high relative `.9008253`; own `.9005784` lower → NOT genuine; bestR2 .559566/Rphi1.0636? earlier; no lower. **PodS w5/PodV w2/w4/w5:** early baseline/receipt audits pass; PodV w2 checked bestR2 tradeoff; no genuine lower before PodE w1 discoveries.
+- No stale factors: baseline K current D7633, not old ordered D7317/PodS .964476/n18D1689/n15D563. No D subset/kernel bug: own full MITM D7015,D7721,D7577,D7561,n24 D21045/D23163; full brute hitting all. No raw-key/order/pivot/int64 overflow; spread only e−13/e−14 rounding. R2 positivity already dead finite; actual candidates R2 positive.
+
+## Verdict/carried
+Finite stochastic/order search **not global proof/no all-n positivity/no Θ**; no R_phi≤0; R_phi actual positive sole live/unproved. Corridor unchanged `3.2588407547461085≤Θ(C7)≤θ(C7)=3.3176672073940954`; **α(C7⁴)=108 never upper** (authority108–112,Lean114); n2 global OPEN. Current records n12 `.559088280290`, n15 `.6874849560509926`, n18 `.8201487036600299`, **n21 `.9468978101681325` D7721**, **n24 `1.099388473121775` D23163**.
+
+## Receipts
+outputs/selftest_phase77.json,outputs/phase77_claim_audit.json,outputs/deepsearch_phase77_audit.json,outputs/own_baseline_order959_phase77.json,outputs/own_w1_state_anneal1_new.json,outputs/own_w1_state_D7721_latest.json,outputs/own_w1_state_D7721_final.json,outputs/own_w1_alt_D7577.json,outputs/own_w1_alt_D7561.json,outputs/own_n24_propagation_from_w1new_phase77.json,outputs/own_n24_propagation_from_D7721_phase77.json,outputs/weak_trmi_conditional_audit.json,outputs/weak_trmi_linear_K_audit.json,outputs/hashes.json,outputs/check_hashes.txt; submission.json mirrors hashes.

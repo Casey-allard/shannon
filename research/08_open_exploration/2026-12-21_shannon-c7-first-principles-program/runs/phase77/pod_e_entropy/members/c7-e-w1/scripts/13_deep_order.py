@@ -76,8 +76,10 @@ def write_hist(role, rec, tag):
 
 
 class Ctx:
-    def __init__(self, role, K0, seed, seconds):
+    def __init__(self, role, K0, seed, seconds, tag=None):
         self.role = role
+        self.tag = tag
+        self.state_name = f"state_{role}" + (f"_{tag}" if tag else "") + ".json"
         self.K = np.array(K0, dtype=np.int64) % 7
         rr = L.rref_mod7(self.K)
         self.R, self.piv = rr
@@ -120,7 +122,7 @@ class Ctx:
         self.state["complete"] = bool(time.time() >= self.deadline)
         if extra:
             self.state.update(extra)
-        p = OUT / "states" / f"state_{self.role}.json"
+        p = OUT / "states" / self.state_name
         tmp = str(p) + ".tmp"
         with open(tmp, "w") as f:
             json.dump(self.state, f)
@@ -612,6 +614,8 @@ def main():
     ap.add_argument("--seconds", type=float, default=420.0)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--candidate", default=None)
+    ap.add_argument("--tag", default=None,
+                    help="optional unique tag for the state file (concurrent same-role workers)")
     args = ap.parse_args()
     rng = np.random.default_rng(args.seed)
     if args.candidate:
@@ -619,7 +623,7 @@ def main():
             K0 = np.array(extract_K(json.load(_f)), dtype=np.int64)
     else:
         K0 = M.ORDERED_BASELINE.copy()
-    ctx = Ctx(args.role, K0, args.seed, args.seconds)
+    ctx = Ctx(args.role, K0, args.seed, args.seconds, tag=args.tag)
     ctx._save()
     log(args.role, "START seconds", args.seconds, "seed", args.seed,
         "baseline", repr(ctx.best["R_phi"]), "D", ctx.best["D"],
