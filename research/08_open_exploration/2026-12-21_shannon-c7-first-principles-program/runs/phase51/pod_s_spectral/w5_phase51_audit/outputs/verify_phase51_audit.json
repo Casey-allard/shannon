@@ -1,0 +1,96 @@
+{
+  "worker": "c7-s-w5",
+  "phase": 51,
+  "task": 222,
+  "tree": "tree-6be26c8968d658d3",
+  "pass": true,
+  "audit_complete": true,
+  "audit_type": "semi-audit: w1 partial scan/w2/w3 summaries audited; D discrepancy resolved by reasoning from D141xD3 product and w3 script inspection; w4 pending; no full independent D-trie/shear recomputation by w5.",
+  "supersedes": "early audit before worker outputs",
+  "discrepancies": [
+    "RESOLVED D discrepancy for n15 split_s0: w1 D=423 is correct; w3 reports D=625 erroneously. w3 script K15split = block diag of K12(D141) and line L3(D3); D15 product count=141*3=423. w3 line76 prints len(D) from a stale/wrong D variable/metadata, not the actual D15 used in metrics. R2/Rphi/RJ/Rfull/Ea/target/Cfull match w1 and are valid; only w3 D=625 label is wrong.",
+    "w4 pending/no independent extension outputs audited; w2 n18 twist search reported no Rphi improvement but w5 did not independently recompute each.",
+    "Semi-audit only: no full independent recomputation of w1/w2/w3 candidates.",
+    "w1 full scan2401 rows complete: best R2 updated to .378597393832 at s[5,5,0,0],D429,Rphi .771842871391 (earlier partial best .4088446711). Best Rphi unchanged .7217439711627698 s0 D423. No local order/edit/L rescans; L-choice covered up to syndrome reparam. w4 pending."
+  ],
+  "checks": {
+    "baselines": {
+      "D141_n12": {
+        "R_phi": 0.5692533082091198,
+        "D": 141,
+        "R2": 0.341589235681
+      },
+      "n9": {
+        "R_phi": 0.429682791149129
+      },
+      "n15_product": {
+        "R2": 0.028246190992525122,
+        "D": 429
+      },
+      "n18_product": {
+        "R2": 0.012581517534207887,
+        "R_phi": 1.0328631495780098,
+        "D": 1521
+      }
+    },
+    "w1_n15_shears_partial": {
+      "source": "w1_n15_shears outputs/01_n15_shear_scan.json+02_validate_best_n15.json+summary; README/submission now present",
+      "completion": "FULL2401 s\u2208F7^4 finished293.36s; rows count2401; D range403-651; earlier partial200 superseded",
+      "K12_validation": "D141 validated R2 .341589235681,Rphi .569253308209,Rfull -0.047301849339",
+      "best_Rphi_s0": {
+        "R_phi": 0.7217439711627698,
+        "R2": 0.422840446769817,
+        "D": 423,
+        "R_J": 0.349594441602,
+        "R_full": 0.033949361749,
+        "Ea": 4.576529394708,
+        "target": 2.694947024712,
+        "Cfull": 0.065291306291,
+        "note": "improves prior n15 best .72638980658 but above n12 record .569253308209"
+      },
+      "best_R2": {
+        "value": 0.378597393832,
+        "s": [
+          5,
+          5,
+          0,
+          0
+        ],
+        "D": 429,
+        "R_phi": 0.771842871391
+      },
+      "K15_validation": "best rows validated rank5,hitting all16806 nonzero bad0",
+      "audit": "full2401 scan complete; best Rphi .721744 > D141 .569253; best R2 .378597 positive; no Rphi<=0/R2<=0; values from w1 outputs semi-audited.",
+      "not_run": "no local order/edit/L rescans due wrap; L-choice covered up to syndrome reparametrization"
+    },
+    "D_discrepancy_resolution": {
+      "w1_D": 423,
+      "w3_reported_D": 625,
+      "correct_D": 423,
+      "reason": "w3 script K15split=vstack(hstack(K12,0_4x3),hstack(0_1x12,L3)); D15=K15perp\u2229box should be D141\u00d7D3 for block-diagonal K; D3 line has3 vectors; 141*3=423. w3's printed len(D)=625 comes from stale/wrong D variable at line76, not actual D15; w3 metrics match w1 and remain valid. w1 D423 correct; w3 D625 metadata error.",
+      "audit": "flag w3 D count bug; same Rphi/R2 metrics unaffected.",
+      "w1_note": "w1 exact D423=3*141 (D12 kernel141 \u00d7 {0,\u00b1v}); w3 D625 not reproduced though metrics same; w1 correct."
+    },
+    "w3_structure": {
+      "ranks": "split K15 rank5,rankA12=4,rankB3=1,MI0; shear example K15 rank5,rankA12=4,rankB3=2,MI=ln7",
+      "neighbors": "min Rphi .774837 (above split .721744)",
+      "audit": "structural ranks/MI consistent; D625 label bug flagged; no Rphi below D141; no all-n proof"
+    },
+    "w2_n18_twists": {
+      "baseline_D141_plus_K6min": {
+        "R_phi": 0.866100712543,
+        "R2": 0.513544025631,
+        "D": 1551,
+        "R_J": 0.41423425,
+        "R_full": 0.0008692617
+      },
+      "K6star_Rphi": 0.897447887,
+      "K6bestR2_Rphi": 0.896675358,
+      "twist_search": "234 evals no Rphi improvement (best baseline Phi0); bestR2 .426075595758 at Phi...,Rphi .947642918",
+      "audit": "n18 candidates all >D141 .569253; no Rphi\u22640/R2\u22640; numeric semi-audit."
+    },
+    "w4": "pending/no output audited at wrap.",
+    "conclusion": "Semi-audit pass: D141 baseline .5692533082091198 remains best; w1 partial200 n15 rows best s0 Rphi .7217439711627698,D423, bestR2 .4088446711; w3 same metrics but wrong D625 metadata\u2014true D423 shown by 141*3; w2 n18 D141+K6min baseline Rphi .866100712543,D1551,twist234 evals no improvement; no Rphi<.569253 or\u22640. w4 pending. No finite-only Theta claim."
+  },
+  "conclusion": "Semi-audit pass: D141 baseline .5692533082091198 remains best; w1 FULL2401 n15 scan best Rphi s0 .7217439711627698,R2 .422840446769817,D423 (improves prior n15 .72638980658 but >n12 record); best R2 .378597393832 s[5,5,0,0],D429,Rphi .771842871391; K15 rank5,hitting16806 bad0; D discrepancy w1 D423 correct vs w3 D625 metadata error (true=141*3); w3 ranks/structure; w2 n18 baseline .866100712543,twist234 no improvement; w4 pending. No Rphi<.569253 or<=0. No finite-only Theta claim."
+}

@@ -1,0 +1,18 @@
+# c7-e-w5 — Phase 51: independent n15/n18 records; n15 improves to .721743971163; n18 unchanged .859365582298; w2 old candidates invalid
+
+**Member:** `c7-e-w5`, timeline `tree-6be26c8968d658d3`, task `task-221`. **Harness PASS 4/4** (`outputs/ptc_phase51_report.json/.txt`).
+
+## Known records independently verified
+- **n15 old record** = n12 base D141 (phase47 base identity order `Rφ=.573899143626`) ⊕ line L=(1,2,3): rank5,bad0/16806,D423,Z4.349988393135, **R2=.429851083440**, **Rφ=.726389806580**, RJ=.353453690573, Rfull=.033949361749. Matches record.
+- **n15 improved valid record** = n12 D141 **optimized-order** plane (D141,Rφ=.569253308209,R2=.341589235681) ⊕ line L: rank5, bad0/16806, **D=423**, Z4.349988393135, Ea4.576529394708, target2.694947024712; **R2=.422840446769818**, **Rφ=.721743971162774**, RJ=.349594441601769, Rfull=.033949361749380. Additivity exact (.569253308209+.152490662954). **Lower than old n15 record .726389806580 by .004645835417**; still far above n9 `.429682791149` and positive. (w1 product/trie same .72174397116277; w3 predicted; w4 grid value high by 4.98e−6.)
+- **n18 record** n9 C1²: rank6,bad0/117648,D=**1681**, Z5.836946568353, Ea5.802575716507, target3.416919856552; **R2=.522902975303**, **Rφ=.859365582298**, RJ=.405259146275, Rfull=−.094288885041. Matches record; unchanged.
+
+## Audit
+- **w1 `n15_shear_scan.json`:** valid; all **2401** D141 shears feasible/rankfail0/hittingfail0; product K15 D423,Rφ `.7217439711627742`; best Rφ `.7217439711627729` at s=[0,0,0,0] D423; best R2 `.3785973938318654` at s=[5,5,0,0] D429; s=[0,0,0,1] D**469**,Rφ `.91404523381869` matches our full-preimage check; no below-target. (Its note flags HminusL prefix-weight bug removed—HminusL not used.)
+- **w2 `01_extend_scan.json` — INVALID candidates (must not cite):** claimed n15 s=[0,0,0,1] D141,Rφ `.569253308209`; **true D=469=141+164+164,Rφ=.914045233818689** because it omitted box12 preimages with nonzero K12 syndromes. Claimed n18 twist it0 D41,Rφ `.429682791149`; **true D=2423,Rφ=1.434572533446** because it restricted dA to syndrome0 D9, omitting nonzero-syndrome box9 dA. Hence its `improved_n15_record/improved_n18_record/below_n9` claims were artifacts.
+- **w2 `02_fixed_scan.json`:** corrected full-preimage computation; n15 shear subset s4=0 (343) D423–649 best Rφ1.648; n18 valid twists60 D2233–2463 best Rφ1.296,R2 .76097; flags **improved n15/n18 False, below_n9 False, any Rφ≤0 False**; product_new_record D423,Rφ `.7217439711627702`,R2 `.42284044676981747` valid and matches independent. **Minor flag:** summary `n15_product_Rphi=1.402988/R2=.948052/D=2355` is inconsistent with its own product_new_record D423/.721744; likely summary bug; flags correct.
+- **w3 `01_n15_n18_theory.json`:** theory correct: n15 direct sum/shear extension, D423 for optimized D141+line; predicts `.721743971163` drop and n18 C1² `.859365582298`, D1681; general n15 shears up to 7^4 classes and D varies; no overclaim.
+- **w4 `n15_tests.json`:** partial, n15 only (**n18 not evaluated**); D141+line direct D423,bad0,R2 `.42284044676981836` matches; Rφ `.7217489528368191` is **+4.98e−6 above exact** `.721743971163` (φ-grid interpolation artifact); shear/permutation samples all above; best_R2 perm38 `.348874124929`; no overclaim.
+- **No Rφ≤0 or below n9 `.429682791149`**; n18 record not improved; n15 valid improved record `.721743971163` remains positive/above n9; no all-n proof; no unconditional Θ claim; corridor unchanged; EOH out of scope.
+
+Run: `CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/opt/python@3.15/bin/python3 -B -W error scripts/phase51_harness.py`.
