@@ -1,0 +1,13 @@
+# Pod S — Phase 73 LEDGER (timeline solve-phase73, tree-6be26c8968d658d3)
+
+| # | Item | Status | Evidence |
+| --- | --- | --- | --- |
+| CF1 | **NEW n21 order record .967705039632162** | VERIFIED w1,w5 | perm[0,2,3,1,5,4,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],Kbase[:,perm];rank7,hitting823542bad0,D7317,Z7.832192218161072;Rphi .967705039632162(w5 .9677050396321647),R2 .6110491316828526,RJ .4487898937190815,Rfull−.41908259929044966,Ea7.405797397545263,target4.360997153261569,Cfull.01941101570975693;beats base.9694505041325705 by.0017454645004085,swap45 by.001207463730,oldD6207 by.0049343269815184;still>n9,positive/no≤0;w1 outputs/02_order_record+validation;w5 verified;docs present. |
+| CF2 | Base D7317 structure/local probe | VERIFIED w3,w5 |rank7,pivots[0,1,2,3,4,8,12],free14,RREF98,MI(9|12)=6ln7,hitting823542bad0,D7317,gap.358482005049,b*margin.898367659032,Iq20.823502485920 ratio21.479696381768,sign orbit1048576/stab2;local60:34valid,3sym-equal,31worse none lower,best distinct .989402568063,minR2.455638307423 atRphi1.041478337;no≤0;docs present. |
+| CF3 | w2 orders/edits | VERIFIED w5 |full MITM baseline rounding;order329 evals30.6s best perm swap[4,5] .9689125033626755 intermediate,bestR2.3941273561908787;edits24 rank7,9hitting best1.037 worse;row10/1 best1.291 worse;sign invariant;docs present. |
+| CF4 | w4 independent evolution | VERIFIED w5 |210 attempts,105 valid,101 unique57.0s,best baseline.9694505041328032 rounding,no mutation lower;validated swap45 .9689125033622359;adjacent swap .9689124896512205 lower than swap45 but above w1 final;no≤0;docs present. |
+| CF5 | w5 audit | pass:true |base full MITM;swap45 intermediate verified .9689125033620156;w1 best order full-kernel verified .9677050396321647,R2.6110491316828455,RJ.4487898937186836,Rfull−.41908259929045055;beats baseline/swap45;no Rphi≤0;semi-audit only. |
+| CF6 | Open | OPEN |NEW n21 .967705039632162,D7317;still>n9;Rphi positive/no≤0;order hillclimb local not exhaustive21!;w4 210 attempts no lower;w2 edits samples;w3 local60 none lower;global min not proven;no all-n;Rphi positivity proof absent;float64;no exact cert;no finite-only Θ;corridor unchanged. |
+
+## One-line outcome
+**NEW n21 order Rphi RECORD .967705039632162(w5 .9677050396321647),D7317,rank7,hitting823542bad0 via w1 hillclimb perm[0,2,3,1,5,4,6..]; R2.6110491316828526,RJ.4487898937190815,Rfull−.41908259929044966; beats base .9694505041325705 by.0017454645004085,swap45 .9689125 intermediate,oldD6207 by.0049343269815184; still>n9;positive/no Rphi≤0.** w2 full MITM no lower;w4 210 attempts no lower;w3 local60 none lower;w5 pass true;float64;no all-n;corridor unchanged.

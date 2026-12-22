@@ -1,0 +1,15 @@
+# LEDGER (Phase 73) - Pod E, solve-phase73
+
+| ID | Item | Results | Status |
+| :--- | :--- | :--- | :--- |
+| R1 | NEW VERIFIED n21 record | order swap[4,5] of D7317 K; K_rref rows in root; rank7,piv[0,1,2,3,5,8,12],bad0/823542,D7317 MITM splits9–12 lex-equal/nullspace enum/DP hist; Decimal70 Rphi .968912503362002736846256954535961415509010423099299437965210540604697,R2 .611045271624601423459674884283205441901377073250506665401549215388552 (R2 worse +7.68e−5); improves baseline .96945050413256936598… by .00053800077056662913. | w5 independently PASS; Rphi-only record |
+| P1 | provisional w3 lower | 03_order_search.log natural .9694505041325909 adj-> .9677050396321745 wide-> .9677050396321745 adj2.1s wide23.8s; no JSON/rows or w5 audit at final. | PENDING not verified |
+| A1 | baseline/searches | w5 baseline PASS D7317 six MITM splits8..13+nullspace enum3^14+F7^7 DP,Decimal70 baseline .96945050413256936598…,R2 .6109684990837672…; w1 FINAL partial docs31/31 baseline PASS,9 workers13–16s,197 proposals111 feasible107 archive spaces no≤0, fixed Phase72 feasible_structure bval bug; w2 FINAL docs peer .967705 revalidated13/13. | baseline verified; searches partial |
+
+Verdict: NEW VERIFIED n21 Rphi record .9689125033620027(D7317,rank7,bad0/823542) via order swap[4,5], w5 independent PASS, R2 becomes .6110452716246 worse so Rphi-only not Pareto all; provisional w3 log lower .9677050396321745 pending rows/audit; w1/w2 searches incomplete; finite incomplete not global proof; no all-n proof/no unconditional Theta; corridor unchanged; EOH out of scope.
+
+
+UPDATE: w2 FINAL docs confirm peer Pod S w1 ordered permutation [0,2,3,1,5,4,6..20] on original D7317 gives BEST n21 Rphi .9677050396321487–.9677050396321745,D7317,rank7,bad0/823542,piv[0,1,2,3,5,8,12]; K canonical rows and R2 .6110491316828526 in PHASE73_RESULTS.json new_best_verified; w2 independently revalidated+validation13/13 PASS,w3 log agrees; beats baseline .9694505041325705 by .0017454645004 and swap4,5 .9689125 by .00120646; R2 slightly worse baseline+.0000806 so Rphi-only record; w5 FINAL docs present PASS independent audit .967705; w3 JSON/docs pending.
+
+
+FINAL UPDATE: w5 delivered FINAL docs/submission/outputs PASS overall_pass true; independent audit of BEST n21 ordered record sha16 426935a4747d2d36 at Decimal70 Rphi .967705039632149813510109386390231523125301096277345190896381269081021,R2 .611049131682853015043795257962750200898850731194912689903766371445300,RJ .448789893720646983246346178048316280979755686768929408052016937124842,Rfull−.419082599290450171642647637737714910408120834064333623340635187083381,D7317,rank7,bad0/823542; improvement baseline .001745464500419552473; R2 worse+.00008063,RJ better−2.56e−6,Rfull unchanged so Rphi-only record. All five w2 below-baseline RREFs audit PASS identical Decimal70; hillclimb643 orders independently recovered best; swap4,5 .9689125033620027 and swap1,2 .96945049042155 audited PASS. w3 original JSON/README/submission still missing; w1/w2 FINAL docs present.

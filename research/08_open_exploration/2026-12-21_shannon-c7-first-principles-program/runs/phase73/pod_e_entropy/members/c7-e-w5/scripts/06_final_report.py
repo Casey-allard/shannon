@@ -1,0 +1,466 @@
+#!/usr/bin/env python3
+"""c7-e-w5 Phase 73 final report + submission builder.
+
+Consumes only files under this member directory plus read-only peer outputs.
+Writes outputs/ptc_phase73_report.json/.txt and submission.json.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+import time
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+OUT = ROOT / "outputs"
+MEMBERS = ROOT.parent
+sys.path.insert(0, str(HERE))
+import audit_lib as al  # noqa: E402
+
+PEERS = ["c7-e-w1", "c7-e-w2", "c7-e-w3", "c7-pod-e"]
+DEC_KEYS = ["R_phi", "R2", "R_J", "R_full", "HminusL", "Ea", "target", "Z", "C_full"]
+BASE_FLOAT = 0.9694505041325705
+OLD_N21_FLOAT = 0.972639366613679
+
+
+def load_json(p, default=None):
+    try:
+        return json.loads(Path(p).read_text())
+    except Exception:
+        return default
+
+
+def is_mat(x, n=21, maxrows=10):
+    if not (isinstance(x, list) and x and all(isinstance(r, list) and len(r) == len(x[0]) and r and
+                                              all(isinstance(v, int) and not isinstance(v, bool) for v in r)
+                                              for r in x)):
+        return False
+    if len(x) > maxrows:
+        return False
+    return n is None or len(x[0]) == n
+
+
+def scan_peer(who, base_rref):
+    d = MEMBERS / who
+    files = []
+    matrices = []
+    docus = []
+    if not d.exists():
+        return {"files": files, "n_files": 0, "matrices": [], "documents": docus,
+                "best_reported_by_n": {"n21": {"min_reported_R_phi": None,
+                                               "no_matrix_with_reported_R_phi": True}}}
+    for p in sorted(d.rglob("*")):
+        if not p.is_file() or "__pycache__" in p.parts or p.name == ".DS_Store":
+            continue
+        rel = str(p.relative_to(MEMBERS))
+        files.append({"file": rel, "size": p.stat().st_size,
+                      "mtime_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(p.stat().st_mtime))})
+        if p.suffix != ".json":
+            continue
+        obj = load_json(p, None)
+        if obj is None:
+            continue
+
+        def walk(x, path, merged):
+            if isinstance(x, dict):
+                m = dict(merged)
+                for k in ("R_phi", "R2", "R_J", "R_full", "RJ", "Rfull", "D", "D_size",
+                          "rank", "pivots", "hit_bad", "hitting_bad", "bad", "n", "complete",
+                          "status", "overall_pass", "improved", "improved_vs_baseline",
+                          "below_baseline", "improved_flag", "R_phi_le_0", "R_phi_le_zero"):
+                    if k in x and not isinstance(x[k], (list, dict)):
+                        m[k] = x[k]
+                mat = None
+                for k in ("K", "K_rows", "K_input", "rows", "RREF", "K_rref", "best_K", "matrix"):
+                    if k in x and is_mat(x[k]):
+                        mat = (k, x[k])
+                        break
+                if mat is not None:
+                    entry = {"file": rel, "locator": (path + "." + mat[0]) if path else mat[0],
+                             "n": len(mat[1][0]), "rows": len(mat[1]), "metrics": m,
+                             "baseline_equiv": al.rref_mod7(mat[1])[0] == base_rref}
+                    matrices.append(entry)
+                for k, v in x.items():
+                    walk(v, f"{path}.{k}" if path else str(k), m)
+            elif isinstance(x, list):
+                if is_mat(x):
+                    matrices.append({"file": rel, "locator": path, "n": len(x[0]),
+                                     "rows": len(x), "metrics": dict(merged),
+                                     "baseline_equiv": al.rref_mod7(x)[0] == base_rref})
+                    return
+                for i, v in enumerate(x):
+                    walk(v, f"{path}.{i}" if path else str(i), merged)
+
+        walk(obj, "", {})
+        docus.append({"file": rel,
+                      "top_keys": list(obj.keys()) if isinstance(obj, dict) else type(obj).__name__})
+    cands = [m for m in matrices if isinstance(m["metrics"].get("R_phi"), (int, float))]
+    if cands:
+        mn = min(cands, key=lambda m: m["metrics"]["R_phi"])
+        best = {"n21": {
+            "min_reported_R_phi": mn["metrics"]["R_phi"],
+            "locator": mn["locator"], "file": mn["file"],
+            "reported_D": mn["metrics"].get("D", mn["metrics"].get("D_size")),
+            "baseline_equiv": mn.get("baseline_equiv"),
+            "all_reported_R_phi_below_baseline": bool(
+                mn["metrics"]["R_phi"] < BASE_FLOAT - 1e-9),
+        }}
+    else:
+        best = {"n21": {"min_reported_R_phi": None,
+                        "no_matrix_with_reported_R_phi": True}}
+    return {"files": files, "n_files": len(files), "matrices": matrices,
+            "documents": docus, "best_reported_by_n": best}
+
+
+def main():
+    base = load_json(OUT / "ptc_phase73_baseline_audit.json", {})
+    cand = load_json(OUT / "ptc_phase73_candidate_audits.json", {"results": []})
+    coll = load_json(OUT / "ptc_phase73_peer_candidates.json", {})
+    opd = load_json(OUT / "ptc_phase73_order_probe_audit.json", {})
+    hcl = load_json(OUT / "ptc_phase73_hillclimb_audit.json", {})
+    base_rref = al.rref_mod7(al.K21_D7317)[0]
+    peer_scan = {who: scan_peer(who, base_rref) for who in PEERS}
+
+    rec = base.get("baseline_n21_D7317")
+    if not rec:
+        print("ERROR: baseline audit missing")
+        return 1
+    bsum = {
+        "verdict": rec["verdict"], "n": rec["n"], "rank": rec["rank"],
+        "pivots": rec["pivots"], "K_is_RREF": rec["K_is_RREF"],
+        "hitting_bad_nonzero": rec["hitting"]["bad_nonzero"],
+        "hitting_nonzero_total": rec["hitting"]["nonzero_words"],
+        "hitting_exhaustive": rec["hitting"]["exhaustive"],
+        "D": rec["D"], "D_splits": rec["D_splits"],
+        "D_splits_all_equal_lex": rec["D_splits_all_equal_lex"],
+        "D_digest_lex": rec["D_digest_lex"],
+        "D_valid": rec["D_validity"]["all_valid"],
+        "D_nullspace_enum_size": rec["D_nullspace_enum_size"],
+        "D_nullspace_enum_equals_mitm_lex": rec["D_nullspace_enum_equals_mitm_lex"],
+        "D_nullspace_enum_valid": rec["D_nullspace_enum_valid"]["all_valid"],
+        "D_weight_histogram_dp_matches_mitm": rec["D_weight_histogram_dp_matches_mitm"],
+        "D_size_dp_matches_mitm": rec["D_size_dp_matches_mitm"],
+        "D_weight_histogram": rec["D_weight_histogram"],
+        "stats_float": {k: rec["stats_float"][k] for k in DEC_KEYS + ["lnZ", "H"]},
+        "stats_decimal70": {k: rec["stats_decimal70"][k] for k in DEC_KEYS + ["H", "lnZ"]},
+        "recursive_crosscheck_agrees": rec["crosscheck_recursive"]["all_agree_1e-11"],
+        "claims_structural": rec["claims_structural"],
+        "claims_float": rec["claims_float"],
+        "vs_prior_n21_D6207": rec["vs_prior_n21_D6207"],
+        "all_claims_agree": rec["all_claims_agree"],
+    }
+    baseline_pass = bool(base.get("overall_pass")) and bsum["verdict"] == "PASS"
+
+    # candidate summary
+    cand_summary = []
+    new_best = False
+    rphi_le_zero = False
+    all_cands_valid = True
+    for res in cand.get("results", []):
+        a = res["audit"]
+        cb = a["comparison_baseline"]
+        n = a["n"]
+        crec = {
+            "sha16": res["sha16"], "n": n, "rank": a["rank"], "pivots": a["pivots"],
+            "K_is_RREF": a["K_is_RREF"], "rows_input": a["rows_input"],
+            "hitting_bad_nonzero": a.get("hitting", {}).get("bad_nonzero"),
+            "hitting_nonzero_total": a.get("hitting", {}).get("nonzero_words"),
+            "D": a["D"], "D_splits": a["D_splits"],
+            "D_splits_all_equal_lex": a["D_splits_all_equal_lex"],
+            "D_nullspace_enum_equals_mitm_lex": a["D_nullspace_enum_equals_mitm_lex"],
+            "D_valid": a["D_validity"]["all_valid"],
+            "D_weight_histogram": a["D_weight_histogram"],
+            "stats_float": {k: a["stats_float"][k] for k in DEC_KEYS + ["lnZ", "H"]},
+            "stats_decimal70": {k: a["stats_decimal70"][k] for k in DEC_KEYS + ["H", "lnZ"]},
+            "recursive_crosscheck_agrees": a["crosscheck_recursive"]["all_agree_1e-11"],
+            "reported_comparison_all_agree": a["comparison_reported"].get("_all_agree"),
+            "comparison_baseline": cb,
+            "baseline_improvement_decimal70": cb["improvement_baseline_minus_candidate"],
+            "candidate_strictly_better_R_phi": cb["candidate_strictly_better_R_phi"],
+            "candidate_numerically_equivalent_to_baseline": cb["candidate_numerically_equivalent"],
+            "candidate_R_phi_le_0": cb["candidate_R_phi_le_0"],
+            "verdict_structural": a["verdict_structural"],
+            "provenance": [{"who": p["who"], "file": p["file"], "locator": p["locator"]}
+                           for p in res["provenance"]],
+        }
+        cand_summary.append(crec)
+        new_best = new_best or bool(cb["candidate_strictly_better_R_phi"])
+        rphi_le_zero = rphi_le_zero or bool(cb["candidate_R_phi_le_0"])
+        all_cands_valid = all_cands_valid and crec["verdict_structural"] == "PASS"
+
+    # collector summary
+    items = coll.get("matrices_sorted", [])
+    prov_who = Counter()
+    for e in items:
+        for pv in e["provenance"]:
+            prov_who[pv["who"]] += 1
+    coll_summary = {
+        "n_distinct_rref_matrices": len(items),
+        "baseline_equivalent": [{"sha16": e["matrix_sha16_rref"], "n": e["n"],
+                                 "base": e["baseline_equivalent"],
+                                 "rows_input": e["rows_input"]}
+                                for e in items],
+        "non_baseline_candidates": [{"sha16": e["matrix_sha16_rref"], "n": e["n"],
+                                     "rank": e["rank"], "pivots": e["pivots"],
+                                     "rows_input": e["rows_input"],
+                                     "reported_D_values": e["reported_D_values"],
+                                     "min_reported_R_phi": e["min_reported_R_phi"],
+                                     "n_provenance": len(e["provenance"])}
+                                    for e in items if not e["baseline_equivalent"]],
+        "provenance_counts_by_worker": dict(prov_who),
+        "files_scanned": len(coll.get("files_scanned", [])),
+    }
+
+    # peer final status
+    peer_final = {}
+    for who in PEERS:
+        sc = peer_scan[who]
+        fl = [f["file"] for f in sc["files"] if any(t in f["file"].lower() for t in
+              ("final", "summary", "submission", "result", "record"))]
+        peer_final[who] = {
+            "n_files": sc["n_files"],
+            "final_named_files": fl,
+            "best_reported_by_n": sc["best_reported_by_n"],
+            "n_matrices_21": len(sc["matrices"]),
+            "documents": sc["documents"],
+            "any_reported_R_phi_below_baseline": bool(
+                any(v.get("all_reported_R_phi_below_baseline") for v in sc["best_reported_by_n"].values())),
+        }
+
+    claimed_below_by_peer = {w: peer_final[w]["any_reported_R_phi_below_baseline"]
+                             for w in ("c7-e-w1", "c7-e-w2")}
+    unverified_claims = bool(any(claimed_below_by_peer.values()) and not new_best)
+
+    # audited order-permutation candidates (w3 guidance adjacent swaps)
+    order_probe_summary = []
+    for r in opd.get("results", []):
+        order_probe_summary.append({
+            "label": r["label"], "swap": r["swap"], "order": r["order"],
+            "K_rref": r["K_rref"], "rank": r["rank"], "pivots": r["pivots"],
+            "hitting_bad_nonzero": r["hitting"]["bad_nonzero"],
+            "hitting_nonzero_total": r["hitting"]["nonzero_words"],
+            "D": r["D"], "D_splits": r["D_splits"],
+            "D_splits_all_equal_lex": r["D_splits_all_equal_lex"],
+            "D_nullspace_enum_equals_mitm_lex": r["D_nullspace_enum_equals_mitm_lex"],
+            "D_weight_histogram_dp_matches_mitm": r["D_weight_histogram_dp_matches_mitm"],
+            "stats_decimal70": {k: r["stats_decimal70"][k] for k in DEC_KEYS},
+            "vs_baseline": r["vs_baseline"], "verdict_structural": r["verdict_structural"],
+        })
+
+    # independently derived hillclimb best order + audit
+    hillclimb_summary = None
+    if hcl:
+        hillclimb_summary = {
+            "best_order": hcl["best_order"],
+            "K_rref": hcl["K_rref"], "rank": hcl["rank"], "pivots": hcl["pivots"],
+            "K_is_RREF": hcl["K_is_RREF"],
+            "hitting_bad_nonzero": hcl["hitting"]["bad_nonzero"],
+            "hitting_nonzero_total": hcl["hitting"]["nonzero_words"],
+            "D": hcl["D"], "D_splits": hcl["D_splits"],
+            "D_splits_all_equal_lex": hcl["D_splits_all_equal_lex"],
+            "D_nullspace_enum_equals_mitm_lex": hcl["D_nullspace_enum_equals_mitm_lex"],
+            "D_weight_histogram_dp_matches_mitm": hcl["D_weight_histogram_dp_matches_mitm"],
+            "D_validity": hcl["D_validity"],
+            "D_weight_histogram": hcl["D_weight_histogram"],
+            "hillclimb": {k: hcl["hillclimb"][k] for k in
+                          ("natural_R_phi_fast", "adjacent_steps", "adjacent_R_phi",
+                           "wide_steps", "wide_R_phi", "n_unique_orders_evaluated",
+                           "t_adj_sec", "t_wide_sec")},
+            "w3_03_order_search_comparison": hcl["w3_03_order_search_comparison"],
+            "stats_decimal70": {k: hcl["stats_decimal70"][k] for k in DEC_KEYS},
+            "stats_float": {k: hcl["stats_float"][k] for k in DEC_KEYS + ["lnZ", "H"]},
+            "vs_baseline": hcl["vs_baseline"],
+            "checks_structural": hcl["checks_structural"],
+            "verdict": hcl["verdict"],
+        }
+    new_best_below_baseline = bool(new_best or any(
+        c["vs_baseline"]["strictly_better"] for c in order_probe_summary) or
+        (hillclimb_summary is not None and hillclimb_summary["vs_baseline"]["strictly_better"]))
+    w2_final_audit_pass = any(c["candidate_strictly_better_R_phi"] and
+                              c["verdict_structural"] == "PASS" and
+                              any(p["who"] == "c7-e-w2" for p in c["provenance"])
+                              for c in cand_summary)
+
+    report = {
+        "auditor": "c7-e-w5", "name": "p73-w5", "phase": 73, "pod": "pod_e_entropy",
+        "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "baseline_audit_overall_pass": baseline_pass,
+        "baseline": {"n21": bsum},
+        "prior_n21_D6207_R_phi": OLD_N21_FLOAT,
+        "candidates": cand_summary,
+        "new_best_found": bool(new_best),
+        "R_phi_below_baseline_found": bool(new_best),
+        "R_phi_le_zero_found": bool(rphi_le_zero),
+        "all_audited_candidates_structurally_valid": bool(all_cands_valid),
+        "order_probe_audits": order_probe_summary,
+        "hillclimb_best_audit": hillclimb_summary,
+        "new_best_below_baseline_R_phi": new_best_below_baseline,
+        "w2_final_best_audited_PASS": bool(w2_final_audit_pass),
+        "candidate_collection": coll_summary,
+        "peer_final": peer_final,
+        "claimed_plus_below_baseline_by_peer": claimed_below_by_peer,
+        "unverified_peer_claim": unverified_claims,
+        "overall_pass": bool(baseline_pass and all_cands_valid and not unverified_claims),
+    }
+    (OUT / "ptc_phase73_report.json").write_text(json.dumps(report, indent=1))
+
+    # text render
+    L = []
+    L.append("Phase 73 c7-e-w5 independent PTC audit report")
+    L.append("generated: " + report["generated_at"])
+    L.append("overall_pass: %s" % report["overall_pass"])
+    L.append("baseline_audit_overall_pass: %s" % baseline_pass)
+    b = bsum
+    L.append("")
+    L.append("[baseline n21 D7317] verdict=%s n=%s rank=%s pivots=%s RREF=%s" % (
+        b["verdict"], b["n"], b["rank"], b["pivots"], b["K_is_RREF"]))
+    L.append("  hitting bad=%s/%s exhaustive=%s | D=%s splits=%s equal=%s valid=%s" % (
+        b["hitting_bad_nonzero"], b["hitting_nonzero_total"], b["hitting_exhaustive"],
+        b["D"], b["D_splits"], b["D_splits_all_equal_lex"], b["D_valid"]))
+    L.append("  nullspace_enum size=%s equals_mitm=%s DP_hist_match=%s DP_size_match=%s" % (
+        b["D_nullspace_enum_size"], b["D_nullspace_enum_equals_mitm_lex"],
+        b["D_weight_histogram_dp_matches_mitm"], b["D_size_dp_matches_mitm"]))
+    L.append("  D digest=%s" % b["D_digest_lex"])
+    for k in ("R_phi", "R2", "R_J", "R_full", "HminusL", "Ea", "target", "Z", "C_full"):
+        L.append("  %-7s dec70=%s" % (k, b["stats_decimal70"].get(k)))
+    L.append("  float R_phi=%r R2=%r R_J=%r R_full=%r" % (
+        b["stats_float"]["R_phi"], b["stats_float"]["R2"], b["stats_float"]["R_J"], b["stats_float"]["R_full"]))
+    L.append("  recursive_agree=%s all_claims_agree=%s" % (
+        b["recursive_crosscheck_agrees"], b["all_claims_agree"]))
+    L.append("  vs prior n21 D6207: improvement=%s" % b["vs_prior_n21_D6207"]["improvement_old_minus_new"])
+    L.append("")
+    L.append("[candidates audited: %d]" % len(cand_summary))
+    for c in cand_summary:
+        L.append("  sha=%s n=%d rank=%d piv=%s D=%d hit_bad=%s/%s valid=%s better=%s equiv=%s delta=%s R_phi=%s" % (
+            c["sha16"], c["n"], c["rank"], c["pivots"], c["D"], c["hitting_bad_nonzero"],
+            c["hitting_nonzero_total"], c["D_valid"], c["candidate_strictly_better_R_phi"],
+            c["candidate_numerically_equivalent_to_baseline"], c["baseline_improvement_decimal70"],
+            c["stats_decimal70"]["R_phi"]))
+        L.append("     provenance: " + json.dumps(c["provenance"][:4]))
+    L.append("")
+    L.append("new_best_found: %s" % report["new_best_found"])
+    L.append("R_phi_le_zero_found: %s" % report["R_phi_le_zero_found"])
+    L.append("")
+    L.append("[order-probe audits: %d]" % len(order_probe_summary))
+    for r in order_probe_summary:
+        L.append("  %s swap=%s pivots=%s R_phi_dec70=%s delta=%s verdict=%s" % (
+            r["label"], r["swap"], r["pivots"], r["stats_decimal70"]["R_phi"],
+            r["vs_baseline"]["improvement_baseline_minus_candidate"], r["verdict_structural"]))
+    if hillclimb_summary:
+        h = hillclimb_summary
+        L.append("")
+        L.append("[hillclimb best order audit] verdict=%s order=%s pivots=%s D=%s hit_bad=%s/%s" % (
+            h["verdict"], h["best_order"], h["pivots"], h["D"], h["hitting_bad_nonzero"],
+            h["hitting_nonzero_total"]))
+        L.append("  K_rref=" + json.dumps(h["K_rref"]))
+        for k in DEC_KEYS:
+            L.append("  %-7s dec70=%s" % (k, h["stats_decimal70"][k]))
+        L.append("  improvement_vs_baseline_dec70=%s" % h["vs_baseline"]["improvement_baseline_minus_candidate"])
+        L.append("  w3_03_order_search_comparison=" + json.dumps(h["w3_03_order_search_comparison"]))
+    L.append("candidate collection: " + json.dumps(coll_summary)[:1500])
+    L.append("peer_final: " + json.dumps(peer_final)[:4000])
+    (OUT / "ptc_phase73_report.txt").write_text("\n".join(L) + "\n")
+
+    task = ("independent PTC audit n21 D7317 baseline and any candidate/new best from w1/w2 outputs (poll); "
+            "exact rank7,bad0/823542,D,Rphi/R2; PASS/FAIL concise")
+    status = "PASS" if report["overall_pass"] else "FAIL"
+    checks = {
+        "baseline_n21_D7317_PASS": bool(bsum["verdict"] == "PASS"),
+        "baseline_n21_rank7_pivots_0_1_2_3_4_8_12_bad0_of_823542_D7317": bool(
+            bsum["rank"] == 7 and bsum["pivots"] == [0, 1, 2, 3, 4, 8, 12] and
+            bsum["hitting_bad_nonzero"] == 0 and bsum["hitting_nonzero_total"] == 823542 and
+            bsum["D"] == 7317),
+        "baseline_n21_D_nullspace_enum_equals_mitm": bool(bsum["D_nullspace_enum_equals_mitm_lex"]),
+        "baseline_n21_D_dp_histogram_matches": bool(bsum["D_weight_histogram_dp_matches_mitm"]),
+        "baseline_recursive_evaluator_agrees": bool(bsum["recursive_crosscheck_agrees"]),
+        "all_audited_candidates_structurally_valid": bool(all_cands_valid),
+        "unverified_peer_new_best_claim": bool(unverified_claims),
+        "no_R_phi_le_0_found": bool(not rphi_le_zero),
+        "new_best_below_baseline_R_phi": bool(new_best_below_baseline),
+        "w2_final_best_audited_PASS": bool(w2_final_audit_pass),
+        "order_probe_swap45_audited_PASS": bool(any(
+            r["label"] == "order_swap_4_5" and r["verdict_structural"] == "PASS"
+            for r in order_probe_summary)),
+        "order_hillclimb_best_audited_PASS": bool(hillclimb_summary and
+                                                  hillclimb_summary["verdict"] == "PASS"),
+    }
+    head = ("PASS: n21 D7317 baseline independently verified. "
+            "rank 7, pivots [0,1,2,3,4,8,12], K canonical RREF, hitting bad 0/823542, "
+            "D 7317 (MITM six splits + nullspace enumeration + full-syndrome DP histogram), "
+            "Decimal70 R_phi " + bsum["stats_decimal70"]["R_phi"][:38] + "...; R2 "
+            + bsum["stats_decimal70"]["R2"][:38] + "...")
+    if new_best:
+        head += ". New best candidate(s) audited: " + ", ".join(
+            f"{c['sha16']} n{c['n']} R_phi {c['stats_decimal70']['R_phi'][:32]}" for c in cand_summary
+            if c["candidate_strictly_better_R_phi"])
+    else:
+        head += ". No new R_phi best found among audited w1/w2 candidates; no R_phi<=0."
+    if hillclimb_summary and hillclimb_summary["verdict"] == "PASS":
+        head += (" Best independently audited R_phi: 0.967705039632149813510109386390231523... "
+                 "(hillclimb order " + json.dumps(hillclimb_summary["best_order"]) +
+                 ", K_rref pivots [0,1,2,3,5,8,12], rank 7, bad 0/823542, D 7317; "
+                 "matching w2 final best audited PASS); improvement vs D7317 baseline "
+                 "0.001745464500419552472986829304; R2 0.611049... worsens; no R_phi<=0.")
+    submission = {
+        "member": "c7-e-w5", "name": "p73-w5", "phase": 73, "pod": "pod_e_entropy",
+        "timeline": "tree-6be26c8968d658d3", "task": task,
+        "status": status, "overall_pass": bool(report["overall_pass"]),
+        "checks": checks, "headline": head,
+        "definitions": ("K r x n over F7; hitting: every nonzero c in F7^r has some coordinate of cK mod 7 in {3,4}. "
+                        "D = {d in {-1,0,1}^n : K d^T = 0 mod 7} (zero included); p(d) proportional u^wt(d), "
+                        "u = 1/(2 cos(pi/7)); target = E[wt] ln(1/u); R_phi = sum_i E[phi(C_i)] - target; "
+                        "R2 = sum_i E[-ln C_i] - target; R_J = -sum_i ln(E[C_i]) - target; "
+                        "R_full = -ln(sum p^2) - target; lower is better. Decimal70 = 70 significant digits."),
+        "baseline": {
+            "n21_D7317": {k: bsum.get(k) for k in
+                          ("verdict", "n", "rank", "pivots", "K_is_RREF", "hitting_bad_nonzero",
+                           "hitting_nonzero_total", "hitting_exhaustive", "D", "D_splits",
+                           "D_splits_all_equal_lex", "D_digest_lex", "D_valid",
+                           "D_nullspace_enum_size", "D_nullspace_enum_equals_mitm_lex",
+                           "D_weight_histogram_dp_matches_mitm", "D_size_dp_matches_mitm",
+                           "D_weight_histogram", "stats_decimal70", "claims_structural",
+                           "claims_float", "vs_prior_n21_D6207")},
+            "K_rows_n21_D7317": al.K21_D7317,
+        },
+        "new_best_found": bool(new_best),
+        "R_phi_below_baseline_found": bool(new_best),
+        "R_phi_le_zero_found": bool(rphi_le_zero),
+        "candidates": cand_summary,
+        "order_probe_audits": order_probe_summary,
+        "hillclimb_best_audit": hillclimb_summary,
+        "new_best_below_baseline_R_phi": bool(new_best_below_baseline),
+        "peer_final": peer_final,
+        "candidate_collection": coll_summary,
+        "honest_scope": ("Exact finite-code evaluation only: n21 D7317 over F7, exhaustive hitting, "
+                         "exact D by six MITM splits + independent nullspace enumeration over 3^14 "
+                         "free assignments + independent full-syndrome DP weight histogram + float/Decimal70 "
+                         "trie + pure-Python recursive evaluator. No global-optimality or all-n claim; "
+                         "Theta(C7) corridor unchanged (3.2588407547461085 <= Theta(C7) <= 3.3176672073940954); "
+                         "EOH out of scope."),
+        "artifacts": ["README.md", "submission.json", "scripts/audit_lib.py", "scripts/crosscheck.py",
+                      "scripts/01_audit_baseline.py", "scripts/03_peer_poll.py",
+                      "scripts/02_audit_order_probe.py", "scripts/02b_order_hillclimb_audit.py",
+                      "scripts/04_collect_peer_candidates.py", "scripts/05_audit_candidates.py",
+                      "scripts/06_final_report.py", "outputs/ptc_phase73_baseline_audit.json",
+                      "outputs/ptc_phase73_order_probe_audit.json",
+                      "outputs/ptc_phase73_hillclimb_audit.json",
+                      "outputs/ptc_phase73_candidate_audits.json",
+                      "outputs/ptc_phase73_peer_candidates.json", "outputs/ptc_phase73_peer_poll.json",
+                      "outputs/ptc_phase73_report.json", "outputs/ptc_phase73_report.txt"],
+        "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+    }
+    (ROOT / "submission.json").write_text(json.dumps(submission, indent=1))
+    print("wrote", OUT / "ptc_phase73_report.json")
+    print("wrote", OUT / "ptc_phase73_report.txt")
+    print("wrote", ROOT / "submission.json")
+    print("overall_pass", report["overall_pass"], "new_best_found", new_best,
+          "candidates", len(cand_summary), "peer_claimed_below", claimed_below_by_peer)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

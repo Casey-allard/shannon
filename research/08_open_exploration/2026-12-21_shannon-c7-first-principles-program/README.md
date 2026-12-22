@@ -255,4 +255,5 @@ What changed in the corridor or in the diagnostic map, and what the next campaig
 - **2026-12-22 00:43 EST (Phase 71)** — Deep n18 search no improvement: D2069 record .8201487036600299 holds. Secondary R2-lower/Rphi-worse tradeoff .831372865 not record. No new n21/n24. Pod V: 30 entries,0 claims. See `PHASE71_SYNTHESIS.md`.
 - **2026-12-22 01:01 EST (Phase 72)** — PodS lower-left shear records .25097/.300947 REFUTED (D undercoverage; true D7985/30869, Rphi 1.0536/1.2846, R2 positive). n21 .9726393666137/n24 1.1169961080014 hold; deep searches no lower. Pod V: 32 entries,0 claims. See `PHASE72_SYNTHESIS.md`.
 - **2026-12-22 01:01 EST (Phase 72, late)** — Late PodE w1 n21 candidate verified by PodV: new n21 .969450504133 D7317 rank7 beats .972639366614; R2 .610968499 positive; n24 unchanged 1.116996108001. False PodS lower-left records refuted. See `PHASE72_SYNTHESIS.md`.
+- **2026-12-22 01:18 EST (Phase 73)** — New n21 order record .9677050396321487–.6324391 (D7317, rank7) beats .969450504133 by .0017454645; R2 .611049131683 positive, RJ .448789893719; n24 unchanged. Pod V: 33 entries,0 claims. See `PHASE73_SYNTHESIS.md`.
 
