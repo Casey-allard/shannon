@@ -22,6 +22,7 @@ PATTERNS = [
     "outputs/weak_trmi_linear_K_audit.json","outputs/weak_trmi_linear_K_audit.txt",
     "outputs/weak_trmi_conditional_audit.json","outputs/weak_trmi_conditional_audit.txt",
     "outputs/phase94_hashes_baseline.json",
+    "outputs/own_additive_n57_n60_phase91.json","outputs/own_eight_base_records_exact_phase95.json","outputs/own_eight_base_records_exact_phase95.txt","outputs/own_expanded_eight_and_propagation_phase95.json","outputs/own_expanded_eight_and_propagation_phase95.txt",
     "outputs/own_current_n30_n48_n51_periodicB_phase94.json","outputs/own_n30new_build_phase94.json","outputs/own_baseline_n27_phase90.json","outputs/own_factors_additive_phase89.json","outputs/own_higher_families_phase91.json","outputs/own_n33_candidate_build_phase95.json","outputs/own_n33_candidate_build_phase95.txt","outputs/own_n33_candidate_exact_phase95.json","outputs/own_n33_candidate_exact_phase95.txt","outputs/own_n33_candidate_D_phase95.pkl.gz","outputs/own_n33_new_record_and_n54_propagation_phase95.json","outputs/own_n33_new_record_and_n54_propagation_phase95.txt","outputs/own_coset_spectra_validation_phase95.json","outputs/own_coset_spectra_validation_phase95.txt",
 ]
 

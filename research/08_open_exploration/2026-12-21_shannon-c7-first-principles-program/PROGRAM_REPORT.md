@@ -63,26 +63,26 @@ Positivity history:
 | 15 | .687484956051 | .425035448063 | .045832330 |
 | 18 | .820148703660 | .521008356505 | .045563817 |
 | 21 | .946897810168 | .603579007197 | .045090372 |
-| 24 | 1.099388473121 | .684830218285 | .045807853 |
+| 24 | 1.099236811614 | .691776395712 | .045801534 |
 | 27 | 1.239113990877 | .663764922297 | .045893111 |
 | 30 | 1.365633219567 | .756864098830 | .045521107 |
 | 33 | 1.504221318888 | .949563264532 | .045582464 |
-| 36 | 1.634382766219 | 1.028614455260 | .045399521 |
-| 39 | 1.767046513828 | 1.124587363702 | .045308885 |
-| 42 | 1.893795620336 | 1.207158014393 | .045090372 |
-| 45 | 2.046286283290 | 1.288409225482 | .045473029 |
-| 48 | 2.185781923227 | 1.277872455335 | .045537123 |
-| 51 | 2.312531029736 | 1.360443106027 | .045343746 |
+| 36 | 1.634095866649 | 1.041754607579 | .045391552 |
+| 39 | 1.766750718927 | 1.138134926909 | .045301300 |
+| 42 | 1.893499825435 | 1.220705577600 | .045083329 |
+| 45 | 2.045990488389 | 1.301956788689 | .045466455 |
+| 48 | 2.185716006144 | 1.280891492701 | .045535750 |
+| 51 | 2.312227294867 | 1.374354323970 | .045337790 |
 | 54 | 2.451119129056 | 1.553142271729 | .045391095 |
-| 57 | 2.581280576387 | 1.632193462457 | .045285624 |
-| 60 | 2.713944323996 | 1.728166370898 | .045232405 |
+| 57 | 2.580984781486 | 1.645741025664 | .045280435 |
+| 60 | 2.713648529095 | 1.741713934105 | .045227475 |
 
-These are finite candidates, not global lower bounds.  n21 and n42 share the
-lowest tested per-coordinate value (.04509037).  R_phi can be lowered
+These are finite candidates, not global lower bounds.  n42 has the lowest
+tested per-coordinate value (.045083329), just below n21 (.045090372).  R_phi can be lowered
 appreciably by non-product coupling/order but every tested value remains
 positive.
 
-Phase 94 replaced n30 by the F2-mixed record `1.36563321956745` (delta `.00022987781738`), which lowers n48 and n51 and every n30-derived periodic record: the n=30+21k and n=48+21k chains are lowered by the same delta up to n300 (26 lengths). The earlier Phase-91 n=27+21k and n=9+21k families are superseded where they overlap these chains; n27, n57 and n60 remain unchanged. See `PHASE94_SYNTHESIS.md`.
+Phase 95 F2 coset mixing (n12/n21 nonzero cosets) lowers eight base records n24,n33,n36,n39,n42,n45,n48,n51, and its min-plus propagation lowers every multiple of 3 from n24 to n300 except n27,n30 (91 lengths). These supersede the earlier periodic-family values in overlapping lengths; see `PHASE95_SYNTHESIS.md`. n3,n6,n9,n12,n15,n18,n21,n27,n30 and non-multiples of 3 are unchanged.
 
 ## Other exact finite results worth retaining
 

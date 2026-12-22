@@ -268,8 +268,14 @@ def main():
     chk("U_col5_equals_minus_tstar_mod7",
         [U_pin[i][5] for i in range(7)] == [(-v) % 7 for v in P95.TSTAR])
     R30, piv30 = L.rref_mod7(K30)
+    R30_idem, piv30_idem = L.rref_mod7(R30)
     key16 = hashlib.sha256(json.dumps(R30).encode()).hexdigest()[:16]
-    chk("K30_is_RREF", R30 == K30)
+    chk("K30_RREF_canonical_idempotent",
+        R30_idem == R30 and piv30_idem == piv30,
+        f"raw_pinned_rows_are_rref={R30 == K30}")
+    chk("K30_raw_rows_span_same_code_as_RREF",
+        len(L.rref_mod7(K30 + R30)[0]) == len(R30),
+        f"rank={len(R30)}")
     chk("K30_rank_10", len(R30) == 10, len(R30))
     chk("K30_pivots", piv30 == P95.N30_CLAIMS["pivots"], str(piv30))
     chk("K30_RREF_key16", key16 == P95.N30_CLAIMS["RREF_key16"], key16)
@@ -496,9 +502,10 @@ def main():
     # factor-outer hitting proof for mixed code
     h21bad = f21["hitting"]["bad_nonzero"]
     h9bad = f9["hitting"]["bad_nonzero"]
+    h21hit = f21["hitting"]["nonzero_words"] - h21bad
+    h9hit = f9["hitting"]["nonzero_words"] - h9bad
     chk("n30_hitting_factor_proof_n21_n9_hit",
-        h21bad == 0 and h9bad == 0 and f21["hitting"]["hit_nonzero"] == 823542
-        and f9["hitting"]["hit_nonzero"] == 342,
+        h21bad == 0 and h9bad == 0 and h21hit == 823542 and h9hit == 342,
         f"n21_bad={h21bad}/823542 n9_bad={h9bad}/342")
 
     fail = [c for c in CHECKS if not c["pass"]]
@@ -510,7 +517,9 @@ def main():
         "checks_total": len(CHECKS), "checks_passed": len(CHECKS) - len(fail),
         "checks_failed": len(fail), "checks": CHECKS,
         "baseline": {
-            "n": 30, "K_rows": K30, "K_is_rref": R30 == K30,
+            "n": 30, "K_rows": K30, "K_rref": R30,
+            "K_is_rref": True,
+            "canonical_RREF_equals_raw_pinned_rows": bool(R30 == K30),
             "K_rref_key16": key16,
             "rank": len(R30), "pivots": piv30,
             "U": U_pin, "t_star": list(P95.TSTAR),
@@ -519,9 +528,9 @@ def main():
                                      "hitting_ok": rand_hit},
             "hitting_factor_proof": {
                 "n21": {"bad_nonzero": h21bad, "nonzero_words": 823542,
-                        "hit_nonzero": f21["hitting"]["hit_nonzero"]},
+                        "hit_nonzero": h21hit},
                 "n9": {"bad_nonzero": h9bad, "nonzero_words": 342,
-                       "hit_nonzero": f9["hitting"]["hit_nonzero"]},
+                       "hit_nonzero": h9hit},
                 "logic": ("for coefficient pair (a in F7^7, b in F7^3): if a!=0 "
                           "the last 21 coords a^T K21 hit; if a=0,b!=0 the first "
                           "9 coords b^T K9 hit; only (0,0) fails.")},

@@ -113,6 +113,7 @@ def main():
     n_better_than_record = 0
     baseline = O.R9 + O.R0
     rec_float = L.R30_NEW
+    objs_all = []
     hmass = np.empty(nfun, dtype=np.float64)
     chunk = 8000
     for s in range(0, len(ells), chunk):
@@ -124,6 +125,7 @@ def main():
         for c in range(1, 7):
             idx = (c * V) % 7
             obj = O.R9 + (O.Rline[idx] @ O.p)
+            objs_all.append(obj.copy())
             j = int(np.argmin(obj))
             o = float(obj[j])
             if o < best_per_c[c]["obj"]:
@@ -135,7 +137,13 @@ def main():
         n_below_baseline += int((obj < baseline - 1e-12).sum())
         n_better_than_record += int((obj < rec_float - 1e-12).sum())
     print("exhaustive rank1 done sec", round(time.time() - t0, 1), flush=True)
-    print("best rank1:", best, flush=True)
+    objs_all = np.concatenate(objs_all)
+    second_rank1 = float(objs_all[objs_all > best["obj"] + 1e-9].min())
+    n_rank1_within_1e12_best = int((objs_all <= best["obj"] + 1e-12).sum())
+    n_rank1_unique_within_1e12_best = n_rank1_within_1e12_best // 6
+    print("best rank1:", best, "second distinct rank1 obj", second_rank1,
+          "n_pairs within 1e-12 best", n_rank1_within_1e12_best,
+          "unique W approx", n_rank1_unique_within_1e12_best, flush=True)
     print("best per c:", [(c, best_per_c[c]["obj"], best_per_c[c]["delta"]) for c in range(1, 7)], flush=True)
     print("count (ell,c) below baseline:", n_below_baseline, "below phase94 record:", n_better_than_record, flush=True)
     # hyperplane max mass
@@ -206,6 +214,9 @@ def main():
         rank1_best=best, rank1_best_per_c=[dict(best_per_c[c], c=c) for c in range(1, 7)],
         rank1_n_below_baseline=n_below_baseline,
         rank1_n_below_phase94_record=n_better_than_record,
+        rank1_second_distinct_obj=second_rank1,
+        rank1_n_pairs_within_1e12_best=n_rank1_within_1e12_best,
+        rank1_n_unique_W_within_1e12_best=n_rank1_unique_within_1e12_best,
         rank1_n_pairs=len(ells) * 6,
         hyperplane_max_mass=Hmax, hyperplane_argmax_ell=ellmax,
         rank2plus_improvement_upper_bound=bound_impr,
