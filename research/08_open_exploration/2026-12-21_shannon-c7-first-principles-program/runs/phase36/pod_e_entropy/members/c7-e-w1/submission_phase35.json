@@ -1,0 +1,61 @@
+{
+  "member": "c7-e-w1",
+  "phase": 35,
+  "task": "task-173",
+  "status": "candidate",
+  "phase35_status": "Implemented canonical RREF(3x9/F7), hitting check all342 nonzero words, D-trie, neighbor generators (free-entry, pivot/free swaps, all col swaps, shears, generator replacement), hillclimb from n9best. Baseline R2=.006290758767103499, R_phi=.5164315747890067,D39 verified. 535 unique neighbors, 179 feasible; best R2 neighbor tied at baseline (no strict drop); R2 hillclimb stops immediately. R_phi hillclimb improves .516431575->.477095->.473728->.472757->.468056->.464076115061 then local optimum; still above global n9 Rphi min .429682791149. No R2/Rphi negative; no new drop below .006290758767; no unconditional Theta claim.",
+  "target": "Phase 35 w1: canonical RREF(3x9 over F7)/hitting all342 words/D-trie; neighbor generators (pivot swap/RREF neighbors, free-entry +-1/2 edits, generator replacement, column swaps, shears); hillclimb from n9best for R2/Rphi; verify baseline R2 .006290758767/Rphi .516431574789; report best feasible neighbors/any drop below .006290758767 or negative.",
+  "phase35_findings": [
+    "Implemented mod7 Gauss-Jordan RREF for3x9 matrices; baseline n9best canonical RREF [[1,0,1,2,4,1,0,0,6],[0,1,2,3,2,5,0,1,3],[0,0,0,0,0,0,1,2,3]], pivots[0,1,6]. Hitting check enumerates all7^3-1=342 nonzero coefficient words and requires at least one coordinate3/4 in each; baseline True.",
+    "Baseline D-trie verified: D=39,R2=.006290758767103499,R_phi=.5164315747890067,R_J=-.0208225700997318,R_full=.0031757848687941.",
+    "Baseline neighbor scan:535 unique canonical neighbors;179 feasible hitting. By category raw/feasible: free_entry72/19, pivot_free_swap18/18, col_swap36/36, shear274/76, generator_replace135/30.",
+    "Best R2 feasible neighbor equals baseline .006290758767103499 (no strict improvement), R_phi .5164315747890067,R_J -.0208225700997318,D39,category pivot_free_swap; different RREF [[1,0,1,2,4,1,0,3,5],[0,1,2,3,2,5,0,6,6],[0,0,0,0,0,0,1,3,5]] but same metrics (symmetry-related). No R2 drop below baseline and no negative.",
+    "R2 hillclimb from n9best: step0 best neighbor tied baseline; stops at0 improvements; R2 final .006290758767103499 at baseline RREF.",
+    "R_phi hillclimb from n9best improves over5 steps: .516431574789(initial,D39)->.477095115039(D41,shear)->.473728223230(D39,shear)->.472757099014(D39,col_swap)->.468055736393(D39,shear)->.464076115061(D39,col_swap,local optimum; next best equal). Final RREF [[1,0,6,6,3,5,0,3,5],[0,1,2,5,2,3,0,4,4],[0,0,0,0,0,0,1,2,3]], pivots[0,1,6]. Final R2=.136762120178,R_phi=.464076115061,R_J=.086256898599,R_full=-.029818899864,D39.",
+    "R_phi improved by .05235546 from baseline but remains above global n9 Rphi min .429682791149 at other n9 shear. R2 along Rphi path positive .136-.195 not competitive with baseline .00629. No Rphi<=0.",
+    "Moves implemented: free-entry edits +-1,+-2 on18 entries; pivot/free swaps18; all36 column transpositions; ambient shears col_i+=lambda col_j for ordered i!=j,lambda=+-1,+-2 (288 raw/274 unique); generator replacement row_i->e_j+c row_i,c=0,+-1,+-2 (135 raw). All re-RREF, rank/dim3 filter, hitting all342, D-trie.",
+    "No lowering below n9best R2 .006290758767 or negative R2/Rphi under these moves/hillclimbs; broad multi-start/annealing/tabu not in w1; no proof; no unconditional Theta claim."
+  ],
+  "proof_attempt_steps": [
+    "Implemented canonical RREF, hitting all342, D-trie evaluator and neighbor generators.",
+    "Verified baseline and scanned535 neighbors (179 feasible) for best R2/Rphi.",
+    "Ran hillclimb from n9best for R2 and Rphi, recorded paths/final metrics; no R2 drop, Rphi local improvement .464076."
+  ],
+  "missing_all_n_lemma": "Global R2/Rphi positivity and any drop below n9best R2 .006290758767 remain open. This w1 only searches one-step neighbors and two hillclimbs from n9best; no multi-start/annealing/global classification; no proof or counterexample; no unconditional Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "Best R2 feasible neighbor tied at .006290758767103499; R2 hillclimb no strict improvement; no negative R2/Rphi.",
+    "R_phi hillclimb from .516431575 to .464076115061 local optimum, still above global n9 min .429682791149.",
+    "R2 along Rphi-improving path .136-.195, not lower than baseline."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase35/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase34.md",
+    "submission.json",
+    "submission_phase34.json",
+    "scripts/grassmann_n9.py",
+    "outputs/grassmann_n9.json"
+  ],
+  "claims": [
+    {
+      "text": "Canonical RREF(3x9/F7), hitting all342 nonzero words, D-trie; baseline R2=.0062907587671035,Rphi=.5164315747890067,D39 verified",
+      "status": "exact algebra/hitting + numeric D-trie",
+      "evidence": "scripts/grassmann_n9.py; outputs/grassmann_n9.json; README.md section 1"
+    },
+    {
+      "text": "535 unique neighbors,179 feasible; best R2 neighbor tied baseline (no strict drop); R2 hillclimb stops at baseline",
+      "status": "numeric local search",
+      "evidence": "outputs/grassmann_n9.json"
+    },
+    {
+      "text": "R_phi hillclimb from .516431575 to .464076115061 via5 steps (D41->D39 etc), local optimum, above global n9 Rphi min .429682791149; no Rphi<=0",
+      "status": "numeric local search",
+      "evidence": "outputs/grassmann_n9.json"
+    },
+    {
+      "text": "No R2/Rphi negative or below n9best R2; broad search not in w1; no proof; no unconditional Theta claim",
+      "status": "open/candidate",
+      "evidence": "README.md sections 0,2,4"
+    }
+  ]
+}

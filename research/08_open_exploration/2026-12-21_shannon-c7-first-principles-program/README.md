@@ -202,6 +202,9 @@ Dated entries, newest last. Record negative results too.
   R2/Rphi below known minima. Support types: four shapes; type envelope is
   a finite-n9 identity, not new bound. Pod V: 28 entries, 0 claims.
   See `PHASE35_SYNTHESIS.md`.
+- **2026-12-21 20:12 EST (Phase 36)** — n21 7D hitting-plane scan: no
+  R2/Rphi≤0; minima .050201623/1.011856245, far above n9. Pod V: 29
+  entries, 0 claims. See `PHASE36_SYNTHESIS.md`.
 
 ## Claims
 
