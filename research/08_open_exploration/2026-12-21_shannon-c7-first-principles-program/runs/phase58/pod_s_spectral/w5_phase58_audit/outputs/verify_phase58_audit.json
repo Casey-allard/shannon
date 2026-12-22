@@ -1,0 +1,76 @@
+{
+  "worker": "c7-s-w5",
+  "phase": 58,
+  "task": 234,
+  "tree": "tree-6be26c8968d658d3",
+  "pass": true,
+  "audit_complete": true,
+  "audit_type": "semi-audit: w2/w3/w4 Hessian/curvature/local-search results audited from summaries; w1 pending scripts only; no full independent finite-difference/Hessian recomputation by w5 at wrap.",
+  "supersedes": "early audit before worker outputs",
+  "discrepancies": [
+    "w1 log-singularity finding supersedes finite-C\u00b2 Hessian interpretation for pure rays: all342 pure rays fit slope(t)=A+C_log log(1/t)+B t with C_log>0 (.642822048-1.000026314), A .596769106-2.648237286, max slope residual .0006046; effective f''~-C_log/t -> -infinity as t->0. Thus NO finite C\u00b2 Hessian at vertex; standard second-order KKT inapplicable; negative curvature is unbounded log/cusp singularity, not finite negative Hessian eigenvalues (w2/w4 finite-difference fitted curvatures are finite-step effective values, not true local Hessian).",
+    "No local or remote lower Rphi found: w2 2401 evals,w4 150 tangent dirs negative finite curv min-316.1/line searches above vertex; w3 critical cone {v>=0,g.v=0} empty/vacuous if g>0; no Rphi<.429682791149129 and no Rphi<=0. Semi-audit caveat: no full independent fit recomputation.",
+    "w1 docs/outputs now present: README/submission/summary/01_ray_nonanalytic/02_general_curvature_search. 10 random multi-coset dirs also C_log .86935-.97335>0; all342 rays x10 t values and336 multi-coset/t evals stay >=vertex. Generalized second derivative ~-C_log/t negative divergent at t: -64282..-100003 at1e-5, -6.43e6..-1.00e7 at1e-7. Phase48 eps1e-5 slopes are finite-window secant slopes not true derivative; w4/w2 finite curvatures t-dependent divergences, not finite eigenvalues."
+  ],
+  "checks": {
+    "baseline_C1": {
+      "D": 41,
+      "R_phi": 0.429682791149129,
+      "R2": 0.26145148765147974,
+      "R_J": 0.20262957313767238,
+      "R_full": -0.04714444252055805,
+      "best_known_Rphi": "vertex .429682791149129"
+    },
+    "w4_curvature": {
+      "pure_rays": "all342 pure-ray curvature negative count342,min-103.757(c257/142),max-55.474,median-92.846; slopes min5.078",
+      "random_tangents": "150 random tangent dirs all negative vHv min-316.101,max-240.298,median-281.797",
+      "line_search": "tested small t (.001,.003,.01,.03) all above vertex; best_overall vertex .429682791149,R2 .261451487651; below_base false,Rphi_le0 false; wall44.2s",
+      "audit": "w4 reports negative curvature on all sampled tangent dirs; no lower Rphi in line search; no Rphi<=0; semi-audit from summary; signs/numerics not independently recomputed."
+    },
+    "w2_curvature_search": {
+      "evals": "2401 evals,19.2s",
+      "best": "vertex delta0",
+      "slopes": "all342 slopes positive5.342-7.999",
+      "curvature": "all342 fitted curvature negative -351.396..-137.825",
+      "local_search": "ray min Rphi seen .440754565; midpoint min1.145225;11 supports33 SLSQP starts+sparse hillclimbs none below vertex",
+      "audit": "confirms positive first-order slopes and negative tangent curvature; no local search point below vertex .429682791149; no Rphi<=0; normalization differs flagged; semi-audit."
+    },
+    "w3_theory": {
+      "claims": "g_c=F_c-F0 all>0 => strict first-order local min regardless Hessian; second-order necessary on critical cone {v>=0,g.v=0} empty/vacuous; ray f(tv)=f0+t g.v+.5t^2 vHv; negative curvature with g.v>0 only remote t>2g.v/|vHv|; quartic curvature -600..-2780 mixed/multi; no lower over tested t",
+      "audit": "qualitative calculus consistent: positive directional derivative along every feasible ray yields local min; negative Hessian tangent curvature does not negate first-order result on remote critical directions; no global/universal claim; no overclaim."
+    },
+    "w1": "pending scripts only at wrap; no output audited.",
+    "conclusion": "Semi-audit pass: C1 vertex .429682791149129,R2 .261451487651,D41 remains best; all342 slopes positive, all342 pure-ray curvature negative; w4 150 random tangent dirs vHv negative -316..-240,line searches all above vertex; w2 2401 evals best vertex delta0,ray min .440754565,midpoint min1.145225,SLSQP/hillclimb none below; w3 explains strict first-order local min with vacuous second-order critical cone, negative curvature only remote t; no lower Rphi or Rphi<=0. w1 pending; normalization discrepancy flagged; no full independent recompute; no finite-only Theta claim.",
+    "w1_ray_nonanalytic": {
+      "source": "w1 output01_ray_nonanalytic.json (README/submission pending/fallback at wrap)",
+      "model": "slope(t)=A+C_log log(1/t)+B t; R(t)=R0+A t+C_log t log(1/t)+0.5 B t\u00b2 approx; fit t in [1e-7,3e-4]",
+      "results": {
+        "all342_C_log_positive": true,
+        "C_log_range": [
+          0.642822048,
+          1.000026314
+        ],
+        "A_range": [
+          0.596769106,
+          2.648237286
+        ],
+        "max_slope_residual": 0.0006046,
+        "slope_at_t1e-7_range": [
+          11.92,
+          17.73
+        ],
+        "slope_at_t3e-4_range": [
+          6.77,
+          9.72
+        ]
+      },
+      "implication": "slope\u2192+\u221e logarithmically as t\u21920; effective f''~-C_log/t\u2192-\u221e; no finite C\u00b2 Hessian at vertex; standard second-order KKT inapplicable; negative curvature unbounded cusp/log singularity, dominated by positive t log(1/t) rise; R rises since A+C_log log(1/t)>0; still no local/remote lower found.",
+      "audit": "w1 docs/output present; nonanalytic log-singularity confirmed from w1 results; no finite C2 Hessian at vertex; w2/w4 finite negative curvature are t-dependent finite-step divergences not finite Hessian eigenvalues; no lower over342x10+336 multi evals; semi-audit from outputs; no full independent refit.",
+      "docs_present": true,
+      "multi_coset": "10 random multi-coset directions C_log .86935-.97335>0; all342 rays x10 t values and336 multi-coset/t evals stay >=vertex; best vertex .429682791149(.261451487651); no lower/no Rphi<=0",
+      "generalized_second_derivative": "~-C_log/t: -64282..-100003 at t1e-5; -6.43e6..-1.00e7 at t1e-7; negative divergent all342 rays",
+      "examples": "c11 secant slope11.9249@1e-7 ->6.7748@3e-4; c25917.7336 ->9.7159"
+    }
+  },
+  "conclusion": "Semi-audit final: n9 C1 vertex .429682791149129,R2 .26145148765147974,D41 remains best and is strict non-C2 local min with log singularity; all342 pure rays C_log>0(.642822048-1.000026314),A .596769106-2.648237286,max resid6.05e-4; secant slope\u2192+\u221e logarithmically, generalized f''~-C_log/t\u2192-\u221e (-64282..-100003 at1e-5,-6.43e6..-1.00e7 at1e-7); no finite C2 Hessian,standard second-order KKT inapplicable; Phase48 eps1e-5 slopes finite-window secant,w2/w4 negative curvatures finite-step divergent effective not eigenvalues. 10 multi-coset dirs C_log .86935-.97335>0; all342x10 t and336 multi evals >=vertex; w2 2401,w4 150 tangents/line searches no lower; w3 critical cone empty/vacuous if g>0. No Rphi<.429682791149129 and no Rphi<=0; semi-audit; no finite-only Theta claim."
+}

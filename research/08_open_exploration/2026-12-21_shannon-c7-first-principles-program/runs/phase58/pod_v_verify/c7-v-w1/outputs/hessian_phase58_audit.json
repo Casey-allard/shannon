@@ -1,0 +1,206 @@
+{
+ "script": "scripts/audit_hessian_phase58.py",
+ "phase": 58,
+ "baseline_own": {
+  "R_phi": 0.42968279114913077,
+  "R2": 0.26145148765148196,
+  "known_R_phi": 0.42968279114913077,
+  "note": "own evaluator baseline Rphi .42968279114913077,R2 .26145148765148196; EC [0.533201218661,0.559679248907,0.595346567130,0.859303956955,0.968896464983,1,1,1,1]; target1.708459928276,Ea2.9012878582537063; matches C1 K and prior values."
+ },
+ "own_all342_boundary_FD": {
+  "hs": [
+   0.01,
+   0.001,
+   0.0001,
+   1e-05
+  ],
+  "D1_ranges": {
+   "0.01": [
+    4.666511237008475,
+    6.297045844140192
+   ],
+   "0.001": [
+    5.994105244592651,
+    8.730458824616205
+   ],
+   "0.0001": [
+    7.483469301210466,
+    11.03995317746298
+   ],
+   "1e-05": [
+    8.964522736532032,
+    13.318846478460598
+   ]
+  },
+  "D2_ranges": {
+   "0.01": [
+    -157.42411519748865,
+    -53.28590474014128
+   ],
+   "0.001": [
+    -1461.6423730495765,
+    -911.7438029482283
+   ],
+   "0.0001": [
+    -13939.589553602083,
+    -8931.692310243378
+   ],
+   "1e-05": [
+    -138710.7846317903,
+    -89133.7338715381
+   ]
+  },
+  "finding": "**Own independent one-sided FD on all342 rays: D1>0 for every ray at every h; D1 grows as h shrinks (ranges above), e.g g1 slope 5.7886\u21928.0468\u219210.2851\u219212.5206; D2<0 for every ray at every h and scales roughly \u221d1/h: ranges become \u2212157\u2192\u22121462\u2192\u221213940\u2192\u2212138711 as h 1e\u22122\u21921e\u22125. R(h)>R0 for all342 at all h (min Rh .4763479 at h.01,.4356769 at.001,.4304311 at.0001,.4297724364 at1e\u22125; zero below baseline). This is boundary t log(1/t) singular curvature, not a finite Hessian.**"
+ },
+ "boundary_nonanalytic_explanation": {
+  "PodS_w1_fit": {
+   "count": 342,
+   "C_log_range": [
+    0.6428220481884024,
+    1.000026313605206
+   ],
+   "A_range": [
+    0.596769106296378,
+    2.6482372857076486
+   ],
+   "max_resid": 0.0006045716993217098,
+   "formula": "slope(t)=A+C_log log(1/t)+B t; R(t)=R0+A t+C_log t log(1/t)+0.5 B t^2+...",
+   "all_C_positive": true,
+   "C_log_min": {
+    "c": 11,
+    "A": 1.5638543680223767,
+    "C_log": 0.6428220481884024,
+    "B_t": -11.572836249441112,
+    "resid_slope": 3.1116316936419253e-06,
+    "slope_t1e-7": 11.924919001149448,
+    "slope_t3e-4": 6.774781149148831,
+    "R2_A": 3.187292044794676,
+    "R2_B": -2.5100726991017304,
+    "general_curv_at_t1e-7_-C_over_t": -6428220.481884024,
+    "general_curv_at_t3e-4": -2142.740160628008
+   },
+   "C_log_max": {
+    "c": 259,
+    "A": 1.6151537542322854,
+    "C_log": 1.000026313605206,
+    "B_t": -37.28444527564869,
+    "resid_slope": 9.010135668496844e-05,
+    "slope_t1e-7": 17.733633754790645,
+    "slope_t3e-4": 9.715937400887794,
+    "R2_A": 2.2821005710679714,
+    "R2_B": 0.21102896921214825,
+    "general_curv_at_t1e-7_-C_over_t": -10000263.13605206,
+    "general_curv_at_t3e-4": -3333.421045350687
+   }
+  },
+  "analytic": "Baseline EC_i=1 for last4 levels. Moving mass to a nonzero coset generically splits deterministic conditional laws, so C_i=1\u2212a_i t+...; phi(1\u2212\u03b4)=.5 \u03b4 ln(2e/\u03b4)(1+O(1/ln(1/\u03b4))) with derivative \u2192\u2212\u221e at1. Thus \u03c6(C_i(t))\u2248.5 a_i t ln(1/t)+... giving positive t ln(1/t) rise, slope A+C_log log(1/t)\u2192+\u221e and second derivative ~\u2212C_log/t\u2192\u2212\u221e. All342 fits C_log .642822048188\u20131.000026313605>0, A .596769106296\u20132.648237285708>0,max slope residual .0006046. **No finite C\u00b2 Hessian/second derivative at vertex; standard second-order KKT inapplicable.** Strict local min survives because A,C_log>0 so R(t)>R0 for small t.",
+  "lead_fit_D2": "lead reports D2(h)=\u22122c/h+d fit c .521614\u20131.102396, mean .976751; own D2 divergence consistent."
+ },
+ "worker_claims": {
+  "PodS_w2": "all342 pure rays fitted positive slopes 5.342\u20137.999 and negative finite-step curvature \u2212351.396..\u2212137.825; all values above vertex; 2401 exact local-search evals 19.2s best vertex; no below/\u22640. **Treasure interpretation: these are finite-secant/quadratic-fit effective curvatures, NOT true vertex Hessian eigenvalues; w1 log fit supersedes them.** PodS_w4: all342 finite-step curvature negative \u2212103.757..\u221255.474 at t grid .001\u2013.03; 150 random sparse tangent dirs all finite-step vHv negative \u2212316.100..\u2212240.298; line searches all above vertex,best vertex; no below. PodS_w3 finite quartic probes second coeff \u2212597..\u2212720 rays, mixed \u22121214..\u22121368, four-coset \u22122782; finite fits only; critical cone empty if first-order positive. PodS_w1 general search: ray_t_scan all342 t=1e\u22126..0.9 min sampled .430431>baseline,best vertex; multic_search336 evals all above; random_direction_log C_log .9475 etc. PodS_w5 semi-audit pass true and explicitly flags finite-curvature values are not finite Hessian eigenvalues."
+ },
+ "own_interior_centered": {
+  "finding": "**At t>0 interior smooth points, own centered FD h=1e\u22124: D2<0 for 338/342 rays at t=.01, 330/342 at.05,342/342 at.1,340/342 at.25,320/342 at.5; so genuine negative curvature does occur broadly at interior points, separate from boundary singular curvature.** Examples: t=.1 all342 D2 negative range \u2212172.35..\u221210.67; t=.25 min\u2212328.51; t=.5 min\u221290.05, with some positive spikes near \u03c6 branch breakpoints/kinks (finite-diff crossings). h sensitivity selected: g7 t=.01 D2 \u2212115.613 (h\u22643e\u22124),t=.1 \u221214.8408,t=.5 \u22125.60947; g257 t=.1 \u221246.68,t=.5 \u22126.4472; g182 t=.1 \u221213.906 stable h\u2264.001 (h=.01/.003 anomalies near kink). **These finite interior negative curvatures produce humps/local maxima, not lower values:** along every sampled ray Rphi rises above baseline then falls toward vertex endpoint; endpoints e_g are >baseline (own samples g1 .8685376,g7 .7379647,g182 .6333017,g342 .8334761; w4 all342 t1 min above baseline). No interior dip below baseline, no Rphi\u22640, no counterexample/lower minimum.",
+  "samples": {
+   "t.01": {
+    "D2_neg_count": 338,
+    "D2_min": -155.19328697699564
+   },
+   "t.05": {
+    "D2_neg_count": 330,
+    "D2_min": -142.73014348198387
+   },
+   "t.1": {
+    "D2_neg_count": 342,
+    "D2_min": -172.34879272631787,
+    "D2_max": -10.667194461078111
+   },
+   "t.25": {
+    "D2_neg_count": 340,
+    "D2_min": -328.50974864828686
+   },
+   "t.5": {
+    "D2_neg_count": 320,
+    "D2_min": -90.04925511924
+   }
+  },
+  "h_sensitivity": {
+   "g7": {
+    "t.01": -115.61325,
+    "t.1": -14.84083,
+    "t.5": -5.60947
+   },
+   "g257": {
+    "t.1": -46.67959,
+    "t.5": -6.4472
+   },
+   "g182_t.1_stable": -13.90612
+  }
+ },
+ "lead_summary": {
+  "status": "all342 D1 positive, D2 negative singular boundary ~-const/h; profiles all above baseline; sparse interior negative directions high region; no lower/interior dip/<=0; w1-w4 docs present,w5 report only docs pending",
+  "rays": {
+   "count": 342,
+   "w1_D1_h0025_range": [
+    5.389622159888141,
+    7.782997982010009
+   ],
+   "w2_slopes_range": [
+    6.449761653410269,
+    9.418108393747792
+   ],
+   "w4_D1_range": [
+    6.447521986433724,
+    9.442375430238958
+   ],
+   "all_D1_positive": true,
+   "w1_D2_h005_range": [
+    -310.0471774922475,
+    -100.51760559253609
+   ],
+   "w1_D2_h0025_min": -604.2520392472638,
+   "w2_D2_h001_min": -1462.1723235366258,
+   "w2_D2_h0001_min": -13900.197106053723,
+   "w4_D2_h001_range": [
+    -1459.1365263261214,
+    -912.730527744543
+   ],
+   "all_D2_negative": true,
+   "fit": "D2(h)=-2c/h+d c_min.521614,c_max1.102396,mean.976751,median.986164,residual<=.0735",
+   "ladder_g7": [
+    [
+     0.0001,
+     11.7209297,
+     -13900.197106
+    ],
+    [
+     0.0005,
+     10.1174772,
+     -2860.909866
+    ],
+    [
+     0.001,
+     9.41810839,
+     -1462.172324
+    ],
+    [
+     0.002,
+     8.7057138,
+     -749.777731
+    ],
+    [
+     0.004,
+     7.97467679,
+     -384.259228
+    ]
+   ],
+   "profiles": "ALL342 rays ALL t .01..1 Rphi>baseline; min .476347903519 g182 t.01 margin .046665112370; g1 .487569/.639684/.790383/1.105331/1.374201/1.396795/1.346391/.868538; zero below baseline; w4 min at t1 all342"
+  },
+  "interior": {
+   "w2": "32 sparse mixtures x64 directions negative32/64; min support D2 -258.557 rand5_3 base1.806811; two_g1_t.25 base1.064884 D2 -8.57065;t.5 base1.233801 -.40706;t.75 base1.064884 -1.40848; max global+4.53e6 tiny-h artifact; best_dip vertex .42968279114914676;below_vertex False;below_n9 False;any<=0 False",
+   "w4": "sparse random dirs eps.1 bases.929-.956 D2 -47 to -511; line moves reduce.001-.012 remain far above baseline; random zero-sum6-coset best .840141>vertex; g1 eps.2 d2 -10.27,eps.5 -5.76;g200 eps.5 -11.60"
+  },
+  "honesty": "all342 rays D1 positive,D2 negative but boundary singular ~-const/h not interior Hessian; profiles all above baseline; sparse interior negative curvature exists but bases far above baseline; no lower Rphi/interior dip/<=0; w1-w4 docs present,w5 report only docs pending; no all-n proof/no unconditional Theta; corridor unchanged; EOH out of scope"
+ },
+ "verdict": "**No Rphi below n9 C1 vertex .429682791149131 and no Rphi\u22640/interior dip found. All342 pure rays: one-sided first derivative positive, diverges +\u221e logarithmically (own FD D1 8.9645\u201313.3188 at h1e\u22125; PodS w1 fit A+C_log log1/t with A .59677\u20132.64824>0,C_log .64282\u20131.00003>0). Boundary D2 negative and diverges ~\u2212C_log/t\u2192\u2212\u221e (own FD \u2212138711..\u221289134 at h1e\u22125); NOT a finite Hessian \u2014 vertex not C\u00b2, second-order KKT inapplicable. Finite-step negative curvature counts/values (w2 \u2212351..\u2212138,w4 \u2212104..\u221255,w3 \u2212597..\u22122782,mixed) are effective secant fits, not true vertex Hessian eigenvalues. Genuine finite interior negative curvature exists broadly at t>0 (own centered D2<0 338/342 at.01,all342 at.1,320/342 at.5; h-stable e.g g7 t.1 \u221214.8408), yet along rays Rphi rises above baseline and endpoints remain above; all342 ray profiles sampled above baseline,min sampled near-boundary .43043; local search 2401+ evals and150 tangent line searches best stays vertex; no lower/interior dip/\u22640. No rigorous global no-dip proof; no new lower Rphi; corridor unchanged; alpha(C7^4)=108 never upper.**"
+}
