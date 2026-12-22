@@ -33,17 +33,18 @@ Full n21 spectrum has only ±t* below R0 (`δ21=.0005953362599`, `loss_min=.0558
 ## Multi-coset/multi-column maps
 Negative search evidence only (not a global proof):
 - w1 `05_general_search.json` exhaustive rank1 functionals supported on ≤4 ambient coordinates on B=n21 zero coset: 210+1330+5985 subsets, 10,080+454,860+14,364,000 FFT evals; max realized gain equals coordinate baseline `.0002957949011908`; every reported pmax63 ≤ `.5256725653 < p*`; random dense/hillclimb reach baseline only.
+- w1 final also gives a conditional gain-budget argument: for any coset distribution, `E ≥ R0 − δA + cB` (A=mass(±t*), B=mass(other nonzero)); beating baseline requires `B < 0.00499564578` (n21) / `0.00504780925` (n63). For rank≥2 linear maps with image containing t*, a functional β vanishing on t* has bad mass `≥Pr(β·y≠0)`; searched max `Pr(β·y=0)=0.90908101997354` (support≤4 exhaustive + random dense/hill on d_eff=13), outside mass `.09091898 ≫ Bmax`, so no such searched linear map beats baseline. **The hyperplane max is search-based, not a formal all-β certificate**; nonlinear/constant maps are not linear F2 constructions. No proof over every conceivable map.
 - w2 `04_scan_j` over all 42 coordinates: j=34 is unique minimum R0 (record); alternatives effective rate >γ21 at p*.
-- Phase98/99 w2/w3 rank1/sparse-pair/ILS/rank2 bounds all negative; no map found with effective p > p*. General rank≥2/multi-column maps not exhaustively excluded.
+- Phase98/99 w2/w3 rank1/sparse-pair/ILS/rank2 bounds all negative; no map found with effective p > p*.
 
 ## Peer snapshot / corrections
 - w1 `02_n63_corrected`, `03_q_and_rate`, `04_exact_decimal`, `05_general_search`: consistent; w1 q63 vectors independently reproduced (`maxdiff 5.6e-16`).
 - w2 `03_n63_xblock`, `04_scan_j`, `08_exact_decimal`: consistent; **stale `02_n63_min.json` wrong z-block R63_0 flagged**; w2 08 pstar token differs from exact by `1.1e-102` (102-digit token truncation, immaterial).
 - w3 `02_rphi_dec`, `03_n63_exact`: consistent to printed 80 digits; argmins t=1,6 match.
-- **At audit snapshot w1/w2/w3 final README/submission docs were not yet present**; lead should re-poll docs before root finalization.
+- At final w5 poll w1 README/submission(.json/.md) present and consistent; w2/w3 final README/submission docs still absent at snapshot; lead should re-poll w2/w3 docs before root finalization.
 
 ## Caveats
-Recurrence-only, not Theta(C7); corridor unchanged; EOH out of scope. Full n21 stored spectrum not re-enumerated here (Phase98 w5 MITM spotchecks + our exact MITM/Decimal at 0,±t* validate). General rank≥2/multi-column map non-improvement is search evidence, not a proof over all maps.
+Recurrence-only, not Theta(C7); corridor unchanged; EOH out of scope. Full n21 stored spectrum not re-enumerated here (Phase98 w5 MITM spotchecks + our exact MITM/Decimal at 0,±t* validate). General rank≥2/multi-column map non-improvement is search evidence (w1 gain-budget + searched hyperplane gap; hyperplane max not formally exhaustive over all β), not a proof over all nonlinear maps.
 
 ## Files
 - `scripts/01_n21_marginals.py` — syndrome-domain convolution for all 7^7 n21 cosets, joint (y10,y13) marginals; validation vs MITM.
