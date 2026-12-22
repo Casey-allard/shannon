@@ -205,10 +205,10 @@ Dated entries, newest last. Record negative results too.
 - **2026-12-21 20:12 EST (Phase 36)** — n21 7D hitting-plane scan: no
   R2/Rphi≤0; minima .050201623/1.011856245, far above n9. Pod V: 29
   entries, 0 claims. See `PHASE36_SYNTHESIS.md`.
-- **2026-12-21 20:18 EST (Phase 37)** — Mixed n9-crystal mixtures: 3 full
-  exact pair curves + 2 Pod E pairs, interiors above endpoints; no
-  R2/Rphi≤0 or below n9. Multi-weight simplex not completed. Pod V: 28
-  entries, 0 claims. See `PHASE37_SYNTHESIS.md`.
+- **2026-12-21 20:18 EST (Phase 37)** — Mixed n9-crystal mixtures: Pod S
+  completed all 10 pair curves among five crystals (110 evals); interiors
+  far above endpoints; no R2/Rphi≤0 or below n9. Multi-weight simplex not
+  completed. Pod V: 28 entries, 0 claims. See `PHASE37_SYNTHESIS.md`.
 
 ## Claims
 

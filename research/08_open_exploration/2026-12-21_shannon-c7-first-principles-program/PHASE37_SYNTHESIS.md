@@ -21,12 +21,19 @@ Completed **exact** evaluations:
 - Pod E w2: 2 of 66 pair grids with the same conclusion; the other ten
   crystals and the multi-weight simplex/SLSQP/projected optimization were
   not completed.
+- Pod S w1: **all 10 pair curves among five n9 crystals** at 11 weights
+  (110 evaluations) were completed.  Every interior point is far above
+  both endpoints (e.g. C0–C1 R2 at t=.5 is `.939978`, versus `.006291`
+  and `.261451`).  Minimum over each grid is always an endpoint.
 - Pod S same-K coset/random scans (2825 + 3078 + 2652 evaluations) never
   went below the vertex minima.
 
-Thus no R2/R_phi≤0 and no below-n9 mixture was found, but only 5 distinct
-pair curves were evaluated; this is partial, not a proof that mixtures
-cannot beat vertices.
+Thus no R2/R_phi≤0 and no below-n9 mixture was found across the 10 pair
+curves and same-K scans.  Multi-weight (≥3-crystal) continuous
+optimization and the remaining Pod E w2 crystals were not completed;
+this is partial evidence, not a proof that mixtures cannot beat vertices.
+The w5 audit is explicitly only a semi-audit (w1 curves checked from its
+JSON, not independently re-evaluated).
 
 ## Corrections
 
