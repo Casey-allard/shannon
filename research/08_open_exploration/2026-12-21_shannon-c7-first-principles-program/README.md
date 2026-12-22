@@ -223,4 +223,5 @@ What changed in the corridor or in the diagnostic map, and what the next campaig
 - **2026-12-21 20:26 EST (Phase 38)** — M≥3 n9 crystal mixtures partial: completed triple/grid/multifamily weights far above n9; no R2/Rphi≤0 or drop. Full continuous optimization incomplete. Pod V: 31 entries, 0 claims. See `PHASE38_SYNTHESIS.md`.
 - **2026-12-21 20:32 EST (Phase 39)** — General non-block n21 7D hitting plane constructed (Pod S w1, verified all 823542 codewords): R2 1.0823, Rphi 1.5946, far above n9. No drop. Pod V: 29 entries, 0 claims. See `PHASE39_SYNTHESIS.md`.
 - **2026-12-21 20:37 EST (Phase 40)** — General n21 cover local optimization: best R2 .840675 and Rphi 1.395717, still far above n21 direct/n9 minima. New cover R2 1.035292. No drop. Pod V: 30 entries, 0 claims. See `PHASE40_SYNTHESIS.md`.
+- **2026-12-21 20:46 EST (Phase 41)** — P6 reduced LP verified but random LP vertex sampling timed out (0 vertices). Baseline correction: n6 R2 min .021955 and Rphi min .296847 are different crystals. No drop/counterexample. Pod V: 29 entries, 0 claims. See `PHASE41_SYNTHESIS.md`.
 

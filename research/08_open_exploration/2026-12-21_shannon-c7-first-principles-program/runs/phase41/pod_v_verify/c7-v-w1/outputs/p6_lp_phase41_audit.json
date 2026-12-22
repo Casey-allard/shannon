@@ -1,0 +1,727 @@
+{
+  "script": "scripts/audit_p6_lp_phase41.py",
+  "phase": 41,
+  "P6_formulation": {
+    "W": "W7=I+u1 Adj(C7) (7x7 circulant); eigen zeros k=3,4, rank5; row sum s=1+2u1=2.1099162641747427; W reduced R rank5 (or Wsel first5 rows), W=S R, S1=1; A=W^{tensor6}=R^{tensor6} shape15625x117649; nnz=15625*3^6=11,390,625; b=theta^-6 ones; m=theta^-6=.0007498995261957689; b_norm=.09373744077447074. Constraints A p=b (15625 independent equalities), p>=0; sum p=1 implied by multiplying W6p=theta^-6 1 by1^T since1^TW=(7/theta)^6 1^T; affine dim117649-15625=102024. Any P6 point is a valid full-n6 u1 face density (W^\u22976 p=theta^-6 1); NOT necessarily uniform Kperp crystal. Uniform p=1/117649 feasible residual6.29e\u221218 sum1; known crystals support2401 feasible residual7.59e\u221219.",
+    "E_w3": {
+      "u1": 0.5549581320873712,
+      "theta": 3.317667207394095,
+      "n": 6,
+      "variables": 117649,
+      "rankA": 15625,
+      "affine_dim": 102024,
+      "nonneg_constraints": 117649,
+      "single_W_eigenvalues": [
+        2.1099162641747427,
+        1.6920214716300959,
+        0.753020396282533,
+        1.1102230246251565e-16,
+        0.0,
+        0.7530203962825327,
+        1.6920214716300959
+      ],
+      "single_W_rank": 5,
+      "tensor_rank": 15625,
+      "BFS_support_bound": 15625,
+      "support_fraction": 0.13281030862990761,
+      "known_values": {
+        "Kstar": {
+          "R2": 0.0307471079749511,
+          "Rphi": 0.328194578472768,
+          "RJ": -0.0203981199596945,
+          "D": 11,
+          "support": 2401
+        },
+        "leadK": {
+          "R2": 0.190253473026168,
+          "Rphi": 0.328820050559286,
+          "RJ": 0.105648766899412,
+          "D": 13,
+          "support": 2401
+        },
+        "n6minR2_orbit": {
+          "R2": 0.021955432225,
+          "Rphi": 0.327422050195,
+          "D": null
+        },
+        "n6minRphi_orbit": {
+          "R2": null,
+          "Rphi": 0.296847404346,
+          "D": null
+        },
+        "warning": "lead baseline .030747107975/.296847404346 pairs K* R2 with n6 Rphi-min from another orbit; specific K* Rphi=.328194578; specific n6 R2-min orbit Rphi=.327422050"
+      }
+    },
+    "PodS_w1_face_setup": {
+      "A_shape": [
+        15625,
+        117649
+      ],
+      "nnz": 11390625,
+      "local_B5_rank": 5,
+      "W0_rank": 5,
+      "rank_A_theorem": 15625,
+      "rank_A_theorem_note": "B5=W0[:5,:] has rank5=rank(W0); A=B5^{otimes6}; rank tensor product=5^6=15625 exactly; rows independent.",
+      "m_theta_minus6": 0.0007498995261957689,
+      "b_norm": 0.09373744077447074,
+      "uniform_residual_max": 6.288372600415926e-18,
+      "uniform_sum": 1.0,
+      "build_seconds": 0.72,
+      "seconds": 13.81
+    },
+    "E_w5_A_rank_feasibility": {
+      "status": "PASS",
+      "checks_summary": [
+        {
+          "id": "P6.A_rank_feasibility",
+          "pass": true
+        },
+        {
+          "id": "audit.phase41_member_claims",
+          "pass": true
+        }
+      ],
+      "positive_steps": [
+        "Independent P6: W7=I+u Adj(C7) rank5 eigen zeros k=3,4; reduced A=R\u22976 shape(15625,117649), nnz11,390,625, full row rank15625 structural; RHS m=theta^-6; uniform p=1/N feasible residual<1e-14; known K* and lead K support2401 feasible residual<1e-14; sum implied by W6 equivalence."
+      ],
+      "negative_steps": [
+        "No LP vertices delivered: w1/w2 empty, w4 full HiGHS not run, w3 theory only. No vertex optimality/status or vertex R2/Rphi to audit; no drop/counterexample; no global proof; no unconditional Theta."
+      ]
+    },
+    "PodS_w3_vertex_proof": {
+      "P6": {
+        "N": 117649,
+        "rank_W6": 15625,
+        "affine_dim": 102024,
+        "support_bound_generic_vertex": 15625,
+        "sum_implied": "1^T W6 p=(7/theta)^6 sum p = theta^-6*7^6=(7/theta)^6 => sum p=1 from W6p=theta^-6 1",
+        "known_crystal_support": 2401
+      },
+      "coset_vertex_checks": [
+        {
+          "orbit": 0,
+          "rows": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "cosets_total": 2401,
+          "cosets_hit_P6": 2401,
+          "K_plus_P6_all": true,
+          "hitting_bad": 0,
+          "crystal_support": 2401
+        },
+        {
+          "orbit": 1,
+          "rows": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "cosets_total": 2401,
+          "cosets_hit_P6": 2401,
+          "K_plus_P6_all": true,
+          "hitting_bad": 0,
+          "crystal_support": 2401
+        },
+        {
+          "orbit": 2,
+          "rows": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "cosets_total": 2401,
+          "cosets_hit_P6": 2401,
+          "K_plus_P6_all": true,
+          "hitting_bad": 0,
+          "crystal_support": 2401
+        },
+        {
+          "orbit": 3,
+          "rows": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "cosets_total": 2401,
+          "cosets_hit_P6": 2401,
+          "K_plus_P6_all": true,
+          "hitting_bad": 0,
+          "crystal_support": 2401
+        },
+        {
+          "orbit": 4,
+          "rows": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "cosets_total": 2401,
+          "cosets_hit_P6": 2401,
+          "K_plus_P6_all": true,
+          "hitting_bad": 0,
+          "crystal_support": 2401
+        },
+        {
+          "orbit": 5,
+          "rows": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "cosets_total": 2401,
+          "cosets_hit_P6": 2401,
+          "K_plus_P6_all": true,
+          "hitting_bad": 0,
+          "crystal_support": 2401
+        },
+        {
+          "orbit": 6,
+          "rows": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "cosets_total": 2401,
+          "cosets_hit_P6": 2401,
+          "K_plus_P6_all": true,
+          "hitting_bad": 0,
+          "crystal_support": 2401
+        }
+      ],
+      "vertex_proof": "p uniform on H=Kperp (support2401). q supported H with Wq=0 => Fourier q supported zero eigen A6, and q supported H => qhat constant on K-cosets. qhat(0)=0 (lambda0>0), so zero on entire zero coset K. If every nonzero K-coset intersects P6={0,+-1,+-2}^6 where W eigen nonzero, qhat=0 on all cosets => q=0. Hence W restricted to columns H injective and p is an extreme point/vertex of full P6. Checked K+P6=F7^6 for all7 hitting orbit reps (cosets hit2401/2401); GL2/coordinate signs/perms preserve, exhaustiveness of7 orbits from Phase27 => all n6 crystals are vertices."
+    },
+    "finding": "**P6 definition/normalization/feasibility consistent:** A shape15625x117649, nnz11,390,625, full row rank15625 (tensor rank5^6; B5=W0[:5,:] rank5; W0 rank5), theta^-6 m; uniform p and known n6 crystals support2401 feasible residual<1e\u221214,sum1. Sum p=1 implied. **Known uniform H crystals are vertices of full P6:** Pod S w3 checked7 orbit reps K+P6=F7^6 (cosets_hit2401/2401,hitting_bad0); support2401<<rank; W restricted to H injective via Fourier zero-coset argument; q supported H\u2227Wq=0\u21d2q=0. Generic vertex support\u226415625 (nondegenerate15625); random objective selects generic high-support vertex not crystal; random vertex sampling not uniform, no global/minimum proof; nonlinear R2/Rphi might not be minimized at vertices. No LP vertex delivered to verify."
+  },
+  "LP_status_NO_VERTICES": {
+    "E_w4_setup": {
+      "n": 6,
+      "vars": 117649,
+      "W1_nnz_per_row": 3,
+      "Wtensor_nnz": 85766121,
+      "sparse_GB": 0.686128968,
+      "constraints": "W^{\u22976}p=theta^-6 1 (117649 equalities, W rank5^6=15625; redundant rows; sum p=1 follows by summing rows); p>=0",
+      "known_crystal_feasibility": [
+        {
+          "label": "K lead",
+          "Kperp_size": 2401,
+          "max_resid_Wp_minus_theta_minus6": 6.505213034913027e-19,
+          "l2_resid": 1.8098646975972323e-16,
+          "support": 2401
+        },
+        {
+          "label": "K*",
+          "Kperp_size": 2401,
+          "max_resid_Wp_minus_theta_minus6": 6.505213034913027e-19,
+          "l2_resid": 1.7594306449013972e-16,
+          "support": 2401
+        }
+      ],
+      "lp_status": "FULL HiGHS random-objective vertex sampling NOT run: sparse W has85.8M nnz (~0.69GB CSR values+indices), 117649 constraints/vars; no wall-time/memory available before deadline. No vertices sampled; no R2/Rphi at vertices; baseline n6 minima .030747107975/.296847404346 unchanged.",
+      "note": "No counterexample/drop claim. Need reduced/parallel LP or dedicated HiGHS model."
+    },
+    "PodS_w2_LP_attempt": {
+      "theta": 3.317667207394095,
+      "A_shape": [
+        15625,
+        117649
+      ],
+      "A_nnz": 11390625,
+      "Wsel_rank": 5,
+      "build_seconds": 0.46,
+      "known": {
+        "Kstar": {
+          "support": 2401,
+          "sum": 1.0,
+          "A_resid_max": 7.589415207398531e-19
+        },
+        "orbit5_R2min": {
+          "support": 2401,
+          "sum": 1.0,
+          "A_resid_max": 7.589415207398531e-19
+        },
+        "leadK": {
+          "support": 2401,
+          "sum": 1.0,
+          "A_resid_max": 7.589415207398531e-19
+        }
+      },
+      "lp_attempt": {
+        "status": 1,
+        "success": false,
+        "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is Infeasible)",
+        "nit": 2284,
+        "seconds": 27.77
+      },
+      "note": "If LP not success within time_limit, no vertex was evaluated; no R2/Rphi claims at LP vertices beyond known baselines."
+    },
+    "finding": "**NO P6 LP vertex was sampled/evaluated in delivered outputs at snapshot.** E w4 full HiGHS random-objective vertex sampling NOT run: sparse W tensor 85,766,121 nnz (~0.686GB CSR),117649 constraints/vars; no time/memory before deadline; no vertices,no R2/Rphi. Pod S w2 built reduced A (15625x117649,11.39M nnz,rank5 tensor) in0.46s but HiGHS LP attempt returned status1,success:false,message \u201cTime limit reached (HiGHS Status13; primal_status Infeasible)\u201d,nit2284,seconds27.77 \u2014 **no feasible vertex/no values**; no drop/counterexample claim. Pod S w1 built matrix/feasibility only (build0.43s) and crystal evaluations; 02_lp_vertices script present but no output at snapshot. E w1 p6_lp script and E w2 probe scripts present/processes running, no output at snapshot. E w5 PASS baseline only says w1/w2 empty/no LP vertices; Pod S w5 early pass:false,audit_complete:false says no matrix A/LP vertex outputs yet; our audit covers later setup outputs. No vertex objective/support/q/A-residual/nonneg/optimality data exists to audit; no vertex R2/Rphi/RJ/Rfull values exist beyond known crystals."
+  },
+  "known_n6_vertices_values": {
+    "Kstar_orig": {
+      "K": [
+        [
+          0,
+          2,
+          3,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          5,
+          3,
+          2,
+          0,
+          2
+        ]
+      ],
+      "D_size": 11,
+      "sum_p": 1.0,
+      "face_residual_max": 7.589415207398531e-19,
+      "eval": {
+        "support": 2401,
+        "maxrowres": 6.661338147750939e-16,
+        "E_a": 1.7703915576059157,
+        "target": 1.0425173858302983,
+        "C_full": 0.335985089359858,
+        "R_J": -0.020398119959793792,
+        "R2": 0.030747107974952614,
+        "R_phi": 0.32819457847277556,
+        "R_full": 0.048171111078503026,
+        "EC": [
+          0.7346970640956679,
+          0.737684887429003,
+          0.9582643318623331,
+          0.6928428331296833,
+          1.000000000000021,
+          1.000000000000021
+        ]
+      }
+    },
+    "n6_R2min": {
+      "K": [
+        [
+          0,
+          1,
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          2,
+          0,
+          5,
+          3
+        ]
+      ],
+      "D_size": 11,
+      "sum_p": 1.0,
+      "face_residual_max": 7.589415207398531e-19,
+      "eval": {
+        "support": 2401,
+        "maxrowres": 6.661338147750939e-16,
+        "E_a": 1.7703915576059157,
+        "target": 1.0425173858302983,
+        "C_full": 0.335985089359858,
+        "R_J": -0.011568915343396657,
+        "R2": 0.02195543222541385,
+        "R_phi": 0.3274220501950149,
+        "R_full": 0.048171111078503026,
+        "EC": [
+          0.7346970640956679,
+          0.6330558701320823,
+          0.8144800151276339,
+          0.9415296282578964,
+          1.000000000000021,
+          1.000000000000021
+        ]
+      }
+    },
+    "leadK": {
+      "K": [
+        [
+          1,
+          1,
+          2,
+          4,
+          6,
+          4
+        ],
+        [
+          5,
+          3,
+          2,
+          1,
+          5,
+          6
+        ]
+      ],
+      "D_size": 13,
+      "sum_p": 1.0,
+      "face_residual_max": 7.589415207398531e-19,
+      "eval": {
+        "support": 2401,
+        "maxrowres": 6.661338147750939e-16,
+        "E_a": 2.012287188989414,
+        "target": 1.1849606776491517,
+        "C_full": 0.3264058684183269,
+        "R_J": 0.10564876689942637,
+        "R2": 0.19025347302610252,
+        "R_phi": 0.32882005055922336,
+        "R_full": -0.06534700081815759,
+        "EC": [
+          0.49414423597092666,
+          0.8265849031289279,
+          0.7282974669665992,
+          0.9247949246535766,
+          1.000000000000021,
+          1.000000000000021
+        ]
+      }
+    },
+    "Rphi_min_orbit1": {
+      "K": [
+        [
+          0,
+          0,
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          3,
+          1,
+          2,
+          0,
+          0,
+          1
+        ]
+      ],
+      "D_size": 11,
+      "sum_p": 1.0,
+      "face_residual_max": 7.589415207398531e-19,
+      "eval": {
+        "support": 2401,
+        "maxrowres": 6.661338147750939e-16,
+        "E_a": 1.7703915576059157,
+        "target": 1.0425173858302983,
+        "C_full": 0.335985089359858,
+        "R_J": 0.14589101945006733,
+        "R2": 0.17195478994950553,
+        "R_phi": 0.29684740434130874,
+        "R_full": 0.048171111078503026,
+        "EC": [
+          0.5567064338430817,
+          0.5918465348337725,
+          0.9247949246535766,
+          1.000000000000021,
+          1.000000000000021,
+          1.000000000000021
+        ]
+      }
+    }
+  },
+  "baseline_discrepancies": {
+    "actual_verified": {
+      "Kstar_orbit5": {
+        "K": [
+          [
+            0,
+            2,
+            3,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            5,
+            3,
+            2,
+            0,
+            2
+          ]
+        ],
+        "R2": 0.030747107974952614,
+        "Rphi": 0.32819457847277556,
+        "RJ": -0.020398119959793792,
+        "Rfull": 0.048171111078503026,
+        "D": 11
+      },
+      "n6_R2min_orbit5": {
+        "K": [
+          [
+            0,
+            1,
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            2,
+            0,
+            5,
+            3
+          ]
+        ],
+        "R2": 0.02195543222541385,
+        "Rphi": 0.3274220501950149,
+        "RJ": -0.011568915343396657,
+        "Rfull": 0.048171111078503026,
+        "D": 11
+      },
+      "n6_Rphimin_scan_PodS_w4": {
+        "K": [
+          [
+            0,
+            2,
+            0,
+            6,
+            4,
+            0
+          ],
+          [
+            2,
+            2,
+            6,
+            0,
+            2,
+            4
+          ]
+        ],
+        "R2": 0.17195478994956304,
+        "Rphi": 0.2968474043413578,
+        "RJ": 0.14589101945006422,
+        "Rfull": 0.04817111107854677,
+        "D": 11
+      },
+      "leadK": {
+        "K": [
+          [
+            1,
+            1,
+            2,
+            4,
+            6,
+            4
+          ],
+          [
+            5,
+            3,
+            2,
+            1,
+            5,
+            6
+          ]
+        ],
+        "R2": 0.19025347302610252,
+        "Rphi": 0.32882005055922336,
+        "RJ": 0.10564876689942637,
+        "Rfull": -0.06534700081815759,
+        "D": 13
+      }
+    },
+    "inconsistencies": [
+      "Lead baseline .030747107975/.296847404346 pairs K* R2 with n6 Rphi-min .296847404346 at a different crystal/orbit/order \u2014 NOT one crystal; flagged by E w3/PodS w5/w3; K* actual Rphi .328194578473.",
+      "Pod S w3 known_values global_n6_R2_min_separate says Rphi .312163109 at that point; actual computed orbit5 R2min (PodS w1+w4/E w3) Rphi .327422050195 \u2014 w3 value .312163109 NOT reproduced/erroneous; do not use.",
+      "Pod S w3 global_n6_Rphi_min_separate says R2 .047651994 at that point; actual PodS w4 Rphimin_scan crystal R2 .171954789950 and Pod S w1 Rphi_min_orbit1 label K [[0,0,0,1,2,3],[1,2,3,0,0,1]] yields R2 .263106220384/Rphi .464593747368 NOT .296847 \u2014 w3 paired R2 .047651994 and w1 orbit1 label/value not established; only verified actual Rphimin_scan values .296847404341/.171954789950 should be cited.",
+      "Global n6 minima remain separate: R2 min .021955432225 at orbit5_R2min with Rphi .327422050195; Rphi min .296847404341 at Rphimin_scan with R2 .171954789950; no single known n6 crystal has both minima; all positive."
+    ],
+    "note": "Known crystal values R2/Rphi/RJ/Rfull from w1 evaluation with support2401,sum1,maxrowres6.66e\u221216; independent Pod S w5 verified K* R2 .0307471079749506/Rphi .328194578472768/RJ\u2212.02039811996; E w3 known_values match K* R2/Rphi/RJ,D11 and lead R2/Rphi .328820050559."
+  },
+  "PodS_w4_local_n6_scans": {
+    "single_coset": {
+      "orbit5_R2min": {
+        "tested": 336,
+        "bestR2": 0.02195543222542029,
+        "bestRphi": 0.3274220501949834,
+        "meta": "delta0"
+      },
+      "Rphimin_scan": {
+        "tested": 336,
+        "bestR2": 0.17195478994956304,
+        "bestRphi": 0.2968474043413578,
+        "meta": "delta0"
+      },
+      "Kstar": {
+        "tested": 336,
+        "bestR2": 0.030747107974950838,
+        "bestRphi": 0.32819457847276823,
+        "meta": "delta0"
+      }
+    },
+    "random_q": [
+      {
+        "name": "orbit5_R2min",
+        "tested": 56,
+        "bestR2": 0.02195543222542029,
+        "bestRphi": 0.3274220501949834
+      },
+      {
+        "name": "Rphimin_scan",
+        "tested": 56,
+        "bestR2": 0.17195478994956304,
+        "bestRphi": 0.2968474043413578
+      }
+    ],
+    "finding": "Pod S w4 n6 same-K coset/random-q local scans only (not P6 LP vertices): single coset tested336 for Kstar,orbit5_R2min,Rphimin_scan; random_q tested56 for orbit5_R2min,Rphimin_scan. Every best_R2/best_Rphi is baseline (meta delta0); no lower value/no negative; R2/Rphi minima unchanged."
+  },
+  "verdict": "No complete proof/counterexample Theta(C7). P6={p\u22650:W^\u22976p=\u03b8^-6 1} on F7^6: A=W^\u22976 shape15625x117649,nnz11,390,625, full row rank15625, affine dim102024; sum p=1 implied; any P6 point valid face density not necessarily uniform crystal. Known n6 uniform H crystals support2401 feasible residual7.59e\u221219 and proven vertices of full P6 (K+P6=F7^6 all7 orbit reps; W restricted to H injective); generic vertex support\u226415625; random objective selects generic vertex not crystal; random vertex sampling heuristic/not uniform/no global proof; nonlinear R2/Rphi not guaranteed vertex-minimized. **NO P6 LP vertex was sampled/evaluated:** E w4 not run (85.8M nnz/0.69GB); Pod S w2 HiGHS time limit status1,success:false,primal infeasible at27.77s,no vertex; Pod S w1 matrix only; E w1/E w2 scripts no output snapshot; E w5 baseline-only PASS; Pod S w5 early false/incomplete. No vertex support/q/objective/residual/R2/Rphi/RJ/Rfull exists to verify. Known n6 crystals unchanged: K* R2 .030747107975/Rphi .328194578473/RJ\u2212.02039811996/Rfull.048171111079,D11; n6 R2min orbit5 R2 .021955432225/Rphi .327422050195/RJ\u2212.011568915343/Rfull.048171111079,D11; Rphimin_scan R2 .171954789950/Rphi .296847404341/RJ .145891019450/Rfull.048171111079,D11; leadK R2 .190253473026/Rphi .328820050559/RJ .105648766899/Rfull\u2212.065347000818,D13. **No drop below n6 R2 .021955432225/Rphi .296847404341 or n9 .006290758767/.429682791149; no R2/Rphi\u22640; no vertex counterexample/proof.** Baseline discrepancies flagged: lead .030747108/.296847404 mixes two orbits; PodS w3 .312163109/.047651994 not reproduced; w1 Rphi_min_orbit1 label wrong K values. Pod S w4 coset/random scans336/56 all baseline best,no lower. No all-n proof; no \u0398 bound; corridor unchanged; alpha(C7^4)=108 never upper."
+}

@@ -1,0 +1,46 @@
+{
+  "member": "c7-e-w3",
+  "role": "Phase 41: P6 polytope/vertex theory; equality rank, support bound, known crystals, random-objective LP sampling caveats",
+  "status": "partial",
+  "candidate_name": "P6={p in R^117649: W^{tensor6}p=theta^{-6}1,p>=0}; W1 eigenvalues zero k=3,4 rank5; A=W^{tensor6} shape15625x117649 full row rank15625; sum p=1 implied by 1^TW=(7/theta)^6 1^T; affine dimension102024. Basic feasible vertices support<=15625. Known uniform n6 hitting crystals support7^4=2401<<15625 feasible; vertex status requires W_S columns independent (w1/w2 verify). H-periodic q full quotient support343*2401=823543>15625 not vertex. Random-objective LP samples normal-cone-biased vertices not uniform; no closed-form R2/Rphi distribution; generic high-support vertices likely higher (Phase39 general G high) but no theorem; nonlinear R2/Rphi not necessarily minimized at LP vertices. No LP solve/eval in this theory member. Correction: lead baseline .030747107975/.296847404346 pairs K* R2 with n6 Rphi-min from another orbit; K* Rphi=.328194578; n6 R2-min orbit Rphi=.327422050.",
+  "definition": "n6; W1 7x7 diag1 adjacency u1; u1=1/(2cos(pi/7))=.5549581320873712, theta=7/(1+2u1)=3.3176672073940954; W=W1^{tensor6}; P6={p in R^{7^6}: Wp=theta^{-6}1,p>=0}. A=W rank5^6=15625; vars7^6=117649; affine dim variables-rank=102024. BFS support<=rank15625. Known n6 crystals uniform Kperp support7^4=2401. R2/Rphi defined via D-trie on Kperp. Natural logs. No Theta claim; EOH out of scope.",
+  "laws": [
+    "Linear algebra: W1 eigenvalues [2.109916264,1.692021472,.753020396,~0,0,.753020396,1.692021472]; zero k=3,4; rank5. A=W1^{tensor6} rank5^6=15625, shape15625x117649 full row rank. RHS theta^{-6}1 consistent (uniform p feasible). 1^T W=(7/theta)^6 1^T implies 1^T A p=(7/theta)^6 sum p=theta^{-6}7^6=(7/theta)^6, so sum p=1 implied, not independent. Affine dimension117649-15625=102024.",
+    "Vertex support bound: any basic feasible solution of {Ap=b,p>=0} has at most rank(A)=15625 positive coordinates (nondegenerate15625, degenerate less). Support<=15625 necessary not sufficient; vertex requires A_S columns linearly independent/extreme. Known crystals support2401<15625 therefore sparse enough; actual vertex status needs column rank check (w1/w2). H-periodic q full quotient support343*2401=823543>15625 cannot be vertex; sparse q support<=6 cosets<=14406 may be if independent. Vertex count huge/unknown.",
+    "Known n6 values: K* R2=.0307471079749511,Rphi=.328194578472768,RJ=-.0203981199596945,D11,support2401; lead K R2=.190253473026168,Rphi=.328820050559286,RJ=.105648766899412,D13,support2401; n6 R2-min orbit R2=.021955432225,Rphi=.327422050195; n6 Rphi-min orbit Rphi=.296847404346. Correction: lead baseline pair .030747107975/.296847404346 mixes K* R2 with different orbit's Rphi-min; K* Rphi is .328194578; .296847404 belongs to other orbit; n6 R2-min orbit Rphi .327422050.",
+    "Random-objective LP vertex sampling: maximizing random c.p selects vertex by normal cone Gaussian measure, not uniform over vertices; large normal cones/generic directions dominate; degeneracy/tie-breaking biases; no closed-form distribution of support or R2/Rphi. Generic random vertices likely high support (up to15625) lacking shared line/block structure; Phase39 general non-block G had R2=1.0823,Rphi=1.5946 vs sparse crystal minima .021955/.296847; plausibly higher but no theorem monotonicity support vs R2/Rphi. Nonlinear R2/Rphi need not attain minima at polytope vertices; interior/mixtures could in principle be lower; tested mixtures raised values. Random sampling heuristic coverage, not proof n6 minima/all-n positivity.",
+    "No LP runs in this theory member; w1/w2/w4 report exact vertices/support/feasibility/R2/Rphi; no new values/negative. No Theta(C7) claim; corridor unchanged."
+  ],
+  "calibration": [
+    {
+      "test": "P6 rank/dimension/support/eigenvalue theory",
+      "result": "vars117649, rank15625, dim102024, BFS support<=15625, known n6 support2401; W1 eig rank5; sum p=1 implied; baseline pairing correction recorded",
+      "artifact": "scripts/01_P6_theory.py; outputs/01_P6_theory.json; outputs/01_run.log"
+    }
+  ],
+  "blocker": "No LP vertex solve/evaluation in this theory member (w1/w2/w4); no new R2/Rphi values/negative. P6 shape15625x117649 rank15625 affine dim102024; BFS support<=15625; known crystals support2401 feasible but column-independence vertex check pending; random-objective sampling normal-cone biased not uniform; no distribution/minimum theorem; generic vertices likely high; nonlinear objective may not be minimized at vertices. Baseline pairing correction. No Theta(C7) claim; corridor unchanged.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_P6_theory.py",
+    "outputs/01_P6_theory.json",
+    "outputs/01_run.log"
+  ],
+  "claims": [
+    {
+      "text": "P6 vars117649, A=W⊗6 rank15625, affine dim102024, sum p implied, BFS support≤15625",
+      "status": "exact linear algebra",
+      "evidence": "outputs/01_P6_theory.json"
+    },
+    {
+      "text": "Known n6 crystals support2401 feasible sparse; vertex status requires W_S full column rank; full-support H-periodic q not vertex; baseline pairing K* Rphi .328194578 vs other orbit .296847404",
+      "status": "theory/correction",
+      "evidence": "README Sec2"
+    },
+    {
+      "text": "Random-objective LP samples normal-cone biased vertices not uniform; no R2/Rphi distribution theorem; generic high-support vertices likely higher; nonlinear minima need not be vertices; no LP runs here",
+      "status": "theory/caveats",
+      "evidence": "README Sec3"
+    }
+  ]
+}

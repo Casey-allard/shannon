@@ -1,0 +1,189 @@
+{
+  "harness": "c7-e-w5 phase-41 PTC harness: independent P6 reduced Kronecker A/rank/feasibility and audit",
+  "member": "c7-e-w5",
+  "phase": 41,
+  "task": "task-191",
+  "status": "PASS",
+  "python": "3.15.0",
+  "checks": [
+    {
+      "id": "P6.A_rank_feasibility",
+      "pass": true,
+      "detail": {
+        "W7_rank": 5,
+        "single_W_eigenvalues": [
+          7.20452154431284e-17,
+          2.5732290011357337e-16,
+          0.7530203962825329,
+          0.753020396282533,
+          1.6920214716300952,
+          1.6920214716300959,
+          2.1099162641747427
+        ],
+        "W7_rowsum": 2.1099162641747427,
+        "s=1+2u": 2.1099162641747427,
+        "R_shape": [
+          5,
+          7
+        ],
+        "R_rank": 5,
+        "R_rowsums": [
+          2.1099162641747427,
+          2.1099162641747427,
+          2.1099162641747427,
+          2.1099162641747427,
+          2.1099162641747427
+        ],
+        "S_shape": [
+          7,
+          5
+        ],
+        "S1_maxerr": 8.881784197001252e-16,
+        "A_shape": [
+          15625,
+          117649
+        ],
+        "A_nnz": 11390625,
+        "nnz_formula_15625*3^6": 11390625,
+        "A_rowsum_unique": 88.22492935740594,
+        "A_rowsum_s6": 88.224929357406,
+        "rank_tensor_structural": "rank(R)^{\u22976}=5^6=15625 (full row rank); A=R\u22976 equivalent to W\u22976 since W=S R,S1=1; uniform p=1/N gives A p=m1; RHS=m1; sum p=1 follows from W6 equivalence: 1^T W6 p=s^6 sum p=m N => sum p=1.",
+        "uniform_maxerr": 6.288372600415926e-18,
+        "Kstar_support": 2401,
+        "Kstar_maxerr": 7.589415207398531e-19,
+        "leadK_support": 2401,
+        "leadK_maxerr": 7.589415207398531e-19,
+        "theta^-6": 0.0007498995261957689,
+        "tensor_seconds": 0.9069569110870361,
+        "conclusion": "Independent P6 reduced equality matrix A=R\u22976 shape(15625,117649), nnz11,390,625, full row rank15625 structural (R rank5). Equivalent to W\u22976 via W=S R with S1=1. RHS m=theta^-6 all15625. Uniform p and known crystals K* (v1=(4,2,1,4,3,0),v2=(4,3,1,1,0,2),support2401, R2 .030747/Rphi.328195) and lead K (v1=(1,1,2,4,6,4),v2=(5,3,2,1,5,6),support2401,R2 .190253/Rphi.328820) all feasible: max residual <1e-14. Brief's full W6 has85,766,121 nnz/rank15625; reduced A has11.4M nnz same solution set. No vertex/LP sampled."
+      }
+    },
+    {
+      "id": "audit.phase41_member_claims",
+      "pass": true,
+      "detail": {
+        "claims": {
+          "w3_P6_theory": {
+            "variables": 117649,
+            "rankA": 15625,
+            "affine_dim": 102024,
+            "single_W_eigenvalues": [
+              2.1099162641747427,
+              1.6920214716300959,
+              0.753020396282533,
+              1.1102230246251565e-16,
+              0.0,
+              0.7530203962825327,
+              1.6920214716300959
+            ],
+            "single_W_rank": 5,
+            "tensor_rank": 15625,
+            "BFS_support_bound": 15625,
+            "known_values": {
+              "Kstar": {
+                "R2": 0.0307471079749511,
+                "Rphi": 0.328194578472768,
+                "RJ": -0.0203981199596945,
+                "D": 11,
+                "support": 2401
+              },
+              "leadK": {
+                "R2": 0.190253473026168,
+                "Rphi": 0.328820050559286,
+                "RJ": 0.105648766899412,
+                "D": 13,
+                "support": 2401
+              },
+              "n6minR2_orbit": {
+                "R2": 0.021955432225,
+                "Rphi": 0.327422050195,
+                "D": null
+              },
+              "n6minRphi_orbit": {
+                "R2": null,
+                "Rphi": 0.296847404346,
+                "D": null
+              },
+              "warning": "lead baseline .030747107975/.296847404346 pairs K* R2 with n6 Rphi-min from another orbit; specific K* Rphi=.328194578; specific n6 R2-min orbit Rphi=.327422050"
+            },
+            "consistent": true,
+            "verdict": "w3 theory matches: variables117649, rankA15625=5^6, affine dim102024, single W rank5, support bound15625, known K* R2.030747/Rphi.328195, lead .190253/.328820; flags baseline pairing warning (lead .030747/.296847 mixes K* R2 with another orbit Rphi-min); theory only,no vertex samples/minima claims."
+          },
+          "w4_P6_setup": {
+            "vars": 117649,
+            "W1_nnz_per_row": 3,
+            "Wtensor_nnz": 85766121,
+            "sparse_GB": 0.686128968,
+            "known_crystal_feasibility": [
+              {
+                "label": "K lead",
+                "Kperp_size": 2401,
+                "max_resid_Wp_minus_theta_minus6": 6.505213034913027e-19,
+                "l2_resid": 1.8098646975972323e-16,
+                "support": 2401
+              },
+              {
+                "label": "K*",
+                "Kperp_size": 2401,
+                "max_resid_Wp_minus_theta_minus6": 6.505213034913027e-19,
+                "l2_resid": 1.7594306449013972e-16,
+                "support": 2401
+              }
+            ],
+            "lp_status": "FULL HiGHS random-objective vertex sampling NOT run: sparse W has85.8M nnz (~0.69GB CSR values+indices), 117649 constraints/vars; no wall-time/memory available before deadline. No vertices sampled; no R2/Rphi at vertices; baseline n6 minima .030747107975/.296847404346 unchanged.",
+            "note": "No counterexample/drop claim. Need reduced/parallel LP or dedicated HiGHS model.",
+            "consistent": true,
+            "verdict": "w4 setup only: vars117649,W1 nnzrow3,Wtensor nnz85,766,121 (~0.686GB); known lead/K* feasibility residual~6.5e-19; lp_status FULL HiGHS random-objective vertex sampling NOT run, no vertices sampled, no R2/Rphi at vertices; partial/no claim."
+          },
+          "w1": {
+            "outputs": [],
+            "verdict": "w1 output dir empty at audit run; no P6 LP/vertices/R2-Rphi claims accepted."
+          },
+          "w2": {
+            "outputs": [],
+            "verdict": "w2 output dir empty at audit run; no P6 LP/vertices/R2-Rphi claims accepted."
+          }
+        },
+        "inventory": {
+          "w1": [],
+          "w2": [],
+          "w3": [
+            "01_P6_theory.json",
+            "01_run.log"
+          ],
+          "w4": [
+            "P6_setup.json",
+            "P6_setup.log"
+          ]
+        },
+        "files_with_hits": [
+          {
+            "file": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase41/pod_e_entropy/members/c7-e-w3/outputs/01_P6_theory.json"
+          },
+          {
+            "file": "/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase41/pod_e_entropy/members/c7-e-w4/outputs/P6_setup.json"
+          }
+        ],
+        "conclusion": "Only w3 theory and w4 setup (no LP) delivered; w1/w2 outputs empty at audit run. No sampled LP vertex, optimality status, or vertex support/basis delivered by any member; no vertex R2/Rphi recomputation possible; baseline n6 minima remain .030747107975/.296847404346 (mixed-orbit warning) and .021955432225/.296847404346 (min R2/min Rphi). Independent P6 A/rank/feasibility verified with reduced sparse A; no counterexample/drop."
+      }
+    }
+  ],
+  "inventory": {
+    "w1": [],
+    "w2": [],
+    "w3": [
+      "01_P6_theory.json",
+      "01_run.log"
+    ],
+    "w4": [
+      "P6_setup.json",
+      "P6_setup.log"
+    ]
+  },
+  "positive_steps": [
+    "Independent P6: W7=I+u Adj(C7) rank5 eigen zeros k=3,4; reduced A=R\u22976 shape(15625,117649), nnz11,390,625, full row rank15625 structural; RHS m=theta^-6; uniform p=1/N feasible residual<1e-14; known K* and lead K support2401 feasible residual<1e-14; sum implied by W6 equivalence."
+  ],
+  "negative_steps": [
+    "No LP vertices delivered: w1/w2 empty, w4 full HiGHS not run, w3 theory only. No vertex optimality/status or vertex R2/Rphi to audit; no drop/counterexample; no global proof; no unconditional Theta."
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "member": "c7-e-w1",
+  "phase": 41,
+  "task": "task-191",
+  "status": "partial",
+  "phase41_status": "P6 face matrix verified: W1 rank5, Wsel=W1[:5,:] rank5, A=Wsel^{tensor6} shape(15625,117649), nnz11,390,625, build .33s, theoretical rank15625, b=theta^-6 ones. Known K* and lead K crystals feasible A p=b residual8.67e-19,sum1,support2401; D-trie values verified (K* R2=.030747107974951,Rphi=.328194578473; K lead R2=.190253473026,Rphi=.328820050559). Lead pairing Rphi .296847404346 flagged as different orbit. First HiGHS random-objective LP seed4101 ran >=180s with no output/vertex and was killed; no objective/support/vertex/R2/Rphi. No memory measurement; CSR ~140MB. No samples/vertices; no drop/negative; no unconditional Theta claim.",
+  "target": "Phase 41 w1: locate/verify exact full P6 face matrix (117649 vars,rank5^6=15625 equalities,p>=0); verify known n6 crystal feasibility/baseline; HiGHS LP random objective; run first random-objective vertices, verify support/status; evaluate R2/Rphi existing D-trie; report timing/values.",
+  "phase41_findings": [
+    "W1=tensor_W(u1,1) 7x7 rank5; Wsel=W1[:5,:] rank5. A=Wsel^{tensor6} shape15625x117649, nnz11,390,625 (729 per row), built scipy CSR in0.33s; rank15625 by tensor independence. b=theta^-6 ones (.00074989952619577). Rows span rowspace W1^tensor6; uniform p0 satisfies A p0=b so Ap=b,p>=0 equivalent to full face W6p=theta^-6 1; sum p=1 implied. Matches independent w5 R=W1[:5,:],A=R^tensor6 shape/nnz/rank.",
+    "Known K* rows [[4,2,1,4,3,0],[4,3,1,1,0,2]]: support2401,sum1,A_resid8.67e-19; D11,R2=.03074710797495106,Rphi=.328194578472768,RJ=-.020398119959693872,Rfull=.04817111107854677,HL=.5880692707409043.",
+    "Known lead K rows [[1,1,2,4,6,4],[5,3,2,1,5,6]]: support2401,sum1,A_resid8.67e-19; D13,R2=.19025347302616802,Rphi=.3288200505592871,RJ=.10564876689941305,Rfull=-.06534700081814604,HL=.5880692707409045.",
+    "Baseline flag: lead pairing K* R2 .030747107975 with Rphi .296847404346 mixes orbits; K* Rphi=.328194578473; .296847404346 is n6 Rphi-min at another orbit. n6 R2-min .0219554322/Rphi .327422050 also another orbit; not conflated.",
+    "HiGHS LP attempt: random Gaussian objective seed4101,c length117649; A_eq=A shape15625x117649 nnz11,390,625,b_eq=b,bounds(0,None),method=highs,presolve True. Still running after60s; waited120s more no output/status; killed at >=180s. No objective/support/vertex/LP R2/Rphi. No memory measurement; CSR A~140MB. Not infeasibility/unboundedness claim—only timeout/practical failure.",
+    "No random objective vertices obtained; w2/w4 vertex scanning not performed in w1; no LP vertex R2/Rphi; no n6 drop/counterexample; no proof; no unconditional Theta claim."
+  ],
+  "proof_attempt_steps": [
+    "Derived and verified sparse P6 equality matrix from W1 first5 rows tensor6; verified known K*/lead K feasibility and D-trie values.",
+    "Ran first HiGHS random-objective LP; timed out at >=180s without status/vertex; killed.",
+    "Recorded exact matrix facts, baselines, orbit-pairing flag and timeout honestly."
+  ],
+  "missing_all_n_lemma": "No LP vertex sampled; HiGHS full P6 LP timed out >=180s without output. Need alternative LP formulation/elimination/warm start or solver tuning; n6 vertex scanning and R2/Rphi evaluation at general face points remain open. No drop/counterexample; no unconditional Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "P6 sparse A verified shape15625x117649,nnz11,390,625; K*/K feasible residual8.7e-19 and D-trie baselines exact.",
+    "HiGHS first random LP ran >=180s no vertex/status; no objective/support produced.",
+    "Lead Rphi .296847404346 not K* value (K* .328194578473); orbit pairing flagged."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase41/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase40.md",
+    "submission.json",
+    "submission_phase40.json",
+    "scripts/p6_lp.py",
+    "scripts/trie21.py",
+    "scripts/phi_collision.py",
+    "scripts/entropy_lib.py",
+    "outputs/p6_lp.json"
+  ],
+  "claims": [
+    {
+      "text": "P6 sparse face matrix A=W1[:5,:]^{tensor6} shape15625x117649,nnz11,390,625,rank15625,b=theta^-6 ones; K*/lead K feasible residual8.7e-19,sum1,support2401; D-trie baselines exact",
+      "status": "exact matrix formula + numeric verification",
+      "evidence": "scripts/p6_lp.py; outputs/p6_lp.json; README.md sections 0-1"
+    },
+    {
+      "text": "Lead Rphi .296847404346 belongs to different n6 orbit than K* (.328194578473); orbit pairing flag",
+      "status": "correction/flag from prior values",
+      "evidence": "README.md sections 0,3"
+    },
+    {
+      "text": "HiGHS random-objective LP seed4101 timed out >=180s no status/vertex; no LP R2/Rphi; no memory measured (~140MB CSR); no samples/vertices/no drop/negative",
+      "status": "partial/optimization timeout",
+      "evidence": "outputs/p6_lp.json; README.md sections 0,2,3"
+    }
+  ]
+}

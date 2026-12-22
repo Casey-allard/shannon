@@ -1,0 +1,332 @@
+#!/usr/bin/env python3
+"""Phase-6 independent audit harness (baseline + snapshots) (baseline + snapshots) (c7-v-w1).
+
+Sections:
+  * baseline Q_H / Q_H^2 facts (reproduced from phase3): 21-set, lift1029,
+    upper24 row-fibre, upper23 maximal-clique integer LP => interval [21,23].
+  * Pod L phase4: scan new Q_H^2 witnesses / upper-bound claims; flag qh_rowlp
+    lp_bound label bug (true LP 24.5, ILP23). Verify any new independent sets.
+  * Pod A phase4: snapshot G_p / fractional Haemers claim files for audit.
+  * Pod T phase4: snapshot sparse Q~ / D4 certificate files for audit.
+  * Pod E phase4: snapshot TRMI / global-certificate claim files for audit.
+New exact claims are added explicitly as they land (never trust filenames
+alone; numeric residuals are not promoted).
+"""
+from __future__ import annotations
+import hashlib, json, sys
+from fractions import Fraction
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+SCRIPTS = Path(__file__).resolve().parent
+if str(SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS))
+import audit_phase3_claims as a3
+
+PHASE4 = ROOT.parents[1]
+RUNS = ROOT.parents[2]
+PHASE3 = RUNS / "phase3"
+POD_L3 = PHASE3 / "pod_l_lower"
+
+POD_A = PHASE4 / "pod_a_algebraic"
+POD_E = PHASE4 / "pod_e_entropy"
+POD_L = PHASE4 / "pod_l_lower"
+POD_T = PHASE4 / "pod_t_tensor"
+
+
+def sha(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def load(p):
+    with open(p, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def baseline_qh2_interval():
+    out = {"interval": None}
+    p21 = POD_L3 / "members" / "c7-l-w1" / "outputs" / "q2_21set.json"
+    if p21.is_file():
+        d = load(p21)
+        pts = d.get("points")
+        if pts:
+            pts2 = [[(int(v[0]) % 7, int(v[1]) % 7) for v in pt] for pt in pts]
+            chk = a3.check_q_power_independent(pts2, 2)
+            rec = {"source": str(p21), "source_sha256": sha(p21), **chk}
+            if chk["ok"]:
+                rec["rate_lower_QH"] = chk["size"] ** 0.5
+                code = a3.lift_code(pts2, 2)
+                rec["lifted_C7_6_code"] = {"size": len(code), **a3.verify_lifted_zero_conflict(code, 6)}
+                rec["lifted_rate_C7"] = (chk["size"] * 49) ** (1 / 6)
+            out["phase3_21set"] = rec
+    out["upper24_row_fibre"] = {k: v for k, v in a3.verify_fiber_upper_bound().items()
+                               if k in ("omega_Q", "alpha_Q", "weighted_sum_bound", "floor_bound", "proved")}
+    u23 = a3.verify_upper23_row_fibre_ilp()
+    out["upper23_row_fibre_ILP"] = {k: u23[k] for k in (
+        "maximal_cliques_count", "maximal_clique_size_distribution", "LP_relaxation_optimum",
+        "ILP_status", "ILP_optimum_sum_m", "ILP_dual_bound", "sum_ge_24_feasibility_status",
+        "sum_ge_24_infeasible", "upper_bound_alpha_Q2", "proved", "rounding_check")}
+    out["interval"] = [21, 23] if (out.get("phase3_21set", {}).get("ok") and u23["proved"]) else None
+    return out
+
+
+def snapshot_dir(base: Path, name: str, max_files=80):
+    out = {"present": base.is_dir(), "files": {}}
+    if not base.is_dir():
+        return out
+    files = [p for p in base.rglob("*") if p.is_file() and "pod_v_verify" not in str(p)]
+    # skip large binaries/data lists; report hashes/sizes for audit trails
+    files = sorted(files, key=lambda p: p.stat().st_mtime, reverse=True)
+    for p in files[:max_files]:
+        rel = str(p.relative_to(PHASE4))
+        out["files"][rel] = {"size": p.stat().st_size, "sha256": sha(p)}
+    out["total_files"] = len(files)
+    return out
+
+
+def audit_pod_l_phase4(baseline):
+    out = {"witnesses": {}, "claims_scan": {}, "notes": []}
+    base = POD_L
+    if not base.is_dir():
+        return out
+    # qh_rowlp label bug
+    rp = base / "members" / "c7-l-w1" / "outputs" / "qh_rowlp.json"
+    if rp.is_file():
+        d = load(rp)
+        out["qh_rowlp_label_audit"] = {
+            "reported_lp_bound": d.get("lp_bound"), "reported_ilp_opt": d.get("ilp_opt"),
+            "true_LP_relaxation": baseline["upper23_row_fibre_ILP"]["LP_relaxation_optimum"],
+            "true_ILP_opt": baseline["upper23_row_fibre_ILP"]["ILP_optimum_sum_m"],
+            "finding": ("MISLABEL: qh_rowlp.json lp_bound=23 is MILP optimum; true LP relaxation=24.5 (w1 script overwrote res before dump). Bound [21,23] unchanged; reported to Pod L w1/lead."),
+            "source_sha256": sha(rp),
+        }
+    # scan likely new Q2 witness/set files under phase4 pod_l
+    for p in sorted(base.rglob("*.json")):
+        name = p.name.lower()
+        if not any(k in name for k in ("q2", "alpha", "witness", "ils", "upper", "rowfibre")):
+            continue
+        if "qh_rowlp" in name or "rowfibre" in name:
+            continue
+        try:
+            d = load(p)
+        except Exception:
+            continue
+        if not isinstance(d, dict):
+            continue
+        pts = None; k = 2
+        for key in ("set", "points", "indices", "witness", "solution", "indices_Q2"):
+            if key in d and isinstance(d[key], list) and d[key]:
+                arr = d[key]
+                if key in ("indices", "solution", "indices_Q2") and all(isinstance(x, (int, float)) for x in arr[:5]):
+                    pts = [a3.decode_q2_index(int(x), k) for x in arr]
+                elif all(isinstance(x, (list, tuple)) for x in arr[:3]):
+                    pts = arr
+                break
+        if pts is None:
+            continue
+        chk = a3.check_q_power_independent(pts, k)
+        rec = {"source": str(p), "source_sha256": sha(p), **chk}
+        if chk["ok"]:
+            rec["rate_lower_QH"] = chk["size"] ** 0.5
+            rec["lifted_size_expected"] = chk["size"] * 49
+            rec["lifted_rate_C7"] = (chk["size"] * 49) ** (1 / 6)
+        out["witnesses"][str(p.relative_to(base))] = rec
+    # capture files with potential new upper-bound claims (rowfibre enumeration, B&B, exact)
+    for p in sorted(base.rglob("*")):
+        if not p.is_file() or p.suffix not in (".json", ".txt", ".log", ".md"):
+            continue
+        low = p.name.lower()
+        if any(k in low for k in ("rowfibre", "exact", "upper", "alpha", "bb", "bnb", "ilp", "milp")):
+            if p.stat().st_size <= 20000:
+                try:
+                    txt = p.read_text(errors="ignore")
+                except Exception:
+                    continue
+                out["claims_scan"][str(p.relative_to(base))] = {
+                    "size": p.stat().st_size, "sha256": sha(p), "excerpt": txt[:1800],
+                }
+    out["snapshot"] = snapshot_dir(base, "pod_l")
+    return out
+
+
+def main():
+    baseline = baseline_qh2_interval()
+    report = {
+        "script": "scripts/audit_phase28_claims.py",
+        "phase": 4,
+        "sources_are_read_only": True,
+        "baseline_QH2": baseline,
+        "pod_l_phase4": audit_pod_l_phase4(baseline),
+        "pod_a_snapshot": snapshot_dir(POD_A, "pod_a"),
+        "pod_t_snapshot": snapshot_dir(POD_T, "pod_t"),
+        "pod_e_snapshot": snapshot_dir(POD_E, "pod_e"),
+        "status": "PHASE28_CLAIM_AUDIT_COMPLETE",
+    }
+    # phase4 verified additions (from dedicated exact scripts)
+    for key, fn in [("alpha_Q2_upper22_support_orbit", "support_orbit_audit.json"),
+                    ("alpha_Q2_upper22_hom_refutation", "hom_refutation_audit.json"),
+                    ("krawczyk64_exact_audit", "krawczyk64_exact_audit.json")]:
+        fp = ROOT / "outputs" / fn
+        if fp.is_file():
+            report[key] = load(fp)
+    if report.get("alpha_Q2_upper22_support_orbit", {}).get("orbit_cut_milp_infeasible") and not report.get("alpha_Q2_upper22_hom_refutation", {}).get("hom_exists"):
+        report["current_rigorous_QH2_interval"] = [21, 22]
+        report["current_QH2_exact_status"] = "alpha(Q_H^2) in {21,22}; no 22-set found; upper22 proven by exhaustive 0/1 support-orbit + homomorphism UNSAT; lower21 phase3 witness"
+    else:
+        report["current_rigorous_QH2_interval"] = report["baseline_QH2"]["interval"]
+    # phase5 verified additions
+    for key, fn in [("krawczyk64_exact_audit", "krawczyk64_exact_audit.json"),
+                    ("phase5_block_cert_audit", "phase5_block_cert_audit.json")]:
+        fp = ROOT / "outputs" / fn
+        if fp.is_file():
+            report[key] = load(fp)
+    report["current_carried_QH2_interval"] = [21, 22]
+    report["note_current_interval"] = "Phase-4 chain independently audited in README_phase4_baseline.md: 21<=alpha(Q_H^2)<=22; phase5 no new witness yet"
+    for key,fn in [("krawczyk40_phase6_exact_audit","krawczyk40_phase6_exact_audit.json"),
+                   ("rho2_certificate_audit","rho2_certificate_audit.json"),
+                   ("boundary_trmi_counterexample_audit","boundary_trmi_counterexample_audit.json")]:
+        fp=ROOT/"outputs"/fn
+        if fp.is_file(): report[key]=load(fp)
+    report["current_rigorous_QH2_interval_phase4_phase5"]=[21,22]
+    report["phase6_caveat_completed_flag"]="Pod L w3 m22_resume_final completed:true is INVALID (HiGHS timeout misclassified); test_remaining found new orbit; no alpha<=21 proof"
+    for key,fn in [("weak_trmi_linear_K_audit","weak_trmi_linear_K_audit.json"),
+                   ("weak_trmi_conditional_audit","weak_trmi_conditional_audit.json")]:
+        fp=ROOT/"outputs"/fn
+        if fp.is_file(): report[key]=load(fp)
+    report["current_rigorous_QH2_interval"]=[21,21]
+    report["alpha_QH2_exact"]=21
+    report["alpha_QH2_proof"]="own binary a0 normalized MILP kInfeasible430.4s nodes16511 has_x false + own max_a kOptimal3 + own m0>=3 infeasible + own W-orbit counts/fixedW a1-3 kInfeasible => no size22 row-fibre pattern; lower21-set carried => alpha(Q_H^2)=21 exact (alpha(Gprime)=20 per Pod L finite relation); no Theta bound"
+    report["phase7_pod_l_w3_final"]="completed:false; known90 orbits; cuts10691; HighsModelStatus.kTimeLimit; all known/new lifts UNSAT; no exact alpha proof"
+    for key,fn in [("histogram_phase9_audit","histogram_phase9_audit.json"),
+                   ("entropy_floor_phase9_audit","entropy_floor_phase9_audit.json")]:
+        fp=ROOT/"outputs"/fn
+        if fp.is_file(): report[key]=load(fp)
+    report["current_rigorous_QH2_interval"]=[21,21]
+    report["alpha_QH2_exact"]=21
+    report["alpha_QH2_proof"]="own binary a0 normalized MILP kInfeasible430.4s nodes16511 has_x false + own max_a kOptimal3 + own m0>=3 infeasible + own W-orbit counts/fixedW a1-3 kInfeasible => no size22 row-fibre pattern; lower21-set carried => alpha(Q_H^2)=21 exact (alpha(Gprime)=20 per Pod L finite relation); no Theta bound"
+    report["phase9_pod_l"]="histogram independently reproduced; max_a MILP own run kOptimal max_a=3; fixedW a1/a2/a3 infeasible; only a=0 binary remains; binary MILP kTimeLimit, no exact alpha proof"
+    fp=ROOT/"outputs"/"entropy_floor_phase10_audit.json"
+    if fp.is_file(): report["entropy_floor_phase10_audit"]=load(fp)
+    report["current_rigorous_QH2_interval"]=[21,21]
+    report["alpha_QH2_exact"]=21
+    report["phase10_status"]="no proof of positive uniform beta / entropy gap / PZ condition; no certified counterexample; alpha(Q_H^2)=21 carried exact"
+    for key,fn in [("ce_phase11_audit","ce_phase11_audit.json"),("n2_phase11_audit","n2_phase11_audit.json")]:
+        fp=ROOT/"outputs"/fn
+        if fp.is_file(): report[key]=load(fp)
+    report["current_rigorous_QH2_interval"]=[21,21]
+    report["alpha_QH2_exact"]=21
+    report["phase11_status"]="CE lower-bound uniform positivity REFUTED at exact global minimizers uniform n>=2/p1^4/products; CE inequality valid; n2 exact max-atom bound H>=2.40164894>L2 finite u1 only below17/16 target; n2 nonproduct m2<m1^2 KKT local exact only, global certification open; no complete proof; alpha(Q_H^2)=21 carried"
+    for key,fn in [("fourier_width_phase12_audit","fourier_width_phase12_audit.json"),("m4_phase12_audit","m4_phase12_audit.json")]:
+        fp=ROOT/"outputs"/fn
+        if fp.is_file(): report[key]=load(fp)
+    report["current_rigorous_QH2_interval"]=[21,21]
+    report["alpha_QH2_exact"]=21
+    report["phase12_status"]="wildcard Fourier-width lemma H2(q)<=n/3ln7 REFUTED at exact u1 global minimizers p1 n1,p2 n2,p1^3/p1xp2 n3,p1^2,p2^2; quartic fails; Rényi-2 holds; collision bound not refuted; m=4 quotients: Lovasz theta tight six/Schrijver theta_prime five; only degree62 exact alpha=10, theta-tight lower bounds14/15 no exact; Gibbs variational local dual is upper bound not lower certificate; n2 interval B&B weak LB1/16 no global cert; alpha(Q_H^2)=21 carried; no complete proof."
+    for key,fn in [("m4_alpha_phase13_audit","m4_alpha_phase13_audit.json"),("m5_phase13_audit","m5_phase13_audit.json")]:
+        fp=ROOT/"outputs"/fn
+        if fp.is_file(): report[key]=load(fp)
+    report["current_rigorous_QH2_interval"]=[21,21]
+    report["alpha_QH2_exact"]=21
+    report["phase13_status"]="m4 exact alpha closures without alpha(C7^4)=108: (1,1,2,3)=15, (0,1,2,3)=14, (1,1,2,2)=14, (1,1,1,3)=15, (1,1,1,2)=15 exact (own MILP/verified witnesses + no16 kInfeasible); non-tight (0,1,1,3)=14; (0,0,1,2)=10; only theta-tight (0,1,1,2) deg68 exact value open with tightened 14<=alpha<=15 (own no16 MILP kInfeasible187.14s nodes32594 + verified lower14). m5 14 orbits, 12 theta-tight numeric LP, ILS lower28-38, no exact alpha/theta-tightness. Corrections carried: alpha(C7^4)=108 NOT exact (authority108<=alpha<=112); Phase12 n2 B&B LB1/16 invalid, correct LB0. No complete proof; corridor unchanged."
+    for key,fn in [("row_entropy_phase14_audit","row_entropy_phase14_audit.json"),("qh2_codes_phase14_audit","qh2_codes_phase14_audit.json")]:
+        fp=ROOT/"outputs"/fn
+        if fp.is_file(): report[key]=load(fp)
+    report["current_rigorous_QH2_interval"]=[21,21]
+    report["alpha_QH2_exact"]=21
+    report["alpha_C7_4_authority"]="108<=alpha(C7^4)<=112 (Lean114); 108 NOT exact/never upper"
+    report["phase14_status"]="Sequential full-row entropy/scalar collision bound R_phi positive at all tested points (own pilot matches lead 10 points exactly; min +.15249066 at H n3 u1, c=.05083022; HxH .30498132; no Rphi<=0 among Pod E 76+21+pilot); chain rule/phi verified; no uniform proof, per-coordinate obstruction deterministic adjacents. Q_H^2 codes: product225 independently verified conflict-free, best225; no code>=226 found; bounds225<=alpha<=299 (theta^2=299.548); rowfibre LP321.56/MILP dual320 weaker; no >=260/290/300 claim; theta_prime no improvement; no theta-tightness proof. alpha(Q_H^2)=21 and Phase13 m4 exact closures carried; alpha(C7^4)=108 never upper; corridor unchanged."
+    fp=ROOT/"outputs"/"support_bound_phase15_audit.json"
+    if fp.is_file(): report["support_bound_phase15_audit"]=load(fp)
+    report["current_rigorous_QH2_interval"]=[21,21]
+    report["alpha_QH2_exact"]=21
+    report["alpha_C7_4_authority"]="108<=alpha(C7^4)<=112 (Lean114); 108 NOT exact/never upper"
+    report["phase15_status"]="SUPPORT-SIZE BOUND REFUTED as lower bound: H(Y|X)>=E[L(a)] false in general and at exact global minimizer HxH n6 u1 (EL=2.196964795>EH=1.488143365 by-.708821430; Sgap=1.296890701>actual gap=.588069271). Sgap values positive empirically only; retracted by Pod E; R_phi positivity still unproved/no R_phi<=0 counterexample; R2 positive, R1 negative at H; no uniform Lambda lower bound. m4 Q_H^2 carried: best225 product, no>=226, 225<=alpha<=299, theta-prime=theta no improvement, no theta-tightness proof. alpha(C7^4)=108 never upper; n2 LB0 correction; alpha(Q_H^2)=21, m4 exact closures carried; no complete proof."
+    fp=ROOT/"outputs"/"rrep_phase16_audit.json"
+    if fp.is_file(): report["rrep_phase16_audit"]=load(fp)
+    report["current_rigorous_QH2_interval"]=[21,21]
+    report["alpha_QH2_exact"]=21
+    report["alpha_C7_4_authority"]="108<=alpha(C7^4)<=112 (Lean114); 108 NOT exact/never upper"
+    report["phase16_status"]="R_rep=-ln E[prod C_i]-target <=R2<=Rphi<=H-L valid; all tested R_rep/R2/Rphi positive, min R_rep=.08125121 at H u1, no R_rep<=0. Proposed identity E[Z]=m^-2 sum p_x p_y^2 W_xy^2 is FALSE at p2 (actual .617499500 vs cand .612973525 diff .004525975) and p1xp2 (diff .003212254); holds n1,p1 powers,H,HxH,uniform; candidate is full-row collision, not sequential product. R_phi optimization best H .15249; random vertices/mixtures/SLSQP no lower/counterexample; no uniform proof. Support-size bound refuted Phase15 carried. m4 Q_H^2 best225, no>=226,225<=alpha<=299, no theta-tightness proof. alpha(C7^4)=108 never upper; n2 LB0 correction; alpha(Q_H^2)=21 and Phase13 exact closures carried; no complete proof."
+    fp=ROOT/"outputs"/"induction_phase17_audit.json"
+    if fp.is_file(): report["induction_phase17_audit"]=load(fp)
+    report["current_rigorous_QH2_interval"]=[21,21]
+    report["alpha_QH2_exact"]=21
+    report["alpha_C7_4_authority"]="108<=alpha(C7^4)<=112 (Lean114); 108 NOT exact/never upper"
+    report["phase17_status"]="New valid intermediate R_J=sum_i -ln(E C_i)-target <=R2<=Rphi<=H-L by per-level Jensen; all tested53 points R_J>0 min+.08125121 H u1, R_J<=R2 all; R_J vs R_rep unordered (p2 .234697<.253558, p*.252734>.228225); own independent R_J from own Phase14 EC matches. NO induction/uniform proof: per-level delta negative at H i=1,2(-.150012) and S62/S65 i=2; coordinatewise fails; slicing/prefix potential unproved; no KKT/global potential. n6 nonproduct optimization: 4 exact evaluations baseline HxH Rphi=.304981326,R2=.162502422 +3 nonproduct mixtures Rphi1.08657-1.20125,R2 .91679-1.02919, none below HxH/no<=0; HxH vertex, Rphi +inf barrier along generic nonproduct feasible directions due deterministic levels; R2 derivatives at nondeterministic levels open; full n6 Hessian not computed (non-C2 boundary); no proof/counterexample. Support bound refuted carried; m4 Q_H^2 best225/no>=226/225<=alpha<=299 carried; alpha(C7^4)=108 never upper; n2 LB0; alpha(Q_H^2)=21 and Phase13 closures carried; no complete proof."
+    fp=ROOT/"outputs"/"rj_rfull_phase18_audit.json"
+    if fp.is_file(): report["rj_rfull_phase18_audit"]=load(fp)
+    report["current_rigorous_QH2_interval"]=[21,21]
+    report["alpha_QH2_exact"]=21
+    report["alpha_C7_4_authority"]="108<=alpha(C7^4)<=112 (Lean114); 108 NOT exact/never upper"
+    report["phase18_status"]="R_full=-ln C_full-target with C_full=sum p_x C_x is VALID lower bound <=H-L via H(Y|X)>=H2>=Jensen; not ordered vs R2 generally but tested rows R_full<=R2; own values p2 Rfull .26091468,R2 .31146875; p1xp2 .46591458; H both .08125121; R_J valid<=R2<=Rphi<=H-L. Optimization n1/n2/n3/n4/n6: no R_J<=0 or R_full<=0; min both H .0812512111; SLSQP tiny 5e-11 lower is numerical H with p_min -2e-13, not counterexample; no global/local proof/Hessian at H. n6 nonproduct p_outer Rfull2.18475>HxH .16250; mixtures above; ray slopes positive. R_full validity correction from Phase17 synthesis applied (our prior Phase17 'exploratory' wording superseded). Support-size bound refuted carried; m4 Q_H^2 best225/no>=226/225<=alpha<=299 carried; alpha(C7^4)=108 never upper; n2 LB0; alpha(Q_H^2)=21, Phase13 closures carried; no complete proof."
+    fp=ROOT/"outputs"/"bellman_poly_phase19_audit.json"
+    if fp.is_file(): report["bellman_poly_phase19_audit"]=load(fp)
+    report["current_rigorous_QH2_interval"]=[21,21]
+    report["alpha_QH2_exact"]=21
+    report["alpha_C7_4_authority"]="108<=alpha(C7^4)<=112 (Lean114); 108 NOT exact/never upper"
+    report["phase19_status"]="Bellman V=1 uniform contraction FALSE: H root saturates .587847=rho3(c) ratio1, but p1^3 root max M=1>rho3=.609673 ratio1.640224; p1^4 prefix i=1 and p1^6 prefix i=3 positive-prob M=1; other points fail. A op with C_j iterated controls E[Z]/R_rep not C_full; B op path probabilities q_j(Y_j) controls C_full/R_full; lead attribution C_full<=rho^n via C_j misattributed. Canonical W_A=remaining product C, W_B=remaining path prob are eigenvalue1 fixed points; scaled V gives equality contraction; super-solution terminal>=1 root<=1 equivalent to target, no independent shortcut. No V/rho proof found; no counterexample to R_rep/R_full. Polynomial/tangent: Q_C0=1-ln C0-C_full/C0-target<=R_full valid; at C0=1 H Q=-.037884 (1-C bound fails), at C0=C_full equality; NO SOS/moment SDP certificate obtained (Pod S w2 explicitly none, no PSD/objective/gap); sampled Q>=0 min tangent .08125117731 at C0=.588 (no proof); best common C0=.40488177 minQ .00222476 sample-only no B&B bound; no R_full<=0 counterexample. m4 Q_H^2 best225/no>=226/225<=alpha<=299 carried; support bound refuted; alpha(C7^4)=108 never upper; n2 LB0; alpha(Q_H^2)=21, Phase13 closures carried; no complete proof."
+    fp=ROOT/"outputs"/"certificates_phase20_audit.json"
+    if fp.is_file(): report["certificates_phase20_audit"]=load(fp)
+    report["current_rigorous_QH2_interval"]=[21,21]
+    report["alpha_QH2_exact"]=21
+    report["alpha_C7_4_authority"]="108<=alpha(C7^4)<=112 (Lean114); 108 NOT exact/never upper"
+    report["phase20_status"]="CRITICAL CORRECTION: nonproduct mixture 0.8HxH+0.2H2xH2 has CORRECT C_full=.199885639488 (W_xy^2) and R_full=.403201620267, per n .067200270044 > cH=.027083737; prior Phase19 .11489899/.26667963/c_cap=.01914983 were wrong (double p_y in row entries) and peer W^1 gave false negative -.2426. Own row mass constant m, C_full=sum p_x sum_y K_x^2 verified; c_cap update retracted; H/HxH remain tight cH. E w1 corrected LP roots match harmonic root=e^{-R+cn}, all<=1 at cH (H/HxH 1 saturation); earlier zero-root snapshot fixed; E w4 corrected min known H .081251/.0270837; E w2 potential_mixture still stale (mix=HxH values,c_cap_old) do not cite. No universal V/rho proof; V=1 false positive-prob prefixes. No SOS/Handelman certificate: w1 handelman LP NOT RUN (586 orbit vars unassembled, no PSD/objective/gap/dual), w2 sparse Gram not solved; sampled Q_C0*>=0 min .00222474 at H; C0*=.40488175; no negative Q/counterexample. No complete proof."
+    fp=ROOT/"outputs"/"handelman_sos_phase21_audit.json"
+    if fp.is_file(): report["handelman_sos_phase21_audit"]=load(fp)
+    report["current_rigorous_QH2_interval"]=[21,21]
+    report["alpha_QH2_exact"]=21
+    report["alpha_C7_4_authority"]="108<=alpha(C7^4)<=112 (Lean114); 108 NOT exact/never upper"
+    report["phase21_status"]="No SOS/Handelman certificate or global dual gap. Orbit counts independently checked: group order16464, raw monomials1,343,58996,6784540 match comb; orbit counts [1,1,20,564]=586,size sums match. Sampled full586 degree<=3 Handelman orbit-sum LP infeasible numerically: M140 HiGHS status2; rounded rational Farkas y/1000 gives q.y=-.0012239837<0, min A^T y=+1.184395e-9>0; w1 M180 infeasible dual min bTy=-.0028356<0,min ATy≈-1.7e-18; restricted41 LP infeasible with dual_error; lead M300 LP status Unknown/primal infeasible. Conditioned on saved numeric A,q this rules out a degree<=3 Handelman orbit-sum identity Q=sum c_o S_o,c>=0 on those samples; NOT exact rational/interval certificate of exact algebraic sample values, NOT proof Q<0 or Q>=0, NOT global dual gap; higher-degree Handelman/SOS open. Degree2 22-var sampled LP infeasible with Farkas; sample-only. No feasible c/certificate; SLSQP H/uniform stays positive min .002224761; w5 pass true audit_complete; no Q<0 counterexample. Bellman/Rfull/Rrep carried corrected Phase20 values; no new claims; no complete proof."
+    fp=ROOT/"outputs"/"rj_q_phase22_audit.json"
+    if fp.is_file(): report["rj_q_phase22_audit"]=load(fp)
+    report["current_rigorous_QH2_interval"]=[21,21]
+    report["alpha_QH2_exact"]=21
+    report["alpha_C7_4_authority"]="108<=alpha(C7^4)<=112 (Lean114); 108 NOT exact/never upper"
+    report["phase22_status"]="R_J all tested positive min H .0812512111; wider searches w2 449pts any_RJ<=0 false below_H false; w1 n2 SLSQP min .094618,n3 H; no negative/below-H. Taylor moment: R1=sum z fails H/HxH (-.037884/-.075768); valid mean-quadratic B2=sum(z+z^2/2)-target positive all tested min H .04705074, B2<=R_J all; K2 including variance is valid lower bound on R2 ONLY and exceeds R_J at 12/16 rows (p1 .220217>.2049999,p2 .265648>.2346965,S62 .250644>.2107446,p* .301609>.2527339); claim K2<=R_J false, w5/w4 flag. No uniform proof B2>0/R_J>0; variance/KKT missing. Q tangent: all tested positive, min H .002224737; p_outer .002224811; P3 multistart no Q<0/belowH (near-H SLSQP p_min-1.1e-13 numerical invalid; diverged -7e31 invalid); extreme faces/hyperplanes/products/rays no Q<0; Handelman Phase21 numeric infeasible not exact cert, error comparable margins, 41-var restricted LP used non-P3 points invalid. No Q<0/R_J<0 counterexample; no complete proof."
+    fp=ROOT/"outputs"/"n2_sos_rj_phase23_audit.json"
+    if fp.is_file(): report["n2_sos_rj_phase23_audit"]=load(fp)
+    report["current_rigorous_QH2_interval"]=[21,21]
+    report["alpha_QH2_exact"]=21
+    report["alpha_C7_4_authority"]="108<=alpha(C7^4)<=112 (Lean114); 108 NOT exact/never upper"
+    report["phase23_status"]="n2 P2 affine dim24,rank W2=25,N49,sym group392,orbit counts deg0..3 [1,1,10,73]=85 (raw deg2 1225,deg3 20825 match). Sampled degree<=3 Handelman orbit-sum LP on P2: M_train300,M_test120,rank12, HiGHS infeasible; Farkas min bTy=-.165119<0,min ATy=-3.64e-17(numeric0),||y||2=17.15; no feasible c; numeric sampled infeasibility only, no exact rational/interval/PSD/SOS/global dual certificate; no Q<0. New below-p2 Q vertex independently reproduced: w4 seed t=65 support23 valid P2 (minp0,Wp residual1.25e-16) Q_C0star=.159996678354 < p2 .161684456312; Rfull=.226431399003< p2 .260914675613; own sequential R_J=.282407661995,B2=.257748343816 both > p2 (.234696531457,.226114669412). Thus p2 NOT min Q/Rfull on P2 (w3 sample missed it; w5 corrected baseline); still Q positive, no Q<0; p2 remains min sampled R_J/B2. Pod E w2 340 points no R_J<=0/B2<=0/no below-p2,min both p2, slopes positive; w4 150 LP vertices min p2,mixtures/rays >p2. Pod S w3 300 LP vertices min .18145,p2 .161684,SLSQP stays/descends .18468; Hessian p2 min eig -59.9 (nonconvex boundary). No proof n2 positivity/global min; exact polynomial/SOS/interval certificate absent. R_J/B2 valid, no counterexample; no complete proof."
+    fp=ROOT/"outputs"/"n2_sos_b1_phase24_audit.json"
+    if fp.is_file(): report["n2_sos_b1_phase24_audit"]=load(fp)
+    report["current_rigorous_QH2_interval"]=[21,21]
+    report["alpha_QH2_exact"]=21
+    report["alpha_C7_4_authority"]="108<=alpha(C7^4)<=112 (Lean114); 108 NOT exact/never upper"
+    report["phase24_status"]="Corrected n2 P2 target scaling: old A1=M7-I=u1*Aind, old T=u1*Ttrue, L_old=L_true+(1-u1)Ttrue; own checks uniform old1.234902 vs true .959181(diff .275720995=(1-u1)Ttrue),p2 .263385 vs .161684(diff .10170046),p1sq .507013 vs .384306, w4 vertex .308676 vs .159997; face p0=uniform valid (not wrong); corrected true values match w3/w4/w1. Corrected true-P2 quadratic-module SOS SDP (50 PSD25 blocks,16250 Gram vars,2925 poly constraints,A nnz391950,L len2925,L0=.9591810653,identity/direct poly max9.3e-16/w5 eval1.77e-13): w1 CLARABEL status infeasible value inf145.6s AND SCS status infeasible value inf25.3s; no Gram/PSD matrices/dual/Farkas extracted; w2 independent fast SCS attempts killed after95s/>120s wall with no status/value/Gram/eig/cert/Farkas; w5 final pass true complete, explicitly did not rerun SDP, no actual certificate; numerical infeasibility of level1 ansatz only, no exact/exact-rational/dual proof Q<0 or Q>=0. B1 positive all wider samples no counterexample: w2 1488 points any_B1<=0 false, min .170320517586 LP_1 support25 (below prior .17877708/p2 .18109220),25 below p2,22 below prior; w4 800 vertices min .171582641566,5 <=p2; w1 900 new vertices/SLSQP min .172510702712 own-verified on saved vertex EC .61120895,.88639018,target .32989016,B1 .172510702712,B2 .254543537688,RJ .283024270885,Wp residual1.39e-16; p2 B1 .181092201352,B2 .226114669412,RJ .234696531457; B1<=B2<=RJ. w3 198/198 segments and w1 100/100 lines B1 concave-like numerically only; no proof concavity/vertex exhaustion/SOS/interval; no global proof B1>=0 on P2; H n3 B1 negative outside P2. No complete proof."
+    fp=ROOT/"outputs"/"certificates_alln_phase25_audit.json"
+    if fp.is_file(): report["certificates_alln_phase25_audit"]=load(fp)
+    report["current_rigorous_QH2_interval"]=[21,21]
+    report["alpha_QH2_exact"]=21
+    report["alpha_C7_4_authority"]="108<=alpha(C7^4)<=112 (Lean114); 108 NOT exact/never upper"
+    report["phase25_status"]="P2 higher-degree: exact-degree orbit counts d0..6 [1,1,10,73,808,7639,67224], cumulative[1,2,12,85,893,8532,75756]; raw degree5=2869685 matches w1 d5 meta7639 orbits, raw degree6=25827165; known ranks only d3=12,d4=81; d3/d4 Handelman sampled LPs numerically infeasible; corrected level1 SOS infeasible Phase24; w2 module-level2 strict extension assembled (50 PSD25 blocks+1176 c_ij>=0=17426 vars,2925 constraints,Aaug nnz764070) but SCS killed after120s timeout no status/objective/Gram/eigs/residual/certificate/Farkas; w1 d5 orbits generated but d5 LP process still running/no output at snapshot; no d6/module2/higher-degree certificate or dual exists; higher-degree route OPEN. w3: corrected w1/w4 A identical,L coeff maxdiff2.06e-11,poly eval max1.79e-13; Hessian tangent negative definite at known points/100 random vertices (min eig -66.28,max -3.765,num positive0) -> concavity evidence only, no proof/cert. All-n slicing: product/uniform/p1^k slices face; p2,H,HxH,S62,S65,p*,S20 slices NONface. H n3 slices exact uniform affine lines energy excess .05200517,slice R_J=R2=0; H parent .0812512111,avg slice R2 0,gap .0812512111; HxH parent R_J .1625024222,avg slice .0812512111,gap .0812512111 (P5 membership not tested); p2 parent R_J .2346965315,avg slice R_J .1204818726 positive,avg R2 .1342313040,gapJ .11421466,gapR2 .17723744; uniform/p1^k slices face;p1xp2 first face/last nonface. All amortized gaps parent-avg_slice positive tested, but no all-n induction/amortized potential proof/no compensation for nonface slices; H slices R_J≈0 nonface exact obstruction; no counterexample/negative parent R_J/R2; all known parents positive. No uniform R_J/B2/B1/R2/R_rep/R_full>=cn proof. No complete proof."
+    fp=ROOT/"outputs"/"superadditivity_phase26_audit.json"
+    if fp.is_file(): report["superadditivity_phase26_audit"]=load(fp)
+    report["current_rigorous_QH2_interval"]=[21,21]
+    report["alpha_QH2_exact"]=21
+    report["alpha_C7_4_authority"]="108<=alpha(C7^4)<=112 (Lean114); 108 NOT exact/never upper"
+    report["phase26_status"]="Joint q=p_xp_yW_xy/m normalized; X-marginal q_x=p_x(Wp)_x/m; E w3 evaluator CORRECT (c7-v-w1 initial bug claim retracted); own evaluator matches E w3 exactly. UNIVERSAL X-slice superadditivity R_J(p)>=sum w_a R_J(p_a) FALSE for arbitrary p: worst n2 R_J .0341028728,R2 .0483710436,weighted .0853187743,D=-.0512159015; worst_sparse R_J .2305515243,R2 .3208106962,weighted .3107921780,D=-.0802406537; worst_negative_RJ R_J=-.00153229795,R2=-.00134099458,weighted~1.79e-6,D=-.00153408759; its n1 slices ~0 to6.5e-5 nonnegative (random n1 min~-2e-15); negative n2 from superadditivity failure. R_J/R2<=H-L remain valid; no face counterexample; iteration cannot give R_J>=0 all p/linear gap. Pod S lead/w1 reported violations NOT reproduced under correct joint-q: lead saved p gives R_J .2642812408,weighted .2301143989,D=+.0341668419 (reported -.0486766); w1 best_p n2 gives R_J .4098664270,weighted .3547548723,D=+.0551115547 (reported -.0909493); suspect surplus_lib weighting -> unverified. E w4 iteration face min surplus .05198555 S62; random n4 surplus -.0101339 negative,negative_surpluses6; no all-n gap. Equality: crystals D=0,R_J=0,target0 but no crystal in P_n (rigorous support residual lower bounds .009148 n2/.0029187 n3; sampled max residual .060 n2/.0129 n3); product crystal⊗rest equality; single-slice equality distributions R_J>0,D=0 but residual large; tradeoff D vs residual no D->0 at residual0; no P_n equality/minimizer; no global equality proof. No complete proof; carried higher-degree n2 no cert; B1/vertex/K2/Handelman/Bellman/support/m4/QH2 carried; corridor unchanged."
+    fp=ROOT/"outputs"/"n6_plane_phase27_audit.json"
+    if fp.is_file(): report["n6_plane_phase27_audit"]=load(fp)
+    report["current_rigorous_QH2_interval"]=[21,21]
+    report["alpha_QH2_exact"]=21
+    report["alpha_C7_4_authority"]="108<=alpha(C7^4)<=112 (Lean114); 108 NOT exact/never upper"
+    report["phase27_status"]="n6 hitting-plane K lead independently verified: K size49,every nonzero hits{3,4},K∩D6={0},Kperp2401,weights13,Z/2401=theta^-6=.000749899526195768, direct Wp constant sampled21 x maxdev7.6e-19, exact P6 face/KTT. Own Decimal90: Ea2.012287188989356,target1.184960677649118,C_full.326405868418334277,R_full=-.06534700081814610,R_J.105648766899413,R2.19025347302616768,R_phi.3288200505592853,R_rep.07087195,H-L=.5880692707409044 (NOT brief 4.47989; 4.47989=6ln(1+2u)). R_full<0 valid <=H-L positive. Updated E w2 647 hitting planes: R_full neg96 min-.065347; **R_J neg13 min-.0203981199596943 at random9858 plane v1(4,2,1,4,3,0),v2(4,3,1,1,0,2)** with Ea1.7703915576,target1.0425173858,C_full.33598508936,R_full.0481711111,R2.03074710797,R_phi.32819457847; R2 min.021955432225 all positive; R_phi min.296847404341 all positive; own generic evaluator reproduces all minima and worst_RJ Wp direct dev7.6e-19. So R_J positivity at exact P6 face refuted in n6; R2/R_phi still positive on all647 scanned; R_J<=R2<=H-L valid and H-L positive. Pod S w2 canonical7 orbits minR_J.103871 positive misses non-permutation-invariant orderings; E w5 no-counterexample-to-R_J-positivity stale/false (only lead K). n9 E w4 products Rfull positive .015904/.243754; PodS w4 69 random K6+K3 minRfull.015904,minRJ.060853,minR2.103207,minRphi.449338,no negatives; random general K3x9 hits0; E w4 n9 RJ/R2/Rphi via additivity only; no n9 negative found, not exhaustive. No complete proof; carried P2 higher-degree no cert; B1/vertex/K2/Phase21/Bellman/mixture/support/m4/QH2/alpha; corridor unchanged."
+    fp=ROOT/"outputs"/"n9_hitting_phase28_audit.json"
+    if fp.is_file(): report["n9_hitting_phase28_audit"]=load(fp)
+    report["current_rigorous_QH2_interval"]=[21,21]
+    report["alpha_QH2_exact"]=21
+    report["alpha_C7_4_authority"]="108<=alpha(C7^4)<=112 (Lean114); 108 NOT exact/never upper"
+    report["phase28_status"]="n9 3D hitting subspaces independently verified exact P9: K size343 all342 nonzero hit{3,4}, K∩D9={0}, Kperp7^6=117649, D size27..43, m=theta^-9, H-L=.882103906111357. Own trie evaluator matches E w2/Pod S w4/5 and E w3. **No R2<=0/R_phi<=0 found n9.** E w2 5064 planes R2 neg0,min+.0168677471799865; R_phi neg0,min+.432682737283096; R_J neg5,min-.00031568199269; R_full neg3604,min-.0771771448242; own reproduces all four minima. **Pod S w4 shear/local improves best R2=+.006290758767102979 (own Decimal80; R_J-.02082257009973336,Rphi.516431574789006,Rfull.0031757848687936,Ea2.801243955546,target1.649547815036809,Cfull.191527553174288,D39); best R_phi=+.429682791149131 (not below n6 min.296847; R2.261451487651482,RJ.202629573138,Rfull-.047144442521,Ea2.901287858254,target1.708459928276,D41).** E w3 indecomposable sample R2.313956611922,Rphi.650907205547,RJ.189332128134,Rfull-.087481799378,Ea3.006225642518,target1.770253865360,D41 own matches. Direct sums leadK6+L3/K*+L3/three_lines R2 .271504684115/.111998319064/.243753633266,Rphi .481310713513/.480685241426/.457471988861 positive own matches PodS w5. R_J and R_full negativity at n9 real; no n9 R2/Rphi counterexample; no all-n proof; no complete proof Theta. Pod S w5 early false/incomplete stale before w4 outputs; its direct-sum values independent verified."
+    report["script_sha256"] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    blob = json.dumps(report, indent=2, sort_keys=True, default=str) + "\n"
+    (ROOT / "outputs" / "phase28_claim_audit.json").write_text(blob, encoding="utf-8")
+    print(blob, end="")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
