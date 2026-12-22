@@ -1,0 +1,55 @@
+{
+  "member": "c7-e-w1",
+  "phase": 42,
+  "task": "task-194",
+  "status": "candidate",
+  "phase42_status": "P4 face LP verified: R=W1[:5,:] rank5; A=R^{tensor4} shape625x2401,nnz50625,b=theta^-4 ones. Known p1^4/Hxp1 feasible residual1.6e-17/6.9e-18; arbitrary-p evaluator validated R_J exact .8199996136/.2862511145. 30/30 random-objective HiGHS solves success; supports623-625; solve total71.82s,eval26.80s,wall100.51s. All vertex R2 .906211-1.020791,Rphi1.119468-1.213623. Best k22 sparse200 support625: R2=.9062110349778972,Rphi=1.119468084007547,RJ=.7325805652749114,Rfull=.5801191766383865,HL1.2469684153769416. Far above n9 .006290758767/.429682791149 and n3H .081251211/.152490662; no drop/<=0. No P5 in w1; no proof; no unconditional Theta claim.",
+  "target": "Phase 42 w1: P4 full face LP setup R=W1[:5,:],A=R^{tensor4} shape625x2401 nnz50625,b=theta^-4 1; verify rank625/known crystal feasibility; run MANY random-objective HiGHS vertices; evaluate n4 R2/Rphi existing evaluator; seek below n9 .006290758767/.429682791149 or n3 H .081251211/.152490662 or<=0; report vertex supports/values/timing.",
+  "phase42_findings": [
+    "P4 setup verified: W1 rank5, R=W1[:5,:] rank5, A=R^{tensor4} shape625x2401,nnz50625 (81 per row), sparse CSR tiny; b=theta^-4 ones=.008254080867570459; theoretical rank625; sum p=1 implied. Equivalent to W1^tensor4 p=theta^-4 1,p>=0.",
+    "Known p1^4 feasible support625,sum1,A_resid1.56e-17; generic dense prefix evaluator gives RJ=.8199996135999985 (matches known .8199996136), R2=1.055852104830628,Rphi=1.311827728785369,Rfull=.8199996136,Ea=.9364527224555771,Cfull=.25374090188284737,HL1.313503588860911. Hxp1 feasible support245,resid6.94e-18; RJ=.2862511144886518 (matches known .2862511145),R2=.3452142372963104,Rphi=.480447595149993,Rfull=.28625111448865237,HL=.6224105325856805. Evaluator validated on known R_J.",
+    "Arbitrary-P4 evaluator: dense K=(p_yW_xy)/m, m=theta^-4, prefix counts suffix sums, den,num,C=num/den^2, weights=p_x*den; EC/E[-lnC]/EH/Ephi; E[a]=p@(W*Acounts)@p/m; Cfull=p@(C_x); target=Ea ln(1/u); R2,Rphi,RJ,Rfull,H-L computed; timings .55-1.88s/vertex.",
+    "30 random-objective HiGHS solves all success optimal vertices:20 Gaussian dense,5 sparse200,5 sparse20+-1. solve wall total71.82s, eval total26.80s, script wall100.51s; per solve mostly1.2-2.9s (sparse20pm up to6.9s). Vertex supports623(1),624(2),625(27); sum1; minp0; maxp~.0064; A p=b residual max3.4e-15; support<=625 basic.",
+    "Vertex values: Gaussian R2 .960603-1.020791,Rphi1.164910-1.213623; sparse200 R2 .906211-.934993,Rphi1.119468-1.145279; sparse20pm R2 .919374-.962410,Rphi1.128958-1.171727. Best k22 sparse200 support625: R2=.9062110349778972,Rphi=1.119468084007547,RJ=.7325805652749114,Rfull=.5801191766383865,HL=1.2469684153769416,Ea=1.4430861005570346,target=.8497794415124765,Cfull=.23933318505469012. Same k22 also min Rphi and min RJ.",
+    "No vertex below n9 minima .006290758767/.429682791149 or n3H .081251211/.152490662; no R2/Rphi<=0; all P4 random vertices far higher (>0.9/>1.1). No P5 sampling in w1; targeted/independent search not done; sampling non-exhaustive; no proof; no unconditional Theta claim."
+  ],
+  "proof_attempt_steps": [
+    "Built/verified sparse P4 face matrix A=R^tensor4 and known crystal feasibility/evaluator on p1^4,Hxp1.",
+    "Ran30 random-objective HiGHS LPs (Gaussian/sparse); verified optimal status, support<=625, residual/nonnegativity.",
+    "Evaluated R2/Rphi/RJ/Rfull at all vertices; best .906211/1.119468 far above target minima."
+  ],
+  "missing_all_n_lemma": "No P4 vertex drop below n9/n3 minima and no R2/Rphi<=0; P5 and broader targeted P4 search remain open. Global R2/Rphi positivity and all-n proof remain open; no unconditional Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "P4 vertices all R2 .906211-1.020791,Rphi1.119468-1.213623, far above n9/.00629/.42968 and n3H/.08125/.15249.",
+    "Best k22 sparse200 support625 R2=.9062110349778972,Rphi=1.119468084007547,RJ=.7325805652749114,Rfull=.5801191766383865,HL1.2469684153769416.",
+    "30/30 solves success supports623-625; no negative/no drop."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase42/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase41.md",
+    "submission.json",
+    "submission_phase41.json",
+    "scripts/p4_lp_search.py",
+    "scripts/phi_collision.py",
+    "scripts/entropy_lib.py",
+    "outputs/p4_lp_search.json"
+  ],
+  "claims": [
+    {
+      "text": "P4 A=R^tensor4 shape625x2401,nnz50625,b=theta^-4; R rank5; p1^4/Hxp1 feasible and evaluator R_J matches known .8199996136/.2862511145",
+      "status": "exact matrix formula + numeric validation",
+      "evidence": "scripts/p4_lp_search.py; outputs/p4_lp_search.json; README.md sections 0-1"
+    },
+    {
+      "text": "30/30 random-objective HiGHS vertices optimal; supports623-625; solve71.82s,eval26.80s; all R2 .906211-1.020791,Rphi1.119468-1.213623",
+      "status": "numeric exact LP/evaluation; sampled",
+      "evidence": "outputs/p4_lp_search.json"
+    },
+    {
+      "text": "Best k22 sparse200 R2 .9062110349778972,Rphi1.119468084007547,RJ.7325805652749114,Rfull.5801191766383865,HL1.2469684153769416; far above n9/n3H targets; no drop/<=0; no P5 in w1",
+      "status": "numeric sampled; P5 open; no unconditional Theta claim",
+      "evidence": "outputs/p4_lp_search.json; README.md sections 0,2,3"
+    }
+  ]
+}

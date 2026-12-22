@@ -1,0 +1,45 @@
+{
+  "member": "c7-e-w3",
+  "role": "Phase 42: P4/P5 polytope/vertex theory; known product vertices; random-objective LP sampling caveats",
+  "status": "partial",
+  "candidate_name": "P4 vars2401, A=R^tensor4 shape625x2401 rank625, affine dim1776, A nnz50625, BFS support<=625; P5 vars16807, rank3125, dim13682, nnz759375, BFS support<=3125. W1 rank5; p1 support5 W1[S,S] eigenvalues [.10205888,1.89794112] >0 det.170915 => p1 nondegenerate P1 vertex; tensor powers => p1^4 support625 nondegenerate P4 vertex and p1^5 support3125 nondegenerate P5 vertex. Known sparse crystals feasible; H-periodic full support may exceed BFS support. Random-objective LP samples normal-cone-biased vertices not uniform; generic high-support likely higher R2/Rphi but no monotonicity/min-at-vertex theorem; nonlinear objectives may not be minimized at vertices. No LP runs/evaluations in this theory member (w1/w2/w4); no new values/negative; no overclaim.",
+  "definition": "P_n={p>=0: W1^{tensor n}p=theta^{-n}1}; W1 7x7 diag1 adju1; u1=.5549581320873712, theta=7/(1+2u1)=3.3176672073940954; R=W1[:5,:] rank5; A=R^{tensor n} shape5^n x7^n full row rank5^n; b=theta^{-n}1; sum p=1 implied. Values p1 n1 R2=.2049999034; p1^4 R2=.81999961; p1^5 R2=1.02499952; H n3 R2=.0812512111,Rphi=.15249066. Natural logs. No Theta claim; EOH out of scope.",
+  "laws": [
+    "Polytope dims: W1 eigenvalues [~0,~0,.753020,.753020,1.692021,1.692021,2.109916] rank5. A=R^{tensor n}, R=W1[:5,:]. P4: vars2401, constraints625, affine dim1776, A nnz15^4=50625. P5: vars16807, constraints3125, affine dim13682, nnz15^5=759375. BFS vertices support<=5^n=625/3125 necessary not sufficient; active columns must be independent. Known uniform hitting-plane crystal supports7^{n-r} much smaller (n6 2401,H n3 49) feasible; vertex status needs column independence.",
+    "Verified p1 vertex: p1 support S={0,1,2,3,5}; W1[S,S] eigenvalues [.102058879949,1.89794112005], min>0, det.170915188827; columns W1[:,S] independent => p1 nondegenerate P1 vertex (support5=rank5). Principal Kronecker minor (W1^{tensor n})[S^n,S^n]=W1[S,S]^{tensor n} positive definite with eigenvalues products>0; support|S|^n=5^n=rank => p1^4 nondegenerate P4 vertex support625, p1^5 nondegenerate P5 vertex support3125. Known values p1 n1 R2=RJ=Rfull=.2049999034; p1^4 R2=.819999614,p1^5=1.024999517; H n3 R2=.0812512111,Rphi=.15249066.",
+    "Random-objective LP: maximizing random c.p selects vertex by normal-cone Gaussian measure, not uniform over vertices; large normal cones/generic directions dominate; degeneracy/tie-breaking biases; no closed form distribution support/R2/Rphi. Generic high-support vertices (up to625/3125) lack shared line/block product algebra; Phase39 general nonblock n21 G R2=1.0823/Rphi1.5946 vs sparse crystals, so random vertices plausibly higher; no monotonicity theorem. Nonlinear R2/Rphi need not be minimized at polytope vertices; interior/mixtures could theoretically lower (tested mixtures raised). Random vertex sampling heuristic coverage not proof. No LP solve/eval in this theory member; w1/w2/w4.",
+    "P4/P5 small enough (nnz50625/759375) for many HiGHS solves; vertices support<=625/3125; evaluate n4/n5 R2/Rphi by prior D-trie. No new values/negative/counterexample here; no obstruction proof; no invalid support-E L; no Theta(C7) claim; corridor unchanged."
+  ],
+  "calibration": [
+    {
+      "test": "P4/P5 dims, p1 principal minor vertex check",
+      "result": "P4 vars2401/rank625/dim1776/nnz50625; P5 16807/3125/13682/759375; W1 rank5; p1 support5 Wsub eig min.10205888,det.170915>0 => p1^4,p1^5 nondegenerate vertices support625,3125",
+      "artifact": "scripts/01_P4P5_theory.py; outputs/01_P4P5_theory.json; outputs/01_run.log"
+    }
+  ],
+  "blocker": "No HiGHS LP solves/evaluations in this theory member (w1/w2/w4); no new R2/Rphi values/negative. Theory: P4/P5 dims/rank/support bounds; p1^4,p1^5 verified nondegenerate vertices; known sparse crystals feasible; random-objective normal-cone sampling not uniform and no distribution/min-at-vertex theorem; generic high-support likely higher; nonlinear objective may not be minimized at vertices. No Theta(C7) claim; corridor unchanged.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_P4P5_theory.py",
+    "outputs/01_P4P5_theory.json",
+    "outputs/01_run.log"
+  ],
+  "claims": [
+    {
+      "text": "P4 vars2401/rank625/dim1776/nnz50625; P5 vars16807/rank3125/dim13682/nnz759375; BFS support<=625/3125",
+      "status": "exact linear algebra",
+      "evidence": "outputs/01_P4P5_theory.json"
+    },
+    {
+      "text": "W1[S,S] eigen min.102059,det.170915>0 => p1 nondegenerate P1 vertex; p1^4/p1^5 nondegenerate P4/P5 vertices support625/3125",
+      "status": "proof+numeric",
+      "evidence": "README Sec2; outputs/01_P4P5_theory.json"
+    },
+    {
+      "text": "Random-objective vertices normal-cone biased not uniform; generic high-support likely high; nonlinear R2/Rphi need not be minimized at vertices; no LP runs here",
+      "status": "theory/caveats",
+      "evidence": "README Sec3"
+    }
+  ]
+}

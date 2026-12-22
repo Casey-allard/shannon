@@ -1,0 +1,22 @@
+{
+  "member":"c7-e-w2","phase":42,"task":"task-194",
+  "role":"Verify P5 sparse LP A=R^⊗5 and probe random-objective HiGHS vertices; evaluate n5 R2/Rphi",
+  "status":"lp-setup-verified-probe-timeout",
+  "candidate_name":"P5 LP setup verified: R=W7[:5,:] rank5, A=R^⊗5 shape3125x16807 nnz759,375 (~9.125MB CSR), b=θ^-5 1, rank3125; known K line(1,2,3,0,0) uniform H size2401 gives max|Ap-b|=2.60e-18,sum1. Gaussian-objective HiGHS probe timed out at180s (exit124); no vertex, no support, no n5 R2/Rphi",
+  "corridor":"unchanged 3.2588407547461085 <= Theta(C7) <= vartheta(C7)=3.3176672073940954; no unconditional Theta claim; EOH out of scope",
+  "results":{
+    "setup":{"R":"W7[:5,:] 5x7 rank5","A":"R^{otimes 5} sparse CSR","A_shape":[3125,16807],"A_nnz":759375,"A_MB":9.125,"b":"theta^-5 * ones(3125)"},
+    "verification":{"R_rank":5,"A_rank":3125,"known_crystal":{"K_line":[1,2,3,0,0],"H_size":2401,"max_abs_Ap_minus_b":2.6020852139652106e-18,"sum":1.0}},
+    "highs_probe":{"seed":4242,"objective":"Gaussian c~N(0,I) length16807","method":"scipy.optimize.linprog(method=highs)","timeout_s":180,"exit_code":124,"status":"TIMEOUT","vertex_obtained":false,"support":null,"R2":null,"R_phi":null},
+    "coverage":{"vertices_sampled":0,"n5_R2_Rphi_evaluated":0,"objectives_completed":0,"seeds_tried":1},
+    "failure_mode":"HiGHS solver time exceeded180s; not infeasibility (known crystal residual2.60e-18)",
+    "coverage_limits":"Only P5 setup/rank/known feasibility + one Gaussian HiGHS probe; no vertex/support/R2/Rphi/timing coverage beyond timeout; no approximate candidate; no exact certificate; no unconditional Theta claim",
+    "artifact":"outputs/01_p5_lp_probe.json"
+  },
+  "artifacts":["README.md","submission.json","scripts/01_p5_lp_probe.py","outputs/01_p5_lp_probe.json"],
+  "claims":[
+    {"text":"P5 sparse LP setup verified: R=W7[:5,:] rank5, A=R^⊗5 shape3125x16807 nnz759,375 (~9.125MB), b=theta^-5 1, rank3125; known crystal line(1,2,3,0,0) uniform H size2401 residual2.60e-18,sum1.", "status":"numeric","evidence":"outputs/01_p5_lp_probe.json setup/verification; scripts/01_p5_lp_probe.py."},
+    {"text":"Random Gaussian-objective HiGHS probe timed out at180s (exit124); no vertex, support, or n5 R2/Rphi obtained; failure is solver time, not infeasibility.", "status":"numeric","evidence":"outputs/01_p5_lp_probe.json highs_probe/summary; README."},
+    {"text":"No R2/Rphi claim/counterexample; no approximate candidate; no exact certificate; no unconditional Theta claim; EOH out of scope; corridor unchanged.", "status":"numeric","evidence":"README sections2/4."}
+  ]
+}

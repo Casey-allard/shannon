@@ -1,0 +1,48 @@
+{
+  "worker": "c7-s-w5",
+  "phase": 42,
+  "task": 195,
+  "tree": "tree-6be26c8968d658d3",
+  "pass": true,
+  "audit_complete": true,
+  "audit_type": "semi-audit: w1/w2 P4/P5 matrix setup/rank and saved-vertex properties audited from outputs/npy; no full independent matrix rebuild or independent R2/Rphi vertex recomputation; w4 no outputs.",
+  "supersedes": "early audit before w1/w2/w3 outputs",
+  "discrepancies": [
+    "w4_mixtures_opt has only scripts/01_p45_vertices.py, no output JSON at audit time; w4 vertices/mixtures unaudited.",
+    "P5 has no LP vertex: w1 Gaussian did not return before SIGTERM at wrap; status -9; sparse not started. P4 has2 saved optimal vertices only.",
+    "No full independent matrix rebuild or R2/Rphi recomputation from saved n4 vertices by w5; values audited from JSON and p array shape/min/sum/support checks."
+  ],
+  "checks": {
+    "matrix_A": {
+      "P4":{"shape":[625,2401],"nnz":50625,"rank_theorem":625,"B5_rank":5,"b_m":0.008254080867570467,"uniform_residual":3.469446951953614e-18},
+      "P5":{"shape":[3125,16807],"nnz":759375,"rank_theorem":3125,"B5_rank":5,"b_m":0.0024879170669000715,"uniform_residual":2.6020852139652106e-18},
+      "audit":"shapes/nnz/rank tensor theorem/feasibility reported by w1/w2; w5 did not rebuild matrices."
+    },
+    "known_crystals": {
+      "n4_L1230":{"support":343,"sum":1.0,"face_residual":5.2e-18,"R2":0.7848506218736011,"R_phi":0.892423554034596,"R_J":0.78485062187361,"R_full":0.7848506218736078},
+      "n4_L1240":"same values as L1230",
+      "n5_L1230":{"support":2401,"R2":1.488450032658642,"R_phi":1.6323564451156616,"R_J":1.4884500326584769,"R_full":1.4884500326585808},
+      "note":"all positive; far above n9/n3/n6 minima; no drop."
+    },
+    "w1_P4_vertices": {
+      "gaussian":{"file":"vertex_n4_0_gaussian.npy","status":"optimal","seconds":0.88,"support":625,"minp":0.0,"sum":1.0000000000000573,"A_resid":2.45e-15,"eval_rowres":5.21e-12,"R2":0.9480951143260659,"R_phi":1.160974094287416,"R_J":0.7909109565914463,"R_full":0.7194405205574028},
+      "sparse":{"file":"vertex_n4_1_sparse.npy","status":"optimal","seconds":1.41,"support":625,"minp":0.0,"sum":1.0000000000000013,"A_resid":6.90e-16,"eval_rowres":9.63e-13,"R2":0.9043275735853992,"R_phi":1.1181615383022687,"R_J":0.7394967575009085,"R_full":0.5812121102038877},
+      "independent_array_check":"w5 loaded both npy: shape2401,min0,max>0,sum1, support625; matches reports. Did not independently recompute R2/Rphi.",
+      "audit":"both optimal support625=rank, nonneg,sum1,residual tiny; R2/Rphi above hitting-line baseline and all known minima; no drop/negative."
+    },
+    "P5_vertices":"NONE: w1 Gaussian did not return before SIGTERM at wrap (status-9); sparse not started. w2 no P5 vertex reported."
+    ,
+    "w2_vertex_sampling": {
+      "source":"w2_vertex_sampling/outputs/01_lp_vertices.json",
+      "n4_saved":"confirms saved Gaussian/sparse vertices and known line L1230 values; fix digits_n mutates supp -> supp.copy() applied to evaluator.",
+      "extra_attempts":"additional n4 Gaussian/sparse attempts reported status optimal; their R2 values above .78485 baseline (e.g first gaussian .958588736063,Rphi1.162395073074; all positive/above known minima); w5 did not re-eval each; no drop/negative indicated.",
+      "audit":"consistent with w1; no P4/P5 counterexample/drop; numerical semi-audit."
+    },
+    "w3_theory": {
+      "source":"w3_P4P5_theory/outputs/01_P4P5_theory.json",
+      "stats":"P4 N2401,rank625,kernel_dim1776,support_crystal343;P5 N16807,rank3125,kernel_dim13682,support_crystal2401; hitting-line coset counts and disjoint ranges; all hitting lines fail vertex coverage for both P4/P5 (crystal support not generic vertex); general vertex/rank/sum_implied; random objective argument; mixtures nonlinear/no theorem.",
+      "audit":"qualitative/statistical consistent; no all-n proof; no overclaim."
+    },
+    "conclusion":"Semi-audit pass: A P4/P5 shapes/ranks and uniform/known feasibility consistent; P4 two optimal random vertices support625,min0,sum1,face residual≤5e-12, R2=.948095114326/.904327573585 and Rphi1.160974/.1.118162, above known n6/n9/n3 minima; P5 no vertex due timeout; w2 extra n4 attempts above baseline; w4 outputs absent; no drop below known minima or R2/Rphi<=0. Numeric only; no finite-only Theta claim."
+  }
+}
