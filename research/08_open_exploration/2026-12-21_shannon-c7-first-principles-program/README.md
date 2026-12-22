@@ -185,6 +185,11 @@ Dated entries, newest last. Record negative results too.
   full simplex unproven. Mean+variance Jensen envelope fails
   (ΣG=.01562<.02082). Pod V: 30 entries, 0 claims.
   See `PHASE31_SYNTHESIS.md`.
+- **2026-12-21 19:39 EST (Phase 32)** — C_i≥1/3 support bound; L=ln3
+  mean+variance still fails n9, but support-conditioned barG and 3-moment
+  G3 give valid local R2>0 certificates at n9 (R2≥.00626248 via G3_adj).
+  Crystal-specific, no all-n proof. Pod V: 31 entries, 0 claims.
+  See `PHASE32_SYNTHESIS.md`.
 
 ## Claims
 

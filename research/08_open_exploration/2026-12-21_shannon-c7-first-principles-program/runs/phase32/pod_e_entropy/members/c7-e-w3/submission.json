@@ -1,0 +1,56 @@
+{
+  "member": "c7-e-w3",
+  "role": "Phase 32: support-conditioned mean+variance envelope for R2/R_J at n9 best-R2 crystal; G formula audit; exact obstruction",
+  "status": "partial",
+  "candidate_name": "Root L=ln3 mean+variance envelope G reproduces sumG=.019878462866 vs actual Jensen gap .027113328867; R_J+sumG=-.000944107234<0 (insufficient). NEW valid support-conditioned envelope: within each prefix support class s=1,2,3 use Y_i=-lnC_i in[0,ln s] and conditional moments mu_s,v_s: barG_i=mu_i+ln sum_s a_s exp(G(mu_s,v_s;ln s)-mu_s)<=g_i. At n9 best-R2 crystal sum barG=.027110716433, only2.6124e-6 below actual gap, and R_J+sum barG=+.006288146333>0, certifying R2>0 at this crystal (float64, robust margin .006288). Residual is level4 support-2 internal variance; higher moments/atoms could close it, not needed for positivity. All-crystal distribution-free proof remains open; barG depends on exact conditional support-class moments; no counterexample.",
+  "definition": "Y_i=-ln C_i, C_i=sum q_i^2 conditional collision support<=3; Y_i in[0,ln3]. g_i=E Y_i+ln E[e^{-Y_i}]=E Y_i+ln E C_i>=0; R2=R_J+sum g_i. Sharp marginal mean+variance envelope G(mu,v;L)=ln[(d^2 e^{v/d}+v e^{-d})/(d^2+v)], d=L-mu, equals mu+ln(min E e^{-Y}) over Y in[0,L] with E Y=mu,Var=v (3-point extremal). Support-conditioned: a_s=mass of prefixes with support size s; mu_s,Var_s conditional moments; Y in[0,ln s]; barG_i=mu_i+ln sum_s a_s exp(G(mu_s,v_s;ln s)-mu_s). u1=.5549581320873712, theta=3.3176672073940954. Natural logs. No Theta claim; EOH out of scope.",
+  "laws": [
+    "G formula verified: minimize E[e^{-Y}] subject to Y in[0,L], EY=mu,Var=v; extremal measure supported at <=3 points; G(mu,v;L)=ln[(d^2 e^{v/d}+v e^{-d})/(d^2+v)] with d=L-mu equals mu+ln(min E[e^{-Y}]). Independent LP on 4001-20001 grid matched formula max error5.7e-8 for random valid(mu,v). Earlier confusion reading e^{v/d} as Eexp resolved: formula gives G directly, not ln Eexp.",
+    "n9 best-R2 shear per-level exact data (D=39 offsets, Z=2.4159773526, Ea=2.801243956,target=1.649547815): levels [EC,E[Y],VarY,g,G_L3,max_s,support mass1/2/3]: 1 [.650216817,.430449407,0,0,0,3,0/0/1]; 2 [.819798773,.20101580,.00479871,.002319437,.001819287,3,0/.2070/.7930]; 3 [.610892988,.51011494,.02992228,.017281464,.012555849,3,.1002/.1713/.7285]; 4 [.818746807,.20070692,.00145749,.000726528,.000552130,3,0/.4640/.5360]; 5 [1,0,0,0,0,1,1/0/0]; 6 [.735823056,.31355150,.01261325,.006785900,.004951196,3,.1002/.1456/.7542]; 7-9 deterministic s1,Y0,g0,G0. R_J=-.020822570100,R2=.006290758767,actual gap=.027113328867.",
+    "Root L=ln3 envelope sumG=.019878462866, shortfall to actual gap .007234866001, R_J+sumG=-.000944107234, c_env=-.000104900804 (<0). It fails to certify R2>=0. Per-level L_i=ln(max_s_i): active levels all max_s3, so same .019878462866 no improvement. Active levels are2,3,4,6; deterministic levels5,7,8,9; level1 Var0,g0.",
+    "Support-conditioned theorem: E[e^{-Y_i}]=sum_s a_s E[e^{-Y_i}|s]>=sum_s a_s exp(G(mu_s,v_s;ln s)-mu_s); hence barG_i=mu_i+ln sum_s a_s exp(G_s-mu_s)<=g_i. Valid for any crystal given support-class masses and conditional moments. At n9: sum barG=.027110716433, shortfall vs gap2.6124338e-6, R_J+sum barG=+.006288146333>0. Thus support-aware refinement certifies R2>0 at n9 best-R2 crystal with margin .006288 (float64 computed; no interval certificate). Per-level residuals vanish for levels2,3,6 (~1e-13) because Y essentially constant within each support class; only level4 support2 residual2.612e-6 (Y values .228692,.248042 inside[0,ln2]).",
+    "Higher moments/atom structure could close residual2.612e-6 at level4; not needed for positivity margin .006288. Other crystals not recomputed here; barG depends on exact support-class a_s,mu_s,v_s; no distribution-free lower bound on sum barG across crystals; no proof all-crystal R2 positivity; no counterexample. Missing uniform theorem: lower bound on support-conditioned envelope or verify all crystals. No invalid support-E L; no Theta(C7) claim; corridor unchanged."
+  ],
+  "calibration": [
+    {
+      "test": "n9 per-level moments, G_L3, support-conditioned barG",
+      "result": "sumG_L3 .019878462866 vs gap .027113328867 (R_J+sumG -.000944107); sum barG .027110716433 (short2.6124e-6) R_J+sum barG +.006288146>0; supports active levels all max3, deterministic levels5,7,8,9; level4 residual2.612e-6",
+      "artifact": "scripts/01_envelope_support.py; outputs/01_envelope_support.json; outputs/01_run.log"
+    },
+    {
+      "test": "G formula LP audit",
+      "result": "independent LP moment solver random(mu,v), max error5.7e-8; 3-point extremal support",
+      "artifact": "in-session audit referenced in README Sec1"
+    }
+  ],
+  "blocker": "No uniform/all-crystal proof: root G(.;ln3) sum .019878462866 fails R_J+sumG=-.000944107<0; new support-conditioned barG sum .027110716433 closes at n9 baseline with R_J+sum barG=+.006288146>0 (certifies R2>0 there; residual2.612e-6 from level4 support2 internal variance). barG is valid given exact per-support-class masses and conditional moments; those depend on the crystal, so no distribution-free lower bound or all-crystal verification in this member (w1/w4 needed). Higher moments/atoms could close residual. No counterexample to R2/Rphi; no Theta(C7) claim; corridor unchanged.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_envelope_support.py",
+    "outputs/01_envelope_support.json",
+    "outputs/01_run.log"
+  ],
+  "claims": [
+    {
+      "text": "G(mu,v;L) formula sharp; LP audit max error5.7e-8; formula gives G=mu+ln min E[e^-Y]",
+      "status": "verified",
+      "evidence": "README Sec1"
+    },
+    {
+      "text": "n9 best-R2 root L=ln3 envelope sumG=.019878462866 < gap .027113328867; R_J+sumG=-.000944107<0; per-level max support3 no L_i improvement",
+      "status": "exact numeric computation",
+      "evidence": "outputs/01_envelope_support.json"
+    },
+    {
+      "text": "Support-conditioned barG valid; at n9 sum barG=.027110716433, short2.6124e-6, R_J+sum barG=.006288146>0 certifies R2>0 at n9 best-R2 crystal; residual level4 support2 variance",
+      "status": "proof + numeric computation",
+      "evidence": "README Sec2; outputs/01_envelope_support.json"
+    },
+    {
+      "text": "All-crystal distribution-free proof / verification | OPEN; no counterexample",
+      "status": "proof-sketch",
+      "evidence": "README Sec3; blocker"
+    }
+  ]
+}

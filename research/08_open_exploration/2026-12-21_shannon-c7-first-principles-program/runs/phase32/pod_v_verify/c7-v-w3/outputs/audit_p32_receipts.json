@@ -1,0 +1,144 @@
+{
+ "baseline": {
+  "R_J": -0.02082257009973354,
+  "R2": 0.006290758767103055,
+  "target": 1.6495478150368093,
+  "gap_sum": 0.027113328866836678,
+  "R_J_plus_gap": 0.006290758767103138
+ },
+ "G2_L3_baseline": {
+  "formula": "G(mu,v;L3)=ln[(d\u00b2e^{v/d}+v e^{-d})/(d\u00b2+v)], d=L3-mu; L3=ln3",
+  "G2_per_level": [
+   0.0,
+   0.0018192874193595084,
+   0.012555848653124558,
+   0.0005521304787087257,
+   0.0,
+   0.0049511963147539735,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "sumG2_recomputed": 0.019878462865946765,
+  "w4_G_L3_sum": 0.019878462865946765,
+  "w4_G_support_sum": 0.019878462865946765,
+  "w4_shortfall_L3": 0.0009441072337863302,
+  "w4_shortfall_support": 0.0009441072337863302,
+  "R_J_plus_sumG2": -0.0009441072337867742,
+  "G2_fails_positive_cert": true,
+  "w4_max_support": [
+   3,
+   3,
+   3,
+   3,
+   1,
+   3,
+   1,
+   1,
+   1
+  ],
+  "w4_positive_shortfall_rows": [
+   [
+    "n9_bestR2",
+    0.0009441072337863302,
+    0.006290758767102833,
+    0.019878462865946765,
+    -0.020822570099733095
+   ]
+  ],
+  "w4_tested_random_count": 647,
+  "w4_random_positive_shortfall_count": 0
+ },
+ "G3_3moment_baseline": {
+  "formula": "gamma=m3/v^(3/2); p=(1-gamma/sqrt(gamma^2+4))/2; d=sqrt(v/(p(1-p))); a=mu-p*d; b=mu+(1-p)*d; G3=mu+ln[(1-p)e^{-a}+p e^{-b}] if 0<=a<b<=L3; p is weight at b.",
+  "w3_per_level_G3": [
+   0.0,
+   0.0023194367058251564,
+   0.01726476249105724,
+   0.0007265208481389285,
+   0.0,
+   0.006774367226907108,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "w3_sumG3": 0.027085087271928432,
+  "w3_RJ_plus_sumG3": 0.0062625171721948925,
+  "w3_c3": 0.0006958352413549881,
+  "w3_loss": 2.824159490824596e-05,
+  "w3_max_hermite_violation": 0.0,
+  "w3_certifies": true,
+  "w5_independent_sumG3": 0.027085146353011236,
+  "w5_independent_RJ_plus_sumG3": 0.006262576253280805,
+  "w5_c_env3": 0.0006958418059200894,
+  "w5_test_sumG3_ge_minusRJ": true,
+  "w2_raw_sumG3": 0.027085378886721384,
+  "w2_raw_levels_G3": [
+   0.0,
+   0.0023195233698067863,
+   0.017264810756418836,
+   0.0007266065101931563,
+   0.0,
+   0.006774438250302606,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "w2_raw_actual": [
+   0.0,
+   0.0023194367058252674,
+   0.017281463891031912,
+   0.0007265283885360685,
+   0.0,
+   0.006785899881443069,
+   -3.33066907387547e-16,
+   -3.33066907387547e-16,
+   -3.33066907387547e-16
+  ],
+  "w2_raw_level_exceeds_actual": [
+   [
+    1,
+    8.666398151890853e-08
+   ],
+   [
+    3,
+    7.812165708775964e-08
+   ]
+  ]
+ },
+ "w1_current": {
+  "baseline_validation": {
+   "EC_maxdiff": 2.878808302853031e-13,
+   "mu_maxdiff": 4.2876813211023546e-13,
+   "var_maxdiff": 4.278530654766577e-13,
+   "k3_maxdiff": 5.28334068321582e-13,
+   "all_match": true
+  },
+  "n9_baseline_D": 39,
+  "n9_baseline_Ea": 2.8012439555457234,
+  "n9_EC0": 0.6502168169019951,
+  "current_valid": true
+ },
+ "w5_verify": {
+  "pass": true,
+  "audit_complete": true,
+  "discrepancies": [
+   "w2 raw G3 values slightly exceed actual gaps at levels1,3 (G3 .00231952337 vs actual .00231943671; .00072660651 vs .00072652839) and dual dense slack is negative ~-1e-7. This is a numerical discretization/dual-tolerance overestimate, not a valid upper comparison; G3 raw sum .027085378887 must be corrected downward by dual violation. Our conservative dual-adjusted G3 values are valid lower bounds (G3_adj<=actual all levels).",
+   "w4_atomic_envelope computes a 2-moment/support-dependent envelope G(mu,v;L_i), not the sharp 3-moment G3(mu,m2,m3) on [0,ln3]. Its G_L3_sum=.019878463< -RJ and shortfall -RJ-G=.000944107>0 for n9 baseline; cannot certify baseline and is not comparable to G3. It contains no exact/rational/interval proof.",
+   "w1_moments_crystals n9_baseline H_minus_L field reports -4.9556265, wrong vs actual H-L=ln7^6-9ln\u03b8=.882103906111; moments/EC/sums are correct after correction. Ignore H_minus_L field."
+  ],
+  "reason": null
+ },
+ "root_docs": "Pod S PHASE32_RESULTS absent at audit; Pod E exists (not audited here); Pod L absent",
+ "checks": {
+  "G2_sum_matches_w4": true,
+  "G2_shortfall_positive": true,
+  "G2_fails_positive_cert": true,
+  "G3_w3_positive": true,
+  "G3_w5_positive": true,
+  "G3_w3_le_actual_gap": true,
+  "w1_current_valid": true,
+  "w5_pass": true
+ },
+ "conclusion": "Phase32 Pod S: w1 current output CORRECTED/valid (baseline_validation all_match True, D39,Ea2.8012439555,EC0 .6502168169); earlier erroneous w1 state replaced before audit close. Correct baseline EC=[.6502168169,.8197987733,.6108929884,.8187468072,1,.7358230563,1,1,1],R_J=-.020822570100,R2=.006290758767,gap sum .027113328867; max support [3,3,3,3,1,3,1,1,1], Y\u2208[0,ln3] verified. 2-moment L=ln3 G2 envelope: my recompute sumG2=0.019878462866 (w4 .019878463), shortfall -RJ-sumG2=0.000944107234 POSITIVE; R_J+sumG2=-0.000944107234 NEGATIVE \u2192 cannot certify R2>0 at n9 baseline; support-specific L_i=ln(maxsupport) gives same Gs .019878463 at baseline. w4 all-crystal table: only n9_bestR2 has positive shortfall 0.000944107; all other rows shortfall negative (G2 would certify their positivity); random647 positive_shortfall_count0. So 2-moment/support envelope FAILS at worst baseline. 3-moment Hermite G3: w3 sumG3=0.027085087272, R_J+sumG3=0.006262517172 POSITIVE, c3=0.000695835241, loss 2.82415949e-05, Hermite grid violation 0.00e+00; w5 independent dual-adjusted sumG3=0.027085146353, R_J+sumG3=0.006262576253 positive, test True. So adding third moment/skewness numerically closes baseline gap with margin ~.0062625, but it is one baseline K only, floating moments, no exact rational/interval certificate, not all crystals/all-n proof. w2 raw LP G3 slightly exceeds actual at levels1,3 (diffs +8.7e\u22128,+7.8e\u22128), dual slack ~\u22121e\u22127: raw values not valid upper comparison; w5 flags must correct downward; w5 conservative adjusted valid. w5 verify pass True/audit_complete True but three discrepancies: w2 raw G3 overestimate; w1 n9_baseline erroneous/stale (w1 now corrected since w5 ran); w4 is 2-moment not 3-moment G3. No R2/Rphi\u22640; no R2/Rphi positivity proof/global cert; Pod S root currently absent (w5 phase32_files may be transient); no Theta(C7) proof; corridor unchanged."
+}

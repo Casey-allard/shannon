@@ -1,0 +1,60 @@
+{
+  "member": "c7-e-w1",
+  "phase": 31,
+  "task": "task-161",
+  "status": "candidate",
+  "phase31_status": "Implemented H-periodic quotient trie for n9 best-K rows; independently found and applied the correct coset-average law: P(Y=x+d|s)=q(s+Kd)W_d/Z0, X syndrome weight q(s), Z0=2.41597735261586 constant. All343 vertices q=delta_s verified: R2=.006290758767102833, R_phi=.5164315747890058, R_J=-.020822570100, R_full=.003175785, H-L=.882103906111. Rphi correction: .516431575 for THIS K; .429682791149 is another n9 plane. Uniform q gives R2=RJ=6.33239469706435, Rphi=6.65939601972818 matching 9xn1 <=4.3e-13. Sample mixture .5delta0+.5delta49 true R2=.954975816800,Rphi=1.361423107694 > vertices. No R2/Rphi<=0 on verified points; full simplex/pairwise scans not in w1; no unconditional Theta claim.",
+  "target": "Phase 31 w1: H-periodic quotient trie evaluator for n9 best K rows; H=Kperp; syndrome s=Kx in F7^3 size343; D9 offsets 19683; weights q(s+Kd)W_d/Z0; compute R2/Rphi; verify all343 vertices reproduce uniform-H baseline and q uniform=uniform F7^9; report cost/syndrome support/formulas.",
+  "phase31_findings": [
+    "Precomputed all 3^9=19683 offsets d in {0,+-1}^9 with weight W_d=u^wt and syndrome code Kd in F7^3. All343 syndromes occur; offset counts per syndrome 39-65 (hist in JSON); W_s=sum_{d: Kd=s} W_d=2.4159773526158617 is constant across s (K hitting/Fourier duality); Z0=W0 constant for all q in Delta343.",
+    "Correct H-periodic law (independently derived, matches lead w3 correction): for X syndrome t, P(Y=x+d|t)=q(t+Kd)W_d/Z0; X syndrome marginal is q(t); collision/entropy invariant under symbol translation. So true R2=sum_t q(t) E_{d~q_t W/Z0}[-ln C_i] sum_i - target, Rphi similarly with phi(C_i); q_t(s)=q(t+s). Single-trie q(Kd)W_d/Z0 is only conditional at t=0 and fails other vertices (single-trie gave R2 .00629-.64514,Rphi .48459-.84512). Implemented eval_q averaging conditional tries over active t weighted q(t).",
+    "All 343 vertices q=delta_s verified with true coset-average: every vertex exactly R2=.006290758767102833, R_phi=.5164315747890058, R_J=-.02082257009973043, R_full=.003175784868793885, H-L=.8821039061113558, E[a]=2.801243955545724. Row support counts vary39-65 but collision distribution translation invariant; 343 vertices wall .751s (~2.2ms each).",
+    "Uniform q=1/343 gives uniform F7^9: R2=R_J=6.33239469706435, R_phi=6.65939601972818, E[a]=4.73442787620802,target=2.78792753597459; matches 9xn1 uniform values <=4.3e-13; H-L=H(q)+6ln7-9lnθ checked3.4e-13. Dense trie 19683 leaves ~.19s.",
+    "Correction: Rphi at THIS K uniform-H is .516431574789006, not .429682791149. The latter is the global n9 Rphi minimum at another shear plane. R2 .006290758767 and R_J -.0208225701 and R_full .003175785 match Phase28-30 for this K.",
+    "Mixture sanity q=.5delta0+.5delta49 (g=(1,0,0), code49): true coset-averaged R2=.954975816800,R_phi=1.361423107694,RJ=.847056339011,Rfull=.750891791734, both R2/Rphi above vertices; conditional-xH single trie equals this for this sign-symmetric two-point q (diff4e-16), but general q must average. Endpoints are vertices .006290758767/.516431574789.",
+    "Cost/sparsity: D9 size19683; syndrome support343/343; counts39-65; W_s constant2.41597735261586; Z=W0; vertex trie average support59, 343 vertices .751s; dense uniform .19s; generic q cost active syndromes × trie support. Evaluator also computes global R_J from averaged EC and R_full from averaged Cfull for completeness.",
+    "No R2/Rphi<=0 on verified vertices/uniform/sample; no full342-mixture grid/full343-simplex optimization in w1; no unconditional Theta claim."
+  ],
+  "proof_attempt_steps": [
+    "Precomputed D9/syndrome table, verified all343 syndromes supported and W_s constant across s.",
+    "Derived that brief single-trie is conditional t=0 only; implemented true coset-average over X syndromes t~q(t) with shifted q_t(s)=q(t+s).",
+    "Verified all343 vertices, uniform q against 9×n1 product, and sample mixture; reported cost/sparsity; flagged Rphi baseline correction."
+  ],
+  "missing_all_n_lemma": "Global R2/Rphi positivity proof remains open; w1 only verifies quotient evaluator at vertices/uniform/sample. Pairwise mixture scan and full simplex optimization are w2/w4; no R2/Rphi<=0 on verified points; no unconditional Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "All343 vertices exactly equal R2=.0062907587671,Rphi=.5164315747890 (uniform-H); no vertex lower.",
+    "Uniform q matches uniform F7^9 R2 .6.332394697, Rphi6.659396020; no anomaly.",
+    "Single-trie q(Kd)W/Z0 gives varying vertex values and is invalid for general q; true coset-average required. Rphi .429682791 not this K."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase31/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase30.md",
+    "submission.json",
+    "submission_phase30.json",
+    "scripts/quotient_trie.py",
+    "outputs/quotient_trie.json"
+  ],
+  "claims": [
+    {
+      "text": "H-periodic quotient trie implemented with correct coset-average law P(Y=x+d|s)=q(s+Kd)W_d/Z0, X syndrome q(s), Z0=2.41597735261586 constant; all343 syndromes in D9, counts39-65",
+      "status": "exact formula + implementation + validation",
+      "evidence": "scripts/quotient_trie.py; outputs/quotient_trie.json; README.md sections 0-1"
+    },
+    {
+      "text": "All343 vertices exactly uniform-H values R2=.0062907587671,Rphi=.5164315747890,RJ=-.02082257,Rfull=.003175785,HL=.882103906; uniform q matches uniform F7^9 to <=4.3e-13",
+      "status": "exact trie numeric all vertices/uniform",
+      "evidence": "outputs/quotient_trie.json"
+    },
+    {
+      "text": "Rphi correction .516431574789 (this K) vs .429682791149 (another n9 plane); single-trie valid only t=0 conditional; general q must average over q(s)",
+      "status": "correction/verification; matches lead w3",
+      "evidence": "README.md sections 0,2,4; outputs/quotient_trie.json"
+    },
+    {
+      "text": "Sample mixture .5delta0+.5delta49 true R2 .9549758,Rphi1.3614231 > vertices; full scans not in w1; no unconditional Theta claim",
+      "status": "sample/scope-open",
+      "evidence": "outputs/quotient_trie.json"
+    }
+  ]
+}

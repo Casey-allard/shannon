@@ -1,0 +1,60 @@
+{
+  "member": "c7-e-w1",
+  "phase": 32,
+  "task": "task-164",
+  "status": "candidate",
+  "phase32_status": "Extracted exact per-level C_i/Y_i distributions via full 39-leaf D0 trie for n9 best-R2 shear. D0=39,Z=2.4159773526,Ea=2.801243955546,target=1.649547815037; RJ=-.0208225700997,R2=.0062907587671,gap=.0271133288668. EC=[.650216817,.819798773,.610892988,.818746807,1,.735823056,1,1,1]; deterministic levels4,6,7,8; all active levels smax=3. Per-level mu,var and g actual computed. Sharp G(mu,v;L=ln3) sums to .019878462866; RJ+SigmaG=-.000944107234, short .000944107234 from -RJ=.020822570100. Per-level L_i=ln(smax_i) gives no change (all active smax3); support-class split envelope SigmaG=.0000172 much weaker. Two-point formula independently validated residual<=2.7e-16. Gap not closed; no proof; no unconditional Theta claim.",
+  "target": "Phase 32 w1: at n9 best-R2 shear rows (4,5,0,2,5,1,1,0,0),(5,3,4,5,5,6,6,1,1),(0,0,0,0,0,0,1,2,3), extract exact per-coordinate C_i/Y_i=-lnC_i distributions, mu_i,v_i, conditional q_i support sizes max per level and deterministic levels; recompute SigmaG with L=ln3 using G=ln[(d^2 e^{v/d}+v e^{-d})/(d^2+v)], d=L-mu and independent moment check; verify root SigmaG .01987846 < -RJ .02082257 short .000944; test per-level L_i=ln s_i refinement.",
+  "phase32_findings": [
+    "D0=39 offsets (Kd=0), Z=2.41597735261586; full ternary trie node counts by level [1,3,7,11,23,23,39,39,39]; all prefix atoms (mass,C,Y=-lnC,support size) stored in outputs/envelope_n9.json with grouped hist.",
+    "Exact values: Ea=2.80124395554572, target=1.64954781503681, RJ=-.02082257009973, R2=.00629075876710, R2-RJ=sum g=.02711332886684; EC levels [.650216816902,.819798773254,.610892988374,.818746807189,1,.735823056298,1,1,1].",
+    "Per-level: i0 nodes1 EC.6502168 mu.4304494 var0 s3 g0 G0; i1 nodes3 EC.8197988 mu.2010158 var.0047987 support mass(0,.207041,.792959) g.002319437 G.001819287; i2 nodes7 EC.6108930 mu.5101149 var.0299223 support(.100206,.171278,.728516) g.017281464 G.012555849; i3 nodes11 EC.8187468 mu.2007069 var.00145749 support(0,.463994,.536006) g.000726528 G.000552130; i4 deterministic C1 Y0 s1; i5 nodes23 EC.7358231 mu.3135515 var.0126133 support(.100206,.145621,.754173) g.006785900 G.004951196; i6,i7,i8 deterministic C1 Y0 s1. All active levels smax=3.",
+    "Sharp mean+variance envelope G(mu,v;L)=ln[(d^2 e^{v/d}+v e^{-d})/(d^2+v)], d=L-mu, from two-point extremal masses v/(d^2+v) at L and d^2/(d^2+v) at mu-v/d. Independent two-point check matches formula at all levels residual<=2.7e-16; actual g_i>=G_i each.",
+    "With global L=ln3: SigmaG=.01987846286595; RJ+SigmaG=-.00094410723378<0; shortfall from -RJ=.02082257009973 is .00094410723378. Shortfall levels g-G: i1 .000500149,i2 .004725615,i3 .000174398,i5 .001834704; sum .007234871; actual gap .027113329 - SigmaG .019878463=.007234866.",
+    "Per-level L_i=ln(smax_i): every non-deterministic level has smax=3 so L_i=ln3; deterministic levels L=0; SigmaG_smax=.019878462866 identical, no gap closure. Range/support alone cannot close because all active levels saturate smax3.",
+    "Support-class-split envelope: split each level by prefix support s in{1,2,3}, apply G(mu_s,v_s;ln s) weighted by mass. Gives SigmaG_class=.0000172017 only (RJ+SigmaG_class=-.02080537), much weaker than global G because discards between-class mean variation in ln E[e^{-Y}]; valid but non-tight, does not close.",
+    "No higher-moment/atomic/SOS envelope completed; R2=.006290758767>0 remains; no proof; no unconditional Theta claim."
+  ],
+  "proof_attempt_steps": [
+    "Traversed full D0 39-leaf trie, accumulating per-level prefix weights,C,Y,support atoms and moments.",
+    "Computed per-level mu,var,g and G(mu,v;L=ln3), validated two-point formula independently.",
+    "Tested per-level L_i=ln(smax_i) and support-class-split envelopes; both fail to close shortfall; reported per-level shortfalls."
+  ],
+  "missing_all_n_lemma": "A support-aware/higher-moment/atomic inequality strong enough to make R_J+SigmaG>=0 at n9 baseline or a proof constant; mean+variance envelope with L=ln3 misses by .000944; per-level L=ln s gives no change because smax=3 all active levels; support-class split is weaker. No R2/Rphi counterexample; no unconditional Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "SigmaG(L=ln3)=.019878462866; RJ+SigmaG=-.000944107234<0, so mean+variance envelope cannot certify R2>=0 at n9 baseline.",
+    "All active levels have smax=3; per-level L_i=ln s_i gives identical SigmaG; support-class split SigmaG=.0000172 much weaker.",
+    "Two-point extremal formula validated <=2.7e-16; actual g_i>=G_i; R2=.006290758767>0 remains."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase32/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase31.md",
+    "submission.json",
+    "submission_phase31.json",
+    "scripts/envelope_n9.py",
+    "outputs/envelope_n9.json"
+  ],
+  "claims": [
+    {
+      "text": "Exact per-level C/Y distributions, mu,var,support extracted from D0=39 trie; EC levels and deterministic levels4,6,7,8; sum g=.0271133288668; R2=.0062907587671",
+      "status": "exact trie enumeration + moments",
+      "evidence": "scripts/envelope_n9.py; outputs/envelope_n9.json; README.md sections 0-1"
+    },
+    {
+      "text": "G(mu,v;L=ln3) sums to .019878462866; RJ+SigmaG=-.000944107234 short .000944; two-point formula validated <=2.7e-16; per-level shortfalls reported",
+      "status": "numeric exact/envelope algebra",
+      "evidence": "outputs/envelope_n9.json"
+    },
+    {
+      "text": "Per-level L_i=ln(smax_i) gives no change (all active smax3); support-class split SigmaG=.0000172 much weaker; gap not closed by these refinements",
+      "status": "verified refinement failure",
+      "evidence": "outputs/envelope_n9.json; README.md sections 0,2"
+    },
+    {
+      "text": "No proof of R2>=0 via mean+variance/support; R2 positive .006290758767; no R2/Rphi counterexample; no unconditional Theta claim",
+      "status": "open/candidate",
+      "evidence": "README.md sections 0,2,4"
+    }
+  ]
+}

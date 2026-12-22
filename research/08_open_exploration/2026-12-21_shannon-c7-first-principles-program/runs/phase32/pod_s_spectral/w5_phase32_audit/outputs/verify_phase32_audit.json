@@ -1,0 +1,175 @@
+{
+  "worker": "c7-s-w5",
+  "phase": 32,
+  "task": 165,
+  "tree": "tree-6be26c8968d658d3",
+  "pass": true,
+  "audit_complete": true,
+  "discrepancies": [
+    "w2 raw G3 values slightly exceed actual gaps at levels1,3 (G3 .00231952337 vs actual .00231943671; .00072660651 vs .00072652839) and dual dense slack is negative ~-1e-7. This is a numerical discretization/dual-tolerance overestimate, not a valid upper comparison; G3 raw sum .027085378887 must be corrected downward by dual violation. Our conservative dual-adjusted G3 values are valid lower bounds (G3_adj<=actual all levels).",
+    "w4_atomic_envelope computes a 2-moment/support-dependent envelope G(mu,v;L_i), not the sharp 3-moment G3(mu,m2,m3) on [0,ln3]. Its G_L3_sum=.019878463< -RJ and shortfall -RJ-G=.000944107>0 for n9 baseline; cannot certify baseline and is not comparable to G3. It contains no exact/rational/interval proof.",
+    "w1_moments_crystals n9_baseline H_minus_L field reports -4.9556265, wrong vs actual H-L=ln7^6-9ln\u03b8=.882103906111; moments/EC/sums are correct after correction. Ignore H_minus_L field."
+  ],
+  "checks": {
+    "baseline_moments": {
+      "source": "independent phase31_audit Cdist atoms",
+      "i0": {
+        "mu": 0.43044940724810427,
+        "var": 5.551115123125783e-17,
+        "m2": 0.18528669220024438,
+        "m3": 0.07975654682855715,
+        "Cmin": 0.650216816901995,
+        "Ymax": 0.4304494072481044
+      },
+      "i1": {
+        "mu": 0.20101580401518682,
+        "var": 0.004798711298572136,
+        "m2": 0.04520606476244413,
+        "m3": 0.011497062500076786,
+        "kappa3": 0.000480695425652999,
+        "Cmin": 0.7142055440326385,
+        "Ymax": 0.3365844812747145
+      },
+      "i2": {
+        "mu": 0.5101149408185712,
+        "var": 0.029922283090184354,
+        "m2": 0.29013953593651876,
+        "m3": 0.16560454980522357,
+        "kappa3": -0.01292756973357319,
+        "Cmin": 0.5306293488214232,
+        "Ymax": 0.6336915262913614
+      },
+      "i3": {
+        "mu": 0.20070692004502935,
+        "var": 0.0014574890522558587,
+        "m2": 0.041740756806217666,
+        "m3": 0.008975028469808122,
+        "kappa3": 1.2313453528334068e-05,
+        "Cmin": 0.7803268064264854,
+        "Ymax": 0.24804246444914085
+      },
+      "i5": {
+        "mu": 0.31355150167702095,
+        "var": 0.012613253965138863,
+        "m2": 0.11092779816905374,
+        "m3": 0.03994648805867929,
+        "kappa3": -0.00274489907855886,
+        "Cmin": 0.6399612827957596,
+        "Ymax": 0.4463476000899797
+      },
+      "i4_i6_i7_i8": "deterministic C=1,Y=0,moments0",
+      "C_support_sizes": [
+        1,
+        2,
+        3,
+        3,
+        1,
+        3,
+        1,
+        1,
+        1
+      ],
+      "min_C_all_levels": 0.5306293488214232,
+      "max_Y_all_levels": 0.6336915262913614,
+      "Y_in_0_ln3": true,
+      "min_C_ge_1_over_3": true,
+      "w2_baseline_moments": "match our mu/m2/m3/var/Cmin/Ymax to ~1e-14"
+    },
+    "sharp_G3_L3": {
+      "L3": 1.0986122886681098,
+      "definition": "G3(mu,m2,m3)=mu+ln(min E[e^{-Y}]) subject E1=1,E[Y]=mu,E[Y^2]=m2,E[Y^3]=m3,Y in[0,L3]; dual max E[q(Y)] over cubic q(y)<=e^{-y} on[0,L3]; G3<=actual gap mu+ln E[e^{-Y}].",
+      "method": "linprog on dense grid [0,L3] plus actual atoms; dual cubic coefficients and slack checked; conservative G3_adj uses dual objective+minimum slacks to ensure q<=e^{-y}.",
+      "raw_primal_G3": [
+        -1.3600232051658168e-14,
+        0.0023194389315409347,
+        0.01726480871813818,
+        0.0007265263134745015,
+        0.0,
+        0.006774372389871219,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "min_dual_slack": [
+        -3.33e-16,
+        -1.0449694221e-08,
+        -3.3542791766e-08,
+        -1.1776545517e-08,
+        0.0,
+        -8.7854865605e-09,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "conservative_G3_adj": [
+        -7.271960811e-15,
+        0.002319426184883344,
+        0.017264753809418443,
+        0.0007265119298513756,
+        0.0,
+        0.00677436045006069,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "G3_adj_le_actual_gap_all_levels": true,
+      "actual_gaps": [
+        0.0,
+        0.002319436705824962,
+        0.017281463891031634,
+        0.0007265283885357632,
+        0.0,
+        0.006785899881442847,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sum_G3_adj": 0.02708505237420658,
+      "minus_RJ": 0.02082257009973043,
+      "sumG3_adj_minus_minusRJ": 0.00626248227447615,
+      "RJ_plus_sumG3_adj": 0.00626248227447615,
+      "c_env3": 0.0006958313638306833,
+      "test_sumG3_ge_minusRJ": true,
+      "positive": true,
+      "w2_comparison": "w2 raw sum .027085378886721384, same scale but slightly too high; its level1/3 G3 exceed actual gap and dual slack negative; corrected down by slacks gives our valid lower bound. Raw w2 values cannot be used as rigorous lower/upper conclusions without correction."
+    },
+    "all_crystal_w4": {
+      "source": "w4_atomic_envelope/outputs/01_envelopes.json",
+      "note": "w4 computes support/2-moment G(mu,v;L_i), not 3-moment G3; 13 rows including crystals/direct sums.",
+      "n9_baseline": {
+        "G_L3_sum": 0.019878462865946765,
+        "minus_RJ": 0.02082257009973043,
+        "shortfall_minusRJ_minusG": 0.0009441072337863302,
+        "R2": 0.006290758767102833,
+        "R_J": -0.020822570099733095
+      },
+      "other_rows_examples": {
+        "H_n3": {
+          "G_L3_sum": 0.0,
+          "R_J": 0.08125121108865235,
+          "shortfall": -0.08125121108865235
+        },
+        "n6_Kstar": {
+          "G_L3_sum": 0.04092831741119883,
+          "R_J": -0.020398119959694316,
+          "shortfall": -0.020530197451504514
+        }
+      },
+      "audit": "w4 has no exact/rational/interval per-level proof; only float computations. Its envelope cannot certify n9 baseline (shortfall positive). Many crystal rows have negative shortfall because -RJ negative; not a proof of R2>=0 for positive-RJ crystals."
+    },
+    "worker_audit": "w2 3-moment raw values close but numerically violate G3<=actual in levels1,3; flagged. w4 different envelope and no exact cert. w1 baseline crystal entry erroneous; ignored. No counterexample candidate or exact/rational interval proof present; all claims are numerical LP/grid values.",
+    "w1_corrected": {
+      "source": "w1_moments_crystals/outputs/01_moments_crystals.json + summary.json (current corrected)",
+      "baseline_validation": {
+        "EC_maxdiff": 2.878808302853031e-13,
+        "mu_maxdiff": 4.2876813211023546e-13,
+        "var_maxdiff": 4.278530654766577e-13,
+        "k3_maxdiff": 5.28334068321582e-13,
+        "all_match": true
+      },
+      "n9_baseline": "D_size39,E_a2.8012439555457234,target1.6495478150368093,C_full.1915275531742884,R_full.003175784868793885; EC/mu/var/k3 match ours; sums sum_mu1.6558385738039123,sum_gaps.027113328866836678,RJ-.02082257009973354,R2.006290758767103055,Rphi.5164315747890065; min_C_all.5306293488214232,Y_max_all.6336915262913614<ln3,C_ge_1_over_3_all true",
+      "all_crystals": "w1 reports baseline/bestRphi/orbit6/orbit5 direct and n6 lead/K*; global minC=.455594419 at n9_bestRphi, Ymax=.786152296<ln3, violation lists empty; n12 skipped.",
+      "residual_issue": "H_minus_L field for n9_baseline is wrong -4.955626541054582 vs actual .882103906111; only this field flagged; moments/sums valid."
+    }
+  }
+}
