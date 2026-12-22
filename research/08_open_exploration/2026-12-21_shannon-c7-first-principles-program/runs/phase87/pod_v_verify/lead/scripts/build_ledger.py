@@ -123,7 +123,8 @@ def main():
                 # Only w2's amended urgent supplement entries are live; all older negative-snapshot
                 # worker entries are retained in the worker files as historical audit trail but are
                 # superseded and excluded from the live ledger. Lead entries carry corrected records.
-                if not str(cid).startswith("P87-SUPPLEMENT-"):
+                live_worker_ids = ("P87-SUPPLEMENT-", "S87-05", "S87-06", "S87-07", "ALL87-02")
+                if not str(cid).startswith(live_worker_ids):
                     continue
                 ne = norm_entry(c, wd.name)
                 ne["id"] = cid

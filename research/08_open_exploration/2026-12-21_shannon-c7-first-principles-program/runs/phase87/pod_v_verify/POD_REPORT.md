@@ -21,7 +21,7 @@ Phase87 OPEN obligations/caveats. **Validated new records are finite Rφ improve
 - `c7-v-w1`: raw_submission_items=0, live_ledger_count=0, README=True, submission.json=True, outputs=True. older negative worker entries superseded historical;not live.
 - `c7-v-w2`: raw_submission_items=11, live_ledger_count=3, README=True, submission.json=True, outputs=True. 11 total=8 old historical+3 amended supplements live.
 - `c7-v-w3`: raw_submission_items=0, live_ledger_count=0, README=False, submission.json=False, outputs=False. older negative worker entries superseded historical;not live.
-- `c7-v-w4`: raw_submission_items=5, live_ledger_count=0, README=True, submission.json=True, outputs=True. older negative worker entries superseded historical;not live.
+- `c7-v-w4`: raw_submission_items=9, live_ledger_count=4, README=True, submission.json=True, outputs=True. older negative worker entries superseded historical;not live.
 - `c7-v-w5`: raw_submission_items=6, live_ledger_count=0, README=True, submission.json=True, outputs=True. older negative worker entries superseded historical;not live.
 
 ## 6. Pod roots at final poll

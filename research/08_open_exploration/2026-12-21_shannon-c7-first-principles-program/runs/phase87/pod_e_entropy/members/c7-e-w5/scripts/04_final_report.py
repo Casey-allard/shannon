@@ -71,6 +71,10 @@ def main():
             "provenance": [{"who": p["who"], "file": p["file"]}
                            for p in its[0]["provenance"]],
         })
+    def dd(it):
+        return cand["audits_by_key"][it["matrix_sha16_rref"]]["D_digest_lex"]
+
+    best_D_digests = set(dd(x) for x in best_rows)
     rep_in_best = [it for it in best_rows if it["matrix_sha16_rref"] == REP_KEY]
     rep_ok = (len(rep_in_best) == 1 and nb is not None
               and str(nb["candidate"]["decimal"]["180"]["R_phi"]).startswith(best_dec))
@@ -181,7 +185,7 @@ def main():
                 "R_phi_decimal120": best_dec,
                 "D_sizes": sorted(set(x["D"] for x in best_rows)),
                 "pivots": sorted(set(tuple(x["pivots"]) for x in best_rows)),
-                "n_distinct_D_sets": len(set(x["D_digest_lex"] for x in best_rows)),
+                "n_distinct_D_sets": len(best_D_digests),
                 "n_distinct_code_weight_enumerators":
                     nbc["lower_candidates"]["best_group_n_distinct_code_weight_enumerators"],
                 "all_agree_with_rep_to_1e-110":
@@ -389,7 +393,7 @@ def main():
         A(f"  best metric level: {len(best_rows)} distinct RREFs at identical "
           f"Decimal120 Rphi (D={sorted(set(x['D'] for x in best_rows))}, "
           f"pivots={sorted(set(tuple(x['pivots']) for x in best_rows))}, "
-          f"distinct D sets={len(set(x['D_digest_lex'] for x in best_rows))}, "
+          f"distinct D sets={len(best_D_digests)}, "
           f"weight enumerators={nbc['lower_candidates']['best_group_n_distinct_code_weight_enumerators']})")
         for gs in other_levels:
             A(f"  other lower level: Rphi={gs['R_phi_decimal120']} n={gs['n_rrefs']} "
@@ -546,7 +550,7 @@ def main():
           f"the identical Decimal120 Rφ (they agree with the representative on Rφ/R2/RJ/Rfull to ≤1e−110): "
           f"D sizes `{sorted(set(x['D'] for x in best_rows))}`, pivots "
           f"`{sorted(set(tuple(x['pivots']) for x in best_rows))}`, "
-          f"{len(set(x['D_digest_lex'] for x in best_rows))} distinct D sets, "
+          f"{len(best_D_digests)} distinct D sets, "
           f"{nbc['lower_candidates']['best_group_n_distinct_code_weight_enumerators']} distinct code weight "
           "enumerators. These are distinct codes (not all gauge/permutation-equivalent); identical metrics "
           "arise because their nonzero per-level trie contributions coincide in the same order.")
@@ -683,7 +687,7 @@ def main():
           "reached it); `c7-e-w1` col_sa seed 870404 independently converged to the same Decimal value. "
           f"In final snapshot `{cand['tag']}` **{len(best_rows)} distinct RREFs** tie the same best exact "
           f"metrics (D 41; pivots {sorted(set(tuple(x['pivots']) for x in best_rows))}; "
-          f"{len(set(x['D_digest_lex'] for x in best_rows))} distinct D sets; "
+          f"{len(best_D_digests)} distinct D sets; "
           f"{nbc['lower_candidates']['best_group_n_distinct_code_weight_enumerators']} code weight "
           f"enumerators), plus other lower levels: "
           + "; ".join(f"`{gs['R_phi_decimal120'][:44]}…` ({gs['n_rrefs']} RREF, D {gs['D_sizes']})"
