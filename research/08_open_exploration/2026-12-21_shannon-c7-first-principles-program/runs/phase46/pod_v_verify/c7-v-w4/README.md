@@ -1,0 +1,23 @@
+# c7-v-w4 — Phase-46 audit: GENUINE R2≤0 COUNTEREXAMPLE at admissible n12 hitting face — swap(6,11) of D171 witness has rank4, hitting2400 bad0, D171, R2 −.09165432488816094, Rφ +.6311841667604465, R_J −.15422032613442616, R_full −.20070418698672698; independently verified. Refutes R2 positivity/lower-bound narrative on P12, NOT Rφ≤0/H−L/Θ (H−L1.176138541482 positive; Rφ above prior n12 .573899143626/n9 .429683). Lowest positive R2 .001893861361 below n9 b .006290758767; no Rφ drop/≤0; no Θ counterexample/proof
+
+`c7-pod-v/c7-v-w4` · tree `tree-6be26c8968d658d3` · shared task `task-208`
+Window 2026-12-21 21:21–21:24 EST. Write scope: this directory only.
+
+## Deliverables
+| file | contents |
+|---|---|
+| [submission.json](submission.json) | 6 candidates (`E46-01..03`, `S46-01..02`, `ALL46-01`) |
+| [submission.md](submission.md) | full phase-46 audit report |
+| `scripts/audit_n12_negative.py`, `scripts/audit_n12_negative2.py` | independent n12 negative/tabu/edit/permutation K audits |
+| `outputs/audit_n12_negative.out`, `outputs/audit_n12_negative2.out` | independent receipts |
+
+## FINAL ANSWER
+**No complete proof or counterexample for Θ(C7) exists in audited phase46; no Q_H² updates.** Corridor unchanged `3.2588407547461085<Θ(C7)≤3.3176672073940954`; `α(C7⁴)=108` never upper. Only E/S/V; no A/L/T; roots absent cutoff21:22:58.
+
+**GENUINE R2≤0 COUNTEREXAMPLE at admissible n12 hitting face — independently verified:** swap(6,11) of D171 witness K rows `[[4,5,0,5,2,1,0,3,4,4,0,1],[5,3,4,5,5,6,0,3,1,2,0,5],[0,0,0,0,0,0,0,2,3,2,0,1],[0,0,0,0,0,0,3,0,0,1,2,5]]`. **`outputs/audit_n12_negative.out`:** rank4, hitting_bad0, **D171**, Ea `4.128111492897207`, target `2.4308904905821866`, Cfull `.10750839906863437`, **R2 `−.09165432488816094`, R_J `−.15422032613442616`, Rφ `.6311841667604465`, R_full `−.20070418698672698`**. Matches Pod E w4/w2 verify/Pod S w4/w5 within ≤1e−13. **R2<0 refutes R2 positivity/lower-bound nonnegativity on P12 and Phase45 lower-bound narrative; NOT Rφ≤0/H−L/Θ counterexample:** R2 is only lower bound and may be negative/vacuous; actual `H−L12=1.176138541482` unchanged positive; Rφ `.631184` positive ABOVE prior n12 best `.573899143626`/n9 `.429682791149`; R_full negative allowed; R_J negative allowed. Pod S w5 `pass=true,audit_complete=true` explicitly confirms R2 `−.091654324888161<0` counterexample to R2 positivity/P12, Rφ positive not below `.573899143626`, H−L positive; Pod E w4 README same distinction; Pod E w5 PTC PASS.
+
+**Additional negatives independently verified (`outputs/audit_n12_negative2.out`):** single-edit row4 `[0,0,0,0,0,0,5,5,0,1,2,3]` **D149, R2 `−.012314902274765505`, Rφ `.6582381080606767`, R_J `−.053207557048799536`, R_full `−.09618511177123912`**, Ea `3.9315168996917507`, target `2.315123286148564`, Cfull `.10872449400819507`; Pod S w4 `best_perm` K `[[4,5,5,2,4,0,1,3,4,1,0,0],[5,3,5,5,2,0,5,3,1,6,0,4],[0,0,0,0,2,0,1,2,3,0,0,0],[0,0,0,0,1,3,5,0,0,0,2,0]]` **D171, R2 `−.025739337031672083`, Rφ `.6134937233564277`, R_J `−.09247457572031514`, R_full `−.20070418698672698`**. Both rank4/bad0. R2 negative in swap/edit/permutation channels; Rφ positive all.
+
+**Lowest POSITIVE R2 `.0018938613610259836` at w2 tabu K `[[1,0,1,4,2,0,0,2,6,1,1,0],[0,1,5,5,4,0,0,6,3,4,2,0],[0,0,0,0,0,1,0,5,4,0,0,3],[0,0,0,0,0,0,1,3,5,3,0,0]]`: independently verified rank4,bad0,D171,Ea `4.128111492897207`,target `2.4308904905821866`,Cfull `.10750839906863437`, R2 `.0018938613610259836`, R_J `−.07660553628424704`, Rφ `.6248893919300795`, R_full `−.20070418698672698`; matches w2 ≤1e−15. Below n9 b `.006290758767` by `.004396897406`, below n6 a/old n12 `.013283064285`, **but positive** (global local R2 min negative `−.091654`). Rφ `.624889` above prior n12 best `.573899143626`; no Rφ drop/≤0.
+
+**Order/local:** all66 swaps min R2 `−.09165432488816139` swap(6,11), min Rφ `.5957880353118172` swap(4,6) order `[0,1,2,3,6,5,4,7,8,9,10,11]`,R2 `.08227631642325761`; edits288 hitting82 bestR2 `−.012314902274761064`, bestRφ unchanged `.638258822395`; w4 hill R2 swap(6,11) then stops; hill Rφ `.5871870577846119` at R2 `.096356606308`,3 iterations; **best Rφ `.5871870577846119` remains ABOVE prior n12 best `.573899143626` by `.013288` (and n9 `.429683`); no Rφ drop/≤0.** Pod E w2 439 unique evals any_R2_le0 True/any_Rφ_le0 False, belown9_R2 True/belown9_Rφ False; Pod S w4 best_perm `−.025739337031672527/.6134937233564277`,best_single_edit `−.012314902274765505/.6582381080606767` independently matched ≤1e−15. Finite local search; no global proof/no Θ counterexample. No Pod A/L/T; no Q_H² updates; carried product225/`α(G²)∈[225,299]` open; no Θ bound. See `submission.md`.

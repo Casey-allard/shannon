@@ -26,9 +26,9 @@ codewords hitting (0 bad), D=171, and:
 **`R2=.0132830642853`**, `R_phi=.638258822395`, `R_J=−.059821711058`,
 `R_full=−.200704186987`, true gap `H−L=1.176138541482`.
 
-This is 69.8% below `2a=.043910864451`, below the n6 minimum
-`a=.021955432225`, and below n18's `2b=.012581517534`; but it is still
-**2.11× above the n9 minimum `.006290758767`**.  R_phi is positive and
+This is 69.8% below `2a=.043910864451` and below the n6 minimum
+`a=.021955432225`, but it is **above** n18's `2b=.012581517534` by
+`.000701546751` and **2.11× above the n9 minimum `.006290758767`**.  R_phi is positive and
 above the prior n12 R_phi best `.573899143626`; that R_phi record is
 unchanged.
 
