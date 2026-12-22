@@ -1,0 +1,56 @@
+{
+  "member": "c7-e-w1",
+  "phase": 54,
+  "task": "task-230",
+  "status": "candidate",
+  "phase54_status": "Implemented accurate two-level phi(C) m=1..7,k; evaluated candidate alpha=-.8025,beta=2.4934 on300029-point grid incl breakpoints/near endpoints: min margin0 at C=1, max1.370303043672 at C=1/7, no negative margins; breakpoints 1/2..1/6 margins .002698,.317982,.628746,.906292,1.151813; near1 positive approaching0; numerical feasibility evidence not interval proof. Evaluated15 known crystals exact EC/trie: Elog=R2+target; G=alpha*Elog+beta*(n-sumEC)-target; all G>0 and G<Rphi. n9C1 G=.409825940 < Rphi=.429682791, margin=.019856851 (above R2 .261451; lead correction direction confirmed; their .409867 from rounded alpha/beta). Min G .151265960332 at n3 (margin .001224703); n21new G .941869084; n18 .819651880;n15 .683309104;n12 .532043144;n6Rphi .293383056; D171 .456026973;D149 .528418049. Two-basis LP max-sumG alpha=-.933705029759,beta=2.665418150655,sumG7.513895875942; max-minG alpha=-.961840160394,beta=2.701770095038,t=.152490725766 slightly above n3 Rphi by6.28e-8 (grid artifact; not valid pointwise). Richer deg2 unbounded; deg3 coeffs[-.8215116521,2.5822159011,-.1574517486,.0209386723], t=.152490663104 approx n3 Rphi but worsens G on most crystals. No valid lower bound can yield G>Rphi because G<=Rphi identically for g<=phi; numerical overshoots<1e-7 are grid artifacts. No proof; no Rphi<=0; no unconditional Theta claim; wall4.11s.",
+  "target": "Phase 54 w1: implement high-accuracy phi(C) (two-level min over m=1..7,k) and g candidate; dense grid/breakpoints/near1,1/7 margins phi-g for alpha=-.8025,beta=2.4934; check violations; evaluate all known Rphi crystals EC arrays (latest records incl n21 .998936099358,n18 .859365582298,n15 .721743971163,n12 .569253308209,n9C1 .429682791149,n6 .296847404346,n3 .152490662954,n9best .516431574789,D171/D149 etc) computing Rphi,G,margins; report tables/margins/timing.",
+  "phase54_findings": [
+    "phi(C) two-level min m=1..7,k implemented with accurate double formula; g=alpha(-lnC)+beta(1-C) candidate alpha=-.8025,beta=2.4934. Dense grid300029 points uniform [1/7,1]+log near endpoints+breakpoints: min margin0 at C=1, max1.370303043672 at C=1/7, n_negative_tol=0. Near1 margins positive: C=.9999999 .041851? actually margin values .041851 at.9,.014744 at.99,.0026117 at.999,.0003761 at.9999,4.912e-5 at.99999,6.063e-6 at.999999,7.215e-7 at.9999999; inf0 approached C->1. Breakpoint margins:1/2 .002697793,1/3 .317981984,1/4 .628745586,1/5 .906291837,1/6 1.151813110,1/7 1.370303044,1 0. g(1/7)=.575607105<ln7; g(1)=0. Numerical feasibility high-confidence; not analytic/interval-certified proof; no violation.",
+    "Exact crystal EC/target/Rphi from trie21 for15 crystals; Elog=R2+target computed correctly (correcting prior -ln(E[C]) error). G=alpha*Elog+beta*(n-sumEC)-target. Candidate results: n3line Rphi.152490663 G.151265960 margin.001224703; n6Rphimin .296847404/.293383056/.003464348; n6R2min .32742205/.288053567/.039368484; n6Kstar .328194578/.281680095/.046514484; n6leadK .328820051/.270103362/.058716689; n9C1 .429682791/.409825940/.019856851; n9bestR2 .516431575/.423939782/.092491793; n9localRphi .464076115/.408972852/.055103263; n12D141 .569253308/.532043144/.037210164; D171R2neg .631184167/.456026973/.175157194; D149R2neg .658238108/.528418049/.129820059; n15 .721743971/.683309104/.038434867; n18 .859365582/.819651880/.039713702; n21new .998936099/.941869084/.057067015; n21old1.011856245/.970917840/.040938405.",
+    "Correction verified: n9C1 exact candidate G=.409825940 < Rphi=.429682791 (margin.019856851), above R2=.261451. Lead .409867 arises from rounded alpha=-.803,beta=2.494; exact candidate alpha=-.8025,beta=2.4934 gives .40982594. All G positive; minG=.151265960 at n3; all G<Rphi; min margin .0012247026.",
+    "LP two-basis on grid constraints alpha x+beta y<=phi: max sumG alpha=-.933705029759,beta=2.665418150655,sumG=7.513895875942 (n9 G .406565059 lower than candidate; n3 .152456034<Rphi); max-minG alpha=-.961840160394,beta=2.701770095038,t=.152490725766, which exceeds n3 Rphi .152490662954 by6.28e-8 (grid discretization artifact; violates pointwise at some states; not valid certificate). LP grid not rigorous.",
+    "Richer features [-lnC,y,y^2,y^3]: deg2 LP unbounded/degenerate; deg3 max-minG coefficients[-.8215116521,2.5822159011,-.1574517486,.0209386723],t=.152490663104 approx n3 Rphi by1.5e-10; G on other crystals much lower (n9 .225962,n12 .213700,n15 .232426,n18 .169054,n21new .152490663); not useful aggregate. No richer basis yields G>Rphi.",
+    "Fundamental: any pointwise g<=phi gives G=sum E[g]-target<=sum E[phi]-target=Rphi for every crystal; G>Rphi impossible for valid lower bound. Numerical LP overshoots ~1e-8..1e-10 are grid artifacts. Candidate G positive but strictly below Rphi; cannot prove Rphi<=0. No unconditional Theta claim; corridor unchanged; script wall4.11s."
+  ],
+  "proof_attempt_steps": [
+    "Implemented accurate phi and g; evaluated dense grid/breakpoints/near endpoints margins candidate alpha,beta.",
+    "Recomputed all known crystal EC/target and Rphi,G,margins with correct Elog=R2+target.",
+    "Solved two-basis and richer LP on grid; checked candidate vs optimum and logical G<=Rphi; flagged grid numerical overshoots."
+  ],
+  "missing_all_n_lemma": "No analytic/interval proof g<=phi for all [1/7,1], only dense-grid high-confidence numerical evidence; LP grid approximate. Any valid pointwise bound has G<=Rphi so cannot yield G>Rphi; G positive does not prove Rphi<=0 or Θ. No unconditional Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "Candidate dense grid300029 min margin0 atC=1,max1.370303 at1/7,no negative; breakpoints/near1 positive; numerical evidence only.",
+    "n9C1 G=.409825940<Rphi=.429682791, margin.019856851, above R2.261451; all15 crystals G>0 and G<Rphi; minG .151265960.",
+    "LP max-minG t=.152490725766>n3 Rphi by6.28e-8 and deg3 t>.152490663104 by1.5e-10 are grid artifacts; G<=Rphi identically; no valid G>Rphi; no Rphi<=0 proof."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase54/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase53.md",
+    "submission.json",
+    "submission_phase53.json",
+    "scripts/phi_g_eval.py",
+    "scripts/trie21.py",
+    "scripts/phi_collision.py",
+    "scripts/entropy_lib.py",
+    "outputs/phi_g_eval.json"
+  ],
+  "claims": [
+    {
+      "text": "Candidate alpha=-.8025,beta=2.4934 dense grid300029 min margin0 atC=1,max1.370303 at1/7,no negative; breakpoints/near1 positive; numerical feasibility not interval proof",
+      "status": "high-confidence dense-grid numerical evidence",
+      "evidence": "outputs/phi_g_eval.json; scripts/phi_g_eval.py; README.md section0"
+    },
+    {
+      "text": "15 known crystals Rphi/G/margins exact; n9C1 G=.409825940<Rphi=.429682791 margin.019856851 above R2.261451; all G>0/G<Rphi; minG.151265960 n3; n21newG.941869084,D171G.456026973,D149G.528418049",
+      "status": "exact trie/evaluation arithmetic with correct Elog=R2+target",
+      "evidence": "outputs/phi_g_eval.json; README.md section1"
+    },
+    {
+      "text": "LP two-basis maxsumG alpha-.933705,beta2.665418,sumG7.513896; maxminG t.152490725766 exceeds n3 Rphi by6.28e-8 grid artifact; deg2 unbounded,deg3 t=.152490663104; no valid G>Rphi since G<=Rphi identically; no proof/no Rphi<=0/no unconditional Theta claim",
+      "status": "numerical LP + exact inequality logic; open proof",
+      "evidence": "outputs/phi_g_eval.json; README.md sections2-4"
+    }
+  ]
+}

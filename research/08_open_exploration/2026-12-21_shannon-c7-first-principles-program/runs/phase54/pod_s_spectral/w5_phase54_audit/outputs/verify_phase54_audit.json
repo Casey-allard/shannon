@@ -1,0 +1,105 @@
+{
+  "worker": "c7-s-w5",
+  "phase": 54,
+  "task": 231,
+  "tree": "tree-6be26c8968d658d3",
+  "pass": true,
+  "audit_complete": true,
+  "audit_type": "semi-audit: phi facts/margin identities audited; w3 corrected LP and w4 independent scalar bounds/margins audited from outputs/summaries; w1/w2 no outputs; no full independent LP/grid recomputation by w5.",
+  "supersedes": "early audit before worker outputs",
+  "discrepancies": [
+    "EARLIER w3 inflated margins rho~.493 (and earlier .45707) are INVALID: for pointwise b<=phi, M_b=sum E[b]-target MUST <= Rphi=sum E[phi]-target on same crystal; .493>.429682 impossible. Lead corrected to current w3 02_lp_correct: max margin .41684095 at n9_C1 < Rphi .429682791149; earlier inflated values must not be used.",
+    "Bug history: initial w3 rho~.493 due E[C^2] misuse (and earlier .45707 from -ln(E[C]) vs E[-lnC]); both invalid and corrected to .41684095. Corrected margins all11 positive (C0 .485269559,C1 .416840955,D141id .551268757,D141perm .526229924,D171 .575981600,D149neg .607540820,n15 .678715051,n18split .831200177,n18n9phi2 .833681909,n21 D141n9phi .943070879,n21 n9phi2H3 .986167036); each <=Rphi; lead two-basis G .409867 below Rphi; no valid >Rphi bound.",
+    "Current w3 LP constraints have small numerical violations max_violation_full7 9.09e-8 (all_support3/no_negativeR2) and3.38e-8 (all_full7), not rigorous pointwise proof; margins <=Rphi consistent. LP candidate .41684095 is BELOW Rphi .42968279, no improvement.",
+    "w1 outputs now present: b0=-lnC margin=R2 fails negative R2 n12; chord2/chord_fine positive all22 known but validity numerical grid/finite-known only, no universal Rphi>0 proof. w2 only script/run.log no output at wrap.",
+    "Positive chord bounds margins (.2229/.29645 min) are below actual Rphi at those points and do not exceed Rphi; they are consistent with scalar cap M_b<=Rphi. No universal positivity proof from finite-known validity."
+  ],
+  "checks": {
+    "phi_facts_and_identities": {
+      "phi": "at C=1/k phi=ln k=-lnC; at C=1 phi=0; phi>=-lnC; curved/cusps not PWL",
+      "R2": "sum E[-lnC_i]-target; Rphi=sum E[phi(C_i)]-target; Rphi>=R2",
+      "key_identity": "any pointwise-valid b<=phi gives M_b=sum E[b(C_i)]-target <= sum E[phi(C_i)]-target=Rphi on each crystal; no valid b can yield margin>Rphi",
+      "audit": "identity sound; confirms inflated .493 impossible."
+    },
+    "w3_corrected_LP": {
+      "source": "w3_optimized_bounds/outputs/02_lp_correct.json+README/submission",
+      "all_support3": {
+        "rho": 0.41684095466321525,
+        "beta": [
+          -0.942052341731368,
+          -0.9785199086074096,
+          2.8857124840418833,
+          -1.943660142410515
+        ],
+        "margins": {
+          "C1_n9_bestRphi": 0.41684095466321414,
+          "C0_n9_bestR2": 0.4852695588275773,
+          "D141_identity": 0.5512687569733359,
+          "D141_perm": 0.526229924459269,
+          "D171": 0.5759816002433555,
+          "D149_negative_R2": 0.6075408203716588,
+          "n15_split": 0.6787150507591284,
+          "n18_split": 0.8312001770589901,
+          "n18_n9phi2": 0.8336819093264283,
+          "n21_D141_n9phi": 0.9430708791224758,
+          "n21_n9phi2_H3": 0.9861670356187298
+        },
+        "max_violation_full7": 9.091318364795598e-08,
+        "margins_all_11_positive": true
+      },
+      "all_full7": {
+        "rho": 0.416840855903044,
+        "max_violation_full7": 3.378193946801389e-08
+      },
+      "audit": "current output margin max .41684095 at n9_C1 is <=Rphi .42968279; no improvement; numeric constraint violation~1e-7/-8 means not rigorous pointwise proof. Earlier inflated outputs invalid.",
+      "lead_two_basis": "G=.409867 <Rphi .429682791149; not improvement"
+    },
+    "w4_independent_bounds": {
+      "source": "w4_independent_margins/outputs/01_phi_margins.json+README/submission",
+      "candidate_bounds": {
+        "minus_logC": {
+          "valid_pointwise": true,
+          "worst_margin": -0.025739337031672527,
+          "worst_crystal": "n12_D171_negperm_R2neg; equals n12 negative R2 -0.025739"
+        },
+        "one_minusC": {
+          "valid_pointwise": true,
+          "worst_margin": -0.570053
+        },
+        "C_squared": {
+          "valid_pointwise": false,
+          "min_phi_minus_b": -1
+        },
+        "lnC": {
+          "worst_margin": -8.51
+        },
+        "tangents": "invalid except node1/3 (worst -94.34)",
+        "b_equals_phi": {
+          "valid": true,
+          "worst_margin": 0.429682791149,
+          "worst_at": "n9_C1",
+          "note": "positive all known; matches Rphi; no larger scalar C-only margin possible"
+        }
+      },
+      "proof_route": "phi is pointwise supremum of C-only scalar lower bounds; any valid scalar b<=phi gives M_b<=Rphi; cannot beat .429682791149 with scalar C-only bounds",
+      "audit": "w4 valid negative results and no-go scalar bound audited from outputs/summary; values consistent; b=phi margin=Rphi positive worst .429682; minus_logC negative at n12 due R2<0; other candidates invalid/negative."
+    },
+    "w1_w2": "w1 outputs now present and audited; w2 only scripts/01_phi_theory.py+run.log, no JSON at wrap.",
+    "conclusion": "Semi-audit pass: pointwise-valid margin identity M_b<=Rphi holds; w3 earlier inflated .493/.457 are invalid/impossible; corrected w3 max .41684095<=Rphi .42968279 but has numerical violations~1e-7; w4 independent scalar valid bounds all worst margins negative except b=phi which equals Rphi positive .429682 at n9C1; C^2/lnC/tangents invalid or negative; no valid bound with margin>Rphi or positive all-known beyond actual Rphi found. w1/w2 pending; no full independent LP/grid recompute; no finite-only Theta claim.",
+    "w1_phi_bounds": {
+      "source": "w1_phi_bounds README/submission/outputs/01_phi_margins.json/summary now present",
+      "coverage": "phi7 grid+9 bounds on22 known crystals (3.15s)",
+      "bounds": {
+        "b0_minus_logC": "analytic valid; margin=R2; fails negative-R2 n12: min -0.098152577 D149_minR2; D171 -0.091654325; D149_id -0.012314902",
+        "one_minus_C_lnC_one_minusC_squared": "valid but all margins negative",
+        "alpha_half": "fails",
+        "C_squared": "invalid max violation1 at C=1",
+        "quadratic_LS": "invalid violation .08182",
+        "piecewise_chord2": "chords (1/3,ln3)-(1/2,ln2)-(1,0); valid grid4001 and all22 known positive; min .222930568 at D171_minR2_negative; n9C1 .352176",
+        "chord_fine": "16-knot valid grid and all22 known positive; min .296452262 at n6_Rphi_min; n9C1 .426883; max1.016112 n21 product"
+      },
+      "audit": "best tested scalar relaxation chord_fine; validity numerical grid and finite-known crystals only; NOT universal Rphi>0 proof; any valid b<=phi has M<=Rphi; w3 LP4 rho .416840955 context; no Rphi<=0 found; no finite-only Theta claim."
+    }
+  },
+  "conclusion": "Semi-audit final: pointwise-valid margin identity M_b<=Rphi; earlier w3 inflated .493/.457 invalid; corrected w3 rho .416840955<Rphi .429682791149 with numerical violations~1e-7; w4 valid scalar candidates negative except b=phi=Rphi positive worst .429682 at n9C1,scalar C-only cap no beat; w1 b0=-lnC fails n12 negative R2; chord2/chord_fine positive all22 known (min .222931/.296452) valid numerically grid only no universal proof; w2 no outputs. No valid bound margin>Rphi or positive all-known beyond actual Rphi; no finite-only Theta claim."
+}
