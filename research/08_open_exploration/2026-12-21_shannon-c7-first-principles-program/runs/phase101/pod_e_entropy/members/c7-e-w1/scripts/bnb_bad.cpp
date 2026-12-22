@@ -16,7 +16,7 @@ static const int MAXD=32, MAXW=64;
 int d,N;
 struct Row { array<unsigned char,MAXD> lam; long double q; };
 vector<vector<Row>> rowsAt;
-long double theta, qw[MAXW];
+long double theta, qw[MAXW], minAcc=1e9L;
 long long nodes=0, pruned=0, leaves=0, badleaf=0, nodecap;
 bool found=false, stopflag=false;
 double tlim=1e18;
@@ -37,7 +37,7 @@ void dfs(int k, long double acc, array<int,MAXD> &t){
     if(v!=1 && v!=6) add+=r.q;
   }
   long double acc2=acc+add;
-  if(acc2>=theta){ pruned++; return; }
+  if(acc2>=theta){ pruned++; if(acc2<minAcc) minAcc=acc2; return; }
   if(k==d){
     leaves++;
     if(acc2<theta){
@@ -84,7 +84,7 @@ int main(int argc,char**argv){
   array<int,MAXD> t; t.fill(0);
   dfs(1,0.0L,t);
   double el=chrono::duration<double>(chrono::steady_clock::now()-tstart).count();
-  printf("{\"name\":\"%s\",\"d\":%d,\"theta\":%.17Lg,\"nodes\":%lld,\"pruned\":%lld,\"leaves\":%lld,\"badleaf\":%lld,\"found\":%s,\"stopped\":%s,\"complete\":%s,\"elapsed\":%.3f}\n",
-    name.c_str(),d,theta,nodes,pruned,leaves,badleaf,found?"true":"false",stopflag?"true":"false",(stopflag?"false":"true"),el);
+  printf("{\"name\":\"%s\",\"d\":%d,\"theta\":%.17Lg,\"nodes\":%lld,\"pruned\":%lld,\"leaves\":%lld,\"badleaf\":%lld,\"found\":%s,\"stopped\":%s,\"complete\":%s,\"elapsed\":%.3f,\"minPrunedAcc\":%.17Lg,\"minSlack\":%.6Le}\n",
+    name.c_str(),d,theta,nodes,pruned,leaves,badleaf,found?"true":"false",stopflag?"true":"false",(stopflag?"false":"true"),el,minAcc,minAcc-theta);
   return 0;
 }

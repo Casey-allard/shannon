@@ -1,3 +1,7 @@
+# WITHDRAWN AS A PROOF FOR PHASE101 (scope correction):
+# This lemma concerns u^{Lee-weight} on the full F7-subspace W, NOT the actual signed-ternary
+# D_B = {y in {0,+-1}^n : K_B y = 0} distribution.  It is retained only as a labelled non-applicable
+# lemma and is not used in any Phase101 claim.
 #!/usr/bin/env python3
 """p101-w3 :: exact Fourier certificate + closed-form threshold.
 
