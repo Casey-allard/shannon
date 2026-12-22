@@ -7,3 +7,6 @@ W3 FINAL COMPLETE: docs README/submission/scripts/outputs; 277/277 checks PASS (
 
 
 W1 FINAL COMPLETE: README/submission/scripts/outputs present;139/139 checks PASS10.24s. All6 factors exact full brute hitting/D free-var+MITM; products rank sum/hitting product/D exact Cartesian/MITM/hist convolution; n24 direct brute all5,764,800 nonzero bad0; direct trie checks n24/n27 additive≤5.8e−13, interleaving≤6e−13; Decimal110 residual≤1.4e−14,HminusL=lnZ≤1.3e−107. New records n27,n33,n36,n39,n42 unchanged; n24 same product. Only w2 docs,w5 PTC report/docs pending.
+
+
+W2 FINAL COMPLETE: README/submission/scripts/outputs present; ALL ASSERTIONS PASSED full run74s. Three-solver factor D exact(free-var enum,MITM,F7 DP); n24 MITM full D23163==Cartesian+DP count+brute hitting5.76M; n27 MITM full D84931==Cartesian+brute hitting40,353,606; n33/n36 full Cartesian D arrays1,181,313/4,346,923 verified Kd=0; n39/n42 kernel block-diag identity+3-solver-exact factors(no16M/60M materialization); all additive/multiplicative identities Decimal130. All products Rphi>0/R2>0;n30 avoided. Only w5 PTC report/docs pending.
