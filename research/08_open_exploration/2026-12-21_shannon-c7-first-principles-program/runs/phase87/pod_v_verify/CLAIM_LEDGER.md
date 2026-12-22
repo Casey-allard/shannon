@@ -1,7 +1,7 @@
 # CLAIM_LEDGER — Pod V adversarial proof audit
 
 - Campaign: `2026-12-21_shannon-c7-first-principles-program`; Pod V (`c7-pod-v`); tree tree-6be26c8968d658d3; shared task-51.
-- Generated (UTC): 2026-12-22T10:36:18+00:00; machine-readable companion: `CLAIM_LEDGER.json`.
+- Generated (UTC): 2026-12-22T10:38:04+00:00; machine-readable companion: `CLAIM_LEDGER.json`.
 - **Certified corridor unchanged:** `3.2588407547461085 <= Theta(C7) <= vartheta(C7) = 3.3176672073940954`.
 - **Complete solution claims accepted: 0** (unless explicitly listed in summary; see `solution_claims` field).
 
@@ -21,7 +21,7 @@
 
 ## 1. Candidate ledger
 
-Total entries: **12**. Canonical verdict classes: `REFUTED`=1, `VALID_FRAGMENT`=11.
+Total entries: **19**. Canonical verdict classes: `OTHER`=1, `REFUTED`=1, `VALID_FRAGMENT`=17.
 
 Raw verdict wording of each worker is preserved verbatim below (worker submissions are also kept in their own `c7-v-w*/submission.json`).
 
@@ -178,6 +178,91 @@ Raw verdict wording of each worker is preserved verbatim below (worker submissio
   - runs/phase87/pod_v_verify/c7-v-w4/outputs/audit_phase87_newbest_n30_clean.json
 - **Proof gaps:**
   - Finite stochastic discovery; n9 ties/equivalents; n30 product by direct-sum theorem/factor brutes not direct282M loop; tradeoffs; no global proof/no Rphi<=0/no Theta.
+
+### P87-NEW-N9-D41-RECORD-VALID — SUPPLEMENTAL: current n9 record superseded by genuinely new structural D41 code, rank3,piv[0,1,2],hit342bad0,D41, full Decimal220/float/hist verified; strict lower old n9.
+
+- **Pod/source:** Pod E w1/w2/w3/w5 + my independent full audit  |  **Verdict class:** **VALID_FRAGMENT**  |  **Raw verdict:** VALID NEW N9 D41 RECORD STRICT LOWER OLD; RANK3,PIV[0,1,2],HIT342BAD0,FULL D41 CHANGED HIST,VERIFIED FLOAT+DECIMAL220.  |  **Auditor:** c7-v-w5
+- **Claim:** SUPPLEMENTAL: current n9 record superseded by genuinely new structural D41 code, rank3,piv[0,1,2],hit342bad0,D41, full Decimal220/float/hist verified; strict lower old n9.
+- **Proof gaps:**
+  - finite new record;later lower supersedes;no global/all-n proof;noΘ
+- **Prior-art note:**
+  - Phase87 PodE w1/w2/w3/w4/w5 discoveries;internal supplemental Phase87
+- **Notes:**
+  - winner K canonical RREF [[1,0,0,2,5,3,4,4,0],[0,1,0,0,0,3,5,0,0],[0,0,1,0,3,6,3,0,2]];independent rank3,piv[0,1,2],brute342bad0,MITM D41,hist sum41{0:1,3:2,4:4,5:4,6:6,7:14,8:8,9:2},differs old D41 hist
+  - Decimal220 Rphi 0.427026129956518156511595620355438249596272201193633332805372104216799430302261827131995951165891088729453614923029665897752231182425646737266107876773071427820661628102323586550181818379705565193330268142726545663515294; R2 0.249437517479632791233527917239320102990314574545523037265877282253277965264342536986099301339469645893845885036410018434161683926577173976296914595169218933027170192071165070126787623196570130153275946065684538887262847; RJ 0.199091953892800177985695955825186952926529122878022673701228057822753151849289944779865672215792150309799334165891252036497113714315942223304955453153925857649440862579247031760487986048656293884444763192320076312104045; Rfull -0.026879713024961853198423439993393334558102657838149744595372170252571188751122641059272989763529732017576268127533796364917970034865789120468405051935505419063937532907002150694148348224986490571789251352763327304784102; positive; matches PodE/w4
+  - strict lower old n9 by−.0026566611926118829512;R2/RJ/Ea/target lower better;Rfull less negative/Cfull higher worse;Z same;mixed not Pareto all;new n9 record
+
+### P87-NEW-N9-TIE-INVENTORY-33-RREFS — Supplemental: w5 inventory 33 distinct RREFs (D41) all same exact Decimal .4270261299565181565…; coordinate sign/scaling/gauge variants of new weight enumerator, not distinct better records.
+
+- **Pod/source:** Pod E w5 + my audit  |  **Verdict class:** **VALID_FRAGMENT**  |  **Raw verdict:** VALID SUPPLEMENTAL: 33 W5 RREF GAUGE/COORDINATE VARIANTS SAME NEW N9 D41 VALUE; ONLY ONE NEW N9 RECORD VALUE; D47 SECOND DISTINCT LOWER WORSE.  |  **Auditor:** c7-v-w5
+- **Claim:** Supplemental: w5 inventory 33 distinct RREFs (D41) all same exact Decimal .4270261299565181565…; coordinate sign/scaling/gauge variants of new weight enumerator, not distinct better records.
+- **Proof gaps:**
+  - finite inventory;no global/all-n proof;noΘ
+- **Prior-art note:**
+  - Phase87 w5 inventory/PodE gauge variants;internal supplemental
+- **Notes:**
+  - w5 inventory n_strictly_lower_decimal33 distinct RREFs all D41 same decimal .4270261299565181565…,rank3,piv[0,1,2];w2 gauge variants same;my full audit winner and D47;D41 gauge orbit identical weight hist/metrics
+  - no D/larger decimal lower;w5 286 exact old ties,0 invalid;w1/w2/w3/w4 converge new Decimal
+
+### P87-N9-SECOND-D47-LOWER-NOT-WINNER — Supplemental: distinct D47 rank3 candidate Rphi.4288953950096522649 strictly lower old n9 but ABOVE new winner .427026 and ABOVE n30 threshold .4280721; secondary lower candidate, not current n9 record and insufficient for n30.
+
+- **Pod/source:** Pod E w1 other candidate + my independent full audit  |  **Verdict class:** **VALID_FRAGMENT**  |  **Raw verdict:** VALID DISTINCT D47 LOWER OLD BUT NOT CURRENT N9 WINNER; ABOVE N30 THRESHOLD; SECONDARY ONLY.  |  **Auditor:** c7-v-w5
+- **Claim:** Supplemental: distinct D47 rank3 candidate Rphi.4288953950096522649 strictly lower old n9 but ABOVE new winner .427026 and ABOVE n30 threshold .4280721; secondary lower candidate, not current n9 record and insufficient for n30.
+- **Proof gaps:**
+  - finite candidate;not current record;no global/all-n proof;noΘ
+- **Prior-art note:**
+  - Phase87 PodE w1 beA candidate;internal supplemental
+- **Notes:**
+  - D47 K independent rank3,piv[0,1,2],brute342bad0,MITM D47,hist sum47{0:1,3:2,4:2,5:4,6:10,7:18,8:10};float Rphi.42889539500965257
+  - Decimal220 Rphi 0.428895395009652264883311234818850729391902035939752770060737127746150032354190766173734466220624699744131577744109051873660824300633045658643508462674293967235560061222026007127118557087177395757936560988679936889213303;R2 0.287458889613528774303153390840622199342279589638931562440841788927563811605078374762691960250407799363284391003443241628972764633966342954078126887834613496989778149774373652062890887343730243155218339625927728237501505;RJ 0.200658880149224966547601043295128638837045786954882270984841773033523220749853820971038010063898447226573034062560692504537768454280475111614005061719919591301517726970128274382912145629537092656990260264147467656357386;Rfull -0.124523242835678548741501465833916270703942189786336993863466553583775536551653144419753712024679331286530385835473409869360185594025481934311955235597521179464607153759163283622660116286820382353769983767555083702282539;strict lower old−.00078739613947777458 but ABOVE winner+.0018692650531341084 and ABOVE n30 threshold+.0008232930757988346;secondary candidate not record/not n30 trigger
+
+### P87-NEW-N30-RECORD-N21-PLUS-NEW-N9-VALID — Supplemental: new n30=n21 D7721⊕new n9 D41 is NEW strict Rphi record, rank10,piv[0,1,2,3,4,7,11,21,22,23],D316561,hit all 7^10−1=282,475,248 nonzero bad0; additive Decimal220 sums/products vs old n30=n15².
+
+- **Pod/source:** c7-v-w5 independent full additive audit + PodE w3/w5  |  **Verdict class:** **VALID_FRAGMENT**  |  **Raw verdict:** VALID NEW N30 RECORD N21+NEW N9 D41: RANK10,D316561,HIT282475248BAD0, RPHI1.37392394012463736 STRICT LOWER OLD N30 BY−.00104597197733527;MIXED TRADEOFF.  |  **Auditor:** c7-v-w5
+- **Claim:** Supplemental: new n30=n21 D7721⊕new n9 D41 is NEW strict Rphi record, rank10,piv[0,1,2,3,4,7,11,21,22,23],D316561,hit all 7^10−1=282,475,248 nonzero bad0; additive Decimal220 sums/products vs old n30=n15².
+- **Proof gaps:**
+  - finite additive record;later lower supersedes;no global/all-n proof;noΘ
+- **Prior-art note:**
+  - Phase79 additive lattice + Phase87 new n9;internal supplemental Phase87
+- **Notes:**
+  - blockdiag rank10,piv[0,1,2,3,4,7,11,21,22,23],D7721*41=316561,hist sum316561;hit ALL282475248 rank10 nonzero bad0 (NOT40353606 which is rank9);full float trie additive rounding;Z18.92239902041132303,Cfull.00369468756802741282,Ea10.35201463977038941,target6.095914315658247844,R2.853016524676324294,Rphi1.373923940124637365,RJ.615260821184679457,Rfull−.495055032163629804,HminusL2.94034635370452191
+  - old n30 Decimal220 Rphi 1.374969912101972638782747962297746921391588197063639487425773986052489468869285469220524117391033169825312664841392568467282289947769234242506706844803381611844616931636930719147735103863908251995957632523378060990357374≈1.37496991210197264;new strict lower by−.001045971977335273787;delta saved;RJ/Ea/target better;R2/Rfull/Cfull worse;Z same;mixed not Pareto all;new n30 record valid
+
+### P87-OLD-N9-N30-SUPERSEDED-AND-THRESHOLDS — Supplemental: old n9 canonical D41 .4296827911491300394628 and old n30=n15²1.37496991210197263878… now SUPERSEDED as current Rphi records by new n9 D41 .4270261299565181565 and new n30 n21⊕new n9 1.37392394012463736.
+
+- **Pod/source:** c7-v-w5 audit  |  **Verdict class:** **OTHER**  |  **Raw verdict:** SUPERSEDED: OLD N9/N30 ARE PRIOR RECORDS; NEW N9 D41 AND NEW N30 CURRENT; THRESHOLDS SHOW ONLY WINNER TRIGGERS N30; N9²/N9³/D47 NO N18/N27/N30.  |  **Auditor:** c7-v-w5
+- **Claim:** Supplemental: old n9 canonical D41 .4296827911491300394628 and old n30=n15²1.37496991210197263878… now SUPERSEDED as current Rphi records by new n9 D41 .4270261299565181565 and new n30 n21⊕new n9 1.37392394012463736.
+- **Proof gaps:**
+  - later lower supersedes;no global/all-n proof;noΘ
+- **Prior-art note:**
+  - Phase87 urgent discoveries;internal supplemental
+- **Notes:**
+  - old n9 canonical .4296827911491300394628 previous record superseded by new D41 .4270261299565181565 lower−.00265666119261188295;old n30 n15²1.37496991210197263878 previous superseded by new n30 lower−.001045971977335273787
+  - threshold old n30−n21=0.4280721019338534302986680584;winner below by−.001045971977335273787;D47 above by+.0008232930757988346;n9²new=.8540522599130363>n18.8201487;n9³new=1.2810783898695545>n27.243745;D47²/.³ similarly no;n18/n27 unchanged
+
+### P87-DECIMAL-ERRATUM-AND-AUDIT — Explicit withdrawal of erroneous intermediate Decimal values and audit of corrected Decimal/float/full-kernel results.
+
+- **Pod/source:** c7-v-w5 audit  |  **Verdict class:** **VALID_FRAGMENT**  |  **Raw verdict:** VALID ERRATUM/AUDIT: ERRONEOUS INTERMEDIATE DECIMAL WITHDRAWN; CORRECTED PROBABILITY-WEIGHTED DECIMAL220 CONSISTENT WITH FLOAT/PODE; NEW N9 D41 AND N30 VERIFIED.  |  **Auditor:** c7-v-w5
+- **Claim:** Explicit withdrawal of erroneous intermediate Decimal values and audit of corrected Decimal/float/full-kernel results.
+- **Proof gaps:**
+  - finite audit;no global/all-n proof;noΘ
+- **Prior-art note:**
+  - Phase87 urgent supplemental;internal Phase87
+- **Notes:**
+  - bad intermediate n9_old Rphi149.8615 etc explicitly WITHDRAWN;cause uniform counts instead of probability masses;corrected file n9_old 0.429682791149130039462831578363108253811694013088059108811935619521964501169219093112049073147566708084059751129642507280438237699844109111031982514198653843197042021855225223152765278087349579883904631275506368290474747 matches float/known;new winner values match PodE/w4
+  - full MITM/brute winner342bad0,D47 342bad0,old342bad0,n21 823542bad0;blockdiag rank10,D316561,hist sum;float vs Decimal rounding flagged;no slice/transport/Phase78 fake shears/no int64 overflow;earlier no-lower entries superseded
+
+### P87-OTHER-RECORDS-THEORY-CARRIED — Supplemental: other records unchanged; theory/carried alpha.
+
+- **Pod/source:** c7-v-w5 carried  |  **Verdict class:** **VALID_FRAGMENT**  |  **Raw verdict:** VALID SUPPLEMENTAL RECORDS/THEORY: OTHER RECORDS UNCHANGED; NEW N9 D41 AND NEW N30 CURRENT; POSITIVE; NO RPHI≤0/NO PROOF/Θ.  |  **Auditor:** c7-v-w5
+- **Claim:** Supplemental: other records unchanged; theory/carried alpha.
+- **Proof gaps:**
+  - finite records;no global/all-n proof;noΘ
+- **Prior-art note:**
+  - Phase87 urgent supplemental;internal
+- **Notes:**
+  - other records n12,n15,n18,n21,n24,n27,n33,n36,n39,n42,n45,n48 unchanged;n9/n30 replaced by new;old n9/n30 previous;no other record uses n9;n9²/n9³/D47 no n18/n27/n30
+  - new n9 R2.2494375174796327912 positive;new n30 R2.8530165246763242938 positive;no Rphi≤0/no negativeR2/no proof/Θ;Rphi sole live unproved;R2 positivity refuted;corridor unchanged;alpha(C7^4)=108 never upper authority108–112 Lean114;alpha(Q_H²)=21;theta open;n2 OPEN;no PodT;no pycache/npy from me
 
 ## 2. Pod document coverage (what was read/audited)
 

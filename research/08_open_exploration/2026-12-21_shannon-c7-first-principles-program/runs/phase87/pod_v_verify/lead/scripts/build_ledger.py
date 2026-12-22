@@ -124,7 +124,8 @@ def main():
                 # worker entries are retained in the worker files as historical audit trail but are
                 # superseded and excluded from the live ledger. Lead entries carry corrected records.
                 live_worker_ids = ("P87-SUPPLEMENT-", "S87-05", "S87-06", "S87-07", "ALL87-02")
-                if not str(cid).startswith(live_worker_ids):
+                w5_live = {"P87-NEW-N9-D41-RECORD-VALID","P87-NEW-N9-TIE-INVENTORY-33-RREFS","P87-N9-SECOND-D47-LOWER-NOT-WINNER","P87-NEW-N30-RECORD-N21-PLUS-NEW-N9-VALID","P87-OLD-N9-N30-SUPERSEDED-AND-THRESHOLDS","P87-DECIMAL-ERRATUM-AND-AUDIT","P87-OTHER-RECORDS-THEORY-CARRIED"}
+                if not (str(cid).startswith(live_worker_ids) or (wd.name == "c7-v-w5" and cid in w5_live)):
                     continue
                 ne = norm_entry(c, wd.name)
                 ne["id"] = cid
