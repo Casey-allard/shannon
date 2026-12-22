@@ -15,8 +15,10 @@ The n18 scan found no R2/R_phi≤0 and no value below n9:
 
 - **R2 min `+.012581517534`** at `n9best⊕n9best`, exactly twice the n9
   R2 min; its R_J is negative `−.04164514`, R_phi `1.03286315`.
-- **R_phi min `+.961995953222`** at a shear of
-  `n9(K6+line)⊕n9(K*+line)`, R2 `.383503003`, R_full `.145326532`.
+- **R_phi min `+.909595504277`** at the Pod S split plane
+  `n6bestR2⊕n9bestRphi⊕line`, R2 `.364658131`; the Pod E shear
+  `n9(K6+line)⊕n9(K*+line)` gives `.961995953222` with
+  R2 `.383503003`, R_full `.145326532`.
 - `R_J` is negative in 4/48 Pod E planes and R_full in 37/48 (min
   `−.91533`); only those relaxations fail.  R2/R_phi stay positive.
 
