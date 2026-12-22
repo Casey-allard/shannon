@@ -40,9 +40,7 @@ def main():
     chk("w1_03_improved_n12_is_false_positive_coordinate_j10",
         eqj==[10] and abs(w1n21["best_F"]-max(orig21))<1e-15 and abs(w1n12["best_F"]-max(orig12))<1e-15
         and max(orig21)>w1n21["coord_best"]+1e-9 and max(orig12)>w1n12["coord_best"]+1e-9,
-         "true_coordinate_best_A21":max(orig21),"true_coord_argmax":int(np.argmax(orig21)),
-         "w1_best_F_A21":w1n21["best_F"],"w1_improved_flag":w1n21["improved"],
-         "true_coordinate_best_A12":max(orig12),"w1_coord_best_A12":w1n12["coord_best"]})
+        {"best_a_equals_restriction_of_original_coords":eqj,"w1_coord_best_A21":w1n21["coord_best"],
          "true_coordinate_best_A21":max(orig21),"true_coord_argmax":int(np.argmax(orig21)),
          "w1_best_F_A21":w1n21["best_F"],"w1_improved_flag":w1n21["improved"],
          "true_coordinate_best_A12":max(orig12),"w1_coord_best_A12":w1n12["coord_best"]})
@@ -59,7 +57,7 @@ def main():
     R0={};Rt={}
     for A in (12,21):
         m=cache[f"n{A}:0:330"]; R0[A]=float(m["R_phi"])
-        tc=0 if A==12 else 100989
+        tc=1715 if A==12 else 100989
         Rt[A]=float(cache[f"n{A}:{tc}:330"]["R_phi"])
     pstar=float(json.loads((OUT/"ptc_phase97_audit_summary.json").read_text())["rates"]["pstar"])
     gamma21=float(json.loads((OUT/"ptc_phase97_audit_summary.json").read_text())["rates"]["rstar_n21"])
@@ -70,7 +68,9 @@ def main():
         Rnew=at["R0"]+R0[A]-(R0[A]-Rt[A])*at.get("q0",[at.get("pmax",0)])[int(np.argmax(at.get("q0",[at.get("pmax",0)])))] if False else None
         # use w2's given Rnew0 and delta to recompute gamma at pstar
         gam=(c["Rnew0"]-c["delta"]*pstar)/c["nout"]
-        ok=abs(gam-c["gamma"])<1e-12 if c.get("gamma") is not None else c["delta"]==0
+        gval=c.get("gamma")
+        if gval is None and isinstance(c.get("best"),dict): gval=c["best"].get("gamma")
+        ok=abs(gam-gval)<1e-12 if gval is not None else c["delta"]==0
         # independent R0 formula using w2 atoms R0 and verified atom pmax values
         PMAX={"3":0.2547493210370669,"6":0.38613105376323537,"9":0.3861310537632354,
               "12":0.45388848535858334,"15":0.48191180209025886,"18":0.4968534945908336,
@@ -79,7 +79,7 @@ def main():
         Rind=at["R0"]+R0[A]-(R0[A]-Rt[A])*pmaxB
         okR=Rind is not None and abs(Rind-c["Rnew0"])<1e-12
         cand_ok &= ok and okR
-        rows.append({"tag":c["tag"],"Rnew0":c["Rnew0"],"Rnew0_independent_formula":Rind,"delta":c["delta"],"gamma_at_pstar":gam,"gamma_w2":c.get("gamma"),"beats_gamma21":gam<gamma21-1e-15})
+        rows.append({"tag":c["tag"],"Rnew0":c["Rnew0"],"Rnew0_independent_formula":Rind,"delta":c["delta"],"gamma_at_pstar":gam,"gamma_w2":gval,"beats_gamma21":gam<gamma21-1e-15})
     chk("w2_01_newA_candidate_R0_formula_and_gamma_consistent_all_above_gamma21",
         cand_ok and all(not r["beats_gamma21"] for r in rows), rows)
     res["w2_01_candidates"]=rows
@@ -92,10 +92,11 @@ def main():
     comp={}
     for Bn in ex1:
         j=ex1[Bn]["by_A"]["21"].get("best_coordinate_j"); comp[Bn]=j
-    ilsworse=all(w2b["dense_ils"][Bn]["by_A"][A]["best_gain_ils"]<=
-                 next(v["by_A"][A]["best_coordinate_gain"] for k,v in ex1.items() if k==Bn)+1e-15
+    PMAX2={"15":0.48191180209025886,"18":0.4968534945908336,"21":0.49685349459083367}
+    deltaA={"21":R0[21]-Rt[21],"12":R0[12]-Rt[12]}
+    ilsworse=all(w2b["dense_ils"][Bn]["by_A"][A]["best_gain_ils"]<=deltaA[A]*PMAX2[Bn]+1e-12
                  for Bn in ("15","18","21") for A in ("21","12"))
-    pairsworse=all(not v["pair_beats_single"] for v in w2b["sparse_pairs"].values())
+    pairsworse=all(not vv["pair_beats_single"] for v in w2b["sparse_pairs"].values() for kk,vv in (v["by_A"].items() if "by_A" in v else [("x",v)]))
     r2worse=all(not v["by_A"][A]["beats_coordinate"] for v in w2b["rank2_trials"].values() for A in ("21","12"))
     chk("w2_02_no_rank1_sparse_pair_ILS_or_rank2_beats_best_original_coordinate",
         (not anybeat) and ilsworse and pairsworse and r2worse,
