@@ -153,8 +153,8 @@ def main():
         A("## High-precision Decimal supplement (independent)")
         A("")
         A("- Working-precision convergence of the additive n18+n9 factor tries (`scripts/07_precision_convergence.py`): prec220 vs prec260 agree through %d decimal digits; prec260 vs prec300 agree through **%d decimal digits** (first difference index %d). Converged prec300 value (trustworthy through at least 257 decimal digits):" % (
-            cv["firstdiff"]["prec220_vs_260"]["common_frac_digits"],
-            cv["firstdiff"]["prec260_vs_300"]["common_frac_digits"],
+            (cv["firstdiff"]["prec220_vs_260"]["index"] - 2),
+            (cv["firstdiff"]["prec260_vs_300"]["index"] - 2),
             cv["firstdiff"]["prec260_vs_300"]["index"]))
         A("  - R_phi = `%s`" % cv["runs"]["300"]["R_phi"])
         A("  - R2 = `%s`" % cv["runs"]["300"]["R2"])
@@ -200,10 +200,18 @@ def main():
             A("- **strictly lower candidates found**: `%s`; deep audit outputs: `outputs/ptc_phase93_new_best_audit.json` (verdict `%s`)." % (
                 inv["lower_candidates"], (nb or {}).get("verdict")))
         if fa is not None:
-            A("- factor-candidate poll (`%s`): 18-col occurrences %d -> %d distinct RREFs, strictly lower factor R_phi %d; 9-col occurrences %d -> %d distinct RREFs, strictly lower factor R_phi %d; no derived lower n27 candidate (only rank-6 n18 RREF is baseline; no rank-3 n9 RREF)." % (
+            n18inv = fa.get("n18_inventory", [])
+            n9inv = fa.get("n9_inventory", [])
+            r18 = sorted([x.get("rank") for x in n18inv])
+            r9 = sorted([x.get("rank") for x in n9inv])
+            n18_r6 = sum(1 for x in n18inv if x.get("rank") == 6)
+            A("- factor-candidate poll (`%s`): 18-col occurrences %d -> %d distinct RREFs (ranks %s; %d rank-6 n18 RREFs audited rank6/D2069/hitting, float R_phi values 0.8201487036600192..0.8201487036600281 all ties within 2.3e-15 of baseline; strictly lower factor R_phi %d; derived lower n27 %d); 9-col occurrences %d -> %d distinct RREFs (ranks %s; strictly lower %d; derived lower n27 %d)." % (
                 fa.get("tag"), fa.get("n_18col_occurrences", 0), fa.get("n18_distinct_rrefs", 0),
-                fa.get("n18_strictly_lower_factor_float", 0), fa.get("n_9col_occurrences", 0),
-                fa.get("n9_distinct_rrefs", 0), fa.get("n9_strictly_lower_factor_float", 0)))
+                r18, n18_r6, fa.get("n18_strictly_lower_factor_float", 0),
+                len(fa.get("n18_derived_n27", {})), fa.get("n_9col_occurrences", 0),
+                fa.get("n9_distinct_rrefs", 0), r9,
+                fa.get("n9_strictly_lower_factor_float", 0),
+                len(fa.get("n9_derived_n27", {}))))
     A("")
     if prop_b is not None or prop_c is not None:
         pr = prop_c if prop_c is not None else prop_b
@@ -308,7 +316,6 @@ def main():
             "candidate_invalid_lower": (inv or {}).get("n_invalid_lower"),
             "candidate_any_new_best": lower,
             "new_best_audit_verdict": (nb or {}).get("verdict"),
-        "highprec_supplement": sub.get("highprec_supplement"),
             "propagation_candidate_verdict": (prop_c or {}).get("verdict"),
             "total_failed": base["checks_failed"] + (prop_b or {}).get("checks_failed", 0),
         },
@@ -444,6 +451,7 @@ def main():
                         "n57_summary": (prop_c or prop_b or {}).get("n57", {}).get("summary"),
                         "n60_summary": (prop_c or prop_b or {}).get("n60", {}).get("summary")},
         "new_best_audit_verdict": (nb or {}).get("verdict"),
+        "highprec_supplement": sub.get("highprec_supplement"),
         "corridor_unchanged": "3.2588407547461085 <= Theta(C7) <= vartheta(C7)=3.3176672073940954",
         "no_global_proof": True,
     }

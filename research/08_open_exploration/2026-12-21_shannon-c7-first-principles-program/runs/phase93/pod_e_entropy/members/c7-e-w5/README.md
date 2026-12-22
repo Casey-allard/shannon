@@ -1,6 +1,6 @@
 # c7-e-w5 Phase-93 independent PTC audit - **PASS**
 
-**Date:** 2026-12-22T11:56:14Z. **Role:** p93-w5. **Timeline:** tree-6be26c8968d658d3. **Pod:** pod_e_entropy.
+**Date:** 2026-12-22T12:09:59Z. **Role:** p93-w5. **Timeline:** tree-6be26c8968d658d3. **Pod:** pod_e_entropy.
 **Scope:** independent PTC audit of the n27 K27 baseline (K18 D2069 (+) n9 KORDER D47), peer-output poll (w1/w2/w3/pod-e) for any candidate/new best, and propagation audit of n48, n57, n60, n51 for a lower n27.
 **Write scope:** `runs/phase93/pod_e_entropy/members/c7-e-w5/` only.
 
@@ -14,10 +14,11 @@
 | hitting | **bad 0 / 40,353,606** nonzero words: full direct 7^9 brute (vectorized base-7 digits) **AND** full factor-outer enumeration (F7^6 x F7^3) both bad 0 |
 | R_phi (Decimal180) | **1.23911399087673914426274184135993288820436368936666614206829564647499359169266428902904371873090347634032322146689181108880061221287344795640826222399906062200307579236643454621345** |
 | R2 (Decimal180) | **0.66376492229732290138057619914217757984469497476335338874899238088768703048239967527634930868396302576676180607230223890919692263134457803544645521194075071046535959142270629126524** (> 0) |
+| exact 180-sig-digit tail (supplement) | R_phi rounds to `...643454621346`; R2 rounds to `...270629126508` (pinned brief/Phase-91 tokens end `...643454621345`/`...270629126524`; last-digit working-precision artifacts; rank/D/hitting/record verdict unchanged) |
 | direct Decimal80 full-D27 trie | matches Decimal180 additive predictions; max abs residual **0.00000000000000000000000000000000000000000000000000000000000000000000000000580416021272176050352952430536458243647849109332595788272179954489277668350222812779737649648723423991795** |
 | float64 trie | R_phi `1.2391139908767528`; additive-neutral under all 9 tested interleavings (max diff 1.268e-13); matches Decimal within float rounding |
 | record comparison | strictly lower than archived n27 = n21 D7721 (+) n6 D11 (`1.243745214509477232543404229723707019466946209262027716714898409249060606802516878102006966575917352`) by `-0.00463122363273808828066238836377413126258251989536157464660276277406701510985258907296324784501387565967677853310818891119938778712655204359173777600093937799692420763356545378655` |
-| peer poll `poll2` | 19 peer files, 1 raw matrix occurrences, 1 distinct RREFs (1 rank-9); 0 rank-9 audited; near-band 1; exact ties 0; strictly lower **0**; invalid 0 |
+| peer poll `final` | 94 peer files, 9 raw matrix occurrences, 6 distinct RREFs (6 rank-9); 5 rank-9 audited; near-band 3; exact ties 0; strictly lower **0**; invalid 0 |
 | propagation baseline audit | **PASS** - 125/125 checks; n57/n60 threshold analysis included |
 | candidate lower n27 | **none in final poll snapshot; baseline remains best** |
 | corridor | unchanged `3.2588407547461085 <= Theta(C7) <= vartheta(C7)=3.3176672073940954`; no global/all-n proof; Rphi remains the sole live positive entropy relaxation |
@@ -47,13 +48,29 @@
 - archived n27 = n21 D7721 (+) n6 D11 R_phi `1.243745214509477232543404229723707019466946209262027716714898409249060606802516878102006966575917352`; delta `-0.00463122363273808828066238836377413126258251989536157464660276277406701510985258907296324784501387565967677853310818891119938778712655204359173777600093937799692420763356545378655`; strictly lower=True; matches brief delta prefix `-0.00463122363273808828`.
 - HminusL = ln Z identity: residual < 1e-160 at Decimal180; R_full = -ln Cfull - target residual < 1e-160.
 
+## High-precision Decimal supplement (independent)
+
+- Working-precision convergence of the additive n18+n9 factor tries (`scripts/07_precision_convergence.py`): prec220 vs prec260 agree through 218 decimal digits; prec260 vs prec300 agree through **257 decimal digits** (first difference index 259). Converged prec300 value (trustworthy through at least 257 decimal digits):
+  - R_phi = `1.23911399087673914426274184135993288820436368936666614206829564647499359169266428902904371873090347634032322146689181108880061221287344795640826222399906062200307579236643454621346368408035713056644135701239402934061994506060708904505574060475687977207500390366935067614116044005876422544785050104350`
+  - R2 = `0.66376492229732290138057619914217757984469497476335338874899238088768703048239967527634930868396302576676180607230223890919692263134457803544645521194075071046535959142270629126508461058865623496039687595874943112378500912654068393529091685386173567854868066633603012205130246671338761215920312134701`
+- Direct full-D27 Decimal200 trie over all 97,243 D27 rows, independent of additivity (`scripts/06_highprec_check.py`; 221.1s): R_phi = `1.2391139908767391442627418413599328882043636893666661420682956464749935916926642890290437187309034763403232214668918110888006122128734479564082622239990606220030757923664345462134636840803571305660981`; |direct200 - additive240| = 0.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000034325701239402934061994506060708904505573992 for R_phi and 0.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040722404125056887621499087345931606470908371 for R2; agrees with the converged additive value through 195 decimal digits (|diff| about 3.4e-196 < 1e-190 check PASS).
+- Correctly rounded 180-significant-digit tokens: R_phi = `1.23911399087673914426274184135993288820436368936666614206829564647499359169266428902904371873090347634032322146689181108880061221287344795640826222399906062200307579236643454621346`; R2 = `0.66376492229732290138057619914217757984469497476335338874899238088768703048239967527634930868396302576676180607230223890919692263134457803544645521194075071046535959142270629126508`. The pinned brief/Phase-91 Decimal180 tokens (`...643454621345` / `...270629126524`) match through the first 178/177 decimals but have last-digit working-precision artifacts (R_phi last digit 5 vs correct 6; R2 last two digits 24 vs correct 08). All record comparisons and candidate classifications are unaffected (they use differences at the 1e-10..1e-170 scale and prefix matches).
+- Cross-check of peer high-precision tokens against converged value: w3 fresh decimal220_additive agrees through 214 decimal digits (first diff at index 216); AUTH27 240-digit token agrees through 224 decimals; my own prec240 additive agrees through 235 decimals. Their remaining tail digits are working-precision artifacts only.
+- Supplementary verdict: **PASS**; no effect on baseline PASS or any candidate audit.
+
 ## Peer-output poll and candidate audit
 
-- snapshot `poll2` at 2026-12-22T11:56:12Z; 19 peer files; 1 raw matrix occurrences; 1 distinct RREF matrices (1 rank-9); rank-9 fully audited: 0; skipped: 0.
-- near-band (float R_phi <= baseline + 1e-2): 1; Decimal120 classification: exact ties 0, strictly lower **0**, invalid lower 0.
-- numeric claim scan: 56 claims; minimum value `0.418965287216711`; claims below baseline-1e-9: 12; nonpositive: 0.
+- snapshot `final` at 2026-12-22T12:09:24Z; 94 peer files; 9 raw matrix occurrences; 6 distinct RREF matrices (6 rank-9); rank-9 fully audited: 5; skipped: 0.
+- near-band (float R_phi <= baseline + 1e-2): 3; Decimal120 classification: exact ties 0, strictly lower **0**, invalid lower 0.
+- numeric claim scan: 531 claims; minimum value `0.418965287216711`; claims below baseline-1e-9: 409; nonpositive: 0.
 - top distinct RREFs by audited float R_phi:
-  - `e7c7c053f9a90fe3` rank 9 D 97243 float_Rphi `1.2391139908767528` decimal_relation `None` min_reported `None` provenance 1 (baseline)
+  - `e7c7c053f9a90fe3` rank 9 D 97243 float_Rphi `1.2391139908767528` decimal_relation `None` min_reported `None` provenance 2 (baseline)
+  - `2325f20b39fe6379` rank 9 D 97243 float_Rphi `1.2576287983421794` decimal_relation `None` min_reported `None` provenance 2
+  - `bc55ab1735ae0d61` rank 9 D 97243 float_Rphi `1.2576287983421857` decimal_relation `None` min_reported `None` provenance 2
+  - `1d10e8df0e3aab95` rank 9 D 118943 float_Rphi `1.4969217500223122` decimal_relation `None` min_reported `None` provenance 1
+  - `b98675519a3dbed1` rank 9 D 143675 float_Rphi `1.874367492588454` decimal_relation `None` min_reported `None` provenance 1
+  - `b2dd17f08b578fa7` rank 9 D 154965 float_Rphi `2.2289659935004007` decimal_relation `None` min_reported `None` provenance 1
+- factor-candidate poll (`070907`): 18-col occurrences 34 -> 13 distinct RREFs (ranks [1, 3, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6]; 11 rank-6 n18 RREFs audited rank6/D2069/hitting, float R_phi values 0.8201487036600192..0.8201487036600281 all ties within 2.3e-15 of baseline; strictly lower factor R_phi 0; derived lower n27 0); 9-col occurrences 2 -> 2 distinct RREFs (ranks [1, 6]; strictly lower 0; derived lower n27 0).
 
 ## Propagation audit (`baseline` mode, checks 125/125, PASS)
 
@@ -101,7 +118,8 @@
 - factor Decimal180 cache: `outputs/ptc_phase93_factor_decimals.json`
 - candidate audit JSON: `outputs/ptc_phase93_candidates_audit.json`; inventory `outputs/ptc_phase93_candidate_inventory.json`; poll snapshot `outputs/ptc_phase93_poll_<tag>.json`
 - propagation audit JSON: `outputs/ptc_phase93_propagation_audit_baseline.json` (and `..._candidate.json` if a lower candidate was audited)
-- scripts: `scripts/audit_lib.py` (own Phase-79/90 audit library), `scripts/p93_lib.py` (pinned Phase-93 constants), `scripts/01_audit_baseline.py`, `scripts/02_poll_candidates.py`, `scripts/03_propagate.py`, `scripts/04_final_report.py`
+- high-precision supplement JSON: `outputs/ptc_phase93_highprec_check.json` (log `outputs/06_highprec_check.log`), `outputs/ptc_phase93_precision_convergence.json` (log `outputs/07_precision_convergence.log`)
+- scripts: `scripts/audit_lib.py` (own Phase-79/90 audit library), `scripts/p93_lib.py` (pinned Phase-93 constants), `scripts/01_audit_baseline.py`, `scripts/02_poll_candidates.py`, `scripts/02b_poll_factor_candidates.py`, `scripts/03_propagate.py`, `scripts/04_final_report.py`, `scripts/06_highprec_check.py`, `scripts/07_precision_convergence.py`
 
 ## Method
 
