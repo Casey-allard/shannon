@@ -1,0 +1,56 @@
+{
+  "member": "c7-e-w1",
+  "phase": 47,
+  "task": "task-209",
+  "status": "candidate",
+  "phase47_status": "Verified Witness A (D171,rank4,bad0,R2=-.09165432488816094,Rphi=+.631184166760447,RJ-.154220326134438,Rfull-.200704186986727) and B (D149,rank4,bad0,R2=-.01231490227476595,Rphi=+.6582381080606758). All66 swaps each: A best Rphi .5957880380849159 at swap(4,8),R2 .0822763164; B best Rphi .6081580460142249 at swap(4,6),R2 .0829256895; B best swap R2 -.0807071986366394 at swap(5,10),Rphi+.654710855201263. All288 edits each: A rankfail0,hitfail206,feasible82,best Rphi .631184166760 (no improvement),best R2 -.091654324888; B rankfail0,hitfail207,feasible81,best Rphi .6260088803620287 at row1 col10 0->6,D151,R2 .000929010348; best R2 -.0190055331404473 at row1 col10 0->3,D149,Rphi .648368687778258 (third negative R2). Combined swap+edit Rphi hillclimb from A/B converges to best Rphi .5871870592492541,R2 .096356606308,RJ .006419260028,Rfull-.200704186986727,D171,H-L1.176138541481809. Still above n9 Rphi .429682791149 and prior n12 Rphi .573899; no Rphi<=0/below-n9. Total wall9.42s. R2 negative remains; H-L positive; no Theta contradiction; no unconditional Theta claim.",
+  "target": "Phase 47 w1: load/verify Witness A/B rows/orders; all66 coordinate swaps + all288 single-entry edits from each, verify rank4/hitting/D-trie/R2/Rphi; hillclimb Rphi; report best rows/orders/Rphi/R2/D/coverage/timing; seek Rphi below n9 .429682791149 or<=0.",
+  "phase47_findings": [
+    "Witness A (swap6,11 of D171) verified: rank4,hitting bad0/2400,D171,Z3.241831803465,Ea4.128111492897207,HL1.176138541481809; R2=-.09165432488816094,Rphi=+.631184166760447,RJ=-.1542203261344377,Rfull=-.200704186986727. Witness B (D171 edit row4 col7 0->5) verified: rank4,bad0,D149,Z3.241831803465,Ea3.931516899691751,HL1.176138541481809; R2=-.012314902274765949,Rphi=+.6582381080606758,RJ=-.05320755704880886,Rfull=-.09618511177123912.",
+    "All66 swaps A (wall.27s,D171 invariant): best Rphi=.5957880380849159 at swap(4,8),R2=.08227631642325806,RJ?; best R2=-.09165432488816094 at swap(5,9) (same negative value), Rphi .631184166760. All66 swaps B (wall.17s,D149 invariant): best Rphi=.6081580460142249 at swap(4,6),R2=.08292568946644874; best R2=-.08070719863663944 at swap(5,10),Rphi=+.6547108552012633.",
+    "All288 single-entry edits A: rank4 failures0, hitting failures206, feasible82; best Rphi=.631184166760447 (no edit improves witness), best R2=-.09165432488816094 (no edit below witness); wall.350s. All288 edits B: rankfail0,hitfail207,feasible81; best Rphi=.6260088803620287 at row1 col10 old0->6,D151,R2=.0009290103477037626,RJ=-.0541136238474933,Rfull=-.11208266185028526; best R2=-.019005533140447284 at row1 col10 old0->3,D149,Rphi=.6483686877782575,RJ=-.06682271760611735,Rfull=-.10482346576257395 (third negative R2 witness; matches Phase46 Pod V); wall.420s.",
+    "Greedy combined swap+edit Rphi hillclimb (all66 swaps + all288 edits per step, strict improvement): A from witness step1 swap -> Rphi.595788038085,R2.082276316423,D171; step2 swap -> Rphi.5871870592492541,R2.09635660630769705,D171; stop. A from bestswap 1 swap same. B from witness step1 swap -> .608158046014,R2.082925689466,D149; step2 edit -> .595788038085,R2.082276316423,D171; step3 swap -> .5871870592492545,R2.09635660630769705,D171; stop. B from bestswap edit->swap same local state.",
+    "Best Rphi state D171 K=[[4,5,5,0,4,1,0,3,2,4,0,1],[5,3,5,4,1,6,0,3,5,2,0,5],[0,0,0,0,3,0,0,2,0,2,0,1],[0,0,0,0,0,0,3,0,0,1,2,5]]; Rphi=.5871870592492541,R2=.0963566063076971,RJ=.00641926002764448,Rfull=-.200704186986727,HL1.176138541481809,D171. B convergent state same R2/Rphi/Rfull,D171,RJ=.0035283973110686873.",
+    "Targets: best Rphi .587187 remains above n9 .429682791149 (1.367x) and prior n12 Rphi best .573899143626; no Rphi<=0 or below-n9. Best R2 remains negative -.09165432488816094 at Witness A; B edits give third negative R2 -.0190055331404473. Total script wall9.42s; both A/B all swaps/edits + four hillclimbs. No proof/global optimum; no below-n9 Rphi or Theta counterexample; no unconditional Theta claim."
+  ],
+  "proof_attempt_steps": [
+    "Verified Witness A/B rank4/hitting/D-trie/R2/Rphi values.",
+    "Evaluated all66 swaps and all288 single-entry edits from each witness with rank4+hitting filter and D-trie.",
+    "Ran combined swap+edit greedy Rphi hillclimbs from witness and best swap for each; both A/B converge to Rphi .587187 local optimum."
+  ],
+  "missing_all_n_lemma": "No Rphi below n9 or <=0 found in w1 neighborhoods; Rphi .587187 local optimum under swaps/single-entry edits; broader multi-entry/shear/SA/tabu and global crystal search open. R2 negative real; true gap H-L>0; no all-n proof; no unconditional Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "A verified R2=-.091654324888,Rphi=+.631184166760,D171,rank4,bad0; B verified R2=-.012314902275,Rphi=+.658238108061,D149,rank4,bad0.",
+    "All66 swaps each; all288 edits each: A feasible82,B feasible81; B edit bestR2 -.019005533140; best Rphi local .587187059249 from both witnesses.",
+    "No Rphi<=0; best Rphi .587187 > n9 .429682791149 and > prior n12 .573899; H-L1.176138541482>0."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase47/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase46.md",
+    "submission.json",
+    "submission_phase46.json",
+    "scripts/n12_rphi_opt.py",
+    "scripts/trie21.py",
+    "scripts/phi_collision.py",
+    "scripts/entropy_lib.py",
+    "outputs/n12_rphi_opt.json"
+  ],
+  "claims": [
+    {
+      "text": "Witness A D171 rank4,bad0,R2=-.09165432488816094,Rphi=+.631184166760447; Witness B D149 rank4,bad0,R2=-.012314902274765949,Rphi=+.6582381080606758",
+      "status": "exact verification",
+      "evidence": "scripts/n12_rphi_opt.py; outputs/n12_rphi_opt.json; README.md section 0"
+    },
+    {
+      "text": "All66 swaps each: A best Rphi .5957880380849159 at swap(4,8); B best Rphi .6081580460142249 at swap(4,6),best R2 -.08070719863663944 at swap(5,10). All288 edits each feasible A82/B81: B best Rphi .6260088803620287 and best R2 -.0190055331404473; A no edit improvement",
+      "status": "complete first-neighborhood scans",
+      "evidence": "outputs/n12_rphi_opt.json"
+    },
+    {
+      "text": "Combined swap+edit Rphi hillclimb converges to .5871870592492541,R2 .096356606308,D171; above n9 .429682791149 and prior n12 .573899; no Rphi<=0/below-n9; R2 negative remains; H-L>0; no Theta contradiction/no unconditional Theta claim",
+      "status": "numeric local search + open proof",
+      "evidence": "outputs/n12_rphi_opt.json; README.md sections 0,2,3"
+    }
+  ]
+}

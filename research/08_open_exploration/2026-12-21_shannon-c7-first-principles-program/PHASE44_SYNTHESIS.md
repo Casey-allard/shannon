@@ -40,5 +40,6 @@ It is **not** a Θ counterexample: R2 `.040429` is still far above
   rank/MI formulas remain valid; only the claim that literal products
   are global minimizers/lower bounds is refuted.
 
-No all-n proof; no KKT/block-factorization theorem.  n9 remains the
-tightest tested entropy point.
+No all-n proof; no KKT/block-factorization theorem.  At this point n9 was
+the tightest tested R2 point (for R_phi the smaller tested values are
+n3 .15249 and n6 .29685).

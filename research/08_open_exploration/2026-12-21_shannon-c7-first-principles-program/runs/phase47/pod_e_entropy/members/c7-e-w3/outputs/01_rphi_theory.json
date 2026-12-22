@@ -1,0 +1,193 @@
+{
+ "phi_properties": {
+  "phi_1_minus7": 1.9459101490553132,
+  "phi_1": 0.0,
+  "phi_half": 0.6931471805599453,
+  "min_phi_plus_lnC": -2.220446049250313e-16,
+  "max_phi": 1.9459101490553132,
+  "concave_numeric": false,
+  "second_diff_minmax": [
+   -0.014510371871145011,
+   0.005559437192586891
+  ],
+  "samples": [
+   [
+    0.14285714285714285,
+    1.9459101490553132,
+    1.9459101490553135
+   ],
+   [
+    0.2,
+    1.6094379124341005,
+    1.6094379124341003
+   ],
+   [
+    0.25,
+    1.3862943611198906,
+    1.3862943611198906
+   ],
+   [
+    0.3,
+    1.253510916211658,
+    1.2039728043259361
+   ],
+   [
+    0.4,
+    0.9801322104392085,
+    0.916290731874155
+   ],
+   [
+    0.5,
+    0.6931471805599453,
+    0.6931471805599453
+   ],
+   [
+    0.6,
+    0.5895144857350482,
+    0.5108256237659907
+   ],
+   [
+    0.7,
+    0.47706556051016147,
+    0.35667494393873245
+   ],
+   [
+    0.8,
+    0.3521268061190676,
+    0.2231435513142097
+   ],
+   [
+    0.9,
+    0.20663931388498347,
+    0.10536051565782628
+   ],
+   [
+    1.0,
+    0.0,
+    -0.0
+   ]
+  ]
+ },
+ "witnessA": {
+  "K": [
+   [
+    4,
+    5,
+    0,
+    5,
+    2,
+    1,
+    0,
+    3,
+    4,
+    4,
+    0,
+    1
+   ],
+   [
+    5,
+    3,
+    4,
+    5,
+    5,
+    6,
+    0,
+    3,
+    1,
+    2,
+    0,
+    5
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    3,
+    2,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    1,
+    2,
+    5
+   ]
+  ],
+  "rank": 4,
+  "hitting_bad": 0,
+  "D": 171,
+  "values": {
+   "R2": -0.091654324888,
+   "Rphi": 0.63118416676,
+   "RJ": -0.154220326134,
+   "Rfull": -0.200704186987,
+   "C_full": 0.10750839906863438,
+   "target": 2.4308904905821866,
+   "Ea": 4.128111492897207,
+   "D": 171,
+   "EC": [
+    0.6101086594,
+    0.7361833503,
+    0.5564825088,
+    0.8770687792,
+    0.858232831,
+    0.8217535129,
+    0.8149842846,
+    0.8144800151,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "Rphi_minus_R2": 0.722838491648,
+  "sum_Ephi": 3.062074657342187,
+  "sum_EneglnC": 2.3392361656941865
+ },
+ "witnessB": {
+  "values": {
+   "R2": -0.012314902275,
+   "Rphi": 0.658238108061,
+   "RJ": -0.053207557049,
+   "Rfull": -0.096185111771,
+   "C_full": 0.1087244940081951,
+   "target": 2.315123286148564,
+   "Ea": 3.9315168996917507,
+   "D": 149,
+   "EC": [
+    0.6190995911,
+    0.7553591421,
+    0.5685254426,
+    0.8966021625,
+    0.8077908702,
+    0.7459630713,
+    0.7250743093,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "Rphi_minus_R2": 0.670553010336
+ },
+ "theory": {
+  "formula": "phi(C)=min Shannon entropy H(q) over distributions q on <=7 symbols with collision C=sum q_i^2; equivalently min over m=1..7,k=1..m-1,C>=1/m of H of two-level q with k entries b=a+Delta and m-k entries a, a=1/m-k*Delta/m, b=a+Delta, Delta=sqrt(((C-1/m)m)/(k(m-k))). phi(1)=0,phi(1/7)=ln7; phi(C)>=-ln C (Renyi H2<=H), phi>=0,phi<=ln7. Numeric 201-point grid confirms phi>=-lnC; second differences have both signs (min-.01451,max+.00556) so phi is NOT concave or convex globally (correct earlier loose 'phi concave' wording). Rphi=sum_i Ephi(C_i)-target; R2=sum_i E[-lnC_i]-target; difference Rphi-R2=sum_i E[phi(C_i)+lnC_i]>=0 (target/order same); Rphi>=R2>=RJ.",
+  "order_dependence": "Coordinate permutations preserve D/Z/weights/target/C_full/R_full/H-L but change prefix conditional C_i; both R2 and Rphi are order-dependent, Rphi weights intermediate collisions more heavily via phi(C)>-ln C. Witness A (swap6<->11 from D171) moved a coordinate/order so that R2=-.091654 (negative) while Rphi=.631184; Rphi-R2=.722838 = extra phi penalty. Witness B difference .670553. Negative R2 arises when sum E[-lnC_i]<target (many deterministic/high-collision prefixes) plus order; Rphi adds nonnegative penalty on non-extreme C so can remain positive; this is mechanism, not proof of positivity.",
+  "positivity": "No general positive lower bound for Rphi: Rphi=sum Ephi(C_i)-target, phi>=0, target>0; if enough C_i are near1 (deterministic levels, phi=0) or near1/7 (phi=ln7 but high collisions), sum Ephi could in principle be <=target. Trivial lower bound Rphi>=-target; known inequalities Rphi>=R2>=RJ, Rphi<=H-L. n12 witness A sum Ephi=2.894..., target~?; to get Rphi<=0 would need reduce sum Ephi by .631 or increase target (target invariant under permutations, changes under edits). No positivity theorem; all tested Rphi positive; n9 min .429682791149 remains lowest; n12 witnesses .631/.658 and prior n12 .573899 above n9. Rphi might be more robust because phi penalizes intermediate collisions, but no proof/resistance to edits; structural mechanism to lower Rphi: maximize deterministic tail/minimize intermediate conditional collision profile while keeping target; min separating prefix for D171=6 suggests at most6 trailing deterministic levels, leaving first6 phi contributions; no lower bound on those shown. No obstruction/negative found in this theory member; no Theta claim."
+ }
+}

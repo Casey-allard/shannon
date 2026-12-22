@@ -1,0 +1,51 @@
+{
+  "member": "c7-e-w3",
+  "role": "Phase 47: R_phi formula/properties, order dependence vs R2, negative-R2 witness mechanism, positivity/lower-bound theory",
+  "status": "partial",
+  "candidate_name": "phi(C)=min Shannon entropy over distributions with collision C; 0<=phi<=ln7,phi(1)=0,phi(1/7)=ln7,phi>=-lnC; phi NOT concave (201-grid second diffs both signs min-.01451,max+.00556; earlier 'phi concave' retracted). Rphi=sum Ephi(C_i)-target, R2=sum E[-lnC_i]-target => Rphi-R2=sum E[phi(C_i)+lnC_i]>=0; Rphi>=R2>=RJ; Rphi>=-target; Rphi<=H-L. Witness A rank4,0bad,D171,target2.430890490582,Cfull.107508399069,EC=[.6101,.7362,.5565,.8771,.8582,.8218,.8150,.8145,1,1,1,1]: sumE[-lnC]=2.339236<target=>R2=-.091654; sumEphi=3.062075=>Rphi=.631184; penalty.722838. Witness B D149,target2.315123286149,Cfull.108724494008,EC tail5 deterministic: sumE[-lnC]=2.302808<target=>R2=-.012315; sumEphi=2.973361=>Rphi=.658238; penalty.670553. No general positivity/lower-bound proof: Rphi<=0 requires R2<=0 and sumEphi<=target; deterministic tail lowers sumEphi, target invariant under permutations/changes under edits; no obstruction/negative found. Witness Rphi .631/.658 above n9 .429682791149 and prior n12 .573899. No new Rphi search/evaluation in this theory member (w1/w2/w4); no Theta claim.",
+  "definition": "n12 or n9; phi(C)=min H(q) over q on <=7 symbols with sum q_i^2=C; explicit two-level parameterization over m=1..7,k=1..m-1,C>=1/m. R2=sum E[-ln C_i]-target; Rphi=sum E[phi(C_i)]-target; RJ=sum -ln(E C_i)-target; Rfull=-ln C_full-target; target=E[a]ln(1/u1); H-L=H(p)-nlnθ. Witness A K rows from phase47 brief (swap6<->11 D171); Witness B D171 row4 col7 0->5. u1=.5549581320873712,theta=3.3176672073940954. Natural logs. No Theta claim; EOH out of scope.",
+  "laws": [
+    "phi formula/properties: phi(C)=min Shannon entropy H(q) over distributions on <=7 symbols with collision C=sum q_i^2; equivalent min over m=1..7,k=1..m-1,C>=1/m of two-level q (k entries b=a+Delta, m-k entries a, a=1/m-k*Delta/m, b=a+Delta, Delta=sqrt((C-1/m)m/(k(m-k)))) entropy. Endpoints phi(1)=0,phi(1/7)=ln7; 0<=phi<=ln7; phi(C)>=-lnC (Renyi H2<=H); numeric grid min(phi+lnC)~-2.2e-16. Second differences on201 grid range -.014510 to +.005559: phi is NOT concave or convex globally; correct earlier loose 'phi concave' claims. Sample C=.3 phi1.253511 vsH2 1.203973; .5 both.693147; .8 .352127 vs.223144.",
+    "Inequalities/order: Rphi=sum Ephi(C_i)-target, R2=sum E[-lnC_i]-target => Rphi-R2=sum E[phi(C_i)+lnC_i]>=0; Rphi>=R2>=RJ; Rphi<=H-L; trivial Rphi>=-target. Coordinate permutations preserve D/Z/weights/Ea/target/Cfull/Rfull/H-L/rank/hitting but change prefix conditional C_i; both R2 and Rphi order-dependent; no rearrangement/exchange theorem, no sharp order-independent lower bound. Edits change D,target,Cfull,Ea.",
+    "Witness A verified rank4/0bad2400/D171; Phase46 stats target2.430890490582,Cfull.1075083990686,Ea4.128111492897,Rfull-.200704186987,RJ-.154220326134,R2-.091654324888,Rphi+.631184166760; EC=[.6101086594,.7361833503,.5564825088,.8770687792,.8582328310,.8217535129,.8149842846,.8144800151,1,1,1,1]. SumE[-lnC]=2.339236165694<target => negative R2; sumEphi=3.062074657342 => positive Rphi; penalty .722838491648.",
+    "Witness B D149: target2.315123286149,Cfull.108724494008,Ea3.931516899692,Rfull-.096185111771,RJ-.053207557049,R2-.012314902275,Rphi+.658238108061; EC=[.6190995911,.7553591421,.5685254426,.8966021625,.8077908702,.7459630713,.7250743093,1,1,1,1,1]. SumE[-lnC]=2.302808383873<target=>R2 negative; sumEphi=2.973361394209=>Rphi positive; penalty .670553010336. Mechanism: deterministic tail C=1 last4/5 plus early intermediate collisions lower sumE[-lnC] below target => R2 negative; phi(C)>=-lnC charges extra at intermediate C so sumEphi stays above target and Rphi positive.",
+    "Positivity/lower bound: no general proof Rphi>0. Rphi<=0 requires R2<0 (already possible n12) and sumEphi<=target; phi>=0 gives only Rphi>=-target (~-2.3), upper H-L. Deterministic levels phi=0 lower sumEphi; D171 min separating prefix6 suggests at most6 trailing deterministic levels, first6 still contribute; no explicit lower bound on first6 Ephi or upper target; no structural obstruction found. n9 Rphi min .429682791149 remains lowest tested; Witness A .631184,B .658238,prior n12 .573899 all above n9. No new best/negative in this theory member; Rphi search w1/w2/w4; no Theta(C7) claim; corridor unchanged."
+  ],
+  "calibration": [
+    {
+      "test": "phi grid properties and D171 witness A invariant verification",
+      "result": "phi(1/7)=ln7,phi(1)=0,min(phi+lnC)~-2.2e-16,second diff min/max-.01451/.00556 not concave; witness A rank4,bad0/2400,D171; target/Cfull/EC values; penalties .722838(A),.670553(B)",
+      "artifact": "scripts/01_rphi_theory.py; outputs/01_rphi_theory.json; outputs/01_run.log"
+    }
+  ],
+  "blocker": "No Rphi search/evaluation in this theory member (w1/w2/w4); no new Rphi best/negative. Theory: phi>=-lnC but not concave; Rphi-R2>=0; negative R2 witnesses A/B from deterministic tail/target; Rphi remains positive but no positivity theorem/lower bound near n9; Rphi<=0 requires sumEphi<=target, deterministic tails lower it, no obstruction or counterexample found. Witness Rphi .631/.658 above n9 .429682791149 and prior n12 .573899. No Theta(C7) claim; corridor unchanged.",
+  "artifacts": [
+    "README.md",
+    "submission.json",
+    "scripts/01_rphi_theory.py",
+    "outputs/01_rphi_theory.json",
+    "outputs/01_run.log"
+  ],
+  "claims": [
+    {
+      "text": "phi(C)=min entropy with collision C; 0<=phi<=ln7,phi>= -lnC, endpoints; phi NOT concave (second diffs both signs), correcting prior loose concavity",
+      "status": "exact formulation+grid check",
+      "evidence": "outputs/01_rphi_theory.json"
+    },
+    {
+      "text": "Rphi-R2=sum E[phi+lnC]>=0; Rphi>=R2>=RJ; Rphi>=-target; Rphi<=H-L; both R2/Rphi order-dependent with no rearrangement/sharp lower bound",
+      "status": "proof+theory",
+      "evidence": "README Sec1-3"
+    },
+    {
+      "text": "Witness A D171 rank4,bad0,target2.430890490582,Cfull.107508399069,EC tail4: sumE[-lnC]2.339236<target => R2-.091654; sumEphi3.062075=>Rphi+.631184; penalty.722838. Witness B D149: sumE[-lnC]2.302808<target=>R2-.012315; sumEphi2.973361=>Rphi+.658238; penalty.670553",
+      "status": "exact Phase46 values+verify",
+      "evidence": "outputs/01_rphi_theory.json; README Sec2"
+    },
+    {
+      "text": "No positivity/lower-bound proof; Rphi<=0 needs sumEphi<=target; deterministic tail lowers sumEphi; no obstruction/counterexample; witnesses above n9 .429682791149/prior n12 .573899; Rphi search open w1/w2/w4",
+      "status": "theory/open",
+      "evidence": "README Sec3; blocker"
+    }
+  ]
+}

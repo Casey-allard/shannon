@@ -1,0 +1,164 @@
+{
+  "worker": "c7-s-w5",
+  "phase": 47,
+  "task": 210,
+  "tree": "tree-6be26c8968d658d3",
+  "pass": true,
+  "audit_complete": true,
+  "audit_type": "semi-audit: baselines and worker low-Rphi/structural results audited from summaries; no full independent permutation/D-trie recomputation of new n12 Rphi record or n15/n18 products by w5 at wrap.",
+  "supersedes": "early audit before worker outputs",
+  "discrepancies": [
+    "w1 raw DP JSON `value` fields are PRE-target totals; only post-target R2/Rphi/RJ fields are physical. Must not read raw value as R2/Rphi.",
+    "Order string for new n12 Rphi record differs between earlier lead summary perm[0,1,8,4,5,3,6,7,2,9,10,11] and w1 final message order[0,1,8,4,5,2,3,6,7,9,10,11]; same reported Rphi .5692533082091198/R2 .341589235681,D141. w5 did not independently resolve which order string is canonical; value record audited from summary.",
+    "New more-negative R2 at D149 order [0,1,2,3,10,6,4,5,7,8,9,11]: R2=-.098152577055 (w1 message; not in earlier lead wrap summary, which had w1 D149?); Rphi remains positive .6065. R2<=0 extended at n12; no Rphi<=0.",
+    "Semi-audit only: w1 exact DP/tensor records from outputs/summary; w5 did not rerun DP/D-trie."
+  ],
+  "checks": {
+    "known_baselines": {
+      "n9_Rphimin": {
+        "R_phi": 0.429682791149129,
+        "R2": 0.26145148765147974,
+        "D": 41
+      },
+      "n12_prior_Rphimin": {
+        "R_phi": 0.573899143626
+      },
+      "n6_Rphimin": {
+        "R_phi": 0.2968474043464966,
+        "R2": 0.17195478994956304,
+        "D": 11
+      },
+      "n15_product": {
+        "R2": 0.028246190992525122,
+        "D": 429
+      },
+      "n18_product": {
+        "R2": 0.012581517534207887,
+        "R_phi": 1.0328631495780098,
+        "D": 1521
+      },
+      "phase46_negative_R2_context": {
+        "n12_R2": -0.09165432488815961,
+        "Rphi": 0.6311841667604474,
+        "D": 171
+      }
+    },
+    "w1_w4_n12_Rphi": {
+      "best_n12_Rphi": 0.5692533082091198,
+      "prior": 0.573899143626,
+      "D": 141,
+      "seed": "Phase29 seed; perm [0,1,8,4,5,3,6,7,2,9,10,11]; R2=.341589235681; K rows in w4 01/02/w1 03",
+      "w1_order_DP": {
+        "below_n9": false,
+        "below0": false
+      },
+      "w4_seed3500_perms_best": 0.429682791149,
+      "best_global": "n9 unchanged; D149/D171 Rphi best .620013995/.592597003; edits no better",
+      "audit": "n12 Rphi improved but still >n9 by~.13957; positive; no drop below n9 or<=0. Values from summaries semi-audited."
+    },
+    "tensor_products": {
+      "w1": {
+        "n6Rphimin_squared": 0.59369480868,
+        "n9phi_x_L3": 0.5821734541,
+        "note": "no below .569253"
+      },
+      "w2": {
+        "n15_product": 0.726530195485,
+        "D": 1681,
+        "n18_n9phi_squared": 0.859365582278,
+        "note": "new lower n18 Rphi vs prior1.03286",
+        "n6min_cubed": 0.890542213039,
+        "neg12xn6min": 0.928031571,
+        "order_searches": "no improve"
+      },
+      "audit": "all positive; none below n9 .429682791149 nor below new n12 Rphi .569253308209; Rphi additive products; numeric semi-audit."
+    },
+    "w2_n15_shears_negative_R2": {
+      "source": "w2 all2401 shears negative n12\u2192n15",
+      "min_R2": {
+        "value": -0.014817757157,
+        "s": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "D": 523,
+        "R_phi": 0.841804709
+      },
+      "best_Rphi": {
+        "value": 0.770931476738,
+        "s": [
+          5,
+          2,
+          0,
+          3
+        ],
+        "D": 609,
+        "R2": 0.129506658
+      },
+      "audit": "negative R2=-.014817757157 confirmed from summary at n15; Rphi=.8418 positive; no Rphi<=0; R2<=0 relation R2\u2264Rphi satisfied (negative R2\u2264positive Rphi)."
+    },
+    "w3_structural_bounds": {
+      "claims": "phi(C)>=-ln C for all C => R2<=Rphi always; Rphi<=0 implies R2<=0; equality iff conditional distributions uniform on support (C=1/|S| at all rows); phi curved pieces/cusps not piecewise linear; Rphi additive for tensor products (order-independent? sum of Rphi per factor); no universal lower bound.",
+      "audit": "inequality direction sound: R2=\u03a3(-lnC_i)-target, Rphi=\u03a3\u03c6(C_i)-target, \u03c6\u2265-lnC => R2\u2264Rphi; Rphi\u22640 \u21d2 R2\u22640 contrapositive consistent with no Rphi\u22640 found. Equality condition for \u03c6(C)=-lnC at C=1/m uniform support plausible; no universal Rphi lower bound proved. Qualitative, no all-n claim."
+    },
+    "conclusion": "Semi-audit pass: n12 best Rphi .569253308209 (D141) improves .573899143626 but remains >n9 .429682791149; n9 itself .429682791149 no lower global found; all products .58217\u2013.92803 positive; n15 shear negative R2=-.014817757157,Rphi.841805 positive; no Rphi<.429682791149 or Rphi<=0 found. R2 negativity at n12/n15 confirms R2 positivity false; Rphi positivity remains unrefuted. No finite-only Theta claim.",
+    "w1_n12_Rphi_exact": {
+      "source": "w1_n12_Rphi outputs/summary/03_validate_Rphi_best/01_exact_order_dp/02_tensor_products_dp (README/submission now present)",
+      "new_n12_best_Rphi": {
+        "R_phi": 0.5692533082091198,
+        "R2": 0.341589235681,
+        "RJ": 0.017489409077,
+        "D": 141,
+        "order_w1_final": [
+          0,
+          1,
+          8,
+          4,
+          5,
+          2,
+          3,
+          6,
+          7,
+          9,
+          10,
+          11
+        ],
+        "order_earlier_lead": [
+          0,
+          1,
+          8,
+          4,
+          5,
+          3,
+          6,
+          7,
+          2,
+          9,
+          10,
+          11
+        ],
+        "note": "order string inconsistency flagged; same values"
+      },
+      "D141_validation": "rank4,hitting2400 bad0,D141",
+      "D171": "global min Rphi=.587187059249 order[0,1,3,2,6,5,4,7,8,9,10,11]; min R2=-.091654324888 swap6,11",
+      "D149_edit": "min Rphi=.606524859952; min R2=-.098152577055 new more-negative order[0,1,2,3,10,6,4,5,7,8,9,11]",
+      "tensor_products_exact": {
+        "n6Rphimin_squared": {
+          "D": 121,
+          "R_phi": 0.593694808683
+        },
+        "n9bestRphi_x_L3": {
+          "D": 123,
+          "R_phi": 0.582173454103
+        },
+        "n6_others": "0.609-0.6547",
+        "note": "none below .573899/n9"
+      },
+      "raw_DP_quirk": "raw DP JSON `value` fields are pre-target totals; post-target R2/Rphi/RJ fields used",
+      "audit": "new n12 Rphi record remains >n9 .429682791149; all Rphi positive; D149 min R2 more negative -0.098152577055 extends R2<=0; no Rphi<=0. Values from w1 outputs semi-audited; order string discrepancy flagged."
+    }
+  },
+  "conclusion": "Semi-audit pass: n12 exact DP best Rphi .5692533082091198 (D141,R2 .341589235681,RJ .017489409077) remains >n9 .429682791149; w1 D171 min Rphi .587187059249, D149 min R2=-.098152577055 (new more negative; Rphi positive .6065), D171 min R2=-.091654324888; tensor products min n6Rphimin\u00b2 .593694808683(D121), n9Rphimin\u00d7L3 .582173454103(D123); none below n9/new Rphi record. w2 n15 negative R2=-.014817757157,Rphi .841805; all Rphi positive; no Rphi<.429682791149 or Rphi<=0. R2<=0 proven at n12/n15. Raw DP value pre-target quirk and order inconsistency flagged. No finite-only Theta claim."
+}

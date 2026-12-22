@@ -1,0 +1,25 @@
+# c7-v-w2 — Phase 47 audit: Rφ optimization best .587187059249 (D171 local opt) still above n9 .429682791149; NO Rφ≤0/no below n9/no Rφ counterexample; R2 negatives extended; Rφ positive; no Θ
+
+**Worker:** c7-v-w2 (Pod V, lead c7-pod-v; task-211; tree-6be26c8968d658d3). **Status:** FINAL. Audited Pod E phase47 w1–w5 outputs/READMEs/report; Pod A absent.
+
+## Bottom line
+**No complete proof/counterexample for Θ(C7); corridor unchanged `3.2588407547461085≤Θ≤θ=3.3176672073940954`; no unconditional Θ.** **No Rφ≤0 and no Rφ below n9 `.429682791149` in any tested state; no counterexample to Rφ positivity.** Best Rφ `.587187059249` remains above n9 (1.367×) and above prior n12 Rφ `.573899143626`. R2 positivity already refuted at n12; R2 negatives extended but Rφ stays positive everywhere. Rφ is now the sole live positive relaxation; its positivity is not proved uniformly.
+
+**Witnesses verified (w1/w2/w3/w4/w5; independent phase46 audit):** A swap(6,11) D171 K [[4,5,0,5,2,1,0,3,4,4,0,1],[5,3,4,5,5,6,0,3,1,2,0,5],[0,0,0,0,0,0,0,2,3,2,0,1],[0,0,0,0,0,0,3,0,0,1,2,5]] rank4,hitting2400 bad0,D171,R2 `−.091654324888160`,Rφ `+.631184166760444`,RJ `−.154220326134438`,Rfull `−.200704186986727`. B edit D171 row3 col7 0→5 K [[4,5,0,5,2,1,1,3,4,4,0,0],[5,3,4,5,5,6,5,3,1,2,0,0],[0,0,0,0,0,0,1,2,3,2,0,0],[0,0,0,0,0,0,5,5,0,1,2,3]] rank4,hitting2400 bad0,D149,R2 `−.012314902274765`,Rφ `+.658238108060677`,RJ `−.053207557048809`,Rfull `−.096185111771239`. H−L `1.176138541482>0`; Rφ positive.
+
+**Best Rφ:** `.5871870592492541` (w1 combined swap+edit hill), `.5871870592492545` (w2), independent w5 `.5871870592492598`; w4 φ-grid `.5871870577846123` low ~1.5e−9. D171 local optimum K [[4,5,5,0,4,1,0,3,2,4,0,1],[5,3,5,4,1,6,0,3,5,2,0,5],[0,0,0,0,3,0,0,2,0,2,0,1],[0,0,0,0,0,0,3,0,0,1,2,5]]; R2 `.096356606308`,RJ `.006419260028`,Rfull `−.200704186987`. w2 also A order [0,1,3,2,8,5,6,7,4,9,10,11] same value. **Still above n9 `.429682791149` (1.367×) and prior n12 Rφ `.573899143626`; no Rφ≤0/no below n9.**
+
+**All66 swaps / all288 edits each:** A swaps D171 invariant, best Rφ `.595788038085` at swap(4,8),order[0,1,2,3,8,5,6,7,4,9,10,11],R2 `.082276316423`. B swaps D149 invariant,best Rφ `.608158046014` at swap(4,6),order[0,1,2,3,6,5,4,7,8,9,10,11],R2 `.082925689466`; B best swap R2 **−.080707198636639** at swap(5,10),Rφ `+.654710855201` (another negative R2). A edits: rankfail0,206 hitfail,82 feasible,no Rφ improvement,best `.631184166760`; B edits: rankfail0,207 hitfail,81 feasible,best Rφ `.626008880362` at row1 col10 0→6,D151,R2 `.000929010348`; best R2 `−.0190055331404473` at row1 col10 0→3,D149,Rφ `+.648368687778` (third negative R2). w1/w2/w4/w5 agree; w4 φ-grid Rφ values systematically low ~1e−8 (prefer w1/w2/w5 analytic).
+
+**Coverage:** w1 9.42s both witnesses verification+all66 swaps+all288 edits each+4 combined hillclimbs; w2 386 unique subspaces+198 permuted orders~14.6s, SA A `.592597`; w4 hill2iters,SA A `.602677921`/B `.6065248586`; w1 lacks multi-entry edits/shears/long SA/restarts beyond best-swap; w4 partial; all local/finite; no global optimum proof; no Rφ≤0/below n9/no Θ.
+
+**w3 theory:** φ(C)=min Shannon entropy over ≤7-outcome distributions with collision C; φ(1)=0,φ(1/7)=ln7,0≤φ≤ln7,φ≥−lnC; numerically not globally concave/convex (second diffs both signs); Rφ−R2=ΣE[φ+lnC]≥0 ⇒ Rφ≥R2≥RJ; negative-R2 A/B still Rφ positive; no proof Rφ positive uniformly/no sharp lower near n9/no obstruction; no Θ.
+
+**w5 report exists PASS5 — root docs wrong:** outputs/ptc_phase47_report.txt/json exists mtime21:28:44 (before root21:29:06), status PASS, five checks witnesses.A, witnesses.B, search.A_swaps_edits_hc, search.B_swaps_edits_hc, search.A_B_overall; independently confirms best Rφ `.5871870592492598`. w5 README/submission pending at root, but report exists. **ROSTER/POD_REPORT/PHASE47_RESULTS falsely say w5 MISSING/no output/no audit at final—fix.** w4 φ-grid values low ~1e−8 (A base .631184163588 vs .631184166760;B .658238102603 vs .658238108061; best .5871870577846 vs .5871870592493; etc); prefer analytic, no conclusion change. Root otherwise honest no Rφ≤0/below n9/no Θ counterexample/no complete Θ proof; R2 negatives allowed; true H−L positive; Rφ sole live positive relaxation; conditional only; no unconditional Θ; α(C7⁴)=108 never upper.
+
+## Receipts
+`scripts/make_submission_p47.py`→`submission.json` (10 entries: VALID×1, VALID_FRAGMENT×7, CONDITIONAL×1, PRIOR_ART×1; 6 doc issues); carried scripts. `outputs/phase47_poll.log`, `outputs/pod_e_snapshot_final.json`.
+
+
+## Lead-reported newer results (post-snapshot)
+Lead reports newer Phase47 w5 results after this snapshot: NEW n12 Rphi best `.5692533082091198` at D141, positive and still ABOVE n9 `.429682791149` (below prior `.573899143626`); NEW negative R2 `−.098152577` at D149. Not independently re-audited in this snapshot; no Rphi≤0, no Rphi below n9, no Θ counterexample; R2 negativity already refuted; Rphi remains positive/sole live positive relaxation; no complete Θ proof/no all-n.
