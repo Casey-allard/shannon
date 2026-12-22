@@ -1,0 +1,13 @@
+# POD E REPORT — Phase 40 (goal round 39): local optimization of verified general n21 G=[I7|C14]; small local gains only (R2 1.082→.9172, Rphi1.5946→1.5649), still far above n9/n21 direct minima; no drop toward n9 or ≤0
+
+**Phase 40 · task-188 · timeline tree-6be26c8968d658d3.** Roster unchanged 6. Corridor unchanged. No unconditional Theta bound; EOH out of scope.
+
+**Seed G verified:** G=[I7|C14] (runs/phase39/pod_s_spectral/lead/outputs/w1_new_G.json) rank7;0 uncovered/78124 bad systematic vectors, all823542 hit; MITM D=9533,E[a]=8.334282935661,target4.907747566648,C_full=.018688330383,R2 1.082317860029,Rphi1.594580738673,R_J.786685063193,R_full−.927891573025,H−L2.058242447593. w2/w3/w4/w5 verify.
+
+**w2 12-plane local search:** seed+8 of94 hitting-feasible single-entry C edits (196 attempted)+2 random column permutations+1 of40 generator replacements hitting; D9277–9567; per eval~1–1.6s. **Best colperm_0: D9533,R2 .917220074911179,Rphi1.5648695686282537** (improves seed R2 .1651,Rphi .0297). Still far above n21 direct minima .050201623218/1.011856245252 and n9 .006290758767/.429682791149. No ≤0/below; coverage12 planes only; no full SA/tabu/multi-entry/restart; no cert.
+
+**w4 partial:** 9 random multi-entry C14 edit trials,3 hitting+original evaluated; no R2 drop; best Rphi edit_t9=1.584913430889 tiny improvement vs1.594580738673; far above; no≤0; SA/tabu/perms/shears/generator not completed; coverage9 trials/4 evals.
+
+**w3 theory:** bad universe D^7\{0},D={0,±1,±2},78124; first7 I cover745418/823542; hitting iff14 C cols cover all78124; verified0. Multiplicity hist{1:1678,2:7528,3:15696,4:19488,5:16700,6:10030,7:4658,8:1662,9:542,10:124,11:16,12:2}; min1 max12 mean4.32228⇒1678 vectors covered exactly once→fragile. Why high R2:D9533 vs random~12700/direct3993–4563; R_J positive no negative-Jensen; low-R2 n9 relies shared line/deterministic tails/D39/negative R_J; generic dense C no structured tails; lowering needs structured tails/smaller D/reduce positive R_J; no obstruction proof. MITM dim14 split10+11 59049+177147,D9533.
+
+**Audit:** w2/w3/w4 docs present; w5 report PASS2/2 exists (general_G.rank_hitting_Dtrie; audit.phase40_inventory), docs pending; **w1 NO README/submission/output at final**. Missing full SA/tabu/multi-entry/restart/shear/perm sweep; only12 w2 planes+4 w4 evals; no drop toward n9/≤0; no proof local/global optimum; no all-n proof; no R2/Rphi counterexample. No invalid support-E L; R_J/R_full already refuted; H−L positive; no H−L/TRMI refutation. If uniform R2≥cn or Rphi≥cn proved ⇒ H−L≥cn ⇒ TRMI(c/lnθ)>0 ⇒ conditional Θ<θ via Phase-7. Global cert unchanged K1 n=2 .092765173 gap .000491897 (.52746%); p*/n2 s<1/n4 global OPEN. Corridor unchanged; EOH out of scope.

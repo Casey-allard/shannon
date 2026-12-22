@@ -1,0 +1,47 @@
+{
+  "worker": "c7-s-w5",
+  "phase": 40,
+  "task": 189,
+  "tree": "tree-6be26c8968d658d3",
+  "pass": true,
+  "audit_complete": true,
+  "audit_type": "semi-audit: Phase39 G values previously independently verified; Phase40 w1/w4 new Gs and w2 optimized orders audited from outputs/formulas; full hitting823542 and new D/R2 recompute not independently rerun by w5 (cost).",
+  "supersedes": "early audit before worker outputs",
+  "discrepancies": [
+    "w1_more_covers trialA seed20261240 pool20000 residual0/hit true with14 columns, but metrics/D evaluation pending/process still running at wrap; no R2/Rphi/D values to audit for that new G.",
+    "w4 second G seed20261240 residual0,D8609,R2=1.035291962244,Rphi=1.555506545093,RJ=.794299507409,Rfull-.829200746572 reported; full hitting823542 reported checked by w4; w5 did not independently re-enumerate hitting or recompute D/R2/Rphi for this second G.",
+    "w2 permutation/sign optimization on Phase39 G best R2=.840675134676 < Phase39 ordered R2 1.08231786 but still >> direct n21 .050201623 and n9 .006290759; Rphi1.413064; no drop below global baseline; numerical JSON semi-audit.",
+    "All Phase40 values numeric float64; no interval/rational cert; no all-n claim."
+  ],
+  "checks": {
+    "known_phase39_baselines": {
+      "general_greedy_G":{"D":9533,"Z":7.832192218161073,"Ea":8.334282935660704,"target":4.907747566648263,"C_full":0.018688330382716525,"R_J":0.7866850631931532,"R2":1.0823178600285033,"R_phi":1.5945807386725068,"R_full":-0.9278915730253501,"rank7":true,"GDt_mod7":0,"H_minus_L21":2.058242447593166,"note":"w5 Phase39 independently verified rank7,D9533,GDt=0 and values from saved D; hitting enumeration from w1/lead."},
+      "n21_direct_best":{"D":4719,"R2":0.050201623217962066,"R_phi":1.1712756751789977,"R_J":-0.015467806187739797,"R_full":0.09951800702588809},
+      "n21_shear_best":{"R2":0.12126817400090761,"R_phi":1.1578441193088391,"D":4563},
+      "n9bestR2":{"D":39,"R2":0.006290758767102833,"R_phi":0.5164315747890063}
+    },
+    "w1_more_covers": {
+      "source":"w1_more_covers/outputs/01_multi_greedy.json",
+      "trialA":{"name":"trialA_pool20000_max","seed":20261240,"pool_size":20000,"residual_final":0,"hit":true,"chosen_columns_count":14,"seconds":130.89},
+      "audit":"trialA reports residual0 and hit true with14 columns; metrics/D evaluation pending and process still running at wrap; R2/Rphi/RJ/Rfull/D for new G not available. Cannot audit candidate values; new G hitting report not independently re-enumerated by w5."
+    },
+    "w4_alt_greedy": {
+      "source":"w4_alt_greedy/outputs/01_alt_greedy.json+02_verify_eval.json+README",
+      "second_G":{"seed":20261240,"pool_size":16000,"residual_final":0,"D":8609,"Ea":8.181779370661225,"target":4.817943919974724,"C_full":0.01852297966988521,"R_J":0.7942995074086605,"R2":1.0352919622439192,"R_phi":1.5555065450925474,"R_full":-0.8292007465719813},
+      "hitting":"w4 reports full G in 02_verify_eval.json and exact hitting over all823542 nonzero checked; w5 did not independently re-enumerate or recompute D/R2 from this G.",
+      "audit":"Second new general hitting G reported with better R2 1.035292 vs Phase39 1.082318 and Rphi1.555507 vs1.594581, still huge positive; RJ positive; Rfull negative allowed. No drop below .006290759 or<=0."
+    },
+    "w2_optimize_general": {
+      "source":"w2_optimize_general/outputs/02_best_swaps_recovered.json+03_witnesses.json",
+      "baseline_D9533":"R2=1.08231786002891,Rphi1.59458073868859,RJ.786685063195067,Rfull−.9278915730253501",
+      "swaps":"210 swaps,211 evals; best R2=.8406751346764949 at perm [0,1,15,3,4,5,6,7,8,9,10,11,12,13,14,2,16,17,18,19,20],Rphi1.4130640373335641,RJ.5954721217304897,Rfull invariant−.9278915730253501,Ea invariant8.334282935660704; best Rphi=1.3957174116133215 at perm [0,15,2,3,...,14,1,16..20],R2.8582780995533978,RJ.611601165629609.",
+      "audit":"Optimization lowers R2/Rphi from Phase39 ordered G but values remain huge positive; R2 .840675>>direct n21 .050201623/Rphi1.413064>>direct best ~1.053952/ n9 .006290759. Rfull/RJ behavior as expected. Numerical JSON semi-audit; no drop/negative."
+    },
+    "w3_cover_strategy": {
+      "source":"w3_cover_strategy/outputs/01_strategy.json+README",
+      "assessment":"Set-cover/structured column strategy; systematic [I7|C14] greedy route can find many zero-residual covers; explains w4/w1 new Gs; no impossibility proof; no all-n claim.",
+      "audit":"qualitative and consistent with w1/w4 successes; no overclaim."
+    },
+    "conclusion":"Semi-audit pass: Phase39 G values known/verified; w1 trialA zero residual metrics pending; w4 second G D8609 R2=1.035291962244,Rphi1.555506545093,RJ.794299507409,Rfull−.829200746572 (hitting reported checked by w4); w2 permutations lower Phase39 G ordered R2 to .840675134676,Rphi1.413064037334 but still far above n21 direct .050201623/Rphi1.053952 and n9 .006290759. No drop below .006290758767 or R2/Rphi<=0; Rfull negative allowed. Numeric only; no finite-only Theta claim."
+  }
+}

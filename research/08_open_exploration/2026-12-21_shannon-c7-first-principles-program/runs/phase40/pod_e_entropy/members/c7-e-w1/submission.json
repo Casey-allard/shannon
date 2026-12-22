@@ -1,0 +1,58 @@
+{
+  "member": "c7-e-w1",
+  "phase": 40,
+  "task": "task-188",
+  "status": "candidate",
+  "phase40_status": "Verified Phase39 G=[I7|C14] exactly: rank7, full823542 hitting bad0, fast U0(78124) all covered (mincov1,maxcov12; .022s), D-trie D9533 matches Pod V R2=1.082317860029,Rphi=1.594580738673,RJ=.786685063193,Rfull=-.927891573025,Ea8.334282936,Cfull.018688330383,HL2.058242447593. Local search (73.57s): best reverse column permutation R2=.9805108967167833,Rphi=1.3993805454649122,RJ=.658045167088714,Rfull-.927891573,D9533; best column replacement R2=.9862702542730135,Rphi1.5164328220198788; best single-entry edit R2=1.0284011986986519,Rphi1.5592301350984137. 26 perms,588 edits(269 feasible,24 evaluated),256 replacement tries(12 feasible/evaluated). All far above n21 direct minima .050201623218/1.011856245252 and n9 minima; no drop/negative; no proof; no unconditional Theta claim.",
+  "target": "Phase 40 w1: load G/C14 from Phase39 pod_s_spectral lead w1_new_G.json; verify rank7/hitting823542/D-trie Pod V values; fast hitting test systematic U0=78124/bitsets; arbitrary-K MITM D-trie; local search column edits/swaps/perms/hillclimb/SA optimizing R2/Rphi; report best/coverage.",
+  "phase40_findings": [
+    "Loaded G 7x21 from Phase39 lead w1_new_G.json; first7 identity; rank7; C14=G[:,7:], matches chosen columns. Full hitting check over823542 nonzero coefficient words returns 0 bad, time .62s. Fast systematic U0={a in{0,1,2,5,6}^7 nonzero} size78124: coverage counts by14 C columns min1 max12, all covered; test .022s; histogram min1:1678,2:7528,3:15696,4:19488,5:16700,6:10030,7:4658,8:1662,9:542,10:124,11:16,12:2.",
+    "D-trie baseline reproduces Pod V exactly: D=9533,Ea=8.334282935660706,target=4.907747566648264,Cfull=.018688330382716535,RJ=.7866850631929188,R2=1.082317860028506,Rphi=1.5945807386725166,Rfull=-.9278915730253519,HL=2.0582424475931704; eval wall .87-1.39s.",
+    "Column permutations (26 orders: reverse, block,24 random): hitting/rank/D9533/Cfull/Rfull invariant; R2/Rphi/RJ vary. Best reverse perm[20,19,...,0]: R2=.9805108967167833,Rphi=1.3993805454649122,RJ=.658045167088714,Rfull=-.9278915730253519,D9533; improvement dR2=.1018,dRphi=.1952. Best among all evaluated moves.",
+    "Single-entry edits of C14:588 total (14*7*6),269 feasible hitting via fast U0 count update; sampled/evaluated24. Best single-entry edit at col10 row3: R2=1.0284011986986519,Rphi=1.5592301350984137,D9601. Other edits R2 1.05-1.12,Rphi1.56-1.65.",
+    "Column replacements: one of14 columns replaced by random nonzero column;256 tries,12 feasible hitting,12 evaluated. Best R2=.9862702542730135 (D7849, col12 replacement); best Rphi=1.5164328220198788 (D9113, col12 replacement). D sizes observed6947-9653.",
+    "Best overall among evaluated moves: reverse permutation R2=.980510896717,Rphi=1.399380545465,RJ=.658045167089,Rfull=-.927891573,D9533. No R2/Rphi negative; no value below n21 direct minima R2 .050201623218/Rphi1.011856245252 or n9 minima .006290758767/.429682791149.",
+    "Coverage/timing: one-step/permutation/edit/replacement local scan total73.57s; baseline D-trie included; fast hit .022s; edits feasibility filter summed within run; no multi-step hillclimb/SA around best reverse perm, no shears/generator-row replacements in w1. No proof; no unconditional Theta claim."
+  ],
+  "proof_attempt_steps": [
+    "Loaded and verified G rank/hitting all823542 and fast U0 test; reproduced D-trie baseline exactly.",
+    "Enumerated/feasibility-filtered single-entry edits and random column replacements; evaluated permutations and sampled moves via MITM D-trie.",
+    "Found best reverse permutation .980510896717/1.399380545465 and best replacement .986270254273; no drop to n21/n9 minima or negative."
+  ],
+  "missing_all_n_lemma": "No lower R2/Rphi in G-basin one-step moves; multi-step/SA/shears and broader general-K search remain open. G-family values far above n21 direct/n9 minima; no R2/Rphi<=0; no proof or unconditional Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "G baseline verified exactly Pod V; D9533,R2=1.082317860029,Rphi=1.594580738673,Rfull=-.927891573025.",
+    "Local best reverse permutation R2=.980510896717,Rphi=1.399380545465; best replacement R2=.986270254273; best single-entry R2=1.028401198699.",
+    "All positive R2/Rphi and far above n21 direct/n9 minima; no drop/negative found; coverage non-exhaustive."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase40/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase39.md",
+    "submission.json",
+    "submission_phase39.json",
+    "scripts/local_search_G.py",
+    "scripts/trie21.py",
+    "scripts/phi_collision.py",
+    "scripts/entropy_lib.py",
+    "outputs/local_search_G.json",
+    "outputs/trie21.json"
+  ],
+  "claims": [
+    {
+      "text": "G rank7/hitting823542 bad0/fast U0 all covered; D-trie D9533 exactly reproduces Pod V values",
+      "status": "exact verification",
+      "evidence": "scripts/local_search_G.py; outputs/local_search_G.json; README.md section 0"
+    },
+    {
+      "text": "Local search:26 perms,588 edits(269 feasible,24 evaluated),256 replacement tries(12 feasible/evaluated); best reverse perm R2=.980510896717,Rphi=1.399380545465; best replacement R2=.986270254273; best single-entry R2=1.028401198699",
+      "status": "numeric sampled local search; not exhaustive",
+      "evidence": "outputs/local_search_G.json"
+    },
+    {
+      "text": "No drop to n21 direct minima or n9 minima; no R2/Rphi negative; Rfull=-.927891573 allowed; no proof/unconditional Theta claim",
+      "status": "partial open",
+      "evidence": "README.md sections 0,2,4"
+    }
+  ]
+}

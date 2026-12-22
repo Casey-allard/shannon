@@ -1,0 +1,75 @@
+{
+  "universe": 78124,
+  "first_column_theory_max_coordinate": 31250,
+  "w1_residual": [
+    46874,
+    15624,
+    9374,
+    3124,
+    1874,
+    624,
+    374,
+    124,
+    74,
+    24,
+    14,
+    4,
+    2,
+    0
+  ],
+  "w1_increments": [
+    31250,
+    31250,
+    6250,
+    6250,
+    1250,
+    1250,
+    250,
+    250,
+    50,
+    50,
+    10,
+    10,
+    2,
+    2
+  ],
+  "w1_pool": 12000,
+  "w1_first_loss_vs_max": 0,
+  "w4_trial_residuals": [
+    226,
+    228
+  ],
+  "w4_greedy_trials_detail": [
+    {
+      "seed": 0,
+      "residual": 226,
+      "history_len": 14
+    },
+    {
+      "seed": 1,
+      "residual": 228,
+      "history_len": 14
+    }
+  ],
+  "w4_local_best_residual": 222,
+  "w4_pool_notes": "250 random +80 sparse candidates per step",
+  "analysis": {
+    "pool_size_effect": "w1 pool12000 (8000 dense random +4000 sparse support1-4) reaches residual0 after14; w4 pool~330 (250 random+80 sparse) gets stuck222. Large diverse pool is critical because greedy needs high-marginal columns at late small-residual stages; random small pool misses them.",
+    "first_step_gap": "Coordinate/scalar columns cover31250 of78124 (2/5) first; w1 achieves31250. w4 first covers25000 (loss6250); early loss propagates to residual222. Pool must include coordinate and sparse columns (and sign classes c~-c).",
+    "greedy_rule": "exact max new coverage on current uncovered set; deterministic tie first in w1; recommend tie-break toward sparse/structured columns, random tie among near-top for restarts; residual sequence w1 [46874,15624,9374,3124,1874,624,374,124,74,24,14,4,2,0] shows two-stage decay; late residual 24,14,4,2,0 needs pool columns covering exact tiny subsets.",
+    "local_moves": "w4 single-entry/column-replacement stuck222; need multi-column swaps, backtracking/restarts/large pool, weighted set cover/SAT, or seed with structured/direct-sum/shear columns; greedy success shows no inherent obstruction at14 columns.",
+    "R2_order": "D size/Rfull/target invariant under column perm; R2/Rphi/RJ prefix-order dependent. w1 general cover D9533, R2=1.082318,Rphi=1.594581 vs direct sum D2187,R2=.568758 and shears/direct products .05-.094; larger/sparser D and lack of shear-aligned prefix concentration raise entropy metrics. Low-R2 target .05 or less requires structured D (small/sparse) and favorable prefix order; random greedy covers likely D thousands and R2>1. General cover may still be optimized by column order or biased toward sparse columns, but no evidence low R2 from random systematic covers.",
+    "candidates": [
+      "Enrich pool with all support1 columns (6*7=42 scalars, mod sign 21), support2-3 sparse, direct-sum columns 2e_i,3e_i and sheared/block-columns from known n18/n12/n15 crystals; fill dense random up to 10k-50k.",
+      "Greedy exact coverage with sparse tie-break; 100s restarts with fresh random pools; early check first step covers31250.",
+      "Backtracking/local search: after14 stuck residual r, replace one/two columns, choose best candidate pool covering residual; simulated annealing objective residual+size/weights; if near residual small use exact set cover on residual.",
+      "Once hitting cover found, optimize column order for R2/Rphi and use D-size/prefix-collision proxies to select low-R2 covers; compare to block/shear crystals.",
+      "Symmetry: sign c~-c; column permutations for order; GL7 row ops leave K; scaling lambda!=+-1 not hitting-preserving. Direct sum [I|2I,3I] and shear columns as structured seeds."
+    ]
+  },
+  "bounds_obstructions": [
+    "Greedy has no guarantee; set cover tight; small pool can stall at hundreds residual.",
+    "D size/R2 relation not formal; low R2 observed only for structured shears (D39/41/33 etc) or block products; random systematic D9533 huge.",
+    "No all-n proof; no finite-only Theta claim."
+  ]
+}

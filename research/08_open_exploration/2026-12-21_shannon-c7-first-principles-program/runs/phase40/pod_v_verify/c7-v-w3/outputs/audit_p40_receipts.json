@@ -1,0 +1,312 @@
+{
+ "w3_strategy": {
+  "universe": 78124,
+  "first_column_theory_max_coordinate": 31250,
+  "w1_residual": [
+   46874,
+   15624,
+   9374,
+   3124,
+   1874,
+   624,
+   374,
+   124,
+   74,
+   24,
+   14,
+   4,
+   2,
+   0
+  ],
+  "w1_increments": [
+   31250,
+   31250,
+   6250,
+   6250,
+   1250,
+   1250,
+   250,
+   250,
+   50,
+   50,
+   10,
+   10,
+   2,
+   2
+  ],
+  "w1_pool": 12000,
+  "w1_first_loss_vs_max": 0,
+  "w4_trial_residuals": [
+   226,
+   228
+  ],
+  "w4_greedy_trials_detail": [
+   {
+    "seed": 0,
+    "residual": 226,
+    "history_len": 14
+   },
+   {
+    "seed": 1,
+    "residual": 228,
+    "history_len": 14
+   }
+  ],
+  "w4_local_best_residual": 222,
+  "w4_pool_notes": "250 random +80 sparse candidates per step",
+  "analysis": {
+   "pool_size_effect": "w1 pool12000 (8000 dense random +4000 sparse support1-4) reaches residual0 after14; w4 pool~330 (250 random+80 sparse) gets stuck222. Large diverse pool is critical because greedy needs high-marginal columns at late small-residual stages; random small pool misses them.",
+   "first_step_gap": "Coordinate/scalar columns cover31250 of78124 (2/5) first; w1 achieves31250. w4 first covers25000 (loss6250); early loss propagates to residual222. Pool must include coordinate and sparse columns (and sign classes c~-c).",
+   "greedy_rule": "exact max new coverage on current uncovered set; deterministic tie first in w1; recommend tie-break toward sparse/structured columns, random tie among near-top for restarts; residual sequence w1 [46874,15624,9374,3124,1874,624,374,124,74,24,14,4,2,0] shows two-stage decay; late residual 24,14,4,2,0 needs pool columns covering exact tiny subsets.",
+   "local_moves": "w4 single-entry/column-replacement stuck222; need multi-column swaps, backtracking/restarts/large pool, weighted set cover/SAT, or seed with structured/direct-sum/shear columns; greedy success shows no inherent obstruction at14 columns.",
+   "R2_order": "D size/Rfull/target invariant under column perm; R2/Rphi/RJ prefix-order dependent. w1 general cover D9533, R2=1.082318,Rphi=1.594581 vs direct sum D2187,R2=.568758 and shears/direct products .05-.094; larger/sparser D and lack of shear-aligned prefix concentration raise entropy metrics. Low-R2 target .05 or less requires structured D (small/sparse) and favorable prefix order; random greedy covers likely D thousands and R2>1. General cover may still be optimized by column order or biased toward sparse columns, but no evidence low R2 from random systematic covers.",
+   "candidates": [
+    "Enrich pool with all support1 columns (6*7=42 scalars, mod sign 21), support2-3 sparse, direct-sum columns 2e_i,3e_i and sheared/block-columns from known n18/n12/n15 crystals; fill dense random up to 10k-50k.",
+    "Greedy exact coverage with sparse tie-break; 100s restarts with fresh random pools; early check first step covers31250.",
+    "Backtracking/local search: after14 stuck residual r, replace one/two columns, choose best candidate pool covering residual; simulated annealing objective residual+size/weights; if near residual small use exact set cover on residual.",
+    "Once hitting cover found, optimize column order for R2/Rphi and use D-size/prefix-collision proxies to select low-R2 covers; compare to block/shear crystals.",
+    "Symmetry: sign c~-c; column permutations for order; GL7 row ops leave K; scaling lambda!=+-1 not hitting-preserving. Direct sum [I|2I,3I] and shear columns as structured seeds."
+   ]
+  },
+  "bounds_obstructions": [
+   "Greedy has no guarantee; set cover tight; small pool can stall at hundreds residual.",
+   "D size/R2 relation not formal; low R2 observed only for structured shears (D39/41/33 etc) or block products; random systematic D9533 huge.",
+   "No all-n proof; no finite-only Theta claim."
+  ]
+ },
+ "w2_log": [
+  "baseline D 9533 R2 1.0823178600289118 Rphi 1.5945807386885908 RJ 0.7866850631950673 Rfull -0.9278915730253501 Ea 8.334282935660704 sec 0.25",
+  "sign flip {'R2': 1.082317860028911, 'R_phi': 1.5945807386885917, 'R_J': 0.7866850631950681, 'R_full': -0.9278915730253501, 'Ea': 8.334282935660704, 'diff_R2': -8.881784197001252e-16, 'diff_Rphi': 8.881784197001252e-16}",
+  "swaps done evals 211 sec 41.4 bestR2 0.8406751346764949 bestPhi 1.3957174116133215",
+  "random done evals 241 bestR2 0.8406751346764949 bestPhi 1.3957174116133215 sec 47.1"
+ ],
+ "w5_baselines": {
+  "known_phase39_baselines": {
+   "general_greedy_G": {
+    "G_shape": [
+     7,
+     21
+    ],
+    "rank": 7,
+    "D": 9533,
+    "Z": 7.832192218161073,
+    "Ea": 8.334282935660704,
+    "target": 4.907747566648263,
+    "C_full": 0.018688330382716525,
+    "R_J": 0.7866850631931532,
+    "R2": 1.0823178600285033,
+    "R_phi": 1.5945807386725068,
+    "R_full": -0.9278915730253501,
+    "H_minus_L21": 2.058242447593166,
+    "note": "w5 Phase39 independently verified rank7,D9533,GDt=0 and values from saved D; full hitting enumeration from w1/lead."
+   },
+   "n21_direct_best": {
+    "D": 4719,
+    "R2": 0.050201623217962066,
+    "R_phi": 1.1712756751789977,
+    "R_J": -0.015467806187739797,
+    "R_full": 0.09951800702588809
+   },
+   "n21_direct_AB": {
+    "D": 4563,
+    "R2": 0.09383272862285219,
+    "R_phi": 1.1853538125316718
+   },
+   "n21_shear_best": {
+    "R2": 0.12126817400090761,
+    "R_phi": 1.1578441193088391,
+    "D": 4563
+   },
+   "n9bestR2": {
+    "D": 39,
+    "R2": 0.006290758767102833,
+    "R_phi": 0.5164315747890063
+   }
+  }
+ },
+ "w5_verify": {
+  "pass": false,
+  "audit_complete": false,
+  "core_checks_pass": true,
+  "reason": "Known Phase39 baselines recorded (general greedy G D9533,R2 1.082317860029,Rphi1.594580738673,RJ.786685063193,Rfull\u2212.927891573025; n21 direct best .050201623218; shear best .121268174; n9 .006290758767). No Phase40 w1/w2/w4 general hitting/optimized-order outputs present at audit time (only empty w3 dirs); cannot audit new Gs/orders/counterexamples. Early audit to be superseded.",
+  "discrepancies": [
+   "No Phase40 worker outputs present at audit time; additional Gs/optimized orders/candidates unaudited."
+  ]
+ },
+ "output_status": {
+  "w1_more_covers": [],
+  "w2_optimize_general": [
+   "perm_sign.log"
+  ],
+  "w3_cover_strategy": [
+   "01_strategy.json"
+  ],
+  "w4_alt_greedy": [
+   "01_alt_greedy.json"
+  ]
+ },
+ "root_docs": "Pod S PHASE40_RESULTS absent close",
+ "checks": {
+  "residual_reconstructed_consistent": true,
+  "increments_sum_to_universe": true,
+  "first_increment_max": true,
+  "w2_sign_flip_invariant": true,
+  "w5_pass": false,
+  "w4_new_cover_residual0": true,
+  "w2_swap_best_below_general_baseline": true,
+  "w2_swap_still_above_n21_direct": true
+ },
+ "conclusion": "Phase40 Pod S: w3 strategy numbers self-consistent \u2014 universe U0=D7\\{0}=78124; first-column max31250=2/5*78124? actually 31250; w1 residual seq [46874,15624,9374,3124,1874,624,374,124,74,24,14,4,2,0], increments [31250,31250,6250,6250,1250,1250,250,250,50,50,10,10,2,2], sum=78124, residual reconstructed exactly; w1 pool12000 (8000 dense random+4000 sparse support1-4) reaches0 after14; w4 pool~330 (250 random+80 sparse) gets residual226/228,best local222; analysis pool size/early loss critical; local moves need multi-column/backtracking/SAT/structured seeds; R2/Rphi order-dependent while D/Rfull/target perm-invariant. w2 only perm_sign.log baseline D9533 general G: R2 1.0823178600289118,Rphi1.5945807386885908,RJ .7866850631950673,Rfull\u2212.9278915730253501,Ea8.334282935660704 sec0.25; sign flip R2 1.082317860028911,Rphi1.5945807386885917,diffs\u22128.88e\u221216/+8.88e\u221216 confirming sign-flip invariance; no permutation search result/new candidate/drop/negative in log. w4_alt_greedy SUCCEEDED: A_size78124, trials seed20261240 pool16000 chosen14 columns, residual_counts [46874,15624,9374,3124,1874,624,374,124,74,24,14,4,2,0], best_residual0, wall35.678s \u2014 explicit NEW general 7D cover obtained (systematic G=[I7|C14]); however w4 output contains ONLY cover residuals/columns, NO R2/Rphi/D-trie/metrics evaluation of this new cover, so no new R2/Rphi value/drop/negative can be verified from w4. w1_more_covers outputs still EMPTY only script/running; no w1 new cover results/R2/Rphi values. w2 perm_sign.log now adds swaps done evals211 sec41.4 bestR2 .8406751346764949,bestPhi1.3957174116133215 \u2014 improved vs general-G baseline1.0823/1.5946 by swaps but still FAR ABOVE n21 direct best .050201623218/Rphi1.011856245252 and n9 minima .006290758767/.429682791149; no R2/Rphi\u22640; no final summary JSON. w5 early verify pass FALSE,audit_complete FALSE,core true; known Phase39 baselines only (general G D9533,R2 1.082317860029,Rphi1.594580738673,RJ.786685063193,Rfull\u2212.927891573025; n21 direct best .050201623218; shear .121268174; n9 .006290758767); no Phase40 w1/w2/w4 general hitting/optimized-order outputs at audit time; w5 not updated. NEW general n21 cover obtained by w4 residual0 (explicit columns) but NOT R2/Rphi-evaluated; w2 swaps best .840675/.1.395717 still far above n21 direct/n9 minima; NO drop toward/below n9 or R2/Rphi\u22640 verified; no \u0398(C7) proof; Pod S root/Pod L absent; Pod E not audited; corridor unchanged.",
+ "w4_alt_greedy": {
+  "A_size": 78124,
+  "best_residual": 0,
+  "wall": 35.67808985710144,
+  "seed": 20261240,
+  "pool_size": 16000,
+  "chosen14": [
+   [
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    2,
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    4,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    6,
+    0,
+    6,
+    0,
+    3
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5
+   ],
+   [
+    5,
+    0,
+    3,
+    0,
+    1,
+    0,
+    6
+   ],
+   [
+    3,
+    0,
+    2,
+    0,
+    6,
+    0,
+    0
+   ],
+   [
+    3,
+    5,
+    0,
+    0,
+    4,
+    0,
+    0
+   ],
+   [
+    6,
+    4,
+    2,
+    0,
+    5,
+    0,
+    1
+   ],
+   [
+    1,
+    6,
+    2,
+    0,
+    6,
+    5,
+    5
+   ],
+   [
+    2,
+    6,
+    6,
+    0,
+    0,
+    3,
+    5
+   ],
+   [
+    1,
+    0,
+    4,
+    4,
+    1,
+    5,
+    1
+   ],
+   [
+    2,
+    1,
+    0,
+    2,
+    2,
+    4,
+    6
+   ]
+  ],
+  "residual_counts": [
+   46874,
+   15624,
+   9374,
+   3124,
+   1874,
+   624,
+   374,
+   124,
+   74,
+   24,
+   14,
+   4,
+   2,
+   0
+  ],
+  "seconds": 35.67800283432007
+ }
+}

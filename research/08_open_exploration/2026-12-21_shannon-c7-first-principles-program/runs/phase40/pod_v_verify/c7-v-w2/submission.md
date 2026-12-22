@@ -1,0 +1,28 @@
+# c7-v-w2 — Phase 40 submission: general G verified; local search improves seed (colperm_0 R2 .91722/Rφ1.56487; edit_t9 Rφ1.584913) but far above n21 direct/n9 minima/no ≤0; w4 R_J placeholder; w5 docs present; no Θ
+
+**Worker:** c7-v-w2 (Pod V, lead c7-pod-v; task-190). **Machine-readable:** `submission.json` (8 entries, 6 doc issues).
+
+## 0. Explicit answer
+**No complete proof/counterexample for Θ(C7); corridor unchanged; no unconditional Θ.** Seed general G verified D9533,R2 1.082317860029,Rφ1.594580738673,RJ.786685063193,Rfull−.927891573025. Local search improves G but no drop toward n9/n21 direct minima/no R2/Rφ≤0: w2 colperm_0 R2 .917220074911/Rφ1.564869569/RJ.644405568/Rfull unchanged−.927891573 (w5 independent .917220074911468/1.564869568628519); w4 edit_t9 Rφ1.584913430889 (w5 analytic1.584913372057), R2 1.099140879977, no R2 drop below G. Still far above n21 direct min R2 .050201623218/Rφ1.011856245252 and n9 .006290758767/.429682791149. Coverage small (12 w2 planes+4 w4 evals); no full SA/tabu/shears/restarts; no local/global proof; no all-n/no interval/no counterexample.
+
+## 1. Verdict ledger
+| id | claim | verdict |
+| :--- | :--- | :--- |
+| P40-SEED-GENERAL-N21-VERIFIED | G=[I7|C14] rank7/hit823542(0/78124); D9533,R2 1.082317860029,Rφ1.594580738673,RJ.786685063193,Rfull−.927891573025,H−L2.058242447593 | **VALID** |
+| P40-W2-12-PLANES-BEST-COLPERM | 196 edits/94 hitting/8 eval;2 perms;40 generators/1 eval;12 planes,D9277–9567; best colperm_0 D9533 R2 .917220074911/Rφ1.564869569/RJ.644405568/Rfull unchanged; still far above n21 direct/n9; no ≤0; limited | **VALID_FRAGMENT** |
+| P40-W4-LIMITED-C14-EDITS-RJ-PLACEHOLDER | 9 trials/4 evals; no R2 drop; best Rφ edit_t9 1.584913430889 (w5 analytic1.584913372057) far above n21 direct/n9; R_J0.0 placeholder; no shears/SA/tabu; limited | **VALID_FRAGMENT** |
+| P40-W3-SYSTEMATIC-THEORY-COVERAGE-FRAGILITY | bad78124/auto745418; multiplicity hist min1 max12 mean4.32228;1678 singleton fragile; D9533 vs generic≈12700; positive RJ explains high R2; lowering not achieved; no obstruction proof | **VALID** |
+| P40-W5-PASS2-AUDITS-SEED-AND-CANDIDATES | updated PASS2/2 audits seed and w2 colperm0/w4 edit_t9; independent n9? G R2 1.08231786002878/Rφ1.594580738672727/RJ.78668506319396; colperm0 .917220074911468/1.564869568628519/RJ.644405568; edit_t9 R2 1.099140879977/Rφ1.584913372057/RJ.804321846588; w5 docs present; ROSTER/POD stale pending | **VALID_FRAGMENT** |
+| P40-NO-DROP-TOWARD-N9-N21-LOCAL-IMPROVEMENT-PARTIAL | local improvements only still far above n21 direct/n9; no ≤0;12+4 planes; no full local search/no global proof/no all-n/no counterexample; conditional only | **CONDITIONAL** |
+| P40-ROOT-DOCS-AUDIT | root honest main; ROSTER/POD stale w5 docs pending; w4 R_J0 placeholder; w4 Rφ grid offset; w1 absent; no global proof/no Θ | **VALID_FRAGMENT** |
+| P40-PRIOR-NO-SOLUTION-THETA | phase39 zero Pod E general K/Pod S G positive; phase38 M3 partial; phase37 pair edges; phase36 n21 direct no drop; phase35 Grassmann/Pod S tautology; phase34 n18; phase33 barG/G3; phase32 valid barG R2>0 n9/all13; etc; no Θ | **PRIOR_ART** |
+
+## 2. Exact receipts
+- Seed G: w2/w3/w4/w5: rank7, systematic first7 I; 0 uncovered bad78124; D9533,E[a]8.3342829356607,target4.907747566648,Cfull.0186883303827,R2 1.082317860029,Rφ1.594580738673,RJ.786685063193,Rfull−.927891573025,mθ^-9 err~3e−26; H−L2.058242447593. w4 Rφ1.594580776045 offset3.7e−8 φ-grid; w4 R_J0.0 placeholder; true seed RJ .786685063193.
+- w2 output: coverage single_entry_total196/hitting94/evaluated8,colperms2,generator_attempts40/hitting1,total12,D9277–9567; best colperm0 D9533,R2 .917220074911179,Rφ1.5648695686282537,RJ.644405568,Rfull−.927891573025; seed R2 1.082317860029/Rφ1.594580738673/RJ.786685063/Rfull−.927891573; all planes R2 .9172–1.1802,Rφ1.5649–1.6925,Rfull−.94 to−.898; any ≤0 false/below n9 false. w5 independent colperm0 hitting0,D9533,R2 .917220074911468,Rφ1.564869568628519,RJ.644405568.
+- w4 output: trials9,hitting_hits3,n_evaluated4,elapsed11.48s; rows G D9533 R2 1.0823178600285,Rφ1.594580776045,Rfull−.927891573025,RJ0.0; edit_t3 D9147 R2 1.112490326567,Rφ1.614406239343,Rfull−.899575877850; edit_t4 D9563 R2 1.083359165326,Rφ1.604817859441,Rfull−.930841982863; edit_t9 D9237 R2 1.099140879977,Rφ1.584913430889,Rfull−.912946086856; negative_R2/Rphi[],below_n9_R2/Rphi[]. w5 independent edit_t9 D9237,R2 1.099140879977,Rφ1.584913372057,RJ.804321846588 (Rφ diff5.9e−8 φ-grid).
+- w3: bad={0,±1,±2}^7\\{0},5^7−1=78124; auto745418/823542; C49/98 nonzero entries; per-column bad coverage[31250,31250,18750,31250,23750,22500,22000,22500,22750,22350,22350,22300,22350,22324]; hist{1:1678,2:7528,3:15696,4:19488,5:16700,6:10030,7:4658,8:1662,9:542,10:124,11:16,12:2}; min1 max12 mean4.32228; D9533 vs generic3^21/7^7≈12700; positive RJ.786685 no negative Jensen; no obstruction proof.
+- Coverage limited: w2 12 planes,w4 4 evals,w1 no README/submission/new general output; no full SA/tabu/multi-entry/restart/shear/perm sweep; no local/global-min proof; general G improved only locally; no drop toward n9/n21 direct; no R2/Rφ≤0; no counterexample; no all-n proof/no interval; R_J/Rfull positivity dead P6/n9; H−L positive; only R2/Rφ live; conditional only; no unconditional Θ; α(C7⁴)=108 never upper.
+- Root residual: ROSTER20:35:16/POD_REPORT say w5 README/submission pending; w5 docs exist20:35:13 and report updated20:34:59 PASS2/2 audits candidates—fix status. Root main honest seed/w2/w3/w4/w5/no drop/no proof/no Θ; POD_REPORT.md exists; w5 report before root; w1 absent honest gap.
+
+Deliverables: README.md, submission.json, submission.md, carried scripts, outputs/phase40_poll.log,pod_e_snapshot_final.json. All runs pinned.

@@ -1,0 +1,55 @@
+{
+  "member": "c7-e-w1",
+  "phase": 39,
+  "task": "task-185",
+  "status": "partial",
+  "phase39_status": "HONEST PARTIAL: efficient counts hitting test over823542 F7^7 vectors and greedy/random cover machinery implemented; WLOG K=[I7|A], U0 size78124 after identity columns. Greedy14 columns leaves88 uncovered (~3.05s incl V gen); swap repair best18; SA30000 best10 uncovered (44.75s). Rank7 guaranteed but NOT hitting; best partial columns saved. Arbitrary-K n21 MITM10+11 evaluator scripts/trie21.py ready and Phase36 direct-sum baselines verified/copied; no new general K n21 R2/Rphi evaluation; no drop/negative; no unconditional Theta claim.",
+  "target": "Phase 39 w1: efficient hitting test over823542 nonzero F7^7 vectors (bitsets/counts) + greedy/random column-cover construction of general7D hitting K; extend n21 MITM10+11 D-trie to arbitrary K; verify n21 direct-sum baselines; report constructed Ks/coverage/timing.",
+  "phase39_findings": [
+    "Efficient count-based hitting test: precompute all823542 nonzero F7^7 vectors V int8 (~.54s); dot V@column mod7 per column, count values in{3,4}. GL7 basis change puts any7 independent columns as I7 so WLOG K=[I7|A] (14 columns); after identity columns uncovered U0={a in{0,1,2,5,6}^7 nonzero}, size5^7-1=78124.",
+    "Greedy random cover: candidate pool500 random nonzero columns per step maximizing newly covered U;14 steps remaining uncovered 88 (sequence78124->55780->38822->26330->16506->11352->7062->4836->3176->2036->1218->780->410->228->88); time ~3.05s including vector generation.",
+    "Single-column swap repair maximizing coverage of critical set (uncovered + newly singletons): reached18 uncovered after2 swaps, then no improving single swap from pool2000; stalled due many singly-covered vectors.",
+    "Simulated annealing30000 proposals replacing one of14 columns by random nonzero column, cooling T=2.0->.05: best uncovered10; total time44.75s; best columns14 saved in output. First7 identity guarantees rank7; all columns nonzero; still NOT hitting (10 uncovered).",
+    "Best partial A columns14: [[5,6,1,6,6,6,1],[2,2,3,6,2,2,2],[6,5,2,5,5,5,2],[4,5,2,5,5,5,1],[6,4,2,4,4,4,6],[2,6,3,6,6,6,1],[6,2,6,4,2,2,2],[3,2,3,5,2,2,1],[2,4,4,6,4,4,3],[2,2,1,6,2,2,1],[1,1,1,1,1,4,5],[2,1,2,5,1,1,1],[6,2,3,4,2,2,4],[6,4,2,4,4,4,4]]; K rows saved in outputs/hitting_cover_partial.json; uncovered count10.",
+    "Arbitrary-K n21 MITM10+11 evaluator (scripts/trie21.py copied from Phase36) supports any7x21 K; no new complete general K to evaluate. Phase36 direct-sum baselines copied/verified in outputs/trie21.json: n12best+n9best D4719 R2 .050201623218,Rphi1.171275675179; n9best^2+L3 D4563 .093832728623/1.185353812532; K*^3+L3 D3993 .173492535014/1.137074398372; K6^3+L3 D6591 .652011630167/1.138950814632; n12star+n9best D4719 .067784974717/1.172820731735; all positive.",
+    "No complete general7D hitting K generated in w1; no new n21 R2/Rphi result/drop/negative; no proof; no unconditional Theta claim."
+  ],
+  "proof_attempt_steps": [
+    "Implemented count-based hitting over all823542 vectors and greedy cover from identity basis; left88 uncovered.",
+    "Attempted swap repair (best18) and simulated annealing (best10); did not complete hitting cover.",
+    "Confirmed arbitrary-K n21 MITM evaluator ready and Phase36 direct-sum baseline values; recorded partial columns/coverage/timing honestly."
+  ],
+  "missing_all_n_lemma": "Greedy/SA cover did not reach0 uncovered (best10), so no complete general7D hitting K or new n21 evaluation; local search/repair with coordinated swaps/stronger solver needed. Global R2/Rphi positivity proof also open; no unconditional Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "Greedy cover leaves88/78124 uncovered; swap best18; SA30000 best10; rank7 but not hitting.",
+    "Partial K columns saved; uncovered10 means cannot be used as hitting crystal or evaluated by D-trie as a face point.",
+    "Phase36 direct-sum baselines remain positive; no new general K result."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase39/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase38.md",
+    "submission.json",
+    "submission_phase38.json",
+    "scripts/trie21.py",
+    "outputs/trie21.json",
+    "outputs/hitting_cover_partial.json"
+  ],
+  "claims": [
+    {
+      "text": "Efficient counts hitting test over823542 vectors; WLOG I7|A; greedy14 columns leaves88 uncovered (~3.05s); swap18; SA30000 best10 (44.75s); rank7 guaranteed but NOT hitting",
+      "status": "partial construction / verified uncovered counts",
+      "evidence": "outputs/hitting_cover_partial.json; README.md sections 0,1"
+    },
+    {
+      "text": "Best partial columns14/K rows saved; uncovered10; no complete general7D hitting K",
+      "status": "partial/failed completion",
+      "evidence": "outputs/hitting_cover_partial.json"
+    },
+    {
+      "text": "Arbitrary-K n21 MITM evaluator ready; Phase36 direct-sum baselines verified positive; no new general K R2/Rphi evaluation; no unconditional Theta claim",
+      "status": "tool ready/baselines verified; new search incomplete",
+      "evidence": "scripts/trie21.py; outputs/trie21.json; README.md sections 0,3"
+    }
+  ]
+}
