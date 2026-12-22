@@ -34,6 +34,7 @@ def main():
     prop_b = load("ptc_phase91_propagation_audit_baseline.json")
     prop_c = load("ptc_phase91_propagation_audit_candidate.json")
     nb = load("ptc_phase91_new_best_audit.json")
+    fa = load("ptc_phase91_factor_candidates_audit.json")
     if base is None:
         raise SystemExit("baseline audit missing")
     now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
@@ -163,6 +164,11 @@ def main():
         if lower:
             A("- **strictly lower candidates found**: `%s`; deep audit outputs: `outputs/ptc_phase91_new_best_audit.json` (verdict `%s`)." % (
                 inv["lower_candidates"], (nb or {}).get("verdict")))
+        if fa is not None:
+            A("- factor-candidate poll (`%s`): 18-col occurrences %d -> %d distinct RREFs, strictly lower factor R_phi %d; 9-col occurrences %d -> %d distinct RREFs, strictly lower factor R_phi %d; no derived lower n27 candidate (only rank-6 n18 RREF is baseline; no rank-3 n9 RREF)." % (
+                fa.get("tag"), fa.get("n_18col_occurrences", 0), fa.get("n18_distinct_rrefs", 0),
+                fa.get("n18_strictly_lower_factor_float", 0), fa.get("n_9col_occurrences", 0),
+                fa.get("n9_distinct_rrefs", 0), fa.get("n9_strictly_lower_factor_float", 0)))
     A("")
     if prop_b is not None or prop_c is not None:
         pr = prop_c if prop_c is not None else prop_b
@@ -299,6 +305,14 @@ def main():
                         "R2_decimal180": base["factors"]["n18"]["decimal180"]["R2"]},
             },
         },
+        "factor_candidate_poll": ({
+            "tag": fa.get("tag"), "n_18col_occurrences": fa.get("n_18col_occurrences"),
+            "n18_distinct_rrefs": fa.get("n18_distinct_rrefs"),
+            "n18_strictly_lower_factor_float": fa.get("n18_strictly_lower_factor_float"),
+            "n_9col_occurrences": fa.get("n_9col_occurrences"),
+            "n9_distinct_rrefs": fa.get("n9_distinct_rrefs"),
+            "n9_strictly_lower_factor_float": fa.get("n9_strictly_lower_factor_float"),
+        } if fa is not None else None),
         "candidate_poll": ({
             "snapshot_tag": inv["tag"],
             "snapshot_utc": inv["generated_at_utc"],
@@ -346,6 +360,7 @@ def main():
             "factor_decimals_json": "outputs/ptc_phase91_factor_decimals.json",
             "candidates_audit_json": "outputs/ptc_phase91_candidates_audit.json",
             "candidate_inventory_json": "outputs/ptc_phase91_candidate_inventory.json",
+            "factor_candidates_audit_json": "outputs/ptc_phase91_factor_candidates_audit.json",
             "propagation_baseline_json": "outputs/ptc_phase91_propagation_audit_baseline.json",
             "propagation_candidate_json": "outputs/ptc_phase91_propagation_audit_candidate.json",
             "new_best_audit_json": "outputs/ptc_phase91_new_best_audit.json",
