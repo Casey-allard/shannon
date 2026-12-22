@@ -230,7 +230,7 @@ def main():
                 "n9_representative_key": REP_KEY,
                 "n9_Rphi_decimal": rc_n["candidate_n9_Rphi_decimal"],
                 "n21_Rphi_decimal": rc_n["n21_Rphi_decimal"],
-                "n30_via_n21_plus_new_n9_Rphi_decimal":
+                "n30_via_n21_plus_n9_Rphi_decimal":
                     rc_n["n30_via_n21_plus_n9_Rphi_decimal"],
                 "old_n30_record_n15sq_decimal":
                     rc_n["n30_current_record_n15sq_decimal"],
@@ -312,7 +312,7 @@ def main():
             f"Decimal Rphi {rc_n['n30_via_n21_plus_n9_Rphi_decimal'][:46] if rc_n else ''}..., "
             f"R2 {rc_n['n30_R2_decimal'][:38] if rc_n else ''}... >0; delta vs old n30 "
             f"n15^2 record {rc_n['n30_delta_vs_record_decimal'][:40] if rc_n else ''}...; "
-            f"propagation audit {pn['checks_total'] if pn else 0} checks "
+            f"propagation audit {prop_n['checks_total'] if prop_n else 0} checks "
             f"{pnchk_failed} failed. Corridor unchanged; no Rphi<=0; no global "
             f"proof/Theta; finite audits only."),
         "limitations": (
@@ -423,7 +423,7 @@ def main():
     if prop_n:
         A(f"  new-best: n21 Rphi={rc_n['n21_Rphi_decimal']}")
         A(f"  new-best n9 Rphi={rc_n['candidate_n9_Rphi_decimal']}")
-        A(f"  NEW n30 Rphi={rc_n['n30_via_n21_plus_new_n9_Rphi_decimal']}")
+        A(f"  NEW n30 Rphi={rc_n['n30_via_n21_plus_n9_Rphi_decimal']}")
         A(f"  old n30 record={rc_n['n30_current_record_n15sq_decimal']}")
         A(f"  delta={rc_n['n30_delta_vs_record_decimal']}")
         A(f"  n30 R2={rc_n['n30_R2_decimal']} RJ={rc_n['n30_RJ_decimal']} "
