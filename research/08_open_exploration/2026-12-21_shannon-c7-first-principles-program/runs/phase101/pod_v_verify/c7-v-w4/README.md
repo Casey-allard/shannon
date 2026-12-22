@@ -1,0 +1,3 @@
+# c7-v-w4 — Phase101 FINAL/current: **PARTIAL/OPEN**. Authoritative D/W verified (dims13/14/19); no verified counterexample P1>p*; tested actual gains below δ_A p*; **w3 Fourier P1<p* certificate REJECTED off-model** (Lee u^{|x|} weight vs actual Hamming, full W vs D_B subset); n21 forced low-row enumeration 16389 survivors but full gain evaluation/n24/n30 global proof not completed; global P1/gain gap OPEN. Recurrence-only not Θ/capacity; Rφ live unproved; R₂ dead finite; α108 never upper; n2 OPEN.
+
+**5 entries** S101-01..04,ALL101-01. `submission.json` sha256 `0e80ce3f151d96b27825ca338059058ee0cbc4dd19ffec32bbc772ee0b6253e4`. See [submission.md](submission.md).

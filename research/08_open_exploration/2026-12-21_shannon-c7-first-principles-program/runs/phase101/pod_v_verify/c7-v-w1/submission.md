@@ -1,0 +1,16 @@
+# c7-v-w1 — Phase-101 FINAL: NO P1>p* counterexample; w3 Fourier certificate REJECTED off-model; rigorous n21 full-gain no-improvement; n24new/n30new search-only OPEN
+
+Receipts: outputs/own_phase101_audit.json, source_02_forced_rank1_enum.json, source_01_p1_exact.json, phase101_claim_audit.json, hashes.json, check_hashes.txt.
+
+## Fourier w3 certificate invalid for D_B
+w3 claims P1(L)<p*=1/(1+cosπ/7) for every linear functional on every F7 subspace using φ_s of u^{|x|} (Lee/absolute value) [3.0677,1.24698,0.41119,0.30798,...] all positive. **Off-model twice:** actual D_B weights are Hamming `u^{wt(y)}`; single-coordinate Fourier is `1+2u cos(2πs/7)` = [2.109916,1.692021,0.753020, ~0,0,...], φ3=φ4=0 exactly (cos6π/7=−cosπ/7=−1/(2u)), so strict positivity premise fails. Moreover D_B is signed-ternary subset N=7721/22755/355543 spanning W, NOT full F7^d (7^13/7^14/7^19); denominator Z_B=sum over D_B not full-subspace product sum. **Reject as proof.** PodV w5 independent audit and own check agree.
+
+## Best found P1/full gain (search/exhaustive sparse support; all below p*)
+- **n21:** best P1 `.4968534945908336` coordinate e10 (w1/w3/w4 agree; 84k+ evals). π=[.5031465054,.2484267473,0,0,0,0,.2484267473]; p2=p3=0; G21=δ21 p+=`.0002957949011898`; G12=δ12 p+=`.0017647715700845`; effective p=.496853<p*; full cost .9466020152669 > target .9465846349921; rate .04507628644>γ by8.276e−7.
+- **n24new:** best P1 `.4984566348240828` support2 non-coordinate (w2/w4/w5 agree); π=[.43825682,.24922832,.03164327,0,0,.03164327,.24922832]; p2=.063286545; G21=−.00469987<0; G12=−.00427514<0; effective p negative; cost .95159768>R0.
+- **n30new:** best P1 `.5101904411334428` coordinate e22 (w1/w2/w4 agree); π=[.48980956,.25509522,0,0,0,0,.25509522]; p2=p3=0; G21=.000303734869>0 but effective p=.51019044<p*; target gain δp*=.000313175176, margin below −9.44e−6; rate .04507590835>γ by4.50e−7. All searches/exhaustive supports (n21 coordinates+weight2; n24 support≤3; n30 support≤2+600 triples/SA) no counterexample; n30 C++ searches underperformed known best, not counterexamples.
+
+## Rigorous n21 full-gain bound (w1 forced enumeration)
+Completed `source_02_forced_rank1_enum.json`: penalty_min=.078952345256; Pbad_max=.003573815102 < weight6 individual u^6/Z=.0037297 ⇒ any improving ℓ must have all D rows wt≤6 in allowed {0,±1}. First11 basis rows span wt≤6; enumerate177147 assignments→16389 survivors (own independent recount agrees); weight7 rows each u^7/Z; extensions with bad7≤Pbad_max tested765; among full bad≤Pbad_max 39 qualified; min cost `.9466020152669121` > Effstar `.946584634992052` by1.738e−5 (≫ float noise); nonqualified Pbad>Pbad_max cannot beat. Thus **rigorous no rank1 full-gain improvement for B=n21**; best P1 exactly .496853. n24new/n30new analogous rigorous enumeration NOT completed (w4 enum n21 partial only); their global P1max≤p* remains OPEN search-only. No actual ℓ/K/rank/D/hit/Decimal candidate. Baseline γ21/p* unchanged; no new record/propagation.
+
+Recurrence-only NOT−lnα/capacity/Θ; finite only, no global proof; corridor unchanged3.2588407547461085≤Θ(C7)≤θ(C7)=3.3176672073940954; Rφ sole live positive unproved; R2 dead finite; α(C7⁴)=108 never upper authority108–112 Lean114; n2 OPEN.
