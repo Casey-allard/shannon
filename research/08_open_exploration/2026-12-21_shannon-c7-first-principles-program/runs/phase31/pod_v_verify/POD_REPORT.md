@@ -1,7 +1,7 @@
 # POD_REPORT — Pod V: Phase-31 coset-simplex / collision-variance envelope audit
 
 - Campaign: `2026-12-21_shannon-c7-first-principles-program`; **phase 31**; pod `pod_v_verify`; lead `c7-pod-v`; same 6-member roster; tree-6be26c8968d658d3; **shared task-163**.
-- Generated (UTC): 2026-12-22T00:33:48+00:00. Companions: `POD_REPORT.json`, `PHASE31_VERIFICATION.md`, `CLAIM_LEDGER.md/json`, `ROSTER.json`.
+- Generated (UTC): 2026-12-22T00:34:21+00:00. Companions: `POD_REPORT.json`, `PHASE31_VERIFICATION.md`, `CLAIM_LEDGER.md/json`, `ROSTER.json`.
 
 ## 0. Answer: any R2/R_phi counterexample or proof?
 
