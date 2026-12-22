@@ -165,6 +165,10 @@ Dated entries, newest last. Record negative results too.
   R_J can be negative off-face). P_n face still positive empirically, no
   proof. Pod S witness evaluator corrected; Pod V: 31 entries, 0 claims.
   See `PHASE26_SYNTHESIS.md`.
+- **2026-12-21 19:00 EST (Phase 27)** — n6 hitting-plane crystals refute
+  R_full positivity (K) and R_J positivity (K*); true gap positive,
+  R2/R_phi still positive (min .021955/.296847). Pod V: 31 entries, 0
+  solution claims. See `PHASE27_SYNTHESIS.md`.
 
 ## Claims
 
