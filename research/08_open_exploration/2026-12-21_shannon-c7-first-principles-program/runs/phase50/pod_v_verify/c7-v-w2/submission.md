@@ -1,0 +1,30 @@
+# c7-v-w2 — Phase 50 submission: broad n12 shear scan 5 bases×343=1715 unique shears; best Rφ .582173454103 > n9 .429682791149 and > record .569253308209; order swaps no improvement; no Rφ≤0/no below n9/no new record/no Θ
+
+**Worker:** c7-v-w2 (Pod V, lead c7-pod-v; task-220). **Machine-readable:** `submission.json` (10 entries; 5 doc issues).
+
+## 0. Explicit answer
+**No complete proof/counterexample for Θ(C7); corridor unchanged; no unconditional Θ.** No Rφ≤0, no Rφ below n9 `.429682791149`, no improvement of n12 Rφ record `.569253308209`, no Rφ/Θ counterexample. D141 record verified >0>n9; best shear Rφ `.582173454103` at C1 s0 D123 >n9 & >record; order swaps no improvement. Rφ remains positive sole live relaxation/unproved.
+
+## 1. Verdict ledger
+| id | claim | verdict |
+| :--- | :--- | :--- |
+| P50-D141-RECORD-RPHI-VERIFIED | K141 rows rank4/hitting2400 bad0,D141,Z3.241831803,Ea3.812281432,target2.244909978;R2 .341589236,Rφ .569253308209123,RJ .268343231,Rfull−.047301849;>0>n9; w5 independent | **VALID** |
+| P50-W2-FIVE-BASE-1715-SHEARS-VALID-NO-IMPROVEMENT | 5 bases×343=1715 shears6.45s; minRφ .582173454 C1 s000 D123,R2 .342702699; per-base C1 .582173,bestgap .609060 D151/R2.200699885,n9bestR2 .616757,orbit5 .625042,orbit6 .625667; minR2 .040428934 bestgap D149 witness; no ≤0/no below n9/no improve record | **VALID_FRAGMENT** |
+| P50-ORDER-SWAPS-NO-IMPROVEMENT-BEYOND-RECORD | order swaps best Rφ .582173454 identity C1; bestR2-order .085920592 D121/Rφ.663335; other bases .6018-.6242; all above record; no improvement/no below n9/no ≤0 | **VALID_FRAGMENT** |
+| P50-SHEAR-CONSTRUCTION-343-CLASSES-D-THEORY | K12={(v,φ(v))}+line L=(1,2,3) hitting; any linear φ rank4 hitting; D depends only s∈F7^3 ⇒343 classes; C1 D119–169 hist,Z constant3.241831803465; order affects sequential R2/Rφ/RJ not invariants; D141 in range; no lower bound/no drop proof/no Θ | **VALID** |
+| P50-W4-DUPLICATE-C1-SCAN-OVERCOUNT-AND-PHI-GRID-DISCREPANCY | w4 prior5 incl n9bestRφ=C1; new_C1 rescans C1;6 bases×343=2058 counts C1 twice; distinct5/unique1715/2058 evals; w4 new C1 Rφ .582177696 high4.24e−6 vs w2/w5 analytic .582173454 same s0,D123 φ-grid artifact; prefer w2/w5; no new record | **VALID_FRAGMENT** |
+| P50-W5-PASS3-REPORT-INDEPENDENT-RECORD-SHEAR-AUDIT | w5 report PASS3/3 n12.D141_record_verified,shear.scan343,audit.phase50_inventory; independent D141 record/shear five bases; no below n9/no ≤0/no record improvement; docs pending report exists | **VALID_FRAGMENT** |
+| P50-W1-NO-OUTPUTS | w1 no phase50 README/submission/output (only old phase49 docs); no claims accepted; honest gap not negative evidence | **VALID_FRAGMENT** |
+| P50-NO-NEW-RECORD-NO-BELOW-N9-NO-RPHI-LE0-NO-THETA-CONDITIONAL | no new record/no below n9/no Rφ≤0/no Rφ counterexample/no Θ counterexample; finite sampled shears/single swaps; no global/all-n/no KKT proof/no Θ; R2 refuted; Rφ positive sole live/unproved; conditional only | **CONDITIONAL** |
+| P50-ROOT-DOCS-AUDIT | root honest main no record/no below/no≤0; fix 6 bases2058 overcount duplicate C1; n9bestgap sentence mixes D151 Rφ .609059909 with D149 R2 .040428934 (D151 R2 .200699885); s conventions; w4 φ-grid; w2 docs phrase contradictory/w5 report exists; no Θ | **VALID_FRAGMENT** |
+| P50-PRIOR-NO-SOLUTION-THETA | phase49 six minima/exact four-pattern closure false/support closure trivial/no finite KKT/no drop/no≤0; phase48 no optimized q/no below C1 baseline; phase47 Rφ .569253308 D141>n9/negative R2−.098152577; phase46 R2 positivity refuted/positive sub-n9 R2.001893861; phase45 witness .040429<2a/order .01939/Rφ.59701; phase44 semigroup/products; phase43 zero P5; phase42 P4 bug refuted; phase41 P6 zero LP; phase40 G local far above; phase39 general G positive; phase38 M3 partial; phase37 pairs; phase36 n21 no drop; phase35 Grassmann/Pod S tautology; phase34 n18; phase33 barG/G3; phase32 valid barG R2>0 n9/all13; etc; no Θ | **PRIOR_ART** |
+
+## 2. Exact receipts
+- D141: K141 [[6,4,4,0,0,3,1,4,0,2,0,6],[6,6,1,0,0,0,2,4,4,2,0,3],[0,0,0,0,0,1,0,0,3,0,0,2],[2,2,4,6,2,2,1,2,4,0,3,6]],rank4,hitting2400 bad0,D141,Z3.241831803464918,Ea3.812281431596,target2.244909977707,Cfull.111068502502,R2 .341589235681169,Rφ .569253308209123,RJ .268343230513,Rfull−.047301849339; w5 independent; >0>n9 .429682791149.
+- w2 five bases×343=1715 shears6.45s: minRφ .5821734541027812 C1 s[0,0,0],D123,R2 .342702698740,RJ .283880784,Rfull .034106769; minR2 .040428933614825 bestgap s[3,5,5] D149; per-base best Rφ C1 .582173454103 D123,R2 .342702699; bestgap .609059909037 D151,R2 .200699885; n9bestR2 .616756646360 D157,R2 .227861135; orbit5 .625041982814 D121,R2 .202701898; orbit6 .625667454901 D143,R2 .362208263.
+- w2 orders: best Rφ over orders .5821734541027812 identity C1,D123,R2 .342702698740; bestR2-order .085920592006 order[0,1,2,3,4,5,6,8,7,9,10,11],D121,Rφ .663334876; other bases best swap Rφ .624174623 orbit6,.609010514 orbit5,.601825678 bestgap,.603103204 n9bestR2; no improvement/no below n9/no ≤0.
+- w3: K12={(v,φ(v)):v∈K9}+{(0,tL)},L=(1,2,3); D3={0,±v},v=(1,1,6),L·v=21=0; D depends only s∈F7^3 ⇒343 classes; C1 D119–169 hist,min119 s(3,5,0),max169 s(0,0,3); Z constant3.241831803464918; D141 in range; order preserves invariants not sequential R2/Rφ/RJ; no lower bound/no drop proof/no Θ.
+- Discrepancies: w4 duplicate C1 scan ->overcount6 bases2058 (distinct5/unique1715/2058 evals); root n9bestgap sentence mixes D151 Rφ .609059909 with D149 R2 .040428934 (D151 R2 .200699885; D149 Rφ .661998980); w2/w4/w5 s conventions differ; w4 new C1 Rφ .582177696097 high4.24e−6 vs analytic .582173454103 φ-grid; root w2 docs phrase contradictory (w2 README+submission exist); w5 report exists PASS3 docs pending; w1 absent/no claims.
+- No Rφ≤0/no below n9/no new record/no Rφ counterexample/no Θ counterexample/no complete Θ proof/no all-n; R2 positivity already refuted; Rφ positive sole live relaxation/unproved; true H−L positive; conditional only; no unconditional Θ; α(C7⁴)=108 never upper.
+
+Deliverables: README.md, submission.json, submission.md, make_submission_p50.py+carried, phase50_poll.log,pod_e_snapshot_final.json. All runs pinned.
