@@ -1,6 +1,8 @@
 # c7-e-w3 — Phase 81 independent verification, order theory, n33/n36 order probes
 **Member:** c7-e-w3. **Scope:** independent verification of n27 = n21(D7721) ⊕ n6(D11) identity; D27 structure/order theory; exact factor-order DP; candidate orders for n33 = n21 ⊕ n12(D153) and n36 = n21 ⊕ n15(D563). **Verdict:** no order R_phi improvement; no new record; corridor unchanged.
+
 ## 1. n27 independent verification (49/49 checks PASS)
+
 | item | result |
 |---|---|
 | K27 rank / pivots | 9 / `[0,1,2,3,4,7,11,21,22]` (block diag K21 rank7 piv `[0,1,2,3,4,7,11]`, K6 rank2 piv `[0,1]`) |
@@ -27,6 +29,7 @@ All brief float values agree: Rphi `1.2437452145094772` (correctly rounded float
 **Precision note on the brief's 79-digit Rphi string.** The exact value continues `...06068025168781020069665759...`; the brief's 79-digit string `...06068025087` is the 79-digit `products/n27/Rphi` field of PHASE79_RESULTS.json computed at ~80-digit working precision. It matches our exact value through 76 decimal places; its final 3 digits differ by `8.18e-78`. Our value agrees with the Phase79 w1/w2 109-digit record to 91 decimal places. The float `1.2437452145094772` is correct.
 
 ## 2. Order theory (D27 = D21 × D6)
+
 For every 27-coordinate order pi, Rphi27(pi)=Rphi21(pi|21)+Rphi6(pi|6) (and R2, RJ, Rfull likewise); proof in script docstring. Interleaving is neutral; only each factor's relative internal order matters.
 
 Proof sketch: for product law p(a,b)=pA(a)pB(b), conditional on a prefix the next coordinate's law is the factor's own conditional law at its induced depth (the other factor's revealed coordinates are independent and irrelevant). Hence each level's conditional collision probability C_i is a factor C at the induced internal depth; expectations factorize, so all four functionals split additively over the induced factor relative orders (R_full is global).
@@ -34,6 +37,7 @@ Proof sketch: for product law p(a,b)=pA(a)pB(b), conditional on a prefix the nex
 Numerically checked on the actual full D27 (84,931 rows): 15 orders (identity, block swap, 5 random interleavings, n6-reversed interleaving, n21-swapped interleaving, 6 fully random permutations). Max |direct − factor sum|: Rphi 6.45e-13, R2 5.25e-13, RJ 1.38e-12, Rfull 5.39e-13 (float64 summation noise; all < 1e-9 with exact Decimal factor sums).
 
 ## 3. Exact factor-order DP (all n! orders via Boolean-lattice shortest path)
+
 Cost of reading coordinate j after set S depends only on S; DP states 2^n. Independent of peers.
 
 | factor | D | identity exact R_phi | exact global min R_phi order | min value | ties |
@@ -42,21 +46,23 @@ Cost of reading coordinate j after set S depends only on S; DP states 2^n. Indep
 | n12 | 153 | `0.55908828028961520566307259018894...` | `[0, 1, 8, 3, 4, 11, 10, 9, 7, 6, 5, 2]` | `0.55908828028961520566307259018894...` | identity is a global min; alternative DP order exact tie, R_J differs |
 | n15 | 563 | `0.68748495605098631939137398114887...` | `[0, 1, 2, 3, 4, 5, 6, 14, 13, 12, 11, 10, 9, 8, 7]` | `0.68748495605098631939137398114887...` | identity is a global min; alternative DP order exact tie |
 
-Exact tie details: n12 alternative `[0,1,8,3,4,11,10,9,7,6,5,2]` gives exactly the same R_phi and R2 but R_J +0.0008256786524118736; n15 alternative `[0,1,2,3,4,5,6,14,13,12,11,10,9,8,7]` gives exactly the same R_phi, R2 and R_J. n6 has 96 exact R_phi ties (global min identity value 0.2968474043413580240593…; 720 orders also exhaustively checked in float).
+Exact tie details (computed with Decimal80): n12 alternative `[0,1,8,3,4,11,10,9,7,6,5,2]` gives exactly the same R_phi and R2 but R_J +0.0008256786524118736; n15 alternative `[0,1,2,3,4,5,6,14,13,12,11,10,9,8,7]` gives exactly the same R_phi, R2 and R_J. Our own exhaustive 720-order float check of n6 found the global min at identity (10 distinct R_phi values); peer w1 relay additionally reports 96 exact ties in Decimal.
 
-## 4. Fresh C++ search (independent evaluator, validated vs numpy to ≤1.9e-13)
+## 4. Fresh C++ search (independent evaluator, validated vs numpy ≤1.7e-12 on Rphi/R2/RJ)
+
 Exhaustive single-move families from identity (adjacent swaps, all transpositions, all insertions, all reversals, adjacent block swaps of lengths 1–2) plus 8-chain SA/ILS and greedy polish:
 
 | factor | evals | identity Rphi (C++) | best Rphi (C++) | best−identity | exact Decimal check of best |
 |---|---:|---|---|---|---|
-| n6 | 3136 | 0.296847000000000 | 0.296847000000000 | +0.00e+00 | identity; exact DP global min |
-| n12 | 12523 | 0.559088000000000 | 0.559088000000000 | +0.00e+00 | identity; exact DP global min |
-| n15 | 20811 | 0.687485000000000 | 0.687485000000000 | +0.00e+00 | identity; exact DP global min |
-| n21 | 41576 | 0.946898000000000 | 0.946898000000000 | +0.00e+00 | R_phi diff exactly 0 (80-digit Decimal); R2 +0.00011, RJ +9.59e-05 |
+| n6 | 3136 | 0.296847404341358 | 0.296847404341358 | +0.00e+00 | identity; exact DP global min |
+| n12 | 12523 | 0.559088280289612 | 0.559088280289612 | +0.00e+00 | identity; exact DP global min |
+| n15 | 20811 | 0.687484956050992 | 0.687484956050992 | +0.00e+00 | identity; exact DP global min |
+| n21 | 41576 | 0.946897810168276 | 0.946897810168232 | -4.44e-14 | R_phi diff exactly 0 (Decimal80); R2 +0.0001097786344185, RJ +0.0000959246775476 |
 
 No family has any order beating identity by >1e-12 in the C++ float evaluator. n21 best SA order `[0, 1, 2, 3, 4, 5, 6, 7, 18, 10, 17, 16, 14, 19, 8, 11, 9, 12, 13, 15, 20]` is an exact R_phi tie (0 to 45 decimals) with R2/RJ slightly worse. The n21 positions 9↔11 swap is also an exact R_phi tie (R2 −0.0003564489868809, RJ +0.0015883446340).
 
 ## 5. n33 and n36 full-D candidate orders
+
 Identity exact additive R_phi: n33 `1.505986090457734414147152494045588291185117068930102772737903635198563773703331...`, n36 `1.634382766219105527875453885005520847588193785310099771034507216778707139955540...`.
 
 **n33** (D=1181313, full direct − factor additive max |ΔRphi| = 6.69e-13; strict improvements: none; ties within 1e-9: ['identity', 'block_swap_B_then_A', 'alternating_A_B', 'chunks_4', 'random_interleave_seed1', 'random_interleave_seed2', 'B_DP_alt_order', 'A_swap_9_11']):
@@ -92,6 +98,7 @@ Identity exact additive R_phi: n33 `1.505986090457734414147152494045588291185117
 **Conclusion for n33/n36:** interleavings and block swaps are exactly neutral; the only neutral internal moves are the exact ties (n12/n15 DP-alt orders, n21 swap 9↔11). All genuinely different internal orders worsen R_phi. Since n12/n15 have exact global R_phi-optimal identity orders and the n21 relative order is the only remaining degree of freedom (fresh 41,576-eval search: no improvement), no order R_phi improvement was found for n33/n36 either.
 
 ## 6. Files
+
 - scripts/00_lib.py — independent library (algebra, kernels, MITM, trie float64/Decimal)
 - scripts/01_verify_n27.py → outputs/01_verify_n27.json
 - scripts/02_order_dp.py → outputs/02_order_dp.json
