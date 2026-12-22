@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Phase87/w4: full-kernel MITM4+5 n9 gauge/order/exhaustive edits/deep SA from D41."""
+import importlib.util,itertools,json,math,pathlib,time
+import numpy as np
+ROOT=pathlib.Path(__file__).resolve().parent.parent
+P52=ROOT.parents[2]/'phase52/pod_s_spectral/w1_n18_from_n15/scripts/fast_stats.py';spec=importlib.util.spec_from_file_location('fs',P52);fs=importlib.util.module_from_spec(spec);spec.loader.exec_module(fs);u=fs.U1
+OUT=ROOT/'outputs'/'01_n9new_deep_search.json';P=7;rng=np.random.default_rng(888888);t0=time.time()
+K9=np.array([[1,0,0,5,5,4,4,0,4],[0,1,0,0,0,2,0,0,3],[0,0,1,0,4,4,0,5,2]],dtype=np.int64)
+DL=np.array(list(itertools.product((0,1,6),repeat=4)),dtype=np.int8);DR=np.array(list(itertools.product((0,1,6),repeat=5)),dtype=np.int8);kco=np.array([k for k in itertools.product(range(7),repeat=3) if k!=(0,)*3],dtype=np.int16)
+def rref(K):
+    A=np.array(K,dtype=np.int64)%P;m,n=A.shape;rows=0
+    for col in range(n):
+        piv=None
+        for r in range(rows,m):
+            if A[r,col]%P!=0:piv=r;break
+        if piv is None:continue
+        A[[rows,piv]]=A[[piv,rows]];inv=pow(int(A[rows,col]),-1,P);A[rows]=(A[rows]*inv)%P
+        for r in range(m):
+            if r!=rows and A[r,col]%P!=0:A[r]=(A[r]-A[r,col]*A[rows])%P
+        rows+=1
+        if rows==m:break
+    return A[:rows]
+def hit(K):
+    kk=(kco@np.asarray(K,dtype=np.int16))%P;return int(np.sum(~np.any((kk==3)|(kk==4),axis=1)))
+def fullD(K):
+    K=np.asarray(K,dtype=np.int64)%P;SL=(DL.astype(np.int16)@K[:,:4].T.astype(np.int16))%P;SR=(DR.astype(np.int16)@K[:,4:].T.astype(np.int16))%P
+    def codes(S):
+        c=np.zeros(len(S),dtype=np.int32);m=1
+        for j in range(3):c+=S[:,j].astype(np.int32)*m;m*=7
+        return c
+    cL=codes(SL);cR=codes(((-SR)%P).astype(np.int16));uL,invL,cntL=np.unique(cL,return_inverse=True,return_counts=True);uR,invR,cntR=np.unique(cR,return_inverse=True,return_counts=True);common,iL,iR=np.intersect1d(uL,uR,return_indices=True);oL=np.argsort(invL,kind='stable');oR=np.argsort(invR,kind='stable');sL=np.concatenate([[0],np.cumsum(cntL)]);sR=np.concatenate([[0],np.cumsum(cntR)]);lip=[];rip=[]
+    for k in range(len(common)):
+        la=oL[sL[iL[k]]:sL[iL[k]+1]];ra=oR[sR[iR[k]]:sR[iR[k]+1]];lip.append(np.repeat(la,len(ra)));rip.append(np.tile(ra,len(la)))
+    li=np.concatenate(lip);ri=np.concatenate(rip);D=np.concatenate([DL[li],DR[ri]],axis=1);wt=np.array([u**int(np.sum(d!=0)) for d in D]);return D,wt
+def analyze(K):
+    D,w=fullD(K);st=fs.stats_fast(D,w,9);return {'D':len(D),'R_phi':float(st['R_phi']),'R2':float(st['R2']),'R_J':float(st['R_J']),'R_full':float(st['R_full']),'E':float(st['E_a']),'target':float(st['target']),'C_full':float(st['C_full']),'EC':st['EC']}
+base=analyze(K9);badbase=hit(K9);rankbase=int(np.linalg.matrix_rank(K9));print('baseline D',base['D'],'Rphi',base['R_phi'],'R2',base['R2'],'hitbad',badbase,'rank',rankbase,'time',round(time.time()-t0,2),flush=True)
+best=dict(base,prov='current_baseline',K=K9.tolist());archive=[dict(R_phi=base['R_phi'],R2=base['R2'],K=K9.tolist(),prov='baseline')];checkpoints=[];evalcounts={'order':0,'gauge':0,'single_edits':0,'sa':0};attempts=0;accepted=0
+def save():
+    out={'partial':True,'baseline':base,'baseline_hitbad':badbase,'baseline_rank':rankbase,'best':best,'evalcounts':evalcounts,'sa_attempts':attempts,'sa_accepted':accepted,'archive_top10':sorted(archive,key=lambda x:x['R_phi'])[:10],'checkpoints':checkpoints,'wall':time.time()-t0,'note':'FULL-KERNEL MITM4+5 D rebuild/full hitting342; no D-slicing.'};OUT.write_text(json.dumps(out,indent=1)+'\n')
+orders=[]
+for i in range(8):
+    p=list(range(9));p[i],p[i+1]=p[i+1],p[i];orders.append(('adj'+str(i),p))
+for tr in range(40):
+    p=list(range(9));i,j=rng.choice(9,2,replace=False);p[i],p[j]=p[j],p[i];orders.append(('rswap'+str(tr),p))
+for nm,p in orders:
+    r=analyze(K9[:,p]);evalcounts['order']+=1;archive.append({'R_phi':r['R_phi'],'R2':r['R2'],'K':K9[:,p].tolist(),'prov':'order_'+nm})
+    if r['R_phi']<best['R_phi']-1e-12:best=dict(r,prov='order_'+nm,K=K9[:,p].tolist());print('ORDER IMPROVE',best['R_phi'],nm,flush=True)
+print('orders done',evalcounts['order'],'best',best['R_phi'],'time',round(time.time()-t0,2),flush=True);save()
+for tr in range(12):
+    p=list(rng.permutation(9));sgn=rng.choice([1,6],size=9);K=K9[:,p]*sgn[None,:]%P
+    if tr%2==0:
+        R=np.eye(3,dtype=np.int64)
+        for _ in range(3):
+            i,j=rng.choice(3,2,replace=False);R[i]=(R[i]+int(rng.integers(1,7))*R[j])%P
+        K=rref(R@K)
+    r=analyze(K);evalcounts['gauge']+=1;archive.append({'R_phi':r['R_phi'],'R2':r['R2'],'K':K.tolist(),'prov':f'gauge_{tr}'})
+    if r['R_phi']<best['R_phi']-1e-12:best=dict(r,prov=f'gauge_{tr}',K=K.tolist());print('GAUGE IMPROVE',best['R_phi'],tr,flush=True)
+print('gauge done',evalcounts['gauge'],'best',best['R_phi'],'time',round(time.time()-t0,2),flush=True);save()
+for i in range(3):
+ for j in range(9):
+  for v in range(7):
+   if v==K9[i,j]:continue
+   K2=K9.copy();K2[i,j]=v;K2=rref(K2)
+   if len(K2)<3 or hit(K2)>0:continue
+   r=analyze(K2);evalcounts['single_edits']+=1;archive.append({'R_phi':r['R_phi'],'R2':r['R2'],'K':K2.tolist(),'prov':f'single_{i}_{j}_{v}'})
+   if r['R_phi']<best['R_phi']-1e-12:best=dict(r,prov=f'single_{i}_{j}_{v}',K=K2.tolist());print('SINGLE IMPROVE',best['R_phi'],i,j,v,flush=True)
+print('single edits accepted/eval',evalcounts['single_edits'],'best',best['R_phi'],'time',round(time.time()-t0,2),flush=True);save()
+Kcur=K9.copy();cur=base['R_phi']
+for it in range(10000):
+    if it>0 and it%500==0:Kcur=K9.copy();cur=base['R_phi']
+    attempts+=1;K2=Kcur.copy();typ=rng.random()
+    if typ<0.30:
+        i=int(rng.integers(0,3));j=int(rng.integers(0,9));K2[i,j]=int(rng.integers(0,7))
+    elif typ<0.46:
+        for _ in range(2):K2[int(rng.integers(0,3)),int(rng.integers(0,9))]=int(rng.integers(0,7))
+    elif typ<0.62:
+        j=int(rng.integers(0,9));K2[:,j]=rng.integers(0,7,size=3)
+    elif typ<0.76:
+        i=int(rng.integers(0,3));K2[i]=rng.integers(0,7,size=9)
+    elif typ<0.86:
+        K2[int(rng.integers(0,3))]=K9[int(rng.integers(0,3))]
+    elif typ<0.93:
+        j=int(rng.integers(0,9));K2[:,j]=(K2[:,j]+K2[:,int(rng.integers(0,9))])%P
+    else:
+        i,j=rng.choice(3,2,replace=False);K2[i]=(K2[i]+int(rng.integers(1,7))*K2[j])%P
+    K2=rref(K2)
+    if len(K2)<3 or hit(K2)>0:continue
+    accepted+=1;r=analyze(K2);evalcounts['sa']+=1;archive.append({'R_phi':r['R_phi'],'R2':r['R2'],'K':K2.tolist(),'prov':f'sa_{it}'})
+    if r['R_phi']<best['R_phi']-1e-12:best=dict(r,prov=f'sa_{it}',K=K2.tolist());print('SA IMPROVE',best['R_phi'],'it',it,'time',round(time.time()-t0,2),flush=True)
+    T=0.0008*(1-(it%500)/500)+1e-5;delta=r['R_phi']-cur
+    if delta<0 or rng.random()<math.exp(-delta/T):Kcur=K2;cur=r['R_phi']
+    if accepted%200==0:
+        checkpoints.append({'attempts':attempts,'accepted':accepted,'sa_eval':evalcounts['sa'],'wall':time.time()-t0,'best':best['R_phi']});save();print('SA attempts',attempts,'accepted',accepted,'Rphi',r['R_phi'],'best',best['R_phi'],'time',round(time.time()-t0,2),flush=True)
+print('search done',evalcounts,'attempts',attempts,'accepted',accepted,'best',best['R_phi'],'time',round(time.time()-t0,2),flush=True)
+Kb=np.asarray(best['K'],dtype=np.int64);rb=analyze(Kb);badb=hit(Kb);rankb=int(np.linalg.matrix_rank(Kb));print('BEST final',rb['R_phi'],'R2',rb['R2'],'D',rb['D'],'rank',rankb,'hitbad',badb,'wall',time.time()-t0,flush=True)
+out={'baseline':base,'baseline_hitbad':badbase,'baseline_rank':rankbase,'best':dict(rb,K=Kb.tolist(),rank=rankb,hitbad=badb,prov=best.get('prov','current_baseline')),'evalcounts':evalcounts,'sa_attempts':attempts,'sa_accepted':accepted,'genuine_below_baseline':rb['R_phi']<0.42702612995651834-1e-12,'delta_vs_baseline':rb['R_phi']-0.42702612995651834,'Rphi_le0':rb['R_phi']<=0,'archive_top10':sorted(archive,key=lambda x:x['R_phi'])[:10],'checkpoints':checkpoints,'wall':time.time()-t0,'partial':False,'note':'FULL-KERNEL MITM4+5 D rebuild/stats; full hitting342; exhaustive single-entry edits, orders, rowGL3/column gauge, 10000 SA attempts; no D-slicing.'}
+OUT.write_text(json.dumps(out,indent=2)+'\n');print('wrote',OUT)
