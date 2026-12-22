@@ -1,0 +1,57 @@
+{
+  "member": "c7-e-w1",
+  "phase": 45,
+  "task": "task-203",
+  "status": "candidate",
+  "phase45_status": "Verified n12 non-product witness K from Phase44: rank4,hitting2400 bad0,D149,Z3.241831803465,Ea3.843092805525,target2.263053643645,Cfull.111023022267,HL1.176138541482; R2=.040428933614825,Rphi=.661998980404623,RJ=-.003234735523713,Rfull=-.065035952278. All66 single swaps evaluated (.41s): best R2=.019390791170124 at swap(3,4) order[0,1,2,4,3,5,6,7,8,9,10,11] (Rphi.647015195134,RJ-.020930932167); best swap Rphi=.613381447428 at swap(3,6) order[0,1,2,6,4,5,3,7,8,9,10,11] (R2.108498900121). Greedy R2 local optimum .019390791170 (1 step); greedy Rphi .597010956279 at order[0,1,2,5,6,4,3,7,8,9,10,11] (R2.164495308787,RJ.111944386256). Random300 best R2 .193608. Total wall28.76s. Both bests still above n9 .006290758767/.429682791149; no below-n9/R2Rphi<=0; no proof; no unconditional Theta claim.",
+  "target": "Phase 45 w1: load n12 witness K rows from Phase44 pod_s_spectral w1_n12_nonsemigroup 02_verify_witness.json; verify rank4/hitting/D149/R2 .040428933614828/Rphi .661998980405; evaluate ALL66 single coordinate swaps; greedy hillclimb for R2/Rphi; record best permutations/values/coverage/timing; seek further drop toward n9 or<=0.",
+  "phase45_findings": [
+    "Loaded witness K12 Phase44 pod_s_spectral file; rank_mod7=4; all7^4-1=2400 nonzero coefficient words hit (bad0); D-trie via MITM D=149,Z=3.241831803464918; Ea=3.84309280552469,target=2.263053643645233,Cfull=.111023022266802,HL=1.17613854148181. Witness values exact: R2=.04042893361482491,Rphi=.6619989804046229,RJ=-.003234735523713006,Rfull=-.06503595227842807.",
+    "Precomputed D offsets once; coordinate permutation pi maps offset d->d[pi]; weights,D,Z,Cfull,Ea,target invariant; fast trie DP per order (~ms). All66 single swaps from identity wall.41s: best R2=.019390791170123656 at swap(3,4),order[0,1,2,4,3,5,6,7,8,9,10,11],Rphi=.6470151951342245,RJ=-.020930932166700167,Rfull=-.06503595227842807; best Rphi=.6133814474277237 at swap(3,6),order[0,1,2,6,4,5,3,7,8,9,10,11],R2=.10849890012092445,RJ=.06929442961963606. Witness R2 reduced by .021038142445 (-52.0%).",
+    "Greedy R2 hillclimb from identity:1 step to swap(3,4) .019390791170123656; no improving swap after (local optimum). From best single swap:0 steps. Six random restarts: three reach same .019390791170; others .0602629,.0801616,.2271082.",
+    "Greedy Rphi hillclimb from identity:3 steps to .5970109562787642 at order[0,1,2,5,6,4,3,7,8,9,10,11]; R2=.16449530878734997,RJ=.11194438625583336,Rfull=-.06503595227842807; no improving swap. From best single swap:2 steps same. Six random restarts: best same .597010956279; others .6070-.6121.",
+    "300 random permutations seed4501: best R2=.1936083018445407,best Rphi=.6173240132921634; worse than hillclimb. Total script wall28.76s including witness verification,66 swaps, four greedy hillclimbs,300 random perms,12 restart hillclimbs.",
+    "Best overall R2=.019390791170123656 (order swap3,4) with Rphi=.6470151951342245,RJ=-.020930932166700167,Rfull=-.06503595227842807. Best overall Rphi=.5970109562787642 (order above) with R2=.16449530878734997,RJ=.11194438625583336,Rfull=-.06503595227842807. Rfull invariant under observed coordinate perms; R2/Rphi/RJ order-dependent.",
+    "Both bests remain above n9 minima R2=.006290758767102833/Rphi=.429682791149131; no below-n9 and no R2/Rphi<=0. New n12 R2 best .019391 is below prior witness .040429, literal2a=.043911 and n6 a=.021955, but above n9 (3.08x); Rphi .597011 above prior n12 Rphi best .573899. Full S12/tabu/SA not done; no proof; no unconditional Theta claim."
+  ],
+  "proof_attempt_steps": [
+    "Verified witness rank/hitting/D-trie values and precomputed D for fast order-permuted trie evaluation.",
+    "Evaluated all66 single swaps; greedy hillclimbs R2/Rphi from identity/best swap with six random restarts each; sampled300 random permutations.",
+    "Found new n12 R2 .019390791170 and Rphi .597010956279; still above n9; no negative."
+  ],
+  "missing_all_n_lemma": "No below-n9 or <=0 found; global S12 order optimization and broader n12 search open. Global R2/Rphi positivity proof and all-n bound remain open; no unconditional Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "Witness exact R2 .0404289336148249,Rphi .661998980404623,D149,rank4,hitting bad0/2400.",
+    "All66 swaps best R2 .019390791170 at swap(3,4); best Rphi .613381447428 at swap(3,6).",
+    "Greedy R2 local optimum .019390791170; greedy Rphi .597010956279; both above n9 .006290758767/.429682791149; no negative."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase45/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase44.md",
+    "submission.json",
+    "submission_phase44.json",
+    "scripts/n12_order_opt.py",
+    "scripts/trie21.py",
+    "scripts/phi_collision.py",
+    "scripts/entropy_lib.py",
+    "outputs/n12_order_opt.json"
+  ],
+  "claims": [
+    {
+      "text": "Witness rank4,hitting2400 bad0,D149,R2 .0404289336148249,Rphi .661998980404623,RJ -.003234735524,Rfull -.065035952278 verified",
+      "status": "exact verification",
+      "evidence": "scripts/n12_order_opt.py; outputs/n12_order_opt.json; README.md section 0"
+    },
+    {
+      "text": "All66 single swaps: best R2 .019390791170 at order[0,1,2,4,3,5,...] swap(3,4); best Rphi .613381447428 at swap(3,6). Greedy R2 local optimum .019390791170; greedy Rphi .597010956279 order[0,1,2,5,6,4,3,...]; random300 best R2 .193608",
+      "status": "numeric exhaustive single swaps + sampled hillclimb/restarts",
+      "evidence": "outputs/n12_order_opt.json"
+    },
+    {
+      "text": "Best R2 .019391 below n6 a .021955 and semigroup2a but above n9 .006291; best Rphi .597011 above n9 .429683 and prior n12Rphi .573899; no below-n9/R2Rphi<=0; no proof/unconditional Theta claim",
+      "status": "partial order search/open",
+      "evidence": "README.md sections 0,2,3"
+    }
+  ]
+}

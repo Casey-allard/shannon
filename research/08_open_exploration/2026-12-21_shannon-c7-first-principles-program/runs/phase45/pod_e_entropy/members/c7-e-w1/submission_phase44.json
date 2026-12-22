@@ -1,0 +1,56 @@
+{
+  "member": "c7-e-w1",
+  "phase": 44,
+  "task": "task-200",
+  "status": "candidate",
+  "phase44_status": "Located/verified n6 R2-min a=.0219554322254205 (RREF [[1,0,5,6,4,2],[0,1,6,2,4,0]],D11,Rphi .327422050195) and n9best b=.0062907587671028 (D39). Semigroup exact to <=6e-15: n12best and literal block n6best^2 R2=2a=.04391086445084; n15best=a+b=.02824619099252; n18best=2b=.01258151753421; four n21 orderings A/B/C/D=2a+b=.05020162321794. Exact flattening rank r=7^(r1+r2-k), MI=ln r, sigma=7^(k-(n+r1+r2)/2) for r equal nonzero singular values, max product residual 0 if r1 else 7^-(n-k)-7^-(n-r1-r2); material n6 3+3 rank49/SVD/MI ln49/resid.000407993268 validated. n12best natural6+6 rank2401 non-literal (same value as literal block n6best^2 rank1); n15 6+9, n18 9+9,n21B6+15,n21C9+12,n21D9+12 rank1; n18 6+12 rank49; n21 natural9+12 rank49(B)/343(A),6+15 rank49(C,D) etc. No equal-value non-product violating semigroup found; no KKT proof; no unconditional Theta claim.",
+  "target": "Phase 44 w1: locate exact known n12/15/18/21 R2 minimizer rows/densities and n6 R2-min a=.021955432225/n9best b=.006290758767; verify values vs semigroup 2a/a+b/2b/2a+b; compute flattening ranks/SVD/entropy MI/product residuals for natural splits; test literal tensor product vs direct-sum/non-block; report exact findings/counterexample.",
+  "phase44_findings": [
+    "n6 R2-min located Phase27 w2 random_6907 RREF [[1,0,5,6,4,2],[0,1,6,2,4,0]]: D11,R2 a=.021955432225420513,Rphi=.3274220501949836,RJ=.002677381956182945,Rfull=.04817111107854677,HL=.588069270740904. n9best rows known D39,R2 b=.006290758767102833,Rphi=.516431574789006,RJ=-.02082257009973,Rfull=.003175784869,HL=.882103906111.",
+    "Semigroup values verified via arbitrary-K D-trie: n12best (Phase29 basis12+order12) D121 R2=.04391086445084,Rphi=.654844100390=2a,2*Rphi(n6best); literal block n6best^2 also D121 same values. n15best(n6best+n9best block6+9) D429 R2=.02824619099252=a+b,Rphi=.843853624984; n18best(n9best^2 block9+9) D1521 R2=.01258151753421=2b,Rphi=1.032863149578; n21 A(n12best+9),B(6+6+9),C(9+12best),D(9+6+6) all D4719 R2=.05020162321794=2a+b,Rphi1.171275675179. Residuals <=6e-15.",
+    "Exact flattening for uniform Kperp: k=rankK,r1=rankK[:,:n1],r2=rankK[:,n1:]; rank r=7^(r1+r2-k); literal product iff r=1 iff r1+r2=k; MI=ln r; nonzero singular values r copies sigma=7^(k-(n+r1+r2)/2); marginals H1=(n1-k+r2)ln7,H2=(n2-k+r1)ln7,H=(n-k)ln7; max product residual 0 if r=1 else 7^-(n-k)-7^-(n-r1-r2).",
+    "Materialized n6best split3+3 matrix343x343: SVD numerical rank49, 49 equal nonzero singular values.002915451895, correct formula sigma .002915451895; MI ln49=3.891820298; max product residual .000407993268 matches formula. Formula sigma corrected to include |U0|.",
+    "Flattening natural splits: n12best6+6 rank2401 log7=4 MI7.783641 nonliteral maxresid1.733943e-7; n12 literal block n6best^2 rank1 literal. n15best6+9 rank1 literal. n18best9+9 rank1 literal; n18best6+12 rank49 log7=2 MI3.891820 nonliteral maxresid7.08e-11. n21A(9+12)rank343 log7=3 MI5.837730; A12+9 rank1; A6+15 rank2401; A15+6 rank49. n21B9+12 rank49; B12+9 rank1; B6+15 rank1; B15+6 rank49. n21C9+12 rank1; C12+9 rank49; C6+15 rank49; C15+6 rank2401. n21D9+12 rank1; D12+9 rank49; D6+15 rank49; D15+6 rank1. All nonzero max product residuals order1e-11-1e-16, zero iff rank1.",
+    "Interpretation: semigroup values all verified; literal product at natural requested split not forced by value. n12best is coordinate-permuted product/non-rank1 at6+6 yet equals literal n6best^2 value (rank1); n21B natural9+12 rank49 nonliteral while B6+15 rank1; A both requested9+12/6+15 nonliteral; C9+12 literal but6+15 nonliteral; D9+12 literal but6+15 nonliteral. Nonliteral minimizers are coordinate permutations/direct sums; no equal-value non-product violating semigroup found; no KKT/block-factorization proof; no lower/counterexample; no unconditional Theta claim."
+  ],
+  "proof_attempt_steps": [
+    "Located and evaluated known n6/n9/n12/n15/n18/n21 minimizers via arbitrary-K D-trie; verified semigroup additivity to <=6e-15.",
+    "Derived exact flattening rank/MI/SVD/product-residual formulas for linear Kperp; verified on materialized n6 split3+3.",
+    "Computed flattening for all natural splits and multiple n21 coordinate orderings; identified nonliteral coordinate-permuted minimizers."
+  ],
+  "missing_all_n_lemma": "No KKT/block-factorization proof that minimizers must be literal tensor products; semigroup values verified but known n12best and some n21 natural splits are non-rank1 coordinate-permuted products. No equal-value non-product counterexample found; global R2/Rphi positivity proof open; no unconditional Theta claim; EOH out of scope.",
+  "falsifiers": [
+    "Semigroup residual <=6e-15 for n12 2a,n15 a+b,n18 2b,n21 2a+b; n6 a=.021955432225,n9 b=.006290758767.",
+    "n12best natural6+6 flattening rank2401,MI ln2401, nonliteral while same value literal block n6best^2 rank1; so value does not force natural literal product.",
+    "n21B natural9+12 rank49 MI ln49 nonliteral while B6+15 rank1; A9+12 rank343; n18 6+12 rank49; material validation rank49/sigma/MI/residual exact."
+  ],
+  "artifact_root": "research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase44/pod_e_entropy/members/c7-e-w1",
+  "artifacts": [
+    "README.md",
+    "README_phase43.md",
+    "submission.json",
+    "submission_phase43.json",
+    "scripts/tensor_factor_tests.py",
+    "scripts/trie21.py",
+    "scripts/phi_collision.py",
+    "scripts/entropy_lib.py",
+    "outputs/tensor_factor_tests.json"
+  ],
+  "claims": [
+    {
+      "text": "Known minimizers n6best a=.0219554322254205 and n9best b=.0062907587671028; semigroup n12 2a=.04391086445084,n15 a+b=.02824619099252,n18 2b=.01258151753421,n21 2a+b=.05020162321794 verified <=6e-15",
+      "status": "exact D-trie evaluation of known rows",
+      "evidence": "scripts/tensor_factor_tests.py; outputs/tensor_factor_tests.json; README.md sections 0-1"
+    },
+    {
+      "text": "Exact flattening rank=7^(r1+r2-k), MI=ln r, sigma=7^(k-(n+r1+r2)/2), max product residual formula; material n6 validation rank49,sigma.00291545,MI ln49,resid.000407993268",
+      "status": "exact linear-algebra derivation + numeric validation",
+      "evidence": "outputs/tensor_factor_tests.json; README.md section 0"
+    },
+    {
+      "text": "Natural split literal-product results: n12best6+6 rank2401 nonliteral vs block n6best^2 rank1; n15 6+9 rank1; n18 9+9 rank1,6+12 rank49; n21 A/B/C/D ranks as table; no equal-value non-product violating semigroup found; no KKT proof; no unconditional Theta claim",
+      "status": "exact ranks/values; factorization proof open",
+      "evidence": "outputs/tensor_factor_tests.json; README.md sections 0,2,3"
+    }
+  ]
+}
