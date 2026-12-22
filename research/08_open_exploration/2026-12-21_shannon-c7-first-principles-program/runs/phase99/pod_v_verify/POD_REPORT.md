@@ -1,0 +1,76 @@
+# POD_REPORT — Pod V Phase99 FINAL: n63 actual structured rate resolved negative;baseline holds
+
+n63 outer-A actual structured spectrum resolves near miss NEGATIVE for effective recurrence rate. Actual Rmin2.839491093919098…,δ63=.000595336259904;ideal Rmin/63=.045071287205<γ21 BUT effective at actual H63 fixed point p*=.5260475418 is .045075765952456>γ21 by3.071e−7;requires p≥.55855022977>p*. No verified multi-coset/multi-column p>p*;finite/partial negative only. PodE w2/w1 preliminary z-block values with R0 mismatch+3.35e−5 rejected. Baselineγ21 unchanged;recurrence-only NOT−lnα/capacity/Θ.
+
+## P99-CAL-01 — VALID_FRAGMENT
+
+Pinned pod_v_harness/check_pod_l_constants/check_msquad47 exit0 stderr empty;calibration copied. No corridor movement.
+
+## P99-PRELIM-N63-REJECTED-AND-BASELINE-UNCHANGED — VALID_FRAGMENT
+
+**PHASE99 AUDIT — NO VERIFIED recurrence-rate/record improvement over Phase97 baseline γ21;Phase98 baseline holds;recurrence-only NOT −lnα/capacity/Θ.** Baselineγ21=.045075458809145327895…,γ12=.046434984543479870…,p*=.5260475418008435153. n63 actual structured spectrum does not improve effective rate at p* (below). No actual candidate K/rank/D/hit/Decimal with strict lower rate/new record was persisted. **Earlier PodE w2/w1 preliminary z-block n63 values are REJECTED:** R63_0≈2.84011995339 exceeds known exact current R63(0)=2.840086430179001913150929902594562010882634432405… by+3.35e−5;Rmin≈2.839457146 lies below corrected structured min by≈3.4e−5. Bug:treated n42 nested columns via independent product-excluding W10/W13 marginals,missing conditional dependence/coset orientation;even its own numbers gave effective rate>.γ21/requiredp>.552. PodE root corrected final to actual structured numbers matching PodV w1/w2/w4/w5;preliminary not used. Phase97 closure/current records unchanged;finite/negative audit only,no global proof/noTheta.
+
+## P99-N63-ACTUAL-STRUCTURED-MIN-IDEAL-BELOW-GAMMA-EFFECTIVE-WORSE — VALID_FRAGMENT
+
+**PHASE99 RESOLVED n63 OUTER-A ACTUAL STRUCTURED SPECTRUM — ideal rate belowγ21 but effective recurrence rate WORSE;no improvement.** Current n63new=F2 outer A=n21 on B=n42new at B coordinate34(=n42 x-block coordinate13),rank21. Known exact R0=`2.84008643017900191315092990259456201088263443240508244501443908539893073986153220120184895406094399012855166976605785479331744838658421026710420829715554871227591612009616218180882`. PodV w2 high-precision structured coset computation;w4 independent structured floats;PodE w1 corrected and PodE root agree. **Actual structured minimum Rmin=`2.83949109391909807395668001585879505491639380509433859456909989568892663657503286733344523874448781652616468405840865959762681268022667639320221382048616355456027920839284013042875`** (w2 highprecision;w4 float2.8394910939190785,w1/PodS float≈2.8394910939225 differ ≤3e−12 rounding) at coset a=0,b=±t42*. δ63=R0−Rmin=.000595336259903839… (matchesδ21 to shown digits). **Ideal Rmin/63=.04507128720506504879…<γ21** by≈4.17e−6,so ideal lower rate alone would beat; **BUT effective recurrence rate at actual p*:** R0−δ63*p* over63=**0.04507576595245610028…>γ21=.045075458809145327895… by +3.0714331e−7**. To beatγ21 requires effective low-coset probability p≥**0.558550229765768…**,above p*=.5260475418008435153 by≈.032503. PodV w2/w1/w4 compute H63 map from structured conditionals q0_63=[q0_n21 | P10 q0+(1−P10)qp | P34 q0+(1−P34)qp],qlow=[qp|same|same],P10=.5031465054091664,P34=.47726109574424375; fixed point p*_63=p*=.5260475418008435153 active coordinate13;rate63=.045075765952456>γ21 (`beatsFalse`,pstar<requiredp). **Blockdiag hypothetical lower bound** R0=2.8403976356031678,Rmin=2.8392069630833601 also only ideal:effective at p*.04507573468658>γ21 by2.7588e−7,requiredp≈.5406445685>p*. **Outer A=n42 on pure B=n21 corrected ideal lower bound** R21(0)+minR42=2.8398022993468057>targetR63=2.8397539049761558 by4.8394e−5,cannot beat even ideal (fixes Phase98 double-optimistic minR42+minR21 bound). **Conclusion:n63 outer-A near miss is resolved negative for actual recurrence rate;ideal rate not achievable by current H63 map;no K/rank/D/record/propagation change.** Recurrence-only arithmetic,NOT−lnα/capacity/Θ or global impossibility beyond structured model.
+
+## P99-GENERAL-MAPS-P-ABOVE-PSTAR-FINITE-NEGATIVE — VALID_FRAGMENT
+
+**PHASE99 GENERAL MULTI-COSET / MULTI-COLUMN MAPS RAISING p>p* — finite/partial negative only,no verified improvement.** For A=n21 only0,±t* avoid positive loss;any improving map must put bad-coset probability below budget. PodS w1/w3/w4 and PodV w1/w2/w4/w5 report:gain-penalty budget bad mass B<~.0049956;max hyperplane zero mass≈.9091 leaves outside mass≈.0909≫Bmax;rank≥2 best lower bound negative (e.g−.004917 on n24new,−.006294 on n21 versus target room+.000313);rank2 collinear/noncollinear costs above target for tested B n21,n24new,n30new;penalty ratios μ/δ≈93.87(n21),13.67(n12);random rank2 worst;sparse pair bounds no beat;dense coordinate-ascent/ILS reaches single coordinate only. PodV w2 support≤2 search best single cols remainsp~.496853 below currentp*=.52604754;no explicit linear map p>p* or strict lower effective rate found. **These are finite/partial/bound analyses,not exhaustive all linear/nonlinear U and not global impossibility.** No actual K/RREF/rank/D/hit/exact candidate accepted. Ideal lower rates ignoring positive-loss cosets unattainable observed.
+
+## P99-OPEN-N63-RESOLVED-NEGATIVE-BASELINE-HOLDS-NO-THETA — OPEN
+
+**PHASE99 OPEN — n63 outer-A near miss resolved negative for effective recurrence rate;baselineγ21 remains optimal among verified recurrence constructions;NO Θ/capacity claim.** Actual structured n63 min beats ideal rate but effective at p* isworse/requiresp≥.55855>p*. General multi-coset/multi-column maps trying raise p>p* finite/partial negative only;no actual candidate/record. Phase97 recurrence baseline and finite closure unchanged. **Open:**Rφ positive;sole live positive relaxation unproved≤0;R₂ positivity dead finite;no global GL/code/all-n proof/noTheta;corridor unchanged3.2588407547461085≤Θ(C7)≤ϑ(C7)=3.3176672073940954;α(C7⁴)=108 never upper authority108–112 Lean114;α(Q_H²)=21;n2 global OPEN;no PodT;EOH out of scope.
+
+## P99-N63-ACTUAL-STRUCTURED-MIN-EXACT180-NOT-RATE-IMPROVEMENT — VALID_FRAGMENT
+
+Phase99 actual n63 structured coset audit exact Decimal180. Actual kernel outer n21 on B=n42 at B coord34 (x-block codepoint13). R63(0) exactly matches Phase97 literal diff0; R63min=2.839491093919098073956680015858795054916... at u=0,tB=±; delta=δ21; ideal .045071287205065<γ21 but effective at p*=R0−δ*p*=2.83977325500293459046..., rate .045075765952427533>γ21 by3.07e−7; required p=.55855022655594>p*. H63(p*)=p*, top roots p*, second .525672565,.522738904; reachable p≤p*. Blockdiag R0=2.840397635603167766..., Rmin=R42min+R21min=2.8392069630833600878..., delta=.0011906725198076784, effective rate .045075734686524335>γ21, required p=.54064456540585>p*. No rate improvement. Witness rows verified actual K42/K63 syndrome top0,bottomminus. Finite/validated recurrence only no Theta.
+
+## P99-GENERAL-MULTIMAP-EFFECTIVE-P-BOUND-AND-SUPPORT2-EXHAUSTIVE-NEGATIVE — VALID_FRAGMENT
+
+General U effective-p negative/bounds: outer n21 gain inequality Q−(μ/δ)O>p* with ratio93.87311136. Exhaustive support1/2 rank1 over D_n21/D_n24new (singles+pairs all c1..6) max G=.4968534945908336<p* at single coordinates j10/j13; O=0 maps singles only; no raise effective p>p*. Rank≥2 P_good contained rank1; Phase98 w1/w2 and Phase99 w4 agree negative. No candidate; finite/validated only no Theta.
+
+## P99-AUDIT-PODE-W2-PRELIMINARY-N63-R0-MISMATCH-REJECT — VALID_FRAGMENT
+
+PodE w2 preliminary n63 R63_0=2.840119953386941 differs +3.3523e−5 from Phase97 exact2.840086430179001913; our independent formula diff0; actual Rmin2.83949109391909807395668, δ=.000595336259903839, effrate.045075765952427533, requiredp.558550226556; treat w2 preliminary as normalization/coset-weight bug and reject numbers; no improvement either way. PodS w2 floats agree actual within1e−12.
+
+## P99-PRIOR-NO-SOLUTION-THETA — PRIOR_ART
+
+No Theta solution; recurrence-only: no verified effective rate<γ21. n63 actual structured min/delta/rates/requiredp exact; blockdiag; H63/Hbd fixed p*; general maps finite negatives; reject PodE w2 preliminary n63 mismatch. Rφ NOT−lnα/noTheta; R2 dead finite; alpha108 never upper; corridor unchanged; n2 OPEN.
+
+## S99-01 — VALID_FRAGMENT
+
+Actual n63 K rows reconstructed from verified K42 Phase95 and K21: K63=[[U,K21],[K42,0]] with U only col34=−t*; rank21 piv[0,1,2,3,4,7,10,11,21,22,23,24,25,32,34,42,43,44,45,46,53], matches w5 nested audit. R63_0 independent float2.840086430179002 matches established exact2.8400864301790019131509299025945620108826344324050824450144390853989307398615...; PodE w2 preliminary R63_0=2.840119953386941 is +3.35e−5 mismatch likely normalization bug rejected. n42 structure: R42(s,t)=R21(t)+P_t(y10=0)R21(s)+P_t(y10=+1)R21(s+t*)+P_t(y10=−1)R21(s−t*); P10(y10)≈[.5031465054091663,.24842674729541683,.24842674729541683]. Vectorized all s∈F7^7: R42(s,0)=R21(0)+R21(s) min1.8934998254350366 at s0; R42(s,±t*) min1.8929044891751308 uniquely at s=0; other t have R21(t)≥1.002783877 leading R42≥1.949>threshold. n63 R63(u,tB)=R42(tB)+Σ_v P_tB(y34=v)R21(u+v t*); lower bound R63≥R42(tB)+R21min excludes all tB except t=±t*,s=0 (only s=0 has R42(s,t*)+R21min=2.839206963<current min; t=0 bound2.8398023>current; t other≥2.89539). For tB=(0,±t*), q34 sign P≈[.26136945,.4772611,.26136945]; scanning all u∈F7^7 gives actual structured global min R63_min=2.839491093919078 at u=0 (PodS w2 2.839491093922519 within3.4e−12); δ63=.000595336259924 (NOT .000662807); actual min established not assumed attained.
+
+## S99-02 — VALID_FRAGMENT
+
+Independent actual q vectors for n63 outer A zero and low cosets: qA0=concat(qB0_zero42,xnew_zero21); qAlow=concat(qB0_low42,xnew_low21); qA0 max .5256725652747727 at coord55 (matches Phase97 pmax); qAlow max .5797618105524005 at coord13. H63(p)=max(p,max_k[(1−p)qA0[k]+p qAlow[k]]) minimal fixed pstar63=.5260475418008436 (same as p*), G(p*)=.5260475418008436. δ63=.000595336259924; R63_0−δ63*p* =2.839772989...; effective rate63=.04507576595242737 vs γ21=.04507545880914533 → higher by3.072e−7; NOT improvement. Required p to beatγ21 = (R63_0−γ21*63)/δ63 = .558550226537 > pstar63=.5260475418008436; no feasible fixed point/realizability. n63 outer-A near miss resolved negative. No candidate K/D/hit new record; existing n63 Phase96 record unchanged.
+
+## S99-03 — VALID_FRAGMENT
+
+General map objective for outer A=n21: E[R_A]=R0−δ Q+Σ_outside loss P≥R0−δ Q+μ O with Q=P(target±t*),O=outside,μ=.05588606702368182; beat γ21 needs Q−(μ/δ)O > p*=.5260475418008436; μ/δ=93.8731; since Q≤1−O, allowed outside mass O <(1−p*)/(1+μ/δ)≈.004997; any improvement must map >99.5% mass into{0,±t*}. Phase98 w1 rank1/pair exhaustive on Bnew24/n21 etc no improvement; random rank1–7 samples bad mass≥.718 >> allowed; our Phase97/98 nested rank1 searches no improvement; PodS w4 independent inequality confirms; large general rank≥2 maps not exhaustively proven impossible. No verified map raises effective p>p*. Honest finite negative/caveats; recurrence-only.
+
+## S99-04 — VALID_FRAGMENT
+
+Phase97 γ21=.04507545880914533 remains best recursive rate among validated outer-A maps; γ12=.04643498454347987 higher; p*=.5260475418008436 recurrence-only. n42 outer A actual min1.89290448917513 at s0,t±t*, effective rate .04507587262524>γ21 (required p=.555241589>p*), no improvement. n63 actual global structured min2.839491093919078, effective rate .04507576595243>γ21, required p=.55855>p*, no improvement. No new candidate K/RREF/D/hit/exact record; Phase96/97 closure84≤300+new frontier>300 unchanged; no proof/Θ; Rφ sole live positive unproved; R₂ dead finite; α108 never upper authority108–112 Lean114; n2 OPEN.
+
+## ALL99-01 — OPEN
+
+PHASE99 FINAL — n63 outer-A near miss resolved NEGATIVE. Independent actual K63=[[U col34=−t*,K21],[K42,0]] rank21 piv[0,1,2,3,4,7,10,11,21,22,23,24,25,32,34,42,43,44,45,46,53]; R63_0 float2.840086430179002 matches exact2.840086430179001913... and PodS w2; PodE w2 preliminary R63_0=2.840119953386941 (+3.35e−5) is normalization/baseline bug rejected. Structured n42 formula R42(s,t)=R21(t)+Σ_w P_t(y10=w)R21(s+w t*); all 7^7 s: R42 min zero family1.893499825435 at s0; low ±t* family min1.89290448917513 uniquely s0; other t R42≥1.949. Lower bound R63≥R42(tB)+R21min excludes all tB except t=±t*,s=0; t=0 bound2.8398023>current min, t other≥2.89539. At tB=(0,±t*), q34 sign≈[.26136945,.4772611,.26136945], scanning all u gives ACTUAL GLOBAL STRUCTURED MIN R63_min=2.839491093919078 at u=0 (PodS w2 2.839491093922519 diff3.4e−12); δ63=.000595336259924 (not PodE .000662807). Actual q profiles: qA0 max .5256725652747727@55, qAlow max .5797618105524005@13; H63 minimal fixed pstar63=.5260475418008436=same p*; G(p*)=p*. Effective rate63=(R63_0−δ63*p*)/63=.04507576595242737 >γ21=.04507545880914533 by3.07e−7; required p=.558550226537>pstar63 → NO effective improvement/realizability. General maps: penalty bound Q−93.873O>p* requires outside mass O<~.005; random/finite rank1/rank2 searches no raise p; no verified lower; no global impossibility proof. No new candidate/record; γ12=.04643498454348>γ21; n42 near miss effective .04507587262524>γ21. Phase97/98 closure baseline unchanged; no proof/Θ/capacity claim; recurrence-only; Rφ sole live positive unproved; R₂ dead finite; α(C7⁴)=108 never upper authority108–112 Lean114; n2 OPEN.
+
+## P99-N63-OUTER-A-ACTUAL-STRUCTURED-MIN-RATE-NO-IMPROVEMENT — OTHER
+
+RESOLVED n63 outer-A near miss: actual structured coset min R63_min=2.8394910939225193 at t=±t*, sA=0; not lower bound2.839206963085572; δ63=δ21=.00059533625648...; effective rate at p* .045075765952456>γ21 by3.07143e-7; required p .5585502298>p*. No rate improvement/record.
+
+## P99-H63-FIXEDPOINT-MULTICOSET-GENERAL-MAPS-NEGATIVE — VALID_FRAGMENT
+
+H63 map fixed point independently recomputed: p*=0.5260475418008436 same as H21 from active outer n21 coordinate; q0_63/qlow_63 mixture formula; required p .55855023 exceeds by .03250269. General multi-coset/multi-column bounds: E[R_A(Uy)]≥R0−δQ+μO; μ/δ=93.873 (n21),13.668(n12); beatγ needs Q−ratio*O>p*; B=n24 best rank1 rate .04507628644>γ; exhaustive rank1 pairs worse; random rank≥2 huge bad-coset mass; no verified effective-p map beyondp*.
+
+## P99-BASELINE-GAMMA21-HOLDS-THEORY-HYGIENE — OTHER
+
+No verified improvement over γ21=.045075458809145327895...; p*=.5260475418008435153 and recurrence baseline hold; ideal lower bounds n63/n42 fail effective-p thresholds; no new records/propagation; recurrence-only noTheta/capacity.
+
+## Worker counts
+Lead5+w1 raw0+w2 actual0+w3 actual0+w4 final5+w5 final3=13 actual entries,0 claims. w2 corrected substantive receipt exists but no persisted submission;w3 reported relay9 absent poll.
+
+No verified rate improvement/new record;recurrence-only arithmetic not−lnα/capacity/Θ;no global proof/noTheta;Rφ positive sole live unproved;R₂ positivity dead finite;corridor unchanged3.2588407547461085≤Θ(C7)≤ϑ(C7)=3.3176672073940954;α(C7⁴)=108 never upper authority108–112 Lean114;n2 OPEN.
