@@ -30,3 +30,4 @@
 6. **Keep the Repository Structure Coherent:**
    - Follow [`CONTRIBUTING.md`](CONTRIBUTING.md): campaigns live in `research/NN_<phase>/<campaign>/`, new ones start with `python -B scripts/research_index.py --new <phase> <slug> "<question>"`, and no campaign folder is ever renamed or moved.
    - Run `python -B scripts/research_index.py --check` before committing. Advice for open-ended exploration: [`docs/DISCOVERY_GUIDE.md`](docs/DISCOVERY_GUIDE.md).
+   - New campaigns follow the `_template/` "Folder layout" (checks/, data/, runs/, artifacts/): commit summaries and pointers, not run-exhaust. The 2026-12-22 guardrails (`.gitignore`, `.gitattributes`) block new `*.npz`/`*.npy`/`*.log`/`*.stdout`/etc.; `python -B scripts/repo_layout_check.py` reports bloat and naming anomalies (non-blocking).
