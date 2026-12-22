@@ -248,4 +248,5 @@ What changed in the corridor or in the diagnostic map, and what the next campaig
 - **2026-12-21 23:18 EST (Phase 63)** — New n12 record propagates additively: n15 .711578943243, n18 .855935684631, n21 .988771071439, n24 1.118176560579. All verified, positive, above n9. No Rphi≤0. Pod V: 33 entries,0 claims. See `PHASE63_SYNTHESIS.md`.
 - **2026-12-21 23:28 EST (Phase 64)** — I_q/Rphi audit: known ratios17.706–21.618 (D133 outlier); no blowup, no dimension-free bound. Rphi positivity alone doesn’t imply weak TRMI; Iq≤C Rphi would give β=1/C, observed C≈21.6 gives β≈.046. Pod V: 29 entries,0 claims. See `PHASE64_SYNTHESIS.md`.
 - **2026-12-21 23:39 EST (Phase 65)** — New n15 Rphi record .701946172904 (D539, rank5) from anneal, beats .711578943243 by .009632770; still >n9 .429682791149; R2 .429171463 positive. Pod V: 32 entries,0 claims. See `PHASE65_SYNTHESIS.md`.
+- **2026-12-21 23:45 EST (Phase 66)** — New n18 Rphi record .854436835857356 from n15new⊕line (rank6,D1617), beats .855935684631 by .001498849. No new n21/n24. n18² length36 not24. Pod V: 30 entries,0 claims. See `PHASE66_SYNTHESIS.md`.
 
