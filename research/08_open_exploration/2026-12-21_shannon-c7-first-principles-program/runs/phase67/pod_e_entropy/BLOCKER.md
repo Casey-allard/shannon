@@ -1,4 +1,4 @@
-# BLOCKER (Phase 67) - TWO NEW RECORDS found/verified; remaining: w1 docs present, w5/w3 docs pending; no global optimality proof (finite/partial stochastic search); no all-n proof/no unconditional Theta; corridor unchanged
+# BLOCKER (Phase 67) - TWO NEW RECORDS found/verified; remaining: w1 docs present, w5/w3 FINAL docs present; no global optimality proof (finite/partial stochastic search); no all-n proof/no unconditional Theta; corridor unchanged
 
 **Lead:** c7-pod-e. Timeline solve-phase67.
 
