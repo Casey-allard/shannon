@@ -115,7 +115,7 @@ extern "C" double eval_order(const uint8_t* D, const double* r, int m, int n,
             for (int l2 = lev + 1; l2 < n; ++l2) {
                 if (levels3) {
                     levels3[l2] = 0.0; levels3[n + l2] = 0.0;
-                    levels3[2 * n + l2] = 0.0;
+                    levels3[2 * n + l2] = total_mass;
                 }
             }
             break;

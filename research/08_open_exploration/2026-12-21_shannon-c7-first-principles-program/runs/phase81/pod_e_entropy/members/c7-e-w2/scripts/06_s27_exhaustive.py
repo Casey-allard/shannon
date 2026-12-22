@@ -202,9 +202,11 @@ def main():
     def full_metrics(order):
         r = fe.eval_full(order)
         ec = r["EC"]
+        # after the partition is discrete, EC at remaining levels equals total_mass=1
+        ec = np.where(ec <= 0, 1.0, ec)
         lnsum = 0.0
         for c in ec:
-            lnsum += np.log(max(c, 1e-300))
+            lnsum += np.log(c)
         RJ = -lnsum - fe.target
         Rfull = -np.log(np.sum(fe.r * fe.r)) - fe.target
         return {"R_phi": float(r["R_phi"]), "R2": float(r["R2"]), "R_J": float(RJ),

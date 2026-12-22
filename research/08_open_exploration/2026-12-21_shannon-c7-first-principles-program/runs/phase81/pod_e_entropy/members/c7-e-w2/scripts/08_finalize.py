@@ -253,7 +253,7 @@ Strategies: multistart local descent (ls), ILS, simulated annealing (SA), evolut
 - Total completed-worker order evals: **{total_evals}**.
 - Local-optima archive by worker (JSONL):
 {chr(10).join(loc_lines)}
-- **Candidates with delta < -1e-9: {n_candidates}** (`outputs/search/candidates.jsonl`, empty if 0). No strict improvement; best distinct nonzero local-optimum deltas found are positive (~+0.0013 to +0.0048), all below-baseline hits are float summation ties (~1e-14). No S21 order below baseline.
+- **Candidates with delta < -1e-9: {n_candidates}** (`outputs/search/candidates.jsonl`, empty if 0). No strict improvement; all strict nonzero local-optimum deltas are positive (smallest logged positive ~+0.000122; nearest distinct nearby local optima +0.0013..+0.0048); all below-baseline hits are float summation ties (~1e-14). No S21 order below baseline.
 
 ## Peer poll (w1 snapshot at finalize)
 

@@ -38,7 +38,7 @@ C++ fast evaluator baseline (used for search, float summation): `{'R_phi': 1.243
 - `three_cycles`: n=5850, improved=0, ties=526, worse=5324, min_delta=-3.197442310920451e-14
 - exhaustive 720 n6 internal orders with n21 identity: `{'n': 720, 'min_delta': 0.0, 'max_delta': 0.18210085672263787, 'n_improved': 0, 'n_ties': 96, 'n_worse': 624, 'best_value': 1.2437452145114953, 'sec': 10.15}`
 - random block interleavings (400 sampled; total C(27,6)=296010): `{'n': 400, 'min_delta': -1.6191492591133283e-12, 'max_delta': 5.435651928564766e-13, 'n_improved': 0, 'n_ties': 400, 'n_distinct_round12': 3, 'all_within_1e-11': True, 'note': 'all C(27,6)=296010 block interleavings are exactly neutral by additive decomposition; 400 sampled with full evaluator'}`
-- `metrics_baseline`: `{'R_phi': 1.2437452145114953, 'R2': 0.7755337971408327, 'R_J': 2072.8886435813815, 'R_full': -0.42000420806011896, 'target': 5.456190130131173, 'C_full': 0.006498486846214757}`
+- `metrics_baseline`: `{'R_phi': 1.2437452145114953, 'R2': 0.7755337971408327, 'R_J': 0.5620598867437678, 'R_full': -0.42000420806011896, 'target': 5.456190130131173, 'C_full': 0.006498486846214757}`
 
 ### S21 unfrozen internal order (D7721 m=7721), exhaustive single moves (`outputs/04_diag.json`)
 - all single moves (210 swaps + 420 insertions + 190 non-adjacent reversals = 820): n=820, improved=0, ties=231, worse=589, min_delta=-4.440892098500626e-14
@@ -66,7 +66,7 @@ Strategies: multistart local descent (ls), ILS, simulated annealing (SA), evolut
 - `w1sa1_81005`: records=9, min_delta=0.00012189739899781671, n_within_1e-9=0, strict_below<-1e-9=0, distinct_round10=8
 - `w1sa2_81006`: records=9, min_delta=0.0, n_within_1e-9=2, strict_below<-1e-9=0, distinct_round10=8
 - `w1sub1_81008`: records=1, min_delta=0.0, n_within_1e-9=1, strict_below<-1e-9=0, distinct_round10=1
-- **Candidates with delta < -1e-9: 0** (`outputs/search/candidates.jsonl`, empty if 0). No strict improvement; best distinct nonzero local-optimum deltas found are positive (~+0.0013 to +0.0048), all below-baseline hits are float summation ties (~1e-14). No S21 order below baseline.
+- **Candidates with delta < -1e-9: 0** (`outputs/search/candidates.jsonl`, empty if 0). No strict improvement; all strict nonzero local-optimum deltas are positive (smallest logged positive ~+0.000122; nearest distinct nearby local optima +0.0013..+0.0048); all below-baseline hits are float summation ties (~1e-14). No S21 order below baseline.
 
 ## Peer poll (w1 snapshot at finalize)
 
