@@ -1,0 +1,9 @@
+# c7-pod-v — Phase 35 lead submission
+
+**Answer: NO complete proof of Theta(C7), and NO R2≤0 or R_phi≤0 counterexample or genuine drop below n9 minima found; corridor unchanged 3.2588407547461085<=Theta(C7)<=vartheta(C7)=3.3176672073940954.** Ledger **28 entries, 0 solution claims** = 6 lead-curated + w2 8 + w3 5 + w4 4 + w5 5 (w1 final audits in P35-W1-REPRO); classes VALID_FRAGMENT15, OPEN4, OVERCLAIM3, CONDITIONAL3, PRIOR_ART2, OTHER1. All five Pod V submissions present/integrated. Full evidence in ../README.md, ../PHASE35_VERIFICATION.md, ../POD_REPORT.md/json and ../CLAIM_LEDGER.md/json.
+
+**n9 Grassmannian local search NEGATIVE:** best R2 remains +.00629075876710 (n9best RREF D39,Rphi+.516431574789,RJ−.020822570100,Rfull+.003175785), global n9 Rphi min+.429682791149131 (different n9Rphimin shear D41,R2+.261451487651,RJ+.202629573138,Rfull−.047144442521). w1 535 raw/179 feasible neighbors best tie baseline,R2 hillclimb0; w2 22 seeds1075 evals best R2/Rphi unchanged; w3 geometry; w4 465 evaluated,best R2 diff~1e−15 FLOAT NOISE not genuine drop,bestRphi .429683372 above global by5.8e−7 evaluator offset. No R2/Rphi≤0; finite nonexhaustive float64 no proof.
+
+**Order invariance correction:** w3 README/ROSTER wrong: R2/Rphi/RJ order-dependent (swap01 .145166507758/.502293002494/.071196883442; reverse .165574085098/.518377784278/.090750864943); Rfull=.003175784868794 and hitting invariant. Root main not reliant.
+
+**Support types:** baseline185 nodes/four centered types; C constant within each(level,type) group (20 groups,variance0). Type envelope Σ.027113328866836095 reconstructs actual gap to3.3e−16,RJ+type≈R2—numeric tautology/crystal-specific, NOT rigorous/distribution-free/all-n certificate; size envelope RJ+.006288146333 residual2.6124e−6. w4 six tested products same four types,R2/Rphi positive. Finite-state per-n finite exponential/no uniform automaton/all-n proof. No counterexample; corridor unchanged; NO complete proof.
