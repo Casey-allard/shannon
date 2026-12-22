@@ -10,7 +10,7 @@ identity optimal;ways362880=9!;ΔN=0;no N18-driven propagation. n21 exact
 all2^21 subset DP NOT completed: w3 C++ implemented all2^21/22,020,096
 transitions/collision masks2,002,367, but cost phase≈7.84e9 prefix-block evals
 did not finish after~2min and was halted;no exact n21 min/tie certificate;
-ΔM pending/unverified. Heuristic full-D order search2540 evals (210 swaps,420
+ΔM pending/unverified. SUPPLEMENTAL CROSS-POD: PodE closed-lattice exact n21 DP states108506/edges1391517 reports opt equals identity/baseline within rounding (−8.88e−16); pod_v audit classifies exact float tie baseline,no strict genuine lower; tiny decimal diffs ulp sign-unstable; no new n21 record/no propagation. Pod S w3 full2^21 did not complete;w4 invalid. Heuristic full-D order search2540 evals (210 swaps,420
 insertions,210 reversals,200 random perms,1500 hillclimb) found no lower,
 identity best,baseline `.9468978101681191`;not global proof. w4 independent
 exact_dp verifier INVALID (wrong minRphi11.409/bestcost15.154 vs true4.56522),

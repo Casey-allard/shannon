@@ -99,8 +99,8 @@ def eval_order(order, label):
     # cache phi values keyed by C string (exact same rounded Decimal)
     cache={}
     for lev,j in enumerate(order):
-        keys=keys*3+dig[:,j]
-        # sort rows by key; group contiguous
+        # sort rows by PARENT prefix key; then split by coordinate j
+
         idx=np.argsort(keys,kind="stable")
         ks=keys[idx]
         # boundary positions
@@ -135,6 +135,7 @@ def eval_order(order, label):
                 E_level+=gm*ph
                 Eneg_level+=gm*(-C.ln())
         Ephi+=E_level; Eneg+=Eneg_level; RJsum+=-EC_level.ln()
+        keys=keys*3+dig[:,j]
     res={"order":order,"Rphi":str(Ephi-target),"R2":str(Eneg-target),"RJ":str(RJsum-target),
          "Rfull":str(-Cfull.ln()-target),"Ephi":str(Ephi),"n_phi_new":nphi,
          "seconds":round(time.time()-t0,2)}
