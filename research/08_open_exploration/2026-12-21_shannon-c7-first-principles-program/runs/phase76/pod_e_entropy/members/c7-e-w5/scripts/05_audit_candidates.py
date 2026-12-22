@@ -145,6 +145,8 @@ def main():
                     help="audit every collected matrix, even inferior archived ones")
     ap.add_argument("--shas", default="", help="comma-separated sha16 prefixes to force-audit")
     ap.add_argument("--force-reaudit", action="store_true", help="ignore cached audit results")
+    ap.add_argument("--only-forced", action="store_true",
+                    help="audit only --shas matrices (still skips baseline-equivalent)")
     args = ap.parse_args()
     force_shas = {x.strip() for x in args.shas.split(",") if x.strip()}
     src = json.loads(Path(args.json).read_text())
@@ -184,8 +186,11 @@ def main():
         # states within float64 noise of baseline are skipped (float rendering
         # noise is ~1e-13; genuine improvements in past phases are >=1e-4).
         clear_better = rp is not None and rp < base_float - 1e-9
-        important = (args.all or clear_better or e["matrix_sha16_rref"] in force_shas or
-                     (fin and rp is None))
+        if args.only_forced:
+            important = e["matrix_sha16_rref"] in force_shas
+        else:
+            important = (args.all or clear_better or e["matrix_sha16_rref"] in force_shas or
+                         (fin and rp is None))
         if not important:
             print(f"skip archived/non-improving {e['matrix_sha16_rref']} n={n} "
                   f"rank={e['rank']} minReportedRphi={rp} baseline_float={base_float}", flush=True)
