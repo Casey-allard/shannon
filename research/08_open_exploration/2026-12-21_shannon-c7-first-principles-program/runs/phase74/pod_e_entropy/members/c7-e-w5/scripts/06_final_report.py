@@ -234,6 +234,10 @@ def main():
                              for w in ("c7-e-w1", "c7-e-w2", "c7-e-w3")}
     unverified_claims = bool(any(claimed_below_by_peer.values()) and not new_best)
 
+    best_cand = None
+    if cand_summary:
+        best_cand = min(cand_summary, key=lambda c: float(c["stats_decimal70"]["R_phi"]))
+
     # per-worker audited new-best flags
     worker_audited_better = {}
     for w in ("c7-e-w1", "c7-e-w2", "c7-e-w3"):
@@ -253,6 +257,7 @@ def main():
         "R_phi_le_zero_found": bool(rphi_le_zero),
         "all_audited_candidates_structurally_valid": bool(all_cands_valid),
         "worker_audited_new_best": worker_audited_better,
+        "best_audited_candidate": best_cand,
         "candidate_collection": coll_summary,
         "peer_final": peer_final,
         "peer_poll_meta": {k: poll.get(k) for k in ("generated_at", "tag")},
@@ -312,6 +317,10 @@ def main():
     L.append("new_best_found: %s" % report["new_best_found"])
     L.append("R_phi_le_zero_found: %s" % report["R_phi_le_zero_found"])
     L.append("worker_audited_new_best: " + json.dumps(worker_audited_better))
+    if best_cand:
+        L.append("best audited candidate: sha=%s D=%s pivots=%s dec70 R_phi=%s R2=%s" % (
+            best_cand["sha16"], best_cand["D"], best_cand["pivots"],
+            best_cand["stats_decimal70"]["R_phi"], best_cand["stats_decimal70"]["R2"]))
     if onb:
         L.append("order-neighborhood: evaluated %s unique one-move orders; better >1e-10: %s; best=%s delta=%s; strict_wide_local_optimum=%s" % (
             onb.get("n_evaluated"), onb.get("n_better_than_baseline_gt_1e-10"),
@@ -341,7 +350,8 @@ def main():
         "new_best_below_ordered_baseline_R_phi": bool(new_best),
     }
     for w in ("c7-e-w1", "c7-e-w2", "c7-e-w3"):
-        checks["%s_best_audited_PASS" % w.replace("-", "_")] = bool(worker_audited_better[w])
+        if peer_final[w]["any_reported_R_phi_below_baseline"] or worker_audited_better[w]:
+            checks["%s_new_best_audited_PASS" % w.replace("-", "_")] = bool(worker_audited_better[w])
     if onb:
         checks["baseline_order_wide_local_optimum_761_moves"] = bool(
             onb.get("baseline_is_strict_wide_local_optimum") and
@@ -352,9 +362,11 @@ def main():
             "Decimal70 R_phi " + bsum["stats_decimal70"]["R_phi"][:38] + "...; R2 "
             + bsum["stats_decimal70"]["R2"][:38] + "...")
     if new_best:
-        head += ". New best candidate(s) audited: " + ", ".join(
-            f"{c['sha16']} n{c['n']} R_phi {c['stats_decimal70']['R_phi'][:32]}"
-            for c in cand_summary if c["candidate_strictly_better_R_phi"])
+        head += ". New best candidate(s) audited (best first): "
+        better = sorted([c for c in cand_summary if c["candidate_strictly_better_R_phi"]],
+                        key=lambda c: float(c["stats_decimal70"]["R_phi"]))
+        head += ", ".join(f"{c['sha16']} n{c['n']} D{c['D']} R_phi {c['stats_decimal70']['R_phi'][:42]}"
+                          for c in better[:4]) + f" ({len(better)} distinct below-baseline variants audited PASS)"
     else:
         head += ". No R_phi below the ordered baseline among audited peer candidates; no R_phi<=0."
     submission = {
@@ -386,6 +398,7 @@ def main():
         "R_phi_below_baseline_found": bool(new_best),
         "R_phi_le_zero_found": bool(rphi_le_zero),
         "candidates": cand_summary,
+        "best_audited_candidate": best_cand,
         "worker_audited_new_best": worker_audited_better,
         "peer_final": peer_final,
         "candidate_collection": coll_summary,

@@ -244,6 +244,11 @@ def main():
     chk("ordered_vs_natural_level_Ephi_deltas_sum_to_Rphi_delta",
         abs(sum(ephi_delta) - (base_float - float(r_nat["R_phi"]))) < 1e-11,
         {"sum": sum(ephi_delta), "Rphi_delta": base_float - float(r_nat["R_phi"])})
+    chk("previous_natural_order_R_phi_matches_phase73_float",
+        abs(float(r_nat["R_phi"]) - 0.9694505041325909) < 1e-11,
+        {"r_nat_float": float(r_nat["R_phi"]),
+         "phase73_float": 0.9694505041325909,
+         "order_q": prev_natural_order})
     out["fragility_and_trie"] = {
         "single_hit_words": 720, "double_hit_words": 9524,
         "single_hit_by_coord": {str(i): int(single_by_coord[i]) for i in range(n)},
