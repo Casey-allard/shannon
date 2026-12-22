@@ -1,3 +1,3 @@
-# c7-pod-v — Phase101 lead final updated
+# c7-pod-v — Phase101 lead corrected
 
-n21 rank1 gap FULLY CLOSED:independently audited/rerun complete BnB global max P(ℓ=±1)≤.52604748427<p* margin5.753e−8;plus independent full-gain enumeration. n24new/n30new OPEN. w3 Fourier rejected/withdrawn. Baseline unchanged;recurrence-only NOTTheta.
+RETRACTED invalid n21 global Pmax BnB bound (dfs1 skipped t0). Standing:n21 full-gain exhaustive enumeration valid;n24/n30 actual-gain later closed Phase102;global P1 n21/n24/n30 not established. Baseline unchanged;recurrence-only NOTTheta.

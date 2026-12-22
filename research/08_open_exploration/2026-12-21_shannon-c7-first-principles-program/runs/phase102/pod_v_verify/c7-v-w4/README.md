@@ -1,0 +1,3 @@
+# c7-v-w4 — Phase102 FINAL: **RIGOROUS rank1 actual-gain no-improvement** for n24new/n30new × outer n21/n12 via fixed complete bad-symbol BnB (leaves21/29; min costs exceed Effstar by +1.738e−5, +1.0369e−4, +9.440e−6, +5.632e−5). **AUDIT ALERT:** Phase101 w1 n21 BnB calls dfs(1) fixing t0=0 → claimed complete n21 P1 proof invalid as stated; retract/re-run fixed. Global P1max≤p* open/no counterexample. No candidate/new record; recurrence-only not Θ/capacity; Rφ live unproved; R₂ dead finite; α108 never upper; n2 OPEN.
+
+**6 entries** S102-01..05,ALL102-01. `submission.json` sha256 `3570c1c8c76ec1a997d179582e04767767c3bb408a66a9425d9ba12317268cbf`. See [submission.md](submission.md).

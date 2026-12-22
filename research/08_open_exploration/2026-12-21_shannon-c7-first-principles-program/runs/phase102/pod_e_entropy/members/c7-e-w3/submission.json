@@ -1,0 +1,27 @@
+{
+ "worker": "c7-e-w3",
+ "phase": 102,
+ "role": "F2 factor reduction / exact verification / validator / BnB audit",
+ "verdict": "NO_COUNTEREXAMPLE; NO_COMPLETED_RIGOROUS_P1_BOUND_NEW; EXACT_F2_REDUCTIONS_AND_VERIFICATION; PHASE101_N21_BNB_SOUNDNESS_BUG",
+ "pstar": "0.526047541800843515323827385989659804076866996857617517259921239713460794955809936041061796097741786121214399487513841393",
+ "best_p_plus": {"n21": "0.4968534945908335864835877024580006010349732", "n24new": "0.4984566348240827904950316305390279153279318", "n30new": "0.5101904411334427211845098060832188203132382"},
+ "best_gains": {"n21": {"G21": "0.00029579490118985926527991155419291470", "G12": "0.00176477157008452459659028594920032479"}, "n24new": {"G21": "-0.0046998718580882843929342809176005980", "G12": "-0.0042751353619069517773632366304185515"}, "n30new": {"G21": "0.00030373486906307362664881125621731230", "G12": "0.00181214300723123621549353260514884798"}},
+ "verification": {"n_checks": 65, "n_pass": 65, "all_ok": true, "Z": {"n21": "7.8321922181610704917367472792121015118711990762991682449564", "n24new": "10.509473441956600183053041368687689075358434600677376043761", "n30new": "18.922399020411323030148533499400959568905055262424668702201"}, "dimW": {"n21": 13, "n24new": 14, "n30new": 19}, "rankK": {"n21": 7, "n24new": 8, "n30new": 10}, "rows": {"n21": 7721, "n24new": 22755, "n30new": 355543}, "pairs": {"n21": 3860, "n24new": 11377, "n30new": 177771}},
+ "validator": {"n_checks": 33, "n_pass": 33, "all_ok": true},
+ "f2_identities": {
+   "n24new": "W24=W21 (+) <(r,x0)>; p_+*Z24 = good_D21(t) + 2u^3*good_C(lambda_C.t+sigma); t in F7^13, sigma in F7; verified random functional identity",
+   "n30new": "D9 has 47 distinct y rows; y5 distinct counts 11/18/18; row counts 11*7721+18*7517*2=355543; p_+*Z30=sum_{distinct y} u^wt(y) good_{X(y5)}(m.x+s.y); verified random functional identity",
+   "coset_weight_identity": "sum_{x in C_+} u^wt(x) == sum_{x in D21} u^wt(x) mod minimal polynomial m(u)=u^3-2u^2-u+1 (exact integer polynomial congruence); histograms differ",
+   "Z24_factor": "Z24=(4u^2+2u-1)Z21", "Z30_factor": "Z30=(Sy0+2Sy1)Z21"
+ },
+ "bnb_audit": {
+   "finding": "Phase101 w1 bnb_bad.cpp calls dfs(1,0,t), fixing t[0]=0; only t[1..12] branched for d=13; covers hyperplane only.",
+   "reproduction": {"nodes": 11951440, "pruned": 10244089, "leaves": 0, "minPrunedAcc": 0.34627434183638106, "elapsed_s": 42.2, "matches_w1_output_exactly": true},
+   "corrected_solver": "scripts/bnb_w3.cpp (dfs(0)); corrected full n21 run see outputs/04_bnb_n21_corrected.json (status in README)",
+   "n24f2_partial": {"nodes": 1000001, "pruned": 857133, "leaves": 0, "complete": false},
+   "n24coset_only": {"max_good_over_Cw_found": 0.832458713530, "note": "decoupled coset bound false; NOT a total counterexample"}
+ },
+ "rigorous": ["D/Z/W/ranks and F2 block structure verification", "exact Decimal distributions/gains for stated best functionals", "F2 decomposition identities", "BnB source audit + exact reproduction of w1 output", "coset/D21 weight-sum polynomial identity"],
+ "search_only": ["all-ell P1<=p* for n24new and n30new", "full gain bound for n24new/n30new", "n24 F2-reduced BnB partial, n30 BnB not attempted"],
+ "scope": "recurrence-only, no Theta(C7) claim; corridor unchanged; writes only under members/c7-e-w3"
+}
