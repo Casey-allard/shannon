@@ -1,0 +1,9 @@
+import json,os,time,importlib.util,numpy as np
+HERE=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(os.path.dirname(HERE),'outputs')
+spec=importlib.util.spec_from_file_location('lib',os.path.join(HERE,'n27_lib.py')); lib=importlib.util.module_from_spec(spec); spec.loader.exec_module(lib)
+P36='/Users/casey.allard/Library/Mobile Documents/com~apple~CloudDocs/shannon/research/08_open_exploration/2026-12-21_shannon-c7-first-principles-program/runs/phase36/pod_s_spectral/w1_n21_direct/scripts/01_n21_products.py'; sp=importlib.util.spec_from_file_location('p36',P36); p36=importlib.util.module_from_spec(sp); sp.loader.exec_module(p36)
+t0=time.time(); D,wt=lib.buildD27_product(); w=lib.weights_from_wt(wt); Z=float(w.sum()); print('D',len(D),'Z',Z,'buildsec',round(time.time()-t0,2),flush=True)
+t=time.time(); ss=lib.stats_fast_safe(D,w,27); ts=round(time.time()-t,2); print('safe sec',ts,'Rphi',ss['R_phi'],'R2',ss['R2'],'RJ',ss['R_J'],flush=True)
+# p36 direct baseline (known ~8.6s) for validation
+t=time.time(); sp36=p36.stats(D,w,range(27),27); tp=round(time.time()-t,2); print('p36 sec',tp,'Rphi',sp36['R_phi'],'R2',sp36['R2'],'RJ',sp36['R_J'],flush=True)
+out={'K27_original':lib.K27.tolist(),'order':list(range(27)),'rank':9,'D':int(len(D)),'Z':Z,'stats_safe':ss,'stats_p36':sp36,'safe_p36_diffs':{k:ss[k]-sp36[k] for k in ['R_phi','R2','R_J','R_full','E_a','target','C_full']},'timings':{'build':round(time.time()-t0,2),'safe':ts,'p36':tp},'hitting_theorem':{'rank':9,'total_coeff_tuples':7**9,'nonzero_coeffs':7**9-1,'bad_all_incl_zero':1,'bad_nonzero':0,'method':'factor full hitting n21(823542 bad0) & n6(48 bad0); OR theorem; order permutations preserve hitting'}}; json.dump(out,open(os.path.join(OUT,'01_seed_validation.json'),'w'),indent=1); print('DONE',round(time.time()-t0,2),flush=True)
