@@ -60,7 +60,8 @@ def load_candidates():
     for fp in [OUT / "peer_poll/top_candidates.json", OUT / "top_candidates.json"]:
         if fp.exists():
             try:
-                d = json.load(open(fp))
+                with open(fp) as f:
+                    d = json.load(f)
             except Exception:
                 continue
             for r in d.get("top", []):
@@ -80,7 +81,8 @@ def load_candidates():
     bp = OUT / "peer_poll/best_peer_candidate.json"
     if bp.exists():
         try:
-            d = json.load(open(bp))
+            with open(bp) as f:
+                d = json.load(f)
             if d.get("best"):
                 out.append(d["best"])
         except Exception:

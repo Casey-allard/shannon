@@ -158,7 +158,8 @@ def main():
     bestf = POLL / "best_peer_candidate.json"
     if bestf.exists():
         try:
-            d = json.load(open(bestf))
+            with open(bestf) as f:
+                d = json.load(f)
             if d.get("best"):
                 best_peer = d["best"]
         except Exception:

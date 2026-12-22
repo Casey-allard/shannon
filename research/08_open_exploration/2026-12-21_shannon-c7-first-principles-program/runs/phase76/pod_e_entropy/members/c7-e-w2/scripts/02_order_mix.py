@@ -158,7 +158,8 @@ def read_peer_best(tag, code):
     for p in sorted(STATES.glob("order_*.json")):
         if p.name == f"order_{tag}.json": continue
         try:
-            d=json.load(open(p))
+            with open(p) as f:
+                d=json.load(f)
         except Exception:
             continue
         if d.get("code")!=code: continue

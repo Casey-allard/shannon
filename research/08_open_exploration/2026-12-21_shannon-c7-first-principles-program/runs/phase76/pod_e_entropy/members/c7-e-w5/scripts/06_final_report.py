@@ -247,6 +247,23 @@ def main():
                 any(v.get("all_reported_R_phi_below_baseline") for v in sc["best_reported_by_n"].values())),
         }
 
+    base_float = al.PHASE76_BASELINE_INFO["n21_D7633"]["R_phi"]
+    rep_rphis = [(e.get("min_reported_R_phi"), e["matrix_sha16_rref"]) for e in items
+                 if e.get("min_reported_R_phi") is not None]
+    n_below = sum(1 for e in items if not e.get("baseline_equivalent") and
+                  e.get("min_reported_R_phi") is not None and
+                  e["min_reported_R_phi"] < base_float - 1e-9)
+    coll_summary["n_below_baseline_reported_rref"] = n_below
+    coll_summary["n_audited_distinct_rref"] = len(cand_summary)
+    coll_summary["global_min_reported_R_phi"] = (min(rep_rphis)[0] if rep_rphis else None)
+    coll_summary["global_min_reported_rref_sha16"] = (min(rep_rphis)[1] if rep_rphis else None)
+    coll_summary["audit_policy"] = (
+        "full independent audit of every worker/pod final-best witness, all five distinct "
+        "D7633 best-tier RREF witnesses, and one representative from every other distinct "
+        "reported below-baseline R_phi tier; remaining below-baseline entries are archived "
+        "coordinate-order snapshots of the same D=7633 code whose reported R_phi is never "
+        "below the audited best")
+
     claimed_below_by_peer = {w: peer_final[w]["any_reported_R_phi_below_baseline"]
                              for w in ("c7-e-w1", "c7-e-w2", "c7-e-w3")}
     unverified_claims = bool(any(claimed_below_by_peer.values()) and not new_best)

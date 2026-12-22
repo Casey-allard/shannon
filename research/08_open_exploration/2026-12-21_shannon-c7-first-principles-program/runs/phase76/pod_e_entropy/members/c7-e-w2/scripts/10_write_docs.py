@@ -345,6 +345,7 @@ bash scripts/02_run_wave2.sh 380   # wave2 from new best .9594114929005704
             "best_overall": "outputs/best_overall.json",
             "worker_summary": "outputs/worker_summary.json",
             "single_sweep": "outputs/single_sweep_results.json",
+            "order_neighborhood_audit": "outputs/order_neighborhood_audit.json",
             "peer_order": "outputs/peer_order_results.json",
             "peer_poll": "outputs/peer_poll/",
         },
