@@ -1,0 +1,81 @@
+{
+ "member": "c7-e-w5",
+ "role": "Phase102 independent PTC audit of w1/w2/w3 proofs/counterexamples (D/Z/bounds/certificates/gains/rates)",
+ "verdict": "FAIL/INCOMPLETE on Phase102 core target at finalize snapshot: no completed rigorous all-ell P1<=p* proof for n24new/n30new, no counterexample; CRITICAL audit finding: Phase101 n21 'complete exhaustive' BnB proof is unsound as written (dfs(1) fixes t[0]=0), and corrected full n21 BnB did not complete within snapshot (w3 300s run complete=false; w5 no-cap run still running).",
+ "snapshot_time_local": "2026-12-22T11:26:52-05:00",
+ "pass_checks": [
+  "Baseline D/Z/W independently verified: D signed ternary, zero row, negation-closed, weights=Hamming, K D^T=0, dimW 13/14/19, rankK 7/8/10, Z=7.8321922181610704917.../10.5094734419566001830.../18.9223990204113230301...; coordinate p_+ .4968534945908326/.4968534945908151/.4968534945902757 all < p*.",
+  "Exact thresholds theta_B=1-1/Z_B-p*: n21 .346274284305361119994166995296...; n24new .378800212416058040641960220516...; n30new .421105036531253054195399426364....",
+  "F2 structure independently verified: n24new y=0 rows 7721=D21, y=+-r rows 7517 each coset; n30new 47 y patterns: y5=0 11x7721=84931 D21, y5=+-1 18x7517 each coset. Dual parametrizations t=(s,t21) and t=(s6,t21) exact (dual identity maxdiff 0); distribution decompositions match direct to 4.3e-15 (n24) and 1.2e-13 (n30). Exact field identity sum_coset u^wt = Z21 (difference polynomial divisible by u^3-2u^2-u+1), hence Z24=(1+2u^3)Z21 and Z30=W0 Z21+2 W1 Z21.",
+  "w1 prep/bnb_input independently verified: C0/Cp/q0/qc/B21/x0 reproduce; p_+ formula max diff 8.3e-17; 11377-row bnb_input q formula error <=6.9e-18, theta meta 0.5082856320817906 is 2.8e-17 above exact (conservative), bad-mass to p_+ matches direct D24 to 7.5e-14; 04_exact.json candidate distribution/gains match.",
+  "w2 n30 factor binary independently verified: C0 multiset = D21 pivot chart, C1=coset, Y0/Y1 = 11/18 y patterns; random (c,tau) factor distributions match direct D30 to 7.9e-14. All 24 search_tau_1020001 restarts recomputed over all 7^6 tau match claimed values to 2.2e-16; best p_+=.5006822623893140519... exact, p2=.0308718658867, p3=.0082546960045, G21=-.003163544556, G12=-.002164092183 (both negative); <p* and below prior n30 best .5101904411334427.",
+  "w3 01_verify.json 65/65 PASS and 05_validator.json 33/33 PASS; bib_n24f2.txt independently verified: 11377 pair rows, qsum=1-1/Z24 within 2.2e-16, random t' rows-vs-direct D24 distributions maxdiff 7.9e-15; corrected BnB source logic dfs(0) is sound.",
+  "Coset-only decoupled bound failure independently confirmed: w3 partial coset BnB found good_C/Cw >= .8324587 > p*; w5 independent hillclimb found .8139624822 > p* at b=5 (outputs/08_coset_only_failure.json). Not a counterexample to total p_+."
+ ],
+ "critical_findings": [
+  "UNSOUND Phase101 n21 proof: phase101 w1 scripts/bnb_bad.cpp main calls dfs(1,0.0L,t); dfs evaluates rowsAt[k] before branching t[k], so t[0] is fixed 0 and only t[1..12] branched; 06_export_bnb.py has no t0 loop. The 11,951,440-node 38s 'complete exhaustive all t in F7^13' certificate covers only the hyperplane t0=0. DO NOT CITE Phase101 n21 bound.",
+  "Corrected n21 BnB NOT COMPLETE at snapshot: w3 corrected dfs(0) run capped at 300s: nodes 69,206,016, pruned 59,319,435, leaves 0, stopped=true, complete=false, minSlack 8.07e-9 (outputs/04_bnb_n21_corrected.json). w5 independent no-cap corrected run (copy bnb_w3.cpp) still running at finalize (~5.5 min CPU, buffer not flushed). Therefore n21 all-ell bound is not established at snapshot; the n24new reduction which relies on it is conditional.",
+  "w1 n24new BnB: no completed certificate at snapshot; 05_bnb_b0/b1/b2.json and 04_bnb_n21_corrected.json were 0 bytes at finalize with bnb3 processes running (~2.5 min CPU).",
+  "w3 n24f2 BnB only partial: 1,000,001 nodes, pruned 857,133, leaves 0, complete=false, minSlack 5.17e-7 -> NOT a proof. w3 coset-only reduction fails (max good_C/Cw >= .8324587>p*). n30new BnB not attempted by w3.",
+  "w2 only heuristic search/prefix simulations for n30new; no proof; q_* component maxima up to .8778 are single-component objectives, not total p_+ (consistent with decoupled bound failure).",
+  "Residual constant typo in w3 scripts 01_verify.py and 05_validator.py: L3_12 = 0.1203379358188499478328... vs authoritative phase98 value 0.12033793581884789447434953495346320523...; no effect on audited candidates because p_pm3=0 for all audited candidates, but must be corrected before citing any p3>0 gain. Earlier w3 01_verify sign bug (signed D treated as mod7 -> y5=-1 mapped to class 0) was fixed in final 65/65 snapshot; pstar tolerance bug likewise fixed."
+ ],
+ "gains_rates": {
+  "counterexample_found": false,
+  "rate_or_fixedpoint_update": false,
+  "best_exact_gains": {
+   "n21_coord_e10": {
+    "p_pm1": "0.49685349459083358648",
+    "G21": "+0.000295794901189859",
+    "G12": "+0.001764771570084525"
+   },
+   "n24new_a_e0_e13": {
+    "p_pm1": "0.49845663482408279050",
+    "p_pm2": "0.06328654520095440692",
+    "G21": "-0.004699871858088284",
+    "G12": "-0.004275135361906952"
+   },
+   "n30new_a_e22": {
+    "p_pm1": "0.51019044113344272118",
+    "G21": "+0.000303734869063074",
+    "G12": "+0.001812143007231236"
+   },
+   "n30new_w2_best": {
+    "p_pm1": "0.50068226238931405190",
+    "p_pm2": "0.03087186588669537765",
+    "p_pm3": "0.00825469600447867116",
+    "G21": "-0.00316354455568",
+    "G12": "-0.00216409218273"
+   }
+  },
+  "delta_pstar": {
+   "n21": "0.000313175176067323",
+   "n12": "0.001868465767856766"
+  },
+  "note": "all G_A < delta_A p*; p_+<=p* would imply G_A<=delta_A p*; all candidates p_+<p*."
+ },
+ "artifacts": [
+  "README.md",
+  "submission.json",
+  "submission.md",
+  "outputs/final_summary.json",
+  "scripts/audit_lib.py",
+  "scripts/01_baseline.py",
+  "scripts/02_structure_dual.py",
+  "scripts/03_verify_w3_bnb24.py",
+  "scripts/04_verify_w2_factor.py",
+  "scripts/05_verify_w2_search.py",
+  "scripts/06_verify_w1_prep.py",
+  "scripts/07_verify_w1_bnb.py",
+  "scripts/bnb_w5.cpp",
+  "outputs/01_baseline.json",
+  "outputs/02_structure_dual.json",
+  "outputs/03_w3_bnb24_check.json",
+  "outputs/04_w2_factor_check.json",
+  "outputs/05_w2_search_check.json",
+  "outputs/06_w1_prep_check.json",
+  "outputs/07_w1_bnb_check.json",
+  "outputs/08_coset_only_failure.json"
+ ],
+ "honesty": "Recurrence-only, not Theta(C7); corridor unchanged; no rate improvement/counterexample. Snapshot verdict: no completed all-ell proof for n24new/n30new; Phase101 n21 certificate unsound and corrected n21 certificate incomplete at snapshot. w3 still-active corrected w1/w3 n21/n24 proofs must be re-audited if they complete later."
+}
