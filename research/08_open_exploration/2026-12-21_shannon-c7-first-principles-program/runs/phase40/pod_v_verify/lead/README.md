@@ -1,0 +1,8 @@
+# c7-pod-v — Pod V lead (Phase 40)
+
+Same 6 roster; shared task-190; tree-6be26c8968d658d3. Write scope runs/phase40/pod_v_verify/.
+- Receipts outputs/pod_v_harness_p40.json, check_pod_l_constants_p40.json, check_msquad47_p40.json; own re-audits outputs/general_n21_reaudit.json (seed), outputs/altgreedy_n21_reaudit.json (new alt-greedy).
+- scripts/build_ledger.py and scripts/build_report_p40.py generate ../CLAIM_LEDGER.*, ../POD_REPORT.*, ../ROSTER.json; corrections scripts/corr_p40.json.
+- CLAIM_ENTRIES.json: 6 lead-curated (P40-CAL-01,P40-STATE,P40-RESULT-LOCAL,P40-RESULT-SEEDTHEORY,P40-W1-REPRO,P40-CORR-REGISTER); all five submissions integrated.
+
+Verdict: NO complete proof and NO R2/Rphi≤0/drop toward/below n21 direct or n9 minima. Seed general G verified D9533,R2+1.082317860029/Rphi+1.594580738673/RJ+.786685063193/Rfull−.927891573025 (allowed relaxation). Best reported Phase40 local R2+.840675134676/Rphi+.1.395717411613 at Pod S w2 recovered swap perms (211 evals, Rfull/D invariant); Pod E w2 colperm R2.917220074911/Rphi1.564869569; Pod E w1 reversed perm R2.980510896717/Rphi1.399380545465; Pod E w4 edit9 Rphi1.584913372/ R2 1.09914088, no R2 drop; Pod S w4 new alt-greedy general cover evaluated D8609, own re-audit Ea8.181779370661227,Cfull.01852297966988522,Rfull−.829200746571983,R2+1.035291962244/Rphi+1.555506545093/RJ+.794299507409; two extra residual0 covers constructed unevaluated. All positive huge far above n21 direct/n9 minima; no drop/no negative; local coverage limited/no proof/no obstruction/no all-n/Θ; root w1/w5 stale/RJ placeholder flagged; Pod S root absent; corridor unchanged; NO complete proof.

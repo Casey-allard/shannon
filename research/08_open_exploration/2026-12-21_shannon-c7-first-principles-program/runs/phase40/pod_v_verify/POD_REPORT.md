@@ -1,7 +1,7 @@
 # POD_REPORT — Pod V: Phase-40 general n21 local optimization / new covers audit
 
 - Campaign: `2026-12-21_shannon-c7-first-principles-program`; **phase 40**; pod `pod_v_verify`; lead `c7-pod-v`; same 6-member roster; tree-6be26c8968d658d3; **shared task-190**.
-- Generated (UTC): 2026-12-22T01:38:00+00:00. Companions: `POD_REPORT.json`, `PHASE40_VERIFICATION.md`, `CLAIM_LEDGER.md/json`, `ROSTER.json`.
+- Generated (UTC): 2026-12-22T01:38:16+00:00. Companions: `POD_REPORT.json`, `PHASE40_VERIFICATION.md`, `CLAIM_LEDGER.md/json`, `ROSTER.json`.
 
 ## 0. Answer: any drop/counterexample/proof?
 
