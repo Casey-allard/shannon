@@ -198,6 +198,10 @@ Dated entries, newest last. Record negative results too.
 - **2026-12-21 19:57 EST (Phase 34)** — n18 6D hitting-plane scan: no
   R2/Rphi≤0; minima .012581517534/.909595504277, above n9. R_J/Rfull can
   be negative. Pod V: 29 entries, 0 claims. See `PHASE34_SYNTHESIS.md`.
+- **2026-12-21 20:04 EST (Phase 35)** — n9 Grassmannian search: no
+  R2/Rphi below known minima. Support types: four shapes; type envelope is
+  a finite-n9 identity, not new bound. Pod V: 28 entries, 0 claims.
+  See `PHASE35_SYNTHESIS.md`.
 
 ## Claims
 

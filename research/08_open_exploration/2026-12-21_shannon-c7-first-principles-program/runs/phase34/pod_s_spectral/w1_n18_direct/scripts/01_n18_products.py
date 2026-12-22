@@ -91,7 +91,7 @@ def main():
  Ds={'n9best_plus_n9best':cart([D9b,D9b]),'n9best_plus_n9rphi':cart([D9b,D9r]),'n9rphi_plus_n9rphi':cart([D9r,D9r]),'n6bestR2_x3':cart([D6best]*3),'n6lead_x3':cart([D6lead]*3),'six_lines':cart([L3]*6),'n12bestR2_plus_n6bestR2':D12_n6,'n15best_plus_line':D15line}
  out={'H_minus_L18':12*math.log(7)-18*math.log(TH),'D_component_sizes':{'D9best':len(D9b),'D9rphi':len(D9r),'D6lead':len(D6lead),'D6bestR2':len(D6best),'D6kstar':len(D6kso),'D3line':len(L3)},'bases':{}}
  print('H-L18',out['H_minus_L18'],flush=True)
- scan_names=['n9best_plus_n9best','n6bestR2_x3','n12bestR2_plus_n6bestR2','n15best_plus_line']
+ scan_names=[]
  for name,B in bases.items():
   D=Ds[name]; wt=np.array([U1**int(np.sum(d!=0)) for d in D]); n=18
   hv=verify_hitting(B); base=stats(D,wt,range(n),n); out['bases'][name]={'basis':B.tolist(),'D_size':int(len(D)),'verify':hv,'base':base}

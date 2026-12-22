@@ -1,0 +1,17 @@
+# POD E REPORT — Phase 35 (goal round 34): Grassmannian local search over n9 hitting K; no drop/negative; R2 .006290758767 and Rphi .429682791149 unchanged
+
+**Phase 35 · task-173 · timeline tree-6be26c8968d658d3.** Roster unchanged 6. Corridor unchanged `3.2588407547461085 <= Theta(C7) <= vartheta=3.3176672073940954`. No unconditional Theta bound; EOH out of scope.
+
+**Headline:** No R2≤0, no drop below n9 R2 `.006290758767`, no drop below global n9 Rphi min `.429682791149` across ~1,800+ distinct n9 hitting-subspace evaluations. Best R2 `+.006290758767103` n9best RREF `[(1,0,1,2,4,1,0,0,6),(0,1,2,3,2,5,0,1,3),(0,0,0,0,0,0,1,2,3)]` D39,Rphi `.516431574789`,R_J `−.0208225701`,R_full `.003175785`. Best Rphi `+.429682791149131` n9 Rphi-min rows `[(1,0,4,3,5,1,0,6,0),(0,1,2,0,0,4,0,5,3),(0,0,0,0,0,0,1,2,3)]` D41,R2 `.261451487651`,R_J `.202629573138`,R_full `−.047144442521`.
+
+**w1:** 535 unique neighbors n9best,179 feasible (free-entry72/19,pivot-free18/18,colswap36/36,shears274/76,genreplace135/30). Best R2 feasible neighbor ties `.006290758767103499`; R2 hillclimb stops. Rphi hillclimb `.516431575→.477095→.473728→.472757→.468056→.464076115061` local optimum (R2 `.136762120178`,D39,R_J `.086256899`,R_full `−.0298189`); above global `.429682791149`.
+
+**w2:** 22 seeds (n9best,n9Rphimin,20 greedy covers); **1,075 unique n9 hitting evals**; moves free-entry ±1/±2,pivot/free swap,column perms,generator replacement,functional shears; hillclimb max8+SA160. n9best R2 hillclimb 0 steps/SA unchanged; n9best Rphi hillclimb `.480238686`/SA `.464045191`; n9Rphimin R2 hillclimb `.016867747` (above); Rphi unchanged; no drop/negative.
+
+**w4:** proposed3000,rankfail0,hittingfail2535,evaluated465. Best R2 `.006290758767102167` same n9best plane (RREF different;1.8e−15–2.2e−16 float rounding not genuine drop); best Rphi `.429683371984`≈global `.429682791` no below; Rphi hillclimb from n9best `.444148282` D33; random seeds not successfully generated; coverage2 deterministic seeds×2 objectives×750 nonexhaustive; no negative. w4 docs present after salvage.
+
+**w3:** Gr(3,9)(F7) size `1,945,063,360,640,100=[9 choose3]_7`;84 pivot charts; r histogram0..18 symmetric avg9; adjacency756 edges,degree18; both optima pivots[0,1,6],r14. Column perms preserve hitting not R2/Rphi/RJ/Rfull (order matters); pivot-free swaps always feasible; general edits may fail342. n9bestR2 29/84 edit feasible,best local R2 `.135765961`/Rphi `.499167697`; swaps minR2 `.006290758767`(swap[6,4]),minRphi `.483032510`(swap[6,3]). n9bestRphi43/84 feasible,best localR2 `.254781834`,minRphi `.429682791`; minR2 after swaps `.187479226`(swap[1,3]). Both local minima for own objective under these moves, distinct basins,no one-step bridge.
+
+**w5 PTC PASS 3/3**, docs present: independent RREF/hitting all342/D-trie n9best; independently evaluated w1 Rphi local `.464076115`, n9Rphi-min K R2 `.261451487651`/Rphi `.429682791149`; audited w1/w2/w3/w4; w4 float noise not improvement; no negative/drop; all w1–w5 docs present.
+
+**Missing:** exhaustive/local-optimality proof over all `1.945e15` subspaces; SA/multistart coverage nonexhaustive; w4 random seeds not generated; no exact/global cert; no uniform all-n proof; no R2/Rphi counterexample. No invalid support-E L; R_J/R_full already refuted; H−L positive; no H−L/TRMI refutation. If uniform R2≥c n or Rphi≥c n proved ⇒ H−L≥c n ⇒ TRMI(c/lnθ)>0 ⇒ conditional Θ<θ via Phase-7. Global cert unchanged K1 n=2 `.092765173` gap `.000491897` (.52746%); p*/n2 s<1/n4 global OPEN. Corridor unchanged; EOH out of scope.

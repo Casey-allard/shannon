@@ -1,0 +1,46 @@
+{
+  "worker": "c7-s-w5",
+  "phase": 35,
+  "task": 174,
+  "tree": "tree-6be26c8968d658d3",
+  "pass": true,
+  "audit_complete": true,
+  "supersedes": "early audit before w1/w2/w3/w4 outputs",
+  "discrepancies": [
+    "w2 wording 'type envelope numerically certifies R2 baseline and c0' must be read as numerical identity only, not a rigorous certificate: because within each (level,support-type) C is constant (verified independently, 20 groups, zero C variation), grouping by exact support type trivially recovers the actual gap. It is tautological once types are defined by full normalized support and does not provide a distribution-free/all-n proof."
+  ],
+  "checks": {
+    "baseline_trie": {
+      "D":39,"Z":2.4159773526158603,"Ea":2.801243955545724,"target":1.6495478150368095,"total_nodes":185,
+      "node_counts_by_level":[1,3,7,11,23,23,39,39,39],
+      "EC":[0.650216816901995,0.8197987732542786,0.6108929883737119,0.8187468071892242,1.0,0.7358230562980155,1.0,1.0,1.0],
+      "Elog":[0.4304494072481044,0.20101580401518684,0.5101149408185712,0.20070692004502935,0.0,0.313551501677021,0.0,0.0,0.0],
+      "gaps":[0.0,0.0023194367058251286,0.017281463891031634,0.000726528388536013,0.0,0.006785899881443236,0.0,0.0,0.0],
+      "sum_Elog":1.6558385738039127,"sum_gaps":0.027113328866835346,"R2":0.006290758767103721,"R_J":-0.02082257009973154,
+      "masses":"each level nodes sum to1; support sizes1,2,3 only",
+      "support_type_global":"independently grouping absolute supports: singleton total156 mass4.200412080 (split {0}40 mass2.878592941+{1}116 mass1.321819139), adjacent pair{0,1}12 mass.616243729, gap2{1,6}8 mass.371690065, triple{0,1,6}9 mass3.811654127; totals match w1 normalized global type counts/masses (singleton156/4.200412080,adjacent12/.616243729,gap2 8/.371690065,triple9/3.811654127).",
+      "C_constant_within_type":"20 (level,type) groups over all185 nodes; C unique per group; zero violations. Verified independently."
+    },
+    "w1_audit": {
+      "source":"w1_n9_support_states/outputs/summary.json + 01_support_nodes.json",
+      "match":"185 nodes counts/support masses/EC/mu/var/k3 and sums match our independent trie: sum_mu1.6558385738039127,sum_gaps.0271133288668353,RJ−.0208225700997318,R2.0062907587671035; per (level,type) C constant claim independently confirmed (20 groups,0 violations). Type labels normalized; totals consistent with our absolute-support grouping."
+    },
+    "w2_type_envelope": {
+      "source":"w2_type_envelope/outputs/02_summary.json +01_type_envelope.json",
+      "sums":{"sum_actual_gaps":0.027113328866836428,"sum_barG_size":0.027110716433221993,"sum_barG_type":0.027113328866836095,"residual_size":2.6124336144350835e-06,"residual_type":3.3306690738754696e-16},
+      "margins":{"RJ_plus_barG_size":0.006288146333489786,"RJ_plus_barG_type":0.006290758767103888,"R2":0.006290758767103055,"diff_barGtype_R2":8.326672684688674e-16,"c_type":0.0006989731963448764,"c0":0.0006989731963447839,"c_size":0.0006986829259433095},
+      "audit":"barG_size residual2.6124e-6 closes to3.3e-16 under exact type grouping; because each type class has var0/single C, this is algebraic identity E[e^-Y]=exp(-Y) per constant class, not a new inequality. c_type≈c0≈.000698973 only to double rounding; no rigorous interval cert. 'certifies' is numerical/tautological conditional on type partition; no overclaim beyond finite n9 baseline."
+    },
+    "w3_finite_state": {
+      "source":"w3_finite_state_theory/outputs/01_finite_state.json",
+      "summary":"possible centered support types s1,s2_d1,s2_d2,s3; state=(support type,normalized probabilities/tree polynomial ratios); state count finite per n but grows exponentially; baseline states unique C per level [1,2,3,3,1,3,1,1,1]; no all-n finite automaton/bound known; KKT strata exponential; support-type abstraction cannot distinguish probabilities/deterministic gaps.",
+      "audit":"qualitative assessment consistent with our node data and w2/w4; no all-n certificate claimed; no overclaim."
+    },
+    "w4_products": {
+      "source":"w4_products_types/outputs/01_support_types.json",
+      "crystals":"n9_baseline,n18_n9bestR2_x2,n12_Kstar_x2,n12_Kstar_x2_order,n15_n6bestR2_plus_n9bestR2,n15_plus_line all tested; all use only same four types s1,s2_d1,s2_d2,s3; no new support types found.",
+      "values":{"n9_baseline":{"D":39,"gap":0.027113328866835817,"barG_type":0.027113328866835373,"R2":0.006290758767102833},"n18_n9bestR2_x2":{"D":1521,"gap":0.05422665773375618,"barG_type":0.05422665773374691,"R2":0.012581517534207887},"n12_Kstar_x2":{"D":121,"gap":0.10229045586929957,"barG_type":0.1022904558692968,"R2":0.06149421594990212},"n12_Kstar_x2_order":{"D":121,"gap":0.03855610053848968,"barG_type":0.03855610053848724,"R2":0.04391086445084014},"n15_n6bestR2_plus_n9bestR2":{"D":429,"gap":0.06063767643563003,"barG_type":0.06063767643563155,"R2":0.028246190992525122},"n15_plus_line":{"D":1287,"gap":0.0606376764356504,"barG_type":0.060637676435655985,"R2":0.10949740208117875}},
+      "audit":"w4 confirms no new support types in n12/n15 direct-sum/order crystals; barG_type matches actual gap to ~1e-12; values match our direct-sum computations; no all-n claim."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "member":"c7-e-w2","phase":35,"task":"task-173",
+  "role":"Grassmannian local search/SA/multistart over n9 3D hitting subspaces optimizing R2/Rphi",
+  "status":"no-improvement",
+  "candidate_name":"No improvement: 1075 unique n9 hitting subspaces evaluated; best R2=+.006290758767103 at n9best; best R_phi=+.429682791149131 at n9 Rphi-min; no R2/Rphi<=0, no drop below baselines; n9best is local R2 optimum (0 improving hillclimb steps)",
+  "corridor":"unchanged 3.2588407547461085 <= Theta(C7) <= vartheta(C7)=3.3176672073940954; no unconditional Theta claim; EOH out of scope",
+  "results":{
+    "seeds":22,"eval_count":1075,
+    "seed_baselines":{
+      "n9best":{"rows":[[1,0,1,2,4,1,0,0,6],[0,1,2,3,2,5,0,1,3],[0,0,0,0,0,0,1,2,3]],"D":39,"R2":0.006290758767103277,"R_phi":0.5164315747890067,"R_J":-0.02082257009973376,"R_full":0.003175784868794107},
+      "n9_Rphimin":{"rows":[[1,0,4,3,5,1,0,6,0],[0,1,2,0,0,4,0,5,3],[0,0,0,0,0,0,1,2,3]],"D":41,"R2":0.26145148765148196,"R_phi":0.429682791149131,"R_J":0.20262957313767171,"R_full":-0.047144442520557606}
+    },
+    "best_overall":{"R2":0.006290758767103277,"R2_tag":"n9best","R_phi":0.429682791149131,"R_phi_tag":"n9Rphimin"},
+    "hillclimb":{
+      "n9best_R2":{"steps":0,"final_R2":0.006290758767103277,"final_R_phi":0.5164315747890067,"note":"local R2 optimum under tested free-entry +/-1,+/-2, pivot swaps, perms, generator replacements, shears"},
+      "n9best_Rphi":{"steps":2,"final_R2":0.12273831257512646,"final_R_phi":0.4802386859199401,"improved_but_not_below_global_min":true},
+      "n9Rphimin_R2":{"steps":4,"final_R2":0.016867747179986514,"final_R_phi":0.5191326993448142,"improved_seed_not_n9best":true},
+      "n9Rphimin_Rphi":{"steps":0,"final_R2":0.26145148765148196,"final_R_phi":0.429682791149131}
+    },
+    "sa_best":{"n9best_R2":{"best_R2":0.006290758767103277,"best_R_phi":0.5164315747890067},"n9best_Rphi":{"best_R_phi":0.4640451913723733,"best_R2":0.26129419735793125},"n9Rphimin_R2":{"best_R2":0.12733426091501876,"best_R_phi":0.4747720864927194},"n9Rphimin_Rphi":{"best_R_phi":0.429682791149131,"best_R2":0.26145148765148196}},
+    "moves":"single free-entry edits +/-1,+/-2; RREF pivot/free column swap re-RREF; random column permutations; random generator row replacement re-RREF; functional shears c_i->c_i+lambda c_j; hitting checked all342 words",
+    "coverage_limits":"22 seeds (n9best,n9Rphimin,20 greedy); hillclimb max8 steps/start/objective; SA160 steps/start/objective; random subset of perms/generators/shears; non-exhaustive; no exact certificate",
+    "artifact":"outputs/01_grassmann_search.json"
+  },
+  "artifacts":["README.md","submission.json","scripts/01_grassmann_search.py","outputs/01_grassmann_search.json"],
+  "claims":[
+    {"text":"1075 unique n9 hitting subspaces evaluated; no R2/Rphi<=0; no R2 below .006290758767; no Rphi below .429682791149.", "status":"numeric","evidence":"scripts/01_grassmann_search.py; outputs/01_grassmann_search.json eval_count/best_overall."},
+    {"text":"n9best is local R2 optimum: hillclimb 0 steps under all free-entry +/-1,+/-2 edits, pivot swaps, 10 perms,30 generator replacements,10 shears per step; SA best R2 unchanged .006290758767.", "status":"numeric","evidence":"outputs/01_grassmann_search.json hillclimb.n9best_R2, sa_best.n9best_R2."},
+    {"text":"Rphi improved on n9best via hillclimb to .480238686 and SA to .464045191, but global n9 Rphi min .429682791149 at n9Rphimin unchanged; n9Rphimin R2 hillclimb reached .016867747, above n9best.", "status":"numeric","evidence":"outputs/01_grassmann_search.json hillclimb/sa."},
+    {"text":"Search non-exhaustive; 22 seeds; no exact certificate; no unconditional Theta claim; EOH out of scope.", "status":"numeric","evidence":"README; outputs."}
+  ]
+}
