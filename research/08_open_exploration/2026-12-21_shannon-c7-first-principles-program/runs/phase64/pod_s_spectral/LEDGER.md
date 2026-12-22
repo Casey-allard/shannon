@@ -1,0 +1,15 @@
+# Pod S — Phase 64 LEDGER (task-252, tree-6be26c8968d658d3)
+
+| # | Item | Status | Evidence |
+| --- | --- | --- | --- |
+| BV1 | Iq definition/formula | VERIFIED | Iq=H(p)−H(Y|X); uniform crystal logM−logZ−target; general q logM+H(q)−ΣqH(row); products additive; w1 note n9Z2.415977 vs n12Z3.241832; w3/w4/w5 confirm. |
+| BV2 | Known ratio table | VERIFIED w1,w4,w5 | range17.705751584(n9C0)–21.496772365(D153new); n9C1 21.143264863; D141perm21.337131; oldD15321.265314; n15new21.313647;n18new21.230155;n21new21.343151; w1/w4 independent tables agree rounding; docs present. |
+| BV3 | D133 archive adversarial max ratio | VERIFIED w1,w5 | K rows root;rank4,hitting2400 bad0,D133,Z3.24183180346,Iq12.194759052223652,Rphi.5640953422540909,R2.34586434164698,ratio21.618258721112877;from Phase62 w1 archive;Rphi higher D153 so ratio adversarial;D143 also21.539456720;w1 197 RREF scan top D133,D143,D153new;no>22;docs present. |
+| BV4 | w2 adversarial coset q search | VERIFIED (partial coverage) | C1 all342 rays×6+104 random sparse/SLSQP=2156 evals12.2s best vertex qδ0 ratio21.143264863;best ray12.011375 t.9c168; C0 rays2052 evals best ray11.852984; C2–C4 vertices; n12 vertices D15321.4968 max; no q exceeded vertex/no Rphi≤0/no blowup; coverage C1 complete rays,C0 rays only,sparse k≤10,no dense343/no n12 mixtures;docs present. |
+| BV5 | w4 independent ratios/coset | VERIFIED |17 crystals+14 products;max21.496772364529 D153new,min17.705751583682 n9C0;coset n9C1 max ratio20.9255661722 k2 support[33,297],Rphi.43410035562 minRphi,Iq9.08379571692;no q increased ratio/loweredRphi;docs present. |
+| BV6 | w3 bridge theory | VERIFIED | exact Iq+Rphi+G=H(p)−target,G≥0;bounds Iq≤H(p)−target−Rphi,Iq/Rphi≤(H(p)−target)/Rphi−1;G(D153)=.617050261;pure bound22.60,C23 rigorous no-G,C22 needsG;mixtures loose37–40;proof routes joint entropy/G/q-simplex/spectral/finite-K;no universal C proved;docs present. |
+| BV7 | w5 semi-audit | pass:true | final pass true;D133 archive verified max ratio21.618258721;w2 coverage incomplete flagged;w4 coset verified;w3 qualitative;n18/n21 samples not all independently computed;no Rphi≤0;no blowup;no finite-only Θ. |
+| BV8 | Open | OPEN | No ratio blowup/Rphi→0;max observed21.6183 D133,D14321.5395,D153 primary21.4968;no coset q beat vertices;C≈21.62 fits tested,no uniform C/proof;D133 not Rphi record;dense343/n12 mixtures incomplete;Rphi positivity/all-n proof absent;float64 only;no exact cert;no finite-only Θ;corridor unchanged. |
+
+## One-line outcome
+Iq/Rphi known17.71–21.62; max observed21.6182587211 at D133 archive crystal (rank4/hitting2400 bad0,D133,Iq12.19475905,Rphi.5640953423;w1,w5 verified), above D14321.539456720 and main D15321.496772365; no coset-simplex q exceeded vertex ratio (C1 all342 rays+104 extras best vertex21.1433; w4 coset max20.9256 below21.1433),no Rphi→0 blowup/no Rphi≤0. Iq≤C Rphi not contradicted,C≈21.62 observed/C22 conservative; w3 exact Iq+Rphi+G=H(p)−target,G≥0,bounds22.60 pure/loose37–40 mixtures; proof routes joint entropy/G/q-simplex/spectral/finite-K; no universal proof. w2 coverage incomplete flagged;w5 pass true;float64;no all-n;corridor unchanged.

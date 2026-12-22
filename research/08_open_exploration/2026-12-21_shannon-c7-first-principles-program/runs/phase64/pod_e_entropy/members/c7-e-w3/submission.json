@@ -1,0 +1,106 @@
+{
+  "member": "c7-e-w3",
+  "path": "c7-pod-e/p64-w3",
+  "phase": 64,
+  "shared_task": "task-251",
+  "timeline": "tree-6be26c8968d658d3",
+  "status": "theory_plus_prior_output_arithmetic",
+  "corridor": "3.2588407547461085 <= Theta(C7) <= vartheta=3.3176672073940954 (unchanged; no unconditional Theta claim; EOH out of scope)",
+  "constants": {
+    "u1": 0.5549581320873712,
+    "theta": 3.3176672073940954,
+    "ln_theta": 1.199261887580058,
+    "ln_theta_u1_cI": 0.610399281818,
+    "delta0": 0.098011545123484,
+    "ln_inv_u1": 0.5888626057616796,
+    "vartheta_times_u1": 1.841166396302952
+  },
+  "definitions_identities": {
+    "q": "q(x,y)=p_x p_y W_s(x,y)/m_n(s)",
+    "L_n": "-ln m_n(s)",
+    "Delta": "(H(p)-L_n)/n=(H(p)+ln m_n)/n",
+    "target": "target(s)=E_q[a] ln(1/s)",
+    "I_q": "I_q=2H(p)-H(q)=H(X;Y)=L_n-target at stationary/KKT p (entropy.py Iq=2Hp-Hq equals I(X;Y) only at stationary p)",
+    "I_q_universal_bounds": "ln(theta*u1)*n <= I_q <= n*ln(theta) for s in [u1,3/5]; numerically 0.6103992818*n <= I_q <= 1.1992618876*n",
+    "I_q_crystal_s_u1_rank_n_over_3": "I_q=n*ln(theta)-target=(2n/3)*ln7-H(Y|X)",
+    "C_i": "C_i=sum_y q(y_i | X=x,Y_{<i})^2 conditional collision probability",
+    "phi": "phi(C)=min{H(r): r in Delta_7, sum r_j^2=C}; -ln C <= phi(C) <= H(q_i)",
+    "R2": "R2=sum_i E[-ln C_i]-target",
+    "Rphi": "Rphi=sum_i E[phi(C_i)]-target",
+    "R_J": "R_J=sum_i -ln E[C_i]-target <= R2",
+    "Rfull": "-ln sum_a q_A(a)^2 - target",
+    "HminusL": "HminusL=sum_i E H(Y_i|X,Y_{<i})-target=H(Y|X)-target=H(p)-L_n=n*Delta at every KKT/stationary p; NOT H(p)-target; equals ln Z for uniform-subspace crystals",
+    "ordering": "R_J <= R2 <= Rphi <= HminusL = n*Delta <= n*ln(theta)",
+    "HminusL_crystal": "n*delta0=(2n/3)*ln7-n*ln(theta) at s=u1 rank n/3",
+    "brief_label_correction": "sum_i E H(q_i) is H(Y|X)=H(A) on uniform-subspace crystals, not H(p)=n ln7; n9 C1 H(p)=6ln7=11.6755, sum EH=2.59056, target=1.70846, HminusL=0.88210"
+  },
+  "bridge": {
+    "if_Iq_le_C_Rphi_dimension_free": "Rphi >= I_q/C >= (c_I/C)n => Delta=HminusL/n >= Rphi/n >= I_q/(C n) => TRMI(1/C) holds => weak TRMI => conditional Theta(C7)<theta via Phase-7 integral",
+    "positivity_alone": "Rphi>0 (even uniformly positive) does NOT imply weak TRMI: only Rphi<=n*Delta, giving Delta>=Rphi/n which may vanish; need linear Rphi>=c*n or dimension-free C",
+    "converse": "weak TRMI does NOT immediately imply I_q<=C Rphi; only Rphi<=n*Delta is known; a uniform comparison Rphi>=gamma*n*Delta would suffice",
+    "growing_C": "If only I_q<=C_n*Rphi with C_n->infinity, then Delta>=c_I/C_n->0; no uniform beta follows. Need sup_n C_n<inf.",
+    "fixed_q": "fixed-n/fixed-H-periodic-q data (n9 Delta343) cannot establish all-n C or positivity"
+  },
+  "known_crystal_check": {
+    "rows": 23,
+    "sources": [
+      "phase54/pod_e_entropy/members/c7-e-w1/outputs/phi_g_eval.json crystals",
+      "phase63/pod_e_entropy/members/c7-e-w1/outputs/tensor_products.json factors K12_D153 and products"
+    ],
+    "all_Rphi_positive": true,
+    "all_R2_le_Rphi": true,
+    "all_Rphi_le_HminusL": true,
+    "all_HminusL_matches_n_delta0": true,
+    "rows_with_negative_R2": [
+      "n12_D171_R2neg",
+      "n12_D149_R2neg"
+    ],
+    "Iq_over_Rphi_min": {
+      "value": 17.705751583681742,
+      "name": "n9_bestR2",
+      "n": 9
+    },
+    "Iq_over_Rphi_max": {
+      "value": 21.49677236452919,
+      "name": "n24_D153^2_newest (tied with n12_D153_newest)",
+      "n": 24
+    },
+    "minimal_C_consistent_with_known": 21.49677236452919,
+    "implied_beta_if_C": 0.046518611400940026,
+    "known_min_TRMI_ratio": 0.0934110919470125,
+    "implied_beta_below_known_min": true,
+    "Rphi_over_HminusL_range": [
+      0.4753592035043951,
+      0.5854543565798619
+    ],
+    "product_ratio_note": "additive product I_q/Rphi is Rphi-weighted average of factor ratios; n24 D153^2 ties n12 D153 at 21.4968; no outlier/unbounded trend in known rows"
+  },
+  "obstructions_quantifiers": [
+    "coordinate-order dependence: I_q/HminusL/target invariant, R2/Rphi/RJ sequential; only contiguous products additive; C must hold all orders or fixed order must be specified",
+    "s>u1 non-crystal minimizers not covered by s=u1 crystal rows; window minimizers to be catalogued by w1/w2/w4",
+    "R2 can be negative (n12 D171/D149), so R2>0 all-crystal is false; Rphi positive on tested rows only",
+    "any pointwise g<=phi has G_g<=Rphi; positivity cannot be upgraded above Rphi via pointwise minorants (Phase54)",
+    "I_q=Theta(n) universal; dimension-free C equivalent to linear Rphi floor; positivity alone insufficient",
+    "no proof of uniform C, Rphi>=c n, or weak TRMI(beta) for any beta>0"
+  ],
+  "artifacts": {
+    "script": "scripts/01_iq_rphi_theory.py",
+    "outputs": [
+      "outputs/01_iq_rphi_theory.json",
+      "outputs/01_iq_rphi_theory.txt"
+    ],
+    "readme": "README.md"
+  },
+  "honesty": "Theory/identities and arithmetic on prior verified crystal rows only; no new crystal evaluation, no order optimization, no interval certificate, no all-n proof, no unconditional Theta claim; corridor unchanged; EOH out of scope.",
+  "non_crystal_cross_check": {
+    "source": "phase14/pod_e_entropy/members/c7-e-w3/outputs/01_sequential_phi.json",
+    "rows": 14,
+    "all_R2_le_Rphi": true,
+    "all_Rphi_le_HminusL": true,
+    "H_n3_or_H_s6_gap_equals_Hp_plus_lnm": [
+      true,
+      true
+    ],
+    "note": "R2<=Rphi<=HminusL=nDelta verified on non-crystal points incl p1,p2,p*,S62,S65,S20,s=.6 H deformation"
+  }
+}
